@@ -131,6 +131,7 @@ type extItem struct {
 	// spent in seconds (models/lib/jiraTimeTracking.js).
 	Timetracking                      jsObject `json:"timetracking,omitempty"`
 	SprintID, ReleaseID               string   `json:"-"`
+	TaigaStoryPoints                  *float64 `json:"-"`
 	JiraEstimate                      jsObject `json:"-"`
 	JiraReleaseIDs                    []string `json:"-"`
 	JiraIssueType, JiraStatusCategory string   `json:"-"`
@@ -358,9 +359,18 @@ func (s *Server) collectExternal(ctx context.Context, b *Board, u *User, format 
 	}
 	var exportFields *fieldReader
 	var jiraTimeIds [2]string
+	var taigaPointsField string
 	var nativeJiraFields map[string]bool
 	if (format == "openproject" || format == "kanboard" || format == "orgmode" || format == "trello" || format == "trellozip" || format == "asana" || format == "zenkit" || format == "linear" || format == "quire" || format == "pivotal" || format == "redmine" || format == "clickup" || format == "ticktick" || format == "notion" || format == "focalboard" || format == "obsidian" || format == "vikunja" || format == "tasksorg" || format == "superproductivity" || format == "planner" || format == "teamwork" || format == "monday" || format == "businessmap" || format == "wrike" || format == "azuredevops" || format == "mslists" || format == "jira" || format == "taiga") && want.has("custom-fields") {
 		exportFields = s.fieldReaderFor(ctx, b, u)
+		if format == "taiga" && want.has("scrum") {
+			settings := asM(bdoc["scrum"])
+			id := strOf(settings["estimateCustomFieldId"])
+			if settings["estimateSource"] == "customField" && settings["estimateUnit"] == "points" &&
+				exportFields.mayRead(id) && exportFields.defs[id]["type"] == "number" {
+				taigaPointsField = id
+			}
+		}
 		if format == "jira" {
 			jiraTimeIds = exportFields.jiraTimeEstimateIds()
 			if want.has("scrum") {
@@ -476,6 +486,16 @@ func (s *Server) collectExternal(ctx context.Context, b *Board, u *User, format 
 		}
 		if exportFields != nil {
 			it.CustomFields = exportFields.externalFieldValues(c, nativeJiraFields)
+			if taigaPointsField != "" {
+				for _, field := range fieldValues(c) {
+					if strOf(field["_id"]) == taigaPointsField {
+						if value, ok := toFloat(field["value"]); ok && value >= 0 && !isInf(value) {
+							it.TaigaStoryPoints = &value
+						}
+						break
+					}
+				}
+			}
 			if format == "jira" {
 				jiraTimeEstimates(c, jiraTimeIds, &it.Timetracking)
 			}

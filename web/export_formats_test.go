@@ -743,8 +743,9 @@ func TestJiraExportCustomFieldsAndPlanning(t *testing.T) {
 }
 
 func TestTaigaCustomAttributes(t *testing.T) {
+	mappedPoints := 0.0
 	board := extBoard{Items: []extItem{
-		{CardID: "story", Title: "Story", CustomFields: jsObject{{"Estimate", int32(0)}, {"Ready", false}, {"Story points", int32(0)}, {"Blocked", "Legacy reason"}}},
+		{CardID: "story", Title: "Story", TaigaStoryPoints: &mappedPoints, CustomFields: jsObject{{"Estimate", int32(0)}, {"Ready", false}, {"Story points", int32(7)}, {"Blocked", "Legacy reason"}}},
 		{CardID: "task", Title: "Task", ParentCardID: "story", Blocked: true, BlockedReason: "Native reason", CustomFields: jsObject{{"Estimate", "unknown"}, {"Task status", "Waiting"}, {"Iocaine", true}}},
 	}}
 	dump := formatTaiga(board, time.Date(2024, 4, 1, 0, 0, 0, 0, time.UTC))
@@ -1314,5 +1315,49 @@ func TestPivotalPlanningExportAndReimport(t *testing.T) {
 		jsGet(tasks[0], "pivotal_iteration") != "1" || jsGet(tasks[1], "pivotal_iteration") != nil ||
 		jsGet(jsGet(tasks[0], "custom_fields"), "Story points") != float64(0) {
 		t.Fatalf("reimported planning: %v", doc)
+	}
+}
+
+func TestTaigaExportConfiguredScrumEstimate(t *testing.T) {
+	w := newTestWeKan(t)
+	w.seedUser(t, "ann", "pw")
+	token := login(t, w, "ann")
+	board := newRESTBoard(t, w, token, "Taiga estimate")
+	ctx := context.Background()
+	id := randomID()
+	if _, err := w.db.Collection("customFields").InsertOne(ctx, bson.M{
+		"_id": id, "name": "Delivery effort", "type": "number", "boardIds": bson.A{board.ID},
+	}); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := w.db.Collection("boards").UpdateOne(ctx, bson.M{"_id": board.ID},
+		bson.M{"$set": bson.M{"scrum": bson.M{"estimateSource": "customField", "estimateUnit": "points", "estimateCustomFieldId": id}}}); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := w.db.Collection("cards").UpdateOne(ctx, bson.M{"_id": board.Card},
+		bson.M{"$set": bson.M{"customFields": bson.A{bson.M{"_id": id, "value": 3}}}}); err != nil {
+		t.Fatal(err)
+	}
+	for fields, expected := range map[string]string{"scrum,custom-fields": "3", "scrum": "?", "custom-fields": "?"} {
+		req, err := http.NewRequest("GET", w.srv.URL+"/api/boards/"+board.ID+"/export/taiga?fields="+fields, nil)
+		if err != nil {
+			t.Fatal(err)
+		}
+		req.Header.Set("Authorization", "Bearer "+token)
+		res, err := testClient.Do(req)
+		if err != nil {
+			t.Fatal(err)
+		}
+		var doc struct {
+			Stories []struct {
+				RolePoints []struct{ Points string } `json:"role_points"`
+			} `json:"user_stories"`
+		}
+		err = json.NewDecoder(res.Body).Decode(&doc)
+		res.Body.Close()
+		if err != nil || res.StatusCode != 200 || len(doc.Stories) != 1 ||
+			len(doc.Stories[0].RolePoints) != 1 || doc.Stories[0].RolePoints[0].Points != expected {
+			t.Fatalf("selection %s: status %d, story points %v, decode %v", fields, res.StatusCode, doc, err)
+		}
 	}
 }

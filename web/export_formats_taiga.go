@@ -351,6 +351,9 @@ func formatTaiga(d extBoard, now time.Time) jsObject {
 	pointNames := map[string]bool{}
 	storyPointName := func(it extItem) string {
 		raw := jsGet(it.CustomFields, "Story points")
+		if it.TaigaStoryPoints != nil {
+			raw = *it.TaigaStoryPoints
+		}
 		var value float64
 		switch v := raw.(type) {
 		case int:
