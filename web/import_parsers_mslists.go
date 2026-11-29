@@ -14,13 +14,13 @@ import (
 func init() { importTextParsers["mslists"] = parseMicrosoftListsCSV }
 
 var (
-	msListsDate            = regexp.MustCompile(`^(\d{1,2})([/.])(\d{1,2})([/.])(\d{4})(?:[ T]+(\d{1,2})[:.](\d{2})(?:[:.](\d{2}))?\s*([AaPp][Mm])?)?$`)
+	microsoftDatePattern   = regexp.MustCompile(`^(\d{1,2})([/.])(\d{1,2})([/.])(\d{4})(?:[ T]+(\d{1,2})[:.](\d{2})(?:[:.](\d{2}))?\s*([AaPp][Mm])?)?$`)
 	msListsPersonSeparator = regexp.MustCompile(`;#|;`)
 	msListsLookupID        = regexp.MustCompile(`^[0-9]+$`)
 )
 
-func microsoftListsDate(value string, dayFirst bool) (string, bool) {
-	if m := msListsDate.FindStringSubmatch(value); m != nil && m[2] == m[4] {
+func microsoftCSVDate(value string, dayFirst bool) (string, bool) {
+	if m := microsoftDatePattern.FindStringSubmatch(value); m != nil && m[2] == m[4] {
 		number := func(i int) int {
 			n, _ := strconv.Atoi(m[i])
 			return n
@@ -53,7 +53,7 @@ func microsoftListsDate(value string, dayFirst bool) (string, bool) {
 	return "", false
 }
 
-func parseMicrosoftListsCSV(text string) (jsObject, error) {
+func readMicrosoftCSV(text, source string) ([][]string, error) {
 	csvFile := csv.NewReader(strings.NewReader(strings.TrimPrefix(text, "\ufeff")))
 	csvFile.FieldsPerRecord = -1
 	var rows [][]string
@@ -73,9 +73,17 @@ func parseMicrosoftListsCSV(text string) (jsObject, error) {
 		if nonempty {
 			rows = append(rows, row)
 			if len(rows) > 100001 {
-				return nil, errors.New("Microsoft Lists CSV has more than 100000 items")
+				return nil, fmt.Errorf("%s CSV has more than 100000 data rows", source)
 			}
 		}
+	}
+	return rows, nil
+}
+
+func parseMicrosoftListsCSV(text string) (jsObject, error) {
+	rows, err := readMicrosoftCSV(text, "Microsoft Lists")
+	if err != nil {
+		return nil, err
 	}
 	if len(rows) < 2 {
 		return nil, errors.New("Microsoft Lists CSV needs a header row and at least one item")
@@ -126,7 +134,7 @@ func parseMicrosoftListsCSV(text string) (jsObject, error) {
 	dayFirst := false
 	for _, row := range rows[1:] {
 		for _, field := range dateFields {
-			if m := msListsDate.FindStringSubmatch(get(row, field)); m != nil && m[2] == "/" && m[4] == "/" {
+			if m := microsoftDatePattern.FindStringSubmatch(get(row, field)); m != nil && m[2] == "/" && m[4] == "/" {
 				first, _ := strconv.Atoi(m[1])
 				dayFirst = dayFirst || first > 12
 			}
@@ -172,7 +180,7 @@ func parseMicrosoftListsCSV(text string) (jsObject, error) {
 		}
 		for _, field := range dateFields {
 			if value := get(row, field); value != "" {
-				if iso, ok := microsoftListsDate(value, dayFirst); ok {
+				if iso, ok := microsoftCSVDate(value, dayFirst); ok {
 					task.set(field, iso)
 				} else {
 					unsupported = append(unsupported, importUnsupportedObj(at+"/"+header[cols[field]], fmt.Sprintf("Microsoft Lists date %q is not a date", value)))

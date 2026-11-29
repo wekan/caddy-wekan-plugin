@@ -582,7 +582,7 @@ func (s *Server) importFromPage(w http.ResponseWriter, r *http.Request, u *User,
 
 // importParsedFirst are the sources WeKan's importBoard parses before the
 // boundary, because cleaning their raw text as markup would break it.
-var importParsedFirst = map[string]bool{"leo": true, "opml": true, "vikunja": true, "notion": true, "plane": true, "mslists": true,
+var importParsedFirst = map[string]bool{"leo": true, "opml": true, "vikunja": true, "notion": true, "plane": true, "mslists": true, "azuredevops": true,
 	// A workbook's cells are text only once it is opened.
 	"planner": true, "monday": true, "wrike": true, "teamwork": true, "businessmap": true, "excel": true}
 

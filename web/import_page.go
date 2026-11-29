@@ -81,7 +81,7 @@ func (s *Server) importData(r *http.Request, u *User, source string) map[string]
 				"superproductivity": ".json,application/json", "vikunja": ".zip,application/zip,.json,application/json",
 				"planner": ".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "monday": ".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "wrike": ".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
 				"teamwork": ".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", "businessmap": ".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-				"mslists": ".csv,text/csv", "notion": ".zip,application/zip,.csv,text/csv", "plane": ".zip,application/zip,.json,application/json,.csv,text/csv,.xlsx"}[source]
+				"azuredevops": ".csv,text/csv", "mslists": ".csv,text/csv", "notion": ".zip,application/zip,.csv,text/csv", "plane": ".zip,application/zip,.json,application/json,.csv,text/csv,.xlsx"}[source]
 		}
 	}
 	if source == "trello" {
@@ -359,7 +359,7 @@ func importInstruction(lang, source string) string {
 		"vikunja": msg("import-board-instruction-vikunja"), "planner": msg("import-board-instruction-planner"),
 		"monday": msg("import-board-instruction-monday"), "wrike": msg("import-board-instruction-wrike"),
 		"teamwork": msg("import-board-instruction-teamwork"), "businessmap": msg("import-board-instruction-businessmap"),
-		"mslists": msg("import-board-instruction-csv"), "notion": msg("import-board-instruction-notion"), "plane": msg("import-board-instruction-plane")}[source]
+		"azuredevops": msg("import-board-instruction-csv"), "mslists": msg("import-board-instruction-csv"), "notion": msg("import-board-instruction-notion"), "plane": msg("import-board-instruction-plane")}[source]
 	return tr(lang, key)
 }
 

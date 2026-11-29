@@ -62,7 +62,7 @@ func validImportShape(source string, v any) bool {
 		return arrayAt(jsGet(v, "data"), "tasks")
 	case "kanri":
 		return arrayAt(v, "columns") || arrayAt(v, "boards")
-	case "markdown", "todotxt", "taskwarrior", "nullboard", "obsidian", "orgmode", "todoist", "meistertask", "linear", "ticktick", "clickup", "pivotal", "redmine", "quire", "focalboard", "superproductivity", "mslists":
+	case "markdown", "todotxt", "taskwarrior", "nullboard", "obsidian", "orgmode", "todoist", "meistertask", "linear", "ticktick", "clickup", "pivotal", "redmine", "quire", "focalboard", "superproductivity", "mslists", "azuredevops":
 		return isText && strings.TrimSpace(text) != ""
 	case "leo":
 		return isText && leoShape.MatchString(text)

@@ -49,3 +49,34 @@ func TestMicrosoftListsCSVImportPage(t *testing.T) {
 		t.Fatalf("imported board HTTP %d or card missing", board.StatusCode)
 	}
 }
+
+func TestAzureDevOpsCSVImport(t *testing.T) {
+	text := "ID,Title 1,Title 2,State,Board Lane,Assigned To,Completed Work,Story Points,Area Path,Description\n" +
+		"74,Epic,,Active,Delivery,,,,,\n" +
+		"75,,Task,Active,Delivery,Ann <ann@example.invalid>,1.5,0,007,<p>Hello</p>\n"
+	doc, err := parseAzureDevOpsCSV(text)
+	if err != nil {
+		t.Fatal(err)
+	}
+	task := jsGet(doc, "tasks").([]any)[1]
+	for field, want := range map[string]any{
+		"parent_ref": "74", "swimlane_name": "Delivery", "owner_username": "Ann", "spent_hours": 1.5,
+		"description": "Hello", "custom_fields": jsObject{{"Story Points", float64(0)}, {"Area Path", "007"}},
+	} {
+		if got := jsGet(task, field); !reflect.DeepEqual(got, want) {
+			t.Errorf("%s: got %#v, want %#v", field, got, want)
+		}
+	}
+	w := newTestWeKan(t)
+	w.seedUser(t, "ann", "pw")
+	client := w.client(t)
+	w.signIn(t, client, "ann", "pw")
+	path := w.srv.URL + "/import/azuredevops"
+	if res, page := get(t, client, path); res.StatusCode != 200 || !strings.Contains(page, `accept=".csv,text/csv"`) {
+		t.Fatalf("Azure DevOps import page HTTP %d", res.StatusCode)
+	}
+	res, _ := post(t, client, path, url.Values{"text": {text}, "membersMode": {"me"}})
+	if location := res.Header.Get("Location"); res.StatusCode != 303 || !strings.HasPrefix(location, "/b/") {
+		t.Fatalf("Azure DevOps import HTTP %d, location %q", res.StatusCode, location)
+	}
+}
