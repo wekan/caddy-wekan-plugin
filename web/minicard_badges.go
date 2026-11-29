@@ -81,14 +81,17 @@ func (s *Server) annotateMinicards(ctx context.Context, b *Board, viewer *User, 
 		}
 	}
 	s.fillCardsExtras(ctx, all)
-	showDependencies := boardFlag(board, "allowsDependenciesOnMinicard", true)
-	showNumber := minicardFlag(board, "allowsCardNumberOnMinicard", "allowsCardNumber", false)
-	showCreator := boardFlag(board, "allowsCreatorOnMinicard", false)
-	showAttachments := boardFlag(board, "allowsAttachmentListOnMinicard", false)
-	if showDependencies || showNumber || showCreator || showAttachments {
-		s.annotateMinicardSources(ctx, b, viewer, all, showDependencies, showNumber, showCreator, showAttachments)
+	show := minicardSourceSettings{
+		dependencies: boardFlag(board, "allowsDependenciesOnMinicard", true),
+		number:       minicardFlag(board, "allowsCardNumberOnMinicard", "allowsCardNumber", false),
+		creator:      boardFlag(board, "allowsCreatorOnMinicard", false),
+		attachments:  boardFlag(board, "allowsAttachmentListOnMinicard", false),
+		spentTime:    minicardFlag(board, "allowsSpentTimeOnMinicard", "allowsSpentTime", true),
 	}
-	if showCreator {
+	if show != (minicardSourceSettings{}) {
+		s.annotateMinicardSources(ctx, b, viewer, all, show)
+	}
+	if show.creator {
 		for _, card := range all {
 			if card.minicardCreatorID != "" {
 				people[card.minicardCreatorID] = true
@@ -96,7 +99,7 @@ func (s *Server) annotateMinicards(ctx context.Context, b *Board, viewer *User, 
 		}
 	}
 	names := map[string]minicardPerson{}
-	if (showAssignees || showMembers || showCreator) && len(people) > 0 {
+	if (showAssignees || showMembers || show.creator) && len(people) > 0 {
 		ids := bson.A{}
 		for id := range people {
 			ids = append(ids, id)

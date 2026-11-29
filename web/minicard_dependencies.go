@@ -21,6 +21,8 @@ type minicardDependencyCard struct {
 	Assignees    []string `bson:"assignees"`
 	CreatorID    string   `bson:"userId"`
 	CardNumber   int64    `bson:"cardNumber"`
+	SpentHours   any      `bson:"spentTime"`
+	Overtime     any      `bson:"isOvertime"`
 	Dependencies any      `bson:"cardDependencies"`
 }
 
@@ -55,7 +57,7 @@ func (s *Server) minicardDependencyCards(ctx context.Context, ids bson.A) map[st
 		return cards
 	}
 	cur, err := s.db.Collection("cards").Find(ctx, bson.M{"_id": dbIn(ids), "archived": bson.M{"$ne": true}, "deletedAt": nil},
-		options.Find().SetProjection(bson.M{"boardId": 1, "assignees": 1, "cardNumber": 1, "userId": 1, "cardDependencies": 1}))
+		options.Find().SetProjection(bson.M{"boardId": 1, "assignees": 1, "cardNumber": 1, "userId": 1, "spentTime": 1, "isOvertime": 1, "cardDependencies": 1}))
 	if err != nil {
 		return cards
 	}
@@ -81,7 +83,11 @@ func displayMinicardKey(board *Board, number int64) string {
 	return "#" + text
 }
 
-func (s *Server) annotateMinicardSources(ctx context.Context, board *Board, viewer *User, cards []*Card, showDependencies, showNumber, showCreator, showAttachments bool) {
+type minicardSourceSettings struct {
+	dependencies, number, creator, attachments, spentTime bool
+}
+
+func (s *Server) annotateMinicardSources(ctx context.Context, board *Board, viewer *User, cards []*Card, show minicardSourceSettings) {
 	linkedIDs := bson.A{}
 	for _, card := range cards {
 		if card.Type == "cardType-linkedCard" && validID(card.minicardLinkedID) {
@@ -108,6 +114,7 @@ func (s *Server) annotateMinicardSources(ctx context.Context, board *Board, view
 		number := card.CardNumber
 		creator := card.UserID
 		sourceID := card.ID
+		hours, overtime := card.minicardHours, card.MinicardOvertime
 		if card.Type == "cardType-linkedCard" {
 			source := sources[card.minicardLinkedID]
 			sourceBoard := boards[source.BoardID]
@@ -118,21 +125,26 @@ func (s *Server) annotateMinicardSources(ctx context.Context, board *Board, view
 			number = source.CardNumber
 			creator = source.CreatorID
 			sourceID = source.ID
+			hours, overtime = source.SpentHours, source.Overtime == true
 		}
-		if showNumber {
+		if show.spentTime {
+			card.MinicardSpent = minicardSpentDuration(hours)
+			card.MinicardOvertime = overtime
+		}
+		if show.number {
 			card.MinicardKey = displayMinicardKey(input.board, number)
 		}
-		if showCreator {
+		if show.creator {
 			card.minicardCreatorID = creator
 			if input.board.Permission == "public" {
 				card.minicardCreatorPublicBoard = input.board.ID
 			}
 		}
-		if showAttachments {
+		if show.attachments {
 			key := minicardAttachmentSource{BoardID: input.board.ID, CardID: sourceID}
 			attachmentSources[key] = append(attachmentSources[key], card)
 		}
-		if !showDependencies {
+		if !show.dependencies {
 			continue
 		}
 		inputs[card] = input

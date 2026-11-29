@@ -1581,6 +1581,12 @@
                                 .minicard-members.js-minicard-members
                                   each p in $c.MinicardMembers
                                     span.member(title="{{.Name}}") {{.Initials}}
+                            else if eq .Key "spentTime"
+                              if $c.MinicardSpent
+                                .date
+                                  span.card-time(class="{{if $c.MinicardOvertime}}card-label-red{{else}}card-label-green{{end}}", title="{{t $.L `time`}}")
+                                    i.fa.fa-clock-o
+                                    |  {{$c.MinicardSpent}}
                             else if eq .Key "attachments"
                               each name in $c.MinicardAttachmentNames
                                 .minicard-attachment-name

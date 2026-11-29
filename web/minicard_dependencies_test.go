@@ -75,8 +75,8 @@ func TestMinicardNumberUsesReadableSource(t *testing.T) {
 	}
 	set("boards", inbox.ID, bson.M{"allowsCardNumber": true, "allowsDependenciesOnMinicard": false})
 	set("boards", source.ID, bson.M{"key": "SRC"})
-	set("cards", source.Card, bson.M{"cardNumber": 8, "userId": bob.ID})
-	set("cards", inbox.Card, bson.M{"cardNumber": 21, "userId": ann.ID})
+	set("cards", source.Card, bson.M{"cardNumber": 8, "userId": bob.ID, "spentTime": 25.5, "isOvertime": true})
+	set("cards", inbox.Card, bson.M{"cardNumber": 21, "userId": ann.ID, "spentTime": 0.5})
 	set("users", bob.ID, bson.M{"profile.avatarUrl": "/cdn/storage/avatars/test.png"})
 	linked := randomID()
 	if _, err := w.db.Collection("cards").InsertOne(ctx, bson.M{
@@ -93,6 +93,10 @@ func TestMinicardNumberUsesReadableSource(t *testing.T) {
 	_, html := get(t, annClient, url)
 	if !strings.Contains(html, `class="card-number">SRC-8`) || !strings.Contains(html, `class="card-number">#21`) {
 		t.Fatal("the legacy flag should show the source key and the local number")
+	}
+	if !strings.Contains(html, "card-time card-label-red") || !strings.Contains(html, "1d1h30m") ||
+		!strings.Contains(html, "card-time card-label-green") || !strings.Contains(html, "30m") {
+		t.Fatal("expected the local and source durations with their overtime colors")
 	}
 	if strings.Contains(html, "minicard-creator") {
 		t.Fatal("creator should be hidden by default")
@@ -127,6 +131,9 @@ func TestMinicardNumberUsesReadableSource(t *testing.T) {
 		t.Fatal("the link should show the first five live source attachment names as escaped text")
 	}
 	_, html = get(t, bobClient, url)
+	if strings.Contains(html, "1d1h30m") || strings.Contains(html, "card-time card-label-red") {
+		t.Fatal("a private linked source should not reveal its spent time")
+	}
 	if strings.Contains(html, "minicard-attachment-name") {
 		t.Fatal("a private linked source should not reveal its attachments")
 	}
@@ -136,9 +143,9 @@ func TestMinicardNumberUsesReadableSource(t *testing.T) {
 	if !strings.Contains(html, `class="card-number">#21`) || strings.Contains(html, "SRC-8") || strings.Contains(html, "#99") {
 		t.Fatal("a private source and the linked card's local number should stay hidden")
 	}
-	set("boards", inbox.ID, bson.M{"allowsCardNumberOnMinicard": false})
+	set("boards", inbox.ID, bson.M{"allowsCardNumberOnMinicard": false, "allowsSpentTimeOnMinicard": false})
 	_, html = get(t, annClient, url)
-	if strings.Contains(html, `class="card-number"`) {
+	if strings.Contains(html, `class="card-number"`) || strings.Contains(html, "card-time card-label-") {
 		t.Fatal("the minicard setting should override the legacy flag")
 	}
 }

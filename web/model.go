@@ -452,6 +452,9 @@ type Card struct {
 	minicardLinkedID           string                  `bson:"-" json:"-"`
 	minicardCreatorID          string                  `bson:"-" json:"-"`
 	minicardCreatorPublicBoard string                  `bson:"-" json:"-"`
+	minicardHours              any                     `bson:"-" json:"-"`
+	MinicardOvertime           bool                    `bson:"-" json:"-"`
+	MinicardSpent              string                  `bson:"-" json:"-"`
 	MinicardAttachmentNames    []string                `bson:"-" json:"-"`
 	MinicardCreator            *minicardPerson         `bson:"-" json:"-"`
 	MinicardKey                string                  `bson:"-" json:"-"`
