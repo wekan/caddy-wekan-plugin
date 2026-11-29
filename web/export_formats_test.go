@@ -786,7 +786,7 @@ func TestTaigaUnknownMilestone(t *testing.T) {
 	t.Fatalf("missing milestone was not reported: %v", parsed)
 }
 
-func TestFocalboardExportCustomFields(t *testing.T) {
+func TestFocalboardAndObsidianExportCustomFields(t *testing.T) {
 	w := newTestWeKan(t)
 	w.seedUser(t, "ann", "pw")
 	bob := w.seedUser(t, "bob", "pw")
@@ -805,46 +805,48 @@ func TestFocalboardExportCustomFields(t *testing.T) {
 		bson.M{"$set": bson.M{"customFields": bson.A{bson.M{"_id": budget, "value": 0}, bson.M{"_id": ready, "value": false}}}}); err != nil {
 		t.Fatal(err)
 	}
-	for _, tc := range []struct {
-		token, fields string
-		status        int
-		want          jsObject
-	}{
-		{admin, "custom-fields", 200, jsObject{{"Budget", "0"}, {"Ready", "false"}}},
-		{reader, "custom-fields", 403, nil},
-		{admin, "description", 200, nil},
-	} {
-		req, err := http.NewRequest("GET", w.srv.URL+"/api/boards/"+board.ID+"/export/focalboard?fields="+tc.fields, nil)
-		if err != nil {
-			t.Fatal(err)
-		}
-		req.Header.Set("Authorization", "Bearer "+tc.token)
-		res, err := testClient.Do(req)
-		if err != nil {
-			t.Fatal(err)
-		}
-		raw, err := io.ReadAll(res.Body)
-		res.Body.Close()
-		if err != nil || res.StatusCode != tc.status {
-			t.Fatalf("Focalboard export HTTP %d: %s (%v)", res.StatusCode, raw, err)
-		}
-		if tc.status != 200 {
-			continue
-		}
-		doc, err := parseFocalboard(string(raw))
-		if err != nil {
-			t.Fatal(err)
-		}
-		tasks, ok := jsGet(doc, "tasks").([]any)
-		if !ok || len(tasks) != 1 {
-			t.Fatalf("expected one re-importable card: %v", doc)
-		}
-		got, _ := jsGet(tasks[0], "custom_fields").(jsObject)
-		if !slices.Equal(got, tc.want) {
-			t.Fatalf("fields=%s: re-imported fields %v, want %v", tc.fields, got, tc.want)
-		}
-		if tc.fields == "description" && (strings.Contains(string(raw), "Ready") || strings.Contains(string(raw), "Budget")) {
-			t.Fatal("unselected field definition leaked")
+	for _, format := range []string{"focalboard", "obsidian"} {
+		for _, tc := range []struct {
+			token, fields string
+			status        int
+			want          jsObject
+		}{
+			{admin, "custom-fields", 200, jsObject{{"Budget", "0"}, {"Ready", "false"}}},
+			{reader, "custom-fields", 403, nil},
+			{admin, "description", 200, nil},
+		} {
+			req, err := http.NewRequest("GET", w.srv.URL+"/api/boards/"+board.ID+"/export/"+format+"?fields="+tc.fields, nil)
+			if err != nil {
+				t.Fatal(err)
+			}
+			req.Header.Set("Authorization", "Bearer "+tc.token)
+			res, err := testClient.Do(req)
+			if err != nil {
+				t.Fatal(err)
+			}
+			raw, err := io.ReadAll(res.Body)
+			res.Body.Close()
+			if err != nil || res.StatusCode != tc.status {
+				t.Fatalf("%s export HTTP %d: %s (%v)", format, res.StatusCode, raw, err)
+			}
+			if tc.status != 200 {
+				continue
+			}
+			doc, err := importTextParsers[format](string(raw))
+			if err != nil {
+				t.Fatal(err)
+			}
+			tasks, ok := jsGet(doc, "tasks").([]any)
+			if !ok || len(tasks) != 1 {
+				t.Fatalf("expected one re-importable card: %v", doc)
+			}
+			got, _ := jsGet(tasks[0], "custom_fields").(jsObject)
+			if !slices.Equal(got, tc.want) {
+				t.Fatalf("fields=%s: re-imported fields %v, want %v", tc.fields, got, tc.want)
+			}
+			if tc.fields == "description" && (strings.Contains(string(raw), "Ready") || strings.Contains(string(raw), "Budget")) {
+				t.Fatal("unselected field definition leaked")
+			}
 		}
 	}
 }
@@ -905,5 +907,17 @@ func TestVikunjaExportCustomFields(t *testing.T) {
 		if len(projects) != 1 || !slices.Equal(projects[0].Tasks, []task{want}) {
 			t.Fatalf("fields=%s: exported projects %+v, want task %+v", fields, projects, want)
 		}
+	}
+}
+
+func TestObsidianExportPriorityAndMultilineField(t *testing.T) {
+	d := extBoard{Items: []extItem{{
+		ListTitle: "To do", Title: "Card",
+		CustomFields: jsObject{{"Priority", "High"}, {"Note", "First\r\n## Second"}},
+	}}}
+	raw := formatObsidianKanban(d)
+	if !strings.Contains(raw, "- [ ] Card ⏫\n    Note:: First ## Second\n") ||
+		strings.Contains(raw, "Priority::") {
+		t.Fatalf("unexpected priority or field layout: %s", raw)
 	}
 }

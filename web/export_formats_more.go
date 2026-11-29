@@ -248,12 +248,26 @@ func formatObsidianKanban(d extBoard) string {
 			if i.EndAt != "" {
 				parts = append(parts, "✅ "+obsidianDay(i.EndAt))
 			}
+			priority, _ := jsGet(i.CustomFields, "Priority").(string)
+			for _, candidate := range obsidianPriority {
+				if candidate.Name == priority {
+					parts = append(parts, candidate.Emoji)
+					break
+				}
+			}
 			box := " "
 			if done {
 				box = "x"
 			}
 			out.WriteString("- [" + box + "] " + strings.Join(parts, " ") + "\n")
 			body := dropLastEmpty(jsLines(i.Description))
+			for _, field := range i.CustomFields {
+				if field.Key != "Priority" {
+					name := strings.Join(jsLines(field.Key), " ")
+					value := strings.Join(jsLines(cdString(field.Value)), " ")
+					body = append(body, name+":: "+value)
+				}
+			}
 			for _, c := range i.Checklists {
 				for _, x := range c.Items {
 					b := " "
