@@ -263,7 +263,7 @@ func (s *Server) createCustomFieldPage(w http.ResponseWriter, r *http.Request, u
 		http.Error(w, err.Error(), http.StatusInternalServerError)
 		return
 	}
-	s.activity(r.Context(), u.ID, "createCustomField", bson.M{"boardId": b.ID, "customFieldId": id})
+	s.activity(r.Context(), u.ID, "createCustomField", bson.M{"boardId": b.ID, "customFieldId": id, "customFieldName": name})
 	s.hub.publishFrom(b.ID, "board-changed", r.Header.Get("X-Weddy-Page"))
 	to := "/b/" + b.ID + "/" + b.Slug
 	var c Card
