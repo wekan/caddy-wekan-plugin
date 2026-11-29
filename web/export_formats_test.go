@@ -1291,3 +1291,28 @@ func TestLinearPlanningExportAndReimport(t *testing.T) {
 		t.Fatalf("reimported planning: %v", doc)
 	}
 }
+
+func TestPivotalPlanningExportAndReimport(t *testing.T) {
+	d := extBoard{
+		Sprints: []map[string]any{
+			{"_id": "cancelled", "state": "cancelled"},
+			{"_id": "current", "state": "planned", "plannedEnd": time.Date(2026, 11, 20, 0, 0, 0, 0, time.UTC)},
+		},
+		Items: []extItem{
+			{Title: "Assigned", SprintID: "current", CustomFields: jsObject{{"Story points", int32(0)}}},
+			{Title: "Excluded", SprintID: "cancelled"},
+		},
+	}
+	doc, err := parsePivotalCsv(formatPivotalCsv(d))
+	if err != nil {
+		t.Fatal(err)
+	}
+	sprints, _ := jsGet(doc, "pivotal_sprints").([]any)
+	tasks, _ := jsGet(doc, "tasks").([]any)
+	if len(sprints) != 1 || len(tasks) != 2 ||
+		jsGet(sprints[0], "plannedEnd") != "2026-11-20T00:00:00.000Z" ||
+		jsGet(tasks[0], "pivotal_iteration") != "1" || jsGet(tasks[1], "pivotal_iteration") != nil ||
+		jsGet(jsGet(tasks[0], "custom_fields"), "Story points") != float64(0) {
+		t.Fatalf("reimported planning: %v", doc)
+	}
+}

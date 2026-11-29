@@ -683,11 +683,29 @@ func formatPivotalCsv(d extBoard) string {
 		}
 		return out
 	}
+	type iteration struct{ number, start, end string }
+	iterations := map[string]iteration{}
+	for _, sprint := range d.Sprints {
+		if strOf(sprint["state"]) != "cancelled" {
+			iterations[strOf(sprint["_id"])] = iteration{
+				strconv.Itoa(len(iterations) + 1),
+				monthDayYear(isoDate(sprint["plannedStart"])),
+				monthDayYear(isoDate(sprint["plannedEnd"])),
+			}
+		}
+	}
+	hasIterations := false
 	nOwners, nComments, nTasks := 1, 0, 0
 	for _, i := range d.Items {
+		hasIterations = hasIterations || iterations[i.SprintID].number != ""
 		nOwners, nComments, nTasks = max(nOwners, len(owners(i))), max(nComments, len(comments(i))), max(nTasks, len(tasks(i)))
 	}
-	header := append(append(append([]string{}, pivotalColumns...), repeatCells("Owned By", nOwners)...), repeatCells("Comment", nComments)...)
+	header := append([]string{}, pivotalColumns...)
+	if hasIterations {
+		header = append(header, "Iteration", "Iteration Start", "Iteration End")
+	}
+	header = append(header, repeatCells("Owned By", nOwners)...)
+	header = append(header, repeatCells("Comment", nComments)...)
 	for k := 0; k < nTasks; k++ {
 		header = append(header, "Task", "Task Status")
 	}
@@ -750,7 +768,11 @@ func formatPivotalCsv(d extBoard) string {
 			raw = jsGet(i.CustomFields, "Estimate")
 		}
 		if raw != nil {
-			if fraction, ok := jsToNumber(raw); ok && !isInf(fraction) {
+			fraction, ok := toFloat(raw)
+			if !ok {
+				fraction, ok = jsToNumber(raw)
+			}
+			if ok && fraction >= 0 && !isInf(fraction) {
 				points = jsNumber(fraction)
 			}
 		}
@@ -759,6 +781,10 @@ func formatPivotalCsv(d extBoard) string {
 			priority = ""
 		}
 		row := []string{title, strings.Join(rest, ", "), typ, points, priority, state, monthDayYear(i.CreatedAt), accepted, deadline, requested, i.Description}
+		if hasIterations {
+			iteration := iterations[i.SprintID]
+			row = append(row, iteration.number, iteration.start, iteration.end)
+		}
 		owned := owners(i)
 		row = append(append(row, owned...), repeatCells("", nOwners-len(owned))...)
 		said := comments(i)
