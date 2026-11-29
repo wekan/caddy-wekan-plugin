@@ -629,6 +629,14 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
       el.setAttribute('aria-checked', String(on));
     }, csFail).finally(function () { delete el.dataset.saving; });
   });
+  document.addEventListener('keydown', function (event) {
+    if (event.key !== ' ' || !event.target.matches('.js-checklist-item[aria-readonly="false"]')) return;
+    var toggle = event.target.querySelector('form.js-toggle-checklist-item button[type="submit"]');
+    if (!toggle) return;
+    event.preventDefault();
+    if (!event.repeat) toggle.click();
+  });
+
   var checklistAudio;
   document.addEventListener('submit', function (event) {
     var form = event.target;
