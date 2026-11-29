@@ -727,6 +727,16 @@ func TestCardMembersFromThePage(t *testing.T) {
 	if code := toggle(bc, bob.ID); code != 403 {
 		t.Fatalf("negative: a read-only member: %d", code)
 	}
+	if _, err := w.db.Collection("boards").UpdateOne(ctx, bson.M{"_id": b.ID}, bson.M{"$set": bson.M{
+		"allowsLabels": false, "allowsMembers": false,
+	}}); err != nil {
+		t.Fatal(err)
+	}
+	_, html = get(t, ann, w.srv.URL+"/b/"+b.ID+"/"+b.Slug+"/"+c.ID)
+	if strings.Contains(html, `data-card-section="labels"`) || strings.Contains(html, "card-details-item-members") ||
+		!strings.Contains(html, `data-card-section="members"`) || !strings.Contains(html, "card-details-item-requested-by") {
+		t.Fatal("hiding labels and members should preserve requested-by")
+	}
 }
 
 // Votes and watching from the card details and the board header, as WeKan.

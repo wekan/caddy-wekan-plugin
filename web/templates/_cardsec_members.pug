@@ -1,10 +1,11 @@
 //- The opened card's members section (card_sections.go), called with the page's data.
-.card-details-item.card-details-item-members
-  h3.card-details-item-title {{t $.L "members"}}
-  each mem in .CardMembers
-    span.card-member.js-member(data-user="{{.ID}}") {{.Username}}
-  if $.CanEdit
-    a.card-details-item-add-button.js-add-members(href="#", title="{{t $.L `add-members`}}", aria-label="{{t $.L `add-members`}}") +
+if .CardMembersEnabled
+  .card-details-item.card-details-item-members
+    h3.card-details-item-title {{t $.L "members"}}
+    each mem in .CardMembers
+      span.card-member.js-member(data-user="{{.ID}}") {{.Username}}
+    if $.CanEdit
+      a.card-details-item-add-button.js-add-members(href="#", title="{{t $.L `add-members`}}", aria-label="{{t $.L `add-members`}}") +
 //- WeKan's Requested By and Assigned By: free text, Edit or Add.
 each p in .People
   .card-details-item.card-details-item-name(class="card-details-item-{{.Label}}")
