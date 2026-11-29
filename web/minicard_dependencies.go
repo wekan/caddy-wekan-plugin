@@ -6,6 +6,7 @@ import (
 	"regexp"
 	"slices"
 	"strconv"
+	"strings"
 
 	"go.mongodb.org/mongo-driver/v2/bson"
 	"go.mongodb.org/mongo-driver/v2/mongo/options"
@@ -206,7 +207,7 @@ func (s *Server) annotateMinicardSources(ctx context.Context, board *Board, view
 				if values, ok := raw["customFields"].(bson.A); ok && len(values) > 0 {
 					onCard, _ := s.cardCustomFields(ctx, input.board, viewer, raw, show.dateFormat)
 					for _, field := range onCard {
-						if field.ShowOnMinicard && field.Set && (field.Type == "checkbox" || field.Text != "") {
+						if field.ShowOnMinicard && field.Set && (field.Type == "checkbox" || strings.TrimSpace(field.Text) != "") {
 							card.MinicardFields = append(card.MinicardFields, field)
 						}
 					}
