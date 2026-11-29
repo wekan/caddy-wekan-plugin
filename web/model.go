@@ -489,6 +489,8 @@ type Card struct {
 	MinicardLabels                    []Label             `bson:"-" json:"-"`
 	MinicardLabelsAbove               bool                `bson:"-" json:"-"`
 	MinicardLabelText                 bool                `bson:"-" json:"-"`
+	minicardListRequested             bool                `bson:"-" json:"-"`
+	MinicardListName                  string              `bson:"-" json:"-"`
 	MinicardSwimlaneName              string              `bson:"-" json:"-"`
 	MinicardCanShowMenu               bool                `bson:"-" json:"-"`
 	MinicardCanCollapse               bool                `bson:"-" json:"-"`

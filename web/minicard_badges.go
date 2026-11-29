@@ -62,6 +62,8 @@ func (s *Server) annotateMinicards(ctx context.Context, b *Board, viewer *User, 
 	_ = s.db.Collection("settings").FindOne(ctx, bson.M{},
 		options.FindOne().SetProjection(bson.M{"cardFieldStates": 1})).Decode(&site)
 	fields := asM(site["cardFieldStates"])
+	showLists := boardFlag(board, "allowsShowListsOnMinicard", false)
+	allowIndividualList := boardFlag(fields, "listTitle", true)
 	allowMenu := boardFlag(fields, "minicardMenu", true) && boardFlag(board, "allowsMinicardMenu", true)
 	allowCollapse := boardFlag(fields, "collapse", true) && boardFlag(board, "allowsMinicardCollapse", true)
 	showCover := boardFlag(board, "allowsCoverAttachmentOnMinicard", true)
@@ -225,6 +227,9 @@ func (s *Server) annotateMinicards(ctx context.Context, b *Board, viewer *User, 
 				c := &lanes[i].Lists[j].Cards[k]
 				c.MinicardChecklists = checklists[c.ID].shown
 				c.MinicardChecklistCount = checklists[c.ID].count
+				if showLists || (allowIndividualList && c.minicardListRequested) {
+					c.MinicardListName = lanes[i].Lists[j].Title
+				}
 				c.MinicardSides = sidesOfMinicard(board, c, dateFormat)
 				if p, ok := names[c.minicardCreatorID]; ok {
 					if id := c.minicardPeoplePublicBoard; id != "" && strings.HasPrefix(p.Avatar, "/cdn/storage/avatars/") {

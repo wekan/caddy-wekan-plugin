@@ -1660,6 +1660,11 @@
                                         | {{.Initials}}
                                   if $c.MinicardRequestedBy
                                     span {{$c.MinicardRequestedBy}}
+                            else if eq .Key "showLists"
+                              if $c.MinicardListName
+                                .minicard-list-name
+                                  i.fa.fa-list
+                                  |  {{$c.MinicardListName}}
                             else if eq .Key "swimlaneName"
                               if $c.MinicardSwimlaneName
                                 .minicard-swimlane-name

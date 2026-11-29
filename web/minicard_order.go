@@ -19,7 +19,7 @@ var minicardPartOf = map[string]string{
 	"scrumSprint": "scrum", "scrumPastSprints": "scrum", "scrumRelease": "scrum", "scrumAcceptanceCriteria": "scrum",
 	"scrumBacklogRank": "scrum", "scrumIssueType": "issueType",
 	"receivedDate": "dates", "startDate": "dates", "dueDate": "dates", "endDate": "dates",
-	"swimlaneName": "swimlaneName", "customFields": "customFields", "labels": "labels", "location": "location", "assignee": "assignee", "members": "members", "requestedBy": "requestedBy", "assignedBy": "assignedBy",
+	"showLists": "showLists", "swimlaneName": "swimlaneName", "customFields": "customFields", "labels": "labels", "location": "location", "assignee": "assignee", "members": "members", "requestedBy": "requestedBy", "assignedBy": "assignedBy",
 	"spentTime": "spentTime", "textNotes": "textNotes", "attachments": "attachments", "attachmentCount": "attachmentCount", "creator": "creator", "dependencies": "dependencies", "cardSortingByNumber": "cardSortingByNumber", "subtasks": "subtasks", "checklists": "checklists", "checklistCount": "checklistCount", "stickers": "stickers", "poker": "poker", "vote": "vote", "commentCount": "commentCount", "comments": "comments", "activities": "activities", "descriptionText": "descriptionBadge",
 }
 

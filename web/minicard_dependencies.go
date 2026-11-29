@@ -45,6 +45,7 @@ type minicardDependencyBadge struct {
 type minicardDependencyCard struct {
 	ID           string   `bson:"_id"`
 	LabelIDs     []string `bson:"labelIds"`
+	ShowList     bool     `bson:"showListOnMinicard"`
 	SwimlaneID   string   `bson:"swimlaneId"`
 	BoardID      string   `bson:"boardId"`
 	Assignees    []string `bson:"assignees"`
@@ -93,7 +94,7 @@ func (s *Server) minicardDependencyCards(ctx context.Context, ids bson.A) map[st
 		return cards
 	}
 	cur, err := s.db.Collection("cards").Find(ctx, bson.M{"_id": dbIn(ids), "archived": bson.M{"$ne": true}, "deletedAt": nil},
-		options.Find().SetProjection(bson.M{"boardId": 1, "swimlaneId": 1, "labelIds": 1, "assignees": 1, "cardNumber": 1, "userId": 1, "requestedBy": 1, "requesters": 1, "assignedBy": 1, "assigners": 1, "spentTime": 1, "isOvertime": 1, "vote": 1, "poker": 1, "stickers": 1, "cardDependencies": 1}))
+		options.Find().SetProjection(bson.M{"boardId": 1, "swimlaneId": 1, "showListOnMinicard": 1, "labelIds": 1, "assignees": 1, "cardNumber": 1, "userId": 1, "requestedBy": 1, "requesters": 1, "assignedBy": 1, "assigners": 1, "spentTime": 1, "isOvertime": 1, "vote": 1, "poker": 1, "stickers": 1, "cardDependencies": 1}))
 	if err != nil {
 		return cards
 	}
@@ -183,6 +184,7 @@ func (s *Server) annotateMinicardSources(ctx context.Context, board *Board, view
 		hours, overtime := card.minicardHours, card.MinicardOvertime
 		if card.Type == "cardType-linkedCard" {
 			source := sources[card.minicardLinkedID]
+			card.minicardListRequested = false
 			sourceBoard := boards[source.BoardID]
 			if !source.readable(sourceBoard, viewer) {
 				continue
@@ -201,6 +203,7 @@ func (s *Server) annotateMinicardSources(ctx context.Context, board *Board, view
 			requesters = source.Requesters
 			sourceID = source.ID
 			laneID = source.SwimlaneID
+			card.minicardListRequested = source.ShowList
 			labelIDs = source.LabelIDs
 			hours, overtime = source.SpentHours, source.Overtime == true
 		}
