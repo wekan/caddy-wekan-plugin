@@ -325,18 +325,24 @@ func (s *Server) deleteChecklistItemPage(w http.ResponseWriter, r *http.Request,
 	if !ok {
 		return
 	}
-	itemID := docString(it, "_id")
-	result, err := s.deleteOneRecorded(r.Context(), u.ID, "checklistItem", bson.M{"_id": eq(itemID), "cardId": eq(c.ID), "checklistId": eq(docString(cl, "_id"))})
-	if err != nil {
+	if err := s.deleteChecklistItem(r.Context(), u.ID, c, it); err != nil {
 		http.Error(w, err.Error(), http.StatusInternalServerError)
 		return
 	}
-	if result.DeletedCount > 0 {
-		s.activity(r.Context(), u.ID, "removedChecklistItem", bson.M{"boardId": b.ID, "cardId": c.ID,
-			"listId": c.ListID, "swimlaneId": c.SwimlaneID, "checklistId": docString(cl, "_id"),
-			"checklistItemId": itemID, "checklistItemName": docString(it, "title")})
-	}
 	s.backToCard(w, r, b, c)
+}
+
+func (s *Server) deleteChecklistItem(ctx context.Context, actorID string, c *Card, item bson.M) error {
+	itemID, checklistID := docString(item, "_id"), docString(item, "checklistId")
+	result, err := s.deleteOneRecorded(ctx, actorID, "checklistItem", bson.M{
+		"_id": eq(itemID), "cardId": eq(c.ID), "checklistId": eq(checklistID),
+	})
+	if err == nil && result.DeletedCount > 0 {
+		s.activity(ctx, actorID, "removedChecklistItem", bson.M{"boardId": c.BoardID, "cardId": c.ID,
+			"listId": c.ListID, "swimlaneId": c.SwimlaneID, "checklistId": checklistID,
+			"checklistItemId": itemID, "checklistItemName": docString(item, "title")})
+	}
+	return err
 }
 
 // checklistDestination is copyAndMoveChecklist's choice: a card the user may

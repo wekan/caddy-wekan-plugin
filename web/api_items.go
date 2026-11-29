@@ -150,11 +150,16 @@ func (s *Server) apiDeleteChecklistItem(w http.ResponseWriter, r *http.Request, 
 	if it == nil {
 		return
 	}
-	if s.refuseInList(r.Context(), b, s.listOfCard(r.Context(), docString(it, "cardId")), u, "write", "rest:checklist-item") {
+	var card Card
+	if s.db.Collection("cards").FindOne(r.Context(), bson.M{"_id": eq(docString(it, "cardId")), "boardId": b.ID, "deletedAt": nil}).Decode(&card) != nil {
+		apiError(w, http.StatusNotFound, "Card not found")
+		return
+	}
+	if s.refuseInList(r.Context(), b, card.ListID, u, "write", "rest:checklist-item") {
 		apiError(w, http.StatusForbidden, "Forbidden")
 		return
 	}
-	if _, err := s.deleteOneRecorded(r.Context(), u.ID, "checklistItem", bson.M{"_id": it["_id"]}); err != nil {
+	if err := s.deleteChecklistItem(r.Context(), u.ID, &card, it); err != nil {
 		apiError(w, http.StatusInternalServerError, err.Error())
 		return
 	}
