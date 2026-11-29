@@ -27,16 +27,17 @@ type cardFieldItem struct {
 }
 
 type cardFieldRow struct {
-	ID, Name, Type, Title string
-	Set                   bool
-	Text                  string // the value as it is shown
-	Edit                  string // the value as its editor holds it
-	Checked               bool
-	Date                  dueDate
-	Items                 []cardFieldItem
-	Strings               []string // a string template's items
-	Editable              bool
-	OnCard                bool
+	ID, Name, Type, Title             string
+	Set                               bool
+	Text                              string // the value as it is shown
+	Edit                              string // the value as its editor holds it
+	Checked                           bool
+	Date                              dueDate
+	Items                             []cardFieldItem
+	Strings                           []string // a string template's items
+	Editable                          bool
+	OnCard                            bool
+	ShowOnMinicard, ShowMinicardLabel bool
 }
 
 // cardFieldDefinitions are the board's fields this member may see on a card
@@ -151,7 +152,8 @@ func (s *Server) cardCustomFields(ctx context.Context, b *Board, u *User, raw bs
 	}
 	for _, d := range defs {
 		id, name, typ := docString(d, "_id"), docString(d, "name"), docString(d, "type")
-		row := cardFieldRow{ID: id, Name: name, Type: typ, OnCard: has[id]}
+		row := cardFieldRow{ID: id, Name: name, Type: typ, OnCard: has[id],
+			ShowOnMinicard: boardFlag(d, "showOnCard", true), ShowMinicardLabel: d["showLabelOnMiniCard"] == true}
 		all = append(all, row)
 		if !has[id] {
 			continue

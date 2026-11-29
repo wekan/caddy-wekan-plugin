@@ -104,7 +104,13 @@ func minicardBoardPeople(board *Board, value any) []string {
 
 type minicardSourceSettings struct {
 	dependencies, number, creator, attachments, attachmentCount, spentTime, assignedBy, requestedBy, commentCount, swimlaneName bool
-	linkedCard, labels, labelsAbove, labelText                                                                                  bool
+	linkedCard, labels, labelsAbove, labelText, customFields                                                                    bool
+	dateFormat                                                                                                                  string
+}
+
+func (show minicardSourceSettings) hasSourceFields() bool {
+	show.dateFormat = ""
+	return show != (minicardSourceSettings{})
 }
 
 func (s *Server) annotateMinicardSources(ctx context.Context, board *Board, viewer *User, cards []*Card, show minicardSourceSettings) {
@@ -192,6 +198,20 @@ func (s *Server) annotateMinicardSources(ctx context.Context, board *Board, view
 		if show.requestedBy {
 			card.MinicardRequestedBy = requestedBy
 			card.minicardRequesterIDs = minicardBoardPeople(input.board, requesters)
+		}
+		if show.customFields {
+			var raw bson.M
+			filter := bson.M{"_id": eq(sourceID), "boardId": input.board.ID}
+			if s.db.Collection("cards").FindOne(ctx, filter).Decode(&raw) == nil {
+				if values, ok := raw["customFields"].(bson.A); ok && len(values) > 0 {
+					onCard, _ := s.cardCustomFields(ctx, input.board, viewer, raw, show.dateFormat)
+					for _, field := range onCard {
+						if field.ShowOnMinicard && field.Set && (field.Type == "checkbox" || field.Text != "") {
+							card.MinicardFields = append(card.MinicardFields, field)
+						}
+					}
+				}
+			}
 		}
 		if show.labels {
 			card.MinicardLabelsAbove, card.MinicardLabelText = show.labelsAbove, show.labelText

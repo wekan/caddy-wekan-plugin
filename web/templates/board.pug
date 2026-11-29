@@ -1657,6 +1657,18 @@
                                 .minicard-swimlane-name
                                   i.fa.fa-list-alt
                                   |  {{$c.MinicardSwimlaneName}}
+                            else if eq .Key "customFields"
+                              if $c.MinicardFields
+                                .minicard-custom-fields
+                                  each field in $c.MinicardFields
+                                    .minicard-custom-field
+                                      if .ShowMinicardLabel
+                                        span.minicard-custom-field-item {{.Name}}
+                                      span.minicard-custom-field-item
+                                        if eq .Type "checkbox"
+                                          i.fa.minicard-custom-field-checkbox-icon(class="{{if .Checked}}fa-check-circle minicard-custom-field-checkbox-true{{else}}fa-times-circle minicard-custom-field-checkbox-false{{end}}", title="{{if .Checked}}{{t $.L `yes`}}{{else}}{{t $.L `no`}}{{end}}")
+                                        else
+                                          | {{viewer .Text $.TextPolicy}}
                             else if eq .Key "labels"
                               if and $c.MinicardLabels (not $c.MinicardLabelsAbove)
                                 .minicard-labels

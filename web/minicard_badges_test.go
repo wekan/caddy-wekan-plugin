@@ -159,3 +159,44 @@ func TestMinicardCoverSetting(t *testing.T) {
 		t.Fatal("the Minicard setting should hide the cover")
 	}
 }
+
+func TestMinicardCustomFields(t *testing.T) {
+	w := newTestWeKan(t)
+	ctx := context.Background()
+	w.seedUser(t, "ann", "pw")
+	rb := newRESTBoard(t, w, login(t, w, "ann"), "Mini")
+	field, empty := randomID(), randomID()
+	if _, err := w.db.Collection("customFields").InsertMany(ctx, []bson.M{
+		{"_id": field, "boardIds": bson.A{rb.ID}, "name": "Preview name", "type": "text", "showOnCard": true, "showLabelOnMiniCard": true},
+		{"_id": empty, "boardIds": bson.A{rb.ID}, "name": "Empty field", "type": "text", "showOnCard": true, "showLabelOnMiniCard": true},
+	}); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := w.db.Collection("cards").UpdateOne(ctx, bson.M{"_id": rb.Card}, bson.M{"$set": bson.M{"customFields": bson.A{
+		bson.M{"_id": field, "value": "Filled value"}, bson.M{"_id": empty, "value": ""},
+	}}}); err != nil {
+		t.Fatal(err)
+	}
+	client := w.client(t)
+	body(t, w.signIn(t, client, "ann", "pw"))
+	url := w.srv.URL + "/b/" + rb.ID + "/mini"
+	_, html := get(t, client, url)
+	if strings.Contains(html, "minicard-custom-fields") {
+		t.Fatal("custom fields are disabled by default")
+	}
+	if _, err := w.db.Collection("boards").UpdateOne(ctx, bson.M{"_id": rb.ID},
+		bson.M{"$set": bson.M{"allowsCustomFieldsOnMinicard": true}}); err != nil {
+		t.Fatal(err)
+	}
+	_, html = get(t, client, url)
+	at := strings.Index(html, `class="minicard-custom-fields"`)
+	if at < 0 {
+		t.Fatal("missing custom fields block")
+	}
+	preview := html[at:]
+	preview = strings.SplitN(preview, `class="minicard-wrapper`, 2)[0]
+	if !strings.Contains(preview, "Filled value") || !strings.Contains(preview, "Preview name") ||
+		strings.Contains(preview, `class="minicard-custom-field-item">Empty field`) {
+		t.Fatal("only the filled custom field and its requested label should appear")
+	}
+}

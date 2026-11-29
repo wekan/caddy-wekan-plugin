@@ -93,6 +93,8 @@ func (s *Server) annotateMinicards(ctx context.Context, b *Board, viewer *User, 
 	}
 	s.fillCardsExtras(ctx, all)
 	show := minicardSourceSettings{
+		customFields:    viewer != nil && boardFlag(board, "allowsCustomFieldsOnMinicard", false),
+		dateFormat:      dateFormat,
 		linkedCard:      boardFlag(board, "allowsLinkedCardOnMinicard", true),
 		labels:          minicardFlag(board, "allowsLabelsOnMinicard", "allowsLabels", true),
 		labelsAbove:     boardFlag(board, "labelsAboveTitleOnMinicard", false),
@@ -111,7 +113,7 @@ func (s *Server) annotateMinicards(ctx context.Context, b *Board, viewer *User, 
 	if viewer != nil {
 		show.labelText = labelTextShown(viewer.Profile.ShowLabelTextOverride, board["showLabelText"])
 	}
-	if show != (minicardSourceSettings{}) {
+	if show.hasSourceFields() {
 		s.annotateMinicardSources(ctx, b, viewer, all, show)
 	}
 	if show.creator || show.assignedBy || show.requestedBy {
