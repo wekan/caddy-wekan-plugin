@@ -246,7 +246,7 @@ func (s *Server) methodMoveBoardObjects(r *http.Request, u *User, args []json.Ra
 		fields["modifiedAt"] = now
 		_, _ = s.db.Collection(coll).UpdateOne(ctx, bson.M{"_id": eq(id)}, bson.M{"$set": fields})
 	}
-	moveCard := func(card bson.M, laneID, listID string) error {
+	moveCard := func(card bson.M, laneID, listID string, notify bool) error {
 		if docString(card, "boardId") != destBoard.ID {
 			var from Board
 			if s.db.Collection("boards").FindOne(ctx, bson.M{"_id": eq(docString(card, "boardId"))}).Decode(&from) != nil {
@@ -259,8 +259,14 @@ func (s *Server) methodMoveBoardObjects(r *http.Request, u *User, args []json.Ra
 			set("cards", docString(card, "_id"), bson.M{"sort": sortWas})
 			return nil
 		}
-		_, err := s.cardsUpdateOne(ctx, u.ID, bson.M{"_id": eq(docString(card, "_id"))},
+		result, err := s.cardsUpdateOne(ctx, u.ID, bson.M{"_id": eq(docString(card, "_id")),
+			"boardId": destBoard.ID, "swimlaneId": card["swimlaneId"], "listId": card["listId"]},
 			bson.M{"$set": bson.M{"swimlaneId": laneID, "listId": listID, "modifiedAt": now}})
+		oldList, oldLane := docString(card, "listId"), docString(card, "swimlaneId")
+		if err == nil && notify && result.ModifiedCount > 0 && (oldList != listID || oldLane != laneID) {
+			s.activity(ctx, u.ID, "moveCard", bson.M{"boardId": destBoard.ID, "cardId": card["_id"], "cardTitle": card["title"],
+				"listId": listID, "swimlaneId": laneID, "oldListId": oldList, "oldSwimlaneId": oldLane})
+		}
 		return err
 	}
 	cardsWhere := func(filter bson.M) []bson.M {
@@ -296,7 +302,7 @@ func (s *Server) methodMoveBoardObjects(r *http.Request, u *User, args []json.Ra
 						mapping[listID] = docString(l, "_id")
 					}
 				}
-				if err := moveCard(card, lane.ID, mapping[listID]); err != nil {
+				if err := moveCard(card, lane.ID, mapping[listID], false); err != nil {
 					return nil, err
 				}
 			}
@@ -312,7 +318,7 @@ func (s *Server) methodMoveBoardObjects(r *http.Request, u *User, args []json.Ra
 	for _, l := range grouped["list"] {
 		set("lists", l.ID, bson.M{"boardId": destBoard.ID, "swimlaneId": dest["swimlane"].ID})
 		for _, card := range cardsWhere(bson.M{"boardId": src.ID, "listId": eq(l.ID)}) {
-			if err := moveCard(card, dest["swimlane"].ID, l.ID); err != nil {
+			if err := moveCard(card, dest["swimlane"].ID, l.ID, false); err != nil {
 				return nil, err
 			}
 		}
@@ -320,7 +326,7 @@ func (s *Server) methodMoveBoardObjects(r *http.Request, u *User, args []json.Ra
 	for _, c := range grouped["card"] {
 		var live bson.M
 		if s.db.Collection("cards").FindOne(ctx, bson.M{"_id": eq(c.ID)}).Decode(&live) == nil {
-			if err := moveCard(live, dest["swimlane"].ID, dest["list"].ID); err != nil {
+			if err := moveCard(live, dest["swimlane"].ID, dest["list"].ID, true); err != nil {
 				return nil, err
 			}
 		}
