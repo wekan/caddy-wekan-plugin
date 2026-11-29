@@ -1655,6 +1655,12 @@
                                       span.minicard-comment-icon
                                         i.fa.fa-comment-o
                                       span.minicard-comment-text {{.}}
+                            else if eq .Key "checklistCount"
+                              if $c.MinicardChecklistCount
+                                .badge(class="{{if and $c.MinicardChecklistCount.Total (eq $c.MinicardChecklistCount.Finished $c.MinicardChecklistCount.Total)}}is-finished{{end}}", title="{{t $.L `checklists`}}")
+                                  span.badge-icon
+                                    i.fa.fa-check-square-o
+                                  span.badge-text.check-list-text {{$c.MinicardChecklistCount.Finished}}/{{$c.MinicardChecklistCount.Total}}
                             else if eq .Key "checklists"
                               //- WeKan's minicardChecklist: a checklist its card shows on the
                                 minicard, its items done or not.

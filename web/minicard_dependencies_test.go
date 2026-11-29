@@ -164,3 +164,46 @@ func TestMinicardNumberUsesReadableSource(t *testing.T) {
 		t.Fatal("the minicard setting should override the legacy flag")
 	}
 }
+
+func TestMinicardChecklistCountIncludesHiddenItems(t *testing.T) {
+	w := newTestWeKan(t)
+	ctx := context.Background()
+	w.seedUser(t, "ann", "pw")
+	rb := newRESTBoard(t, w, login(t, w, "ann"), "Mini")
+	list := randomID()
+	unfinished := randomID()
+	if _, err := w.db.Collection("checklists").InsertOne(ctx, bson.M{
+		"_id": list, "cardId": rb.Card, "title": "Hidden checklist",
+	}); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := w.db.Collection("checklistItems").InsertMany(ctx, []bson.M{
+		{"_id": randomID(), "checklistId": list, "cardId": rb.Card, "isFinished": true},
+		{"_id": unfinished, "checklistId": list, "cardId": rb.Card},
+	}); err != nil {
+		t.Fatal(err)
+	}
+	client := w.client(t)
+	body(t, w.signIn(t, client, "ann", "pw"))
+	url := w.srv.URL + "/b/" + rb.ID + "/mini"
+	_, html := get(t, client, url)
+	if strings.Contains(html, "check-list-text") {
+		t.Fatal("expected the count badge to be hidden by default")
+	}
+	if _, err := w.db.Collection("boards").UpdateOne(ctx, bson.M{"_id": rb.ID},
+		bson.M{"$set": bson.M{"allowsChecklistCountBadgeOnMinicard": true}}); err != nil {
+		t.Fatal(err)
+	}
+	_, html = get(t, client, url)
+	if !strings.Contains(html, `check-list-text">1/2</span>`) || strings.Contains(html, "Hidden checklist") {
+		t.Fatal("expected the count to include the hidden checklist without showing its preview")
+	}
+	if _, err := w.db.Collection("checklistItems").UpdateOne(ctx, bson.M{"_id": unfinished},
+		bson.M{"$set": bson.M{"isFinished": true}}); err != nil {
+		t.Fatal(err)
+	}
+	_, html = get(t, client, url)
+	if !strings.Contains(html, `check-list-text">2/2</span>`) || !strings.Contains(html, `class="badge is-finished"`) {
+		t.Fatal("expected the completed count badge")
+	}
+}

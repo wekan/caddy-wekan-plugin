@@ -154,12 +154,13 @@ func (s *Server) annotateMinicards(ctx context.Context, b *Board, viewer *User, 
 			}
 		}
 	}
-	checklists := s.minicardChecklists(ctx, b, cardIDs)
+	checklists := s.minicardChecklists(ctx, cardIDs, boardFlag(board, "allowsChecklistCountBadgeOnMinicard", false))
 	for i := range lanes {
 		for j := range lanes[i].Lists {
 			for k := range lanes[i].Lists[j].Cards {
 				c := &lanes[i].Lists[j].Cards[k]
-				c.MinicardChecklists = checklists[c.ID]
+				c.MinicardChecklists = checklists[c.ID].shown
+				c.MinicardChecklistCount = checklists[c.ID].count
 				c.MinicardSides = sidesOfMinicard(board, c, dateFormat)
 				if p, ok := names[c.minicardCreatorID]; ok {
 					if id := c.minicardPeoplePublicBoard; id != "" && strings.HasPrefix(p.Avatar, "/cdn/storage/avatars/") {
@@ -221,10 +222,19 @@ type minicardChecklistItem struct {
 	IsFinished bool
 }
 
-// minicardChecklists are the board's checklists shown on their minicards
-// (showChecklistAtMinicard), by card, each with its items, by sort.
-func (s *Server) minicardChecklists(ctx context.Context, b *Board, cardIDs bson.A) map[string][]minicardChecklist {
-	out := map[string][]minicardChecklist{}
+type minicardChecklistCount struct {
+	Total, Finished int
+}
+
+type minicardChecklistSummary struct {
+	shown []minicardChecklist
+	count *minicardChecklistCount
+}
+
+// minicardChecklists returns expanded previews and counts using the same item
+// read. The count includes checklists and items hidden in the preview.
+func (s *Server) minicardChecklists(ctx context.Context, cardIDs bson.A, count bool) map[string]minicardChecklistSummary {
+	out := make(map[string]minicardChecklistSummary)
 	if len(cardIDs) == 0 {
 		return out
 	}
@@ -232,22 +242,35 @@ func (s *Server) minicardChecklists(ctx context.Context, b *Board, cardIDs bson.
 		ID          string `bson:"_id"`
 		CardID      string `bson:"cardId"`
 		Title       string `bson:"title"`
+		Shown       bool   `bson:"showChecklistAtMinicard"`
 		HideChecked bool   `bson:"hideCheckedChecklistItems"`
 		HideAll     bool   `bson:"hideAllChecklistItems"`
 	}
-	if cur, err := s.db.Collection("checklists").Find(ctx, bson.M{"cardId": dbIn(cardIDs), "showChecklistAtMinicard": true},
+	filter := bson.M{"cardId": dbIn(cardIDs)}
+	if !count {
+		filter["showChecklistAtMinicard"] = true
+	}
+	if cur, err := s.db.Collection("checklists").Find(ctx, filter,
 		options.Find().SetSort(bson.D{{Key: "sort", Value: 1}})); err == nil {
 		_ = cur.All(ctx, &lists)
 	}
-	if len(lists) == 0 {
-		return out
-	}
 	ids := bson.A{}
-	hideChecked := make(map[string]bool, len(lists))
+	owners := make(map[string]string, len(lists))
+	preview := make(map[string]bool, len(lists))
 	for _, l := range lists {
-		if !l.HideAll {
+		if count {
+			entry := out[l.CardID]
+			if entry.count == nil {
+				entry.count = &minicardChecklistCount{}
+				out[l.CardID] = entry
+			}
+			owners[l.ID] = l.CardID
+		}
+		if l.Shown && !l.HideAll {
+			preview[l.ID] = l.HideChecked
+		}
+		if count || (l.Shown && !l.HideAll) {
 			ids = append(ids, l.ID)
-			hideChecked[l.ID] = l.HideChecked
 		}
 	}
 	var items []struct {
@@ -256,19 +279,31 @@ func (s *Server) minicardChecklists(ctx context.Context, b *Board, cardIDs bson.
 		Title       string `bson:"title"`
 		IsFinished  bool   `bson:"isFinished"`
 	}
-	if cur, err := s.db.Collection("checklistItems").Find(ctx, bson.M{"checklistId": dbIn(ids)},
-		options.Find().SetSort(bson.D{{Key: "sort", Value: 1}})); err == nil {
-		_ = cur.All(ctx, &items)
+	if len(ids) > 0 {
+		if cur, err := s.db.Collection("checklistItems").Find(ctx, bson.M{"checklistId": dbIn(ids)},
+			options.Find().SetSort(bson.D{{Key: "sort", Value: 1}})); err == nil {
+			_ = cur.All(ctx, &items)
+		}
 	}
 	byList := map[string][]minicardChecklistItem{}
 	for _, it := range items {
-		if it.IsFinished && hideChecked[it.ChecklistID] {
-			continue
+		if owner, ok := owners[it.ChecklistID]; ok {
+			total := out[owner].count
+			total.Total++
+			if it.IsFinished {
+				total.Finished++
+			}
 		}
-		byList[it.ChecklistID] = append(byList[it.ChecklistID], minicardChecklistItem{it.ID, it.Title, it.IsFinished})
+		if hideChecked, shown := preview[it.ChecklistID]; shown && !(hideChecked && it.IsFinished) {
+			byList[it.ChecklistID] = append(byList[it.ChecklistID], minicardChecklistItem{it.ID, it.Title, it.IsFinished})
+		}
 	}
 	for _, l := range lists {
-		out[l.CardID] = append(out[l.CardID], minicardChecklist{ID: l.ID, Title: l.Title, Items: byList[l.ID]})
+		if l.Shown {
+			entry := out[l.CardID]
+			entry.shown = append(entry.shown, minicardChecklist{ID: l.ID, Title: l.Title, Items: byList[l.ID]})
+			out[l.CardID] = entry
+		}
 	}
 	return out
 }
