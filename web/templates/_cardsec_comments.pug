@@ -21,3 +21,7 @@ h3.card-details-item-title.js-toggle-card-section(data-section="comments", role=
           form(method="post", action="/b/{{$.Board.ID}}/cards/{{$.Card.ID}}/comments/{{.ID}}/edit", up-submit, up-target=".board-wrapper")
             textarea(name="comment", aria-label="{{t $.L `comment`}}", required) {{.Text}}
             button(type="submit") {{t $.L "save"}}
+        details.js-delete-comment
+          summary {{t $.L "delete"}}
+          form(method="post", action="/b/{{$.Board.ID}}/cards/{{$.Card.ID}}/comments/{{.ID}}/delete", up-submit, up-target=".board-wrapper")
+            button(type="submit") {{t $.L "deleteCommentPopup-title"}}

@@ -351,18 +351,48 @@ func (s *Server) apiDeleteComment(w http.ResponseWriter, r *http.Request, u *Use
 	if cm == nil || !s.mayChangeComment(w, r, u, b, cm, "delete") {
 		return
 	}
+	if !s.removeComment(w, r, b, u, cm) {
+		return
+	}
+	s.hub.publishFrom(b.ID, "board-changed", r.Header.Get("X-Weddy-Page"))
+	writeJSON(w, http.StatusOK, map[string]any{"_id": r.PathValue("card")}) // WeKan answers the card's id
+}
+
+func (s *Server) removeComment(w http.ResponseWriter, r *http.Request, b *Board, u *User, cm bson.M) bool {
 	result, err := s.deleteOneRecorded(r.Context(), u.ID, "comment", bson.M{"_id": cm["_id"], "boardId": b.ID, "cardId": cm["cardId"], "text": cm["text"]})
 	if err != nil {
 		apiError(w, http.StatusInternalServerError, err.Error())
-		return
+		return false
 	}
 	if result.DeletedCount == 0 {
 		apiError(w, http.StatusConflict, "Comment changed")
-		return
+		return false
 	}
 	s.commentChangeActivity(r, b, u, cm, "deleteComment", docString(cm, "text"))
-	s.hub.publishFrom(b.ID, "board-changed", r.Header.Get("X-Weddy-Page"))
-	writeJSON(w, http.StatusOK, map[string]any{"_id": r.PathValue("card")}) // WeKan answers the card's id
+	return true
+}
+
+func (s *Server) deleteCommentPage(w http.ResponseWriter, r *http.Request, u *User) {
+	b, err := s.boardFor(r.Context(), r.PathValue("board"), u)
+	if err != nil {
+		http.NotFound(w, r)
+		return
+	}
+	c := s.cardOnBoard(w, r, b)
+	if c == nil {
+		return
+	}
+	cm := s.commentOf(w, r, b)
+	if cm == nil {
+		return
+	}
+	if docString(cm, "userId") != u.ID || !b.WritableIn(r.Context(), s, u, "write", c) {
+		http.Error(w, "Forbidden", http.StatusForbidden)
+		return
+	}
+	if s.removeComment(w, r, b, u, cm) {
+		s.backToCard(w, r, b, c)
+	}
 }
 
 // apiArchiveCard is WeKan's archive and unarchive of one card: write access,
