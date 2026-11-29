@@ -1538,3 +1538,27 @@ func TestJiraVotesAndAffectedVersionsRoundTrip(t *testing.T) {
 		t.Fatalf("reimported votes or version labels: %v", tasks)
 	}
 }
+
+func TestJiraExportStandardPriorityLabels(t *testing.T) {
+	d := extBoard{Items: []extItem{
+		{CardID: "a", Labels: []string{"priority:High", "Bug"}},
+		{CardID: "b", Labels: []string{"priority:Low", "priority:High"}},
+		{CardID: "c", Labels: []string{"priority:Custom"}},
+	}}
+	raw := jsJSON(formatJira(d), "")
+	if bytes.Count(raw, []byte(`"priority":`)) != 1 ||
+		!bytes.Contains(raw, []byte(`"labels":["priority:High","Bug"],"priority":{"name":"High"}`)) {
+		t.Fatalf("native Jira priorities: %s", raw)
+	}
+	source, err := decodeJS(raw)
+	if err != nil {
+		t.Fatal(err)
+	}
+	doc, err := parseJira(source)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got := jsGet(importTasks(doc)[0], "tags"); !reflect.DeepEqual(got, []any{"priority:High", "Bug"}) {
+		t.Fatalf("reimported labels = %v", got)
+	}
+}

@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"math"
 	"regexp"
+	"slices"
 	"sort"
 	"strconv"
 	"strings"
@@ -316,14 +317,26 @@ func formatJira(d extBoard) any {
 		}
 		labels := []string{}
 		var affected []jsObject
+		var priorities []string
 		for _, label := range i.Labels {
 			if name, ok := strings.CutPrefix(label, "affects:"); ok && strings.TrimSpace(name) != "" {
 				affected = append(affected, jsObject{{"name", name}})
 			} else {
 				labels = append(labels, label)
+				if name, ok := strings.CutPrefix(label, "priority:"); ok {
+					switch name {
+					case "Highest", "High", "Medium", "Low", "Lowest", "Blocker", "Critical", "Major", "Minor", "Trivial":
+						if !slices.Contains(priorities, name) {
+							priorities = append(priorities, name)
+						}
+					}
+				}
 			}
 		}
 		f.set("labels", labels)
+		if len(priorities) == 1 {
+			f.set("priority", jsObject{{"name", priorities[0]}})
+		}
 		if len(affected) > 0 {
 			f.set("versions", affected)
 		}
