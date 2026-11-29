@@ -177,7 +177,8 @@ func (s *Server) validateScrumTargets(ctx context.Context, b *Board, board map[s
 			if field == "sprintId" {
 				refs = append(refs, ref{"card", "cards", bson.M{"boardId": eq(b.ID), "$or": bson.A{bson.M{"scrum.sprintId": eq(id)}, bson.M{"scrum.pastSprintIds": eq(id)}}}},
 					ref{"swimlane", "swimlanes", bson.M{"boardId": eq(b.ID), "scrum.sprintId": eq(id)}},
-					ref{"scrum-event", "scrumEvents", bson.M{"boardId": eq(b.ID), "sprintId": eq(id)}})
+					ref{"scrum-event", "scrumEvents", bson.M{"boardId": eq(b.ID), "sprintId": eq(id)}},
+					ref{"scrum-daily", "scrumDailySnapshots", bson.M{"boardId": eq(b.ID), "sprintId": eq(id)}})
 			} else {
 				refs = append(refs, ref{"card", "cards", bson.M{"boardId": eq(b.ID), "$or": bson.A{bson.M{"scrum.releaseId": eq(id)}, bson.M{"scrum.releaseIds": eq(id)}}}},
 					ref{"swimlane", "swimlanes", bson.M{"boardId": eq(b.ID), "scrum.releaseId": eq(id)}})

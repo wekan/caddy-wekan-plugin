@@ -52,7 +52,7 @@ var scrumRecordCollections = map[string]string{"sprint": "scrumSprints", "releas
 
 // scrumHistoryCollections are the record types of a Scrum History row.
 var scrumHistoryCollections = map[string]string{"board": "boards", "card": "cards", "list": "lists", "swimlane": "swimlanes",
-	"scrum-sprint": "scrumSprints", "scrum-release": "scrumReleases", "scrum-event": "scrumEvents"}
+	"scrum-sprint": "scrumSprints", "scrum-release": "scrumReleases", "scrum-event": "scrumEvents", "scrum-daily": "scrumDailySnapshots"}
 
 func scrumMetadataType(t string) bool {
 	return t == "board" || t == "card" || t == "list" || t == "swimlane"

@@ -875,10 +875,13 @@ func (s *Server) importIntoBoard(op *scrumOp, b *Board, board map[string]any, fi
 			return nil, err
 		}
 		startedAt := o["startedAt"].(time.Time)
-		if _, err := s.db.Collection("scrumDailySnapshots").InsertOne(ctx, bson.M{"_id": dailyObservationID(sid, startedAt, docString(o, "day")), // inserted, not a filter
-			"boardId": boardID, "sprintId": sid, "startedAt": startedAt, "day": o["day"], "capturedAt": o["capturedAt"], "snapshot": header, "consistency": "observed"}); err != nil {
+		doc := bson.M{"_id": dailyObservationID(sid, startedAt, docString(o, "day")),
+			"boardId": boardID, "sprintId": sid, "startedAt": startedAt, "day": o["day"], "capturedAt": o["capturedAt"], "snapshot": header,
+			"consistency": "observed", "revision": int32(1), "incarnation": randomID()}
+		if _, err := s.db.Collection("scrumDailySnapshots").InsertOne(ctx, doc); err != nil {
 			return nil, err
 		}
+		op.record("scrum-daily", nil, plain(doc).(map[string]any))
 	}
 	for _, cw := range cardWrites {
 		cur := cw["card"].(map[string]any)
