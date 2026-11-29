@@ -7,6 +7,11 @@ import (
 )
 
 var (
+	jiraWikiQuoteBlock    = regexp.MustCompile(`(?s)\{quote\}(.*?)\{quote\}`)
+	jiraWikiPanel         = regexp.MustCompile(`\{panel(?::[^}]*)?\}`)
+	jiraWikiRule          = regexp.MustCompile(`^\s*-{4,}\s*$`)
+	jiraWikiAutolink      = regexp.MustCompile(`(?i)\[((?:https?|ftp)://[^\[\]\s|]+|mailto:[^\[\]\s|]+)\]`)
+	jiraWikiInsert        = regexp.MustCompile(`(^|[^\w+])\+([^\s+](?:[^+\n]*[^\s+])?)\+($|[^\w+])`)
 	jiraWikiTableEdge     = regexp.MustCompile(`^\|\|?|\|\|?$`)
 	jiraWikiCellSeparator = regexp.MustCompile(`\|\|?`)
 	jiraWikiHeading       = regexp.MustCompile(`^\s*h([1-6])\.\s+(.*)$`)
@@ -68,6 +73,15 @@ func jiraWikiMarkdown(text string) string {
 		}
 		return keep(fence + body + fence)
 	})
+	text = jiraWikiQuoteBlock.ReplaceAllStringFunc(text, func(match string) string {
+		body := strings.Trim(jiraWikiQuoteBlock.FindStringSubmatch(match)[1], "\n")
+		lines := strings.Split(body, "\n")
+		for index, line := range lines {
+			lines[index] = strings.TrimRight("> "+line, " \t")
+		}
+		return "\n" + strings.Join(lines, "\n") + "\n"
+	})
+	text = jiraWikiPanel.ReplaceAllString(text, "\n")
 	links := func(line string) string {
 		return jiraWikiLink.ReplaceAllStringFunc(line, func(match string) string {
 			parts := jiraWikiLink.FindStringSubmatch(match)
@@ -87,11 +101,19 @@ func jiraWikiMarkdown(text string) string {
 	}
 	inline := func(line string) string {
 		line = links(line)
+		line = jiraWikiAutolink.ReplaceAllStringFunc(line, func(match string) string {
+			url := match[1 : len(match)-1]
+			if strings.HasPrefix(strings.ToLower(url), "mailto:") {
+				url = url[len("mailto:"):]
+			}
+			return keep("<" + url + ">")
+		})
 		line = jiraWikiMention.ReplaceAllString(line, "@${1}")
 		line = jiraWikiColor.ReplaceAllString(line, "")
 		for range 2 {
 			line = jiraWikiBold.ReplaceAllString(line, "${1}**${2}**${3}")
 			line = jiraWikiDelete.ReplaceAllString(line, "${1}~~${2}~~${3}")
+			line = jiraWikiInsert.ReplaceAllString(line, "${1}${2}${3}")
 		}
 		return jiraWikiBreak.ReplaceAllString(line, "  \n")
 	}
@@ -145,6 +167,8 @@ func jiraWikiMarkdown(text string) string {
 		flushTable()
 		prefix := ""
 		switch {
+		case jiraWikiRule.MatchString(line):
+			line = "---"
 		case jiraWikiHeading.MatchString(line):
 			parts := jiraWikiHeading.FindStringSubmatch(line)
 			prefix, line = strings.Repeat("#", int(parts[1][0]-'0'))+" ", parts[2]

@@ -43,3 +43,11 @@ func TestJiraWikiTable(t *testing.T) {
 		}
 	}
 }
+
+func TestJiraWikiBlocksAndAutolinks(t *testing.T) {
+	input := "{panel:title=Note}\n{quote}\n*Bold* +added+\n[mailto:alice@example.test]\n{quote}\n----\n[https://example.test]\n{panel}"
+	want := "> **Bold** added\n> <alice@example.test>\n\n---\n<https://example.test>"
+	if got := jiraWikiMarkdown(input); got != want {
+		t.Errorf("converted text = %q, want %q", got, want)
+	}
+}
