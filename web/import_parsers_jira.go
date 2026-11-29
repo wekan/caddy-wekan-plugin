@@ -279,6 +279,15 @@ func parseJira(data any) (jsObject, error) {
 	seenReleases := map[string]bool{}
 	categories := map[string]string{}
 	byKey, byID := map[string]string{}, map[string]string{}
+	standaloneKeys, standaloneIDs := map[string]bool{}, map[string]bool{}
+	for _, issue := range issues {
+		if key := strOf(jsGet(issue, "key")); key != "" {
+			standaloneKeys[key] = true
+		}
+		if id := jiraIssueID(jsGet(issue, "id")); id != "" {
+			standaloneIDs[id] = true
+		}
+	}
 	type rankedIssue struct {
 		index int
 		rank  string
@@ -552,9 +561,14 @@ func parseJira(data any) (jsObject, error) {
 		subtasks, _ := jsGet(fields, "subtasks").([]any)
 		items := []any{}
 		for _, subtask := range subtasks {
+			key := strOf(jsGet(subtask, "key"))
+			id := jiraIssueID(jsGet(subtask, "id"))
+			if standaloneKeys[key] || standaloneIDs[id] {
+				continue
+			}
 			details := jsGet(subtask, "fields")
 			title := strings.TrimSpace(strOf(jsGet(details, "summary")))
-			if key := strOf(jsGet(subtask, "key")); key != "" {
+			if key != "" {
 				title = strings.TrimSpace("[" + key + "] " + title)
 			}
 			if title == "" {
@@ -568,11 +582,15 @@ func parseJira(data any) (jsObject, error) {
 		}
 		files, _ := jsGet(fields, "attachment").([]any)
 		attachments := []any{}
-		for _, file := range files {
-			if _, ok := file.(jsObject); ok {
-				attachments = append(attachments, jsObject{{"name", strOf(jsGet(file, "filename"))},
-					{"url", strOf(jsGet(file, "content"))}})
+		for attachmentIndex, file := range files {
+			address := strOf(jsGet(file, "content"))
+			if !httpURL.MatchString(address) {
+				path := "/issues/" + strconv.Itoa(index) + "/fields/attachment/" + strconv.Itoa(attachmentIndex)
+				losses = append(losses, importUnsupportedObj(path, "an attachment with no HTTP or HTTPS download address"))
+				continue
 			}
+			attachments = append(attachments, jsObject{{"name", jsOr(strOf(jsGet(file, "filename")), "attachment")},
+				{"url", address}})
 		}
 		if len(attachments) > 0 {
 			task.set("attachments", attachments)

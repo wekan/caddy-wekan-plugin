@@ -112,3 +112,34 @@ func TestJiraImportRemoteLinks(t *testing.T) {
 		}
 	}
 }
+
+func TestJiraImportAttachmentLossAndSubtaskDeduplication(t *testing.T) {
+	source, err := decodeJS([]byte(`{"issues":[
+		{"key":"P-1","fields":{"attachment":[{"filename":"missing"},{"content":"https://example.test/file"}],
+			"subtasks":[{"key":"P-2"},{"id":"30"},{"key":"P-4","fields":{"summary":"Checklist only"}}]}},
+		{"key":"P-2","fields":{"parent":{"key":"P-1"}}},
+		{"id":"30","key":"P-3","fields":{"parent":{"key":"P-1"}}}
+	]}`))
+	if err != nil {
+		t.Fatal(err)
+	}
+	doc, err := parseJira(source)
+	if err != nil {
+		t.Fatal(err)
+	}
+	task := importTasks(doc)[0]
+	files, _ := jsGet(task, "attachments").([]any)
+	losses, _ := jsGet(doc, "unsupported").([]any)
+	if len(files) != 1 || jsGet(files[0], "name") != "attachment" ||
+		len(losses) != 1 || jsGet(losses[0], "path") != "/issues/0/fields/attachment/0" {
+		t.Fatalf("attachments: %v, losses: %v", files, losses)
+	}
+	lists, _ := jsGet(task, "checklists").([]any)
+	if len(lists) != 1 {
+		t.Fatalf("checklists = %v", lists)
+	}
+	items, _ := jsGet(lists[0], "items").([]any)
+	if len(items) != 1 || jsGet(items[0], "title") != "[P-4] Checklist only" {
+		t.Fatalf("checklist items = %v", items)
+	}
+}
