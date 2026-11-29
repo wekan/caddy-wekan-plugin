@@ -36,6 +36,20 @@ func TestMinicardAssigneesAndComments(t *testing.T) {
 	body(t, w.signIn(t, ann, "ann", "pw"))
 	boardURL := w.srv.URL + "/b/" + b.ID + "/" + b.Slug
 	_, html := get(t, ann, boardURL)
+	if strings.Contains(html, "check-list-sort") {
+		t.Error("sorting number is off by default")
+	}
+	_, _ = w.db.Collection("cards").UpdateOne(ctx, bson.M{"_id": c.ID}, bson.M{"$set": bson.M{"sort": 12.5}})
+	_, _ = w.db.Collection("boards").UpdateOne(ctx, bson.M{"_id": b.ID}, bson.M{"$set": bson.M{"allowsCardSortingByNumberOnMinicard": true}})
+	_, html = get(t, ann, boardURL)
+	if !strings.Contains(html, `check-list-sort">12.5</span>`) {
+		t.Error("expected the stored sorting number")
+	}
+	_, _ = w.db.Collection("boards").UpdateOne(ctx, bson.M{"_id": b.ID}, bson.M{"$set": bson.M{"allowsCardSortingByNumber": false}})
+	_, html = get(t, ann, boardURL)
+	if strings.Contains(html, "check-list-sort") {
+		t.Error("the board-wide sorting setting should hide the badge")
+	}
 	if !strings.Contains(html, "minicard-assignees") || !strings.Contains(html, `title="Bob Builder">BB<`) {
 		t.Error("the assignee's avatar, by default")
 	}

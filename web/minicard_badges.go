@@ -58,6 +58,7 @@ func (s *Server) annotateMinicards(ctx context.Context, b *Board, viewer *User, 
 	showIssueType := board["allowsIssueTypeOnMinicard"] != false
 	showMembers := boardFlag(board, "allowsMembersOnMinicard", true)
 	parts := minicardParts(board)
+	showSort := boardFlag(board, "allowsCardSortingByNumber", true) && boardFlag(board, "allowsCardSortingByNumberOnMinicard", false)
 	// No early return when neither shows: the checklists shown on minicards
 	// are their own checklists' choice (showChecklistAtMinicard).
 	cardIDs := bson.A{}
@@ -192,6 +193,7 @@ func (s *Server) annotateMinicards(ctx context.Context, b *Board, viewer *User, 
 				c.MinicardAssigners = minicardPickedPeople(names, c.minicardAssignerIDs, c.minicardPeoplePublicBoard)
 				c.MinicardRequesters = minicardPickedPeople(names, c.minicardRequesterIDs, c.minicardPeoplePublicBoard)
 				c.MinicardParts = parts
+				c.MinicardShowSort = showSort
 				c.MinicardDates = minicardDatesOf(board, c, dateFormat)
 				if showMembers {
 					for _, m := range c.Members {

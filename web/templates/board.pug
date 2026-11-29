@@ -1543,6 +1543,12 @@
                                     div
                                       strong {{.Label}}:
                                       span {{.Value}}
+                            else if eq .Key "cardSortingByNumber"
+                              if $c.MinicardShowSort
+                                .badge
+                                  span.badge-icon
+                                    i.fa.fa-sort-numeric-asc
+                                  span.badge-text.check-list-sort {{$c.Sort}}
                             else if eq .Key "dependencies"
                               if $c.MinicardDeps.Count
                                 .badge.badge-state-image-only.minicard-dependencies(title="{{t $.L `card-dependencies`}}")
