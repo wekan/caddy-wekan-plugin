@@ -364,6 +364,9 @@ func (s *Server) notificationHTML(ctx context.Context, u *User, a bson.M, lang s
 		sentence = strings.Replace(sentence, "%s", "__newTitle__", 1)
 		sentence = strings.Replace(sentence, "%s", "__card__", 1)
 		item = clearItem(sentence, params, cardURL)
+	} else if docString(a, "activityType") == "a-changedDescription" {
+		sentence := strings.Replace(tr(lang, msg("activity-changedDescription")), "%s", "__card__", 1)
+		item = clearItem(sentence, params, cardURL)
 	} else if docString(a, "activityType") == "unsetCustomField" {
 		sentence := tr(lang, msg("activity-unset-customfield"))
 		sentence = strings.Replace(sentence, "%s", "__customField__", 1)
