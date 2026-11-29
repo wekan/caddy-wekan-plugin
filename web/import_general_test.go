@@ -509,7 +509,7 @@ func TestJiraImportLegacySprint(t *testing.T) {
 	sprints, _ := jsGet(doc, "jira_sprints").([]any)
 	losses, _ := jsGet(doc, "unsupported").([]any)
 	if len(sprints) != 2 || jsGet(sprints[1], "name") != "Active, sprint" || len(losses) != 3 ||
-		jsGet(losses[2], "reason") != "multiple Jira sprint assignments; kept sprint 8" ||
+		jsGet(losses[1], "reason") != "multiple Jira sprint assignments; kept sprint 8" ||
 		jsGet(importTasks(doc)[0], "jira_sprint") != "8" {
 		t.Fatalf("Jira sprint import: %v", doc)
 	}
@@ -913,5 +913,50 @@ func TestImportJiraWorklogs(t *testing.T) {
 			(source == "manual" && (row["date"] != "2026-11-10" || row["note"] != "Former user: **note**")) {
 			t.Fatalf("%s worklog = %v", source, row)
 		}
+	}
+}
+
+func TestJiraImportClosedSprintSnapshots(t *testing.T) {
+	w := newTestWeKan(t)
+	ctx := context.Background()
+	w.seedUser(t, "ann", "pw")
+	client := w.client(t)
+	body(t, w.signIn(t, client, "ann", "pw"))
+	const payload = `{"names":{"customfield_10000":"Sprint"},"issues":[
+		{"key":"H-1","fields":{"summary":"Committed","status":{"name":"Done","statusCategory":{"key":"done"}},
+		"customfield_10000":[{"id":7,"name":"Historical","state":"closed","startDate":"2026-11-01","endDate":"2026-11-14","completeDate":"2026-11-15"}]},
+		"changelog":{"histories":[{"created":"2026-11-10T10:00:00Z","items":[{"field":"status","fromString":"Doing"}]}]}},
+		{"key":"H-2","fields":{"summary":"Added later","status":{"name":"Doing","statusCategory":{"key":"indeterminate"}},
+		"customfield_10000":[{"id":7,"name":"Historical","state":"closed"}]},
+		"changelog":{"histories":[{"created":"2026-11-05T10:00:00Z","items":[{"field":"Sprint","from":null}]}]}}
+	]}`
+	res, err := client.PostForm(w.srv.URL+"/import/jira", url.Values{"text": {payload}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer res.Body.Close()
+	if res.StatusCode != http.StatusSeeOther || !strings.HasPrefix(res.Header.Get("Location"), "/import/jira/report?") {
+		t.Fatalf("import status = %d, location = %q", res.StatusCode, res.Header.Get("Location"))
+	}
+	sprint := w.s.findDoc(ctx, "scrumSprints", bson.M{"name": "Historical"})
+	if sprint["state"] != "closed" || isoDate(sprint["completedAt"]) != "2026-11-15T00:00:00.000Z" {
+		t.Fatalf("closed sprint = %v", sprint)
+	}
+	start, err := w.s.scrumSnapshotRows(ctx, sprint, "startSnapshot")
+	if err != nil || len(start) != 1 || start[0]["done"] != false {
+		t.Fatalf("start = %v, err = %v", start, err)
+	}
+	close, err := w.s.scrumSnapshotRows(ctx, sprint, "closeSnapshot")
+	if err != nil || len(close) != 2 || close[0]["done"] != true || close[1]["done"] != false {
+		t.Fatalf("close = %v, err = %v", close, err)
+	}
+	for _, key := range []string{"startSnapshot", "closeSnapshot"} {
+		if asM(sprint[key])["partial"] != true {
+			t.Fatalf("%s was not marked partial: %v", key, sprint)
+		}
+	}
+	card := w.s.findDoc(ctx, "cards", bson.M{"title": "[H-1] Committed"})
+	if ids := stringsOf(asM(card["scrum"])["pastSprintIds"]); len(ids) != 1 || ids[0] != sprint["_id"] {
+		t.Fatalf("past sprint links = %v", ids)
 	}
 }

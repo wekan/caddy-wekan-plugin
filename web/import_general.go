@@ -257,7 +257,7 @@ func (s *Server) importGeneral(ctx context.Context, u *User, doc any, source str
 			return nil, err
 		}
 	}
-	if err := g.cards(b, tasks, columns, jsGet(doc, source+"_story_points") == true); err != nil {
+	if err := g.cards(b, tasks, columns, doc); err != nil {
 		return nil, err
 	}
 	unsupported, _ := jsGet(doc, "unsupported").([]any)
@@ -296,7 +296,8 @@ func importedPeople(tasks []any) []string {
 	return out
 }
 
-func (g *generalImport) cards(b *Board, tasks []any, columns []string, mapStoryPoints bool) error {
+func (g *generalImport) cards(b *Board, tasks []any, columns []string, doc any) error {
+	mapStoryPoints := jsGet(doc, g.source+"_story_points") == true
 	s, ctx := g.s, g.ctx
 	fields := planImportedCustomFields(tasks)
 	for _, u := range fields.Unsupported {
@@ -526,6 +527,11 @@ func (g *generalImport) cards(b *Board, tasks []any, columns []string, mapStoryP
 				"createdAt": at, "modifiedAt": at, "text": c.Text, "userId": by})
 			_, _ = s.db.Collection("activities").InsertOne(ctx, bson.M{"_id": randomID(), "activityType": "addComment", "boardId": b.ID, // inserted, not a filter
 				"cardId": cardID, "commentId": commentID, "createdAt": at, "userId": by})
+		}
+	}
+	if sprints, ok := jsGet(doc, "jira_closed_sprints").([]jiraClosedSprint); g.source == "jira" && ok {
+		if err := g.storeJiraClosedSprints(b.ID, cardIDs, sprints); err != nil {
+			return err
 		}
 	}
 	// Parents and dependencies point at cards of this import.

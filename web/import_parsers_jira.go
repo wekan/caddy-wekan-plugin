@@ -189,7 +189,7 @@ func jiraSprintRecord(raw any) jsObject {
 		goal = ""
 	}
 	return jsObject{{"recordId", id}, {"name", jsSlice16(name, 200)}, {"state", state}, {"goal", goal},
-		{"plannedStart", jiraImportDate(jsGet(raw, "startDate"))}, {"plannedEnd", jiraImportDate(jsGet(raw, "endDate"))}}
+		{"plannedStart", jiraImportDate(jsGet(raw, "startDate"))}, {"plannedEnd", jiraImportDate(jsGet(raw, "endDate"))}, {"completedAt", jiraImportDate(jsGet(raw, "completeDate"))}}
 }
 
 var jiraImportTimeEstimates = [...]struct{ kind, name, nested, flat string }{
@@ -276,6 +276,7 @@ func parseJira(data any) (jsObject, error) {
 	seen := map[string]bool{}
 	releases, sprints := []any{}, []any{}
 	sprintStates := map[string]string{}
+	var closedSprints []jsObject
 	seenReleases := map[string]bool{}
 	categories := map[string]string{}
 	byKey, byID := map[string]string{}, map[string]string{}
@@ -491,7 +492,7 @@ func parseJira(data any) (jsObject, error) {
 					sprintStates[id] = state
 					switch state {
 					case "closed":
-						losses = append(losses, importUnsupportedObj(path, "closed Jira sprint "+id+" skipped because no close snapshot is available"))
+						closedSprints = append(closedSprints, record)
 					default:
 						sprints = append(sprints, record)
 						if state == "active" {
@@ -737,9 +738,11 @@ func parseJira(data any) (jsObject, error) {
 			columns[i] = column
 		}
 	}
+	closed, closedLosses := jiraClosedSprintPlans(closedSprints, issues, tasks, sprintField)
+	losses = append(losses, closedLosses...)
 	out := jsObject{
 		{"board", jsObject{{"name", jsOr(jsGet(jsGet(data, "board"), "name"), "Imported Jira Board")}}},
-		{"columns", columns}, {"swimlanes", []any{jsObject{{"name", "Default"}}}}, {"tasks", tasks}, {"unsupported", losses}, {"jira_releases", releases}, {"jira_sprints", sprints},
+		{"columns", columns}, {"swimlanes", []any{jsObject{{"name", "Default"}}}}, {"tasks", tasks}, {"unsupported", losses}, {"jira_releases", releases}, {"jira_sprints", sprints}, {"jira_closed_sprints", closed},
 	}
 	if estimate != nil {
 		if !estimateSeen && jsGet(jsGet(jsGet(data, "schema"), estimate.key), "type") != "number" {

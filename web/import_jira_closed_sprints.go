@@ -1,0 +1,199 @@
+package web
+
+import (
+	"cmp"
+	"slices"
+	"strings"
+	"time"
+
+	"go.mongodb.org/mongo-driver/v2/bson"
+)
+
+type jiraHistoricalChange struct {
+	at          time.Time
+	field, from string
+}
+
+type jiraSprintSnapshotRow struct {
+	index    int
+	list     string
+	estimate any
+	done     bool
+}
+
+type jiraClosedSprint struct {
+	id, name, goal                 string
+	started, completed, plannedEnd time.Time
+	start, close                   []jiraSprintSnapshotRow
+	members                        []int
+}
+
+func jiraIssueChanges(issue any) ([]jiraHistoricalChange, bool) {
+	histories, ok := jsGet(jsGet(issue, "changelog"), "histories").([]any)
+	var changes []jiraHistoricalChange
+	for _, history := range histories {
+		at, valid := importedDate(jiraImportDate(jsGet(history, "created")))
+		if !valid {
+			continue
+		}
+		items, _ := jsGet(history, "items").([]any)
+		for _, item := range items {
+			field := strings.ToLower(strOf(jsGet(item, "field")))
+			switch field {
+			case "sprint":
+				changes = append(changes, jiraHistoricalChange{at, field, jiraIssueID(jsGet(item, "from"))})
+			case "status":
+				changes = append(changes, jiraHistoricalChange{at, field, strOf(jsGet(item, "fromString"))})
+			}
+		}
+	}
+	slices.SortStableFunc(changes, func(a, b jiraHistoricalChange) int { return cmp.Compare(b.at.UnixMilli(), a.at.UnixMilli()) })
+	return changes, ok
+}
+
+func jiraClosedSprintPlans(records []jsObject, issues, tasks []any, sprintField string) ([]jiraClosedSprint, []any) {
+	if len(records) == 0 {
+		return nil, nil
+	}
+	type issuePlanning struct {
+		current    []string
+		changes    []jiraHistoricalChange
+		hasHistory bool
+		resolved   time.Time
+	}
+	rows := make([]issuePlanning, len(issues))
+	statuses := map[string]bool{}
+	for i, issue := range issues {
+		fields := jsGet(issue, "fields")
+		status := jsGet(fields, "status")
+		name := strOf(jsGet(status, "name"))
+		if name != "" {
+			statuses[name] = jsGet(jsGet(status, "statusCategory"), "key") == "done"
+		}
+		raw := jsGet(fields, sprintField)
+		entries, ok := raw.([]any)
+		if !ok && raw != nil {
+			entries = []any{raw}
+		}
+		for _, entry := range entries {
+			if sprint := jiraSprintRecord(entry); sprint != nil {
+				rows[i].current = append(rows[i].current, strOf(jsGet(sprint, "recordId")))
+			}
+		}
+		rows[i].changes, rows[i].hasHistory = jiraIssueChanges(issue)
+		rows[i].resolved, _ = importedDate(jiraImportDate(jsGet(fields, "resolutiondate")))
+	}
+	var sprints []jiraClosedSprint
+	var losses []any
+	for _, record := range records {
+		id := strOf(jsGet(record, "recordId"))
+		start, hasStart := importedDate(jsGet(record, "plannedStart"))
+		end, hasEnd := importedDate(jsGet(record, "plannedEnd"))
+		close, hasClose := importedDate(jsGet(record, "completedAt"))
+		if !hasClose {
+			close, hasClose = end, hasEnd
+		}
+		path := "/sprints/" + id
+		if !hasStart || !hasClose || close.Before(start) {
+			losses = append(losses, importUnsupportedObj(path, "closed Jira sprint was skipped because start and completion dates are unavailable or reversed"))
+			continue
+		}
+		sprint := jiraClosedSprint{id: id, name: strOf(jsGet(record, "name")), goal: strOf(jsGet(record, "goal")), started: start, completed: close}
+		if hasEnd && !end.Before(start) {
+			sprint.plannedEnd = end
+		}
+		for index, row := range rows {
+			if slices.Contains(row.current, id) {
+				sprint.members = append(sprint.members, index)
+			}
+			for _, snapshot := range []struct {
+				at   time.Time
+				rows *[]jiraSprintSnapshotRow
+			}{{start, &sprint.start}, {close, &sprint.close}} {
+				current := strings.Join(row.current, ",")
+				list := strOf(jsGet(tasks[index], "column_name"))
+				status := list
+				for _, change := range row.changes {
+					if !change.at.After(snapshot.at) {
+						break
+					}
+					switch change.field {
+					case "sprint":
+						current = change.from
+					case "status":
+						status = change.from
+					}
+				}
+				if !slices.ContainsFunc(strings.Split(current, ","), func(value string) bool { return strings.TrimSpace(value) == id }) {
+					continue
+				}
+				done, known := statuses[status]
+				if known {
+					list = status
+				}
+				if !row.hasHistory {
+					done = !row.resolved.IsZero() && !row.resolved.After(snapshot.at)
+				}
+				*snapshot.rows = append(*snapshot.rows, jiraSprintSnapshotRow{index, list, jsGet(tasks[index], "jira_estimate"), done})
+			}
+		}
+		sprints = append(sprints, sprint)
+		losses = append(losses, importUnsupportedObj(path, "closed Jira sprint snapshots were reconstructed from the exported issues and are partial"))
+	}
+	return sprints, losses
+}
+
+func (g *generalImport) storeJiraClosedSprints(boardID string, cards []string, sprints []jiraClosedSprint) error {
+	if len(sprints) == 0 {
+		return nil
+	}
+	settings := defaultScrumSettings()
+	if g.jiraEstimateField != "" {
+		board := g.s.findDoc(g.ctx, "boards", bson.M{"_id": eq(boardID)})
+		settings = normalizeScrumSettings(asM(board["scrum"]))
+	}
+	for _, sprint := range sprints {
+		id := randomID()
+		snapshot := func(kind string, at time.Time, rows []jiraSprintSnapshotRow) (map[string]any, error) {
+			value := sprintSnapshot(nil, settings, nil, at)
+			data := make([]any, 0, len(rows))
+			total, missing := 0.0, 0
+			for _, row := range rows {
+				if points, ok := toFloat(row.estimate); ok {
+					total += points
+				} else {
+					missing++
+				}
+				data = append(data, bson.M{"cardId": cards[row.index], "listId": g.lists[row.list], "estimate": row.estimate, "done": row.done, "archived": false})
+			}
+			value["cards"], value["totalEstimate"], value["missingEstimates"], value["partial"] = data, storedNum(total), int32(missing), true
+			return g.s.storeScrumSnapshot(g.ctx, boardID, id, kind, value)
+		}
+		start, err := snapshot("start", sprint.started, sprint.start)
+		if err != nil {
+			return err
+		}
+		close, err := snapshot("close", sprint.completed, sprint.close)
+		if err != nil {
+			return err
+		}
+		row := bson.M{"_id": id, "boardId": boardID, "name": sprint.name, "goal": sprint.goal, "state": "closed",
+			"startedAt": sprint.started, "completedAt": sprint.completed, "plannedStart": sprint.started,
+			"startSnapshot": start, "closeSnapshot": close, "revision": int32(1), "incarnation": randomID(),
+			"createdBy": g.u.ID, "updatedBy": g.u.ID, "createdAt": g.now, "updatedAt": g.now,
+			"provenance": bson.M{"system": "jira", "recordId": sprint.id}}
+		if !sprint.plannedEnd.IsZero() {
+			row["plannedEnd"] = sprint.plannedEnd
+		}
+		if _, err = g.s.db.Collection("scrumSprints").InsertOne(g.ctx, row); err != nil {
+			return err
+		}
+		for _, index := range sprint.members {
+			if _, err = g.s.db.Collection("cards").UpdateOne(g.ctx, bson.M{"_id": eq(cards[index])}, bson.M{"$addToSet": bson.M{"scrum.pastSprintIds": id}}); err != nil {
+				return err
+			}
+		}
+	}
+	_, err := g.s.db.Collection("boards").UpdateOne(g.ctx, bson.M{"_id": eq(boardID)}, bson.M{"$set": bson.M{"scrum.enabled": true}})
+	return err
+}
