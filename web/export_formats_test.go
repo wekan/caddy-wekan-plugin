@@ -848,3 +848,62 @@ func TestFocalboardExportCustomFields(t *testing.T) {
 		}
 	}
 }
+
+func TestVikunjaExportCustomFields(t *testing.T) {
+	w := newTestWeKan(t)
+	w.seedUser(t, "ann", "pw")
+	admin := login(t, w, "ann")
+	board := newRESTBoard(t, w, admin, "Vikunja fields")
+	ctx := context.Background()
+	var values bson.A
+	for _, field := range []struct {
+		name, kind string
+		value      any
+	}{
+		{"Done", "checkbox", true},
+		{"Percent Done", "number", 125},
+		{"Priority", "text", "  Important "},
+	} {
+		id := randomID()
+		if _, err := w.db.Collection("customFields").InsertOne(ctx, bson.M{
+			"_id": id, "name": field.name, "type": field.kind, "boardIds": bson.A{board.ID},
+		}); err != nil {
+			t.Fatal(err)
+		}
+		values = append(values, bson.M{"_id": id, "value": field.value})
+	}
+	if _, err := w.db.Collection("cards").UpdateOne(ctx, bson.M{"_id": board.Card},
+		bson.M{"$set": bson.M{"customFields": values}}); err != nil {
+		t.Fatal(err)
+	}
+	type task struct {
+		Done     bool    `json:"done"`
+		Priority int     `json:"priority"`
+		Progress float64 `json:"percent_done"`
+	}
+	for fields, want := range map[string]task{"custom-fields": {true, 3, 1}, "description": {}} {
+		req, err := http.NewRequest("GET", w.srv.URL+"/api/boards/"+board.ID+"/export/vikunja?fields="+fields, nil)
+		if err != nil {
+			t.Fatal(err)
+		}
+		req.Header.Set("Authorization", "Bearer "+admin)
+		res, err := testClient.Do(req)
+		if err != nil {
+			t.Fatal(err)
+		}
+		raw, err := io.ReadAll(res.Body)
+		res.Body.Close()
+		if err != nil || res.StatusCode != 200 {
+			t.Fatalf("Vikunja export HTTP %d: %s (%v)", res.StatusCode, raw, err)
+		}
+		var projects []struct {
+			Tasks []task `json:"tasks"`
+		}
+		if err := json.Unmarshal(mustUnzip(t, raw, "data.json"), &projects); err != nil {
+			t.Fatal(err)
+		}
+		if len(projects) != 1 || !slices.Equal(projects[0].Tasks, []task{want}) {
+			t.Fatalf("fields=%s: exported projects %+v, want task %+v", fields, projects, want)
+		}
+	}
+}

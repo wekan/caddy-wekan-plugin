@@ -3,6 +3,7 @@ package web
 import (
 	"archive/zip"
 	"bytes"
+	"math"
 	"regexp"
 	"strings"
 	"time"
@@ -65,6 +66,22 @@ func vikunjaTime(iso string) string {
 		return isoDate(t)
 	}
 	return "0001-01-01T00:00:00Z"
+}
+
+func vikunjaPriority(value any) int {
+	text := strings.ToLower(jsTrim(cdString(value)))
+	if len(text) == 1 && text[0] >= '0' && text[0] <= '5' {
+		return int(text[0] - '0')
+	}
+	for priority, name := range vikunjaPriorities {
+		if strings.EqualFold(text, name) {
+			return priority
+		}
+	}
+	if text == "important" {
+		return 3
+	}
+	return 0
 }
 
 // formatVikunja is WeKan's formatVikunja and vikunjaArchiveFiles together:
@@ -263,7 +280,13 @@ func formatVikunja(d extBoard, now time.Time) string {
 		if bucket != nil {
 			bucketID = bucket[0].Value.(int)
 		}
-		isDone := bucket != nil && bucketID == p.doneID
+		done, _ := jsGet(i.CustomFields, "Done").(bool)
+		isDone := done || (bucket != nil && bucketID == p.doneID)
+		progress := 0.0
+		if percent, ok := jsToNumber(cdString(jsGet(i.CustomFields, "Percent Done"))); ok && percent > 0 && !math.IsInf(percent, 0) {
+			progress = min(percent, 100) / 100
+		}
+		priority := vikunjaPriority(jsGet(i.CustomFields, "Priority"))
 		var assignees []any
 		seen := map[string]bool{}
 		for _, name := range append([]string{i.Owner}, i.Assignees...) {
@@ -310,8 +333,8 @@ func formatVikunja(d extBoard, now time.Time) string {
 			v any
 		}{{"id", taskID}, {"title", name}, {"description", ""}, {"done", isDone}, {"done_at", doneAt},
 			{"due_date", vikunjaTime(i.DueAt)}, {"start_date", vikunjaTime(i.StartAt)}, {"end_date", vikunjaTime(i.EndAt)},
-			{"reminders", []any{}}, {"repeat_after", 0}, {"repeat_mode", 0}, {"priority", 0}, {"assignees", assignees},
-			{"labels", labelObjs}, {"hex_color", ""}, {"percent_done", 0}, {"identifier", ""}, {"index", len(p.tasks) + 1},
+			{"reminders", []any{}}, {"repeat_after", 0}, {"repeat_mode", 0}, {"priority", priority}, {"assignees", assignees},
+			{"labels", labelObjs}, {"hex_color", ""}, {"percent_done", progress}, {"identifier", ""}, {"index", len(p.tasks) + 1},
 			{"project_id", p.id}, {"related_tasks", rel}, {"attachments", []any{}}, {"cover_image_attachment_id", 0},
 			{"is_favorite", false}, {"bucket_id", bucketID}, {"position", position}, {"created", vikunjaTime(created)},
 			{"updated", stamp}} {
