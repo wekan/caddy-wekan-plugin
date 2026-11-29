@@ -2243,6 +2243,9 @@ func (s *Server) renameBoardPage(w http.ResponseWriter, r *http.Request, u *User
 		http.Error(w, err.Error(), http.StatusInternalServerError)
 		return
 	}
+	if title != b.Title {
+		s.activity(r.Context(), u.ID, "changedBoardTitle", bson.M{"boardId": b.ID, "title": title})
+	}
 	s.hub.publishFrom(b.ID, "board-changed", r.Header.Get("X-Weddy-Page"))
 	http.Redirect(w, r, "/b/"+b.ID+"/"+slug, http.StatusSeeOther)
 }

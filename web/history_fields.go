@@ -423,6 +423,14 @@ func (s *Server) entityUpdateOne(ctx context.Context, userID, entity string, fil
 	if coll.FindOne(ctx, bson.M{"_id": before["_id"]}).Decode(&after) == nil {
 		u, _ := update.(bson.M)
 		s.recordFieldChanges(ctx, userID, entity, plain(before).(map[string]any), plain(after).(map[string]any), updateFields(u))
+		if (entity == "list" || entity == "swimlane") && slices.Contains(updateFields(u), "title") &&
+			docString(before, "title") != docString(after, "title") {
+			kind, field := "changedListTitle", "listId"
+			if entity == "swimlane" {
+				kind, field = "changedSwimlaneTitle", "swimlaneId"
+			}
+			s.activity(ctx, userID, kind, bson.M{"boardId": after["boardId"], field: after["_id"], "title": after["title"]})
+		}
 	}
 	return res, nil
 }
