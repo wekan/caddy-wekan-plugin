@@ -166,6 +166,11 @@ func jiraExportSprints(records []map[string]any) map[string]jsObject {
 				row.set(field.target, date)
 			}
 		}
+		if state == "closed" {
+			if started := isoDate(sprint["startedAt"]); started != "" {
+				row.set("startDate", started)
+			}
+		}
 		if goal := strOf(sprint["goal"]); goal != "" {
 			row.set("goal", goal)
 		}
@@ -270,8 +275,19 @@ func formatJira(d extBoard) any {
 			names.set(rankField, "Rank")
 			schema.set(rankField, jsObject{{"type", "string"}, {"custom", "com.pyxis.greenhopper.jira:gh-lexo-rank"}})
 		}
-		if sprint, ok := sprints[i.SprintID]; ok {
-			f.set(sprintField, []jsObject{sprint})
+		var issueSprints []jsObject
+		seenSprints := map[string]bool{}
+		for _, id := range i.JiraPastSprintIDs {
+			if sprint := sprints[id]; !seenSprints[id] && jsGet(sprint, "state") == "closed" {
+				issueSprints = append(issueSprints, sprint)
+				seenSprints[id] = true
+			}
+		}
+		if sprint := sprints[i.SprintID]; sprint != nil && !seenSprints[i.SprintID] {
+			issueSprints = append(issueSprints, sprint)
+		}
+		if len(issueSprints) > 0 {
+			f.set(sprintField, issueSprints)
 			names.set(sprintField, "Sprint")
 			schema.set(sprintField, jsObject{{"type", "array"}, {"items", "json"}, {"custom", "com.pyxis.greenhopper.jira:gh-sprint"}})
 		}

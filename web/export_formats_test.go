@@ -1449,3 +1449,29 @@ func TestOpenProjectNativeEstimateRoundTrip(t *testing.T) {
 		t.Fatalf("reimported native estimate fields: %v", doc)
 	}
 }
+
+func TestJiraClosedSprintExportRoundTrip(t *testing.T) {
+	started := time.Date(2026, 11, 2, 0, 0, 0, 0, time.UTC)
+	d := extBoard{
+		Sprints: []map[string]any{
+			{"_id": "old", "name": "Closed", "state": "closed", "plannedStart": started.AddDate(0, 0, -1),
+				"startedAt": started, "completedAt": started.AddDate(0, 0, 14)},
+			{"_id": "new", "name": "Planned", "state": "planned"},
+		},
+		Items: []extItem{{CardID: "a", Title: "Retained", SprintID: "new", JiraPastSprintIDs: []string{"old", "old", "outside", "new"}}},
+	}
+	source, err := decodeJS(jsJSON(formatJira(d), ""))
+	if err != nil {
+		t.Fatal(err)
+	}
+	doc, err := parseJira(source)
+	if err != nil {
+		t.Fatal(err)
+	}
+	history, _ := jsGet(doc, "jira_closed_sprints").([]jiraClosedSprint)
+	task := importTasks(doc)[0]
+	if len(history) != 1 || !history[0].started.Equal(started) || len(history[0].members) != 1 ||
+		jsGet(task, "jira_sprint") == nil || jsGet(task, "jira_sprint") == history[0].id {
+		t.Fatalf("closed and current sprint assignments: %v", doc)
+	}
+}

@@ -133,6 +133,7 @@ type extItem struct {
 	SprintID, ReleaseID               string   `json:"-"`
 	TaigaStoryPoints                  *float64 `json:"-"`
 	JiraEstimate                      jsObject `json:"-"`
+	JiraPastSprintIDs                 []string `json:"-"`
 	JiraReleaseIDs                    []string `json:"-"`
 	JiraIssueType, JiraStatusCategory string   `json:"-"`
 }
@@ -410,6 +411,7 @@ func (s *Server) collectExternal(ctx context.Context, b *Board, u *User, format 
 			it.JiraIssueType = strOf(asM(c["scrum"])["issueType"])
 			it.JiraStatusCategory = listCategories[it.ListID]
 			it.JiraReleaseIDs = cardReleaseIds(c["scrum"])
+			it.JiraPastSprintIDs = stringsOf(asM(c["scrum"])["pastSprintIds"])
 		}
 		if it.SwimlaneTitle == "" {
 			it.SwimlaneTitle = "Default"
