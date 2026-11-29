@@ -133,7 +133,7 @@ func minicardBoardPeople(board *Board, value any) []string {
 
 type minicardSourceSettings struct {
 	dependencies, number, creator, attachments, attachmentCount, spentTime, assignedBy, requestedBy, commentCount, swimlaneName bool
-	linkedCard, labels, labelsAbove, labelText, customFields, vote, poker, stickers                                             bool
+	linkedCard, labels, labelsAbove, labelText, customFields, vote, poker, stickers, subtasks                                   bool
 	dateFormat                                                                                                                  string
 }
 
@@ -164,6 +164,7 @@ func (s *Server) annotateMinicardSources(ctx context.Context, board *Board, view
 	inputs := make(map[*Card]cardDeps)
 	targetIDs := bson.A{}
 	laneSources := make(map[minicardCardSource][]*Card)
+	subtaskParents := make(map[string][]*Card)
 	attachmentSources := make(map[minicardCardSource][]*Card)
 	for _, card := range cards {
 		input := cardDeps{board, card.minicardDepsRaw}
@@ -270,6 +271,9 @@ func (s *Server) annotateMinicardSources(ctx context.Context, board *Board, view
 			key := minicardCardSource{BoardID: input.board.ID, CardID: laneID}
 			laneSources[key] = append(laneSources[key], card)
 		}
+		if show.subtasks {
+			subtaskParents[sourceID] = append(subtaskParents[sourceID], card)
+		}
 		if show.commentCount {
 			card.minicardCommentSource = minicardCardSource{BoardID: input.board.ID, CardID: sourceID}
 		}
@@ -287,6 +291,7 @@ func (s *Server) annotateMinicardSources(ctx context.Context, board *Board, view
 			}
 		}
 	}
+	s.annotateMinicardSubtasks(ctx, viewer, boards, subtaskParents)
 	s.annotateMinicardSwimlanes(ctx, laneSources)
 	s.annotateMinicardAttachments(ctx, attachmentSources, show.attachments, show.attachmentCount)
 	targets := s.minicardDependencyCards(ctx, targetIDs)
@@ -345,4 +350,57 @@ func minicardStickersOf(raw any) []minicardSticker {
 		out = append(out, sticker)
 	}
 	return out
+}
+
+func (s *Server) annotateMinicardSubtasks(ctx context.Context, viewer *User, boards map[string]*Board, parents map[string][]*Card) {
+	if len(parents) == 0 {
+		return
+	}
+	ids := bson.A{}
+	for id := range parents {
+		ids = append(ids, id)
+	}
+	cur, err := s.db.Collection("cards").Find(ctx, bson.M{"deletedAt": nil,
+		"$or": bson.A{bson.M{"parentId": dbIn(ids)}, bson.M{"parentIds": dbIn(ids)}}},
+		options.Find().SetProjection(bson.M{"boardId": 1, "parentId": 1, "parentIds": 1, "assignees": 1, "archived": 1, "dueComplete": 1}))
+	if err != nil {
+		return
+	}
+	defer cur.Close(ctx)
+	type progress struct{ done, total int }
+	counts := map[string]progress{}
+	for cur.Next(ctx) {
+		var child bson.M
+		if cur.Decode(&child) != nil {
+			continue
+		}
+		boardID := docString(child, "boardId")
+		if _, seen := boards[boardID]; !seen {
+			boards[boardID], _ = s.boardFor(ctx, boardID, viewer)
+		}
+		row := minicardDependencyCard{BoardID: boardID, Assignees: stringsOf(child["assignees"])}
+		if !row.readable(boards[boardID], viewer) {
+			continue
+		}
+		childParents := map[string]bool{docString(child, "parentId"): true}
+		for _, id := range stringsOf(child["parentIds"]) {
+			childParents[id] = true
+		}
+		for id := range childParents {
+			if len(parents[id]) == 0 {
+				continue
+			}
+			count := counts[id]
+			count.total++
+			if child["archived"] == true || child["dueComplete"] == true {
+				count.done++
+			}
+			counts[id] = count
+		}
+	}
+	for id, count := range counts {
+		for _, card := range parents[id] {
+			card.MinicardSubtaskProgress = strconv.Itoa(count.done) + "/" + strconv.Itoa(count.total)
+		}
+	}
 }

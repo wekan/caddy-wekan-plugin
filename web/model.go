@@ -507,11 +507,12 @@ type Card struct {
 	MinicardScrum []scrumFieldRow `bson:"-" json:"-"`
 	// MinicardIssueType is the work item type's badge on the minicard,
 	// unless the board turned it off (allowsIssueTypeOnMinicard).
-	MinicardIssueType     *issueBadge        `bson:"-" json:"-"`
-	minicardCommentSource minicardCardSource `bson:"-" json:"-"`
-	MinicardTextNoteCount int                `bson:"-" json:"-"`
-	MinicardCommentCount  int                `bson:"-" json:"-"`
-	MinicardComments      []string           `bson:"-" json:"-"`
+	MinicardIssueType       *issueBadge        `bson:"-" json:"-"`
+	minicardCommentSource   minicardCardSource `bson:"-" json:"-"`
+	MinicardSubtaskProgress string             `bson:"-" json:"-"`
+	MinicardTextNoteCount   int                `bson:"-" json:"-"`
+	MinicardCommentCount    int                `bson:"-" json:"-"`
+	MinicardComments        []string           `bson:"-" json:"-"`
 	// MinicardChecklists are its checklists shown on the minicard (WeKan's
 	// showChecklistAtMinicard), with their items.
 	MinicardChecklistCount *minicardChecklistCount `bson:"-" json:"-"`

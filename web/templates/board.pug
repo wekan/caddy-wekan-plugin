@@ -1739,6 +1739,12 @@
                                       span.minicard-comment-icon
                                         i.fa.fa-comment-o
                                       span.minicard-comment-text {{.}}
+                            else if eq .Key "subtasks"
+                              if $c.MinicardSubtaskProgress
+                                .badge.minicard-subtask-progress(title="{{t $.L `subtasks`}}")
+                                  span.badge-icon
+                                    i.fa.fa-globe
+                                  span.badge-text.check-list-text {{$c.MinicardSubtaskProgress}}
                             else if eq .Key "checklistCount"
                               if $c.MinicardChecklistCount
                                 .badge(class="{{if and $c.MinicardChecklistCount.Total (eq $c.MinicardChecklistCount.Finished $c.MinicardChecklistCount.Total)}}is-finished{{end}}", title="{{t $.L `checklists`}}")
