@@ -197,6 +197,25 @@ func trelloImport(raw []byte) (map[string]any, error) {
 		}
 		add("comments", row)
 	}
+	const powerUpReason = "Trello has no native sprints or releases, and Power-Up data has no published schema"
+	var losses []any
+	if count := len(cdList(input["pluginData"])); count > 0 {
+		losses = append(losses, importUnsupportedObj("/pluginData",
+			strconv.Itoa(count)+" Power-Up data record(s) on the board are not imported: "+powerUpReason))
+	}
+	cardCount := 0
+	for _, card := range cards {
+		if len(cdList(asM(card)["pluginData"])) > 0 {
+			cardCount++
+		}
+	}
+	if cardCount > 0 {
+		losses = append(losses, importUnsupportedObj("/cards/pluginData",
+			"Power-Up data on "+strconv.Itoa(cardCount)+" card(s) is not imported: "+powerUpReason))
+	}
+	if len(losses) > 0 {
+		out["trelloPlanningLosses"] = losses
+	}
 	return out, nil
 }
 
@@ -462,6 +481,11 @@ func (s *Server) saveTrelloBoards(r *http.Request, u *User, boards []trelloArchi
 			return nil, http.StatusInternalServerError
 		}
 		created = append(created, id)
+	}
+	for index, id := range created {
+		doc := boards[index].doc
+		losses, _ := doc["trelloPlanningLosses"].([]any)
+		s.recordImportLosses(r.Context(), "trello", nil, losses, id, str(doc, "title"), u.ID)
 	}
 	return created, http.StatusOK
 }

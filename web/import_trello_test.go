@@ -6,6 +6,7 @@ import (
 	"encoding/json"
 	"io"
 	"net/http"
+	"strings"
 
 	"go.mongodb.org/mongo-driver/v2/bson"
 	"testing"
@@ -76,7 +77,7 @@ func TestTrelloHTTPImportsJSONAndZIP(t *testing.T) {
 	w := newTestWeKan(t)
 	w.seedUser(t, "ann", "pw")
 	token := login(t, w, "ann")
-	board := []byte(`{"name":"Imported Trello","lists":[{"id":"list","name":"Todo"}],"cards":[{"id":"card","idList":"list","name":"Task"}]}`)
+	board := []byte(`{"name":"Imported Trello","pluginData":[{"value":"PRIVATE_BOARD_VALUE"}],"lists":[{"id":"list","name":"Todo"}],"cards":[{"id":"card","idList":"list","name":"Task","pluginData":[{"value":"PRIVATE_CARD_VALUE"},{"value":"OTHER_CARD_VALUE"}]}]}`)
 	for contentType, raw := range map[string][]byte{
 		"application/json": append(append([]byte(`{"board":`), board...), '}'),
 		"application/zip":  makeZip(map[string][]byte{"board.json": board}),
@@ -100,6 +101,16 @@ func TestTrelloHTTPImportsJSONAndZIP(t *testing.T) {
 			n, err := w.db.Collection("cards").CountDocuments(context.Background(), bson.M{"boardId": result.BoardIDs[0], "title": "Task"})
 			if err != nil || n != 1 {
 				t.Fatalf("imported cards = %d, %v", n, err)
+			}
+			var report bson.M
+			if err := w.db.Collection("recoveryEvents").FindOne(context.Background(),
+				bson.M{"source": "import:trello", "boardIds": result.BoardIDs[0]}).Decode(&report); err != nil {
+				t.Fatal(err)
+			}
+			detail := strOf(report["detail"])
+			if !strings.Contains(detail, "1 Power-Up data record(s) on the board") ||
+				!strings.Contains(detail, "Power-Up data on 1 card(s)") || strings.Contains(detail, "_VALUE") {
+				t.Fatalf("unexpected Power-Up report: %q", detail)
 			}
 		})
 	}
