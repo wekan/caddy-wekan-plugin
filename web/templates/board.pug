@@ -1525,6 +1525,10 @@
                               if $.CanEdit
                                 a.minicard-complete-toggle.js-toggle-card-complete(href="#", data-card="{{.ID}}", data-complete="{{if .DueComplete}}false{{else}}true{{end}}", title="{{if .DueComplete}}{{t $.L `card-mark-incomplete`}}{{else}}{{t $.L `card-mark-complete`}}{{end}}")
                                   .materialCheckBox(class="{{if .DueComplete}}is-checked{{end}}")
+                            if .MinicardLinkURL
+                              a.js-linked-link(href="{{.MinicardLinkURL}}", title="{{t $.L `card-settings-linked-card`}}", aria-label="{{t $.L `card-settings-linked-card`}}")
+                                span.linked-icon
+                                  i.fa(class="{{.MinicardLinkIcon}}", aria-hidden="true")
                             span.minicard-title-text
                               if .MinicardKey
                                 span.card-number {{.MinicardKey}} &nbsp;

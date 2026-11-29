@@ -93,6 +93,9 @@ func TestMinicardNumberUsesReadableSource(t *testing.T) {
 	body(t, w.signIn(t, bobClient, "bob", "pw"))
 	url := w.srv.URL + "/b/" + inbox.ID + "/inbox"
 	_, html := get(t, annClient, url)
+	if !strings.Contains(html, `class="js-linked-link" href="/b/`+source.ID+`/source/`+source.Card+`"`) {
+		t.Fatal("the linked minicard should link to the readable source")
+	}
 	if !strings.Contains(html, `class="card-number">SRC-8`) || !strings.Contains(html, `class="card-number">#21`) {
 		t.Fatal("the legacy flag should show the source key and the local number")
 	}
@@ -146,6 +149,9 @@ func TestMinicardNumberUsesReadableSource(t *testing.T) {
 		t.Fatal("the link should show the first five live source attachment names as escaped text")
 	}
 	_, html = get(t, bobClient, url)
+	if strings.Contains(html, `class="js-linked-link"`) {
+		t.Fatal("a private source should not expose a direct link")
+	}
 	if strings.Count(html, "minicard-swimlane-name") != 1 || strings.Contains(html, "Source lane") {
 		t.Fatal("a private source should not reveal its swimlane name")
 	}
@@ -167,9 +173,9 @@ func TestMinicardNumberUsesReadableSource(t *testing.T) {
 	if !strings.Contains(html, `class="card-number">#21`) || strings.Contains(html, "SRC-8") || strings.Contains(html, "#99") {
 		t.Fatal("a private source and the linked card's local number should stay hidden")
 	}
-	set("boards", inbox.ID, bson.M{"allowsCardNumberOnMinicard": false, "allowsSpentTimeOnMinicard": false, "allowsAssignedByOnMinicard": false, "allowsRequestedByOnMinicard": false})
+	set("boards", inbox.ID, bson.M{"allowsLinkedCardOnMinicard": false, "allowsCardNumberOnMinicard": false, "allowsSpentTimeOnMinicard": false, "allowsAssignedByOnMinicard": false, "allowsRequestedByOnMinicard": false})
 	_, html = get(t, annClient, url)
-	if strings.Contains(html, `class="card-number"`) || strings.Contains(html, "card-time card-label-") || strings.Contains(html, "minicard-assigned-by") || strings.Contains(html, "minicard-requested-by") {
+	if strings.Contains(html, `class="js-linked-link"`) || strings.Contains(html, `class="card-number"`) || strings.Contains(html, "card-time card-label-") || strings.Contains(html, "minicard-assigned-by") || strings.Contains(html, "minicard-requested-by") {
 		t.Fatal("the minicard setting should override the legacy flag")
 	}
 }

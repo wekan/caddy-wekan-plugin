@@ -2,6 +2,7 @@ package web
 
 import (
 	"context"
+	"net/url"
 	"regexp"
 	"slices"
 	"strconv"
@@ -103,7 +104,7 @@ func minicardBoardPeople(board *Board, value any) []string {
 
 type minicardSourceSettings struct {
 	dependencies, number, creator, attachments, attachmentCount, spentTime, assignedBy, requestedBy, commentCount, swimlaneName bool
-	labels, labelsAbove, labelText                                                                                              bool
+	linkedCard, labels, labelsAbove, labelText                                                                                  bool
 }
 
 func (s *Server) annotateMinicardSources(ctx context.Context, board *Board, viewer *User, cards []*Card, show minicardSourceSettings) {
@@ -145,6 +146,10 @@ func (s *Server) annotateMinicardSources(ctx context.Context, board *Board, view
 			if !source.readable(sourceBoard, viewer) {
 				continue
 			}
+			if show.linkedCard {
+				card.MinicardLinkURL = "/b/" + url.PathEscape(sourceBoard.ID) + "/" + url.PathEscape(sourceBoard.Slug) + "/" + url.PathEscape(source.ID)
+				card.MinicardLinkIcon = "fa-id-card"
+			}
 			input = cardDeps{sourceBoard, normalizeDependencies(source.Dependencies)}
 			number = source.CardNumber
 			creator = source.CreatorID
@@ -156,6 +161,16 @@ func (s *Server) annotateMinicardSources(ctx context.Context, board *Board, view
 			laneID = source.SwimlaneID
 			labelIDs = source.LabelIDs
 			hours, overtime = source.SpentHours, source.Overtime == true
+		}
+		if show.linkedCard && card.Type == "cardType-linkedBoard" && validID(card.minicardLinkedID) {
+			id := card.minicardLinkedID
+			if _, seen := boards[id]; !seen {
+				boards[id], _ = s.boardFor(ctx, id, viewer)
+			}
+			if target := boards[id]; target != nil && !target.Archived {
+				card.MinicardLinkURL = "/b/" + url.PathEscape(target.ID) + "/" + url.PathEscape(target.Slug)
+				card.MinicardLinkIcon = "fa-folder"
+			}
 		}
 		if show.spentTime {
 			card.MinicardSpent = minicardSpentDuration(hours)

@@ -88,6 +88,7 @@ func (s *Server) annotateMinicards(ctx context.Context, b *Board, viewer *User, 
 	}
 	s.fillCardsExtras(ctx, all)
 	show := minicardSourceSettings{
+		linkedCard:      boardFlag(board, "allowsLinkedCardOnMinicard", true),
 		labels:          minicardFlag(board, "allowsLabelsOnMinicard", "allowsLabels", true),
 		labelsAbove:     boardFlag(board, "labelsAboveTitleOnMinicard", false),
 		labelText:       labelTextShown(nil, board["showLabelText"]),
