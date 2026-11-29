@@ -1635,7 +1635,13 @@
                                   i.fa.fa-history
                                   | {{$c.MinicardSides.LastActivity}}
                             else if eq .Key "descriptionBadge"
-                              if $c.MinicardSides.DescriptionBadge
+                              if $c.MinicardSides.DescriptionText
+                                if $c.MinicardSides.DescriptionTitle
+                                  .minicard-description-title
+                                    i.fa.fa-file-text-o
+                                    |  {{t $.L `description`}}
+                                .minicard-description {{viewer $c.Description $.TextPolicy}}
+                              else if $c.MinicardSides.DescriptionBadge
                                 .badge.badge-state-image-only(title="{{$c.Description}}")
                                   span.badge-icon
                                     i.fa.fa-file-text-o

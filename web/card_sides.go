@@ -77,9 +77,9 @@ func (s *Server) fillCardsExtras(ctx context.Context, cards []*Card) {
 // minicardSides are the minicard's: its colour, who requested it, where,
 // when it last changed, and the description's badge.
 type minicardSides struct {
-	ColorClass, LastActivity string
-	Locations                []string
-	DescriptionBadge         bool
+	ColorClass, LastActivity                            string
+	Locations                                           []string
+	DescriptionBadge, DescriptionText, DescriptionTitle bool
 }
 
 // boardFlag is a board's boolean setting, or def when it never set it.
@@ -110,7 +110,9 @@ func sidesOfMinicard(board bson.M, c *Card, dateFormat string) minicardSides {
 		}
 		out.LastActivity = formatDateByUserPreference(c.DateLastActivity, dateFormat, true, "")
 	}
-	out.DescriptionBadge = c.Description != "" && !boardFlag(board, "allowsDescriptionTextOnMinicard", false) &&
+	out.DescriptionText = c.Description != "" && boardFlag(board, "allowsDescriptionTextOnMinicard", false)
+	out.DescriptionTitle = out.DescriptionText && boardFlag(board, "allowsDescriptionTitleOnMinicard", true)
+	out.DescriptionBadge = c.Description != "" && !out.DescriptionText &&
 		boardFlag(board, "allowsDescriptionBadgeOnMinicard", true)
 	return out
 }

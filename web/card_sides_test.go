@@ -133,3 +133,43 @@ func TestCardExtrasTolerateOtherTypes(t *testing.T) {
 		t.Fatal("and opened")
 	}
 }
+
+func TestMinicardDescriptionText(t *testing.T) {
+	w := newTestWeKan(t)
+	ctx := context.Background()
+	w.seedUser(t, "ann", "pw")
+	rb := newRESTBoard(t, w, login(t, w, "ann"), "Mini")
+	if _, err := w.db.Collection("cards").UpdateOne(ctx, bson.M{"_id": rb.Card},
+		bson.M{"$set": bson.M{"description": "**Description preview**"}}); err != nil {
+		t.Fatal(err)
+	}
+	client := w.client(t)
+	body(t, w.signIn(t, client, "ann", "pw"))
+	url := w.srv.URL + "/b/" + rb.ID + "/mini"
+	read := func() string {
+		t.Helper()
+		_, html := get(t, client, url)
+		return html
+	}
+	configure := func(settings bson.M) {
+		t.Helper()
+		if _, err := w.db.Collection("boards").UpdateOne(ctx, bson.M{"_id": rb.ID}, bson.M{"$set": settings}); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if html := read(); strings.Contains(html, `class="minicard-description"`) ||
+		!strings.Contains(html, `title="**Description preview**"`) {
+		t.Fatal("the default should show the compact description badge")
+	}
+	configure(bson.M{"allowsDescriptionTextOnMinicard": true})
+	if html := read(); !strings.Contains(html, `class="minicard-description-title"`) ||
+		!strings.Contains(html, `class="minicard-description"`) || !strings.Contains(html, "Description preview") ||
+		strings.Contains(html, `title="**Description preview**"`) {
+		t.Fatal("the preview should show the heading and description in place of the badge")
+	}
+	configure(bson.M{"allowsDescriptionTitleOnMinicard": false})
+	if html := read(); strings.Contains(html, `class="minicard-description-title"`) ||
+		!strings.Contains(html, `class="minicard-description"`) {
+		t.Fatal("the heading setting should preserve the description preview")
+	}
+}
