@@ -458,12 +458,14 @@ func (s *Server) apiSetCardField(w http.ResponseWriter, r *http.Request, u *User
 		apiError(w, http.StatusBadRequest, "a custom field's value is text, a number, true or false, or a list of them")
 		return
 	}
+	changed := false
 	fields := bson.A{}
 	arr, _ := raw["customFields"].(bson.A)
 	for _, e := range arr {
 		d, _ := e.(bson.D)
 		m := docMap(d)
 		if m["_id"] == field {
+			changed = !sameFieldValue(m["value"], value)
 			m = map[string]any{"_id": m["_id"], "value": value}
 		}
 		fields = append(fields, m)
@@ -471,6 +473,14 @@ func (s *Server) apiSetCardField(w http.ResponseWriter, r *http.Request, u *User
 	if _, err := s.cardsUpdateOne(r.Context(), u.ID, bson.M{"_id": raw["_id"]}, bson.M{"$set": bson.M{"customFields": fields}}); err != nil {
 		apiError(w, http.StatusInternalServerError, err.Error())
 		return
+	}
+	if changed {
+		kind := "setCustomField"
+		if value == nil {
+			kind = "unsetCustomField"
+		}
+		s.activity(r.Context(), u.ID, kind, bson.M{"boardId": b.ID, "cardId": raw["_id"], "listId": list,
+			"swimlaneId": raw["swimlaneId"], "customFieldId": field, "value": value})
 	}
 	s.hub.publishFrom(b.ID, "board-changed", r.Header.Get("X-Weddy-Page"))
 	writeJSON(w, http.StatusOK, map[string]any{"_id": raw["_id"], "customFields": fields})
