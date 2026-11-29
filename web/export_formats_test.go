@@ -989,3 +989,62 @@ func TestTasksOrgAndSuperProductivityExportCustomFields(t *testing.T) {
 		}
 	}
 }
+
+func TestPlannerExportCustomFields(t *testing.T) {
+	w := newTestWeKan(t)
+	w.seedUser(t, "ann", "pw")
+	token := login(t, w, "ann")
+	board := newRESTBoard(t, w, token, "Planner fields")
+	ctx := context.Background()
+	var values bson.A
+	for name, value := range map[string]string{"Progress": "Completed", "Priority": "Urgent", "Completed By": "Ann"} {
+		id := randomID()
+		if _, err := w.db.Collection("customFields").InsertOne(ctx, bson.M{
+			"_id": id, "name": name, "type": "text", "boardIds": bson.A{board.ID},
+		}); err != nil {
+			t.Fatal(err)
+		}
+		values = append(values, bson.M{"_id": id, "value": value})
+	}
+	if _, err := w.db.Collection("cards").UpdateOne(ctx, bson.M{"_id": board.Card},
+		bson.M{"$set": bson.M{"customFields": values, "dueAt": time.Date(2024, 1, 1, 0, 0, 0, 0, time.UTC)}}); err != nil {
+		t.Fatal(err)
+	}
+
+	for fields, want := range map[string][4]string{
+		"custom-fields,dates": {"Completed", "Urgent", "false", "Ann"},
+		"dates":               {"Not started", "Medium", "true", ""},
+	} {
+		req, err := http.NewRequest("GET", w.srv.URL+"/api/boards/"+board.ID+"/export/planner?fields="+fields, nil)
+		if err != nil {
+			t.Fatal(err)
+		}
+		req.Header.Set("Authorization", "Bearer "+token)
+		res, err := testClient.Do(req)
+		if err != nil {
+			t.Fatal(err)
+		}
+		raw, err := io.ReadAll(res.Body)
+		res.Body.Close()
+		if err != nil || res.StatusCode != 200 {
+			t.Fatalf("Planner export HTTP %d: %v", res.StatusCode, err)
+		}
+		sheets, err := readXlsxValues(raw)
+		if err != nil || len(sheets) != 1 || len(sheets[0].Rows) != 6 {
+			t.Fatalf("Planner workbook: %+v, %v", sheets, err)
+		}
+		row := sheets[0].Rows[5]
+		for i, column := range []int{3, 4, 10, 12} {
+			var got any
+			if column < len(row) {
+				got = row[column]
+			}
+			if got == nil {
+				got = ""
+			}
+			if got != want[i] {
+				t.Errorf("fields=%s: column %s = %v, want %q", fields, plannerColumns[column], got, want[i])
+			}
+		}
+	}
+}

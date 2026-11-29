@@ -426,10 +426,17 @@ func formatPlannerRows(d extBoard, now time.Time) workbookRows {
 	}
 	rows := [][]any{{"Plan name", title}, {"Plan ID", d.Board.ID}, {"Date of export", now.UTC().Format("01/02/2006")}, {}, toAny(plannerColumns)}
 	for _, i := range d.Items {
-		completed := i.EndAt != ""
-		progress := "Not started"
-		if completed {
-			progress = "Completed"
+		progress, _ := jsGet(i.CustomFields, "Progress").(string)
+		if !contains(plannerProgress, progress) {
+			progress = "Not started"
+			if i.EndAt != "" {
+				progress = "Completed"
+			}
+		}
+		completed := progress == "Completed"
+		priority, _ := jsGet(i.CustomFields, "Priority").(string)
+		if !contains(plannerPriority, priority) {
+			priority = "Medium"
 		}
 		entries := checklistEntries(i)
 		done := 0
@@ -466,12 +473,13 @@ func formatPlannerRows(d extBoard, now time.Time) workbookRows {
 		if creator == "" {
 			creator = i.RequestedBy
 		}
-		completedDate := ""
+		completedDate, completedBy := "", ""
 		if completed {
 			completedDate = plannerDateText(i.EndAt)
+			completedBy = cdOr(jsGet(i.CustomFields, "Completed By"))
 		}
-		rows = append(rows, []any{i.CardID, name, bucket, progress, "Medium", strings.Join(people(i), ";"), creator,
-			plannerDateText(i.CreatedAt), plannerDateText(i.StartAt), plannerDateText(i.DueAt), late, completedDate, "",
+		rows = append(rows, []any{i.CardID, name, bucket, progress, priority, strings.Join(people(i), ";"), creator,
+			plannerDateText(i.CreatedAt), plannerDateText(i.StartAt), plannerDateText(i.DueAt), late, completedDate, completedBy,
 			i.Description, count, strings.Join(items, ";"), strings.Join(labels, ";")})
 	}
 	return workbookRows{Sheet: "Tasks", Rows: rows}
