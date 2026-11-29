@@ -1,15 +1,17 @@
 package web
 
 import (
+	"cmp"
+	"fmt"
 	"regexp"
+	"slices"
 	"strconv"
 	"strings"
 )
 
 // OpenProject's work-packages collection (GET /api/v3/work_packages), as
 // Node.js WeKan's externalParsers.js parseOpenProject reads it - checked
-// against WeKan's own parser. Its versions and sprints (scrumTransfer) are
-// not read: Weddy has no sprints yet.
+// against WeKan's own parser.
 
 func init() { importParsers["openproject"] = parseOpenProject }
 
@@ -215,6 +217,7 @@ func parseOpenProject(data any) (jsObject, error) {
 			t.set("attachments", files)
 		}
 		if hasID {
+			t.set("externalId", id)
 			t.set("ref", id)
 		}
 		if p, ok := halID(jsGet(links, "parent")); ok {
@@ -289,5 +292,138 @@ func parseOpenProject(data any) (jsObject, error) {
 	if !jsTruthy(name) {
 		name = "Imported OpenProject"
 	}
-	return importDoc(name, uniqColumns(tasks), tasks, []any{}, []any{}), nil
+	doc := importDoc(name, uniqColumns(tasks), tasks, []any{}, []any{})
+	openProjectImportPlanning(&doc, elements, tasks, data)
+	return doc, nil
+}
+
+func openProjectImportPlanning(doc *jsObject, elements, tasks []any, data any) {
+	var losses []any
+	lost := func(path, reason string) {
+		losses = append(losses, jsObject{{"path", path}, {"reason", reason}})
+	}
+	for _, kind := range []string{"version", "sprint"} {
+		resources := map[string]any{}
+		keep := func(resource any) {
+			if id := jsGet(resource, "id"); id != nil {
+				resources[jsStr(id)] = resource
+			}
+		}
+		for _, resource := range embeddedElements(data, kind+"s") {
+			keep(resource)
+		}
+		for _, item := range elements {
+			keep(jsGet(jsGet(item, "_embedded"), kind))
+		}
+		var records []any
+		seen := map[string]bool{}
+		skipped := map[string]bool{}
+		for index, item := range elements {
+			link := jsGet(jsGet(item, "_links"), kind)
+			id, _ := halID(link)
+			title, _ := halTitle(link)
+			if id == "" && title == "" && !jsTruthy(jsGet(link, "href")) {
+				continue
+			}
+			resource := resources[id]
+			name, _ := truncText(jsTrim(importText(jsOr(jsGet(resource, "name"), title))), 200)
+			if name == "" {
+				lost(fmt.Sprintf("/_embedded/elements/%d/_links/%s", index, kind), "untitled "+kind+" was not imported")
+				continue
+			}
+			if id == "" {
+				id = "title:" + name
+			}
+			path := "/" + kind + "s/" + id
+			if !seen[id] {
+				seen[id] = true
+				state := "planned"
+				if resource == nil {
+					lost(path, "only the title was exported; imported as planned")
+				} else if kind == "sprint" {
+					status := strOf(jsGet(jsGet(jsGet(resource, "_links"), "status"), "href"))
+					switch strings.TrimPrefix(status, "urn:openproject-org:api:v3:sprints:status:") {
+					case "completed":
+						lost(path, "completed sprint was skipped because the export lacks commitment and close snapshots")
+						skipped[id] = true
+					case "active":
+						lost(path, "active sprint imported as planned because the export lacks a commitment snapshot")
+					case "in_planning":
+					default:
+						lost(path, "unknown sprint status; imported as planned")
+					}
+				} else {
+					switch jsGet(resource, "status") {
+					case "closed":
+						state = "released"
+						lost(path, "closed version imported as released without a release date")
+					case "open", "locked":
+					default:
+						lost(path, "unknown version status; imported as planned")
+					}
+				}
+				if !skipped[id] {
+					description := jsGet(resource, "description")
+					if raw, ok := jsLookup(description, "raw"); ok {
+						description = raw
+					}
+					endKey, textKey := "endDate", "notes"
+					if kind == "sprint" {
+						endKey, textKey = "finishDate", "goal"
+					}
+					notes, _ := truncText(jsTrim(importText(description)), 10000)
+					record := jsObject{{"recordId", id}, {"id", id}, {"name", name}, {"state", state},
+						{textKey, notes}}
+					startRaw, endRaw := jsGet(resource, "startDate"), jsGet(resource, endKey)
+					start, hasStart := importedDate(startRaw)
+					end, hasEnd := importedDate(endRaw)
+					switch {
+					case (startRaw != nil && !hasStart) || (endRaw != nil && !hasEnd):
+						lost(path, "invalid planned dates were omitted")
+					case hasStart && hasEnd && end.Before(start):
+						lost(path, "reversed planned dates were omitted")
+					default:
+						if hasStart {
+							record.set("plannedStart", jsDate(start))
+						}
+						if hasEnd {
+							record.set("plannedEnd", jsDate(end))
+						}
+					}
+					records = append(records, record)
+				}
+			}
+			if !skipped[id] {
+				task := tasks[index].(jsObject)
+				task.set("openproject_"+kind, id)
+				tasks[index] = task
+			}
+		}
+		if len(records) > 0 {
+			key := "openproject_releases"
+			if kind == "sprint" {
+				key = "openproject_sprints"
+			}
+			doc.set(key, records)
+		}
+	}
+	type rankedTask struct {
+		index    int
+		position float64
+	}
+	var ranked []rankedTask
+	for index, item := range elements {
+		if position, ok := toFloat(jsGet(item, "position")); ok && !isInf(position) && position == position {
+			ranked = append(ranked, rankedTask{index, position})
+		}
+	}
+	slices.SortStableFunc(ranked, func(a, b rankedTask) int { return cmp.Compare(a.position, b.position) })
+	for rank, entry := range ranked {
+		task := tasks[entry.index].(jsObject)
+		task.set("openproject_rank", rank+1)
+		tasks[entry.index] = task
+	}
+	if len(losses) > 0 {
+		doc.set("unsupported", losses)
+	}
 }

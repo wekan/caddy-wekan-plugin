@@ -70,7 +70,7 @@ var allowedColors = append([]string{"white"}, labelPalette...)
 
 type generalImport struct {
 	jiraEstimateField string
-	jiraReleases      map[string]string
+	releases          map[string]string
 	// losses are the creator's own, beside the parser's: fields, watchers,
 	// attachments and links that did not come over (WeKan's this.losses).
 	losses        []any
@@ -240,7 +240,7 @@ func (s *Server) importGeneral(ctx context.Context, u *User, doc any, source str
 			g.order = append(g.order, id)
 		}
 	}
-	if source == "taiga" || source == "jira" {
+	if source == "taiga" || source == "jira" || source == "openproject" {
 		if err := g.importExternalSprints(b.ID, doc); err != nil {
 			return nil, err
 		}
@@ -249,7 +249,9 @@ func (s *Server) importGeneral(ctx context.Context, u *User, doc any, source str
 		if err := g.importJiraEstimate(b.ID, jsGet(doc, "jira_estimate_mapping")); err != nil {
 			return nil, err
 		}
-		if err := g.importJiraReleases(b.ID, doc); err != nil {
+	}
+	if source == "jira" || source == "openproject" {
+		if err := g.importExternalReleases(b.ID, doc); err != nil {
 			return nil, err
 		}
 	}
@@ -399,7 +401,7 @@ func (g *generalImport) cards(b *Board, tasks []any, columns []string) error {
 			refs, _ := jsGet(task, "jira_release_refs").([]string)
 			ids := bson.A{}
 			for _, ref := range refs {
-				if id := g.jiraReleases[ref]; id != "" {
+				if id := g.releases[ref]; id != "" {
 					ids = append(ids, id)
 				}
 			}
@@ -417,6 +419,21 @@ func (g *generalImport) cards(b *Board, tasks []any, columns []string) error {
 			}
 			if spent, ok := jsGet(task, "spentTime").(float64); ok {
 				card["spentTime"] = spent
+			}
+		}
+		if g.source == "openproject" {
+			scrum := bson.M{}
+			if id := g.sprints[strOf(jsGet(task, "openproject_sprint"))]; id != "" {
+				scrum["sprintId"] = id
+			}
+			if id := g.releases[strOf(jsGet(task, "openproject_version"))]; id != "" {
+				scrum["releaseId"] = id
+			}
+			if rank, ok := jsGet(task, "openproject_rank").(int); ok {
+				scrum["backlogRank"] = rank
+			}
+			if len(scrum) > 0 {
+				card["scrum"] = scrum
 			}
 		}
 		if g.source == "taiga" {

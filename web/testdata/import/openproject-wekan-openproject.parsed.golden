@@ -20,6 +20,7 @@
           "path": "/api/v3/attachments/1/content"
         }
       ],
+      "externalId": "1",
       "ref": "1",
       "dependencies": [],
       "title": "Audit task – Å 中文",

@@ -575,3 +575,48 @@ func TestJiraImportCommentPageOffset(t *testing.T) {
 		t.Fatalf("Jira comment page: %v", doc)
 	}
 }
+
+func TestImportOpenProjectPlanning(t *testing.T) {
+	w := newTestWeKan(t)
+	ctx := context.Background()
+	w.seedUser(t, "ann", "pw")
+	c := w.client(t)
+	body(t, w.signIn(t, c, "ann", "pw"))
+	const payload = `{"_links":{"self":{"title":"OpenProject planning"}},"_embedded":{
+	  "versions":[{"id":3,"name":"Release","status":"closed","endDate":"2026-11-20"}],
+	  "sprints":{"elements":[{"id":2,"name":"Current","description":{"raw":"Goal"},"_links":{"status":{"href":"urn:openproject-org:api:v3:sprints:status:active"}}}]},
+	  "elements":[{"id":1,"subject":"Later","position":5},{"id":2,"subject":"Earlier","position":2,"spentTime":"PT1H30M",
+	    "_links":{"version":{"href":"/api/v3/versions/3"},"sprint":{"href":"/api/v3/sprints/2"}}}]}}`
+	res, err := c.PostForm(w.srv.URL+"/import/openproject", url.Values{"text": {payload}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer res.Body.Close()
+	if res.StatusCode != http.StatusSeeOther {
+		t.Fatalf("import status = %d", res.StatusCode)
+	}
+	var board, card, sprint, release bson.M
+	for _, row := range []struct {
+		collection string
+		filter     bson.M
+		dst        *bson.M
+	}{
+		{"boards", bson.M{"title": "OpenProject planning"}, &board},
+		{"cards", bson.M{"title": "Earlier"}, &card},
+		{"scrumSprints", bson.M{"name": "Current"}, &sprint},
+		{"scrumReleases", bson.M{"name": "Release"}, &release},
+	} {
+		if err := w.db.Collection(row.collection).FindOne(ctx, row.filter).Decode(row.dst); err != nil {
+			t.Fatal(err)
+		}
+	}
+	planning := asM(card["scrum"])
+	rank, _ := toFloat(planning["backlogRank"])
+	if planning["sprintId"] != sprint["_id"] || planning["releaseId"] != release["_id"] || rank != 1 || card["spentTime"] != 1.5 {
+		t.Fatalf("card planning/time: %v / %v", planning, card["spentTime"])
+	}
+	if sprint["state"] != "planned" || sprint["goal"] != "Goal" || release["state"] != "released" ||
+		release["releasedAt"] != nil || release["plannedEnd"] == nil || asM(board["scrum"])["enabled"] != true {
+		t.Fatalf("planning records: %v / %v / %v", sprint, release, board["scrum"])
+	}
+}

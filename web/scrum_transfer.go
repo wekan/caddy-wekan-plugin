@@ -965,7 +965,7 @@ func (g *generalImport) importExternalSprints(boardID string, doc any) error {
 		name, _ := jsGet(sprint, "name").(string)
 		recordID := strOf(jsGet(sprint, "recordId"))
 		ref := name
-		if g.source == "jira" {
+		if g.source != "taiga" {
 			ref = recordID
 		}
 		if ref == "" || name == "" || g.sprints[ref] != "" {
@@ -978,7 +978,7 @@ func (g *generalImport) importExternalSprints(boardID string, doc any) error {
 		if recordID != "" {
 			row["provenance"] = bson.M{"system": g.source, "recordId": recordID}
 		}
-		if g.source == "jira" {
+		if g.source != "taiga" {
 			row["goal"] = strOf(jsGet(sprint, "goal"))
 		}
 		for _, key := range []string{"plannedStart", "plannedEnd"} {
@@ -991,7 +991,7 @@ func (g *generalImport) importExternalSprints(boardID string, doc any) error {
 		}
 		g.sprints[ref] = id
 	}
-	if g.source == "jira" && len(g.sprints) > 0 {
+	if g.source != "taiga" && len(g.sprints) > 0 {
 		_, err := g.s.db.Collection("boards").UpdateOne(g.ctx, bson.M{"_id": eq(boardID)},
 			bson.M{"$set": bson.M{"scrum.enabled": true}})
 		return err
@@ -999,12 +999,12 @@ func (g *generalImport) importExternalSprints(boardID string, doc any) error {
 	return nil
 }
 
-func (g *generalImport) importJiraReleases(boardID string, doc any) error {
-	releases, _ := jsGet(doc, "jira_releases").([]any)
+func (g *generalImport) importExternalReleases(boardID string, doc any) error {
+	releases, _ := jsGet(doc, g.source+"_releases").([]any)
 	if len(releases) == 0 {
 		return nil
 	}
-	g.jiraReleases = make(map[string]string, len(releases))
+	g.releases = make(map[string]string, len(releases))
 	for _, release := range releases {
 		sourceID := strOf(jsGet(release, "id"))
 		id := randomID()
@@ -1012,7 +1012,12 @@ func (g *generalImport) importJiraReleases(boardID string, doc any) error {
 		row := bson.M{"_id": id, "boardId": boardID, "name": jsGet(release, "name"), "state": state,
 			"notes": jsGet(release, "notes"), "revision": int32(1), "incarnation": randomID(),
 			"createdBy": g.u.ID, "updatedBy": g.u.ID, "createdAt": g.now, "updatedAt": g.now,
-			"provenance": bson.M{"system": "jira", "recordId": sourceID}}
+			"provenance": bson.M{"system": g.source, "recordId": sourceID}}
+		for _, key := range []string{"plannedStart", "plannedEnd"} {
+			if date, ok := importedDate(jsGet(release, key)); ok {
+				row[key] = date
+			}
+		}
 		if date, ok := importedDate(jsGet(release, "date")); ok {
 			row["plannedEnd"] = date
 			if state == "released" {
@@ -1022,7 +1027,7 @@ func (g *generalImport) importJiraReleases(boardID string, doc any) error {
 		if _, err := g.s.db.Collection("scrumReleases").InsertOne(g.ctx, row); err != nil {
 			return err
 		}
-		g.jiraReleases[sourceID] = id
+		g.releases[sourceID] = id
 	}
 	_, err := g.s.db.Collection("boards").UpdateOne(g.ctx, bson.M{"_id": eq(boardID)},
 		bson.M{"$set": bson.M{"scrum.enabled": true}})

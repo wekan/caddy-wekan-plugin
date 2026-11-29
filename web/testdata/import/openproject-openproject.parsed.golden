@@ -29,8 +29,14 @@
   ],
   "tasks": [
     {
+      "externalId": "1",
       "ref": "1",
-      "dependencies": [],
+      "dependencies": [
+        {
+          "ref": "2",
+          "type": "is-blocked-by"
+        }
+      ],
       "title": "Write   spec now",
       "description": "line one\n\nline \"two\" <b>",
       "column_name": "To Do",
@@ -38,6 +44,7 @@
       "date_due": "2026-11-20T10:00:00.000Z",
       "date_started": "2026-11-10T00:00:00.000Z",
       "date_creation": "2026-11-01T08:00:00.000Z",
+      "spent_hours": 1.13,
       "owner_username": "alice",
       "assignees": [
         "bob"
@@ -62,6 +69,7 @@
       ]
     },
     {
+      "externalId": "2",
       "ref": "2",
       "parent_ref": "1",
       "dependencies": [],
@@ -70,14 +78,21 @@
       "column_name": "Done",
       "swimlane_name": "Default",
       "date_creation": "2026-11-02T00:00:00.000Z",
+      "spent_hours": 2.5,
       "assignees": [],
       "tags": [],
       "custom_fields": {},
       "comments": []
     },
     {
+      "externalId": "3",
       "ref": "3",
-      "dependencies": [],
+      "dependencies": [
+        {
+          "ref": "2",
+          "type": "is-blocked-by"
+        }
+      ],
       "title": "multi\n  line\ttitle",
       "description": "",
       "column_name": "Archived list",
@@ -96,6 +111,7 @@
       ]
     },
     {
+      "externalId": "4",
       "ref": "4",
       "parent_ref": "2",
       "dependencies": [],
@@ -111,18 +127,21 @@
       "comments": []
     },
     {
+      "externalId": "5",
       "ref": "5",
       "dependencies": [],
       "title": "Orphan of an archived list",
       "description": "",
       "column_name": "Imported",
       "swimlane_name": "Default",
+      "spent_hours": 0.5,
       "assignees": [],
       "tags": [],
       "custom_fields": {},
       "comments": []
     },
     {
+      "externalId": "6",
       "ref": "6",
       "parent_ref": "3",
       "dependencies": [],
