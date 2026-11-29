@@ -2291,6 +2291,14 @@ func (s *Server) archivedItems(r *http.Request, b *Board, lang string) []archive
 	return out
 }
 
+func (s *Server) restoredCardActivity(ctx context.Context, actorID, boardID, cardID string) {
+	var card Card
+	if s.db.Collection("cards").FindOne(ctx, bson.M{"_id": eq(cardID), "boardId": boardID}).Decode(&card) == nil {
+		s.activity(ctx, actorID, "restoredCard", bson.M{"boardId": boardID, "cardId": card.ID,
+			"listId": card.ListID, "swimlaneId": card.SwimlaneID, "cardTitle": card.Title})
+	}
+}
+
 // restoreArchivedPage brings an archived card, list or swimlane back, for
 // whoever may change the board.
 func (s *Server) restoreArchivedPage(w http.ResponseWriter, r *http.Request, u *User) {
@@ -2358,7 +2366,7 @@ func (s *Server) restoreArchivedPage(w http.ResponseWriter, r *http.Request, u *
 	if res.ModifiedCount > 0 {
 		switch kind {
 		case "cards":
-			s.activity(r.Context(), u.ID, "restoredCard", bson.M{"boardId": b.ID, "cardId": id})
+			s.restoredCardActivity(r.Context(), u.ID, b.ID, id)
 		case "lists":
 			s.activity(r.Context(), u.ID, "restoredList", bson.M{"boardId": b.ID, "listId": id})
 		}
@@ -2397,7 +2405,7 @@ func (s *Server) restoreAllArchivedCardsPage(w http.ResponseWriter, r *http.Requ
 		res, err := s.cardsUpdateOne(ctx, u.ID, bson.M{"_id": eq(c.ID), "boardId": b.ID, "archived": true},
 			bson.M{"$set": bson.M{"archived": false, "modifiedAt": time.Now().UTC()}})
 		if err == nil && res.ModifiedCount > 0 {
-			s.activity(ctx, u.ID, "restoredCard", bson.M{"boardId": b.ID, "cardId": c.ID})
+			s.restoredCardActivity(ctx, u.ID, b.ID, c.ID)
 		}
 	}
 	s.hub.publishFrom(b.ID, "board-changed", r.Header.Get("X-Weddy-Page"))
