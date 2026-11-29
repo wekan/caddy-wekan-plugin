@@ -3815,8 +3815,10 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     if (sb) sb.classList.add('is-open');
     var view = wrapper.querySelector('.js-multiselection-view');
     if (view) view.classList.remove('is-hidden');
-    var labels = wrapper.querySelector('.js-selection-labels');
-    if (labels) labels.classList.toggle('is-hidden', !Object.keys(multiSelection.cards).length || !!Object.keys(multiSelection.objects).length);
+    var hideCardActions = !Object.keys(multiSelection.cards).length || !!Object.keys(multiSelection.objects).length;
+    wrapper.querySelectorAll('.js-selection-labels, .js-selection-members').forEach(function (panel) {
+      panel.classList.toggle('is-hidden', hideCardActions);
+    });
     wrapper.querySelectorAll('.js-minicard[data-card]').forEach(function (c) {
       c.classList.toggle('is-selected', !!multiSelection.cards[c.dataset.card]);
     });
@@ -4041,18 +4043,21 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     if (structuralDrag.target) structuralDrag.target.node.classList.remove('structural-drop-target');
     structuralDrag = null;
   }, true);
-  up.on('click', '.js-selection-label', function (event, button) {
+  up.on('click', '.js-selection-label, .js-selection-member', function (event, button) {
     event.preventDefault();
     var board = button.closest('.board-wrapper[data-board]');
     var cardIds = Object.keys(multiSelection.cards);
     if (!board || !cardIds.length || Object.keys(multiSelection.objects).length) return;
-    var panel = button.closest('.js-selection-labels');
-    var error = panel.querySelector('.js-selection-label-error');
+    var member = button.classList.contains('js-selection-member');
+    var kind = member ? 'member' : 'label';
+    var panel = button.closest('.js-selection-' + kind + 's');
+    var error = panel.querySelector('.js-selection-' + kind + '-error');
     panel.querySelectorAll('button').forEach(function (control) { control.disabled = true; });
     error.textContent = '';
     var body = { cardIds: cardIds };
-    body[button.dataset.action === 'remove' ? 'removeLabelIds' : 'addLabelIds'] = [button.dataset.label];
-    fetch('/b/' + encodeURIComponent(board.dataset.board) + '/selection/labels', {
+    var operation = button.dataset.action === 'remove' ? 'remove' : 'add';
+    body[operation + (member ? 'MemberIds' : 'LabelIds')] = [member ? button.dataset.user : button.dataset.label];
+    fetch('/b/' + encodeURIComponent(board.dataset.board) + '/selection/' + kind + 's', {
       method: 'POST', credentials: 'same-origin', body: JSON.stringify(body),
       headers: { 'Content-Type': 'application/json', 'X-Weddy-Page': pageId }
     }).then(function (response) {

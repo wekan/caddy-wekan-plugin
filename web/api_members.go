@@ -19,6 +19,7 @@ func (s *Server) apiMemberRoutes(m *http.ServeMux) {
 	m.HandleFunc("PUT /api/boards/{board}/labels", s.api(s.apiAddLabel))
 	m.HandleFunc("POST /api/boards/{board}/cards/labels", s.api(s.apiBulkLabels))
 	m.HandleFunc("POST /b/{board}/selection/labels", s.page(s.apiBulkLabels))
+	m.HandleFunc("POST /b/{board}/selection/members", s.page(s.bulkCardMembers))
 	m.HandleFunc("POST /api/boards/{board}/members/{user}/{action}", s.api(s.apiBoardMember))
 	m.HandleFunc("POST /api/boards/{board}/members/{member}", s.api(s.apiMemberPermission))
 	m.HandleFunc("POST /api/boards/{board}/lists/{list}/cards/{card}/members/{user}", s.api(s.apiCardMember("members", true)))
@@ -376,14 +377,24 @@ func (s *Server) apiAddLabel(w http.ResponseWriter, r *http.Request, u *User) {
 // apiBulkLabels adds and removes labels on many cards: a merge, never a
 // replacement, and only labels of the board (#5819).
 func (s *Server) apiBulkLabels(w http.ResponseWriter, r *http.Request, u *User) {
+	s.bulkCardSelection(w, r, u, false)
+}
+
+func (s *Server) bulkCardMembers(w http.ResponseWriter, r *http.Request, u *User) {
+	s.bulkCardSelection(w, r, u, true)
+}
+
+func (s *Server) bulkCardSelection(w http.ResponseWriter, r *http.Request, u *User, members bool) {
 	b := s.apiBoardFor(w, r, u, true)
 	if b == nil {
 		return
 	}
 	var req struct {
-		CardIDs        []string `json:"cardIds"`
-		AddLabelIDs    []string `json:"addLabelIds"`
-		RemoveLabelIDs []string `json:"removeLabelIds"`
+		CardIDs         []string `json:"cardIds"`
+		AddLabelIDs     []string `json:"addLabelIds"`
+		RemoveLabelIDs  []string `json:"removeLabelIds"`
+		AddMemberIDs    []string `json:"addMemberIds"`
+		RemoveMemberIDs []string `json:"removeMemberIds"`
 	}
 	if err := decodeJSON(r, &req); err != nil {
 		apiError(w, http.StatusBadRequest, err.Error())
@@ -393,14 +404,27 @@ func (s *Server) apiBulkLabels(w http.ResponseWriter, r *http.Request, u *User) 
 		apiError(w, http.StatusBadRequest, "1 to 500 cards")
 		return
 	}
-	onBoard := map[string]bool{}
-	for _, l := range b.Labels {
-		onBoard[l.ID] = true
-	}
-	for _, id := range append(append([]string{}, req.AddLabelIDs...), req.RemoveLabelIDs...) {
-		if !onBoard[id] {
-			apiError(w, http.StatusBadRequest, fmt.Sprintf("label %q is not on this board", id))
-			return
+	field, add, remove := "labelIds", req.AddLabelIDs, req.RemoveLabelIDs
+	if members {
+		field, add, remove = "members", req.AddMemberIDs, req.RemoveMemberIDs
+		for _, id := range add {
+			if !validID(id) || !b.MemberOf(id) {
+				apiError(w, http.StatusBadRequest, "An added user is not an active member of this board")
+				return
+			}
+		}
+		for _, id := range remove {
+			if !validID(id) {
+				apiError(w, http.StatusBadRequest, "Invalid member ID")
+				return
+			}
+		}
+	} else {
+		for _, id := range append(slices.Clone(add), remove...) {
+			if !slices.ContainsFunc(b.Labels, func(label Label) bool { return label.ID == id }) {
+				apiError(w, http.StatusBadRequest, fmt.Sprintf("label %q is not on this board", id))
+				return
+			}
 		}
 	}
 	in, ok := inIDs(req.CardIDs)
@@ -430,14 +454,14 @@ func (s *Server) apiBulkLabels(w http.ResponseWriter, r *http.Request, u *User) 
 			return
 		}
 	}
-	if len(req.AddLabelIDs) > 0 {
-		if _, err := cards.UpdateMany(r.Context(), filter, bson.M{"$addToSet": bson.M{"labelIds": bson.M{"$each": req.AddLabelIDs}}}); err != nil {
+	if len(add) > 0 {
+		if _, err := cards.UpdateMany(r.Context(), filter, bson.M{"$addToSet": bson.M{field: bson.M{"$each": add}}}); err != nil {
 			apiError(w, http.StatusInternalServerError, err.Error())
 			return
 		}
 	}
-	if len(req.RemoveLabelIDs) > 0 {
-		if _, err := cards.UpdateMany(r.Context(), filter, bson.M{"$pullAll": bson.M{"labelIds": req.RemoveLabelIDs}}); err != nil {
+	if len(remove) > 0 {
+		if _, err := cards.UpdateMany(r.Context(), filter, bson.M{"$pullAll": bson.M{field: remove}}); err != nil {
 			apiError(w, http.StatusInternalServerError, err.Error())
 			return
 		}

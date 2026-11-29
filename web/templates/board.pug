@@ -103,6 +103,16 @@
                     button.js-selection-label(type="button", data-label="{{.ID}}", data-action="add") {{t $.L "add-label"}}
                     button.js-selection-label(type="button", data-label="{{.ID}}", data-action="remove") {{t $.L "remove-label"}}
               p.js-selection-label-error(role="alert")
+          if .SidebarMembers
+            .js-selection-members.is-hidden
+              h3 {{t $.L "multi-selection-member"}}
+              ul.sidebar-list
+                each member in .SidebarMembers
+                  li
+                    span {{.Username}}
+                    button.js-selection-member(type="button", data-user="{{.ID}}", data-action="add") {{t $.L "assign-member"}}
+                    button.js-selection-member(type="button", data-user="{{.ID}}", data-action="remove") {{t $.L "unassign-member"}}
+              p.js-selection-member-error(role="alert")
           ul.pop-over-list
             li
               a.js-archive-selection(href="#") {{t $.L "archive-selection"}}
