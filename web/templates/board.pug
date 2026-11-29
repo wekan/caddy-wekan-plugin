@@ -93,6 +93,16 @@
       if .CanEdit
         .multiselection-sidebar.js-multiselection-view.is-hidden
           h3 {{t $.L "multi-selection-on"}}
+          if .Board.Labels
+            .js-selection-labels.is-hidden
+              h3 {{t $.L "multi-selection-label"}}
+              ul.sidebar-list
+                each label in .Board.Labels
+                  li
+                    span.card-label.square(class="card-label-{{.Color}}") {{if .Name}}{{.Name}}{{else}}{{.Color}}{{end}}
+                    button.js-selection-label(type="button", data-label="{{.ID}}", data-action="add") {{t $.L "add-label"}}
+                    button.js-selection-label(type="button", data-label="{{.ID}}", data-action="remove") {{t $.L "remove-label"}}
+              p.js-selection-label-error(role="alert")
           ul.pop-over-list
             li
               a.js-archive-selection(href="#") {{t $.L "archive-selection"}}

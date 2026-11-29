@@ -18,6 +18,7 @@ import (
 func (s *Server) apiMemberRoutes(m *http.ServeMux) {
 	m.HandleFunc("PUT /api/boards/{board}/labels", s.api(s.apiAddLabel))
 	m.HandleFunc("POST /api/boards/{board}/cards/labels", s.api(s.apiBulkLabels))
+	m.HandleFunc("POST /b/{board}/selection/labels", s.page(s.apiBulkLabels))
 	m.HandleFunc("POST /api/boards/{board}/members/{user}/{action}", s.api(s.apiBoardMember))
 	m.HandleFunc("POST /api/boards/{board}/members/{member}", s.api(s.apiMemberPermission))
 	m.HandleFunc("POST /api/boards/{board}/lists/{list}/cards/{card}/members/{user}", s.api(s.apiCardMember("members", true)))
@@ -407,23 +408,28 @@ func (s *Server) apiBulkLabels(w http.ResponseWriter, r *http.Request, u *User) 
 		apiError(w, http.StatusBadRequest, "no such card on this board")
 		return
 	}
-	filter := bson.M{"boardId": b.ID, "_id": in}
-	// Every card's list first: a refused one stops the whole batch.
-	if cur, err := s.db.Collection("cards").Find(r.Context(), filter); err == nil {
-		var cards []Card
-		_ = cur.All(r.Context(), &cards)
-		for _, c := range cards {
-			if s.refuseInList(r.Context(), b, c.ListID, u, "write", "rest:card-bulk-labels") {
-				apiError(w, http.StatusForbidden, "Forbidden")
-				return
-			}
-		}
+	filter := bson.M{"boardId": b.ID, "_id": in, "archived": bson.M{"$ne": true}, "deletedAt": nil}
+	cards := s.db.Collection("cards")
+	cur, err := cards.Find(r.Context(), filter)
+	if err != nil {
+		apiError(w, http.StatusInternalServerError, "Could not read selected cards")
+		return
 	}
-	if n, _ := s.db.Collection("cards").CountDocuments(r.Context(), filter); int(n) != len(req.CardIDs) {
+	var selected []Card
+	if err := cur.All(r.Context(), &selected); err != nil {
+		apiError(w, http.StatusInternalServerError, "Could not read selected cards")
+		return
+	}
+	if len(selected) != len(req.CardIDs) {
 		apiError(w, http.StatusBadRequest, "a card is not on this board")
 		return
 	}
-	cards := s.db.Collection("cards")
+	for _, c := range selected {
+		if s.refuseInList(r.Context(), b, c.ListID, u, "write", "rest:card-bulk-labels") {
+			apiError(w, http.StatusForbidden, "Forbidden")
+			return
+		}
+	}
 	if len(req.AddLabelIDs) > 0 {
 		if _, err := cards.UpdateMany(r.Context(), filter, bson.M{"$addToSet": bson.M{"labelIds": bson.M{"$each": req.AddLabelIDs}}}); err != nil {
 			apiError(w, http.StatusInternalServerError, err.Error())
