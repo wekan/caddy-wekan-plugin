@@ -1179,3 +1179,23 @@ func TestWrikeExportCustomColumns(t *testing.T) {
 		}
 	}
 }
+
+func TestMicrosoftCSVExportCustomFields(t *testing.T) {
+	board := extBoard{Items: []extItem{{
+		Title: "Build, test", ListTitle: "Backlog", Labels: []string{"Bug", "Release; one"},
+		Owner: "ann", Assignees: []string{"bob"}, Description: "Check <scope>",
+		CustomFields: jsObject{{"Story Points", int32(0)}, {"Ready?", false}, {"Status", "ignored"}},
+	}}}
+	for name, tc := range map[string]struct{ got, want string }{
+		"Azure DevOps": {formatAzureDevOpsCSV(board),
+			"\ufeffID,Work Item Type,Title,Assigned To,State,Tags,Description,Story Points\r\n" +
+				",Bug,\"Build, test\",ann,,Release one; Backlog,<p>Check &lt;scope&gt;</p>,0\r\n"},
+		"Microsoft Lists": {formatMicrosoftListsCSV(board),
+			"\ufeffTitle,Status,Assigned to,Start date,Due date,Tags,Description,Story Points,Ready\r\n" +
+				"\"Build, test\",Backlog,ann; bob,,,Bug; Release  one,Check <scope>,0,FALSE\r\n"},
+	} {
+		if tc.got != tc.want {
+			t.Errorf("%s: got %q, want %q", name, tc.got, tc.want)
+		}
+	}
+}

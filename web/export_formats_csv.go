@@ -1045,3 +1045,124 @@ func formatNotionCsv(d extBoard) string {
 	}
 	return writeCSVRows(rows, csvField, "\r\n")
 }
+
+func formatAzureDevOpsCSV(d extBoard) string {
+	types := []string{"Epic", "Feature", "User Story", "Product Backlog Item", "Requirement", "Bug", "Task",
+		"Issue", "Impediment", "Test Case", "Change Request", "Review", "Risk"}
+	states := []string{"New", "Active", "Resolved", "Closed", "Removed", "To Do", "Doing", "Done",
+		"In Progress", "Approved", "Committed", "Proposed"}
+	match := func(value string, choices []string) string {
+		for _, choice := range choices {
+			if strings.EqualFold(jsTrim(value), choice) {
+				return choice
+			}
+		}
+		return ""
+	}
+	var extra []string
+	for _, field := range []string{"Priority", "Story Points", "Effort", "Severity", "Area Path", "Iteration Path",
+		"Original Estimate", "Remaining Work", "Value Area", "Risk", "Business Value"} {
+		for _, item := range d.Items {
+			if value := jsGet(item.CustomFields, field); value != nil && value != "" {
+				extra = append(extra, field)
+				break
+			}
+		}
+	}
+	rows := [][]string{append([]string{"ID", "Work Item Type", "Title", "Assigned To", "State", "Tags", "Description"}, extra...)}
+	for _, item := range d.Items {
+		kind := "Task"
+		for _, label := range item.Labels {
+			if found := match(label, types); found != "" {
+				kind = found
+				break
+			}
+		}
+		state := match(item.ListTitle, states)
+		var tags []string
+		for _, label := range item.Labels {
+			if !strings.EqualFold(jsTrim(label), kind) {
+				tags = append(tags, label)
+			}
+		}
+		if state == "" {
+			tags = append(tags, item.ListTitle)
+		}
+		for i, tag := range tags {
+			tags[i] = jsTrim(jsCollapse(strings.NewReplacer(",", " ", ";", " ").Replace(tag), " "))
+		}
+		title := jsTrim(item.Title)
+		if title == "" {
+			title = "Untitled"
+		}
+		description := ""
+		if jsTrim(item.Description) != "" {
+			description = vikunjaHTML(item.Description, item.Checklists)
+		}
+		row := []string{"", kind, title, jsTrim(item.Owner), state, strings.Join(uniqueNonEmpty(tags), "; "), description}
+		for _, field := range extra {
+			value := jsGet(item.CustomFields, field)
+			if value == nil {
+				row = append(row, "")
+			} else {
+				row = append(row, cdString(value))
+			}
+		}
+		rows = append(rows, row)
+	}
+	return "\ufeff" + writeCSVRows(rows, csvField, "\r\n")
+}
+
+func formatMicrosoftListsCSV(d extBoard) string {
+	header := []string{"Title", "Status", "Assigned to", "Start date", "Due date", "Tags", "Description"}
+	reserved := strings.Split("status,progress,stage,state,bucket,board column,title,name,item,task,description,notes,details,comments,assigned to,owner,assignee,assigned,created by,start date,start,due date,date due,end date,target date,due,created,completed date,date completed,completed on,tags,category,categories,labels,id", ",")
+	var sources, names []string
+	for _, item := range d.Items {
+		for _, field := range item.CustomFields {
+			clean := strings.Map(func(r rune) rune {
+				if strings.ContainsRune(`~"#%&*:<>?/\{|}`, r) {
+					return ' '
+				}
+				return r
+			}, field.Key)
+			clean = jsTrim(jsCollapse(clean, " "))
+			if clean != "" && !contains(reserved, jsLower(clean)) && !contains(names, clean) {
+				names = append(names, clean)
+				sources = append(sources, field.Key)
+			}
+		}
+	}
+	rows := [][]string{append(header, names...)}
+	for _, item := range d.Items {
+		title := jsTrim(item.Title)
+		if title == "" {
+			title = "Untitled"
+		}
+		var assignees, tags []string
+		for _, person := range append([]string{item.Owner}, item.Assignees...) {
+			if name := jsTrim(person); name != "" {
+				assignees = append(assignees, name)
+			}
+		}
+		for _, label := range item.Labels {
+			if name := jsTrim(strings.ReplaceAll(label, ";", " ")); name != "" {
+				tags = append(tags, name)
+			}
+		}
+		row := []string{title, jsTrim(item.ListTitle), strings.Join(assignees, "; "), obsidianDay(item.StartAt),
+			obsidianDay(item.DueAt), strings.Join(tags, "; "), item.Description}
+		for _, field := range sources {
+			var text string
+			switch value := jsGet(item.CustomFields, field).(type) {
+			case bool:
+				text = strings.ToUpper(strconv.FormatBool(value))
+			case nil:
+			default:
+				text = cdString(value)
+			}
+			row = append(row, text)
+		}
+		rows = append(rows, row)
+	}
+	return "\ufeff" + writeCSVRows(rows, csvField, "\r\n")
+}

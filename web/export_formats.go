@@ -23,6 +23,8 @@ import (
 // Each is checked byte for byte against WeKan's own formatter
 // (TestExternalFormatsAreWeKans, testdata/external).
 var externalFormats = map[string][2]string{
+	"azuredevops":       {"csv", "text/csv"},
+	"mslists":           {"csv", "text/csv"},
 	"markdown":          {"md", "text/markdown"},
 	"opml":              {"opml", "text/x-opml"},
 	"todotxt":           {"txt", "text/plain"},
@@ -357,7 +359,7 @@ func (s *Server) collectExternal(ctx context.Context, b *Board, u *User, format 
 	var exportFields *fieldReader
 	var jiraTimeIds [2]string
 	var nativeJiraFields map[string]bool
-	if (format == "orgmode" || format == "trello" || format == "trellozip" || format == "asana" || format == "zenkit" || format == "linear" || format == "quire" || format == "pivotal" || format == "redmine" || format == "clickup" || format == "ticktick" || format == "notion" || format == "focalboard" || format == "obsidian" || format == "vikunja" || format == "tasksorg" || format == "superproductivity" || format == "planner" || format == "teamwork" || format == "monday" || format == "businessmap" || format == "wrike" || format == "jira" || format == "taiga") && want.has("custom-fields") {
+	if (format == "orgmode" || format == "trello" || format == "trellozip" || format == "asana" || format == "zenkit" || format == "linear" || format == "quire" || format == "pivotal" || format == "redmine" || format == "clickup" || format == "ticktick" || format == "notion" || format == "focalboard" || format == "obsidian" || format == "vikunja" || format == "tasksorg" || format == "superproductivity" || format == "planner" || format == "teamwork" || format == "monday" || format == "businessmap" || format == "wrike" || format == "azuredevops" || format == "mslists" || format == "jira" || format == "taiga") && want.has("custom-fields") {
 		exportFields = s.fieldReaderFor(ctx, b, u)
 		if format == "jira" {
 			jiraTimeIds = exportFields.jiraTimeEstimateIds()
@@ -820,6 +822,10 @@ func (s *Server) externalExport(ctx context.Context, b *Board, u *User, format s
 		return []byte(formatQuireCsv(d))
 	case "redmine":
 		return []byte(formatRedmineCsv(d))
+	case "azuredevops":
+		return []byte(formatAzureDevOpsCSV(d))
+	case "mslists":
+		return []byte(formatMicrosoftListsCSV(d))
 	case "notion":
 		return []byte(formatNotionCsv(d))
 	case "wrike":
@@ -886,7 +892,8 @@ var exportTools = func() []exportTool {
 		{"trello", "Trello", "fa-upload"}, {"trellozip", "Trello (.zip)", "fa-upload"}, {"jira", "Jira", "fa-upload"}, {"deck", "NextCloud Deck", "fa-upload"},
 		{"openproject", "OpenProject", "fa-upload"}, {"github", "GitHub", "fa-upload"}, {"gitlab", "GitLab", "fa-upload"},
 		{"gitea", "Gitea", "fa-upload"}, {"forgejo", "Forgejo", "fa-upload"}, {"asana", "Asana", "fa-upload"},
-		{"zenkit", "Zenkit", "fa-upload"}, {"taiga", "Taiga", "fa-upload"}}
+		{"zenkit", "Zenkit", "fa-upload"}, {"taiga", "Taiga", "fa-upload"},
+		{"azuredevops", "Azure DevOps Boards", "fa-th-list"}, {"mslists", "Microsoft Lists", "fa-list"}}
 	var out []exportTool
 	for _, t := range all {
 		if _, ok := externalFormats[t.Key]; ok {
