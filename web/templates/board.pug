@@ -1587,6 +1587,12 @@
                                   span.card-time(class="{{if $c.MinicardOvertime}}card-label-red{{else}}card-label-green{{end}}", title="{{t $.L `time`}}")
                                     i.fa.fa-clock-o
                                     |  {{$c.MinicardSpent}}
+                            else if eq .Key "attachmentCount"
+                              if $c.MinicardAttachmentCount
+                                .badge.minicard-attachment-count(title="{{t $.L `attachment-count`}}")
+                                  span.badge-icon
+                                    i.fa.fa-paperclip
+                                  span.badge-text {{$c.MinicardAttachmentCount}}
                             else if eq .Key "attachments"
                               each name in $c.MinicardAttachmentNames
                                 .minicard-attachment-name

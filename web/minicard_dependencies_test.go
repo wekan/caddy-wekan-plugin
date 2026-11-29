@@ -124,17 +124,18 @@ func TestMinicardNumberUsesReadableSource(t *testing.T) {
 		}
 	}
 	_, html = get(t, annClient, url)
-	if strings.Contains(html, "minicard-attachment-name") {
+	if strings.Contains(html, "minicard-attachment-name") || strings.Contains(html, "minicard-attachment-count") {
 		t.Fatal("attachment names should be hidden by default")
 	}
-	set("boards", inbox.ID, bson.M{"allowsCreatorOnMinicard": true, "allowsAttachmentListOnMinicard": true})
+	set("boards", inbox.ID, bson.M{"allowsCreatorOnMinicard": true, "allowsAttachmentListOnMinicard": true, "allowsBadgeAttachmentOnMinicard": true})
 	_, html = get(t, annClient, url)
 	if strings.Count(html, "minicard-creator") != 2 ||
 		!strings.Contains(html, `creator-avatar" title="ANN"`) ||
 		!strings.Contains(html, `src="/cdn/storage/avatars/test.png" alt="BOB"`) {
 		t.Fatal("the local and linked minicards should show their creators' initials or image")
 	}
-	if strings.Count(html, "minicard-attachment-name") != 5 ||
+	if strings.Count(html, "minicard-attachment-count") != 1 || !strings.Contains(html, `class="badge-text">6</span>`) ||
+		strings.Count(html, "minicard-attachment-name") != 5 ||
 		!strings.Contains(html, "&lt;source-file&gt;.txt") || !strings.Contains(html, "fifth.txt") ||
 		strings.Contains(html, "sixth.txt") || strings.Contains(html, "removed.txt") || strings.Contains(html, "wrong-board.txt") {
 		t.Fatal("the link should show the first five live source attachment names as escaped text")
@@ -149,7 +150,7 @@ func TestMinicardNumberUsesReadableSource(t *testing.T) {
 	if strings.Contains(html, "1d1h30m") || strings.Contains(html, "card-time card-label-red") {
 		t.Fatal("a private linked source should not reveal its spent time")
 	}
-	if strings.Contains(html, "minicard-attachment-name") {
+	if strings.Contains(html, "minicard-attachment-name") || strings.Contains(html, "minicard-attachment-count") {
 		t.Fatal("a private linked source should not reveal its attachments")
 	}
 	if strings.Count(html, "minicard-creator") != 1 || strings.Contains(html, `alt="BOB"`) {

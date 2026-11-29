@@ -100,7 +100,7 @@ func minicardBoardPeople(board *Board, value any) []string {
 }
 
 type minicardSourceSettings struct {
-	dependencies, number, creator, attachments, spentTime, assignedBy, requestedBy bool
+	dependencies, number, creator, attachments, attachmentCount, spentTime, assignedBy, requestedBy bool
 }
 
 func (s *Server) annotateMinicardSources(ctx context.Context, board *Board, viewer *User, cards []*Card, show minicardSourceSettings) {
@@ -170,7 +170,7 @@ func (s *Server) annotateMinicardSources(ctx context.Context, board *Board, view
 			card.MinicardRequestedBy = requestedBy
 			card.minicardRequesterIDs = minicardBoardPeople(input.board, requesters)
 		}
-		if show.attachments {
+		if show.attachments || show.attachmentCount {
 			key := minicardAttachmentSource{BoardID: input.board.ID, CardID: sourceID}
 			attachmentSources[key] = append(attachmentSources[key], card)
 		}
@@ -184,7 +184,7 @@ func (s *Server) annotateMinicardSources(ctx context.Context, board *Board, view
 			}
 		}
 	}
-	s.annotateMinicardAttachmentNames(ctx, attachmentSources)
+	s.annotateMinicardAttachments(ctx, attachmentSources, show.attachments, show.attachmentCount)
 	targets := s.minicardDependencyCards(ctx, targetIDs)
 	for card, input := range inputs {
 		card.MinicardDeps = dependencyBadge(input.deps, func(id string) bool {

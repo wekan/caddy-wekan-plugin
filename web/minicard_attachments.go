@@ -12,7 +12,7 @@ type minicardAttachmentSource struct {
 	CardID  string `bson:"cardId"`
 }
 
-func (s *Server) annotateMinicardAttachmentNames(ctx context.Context, sources map[minicardAttachmentSource][]*Card) {
+func (s *Server) annotateMinicardAttachments(ctx context.Context, sources map[minicardAttachmentSource][]*Card, names, count bool) {
 	if len(sources) == 0 {
 		return
 	}
@@ -33,11 +33,14 @@ func (s *Server) annotateMinicardAttachmentNames(ctx context.Context, sources ma
 			Name string                   `bson:"name"`
 			Meta minicardAttachmentSource `bson:"meta"`
 		}
-		if cursor.Decode(&attachment) != nil || attachment.Name == "" {
+		if cursor.Decode(&attachment) != nil {
 			continue
 		}
 		for _, card := range sources[attachment.Meta] {
-			if len(card.MinicardAttachmentNames) < 5 {
+			if count {
+				card.MinicardAttachmentCount++
+			}
+			if names && attachment.Name != "" && len(card.MinicardAttachmentNames) < 5 {
 				card.MinicardAttachmentNames = append(card.MinicardAttachmentNames, attachment.Name)
 			}
 		}

@@ -85,13 +85,14 @@ func (s *Server) annotateMinicards(ctx context.Context, b *Board, viewer *User, 
 	}
 	s.fillCardsExtras(ctx, all)
 	show := minicardSourceSettings{
-		dependencies: boardFlag(board, "allowsDependenciesOnMinicard", true),
-		number:       minicardFlag(board, "allowsCardNumberOnMinicard", "allowsCardNumber", false),
-		creator:      boardFlag(board, "allowsCreatorOnMinicard", false),
-		attachments:  boardFlag(board, "allowsAttachmentListOnMinicard", false),
-		requestedBy:  boardFlag(board, "allowsRequestedByOnMinicard", true),
-		assignedBy:   boardFlag(board, "allowsAssignedByOnMinicard", true),
-		spentTime:    minicardFlag(board, "allowsSpentTimeOnMinicard", "allowsSpentTime", true),
+		dependencies:    boardFlag(board, "allowsDependenciesOnMinicard", true),
+		number:          minicardFlag(board, "allowsCardNumberOnMinicard", "allowsCardNumber", false),
+		creator:         boardFlag(board, "allowsCreatorOnMinicard", false),
+		attachmentCount: boardFlag(board, "allowsBadgeAttachmentOnMinicard", false),
+		attachments:     boardFlag(board, "allowsAttachmentListOnMinicard", false),
+		requestedBy:     boardFlag(board, "allowsRequestedByOnMinicard", true),
+		assignedBy:      boardFlag(board, "allowsAssignedByOnMinicard", true),
+		spentTime:       minicardFlag(board, "allowsSpentTimeOnMinicard", "allowsSpentTime", true),
 	}
 	if show != (minicardSourceSettings{}) {
 		s.annotateMinicardSources(ctx, b, viewer, all, show)

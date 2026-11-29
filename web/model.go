@@ -455,6 +455,7 @@ type Card struct {
 	minicardHours             any                     `bson:"-" json:"-"`
 	MinicardOvertime          bool                    `bson:"-" json:"-"`
 	MinicardSpent             string                  `bson:"-" json:"-"`
+	MinicardAttachmentCount   int                     `bson:"-" json:"-"`
 	MinicardAttachmentNames   []string                `bson:"-" json:"-"`
 	minicardAssignedByRaw     string                  `bson:"-" json:"-"`
 	minicardAssignersRaw      any                     `bson:"-" json:"-"`
