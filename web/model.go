@@ -458,6 +458,10 @@ type Card struct {
 	MinicardAttachmentNames   []string                `bson:"-" json:"-"`
 	minicardAssignedByRaw     string                  `bson:"-" json:"-"`
 	minicardAssignersRaw      any                     `bson:"-" json:"-"`
+	minicardRequestersRaw     any                     `bson:"-" json:"-"`
+	minicardRequesterIDs      []string                `bson:"-" json:"-"`
+	MinicardRequestedBy       string                  `bson:"-" json:"-"`
+	MinicardRequesters        []minicardPerson        `bson:"-" json:"-"`
 	minicardAssignerIDs       []string                `bson:"-" json:"-"`
 	MinicardAssignedBy        string                  `bson:"-" json:"-"`
 	MinicardAssigners         []minicardPerson        `bson:"-" json:"-"`

@@ -1613,10 +1613,17 @@
                                   if $c.MinicardAssignedBy
                                     span {{$c.MinicardAssignedBy}}
                             else if eq .Key "requestedBy"
-                              if $c.MinicardSides.RequestedBy
+                              if or $c.MinicardRequestedBy $c.MinicardRequesters
                                 .minicard-requested-by(title="{{t $.L `requested-by`}}")
                                   i.fa.fa-shopping-cart
-                                  span {{$c.MinicardSides.RequestedBy}}
+                                  each person in $c.MinicardRequesters
+                                    span.member.minicard-requester(title="{{.Name}}")
+                                      if .Avatar
+                                        img.avatar.avatar-image(src="{{.Avatar}}", alt="{{.Name}}")
+                                      else
+                                        | {{.Initials}}
+                                  if $c.MinicardRequestedBy
+                                    span {{$c.MinicardRequestedBy}}
                             else if eq .Key "location"
                               each loc in $c.MinicardSides.Locations
                                 .minicard-location

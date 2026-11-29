@@ -31,6 +31,7 @@ func fillCardExtras(c *Card, doc bson.M) {
 	c.minicardLinkedID = docString(doc, "linkedId")
 	c.Color, _ = doc["color"].(string)
 	c.RequestedBy, _ = doc["requestedBy"].(string)
+	c.minicardRequestersRaw = doc["requesters"]
 	c.Locations = nil
 	if list, ok := plain(doc["locations"]).([]any); ok {
 		for _, v := range list {
@@ -60,7 +61,7 @@ func (s *Server) fillCardsExtras(ctx context.Context, cards []*Card) {
 		byID[c.ID] = c
 	}
 	cur, err := s.db.Collection("cards").Find(ctx, bson.M{"_id": dbIn(ids)}, options.Find().SetProjection(bson.M{
-		"cardDependencies": 1, "linkedId": 1, "assignedBy": 1, "assigners": 1, "spentTime": 1, "isOvertime": 1, "color": 1, "requestedBy": 1, "locations": 1, "dateLastActivity": 1, "receivedAt": 1, "startAt": 1, "dueAt": 1, "endAt": 1}))
+		"cardDependencies": 1, "linkedId": 1, "assignedBy": 1, "assigners": 1, "spentTime": 1, "isOvertime": 1, "color": 1, "requestedBy": 1, "requesters": 1, "locations": 1, "dateLastActivity": 1, "receivedAt": 1, "startAt": 1, "dueAt": 1, "endAt": 1}))
 	if err != nil {
 		return
 	}
@@ -76,9 +77,9 @@ func (s *Server) fillCardsExtras(ctx context.Context, cards []*Card) {
 // minicardSides are the minicard's: its colour, who requested it, where,
 // when it last changed, and the description's badge.
 type minicardSides struct {
-	ColorClass, RequestedBy, LastActivity string
-	Locations                             []string
-	DescriptionBadge                      bool
+	ColorClass, LastActivity string
+	Locations                []string
+	DescriptionBadge         bool
 }
 
 // boardFlag is a board's boolean setting, or def when it never set it.
@@ -93,9 +94,6 @@ func sidesOfMinicard(board bson.M, c *Card, dateFormat string) minicardSides {
 	var out minicardSides
 	if c.Color != "" && boardFlag(board, "allowsCardColorOnMinicard", true) {
 		out.ColorClass = "minicard-" + c.Color
-	}
-	if c.RequestedBy != "" && boardFlag(board, "allowsRequestedByOnMinicard", true) {
-		out.RequestedBy = c.RequestedBy
 	}
 	if boardFlag(board, "allowsLocationOnMinicard", false) {
 		for _, l := range c.Locations {

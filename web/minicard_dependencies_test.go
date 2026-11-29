@@ -75,8 +75,8 @@ func TestMinicardNumberUsesReadableSource(t *testing.T) {
 	}
 	set("boards", inbox.ID, bson.M{"allowsCardNumber": true, "allowsDependenciesOnMinicard": false})
 	set("boards", source.ID, bson.M{"key": "SRC"})
-	set("cards", source.Card, bson.M{"assignedBy": "Source assigner", "assigners": bson.A{ann.ID, bob.ID, ann.ID}, "cardNumber": 8, "userId": bob.ID, "spentTime": 25.5, "isOvertime": true})
-	set("cards", inbox.Card, bson.M{"assignedBy": "<Local assigner>", "cardNumber": 21, "userId": ann.ID, "spentTime": 0.5})
+	set("cards", source.Card, bson.M{"requestedBy": "Source requester", "requesters": bson.A{ann.ID, bob.ID, ann.ID}, "assignedBy": "Source assigner", "assigners": bson.A{ann.ID, bob.ID, ann.ID}, "cardNumber": 8, "userId": bob.ID, "spentTime": 25.5, "isOvertime": true})
+	set("cards", inbox.Card, bson.M{"requestedBy": "<Local requester>", "assignedBy": "<Local assigner>", "cardNumber": 21, "userId": ann.ID, "spentTime": 0.5})
 	set("users", bob.ID, bson.M{"profile.avatarUrl": "/cdn/storage/avatars/test.png"})
 	linked := randomID()
 	if _, err := w.db.Collection("cards").InsertOne(ctx, bson.M{
@@ -102,6 +102,10 @@ func TestMinicardNumberUsesReadableSource(t *testing.T) {
 		strings.Count(html, "minicard-assigner") != 1 ||
 		!strings.Contains(html, "Source assigner") || !strings.Contains(html, "&lt;Local assigner&gt;") {
 		t.Fatal("expected both text values and only the active source board assigner once")
+	}
+	if strings.Count(html, "minicard-requested-by") != 2 || strings.Count(html, "minicard-requester") != 1 ||
+		!strings.Contains(html, "Source requester") || !strings.Contains(html, "&lt;Local requester&gt;") {
+		t.Fatal("expected both requester values and only the active source board requester once")
 	}
 	if strings.Contains(html, "minicard-creator") {
 		t.Fatal("creator should be hidden by default")
@@ -136,6 +140,9 @@ func TestMinicardNumberUsesReadableSource(t *testing.T) {
 		t.Fatal("the link should show the first five live source attachment names as escaped text")
 	}
 	_, html = get(t, bobClient, url)
+	if strings.Count(html, "minicard-requested-by") != 1 || strings.Contains(html, "Source requester") {
+		t.Fatal("a private linked source should not reveal its requesters")
+	}
 	if strings.Count(html, "minicard-assigned-by") != 1 || strings.Contains(html, "Source assigner") {
 		t.Fatal("a private linked source should not reveal its assigner")
 	}
@@ -151,9 +158,9 @@ func TestMinicardNumberUsesReadableSource(t *testing.T) {
 	if !strings.Contains(html, `class="card-number">#21`) || strings.Contains(html, "SRC-8") || strings.Contains(html, "#99") {
 		t.Fatal("a private source and the linked card's local number should stay hidden")
 	}
-	set("boards", inbox.ID, bson.M{"allowsCardNumberOnMinicard": false, "allowsSpentTimeOnMinicard": false, "allowsAssignedByOnMinicard": false})
+	set("boards", inbox.ID, bson.M{"allowsCardNumberOnMinicard": false, "allowsSpentTimeOnMinicard": false, "allowsAssignedByOnMinicard": false, "allowsRequestedByOnMinicard": false})
 	_, html = get(t, annClient, url)
-	if strings.Contains(html, `class="card-number"`) || strings.Contains(html, "card-time card-label-") || strings.Contains(html, "minicard-assigned-by") {
+	if strings.Contains(html, `class="card-number"`) || strings.Contains(html, "card-time card-label-") || strings.Contains(html, "minicard-assigned-by") || strings.Contains(html, "minicard-requested-by") {
 		t.Fatal("the minicard setting should override the legacy flag")
 	}
 }

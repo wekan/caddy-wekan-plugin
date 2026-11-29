@@ -15,12 +15,12 @@ func TestMinicardSides(t *testing.T) {
 	c := &Card{Color: "green", RequestedBy: "Req", Description: "d", Locations: []cardLocation{{Name: "Shop"}, {Address: "Street 1"}},
 		DateLastActivity: time.Date(2026, 9, 1, 10, 0, 0, 0, time.UTC)}
 	got := sidesOfMinicard(bson.M{}, c, "")
-	if got.ColorClass != "minicard-green" || got.RequestedBy != "Req" || !got.DescriptionBadge || got.Locations != nil || got.LastActivity != "" {
+	if got.ColorClass != "minicard-green" || !got.DescriptionBadge || got.Locations != nil || got.LastActivity != "" {
 		t.Fatalf("defaults: %+v", got)
 	}
 	got = sidesOfMinicard(bson.M{"allowsCardColorOnMinicard": false, "allowsRequestedByOnMinicard": false, "allowsLocationOnMinicard": true,
 		"allowsActivitiesOnMinicard": true, "allowsDescriptionBadgeOnMinicard": false}, c, "")
-	if got.ColorClass != "" || got.RequestedBy != "" || got.DescriptionBadge || strings.Join(got.Locations, ",") != "Shop,Street 1" || !strings.HasPrefix(got.LastActivity, "2026-09-01") {
+	if got.ColorClass != "" || got.DescriptionBadge || strings.Join(got.Locations, ",") != "Shop,Street 1" || !strings.HasPrefix(got.LastActivity, "2026-09-01") {
 		t.Fatalf("chosen: %+v", got)
 	}
 	// The badge stands in for the text: none when the text is on the minicard.

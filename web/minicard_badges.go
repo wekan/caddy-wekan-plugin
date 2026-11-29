@@ -89,24 +89,27 @@ func (s *Server) annotateMinicards(ctx context.Context, b *Board, viewer *User, 
 		number:       minicardFlag(board, "allowsCardNumberOnMinicard", "allowsCardNumber", false),
 		creator:      boardFlag(board, "allowsCreatorOnMinicard", false),
 		attachments:  boardFlag(board, "allowsAttachmentListOnMinicard", false),
+		requestedBy:  boardFlag(board, "allowsRequestedByOnMinicard", true),
 		assignedBy:   boardFlag(board, "allowsAssignedByOnMinicard", true),
 		spentTime:    minicardFlag(board, "allowsSpentTimeOnMinicard", "allowsSpentTime", true),
 	}
 	if show != (minicardSourceSettings{}) {
 		s.annotateMinicardSources(ctx, b, viewer, all, show)
 	}
-	if show.creator || show.assignedBy {
+	if show.creator || show.assignedBy || show.requestedBy {
 		for _, card := range all {
 			if card.minicardCreatorID != "" {
 				people[card.minicardCreatorID] = true
 			}
-			for _, id := range card.minicardAssignerIDs {
-				people[id] = true
+			for _, group := range [][]string{card.minicardAssignerIDs, card.minicardRequesterIDs} {
+				for _, id := range group {
+					people[id] = true
+				}
 			}
 		}
 	}
 	names := map[string]minicardPerson{}
-	if (showAssignees || showMembers || show.creator || show.assignedBy) && len(people) > 0 {
+	if (showAssignees || showMembers || show.creator || show.assignedBy || show.requestedBy) && len(people) > 0 {
 		ids := bson.A{}
 		for id := range people {
 			ids = append(ids, id)
@@ -164,14 +167,8 @@ func (s *Server) annotateMinicards(ctx context.Context, b *Board, viewer *User, 
 					}
 					c.MinicardCreator = &p
 				}
-				for _, id := range c.minicardAssignerIDs {
-					if p, ok := names[id]; ok && !p.Disabled {
-						if boardID := c.minicardPeoplePublicBoard; boardID != "" && strings.HasPrefix(p.Avatar, "/cdn/storage/avatars/") {
-							p.Avatar += "?boardId=" + boardID
-						}
-						c.MinicardAssigners = append(c.MinicardAssigners, p)
-					}
-				}
+				c.MinicardAssigners = minicardPickedPeople(names, c.minicardAssignerIDs, c.minicardPeoplePublicBoard)
+				c.MinicardRequesters = minicardPickedPeople(names, c.minicardRequesterIDs, c.minicardPeoplePublicBoard)
 				c.MinicardParts = parts
 				c.MinicardDates = minicardDatesOf(board, c, dateFormat)
 				if showMembers {
@@ -195,6 +192,19 @@ func (s *Server) annotateMinicards(ctx context.Context, b *Board, viewer *User, 
 			}
 		}
 	}
+}
+
+func minicardPickedPeople(names map[string]minicardPerson, ids []string, boardID string) []minicardPerson {
+	var out []minicardPerson
+	for _, id := range ids {
+		if p, ok := names[id]; ok && !p.Disabled {
+			if boardID != "" && strings.HasPrefix(p.Avatar, "/cdn/storage/avatars/") {
+				p.Avatar += "?boardId=" + boardID
+			}
+			out = append(out, p)
+		}
+	}
+	return out
 }
 
 // minicardChecklist is one checklist on its card's minicard (WeKan's
