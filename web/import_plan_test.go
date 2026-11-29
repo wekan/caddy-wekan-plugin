@@ -142,17 +142,17 @@ func TestImportParsersAreWeKans(t *testing.T) {
 				}
 				got = projected
 			}
-			if kv.Key == "gitlab" {
+			if kv.Key == "gitlab" || kv.Key == "asana" {
 				projected := jsObject{}
 				for _, member := range got {
-					if strings.HasPrefix(member.Key, "gitlab_") {
+					if strings.HasPrefix(member.Key, kv.Key+"_") {
 						continue
 					}
 					if member.Key == "tasks" {
 						for i, value := range member.Value.([]any) {
 							task := jsObject{}
 							for _, field := range value.(jsObject) {
-								if field.Key != "gitlab_iteration" && field.Key != "gitlab_milestone" {
+								if !strings.HasPrefix(field.Key, kv.Key+"_") {
 									task = append(task, field)
 								}
 							}

@@ -540,7 +540,9 @@ func parseAsana(data any) (jsObject, error) {
 	if !jsTruthy(name) {
 		name = "Imported Asana project"
 	}
-	return importDoc(name, uniqColumns(tasks), tasks, []any{}, unsupported), nil
+	doc := importDoc(name, uniqColumns(tasks), tasks, []any{}, unsupported)
+	asanaImportPlanning(&doc, items, tasks)
+	return doc, nil
 }
 
 // --- Zenkit

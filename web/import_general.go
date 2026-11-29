@@ -250,7 +250,7 @@ func (s *Server) importGeneral(ctx context.Context, u *User, doc any, source str
 			return nil, err
 		}
 	}
-	if source == "jira" || source == "openproject" || source == "gitlab" {
+	if source == "jira" || source == "openproject" || source == "gitlab" || source == "asana" {
 		if err := g.importExternalReleases(b.ID, doc); err != nil {
 			return nil, err
 		}
@@ -260,10 +260,8 @@ func (s *Server) importGeneral(ctx context.Context, u *User, doc any, source str
 	}
 	unsupported, _ := jsGet(doc, "unsupported").([]any)
 	warnings, _ := jsGet(doc, "warnings").([]any)
-	if source == "gitlab" {
-		planningLosses, _ := jsGet(doc, "gitlab_planning_losses").([]any)
-		g.losses = append(g.losses, planningLosses...)
-	}
+	planningLosses, _ := jsGet(doc, source+"_planning_losses").([]any)
+	g.losses = append(g.losses, planningLosses...)
 	boardTitle, _ := jsOr(jsGet(jsGet(doc, "board"), "name"), jsGet(jsGet(doc, "board"), "title")).(string)
 	s.recordImportLosses(ctx, source, warnings, append(append([]any{}, unsupported...), g.losses...), b.ID, boardTitle, u.ID)
 	s.hub.publish(b.ID, "board-changed")
@@ -455,6 +453,11 @@ func (g *generalImport) cards(b *Board, tasks []any, columns []string, mapStoryP
 			}
 			if len(scrum) > 0 {
 				card["scrum"] = scrum
+			}
+		}
+		if g.source == "asana" {
+			if id := g.releases[strOf(jsGet(task, "asana_release"))]; id != "" {
+				card["scrum"] = bson.M{"releaseId": id}
 			}
 		}
 		if g.source == "taiga" {

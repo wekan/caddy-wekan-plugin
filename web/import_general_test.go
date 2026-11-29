@@ -691,3 +691,56 @@ func TestImportGitLabPlanning(t *testing.T) {
 		t.Fatalf("planning losses = %v", losses)
 	}
 }
+
+func TestImportAsanaMilestoneRelease(t *testing.T) {
+	w := newTestWeKan(t)
+	ctx := context.Background()
+	w.seedUser(t, "ann", "pw")
+	c := w.client(t)
+	body(t, w.signIn(t, c, "ann", "pw"))
+	const payload = `{"data":[
+	  {"gid":"1","name":"Direct blocker"},
+	  {"gid":"2","name":"Reverse blocker","dependents":[{"gid":"3"}]},
+	  {"gid":"3","name":"Ship","resource_subtype":"milestone","completed":true,
+	   "completed_at":"2026-11-18T08:00:00Z","due_on":"2026-11-20",
+	   "dependencies":[{"gid":"1"},{"gid":"absent"}]},
+	  {"gid":"4","name":"Later","resource_subtype":"milestone","dependencies":[{"gid":"1"}]}
+	]}`
+	res, err := c.PostForm(w.srv.URL+"/import/asana", url.Values{"text": {payload}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer res.Body.Close()
+	if res.StatusCode != http.StatusSeeOther {
+		t.Fatalf("import status = %d", res.StatusCode)
+	}
+	var release bson.M
+	if err := w.db.Collection("scrumReleases").FindOne(ctx, bson.M{"name": "Ship"}).Decode(&release); err != nil {
+		t.Fatal(err)
+	}
+	if release["state"] != "released" || isoDate(release["releasedAt"]) != "2026-11-18T08:00:00.000Z" ||
+		isoDate(release["plannedEnd"]) != "2026-11-20T00:00:00.000Z" || asM(release["provenance"])["system"] != "asana" {
+		t.Fatalf("release = %v", release)
+	}
+	for _, name := range []string{"Ship", "Direct blocker", "Reverse blocker"} {
+		var card bson.M
+		if err := w.db.Collection("cards").FindOne(ctx, bson.M{"title": name}).Decode(&card); err != nil {
+			t.Fatal(err)
+		}
+		if asM(card["scrum"])["releaseId"] != release["_id"] {
+			t.Fatalf("%s planning = %v", name, card["scrum"])
+		}
+	}
+	source, err := decodeJS([]byte(payload))
+	if err != nil {
+		t.Fatal(err)
+	}
+	doc, err := parseAsana(source)
+	if err != nil {
+		t.Fatal(err)
+	}
+	losses, _ := jsGet(doc, "asana_planning_losses").([]any)
+	if len(losses) != 2 {
+		t.Fatalf("planning losses = %v", losses)
+	}
+}

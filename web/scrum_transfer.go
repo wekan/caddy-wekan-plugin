@@ -1018,6 +1018,9 @@ func (g *generalImport) importExternalReleases(boardID string, doc any) error {
 				row[key] = date
 			}
 		}
+		if date, ok := importedDate(jsGet(release, "releasedAt")); ok {
+			row["releasedAt"] = date
+		}
 		if date, ok := importedDate(jsGet(release, "date")); ok {
 			row["plannedEnd"] = date
 			if state == "released" {
