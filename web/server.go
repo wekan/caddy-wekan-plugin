@@ -1283,9 +1283,11 @@ func (s *Server) boardPage(w http.ResponseWriter, r *http.Request, u *User) {
 			// board allows (allowsDescriptionTitle, allowsDescriptionText).
 			canDesc := s.canSetCardDates(r.Context(), b, u, &c)
 			data["CanEditDescription"] = canDesc
-			data["DescriptionTitle"] = rawBoardAllows(rawBoard, "allowsDescriptionTitle")
-			data["DescriptionText"] = rawBoardAllows(rawBoard, "allowsDescriptionText")
-			data["DescriptionShown"] = canDesc || c.Description != ""
+			descriptionTitle := rawBoardAllows(rawBoard, "allowsDescriptionTitle")
+			descriptionText := rawBoardAllows(rawBoard, "allowsDescriptionText")
+			data["DescriptionTitle"] = descriptionTitle
+			data["DescriptionText"] = descriptionText
+			data["DescriptionShown"] = (descriptionTitle || descriptionText) && (canDesc || c.Description != "")
 			// cardFieldSectionCustomFields: for whoever may change the card, on
 			// a board that allows custom fields (canShowCustomFieldsOnCard).
 			if b.WritableIn(r.Context(), s, u, "write", &c) && rawBoardAllows(rawBoard, "allowsCustomFields") {

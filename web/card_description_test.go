@@ -77,6 +77,18 @@ func TestCardDescription(t *testing.T) {
 	if code := post(ann, "Hidden"); code != http.StatusForbidden || desc() != "**Bold** words" {
 		t.Errorf("negative: the board hides descriptions: %d", code)
 	}
+	cardURL := w.srv.URL + "/b/" + b.ID + "/" + b.Slug + "/" + c.ID
+	_, html := get(t, ann, cardURL)
+	if !strings.Contains(html, `data-card-section="description"`) || strings.Contains(html, "edit-description") {
+		t.Fatal("title should be visible while description text is hidden")
+	}
+	if _, err := w.db.Collection("boards").UpdateOne(ctx, bson.M{"_id": b.ID}, bson.M{"$set": bson.M{"allowsDescriptionTitle": false}}); err != nil {
+		t.Fatal(err)
+	}
+	_, html = get(t, ann, cardURL)
+	if strings.Contains(html, `data-card-section="description"`) {
+		t.Fatal("the description section should disappear when both options are off")
+	}
 }
 
 // listBody.jade's closed bottom composer: "+ Add card" under each list the
