@@ -624,6 +624,13 @@ func (s *Server) apiBoardMember(w http.ResponseWriter, r *http.Request, u *User)
 		apiError(w, http.StatusInternalServerError, err.Error())
 		return
 	}
+	if b.MemberOf(target.ID) != role.IsActive {
+		kind := "removeBoardMember"
+		if role.IsActive {
+			kind = "addBoardMember"
+		}
+		s.activity(r.Context(), u.ID, kind, bson.M{"boardId": b.ID, "memberId": target.ID})
+	}
 	s.hub.publishFrom(b.ID, "board-changed", r.Header.Get("X-Weddy-Page"))
 	writeJSON(w, http.StatusOK, map[string]string{"_id": b.ID})
 }

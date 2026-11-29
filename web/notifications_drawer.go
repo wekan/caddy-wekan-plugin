@@ -267,6 +267,12 @@ func (s *Server) notificationHTML(ctx context.Context, u *User, a bson.M, lang s
 			cardURL = "/b/" + b.ID + "/" + b.Slug + "/" + c
 		}
 	}
+	if memberID := docString(a, "memberId"); validID(memberID) {
+		var member struct{ Username string }
+		if s.db.Collection("users").FindOne(ctx, bson.M{"_id": eq(memberID)}).Decode(&member) == nil {
+			params["member"] = member.Username
+		}
+	}
 	params["list"] = s.titleOfID(ctx, "lists", docString(a, "listId"))
 	params["swimlane"] = s.titleOfID(ctx, "swimlanes", docString(a, "swimlaneId"))
 	switch docString(a, "activityType") {
