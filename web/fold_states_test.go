@@ -40,6 +40,17 @@ func TestFoldStates(t *testing.T) {
 	if !strings.Contains(html, "minicard-collapsed") || strings.Contains(html, "Hidden item") {
 		t.Error("the minicard and its checklist are folded")
 	}
+	for _, enabled := range []bool{false, true} {
+		if _, err := w.db.Collection("boards").UpdateOne(ctx, bson.M{"_id": rb.ID},
+			bson.M{"$set": bson.M{"allowsMinicardCollapse": enabled}}); err != nil {
+			t.Fatal(err)
+		}
+		html = page()
+		if strings.Contains(html, "minicard-collapsed") != enabled ||
+			strings.Contains(html, "js-collapse-minicard") != enabled {
+			t.Fatalf("the control and saved fold should take effect only when enabled (%v)", enabled)
+		}
+	}
 	if _, out := methodCall(t, w, ac, "setSwimlaneCollapsedState", `["`+rb.ID+`","`+rb.Swimlane+`",true]`); out["error"] != nil {
 		t.Fatalf("fold the swimlane: %v", out)
 	}

@@ -1516,7 +1516,7 @@
                                 span.card-label(class="card-label-{{.Color}}", title="{{.Name}}") {{if $showLabelText}}{{.Name}}{{end}}
                           .minicard-title
                             //- WeKan's minicard caret: folds the minicard to its title, for this user.
-                            if $.User
+                            if and $.User .MinicardCanCollapse
                               a.minicard-collapse-toggle.js-collapse-minicard(href="#", role="button", tabindex="0", data-card="{{.ID}}", data-collapsed="{{if .MinicardCollapsed}}true{{end}}", title="{{if .MinicardCollapsed}}{{t $.L `uncollapse`}}{{else}}{{t $.L `collapse`}}{{end}}")
                                 i.fa(class="{{if .MinicardCollapsed}}fa-caret-right{{else}}fa-caret-down{{end}}")
                             //- WeKan's "Mark as complete" on the minicard, when Card

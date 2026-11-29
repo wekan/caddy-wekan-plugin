@@ -1024,7 +1024,7 @@ func (s *Server) boardPage(w http.ResponseWriter, r *http.Request, u *User) {
 			ll := &lanes[i].Lists[j]
 			for k := range ll.Cards {
 				c := &ll.Cards[k]
-				c.MinicardCollapsed = folds.Cards[c.ID]
+				c.MinicardCollapsed = c.MinicardCanCollapse && folds.Cards[c.ID]
 				for x := range c.MinicardChecklists {
 					c.MinicardChecklists[x].Collapsed = folds.Sections[c.ID]["checklist-"+c.MinicardChecklists[x].ID]
 				}
