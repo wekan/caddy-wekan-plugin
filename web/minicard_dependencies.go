@@ -134,7 +134,7 @@ func minicardBoardPeople(board *Board, value any) []string {
 type minicardSourceSettings struct {
 	dependencies, number, creator, attachments, attachmentCount, spentTime, assignedBy, requestedBy, commentCount, swimlaneName bool
 	linkedCard, labels, labelsAbove, labelText, customFields, vote, poker, stickers, subtasks                                   bool
-	dateFormat                                                                                                                  string
+	dateFormat, parentMode                                                                                                      string
 }
 
 func (show minicardSourceSettings) hasSourceFields() bool {
@@ -167,6 +167,10 @@ func (s *Server) annotateMinicardSources(ctx context.Context, board *Board, view
 	subtaskParents := make(map[string][]*Card)
 	attachmentSources := make(map[minicardCardSource][]*Card)
 	for _, card := range cards {
+		if show.parentMode != "" && card.ParentID != "" {
+			card.MinicardParentPrefix = strings.HasPrefix(show.parentMode, "prefix-")
+			card.MinicardParentPath = s.minicardParentPath(ctx, viewer, boards, card, strings.HasSuffix(show.parentMode, "-full-path"))
+		}
 		input := cardDeps{board, card.minicardDepsRaw}
 		number := card.CardNumber
 		creator := card.UserID
@@ -403,4 +407,31 @@ func (s *Server) annotateMinicardSubtasks(ctx context.Context, viewer *User, boa
 			card.MinicardSubtaskProgress = strconv.Itoa(count.done) + "/" + strconv.Itoa(count.total)
 		}
 	}
+}
+
+func (s *Server) minicardParentPath(ctx context.Context, viewer *User, boards map[string]*Board, card *Card, fullPath bool) string {
+	seen := map[string]bool{card.ID: true}
+	var titles []string
+	for id := card.ParentID; validID(id) && !seen[id]; {
+		seen[id] = true
+		var parent Card
+		if s.db.Collection("cards").FindOne(ctx, bson.M{"_id": eq(id), "deletedAt": nil},
+			options.FindOne().SetProjection(bson.M{"boardId": 1, "title": 1, "parentId": 1, "assignees": 1})).Decode(&parent) != nil {
+			break
+		}
+		if _, seen := boards[parent.BoardID]; !seen {
+			boards[parent.BoardID], _ = s.boardFor(ctx, parent.BoardID, viewer)
+		}
+		row := minicardDependencyCard{BoardID: parent.BoardID, Assignees: parent.Assignees}
+		if !row.readable(boards[parent.BoardID], viewer) {
+			break
+		}
+		titles = append(titles, parent.Title)
+		if !fullPath {
+			break
+		}
+		id = parent.ParentID
+	}
+	slices.Reverse(titles)
+	return strings.Join(titles, " > ")
 }

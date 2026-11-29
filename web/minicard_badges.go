@@ -117,6 +117,12 @@ func (s *Server) annotateMinicards(ctx context.Context, b *Board, viewer *User, 
 	if viewer != nil {
 		show.labelText = labelTextShown(viewer.Profile.ShowLabelTextOverride, board["showLabelText"])
 	}
+	if boardFlag(board, "allowsParentCardOnMinicard", true) {
+		switch mode := docString(board, "presentParentTask"); mode {
+		case "prefix-with-full-path", "prefix-with-parent", "subtext-with-full-path", "subtext-with-parent":
+			show.parentMode = mode
+		}
+	}
 	if show.hasSourceFields() {
 		s.annotateMinicardSources(ctx, b, viewer, all, show)
 	}

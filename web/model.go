@@ -426,6 +426,7 @@ type Card struct {
 	ID          string   `bson:"_id" json:"_id"`
 	Title       string   `bson:"title" json:"title"`
 	Description string   `bson:"description,omitempty" json:"description,omitempty"`
+	ParentID    string   `bson:"parentId,omitempty" json:"-"`
 	BoardID     string   `bson:"boardId" json:"boardId"`
 	ListID      string   `bson:"listId" json:"listId"`
 	SwimlaneID  string   `bson:"swimlaneId" json:"swimlaneId"`
@@ -509,6 +510,8 @@ type Card struct {
 	// unless the board turned it off (allowsIssueTypeOnMinicard).
 	MinicardIssueType       *issueBadge        `bson:"-" json:"-"`
 	minicardCommentSource   minicardCardSource `bson:"-" json:"-"`
+	MinicardParentPath      string             `bson:"-" json:"-"`
+	MinicardParentPrefix    bool               `bson:"-" json:"-"`
 	MinicardSubtaskProgress string             `bson:"-" json:"-"`
 	MinicardTextNoteCount   int                `bson:"-" json:"-"`
 	MinicardCommentCount    int                `bson:"-" json:"-"`
