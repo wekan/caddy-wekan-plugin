@@ -142,7 +142,7 @@ func TestImportParsersAreWeKans(t *testing.T) {
 				}
 				got = projected
 			}
-			if kv.Key == "gitlab" || kv.Key == "asana" {
+			if kv.Key == "gitlab" || kv.Key == "asana" || kv.Key == "pivotal" {
 				projected := jsObject{}
 				for _, member := range got {
 					if strings.HasPrefix(member.Key, kv.Key+"_") {

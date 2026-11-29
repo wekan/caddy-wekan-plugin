@@ -744,3 +744,53 @@ func TestImportAsanaMilestoneRelease(t *testing.T) {
 		t.Fatalf("planning losses = %v", losses)
 	}
 }
+
+func TestImportPivotalIterationPlanning(t *testing.T) {
+	w := newTestWeKan(t)
+	ctx := context.Background()
+	w.seedUser(t, "ann", "pw")
+	c := w.client(t)
+	body(t, w.signIn(t, c, "ann", "pw"))
+	const stories = "Title,Current State,Iteration,Iteration Start,Iteration End,Estimate\n" +
+		",started,99,,,\n" +
+		"Accepted neighbor,accepted,7,11/01/2026,11/14/2026,3\n" +
+		"Current story,started,7,,,0\n" +
+		"Finished story,accepted,8,,,2\n"
+	res, err := c.PostForm(w.srv.URL+"/import/pivotal", url.Values{"text": {stories}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer res.Body.Close()
+	if res.StatusCode != http.StatusSeeOther {
+		t.Fatalf("import status = %d", res.StatusCode)
+	}
+	var sprint, board, estimate bson.M
+	if err := w.db.Collection("scrumSprints").FindOne(ctx, bson.M{"name": "Iteration 7"}).Decode(&sprint); err != nil {
+		t.Fatal(err)
+	}
+	if sprint["state"] != "planned" || isoDate(sprint["plannedEnd"]) != "2026-11-14T00:00:00.000Z" {
+		t.Fatalf("sprint = %v", sprint)
+	}
+	if err := w.db.Collection("boards").FindOne(ctx, bson.M{"_id": sprint["boardId"]}).Decode(&board); err != nil {
+		t.Fatal(err)
+	}
+	if err := w.db.Collection("customFields").FindOne(ctx, bson.M{"boardIds": board["_id"], "name": "Story points"}).Decode(&estimate); err != nil {
+		t.Fatal(err)
+	}
+	if settings := asM(board["scrum"]); settings["estimateCustomFieldId"] != estimate["_id"] || settings["estimateUnit"] != "points" {
+		t.Fatalf("settings = %v", settings)
+	}
+	for _, title := range []string{"Accepted neighbor", "Current story", "Finished story"} {
+		var card bson.M
+		if err := w.db.Collection("cards").FindOne(ctx, bson.M{"title": title}).Decode(&card); err != nil {
+			t.Fatal(err)
+		}
+		var want any
+		if title != "Finished story" {
+			want = sprint["_id"]
+		}
+		if asM(card["scrum"])["sprintId"] != want {
+			t.Fatalf("%s planning = %v", title, card["scrum"])
+		}
+	}
+}

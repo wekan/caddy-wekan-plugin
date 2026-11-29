@@ -161,6 +161,12 @@ func parsePivotalCsv(text string) (jsObject, error) {
 		}
 	}
 	tasks := []any{}
+	type iterationRow struct {
+		id, start, end string
+		accepted       bool
+	}
+	var iterations []iterationRow
+	hasStoryPoints := false
 	states := map[string]bool{}
 	for index, cells := range rows[1:] {
 		at := "/row/" + strconv.Itoa(index+2)
@@ -195,6 +201,7 @@ func parsePivotalCsv(text string) (jsObject, error) {
 		if est := get(cells, "estimate"); est != "" && est != "-1" {
 			if n, ok := jsToNumber(est); ok && !math.IsInf(n, 0) && n >= 0 {
 				custom.set("Story points", n)
+				hasStoryPoints = true
 			} else {
 				unsupported = append(unsupported, importUnsupportedObj(at+"/Estimate", `Pivotal Tracker estimate "`+est+`" is not a number of points`))
 			}
@@ -300,6 +307,12 @@ func parsePivotalCsv(text string) (jsObject, error) {
 			t.set("dependencies", deps)
 		}
 		tasks = append(tasks, t)
+		iteration := iterationRow{id: get(cells, "iteration"), accepted: state == "accepted"}
+		if iteration.id != "" {
+			iteration.start, _ = pivotalDate(get(cells, "iteration start"))
+			iteration.end, _ = pivotalDate(get(cells, "iteration end"))
+		}
+		iterations = append(iterations, iteration)
 	}
 	var columns []string
 	for _, s := range pivotalStates {
@@ -307,5 +320,52 @@ func parsePivotalCsv(text string) (jsObject, error) {
 			columns = append(columns, strings.ToUpper(s[:1])+s[1:])
 		}
 	}
-	return importDoc("Imported Pivotal Tracker", csvColumns(columns), tasks, []any{}, unsupported), nil
+	doc := importDoc("Imported Pivotal Tracker", csvColumns(columns), tasks, []any{}, unsupported)
+	unfinished := map[string]bool{}
+	for _, iteration := range iterations {
+		if !iteration.accepted {
+			unfinished[iteration.id] = true
+		}
+	}
+	seen := map[string]bool{}
+	var sprints, losses []any
+	for index, iteration := range iterations {
+		id := iteration.id
+		if id == "" {
+			continue
+		}
+		if !seen[id] {
+			seen[id] = true
+			path := "/iterations/" + id
+			if unfinished[id] {
+				name, _ := truncText("Iteration "+id, 200)
+				record := jsObject{{"recordId", id}, {"name", name}}
+				if iteration.start != "" && iteration.end != "" && iteration.end < iteration.start {
+					losses = append(losses, importUnsupportedObj(path, "reversed planned dates were omitted"))
+				} else {
+					record.set("plannedStart", jsOptional(iteration.start))
+					record.set("plannedEnd", jsOptional(iteration.end))
+				}
+				sprints = append(sprints, record)
+				losses = append(losses, importUnsupportedObj(path, "iteration has no state in the export and was imported as planned"))
+			} else {
+				losses = append(losses, importUnsupportedObj(path, "iteration contains only accepted stories and was skipped because the export lacks snapshots"))
+			}
+		}
+		if unfinished[id] {
+			task := tasks[index].(jsObject)
+			task.set("pivotal_iteration", id)
+			tasks[index] = task
+		}
+	}
+	if len(sprints) > 0 {
+		doc.set("pivotal_sprints", sprints)
+	}
+	if len(losses) > 0 {
+		doc.set("pivotal_planning_losses", losses)
+	}
+	if hasStoryPoints {
+		doc.set("pivotal_story_points", true)
+	}
+	return doc, nil
 }

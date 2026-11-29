@@ -240,7 +240,7 @@ func (s *Server) importGeneral(ctx context.Context, u *User, doc any, source str
 			g.order = append(g.order, id)
 		}
 	}
-	if source == "taiga" || source == "jira" || source == "openproject" || source == "gitlab" {
+	if source == "taiga" || source == "jira" || source == "openproject" || source == "gitlab" || source == "pivotal" {
 		if err := g.importExternalSprints(b.ID, doc); err != nil {
 			return nil, err
 		}
@@ -255,7 +255,7 @@ func (s *Server) importGeneral(ctx context.Context, u *User, doc any, source str
 			return nil, err
 		}
 	}
-	if err := g.cards(b, tasks, columns, source == "openproject" && jsGet(doc, "openproject_story_points") == true); err != nil {
+	if err := g.cards(b, tasks, columns, (source == "openproject" || source == "pivotal") && jsGet(doc, source+"_story_points") == true); err != nil {
 		return nil, err
 	}
 	unsupported, _ := jsGet(doc, "unsupported").([]any)
@@ -453,6 +453,11 @@ func (g *generalImport) cards(b *Board, tasks []any, columns []string, mapStoryP
 			}
 			if len(scrum) > 0 {
 				card["scrum"] = scrum
+			}
+		}
+		if g.source == "pivotal" {
+			if id := g.sprints[strOf(jsGet(task, "pivotal_iteration"))]; id != "" {
+				card["scrum"] = bson.M{"sprintId": id}
 			}
 		}
 		if g.source == "asana" {
