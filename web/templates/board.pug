@@ -1773,7 +1773,12 @@
                                       button.materialCheckBox.multi-selection-checkbox.js-structural-selection.is-hidden(type="button", role="checkbox", aria-checked="false", aria-label="{{.Title}}", data-kind="checklist", data-id="{{.ID}}")
                                     //- #1591: the same fold as in the opened card.
                                     a.fa.checklist-collapse.js-collapse-checklist(href="#", role="button", tabindex="0", data-checklist="{{.ID}}", data-collapsed="{{if .Collapsed}}true{{end}}", aria-expanded="{{if .Collapsed}}false{{else}}true{{end}}", class="{{if .Collapsed}}fa-caret-right{{else}}fa-caret-down{{end}}", title="{{if .Collapsed}}{{t $.L `expand-checklist`}}{{else}}{{t $.L `collapse-checklist`}}{{end}}")
-                                    h4.checklist-title {{.Title}}
+                                    if $c.MinicardChecklistTitle
+                                      h4.checklist-title {{.Title}}
+                                    if .Due
+                                      span.minicard-checklist-due(title="{{t $.L `card-due`}}")
+                                        i.fa.fa-clock-o
+                                        |  {{.Due}}
                                   if not .Collapsed
                                     .minicard-checklist-items.js-checklist-items
                                       each it in .Items

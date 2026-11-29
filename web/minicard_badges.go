@@ -220,11 +220,20 @@ func (s *Server) annotateMinicards(ctx context.Context, b *Board, viewer *User, 
 			}
 		}
 	}
-	checklists := s.minicardChecklists(ctx, cardIDs, boardFlag(board, "allowsChecklistCountBadgeOnMinicard", false))
+	showChecklistTitle := boardFlag(board, "allowsChecklistTitleOnMinicard", true)
+	checklistDateFormat := ""
+	if boardFlag(board, "allowsChecklistDueDateOnMinicard", false) {
+		checklistDateFormat = dateFormat
+		if checklistDateFormat == "" {
+			checklistDateFormat = "YYYY-MM-DD"
+		}
+	}
+	checklists := s.minicardChecklists(ctx, cardIDs, boardFlag(board, "allowsChecklistCountBadgeOnMinicard", false), checklistDateFormat)
 	for i := range lanes {
 		for j := range lanes[i].Lists {
 			for k := range lanes[i].Lists[j].Cards {
 				c := &lanes[i].Lists[j].Cards[k]
+				c.MinicardChecklistTitle = showChecklistTitle
 				c.MinicardChecklists = checklists[c.ID].shown
 				c.MinicardChecklistCount = checklists[c.ID].count
 				if showLists || (allowIndividualList && c.minicardListRequested) {
@@ -286,8 +295,8 @@ func minicardPickedPeople(names map[string]minicardPerson, ids []string, boardID
 // minicardChecklist is one checklist on its card's minicard (WeKan's
 // minicardChecklist): its title and its items, done or not.
 type minicardChecklist struct {
-	ID, Title string
-	Items     []minicardChecklistItem
+	ID, Title, Due string
+	Items          []minicardChecklistItem
 	// Collapsed: folded by the user, on the minicard and the card alike (#1591).
 	Collapsed bool
 }
@@ -308,13 +317,14 @@ type minicardChecklistSummary struct {
 
 // minicardChecklists returns expanded previews and counts using the same item
 // read. The count includes checklists and items hidden in the preview.
-func (s *Server) minicardChecklists(ctx context.Context, cardIDs bson.A, count bool) map[string]minicardChecklistSummary {
+func (s *Server) minicardChecklists(ctx context.Context, cardIDs bson.A, count bool, dueFormat string) map[string]minicardChecklistSummary {
 	out := make(map[string]minicardChecklistSummary)
 	if len(cardIDs) == 0 {
 		return out
 	}
 	var lists []struct {
 		ID          string `bson:"_id"`
+		DueAt       any    `bson:"dueAt"`
 		CardID      string `bson:"cardId"`
 		Title       string `bson:"title"`
 		Shown       bool   `bson:"showChecklistAtMinicard"`
@@ -376,7 +386,11 @@ func (s *Server) minicardChecklists(ctx context.Context, cardIDs bson.A, count b
 	for _, l := range lists {
 		if l.Shown {
 			entry := out[l.CardID]
-			entry.shown = append(entry.shown, minicardChecklist{ID: l.ID, Title: l.Title, Items: byList[l.ID]})
+			item := minicardChecklist{ID: l.ID, Title: l.Title, Items: byList[l.ID]}
+			if due := dueDateOf(l.DueAt).At; dueFormat != "" && due != nil {
+				item.Due = formatDateByUserPreference(*due, dueFormat, true, "")
+			}
+			entry.shown = append(entry.shown, item)
 			out[l.CardID] = entry
 		}
 	}

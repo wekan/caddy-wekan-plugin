@@ -520,6 +520,7 @@ type Card struct {
 	MinicardComments        []string           `bson:"-" json:"-"`
 	// MinicardChecklists are its checklists shown on the minicard (WeKan's
 	// showChecklistAtMinicard), with their items.
+	MinicardChecklistTitle bool                    `bson:"-" json:"-"`
 	MinicardChecklistCount *minicardChecklistCount `bson:"-" json:"-"`
 	MinicardChecklists     []minicardChecklist     `bson:"-" json:"-"`
 	// MinicardCollapsed: the user folded this minicard (profile.collapsedCards).
