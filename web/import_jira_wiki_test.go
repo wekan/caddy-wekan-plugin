@@ -31,3 +31,15 @@ func TestJiraWikiDescriptionsAndComments(t *testing.T) {
 		}
 	}
 }
+
+func TestJiraWikiTable(t *testing.T) {
+	for input, want := range map[string]string{
+		"Before\n|| First || Second ||\n| *Bold* | {{a|b}} |\n| Short |\nAfter": "Before\n\n| First | Second |\n| --- | --- |\n| **Bold** | `a\\|b` |\n| Short |\n\nAfter",
+		"| A | B |": "|  |  |\n| --- | --- |\n| A | B |",
+		"|| Link ||\n| [Docs|https://example.test] |": "| Link |\n| --- |\n| [Docs](https://example.test) |",
+	} {
+		if got := jiraWikiMarkdown(input); got != want {
+			t.Errorf("table = %q, want %q", got, want)
+		}
+	}
+}

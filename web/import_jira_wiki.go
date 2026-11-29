@@ -7,22 +7,24 @@ import (
 )
 
 var (
-	jiraWikiHeading    = regexp.MustCompile(`^\s*h([1-6])\.\s+(.*)$`)
-	jiraWikiQuote      = regexp.MustCompile(`^\s*bq\.\s+(.*)$`)
-	jiraWikiList       = regexp.MustCompile(`^\s*([*#]+|-)\s+(.*)$`)
-	jiraWikiLink       = regexp.MustCompile(`\[([^\[\]|\n]*)\|([^\[\]\n]+)\]`)
-	jiraWikiMention    = regexp.MustCompile(`\[~([^\[\]\n]+)\]`)
-	jiraWikiCode       = regexp.MustCompile(`(?s)\{code(?::([^}]*))?\}(.*?)\{code\}`)
-	jiraWikiNoFormat   = regexp.MustCompile(`(?s)\{noformat(?::[^}]*)?\}(.*?)\{noformat\}`)
-	jiraWikiInlineCode = regexp.MustCompile(`\{\{([^\n]*?)\}\}`)
-	jiraWikiColor      = regexp.MustCompile(`\{(?:color(?::[^}]*)?|anchor:[^}]*)\}`)
-	jiraWikiLanguage   = regexp.MustCompile(`^[A-Za-z0-9_+#.-]+$`)
-	jiraWikiTicks      = regexp.MustCompile(`[\x60]+`)
-	jiraWikiToken      = regexp.MustCompile(`\x00(\d+)\x00`)
-	jiraWikiBreak      = regexp.MustCompile(`[ \t]*\\\\[ \t]*`)
-	jiraWikiBlank      = regexp.MustCompile(`\n{3,}`)
-	jiraWikiBold       = regexp.MustCompile(`(^|[^\w*])\*([^\s*](?:[^*\n]*[^\s*])?)\*($|[^\w*])`)
-	jiraWikiDelete     = regexp.MustCompile(`(^|[\s(])-([^\s-](?:[^-\n]*[^\s-])?)-($|[\s).,;:!?])`)
+	jiraWikiTableEdge     = regexp.MustCompile(`^\|\|?|\|\|?$`)
+	jiraWikiCellSeparator = regexp.MustCompile(`\|\|?`)
+	jiraWikiHeading       = regexp.MustCompile(`^\s*h([1-6])\.\s+(.*)$`)
+	jiraWikiQuote         = regexp.MustCompile(`^\s*bq\.\s+(.*)$`)
+	jiraWikiList          = regexp.MustCompile(`^\s*([*#]+|-)\s+(.*)$`)
+	jiraWikiLink          = regexp.MustCompile(`\[([^\[\]|\n]*)\|([^\[\]\n]+)\]`)
+	jiraWikiMention       = regexp.MustCompile(`\[~([^\[\]\n]+)\]`)
+	jiraWikiCode          = regexp.MustCompile(`(?s)\{code(?::([^}]*))?\}(.*?)\{code\}`)
+	jiraWikiNoFormat      = regexp.MustCompile(`(?s)\{noformat(?::[^}]*)?\}(.*?)\{noformat\}`)
+	jiraWikiInlineCode    = regexp.MustCompile(`\{\{([^\n]*?)\}\}`)
+	jiraWikiColor         = regexp.MustCompile(`\{(?:color(?::[^}]*)?|anchor:[^}]*)\}`)
+	jiraWikiLanguage      = regexp.MustCompile(`^[A-Za-z0-9_+#.-]+$`)
+	jiraWikiTicks         = regexp.MustCompile(`[\x60]+`)
+	jiraWikiToken         = regexp.MustCompile(`\x00(\d+)\x00`)
+	jiraWikiBreak         = regexp.MustCompile(`[ \t]*\\\\[ \t]*`)
+	jiraWikiBlank         = regexp.MustCompile(`\n{3,}`)
+	jiraWikiBold          = regexp.MustCompile(`(^|[^\w*])\*([^\s*](?:[^*\n]*[^\s*])?)\*($|[^\w*])`)
+	jiraWikiDelete        = regexp.MustCompile(`(^|[\s(])-([^\s-](?:[^-\n]*[^\s-])?)-($|[\s).,;:!?])`)
 )
 
 func jiraWikiMarkdown(text string) string {
@@ -66,8 +68,81 @@ func jiraWikiMarkdown(text string) string {
 		}
 		return keep(fence + body + fence)
 	})
-	lines := strings.Split(text, "\n")
-	for index, line := range lines {
+	links := func(line string) string {
+		return jiraWikiLink.ReplaceAllStringFunc(line, func(match string) string {
+			parts := jiraWikiLink.FindStringSubmatch(match)
+			target, _, _ := strings.Cut(parts[2], "|")
+			target = strings.TrimSpace(target)
+			lower := strings.ToLower(target)
+			if !strings.HasPrefix(lower, "https:") && !strings.HasPrefix(lower, "http:") &&
+				!strings.HasPrefix(lower, "mailto:") && !strings.HasPrefix(lower, "ftp:") && !strings.HasPrefix(lower, "#") {
+				return match
+			}
+			label := strings.TrimSpace(parts[1])
+			if label == "" {
+				label = target
+			}
+			return keep("[" + label + "](" + target + ")")
+		})
+	}
+	inline := func(line string) string {
+		line = links(line)
+		line = jiraWikiMention.ReplaceAllString(line, "@${1}")
+		line = jiraWikiColor.ReplaceAllString(line, "")
+		for range 2 {
+			line = jiraWikiBold.ReplaceAllString(line, "${1}**${2}**${3}")
+			line = jiraWikiDelete.ReplaceAllString(line, "${1}~~${2}~~${3}")
+		}
+		return jiraWikiBreak.ReplaceAllString(line, "  \n")
+	}
+	var lines []string
+	var table [][]string
+	header := false
+	flushTable := func() {
+		if len(table) == 0 {
+			return
+		}
+		width := 0
+		for _, row := range table {
+			width = max(width, len(row))
+		}
+		head := make([]string, width)
+		if header {
+			copy(head, table[0])
+			table = table[1:]
+		}
+		if len(lines) > 0 && lines[len(lines)-1] != "" {
+			lines = append(lines, "")
+		}
+		lines = append(lines, "| "+strings.Join(head, " | ")+" |", "|"+strings.Repeat(" --- |", width))
+		for _, row := range table {
+			// Markdown treats omitted trailing cells as empty.
+			lines = append(lines, "| "+strings.Join(row, " | ")+" |")
+		}
+		lines = append(lines, "")
+		table = nil
+	}
+	for _, line := range strings.Split(text, "\n") {
+		trimmed := strings.TrimSpace(line)
+		if len(trimmed) > 1 && trimmed[0] == '|' && trimmed[len(trimmed)-1] == '|' {
+			if len(table) == 0 {
+				header = strings.HasPrefix(trimmed, "||")
+			}
+			cells := jiraWikiCellSeparator.Split(jiraWikiTableEdge.ReplaceAllString(links(trimmed), ""), -1)
+			for index, cell := range cells {
+				cell = strings.ReplaceAll(inline(strings.TrimSpace(cell)), "|", "\\|")
+				cells[index] = jiraWikiToken.ReplaceAllStringFunc(cell, func(token string) string {
+					id, err := strconv.Atoi(token[1 : len(token)-1])
+					if err == nil && id < len(literals) && strings.Contains(literals[id], "|") {
+						return keep(strings.ReplaceAll(literals[id], "|", "\\|"))
+					}
+					return token
+				})
+			}
+			table = append(table, cells)
+			continue
+		}
+		flushTable()
 		prefix := ""
 		switch {
 		case jiraWikiHeading.MatchString(line):
@@ -83,29 +158,9 @@ func jiraWikiMarkdown(text string) string {
 			}
 			prefix, line = strings.Repeat("   ", len(parts[1])-1)+mark, parts[2]
 		}
-		line = jiraWikiLink.ReplaceAllStringFunc(line, func(match string) string {
-			parts := jiraWikiLink.FindStringSubmatch(match)
-			target, _, _ := strings.Cut(parts[2], "|")
-			target = strings.TrimSpace(target)
-			lower := strings.ToLower(target)
-			if !strings.HasPrefix(lower, "https:") && !strings.HasPrefix(lower, "http:") &&
-				!strings.HasPrefix(lower, "mailto:") && !strings.HasPrefix(lower, "ftp:") && !strings.HasPrefix(lower, "#") {
-				return match
-			}
-			label := strings.TrimSpace(parts[1])
-			if label == "" {
-				label = target
-			}
-			return keep("[" + label + "](" + target + ")")
-		})
-		line = jiraWikiMention.ReplaceAllString(line, "@${1}")
-		line = jiraWikiColor.ReplaceAllString(line, "")
-		for range 2 {
-			line = jiraWikiBold.ReplaceAllString(line, "${1}**${2}**${3}")
-			line = jiraWikiDelete.ReplaceAllString(line, "${1}~~${2}~~${3}")
-		}
-		lines[index] = prefix + jiraWikiBreak.ReplaceAllString(line, "  \n")
+		lines = append(lines, prefix+inline(line))
 	}
+	flushTable()
 	text = jiraWikiBlank.ReplaceAllString(strings.Join(lines, "\n"), "\n\n")
 	text = jiraWikiToken.ReplaceAllStringFunc(text, func(token string) string {
 		index, err := strconv.Atoi(token[1 : len(token)-1])
