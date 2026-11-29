@@ -5,6 +5,7 @@ import (
 	"errors"
 	"net/http"
 	"net/netip"
+	"net/url"
 	"regexp"
 	"slices"
 	"strconv"
@@ -78,6 +79,40 @@ func (s *Server) readWebhookInternalHosts(ctx context.Context) ([]string, error)
 		err = nil
 	}
 	return doc.Hosts, err
+}
+
+// A configured host matches exactly. An entry with a port limits delivery
+// to that port, including the scheme's default when omitted from the URL.
+func (s *Server) webhookInternalDestination(ctx context.Context, target *url.URL) bool {
+	if target.User != nil || target.Hostname() == "" || (target.Scheme != "http" && target.Scheme != "https") {
+		return false
+	}
+	hostname := strings.ToLower(target.Hostname())
+	if ip, err := netip.ParseAddr(hostname); err == nil && ip.Is6() && ip.Zone() == "" {
+		hostname = "[" + ip.String() + "]"
+	}
+	port := target.Port()
+	if port == "" {
+		port = "80"
+		if target.Scheme == "https" {
+			port = "443"
+		}
+	}
+	hosts, err := s.readWebhookInternalHosts(ctx)
+	return err == nil && (slices.Contains(hosts, hostname) || slices.Contains(hosts, hostname+":"+port))
+}
+
+func (s *Server) validateWebhookURL(ctx context.Context, raw string) string {
+	target, err := url.Parse(raw)
+	if err == nil {
+		if target.User != nil {
+			return "Credentials in webhook URLs are not allowed"
+		}
+		if s.webhookInternalDestination(ctx, target) {
+			return ""
+		}
+	}
+	return validateOutboundURL(ctx, raw)
 }
 
 func (s *Server) saveWebhookInternalHosts(w http.ResponseWriter, r *http.Request, u *User) {

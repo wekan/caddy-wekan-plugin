@@ -134,9 +134,22 @@ func guardedControl(_, address string, _ syscall.RawConn) error {
 // resolved and checked first and the request pinned to that address, the
 // proxy the only other address dialled.
 func webhookRequestClient(ctx context.Context, req *http.Request) (*http.Client, error) {
+	return webhookDeliveryClient(ctx, req, false)
+}
+
+func webhookDeliveryClient(ctx context.Context, req *http.Request, internal bool) (*http.Client, error) {
 	tlsConfig := &tls.Config{MinVersion: tls.VersionTLS12, RootCAs: webhookTrust(), ServerName: req.URL.Hostname()}
 	transport := &http.Transport{TLSHandshakeTimeout: 10 * time.Second, ResponseHeaderTimeout: 20 * time.Second,
 		MaxResponseHeaderBytes: 64 << 10, TLSClientConfig: tlsConfig}
+	client := &http.Client{Timeout: 30 * time.Second, Transport: transport,
+		CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }}
+	if internal {
+		// Site-admin configured destinations stay on the local network,
+		// with the same request timeouts, certificate checks and redirect policy.
+		dialer := &net.Dialer{Timeout: 10 * time.Second}
+		transport.DialContext = dialer.DialContext
+		return client, nil
+	}
 	guarded := &net.Dialer{Timeout: 10 * time.Second, Control: guardedControl}
 	transport.DialContext = guarded.DialContext
 	proxy, err := webhookProxyFor(req.URL)
@@ -183,6 +196,5 @@ func webhookRequestClient(ctx context.Context, req *http.Request) (*http.Client,
 			return plain.DialContext(ctx, network, addr)
 		}
 	}
-	return &http.Client{Timeout: 30 * time.Second, Transport: transport,
-		CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }}, nil
+	return client, nil
 }

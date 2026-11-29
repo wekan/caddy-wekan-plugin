@@ -136,6 +136,48 @@ func TestGlobalWebhookManagement(t *testing.T) {
 	}
 }
 
+func TestInternalWebhookDelivery(t *testing.T) {
+	w := newTestWeKan(t)
+	ctx := context.Background()
+	sink := newWebhookSink(t)
+	target, err := url.Parse(sink.srv.URL)
+	if err != nil {
+		t.Fatal(err)
+	}
+	hook := bson.M{"_id": "internal", "url": sink.srv.URL + "/events"}
+	configure := func(hosts []string) {
+		t.Helper()
+		if _, err := w.db.Collection("settings").UpdateOne(ctx, bson.M{},
+			bson.M{"$set": bson.M{"webhookInternalHosts": hosts}}, options.UpdateOne().SetUpsert(true)); err != nil {
+			t.Fatal(err)
+		}
+	}
+	configure([]string{target.Host})
+	t.Setenv("HTTP_PROXY", "http://127.0.0.1:1")
+	t.Setenv("NO_PROXY", "")
+	if reason := w.s.validateWebhookURL(ctx, sink.srv.URL); reason != "" {
+		t.Fatal(reason)
+	}
+	if err := w.s.deliverWebhook(ctx, hook, []byte(`{"ok":true}`)); err != nil {
+		t.Fatal(err)
+	}
+	redirect := bson.M{"_id": "redirect", "url": sink.srv.URL + "/redirect"}
+	if err := w.s.deliverWebhook(ctx, redirect, []byte("{}")); err == nil || len(sink.bodies("/target")) != 0 {
+		t.Fatal("deliveries to internal destinations must also refuse redirects")
+	}
+	other, _ := url.Parse("http://" + target.Hostname() + ":1")
+	if w.s.webhookInternalDestination(ctx, other) {
+		t.Fatal("another port matched an explicit host and port")
+	}
+	configure([]string{})
+	if w.s.validateWebhookURL(ctx, sink.srv.URL) == "" || w.s.deliverWebhook(ctx, hook, []byte("{}")) == nil {
+		t.Fatal("removing the destination must restore the public-network policy")
+	}
+	if got := len(sink.bodies("/events")); got != 1 {
+		t.Fatalf("want one delivery, got %d", got)
+	}
+}
+
 func TestAccountWebhookDelivery(t *testing.T) {
 	oldLoopback := webhookAllowLoopbackForTests
 	webhookAllowLoopbackForTests = true

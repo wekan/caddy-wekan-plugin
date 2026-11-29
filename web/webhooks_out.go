@@ -317,10 +317,11 @@ func (s *Server) deliverWebhook(ctx context.Context, hook bson.M, body []byte) e
 	}
 	target := docString(hook, "url")
 	u, err := url.Parse(target)
-	if err != nil || (u.Scheme != "http" && u.Scheme != "https") || u.Host == "" {
+	if err != nil || (u.Scheme != "http" && u.Scheme != "https") || u.Hostname() == "" || u.User != nil {
 		return errors.New("invalid-webhook-url")
 	}
-	if !webhookAllowLoopbackForTests {
+	internal := s.webhookInternalDestination(ctx, u)
+	if !internal && !webhookAllowLoopbackForTests {
 		if why := validateOutboundURL(ctx, target); why != "" {
 			s.recordWebhookBlocked(ctx, hook, why)
 			return errSSRFBlocked
@@ -334,7 +335,7 @@ func (s *Server) deliverWebhook(ctx context.Context, hook bson.M, body []byte) e
 	if token := docString(hook, "token"); token != "" {
 		req.Header.Set("X-Wekan-Token", token)
 	}
-	client, err := webhookRequestClient(ctx, req)
+	client, err := webhookDeliveryClient(ctx, req, internal)
 	if err != nil {
 		if errors.Is(err, errSSRFBlocked) {
 			s.recordWebhookBlocked(ctx, hook, err.Error())

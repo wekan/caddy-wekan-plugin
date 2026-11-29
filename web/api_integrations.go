@@ -125,7 +125,7 @@ func (s *Server) addIntegration(w http.ResponseWriter, r *http.Request, u *User,
 		apiError(w, http.StatusBadRequest, "Invalid webhook fields")
 		return
 	}
-	if reason := validateOutboundURL(r.Context(), req.URL); reason != "" {
+	if reason := s.validateWebhookURL(r.Context(), req.URL); reason != "" {
 		writeJSON(w, http.StatusBadRequest, map[string]any{"error": "invalid-webhook-url", "reason": reason})
 		return
 	}
@@ -198,7 +198,7 @@ func (s *Server) editIntegration(w http.ResponseWriter, r *http.Request, u *User
 	}
 	if v, ok := req["url"]; ok {
 		str, _ := v.(string)
-		if reason := validateOutboundURL(r.Context(), str); reason != "" {
+		if reason := s.validateWebhookURL(r.Context(), str); reason != "" {
 			writeJSON(w, http.StatusBadRequest, map[string]any{"error": "invalid-webhook-url", "reason": reason})
 			return
 		}

@@ -84,7 +84,7 @@ func (s *Server) methodUpdateIntegration(r *http.Request, u *User, args []json.R
 			out[k] = str
 		case "url":
 			str, _ := v.(string)
-			if why := validateOutboundURL(ctx, str); why != "" {
+			if why := s.validateWebhookURL(ctx, str); why != "" {
 				return nil, &methodError{"invalid-webhook-url", why}
 			}
 			out[k] = str
