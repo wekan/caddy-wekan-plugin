@@ -1529,6 +1529,10 @@
                               if .MinicardKey
                                 span.card-number {{.MinicardKey}} &nbsp;
                               | {{viewer .Title $.TextPolicy}}
+                          //- WeKan's minicard cover: the card's cover image.
+                          if and .MinicardShowCover .CoverID
+                            .minicard-cover
+                              img(src="/cdn/storage/attachments/{{.CoverID}}", alt="", loading="lazy")
                           //- What the minicard shows, in the Minicard pane's order
                             as minicard_order.go has it: the card is $c in the loop.
                           | {{$c := .}}
@@ -1713,10 +1717,6 @@
                                             button.materialCheckBox.multi-selection-checkbox.js-structural-selection.is-hidden(type="button", role="checkbox", aria-checked="false", aria-label="{{.Title}}", data-kind="item", data-id="{{.ID}}")
                                           .materialCheckBox(class="{{if .IsFinished}}is-checked{{end}}")
                                           span.item-title {{.Title}}
-                          //- WeKan's minicard cover: the card's cover image.
-                          if .CoverID
-                            .minicard-cover
-                              img(src="/cdn/storage/attachments/{{.CoverID}}", alt="", loading="lazy")
                   if .CanAdd
                     //- The card composer is on the page only while it is open, at
                       the top or the bottom of the list (WeKan's inlined form).
