@@ -1224,7 +1224,8 @@ func (s *Server) boardPage(w http.ResponseWriter, r *http.Request, u *User) {
 					data["CardScrumEditors"] = n.rows(lang, "card", plainScrum(c.Scrum), true)
 				}
 			}
-			data["Attachments"] = s.cardAttachments(r, b, c.ID)
+			attachments := s.cardAttachments(r, b, c.ID)
+			data["Attachments"] = attachments
 			data["CanAddAttachment"] = b.WritableIn(r.Context(), s, u, "write", &c)
 			data["Comments"] = s.cardComments(r.Context(), b, c.ID)
 			data["Checklists"] = s.cardChecklists(r.Context(), c.ID)
@@ -1240,6 +1241,9 @@ func (s *Server) boardPage(w http.ResponseWriter, r *http.Request, u *User) {
 			_ = s.db.Collection("boards").FindOne(r.Context(), bson.M{"_id": eq(b.ID)}).Decode(&rawBoard)
 			if boardFlag(rawBoard, "allowsCoverAttachmentOnCard", true) {
 				data["CardCoverURL"] = s.openedCardCoverURL(r.Context(), b, viewer, &c, docString(rawCard, "linkedId"))
+			}
+			if len(attachments) > 0 && boardFlag(rawBoard, "allowsAttachmentCountOnCard", false) {
+				data["CardAttachmentCount"] = len(attachments)
 			}
 			data["CardChecklistTitle"] = boardFlag(rawBoard, "allowsChecklistTitle", true)
 			if lists, ok := data["Checklists"].([]cardChecklist); ok && len(lists) > 0 &&

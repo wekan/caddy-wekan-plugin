@@ -8,6 +8,9 @@
     i.fa.fa-caret-down
     i.fa.fa-paperclip
     |  {{t $.L "attachments"}}
+    if .CardAttachmentCount
+      span.card-details-item-count.card-attachment-count
+        | ({{.CardAttachmentCount}})
   .attachment-gallery.attachments.js-attachments
     if .CanAddAttachment
       a.card-label.add-label.add-attachment.js-add-attachment(href="#", title="{{t $.L `add-attachment`}}", aria-label="{{t $.L `add-attachment`}}")

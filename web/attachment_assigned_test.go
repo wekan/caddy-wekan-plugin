@@ -168,6 +168,26 @@ func TestAttachmentGallery(t *testing.T) {
 	if !strings.Contains(html, "spec.pdf") || strings.Contains(html, "js-add-attachment") || strings.Contains(html, "js-attach-file") || strings.Contains(html, "js-confirm-delete") {
 		t.Error("negative: a reader sees the attachment, without adding or deleting")
 	}
+	if strings.Contains(html, "card-attachment-count") {
+		t.Fatal("the count should be off by default")
+	}
+	for _, check := range []struct {
+		flags          bson.M
+		gallery, count bool
+	}{
+		{bson.M{"allowsAttachmentCountOnCard": true}, true, true},
+		{bson.M{"allowsAttachments": false}, false, false},
+		{bson.M{"allowsAttachments": true}, true, true},
+	} {
+		if _, err := w.db.Collection("boards").UpdateOne(ctx, bson.M{"_id": b.ID}, bson.M{"$set": check.flags}); err != nil {
+			t.Fatal(err)
+		}
+		_, html := get(t, ann, cardURL)
+		if strings.Contains(html, "card-attachmentGallery") != check.gallery ||
+			strings.Contains(html, `card-attachment-count">(1)</span>`) != check.count {
+			t.Fatalf("after %v, want gallery=%t and count=%t", check.flags, check.gallery, check.count)
+		}
+	}
 }
 
 func TestAttachmentSizeText(t *testing.T) {

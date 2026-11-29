@@ -135,7 +135,8 @@ func present(v any) bool {
 // cardSectionsOf are the opened card's sections, from the page's data.
 func cardSectionsOf(data map[string]any, board bson.M, lang string) []cardSectionView {
 	has := map[string]bool{
-		"labels": true, "members": true, "card": true, "attachments": true,
+		"labels": true, "members": true, "card": true,
+		"attachments":  boardFlag(board, "allowsAttachments", true),
 		"subtasks":     boardFlag(board, "allowsSubtasks", true),
 		"comments":     boardFlag(board, "allowsComments", true),
 		"date":         present(data["CardDates"]),
