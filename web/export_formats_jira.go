@@ -383,6 +383,7 @@ func formatJira(d extBoard) any {
 	board.set("name", d.Board.Title)
 	out := jsObject{}
 	out.set("board", board)
+	out.set("wekanTextFormat", "markdown")
 	if mapping := d.JiraEstimate; mapping != nil {
 		if mapping.name != "" {
 			names.set(mapping.key, mapping.name)

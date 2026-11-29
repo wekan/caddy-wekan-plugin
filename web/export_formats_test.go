@@ -72,6 +72,10 @@ func TestExternalFormatsAreWeKans(t *testing.T) {
 	if err := json.Unmarshal(jiraRaw, &jd); err != nil {
 		t.Fatal(err)
 	}
+	// Weddy also exports resolution dates, covered by the date-selection test.
+	for i := range jd.Items {
+		jd.Items[i].EndAt = ""
+	}
 	formats["jira"] = string(jsJSON(formatJira(jd), ""))
 	formats["taiga"] = string(jsJSON(formatTaiga(d, time.Date(2026, 11, 10, 12, 0, 0, 0, time.UTC)), ""))
 	for format, got := range formats {
