@@ -21,6 +21,8 @@ type minicardDependencyCard struct {
 	Assignees    []string `bson:"assignees"`
 	CreatorID    string   `bson:"userId"`
 	CardNumber   int64    `bson:"cardNumber"`
+	AssignedBy   any      `bson:"assignedBy"`
+	Assigners    any      `bson:"assigners"`
 	SpentHours   any      `bson:"spentTime"`
 	Overtime     any      `bson:"isOvertime"`
 	Dependencies any      `bson:"cardDependencies"`
@@ -57,7 +59,7 @@ func (s *Server) minicardDependencyCards(ctx context.Context, ids bson.A) map[st
 		return cards
 	}
 	cur, err := s.db.Collection("cards").Find(ctx, bson.M{"_id": dbIn(ids), "archived": bson.M{"$ne": true}, "deletedAt": nil},
-		options.Find().SetProjection(bson.M{"boardId": 1, "assignees": 1, "cardNumber": 1, "userId": 1, "spentTime": 1, "isOvertime": 1, "cardDependencies": 1}))
+		options.Find().SetProjection(bson.M{"boardId": 1, "assignees": 1, "cardNumber": 1, "userId": 1, "assignedBy": 1, "assigners": 1, "spentTime": 1, "isOvertime": 1, "cardDependencies": 1}))
 	if err != nil {
 		return cards
 	}
@@ -84,7 +86,7 @@ func displayMinicardKey(board *Board, number int64) string {
 }
 
 type minicardSourceSettings struct {
-	dependencies, number, creator, attachments, spentTime bool
+	dependencies, number, creator, attachments, spentTime, assignedBy bool
 }
 
 func (s *Server) annotateMinicardSources(ctx context.Context, board *Board, viewer *User, cards []*Card, show minicardSourceSettings) {
@@ -113,6 +115,7 @@ func (s *Server) annotateMinicardSources(ctx context.Context, board *Board, view
 		input := cardDeps{board, card.minicardDepsRaw}
 		number := card.CardNumber
 		creator := card.UserID
+		assignedBy, assigners := card.minicardAssignedByRaw, card.minicardAssignersRaw
 		sourceID := card.ID
 		hours, overtime := card.minicardHours, card.MinicardOvertime
 		if card.Type == "cardType-linkedCard" {
@@ -124,6 +127,8 @@ func (s *Server) annotateMinicardSources(ctx context.Context, board *Board, view
 			input = cardDeps{sourceBoard, normalizeDependencies(source.Dependencies)}
 			number = source.CardNumber
 			creator = source.CreatorID
+			assignedBy, _ = source.AssignedBy.(string)
+			assigners = source.Assigners
 			sourceID = source.ID
 			hours, overtime = source.SpentHours, source.Overtime == true
 		}
@@ -136,8 +141,18 @@ func (s *Server) annotateMinicardSources(ctx context.Context, board *Board, view
 		}
 		if show.creator {
 			card.minicardCreatorID = creator
-			if input.board.Permission == "public" {
-				card.minicardCreatorPublicBoard = input.board.ID
+		}
+		if input.board.Permission == "public" {
+			card.minicardPeoplePublicBoard = input.board.ID
+		}
+		if show.assignedBy {
+			card.MinicardAssignedBy = assignedBy
+			ids, _ := plain(assigners).([]any)
+			for _, raw := range ids {
+				id, ok := raw.(string)
+				if ok && input.board.member(id) != nil && !slices.Contains(card.minicardAssignerIDs, id) {
+					card.minicardAssignerIDs = append(card.minicardAssignerIDs, id)
+				}
 			}
 		}
 		if show.attachments {

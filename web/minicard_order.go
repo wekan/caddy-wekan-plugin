@@ -19,7 +19,7 @@ var minicardPartOf = map[string]string{
 	"scrumSprint": "scrum", "scrumPastSprints": "scrum", "scrumRelease": "scrum", "scrumAcceptanceCriteria": "scrum",
 	"scrumBacklogRank": "scrum", "scrumIssueType": "issueType",
 	"receivedDate": "dates", "startDate": "dates", "dueDate": "dates", "endDate": "dates",
-	"location": "location", "assignee": "assignee", "members": "members", "requestedBy": "requestedBy",
+	"location": "location", "assignee": "assignee", "members": "members", "requestedBy": "requestedBy", "assignedBy": "assignedBy",
 	"spentTime": "spentTime", "attachments": "attachments", "creator": "creator", "dependencies": "dependencies", "checklists": "checklists", "comments": "comments", "activities": "activities", "descriptionText": "descriptionBadge",
 }
 

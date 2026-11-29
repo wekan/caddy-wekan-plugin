@@ -1600,6 +1600,18 @@
                                       img.avatar.avatar-image(src="{{$c.MinicardCreator.Avatar}}", alt="{{$c.MinicardCreator.Name}}")
                                     else
                                       | {{$c.MinicardCreator.Initials}}
+                            else if eq .Key "assignedBy"
+                              if or $c.MinicardAssignedBy $c.MinicardAssigners
+                                .minicard-assigned-by(title="{{t $.L `assigned-by`}}")
+                                  i.fa.fa-user-plus
+                                  each person in $c.MinicardAssigners
+                                    span.member.minicard-assigner(title="{{.Name}}")
+                                      if .Avatar
+                                        img.avatar.avatar-image(src="{{.Avatar}}", alt="{{.Name}}")
+                                      else
+                                        | {{.Initials}}
+                                  if $c.MinicardAssignedBy
+                                    span {{$c.MinicardAssignedBy}}
                             else if eq .Key "requestedBy"
                               if $c.MinicardSides.RequestedBy
                                 .minicard-requested-by(title="{{t $.L `requested-by`}}")

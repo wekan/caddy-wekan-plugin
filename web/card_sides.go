@@ -24,6 +24,8 @@ type cardLocation struct {
 // document, each of the type WeKan stores and anything else as none.
 func fillCardExtras(c *Card, doc bson.M) {
 	c.minicardDepsRaw = normalizeDependencies(doc["cardDependencies"])
+	c.minicardAssignedByRaw, _ = doc["assignedBy"].(string)
+	c.minicardAssignersRaw = doc["assigners"]
 	c.minicardHours = doc["spentTime"]
 	c.MinicardOvertime = doc["isOvertime"] == true
 	c.minicardLinkedID = docString(doc, "linkedId")
@@ -58,7 +60,7 @@ func (s *Server) fillCardsExtras(ctx context.Context, cards []*Card) {
 		byID[c.ID] = c
 	}
 	cur, err := s.db.Collection("cards").Find(ctx, bson.M{"_id": dbIn(ids)}, options.Find().SetProjection(bson.M{
-		"cardDependencies": 1, "linkedId": 1, "spentTime": 1, "isOvertime": 1, "color": 1, "requestedBy": 1, "locations": 1, "dateLastActivity": 1, "receivedAt": 1, "startAt": 1, "dueAt": 1, "endAt": 1}))
+		"cardDependencies": 1, "linkedId": 1, "assignedBy": 1, "assigners": 1, "spentTime": 1, "isOvertime": 1, "color": 1, "requestedBy": 1, "locations": 1, "dateLastActivity": 1, "receivedAt": 1, "startAt": 1, "dueAt": 1, "endAt": 1}))
 	if err != nil {
 		return
 	}
