@@ -85,6 +85,7 @@ func (s *Server) annotateMinicards(ctx context.Context, b *Board, viewer *User, 
 	}
 	s.fillCardsExtras(ctx, all)
 	show := minicardSourceSettings{
+		commentCount:    boardFlag(board, "allowsCommentCountOnMinicard", true),
 		dependencies:    boardFlag(board, "allowsDependenciesOnMinicard", true),
 		number:          minicardFlag(board, "allowsCardNumberOnMinicard", "allowsCardNumber", false),
 		creator:         boardFlag(board, "allowsCreatorOnMinicard", false),
@@ -134,14 +135,33 @@ func (s *Server) annotateMinicards(ctx context.Context, b *Board, viewer *User, 
 	}
 	comments := map[string][]string{}
 	more := map[string]bool{}
-	if showComments && len(cardIDs) > 0 {
-		cur, err := s.db.Collection("card_comments").Find(ctx, bson.M{"boardId": eq(b.ID), "cardId": dbIn(cardIDs)},
-			options.Find().SetSort(bson.D{{Key: "createdAt", Value: -1}}).SetProjection(bson.M{"cardId": 1, "text": 1}))
+	commentCounts := map[minicardCardSource]int{}
+	commentIDs := append(bson.A{}, cardIDs...)
+	for _, card := range all {
+		source := card.minicardCommentSource
+		if source.CardID != "" && source.CardID != card.ID {
+			commentIDs = append(commentIDs, source.CardID)
+		}
+	}
+	if (showComments || show.commentCount) && len(commentIDs) > 0 {
+		projection := bson.M{"cardId": 1, "boardId": 1}
+		if showComments {
+			projection["text"] = 1
+		}
+		cur, err := s.db.Collection("card_comments").Find(ctx, bson.M{"cardId": dbIn(commentIDs)},
+			options.Find().SetSort(bson.D{{Key: "createdAt", Value: -1}}).SetProjection(projection))
 		if err == nil {
 			var docs []bson.M
 			_ = cur.All(ctx, &docs)
 			for _, d := range docs {
 				id := docString(d, "cardId")
+				boardID := docString(d, "boardId")
+				if show.commentCount {
+					commentCounts[minicardCardSource{BoardID: boardID, CardID: id}]++
+				}
+				if !showComments || boardID != b.ID {
+					continue
+				}
 				if len(comments[id]) >= minicardMaxComments {
 					more[id] = true
 					continue
@@ -190,6 +210,7 @@ func (s *Server) annotateMinicards(ctx context.Context, b *Board, viewer *User, 
 						}
 					}
 				}
+				c.MinicardCommentCount = commentCounts[c.minicardCommentSource]
 				c.MinicardComments, c.MinicardMoreComments = comments[c.ID], more[c.ID]
 			}
 		}

@@ -7,12 +7,12 @@ import (
 	"go.mongodb.org/mongo-driver/v2/mongo/options"
 )
 
-type minicardAttachmentSource struct {
+type minicardCardSource struct {
 	BoardID string `bson:"boardId"`
 	CardID  string `bson:"cardId"`
 }
 
-func (s *Server) annotateMinicardAttachments(ctx context.Context, sources map[minicardAttachmentSource][]*Card, names, count bool) {
+func (s *Server) annotateMinicardAttachments(ctx context.Context, sources map[minicardCardSource][]*Card, names, count bool) {
 	if len(sources) == 0 {
 		return
 	}
@@ -30,8 +30,8 @@ func (s *Server) annotateMinicardAttachments(ctx context.Context, sources map[mi
 	defer cursor.Close(ctx)
 	for cursor.Next(ctx) {
 		var attachment struct {
-			Name string                   `bson:"name"`
-			Meta minicardAttachmentSource `bson:"meta"`
+			Name string             `bson:"name"`
+			Meta minicardCardSource `bson:"meta"`
 		}
 		if cursor.Decode(&attachment) != nil {
 			continue

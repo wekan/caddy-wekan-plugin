@@ -1651,6 +1651,12 @@
                                 .badge.badge-state-image-only(title="{{$c.Description}}")
                                   span.badge-icon
                                     i.fa.fa-file-text-o
+                            else if eq .Key "commentCount"
+                              if $c.MinicardCommentCount
+                                .badge.minicard-comment-count(title="{{t $.L `comments`}}")
+                                  span.badge-icon.badge-comment.badge-text
+                                    i.fa.fa-comment-o
+                                    |  {{$c.MinicardCommentCount}}
                             else if eq .Key "comments"
                               //- Its newest comments, each on a line of its own (minicard.css, the
                                 2026-10-08 report).

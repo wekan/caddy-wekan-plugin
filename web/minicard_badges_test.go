@@ -39,13 +39,19 @@ func TestMinicardAssigneesAndComments(t *testing.T) {
 	if !strings.Contains(html, "minicard-assignees") || !strings.Contains(html, `title="Bob Builder">BB<`) {
 		t.Error("the assignee's avatar, by default")
 	}
+	if !strings.Contains(html, "minicard-comment-count") || !strings.Contains(html, " 4</span>") {
+		t.Error("the default count includes all four local comments")
+	}
 	if strings.Contains(html, "minicard-comment-text") {
 		t.Error("negative: no comments until the board allows them on minicards")
 	}
-	_, _ = w.db.Collection("boards").UpdateOne(ctx, bson.M{"_id": b.ID}, bson.M{"$set": bson.M{"allowsCommentsOnMinicard": true, "allowsAssigneeOnMinicard": false}})
+	_, _ = w.db.Collection("boards").UpdateOne(ctx, bson.M{"_id": b.ID}, bson.M{"$set": bson.M{"allowsCommentsOnMinicard": true, "allowsCommentCountOnMinicard": false, "allowsAssigneeOnMinicard": false}})
 	_, html = get(t, ann, boardURL)
 	if strings.Contains(html, "minicard-assignees") {
 		t.Error("negative: the board turned the assignees off")
+	}
+	if strings.Contains(html, "minicard-comment-count") {
+		t.Error("the count can be disabled independently")
 	}
 	if n := strings.Count(html, "minicard-comment-text"); n != 3 {
 		t.Errorf("the newest three: %d", n)
