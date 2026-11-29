@@ -50,7 +50,20 @@ func formatWrikeRows(d extBoard, rules []bson.M) workbookRows {
 	}
 	wf, statusOf := wrikeWorkflowParts(d.Board.Title, lists, rules)
 	workflowName := wf[1].Value.([]any)[0].(jsObject)[0].Value.(string)
-	rows := [][]any{toAny(wrikeExportColumns)}
+	columns := append([]string(nil), wrikeExportColumns...)
+	for _, item := range d.Items {
+		for _, field := range item.CustomFields {
+			name := jsLower(field.Key)
+			if name != "priority" && name != "duration" && wrikeRoleOf(field.Key) == "" && !contains(columns, field.Key) {
+				columns = append(columns, field.Key)
+			}
+		}
+	}
+	rows := [][]any{toAny(columns)}
+	priorities := map[string]string{
+		"urgent": "High", "highest": "High", "high": "High",
+		"medium": "Normal", "normal": "Normal", "low": "Low", "lowest": "Low",
+	}
 	lane := func(i extItem) string {
 		if i.SwimlaneTitle != "" && i.SwimlaneTitle != "Default" {
 			return i.SwimlaneTitle
@@ -101,8 +114,8 @@ func formatWrikeRows(d extBoard, rules []bson.M) workbookRows {
 			if path == "" {
 				path = "Folder"
 			}
-			row := make([]any, len(wrikeExportColumns))
-			for c, name := range wrikeExportColumns {
+			row := make([]any, len(columns))
+			for c, name := range columns {
 				switch name {
 				case "Key":
 					row[c] = e.key
@@ -127,15 +140,24 @@ func formatWrikeRows(d extBoard, rules []bson.M) workbookRows {
 			parent = n
 		}
 		statusName, group := statusOf(i.ListTitle)
+		fieldText := func(name string) string {
+			for _, field := range i.CustomFields {
+				if jsLower(field.Key) == name {
+					return cdString(field.Value)
+				}
+			}
+			return ""
+		}
+		priority := priorities[jsLower(jsTrim(fieldText("priority")))]
 		v := map[string]any{"Key": e.key, "Parent Task": parent, "Title": title, "Workflow": workflowName, "Status": group,
-			"Custom Status": statusName, "Priority": "", "Assigned To": strings.Join(people(i), ", "), "Start Date": obsidianDay(i.StartAt),
-			"Duration": "", "End Date": obsidianDay(i.DueAt), "Depends On": "", "Start Date Constraint": "", "Description": i.Description}
-		row := make([]any, len(wrikeExportColumns))
-		for c, name := range wrikeExportColumns {
+			"Custom Status": statusName, "Priority": priority, "Assigned To": strings.Join(people(i), ", "), "Start Date": obsidianDay(i.StartAt),
+			"Duration": fieldText("duration"), "End Date": obsidianDay(i.DueAt), "Depends On": "", "Start Date Constraint": "", "Description": i.Description}
+		row := make([]any, len(columns))
+		for c, name := range columns {
 			if x, ok := v[name]; ok {
 				row[c] = x
 			} else {
-				row[c] = ""
+				row[c] = jsGet(i.CustomFields, name)
 			}
 		}
 		rows = append(rows, row)

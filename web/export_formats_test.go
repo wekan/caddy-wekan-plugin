@@ -1160,3 +1160,22 @@ func TestBusinessmapExportCustomColumns(t *testing.T) {
 		}
 	}
 }
+
+func TestWrikeExportCustomColumns(t *testing.T) {
+	board := extBoard{Items: []extItem{
+		{Title: "Card", SwimlaneTitle: "Folder", CustomFields: jsObject{
+			{"priority", " urgent "}, {"Duration", "2d"}, {"Budget", int32(0)}, {"Ready", false},
+		}},
+	}}
+	workbook := formatWrikeRows(board, nil)
+	if len(workbook.Rows) != 3 {
+		t.Fatalf("expected header, folder and card: %v", workbook.Rows)
+	}
+	columns := workbook.Rows[0]
+	for name, want := range map[string]any{"Priority": "High", "Duration": "2d", "Budget": int32(0), "Ready": false} {
+		col := slices.Index(columns, any(name))
+		if col < 0 || workbook.Rows[2][col] != want || workbook.Rows[1][col] != "" {
+			t.Errorf("column %s: card should contain %v, folder should be empty: %v", name, want, workbook.Rows)
+		}
+	}
+}
