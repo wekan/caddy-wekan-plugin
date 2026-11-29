@@ -1423,3 +1423,29 @@ func TestGitHubLikeExportTimeEstimateSelection(t *testing.T) {
 		}
 	}
 }
+
+func TestOpenProjectNativeEstimateRoundTrip(t *testing.T) {
+	d := extBoard{Items: []extItem{
+		{CardID: "first", CustomFields: jsObject{{"Estimated time (hours)", 1.25}, {"Progress (%)", int32(50)}, {"Story points", int32(0)}}},
+		{CardID: "second", CustomFields: jsObject{{"Estimated time (hours)", -1}, {"Progress (%)", 101}, {"Story points", "unset"}}},
+	}}
+	raw := jsJSON(formatOpenProject(d), "")
+	if !bytes.Contains(raw, []byte(`"estimatedTime":"PT1.25H","percentageDone":50,"storyPoints":0`)) ||
+		bytes.Count(raw, []byte(`"storyPoints"`)) != 1 || bytes.Count(raw, []byte(`"percentageDone"`)) != 1 ||
+		bytes.Count(raw, []byte(`"estimatedTime"`)) != 1 {
+		t.Fatalf("native estimate fields: %s", raw)
+	}
+	source, err := decodeJS(raw)
+	if err != nil {
+		t.Fatal(err)
+	}
+	doc, err := parseOpenProject(source)
+	if err != nil {
+		t.Fatal(err)
+	}
+	fields := jsGet(importTasks(doc)[0], "custom_fields")
+	if jsGet(fields, "Estimated time (hours)") != 1.25 || jsGet(fields, "Progress (%)") != 50.0 ||
+		jsGet(fields, "Story points") != 0.0 || jsGet(doc, "openproject_story_points") != true {
+		t.Fatalf("reimported native estimate fields: %v", doc)
+	}
+}
