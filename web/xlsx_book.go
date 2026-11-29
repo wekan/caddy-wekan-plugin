@@ -114,9 +114,7 @@ func xlsxBook(sheets []xlsxSpec) ([]byte, error) {
 						n = "1"
 					}
 					fmt.Fprintf(&b, `<c r="%s"%s t="b"><v>%s</v></c>`, ref, style, n)
-				case int:
-					fmt.Fprintf(&b, `<c r="%s"%s><v>%d</v></c>`, ref, style, v)
-				case int64:
+				case int, int32, int64:
 					fmt.Fprintf(&b, `<c r="%s"%s><v>%d</v></c>`, ref, style, v)
 				case float64:
 					if math.IsNaN(v) || math.IsInf(v, 0) {

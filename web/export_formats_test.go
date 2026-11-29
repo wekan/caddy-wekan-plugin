@@ -1106,3 +1106,25 @@ func TestTeamworkExportCustomFields(t *testing.T) {
 		}
 	}
 }
+
+func TestMondayExportCustomColumns(t *testing.T) {
+	board := extBoard{Items: []extItem{
+		{Title: "First", CustomFields: jsObject{{"Priority", "High"}, {"Budget", int32(0)}, {"Status", "ignored"}}},
+		{Title: "Second", CustomFields: jsObject{{"Ready", false}}},
+	}}
+	raw, err := sheetsWorkbook(formatMondaySheets(board))
+	if err != nil {
+		t.Fatal(err)
+	}
+	sheets, err := readXlsxValues(raw)
+	if err != nil {
+		t.Fatal(err)
+	}
+	rows := sheets[0].Rows
+	if !reflect.DeepEqual(rows[0], toAny(append(append([]string(nil), mondayColumns...), "Budget", "Ready"))) {
+		t.Fatalf("unexpected columns: %v", rows[0])
+	}
+	if rows[1][7] != "High" || rows[1][10] != float64(0) || rows[2][11] != false {
+		t.Fatalf("priority and typed field values lost: %v", rows)
+	}
+}

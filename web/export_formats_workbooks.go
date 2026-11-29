@@ -287,7 +287,15 @@ type workbookSheets struct {
 var mondayColumns = []string{"Name", "Group", "Status", "Person", "Date", "Timeline", "Tags", "Priority", "Description", "Item ID"}
 
 func formatMondaySheets(d extBoard) workbookSheets {
-	rows := [][]any{toAny(mondayColumns)}
+	columns := append([]string(nil), mondayColumns...)
+	for _, item := range d.Items {
+		for _, field := range item.CustomFields {
+			if mondayRoleOf(field.Key) == "" && !contains(columns, field.Key) {
+				columns = append(columns, field.Key)
+			}
+		}
+	}
+	rows := [][]any{toAny(columns)}
 	for _, i := range d.Items {
 		name := jsTrim(i.Title)
 		if name == "" {
@@ -305,8 +313,16 @@ func formatMondaySheets(d extBoard) workbookSheets {
 		for k, l := range i.Labels {
 			tags[k] = strings.ReplaceAll(l, ",", " ")
 		}
-		rows = append(rows, []any{name, group, i.ListTitle, strings.Join(people(i), ", "), obsidianDay(i.DueAt), timeline,
-			strings.Join(tags, ", "), "", i.Description, i.CardID})
+		priority := ""
+		if value := jsGet(i.CustomFields, "Priority"); value != nil {
+			priority = cdString(value)
+		}
+		row := []any{name, group, i.ListTitle, strings.Join(people(i), ", "), obsidianDay(i.DueAt), timeline,
+			strings.Join(tags, ", "), priority, i.Description, i.CardID}
+		for _, column := range columns[len(mondayColumns):] {
+			row = append(row, jsGet(i.CustomFields, column))
+		}
+		rows = append(rows, row)
 	}
 	title := d.Board.Title
 	if title == "" {
