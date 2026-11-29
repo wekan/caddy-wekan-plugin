@@ -114,7 +114,7 @@ func TestImportPageExcelAndCSV(t *testing.T) {
 	ctx := context.Background()
 
 	res, page := get(t, c, w.srv.URL+"/import/excel")
-	if res.StatusCode != 200 || !strings.Contains(page, `class="js-import-file"`) || !strings.Contains(page, `accept=".xlsx"`) {
+	if res.StatusCode != 200 || !regexp.MustCompile(`<input[^>]*class="(?:[^"]* )?js-import-file(?: [^"]*)?"`).MatchString(page) || !strings.Contains(page, `accept=".xlsx"`) {
 		t.Fatalf("the first step: %d %s", res.StatusCode, page)
 	}
 	if res, _ := get(t, c, w.srv.URL+"/import/nosuch"); res.StatusCode != 404 {
