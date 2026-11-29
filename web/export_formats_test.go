@@ -1475,3 +1475,40 @@ func TestJiraClosedSprintExportRoundTrip(t *testing.T) {
 		t.Fatalf("closed and current sprint assignments: %v", doc)
 	}
 }
+
+func TestJiraExportWatchersFollowPeopleSelection(t *testing.T) {
+	w := newTestWeKan(t)
+	w.seedUser(t, "ann", "pw")
+	watcher := w.seedUser(t, "watcher", "pw")
+	token := login(t, w, "ann")
+	board := newRESTBoard(t, w, token, "Jira watchers")
+	setMember(t, w, board.ID, Member{UserID: watcher.ID, IsActive: true})
+	if _, err := w.db.Collection("cards").UpdateOne(context.Background(), bson.M{"_id": board.Card},
+		bson.M{"$set": bson.M{"watchers": bson.A{watcher.ID, watcher.ID, "missing"}}}); err != nil {
+		t.Fatal(err)
+	}
+	for _, selection := range []string{"people", "dates"} {
+		req, err := http.NewRequest("GET", w.srv.URL+"/api/boards/"+board.ID+"/export/jira?fields="+selection, nil)
+		if err != nil {
+			t.Fatal(err)
+		}
+		req.Header.Set("Authorization", "Bearer "+token)
+		res, err := testClient.Do(req)
+		if err != nil {
+			t.Fatal(err)
+		}
+		source, err := decodeJS([]byte(body(t, res)))
+		if err != nil || res.StatusCode != http.StatusOK {
+			t.Fatalf("export status %d, decode: %v", res.StatusCode, err)
+		}
+		doc, err := parseJira(source)
+		if err != nil {
+			t.Fatal(err)
+		}
+		watchers, _ := jsGet(importTasks(doc)[0], "watchers").([]any)
+		if selection == "people" && !reflect.DeepEqual(watchers, []any{"watcher"}) ||
+			selection == "dates" && len(watchers) != 0 {
+			t.Fatalf("selection %s: watchers %v", selection, watchers)
+		}
+	}
+}

@@ -131,6 +131,7 @@ type extItem struct {
 	// spent in seconds (models/lib/jiraTimeTracking.js).
 	Timetracking                      jsObject   `json:"timetracking,omitempty"`
 	SprintID, ReleaseID               string     `json:"-"`
+	JiraWatchers                      []string   `json:"-"`
 	JiraWorklogs                      []jsObject `json:"-"`
 	TaigaStoryPoints                  *float64   `json:"-"`
 	JiraEstimate                      jsObject   `json:"-"`
@@ -340,6 +341,11 @@ func (s *Server) collectExternal(ctx context.Context, b *Board, u *User, format 
 				addUser(id)
 			}
 		}
+		if format == "jira" {
+			for _, id := range stringsOf(c["watchers"]) {
+				addUser(id)
+			}
+		}
 	}
 	for _, cm := range comments {
 		addUser(cm["userId"])
@@ -442,6 +448,13 @@ func (s *Server) collectExternal(ctx context.Context, b *Board, u *User, format 
 			it.JiraStatusCategory = listCategories[it.ListID]
 			it.JiraReleaseIDs = cardReleaseIds(c["scrum"])
 			it.JiraPastSprintIDs = stringsOf(asM(c["scrum"])["pastSprintIds"])
+		}
+		if format == "jira" && want.has("people") {
+			for _, watcher := range stringsOf(c["watchers"]) {
+				if name := username[watcher]; name != "" && !slices.Contains(it.JiraWatchers, name) {
+					it.JiraWatchers = append(it.JiraWatchers, name)
+				}
+			}
 		}
 		if it.SwimlaneTitle == "" {
 			it.SwimlaneTitle = "Default"

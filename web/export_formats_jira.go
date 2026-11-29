@@ -327,6 +327,13 @@ func formatJira(d extBoard) any {
 			o.set("displayName", r)
 			f.set("reporter", o)
 		}
+		if len(i.JiraWatchers) > 0 {
+			watchers := make([]jsObject, 0, len(i.JiraWatchers))
+			for _, name := range i.JiraWatchers {
+				watchers = append(watchers, jsObject{{"name", name}})
+			}
+			f.set("watches", jsObject{{"watchCount", len(watchers)}, {"watchers", watchers}})
+		}
 		if k, ok := keys[i.ParentCardID]; ok {
 			p := jsObject{}
 			p.set("key", k)
