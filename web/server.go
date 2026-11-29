@@ -2348,8 +2348,15 @@ func (s *Server) restoreArchivedPage(w http.ResponseWriter, r *http.Request, u *
 		http.Error(w, err.Error(), http.StatusInternalServerError)
 		return
 	}
-	if res.ModifiedCount > 0 && kind == "cards" {
-		s.activity(r.Context(), u.ID, "restoredCard", bson.M{"boardId": b.ID, "cardId": id})
+	if res.ModifiedCount > 0 {
+		switch kind {
+		case "cards":
+			s.activity(r.Context(), u.ID, "restoredCard", bson.M{"boardId": b.ID, "cardId": id})
+		case "lists":
+			s.activity(r.Context(), u.ID, "restoredList", bson.M{"boardId": b.ID, "listId": id})
+		case "swimlanes":
+			s.activity(r.Context(), u.ID, "restoredSwimlane", bson.M{"boardId": b.ID, "swimlaneId": id})
+		}
 	}
 	s.hub.publishFrom(b.ID, "board-changed", r.Header.Get("X-Weddy-Page"))
 	http.Redirect(w, r, "/b/"+b.ID+"/"+b.Slug, http.StatusSeeOther)
