@@ -142,6 +142,14 @@ func TestImportParsersAreWeKans(t *testing.T) {
 				}
 				got = projected
 			}
+			if kv.Key == "openproject" {
+				for i, member := range got {
+					if member.Key == "openproject_story_points" {
+						got = append(got[:i], got[i+1:]...)
+						break
+					}
+				}
+			}
 			if w, err := decodeJS(want); err == nil {
 				if obj, ok := w.(jsObject); ok {
 					kept := jsObject{}

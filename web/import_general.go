@@ -255,7 +255,7 @@ func (s *Server) importGeneral(ctx context.Context, u *User, doc any, source str
 			return nil, err
 		}
 	}
-	if err := g.cards(b, tasks, columns); err != nil {
+	if err := g.cards(b, tasks, columns, source == "openproject" && jsGet(doc, "openproject_story_points") == true); err != nil {
 		return nil, err
 	}
 	unsupported, _ := jsGet(doc, "unsupported").([]any)
@@ -292,13 +292,14 @@ func importedPeople(tasks []any) []string {
 	return out
 }
 
-func (g *generalImport) cards(b *Board, tasks []any, columns []string) error {
+func (g *generalImport) cards(b *Board, tasks []any, columns []string, mapStoryPoints bool) error {
 	s, ctx := g.s, g.ctx
 	fields := planImportedCustomFields(tasks)
 	for _, u := range fields.Unsupported {
 		g.losses = append(g.losses, importUnsupportedObj(u.Path, u.Reason))
 	}
 	fieldIDs := map[string]string{}
+	storyPointsID := ""
 	for _, f := range fields.Fields {
 		id := randomID()
 		settings := bson.M{}
@@ -315,6 +316,18 @@ func (g *generalImport) cards(b *Board, tasks []any, columns []string) error {
 			return err
 		}
 		fieldIDs[f.Name] = id
+		if mapStoryPoints && f.Name == openProjectStoryPoints && f.Type == "number" {
+			storyPointsID = id
+		}
+	}
+	if storyPointsID != "" {
+		if _, err := s.db.Collection("boards").UpdateOne(ctx, bson.M{"_id": eq(b.ID)}, bson.M{"$set": bson.M{
+			"scrum.estimateSource": "customField", "scrum.estimateCustomFieldId": storyPointsID, "scrum.estimateUnit": "points",
+		}}); err != nil {
+			return err
+		}
+	} else if mapStoryPoints {
+		g.losses = append(g.losses, importUnsupportedObj("/custom_fields", "the imported Story points field is unavailable as a numeric Scrum estimate"))
 	}
 	cardIDs := make([]string, len(tasks))
 	for n, task := range tasks {

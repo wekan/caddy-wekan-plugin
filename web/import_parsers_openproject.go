@@ -15,6 +15,8 @@ import (
 
 func init() { importParsers["openproject"] = parseOpenProject }
 
+const openProjectStoryPoints = "Story points"
+
 var (
 	isoDuration       = regexp.MustCompile(`^P(?:(\d+(?:\.\d+)?)D)?(?:T(?:(\d+(?:\.\d+)?)H)?(?:(\d+(?:\.\d+)?)M)?(?:(\d+(?:\.\d+)?)S)?)?$`)
 	customFieldKey    = regexp.MustCompile(`^customField\d+$`)
@@ -111,6 +113,7 @@ func parseOpenProject(data any) (jsObject, error) {
 		}
 	}
 	tasks := []any{}
+	hasStoryPoints := false
 	for _, wp := range elements {
 		links := jsOr(jsGet(wp, "_links"), jsObject{})
 		custom := jsObject{}
@@ -150,7 +153,8 @@ func parseOpenProject(data any) (jsObject, error) {
 			custom.set("Progress (%)", p)
 		}
 		if sp, ok := jsGet(wp, "storyPoints").(float64); ok && !isInf(sp) && sp >= 0 {
-			custom.set("Story points", sp)
+			custom.set(openProjectStoryPoints, sp)
+			hasStoryPoints = true
 		}
 		id, hasID := "", false
 		if v := jsGet(wp, "id"); v != nil {
@@ -294,6 +298,9 @@ func parseOpenProject(data any) (jsObject, error) {
 	}
 	doc := importDoc(name, uniqColumns(tasks), tasks, []any{}, []any{})
 	openProjectImportPlanning(&doc, elements, tasks, data)
+	if hasStoryPoints {
+		doc.set("openproject_story_points", true)
+	}
 	return doc, nil
 }
 

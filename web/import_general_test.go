@@ -585,7 +585,7 @@ func TestImportOpenProjectPlanning(t *testing.T) {
 	const payload = `{"_links":{"self":{"title":"OpenProject planning"}},"_embedded":{
 	  "versions":[{"id":3,"name":"Release","status":"closed","endDate":"2026-11-20"}],
 	  "sprints":{"elements":[{"id":2,"name":"Current","description":{"raw":"Goal"},"_links":{"status":{"href":"urn:openproject-org:api:v3:sprints:status:active"}}}]},
-	  "elements":[{"id":1,"subject":"Later","position":5},{"id":2,"subject":"Earlier","position":2,"spentTime":"PT1H30M",
+	  "elements":[{"id":1,"subject":"Later","position":5},{"id":2,"subject":"Earlier","position":2,"spentTime":"PT1H30M","storyPoints":0,
 	    "_links":{"version":{"href":"/api/v3/versions/3"},"sprint":{"href":"/api/v3/sprints/2"}}}]}}`
 	res, err := c.PostForm(w.srv.URL+"/import/openproject", url.Values{"text": {payload}})
 	if err != nil {
@@ -619,4 +619,18 @@ func TestImportOpenProjectPlanning(t *testing.T) {
 		release["releasedAt"] != nil || release["plannedEnd"] == nil || asM(board["scrum"])["enabled"] != true {
 		t.Fatalf("planning records: %v / %v / %v", sprint, release, board["scrum"])
 	}
+	var estimate bson.M
+	if err := w.db.Collection("customFields").FindOne(ctx, bson.M{"boardIds": board["_id"], "name": "Story points"}).Decode(&estimate); err != nil {
+		t.Fatal(err)
+	}
+	settings := asM(board["scrum"])
+	if estimate["type"] != "number" || settings["estimateSource"] != "customField" ||
+		settings["estimateCustomFieldId"] != estimate["_id"] || settings["estimateUnit"] != "points" {
+		t.Fatalf("story points estimate: %v / %v", estimate, settings)
+	}
+	values, _ := card["customFields"].(bson.A)
+	if len(values) != 1 || asM(values[0])["_id"] != estimate["_id"] || asM(values[0])["value"] != float64(0) {
+		t.Fatalf("zero story points: %v", values)
+	}
+
 }
