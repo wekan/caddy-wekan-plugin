@@ -1094,7 +1094,7 @@ func formatNotionCsv(d extBoard) string {
 			case bool:
 				v[name] = map[bool]string{true: "Yes", false: "No"}[value]
 			default:
-				v[name] = jsStr(value)
+				v[name] = cdString(value)
 			}
 		}
 		cells := make([]string, len(columns))
