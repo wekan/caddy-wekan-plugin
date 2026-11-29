@@ -1,6 +1,8 @@
 package web
 
 import (
+	"fmt"
+	"math"
 	"strconv"
 	"strings"
 	"time"
@@ -215,11 +217,21 @@ func formatTeamworkSheet(d extBoard) workbookRows {
 			}
 		}
 		status := "Active"
-		if i.DueComplete || i.EndAt != "" {
+		if complete, _ := jsGet(i.CustomFields, "Complete").(bool); complete || i.DueComplete || i.EndAt != "" {
 			status = "Complete"
 		}
+		priority := jsLower(cdOr(jsGet(i.CustomFields, "Priority")))
+		if !contains(teamworkPriority, priority) {
+			priority = ""
+		}
+		estimate := ""
+		if hours, ok := jsToNumber(cdString(jsGet(i.CustomFields, "Estimated time (hours)"))); ok {
+			if minutes := math.Round(hours * 60); minutes > 0 && !math.IsInf(minutes, 0) {
+				estimate = fmt.Sprintf("%02.0f:%02.0f", math.Floor(minutes/60), math.Mod(minutes, 60))
+			}
+		}
 		rows = append(rows, []any{list, strings.Repeat("-", depth) + title, i.Description, strings.Join(people(i), ", "),
-			teamworkDay(i.StartAt), teamworkDay(i.DueAt), "", "", strings.Join(tags, ", "), status})
+			teamworkDay(i.StartAt), teamworkDay(i.DueAt), priority, estimate, strings.Join(tags, ", "), status})
 		for _, c := range children[n] {
 			write(c, depth+1)
 		}
