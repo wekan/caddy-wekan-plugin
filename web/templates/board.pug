@@ -1636,6 +1636,11 @@
                                         | {{.Initials}}
                                   if $c.MinicardRequestedBy
                                     span {{$c.MinicardRequestedBy}}
+                            else if eq .Key "swimlaneName"
+                              if $c.MinicardSwimlaneName
+                                .minicard-swimlane-name
+                                  i.fa.fa-list-alt
+                                  |  {{$c.MinicardSwimlaneName}}
                             else if eq .Key "location"
                               each loc in $c.MinicardSides.Locations
                                 .minicard-location

@@ -86,6 +86,7 @@ func (s *Server) annotateMinicards(ctx context.Context, b *Board, viewer *User, 
 	}
 	s.fillCardsExtras(ctx, all)
 	show := minicardSourceSettings{
+		swimlaneName:    boardFlag(board, "allowsSwimlaneNameOnMinicard", false),
 		commentCount:    boardFlag(board, "allowsCommentCountOnMinicard", true),
 		dependencies:    boardFlag(board, "allowsDependenciesOnMinicard", true),
 		number:          minicardFlag(board, "allowsCardNumberOnMinicard", "allowsCardNumber", false),

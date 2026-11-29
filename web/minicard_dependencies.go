@@ -17,6 +17,7 @@ type minicardDependencyBadge struct {
 
 type minicardDependencyCard struct {
 	ID           string   `bson:"_id"`
+	SwimlaneID   string   `bson:"swimlaneId"`
 	BoardID      string   `bson:"boardId"`
 	Assignees    []string `bson:"assignees"`
 	CreatorID    string   `bson:"userId"`
@@ -61,7 +62,7 @@ func (s *Server) minicardDependencyCards(ctx context.Context, ids bson.A) map[st
 		return cards
 	}
 	cur, err := s.db.Collection("cards").Find(ctx, bson.M{"_id": dbIn(ids), "archived": bson.M{"$ne": true}, "deletedAt": nil},
-		options.Find().SetProjection(bson.M{"boardId": 1, "assignees": 1, "cardNumber": 1, "userId": 1, "requestedBy": 1, "requesters": 1, "assignedBy": 1, "assigners": 1, "spentTime": 1, "isOvertime": 1, "cardDependencies": 1}))
+		options.Find().SetProjection(bson.M{"boardId": 1, "swimlaneId": 1, "assignees": 1, "cardNumber": 1, "userId": 1, "requestedBy": 1, "requesters": 1, "assignedBy": 1, "assigners": 1, "spentTime": 1, "isOvertime": 1, "cardDependencies": 1}))
 	if err != nil {
 		return cards
 	}
@@ -100,7 +101,7 @@ func minicardBoardPeople(board *Board, value any) []string {
 }
 
 type minicardSourceSettings struct {
-	dependencies, number, creator, attachments, attachmentCount, spentTime, assignedBy, requestedBy, commentCount bool
+	dependencies, number, creator, attachments, attachmentCount, spentTime, assignedBy, requestedBy, commentCount, swimlaneName bool
 }
 
 func (s *Server) annotateMinicardSources(ctx context.Context, board *Board, viewer *User, cards []*Card, show minicardSourceSettings) {
@@ -124,6 +125,7 @@ func (s *Server) annotateMinicardSources(ctx context.Context, board *Board, view
 	}
 	inputs := make(map[*Card]cardDeps)
 	targetIDs := bson.A{}
+	laneSources := make(map[minicardCardSource][]*Card)
 	attachmentSources := make(map[minicardCardSource][]*Card)
 	for _, card := range cards {
 		input := cardDeps{board, card.minicardDepsRaw}
@@ -132,6 +134,7 @@ func (s *Server) annotateMinicardSources(ctx context.Context, board *Board, view
 		requestedBy, requesters := card.RequestedBy, card.minicardRequestersRaw
 		assignedBy, assigners := card.minicardAssignedByRaw, card.minicardAssignersRaw
 		sourceID := card.ID
+		laneID := card.SwimlaneID
 		hours, overtime := card.minicardHours, card.MinicardOvertime
 		if card.Type == "cardType-linkedCard" {
 			source := sources[card.minicardLinkedID]
@@ -147,6 +150,7 @@ func (s *Server) annotateMinicardSources(ctx context.Context, board *Board, view
 			requestedBy, _ = source.RequestedBy.(string)
 			requesters = source.Requesters
 			sourceID = source.ID
+			laneID = source.SwimlaneID
 			hours, overtime = source.SpentHours, source.Overtime == true
 		}
 		if show.spentTime {
@@ -170,6 +174,10 @@ func (s *Server) annotateMinicardSources(ctx context.Context, board *Board, view
 			card.MinicardRequestedBy = requestedBy
 			card.minicardRequesterIDs = minicardBoardPeople(input.board, requesters)
 		}
+		if show.swimlaneName && laneID != "" {
+			key := minicardCardSource{BoardID: input.board.ID, CardID: laneID}
+			laneSources[key] = append(laneSources[key], card)
+		}
 		if show.commentCount {
 			card.minicardCommentSource = minicardCardSource{BoardID: input.board.ID, CardID: sourceID}
 		}
@@ -187,11 +195,37 @@ func (s *Server) annotateMinicardSources(ctx context.Context, board *Board, view
 			}
 		}
 	}
+	s.annotateMinicardSwimlanes(ctx, laneSources)
 	s.annotateMinicardAttachments(ctx, attachmentSources, show.attachments, show.attachmentCount)
 	targets := s.minicardDependencyCards(ctx, targetIDs)
 	for card, input := range inputs {
 		card.MinicardDeps = dependencyBadge(input.deps, func(id string) bool {
 			return targets[id].readable(input.board, viewer)
 		})
+	}
+}
+
+func (s *Server) annotateMinicardSwimlanes(ctx context.Context, sources map[minicardCardSource][]*Card) {
+	if len(sources) == 0 {
+		return
+	}
+	ids := bson.A{}
+	for source := range sources {
+		ids = append(ids, source.CardID)
+	}
+	cur, err := s.db.Collection("swimlanes").Find(ctx,
+		bson.M{"_id": dbIn(ids), "archived": bson.M{"$ne": true}, "deletedAt": nil},
+		options.Find().SetProjection(bson.M{"boardId": 1, "title": 1}))
+	if err != nil {
+		return
+	}
+	var lanes []Swimlane
+	if cur.All(ctx, &lanes) != nil {
+		return
+	}
+	for _, lane := range lanes {
+		for _, card := range sources[minicardCardSource{BoardID: lane.BoardID, CardID: lane.ID}] {
+			card.MinicardSwimlaneName = lane.Title
+		}
 	}
 }

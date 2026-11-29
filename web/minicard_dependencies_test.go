@@ -75,6 +75,8 @@ func TestMinicardNumberUsesReadableSource(t *testing.T) {
 	}
 	set("boards", inbox.ID, bson.M{"allowsCardNumber": true, "allowsDependenciesOnMinicard": false})
 	set("boards", source.ID, bson.M{"key": "SRC"})
+	set("swimlanes", source.Swimlane, bson.M{"title": "Source lane"})
+	set("swimlanes", inbox.Swimlane, bson.M{"title": "Local lane"})
 	set("cards", source.Card, bson.M{"requestedBy": "Source requester", "requesters": bson.A{ann.ID, bob.ID, ann.ID}, "assignedBy": "Source assigner", "assigners": bson.A{ann.ID, bob.ID, ann.ID}, "cardNumber": 8, "userId": bob.ID, "spentTime": 25.5, "isOvertime": true})
 	set("cards", inbox.Card, bson.M{"requestedBy": "<Local requester>", "assignedBy": "<Local assigner>", "cardNumber": 21, "userId": ann.ID, "spentTime": 0.5})
 	set("users", bob.ID, bson.M{"profile.avatarUrl": "/cdn/storage/avatars/test.png"})
@@ -127,8 +129,11 @@ func TestMinicardNumberUsesReadableSource(t *testing.T) {
 	if strings.Contains(html, "minicard-attachment-name") || strings.Contains(html, "minicard-attachment-count") {
 		t.Fatal("attachment names should be hidden by default")
 	}
-	set("boards", inbox.ID, bson.M{"allowsCreatorOnMinicard": true, "allowsAttachmentListOnMinicard": true, "allowsBadgeAttachmentOnMinicard": true})
+	set("boards", inbox.ID, bson.M{"allowsCreatorOnMinicard": true, "allowsAttachmentListOnMinicard": true, "allowsBadgeAttachmentOnMinicard": true, "allowsSwimlaneNameOnMinicard": true})
 	_, html = get(t, annClient, url)
+	if strings.Count(html, "minicard-swimlane-name") != 2 || !strings.Contains(html, "Source lane</div>") {
+		t.Fatal("expected both local and source swimlane badges")
+	}
 	if strings.Count(html, "minicard-creator") != 2 ||
 		!strings.Contains(html, `creator-avatar" title="ANN"`) ||
 		!strings.Contains(html, `src="/cdn/storage/avatars/test.png" alt="BOB"`) {
@@ -141,6 +146,9 @@ func TestMinicardNumberUsesReadableSource(t *testing.T) {
 		t.Fatal("the link should show the first five live source attachment names as escaped text")
 	}
 	_, html = get(t, bobClient, url)
+	if strings.Count(html, "minicard-swimlane-name") != 1 || strings.Contains(html, "Source lane") {
+		t.Fatal("a private source should not reveal its swimlane name")
+	}
 	if strings.Count(html, "minicard-requested-by") != 1 || strings.Contains(html, "Source requester") {
 		t.Fatal("a private linked source should not reveal its requesters")
 	}
