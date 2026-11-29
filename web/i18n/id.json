@@ -1,4 +1,5 @@
 {
+  "activity-unset-customfield": "mengosongkan kolom khusus '%s' pada %s",
   "above-selected-swimlane": "Di atas swimlane yang dipilih",
   "accept": "Menerima",
   "account-locked": "Akun terkunci sementara karena terlalu banyak upaya login yang gagal. Silakan coba lagi nanti.",

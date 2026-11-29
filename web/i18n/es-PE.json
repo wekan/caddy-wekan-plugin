@@ -1,4 +1,5 @@
 {
+  "activity-unset-customfield": "Desmarcar el campo personalizado '%s' en %s",
   "above-selected-swimlane": "Encima del carril seleccionado",
   "accept": "Aceptar",
   "account-locked": "La cuenta está bloqueada temporalmente debido a demasiados intentos de inicio de sesión fallidos. Por favor inténtalo de nuevo más tarde.",

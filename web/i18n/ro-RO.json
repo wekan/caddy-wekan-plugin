@@ -1,4 +1,5 @@
 {
+  "activity-unset-customfield": "a eliminat valoarea câmpului personalizat «%s» de pe %s",
   "above-selected-swimlane": "Deasupra culoarului selectat",
   "accept": "Acceptă",
   "account-locked": "Contul este blocat temporar din cauza prea multor încercări eșuate de autentificare. Încercați din nou mai târziu.",

@@ -1,4 +1,5 @@
 {
+  "activity-unset-customfield": "カスタムフィールド '%s' を %s から削除",
   "above-selected-swimlane": "選択したスイムレーンの上",
   "accept": "受け入れ",
   "account-locked": "ログイン失敗が多すぎるため、アカウントは一時的にロックされています。しばらくしてから再度お試しください。",

@@ -1,4 +1,5 @@
 {
+  "activity-unset-customfield": "清除自定义字段“%s”个设置，所属项目是 %s",
   "above-selected-swimlane": "勒选中个泳道上头",
   "accept": "接受",
   "account-locked": "登录失败次数忒多，账户暂时锁定仔。请过一歇再试。",

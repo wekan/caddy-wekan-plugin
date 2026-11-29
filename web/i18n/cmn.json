@@ -1,4 +1,5 @@
 {
+  "activity-unset-customfield": "取消设置 %s 中的自定义字段“%s”",
   "above-selected-swimlane": "以上所选泳道",
   "accept": "接受",
   "account-locked": "由于登录尝试失败次数过多，帐户被暂时锁定。请稍后重试。",

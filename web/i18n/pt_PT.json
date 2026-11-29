@@ -1,4 +1,5 @@
 {
+  "activity-unset-customfield": "removeu o campo personalizado '%s' de %s",
   "above-selected-swimlane": "Acima da raia selecionada",
   "accept": "Aceitar",
   "account-locked": "A conta foi bloqueada temporariamente devido a um número excessivo de tentativas de login malsucedidas. Tente novamente mais tarde.",

@@ -1,4 +1,5 @@
 {
+  "activity-unset-customfield": "megszüntetett egy egyedi mezőt: %s itt: %s",
   "above-selected-swimlane": "A kijelölt úszósáv fölé",
   "accept": "Elfogad",
   "account-locked": "A fiók ideiglenesen zárolva van a túl sok sikertelen bejelentkezési kísérlet miatt. Kérjük, próbáld újra később.",

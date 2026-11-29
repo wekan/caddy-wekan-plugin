@@ -1,4 +1,5 @@
 {
+  "activity-unset-customfield": "koppla bort anpassat fält \"%s\" i %s",
   "above-selected-swimlane": "Ovanför vald simbana",
   "accept": "Acceptera",
   "account-locked": "Kontot är tillfälligt låst på grund av för många misslyckade inloggningsförsök. Vänligen försök igen senare.",

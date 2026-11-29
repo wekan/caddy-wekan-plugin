@@ -1,4 +1,5 @@
 {
+  "activity-unset-customfield": "未設定自定欄位  '%s' 於 %s",
   "above-selected-swimlane": "選取的泳道之上",
   "accept": "接受",
   "account-locked": "帳號因登入嘗試次數過多而暫時鎖定，請稍後再試。",

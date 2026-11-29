@@ -1,4 +1,5 @@
 {
+  "activity-unset-customfield": "fjernede brugerdefineret felt '%s' i %s",
   "above-selected-swimlane": "Over den valgte svømmebane",
   "accept": "Accepter",
   "account-locked": "Kontoen er midlertidigt låst på grund af for mange mislykkede loginforsøg. Prøv igen senere.",

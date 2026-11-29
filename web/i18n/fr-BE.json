@@ -1,4 +1,5 @@
 {
+  "activity-unset-customfield": "a effacé le champ personnalisé '%s' dans %s",
   "above-selected-swimlane": "Au-dessus du couloir sélectionné",
   "accept": "Accepter",
   "account-locked": "Le compte est temporairement verrouillé en raison de trop de tentatives de connexion échouées. Veuillez réessayer plus tard.",

@@ -355,6 +355,11 @@ func (s *Server) notificationHTML(ctx context.Context, u *User, a bson.M, lang s
 	item := template.HTML(template.HTMLEscapeString(docString(a, "activityType")))
 	if key, ok := activitySentences[docString(a, "activityType")]; ok {
 		item = clearItem(tr(lang, key), params, cardURL)
+	} else if docString(a, "activityType") == "unsetCustomField" {
+		sentence := tr(lang, msg("activity-unset-customfield"))
+		sentence = strings.Replace(sentence, "%s", "__customField__", 1)
+		sentence = strings.Replace(sentence, "%s", "__card__", 1)
+		item = clearItem(sentence, params, cardURL)
 	}
 	return item, true
 }

@@ -1,4 +1,5 @@
 {
+  "activity-unset-customfield": "poistettu mukautettu kenttä '%s' kortilla %s",
   "above-selected-swimlane": "Valitun uimaradan yläpuolelle",
   "accept": "Hyväksy",
   "account-locked": "Tili on tilapäisesti lukittu liian monen epäonnistuneen kirjautumisyrityksen vuoksi. Yritä myöhemmin uudelleen.",

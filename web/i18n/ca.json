@@ -1,4 +1,5 @@
 {
+  "activity-unset-customfield": "desactiva el camp personalitzat '%s' a %s",
   "above-selected-swimlane": "Sobre el carril seleccionat",
   "accept": "Accepta",
   "account-locked": "El compte està bloquejat temporalment per massa intents d'inici de sessió fallits. Torneu-ho a provar més tard.",

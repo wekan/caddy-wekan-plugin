@@ -1,4 +1,5 @@
 {
+  "activity-unset-customfield": "entferne benutzerdefiniertes Feld '%s' in %s",
   "above-selected-swimlane": "Über der ausgewählten Swimlane",
   "accept": "Akzeptieren",
   "account-locked": "Das Konto wurde aufgrund zu vieler fehlgeschlagener Anmeldeversuche vorübergehend gesperrt. Bitte versuche es später erneut.",
