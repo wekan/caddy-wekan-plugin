@@ -261,7 +261,7 @@ func (s *Server) AddComment(ctx context.Context, b *Board, u *User, c *Card, tex
 		"text": text, "userId": u.ID, "createdAt": now, "modifiedAt": now}); err != nil {
 		return "", err
 	}
-	s.activity(ctx, u.ID, "addComment", bson.M{"boardId": b.ID, "cardId": c.ID, "commentId": id, // inserted, not a filter
+	s.activity(ctx, u.ID, "addComment", bson.M{"boardId": b.ID, "cardId": c.ID, "commentId": id, "commentText": text, // inserted, not a filter
 		"listId": c.ListID, "swimlaneId": c.SwimlaneID})
 	s.hub.publish(b.ID, "board-changed")
 	return id, nil
