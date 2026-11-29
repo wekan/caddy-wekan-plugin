@@ -197,7 +197,7 @@ func (s *Server) multiboardCalendarData(ctx context.Context, u *User, f boardFil
 				}
 			}
 		}
-		s.annotateMinicards(ctx, b, lanes, u.Profile.DateFormat) // the cards' dates
+		s.annotateMinicards(ctx, b, u, lanes, u.Profile.DateFormat) // the cards' dates
 		for _, e := range calendarEventsOf(b, lanes, lang) {
 			e.Title = "[" + b.Title + "] " + e.Title
 			events = append(events, e)

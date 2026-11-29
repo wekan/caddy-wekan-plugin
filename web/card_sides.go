@@ -23,6 +23,8 @@ type cardLocation struct {
 // fillCardExtras reads what Card Settings' sides draw from the card's
 // document, each of the type WeKan stores and anything else as none.
 func fillCardExtras(c *Card, doc bson.M) {
+	c.minicardDepsRaw = normalizeDependencies(doc["cardDependencies"])
+	c.minicardLinkedID = docString(doc, "linkedId")
 	c.Color, _ = doc["color"].(string)
 	c.RequestedBy, _ = doc["requestedBy"].(string)
 	c.Locations = nil
@@ -54,7 +56,7 @@ func (s *Server) fillCardsExtras(ctx context.Context, cards []*Card) {
 		byID[c.ID] = c
 	}
 	cur, err := s.db.Collection("cards").Find(ctx, bson.M{"_id": dbIn(ids)}, options.Find().SetProjection(bson.M{
-		"color": 1, "requestedBy": 1, "locations": 1, "dateLastActivity": 1, "receivedAt": 1, "startAt": 1, "dueAt": 1, "endAt": 1}))
+		"cardDependencies": 1, "linkedId": 1, "color": 1, "requestedBy": 1, "locations": 1, "dateLastActivity": 1, "receivedAt": 1, "startAt": 1, "dueAt": 1, "endAt": 1}))
 	if err != nil {
 		return
 	}

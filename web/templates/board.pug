@@ -1540,6 +1540,12 @@
                                     div
                                       strong {{.Label}}:
                                       span {{.Value}}
+                            else if eq .Key "dependencies"
+                              if $c.MinicardDeps.Count
+                                .badge.badge-state-image-only.minicard-dependencies(title="{{t $.L `card-dependencies`}}")
+                                  span.badge-icon(style="color:{{$c.MinicardDeps.Color}}")
+                                    i.fa(class="fa-{{$c.MinicardDeps.Icon}}")
+                                  span.badge-text {{$c.MinicardDeps.Count}}
                             else if eq .Key "dates"
                               //- WeKan's minicard dates line: each date the board shows there.
                               if $c.MinicardDates

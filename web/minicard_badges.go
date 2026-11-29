@@ -47,7 +47,7 @@ func initialsOf(name string) string {
 
 // annotateMinicards puts what each minicard shows on the lanes' cards: one
 // query for the people, one for the comments.
-func (s *Server) annotateMinicards(ctx context.Context, b *Board, lanes []lane, dateFormat string) {
+func (s *Server) annotateMinicards(ctx context.Context, b *Board, viewer *User, lanes []lane, dateFormat string) {
 	var board bson.M
 	_ = s.db.Collection("boards").FindOne(ctx, bson.M{"_id": eq(b.ID)}).Decode(&board)
 	showAssignees := minicardFlag(board, "allowsAssigneeOnMinicard", "allowsAssignee", true)
@@ -81,6 +81,9 @@ func (s *Server) annotateMinicards(ctx context.Context, b *Board, lanes []lane, 
 		}
 	}
 	s.fillCardsExtras(ctx, all)
+	if boardFlag(board, "allowsDependenciesOnMinicard", true) {
+		s.annotateMinicardDependencies(ctx, b, viewer, all)
+	}
 	names := map[string]minicardPerson{}
 	if (showAssignees || showMembers) && len(people) > 0 {
 		ids := bson.A{}

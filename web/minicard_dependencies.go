@@ -1,0 +1,111 @@
+package web
+
+import (
+	"context"
+	"slices"
+
+	"go.mongodb.org/mongo-driver/v2/bson"
+	"go.mongodb.org/mongo-driver/v2/mongo/options"
+)
+
+type minicardDependencyBadge struct {
+	Count       int
+	Color, Icon string
+}
+
+type minicardDependencyCard struct {
+	ID           string   `bson:"_id"`
+	BoardID      string   `bson:"boardId"`
+	Assignees    []string `bson:"assignees"`
+	Dependencies any      `bson:"cardDependencies"`
+}
+
+func (c minicardDependencyCard) readable(board *Board, viewer *User) bool {
+	return board != nil && !board.Archived && c.BoardID == board.ID &&
+		(viewer == nil || viewer.IsAdmin || !assignedOnlyOn(board, viewer) || slices.Contains(c.Assignees, viewer.ID))
+}
+
+func dependencyBadge(deps []dependency, visible func(string) bool) minicardDependencyBadge {
+	var badge minicardDependencyBadge
+	for _, dep := range deps {
+		if !visible(dep.CardID) {
+			continue
+		}
+		if badge.Count == 0 {
+			badge.Color, badge.Icon = dep.Color, dep.Icon
+			if !dependencyColor.MatchString(badge.Color) {
+				badge.Color = defaultDependencyColor
+			}
+			if !dependencyIcon.MatchString(badge.Icon) {
+				badge.Icon = defaultDependencyIcon
+			}
+		}
+		badge.Count++
+	}
+	return badge
+}
+
+func (s *Server) minicardDependencyCards(ctx context.Context, ids bson.A) map[string]minicardDependencyCard {
+	cards := make(map[string]minicardDependencyCard)
+	if len(ids) == 0 {
+		return cards
+	}
+	cur, err := s.db.Collection("cards").Find(ctx, bson.M{"_id": dbIn(ids), "archived": bson.M{"$ne": true}, "deletedAt": nil},
+		options.Find().SetProjection(bson.M{"boardId": 1, "assignees": 1, "cardDependencies": 1}))
+	if err != nil {
+		return cards
+	}
+	var rows []minicardDependencyCard
+	if cur.All(ctx, &rows) == nil {
+		for _, row := range rows {
+			cards[row.ID] = row
+		}
+	}
+	return cards
+}
+
+func (s *Server) annotateMinicardDependencies(ctx context.Context, board *Board, viewer *User, cards []*Card) {
+	linkedIDs := bson.A{}
+	for _, card := range cards {
+		if card.Type == "cardType-linkedCard" && validID(card.minicardLinkedID) {
+			linkedIDs = append(linkedIDs, card.minicardLinkedID)
+		}
+	}
+	sources := s.minicardDependencyCards(ctx, linkedIDs)
+	boards := map[string]*Board{board.ID: board}
+	for _, source := range sources {
+		if _, seen := boards[source.BoardID]; !seen {
+			boards[source.BoardID], _ = s.boardFor(ctx, source.BoardID, viewer)
+		}
+	}
+
+	type cardDeps struct {
+		board *Board
+		deps  []dependency
+	}
+	inputs := make(map[*Card]cardDeps)
+	targetIDs := bson.A{}
+	for _, card := range cards {
+		input := cardDeps{board, card.minicardDepsRaw}
+		if card.Type == "cardType-linkedCard" {
+			source := sources[card.minicardLinkedID]
+			sourceBoard := boards[source.BoardID]
+			if !source.readable(sourceBoard, viewer) {
+				continue
+			}
+			input = cardDeps{sourceBoard, normalizeDependencies(source.Dependencies)}
+		}
+		inputs[card] = input
+		for _, dep := range input.deps {
+			if validID(dep.CardID) {
+				targetIDs = append(targetIDs, dep.CardID)
+			}
+		}
+	}
+	targets := s.minicardDependencyCards(ctx, targetIDs)
+	for card, input := range inputs {
+		card.MinicardDeps = dependencyBadge(input.deps, func(id string) bool {
+			return targets[id].readable(input.board, viewer)
+		})
+	}
+}

@@ -443,11 +443,14 @@ type Card struct {
 	// the card's document by fillCardExtras, not decoded with the card: a
 	// value of another type there (a date stored as text) must not make the
 	// card itself unreadable.
-	Color            string         `bson:"-" json:"-"`
-	RequestedBy      string         `bson:"-" json:"-"`
-	Locations        []cardLocation `bson:"-" json:"-"`
-	DateLastActivity time.Time      `bson:"-" json:"-"`
-	MinicardSides    minicardSides  `bson:"-" json:"-"`
+	Color            string                  `bson:"-" json:"-"`
+	RequestedBy      string                  `bson:"-" json:"-"`
+	Locations        []cardLocation          `bson:"-" json:"-"`
+	DateLastActivity time.Time               `bson:"-" json:"-"`
+	minicardDepsRaw  []dependency            `bson:"-" json:"-"`
+	minicardLinkedID string                  `bson:"-" json:"-"`
+	MinicardDeps     minicardDependencyBadge `bson:"-" json:"-"`
+	MinicardSides    minicardSides           `bson:"-" json:"-"`
 	// The card's dates (WeKan's receivedAt, startAt, dueAt, endAt), and what
 	// the minicard draws in the Minicard pane's order (minicard_order.go).
 	ReceivedAt      *time.Time       `bson:"-" json:"-"`

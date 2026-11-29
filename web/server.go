@@ -1012,7 +1012,7 @@ func (s *Server) boardPage(w http.ResponseWriter, r *http.Request, u *User) {
 	s.sortLaneCards(r.Context(), b, lanes, cardSort)
 	siteDate := s.siteDateFormat(r.Context())
 	dateFormat := boardDateFormat(u, b, siteDate)
-	s.annotateMinicards(r.Context(), b, lanes, dateFormat)
+	s.annotateMinicards(r.Context(), b, viewer, lanes, dateFormat)
 	s.annotateScrumMinicards(r.Context(), b, languageOf(r, u).Tag, lanes)
 	starred := slices.Contains(u.Profile.StarredBoards, b.ID)
 	invited := slices.Contains(u.Profile.InvitedBoards, b.ID)
