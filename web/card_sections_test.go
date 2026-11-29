@@ -3,6 +3,7 @@ package web
 import (
 	"context"
 	"regexp"
+	"slices"
 	"strings"
 	"testing"
 
@@ -16,6 +17,19 @@ func TestSectionOrderOf(t *testing.T) {
 	}
 	if got := sectionOrderOf(nil, "minicard"); got[0] != "scrum" {
 		t.Fatalf("the minicard's default starts with Scrum: %v", got)
+	}
+}
+
+func TestCardSectionsRespectBoardVisibility(t *testing.T) {
+	flags := map[string]string{"checklists": "allowsChecklists", "subtasks": "allowsSubtasks", "comments": "allowsComments"}
+	for hidden, flag := range flags {
+		sections := cardSectionsOf(map[string]any{"CanModifyCard": true}, bson.M{flag: false}, "en")
+		for id := range flags {
+			shown := slices.ContainsFunc(sections, func(section cardSectionView) bool { return id == section.ID })
+			if shown != (id != hidden) {
+				t.Errorf("with %s off, %s visibility is %t", flag, id, shown)
+			}
+		}
 	}
 }
 

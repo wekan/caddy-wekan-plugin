@@ -135,14 +135,16 @@ func present(v any) bool {
 // cardSectionsOf are the opened card's sections, from the page's data.
 func cardSectionsOf(data map[string]any, board bson.M, lang string) []cardSectionView {
 	has := map[string]bool{
-		"labels": true, "members": true, "card": true, "subtasks": true, "attachments": true, "comments": true,
+		"labels": true, "members": true, "card": true, "attachments": true,
+		"subtasks":     boardFlag(board, "allowsSubtasks", true),
+		"comments":     boardFlag(board, "allowsComments", true),
 		"date":         present(data["CardDates"]),
 		"customFields": present(data["CardFieldsShown"]),
 		"vote":         present(data["Vote"]),
 		"poker":        present(data["Poker"]),
 		"description":  present(data["DescriptionShown"]),
 		"scrum":        present(data["CardScrum"]),
-		"checklists":   present(data["Checklists"]) || present(data["CanModifyCard"]),
+		"checklists":   boardFlag(board, "allowsChecklists", true) && (present(data["Checklists"]) || present(data["CanModifyCard"])),
 	}
 	// A section whose fields open with its own title (Labels, Members,
 	// Description, Checklists, Subtasks, Comments) or whose heading folds it
