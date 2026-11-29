@@ -1,6 +1,7 @@
 package web
 
 import (
+	"cmp"
 	"fmt"
 	"math"
 	"regexp"
@@ -12,9 +13,7 @@ import (
 // The issue trackers' and boards' JSON - NextCloud Deck, Kanboard,
 // OpenProject, GitHub, Gitea, Forgejo, GitLab, Trello and Asana - as Node.js
 // WeKan's externalExportFormatters.js writes them, key for key, so WeKan's
-// importers and theirs read Weddy's export as WeKan's. Weddy has no sprints
-// yet, so GitLab and OpenProject go without the Scrum parts, as WeKan writes
-// them for a board with none.
+// importers and theirs read Weddy's export as WeKan's.
 
 var apiFormatters = map[string]func(extBoard) any{
 	"deck": formatDeck, "kanboard": formatKanboard, "openproject": formatOpenProject,
@@ -294,94 +293,153 @@ func kanboardPositiveField(item extItem, name string) float64 {
 
 // --- OpenProject
 
-type opTitle struct {
-	Title string `json:"title,omitempty"`
-}
-
-type opHref struct {
-	Href string `json:"href"`
-}
-
-// opStatus is always written, its title "" too.
-type opStatus struct {
-	Title string `json:"title"`
-}
-
-type opLinks struct {
-	Status      opStatus `json:"status"`
-	Assignee    *opTitle `json:"assignee,omitempty"`
-	Responsible *opTitle `json:"responsible,omitempty"`
-	Author      *opTitle `json:"author,omitempty"`
-	Parent      *opHref  `json:"parent,omitempty"`
-}
-
-type opRaw struct {
-	Raw string `json:"raw"`
-}
-
-type opActivity struct {
-	Type      string `json:"_type"`
-	Comment   opRaw  `json:"comment"`
-	CreatedAt string `json:"createdAt,omitempty"`
-	Links     struct {
-		User opTitle `json:"user"`
-	} `json:"_links"`
-}
-
-type opActivities struct {
-	Activities []opActivity `json:"activities"`
-}
-
-type opElement struct {
-	ID          int           `json:"id"`
-	Subject     string        `json:"subject"`
-	Description opRaw         `json:"description"`
-	DueDate     string        `json:"dueDate,omitempty"`
-	StartDate   string        `json:"startDate,omitempty"`
-	CreatedAt   string        `json:"createdAt,omitempty"`
-	Links       opLinks       `json:"_links"`
-	Embedded    *opActivities `json:"_embedded,omitempty"`
+func openProjectPlanning(rows []map[string]any, sprint bool) ([]jsObject, map[string]jsObject) {
+	var records []jsObject
+	links := map[string]jsObject{}
+	for _, row := range rows {
+		state := strOf(row["state"])
+		if state == "cancelled" {
+			continue
+		}
+		number, name := len(records)+1, strOf(row["name"])
+		kind, description, endKey := "Version", "notes", "endDate"
+		collection := "versions"
+		if sprint {
+			kind, description, endKey, collection = "Sprint", "goal", "finishDate", "sprints"
+		}
+		entry := jsObject{{"_type", kind}, {"id", number}, {"name", name}}
+		if raw := strOf(row[description]); raw != "" {
+			entry.set("description", jsObject{{"raw", raw}})
+		}
+		if date := isoDate(row["plannedStart"]); date != "" {
+			entry.set("startDate", date[:10])
+		}
+		if date := isoDate(row["plannedEnd"]); date != "" {
+			entry.set(endKey, date[:10])
+		}
+		link := jsObject{{"href", fmt.Sprintf("/api/v3/%s/%d", collection, number)}, {"title", name}}
+		if sprint {
+			status, title := "in_planning", "In planning"
+			switch state {
+			case "active":
+				status, title = "active", "Active"
+			case "closed":
+				status, title = "completed", "Completed"
+			}
+			entry.set("_links", jsObject{{"self", link}, {"status", jsObject{
+				{"href", "urn:openproject-org:api:v3:sprints:status:" + status}, {"title", title},
+			}}})
+		} else if state == "released" {
+			entry.set("status", "closed")
+		} else {
+			entry.set("status", "open")
+		}
+		records = append(records, entry)
+		links[strOf(row["_id"])] = link
+	}
+	return records, links
 }
 
 func formatOpenProject(d extBoard) any {
-	type opCollection struct {
-		Embedded struct {
-			Elements []opElement `json:"elements"`
-		} `json:"_embedded"`
-	}
-	ids := map[string]int{}
-	for k, i := range d.Items {
-		ids[i.CardID] = k + 1 // a Map's set: the last card of an id wins
-	}
-	var out opCollection
-	out.Embedded.Elements = []opElement{}
-	for _, i := range d.Items {
-		e := opElement{ID: ids[i.CardID], Subject: i.Title, Description: opRaw{Raw: i.Description}, DueDate: i.DueAt,
-			StartDate: i.StartAt, CreatedAt: i.CreatedAt, Links: opLinks{Status: opStatus{Title: i.ListTitle}}}
-		if i.Owner != "" {
-			e.Links.Assignee = &opTitle{Title: i.Owner}
+	ids, positions := map[string]int{}, map[string]int{}
+	var ranked []extItem
+	fields := map[string]string{}
+	schema := jsObject{}
+	for index, item := range d.Items {
+		ids[item.CardID] = index + 1
+		if item.BacklogRank != nil {
+			ranked = append(ranked, item)
 		}
-		if len(i.Assignees) > 0 {
-			e.Links.Responsible = &opTitle{Title: i.Assignees[0]}
-		}
-		if i.Creator != "" {
-			e.Links.Author = &opTitle{Title: i.Creator}
-		}
-		if n, ok := ids[i.ParentCardID]; ok && i.ParentCardID != "" {
-			e.Links.Parent = &opHref{Href: "/api/v3/work_packages/" + strconv.Itoa(n)}
-		}
-		if len(i.Comments) > 0 {
-			acts := &opActivities{}
-			for _, c := range i.Comments {
-				a := opActivity{Type: "Activity::Comment", Comment: opRaw{Raw: c.Text}, CreatedAt: c.Date}
-				a.Links.User = opTitle{Title: c.Author}
-				acts.Activities = append(acts.Activities, a)
+		for _, field := range item.CustomFields {
+			if fields[field.Key] == "" {
+				key := "customField" + strconv.Itoa(len(fields)+1)
+				fields[field.Key] = key
+				schema.set(key, jsObject{{"name", field.Key}})
 			}
-			e.Embedded = acts
 		}
-		out.Embedded.Elements = append(out.Embedded.Elements, e)
 	}
-	return out
+	slices.SortStableFunc(ranked, func(a, b extItem) int { return cmp.Compare(*a.BacklogRank, *b.BacklogRank) })
+	for index, item := range ranked {
+		positions[item.CardID] = index + 1
+	}
+	versions, versionLinks := openProjectPlanning(d.Releases, false)
+	sprints, sprintLinks := openProjectPlanning(d.Sprints, true)
+	blockers := externalBlockers(d.Items)
+	href := func(id string) jsObject {
+		return jsObject{{"href", "/api/v3/work_packages/" + strconv.Itoa(ids[id])}}
+	}
+	elements := []jsObject{}
+	for _, item := range d.Items {
+		entry := jsObject{{"id", ids[item.CardID]}, {"subject", item.Title},
+			{"description", jsObject{{"raw", item.Description}}}}
+		entry.set("dueDate", jsOptional(item.DueAt))
+		entry.set("startDate", jsOptional(item.StartAt))
+		entry.set("createdAt", jsOptional(item.CreatedAt))
+		if position := positions[item.CardID]; position != 0 {
+			entry.set("position", position)
+		}
+		if item.SpentTime > 0 && item.SpentTime <= math.MaxFloat64/100 {
+			entry.set("spentTime", "PT"+jsNumber(jsRound(item.SpentTime*100)/100)+"H")
+		}
+		for _, field := range item.CustomFields {
+			entry.set(fields[field.Key], field.Value)
+		}
+		links := jsObject{{"status", jsObject{{"title", item.ListTitle}}}}
+		if link := versionLinks[item.ReleaseID]; link != nil {
+			links.set("version", link)
+		}
+		if link := sprintLinks[item.SprintID]; link != nil {
+			links.set("sprint", link)
+		}
+		if item.Owner != "" {
+			links.set("assignee", jsObject{{"title", item.Owner}})
+		}
+		if len(item.Assignees) > 0 {
+			links.set("responsible", jsObject{{"title", item.Assignees[0]}})
+		}
+		if item.Creator != "" {
+			links.set("author", jsObject{{"title", item.Creator}})
+		}
+		if ids[item.ParentCardID] != 0 && item.ParentCardID != "" {
+			links.set("parent", href(item.ParentCardID))
+		}
+		entry.set("_links", links)
+		embedded := jsObject{}
+		if len(item.Comments) > 0 {
+			activities := make([]jsObject, 0, len(item.Comments))
+			for _, c := range item.Comments {
+				activity := jsObject{{"_type", "Activity::Comment"}, {"comment", jsObject{{"raw", c.Text}}}}
+				activity.set("createdAt", jsOptional(c.Date))
+				activity.set("_links", jsObject{{"user", jsObject{{"title", jsOptional(c.Author)}}}})
+				activities = append(activities, activity)
+			}
+			embedded.set("activities", activities)
+		}
+		if waitingOn := blockers[item.CardID]; len(waitingOn) > 0 {
+			relations := make([]jsObject, 0, len(waitingOn))
+			for _, on := range waitingOn {
+				relations = append(relations, jsObject{{"_type", "Relation"}, {"type", "blocked"},
+					{"_links", jsObject{{"from", href(item.CardID)}, {"to", href(on)}}}})
+			}
+			embedded.set("relations", relations)
+		}
+		if len(embedded) > 0 {
+			entry.set("_embedded", embedded)
+		}
+		elements = append(elements, entry)
+	}
+	embedded := jsObject{}
+	if len(schema) > 0 {
+		embedded.set("schemas", []jsObject{schema})
+	}
+	if len(versions) > 0 {
+		embedded.set("versions", versions)
+	}
+	if len(sprints) > 0 {
+		embedded.set("sprints", sprints)
+	}
+	embedded.set("elements", elements)
+	return jsObject{{"_embedded", embedded}}
 }
 
 // --- GitHub, Gitea, Forgejo

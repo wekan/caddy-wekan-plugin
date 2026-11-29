@@ -220,10 +220,10 @@ func parseISO(s string) time.Time {
 func (s *Server) collectExternal(ctx context.Context, b *Board, u *User, format string, want exportWant) extBoard {
 	var out extBoard
 	out.Board.ID, out.Board.Title, out.Board.Labels = b.ID, b.Title, b.Labels
-	if (format == "gitlab" || format == "taiga" || format == "jira") && want.has("scrum") {
+	if (format == "openproject" || format == "gitlab" || format == "taiga" || format == "jira") && want.has("scrum") {
 		filter := bson.M{"boardId": eq(b.ID), "state": bson.M{"$ne": "cancelled"}}
 		out.Sprints = s.findDocs(ctx, "scrumSprints", filter, options.Find().SetSort(bson.D{{Key: "plannedStart", Value: 1}, {Key: "name", Value: 1}, {Key: "_id", Value: 1}}))
-		if format == "gitlab" {
+		if format == "gitlab" || format == "openproject" {
 			out.Releases = s.findDocs(ctx, "scrumReleases", filter, options.Find().SetSort(bson.D{{Key: "plannedEnd", Value: 1}, {Key: "name", Value: 1}, {Key: "_id", Value: 1}}))
 		}
 	}
@@ -359,7 +359,7 @@ func (s *Server) collectExternal(ctx context.Context, b *Board, u *User, format 
 	var exportFields *fieldReader
 	var jiraTimeIds [2]string
 	var nativeJiraFields map[string]bool
-	if (format == "kanboard" || format == "orgmode" || format == "trello" || format == "trellozip" || format == "asana" || format == "zenkit" || format == "linear" || format == "quire" || format == "pivotal" || format == "redmine" || format == "clickup" || format == "ticktick" || format == "notion" || format == "focalboard" || format == "obsidian" || format == "vikunja" || format == "tasksorg" || format == "superproductivity" || format == "planner" || format == "teamwork" || format == "monday" || format == "businessmap" || format == "wrike" || format == "azuredevops" || format == "mslists" || format == "jira" || format == "taiga") && want.has("custom-fields") {
+	if (format == "openproject" || format == "kanboard" || format == "orgmode" || format == "trello" || format == "trellozip" || format == "asana" || format == "zenkit" || format == "linear" || format == "quire" || format == "pivotal" || format == "redmine" || format == "clickup" || format == "ticktick" || format == "notion" || format == "focalboard" || format == "obsidian" || format == "vikunja" || format == "tasksorg" || format == "superproductivity" || format == "planner" || format == "teamwork" || format == "monday" || format == "businessmap" || format == "wrike" || format == "azuredevops" || format == "mslists" || format == "jira" || format == "taiga") && want.has("custom-fields") {
 		exportFields = s.fieldReaderFor(ctx, b, u)
 		if format == "jira" {
 			jiraTimeIds = exportFields.jiraTimeEstimateIds()
@@ -384,10 +384,10 @@ func (s *Server) collectExternal(ctx context.Context, b *Board, u *User, format 
 			DueAt: isoDate(c["dueAt"]), Color: strOf(c["color"]), LabelIDs: []string{}, Labels: []string{},
 			StartAt: isoDate(c["startAt"]), EndAt: isoDate(c["endAt"]), CreatedAt: isoDate(c["createdAt"]),
 			Creator: username[strOf(c["userId"])], RequestedBy: strOf(c["requestedBy"]), ParentCardID: strOf(c["parentId"])}
-		if (format == "gitlab" || format == "taiga" || format == "jira") && want.has("scrum") {
+		if (format == "openproject" || format == "gitlab" || format == "taiga" || format == "jira") && want.has("scrum") {
 			scrum := asM(c["scrum"])
 			it.SprintID = strOf(scrum["sprintId"])
-			if format == "taiga" || format == "jira" {
+			if format == "openproject" || format == "taiga" || format == "jira" {
 				if rank, ok := toFloat(scrum["backlogRank"]); ok && rank >= 0 && rank <= 1e12 {
 					it.BacklogRank = &rank
 				}
