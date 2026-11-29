@@ -15,7 +15,7 @@ import (
 // and - when the board allows comments on minicards - the newest three
 // comments, each cut at 140 characters, on lines of their own below them.
 
-type minicardPerson struct{ ID, Name, Initials string }
+type minicardPerson struct{ ID, Name, Initials, Avatar string }
 
 const (
 	minicardMaxComments = 3
@@ -83,16 +83,24 @@ func (s *Server) annotateMinicards(ctx context.Context, b *Board, viewer *User, 
 	s.fillCardsExtras(ctx, all)
 	showDependencies := boardFlag(board, "allowsDependenciesOnMinicard", true)
 	showNumber := minicardFlag(board, "allowsCardNumberOnMinicard", "allowsCardNumber", false)
-	if showDependencies || showNumber {
-		s.annotateMinicardSources(ctx, b, viewer, all, showDependencies, showNumber)
+	showCreator := boardFlag(board, "allowsCreatorOnMinicard", false)
+	if showDependencies || showNumber || showCreator {
+		s.annotateMinicardSources(ctx, b, viewer, all, showDependencies, showNumber, showCreator)
+	}
+	if showCreator {
+		for _, card := range all {
+			if card.minicardCreatorID != "" {
+				people[card.minicardCreatorID] = true
+			}
+		}
 	}
 	names := map[string]minicardPerson{}
-	if (showAssignees || showMembers) && len(people) > 0 {
+	if (showAssignees || showMembers || showCreator) && len(people) > 0 {
 		ids := bson.A{}
 		for id := range people {
 			ids = append(ids, id)
 		}
-		cur, err := s.db.Collection("users").Find(ctx, bson.M{"_id": dbIn(ids)}, options.Find().SetProjection(bson.M{"username": 1, "profile.fullname": 1, "profile.initials": 1}))
+		cur, err := s.db.Collection("users").Find(ctx, bson.M{"_id": dbIn(ids)}, options.Find().SetProjection(bson.M{"username": 1, "profile.fullname": 1, "profile.initials": 1, "profile.avatarUrl": 1}))
 		if err == nil {
 			var us []User
 			_ = cur.All(ctx, &us)
@@ -105,7 +113,7 @@ func (s *Server) annotateMinicards(ctx context.Context, b *Board, viewer *User, 
 				if ini == "" {
 					ini = initialsOf(name)
 				}
-				names[u.ID] = minicardPerson{ID: u.ID, Name: name, Initials: ini}
+				names[u.ID] = minicardPerson{ID: u.ID, Name: name, Initials: ini, Avatar: avatarDisplayURL(u.Profile.AvatarURL)}
 			}
 		}
 	}
@@ -139,6 +147,12 @@ func (s *Server) annotateMinicards(ctx context.Context, b *Board, viewer *User, 
 				c := &lanes[i].Lists[j].Cards[k]
 				c.MinicardChecklists = checklists[c.ID]
 				c.MinicardSides = sidesOfMinicard(board, c, dateFormat)
+				if p, ok := names[c.minicardCreatorID]; ok {
+					if id := c.minicardCreatorPublicBoard; id != "" && strings.HasPrefix(p.Avatar, "/cdn/storage/avatars/") {
+						p.Avatar += "?boardId=" + id
+					}
+					c.MinicardCreator = &p
+				}
 				c.MinicardParts = parts
 				c.MinicardDates = minicardDatesOf(board, c, dateFormat)
 				if showMembers {

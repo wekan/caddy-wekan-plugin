@@ -19,6 +19,7 @@ type minicardDependencyCard struct {
 	ID           string   `bson:"_id"`
 	BoardID      string   `bson:"boardId"`
 	Assignees    []string `bson:"assignees"`
+	CreatorID    string   `bson:"userId"`
 	CardNumber   int64    `bson:"cardNumber"`
 	Dependencies any      `bson:"cardDependencies"`
 }
@@ -54,7 +55,7 @@ func (s *Server) minicardDependencyCards(ctx context.Context, ids bson.A) map[st
 		return cards
 	}
 	cur, err := s.db.Collection("cards").Find(ctx, bson.M{"_id": dbIn(ids), "archived": bson.M{"$ne": true}, "deletedAt": nil},
-		options.Find().SetProjection(bson.M{"boardId": 1, "assignees": 1, "cardNumber": 1, "cardDependencies": 1}))
+		options.Find().SetProjection(bson.M{"boardId": 1, "assignees": 1, "cardNumber": 1, "userId": 1, "cardDependencies": 1}))
 	if err != nil {
 		return cards
 	}
@@ -80,7 +81,7 @@ func displayMinicardKey(board *Board, number int64) string {
 	return "#" + text
 }
 
-func (s *Server) annotateMinicardSources(ctx context.Context, board *Board, viewer *User, cards []*Card, showDependencies, showNumber bool) {
+func (s *Server) annotateMinicardSources(ctx context.Context, board *Board, viewer *User, cards []*Card, showDependencies, showNumber, showCreator bool) {
 	linkedIDs := bson.A{}
 	for _, card := range cards {
 		if card.Type == "cardType-linkedCard" && validID(card.minicardLinkedID) {
@@ -104,6 +105,7 @@ func (s *Server) annotateMinicardSources(ctx context.Context, board *Board, view
 	for _, card := range cards {
 		input := cardDeps{board, card.minicardDepsRaw}
 		number := card.CardNumber
+		creator := card.UserID
 		if card.Type == "cardType-linkedCard" {
 			source := sources[card.minicardLinkedID]
 			sourceBoard := boards[source.BoardID]
@@ -112,9 +114,16 @@ func (s *Server) annotateMinicardSources(ctx context.Context, board *Board, view
 			}
 			input = cardDeps{sourceBoard, normalizeDependencies(source.Dependencies)}
 			number = source.CardNumber
+			creator = source.CreatorID
 		}
 		if showNumber {
 			card.MinicardKey = displayMinicardKey(input.board, number)
+		}
+		if showCreator {
+			card.minicardCreatorID = creator
+			if input.board.Permission == "public" {
+				card.minicardCreatorPublicBoard = input.board.ID
+			}
 		}
 		if !showDependencies {
 			continue

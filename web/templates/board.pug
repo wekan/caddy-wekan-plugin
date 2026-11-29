@@ -1581,6 +1581,14 @@
                                 .minicard-members.js-minicard-members
                                   each p in $c.MinicardMembers
                                     span.member(title="{{.Name}}") {{.Initials}}
+                            else if eq .Key "creator"
+                              if $c.MinicardCreator
+                                .minicard-creator
+                                  span.member.creator-avatar(title="{{$c.MinicardCreator.Name}}")
+                                    if $c.MinicardCreator.Avatar
+                                      img.avatar.avatar-image(src="{{$c.MinicardCreator.Avatar}}", alt="{{$c.MinicardCreator.Name}}")
+                                    else
+                                      | {{$c.MinicardCreator.Initials}}
                             else if eq .Key "requestedBy"
                               if $c.MinicardSides.RequestedBy
                                 .minicard-requested-by(title="{{t $.L `requested-by`}}")

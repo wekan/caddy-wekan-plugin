@@ -61,7 +61,7 @@ func TestMinicardDependencyBadge(t *testing.T) {
 func TestMinicardNumberUsesReadableSource(t *testing.T) {
 	w := newTestWeKan(t)
 	ctx := context.Background()
-	w.seedUser(t, "ann", "pw")
+	ann := w.seedUser(t, "ann", "pw")
 	bob := w.seedUser(t, "bob", "pw")
 	token := login(t, w, "ann")
 	inbox := newRESTBoard(t, w, token, "Inbox")
@@ -75,8 +75,9 @@ func TestMinicardNumberUsesReadableSource(t *testing.T) {
 	}
 	set("boards", inbox.ID, bson.M{"allowsCardNumber": true, "allowsDependenciesOnMinicard": false})
 	set("boards", source.ID, bson.M{"key": "SRC"})
-	set("cards", source.Card, bson.M{"cardNumber": 8})
-	set("cards", inbox.Card, bson.M{"cardNumber": 21})
+	set("cards", source.Card, bson.M{"cardNumber": 8, "userId": bob.ID})
+	set("cards", inbox.Card, bson.M{"cardNumber": 21, "userId": ann.ID})
+	set("users", bob.ID, bson.M{"profile.avatarUrl": "/cdn/storage/avatars/test.png"})
 	linked := randomID()
 	if _, err := w.db.Collection("cards").InsertOne(ctx, bson.M{
 		"_id": linked, "boardId": inbox.ID, "listId": inbox.List, "swimlaneId": inbox.Swimlane,
@@ -93,7 +94,20 @@ func TestMinicardNumberUsesReadableSource(t *testing.T) {
 	if !strings.Contains(html, `class="card-number">SRC-8`) || !strings.Contains(html, `class="card-number">#21`) {
 		t.Fatal("the legacy flag should show the source key and the local number")
 	}
+	if strings.Contains(html, "minicard-creator") {
+		t.Fatal("creator should be hidden by default")
+	}
+	set("boards", inbox.ID, bson.M{"allowsCreatorOnMinicard": true})
+	_, html = get(t, annClient, url)
+	if strings.Count(html, "minicard-creator") != 2 ||
+		!strings.Contains(html, `creator-avatar" title="ANN"`) ||
+		!strings.Contains(html, `src="/cdn/storage/avatars/test.png" alt="BOB"`) {
+		t.Fatal("the local and linked minicards should show their creators' initials or image")
+	}
 	_, html = get(t, bobClient, url)
+	if strings.Count(html, "minicard-creator") != 1 || strings.Contains(html, `alt="BOB"`) {
+		t.Fatal("a private linked source should not reveal its creator")
+	}
 	if !strings.Contains(html, `class="card-number">#21`) || strings.Contains(html, "SRC-8") || strings.Contains(html, "#99") {
 		t.Fatal("a private source and the linked card's local number should stay hidden")
 	}

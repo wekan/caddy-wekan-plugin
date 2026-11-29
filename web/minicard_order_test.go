@@ -20,12 +20,12 @@ func partKeys(parts []minicardPart) string {
 // The minicard's parts in the Minicard pane's order: its sections', its
 // rows', none of a hidden section; the opened card's order is not it.
 func TestMinicardParts(t *testing.T) {
-	if got := partKeys(minicardParts(bson.M{})); !strings.HasPrefix(got, "scrum issueType dates location assignee members requestedBy checklists") {
+	if got := partKeys(minicardParts(bson.M{})); !strings.HasPrefix(got, "scrum issueType dates location assignee members creator requestedBy checklists") {
 		t.Fatalf("WeKan's default: %s", got)
 	}
 	got := partKeys(minicardParts(bson.M{"minicardSettingsSectionOrder": bson.A{"members"}, "minicardFieldOrder": bson.A{"members", "assignee"},
 		"cardSettingsSectionOrder": bson.A{"date"}, "cardSettingsHiddenOnMinicard": bson.A{"scrum"}}))
-	if !strings.HasPrefix(got, "members assignee requestedBy dates") || strings.Contains(got, "scrum") {
+	if !strings.HasPrefix(got, "members assignee creator requestedBy dates") || strings.Contains(got, "scrum") {
 		t.Fatalf("the Minicard pane's order, Scrum hidden: %s", got)
 	}
 }
