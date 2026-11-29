@@ -143,3 +143,29 @@ func TestJiraImportAttachmentLossAndSubtaskDeduplication(t *testing.T) {
 		t.Fatalf("checklist items = %v", items)
 	}
 }
+
+func TestJiraImportInfersParentFromSubtaskList(t *testing.T) {
+	source, err := decodeJS([]byte(`{"issues":[
+		{"key":"P-1","fields":{"subtasks":[{"id":"20"},{"key":"P-3"},{"key":"P-5"}]}},
+		{"key":"P-2","id":"20","fields":{}},
+		{"key":"P-3","fields":{"parent":{"key":"P-4"}}},
+		{"key":"P-4","fields":{"subtasks":[{"key":"P-5"}]}},
+		{"key":"P-5","fields":{}}
+	]}`))
+	if err != nil {
+		t.Fatal(err)
+	}
+	doc, err := parseJira(source)
+	if err != nil {
+		t.Fatal(err)
+	}
+	tasks := importTasks(doc)
+	if jsGet(tasks[1], "parent_ref") != jsGet(tasks[0], "ref") ||
+		jsGet(tasks[2], "parent_ref") != jsGet(tasks[3], "ref") || jsGet(tasks[4], "parent_ref") != nil {
+		t.Fatalf("parent references: %v", tasks)
+	}
+	losses, _ := jsGet(doc, "unsupported").([]any)
+	if len(losses) != 1 || jsGet(losses[0], "path") != "/issues/4/fields/parent" {
+		t.Fatalf("ambiguous parents: %v", losses)
+	}
+}

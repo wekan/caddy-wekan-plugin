@@ -614,6 +614,23 @@ func parseJira(data any) (jsObject, error) {
 		task.set("jira_backlog_rank", i+1)
 		tasks[issue.index] = task
 	}
+	// Some exports list the relationship only on the parent.
+	parentsByChild := map[string]string{}
+	ambiguousParents := map[string]bool{}
+	for i, issue := range issues {
+		parent := strOf(jsGet(tasks[i], "ref"))
+		subtasks, _ := jsGet(jsGet(issue, "fields"), "subtasks").([]any)
+		for _, subtask := range subtasks {
+			child := jsOr(byID[jiraIssueID(jsGet(subtask, "id"))], byKey[strOf(jsGet(subtask, "key"))]).(string)
+			if child == "" || child == parent {
+				continue
+			}
+			if prior := parentsByChild[child]; prior != "" && prior != parent {
+				ambiguousParents[child] = true
+			}
+			parentsByChild[child] = parent
+		}
+	}
 	seenLinks := map[[2]string]string{}
 
 	for i, issue := range issues {
@@ -629,6 +646,15 @@ func parseJira(data any) (jsObject, error) {
 			field = epicField
 			target = strOf(jsGet(fields, epicField))
 			ref = byKey[target]
+		}
+		if !direct && target == "" {
+			child := strOf(jsGet(tasks[i], "ref"))
+			if ambiguousParents[child] {
+				losses = append(losses, importUnsupportedObj("/issues/"+strconv.Itoa(i)+"/fields/parent",
+					"multiple Jira issues list this subtask; no parent was inferred"))
+			} else {
+				ref = parentsByChild[child]
+			}
 		}
 		if ref != "" {
 			task := tasks[i].(jsObject)
