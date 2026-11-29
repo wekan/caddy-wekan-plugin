@@ -2361,16 +2361,13 @@ func (s *Server) restoreArchivedPage(w http.ResponseWriter, r *http.Request, u *
 		}
 	}
 	scope := bson.M{"_id": eq(id), "boardId": b.ID, "archived": true}
-	update := bson.M{"$set": set}
-	var res *mongo.UpdateResult
-	var err error
+	scope["deletedAt"] = nil
+	update := bson.M{"$set": set, "$unset": bson.M{"archivedAt": ""}}
+	entity := "list"
 	if kind == "cards" {
-		scope["deletedAt"] = nil
-		update["$unset"] = bson.M{"archivedAt": ""}
-		res, err = s.cardsUpdateOne(r.Context(), u.ID, scope, update)
-	} else {
-		res, err = s.db.Collection(kind).UpdateOne(r.Context(), scope, update)
+		entity = "card"
 	}
+	res, err := s.entityUpdateOne(r.Context(), u.ID, entity, scope, update)
 	if err != nil {
 		http.Error(w, err.Error(), http.StatusInternalServerError)
 		return
