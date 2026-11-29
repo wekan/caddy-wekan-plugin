@@ -32,7 +32,7 @@ func addAll(set []string, ids ...string) []string {
 }
 
 // notificationRecipients is who an activity notifies.
-func (s *Server) notificationRecipients(ctx context.Context, actorID string, a bson.M) []string {
+func (s *Server) notificationRecipients(ctx context.Context, actorID string, a, removedCard bson.M) []string {
 	str := func(k string) string { v, _ := a[k].(string); return v }
 	var board bson.M
 	if s.db.Collection("boards").FindOne(ctx, bson.M{"_id": eq(str("boardId"))}).Decode(&board) != nil {
@@ -53,7 +53,12 @@ func (s *Server) notificationRecipients(ctx context.Context, actorID string, a b
 		}
 	}
 	var card bson.M
-	if id := str("cardId"); id != "" && s.db.Collection("cards").FindOne(ctx, bson.M{"_id": eq(id)}).Decode(&card) == nil {
+	if removedCard != nil {
+		card = removedCard
+	} else if id := str("cardId"); id != "" {
+		_ = s.db.Collection("cards").FindOne(ctx, bson.M{"_id": eq(id)}).Decode(&card)
+	}
+	if card != nil {
 		creator, _ := card["userId"].(string)
 		participants = addAll(participants, creator)
 		participants = addAll(participants, stringsOf(card["members"])...)
@@ -147,7 +152,7 @@ func (s *Server) notificationRecipients(ctx context.Context, actorID string, a b
 }
 
 // notify adds the activity to each recipient's notifications, once.
-func (s *Server) notify(ctx context.Context, actorID string, activity bson.M) {
+func (s *Server) notify(ctx context.Context, actorID string, activity bson.M, removedCard ...bson.M) {
 	id, _ := activity["_id"].(string)
 	if id == "" {
 		return
@@ -161,7 +166,7 @@ func (s *Server) notify(ctx context.Context, actorID string, activity bson.M) {
 	if actorID != "" {
 		dispatch = actorID
 	}
-	s.captureIntent(ctx, plain(stored).(map[string]any), dispatch)
+	s.captureIntent(ctx, plain(stored).(map[string]any), dispatch, removedCard)
 	if err := s.deliverIntent(ctx, intentIDFor(id)); err != nil && !errors.Is(err, errLeaseBusy) {
 		s.log.Warn("activity notification left for recovery", "reason", err.Error())
 	}

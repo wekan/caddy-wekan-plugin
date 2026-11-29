@@ -32,7 +32,7 @@ func (s *Server) cardTextActivities(ctx context.Context, u *User, before *Card, 
 	}
 }
 
-func (s *Server) activity(ctx context.Context, userID, activityType string, fields bson.M) {
+func (s *Server) activity(ctx context.Context, userID, activityType string, fields bson.M, removedCard ...bson.M) {
 	now := time.Now().UTC()
 	doc := bson.M{"_id": randomID(), "userId": userID, "activityType": activityType, "createdAt": now, "modifiedAt": now} // inserted, not a filter
 	for k, v := range fields {
@@ -42,7 +42,7 @@ func (s *Server) activity(ctx context.Context, userID, activityType string, fiel
 		s.log.Warn("recording an activity", "type", activityType, "error", err)
 		return
 	}
-	s.notify(ctx, userID, doc)
+	s.notify(ctx, userID, doc, removedCard...)
 	s.sendActivityWebhooks(doc)
 	s.executeRules(ctx, doc)
 }

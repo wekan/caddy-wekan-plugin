@@ -151,14 +151,18 @@ func planIDFor(activityID string) string {
 var errOrphanActivity = errors.New("activity-notification-activity-unconfirmed")
 
 // captureIntent writes the activity's intent once.
-func (s *Server) captureIntent(ctx context.Context, activity map[string]any, dispatch any) {
+func (s *Server) captureIntent(ctx context.Context, activity map[string]any, dispatch any, removedCard []bson.M) {
 	id := intentIDFor(strOf(activity["_id"]))
 	var row bson.M
 	if s.db.Collection("activityNotificationIntents").FindOne(ctx, bson.M{"_id": eq(id)}).Decode(&row) == nil {
 		return
 	}
-	_, _ = s.db.Collection("activityNotificationIntents").InsertOne(ctx, bson.M{"_id": id, "version": 1, "state": "pending", // inserted, not a filter
-		"activity": activity, "activityHash": sha256Hex(canonical(activity)), "dispatchUserId": dispatch, "writerId": randomID() + randomID()})
+	intent := bson.M{"_id": id, "version": 1, "state": "pending", // inserted, not a filter
+		"activity": activity, "activityHash": sha256Hex(canonical(activity)), "dispatchUserId": dispatch, "writerId": randomID() + randomID()}
+	if len(removedCard) > 0 && removedCard[0] != nil {
+		intent["removedCardRecipients"] = removedCard[0]
+	}
+	_, _ = s.db.Collection("activityNotificationIntents").InsertOne(ctx, intent)
 }
 
 // withActivityLease is WeKan's withSyncLease on activityNotificationLeases:
@@ -251,7 +255,8 @@ func (s *Server) deliverIntentStatus(ctx context.Context, intentID string) (stri
 			return errOrphanActivity
 		}
 		dispatch := intent["dispatchUserId"]
-		plan, err := s.activityPlan(ctx, activity, dispatch)
+		removedCard, _ := intent["removedCardRecipients"].(map[string]any)
+		plan, err := s.activityPlan(ctx, activity, dispatch, bson.M(removedCard))
 		if err != nil {
 			return err
 		}
@@ -342,7 +347,7 @@ func (s *Server) assertNotificationAccess(ctx context.Context, activity map[stri
 
 // activityPlan is the activity's frozen plan: the stored one, or - built once
 // - who is notified, in the drawer and by e-mail.
-func (s *Server) activityPlan(ctx context.Context, activity map[string]any, dispatch any) (map[string]any, error) {
+func (s *Server) activityPlan(ctx context.Context, activity map[string]any, dispatch any, removedCard bson.M) (map[string]any, error) {
 	activityID := strOf(activity["_id"])
 	pid := planIDFor(activityID)
 	plans := s.db.Collection("activityNotificationPlans")
@@ -366,7 +371,7 @@ func (s *Server) activityPlan(ctx context.Context, activity map[string]any, disp
 	}
 	actor, _ := dispatch.(string)
 	recipients := []any{}
-	for _, uid := range s.notificationRecipients(ctx, actor, bson.M(activity)) {
+	for _, uid := range s.notificationRecipients(ctx, actor, bson.M(activity), removedCard) {
 		var email any
 		if job := s.prepareEmailJob(ctx, uid, bson.M(activity)); job != nil {
 			email = job

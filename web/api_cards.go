@@ -61,7 +61,11 @@ var errCardGone = errors.New("card not found")
 // any of them. A card that has moved keeps everything, and the caller gets
 // errCardGone.
 func (s *Server) DeleteCard(ctx context.Context, b *Board, u *User, c *Card) error {
-	res, err := s.db.Collection("cards").DeleteOne(ctx, bson.M{"_id": c.ID, "boardId": b.ID, "listId": c.ListID})
+	scope := bson.M{"_id": c.ID, "boardId": b.ID, "listId": c.ListID}
+	var recipients bson.M
+	_ = s.db.Collection("cards").FindOne(ctx, scope, options.FindOne().SetProjection(
+		bson.M{"userId": 1, "members": 1, "assignees": 1, "watchers": 1, "_id": 0})).Decode(&recipients)
+	res, err := s.db.Collection("cards").DeleteOne(ctx, scope)
 	if err != nil {
 		return err
 	}
@@ -81,7 +85,7 @@ func (s *Server) DeleteCard(ctx context.Context, b *Board, u *User, c *Card) err
 		}
 	}
 	s.activity(ctx, u.ID, "deleteCard", bson.M{"boardId": b.ID, "cardId": c.ID, "cardTitle": c.Title,
-		"listId": c.ListID, "swimlaneId": c.SwimlaneID})
+		"listId": c.ListID, "swimlaneId": c.SwimlaneID}, recipients)
 	return nil
 }
 
