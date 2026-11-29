@@ -1581,6 +1581,11 @@
                                 .minicard-members.js-minicard-members
                                   each p in $c.MinicardMembers
                                     span.member(title="{{.Name}}") {{.Initials}}
+                            else if eq .Key "attachments"
+                              each name in $c.MinicardAttachmentNames
+                                .minicard-attachment-name
+                                  i.fa.fa-paperclip(aria-hidden="true")
+                                  |  {{.}}
                             else if eq .Key "creator"
                               if $c.MinicardCreator
                                 .minicard-creator

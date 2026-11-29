@@ -81,7 +81,7 @@ func displayMinicardKey(board *Board, number int64) string {
 	return "#" + text
 }
 
-func (s *Server) annotateMinicardSources(ctx context.Context, board *Board, viewer *User, cards []*Card, showDependencies, showNumber, showCreator bool) {
+func (s *Server) annotateMinicardSources(ctx context.Context, board *Board, viewer *User, cards []*Card, showDependencies, showNumber, showCreator, showAttachments bool) {
 	linkedIDs := bson.A{}
 	for _, card := range cards {
 		if card.Type == "cardType-linkedCard" && validID(card.minicardLinkedID) {
@@ -102,10 +102,12 @@ func (s *Server) annotateMinicardSources(ctx context.Context, board *Board, view
 	}
 	inputs := make(map[*Card]cardDeps)
 	targetIDs := bson.A{}
+	attachmentSources := make(map[minicardAttachmentSource][]*Card)
 	for _, card := range cards {
 		input := cardDeps{board, card.minicardDepsRaw}
 		number := card.CardNumber
 		creator := card.UserID
+		sourceID := card.ID
 		if card.Type == "cardType-linkedCard" {
 			source := sources[card.minicardLinkedID]
 			sourceBoard := boards[source.BoardID]
@@ -115,6 +117,7 @@ func (s *Server) annotateMinicardSources(ctx context.Context, board *Board, view
 			input = cardDeps{sourceBoard, normalizeDependencies(source.Dependencies)}
 			number = source.CardNumber
 			creator = source.CreatorID
+			sourceID = source.ID
 		}
 		if showNumber {
 			card.MinicardKey = displayMinicardKey(input.board, number)
@@ -124,6 +127,10 @@ func (s *Server) annotateMinicardSources(ctx context.Context, board *Board, view
 			if input.board.Permission == "public" {
 				card.minicardCreatorPublicBoard = input.board.ID
 			}
+		}
+		if showAttachments {
+			key := minicardAttachmentSource{BoardID: input.board.ID, CardID: sourceID}
+			attachmentSources[key] = append(attachmentSources[key], card)
 		}
 		if !showDependencies {
 			continue
@@ -135,6 +142,7 @@ func (s *Server) annotateMinicardSources(ctx context.Context, board *Board, view
 			}
 		}
 	}
+	s.annotateMinicardAttachmentNames(ctx, attachmentSources)
 	targets := s.minicardDependencyCards(ctx, targetIDs)
 	for card, input := range inputs {
 		card.MinicardDeps = dependencyBadge(input.deps, func(id string) bool {

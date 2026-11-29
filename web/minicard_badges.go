@@ -84,8 +84,9 @@ func (s *Server) annotateMinicards(ctx context.Context, b *Board, viewer *User, 
 	showDependencies := boardFlag(board, "allowsDependenciesOnMinicard", true)
 	showNumber := minicardFlag(board, "allowsCardNumberOnMinicard", "allowsCardNumber", false)
 	showCreator := boardFlag(board, "allowsCreatorOnMinicard", false)
-	if showDependencies || showNumber || showCreator {
-		s.annotateMinicardSources(ctx, b, viewer, all, showDependencies, showNumber, showCreator)
+	showAttachments := boardFlag(board, "allowsAttachmentListOnMinicard", false)
+	if showDependencies || showNumber || showCreator || showAttachments {
+		s.annotateMinicardSources(ctx, b, viewer, all, showDependencies, showNumber, showCreator, showAttachments)
 	}
 	if showCreator {
 		for _, card := range all {

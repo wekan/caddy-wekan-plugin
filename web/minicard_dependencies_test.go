@@ -97,14 +97,39 @@ func TestMinicardNumberUsesReadableSource(t *testing.T) {
 	if strings.Contains(html, "minicard-creator") {
 		t.Fatal("creator should be hidden by default")
 	}
-	set("boards", inbox.ID, bson.M{"allowsCreatorOnMinicard": true})
+	for i, name := range []string{"<source-file>.txt", "second.txt", "third.txt", "fourth.txt", "fifth.txt", "sixth.txt", "removed.txt", "wrong-board.txt"} {
+		meta := bson.M{"cardId": source.Card, "boardId": source.ID}
+		doc := bson.M{"_id": randomID(), "name": name, "uploadedAt": i, "meta": meta}
+		if name == "removed.txt" {
+			doc["deletedAt"], doc["uploadedAt"] = true, -1
+		}
+		if name == "wrong-board.txt" {
+			meta["boardId"], doc["uploadedAt"] = inbox.ID, -1
+		}
+		if _, err := w.db.Collection("attachments").InsertOne(ctx, doc); err != nil {
+			t.Fatal(err)
+		}
+	}
+	_, html = get(t, annClient, url)
+	if strings.Contains(html, "minicard-attachment-name") {
+		t.Fatal("attachment names should be hidden by default")
+	}
+	set("boards", inbox.ID, bson.M{"allowsCreatorOnMinicard": true, "allowsAttachmentListOnMinicard": true})
 	_, html = get(t, annClient, url)
 	if strings.Count(html, "minicard-creator") != 2 ||
 		!strings.Contains(html, `creator-avatar" title="ANN"`) ||
 		!strings.Contains(html, `src="/cdn/storage/avatars/test.png" alt="BOB"`) {
 		t.Fatal("the local and linked minicards should show their creators' initials or image")
 	}
+	if strings.Count(html, "minicard-attachment-name") != 5 ||
+		!strings.Contains(html, "&lt;source-file&gt;.txt") || !strings.Contains(html, "fifth.txt") ||
+		strings.Contains(html, "sixth.txt") || strings.Contains(html, "removed.txt") || strings.Contains(html, "wrong-board.txt") {
+		t.Fatal("the link should show the first five live source attachment names as escaped text")
+	}
 	_, html = get(t, bobClient, url)
+	if strings.Contains(html, "minicard-attachment-name") {
+		t.Fatal("a private linked source should not reveal its attachments")
+	}
 	if strings.Count(html, "minicard-creator") != 1 || strings.Contains(html, `alt="BOB"`) {
 		t.Fatal("a private linked source should not reveal its creator")
 	}
