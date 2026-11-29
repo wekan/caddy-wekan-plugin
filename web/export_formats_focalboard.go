@@ -177,6 +177,18 @@ func formatFocalboard(d extBoard, now int64) string {
 		}
 		return o
 	}
+	cardProperties := []fbProperty{status, labels, due}
+	fieldIDs := map[string]string{}
+	for _, item := range d.Items {
+		for _, field := range item.CustomFields {
+			if _, exists := fieldIDs[field.Key]; exists {
+				continue
+			}
+			id := focalboardBlockID("p", boardID+":field:"+field.Key)
+			fieldIDs[field.Key] = id
+			cardProperties = append(cardProperties, fbProperty{ID: id, Name: field.Key, Type: "text", Options: []fbOption{}})
+		}
+	}
 	version := jsObject{}
 	version.set("version", 1)
 	version.set("date", now)
@@ -191,7 +203,7 @@ func formatFocalboard(d extBoard, now int64) string {
 		v any
 	}{{"id", boardID}, {"teamId", "0"}, {"channelId", ""}, {"createdBy", ""}, {"modifiedBy", ""}, {"type", "P"},
 		{"minimumRole", ""}, {"title", title}, {"description", d.Board.Description}, {"icon", ""}, {"showDescription", false},
-		{"isTemplate", false}, {"templateVersion", 0}, {"properties", jsObject{}}, {"cardProperties", []fbProperty{status, labels, due}},
+		{"isTemplate", false}, {"templateVersion", 0}, {"properties", jsObject{}}, {"cardProperties", cardProperties},
 		{"createAt", now}, {"updateAt", now}, {"deleteAt", 0}} {
 		board.set(kv.k, kv.v)
 	}
@@ -245,6 +257,11 @@ func formatFocalboard(d extBoard, now int64) string {
 				r.set("from", to)
 			}
 			props.set(due.ID, string(jsJSON(r, "")))
+		}
+		for _, field := range i.CustomFields {
+			if field.Value != nil && !isUndef(field.Value) && field.Value != "" {
+				props.set(fieldIDs[field.Key], cdString(field.Value))
+			}
 		}
 		created, ok := focalboardMillis(i.CreatedAt)
 		if !ok || created == 0 {

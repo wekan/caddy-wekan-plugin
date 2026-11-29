@@ -785,3 +785,66 @@ func TestTaigaUnknownMilestone(t *testing.T) {
 	}
 	t.Fatalf("missing milestone was not reported: %v", parsed)
 }
+
+func TestFocalboardExportCustomFields(t *testing.T) {
+	w := newTestWeKan(t)
+	w.seedUser(t, "ann", "pw")
+	bob := w.seedUser(t, "bob", "pw")
+	admin, reader := login(t, w, "ann"), login(t, w, "bob")
+	board := newRESTBoard(t, w, admin, "Focalboard fields")
+	setMember(t, w, board.ID, Member{UserID: bob.ID, IsActive: true})
+	ctx := context.Background()
+	budget, ready := randomID(), randomID()
+	if _, err := w.db.Collection("customFields").InsertMany(ctx, []bson.M{
+		{"_id": budget, "name": "Budget", "type": "number", "boardIds": bson.A{board.ID}},
+		{"_id": ready, "name": "Ready", "type": "checkbox", "boardIds": bson.A{board.ID}, "adminOnly": true},
+	}); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := w.db.Collection("cards").UpdateOne(ctx, bson.M{"_id": board.Card},
+		bson.M{"$set": bson.M{"customFields": bson.A{bson.M{"_id": budget, "value": 0}, bson.M{"_id": ready, "value": false}}}}); err != nil {
+		t.Fatal(err)
+	}
+	for _, tc := range []struct {
+		token, fields string
+		status        int
+		want          jsObject
+	}{
+		{admin, "custom-fields", 200, jsObject{{"Budget", "0"}, {"Ready", "false"}}},
+		{reader, "custom-fields", 403, nil},
+		{admin, "description", 200, nil},
+	} {
+		req, err := http.NewRequest("GET", w.srv.URL+"/api/boards/"+board.ID+"/export/focalboard?fields="+tc.fields, nil)
+		if err != nil {
+			t.Fatal(err)
+		}
+		req.Header.Set("Authorization", "Bearer "+tc.token)
+		res, err := testClient.Do(req)
+		if err != nil {
+			t.Fatal(err)
+		}
+		raw, err := io.ReadAll(res.Body)
+		res.Body.Close()
+		if err != nil || res.StatusCode != tc.status {
+			t.Fatalf("Focalboard export HTTP %d: %s (%v)", res.StatusCode, raw, err)
+		}
+		if tc.status != 200 {
+			continue
+		}
+		doc, err := parseFocalboard(string(raw))
+		if err != nil {
+			t.Fatal(err)
+		}
+		tasks, ok := jsGet(doc, "tasks").([]any)
+		if !ok || len(tasks) != 1 {
+			t.Fatalf("expected one re-importable card: %v", doc)
+		}
+		got, _ := jsGet(tasks[0], "custom_fields").(jsObject)
+		if !slices.Equal(got, tc.want) {
+			t.Fatalf("fields=%s: re-imported fields %v, want %v", tc.fields, got, tc.want)
+		}
+		if tc.fields == "description" && (strings.Contains(string(raw), "Ready") || strings.Contains(string(raw), "Budget")) {
+			t.Fatal("unselected field definition leaked")
+		}
+	}
+}
