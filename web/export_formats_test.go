@@ -1261,3 +1261,33 @@ func TestOpenProjectExportPlanningAndFields(t *testing.T) {
 		t.Errorf("cancelled sprint was exported: %s", raw)
 	}
 }
+
+func TestLinearPlanningExportAndReimport(t *testing.T) {
+	d := extBoard{
+		Sprints: []map[string]any{
+			{"_id": "cancelled", "state": "cancelled", "name": "Cancelled"},
+			{"_id": "sprint", "name": "Cycle with, comma", "plannedStart": time.Date(2026, 11, 10, 0, 0, 0, 0, time.UTC), "plannedEnd": time.Date(2026, 11, 20, 0, 0, 0, 0, time.UTC)},
+		},
+		Releases: []map[string]any{{"_id": "release", "name": "Ship"}},
+		Items: []extItem{
+			{CardID: "first", Title: "First", SwimlaneTitle: "Ops", SprintID: "sprint", ReleaseID: "release"},
+			{CardID: "second", Title: "Second", SprintID: "cancelled"},
+		},
+	}
+	doc, err := parseLinearCsv(formatLinearCsv(d))
+	if err != nil {
+		t.Fatal(err)
+	}
+	sprints, _ := jsGet(doc, "linear_sprints").([]any)
+	releases, _ := jsGet(doc, "linear_releases").([]any)
+	tasks, _ := jsGet(doc, "tasks").([]any)
+	if len(sprints) != 1 || len(releases) != 1 || len(tasks) != 2 {
+		t.Fatalf("reimported planning: %v", doc)
+	}
+	if jsGet(sprints[0], "recordId") != "Ops#1" || jsGet(sprints[0], "name") != "Cycle with, comma" ||
+		jsGet(sprints[0], "plannedEnd") != "2026-11-20T00:00:00.000Z" ||
+		jsGet(tasks[0], "linear_cycle") != "Ops#1" || jsGet(tasks[0], "linear_milestone") != "release" ||
+		jsGet(tasks[1], "linear_cycle") != nil {
+		t.Fatalf("reimported planning: %v", doc)
+	}
+}

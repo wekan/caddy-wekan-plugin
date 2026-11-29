@@ -259,6 +259,29 @@ func linearField(v string) string {
 
 func formatLinearCsv(d extBoard) string {
 	rows := [][]string{linearColumns}
+	type cycle struct {
+		number, name, start, end string
+	}
+	cycles := map[string]cycle{}
+	for _, sprint := range d.Sprints {
+		if strOf(sprint["state"]) == "cancelled" {
+			continue
+		}
+		start, end := isoDate(sprint["plannedStart"]), isoDate(sprint["plannedEnd"])
+		if start != "" {
+			start = start[:10]
+		}
+		if end != "" {
+			end = end[:10]
+		}
+		cycles[strOf(sprint["_id"])] = cycle{strconv.Itoa(len(cycles) + 1), strOf(sprint["name"]), start, end}
+	}
+	milestones := map[string]string{}
+	for _, release := range d.Releases {
+		if strOf(release["state"]) != "cancelled" {
+			milestones[strOf(release["_id"])] = strOf(release["name"])
+		}
+	}
 	for _, i := range d.Items {
 		title := jsTrim(i.Title)
 		if title == "" {
@@ -305,6 +328,13 @@ func formatLinearCsv(d extBoard) string {
 			"Priority": priority, "Estimate": estimate, "Project": jsOrString(jsGet(fields, "Project")), "Cycle Name": jsOrString(jsGet(fields, "Cycle")), "Creator": creator, "Assignee": i.Owner, "Labels": strings.Join(labels, ", "),
 			"Created": isoDate(parseISO(i.CreatedAt)), "Started": isoDate(parseISO(i.StartAt)), "Completed": completed, "Canceled": canceled,
 			"Due Date": due, "Parent issue": i.ParentCardID}
+		if cycle, ok := cycles[i.SprintID]; ok {
+			v["Cycle Number"], v["Cycle Name"] = cycle.number, cycle.name
+			v["Cycle Start"], v["Cycle End"] = cycle.start, cycle.end
+		}
+		if name := milestones[i.ReleaseID]; name != "" {
+			v["Project Milestone ID"], v["Project Milestone"] = i.ReleaseID, name
+		}
 		cells := make([]string, len(linearColumns))
 		for k, c := range linearColumns {
 			cells[k] = v[c]
