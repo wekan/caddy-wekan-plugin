@@ -1238,6 +1238,9 @@ func (s *Server) boardPage(w http.ResponseWriter, r *http.Request, u *User) {
 			var rawCard, rawBoard bson.M
 			_ = s.db.Collection("cards").FindOne(r.Context(), bson.M{"_id": eq(c.ID)}).Decode(&rawCard)
 			_ = s.db.Collection("boards").FindOne(r.Context(), bson.M{"_id": eq(b.ID)}).Decode(&rawBoard)
+			if boardFlag(rawBoard, "allowsCoverAttachmentOnCard", true) {
+				data["CardCoverURL"] = s.openedCardCoverURL(r.Context(), b, viewer, &c, docString(rawCard, "linkedId"))
+			}
 			data["CardChecklistTitle"] = boardFlag(rawBoard, "allowsChecklistTitle", true)
 			if lists, ok := data["Checklists"].([]cardChecklist); ok && len(lists) > 0 &&
 				boardFlag(rawBoard, "allowsChecklistCountBadgeOnCard", false) {

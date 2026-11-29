@@ -1875,6 +1875,9 @@
         in the Card pane's order, each headed with its icon and title, only those
         this card has something for (card_sections.go).
       //- WeKan's card details' left column: the sections.
+      if .CardCoverURL
+        .card-details-cover
+          img.card-details-cover-image(src="{{.CardCoverURL}}", alt="", width="512", height="180", decoding="async")
       .card-details-left
         .card-details-items
           each sec in .CardSections

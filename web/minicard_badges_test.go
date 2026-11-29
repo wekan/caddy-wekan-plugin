@@ -160,6 +160,38 @@ func TestMinicardCoverSetting(t *testing.T) {
 	}
 }
 
+func TestOpenedCardCoverSetting(t *testing.T) {
+	w := newTestWeKan(t)
+	ctx := context.Background()
+	w.seedUser(t, "ann", "pw")
+	rb := newRESTBoard(t, w, login(t, w, "ann"), "Mini")
+	if _, err := w.db.Collection("cards").UpdateOne(ctx, bson.M{"_id": rb.Card},
+		bson.M{"$set": bson.M{"coverId": "testcover"}}); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := w.db.Collection("attachments").InsertOne(ctx, bson.M{
+		"_id": "testcover", "name": "cover.png", "type": "image/png",
+		"meta": bson.M{"boardId": rb.ID, "cardId": rb.Card},
+	}); err != nil {
+		t.Fatal(err)
+	}
+	client := w.client(t)
+	body(t, w.signIn(t, client, "ann", "pw"))
+	url := w.srv.URL + "/b/" + rb.ID + "/mini/" + rb.Card
+	_, html := get(t, client, url)
+	if !strings.Contains(html, "card-details-cover-image") || !strings.Contains(html, "testcover/thumbnail") {
+		t.Fatal("the opened card should show the cover thumbnail by default")
+	}
+	if _, err := w.db.Collection("boards").UpdateOne(ctx, bson.M{"_id": rb.ID},
+		bson.M{"$set": bson.M{"allowsCoverAttachmentOnCard": false}}); err != nil {
+		t.Fatal(err)
+	}
+	_, html = get(t, client, url)
+	if strings.Contains(html, "card-details-cover-image") || !strings.Contains(html, "minicard-cover") {
+		t.Fatal("the opened-card setting should hide its cover and preserve the minicard cover")
+	}
+}
+
 func TestMinicardCustomFields(t *testing.T) {
 	w := newTestWeKan(t)
 	ctx := context.Background()

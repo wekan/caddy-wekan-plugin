@@ -854,6 +854,45 @@ func (s *Server) serveSVG(w http.ResponseWriter, r *http.Request, a *Attachment,
 // attachmentURL is getAttachmentUrl: the attachment's own address here.
 func attachmentURL(id string) string { return "/cdn/storage/attachments/" + id }
 
+func (s *Server) openedCardCoverURL(ctx context.Context, board *Board, viewer *User, card *Card, linkedID string) string {
+	if card.Type == "cardType-linkedCard" {
+		if !validID(linkedID) {
+			return ""
+		}
+		var source Card
+		if s.db.Collection("cards").FindOne(ctx, bson.M{"_id": eq(linkedID), "deletedAt": nil, "archived": bson.M{"$ne": true}}).Decode(&source) != nil {
+			return ""
+		}
+		sourceBoard, err := s.boardFor(ctx, source.BoardID, viewer)
+		if err != nil || sourceBoard.Archived {
+			return ""
+		}
+		board, card = sourceBoard, &source
+	}
+	if (card.Type != "" && card.Type != "cardType-card") || !validID(card.CoverID) {
+		return ""
+	}
+	if viewer != nil && !viewer.IsAdmin && assignedOnlyOn(board, viewer) && !slices.Contains(card.Assignees, viewer.ID) {
+		return ""
+	}
+	var attachment Attachment
+	selector := bson.M{"_id": eq(card.CoverID), "meta.boardId": eq(board.ID), "meta.cardId": eq(card.ID), "deletedAt": nil}
+	if s.db.Collection("attachments").FindOne(ctx, selector).Decode(&attachment) != nil {
+		return ""
+	}
+	return openedCoverImageURL(attachment)
+}
+
+func openedCoverImageURL(attachment Attachment) string {
+	if attachment.PreviewKind() != "image" || !validID(attachment.ID) {
+		return ""
+	}
+	if attachment.Thumbnail() {
+		return attachmentURL(attachment.ID) + "/thumbnail"
+	}
+	return attachmentURL(attachment.ID)
+}
+
 // attachmentCoverPage is attachmentActionsPopup's js-add-cover and
 // js-remove-cover: an image of the card as its cover, or none, by whoever
 // may change the card.
