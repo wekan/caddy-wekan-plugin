@@ -1520,7 +1520,10 @@
                               if $.CanEdit
                                 a.minicard-complete-toggle.js-toggle-card-complete(href="#", data-card="{{.ID}}", data-complete="{{if .DueComplete}}false{{else}}true{{end}}", title="{{if .DueComplete}}{{t $.L `card-mark-incomplete`}}{{else}}{{t $.L `card-mark-complete`}}{{end}}")
                                   .materialCheckBox(class="{{if .DueComplete}}is-checked{{end}}")
-                            span.minicard-title-text {{viewer .Title $.TextPolicy}}
+                            span.minicard-title-text
+                              if .MinicardKey
+                                span.card-number {{.MinicardKey}} &nbsp;
+                              | {{viewer .Title $.TextPolicy}}
                           //- What the minicard shows, in the Minicard pane's order
                             as minicard_order.go has it: the card is $c in the loop.
                           | {{$c := .}}

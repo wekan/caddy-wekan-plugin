@@ -81,8 +81,10 @@ func (s *Server) annotateMinicards(ctx context.Context, b *Board, viewer *User, 
 		}
 	}
 	s.fillCardsExtras(ctx, all)
-	if boardFlag(board, "allowsDependenciesOnMinicard", true) {
-		s.annotateMinicardDependencies(ctx, b, viewer, all)
+	showDependencies := boardFlag(board, "allowsDependenciesOnMinicard", true)
+	showNumber := minicardFlag(board, "allowsCardNumberOnMinicard", "allowsCardNumber", false)
+	if showDependencies || showNumber {
+		s.annotateMinicardSources(ctx, b, viewer, all, showDependencies, showNumber)
 	}
 	names := map[string]minicardPerson{}
 	if (showAssignees || showMembers) && len(people) > 0 {

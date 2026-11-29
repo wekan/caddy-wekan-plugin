@@ -347,6 +347,7 @@ type Label struct {
 
 // Board is a document of the boards collection.
 type Board struct {
+	Key         any      `bson:"key,omitempty" json:"-"`
 	ID          string   `bson:"_id" json:"_id"`
 	Title       string   `bson:"title" json:"title"`
 	Description string   `bson:"description,omitempty" json:"description,omitempty"`
@@ -449,6 +450,7 @@ type Card struct {
 	DateLastActivity time.Time               `bson:"-" json:"-"`
 	minicardDepsRaw  []dependency            `bson:"-" json:"-"`
 	minicardLinkedID string                  `bson:"-" json:"-"`
+	MinicardKey      string                  `bson:"-" json:"-"`
 	MinicardDeps     minicardDependencyBadge `bson:"-" json:"-"`
 	MinicardSides    minicardSides           `bson:"-" json:"-"`
 	// The card's dates (WeKan's receivedAt, startAt, dueAt, endAt), and what

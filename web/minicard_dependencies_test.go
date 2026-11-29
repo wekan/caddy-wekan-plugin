@@ -57,3 +57,49 @@ func TestMinicardDependencyBadge(t *testing.T) {
 		t.Fatal("the board setting should hide both badges")
 	}
 }
+
+func TestMinicardNumberUsesReadableSource(t *testing.T) {
+	w := newTestWeKan(t)
+	ctx := context.Background()
+	w.seedUser(t, "ann", "pw")
+	bob := w.seedUser(t, "bob", "pw")
+	token := login(t, w, "ann")
+	inbox := newRESTBoard(t, w, token, "Inbox")
+	source := newRESTBoard(t, w, token, "Source")
+	setMember(t, w, inbox.ID, Member{UserID: bob.ID, IsActive: true, IsReadOnly: true})
+	set := func(collection, id string, fields bson.M) {
+		t.Helper()
+		if _, err := w.db.Collection(collection).UpdateOne(ctx, bson.M{"_id": id}, bson.M{"$set": fields}); err != nil {
+			t.Fatal(err)
+		}
+	}
+	set("boards", inbox.ID, bson.M{"allowsCardNumber": true, "allowsDependenciesOnMinicard": false})
+	set("boards", source.ID, bson.M{"key": "SRC"})
+	set("cards", source.Card, bson.M{"cardNumber": 8})
+	set("cards", inbox.Card, bson.M{"cardNumber": 21})
+	linked := randomID()
+	if _, err := w.db.Collection("cards").InsertOne(ctx, bson.M{
+		"_id": linked, "boardId": inbox.ID, "listId": inbox.List, "swimlaneId": inbox.Swimlane,
+		"title": "Linked", "archived": false, "type": "cardType-linkedCard", "linkedId": source.Card,
+		"cardNumber": 99,
+	}); err != nil {
+		t.Fatal(err)
+	}
+	annClient, bobClient := w.client(t), w.client(t)
+	body(t, w.signIn(t, annClient, "ann", "pw"))
+	body(t, w.signIn(t, bobClient, "bob", "pw"))
+	url := w.srv.URL + "/b/" + inbox.ID + "/inbox"
+	_, html := get(t, annClient, url)
+	if !strings.Contains(html, `class="card-number">SRC-8`) || !strings.Contains(html, `class="card-number">#21`) {
+		t.Fatal("the legacy flag should show the source key and the local number")
+	}
+	_, html = get(t, bobClient, url)
+	if !strings.Contains(html, `class="card-number">#21`) || strings.Contains(html, "SRC-8") || strings.Contains(html, "#99") {
+		t.Fatal("a private source and the linked card's local number should stay hidden")
+	}
+	set("boards", inbox.ID, bson.M{"allowsCardNumberOnMinicard": false})
+	_, html = get(t, annClient, url)
+	if strings.Contains(html, `class="card-number"`) {
+		t.Fatal("the minicard setting should override the legacy flag")
+	}
+}
