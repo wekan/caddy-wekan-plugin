@@ -448,6 +448,20 @@ func (s *Server) apiSetCardField(w http.ResponseWriter, r *http.Request, u *User
 		apiError(w, http.StatusNotFound, "Card not found")
 		return
 	}
+	var definition struct {
+		AdminOnly bool `bson:"adminOnly"`
+		ReadOnly  bool `bson:"readOnly"`
+	}
+	if !validID(field) || s.db.Collection("customFields").FindOne(r.Context(),
+		bson.M{"_id": eq(field), "boardIds": b.ID}).Decode(&definition) != nil {
+		apiError(w, http.StatusNotFound, "Custom field not found")
+		return
+	}
+	member := b.member(u.ID)
+	if definition.ReadOnly || (definition.AdminOnly && (member == nil || !member.IsAdmin)) {
+		apiError(w, http.StatusForbidden, "Custom-field write forbidden")
+		return
+	}
 	var req map[string]any
 	if err := decodeJSON(r, &req); err != nil {
 		apiError(w, http.StatusBadRequest, err.Error())
@@ -470,11 +484,16 @@ func (s *Server) apiSetCardField(w http.ResponseWriter, r *http.Request, u *User
 		}
 		fields = append(fields, m)
 	}
-	if _, err := s.cardsUpdateOne(r.Context(), u.ID, bson.M{"_id": raw["_id"]}, bson.M{"$set": bson.M{"customFields": fields}}); err != nil {
+	result, err := s.cardsUpdateOne(r.Context(), u.ID, bson.M{"_id": raw["_id"], "boardId": b.ID, "listId": eq(list), "archived": false}, bson.M{"$set": bson.M{"customFields": fields}})
+	if err != nil {
 		apiError(w, http.StatusInternalServerError, err.Error())
 		return
 	}
-	if changed {
+	if result.MatchedCount == 0 {
+		apiError(w, http.StatusNotFound, "Card not found")
+		return
+	}
+	if changed && result.ModifiedCount > 0 {
 		kind := "setCustomField"
 		if value == nil {
 			kind = "unsetCustomField"
