@@ -7,29 +7,34 @@ import (
 )
 
 var (
-	jiraWikiQuoteBlock    = regexp.MustCompile(`(?s)\{quote\}(.*?)\{quote\}`)
-	jiraWikiPanel         = regexp.MustCompile(`\{panel(?::[^}]*)?\}`)
-	jiraWikiRule          = regexp.MustCompile(`^\s*-{4,}\s*$`)
-	jiraWikiAutolink      = regexp.MustCompile(`(?i)\[((?:https?|ftp)://[^\[\]\s|]+|mailto:[^\[\]\s|]+)\]`)
-	jiraWikiInsert        = regexp.MustCompile(`(^|[^\w+])\+([^\s+](?:[^+\n]*[^\s+])?)\+($|[^\w+])`)
-	jiraWikiTableEdge     = regexp.MustCompile(`^\|\|?|\|\|?$`)
-	jiraWikiCellSeparator = regexp.MustCompile(`\|\|?`)
-	jiraWikiHeading       = regexp.MustCompile(`^\s*h([1-6])\.\s+(.*)$`)
-	jiraWikiQuote         = regexp.MustCompile(`^\s*bq\.\s+(.*)$`)
-	jiraWikiList          = regexp.MustCompile(`^\s*([*#]+|-)\s+(.*)$`)
-	jiraWikiLink          = regexp.MustCompile(`\[([^\[\]|\n]*)\|([^\[\]\n]+)\]`)
-	jiraWikiMention       = regexp.MustCompile(`\[~([^\[\]\n]+)\]`)
-	jiraWikiCode          = regexp.MustCompile(`(?s)\{code(?::([^}]*))?\}(.*?)\{code\}`)
-	jiraWikiNoFormat      = regexp.MustCompile(`(?s)\{noformat(?::[^}]*)?\}(.*?)\{noformat\}`)
-	jiraWikiInlineCode    = regexp.MustCompile(`\{\{([^\n]*?)\}\}`)
-	jiraWikiColor         = regexp.MustCompile(`\{(?:color(?::[^}]*)?|anchor:[^}]*)\}`)
-	jiraWikiLanguage      = regexp.MustCompile(`^[A-Za-z0-9_+#.-]+$`)
-	jiraWikiTicks         = regexp.MustCompile(`[\x60]+`)
-	jiraWikiToken         = regexp.MustCompile(`\x00(\d+)\x00`)
-	jiraWikiBreak         = regexp.MustCompile(`[ \t]*\\\\[ \t]*`)
-	jiraWikiBlank         = regexp.MustCompile(`\n{3,}`)
-	jiraWikiBold          = regexp.MustCompile(`(^|[^\w*])\*([^\s*](?:[^*\n]*[^\s*])?)\*($|[^\w*])`)
-	jiraWikiDelete        = regexp.MustCompile(`(^|[\s(])-([^\s-](?:[^-\n]*[^\s-])?)-($|[\s).,;:!?])`)
+	jiraWikiImage          = regexp.MustCompile(`!([^!\s|][^!|\n]*?)(?:\|[^!\n]*)?!`)
+	jiraWikiImageExtension = regexp.MustCompile(`(?i)\.(png|jpe?g|gif|bmp|webp|svg)$`)
+	jiraWikiCitation       = regexp.MustCompile(`(^|[^\w?])\?\?([^\s?](?:[^\n]*?[^\s?])?)\?\?($|[^\w?])`)
+	jiraWikiSuper          = regexp.MustCompile(`(^|[^\^])\^([^\s^]+)\^($|[^\^])`)
+	jiraWikiSub            = regexp.MustCompile(`(^|[^~])~([^\s~]+)~($|[^~])`)
+	jiraWikiQuoteBlock     = regexp.MustCompile(`(?s)\{quote\}(.*?)\{quote\}`)
+	jiraWikiPanel          = regexp.MustCompile(`\{panel(?::[^}]*)?\}`)
+	jiraWikiRule           = regexp.MustCompile(`^\s*-{4,}\s*$`)
+	jiraWikiAutolink       = regexp.MustCompile(`(?i)\[((?:https?|ftp)://[^\[\]\s|]+|mailto:[^\[\]\s|]+)\]`)
+	jiraWikiInsert         = regexp.MustCompile(`(^|[^\w+])\+([^\s+](?:[^+\n]*[^\s+])?)\+($|[^\w+])`)
+	jiraWikiTableEdge      = regexp.MustCompile(`^\|\|?|\|\|?$`)
+	jiraWikiCellSeparator  = regexp.MustCompile(`\|\|?`)
+	jiraWikiHeading        = regexp.MustCompile(`^\s*h([1-6])\.\s+(.*)$`)
+	jiraWikiQuote          = regexp.MustCompile(`^\s*bq\.\s+(.*)$`)
+	jiraWikiList           = regexp.MustCompile(`^\s*([*#]+|-)\s+(.*)$`)
+	jiraWikiLink           = regexp.MustCompile(`\[([^\[\]|\n]*)\|([^\[\]\n]+)\]`)
+	jiraWikiMention        = regexp.MustCompile(`\[~([^\[\]\n]+)\]`)
+	jiraWikiCode           = regexp.MustCompile(`(?s)\{code(?::([^}]*))?\}(.*?)\{code\}`)
+	jiraWikiNoFormat       = regexp.MustCompile(`(?s)\{noformat(?::[^}]*)?\}(.*?)\{noformat\}`)
+	jiraWikiInlineCode     = regexp.MustCompile(`\{\{([^\n]*?)\}\}`)
+	jiraWikiColor          = regexp.MustCompile(`\{(?:color(?::[^}]*)?|anchor:[^}]*)\}`)
+	jiraWikiLanguage       = regexp.MustCompile(`^[A-Za-z0-9_+#.-]+$`)
+	jiraWikiTicks          = regexp.MustCompile(`[\x60]+`)
+	jiraWikiToken          = regexp.MustCompile(`\x00(\d+)\x00`)
+	jiraWikiBreak          = regexp.MustCompile(`[ \t]*\\\\[ \t]*`)
+	jiraWikiBlank          = regexp.MustCompile(`\n{3,}`)
+	jiraWikiBold           = regexp.MustCompile(`(^|[^\w*])\*([^\s*](?:[^*\n]*[^\s*])?)\*($|[^\w*])`)
+	jiraWikiDelete         = regexp.MustCompile(`(^|[\s(])-([^\s-](?:[^-\n]*[^\s-])?)-($|[\s).,;:!?])`)
 )
 
 func jiraWikiMarkdown(text string) string {
@@ -99,8 +104,20 @@ func jiraWikiMarkdown(text string) string {
 			return keep("[" + label + "](" + target + ")")
 		})
 	}
+	images := func(line string) string {
+		return jiraWikiImage.ReplaceAllStringFunc(line, func(match string) string {
+			source := strings.TrimSpace(jiraWikiImage.FindStringSubmatch(match)[1])
+			lower := strings.ToLower(source)
+			web := strings.HasPrefix(lower, "https://") || strings.HasPrefix(lower, "http://")
+			if !web && (strings.Contains(source, ":") || strings.HasPrefix(source, "//") || !jiraWikiImageExtension.MatchString(source)) {
+				return match
+			}
+			name := source[strings.LastIndex(source, "/")+1:]
+			return keep("![" + name + "](" + source + ")")
+		})
+	}
 	inline := func(line string) string {
-		line = links(line)
+		line = images(links(line))
 		line = jiraWikiAutolink.ReplaceAllStringFunc(line, func(match string) string {
 			url := match[1 : len(match)-1]
 			if strings.HasPrefix(strings.ToLower(url), "mailto:") {
@@ -110,6 +127,9 @@ func jiraWikiMarkdown(text string) string {
 		})
 		line = jiraWikiMention.ReplaceAllString(line, "@${1}")
 		line = jiraWikiColor.ReplaceAllString(line, "")
+		line = jiraWikiCitation.ReplaceAllString(line, "${1}<cite>${2}</cite>${3}")
+		line = jiraWikiSuper.ReplaceAllString(line, "${1}<sup>${2}</sup>${3}")
+		line = jiraWikiSub.ReplaceAllString(line, "${1}<sub>${2}</sub>${3}")
 		for range 2 {
 			line = jiraWikiBold.ReplaceAllString(line, "${1}**${2}**${3}")
 			line = jiraWikiDelete.ReplaceAllString(line, "${1}~~${2}~~${3}")
@@ -150,7 +170,7 @@ func jiraWikiMarkdown(text string) string {
 			if len(table) == 0 {
 				header = strings.HasPrefix(trimmed, "||")
 			}
-			cells := jiraWikiCellSeparator.Split(jiraWikiTableEdge.ReplaceAllString(links(trimmed), ""), -1)
+			cells := jiraWikiCellSeparator.Split(jiraWikiTableEdge.ReplaceAllString(images(links(trimmed)), ""), -1)
 			for index, cell := range cells {
 				cell = strings.ReplaceAll(inline(strings.TrimSpace(cell)), "|", "\\|")
 				cells[index] = jiraWikiToken.ReplaceAllStringFunc(cell, func(token string) string {

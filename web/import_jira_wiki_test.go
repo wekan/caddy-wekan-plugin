@@ -51,3 +51,11 @@ func TestJiraWikiBlocksAndAutolinks(t *testing.T) {
 		t.Errorf("converted text = %q, want %q", got, want)
 	}
 }
+
+func TestJiraWikiImagesAndInlineEffects(t *testing.T) {
+	input := "??quoted?? x^2^ H~2~O\n\n|| Diagram ||\n| !diagram.png|thumbnail! |\n\n!https://example.test/photo.jpg! !custom:local.png!"
+	want := "<cite>quoted</cite> x<sup>2</sup> H<sub>2</sub>O\n\n| Diagram |\n| --- |\n| ![diagram.png](diagram.png) |\n\n![photo.jpg](https://example.test/photo.jpg) !custom:local.png!"
+	if got := jiraWikiMarkdown(input); got != want {
+		t.Errorf("converted text = %q, want %q", got, want)
+	}
+}
