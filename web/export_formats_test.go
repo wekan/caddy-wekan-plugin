@@ -921,3 +921,50 @@ func TestObsidianExportPriorityAndMultilineField(t *testing.T) {
 		t.Fatalf("unexpected priority or field layout: %s", raw)
 	}
 }
+
+func TestTasksOrgExportCustomFields(t *testing.T) {
+	w := newTestWeKan(t)
+	w.seedUser(t, "ann", "pw")
+	admin := login(t, w, "ann")
+	board := newRESTBoard(t, w, admin, "Tasks.org fields")
+	ctx := context.Background()
+	var values bson.A
+	for _, field := range []struct {
+		name, kind string
+		value      any
+	}{
+		{"Priority", "text", "High"},
+		{"Estimate (hours)", "number", 1.25},
+	} {
+		id := randomID()
+		if _, err := w.db.Collection("customFields").InsertOne(ctx, bson.M{
+			"_id": id, "name": field.name, "type": field.kind, "boardIds": bson.A{board.ID},
+		}); err != nil {
+			t.Fatal(err)
+		}
+		values = append(values, bson.M{"_id": id, "value": field.value})
+	}
+	if _, err := w.db.Collection("cards").UpdateOne(ctx, bson.M{"_id": board.Card},
+		bson.M{"$set": bson.M{"customFields": values}}); err != nil {
+		t.Fatal(err)
+	}
+	for _, fields := range []string{"custom-fields", "description"} {
+		var backup struct {
+			Data struct {
+				Tasks []struct{ Task map[string]any }
+			}
+		}
+		path := w.srv.URL + "/api/boards/" + board.ID + "/export/tasksorg?fields=" + fields
+		if status := call(t, "GET", path, admin, "", &backup); status != 200 || len(backup.Data.Tasks) != 1 {
+			t.Fatalf("fields=%s: HTTP %d, backup %+v", fields, status, backup)
+		}
+		task := backup.Data.Tasks[0].Task
+		if fields == "custom-fields" {
+			if task["priority"] != float64(0) || task["estimatedSeconds"] != float64(4500) {
+				t.Fatalf("custom fields mapped incorrectly: %v", task)
+			}
+		} else if task["priority"] != nil || task["estimatedSeconds"] != nil {
+			t.Fatalf("unselected fields were exported: %v", task)
+		}
+	}
+}

@@ -2,6 +2,7 @@ package web
 
 import (
 	"math"
+	"slices"
 	"strconv"
 	"strings"
 	"time"
@@ -151,6 +152,11 @@ func formatTasksOrgBackup(d extBoard, now time.Time) any {
 		}
 		task := jsObject{}
 		task.set("title", title)
+		if priority, ok := jsGet(i.CustomFields, "Priority").(string); ok {
+			if index := slices.Index(tasksorgPriority, priority); index >= 0 {
+				task.set("priority", index)
+			}
+		}
 		if v := tasksorgMillis(i.DueAt, true); v != 0 {
 			task.set("dueDate", v)
 		}
@@ -164,6 +170,11 @@ func formatTasksOrgBackup(d extBoard, now time.Time) any {
 		}
 		if i.Description != "" {
 			task.set("notes", i.Description)
+		}
+		if hours, ok := jsToNumber(cdString(jsGet(i.CustomFields, "Estimate (hours)"))); ok && hours > 0 {
+			if seconds := hours * 3600; !math.IsInf(seconds, 0) {
+				task.set("estimatedSeconds", math.Round(seconds))
+			}
 		}
 		if i.SpentTime > 0 {
 			task.set("elapsedSeconds", int64(math.Round(i.SpentTime*3600)))
