@@ -87,3 +87,28 @@ func TestJiraImportWatchersAffectedVersionsAndVotes(t *testing.T) {
 		}
 	}
 }
+
+func TestJiraImportRemoteLinks(t *testing.T) {
+	source, err := decodeJS([]byte(`{"issues":[
+		{"key":"P-1","fields":{"description":"h2. References"},"remotelinks":[
+			{"object":{"title":"Read [guide]\nnow","url":"https://example.test/guide(one)"}},
+			{"object":{"url":"javascript:ignored"}}
+		]},
+		{"key":"P-2","fields":{},"remoteLinks":[{"object":{"url":"http://example.test/"}}]}
+	]}`))
+	if err != nil {
+		t.Fatal(err)
+	}
+	doc, err := parseJira(source)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for index, want := range []string{
+		"## References\n\n**Links**\n\n- [Read \\[guide\\] now](https://example.test/guide%28one%29)",
+		"**Links**\n\n- [http://example.test/](http://example.test/)",
+	} {
+		if got := jsGet(importTasks(doc)[index], "description"); got != want {
+			t.Errorf("issue %d: description = %q, want %q", index, got, want)
+		}
+	}
+}

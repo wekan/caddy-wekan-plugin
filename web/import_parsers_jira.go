@@ -70,6 +70,34 @@ func jiraWatcherKeys(issue, fields any) []any {
 	return jsUniq(keys)
 }
 
+func jiraDescriptionWithLinks(issue, fields any, markdown bool) string {
+	description := jiraDescription(jsGet(fields, "description"), markdown)
+	rows, ok := jsGet(issue, "remotelinks").([]any)
+	if !ok {
+		rows, _ = jsGet(issue, "remoteLinks").([]any)
+	}
+	var links []string
+	for _, row := range rows {
+		object := jsGet(row, "object")
+		url := strings.TrimSpace(strOf(jsGet(object, "url")))
+		if !httpURL.MatchString(url) {
+			continue
+		}
+		title := strings.TrimSpace(strings.NewReplacer("\n", " ", "\r", " ").Replace(strOf(jsGet(object, "title"))))
+		if title == "" {
+			title = url
+		}
+		links = append(links, "- "+markdownLinkText(title, url))
+	}
+	if len(links) == 0 {
+		return description
+	}
+	if description != "" {
+		description += "\n\n"
+	}
+	return description + "**Links**\n\n" + strings.Join(links, "\n")
+}
+
 func jiraImportDate(value any) any {
 	if text, ok := value.(string); ok {
 		if date, err := time.Parse("2006-01-02T15:04:05.999999999-0700", text); err == nil {
@@ -402,7 +430,7 @@ func parseJira(data any) (jsObject, error) {
 		task.set("externalId", key)
 		task.set("ref", ref)
 		task.set("title", jsOr(title, "Imported issue"))
-		task.set("description", jiraDescription(jsGet(fields, "description"), markdown))
+		task.set("description", jiraDescriptionWithLinks(issue, fields, markdown))
 		task.set("column_name", column)
 		task.set("swimlane_name", "Default")
 		for _, date := range [][2]string{{"duedate", "date_due"}, {"created", "date_creation"}, {"updated", "date_modification"}, {"resolutiondate", "date_end"}} {
