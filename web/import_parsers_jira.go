@@ -12,7 +12,7 @@ import (
 
 func init() { importParsers["jira"] = parseJira }
 
-func jiraDescription(value any) string {
+func jiraDescription(value any, markdown bool) string {
 	var out strings.Builder
 	var walk func(any, int)
 	walk = func(node any, depth int) {
@@ -43,7 +43,10 @@ func jiraDescription(value any) string {
 		}
 	}
 	if text, ok := value.(string); ok {
-		return text
+		if markdown {
+			return text
+		}
+		return jiraWikiMarkdown(text)
 	}
 	walk(value, 0)
 	return strings.TrimRight(out.String(), "\n")
@@ -58,12 +61,12 @@ func jiraImportDate(value any) any {
 	return value
 }
 
-func jiraImportComments(fields any) ([]any, bool) {
+func jiraImportComments(fields any, markdown bool) ([]any, bool) {
 	commentPage := jsGet(fields, "comment")
 	items, _ := jsGet(commentPage, "comments").([]any)
 	comments := []any{}
 	for _, item := range items {
-		text := jiraDescription(jsGet(item, "body"))
+		text := jiraDescription(jsGet(item, "body"), markdown)
 		if strings.TrimSpace(text) == "" {
 			continue
 		}
@@ -217,6 +220,7 @@ func parseJira(data any) (jsObject, error) {
 	if !ok {
 		return nil, errors.New("invalid Jira issue export")
 	}
+	markdown := jsGet(data, "wekanTextFormat") == "markdown"
 	estimate, err := jiraImportEstimate(data)
 	if err != nil {
 		return nil, err
@@ -364,7 +368,7 @@ func parseJira(data any) (jsObject, error) {
 		task.set("externalId", key)
 		task.set("ref", ref)
 		task.set("title", jsOr(title, "Imported issue"))
-		task.set("description", jiraDescription(jsGet(fields, "description")))
+		task.set("description", jiraDescription(jsGet(fields, "description"), markdown))
 		task.set("column_name", column)
 		task.set("swimlane_name", "Default")
 		for _, date := range [][2]string{{"duedate", "date_due"}, {"created", "date_creation"}, {"updated", "date_modification"}, {"resolutiondate", "date_end"}} {
@@ -502,7 +506,7 @@ func parseJira(data any) (jsObject, error) {
 		if len(attachments) > 0 {
 			task.set("attachments", attachments)
 		}
-		comments, incomplete := jiraImportComments(fields)
+		comments, incomplete := jiraImportComments(fields, markdown)
 		if len(comments) > 0 {
 			task.set("comments", comments)
 		}
