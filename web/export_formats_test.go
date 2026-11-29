@@ -1385,3 +1385,41 @@ func TestGitLabTimeStatsRoundTrip(t *testing.T) {
 		t.Fatalf("imported time stats: %v", task)
 	}
 }
+
+func TestGitHubLikeExportTimeEstimateSelection(t *testing.T) {
+	w := newTestWeKan(t)
+	w.seedUser(t, "ann", "pw")
+	token := login(t, w, "ann")
+	board := newRESTBoard(t, w, token, "Issue export estimate")
+	ctx := context.Background()
+	id := randomID()
+	if _, err := w.db.Collection("customFields").InsertOne(ctx, bson.M{
+		"_id": id, "name": "Time estimate (hours)", "type": "number", "boardIds": bson.A{board.ID},
+	}); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := w.db.Collection("cards").UpdateOne(ctx, bson.M{"_id": board.Card}, bson.M{
+		"$set": bson.M{"customFields": bson.A{bson.M{"_id": id, "value": 2.5}}},
+	}); err != nil {
+		t.Fatal(err)
+	}
+	for _, format := range []string{"github", "gitea", "forgejo"} {
+		for fields, want := range map[string]any{"custom-fields": float64(9000), "dates": nil} {
+			req, err := http.NewRequest("GET", w.srv.URL+"/api/boards/"+board.ID+"/export/"+format+"?fields="+fields, nil)
+			if err != nil {
+				t.Fatal(err)
+			}
+			req.Header.Set("Authorization", "Bearer "+token)
+			res, err := testClient.Do(req)
+			if err != nil {
+				t.Fatal(err)
+			}
+			var issues []map[string]any
+			err = json.NewDecoder(res.Body).Decode(&issues)
+			res.Body.Close()
+			if res.StatusCode != 200 || err != nil || len(issues) != 1 || issues[0]["time_estimate"] != want {
+				t.Fatalf("%s export with %s: status %d, issues %v, decode %v", format, fields, res.StatusCode, issues, err)
+			}
+		}
+	}
+}

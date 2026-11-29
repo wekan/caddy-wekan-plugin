@@ -479,7 +479,7 @@ func formatGithubLike(d extBoard) any {
 		if closed && i.EndAt != "" {
 			issue.set("closed_at", i.EndAt)
 		}
-		if estimate, err := strconv.ParseFloat(fmt.Sprint(jsGet(i.CustomFields, "Time estimate (hours)")), 64); err == nil && estimate > 0 && estimate <= 2501999792983 {
+		if estimate := externalPositiveField(i, "Time estimate (hours)"); estimate > 0 && estimate <= 9007199254740991.0/3600 {
 			issue.set("time_estimate", jsRound(estimate*3600))
 		}
 		comments := []jsObject{}
