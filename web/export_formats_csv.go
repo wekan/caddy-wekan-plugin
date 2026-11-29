@@ -316,6 +316,10 @@ func formatLinearCsv(d extBoard) string {
 		}
 		estimate := ""
 		if raw := jsGet(fields, "Estimate"); raw != nil && raw != "" {
+			switch raw.(type) {
+			case int, int32, int64:
+				raw = cdString(raw)
+			}
 			if number, ok := jsToNumber(raw); ok && !isInf(number) {
 				estimate = jsStr(raw)
 			}
