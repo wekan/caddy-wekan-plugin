@@ -296,7 +296,10 @@ func (s *Server) notificationHTML(ctx context.Context, u *User, a bson.M, lang s
 	if params["checklist"] == "" {
 		params["checklist"] = s.titleOfID(ctx, "checklists", docString(a, "checklistId"))
 	}
-	params["checklistItem"] = s.titleOfID(ctx, "checklistItems", docString(a, "checklistItemId"))
+	params["checklistItem"] = docString(a, "checklistItemName")
+	if params["checklistItem"] == "" {
+		params["checklistItem"] = s.titleOfID(ctx, "checklistItems", docString(a, "checklistItemId"))
+	}
 	params["attachment"] = docString(a, "attachmentName")
 	if id := docString(a, "commentId"); validID(id) {
 		var c struct {

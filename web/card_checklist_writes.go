@@ -311,7 +311,7 @@ func (s *Server) checklistItemTitlePage(w http.ResponseWriter, r *http.Request, 
 }
 
 // deleteChecklistItemPage is checklistItemDeletePopup's ChecklistItems.remove:
-// no activity (itemRemover, #1598 keeps the item's checked trail).
+// with the removedChecklistItem activity, preserving the checked trail.
 func (s *Server) deleteChecklistItemPage(w http.ResponseWriter, r *http.Request, u *User) {
 	b, c, cl, ok := s.checklistTarget(w, r, u, true)
 	if !ok {
@@ -325,9 +325,16 @@ func (s *Server) deleteChecklistItemPage(w http.ResponseWriter, r *http.Request,
 	if !ok {
 		return
 	}
-	if _, err := s.deleteOneRecorded(r.Context(), u.ID, "checklistItem", bson.M{"_id": eq(docString(it, "_id"))}); err != nil {
+	itemID := docString(it, "_id")
+	result, err := s.deleteOneRecorded(r.Context(), u.ID, "checklistItem", bson.M{"_id": eq(itemID), "cardId": eq(c.ID), "checklistId": eq(docString(cl, "_id"))})
+	if err != nil {
 		http.Error(w, err.Error(), http.StatusInternalServerError)
 		return
+	}
+	if result.DeletedCount > 0 {
+		s.activity(r.Context(), u.ID, "removedChecklistItem", bson.M{"boardId": b.ID, "cardId": c.ID,
+			"listId": c.ListID, "swimlaneId": c.SwimlaneID, "checklistId": docString(cl, "_id"),
+			"checklistItemId": itemID, "checklistItemName": docString(it, "title")})
 	}
 	s.backToCard(w, r, b, c)
 }
