@@ -52,7 +52,11 @@ func (s *Server) softRemoveList(ctx context.Context, u *User, list bson.M) strin
 	listID, boardID := docString(list, "_id"), docString(list, "boardId")
 	_, _ = s.db.Collection("cards").UpdateMany(ctx, bson.M{"listId": eq(listID), "boardId": eq(boardID), "deletedAt": nil},
 		bson.M{"$set": softDeleteSet(u.ID, batch, at)})
-	_, _ = s.db.Collection("lists").UpdateOne(ctx, bson.M{"_id": eq(listID)}, bson.M{"$set": softDeleteSet(u.ID, batch, at)})
+	res, err := s.db.Collection("lists").UpdateOne(ctx, bson.M{"_id": eq(listID), "boardId": eq(boardID), "deletedAt": nil},
+		bson.M{"$set": softDeleteSet(u.ID, batch, at)})
+	if err == nil && res.ModifiedCount > 0 {
+		s.activity(ctx, u.ID, "removeList", bson.M{"boardId": boardID, "listId": listID, "title": list["title"]})
+	}
 	s.recordHistory(ctx, historyChange{BoardID: boardID, SwimlaneID: list["swimlaneId"], ListID: listID, EntityType: "list", EntityID: listID,
 		Group: "lifecycle", ChangeType: "removed", PreviousContent: map[string]any{"deleted": false, "deleteBatchId": batch},
 		NewContent: map[string]any{"deleted": true, "deletedAt": at, "deleteBatchId": batch}, UserID: u.ID, BatchID: batch})

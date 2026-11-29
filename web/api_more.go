@@ -211,9 +211,17 @@ func (s *Server) apiDelete(coll string) apiHandler {
 			apiError(w, http.StatusInternalServerError, err.Error())
 			return
 		}
-		if _, err := s.db.Collection(coll).DeleteOne(r.Context(), bson.M{"_id": doc["_id"]}); err != nil {
+		res, err := s.db.Collection(coll).DeleteOne(r.Context(), bson.M{"_id": doc["_id"], "boardId": b.ID})
+		if err != nil {
 			apiError(w, http.StatusInternalServerError, err.Error())
 			return
+		}
+		if res.DeletedCount > 0 {
+			kind := "removeList"
+			if coll == "swimlanes" {
+				kind = "removeSwimlane"
+			}
+			s.activity(r.Context(), u.ID, kind, bson.M{"boardId": b.ID, field: doc["_id"], "title": doc["title"]})
 		}
 		s.hub.publishFrom(b.ID, "board-changed", r.Header.Get("X-Weddy-Page"))
 		writeJSON(w, http.StatusOK, map[string]any{"_id": doc["_id"]})

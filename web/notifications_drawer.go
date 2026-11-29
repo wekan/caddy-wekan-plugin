@@ -269,6 +269,17 @@ func (s *Server) notificationHTML(ctx context.Context, u *User, a bson.M, lang s
 	}
 	params["list"] = s.titleOfID(ctx, "lists", docString(a, "listId"))
 	params["swimlane"] = s.titleOfID(ctx, "swimlanes", docString(a, "swimlaneId"))
+	switch docString(a, "activityType") {
+	case "removeList":
+		if title := docString(a, "title"); title != "" {
+			params["list"] = title
+		}
+	case "removeSwimlane":
+		if title := docString(a, "title"); title != "" {
+			params["swimlane"] = title
+		}
+	}
+
 	// The rest of WeKan's params (server/models/activities.js).
 	params["oldList"] = s.titleOfID(ctx, "lists", docString(a, "oldListId"))
 	params["oldSwimlane"] = s.titleOfID(ctx, "swimlanes", docString(a, "oldSwimlaneId"))
