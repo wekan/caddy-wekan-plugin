@@ -3560,6 +3560,22 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     event.preventDefault();
     openPopOver('card-actions');
   });
+  up.on('click', '.js-pop-over .js-toggle-show-list-on-minicard', function (event, button) {
+    event.preventDefault();
+    var enabled = button.getAttribute('aria-checked') !== 'true';
+    button.disabled = true;
+    callAsync('/cards/update', { _id: button.dataset.card }, { $set: { showListOnMinicard: enabled } })
+      .then(function (count) {
+        if (count === 1) {
+          closePopOvers();
+          return rerenderPage();
+        }
+        button.disabled = false;
+      }).catch(function (err) {
+        button.disabled = false;
+        window.alert(err.message || String(err));
+      });
+  });
   up.on('click', '.js-pop-over a.js-move-card', function (event) {
     event.preventDefault();
     openPopOver('move-card');

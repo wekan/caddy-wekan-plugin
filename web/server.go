@@ -1240,6 +1240,25 @@ func (s *Server) boardPage(w http.ResponseWriter, r *http.Request, u *User) {
 			_ = s.db.Collection("boards").FindOne(r.Context(), bson.M{"_id": eq(b.ID)}).Decode(&rawBoard)
 			data["CardDates"] = orderCardDates(s.cardDates(r.Context(), b.ID, rawCard), rawBoard)
 			fillCardExtras(&c, rawCard)
+			if b.WritableIn(r.Context(), s, u, "write", &c) {
+				targetID, shown := c.ID, c.minicardListRequested
+				switch c.Type {
+				case "cardType-linkedCard":
+					targetID = ""
+					if id := docString(rawCard, "linkedId"); validID(id) {
+						var target Card
+						if s.db.Collection("cards").FindOne(r.Context(), bson.M{"_id": eq(id), "deletedAt": nil, "archived": bson.M{"$ne": true}}).Decode(&target) == nil {
+							if sourceBoard, err := s.boardFor(r.Context(), target.BoardID, u); err == nil && sourceBoard.WritableIn(r.Context(), s, u, "write", &target) {
+								s.fillCardsExtras(r.Context(), []*Card{&target})
+								targetID, shown = target.ID, target.minicardListRequested
+							}
+						}
+					}
+				case "cardType-linkedBoard":
+					targetID = ""
+				}
+				data["MinicardListPreferenceCard"], data["MinicardListPreferenceShown"] = targetID, shown
+			}
 			data["CardSides"] = s.sidesOfOpenedCard(r.Context(), b, &c, u)
 			data["CanSetDates"] = s.canSetCardDates(r.Context(), b, u, &c)
 			// cardFieldSectionDescription: shown to an editor always, to anyone

@@ -1016,6 +1016,11 @@
             a.js-copy-card-link(href="#", data-path="/b/{{.Board.ID}}/{{.Board.Slug}}/{{.Card.ID}}")
               i.fa.fa-link
               |  {{t $.L "copy-card-link-to-clipboard"}}
+          if .MinicardListPreferenceCard
+            li
+              button.js-toggle-show-list-on-minicard(type="button", role="checkbox", aria-checked="{{.MinicardListPreferenceShown}}", data-card="{{.MinicardListPreferenceCard}}")
+                i.fa(class="{{if .MinicardListPreferenceShown}}fa-check-square-o{{else}}fa-square-o{{end}}", aria-hidden="true")
+                |  {{t $.L `show-list-on-minicard`}}
           li
             a.js-move-card(href="#")
               i.fa.fa-arrow-right
