@@ -720,9 +720,10 @@ func (s *Server) toggleCardLabelPage(w http.ResponseWriter, r *http.Request, u *
 		return
 	}
 	id, label := r.PathValue("card"), r.PathValue("label")
+	labelIndex := slices.IndexFunc(b.Labels, func(l Label) bool { return l.ID == label })
 	var c Card
 	if !validID(id) || s.db.Collection("cards").FindOne(r.Context(), bson.M{"_id": eq(id), "boardId": b.ID}).Decode(&c) != nil ||
-		!slices.ContainsFunc(b.Labels, func(l Label) bool { return l.ID == label }) {
+		labelIndex < 0 {
 		http.Error(w, "not found", http.StatusNotFound)
 		return
 	}
@@ -738,7 +739,11 @@ func (s *Server) toggleCardLabelPage(w http.ResponseWriter, r *http.Request, u *
 		http.Error(w, err.Error(), http.StatusInternalServerError)
 		return
 	}
-	s.activity(r.Context(), u.ID, kind, bson.M{"boardId": b.ID, "cardId": c.ID, "labelId": label, "listId": c.ListID, "swimlaneId": c.SwimlaneID})
+	name := b.Labels[labelIndex].Name
+	if name == "" {
+		name = b.Labels[labelIndex].Color
+	}
+	s.activity(r.Context(), u.ID, kind, bson.M{"boardId": b.ID, "cardId": c.ID, "labelId": label, "labelName": name, "listId": c.ListID, "swimlaneId": c.SwimlaneID})
 	s.hub.publishFrom(b.ID, "board-changed", r.Header.Get("X-Weddy-Page"))
 	http.Redirect(w, r, "/b/"+b.ID+"/"+b.Slug+"/"+c.ID, http.StatusSeeOther)
 }

@@ -334,7 +334,8 @@ func (s *Server) notificationHTML(ctx context.Context, u *User, a bson.M, lang s
 			}
 		}
 	}
-	if id := docString(a, "labelId"); id != "" {
+	params["label"] = docString(a, "labelName")
+	if id := docString(a, "labelId"); params["label"] == "" && id != "" {
 		var b Board
 		if s.db.Collection("boards").FindOne(ctx, bson.M{"_id": eq(docString(a, "boardId"))}).Decode(&b) == nil {
 			for _, l := range b.Labels {
