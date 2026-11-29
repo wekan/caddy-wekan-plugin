@@ -56,6 +56,7 @@ type minicardDependencyCard struct {
 	Assigners    any      `bson:"assigners"`
 	SpentHours   any      `bson:"spentTime"`
 	Overtime     any      `bson:"isOvertime"`
+	Stickers     any      `bson:"stickers"`
 	Poker        any      `bson:"poker"`
 	Vote         any      `bson:"vote"`
 	Dependencies any      `bson:"cardDependencies"`
@@ -92,7 +93,7 @@ func (s *Server) minicardDependencyCards(ctx context.Context, ids bson.A) map[st
 		return cards
 	}
 	cur, err := s.db.Collection("cards").Find(ctx, bson.M{"_id": dbIn(ids), "archived": bson.M{"$ne": true}, "deletedAt": nil},
-		options.Find().SetProjection(bson.M{"boardId": 1, "swimlaneId": 1, "labelIds": 1, "assignees": 1, "cardNumber": 1, "userId": 1, "requestedBy": 1, "requesters": 1, "assignedBy": 1, "assigners": 1, "spentTime": 1, "isOvertime": 1, "vote": 1, "poker": 1, "cardDependencies": 1}))
+		options.Find().SetProjection(bson.M{"boardId": 1, "swimlaneId": 1, "labelIds": 1, "assignees": 1, "cardNumber": 1, "userId": 1, "requestedBy": 1, "requesters": 1, "assignedBy": 1, "assigners": 1, "spentTime": 1, "isOvertime": 1, "vote": 1, "poker": 1, "stickers": 1, "cardDependencies": 1}))
 	if err != nil {
 		return cards
 	}
@@ -132,7 +133,7 @@ func minicardBoardPeople(board *Board, value any) []string {
 
 type minicardSourceSettings struct {
 	dependencies, number, creator, attachments, attachmentCount, spentTime, assignedBy, requestedBy, commentCount, swimlaneName bool
-	linkedCard, labels, labelsAbove, labelText, customFields, vote, poker                                                       bool
+	linkedCard, labels, labelsAbove, labelText, customFields, vote, poker, stickers                                             bool
 	dateFormat                                                                                                                  string
 }
 
@@ -168,7 +169,7 @@ func (s *Server) annotateMinicardSources(ctx context.Context, board *Board, view
 		input := cardDeps{board, card.minicardDepsRaw}
 		number := card.CardNumber
 		creator := card.UserID
-		vote, poker := card.minicardVoteRaw, card.minicardPokerRaw
+		vote, poker, stickers := card.minicardVoteRaw, card.minicardPokerRaw, card.minicardStickersRaw
 		requestedBy, requesters := card.RequestedBy, card.minicardRequestersRaw
 		assignedBy, assigners := card.minicardAssignedByRaw, card.minicardAssignersRaw
 		sourceID := card.ID
@@ -188,7 +189,7 @@ func (s *Server) annotateMinicardSources(ctx context.Context, board *Board, view
 			input = cardDeps{sourceBoard, normalizeDependencies(source.Dependencies)}
 			number = source.CardNumber
 			creator = source.CreatorID
-			vote, poker = source.Vote, source.Poker
+			vote, poker, stickers = source.Vote, source.Poker, source.Stickers
 			assignedBy, _ = source.AssignedBy.(string)
 			assigners = source.Assigners
 			requestedBy, _ = source.RequestedBy.(string)
@@ -228,6 +229,9 @@ func (s *Server) annotateMinicardSources(ctx context.Context, board *Board, view
 		if show.requestedBy {
 			card.MinicardRequestedBy = requestedBy
 			card.minicardRequesterIDs = minicardBoardPeople(input.board, requesters)
+		}
+		if show.stickers {
+			card.MinicardStickers = minicardStickersOf(stickers)
 		}
 		if show.poker {
 			card.MinicardPoker = minicardPokerOf(poker, viewer.ID, time.Now())
@@ -316,4 +320,29 @@ func (s *Server) annotateMinicardSwimlanes(ctx context.Context, sources map[mini
 			card.MinicardSwimlaneName = lane.Title
 		}
 	}
+}
+
+type minicardSticker struct {
+	Icon, Name, Highlight string
+}
+
+func minicardStickersOf(raw any) []minicardSticker {
+	items, _ := raw.(bson.A)
+	var out []minicardSticker
+	for _, item := range items {
+		fields := asM(item)
+		icon := docString(fields, "icon")
+		if !dependencyIcon.MatchString(icon) {
+			continue
+		}
+		sticker := minicardSticker{Icon: icon, Name: docString(fields, "name")}
+		if sticker.Name == "" {
+			sticker.Name = icon
+		}
+		if highlight := docString(fields, "highlight"); dependencyIcon.MatchString(highlight) {
+			sticker.Highlight = highlight
+		}
+		out = append(out, sticker)
+	}
+	return out
 }

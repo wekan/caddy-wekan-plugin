@@ -478,6 +478,8 @@ type Card struct {
 	DueAt                             *time.Time          `bson:"-" json:"-"`
 	EndAt                             *time.Time          `bson:"-" json:"-"`
 	MinicardLinkURL, MinicardLinkIcon string              `bson:"-" json:"-"`
+	minicardStickersRaw               any                 `bson:"-" json:"-"`
+	MinicardStickers                  []minicardSticker   `bson:"-" json:"-"`
 	minicardPokerRaw                  any                 `bson:"-" json:"-"`
 	MinicardPoker                     *minicardPokerBadge `bson:"-" json:"-"`
 	minicardVoteRaw                   any                 `bson:"-" json:"-"`

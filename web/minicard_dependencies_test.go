@@ -77,7 +77,7 @@ func TestMinicardNumberUsesReadableSource(t *testing.T) {
 	set("boards", source.ID, bson.M{"key": "SRC"})
 	set("swimlanes", source.Swimlane, bson.M{"title": "Source lane"})
 	set("swimlanes", inbox.Swimlane, bson.M{"title": "Local lane"})
-	set("cards", source.Card, bson.M{"vote": bson.M{"question": "Source vote", "positive": bson.A{ann.ID}, "negative": bson.A{bob.ID}}, "requestedBy": "Source requester", "requesters": bson.A{ann.ID, bob.ID, ann.ID}, "assignedBy": "Source assigner", "assigners": bson.A{ann.ID, bob.ID, ann.ID}, "cardNumber": 8, "userId": bob.ID, "spentTime": 25.5, "isOvertime": true})
+	set("cards", source.Card, bson.M{"stickers": bson.A{bson.M{"icon": "star", "name": "<Review>", "highlight": "green"}, bson.M{"icon": "bad icon", "name": "Invalid sticker"}}, "vote": bson.M{"question": "Source vote", "positive": bson.A{ann.ID}, "negative": bson.A{bob.ID}}, "requestedBy": "Source requester", "requesters": bson.A{ann.ID, bob.ID, ann.ID}, "assignedBy": "Source assigner", "assigners": bson.A{ann.ID, bob.ID, ann.ID}, "cardNumber": 8, "userId": bob.ID, "spentTime": 25.5, "isOvertime": true})
 	set("cards", inbox.Card, bson.M{"requestedBy": "<Local requester>", "assignedBy": "<Local assigner>", "cardNumber": 21, "userId": ann.ID, "spentTime": 0.5})
 	set("users", bob.ID, bson.M{"profile.avatarUrl": "/cdn/storage/avatars/test.png"})
 	linked := randomID()
@@ -95,6 +95,10 @@ func TestMinicardNumberUsesReadableSource(t *testing.T) {
 	_, html := get(t, annClient, url)
 	if !strings.Contains(html, `class="js-linked-link" href="/b/`+source.ID+`/source/`+source.Card+`"`) {
 		t.Fatal("the linked minicard should link to the readable source")
+	}
+	if !strings.Contains(html, `minicard-sticker" title="&lt;Review&gt;"`) ||
+		!strings.Contains(html, "fa-star sticker-green") || strings.Contains(html, "Invalid sticker") {
+		t.Fatal("expected only the valid sticker from the readable source")
 	}
 	if !strings.Contains(html, `minicard-vote" title="Source vote"`) ||
 		!strings.Contains(html, `badge-icon text-green"><i class="fa fa-thumbs-up"`) {
@@ -153,6 +157,9 @@ func TestMinicardNumberUsesReadableSource(t *testing.T) {
 		t.Fatal("the link should show the first five live source attachment names as escaped text")
 	}
 	_, html = get(t, bobClient, url)
+	if strings.Contains(html, "minicard-stickers") {
+		t.Fatal("a private source should not expose stickers")
+	}
 	if strings.Contains(html, "minicard-vote") {
 		t.Fatal("a private source should not expose its vote")
 	}
@@ -180,9 +187,9 @@ func TestMinicardNumberUsesReadableSource(t *testing.T) {
 	if !strings.Contains(html, `class="card-number">#21`) || strings.Contains(html, "SRC-8") || strings.Contains(html, "#99") {
 		t.Fatal("a private source and the linked card's local number should stay hidden")
 	}
-	set("boards", inbox.ID, bson.M{"allowsLinkedCardOnMinicard": false, "allowsVoteOnMinicard": false, "allowsCardNumberOnMinicard": false, "allowsSpentTimeOnMinicard": false, "allowsAssignedByOnMinicard": false, "allowsRequestedByOnMinicard": false})
+	set("boards", inbox.ID, bson.M{"allowsLinkedCardOnMinicard": false, "allowsVoteOnMinicard": false, "allowsStickersOnMinicard": false, "allowsCardNumberOnMinicard": false, "allowsSpentTimeOnMinicard": false, "allowsAssignedByOnMinicard": false, "allowsRequestedByOnMinicard": false})
 	_, html = get(t, annClient, url)
-	if strings.Contains(html, "minicard-vote") || strings.Contains(html, `class="js-linked-link"`) || strings.Contains(html, `class="card-number"`) || strings.Contains(html, "card-time card-label-") || strings.Contains(html, "minicard-assigned-by") || strings.Contains(html, "minicard-requested-by") {
+	if strings.Contains(html, "minicard-stickers") || strings.Contains(html, "minicard-vote") || strings.Contains(html, `class="js-linked-link"`) || strings.Contains(html, `class="card-number"`) || strings.Contains(html, "card-time card-label-") || strings.Contains(html, "minicard-assigned-by") || strings.Contains(html, "minicard-requested-by") {
 		t.Fatal("the minicard setting should override the legacy flag")
 	}
 	if _, err := w.db.Collection("cards").InsertOne(ctx, bson.M{

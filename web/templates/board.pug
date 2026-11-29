@@ -1695,6 +1695,12 @@
                                 .badge.badge-state-image-only(title="{{$c.Description}}")
                                   span.badge-icon
                                     i.fa.fa-file-text-o
+                            else if eq .Key "stickers"
+                              if $c.MinicardStickers
+                                .badge.badge-state-image-only.minicard-stickers
+                                  each sticker in $c.MinicardStickers
+                                    span.badge-icon.minicard-sticker(title="{{.Name}}")
+                                      i.fa(class="fa-{{.Icon}}{{if .Highlight}} sticker-{{.Highlight}}{{end}}")
                             else if eq .Key "poker"
                               if $c.MinicardPoker
                                 .badge.badge-state-image-only.minicard-poker(title="{{$c.MinicardPoker.Question}}")

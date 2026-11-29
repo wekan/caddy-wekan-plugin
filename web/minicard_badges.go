@@ -93,6 +93,7 @@ func (s *Server) annotateMinicards(ctx context.Context, b *Board, viewer *User, 
 	}
 	s.fillCardsExtras(ctx, all)
 	show := minicardSourceSettings{
+		stickers:        boardFlag(board, "allowsStickersOnMinicard", true),
 		poker:           viewer != nil && boardFlag(board, "allowsPokerOnMinicard", true),
 		vote:            viewer != nil && boardFlag(board, "allowsVoteOnMinicard", true),
 		customFields:    viewer != nil && boardFlag(board, "allowsCustomFieldsOnMinicard", false),
