@@ -634,3 +634,60 @@ func TestImportOpenProjectPlanning(t *testing.T) {
 	}
 
 }
+
+func TestImportGitLabPlanning(t *testing.T) {
+	w := newTestWeKan(t)
+	ctx := context.Background()
+	w.seedUser(t, "ann", "pw")
+	c := w.client(t)
+	body(t, w.signIn(t, c, "ann", "pw"))
+	const payload = `[
+		{"title":"First","iteration":{"id":7,"state":2,"start_date":"2026-11-01","due_date":"2026-11-14"},"milestone":{"id":4,"title":"Release","state":"closed"}},
+		{"title":"Second","iteration":{"id":7,"state":2},"milestone":{"id":4,"title":"Release","state":"closed"}},
+		{"title":"Third","iteration":{"id":8,"title":"Finished","state":3}}
+	]`
+	res, err := c.PostForm(w.srv.URL+"/import/gitlab", url.Values{"text": {payload}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer res.Body.Close()
+	if res.StatusCode != http.StatusSeeOther {
+		t.Fatalf("import status = %d", res.StatusCode)
+	}
+	var sprint, release bson.M
+	if err := w.db.Collection("scrumSprints").FindOne(ctx, bson.M{"name": "2026-11-01 – 2026-11-14"}).Decode(&sprint); err != nil {
+		t.Fatal(err)
+	}
+	if err := w.db.Collection("scrumReleases").FindOne(ctx, bson.M{"name": "Release"}).Decode(&release); err != nil {
+		t.Fatal(err)
+	}
+	if sprint["state"] != "planned" || release["state"] != "released" || release["releasedAt"] != nil {
+		t.Fatalf("imported sprint/release: %v / %v", sprint, release)
+	}
+	for _, title := range []string{"First", "Second", "Third"} {
+		var card bson.M
+		if err := w.db.Collection("cards").FindOne(ctx, bson.M{"title": title}).Decode(&card); err != nil {
+			t.Fatal(err)
+		}
+		planning := asM(card["scrum"])
+		if title == "Third" {
+			if len(planning) != 0 {
+				t.Fatalf("closed iteration was attached: %v", planning)
+			}
+		} else if planning["sprintId"] != sprint["_id"] || planning["releaseId"] != release["_id"] {
+			t.Fatalf("%s planning = %v", title, planning)
+		}
+	}
+	parsed, err := decodeJS([]byte(payload))
+	if err != nil {
+		t.Fatal(err)
+	}
+	doc, err := parseGitlab(parsed)
+	if err != nil {
+		t.Fatal(err)
+	}
+	losses, _ := jsGet(doc, "gitlab_planning_losses").([]any)
+	if len(losses) != 3 {
+		t.Fatalf("planning losses = %v", losses)
+	}
+}

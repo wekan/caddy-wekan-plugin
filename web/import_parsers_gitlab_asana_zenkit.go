@@ -9,9 +9,7 @@ import (
 
 // GitLab's issues, Asana's tasks and Zenkit's list, as Node.js WeKan's
 // externalParsers.js reads them - checked against WeKan's own parsers
-// (TestImportParsersAreWeKans). Their sprints and releases
-// (externalScrumPlanning.js's scrumTransfer) are not read: Weddy has no
-// sprints yet, so the comparison leaves those keys out.
+// (TestImportParsersAreWeKans).
 
 func init() {
 	importParsers["gitlab"] = parseGitlab
@@ -286,7 +284,9 @@ func parseGitlab(data any) (jsObject, error) {
 		}
 		tasks = append(tasks, t)
 	}
-	return importDoc("Imported GitLab issues", newTaskList("Open", "Closed"), tasks, warnings, unsupported), nil
+	doc := importDoc("Imported GitLab issues", newTaskList("Open", "Closed"), tasks, warnings, unsupported)
+	gitLabImportPlanning(&doc, issues, tasks)
+	return doc, nil
 }
 
 // --- Asana

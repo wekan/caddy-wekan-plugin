@@ -240,7 +240,7 @@ func (s *Server) importGeneral(ctx context.Context, u *User, doc any, source str
 			g.order = append(g.order, id)
 		}
 	}
-	if source == "taiga" || source == "jira" || source == "openproject" {
+	if source == "taiga" || source == "jira" || source == "openproject" || source == "gitlab" {
 		if err := g.importExternalSprints(b.ID, doc); err != nil {
 			return nil, err
 		}
@@ -250,7 +250,7 @@ func (s *Server) importGeneral(ctx context.Context, u *User, doc any, source str
 			return nil, err
 		}
 	}
-	if source == "jira" || source == "openproject" {
+	if source == "jira" || source == "openproject" || source == "gitlab" {
 		if err := g.importExternalReleases(b.ID, doc); err != nil {
 			return nil, err
 		}
@@ -260,6 +260,10 @@ func (s *Server) importGeneral(ctx context.Context, u *User, doc any, source str
 	}
 	unsupported, _ := jsGet(doc, "unsupported").([]any)
 	warnings, _ := jsGet(doc, "warnings").([]any)
+	if source == "gitlab" {
+		planningLosses, _ := jsGet(doc, "gitlab_planning_losses").([]any)
+		g.losses = append(g.losses, planningLosses...)
+	}
 	boardTitle, _ := jsOr(jsGet(jsGet(doc, "board"), "name"), jsGet(jsGet(doc, "board"), "title")).(string)
 	s.recordImportLosses(ctx, source, warnings, append(append([]any{}, unsupported...), g.losses...), b.ID, boardTitle, u.ID)
 	s.hub.publish(b.ID, "board-changed")
@@ -434,12 +438,16 @@ func (g *generalImport) cards(b *Board, tasks []any, columns []string, mapStoryP
 				card["spentTime"] = spent
 			}
 		}
-		if g.source == "openproject" {
+		if g.source == "openproject" || g.source == "gitlab" {
+			sprintKey, releaseKey := "openproject_sprint", "openproject_version"
+			if g.source == "gitlab" {
+				sprintKey, releaseKey = "gitlab_iteration", "gitlab_milestone"
+			}
 			scrum := bson.M{}
-			if id := g.sprints[strOf(jsGet(task, "openproject_sprint"))]; id != "" {
+			if id := g.sprints[strOf(jsGet(task, sprintKey))]; id != "" {
 				scrum["sprintId"] = id
 			}
-			if id := g.releases[strOf(jsGet(task, "openproject_version"))]; id != "" {
+			if id := g.releases[strOf(jsGet(task, releaseKey))]; id != "" {
 				scrum["releaseId"] = id
 			}
 			if rank, ok := jsGet(task, "openproject_rank").(int); ok {
