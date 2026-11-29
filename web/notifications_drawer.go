@@ -301,7 +301,8 @@ func (s *Server) notificationHTML(ctx context.Context, u *User, a bson.M, lang s
 		params["checklistItem"] = s.titleOfID(ctx, "checklistItems", docString(a, "checklistItemId"))
 	}
 	params["attachment"] = docString(a, "attachmentName")
-	if id := docString(a, "commentId"); validID(id) {
+	params["comment"] = docString(a, "commentText")
+	if id := docString(a, "commentId"); params["comment"] == "" && validID(id) {
 		var c struct {
 			Text string `bson:"text"`
 		}

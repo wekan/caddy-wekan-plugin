@@ -287,16 +287,25 @@ func (s *Server) apiEditComment(w http.ResponseWriter, r *http.Request, u *User)
 }
 
 func (s *Server) saveCommentEdit(r *http.Request, b *Board, u *User, cm bson.M, text string) error {
-	if _, err := s.entityUpdateOne(r.Context(), u.ID, "comment", bson.M{"_id": cm["_id"], "boardId": b.ID, "cardId": cm["cardId"]},
-		bson.M{"$set": bson.M{"text": text, "modifiedAt": time.Now().UTC()}}); err != nil {
+	result, err := s.entityUpdateOne(r.Context(), u.ID, "comment", bson.M{"_id": cm["_id"], "boardId": b.ID, "cardId": cm["cardId"], "text": bson.M{"$ne": text}},
+		bson.M{"$set": bson.M{"text": text, "modifiedAt": time.Now().UTC()}})
+	if err != nil {
 		return err
 	}
-	var c Card
-	_ = s.db.Collection("cards").FindOne(r.Context(), bson.M{"_id": eq(idString(cm["cardId"]))}).Decode(&c)
-	s.activity(r.Context(), u.ID, "editComment", bson.M{"boardId": b.ID, "cardId": c.ID, "commentId": cm["_id"],
-		"commentText": text, "listId": c.ListID, "swimlaneId": c.SwimlaneID})
+	if result.ModifiedCount > 0 {
+		s.commentChangeActivity(r, b, u, cm, "editComment", text)
+	}
 	s.hub.publishFrom(b.ID, "board-changed", r.Header.Get("X-Weddy-Page"))
 	return nil
+}
+
+func (s *Server) commentChangeActivity(r *http.Request, b *Board, u *User, cm bson.M, kind, text string) {
+	var c Card
+	if s.db.Collection("cards").FindOne(r.Context(), bson.M{"_id": eq(docString(cm, "cardId")), "boardId": b.ID}).Decode(&c) != nil {
+		return
+	}
+	s.activity(r.Context(), u.ID, kind, bson.M{"boardId": b.ID, "cardId": c.ID, "commentId": cm["_id"],
+		"commentText": text, "listId": c.ListID, "swimlaneId": c.SwimlaneID})
 }
 
 func (s *Server) editCommentPage(w http.ResponseWriter, r *http.Request, u *User) {
@@ -342,10 +351,16 @@ func (s *Server) apiDeleteComment(w http.ResponseWriter, r *http.Request, u *Use
 	if cm == nil || !s.mayChangeComment(w, r, u, b, cm, "delete") {
 		return
 	}
-	if _, err := s.deleteOneRecorded(r.Context(), u.ID, "comment", bson.M{"_id": cm["_id"]}); err != nil {
+	result, err := s.deleteOneRecorded(r.Context(), u.ID, "comment", bson.M{"_id": cm["_id"], "boardId": b.ID, "cardId": cm["cardId"], "text": cm["text"]})
+	if err != nil {
 		apiError(w, http.StatusInternalServerError, err.Error())
 		return
 	}
+	if result.DeletedCount == 0 {
+		apiError(w, http.StatusConflict, "Comment changed")
+		return
+	}
+	s.commentChangeActivity(r, b, u, cm, "deleteComment", docString(cm, "text"))
 	s.hub.publishFrom(b.ID, "board-changed", r.Header.Get("X-Weddy-Page"))
 	writeJSON(w, http.StatusOK, map[string]any{"_id": r.PathValue("card")}) // WeKan answers the card's id
 }
