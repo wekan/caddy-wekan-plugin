@@ -7,10 +7,35 @@ import (
 	"slices"
 	"strconv"
 	"strings"
+	"time"
 
 	"go.mongodb.org/mongo-driver/v2/bson"
 	"go.mongodb.org/mongo-driver/v2/mongo/options"
 )
+
+type minicardPokerBadge struct {
+	Question, Estimate string
+	Voted              bool
+}
+
+func minicardPokerOf(raw any, viewerID string, now time.Time) *minicardPokerBadge {
+	data := asM(raw)
+	question := docString(data, "question")
+	if question == "" {
+		return nil
+	}
+	badge := &minicardPokerBadge{Question: question}
+	for _, field := range pokerFields {
+		if slices.Contains(stringsOf(data[field[0]]), viewerID) {
+			badge.Voted = true
+			break
+		}
+	}
+	if end := dueDateOf(data["end"]).At; end != nil && end.Before(now) {
+		badge.Estimate = formatFieldNumber(data["estimation"])
+	}
+	return badge
+}
 
 type minicardDependencyBadge struct {
 	Count       int
@@ -31,6 +56,7 @@ type minicardDependencyCard struct {
 	Assigners    any      `bson:"assigners"`
 	SpentHours   any      `bson:"spentTime"`
 	Overtime     any      `bson:"isOvertime"`
+	Poker        any      `bson:"poker"`
 	Vote         any      `bson:"vote"`
 	Dependencies any      `bson:"cardDependencies"`
 }
@@ -66,7 +92,7 @@ func (s *Server) minicardDependencyCards(ctx context.Context, ids bson.A) map[st
 		return cards
 	}
 	cur, err := s.db.Collection("cards").Find(ctx, bson.M{"_id": dbIn(ids), "archived": bson.M{"$ne": true}, "deletedAt": nil},
-		options.Find().SetProjection(bson.M{"boardId": 1, "swimlaneId": 1, "labelIds": 1, "assignees": 1, "cardNumber": 1, "userId": 1, "requestedBy": 1, "requesters": 1, "assignedBy": 1, "assigners": 1, "spentTime": 1, "isOvertime": 1, "vote": 1, "cardDependencies": 1}))
+		options.Find().SetProjection(bson.M{"boardId": 1, "swimlaneId": 1, "labelIds": 1, "assignees": 1, "cardNumber": 1, "userId": 1, "requestedBy": 1, "requesters": 1, "assignedBy": 1, "assigners": 1, "spentTime": 1, "isOvertime": 1, "vote": 1, "poker": 1, "cardDependencies": 1}))
 	if err != nil {
 		return cards
 	}
@@ -106,7 +132,7 @@ func minicardBoardPeople(board *Board, value any) []string {
 
 type minicardSourceSettings struct {
 	dependencies, number, creator, attachments, attachmentCount, spentTime, assignedBy, requestedBy, commentCount, swimlaneName bool
-	linkedCard, labels, labelsAbove, labelText, customFields, vote                                                              bool
+	linkedCard, labels, labelsAbove, labelText, customFields, vote, poker                                                       bool
 	dateFormat                                                                                                                  string
 }
 
@@ -142,7 +168,7 @@ func (s *Server) annotateMinicardSources(ctx context.Context, board *Board, view
 		input := cardDeps{board, card.minicardDepsRaw}
 		number := card.CardNumber
 		creator := card.UserID
-		vote := card.minicardVoteRaw
+		vote, poker := card.minicardVoteRaw, card.minicardPokerRaw
 		requestedBy, requesters := card.RequestedBy, card.minicardRequestersRaw
 		assignedBy, assigners := card.minicardAssignedByRaw, card.minicardAssignersRaw
 		sourceID := card.ID
@@ -162,7 +188,7 @@ func (s *Server) annotateMinicardSources(ctx context.Context, board *Board, view
 			input = cardDeps{sourceBoard, normalizeDependencies(source.Dependencies)}
 			number = source.CardNumber
 			creator = source.CreatorID
-			vote = source.Vote
+			vote, poker = source.Vote, source.Poker
 			assignedBy, _ = source.AssignedBy.(string)
 			assigners = source.Assigners
 			requestedBy, _ = source.RequestedBy.(string)
@@ -202,6 +228,9 @@ func (s *Server) annotateMinicardSources(ctx context.Context, board *Board, view
 		if show.requestedBy {
 			card.MinicardRequestedBy = requestedBy
 			card.minicardRequesterIDs = minicardBoardPeople(input.board, requesters)
+		}
+		if show.poker {
+			card.MinicardPoker = minicardPokerOf(poker, viewer.ID, time.Now())
 		}
 		if show.vote {
 			data := asM(vote)

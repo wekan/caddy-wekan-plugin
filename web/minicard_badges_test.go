@@ -200,3 +200,15 @@ func TestMinicardCustomFields(t *testing.T) {
 		t.Fatal("only the filled custom field and its requested label should appear")
 	}
 }
+
+func TestMinicardPokerEstimate(t *testing.T) {
+	now := time.Date(2026, 1, 2, 12, 0, 0, 0, time.UTC)
+	raw := bson.M{"question": "Size it", "estimation": int32(13), "five": bson.A{"voter"}}
+	for _, end := range []time.Time{now.Add(time.Hour), now.Add(-time.Hour)} {
+		raw["end"] = bson.NewDateTimeFromTime(end)
+		got := minicardPokerOf(raw, "voter", now)
+		if got == nil || !got.Voted || (got.Estimate == "13") != end.Before(now) {
+			t.Fatalf("estimate for end %v: %+v", end, got)
+		}
+	}
+}

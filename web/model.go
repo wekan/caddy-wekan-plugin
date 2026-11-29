@@ -473,25 +473,27 @@ type Card struct {
 	MinicardSides             minicardSides           `bson:"-" json:"-"`
 	// The card's dates (WeKan's receivedAt, startAt, dueAt, endAt), and what
 	// the minicard draws in the Minicard pane's order (minicard_order.go).
-	ReceivedAt                        *time.Time       `bson:"-" json:"-"`
-	StartAt                           *time.Time       `bson:"-" json:"-"`
-	DueAt                             *time.Time       `bson:"-" json:"-"`
-	EndAt                             *time.Time       `bson:"-" json:"-"`
-	MinicardLinkURL, MinicardLinkIcon string           `bson:"-" json:"-"`
-	minicardVoteRaw                   any              `bson:"-" json:"-"`
-	MinicardVote                      *voteView        `bson:"-" json:"-"`
-	MinicardFields                    []cardFieldRow   `bson:"-" json:"-"`
-	MinicardLabels                    []Label          `bson:"-" json:"-"`
-	MinicardLabelsAbove               bool             `bson:"-" json:"-"`
-	MinicardLabelText                 bool             `bson:"-" json:"-"`
-	MinicardSwimlaneName              string           `bson:"-" json:"-"`
-	MinicardCanShowMenu               bool             `bson:"-" json:"-"`
-	MinicardCanCollapse               bool             `bson:"-" json:"-"`
-	MinicardShowCover                 bool             `bson:"-" json:"-"`
-	MinicardShowSort                  bool             `bson:"-" json:"-"`
-	MinicardParts                     []minicardPart   `bson:"-" json:"-"`
-	MinicardDates                     []minicardDate   `bson:"-" json:"-"`
-	MinicardMembers                   []minicardPerson `bson:"-" json:"-"`
+	ReceivedAt                        *time.Time          `bson:"-" json:"-"`
+	StartAt                           *time.Time          `bson:"-" json:"-"`
+	DueAt                             *time.Time          `bson:"-" json:"-"`
+	EndAt                             *time.Time          `bson:"-" json:"-"`
+	MinicardLinkURL, MinicardLinkIcon string              `bson:"-" json:"-"`
+	minicardPokerRaw                  any                 `bson:"-" json:"-"`
+	MinicardPoker                     *minicardPokerBadge `bson:"-" json:"-"`
+	minicardVoteRaw                   any                 `bson:"-" json:"-"`
+	MinicardVote                      *voteView           `bson:"-" json:"-"`
+	MinicardFields                    []cardFieldRow      `bson:"-" json:"-"`
+	MinicardLabels                    []Label             `bson:"-" json:"-"`
+	MinicardLabelsAbove               bool                `bson:"-" json:"-"`
+	MinicardLabelText                 bool                `bson:"-" json:"-"`
+	MinicardSwimlaneName              string              `bson:"-" json:"-"`
+	MinicardCanShowMenu               bool                `bson:"-" json:"-"`
+	MinicardCanCollapse               bool                `bson:"-" json:"-"`
+	MinicardShowCover                 bool                `bson:"-" json:"-"`
+	MinicardShowSort                  bool                `bson:"-" json:"-"`
+	MinicardParts                     []minicardPart      `bson:"-" json:"-"`
+	MinicardDates                     []minicardDate      `bson:"-" json:"-"`
+	MinicardMembers                   []minicardPerson    `bson:"-" json:"-"`
 	// CoverID is WeKan's coverId: the image attachment shown on the minicard.
 	CoverID string `bson:"coverId,omitempty" json:"coverId,omitempty"`
 	// What the board's minicard shows of it, drawn only (minicard_badges.go).

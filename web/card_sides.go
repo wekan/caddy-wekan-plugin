@@ -23,6 +23,7 @@ type cardLocation struct {
 // fillCardExtras reads what Card Settings' sides draw from the card's
 // document, each of the type WeKan stores and anything else as none.
 func fillCardExtras(c *Card, doc bson.M) {
+	c.minicardPokerRaw = doc["poker"]
 	c.minicardVoteRaw = doc["vote"]
 	c.minicardDepsRaw = normalizeDependencies(doc["cardDependencies"])
 	c.minicardAssignedByRaw, _ = doc["assignedBy"].(string)
@@ -62,7 +63,7 @@ func (s *Server) fillCardsExtras(ctx context.Context, cards []*Card) {
 		byID[c.ID] = c
 	}
 	cur, err := s.db.Collection("cards").Find(ctx, bson.M{"_id": dbIn(ids)}, options.Find().SetProjection(bson.M{
-		"vote": 1, "cardDependencies": 1, "linkedId": 1, "assignedBy": 1, "assigners": 1, "spentTime": 1, "isOvertime": 1, "color": 1, "requestedBy": 1, "requesters": 1, "locations": 1, "dateLastActivity": 1, "receivedAt": 1, "startAt": 1, "dueAt": 1, "endAt": 1}))
+		"vote": 1, "poker": 1, "cardDependencies": 1, "linkedId": 1, "assignedBy": 1, "assigners": 1, "spentTime": 1, "isOvertime": 1, "color": 1, "requestedBy": 1, "requesters": 1, "locations": 1, "dateLastActivity": 1, "receivedAt": 1, "startAt": 1, "dueAt": 1, "endAt": 1}))
 	if err != nil {
 		return
 	}

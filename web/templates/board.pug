@@ -1695,6 +1695,13 @@
                                 .badge.badge-state-image-only(title="{{$c.Description}}")
                                   span.badge-icon
                                     i.fa.fa-file-text-o
+                            else if eq .Key "poker"
+                              if $c.MinicardPoker
+                                .badge.badge-state-image-only.minicard-poker(title="{{$c.MinicardPoker.Question}}")
+                                  span.badge-icon(class="{{if $c.MinicardPoker.Voted}}text-green{{end}}")
+                                    i.fa.fa-check-square
+                                  if $c.MinicardPoker.Estimate
+                                    span.badge-text {{$c.MinicardPoker.Estimate}}
                             else if eq .Key "vote"
                               if $c.MinicardVote
                                 .badge.badge-state-image-only.minicard-vote(title="{{$c.MinicardVote.Question}}")
