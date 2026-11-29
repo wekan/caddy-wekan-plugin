@@ -99,9 +99,10 @@
               ul.sidebar-list
                 each label in .Board.Labels
                   li
-                    span.card-label.square(class="card-label-{{.Color}}") {{if .Name}}{{.Name}}{{else}}{{.Color}}{{end}}
-                    button.js-selection-label(type="button", data-label="{{.ID}}", data-action="add") {{t $.L "add-label"}}
-                    button.js-selection-label(type="button", data-label="{{.ID}}", data-action="remove") {{t $.L "remove-label"}}
+                    button.name.js-toggle-label-multiselection(type="button", data-label="{{.ID}}", aria-pressed="false")
+                      span.card-label.square(class="card-label-{{.Color}}")
+                      span.sidebar-list-item-description {{if .Name}}{{.Name}}{{else}}{{.Color}}{{end}}
+                      span.js-selection-state(aria-hidden="true")
               p.js-selection-label-error(role="alert")
           if .SidebarMembers
             .js-selection-members.is-hidden
@@ -109,10 +110,18 @@
               ul.sidebar-list
                 each member in .SidebarMembers
                   li
-                    span {{.Username}}
-                    button.js-selection-member(type="button", data-user="{{.ID}}", data-action="add") {{t $.L "assign-member"}}
-                    button.js-selection-member(type="button", data-user="{{.ID}}", data-action="remove") {{t $.L "unassign-member"}}
+                    button.name.js-toggle-member-multiselection(type="button", data-user="{{.ID}}", aria-pressed="false")
+                      span.sidebar-list-item-description {{.Username}}
+                      span.js-selection-state(aria-hidden="true")
               p.js-selection-member-error(role="alert")
+          template.js-pop-over-template(data-pop="selection-label", data-popup="disambiguateMultiLabel", data-title="{{t $.L `what-to-do`}}")
+            p {{t $.L "what-to-do"}}
+            button.wide.js-remove-selection-label(type="button", data-action="remove") {{t $.L "remove-label"}}
+            button.wide.js-add-selection-label(type="button", data-action="add") {{t $.L "add-label"}}
+          template.js-pop-over-template(data-pop="selection-member", data-popup="disambiguateMultiMember", data-title="{{t $.L `what-to-do`}}")
+            p {{t $.L "what-to-do"}}
+            button.wide.js-unassign-member(type="button", data-action="remove") {{t $.L "unassign-member"}}
+            button.wide.js-assign-member(type="button", data-action="add") {{t $.L "assign-member"}}
           ul.pop-over-list
             li
               a.js-archive-selection(href="#") {{t $.L "archive-selection"}}
@@ -1537,7 +1546,7 @@
                     each c in .Cards
                       //- A block that opens the card, not a link: a link in its title
                         must not sit inside another link (WeKan's minicard is a block too).
-                      .minicard-wrapper.js-minicard(up-href="/b/{{$.Board.ID}}/{{$.Board.Slug}}/{{.ID}}", up-follow, up-clickable, up-target=".board-wrapper", data-card="{{.ID}}", data-card-id="{{.ID}}", data-sort="{{.Sort}}")
+                      .minicard-wrapper.js-minicard(up-href="/b/{{$.Board.ID}}/{{$.Board.Slug}}/{{.ID}}", up-follow, up-clickable, up-target=".board-wrapper", data-card="{{.ID}}", data-card-id="{{.ID}}", data-sort="{{.Sort}}", data-selection-labels="{{if $.CanEdit}}{{selectionIDs .LabelIDs}}{{end}}", data-selection-members="{{if $.CanEdit}}{{selectionIDs .Members}}{{end}}")
                         //- WeKan's listBody.jade: while Multi-Selection is on, the card's
                           own select checkbox.
                         if $.CanEdit

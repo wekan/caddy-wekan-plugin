@@ -168,6 +168,10 @@ func (s *Server) Close() error {
 }
 
 var funcs = template.FuncMap{
+	"selectionIDs": func(ids []string) string {
+		data, _ := json.Marshal(ids)
+		return string(data)
+	},
 	"isoDateWeek": isoDateWeek,
 	"memberName":  func(u *User) string { return u.Name() },
 	// avatarURL is WeKan's avatarDisplayUrl, for a stored profile.avatarUrl.

@@ -3809,6 +3809,26 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
   // objects are WeKan's structural selection: swimlanes, lists, checklists
   // and items, "kind:id", beside the cards.
   var multiSelection = { on: false, cards: {}, objects: {} };
+  function updateSelectionStates(wrapper) {
+    var selected = Object.keys(multiSelection.cards);
+    var values = new Map();
+    wrapper.querySelectorAll('.js-minicard[data-card]').forEach(function (card) {
+      if (!multiSelection.cards[card.dataset.card]) return;
+      values.set(card.dataset.card, {
+        label: JSON.parse(card.dataset.selectionLabels || '[]') || [],
+        member: JSON.parse(card.dataset.selectionMembers || '[]') || []
+      });
+    });
+    wrapper.querySelectorAll('.js-toggle-label-multiselection, .js-toggle-member-multiselection').forEach(function (button) {
+      var kind = button.dataset.user ? 'member' : 'label';
+      var id = button.dataset.user || button.dataset.label;
+      var count = selected.filter(function (card) { return values.has(card) && values.get(card)[kind].includes(id); }).length;
+      var state = !selected.length ? 'false' : values.size !== selected.length ? 'mixed'
+        : !count ? 'false' : count === selected.length ? 'true' : 'mixed';
+      button.setAttribute('aria-pressed', state);
+      button.querySelector('.js-selection-state').textContent = state === 'mixed' ? '⋯' : state === 'true' ? ' ✓' : '';
+    });
+  }
   function showMultiSelection(wrapper) {
     if (!multiSelection.on) return;
     var sb = wrapper.querySelector('.board-sidebar');
@@ -3819,6 +3839,7 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     wrapper.querySelectorAll('.js-selection-labels, .js-selection-members').forEach(function (panel) {
       panel.classList.toggle('is-hidden', hideCardActions);
     });
+    if (!hideCardActions) updateSelectionStates(wrapper);
     wrapper.querySelectorAll('.js-minicard[data-card]').forEach(function (c) {
       c.classList.toggle('is-selected', !!multiSelection.cards[c.dataset.card]);
     });
@@ -4043,31 +4064,59 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     if (structuralDrag.target) structuralDrag.target.node.classList.remove('structural-drop-target');
     structuralDrag = null;
   }, true);
-  up.on('click', '.js-selection-label, .js-selection-member', function (event, button) {
-    event.preventDefault();
-    var board = button.closest('.board-wrapper[data-board]');
+  function changeSelection(board, button, operation) {
     var cardIds = Object.keys(multiSelection.cards);
-    if (!board || !cardIds.length || Object.keys(multiSelection.objects).length) return;
-    var member = button.classList.contains('js-selection-member');
+    if (!cardIds.length || Object.keys(multiSelection.objects).length) return;
+    var member = !!button.dataset.user;
     var kind = member ? 'member' : 'label';
     var panel = button.closest('.js-selection-' + kind + 's');
     var error = panel.querySelector('.js-selection-' + kind + '-error');
-    panel.querySelectorAll('button').forEach(function (control) { control.disabled = true; });
+    var popup = document.querySelector('.js-pop-over[data-kind="' + kind + '"]');
+    var controls = [panel, popup].filter(Boolean).flatMap(function (section) {
+      return Array.from(section.querySelectorAll('button'));
+    });
+    controls.forEach(function (control) { control.disabled = true; });
     error.textContent = '';
     var body = { cardIds: cardIds };
-    var operation = button.dataset.action === 'remove' ? 'remove' : 'add';
     body[operation + (member ? 'MemberIds' : 'LabelIds')] = [member ? button.dataset.user : button.dataset.label];
     fetch('/b/' + encodeURIComponent(board.dataset.board) + '/selection/' + kind + 's', {
       method: 'POST', credentials: 'same-origin', body: JSON.stringify(body),
       headers: { 'Content-Type': 'application/json', 'X-Weddy-Page': pageId }
     }).then(function (response) {
-      if (response.ok) return up.reload('.board-wrapper');
+      if (response.ok) {
+        if (popup) closePopOvers();
+        return up.reload('.board-wrapper');
+      }
       return response.json().then(function (result) { throw new Error(result.reason || result.error || response.statusText); });
     }).catch(function (failure) {
+      if (popup) closePopOvers();
       error.textContent = failure.message;
     }).finally(function () {
-      panel.querySelectorAll('button').forEach(function (control) { control.disabled = false; });
+      controls.forEach(function (control) { control.disabled = false; });
     });
+  }
+  var mixedSelectionChoice;
+  up.on('click', '.js-toggle-label-multiselection, .js-toggle-member-multiselection', function (event, button) {
+    event.preventDefault();
+    var board = button.closest('.board-wrapper[data-board]');
+    if (!board || !Object.keys(multiSelection.cards).length || Object.keys(multiSelection.objects).length) return;
+    var state = button.getAttribute('aria-pressed');
+    if (state === 'mixed') {
+      var kind = button.dataset.user ? 'member' : 'label';
+      openPopOver('selection-' + kind);
+      var popup = document.querySelector('.js-pop-over');
+      if (!popup) return;
+      popup.dataset.kind = kind;
+      mixedSelectionChoice = { popup: popup, board: board, button: button };
+    } else {
+      changeSelection(board, button, state === 'true' ? 'remove' : 'add');
+    }
+  });
+  up.on('click', '.js-pop-over[data-kind] [data-action]', function (event, button) {
+    var choice = mixedSelectionChoice;
+    if (!choice || !choice.popup.contains(button) || !choice.board.isConnected) return;
+    event.preventDefault();
+    changeSelection(choice.board, choice.button, button.dataset.action);
   });
   up.on('click', '.js-move-selection', function (event) {
     event.preventDefault();
@@ -4121,7 +4170,10 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     multiSelection.on = true;
     list.querySelectorAll('.js-minicard').forEach(function (c) { multiSelection.cards[c.dataset.card] = true; });
     var wrapper = document.querySelector('.board-wrapper');
-    if (wrapper) showMultiSelection(wrapper);
+    if (wrapper) {
+      showMultiSelection(wrapper);
+      up.reload('.board-wrapper');
+    }
   });
   up.on('click', '.js-archive-selection', function (event) {
     event.preventDefault();
