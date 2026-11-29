@@ -312,13 +312,16 @@ func (s *Server) notificationHTML(ctx context.Context, u *User, a bson.M, lang s
 			params["comment"] = c.Text
 		}
 	}
+	params["customField"] = docString(a, "customFieldName")
 	if id := docString(a, "customFieldId"); validID(id) {
 		var f struct {
 			Name      string `bson:"name"`
 			AdminOnly bool   `bson:"adminOnly"`
 		}
 		if s.db.Collection("customFields").FindOne(ctx, bson.M{"_id": eq(id)}).Decode(&f) == nil {
-			params["customField"] = f.Name
+			if params["customField"] == "" {
+				params["customField"] = f.Name
+			}
 			// #3141: an admin-only field's value reaches only board admins.
 			var b Board
 			admin := false

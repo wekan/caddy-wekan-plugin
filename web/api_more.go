@@ -315,8 +315,13 @@ func (s *Server) apiDeleteCustomField(w http.ResponseWriter, r *http.Request, u 
 	if doc == nil {
 		return
 	}
-	if _, err := s.db.Collection("customFields").DeleteOne(r.Context(), bson.M{"_id": doc["_id"]}); err != nil {
+	result, err := s.db.Collection("customFields").DeleteOne(r.Context(), bson.M{"_id": doc["_id"], "boardIds": b.ID})
+	if err != nil {
 		apiError(w, http.StatusInternalServerError, err.Error())
+		return
+	}
+	if result.DeletedCount == 0 {
+		apiError(w, http.StatusNotFound, "no such custom field on this board")
 		return
 	}
 	// WeKan's CustomFields.before.remove: the values leave every card of every
@@ -336,6 +341,7 @@ func (s *Server) apiDeleteCustomField(w http.ResponseWriter, r *http.Request, u 
 				bson.M{"$pull": bson.M{"customFields": bson.M{"_id": doc["_id"]}}})
 		}
 	}
+	s.activity(r.Context(), u.ID, "deleteCustomField", bson.M{"boardId": b.ID, "customFieldId": doc["_id"], "customFieldName": doc["name"]})
 	writeJSON(w, http.StatusOK, map[string]any{"_id": doc["_id"]})
 }
 
