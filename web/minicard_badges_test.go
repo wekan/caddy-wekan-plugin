@@ -32,10 +32,31 @@ func TestMinicardAssigneesAndComments(t *testing.T) {
 			"userId": u.ID, "text": text, "createdAt": time.Now().Add(time.Duration(i) * time.Minute)})
 	}
 	_, _ = w.db.Collection("card_comments").InsertOne(ctx, bson.M{"_id": "cmforeign01", "boardId": other.ID, "cardId": c.ID, "userId": u.ID, "text": "foreign", "createdAt": time.Now().Add(time.Hour)})
+	if _, err := w.db.Collection("cards").UpdateOne(ctx, bson.M{"_id": c.ID},
+		bson.M{"$set": bson.M{"members": bson.A{bob.ID}}}); err != nil {
+		t.Fatal(err)
+	}
 	ann := w.client(t)
 	body(t, w.signIn(t, ann, "ann", "pw"))
 	boardURL := w.srv.URL + "/b/" + b.ID + "/" + b.Slug
 	_, html := get(t, ann, boardURL)
+	for _, settings := range []struct {
+		fields bson.M
+		shown  bool
+	}{
+		{bson.M{"allowsMembers": false}, false},
+		{bson.M{"allowsMembersOnMinicard": true}, true},
+		{bson.M{"allowsMembers": true, "allowsMembersOnMinicard": false}, false},
+	} {
+		if _, err := w.db.Collection("boards").UpdateOne(ctx, bson.M{"_id": b.ID},
+			bson.M{"$set": settings.fields}); err != nil {
+			t.Fatal(err)
+		}
+		_, html = get(t, ann, boardURL)
+		if strings.Contains(html, "minicard-members") != settings.shown {
+			t.Fatalf("minicard member visibility for %v", settings.fields)
+		}
+	}
 	if strings.Contains(html, "check-list-sort") {
 		t.Error("sorting number is off by default")
 	}

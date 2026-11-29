@@ -56,7 +56,7 @@ func (s *Server) annotateMinicards(ctx context.Context, b *Board, viewer *User, 
 	showAssignees := minicardFlag(board, "allowsAssigneeOnMinicard", "allowsAssignee", true)
 	showComments := board["allowsCommentsOnMinicard"] == true
 	showIssueType := board["allowsIssueTypeOnMinicard"] != false
-	showMembers := boardFlag(board, "allowsMembersOnMinicard", true)
+	showMembers := minicardFlag(board, "allowsMembersOnMinicard", "allowsMembers", true)
 	parts := minicardParts(board)
 	var site bson.M
 	_ = s.db.Collection("settings").FindOne(ctx, bson.M{},
