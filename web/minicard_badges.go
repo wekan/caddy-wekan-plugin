@@ -196,6 +196,21 @@ func (s *Server) annotateMinicards(ctx context.Context, b *Board, viewer *User, 
 			}
 		}
 	}
+	noteCounts := make(map[string]int)
+	if boardFlag(board, "allowsTextNotesOnMinicard", false) && len(cardIDs) > 0 {
+		filter := bson.M{"boardId": eq(b.ID), "cardId": dbIn(cardIDs), "deletedAt": nil}
+		if cur, err := s.db.Collection("card_text_notes").Find(ctx, filter,
+			options.Find().SetProjection(bson.M{"cardId": 1})); err == nil {
+			var notes []struct {
+				CardID string `bson:"cardId"`
+			}
+			if cur.All(ctx, &notes) == nil {
+				for _, note := range notes {
+					noteCounts[note.CardID]++
+				}
+			}
+		}
+	}
 	checklists := s.minicardChecklists(ctx, cardIDs, boardFlag(board, "allowsChecklistCountBadgeOnMinicard", false))
 	for i := range lanes {
 		for j := range lanes[i].Lists {
@@ -235,6 +250,7 @@ func (s *Server) annotateMinicards(ctx context.Context, b *Board, viewer *User, 
 						}
 					}
 				}
+				c.MinicardTextNoteCount = noteCounts[c.ID]
 				c.MinicardCommentCount = commentCounts[c.minicardCommentSource]
 				c.MinicardComments, c.MinicardMoreComments = comments[c.ID], more[c.ID]
 			}

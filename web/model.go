@@ -509,6 +509,7 @@ type Card struct {
 	// unless the board turned it off (allowsIssueTypeOnMinicard).
 	MinicardIssueType     *issueBadge        `bson:"-" json:"-"`
 	minicardCommentSource minicardCardSource `bson:"-" json:"-"`
+	MinicardTextNoteCount int                `bson:"-" json:"-"`
 	MinicardCommentCount  int                `bson:"-" json:"-"`
 	MinicardComments      []string           `bson:"-" json:"-"`
 	// MinicardChecklists are its checklists shown on the minicard (WeKan's
