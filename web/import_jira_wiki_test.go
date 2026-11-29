@@ -1,6 +1,9 @@
 package web
 
-import "testing"
+import (
+	"strings"
+	"testing"
+)
 
 func TestJiraWikiDescriptionsAndComments(t *testing.T) {
 	description := "h2. Steps\r\n* *Bold* [Docs|https://example.test]\n{code:Go}\n*literal*\n{code}"
@@ -57,5 +60,30 @@ func TestJiraWikiImagesAndInlineEffects(t *testing.T) {
 	want := "<cite>quoted</cite> x<sup>2</sup> H<sub>2</sub>O\n\n| Diagram |\n| --- |\n| ![diagram.png](diagram.png) |\n\n![photo.jpg](https://example.test/photo.jpg) !custom:local.png!"
 	if got := jiraWikiMarkdown(input); got != want {
 		t.Errorf("converted text = %q, want %q", got, want)
+	}
+}
+
+func TestJiraImportWatchersAffectedVersionsAndVotes(t *testing.T) {
+	source, err := decodeJS([]byte(`{"names":{"customfield_12345":"Jira votes"},"issues":[
+		{"key":"P-1","watchers":{"watchers":[{"accountId":"a"},{"name":"a"},{"emailAddress":"b@example.test"}]},
+		"fields":{"versions":[{"name":"1.0"}],"votes":{"votes":3},"customfield_12345":"separate"}},
+		{"key":"P-2","fields":{"watches":{"watchers":[{"name":"fallback"}]},"votes":{"votes":0}}}
+	]}`))
+	if err != nil {
+		t.Fatal(err)
+	}
+	doc, err := parseJira(source)
+	if err != nil {
+		t.Fatal(err)
+	}
+	tasks := importTasks(doc)
+	raw := string(jsJSON(tasks, ""))
+	for _, expected := range []string{
+		`"watchers":["a","b@example.test"]`, `"watchers":["fallback"]`,
+		`"tags":["affects:1.0"]`, `"Jira votes":3`, `"Jira votes (2)":"separate"`,
+	} {
+		if !strings.Contains(raw, expected) {
+			t.Errorf("missing %s in %s", expected, raw)
+		}
 	}
 }

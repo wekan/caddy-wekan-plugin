@@ -52,6 +52,24 @@ func jiraDescription(value any, markdown bool) string {
 	return strings.TrimRight(out.String(), "\n")
 }
 
+func jiraWatcherKeys(issue, fields any) []any {
+	raw := jsGet(issue, "watchers")
+	watchers, ok := raw.([]any)
+	if !ok {
+		watchers, ok = jsGet(raw, "watchers").([]any)
+	}
+	if !ok {
+		watchers, _ = jsGet(jsGet(fields, "watches"), "watchers").([]any)
+	}
+	var keys []any
+	for _, watcher := range watchers {
+		if key, ok := importKey(jsOr(jsGet(watcher, "accountId"), jsGet(watcher, "name"), jsGet(watcher, "emailAddress"))); ok {
+			keys = append(keys, key)
+		}
+	}
+	return jsUniq(keys)
+}
+
 func jiraImportDate(value any) any {
 	if text, ok := value.(string); ok {
 		if date, err := time.Parse("2006-01-02T15:04:05.999999999-0700", text); err == nil {
@@ -242,7 +260,7 @@ func parseJira(data any) (jsObject, error) {
 	sprintField := jiraPlanningField(data, "com.pyxis.greenhopper.jira:gh-sprint", "Sprint")
 	epicField := jiraPlanningField(data, "com.pyxis.greenhopper.jira:gh-epic-link", "Epic Link")
 	names := jsGet(data, "names")
-	fieldNames, usedNames := map[string]string{}, map[string]bool{}
+	fieldNames, usedNames := map[string]string{}, map[string]bool{"Jira votes": true}
 	for _, estimate := range jiraImportTimeEstimates {
 		usedNames[estimate.name] = true
 	}
@@ -323,6 +341,9 @@ func parseJira(data any) (jsObject, error) {
 			task.set("spentTime", spent)
 		}
 		customFields := jsObject{}
+		if votes, ok := scrumSafeInt(jsGet(jsGet(fields, "votes"), "votes")); ok && votes > 0 {
+			customFields.set("Jira votes", votes)
+		}
 		for _, estimate := range jiraImportTimeEstimates {
 			hours, present, err := jiraImportTime(fields, estimate.nested, estimate.flat)
 			if err != nil {
@@ -470,6 +491,15 @@ func parseJira(data any) (jsObject, error) {
 				cardReleases[id] = true
 				releaseRefs = append(releaseRefs, id)
 			}
+		}
+		affected, _ := jsGet(fields, "versions").([]any)
+		for _, version := range affected {
+			if name := strOf(jsGet(version, "name")); name != "" {
+				tags = append(tags, "affects:"+name)
+			}
+		}
+		if watchers := jiraWatcherKeys(issue, fields); len(watchers) > 0 {
+			task.set("watchers", watchers)
 		}
 		task.set("tags", jsUniq(tags))
 		if len(releaseRefs) > maxCardReleases {
