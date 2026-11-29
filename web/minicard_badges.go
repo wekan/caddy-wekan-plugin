@@ -58,8 +58,12 @@ func (s *Server) annotateMinicards(ctx context.Context, b *Board, viewer *User, 
 	showIssueType := board["allowsIssueTypeOnMinicard"] != false
 	showMembers := boardFlag(board, "allowsMembersOnMinicard", true)
 	parts := minicardParts(board)
-	allowMenu := boardFlag(board, "allowsMinicardMenu", true)
-	allowCollapse := boardFlag(board, "allowsMinicardCollapse", true)
+	var site bson.M
+	_ = s.db.Collection("settings").FindOne(ctx, bson.M{},
+		options.FindOne().SetProjection(bson.M{"cardFieldStates": 1})).Decode(&site)
+	fields := asM(site["cardFieldStates"])
+	allowMenu := boardFlag(fields, "minicardMenu", true) && boardFlag(board, "allowsMinicardMenu", true)
+	allowCollapse := boardFlag(fields, "collapse", true) && boardFlag(board, "allowsMinicardCollapse", true)
 	showCover := boardFlag(board, "allowsCoverAttachmentOnMinicard", true)
 	showSort := boardFlag(board, "allowsCardSortingByNumber", true) && boardFlag(board, "allowsCardSortingByNumberOnMinicard", false)
 	// No early return when neither shows: the checklists shown on minicards
