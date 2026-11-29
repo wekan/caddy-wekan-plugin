@@ -1204,3 +1204,26 @@ func TestMicrosoftCSVExportCustomFields(t *testing.T) {
 		}
 	}
 }
+
+func TestKanboardExportNativeTaskFields(t *testing.T) {
+	d := extBoard{Items: []extItem{
+		{Color: "gray", SpentTime: 1.25, Recurrence: "weekly",
+			CustomFields: jsObject{{"Time estimate (hours)", "2.5"}, {"Score", int32(3)}, {"Reference", "REF-7"}}},
+		{EndAt: "2026-11-10", Recurrence: "daily",
+			CustomFields: jsObject{{"Time estimate (hours)", "invalid"}, {"Score", -1}}},
+	}}
+	var out struct{ Tasks []map[string]any }
+	if err := json.Unmarshal(jsJSON(formatKanboard(d), ""), &out); err != nil {
+		t.Fatal(err)
+	}
+	for key, want := range map[string]any{"time_spent": 1.25, "color_id": "grey", "recurrence_status": 1.0,
+		"recurrence_trigger": 0.0, "recurrence_factor": 7.0, "recurrence_timeframe": 0.0,
+		"time_estimated": 2.5, "score": 3.0, "reference": "REF-7"} {
+		if out.Tasks[0][key] != want {
+			t.Errorf("%s = %v, want %v", key, out.Tasks[0][key], want)
+		}
+		if _, ok := out.Tasks[1][key]; ok {
+			t.Errorf("completed task unexpectedly has %s", key)
+		}
+	}
+}

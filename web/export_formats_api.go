@@ -2,6 +2,7 @@ package web
 
 import (
 	"fmt"
+	"math"
 	"regexp"
 	"slices"
 	"strconv"
@@ -192,21 +193,30 @@ type kanboardComment struct {
 }
 
 type kanboardTask struct {
-	ID              int               `json:"id"`
-	Title           string            `json:"title"`
-	Description     string            `json:"description"`
-	ColumnName      string            `json:"column_name"`
-	SwimlaneName    string            `json:"swimlane_name"`
-	DateDue         string            `json:"date_due,omitempty"`
-	DateStarted     string            `json:"date_started,omitempty"`
-	DateCompleted   string            `json:"date_completed,omitempty"`
-	DateCreation    string            `json:"date_creation,omitempty"`
-	OwnerUsername   string            `json:"owner_username,omitempty"`
-	CreatorUsername string            `json:"creator_username,omitempty"`
-	Tags            []string          `json:"tags"`
-	Subtasks        []kanboardSubtask `json:"subtasks,omitempty"`
-	Comments        []kanboardComment `json:"comments,omitempty"`
-	Links           []kanboardLink    `json:"links,omitempty"`
+	ID                  int               `json:"id"`
+	Title               string            `json:"title"`
+	Description         string            `json:"description"`
+	ColumnName          string            `json:"column_name"`
+	SwimlaneName        string            `json:"swimlane_name"`
+	DateDue             string            `json:"date_due,omitempty"`
+	DateStarted         string            `json:"date_started,omitempty"`
+	DateCompleted       string            `json:"date_completed,omitempty"`
+	DateCreation        string            `json:"date_creation,omitempty"`
+	OwnerUsername       string            `json:"owner_username,omitempty"`
+	CreatorUsername     string            `json:"creator_username,omitempty"`
+	Tags                []string          `json:"tags"`
+	Subtasks            []kanboardSubtask `json:"subtasks,omitempty"`
+	Comments            []kanboardComment `json:"comments,omitempty"`
+	Links               []kanboardLink    `json:"links,omitempty"`
+	SpentTime           float64           `json:"time_spent,omitempty"`
+	Color               string            `json:"color_id,omitempty"`
+	RecurrenceStatus    int               `json:"recurrence_status,omitempty"`
+	RecurrenceTrigger   *int              `json:"recurrence_trigger,omitempty"`
+	RecurrenceFactor    int               `json:"recurrence_factor,omitempty"`
+	RecurrenceTimeframe *int              `json:"recurrence_timeframe,omitempty"`
+	EstimatedTime       float64           `json:"time_estimated,omitempty"`
+	Score               float64           `json:"score,omitempty"`
+	Reference           string            `json:"reference,omitempty"`
 }
 
 type kanboardName struct {
@@ -242,9 +252,44 @@ func formatKanboard(d extBoard) any {
 		for _, c := range i.Comments {
 			t.Comments = append(t.Comments, kanboardComment{Comment: c.Text, Username: c.Author, DateCreation: c.Date})
 		}
+		if i.SpentTime > 0 && !math.IsInf(i.SpentTime, 0) {
+			t.SpentTime = i.SpentTime
+		}
+		for id, color := range kanboardColors {
+			if color == i.Color {
+				t.Color = id
+				break
+			}
+		}
+		if i.EndAt == "" {
+			if recurrence, ok := kanboardExportRecurrence[i.Recurrence]; ok {
+				trigger, timeframe := 0, recurrence[1]
+				t.RecurrenceStatus, t.RecurrenceTrigger = 1, &trigger
+				t.RecurrenceFactor, t.RecurrenceTimeframe = recurrence[0], &timeframe
+			}
+		}
+		t.EstimatedTime = kanboardPositiveField(i, "Time estimate (hours)")
+		t.Score = kanboardPositiveField(i, "Score")
+		if value := jsGet(i.CustomFields, "Reference"); value != nil {
+			t.Reference = cdString(value)
+		}
 		out.Tasks = append(out.Tasks, t)
 	}
 	return out
+}
+
+var kanboardExportRecurrence = map[string][2]int{"daily": {1, 0}, "weekly": {7, 0}, "monthly": {1, 1}}
+
+func kanboardPositiveField(item extItem, name string) float64 {
+	raw := jsGet(item.CustomFields, name)
+	value, ok := toFloat(raw)
+	if !ok {
+		value, ok = jsToNumber(raw)
+	}
+	if ok && value > 0 && !math.IsInf(value, 0) {
+		return value
+	}
+	return 0
 }
 
 // --- OpenProject
