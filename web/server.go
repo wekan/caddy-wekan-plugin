@@ -1387,11 +1387,14 @@ func (s *Server) toggleCardMemberPage(w http.ResponseWriter, r *http.Request, u 
 		}
 		update, kind = bson.M{"$addToSet": bson.M{"members": who}}, "joinMember"
 	}
-	if _, err := s.cardsUpdateOne(r.Context(), u.ID, bson.M{"_id": c.ID}, update); err != nil {
+	result, err := s.cardsUpdateOne(r.Context(), u.ID, bson.M{"_id": c.ID, "boardId": b.ID, "listId": c.ListID, "deletedAt": nil}, update)
+	if err != nil {
 		http.Error(w, err.Error(), http.StatusInternalServerError)
 		return
 	}
-	s.activity(r.Context(), u.ID, kind, bson.M{"boardId": b.ID, "cardId": c.ID, "memberId": who, "listId": c.ListID, "swimlaneId": c.SwimlaneID})
+	if result.ModifiedCount > 0 {
+		s.activity(r.Context(), u.ID, kind, bson.M{"boardId": b.ID, "cardId": c.ID, "memberId": who, "listId": c.ListID, "swimlaneId": c.SwimlaneID})
+	}
 	s.hub.publishFrom(b.ID, "board-changed", r.Header.Get("X-Weddy-Page"))
 	http.Redirect(w, r, "/b/"+b.ID+"/"+b.Slug+"/"+c.ID, http.StatusSeeOther)
 }
