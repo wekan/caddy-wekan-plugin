@@ -311,6 +311,9 @@ func formatJira(d extBoard) any {
 		if len(i.Timetracking) > 0 {
 			f.set("timetracking", i.Timetracking)
 		}
+		if len(i.JiraWorklogs) > 0 {
+			f.set("worklog", jsObject{{"total", len(i.JiraWorklogs)}, {"worklogs", i.JiraWorklogs}})
+		}
 		if i.CreatedAt != "" {
 			f.set("created", i.CreatedAt)
 		}

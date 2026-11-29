@@ -129,13 +129,14 @@ type extItem struct {
 	Checklists    []extChecklist  `json:"checklists,omitempty"`
 	// Timetracking is what WeKan's collect() gives the Jira export: the time
 	// spent in seconds (models/lib/jiraTimeTracking.js).
-	Timetracking                      jsObject `json:"timetracking,omitempty"`
-	SprintID, ReleaseID               string   `json:"-"`
-	TaigaStoryPoints                  *float64 `json:"-"`
-	JiraEstimate                      jsObject `json:"-"`
-	JiraPastSprintIDs                 []string `json:"-"`
-	JiraReleaseIDs                    []string `json:"-"`
-	JiraIssueType, JiraStatusCategory string   `json:"-"`
+	Timetracking                      jsObject   `json:"timetracking,omitempty"`
+	SprintID, ReleaseID               string     `json:"-"`
+	JiraWorklogs                      []jsObject `json:"-"`
+	TaigaStoryPoints                  *float64   `json:"-"`
+	JiraEstimate                      jsObject   `json:"-"`
+	JiraPastSprintIDs                 []string   `json:"-"`
+	JiraReleaseIDs                    []string   `json:"-"`
+	JiraIssueType, JiraStatusCategory string     `json:"-"`
 }
 
 type extWipLimit struct {
@@ -293,7 +294,12 @@ func (s *Server) collectExternal(ctx context.Context, b *Board, u *User, format 
 		ids = append(ids, strOf(c["_id"]))
 	}
 	var comments, checklists, items []bson.M
+	var jiraWorklogs []map[string]any
 	if len(ids) > 0 {
+		if format == "jira" && want.has("dates") {
+			jiraWorklogs = s.findDocs(ctx, "timeEntries", bson.M{"boardId": eq(b.ID), "cardId": dbIn(ids), "source": "manual"},
+				options.Find().SetSort(bson.D{{Key: "date", Value: 1}, {Key: "_id", Value: 1}}))
+		}
 		if want.has("comments") {
 			if cur, err := s.db.Collection("card_comments").Find(ctx, bson.M{"cardId": dbIn(ids)}, options.Find().SetSort(bson.D{{Key: "createdAt", Value: 1}})); err == nil {
 				_ = cur.All(ctx, &comments)
@@ -338,6 +344,11 @@ func (s *Server) collectExternal(ctx context.Context, b *Board, u *User, format 
 	for _, cm := range comments {
 		addUser(cm["userId"])
 	}
+	if want.has("people") {
+		for _, log := range jiraWorklogs {
+			addUser(log["userId"])
+		}
+	}
 	var users []bson.M
 	if len(userIDs) > 0 {
 		if cur, err := s.db.Collection("users").Find(ctx, bson.M{"_id": dbIn(userIDs)}); err == nil {
@@ -357,6 +368,25 @@ func (s *Server) collectExternal(ctx context.Context, b *Board, u *User, format 
 		if format == "jira" && want.has("people") {
 			displayName[id] = strOf(asM(u["profile"])["fullname"])
 		}
+	}
+	worklogsByCard := map[string][]jsObject{}
+	for _, log := range jiraWorklogs {
+		seconds, ok := jiraTimeSeconds(log["hours"])
+		if !ok || seconds <= 0 || seconds > 3600000 {
+			continue
+		}
+		entry := jsObject{{"timeSpentSeconds", seconds}}
+		if date := strOf(log["date"]); linearDay.MatchString(date) {
+			entry.set("started", date+"T00:00:00.000Z")
+		}
+		if user := username[strOf(log["userId"])]; want.has("people") && user != "" {
+			entry.set("author", jsObject{{"name", user}})
+		}
+		if note := strOf(log["note"]); want.has("comments") && note != "" {
+			entry.set("comment", anon.text(note))
+		}
+		id := strOf(log["cardId"])
+		worklogsByCard[id] = append(worklogsByCard[id], entry)
 	}
 	var exportFields *fieldReader
 	var jiraTimeIds [2]string
@@ -421,6 +451,7 @@ func (s *Server) collectExternal(ctx context.Context, b *Board, u *User, format 
 			it.SpentTime = n
 		}
 		if format == "jira" && want.has("dates") {
+			it.JiraWorklogs = worklogsByCard[id]
 			if seconds, ok := jiraTimeSeconds(c["spentTime"]); ok {
 				it.Timetracking.set("timeSpentSeconds", seconds)
 			}

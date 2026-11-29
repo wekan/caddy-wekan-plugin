@@ -914,6 +914,34 @@ func TestImportJiraWorklogs(t *testing.T) {
 			t.Fatalf("%s worklog = %v", source, row)
 		}
 	}
+	token := login(t, w, "ann")
+	for selection, wantNote := range map[string]string{"dates": "", "dates,comments": "Former user: **note**"} {
+		request, err := http.NewRequest("GET", w.srv.URL+"/api/boards/"+strOf(card["boardId"])+"/export/jira?fields="+selection, nil)
+		if err != nil {
+			t.Fatal(err)
+		}
+		request.Header.Set("Authorization", "Bearer "+token)
+		response, err := testClient.Do(request)
+		if err != nil {
+			t.Fatal(err)
+		}
+		raw := body(t, response)
+		source, err := decodeJS([]byte(raw))
+		if err != nil || response.StatusCode != http.StatusOK {
+			t.Fatalf("export status = %d, decode error = %v", response.StatusCode, err)
+		}
+		imported, err := parseJira(source)
+		if err != nil {
+			t.Fatal(err)
+		}
+		task := importTasks(imported)[0]
+		logs, _ := jsGet(task, "jira_worklogs").([]jiraWorklog)
+		if jsGet(task, "spentTime") != 2.0 || len(logs) != 1 || logs[0].hours != 0.5 ||
+			logs[0].day != "2026-11-10" || logs[0].note != wantNote {
+			t.Fatalf("reimport with %s: %v", selection, task)
+		}
+	}
+
 }
 
 func TestJiraImportClosedSprintSnapshots(t *testing.T) {
