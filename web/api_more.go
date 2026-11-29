@@ -410,6 +410,11 @@ func (s *Server) insertItem(r *http.Request, u *User, c *Card, checklistID any, 
 	id := randomID()
 	_, err := s.insertRecorded(r.Context(), u.ID, "checklistItem", bson.M{"_id": id, "cardId": c.ID,
 		"checklistId": checklistID, "title": title, "sort": sort, "isFinished": false, "createdAt": time.Now().UTC()})
+	if err == nil {
+		s.activity(r.Context(), u.ID, "addChecklistItem", bson.M{"boardId": c.BoardID, "cardId": c.ID,
+			"checklistId": checklistID, "checklistItemId": id, "checklistItemName": title,
+			"listId": c.ListID, "swimlaneId": c.SwimlaneID})
+	}
 	return id, err
 }
 
@@ -454,14 +459,14 @@ func (s *Server) apiAddChecklist(w http.ResponseWriter, r *http.Request, u *User
 		apiError(w, http.StatusInternalServerError, err.Error())
 		return
 	}
+	s.activity(r.Context(), u.ID, "addChecklist", bson.M{"boardId": b.ID, "cardId": c.ID, "checklistId": id,
+		"checklistName": title, "listId": c.ListID, "swimlaneId": c.SwimlaneID})
 	for i, it := range items {
 		if _, err := s.insertItem(r, u, c, id, it, i); err != nil {
 			apiError(w, http.StatusInternalServerError, err.Error())
 			return
 		}
 	}
-	s.activity(r.Context(), u.ID, "addChecklist", bson.M{"boardId": b.ID, "cardId": c.ID, "checklistId": id,
-		"checklistName": title, "listId": c.ListID, "swimlaneId": c.SwimlaneID})
 	s.hub.publishFrom(b.ID, "board-changed", r.Header.Get("X-Weddy-Page"))
 	writeJSON(w, http.StatusOK, map[string]any{"_id": id})
 }
@@ -485,9 +490,14 @@ func (s *Server) apiDeleteChecklist(w http.ResponseWriter, r *http.Request, u *U
 		return
 	}
 	_, _ = s.db.Collection("checklistItems").DeleteMany(r.Context(), bson.M{"checklistId": cl["_id"]})
-	if _, err := s.deleteOneRecorded(r.Context(), u.ID, "checklist", bson.M{"_id": cl["_id"]}); err != nil {
+	result, err := s.deleteOneRecorded(r.Context(), u.ID, "checklist", bson.M{"_id": cl["_id"], "cardId": eq(c.ID)})
+	if err != nil {
 		apiError(w, http.StatusInternalServerError, err.Error())
 		return
+	}
+	if result.DeletedCount > 0 {
+		s.activity(r.Context(), u.ID, "removeChecklist", bson.M{"boardId": b.ID, "cardId": c.ID,
+			"checklistId": cl["_id"], "checklistName": cl["title"], "listId": c.ListID, "swimlaneId": c.SwimlaneID})
 	}
 	s.hub.publishFrom(b.ID, "board-changed", r.Header.Get("X-Weddy-Page"))
 	writeJSON(w, http.StatusOK, map[string]any{"_id": cl["_id"]})
