@@ -31,6 +31,7 @@ type minicardDependencyCard struct {
 	Assigners    any      `bson:"assigners"`
 	SpentHours   any      `bson:"spentTime"`
 	Overtime     any      `bson:"isOvertime"`
+	Vote         any      `bson:"vote"`
 	Dependencies any      `bson:"cardDependencies"`
 }
 
@@ -65,7 +66,7 @@ func (s *Server) minicardDependencyCards(ctx context.Context, ids bson.A) map[st
 		return cards
 	}
 	cur, err := s.db.Collection("cards").Find(ctx, bson.M{"_id": dbIn(ids), "archived": bson.M{"$ne": true}, "deletedAt": nil},
-		options.Find().SetProjection(bson.M{"boardId": 1, "swimlaneId": 1, "labelIds": 1, "assignees": 1, "cardNumber": 1, "userId": 1, "requestedBy": 1, "requesters": 1, "assignedBy": 1, "assigners": 1, "spentTime": 1, "isOvertime": 1, "cardDependencies": 1}))
+		options.Find().SetProjection(bson.M{"boardId": 1, "swimlaneId": 1, "labelIds": 1, "assignees": 1, "cardNumber": 1, "userId": 1, "requestedBy": 1, "requesters": 1, "assignedBy": 1, "assigners": 1, "spentTime": 1, "isOvertime": 1, "vote": 1, "cardDependencies": 1}))
 	if err != nil {
 		return cards
 	}
@@ -105,7 +106,7 @@ func minicardBoardPeople(board *Board, value any) []string {
 
 type minicardSourceSettings struct {
 	dependencies, number, creator, attachments, attachmentCount, spentTime, assignedBy, requestedBy, commentCount, swimlaneName bool
-	linkedCard, labels, labelsAbove, labelText, customFields                                                                    bool
+	linkedCard, labels, labelsAbove, labelText, customFields, vote                                                              bool
 	dateFormat                                                                                                                  string
 }
 
@@ -141,6 +142,7 @@ func (s *Server) annotateMinicardSources(ctx context.Context, board *Board, view
 		input := cardDeps{board, card.minicardDepsRaw}
 		number := card.CardNumber
 		creator := card.UserID
+		vote := card.minicardVoteRaw
 		requestedBy, requesters := card.RequestedBy, card.minicardRequestersRaw
 		assignedBy, assigners := card.minicardAssignedByRaw, card.minicardAssignersRaw
 		sourceID := card.ID
@@ -160,6 +162,7 @@ func (s *Server) annotateMinicardSources(ctx context.Context, board *Board, view
 			input = cardDeps{sourceBoard, normalizeDependencies(source.Dependencies)}
 			number = source.CardNumber
 			creator = source.CreatorID
+			vote = source.Vote
 			assignedBy, _ = source.AssignedBy.(string)
 			assigners = source.Assigners
 			requestedBy, _ = source.RequestedBy.(string)
@@ -199,6 +202,14 @@ func (s *Server) annotateMinicardSources(ctx context.Context, board *Board, view
 		if show.requestedBy {
 			card.MinicardRequestedBy = requestedBy
 			card.minicardRequesterIDs = minicardBoardPeople(input.board, requesters)
+		}
+		if show.vote {
+			data := asM(vote)
+			if question := docString(data, "question"); question != "" {
+				positive, negative := stringsOf(data["positive"]), stringsOf(data["negative"])
+				card.MinicardVote = &voteView{Question: question, Positive: len(positive), Negative: len(negative),
+					For: slices.Contains(positive, viewer.ID), Against: slices.Contains(negative, viewer.ID)}
+			}
 		}
 		if show.customFields {
 			var raw bson.M

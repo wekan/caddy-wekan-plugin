@@ -20,7 +20,7 @@ var minicardPartOf = map[string]string{
 	"scrumBacklogRank": "scrum", "scrumIssueType": "issueType",
 	"receivedDate": "dates", "startDate": "dates", "dueDate": "dates", "endDate": "dates",
 	"swimlaneName": "swimlaneName", "customFields": "customFields", "labels": "labels", "location": "location", "assignee": "assignee", "members": "members", "requestedBy": "requestedBy", "assignedBy": "assignedBy",
-	"spentTime": "spentTime", "attachments": "attachments", "attachmentCount": "attachmentCount", "creator": "creator", "dependencies": "dependencies", "cardSortingByNumber": "cardSortingByNumber", "checklists": "checklists", "checklistCount": "checklistCount", "commentCount": "commentCount", "comments": "comments", "activities": "activities", "descriptionText": "descriptionBadge",
+	"spentTime": "spentTime", "attachments": "attachments", "attachmentCount": "attachmentCount", "creator": "creator", "dependencies": "dependencies", "cardSortingByNumber": "cardSortingByNumber", "checklists": "checklists", "checklistCount": "checklistCount", "vote": "vote", "commentCount": "commentCount", "comments": "comments", "activities": "activities", "descriptionText": "descriptionBadge",
 }
 
 // minicardPart is one part of the minicard, by its key.
