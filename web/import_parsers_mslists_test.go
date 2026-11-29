@@ -1,7 +1,11 @@
 package web
 
 import (
+	"context"
 	"net/url"
+
+	"go.mongodb.org/mongo-driver/v2/bson"
+	"go.mongodb.org/mongo-driver/v2/mongo/options"
 	"reflect"
 	"strings"
 	"testing"
@@ -78,5 +82,28 @@ func TestAzureDevOpsCSVImport(t *testing.T) {
 	res, _ := post(t, client, path, url.Values{"text": {text}, "membersMode": {"me"}})
 	if location := res.Header.Get("Location"); res.StatusCode != 303 || !strings.HasPrefix(location, "/b/") {
 		t.Fatalf("Azure DevOps import HTTP %d, location %q", res.StatusCode, location)
+	}
+}
+
+func TestMicrosoftCSVImportLinks(t *testing.T) {
+	w := newTestWeKan(t)
+	w.seedUser(t, "ann", "pw")
+	client := w.client(t)
+	w.signIn(t, client, "ann", "pw")
+
+	for _, disabled := range []bool{false, true} {
+		if _, err := w.db.Collection("settings").UpdateOne(context.Background(), bson.M{},
+			bson.M{"$set": bson.M{"disableAllImport": disabled}}, options.UpdateOne().SetUpsert(true)); err != nil {
+			t.Fatal(err)
+		}
+		res, page := get(t, client, w.srv.URL+"/")
+		if res.StatusCode != 200 {
+			t.Fatalf("all boards HTTP %d", res.StatusCode)
+		}
+		for _, path := range []string{"/import/azuredevops", "/import/mslists"} {
+			if strings.Contains(page, `href="`+path+`"`) == disabled {
+				t.Errorf("import disabled=%v: unexpected visibility for %s", disabled, path)
+			}
+		}
 	}
 }

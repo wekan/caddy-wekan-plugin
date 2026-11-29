@@ -7,6 +7,12 @@
       ul.pop-over-list
         each format in .MassExportFormats
           li: a.export-all-boards-format(href="/api/export-all-boards/{{.Key}}?download=1", download) {{.Label}}
+  if not .ImportDisabled
+    details
+      summary {{t $.L "import-board-c"}}
+      ul
+        li: a(href="/import/azuredevops") Azure DevOps Boards
+        li: a(href="/import/mslists") Microsoft Lists
   //- WeKan's All Boards sections, each with its count.
   ul.board-list-menu.js-board-sections
     each sec in .Sections
