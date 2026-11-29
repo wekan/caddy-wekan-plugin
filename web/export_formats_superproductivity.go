@@ -279,6 +279,13 @@ func formatSuperProductivity(d extBoard, now int64) string {
 		if i.SpentTime > 0 {
 			timeSpent = int64(math.Round(i.SpentTime * 3600000))
 		}
+		timeEstimate := 0.0
+		if hours, ok := jsToNumber(cdString(jsGet(i.CustomFields, "Time estimate (hours)"))); ok && hours > 0 {
+			if millis := hours * 3600000; !math.IsInf(millis, 0) {
+				timeEstimate = math.Round(millis)
+			}
+		}
+		priority := spPriority[strings.ToLower(jsTrim(cdString(jsGet(i.CustomFields, "Priority"))))]
 		onDay := jsObject{}
 		if timeSpent != 0 {
 			at := created
@@ -296,7 +303,7 @@ func formatSuperProductivity(d extBoard, now int64) string {
 			k string
 			v any
 		}{{"id", id}, {"title", title}, {"subTaskIds", nil}, {"timeSpentOnDay", onDay}, {"timeSpent", timeSpent},
-			{"timeEstimate", 0}, {"isDone", isDone}, {"notes", strings.Join(notes, "\n\n")}, {"tagIds", tagIDs},
+			{"timeEstimate", timeEstimate}, {"isDone", isDone}, {"notes", strings.Join(notes, "\n\n")}, {"tagIds", tagIDs},
 			{"created", created}, {"attachments", []any{}}, {"projectId", projectID}} {
 			t.set(kv.k, kv.v)
 		}
@@ -316,6 +323,14 @@ func formatSuperProductivity(d extBoard, now int64) string {
 			} else {
 				t.set("dueWithTime", due)
 			}
+		}
+		switch priority {
+		case "Low":
+			t.set("priority", 1)
+		case "Medium":
+			t.set("priority", 2)
+		case "High":
+			t.set("priority", 3)
 		}
 		taskObjs[n], tagIDsOf[n] = t, tagIDs
 		for _, tid := range tagIDs {

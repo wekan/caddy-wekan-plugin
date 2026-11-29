@@ -922,7 +922,7 @@ func TestObsidianExportPriorityAndMultilineField(t *testing.T) {
 	}
 }
 
-func TestTasksOrgExportCustomFields(t *testing.T) {
+func TestTasksOrgAndSuperProductivityExportCustomFields(t *testing.T) {
 	w := newTestWeKan(t)
 	w.seedUser(t, "ann", "pw")
 	admin := login(t, w, "ann")
@@ -935,6 +935,7 @@ func TestTasksOrgExportCustomFields(t *testing.T) {
 	}{
 		{"Priority", "text", "High"},
 		{"Estimate (hours)", "number", 1.25},
+		{"Time estimate (hours)", "number", 0.5},
 	} {
 		id := randomID()
 		if _, err := w.db.Collection("customFields").InsertOne(ctx, bson.M{
@@ -957,6 +958,26 @@ func TestTasksOrgExportCustomFields(t *testing.T) {
 		path := w.srv.URL + "/api/boards/" + board.ID + "/export/tasksorg?fields=" + fields
 		if status := call(t, "GET", path, admin, "", &backup); status != 200 || len(backup.Data.Tasks) != 1 {
 			t.Fatalf("fields=%s: HTTP %d, backup %+v", fields, status, backup)
+		}
+		var productivity struct {
+			Data struct {
+				Task struct {
+					Entities map[string]map[string]any
+				}
+			}
+		}
+		path = w.srv.URL + "/api/boards/" + board.ID + "/export/superproductivity?fields=" + fields
+		if status := call(t, "GET", path, admin, "", &productivity); status != 200 || len(productivity.Data.Task.Entities) != 1 {
+			t.Fatalf("fields=%s: Super Productivity HTTP %d, backup %+v", fields, status, productivity)
+		}
+		for _, task := range productivity.Data.Task.Entities {
+			if fields == "custom-fields" {
+				if task["priority"] != float64(3) || task["timeEstimate"] != float64(1800000) {
+					t.Fatalf("Super Productivity custom fields mapped incorrectly: %v", task)
+				}
+			} else if task["priority"] != nil || task["timeEstimate"] != float64(0) {
+				t.Fatalf("Super Productivity exported unselected fields: %v", task)
+			}
 		}
 		task := backup.Data.Tasks[0].Task
 		if fields == "custom-fields" {
