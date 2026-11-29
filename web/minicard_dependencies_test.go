@@ -123,7 +123,7 @@ func TestMinicardNumberUsesReadableSource(t *testing.T) {
 	if strings.Contains(html, "minicard-creator") {
 		t.Fatal("creator should be hidden by default")
 	}
-	for i, name := range []string{"<source-file>.txt", "second.txt", "third.txt", "fourth.txt", "fifth.txt", "sixth.txt", "removed.txt", "wrong-board.txt"} {
+	for i, name := range []string{"oldest.txt", "second.txt", "third.txt", "fourth.txt", "fifth.txt", "<source-file>.txt", "removed.txt", "wrong-board.txt"} {
 		meta := bson.M{"cardId": source.Card, "boardId": source.ID}
 		doc := bson.M{"_id": randomID(), "name": name, "uploadedAt": i, "meta": meta}
 		if name == "removed.txt" {
@@ -153,8 +153,8 @@ func TestMinicardNumberUsesReadableSource(t *testing.T) {
 	if strings.Count(html, "minicard-attachment-count") != 1 || !strings.Contains(html, `class="badge-text">6</span>`) ||
 		strings.Count(html, "minicard-attachment-name") != 5 ||
 		!strings.Contains(html, "&lt;source-file&gt;.txt") || !strings.Contains(html, "fifth.txt") ||
-		strings.Contains(html, "sixth.txt") || strings.Contains(html, "removed.txt") || strings.Contains(html, "wrong-board.txt") {
-		t.Fatal("the link should show the first five live source attachment names as escaped text")
+		strings.Contains(html, "oldest.txt") || strings.Contains(html, "removed.txt") || strings.Contains(html, "wrong-board.txt") {
+		t.Fatal("the link should show the newest five live source attachment names as escaped text")
 	}
 	_, html = get(t, bobClient, url)
 	if strings.Contains(html, "minicard-stickers") {

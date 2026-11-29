@@ -22,7 +22,7 @@ func (s *Server) annotateMinicardAttachments(ctx context.Context, sources map[mi
 	}
 	cursor, err := s.db.Collection("attachments").Find(ctx,
 		bson.M{"meta.cardId": dbIn(cards), "deletedAt": nil},
-		options.Find().SetSort(bson.D{{Key: "uploadedAt", Value: 1}, {Key: "_id", Value: 1}}).
+		options.Find().SetSort(bson.D{{Key: "uploadedAt", Value: -1}, {Key: "_id", Value: -1}}).
 			SetProjection(bson.M{"name": 1, "meta.cardId": 1, "meta.boardId": 1}))
 	if err != nil {
 		return
