@@ -1,0 +1,8 @@
+﻿ID,Work Item Type,Title,Assigned To,State,Tags,Description
+,Bug,Write   spec now,alice,To Do,priority:H; web dev; project:Plant.Pumps; @home; big deal; p2; a b; x y,"<p>line one</p><p>line &quot;two&quot; &lt;b&gt;</p><h3>Steps</h3><ul data-type=""taskList""><li data-checked=""true"" data-type=""taskItem""><p>a &amp; b</p></li><li data-checked=""false"" data-type=""taskItem""><p>c</p></li></ul>"
+,Task,-minus first,,Done,priority:B; raw; done; won't do; =SUM(1),"<p>first<br>second</p><ul data-type=""taskList""><li data-checked=""false"" data-type=""taskItem""><p>one</p></li><li data-checked=""true"" data-type=""taskItem""><p></p></li></ul>"
+,Task,"multi
+  line	title",,,Archived list,
+,Task,No list item,,,p1; Started,
+,Task,Orphan of an archived list,,,,
+,Task,Backlogged,,,Backlog,

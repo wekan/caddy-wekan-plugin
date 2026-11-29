@@ -156,8 +156,10 @@ func formatWrikeRows(d extBoard, rules []bson.M) workbookRows {
 		for c, name := range columns {
 			if x, ok := v[name]; ok {
 				row[c] = x
+			} else if value := jsGet(i.CustomFields, name); value != nil {
+				row[c] = value
 			} else {
-				row[c] = jsGet(i.CustomFields, name)
+				row[c] = ""
 			}
 		}
 		rows = append(rows, row)

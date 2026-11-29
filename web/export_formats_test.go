@@ -38,6 +38,7 @@ func TestExternalFormatsAreWeKans(t *testing.T) {
 	formats["linear"], formats["clickup"], formats["pivotal"], formats["quire"] = formatLinearCsv(d), formatClickUpCsv(d), formatPivotalCsv(d), formatQuireCsv(d)
 	formats["ticktick"] = formatTickTickCsv(d, time.Date(2026, 11, 10, 12, 0, 0, 0, time.UTC))
 	formats["redmine"], formats["notion"] = formatRedmineCsv(d), formatNotionCsv(d)
+	formats["azuredevops"], formats["mslists"] = formatAzureDevOpsCSV(d), formatMicrosoftListsCSV(d)
 	var withRules struct {
 		WorkflowRules []struct {
 			Trigger, Action map[string]any
