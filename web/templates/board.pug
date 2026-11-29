@@ -1468,7 +1468,16 @@
                   i.fa.fa-caret-right
                 else
                   i.fa.fa-caret-down
-            span.swimlane-header-name.title {{.Title}}
+            if and $.CanEdit (ne .Type "template-container")
+              details.swimlane-rename
+                summary(title="{{t $.L `rename`}}")
+                  span.swimlane-header-name.title {{.Title}}
+                form(method="post", action="/b/{{$.Board.ID}}/swimlanes/title", up-submit, up-target=".board-wrapper")
+                  input(type="hidden", name="lane", value="{{.ID}}")
+                  input(type="text", name="title", value="{{.Title}}", required, aria-label="{{t $.L `rename`}}")
+                  button.primary(type="submit") {{t $.L "save"}}
+            else
+              span.swimlane-header-name.title {{.Title}}
             if or $.CanExport $.CanEdit
               a.js-open-swimlane-menu.swimlane-header-menu-icon(href="#", data-swimlane="{{.ID}}", data-color="{{.ColorHex}}", title="{{t $.L `swimlaneActionPopup-title`}}", aria-label="{{t $.L `swimlaneActionPopup-title`}}")
                 i.fa.fa-bars

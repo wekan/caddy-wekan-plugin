@@ -1185,6 +1185,32 @@ func TestAddSwimlaneFromHeader(t *testing.T) {
 	if code := add(ann, "  ", "below"); code != 400 {
 		t.Fatalf("negative: a title is needed: %d", code)
 	}
+	renamePath := w.srv.URL + "/b/" + b.ID + "/swimlanes/title"
+	rename := func(cl *http.Client, lane, title string) int {
+		res, err := cl.PostForm(renamePath, url.Values{"lane": {lane}, "title": {title}})
+		if err != nil {
+			t.Fatal(err)
+		}
+		res.Body.Close()
+		return res.StatusCode
+	}
+	if code := rename(rob, first.ID, "Denied"); code != http.StatusForbidden {
+		t.Fatalf("reader rename status: %d", code)
+	}
+	if code := rename(ann, "missing", "Missing lane"); code != http.StatusNotFound {
+		t.Fatalf("missing lane status: %d", code)
+	}
+	if code := rename(ann, first.ID, "  New lane  "); code != http.StatusSeeOther {
+		t.Fatalf("rename status: %d", code)
+	}
+	_, html := get(t, ann, w.srv.URL+"/b/"+b.ID+"/"+b.Slug)
+	if !strings.Contains(html, `class="swimlane-header-name title">New lane<`) || !strings.Contains(html, "/swimlanes/title") {
+		t.Fatal("the new swimlane name and editor should render")
+	}
+	n, err := w.db.Collection("changeHistory").CountDocuments(ctx, bson.M{"boardId": b.ID, "entityId": first.ID, "entityType": "swimlane", "group": "title"})
+	if err != nil || n != 1 {
+		t.Fatalf("expected one swimlane title history row, got %d: %v", n, err)
+	}
 }
 
 // #5462 / #5997: a read-only member cannot reorder lists, by updateListSort or

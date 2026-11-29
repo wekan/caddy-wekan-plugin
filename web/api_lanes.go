@@ -627,6 +627,41 @@ func (s *Server) moveListTo(ctx context.Context, u *User, b, to *Board, l bson.M
 	return nil
 }
 
+func (s *Server) swimlaneTitlePage(w http.ResponseWriter, r *http.Request, u *User) {
+	ctx := r.Context()
+	b, err := s.boardFor(ctx, r.PathValue("board"), u)
+	if err != nil {
+		http.NotFound(w, r)
+		return
+	}
+	if !b.Writable(u, "write", nil) {
+		http.Error(w, "Forbidden", http.StatusForbidden)
+		return
+	}
+	id, title := r.PostFormValue("lane"), strings.TrimSpace(r.PostFormValue("title"))
+	if !validID(id) {
+		http.NotFound(w, r)
+		return
+	}
+	if title == "" || strings.ContainsRune(title, 0) {
+		http.Error(w, "Invalid swimlane title", http.StatusBadRequest)
+		return
+	}
+	result, err := s.entityUpdateOne(ctx, u.ID, "swimlane",
+		bson.M{"_id": eq(id), "boardId": b.ID, "archived": bson.M{"$ne": true}, "type": bson.M{"$ne": "template-container"}},
+		bson.M{"$set": bson.M{"title": title}})
+	if err != nil {
+		http.Error(w, "Could not update swimlane title", http.StatusInternalServerError)
+		return
+	}
+	if result.MatchedCount == 0 {
+		http.NotFound(w, r)
+		return
+	}
+	s.hub.publishFrom(b.ID, "board-changed", r.Header.Get("X-Weddy-Page"))
+	http.Redirect(w, r, "/b/"+b.ID+"/"+b.Slug, http.StatusSeeOther)
+}
+
 func (s *Server) swimlaneColorPage(w http.ResponseWriter, r *http.Request, u *User) {
 	b, err := s.boardFor(r.Context(), r.PathValue("board"), u)
 	if err != nil {
