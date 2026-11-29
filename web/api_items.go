@@ -96,7 +96,12 @@ func (s *Server) apiEditChecklistItem(w http.ResponseWriter, r *http.Request, u 
 	if it == nil {
 		return
 	}
-	if s.refuseInList(r.Context(), b, s.listOfCard(r.Context(), docString(it, "cardId")), u, "write", "rest:checklist-item") {
+	var card Card
+	if s.db.Collection("cards").FindOne(r.Context(), bson.M{"_id": eq(docString(it, "cardId")), "boardId": b.ID, "deletedAt": nil}).Decode(&card) != nil {
+		apiError(w, http.StatusNotFound, "Card not found")
+		return
+	}
+	if s.refuseInList(r.Context(), b, card.ListID, u, "write", "rest:checklist-item") {
 		apiError(w, http.StatusForbidden, "Forbidden")
 		return
 	}
@@ -132,9 +137,57 @@ func (s *Server) apiEditChecklistItem(w http.ResponseWriter, r *http.Request, u 
 		update["$set"] = set
 	}
 	if len(update) > 0 {
-		if _, err := s.entityUpdateOne(r.Context(), u.ID, "checklistItem", bson.M{"_id": it["_id"]}, update); err != nil {
+		ctx := r.Context()
+		filter := bson.M{"_id": it["_id"], "cardId": eq(card.ID), "checklistId": it["checklistId"]}
+		var checklist bson.M
+		wasFinished, _ := it["isFinished"].(bool)
+		isFinished, hasCompletion := set["isFinished"].(bool)
+		changing := hasCompletion && wasFinished != isFinished
+		wasComplete := false
+		if hasCompletion {
+			filter["isFinished"] = bson.M{"$ne": true}
+			if wasFinished {
+				filter["isFinished"] = true
+			}
+		}
+		if changing && s.db.Collection("checklists").FindOne(ctx, bson.M{"_id": it["checklistId"], "cardId": eq(card.ID)}).Decode(&checklist) == nil {
+			wasComplete = s.checklistFinished(ctx, checklist)
+		}
+		result, err := s.entityUpdateOne(ctx, u.ID, "checklistItem", filter, update)
+		if err != nil {
 			apiError(w, http.StatusInternalServerError, err.Error())
 			return
+		}
+		if result.MatchedCount == 0 {
+			apiError(w, http.StatusConflict, "Checklist item changed")
+			return
+		}
+		if changing && result.ModifiedCount > 0 {
+			kind := "uncheckedItem"
+			if isFinished {
+				kind = "checkedItem"
+			}
+			place := func() bson.M {
+				return bson.M{"boardId": b.ID, "cardId": card.ID, "listId": card.ListID,
+					"swimlaneId": card.SwimlaneID, "checklistId": it["checklistId"]}
+			}
+			checklistActivity := func(kind string) {
+				fields := place()
+				fields["checklistName"] = checklist["title"]
+				s.activity(ctx, u.ID, kind, fields)
+			}
+			if wasComplete {
+				checklistActivity("uncompleteChecklist")
+			}
+			fields := place()
+			fields["checklistItemId"], fields["checklistItemName"] = it["_id"], it["title"]
+			if title, ok := set["title"]; ok {
+				fields["checklistItemName"] = title
+			}
+			s.activity(ctx, u.ID, kind, fields)
+			if checklist != nil && s.checklistFinished(ctx, checklist) {
+				checklistActivity("completeChecklist")
+			}
 		}
 		s.hub.publishFrom(b.ID, "board-changed", r.Header.Get("X-Weddy-Page"))
 	}
