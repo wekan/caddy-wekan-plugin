@@ -74,3 +74,35 @@ func (s *Server) replayTemplateListArchive(ctx context.Context, row, target map[
 	s.hub.publish(boardID, "board-changed")
 	return true
 }
+
+func (s *Server) replaySwimlaneArchive(ctx context.Context, row, target map[string]any, direction string) bool {
+	boardID, laneID, rowID := docString(row, "boardId"), docString(row, "entityId"), docString(row, "_id")
+	archive, valid := target["value"].(bool)
+	if !valid || !validID(boardID) || !validID(laneID) || !validID(rowID) || docString(row, "group") != "lifecycle" {
+		return false
+	}
+	snapshot, _ := row["newContent"].(map[string]any)
+	replay := swimlaneArchiveReplay{key: rowID + ":" + direction}
+	for key, target := range map[string]*[]string{
+		"swimlaneArchiveCards": &replay.selection.Cards,
+		"swimlaneArchiveLists": &replay.selection.Lists,
+	} {
+		values, ok := snapshot[key].([]any)
+		if !ok {
+			return false
+		}
+		*target = make([]string, 0, len(values))
+		for _, value := range values {
+			id, ok := value.(string)
+			if !ok || !validID(id) {
+				return false
+			}
+			*target = append(*target, id)
+		}
+	}
+	if err := s.runSwimlaneArchive(ctx, "", boardID, laneID, archive, &replay); err != nil {
+		return false
+	}
+	s.hub.publish(boardID, "board-changed")
+	return true
+}

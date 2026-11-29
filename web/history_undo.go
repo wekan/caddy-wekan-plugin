@@ -243,6 +243,13 @@ func (s *Server) applyHistoryRow(ctx context.Context, row map[string]any, direct
 		}
 		filter := bson.M{"_id": eq(docString(row, "entityId"))}
 		update := bson.M{"$set": bson.M{field: value}}
+		if coll == "swimlanes" && field == "archived" {
+			snapshot, _ := row["newContent"].(map[string]any)
+			if _, grouped := snapshot["swimlaneArchiveCards"]; grouped {
+				return s.replaySwimlaneArchive(ctx, row, content, direction)
+			}
+			filter["swimlaneArchivePending"] = nil
+		}
 		if coll == "lists" && field == "archived" {
 			snapshot, _ := row["newContent"].(map[string]any)
 			if snapshot["archiveGrouped"] == true {
