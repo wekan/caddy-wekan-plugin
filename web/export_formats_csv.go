@@ -581,7 +581,7 @@ func formatClickUpCsv(d extBoard) string {
 			}
 			return ""
 		}
-		priority := strings.ToLower(jsOrString(jsGet(fields, "Priority")))
+		priority := strings.ToLower(cdString(jsGet(fields, "Priority")))
 		switch priority {
 		case "1":
 			priority = "urgent"
@@ -605,7 +605,7 @@ func formatClickUpCsv(d extBoard) string {
 			"Space Name": d.Board.Title, "Priority": priority, "Folder Name/Path": jsOrString(jsGet(fields, "Folder")), "Time Estimated": milliseconds(estimate), "Time Spent": milliseconds(i.SpentTime), "Checklist": strings.Join(checklist, ",")}
 		for _, field := range columns[len(clickupColumns):] {
 			if value := jsGet(fields, field); value != nil {
-				v[field] = jsStr(value)
+				v[field] = cdString(value)
 			}
 		}
 		cells := make([]string, len(columns))
