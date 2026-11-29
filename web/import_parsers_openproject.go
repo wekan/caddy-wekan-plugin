@@ -15,8 +15,6 @@ import (
 
 func init() { importParsers["openproject"] = parseOpenProject }
 
-const openProjectStoryPoints = "Story points"
-
 var (
 	isoDuration       = regexp.MustCompile(`^P(?:(\d+(?:\.\d+)?)D)?(?:T(?:(\d+(?:\.\d+)?)H)?(?:(\d+(?:\.\d+)?)M)?(?:(\d+(?:\.\d+)?)S)?)?$`)
 	customFieldKey    = regexp.MustCompile(`^customField\d+$`)
@@ -153,7 +151,7 @@ func parseOpenProject(data any) (jsObject, error) {
 			custom.set("Progress (%)", p)
 		}
 		if sp, ok := jsGet(wp, "storyPoints").(float64); ok && !isInf(sp) && sp >= 0 {
-			custom.set(openProjectStoryPoints, sp)
+			custom.set(importStoryPointsField, sp)
 			hasStoryPoints = true
 		}
 		id, hasID := "", false

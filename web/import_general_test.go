@@ -841,3 +841,40 @@ func TestImportLinearPlanning(t *testing.T) {
 		}
 	}
 }
+
+func TestImportTaigaScrumEstimate(t *testing.T) {
+	w := newTestWeKan(t)
+	ctx := context.Background()
+	w.seedUser(t, "ann", "pw")
+	c := w.client(t)
+	body(t, w.signIn(t, c, "ann", "pw"))
+	const payload = `{"name":"Taiga points","points":[{"name":"zero","value":0},{"name":"large","value":8}],
+		"roles":[{"name":"developer"},{"name":"observer","computable":false}],
+		"user_stories":[{"ref":1,"subject":"Estimated","role_points":[{"role":"developer","points":"zero"},{"role":"observer","points":"large"}]}]}`
+	res, err := c.PostForm(w.srv.URL+"/import/taiga", url.Values{"text": {payload}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer res.Body.Close()
+	if res.StatusCode != http.StatusSeeOther {
+		t.Fatalf("import status = %d", res.StatusCode)
+	}
+	var board, estimate, card bson.M
+	if err := w.db.Collection("boards").FindOne(ctx, bson.M{"title": "Taiga points"}).Decode(&board); err != nil {
+		t.Fatal(err)
+	}
+	if err := w.db.Collection("customFields").FindOne(ctx, bson.M{"boardIds": board["_id"], "name": "Story points"}).Decode(&estimate); err != nil {
+		t.Fatal(err)
+	}
+	if err := w.db.Collection("cards").FindOne(ctx, bson.M{"boardId": board["_id"], "title": "Estimated"}).Decode(&card); err != nil {
+		t.Fatal(err)
+	}
+	settings := asM(board["scrum"])
+	if estimate["type"] != "number" || settings["estimateCustomFieldId"] != estimate["_id"] || settings["estimateUnit"] != "points" {
+		t.Fatalf("estimate: %v / %v", estimate, settings)
+	}
+	values, _ := card["customFields"].(bson.A)
+	if len(values) != 1 || asM(values[0])["value"] != float64(0) {
+		t.Fatalf("story points = %v", values)
+	}
+}

@@ -117,7 +117,7 @@ func TestImportParsersAreWeKans(t *testing.T) {
 				projected := jsObject{}
 				for _, member := range got {
 					switch member.Key {
-					case "taiga_sprints":
+					case "taiga_sprints", "taiga_story_points":
 						continue
 					case "tasks":
 						for i, raw := range member.Value.([]any) {

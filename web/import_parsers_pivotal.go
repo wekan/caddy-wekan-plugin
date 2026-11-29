@@ -200,7 +200,7 @@ func parsePivotalCsv(text string) (jsObject, error) {
 		custom := jsObject{}
 		if est := get(cells, "estimate"); est != "" && est != "-1" {
 			if n, ok := jsToNumber(est); ok && !math.IsInf(n, 0) && n >= 0 {
-				custom.set("Story points", n)
+				custom.set(importStoryPointsField, n)
 				hasStoryPoints = true
 			} else {
 				unsupported = append(unsupported, importUnsupportedObj(at+"/Estimate", `Pivotal Tracker estimate "`+est+`" is not a number of points`))

@@ -68,6 +68,8 @@ func jsOr(vs ...any) any {
 // label colors.
 var allowedColors = append([]string{"white"}, labelPalette...)
 
+const importStoryPointsField = "Story points"
+
 type generalImport struct {
 	jiraEstimateField string
 	releases          map[string]string
@@ -255,7 +257,7 @@ func (s *Server) importGeneral(ctx context.Context, u *User, doc any, source str
 			return nil, err
 		}
 	}
-	if err := g.cards(b, tasks, columns, (source == "openproject" || source == "pivotal") && jsGet(doc, source+"_story_points") == true); err != nil {
+	if err := g.cards(b, tasks, columns, jsGet(doc, source+"_story_points") == true); err != nil {
 		return nil, err
 	}
 	unsupported, _ := jsGet(doc, "unsupported").([]any)
@@ -318,7 +320,7 @@ func (g *generalImport) cards(b *Board, tasks []any, columns []string, mapStoryP
 			return err
 		}
 		fieldIDs[f.Name] = id
-		if mapStoryPoints && f.Name == openProjectStoryPoints && f.Type == "number" {
+		if mapStoryPoints && f.Name == importStoryPointsField && f.Type == "number" {
 			storyPointsID = id
 		}
 	}

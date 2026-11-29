@@ -525,6 +525,7 @@ func parseTaiga(input any) (jsObject, error) {
 		order float64
 	}
 	var ranked []rankedStory
+	hasStoryPoints := false
 	tasks := []any{}
 	// User stories, in kanban order.
 	storyByRef := map[string]jsObject{}
@@ -596,9 +597,10 @@ func parseTaiga(input any) (jsObject, error) {
 		}
 		extra := jsObject{}
 		if p, ok := storyPoints(story); ok {
-			extra.set("Story points", p)
+			extra.set(importStoryPointsField, p)
+			hasStoryPoints = true
 		} else {
-			extra.set("Story points", undefinedValue{})
+			extra.set(importStoryPointsField, undefinedValue{})
 		}
 		extra.set("Client requirement", trueOrUndef(jsGet(story, "client_requirement")))
 		extra.set("Team requirement", trueOrUndef(jsGet(story, "team_requirement")))
@@ -819,6 +821,9 @@ func parseTaiga(input any) (jsObject, error) {
 
 	if len(sprints) > 0 {
 		out.set("taiga_sprints", sprints)
+	}
+	if hasStoryPoints {
+		out.set("taiga_story_points", true)
 	}
 	if len(labelColors) > 0 {
 		out.set("label_colors", jsOrder(labelColors))
