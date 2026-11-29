@@ -659,7 +659,7 @@ func (s *Server) apiAddComment(w http.ResponseWriter, r *http.Request, u *User) 
 		apiError(w, http.StatusInternalServerError, err.Error())
 		return
 	}
-	s.activity(r.Context(), u.ID, "addComment", bson.M{"boardId": b.ID, "cardId": c.ID, "commentId": id,
+	s.activity(r.Context(), u.ID, "addComment", bson.M{"boardId": b.ID, "cardId": c.ID, "commentId": id, "commentText": req.Comment,
 		"listId": c.ListID, "swimlaneId": c.SwimlaneID})
 	s.hub.publishFrom(b.ID, "board-changed", r.Header.Get("X-Weddy-Page"))
 	writeJSON(w, http.StatusOK, map[string]any{"_id": id})
