@@ -19,7 +19,7 @@ import (
 // fields WeKan guards with deny rules - votes, poker, its board or parent,
 // custom fields, links, Scrum - never get this far.
 
-var cardClientFields = map[string]bool{"title": true, "description": true, "color": true, "archived": true}
+var cardClientFields = map[string]bool{"title": true, "description": true, "color": true, "archived": true, "showListOnMinicard": true}
 
 // hexColor is WeKan's isHexColor: a strict #rrggbb (#5514), never anything a
 // style could be broken out of.
@@ -67,6 +67,14 @@ func (s *Server) methodCardsUpdate(r *http.Request, u *User, args []json.RawMess
 		for k, v := range fields {
 			if !cardClientFields[k] {
 				return nil, denied
+			}
+			if k == "showListOnMinicard" {
+				on, ok := v.(bool)
+				if op != "$set" || !ok || len(mod) != 1 || len(fields) != 1 {
+					return nil, &methodError{"400", "showListOnMinicard must be a single boolean update"}
+				}
+				set[k] = on
+				continue
 			}
 			if k == "archived" {
 				on, ok := v.(bool)
@@ -116,7 +124,11 @@ func (s *Server) methodCardsUpdate(r *http.Request, u *User, args []json.RawMess
 	if len(unset) > 0 {
 		update["$unset"] = unset
 	}
-	res, err := s.cardsUpdateOne(ctx, u.ID, bson.M{"_id": eq(id), "boardId": b.ID}, update)
+	selector := bson.M{"_id": eq(id), "boardId": b.ID}
+	if _, ok := set["showListOnMinicard"]; ok {
+		selector["deletedAt"] = nil
+	}
+	res, err := s.cardsUpdateOne(ctx, u.ID, selector, update)
 	if err != nil {
 		return nil, err
 	}
