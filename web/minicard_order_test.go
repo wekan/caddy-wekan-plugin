@@ -67,3 +67,14 @@ func TestMinicardFollowsTheMinicardPane(t *testing.T) {
 		t.Fatalf("the Minicard pane's order: %s", got)
 	}
 }
+
+func TestMinicardDateFlags(t *testing.T) {
+	date := time.Date(2026, 1, 2, 9, 0, 0, 0, time.UTC)
+	card := &Card{ReceivedAt: &date, StartAt: &date, DueAt: &date, EndAt: &date}
+	board := bson.M{"allowsReceivedDate": false, "allowsStartDate": false, "allowsDueDate": true,
+		"allowsStartDateOnMinicard": true, "allowsDueDateOnMinicard": false}
+	got := minicardDatesOf(board, card, "")
+	if len(got) != 2 || got[0].Kind != "start" || got[1].Kind != "end" {
+		t.Fatalf("expected the explicit start and default end dates, got %+v", got)
+	}
+}

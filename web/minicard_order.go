@@ -80,7 +80,7 @@ func minicardDatesOf(board bson.M, c *Card, dateFormat string) []minicardDate {
 			continue
 		}
 		row := cardSettingsRowOf(f)
-		if row == nil || row.Minicard == nil || !boardFlag(board, row.Minicard.Field, row.Minicard.Default) {
+		if row == nil || row.Minicard == nil || row.Card == nil || !minicardFlag(board, row.Minicard.Field, row.Card.Field, row.Minicard.Default) {
 			continue
 		}
 		out = append(out, minicardDate{Kind: k.Kind, Icon: k.Icon, Title: k.Label,
