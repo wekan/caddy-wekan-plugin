@@ -662,9 +662,28 @@ func (s *Server) apiCardMember(field string, add bool) apiHandler {
 			}
 			update = bson.M{"$addToSet": bson.M{field: userID}}
 		}
-		if _, err := s.cardsUpdateOne(r.Context(), u.ID, bson.M{"_id": c.ID}, update); err != nil {
+		result, err := s.cardsUpdateOne(r.Context(), u.ID, bson.M{"_id": c.ID, "boardId": b.ID, "listId": c.ListID, "archived": bson.M{"$ne": true}, "deletedAt": nil}, update)
+		if err != nil {
 			apiError(w, http.StatusInternalServerError, err.Error())
 			return
+		}
+		if result.MatchedCount == 0 {
+			apiError(w, http.StatusNotFound, "Card not found")
+			return
+		}
+		if result.ModifiedCount > 0 {
+			noun, key := "Member", "memberId"
+			if field == "assignees" {
+				noun, key = "Assignee", "assigneeId"
+			}
+			kind := "unjoin" + noun
+			if add {
+				kind = "join" + noun
+			}
+			var target struct{ Username string }
+			_ = s.db.Collection("users").FindOne(r.Context(), bson.M{"_id": eq(userID)}).Decode(&target)
+			s.activity(r.Context(), u.ID, kind, bson.M{"boardId": b.ID, "cardId": c.ID, "listId": c.ListID,
+				"swimlaneId": c.SwimlaneID, key: userID, "username": target.Username})
 		}
 		var now Card
 		_ = s.db.Collection("cards").FindOne(r.Context(), bson.M{"_id": c.ID}).Decode(&now)
