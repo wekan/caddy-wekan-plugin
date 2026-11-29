@@ -337,6 +337,19 @@ func parseJira(data any) (jsObject, error) {
 		if err != nil {
 			return nil, err
 		}
+		logs, missingLogs := jiraWorklogs(fields, markdown)
+		if len(logs) > 0 {
+			task.set("jira_worklogs", logs)
+			if !present {
+				for _, log := range logs {
+					spent += roundJiraHours(log.hours)
+				}
+				present = true
+			}
+		}
+		if missingLogs > 0 {
+			losses = append(losses, jiraWorklogLoss(index, missingLogs))
+		}
 		if present {
 			task.set("spentTime", spent)
 		}

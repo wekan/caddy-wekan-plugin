@@ -619,7 +619,7 @@ func (s *Server) deleteBoardData(ctx context.Context, boardID string) {
 	}
 	byCard := bson.M{"cardId": bson.M{"$in": cardIDs}}
 	for coll, filter := range map[string]bson.M{"checklists": byCard, "checklistItems": byCard, "card_comments": byCard,
-		"cards": {"boardId": eq(boardID)}, "lists": {"boardId": eq(boardID)}, "swimlanes": {"boardId": eq(boardID)},
+		"timeEntries": {"boardId": eq(boardID)}, "cards": {"boardId": eq(boardID)}, "lists": {"boardId": eq(boardID)}, "swimlanes": {"boardId": eq(boardID)},
 		"rules": {"boardId": eq(boardID)}, "triggers": {"boardId": eq(boardID)}, "actions": {"boardId": eq(boardID)},
 		"customFields": {"boardIds": eq(boardID)}, "scrumSprints": {"boardId": eq(boardID)}, "scrumReleases": {"boardId": eq(boardID)},
 		"scrumEvents": {"boardId": eq(boardID)}, "scrumDailySnapshots": {"boardId": eq(boardID)}, "scrumSnapshotRows": {"boardId": eq(boardID)},

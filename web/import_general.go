@@ -490,6 +490,12 @@ func (g *generalImport) cards(b *Board, tasks []any, columns []string, mapStoryP
 		}
 		cardID := card["_id"].(string)
 		cardIDs[n] = cardID
+		if logs, ok := jsGet(task, "jira_worklogs").([]jiraWorklog); g.source == "jira" && ok {
+			total, _ := toFloat(card["spentTime"])
+			if err := g.storeJiraWorklogs(b.ID, cardID, logs, total); err != nil {
+				return err
+			}
+		}
 		// The attachments a parser found, downloaded as WeKan's
 		// createAttachments does: through the guard, with the import's
 		// sign-in; one that cannot be fetched is a loss, never fatal.

@@ -878,3 +878,40 @@ func TestImportTaigaScrumEstimate(t *testing.T) {
 		t.Fatalf("story points = %v", values)
 	}
 }
+
+func TestImportJiraWorklogs(t *testing.T) {
+	w := newTestWeKan(t)
+	ctx := context.Background()
+	w.seedUser(t, "ann", "pw")
+	client := w.client(t)
+	body(t, w.signIn(t, client, "ann", "pw"))
+	const payload = `{"issues":[{"key":"LOG-1","fields":{"summary":"Logged",
+		"timetracking":{"timeSpentSeconds":7200},
+		"worklog":{"total":2,"worklogs":[{"timeSpentSeconds":1800,"started":"2026-11-10T10:00:00+0200",
+		"author":{"displayName":"Former user"},"comment":"*note*"}]}}}]}`
+	res, err := client.PostForm(w.srv.URL+"/import/jira", url.Values{"text": {payload}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer res.Body.Close()
+	if res.StatusCode != http.StatusSeeOther {
+		t.Fatalf("import status = %d", res.StatusCode)
+	}
+	var card bson.M
+	if err := w.db.Collection("cards").FindOne(ctx, bson.M{"title": "[LOG-1] Logged"}).Decode(&card); err != nil {
+		t.Fatal(err)
+	}
+	if card["spentTime"] != 2.0 {
+		t.Fatalf("spent time = %v", card["spentTime"])
+	}
+	for source, want := range map[string]float64{"manual": 0.5, "legacy": 1.5} {
+		var row bson.M
+		if err := w.db.Collection("timeEntries").FindOne(ctx, bson.M{"cardId": card["_id"], "source": source}).Decode(&row); err != nil {
+			t.Fatal(err)
+		}
+		if row["hours"] != want || row["boardId"] != card["boardId"] ||
+			(source == "manual" && (row["date"] != "2026-11-10" || row["note"] != "Former user: **note**")) {
+			t.Fatalf("%s worklog = %v", source, row)
+		}
+	}
+}
