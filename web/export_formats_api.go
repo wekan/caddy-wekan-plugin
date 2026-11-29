@@ -267,8 +267,8 @@ func formatKanboard(d extBoard) any {
 				t.RecurrenceFactor, t.RecurrenceTimeframe = recurrence[0], &timeframe
 			}
 		}
-		t.EstimatedTime = kanboardPositiveField(i, "Time estimate (hours)")
-		t.Score = kanboardPositiveField(i, "Score")
+		t.EstimatedTime = externalPositiveField(i, "Time estimate (hours)")
+		t.Score = externalPositiveField(i, "Score")
 		if value := jsGet(i.CustomFields, "Reference"); value != nil {
 			t.Reference = cdString(value)
 		}
@@ -279,7 +279,7 @@ func formatKanboard(d extBoard) any {
 
 var kanboardExportRecurrence = map[string][2]int{"daily": {1, 0}, "weekly": {7, 0}, "monthly": {1, 1}}
 
-func kanboardPositiveField(item extItem, name string) float64 {
+func externalPositiveField(item extItem, name string) float64 {
 	raw := jsGet(item.CustomFields, name)
 	value, ok := toFloat(raw)
 	if !ok {
@@ -523,6 +523,7 @@ type glIssue struct {
 	State       string   `json:"state"`
 	Labels      []string `json:"labels"`
 	DueDate     string   `json:"due_date,omitempty"`
+	TimeStats   jsObject `json:"time_stats,omitempty"`
 	Assignees   []glUser `json:"assignees,omitempty"`
 	Author      *glUser  `json:"author,omitempty"`
 	CreatedAt   string   `json:"created_at,omitempty"`
@@ -566,6 +567,12 @@ func formatGitlab(d extBoard) any {
 		closed := isClosedList(i.ListTitle)
 		g := glIssue{Title: i.Title, Description: i.Description, State: map[bool]string{true: "closed", false: "opened"}[closed],
 			Labels: append([]string{}, i.Labels...), DueDate: i.DueAt, CreatedAt: i.CreatedAt, Iteration: sprints[i.SprintID], Milestone: releases[i.ReleaseID]}
+		if i.SpentTime > 0 && i.SpentTime <= 9007199254740991.0/3600 {
+			g.TimeStats.set("total_time_spent", jsRound(i.SpentTime*3600))
+		}
+		if hours := externalPositiveField(i, "Time estimate (hours)"); hours > 0 && hours <= 9007199254740991.0/3600 {
+			g.TimeStats.set("time_estimate", jsRound(hours*3600))
+		}
 		if i.Owner != "" {
 			// Not filtered, as WeKan's: every assignee after the owner.
 			for _, p := range append([]string{i.Owner}, i.Assignees...) {

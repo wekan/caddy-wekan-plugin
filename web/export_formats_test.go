@@ -1361,3 +1361,27 @@ func TestTaigaExportConfiguredScrumEstimate(t *testing.T) {
 		}
 	}
 }
+
+func TestGitLabTimeStatsRoundTrip(t *testing.T) {
+	d := extBoard{Items: []extItem{
+		{Title: "Tracked", SpentTime: 1.25, CustomFields: jsObject{{"Time estimate (hours)", int32(2)}}},
+		{Title: "Unknown", CustomFields: jsObject{{"Time estimate (hours)", "not a number"}}},
+	}}
+	raw := jsJSON(formatGitlab(d), "")
+	if !bytes.Contains(raw, []byte(`"time_stats":{"total_time_spent":4500,"time_estimate":7200}`)) ||
+		bytes.Count(raw, []byte(`"time_stats"`)) != 1 {
+		t.Fatalf("time stats: %s", raw)
+	}
+	decoded, err := decodeJS(raw)
+	if err != nil {
+		t.Fatal(err)
+	}
+	doc, err := parseGitlab(decoded)
+	if err != nil {
+		t.Fatal(err)
+	}
+	task := importTasks(doc)[0]
+	if jsGet(task, "spent_hours") != 1.25 || jsGet(jsGet(task, "custom_fields"), "Time estimate (hours)") != 2.0 {
+		t.Fatalf("imported time stats: %v", task)
+	}
+}
