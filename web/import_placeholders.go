@@ -28,7 +28,7 @@ func importMembersMode(mode string) string {
 type importPerson struct{ key, name string }
 
 // importPeople is WeKan's importedPeople: owners, assignees, watchers and
-// comment authors, each once by its trimmed key, with the best name given.
+// comment and Jira worklog authors, each once by its trimmed key, with the best name given.
 func importPeople(tasks []any) []importPerson {
 	var people []importPerson
 	index := map[string]int{}
@@ -72,6 +72,10 @@ func importPeople(tasks []any) []importPerson {
 			if jsTruthy(c) {
 				add(jsGet(c, "author"), jsGet(c, "authorName"))
 			}
+		}
+		logs, _ := jsGet(t, "jira_worklogs").([]jiraWorklog)
+		for _, log := range logs {
+			add(log.author, log.name)
 		}
 	}
 	return people

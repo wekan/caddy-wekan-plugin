@@ -988,3 +988,41 @@ func TestJiraImportClosedSprintSnapshots(t *testing.T) {
 		t.Fatalf("past sprint links = %v", ids)
 	}
 }
+
+func TestJiraImportMapsWorklogOnlyAuthor(t *testing.T) {
+	w := newTestWeKan(t)
+	ctx := context.Background()
+	user := w.seedUser(t, "ann", "pw")
+	client := w.client(t)
+	body(t, w.signIn(t, client, "ann", "pw"))
+	const payload = `{"issues":[{"key":"LOG-1","fields":{"summary":"Mapped",
+		"worklog":{"worklogs":[{"timeSpentSeconds":3600,
+		"author":{"accountId":" jira-author ","displayName":"Remote Author"},"comment":"note"}]}}}]}`
+	res, err := client.PostForm(w.srv.URL+"/import/jira", url.Values{"text": {payload}, "membersMode": {"me"}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer res.Body.Close()
+	if res.StatusCode != http.StatusSeeOther {
+		t.Fatalf("import status = %d", res.StatusCode)
+	}
+	var entry bson.M
+	if err := w.db.Collection("timeEntries").FindOne(ctx, bson.M{"source": "manual"}).Decode(&entry); err != nil {
+		t.Fatal(err)
+	}
+	if entry["userId"] != user.ID || entry["note"] != "note" {
+		t.Fatalf("worklog author mapping = %v", entry)
+	}
+	source, err := decodeJS([]byte(payload))
+	if err != nil {
+		t.Fatal(err)
+	}
+	doc, err := parseJira(source)
+	if err != nil {
+		t.Fatal(err)
+	}
+	people := importPeople(importTasks(doc))
+	if len(people) != 1 || people[0].key != "jira-author" || people[0].name != "Remote Author" {
+		t.Fatalf("mapping candidates = %v", people)
+	}
+}

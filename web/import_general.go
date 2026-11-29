@@ -292,6 +292,10 @@ func importedPeople(tasks []any) []string {
 			k := jsTrim(importText(jsGet(c, "author")))
 			add(k, k != "")
 		}
+		logs, _ := jsGet(t, "jira_worklogs").([]jiraWorklog)
+		for _, log := range logs {
+			add(log.author, log.author != "")
+		}
 	}
 	return out
 }

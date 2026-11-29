@@ -22,7 +22,7 @@ func jiraWorklogs(fields any, markdown bool) ([]jiraWorklog, int) {
 			continue
 		}
 		person := jsGet(row, "author")
-		author := strOf(jsOr(jsGet(person, "accountId"), jsGet(person, "name"), jsGet(person, "emailAddress")))
+		author := jsTrim(strOf(jsOr(jsGet(person, "accountId"), jsGet(person, "name"), jsGet(person, "emailAddress"))))
 		name := strOf(jsOr(jsGet(person, "displayName"), jsGet(person, "name")))
 		day := strOf(jsGet(row, "started"))
 		if len(day) >= 10 && linearDay.MatchString(day[:10]) {
