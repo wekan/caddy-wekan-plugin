@@ -1512,3 +1512,29 @@ func TestJiraExportWatchersFollowPeopleSelection(t *testing.T) {
 		}
 	}
 }
+
+func TestJiraVotesAndAffectedVersionsRoundTrip(t *testing.T) {
+	d := extBoard{Items: []extItem{
+		{CardID: "a", Labels: []string{"affects:1.0", "Bug"}, CustomFields: jsObject{{"Jira votes", int32(3)}}},
+		{CardID: "b", CustomFields: jsObject{{"Jira votes", "not a count"}}},
+	}}
+	raw := jsJSON(formatJira(d), "")
+	if !bytes.Contains(raw, []byte(`"votes":{"votes":3}`)) ||
+		!bytes.Contains(raw, []byte(`"labels":["Bug"],"versions":[{"name":"1.0"}]`)) {
+		t.Fatalf("native Jira fields: %s", raw)
+	}
+	source, err := decodeJS(raw)
+	if err != nil {
+		t.Fatal(err)
+	}
+	parsed, err := parseJira(source)
+	if err != nil {
+		t.Fatal(err)
+	}
+	tasks := importTasks(parsed)
+	if jsGet(jsGet(tasks[0], "custom_fields"), "Jira votes") != 3.0 ||
+		!reflect.DeepEqual(jsGet(tasks[0], "tags"), []any{"Bug", "affects:1.0"}) ||
+		jsGet(jsGet(tasks[1], "custom_fields"), "Jira votes (2)") != "not a count" {
+		t.Fatalf("reimported votes or version labels: %v", tasks)
+	}
+}

@@ -193,6 +193,14 @@ func jiraExportSprints(records []map[string]any) map[string]jsObject {
 	return sprints
 }
 
+func jiraExportVoteCount(name string, raw any) (float64, bool) {
+	if name != "Jira votes" {
+		return 0, false
+	}
+	value, ok := toFloat(raw)
+	return value, ok && value > 0 && value <= 9007199254740991 && value == math.Trunc(value)
+}
+
 func formatJira(d extBoard) any {
 	keys := map[string]string{}
 	fieldKeys := map[string]string{}
@@ -210,6 +218,9 @@ func formatJira(d extBoard) any {
 	for idx, i := range d.Items {
 		keys[i.CardID] = "WEKAN-" + strconv.Itoa(idx+1)
 		for _, field := range i.CustomFields {
+			if _, native := jiraExportVoteCount(field.Key, field.Value); native {
+				continue
+			}
 			if _, exists := fieldKeys[field.Key]; exists {
 				continue
 			}
@@ -303,8 +314,19 @@ func formatJira(d extBoard) any {
 		if len(fixVersions) != 0 {
 			f.set("fixVersions", fixVersions)
 		}
-		labels := append([]string{}, i.Labels...)
+		labels := []string{}
+		var affected []jsObject
+		for _, label := range i.Labels {
+			if name, ok := strings.CutPrefix(label, "affects:"); ok && strings.TrimSpace(name) != "" {
+				affected = append(affected, jsObject{{"name", name}})
+			} else {
+				labels = append(labels, label)
+			}
+		}
 		f.set("labels", labels)
+		if len(affected) > 0 {
+			f.set("versions", affected)
+		}
 		f.set("duedate", jsOptional(i.DueAt))
 		f.set("resolutiondate", jsOptional(i.EndAt))
 		f.set("updated", jsOptional(i.ModifiedAt))
@@ -395,7 +417,11 @@ func formatJira(d extBoard) any {
 			f.set("comment", comment)
 		}
 		for _, field := range i.CustomFields {
-			f.set(fieldKeys[field.Key], field.Value)
+			if votes, native := jiraExportVoteCount(field.Key, field.Value); native {
+				f.set("votes", jsObject{{"votes", votes}})
+			} else {
+				f.set(fieldKeys[field.Key], field.Value)
+			}
 		}
 		for _, estimate := range i.JiraEstimate {
 			f.set(estimate.Key, estimate.Value)
