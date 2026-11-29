@@ -284,6 +284,7 @@ func (s *Server) apiAddCustomField(w http.ResponseWriter, r *http.Request, u *Us
 		apiError(w, http.StatusInternalServerError, err.Error())
 		return
 	}
+	s.activity(r.Context(), u.ID, "createCustomField", bson.M{"boardId": b.ID, "customFieldId": doc["_id"]})
 	writeJSON(w, http.StatusOK, map[string]any{"_id": doc["_id"]})
 }
 
