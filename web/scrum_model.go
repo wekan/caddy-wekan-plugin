@@ -107,8 +107,8 @@ func scrumID(v any) any {
 }
 
 func scrumNumber(v any) any {
-	f, ok := v.(float64)
-	if !ok || math.IsNaN(f) || math.IsInf(f, 0) || f < 0 || f > 1e12 {
+	f := numberOf(v)
+	if math.IsNaN(f) || math.IsInf(f, 0) || f < 0 || f > 1e12 {
 		sfail("Invalid nonnegative number")
 	}
 	return storedNum(f)
