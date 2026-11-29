@@ -138,23 +138,30 @@ func (s *Server) cardDatePage(w http.ResponseWriter, r *http.Request, u *User) {
 		http.Error(w, err.Error(), http.StatusInternalServerError)
 		return
 	}
-	// Cards.before.update's timing activity (server/lib/timingChangeActivity.js):
-	// a date set carries timeValue, a date cleared timeOldValue alone - as a
-	// rule's removeDate records it - and clearing a date the card did not
-	// have records nothing.
-	old := before[kind.Field]
-	if !del || (old != nil && old != "") {
-		if old == nil {
-			old = ""
-		}
-		act := bson.M{"username": u.Username, "boardId": b.ID, "cardId": c.ID, "cardTitle": c.Title, // inserted, not a filter
-			"timeKey": kind.Field, "timeOldValue": old, "listId": c.ListID, "swimlaneId": c.SwimlaneID}
-		if !del {
-			act["timeValue"] = *at
-		}
-		s.activity(r.Context(), u.ID, "a-"+kind.Field, act)
+	var value any
+	if !del {
+		value = *at
 	}
+	s.cardDateActivity(r.Context(), u, before, kind.Field, value)
 	s.backToCard(w, r, b, c)
+}
+
+// A clear carries the old date alone. Clearing an absent date produces no activity.
+func (s *Server) cardDateActivity(ctx context.Context, u *User, before bson.M, field string, value any) {
+	old := before[field]
+	if value == nil && (old == nil || old == "") {
+		return
+	}
+	if old == nil {
+		old = ""
+	}
+	act := bson.M{"username": u.Username, "boardId": before["boardId"], "cardId": before["_id"],
+		"cardTitle": before["title"], "timeKey": field, "timeOldValue": old,
+		"listId": before["listId"], "swimlaneId": before["swimlaneId"]}
+	if value != nil {
+		act["timeValue"] = value
+	}
+	s.activity(ctx, u.ID, "a-"+field, act)
 }
 
 // isTimingClear is server/lib/timingChangeActivity.js isTimingClear: an

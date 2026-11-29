@@ -731,6 +731,13 @@ func (s *Server) apiEditCard(w http.ResponseWriter, r *http.Request, u *User) {
 			return
 		}
 	}
+	var beforeDates bson.M
+	for _, kind := range cardDateKinds {
+		if _, changed := set[kind.Field]; changed || unset[kind.Field] != nil {
+			_ = s.db.Collection("cards").FindOne(r.Context(), bson.M{"_id": eq(c.ID)}).Decode(&beforeDates)
+			break
+		}
+	}
 	update := bson.M{"$set": set}
 	if len(unset) > 0 {
 		update["$unset"] = unset
@@ -738,6 +745,13 @@ func (s *Server) apiEditCard(w http.ResponseWriter, r *http.Request, u *User) {
 	if _, err := s.cardsUpdateOne(r.Context(), u.ID, bson.M{"_id": c.ID}, update); err != nil {
 		apiError(w, http.StatusInternalServerError, err.Error())
 		return
+	}
+	if beforeDates != nil {
+		for _, kind := range cardDateKinds {
+			if value, changed := set[kind.Field]; changed || unset[kind.Field] != nil {
+				s.cardDateActivity(r.Context(), u, beforeDates, kind.Field, value)
+			}
+		}
 	}
 	s.cardTextActivities(r.Context(), u, c, set)
 	if moveTo != nil {
