@@ -39,11 +39,12 @@ var staticFiles embed.FS
 
 // Server is the WeKan of one domain.
 type Server struct {
-	listArchiveMu sync.Mutex
-	db            *mongo.Database
-	release       func() error
-	pages         map[string]*template.Template
-	hub           *hub
+	listArchiveMu     sync.Mutex
+	swimlaneArchiveMu sync.Mutex
+	db                *mongo.Database
+	release           func() error
+	pages             map[string]*template.Template
+	hub               *hub
 	// boardWatchOff stops the board watch's looks (board_watch.go), for a
 	// test that looks itself.
 	boardWatchOff atomic.Bool
@@ -377,6 +378,7 @@ func (s *Server) routes() {
 	m.HandleFunc("POST /b/{board}/lists", s.page(s.addList))
 	m.HandleFunc("POST /b/{board}/swimlanes/color", s.page(s.swimlaneColorPage))
 	m.HandleFunc("POST /b/{board}/swimlanes/title", s.page(s.swimlaneTitlePage))
+	m.HandleFunc("POST /b/{board}/swimlanes/archive", s.page(s.archiveSwimlanePage))
 	m.HandleFunc("POST /b/{board}/swimlanes", s.page(s.addSwimlanePage))
 	m.HandleFunc("POST /b/{board}/cards", s.page(s.addCard))
 	m.HandleFunc("POST /b/{board}/cards/{card}/comments", s.page(s.addCommentPage))
@@ -2300,6 +2302,10 @@ func (s *Server) restoreArchivedPage(w http.ResponseWriter, r *http.Request, u *
 		http.Error(w, "nothing to restore", http.StatusBadRequest)
 		return
 	}
+	if kind == "swimlanes" {
+		s.swimlaneArchiveResponse(w, r, u, b, id, false)
+		return
+	}
 	set := bson.M{"archived": false, "modifiedAt": time.Now().UTC()}
 	if kind == "cards" {
 		// #6772: a card goes back to its own list only when it has room;
@@ -2354,8 +2360,6 @@ func (s *Server) restoreArchivedPage(w http.ResponseWriter, r *http.Request, u *
 			s.activity(r.Context(), u.ID, "restoredCard", bson.M{"boardId": b.ID, "cardId": id})
 		case "lists":
 			s.activity(r.Context(), u.ID, "restoredList", bson.M{"boardId": b.ID, "listId": id})
-		case "swimlanes":
-			s.activity(r.Context(), u.ID, "restoredSwimlane", bson.M{"boardId": b.ID, "swimlaneId": id})
 		}
 	}
 	s.hub.publishFrom(b.ID, "board-changed", r.Header.Get("X-Weddy-Page"))

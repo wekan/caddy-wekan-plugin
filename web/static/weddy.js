@@ -2123,6 +2123,8 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     openPopOver('swimlane-menu');
     var history = document.querySelector('.js-pop-over .js-open-swimlane-history');
     if (history) history.href += '?swimlane=' + encodeURIComponent(menuLane);
+    var archiveLane = document.querySelector('.js-pop-over .js-swimlane-archive-form [name="lane"]');
+    if (archiveLane) archiveLane.value = menuLane;
     var colorLane = document.querySelector('.js-pop-over .js-swimlane-color-form [name="lane"]');
     if (colorLane) {
       colorLane.value = menuLane;

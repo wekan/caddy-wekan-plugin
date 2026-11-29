@@ -1229,6 +1229,10 @@
                 input(type="color", name="color")
               button(type="submit") {{t $.L "apply"}}
               button(type="submit", name="clear", value="1") {{t $.L "card-drawing-remove-color"}}
+          li
+            form.js-swimlane-archive-form(method="post", action="/b/{{.Board.ID}}/swimlanes/archive", up-submit, up-target=".board-wrapper")
+              input(type="hidden", name="lane")
+              button.js-close-swimlane(type="submit") {{t $.L "archive-swimlane"}}
     //- The Export pop-over of a swimlane, a list or a card (exportScopeBody):
       what to include, and its files - PDF, Excel, JSON and the .zip - for
       that scope; static/weddy.js fills in the scope and the title.
