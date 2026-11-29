@@ -77,3 +77,38 @@ func TestMinicardAssigneesAndComments(t *testing.T) {
 		t.Error("negative: not the oldest, and not another board's comment")
 	}
 }
+
+func TestMinicardLabels(t *testing.T) {
+	w := newTestWeKan(t)
+	ctx := context.Background()
+	ann := w.seedUser(t, "ann", "pw")
+	rb := newRESTBoard(t, w, login(t, w, "ann"), "Mini")
+	set := func(collection, id string, fields bson.M) {
+		t.Helper()
+		if _, err := w.db.Collection(collection).UpdateOne(ctx, bson.M{"_id": id}, bson.M{"$set": fields}); err != nil {
+			t.Fatal(err)
+		}
+	}
+	set("boards", rb.ID, bson.M{"labels": bson.A{bson.M{"_id": "testlabel", "name": "Needs review", "color": "sky"}}})
+	set("cards", rb.Card, bson.M{"labelIds": bson.A{"testlabel"}})
+	client := w.client(t)
+	body(t, w.signIn(t, client, "ann", "pw"))
+	url := w.srv.URL + "/b/" + rb.ID + "/mini"
+	_, html := get(t, client, url)
+	label := func(html string) int { return strings.Index(html, `class="minicard-labels"`) }
+	title := func(html string) int { return strings.Index(html, `class="minicard-title"`) }
+	if label(html) <= title(html) || !strings.Contains(html, `title="Needs review">Needs review</span>`) {
+		t.Fatal("default minicard labels should show text below the title")
+	}
+	set("boards", rb.ID, bson.M{"labelsAboveTitleOnMinicard": true})
+	set("users", ann.ID, bson.M{"profile.showLabelTextOverride": false})
+	_, html = get(t, client, url)
+	if label(html) < 0 || label(html) >= title(html) || !strings.Contains(html, `title="Needs review"></span>`) {
+		t.Fatal("minicard settings should put labels above the title and honor the personal text override")
+	}
+	set("boards", rb.ID, bson.M{"allowsLabelsOnMinicard": false})
+	_, html = get(t, client, url)
+	if label(html) >= 0 {
+		t.Fatal("the minicard setting should hide labels")
+	}
+}

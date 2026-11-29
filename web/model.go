@@ -155,7 +155,8 @@ type User struct {
 		// StartDayOfWeek is WeKan's profile.startDayOfWeek: 0 Sunday ... 6.
 		StartDayOfWeek *int `bson:"startDayOfWeek,omitempty" json:"startDayOfWeek,omitempty"`
 		// AvatarURL is WeKan's profile.avatarUrl: the user's uploaded picture.
-		AvatarURL string `bson:"avatarUrl,omitempty" json:"avatarUrl,omitempty"`
+		ShowLabelTextOverride any    `bson:"showLabelTextOverride,omitempty" json:"-"`
+		AvatarURL             string `bson:"avatarUrl,omitempty" json:"avatarUrl,omitempty"`
 		// StarredBoards are the user's favorites, WeKan's profile.starredBoards.
 		StarredBoards []string `bson:"starredBoards,omitempty" json:"starredBoards,omitempty"`
 		// InvitedBoards are the boards the user is invited to, server-written.
@@ -476,6 +477,9 @@ type Card struct {
 	StartAt              *time.Time       `bson:"-" json:"-"`
 	DueAt                *time.Time       `bson:"-" json:"-"`
 	EndAt                *time.Time       `bson:"-" json:"-"`
+	MinicardLabels       []Label          `bson:"-" json:"-"`
+	MinicardLabelsAbove  bool             `bson:"-" json:"-"`
+	MinicardLabelText    bool             `bson:"-" json:"-"`
 	MinicardSwimlaneName string           `bson:"-" json:"-"`
 	MinicardShowSort     bool             `bson:"-" json:"-"`
 	MinicardParts        []minicardPart   `bson:"-" json:"-"`

@@ -17,6 +17,7 @@ type minicardDependencyBadge struct {
 
 type minicardDependencyCard struct {
 	ID           string   `bson:"_id"`
+	LabelIDs     []string `bson:"labelIds"`
 	SwimlaneID   string   `bson:"swimlaneId"`
 	BoardID      string   `bson:"boardId"`
 	Assignees    []string `bson:"assignees"`
@@ -62,7 +63,7 @@ func (s *Server) minicardDependencyCards(ctx context.Context, ids bson.A) map[st
 		return cards
 	}
 	cur, err := s.db.Collection("cards").Find(ctx, bson.M{"_id": dbIn(ids), "archived": bson.M{"$ne": true}, "deletedAt": nil},
-		options.Find().SetProjection(bson.M{"boardId": 1, "swimlaneId": 1, "assignees": 1, "cardNumber": 1, "userId": 1, "requestedBy": 1, "requesters": 1, "assignedBy": 1, "assigners": 1, "spentTime": 1, "isOvertime": 1, "cardDependencies": 1}))
+		options.Find().SetProjection(bson.M{"boardId": 1, "swimlaneId": 1, "labelIds": 1, "assignees": 1, "cardNumber": 1, "userId": 1, "requestedBy": 1, "requesters": 1, "assignedBy": 1, "assigners": 1, "spentTime": 1, "isOvertime": 1, "cardDependencies": 1}))
 	if err != nil {
 		return cards
 	}
@@ -102,6 +103,7 @@ func minicardBoardPeople(board *Board, value any) []string {
 
 type minicardSourceSettings struct {
 	dependencies, number, creator, attachments, attachmentCount, spentTime, assignedBy, requestedBy, commentCount, swimlaneName bool
+	labels, labelsAbove, labelText                                                                                              bool
 }
 
 func (s *Server) annotateMinicardSources(ctx context.Context, board *Board, viewer *User, cards []*Card, show minicardSourceSettings) {
@@ -135,6 +137,7 @@ func (s *Server) annotateMinicardSources(ctx context.Context, board *Board, view
 		assignedBy, assigners := card.minicardAssignedByRaw, card.minicardAssignersRaw
 		sourceID := card.ID
 		laneID := card.SwimlaneID
+		labelIDs := card.LabelIDs
 		hours, overtime := card.minicardHours, card.MinicardOvertime
 		if card.Type == "cardType-linkedCard" {
 			source := sources[card.minicardLinkedID]
@@ -151,6 +154,7 @@ func (s *Server) annotateMinicardSources(ctx context.Context, board *Board, view
 			requesters = source.Requesters
 			sourceID = source.ID
 			laneID = source.SwimlaneID
+			labelIDs = source.LabelIDs
 			hours, overtime = source.SpentHours, source.Overtime == true
 		}
 		if show.spentTime {
@@ -173,6 +177,14 @@ func (s *Server) annotateMinicardSources(ctx context.Context, board *Board, view
 		if show.requestedBy {
 			card.MinicardRequestedBy = requestedBy
 			card.minicardRequesterIDs = minicardBoardPeople(input.board, requesters)
+		}
+		if show.labels {
+			card.MinicardLabelsAbove, card.MinicardLabelText = show.labelsAbove, show.labelText
+			for _, label := range input.board.Labels {
+				if slices.Contains(labelIDs, label.ID) {
+					card.MinicardLabels = append(card.MinicardLabels, label)
+				}
+			}
 		}
 		if show.swimlaneName && laneID != "" {
 			key := minicardCardSource{BoardID: input.board.ID, CardID: laneID}

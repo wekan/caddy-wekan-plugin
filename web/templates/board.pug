@@ -1509,6 +1509,11 @@
                         if $.CanEdit
                           .materialCheckBox.multi-selection-checkbox.js-toggle-multi-selection.is-hidden(role="checkbox", aria-checked="false", tabindex="0", data-card="{{.ID}}")
                         .minicard(class="{{if .MinicardCollapsed}}minicard-collapsed{{end}} {{.MinicardSides.ColorClass}}")
+                          if and .MinicardLabelsAbove .MinicardLabels (not .MinicardCollapsed)
+                            .minicard-labels
+                              | {{$showLabelText := .MinicardLabelText}}
+                              each label in .MinicardLabels
+                                span.card-label(class="card-label-{{.Color}}", title="{{.Name}}") {{if $showLabelText}}{{.Name}}{{end}}
                           .minicard-title
                             //- WeKan's minicard caret: folds the minicard to its title, for this user.
                             if $.User
@@ -1641,6 +1646,11 @@
                                 .minicard-swimlane-name
                                   i.fa.fa-list-alt
                                   |  {{$c.MinicardSwimlaneName}}
+                            else if eq .Key "labels"
+                              if and $c.MinicardLabels (not $c.MinicardLabelsAbove)
+                                .minicard-labels
+                                  each label in $c.MinicardLabels
+                                    span.card-label(class="card-label-{{.Color}}", title="{{.Name}}") {{if $c.MinicardLabelText}}{{.Name}}{{end}}
                             else if eq .Key "location"
                               each loc in $c.MinicardSides.Locations
                                 .minicard-location

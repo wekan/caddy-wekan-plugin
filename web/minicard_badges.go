@@ -86,6 +86,9 @@ func (s *Server) annotateMinicards(ctx context.Context, b *Board, viewer *User, 
 	}
 	s.fillCardsExtras(ctx, all)
 	show := minicardSourceSettings{
+		labels:          minicardFlag(board, "allowsLabelsOnMinicard", "allowsLabels", true),
+		labelsAbove:     boardFlag(board, "labelsAboveTitleOnMinicard", false),
+		labelText:       labelTextShown(nil, board["showLabelText"]),
 		swimlaneName:    boardFlag(board, "allowsSwimlaneNameOnMinicard", false),
 		commentCount:    boardFlag(board, "allowsCommentCountOnMinicard", true),
 		dependencies:    boardFlag(board, "allowsDependenciesOnMinicard", true),
@@ -96,6 +99,9 @@ func (s *Server) annotateMinicards(ctx context.Context, b *Board, viewer *User, 
 		requestedBy:     boardFlag(board, "allowsRequestedByOnMinicard", true),
 		assignedBy:      boardFlag(board, "allowsAssignedByOnMinicard", true),
 		spentTime:       minicardFlag(board, "allowsSpentTimeOnMinicard", "allowsSpentTime", true),
+	}
+	if viewer != nil {
+		show.labelText = labelTextShown(viewer.Profile.ShowLabelTextOverride, board["showLabelText"])
 	}
 	if show != (minicardSourceSettings{}) {
 		s.annotateMinicardSources(ctx, b, viewer, all, show)
