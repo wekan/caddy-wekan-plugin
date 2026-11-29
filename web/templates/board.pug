@@ -1509,6 +1509,9 @@
                         if $.CanEdit
                           .materialCheckBox.multi-selection-checkbox.js-toggle-multi-selection.is-hidden(role="checkbox", aria-checked="false", tabindex="0", data-card="{{.ID}}")
                         .minicard(class="{{if .MinicardCollapsed}}minicard-collapsed{{end}} {{.MinicardSides.ColorClass}}")
+                          if .MinicardCanShowMenu
+                            a.minicard-details-menu-with-handle.js-open-minicard-details-menu(href="/b/{{$.Board.ID}}/{{$.Board.Slug}}/{{.ID}}", title="{{t $.L `cardDetailsActionsPopup-title`}}", aria-label="{{t $.L `cardDetailsActionsPopup-title`}}")
+                              i.fa.fa-bars(aria-hidden="true")
                           if and .MinicardLabelsAbove .MinicardLabels (not .MinicardCollapsed)
                             .minicard-labels
                               | {{$showLabelText := .MinicardLabelText}}

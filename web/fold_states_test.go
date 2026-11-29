@@ -23,6 +23,17 @@ func TestFoldStates(t *testing.T) {
 	body(t, w.signIn(t, ac, "ann", "pw"))
 	page := func() string { _, html := get(t, ac, w.srv.URL+"/b/"+rb.ID+"/x"); return html }
 	html := page()
+	if !strings.Contains(html, "js-open-minicard-details-menu") {
+		t.Fatal("the card writer should see the minicard menu")
+	}
+	if _, err := w.db.Collection("boards").UpdateOne(ctx, bson.M{"_id": rb.ID},
+		bson.M{"$set": bson.M{"allowsMinicardMenu": false}}); err != nil {
+		t.Fatal(err)
+	}
+	if strings.Contains(page(), "js-open-minicard-details-menu") {
+		t.Fatal("the board setting should hide the minicard menu")
+	}
+
 	for _, want := range []string{`id="swimlane-` + rb.Swimlane + `"`, "js-collapse-swimlane", "js-collapse-minicard", "js-collapse-checklist", "Hidden item"} {
 		if !strings.Contains(html, want) {
 			t.Fatalf("unfolded, the page has %s", want)

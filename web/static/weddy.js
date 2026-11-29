@@ -3548,6 +3548,14 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
   });
 
   // The card's actions menu (cardDetailsActionsPopup) and Archive's confirmation.
+  up.on('click', '.js-open-minicard-details-menu', function (event, link) {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    event.stopPropagation();
+    Promise.resolve(up.render({ url: link.href, target: '.board-wrapper', history: true })).then(function () {
+      openPopOver('card-actions');
+    }).catch(function () { window.location.assign(link.href); });
+  });
   up.on('click', '.js-open-card-details-menu', function (event) {
     event.preventDefault();
     openPopOver('card-actions');

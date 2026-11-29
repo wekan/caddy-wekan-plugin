@@ -58,6 +58,7 @@ func (s *Server) annotateMinicards(ctx context.Context, b *Board, viewer *User, 
 	showIssueType := board["allowsIssueTypeOnMinicard"] != false
 	showMembers := boardFlag(board, "allowsMembersOnMinicard", true)
 	parts := minicardParts(board)
+	allowMenu := boardFlag(board, "allowsMinicardMenu", true)
 	allowCollapse := boardFlag(board, "allowsMinicardCollapse", true)
 	showCover := boardFlag(board, "allowsCoverAttachmentOnMinicard", true)
 	showSort := boardFlag(board, "allowsCardSortingByNumber", true) && boardFlag(board, "allowsCardSortingByNumberOnMinicard", false)
@@ -206,6 +207,7 @@ func (s *Server) annotateMinicards(ctx context.Context, b *Board, viewer *User, 
 				c.MinicardShowSort = showSort
 				c.MinicardShowCover = showCover
 				c.MinicardCanCollapse = allowCollapse
+				c.MinicardCanShowMenu = allowMenu && b.Writable(viewer, "write", c)
 				c.MinicardDates = minicardDatesOf(board, c, dateFormat)
 				if showMembers {
 					for _, m := range c.Members {
