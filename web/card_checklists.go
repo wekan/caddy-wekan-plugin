@@ -25,11 +25,11 @@ type cardChecklistItem struct {
 }
 
 type cardChecklist struct {
-	HideChecked, HideAll bool
-	ID, Title            string
-	Percent              int
-	Items                []cardChecklistItem
-	Due                  dueDate
+	HideChecked, HideAll              bool
+	ID, Title                         string
+	Percent, FinishedCount, ItemCount int
+	Items                             []cardChecklistItem
+	Due                               dueDate
 }
 
 // dueDate is a dueAt as the date badge (dateBadgeBody) shows it: the
@@ -102,6 +102,7 @@ func (s *Server) cardChecklists(ctx context.Context, cardID string) []cardCheckl
 					c.Items = append(c.Items, cardChecklistItem{ID: docString(it, "_id"), ChecklistID: c.ID, Title: docString(it, "title"), Finished: f,
 						AssigneeID: docString(it, "assigneeId"), Due: dueDateOf(it["dueAt"])})
 				}
+				c.FinishedCount, c.ItemCount = done, len(items)
 				c.Percent = checklistPercent(done, len(items))
 			}
 		}

@@ -1238,6 +1238,16 @@ func (s *Server) boardPage(w http.ResponseWriter, r *http.Request, u *User) {
 			var rawCard, rawBoard bson.M
 			_ = s.db.Collection("cards").FindOne(r.Context(), bson.M{"_id": eq(c.ID)}).Decode(&rawCard)
 			_ = s.db.Collection("boards").FindOne(r.Context(), bson.M{"_id": eq(b.ID)}).Decode(&rawBoard)
+			data["CardChecklistTitle"] = boardFlag(rawBoard, "allowsChecklistTitle", true)
+			if lists, ok := data["Checklists"].([]cardChecklist); ok && len(lists) > 0 &&
+				boardFlag(rawBoard, "allowsChecklistCountBadgeOnCard", false) {
+				done, total := 0, 0
+				for _, list := range lists {
+					done += list.FinishedCount
+					total += list.ItemCount
+				}
+				data["CardChecklistCount"] = fmt.Sprintf("%d/%d", done, total)
+			}
 			data["CardDates"] = orderCardDates(s.cardDates(r.Context(), b.ID, rawCard), rawBoard)
 			fillCardExtras(&c, rawCard)
 			if b.WritableIn(r.Context(), s, u, "write", &c) {

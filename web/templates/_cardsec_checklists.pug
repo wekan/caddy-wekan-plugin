@@ -7,13 +7,17 @@
   checklistActionsPopup, with its Export and Delete.
 if or .Checklists .CanModifyCard
   .card-checklist-attachmentGallery.card-checklists.js-checklists-section
-    .checklists-title
-      h3.card-details-item-title
-        i.fa.fa-check
-        |  {{t $.L "checklists"}}
-        if and $.CanModifyCard (not .Checklists)
-          a.add-checklist-top.js-open-inlined-form(href="#", data-opens="add-checklist", title="{{t $.L `add-checklist`}}", aria-label="{{t $.L `add-checklist`}}")
-            i.fa.fa-plus
+    if or $.CardChecklistTitle (and $.CanModifyCard (not .Checklists))
+      .checklists-title
+        h3.card-details-item-title
+          if $.CardChecklistTitle
+            i.fa.fa-check
+            |  {{t $.L "checklists"}}
+          if and $.CanModifyCard (not .Checklists)
+            a.add-checklist-top.js-open-inlined-form(href="#", data-opens="add-checklist", title="{{t $.L `add-checklist`}}", aria-label="{{t $.L `add-checklist`}}")
+              i.fa.fa-plus
+    if $.CardChecklistCount
+      h4.card-details-item-subtitle.checklist-count-on-card {{$.CardChecklistCount}}
     .card-checklist-items
       each cl in .Checklists
         .js-checklist.checklist(data-checklist="{{.ID}}")
