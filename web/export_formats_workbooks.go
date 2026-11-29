@@ -335,8 +335,20 @@ func formatBusinessmapSheets(d extBoard) workbookSheets {
 	type bmRow struct {
 		v        map[string]any
 		comments []string
+		extra    jsObject
 	}
 	var rows []bmRow
+	var extraNames []string
+	cardIDs := map[string]any{}
+	for _, item := range d.Items {
+		cardIDs[item.CardID] = jsGet(item.CustomFields, "Card ID")
+	}
+	priorities := map[string]string{
+		"low": "low", "lowest": "low", "minor": "low",
+		"average": "average", "medium": "average", "normal": "average",
+		"high": "high", "major": "high",
+		"critical": "critical", "urgent": "critical", "highest": "critical", "blocker": "critical",
+	}
 	for _, i := range d.Items {
 		color := ""
 		if len(i.Color) == 7 && kanriHexPattern.MatchString(i.Color) && strings.HasPrefix(i.Color, "#") {
@@ -373,10 +385,37 @@ func formatBusinessmapSheets(d extBoard) workbookSheets {
 		if i.SwimlaneTitle != "" && i.SwimlaneTitle != "Default" {
 			lane = i.SwimlaneTitle
 		}
-		rows = append(rows, bmRow{v: map[string]any{"Card ID": "", "Custom Card ID": "", "Title": title, "Description": i.Description,
-			"Column": i.ListTitle, "Lane": lane, "Workflow name": "", "Owner": i.Owner, "Co-Owners": strings.Join(uniqueKeep(i.Assignees), ", "),
-			"Priority": "", "Color": color, "Size": "", "Tags": tags, "Deadline": obsidianDay(i.DueAt), "Start Date": obsidianDay(i.StartAt),
-			"End Date": obsidianDay(i.EndAt), "Type": "", "Planned Start": "", "Planned End": "", "Track": "", "Parent": ""}, comments: comments})
+		values := map[string]any{"Title": title, "Description": i.Description,
+			"Column": i.ListTitle, "Lane": lane, "Owner": i.Owner, "Co-Owners": strings.Join(uniqueKeep(i.Assignees), ", "),
+			"Color": color, "Tags": tags, "Deadline": obsidianDay(i.DueAt), "Start Date": obsidianDay(i.StartAt),
+			"End Date": obsidianDay(i.EndAt), "Parent": ""}
+		for _, name := range businessmapFieldOfRole {
+			values[name] = ""
+			if value := jsGet(i.CustomFields, name); value != nil {
+				values[name] = value
+			}
+		}
+		values["Priority"] = priorities[jsLower(jsTrim(cdOr(values["Priority"])))]
+		size, ok := jsToNumber(cdString(values["Size"]))
+		if ok && size >= 0 && !math.IsInf(size, 0) && values["Size"] != "" {
+			values["Size"] = size
+		} else {
+			values["Size"] = ""
+		}
+		if parentID := cardIDs[i.ParentCardID]; i.ParentCardID != "" && parentID != nil {
+			values["Parent"] = parentID
+		}
+		var extra jsObject
+		for _, field := range i.CustomFields {
+			if businessmapRole(field.Key) != "" {
+				continue
+			}
+			if !contains(extraNames, field.Key) {
+				extraNames = append(extraNames, field.Key)
+			}
+			extra = append(extra, field)
+		}
+		rows = append(rows, bmRow{v: values, comments: comments, extra: extra})
 	}
 	always := []string{"Title", "Description", "Column", "Lane", "Owner", "Co-Owners", "Tags", "Deadline", "Color"}
 	optional := []string{"Card ID", "Custom Card ID", "Workflow name", "Priority", "Size", "Type", "Start Date", "End Date", "Planned Start", "Planned End", "Track", "Parent"}
@@ -402,7 +441,7 @@ func formatBusinessmapSheets(d extBoard) workbookSheets {
 		nComments = max(nComments, len(r.comments))
 	}
 	header := append(toAny(named), toAny(repeatCells("Comment", nComments))...)
-	out := [][]any{header}
+	out := [][]any{append(header, toAny(extraNames)...)}
 	for _, r := range rows {
 		row := []any{}
 		for _, n := range named {
@@ -414,6 +453,9 @@ func formatBusinessmapSheets(d extBoard) workbookSheets {
 				c = r.comments[k]
 			}
 			row = append(row, c)
+		}
+		for _, name := range extraNames {
+			row = append(row, jsGet(r.extra, name))
 		}
 		out = append(out, row)
 	}

@@ -1128,3 +1128,35 @@ func TestMondayExportCustomColumns(t *testing.T) {
 		t.Fatalf("priority and typed field values lost: %v", rows)
 	}
 }
+
+func TestBusinessmapExportCustomColumns(t *testing.T) {
+	board := extBoard{Items: []extItem{
+		{CardID: "local-parent", Title: "Parent", CustomFields: jsObject{{"Card ID", int32(73)}, {"Size", int32(0)}}},
+		{CardID: "local-child", ParentCardID: "local-parent", Title: "Child", CustomFields: jsObject{{"Priority", "Urgent"}, {"Ready", false}}},
+	}}
+	raw, err := sheetsWorkbook(formatBusinessmapSheets(board))
+	if err != nil {
+		t.Fatal(err)
+	}
+	sheets, err := readXlsxValues(raw)
+	if err != nil {
+		t.Fatal(err)
+	}
+	rows := sheets[0].Rows
+	columns := map[any]int{}
+	for i, column := range rows[0] {
+		columns[column] = i
+	}
+	for _, tc := range []struct {
+		row    int
+		column string
+		want   any
+	}{
+		{1, "Card ID", float64(73)}, {1, "Size", float64(0)}, {2, "Parent", float64(73)},
+		{2, "Priority", "critical"}, {2, "Ready", false},
+	} {
+		if col, ok := columns[tc.column]; !ok || col >= len(rows[tc.row]) || rows[tc.row][col] != tc.want {
+			t.Errorf("column %s: want %v in row %d, workbook %v", tc.column, tc.want, tc.row, rows)
+		}
+	}
+}
