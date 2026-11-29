@@ -116,14 +116,6 @@
   "warnings": [],
   "unsupported": [
     {
-      "path": "/columns/Cycle Start",
-      "reason": "Linear column \"Cycle Start\" has no WeKan place and is not imported"
-    },
-    {
-      "path": "/columns/Cycle End",
-      "reason": "Linear column \"Cycle End\" has no WeKan place and is not imported"
-    },
-    {
       "path": "/columns/Updated",
       "reason": "Linear column \"Updated\" has no WeKan place and is not imported"
     },
@@ -134,14 +126,6 @@
     {
       "path": "/columns/Initiatives",
       "reason": "Linear column \"Initiatives\" has no WeKan place and is not imported"
-    },
-    {
-      "path": "/columns/Project Milestone ID",
-      "reason": "Linear column \"Project Milestone ID\" has no WeKan place and is not imported"
-    },
-    {
-      "path": "/columns/Project Milestone",
-      "reason": "Linear column \"Project Milestone\" has no WeKan place and is not imported"
     },
     {
       "path": "/columns/SLA Status",

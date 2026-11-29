@@ -240,7 +240,7 @@ func (s *Server) importGeneral(ctx context.Context, u *User, doc any, source str
 			g.order = append(g.order, id)
 		}
 	}
-	if source == "taiga" || source == "jira" || source == "openproject" || source == "gitlab" || source == "pivotal" {
+	if source == "taiga" || source == "jira" || source == "openproject" || source == "gitlab" || source == "pivotal" || source == "linear" {
 		if err := g.importExternalSprints(b.ID, doc); err != nil {
 			return nil, err
 		}
@@ -250,7 +250,7 @@ func (s *Server) importGeneral(ctx context.Context, u *User, doc any, source str
 			return nil, err
 		}
 	}
-	if source == "jira" || source == "openproject" || source == "gitlab" || source == "asana" {
+	if source == "jira" || source == "openproject" || source == "gitlab" || source == "asana" || source == "linear" {
 		if err := g.importExternalReleases(b.ID, doc); err != nil {
 			return nil, err
 		}
@@ -436,10 +436,13 @@ func (g *generalImport) cards(b *Board, tasks []any, columns []string, mapStoryP
 				card["spentTime"] = spent
 			}
 		}
-		if g.source == "openproject" || g.source == "gitlab" {
+		if g.source == "openproject" || g.source == "gitlab" || g.source == "linear" {
 			sprintKey, releaseKey := "openproject_sprint", "openproject_version"
-			if g.source == "gitlab" {
+			switch g.source {
+			case "gitlab":
 				sprintKey, releaseKey = "gitlab_iteration", "gitlab_milestone"
+			case "linear":
+				sprintKey, releaseKey = "linear_cycle", "linear_milestone"
 			}
 			scrum := bson.M{}
 			if id := g.sprints[strOf(jsGet(task, sprintKey))]; id != "" {

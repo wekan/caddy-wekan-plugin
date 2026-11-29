@@ -794,3 +794,50 @@ func TestImportPivotalIterationPlanning(t *testing.T) {
 		}
 	}
 }
+
+func TestImportLinearPlanning(t *testing.T) {
+	w := newTestWeKan(t)
+	ctx := context.Background()
+	w.seedUser(t, "ann", "pw")
+	c := w.client(t)
+	body(t, w.signIn(t, c, "ann", "pw"))
+	const csv = "Title,Status,Team,Cycle Number,Cycle Name,Cycle Start,Cycle End,Completed,Project Milestone ID,Project Milestone\n" +
+		"One,Started,A,7,Current,2026-11-01,2026-11-14,,m1,Ship\n" +
+		"Two,Started,B,7,Other,,,,m1,Ship\n" +
+		"Three,Done,A,8,Finished,,,2026-11-14,,\n"
+	res, err := c.PostForm(w.srv.URL+"/import/linear", url.Values{"text": {csv}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer res.Body.Close()
+	if res.StatusCode != http.StatusSeeOther {
+		t.Fatalf("import status = %d", res.StatusCode)
+	}
+	var release bson.M
+	if err := w.db.Collection("scrumReleases").FindOne(ctx, bson.M{"name": "Ship"}).Decode(&release); err != nil {
+		t.Fatal(err)
+	}
+	if release["state"] != "planned" {
+		t.Fatalf("release = %v", release)
+	}
+	for title, sprintName := range map[string]string{"One": "Current", "Two": "Other", "Three": ""} {
+		var card, sprint bson.M
+		if err := w.db.Collection("cards").FindOne(ctx, bson.M{"title": title}).Decode(&card); err != nil {
+			t.Fatal(err)
+		}
+		planning := asM(card["scrum"])
+		if sprintName == "" {
+			if len(planning) != 0 {
+				t.Fatalf("finished cycle card planning = %v", planning)
+			}
+			continue
+		}
+		if err := w.db.Collection("scrumSprints").FindOne(ctx, bson.M{"name": sprintName}).Decode(&sprint); err != nil {
+			t.Fatal(err)
+		}
+		if planning["sprintId"] != sprint["_id"] || planning["releaseId"] != release["_id"] ||
+			(title == "One" && isoDate(sprint["plannedEnd"]) != "2026-11-14T00:00:00.000Z") {
+			t.Fatalf("%s planning = %v / %v", title, planning, sprint)
+		}
+	}
+}

@@ -196,7 +196,8 @@ var (
 	linearRead       = map[string]bool{"ID": true, "Id": true, "Team": true, "Title": true, "Description": true, "Status": true,
 		"Estimate": true, "Priority": true, "Project ID": true, "Project": true, "Creator": true, "Assignee": true, "Labels": true,
 		"Cycle Number": true, "Cycle Name": true, "Created": true, "Started": true, "Completed": true, "Canceled": true,
-		"Archived": true, "Due Date": true, "Parent issue": true}
+		"Archived": true, "Due Date": true, "Parent issue": true, "Cycle Start": true, "Cycle End": true,
+		"Project Milestone ID": true, "Project Milestone": true}
 	linearDay      = regexp.MustCompile(`^\d{4}-\d{2}-\d{2}$`)
 	linearDateTime = regexp.MustCompile(`^\d{4}-\d{2}-\d{2}T`)
 )
@@ -268,6 +269,7 @@ func parseLinearCsv(text string) (jsObject, error) {
 	}
 	var columns, swimlanes []string
 	tasks := []any{}
+	var planning []linearPlanningRow
 	for index, cells := range rows[1:] {
 		at := "/row/" + strconv.Itoa(index+2)
 		title := get(cells, "Title")
@@ -353,6 +355,17 @@ func parseLinearCsv(text string) (jsObject, error) {
 			t.set("custom_fields", custom)
 		}
 		tasks = append(tasks, t)
+		cycleID := get(cells, "Cycle Number")
+		if cycleID == "" {
+			cycleID = get(cells, "Cycle Name")
+		}
+		if cycleID != "" {
+			cycleID = get(cells, "Team") + "#" + cycleID
+		}
+		planning = append(planning, linearPlanningRow{
+			cycleID: cycleID, cycle: cycle, start: get(cells, "Cycle Start"), end: get(cells, "Cycle End"),
+			done: ended != "", milestoneID: get(cells, "Project Milestone ID"), milestone: get(cells, "Project Milestone"),
+		})
 	}
 	if len(swimlanes) == 0 {
 		swimlanes = []string{"Default"}
@@ -365,5 +378,6 @@ func parseLinearCsv(text string) (jsObject, error) {
 	}
 	out := importDoc("Imported Linear issues", csvColumns(columns), tasks, []any{}, unsupported)
 	out.set("swimlanes", lanes)
+	linearImportPlanning(&out, tasks, planning)
 	return out, nil
 }
