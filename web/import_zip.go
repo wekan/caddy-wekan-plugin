@@ -195,6 +195,7 @@ func (s *Server) apiImportZip(w http.ResponseWriter, r *http.Request) {
 			answer(http.StatusInternalServerError, map[string]string{"error": "import-failed"})
 			return
 		}
+		s.activity(r.Context(), u.ID, "importBoard", bson.M{"type": "board", "activityTypeId": into.ID, "boardId": into.ID})
 		answer(http.StatusOK, map[string]any{"ok": true, "counts": counts})
 		return
 	}
