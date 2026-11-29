@@ -264,7 +264,9 @@ func (s *Server) notificationHTML(ctx context.Context, u *User, a bson.M, lang s
 			if params["card"] == "" {
 				params["card"] = s.titleOfID(ctx, "cards", c)
 			}
-			cardURL = "/b/" + b.ID + "/" + b.Slug + "/" + c
+			if docString(a, "activityType") != "deleteCard" {
+				cardURL = "/b/" + b.ID + "/" + b.Slug + "/" + c
+			}
 		}
 	}
 	for _, name := range []string{"member", "assignee"} {
