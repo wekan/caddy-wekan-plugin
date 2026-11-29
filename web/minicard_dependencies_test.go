@@ -178,6 +178,21 @@ func TestMinicardNumberUsesReadableSource(t *testing.T) {
 	if strings.Contains(html, `class="js-linked-link"`) || strings.Contains(html, `class="card-number"`) || strings.Contains(html, "card-time card-label-") || strings.Contains(html, "minicard-assigned-by") || strings.Contains(html, "minicard-requested-by") {
 		t.Fatal("the minicard setting should override the legacy flag")
 	}
+	if _, err := w.db.Collection("cards").InsertOne(ctx, bson.M{
+		"_id": randomID(), "boardId": inbox.ID, "listId": inbox.List, "swimlaneId": inbox.Swimlane,
+		"title": "Linked board", "archived": false, "type": "cardType-linkedBoard", "linkedId": source.ID,
+	}); err != nil {
+		t.Fatal(err)
+	}
+	set("boards", inbox.ID, bson.M{"allowsLinkedCardOnMinicard": true})
+	_, html = get(t, annClient, url)
+	if !strings.Contains(html, `class="js-linked-link" href="/b/`+source.ID+`/source"`) || !strings.Contains(html, `class="fa fa-folder" aria-hidden="true"`) {
+		t.Fatal("the linked board minicard should link to the readable board")
+	}
+	_, html = get(t, bobClient, url)
+	if strings.Contains(html, `class="js-linked-link"`) || !strings.Contains(html, "Linked board") {
+		t.Fatal("the wrapper is visible but a private source board should stay hidden")
+	}
 }
 
 func TestMinicardChecklistCountIncludesHiddenItems(t *testing.T) {
