@@ -292,7 +292,10 @@ func (s *Server) notificationHTML(ctx context.Context, u *User, a bson.M, lang s
 	params["oldList"] = s.titleOfID(ctx, "lists", docString(a, "oldListId"))
 	params["oldSwimlane"] = s.titleOfID(ctx, "swimlanes", docString(a, "oldSwimlaneId"))
 	params["oldBoard"] = s.titleOfID(ctx, "boards", docString(a, "oldBoardId"))
-	params["checklist"] = s.titleOfID(ctx, "checklists", docString(a, "checklistId"))
+	params["checklist"] = docString(a, "checklistName")
+	if params["checklist"] == "" {
+		params["checklist"] = s.titleOfID(ctx, "checklists", docString(a, "checklistId"))
+	}
 	params["checklistItem"] = s.titleOfID(ctx, "checklistItems", docString(a, "checklistItemId"))
 	params["attachment"] = docString(a, "attachmentName")
 	if id := docString(a, "commentId"); validID(id) {
