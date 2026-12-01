@@ -23,6 +23,13 @@ func shopCartLocation(b *Board) string {
 	return shopLocation(b, "", "") + "&cart=1"
 }
 
+func setShopCartCookie(w http.ResponseWriter, r *http.Request, boardID, value string, maxAge int) {
+	http.SetCookie(w, &http.Cookie{
+		Name: shopCartCookie(boardID), Value: value, Path: "/b/" + boardID + "/",
+		HttpOnly: true, Secure: r.TLS != nil, SameSite: http.SameSiteLaxMode, MaxAge: maxAge,
+	})
+}
+
 func shopCartCookie(boardID string) string {
 	return "weddy-shop-" + boardID
 }
@@ -85,8 +92,7 @@ func (s *Server) updateShopCart(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "Cart is full", http.StatusBadRequest)
 		return
 	}
-	http.SetCookie(w, &http.Cookie{Name: shopCartCookie(b.ID), Value: value, Path: "/b/" + b.ID + "/",
-		HttpOnly: true, Secure: r.TLS != nil, SameSite: http.SameSiteLaxMode, MaxAge: 30 * 86400})
+	setShopCartCookie(w, r, b.ID, value, 30*86400)
 	http.Redirect(w, r, shopCartLocation(b), http.StatusSeeOther)
 }
 

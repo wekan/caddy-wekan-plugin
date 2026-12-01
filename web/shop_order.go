@@ -431,7 +431,7 @@ func (s *Server) saveShopOrder(w http.ResponseWriter, r *http.Request, shop *Boa
 		}
 	}
 	s.hub.publishFrom(boardID, "board-changed", "")
-	http.SetCookie(w, &http.Cookie{Name: shopCartCookie(shop.ID), Path: "/b/" + shop.ID + "/", MaxAge: -1, HttpOnly: true})
+	setShopCartCookie(w, r, shop.ID, "", -1)
 	s.showShopReceipt(w, r, shop, u, id, receipt)
 }
 
