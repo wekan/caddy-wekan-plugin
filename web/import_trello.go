@@ -460,6 +460,13 @@ func (s *Server) saveTrelloBoards(r *http.Request, u *User, boards []trelloArchi
 	if s.mayCreateBoard(r.Context(), u, "board", "importBoard") != nil {
 		return nil, http.StatusForbidden
 	}
+	for i := range boards {
+		clean, err := s.secureImport(r, u, "trello", boards[i].doc)
+		if err != nil {
+			return nil, http.StatusRequestEntityTooLarge
+		}
+		boards[i].doc = clean.(map[string]any)
+	}
 	created := []string{}
 	var placeholders bson.A
 	for _, board := range boards {
