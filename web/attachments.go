@@ -1047,7 +1047,7 @@ func (s *Server) methodSearchDocumentText(r *http.Request, u *User, args []json.
 	if err != nil {
 		return nil, &methodError{"not-authorized", "not-authorized"}
 	}
-	filter := bson.M{"boardId": eq(b.ID), "searchText": bson.M{"$regex": regexp.QuoteMeta(needle), "$options": "i"}}
+	filter := bson.M{"boardId": eq(b.ID), "searchText": bson.M{"$regex": queryText(regexp.QuoteMeta(needle)), "$options": "i"}}
 	if !u.IsAdmin && assignedOnlyOn(b, u) {
 		ids := []string{}
 		for _, c := range s.findDocs(r.Context(), "cards", bson.M{"boardId": eq(b.ID), "assignees": eq(u.ID)}) {

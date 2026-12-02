@@ -8,6 +8,7 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"reflect"
 	"regexp"
 	"strings"
 	"testing"
@@ -688,5 +689,23 @@ func TestRESTListWIPHistory(t *testing.T) {
 	if response.StatusCode != http.StatusSeeOther || historyNumber(limit["value"]) != 3 ||
 		limit["enabled"] != true || limit["soft"] != false || limit["note"] != "Keep current metadata" {
 		t.Fatalf("restore returned %d, WIP limit = %v", response.StatusCode, limit)
+	}
+}
+
+func TestHistorySelectorKeepsOnlyScalarComparisons(t *testing.T) {
+	filter := bson.M{"_id": eq("card1"), "boardId": "board1", "text": bson.M{"$ne": "old text"}, "deletedAt": nil}
+	safe, err := historySelector(filter)
+	if err != nil || !reflect.DeepEqual(safe, filter) {
+		t.Fatalf("ordinary selector changed: %#v, %v", safe, err)
+	}
+	for _, invalid := range []bson.M{
+		nil,
+		{"unrecognized": "value"},
+		{"_id": bson.M{"$eq": []string{"card1"}}},
+		{"_id": []string{"card1"}},
+	} {
+		if _, err := historySelector(invalid); err == nil {
+			t.Fatalf("accepted unsupported selector: %#v", invalid)
+		}
 	}
 }

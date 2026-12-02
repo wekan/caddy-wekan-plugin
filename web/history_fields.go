@@ -402,25 +402,80 @@ func (s *Server) historyLocate(ctx context.Context, entity string, doc map[strin
 	return historyChange{}
 }
 
+// History queries use fixed field names and scalar comparisons. Decode database
+// values as scalars too before reusing them in a selector.
+func historyScalar(value any) (any, bool) {
+	switch value := value.(type) {
+	case string:
+		return queryText(value), true
+	case nil, bool, bson.ObjectID:
+		return value, true
+	default:
+		return nil, false
+	}
+}
+
+func historySelector(filter bson.M) (bson.M, error) {
+	out := make(bson.M, len(filter))
+	for key, value := range filter {
+		switch key {
+		case "_id", "boardId", "listId", "swimlaneId", "cardId", "checklistId", "deletedAt", "archived", "type", "text":
+		default:
+			return nil, fmt.Errorf("unsupported history selector field")
+		}
+		if comparison, ok := value.(bson.M); ok {
+			if len(comparison) == 1 {
+				if operand, exists := comparison["$eq"]; exists {
+					if scalar, valid := historyScalar(operand); valid {
+						out[key] = bson.M{"$eq": scalar}
+						continue
+					}
+				}
+				if operand, exists := comparison["$ne"]; exists {
+					if scalar, valid := historyScalar(operand); valid {
+						out[key] = bson.M{"$ne": scalar}
+						continue
+					}
+				}
+			}
+			return nil, fmt.Errorf("unsupported history selector comparison")
+		}
+		scalar, valid := historyScalar(value)
+		if !valid {
+			return nil, fmt.Errorf("unsupported history selector value")
+		}
+		out[key] = scalar
+	}
+	if len(out) == 0 {
+		return nil, fmt.Errorf("empty history selector")
+	}
+	return out, nil
+}
+
 // cardsUpdateOne is UpdateOne on cards, recorded: the card the filter names
 // read before and after, its changes a row each. What the routes of the
 // card details and the REST API write goes through it.
-func (s *Server) cardsUpdateOne(ctx context.Context, userID string, filter any, update any, opts ...options.Lister[options.UpdateOneOptions]) (*mongo.UpdateResult, error) {
+func (s *Server) cardsUpdateOne(ctx context.Context, userID string, filter bson.M, update any, opts ...options.Lister[options.UpdateOneOptions]) (*mongo.UpdateResult, error) {
 	return s.entityUpdateOne(ctx, userID, "card", filter, update, opts...)
 }
 
 // entityUpdateOne is cardsUpdateOne for any recorded entity: a list, a
 // swimlane, a checklist, an item or a comment.
-func (s *Server) entityUpdateOne(ctx context.Context, userID, entity string, filter any, update any, opts ...options.Lister[options.UpdateOneOptions]) (*mongo.UpdateResult, error) {
+func (s *Server) entityUpdateOne(ctx context.Context, userID, entity string, filter bson.M, update any, opts ...options.Lister[options.UpdateOneOptions]) (*mongo.UpdateResult, error) {
+	selector, err := historySelector(filter)
+	if err != nil {
+		return nil, err
+	}
 	coll := s.db.Collection(historyCollections[entity])
 	var before bson.M
-	_ = coll.FindOne(ctx, filter).Decode(&before)
-	res, err := coll.UpdateOne(ctx, filter, update, opts...)
+	_ = coll.FindOne(ctx, selector).Decode(&before)
+	res, err := coll.UpdateOne(ctx, selector, update, opts...)
 	if err != nil || before == nil || userID == "" || res.ModifiedCount == 0 {
 		return res, err
 	}
 	var after bson.M
-	if coll.FindOne(ctx, bson.M{"_id": before["_id"]}).Decode(&after) == nil {
+	id, valid := historyScalar(before["_id"])
+	if valid && id != nil && coll.FindOne(ctx, bson.M{"_id": id}).Decode(&after) == nil {
 		u, _ := update.(bson.M)
 		s.recordFieldChanges(ctx, userID, entity, plain(before).(map[string]any), plain(after).(map[string]any), updateFields(u))
 		if (entity == "list" || entity == "swimlane") && slices.Contains(updateFields(u), "title") &&

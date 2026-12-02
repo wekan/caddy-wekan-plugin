@@ -45,7 +45,7 @@ func (s *Server) quickAddLabel(ctx context.Context, b *Board, u *User, title str
 	}
 	label := Label{ID: randomString(idAlphabet, 6), Name: name, Color: color}
 	boards := s.db.Collection("boards")
-	sameName := bson.Regex{Pattern: "^" + regexp.QuoteMeta(name) + "$", Options: "i"}
+	sameName := bson.Regex{Pattern: queryText("^" + regexp.QuoteMeta(name) + "$"), Options: "i"}
 	result, err := boards.UpdateOne(ctx, bson.M{
 		"_id": eq(b.ID), "labels": bson.M{"$not": bson.M{"$elemMatch": bson.M{"name": sameName}}},
 		"members": bson.M{"$elemMatch": bson.M{"userId": u.ID, "isAdmin": true, "isActive": true}},
