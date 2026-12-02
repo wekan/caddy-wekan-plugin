@@ -120,8 +120,8 @@ func (s *Server) webhookReportRows(ctx context.Context, filter, search string) (
 	for _, hook := range hooks {
 		boardID, ownerID := docString(hook, "boardId"), docString(hook, "userId")
 		board, owner := boards[boardID], owners[ownerID]
-		profile, _ := owner["profile"].(bson.M)
-		delivery, _ := hook["notificationDelivery"].(bson.M)
+		profile := asM(owner["profile"])
+		delivery := asM(hook["notificationDelivery"])
 		token, tokenIsString := hook["token"].(string)
 		row := webhookReportRow{
 			ID: docString(hook, "_id"), IsGlobal: boardID == "_global", BoardID: boardID,

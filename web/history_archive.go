@@ -62,7 +62,7 @@ func (s *Server) replayTemplateListArchive(ctx context.Context, row, target map[
 		scope["archived"] = !archive
 		scope["archiveCascadePending"] = nil
 		update := archiveStateUpdate(archive, now)
-		set := update["$set"].(bson.M)
+		set := asM(update["$set"])
 		set["archiveCascadePending"], set["archiveCascadeCards"], set["archiveCascadeReplay"] = archive, ids, operation
 		if changed, err := lists.UpdateOne(ctx, scope, update); err != nil || changed.MatchedCount != 1 {
 			return false

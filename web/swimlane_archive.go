@@ -137,7 +137,7 @@ func (s *Server) runSwimlaneArchive(ctx context.Context, userID, boardID, id str
 	update := archiveStateUpdate(archive, now)
 	unset := bson.M{"swimlaneArchivePending": "", "swimlaneArchiveSelection": "", "swimlaneArchiveReplay": ""}
 	if archive {
-		update["$set"].(bson.M)["archivedAt"] = lane.At
+		asM(update["$set"])["archivedAt"] = lane.At
 	} else {
 		unset["archivedAt"], unset["swimlaneArchiveTime"], unset["swimlaneArchiveBatch"] = "", "", ""
 	}
@@ -201,10 +201,10 @@ func (s *Server) swimlaneArchiveChildren(ctx context.Context, boardID, laneID, l
 func (s *Server) changeSwimlaneChildrenArchive(ctx context.Context, boardID, laneID, laneType, batch string, at, now time.Time, archive bool, selection *swimlaneArchiveSelection) error {
 	update := archiveStateUpdate(archive, now)
 	if archive {
-		update["$set"].(bson.M)["archivedAt"] = at
-		update["$set"].(bson.M)["swimlaneArchiveBatch"] = batch
+		asM(update["$set"])["archivedAt"] = at
+		asM(update["$set"])["swimlaneArchiveBatch"] = batch
 	} else {
-		update["$unset"].(bson.M)["swimlaneArchiveBatch"] = ""
+		asM(update["$unset"])["swimlaneArchiveBatch"] = ""
 	}
 	for _, group := range []string{"cards", "lists"} {
 		if group == "lists" && laneType != "template-swimlane" {

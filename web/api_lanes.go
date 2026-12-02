@@ -390,9 +390,9 @@ func (s *Server) apiArchiveList(archive bool) apiHandler {
 			scope["archiveCascadePending"] = nil
 			update := archiveStateUpdate(archive, now)
 			if l.Type == "template-list" {
-				update["$set"].(bson.M)["archiveCascadePending"] = archive
-				update["$set"].(bson.M)["archiveCascadeCards"] = *l.Cards
-				update["$set"].(bson.M)["archiveCascadeGrouped"] = true
+				asM(update["$set"])["archiveCascadePending"] = archive
+				asM(update["$set"])["archiveCascadeCards"] = *l.Cards
+				asM(update["$set"])["archiveCascadeGrouped"] = true
 				l.Grouped = true
 			}
 			result, err := s.entityUpdateOne(ctx, u.ID, "list", scope, update)
