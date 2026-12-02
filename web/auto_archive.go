@@ -134,8 +134,8 @@ func (s *Server) archiveInactiveChildren(ctx context.Context, user *User, parent
 		parent := pending[len(pending)-1]
 		pending = pending[:len(pending)-1]
 		filter := bson.M{"parentId": parent, "archived": false, "deletedAt": nil,
-			"type": bson.M{"$ne": "template-card"},
-			"$or":  bson.A{bson.M{"parentIds.1": bson.M{"$exists": false}}, bson.M{"parentIds.1": nil}}}
+			"type":        bson.M{"$ne": "template-card"},
+			"parentIds.1": nil}
 		cursor, err := s.db.Collection("cards").Find(ctx, filter)
 		if err != nil {
 			continue

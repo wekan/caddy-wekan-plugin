@@ -693,7 +693,9 @@ func TestRESTListWIPHistory(t *testing.T) {
 }
 
 func TestHistorySelectorKeepsOnlyScalarComparisons(t *testing.T) {
-	filter := bson.M{"_id": eq("card1"), "boardId": "board1", "text": bson.M{"$ne": "old text"}, "deletedAt": nil}
+	filter := bson.M{"_id": eq("card1"), "boardId": "board1", "text": bson.M{"$ne": "old text"}, "deletedAt": nil,
+		"isFinished": bson.M{"$ne": true}, "archiveCascadePending": nil, "parentId": "parent", "parentIds.1": nil,
+		"dateLastActivity": bson.M{"$lt": time.Date(2026, 12, 1, 0, 0, 0, 0, time.UTC)}}
 	safe, err := historySelector(filter)
 	if err != nil || !reflect.DeepEqual(safe, filter) {
 		t.Fatalf("ordinary selector changed: %#v, %v", safe, err)
@@ -703,6 +705,9 @@ func TestHistorySelectorKeepsOnlyScalarComparisons(t *testing.T) {
 		{"unrecognized": "value"},
 		{"_id": bson.M{"$eq": []string{"card1"}}},
 		{"_id": []string{"card1"}},
+		{"dateLastActivity": bson.M{"$lt": "2026-12-01"}},
+		{"dateLastActivity": bson.M{"$gt": time.Now()}},
+		{"_id": bson.M{"$lt": time.Now()}},
 	} {
 		if _, err := historySelector(invalid); err == nil {
 			t.Fatalf("accepted unsupported selector: %#v", invalid)

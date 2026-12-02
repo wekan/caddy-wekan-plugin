@@ -419,7 +419,16 @@ func historySelector(filter bson.M) (bson.M, error) {
 	out := make(bson.M, len(filter))
 	for key, value := range filter {
 		switch key {
-		case "_id", "boardId", "listId", "swimlaneId", "cardId", "checklistId", "deletedAt", "archived", "type", "text":
+		case "dateLastActivity":
+			comparison, ok := value.(bson.M)
+			cutoff, dateOK := comparison["$lt"].(time.Time)
+			if !ok || len(comparison) != 1 || !dateOK || cutoff.IsZero() {
+				return nil, fmt.Errorf("unsupported history date comparison")
+			}
+			out[key] = bson.M{"$lt": cutoff}
+			continue
+		case "_id", "boardId", "listId", "swimlaneId", "cardId", "checklistId", "deletedAt", "archived",
+			"type", "text", "isFinished", "archiveCascadePending", "parentId", "parentIds.1":
 		default:
 			return nil, fmt.Errorf("unsupported history selector field")
 		}

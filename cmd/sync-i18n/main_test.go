@@ -1,9 +1,12 @@
 package main
 
 import (
+	"encoding/json"
 	"os"
 	"path/filepath"
 	"testing"
+
+	"github.com/wekan/caddy-wekan-plugin/internal/i18nkeys"
 )
 
 // A language's file is the one WeKan's loader table names - or-IN is
@@ -28,11 +31,24 @@ func TestLanguageFilesFromWeKansLoaders(t *testing.T) {
   "or-IN": () => import("./data/or_IN.i18n.json"),
   "ca-valencia": () => import("./data/ca@valencia.i18n.json"),
 `)
-	write(filepath.Join(data, "en.i18n.json"), `{"save":"Save"}`)
 	write(filepath.Join(data, "fi.i18n.json"), `{"save":"Tallenna"}`)
 	write(filepath.Join(data, "or_IN.i18n.json"), `{"save":"ସଞ୍ଚୟ"}`)
 	write(filepath.Join(data, "ca@valencia.i18n.json"), `{"save":"Guarda"}`)
 	write(filepath.Join(dir, "templates", "x.pug"), `p {{t $.L "save"}}`)
+	keys, err := i18nkeys.UsedKeys(dir)
+	if err != nil {
+		t.Fatal(err)
+	}
+	english := map[string]string{}
+	for _, key := range keys {
+		english[key] = key
+	}
+	english["save"] = "Save"
+	catalog, err := json.Marshal(english)
+	if err != nil {
+		t.Fatal(err)
+	}
+	write(filepath.Join(data, "en.i18n.json"), string(catalog))
 	if err := run(wekan, dir); err != nil {
 		t.Fatal(err)
 	}
