@@ -20,7 +20,7 @@ func TestSubmitOnEnterPreference(t *testing.T) {
 	body(t, w.signIn(t, rob, "rob", "pw"))
 	attr := func(c *http.Client) string {
 		_, html := get(t, c, w.srv.URL+"/")
-		m := regexp.MustCompile(`<body data-submit-on-enter="([^"]*)"`).FindStringSubmatch(html)
+		m := regexp.MustCompile(`<body\b[^>]*\bdata-submit-on-enter="([^"]*)"`).FindStringSubmatch(html)
 		if m == nil {
 			t.Fatal("the page carries the preference")
 		}
@@ -61,8 +61,15 @@ func TestNoEditorHasItsOwnEnterKey(t *testing.T) {
 		t.Fatal(err)
 	}
 	s := string(src)
-	if n := strings.Count(s, "event.key === 'Enter'") + strings.Count(s, `event.key === "Enter"`); n != 0 {
-		t.Errorf("an editor with its own Enter handling: %d", n)
+	// Mention selection and find-next handle Enter for their own controls.
+	for _, control := range []string{
+		"else if (event.key === 'Enter' || event.key === 'Tab') mentionPick(mention.active);",
+		"if (event.key === 'Enter') boardSearchDirection = event.shiftKey ? -1 : 1;",
+	} {
+		s = strings.Replace(s, control, "", 1)
+	}
+	if matches := regexp.MustCompile(`event\.key\s*===\s*["']Enter["']`).FindAllString(s, -1); len(matches) != 0 {
+		t.Errorf("an editor with its own Enter handling: %d", len(matches))
 	}
 	if !strings.Contains(s, "function isSubmitKey(event)") || !strings.Contains(s, "data-submit-on-enter") {
 		t.Error("the one rule, reading the preference")
