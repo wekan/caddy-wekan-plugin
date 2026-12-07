@@ -403,7 +403,7 @@ func (g *generalImport) cards(b *Board, tasks []any, columns []string, doc any) 
 		}
 		if g.jiraEstimateField != "" {
 			if value, present := jsLookup(task, "jira_estimate"); present {
-				values = append(values, bson.M{"_id": g.jiraEstimateField, "value": value})
+				values = append(values, bson.M{"_id": g.jiraEstimateField, "value": value}) // document, not a filter
 			}
 		}
 		if len(values) > 0 {

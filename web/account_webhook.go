@@ -139,7 +139,7 @@ func (s *Server) reportAccountEvent(event, userID, remote string) {
 		}
 		raw, err := json.Marshal(body)
 		if err == nil {
-			err = s.deliverWebhook(ctx, bson.M{"_id": "accountWebhook", "url": config.URL, "token": config.Token}, raw)
+			err = s.deliverWebhook(ctx, bson.M{"_id": "accountWebhook", "url": config.URL, "token": config.Token}, raw) // document, not a filter
 		}
 		if err != nil && !errors.Is(err, errWebhooksOff) {
 			s.log.Warn("Account webhook delivery failed", "event", event)

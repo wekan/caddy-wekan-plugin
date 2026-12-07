@@ -73,7 +73,7 @@ func (s *Server) integrationOf(w http.ResponseWriter, r *http.Request, b *Board,
 func (s *Server) integrationOfBoard(w http.ResponseWriter, r *http.Request, boardID string, fields bson.M) bson.M {
 	id := r.PathValue("id")
 	var doc bson.M
-	if !validID(id) || s.db.Collection("integrations").FindOne(r.Context(), bson.M{"_id": eq(id), "boardId": boardID},
+	if !validID(id) || s.db.Collection("integrations").FindOne(r.Context(), bson.M{"_id": eq(id), "boardId": eq(boardID)},
 		options.FindOne().SetProjection(fields)).Decode(&doc) != nil {
 		apiError(w, http.StatusNotFound, "Integration not found")
 		return nil
@@ -241,7 +241,7 @@ func (s *Server) editIntegration(w http.ResponseWriter, r *http.Request, u *User
 		}
 	}
 	update["$set"] = set
-	if _, err := s.db.Collection("integrations").UpdateOne(r.Context(), bson.M{"_id": doc["_id"], "boardId": boardID}, update); err != nil {
+	if _, err := s.db.Collection("integrations").UpdateOne(r.Context(), bson.M{"_id": doc["_id"], "boardId": eq(boardID)}, update); err != nil {
 		apiError(w, http.StatusInternalServerError, err.Error())
 		return
 	}
@@ -259,7 +259,7 @@ func (s *Server) apiDeleteIntegration(w http.ResponseWriter, r *http.Request, u 
 func (s *Server) deleteIntegration(w http.ResponseWriter, r *http.Request, u *User, boardID string) {
 	id := r.PathValue("id")
 	if validID(id) {
-		if _, err := s.db.Collection("integrations").DeleteOne(r.Context(), bson.M{"_id": eq(id), "boardId": boardID}); err != nil {
+		if _, err := s.db.Collection("integrations").DeleteOne(r.Context(), bson.M{"_id": eq(id), "boardId": eq(boardID)}); err != nil {
 			apiError(w, http.StatusInternalServerError, err.Error())
 			return
 		}

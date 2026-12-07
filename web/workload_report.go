@@ -43,7 +43,7 @@ func (s *Server) workloadReport(ctx context.Context, board *Board, cards []chart
 			delete(seen, strOf(user["_id"]))
 		}
 		for id := range seen {
-			users = append(users, bson.M{"_id": id})
+			users = append(users, bson.M{"_id": id}) // document, not a filter
 		}
 		aliases := s.exportAnonymizer(ctx, board, users)
 		for _, user := range users {

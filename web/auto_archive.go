@@ -96,7 +96,7 @@ func (s *Server) archiveInactiveBoard(ctx context.Context, boardID string, days 
 	if actor.ID == "" || !board.WritableIn(ctx, s, &actor, "write", nil) {
 		return
 	}
-	filter := bson.M{"boardId": boardID, "archived": false, "deletedAt": nil,
+	filter := bson.M{"boardId": eq(boardID), "archived": false, "deletedAt": nil,
 		"type": bson.M{"$ne": "template-card"}, "dateLastActivity": bson.M{"$lt": now.AddDate(0, 0, -days)}}
 	cursor, err := s.db.Collection("cards").Find(ctx, filter,
 		options.Find().SetSort(bson.D{{Key: "dateLastActivity", Value: 1}}).SetLimit(autoArchiveBatch))

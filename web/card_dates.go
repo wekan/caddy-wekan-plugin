@@ -155,7 +155,7 @@ func (s *Server) cardDateActivity(ctx context.Context, u *User, before bson.M, f
 	if old == nil {
 		old = ""
 	}
-	act := bson.M{"username": u.Username, "boardId": before["boardId"], "cardId": before["_id"],
+	act := bson.M{"username": u.Username, "boardId": before["boardId"], "cardId": before["_id"], // document, not a filter
 		"cardTitle": before["title"], "timeKey": field, "timeOldValue": old,
 		"listId": before["listId"], "swimlaneId": before["swimlaneId"]}
 	if value != nil {

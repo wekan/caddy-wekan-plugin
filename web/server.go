@@ -2296,8 +2296,8 @@ func (s *Server) archivedItems(r *http.Request, b *Board, lang string) []archive
 
 func (s *Server) restoredCardActivity(ctx context.Context, actorID, boardID, cardID string) {
 	var card Card
-	if s.db.Collection("cards").FindOne(ctx, bson.M{"_id": eq(cardID), "boardId": boardID}).Decode(&card) == nil {
-		s.activity(ctx, actorID, "restoredCard", bson.M{"boardId": boardID, "cardId": card.ID,
+	if s.db.Collection("cards").FindOne(ctx, bson.M{"_id": eq(cardID), "boardId": eq(boardID)}).Decode(&card) == nil {
+		s.activity(ctx, actorID, "restoredCard", bson.M{"boardId": boardID, "cardId": card.ID, // document, not a filter
 			"listId": card.ListID, "swimlaneId": card.SwimlaneID, "cardTitle": card.Title})
 	}
 }
@@ -2377,7 +2377,7 @@ func (s *Server) restoreArchivedPage(w http.ResponseWriter, r *http.Request, u *
 		case "cards":
 			s.restoredCardActivity(r.Context(), u.ID, b.ID, id)
 		case "lists":
-			s.activity(r.Context(), u.ID, "restoredList", bson.M{"boardId": b.ID, "listId": id})
+			s.activity(r.Context(), u.ID, "restoredList", bson.M{"boardId": b.ID, "listId": id}) // document, not a filter
 		}
 	}
 	s.hub.publishFrom(b.ID, "board-changed", r.Header.Get("X-Weddy-Page"))

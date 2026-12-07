@@ -661,6 +661,7 @@
           "date_creation": "2026-11-01T08:00:00.000Z",
           "date_due": "2026-11-20T10:00:00.000Z",
           "date_started": "2026-11-10T00:00:00.000Z",
+          "spent_hours": 1.13,
           "checklists": [
             {
               "title": "Checklist",
@@ -692,6 +693,7 @@
           "ref": "cardB😀2",
           "parent_ref": "cardA1",
           "date_creation": "2026-11-02T00:00:00.000Z",
+          "spent_hours": 2.5,
           "checklists": [
             {
               "title": "Checklist",
@@ -723,7 +725,8 @@
           "column_name": "No status",
           "swimlane_name": "Default",
           "tags": [],
-          "ref": "cardE5"
+          "ref": "cardE5",
+          "spent_hours": 0.5
         }
       ],
       "warnings": [],
@@ -1033,6 +1036,8 @@
           "date_started": "2026-11-10T00:00:00.000Z",
           "date_creation": "2026-11-01T08:00:00.000Z",
           "archived": false,
+          "color": "pink",
+          "spent_hours": 1.125,
           "owner_username": "alice",
           "requested_by": "carol",
           "tags": [
@@ -1088,6 +1093,7 @@
           "date_end": "2026-11-05T00:00:00.000Z",
           "date_creation": "2026-11-02T00:00:00.000Z",
           "archived": false,
+          "spent_hours": 2.5,
           "tags": [
             "priority:B",
             "raw",
@@ -1135,6 +1141,7 @@
           "swimlane_name": "Default",
           "date_end": "2026-11-06T00:00:00.000Z",
           "archived": false,
+          "spent_hours": 0.5,
           "tags": [],
           "checklists": [],
           "comments": []
@@ -1676,14 +1683,6 @@
       "warnings": [],
       "unsupported": [
         {
-          "path": "/columns/Cycle Start",
-          "reason": "Linear column \"Cycle Start\" has no WeKan place and is not imported"
-        },
-        {
-          "path": "/columns/Cycle End",
-          "reason": "Linear column \"Cycle End\" has no WeKan place and is not imported"
-        },
-        {
           "path": "/columns/Updated",
           "reason": "Linear column \"Updated\" has no WeKan place and is not imported"
         },
@@ -1694,14 +1693,6 @@
         {
           "path": "/columns/Initiatives",
           "reason": "Linear column \"Initiatives\" has no WeKan place and is not imported"
-        },
-        {
-          "path": "/columns/Project Milestone ID",
-          "reason": "Linear column \"Project Milestone ID\" has no WeKan place and is not imported"
-        },
-        {
-          "path": "/columns/Project Milestone",
-          "reason": "Linear column \"Project Milestone\" has no WeKan place and is not imported"
         },
         {
           "path": "/columns/SLA Status",
@@ -3783,11 +3774,11 @@
               "authorName": "Bob"
             }
           ],
+          "blocked": true,
           "custom_fields": {
             "7": "seven",
             "Size": "L",
             "Zero": 0,
-            "Blocked": "Blocked",
             "Due date reason": "vendor",
             "Story points": 8,
             "Client requirement": true
@@ -4412,10 +4403,11 @@
               "date": "2024-03-01T11:00:00.000Z"
             }
           ],
+          "blocked": true,
+          "blocked_reason": "Waiting for the brand guide",
           "custom_fields": {
             "Audience": "Customers",
             "Words": 800,
-            "Blocked": "Waiting for the brand guide",
             "Due date reason": "Launch",
             "Story points": 5
           },

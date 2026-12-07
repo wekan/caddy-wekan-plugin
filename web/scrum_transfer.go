@@ -972,7 +972,7 @@ func (g *generalImport) importExternalSprints(boardID string, doc any) error {
 			continue
 		}
 		id := randomID()
-		row := bson.M{"_id": id, "boardId": boardID, "name": name, "state": "planned",
+		row := bson.M{"_id": id, "boardId": boardID, "name": name, "state": "planned", // document, not a filter
 			"revision": int32(1), "incarnation": randomID(), "createdBy": g.u.ID,
 			"updatedBy": g.u.ID, "createdAt": g.now, "updatedAt": g.now}
 		if recordID != "" {
@@ -986,7 +986,7 @@ func (g *generalImport) importExternalSprints(boardID string, doc any) error {
 				row[key] = at
 			}
 		}
-		if _, err := g.s.db.Collection("scrumSprints").InsertOne(g.ctx, row); err != nil {
+		if err := g.s.insertImportedSprint(g.ctx, row); err != nil {
 			return err
 		}
 		g.sprints[ref] = id
@@ -1009,7 +1009,7 @@ func (g *generalImport) importExternalReleases(boardID string, doc any) error {
 		sourceID := strOf(jsGet(release, "id"))
 		id := randomID()
 		state := strOf(jsGet(release, "state"))
-		row := bson.M{"_id": id, "boardId": boardID, "name": jsGet(release, "name"), "state": state,
+		row := bson.M{"_id": id, "boardId": boardID, "name": jsGet(release, "name"), "state": state, // document, not a filter
 			"notes": jsGet(release, "notes"), "revision": int32(1), "incarnation": randomID(),
 			"createdBy": g.u.ID, "updatedBy": g.u.ID, "createdAt": g.now, "updatedAt": g.now,
 			"provenance": bson.M{"system": g.source, "recordId": sourceID}}
@@ -1044,7 +1044,7 @@ func (g *generalImport) importJiraEstimate(boardID string, mapping any) error {
 	}
 	id := randomID()
 	unit := strOf(jsGet(mapping, "unit"))
-	field := bson.M{"_id": id, "boardIds": bson.A{boardID}, "name": jsGet(mapping, "name"), "type": "number",
+	field := bson.M{"_id": id, "boardIds": bson.A{boardID}, "name": jsGet(mapping, "name"), "type": "number", // document, not a filter
 		"settings": bson.M{"jiraEstimateFieldId": key, "jiraEstimateUnit": unit}, "createdAt": g.now}
 	if _, err := g.s.db.Collection("customFields").InsertOne(g.ctx, field); err != nil {
 		return err
@@ -1055,5 +1055,10 @@ func (g *generalImport) importJiraEstimate(boardID string, mapping any) error {
 	if err == nil {
 		g.jiraEstimateField = id
 	}
+	return err
+}
+
+func (s *Server) insertImportedSprint(ctx context.Context, row bson.M) error {
+	_, err := s.db.Collection("scrumSprints").InsertOne(ctx, row)
 	return err
 }

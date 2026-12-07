@@ -164,7 +164,7 @@ func (g *generalImport) storeJiraClosedSprints(boardID string, cards []string, s
 				} else {
 					missing++
 				}
-				data = append(data, bson.M{"cardId": cards[row.index], "listId": g.lists[row.list], "estimate": row.estimate, "done": row.done, "archived": false})
+				data = append(data, bson.M{"cardId": cards[row.index], "listId": g.lists[row.list], "estimate": row.estimate, "done": row.done, "archived": false}) // document, not a filter
 			}
 			value["cards"], value["totalEstimate"], value["missingEstimates"], value["partial"] = data, storedNum(total), int32(missing), true
 			return g.s.storeScrumSnapshot(g.ctx, boardID, id, kind, value)
@@ -177,7 +177,7 @@ func (g *generalImport) storeJiraClosedSprints(boardID string, cards []string, s
 		if err != nil {
 			return err
 		}
-		row := bson.M{"_id": id, "boardId": boardID, "name": sprint.name, "goal": sprint.goal, "state": "closed",
+		row := bson.M{"_id": id, "boardId": boardID, "name": sprint.name, "goal": sprint.goal, "state": "closed", // document, not a filter
 			"startedAt": sprint.started, "completedAt": sprint.completed, "plannedStart": sprint.started,
 			"startSnapshot": start, "closeSnapshot": close, "revision": int32(1), "incarnation": randomID(),
 			"createdBy": g.u.ID, "updatedBy": g.u.ID, "createdAt": g.now, "updatedAt": g.now,
@@ -185,7 +185,7 @@ func (g *generalImport) storeJiraClosedSprints(boardID string, cards []string, s
 		if !sprint.plannedEnd.IsZero() {
 			row["plannedEnd"] = sprint.plannedEnd
 		}
-		if _, err = g.s.db.Collection("scrumSprints").InsertOne(g.ctx, row); err != nil {
+		if err = g.s.insertImportedSprint(g.ctx, row); err != nil {
 			return err
 		}
 		for _, index := range sprint.members {

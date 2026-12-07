@@ -287,7 +287,7 @@ func archiveStateUpdate(archive bool, now time.Time) bson.M {
 
 func (s *Server) templateListArchiveCards(ctx context.Context, boardID, listID string, archive bool) ([]string, error) {
 	cards := s.db.Collection("cards")
-	scope := bson.M{"boardId": boardID, "listId": listID, "archived": !archive, "deletedAt": nil}
+	scope := bson.M{"boardId": eq(boardID), "listId": eq(listID), "archived": !archive, "deletedAt": nil}
 	cur, err := cards.Find(ctx, scope, options.Find().SetProjection(bson.M{"_id": 1}))
 	if err != nil {
 		return nil, err
@@ -309,7 +309,7 @@ type archiveCascadeChildKey struct{}
 
 // Resume only the cards selected when the template-list operation was claimed.
 func (s *Server) archiveTemplateListCards(ctx context.Context, userID, boardID, listID string, archive bool, now time.Time, ids []string, replay string) error {
-	scope := bson.M{"boardId": boardID, "listId": listID, "archived": !archive, "deletedAt": nil}
+	scope := bson.M{"boardId": eq(boardID), "listId": eq(listID), "archived": !archive, "deletedAt": nil}
 	update := archiveStateUpdate(archive, now)
 	for _, id := range ids {
 		scope["_id"] = eq(id)
@@ -317,13 +317,13 @@ func (s *Server) archiveTemplateListCards(ctx context.Context, userID, boardID, 
 			return err
 		}
 	}
-	finish := bson.M{"_id": listID, "boardId": boardID, "archived": archive, "archiveCascadePending": archive,
+	finish := bson.M{"_id": eq(listID), "boardId": eq(boardID), "archived": archive, "archiveCascadePending": archive,
 		"archiveCascadeReplay": nil}
 	if replay != "" {
 		finish["archiveCascadeReplay"] = replay
 		if len(ids) != 0 {
 			n, err := s.db.Collection("cards").CountDocuments(ctx, bson.M{"_id": bson.M{"$in": ids},
-				"boardId": boardID, "listId": listID, "archived": archive, "deletedAt": nil})
+				"boardId": eq(boardID), "listId": eq(listID), "archived": archive, "deletedAt": nil})
 			if err != nil {
 				return err
 			}

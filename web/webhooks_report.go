@@ -97,7 +97,7 @@ func (s *Server) webhookReportRows(ctx context.Context, filter, search string) (
 		if len(ids) == 0 {
 			return out
 		}
-		cur, err := s.db.Collection(collection).Find(ctx, bson.M{"_id": bson.M{"$in": ids}}, options.Find().SetProjection(projection))
+		cur, err := s.db.Collection(collection).Find(ctx, bson.M{"_id": dbIn(ids)}, options.Find().SetProjection(projection))
 		var docs []bson.M
 		if err == nil && cur.All(ctx, &docs) == nil {
 			for _, doc := range docs {

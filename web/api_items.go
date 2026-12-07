@@ -150,7 +150,7 @@ func (s *Server) apiEditChecklistItem(w http.ResponseWriter, r *http.Request, u 
 				filter["isFinished"] = true
 			}
 		}
-		if changing && s.db.Collection("checklists").FindOne(ctx, bson.M{"_id": it["checklistId"], "cardId": eq(card.ID)}).Decode(&checklist) == nil {
+		if changing && s.db.Collection("checklists").FindOne(ctx, bson.M{"_id": eq(docString(it, "checklistId")), "cardId": eq(card.ID)}).Decode(&checklist) == nil {
 			wasComplete = s.checklistFinished(ctx, checklist)
 		}
 		result, err := s.entityUpdateOne(ctx, u.ID, "checklistItem", filter, update)
@@ -498,7 +498,7 @@ func (s *Server) apiSetCardField(w http.ResponseWriter, r *http.Request, u *User
 		if value == nil {
 			kind = "unsetCustomField"
 		}
-		s.activity(r.Context(), u.ID, kind, bson.M{"boardId": b.ID, "cardId": raw["_id"], "listId": list,
+		s.activity(r.Context(), u.ID, kind, bson.M{"boardId": b.ID, "cardId": raw["_id"], "listId": list, // document, not a filter
 			"swimlaneId": raw["swimlaneId"], "customFieldId": field, "value": value})
 	}
 	s.hub.publishFrom(b.ID, "board-changed", r.Header.Get("X-Weddy-Page"))

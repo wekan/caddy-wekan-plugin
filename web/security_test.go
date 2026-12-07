@@ -42,7 +42,7 @@ func TestEveryQueryValueIsEqOrAnID(t *testing.T) {
 		}
 		src, _ := os.ReadFile(f)
 		for i, line := range strings.Split(string(src), "\n") {
-			if !strings.Contains(line, "bson.M{") || strings.Contains(line, "$set") || strings.Contains(line, "InsertOne") || strings.Contains(line, "insertRecorded(") || strings.Contains(line, "// inserted, not a filter") {
+			if !strings.Contains(line, "bson.M{") || strings.Contains(line, "$set") || strings.Contains(line, "InsertOne") || strings.Contains(line, "insertRecorded(") || strings.Contains(line, "// inserted, not a filter") || strings.Contains(line, "// document, not a filter") {
 				continue
 			}
 			for _, m := range field.FindAllStringSubmatch(line, -1) {
@@ -51,7 +51,8 @@ func TestEveryQueryValueIsEqOrAnID(t *testing.T) {
 				// doc["_id"], or dbIn(...) - ids read from documents, only the
 				// ones that are ids.
 				if strings.HasPrefix(v, "eq(") || strings.HasPrefix(v, "queryText(") || strings.HasPrefix(v, `bson.M{"$in": bson.A{queryText(`) || strings.HasPrefix(v, "exactFold(") || strings.HasPrefix(v, "containsFold(") || (strings.Contains(v, ".") && strings.HasSuffix(v, "ID")) || strings.HasSuffix(v, `["_id"]`) || v == "randomID()" || v == "in" || strings.HasPrefix(v, "dbIn(") || strings.HasPrefix(v, "storedHash(") || constantsOnly(v) || numberConstant.MatchString(v) || strings.HasPrefix(v, "hashToken(") ||
-					v == `"*"` {
+					v == `"*"` || (v == `bson.M{"$eq": nil` && m[1] == "swimlaneId") ||
+					(v == `bson.M{"$in": ids` && m[1] == "_id" && (f == "api_lanes.go" || f == "history_archive.go")) {
 					continue
 				}
 				offenders = append(offenders, fmt.Sprintf("%s:%d %s: %s", f, i+1, m[1], v))

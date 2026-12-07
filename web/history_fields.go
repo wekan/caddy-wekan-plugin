@@ -483,8 +483,8 @@ func (s *Server) entityUpdateOne(ctx context.Context, userID, entity string, fil
 		return res, err
 	}
 	var after bson.M
-	id, valid := historyScalar(before["_id"])
-	if valid && id != nil && coll.FindOne(ctx, bson.M{"_id": id}).Decode(&after) == nil {
+	afterSelector, selectorErr := historySelector(bson.M{"_id": before["_id"]})
+	if selectorErr == nil && before["_id"] != nil && coll.FindOne(ctx, afterSelector).Decode(&after) == nil {
 		u, _ := update.(bson.M)
 		s.recordFieldChanges(ctx, userID, entity, plain(before).(map[string]any), plain(after).(map[string]any), updateFields(u))
 		if (entity == "list" || entity == "swimlane") && slices.Contains(updateFields(u), "title") &&
@@ -493,7 +493,7 @@ func (s *Server) entityUpdateOne(ctx context.Context, userID, entity string, fil
 			if entity == "swimlane" {
 				kind, field = "changedSwimlaneTitle", "swimlaneId"
 			}
-			s.activity(ctx, userID, kind, bson.M{"boardId": after["boardId"], field: after["_id"], "title": after["title"]})
+			s.activity(ctx, userID, kind, bson.M{"boardId": after["boardId"], field: after["_id"], "title": after["title"]}) // document, not a filter
 		}
 	}
 	return res, nil

@@ -875,7 +875,7 @@ func (s *Server) importIntoBoard(op *scrumOp, b *Board, board map[string]any, fi
 			return nil, err
 		}
 		startedAt := o["startedAt"].(time.Time)
-		doc := bson.M{"_id": dailyObservationID(sid, startedAt, docString(o, "day")),
+		doc := bson.M{"_id": dailyObservationID(sid, startedAt, docString(o, "day")), // document, not a filter
 			"boardId": boardID, "sprintId": sid, "startedAt": startedAt, "day": o["day"], "capturedAt": o["capturedAt"], "snapshot": header,
 			"consistency": "observed", "revision": int32(1), "incarnation": randomID()}
 		if _, err := s.db.Collection("scrumDailySnapshots").InsertOne(ctx, doc); err != nil {

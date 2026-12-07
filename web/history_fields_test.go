@@ -148,26 +148,26 @@ func TestCardEditUndo(t *testing.T) {
 // history, or it is one of these, each with why. A new direct write fails
 // until it goes through cardsUpdateOne or is listed here with its reason.
 var unrecordedCardWrites = map[string]string{
-	"api_cards.go:apiCopyCard":              "the copy's own fields, set on a card just made",
-	"api.go:apiAddCard":                     "the new card's fields, set as it is made",
-	"api_members.go:addCardFrom":            "the new card's fields, set as it is made",
-	"cardmove.go:copyCardToPage":            "the copy's own fields, set on a card just made",
-	"server.go:addCard":                     "the new card's fields, set as it is made",
-	"server.go:AddCardWith":                 "the new card's fields, set as it is made",
-	"rules_engine.go:ruleSortList":          "sort only, never recorded (NEVER_RECORD)",
-	"attachments.go:attachmentCoverPage":    "coverId, not a recorded field",
-	"attachments.go:copyCardAttachments":    "a copy's attachments, on a card just made",
-	"attachments.go:softDeleteAttachmentAs": "the card's cover, unset with its attachment; the delete is the attachment's lifecycle row",
-	"attachments.go:uploadAttachment":       "the attachment's own added row, a later step",
-	"scrum.go:applyScrumRolloverRow":        "the card's Scrum metadata, recorded in the close's Scrum History row (op.record)",
-	"scrum_merge.go:importIntoBoard":        "the card's Scrum metadata, recorded in the import's Scrum History row (op.record)",
-	"export_ics.go:apiImportICS":            "an import, whose author WeKan's hooks do not have either",
-	"import_general.go:cards":               "an import, whose author WeKan's hooks do not have either",
-	"history_undo.go:applyHistoryRow":       "undo and redo themselves, recorded as their restored row",
-	"history_undo.go:applyCardPosition":     "undo and redo of a move, recorded as their restored row",
-	"history_undo.go:softRemoveList":        "a list's soft delete, recorded as its lifecycle row",
-	"server.go:watchCardPage":               "watchers, not a recorded field",
-	"collection_updates.go:addToAllCards":   "WeKan's addToAllCards: an always-on field, empty, appended to cards - no value of a card changes, and WeKan records none",
+	"import_jira_closed_sprints.go:storeJiraClosedSprints": "imported past sprint links on newly imported cards",
+	"api_cards.go:apiCopyCard":                             "the copy's own fields, set on a card just made",
+	"api.go:apiAddCard":                                    "the new card's fields, set as it is made",
+	"api_members.go:addCardFrom":                           "the new card's fields, set as it is made",
+	"cardmove.go:copyCardToPage":                           "the copy's own fields, set on a card just made",
+	"server.go:AddCardWith":                                "the new card's fields, set as it is made",
+	"rules_engine.go:ruleSortList":                         "sort only, never recorded (NEVER_RECORD)",
+	"attachments.go:attachmentCoverPage":                   "coverId, not a recorded field",
+	"attachments.go:copyCardAttachments":                   "a copy's attachments, on a card just made",
+	"attachments.go:softDeleteAttachmentAs":                "the card's cover, unset with its attachment; the delete is the attachment's lifecycle row",
+	"attachments.go:uploadAttachment":                      "the attachment's own added row, a later step",
+	"scrum.go:applyScrumRolloverRow":                       "the card's Scrum metadata, recorded in the close's Scrum History row (op.record)",
+	"scrum_merge.go:importIntoBoard":                       "the card's Scrum metadata, recorded in the import's Scrum History row (op.record)",
+	"export_ics.go:apiImportICS":                           "an import, whose author WeKan's hooks do not have either",
+	"import_general.go:cards":                              "an import, whose author WeKan's hooks do not have either",
+	"history_undo.go:applyHistoryRow":                      "undo and redo themselves, recorded as their restored row",
+	"history_undo.go:applyCardPosition":                    "undo and redo of a move, recorded as their restored row",
+	"history_undo.go:softRemoveList":                       "a list's soft delete, recorded as its lifecycle row",
+	"server.go:watchCardPage":                              "watchers, not a recorded field",
+	"collection_updates.go:addToAllCards":                  "WeKan's addToAllCards: an always-on field, empty, appended to cards - no value of a card changes, and WeKan records none",
 }
 
 func TestEveryCardWriteIsRecorded(t *testing.T) {
@@ -277,6 +277,9 @@ func TestCardMoveUndo(t *testing.T) {
 // is recorded (entityUpdateOne), and a sub-entity added or removed is
 // recorded (insertRecorded, deleteOneRecorded) - or listed with why.
 var unrecordedEntityWrites = map[string]string{
+	"api_lanes.go:archiveTemplateListCards:lists":                 "clears cascade bookkeeping after the recorded archive",
+	"api_lanes.go:apiArchiveList:lists":                           "saves the card selection of an already-recorded pending cascade",
+	"history_undo.go:restoreRemovedComment:card_comments":         "restores a comment as part of the existing History replay",
 	"api_cards.go:copyChecklists:checklists":                      "a copy's checklists, on a card just made",
 	"api_cards.go:copyChecklists:checklistItems":                  "a copy's items, on a card just made",
 	"api_more.go:apiDeleteChecklist:checklistItems":               "a deleted checklist's items, removed with it unrecorded as WeKan's ChecklistItems.direct (#6816)",

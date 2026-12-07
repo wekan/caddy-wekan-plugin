@@ -29,7 +29,7 @@ func (s *Server) replayTemplateListArchive(ctx context.Context, row, target map[
 	s.listArchiveMu.Lock()
 	defer s.listArchiveMu.Unlock()
 	lists := s.db.Collection("lists")
-	scope := bson.M{"_id": listID, "boardId": boardID, "deletedAt": nil, "type": "template-list"}
+	scope := bson.M{"_id": eq(listID), "boardId": eq(boardID), "deletedAt": nil, "type": "template-list"}
 	operation := docString(row, "_id") + ":" + direction
 	var current struct {
 		Archived   bool      `bson:"archived"`
@@ -54,7 +54,7 @@ func (s *Server) replayTemplateListArchive(ctx context.Context, row, target map[
 		}
 		if len(ids) != 0 {
 			matching, err := s.db.Collection("cards").CountDocuments(ctx, bson.M{"_id": bson.M{"$in": ids},
-				"boardId": boardID, "listId": listID, "archived": !archive, "deletedAt": nil})
+				"boardId": eq(boardID), "listId": eq(listID), "archived": !archive, "deletedAt": nil})
 			if err != nil || matching != int64(len(ids)) {
 				return false
 			}

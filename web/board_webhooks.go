@@ -55,7 +55,7 @@ func (s *Server) globalWebhooksPage(w http.ResponseWriter, r *http.Request, u *U
 func (s *Server) renderWebhookManagement(w http.ResponseWriter, r *http.Request, u *User, boardID string, b *Board, endpoint, titleKey string) {
 	ctx := r.Context()
 	fields := bson.M{"url": 1, "title": 1, "enabled": 1, "type": 1, "activities": 1}
-	query := bson.M{"boardId": boardID, "bot": bson.M{"$ne": true}}
+	query := bson.M{"boardId": eq(boardID), "bot": bson.M{"$ne": true}}
 	cur, err := s.db.Collection("integrations").Find(ctx, query, options.Find().SetProjection(fields).SetSort(bson.D{{Key: "createdAt", Value: -1}, {Key: "_id", Value: 1}}))
 	if err != nil {
 		http.Error(w, http.StatusText(500), 500)

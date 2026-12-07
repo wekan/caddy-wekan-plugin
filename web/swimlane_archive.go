@@ -114,7 +114,7 @@ func (s *Server) runSwimlaneArchive(ctx context.Context, userID, boardID, id str
 			selection = replay.selection
 		}
 		lane.Selection = &selection
-		claim := bson.M{"_id": scope["_id"], "boardId": scope["boardId"], "deletedAt": nil,
+		claim := bson.M{"_id": eq(id), "boardId": eq(boardID), "deletedAt": nil,
 			"archived": bson.M{"$ne": archive}, "swimlaneArchivePending": nil}
 		res, err := lanes.UpdateOne(ctx, claim, bson.M{"$set": bson.M{
 			"swimlaneArchivePending": operation, "swimlaneArchiveBatch": lane.Batch, "swimlaneArchiveTime": lane.At,
@@ -151,7 +151,7 @@ func (s *Server) runSwimlaneArchive(ctx context.Context, userID, boardID, id str
 				NewContent: bson.M{"field": "archived", "value": archive,
 					"swimlaneArchiveCards": lane.Selection.Cards, "swimlaneArchiveLists": lane.Selection.Lists}})
 		}
-		s.activity(ctx, userID, kind, bson.M{"boardId": boardID, "swimlaneId": id})
+		s.activity(ctx, userID, kind, bson.M{"boardId": boardID, "swimlaneId": id}) // document, not a filter
 	}
 	return err
 }
@@ -161,7 +161,7 @@ func swimlaneChildArchiveScope(boardID, laneID, collection, batch string, at tim
 	if collection == "cards" {
 		scope["swimlaneId"] = eq(laneID)
 	} else {
-		scope["$or"] = bson.A{bson.M{"swimlaneId": eq(laneID)}, bson.M{"swimlaneId": ""}, bson.M{"swimlaneId": nil}}
+		scope["$or"] = bson.A{bson.M{"swimlaneId": eq(laneID)}, bson.M{"swimlaneId": eq("")}, bson.M{"swimlaneId": bson.M{"$eq": nil}}}
 	}
 	if !archive {
 		scope["swimlaneArchiveBatch"], scope["archivedAt"] = batch, at

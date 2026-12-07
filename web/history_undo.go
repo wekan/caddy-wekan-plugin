@@ -55,7 +55,7 @@ func (s *Server) softRemoveList(ctx context.Context, u *User, list bson.M) strin
 	res, err := s.db.Collection("lists").UpdateOne(ctx, bson.M{"_id": eq(listID), "boardId": eq(boardID), "deletedAt": nil},
 		bson.M{"$set": softDeleteSet(u.ID, batch, at)})
 	if err == nil && res.ModifiedCount > 0 {
-		s.activity(ctx, u.ID, "removeList", bson.M{"boardId": boardID, "listId": listID, "title": list["title"]})
+		s.activity(ctx, u.ID, "removeList", bson.M{"boardId": boardID, "listId": listID, "title": list["title"]}) // document, not a filter
 	}
 	s.recordHistory(ctx, historyChange{BoardID: boardID, SwimlaneID: list["swimlaneId"], ListID: listID, EntityType: "list", EntityID: listID,
 		Group: "lifecycle", ChangeType: "removed", PreviousContent: map[string]any{"deleted": false, "deleteBatchId": batch},
@@ -586,10 +586,10 @@ func (s *Server) restoreRemovedComment(ctx context.Context, row, content map[str
 		docString(doc, "_id") != id || docString(doc, "boardId") != boardID || docString(doc, "cardId") != cardID {
 		return false
 	}
-	if s.db.Collection("cards").FindOne(ctx, bson.M{"_id": eq(cardID), "boardId": boardID, "deletedAt": nil}).Err() != nil {
+	if s.db.Collection("cards").FindOne(ctx, bson.M{"_id": eq(cardID), "boardId": eq(boardID), "deletedAt": nil}).Err() != nil {
 		return false
 	}
-	restored := bson.M{"_id": id, "boardId": boardID, "cardId": cardID, "userId": author, "text": text}
+	restored := bson.M{"_id": id, "boardId": boardID, "cardId": cardID, "userId": author, "text": text} // document, not a filter
 	if parent := docString(doc, "parentId"); parent != "" {
 		restored["parentId"] = parent
 	}
