@@ -71,7 +71,7 @@ func (g *generalImport) storeJiraWorklogs(boardID, cardID string, logs []jiraWor
 		entries = append(entries, row)
 	}
 	if rest := roundJiraHours(total - sum); rest > 0.0001 {
-		entries = append(entries, bson.M{"_id": randomID(), "boardId": eq(boardID), "cardId": cardID, "hours": rest, "date": nil, "source": "legacy"})
+		entries = append(entries, bson.M{"_id": randomID(), "boardId": boardID, "cardId": cardID, "hours": rest, "date": nil, "source": "legacy"}) // document, not a filter
 	}
 	_, err := g.s.db.Collection("timeEntries").InsertMany(g.ctx, entries)
 	return err
