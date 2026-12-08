@@ -417,20 +417,22 @@ func historyScalar(value any) (any, bool) {
 
 func historySelector(filter bson.M) (bson.M, error) {
 	out := make(bson.M, len(filter))
-	for key, value := range filter {
-		switch key {
-		case "dateLastActivity":
-			comparison, ok := value.(bson.M)
-			cutoff, dateOK := comparison["$lt"].(time.Time)
-			if !ok || len(comparison) != 1 || !dateOK || cutoff.IsZero() {
-				return nil, fmt.Errorf("unsupported history date comparison")
-			}
-			out[key] = bson.M{"$lt": cutoff}
+	if value, exists := filter["dateLastActivity"]; exists {
+		comparison, ok := value.(bson.M)
+		cutoff, dateOK := comparison["$lt"].(time.Time)
+		if !ok || len(comparison) != 1 || !dateOK || cutoff.IsZero() {
+			return nil, fmt.Errorf("unsupported history date comparison")
+		}
+		out["dateLastActivity"] = bson.M{"$lt": cutoff}
+	}
+	// Build the selector from fixed keys. A caller supplies only the operands.
+	for _, key := range [...]string{
+		"_id", "boardId", "listId", "swimlaneId", "cardId", "checklistId", "deletedAt", "archived",
+		"type", "text", "isFinished", "archiveCascadePending", "parentId", "parentIds.1",
+	} {
+		value, exists := filter[key]
+		if !exists {
 			continue
-		case "_id", "boardId", "listId", "swimlaneId", "cardId", "checklistId", "deletedAt", "archived",
-			"type", "text", "isFinished", "archiveCascadePending", "parentId", "parentIds.1":
-		default:
-			return nil, fmt.Errorf("unsupported history selector field")
 		}
 		if comparison, ok := value.(bson.M); ok {
 			if len(comparison) == 1 {
@@ -454,6 +456,9 @@ func historySelector(filter bson.M) (bson.M, error) {
 			return nil, fmt.Errorf("unsupported history selector value")
 		}
 		out[key] = scalar
+	}
+	if len(out) != len(filter) {
+		return nil, fmt.Errorf("unsupported history selector field")
 	}
 	if len(out) == 0 {
 		return nil, fmt.Errorf("empty history selector")

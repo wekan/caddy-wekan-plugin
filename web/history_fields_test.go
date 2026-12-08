@@ -706,6 +706,7 @@ func TestHistorySelectorKeepsOnlyScalarComparisons(t *testing.T) {
 	for _, invalid := range []bson.M{
 		nil,
 		{"unrecognized": "value"},
+		{"_id": eq("card1"), "unrecognized": "value"},
 		{"_id": bson.M{"$eq": []string{"card1"}}},
 		{"_id": []string{"card1"}},
 		{"dateLastActivity": bson.M{"$lt": "2026-12-01"}},
