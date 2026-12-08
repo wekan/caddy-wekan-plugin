@@ -16,6 +16,9 @@ import (
 // activity-notification-recovery spec drives them: the report, pause and
 // resume with revisions, cancellation, retry, and giving up.
 func TestActivityNotificationRecoveryControls(t *testing.T) {
+	// This test steps recovery itself. Keep the background scan from
+	// completing an intent while the test waits for its short lease.
+	t.Setenv("ACTIVITY_NOTIFICATION_RECOVERY_INTERVAL_MS", "60000")
 	w := newTestWeKan(t)
 	boss := w.seedUser(t, "boss", "pw")
 	bob := w.seedUser(t, "bob", "pw")
