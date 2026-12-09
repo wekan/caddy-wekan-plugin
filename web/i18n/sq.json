@@ -2084,5 +2084,8 @@
   "showSum-field-on-list": "Shfaq shumën e fushave në krye të listës",
   "sum-of-number-fields": "Shuma e fushave numerike të personalizuara të shfaqura në krye të listës",
   "date-range-of-fields": "Diapazoni i datave i fushave të personalizuara të tipit datë të shënuara për t’u shfaqur në krye të listës",
-  "custom-field-currency-option": "Kodi i monedhës"
+  "custom-field-currency-option": "Kodi i monedhës",
+  "custom-field-stringtemplate-format": "Formati (përdor %{value} si vendmbajtës)",
+  "custom-field-stringtemplate-separator": "Ndarësi (përdor &#32; ose &nbsp; për hapësirë)",
+  "custom-field-stringtemplate-context-hint": "Përdor %{card.title}, %{board.title}, %{list.title} ose %{swimlane.title}. Shto |urlencode te një ndryshore për një parametër URL-je, për shembull %{value|urlencode}."
 }

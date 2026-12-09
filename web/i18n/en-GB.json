@@ -2084,5 +2084,8 @@
   "showSum-field-on-list": "Show sum of fields at top of list",
   "sum-of-number-fields": "Sum of number custom fields marked to show at top of list",
   "date-range-of-fields": "Date range of date custom fields marked to show at top of list",
-  "custom-field-currency-option": "Currency Code"
+  "custom-field-currency-option": "Currency Code",
+  "custom-field-stringtemplate-format": "Format (use %{value} as placeholder)",
+  "custom-field-stringtemplate-separator": "Separator (use &#32; or &nbsp; for a space)",
+  "custom-field-stringtemplate-context-hint": "Use %{card.title}, %{board.title}, %{list.title} or %{swimlane.title}. Add |urlencode to a variable for a URL parameter, for example %{value|urlencode}."
 }

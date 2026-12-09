@@ -2084,5 +2084,8 @@
   "showSum-field-on-list": "Mazgabaa bollan saaxinetu qoodaa ubbaa bessa",
   "sum-of-number-fields": "Wodhihi bolla bessiya paydo giddo dumma qofa qoodaa woga",
   "date-range-of-fields": "Doomettida gallassaa dumma gam77e gallassaa doorettidoy gita mazgabaa bollan bessana",
-  "custom-field-currency-option": "Miishshaa koodiyaa"
+  "custom-field-currency-option": "Miishshaa koodiyaa",
+  "custom-field-stringtemplate-format": "Medhiyaa (%{value} gatiyaa bessa malaataadan go'etta)",
+  "custom-field-stringtemplate-separator": "Shaakkiyaabaa (mela bessaas &#32; woykko &nbsp; go'etta)",
+  "custom-field-stringtemplate-context-hint": "%{card.title}, %{board.title}, %{list.title} woykko %{swimlane.title} go'etta. URL parametiretuwaa gishshau laamettana danddayiya gatiyaa bessa malaataa bolli |urlencode gujja, leemisuwaadan %{value|urlencode}."
 }

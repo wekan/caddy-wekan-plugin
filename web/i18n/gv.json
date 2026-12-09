@@ -2084,5 +2084,8 @@
   "showSum-field-on-list": "Taishbyn sym magheryn er mullagh y rolley",
   "sum-of-number-fields": "Suim ny magheryn earrooagh sonraigit yeeit ec baare y rolley",
   "date-range-of-fields": "Reamys date ny magh sonrail date ta cowragh dy hoilshaghey ec baare yn rolley",
-  "custom-field-currency-option": "Coad argid"
+  "custom-field-currency-option": "Coad argid",
+  "custom-field-stringtemplate-format": "Aght (ymmyd %{value} myr ynnyd-reih)",
+  "custom-field-stringtemplate-separator": "Scarreyder (ymmyd &#32; ny &nbsp; son ream)",
+  "custom-field-stringtemplate-context-hint": "Jean ymmyd jeh %{card.title}, %{board.title}, %{list.title} ny %{swimlane.title}. Cur |urlencode rish cowrey son leagh caghlaaee son parameter URL, myr sampleyr %{value|urlencode}."
 }

@@ -71,6 +71,7 @@ type cardFieldRow struct {
 	AddToNewCards, AddToAllCards                       bool
 	ShowListTotal                                      bool
 	StoryOnly, TaskOnly                                bool
+	TemplateFormat, TemplateSeparator                  string
 	CurrencyChoices                                    []cardFieldItem
 	PickerIndex                                        int
 }
@@ -360,6 +361,10 @@ func (s *Server) cardCustomFields(ctx context.Context, b *Board, u *User, raw bs
 			row.ShowListTotal = d["showSumAtTopOfList"] == true
 			if typ == "currency" {
 				row.CurrencyChoices = customFieldCurrencyChoices(docString(asM(d["settings"]), "currencyCode"))
+			} else if typ == "stringtemplate" {
+				settings := asM(d["settings"])
+				row.TemplateFormat = docString(settings, "stringtemplateFormat")
+				row.TemplateSeparator = docString(settings, "stringtemplateSeparator")
 			}
 			row.PickerIndex = i
 			row.AddToNewCards = d["automaticallyOnCard"] == true

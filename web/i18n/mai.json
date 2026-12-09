@@ -2084,5 +2084,8 @@
   "showSum-field-on-list": "सूचीक ऊपर क्षेत्रक योग देखाउ",
   "sum-of-number-fields": "सूची के ऊपर देखाओल गेल संख्यात्मक कस्टम क्षेत्रक जोड़",
   "date-range-of-fields": "सूचीक शीर्ष पर देखेबाक लेल चिह्नित तिथि कस्टम फील्डक तिथि सीमा",
-  "custom-field-currency-option": "मुद्रा कोड"
+  "custom-field-currency-option": "मुद्रा कोड",
+  "custom-field-stringtemplate-format": "प्रारूप (स्थानधारकक रूपमे %{value} उपयोग करू)",
+  "custom-field-stringtemplate-separator": "विभाजक (स्पेस लेल &#32; वा &nbsp; उपयोग करू)",
+  "custom-field-stringtemplate-context-hint": "%{card.title}, %{board.title}, %{list.title} वा %{swimlane.title} उपयोग करू। URL पैरामीटरक लेल चरमे |urlencode जोड़ू, उदाहरणक लेल %{value|urlencode}।"
 }

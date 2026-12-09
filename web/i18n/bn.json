@@ -2084,5 +2084,8 @@
   "showSum-field-on-list": "তালিকার শীর্ষে ক্ষেত্রগুলোর যোগফল দেখান",
   "sum-of-number-fields": "তালিকার উপরে প্রদর্শিত সংখ্যাসূচক কাস্টম ফিল্ডের সমষ্টি",
   "date-range-of-fields": "তালিকার শীর্ষে দেখানোর জন্য চিহ্নিত তারিখ-প্রকার কাস্টম ফিল্ডের তারিখ পরিসীমা",
-  "custom-field-currency-option": "মুদ্রার কোড"
+  "custom-field-currency-option": "মুদ্রার কোড",
+  "custom-field-stringtemplate-format": "বিন্যাস (স্থানধারক হিসেবে %{value} ব্যবহার করুন)",
+  "custom-field-stringtemplate-separator": "বিভাজক (ফাঁকের জন্য &#32; বা &nbsp; ব্যবহার করুন)",
+  "custom-field-stringtemplate-context-hint": "%{card.title}, %{board.title}, %{list.title} বা %{swimlane.title} ব্যবহার করুন। URL প্যারামিটারের জন্য ভেরিয়েবলে |urlencode যোগ করুন, যেমন %{value|urlencode}।"
 }

@@ -2084,5 +2084,8 @@
   "showSum-field-on-list": "સૂચિની ટોચ પર ફીલ્ડનો સરવાળો બતાવો",
   "sum-of-number-fields": "યાદીની ટોચે બતાવેલા સંખ્યાત્મક કસ્ટમ ફીલ્ડોનો સરવાળો",
   "date-range-of-fields": "સૂચિની ટોચે બતાવવા માટે ચિહ્નિત તારીખ-પ્રકારના કસ્ટમ ફીલ્ડ્સની તારીખ શ્રેણી",
-  "custom-field-currency-option": "ચલણ કોડ"
+  "custom-field-currency-option": "ચલણ કોડ",
+  "custom-field-stringtemplate-format": "ફોર્મેટ (પ્લેસહોલ્ડર તરીકે %{value} નો ઉપયોગ કરો)",
+  "custom-field-stringtemplate-separator": "વિભાજક (જગ્યા માટે &#32; અથવા &nbsp; નો ઉપયોગ કરો)",
+  "custom-field-stringtemplate-context-hint": "%{card.title}, %{board.title}, %{list.title} અથવા %{swimlane.title} વાપરો. URL પરિમાણ માટે ચલમાં |urlencode ઉમેરો, જેમ કે %{value|urlencode}."
 }

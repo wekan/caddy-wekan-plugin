@@ -2084,5 +2084,8 @@
   "showSum-field-on-list": "ཐོ་གཞུང་གི་སྟེང་དུ་ས་ཁོངས་བསྡོམས་སྟོན།",
   "sum-of-number-fields": "ཐོ་གཞུང་གི་སྟེང་ཆར་བཀོད་པའི་གྲངས་ཀའི་ཁྱད་ཆོས་ལག་ཆའི་བསྡོམས།",
   "date-range-of-fields": "ཐོ་གཞུང་གི་སྟེང་དུ་བཀོད་སྟོན་བྱེད་རྒྱུར་རྟགས་བཀོད་པའི་ཚེས་གྲངས་སྒེར་གྱི་ཞིང་ཁག་གི་ཚེས་གྲངས་ཁྱོན་ཚད།",
-  "custom-field-currency-option": "དངུལ་ལོར་ཨང་རྟགས།"
+  "custom-field-currency-option": "དངུལ་ལོར་ཨང་རྟགས།",
+  "custom-field-stringtemplate-format": "རྣམ་གཞག་ (%{value} ཚབ་རྟགས་སུ་སྤྱོད་)",
+  "custom-field-stringtemplate-separator": "དབྱེ་རྟགས་ (བར་སྟོང་ལ་ &#32; ཡང་ན་ &nbsp; སྤྱོད་)",
+  "custom-field-stringtemplate-context-hint": "%{card.title} དང་ %{board.title} དང་ %{list.title} ཡང་ན་ %{swimlane.title} སྤྱོད་རོགས། URL ཚད་གཞིའི་ཆེད་དུ་འགྱུར་ཚད་ལ་ |urlencode སྣོན་རོགས། དཔེར་ན་ %{value|urlencode}།"
 }

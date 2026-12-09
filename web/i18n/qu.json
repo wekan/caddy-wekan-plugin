@@ -2084,5 +2084,8 @@
   "showSum-field-on-list": "Kanchakunap tantasqan yupayta sutisuyup umanpi rikuchiy",
   "sum-of-number-fields": "Listap patan rikuchisqa yupay sapaq campokunapa tantasqan",
   "date-range-of-fields": "P'unchaykunapa kuska kikin-ruwasqa p'unchay fieluspa, listapa patanpi rikuchinankupaq churasqa",
-  "custom-field-currency-option": "Qullqipa unanchan"
+  "custom-field-currency-option": "Qullqipa unanchan",
+  "custom-field-stringtemplate-format": "Rikch'aynin (%{value} nisqata churana hina llamk'achiy)",
+  "custom-field-stringtemplate-separator": "T'aqaq (ch'usaq kaqpaq &#32; utaq &nbsp; llamk'achiy)",
+  "custom-field-stringtemplate-context-hint": "%{card.title}, %{board.title}, %{list.title} utaq %{swimlane.title} nisqata llamk'achiy. URL parametrupaq tikraqman |urlencode nisqata yapay, kay hinata %{value|urlencode}."
 }

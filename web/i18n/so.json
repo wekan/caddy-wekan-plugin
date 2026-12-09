@@ -2084,5 +2084,8 @@
   "showSum-field-on-list": "Ku muuji wadarta goobaha dusha liiska",
   "sum-of-number-fields": "Isu-geynta beeraha tirooyinka ee la habeeyay ee lagu muujiyo sare ee liiska",
   "date-range-of-fields": "Xadka taariikhda goobaha gaarka ah ee taariikhda loo calaamadeeyay in lagu muujiyo sare liiska",
-  "custom-field-currency-option": "Koodhka Lacagta"
+  "custom-field-currency-option": "Koodhka Lacagta",
+  "custom-field-stringtemplate-format": "Qaabka (u adeegso %{value} meeleeye ahaan)",
+  "custom-field-stringtemplate-separator": "Kala-saaraha (u adeegso &#32; ama &nbsp; meel bannaan)",
+  "custom-field-stringtemplate-context-hint": "Adeegso %{card.title}, %{board.title}, %{list.title} ama %{swimlane.title}. Ku dar |urlencode doorsoome si loogu isticmaalo halbeeg URL ah, tusaale ahaan %{value|urlencode}."
 }

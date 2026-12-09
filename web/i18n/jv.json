@@ -2084,5 +2084,8 @@
   "showSum-field-on-list": "Tampilake gunggung kolom ing ndhuwur dhaptar",
   "sum-of-number-fields": "Jumlah kolom khusus angka sing ditampilake ing ndhuwur dhaptar",
   "date-range-of-fields": "Rentang tanggal kolom kustom tanggal sing ditandhani supaya katon ing ndhuwur dhaptar",
-  "custom-field-currency-option": "Kode Mata Uang"
+  "custom-field-currency-option": "Kode Mata Uang",
+  "custom-field-stringtemplate-format": "Format (gunakake %{value} minangka panggonan nilai)",
+  "custom-field-stringtemplate-separator": "Pamisah (gunakake &#32; utawa &nbsp; kanggo spasi)",
+  "custom-field-stringtemplate-context-hint": "Gunakake %{card.title}, %{board.title}, %{list.title} utawa %{swimlane.title}. Tambah |urlencode ing variabel kanggo parameter URL, kayata %{value|urlencode}."
 }

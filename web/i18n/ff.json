@@ -2084,5 +2084,8 @@
   "showSum-field-on-list": "Hollu renndo galle dow doggol",
   "sum-of-number-fields": "Denndi keɓe limooje dokkaaɗe hollitde nder dow doggol",
   "date-range-of-fields": "Sahaa fedde-heɓtinaande dati marɗe ngam hollirde ka dow doggol",
-  "custom-field-currency-option": "Kod ceede"
+  "custom-field-currency-option": "Kod ceede",
+  "custom-field-stringtemplate-format": "Mbaydi (huutoro %{value} hono lommbirgal)",
+  "custom-field-stringtemplate-separator": "Ceerndirgal (huutoro &#32; walla &nbsp; ngam boowal)",
+  "custom-field-stringtemplate-context-hint": "Huutoro %{card.title}, %{board.title}, %{list.title} walla %{swimlane.title}. Ɓeydu |urlencode e maande lomtotoonde kiisol baawngol waylude ngam huutoraade ɗum ko parametir URL, hono %{value|urlencode}."
 }

@@ -2084,5 +2084,8 @@
   "showSum-field-on-list": "Uri s-somma tal-oqsma fil-quċċata tal-lista",
   "sum-of-number-fields": "Somma tal-oqsma numeriċi personalizzati murija fil-quċċata tal-lista",
   "date-range-of-fields": "Firxa tad-dati tal-oqsma personalizzati tat-tip data mmarkati biex jidhru fil-quċċata tal-lista",
-  "custom-field-currency-option": "Kodiċi tal-munita"
+  "custom-field-currency-option": "Kodiċi tal-munita",
+  "custom-field-stringtemplate-format": "Format (uża %{value} bħala indikatur tal-post)",
+  "custom-field-stringtemplate-separator": "Separatur (uża &#32; jew &nbsp; għal spazju)",
+  "custom-field-stringtemplate-context-hint": "Uża %{card.title}, %{board.title}, %{list.title} jew %{swimlane.title}. Żid |urlencode ma’ varjabbli għal parametru ta’ URL, pereżempju %{value|urlencode}."
 }

@@ -2084,5 +2084,8 @@
   "showSum-field-on-list": "Immikkoortut katinnerat allattorsimaffiup qulaani takutiguk",
   "sum-of-number-fields": "Summa naatsorsuutaasunik immikkoortitat tunngavigalugit qulaani takutinneqartartunut",
   "date-range-of-fields": "Ulloq immikkoortitat siullermik saqqummiussalluni nalunaarutigineqartut ullup silissuutaa",
-  "custom-field-currency-option": "Aningaasat kodeat"
+  "custom-field-currency-option": "Aningaasat kodeat",
+  "custom-field-stringtemplate-format": "Ilusaa (inissaanut %{value} atoruk)",
+  "custom-field-stringtemplate-separator": "Immikkoortitsissut (space-mut &#32; imaluunniit &nbsp; atoruk)",
+  "custom-field-stringtemplate-context-hint": "%{card.title}, %{board.title}, %{list.title} imaluunniit %{swimlane.title} atoruk. Nalinga allanngorsinnaasumut nalunaaqqummut |urlencode ilannguguk URL-imi parameteritut atorneqarnissaanut, assersuutigalugu %{value|urlencode}."
 }

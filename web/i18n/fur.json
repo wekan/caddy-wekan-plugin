@@ -2084,5 +2084,8 @@
   "showSum-field-on-list": "Mostre la somma dai campi in cima alla lista",
   "sum-of-number-fields": "Sume dai cjamps numerics personalizâts mostrâts in cime ae liste",
   "date-range-of-fields": "Interval di date dai cjamps personalizâts date segnâts par mostrâ insomp de liste",
-  "custom-field-currency-option": "Codiç de monede"
+  "custom-field-currency-option": "Codiç de monede",
+  "custom-field-stringtemplate-format": "Formât (dopre %{value} come segnepuest)",
+  "custom-field-stringtemplate-separator": "Separatoris (usa &#32; o &nbsp; par uno spazio)",
+  "custom-field-stringtemplate-context-hint": "Dopre %{card.title}, %{board.title}, %{list.title} o %{swimlane.title}. Zonte |urlencode a une variabile par un parametri URL, par esempli %{value|urlencode}."
 }

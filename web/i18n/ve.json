@@ -2084,5 +2084,8 @@
   "showSum-field-on-list": "Sumbedza ṱhanganyelo ya fhethu ha data mathomoni a mutevhe",
   "sum-of-number-fields": "Ṱhanganyelo ya fhethu ha nomboro ho dzudzanywaho ho swayiwaho u sumbedzwa mathomoni a mutevhe",
   "date-range-of-fields": "Tshifhinga tsha maḓuvha tsha fhethu ha datumu ho dzudzanywaho ho swayiwaho u sumbedzwa mathomoni a mutevhe",
-  "custom-field-currency-option": "Khoudu ya tshelede"
+  "custom-field-currency-option": "Khoudu ya tshelede",
+  "custom-field-stringtemplate-format": "Tshivhumbeo (shumisa %{value} sa tshiga tsha u imela ndeme)",
+  "custom-field-stringtemplate-separator": "Tshifhambanyi (shumisa &#32; kana &nbsp; kha tshikhala)",
+  "custom-field-stringtemplate-context-hint": "Shumisani %{card.title}, %{board.title}, %{list.title} kana %{swimlane.title}. Engedzani |urlencode kha tshiga tshine tsha imela ndeme ine ya shanduka uri tshi shumiswe sa pharamitha ya URL, sa tsumbo %{value|urlencode}."
 }

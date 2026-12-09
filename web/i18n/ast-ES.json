@@ -2084,5 +2084,8 @@
   "showSum-field-on-list": "Mostra la suma de camps a la part superior de la llista",
   "sum-of-number-fields": "Suma de los campos numbéricos personalizaos amosaos enriba la llista",
   "date-range-of-fields": "Rangu de feches de los campos personalizaos de tipu fecha marcaos pa amosase enriba de la llista",
-  "custom-field-currency-option": "Código de moneda"
+  "custom-field-currency-option": "Código de moneda",
+  "custom-field-stringtemplate-format": "Format (utilitza %{value} com a marcador de posició)",
+  "custom-field-stringtemplate-separator": "Separador (utilitza &#32; or &nbsp; per a un espai)",
+  "custom-field-stringtemplate-context-hint": "Usa %{card.title}, %{board.title}, %{list.title} o %{swimlane.title}. Amiesta |urlencode a una variable pa un parámetru URL, por exemplu %{value|urlencode}."
 }

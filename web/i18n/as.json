@@ -2084,5 +2084,8 @@
   "showSum-field-on-list": "তালিকাৰ ওপৰত ক্ষেত্ৰসমূহৰ যোগফল দেখুৱাওক",
   "sum-of-number-fields": "তালিকাৰ ওপৰত দেখুওৱা সংখ্যাগত স্বনির্বাচিত ক্ষেত্ৰবোৰৰ যোগফল",
   "date-range-of-fields": "তালিকাৰ ওপৰত দেখুৱাবলৈ চিহ্নিত কৰা তাৰিখ নিজস্ব ফিল্ডৰ তাৰিখৰ পৰিসৰ",
-  "custom-field-currency-option": "মুদ্ৰাৰ ক'ড"
+  "custom-field-currency-option": "মুদ্ৰাৰ ক'ড",
+  "custom-field-stringtemplate-format": "ফৰ্মেট (প্লেচহ'ল্ডাৰ হিচাপে %{value} ব্যৱহাৰ কৰক)",
+  "custom-field-stringtemplate-separator": "বিভাজক (খালী ঠাইৰ বাবে &#32; বা &nbsp; ব্যৱহাৰ কৰক)",
+  "custom-field-stringtemplate-context-hint": "%{card.title}, %{board.title}, %{list.title} বা %{swimlane.title} ব্যৱহাৰ কৰক। URL প্ৰাচলৰ বাবে চলকত |urlencode যোগ কৰক, উদাহৰণস্বৰূপে %{value|urlencode}।"
 }

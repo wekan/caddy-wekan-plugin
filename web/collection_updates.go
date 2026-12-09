@@ -145,6 +145,7 @@ func (s *Server) methodUpdateCustomField(r *http.Request, u *User, args []json.R
 		return nil, accessDenied
 	}
 	out := bson.M{}
+	typedSettings := bson.M{}
 	for k, v := range set {
 		switch {
 		case k == "name":
@@ -167,11 +168,17 @@ func (s *Server) methodUpdateCustomField(r *http.Request, u *User, args []json.R
 			out[k] = cleanImported(settings, "")
 		case k == "settings.currencyCode":
 			code, ok := v.(string)
-			if !ok || f["type"] != "currency" || set["settings"] != nil || set["type"] != nil ||
+			if !ok || f["type"] != "currency" ||
 				!slices.ContainsFunc(customFieldCurrencies, func(choice customFieldCurrency) bool { return choice.Code == code }) {
 				return nil, accessDenied
 			}
-			out[k] = code
+			typedSettings["currencyCode"] = code
+		case k == "settings.stringtemplateFormat" || k == "settings.stringtemplateSeparator":
+			text, ok := v.(string)
+			if !ok || f["type"] != "stringtemplate" || len(text) > 8192 || strings.ContainsRune(text, 0) {
+				return nil, accessDenied
+			}
+			typedSettings[strings.TrimPrefix(k, "settings.")] = text
 		case k == "cardKinds":
 			kinds, ok := v.([]any)
 			if !ok {
@@ -217,12 +224,18 @@ func (s *Server) methodUpdateCustomField(r *http.Request, u *User, args []json.R
 	if f["adminOnly"] == true {
 		filter["adminOnly"] = true
 	}
-	if code, changesCurrency := out["settings.currencyCode"]; changesCurrency {
-		filter["type"] = "currency"
+	if len(typedSettings) > 0 {
+		if set["settings"] != nil || set["type"] != nil {
+			return nil, accessDenied
+		}
+		filter["type"] = f["type"]
 		if settings, exists := f["settings"]; exists && settings == nil {
 			filter["settings"] = nil
-			delete(out, "settings.currencyCode")
-			out["settings"] = bson.M{"currencyCode": code}
+			out["settings"] = typedSettings
+		} else {
+			for key, value := range typedSettings {
+				out["settings."+key] = value
+			}
 		}
 	}
 	res, err := s.db.Collection("customFields").UpdateOne(ctx, filter, bson.M{"$set": out})

@@ -2084,5 +2084,8 @@
   "showSum-field-on-list": "Wone boolebu dayo yi ci wàllu dugal yi ci kaw limu bi",
   "sum-of-number-fields": "Limu i champ yu limu jëfandikoo di feeñu ci kaw lëkkalekaay bi",
   "date-range-of-fields": "Njëlbeen-bés bu tënk yu bindkat yi mar ngir wone ci kaw pàggu list bi",
-  "custom-field-currency-option": "Kod xaalis"
+  "custom-field-currency-option": "Kod xaalis",
+  "custom-field-stringtemplate-format": "Anam (jëfandikoo %{value} ngir màndargaal barab bi)",
+  "custom-field-stringtemplate-separator": "Li tàggale (jëfandikoo &#32; walla &nbsp; ngir barab bu féex)",
+  "custom-field-stringtemplate-context-hint": "Jëfandikoo %{card.title}, %{board.title}, %{list.title} walla %{swimlane.title}. Dolli |urlencode ci màndarga buy taxawu njëg guy soppeeku ngir jëfandikoo ko ni parametar bu URL, misaal %{value|urlencode}."
 }

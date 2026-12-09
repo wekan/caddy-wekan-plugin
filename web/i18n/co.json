@@ -2084,5 +2084,8 @@
   "showSum-field-on-list": "Mustrà a somma di i campi in cima à a lista",
   "sum-of-number-fields": "Summa di i campi numerichi persunalizati fatti vede in cima à a lista",
   "date-range-of-fields": "Periodu di i campi persunalizati di data marcati per esse mostrati in cima à a lista",
-  "custom-field-currency-option": "Codice Valuta"
+  "custom-field-currency-option": "Codice Valuta",
+  "custom-field-stringtemplate-format": "Furmatu (aduprate %{value} cum’è segnapostu)",
+  "custom-field-stringtemplate-separator": "Siparatore (aduprate &#32; o &nbsp; per un spaziu)",
+  "custom-field-stringtemplate-context-hint": "Aduprà %{card.title}, %{board.title}, %{list.title} o %{swimlane.title}. Aghjunghje |urlencode à una variabile per un parametru URL, per esempiu %{value|urlencode}."
 }

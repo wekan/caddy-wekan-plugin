@@ -2084,5 +2084,8 @@
   "showSum-field-on-list": "ველების ჯამის ჩვენება სიის თავში",
   "sum-of-number-fields": "სიის თავში ნაჩვენები რიცხვითი მორგებული ველების ჯამი",
   "date-range-of-fields": "თარიღის დიაპაზონი მორგებული თარიღის ტიპის ველებისთვის, რომლებიც მონიშნულია სიის თავში საჩვენებლად",
-  "custom-field-currency-option": "ვალუტის კოდი"
+  "custom-field-currency-option": "ვალუტის კოდი",
+  "custom-field-stringtemplate-format": "ფორმატი (გამოიყენეთ %{value} როგორც ადგილმჭერი)",
+  "custom-field-stringtemplate-separator": "გამყოფი (ჰარისთვის გამოიყენეთ &#32; ან &nbsp;)",
+  "custom-field-stringtemplate-context-hint": "გამოიყენეთ %{card.title}, %{board.title}, %{list.title} ან %{swimlane.title}. URL-ის პარამეტრისთვის ცვლადს დაამატეთ |urlencode, მაგალითად %{value|urlencode}."
 }

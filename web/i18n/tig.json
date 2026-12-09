@@ -2084,5 +2084,8 @@
   "showSum-field-on-list": "ድምር ሜዳታት ኣብ ላዕሊ ዝርዝር ኣርኢ",
   "sum-of-number-fields": "ድምር ናይ ቁጽሪ ፍሉይ ሜዳታት ኣብ ላዕሊ ዝርዝር ዚርአዩ",
   "date-range-of-fields": "ኣብ ላዕሊ ዝርዝር ንምርኣይ እተመልከተ ናይ ዕለት ናይ ገዛእ ርእሱ ሜዳታት ናይ ዕለት ደረጃ",
-  "custom-field-currency-option": "ኮድ ግሩሽ"
+  "custom-field-currency-option": "ኮድ ግሩሽ",
+  "custom-field-stringtemplate-format": "ሸክል (%{value} ከም መተካእታ ተጠቐም)",
+  "custom-field-stringtemplate-separator": "ፈላሊ (ንክፍተት &#32; ወይ &nbsp; ተጠቐም)",
+  "custom-field-stringtemplate-context-hint": "%{card.title}፣ %{board.title}፣ %{list.title} ኣው %{swimlane.title} እስተዕመር። ምን ኣጀል ፓራሜተር URL፣ |urlencode እት ምልክት ናይ ዋጋ ለይትቀየር ዝየድ፣ ምስል %{value|urlencode}።"
 }

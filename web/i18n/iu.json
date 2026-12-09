@@ -2084,5 +2084,8 @@
   "showSum-field-on-list": "ᑎᑎᖅᑲᓕᐊᐅᑉ ᖁᓛᓂ ᐃᓃᑦ ᑲᑎᓐᓂᖏᑦ ᑕᑯᑎᓪᓗᒋᑦ",
   "sum-of-number-fields": "ᑎᑎᕋᖅᓯᒪᔪᑦ ᖃᓄᐃᓕᖓᓂᖏᑦ ᑭᖑᓪᓕᖅᐹᖑᓂᖏᓐᓄᑦ ᐊᒥᓲᓐᓂᖏᑦ ᑲᑎᓪᓗᐊᓂᖏᑦ",
   "date-range-of-fields": "ᐅᓪᓗᖓ ᓈᒻᒪᑦᑎᐊᖅᑐᑦ ᐱᖁᔨᓯᒪᔪᑦ ᐊᐅᓚᑦᑎᔨᐅᑉ ᓯᕗᒧᑦ ᑕᑯᔭᖅᑐᐃᔾᔪᑎᒃᓴᑦ",
-  "custom-field-currency-option": "ᑮᓇᐅᔭᐅᑉ ᓇᓗᓇᐃᒃᑯᑖ"
+  "custom-field-currency-option": "ᑮᓇᐅᔭᐅᑉ ᓇᓗᓇᐃᒃᑯᑖ",
+  "custom-field-stringtemplate-format": "ᓴᓇᓯᒪᓂᖓ (%{value} ᐃᓇᖏᖅᓯᒪᔪᒃᓴᖅ ᐊᑐᕐᓗᒍ)",
+  "custom-field-stringtemplate-separator": "ᐊᕕᒃᑐᐃᔾᔪᑎ (ᐊᕙᓗᒧᑦ &#32; ᐅᕝᕙᓘᓐᓃᑦ &nbsp; ᐊᑐᕐᓗᒍ)",
+  "custom-field-stringtemplate-context-hint": "%{card.title}, %{board.title}, %{list.title} ᐅᕝᕙᓘᓐᓃᑦ %{swimlane.title} ᐊᑐᕐᓗᒍ. URL-ᑯᑦ ᓇᒃᓯᐅᑎᒋᔭᒃᓴᒧᑦ ᐊᓯᔾᔨᕈᓐᓇᖅᑐᒧᑦ ᓇᓗᓇᐃᒃᑯᑕᒧᑦ |urlencode ᐃᓚᓗᒍ, ᓲᕐᓗ %{value|urlencode}."
 }

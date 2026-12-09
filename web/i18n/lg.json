@@ -2084,5 +2084,8 @@
   "showSum-field-on-list": "Laga sum lya nnimiro ku waggulu lya lukalala",
   "sum-of-number-fields": "Omugabi gw'ebifo by'ennamba ebyekozesebwa ebiraga waggulu w'olukalala",
   "date-range-of-fields": "Ebbanga ly'ennaku ku bifo eby'ennaku ebyalondebwa okulabika waggulu w'olukalala",
-  "custom-field-currency-option": "Koodi y'ensimbi"
+  "custom-field-currency-option": "Koodi y'ensimbi",
+  "custom-field-stringtemplate-format": "Format (kozesa %{value} nga placeholder)",
+  "custom-field-stringtemplate-separator": "Separator (kozesa &#32; oba &nbsp; ku lwa space)",
+  "custom-field-stringtemplate-context-hint": "Kozesa %{card.title}, %{board.title}, %{list.title} oba %{swimlane.title}. Yongera |urlencode ku kabonero akakiikirira omuwendo ogukyuka okukakozesa nga paramita ya URL, okugeza %{value|urlencode}."
 }

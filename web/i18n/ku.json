@@ -2084,5 +2084,8 @@
   "showSum-field-on-list": "Koma qadan li serê lîsteyê nîşan bide",
   "sum-of-number-fields": "Berhevoka qadên hejmarî yên taybet ên ku li serê lîsteyê tê nîşandan",
   "date-range-of-fields": "Navbera dîrokên qadên taybet ên cureyê dîrokê yên ku ji bo li serê lîsteyê xuya bibin hatine nîşankirin",
-  "custom-field-currency-option": "Koda diravî"
+  "custom-field-currency-option": "Koda diravî",
+  "custom-field-stringtemplate-format": "Şêwe (%{value} wek cîgir bi kar bîne)",
+  "custom-field-stringtemplate-separator": "Veqetîner (ji bo valahiyê &#32; an &nbsp; bi kar bîne)",
+  "custom-field-stringtemplate-context-hint": "%{card.title}, %{board.title}, %{list.title} an %{swimlane.title} bi kar bîne. Ji bo parametreyeke URL, |urlencode li guherbarekê zêde bike, mînak %{value|urlencode}."
 }

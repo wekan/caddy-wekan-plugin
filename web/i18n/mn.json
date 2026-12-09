@@ -2084,5 +2084,8 @@
   "showSum-field-on-list": "Жагсаалтын дээд талд талбаруудын нийлбэрийг харуулах",
   "sum-of-number-fields": "Жагсаалтын дээд хэсэгт харуулсан тоон захиалгат талбаруудын нийлбэр",
   "date-range-of-fields": "Жагсаалтын дээд хэсэгт харуулахаар тэмдэглэсэн огнооны төрлийн захиалгат талбаруудын огнооны хязгаар",
-  "custom-field-currency-option": "Валютын код"
+  "custom-field-currency-option": "Валютын код",
+  "custom-field-stringtemplate-format": "Формат (используйте %{value} для подстановки)",
+  "custom-field-stringtemplate-separator": "Тусгаарлагч (зай оруулахдаа &#32; эсвэл &nbsp; ашиглана уу)",
+  "custom-field-stringtemplate-context-hint": "%{card.title}, %{board.title}, %{list.title} эсвэл %{swimlane.title} ашиглана уу. URL параметрт оруулах хувьсагчид |urlencode нэмнэ үү. Жишээ: %{value|urlencode}."
 }

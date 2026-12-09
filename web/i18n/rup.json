@@ -2084,5 +2084,8 @@
   "showSum-field-on-list": "Aspuni suma a cãmpurlor nsus tu listã",
   "sum-of-number-fields": "Suma a cãmpurlor personalizati di numir sãmnati ta s-aspunã nsus tu listã",
   "date-range-of-fields": "Intervalu di dati a câmpurilor personalizati marcati ta s'aspunã pi capu a listãljei",
-  "custom-field-currency-option": "Codlu ali monedã"
+  "custom-field-currency-option": "Codlu ali monedã",
+  "custom-field-stringtemplate-format": "Format (ufiliseashti %{value} ca loc trã valoari)",
+  "custom-field-stringtemplate-separator": "Dispãrtsãtor (ufiliseashti &#32; i &nbsp; trã un spatsiu)",
+  "custom-field-stringtemplate-context-hint": "Ufiliseashti %{card.title}, %{board.title}, %{list.title} i %{swimlane.title}. Adavgã |urlencode la un semnu trã unã valoari tsi s-ascãmbã trã un parametru URL, bunãoarã %{value|urlencode}."
 }

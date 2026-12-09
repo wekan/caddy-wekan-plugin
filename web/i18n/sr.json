@@ -2084,5 +2084,8 @@
   "showSum-field-on-list": "Прикажи збир оваквих поља на врху припадајуће деонице",
   "sum-of-number-fields": "Збир нумеричких прилагођених поља приказаних на врху листе",
   "date-range-of-fields": "Опсег датума прилагођених поља типа датум означених за приказ на врху листе",
-  "custom-field-currency-option": "Код валуте"
+  "custom-field-currency-option": "Код валуте",
+  "custom-field-stringtemplate-format": "Облик (користите %{value} као основу/носач)",
+  "custom-field-stringtemplate-separator": "Раздвајач (користите &#32; или &nbsp; за размак)",
+  "custom-field-stringtemplate-context-hint": "Користите %{card.title}, %{board.title}, %{list.title} или %{swimlane.title}. За URL параметар додајте |urlencode променљивој, на пример %{value|urlencode}."
 }

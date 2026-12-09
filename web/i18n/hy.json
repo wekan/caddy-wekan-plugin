@@ -2084,5 +2084,8 @@
   "showSum-field-on-list": "Ցուցադրել ցուցակի վերևում գտնվող դաշտերի գումարը",
   "sum-of-number-fields": "Ցուցակի վերևում ցուցադրվող թվային հատուկ դաշտերի գումարը",
   "date-range-of-fields": "Ցանկի վերևում ցուցադրելու համար նշված ամսաթվի տեսակի հատուկ դաշտերի ամսաթվերի միջակայքը",
-  "custom-field-currency-option": "Արժույթի կոդը"
+  "custom-field-currency-option": "Արժույթի կոդը",
+  "custom-field-stringtemplate-format": "Ձևաչափ (օգտագործել %{value} որպես տեղապահ)",
+  "custom-field-stringtemplate-separator": "Տարանջատիչ (օգտագործեք &#32; կամ &nbsp; տարածության համար)",
+  "custom-field-stringtemplate-context-hint": "Օգտագործեք %{card.title}, %{board.title}, %{list.title} կամ %{swimlane.title}։ URL-ի պարամետրի համար փոփոխականին ավելացրեք |urlencode, օրինակ՝ %{value|urlencode}։"
 }

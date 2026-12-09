@@ -2084,5 +2084,8 @@
   "showSum-field-on-list": "فہرست کے اوپر فیلڈز کا مجموعہ دکھائیں",
   "sum-of-number-fields": "فہرست کے اوپر دکھانے کے لیے نشان زد عددی حسب ضرورت فیلڈز کا مجموعہ",
   "date-range-of-fields": "فہرست کے اوپر دکھانے کے لیے نشان زد تاریخ کی قسم کے حسب ضرورت فیلڈز کی تاریخ کی حد",
-  "custom-field-currency-option": "کرنسی کوڈ"
+  "custom-field-currency-option": "کرنسی کوڈ",
+  "custom-field-stringtemplate-format": "فارمیٹ (پلیس ہولڈر کے طور پر %{value} استعمال کریں)",
+  "custom-field-stringtemplate-separator": "جداکار (خالی جگہ کے لیے &#32; یا &nbsp; استعمال کریں)",
+  "custom-field-stringtemplate-context-hint": "%{card.title}، %{board.title}، %{list.title} یا %{swimlane.title} استعمال کریں۔ URL پیرامیٹر کے لیے متغیر میں |urlencode شامل کریں، مثلاً %{value|urlencode}۔"
 }

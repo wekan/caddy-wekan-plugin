@@ -2084,5 +2084,8 @@
   "showSum-field-on-list": "Khombisa samba setindzawo etulu kweluhlu",
   "sum-of-number-fields": "Inhlanganisela yemasimu enombolo lahleliwe leyakhonjiswa etulu kwelusu",
   "date-range-of-fields": "Ibanga lelusuku lemasimu lolukhetsiwe lolusuku lolumakiwe kutsi liboniswe etulu kuluhla",
-  "custom-field-currency-option": "Ikhodi Yeluhlobo Lwemali"
+  "custom-field-currency-option": "Ikhodi Yeluhlobo Lwemali",
+  "custom-field-stringtemplate-format": "Sakhiwo (sebentisa %{value} njengemeleli)",
+  "custom-field-stringtemplate-separator": "Sihlukanisi (sebentisa &#32; noma &nbsp; esikhaleni)",
+  "custom-field-stringtemplate-context-hint": "Sebentisa %{card.title}, %{board.title}, %{list.title} noma %{swimlane.title}. Ngeta |urlencode kulokugucukako kuze kusetjentiswe njengepharamitha ye-URL, sibonelo %{value|urlencode}."
 }

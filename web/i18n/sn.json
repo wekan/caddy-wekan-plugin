@@ -2084,5 +2084,8 @@
   "showSum-field-on-list": "Ratidza huwandu hwese hweminda pamusoro perondedzero",
   "sum-of-number-fields": "Wongororo yemipata yenhamba yakagadzirwa inoratidzwa pamusoro perondedzero",
   "date-range-of-fields": "Nguva yemazuva yeminda yakagadziridzwa yezuva yakanangwa kuti iratidzwe pamusoro pelisiti",
-  "custom-field-currency-option": "Kodhi yemari"
+  "custom-field-currency-option": "Kodhi yemari",
+  "custom-field-stringtemplate-format": "Mamiriro (shandisa %{value} sechibatiso chenzvimbo)",
+  "custom-field-stringtemplate-separator": "Chiparadzanisi (shandisa &#32; kana &nbsp; kuita nzvimbo isina chinhu)",
+  "custom-field-stringtemplate-context-hint": "Shandisa %{card.title}, %{board.title}, %{list.title} kana %{swimlane.title}. Wedzera |urlencode pachinotsiviwa nemashoko kuti chishandiswe separamita yeURL, semuenzaniso %{value|urlencode}."
 }

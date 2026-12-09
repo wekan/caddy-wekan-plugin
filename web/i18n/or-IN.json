@@ -2084,5 +2084,8 @@
   "showSum-field-on-list": "ତାଲିକାର ଶୀର୍ଷରେ କ୍ଷେତ୍ରଗୁଡିକର ସମଷ୍ଟି ଦେଖାନ୍ତୁ",
   "sum-of-number-fields": "ତାଲିକାର ଉପରେ ଦେଖାଯାଉଥିବା ସାଂଖ୍ୟିକ କଷ୍ଟମ ଫିଲ୍ଡଗୁଡ଼ିକର ଯୋଗଫଳ",
   "date-range-of-fields": "ତାଲିକା ଉପରେ ଦେଖାଇବା ପାଇଁ ଚିହ୍ନିତ ତାରିଖ ପ୍ରକାରର ଅନୁକୂଳିତ କ୍ଷେତ୍ରଗୁଡ଼ିକର ତାରିଖ ପରିସର",
-  "custom-field-currency-option": "ମୁଦ୍ରା କୋଡ୍"
+  "custom-field-currency-option": "ମୁଦ୍ରା କୋଡ୍",
+  "custom-field-stringtemplate-format": "ଫର୍ମାଟ୍ (ସ୍ଥାନଧାରୀ ଭାବରେ %{value} ବ୍ୟବହାର କରନ୍ତୁ)",
+  "custom-field-stringtemplate-separator": "ପୃଥକକାରୀ (ଏକ ସ୍ଥାନ ପାଇଁ & # 32; କିମ୍ବା & nbsp; ବ୍ୟବହାର କରନ୍ତୁ)",
+  "custom-field-stringtemplate-context-hint": "%{card.title}, %{board.title}, %{list.title} କିମ୍ବା %{swimlane.title} ବ୍ୟବହାର କରନ୍ତୁ। URL ପାରାମିଟର ପାଇଁ ଏକ ଚଳରେ |urlencode ଯୋଡ଼ନ୍ତୁ, ଉଦାହରଣ ସ୍ୱରୂପ %{value|urlencode}।"
 }

@@ -2084,5 +2084,8 @@
   "showSum-field-on-list": "hōʻike kuma o pielakaka ma kopa o papa inoa",
   "sum-of-number-fields": "Ka huina o nā kahua helu i hoʻoponopono ʻia i hōʻike ʻia ma luna o ka papa inoa",
   "date-range-of-fields": "Ka manawa lā o nā kahua lā kūikawā i hōʻailona ʻia e hōʻike ma luna o ka papa inoa",
-  "custom-field-currency-option": "Pāʻālua kālā"
+  "custom-field-currency-option": "Pāʻālua kālā",
+  "custom-field-stringtemplate-format": "polamaka (hoʻohana %{value} aka palakeholakela)",
+  "custom-field-stringtemplate-separator": "kepalakola (hoʻohana &#32; a i ʻole &napakapa; pola he kapake)",
+  "custom-field-stringtemplate-context-hint": "E hoʻohana iā %{card.title}, %{board.title}, %{list.title} a i ʻole %{swimlane.title}. E hoʻohui iā |urlencode i kekahi hōʻailona no ka waiwai loli no ka hoʻouna ʻana i ka waiwai ma ka URL, e laʻa me %{value|urlencode}."
 }

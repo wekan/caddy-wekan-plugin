@@ -2084,5 +2084,8 @@
   "showSum-field-on-list": "Mostra la suma de camps a la part superior de la llista",
   "sum-of-number-fields": "Zerrendaren goialdean erakusten diren zenbakizko eremu pertsonalizatuen batura",
   "date-range-of-fields": "Zerrendaren goialdean erakusteko markatutako data motako eremu pertsonalizatuen data-tartea",
-  "custom-field-currency-option": "Monetaren ikurra"
+  "custom-field-currency-option": "Monetaren ikurra",
+  "custom-field-stringtemplate-format": "Format (utilitza %{value} com a marcador de posició)",
+  "custom-field-stringtemplate-separator": "Separador (utilitza &#32; or &nbsp; per a un espai)",
+  "custom-field-stringtemplate-context-hint": "Erabili %{card.title}, %{board.title}, %{list.title} edo %{swimlane.title}. Gehitu |urlencode aldagai bati URL parametro baterako, adibidez %{value|urlencode}."
 }

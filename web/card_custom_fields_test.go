@@ -489,6 +489,29 @@ func TestCardCustomFieldsMultiAndTemplate(t *testing.T) {
 			t.Errorf("shown: %s", want)
 		}
 	}
+	if !strings.Contains(html, `data-template-setting="stringtemplateFormat" value="[%{value}]"`) ||
+		!strings.Contains(html, `data-template-setting="stringtemplateSeparator"`) {
+		t.Error("string template definition should render editable settings")
+	}
+	updateTemplate := func(id, options string) int {
+		t.Helper()
+		status, _ := methodCall(t, w, ann, "/customFields/update",
+			`[{"_id":"`+id+`"},{"$set":`+options+`}]`)
+		return status
+	}
+	if updateTemplate("fmulti", `{"settings.stringtemplateFormat":"%{value}"}`) != http.StatusBadRequest {
+		t.Error("format must only be editable on string-template fields")
+	}
+	if code := updateTemplate("ftpl", `{"settings.stringtemplateFormat":"%{card.title}: %{value}","settings.stringtemplateSeparator":" / "}`); code != http.StatusOK {
+		t.Fatalf("update template settings: %d", code)
+	}
+	_, updated := get(t, ann, w.srv.URL+"/b/"+b.ID+"/"+b.Slug+"/"+c.ID)
+	if !strings.Contains(updated, "Card one: one / Card one: two") {
+		t.Error("updated format and separator should be applied to the saved items")
+	}
+	if got, ok := value("ftpl").(bson.A); !ok || len(got) != 2 || got[0] != "one" || got[1] != "two" {
+		t.Errorf("editing the template must preserve the items: %v", value("ftpl"))
+	}
 	// Negatives: an item the field does not have; nothing ticked clears it.
 	if code := post("fmulti", url.Values{"value": {"green"}}); code != http.StatusBadRequest {
 		t.Errorf("negative: not one of the items: %d", code)

@@ -2084,5 +2084,8 @@
   "showSum-field-on-list": "แสดงผลรวมของฟิลด์ที่ด้านบนของรายการ",
   "sum-of-number-fields": "ผลรวมของฟิลด์แบบกำหนดเองที่เป็นตัวเลขซึ่งแสดงที่ด้านบนของรายการ",
   "date-range-of-fields": "ช่วงวันที่ของฟิลด์กำหนดเองประเภทวันที่ที่ทำเครื่องหมายให้แสดงที่ด้านบนของรายการ",
-  "custom-field-currency-option": "รหัสสกุลเงิน"
+  "custom-field-currency-option": "รหัสสกุลเงิน",
+  "custom-field-stringtemplate-format": "รูปแบบ (ใช้ %{value} เป็นตัวแทนค่า)",
+  "custom-field-stringtemplate-separator": "ตัวคั่น (ใช้ &#32; หรือ &nbsp; แทนช่องว่าง)",
+  "custom-field-stringtemplate-context-hint": "ใช้ %{card.title}, %{board.title}, %{list.title} หรือ %{swimlane.title} เพิ่ม |urlencode ในตัวแปรสำหรับพารามิเตอร์ URL เช่น %{value|urlencode}"
 }

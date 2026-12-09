@@ -2084,5 +2084,8 @@
   "showSum-field-on-list": "Afișează suma câmpurilor în partea de sus a listei",
   "sum-of-number-fields": "Suma câmpurilor numerice personalizate afișate în partea de sus a listei",
   "date-range-of-fields": "Intervalul de date al câmpurilor personalizate de tip dată marcate pentru afișare în partea de sus a listei",
-  "custom-field-currency-option": "Codul monedei"
+  "custom-field-currency-option": "Codul monedei",
+  "custom-field-stringtemplate-format": "Format (folosiți %{value} ca substituent)",
+  "custom-field-stringtemplate-separator": "Separator (folosiți &#32; sau &nbsp; pentru un spațiu)",
+  "custom-field-stringtemplate-context-hint": "Folosiți %{card.title}, %{board.title}, %{list.title} sau %{swimlane.title}. Adăugați |urlencode la o variabilă pentru un parametru URL, de exemplu %{value|urlencode}."
 }

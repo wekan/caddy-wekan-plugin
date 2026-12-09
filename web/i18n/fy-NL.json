@@ -2084,5 +2084,8 @@
   "showSum-field-on-list": "Toan som fan fjilden boppe oan list",
   "sum-of-number-fields": "Som fan numerike oanpaste fjilden dy't boppe oan de list werjûn wurde",
   "date-range-of-fields": "Datumberik fan datum-oanpaste fjilden markearre om boppe oan de list te sjen",
-  "custom-field-currency-option": "Faluta Code"
+  "custom-field-currency-option": "Faluta Code",
+  "custom-field-stringtemplate-format": "Opmaak (brûk %{value} as plakhâlder)",
+  "custom-field-stringtemplate-separator": "Separator (brûk of   foar in spaasje)",
+  "custom-field-stringtemplate-context-hint": "Brûk %{card.title}, %{board.title}, %{list.title} of %{swimlane.title}. Foegje |urlencode ta oan in fariabele foar in URL-parameter, bygelyks %{value|urlencode}."
 }

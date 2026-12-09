@@ -2084,5 +2084,8 @@
   "showSum-field-on-list": "Vakaraitaka na isoqoni ni vanua ena ulu ni lisi",
   "sum-of-number-fields": "Isogo ni yavu ni wili tabulewa e vakaraitaki ena delana ni lisi",
   "date-range-of-fields": "Gauna ni yasana ni siga vakatabatabaki me vakaraitaki ena ulu ni ivakaro",
-  "custom-field-currency-option": "Kode ni iLavo"
+  "custom-field-currency-option": "Kode ni iLavo",
+  "custom-field-stringtemplate-format": "iTuvatuva (vakayagataka na %{value} me vanua ni sosomi)",
+  "custom-field-stringtemplate-separator": "Dauveiwasei (vakayagataka na &#32; se &nbsp; me dua na maliwa)",
+  "custom-field-stringtemplate-context-hint": "Vakayagataka %{card.title}, %{board.title}, %{list.title} se %{swimlane.title}. Kuria |urlencode ki na ivakatakilakila ni isau e rawa ni veisau me vakayagataki me paramita ni URL, me vaka %{value|urlencode}."
 }

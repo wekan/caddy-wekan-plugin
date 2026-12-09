@@ -2084,5 +2084,8 @@
   "showSum-field-on-list": "Prikaži zbroj polja na vrhu popisa",
   "sum-of-number-fields": "Zbroj numeričkih prilagođenih polja prikazanih na vrhu popisa",
   "date-range-of-fields": "Raspon datuma prilagođenih polja tipa datum označenih za prikaz na vrhu popisa",
-  "custom-field-currency-option": "Oznaka valute"
+  "custom-field-currency-option": "Oznaka valute",
+  "custom-field-stringtemplate-format": "Format (koristite %{value} kao rezervirano mjesto)",
+  "custom-field-stringtemplate-separator": "Razdjelnik (koristite &#32; ili &nbsp; za razmak)",
+  "custom-field-stringtemplate-context-hint": "Upotrijebite %{card.title}, %{board.title}, %{list.title} ili %{swimlane.title}. Za parametar URL-a varijabli dodajte |urlencode, primjerice %{value|urlencode}."
 }

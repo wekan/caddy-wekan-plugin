@@ -2084,5 +2084,8 @@
   "showSum-field-on-list": "Rodyti laukų sumą sąrašo viršuje",
   "sum-of-number-fields": "Skaitinių tinkintų laukų, rodomų sąrašo viršuje, suma",
   "date-range-of-fields": "Sąrašo viršuje rodyti pažymėtų datos tipo pasirinktinių laukų datų intervalas",
-  "custom-field-currency-option": "Valiutos kodas"
+  "custom-field-currency-option": "Valiutos kodas",
+  "custom-field-stringtemplate-format": "Formatas (naudokite %{value} kaip rezervuotąją vietą)",
+  "custom-field-stringtemplate-separator": "Skiriklis (naudokite &#32; arba &nbsp; tarpui)",
+  "custom-field-stringtemplate-context-hint": "Naudokite %{card.title}, %{board.title}, %{list.title} arba %{swimlane.title}. URL parametrui prie kintamojo pridėkite |urlencode, pavyzdžiui, %{value|urlencode}."
 }

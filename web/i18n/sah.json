@@ -2084,5 +2084,8 @@
   "showSum-field-on-list": "Паалаталар сомаларын испииһэк үрдүгэр көрдөр",
   "sum-of-number-fields": "Испииһэк үрдүгэр көрдөрүллэр ахсаан туспа хонтуоруктарын түмүгэ",
   "date-range-of-fields": "Испииһэк үрдүгэр көстөр диэн бэлиэтэммит дата хоостордоох күн быыһа",
-  "custom-field-currency-option": "Харчы куода"
+  "custom-field-currency-option": "Харчы куода",
+  "custom-field-stringtemplate-format": "Формаат (туруоруллар суолта быһыытынан %{value} тутун)",
+  "custom-field-stringtemplate-separator": "Араарааччы (пробелга &#32; эбэтэр &nbsp; тутун)",
+  "custom-field-stringtemplate-context-hint": "%{card.title}, %{board.title}, %{list.title} эбэтэр %{swimlane.title} туттуҥ. URL параметрын быһыытынан туттарга уларыйар суолта бэлиэтигэр |urlencode эбэҥ, холобур %{value|urlencode}."
 }

@@ -2084,5 +2084,8 @@
   "showSum-field-on-list": "പട്ടികയുടെ മുകളിൽ ഫീൽഡുകളുടെ ആകെത്തുക കാണിക്കുക",
   "sum-of-number-fields": "ലിസ്റ്റിന്റെ മുകളിൽ കാണിക്കുന്ന സംഖ്യാ ഇഷ്ടാനുസൃത ഫീൽഡുകളുടെ ആകെത്തുക",
   "date-range-of-fields": "പട്ടികയുടെ മുകളിൽ കാണിക്കാൻ അടയാളപ്പെടുത്തിയ തീയതി തരത്തിലുള്ള ഇഷ്‌ടാനുസൃത ഫീൽഡുകളുടെ തീയതി പരിധി",
-  "custom-field-currency-option": "കറൻസി കോഡ്"
+  "custom-field-currency-option": "കറൻസി കോഡ്",
+  "custom-field-stringtemplate-format": "ഫോർമാറ്റ് (%{value} പ്ലേസ്‌ഹോൾഡറായി ഉപയോഗിക്കുക)",
+  "custom-field-stringtemplate-separator": "വേർതിരിവ് (സ്പേസിനായി &#32; അല്ലെങ്കിൽ &nbsp; ഉപയോഗിക്കുക)",
+  "custom-field-stringtemplate-context-hint": "%{card.title}, %{board.title}, %{list.title} അല്ലെങ്കിൽ %{swimlane.title} ഉപയോഗിക്കുക. URL പാരാമീറ്ററിനായി വേരിയബിളിൽ |urlencode ചേർക്കുക, ഉദാഹരണത്തിന് %{value|urlencode}."
 }

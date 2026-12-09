@@ -2084,5 +2084,8 @@
   "showSum-field-on-list": "Kyerɛ afã botae a wɔaka abom wɔ din a wɔahyehyɛ no atifi",
   "sum-of-number-fields": "Afã a woahyɛ da ayɛ a nɔma wom na wɔahyɛ agyirae sɛ wɔkyerɛ wɔ din a wɔahyehyɛ no atifi no botae nyinaa a wɔaka abom",
   "date-range-of-fields": "Afã a woahyɛ da ayɛ a nna wom na wɔahyɛ agyirae sɛ wɔkyerɛ wɔ din a wɔahyehyɛ no atifi no nna ntam",
-  "custom-field-currency-option": "Sika agyiraehyɛde"
+  "custom-field-currency-option": "Sika agyiraehyɛde",
+  "custom-field-stringtemplate-format": "Nhyehyɛe (fa %{value} gyina botae no ananmu)",
+  "custom-field-stringtemplate-separator": "Nea ɛpaapae mu (fa &#32; anaa &nbsp; yɛ ntam kwan)",
+  "custom-field-stringtemplate-context-hint": "Fa %{card.title}, %{board.title}, %{list.title} anaa %{swimlane.title} di dwuma. Fa |urlencode ka agyiraehyɛde a egyina hɔ ma bo a ɛsakra ho na wode ayɛ URL paramita, sɛ nhwɛso no %{value|urlencode}."
 }

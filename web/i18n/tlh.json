@@ -2087,5 +2087,8 @@
   "showSum-field-on-list": "tetlh yorDaq De' mI' boqlu'bogh yI'ang",
   "sum-of-number-fields": "mI' pInpu' beq nuvbogh telHa'lu'meH tetlhutlh porghmey'e' choHmoHlu'bogh",
   "date-range-of-fields": "poH cha'moHlu'pu'bogh De' machmey tetlh Dung",
-  "custom-field-currency-option": "Huch ngoq"
+  "custom-field-currency-option": "Huch ngoq",
+  "custom-field-stringtemplate-format": "pat (%{value} yIlo'; De' Daq 'oS)",
+  "custom-field-stringtemplate-separator": "chevwI' (chImbogh DaqvaD &#32; pagh &nbsp; yIlo')",
+  "custom-field-stringtemplate-context-hint": "%{card.title}, %{board.title}, %{list.title} pagh %{swimlane.title} yIlo'. URL Dalo'taHvIS De' DangeHmeH choHlaHbogh De' 'oSbogh perDaq |urlencode yIchel; ghantoH 'oH %{value|urlencode}'e'."
 }

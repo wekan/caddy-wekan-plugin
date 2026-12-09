@@ -2403,6 +2403,9 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
       changes.cardKinds = kinds.filter(function (kind) { return kind.checked; })
         .map(function (kind) { return kind.dataset.cardKind; });
     }
+    form.querySelectorAll('input[data-template-setting]').forEach(function (setting) {
+      if (setting.value !== setting.defaultValue) changes['settings.' + setting.dataset.templateSetting] = setting.value;
+    });
     var currency = form.querySelector('.js-field-currency');
     if (currency && !currency.options[currency.selectedIndex].defaultSelected) {
       changes['settings.currencyCode'] = currency.value;

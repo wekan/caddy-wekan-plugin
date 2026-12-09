@@ -2084,5 +2084,8 @@
   "showSum-field-on-list": "Whakaatu tapeke āpure ki runga o te rārangi",
   "sum-of-number-fields": "Te huinga o ngā āpure tau ā-ritenga e whakaatuhia ana i runga ake o te rārangi",
   "date-range-of-fields": "Te awhe rā o ngā āpure ritenga rā kua tohua kia whakaatuhia ki runga o te rārangi",
-  "custom-field-currency-option": "Waehere Moni"
+  "custom-field-currency-option": "Waehere Moni",
+  "custom-field-stringtemplate-format": "Hōputu (whakamahia te %{value} hei puriwāhi)",
+  "custom-field-stringtemplate-separator": "Kaiwehe (whakamahia te &#32;, te &nbsp; rānei mō tētahi mokowā)",
+  "custom-field-stringtemplate-context-hint": "Whakamahia te %{card.title}, te %{board.title}, te %{list.title}, te %{swimlane.title} rānei. Tāpiritia te |urlencode ki tētahi taurangi mō tētahi tawhā URL, hei tauira %{value|urlencode}."
 }

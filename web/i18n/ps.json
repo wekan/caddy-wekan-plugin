@@ -2084,5 +2084,8 @@
   "showSum-field-on-list": "د ډګرونو مجموعه د لړليک په سر کې وښيئ",
   "sum-of-number-fields": "د لیست په سر کې ښودل شوي شمېریز دودیز ساحو مجموعه",
   "date-range-of-fields": "د لیست په سر کې ښودلو لپاره نښه شوي د نیټې ډول ځانګړي ساحو نیټه ساحه",
-  "custom-field-currency-option": "د پيسې کوډ"
+  "custom-field-currency-option": "د پيسې کوډ",
+  "custom-field-stringtemplate-format": "بڼه (%{value} د ځای‌نيونکي په توګه وکاروئ)",
+  "custom-field-stringtemplate-separator": "بېلوونکی (د تشې لپاره &#32; يا &nbsp; وکاروئ)",
+  "custom-field-stringtemplate-context-hint": "%{card.title}، %{board.title}، %{list.title} يا %{swimlane.title} وکاروئ. د URL پاراميټر لپاره متغير ته |urlencode ورزیات کړئ، لکه %{value|urlencode}."
 }

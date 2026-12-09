@@ -2084,5 +2084,8 @@
   "showSum-field-on-list": "Prikaži vsoto polj na vrhu seznama",
   "sum-of-number-fields": "Vsota številskih polj po meri, prikazanih na vrhu seznama",
   "date-range-of-fields": "Obseg datumov datumskih polj po meri, označenih za prikaz na vrhu seznama",
-  "custom-field-currency-option": "Koda valute"
+  "custom-field-currency-option": "Koda valute",
+  "custom-field-stringtemplate-format": "Oblika (uporabite %{value} kot nadomestno oznako)",
+  "custom-field-stringtemplate-separator": "Ločilo (uporabite &#32; ali &nbsp; za presledek)",
+  "custom-field-stringtemplate-context-hint": "Uporabite %{card.title}, %{board.title}, %{list.title} ali %{swimlane.title}. Za parameter URL spremenljivki dodajte |urlencode, na primer %{value|urlencode}."
 }

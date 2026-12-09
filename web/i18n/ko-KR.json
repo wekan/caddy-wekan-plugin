@@ -2084,5 +2084,8 @@
   "showSum-field-on-list": "리스트 상단에 필드 합계 표시",
   "sum-of-number-fields": "목록 상단에 표시되는 숫자 사용자 지정 필드의 합계",
   "date-range-of-fields": "목록 상단에 표시하도록 표시된 날짜 유형 사용자 지정 필드의 날짜 범위",
-  "custom-field-currency-option": "통화 코드"
+  "custom-field-currency-option": "통화 코드",
+  "custom-field-stringtemplate-format": "형식 (자리표시자로 %{value} 사용)",
+  "custom-field-stringtemplate-separator": "구분자 (공백은 &#32; 또는&nbsp; 사용 )",
+  "custom-field-stringtemplate-context-hint": "%{card.title}, %{board.title}, %{list.title} 또는 %{swimlane.title}을 사용하세요. URL 매개변수로 사용할 변수에는 |urlencode를 추가하세요. 예: %{value|urlencode}."
 }

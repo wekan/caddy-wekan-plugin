@@ -2084,5 +2084,8 @@
   "showSum-field-on-list": "Peuleumah hase peujumlah nilai ruang di ateueh senarai",
   "sum-of-number-fields": "Jumlah field khusus angka nyang geutanda keu geupeuleumah di ateuh dapeuta",
   "date-range-of-fields": "Rentang tanggai field khusus tanggai nyang geutanda keu geupeuleumah di ateuh dapeuta",
-  "custom-field-currency-option": "Kode Peng"
+  "custom-field-currency-option": "Kode Peng",
+  "custom-field-stringtemplate-format": "Format (ngui %{value} keu placeholder)",
+  "custom-field-stringtemplate-separator": "Pemisah (ngui &#32; atawa &nbsp; keu spasi)",
+  "custom-field-stringtemplate-context-hint": "Nguy %{card.title}, %{board.title}, %{list.title} atawa %{swimlane.title}. Tamah |urlencode bak variabel keu parameter URL, misai jih %{value|urlencode}."
 }

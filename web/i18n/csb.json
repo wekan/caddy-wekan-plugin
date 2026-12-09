@@ -2084,5 +2084,8 @@
   "showSum-field-on-list": "Pòkôżë sëmã pòl na górze lëstë",
   "sum-of-number-fields": "Sëma numerowëch swòjich pòlów pòkôzónëch na górze lëstë",
   "date-range-of-fields": "Zakres datów pòlów daty òznaczonëch do pòkazywaniô na górze lëstë",
-  "custom-field-currency-option": "Kòd walëtë"
+  "custom-field-currency-option": "Kòd walëtë",
+  "custom-field-stringtemplate-format": "Fòrmat (ùżëjë %{value} jakno môla na wôrtnotã)",
+  "custom-field-stringtemplate-separator": "Rozdzélnik (ùżëjë &#32; abò &nbsp; dlô spacji)",
+  "custom-field-stringtemplate-context-hint": "Ùżëjë %{card.title}, %{board.title}, %{list.title} abò %{swimlane.title}. Dodôj |urlencode do zmienny dlô parametru URL, na przëmiôr %{value|urlencode}."
 }

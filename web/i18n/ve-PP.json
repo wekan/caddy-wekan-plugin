@@ -2084,5 +2084,8 @@
   "showSum-field-on-list": "Ozuta pöudoiden luguiden ližaduz lugetižen ülähäl",
   "sum-of-number-fields": "Kävutajan märitud lugu-pöudoiden luguiden ližaduz, miččed oma märitud ozutada lugetižen ülähäl",
   "date-range-of-fields": "Päivmäriden keskust kävutajan märitud päivmär-pöudoiš, miččed oma märitud ozutada lugetižen ülähäl",
-  "custom-field-currency-option": "Valütan kod"
+  "custom-field-currency-option": "Valütan kod",
+  "custom-field-stringtemplate-format": "Format (kävuta %{value} sijaznamaks)",
+  "custom-field-stringtemplate-separator": "Jagoznam (kävuta &#32; libo &nbsp; keskustan täht)",
+  "custom-field-stringtemplate-context-hint": "Kävuta %{card.title}, %{board.title}, %{list.title} vai %{swimlane.title}. Liža |urlencode muutujan merkale URL-parametran täht, ezimerkiks %{value|urlencode}."
 }

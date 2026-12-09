@@ -2084,5 +2084,8 @@
   "showSum-field-on-list": "Taispeáin suim réimsí ag barr an liosta",
   "sum-of-number-fields": "Suim luachanna na réimsí uimhriúla saincheaptha atá marcáilte le taispeáint ag barr an liosta",
   "date-range-of-fields": "Raon dátaí de na réimsí saincheaptha de chineál dáta atá marcáilte le taispeáint ag barr an liosta",
-  "custom-field-currency-option": "Cód Airgeadra"
+  "custom-field-currency-option": "Cód Airgeadra",
+  "custom-field-stringtemplate-format": "Formáid (úsáid %{value} mar ionadchoinneálaí)",
+  "custom-field-stringtemplate-separator": "Deighilteoir (úsáid &#32; nó &nbsp; le haghaidh spáis)",
+  "custom-field-stringtemplate-context-hint": "Úsáid %{card.title}, %{board.title}, %{list.title} nó %{swimlane.title}. Cuir |urlencode le hathróg do pharaiméadar URL, mar shampla %{value|urlencode}."
 }

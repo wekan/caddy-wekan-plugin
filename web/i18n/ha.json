@@ -2084,5 +2084,8 @@
   "showSum-field-on-list": "Nuna jimillar filaye a saman jeri",
   "sum-of-number-fields": "Jimlar filayen lambobin da aka keɓance da aka nuna a saman jerin",
   "date-range-of-fields": "Kewayon kwanan wata na filayen kwanan wata keɓaɓɓu waɗanda aka yiwa alama don nunawa a saman jeri",
-  "custom-field-currency-option": "Lambar kuɗi"
+  "custom-field-currency-option": "Lambar kuɗi",
+  "custom-field-stringtemplate-format": "Tsari (yi amfani da %{value} a matsayin madadi)",
+  "custom-field-stringtemplate-separator": "Mai raba (yi amfani da &#32; ko &nbsp; don sarari)",
+  "custom-field-stringtemplate-context-hint": "Yi amfani da %{card.title}, %{board.title}, %{list.title} ko %{swimlane.title}. Ƙara |urlencode ga mai sauyawa don siga ta URL, misali %{value|urlencode}."
 }

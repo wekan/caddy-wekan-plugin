@@ -2084,5 +2084,8 @@
   "showSum-field-on-list": "Asehoy eo an-tampon'ny lisitra ny fitambaran'ny saha",
   "sum-of-number-fields": "Fitambaran’ny sanda ao amin’ny saha manokana isa voamarika haseho eo ambonin’ny lisitra",
   "date-range-of-fields": "Fe-potoana amin'ny saha manokana momba ny daty voamarika mba haseho eo ambonin'ny lisitra",
-  "custom-field-currency-option": "Kaodin'ny vola"
+  "custom-field-currency-option": "Kaodin'ny vola",
+  "custom-field-stringtemplate-format": "Endrika (ampiasao %{value} ho mpisolo toerana)",
+  "custom-field-stringtemplate-separator": "Mpisaraka (ampiasao &#32; na &nbsp; ho elanelana)",
+  "custom-field-stringtemplate-context-hint": "Ampiasao ny %{card.title}, %{board.title}, %{list.title} na %{swimlane.title}. Ampio |urlencode amin'ny miovaova ho an'ny masontsivana URL, ohatra %{value|urlencode}."
 }

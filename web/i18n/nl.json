@@ -2084,5 +2084,8 @@
   "showSum-field-on-list": "Toon totaal van velden bovenaan lijst",
   "sum-of-number-fields": "Som van numerieke aangepaste velden die bovenaan de lijst worden weergegeven",
   "date-range-of-fields": "Datumbereik van aangepaste velden van het type datum die zijn gemarkeerd om boven aan de lijst te worden weergegeven",
-  "custom-field-currency-option": "Valuta Teken"
+  "custom-field-currency-option": "Valuta Teken",
+  "custom-field-stringtemplate-format": "Format (gebruik %{value} als tijdelijke aanduiding)",
+  "custom-field-stringtemplate-separator": "Scheidingsteken (gebruik &#32; of &nbsp; voor een spatie)",
+  "custom-field-stringtemplate-context-hint": "Gebruik %{card.title}, %{board.title}, %{list.title} of %{swimlane.title}. Voeg |urlencode toe aan een variabele voor een URL-parameter, bijvoorbeeld %{value|urlencode}."
 }

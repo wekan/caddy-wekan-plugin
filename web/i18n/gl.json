@@ -2084,5 +2084,8 @@
   "showSum-field-on-list": "Mostrar a suma dos campos na parte superior da lista",
   "sum-of-number-fields": "Suma dos campos numéricos personalizados amosados na parte superior da lista",
   "date-range-of-fields": "Intervalo de datas dos campos personalizados de tipo data marcados para amosarse na parte superior da lista",
-  "custom-field-currency-option": "Código de moeda"
+  "custom-field-currency-option": "Código de moeda",
+  "custom-field-stringtemplate-format": "Formato (use %{value} como marcador)",
+  "custom-field-stringtemplate-separator": "Separador (use &#32; ou &nbsp; para un espazo)",
+  "custom-field-stringtemplate-context-hint": "Usa %{card.title}, %{board.title}, %{list.title} ou %{swimlane.title}. Engade |urlencode a unha variable para un parámetro de URL, por exemplo %{value|urlencode}."
 }

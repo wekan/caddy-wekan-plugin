@@ -2084,5 +2084,8 @@
   "showSum-field-on-list": "Diskwedhes somm an meys war benn an rol",
   "sum-of-number-fields": "Sammans an parcow niveryek personal a wonyskwedhys yn top an rol",
   "date-range-of-fields": "Termyn dedh a'n mesyow dedh personek merkys dhe dhiskwedhes a-ugh an rol",
-  "custom-field-currency-option": "Kod arghans"
+  "custom-field-currency-option": "Kod arghans",
+  "custom-field-stringtemplate-format": "Furv (devnydhya %{value} avel tyller-gwitha)",
+  "custom-field-stringtemplate-separator": "Digemmer (devnydhya &#32; po &nbsp; rag spas)",
+  "custom-field-stringtemplate-context-hint": "Devnydhyewgh %{card.title}, %{board.title}, %{list.title} po %{swimlane.title}. Keworrewgh |urlencode dhe nowejyn rag parameter URL, rag ensampel %{value|urlencode}."
 }

@@ -2084,5 +2084,8 @@
   "showSum-field-on-list": "Onetsani chiwerengero chonse cha malo pamwamba pa mndandanda",
   "sum-of-number-fields": "Chiwerengero cha minda ya manambala yosinthidwa yowonetsedwa pamwamba pa mndandanda",
   "date-range-of-fields": "Gawo la tsiku la minda yapadera yolembedwa kuti isonyezedwe pamwamba pa mndandanda",
-  "custom-field-currency-option": "Khodi ya Ndalama"
+  "custom-field-currency-option": "Khodi ya Ndalama",
+  "custom-field-stringtemplate-format": "Kapangidwe (gwiritsani ntchito %{value} ngati chosungira malo)",
+  "custom-field-stringtemplate-separator": "Cholekanitsa (gwiritsani ntchito &#32; kapena &nbsp; pa mpata)",
+  "custom-field-stringtemplate-context-hint": "Gwiritsani ntchito %{card.title}, %{board.title}, %{list.title} kapena %{swimlane.title}. Onjezani |urlencode ku chosinthika kuti chigwiritsidwe ntchito ngati paramita ya URL, mwachitsanzo %{value|urlencode}."
 }

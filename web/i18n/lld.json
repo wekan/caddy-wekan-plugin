@@ -2084,5 +2084,8 @@
   "showSum-field-on-list": "Mustré la soma di ciamps dessura tla lista",
   "sum-of-number-fields": "Suma di i ciamps numerics personalisá mustrá insom la lista",
   "date-range-of-fields": "Spazi de dates di ciamps persunalisei de data marcà per mustré dessura tla lista",
-  "custom-field-currency-option": "Code dla valuta"
+  "custom-field-currency-option": "Code dla valuta",
+  "custom-field-stringtemplate-format": "Format (adoré %{value} coche segn de sostituzion)",
+  "custom-field-stringtemplate-separator": "Separadëur (adurvé &#32; o &nbsp; per n spazi)",
+  "custom-field-stringtemplate-context-hint": "Adurvé %{card.title}, %{board.title}, %{list.title} o %{swimlane.title}. Ajonté |urlencode a na variabla per n paramëter URL, per ejëmpl %{value|urlencode}."
 }

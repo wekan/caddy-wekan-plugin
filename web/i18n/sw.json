@@ -2084,5 +2084,8 @@
   "showSum-field-on-list": "Onyesha jumla ya sehemu juu ya orodha",
   "sum-of-number-fields": "Jumla ya sehemu maalum za nambari zinazoonyeshwa juu ya orodha",
   "date-range-of-fields": "Wigo wa tarehe za sehemu maalum za aina ya tarehe zilizowekwa alama kuonyeshwa juu ya orodha",
-  "custom-field-currency-option": "Msimbo wa Sarafu"
+  "custom-field-currency-option": "Msimbo wa Sarafu",
+  "custom-field-stringtemplate-format": "Umbizo (tumia %{value} kama kishika nafasi)",
+  "custom-field-stringtemplate-separator": "Kitenganishi (tumia &#32; au &nbsp; kwa nafasi)",
+  "custom-field-stringtemplate-context-hint": "Tumia %{card.title}, %{board.title}, %{list.title} au %{swimlane.title}. Ongeza |urlencode kwenye kigezo kwa ajili ya kigezo cha URL, kwa mfano %{value|urlencode}."
 }

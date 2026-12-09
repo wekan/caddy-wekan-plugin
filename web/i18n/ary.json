@@ -2084,5 +2084,8 @@
   "showSum-field-on-list": "عرض مجموع الحقول أعلى القائمة",
   "sum-of-number-fields": "مجموع الحقول الرقمية ديال الحد ديال فوق اللائحة",
   "date-range-of-fields": "المدى الزمني ديال الحقول المخصصة من نوع تاريخ اللي معلّمة باش تبان فوق اللائحة",
-  "custom-field-currency-option": "رمز العملة"
+  "custom-field-currency-option": "رمز العملة",
+  "custom-field-stringtemplate-format": "التنسيق (استخدم %{value} كعنصر نائب)",
+  "custom-field-stringtemplate-separator": "الفاصل (استخدم &#32; أو &nbsp; للمسافة)",
+  "custom-field-stringtemplate-context-hint": "ستعمل %{card.title}، %{board.title}، %{list.title} ولا %{swimlane.title}. زيد |urlencode لمتغيّر باش تستعملو كپارامتر ديال URL، مثلا %{value|urlencode}."
 }

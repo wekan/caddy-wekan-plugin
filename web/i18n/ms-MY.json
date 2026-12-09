@@ -2084,5 +2084,8 @@
   "showSum-field-on-list": "Papar jumlah ruang pada atas senarai",
   "sum-of-number-fields": "Jumlah medan tersuai berangka yang dipaparkan di bahagian atas senarai",
   "date-range-of-fields": "Julat tarikh medan tersuai jenis tarikh yang ditandakan untuk dipaparkan di bahagian atas senarai",
-  "custom-field-currency-option": "Kod Matawang"
+  "custom-field-currency-option": "Kod Matawang",
+  "custom-field-stringtemplate-format": "Format (guna %{value} sebagai pemegang tempat)",
+  "custom-field-stringtemplate-separator": "Pemisah (guna &#32; atau &nbsp; untuk senggang)",
+  "custom-field-stringtemplate-context-hint": "Gunakan %{card.title}, %{board.title}, %{list.title} atau %{swimlane.title}. Tambahkan |urlencode pada pemboleh ubah untuk parameter URL, contohnya %{value|urlencode}."
 }

@@ -2084,5 +2084,8 @@
   "showSum-field-on-list": "Soim sum bilong fields long top bilong lis",
   "sum-of-number-fields": "Adijumap bilong ol namba fil we ol i kamapim antap long lista",
   "date-range-of-fields": "Rot bilong de bilong ol kastom fil we oli makim long soim antap long lis",
-  "custom-field-currency-option": "Kod bilong mani"
+  "custom-field-currency-option": "Kod bilong mani",
+  "custom-field-stringtemplate-format": "Wei bilong raitim (yusim %{value} olsem mak bilong senisim)",
+  "custom-field-stringtemplate-separator": "Mak bilong brukim (yusim &#32; o &nbsp; bilong wanpela spes)",
+  "custom-field-stringtemplate-context-hint": "Yusim %{card.title}, %{board.title}, %{list.title} o %{swimlane.title}. Putim |urlencode long wanpela mak bilong veliu i save senis bilong mekim paramita bilong URL, olsem %{value|urlencode}."
 }

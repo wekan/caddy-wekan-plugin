@@ -2084,5 +2084,8 @@
   "showSum-field-on-list": "Sanawyň başynda meýdanlaryň jemini görkeziň",
   "sum-of-number-fields": "Sanawyň ýokarsynda görkezilýän san görnüşli sazlanan meýdançalaryň jemi",
   "date-range-of-fields": "Sanawyň başynda görkezilmek üçin bellenen sene sazlanylýan meýdanlarynyň sene aralygy",
-  "custom-field-currency-option": "Walýuta kody"
+  "custom-field-currency-option": "Walýuta kody",
+  "custom-field-stringtemplate-format": "Format (ýer tutujy hökmünde %{value} ulanyň)",
+  "custom-field-stringtemplate-separator": "Aýyryjy (boş ýer üçin & # 32; ýa-da & nbsp; ulanyň)",
+  "custom-field-stringtemplate-context-hint": "%{card.title}, %{board.title}, %{list.title} ýa-da %{swimlane.title} ulanyň. URL parametri üçin üýtgeýjä |urlencode goşuň, mysal üçin %{value|urlencode}."
 }

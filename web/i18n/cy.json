@@ -2084,5 +2084,8 @@
   "showSum-field-on-list": "Dangos swm y meysydd ar frig y rhestr",
   "sum-of-number-fields": "Cyfanswm y meysydd rhifol addasedig a ddangosir ar frig y rhestr",
   "date-range-of-fields": "Ystod dyddiadau meysydd dyddiad personol wedi’u nodi i’w dangos ar frig y rhestr",
-  "custom-field-currency-option": "Cod Arian"
+  "custom-field-currency-option": "Cod Arian",
+  "custom-field-stringtemplate-format": "Fformat (defnyddiwch %{value} fel dalfan)",
+  "custom-field-stringtemplate-separator": "Gwahanydd (defnyddiwch &#32; neu &nbsp; ar gyfer gofod)",
+  "custom-field-stringtemplate-context-hint": "Defnyddiwch %{card.title}, %{board.title}, %{list.title} neu %{swimlane.title}. Ychwanegwch |urlencode at newidyn ar gyfer paramedr URL, er enghraifft %{value|urlencode}."
 }

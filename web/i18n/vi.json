@@ -2084,5 +2084,8 @@
   "showSum-field-on-list": "Hiển thị tổng các trường ở đầu danh sách",
   "sum-of-number-fields": "Tổng các trường tùy chỉnh dạng số được hiển thị ở đầu danh sách",
   "date-range-of-fields": "Phạm vi ngày của các trường tùy chỉnh kiểu ngày được đánh dấu hiển thị ở đầu danh sách",
-  "custom-field-currency-option": "Mã tiền tệ"
+  "custom-field-currency-option": "Mã tiền tệ",
+  "custom-field-stringtemplate-format": "Định dạng (sử dụng %{value} làm trình giữ chỗ)",
+  "custom-field-stringtemplate-separator": "Dấu phân cách (sử dụng &#32; hoặc &nbsp; cho một khoảng trắng)",
+  "custom-field-stringtemplate-context-hint": "Dùng %{card.title}, %{board.title}, %{list.title} hoặc %{swimlane.title}. Thêm |urlencode vào biến để dùng làm tham số URL, ví dụ %{value|urlencode}."
 }

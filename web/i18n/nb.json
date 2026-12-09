@@ -2084,5 +2084,8 @@
   "showSum-field-on-list": "Vis sum av felt på toppen av listen",
   "sum-of-number-fields": "Summen av numeriske egendefinerte felt vist øverst på listen",
   "date-range-of-fields": "Datointervall for egendefinerte datofelter merket for visning øverst i listen",
-  "custom-field-currency-option": "Valutakode"
+  "custom-field-currency-option": "Valutakode",
+  "custom-field-stringtemplate-format": "Format (bruk %{value} som standardverdi)",
+  "custom-field-stringtemplate-separator": "Tekstseparator (bruk &#32; eller &nbsp; som separator)",
+  "custom-field-stringtemplate-context-hint": "Bruk %{card.title}, %{board.title}, %{list.title} eller %{swimlane.title}. Legg til |urlencode i en variabel for en URL-parameter, for eksempel %{value|urlencode}."
 }

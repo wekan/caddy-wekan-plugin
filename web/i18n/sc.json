@@ -2084,5 +2084,8 @@
   "showSum-field-on-list": "Ammustra sa summa de sos campos in cabu de sa lista",
   "sum-of-number-fields": "Sa summa de is campos numéricos personalizados ammostraos in punta a sa lista",
   "date-range-of-fields": "Intervallu de datas de is campos personalizados de data marcados pro ammustrare in artu de sa lista",
-  "custom-field-currency-option": "Còdighe de sa moneda"
+  "custom-field-currency-option": "Còdighe de sa moneda",
+  "custom-field-stringtemplate-format": "Formadu (imprea %{value} comente segnaposto)",
+  "custom-field-stringtemplate-separator": "Separadore (imprea &#32; o &nbsp; pro unu ispàtziu)",
+  "custom-field-stringtemplate-context-hint": "Imprea %{card.title}, %{board.title}, %{list.title} o %{swimlane.title}. Agiunghe |urlencode a una variàbile pro unu paràmetru URL, pro esempru %{value|urlencode}."
 }

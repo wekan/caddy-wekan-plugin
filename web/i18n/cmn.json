@@ -2084,5 +2084,8 @@
   "showSum-field-on-list": "在列表顶部显示字段总和",
   "sum-of-number-fields": "在清单顶部显示的数字自定义字段的总和",
   "date-range-of-fields": "标记为在列表顶部显示的日期类型自定义字段的日期范围",
-  "custom-field-currency-option": "货币代码"
+  "custom-field-currency-option": "货币代码",
+  "custom-field-stringtemplate-format": "格式（使用 %{value} 作为占位符）",
+  "custom-field-stringtemplate-separator": "分隔符（使用 &#32; 或 &nbsp; 表示空格）",
+  "custom-field-stringtemplate-context-hint": "使用 %{card.title}、%{board.title}、%{list.title} 或 %{swimlane.title}。若要将变量用作 URL 参数，请加上 |urlencode，例如 %{value|urlencode}。"
 }

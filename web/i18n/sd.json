@@ -2084,5 +2084,8 @@
   "showSum-field-on-list": "خانن جو مجموعو فهرست جي مٿي ڏيکاريو",
   "sum-of-number-fields": "لسٽ جي مٿي تي ڏيکاريل عددي مخصوص فيلڊن جو جوڙ",
   "date-range-of-fields": "تاريخ ڪسٽم فيلڊز جي تاريخ جي حد جيڪا فهرست جي مٿان ڏيکارڻ لاءِ نشان لڳل آهي",
-  "custom-field-currency-option": "ڪرنسي ڪوڊ"
+  "custom-field-currency-option": "ڪرنسي ڪوڊ",
+  "custom-field-stringtemplate-format": "بناوت (%{value} کي جاءِ ڀريندڙ طور استعمال ڪريو)",
+  "custom-field-stringtemplate-separator": "ڌار ڪندڙ (وٿيءَ لاءِ &#32; يا &nbsp; استعمال ڪريو)",
+  "custom-field-stringtemplate-context-hint": "%{card.title}، %{board.title}، %{list.title} يا %{swimlane.title} استعمال ڪريو. URL پيراميٽر لاءِ متغير ۾ |urlencode شامل ڪريو، مثال طور %{value|urlencode}."
 }

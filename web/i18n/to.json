@@ -2084,5 +2084,8 @@
   "showSum-field-on-list": "Fakahā ʻa e fakakātoa ʻo e ngaahi malaʻe ʻi he ʻolunga ʻo e lisi",
   "sum-of-number-fields": "Fakalukufua ʻo e ngaahi feituʻu fika fakafiemālie ʻoku fakahā ʻi ʻolunga ʻi he lisi",
   "date-range-of-fields": "Vaha ʻaho ʻo e ngaahi ngoue fakatāʻofi ʻaho ʻoku fakaʻilonga ke hā ʻi ʻolunga he lisi",
-  "custom-field-currency-option": "Kouti ʻo e paʻanga"
+  "custom-field-currency-option": "Kouti ʻo e paʻanga",
+  "custom-field-stringtemplate-format": "Fōmeti (ngāueʻaki ʻa e %{value} ko e fetongiʻanga)",
+  "custom-field-stringtemplate-separator": "Fakamavahe (ngāueʻaki ʻa e &#32; pe &nbsp; ki ha vahaʻa)",
+  "custom-field-stringtemplate-context-hint": "Ngāueʻaki ʻa e %{card.title}, %{board.title}, %{list.title} pe %{swimlane.title}. Tānaki ʻa e |urlencode ki ha fakaʻilonga ʻo ha mahuʻinga ʻoku lava ke liliu ke ngāueʻaki ko ha palamita URL, hangē ko e %{value|urlencode}."
 }

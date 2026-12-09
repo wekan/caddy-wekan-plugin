@@ -2084,5 +2084,8 @@
   "showSum-field-on-list": "Komba nhlengeleto wa tinsimu ehenhla ka nxaxamelo",
   "sum-of-number-fields": "Nhlanganisela ya masimu ya tinhlayo yo tibumbela leyi kombisiwaka ehenhla ka nxaxamelo",
   "date-range-of-fields": "Nkarhi wa siku wa tinsimana leti hlawuriweke ku kombisa ehenhla ka nxaxamelo",
-  "custom-field-currency-option": "Khodi ya mali"
+  "custom-field-currency-option": "Khodi ya mali",
+  "custom-field-stringtemplate-format": "Xivumbeko (tirhisa %{value} tani hi mfungho wo yimela nkoka)",
+  "custom-field-stringtemplate-separator": "Xihambanisi (tirhisa &#32; kumbe &nbsp; eka ndhawu leyi pfulekeke)",
+  "custom-field-stringtemplate-context-hint": "Tirhisa %{card.title}, %{board.title}, %{list.title} kumbe %{swimlane.title}. Engetela |urlencode eka mfungho lowu yimelaka nkoka lowu cincaka leswaku wu tirhisiwa tani hi pharamitara ya URL, xikombiso %{value|urlencode}."
 }

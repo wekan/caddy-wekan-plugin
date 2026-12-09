@@ -2084,5 +2084,8 @@
   "showSum-field-on-list": "Toplan alan sayısını listenin üstünde göster",
   "sum-of-number-fields": "Listenin üst kısmında gösterilen sayısal özel alanların toplamı",
   "date-range-of-fields": "Listenin üstünde gösterilmek üzere işaretlenmiş tarih türündeki özel alanların tarih aralığı",
-  "custom-field-currency-option": "Para birimi kodu"
+  "custom-field-currency-option": "Para birimi kodu",
+  "custom-field-stringtemplate-format": "Biçim (yer tutucu olarak %{value} kullanın)",
+  "custom-field-stringtemplate-separator": "Ayırıcı (boşluk için &#32; veya &nbsp; kullanın)",
+  "custom-field-stringtemplate-context-hint": "%{card.title}, %{board.title}, %{list.title} veya %{swimlane.title} kullanın. URL parametresi için değişkene |urlencode ekleyin; örneğin %{value|urlencode}."
 }

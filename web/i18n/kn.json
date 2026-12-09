@@ -2084,5 +2084,8 @@
   "showSum-field-on-list": "ಪಟ್ಟಿಯ ಮೇಲ್ಭಾಗದಲ್ಲಿ ಕ್ಷೇತ್ರಗಳ ಮೊತ್ತ ತೋರಿಸಿ",
   "sum-of-number-fields": "ಪಟ್ಟಿಯ ಮೇಲ್ಭಾಗದಲ್ಲಿ ತೋರಿಸಲಾದ ಸಂಖ್ಯಾ ಕಸ್ಟಮ್ ಕ್ಷೇತ್ರಗಳ ಮೊತ್ತ",
   "date-range-of-fields": "ಪಟ್ಟಿಯ ಮೇಲ್ಭಾಗದಲ್ಲಿ ತೋರಿಸಲು ಗುರುತಿಸಲಾದ ದಿನಾಂಕ-ಪ್ರಕಾರದ ಕಸ್ಟಮ್ ಕ್ಷೇತ್ರಗಳ ದಿನಾಂಕ ವ್ಯಾಪ್ತಿ",
-  "custom-field-currency-option": "ಕರೆನ್ಸಿ ಕೋಡ್"
+  "custom-field-currency-option": "ಕರೆನ್ಸಿ ಕೋಡ್",
+  "custom-field-stringtemplate-format": "ಸ್ವರೂಪ (%{value} ಅನ್ನು ಪ್ಲೇಸ್‌ಹೋಲ್ಡರ್ ಆಗಿ ಬಳಸಿ)",
+  "custom-field-stringtemplate-separator": "ವಿಭಜಕ (ಸ್ಥಳಕ್ಕಾಗಿ &#32; ಅಥವಾ &nbsp; ಬಳಸಿ)",
+  "custom-field-stringtemplate-context-hint": "%{card.title}, %{board.title}, %{list.title} ಅಥವಾ %{swimlane.title} ಬಳಸಿ. URL ನಿಯತಾಂಕಕ್ಕಾಗಿ ಚರಕ್ಕೆ |urlencode ಸೇರಿಸಿ, ಉದಾಹರಣೆಗೆ %{value|urlencode}."
 }

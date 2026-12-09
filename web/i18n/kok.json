@@ -2084,5 +2084,8 @@
   "showSum-field-on-list": "वळेरीच्या माथ्यार क्षेत्रांची बेरीज दाखयात",
   "sum-of-number-fields": "यादिचे वयर दाखय्ता ती अंकीय स्वताकुशीक क्षेत्रांचें बेरीज",
   "date-range-of-fields": "वळेरेच्या वयर दाखोवपाक चिन्हांकित केल्ल्या तारीख सानुकूल क्षेत्रांची तारीख व्याप्ती",
-  "custom-field-currency-option": "चलन संकेत"
+  "custom-field-currency-option": "चलन संकेत",
+  "custom-field-stringtemplate-format": "स्वरूप (जागाधारक म्हणून %{value} वापरात)",
+  "custom-field-stringtemplate-separator": "विभाजक (सुवातेखातीर &#32; वा &nbsp; वापरात)",
+  "custom-field-stringtemplate-context-hint": "%{card.title}, %{board.title}, %{list.title} वा %{swimlane.title} वापरात. URL पॅरामीटराखातीर बदलपी मोलाच्या खुणेक |urlencode जोडात, देखीक %{value|urlencode}."
 }

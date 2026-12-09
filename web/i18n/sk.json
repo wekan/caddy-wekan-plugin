@@ -2084,5 +2084,8 @@
   "showSum-field-on-list": "Zobraziť súčet polí navrchu zoznamu",
   "sum-of-number-fields": "Súčet číselných vlastných polí zobrazených navrchu zoznamu",
   "date-range-of-fields": "Rozsah dátumov vlastných polí typu dátum označených na zobrazenie v hornej časti zoznamu",
-  "custom-field-currency-option": "Kód meny"
+  "custom-field-currency-option": "Kód meny",
+  "custom-field-stringtemplate-format": "Formát (použite %{value} ako zástupný symbol)",
+  "custom-field-stringtemplate-separator": "Oddeľovač (pre medzeru použite &#32; alebo &nbsp;)",
+  "custom-field-stringtemplate-context-hint": "Použite %{card.title}, %{board.title}, %{list.title} alebo %{swimlane.title}. Pre parameter URL pridajte k premennej |urlencode, napríklad %{value|urlencode}."
 }

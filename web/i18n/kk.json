@@ -2084,5 +2084,8 @@
   "showSum-field-on-list": "Өрістер қосындысын тізімнің жоғарғы жағында көрсету",
   "sum-of-number-fields": "Тізімнің жоғарғы жағында көрсетілетін сандық арнайы өрістердің қосындысы",
   "date-range-of-fields": "Тізімнің жоғарғы жағында көрсету үшін белгіленген күн түріндегі теңшелетін өрістердің күн аралығы",
-  "custom-field-currency-option": "Валюта коды"
+  "custom-field-currency-option": "Валюта коды",
+  "custom-field-stringtemplate-format": "Пішім (%{value} толтырғышын пайдаланыңыз)",
+  "custom-field-stringtemplate-separator": "Бөлгіш (бос орын үшін &#32; немесе &nbsp; пайдаланыңыз)",
+  "custom-field-stringtemplate-context-hint": "%{card.title}, %{board.title}, %{list.title} немесе %{swimlane.title} пайдаланыңыз. URL параметрі үшін айнымалыға |urlencode қосыңыз, мысалы %{value|urlencode}."
 }

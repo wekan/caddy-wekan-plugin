@@ -2084,5 +2084,8 @@
   "showSum-field-on-list": "Xicnexti tlaltin nechicoliztli tlacpac ipan tocatlahtolli",
   "sum-of-number-fields": "Tlapowalli in tlapouhcayotl in cencuiliztli inic panic monextia in tlatecpanaliztli",
   "date-range-of-fields": "Tonalli inauac tlanahuatilli neneuhqui tonalli tlen motlalia ic monextiz ipan tlacpac listatl",
-  "custom-field-currency-option": "Tomin machiyotl"
+  "custom-field-currency-option": "Tomin machiyotl",
+  "custom-field-stringtemplate-format": "Quen mochihua (xictequiti %{value} quen tlacahuililli)",
+  "custom-field-stringtemplate-separator": "Tlapantli (xictequiti &#32; noso &nbsp; ic ce tlacoyan)",
+  "custom-field-stringtemplate-context-hint": "Xictequiti %{card.title}, %{board.title}, %{list.title} anozo %{swimlane.title}. Xictlali |urlencode ipan machiyotl ipatca tlen huel mopatla, ic tictitlaniz ipan URL, iuhquin %{value|urlencode}."
 }

@@ -2084,5 +2084,8 @@
   "showSum-field-on-list": "Mostra 'a somma d'e campe ncopp'a lista",
   "sum-of-number-fields": "Somma d' 'e cambe numeriche pesunalizzate ammustate 'ncoppa a lista",
   "date-range-of-fields": "Ambito 'e date d' 'e campe personalizzate 'e data segnate pe' fà vedé ncoppa â lista",
-  "custom-field-currency-option": "Codece Valuta"
+  "custom-field-currency-option": "Codece Valuta",
+  "custom-field-stringtemplate-format": "Formato (usa %{value} comme segnaposto)",
+  "custom-field-stringtemplate-separator": "Separatore (usa &#32; o &nbsp; pe uno spazio)",
+  "custom-field-stringtemplate-context-hint": "Ausa %{card.title}, %{board.title}, %{list.title} o %{swimlane.title}. Agghiunge |urlencode a na variabbile pe nu parametro URL, pe esempio %{value|urlencode}."
 }

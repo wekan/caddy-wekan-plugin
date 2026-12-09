@@ -2084,5 +2084,8 @@
   "showSum-field-on-list": "Montre total chan yo anlè lis la",
   "sum-of-number-fields": "Sòm valè chan pèsonalize nimerik ki make pou parèt anlè lis la",
   "date-range-of-fields": "Ranje dat pou chan pèsonalize dat ki make pou parèt anlè lis la",
-  "custom-field-currency-option": "Kòd lajan"
+  "custom-field-currency-option": "Kòd lajan",
+  "custom-field-stringtemplate-format": "Fòma (itilize %{value} kòm espas rezève)",
+  "custom-field-stringtemplate-separator": "Separatè (itilize &#32; oswa &nbsp; pou yon espas)",
+  "custom-field-stringtemplate-context-hint": "Itilize %{card.title}, %{board.title}, %{list.title} oswa %{swimlane.title}. Ajoute |urlencode nan yon varyab pou yon paramèt URL, pa egzanp %{value|urlencode}."
 }

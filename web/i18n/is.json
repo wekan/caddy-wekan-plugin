@@ -2084,5 +2084,8 @@
   "showSum-field-on-list": "Sýna summu reita efst á lista",
   "sum-of-number-fields": "Summa talnasérsviða sem birt eru efst á listanum",
   "date-range-of-fields": "Dagsetningarbil sérsniðinna dagsetningarreita sem eru merktir til að birtast efst á listanum",
-  "custom-field-currency-option": "Gjaldmiðilskóði"
+  "custom-field-currency-option": "Gjaldmiðilskóði",
+  "custom-field-stringtemplate-format": "Snið (notaðu %{value} sem staðgengil)",
+  "custom-field-stringtemplate-separator": "Aðgreinir (notaðu &#32; eða &nbsp; fyrir bil)",
+  "custom-field-stringtemplate-context-hint": "Notaðu %{card.title}, %{board.title}, %{list.title} eða %{swimlane.title}. Bættu |urlencode við breytu fyrir vefslóðarbreytu, til dæmis %{value|urlencode}."
 }

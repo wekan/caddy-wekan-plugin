@@ -2084,5 +2084,8 @@
   "showSum-field-on-list": "عرض مجموع الحقول أعلى القائمة",
   "sum-of-number-fields": "مجموع الحقول الرقمية المخصصة الظاهرة أعلى القائمة",
   "date-range-of-fields": "نطاق تاريخ الحقول المخصصة من نوع التاريخ المحددة للعرض أعلى القائمة",
-  "custom-field-currency-option": "رمز العملة"
+  "custom-field-currency-option": "رمز العملة",
+  "custom-field-stringtemplate-format": "التنسيق (استخدم %{value} كعنصر نائب)",
+  "custom-field-stringtemplate-separator": "الفاصل (استخدم &#32; أو &nbsp; للمسافة)",
+  "custom-field-stringtemplate-context-hint": "استخدم %{card.title} أو %{board.title} أو %{list.title} أو %{swimlane.title}. أضف |urlencode إلى المتغير لاستخدامه كمعامل في عنوان URL، مثل %{value|urlencode}."
 }

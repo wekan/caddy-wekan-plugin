@@ -2084,5 +2084,8 @@
   "showSum-field-on-list": "यादीच्या शीर्षस्थानी क्षेत्रांची बेरीज दाखवा",
   "sum-of-number-fields": "यादीच्या वरच्या बाजूला दर्शवलेल्या संख्यात्मक सानुकूल फील्डांची बेरीज",
   "date-range-of-fields": "यादीच्या शीर्षस्थानी दाखवण्यासाठी चिन्हांकित केलेल्या तारीख-प्रकारच्या सानुकूल फील्डची तारीख श्रेणी",
-  "custom-field-currency-option": "चलन कोड"
+  "custom-field-currency-option": "चलन कोड",
+  "custom-field-stringtemplate-format": "स्वरूप (%{value} प्लेसहोल्डर म्हणून वापरा)",
+  "custom-field-stringtemplate-separator": "विभाजक (जागेसाठी &#32; किंवा &nbsp; वापरा)",
+  "custom-field-stringtemplate-context-hint": "%{card.title}, %{board.title}, %{list.title} किंवा %{swimlane.title} वापरा. URL पॅरामीटरसाठी चलाला |urlencode जोडा, उदाहरणार्थ %{value|urlencode}."
 }

@@ -2084,5 +2084,8 @@
   "showSum-field-on-list": "Näytä kenttien summa listan yläosassa",
   "sum-of-number-fields": "Listan yläreunassa näytettävien numeeristen mukautettujen kenttien summa",
   "date-range-of-fields": "Luettelon yläosassa näytettäväksi merkittyjen päivämäärätyyppisten mukautettujen kenttien päivämääräväli",
-  "custom-field-currency-option": "Valuutta koodi"
+  "custom-field-currency-option": "Valuutta koodi",
+  "custom-field-stringtemplate-format": "Muoto (käytä %{value} paikanpitäjänä)",
+  "custom-field-stringtemplate-separator": "Erotin (käytä &#32; tai &nbsp; välilyöntinä)",
+  "custom-field-stringtemplate-context-hint": "Käytä muuttujia %{card.title}, %{board.title}, %{list.title} tai %{swimlane.title}. Lisää URL-parametrina käytettävään muuttujaan |urlencode, esimerkiksi %{value|urlencode}."
 }

@@ -2084,5 +2084,8 @@
   "showSum-field-on-list": "uñachtʼayaña sum -na fields ukana top -na lista",
   "sum-of-number-fields": "Listaru patanxaru uñstayat jakhu jakhu yaticha uñstayanaka jakhuparinaka",
   "date-range-of-fields": "Urunakan ampara amparanakan jaya lista patxaru uñacht'ayañataki chimpuntata",
-  "custom-field-currency-option": "Qullqin chimpupa"
+  "custom-field-currency-option": "Qullqin chimpupa",
+  "custom-field-stringtemplate-format": "Wakichawi (%{value} lantiri chimpjam apnaqaña)",
+  "custom-field-stringtemplate-separator": "Separator (use &#32; jan ukax &nbsp; for a space)",
+  "custom-field-stringtemplate-context-hint": "%{card.title}, %{board.title}, %{list.title} jan ukax %{swimlane.title} apnaqam. URL parametrutaki mayjt'ir chanin chimpujaru |urlencode yapxatam, sañäni %{value|urlencode}."
 }

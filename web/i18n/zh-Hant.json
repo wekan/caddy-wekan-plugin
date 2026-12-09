@@ -2084,5 +2084,8 @@
   "showSum-field-on-list": "在清單頂端顯示欄位總合",
   "sum-of-number-fields": "標記為「顯示於清單頂端」的自訂欄位數量總和",
   "date-range-of-fields": "標記為「顯示在清單頂端」的日期自訂欄位的日期範圍",
-  "custom-field-currency-option": "貨幣代碼"
+  "custom-field-currency-option": "貨幣代碼",
+  "custom-field-stringtemplate-format": "格式 (使用 %{value} 作為佔位符)",
+  "custom-field-stringtemplate-separator": "分隔字串（使用 &#32; 或 &nbsp; 表示空格）",
+  "custom-field-stringtemplate-context-hint": "使用 %{card.title}、%{board.title}、%{list.title} 或 %{swimlane.title}。若要將變數用作網址參數，請加上 |urlencode，例如 %{value|urlencode}。"
 }

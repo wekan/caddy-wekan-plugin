@@ -2084,5 +2084,8 @@
   "showSum-field-on-list": "Näita väljade summat nimekirja ülaosas",
   "sum-of-number-fields": "Loendi ülaosas kuvatavate arvuliste kohandatud väljade summa",
   "date-range-of-fields": "Loendi ülaosas kuvamiseks märgitud kuupäevatüüpi kohandatud väljade kuupäevavahemik",
-  "custom-field-currency-option": "Valuuta kood"
+  "custom-field-currency-option": "Valuuta kood",
+  "custom-field-stringtemplate-format": "Formaat (kasutage %{value} paigutuskohana)",
+  "custom-field-stringtemplate-separator": "Eraldaja (kasutage &#32; või &nbsp; tühiku jaoks)",
+  "custom-field-stringtemplate-context-hint": "Kasuta %{card.title}, %{board.title}, %{list.title} või %{swimlane.title}. URL-i parameetri jaoks lisa muutujale |urlencode, näiteks %{value|urlencode}."
 }

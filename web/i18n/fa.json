@@ -2084,5 +2084,8 @@
   "showSum-field-on-list": "نمایش مجموع فیلدها در بالای لیست",
   "sum-of-number-fields": "مجموع فیلدهای عددی سفارشی نمایش‌داده‌شده در بالای فهرست",
   "date-range-of-fields": "بازهٔ تاریخ فیلدهای سفارشی از نوع تاریخ که برای نمایش در بالای فهرست علامت‌گذاری شده‌اند",
-  "custom-field-currency-option": "کد واحد پولی"
+  "custom-field-currency-option": "کد واحد پولی",
+  "custom-field-stringtemplate-format": "قالب (از %{value} به‌عنوان جایگزین استفاده کنید)",
+  "custom-field-stringtemplate-separator": "جداکننده (برای فاصله از &#32; یا &nbsp; استفاده کنید)",
+  "custom-field-stringtemplate-context-hint": "از %{card.title}، %{board.title}، %{list.title} یا %{swimlane.title} استفاده کنید. برای پارامتر نشانی URL، به متغیر |urlencode اضافه کنید؛ مانند %{value|urlencode}."
 }

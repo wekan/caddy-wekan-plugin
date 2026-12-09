@@ -2084,5 +2084,8 @@
   "showSum-field-on-list": "کۆی خانەکان لە سەرەوەی لیست پیشان بدە",
   "sum-of-number-fields": "کۆی خانە ژمارەییە دیاریکراوەکان کە لە سەرووی لیستەکەدا نیشان دەدرێن",
   "date-range-of-fields": "مەودای بەروار بۆ خانە تایبەتییەکانی بەروار کە نیشانە کراون بۆ پیشاندان لە سەرەوەی لیستەکە",
-  "custom-field-currency-option": "کۆدی دراو"
+  "custom-field-currency-option": "کۆدی دراو",
+  "custom-field-stringtemplate-format": "شێواز (%{value} وەک جێگرەوە بەکاربهێنە)",
+  "custom-field-stringtemplate-separator": "جیاکەرەوە (&#32; یان &nbsp; بۆ بۆشایی بەکاربهێنە)",
+  "custom-field-stringtemplate-context-hint": "%{card.title}، %{board.title}، %{list.title} یان %{swimlane.title} بەکاربهێنە. بۆ پارامەتەرێکی URL، |urlencode زیاد بکە بۆ گۆڕاوێک، بۆ نموونە %{value|urlencode}."
 }

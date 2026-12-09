@@ -2084,5 +2084,8 @@
   "showSum-field-on-list": "Bonisa isixa semihlaba phezulu kuluhlu",
   "sum-of-number-fields": "Isamba samabala amanani azenzelweyo aboniswa phezulu koluhlu",
   "date-range-of-fields": "Uluhlu lomhla lwamacandelo aziqhelanisayo ohlobo lomhla aphawulelwe ukuboniswa phezulu koluhlu",
-  "custom-field-currency-option": "Ikhowudi yemali"
+  "custom-field-currency-option": "Ikhowudi yemali",
+  "custom-field-stringtemplate-format": "Ubume (sebenzisa i-%{value} njengesibambi-ndawo)",
+  "custom-field-stringtemplate-separator": "Umahluli (sebenzisa &#32; okanye &nbsp; kwisithuba)",
+  "custom-field-stringtemplate-context-hint": "Sebenzisa %{card.title}, %{board.title}, %{list.title} okanye %{swimlane.title}. Yongeza |urlencode kokuguquguqukayo ukuze kusetyenziswe njengepharamitha ye-URL, umzekelo %{value|urlencode}."
 }

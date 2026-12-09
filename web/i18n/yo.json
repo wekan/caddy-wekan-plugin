@@ -2084,5 +2084,8 @@
   "showSum-field-on-list": "Ṣe afihan apao awọn aaye ni oke akojọ",
   "sum-of-number-fields": "Àpapọ̀ àwọn àyè nọ́mbà àkànṣe tí a fihàn ní òkè àkọsílẹ̀",
   "date-range-of-fields": "Àkókò ọjọ́ ti àwọn pápá aṣàmúlò ọjọ́ tí a sàmì sí láti fi hàn lókè àkọsílẹ̀",
-  "custom-field-currency-option": "Owo koodu"
+  "custom-field-currency-option": "Owo koodu",
+  "custom-field-stringtemplate-format": "Ọna kika (lo %{value} bi oniduro)",
+  "custom-field-stringtemplate-separator": "Iyapa (lo tabi  fun aaye kan)",
+  "custom-field-stringtemplate-context-hint": "Lo %{card.title}, %{board.title}, %{list.title} tàbí %{swimlane.title}. Fi |urlencode kún oníyípadà fún pàràmítà URL, fún àpẹẹrẹ %{value|urlencode}."
 }

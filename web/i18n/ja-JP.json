@@ -2084,5 +2084,8 @@
   "showSum-field-on-list": "リストの先頭にフィールドの合計を表示",
   "sum-of-number-fields": "リストの上部に表示される数値カスタムフィールドの合計",
   "date-range-of-fields": "リストの上部に表示するようマークされた日付型カスタムフィールドの日付範囲",
-  "custom-field-currency-option": "通貨コード"
+  "custom-field-currency-option": "通貨コード",
+  "custom-field-stringtemplate-format": "書式（%{value}をプレースホルダーとして使用）",
+  "custom-field-stringtemplate-separator": "セパレーター（&#32; または &nbsp; は空白として使用）",
+  "custom-field-stringtemplate-context-hint": "%{card.title}、%{board.title}、%{list.title}、%{swimlane.title} を使用できます。URL パラメーターに使う変数には |urlencode を追加してください。例: %{value|urlencode}。"
 }

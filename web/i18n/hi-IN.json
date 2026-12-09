@@ -2084,5 +2084,8 @@
   "showSum-field-on-list": "सूची के शीर्ष पर फ़ील्ड का योग दिखाएँ",
   "sum-of-number-fields": "सूची के ऊपर दिखाए गए संख्यात्मक कस्टम फ़ील्ड का योग",
   "date-range-of-fields": "सूची के शीर्ष पर दिखाने के लिए चिह्नित दिनांक-प्रकार के कस्टम फ़ील्ड की दिनांक सीमा",
-  "custom-field-currency-option": "मुद्रा संहिता"
+  "custom-field-currency-option": "मुद्रा संहिता",
+  "custom-field-stringtemplate-format": "प्रारूप (प्लेसहोल्डर के रूप में %{value} का उपयोग करें)",
+  "custom-field-stringtemplate-separator": "विभाजक (रिक्त स्थान के लिए &#32; या &nbsp; का उपयोग करें)",
+  "custom-field-stringtemplate-context-hint": "%{card.title}, %{board.title}, %{list.title} या %{swimlane.title} उपयोग करें। URL पैरामीटर के लिए चर में |urlencode जोड़ें, जैसे %{value|urlencode}।"
 }

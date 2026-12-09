@@ -2084,5 +2084,8 @@
   "showSum-field-on-list": "Ipakita an sumada han mga field ha igbaw han lista",
   "sum-of-number-fields": "Kabug-osan han mga pasadya nga kahon han numero nga ginmarkahan nga ipakita ha igbaw han lista",
   "date-range-of-fields": "Sakop han mga petsa han pasadya nga mga field han petsa nga gintigamnan nga ipakita ha igbaw han lista",
-  "custom-field-currency-option": "Kodigo han Kwarta"
+  "custom-field-currency-option": "Kodigo han Kwarta",
+  "custom-field-stringtemplate-format": "Pormat (gamita an %{value} bilang placeholder)",
+  "custom-field-stringtemplate-separator": "Separador (gamita an &#32; o &nbsp; para ha espasyo)",
+  "custom-field-stringtemplate-context-hint": "Gamita an %{card.title}, %{board.title}, %{list.title} o %{swimlane.title}. Idugang an |urlencode ha usa nga baryabol para magamit sugad nga parametro han URL, pananglitan %{value|urlencode}."
 }

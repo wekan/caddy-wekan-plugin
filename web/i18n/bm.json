@@ -2084,5 +2084,8 @@
   "showSum-field-on-list": "Forobaw lajɛlen jira lisiti sanfɛ",
   "sum-of-number-fields": "Jatebilenw sɛgɛsɛgɛli minnu bɛ jira liste kunna sɔrɔ jɔ",
   "date-range-of-fields": "Don yɔrɔ kelen kelenw waati janya minnu sigilen bɛ ka jira lisi sanfɛ",
-  "custom-field-currency-option": "Wari sugu kɔdi"
+  "custom-field-currency-option": "Wari sugu kɔdi",
+  "custom-field-stringtemplate-format": "Cogoya (%{value} kɛ i n'a fɔ hakɛ yɔrɔ)",
+  "custom-field-stringtemplate-separator": "Faranfansila (&#32; walima &nbsp; kɛ yɔrɔlakolon kama)",
+  "custom-field-stringtemplate-context-hint": "%{card.title}, %{board.title}, %{list.title} walima %{swimlane.title} kɛ. |urlencode fara taamasiyɛn kan min bɛ nafa yɛlɛmali nɔ ta, walasa ka a kɛ URL paramɛtɛri ye, misali la %{value|urlencode}."
 }

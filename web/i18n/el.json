@@ -2084,5 +2084,8 @@
   "showSum-field-on-list": "Εμφάνιση αθροίσματος πεδίων στην κορυφή της λίστας",
   "sum-of-number-fields": "Άθροισμα αριθμητικών προσαρμοσμένων πεδίων που εμφανίζονται στην κορυφή της λίστας",
   "date-range-of-fields": "Εύρος ημερομηνιών των προσαρμοσμένων πεδίων τύπου ημερομηνίας που έχουν επισημανθεί για εμφάνιση στην κορυφή της λίστας",
-  "custom-field-currency-option": "Κωδικός Νομίσματος"
+  "custom-field-currency-option": "Κωδικός Νομίσματος",
+  "custom-field-stringtemplate-format": "Μορφή (χρησιμοποιήστε %{value} ως δείκτη θέσης)",
+  "custom-field-stringtemplate-separator": "Διαχωριστικό (χρησιμοποιήστε &#32; ή &nbsp; για κενό)",
+  "custom-field-stringtemplate-context-hint": "Χρησιμοποιήστε %{card.title}, %{board.title}, %{list.title} ή %{swimlane.title}. Προσθέστε |urlencode σε μια μεταβλητή για παράμετρο URL, για παράδειγμα %{value|urlencode}."
 }

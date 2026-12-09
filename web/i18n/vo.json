@@ -2084,5 +2084,8 @@
   "showSum-field-on-list": "Jonön kobonumi felas pö löp liseda",
   "sum-of-number-fields": "Sum felas numik lönik, kels pemalons ad pajonön sumo liseda",
   "date-range-of-fields": "Vüdäts felas dätik lönik, kels pemalons ad pajonön sumo liseda",
-  "custom-field-currency-option": "Kot mona"
+  "custom-field-currency-option": "Kot mona",
+  "custom-field-stringtemplate-format": "Fomät (gebolös %{value} äs pladamal)",
+  "custom-field-stringtemplate-separator": "Mal teila (gebön &#32; u &nbsp; pro spad)",
+  "custom-field-stringtemplate-context-hint": "Gebolöd %{card.title}, %{board.title}, %{list.title} u %{swimlane.title}. Lüükolöd |urlencode male pro völad votovik ad sedön völadi medü URL, samo %{value|urlencode}."
 }

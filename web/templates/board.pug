@@ -1009,6 +1009,14 @@
                           option(value="{{.ID}}", selected) {{.Name}}
                         else
                           option(value="{{.ID}}") {{.Name}}
+                if eq .Type "stringtemplate"
+                  label
+                    | {{t $.L "custom-field-stringtemplate-format"}}
+                    input(type="text", data-template-setting="stringtemplateFormat", value="{{.TemplateFormat}}", maxlength="8192")
+                  p.quiet {{t $.L "custom-field-stringtemplate-context-hint"}}
+                  label
+                    | {{t $.L "custom-field-stringtemplate-separator"}}
+                    input(type="text", data-template-setting="stringtemplateSeparator", value="{{.TemplateSeparator}}", maxlength="8192")
                 label
                   if .ShowOnMinicard
                     input(type="checkbox", name="showOnCard", checked)

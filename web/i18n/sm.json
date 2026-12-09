@@ -2084,5 +2084,8 @@
   "showSum-field-on-list": "Faaali le aofaiga o fanua i le pito i luga o le lisi",
   "sum-of-number-fields": "Aofaiga o vaega fa'apitoa numera o lo'o fa'aalia i le pito i luga o le lisi",
   "date-range-of-fields": "Va o aso mo fanua faapitoa aso ua faailogaina e faaali i le pito i luga o le lisi",
-  "custom-field-currency-option": "Faailoga o Tupe"
+  "custom-field-currency-option": "Faailoga o Tupe",
+  "custom-field-stringtemplate-format": "Faatulagaga (faaaoga %{value} e fai ma mea suitulaga)",
+  "custom-field-stringtemplate-separator": "Tuueseese (faaaoga &#32; po o &nbsp; mo se avanoa)",
+  "custom-field-stringtemplate-context-hint": "Faaaoga %{card.title}, %{board.title}, %{list.title} po o %{swimlane.title}. Faaopoopo |urlencode i se fesuiaiga e faaaogā e fai ma tapulaa URL, mo se faataitaiga %{value|urlencode}."
 }

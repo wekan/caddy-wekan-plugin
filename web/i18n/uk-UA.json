@@ -2085,5 +2085,8 @@
   "showSum-field-on-list": "Показати суму полів у верхній частині списку",
   "sum-of-number-fields": "Сума числових користувацьких полів, показаних угорі списку",
   "date-range-of-fields": "Діапазон дат користувацьких полів типу «дата», позначених для показу у верхній частині списку",
-  "custom-field-currency-option": "Код валюти"
+  "custom-field-currency-option": "Код валюти",
+  "custom-field-stringtemplate-format": "Формат (використовуйте %{value} як заповнювач)",
+  "custom-field-stringtemplate-separator": "Роздільник (використовуйте або   для пробілу)",
+  "custom-field-stringtemplate-context-hint": "Використовуйте %{card.title}, %{board.title}, %{list.title} або %{swimlane.title}. Для параметра URL додайте до змінної |urlencode, наприклад %{value|urlencode}."
 }

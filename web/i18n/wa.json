@@ -2084,5 +2084,8 @@
   "showSum-field-on-list": "Mostrer l' some des tchamps al copete del djivêye",
   "sum-of-number-fields": "Sômme des tchamps limerikes da vosse mostrés å dzeu del djivêye",
   "date-range-of-fields": "Sicåle di dates des tchamps da vosse a l' date, metous po esse håynés å dzeu del djivêye",
-  "custom-field-currency-option": "Côde del manoye"
+  "custom-field-currency-option": "Côde del manoye",
+  "custom-field-stringtemplate-format": "Format (eployî %{value} come tchamp a rimpli)",
+  "custom-field-stringtemplate-separator": "Separateu (eployî &#32; ou &nbsp; po èn espåce)",
+  "custom-field-stringtemplate-context-hint": "Eployîz %{card.title}, %{board.title}, %{list.title} ou %{swimlane.title}. Radjoutez |urlencode a ene variåbe po on paramete d' URL, metans %{value|urlencode}."
 }

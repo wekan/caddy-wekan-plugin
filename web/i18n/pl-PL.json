@@ -2084,5 +2084,8 @@
   "showSum-field-on-list": "Pokaż sumę pól na górze listy",
   "sum-of-number-fields": "Suma liczbowych pól niestandardowych wyświetlanych na górze listy",
   "date-range-of-fields": "Zakres dat niestandardowych pól typu data oznaczonych do wyświetlania na górze listy",
-  "custom-field-currency-option": "Kod waluty"
+  "custom-field-currency-option": "Kod waluty",
+  "custom-field-stringtemplate-format": "Format (wstaw %{value} w miejsce zmiennych)",
+  "custom-field-stringtemplate-separator": "Separator (użyj &#32; lub &nbsp; jako odstępu)",
+  "custom-field-stringtemplate-context-hint": "Użyj %{card.title}, %{board.title}, %{list.title} lub %{swimlane.title}. Dla parametru adresu URL dodaj |urlencode do zmiennej, np. %{value|urlencode}."
 }

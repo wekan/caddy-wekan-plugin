@@ -2084,5 +2084,8 @@
   "showSum-field-on-list": "ලැයිස්තුවේ ඉහළින් ක්ෂේත්‍රවල එකතුව පෙන්වන්න",
   "sum-of-number-fields": "ලැයිස්තුවේ ඉහළින් පෙන්වන සංඛ්‍යාත්මක අභිරුචි ක්ෂේත්‍රවල එකතුව",
   "date-range-of-fields": "ලැයිස්තුවේ ඉහළින් පෙන්වීමට සලකුණු කර ඇති දින-වර්ගයේ අභිරුචි ක්ෂේත්‍රවල දින පරාසය",
-  "custom-field-currency-option": "මුදල් කේතය"
+  "custom-field-currency-option": "මුදල් කේතය",
+  "custom-field-stringtemplate-format": "ආකෘතිය (`%{value}` ස්ථානධාරකය ලෙස භාවිත කරන්න)",
+  "custom-field-stringtemplate-separator": "වෙන්කාරකය (හිස්තැනක් සඳහා &#32; හෝ &nbsp; භාවිත කරන්න)",
+  "custom-field-stringtemplate-context-hint": "%{card.title}, %{board.title}, %{list.title} හෝ %{swimlane.title} භාවිත කරන්න. URL පරාමිතියක් සඳහා විචල්‍යයට |urlencode එක් කරන්න, උදාහරණයක් ලෙස %{value|urlencode}."
 }
