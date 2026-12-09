@@ -154,6 +154,33 @@ func TestHistoryView(t *testing.T) {
 	if card["description"] != "First text" {
 		t.Errorf("restored: %v", card["description"])
 	}
+	for _, field := range []string{"requesters", "assigners"} {
+		cards := w.db.Collection("cards")
+		filter := bson.M{"_id": rb.Card}
+		clear := bson.M{"$set": bson.M{field: bson.A{}}}
+		if _, err := cards.UpdateOne(ctx, filter, clear); err != nil {
+			t.Fatal(err)
+		}
+		if err := w.s.updateRecorded(ctx, ann.ID, "card", rb.Card, bson.M{"$set": bson.M{field: bson.A{ann.ID}}}); err != nil {
+			t.Fatal(err)
+		}
+		var change bson.M
+		if err := w.db.Collection("changeHistory").FindOne(ctx, bson.M{
+			"boardId": rb.ID, "entityId": rb.Card, "newContent.field": field,
+		}).Decode(&change); err != nil {
+			t.Fatal(err)
+		}
+		if _, err := cards.UpdateOne(ctx, filter, clear); err != nil {
+			t.Fatal(err)
+		}
+		res, _ := post(t, c, page+"/restore", url.Values{"id": {docString(change, "_id")}})
+		if res.StatusCode != http.StatusSeeOther {
+			t.Fatalf("restore %s: %d", field, res.StatusCode)
+		}
+		if count, err := cards.CountDocuments(ctx, bson.M{"_id": rb.Card, field: ann.ID}); err != nil || count != 1 {
+			t.Fatalf("restore %s: matching cards %d, error %v", field, count, err)
+		}
+	}
 	// Negative: somebody not on the board, and a card of another board.
 	ec := w.client(t)
 	body(t, w.signIn(t, ec, "eve", "pw"))
