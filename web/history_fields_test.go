@@ -699,8 +699,12 @@ func TestHistorySelectorKeepsOnlyScalarComparisons(t *testing.T) {
 	filter := bson.M{"_id": eq("card1"), "boardId": "board1", "text": bson.M{"$ne": "old text"}, "deletedAt": nil,
 		"isFinished": bson.M{"$ne": true}, "archiveCascadePending": nil, "parentId": "parent", "parentIds.1": nil,
 		"dateLastActivity": bson.M{"$lt": time.Date(2026, 12, 1, 0, 0, 0, 0, time.UTC)}}
+	want := bson.M{"_id": eq("card1"), "boardId": eq("board1"), "text": bson.M{"$ne": "old text"},
+		"deletedAt": bson.M{"$eq": nil}, "isFinished": bson.M{"$ne": true},
+		"archiveCascadePending": bson.M{"$eq": nil}, "parentId": eq("parent"), "parentIds.1": bson.M{"$eq": nil},
+		"dateLastActivity": filter["dateLastActivity"]}
 	safe, err := historySelector(filter)
-	if err != nil || !reflect.DeepEqual(safe, filter) {
+	if err != nil || !reflect.DeepEqual(safe, want) {
 		t.Fatalf("ordinary selector changed: %#v, %v", safe, err)
 	}
 	for _, invalid := range []bson.M{

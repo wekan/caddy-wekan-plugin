@@ -455,7 +455,7 @@ func historySelector(filter bson.M) (bson.M, error) {
 		if !valid {
 			return nil, fmt.Errorf("unsupported history selector value")
 		}
-		out[key] = scalar
+		out[key] = bson.M{"$eq": scalar}
 	}
 	if len(out) != len(filter) {
 		return nil, fmt.Errorf("unsupported history selector field")
