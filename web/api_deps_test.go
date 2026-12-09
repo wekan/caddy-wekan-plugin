@@ -2,6 +2,7 @@ package web
 
 import (
 	"context"
+	"encoding/json"
 	"testing"
 
 	"go.mongodb.org/mongo-driver/v2/bson"
@@ -46,6 +47,9 @@ func TestRESTDependencies(t *testing.T) {
 			t.Fatalf("negative: %s: %d", bad, code)
 		}
 	}
+	if code := call(t, "PUT", base+"/"+c2.ID, a, `{"color":"#ff0000","type":"fixes"}`, nil); code != 200 {
+		t.Fatalf("no-op edit: %d", code)
+	}
 	// A non-member, a read-only member: no; an assigned-only member: only between
 	// cards assigned to them.
 	if code := call(t, "POST", base, bt, `{"cardId":"`+c2.ID+`"}`, nil); code != 403 {
@@ -62,6 +66,43 @@ func TestRESTDependencies(t *testing.T) {
 	_, _ = w.db.Collection("cards").UpdateOne(context.Background(), bson.M{"_id": b.Card}, bson.M{"$set": bson.M{"assignees": []string{bob.ID}}})
 	if code := call(t, "DELETE", base+"/"+c2.ID, bt, "", nil); code != 200 || len(deps()) != 0 {
 		t.Fatalf("an assigned-only member on their own card: %d", code)
+	}
+	decodeSnapshot := func(value any) []dependency {
+		t.Helper()
+		data, err := json.Marshal(value)
+		if err != nil {
+			t.Fatal(err)
+		}
+		var dependencies []dependency
+		if err := json.Unmarshal(data, &dependencies); err != nil {
+			t.Fatal(err)
+		}
+		return dependencies
+	}
+	counts := map[string]int{}
+	for _, row := range historyRows(t, w, b.ID) {
+		if row["entityId"] != b.Card || row["group"] != "dependencies" {
+			continue
+		}
+		kind := docString(row, "changeType")
+		counts[kind]++
+		previous, _ := row["previousContent"].(map[string]any)
+		next, _ := row["newContent"].(map[string]any)
+		before := decodeSnapshot(previous["value"])
+		after := decodeSnapshot(next["value"])
+		switch kind {
+		case "added":
+			if len(before) != 0 || len(after) != 1 || after[0] != (dependency{c2.ID, "blocks", "#2196f3", "lock"}) {
+				t.Errorf("added History: %v → %v", before, after)
+			}
+		case "removed":
+			if len(before) != 1 || before[0] != (dependency{c2.ID, "fixes", "#ff0000", "lock"}) || len(after) != 0 {
+				t.Errorf("removed History: %v → %v", before, after)
+			}
+		}
+	}
+	if len(counts) != 3 || counts["added"] != 1 || counts["edited"] != 2 || counts["removed"] != 1 {
+		t.Errorf("dependency History changes: %v", counts)
 	}
 	if code := call(t, "GET", base, "", "", nil); code != 401 {
 		t.Fatalf("negative: no token: %d", code)
