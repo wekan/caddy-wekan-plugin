@@ -45,16 +45,23 @@ const (
 )
 
 var thumbnailTypes = map[string]bool{"image/png": true, "image/jpeg": true, "image/pjpeg": true, "image/gif": true,
-	"image/webp": true, "image/bmp": true, "image/vnd.wap.wbmp": true, "image/tiff": true, "image/x-icon": true, "image/vnd.microsoft.icon": true, "image/qoi": true, "image/x-qoi": true,
+	"image/webp": true, "image/bmp": true, "image/vnd.wap.wbmp": true, "image/tiff": true, "image/x-icon": true, "image/vnd.microsoft.icon": true, "image/qoi": true, "image/x-qoi": true, "image/farbfeld": true, "image/x-farbfeld": true,
 	"image/x-portable-anymap": true, "image/x-portable-arbitrarymap": true, "image/x-portable-bitmap": true, "image/x-portable-graymap": true, "image/x-portable-pixmap": true, "image/x-tga": true, "image/x-targa": true, "image/x-pcx": true, "image/pcx": true, "image/vnd.zbrush.pcx": true}
 
 var thumbnailExtensions = map[string]bool{"png": true, "jpg": true, "jpeg": true, "jpe": true, "jfif": true, "gif": true,
-	"webp": true, "bmp": true, "wbmp": true, "tif": true, "tiff": true, "ico": true, "qoi": true, "pnm": true, "pam": true, "pbm": true, "pgm": true, "ppm": true, "tga": true, "pcx": true}
+	"webp": true, "bmp": true, "wbmp": true, "tif": true, "tiff": true, "ico": true, "qoi": true, "ff": true, "farbfeld": true, "pnm": true, "pam": true, "pbm": true, "pgm": true, "ppm": true, "tga": true, "pcx": true}
 
 // canThumbnail is WeKan's: a raster type, or a raster extension when there is
 // no type - here only the formats Weddy reads.
 func thumbnailMIME(a *Attachment) string {
-	return strings.ToLower(strings.TrimSpace(strings.SplitN(a.Type, ";", 2)[0]))
+	typ := strings.ToLower(strings.TrimSpace(strings.SplitN(a.Type, ";", 2)[0]))
+	if typ == "application/octet-stream" {
+		switch strings.ToLower(filepath.Ext(a.Name)) {
+		case ".ff", ".farbfeld":
+			return "image/farbfeld"
+		}
+	}
+	return typ
 }
 
 func canThumbnail(a *Attachment) bool {
@@ -239,6 +246,8 @@ func makeThumbnail(r io.Reader, formatHint string) ([]byte, string, error) {
 		src, err = decodeThumbnailIcon(data)
 	} else if bytes.HasPrefix(data, []byte("qoif")) {
 		src, err = decodeThumbnailQOI(data)
+	} else if bytes.HasPrefix(data, []byte("farbfeld")) {
+		src, err = decodeThumbnailFarbfeld(data)
 	} else if isThumbnailNetpbm(data) {
 		src, err = decodeThumbnailNetpbm(data)
 	} else {

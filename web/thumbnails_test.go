@@ -267,6 +267,26 @@ func TestQOIThumbnail(t *testing.T) {
 	}
 }
 
+const farbfeldSample = "farbfeld\x00\x00\x00\x01\x00\x00\x00\x01\xff\xff\x00\x00\x00\x00\x80\x80"
+
+func TestFarbfeldThumbnail(t *testing.T) {
+	src, err := decodeThumbnailFarbfeld([]byte(farbfeldSample))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got := src.At(0, 0); got != (color.NRGBA64{R: 65535, A: 0x8080}) {
+		t.Errorf("farbfeld RGBA sample: %v", got)
+	}
+	for _, data := range []string{
+		farbfeldSample[:len(farbfeldSample)-1], farbfeldSample + "extra",
+		farbfeldSample[:8] + "\xff\xff\xff\xff" + farbfeldSample[12:],
+	} {
+		if _, _, err := makeThumbnail(strings.NewReader(data), ""); err == nil {
+			t.Errorf("accepted malformed farbfeld: %x", data)
+		}
+	}
+}
+
 func TestWBMPThumbnail(t *testing.T) {
 	row := make([]byte, 17)
 	row[0], row[16] = 128, 128
@@ -543,6 +563,9 @@ func TestAttachmentThumbnails(t *testing.T) {
 	file("thIcon", "small.ico", "image/vnd.microsoft.icon", pngIcon(t, img(32, 16, true)))
 	file("thQOI", "sample.qoi", "image/qoi", qoiFixture(1, 0xff, 100, 200, 40, 128))
 	file("thPPM", "sample.ppm", "image/x-portable-pixmap", []byte("P6\n2 1\n255\n\xff\x00\x00\x00\x00\xff"))
+	file("thFarbfeld", "sample.ff", "image/x-farbfeld", []byte(farbfeldSample))
+	file("thFarbfeldSuffix", "sample.ff", "", []byte(farbfeldSample))
+	file("thFarbfeldBinary", "sample.farbfeld", "application/octet-stream", []byte(farbfeldSample))
 	file("thWBMP", "sample.wbmp", "image/vnd.wap.wbmp", []byte{0, 0, 2, 1, 128})
 	file("thWBMPSuffix", "sample.WBMP", "", []byte{0, 0, 2, 1, 128})
 	file("thPAM", "sample.pam", "image/x-portable-arbitrarymap", []byte(pamSample))
@@ -568,7 +591,7 @@ func TestAttachmentThumbnails(t *testing.T) {
 	for id, want := range map[string]struct {
 		typ  string
 		w, h int
-	}{"thAlpha": {"image/png", 512, 256}, "thPhoto": {"image/jpeg", 512, 384}, "thSmall": {"image/jpeg", 100, 100}, "thIcon": {"image/png", 32, 16}, "thQOI": {"image/png", 1, 1}, "thPPM": {"image/jpeg", 2, 1}, "thWBMP": {"image/jpeg", 2, 1}, "thWBMPSuffix": {"image/jpeg", 2, 1}, "thPAM": {"image/png", 2, 1}, "thPAMSuffix": {"image/png", 2, 1}, "thTarga": {"image/png", 1, 1}, "thTGASuffix": {"image/jpeg", 2, 1}, "thPCX": {"image/jpeg", 2, 1}, "thPCXSuffix": {"image/jpeg", 2, 1}, "thBitmapIcon": {"image/png", 2, 1}} {
+	}{"thAlpha": {"image/png", 512, 256}, "thPhoto": {"image/jpeg", 512, 384}, "thSmall": {"image/jpeg", 100, 100}, "thIcon": {"image/png", 32, 16}, "thQOI": {"image/png", 1, 1}, "thPPM": {"image/jpeg", 2, 1}, "thFarbfeld": {"image/png", 1, 1}, "thFarbfeldSuffix": {"image/png", 1, 1}, "thFarbfeldBinary": {"image/png", 1, 1}, "thWBMP": {"image/jpeg", 2, 1}, "thWBMPSuffix": {"image/jpeg", 2, 1}, "thPAM": {"image/png", 2, 1}, "thPAMSuffix": {"image/png", 2, 1}, "thTarga": {"image/png", 1, 1}, "thTGASuffix": {"image/jpeg", 2, 1}, "thPCX": {"image/jpeg", 2, 1}, "thPCXSuffix": {"image/jpeg", 2, 1}, "thBitmapIcon": {"image/png", 2, 1}} {
 		res, data := get(cl, id)
 		if res.StatusCode != 200 || res.Header.Get("Content-Type") != want.typ {
 			t.Errorf("%s: %d %s", id, res.StatusCode, res.Header.Get("Content-Type"))

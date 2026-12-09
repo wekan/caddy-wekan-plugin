@@ -189,6 +189,7 @@ func TestExcelExportThumbnailAttachments(t *testing.T) {
 	}{
 		{"alpha.pam", "image/x-portable-arbitrarymap", board.ID, []byte(pamSample)},
 		{"sample.WBMP", "", board.ID, []byte{0, 0, 2, 1, 128}},
+		{"sample.ff", "image/farbfeld", board.ID, []byte(farbfeldSample)},
 		{"broken.pam", "image/x-portable-arbitrarymap", board.ID, []byte("P7\nWIDTH 2\n")},
 		{"foreign.pam", "image/x-portable-arbitrarymap", "foreign", []byte(pamSample)},
 	} {
@@ -233,13 +234,13 @@ func TestExcelExportThumbnailAttachments(t *testing.T) {
 				continue
 			}
 			cfg, format, err := image.DecodeConfig(bytes.NewReader(mustUnzip(t, data, file.Name)))
-			if err != nil || cfg.Width != 2 || cfg.Height != 1 {
+			if err != nil || (cfg.Width != 1 && cfg.Width != 2) || cfg.Height != 1 {
 				t.Fatalf("preview %s: %v %v", file.Name, cfg, err)
 			}
 			formats[format]++
 		}
-		if len(formats) != 2 || formats["png"] != 1 || formats["jpeg"] != 1 {
-			t.Fatalf("%s: want 1 PNG and 1 JPEG preview, got %v", path, formats)
+		if len(formats) != 2 || formats["png"] != 2 || formats["jpeg"] != 1 {
+			t.Fatalf("%s: want 2 PNG and 1 JPEG previews, got %v", path, formats)
 		}
 	}
 }
