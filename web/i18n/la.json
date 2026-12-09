@@ -2078,5 +2078,7 @@
   "zoom-out": "Minue",
   "custom-field-card-kinds": "Tantum in his chartarum generibus (nullo notato: omnis charta):",
   "card-kind-story": "Fabula",
-  "card-kind-task": "Munus"
+  "card-kind-task": "Munus",
+  "cardKindPopup-title": "Genus chartae",
+  "card-kind-none": "Charta ordinaria"
 }

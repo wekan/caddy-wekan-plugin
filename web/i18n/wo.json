@@ -2078,5 +2078,7 @@
   "zoom-out": "Wàññi",
   "custom-field-card-kinds": "Ci xeeti karta yii rekk (dara tànnuwul: karta bu nekk):",
   "card-kind-story": "Léeb",
-  "card-kind-task": "Liggéey"
+  "card-kind-task": "Liggéey",
+  "cardKindPopup-title": "Xeetu karta",
+  "card-kind-none": "Karta bu nekk ni yeneen"
 }

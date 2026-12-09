@@ -2078,5 +2078,7 @@
   "zoom-out": "Impitica",
   "custom-field-card-kinds": "Petzi in custos tipos de carta (nudda marcadu: totu sas cartas):",
   "card-kind-story": "Istòria",
-  "card-kind-task": "Atividade"
+  "card-kind-task": "Atividade",
+  "cardKindPopup-title": "Tipu de carta",
+  "card-kind-none": "Carta normale"
 }

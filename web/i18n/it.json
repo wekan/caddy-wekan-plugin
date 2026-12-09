@@ -2078,5 +2078,7 @@
   "zoom-out": "Riduci",
   "custom-field-card-kinds": "Solo su questi tipi di scheda (nessuno selezionato: tutte le schede):",
   "card-kind-story": "Storia",
-  "card-kind-task": "Attività"
+  "card-kind-task": "Attività",
+  "cardKindPopup-title": "Tipo di scheda",
+  "card-kind-none": "Scheda ordinaria"
 }

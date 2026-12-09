@@ -150,11 +150,36 @@ func TestCardDetailsCustomFields(t *testing.T) {
 	if code := post(ann, "fnum", url.Values{"value": {"9"}}); code != http.StatusNotFound {
 		t.Errorf("a nonmatching card cannot change a hidden value: %d", code)
 	}
-	_, _ = w.db.Collection("cards").UpdateOne(ctx, bson.M{"_id": c.ID}, bson.M{"$set": bson.M{"cardKind": "story"}})
+	field("fstory", "Story summary", "text", 8, bson.M{"cardKinds": bson.A{"story"}})
+	setCardKind := func(cl *http.Client, kind string) int {
+		r, err := cl.PostForm(w.srv.URL+"/b/"+b.ID+"/cards/"+c.ID+"/kind", url.Values{"kind": {kind}})
+		if err != nil {
+			t.Fatal(err)
+		}
+		r.Body.Close()
+		return r.StatusCode
+	}
+	if !strings.Contains(scoped, `data-pop="card-kind"`) {
+		t.Error("card actions must offer a kind picker")
+	}
+	if code := setCardKind(ann, "unknown"); code != http.StatusBadRequest {
+		t.Errorf("unsupported card kind accepted: %d", code)
+	}
+	if code := setCardKind(ann, "story"); code != http.StatusSeeOther || value("fstory") != nil {
+		t.Fatalf("Story must add its matching field: %d %v", code, value("fstory"))
+	}
 	if _, story := get(t, ann, cardURL); !strings.Contains(story, `data-field="fnum"`) || value("fnum") != 3.5 {
 		t.Error("story card must show the original field value")
 	}
-	_, _ = w.db.Collection("cards").UpdateOne(ctx, bson.M{"_id": c.ID}, bson.M{"$unset": bson.M{"cardKind": ""}})
+	if code := setCardKind(ann, "task"); code != http.StatusSeeOther {
+		t.Fatalf("Task: %d", code)
+	}
+	if _, task := get(t, ann, cardURL); strings.Contains(task, `data-field="fnum"`) || value("fnum") != 3.5 {
+		t.Error("Task must hide the Story field and keep its value")
+	}
+	if code := setCardKind(ann, ""); code != http.StatusSeeOther {
+		t.Fatalf("clear kind: %d", code)
+	}
 	if code := setKinds(`[]`); code != http.StatusOK {
 		t.Fatalf("clearing the kind restriction: %d", code)
 	}
@@ -218,6 +243,9 @@ func TestCardDetailsCustomFields(t *testing.T) {
 	}
 	rob := w.client(t)
 	body(t, w.signIn(t, rob, "rob", "pw"))
+	if code := setCardKind(rob, "story"); code != http.StatusForbidden {
+		t.Errorf("reader changed the kind: %d", code)
+	}
 	if _, html := get(t, rob, cardURL); strings.Contains(html, "card-details-group-custom-fields") {
 		t.Error("negative: no custom fields section for a read-only member")
 	}

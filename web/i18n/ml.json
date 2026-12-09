@@ -2078,5 +2078,7 @@
   "zoom-out": "ചെറുതാക്കുക",
   "custom-field-card-kinds": "ഈ കാർഡ് തരങ്ങളിൽ മാത്രം (ഒന്നും ടിക്ക് ചെയ്തില്ലെങ്കിൽ: എല്ലാ കാർഡുകളും):",
   "card-kind-story": "കഥ",
-  "card-kind-task": "ചുമതല"
+  "card-kind-task": "ചുമതല",
+  "cardKindPopup-title": "കാർഡ് തരം",
+  "card-kind-none": "സാധാരണ കാർഡ്"
 }

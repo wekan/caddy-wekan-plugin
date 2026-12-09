@@ -2078,5 +2078,7 @@
   "zoom-out": "Xiqqeessi",
   "custom-field-card-kinds": "Gosa kaardii kanneen qofa irratti (homtuu yoo hin filatamne: kaardii hunda):",
   "card-kind-story": "Seenaa",
-  "card-kind-task": "Hojii"
+  "card-kind-task": "Hojii",
+  "cardKindPopup-title": "Gosa kaardii",
+  "card-kind-none": "Kaardii idilee"
 }

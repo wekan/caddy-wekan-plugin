@@ -2078,5 +2078,7 @@
   "zoom-out": "დაპატარავება",
   "custom-field-card-kinds": "მხოლოდ ბარათის ამ ტიპებზე (არაფერი მონიშნული: ყველა ბარათი):",
   "card-kind-story": "ისტორია",
-  "card-kind-task": "ამოცანა"
+  "card-kind-task": "ამოცანა",
+  "cardKindPopup-title": "ბარათის ტიპი",
+  "card-kind-none": "ჩვეულებრივი ბარათი"
 }

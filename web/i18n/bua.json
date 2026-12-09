@@ -2078,5 +2078,7 @@
   "zoom-out": "Жэжэрүүлхэ",
   "custom-field-card-kinds": "Зүгөөр эдэ карточкын түрэлнүүдтэ (юуншье тэмдэглээгүй: бүхы карточконуудта):",
   "card-kind-story": "Түүхэ",
-  "card-kind-task": "Даабари"
+  "card-kind-task": "Даабари",
+  "cardKindPopup-title": "Карточкын түрэл",
+  "card-kind-none": "Жэрын карточко"
 }

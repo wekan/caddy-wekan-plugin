@@ -2078,5 +2078,7 @@
   "zoom-out": "ኣንእስ",
   "custom-field-card-kinds": "ሕድ እሎም ዓይነታት ወረቀት ካርድ ለሓለ (ሓደ ኢተሐረየ፡ ኵሉ ወረቀት ካርድ):",
   "card-kind-story": "ዛንታ",
-  "card-kind-task": "ሹቁል"
+  "card-kind-task": "ሹቁል",
+  "cardKindPopup-title": "ዓይነት ወረቀት ካርድ",
+  "card-kind-none": "ዓዳይ ወረቀት ካርድ"
 }

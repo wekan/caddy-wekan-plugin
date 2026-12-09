@@ -2078,5 +2078,7 @@
   "zoom-out": "Кыччат",
   "custom-field-card-kinds": "Бу карточка көрүҥнэригэр эрэ (тугу да талбатах буоллаххына: бары карточкалар):",
   "card-kind-story": "Кэпсээн",
-  "card-kind-task": "Сорудах"
+  "card-kind-task": "Сорудах",
+  "cardKindPopup-title": "Карточка көрүҥэ",
+  "card-kind-none": "Көннөрү карточка"
 }

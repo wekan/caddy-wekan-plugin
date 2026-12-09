@@ -2078,5 +2078,7 @@
   "zoom-out": "সৰু কৰক",
   "custom-field-card-kinds": "কেৱল এই কাৰ্ডৰ প্ৰকাৰবোৰত (একো বাছনি কৰা নাই: সকলো কাৰ্ডত):",
   "card-kind-story": "কাহিনী",
-  "card-kind-task": "কাৰ্য"
+  "card-kind-task": "কাৰ্য",
+  "cardKindPopup-title": "কাৰ্ডৰ প্ৰকাৰ",
+  "card-kind-none": "সাধাৰণ কাৰ্ড"
 }

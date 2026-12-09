@@ -2078,5 +2078,7 @@
   "zoom-out": "Hunguta vukulu",
   "custom-field-card-kinds": "Eka mixaka leyi ya tikhadi ntsena (loko ku nga hlawuriwanga nchumu: khadi rin'wana na rin'wana):",
   "card-kind-story": "Xitori",
-  "card-kind-task": "Ntirho"
+  "card-kind-task": "Ntirho",
+  "cardKindPopup-title": "Muxaka wa khadi",
+  "card-kind-none": "Khadi ra ntolovelo"
 }

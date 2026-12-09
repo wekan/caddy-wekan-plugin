@@ -2078,5 +2078,7 @@
   "zoom-out": "Lehe",
   "custom-field-card-kinds": "Unnsel war an eghennow karten ma (travyth merkys: pub karten):",
   "card-kind-story": "Hwedhel",
-  "card-kind-task": "Ober"
+  "card-kind-task": "Ober",
+  "cardKindPopup-title": "Eghen karten",
+  "card-kind-none": "Karten usadow"
 }

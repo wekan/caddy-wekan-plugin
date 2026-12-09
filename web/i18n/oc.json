@@ -2078,5 +2078,7 @@
   "zoom-out": "Zoom arrièr",
   "custom-field-card-kinds": "Solament per aquestes tipes de carta (pas cap de marcat : totas las cartas) :",
   "card-kind-story": "Istòria",
-  "card-kind-task": "Tasca"
+  "card-kind-task": "Tasca",
+  "cardKindPopup-title": "Tipe de carta",
+  "card-kind-none": "Carta ordinària"
 }

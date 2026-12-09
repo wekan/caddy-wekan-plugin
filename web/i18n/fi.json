@@ -2078,5 +2078,7 @@
   "zoom-out": "Loitonna",
   "custom-field-card-kinds": "Vain näillä korttityypeillä (ei valintoja: kaikilla korteilla):",
   "card-kind-story": "Käyttäjätarina",
-  "card-kind-task": "Tehtävä"
+  "card-kind-task": "Tehtävä",
+  "cardKindPopup-title": "Kortin tyyppi",
+  "card-kind-none": "Tavallinen kortti"
 }

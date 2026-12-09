@@ -2078,5 +2078,7 @@
   "zoom-out": "hoʻonui ouka",
   "custom-field-card-kinds": "Ma kēia mau ʻano kāleka wale nō (ʻaʻohe i kaha ʻia: nā kāleka a pau):",
   "card-kind-story": "Moʻolelo",
-  "card-kind-task": "Hana"
+  "card-kind-task": "Hana",
+  "cardKindPopup-title": "Ke ʻano kāleka",
+  "card-kind-none": "Kāleka maʻamau"
 }

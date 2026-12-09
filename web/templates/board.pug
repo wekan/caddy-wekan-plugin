@@ -1125,6 +1125,9 @@
               button.js-toggle-show-list-on-minicard(type="button", role="checkbox", aria-checked="{{.MinicardListPreferenceShown}}", data-card="{{.MinicardListPreferenceCard}}")
                 i.fa(class="{{if .MinicardListPreferenceShown}}fa-check-square-o{{else}}fa-square-o{{end}}", aria-hidden="true")
                 |  {{t $.L `show-list-on-minicard`}}
+          if .CanSetCardKind
+            li
+              button.js-open-card-kind(type="button") {{t $.L "cardKindPopup-title"}}
           li
             a.js-move-card(href="#")
               i.fa.fa-arrow-right
@@ -1152,6 +1155,24 @@
             a.js-archive(href="#")
               i.fa.fa-archive
               |  {{t $.L "archive"}}
+      if .CanSetCardKind
+        template.js-pop-over-template(data-pop="card-kind", data-title="{{t $.L `cardKindPopup-title`}}")
+          form.js-card-kind-form(method="post", action="/b/{{.Board.ID}}/cards/{{.Card.ID}}/kind", up-submit, up-target=".board-wrapper")
+            label {{t $.L "cardKindPopup-title"}}
+              select(name="kind")
+                if eq .CardKind "story"
+                  option(value="story", selected) {{t $.L "card-kind-story"}}
+                else
+                  option(value="story") {{t $.L "card-kind-story"}}
+                if eq .CardKind "task"
+                  option(value="task", selected) {{t $.L "card-kind-task"}}
+                else
+                  option(value="task") {{t $.L "card-kind-task"}}
+                if or (eq .CardKind "story") (eq .CardKind "task")
+                  option(value="") {{t $.L "card-kind-none"}}
+                else
+                  option(value="", selected) {{t $.L "card-kind-none"}}
+            button.primary.wide(type="submit") {{t $.L "save"}}
       template.js-pop-over-template(data-pop="card-archive", data-title="{{t $.L `archive`}}")
         form(method="post", action="/b/{{.Board.ID}}/cards/{{.Card.ID}}/archive", up-submit, up-target=".board-wrapper", up-history="true")
           p {{t $.L "card-archive-pop"}}

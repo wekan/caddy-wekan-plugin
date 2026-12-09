@@ -2078,5 +2078,7 @@
   "zoom-out": "छोट करू",
   "custom-field-card-kinds": "केवल एहि कार्ड प्रकार सभ पर (किछु नहि चुनल: सभ कार्ड):",
   "card-kind-story": "यूजर कथा",
-  "card-kind-task": "कार्य"
+  "card-kind-task": "कार्य",
+  "cardKindPopup-title": "कार्डक प्रकार",
+  "card-kind-none": "साधारण कार्ड"
 }

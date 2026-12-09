@@ -2078,5 +2078,7 @@
   "zoom-out": "Паменшыць",
   "custom-field-card-kinds": "Толькі для гэтых тыпаў картак (нічога не адзначана: кожная картка):",
   "card-kind-story": "Гісторыя",
-  "card-kind-task": "Задача"
+  "card-kind-task": "Задача",
+  "cardKindPopup-title": "Тып карткі",
+  "card-kind-none": "Звычайная картка"
 }

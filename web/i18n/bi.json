@@ -2078,5 +2078,7 @@
   "zoom-out": "Mekem i smolwan",
   "custom-field-card-kinds": "Long ol kaen kad ia nomo (sapos i no gat jek: evri kad):",
   "card-kind-story": "Stori",
-  "card-kind-task": "Wok"
+  "card-kind-task": "Wok",
+  "cardKindPopup-title": "Kaen kad",
+  "card-kind-none": "Kad nomo"
 }

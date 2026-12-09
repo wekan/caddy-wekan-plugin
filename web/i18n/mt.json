@@ -2078,5 +2078,7 @@
   "zoom-out": "Ċekken",
   "custom-field-card-kinds": "Biss fuq dawn it-tipi ta' karta (xejn immarkat: kull karta):",
   "card-kind-story": "Storja",
-  "card-kind-task": "Kompitu"
+  "card-kind-task": "Kompitu",
+  "cardKindPopup-title": "Tip ta' karta",
+  "card-kind-none": "Karta ordinarja"
 }

@@ -2078,5 +2078,7 @@
   "zoom-out": "Alejar",
   "custom-field-card-kinds": "Solo en estos tipos de tarjeta (si no se marca ninguno: todas las tarjetas):",
   "card-kind-story": "Historia de usuario",
-  "card-kind-task": "Tarea"
+  "card-kind-task": "Tarea",
+  "cardKindPopup-title": "Tipo de tarjeta",
+  "card-kind-none": "Tarjeta normal"
 }

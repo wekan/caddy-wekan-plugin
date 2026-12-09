@@ -2079,5 +2079,7 @@
   "zoom-out": "Réduire",
   "custom-field-card-kinds": "Seulement sur ces types de carte (aucun coché : toutes les cartes) :",
   "card-kind-story": "Récit",
-  "card-kind-task": "Tâche"
+  "card-kind-task": "Tâche",
+  "cardKindPopup-title": "Type de carte",
+  "card-kind-none": "Carte ordinaire"
 }

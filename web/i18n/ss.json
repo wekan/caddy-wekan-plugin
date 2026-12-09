@@ -2078,5 +2078,7 @@
   "zoom-out": "Nciphisa",
   "custom-field-card-kinds": "Kulolu luhlobo lwemakhadi kuphela (kungakhetfwanga lutfo: onkhe emakhadi):",
   "card-kind-story": "Indzaba",
-  "card-kind-task": "Umsebenti"
+  "card-kind-task": "Umsebenti",
+  "cardKindPopup-title": "Luhlobo lwelikhadi",
+  "card-kind-none": "Likhadi lelivamile"
 }

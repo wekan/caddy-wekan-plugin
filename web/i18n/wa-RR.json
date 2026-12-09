@@ -2078,5 +2078,7 @@
   "zoom-out": "Pagutiaya an pagpakita",
   "custom-field-card-kinds": "Ha mga klase la nga ini han kard (waray gin-tsek: ngatanan nga kard):",
   "card-kind-story": "Istorya",
-  "card-kind-task": "Buruhaton"
+  "card-kind-task": "Buruhaton",
+  "cardKindPopup-title": "Klase han kard",
+  "card-kind-none": "Ordinaryo nga kard"
 }

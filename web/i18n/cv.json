@@ -2078,5 +2078,7 @@
   "zoom-out": "Пӗчӗклетес",
   "custom-field-card-kinds": "Ҫак карточка тӗсӗсенче ҫеҫ (нимӗн те паллӑ мар: кашни карточка):",
   "card-kind-story": "Калав",
-  "card-kind-task": "Ӗҫ"
+  "card-kind-task": "Ӗҫ",
+  "cardKindPopup-title": "Карточка тӗсӗ",
+  "card-kind-none": "Ахаль карточка"
 }

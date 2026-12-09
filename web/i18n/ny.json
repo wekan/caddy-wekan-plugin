@@ -2078,5 +2078,7 @@
   "zoom-out": "Chepetsani",
   "custom-field-card-kinds": "Pa mitundu iyi ya khadi yokha (palibe yosankhidwa: khadi lililonse):",
   "card-kind-story": "Nkhani",
-  "card-kind-task": "Ntchito"
+  "card-kind-task": "Ntchito",
+  "cardKindPopup-title": "Mtundu wa khadi",
+  "card-kind-none": "Khadi wamba"
 }

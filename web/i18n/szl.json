@@ -2078,5 +2078,7 @@
   "zoom-out": "Pōmniyjsz",
   "custom-field-card-kinds": "Ino lo tych zort kart (nic niy zaznaczōne: kŏżdŏ karta):",
   "card-kind-story": "Gyszichta",
-  "card-kind-task": "Zadanie"
+  "card-kind-task": "Zadanie",
+  "cardKindPopup-title": "Zorta karty",
+  "card-kind-none": "Zwykłŏ karta"
 }

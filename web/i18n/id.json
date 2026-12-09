@@ -2078,5 +2078,7 @@
   "zoom-out": "Perkecil",
   "custom-field-card-kinds": "Hanya pada jenis kartu ini (tidak ada yang dicentang: semua kartu):",
   "card-kind-story": "Cerita",
-  "card-kind-task": "Tugas"
+  "card-kind-task": "Tugas",
+  "cardKindPopup-title": "Jenis kartu",
+  "card-kind-none": "Kartu biasa"
 }

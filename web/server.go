@@ -1284,6 +1284,9 @@ func (s *Server) boardPage(w http.ResponseWriter, r *http.Request, u *User) {
 				}
 				data["MinicardListPreferenceCard"], data["MinicardListPreferenceShown"] = targetID, shown
 			}
+			data["CardKind"] = docString(rawCard, "cardKind")
+			data["CanSetCardKind"] = !c.Archived && c.Type != "cardType-linkedCard" && c.Type != "cardType-linkedBoard" &&
+				b.WritableIn(r.Context(), s, u, "write", &c)
 			data["CardSides"] = s.sidesOfOpenedCard(r.Context(), b, &c, u)
 			data["CanSetDates"] = s.canSetCardDates(r.Context(), b, u, &c)
 			// cardFieldSectionDescription: shown to an editor always, to anyone

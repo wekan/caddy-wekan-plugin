@@ -2078,5 +2078,7 @@
   "zoom-out": "Pomanjšaj",
   "custom-field-card-kinds": "Samo pri teh vrstah kartic (nič označeno: vsaka kartica):",
   "card-kind-story": "Zgodba",
-  "card-kind-task": "Naloga"
+  "card-kind-task": "Naloga",
+  "cardKindPopup-title": "Vrsta kartice",
+  "card-kind-none": "Običajna kartica"
 }

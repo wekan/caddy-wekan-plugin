@@ -2078,5 +2078,7 @@
   "zoom-out": "Ustu",
   "custom-field-card-kinds": "Tan e ɗee sifaaji kartal (hay gooto suɓaaka: kartal kala):",
   "card-kind-story": "Taariindi",
-  "card-kind-task": "Golle"
+  "card-kind-task": "Golle",
+  "cardKindPopup-title": "Sifaa kartal",
+  "card-kind-none": "Kartal ordineer"
 }

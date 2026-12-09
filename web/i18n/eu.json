@@ -2078,5 +2078,7 @@
   "zoom-out": "Txikiagotu",
   "custom-field-card-kinds": "Txartel mota hauetan soilik (bat ere ez markatuta: txartel guztiak):",
   "card-kind-story": "Istorioa",
-  "card-kind-task": "Ataza"
+  "card-kind-task": "Ataza",
+  "cardKindPopup-title": "Txartel mota",
+  "card-kind-none": "Txartel arrunta"
 }

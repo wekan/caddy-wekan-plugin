@@ -2078,5 +2078,7 @@
   "zoom-out": "Хурд кардан",
   "custom-field-card-kinds": "Танҳо дар ин навъҳои корт (ҳеҷ чиз қайд нашудааст: ҳар корт):",
   "card-kind-story": "Ҳикоя",
-  "card-kind-task": "Вазифа"
+  "card-kind-task": "Вазифа",
+  "cardKindPopup-title": "Навъи корт",
+  "card-kind-none": "Корти оддӣ"
 }

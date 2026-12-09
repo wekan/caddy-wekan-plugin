@@ -258,10 +258,72 @@ func (s *Server) cardCustomFields(ctx context.Context, b *Board, u *User, raw bs
 }
 
 func (s *Server) cardCustomFieldRoutes(m *http.ServeMux) {
+	m.HandleFunc("POST /b/{board}/cards/{card}/kind", s.page(s.setCardKindPage))
 	m.HandleFunc("POST /b/{board}/cards/{card}/custom-fields/{field}/delete", s.page(s.deleteCardFieldDefinitionPage))
 	m.HandleFunc("POST /b/{board}/cards/{card}/custom-fields/{field}/toggle", s.page(s.toggleCardCustomFieldPage))
 	m.HandleFunc("POST /b/{board}/cards/{card}/custom-fields/{field}", s.page(s.cardCustomFieldValuePage))
 	m.HandleFunc("POST /b/{board}/custom-fields", s.page(s.createCustomFieldPage))
+}
+
+func (s *Server) setCardKindPage(w http.ResponseWriter, r *http.Request, u *User) {
+	b, c, _, ok := s.checklistTarget(w, r, u, false)
+	if !ok {
+		return
+	}
+	ctx := r.Context()
+	if c.Archived || c.Type == "cardType-linkedCard" || c.Type == "cardType-linkedBoard" || !b.WritableIn(ctx, s, u, "write", c) {
+		http.Error(w, "Access denied", http.StatusForbidden)
+		return
+	}
+	kind := r.FormValue("kind")
+	if kind != "" && kind != "story" && kind != "task" {
+		http.Error(w, "Invalid card kind", http.StatusBadRequest)
+		return
+	}
+	cards := s.db.Collection("cards")
+	filter := bson.M{"_id": eq(c.ID), "boardId": b.ID, "archived": bson.M{"$ne": true}, "deletedAt": nil}
+	update := bson.M{"$unset": bson.M{"cardKind": ""}}
+	if kind != "" {
+		update = bson.M{"$set": bson.M{"cardKind": kind}}
+		var raw bson.M
+		if err := cards.FindOne(ctx, filter).Decode(&raw); err != nil {
+			http.NotFound(w, r)
+			return
+		}
+		fields, _ := raw["customFields"].(bson.A)
+		have := make(map[string]bool, len(fields))
+		for _, field := range fields {
+			id, _ := nestedField(field, "_id").(string)
+			have[id] = true
+		}
+		add := bson.A{}
+		for _, def := range s.cardFieldDefinitions(ctx, b, u) {
+			id := docString(def, "_id")
+			if id != "" && !have[id] && slices.Contains(stringsOf(def["cardKinds"]), kind) {
+				add = append(add, bson.M{"_id": id, "value": nil})
+			}
+		}
+		if len(add) > 0 {
+			// A concurrent value change forces a retry instead of losing it
+			// or adding another entry for a field that was just assigned.
+			if current, exists := raw["customFields"]; exists {
+				filter["customFields"] = bson.M{"$eq": current}
+			} else {
+				filter["customFields"] = bson.M{"$exists": false}
+			}
+			update["$push"] = bson.M{"customFields": bson.M{"$each": add}}
+		}
+	}
+	res, err := cards.UpdateOne(ctx, filter, update)
+	if err != nil {
+		http.Error(w, "Could not save card kind", http.StatusInternalServerError)
+		return
+	}
+	if res.MatchedCount == 0 {
+		http.Error(w, "Card changed", http.StatusConflict)
+		return
+	}
+	s.backToCard(w, r, b, c)
 }
 
 // createCustomFieldPage is createCustomFieldPopup from the card's picker: a

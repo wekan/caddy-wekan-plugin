@@ -2078,5 +2078,7 @@
   "zoom-out": "Ma ɛnyɛ ketewa",
   "custom-field-card-kinds": "Kaad su yi nko ara so (sɛ wompaw biara a: kaad biara):",
   "card-kind-story": "Asɛm",
-  "card-kind-task": "Adwuma"
+  "card-kind-task": "Adwuma",
+  "cardKindPopup-title": "Kaad su",
+  "card-kind-none": "Kaad a ɛyɛ daa de"
 }

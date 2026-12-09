@@ -2078,5 +2078,7 @@
   "zoom-out": "Riduce",
   "custom-field-card-kinds": "Solu nant'à sti tipi di carta (nisunu marcatu: ogni carta):",
   "card-kind-story": "Storia",
-  "card-kind-task": "Compitu"
+  "card-kind-task": "Compitu",
+  "cardKindPopup-title": "Tipu di carta",
+  "card-kind-none": "Carta urdinaria"
 }

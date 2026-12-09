@@ -2078,5 +2078,7 @@
   "zoom-out": "Faaitiitia",
   "custom-field-card-kinds": "Na'o ituaiga pepa nei (leai se mea ua siaki: pepa uma):",
   "card-kind-story": "Tala",
-  "card-kind-task": "Galuega"
+  "card-kind-task": "Galuega",
+  "cardKindPopup-title": "Ituaiga pepa",
+  "card-kind-none": "Pepa masani"
 }

@@ -2078,5 +2078,7 @@
   "zoom-out": "Inpicenisi",
   "custom-field-card-kinds": "Soło so sti tipi de scheda (gnente segnà: ogni scheda):",
   "card-kind-story": "Storia",
-  "card-kind-task": "Conpito"
+  "card-kind-task": "Conpito",
+  "cardKindPopup-title": "Tipo de scheda",
+  "card-kind-none": "Scheda normałe"
 }

@@ -2078,5 +2078,7 @@
   "zoom-out": "Emomichĩ",
   "custom-field-card-kinds": "Ko'ã kuatia'i rehegua añoite (ndojeporavói mba'eve: opaite kuatia'i):",
   "card-kind-story": "Mombe'u",
-  "card-kind-task": "Tembiaporã"
+  "card-kind-task": "Tembiaporã",
+  "cardKindPopup-title": "Kuatia'i rehegua",
+  "card-kind-none": "Kuatia'i jepiguáva"
 }

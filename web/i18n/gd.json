@@ -2078,5 +2078,7 @@
   "zoom-out": "Sùm A-mach",
   "custom-field-card-kinds": "Air na seòrsaichean cairte seo a-mhàin (gun chomharra: gach cairt):",
   "card-kind-story": "Sgeulachd",
-  "card-kind-task": "Gnìomh"
+  "card-kind-task": "Gnìomh",
+  "cardKindPopup-title": "Seòrsa na cairte",
+  "card-kind-none": "Cairt àbhaisteach"
 }

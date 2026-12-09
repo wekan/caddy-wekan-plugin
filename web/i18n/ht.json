@@ -2078,5 +2078,7 @@
   "zoom-out": "Rale pi lwen",
   "custom-field-card-kinds": "Sèlman sou kalite kat sa yo (anyen pa koche: tout kat):",
   "card-kind-story": "Istwa",
-  "card-kind-task": "Travay"
+  "card-kind-task": "Travay",
+  "cardKindPopup-title": "Kalite kat",
+  "card-kind-none": "Kat òdinè"
 }

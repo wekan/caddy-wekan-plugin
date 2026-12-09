@@ -2078,5 +2078,7 @@
   "zoom-out": "Súmáil Amach",
   "custom-field-card-kinds": "Ar na cineálacha cárta seo amháin (gan aon cheann marcáilte: gach cárta):",
   "card-kind-story": "Scéal",
-  "card-kind-task": "Tasc"
+  "card-kind-task": "Tasc",
+  "cardKindPopup-title": "Cineál cárta",
+  "card-kind-none": "Gnáthchárta"
 }

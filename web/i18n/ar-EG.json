@@ -2078,5 +2078,7 @@
   "zoom-out": "تصغير",
   "custom-field-card-kinds": "على أنواع البطاقات دي بس (لو مفيش اختيار: كل البطاقات):",
   "card-kind-story": "قصة مستخدم",
-  "card-kind-task": "مهمة"
+  "card-kind-task": "مهمة",
+  "cardKindPopup-title": "نوع البطاقة",
+  "card-kind-none": "بطاقة عادية"
 }

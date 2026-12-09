@@ -2078,5 +2078,7 @@
   "zoom-out": "Egeza Kure",
   "custom-field-card-kinds": "Gusa kuri ubu bwoko bw'amakarita (nta na kimwe cyatoranyijwe: buri karita):",
   "card-kind-story": "Inkuru",
-  "card-kind-task": "Igikorwa"
+  "card-kind-task": "Igikorwa",
+  "cardKindPopup-title": "Ubwoko bw'ikarita",
+  "card-kind-none": "Ikarita isanzwe"
 }

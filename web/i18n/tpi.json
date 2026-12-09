@@ -2078,5 +2078,7 @@
   "zoom-out": "Mekim liklik",
   "custom-field-card-kinds": "Long dispela kain kat tasol (i no gat wanpela makim: olgeta kat):",
   "card-kind-story": "Stori",
-  "card-kind-task": "Wok"
+  "card-kind-task": "Wok",
+  "cardKindPopup-title": "Kain kat",
+  "card-kind-none": "Kat nating"
 }

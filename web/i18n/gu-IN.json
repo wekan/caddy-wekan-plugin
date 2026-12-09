@@ -2078,5 +2078,7 @@
   "zoom-out": "ઝૂમ આઉટ",
   "custom-field-card-kinds": "ફક્ત આ કાર્ડ પ્રકારો પર (કંઈ પસંદ નથી: દરેક કાર્ડ):",
   "card-kind-story": "યુઝર સ્ટોરી",
-  "card-kind-task": "કાર્ય"
+  "card-kind-task": "કાર્ય",
+  "cardKindPopup-title": "કાર્ડ પ્રકાર",
+  "card-kind-none": "સામાન્ય કાર્ડ"
 }

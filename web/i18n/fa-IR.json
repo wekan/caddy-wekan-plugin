@@ -2078,5 +2078,7 @@
   "zoom-out": "کوچک‌نمایی",
   "custom-field-card-kinds": "فقط برای این انواع کارت (هیچ‌کدام انتخاب نشده: همه کارت‌ها):",
   "card-kind-story": "داستان کاربر",
-  "card-kind-task": "وظیفه"
+  "card-kind-task": "وظیفه",
+  "cardKindPopup-title": "نوع کارت",
+  "card-kind-none": "کارت معمولی"
 }

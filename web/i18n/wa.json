@@ -2078,5 +2078,7 @@
   "zoom-out": "Diszoumer",
   "custom-field-card-kinds": "Seulmint so ces sôres di cåtes ci (nou marké: tchaeke cåte):",
   "card-kind-story": "Istwere",
-  "card-kind-task": "Bouye"
+  "card-kind-task": "Bouye",
+  "cardKindPopup-title": "Sôre di cåte",
+  "card-kind-none": "Cåte ordinaire"
 }

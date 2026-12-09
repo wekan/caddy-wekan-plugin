@@ -2078,5 +2078,7 @@
   "zoom-out": "Уменьшить",
   "custom-field-card-kinds": "Только для этих типов карточек (ничего не отмечено: любая карточка):",
   "card-kind-story": "История",
-  "card-kind-task": "Задача"
+  "card-kind-task": "Задача",
+  "cardKindPopup-title": "Тип карточки",
+  "card-kind-none": "Обычная карточка"
 }

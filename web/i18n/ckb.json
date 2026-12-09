@@ -2078,5 +2078,7 @@
   "zoom-out": "بچووککردن",
   "custom-field-card-kinds": "تەنها لەسەر ئەم جۆرە کارتانە (هیچ نیشانە نەکراوە: هەموو کارتێک):",
   "card-kind-story": "چیرۆک",
-  "card-kind-task": "ئەرک"
+  "card-kind-task": "ئەرک",
+  "cardKindPopup-title": "جۆری کارت",
+  "card-kind-none": "کارتی ئاسایی"
 }

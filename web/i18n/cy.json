@@ -2078,5 +2078,7 @@
   "zoom-out": "Chwyddo Allan",
   "custom-field-card-kinds": "Dim ond ar y mathau hyn o gerdyn (dim wedi'u ticio: pob cerdyn):",
   "card-kind-story": "Stori",
-  "card-kind-task": "Tasg"
+  "card-kind-task": "Tasg",
+  "cardKindPopup-title": "Math o gerdyn",
+  "card-kind-none": "Cerdyn arferol"
 }

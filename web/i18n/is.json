@@ -2078,5 +2078,7 @@
   "zoom-out": "Þysja út",
   "custom-field-card-kinds": "Aðeins á þessum spjaldategundum (ekkert hakað: öll spjöld):",
   "card-kind-story": "Notandasaga",
-  "card-kind-task": "Verk"
+  "card-kind-task": "Verk",
+  "cardKindPopup-title": "Tegund spjalds",
+  "card-kind-none": "Venjulegt spjald"
 }

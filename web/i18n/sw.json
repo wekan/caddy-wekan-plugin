@@ -2078,5 +2078,7 @@
   "zoom-out": "Punguza Ukuzaji",
   "custom-field-card-kinds": "Kwenye aina hizi za kadi pekee (hakuna iliyochaguliwa: kila kadi):",
   "card-kind-story": "Hadithi",
-  "card-kind-task": "Kazi"
+  "card-kind-task": "Kazi",
+  "cardKindPopup-title": "Aina ya kadi",
+  "card-kind-none": "Kadi ya kawaida"
 }

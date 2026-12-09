@@ -2078,5 +2078,7 @@
   "zoom-out": "Guuxxa",
   "custom-field-card-kinds": "Ha kaardiyaa dumatethan xalla (aykkoka malaatettibeenna: kaardiya ubbaa):",
   "card-kind-story": "Taarikiya",
-  "card-kind-task": "Oosuwa"
+  "card-kind-task": "Oosuwa",
+  "cardKindPopup-title": "Kaardiyaa dumatethaa",
+  "card-kind-none": "Ubba wode kaardiya"
 }

@@ -2078,5 +2078,7 @@
   "zoom-out": "ছোট করুন",
   "custom-field-card-kinds": "শুধু এই কার্ডের ধরনগুলিতে (কিছুই চিহ্নিত না হলে: সব কার্ডে):",
   "card-kind-story": "স্টোরি",
-  "card-kind-task": "কাজ"
+  "card-kind-task": "কাজ",
+  "cardKindPopup-title": "কার্ডের ধরন",
+  "card-kind-none": "সাধারণ কার্ড"
 }

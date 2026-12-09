@@ -2078,5 +2078,7 @@
   "zoom-out": "सानो पार्नुहोस्",
   "custom-field-card-kinds": "यी कार्ड प्रकारहरूमा मात्र (कुनै पनि चिन्ह नलगाइएमा: हरेक कार्ड):",
   "card-kind-story": "कथा",
-  "card-kind-task": "कार्य"
+  "card-kind-task": "कार्य",
+  "cardKindPopup-title": "कार्डको प्रकार",
+  "card-kind-none": "साधारण कार्ड"
 }

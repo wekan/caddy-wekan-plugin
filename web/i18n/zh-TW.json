@@ -2078,5 +2078,7 @@
   "zoom-out": "縮小",
   "custom-field-card-kinds": "僅用於以下卡片類型（未勾選：所有卡片）：",
   "card-kind-story": "使用者故事",
-  "card-kind-task": "任務"
+  "card-kind-task": "任務",
+  "cardKindPopup-title": "卡片類型",
+  "card-kind-none": "一般卡片"
 }

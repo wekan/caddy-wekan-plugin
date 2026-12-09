@@ -2078,5 +2078,7 @@
   "zoom-out": "A dɔgɔya",
   "custom-field-card-kinds": "Nin karti suguyaw dɔrɔn kan (ni foyi ma sugandi: karti bɛɛ):",
   "card-kind-story": "Maana",
-  "card-kind-task": "Baara"
+  "card-kind-task": "Baara",
+  "cardKindPopup-title": "Karti suguya",
+  "card-kind-none": "Karti gansan"
 }

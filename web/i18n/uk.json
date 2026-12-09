@@ -2079,5 +2079,7 @@
   "zoom-out": "Зменшити",
   "custom-field-card-kinds": "Лише для цих видів карток (нічого не позначено: кожна картка):",
   "card-kind-story": "Історія користувача",
-  "card-kind-task": "Завдання"
+  "card-kind-task": "Завдання",
+  "cardKindPopup-title": "Вид картки",
+  "card-kind-none": "Звичайна картка"
 }

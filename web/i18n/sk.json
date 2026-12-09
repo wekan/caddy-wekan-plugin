@@ -2078,5 +2078,7 @@
   "zoom-out": "Oddialiť",
   "custom-field-card-kinds": "Iba pri týchto druhoch kariet (nič nezaškrtnuté: každá karta):",
   "card-kind-story": "Príbeh",
-  "card-kind-task": "Úloha"
+  "card-kind-task": "Úloha",
+  "cardKindPopup-title": "Druh karty",
+  "card-kind-none": "Bežná karta"
 }

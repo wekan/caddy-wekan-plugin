@@ -2078,5 +2078,7 @@
   "zoom-out": "சிறிதாக்கு",
   "custom-field-card-kinds": "இந்த அட்டை வகைகளில் மட்டும் (எதுவும் தேர்வு செய்யப்படவில்லை: எல்லா அட்டைகளிலும்):",
   "card-kind-story": "கதை",
-  "card-kind-task": "பணி"
+  "card-kind-task": "பணி",
+  "cardKindPopup-title": "அட்டை வகை",
+  "card-kind-none": "சாதாரண அட்டை"
 }

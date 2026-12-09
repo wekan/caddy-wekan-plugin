@@ -2078,5 +2078,7 @@
   "zoom-out": "Zum keluar",
   "custom-field-card-kinds": "Hanya pada jenis kad ini (tiada ditanda: semua kad):",
   "card-kind-story": "Cerita",
-  "card-kind-task": "Tugas"
+  "card-kind-task": "Tugas",
+  "cardKindPopup-title": "Jenis kad",
+  "card-kind-none": "Kad biasa"
 }

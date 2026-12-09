@@ -2078,5 +2078,7 @@
   "zoom-out": "Empitschnir",
   "custom-field-card-kinds": "Mo per quests geners da carta (nagin marcà: mintga carta):",
   "card-kind-story": "Istorgia",
-  "card-kind-task": "Incumbensa"
+  "card-kind-task": "Incumbensa",
+  "cardKindPopup-title": "Gener da carta",
+  "card-kind-none": "Carta ordinaria"
 }

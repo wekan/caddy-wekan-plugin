@@ -2078,5 +2078,7 @@
   "zoom-out": "Отдалечи",
   "custom-field-card-kinds": "Само за тези видове карти (нищо не е отметнато: всички карти):",
   "card-kind-story": "История",
-  "card-kind-task": "Задача"
+  "card-kind-task": "Задача",
+  "cardKindPopup-title": "Вид карта",
+  "card-kind-none": "Обикновена карта"
 }

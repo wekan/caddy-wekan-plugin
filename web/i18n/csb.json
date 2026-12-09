@@ -2078,5 +2078,7 @@
   "zoom-out": "Zmniészë",
   "custom-field-card-kinds": "Blós dlô tëch ôrtów kôrtów (nic nie zaznaczoné: wszëtczé kôrtë):",
   "card-kind-story": "Historiô",
-  "card-kind-task": "Zadanié"
+  "card-kind-task": "Zadanié",
+  "cardKindPopup-title": "Ôrt kôrtë",
+  "card-kind-none": "Zwëkłô kôrta"
 }

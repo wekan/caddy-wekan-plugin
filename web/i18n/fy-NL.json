@@ -2078,5 +2078,7 @@
   "zoom-out": "Zoom út",
   "custom-field-card-kinds": "Allinnich op dizze kaartsoarten (neat oanfinkt: elke kaart):",
   "card-kind-story": "Brûkersferhaal",
-  "card-kind-task": "Taak"
+  "card-kind-task": "Taak",
+  "cardKindPopup-title": "Kaartsoarte",
+  "card-kind-none": "Gewoane kaart"
 }

@@ -2078,5 +2078,7 @@
   "zoom-out": "Hlehlisa",
   "custom-field-card-kinds": "Kulezi zinhlobo zamakhadi kuphela (uma kungakhethwanga lutho: wonke amakhadi):",
   "card-kind-story": "Indaba",
-  "card-kind-task": "Umsebenzi"
+  "card-kind-task": "Umsebenzi",
+  "cardKindPopup-title": "Uhlobo lwekhadi",
+  "card-kind-none": "Ikhadi elijwayelekile"
 }

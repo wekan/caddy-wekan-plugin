@@ -2078,5 +2078,7 @@
   "zoom-out": "ल्हान करात",
   "custom-field-card-kinds": "फकत ह्या कार्ड प्रकारांचेर (कांयच निवडूंक ना: दर कार्ड):",
   "card-kind-story": "काणी",
-  "card-kind-task": "काम"
+  "card-kind-task": "काम",
+  "cardKindPopup-title": "कार्डाचो प्रकार",
+  "card-kind-none": "सादें कार्ड"
 }

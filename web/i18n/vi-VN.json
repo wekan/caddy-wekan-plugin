@@ -2078,5 +2078,7 @@
   "zoom-out": "Thu nhỏ",
   "custom-field-card-kinds": "Chỉ trên các loại thẻ này (không chọn: mọi thẻ):",
   "card-kind-story": "Câu chuyện",
-  "card-kind-task": "Nhiệm vụ"
+  "card-kind-task": "Nhiệm vụ",
+  "cardKindPopup-title": "Loại thẻ",
+  "card-kind-none": "Thẻ thường"
 }

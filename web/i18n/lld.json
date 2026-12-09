@@ -2078,5 +2078,7 @@
   "zoom-out": "Fé plu pitl",
   "custom-field-card-kinds": "Mé per chësc sorts de ciarta (deguna marcheda: uni ciarta):",
   "card-kind-story": "Storia",
-  "card-kind-task": "Lëur"
+  "card-kind-task": "Lëur",
+  "cardKindPopup-title": "Sort de ciarta",
+  "card-kind-none": "Ciarta normala"
 }

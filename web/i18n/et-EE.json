@@ -2078,5 +2078,7 @@
   "zoom-out": "Suumi välja",
   "custom-field-card-kinds": "Ainult nende kaardiliikide puhul (midagi märkimata: iga kaart):",
   "card-kind-story": "Kasutajalugu",
-  "card-kind-task": "Ülesanne"
+  "card-kind-task": "Ülesanne",
+  "cardKindPopup-title": "Kaardi liik",
+  "card-kind-none": "Tavaline kaart"
 }

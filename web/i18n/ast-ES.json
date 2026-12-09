@@ -2078,5 +2078,7 @@
   "zoom-out": "Alejar",
   "custom-field-card-kinds": "Namái nestes tribes de tarxeta (si nun se marca nenguna: toles tarxetes):",
   "card-kind-story": "Historia",
-  "card-kind-task": "Xera"
+  "card-kind-task": "Xera",
+  "cardKindPopup-title": "Triba de tarxeta",
+  "card-kind-none": "Tarxeta normal"
 }

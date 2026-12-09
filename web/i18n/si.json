@@ -2078,5 +2078,7 @@
   "zoom-out": "කුඩා කරන්න",
   "custom-field-card-kinds": "මෙම කාඩ්පත් වර්ග මත පමණි (කිසිවක් තෝරා නැත: සෑම කාඩ්පතක්ම):",
   "card-kind-story": "පරිශීලක කතාව",
-  "card-kind-task": "කාර්යය"
+  "card-kind-task": "කාර්යය",
+  "cardKindPopup-title": "කාඩ්පත් වර්ගය",
+  "card-kind-none": "සාමාන්‍ය කාඩ්පත"
 }

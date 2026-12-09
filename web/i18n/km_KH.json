@@ -2078,5 +2078,7 @@
   "zoom-out": "ពង្រីក",
   "custom-field-card-kinds": "តែលើប្រភេទកាតទាំងនេះ (មិនបានធីក៖ គ្រប់កាត)៖",
   "card-kind-story": "រឿងរ៉ាវ",
-  "card-kind-task": "កិច្ចការ"
+  "card-kind-task": "កិច្ចការ",
+  "cardKindPopup-title": "ប្រភេទកាត",
+  "card-kind-none": "កាតធម្មតា"
 }

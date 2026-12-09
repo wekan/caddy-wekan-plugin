@@ -2078,5 +2078,7 @@
   "zoom-out": "Йырағайтырға",
   "custom-field-card-kinds": "Тик ошо карточка төрҙәрендә (береһе лә билдәләнмәһә: һәр карточкала):",
   "card-kind-story": "Тарих",
-  "card-kind-task": "Бурыс"
+  "card-kind-task": "Бурыс",
+  "cardKindPopup-title": "Карточка төрө",
+  "card-kind-none": "Ғәҙәти карточка"
 }

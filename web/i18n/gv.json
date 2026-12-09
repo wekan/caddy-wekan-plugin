@@ -2078,5 +2078,7 @@
   "zoom-out": "Begganaghey",
   "custom-field-card-kinds": "Ynrican er ny sorchyn kaart shoh (gyn veg cowrit: dy chooilley kaart):",
   "card-kind-story": "Skeeal",
-  "card-kind-task": "Obbragh"
+  "card-kind-task": "Obbragh",
+  "cardKindPopup-title": "Sorch kaart",
+  "card-kind-none": "Kaart cadjin"
 }

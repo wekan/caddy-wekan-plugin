@@ -2078,5 +2078,7 @@
   "zoom-out": "Diminuir Zoom",
   "custom-field-card-kinds": "Apenas nestes tipos de cartão (nenhum assinalado: todos os cartões):",
   "card-kind-story": "História",
-  "card-kind-task": "Tarefa"
+  "card-kind-task": "Tarefa",
+  "cardKindPopup-title": "Tipo de cartão",
+  "card-kind-none": "Cartão comum"
 }

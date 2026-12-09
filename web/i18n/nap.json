@@ -2078,5 +2078,7 @@
   "zoom-out": "Riduce",
   "custom-field-card-kinds": "Sulo ncopp'a chiste tipe 'e carta (nisciuno signato: ogne carta):",
   "card-kind-story": "Storia",
-  "card-kind-task": "Cumpito"
+  "card-kind-task": "Cumpito",
+  "cardKindPopup-title": "Tipo 'e carta",
+  "card-kind-none": "Carta normale"
 }

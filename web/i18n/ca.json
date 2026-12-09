@@ -2078,5 +2078,7 @@
   "zoom-out": "Redueix",
   "custom-field-card-kinds": "Només en aquests tipus de fitxa (cap marcat: totes les fitxes):",
   "card-kind-story": "Història",
-  "card-kind-task": "Tasca"
+  "card-kind-task": "Tasca",
+  "cardKindPopup-title": "Tipus de fitxa",
+  "card-kind-none": "Fitxa ordinària"
 }

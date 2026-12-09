@@ -2078,5 +2078,7 @@
   "zoom-out": "Penenda",
   "custom-field-card-kinds": "Vaiše nenil kartoiden tipoil (nimidä ei ole valitud: kaik kartad):",
   "card-kind-story": "Starin",
-  "card-kind-task": "Tego"
+  "card-kind-task": "Tego",
+  "cardKindPopup-title": "Kartan tip",
+  "card-kind-none": "Tavaline kart"
 }

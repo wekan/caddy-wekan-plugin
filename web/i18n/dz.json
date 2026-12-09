@@ -2078,5 +2078,7 @@
   "zoom-out": "ཚུར་བསྡུ།",
   "custom-field-card-kinds": "ཤོག་བྱང་གི་དབྱེ་བ་འདི་ཚུ་ལུ་རྐྱངམ་ཅིག (ག་ཡང་མ་འདེམས་པ་ཅིན: ཤོག་བྱང་ཆ་མཉམ):",
   "card-kind-story": "སྒྲུང་།",
-  "card-kind-task": "ལས་ཀ།"
+  "card-kind-task": "ལས་ཀ།",
+  "cardKindPopup-title": "ཤོག་བྱང་གི་དབྱེ་བ།",
+  "card-kind-none": "སྤྱིར་བཏང་ཤོག་བྱང་།"
 }

@@ -2081,5 +2081,7 @@
   "zoom-out": "machmoH",
   "custom-field-card-kinds": "'echletHom Seghmeyvam neH (pagh wIghItlh: Hoch 'echletHom):",
   "card-kind-story": "lut",
-  "card-kind-task": "Qu'"
+  "card-kind-task": "Qu'",
+  "cardKindPopup-title": "'echletHom Segh",
+  "card-kind-none": "'echletHom motlh"
 }

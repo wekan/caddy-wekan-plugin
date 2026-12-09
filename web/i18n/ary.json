@@ -2078,5 +2078,7 @@
   "zoom-out": "تصغير",
   "custom-field-card-kinds": "غير على هاد الأنواع ديال الكارطات (إلا ما ختاريتي والو: كاع الكارطات):",
   "card-kind-story": "قصة",
-  "card-kind-task": "مهمة"
+  "card-kind-task": "مهمة",
+  "cardKindPopup-title": "نوع الكارطة",
+  "card-kind-none": "كارطة عادية"
 }

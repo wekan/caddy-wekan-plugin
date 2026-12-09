@@ -2078,5 +2078,7 @@
   "zoom-out": "Одаљи",
   "custom-field-card-kinds": "Само за ове врсте картица (ништа означено: свака картица):",
   "card-kind-story": "Прича",
-  "card-kind-task": "Задатак"
+  "card-kind-task": "Задатак",
+  "cardKindPopup-title": "Врста картице",
+  "card-kind-none": "Обична картица"
 }

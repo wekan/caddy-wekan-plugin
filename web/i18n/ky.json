@@ -2078,5 +2078,7 @@
   "zoom-out": "Кичирейтүү",
   "custom-field-card-kinds": "Ушул карточка түрлөрүндө гана (эч нерсе белгиленген жок: ар бир карточка):",
   "card-kind-story": "Окуя",
-  "card-kind-task": "Тапшырма"
+  "card-kind-task": "Тапшырма",
+  "cardKindPopup-title": "Карточканын түрү",
+  "card-kind-none": "Кадимки карточка"
 }

@@ -2078,5 +2078,7 @@
   "zoom-out": "Zoem uit",
   "custom-field-card-kinds": "Slegs op hierdie kaartsoorte (niks gemerk nie: elke kaart):",
   "card-kind-story": "Storie",
-  "card-kind-task": "Taak"
+  "card-kind-task": "Taak",
+  "cardKindPopup-title": "Kaartsoort",
+  "card-kind-none": "Gewone kaart"
 }

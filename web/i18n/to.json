@@ -2078,5 +2078,7 @@
   "zoom-out": "Fakasiʻisiʻi",
   "custom-field-card-kinds": "Ki he ngaahi faʻahinga kaati ko ʻeni pē (ʻikai ha meʻa kuo fili: kaati kotoa):",
   "card-kind-story": "Talanoa",
-  "card-kind-task": "Ngāue"
+  "card-kind-task": "Ngāue",
+  "cardKindPopup-title": "Faʻahinga kaati",
+  "card-kind-none": "Kaati angamaheni"
 }

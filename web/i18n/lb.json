@@ -2078,5 +2078,7 @@
   "zoom-out": "Verklengeren",
   "custom-field-card-kinds": "Nëmmen op dësen Kaartenaarten (keng ugekräizt: all Kaart):",
   "card-kind-story": "Geschicht",
-  "card-kind-task": "Aufgab"
+  "card-kind-task": "Aufgab",
+  "cardKindPopup-title": "Kaartenaart",
+  "card-kind-none": "Normal Kaart"
 }

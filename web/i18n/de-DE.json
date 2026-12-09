@@ -2083,5 +2083,7 @@
   "zoom-out": "Verkleinern",
   "custom-field-card-kinds": "Nur bei diesen Kartenarten (nichts angehakt: jede Karte):",
   "card-kind-story": "User-Story",
-  "card-kind-task": "Aufgabe"
+  "card-kind-task": "Aufgabe",
+  "cardKindPopup-title": "Kartenart",
+  "card-kind-none": "Gewöhnliche Karte"
 }

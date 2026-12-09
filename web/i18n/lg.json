@@ -2078,5 +2078,7 @@
   "zoom-out": "Kendeeza obunene",
   "custom-field-card-kinds": "Ku bika bino byokka eby'ekaadi (tewali kirondeddwa: buli kaadi):",
   "card-kind-story": "Olugero",
-  "card-kind-task": "Omulimu"
+  "card-kind-task": "Omulimu",
+  "cardKindPopup-title": "Ekika ky'ekaadi",
+  "card-kind-none": "Ekaadi eya bulijjo"
 }

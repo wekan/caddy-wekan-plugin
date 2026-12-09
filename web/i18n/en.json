@@ -2086,5 +2086,7 @@
   "zoom-out": "Zoom Out",
   "custom-field-card-kinds": "Only on these card kinds (none ticked: every card):",
   "card-kind-story": "Story",
-  "card-kind-task": "Task"
+  "card-kind-task": "Task",
+  "cardKindPopup-title": "Card kind",
+  "card-kind-none": "Ordinary card"
 }

@@ -2078,5 +2078,7 @@
   "zoom-out": "Pomjeńšić",
   "custom-field-card-kinds": "Jenož pola tutych družin kartow (ničo njewubrane: kóžda karta):",
   "card-kind-story": "Powědančko",
-  "card-kind-task": "Nadawk"
+  "card-kind-task": "Nadawk",
+  "cardKindPopup-title": "Družina karty",
+  "card-kind-none": "Normalna karta"
 }

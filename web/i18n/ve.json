@@ -2078,5 +2078,7 @@
   "zoom-out": "Ṱhukhufhadza",
   "custom-field-card-kinds": "Kha tshaka idzi dza khadi fhedzi (a hu na yo nangiwaho: khadi iṅwe na iṅwe):",
   "card-kind-story": "Ngano",
-  "card-kind-task": "Mushumo"
+  "card-kind-task": "Mushumo",
+  "cardKindPopup-title": "Lushaka lwa garaṱa",
+  "card-kind-none": "Garaṱa ya misi yoṱhe"
 }

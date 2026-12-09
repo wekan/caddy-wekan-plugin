@@ -2078,5 +2078,7 @@
   "zoom-out": "Suthisetsa hole",
   "custom-field-card-kinds": "Feela mefuteng ena ya dikarete (ha ho e tshwailweng: dikarete tsohle):",
   "card-kind-story": "Pale",
-  "card-kind-task": "Mosebetsi"
+  "card-kind-task": "Mosebetsi",
+  "cardKindPopup-title": "Mofuta wa karete",
+  "card-kind-none": "Karete e tlwaelehileng"
 }

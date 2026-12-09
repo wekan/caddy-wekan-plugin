@@ -2078,5 +2078,7 @@
   "zoom-out": "Smalükön",
   "custom-field-card-kinds": "Te su sots kadas at (nonik pevälon: kad alik):",
   "card-kind-story": "Konot",
-  "card-kind-task": "Bligäd"
+  "card-kind-task": "Bligäd",
+  "cardKindPopup-title": "Sot kada",
+  "card-kind-none": "Kad kösömik"
 }

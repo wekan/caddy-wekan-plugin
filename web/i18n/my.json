@@ -2078,5 +2078,7 @@
   "zoom-out": "ချုံ့ရန်",
   "custom-field-card-kinds": "ဤကတ်အမျိုးအစားများတွင်သာ (ဘာမျှ မရွေးထားလျှင်: ကတ်အားလုံး):",
   "card-kind-story": "ဇာတ်လမ်း",
-  "card-kind-task": "လုပ်ငန်း"
+  "card-kind-task": "လုပ်ငန်း",
+  "cardKindPopup-title": "ကတ်အမျိုးအစား",
+  "card-kind-none": "သာမန်ကတ်"
 }

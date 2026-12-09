@@ -2078,5 +2078,7 @@
   "zoom-out": "Oddálit",
   "custom-field-card-kinds": "Jen u těchto druhů karet (nic nezaškrtnuto: každá karta):",
   "card-kind-story": "Příběh",
-  "card-kind-task": "Úkol"
+  "card-kind-task": "Úkol",
+  "cardKindPopup-title": "Druh karty",
+  "card-kind-none": "Běžná karta"
 }

@@ -2083,5 +2083,7 @@
   "zoom-out": "Kicsinyítés",
   "custom-field-card-kinds": "Csak ezeknél a kártyatípusoknál (nincs bejelölve: minden kártya):",
   "card-kind-story": "Felhasználói történet",
-  "card-kind-task": "Feladat"
+  "card-kind-task": "Feladat",
+  "cardKindPopup-title": "Kártyatípus",
+  "card-kind-none": "Normál kártya"
 }

@@ -2078,5 +2078,7 @@
   "zoom-out": "ਜ਼ੂਮ ਆਉਟ ਕਰੋ",
   "custom-field-card-kinds": "ਸਿਰਫ਼ ਇਹਨਾਂ ਕਾਰਡ ਕਿਸਮਾਂ 'ਤੇ (ਕੋਈ ਨਹੀਂ ਚੁਣਿਆ: ਹਰ ਕਾਰਡ):",
   "card-kind-story": "ਕਹਾਣੀ",
-  "card-kind-task": "ਕਾਰਜ"
+  "card-kind-task": "ਕਾਰਜ",
+  "cardKindPopup-title": "ਕਾਰਡ ਦੀ ਕਿਸਮ",
+  "card-kind-none": "ਆਮ ਕਾਰਡ"
 }

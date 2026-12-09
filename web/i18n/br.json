@@ -2078,5 +2078,7 @@
   "zoom-out": "Bihanaat",
   "custom-field-card-kinds": "War ar seurtoù kartennoù-mañ hepken (netra merket: an holl gartennoù):",
   "card-kind-story": "Istor",
-  "card-kind-task": "Trevell"
+  "card-kind-task": "Trevell",
+  "cardKindPopup-title": "Seurt kartenn",
+  "card-kind-none": "Kartenn boutin"
 }

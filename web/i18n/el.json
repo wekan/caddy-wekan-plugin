@@ -2078,5 +2078,7 @@
   "zoom-out": "Σμίκρυνση",
   "custom-field-card-kinds": "Μόνο σε αυτά τα είδη κάρτας (χωρίς επιλογή: κάθε κάρτα):",
   "card-kind-story": "Ιστορία",
-  "card-kind-task": "Εργασία"
+  "card-kind-task": "Εργασία",
+  "cardKindPopup-title": "Είδος κάρτας",
+  "card-kind-none": "Συνηθισμένη κάρτα"
 }

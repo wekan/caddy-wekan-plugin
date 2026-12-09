@@ -2078,5 +2078,7 @@
   "zoom-out": "Huch'uyyachiy",
   "custom-field-card-kinds": "Kay karta laykunallapi (mana imapas akllasqa: llapa kartakuna):",
   "card-kind-story": "Willakuy",
-  "card-kind-task": "Llamkay"
+  "card-kind-task": "Llamkay",
+  "cardKindPopup-title": "Kartap layan",
+  "card-kind-none": "Sapalla karta"
 }

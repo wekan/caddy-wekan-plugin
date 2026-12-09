@@ -2078,5 +2078,7 @@
   "zoom-out": "کوچنی يې کړئ",
   "custom-field-card-kinds": "یوازې په دې کارت ډولونو (هېڅ نه وي ټاکل شوی: هر کارت):",
   "card-kind-story": "کیسه",
-  "card-kind-task": "دنده"
+  "card-kind-task": "دنده",
+  "cardKindPopup-title": "د کارت ډول",
+  "card-kind-none": "عادي کارت"
 }

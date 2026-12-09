@@ -2078,5 +2078,7 @@
   "zoom-out": "Deredza kukura",
   "custom-field-card-kinds": "Pamhando idzi dzemakadhi chete (hapana yakasarudzwa: kadhi rega rega):",
   "card-kind-story": "Nyaya",
-  "card-kind-task": "Basa"
+  "card-kind-task": "Basa",
+  "cardKindPopup-title": "Rudzi rwekadhi",
+  "card-kind-none": "Kadhi rakajairika"
 }

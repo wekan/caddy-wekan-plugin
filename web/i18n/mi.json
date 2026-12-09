@@ -2078,5 +2078,7 @@
   "zoom-out": "Topa Atu",
   "custom-field-card-kinds": "Ki ēnei momo kāri anake (kāore he tohu: ia kāri):",
   "card-kind-story": "Kōrero",
-  "card-kind-task": "Tūmahi"
+  "card-kind-task": "Tūmahi",
+  "cardKindPopup-title": "Momo kāri",
+  "card-kind-none": "Kāri noa"
 }

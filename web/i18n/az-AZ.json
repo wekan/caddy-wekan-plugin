@@ -2078,5 +2078,7 @@
   "zoom-out": "Uzaqlaşdır",
   "custom-field-card-kinds": "Yalnız bu kart növlərində (heç biri seçilməyibsə: hər kart):",
   "card-kind-story": "Hekayə",
-  "card-kind-task": "Tapşırıq"
+  "card-kind-task": "Tapşırıq",
+  "cardKindPopup-title": "Kart növü",
+  "card-kind-none": "Adi kart"
 }

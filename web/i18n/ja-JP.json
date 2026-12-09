@@ -2078,5 +2078,7 @@
   "zoom-out": "縮小",
   "custom-field-card-kinds": "次のカードの種類のみ（チェックなし：すべてのカード）：",
   "card-kind-story": "ストーリー",
-  "card-kind-task": "タスク"
+  "card-kind-task": "タスク",
+  "cardKindPopup-title": "カードの種類",
+  "card-kind-none": "通常のカード"
 }

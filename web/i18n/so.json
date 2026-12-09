@@ -2078,5 +2078,7 @@
   "zoom-out": "Ka Fogee",
   "custom-field-card-kinds": "Kaliya noocyadan kaarka (haddii aan midna la calaamadin: kaar kasta):",
   "card-kind-story": "Sheeko",
-  "card-kind-task": "Hawl"
+  "card-kind-task": "Hawl",
+  "cardKindPopup-title": "Nooca kaarka",
+  "card-kind-none": "Kaar caadi ah"
 }

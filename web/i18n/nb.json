@@ -2078,5 +2078,7 @@
   "zoom-out": "Zoom ut",
   "custom-field-card-kinds": "Bare på disse korttypene (ingen avkrysset: alle kort):",
   "card-kind-story": "Brukerhistorie",
-  "card-kind-task": "Oppgave"
+  "card-kind-task": "Oppgave",
+  "cardKindPopup-title": "Korttype",
+  "card-kind-none": "Vanlig kort"
 }
