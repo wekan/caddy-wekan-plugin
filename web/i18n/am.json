@@ -2082,5 +2082,6 @@
   "cardKindPopup-title": "የካርድ አይነት",
   "card-kind-none": "መደበኛ ካርድ",
   "showSum-field-on-list": "የመስኮችን ድምር ከዝርዝሩ ላይ አሳይ",
-  "sum-of-number-fields": "የዝርዝሩ ከላይ የሚታዩ የቁጥር ብጁ መስኮች ድምር"
+  "sum-of-number-fields": "የዝርዝሩ ከላይ የሚታዩ የቁጥር ብጁ መስኮች ድምር",
+  "date-range-of-fields": "ከዝርዝሩ ላይ ለማሳየት የተመረጡ የቀን ብጁ መስኮች የቀን ክልል"
 }

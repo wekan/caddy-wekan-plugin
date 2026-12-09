@@ -2082,5 +2082,6 @@
   "cardKindPopup-title": "卡片類型",
   "card-kind-none": "一般卡片",
   "showSum-field-on-list": "在清單頂端顯示欄位總合",
-  "sum-of-number-fields": "標記為「顯示於清單頂端」的自訂欄位數量總和"
+  "sum-of-number-fields": "標記為「顯示於清單頂端」的自訂欄位數量總和",
+  "date-range-of-fields": "標記為「顯示在清單頂端」的日期自訂欄位的日期範圍"
 }

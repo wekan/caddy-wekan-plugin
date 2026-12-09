@@ -2082,5 +2082,6 @@
   "cardKindPopup-title": "Txartel mota",
   "card-kind-none": "Txartel arrunta",
   "showSum-field-on-list": "Mostra la suma de camps a la part superior de la llista",
-  "sum-of-number-fields": "Zerrendaren goialdean erakusten diren zenbakizko eremu pertsonalizatuen batura"
+  "sum-of-number-fields": "Zerrendaren goialdean erakusten diren zenbakizko eremu pertsonalizatuen batura",
+  "date-range-of-fields": "Zerrendaren goialdean erakusteko markatutako data motako eremu pertsonalizatuen data-tartea"
 }

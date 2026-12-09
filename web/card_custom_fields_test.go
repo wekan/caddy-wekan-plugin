@@ -190,7 +190,7 @@ func TestCardDetailsCustomFields(t *testing.T) {
 		`[{"_id":"fnum"},{"$set":{"showSumAtTopOfList":true}}]`); code != http.StatusOK {
 		t.Fatalf("enable numeric total: %d %v", code, answer)
 	}
-	_, _ = w.s.AddCard(ctx, b, u, l.ID, sw.ID, "No numeric value")
+	blank, _ := w.s.AddCard(ctx, b, u, l.ID, sw.ID, "No numeric value")
 	low, _ := w.s.AddCard(ctx, b, u, l.ID, sw.ID, "Low numeric value")
 	_, _ = w.db.Collection("cards").UpdateOne(ctx, bson.M{"_id": low.ID},
 		bson.M{"$set": bson.M{"customFields": bson.A{bson.M{"_id": "fnum", "value": -2}}}})
@@ -207,6 +207,30 @@ func TestCardDetailsCustomFields(t *testing.T) {
 	if code := setKinds(`[]`); code != http.StatusOK {
 		t.Fatalf("clear kind restriction: %d", code)
 	}
+	setDateSummary := func(enabled string) {
+		t.Helper()
+		if code, answer := methodCall(t, w, ann, "/customFields/update",
+			`[{"_id":"fdate"},{"$set":{"showSumAtTopOfList":`+enabled+`}}]`); code != http.StatusOK {
+			t.Fatalf("switch date summary: %d %v", code, answer)
+		}
+	}
+	_, _ = w.db.Collection("cards").UpdateOne(ctx, bson.M{"_id": low.ID},
+		bson.M{"$push": bson.M{"customFields": bson.M{"_id": "fdate", "value": "2099-01-03"}}})
+	_, _ = w.db.Collection("cards").UpdateOne(ctx, bson.M{"_id": blank.ID},
+		bson.M{"$set": bson.M{"customFields": bson.A{bson.M{"_id": "fdate", "value": "unknown"}}}})
+	setDateSummary("true")
+	_, rangePage := get(t, ann, cardURL)
+	rangeStart := strings.Index(rangePage, `title="Date range`)
+	if rangeStart < 0 {
+		t.Fatal("list must render a date-range badge")
+	}
+	rangeHTML := strings.SplitN(rangePage[rangeStart:], "</span>", 2)[0]
+	for _, want := range []string{"(2/3)", `datetime="2099-01-03T00:00:00Z"`, `datetime="2099-12-31T17:00:00Z"`} {
+		if !strings.Contains(rangeHTML, want) {
+			t.Errorf("date range missing %s: %s", want, rangeHTML)
+		}
+	}
+	setDateSummary("false")
 	// Negatives.
 	if code := post(ann, "fdrop", url.Values{"value": {"huge"}}); code != http.StatusBadRequest || value("fdrop") != "big" {
 		t.Errorf("negative: not one of the items: %d", code)

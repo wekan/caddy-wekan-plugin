@@ -2085,5 +2085,6 @@
   "cardKindPopup-title": "'echletHom Segh",
   "card-kind-none": "'echletHom motlh",
   "showSum-field-on-list": "tetlh yorDaq De' mI' boqlu'bogh yI'ang",
-  "sum-of-number-fields": "mI' pInpu' beq nuvbogh telHa'lu'meH tetlhutlh porghmey'e' choHmoHlu'bogh"
+  "sum-of-number-fields": "mI' pInpu' beq nuvbogh telHa'lu'meH tetlhutlh porghmey'e' choHmoHlu'bogh",
+  "date-range-of-fields": "poH cha'moHlu'pu'bogh De' machmey tetlh Dung"
 }

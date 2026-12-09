@@ -2082,5 +2082,6 @@
   "cardKindPopup-title": "Karta turi",
   "card-kind-none": "Oddiy karta",
   "showSum-field-on-list": "Roʻyxatning yuqori qismidagi maydonlar yigʻindisini koʻrsatish",
-  "sum-of-number-fields": "Roʻyxat tepasida koʻrsatiladigan raqamli maxsus maydonlar yigʻindisi"
+  "sum-of-number-fields": "Roʻyxat tepasida koʻrsatiladigan raqamli maxsus maydonlar yigʻindisi",
+  "date-range-of-fields": "Roʻyxat yuqori qismida koʻrsatish uchun belgilangan sana turidagi moslashtirilgan maydonlarning sana oraligʻi"
 }

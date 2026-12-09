@@ -2082,5 +2082,6 @@
   "cardKindPopup-title": "Vrsta kartice",
   "card-kind-none": "Običajna kartica",
   "showSum-field-on-list": "Prikaži vsoto polj na vrhu seznama",
-  "sum-of-number-fields": "Vsota številskih polj po meri, prikazanih na vrhu seznama"
+  "sum-of-number-fields": "Vsota številskih polj po meri, prikazanih na vrhu seznama",
+  "date-range-of-fields": "Obseg datumov datumskih polj po meri, označenih za prikaz na vrhu seznama"
 }

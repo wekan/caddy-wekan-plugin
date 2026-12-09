@@ -2082,5 +2082,6 @@
   "cardKindPopup-title": "Momo kāri",
   "card-kind-none": "Kāri noa",
   "showSum-field-on-list": "Whakaatu tapeke āpure ki runga o te rārangi",
-  "sum-of-number-fields": "Te huinga o ngā āpure tau ā-ritenga e whakaatuhia ana i runga ake o te rārangi"
+  "sum-of-number-fields": "Te huinga o ngā āpure tau ā-ritenga e whakaatuhia ana i runga ake o te rārangi",
+  "date-range-of-fields": "Te awhe rā o ngā āpure ritenga rā kua tohua kia whakaatuhia ki runga o te rārangi"
 }

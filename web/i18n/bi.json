@@ -2082,5 +2082,6 @@
   "cardKindPopup-title": "Kaen kad",
   "card-kind-none": "Kad nomo",
   "showSum-field-on-list": "Soemaot totel blong ol fil long antap blong lis",
-  "sum-of-number-fields": "Sam blong ol namba kastom fil we oli soem antap long lis"
+  "sum-of-number-fields": "Sam blong ol namba kastom fil we oli soem antap long lis",
+  "date-range-of-fields": "Taem bitwin ol deit long ol spesel fil we oli makem blong soemaot long antap blong lis"
 }

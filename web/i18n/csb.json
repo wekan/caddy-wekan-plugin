@@ -2082,5 +2082,6 @@
   "cardKindPopup-title": "Ôrt kôrtë",
   "card-kind-none": "Zwëkłô kôrta",
   "showSum-field-on-list": "Pòkôżë sëmã pòl na górze lëstë",
-  "sum-of-number-fields": "Sëma numerowëch swòjich pòlów pòkôzónëch na górze lëstë"
+  "sum-of-number-fields": "Sëma numerowëch swòjich pòlów pòkôzónëch na górze lëstë",
+  "date-range-of-fields": "Zakres datów pòlów daty òznaczonëch do pòkazywaniô na górze lëstë"
 }

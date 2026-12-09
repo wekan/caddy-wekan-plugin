@@ -118,11 +118,57 @@ func (summary *numericFieldSummary) merge(other numericFieldSummary) {
 	summary.sum += other.sum
 }
 
+type listDateRange struct {
+	first, last time.Time
+	cards       int
+}
+
+func (dates *listDateRange) include(first, last time.Time) {
+	if dates.cards == 0 || first.Before(dates.first) {
+		dates.first = first
+	}
+	if dates.cards == 0 || last.After(dates.last) {
+		dates.last = last
+	}
+	dates.cards++
+}
+
+type listDateLabel struct {
+	ISO, Text string
+}
+
+func customFieldSummaryDate(value any) (time.Time, bool) {
+	if date := dueDateOf(value); date.Set() {
+		return *date.At, true
+	}
+	switch v := value.(type) {
+	case string:
+		for _, layout := range []string{time.RFC3339Nano, time.DateOnly} {
+			if parsed, err := time.Parse(layout, v); err == nil {
+				return parsed, true
+			}
+		}
+	case int32:
+		return time.UnixMilli(int64(v)), true
+	case int64:
+		if v >= -8640000000000000 && v <= 8640000000000000 {
+			return time.UnixMilli(v), true
+		}
+	case float64:
+		if v >= -8640000000000000 && v <= 8640000000000000 {
+			return time.UnixMilli(int64(v)), true
+		}
+	}
+	return time.Time{}, false
+}
+
 // Board cards are grouped into list rows before applying display filters.
-func (s *Server) annotateListFieldTotals(ctx context.Context, b *Board, viewer *User, lanes []lane) {
+func (s *Server) annotateListFieldTotals(ctx context.Context, b *Board, viewer *User, lanes []lane, dateFormat string) {
 	definitions := map[string]bson.M{}
+	showNumbers := false
 	for _, def := range s.cardFieldDefinitions(ctx, b, viewer) {
-		if def["type"] == "number" && def["showSumAtTopOfList"] == true {
+		if (def["type"] == "number" || def["type"] == "date") && def["showSumAtTopOfList"] == true {
+			showNumbers = showNumbers || def["type"] == "number"
 			definitions[docString(def, "_id")] = def
 		}
 	}
@@ -137,6 +183,7 @@ func (s *Server) annotateListFieldTotals(ctx context.Context, b *Board, viewer *
 	}
 	defer cur.Close(ctx)
 	summaries := map[string]numericFieldSummary{}
+	datesByCard := map[string]listDateRange{}
 	for cur.Next(ctx) {
 		var raw bson.M
 		if cur.Decode(&raw) != nil {
@@ -145,6 +192,7 @@ func (s *Server) annotateListFieldTotals(ctx context.Context, b *Board, viewer *
 		fields, _ := raw["customFields"].(bson.A)
 		seen := map[string]bool{}
 		var summary numericFieldSummary
+		var dates listDateRange
 		for _, field := range fields {
 			id, _ := nestedField(field, "_id").(string)
 			def, show := definitions[id]
@@ -152,6 +200,12 @@ func (s *Server) annotateListFieldTotals(ctx context.Context, b *Board, viewer *
 				continue
 			}
 			seen[id] = true
+			if def["type"] == "date" {
+				if stamp, ok := customFieldSummaryDate(nestedField(field, "value")); ok {
+					dates.include(stamp, stamp)
+				}
+				continue
+			}
 			value := formatFieldNumber(nestedField(field, "value"))
 			n, err := strconv.ParseFloat(strings.Replace(strings.TrimSpace(value), ",", ".", 1), 64)
 			if err == nil && !math.IsNaN(n) && !math.IsInf(n, 0) {
@@ -159,6 +213,7 @@ func (s *Server) annotateListFieldTotals(ctx context.Context, b *Board, viewer *
 			}
 		}
 		summaries[docString(raw, "_id")] = summary
+		datesByCard[docString(raw, "_id")] = dates
 	}
 	if cur.Err() != nil {
 		return
@@ -168,25 +223,39 @@ func (s *Server) annotateListFieldTotals(ctx context.Context, b *Board, viewer *
 		for i := range lane.Lists {
 			list := &lane.Lists[i]
 			var summary numericFieldSummary
+			var dates listDateRange
 			cardCount := 0
 			for _, card := range list.Cards {
 				if restricted && !slices.Contains(card.Assignees, viewer.ID) {
 					continue
 				}
 				cardCount++
+				if entry := datesByCard[card.ID]; entry.cards > 0 {
+					dates.include(entry.first, entry.last)
+				}
 				entry := summaries[card.ID]
 				if entry.count > 0 {
 					entry.count = 1
 					summary.merge(entry)
 				}
 			}
-			if !math.IsInf(summary.sum, 0) && !math.IsNaN(summary.sum) {
+			if showNumbers && !math.IsInf(summary.sum, 0) && !math.IsNaN(summary.sum) {
 				list.NumericFieldTotal = strconv.FormatFloat(summary.sum, 'f', -1, 64)
 			}
 			if summary.count > 0 {
 				list.NumericFieldStats = " (" + strconv.FormatFloat(summary.min, 'f', -1, 64) + "–" +
 					strconv.FormatFloat(summary.max, 'f', -1, 64) + ", " + strconv.Itoa(summary.count) + "/" +
 					strconv.Itoa(cardCount) + ")"
+			}
+			if dates.cards > 0 {
+				label := func(t time.Time) listDateLabel {
+					return listDateLabel{t.UTC().Format(time.RFC3339), formatDateByUserPreference(t, dateFormat, false, time.Local.String())}
+				}
+				list.FirstFieldDate = label(dates.first)
+				if !dates.first.Equal(dates.last) {
+					list.LastFieldDate = label(dates.last)
+				}
+				list.DateFieldStats = " (" + strconv.Itoa(dates.cards) + "/" + strconv.Itoa(cardCount) + ")"
 			}
 		}
 	}

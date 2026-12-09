@@ -2082,5 +2082,6 @@
   "cardKindPopup-title": "Tip ta' karta",
   "card-kind-none": "Karta ordinarja",
   "showSum-field-on-list": "Uri s-somma tal-oqsma fil-quċċata tal-lista",
-  "sum-of-number-fields": "Somma tal-oqsma numeriċi personalizzati murija fil-quċċata tal-lista"
+  "sum-of-number-fields": "Somma tal-oqsma numeriċi personalizzati murija fil-quċċata tal-lista",
+  "date-range-of-fields": "Firxa tad-dati tal-oqsma personalizzati tat-tip data mmarkati biex jidhru fil-quċċata tal-lista"
 }

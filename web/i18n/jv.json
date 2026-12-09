@@ -2082,5 +2082,6 @@
   "cardKindPopup-title": "Jinis kertu",
   "card-kind-none": "Kertu biasa",
   "showSum-field-on-list": "Tampilake gunggung kolom ing ndhuwur dhaptar",
-  "sum-of-number-fields": "Jumlah kolom khusus angka sing ditampilake ing ndhuwur dhaptar"
+  "sum-of-number-fields": "Jumlah kolom khusus angka sing ditampilake ing ndhuwur dhaptar",
+  "date-range-of-fields": "Rentang tanggal kolom kustom tanggal sing ditandhani supaya katon ing ndhuwur dhaptar"
 }

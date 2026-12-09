@@ -2082,5 +2082,6 @@
   "cardKindPopup-title": "Kortin tyyppi",
   "card-kind-none": "Tavallinen kortti",
   "showSum-field-on-list": "Näytä kenttien summa listan yläosassa",
-  "sum-of-number-fields": "Listan yläreunassa näytettävien numeeristen mukautettujen kenttien summa"
+  "sum-of-number-fields": "Listan yläreunassa näytettävien numeeristen mukautettujen kenttien summa",
+  "date-range-of-fields": "Luettelon yläosassa näytettäväksi merkittyjen päivämäärätyyppisten mukautettujen kenttien päivämääräväli"
 }

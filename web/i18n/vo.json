@@ -2082,5 +2082,6 @@
   "cardKindPopup-title": "Sot kada",
   "card-kind-none": "Kad kösömik",
   "showSum-field-on-list": "Jonön kobonumi felas pö löp liseda",
-  "sum-of-number-fields": "Sum felas numik lönik, kels pemalons ad pajonön sumo liseda"
+  "sum-of-number-fields": "Sum felas numik lönik, kels pemalons ad pajonön sumo liseda",
+  "date-range-of-fields": "Vüdäts felas dätik lönik, kels pemalons ad pajonön sumo liseda"
 }

@@ -2082,5 +2082,6 @@
   "cardKindPopup-title": "Kain kat",
   "card-kind-none": "Kat nating",
   "showSum-field-on-list": "Soim sum bilong fields long top bilong lis",
-  "sum-of-number-fields": "Adijumap bilong ol namba fil we ol i kamapim antap long lista"
+  "sum-of-number-fields": "Adijumap bilong ol namba fil we ol i kamapim antap long lista",
+  "date-range-of-fields": "Rot bilong de bilong ol kastom fil we oli makim long soim antap long lis"
 }

@@ -2082,5 +2082,6 @@
   "cardKindPopup-title": "Muxaka wa khadi",
   "card-kind-none": "Khadi ra ntolovelo",
   "showSum-field-on-list": "Komba nhlengeleto wa tinsimu ehenhla ka nxaxamelo",
-  "sum-of-number-fields": "Nhlanganisela ya masimu ya tinhlayo yo tibumbela leyi kombisiwaka ehenhla ka nxaxamelo"
+  "sum-of-number-fields": "Nhlanganisela ya masimu ya tinhlayo yo tibumbela leyi kombisiwaka ehenhla ka nxaxamelo",
+  "date-range-of-fields": "Nkarhi wa siku wa tinsimana leti hlawuriweke ku kombisa ehenhla ka nxaxamelo"
 }

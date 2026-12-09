@@ -1026,13 +1026,16 @@
                   |  {{t $.L "showLabel-field-on-card"}}
                 p.warning(role="alert", hidden)
                 button.primary.wide(type="submit") {{t $.L "save"}}
-                if eq .Type "number"
+                if or (eq .Type "number") (eq .Type "date")
                   label
                     if .ShowListTotal
                       input(type="checkbox", name="showSumAtTopOfList", checked)
                     else
                       input(type="checkbox", name="showSumAtTopOfList")
-                    |  {{t $.L "showSum-field-on-list"}}
+                    if eq .Type "date"
+                      |  {{t $.L "date-range-of-fields"}}
+                    else
+                      |  {{t $.L "showSum-field-on-list"}}
                 fieldset
                   legend {{t $.L "custom-field-card-kinds"}}
                   label
@@ -1640,6 +1643,12 @@
                         i.fa.fa-caret-down
                     if .NumericFieldTotal
                       span.list-sum-badge(title="{{t $.L `sum-of-number-fields`}}{{.NumericFieldStats}}") ∑ {{.NumericFieldTotal}}
+                    if .FirstFieldDate.ISO
+                      span.list-sum-badge(title="{{t $.L `date-range-of-fields`}}{{.DateFieldStats}}")
+                        time(datetime="{{.FirstFieldDate.ISO}}") {{.FirstFieldDate.Text}}
+                        if .LastFieldDate.ISO
+                          | &nbsp;–&nbsp;
+                          time(datetime="{{.LastFieldDate.ISO}}") {{.LastFieldDate.Text}}
                     span.list-header-name {{.Title}}
                     if watching $.User .Watchers
                       i.list-header-watch-icon.fa.fa-eye(title="{{t $.L `watching`}}")

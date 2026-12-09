@@ -2082,5 +2082,6 @@
   "cardKindPopup-title": "Tipe de carta",
   "card-kind-none": "Carta ordinària",
   "showSum-field-on-list": "Mostrar la soma dels camps en naut de la lista",
-  "sum-of-number-fields": "Soma dels camps numerics personalizats afichats amont de la lista"
+  "sum-of-number-fields": "Soma dels camps numerics personalizats afichats amont de la lista",
+  "date-range-of-fields": "Interval de datas dels camps personalizats de tipe data marcats per s'afichar amont de la lista"
 }

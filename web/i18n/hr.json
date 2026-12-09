@@ -2082,5 +2082,6 @@
   "cardKindPopup-title": "Vrsta kartice",
   "card-kind-none": "Obična kartica",
   "showSum-field-on-list": "Prikaži zbroj polja na vrhu popisa",
-  "sum-of-number-fields": "Zbroj numeričkih prilagođenih polja prikazanih na vrhu popisa"
+  "sum-of-number-fields": "Zbroj numeričkih prilagođenih polja prikazanih na vrhu popisa",
+  "date-range-of-fields": "Raspon datuma prilagođenih polja tipa datum označenih za prikaz na vrhu popisa"
 }

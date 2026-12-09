@@ -2082,5 +2082,6 @@
   "cardKindPopup-title": "Lushaka lwa garaṱa",
   "card-kind-none": "Garaṱa ya misi yoṱhe",
   "showSum-field-on-list": "Sumbedza ṱhanganyelo ya fhethu ha data mathomoni a mutevhe",
-  "sum-of-number-fields": "Ṱhanganyelo ya fhethu ha nomboro ho dzudzanywaho ho swayiwaho u sumbedzwa mathomoni a mutevhe"
+  "sum-of-number-fields": "Ṱhanganyelo ya fhethu ha nomboro ho dzudzanywaho ho swayiwaho u sumbedzwa mathomoni a mutevhe",
+  "date-range-of-fields": "Tshifhinga tsha maḓuvha tsha fhethu ha datumu ho dzudzanywaho ho swayiwaho u sumbedzwa mathomoni a mutevhe"
 }

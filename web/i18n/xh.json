@@ -2082,5 +2082,6 @@
   "cardKindPopup-title": "Uhlobo lwekhadi",
   "card-kind-none": "Ikhadi eliqhelekileyo",
   "showSum-field-on-list": "Bonisa isixa semihlaba phezulu kuluhlu",
-  "sum-of-number-fields": "Isamba samabala amanani azenzelweyo aboniswa phezulu koluhlu"
+  "sum-of-number-fields": "Isamba samabala amanani azenzelweyo aboniswa phezulu koluhlu",
+  "date-range-of-fields": "Uluhlu lomhla lwamacandelo aziqhelanisayo ohlobo lomhla aphawulelwe ukuboniswa phezulu koluhlu"
 }

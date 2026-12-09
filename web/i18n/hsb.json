@@ -2082,5 +2082,6 @@
   "cardKindPopup-title": "Družina karty",
   "card-kind-none": "Normalna karta",
   "showSum-field-on-list": "Sumu polow horjeka w lisćinje pokazać",
-  "sum-of-number-fields": "Suma ličbnych swójskich polow, kotrež so horjeka lisćiny pokazuja"
+  "sum-of-number-fields": "Suma ličbnych swójskich polow, kotrež so horjeka lisćiny pokazuja",
+  "date-range-of-fields": "Datumowy wobłuk datumowych swójskich polow, kotrež maja so horjeka lisćiny pokazać"
 }

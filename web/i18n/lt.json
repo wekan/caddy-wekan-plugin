@@ -2082,5 +2082,6 @@
   "cardKindPopup-title": "Kortelės tipas",
   "card-kind-none": "Įprasta kortelė",
   "showSum-field-on-list": "Rodyti laukų sumą sąrašo viršuje",
-  "sum-of-number-fields": "Skaitinių tinkintų laukų, rodomų sąrašo viršuje, suma"
+  "sum-of-number-fields": "Skaitinių tinkintų laukų, rodomų sąrašo viršuje, suma",
+  "date-range-of-fields": "Sąrašo viršuje rodyti pažymėtų datos tipo pasirinktinių laukų datų intervalas"
 }

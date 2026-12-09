@@ -2082,5 +2082,6 @@
   "cardKindPopup-title": "Jenis kad",
   "card-kind-none": "Kad biasa",
   "showSum-field-on-list": "Papar jumlah ruang pada atas senarai",
-  "sum-of-number-fields": "Jumlah medan tersuai berangka yang dipaparkan di bahagian atas senarai"
+  "sum-of-number-fields": "Jumlah medan tersuai berangka yang dipaparkan di bahagian atas senarai",
+  "date-range-of-fields": "Julat tarikh medan tersuai jenis tarikh yang ditandakan untuk dipaparkan di bahagian atas senarai"
 }

@@ -859,6 +859,8 @@ type laneList struct {
 	List
 	Lane                                 string // the swimlane this list is shown in
 	NumericFieldTotal, NumericFieldStats string
+	FirstFieldDate, LastFieldDate        listDateLabel
+	DateFieldStats                       string
 	Cards                                []Card
 	Collapsed                            bool // folded by this user, in this swimlane (#6712)
 	CanAdd                               bool // this user may add a card here: the list's rule, else the board's (#4527)
@@ -944,7 +946,9 @@ func (s *Server) boardPage(w http.ResponseWriter, r *http.Request, u *User) {
 		s.boardShop(w, r, b, viewer, lanes)
 		return
 	}
-	s.annotateListFieldTotals(r.Context(), b, u, lanes)
+	siteDate := s.siteDateFormat(r.Context())
+	dateFormat := boardDateFormat(u, b, siteDate)
+	s.annotateListFieldTotals(r.Context(), b, u, lanes, dateFormat)
 	// The Filter sidebar's Advanced Filter: the typed one when it parses, else
 	// the last that did (?last=), as WeKan's sidebar keeps its last selector.
 	typed, applied := strings.TrimSpace(r.URL.Query().Get("advanced")), ""
@@ -1020,8 +1024,6 @@ func (s *Server) boardPage(w http.ResponseWriter, r *http.Request, u *User) {
 	// cardsSortPopup's display order (board_sort.go).
 	cardSort := parseCardSort(r.URL.Query())
 	s.sortLaneCards(r.Context(), b, lanes, cardSort)
-	siteDate := s.siteDateFormat(r.Context())
-	dateFormat := boardDateFormat(u, b, siteDate)
 	s.annotateMinicards(r.Context(), b, viewer, lanes, dateFormat)
 	s.annotateScrumMinicards(r.Context(), b, languageOf(r, u).Tag, lanes)
 	starred := slices.Contains(u.Profile.StarredBoards, b.ID)

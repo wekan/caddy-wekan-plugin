@@ -2082,5 +2082,6 @@
   "cardKindPopup-title": "Uri ng kard",
   "card-kind-none": "Karaniwang kard",
   "showSum-field-on-list": "Ipakita sum of fields sa itaas of listahan",
-  "sum-of-number-fields": "Kabuuan ng mga numerikong custom na larangan na ipinapakita sa itaas ng listahan"
+  "sum-of-number-fields": "Kabuuan ng mga numerikong custom na larangan na ipinapakita sa itaas ng listahan",
+  "date-range-of-fields": "Saklaw ng petsa ng mga custom na field na uri ng petsa na minarkahan upang ipakita sa itaas ng listahan"
 }
