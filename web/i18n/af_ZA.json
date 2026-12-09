@@ -2080,5 +2080,7 @@
   "card-kind-story": "Gebruikersverhaal",
   "card-kind-task": "Taak",
   "cardKindPopup-title": "Kaartsoort",
-  "card-kind-none": "Gewone kaart"
+  "card-kind-none": "Gewone kaart",
+  "showSum-field-on-list": "Wys som van velde boaan lys",
+  "sum-of-number-fields": "Som van numeriese pasgemaakte velde wat bo-aan die lys gewys word"
 }

@@ -2080,5 +2080,7 @@
   "card-kind-story": "Sgeulachd",
   "card-kind-task": "Gnìomh",
   "cardKindPopup-title": "Seòrsa na cairte",
-  "card-kind-none": "Cairt àbhaisteach"
+  "card-kind-none": "Cairt àbhaisteach",
+  "showSum-field-on-list": "Seall suim nan raointean aig barr na liosta",
+  "sum-of-number-fields": "Suim nan raointean àireamhach gnàthaichte a thèid a shealltainn aig mullach an liosta"
 }

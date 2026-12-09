@@ -186,6 +186,23 @@ func TestCardDetailsCustomFields(t *testing.T) {
 	if _, ordinary := get(t, ann, cardURL); !strings.Contains(ordinary, `data-field="fnum"`) {
 		t.Error("clearing restrictions must show the value on ordinary cards")
 	}
+	if code, answer := methodCall(t, w, ann, "/customFields/update",
+		`[{"_id":"fnum"},{"$set":{"showSumAtTopOfList":true}}]`); code != http.StatusOK {
+		t.Fatalf("enable numeric total: %d %v", code, answer)
+	}
+	_, total := get(t, ann, cardURL)
+	if !strings.Contains(total, `name="showSumAtTopOfList" checked`) || !strings.Contains(total, "∑ 3.5") {
+		t.Error("picker must show the saved flag and the header must show the sum")
+	}
+	if code := setKinds(`["story"]`); code != http.StatusOK {
+		t.Fatalf("scope total to Story: %d", code)
+	}
+	if _, total := get(t, ann, cardURL); !strings.Contains(total, "∑ 0") || strings.Contains(total, "∑ 3.5") {
+		t.Error("total must ignore values on cards of another kind")
+	}
+	if code := setKinds(`[]`); code != http.StatusOK {
+		t.Fatalf("clear kind restriction: %d", code)
+	}
 	// Negatives.
 	if code := post(ann, "fdrop", url.Values{"value": {"huge"}}); code != http.StatusBadRequest || value("fdrop") != "big" {
 		t.Errorf("negative: not one of the items: %d", code)
@@ -220,8 +237,8 @@ func TestCardDetailsCustomFields(t *testing.T) {
 		t.Fatalf("admin could not restrict visibility: %d", code)
 	}
 	_, memberPage = get(t, bobc, cardURL)
-	if strings.Contains(memberPage, "Project &amp; points") {
-		t.Error("admin-only field is visible to an ordinary member")
+	if strings.Contains(memberPage, "Project &amp; points") || strings.Contains(memberPage, "list-sum-badge") {
+		t.Error("admin-only field or its total is visible to an ordinary member")
 	}
 	_, adminPage := get(t, ann, cardURL)
 	if !strings.Contains(adminPage, `name="adminOnly" checked`) || !strings.Contains(adminPage, `name="readOnly" checked`) {

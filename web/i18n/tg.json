@@ -2080,5 +2080,7 @@
   "card-kind-story": "Ҳикоя",
   "card-kind-task": "Вазифа",
   "cardKindPopup-title": "Навъи корт",
-  "card-kind-none": "Корти оддӣ"
+  "card-kind-none": "Корти оддӣ",
+  "showSum-field-on-list": "Нишон додани ҷамъи майдонҳо дар болои рӯйхат",
+  "sum-of-number-fields": "Ҷамъи майдонҳои раками фармоишии дар болои рӯйхат нишондодашуда"
 }

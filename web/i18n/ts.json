@@ -2080,5 +2080,7 @@
   "card-kind-story": "Xitori",
   "card-kind-task": "Ntirho",
   "cardKindPopup-title": "Muxaka wa khadi",
-  "card-kind-none": "Khadi ra ntolovelo"
+  "card-kind-none": "Khadi ra ntolovelo",
+  "showSum-field-on-list": "Komba nhlengeleto wa tinsimu ehenhla ka nxaxamelo",
+  "sum-of-number-fields": "Nhlanganisela ya masimu ya tinhlayo yo tibumbela leyi kombisiwaka ehenhla ka nxaxamelo"
 }

@@ -2080,5 +2080,7 @@
   "card-kind-story": "Hikoya",
   "card-kind-task": "Vazifa",
   "cardKindPopup-title": "Karta turi",
-  "card-kind-none": "Oddiy karta"
+  "card-kind-none": "Oddiy karta",
+  "showSum-field-on-list": "Roʻyxatning yuqori qismidagi maydonlar yigʻindisini koʻrsatish",
+  "sum-of-number-fields": "Roʻyxat tepasida koʻrsatiladigan raqamli maxsus maydonlar yigʻindisi"
 }

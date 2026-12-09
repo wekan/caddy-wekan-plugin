@@ -2080,5 +2080,7 @@
   "card-kind-story": "স্টোরি",
   "card-kind-task": "কাজ",
   "cardKindPopup-title": "কার্ডের ধরন",
-  "card-kind-none": "সাধারণ কার্ড"
+  "card-kind-none": "সাধারণ কার্ড",
+  "showSum-field-on-list": "তালিকার শীর্ষে ক্ষেত্রগুলোর যোগফল দেখান",
+  "sum-of-number-fields": "তালিকার উপরে প্রদর্শিত সংখ্যাসূচক কাস্টম ফিল্ডের সমষ্টি"
 }

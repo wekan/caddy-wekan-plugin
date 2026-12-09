@@ -2080,5 +2080,7 @@
   "card-kind-story": "Itan",
   "card-kind-task": "Iṣẹ-ṣiṣe",
   "cardKindPopup-title": "Iru kaadi",
-  "card-kind-none": "Kaadi lasan"
+  "card-kind-none": "Kaadi lasan",
+  "showSum-field-on-list": "Ṣe afihan apao awọn aaye ni oke akojọ",
+  "sum-of-number-fields": "Àpapọ̀ àwọn àyè nọ́mbà àkànṣe tí a fihàn ní òkè àkọsílẹ̀"
 }

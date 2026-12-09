@@ -2080,5 +2080,7 @@
   "card-kind-story": "Stori",
   "card-kind-task": "Tasg",
   "cardKindPopup-title": "Math o gerdyn",
-  "card-kind-none": "Cerdyn arferol"
+  "card-kind-none": "Cerdyn arferol",
+  "showSum-field-on-list": "Dangos swm y meysydd ar frig y rhestr",
+  "sum-of-number-fields": "Cyfanswm y meysydd rhifol addasedig a ddangosir ar frig y rhestr"
 }

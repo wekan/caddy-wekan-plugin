@@ -2080,5 +2080,7 @@
   "card-kind-story": "Гісторыя",
   "card-kind-task": "Задача",
   "cardKindPopup-title": "Тып карткі",
-  "card-kind-none": "Звычайная картка"
+  "card-kind-none": "Звычайная картка",
+  "showSum-field-on-list": "Паказваць суму палёў уверсе спіса",
+  "sum-of-number-fields": "Сума лікавых карыстальніцкіх палёў, паказаных зверху спіса"
 }

@@ -2080,5 +2080,7 @@
   "card-kind-story": "สตอรี่",
   "card-kind-task": "งาน",
   "cardKindPopup-title": "ชนิดการ์ด",
-  "card-kind-none": "การ์ดทั่วไป"
+  "card-kind-none": "การ์ดทั่วไป",
+  "showSum-field-on-list": "แสดงผลรวมของฟิลด์ที่ด้านบนของรายการ",
+  "sum-of-number-fields": "ผลรวมของฟิลด์แบบกำหนดเองที่เป็นตัวเลขซึ่งแสดงที่ด้านบนของรายการ"
 }

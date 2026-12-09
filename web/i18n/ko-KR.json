@@ -2080,5 +2080,7 @@
   "card-kind-story": "스토리",
   "card-kind-task": "태스크",
   "cardKindPopup-title": "카드 종류",
-  "card-kind-none": "일반 카드"
+  "card-kind-none": "일반 카드",
+  "showSum-field-on-list": "리스트 상단에 필드 합계 표시",
+  "sum-of-number-fields": "목록 상단에 표시되는 숫자 사용자 지정 필드의 합계"
 }

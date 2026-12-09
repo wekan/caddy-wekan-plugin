@@ -1026,6 +1026,13 @@
                   |  {{t $.L "showLabel-field-on-card"}}
                 p.warning(role="alert", hidden)
                 button.primary.wide(type="submit") {{t $.L "save"}}
+                if eq .Type "number"
+                  label
+                    if .ShowListTotal
+                      input(type="checkbox", name="showSumAtTopOfList", checked)
+                    else
+                      input(type="checkbox", name="showSumAtTopOfList")
+                    |  {{t $.L "showSum-field-on-list"}}
                 fieldset
                   legend {{t $.L "custom-field-card-kinds"}}
                   label
@@ -1631,6 +1638,8 @@
                     else
                       a.list-collapse-indicator.js-collapse(href="#", data-collapse="{{t $.L `collapse`}}", data-uncollapse="{{t $.L `uncollapse`}}", title="{{t $.L `collapse`}}", aria-label="{{t $.L `collapse`}}")
                         i.fa.fa-caret-down
+                    if .NumericFieldTotal
+                      span.list-sum-badge(title="{{t $.L `sum-of-number-fields`}}") ∑ {{.NumericFieldTotal}}
                     span.list-header-name {{.Title}}
                     if watching $.User .Watchers
                       i.list-header-watch-icon.fa.fa-eye(title="{{t $.L `watching`}}")

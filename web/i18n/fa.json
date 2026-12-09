@@ -2080,5 +2080,7 @@
   "card-kind-story": "داستان",
   "card-kind-task": "وظیفه",
   "cardKindPopup-title": "نوع کارت",
-  "card-kind-none": "کارت معمولی"
+  "card-kind-none": "کارت معمولی",
+  "showSum-field-on-list": "نمایش مجموع فیلدها در بالای لیست",
+  "sum-of-number-fields": "مجموع فیلدهای عددی سفارشی نمایش‌داده‌شده در بالای فهرست"
 }

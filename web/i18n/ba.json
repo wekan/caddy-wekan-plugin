@@ -2080,5 +2080,7 @@
   "card-kind-story": "Тарих",
   "card-kind-task": "Бурыс",
   "cardKindPopup-title": "Карточка төрө",
-  "card-kind-none": "Ғәҙәти карточка"
+  "card-kind-none": "Ғәҙәти карточка",
+  "showSum-field-on-list": "Яландар суммаһын исемлек өҫтөндә күрһәтергә",
+  "sum-of-number-fields": "Исемлек өҫтөндә күрһәтелгән һанлы ярҙамсы баҫмаларҙың йыйылмаһы"
 }

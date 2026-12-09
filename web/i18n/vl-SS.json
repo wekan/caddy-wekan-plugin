@@ -2080,5 +2080,7 @@
   "card-kind-story": "Gebruikersverhaal",
   "card-kind-task": "Taak",
   "cardKindPopup-title": "Kaartsoort",
-  "card-kind-none": "Gewone kaart"
+  "card-kind-none": "Gewone kaart",
+  "showSum-field-on-list": "Toon totaal van velden bovenaan lijst",
+  "sum-of-number-fields": "Som van de numerieke maatwerkvelden die bovenaan de lijst getoond worden"
 }

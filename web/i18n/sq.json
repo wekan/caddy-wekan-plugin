@@ -2080,5 +2080,7 @@
   "card-kind-story": "Histori",
   "card-kind-task": "Detyrë",
   "cardKindPopup-title": "Lloji i kartës",
-  "card-kind-none": "Kartë e zakonshme"
+  "card-kind-none": "Kartë e zakonshme",
+  "showSum-field-on-list": "Shfaq shumën e fushave në krye të listës",
+  "sum-of-number-fields": "Shuma e fushave numerike të personalizuara të shfaqura në krye të listës"
 }

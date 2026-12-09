@@ -2080,5 +2080,7 @@
   "card-kind-story": "ᎧᏃᎮᏛ",
   "card-kind-task": "ᏗᎦᎸᏫᏍᏓᏁᏗ",
   "cardKindPopup-title": "ᎪᏪᎵ ᏧᏓᎴᏅᏛ",
-  "card-kind-none": "ᎤᏠᏱ ᎪᏪᎵ"
+  "card-kind-none": "ᎤᏠᏱ ᎪᏪᎵ",
+  "showSum-field-on-list": "ᏗᎪᏪᎵ ᎦᎸᎳᏗ ᏗᎧᏃᎮᏗ ᏧᎾᏓᏡᎬ ᎠᏄᎪᏫᏍᏗ",
+  "sum-of-number-fields": "ᏗᏓᏟᏌᏅ ᏗᎪᏪᎵ ᏗᏓᏟᏒᎯᏓᏍᏗ ᎦᏅᎯᏛ ᎠᏰᎵ ᎦᎸᎳᏗᏱ ᎬᏂᎨᏒ ᏥᏄᎵᏍᏔᏂᏙᎭ"
 }

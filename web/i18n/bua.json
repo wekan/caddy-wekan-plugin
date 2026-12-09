@@ -2080,5 +2080,7 @@
   "card-kind-story": "Түүхэ",
   "card-kind-task": "Даабари",
   "cardKindPopup-title": "Карточкын түрэл",
-  "card-kind-none": "Жэрын карточко"
+  "card-kind-none": "Жэрын карточко",
+  "showSum-field-on-list": "Жагсаалтын эхиндэ талбарнуудай ниилбэри харуулха",
+  "sum-of-number-fields": "Жагсаалтын дээдэ хэсэгтэ харуулагдаһан тоото талбарнуудай суу"
 }

@@ -2080,5 +2080,7 @@
   "card-kind-story": "Storia",
   "card-kind-task": "Cumpito",
   "cardKindPopup-title": "Tipo 'e carta",
-  "card-kind-none": "Carta normale"
+  "card-kind-none": "Carta normale",
+  "showSum-field-on-list": "Mostra 'a somma d'e campe ncopp'a lista",
+  "sum-of-number-fields": "Somma d' 'e cambe numeriche pesunalizzate ammustate 'ncoppa a lista"
 }

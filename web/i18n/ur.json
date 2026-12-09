@@ -2080,5 +2080,7 @@
   "card-kind-story": "کہانی",
   "card-kind-task": "کام",
   "cardKindPopup-title": "کارڈ کی قسم",
-  "card-kind-none": "عام کارڈ"
+  "card-kind-none": "عام کارڈ",
+  "showSum-field-on-list": "فہرست کے اوپر فیلڈز کا مجموعہ دکھائیں",
+  "sum-of-number-fields": "فہرست کے اوپر دکھانے کے لیے نشان زد عددی حسب ضرورت فیلڈز کا مجموعہ"
 }

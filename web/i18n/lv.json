@@ -2080,5 +2080,7 @@
   "card-kind-story": "Stāsts",
   "card-kind-task": "Uzdevums",
   "cardKindPopup-title": "Kartiņas veids",
-  "card-kind-none": "Parasta kartiņa"
+  "card-kind-none": "Parasta kartiņa",
+  "showSum-field-on-list": "Rādīt lauku summu saraksta augšdaļā",
+  "sum-of-number-fields": "Skaitlisko pielāgoto lauku summa, kas tiek rādīta saraksta augšpusē"
 }

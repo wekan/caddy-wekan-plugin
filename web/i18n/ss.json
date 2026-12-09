@@ -2080,5 +2080,7 @@
   "card-kind-story": "Indzaba",
   "card-kind-task": "Umsebenti",
   "cardKindPopup-title": "Luhlobo lwelikhadi",
-  "card-kind-none": "Likhadi lelivamile"
+  "card-kind-none": "Likhadi lelivamile",
+  "showSum-field-on-list": "Khombisa samba setindzawo etulu kweluhlu",
+  "sum-of-number-fields": "Inhlanganisela yemasimu enombolo lahleliwe leyakhonjiswa etulu kwelusu"
 }

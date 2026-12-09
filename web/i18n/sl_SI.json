@@ -2080,5 +2080,7 @@
   "card-kind-story": "Zgodba",
   "card-kind-task": "Naloga",
   "cardKindPopup-title": "Vrsta kartice",
-  "card-kind-none": "Običajna kartica"
+  "card-kind-none": "Običajna kartica",
+  "showSum-field-on-list": "Prikaži vsoto polj na vrhu seznama",
+  "sum-of-number-fields": "Vsota številskih polj po meri, prikazanih na vrhu seznama"
 }

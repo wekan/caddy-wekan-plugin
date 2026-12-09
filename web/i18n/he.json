@@ -2080,5 +2080,7 @@
   "card-kind-story": "סיפור",
   "card-kind-task": "משימה",
   "cardKindPopup-title": "סוג כרטיס",
-  "card-kind-none": "כרטיס רגיל"
+  "card-kind-none": "כרטיס רגיל",
+  "showSum-field-on-list": "הצגת סכום השדות בראש הרשימה",
+  "sum-of-number-fields": "סכום השדות המותאמים המספריים המוצגים בראש הרשימה"
 }

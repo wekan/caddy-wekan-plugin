@@ -2080,5 +2080,7 @@
   "card-kind-story": "Gyszichta",
   "card-kind-task": "Zadanie",
   "cardKindPopup-title": "Zorta karty",
-  "card-kind-none": "Zwykłŏ karta"
+  "card-kind-none": "Zwykłŏ karta",
+  "showSum-field-on-list": "Pokoż sumę pól na górze listy",
+  "sum-of-number-fields": "Suma liczbowych włosnych pól pokazowanych na gōrze wykazu"
 }

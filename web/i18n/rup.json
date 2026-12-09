@@ -2080,5 +2080,7 @@
   "card-kind-story": "Pãrmithi",
   "card-kind-task": "Huzmeti",
   "cardKindPopup-title": "Soi di cartã",
-  "card-kind-none": "Cartã di tuti dzãlili"
+  "card-kind-none": "Cartã di tuti dzãlili",
+  "showSum-field-on-list": "Aspuni suma a cãmpurlor nsus tu listã",
+  "sum-of-number-fields": "Suma a cãmpurlor personalizati di numir sãmnati ta s-aspunã nsus tu listã"
 }

@@ -2080,5 +2080,7 @@
   "card-kind-story": "Kuwento",
   "card-kind-task": "Gawain",
   "cardKindPopup-title": "Uri ng kard",
-  "card-kind-none": "Karaniwang kard"
+  "card-kind-none": "Karaniwang kard",
+  "showSum-field-on-list": "Ipakita sum of fields sa itaas of listahan",
+  "sum-of-number-fields": "Kabuuan ng mga numerikong custom na larangan na ipinapakita sa itaas ng listahan"
 }

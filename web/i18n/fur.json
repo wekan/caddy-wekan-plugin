@@ -2080,5 +2080,7 @@
   "card-kind-story": "Storie",
   "card-kind-task": "Ativitât",
   "cardKindPopup-title": "Gjenar di cjarte",
-  "card-kind-none": "Cjarte ordenarie"
+  "card-kind-none": "Cjarte ordenarie",
+  "showSum-field-on-list": "Mostre la somma dai campi in cima alla lista",
+  "sum-of-number-fields": "Sume dai cjamps numerics personalizâts mostrâts in cime ae liste"
 }

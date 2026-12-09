@@ -2080,5 +2080,7 @@
   "card-kind-story": "Storia cuntata",
   "card-kind-task": "Compitu",
   "cardKindPopup-title": "Tipu di carta",
-  "card-kind-none": "Carta urdinaria"
+  "card-kind-none": "Carta urdinaria",
+  "showSum-field-on-list": "Ammustra la summa dî campi ncima â lista",
+  "sum-of-number-fields": "A somma dî campi numèrici pirsunalizzati mustrati n cima â lista"
 }

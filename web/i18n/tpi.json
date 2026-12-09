@@ -2080,5 +2080,7 @@
   "card-kind-story": "Stori",
   "card-kind-task": "Wok",
   "cardKindPopup-title": "Kain kat",
-  "card-kind-none": "Kat nating"
+  "card-kind-none": "Kat nating",
+  "showSum-field-on-list": "Soim sum bilong fields long top bilong lis",
+  "sum-of-number-fields": "Adijumap bilong ol namba fil we ol i kamapim antap long lista"
 }

@@ -2080,5 +2080,7 @@
   "card-kind-story": "قصة",
   "card-kind-task": "مهمة",
   "cardKindPopup-title": "نوع البطاقة",
-  "card-kind-none": "بطاقة عادية"
+  "card-kind-none": "بطاقة عادية",
+  "showSum-field-on-list": "عرض مجموع الحقول أعلى القائمة",
+  "sum-of-number-fields": "مجموع الحقول الرقمية المخصصة الظاهرة أعلى القائمة"
 }

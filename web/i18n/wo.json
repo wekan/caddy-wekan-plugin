@@ -2080,5 +2080,7 @@
   "card-kind-story": "Léeb",
   "card-kind-task": "Liggéey",
   "cardKindPopup-title": "Xeetu karta",
-  "card-kind-none": "Karta bu nekk ni yeneen"
+  "card-kind-none": "Karta bu nekk ni yeneen",
+  "showSum-field-on-list": "Wone boolebu dayo yi ci wàllu dugal yi ci kaw limu bi",
+  "sum-of-number-fields": "Limu i champ yu limu jëfandikoo di feeñu ci kaw lëkkalekaay bi"
 }

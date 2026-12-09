@@ -2080,5 +2080,7 @@
   "card-kind-story": "ዛንታ",
   "card-kind-task": "ሹቁል",
   "cardKindPopup-title": "ዓይነት ወረቀት ካርድ",
-  "card-kind-none": "ዓዳይ ወረቀት ካርድ"
+  "card-kind-none": "ዓዳይ ወረቀት ካርድ",
+  "showSum-field-on-list": "ድምር ሜዳታት ኣብ ላዕሊ ዝርዝር ኣርኢ",
+  "sum-of-number-fields": "ድምር ናይ ቁጽሪ ፍሉይ ሜዳታት ኣብ ላዕሊ ዝርዝር ዚርአዩ"
 }

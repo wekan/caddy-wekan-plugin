@@ -2080,5 +2080,7 @@
   "card-kind-story": "Carita",
   "card-kind-task": "Tugas",
   "cardKindPopup-title": "Jeunèh kad",
-  "card-kind-none": "Kad biasa"
+  "card-kind-none": "Kad biasa",
+  "showSum-field-on-list": "Peuleumah hase peujumlah nilai ruang di ateueh senarai",
+  "sum-of-number-fields": "Jumlah field khusus angka nyang geutanda keu geupeuleumah di ateuh dapeuta"
 }

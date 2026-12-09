@@ -2080,5 +2080,7 @@
   "card-kind-story": "Ngano",
   "card-kind-task": "Mushumo",
   "cardKindPopup-title": "Lushaka lwa garaṱa",
-  "card-kind-none": "Garaṱa ya misi yoṱhe"
+  "card-kind-none": "Garaṱa ya misi yoṱhe",
+  "showSum-field-on-list": "Sumbedza ṱhanganyelo ya fhethu ha data mathomoni a mutevhe",
+  "sum-of-number-fields": "Ṱhanganyelo ya fhethu ha nomboro ho dzudzanywaho ho swayiwaho u sumbedzwa mathomoni a mutevhe"
 }

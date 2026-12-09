@@ -2080,5 +2080,7 @@
   "card-kind-story": "Cerita pengguna",
   "card-kind-task": "Tugas",
   "cardKindPopup-title": "Jenis kad",
-  "card-kind-none": "Kad biasa"
+  "card-kind-none": "Kad biasa",
+  "showSum-field-on-list": "Papar jumlah ruang pada atas senarai",
+  "sum-of-number-fields": "Jumlah medan tersuai berangka yang dipaparkan di bahagian atas senarai"
 }

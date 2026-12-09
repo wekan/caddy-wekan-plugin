@@ -2085,5 +2085,7 @@
   "card-kind-story": "User-Story",
   "card-kind-task": "Aufgabe",
   "cardKindPopup-title": "Kartenart",
-  "card-kind-none": "Gewöhnliche Karte"
+  "card-kind-none": "Gewöhnliche Karte",
+  "showSum-field-on-list": "Zeige Summe der Felder oben in der Liste",
+  "sum-of-number-fields": "Summe der numerischen benutzerdefinierten Felder, die oben in der Liste angezeigt werden"
 }

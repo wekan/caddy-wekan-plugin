@@ -2080,5 +2080,7 @@
   "card-kind-story": "Storia",
   "card-kind-task": "Attività",
   "cardKindPopup-title": "Tipo di scheda",
-  "card-kind-none": "Scheda ordinaria"
+  "card-kind-none": "Scheda ordinaria",
+  "showSum-field-on-list": "Mostra la somma dei campi in cima alla lista",
+  "sum-of-number-fields": "Somma dei campi personalizzati numerici mostrati in cima all'elenco"
 }

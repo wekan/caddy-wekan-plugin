@@ -2080,5 +2080,7 @@
   "card-kind-story": "Tala",
   "card-kind-task": "Galuega",
   "cardKindPopup-title": "Ituaiga pepa",
-  "card-kind-none": "Pepa masani"
+  "card-kind-none": "Pepa masani",
+  "showSum-field-on-list": "Faaali le aofaiga o fanua i le pito i luga o le lisi",
+  "sum-of-number-fields": "Aofaiga o vaega fa'apitoa numera o lo'o fa'aalia i le pito i luga o le lisi"
 }

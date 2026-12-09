@@ -2080,5 +2080,7 @@
   "card-kind-story": "Kgang",
   "card-kind-task": "Tiro",
   "cardKindPopup-title": "Mofuta wa karata",
-  "card-kind-none": "Karata e e tlwaelegileng"
+  "card-kind-none": "Karata e e tlwaelegileng",
+  "showSum-field-on-list": "Bontsha sum ya mafelo kwa godimo ya lenaane",
+  "sum-of-number-fields": "Kakaretso ya masimo a dipalo tse di rulagantsweng tse di bontshiwang mo godimo ga lenaane"
 }

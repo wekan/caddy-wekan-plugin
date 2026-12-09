@@ -2080,5 +2080,7 @@
   "card-kind-story": "Historia",
   "card-kind-task": "Tarea",
   "cardKindPopup-title": "Tipo de tarcheta",
-  "card-kind-none": "Tarcheta ordinaria"
+  "card-kind-none": "Tarcheta ordinaria",
+  "showSum-field-on-list": "Mostrar la suma de os campos en la parte superior de la lista",
+  "sum-of-number-fields": "Suma d'os campos numericos personalizatos que amuestran a la parte alta d'a lista"
 }

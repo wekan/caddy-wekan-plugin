@@ -2080,5 +2080,7 @@
   "card-kind-story": "Fabula",
   "card-kind-task": "Munus",
   "cardKindPopup-title": "Genus chartae",
-  "card-kind-none": "Charta ordinaria"
+  "card-kind-none": "Charta ordinaria",
+  "showSum-field-on-list": "Monstra summam camporum in summo indice",
+  "sum-of-number-fields": "Summa camporum numeralium propriorum in summo indicis ostensorum"
 }

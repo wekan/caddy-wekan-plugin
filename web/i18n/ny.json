@@ -2080,5 +2080,7 @@
   "card-kind-story": "Nkhani",
   "card-kind-task": "Ntchito",
   "cardKindPopup-title": "Mtundu wa khadi",
-  "card-kind-none": "Khadi wamba"
+  "card-kind-none": "Khadi wamba",
+  "showSum-field-on-list": "Onetsani chiwerengero chonse cha malo pamwamba pa mndandanda",
+  "sum-of-number-fields": "Chiwerengero cha minda ya manambala yosinthidwa yowonetsedwa pamwamba pa mndandanda"
 }

@@ -2080,5 +2080,7 @@
   "card-kind-story": "Câu chuyện",
   "card-kind-task": "Nhiệm vụ",
   "cardKindPopup-title": "Loại thẻ",
-  "card-kind-none": "Thẻ thông thường"
+  "card-kind-none": "Thẻ thông thường",
+  "showSum-field-on-list": "Hiển thị tổng các trường ở đầu danh sách",
+  "sum-of-number-fields": "Tổng các trường tùy chỉnh dạng số được hiển thị ở đầu danh sách"
 }

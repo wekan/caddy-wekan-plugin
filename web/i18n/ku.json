@@ -2080,5 +2080,7 @@
   "card-kind-story": "Çîrok",
   "card-kind-task": "Erk",
   "cardKindPopup-title": "Cureyê kartê",
-  "card-kind-none": "Karta asayî"
+  "card-kind-none": "Karta asayî",
+  "showSum-field-on-list": "Koma qadan li serê lîsteyê nîşan bide",
+  "sum-of-number-fields": "Berhevoka qadên hejmarî yên taybet ên ku li serê lîsteyê tê nîşandan"
 }

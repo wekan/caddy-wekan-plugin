@@ -2080,5 +2080,7 @@
   "card-kind-story": "Pale",
   "card-kind-task": "Mosebetsi",
   "cardKindPopup-title": "Mofuta wa karete",
-  "card-kind-none": "Karete e tlwaelehileng"
+  "card-kind-none": "Karete e tlwaelehileng",
+  "showSum-field-on-list": "Bontsha kakaretso ya dibaka hodimo lenaneng",
+  "sum-of-number-fields": "Kakaretso ya dikarolo tse ikgethang tsa dinomoro tse tshwailweng ho bontshwa hodimo ho lenane"
 }

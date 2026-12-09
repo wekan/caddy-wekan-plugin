@@ -2080,5 +2080,7 @@
   "card-kind-story": "Kasutajalugu",
   "card-kind-task": "Ülesanne",
   "cardKindPopup-title": "Kaardi liik",
-  "card-kind-none": "Tavaline kaart"
+  "card-kind-none": "Tavaline kaart",
+  "showSum-field-on-list": "Näita väljade summat nimekirja ülaosas",
+  "sum-of-number-fields": "Loendi ülaosas kuvatavate arvuliste kohandatud väljade summa"
 }

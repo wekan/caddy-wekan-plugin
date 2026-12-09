@@ -2080,5 +2080,7 @@
   "card-kind-story": "用户故事",
   "card-kind-task": "任务",
   "cardKindPopup-title": "卡片类型",
-  "card-kind-none": "普通卡片"
+  "card-kind-none": "普通卡片",
+  "showSum-field-on-list": "在列表顶部显示字段总和",
+  "sum-of-number-fields": "在列表顶部显示的数字自定义字段的总和"
 }

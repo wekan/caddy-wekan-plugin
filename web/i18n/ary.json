@@ -2080,5 +2080,7 @@
   "card-kind-story": "قصة",
   "card-kind-task": "مهمة",
   "cardKindPopup-title": "نوع الكارطة",
-  "card-kind-none": "كارطة عادية"
+  "card-kind-none": "كارطة عادية",
+  "showSum-field-on-list": "عرض مجموع الحقول أعلى القائمة",
+  "sum-of-number-fields": "مجموع الحقول الرقمية ديال الحد ديال فوق اللائحة"
 }

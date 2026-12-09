@@ -2081,5 +2081,7 @@
   "card-kind-story": "Історія користувача",
   "card-kind-task": "Завдання",
   "cardKindPopup-title": "Вид картки",
-  "card-kind-none": "Звичайна картка"
+  "card-kind-none": "Звичайна картка",
+  "showSum-field-on-list": "Показати суму полів у верхній частині списку",
+  "sum-of-number-fields": "Сума числових користувацьких полів, показаних угорі списку"
 }

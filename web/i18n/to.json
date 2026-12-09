@@ -2080,5 +2080,7 @@
   "card-kind-story": "Talanoa",
   "card-kind-task": "Ngāue",
   "cardKindPopup-title": "Faʻahinga kaati",
-  "card-kind-none": "Kaati angamaheni"
+  "card-kind-none": "Kaati angamaheni",
+  "showSum-field-on-list": "Fakahā ʻa e fakakātoa ʻo e ngaahi malaʻe ʻi he ʻolunga ʻo e lisi",
+  "sum-of-number-fields": "Fakalukufua ʻo e ngaahi feituʻu fika fakafiemālie ʻoku fakahā ʻi ʻolunga ʻi he lisi"
 }

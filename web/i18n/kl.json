@@ -2080,5 +2080,7 @@
   "card-kind-story": "Oqaluttuaq",
   "card-kind-task": "Suliassaq",
   "cardKindPopup-title": "Kortsip suussusia",
-  "card-kind-none": "Kortsi nalinginnaasoq"
+  "card-kind-none": "Kortsi nalinginnaasoq",
+  "showSum-field-on-list": "Immikkoortut katinnerat allattorsimaffiup qulaani takutiguk",
+  "sum-of-number-fields": "Summa naatsorsuutaasunik immikkoortitat tunngavigalugit qulaani takutinneqartartunut"
 }

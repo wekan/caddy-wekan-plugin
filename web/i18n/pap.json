@@ -2080,5 +2080,7 @@
   "card-kind-story": "Historia",
   "card-kind-task": "Tarea",
   "cardKindPopup-title": "Tipo di karchi",
-  "card-kind-none": "Karchi ordinario"
+  "card-kind-none": "Karchi ordinario",
+  "showSum-field-on-list": "Mustra e suma di e campos den e parte superior di e lista",
+  "sum-of-number-fields": "Suma di e kamponan numériko personalisá ku ta wòrdu mustra riba lista"
 }

@@ -2080,5 +2080,7 @@
   "card-kind-story": "Istorgia",
   "card-kind-task": "Incumbensa",
   "cardKindPopup-title": "Gener da carta",
-  "card-kind-none": "Carta ordinaria"
+  "card-kind-none": "Carta ordinaria",
+  "showSum-field-on-list": "Mussar la summa dals champs sisum la glista",
+  "sum-of-number-fields": "Summa dals champs numerics persunalisads mussads sura la glista"
 }

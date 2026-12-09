@@ -857,11 +857,12 @@ type lane struct {
 
 type laneList struct {
 	List
-	Lane      string // the swimlane this list is shown in
-	Cards     []Card
-	Collapsed bool // folded by this user, in this swimlane (#6712)
-	CanAdd    bool // this user may add a card here: the list's rule, else the board's (#4527)
-	Width     int  // drawn at this width in pixels, or the stylesheet's (resize.go)
+	Lane              string // the swimlane this list is shown in
+	NumericFieldTotal string
+	Cards             []Card
+	Collapsed         bool // folded by this user, in this swimlane (#6712)
+	CanAdd            bool // this user may add a card here: the list's rule, else the board's (#4527)
+	Width             int  // drawn at this width in pixels, or the stylesheet's (resize.go)
 }
 
 func (l lane) ColorHex() string {
@@ -943,6 +944,7 @@ func (s *Server) boardPage(w http.ResponseWriter, r *http.Request, u *User) {
 		s.boardShop(w, r, b, viewer, lanes)
 		return
 	}
+	s.annotateListFieldTotals(r.Context(), b, u, lanes)
 	// The Filter sidebar's Advanced Filter: the typed one when it parses, else
 	// the last that did (?last=), as WeKan's sidebar keeps its last selector.
 	typed, applied := strings.TrimSpace(r.URL.Query().Get("advanced")), ""

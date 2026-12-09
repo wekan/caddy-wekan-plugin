@@ -2080,5 +2080,7 @@
   "card-kind-story": "Tantara",
   "card-kind-task": "Asa",
   "cardKindPopup-title": "Karazana karatra",
-  "card-kind-none": "Karatra tsotra"
+  "card-kind-none": "Karatra tsotra",
+  "showSum-field-on-list": "Asehoy eo an-tampon'ny lisitra ny fitambaran'ny saha",
+  "sum-of-number-fields": "Fitambaran’ny sanda ao amin’ny saha manokana isa voamarika haseho eo ambonin’ny lisitra"
 }

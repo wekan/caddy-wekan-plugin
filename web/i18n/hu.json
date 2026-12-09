@@ -2085,5 +2085,7 @@
   "card-kind-story": "Felhasználói történet",
   "card-kind-task": "Feladat",
   "cardKindPopup-title": "Kártyatípus",
-  "card-kind-none": "Normál kártya"
+  "card-kind-none": "Normál kártya",
+  "showSum-field-on-list": "Mutassa a mezők összegét a lista tetején",
+  "sum-of-number-fields": "A lista tetején megjelenített számmezők (egyéni mezők) összege"
 }

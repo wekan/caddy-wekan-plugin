@@ -2080,5 +2080,7 @@
   "card-kind-story": "Storia",
   "card-kind-task": "Conpito",
   "cardKindPopup-title": "Tipo de scheda",
-  "card-kind-none": "Scheda normałe"
+  "card-kind-none": "Scheda normałe",
+  "showSum-field-on-list": "Mostra la soma dei campi in cima a la lista",
+  "sum-of-number-fields": "Soma dei canpi personalizà numèrici segnà da mostrar in sima a la lista"
 }

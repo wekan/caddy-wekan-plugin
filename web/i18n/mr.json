@@ -2080,5 +2080,7 @@
   "card-kind-story": "युजर स्टोरी",
   "card-kind-task": "कार्य",
   "cardKindPopup-title": "कार्डचा प्रकार",
-  "card-kind-none": "साधे कार्ड"
+  "card-kind-none": "साधे कार्ड",
+  "showSum-field-on-list": "यादीच्या शीर्षस्थानी क्षेत्रांची बेरीज दाखवा",
+  "sum-of-number-fields": "यादीच्या वरच्या बाजूला दर्शवलेल्या संख्यात्मक सानुकूल फील्डांची बेरीज"
 }

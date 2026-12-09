@@ -2081,5 +2081,7 @@
   "card-kind-story": "Récit",
   "card-kind-task": "Tâche",
   "cardKindPopup-title": "Type de carte",
-  "card-kind-none": "Carte ordinaire"
+  "card-kind-none": "Carte ordinaire",
+  "showSum-field-on-list": "Afficher le total des champs en haut de liste",
+  "sum-of-number-fields": "Somme des champs personnalisés numériques affichés en haut de la liste"
 }

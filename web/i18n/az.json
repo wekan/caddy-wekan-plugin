@@ -2080,5 +2080,7 @@
   "card-kind-story": "Hekayə",
   "card-kind-task": "Tapşırıq",
   "cardKindPopup-title": "Kart növü",
-  "card-kind-none": "Adi kart"
+  "card-kind-none": "Adi kart",
+  "showSum-field-on-list": "Siyahının yuxarısında sahələrin cəmini göstərin",
+  "sum-of-number-fields": "Siyahının yuxarısında göstərilən ədədi xüsusi sahələrin cəmi"
 }

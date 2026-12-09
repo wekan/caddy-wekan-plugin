@@ -2080,5 +2080,7 @@
   "card-kind-story": "Ibali",
   "card-kind-task": "Umsebenzi",
   "cardKindPopup-title": "Uhlobo lwekhadi",
-  "card-kind-none": "Ikhadi eliqhelekileyo"
+  "card-kind-none": "Ikhadi eliqhelekileyo",
+  "showSum-field-on-list": "Bonisa isixa semihlaba phezulu kuluhlu",
+  "sum-of-number-fields": "Isamba samabala amanani azenzelweyo aboniswa phezulu koluhlu"
 }

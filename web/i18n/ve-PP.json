@@ -2080,5 +2080,7 @@
   "card-kind-story": "Starin",
   "card-kind-task": "Tego",
   "cardKindPopup-title": "Kartan tip",
-  "card-kind-none": "Tavaline kart"
+  "card-kind-none": "Tavaline kart",
+  "showSum-field-on-list": "Ozuta pöudoiden luguiden ližaduz lugetižen ülähäl",
+  "sum-of-number-fields": "Kävutajan märitud lugu-pöudoiden luguiden ližaduz, miččed oma märitud ozutada lugetižen ülähäl"
 }

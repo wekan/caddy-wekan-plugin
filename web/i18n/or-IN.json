@@ -2080,5 +2080,7 @@
   "card-kind-story": "କାହାଣୀ",
   "card-kind-task": "କାର୍ଯ୍ୟ",
   "cardKindPopup-title": "କାର୍ଡ ପ୍ରକାର",
-  "card-kind-none": "ସାଧାରଣ କାର୍ଡ"
+  "card-kind-none": "ସାଧାରଣ କାର୍ଡ",
+  "showSum-field-on-list": "ତାଲିକାର ଶୀର୍ଷରେ କ୍ଷେତ୍ରଗୁଡିକର ସମଷ୍ଟି ଦେଖାନ୍ତୁ",
+  "sum-of-number-fields": "ତାଲିକାର ଉପରେ ଦେଖାଯାଉଥିବା ସାଂଖ୍ୟିକ କଷ୍ଟମ ଫିଲ୍ଡଗୁଡ଼ିକର ଯୋଗଫଳ"
 }

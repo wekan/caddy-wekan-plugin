@@ -2080,5 +2080,7 @@
   "card-kind-story": "Muitalus",
   "card-kind-task": "Bargu",
   "cardKindPopup-title": "Goartta šládja",
-  "card-kind-none": "Dábálaš goartta"
+  "card-kind-none": "Dábálaš goartta",
+  "showSum-field-on-list": "Čájet giettuid supmi listtu bajimusas",
+  "sum-of-number-fields": "Listtu bajás čájehuvvon logolaš heivehuvvon giettiid submi"
 }

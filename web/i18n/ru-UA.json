@@ -2080,5 +2080,7 @@
   "card-kind-story": "История",
   "card-kind-task": "Задача",
   "cardKindPopup-title": "Тип карточки",
-  "card-kind-none": "Обычная карточка"
+  "card-kind-none": "Обычная карточка",
+  "showSum-field-on-list": "Показать итоги полей сверху списка",
+  "sum-of-number-fields": "Сумма числовых пользовательских полей, отображаемых в верхней части списка"
 }

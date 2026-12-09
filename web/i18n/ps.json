@@ -2080,5 +2080,7 @@
   "card-kind-story": "کیسه",
   "card-kind-task": "دنده",
   "cardKindPopup-title": "د کارت ډول",
-  "card-kind-none": "عادي کارت"
+  "card-kind-none": "عادي کارت",
+  "showSum-field-on-list": "د ډګرونو مجموعه د لړليک په سر کې وښيئ",
+  "sum-of-number-fields": "د لیست په سر کې ښودل شوي شمېریز دودیز ساحو مجموعه"
 }

@@ -2080,5 +2080,7 @@
   "card-kind-story": "काणी",
   "card-kind-task": "काम",
   "cardKindPopup-title": "कार्डाचो प्रकार",
-  "card-kind-none": "सादें कार्ड"
+  "card-kind-none": "सादें कार्ड",
+  "showSum-field-on-list": "वळेरीच्या माथ्यार क्षेत्रांची बेरीज दाखयात",
+  "sum-of-number-fields": "यादिचे वयर दाखय्ता ती अंकीय स्वताकुशीक क्षेत्रांचें बेरीज"
 }

@@ -2080,5 +2080,7 @@
   "card-kind-story": "ዛንታ",
   "card-kind-task": "ዕማም",
   "cardKindPopup-title": "ዓይነት ካርድ",
-  "card-kind-none": "ልሙድ ካርድ"
+  "card-kind-none": "ልሙድ ካርድ",
+  "showSum-field-on-list": "ድምር ዓውድታት ኣብ ላዕሊ ዝርዝር ኣርኢ",
+  "sum-of-number-fields": "ድምር ናይቲ ኣብ ላዕሊ ዝርዝር ዚርአዩ ቁጽራዊ ፍሉያት ሜዳታት"
 }

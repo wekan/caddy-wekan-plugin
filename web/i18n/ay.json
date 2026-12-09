@@ -2080,5 +2080,7 @@
   "card-kind-story": "Jawari",
   "card-kind-task": "Lurawi",
   "cardKindPopup-title": "Karta kasta",
-  "card-kind-none": "Sapa uru karta"
+  "card-kind-none": "Sapa uru karta",
+  "showSum-field-on-list": "uñachtʼayaña sum -na fields ukana top -na lista",
+  "sum-of-number-fields": "Listaru patanxaru uñstayat jakhu jakhu yaticha uñstayanaka jakhuparinaka"
 }

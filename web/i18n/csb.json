@@ -2080,5 +2080,7 @@
   "card-kind-story": "Historiô",
   "card-kind-task": "Zadanié",
   "cardKindPopup-title": "Ôrt kôrtë",
-  "card-kind-none": "Zwëkłô kôrta"
+  "card-kind-none": "Zwëkłô kôrta",
+  "showSum-field-on-list": "Pòkôżë sëmã pòl na górze lëstë",
+  "sum-of-number-fields": "Sëma numerowëch swòjich pòlów pòkôzónëch na górze lëstë"
 }

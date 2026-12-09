@@ -2080,5 +2080,7 @@
   "card-kind-story": "Scéal",
   "card-kind-task": "Tasc",
   "cardKindPopup-title": "Cineál cárta",
-  "card-kind-none": "Gnáthchárta"
+  "card-kind-none": "Gnáthchárta",
+  "showSum-field-on-list": "Taispeáin suim réimsí ag barr an liosta",
+  "sum-of-number-fields": "Suim luachanna na réimsí uimhriúla saincheaptha atá marcáilte le taispeáint ag barr an liosta"
 }

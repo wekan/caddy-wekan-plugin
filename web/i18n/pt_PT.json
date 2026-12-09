@@ -2080,5 +2080,7 @@
   "card-kind-story": "História",
   "card-kind-task": "Tarefa",
   "cardKindPopup-title": "Tipo de cartão",
-  "card-kind-none": "Cartão comum"
+  "card-kind-none": "Cartão comum",
+  "showSum-field-on-list": "Mostrar soma dos campos no topo da lista",
+  "sum-of-number-fields": "Soma dos campos numéricos personalizados exibidos no topo da lista"
 }

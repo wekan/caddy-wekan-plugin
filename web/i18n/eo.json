@@ -2080,5 +2080,7 @@
   "card-kind-story": "Rakonto",
   "card-kind-task": "Tasko",
   "cardKindPopup-title": "Karta speco",
-  "card-kind-none": "Ordinara karto"
+  "card-kind-none": "Ordinara karto",
+  "showSum-field-on-list": "Montri sumon de kampoj supre de listo",
+  "sum-of-number-fields": "Sumo de la numeraj propraj kampoj montrataj supre de la listo"
 }

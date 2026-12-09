@@ -2080,5 +2080,7 @@
   "card-kind-story": "Notandasaga",
   "card-kind-task": "Verk",
   "cardKindPopup-title": "Tegund spjalds",
-  "card-kind-none": "Venjulegt spjald"
+  "card-kind-none": "Venjulegt spjald",
+  "showSum-field-on-list": "Sýna summu reita efst á lista",
+  "sum-of-number-fields": "Summa talnasérsviða sem birt eru efst á listanum"
 }

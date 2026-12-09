@@ -2080,5 +2080,7 @@
   "card-kind-story": "Кэпсээн",
   "card-kind-task": "Сорудах",
   "cardKindPopup-title": "Карточка көрүҥэ",
-  "card-kind-none": "Көннөрү карточка"
+  "card-kind-none": "Көннөрү карточка",
+  "showSum-field-on-list": "Паалаталар сомаларын испииһэк үрдүгэр көрдөр",
+  "sum-of-number-fields": "Испииһэк үрдүгэр көрдөрүллэр ахсаан туспа хонтуоруктарын түмүгэ"
 }

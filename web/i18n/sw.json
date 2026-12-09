@@ -2080,5 +2080,7 @@
   "card-kind-story": "Hadithi",
   "card-kind-task": "Kazi",
   "cardKindPopup-title": "Aina ya kadi",
-  "card-kind-none": "Kadi ya kawaida"
+  "card-kind-none": "Kadi ya kawaida",
+  "showSum-field-on-list": "Onyesha jumla ya sehemu juu ya orodha",
+  "sum-of-number-fields": "Jumla ya sehemu maalum za nambari zinazoonyeshwa juu ya orodha"
 }

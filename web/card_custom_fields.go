@@ -2,6 +2,7 @@ package web
 
 import (
 	"context"
+	"math"
 	"net/http"
 	"regexp"
 	"slices"
@@ -12,6 +13,7 @@ import (
 
 	"go.mongodb.org/mongo-driver/v2/bson"
 	"go.mongodb.org/mongo-driver/v2/mongo"
+	"go.mongodb.org/mongo-driver/v2/mongo/options"
 )
 
 // The card details' custom fields, as WeKan's cardFieldSectionCustomFields,
@@ -44,6 +46,7 @@ type cardFieldRow struct {
 	DefinitionEditable, DefinitionDeletable            bool
 	AccessEditable, AdminOnly, ReadOnly, ValueEditable bool
 	AddToNewCards, AddToAllCards                       bool
+	ShowListTotal                                      bool
 	StoryOnly, TaskOnly                                bool
 	PickerIndex                                        int
 }
@@ -94,6 +97,66 @@ func (s *Server) cardFieldDefinitions(ctx context.Context, b *Board, u *User) []
 func fieldAppliesToCardKind(def bson.M, kind string) bool {
 	kinds, _ := def["cardKinds"].(bson.A)
 	return len(kinds) == 0 || slices.Contains(stringsOf(kinds), kind)
+}
+
+// Board cards are grouped into list rows before applying display filters.
+func (s *Server) annotateListFieldTotals(ctx context.Context, b *Board, viewer *User, lanes []lane) {
+	definitions := map[string]bson.M{}
+	for _, def := range s.cardFieldDefinitions(ctx, b, viewer) {
+		if def["type"] == "number" && def["showSumAtTopOfList"] == true {
+			definitions[docString(def, "_id")] = def
+		}
+	}
+	if len(definitions) == 0 {
+		return
+	}
+	cur, err := s.db.Collection("cards").Find(ctx,
+		bson.M{"boardId": b.ID, "archived": bson.M{"$ne": true}, "deletedAt": nil},
+		options.Find().SetProjection(bson.M{"_id": 1, "customFields": 1, "cardKind": 1}))
+	if err != nil {
+		return
+	}
+	defer cur.Close(ctx)
+	sums := map[string]float64{}
+	for cur.Next(ctx) {
+		var raw bson.M
+		if cur.Decode(&raw) != nil {
+			continue
+		}
+		fields, _ := raw["customFields"].(bson.A)
+		seen := map[string]bool{}
+		for _, field := range fields {
+			id, _ := nestedField(field, "_id").(string)
+			def, show := definitions[id]
+			if !show || seen[id] || !fieldAppliesToCardKind(def, docString(raw, "cardKind")) {
+				continue
+			}
+			seen[id] = true
+			value := formatFieldNumber(nestedField(field, "value"))
+			n, err := strconv.ParseFloat(strings.Replace(strings.TrimSpace(value), ",", ".", 1), 64)
+			if err == nil && !math.IsNaN(n) && !math.IsInf(n, 0) {
+				sums[docString(raw, "_id")] += n
+			}
+		}
+	}
+	if cur.Err() != nil {
+		return
+	}
+	restricted := !viewer.IsAdmin && assignedOnlyOn(b, viewer)
+	for _, lane := range lanes {
+		for i := range lane.Lists {
+			list := &lane.Lists[i]
+			total := 0.0
+			for _, card := range list.Cards {
+				if !restricted || slices.Contains(card.Assignees, viewer.ID) {
+					total += sums[card.ID]
+				}
+			}
+			if !math.IsInf(total, 0) && !math.IsNaN(total) {
+				list.NumericFieldTotal = strconv.FormatFloat(total, 'f', -1, 64)
+			}
+		}
+	}
 }
 
 func dropdownItemsOf(def bson.M) []cardFieldItem {
@@ -168,6 +231,7 @@ func (s *Server) cardCustomFields(ctx context.Context, b *Board, u *User, raw bs
 				row.DefinitionEditable = !row.AdminOnly || u.IsAdmin || row.AccessEditable
 			}
 			row.DefinitionDeletable = row.DefinitionEditable && b.Writable(u, "write", nil) && (!row.ReadOnly || row.AccessEditable || u.IsAdmin)
+			row.ShowListTotal = d["showSumAtTopOfList"] == true
 			row.PickerIndex = i
 			row.AddToNewCards = d["automaticallyOnCard"] == true
 			row.AddToAllCards = d["alwaysOnCard"] == true

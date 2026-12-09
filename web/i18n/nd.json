@@ -2080,5 +2080,7 @@
   "card-kind-story": "Indaba",
   "card-kind-task": "Umsebenzi",
   "cardKindPopup-title": "Uhlobo lwekhadi",
-  "card-kind-none": "Ikhadi elivamileyo"
+  "card-kind-none": "Ikhadi elivamileyo",
+  "showSum-field-on-list": "Bonisa isamba sezinkambu phezulu kohlu",
+  "sum-of-number-fields": "Inani lamasimu enombolo akhethiweyo aboniswa phezulu kohlu"
 }

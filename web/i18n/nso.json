@@ -2080,5 +2080,7 @@
   "card-kind-story": "Kanegelo",
   "card-kind-task": "Mošomo",
   "cardKindPopup-title": "Mohuta wa karata",
-  "card-kind-none": "Karata ya tlwaelo"
+  "card-kind-none": "Karata ya tlwaelo",
+  "showSum-field-on-list": "Bontšha palomoka ya mabala godimo ga lenaneo",
+  "sum-of-number-fields": "Kakaretšo ya masimo a dinomoro a tlwaetšego ao a bontšhwago godimo ga lenaneo"
 }

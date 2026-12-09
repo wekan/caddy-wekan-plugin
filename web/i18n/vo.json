@@ -2080,5 +2080,7 @@
   "card-kind-story": "Konot",
   "card-kind-task": "Bligäd",
   "cardKindPopup-title": "Sot kada",
-  "card-kind-none": "Kad kösömik"
+  "card-kind-none": "Kad kösömik",
+  "showSum-field-on-list": "Jonön kobonumi felas pö löp liseda",
+  "sum-of-number-fields": "Sum felas numik lönik, kels pemalons ad pajonön sumo liseda"
 }

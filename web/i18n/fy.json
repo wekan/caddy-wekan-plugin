@@ -2080,5 +2080,7 @@
   "card-kind-story": "Ferhaal",
   "card-kind-task": "Taak",
   "cardKindPopup-title": "Kaartsoarte",
-  "card-kind-none": "Gewoane kaart"
+  "card-kind-none": "Gewoane kaart",
+  "showSum-field-on-list": "Toan som fan fjilden boppe oan list",
+  "sum-of-number-fields": "Som fan numerike oanpaste fjilden dy't boppe oan de list werjûn wurde"
 }

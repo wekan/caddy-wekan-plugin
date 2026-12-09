@@ -2080,5 +2080,7 @@
   "card-kind-story": "યુઝર સ્ટોરી",
   "card-kind-task": "કાર્ય",
   "cardKindPopup-title": "કાર્ડ પ્રકાર",
-  "card-kind-none": "સામાન્ય કાર્ડ"
+  "card-kind-none": "સામાન્ય કાર્ડ",
+  "showSum-field-on-list": "સૂચિની ટોચ પર ફીલ્ડનો સરવાળો બતાવો",
+  "sum-of-number-fields": "યાદીની ટોચે બતાવેલા સંખ્યાત્મક કસ્ટમ ફીલ્ડોનો સરવાળો"
 }

@@ -2080,5 +2080,7 @@
   "card-kind-story": "ಕಥೆ",
   "card-kind-task": "ಕಾರ್ಯ",
   "cardKindPopup-title": "ಕಾರ್ಡ್ ಪ್ರಕಾರ",
-  "card-kind-none": "ಸಾಮಾನ್ಯ ಕಾರ್ಡ್"
+  "card-kind-none": "ಸಾಮಾನ್ಯ ಕಾರ್ಡ್",
+  "showSum-field-on-list": "ಪಟ್ಟಿಯ ಮೇಲ್ಭಾಗದಲ್ಲಿ ಕ್ಷೇತ್ರಗಳ ಮೊತ್ತ ತೋರಿಸಿ",
+  "sum-of-number-fields": "ಪಟ್ಟಿಯ ಮೇಲ್ಭಾಗದಲ್ಲಿ ತೋರಿಸಲಾದ ಸಂಖ್ಯಾ ಕಸ್ಟಮ್ ಕ್ಷೇತ್ರಗಳ ಮೊತ್ತ"
 }

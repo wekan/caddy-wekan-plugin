@@ -2080,5 +2080,7 @@
   "card-kind-story": "कहानी",
   "card-kind-task": "कार्य",
   "cardKindPopup-title": "कार्ड का प्रकार",
-  "card-kind-none": "साधारण कार्ड"
+  "card-kind-none": "साधारण कार्ड",
+  "showSum-field-on-list": "सूची के शीर्ष पर फ़ील्ड का योग दिखाएँ",
+  "sum-of-number-fields": "सूची के ऊपर दिखाए गए संख्यात्मक कस्टम फ़ील्ड का योग"
 }

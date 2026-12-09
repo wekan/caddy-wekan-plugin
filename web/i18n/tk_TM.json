@@ -2080,5 +2080,7 @@
   "card-kind-story": "Hekaýa",
   "card-kind-task": "Mesele",
   "cardKindPopup-title": "Kart görnüşi",
-  "card-kind-none": "Adaty kart"
+  "card-kind-none": "Adaty kart",
+  "showSum-field-on-list": "Sanawyň başynda meýdanlaryň jemini görkeziň",
+  "sum-of-number-fields": "Sanawyň ýokarsynda görkezilýän san görnüşli sazlanan meýdançalaryň jemi"
 }

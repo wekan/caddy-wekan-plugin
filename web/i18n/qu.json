@@ -2080,5 +2080,7 @@
   "card-kind-story": "Willakuy",
   "card-kind-task": "Llamkay",
   "cardKindPopup-title": "Kartap layan",
-  "card-kind-none": "Sapalla karta"
+  "card-kind-none": "Sapalla karta",
+  "showSum-field-on-list": "Kanchakunap tantasqan yupayta sutisuyup umanpi rikuchiy",
+  "sum-of-number-fields": "Listap patan rikuchisqa yupay sapaq campokunapa tantasqan"
 }

@@ -2080,5 +2080,7 @@
   "card-kind-story": "Italanoa",
   "card-kind-task": "Cakacaka",
   "cardKindPopup-title": "Mataqali kadi",
-  "card-kind-none": "Kadi vakatabakidua"
+  "card-kind-none": "Kadi vakatabakidua",
+  "showSum-field-on-list": "Vakaraitaka na isoqoni ni vanua ena ulu ni lisi",
+  "sum-of-number-fields": "Isogo ni yavu ni wili tabulewa e vakaraitaki ena delana ni lisi"
 }

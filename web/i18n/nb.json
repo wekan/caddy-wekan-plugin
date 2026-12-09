@@ -2080,5 +2080,7 @@
   "card-kind-story": "Brukerhistorie",
   "card-kind-task": "Oppgave",
   "cardKindPopup-title": "Korttype",
-  "card-kind-none": "Vanlig kort"
+  "card-kind-none": "Vanlig kort",
+  "showSum-field-on-list": "Vis sum av felt på toppen av listen",
+  "sum-of-number-fields": "Summen av numeriske egendefinerte felt vist øverst på listen"
 }
