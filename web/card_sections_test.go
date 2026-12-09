@@ -78,7 +78,7 @@ func TestCardSettingsOrderWrites(t *testing.T) {
 	// The minicard's field order is its own, in the minicard's layout
 	// (MINICARD_LAYOUT): writable since the Minicard pane's rows are dragged.
 	clean, ok = cardSettingsBoardWrite(map[string]any{"minicardFieldOrder": []any{"endDate", "receivedDate"}})
-	if o := strings.Join(clean["minicardFieldOrder"].([]string), " "); !ok || !strings.HasPrefix(o, "dueComplete cardNumber cover endDate receivedDate startDate dueDate scrumSprint") ||
+	if o := strings.Join(clean["minicardFieldOrder"].([]string), " "); !ok || !strings.HasPrefix(o, "dueComplete cardNumber cover endDate receivedDate startDate dueDate atRisk") ||
 		strings.Index(o, "endDate") > strings.Index(o, "receivedDate") || !strings.Contains(o, "swimlaneName") {
 		t.Fatalf("the minicard's order, canonical in its layout: %s", o)
 	}
