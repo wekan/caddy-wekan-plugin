@@ -2089,6 +2089,44 @@ func (h *hub) closeAll() {
 type cardPerson struct {
 	Field, Label, Icon, Value string
 	Editable                  bool
+	Requesters, Choices       []memberChoice
+}
+
+// requesterTarget resolves the real card while enforcing access to its board.
+func (s *Server) requesterTarget(ctx context.Context, b *Board, u *User, c *Card, raw bson.M) (*Board, *Card, bson.M) {
+	if raw == nil || raw["deletedAt"] != nil || c.Archived || b.Archived {
+		return nil, nil, nil
+	}
+	if c.Type == "cardType-linkedCard" {
+		id := docString(raw, "linkedId")
+		if !validID(id) {
+			return nil, nil, nil
+		}
+		raw = s.findDoc(ctx, "cards", bson.M{"_id": eq(id), "archived": false, "deletedAt": nil})
+		var err error
+		b, err = s.boardFor(ctx, docString(raw, "boardId"), u)
+		if err != nil {
+			return nil, nil, nil
+		}
+		c = &Card{}
+		if s.db.Collection("cards").FindOne(ctx, bson.M{"_id": eq(id), "boardId": b.ID, "archived": false, "deletedAt": nil}).Decode(c) != nil {
+			return nil, nil, nil
+		}
+	}
+	if b.Archived || c.Archived || raw["deletedAt"] != nil || (c.Type != "" && c.Type != "cardType-card") ||
+		(u != nil && assignedOnlyOn(b, u) && !slices.Contains(c.Assignees, u.ID)) {
+		return nil, nil, nil
+	}
+	return b, c, raw
+}
+
+func (s *Server) canEditRequesters(ctx context.Context, b *Board, u *User, c *Card) bool {
+	if !b.Writable(u, "write", nil) {
+		return false
+	}
+	m := b.member(u.ID)
+	return (m == nil || !m.IsWorker) && !s.listRefuses(ctx, b, c.ListID, u.ID, "write") &&
+		boardFlag(s.findDoc(ctx, "boards", bson.M{"_id": eq(b.ID)}), "allowsRequestedBy", true)
 }
 
 // cardPeopleFields are WeKan's two, each with the board setting that shows it.
@@ -2112,7 +2150,27 @@ func (s *Server) cardPeople(ctx context.Context, b *Board, u *User, c *Card) []c
 			continue
 		}
 		v, _ := card[f.Field].(string)
-		out = append(out, cardPerson{Field: f.Field, Label: f.Label, Icon: f.Icon, Value: v, Editable: editable})
+		person := cardPerson{Field: f.Field, Label: f.Label, Icon: f.Icon, Value: v, Editable: editable}
+		if f.Field == "requestedBy" {
+			targetBoard, target, raw := s.requesterTarget(ctx, b, u, c, card)
+			if target != nil {
+				picked := minicardBoardPeople(targetBoard, raw["requesters"])
+				_, people := s.cardMemberChoices(ctx, targetBoard, target)
+				canPick := s.canEditRequesters(ctx, b, u, c) && s.canEditRequesters(ctx, targetBoard, u, target)
+				for _, member := range people {
+					if member.LoginDisabled {
+						continue
+					}
+					if slices.Contains(picked, member.ID) {
+						member.Selected = canPick
+						person.Requesters = append(person.Requesters, member)
+					} else if canPick {
+						person.Choices = append(person.Choices, member)
+					}
+				}
+			}
+		}
+		out = append(out, person)
 	}
 	return out
 }
@@ -2135,6 +2193,39 @@ func (s *Server) cardPeoplePage(w http.ResponseWriter, r *http.Request, u *User)
 		return
 	}
 	field, value := r.FormValue("field"), strings.TrimSpace(r.FormValue("value"))
+	if field == "requester-add" || field == "requester-remove" {
+		ctx := r.Context()
+		raw := s.findDoc(ctx, "cards", bson.M{"_id": eq(c.ID), "boardId": b.ID, "deletedAt": nil})
+		targetBoard, target, _ := s.requesterTarget(ctx, b, u, &c, raw)
+		if target == nil || !s.canEditRequesters(ctx, b, u, &c) || !s.canEditRequesters(ctx, targetBoard, u, target) {
+			http.Error(w, "this field is not yours to change", http.StatusForbidden)
+			return
+		}
+		if !validID(value) {
+			http.Error(w, "member not found", http.StatusNotFound)
+			return
+		}
+		update := bson.M{"$pull": bson.M{"requesters": value}}
+		if field == "requester-add" {
+			user := s.findDoc(ctx, "users", bson.M{"_id": eq(value)})
+			if !targetBoard.MemberOf(value) || user == nil || user["loginDisabled"] == true {
+				http.Error(w, "only an active board member can be a requester", http.StatusBadRequest)
+				return
+			}
+			update = bson.M{"$addToSet": bson.M{"requesters": value}}
+		}
+		filter := bson.M{"_id": eq(target.ID), "boardId": eq(targetBoard.ID), "archived": false, "deletedAt": nil}
+		result, err := s.cardsUpdateOne(ctx, u.ID, filter, update)
+		if err != nil || result.MatchedCount != 1 {
+			http.Error(w, "could not update requesters", http.StatusConflict)
+			return
+		}
+		if result.ModifiedCount != 0 {
+			s.hub.publishFrom(targetBoard.ID, "board-changed", r.Header.Get("X-Weddy-Page"))
+		}
+		http.Redirect(w, r, "/b/"+b.ID+"/"+b.Slug+"/"+c.ID, http.StatusSeeOther)
+		return
+	}
 	var person *cardPerson
 	for _, p := range s.cardPeople(r.Context(), b, u, &c) {
 		if p.Field == field {

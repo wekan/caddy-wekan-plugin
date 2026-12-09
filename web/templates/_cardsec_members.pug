@@ -27,3 +27,18 @@ each p in .People
         input(type="text", name="value", value="{{.Value}}", aria-label="{{t $.L .Label}}")
         button.primary(type="submit") {{t $.L "save"}}
         a.js-close-inlined-form(href="#", aria-label="{{t $.L `close`}}") ×
+
+    each requester in .Requesters
+      span.card-requester {{.Username}}
+      if .Selected
+        form.js-remove-card-requester(method="post", action="/b/{{$.Board.ID}}/cards/{{$.Card.ID}}/people", up-submit, up-target=".board-wrapper")
+          input(type="hidden", name="field", value="requester-remove")
+          input(type="hidden", name="value", value="{{.ID}}")
+          button(type="submit") {{t $.L "remove"}} {{.Username}}
+    if .Choices
+      form.js-add-card-requester(method="post", action="/b/{{$.Board.ID}}/cards/{{$.Card.ID}}/people", up-submit, up-target=".board-wrapper")
+        input(type="hidden", name="field", value="requester-add")
+        select(name="value", aria-label="{{t $.L `requested-by`}}")
+          each member in .Choices
+            option(value="{{.ID}}") {{.Username}}
+        button(type="submit") {{t $.L "add"}}

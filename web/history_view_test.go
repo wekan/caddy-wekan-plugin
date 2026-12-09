@@ -558,3 +558,78 @@ func TestHistoryViewVotingSummary(t *testing.T) {
 		}
 	}
 }
+
+func TestRequesterPickerHistory(t *testing.T) {
+	w := newTestWeKan(t)
+	ctx := context.Background()
+	ann := w.seedUser(t, "ann", "pw")
+	bob := w.seedUser(t, "bob", "pw")
+	board := newRESTBoard(t, w, login(t, w, "ann"), "Requester board")
+	client := w.client(t)
+	body(t, w.signIn(t, client, "ann", "pw"))
+	endpoint := w.srv.URL + "/b/" + board.ID + "/cards/" + board.Card + "/people"
+	change := func(field, id string, want int) {
+		t.Helper()
+		res, _ := post(t, client, endpoint, url.Values{"field": {field}, "value": {id}})
+		if res.StatusCode != want {
+			t.Fatalf("%s: got %d, want %d", field, res.StatusCode, want)
+		}
+	}
+	change("requester-add", bob.ID, http.StatusBadRequest)
+	change("requester-add", ann.ID, http.StatusSeeOther)
+	change("requester-add", ann.ID, http.StatusSeeOther)
+	var live Board
+	if err := w.db.Collection("boards").FindOne(ctx, bson.M{"_id": eq(board.ID)}).Decode(&live); err != nil {
+		t.Fatal(err)
+	}
+	cardPage := w.srv.URL + "/b/" + board.ID + "/" + live.Slug + "/" + board.Card
+	res, page := get(t, client, cardPage)
+	if res.StatusCode != http.StatusOK || !strings.Contains(page, `class="card-requester">ann</span>`) ||
+		!strings.Contains(page, "js-remove-card-requester") {
+		t.Fatal("selected requester missing from Weddy's card people section")
+	}
+	change("requester-remove", ann.ID, http.StatusSeeOther)
+	change("requester-remove", ann.ID, http.StatusSeeOther)
+	_, page = get(t, client, cardPage)
+	if strings.Contains(page, `class="card-requester">ann</span>`) || !strings.Contains(page, "js-add-card-requester") {
+		t.Fatal("removed requester missing from the picker choices")
+	}
+	filter := bson.M{"entityId": eq(board.Card), "newContent.field": "requesters"}
+	history := w.db.Collection("changeHistory")
+	if count, err := history.CountDocuments(ctx, filter); err != nil || count != 2 {
+		t.Fatalf("want two requester changes, got %d (%v)", count, err)
+	}
+	for kind, expected := range map[string]int{"added": 1, "removed": 0} {
+		var row bson.M
+		if err := history.FindOne(ctx, bson.M{"entityId": eq(board.Card), "newContent.field": "requesters", "changeType": kind}).Decode(&row); err != nil {
+			t.Fatal(err)
+		}
+		doc := plain(row).(map[string]any)
+		for key, size := range map[string]int{"previousContent": 1 - expected, "newContent": expected} {
+			snapshot, _ := doc[key].(map[string]any)
+			value, _ := snapshot["value"].([]any)
+			if len(value) != size || (size != 0 && value[0] != ann.ID) {
+				t.Fatalf("%s %s snapshot: %v", kind, key, value)
+			}
+		}
+	}
+	wrapper := newRESTBoard(t, w, login(t, w, "ann"), "Linked requester board")
+	cards := w.db.Collection("cards")
+	if _, err := cards.UpdateOne(ctx, bson.M{"_id": eq(wrapper.Card)},
+		bson.M{"$set": bson.M{"type": "cardType-linkedCard", "linkedId": board.Card}}); err != nil {
+		t.Fatal(err)
+	}
+	endpoint = w.srv.URL + "/b/" + wrapper.ID + "/cards/" + wrapper.Card + "/people"
+	change("requester-add", ann.ID, http.StatusSeeOther)
+	for id, want := range map[string]int64{board.Card: 1, wrapper.Card: 0} {
+		count, err := cards.CountDocuments(ctx, bson.M{"_id": eq(id), "requesters": ann.ID})
+		if err != nil || count != want {
+			t.Fatalf("linked edit card %s: got %d, want %d (%v)", id, count, want, err)
+		}
+	}
+	if _, err := w.db.Collection("boards").UpdateOne(ctx, bson.M{"_id": eq(board.ID)},
+		bson.M{"$set": bson.M{"allowsRequestedBy": false}}); err != nil {
+		t.Fatal(err)
+	}
+	change("requester-remove", ann.ID, http.StatusForbidden)
+}
