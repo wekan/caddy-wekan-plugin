@@ -1,10 +1,12 @@
 package web
 
 import (
+	"bytes"
 	"encoding/binary"
 	"errors"
 	"image"
 	"image/color"
+	"strings"
 )
 
 type netpbmInput struct {
@@ -20,7 +22,7 @@ func netpbmSpace(b byte) bool {
 }
 
 func isThumbnailNetpbm(data []byte) bool {
-	return len(data) >= 3 && data[0] == 'P' && data[1] >= '1' && data[1] <= '6' &&
+	return len(data) >= 3 && data[0] == 'P' && data[1] >= '1' && data[1] <= '7' &&
 		(netpbmSpace(data[2]) || data[2] == '#')
 }
 
@@ -67,6 +69,9 @@ func decodeThumbnailNetpbm(data []byte) (image.Image, error) {
 		return nil, invalid
 	}
 	format := data[1]
+	if format == '7' {
+		return decodeThumbnailPAM(data, invalid)
+	}
 	in := netpbmInput{rest: data[2:]}
 	width, height := in.number(thumbnailMaxPixels), in.number(thumbnailMaxPixels)
 	if width <= 0 || height <= 0 || int64(width)*int64(height) > thumbnailMaxPixels {
@@ -149,6 +154,126 @@ func decodeThumbnailNetpbm(data []byte) (image.Image, error) {
 		out.Pix[offset+1] = uint8((g*255 + maximum/2) / maximum)
 		out.Pix[offset+2] = uint8((b*255 + maximum/2) / maximum)
 		out.Pix[offset+3] = 255
+	}
+	return out, nil
+}
+
+// decodeThumbnailPAM uses the first visual image in the PAM stream.
+func decodeThumbnailPAM(data []byte, invalid error) (image.Image, error) {
+	const maxHeaderBytes = 8192
+	header := data[:min(len(data), maxHeaderBytes)]
+	magic, header, ok := bytes.Cut(header, []byte{'\n'})
+	if !ok || strings.TrimRight(string(magic), " \t\r") != "P7" {
+		return nil, invalid
+	}
+	var width, height, depth, maximum int
+	var tuple string
+	for {
+		line, rest, ok := bytes.Cut(header, []byte{'\n'})
+		if !ok {
+			return nil, invalid
+		}
+		header = rest
+		text := strings.TrimSpace(string(line))
+		if text == "" || text[0] == '#' {
+			continue
+		}
+		if text == "ENDHDR" {
+			break
+		}
+		key, value := text, ""
+		if split := strings.IndexAny(text, " \t\r\v\f"); split >= 0 {
+			key, value = text[:split], strings.TrimSpace(text[split:])
+		}
+		var number *int
+		switch key {
+		case "WIDTH":
+			number = &width
+		case "HEIGHT":
+			number = &height
+		case "DEPTH":
+			number = &depth
+		case "MAXVAL":
+			number = &maximum
+		case "TUPLTYPE":
+			if value == "" {
+				return nil, invalid
+			}
+			if tuple != "" {
+				tuple += " "
+			}
+			tuple += value
+			continue
+		default:
+			return nil, invalid
+		}
+		if *number != 0 || value == "" || value[0] < '0' || value[0] > '9' {
+			return nil, invalid
+		}
+		in := netpbmInput{rest: []byte(value)}
+		n := in.number(thumbnailMaxPixels)
+		if n <= 0 || len(in.rest) != 0 {
+			return nil, invalid
+		}
+		*number = n
+	}
+	if width <= 0 || height <= 0 || int64(width)*int64(height) > thumbnailMaxPixels ||
+		depth <= 0 || maximum <= 0 || maximum > 65535 {
+		return nil, invalid
+	}
+	if tuple == "" && depth <= 4 {
+		tuple = [...]string{"GRAYSCALE", "GRAYSCALE_ALPHA", "RGB", "RGB_ALPHA"}[depth-1]
+	}
+	colorPlanes := 1
+	switch tuple {
+	case "BLACKANDWHITE", "BLACKANDWHITE_ALPHA":
+		if maximum != 1 {
+			return nil, invalid
+		}
+	case "GRAYSCALE", "GRAYSCALE_ALPHA":
+	case "RGB", "RGB_ALPHA":
+		colorPlanes = 3
+	default:
+		return nil, invalid
+	}
+	requiredPlanes := colorPlanes
+	hasAlpha := strings.HasSuffix(tuple, "_ALPHA")
+	if hasAlpha {
+		requiredPlanes++
+	}
+	bytesPerSample := 1
+	if maximum > 255 {
+		bytesPerSample = 2
+	}
+	raster := data[min(len(data), maxHeaderBytes)-len(header):]
+	if depth < requiredPlanes || depth > len(raster)/bytesPerSample/width/height {
+		return nil, invalid
+	}
+
+	out := image.NewNRGBA(image.Rect(0, 0, width, height))
+	for offset := 0; offset < len(out.Pix); offset += 4 {
+		var samples [4]byte
+		for plane := 0; plane < depth; plane++ {
+			sample := int(raster[0])
+			if bytesPerSample == 2 {
+				sample = int(binary.BigEndian.Uint16(raster))
+			}
+			raster = raster[bytesPerSample:]
+			if sample > maximum {
+				return nil, invalid
+			}
+			if plane < requiredPlanes {
+				samples[plane] = byte((sample*255 + maximum/2) / maximum)
+			}
+		}
+		pixel := out.Pix[offset : offset+4]
+		pixel[0], pixel[1], pixel[2], pixel[3] = samples[0], samples[0], samples[0], 255
+		if colorPlanes == 3 {
+			pixel[1], pixel[2] = samples[1], samples[2]
+		}
+		if hasAlpha {
+			pixel[3] = samples[colorPlanes]
+		}
 	}
 	return out, nil
 }

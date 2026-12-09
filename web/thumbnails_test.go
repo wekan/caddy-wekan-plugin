@@ -267,6 +267,39 @@ func TestQOIThumbnail(t *testing.T) {
 	}
 }
 
+const pamHeader = "P7\n# 16-bit image with opacity\nWIDTH 2\nHEIGHT 1\nDEPTH 4\nMAXVAL 1023\nTUPLTYPE RGB_ALPHA\nENDHDR\n"
+const pamSample = pamHeader + "\x03\xff\x00\x00\x00\x00\x01\x00\x00\x00\x03\xff\x00\x00\x03\xff"
+
+func TestPAMThumbnail(t *testing.T) {
+	src, err := decodeThumbnailNetpbm([]byte(pamSample))
+	if err != nil {
+		t.Fatal(err)
+	}
+	for x, want := range []color.NRGBA{{R: 255, A: 64}, {G: 255, A: 255}} {
+		if got := color.NRGBAModel.Convert(src.At(x, 0)); got != want {
+			t.Errorf("pixel %d: got %v, want %v", x, got, want)
+		}
+	}
+	mono := "P7\nWIDTH 2\nHEIGHT 1\nDEPTH 1\nMAXVAL 1\nTUPLTYPE BLACKANDWHITE\nENDHDR\n\x00\x01"
+	src, err = decodeThumbnailNetpbm([]byte(mono))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if src.At(0, 0) != (color.NRGBA{A: 255}) || src.At(1, 0) != (color.NRGBA{255, 255, 255, 255}) {
+		t.Fatal("incorrect monochrome sample polarity")
+	}
+	for _, input := range []string{
+		pamSample[:len(pamSample)-1],
+		pamSample[:len(pamSample)-2] + "\x04\x00",
+		strings.Replace(pamSample, "WIDTH 2", "WIDTH 2\nWIDTH 2", 1),
+		strings.Replace(pamSample, "HEIGHT 1", "HEIGHT 40000000", 1),
+	} {
+		if _, err := decodeThumbnailNetpbm([]byte(input)); err == nil {
+			t.Errorf("accepted malformed PAM: %q", input)
+		}
+	}
+}
+
 func TestNetpbmThumbnail(t *testing.T) {
 	white := color.NRGBA{255, 255, 255, 255}
 	black := color.NRGBA{0, 0, 0, 255}
@@ -487,6 +520,8 @@ func TestAttachmentThumbnails(t *testing.T) {
 	file("thIcon", "small.ico", "image/vnd.microsoft.icon", pngIcon(t, img(32, 16, true)))
 	file("thQOI", "sample.qoi", "image/qoi", qoiFixture(1, 0xff, 100, 200, 40, 128))
 	file("thPPM", "sample.ppm", "image/x-portable-pixmap", []byte("P6\n2 1\n255\n\xff\x00\x00\x00\x00\xff"))
+	file("thPAM", "sample.pam", "image/x-portable-arbitrarymap", []byte(pamSample))
+	file("thPAMSuffix", "sample.PAM", "", []byte(pamSample))
 	file("thTarga", "sample.tga", "image/x-tga", targaFixture(2, 32, 8, 1, 1, 0, 0, 255, 128))
 	file("thTGASuffix", "sample.TGA", "", targaFixture(3, 8, 0, 2, 1, 64, 128))
 	file("thPCX", "sample.pcx", "image/vnd.zbrush.pcx", pcxFixture(2, 1, 1, 1, 0, 2, 0x40, 0))
@@ -508,7 +543,7 @@ func TestAttachmentThumbnails(t *testing.T) {
 	for id, want := range map[string]struct {
 		typ  string
 		w, h int
-	}{"thAlpha": {"image/png", 512, 256}, "thPhoto": {"image/jpeg", 512, 384}, "thSmall": {"image/jpeg", 100, 100}, "thIcon": {"image/png", 32, 16}, "thQOI": {"image/png", 1, 1}, "thPPM": {"image/jpeg", 2, 1}, "thTarga": {"image/png", 1, 1}, "thTGASuffix": {"image/jpeg", 2, 1}, "thPCX": {"image/jpeg", 2, 1}, "thPCXSuffix": {"image/jpeg", 2, 1}, "thBitmapIcon": {"image/png", 2, 1}} {
+	}{"thAlpha": {"image/png", 512, 256}, "thPhoto": {"image/jpeg", 512, 384}, "thSmall": {"image/jpeg", 100, 100}, "thIcon": {"image/png", 32, 16}, "thQOI": {"image/png", 1, 1}, "thPPM": {"image/jpeg", 2, 1}, "thPAM": {"image/png", 2, 1}, "thPAMSuffix": {"image/png", 2, 1}, "thTarga": {"image/png", 1, 1}, "thTGASuffix": {"image/jpeg", 2, 1}, "thPCX": {"image/jpeg", 2, 1}, "thPCXSuffix": {"image/jpeg", 2, 1}, "thBitmapIcon": {"image/png", 2, 1}} {
 		res, data := get(cl, id)
 		if res.StatusCode != 200 || res.Header.Get("Content-Type") != want.typ {
 			t.Errorf("%s: %d %s", id, res.StatusCode, res.Header.Get("Content-Type"))
