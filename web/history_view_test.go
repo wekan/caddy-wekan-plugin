@@ -312,6 +312,26 @@ func TestHistoryViewChecklistTextSummary(t *testing.T) {
 	}
 }
 
+func TestHistoryViewDependencySummary(t *testing.T) {
+	entries := []any{
+		map[string]any{"cardId": "visible", "type": "blocks"},
+		map[string]any{"cardId": "unknown", "type": "is-blocked-by"},
+		"legacy",
+	}
+	titleOf := func(id string) string {
+		if id == "visible" {
+			return "Visible card"
+		}
+		return id
+	}
+	if got := historyDependencySummary("en", entries, titleOf); got != "Blocks: Visible card; Is blocked by: unknown; legacy" {
+		t.Fatalf("dependency summary = %q", got)
+	}
+	if got := historyDependencySummary("en", nil, titleOf); got != "—" {
+		t.Fatalf("cleared dependency summary = %q", got)
+	}
+}
+
 func TestHistoryViewDocumentSummary(t *testing.T) {
 	for _, tc := range []struct {
 		content map[string]any

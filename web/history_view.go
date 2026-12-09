@@ -298,6 +298,35 @@ func checklistTextHistorySummary(lang string, entries []any) string {
 	return strings.Join(parts, ", ")
 }
 
+func historyDependencySummary(lang string, entries []any, titleOf func(string) string) string {
+	if len(entries) == 0 {
+		return "—"
+	}
+	parts := make([]string, 0, len(entries))
+	for _, entry := range entries {
+		if id, ok := entry.(string); ok {
+			parts = append(parts, titleOf(id))
+			continue
+		}
+		dep, _ := entry.(map[string]any)
+		id := docString(dep, "cardId")
+		if id == "" {
+			continue
+		}
+		title := titleOf(id)
+		if relation := docString(dep, "type"); relation != "" {
+			key := "dependency-type-" + relation
+			label := tr(lang, key)
+			if label == key {
+				label = relation
+			}
+			title = label + ": " + title
+		}
+		parts = append(parts, title)
+	}
+	return strings.Join(parts, "; ")
+}
+
 func historyNamedValues(values []any, nameOf func(string) string) string {
 	parts := make([]string, 0, len(values))
 	for _, value := range values {
@@ -411,6 +440,7 @@ func (s *Server) renderHistory(w http.ResponseWriter, r *http.Request, u *User, 
 		return board
 	}
 	userNames := map[string]string{}
+	dependencyTitles := map[[2]string]string{}
 	for _, row := range res["rows"].([]map[string]any) {
 		id, changeType := docString(row, "_id"), docString(row, "changeType")
 		when := ""
@@ -422,6 +452,25 @@ func (s *Server) renderHistory(w http.ResponseWriter, r *http.Request, u *User, 
 		if values, ok := content["value"].([]any); ok && docString(row, "entityType") == "card" {
 			field := docString(content, "field")
 			switch field {
+			case "cardDependencies":
+				boardID := docString(row, "boardId")
+				board := boardOf(boardID)
+				summary = historyDependencySummary(lang, values, func(id string) string {
+					if board == nil || !validID(id) {
+						return id
+					}
+					key := [2]string{boardID, id}
+					if title, ok := dependencyTitles[key]; ok {
+						return title
+					}
+					filter := bson.M{"_id": eq(id), "boardId": eq(boardID), "deletedAt": nil}
+					if !u.IsAdmin && assignedOnlyOn(board, u) {
+						filter["assignees"] = eq(u.ID)
+					}
+					title := orDefault(docString(s.findDoc(r.Context(), "cards", filter), "title"), id)
+					dependencyTitles[key] = title
+					return title
+				})
 			case "labelIds", "members", "assignees", "requesters", "assigners":
 				board := boardOf(docString(row, "boardId"))
 				if board != nil {
