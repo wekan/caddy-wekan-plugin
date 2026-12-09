@@ -364,7 +364,7 @@ func (s *Server) setCardKindPage(w http.ResponseWriter, r *http.Request, u *User
 		for _, def := range s.cardFieldDefinitions(ctx, b, u) {
 			id := docString(def, "_id")
 			if id != "" && !have[id] && slices.Contains(stringsOf(def["cardKinds"]), kind) {
-				add = append(add, bson.M{"_id": id, "value": nil})
+				add = append(add, bson.M{"_id": id, "value": nil}) // document, not a filter
 			}
 		}
 		if len(add) > 0 {
@@ -467,7 +467,7 @@ func (s *Server) deleteCardFieldDefinitionPage(w http.ResponseWriter, r *http.Re
 		return
 	}
 	ctx := r.Context()
-	if !b.Writable(u, "write", nil) {
+	if !b.Writable(u, "write", nil) || !b.WritableIn(ctx, s, u, "write", c) {
 		http.Error(w, "Access denied", http.StatusForbidden)
 		return
 	}

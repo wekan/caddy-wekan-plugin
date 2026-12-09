@@ -247,6 +247,21 @@ func TestCardDetailsCustomFields(t *testing.T) {
 	if code := settings(ann, `{"adminOnly":false,"readOnly":false}`); code != http.StatusOK {
 		t.Fatalf("admin could not clear access flags: %d", code)
 	}
+	if _, err := w.db.Collection("lists").UpdateOne(ctx, bson.M{"_id": l.ID}, bson.M{"$set": bson.M{
+		"roleExceptions": bson.M{"normal": bson.M{"write": false}},
+	}}); err != nil {
+		t.Fatal(err)
+	}
+	if code := post(bobc, "fcur/delete", nil); code != http.StatusForbidden {
+		t.Errorf("a member cannot delete a field from a list that refuses writes: %d", code)
+	}
+	if err := w.db.Collection("customFields").FindOne(ctx, bson.M{"_id": "fcur"}).Err(); err != nil {
+		t.Fatalf("the refused delete must preserve the field: %v", err)
+	}
+	if _, err := w.db.Collection("lists").UpdateOne(ctx, bson.M{"_id": l.ID},
+		bson.M{"$unset": bson.M{"roleExceptions": ""}}); err != nil {
+		t.Fatal(err)
+	}
 	// Seen before the attempt below: a member who attempts an admin-only
 	// field is signed out, as WeKan disables an account that tries a hole.
 	if _, html := get(t, bobc, cardURL); strings.Contains(html, ">Secret<") || strings.Contains(html, `data-field-id="fsecret"`) || !strings.Contains(html, `data-field-id="ftext"`) {

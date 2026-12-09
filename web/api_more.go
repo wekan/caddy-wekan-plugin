@@ -340,11 +340,15 @@ func (s *Server) removeCustomFieldValues(r *http.Request, u *User, boardID strin
 		var cards []bson.M
 		_ = cur.All(r.Context(), &cards)
 		for _, c := range cards {
-			_, _ = s.cardsUpdateOne(r.Context(), u.ID, bson.M{"_id": c["_id"], "boardId": c["boardId"]},
+			cardBoardID := docString(c, "boardId")
+			if !validID(cardBoardID) {
+				continue
+			}
+			_, _ = s.cardsUpdateOne(r.Context(), u.ID, bson.M{"_id": c["_id"], "boardId": eq(cardBoardID)},
 				bson.M{"$pull": bson.M{"customFields": bson.M{"_id": doc["_id"]}}})
 		}
 	}
-	s.activity(r.Context(), u.ID, "deleteCustomField", bson.M{"boardId": boardID, "customFieldId": doc["_id"], "customFieldName": doc["name"]})
+	s.activity(r.Context(), u.ID, "deleteCustomField", bson.M{"boardId": boardID, "customFieldId": doc["_id"], "customFieldName": doc["name"]}) // document, not a filter
 }
 
 // cardOnBoard is the path's card, on the path's board.
