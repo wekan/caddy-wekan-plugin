@@ -2087,5 +2087,7 @@
   "custom-field-currency-option": "Aningaasat kodeat",
   "custom-field-stringtemplate-format": "Ilusaa (inissaanut %{value} atoruk)",
   "custom-field-stringtemplate-separator": "Immikkoortitsissut (space-mut &#32; imaluunniit &nbsp; atoruk)",
-  "custom-field-stringtemplate-context-hint": "%{card.title}, %{board.title}, %{list.title} imaluunniit %{swimlane.title} atoruk. Nalinga allanngorsinnaasumut nalunaaqqummut |urlencode ilannguguk URL-imi parameteritut atorneqarnissaanut, assersuutigalugu %{value|urlencode}."
+  "custom-field-stringtemplate-context-hint": "%{card.title}, %{board.title}, %{list.title} imaluunniit %{swimlane.title} atoruk. Nalinga allanngorsinnaasumut nalunaaqqummut |urlencode ilannguguk URL-imi parameteritut atorneqarnissaanut, assersuutigalugu %{value|urlencode}.",
+  "custom-field-dropdown-options": "Allattorsimaffimmi toqqagassat",
+  "custom-field-dropdown-options-placeholder": "Toqqagassat amerlanerusut ilanngunniarlugit enter tooruk"
 }

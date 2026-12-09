@@ -2087,5 +2087,7 @@
   "custom-field-currency-option": "Khodi ya Ndalama",
   "custom-field-stringtemplate-format": "Kapangidwe (gwiritsani ntchito %{value} ngati chosungira malo)",
   "custom-field-stringtemplate-separator": "Cholekanitsa (gwiritsani ntchito &#32; kapena &nbsp; pa mpata)",
-  "custom-field-stringtemplate-context-hint": "Gwiritsani ntchito %{card.title}, %{board.title}, %{list.title} kapena %{swimlane.title}. Onjezani |urlencode ku chosinthika kuti chigwiritsidwe ntchito ngati paramita ya URL, mwachitsanzo %{value|urlencode}."
+  "custom-field-stringtemplate-context-hint": "Gwiritsani ntchito %{card.title}, %{board.title}, %{list.title} kapena %{swimlane.title}. Onjezani |urlencode ku chosinthika kuti chigwiritsidwe ntchito ngati paramita ya URL, mwachitsanzo %{value|urlencode}.",
+  "custom-field-dropdown-options": "Zosankha za Mndandanda",
+  "custom-field-dropdown-options-placeholder": "Dinani enter kuti muwonjezere zosankha zina"
 }

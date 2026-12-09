@@ -2087,5 +2087,7 @@
   "custom-field-currency-option": "মুদ্রার কোড",
   "custom-field-stringtemplate-format": "বিন্যাস (স্থানধারক হিসেবে %{value} ব্যবহার করুন)",
   "custom-field-stringtemplate-separator": "বিভাজক (ফাঁকের জন্য &#32; বা &nbsp; ব্যবহার করুন)",
-  "custom-field-stringtemplate-context-hint": "%{card.title}, %{board.title}, %{list.title} বা %{swimlane.title} ব্যবহার করুন। URL প্যারামিটারের জন্য ভেরিয়েবলে |urlencode যোগ করুন, যেমন %{value|urlencode}।"
+  "custom-field-stringtemplate-context-hint": "%{card.title}, %{board.title}, %{list.title} বা %{swimlane.title} ব্যবহার করুন। URL প্যারামিটারের জন্য ভেরিয়েবলে |urlencode যোগ করুন, যেমন %{value|urlencode}।",
+  "custom-field-dropdown-options": "তালিকার বিকল্প",
+  "custom-field-dropdown-options-placeholder": "আরও বিকল্প যোগ করতে এন্টার চাপুন"
 }

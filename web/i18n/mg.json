@@ -2087,5 +2087,7 @@
   "custom-field-currency-option": "Kaodin'ny vola",
   "custom-field-stringtemplate-format": "Endrika (ampiasao %{value} ho mpisolo toerana)",
   "custom-field-stringtemplate-separator": "Mpisaraka (ampiasao &#32; na &nbsp; ho elanelana)",
-  "custom-field-stringtemplate-context-hint": "Ampiasao ny %{card.title}, %{board.title}, %{list.title} na %{swimlane.title}. Ampio |urlencode amin'ny miovaova ho an'ny masontsivana URL, ohatra %{value|urlencode}."
+  "custom-field-stringtemplate-context-hint": "Ampiasao ny %{card.title}, %{board.title}, %{list.title} na %{swimlane.title}. Ampio |urlencode amin'ny miovaova ho an'ny masontsivana URL, ohatra %{value|urlencode}.",
+  "custom-field-dropdown-options": "Safidin'ny lisitra",
+  "custom-field-dropdown-options-placeholder": "Tsindrio Enter hanampiana safidy hafa"
 }

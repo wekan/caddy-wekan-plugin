@@ -2087,5 +2087,7 @@
   "custom-field-currency-option": "Kód měny",
   "custom-field-stringtemplate-format": "Formát (jako placeholder použijte %{value})",
   "custom-field-stringtemplate-separator": "Oddělovač (pro mezeru použijte &#32; nebo &nbsp;)",
-  "custom-field-stringtemplate-context-hint": "Použijte %{card.title}, %{board.title}, %{list.title} nebo %{swimlane.title}. Pro parametr URL přidejte k proměnné |urlencode, například %{value|urlencode}."
+  "custom-field-stringtemplate-context-hint": "Použijte %{card.title}, %{board.title}, %{list.title} nebo %{swimlane.title}. Pro parametr URL přidejte k proměnné |urlencode, například %{value|urlencode}.",
+  "custom-field-dropdown-options": "Seznam možností",
+  "custom-field-dropdown-options-placeholder": "Stiskněte enter pro přidání více možností"
 }

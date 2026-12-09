@@ -2388,6 +2388,20 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     var pop = openPopOverFrom(button.dataset.editPopup, 'card-custom-fields');
     if (pop) pop.querySelector('input[name="name"]').focus();
   });
+  up.on('keydown', '.js-edit-custom-field .js-field-dropdown-option', function (event, option) {
+    if (event.key !== 'Enter' || event.isComposing) return;
+    event.preventDefault();
+    var last = option.closest('fieldset').querySelector('.last');
+    if (option === last && option.value.trim()) {
+      var next = last.cloneNode();
+      next.value = '';
+      last.classList.remove('last');
+      last.removeAttribute('placeholder');
+      last.after(next);
+      last = next;
+    }
+    last.focus();
+  });
   up.on('submit', '.js-pop-over .js-edit-custom-field', function (event, form) {
     event.preventDefault();
     var save = form.querySelector('button[type="submit"]');
@@ -2406,6 +2420,17 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     form.querySelectorAll('input[data-template-setting]').forEach(function (setting) {
       if (setting.value !== setting.defaultValue) changes['settings.' + setting.dataset.templateSetting] = setting.value;
     });
+    var dropdown = Array.from(form.querySelectorAll('.js-field-dropdown-option'));
+    if (dropdown.some(function (option) { return option.value !== option.defaultValue; })) {
+      changes['settings.dropdownItems'] = {
+        previous: dropdown.filter(function (option) { return option.dataset.optionId; }).map(function (option) {
+          return { id: option.dataset.optionId, name: option.defaultValue };
+        }),
+        items: dropdown.filter(function (option) { return option.value.trim(); }).map(function (option) {
+          return { id: option.dataset.optionId, name: option.value.trim() };
+        })
+      };
+    }
     var currency = form.querySelector('.js-field-currency');
     if (currency && !currency.options[currency.selectedIndex].defaultSelected) {
       changes['settings.currencyCode'] = currency.value;

@@ -2087,5 +2087,7 @@
   "custom-field-currency-option": "Còdici dâ munita",
   "custom-field-stringtemplate-format": "Formato (usa %{value} comu segnaposto)",
   "custom-field-stringtemplate-separator": "Separatore (usa &#32; o &nbsp; pi uno spazio)",
-  "custom-field-stringtemplate-context-hint": "Usa %{card.title}, %{board.title}, %{list.title} o %{swimlane.title}. Junci |urlencode a na variàbbili pi un paràmitru URL, pi esempiu %{value|urlencode}."
+  "custom-field-stringtemplate-context-hint": "Usa %{card.title}, %{board.title}, %{list.title} o %{swimlane.title}. Junci |urlencode a na variàbbili pi un paràmitru URL, pi esempiu %{value|urlencode}.",
+  "custom-field-dropdown-options": "Opzzioni lista",
+  "custom-field-dropdown-options-placeholder": "Premi invio pi aggiungere altre opzzioni"
 }

@@ -2087,5 +2087,7 @@
   "custom-field-currency-option": "കറൻസി കോഡ്",
   "custom-field-stringtemplate-format": "ഫോർമാറ്റ് (%{value} പ്ലേസ്‌ഹോൾഡറായി ഉപയോഗിക്കുക)",
   "custom-field-stringtemplate-separator": "വേർതിരിവ് (സ്പേസിനായി &#32; അല്ലെങ്കിൽ &nbsp; ഉപയോഗിക്കുക)",
-  "custom-field-stringtemplate-context-hint": "%{card.title}, %{board.title}, %{list.title} അല്ലെങ്കിൽ %{swimlane.title} ഉപയോഗിക്കുക. URL പാരാമീറ്ററിനായി വേരിയബിളിൽ |urlencode ചേർക്കുക, ഉദാഹരണത്തിന് %{value|urlencode}."
+  "custom-field-stringtemplate-context-hint": "%{card.title}, %{board.title}, %{list.title} അല്ലെങ്കിൽ %{swimlane.title} ഉപയോഗിക്കുക. URL പാരാമീറ്ററിനായി വേരിയബിളിൽ |urlencode ചേർക്കുക, ഉദാഹരണത്തിന് %{value|urlencode}.",
+  "custom-field-dropdown-options": "പട്ടിക ഓപ്ഷനുകൾ",
+  "custom-field-dropdown-options-placeholder": "കൂടുതൽ ഓപ്ഷനുകൾ ചേർക്കാൻ enter അമർത്തുക"
 }

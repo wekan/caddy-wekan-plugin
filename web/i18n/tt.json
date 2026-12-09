@@ -2087,5 +2087,7 @@
   "custom-field-currency-option": "Валюта коды",
   "custom-field-stringtemplate-format": "Формат (урын тоткыч итеп %{value} кулланыгыз)",
   "custom-field-stringtemplate-separator": "Аергыч (бушлык өчен &#32; яки &nbsp; кулланыгыз)",
-  "custom-field-stringtemplate-context-hint": "%{card.title}, %{board.title}, %{list.title} яки %{swimlane.title} кулланыгыз. URL параметры өчен үзгәрешчегә |urlencode өстәгез, мәсәлән %{value|urlencode}."
+  "custom-field-stringtemplate-context-hint": "%{card.title}, %{board.title}, %{list.title} яки %{swimlane.title} кулланыгыз. URL параметры өчен үзгәрешчегә |urlencode өстәгез, мәсәлән %{value|urlencode}.",
+  "custom-field-dropdown-options": "Исемлек вариантлары",
+  "custom-field-dropdown-options-placeholder": "Өстәмә вариантлар өстәү өчен Enter төймәсенә басыгыз"
 }

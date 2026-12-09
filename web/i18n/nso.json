@@ -2087,5 +2087,7 @@
   "custom-field-currency-option": "Khoutu ya tšhelete",
   "custom-field-stringtemplate-format": "Sebopego (diriša %{value} bjalo ka seswari sa lefelo)",
   "custom-field-stringtemplate-separator": "Searoganyi (diriša &#32; goba &nbsp; bakeng sa sekgoba)",
-  "custom-field-stringtemplate-context-hint": "Diriša %{card.title}, %{board.title}, %{list.title} goba %{swimlane.title}. Oketša |urlencode go leswao leo le emelago boleng bjo bo fetogago bakeng sa paramethara ya URL, mohlala %{value|urlencode}."
+  "custom-field-stringtemplate-context-hint": "Diriša %{card.title}, %{board.title}, %{list.title} goba %{swimlane.title}. Oketša |urlencode go leswao leo le emelago boleng bjo bo fetogago bakeng sa paramethara ya URL, mohlala %{value|urlencode}.",
+  "custom-field-dropdown-options": "Dikgetho tša lenaneo",
+  "custom-field-dropdown-options-placeholder": "Kgotla Enter go oketša dikgetho tše dingwe"
 }

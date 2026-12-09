@@ -2087,5 +2087,7 @@
   "custom-field-currency-option": "Côde del manoye",
   "custom-field-stringtemplate-format": "Format (eployî %{value} come tchamp a rimpli)",
   "custom-field-stringtemplate-separator": "Separateu (eployî &#32; ou &nbsp; po èn espåce)",
-  "custom-field-stringtemplate-context-hint": "Eployîz %{card.title}, %{board.title}, %{list.title} ou %{swimlane.title}. Radjoutez |urlencode a ene variåbe po on paramete d' URL, metans %{value|urlencode}."
+  "custom-field-stringtemplate-context-hint": "Eployîz %{card.title}, %{board.title}, %{list.title} ou %{swimlane.title}. Radjoutez |urlencode a ene variåbe po on paramete d' URL, metans %{value|urlencode}.",
+  "custom-field-dropdown-options": "Tchuzes del djivêye",
+  "custom-field-dropdown-options-placeholder": "Tchôkîz so Enter po radjouter d' ôtès tchuzes"
 }

@@ -2087,5 +2087,7 @@
   "custom-field-currency-option": "Valuhttakoda",
   "custom-field-stringtemplate-format": "Formáhtta (geavat %{value} sadjásažžan)",
   "custom-field-stringtemplate-separator": "Sirrejeaddji (geavat &#32; dahje &nbsp; gaskka várás)",
-  "custom-field-stringtemplate-context-hint": "Geavat %{card.title}, %{board.title}, %{list.title} dahje %{swimlane.title}. Lasit |urlencode rievdavaš árvvu mearkii URL-paramehtera várás, ovdamearkka dihtii %{value|urlencode}."
+  "custom-field-stringtemplate-context-hint": "Geavat %{card.title}, %{board.title}, %{list.title} dahje %{swimlane.title}. Lasit |urlencode rievdavaš árvvu mearkii URL-paramehtera várás, ovdamearkka dihtii %{value|urlencode}.",
+  "custom-field-dropdown-options": "Listoválljemat",
+  "custom-field-dropdown-options-placeholder": "Deaddil Enter lasihit eanet válljemiid"
 }

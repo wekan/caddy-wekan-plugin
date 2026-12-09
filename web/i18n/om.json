@@ -2087,5 +2087,7 @@
   "custom-field-currency-option": "Koodii Maallaqaa",
   "custom-field-stringtemplate-format": "Dhangii (%{value} akka iddoo qabduutti fayyadami)",
   "custom-field-stringtemplate-separator": "Gargareessaa (iddoo duwwaatiif &#32; ykn &nbsp; fayyadami)",
-  "custom-field-stringtemplate-context-hint": "%{card.title}, %{board.title}, %{list.title} yookaan %{swimlane.title} fayyadami. Paaraameetira URL'f jijjiiramaatti |urlencode dabali, fakkeenyaaf %{value|urlencode}."
+  "custom-field-stringtemplate-context-hint": "%{card.title}, %{board.title}, %{list.title} yookaan %{swimlane.title} fayyadami. Paaraameetira URL'f jijjiiramaatti |urlencode dabali, fakkeenyaaf %{value|urlencode}.",
+  "custom-field-dropdown-options": "Filannoowwan Tarree",
+  "custom-field-dropdown-options-placeholder": "Filannoowwan dabalataa dabaluuf enter dhiibi"
 }

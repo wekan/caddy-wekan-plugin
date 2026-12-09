@@ -2087,5 +2087,7 @@
   "custom-field-currency-option": "貨幣代碼",
   "custom-field-stringtemplate-format": "格式（使用 %{value} 作為佔位符）",
   "custom-field-stringtemplate-separator": "分隔符號（使用 或 來分隔空格）",
-  "custom-field-stringtemplate-context-hint": "使用 %{card.title}、%{board.title}、%{list.title} 或 %{swimlane.title}。用作網址參數嘅變數要加 |urlencode，例如 %{value|urlencode}。"
+  "custom-field-stringtemplate-context-hint": "使用 %{card.title}、%{board.title}、%{list.title} 或 %{swimlane.title}。用作網址參數嘅變數要加 |urlencode，例如 %{value|urlencode}。",
+  "custom-field-dropdown-options": "清單選項",
+  "custom-field-dropdown-options-placeholder": "按 Enter 新增更多選項"
 }

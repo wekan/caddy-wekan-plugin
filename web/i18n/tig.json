@@ -2087,5 +2087,7 @@
   "custom-field-currency-option": "ኮድ ግሩሽ",
   "custom-field-stringtemplate-format": "ሸክል (%{value} ከም መተካእታ ተጠቐም)",
   "custom-field-stringtemplate-separator": "ፈላሊ (ንክፍተት &#32; ወይ &nbsp; ተጠቐም)",
-  "custom-field-stringtemplate-context-hint": "%{card.title}፣ %{board.title}፣ %{list.title} ኣው %{swimlane.title} እስተዕመር። ምን ኣጀል ፓራሜተር URL፣ |urlencode እት ምልክት ናይ ዋጋ ለይትቀየር ዝየድ፣ ምስል %{value|urlencode}።"
+  "custom-field-stringtemplate-context-hint": "%{card.title}፣ %{board.title}፣ %{list.title} ኣው %{swimlane.title} እስተዕመር። ምን ኣጀል ፓራሜተር URL፣ |urlencode እት ምልክት ናይ ዋጋ ለይትቀየር ዝየድ፣ ምስል %{value|urlencode}።",
+  "custom-field-dropdown-options": "ምርጫታት ዝርዝር",
+  "custom-field-dropdown-options-placeholder": "ተወሳኺ ምርጫታት ንምውሳኽ Enter ጠውቕ"
 }

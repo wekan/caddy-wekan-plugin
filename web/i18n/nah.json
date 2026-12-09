@@ -2087,5 +2087,7 @@
   "custom-field-currency-option": "Tomin machiyotl",
   "custom-field-stringtemplate-format": "Quen mochihua (xictequiti %{value} quen tlacahuililli)",
   "custom-field-stringtemplate-separator": "Tlapantli (xictequiti &#32; noso &nbsp; ic ce tlacoyan)",
-  "custom-field-stringtemplate-context-hint": "Xictequiti %{card.title}, %{board.title}, %{list.title} anozo %{swimlane.title}. Xictlali |urlencode ipan machiyotl ipatca tlen huel mopatla, ic tictitlaniz ipan URL, iuhquin %{value|urlencode}."
+  "custom-field-stringtemplate-context-hint": "Xictequiti %{card.title}, %{board.title}, %{list.title} anozo %{swimlane.title}. Xictlali |urlencode ipan machiyotl ipatca tlen huel mopatla, ic tictitlaniz ipan URL, iuhquin %{value|urlencode}.",
+  "custom-field-dropdown-options": "Tocatlahtolli tlaixpehpenaltin",
+  "custom-field-dropdown-options-placeholder": "Xictoca Enter inic ticaquitis occequintin tlaixpehpenaltin"
 }

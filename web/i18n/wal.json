@@ -2087,5 +2087,7 @@
   "custom-field-currency-option": "Miishshaa koodiyaa",
   "custom-field-stringtemplate-format": "Medhiyaa (%{value} gatiyaa bessa malaataadan go'etta)",
   "custom-field-stringtemplate-separator": "Shaakkiyaabaa (mela bessaas &#32; woykko &nbsp; go'etta)",
-  "custom-field-stringtemplate-context-hint": "%{card.title}, %{board.title}, %{list.title} woykko %{swimlane.title} go'etta. URL parametiretuwaa gishshau laamettana danddayiya gatiyaa bessa malaataa bolli |urlencode gujja, leemisuwaadan %{value|urlencode}."
+  "custom-field-stringtemplate-context-hint": "%{card.title}, %{board.title}, %{list.title} woykko %{swimlane.title} go'etta. URL parametiretuwaa gishshau laamettana danddayiya gatiyaa bessa malaataa bolli |urlencode gujja, leemisuwaadan %{value|urlencode}.",
+  "custom-field-dropdown-options": "Mazgabaa doorettata",
+  "custom-field-dropdown-options-placeholder": "Hara doorettata gujjanaw Enter qoxxa"
 }

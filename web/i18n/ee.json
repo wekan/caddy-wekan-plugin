@@ -2087,5 +2087,7 @@
   "custom-field-currency-option": "Ga ƒe dzesi",
   "custom-field-stringtemplate-format": "Nɔnɔme (zã %{value} abe teƒenɔla ene)",
   "custom-field-stringtemplate-separator": "Mamadze (zã &#32; alo &nbsp; na teƒe gbɔlo)",
-  "custom-field-stringtemplate-context-hint": "Zã %{card.title}, %{board.title}, %{list.title} alo %{swimlane.title}. Tsɔ |urlencode kpe ɖe dzesi si le asixɔxɔ si ate ŋu atrɔ teƒe ŋu be nàzãe abe URL ƒe parameter ene, abe %{value|urlencode} ene."
+  "custom-field-stringtemplate-context-hint": "Zã %{card.title}, %{board.title}, %{list.title} alo %{swimlane.title}. Tsɔ |urlencode kpe ɖe dzesi si le asixɔxɔ si ate ŋu atrɔ teƒe ŋu be nàzãe abe URL ƒe parameter ene, abe %{value|urlencode} ene.",
+  "custom-field-dropdown-options": "Xexlẽdzesi ƒe tiatiwo",
+  "custom-field-dropdown-options-placeholder": "Zi enter dzi be nàtsɔ tiati bubuwo akpe ɖe eŋu"
 }

@@ -2087,5 +2087,7 @@
   "custom-field-currency-option": "Код валюты",
   "custom-field-stringtemplate-format": "Формат (используйте %{value} для подстановки)",
   "custom-field-stringtemplate-separator": "Разделитель (для пробела используйте &#32; или &nbsp;)",
-  "custom-field-stringtemplate-context-hint": "Используйте %{card.title}, %{board.title}, %{list.title} или %{swimlane.title}. Для параметра URL добавьте к переменной |urlencode, например %{value|urlencode}."
+  "custom-field-stringtemplate-context-hint": "Используйте %{card.title}, %{board.title}, %{list.title} или %{swimlane.title}. Для параметра URL добавьте к переменной |urlencode, например %{value|urlencode}.",
+  "custom-field-dropdown-options": "Параметры списка",
+  "custom-field-dropdown-options-placeholder": "Нажмите «Ввод», чтобы добавить дополнительные параметры."
 }

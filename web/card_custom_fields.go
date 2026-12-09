@@ -72,6 +72,7 @@ type cardFieldRow struct {
 	ShowListTotal                                      bool
 	StoryOnly, TaskOnly                                bool
 	TemplateFormat, TemplateSeparator                  string
+	DefinitionOptions                                  []cardFieldItem
 	CurrencyChoices                                    []cardFieldItem
 	PickerIndex                                        int
 }
@@ -359,6 +360,9 @@ func (s *Server) cardCustomFields(ctx context.Context, b *Board, u *User, raw bs
 			}
 			row.DefinitionDeletable = row.DefinitionEditable && b.Writable(u, "write", nil) && (!row.ReadOnly || row.AccessEditable || u.IsAdmin)
 			row.ShowListTotal = d["showSumAtTopOfList"] == true
+			if typ == "dropdown" || typ == "dropdownMultiSelect" {
+				row.DefinitionOptions = dropdownItemsOf(d)
+			}
 			if typ == "currency" {
 				row.CurrencyChoices = customFieldCurrencyChoices(docString(asM(d["settings"]), "currencyCode"))
 			} else if typ == "stringtemplate" {

@@ -2087,5 +2087,7 @@
   "custom-field-currency-option": "Kode Mata Uang",
   "custom-field-stringtemplate-format": "Format (gunakake %{value} minangka panggonan nilai)",
   "custom-field-stringtemplate-separator": "Pamisah (gunakake &#32; utawa &nbsp; kanggo spasi)",
-  "custom-field-stringtemplate-context-hint": "Gunakake %{card.title}, %{board.title}, %{list.title} utawa %{swimlane.title}. Tambah |urlencode ing variabel kanggo parameter URL, kayata %{value|urlencode}."
+  "custom-field-stringtemplate-context-hint": "Gunakake %{card.title}, %{board.title}, %{list.title} utawa %{swimlane.title}. Tambah |urlencode ing variabel kanggo parameter URL, kayata %{value|urlencode}.",
+  "custom-field-dropdown-options": "Pilihan Dhaptar",
+  "custom-field-dropdown-options-placeholder": "Pencet enter kanggo nambah pilihan liyane"
 }

@@ -2087,5 +2087,7 @@
   "custom-field-currency-option": "ڪرنسي ڪوڊ",
   "custom-field-stringtemplate-format": "بناوت (%{value} کي جاءِ ڀريندڙ طور استعمال ڪريو)",
   "custom-field-stringtemplate-separator": "ڌار ڪندڙ (وٿيءَ لاءِ &#32; يا &nbsp; استعمال ڪريو)",
-  "custom-field-stringtemplate-context-hint": "%{card.title}، %{board.title}، %{list.title} يا %{swimlane.title} استعمال ڪريو. URL پيراميٽر لاءِ متغير ۾ |urlencode شامل ڪريو، مثال طور %{value|urlencode}."
+  "custom-field-stringtemplate-context-hint": "%{card.title}، %{board.title}، %{list.title} يا %{swimlane.title} استعمال ڪريو. URL پيراميٽر لاءِ متغير ۾ |urlencode شامل ڪريو، مثال طور %{value|urlencode}.",
+  "custom-field-dropdown-options": "فهرست جا اختيار",
+  "custom-field-dropdown-options-placeholder": "وڌيڪ اختيار شامل ڪرڻ لاءِ enter دٻايو"
 }

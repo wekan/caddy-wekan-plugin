@@ -2087,5 +2087,7 @@
   "custom-field-currency-option": "Արժույթի կոդը",
   "custom-field-stringtemplate-format": "Ձևաչափ (օգտագործել %{value} որպես տեղապահ)",
   "custom-field-stringtemplate-separator": "Տարանջատիչ (օգտագործեք &#32; կամ &nbsp; տարածության համար)",
-  "custom-field-stringtemplate-context-hint": "Օգտագործեք %{card.title}, %{board.title}, %{list.title} կամ %{swimlane.title}։ URL-ի պարամետրի համար փոփոխականին ավելացրեք |urlencode, օրինակ՝ %{value|urlencode}։"
+  "custom-field-stringtemplate-context-hint": "Օգտագործեք %{card.title}, %{board.title}, %{list.title} կամ %{swimlane.title}։ URL-ի պարամետրի համար փոփոխականին ավելացրեք |urlencode, օրինակ՝ %{value|urlencode}։",
+  "custom-field-dropdown-options": "Ցուցակի ընտրանքներ",
+  "custom-field-dropdown-options-placeholder": "Սեղմեք enter՝ ավելի շատ տարբերակներ ավելացնելու համար"
 }

@@ -2087,5 +2087,7 @@
   "custom-field-currency-option": "Kòd lajan",
   "custom-field-stringtemplate-format": "Fòma (itilize %{value} kòm espas rezève)",
   "custom-field-stringtemplate-separator": "Separatè (itilize &#32; oswa &nbsp; pou yon espas)",
-  "custom-field-stringtemplate-context-hint": "Itilize %{card.title}, %{board.title}, %{list.title} oswa %{swimlane.title}. Ajoute |urlencode nan yon varyab pou yon paramèt URL, pa egzanp %{value|urlencode}."
+  "custom-field-stringtemplate-context-hint": "Itilize %{card.title}, %{board.title}, %{list.title} oswa %{swimlane.title}. Ajoute |urlencode nan yon varyab pou yon paramèt URL, pa egzanp %{value|urlencode}.",
+  "custom-field-dropdown-options": "Opsyon lis",
+  "custom-field-dropdown-options-placeholder": "Peze Antre pou ajoute plis opsyon"
 }

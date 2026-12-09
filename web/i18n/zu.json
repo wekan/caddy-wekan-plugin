@@ -2087,5 +2087,7 @@
   "custom-field-currency-option": "Ikhodi yemali",
   "custom-field-stringtemplate-format": "Fometha (sebenzisa %{value} njengesibambindawo)",
   "custom-field-stringtemplate-separator": "Isihlukanisi (sebenzisa noma   isikhala)",
-  "custom-field-stringtemplate-context-hint": "Sebenzisa %{card.title}, %{board.title}, %{list.title} noma %{swimlane.title}. Engeza |urlencode kokuguquguqukayo ukuze kusetshenziswe njengepharamitha ye-URL, isibonelo %{value|urlencode}."
+  "custom-field-stringtemplate-context-hint": "Sebenzisa %{card.title}, %{board.title}, %{list.title} noma %{swimlane.title}. Engeza |urlencode kokuguquguqukayo ukuze kusetshenziswe njengepharamitha ye-URL, isibonelo %{value|urlencode}.",
+  "custom-field-dropdown-options": "Izinketho zohlu",
+  "custom-field-dropdown-options-placeholder": "Cindezela u-enter ukuze wengeze ezinye izinketho"
 }

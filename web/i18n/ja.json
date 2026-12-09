@@ -2087,5 +2087,7 @@
   "custom-field-currency-option": "通貨コード",
   "custom-field-stringtemplate-format": "書式（%{value}をプレースホルダーとして使用）",
   "custom-field-stringtemplate-separator": "セパレーター（&#32; または &nbsp; は空白として使用）",
-  "custom-field-stringtemplate-context-hint": "%{card.title}、%{board.title}、%{list.title}、%{swimlane.title} を使用できます。URL パラメーターに使う変数には |urlencode を追加してください。例: %{value|urlencode}。"
+  "custom-field-stringtemplate-context-hint": "%{card.title}、%{board.title}、%{list.title}、%{swimlane.title} を使用できます。URL パラメーターに使う変数には |urlencode を追加してください。例: %{value|urlencode}。",
+  "custom-field-dropdown-options": "リストの選択肢",
+  "custom-field-dropdown-options-placeholder": "Enterキーを押して選択肢を追加します"
 }

@@ -2087,5 +2087,7 @@
   "custom-field-currency-option": "Para birimi kodu",
   "custom-field-stringtemplate-format": "Biçim (yer tutucu olarak %{value} kullanın)",
   "custom-field-stringtemplate-separator": "Ayırıcı (boşluk için &#32; veya &nbsp; kullanın)",
-  "custom-field-stringtemplate-context-hint": "%{card.title}, %{board.title}, %{list.title} veya %{swimlane.title} kullanın. URL parametresi için değişkene |urlencode ekleyin; örneğin %{value|urlencode}."
+  "custom-field-stringtemplate-context-hint": "%{card.title}, %{board.title}, %{list.title} veya %{swimlane.title} kullanın. URL parametresi için değişkene |urlencode ekleyin; örneğin %{value|urlencode}.",
+  "custom-field-dropdown-options": "Liste seçenekleri",
+  "custom-field-dropdown-options-placeholder": "Başka seçenekler eklemek için giriş tuşuna basınız"
 }

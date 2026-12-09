@@ -2087,5 +2087,7 @@
   "custom-field-currency-option": "Owo koodu",
   "custom-field-stringtemplate-format": "Ọna kika (lo %{value} bi oniduro)",
   "custom-field-stringtemplate-separator": "Iyapa (lo tabi  fun aaye kan)",
-  "custom-field-stringtemplate-context-hint": "Lo %{card.title}, %{board.title}, %{list.title} tàbí %{swimlane.title}. Fi |urlencode kún oníyípadà fún pàràmítà URL, fún àpẹẹrẹ %{value|urlencode}."
+  "custom-field-stringtemplate-context-hint": "Lo %{card.title}, %{board.title}, %{list.title} tàbí %{swimlane.title}. Fi |urlencode kún oníyípadà fún pàràmítà URL, fún àpẹẹrẹ %{value|urlencode}.",
+  "custom-field-dropdown-options": "Akojọ Aw",
+  "custom-field-dropdown-options-placeholder": "Tẹ tẹ lati fi awọn aṣayan diẹ kun"
 }

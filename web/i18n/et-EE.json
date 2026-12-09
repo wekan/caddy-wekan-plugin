@@ -2087,5 +2087,7 @@
   "custom-field-currency-option": "Valuuta kood",
   "custom-field-stringtemplate-format": "Formaat (kasutage %{value} paigutuskohana)",
   "custom-field-stringtemplate-separator": "Eraldaja (kasutage &#32; või &nbsp; tühiku jaoks)",
-  "custom-field-stringtemplate-context-hint": "Kasuta %{card.title}, %{board.title}, %{list.title} või %{swimlane.title}. URL-i parameetri jaoks lisa muutujale |urlencode, näiteks %{value|urlencode}."
+  "custom-field-stringtemplate-context-hint": "Kasuta %{card.title}, %{board.title}, %{list.title} või %{swimlane.title}. URL-i parameetri jaoks lisa muutujale |urlencode, näiteks %{value|urlencode}.",
+  "custom-field-dropdown-options": "Loetelu valikud",
+  "custom-field-dropdown-options-placeholder": "Vajutage enter, et lisada rohkem valikuid"
 }

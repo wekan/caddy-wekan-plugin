@@ -2087,5 +2087,7 @@
   "custom-field-currency-option": "کرنسی کوڈ",
   "custom-field-stringtemplate-format": "فارمیٹ (جایہِ نشان خٲطرٕ %{value} استعمال کریو)",
   "custom-field-stringtemplate-separator": "جُدا کرن وول (خٲلی جایہِ خٲطرٕ &#32; یا &nbsp; استعمال کریو)",
-  "custom-field-stringtemplate-context-hint": "%{card.title}، %{board.title}، %{list.title} یا %{swimlane.title} کٔریو اِستعمال۔ URL پیرامیٹر خٲطرٕ متغیرس مَنٛز |urlencode کٔریو شٲمل، مِثالہٕ پٲٹھۍ %{value|urlencode}۔"
+  "custom-field-stringtemplate-context-hint": "%{card.title}، %{board.title}، %{list.title} یا %{swimlane.title} کٔریو اِستعمال۔ URL پیرامیٹر خٲطرٕ متغیرس مَنٛز |urlencode کٔریو شٲمل، مِثالہٕ پٲٹھۍ %{value|urlencode}۔",
+  "custom-field-dropdown-options": "فہرست اختیار",
+  "custom-field-dropdown-options-placeholder": "مزید اختیار شامل کرنہٕ خٲطرٕ انٹر دبٲویو"
 }

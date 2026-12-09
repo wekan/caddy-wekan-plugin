@@ -2087,5 +2087,7 @@
   "custom-field-currency-option": "رمز العملة",
   "custom-field-stringtemplate-format": "التنسيق (استخدم %{value} كعنصر نائب)",
   "custom-field-stringtemplate-separator": "الفاصل (استخدم &#32; أو &nbsp; للمسافة)",
-  "custom-field-stringtemplate-context-hint": "ستعمل %{card.title}، %{board.title}، %{list.title} ولا %{swimlane.title}. زيد |urlencode لمتغيّر باش تستعملو كپارامتر ديال URL، مثلا %{value|urlencode}."
+  "custom-field-stringtemplate-context-hint": "ستعمل %{card.title}، %{board.title}، %{list.title} ولا %{swimlane.title}. زيد |urlencode لمتغيّر باش تستعملو كپارامتر ديال URL، مثلا %{value|urlencode}.",
+  "custom-field-dropdown-options": "خيارات القائمة",
+  "custom-field-dropdown-options-placeholder": "ضغط على Enter باش تزيد اختيارات خرين"
 }

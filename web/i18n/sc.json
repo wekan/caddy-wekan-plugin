@@ -2087,5 +2087,7 @@
   "custom-field-currency-option": "Còdighe de sa moneda",
   "custom-field-stringtemplate-format": "Formadu (imprea %{value} comente segnaposto)",
   "custom-field-stringtemplate-separator": "Separadore (imprea &#32; o &nbsp; pro unu ispàtziu)",
-  "custom-field-stringtemplate-context-hint": "Imprea %{card.title}, %{board.title}, %{list.title} o %{swimlane.title}. Agiunghe |urlencode a una variàbile pro unu paràmetru URL, pro esempru %{value|urlencode}."
+  "custom-field-stringtemplate-context-hint": "Imprea %{card.title}, %{board.title}, %{list.title} o %{swimlane.title}. Agiunghe |urlencode a una variàbile pro unu paràmetru URL, pro esempru %{value|urlencode}.",
+  "custom-field-dropdown-options": "Optziones de sa lista",
+  "custom-field-dropdown-options-placeholder": "Incarca Intro pro agiùnghere àteras optziones"
 }

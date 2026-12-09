@@ -2087,5 +2087,7 @@
   "custom-field-currency-option": "মুদ্ৰাৰ ক'ড",
   "custom-field-stringtemplate-format": "ফৰ্মেট (প্লেচহ'ল্ডাৰ হিচাপে %{value} ব্যৱহাৰ কৰক)",
   "custom-field-stringtemplate-separator": "বিভাজক (খালী ঠাইৰ বাবে &#32; বা &nbsp; ব্যৱহাৰ কৰক)",
-  "custom-field-stringtemplate-context-hint": "%{card.title}, %{board.title}, %{list.title} বা %{swimlane.title} ব্যৱহাৰ কৰক। URL প্ৰাচলৰ বাবে চলকত |urlencode যোগ কৰক, উদাহৰণস্বৰূপে %{value|urlencode}।"
+  "custom-field-stringtemplate-context-hint": "%{card.title}, %{board.title}, %{list.title} বা %{swimlane.title} ব্যৱহাৰ কৰক। URL প্ৰাচলৰ বাবে চলকত |urlencode যোগ কৰক, উদাহৰণস্বৰূপে %{value|urlencode}।",
+  "custom-field-dropdown-options": "তালিকাৰ বিকল্পসমূহ",
+  "custom-field-dropdown-options-placeholder": "অধিক বিকল্প যোগ কৰিবলৈ এণ্টাৰ টিপক"
 }

@@ -2087,5 +2087,7 @@
   "custom-field-currency-option": "ಕರೆನ್ಸಿ ಕೋಡ್",
   "custom-field-stringtemplate-format": "ಸ್ವರೂಪ (%{value} ಅನ್ನು ಪ್ಲೇಸ್‌ಹೋಲ್ಡರ್ ಆಗಿ ಬಳಸಿ)",
   "custom-field-stringtemplate-separator": "ವಿಭಜಕ (ಸ್ಥಳಕ್ಕಾಗಿ &#32; ಅಥವಾ &nbsp; ಬಳಸಿ)",
-  "custom-field-stringtemplate-context-hint": "%{card.title}, %{board.title}, %{list.title} ಅಥವಾ %{swimlane.title} ಬಳಸಿ. URL ನಿಯತಾಂಕಕ್ಕಾಗಿ ಚರಕ್ಕೆ |urlencode ಸೇರಿಸಿ, ಉದಾಹರಣೆಗೆ %{value|urlencode}."
+  "custom-field-stringtemplate-context-hint": "%{card.title}, %{board.title}, %{list.title} ಅಥವಾ %{swimlane.title} ಬಳಸಿ. URL ನಿಯತಾಂಕಕ್ಕಾಗಿ ಚರಕ್ಕೆ |urlencode ಸೇರಿಸಿ, ಉದಾಹರಣೆಗೆ %{value|urlencode}.",
+  "custom-field-dropdown-options": "ಪಟ್ಟಿ ಆಯ್ಕೆಗಳು",
+  "custom-field-dropdown-options-placeholder": "ಹೆಚ್ಚಿನ ಆಯ್ಕೆಗಳನ್ನು ಸೇರಿಸಲು ಎಂಟರ್ ಒತ್ತಿ"
 }

@@ -2087,5 +2087,7 @@
   "custom-field-currency-option": "Koodi y'ensimbi",
   "custom-field-stringtemplate-format": "Format (kozesa %{value} nga placeholder)",
   "custom-field-stringtemplate-separator": "Separator (kozesa &#32; oba &nbsp; ku lwa space)",
-  "custom-field-stringtemplate-context-hint": "Kozesa %{card.title}, %{board.title}, %{list.title} oba %{swimlane.title}. Yongera |urlencode ku kabonero akakiikirira omuwendo ogukyuka okukakozesa nga paramita ya URL, okugeza %{value|urlencode}."
+  "custom-field-stringtemplate-context-hint": "Kozesa %{card.title}, %{board.title}, %{list.title} oba %{swimlane.title}. Yongera |urlencode ku kabonero akakiikirira omuwendo ogukyuka okukakozesa nga paramita ya URL, okugeza %{value|urlencode}.",
+  "custom-field-dropdown-options": "Lukalala Options",
+  "custom-field-dropdown-options-placeholder": "Press yingiza eri yongerako ebisingawo options"
 }

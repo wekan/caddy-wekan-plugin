@@ -2087,5 +2087,7 @@
   "custom-field-currency-option": "Код валюты",
   "custom-field-stringtemplate-format": "Фармат (выкарыстоўвайце %{value} як запаўняльнік)",
   "custom-field-stringtemplate-separator": "Падзельнік (выкарыстоўвайце &#32; або &nbsp; для прабелу)",
-  "custom-field-stringtemplate-context-hint": "Выкарыстоўвайце %{card.title}, %{board.title}, %{list.title} або %{swimlane.title}. Для параметра URL дадайце |urlencode да зменнай, напрыклад %{value|urlencode}."
+  "custom-field-stringtemplate-context-hint": "Выкарыстоўвайце %{card.title}, %{board.title}, %{list.title} або %{swimlane.title}. Для параметра URL дадайце |urlencode да зменнай, напрыклад %{value|urlencode}.",
+  "custom-field-dropdown-options": "Варыянты спіса",
+  "custom-field-dropdown-options-placeholder": "Націсніце Enter, каб дадаць больш варыянтаў"
 }

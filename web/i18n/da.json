@@ -2087,5 +2087,7 @@
   "custom-field-currency-option": "Valutakode",
   "custom-field-stringtemplate-format": "Format (brug %{value} som pladsholder)",
   "custom-field-stringtemplate-separator": "Separator (brug &#32; eller &nbsp; for et mellemrum)",
-  "custom-field-stringtemplate-context-hint": "Brug %{card.title}, %{board.title}, %{list.title} eller %{swimlane.title}. Tilføj |urlencode til en variabel for en URL-parameter, for eksempel %{value|urlencode}."
+  "custom-field-stringtemplate-context-hint": "Brug %{card.title}, %{board.title}, %{list.title} eller %{swimlane.title}. Tilføj |urlencode til en variabel for en URL-parameter, for eksempel %{value|urlencode}.",
+  "custom-field-dropdown-options": "Tilvalg for liste",
+  "custom-field-dropdown-options-placeholder": "Tryk enter for at tilføje flere tilvalg"
 }

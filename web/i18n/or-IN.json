@@ -2087,5 +2087,7 @@
   "custom-field-currency-option": "ମୁଦ୍ରା କୋଡ୍",
   "custom-field-stringtemplate-format": "ଫର୍ମାଟ୍ (ସ୍ଥାନଧାରୀ ଭାବରେ %{value} ବ୍ୟବହାର କରନ୍ତୁ)",
   "custom-field-stringtemplate-separator": "ପୃଥକକାରୀ (ଏକ ସ୍ଥାନ ପାଇଁ & # 32; କିମ୍ବା & nbsp; ବ୍ୟବହାର କରନ୍ତୁ)",
-  "custom-field-stringtemplate-context-hint": "%{card.title}, %{board.title}, %{list.title} କିମ୍ବା %{swimlane.title} ବ୍ୟବହାର କରନ୍ତୁ। URL ପାରାମିଟର ପାଇଁ ଏକ ଚଳରେ |urlencode ଯୋଡ଼ନ୍ତୁ, ଉଦାହରଣ ସ୍ୱରୂପ %{value|urlencode}।"
+  "custom-field-stringtemplate-context-hint": "%{card.title}, %{board.title}, %{list.title} କିମ୍ବା %{swimlane.title} ବ୍ୟବହାର କରନ୍ତୁ। URL ପାରାମିଟର ପାଇଁ ଏକ ଚଳରେ |urlencode ଯୋଡ଼ନ୍ତୁ, ଉଦାହରଣ ସ୍ୱରୂପ %{value|urlencode}।",
+  "custom-field-dropdown-options": "ତାଲିକା ବିକଳ୍ପଗୁଡ଼ିକ",
+  "custom-field-dropdown-options-placeholder": "ଅଧିକ ବିକଳ୍ପ ଯୋଗ କରିବାକୁ ଏଣ୍ଟର୍ ଦାବନ୍ତୁ"
 }

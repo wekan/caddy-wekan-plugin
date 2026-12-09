@@ -2087,5 +2087,7 @@
   "custom-field-currency-option": "Kode Peng",
   "custom-field-stringtemplate-format": "Format (ngui %{value} keu placeholder)",
   "custom-field-stringtemplate-separator": "Pemisah (ngui &#32; atawa &nbsp; keu spasi)",
-  "custom-field-stringtemplate-context-hint": "Nguy %{card.title}, %{board.title}, %{list.title} atawa %{swimlane.title}. Tamah |urlencode bak variabel keu parameter URL, misai jih %{value|urlencode}."
+  "custom-field-stringtemplate-context-hint": "Nguy %{card.title}, %{board.title}, %{list.title} atawa %{swimlane.title}. Tamah |urlencode bak variabel keu parameter URL, misai jih %{value|urlencode}.",
+  "custom-field-dropdown-options": "Pilehan Dapeuta",
+  "custom-field-dropdown-options-placeholder": "Teugon Enter keu tamah pilehan lom"
 }

@@ -2087,5 +2087,7 @@
   "custom-field-currency-option": "Código di moneda",
   "custom-field-stringtemplate-format": "Formato (usa %{value} como marcador)",
   "custom-field-stringtemplate-separator": "Separador (usa &#32; òf &nbsp; pa un espasio)",
-  "custom-field-stringtemplate-context-hint": "Usa %{card.title}, %{board.title}, %{list.title} òf %{swimlane.title}. Agregá |urlencode na un variabel pa un parámetro di URL, por ehèmpel %{value|urlencode}."
+  "custom-field-stringtemplate-context-hint": "Usa %{card.title}, %{board.title}, %{list.title} òf %{swimlane.title}. Agregá |urlencode na un variabel pa un parámetro di URL, por ehèmpel %{value|urlencode}.",
+  "custom-field-dropdown-options": "Opshonnan di listas",
+  "custom-field-dropdown-options-placeholder": "Pulsa Intro pa agregá mas opshonnan"
 }

@@ -2087,5 +2087,7 @@
   "custom-field-currency-option": "Msimbo wa Sarafu",
   "custom-field-stringtemplate-format": "Umbizo (tumia %{value} kama kishika nafasi)",
   "custom-field-stringtemplate-separator": "Kitenganishi (tumia &#32; au &nbsp; kwa nafasi)",
-  "custom-field-stringtemplate-context-hint": "Tumia %{card.title}, %{board.title}, %{list.title} au %{swimlane.title}. Ongeza |urlencode kwenye kigezo kwa ajili ya kigezo cha URL, kwa mfano %{value|urlencode}."
+  "custom-field-stringtemplate-context-hint": "Tumia %{card.title}, %{board.title}, %{list.title} au %{swimlane.title}. Ongeza |urlencode kwenye kigezo kwa ajili ya kigezo cha URL, kwa mfano %{value|urlencode}.",
+  "custom-field-dropdown-options": "Chaguzi za Orodha",
+  "custom-field-dropdown-options-placeholder": "Bonyeza enter ili kuongeza chaguo zaidi"
 }

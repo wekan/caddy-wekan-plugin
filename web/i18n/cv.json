@@ -2087,5 +2087,7 @@
   "custom-field-currency-option": "Укҫа единици кочӗ",
   "custom-field-stringtemplate-format": "Формат (%{value} паллӑ вырӑнӗ пултӑр)",
   "custom-field-stringtemplate-separator": "Уйӑрӑҫ (пушӑ вырӑн валли &#32; е &nbsp; усӑ курӑр)",
-  "custom-field-stringtemplate-context-hint": "%{card.title}, %{board.title}, %{list.title} е %{swimlane.title} усӑ курӑр. URL параметрӗ валли улшӑнакан пӗлтерӗш паллине |urlencode хушӑр, тӗслӗхрен %{value|urlencode}."
+  "custom-field-stringtemplate-context-hint": "%{card.title}, %{board.title}, %{list.title} е %{swimlane.title} усӑ курӑр. URL параметрӗ валли улшӑнакан пӗлтерӗш паллине |urlencode хушӑр, тӗслӗхрен %{value|urlencode}.",
+  "custom-field-dropdown-options": "Список суйлавӗсем",
+  "custom-field-dropdown-options-placeholder": "Ытти суйлавсене хушма Enter пусӑр"
 }

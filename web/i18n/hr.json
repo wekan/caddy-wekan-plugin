@@ -2087,5 +2087,7 @@
   "custom-field-currency-option": "Oznaka valute",
   "custom-field-stringtemplate-format": "Format (koristite %{value} kao rezervirano mjesto)",
   "custom-field-stringtemplate-separator": "Razdjelnik (koristite &#32; ili &nbsp; za razmak)",
-  "custom-field-stringtemplate-context-hint": "Upotrijebite %{card.title}, %{board.title}, %{list.title} ili %{swimlane.title}. Za parametar URL-a varijabli dodajte |urlencode, primjerice %{value|urlencode}."
+  "custom-field-stringtemplate-context-hint": "Upotrijebite %{card.title}, %{board.title}, %{list.title} ili %{swimlane.title}. Za parametar URL-a varijabli dodajte |urlencode, primjerice %{value|urlencode}.",
+  "custom-field-dropdown-options": "Opcije popisa",
+  "custom-field-dropdown-options-placeholder": "Pritisnite enter da biste dodali više opcija"
 }

@@ -2087,5 +2087,7 @@
   "custom-field-currency-option": "Kode y'Ifaranga",
   "custom-field-stringtemplate-format": "Imiterere (koresha %{value} nk'ikimenyetso cy'agaciro)",
   "custom-field-stringtemplate-separator": "Igitandukanya (koresha &#32; cyangwa &nbsp; ku mwanya)",
-  "custom-field-stringtemplate-context-hint": "Koresha %{card.title}, %{board.title}, %{list.title} cyangwa %{swimlane.title}. Ongeraho |urlencode ku mpinduragaciro kugira ngo ikoreshwe nk'iparametero ya URL, urugero %{value|urlencode}."
+  "custom-field-stringtemplate-context-hint": "Koresha %{card.title}, %{board.title}, %{list.title} cyangwa %{swimlane.title}. Ongeraho |urlencode ku mpinduragaciro kugira ngo ikoreshwe nk'iparametero ya URL, urugero %{value|urlencode}.",
+  "custom-field-dropdown-options": "Amahitamo y'Urutonde",
+  "custom-field-dropdown-options-placeholder": "Kanda Enter kugira wongereho andi mahitamo"
 }

@@ -2087,5 +2087,7 @@
   "custom-field-currency-option": "Khoudu ya tshelede",
   "custom-field-stringtemplate-format": "Tshivhumbeo (shumisa %{value} sa tshiga tsha u imela ndeme)",
   "custom-field-stringtemplate-separator": "Tshifhambanyi (shumisa &#32; kana &nbsp; kha tshikhala)",
-  "custom-field-stringtemplate-context-hint": "Shumisani %{card.title}, %{board.title}, %{list.title} kana %{swimlane.title}. Engedzani |urlencode kha tshiga tshine tsha imela ndeme ine ya shanduka uri tshi shumiswe sa pharamitha ya URL, sa tsumbo %{value|urlencode}."
+  "custom-field-stringtemplate-context-hint": "Shumisani %{card.title}, %{board.title}, %{list.title} kana %{swimlane.title}. Engedzani |urlencode kha tshiga tshine tsha imela ndeme ine ya shanduka uri tshi shumiswe sa pharamitha ya URL, sa tsumbo %{value|urlencode}.",
+  "custom-field-dropdown-options": "Khetho dza mutevhe",
+  "custom-field-dropdown-options-placeholder": "Puṱedzani Enter u engedza dziṅwe khetho"
 }

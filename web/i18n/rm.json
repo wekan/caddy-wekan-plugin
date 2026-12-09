@@ -2087,5 +2087,7 @@
   "custom-field-currency-option": "Code da la valuta",
   "custom-field-stringtemplate-format": "Format (utilisar %{value} sco plazzategnider)",
   "custom-field-stringtemplate-separator": "Separatur (utilisar &#32; u &nbsp; per in spazi)",
-  "custom-field-stringtemplate-context-hint": "Utilisar %{card.title}, %{board.title}, %{list.title} u %{swimlane.title}. Agiuntar |urlencode ad ina variabla per in parameter URL, per exempel %{value|urlencode}."
+  "custom-field-stringtemplate-context-hint": "Utilisar %{card.title}, %{board.title}, %{list.title} u %{swimlane.title}. Agiuntar |urlencode ad ina variabla per in parameter URL, per exempel %{value|urlencode}.",
+  "custom-field-dropdown-options": "Opziuns da la glista",
+  "custom-field-dropdown-options-placeholder": "Smacca Enter per agiuntar ulteriuras opziuns"
 }

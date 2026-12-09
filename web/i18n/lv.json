@@ -2087,5 +2087,7 @@
   "custom-field-currency-option": "Valūtas kods",
   "custom-field-stringtemplate-format": "Formāts (izmantojiet %{value} kā vietturi)",
   "custom-field-stringtemplate-separator": "Atdalītājs (atstarpei izmantojiet &#32; vai &nbsp;)",
-  "custom-field-stringtemplate-context-hint": "Izmantojiet %{card.title}, %{board.title}, %{list.title} vai %{swimlane.title}. URL parametram pievienojiet mainīgajam |urlencode, piemēram, %{value|urlencode}."
+  "custom-field-stringtemplate-context-hint": "Izmantojiet %{card.title}, %{board.title}, %{list.title} vai %{swimlane.title}. URL parametram pievienojiet mainīgajam |urlencode, piemēram, %{value|urlencode}.",
+  "custom-field-dropdown-options": "Saraksta opcijas",
+  "custom-field-dropdown-options-placeholder": "Spiediet enter lai pievienotu opcijas"
 }

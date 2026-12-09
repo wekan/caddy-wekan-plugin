@@ -2087,5 +2087,7 @@
   "custom-field-currency-option": "Código de moneda",
   "custom-field-stringtemplate-format": "Format (utilitza %{value} com a marcador de posició)",
   "custom-field-stringtemplate-separator": "Separador (utilitza &#32; or &nbsp; per a un espai)",
-  "custom-field-stringtemplate-context-hint": "Usa %{card.title}, %{board.title}, %{list.title} o %{swimlane.title}. Amiesta |urlencode a una variable pa un parámetru URL, por exemplu %{value|urlencode}."
+  "custom-field-stringtemplate-context-hint": "Usa %{card.title}, %{board.title}, %{list.title} o %{swimlane.title}. Amiesta |urlencode a una variable pa un parámetru URL, por exemplu %{value|urlencode}.",
+  "custom-field-dropdown-options": "Opciones de listas",
+  "custom-field-dropdown-options-placeholder": "Primi Intro p'añadir más opciones"
 }

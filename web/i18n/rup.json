@@ -2087,5 +2087,7 @@
   "custom-field-currency-option": "Codlu ali monedã",
   "custom-field-stringtemplate-format": "Format (ufiliseashti %{value} ca loc trã valoari)",
   "custom-field-stringtemplate-separator": "Dispãrtsãtor (ufiliseashti &#32; i &nbsp; trã un spatsiu)",
-  "custom-field-stringtemplate-context-hint": "Ufiliseashti %{card.title}, %{board.title}, %{list.title} i %{swimlane.title}. Adavgã |urlencode la un semnu trã unã valoari tsi s-ascãmbã trã un parametru URL, bunãoarã %{value|urlencode}."
+  "custom-field-stringtemplate-context-hint": "Ufiliseashti %{card.title}, %{board.title}, %{list.title} i %{swimlane.title}. Adavgã |urlencode la un semnu trã unã valoari tsi s-ascãmbã trã un parametru URL, bunãoarã %{value|urlencode}.",
+  "custom-field-dropdown-options": "Optsiunili ali listã",
+  "custom-field-dropdown-options-placeholder": "Calcã Enter ta s-adavdzã alti optsiuni"
 }

@@ -2087,5 +2087,7 @@
   "custom-field-currency-option": "Kouti ʻo e paʻanga",
   "custom-field-stringtemplate-format": "Fōmeti (ngāueʻaki ʻa e %{value} ko e fetongiʻanga)",
   "custom-field-stringtemplate-separator": "Fakamavahe (ngāueʻaki ʻa e &#32; pe &nbsp; ki ha vahaʻa)",
-  "custom-field-stringtemplate-context-hint": "Ngāueʻaki ʻa e %{card.title}, %{board.title}, %{list.title} pe %{swimlane.title}. Tānaki ʻa e |urlencode ki ha fakaʻilonga ʻo ha mahuʻinga ʻoku lava ke liliu ke ngāueʻaki ko ha palamita URL, hangē ko e %{value|urlencode}."
+  "custom-field-stringtemplate-context-hint": "Ngāueʻaki ʻa e %{card.title}, %{board.title}, %{list.title} pe %{swimlane.title}. Tānaki ʻa e |urlencode ki ha fakaʻilonga ʻo ha mahuʻinga ʻoku lava ke liliu ke ngāueʻaki ko ha palamita URL, hangē ko e %{value|urlencode}.",
+  "custom-field-dropdown-options": "Ngaahi fili ʻo e lisi",
+  "custom-field-dropdown-options-placeholder": "Lomiʻi ʻa e enter ke tānaki ha ngaahi fili lahi ange"
 }

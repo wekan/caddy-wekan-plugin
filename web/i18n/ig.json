@@ -2087,5 +2087,7 @@
   "custom-field-currency-option": "Koodu ego",
   "custom-field-stringtemplate-format": "Ụdị (jiri %{value} dị ka onye na-edebe ebe)",
   "custom-field-stringtemplate-separator": "Nkewa (jiri & # 32; ma ọ bụ &nbsp; maka oghere)",
-  "custom-field-stringtemplate-context-hint": "Jiri %{card.title}, %{board.title}, %{list.title} ma ọ bụ %{swimlane.title}. Tinye |urlencode na mgbanwe maka oke URL, dịka %{value|urlencode}."
+  "custom-field-stringtemplate-context-hint": "Jiri %{card.title}, %{board.title}, %{list.title} ma ọ bụ %{swimlane.title}. Tinye |urlencode na mgbanwe maka oke URL, dịka %{value|urlencode}.",
+  "custom-field-dropdown-options": "Ndepụta Nhọrọ",
+  "custom-field-dropdown-options-placeholder": "Pịa tinye ka ịgbakwunye nhọrọ ọzọ"
 }

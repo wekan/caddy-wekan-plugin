@@ -2088,5 +2088,7 @@
   "custom-field-currency-option": "Код валюти",
   "custom-field-stringtemplate-format": "Формат (використовуйте %{value} як заповнювач)",
   "custom-field-stringtemplate-separator": "Роздільник (використовуйте або   для пробілу)",
-  "custom-field-stringtemplate-context-hint": "Використовуйте %{card.title}, %{board.title}, %{list.title} або %{swimlane.title}. Для параметра URL додайте до змінної |urlencode, наприклад %{value|urlencode}."
+  "custom-field-stringtemplate-context-hint": "Використовуйте %{card.title}, %{board.title}, %{list.title} або %{swimlane.title}. Для параметра URL додайте до змінної |urlencode, наприклад %{value|urlencode}.",
+  "custom-field-dropdown-options": "Опції списку",
+  "custom-field-dropdown-options-placeholder": "Натисніть enter, щоб додати більше опцій"
 }

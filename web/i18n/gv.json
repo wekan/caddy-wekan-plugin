@@ -2087,5 +2087,7 @@
   "custom-field-currency-option": "Coad argid",
   "custom-field-stringtemplate-format": "Aght (ymmyd %{value} myr ynnyd-reih)",
   "custom-field-stringtemplate-separator": "Scarreyder (ymmyd &#32; ny &nbsp; son ream)",
-  "custom-field-stringtemplate-context-hint": "Jean ymmyd jeh %{card.title}, %{board.title}, %{list.title} ny %{swimlane.title}. Cur |urlencode rish cowrey son leagh caghlaaee son parameter URL, myr sampleyr %{value|urlencode}."
+  "custom-field-stringtemplate-context-hint": "Jean ymmyd jeh %{card.title}, %{board.title}, %{list.title} ny %{swimlane.title}. Cur |urlencode rish cowrey son leagh caghlaaee son parameter URL, myr sampleyr %{value|urlencode}.",
+  "custom-field-dropdown-options": "Reihyn y rolley",
+  "custom-field-dropdown-options-placeholder": "Broogh er enter dy chur reihyn elley"
 }

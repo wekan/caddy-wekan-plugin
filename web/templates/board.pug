@@ -1009,6 +1009,12 @@
                           option(value="{{.ID}}", selected) {{.Name}}
                         else
                           option(value="{{.ID}}") {{.Name}}
+                if or (eq .Type "dropdown") (eq .Type "dropdownMultiSelect")
+                  fieldset.js-field-dropdown-options
+                    legend {{t $.L "custom-field-dropdown-options"}}
+                    each option in .DefinitionOptions
+                      input.js-field-dropdown-option(type="text", data-option-id="{{.ID}}", value="{{.Name}}", maxlength="1000", aria-label="{{t $.L `custom-field-dropdown-options`}}")
+                    input.js-field-dropdown-option.last(type="text", data-option-id="", maxlength="1000", placeholder="{{t $.L `custom-field-dropdown-options-placeholder`}}", aria-label="{{t $.L `custom-field-dropdown-options`}}")
                 if eq .Type "stringtemplate"
                   label
                     | {{t $.L "custom-field-stringtemplate-format"}}

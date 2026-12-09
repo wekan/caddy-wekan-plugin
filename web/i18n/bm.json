@@ -2087,5 +2087,7 @@
   "custom-field-currency-option": "Wari sugu kɔdi",
   "custom-field-stringtemplate-format": "Cogoya (%{value} kɛ i n'a fɔ hakɛ yɔrɔ)",
   "custom-field-stringtemplate-separator": "Faranfansila (&#32; walima &nbsp; kɛ yɔrɔlakolon kama)",
-  "custom-field-stringtemplate-context-hint": "%{card.title}, %{board.title}, %{list.title} walima %{swimlane.title} kɛ. |urlencode fara taamasiyɛn kan min bɛ nafa yɛlɛmali nɔ ta, walasa ka a kɛ URL paramɛtɛri ye, misali la %{value|urlencode}."
+  "custom-field-stringtemplate-context-hint": "%{card.title}, %{board.title}, %{list.title} walima %{swimlane.title} kɛ. |urlencode fara taamasiyɛn kan min bɛ nafa yɛlɛmali nɔ ta, walasa ka a kɛ URL paramɛtɛri ye, misali la %{value|urlencode}.",
+  "custom-field-dropdown-options": "Lisiti suganditaw",
+  "custom-field-dropdown-options-placeholder": "Enter digi ka sugandita wɛrɛw fara a kan"
 }

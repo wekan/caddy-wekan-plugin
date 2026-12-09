@@ -2087,5 +2087,7 @@
   "custom-field-currency-option": "รหัสสกุลเงิน",
   "custom-field-stringtemplate-format": "รูปแบบ (ใช้ %{value} เป็นตัวแทนค่า)",
   "custom-field-stringtemplate-separator": "ตัวคั่น (ใช้ &#32; หรือ &nbsp; แทนช่องว่าง)",
-  "custom-field-stringtemplate-context-hint": "ใช้ %{card.title}, %{board.title}, %{list.title} หรือ %{swimlane.title} เพิ่ม |urlencode ในตัวแปรสำหรับพารามิเตอร์ URL เช่น %{value|urlencode}"
+  "custom-field-stringtemplate-context-hint": "ใช้ %{card.title}, %{board.title}, %{list.title} หรือ %{swimlane.title} เพิ่ม |urlencode ในตัวแปรสำหรับพารามิเตอร์ URL เช่น %{value|urlencode}",
+  "custom-field-dropdown-options": "ตัวเลือกของรายการ",
+  "custom-field-dropdown-options-placeholder": "กด Enter เพื่อเพิ่มตัวเลือก"
 }

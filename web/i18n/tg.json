@@ -2087,5 +2087,7 @@
   "custom-field-currency-option": "Рамзи асъор",
   "custom-field-stringtemplate-format": "Формат (%{value}-ро ҳамчун ҷойнигоҳ истифода баред)",
   "custom-field-stringtemplate-separator": "Ҷудокунанда (барои фосила &#32; ё &nbsp;-ро истифода баред)",
-  "custom-field-stringtemplate-context-hint": "Аз %{card.title}, %{board.title}, %{list.title} ё %{swimlane.title} истифода баред. Барои параметри URL ба тағйирёбанда |urlencode илова кунед, масалан %{value|urlencode}."
+  "custom-field-stringtemplate-context-hint": "Аз %{card.title}, %{board.title}, %{list.title} ё %{swimlane.title} истифода баред. Барои параметри URL ба тағйирёбанда |urlencode илова кунед, масалан %{value|urlencode}.",
+  "custom-field-dropdown-options": "Имконоти рӯйхат",
+  "custom-field-dropdown-options-placeholder": "Барои иловаи имконоти бештар Enter-ро пахш кунед"
 }

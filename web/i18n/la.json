@@ -2087,5 +2087,7 @@
   "custom-field-currency-option": "Codex monetae",
   "custom-field-stringtemplate-format": "Forma (utere %{value} ut signo substituendo)",
   "custom-field-stringtemplate-separator": "Separator (utere &#32; aut &nbsp; pro spatio)",
-  "custom-field-stringtemplate-context-hint": "Adhibe %{card.title}, %{board.title}, %{list.title} vel %{swimlane.title}. Variabili adde |urlencode pro parametro URL, exempli gratia %{value|urlencode}."
+  "custom-field-stringtemplate-context-hint": "Adhibe %{card.title}, %{board.title}, %{list.title} vel %{swimlane.title}. Variabili adde |urlencode pro parametro URL, exempli gratia %{value|urlencode}.",
+  "custom-field-dropdown-options": "Optiones indicis",
+  "custom-field-dropdown-options-placeholder": "Preme Enter ut plures optiones addas"
 }

@@ -2087,5 +2087,7 @@
   "custom-field-currency-option": "Salapi Kodigo",
   "custom-field-stringtemplate-format": "Pormat (use %{value} bilang placeholder)",
   "custom-field-stringtemplate-separator": "Separator (use &#32; o &nbsp; para sa a space)",
-  "custom-field-stringtemplate-context-hint": "Gamitin ang %{card.title}, %{board.title}, %{list.title} o %{swimlane.title}. Idagdag ang |urlencode sa isang variable para sa parameter ng URL, halimbawa %{value|urlencode}."
+  "custom-field-stringtemplate-context-hint": "Gamitin ang %{card.title}, %{board.title}, %{list.title} o %{swimlane.title}. Idagdag ang |urlencode sa isang variable para sa parameter ng URL, halimbawa %{value|urlencode}.",
+  "custom-field-dropdown-options": "listahan Mga opsyon",
+  "custom-field-dropdown-options-placeholder": "Press ilagay sa magdagdag higit pa mga opsyon"
 }

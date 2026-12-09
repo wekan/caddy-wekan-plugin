@@ -2087,5 +2087,7 @@
   "custom-field-currency-option": "ငွေကြေးကုဒ်",
   "custom-field-stringtemplate-format": "ပုံစံ (%{value} ကို နေရာဖြည့်အဖြစ် သုံးပါ)",
   "custom-field-stringtemplate-separator": "ခြားနားချက် (နေရာလွတ်အတွက် &#32; သို့မဟုတ် &nbsp; ကို သုံးပါ)",
-  "custom-field-stringtemplate-context-hint": "%{card.title}၊ %{board.title}၊ %{list.title} သို့မဟုတ် %{swimlane.title} ကို အသုံးပြုပါ။ URL ပါရာမီတာအတွက် ကိန်းရှင်တွင် |urlencode ထည့်ပါ၊ ဥပမာ %{value|urlencode}။"
+  "custom-field-stringtemplate-context-hint": "%{card.title}၊ %{board.title}၊ %{list.title} သို့မဟုတ် %{swimlane.title} ကို အသုံးပြုပါ။ URL ပါရာမီတာအတွက် ကိန်းရှင်တွင် |urlencode ထည့်ပါ၊ ဥပမာ %{value|urlencode}။",
+  "custom-field-dropdown-options": "စာရင်းရွေးချယ်စရာများ",
+  "custom-field-dropdown-options-placeholder": "ရွေးချယ်စရာများ ထပ်ထည့်ရန် Enter နှိပ်ပါ"
 }

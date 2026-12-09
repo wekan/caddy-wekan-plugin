@@ -2087,5 +2087,7 @@
   "custom-field-currency-option": "ኮድ ባጤራ",
   "custom-field-stringtemplate-format": "ቅርጺ (%{value} ከም መተካእታ ተጠቐም)",
   "custom-field-stringtemplate-separator": "መፈላለዪ (ንቦታ &#32; ወይ &nbsp; ተጠቐም)",
-  "custom-field-stringtemplate-context-hint": "%{card.title}፣ %{board.title}፣ %{list.title} ወይ %{swimlane.title} ተጠቐሙ። ንፓራሜተር URL ኣብ ተለዋዋጢ |urlencode ወስኹ፣ ንኣብነት %{value|urlencode}።"
+  "custom-field-stringtemplate-context-hint": "%{card.title}፣ %{board.title}፣ %{list.title} ወይ %{swimlane.title} ተጠቐሙ። ንፓራሜተር URL ኣብ ተለዋዋጢ |urlencode ወስኹ፣ ንኣብነት %{value|urlencode}።",
+  "custom-field-dropdown-options": "ኣማራጺታት ዝርዝር",
+  "custom-field-dropdown-options-placeholder": "ተወሰኽቲ ኣማራጺታት ንምውሳኽ Enter ጠውቕ"
 }

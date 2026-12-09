@@ -2087,5 +2087,7 @@
   "custom-field-currency-option": "Khodi ya mali",
   "custom-field-stringtemplate-format": "Xivumbeko (tirhisa %{value} tani hi mfungho wo yimela nkoka)",
   "custom-field-stringtemplate-separator": "Xihambanisi (tirhisa &#32; kumbe &nbsp; eka ndhawu leyi pfulekeke)",
-  "custom-field-stringtemplate-context-hint": "Tirhisa %{card.title}, %{board.title}, %{list.title} kumbe %{swimlane.title}. Engetela |urlencode eka mfungho lowu yimelaka nkoka lowu cincaka leswaku wu tirhisiwa tani hi pharamitara ya URL, xikombiso %{value|urlencode}."
+  "custom-field-stringtemplate-context-hint": "Tirhisa %{card.title}, %{board.title}, %{list.title} kumbe %{swimlane.title}. Engetela |urlencode eka mfungho lowu yimelaka nkoka lowu cincaka leswaku wu tirhisiwa tani hi pharamitara ya URL, xikombiso %{value|urlencode}.",
+  "custom-field-dropdown-options": "nxaxamelo mhaka",
+  "custom-field-dropdown-options-placeholder": "Tshikelela enter ku engetela swihlawulekisi swin'wana"
 }

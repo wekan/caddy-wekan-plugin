@@ -2087,5 +2087,7 @@
   "custom-field-currency-option": "Qullqin chimpupa",
   "custom-field-stringtemplate-format": "Wakichawi (%{value} lantiri chimpjam apnaqaña)",
   "custom-field-stringtemplate-separator": "Separator (use &#32; jan ukax &nbsp; for a space)",
-  "custom-field-stringtemplate-context-hint": "%{card.title}, %{board.title}, %{list.title} jan ukax %{swimlane.title} apnaqam. URL parametrutaki mayjt'ir chanin chimpujaru |urlencode yapxatam, sañäni %{value|urlencode}."
+  "custom-field-stringtemplate-context-hint": "%{card.title}, %{board.title}, %{list.title} jan ukax %{swimlane.title} apnaqam. URL parametrutaki mayjt'ir chanin chimpujaru |urlencode yapxatam, sañäni %{value|urlencode}.",
+  "custom-field-dropdown-options": "lista Options",
+  "custom-field-dropdown-options-placeholder": "Press qillqantaña ukaru yapxataña jukʼampi options"
 }

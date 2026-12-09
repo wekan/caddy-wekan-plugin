@@ -2087,5 +2087,7 @@
   "custom-field-currency-option": "Шифра на валутата",
   "custom-field-stringtemplate-format": "Формат (користете %{value} како заменски знак)",
   "custom-field-stringtemplate-separator": "Разделувач (користете &#32; или &nbsp; за празно место)",
-  "custom-field-stringtemplate-context-hint": "Користете %{card.title}, %{board.title}, %{list.title} или %{swimlane.title}. За URL-параметар додајте |urlencode на променливата, на пример %{value|urlencode}."
+  "custom-field-stringtemplate-context-hint": "Користете %{card.title}, %{board.title}, %{list.title} или %{swimlane.title}. За URL-параметар додајте |urlencode на променливата, на пример %{value|urlencode}.",
+  "custom-field-dropdown-options": "Опции на списокот",
+  "custom-field-dropdown-options-placeholder": "Притиснете Enter за да додадете повеќе опции"
 }

@@ -2087,5 +2087,7 @@
   "custom-field-currency-option": "Kodi i monedhës",
   "custom-field-stringtemplate-format": "Formati (përdor %{value} si vendmbajtës)",
   "custom-field-stringtemplate-separator": "Ndarësi (përdor &#32; ose &nbsp; për hapësirë)",
-  "custom-field-stringtemplate-context-hint": "Përdor %{card.title}, %{board.title}, %{list.title} ose %{swimlane.title}. Shto |urlencode te një ndryshore për një parametër URL-je, për shembull %{value|urlencode}."
+  "custom-field-stringtemplate-context-hint": "Përdor %{card.title}, %{board.title}, %{list.title} ose %{swimlane.title}. Shto |urlencode te një ndryshore për një parametër URL-je, për shembull %{value|urlencode}.",
+  "custom-field-dropdown-options": "Opsionet e listës",
+  "custom-field-dropdown-options-placeholder": "Shtyp Enter për të shtuar më shumë opsione"
 }

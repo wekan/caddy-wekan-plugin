@@ -2087,5 +2087,7 @@
   "custom-field-currency-option": "དངུལ་གྱི་ཨང་རྟགས།",
   "custom-field-stringtemplate-format": "རྣམ་གཞག (%{value} གནས་འཛིན་དུ་སྤྱོད།)",
   "custom-field-stringtemplate-separator": "བར་འབྱེད། (སྟོང་ཆར་ &#32; ཡང་ན་ &nbsp; སྤྱོད།)",
-  "custom-field-stringtemplate-context-hint": "%{card.title} དང་ %{board.title} དང་ %{list.title} ཡང་ན་ %{swimlane.title} ལག་ལེན་འཐབ། URL ཚད་གཞིའི་དོན་ལུ་ གནས་གོང་འགྱུར་བའི་རྟགས་ལུ་ |urlencode ཁ་སྐོང་རྐྱབ། དཔེར་ན་ %{value|urlencode}།"
+  "custom-field-stringtemplate-context-hint": "%{card.title} དང་ %{board.title} དང་ %{list.title} ཡང་ན་ %{swimlane.title} ལག་ལེན་འཐབ། URL ཚད་གཞིའི་དོན་ལུ་ གནས་གོང་འགྱུར་བའི་རྟགས་ལུ་ |urlencode ཁ་སྐོང་རྐྱབ། དཔེར་ན་ %{value|urlencode}།",
+  "custom-field-dropdown-options": "ཐོ་ཡིག་གདམ་ཁ་ཚུ།",
+  "custom-field-dropdown-options-placeholder": "གདམ་ཁ་མངམ་ཁ་སྐོང་རྐྱབ་ནི་ལུ་ enter ཨེབ།"
 }

@@ -2087,5 +2087,7 @@
   "custom-field-currency-option": "Kod Matawang",
   "custom-field-stringtemplate-format": "Format (guna %{value} sebagai pemegang tempat)",
   "custom-field-stringtemplate-separator": "Pemisah (guna &#32; atau &nbsp; untuk senggang)",
-  "custom-field-stringtemplate-context-hint": "Gunakan %{card.title}, %{board.title}, %{list.title} atau %{swimlane.title}. Tambahkan |urlencode pada pemboleh ubah untuk parameter URL, contohnya %{value|urlencode}."
+  "custom-field-stringtemplate-context-hint": "Gunakan %{card.title}, %{board.title}, %{list.title} atau %{swimlane.title}. Tambahkan |urlencode pada pemboleh ubah untuk parameter URL, contohnya %{value|urlencode}.",
+  "custom-field-dropdown-options": "Senarai Pilihan",
+  "custom-field-dropdown-options-placeholder": "Tekan \"Enter\" untuk masukkan pilihan lain"
 }

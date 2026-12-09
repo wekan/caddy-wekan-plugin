@@ -2087,5 +2087,7 @@
   "custom-field-currency-option": "Còdexe de ła mòneda",
   "custom-field-stringtemplate-format": "Formato (dopara %{value} come segnaposto)",
   "custom-field-stringtemplate-separator": "Separador (dopara &#32; o &nbsp; par un spasio)",
-  "custom-field-stringtemplate-context-hint": "Dòpara %{card.title}, %{board.title}, %{list.title} o %{swimlane.title}. Zonta |urlencode a na variàbiłe par un paràmetro de URL, par ezénpio %{value|urlencode}."
+  "custom-field-stringtemplate-context-hint": "Dòpara %{card.title}, %{board.title}, %{list.title} o %{swimlane.title}. Zonta |urlencode a na variàbiłe par un paràmetro de URL, par ezénpio %{value|urlencode}.",
+  "custom-field-dropdown-options": "Opsion de ła lista",
+  "custom-field-dropdown-options-placeholder": "Struca Invio par zontar altre opsion"
 }

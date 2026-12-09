@@ -2092,5 +2092,7 @@
   "custom-field-currency-option": "Währungszeichen",
   "custom-field-stringtemplate-format": "Format (verwende %{value} als Platzhalter)",
   "custom-field-stringtemplate-separator": "Trenner (verwende &#32; oder &nbsp; für einen Leerschritt)",
-  "custom-field-stringtemplate-context-hint": "%{card.title}, %{board.title}, %{list.title} oder %{swimlane.title} verwenden. Für einen URL-Parameter |urlencode an die Variable anhängen, zum Beispiel %{value|urlencode}."
+  "custom-field-stringtemplate-context-hint": "%{card.title}, %{board.title}, %{list.title} oder %{swimlane.title} verwenden. Für einen URL-Parameter |urlencode an die Variable anhängen, zum Beispiel %{value|urlencode}.",
+  "custom-field-dropdown-options": "Listenoptionen",
+  "custom-field-dropdown-options-placeholder": "Drücken Sie die Eingabetaste, um weitere Optionen hinzuzufügen"
 }

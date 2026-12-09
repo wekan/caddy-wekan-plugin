@@ -2087,5 +2087,7 @@
   "custom-field-currency-option": "קוד מטבע",
   "custom-field-stringtemplate-format": "תבנית (להשתמש ב־%{value} כממלא מקום)",
   "custom-field-stringtemplate-separator": "מפריד (להשתמש ב־&#32; או ב־&nbsp; כרווח)",
-  "custom-field-stringtemplate-context-hint": "אפשר להשתמש ב־%{card.title}, %{board.title}, %{list.title} או %{swimlane.title}. לפרמטר בכתובת URL יש להוסיף למשתנה |urlencode, למשל %{value|urlencode}."
+  "custom-field-stringtemplate-context-hint": "אפשר להשתמש ב־%{card.title}, %{board.title}, %{list.title} או %{swimlane.title}. לפרמטר בכתובת URL יש להוסיף למשתנה |urlencode, למשל %{value|urlencode}.",
+  "custom-field-dropdown-options": "אפשרויות רשימה",
+  "custom-field-dropdown-options-placeholder": "יש ללחוץ על enter כדי להוסיף עוד אפשרויות"
 }

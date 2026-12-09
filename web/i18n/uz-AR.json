@@ -2087,5 +2087,7 @@
   "custom-field-currency-option": "والیوته کودی",
   "custom-field-stringtemplate-format": "فارمت (تۉلدیرووچی صفتیده %{value} دن فایدلنینگ)",
   "custom-field-stringtemplate-separator": "سیپرتار (بۉش جای اوچون &#32; یاکی &nbsp; فایدلنینگ)",
-  "custom-field-stringtemplate-context-hint": "%{card.title}، %{board.title}، %{list.title} یا %{swimlane.title} دن فایدلنینگ. URL پرامتری اوچون اۉزگرووچیگه |urlencode قۉشینگ، مثلاً %{value|urlencode}."
+  "custom-field-stringtemplate-context-hint": "%{card.title}، %{board.title}، %{list.title} یا %{swimlane.title} دن فایدلنینگ. URL پرامتری اوچون اۉزگرووچیگه |urlencode قۉشینگ، مثلاً %{value|urlencode}.",
+  "custom-field-dropdown-options": "رۉیخت اپسیه‌لری",
+  "custom-field-dropdown-options-placeholder": "قۉشیمچه پارامیترلرنی قۉشیش اوچون Enter توگمه‌سینی باسینگ"
 }

@@ -2087,5 +2087,7 @@
   "custom-field-currency-option": "Código de moeda",
   "custom-field-stringtemplate-format": "Formato (use %{value} como marcador de posição)",
   "custom-field-stringtemplate-separator": "Separador (use &#32; ou &nbsp; para um espaço)",
-  "custom-field-stringtemplate-context-hint": "Use %{card.title}, %{board.title}, %{list.title} ou %{swimlane.title}. Adicione |urlencode a uma variável para um parâmetro de URL, por exemplo %{value|urlencode}."
+  "custom-field-stringtemplate-context-hint": "Use %{card.title}, %{board.title}, %{list.title} ou %{swimlane.title}. Adicione |urlencode a uma variável para um parâmetro de URL, por exemplo %{value|urlencode}.",
+  "custom-field-dropdown-options": "Lista de opções",
+  "custom-field-dropdown-options-placeholder": "Pressione enter para adicionar mais opções"
 }

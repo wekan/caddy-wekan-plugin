@@ -2087,5 +2087,7 @@
   "custom-field-currency-option": "मुद्रा कोड",
   "custom-field-stringtemplate-format": "प्रारूप (स्थानधारकक रूपमे %{value} उपयोग करू)",
   "custom-field-stringtemplate-separator": "विभाजक (स्पेस लेल &#32; वा &nbsp; उपयोग करू)",
-  "custom-field-stringtemplate-context-hint": "%{card.title}, %{board.title}, %{list.title} वा %{swimlane.title} उपयोग करू। URL पैरामीटरक लेल चरमे |urlencode जोड़ू, उदाहरणक लेल %{value|urlencode}।"
+  "custom-field-stringtemplate-context-hint": "%{card.title}, %{board.title}, %{list.title} वा %{swimlane.title} उपयोग करू। URL पैरामीटरक लेल चरमे |urlencode जोड़ू, उदाहरणक लेल %{value|urlencode}।",
+  "custom-field-dropdown-options": "सूची विकल्प",
+  "custom-field-dropdown-options-placeholder": "आओर विकल्प जोड़बाक लेल Enter दबाउ"
 }

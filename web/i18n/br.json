@@ -2087,5 +2087,7 @@
   "custom-field-currency-option": "Kod moneiz",
   "custom-field-stringtemplate-format": "Stumm (implijit %{value} evel merker lec’h)",
   "custom-field-stringtemplate-separator": "Dispartier (implijit &#32; pe &nbsp; evit ur spas)",
-  "custom-field-stringtemplate-context-hint": "Implijit %{card.title}, %{board.title}, %{list.title} pe %{swimlane.title}. Ouzhpennit |urlencode d'ur varienn evit un arventenn URL, da skouer %{value|urlencode}."
+  "custom-field-stringtemplate-context-hint": "Implijit %{card.title}, %{board.title}, %{list.title} pe %{swimlane.title}. Ouzhpennit |urlencode d'ur varienn evit un arventenn URL, da skouer %{value|urlencode}.",
+  "custom-field-dropdown-options": "Dibarzhioù ar roll",
+  "custom-field-dropdown-options-placeholder": "Pouezit war Enankañ evit ouzhpennañ dibarzhioù all"
 }

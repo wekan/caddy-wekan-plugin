@@ -2087,5 +2087,7 @@
   "custom-field-currency-option": "کد واحد پولی",
   "custom-field-stringtemplate-format": "قالب (از %{value} به‌عنوان جایگزین استفاده کنید)",
   "custom-field-stringtemplate-separator": "جداکننده (برای فاصله از &#32; یا &nbsp; استفاده کنید)",
-  "custom-field-stringtemplate-context-hint": "از %{card.title}، %{board.title}، %{list.title} یا %{swimlane.title} استفاده کنید. برای پارامتر نشانی URL، به متغیر |urlencode اضافه کنید؛ مانند %{value|urlencode}."
+  "custom-field-stringtemplate-context-hint": "از %{card.title}، %{board.title}، %{list.title} یا %{swimlane.title} استفاده کنید. برای پارامتر نشانی URL، به متغیر |urlencode اضافه کنید؛ مانند %{value|urlencode}.",
+  "custom-field-dropdown-options": "لیست امکانات",
+  "custom-field-dropdown-options-placeholder": "کلید Enter را جهت افزودن امکانات بیشتر فشار دهید"
 }

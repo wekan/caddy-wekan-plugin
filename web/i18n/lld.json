@@ -2087,5 +2087,7 @@
   "custom-field-currency-option": "Code dla valuta",
   "custom-field-stringtemplate-format": "Format (adoré %{value} coche segn de sostituzion)",
   "custom-field-stringtemplate-separator": "Separadëur (adurvé &#32; o &nbsp; per n spazi)",
-  "custom-field-stringtemplate-context-hint": "Adurvé %{card.title}, %{board.title}, %{list.title} o %{swimlane.title}. Ajonté |urlencode a na variabla per n paramëter URL, per ejëmpl %{value|urlencode}."
+  "custom-field-stringtemplate-context-hint": "Adurvé %{card.title}, %{board.title}, %{list.title} o %{swimlane.title}. Ajonté |urlencode a na variabla per n paramëter URL, per ejëmpl %{value|urlencode}.",
+  "custom-field-dropdown-options": "Opzions dla lista",
+  "custom-field-dropdown-options-placeholder": "Struca Enter per ajonté autra opzions"
 }

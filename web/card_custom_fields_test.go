@@ -519,6 +519,40 @@ func TestCardCustomFieldsMultiAndTemplate(t *testing.T) {
 	if code := post("fmulti", url.Values{"value": {""}}); code != http.StatusSeeOther || value("fmulti") != nil {
 		t.Errorf("nothing ticked: %v", value("fmulti"))
 	}
+	if code := post("fmulti", url.Values{"value": {"blue"}}); code != http.StatusSeeOther {
+		t.Fatalf("restore selected option for rename: %d", code)
+	}
+	if !strings.Contains(updated, `data-option-id="blue" value="Blue"`) {
+		t.Error("dropdown editor must render the original option ID and name")
+	}
+	updateOptions := func(previous string) int {
+		t.Helper()
+		status, _ := methodCall(t, w, ann, "/customFields/update",
+			`[{"_id":"fmulti"},{"$set":{"settings.dropdownItems":{"previous":`+previous+
+				`,"items":[{"id":"blue","name":"Azure"},{"id":"","name":"Green"}]}}}]`)
+		return status
+	}
+	previous := `[{"id":"red","name":"Red"},{"id":"blue","name":"Blue"}]`
+	if code := updateOptions(previous); code != http.StatusOK {
+		t.Fatalf("update options: %d", code)
+	}
+	if code := updateOptions(previous); code != http.StatusBadRequest {
+		t.Errorf("stale edit should be refused: %d", code)
+	}
+	_, renamed := get(t, ann, w.srv.URL+"/b/"+b.ID+"/"+b.Slug+"/"+c.ID)
+	if !strings.Contains(renamed, `data-option-id="blue" value="Azure"`) ||
+		!strings.Contains(renamed, `value="Green"`) || strings.Contains(renamed, `data-option-id="red"`) {
+		t.Error("option editor must show the rename, addition, and removal")
+	}
+	if got, ok := value("fmulti").(bson.A); !ok || len(got) != 1 || got[0] != "blue" {
+		t.Errorf("existing selection must keep its option ID: %v", value("fmulti"))
+	}
+	_, _ = w.db.Collection("customFields").InsertOne(ctx,
+		bson.M{"_id": "fempty", "boardIds": bson.A{b.ID}, "name": "Initial option", "type": "dropdown"})
+	if code, answer := methodCall(t, w, ann, "/customFields/update",
+		`[{"_id":"fempty"},{"$set":{"settings.dropdownItems":{"previous":[],"items":[{"id":"","name":"First"}]}}}]`); code != http.StatusOK {
+		t.Errorf("add the first option to a field without settings: %d %v", code, answer)
+	}
 	// The layout: one per row after the toggle, for this member only.
 	req, _ := http.NewRequest("POST", w.srv.URL+"/_methods/toggleCustomFieldsGrid", strings.NewReader(`[]`))
 	req.Header.Set("Content-Type", "application/json")

@@ -2087,5 +2087,7 @@
   "custom-field-currency-option": "Pāʻālua kālā",
   "custom-field-stringtemplate-format": "polamaka (hoʻohana %{value} aka palakeholakela)",
   "custom-field-stringtemplate-separator": "kepalakola (hoʻohana &#32; a i ʻole &napakapa; pola he kapake)",
-  "custom-field-stringtemplate-context-hint": "E hoʻohana iā %{card.title}, %{board.title}, %{list.title} a i ʻole %{swimlane.title}. E hoʻohui iā |urlencode i kekahi hōʻailona no ka waiwai loli no ka hoʻouna ʻana i ka waiwai ma ka URL, e laʻa me %{value|urlencode}."
+  "custom-field-stringtemplate-context-hint": "E hoʻohana iā %{card.title}, %{board.title}, %{list.title} a i ʻole %{swimlane.title}. E hoʻohui iā |urlencode i kekahi hōʻailona no ka waiwai loli no ka hoʻouna ʻana i ka waiwai ma ka URL, e laʻa me %{value|urlencode}.",
+  "custom-field-dropdown-options": "Nā koho o ka papa inoa",
+  "custom-field-dropdown-options-placeholder": "Kaomi iā Enter e hoʻohui i nā koho hou aku"
 }

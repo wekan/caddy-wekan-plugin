@@ -2087,5 +2087,7 @@
   "custom-field-currency-option": "Codí de monèa",
   "custom-field-stringtemplate-format": "Format (utilizatz %{value} coma marcador de valor)",
   "custom-field-stringtemplate-separator": "Separador (utilizatz &#32; o &nbsp; per un espaci)",
-  "custom-field-stringtemplate-context-hint": "Utilizatz %{card.title}, %{board.title}, %{list.title} o %{swimlane.title}. Ajustatz |urlencode a una variabla per un paramètre URL, per exemple %{value|urlencode}."
+  "custom-field-stringtemplate-context-hint": "Utilizatz %{card.title}, %{board.title}, %{list.title} o %{swimlane.title}. Ajustatz |urlencode a una variabla per un paramètre URL, per exemple %{value|urlencode}.",
+  "custom-field-dropdown-options": "Opcions de la tièra",
+  "custom-field-dropdown-options-placeholder": "Apiejar sus \"Enter\" per apondre d'opcions"
 }

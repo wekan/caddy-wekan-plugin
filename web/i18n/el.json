@@ -2087,5 +2087,7 @@
   "custom-field-currency-option": "Κωδικός Νομίσματος",
   "custom-field-stringtemplate-format": "Μορφή (χρησιμοποιήστε %{value} ως δείκτη θέσης)",
   "custom-field-stringtemplate-separator": "Διαχωριστικό (χρησιμοποιήστε &#32; ή &nbsp; για κενό)",
-  "custom-field-stringtemplate-context-hint": "Χρησιμοποιήστε %{card.title}, %{board.title}, %{list.title} ή %{swimlane.title}. Προσθέστε |urlencode σε μια μεταβλητή για παράμετρο URL, για παράδειγμα %{value|urlencode}."
+  "custom-field-stringtemplate-context-hint": "Χρησιμοποιήστε %{card.title}, %{board.title}, %{list.title} ή %{swimlane.title}. Προσθέστε |urlencode σε μια μεταβλητή για παράμετρο URL, για παράδειγμα %{value|urlencode}.",
+  "custom-field-dropdown-options": "Επιλογές Λίστας",
+  "custom-field-dropdown-options-placeholder": "Πιέστε enter για να προσθέσετε περισσότερες επιλογές"
 }

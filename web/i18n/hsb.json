@@ -2087,5 +2087,7 @@
   "custom-field-currency-option": "Kod měny",
   "custom-field-stringtemplate-format": "Format (wužiwajće %{value} jako zastupjer)",
   "custom-field-stringtemplate-separator": "Dźělak (wužiwajće &#32; abo &nbsp; za mjezeru)",
-  "custom-field-stringtemplate-context-hint": "Wužiwajće %{card.title}, %{board.title}, %{list.title} abo %{swimlane.title}. Přidajće |urlencode wariabli za URL-parameter, na přikład %{value|urlencode}."
+  "custom-field-stringtemplate-context-hint": "Wužiwajće %{card.title}, %{board.title}, %{list.title} abo %{swimlane.title}. Přidajće |urlencode wariabli za URL-parameter, na přikład %{value|urlencode}.",
+  "custom-field-dropdown-options": "Opcije lisćiny",
+  "custom-field-dropdown-options-placeholder": "Tłóčće Enter, zo byšće dalše opcije přidał"
 }

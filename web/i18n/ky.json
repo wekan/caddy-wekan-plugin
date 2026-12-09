@@ -2087,5 +2087,7 @@
   "custom-field-currency-option": "Валюта коду",
   "custom-field-stringtemplate-format": "Формат (толтургуч катары %{value} колдонуңуз)",
   "custom-field-stringtemplate-separator": "Бөлгүч (боштук үчүн &#32; же &nbsp; колдонуңуз)",
-  "custom-field-stringtemplate-context-hint": "%{card.title}, %{board.title}, %{list.title} же %{swimlane.title} колдонуңуз. URL параметри үчүн өзгөрмөгө |urlencode кошуңуз, мисалы %{value|urlencode}."
+  "custom-field-stringtemplate-context-hint": "%{card.title}, %{board.title}, %{list.title} же %{swimlane.title} колдонуңуз. URL параметри үчүн өзгөрмөгө |urlencode кошуңуз, мисалы %{value|urlencode}.",
+  "custom-field-dropdown-options": "Тизменин параметрлери",
+  "custom-field-dropdown-options-placeholder": "Дагы параметрлерди кошуу үчүн Enter баскычын басыңыз"
 }

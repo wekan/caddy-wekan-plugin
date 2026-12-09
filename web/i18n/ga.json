@@ -2087,5 +2087,7 @@
   "custom-field-currency-option": "Cód Airgeadra",
   "custom-field-stringtemplate-format": "Formáid (úsáid %{value} mar ionadchoinneálaí)",
   "custom-field-stringtemplate-separator": "Deighilteoir (úsáid &#32; nó &nbsp; le haghaidh spáis)",
-  "custom-field-stringtemplate-context-hint": "Úsáid %{card.title}, %{board.title}, %{list.title} nó %{swimlane.title}. Cuir |urlencode le hathróg do pharaiméadar URL, mar shampla %{value|urlencode}."
+  "custom-field-stringtemplate-context-hint": "Úsáid %{card.title}, %{board.title}, %{list.title} nó %{swimlane.title}. Cuir |urlencode le hathróg do pharaiméadar URL, mar shampla %{value|urlencode}.",
+  "custom-field-dropdown-options": "Roghanna Liosta",
+  "custom-field-dropdown-options-placeholder": "Brúigh Enter chun tuilleadh roghanna a chur leis"
 }

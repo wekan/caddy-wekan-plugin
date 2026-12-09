@@ -2087,5 +2087,7 @@
   "custom-field-currency-option": "मुद्रा कोड",
   "custom-field-stringtemplate-format": "ढाँचा (%{value} लाई प्लेसहोल्डरका रूपमा प्रयोग गर्नुहोस्)",
   "custom-field-stringtemplate-separator": "विभाजक (खाली ठाउँका लागि &#32; वा &nbsp; प्रयोग गर्नुहोस्)",
-  "custom-field-stringtemplate-context-hint": "%{card.title}, %{board.title}, %{list.title} वा %{swimlane.title} प्रयोग गर्नुहोस्। URL प्यारामिटरका लागि चरमा |urlencode थप्नुहोस्, उदाहरणका लागि %{value|urlencode}।"
+  "custom-field-stringtemplate-context-hint": "%{card.title}, %{board.title}, %{list.title} वा %{swimlane.title} प्रयोग गर्नुहोस्। URL प्यारामिटरका लागि चरमा |urlencode थप्नुहोस्, उदाहरणका लागि %{value|urlencode}।",
+  "custom-field-dropdown-options": "सूची विकल्पहरू",
+  "custom-field-dropdown-options-placeholder": "थप विकल्पहरू थप्न इन्टर थिच्नुहोस्"
 }

@@ -13,6 +13,7 @@ package web
 import (
 	"context"
 	"encoding/json"
+	"maps"
 	"net/http"
 	"slices"
 	"strings"
@@ -179,6 +180,15 @@ func (s *Server) methodUpdateCustomField(r *http.Request, u *User, args []json.R
 				return nil, accessDenied
 			}
 			typedSettings[strings.TrimPrefix(k, "settings.")] = text
+		case k == "settings.dropdownItems":
+			if f["type"] != "dropdown" && f["type"] != "dropdownMultiSelect" {
+				return nil, accessDenied
+			}
+			items, ok := editedDropdownItems(f, v)
+			if !ok {
+				return nil, accessDenied
+			}
+			typedSettings["dropdownItems"] = items
 		case k == "cardKinds":
 			kinds, ok := v.([]any)
 			if !ok {
@@ -229,6 +239,9 @@ func (s *Server) methodUpdateCustomField(r *http.Request, u *User, args []json.R
 			return nil, accessDenied
 		}
 		filter["type"] = f["type"]
+		if _, changesDropdown := typedSettings["dropdownItems"]; changesDropdown {
+			filter["settings.dropdownItems"] = bson.M{"$eq": nestedField(f, "settings", "dropdownItems")}
+		}
 		if settings, exists := f["settings"]; exists && settings == nil {
 			filter["settings"] = nil
 			out["settings"] = typedSettings
@@ -254,6 +267,63 @@ func (s *Server) methodUpdateCustomField(r *http.Request, u *User, args []json.R
 		s.hub.publishFrom(bid, "board-changed", r.Header.Get("X-Weddy-Page"))
 	}
 	return res.ModifiedCount, nil
+}
+
+type dropdownOption struct {
+	ID   string `json:"id"`
+	Name string `json:"name"`
+}
+
+// Check the picker snapshot before replacing the option list, and keep metadata
+// belonging to existing option IDs.
+func editedDropdownItems(definition bson.M, payload any) (bson.A, bool) {
+	var edit struct {
+		Previous []dropdownOption `json:"previous"`
+		Items    []dropdownOption `json:"items"`
+	}
+	data, err := json.Marshal(payload)
+	if err != nil || json.Unmarshal(data, &edit) != nil || edit.Previous == nil || edit.Items == nil || len(edit.Items) > 500 {
+		return nil, false
+	}
+	current, _ := nestedField(definition, "settings", "dropdownItems").(bson.A)
+	if len(edit.Previous) != len(current) {
+		return nil, false
+	}
+	old := make(map[string]bson.M, len(current))
+	for i, raw := range current {
+		option := asM(raw)
+		id, name := docString(option, "_id"), docString(option, "name")
+		if id == "" || edit.Previous[i] != (dropdownOption{ID: id, Name: name}) {
+			return nil, false
+		}
+		old[id] = option
+	}
+	items := make(bson.A, 0, len(edit.Items))
+	used := make(map[string]bool, len(edit.Items))
+	for _, option := range edit.Items {
+		name, ok := dropdownName(strings.TrimSpace(option.Name))
+		if !ok || name == "" || strings.ContainsRune(name, 0) {
+			return nil, false
+		}
+		var item bson.M
+		if option.ID == "" {
+			id := randomString(idAlphabet, 6)
+			for old[id] != nil || used[id] {
+				id = randomString(idAlphabet, 6)
+			}
+			option.ID = id
+			item = bson.M{"_id": id}
+		} else {
+			if old[option.ID] == nil || used[option.ID] {
+				return nil, false
+			}
+			item = maps.Clone(old[option.ID])
+		}
+		item["name"] = name
+		used[option.ID] = true
+		items = append(items, item)
+	}
+	return items, true
 }
 
 func isCustomFieldFlag(k string) bool {

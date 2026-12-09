@@ -2087,5 +2087,7 @@
   "custom-field-currency-option": "Valütan kod",
   "custom-field-stringtemplate-format": "Format (kävuta %{value} sijaznamaks)",
   "custom-field-stringtemplate-separator": "Jagoznam (kävuta &#32; libo &nbsp; keskustan täht)",
-  "custom-field-stringtemplate-context-hint": "Kävuta %{card.title}, %{board.title}, %{list.title} vai %{swimlane.title}. Liža |urlencode muutujan merkale URL-parametran täht, ezimerkiks %{value|urlencode}."
+  "custom-field-stringtemplate-context-hint": "Kävuta %{card.title}, %{board.title}, %{list.title} vai %{swimlane.title}. Liža |urlencode muutujan merkale URL-parametran täht, ezimerkiks %{value|urlencode}.",
+  "custom-field-dropdown-options": "Lugetišen valičused",
+  "custom-field-dropdown-options-placeholder": "Paina Enter, miše ližata enamba valičusid"
 }

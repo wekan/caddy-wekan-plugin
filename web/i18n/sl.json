@@ -2087,5 +2087,7 @@
   "custom-field-currency-option": "Koda valute",
   "custom-field-stringtemplate-format": "Oblika (uporabite %{value} kot nadomestno oznako)",
   "custom-field-stringtemplate-separator": "Ločilo (uporabite &#32; ali &nbsp; za presledek)",
-  "custom-field-stringtemplate-context-hint": "Uporabite %{card.title}, %{board.title}, %{list.title} ali %{swimlane.title}. Za parameter URL spremenljivki dodajte |urlencode, na primer %{value|urlencode}."
+  "custom-field-stringtemplate-context-hint": "Uporabite %{card.title}, %{board.title}, %{list.title} ali %{swimlane.title}. Za parameter URL spremenljivki dodajte |urlencode, na primer %{value|urlencode}.",
+  "custom-field-dropdown-options": "Možnosti seznama",
+  "custom-field-dropdown-options-placeholder": "Pritisnite enter da dodate več možnosti"
 }

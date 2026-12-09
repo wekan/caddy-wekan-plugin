@@ -2088,5 +2088,7 @@
   "custom-field-currency-option": "Code devise",
   "custom-field-stringtemplate-format": "Format (utiliser %{value} pour marquer un emplacement)",
   "custom-field-stringtemplate-separator": "Séparateur (utiliser &#32; ou &nbsp; pour un espace)",
-  "custom-field-stringtemplate-context-hint": "Utilisez %{card.title}, %{board.title}, %{list.title} ou %{swimlane.title}. Ajoutez |urlencode à une variable pour un paramètre d’URL, par exemple %{value|urlencode}."
+  "custom-field-stringtemplate-context-hint": "Utilisez %{card.title}, %{board.title}, %{list.title} ou %{swimlane.title}. Ajoutez |urlencode à une variable pour un paramètre d’URL, par exemple %{value|urlencode}.",
+  "custom-field-dropdown-options": "Options de liste",
+  "custom-field-dropdown-options-placeholder": "Appuyez sur Entrée pour ajouter d'autres options"
 }

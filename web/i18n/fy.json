@@ -2087,5 +2087,7 @@
   "custom-field-currency-option": "Faluta Code",
   "custom-field-stringtemplate-format": "Opmaak (brûk %{value} as plakhâlder)",
   "custom-field-stringtemplate-separator": "Separator (brûk of   foar in spaasje)",
-  "custom-field-stringtemplate-context-hint": "Brûk %{card.title}, %{board.title}, %{list.title} of %{swimlane.title}. Foegje |urlencode ta oan in fariabele foar in URL-parameter, bygelyks %{value|urlencode}."
+  "custom-field-stringtemplate-context-hint": "Brûk %{card.title}, %{board.title}, %{list.title} of %{swimlane.title}. Foegje |urlencode ta oan in fariabele foar in URL-parameter, bygelyks %{value|urlencode}.",
+  "custom-field-dropdown-options": "List Opsjes",
+  "custom-field-dropdown-options-placeholder": "Druk op enter om mear opsjes ta te foegjen"
 }

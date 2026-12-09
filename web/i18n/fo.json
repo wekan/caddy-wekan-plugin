@@ -2087,5 +2087,7 @@
   "custom-field-currency-option": "Gjaldoyrakota",
   "custom-field-stringtemplate-format": "Snið (nýt %{value} sum plásshaldara)",
   "custom-field-stringtemplate-separator": "Skiljari (nýt &#32; ella &nbsp; fyri eitt millumrúm)",
-  "custom-field-stringtemplate-context-hint": "Brúka %{card.title}, %{board.title}, %{list.title} ella %{swimlane.title}. Legg |urlencode afturat eini variablu fyri ein URL-parametur, til dømis %{value|urlencode}."
+  "custom-field-stringtemplate-context-hint": "Brúka %{card.title}, %{board.title}, %{list.title} ella %{swimlane.title}. Legg |urlencode afturat eini variablu fyri ein URL-parametur, til dømis %{value|urlencode}.",
+  "custom-field-dropdown-options": "Listaval",
+  "custom-field-dropdown-options-placeholder": "Trýst á Enter fyri at leggja fleiri val afturat"
 }

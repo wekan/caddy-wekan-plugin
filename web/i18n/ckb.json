@@ -2087,5 +2087,7 @@
   "custom-field-currency-option": "کۆدی دراو",
   "custom-field-stringtemplate-format": "شێواز (%{value} وەک جێگرەوە بەکاربهێنە)",
   "custom-field-stringtemplate-separator": "جیاکەرەوە (&#32; یان &nbsp; بۆ بۆشایی بەکاربهێنە)",
-  "custom-field-stringtemplate-context-hint": "%{card.title}، %{board.title}، %{list.title} یان %{swimlane.title} بەکاربهێنە. بۆ پارامەتەرێکی URL، |urlencode زیاد بکە بۆ گۆڕاوێک، بۆ نموونە %{value|urlencode}."
+  "custom-field-stringtemplate-context-hint": "%{card.title}، %{board.title}، %{list.title} یان %{swimlane.title} بەکاربهێنە. بۆ پارامەتەرێکی URL، |urlencode زیاد بکە بۆ گۆڕاوێک، بۆ نموونە %{value|urlencode}.",
+  "custom-field-dropdown-options": "هەڵبژاردەکانی لیست",
+  "custom-field-dropdown-options-placeholder": "Enter دابگرە بۆ زیادکردنی هەڵبژاردەی زیاتر"
 }

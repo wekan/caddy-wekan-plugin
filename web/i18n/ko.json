@@ -2087,5 +2087,7 @@
   "custom-field-currency-option": "통화 코드",
   "custom-field-stringtemplate-format": "형식 (자리표시자로 %{value} 사용)",
   "custom-field-stringtemplate-separator": "구분자 (공백은 &#32; 또는&nbsp; 사용 )",
-  "custom-field-stringtemplate-context-hint": "%{card.title}, %{board.title}, %{list.title} 또는 %{swimlane.title}을 사용하세요. URL 매개변수로 사용할 변수에는 |urlencode를 추가하세요. 예: %{value|urlencode}."
+  "custom-field-stringtemplate-context-hint": "%{card.title}, %{board.title}, %{list.title} 또는 %{swimlane.title}을 사용하세요. URL 매개변수로 사용할 변수에는 |urlencode를 추가하세요. 예: %{value|urlencode}.",
+  "custom-field-dropdown-options": "목록 선택항목",
+  "custom-field-dropdown-options-placeholder": "더 많은 선택항목을 추가하려면 엔터를 누르세요"
 }
