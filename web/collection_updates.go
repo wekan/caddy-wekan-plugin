@@ -246,8 +246,15 @@ func (s *Server) methodUpdateCustomField(r *http.Request, u *User, args []json.R
 			filter["settings"] = nil
 			out["settings"] = typedSettings
 		} else {
-			for key, value := range typedSettings {
-				out["settings."+key] = value
+			for key, field := range map[string]string{
+				"currencyCode":            "settings.currencyCode",
+				"stringtemplateFormat":    "settings.stringtemplateFormat",
+				"stringtemplateSeparator": "settings.stringtemplateSeparator",
+				"dropdownItems":           "settings.dropdownItems",
+			} {
+				if value, ok := typedSettings[key]; ok {
+					out[field] = value
+				}
 			}
 		}
 	}
@@ -312,7 +319,7 @@ func editedDropdownItems(definition bson.M, payload any) (bson.A, bool) {
 				id = randomString(idAlphabet, 6)
 			}
 			option.ID = id
-			item = bson.M{"_id": id}
+			item = bson.M{"_id": id} // document, not a filter
 		} else {
 			if old[option.ID] == nil || used[option.ID] {
 				return nil, false
