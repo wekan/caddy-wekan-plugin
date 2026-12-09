@@ -177,6 +177,103 @@ func (s *Server) currentHistoryContent(ctx context.Context, row map[string]any) 
 	return map[string]any{"deleted": l["deletedAt"] != nil, "deletedAt": at, "deleteBatchId": b}
 }
 
+// replayHistoryRow applies card people changes with the same permissions as
+// the picker. Undo and redo also pin the expected list in the update selector.
+func (s *Server) replayHistoryRow(ctx context.Context, u *User, row map[string]any, direction string) (bool, error) {
+	field := docString(historyViewContent(row), "field")
+	var setting string
+	switch field {
+	case "requesters":
+		setting = "allowsRequestedBy"
+	case "assigners":
+		setting = "allowsAssignedBy"
+	default:
+		return s.applyHistoryRow(ctx, row, direction), nil
+	}
+	if docString(row, "entityType") != "card" || historyGroupFor("card", field) != docString(row, "group") {
+		return false, nil
+	}
+	board, err := s.historyBoardWrite(ctx, u, docString(row, "boardId"))
+	if err != nil {
+		return false, err
+	}
+	filter := bson.M{"_id": eq(docString(row, "entityId")), "boardId": eq(board.ID), "deletedAt": nil}
+	cards := s.db.Collection("cards")
+	var card Card
+	if cards.FindOne(ctx, filter).Decode(&card) != nil {
+		return false, nil
+	}
+	if !s.canEditCardPeopleList(ctx, board, u, &card, setting) {
+		return false, &methodError{"not-authorized", "You cannot change this card's people list."}
+	}
+
+	next, previous := row["newContent"], row["previousContent"]
+	put, expected := next, previous
+	if direction == "undo" {
+		put, expected = previous, next
+	} else if direction == "restore" && put == nil {
+		put = previous
+	}
+	read := func(content any) (bson.A, bool) {
+		snapshot, ok := content.(map[string]any)
+		if !ok || snapshot["field"] != field {
+			return nil, false
+		}
+		items, ok := snapshot["value"].([]any)
+		if !ok {
+			return nil, false
+		}
+		ids := make(bson.A, 0, len(items))
+		for _, item := range items {
+			id, ok := item.(string)
+			if !ok || !validID(id) {
+				return nil, false
+			}
+			ids = append(ids, id)
+		}
+		return ids, true
+	}
+
+	if direction != "restore" {
+		if expected == nil {
+			filter[field] = bson.M{"$exists": false}
+		} else {
+			ids, ok := read(expected)
+			if !ok {
+				return false, nil
+			}
+			filter[field] = bson.M{"$eq": ids}
+		}
+	}
+	update := bson.M{"$unset": bson.M{field: ""}}
+	if put != nil {
+		ids, ok := read(put)
+		if !ok {
+			return false, nil
+		}
+		for _, item := range ids {
+			id := item.(string)
+			person := s.findDoc(ctx, "users", bson.M{"_id": eq(id)})
+			if !board.MemberOf(id) || person == nil || person["loginDisabled"] == true {
+				return false, nil
+			}
+		}
+		update = bson.M{"$set": bson.M{field: ids}}
+	}
+	result, err := cards.UpdateOne(ctx, filter, update)
+	if err != nil {
+		return false, err
+	}
+	if result.MatchedCount != 1 {
+		if direction != "restore" {
+			return false, &methodError{"history-conflict", "It changed after this history entry."}
+		}
+		return false, nil
+	}
+	s.hub.publish(board.ID, "board-changed")
+	return true, nil
+}
+
 // applyHistoryRow is applyRow for a list's lifecycle (listLifecyclePlan):
 // false when it cannot be applied.
 func (s *Server) applyHistoryRow(ctx context.Context, row map[string]any, direction string) bool {
@@ -455,27 +552,21 @@ func (s *Server) reverseLast(r *http.Request, u *User, boardID, direction string
 	if err != nil || res.ModifiedCount == 0 {
 		return map[string]any{key: false, "reason": "conflict"}, nil
 	}
-	applied := false
+	var applied bool
 	if docString(row, "entityType") == "rule" {
-		ok, rerr := s.applyRuleHistory(ctx, u, row, direction)
-		if rerr != nil {
-			back := bson.M{"_id": eq(docString(row, "_id"))}
-			for k, v := range taken {
-				back[k] = v
-			}
-			_, _ = s.db.Collection("changeHistory").UpdateOne(ctx, back, bson.M{"$set": released})
-			return nil, rerr
-		}
-		applied = ok
+		applied, err = s.applyRuleHistory(ctx, u, row, direction)
 	} else {
-		applied = s.applyHistoryRow(ctx, row, direction)
+		applied, err = s.replayHistoryRow(ctx, u, row, direction)
 	}
-	if !applied {
+	if err != nil || !applied {
 		back := bson.M{"_id": eq(docString(row, "_id"))}
 		for k, v := range taken {
 			back[k] = v
 		}
 		_, _ = s.db.Collection("changeHistory").UpdateOne(ctx, back, bson.M{"$set": released})
+		if err != nil {
+			return nil, err
+		}
 		return map[string]any{key: false, "reason": "not-applicable"}, nil
 	}
 	// The reversal itself, in the timeline and out of the stack.
@@ -721,7 +812,11 @@ func (s *Server) methodHistoryRestore(r *http.Request, u *User, args []json.RawM
 			}
 			applied = ok
 		} else {
-			applied = s.applyHistoryRow(ctx, row, "restore")
+			var replayErr error
+			applied, replayErr = s.replayHistoryRow(ctx, u, row, "restore")
+			if replayErr != nil {
+				return nil, replayErr
+			}
 		}
 		if !applied {
 			skipped++

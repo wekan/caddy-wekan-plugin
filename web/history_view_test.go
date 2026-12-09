@@ -2,6 +2,7 @@ package web
 
 import (
 	"context"
+	"encoding/json"
 	"fmt"
 	"net/http"
 	"net/url"
@@ -583,9 +584,49 @@ func testCardPeoplePickerHistory(t *testing.T, role, setting string) {
 			t.Fatalf("%s: got %d, want %d", field, res.StatusCode, want)
 		}
 	}
+	arrayField := role + "s"
+	cards := w.db.Collection("cards")
+	cardFilter := bson.M{"_id": eq(board.Card)}
+	replay := func(method, key, wantError string) {
+		t.Helper()
+		req, err := http.NewRequest("POST", w.srv.URL+"/_methods/changeHistory."+method, strings.NewReader(fmt.Sprintf("[%q]", board.ID)))
+		if err != nil {
+			t.Fatal(err)
+		}
+		req.Header.Set("Content-Type", "application/json")
+		res, err := client.Do(req)
+		if err != nil {
+			t.Fatal(err)
+		}
+		var reply struct {
+			Result map[string]any
+			Error  string
+		}
+		if err := json.Unmarshal([]byte(body(t, res)), &reply); err != nil {
+			t.Fatal(err)
+		}
+		if wantError != "" {
+			if reply.Error != wantError {
+				t.Fatalf("%s: expected %s, got %+v", method, wantError, reply)
+			}
+		} else if reply.Error != "" || reply.Result[key] != true {
+			t.Fatalf("%s: %+v", method, reply)
+		}
+	}
+	countPeople := func(id string, want int64) {
+		t.Helper()
+		count, err := cards.CountDocuments(ctx, bson.M{"_id": eq(board.Card), arrayField: id})
+		if err != nil || count != want {
+			t.Fatalf("%s: got %d cards, want %d (%v)", role, count, want, err)
+		}
+	}
 	change(role+"-add", bob.ID, http.StatusBadRequest)
 	change(role+"-add", ann.ID, http.StatusSeeOther)
 	change(role+"-add", ann.ID, http.StatusSeeOther)
+	replay("undoLast", "undone", "")
+	countPeople(ann.ID, 0)
+	replay("redoLast", "redone", "")
+	countPeople(ann.ID, 1)
 	var live Board
 	if err := w.db.Collection("boards").FindOne(ctx, bson.M{"_id": eq(board.ID)}).Decode(&live); err != nil {
 		t.Fatal(err)
@@ -602,7 +643,7 @@ func testCardPeoplePickerHistory(t *testing.T, role, setting string) {
 	if strings.Contains(page, `class="card-`+role+`">ann</span>`) || !strings.Contains(page, "js-add-card-"+role) {
 		t.Fatal("removed requester missing from the picker choices")
 	}
-	filter := bson.M{"entityId": eq(board.Card), "newContent.field": role + "s"}
+	filter := bson.M{"entityId": eq(board.Card), "newContent.field": arrayField, "isCheckpoint": bson.M{"$ne": true}}
 	history := w.db.Collection("changeHistory")
 	if count, err := history.CountDocuments(ctx, filter); err != nil || count != 2 {
 		t.Fatalf("want two requester changes, got %d (%v)", count, err)
@@ -621,8 +662,19 @@ func testCardPeoplePickerHistory(t *testing.T, role, setting string) {
 			}
 		}
 	}
+	if _, err := cards.UpdateOne(ctx, cardFilter, bson.M{"$set": bson.M{arrayField: bson.A{bob.ID}}}); err != nil {
+		t.Fatal(err)
+	}
+	replay("undoLast", "undone", "history-conflict")
+	countPeople(bob.ID, 1)
+	if _, err := cards.UpdateOne(ctx, cardFilter, bson.M{"$set": bson.M{arrayField: bson.A{}}}); err != nil {
+		t.Fatal(err)
+	}
+	replay("undoLast", "undone", "")
+	countPeople(ann.ID, 1)
+	replay("redoLast", "redone", "")
+	countPeople(ann.ID, 0)
 	wrapper := newRESTBoard(t, w, login(t, w, "ann"), "Linked requester board")
-	cards := w.db.Collection("cards")
 	if _, err := cards.UpdateOne(ctx, bson.M{"_id": eq(wrapper.Card)},
 		bson.M{"$set": bson.M{"type": "cardType-linkedCard", "linkedId": board.Card}}); err != nil {
 		t.Fatal(err)
@@ -640,4 +692,6 @@ func testCardPeoplePickerHistory(t *testing.T, role, setting string) {
 		t.Fatal(err)
 	}
 	change(role+"-remove", ann.ID, http.StatusForbidden)
+	replay("undoLast", "undone", "not-authorized")
+	countPeople(ann.ID, 1)
 }
