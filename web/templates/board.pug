@@ -1157,7 +1157,7 @@
               |  {{t $.L "archive"}}
       if .CanSetCardKind
         template.js-pop-over-template(data-pop="card-kind", data-title="{{t $.L `cardKindPopup-title`}}")
-          form.js-card-kind-form(method="post", action="/b/{{.Board.ID}}/cards/{{.Card.ID}}/kind", up-submit, up-target=".board-wrapper")
+          form.js-card-kind-form(method="post", action="/b/{{.Board.ID}}/cards/{{.Card.ID}}/kind")
             label {{t $.L "cardKindPopup-title"}}
               select(name="kind")
                 if eq .CardKind "story"

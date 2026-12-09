@@ -3628,7 +3628,16 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     event.preventDefault();
     openPopOverFrom('card-kind', 'card-actions');
   });
-  up.on('up:form:submit', 'form.js-card-kind-form', function () { closePopOvers(); });
+  up.on('submit', 'form.js-card-kind-form', function (event, form) {
+    event.preventDefault();
+    if (form.dataset.saving) return;
+    form.dataset.saving = '1';
+    up.submit(form, { target: '.board-wrapper', submitButton: event.submitter }).then(function () {
+      if (form.isConnected) closePopOvers();
+    }, function (failure) {
+      window.alert(failure.message);
+    }).finally(function () { delete form.dataset.saving; });
+  });
   up.on('click', '.js-open-card-details-menu', function (event) {
     event.preventDefault();
     openPopOver('card-actions');
