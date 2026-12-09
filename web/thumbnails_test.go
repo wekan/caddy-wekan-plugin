@@ -233,6 +233,39 @@ func TestBitmapIconHeaderVariants(t *testing.T) {
 	}
 }
 
+func qoiFixture(width uint32, chunks ...byte) []byte {
+	header := []byte{'q', 'o', 'i', 'f', 0, 0, 0, 0, 0, 0, 0, 1, 4, 0}
+	binary.BigEndian.PutUint32(header[4:], width)
+	return append(append(header, chunks...), 0, 0, 0, 0, 0, 0, 0, 1)
+}
+
+func TestQOIThumbnail(t *testing.T) {
+	input := qoiFixture(7, 0xfe, 8, 9, 10, 0x79, 0xa2, 0x79, 0, 0xff, 100, 200, 40, 128, 0xc1)
+	src, err := decodeThumbnailQOI(input)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for i, expect := range []color.NRGBA{
+		{8, 9, 10, 255}, {9, 9, 9, 255}, {10, 11, 12, 255}, {8, 9, 10, 255},
+		{100, 200, 40, 128}, {100, 200, 40, 128}, {100, 200, 40, 128},
+	} {
+		if got := src.At(i, 0); got != expect {
+			t.Errorf("pixel %d: got %v, want %v", i, got, expect)
+		}
+	}
+	for _, bad := range [][]byte{
+		qoiFixture(1, 0xc1),
+		qoiFixture(1, 0xff, 0, 0),
+		qoiFixture(1, 0xc0, 0xc0),
+		qoiFixture(^uint32(0), 0xc0),
+		input[:len(input)-1],
+	} {
+		if _, _, err := makeThumbnail(bytes.NewReader(bad)); err == nil {
+			t.Errorf("invalid QOI accepted: %x", bad)
+		}
+	}
+}
+
 // #3275: an image attachment's thumbnail, behind the original's checks: at
 // most 512 on its longest side, never enlarged, JPEG or - with transparency -
 // PNG; none for SVG, text or a picture too large to read.
@@ -291,6 +324,7 @@ func TestAttachmentThumbnails(t *testing.T) {
 	file("thPhoto", "photo.jpg", "image/jpeg", encode(img(800, 600, false), true))
 	file("thSmall", "small.png", "image/png", encode(img(100, 100, false), false))
 	file("thIcon", "small.ico", "image/vnd.microsoft.icon", pngIcon(t, img(32, 16, true)))
+	file("thQOI", "sample.qoi", "image/qoi", qoiFixture(1, 0xff, 100, 200, 40, 128))
 	file("thBitmapIcon", "bitmap.ico", "image/x-icon",
 		bitmapIcon(32, nil, []byte{0, 0, 255, 128, 255, 0, 0, 0}, nil))
 	file("thSVG", "x.svg", "image/svg+xml", []byte(`<svg xmlns="http://www.w3.org/2000/svg"><script>alert(1)</script></svg>`))
@@ -308,7 +342,7 @@ func TestAttachmentThumbnails(t *testing.T) {
 	for id, want := range map[string]struct {
 		typ  string
 		w, h int
-	}{"thAlpha": {"image/png", 512, 256}, "thPhoto": {"image/jpeg", 512, 384}, "thSmall": {"image/jpeg", 100, 100}, "thIcon": {"image/png", 32, 16}, "thBitmapIcon": {"image/png", 2, 1}} {
+	}{"thAlpha": {"image/png", 512, 256}, "thPhoto": {"image/jpeg", 512, 384}, "thSmall": {"image/jpeg", 100, 100}, "thIcon": {"image/png", 32, 16}, "thQOI": {"image/png", 1, 1}, "thBitmapIcon": {"image/png", 2, 1}} {
 		res, data := get(cl, id)
 		if res.StatusCode != 200 || res.Header.Get("Content-Type") != want.typ {
 			t.Errorf("%s: %d %s", id, res.StatusCode, res.Header.Get("Content-Type"))
