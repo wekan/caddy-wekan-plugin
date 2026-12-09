@@ -3,6 +3,8 @@ package web
 import (
 	"context"
 	"encoding/json"
+	"net/http"
+	"net/url"
 	"testing"
 
 	"go.mongodb.org/mongo-driver/v2/bson"
@@ -80,6 +82,7 @@ func TestRESTDependencies(t *testing.T) {
 		return dependencies
 	}
 	counts := map[string]int{}
+	var addedID string
 	for _, row := range historyRows(t, w, b.ID) {
 		if row["entityId"] != b.Card || row["group"] != "dependencies" {
 			continue
@@ -92,6 +95,7 @@ func TestRESTDependencies(t *testing.T) {
 		after := decodeSnapshot(next["value"])
 		switch kind {
 		case "added":
+			addedID = docString(row, "_id")
 			if len(before) != 0 || len(after) != 1 || after[0] != (dependency{c2.ID, "blocks", "#2196f3", "lock"}) {
 				t.Errorf("added History: %v → %v", before, after)
 			}
@@ -103,6 +107,15 @@ func TestRESTDependencies(t *testing.T) {
 	}
 	if len(counts) != 3 || counts["added"] != 1 || counts["edited"] != 2 || counts["removed"] != 1 {
 		t.Errorf("dependency History changes: %v", counts)
+	}
+	client := w.client(t)
+	body(t, w.signIn(t, client, "ann", "pw"))
+	response, _ := post(t, client, w.srv.URL+"/b/"+b.ID+"/history/restore", url.Values{"id": {addedID}})
+	if response.StatusCode != http.StatusSeeOther {
+		t.Fatalf("restore dependency History: %d", response.StatusCode)
+	}
+	if d := deps(); len(d) != 1 || d[0] != (dependency{c2.ID, "blocks", "#2196f3", "lock"}) {
+		t.Fatalf("restored dependency History: %+v", d)
 	}
 	if code := call(t, "GET", base, "", "", nil); code != 401 {
 		t.Fatalf("negative: no token: %d", code)
