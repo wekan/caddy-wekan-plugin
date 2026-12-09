@@ -78,6 +78,14 @@ func TestChecklistTextEditor(t *testing.T) {
 			t.Fatal(err)
 		}
 	}
+	cardPath := w.srv.URL + "/b/" + b.ID + "/editor/" + b.Card
+	_, cardPage := get(t, client, cardPath)
+	menuURL := "/b/" + b.ID + "/cards/" + b.Card + "/checklists/" + checklist + "/items/text"
+	if !strings.Contains(cardPage, `data-edit-text="`+menuURL+`"`) ||
+		!strings.Contains(cardPage, `class="js-edit-checklist-items-as-text" href="#"`) ||
+		!strings.Contains(cardPage, `<noscript><a class="js-edit-checklist-items-as-text"`) {
+		t.Fatal("checklist action menu or JavaScript-free editor link missing")
+	}
 	path := w.srv.URL + "/b/" + b.ID + "/cards/" + b.Card + "/checklists/" + checklist + "/items/text"
 	if response, html := get(t, client, path); response.StatusCode != 200 || !strings.Contains(html, "js-checklist-items-as-text") || !strings.Contains(html, "Keep &lt;item&gt;") {
 		t.Fatalf("editor page = %d, escaped item = %v", response.StatusCode, strings.Contains(html, "Keep &lt;item&gt;"))

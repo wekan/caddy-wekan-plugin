@@ -2196,6 +2196,9 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     event.preventDefault();
     menuChecklist = el.getAttribute('data-checklist');
     openPopOver('checklist-actions');
+    var editText = document.querySelector('.js-pop-over .js-edit-checklist-items-as-text');
+    var editURL = el.getAttribute('data-edit-text');
+    if (editText && editURL) editText.setAttribute('href', editURL);
   });
   // checklistDeletePopup: the confirmation, for that checklist.
   up.on('click', '.js-pop-over .js-delete-checklist', function (event) {

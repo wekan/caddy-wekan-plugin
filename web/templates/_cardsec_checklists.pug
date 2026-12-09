@@ -27,7 +27,7 @@ if or .Checklists .CanModifyCard
               button.js-checklist-due-date.checklist-due-date-add(type="button", title="{{t $.L `card-due`}}", aria-label="{{t $.L `card-due`}}", data-url="/b/{{$.Board.ID}}/cards/{{$.Card.ID}}/checklists/{{.ID}}/due")
                 i.fa.fa-clock-o
             if $.CanModifyCard
-              a.fa.fa-navicon.checklist-details-menu.js-open-checklist-details-menu(href="#", data-checklist="{{.ID}}", title="{{t $.L `checklistActionsPopup-title`}}", aria-label="{{t $.L `checklistActionsPopup-title`}}")
+              a.fa.fa-navicon.checklist-details-menu.js-open-checklist-details-menu(href="#", data-checklist="{{.ID}}", data-edit-text="/b/{{$.Board.ID}}/cards/{{$.Card.ID}}/checklists/{{.ID}}/items/text", title="{{t $.L `checklistActionsPopup-title`}}", aria-label="{{t $.L `checklistActionsPopup-title`}}")
             if $.CanModifyCard
               h4.title.js-open-inlined-form.is-editable(data-opens="edit-checklist-title")
                 | {{viewer .Title $.TextPolicy}}
@@ -35,7 +35,8 @@ if or .Checklists .CanModifyCard
               h4.title
                 | {{viewer .Title $.TextPolicy}}
           if $.CanModifyCard
-            a.js-edit-checklist-items-as-text(href="/b/{{$.Board.ID}}/cards/{{$.Card.ID}}/checklists/{{.ID}}/items/text") {{t $.L "edit-checklist-items-as-text"}}
+            noscript
+              a.js-edit-checklist-items-as-text(href="/b/{{$.Board.ID}}/cards/{{$.Card.ID}}/checklists/{{.ID}}/items/text") {{t $.L "edit-checklist-items-as-text"}}
             form.js-checklist-visibility(method="post", action="/b/{{$.Board.ID}}/cards/{{$.Card.ID}}/checklists/{{.ID}}/visibility", up-submit, up-target=".board-wrapper")
               button(type="submit", name="hideCheckedChecklistItems", value="{{not .HideChecked}}", aria-pressed="{{.HideChecked}}") {{t $.L "hideCheckedChecklistItems"}}
               button(type="submit", name="hideAllChecklistItems", value="{{not .HideAll}}", aria-pressed="{{.HideAll}}") {{t $.L "hideAllChecklistItems"}}
