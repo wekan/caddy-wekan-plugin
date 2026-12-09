@@ -2089,5 +2089,7 @@
   "custom-field-stringtemplate-separator": "Sihlukanisi (sebentisa &#32; noma &nbsp; esikhaleni)",
   "custom-field-stringtemplate-context-hint": "Sebentisa %{card.title}, %{board.title}, %{list.title} noma %{swimlane.title}. Ngeta |urlencode kulokugucukako kuze kusetjentiswe njengepharamitha ye-URL, sibonelo %{value|urlencode}.",
   "custom-field-dropdown-options": "Tinhlelo Teluhlu",
-  "custom-field-dropdown-options-placeholder": "Chafata enter kuze wengete letinye tinhlelo"
+  "custom-field-dropdown-options-placeholder": "Chafata enter kuze wengete letinye tinhlelo",
+  "flow-interruptions": "%s kuphazanyiswa",
+  "pomodoro-completed": "%s kuphelile"
 }

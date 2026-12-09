@@ -2089,5 +2089,7 @@
   "custom-field-stringtemplate-separator": "பிரிப்பான் (இடைவெளிக்கு &#32; அல்லது &nbsp; ஐப் பயன்படுத்தவும்)",
   "custom-field-stringtemplate-context-hint": "%{card.title}, %{board.title}, %{list.title} அல்லது %{swimlane.title} பயன்படுத்தவும். URL அளவுருவுக்கான மாறியில் |urlencode சேர்க்கவும்; எடுத்துக்காட்டு: %{value|urlencode}.",
   "custom-field-dropdown-options": "பட்டியல் விருப்பங்கள்",
-  "custom-field-dropdown-options-placeholder": "மேலும் விருப்பங்களைச் சேர்க்க Enter அழுத்தவும்"
+  "custom-field-dropdown-options-placeholder": "மேலும் விருப்பங்களைச் சேர்க்க Enter அழுத்தவும்",
+  "flow-interruptions": "%s இடையூறுகள்",
+  "pomodoro-completed": "%s முடிந்தது"
 }

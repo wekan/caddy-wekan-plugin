@@ -2089,5 +2089,7 @@
   "custom-field-stringtemplate-separator": "વિભાજક (જગ્યા માટે &#32; અથવા &nbsp; નો ઉપયોગ કરો)",
   "custom-field-stringtemplate-context-hint": "%{card.title}, %{board.title}, %{list.title} અથવા %{swimlane.title} વાપરો. URL પરિમાણ માટે ચલમાં |urlencode ઉમેરો, જેમ કે %{value|urlencode}.",
   "custom-field-dropdown-options": "યાદી વિકલ્પો",
-  "custom-field-dropdown-options-placeholder": "વધુ વિકલ્પો ઉમેરવા માટે એન્ટર દબાવો"
+  "custom-field-dropdown-options-placeholder": "વધુ વિકલ્પો ઉમેરવા માટે એન્ટર દબાવો",
+  "flow-interruptions": "%s વિક્ષેપો",
+  "pomodoro-completed": "%s પૂર્ણ"
 }

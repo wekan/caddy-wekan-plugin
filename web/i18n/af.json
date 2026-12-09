@@ -2089,5 +2089,7 @@
   "custom-field-stringtemplate-separator": "Skei (gebruik &#32; of &nbsp; vir 'n spasie)",
   "custom-field-stringtemplate-context-hint": "Gebruik %{card.title}, %{board.title}, %{list.title} of %{swimlane.title}. Voeg |urlencode by 'n veranderlike vir 'n URL-parameter, byvoorbeeld %{value|urlencode}.",
   "custom-field-dropdown-options": "Lys opsies",
-  "custom-field-dropdown-options-placeholder": "Druk enter om meer opsies by te voeg"
+  "custom-field-dropdown-options-placeholder": "Druk enter om meer opsies by te voeg",
+  "flow-interruptions": "%s onderbrekings",
+  "pomodoro-completed": "%s voltooi"
 }

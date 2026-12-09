@@ -2089,5 +2089,7 @@
   "custom-field-stringtemplate-separator": "Pemisah (guna &#32; atau &nbsp; untuk senggang)",
   "custom-field-stringtemplate-context-hint": "Gunakan %{card.title}, %{board.title}, %{list.title} atau %{swimlane.title}. Tambahkan |urlencode ke variabel untuk parameter URL, misalnya %{value|urlencode}.",
   "custom-field-dropdown-options": "Pilihan Daftar",
-  "custom-field-dropdown-options-placeholder": "Tekan \"Enter\" untuk masukkan pilihan lain"
+  "custom-field-dropdown-options-placeholder": "Tekan \"Enter\" untuk masukkan pilihan lain",
+  "flow-interruptions": "%s interupsi",
+  "pomodoro-completed": "%s selesai"
 }

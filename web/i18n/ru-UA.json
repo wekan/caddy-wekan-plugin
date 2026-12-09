@@ -2089,5 +2089,7 @@
   "custom-field-stringtemplate-separator": "Разделитель (для пробела используйте &#32; или &nbsp;)",
   "custom-field-stringtemplate-context-hint": "Используйте %{card.title}, %{board.title}, %{list.title} или %{swimlane.title}. Для параметра URL добавьте к переменной |urlencode, например %{value|urlencode}.",
   "custom-field-dropdown-options": "Параметры списка",
-  "custom-field-dropdown-options-placeholder": "Нажмите «Ввод», чтобы добавить дополнительные параметры."
+  "custom-field-dropdown-options-placeholder": "Нажмите «Ввод», чтобы добавить дополнительные параметры.",
+  "flow-interruptions": "%s прерываний",
+  "pomodoro-completed": "%s завершено"
 }

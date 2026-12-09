@@ -2089,5 +2089,7 @@
   "custom-field-stringtemplate-separator": "Separator (użyj &#32; lub &nbsp; jako odstępu)",
   "custom-field-stringtemplate-context-hint": "Użyj %{card.title}, %{board.title}, %{list.title} lub %{swimlane.title}. Dla parametru adresu URL dodaj |urlencode do zmiennej, np. %{value|urlencode}.",
   "custom-field-dropdown-options": "Opcje listy",
-  "custom-field-dropdown-options-placeholder": "Naciśnij przycisk Enter by zobaczyć więcej opcji"
+  "custom-field-dropdown-options-placeholder": "Naciśnij przycisk Enter by zobaczyć więcej opcji",
+  "flow-interruptions": "%s przerwań",
+  "pomodoro-completed": "%s ukończonych"
 }

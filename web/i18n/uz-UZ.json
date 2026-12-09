@@ -2089,5 +2089,7 @@
   "custom-field-stringtemplate-separator": "Separator (bo'sh joy uchun &#32; yoki &nbsp; foydalaning)",
   "custom-field-stringtemplate-context-hint": "%{card.title}, %{board.title}, %{list.title} yoki %{swimlane.title} dan foydalaning. URL parametri uchun oʻzgaruvchiga |urlencode qoʻshing, masalan %{value|urlencode}.",
   "custom-field-dropdown-options": "Roʻyxat opsiyalari",
-  "custom-field-dropdown-options-placeholder": "Qo'shimcha parametrlarni qo'shish uchun Enter tugmasini bosing"
+  "custom-field-dropdown-options-placeholder": "Qo'shimcha parametrlarni qo'shish uchun Enter tugmasini bosing",
+  "flow-interruptions": "%s uzilish",
+  "pomodoro-completed": "%s tugallandi"
 }

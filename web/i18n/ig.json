@@ -2089,5 +2089,7 @@
   "custom-field-stringtemplate-separator": "Nkewa (jiri & # 32; ma ọ bụ &nbsp; maka oghere)",
   "custom-field-stringtemplate-context-hint": "Jiri %{card.title}, %{board.title}, %{list.title} ma ọ bụ %{swimlane.title}. Tinye |urlencode na mgbanwe maka oke URL, dịka %{value|urlencode}.",
   "custom-field-dropdown-options": "Ndepụta Nhọrọ",
-  "custom-field-dropdown-options-placeholder": "Pịa tinye ka ịgbakwunye nhọrọ ọzọ"
+  "custom-field-dropdown-options-placeholder": "Pịa tinye ka ịgbakwunye nhọrọ ọzọ",
+  "flow-interruptions": "%s nkwụsịtụ",
+  "pomodoro-completed": "%s emechara"
 }

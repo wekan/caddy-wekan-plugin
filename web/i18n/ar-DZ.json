@@ -2089,5 +2089,7 @@
   "custom-field-stringtemplate-separator": "الفاصل (استخدم &#32; أو &nbsp; للمسافة)",
   "custom-field-stringtemplate-context-hint": "استخدم %{card.title} أو %{board.title} أو %{list.title} أو %{swimlane.title}. أضف |urlencode إلى المتغير لاستخدامه كمعامل في عنوان URL، مثل %{value|urlencode}.",
   "custom-field-dropdown-options": "خيارات القائمة",
-  "custom-field-dropdown-options-placeholder": "اضغط Enter لإضافة المزيد من الخيارات"
+  "custom-field-dropdown-options-placeholder": "اضغط Enter لإضافة المزيد من الخيارات",
+  "flow-interruptions": "%s مقاطعات",
+  "pomodoro-completed": "اكتمل %s"
 }

@@ -2089,5 +2089,7 @@
   "custom-field-stringtemplate-separator": "Digemmer (devnydhya &#32; po &nbsp; rag spas)",
   "custom-field-stringtemplate-context-hint": "Devnydhyewgh %{card.title}, %{board.title}, %{list.title} po %{swimlane.title}. Keworrewgh |urlencode dhe nowejyn rag parameter URL, rag ensampel %{value|urlencode}.",
   "custom-field-dropdown-options": "Dewisyow rol",
-  "custom-field-dropdown-options-placeholder": "Gwaska Enter rag keworra moy a dhewisyow"
+  "custom-field-dropdown-options-placeholder": "Gwaska Enter rag keworra moy a dhewisyow",
+  "flow-interruptions": "%s terroesans",
+  "pomodoro-completed": "%s gwrys"
 }

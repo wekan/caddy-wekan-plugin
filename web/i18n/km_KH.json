@@ -2089,5 +2089,7 @@
   "custom-field-stringtemplate-separator": "ឧបករណ៍បំបែក (ប្រើ &#32; ឬ &nbsp; សម្រាប់ដកឃ្លា)",
   "custom-field-stringtemplate-context-hint": "ប្រើ %{card.title}, %{board.title}, %{list.title} ឬ %{swimlane.title}។ បន្ថែម |urlencode ទៅអថេរសម្រាប់ប៉ារ៉ាម៉ែត្រ URL ឧទាហរណ៍ %{value|urlencode}។",
   "custom-field-dropdown-options": "បញ្ជីជម្រើស",
-  "custom-field-dropdown-options-placeholder": "ចុច Enter ដើម្បីបន្ថែមជម្រើសបន្ថែមទៀត"
+  "custom-field-dropdown-options-placeholder": "ចុច Enter ដើម្បីបន្ថែមជម្រើសបន្ថែមទៀត",
+  "flow-interruptions": "%s ការរំខាន",
+  "pomodoro-completed": "%s បានបញ្ចប់"
 }

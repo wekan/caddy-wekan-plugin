@@ -1798,6 +1798,18 @@
                                 .minicard-members.js-minicard-members
                                   each p in $c.MinicardMembers
                                     span.member(title="{{.Name}}") {{.Initials}}
+                            else if eq .Key "flowtime"
+                              if $c.MinicardFlowActive
+                                .badge.minicard-flowtime(title="{{t $.L `flowtime`}}")
+                                  span.badge-icon
+                                    i.fa.fa-bolt(aria-hidden="true")
+                                  span.badge-text {{printf (t $.L "flow-interruptions") (printf "%d" $c.MinicardFlowCount)}}
+                            else if eq .Key "pomodoro"
+                              if $c.MinicardPomodoroActive
+                                .badge.minicard-pomodoro(title="{{t $.L `pomodoro`}}")
+                                  span.badge-icon
+                                    i.fa.fa-clock-o(aria-hidden="true")
+                                  span.badge-text {{printf (t $.L "pomodoro-completed") (printf "%d" $c.MinicardPomodoroCount)}}
                             else if eq .Key "spentTime"
                               if $c.MinicardSpent
                                 .date

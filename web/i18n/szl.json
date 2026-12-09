@@ -2089,5 +2089,7 @@
   "custom-field-stringtemplate-separator": "Separator (użyj &#32; abo &nbsp; jako odstępu)",
   "custom-field-stringtemplate-context-hint": "Użyj %{card.title}, %{board.title}, %{list.title} abo %{swimlane.title}. Dodej |urlencode do zmiynnyj dlŏ parametru URL, na przikłŏd %{value|urlencode}.",
   "custom-field-dropdown-options": "Opcje listy",
-  "custom-field-dropdown-options-placeholder": "Naciśnij knefel Enter by zobaczyć wiyncyj opcji"
+  "custom-field-dropdown-options-placeholder": "Naciśnij knefel Enter by zobaczyć wiyncyj opcji",
+  "flow-interruptions": "%s przerw",
+  "pomodoro-completed": "%s durchanych"
 }

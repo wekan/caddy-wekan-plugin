@@ -2089,5 +2089,7 @@
   "custom-field-stringtemplate-separator": "Chiparadzanisi (shandisa &#32; kana &nbsp; kuita nzvimbo isina chinhu)",
   "custom-field-stringtemplate-context-hint": "Shandisa %{card.title}, %{board.title}, %{list.title} kana %{swimlane.title}. Wedzera |urlencode pachinotsiviwa nemashoko kuti chishandiswe separamita yeURL, semuenzaniso %{value|urlencode}.",
   "custom-field-dropdown-options": "rondedzero sarudzo",
-  "custom-field-dropdown-options-placeholder": "Dzvanya Enter kuti uwedzere dzimwe sarudzo"
+  "custom-field-dropdown-options-placeholder": "Dzvanya Enter kuti uwedzere dzimwe sarudzo",
+  "flow-interruptions": "%s kukanganisa",
+  "pomodoro-completed": "%s zvapera"
 }

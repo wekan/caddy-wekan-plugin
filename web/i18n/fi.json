@@ -2089,5 +2089,7 @@
   "custom-field-stringtemplate-separator": "Erotin (käytä &#32; tai &nbsp; välilyöntinä)",
   "custom-field-stringtemplate-context-hint": "Käytä muuttujia %{card.title}, %{board.title}, %{list.title} tai %{swimlane.title}. Lisää URL-parametrina käytettävään muuttujaan |urlencode, esimerkiksi %{value|urlencode}.",
   "custom-field-dropdown-options": "Listan vaihtoehdot",
-  "custom-field-dropdown-options-placeholder": "Paina Enter lisätäksesi lisää vaihtoehtoja"
+  "custom-field-dropdown-options-placeholder": "Paina Enter lisätäksesi lisää vaihtoehtoja",
+  "flow-interruptions": "%s keskeytystä",
+  "pomodoro-completed": "%s valmiina"
 }

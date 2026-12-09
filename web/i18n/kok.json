@@ -2089,5 +2089,7 @@
   "custom-field-stringtemplate-separator": "विभाजक (सुवातेखातीर &#32; वा &nbsp; वापरात)",
   "custom-field-stringtemplate-context-hint": "%{card.title}, %{board.title}, %{list.title} वा %{swimlane.title} वापरात. URL पॅरामीटराखातीर बदलपी मोलाच्या खुणेक |urlencode जोडात, देखीक %{value|urlencode}.",
   "custom-field-dropdown-options": "वळेरी पर्याय",
-  "custom-field-dropdown-options-placeholder": "आनी पर्याय जोडपाक एंटर दामात"
+  "custom-field-dropdown-options-placeholder": "आनी पर्याय जोडपाक एंटर दामात",
+  "flow-interruptions": "%s व्यत्यय",
+  "pomodoro-completed": "%s पूर्ण"
 }

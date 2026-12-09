@@ -2089,5 +2089,7 @@
   "custom-field-stringtemplate-separator": "Oddeľovač (pre medzeru použite &#32; alebo &nbsp;)",
   "custom-field-stringtemplate-context-hint": "Použite %{card.title}, %{board.title}, %{list.title} alebo %{swimlane.title}. Pre parameter URL pridajte k premennej |urlencode, napríklad %{value|urlencode}.",
   "custom-field-dropdown-options": "Zoznam možností",
-  "custom-field-dropdown-options-placeholder": "Stlačte Enter pre pridanie ďalších možností"
+  "custom-field-dropdown-options-placeholder": "Stlačte Enter pre pridanie ďalších možností",
+  "flow-interruptions": "%s prerušení",
+  "pomodoro-completed": "%s dokončených"
 }

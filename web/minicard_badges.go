@@ -57,6 +57,8 @@ func (s *Server) annotateMinicards(ctx context.Context, b *Board, viewer *User, 
 	showComments := board["allowsCommentsOnMinicard"] == true
 	showIssueType := board["allowsIssueTypeOnMinicard"] != false
 	showMembers := minicardFlag(board, "allowsMembersOnMinicard", "allowsMembers", true)
+	showFlow := boardFlag(board, "allowsFlowtimeOnMinicard", false)
+	showPomodoro := boardFlag(board, "allowsPomodoroOnMinicard", false)
 	parts := minicardParts(board)
 	var site bson.M
 	_ = s.db.Collection("settings").FindOne(ctx, bson.M{},
@@ -249,6 +251,13 @@ func (s *Server) annotateMinicards(ctx context.Context, b *Board, viewer *User, 
 				c.MinicardAssigners = minicardPickedPeople(names, c.minicardAssignerIDs, c.minicardPeoplePublicBoard)
 				c.MinicardRequesters = minicardPickedPeople(names, c.minicardRequesterIDs, c.minicardPeoplePublicBoard)
 				c.MinicardParts = parts
+				_, flowStarted := customFieldSummaryDate(c.FlowStartAt)
+				_, pomodoroStarted := customFieldSummaryDate(c.PomodoroStartAt)
+				phase, _ := c.PomodoroPhase.(string)
+				c.MinicardFlowActive = showFlow && flowStarted
+				c.MinicardPomodoroActive = showPomodoro && pomodoroStarted && phase != ""
+				c.MinicardFlowCount = intOf(c.FlowInterruptions)
+				c.MinicardPomodoroCount = intOf(c.PomodoroCount)
 				c.MinicardShowSort = showSort
 				c.MinicardShowCover = showCover
 				c.MinicardCanCollapse = allowCollapse

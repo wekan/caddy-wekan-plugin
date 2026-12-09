@@ -2089,5 +2089,7 @@
   "custom-field-stringtemplate-separator": "ⴰⵏⴰⴱⵔⴰⵣ (ⵙⵎⵔⵙ &#32; ⵏⵖ &nbsp; ⵉ ⵓⵙⴽⴽⵉⵍ ⴰⵎⵍⵍⴰⵍ)",
   "custom-field-stringtemplate-context-hint": "ⵙⵎⵔⵙ %{card.title}, %{board.title}, %{list.title} ⵏⵖ %{swimlane.title}. ⵔⵏⵓ |urlencode ⵉ ⵓⵎⵓⵜⵜⵉ ⵉ ⵡⴰⵙⵙⴰⴼ ⵏ URL, ⵣⵓⵏⴷ %{value|urlencode}.",
   "custom-field-dropdown-options": "ⵜⵉⴷⵖⵔⵉⵏ ⵏ ⵜⵍⴳⴰⵎⵜ",
-  "custom-field-dropdown-options-placeholder": "ⵔⵏⵓ ⵜⵉⴷⵖⵔⵉⵏ ⵢⴰⴹⵏⵉⵏ ⵙ Enter"
+  "custom-field-dropdown-options-placeholder": "ⵔⵏⵓ ⵜⵉⴷⵖⵔⵉⵏ ⵢⴰⴹⵏⵉⵏ ⵙ Enter",
+  "flow-interruptions": "%s ⵉⵔⵥⵥⵓⵎⵏ",
+  "pomodoro-completed": "%s ⵉⵎⵎⴷ"
 }

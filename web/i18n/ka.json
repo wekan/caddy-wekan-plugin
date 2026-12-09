@@ -2089,5 +2089,7 @@
   "custom-field-stringtemplate-separator": "გამყოფი (ჰარისთვის გამოიყენეთ &#32; ან &nbsp;)",
   "custom-field-stringtemplate-context-hint": "გამოიყენეთ %{card.title}, %{board.title}, %{list.title} ან %{swimlane.title}. URL-ის პარამეტრისთვის ცვლადს დაამატეთ |urlencode, მაგალითად %{value|urlencode}.",
   "custom-field-dropdown-options": "პარამეტრების სია",
-  "custom-field-dropdown-options-placeholder": "დამატებითი პარამეტრების სანახავად დააჭირეთ enter-ს."
+  "custom-field-dropdown-options-placeholder": "დამატებითი პარამეტრების სანახავად დააჭირეთ enter-ს.",
+  "flow-interruptions": "%s შეწყვეტა",
+  "pomodoro-completed": "%s დასრულებული"
 }

@@ -2089,5 +2089,7 @@
   "custom-field-stringtemplate-separator": "Ceerndirgal (huutoro &#32; walla &nbsp; ngam boowal)",
   "custom-field-stringtemplate-context-hint": "Huutoro %{card.title}, %{board.title}, %{list.title} walla %{swimlane.title}. Ɓeydu |urlencode e maande lomtotoonde kiisol baawngol waylude ngam huutoraade ɗum ko parametir URL, hono %{value|urlencode}.",
   "custom-field-dropdown-options": "Cuɓe doggol",
-  "custom-field-dropdown-options-placeholder": "Dobo Enter ngam ɓeydude cuɓe goɗɗe"
+  "custom-field-dropdown-options-placeholder": "Dobo Enter ngam ɓeydude cuɓe goɗɗe",
+  "flow-interruptions": "%s saɗteende",
+  "pomodoro-completed": "%s gasii"
 }

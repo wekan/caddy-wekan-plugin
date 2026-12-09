@@ -2089,5 +2089,7 @@
   "custom-field-stringtemplate-separator": "Араарааччы (пробелга &#32; эбэтэр &nbsp; тутун)",
   "custom-field-stringtemplate-context-hint": "%{card.title}, %{board.title}, %{list.title} эбэтэр %{swimlane.title} туттуҥ. URL параметрын быһыытынан туттарга уларыйар суолта бэлиэтигэр |urlencode эбэҥ, холобур %{value|urlencode}.",
   "custom-field-dropdown-options": "Испииһэк талбыллара",
-  "custom-field-dropdown-options-placeholder": "Атын талбыллары эбэргэ Enter баттаа"
+  "custom-field-dropdown-options-placeholder": "Атын талбыллары эбэргэ Enter баттаа",
+  "flow-interruptions": "%s быстар",
+  "pomodoro-completed": "%s бүппүт"
 }

@@ -2089,5 +2089,7 @@
   "custom-field-stringtemplate-separator": "Siparatore (aduprate &#32; o &nbsp; per un spaziu)",
   "custom-field-stringtemplate-context-hint": "Aduprà %{card.title}, %{board.title}, %{list.title} o %{swimlane.title}. Aghjunghje |urlencode à una variabile per un parametru URL, per esempiu %{value|urlencode}.",
   "custom-field-dropdown-options": "Opzioni lista",
-  "custom-field-dropdown-options-placeholder": "Appughjate Enter per aghjunghje altre ozzioni"
+  "custom-field-dropdown-options-placeholder": "Appughjate Enter per aghjunghje altre ozzioni",
+  "flow-interruptions": "%s interruzzioni",
+  "pomodoro-completed": "%s compii"
 }

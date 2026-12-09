@@ -2089,5 +2089,7 @@
   "custom-field-stringtemplate-separator": "Nea ɛpaapae mu (fa &#32; anaa &nbsp; yɛ ntam kwan)",
   "custom-field-stringtemplate-context-hint": "Fa %{card.title}, %{board.title}, %{list.title} anaa %{swimlane.title} di dwuma. Fa |urlencode ka agyiraehyɛde a egyina hɔ ma bo a ɛsakra ho na wode ayɛ URL paramita, sɛ nhwɛso no %{value|urlencode}.",
   "custom-field-dropdown-options": "Nea wubetumi apaw wɔ din a wɔahyehyɛ no mu",
-  "custom-field-dropdown-options-placeholder": "Mia Enter so na fa nea wubetumi apaw foforo ka ho"
+  "custom-field-dropdown-options-placeholder": "Mia Enter so na fa nea wubetumi apaw foforo ka ho",
+  "flow-interruptions": "%s twaatwaa",
+  "pomodoro-completed": "%s awie"
 }

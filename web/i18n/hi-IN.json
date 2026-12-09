@@ -2089,5 +2089,7 @@
   "custom-field-stringtemplate-separator": "विभाजक (रिक्त स्थान के लिए &#32; या &nbsp; का उपयोग करें)",
   "custom-field-stringtemplate-context-hint": "%{card.title}, %{board.title}, %{list.title} या %{swimlane.title} उपयोग करें। URL पैरामीटर के लिए चर में |urlencode जोड़ें, जैसे %{value|urlencode}।",
   "custom-field-dropdown-options": "सूची विकल्प",
-  "custom-field-dropdown-options-placeholder": "Press enter तक जोड़ें more options"
+  "custom-field-dropdown-options-placeholder": "Press enter तक जोड़ें more options",
+  "flow-interruptions": "%s बाधाएं",
+  "pomodoro-completed": "%s पूर्ण"
 }

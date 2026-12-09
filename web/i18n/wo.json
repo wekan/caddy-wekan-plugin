@@ -2089,5 +2089,7 @@
   "custom-field-stringtemplate-separator": "Li tàggale (jëfandikoo &#32; walla &nbsp; ngir barab bu féex)",
   "custom-field-stringtemplate-context-hint": "Jëfandikoo %{card.title}, %{board.title}, %{list.title} walla %{swimlane.title}. Dolli |urlencode ci màndarga buy taxawu njëg guy soppeeku ngir jëfandikoo ko ni parametar bu URL, misaal %{value|urlencode}.",
   "custom-field-dropdown-options": "Tànneef yi ci limu bi",
-  "custom-field-dropdown-options-placeholder": "Bësal Enter ngir yokk yeneen tànneef"
+  "custom-field-dropdown-options-placeholder": "Bësal Enter ngir yokk yeneen tànneef",
+  "flow-interruptions": "%s jàmm-jàmm",
+  "pomodoro-completed": "%s parou"
 }

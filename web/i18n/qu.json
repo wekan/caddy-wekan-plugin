@@ -2089,5 +2089,7 @@
   "custom-field-stringtemplate-separator": "T'aqaq (ch'usaq kaqpaq &#32; utaq &nbsp; llamk'achiy)",
   "custom-field-stringtemplate-context-hint": "%{card.title}, %{board.title}, %{list.title} utaq %{swimlane.title} nisqata llamk'achiy. URL parametrupaq tikraqman |urlencode nisqata yapay, kay hinata %{value|urlencode}.",
   "custom-field-dropdown-options": "Sutisuyu akllanakuna",
-  "custom-field-dropdown-options-placeholder": "Enter ñit'iy aswan akllanakunata yapanaykipaq"
+  "custom-field-dropdown-options-placeholder": "Enter ñit'iy aswan akllanakunata yapanaykipaq",
+  "flow-interruptions": "%s hark’ay",
+  "pomodoro-completed": "%s tukusqa"
 }

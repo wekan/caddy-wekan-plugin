@@ -2089,5 +2089,7 @@
   "custom-field-stringtemplate-separator": "ڌار ڪندڙ (وٿيءَ لاءِ &#32; يا &nbsp; استعمال ڪريو)",
   "custom-field-stringtemplate-context-hint": "%{card.title}، %{board.title}، %{list.title} يا %{swimlane.title} استعمال ڪريو. URL پيراميٽر لاءِ متغير ۾ |urlencode شامل ڪريو، مثال طور %{value|urlencode}.",
   "custom-field-dropdown-options": "فهرست جا اختيار",
-  "custom-field-dropdown-options-placeholder": "وڌيڪ اختيار شامل ڪرڻ لاءِ enter دٻايو"
+  "custom-field-dropdown-options-placeholder": "وڌيڪ اختيار شامل ڪرڻ لاءِ enter دٻايو",
+  "flow-interruptions": "%s رڪاوٽون",
+  "pomodoro-completed": "%s مڪمل"
 }

@@ -2089,5 +2089,7 @@
   "custom-field-stringtemplate-separator": "Separatoris (usa &#32; o &nbsp; par uno spazio)",
   "custom-field-stringtemplate-context-hint": "Dopre %{card.title}, %{board.title}, %{list.title} o %{swimlane.title}. Zonte |urlencode a une variabile par un parametri URL, par esempli %{value|urlencode}.",
   "custom-field-dropdown-options": "Opzions de liste",
-  "custom-field-dropdown-options-placeholder": "Premi invio par aggiungere altre opzioni"
+  "custom-field-dropdown-options-placeholder": "Premi invio par aggiungere altre opzioni",
+  "flow-interruptions": "%s interuzions",
+  "pomodoro-completed": "%s completâts"
 }

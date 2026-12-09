@@ -254,6 +254,24 @@ func TestCardDetailsCustomFields(t *testing.T) {
 		nestedField(currencyDefinition, "settings", "extra") != "keep" || value("fcur") != 123.45 {
 		t.Errorf("currency change must preserve other settings and the amount: %v", err)
 	}
+	now := time.Now().UTC()
+	_, _ = w.db.Collection("cards").UpdateOne(ctx, bson.M{"_id": c.ID}, bson.M{"$set": bson.M{
+		"flowStartAt": now, "flowInterruptions": 2, "pomodoroStartAt": now, "pomodoroPhase": "work", "pomodoroCount": 3,
+	}})
+	if _, page := get(t, ann, cardURL); strings.Contains(page, "badge minicard-flowtime") || strings.Contains(page, "badge minicard-pomodoro") {
+		t.Error("timer badges should be disabled by default")
+	}
+	_, _ = w.db.Collection("boards").UpdateOne(ctx, bson.M{"_id": b.ID}, bson.M{"$set": bson.M{
+		"allowsFlowtimeOnMinicard": true, "allowsPomodoroOnMinicard": true,
+	}})
+	_, timerPage := get(t, ann, cardURL)
+	if !strings.Contains(timerPage, "2 interruptions") || !strings.Contains(timerPage, "3 completed") {
+		t.Error("active timers must show their counters")
+	}
+	_, _ = w.db.Collection("cards").UpdateOne(ctx, bson.M{"_id": c.ID}, bson.M{"$unset": bson.M{"flowStartAt": "", "pomodoroPhase": ""}})
+	if _, page := get(t, ann, cardURL); strings.Contains(page, "badge minicard-flowtime") || strings.Contains(page, "badge minicard-pomodoro") {
+		t.Error("stopped timers must hide their badges even with saved counts")
+	}
 	// Negatives.
 	if code := post(ann, "fdrop", url.Values{"value": {"huge"}}); code != http.StatusBadRequest || value("fdrop") != "big" {
 		t.Errorf("negative: not one of the items: %d", code)

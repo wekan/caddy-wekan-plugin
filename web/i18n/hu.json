@@ -2094,5 +2094,7 @@
   "custom-field-stringtemplate-separator": "Elválasztó (használd a &#32; vagy &nbsp; kódot szóközhöz)",
   "custom-field-stringtemplate-context-hint": "Használja a %{card.title}, %{board.title}, %{list.title} vagy %{swimlane.title} változót. URL-paraméterhez adja a változóhoz a |urlencode módosítót, például: %{value|urlencode}.",
   "custom-field-dropdown-options": "Lista lehetőségei",
-  "custom-field-dropdown-options-placeholder": "Nyomd meg az Enter billentyűt több lehetőség hozzáadásához"
+  "custom-field-dropdown-options-placeholder": "Nyomd meg az Enter billentyűt több lehetőség hozzáadásához",
+  "flow-interruptions": "%s megszakítás",
+  "pomodoro-completed": "%s befejezve"
 }

@@ -2089,5 +2089,7 @@
   "custom-field-stringtemplate-separator": "Separator (brug &#32; eller &nbsp; for et mellemrum)",
   "custom-field-stringtemplate-context-hint": "Brug %{card.title}, %{board.title}, %{list.title} eller %{swimlane.title}. Tilføj |urlencode til en variabel for en URL-parameter, for eksempel %{value|urlencode}.",
   "custom-field-dropdown-options": "Tilvalg for liste",
-  "custom-field-dropdown-options-placeholder": "Tryk enter for at tilføje flere tilvalg"
+  "custom-field-dropdown-options-placeholder": "Tryk enter for at tilføje flere tilvalg",
+  "flow-interruptions": "%s afbrydelser",
+  "pomodoro-completed": "%s fuldført"
 }

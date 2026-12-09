@@ -2089,5 +2089,7 @@
   "custom-field-stringtemplate-separator": "Падзельнік (выкарыстоўвайце &#32; або &nbsp; для прабелу)",
   "custom-field-stringtemplate-context-hint": "Выкарыстоўвайце %{card.title}, %{board.title}, %{list.title} або %{swimlane.title}. Для параметра URL дадайце |urlencode да зменнай, напрыклад %{value|urlencode}.",
   "custom-field-dropdown-options": "Варыянты спіса",
-  "custom-field-dropdown-options-placeholder": "Націсніце Enter, каб дадаць больш варыянтаў"
+  "custom-field-dropdown-options-placeholder": "Націсніце Enter, каб дадаць больш варыянтаў",
+  "flow-interruptions": "%s перапынкаў",
+  "pomodoro-completed": "%s завершана"
 }

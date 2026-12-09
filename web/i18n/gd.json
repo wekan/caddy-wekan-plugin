@@ -2089,5 +2089,7 @@
   "custom-field-stringtemplate-separator": "Sgaradair (cleachd &#32; no &nbsp; airson beàrn)",
   "custom-field-stringtemplate-context-hint": "Cleachd %{card.title}, %{board.title}, %{list.title} no %{swimlane.title}. Cuir |urlencode ri caochladair airson paramadair URL, mar eisimpleir %{value|urlencode}.",
   "custom-field-dropdown-options": "Roghainnean Liosta",
-  "custom-field-dropdown-options-placeholder": "Brùth Enter gus barrachd roghainnean a chur ris"
+  "custom-field-dropdown-options-placeholder": "Brùth Enter gus barrachd roghainnean a chur ris",
+  "flow-interruptions": "%s briseadh",
+  "pomodoro-completed": "%s air an coileanadh"
 }

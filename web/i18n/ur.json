@@ -2089,5 +2089,7 @@
   "custom-field-stringtemplate-separator": "جداکار (خالی جگہ کے لیے &#32; یا &nbsp; استعمال کریں)",
   "custom-field-stringtemplate-context-hint": "%{card.title}، %{board.title}، %{list.title} یا %{swimlane.title} استعمال کریں۔ URL پیرامیٹر کے لیے متغیر میں |urlencode شامل کریں، مثلاً %{value|urlencode}۔",
   "custom-field-dropdown-options": "فہرست کے اختیارات",
-  "custom-field-dropdown-options-placeholder": "مزید اختیارات شامل کرنے کے لیے Enter دبائیں"
+  "custom-field-dropdown-options-placeholder": "مزید اختیارات شامل کرنے کے لیے Enter دبائیں",
+  "flow-interruptions": "%s رکاوٹیں",
+  "pomodoro-completed": "%s مکمل"
 }

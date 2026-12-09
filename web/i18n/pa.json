@@ -2089,5 +2089,7 @@
   "custom-field-stringtemplate-separator": "ਵਿਭਾਜਕ (ਇੱਕ ਸਪੇਸ ਲਈ &#32; ਜਾਂ &nbsp; ਦੀ ਵਰਤੋਂ ਕਰੋ)",
   "custom-field-stringtemplate-context-hint": "%{card.title}, %{board.title}, %{list.title} ਜਾਂ %{swimlane.title} ਵਰਤੋ। URL ਪੈਰਾਮੀਟਰ ਲਈ ਵੇਰੀਏਬਲ ਨਾਲ |urlencode ਜੋੜੋ, ਉਦਾਹਰਨ ਲਈ %{value|urlencode}.",
   "custom-field-dropdown-options": "ਸੂਚੀ ਵਿਕਲਪ",
-  "custom-field-dropdown-options-placeholder": "ਹੋਰ ਵਿਕਲਪ ਜੋੜਨ ਲਈ ਐਂਟਰ ਦਬਾਓ"
+  "custom-field-dropdown-options-placeholder": "ਹੋਰ ਵਿਕਲਪ ਜੋੜਨ ਲਈ ਐਂਟਰ ਦਬਾਓ",
+  "flow-interruptions": "%s ਰੁਕਾਵਟਾਂ",
+  "pomodoro-completed": "%s ਪੂਰੇ"
 }

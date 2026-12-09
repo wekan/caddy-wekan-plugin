@@ -2089,5 +2089,7 @@
   "custom-field-stringtemplate-separator": "分隔符（使用 &#32; 或 &nbsp; 表示空格）",
   "custom-field-stringtemplate-context-hint": "使用 %{card.title}、%{board.title}、%{list.title} 或 %{swimlane.title}。若要将变量用作 URL 参数，请加上 |urlencode，例如 %{value|urlencode}。",
   "custom-field-dropdown-options": "列表选项",
-  "custom-field-dropdown-options-placeholder": "按 Enter 添加更多选项"
+  "custom-field-dropdown-options-placeholder": "按 Enter 添加更多选项",
+  "flow-interruptions": "%s 次中断",
+  "pomodoro-completed": "已完成 %s 个"
 }

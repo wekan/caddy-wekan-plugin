@@ -2089,5 +2089,7 @@
   "custom-field-stringtemplate-separator": "Separador (utilitza &#32; or &nbsp; per a un espai)",
   "custom-field-stringtemplate-context-hint": "Erabili %{card.title}, %{board.title}, %{list.title} edo %{swimlane.title}. Gehitu |urlencode aldagai bati URL parametro baterako, adibidez %{value|urlencode}.",
   "custom-field-dropdown-options": "Zerrendaren aukerak",
-  "custom-field-dropdown-options-placeholder": "Sakatu Sartu aukera gehiago gehitzeko"
+  "custom-field-dropdown-options-placeholder": "Sakatu Sartu aukera gehiago gehitzeko",
+  "flow-interruptions": "%s etenaldi",
+  "pomodoro-completed": "%s osatuta"
 }

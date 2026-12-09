@@ -2089,5 +2089,7 @@
   "custom-field-stringtemplate-separator": "Gwahanydd (defnyddiwch &#32; neu &nbsp; ar gyfer gofod)",
   "custom-field-stringtemplate-context-hint": "Defnyddiwch %{card.title}, %{board.title}, %{list.title} neu %{swimlane.title}. Ychwanegwch |urlencode at newidyn ar gyfer paramedr URL, er enghraifft %{value|urlencode}.",
   "custom-field-dropdown-options": "Opsiynau Rhestr",
-  "custom-field-dropdown-options-placeholder": "Pwyswch enter i ychwanegu mwy o opsiynau"
+  "custom-field-dropdown-options-placeholder": "Pwyswch enter i ychwanegu mwy o opsiynau",
+  "flow-interruptions": "%s ymyriad",
+  "pomodoro-completed": "%s wedi'u cwblhau"
 }

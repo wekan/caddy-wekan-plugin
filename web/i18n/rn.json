@@ -2089,5 +2089,7 @@
   "custom-field-stringtemplate-separator": "Igitandukanya (koresha &#32; canke &nbsp; ku mwanya)",
   "custom-field-stringtemplate-context-hint": "Koresha %{card.title}, %{board.title}, %{list.title} canke %{swimlane.title}. Ongerako |urlencode ku kimenyetso gisubirira agaciro gahinduka kugira ngo gikoreshwe nk'iparametero ya URL, nk'akarorero %{value|urlencode}.",
   "custom-field-dropdown-options": "Amahitamwo y'urutonde",
-  "custom-field-dropdown-options-placeholder": "Kanda Enter kugira wongereko ayandi mahitamwo"
+  "custom-field-dropdown-options-placeholder": "Kanda Enter kugira wongereko ayandi mahitamwo",
+  "flow-interruptions": "%s ivyo gutangaza",
+  "pomodoro-completed": "%s vyarangiye"
 }

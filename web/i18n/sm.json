@@ -2089,5 +2089,7 @@
   "custom-field-stringtemplate-separator": "Tuueseese (faaaoga &#32; po o &nbsp; mo se avanoa)",
   "custom-field-stringtemplate-context-hint": "Faaaoga %{card.title}, %{board.title}, %{list.title} po o %{swimlane.title}. Faaopoopo |urlencode i se fesuiaiga e faaaogā e fai ma tapulaa URL, mo se faataitaiga %{value|urlencode}.",
   "custom-field-dropdown-options": "Filifiliga o le Lisi",
-  "custom-field-dropdown-options-placeholder": "Oomi le enter e faaopoopo nisi filifiliga"
+  "custom-field-dropdown-options-placeholder": "Oomi le enter e faaopoopo nisi filifiliga",
+  "flow-interruptions": "%s faalavelave",
+  "pomodoro-completed": "%s ua maeʻa"
 }

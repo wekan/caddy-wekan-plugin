@@ -423,20 +423,27 @@ type List struct {
 
 // Card is a document of the cards collection.
 type Card struct {
-	ID          string   `bson:"_id" json:"_id"`
-	Title       string   `bson:"title" json:"title"`
-	Description string   `bson:"description,omitempty" json:"description,omitempty"`
-	Kind        string   `bson:"cardKind,omitempty" json:"-"`
-	ParentID    string   `bson:"parentId,omitempty" json:"-"`
-	BoardID     string   `bson:"boardId" json:"boardId"`
-	ListID      string   `bson:"listId" json:"listId"`
-	SwimlaneID  string   `bson:"swimlaneId" json:"swimlaneId"`
-	UserID      string   `bson:"userId,omitempty" json:"userId,omitempty"`
-	Members     []string `bson:"members" json:"members"`
-	Assignees   []string `bson:"assignees" json:"assignees"`
-	LabelIDs    []string `bson:"labelIds" json:"labelIds"`
-	Sort        float64  `bson:"sort" json:"sort"`
-	Archived    bool     `bson:"archived" json:"archived"`
+	ID                                         string   `bson:"_id" json:"_id"`
+	Title                                      string   `bson:"title" json:"title"`
+	Description                                string   `bson:"description,omitempty" json:"description,omitempty"`
+	Kind                                       string   `bson:"cardKind,omitempty" json:"-"`
+	FlowStartAt                                any      `bson:"flowStartAt,omitempty" json:"-"`
+	FlowInterruptions                          any      `bson:"flowInterruptions,omitempty" json:"-"`
+	PomodoroStartAt                            any      `bson:"pomodoroStartAt,omitempty" json:"-"`
+	PomodoroPhase                              any      `bson:"pomodoroPhase,omitempty" json:"-"`
+	PomodoroCount                              any      `bson:"pomodoroCount,omitempty" json:"-"`
+	MinicardFlowActive, MinicardPomodoroActive bool     `bson:"-" json:"-"`
+	MinicardFlowCount, MinicardPomodoroCount   int      `bson:"-" json:"-"`
+	ParentID                                   string   `bson:"parentId,omitempty" json:"-"`
+	BoardID                                    string   `bson:"boardId" json:"boardId"`
+	ListID                                     string   `bson:"listId" json:"listId"`
+	SwimlaneID                                 string   `bson:"swimlaneId" json:"swimlaneId"`
+	UserID                                     string   `bson:"userId,omitempty" json:"userId,omitempty"`
+	Members                                    []string `bson:"members" json:"members"`
+	Assignees                                  []string `bson:"assignees" json:"assignees"`
+	LabelIDs                                   []string `bson:"labelIds" json:"labelIds"`
+	Sort                                       float64  `bson:"sort" json:"sort"`
+	Archived                                   bool     `bson:"archived" json:"archived"`
 	// DueComplete is WeKan's dueComplete: the card is marked as complete.
 	DueComplete bool      `bson:"dueComplete,omitempty" json:"dueComplete,omitempty"`
 	Type        string    `bson:"type,omitempty" json:"type,omitempty"`

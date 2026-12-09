@@ -2089,5 +2089,7 @@
   "custom-field-stringtemplate-separator": "Avskiljare (använd &#32; eller &nbsp; för mellanslag)",
   "custom-field-stringtemplate-context-hint": "Använd %{card.title}, %{board.title}, %{list.title} eller %{swimlane.title}. Lägg till |urlencode i en variabel för en URL-parameter, till exempel %{value|urlencode}.",
   "custom-field-dropdown-options": "Listalternativ",
-  "custom-field-dropdown-options-placeholder": "Tryck på enter för att lägga till fler alternativ"
+  "custom-field-dropdown-options-placeholder": "Tryck på enter för att lägga till fler alternativ",
+  "flow-interruptions": "%s avbrott",
+  "pomodoro-completed": "%s slutförda"
 }

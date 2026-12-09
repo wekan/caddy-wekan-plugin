@@ -2089,5 +2089,7 @@
   "custom-field-stringtemplate-separator": "Mal teila (gebön &#32; u &nbsp; pro spad)",
   "custom-field-stringtemplate-context-hint": "Gebolöd %{card.title}, %{board.title}, %{list.title} u %{swimlane.title}. Lüükolöd |urlencode male pro völad votovik ad sedön völadi medü URL, samo %{value|urlencode}.",
   "custom-field-dropdown-options": "Väls liseda",
-  "custom-field-dropdown-options-placeholder": "Gebön klavi: Enter ad lüükön välis pluik"
+  "custom-field-dropdown-options-placeholder": "Gebön klavi: Enter ad lüükön välis pluik",
+  "flow-interruptions": "rops %s",
+  "pomodoro-completed": "%s pefinüköls"
 }

@@ -2089,5 +2089,7 @@
   "custom-field-stringtemplate-separator": "Mai raba (yi amfani da &#32; ko &nbsp; don sarari)",
   "custom-field-stringtemplate-context-hint": "Yi amfani da %{card.title}, %{board.title}, %{list.title} ko %{swimlane.title}. Ƙara |urlencode ga mai sauyawa don siga ta URL, misali %{value|urlencode}.",
   "custom-field-dropdown-options": "Zaɓuɓɓukan jeri",
-  "custom-field-dropdown-options-placeholder": "Danna enter don ƙara ƙarin zaɓuɓɓuka"
+  "custom-field-dropdown-options-placeholder": "Danna enter don ƙara ƙarin zaɓuɓɓuka",
+  "flow-interruptions": "%s katsewa",
+  "pomodoro-completed": "%s an gama"
 }

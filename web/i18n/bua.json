@@ -2089,5 +2089,7 @@
   "custom-field-stringtemplate-separator": "Илгагша (зайда &#32; гү, али &nbsp; хэрэглэнэ)",
   "custom-field-stringtemplate-context-hint": "%{card.title}, %{board.title}, %{list.title} гү, али %{swimlane.title} хэрэглэгты. URL параметртэ хэрэглэхын тула хубилдаг удхын тэмдэгтэ |urlencode нэмэгты, жэшээнь %{value|urlencode}.",
   "custom-field-dropdown-options": "Жагсаалтын шэлэлтэнүүд",
-  "custom-field-dropdown-options-placeholder": "Ондоо шэлэлтэнүүдые нэмэхын тула Enter дарагты"
+  "custom-field-dropdown-options-placeholder": "Ондоо шэлэлтэнүүдые нэмэхын тула Enter дарагты",
+  "flow-interruptions": "%s тасалдал",
+  "pomodoro-completed": "%s дүүрэн"
 }

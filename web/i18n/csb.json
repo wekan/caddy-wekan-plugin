@@ -2089,5 +2089,7 @@
   "custom-field-stringtemplate-separator": "Rozdzélnik (ùżëjë &#32; abò &nbsp; dlô spacji)",
   "custom-field-stringtemplate-context-hint": "Ùżëjë %{card.title}, %{board.title}, %{list.title} abò %{swimlane.title}. Dodôj |urlencode do zmienny dlô parametru URL, na przëmiôr %{value|urlencode}.",
   "custom-field-dropdown-options": "Opcje lëstë",
-  "custom-field-dropdown-options-placeholder": "Nacësni Enter, żebë dodac wicy òpcjów"
+  "custom-field-dropdown-options-placeholder": "Nacësni Enter, żebë dodac wicy òpcjów",
+  "flow-interruptions": "%s pòprzeriwaniów",
+  "pomodoro-completed": "%s zrobionëch"
 }

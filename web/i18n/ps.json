@@ -2089,5 +2089,7 @@
   "custom-field-stringtemplate-separator": "بېلوونکی (د تشې لپاره &#32; يا &nbsp; وکاروئ)",
   "custom-field-stringtemplate-context-hint": "%{card.title}، %{board.title}، %{list.title} يا %{swimlane.title} وکاروئ. د URL پاراميټر لپاره متغير ته |urlencode ورزیات کړئ، لکه %{value|urlencode}.",
   "custom-field-dropdown-options": "د لړليک غوراوي",
-  "custom-field-dropdown-options-placeholder": "د نورو غوراوي زياتولو لپاره enter کېکاږئ"
+  "custom-field-dropdown-options-placeholder": "د نورو غوراوي زياتولو لپاره enter کېکاږئ",
+  "flow-interruptions": "%s ځنډونه",
+  "pomodoro-completed": "%s بشپړ شو"
 }

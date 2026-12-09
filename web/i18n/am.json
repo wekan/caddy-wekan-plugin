@@ -2089,5 +2089,7 @@
   "custom-field-stringtemplate-separator": "መለያያ (ለባዶ ቦታ &#32; ወይም &nbsp; ይጠቀሙ)",
   "custom-field-stringtemplate-context-hint": "%{card.title}፣ %{board.title}፣ %{list.title} ወይም %{swimlane.title} ይጠቀሙ። ለURL መለኪያ በተለዋዋጭ ላይ |urlencode ይጨምሩ፣ ለምሳሌ %{value|urlencode}።",
   "custom-field-dropdown-options": "የዝርዝር አማራጮች",
-  "custom-field-dropdown-options-placeholder": "ተጨማሪ አማራጮችን ለመጨመር Enter ይጫኑ"
+  "custom-field-dropdown-options-placeholder": "ተጨማሪ አማራጮችን ለመጨመር Enter ይጫኑ",
+  "flow-interruptions": "%s መቆራረጦች",
+  "pomodoro-completed": "%s ተጠናቅቋል"
 }

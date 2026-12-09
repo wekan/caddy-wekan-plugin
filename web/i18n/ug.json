@@ -2089,5 +2089,7 @@
   "custom-field-stringtemplate-separator": "ئايرىغۇچ (بوشلۇق ئۈچۈن & # 32; ياكى & nbsp; ئىشلىتىڭ)",
   "custom-field-stringtemplate-context-hint": "%{card.title}، %{board.title}، %{list.title} ياكى %{swimlane.title} نى ئىشلىتىڭ. URL پارامېتىرى ئۈچۈن ئۆزگەرگۈچىگە |urlencode قوشۇڭ، مەسىلەن %{value|urlencode}.",
   "custom-field-dropdown-options": "تىزىملىك ​​تاللانمىلىرى",
-  "custom-field-dropdown-options-placeholder": "تېخىمۇ كۆپ تاللاشلارنى قوشۇش ئۈچۈن Enter نى بېسىڭ"
+  "custom-field-dropdown-options-placeholder": "تېخىمۇ كۆپ تاللاشلارنى قوشۇش ئۈچۈن Enter نى بېسىڭ",
+  "flow-interruptions": "%s توسالغۇ",
+  "pomodoro-completed": "%s تاماملاندى"
 }

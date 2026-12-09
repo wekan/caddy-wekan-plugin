@@ -2089,5 +2089,7 @@
   "custom-field-stringtemplate-separator": "Бөлгіш (бос орын үшін &#32; немесе &nbsp; пайдаланыңыз)",
   "custom-field-stringtemplate-context-hint": "%{card.title}, %{board.title}, %{list.title} немесе %{swimlane.title} пайдаланыңыз. URL параметрі үшін айнымалыға |urlencode қосыңыз, мысалы %{value|urlencode}.",
   "custom-field-dropdown-options": "Тізім параметрлері",
-  "custom-field-dropdown-options-placeholder": "Қосымша параметрлер қосу үшін Enter пернесін басыңыз"
+  "custom-field-dropdown-options-placeholder": "Қосымша параметрлер қосу үшін Enter пернесін басыңыз",
+  "flow-interruptions": "%s үзіліс",
+  "pomodoro-completed": "%s аяқталды"
 }

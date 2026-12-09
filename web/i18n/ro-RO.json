@@ -2089,5 +2089,7 @@
   "custom-field-stringtemplate-separator": "Separator (folosiți &#32; sau &nbsp; pentru un spațiu)",
   "custom-field-stringtemplate-context-hint": "Folosiți %{card.title}, %{board.title}, %{list.title} sau %{swimlane.title}. Adăugați |urlencode la o variabilă pentru un parametru URL, de exemplu %{value|urlencode}.",
   "custom-field-dropdown-options": "Opțiuni listă",
-  "custom-field-dropdown-options-placeholder": "Apăsați Enter pentru a adăuga alte opțiuni"
+  "custom-field-dropdown-options-placeholder": "Apăsați Enter pentru a adăuga alte opțiuni",
+  "flow-interruptions": "%s întreruperi",
+  "pomodoro-completed": "%s finalizate"
 }

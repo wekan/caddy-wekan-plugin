@@ -2089,5 +2089,7 @@
   "custom-field-stringtemplate-separator": "Separator (boşluq üçün &#32; və ya &nbsp; istifadə edin)",
   "custom-field-stringtemplate-context-hint": "%{card.title}, %{board.title}, %{list.title} və ya %{swimlane.title} istifadə edin. URL parametri üçün dəyişənə |urlencode əlavə edin, məsələn, %{value|urlencode}.",
   "custom-field-dropdown-options": "Siyahı Seçimləri",
-  "custom-field-dropdown-options-placeholder": "Daha çox seçim əlavə etmək üçün enter düyməsini basın"
+  "custom-field-dropdown-options-placeholder": "Daha çox seçim əlavə etmək üçün enter düyməsini basın",
+  "flow-interruptions": "%s fasilə",
+  "pomodoro-completed": "%s tamamlandı"
 }

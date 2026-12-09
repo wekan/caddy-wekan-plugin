@@ -2089,5 +2089,7 @@
   "custom-field-stringtemplate-separator": "विभाजक (जागेसाठी &#32; किंवा &nbsp; वापरा)",
   "custom-field-stringtemplate-context-hint": "%{card.title}, %{board.title}, %{list.title} किंवा %{swimlane.title} वापरा. URL पॅरामीटरसाठी चलाला |urlencode जोडा, उदाहरणार्थ %{value|urlencode}.",
   "custom-field-dropdown-options": "यादी पर्याय",
-  "custom-field-dropdown-options-placeholder": "अधिक पर्याय जोडण्यासाठी एंटर दाबा"
+  "custom-field-dropdown-options-placeholder": "अधिक पर्याय जोडण्यासाठी एंटर दाबा",
+  "flow-interruptions": "%s व्यत्यय",
+  "pomodoro-completed": "%s पूर्ण"
 }

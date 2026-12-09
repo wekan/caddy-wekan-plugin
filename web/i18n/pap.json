@@ -2089,5 +2089,7 @@
   "custom-field-stringtemplate-separator": "Separador (usa &#32; òf &nbsp; pa un espasio)",
   "custom-field-stringtemplate-context-hint": "Usa %{card.title}, %{board.title}, %{list.title} òf %{swimlane.title}. Agregá |urlencode na un variabel pa un parámetro di URL, por ehèmpel %{value|urlencode}.",
   "custom-field-dropdown-options": "Opshonnan di listas",
-  "custom-field-dropdown-options-placeholder": "Pulsa Intro pa agregá mas opshonnan"
+  "custom-field-dropdown-options-placeholder": "Pulsa Intro pa agregá mas opshonnan",
+  "flow-interruptions": "%s interupshon",
+  "pomodoro-completed": "%s kompletá"
 }

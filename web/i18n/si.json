@@ -2089,5 +2089,7 @@
   "custom-field-stringtemplate-separator": "වෙන්කාරකය (හිස්තැනක් සඳහා &#32; හෝ &nbsp; භාවිත කරන්න)",
   "custom-field-stringtemplate-context-hint": "%{card.title}, %{board.title}, %{list.title} හෝ %{swimlane.title} භාවිත කරන්න. URL පරාමිතියක් සඳහා විචල්‍යයට |urlencode එක් කරන්න, උදාහරණයක් ලෙස %{value|urlencode}.",
   "custom-field-dropdown-options": "ලැයිස්තු විකල්ප",
-  "custom-field-dropdown-options-placeholder": "තවත් විකල්ප එක් කිරීමට enter ඔබන්න"
+  "custom-field-dropdown-options-placeholder": "තවත් විකල්ප එක් කිරීමට enter ඔබන්න",
+  "flow-interruptions": "%s බාධා",
+  "pomodoro-completed": "%s සම්පූර්ණයි"
 }

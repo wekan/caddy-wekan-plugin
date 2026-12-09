@@ -2089,5 +2089,7 @@
   "custom-field-stringtemplate-separator": "Kala-saaraha (u adeegso &#32; ama &nbsp; meel bannaan)",
   "custom-field-stringtemplate-context-hint": "Adeegso %{card.title}, %{board.title}, %{list.title} ama %{swimlane.title}. Ku dar |urlencode doorsoome si loogu isticmaalo halbeeg URL ah, tusaale ahaan %{value|urlencode}.",
   "custom-field-dropdown-options": "Doorashooyinka Liiska",
-  "custom-field-dropdown-options-placeholder": "Riix Enter si aad doorashooyin kale ugu darto"
+  "custom-field-dropdown-options-placeholder": "Riix Enter si aad doorashooyin kale ugu darto",
+  "flow-interruptions": "%s carqalado",
+  "pomodoro-completed": "%s dhammaaday"
 }

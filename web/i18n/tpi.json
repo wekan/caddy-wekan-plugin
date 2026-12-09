@@ -2089,5 +2089,7 @@
   "custom-field-stringtemplate-separator": "Mak bilong brukim (yusim &#32; o &nbsp; bilong wanpela spes)",
   "custom-field-stringtemplate-context-hint": "Yusim %{card.title}, %{board.title}, %{list.title} o %{swimlane.title}. Putim |urlencode long wanpela mak bilong veliu i save senis bilong mekim paramita bilong URL, olsem %{value|urlencode}.",
   "custom-field-dropdown-options": "Ol samting bilong makim long lis",
-  "custom-field-dropdown-options-placeholder": "Presim Enter bilong putim ol arapela samting bilong makim"
+  "custom-field-dropdown-options-placeholder": "Presim Enter bilong putim ol arapela samting bilong makim",
+  "flow-interruptions": "%s bagarap",
+  "pomodoro-completed": "%s i pinis"
 }

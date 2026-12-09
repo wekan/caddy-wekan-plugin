@@ -2089,5 +2089,7 @@
   "custom-field-stringtemplate-separator": "Samting we i seraotem (yusum &#32; o &nbsp; blong wan spes)",
   "custom-field-stringtemplate-context-hint": "Yusum %{card.title}, %{board.title}, %{list.title} o %{swimlane.title}. Adem |urlencode long wan mak blong valiu we i save jenis blong mekem wan paramita blong URL, olsem %{value|urlencode}.",
   "custom-field-dropdown-options": "Ol Jois blong Lis",
-  "custom-field-dropdown-options-placeholder": "Presem Enta blong adem moa jois"
+  "custom-field-dropdown-options-placeholder": "Presem Enta blong adem moa jois",
+  "flow-interruptions": "%s samting we i spolem wok",
+  "pomodoro-completed": "%s i finis"
 }

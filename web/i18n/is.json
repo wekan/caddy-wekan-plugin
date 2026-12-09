@@ -2089,5 +2089,7 @@
   "custom-field-stringtemplate-separator": "Aðgreinir (notaðu &#32; eða &nbsp; fyrir bil)",
   "custom-field-stringtemplate-context-hint": "Notaðu %{card.title}, %{board.title}, %{list.title} eða %{swimlane.title}. Bættu |urlencode við breytu fyrir vefslóðarbreytu, til dæmis %{value|urlencode}.",
   "custom-field-dropdown-options": "Valkostir lista",
-  "custom-field-dropdown-options-placeholder": "Ýttu á Enter til að bæta við fleiri valkostum"
+  "custom-field-dropdown-options-placeholder": "Ýttu á Enter til að bæta við fleiri valkostum",
+  "flow-interruptions": "%s truflanir",
+  "pomodoro-completed": "%s lokið"
 }

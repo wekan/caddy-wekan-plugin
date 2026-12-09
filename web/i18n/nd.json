@@ -2089,5 +2089,7 @@
   "custom-field-stringtemplate-separator": "Isihlukanisi (sebenzisa &#32; loba &nbsp; ukuze ufake isikhala)",
   "custom-field-stringtemplate-context-hint": "Sebenzisa %{card.title}, %{board.title}, %{list.title} kumbe %{swimlane.title}. Faka |urlencode kokuguquguqukayo ukuze kusetshenziswe njengepharamitha ye-URL, isibonelo %{value|urlencode}.",
   "custom-field-dropdown-options": "Okukhethwa kuluhlu",
-  "custom-field-dropdown-options-placeholder": "Cindezela u-Enter ukuze wengeze okunye okukhethwayo"
+  "custom-field-dropdown-options-placeholder": "Cindezela u-Enter ukuze wengeze okunye okukhethwayo",
+  "flow-interruptions": "%s ukuphazamiseka",
+  "pomodoro-completed": "%s kuqediwe"
 }

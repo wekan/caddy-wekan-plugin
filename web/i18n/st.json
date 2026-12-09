@@ -2089,5 +2089,7 @@
   "custom-field-stringtemplate-separator": "Searohanyi (sebedisa &#32; kapa &nbsp; bakeng sa sekgeo)",
   "custom-field-stringtemplate-context-hint": "Sebedisa %{card.title}, %{board.title}, %{list.title} kapa %{swimlane.title}. Kenya |urlencode letshwaong le emelang boleng bo fetohang bakeng sa paramethara ya URL, mohlala %{value|urlencode}.",
   "custom-field-dropdown-options": "Dikgetho tsa lenane",
-  "custom-field-dropdown-options-placeholder": "Tobetsa enter ho eketsa dikgetho tse ding"
+  "custom-field-dropdown-options-placeholder": "Tobetsa enter ho eketsa dikgetho tse ding",
+  "flow-interruptions": "%s litšitiso",
+  "pomodoro-completed": "%s e phethiloeng"
 }

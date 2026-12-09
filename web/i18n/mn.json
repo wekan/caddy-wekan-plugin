@@ -2089,5 +2089,7 @@
   "custom-field-stringtemplate-separator": "Тусгаарлагч (зай оруулахдаа &#32; эсвэл &nbsp; ашиглана уу)",
   "custom-field-stringtemplate-context-hint": "%{card.title}, %{board.title}, %{list.title} эсвэл %{swimlane.title} ашиглана уу. URL параметрт оруулах хувьсагчид |urlencode нэмнэ үү. Жишээ: %{value|urlencode}.",
   "custom-field-dropdown-options": "Жагсаалтын сонголтууд",
-  "custom-field-dropdown-options-placeholder": "Нэмэлт сонголт нэмэхийн тулд Enter дарна уу"
+  "custom-field-dropdown-options-placeholder": "Нэмэлт сонголт нэмэхийн тулд Enter дарна уу",
+  "flow-interruptions": "%s тасалдал",
+  "pomodoro-completed": "%s дууссан"
 }

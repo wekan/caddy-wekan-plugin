@@ -2089,5 +2089,7 @@
   "custom-field-stringtemplate-separator": "Separatur (uża &#32; jew &nbsp; għal spazju)",
   "custom-field-stringtemplate-context-hint": "Uża %{card.title}, %{board.title}, %{list.title} jew %{swimlane.title}. Żid |urlencode ma’ varjabbli għal parametru ta’ URL, pereżempju %{value|urlencode}.",
   "custom-field-dropdown-options": "Lista Options",
-  "custom-field-dropdown-options-placeholder": "Agħfas enter biex iżżid aktar għażliet"
+  "custom-field-dropdown-options-placeholder": "Agħfas enter biex iżżid aktar għażliet",
+  "flow-interruptions": "%s interruzzjonijiet",
+  "pomodoro-completed": "%s lesti"
 }

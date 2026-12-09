@@ -2089,5 +2089,7 @@
   "custom-field-stringtemplate-separator": "Dấu phân cách (sử dụng &#32; hoặc &nbsp; cho một khoảng trắng)",
   "custom-field-stringtemplate-context-hint": "Dùng %{card.title}, %{board.title}, %{list.title} hoặc %{swimlane.title}. Thêm |urlencode vào biến để dùng làm tham số URL, ví dụ %{value|urlencode}.",
   "custom-field-dropdown-options": "Tùy chọn danh sách",
-  "custom-field-dropdown-options-placeholder": "Nhấn enter để thêm các tùy chọn khác"
+  "custom-field-dropdown-options-placeholder": "Nhấn enter để thêm các tùy chọn khác",
+  "flow-interruptions": "%s lần gián đoạn",
+  "pomodoro-completed": "%s đã hoàn thành"
 }

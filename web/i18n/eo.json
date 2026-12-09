@@ -2089,5 +2089,7 @@
   "custom-field-stringtemplate-separator": "Apartigilo (uzu &#32; aŭ &nbsp; por spaco)",
   "custom-field-stringtemplate-context-hint": "Uzu %{card.title}, %{board.title}, %{list.title} aŭ %{swimlane.title}. Aldonu |urlencode al variablo por URL-parametro, ekzemple %{value|urlencode}.",
   "custom-field-dropdown-options": "Opcioj de listo",
-  "custom-field-dropdown-options-placeholder": "Premu la klavon Enter por aldoni pliajn opciojn"
+  "custom-field-dropdown-options-placeholder": "Premu la klavon Enter por aldoni pliajn opciojn",
+  "flow-interruptions": "%s interrompoj",
+  "pomodoro-completed": "%s kompletigitaj"
 }

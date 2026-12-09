@@ -2089,5 +2089,7 @@
   "custom-field-stringtemplate-separator": "Уйӑрӑҫ (пушӑ вырӑн валли &#32; е &nbsp; усӑ курӑр)",
   "custom-field-stringtemplate-context-hint": "%{card.title}, %{board.title}, %{list.title} е %{swimlane.title} усӑ курӑр. URL параметрӗ валли улшӑнакан пӗлтерӗш паллине |urlencode хушӑр, тӗслӗхрен %{value|urlencode}.",
   "custom-field-dropdown-options": "Список суйлавӗсем",
-  "custom-field-dropdown-options-placeholder": "Ытти суйлавсене хушма Enter пусӑр"
+  "custom-field-dropdown-options-placeholder": "Ытти суйлавсене хушма Enter пусӑр",
+  "flow-interruptions": "%s татăлу",
+  "pomodoro-completed": "%s пӗтнӗ"
 }
