@@ -18,7 +18,7 @@ import (
 var minicardPartOf = map[string]string{
 	"scrumSprint": "scrum", "scrumPastSprints": "scrum", "scrumRelease": "scrum", "scrumAcceptanceCriteria": "scrum",
 	"scrumBacklogRank": "scrum", "scrumIssueType": "issueType",
-	"receivedDate": "dates", "startDate": "dates", "dueDate": "dates", "endDate": "dates", "atRisk": "dates",
+	"receivedDate": "dates", "startDate": "dates", "dueDate": "dates", "endDate": "dates", "atRisk": "dates", "forecast": "dates",
 	"showLists": "showLists", "swimlaneName": "swimlaneName", "customFields": "customFields", "labels": "labels", "location": "location", "assignee": "assignee", "members": "members", "requestedBy": "requestedBy", "assignedBy": "assignedBy",
 	"spentTime": "spentTime", "flowtime": "flowtime", "pomodoro": "pomodoro", "textNotes": "textNotes", "attachments": "attachments", "attachmentCount": "attachmentCount", "creator": "creator", "dependencies": "dependencies", "cardSortingByNumber": "cardSortingByNumber", "subtasks": "subtasks", "checklists": "checklists", "checklistCount": "checklistCount", "stickers": "stickers", "poker": "poker", "vote": "vote", "commentCount": "commentCount", "comments": "comments", "activities": "activities", "descriptionText": "descriptionBadge",
 }
@@ -66,11 +66,12 @@ func (l *fieldLayout) sectionByKey(key string) *cardSection {
 type minicardDate struct {
 	Kind, Icon, Title, Text, ISO, DefaultTime, PopupTitle string
 	Risk                                                  []minicardRiskReason
+	ForecastP50                                           string
 }
 
 // minicardDatesOf are the card's dates the board shows on minicards, in the
 // minicard's field order.
-func minicardDatesOf(board bson.M, c *Card, dateFormat string, risk []minicardRiskReason) []minicardDate {
+func minicardDatesOf(board bson.M, c *Card, dateFormat string, risk []minicardRiskReason, forecast cardForecast) []minicardDate {
 	if dateFormat == "" {
 		dateFormat = "YYYY-MM-DD"
 	}
@@ -83,6 +84,10 @@ func minicardDatesOf(board bson.M, c *Card, dateFormat string, risk []minicardRi
 	for _, f := range sideFieldOrder(board, "minicard") {
 		if f == "atRisk" && len(risk) != 0 && boardFlag(board, "allowsAtRiskOnMinicard", true) {
 			out = append(out, minicardDate{Risk: risk})
+			continue
+		}
+		if f == "forecast" && !forecast.p85.IsZero() {
+			out = append(out, minicardDate{ForecastP50: formatDateByUserPreference(forecast.p50, dateFormat, false, ""), Text: formatDateByUserPreference(forecast.p85, dateFormat, false, "")})
 			continue
 		}
 		k, ok := kinds[f]

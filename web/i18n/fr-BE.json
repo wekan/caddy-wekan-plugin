@@ -1,4 +1,5 @@
 {
+  "forecast-done": "50 % d'ici le __p50__, 85 % d'ici le __p85__",
   "stop": "Arrêter",
   "at-risk-reason-overdue": "en retard",
   "at-risk-reason-due-soon": "échéance dans deux jours avec moins de la moitié de sa checklist faite",

@@ -1,4 +1,5 @@
 {
+  "forecast-done": "50 % senest __p50__, 85 % senest __p85__",
   "stop": "Stop",
   "at-risk-reason-overdue": "forfalden",
   "at-risk-reason-due-soon": "forfalder inden for to dage med mindre end halvdelen af tjeklisten gjort",

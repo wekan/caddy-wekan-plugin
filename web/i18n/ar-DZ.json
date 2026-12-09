@@ -1,4 +1,5 @@
 {
+  "forecast-done": "50 % بحلول __p50__، 85 % بحلول __p85__",
   "stop": "إيقاف",
   "at-risk-reason-overdue": "متأخرة",
   "at-risk-reason-due-soon": "مستحقة خلال يومين وأقل من نصف قائمة التحقق منجز",

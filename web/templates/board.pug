@@ -1776,6 +1776,11 @@
                                       .badge.badge-state-image-only.minicard-at-risk.js-minicard-at-risk(title="{{riskText $.L .Risk}}")
                                         span.badge-icon
                                           i.fa.fa-exclamation-triangle(aria-hidden="true")
+                                    else if .ForecastP50
+                                      .badge.minicard-forecast.js-minicard-forecast(title="{{forecastText $.L .ForecastP50 .Text}}")
+                                        span.badge-icon
+                                          i.fa.fa-line-chart(aria-hidden="true")
+                                        span.badge-text {{.Text}}
                                     else if $.CanSetBoardDates
                                       a.badge.js-edit-date(href="#", class="minicard-date minicard-date-{{.Kind}} date {{.Kind}}-date js-{{.Kind}}-date", title="{{t $.L .Title}}", data-url="/b/{{$.Board.ID}}/cards/{{$c.ID}}/dates/{{.Kind}}", data-date="{{.ISO}}", data-default-time="{{.DefaultTime}}", data-title="{{t $.L .PopupTitle}}")
                                         i.fa(class="{{.Icon}}")

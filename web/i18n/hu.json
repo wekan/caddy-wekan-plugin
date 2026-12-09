@@ -1,4 +1,5 @@
 {
+  "forecast-done": "50 % eddig: __p50__, 85 % eddig: __p85__",
   "stop": "Leállítás",
   "at-risk-reason-overdue": "késésben",
   "at-risk-reason-due-soon": "két napon belül esedékes, és az ellenőrzőlista kevesebb mint fele kész",

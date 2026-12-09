@@ -1,4 +1,5 @@
 {
+  "forecast-done": "__p50__까지 50 %, __p85__까지 85 %",
   "stop": "중지",
   "at-risk-reason-overdue": "기한 지남",
   "at-risk-reason-due-soon": "2일 이내 마감인데 체크리스트가 절반도 완료되지 않음",

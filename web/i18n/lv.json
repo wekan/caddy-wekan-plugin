@@ -1,4 +1,5 @@
 {
+  "forecast-done": "50 % līdz __p50__, 85 % līdz __p85__",
   "stop": "Apturēt",
   "at-risk-reason-overdue": "nokavēta",
   "at-risk-reason-due-soon": "termiņš divu dienu laikā un izdarīts mazāk nekā puse kontrolsaraksta",

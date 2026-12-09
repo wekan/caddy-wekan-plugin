@@ -194,7 +194,7 @@ var minicardLayout = fieldLayout{
 	Head: []string{"dueComplete", "cardNumber", "cover"},
 	Sections: []cardSection{
 		{Key: "scrum", Fields: []string{"scrumSprint", "scrumPastSprints", "scrumRelease", "scrumAcceptanceCriteria", "scrumBacklogRank", "scrumIssueType"}},
-		{Key: "date", Fields: []string{"receivedDate", "startDate", "dueDate", "atRisk", "endDate"}},
+		{Key: "date", Fields: []string{"receivedDate", "startDate", "dueDate", "atRisk", "forecast", "endDate"}},
 		{Key: "time", Fields: []string{"spentTime", "flowtime", "pomodoro"}},
 		{Key: "labels", Fields: []string{"labels", "stickers", "location"}},
 		{Key: "customFields", Fields: []string{"customFields"}},

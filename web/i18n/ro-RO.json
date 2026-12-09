@@ -1,4 +1,5 @@
 {
+  "forecast-done": "50 % până pe __p50__, 85 % până pe __p85__",
   "stop": "Oprește",
   "at-risk-reason-overdue": "restant",
   "at-risk-reason-due-soon": "scadent în două zile cu mai puțin de jumătate din listă făcută",

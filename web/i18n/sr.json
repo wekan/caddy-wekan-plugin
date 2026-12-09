@@ -1,4 +1,5 @@
 {
+  "forecast-done": "50 % до __p50__, 85 % до __p85__",
   "stop": "Заустави",
   "at-risk-reason-overdue": "касни",
   "at-risk-reason-due-soon": "рок за два дана, а урађено је мање од пола контролне листе",

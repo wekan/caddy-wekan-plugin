@@ -176,9 +176,10 @@ var funcs = template.FuncMap{
 	"isoDateWeek": isoDateWeek,
 	"memberName":  func(u *User) string { return u.Name() },
 	// avatarURL is WeKan's avatarDisplayUrl, for a stored profile.avatarUrl.
-	"avatarURL": avatarDisplayURL,
-	"t":         tr,
-	"riskText":  riskText,
+	"avatarURL":    avatarDisplayURL,
+	"t":            tr,
+	"riskText":     riskText,
+	"forecastText": forecastText,
 	// tv is t with WeKan's __name__ placeholders filled: tv lang key name value ...
 	"tv": trVars,
 	// viewer is WeKan's +viewer: a text written in Markdown, shown safely.

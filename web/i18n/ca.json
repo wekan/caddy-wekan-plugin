@@ -1,4 +1,5 @@
 {
+  "forecast-done": "50 % per al __p50__, 85 % per al __p85__",
   "stop": "Atura",
   "at-risk-reason-overdue": "vençuda",
   "at-risk-reason-due-soon": "venç en dos dies amb menys de la meitat de la llista de comprovació feta",

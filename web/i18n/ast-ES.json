@@ -1,4 +1,5 @@
 {
+  "forecast-done": "50 % para el __p50__, 85 % para el __p85__",
   "stop": "Parar",
   "at-risk-reason-overdue": "vencida",
   "at-risk-reason-due-soon": "vence en dos días con menos de la mitad de su lista de verificación hecha",
