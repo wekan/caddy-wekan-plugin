@@ -265,6 +265,39 @@ func TestHistoryViewMoveReason(t *testing.T) {
 	}
 }
 
+func TestHistoryViewCompoundRuleSummary(t *testing.T) {
+	previous := map[string]any{
+		"rule":          map[string]any{"title": "Send updates"},
+		"trigger":       map[string]any{"desc": "Card moved"},
+		"extraTriggers": []any{map[string]any{"activityType": "cardCreated"}},
+		"action":        map[string]any{"desc": "Add label"},
+		"extraActions":  []any{map[string]any{"actionType": "sendEmail"}},
+	}
+	current := map[string]any{"rule": nil}
+	row := map[string]any{"entityType": "rule", "previousContent": previous, "newContent": current}
+	want := "Send updates — Card moved — cardCreated — Add label — sendEmail — " + tr("en", "history-change-removed")
+	if got := historySummary("en", row, current); got != want {
+		t.Fatalf("compound rule summary = %q, want %q", got, want)
+	}
+}
+
+func TestHistoryViewRemovedScrumRecordSummary(t *testing.T) {
+	previous := map[string]any{"records": []any{
+		map[string]any{"type": "release", "id": "shared", "document": map[string]any{"name": "First release"}},
+		map[string]any{"type": "sprint", "id": "shared", "document": map[string]any{"name": "First sprint"}},
+	}}
+	current := map[string]any{"records": []any{
+		map[string]any{"type": "sprint", "id": "shared", "document": nil},
+		map[string]any{"type": "event", "id": "missing", "document": nil},
+	}}
+	row := map[string]any{"entityType": "scrum", "previousContent": previous, "newContent": current}
+	removed := tr("en", "history-change-removed")
+	want := "First sprint — " + removed + "; missing — " + removed
+	if got := historySummary("en", row, current); got != want {
+		t.Fatalf("removed Scrum records = %q, want %q", got, want)
+	}
+}
+
 func TestHistoryViewDocumentSummary(t *testing.T) {
 	for _, tc := range []struct {
 		content map[string]any

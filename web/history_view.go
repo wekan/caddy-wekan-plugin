@@ -103,12 +103,28 @@ func historySummary(lang string, row, content map[string]any) string {
 	// A Scrum row: each record's name (or id), state and Scrum metadata.
 	if docString(row, "entityType") == "scrum" {
 		var parts []string
+		previous, _ := row["previousContent"].(map[string]any)
+		previousRecords, _ := previous["records"].([]any)
+		previousNames := make(map[[2]string]string)
+		for _, record := range previousRecords {
+			entry, _ := record.(map[string]any)
+			snapshot, _ := entry["document"].(map[string]any)
+			if id, kind := docString(entry, "id"), docString(entry, "type"); id != "" && kind != "" {
+				previousNames[[2]string{kind, id}] = docString(snapshot, "name")
+			}
+		}
 		recs, _ := content["records"].([]any)
 		for _, x := range recs {
 			e, _ := x.(map[string]any)
 			doc, _ := e["document"].(map[string]any)
 			if doc == nil {
-				parts = append(parts, tr(lang, "history-change-removed"))
+				id, kind := docString(e, "id"), docString(e, "type")
+				name := orDefault(previousNames[[2]string{kind, id}], id)
+				removed := tr(lang, "history-change-removed")
+				if name != "" {
+					removed = name + " — " + removed
+				}
+				parts = append(parts, removed)
 				continue
 			}
 			var bits []string
@@ -136,8 +152,6 @@ func historySummary(lang string, row, content map[string]any) string {
 			state, _ = row["previousContent"].(map[string]any)
 		}
 		rule, _ := state["rule"].(map[string]any)
-		trig, _ := state["trigger"].(map[string]any)
-		act, _ := state["action"].(map[string]any)
 		key := msg("history-change-removed")
 		if content["rule"] != nil {
 			key = msg("r-rule-enabled")
@@ -146,12 +160,29 @@ func historySummary(lang string, row, content map[string]any) string {
 			}
 		}
 		var bits []string
-		for _, b := range []string{docString(rule, "title"), orDefault(docString(trig, "desc"), docString(trig, "activityType")),
-			orDefault(docString(act, "desc"), docString(act, "actionType")), tr(lang, key)} {
-			if b != "" {
-				bits = append(bits, b)
+		add := func(text string) {
+			if text != "" {
+				bits = append(bits, text)
 			}
 		}
+		addDescription := func(value any, typeKey string) {
+			document, _ := value.(map[string]any)
+			add(orDefault(docString(document, "desc"), docString(document, typeKey)))
+		}
+		add(docString(rule, "title"))
+		addDescription(state["trigger"], "activityType")
+		if extras, ok := state["extraTriggers"].([]any); ok {
+			for _, extra := range extras {
+				addDescription(extra, "activityType")
+			}
+		}
+		addDescription(state["action"], "actionType")
+		if extras, ok := state["extraActions"].([]any); ok {
+			for _, extra := range extras {
+				addDescription(extra, "actionType")
+			}
+		}
+		add(tr(lang, key))
 		return strings.Join(bits, " — ")
 	}
 	// An unset date has no new snapshot. The previous one identifies the field.
