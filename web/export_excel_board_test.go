@@ -1,7 +1,10 @@
 package web
 
 import (
+	"archive/zip"
+	"bytes"
 	"context"
+	"image"
 	"io"
 	"net/http"
 	"os"
@@ -167,5 +170,76 @@ func TestExcelExportCard(t *testing.T) {
 	}
 	if code, _ := get(a); code != 200 {
 		t.Errorf("the admin: %d", code)
+	}
+}
+
+func TestExcelExportThumbnailAttachments(t *testing.T) {
+	w := newTestWeKan(t)
+	w.s.FilesDir = t.TempDir()
+	w.seedUser(t, "ann", "pw")
+	token := login(t, w, "ann")
+	board := newRESTBoard(t, w, token, "Pictures")
+	ctx := context.Background()
+	if err := os.MkdirAll(w.s.attachmentsDir(), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	for i, fixture := range []struct {
+		name, mediaType, scope string
+		data                   []byte
+	}{
+		{"alpha.pam", "image/x-portable-arbitrarymap", board.ID, []byte(pamSample)},
+		{"sample.WBMP", "", board.ID, []byte{0, 0, 2, 1, 128}},
+		{"broken.pam", "image/x-portable-arbitrarymap", board.ID, []byte("P7\nWIDTH 2\n")},
+		{"foreign.pam", "image/x-portable-arbitrarymap", "foreign", []byte(pamSample)},
+	} {
+		id := "previewAttach" + string(rune('0'+i))
+		if err := os.WriteFile(filepath.Join(w.s.attachmentsDir(), id), fixture.data, 0o600); err != nil {
+			t.Fatal(err)
+		}
+		if _, err := w.db.Collection("attachments").InsertOne(ctx, bson.M{
+			"_id": id, "name": fixture.name, "type": fixture.mediaType, "size": len(fixture.data),
+			"meta": bson.M{"boardId": fixture.scope, "cardId": board.Card},
+		}); err != nil {
+			t.Fatal(err)
+		}
+	}
+
+	base := w.srv.URL + "/api/boards/" + board.ID
+	for _, path := range []string{
+		base + "/exportExcel",
+		base + "/lists/" + board.List + "/cards/" + board.Card + "/exportExcel",
+	} {
+		req, err := http.NewRequest("GET", path+"?fields=card-details,attachments", nil)
+		if err != nil {
+			t.Fatal(err)
+		}
+		req.Header.Set("Authorization", "Bearer "+token)
+		res, err := testClient.Do(req)
+		if err != nil {
+			t.Fatal(err)
+		}
+		data, err := io.ReadAll(res.Body)
+		res.Body.Close()
+		if err != nil || res.StatusCode != 200 {
+			t.Fatalf("export %s: %d %v %s", path, res.StatusCode, err, data)
+		}
+		workbook, err := zip.NewReader(bytes.NewReader(data), int64(len(data)))
+		if err != nil {
+			t.Fatal(err)
+		}
+		formats := map[string]int{}
+		for _, file := range workbook.File {
+			if !strings.HasPrefix(file.Name, "xl/media/") {
+				continue
+			}
+			cfg, format, err := image.DecodeConfig(bytes.NewReader(mustUnzip(t, data, file.Name)))
+			if err != nil || cfg.Width != 2 || cfg.Height != 1 {
+				t.Fatalf("preview %s: %v %v", file.Name, cfg, err)
+			}
+			formats[format]++
+		}
+		if len(formats) != 2 || formats["png"] != 1 || formats["jpeg"] != 1 {
+			t.Fatalf("%s: want 1 PNG and 1 JPEG preview, got %v", path, formats)
+		}
 	}
 }

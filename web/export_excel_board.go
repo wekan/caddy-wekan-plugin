@@ -184,6 +184,36 @@ func utf16Encode(s string) []rune { return u16(s) }
 // excelEmbeddable is EMBEDDABLE_IMAGE_MIME.
 var excelEmbeddable = map[string]string{"image/jpeg": "jpeg", "image/jpg": "jpeg", "image/png": "png", "image/gif": "gif", "image/bmp": "bmp"}
 
+// excelAttachmentImage keeps directly embeddable images in their original
+// format and uses the thumbnail renderer for other supported rasters.
+func (s *Server) excelAttachmentImage(a *Attachment) ([]byte, string) {
+	ext := excelEmbeddable[thumbnailMIME(a)]
+	if ext == "" && !canThumbnail(a) {
+		return nil, ""
+	}
+	path, err := s.attachmentFile(a)
+	if err != nil {
+		return nil, ""
+	}
+	if ext != "" {
+		data, err := os.ReadFile(path)
+		if err != nil {
+			return nil, ""
+		}
+		return data, ext
+	}
+	f, err := os.Open(path)
+	if err != nil {
+		return nil, ""
+	}
+	defer f.Close()
+	data, mediaType, err := makeThumbnail(f, thumbnailFormatHint(a))
+	if err != nil {
+		return nil, ""
+	}
+	return data, excelEmbeddable[mediaType]
+}
+
 // excelBoardWorkbook is ExporterExcelBoard's workbook for a board.
 //
 // With only, it is ExporterExcelCard's workbook of that one card instead:
@@ -474,20 +504,18 @@ func (s *Server) excelBoardWorkbook(ctx context.Context, b *Board, o excelCardOp
 			id := cdString(cdGet(c, "_id"))
 			var images []cdImage
 			for _, a := range attachmentsOf[id] {
-				ext := excelEmbeddable[strings.ToLower(cdOr(cdGet(a, "type")))]
-				if ext == "" || cdGet(a, "size") == int64(0) || cdGet(a, "size") == int32(0) || cdGet(a, "size") == 0.0 {
+				if cdGet(a, "size") == int64(0) || cdGet(a, "size") == int32(0) || cdGet(a, "size") == 0.0 {
 					continue
 				}
 				var att Attachment
 				if s.db.Collection("attachments").FindOne(ctx, bson.M{"_id": eq(cdString(cdGet(a, "_id")))}).Decode(&att) != nil {
 					continue
 				}
-				path, err := s.attachmentFile(&att)
-				if err != nil {
+				if att.DeletedAt != nil || att.Meta.CardID != id || (att.Meta.BoardID != "" && att.Meta.BoardID != b.ID) {
 					continue
 				}
-				data, err := os.ReadFile(path)
-				if err != nil || len(data) == 0 {
+				data, ext := s.excelAttachmentImage(&att)
+				if len(data) == 0 || ext == "" {
 					continue
 				}
 				name := cdOr(cdGet(a, "name"))
