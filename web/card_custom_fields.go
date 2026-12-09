@@ -38,6 +38,10 @@ type cardFieldRow struct {
 	Editable                          bool
 	OnCard                            bool
 	ShowOnMinicard, ShowMinicardLabel bool
+
+	DefinitionEditable           bool
+	AddToNewCards, AddToAllCards bool
+	PickerIndex                  int
 }
 
 // cardFieldDefinitions are the board's fields this member may see on a card
@@ -139,7 +143,7 @@ func formatFieldNumber(v any) string {
 
 // cardCustomFields are the card's fields (customFieldsWD) and, for the
 // picker, every field of the board with whether it is on the card.
-func (s *Server) cardCustomFields(ctx context.Context, b *Board, u *User, raw bson.M, format string) (onCard, all []cardFieldRow) {
+func (s *Server) cardCustomFields(ctx context.Context, b *Board, u *User, raw bson.M, format string, includePicker bool) (onCard, all []cardFieldRow) {
 	defs := s.cardFieldDefinitions(ctx, b, u, docString(raw, "cardKind"))
 	values := map[string]any{}
 	has := map[string]bool{}
@@ -150,11 +154,20 @@ func (s *Server) cardCustomFields(ctx context.Context, b *Board, u *User, raw bs
 			values[id] = nestedField(f, "value")
 		}
 	}
-	for _, d := range defs {
+	for i, d := range defs {
 		id, name, typ := docString(d, "_id"), docString(d, "name"), docString(d, "type")
 		row := cardFieldRow{ID: id, Name: name, Type: typ, OnCard: has[id],
 			ShowOnMinicard: boardFlag(d, "showOnCard", true), ShowMinicardLabel: d["showLabelOnMiniCard"] == true}
-		all = append(all, row)
+		if includePicker {
+			boardIDs := stringsOf(d["boardIds"])
+			if b.Writable(u, "write", nil) || s.anyBoardWritable(ctx, u, boardIDs) {
+				row.DefinitionEditable = d["adminOnly"] != true || u.IsAdmin || !s.notAdminOfAll(ctx, u, boardIDs)
+			}
+			row.PickerIndex = i
+			row.AddToNewCards = d["automaticallyOnCard"] == true
+			row.AddToAllCards = d["alwaysOnCard"] == true
+			all = append(all, row)
+		}
 		if !has[id] {
 			continue
 		}

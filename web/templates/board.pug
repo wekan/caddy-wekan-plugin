@@ -980,12 +980,47 @@
                   button.name.js-select-field(type="submit", title="{{t $.L `show-field-on-card`}}")
                     .materialCheckBox(class="{{if .OnCard}}is-checked{{end}}")
                     span.full-name {{.Name}}
+                if .DefinitionEditable
+                  button.quiet-button.js-open-edit-custom-field(type="button", data-edit-popup="edit-custom-field-{{.PickerIndex}}") {{t $.L "editCustomFieldPopup-title"}}
           .card-custom-fields-more
             if .BoardFields
               hr
             a.quiet-button.full.js-open-create-custom-field(href="#")
               i.fa.fa-plus
               span  {{t $.L "createCustomField"}}
+        each bf in .BoardFields
+          if .DefinitionEditable
+            template.js-pop-over-template(data-pop="edit-custom-field-{{.PickerIndex}}", data-title="{{t $.L `editCustomFieldPopup-title`}}")
+              form.js-edit-custom-field(data-field-id="{{.ID}}")
+                label
+                  | {{t $.L "name"}}
+                  input(type="text", name="name", value="{{.Name}}", maxlength="200", required)
+                label
+                  if .ShowOnMinicard
+                    input(type="checkbox", name="showOnCard", checked)
+                  else
+                    input(type="checkbox", name="showOnCard")
+                  |  {{t $.L "show-field-on-card"}}
+                label
+                  if .AddToNewCards
+                    input(type="checkbox", name="automaticallyOnCard", checked)
+                  else
+                    input(type="checkbox", name="automaticallyOnCard")
+                  |  {{t $.L "automatically-field-on-card"}}
+                label
+                  if .AddToAllCards
+                    input(type="checkbox", name="alwaysOnCard", checked)
+                  else
+                    input(type="checkbox", name="alwaysOnCard")
+                  |  {{t $.L "always-field-on-card"}}
+                label
+                  if .ShowMinicardLabel
+                    input(type="checkbox", name="showLabelOnMiniCard", checked)
+                  else
+                    input(type="checkbox", name="showLabelOnMiniCard")
+                  |  {{t $.L "showLabel-field-on-card"}}
+                p.warning(role="alert", hidden)
+                button.primary.wide(type="submit") {{t $.L "save"}}
         //- WeKan's createCustomFieldPopup: a field's name and type, shown on cards.
         template.js-pop-over-template(data-pop="create-custom-field", data-title="{{t $.L `createCustomFieldPopup-title`}}")
           form.create-custom-field(method="post", action="/b/{{.Board.ID}}/custom-fields", up-submit, up-target=".board-wrapper")

@@ -111,6 +111,26 @@ func TestCardDetailsCustomFields(t *testing.T) {
 			t.Errorf("shown: %s", want)
 		}
 	}
+	for _, want := range []string{
+		`data-edit-popup="edit-custom-field-0"`, `data-pop="edit-custom-field-0"`,
+		`data-field-id="fnum"`, `name="showOnCard" checked`, `name="automaticallyOnCard"`,
+	} {
+		if !strings.Contains(html, want) {
+			t.Errorf("picker editor missing %s", want)
+		}
+	}
+	if strings.Contains(html, `name="automaticallyOnCard" checked`) {
+		t.Error("new-card setting should initially be unchecked")
+	}
+	if code, answer := methodCall(t, w, ann, "/customFields/update",
+		`[{"_id":"fnum"},{"$set":{"name":"Project & points","automaticallyOnCard":true}}]`); code != http.StatusOK {
+		t.Fatalf("editing from the picker: %d %v", code, answer)
+	}
+	_, edited := get(t, ann, cardURL)
+	if !strings.Contains(edited, `value="Project &amp; points"`) ||
+		!strings.Contains(edited, `name="automaticallyOnCard" checked`) || value("fnum") != 3.5 {
+		t.Error("editor should render the saved definition and preserve the card value")
+	}
 	// Negatives.
 	if code := post(ann, "fdrop", url.Values{"value": {"huge"}}); code != http.StatusBadRequest || value("fdrop") != "big" {
 		t.Errorf("negative: not one of the items: %d", code)
@@ -125,7 +145,7 @@ func TestCardDetailsCustomFields(t *testing.T) {
 	body(t, w.signIn(t, bobc, "bob", "pw"))
 	// Seen before the attempt below: a member who attempts an admin-only
 	// field is signed out, as WeKan disables an account that tries a hole.
-	if _, html := get(t, bobc, cardURL); strings.Contains(html, ">Secret<") || !strings.Contains(html, ">Notes<") {
+	if _, html := get(t, bobc, cardURL); strings.Contains(html, ">Secret<") || strings.Contains(html, `data-field-id="fsecret"`) || !strings.Contains(html, `data-field-id="ftext"`) {
 		t.Error("negative: a member does not see an admin-only field")
 	}
 	if code := post(bobc, "fsecret", url.Values{"value": {"Bob's"}}); code != http.StatusForbidden || value("fsecret") != "Admin's" {

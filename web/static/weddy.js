@@ -2383,6 +2383,37 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     event.preventDefault();
     openPopOver('card-custom-fields');
   });
+  up.on('click', '.js-pop-over .js-open-edit-custom-field', function (event, button) {
+    event.preventDefault();
+    var pop = openPopOverFrom(button.dataset.editPopup, 'card-custom-fields');
+    if (pop) pop.querySelector('input[name="name"]').focus();
+  });
+  up.on('submit', '.js-pop-over .js-edit-custom-field', function (event, form) {
+    event.preventDefault();
+    var save = form.querySelector('button[type="submit"]');
+    if (save.disabled) return;
+    var name = form.elements.name;
+    var changes = {};
+    if (name.value !== name.defaultValue) changes.name = name.value.trim();
+    form.querySelectorAll('input[type="checkbox"]').forEach(function (flag) {
+      if (flag.checked !== flag.defaultChecked) changes[flag.name] = flag.checked;
+    });
+    if (!Object.keys(changes).length) {
+      openPopOver('card-custom-fields');
+      return;
+    }
+    var error = form.querySelector('[role="alert"]');
+    error.hidden = true;
+    save.disabled = true;
+    callAsync('/customFields/update', { _id: form.dataset.fieldId }, { $set: changes }).then(function () {
+      if (form.isConnected) closePopOvers();
+      reloadBoard();
+    }, function (failure) {
+      error.textContent = failure.reason || failure.message;
+      error.hidden = false;
+      save.disabled = false;
+    });
+  });
   up.on('click', '.js-pop-over .js-open-create-custom-field', function (event) {
     event.preventDefault();
     openPopOver('create-custom-field');

@@ -257,7 +257,7 @@ func (s *Server) annotateMinicardSources(ctx context.Context, board *Board, view
 			filter := bson.M{"_id": eq(sourceID), "boardId": input.board.ID}
 			if s.db.Collection("cards").FindOne(ctx, filter).Decode(&raw) == nil {
 				if values, ok := raw["customFields"].(bson.A); ok && len(values) > 0 {
-					onCard, _ := s.cardCustomFields(ctx, input.board, viewer, raw, show.dateFormat)
+					onCard, _ := s.cardCustomFields(ctx, input.board, viewer, raw, show.dateFormat, false)
 					for _, field := range onCard {
 						if field.ShowOnMinicard && field.Set && (field.Type == "checkbox" || strings.TrimSpace(field.Text) != "") {
 							card.MinicardFields = append(card.MinicardFields, field)
