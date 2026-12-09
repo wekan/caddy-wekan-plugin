@@ -195,46 +195,6 @@ func (src orientedJPEG) At(x, y int) color.Color {
 	return src.Image.At(bounds.Min.X+x, bounds.Min.Y+y)
 }
 
-// iconPNG selects the largest PNG frame whose directory entry agrees with its header.
-func iconPNG(data []byte) []byte {
-	const headerSize, entrySize = 6, 16
-	if len(data) < headerSize || binary.LittleEndian.Uint32(data) != 0x00010000 {
-		return nil
-	}
-	count := int(binary.LittleEndian.Uint16(data[4:]))
-	directoryEnd := headerSize + count*entrySize
-	if directoryEnd > len(data) {
-		return nil
-	}
-	var best []byte
-	bestArea := 0
-	for entry := headerSize; entry < directoryEnd; entry += entrySize {
-		width, height := int(data[entry]), int(data[entry+1])
-		if width == 0 {
-			width = 256
-		}
-		if height == 0 {
-			height = 256
-		}
-		area := width * height
-		if area <= bestArea {
-			continue
-		}
-		size := uint64(binary.LittleEndian.Uint32(data[entry+8:]))
-		offset := uint64(binary.LittleEndian.Uint32(data[entry+12:]))
-		if size < 33 || offset < uint64(directoryEnd) || offset+size > uint64(len(data)) {
-			continue
-		}
-		frame := data[offset : offset+size]
-		if !bytes.HasPrefix(frame, []byte("\x89PNG\r\n\x1a\n\x00\x00\x00\x0dIHDR")) ||
-			binary.BigEndian.Uint32(frame[16:]) != uint32(width) || binary.BigEndian.Uint32(frame[20:]) != uint32(height) {
-			continue
-		}
-		best, bestArea = frame, area
-	}
-	return best
-}
-
 // makeThumbnail is WeKan's convertImageBufferToThumbnail: at most 512 on the
 // longest side, never enlarged, within WeKan's input limits.
 func makeThumbnail(r io.Reader) ([]byte, string, error) {
@@ -245,21 +205,24 @@ func makeThumbnail(r io.Reader) ([]byte, string, error) {
 	if len(data) == 0 || len(data) > thumbnailMaxBytes {
 		return nil, "", errors.New("invalid image input")
 	}
+	var src image.Image
 	if len(data) >= 4 && binary.LittleEndian.Uint32(data) == 0x00010000 {
-		data = iconPNG(data)
+		src, err = decodeThumbnailIcon(data)
+	} else {
+		cfg, _, configErr := image.DecodeConfig(bytes.NewReader(data))
+		if configErr != nil || cfg.Width <= 0 || cfg.Height <= 0 || int64(cfg.Width)*int64(cfg.Height) > thumbnailMaxPixels {
+			return nil, "", errors.New("invalid image input")
+		}
+		var format string
+		src, format, err = image.Decode(bytes.NewReader(data))
+		if err == nil && format == "jpeg" {
+			if orientation := jpegOrientation(data); orientation != 1 {
+				src = orientedJPEG{src, orientation}
+			}
+		}
 	}
-	cfg, _, err := image.DecodeConfig(bytes.NewReader(data))
-	if err != nil || cfg.Width <= 0 || cfg.Height <= 0 || int64(cfg.Width)*int64(cfg.Height) > thumbnailMaxPixels {
-		return nil, "", errors.New("invalid image input")
-	}
-	src, format, err := image.Decode(bytes.NewReader(data))
 	if err != nil {
 		return nil, "", err
-	}
-	if format == "jpeg" {
-		if orientation := jpegOrientation(data); orientation != 1 {
-			src = orientedJPEG{src, orientation}
-		}
 	}
 	b := src.Bounds()
 	w, h := b.Dx(), b.Dy()

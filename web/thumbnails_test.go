@@ -110,6 +110,63 @@ func TestPNGIconThumbnail(t *testing.T) {
 	}
 }
 
+func bitmapIcon(depth uint16, palette, pixels, mask []byte) []byte {
+	const offset, header = 22, 40
+	data := make([]byte, offset+header)
+	le := binary.LittleEndian
+	le.PutUint16(data[2:], 1)
+	le.PutUint16(data[4:], 1)
+	data[6], data[7] = 2, 1
+	le.PutUint32(data[14:], uint32(header+len(palette)+len(pixels)+len(mask)))
+	le.PutUint32(data[18:], offset)
+	dib := data[offset:]
+	le.PutUint32(dib, header)
+	le.PutUint32(dib[4:], 2)
+	le.PutUint32(dib[8:], 2)
+	le.PutUint16(dib[12:], 1)
+	le.PutUint16(dib[14:], depth)
+	le.PutUint32(dib[32:], uint32(len(palette)/4))
+	data = append(data, palette...)
+	data = append(data, pixels...)
+	return append(data, mask...)
+}
+
+func TestBitmapIconThumbnail(t *testing.T) {
+	mask := []byte{0x40, 0, 0, 0}
+	for _, tc := range []struct {
+		name                  string
+		depth                 uint16
+		palette, pixels, mask []byte
+		alpha                 uint8
+	}{
+		{"indexed", 1, []byte{0, 0, 255, 0, 255, 0, 0, 0}, []byte{0x40, 0, 0, 0}, mask, 255},
+		{"rgb555", 16, nil, []byte{0, 0x7c, 0x1f, 0}, mask, 255},
+		{"rgb", 24, nil, []byte{0, 0, 255, 255, 0, 0, 0, 0}, mask, 255},
+		{"rgbx", 32, nil, []byte{0, 0, 255, 0, 255, 0, 0, 0}, mask, 255},
+		{"rgba", 32, nil, []byte{0, 0, 255, 128, 255, 0, 0, 0}, nil, 128},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			icon := bitmapIcon(tc.depth, tc.palette, tc.pixels, tc.mask)
+			data, mediaType, err := makeThumbnail(bytes.NewReader(icon))
+			if err != nil || mediaType != "image/png" {
+				t.Fatalf("ICO preview: %q, %v", mediaType, err)
+			}
+			got, err := png.Decode(bytes.NewReader(data))
+			if err != nil {
+				t.Fatal(err)
+			}
+			left := color.NRGBAModel.Convert(got.At(0, 0)).(color.NRGBA)
+			_, _, _, rightAlpha := got.At(1, 0).RGBA()
+			if left != (color.NRGBA{R: 255, A: tc.alpha}) || rightAlpha != 0 {
+				t.Fatalf("ICO color or transparency: left %+v, right alpha %d", left, rightAlpha)
+			}
+		})
+	}
+	if _, _, err := makeThumbnail(bytes.NewReader(bitmapIcon(24, nil, make([]byte, 8), nil))); err == nil {
+		t.Fatal("ICO with truncated transparency mask was accepted")
+	}
+}
+
 // #3275: an image attachment's thumbnail, behind the original's checks: at
 // most 512 on its longest side, never enlarged, JPEG or - with transparency -
 // PNG; none for SVG, text or a picture too large to read.
@@ -168,6 +225,8 @@ func TestAttachmentThumbnails(t *testing.T) {
 	file("thPhoto", "photo.jpg", "image/jpeg", encode(img(800, 600, false), true))
 	file("thSmall", "small.png", "image/png", encode(img(100, 100, false), false))
 	file("thIcon", "small.ico", "image/vnd.microsoft.icon", pngIcon(t, img(32, 16, true)))
+	file("thBitmapIcon", "bitmap.ico", "image/x-icon",
+		bitmapIcon(32, nil, []byte{0, 0, 255, 128, 255, 0, 0, 0}, nil))
 	file("thSVG", "x.svg", "image/svg+xml", []byte(`<svg xmlns="http://www.w3.org/2000/svg"><script>alert(1)</script></svg>`))
 	file("thText", "x.txt", "text/plain", []byte("hello"))
 	file("thBomb", "bomb.png", "image/png", bomb)
@@ -183,7 +242,7 @@ func TestAttachmentThumbnails(t *testing.T) {
 	for id, want := range map[string]struct {
 		typ  string
 		w, h int
-	}{"thAlpha": {"image/png", 512, 256}, "thPhoto": {"image/jpeg", 512, 384}, "thSmall": {"image/jpeg", 100, 100}, "thIcon": {"image/png", 32, 16}} {
+	}{"thAlpha": {"image/png", 512, 256}, "thPhoto": {"image/jpeg", 512, 384}, "thSmall": {"image/jpeg", 100, 100}, "thIcon": {"image/png", 32, 16}, "thBitmapIcon": {"image/png", 2, 1}} {
 		res, data := get(cl, id)
 		if res.StatusCode != 200 || res.Header.Get("Content-Type") != want.typ {
 			t.Errorf("%s: %d %s", id, res.StatusCode, res.Header.Get("Content-Type"))
