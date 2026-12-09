@@ -2087,13 +2087,19 @@ func (h *hub) closeAll() {
 // cardPerson is the card's Requested By or Assigned By (cardDetails.jade): who,
 // as free text, on a board that shows it.
 type cardPerson struct {
-	Field, Label, Icon, Value string
-	Editable                  bool
-	Requesters, Choices       []memberChoice
+	Field, Label, Icon, Value, Role string
+	Editable                        bool
+	Selected                        []cardPersonChoice
+	Choices                         []memberChoice
 }
 
-// requesterTarget resolves the real card while enforcing access to its board.
-func (s *Server) requesterTarget(ctx context.Context, b *Board, u *User, c *Card, raw bson.M) (*Board, *Card, bson.M) {
+type cardPersonChoice struct {
+	memberChoice
+	Role string
+}
+
+// cardPeopleTarget resolves the real card while enforcing access to its board.
+func (s *Server) cardPeopleTarget(ctx context.Context, b *Board, u *User, c *Card, raw bson.M) (*Board, *Card, bson.M) {
 	if raw == nil || raw["deletedAt"] != nil || c.Archived || b.Archived {
 		return nil, nil, nil
 	}
@@ -2120,13 +2126,13 @@ func (s *Server) requesterTarget(ctx context.Context, b *Board, u *User, c *Card
 	return b, c, raw
 }
 
-func (s *Server) canEditRequesters(ctx context.Context, b *Board, u *User, c *Card) bool {
+func (s *Server) canEditCardPeopleList(ctx context.Context, b *Board, u *User, c *Card, setting string) bool {
 	if !b.Writable(u, "write", nil) {
 		return false
 	}
 	m := b.member(u.ID)
 	return (m == nil || !m.IsWorker) && !s.listRefuses(ctx, b, c.ListID, u.ID, "write") &&
-		boardFlag(s.findDoc(ctx, "boards", bson.M{"_id": eq(b.ID)}), "allowsRequestedBy", true)
+		boardFlag(s.findDoc(ctx, "boards", bson.M{"_id": eq(b.ID)}), setting, true)
 }
 
 // cardPeopleFields are WeKan's two, each with the board setting that shows it.
@@ -2144,6 +2150,11 @@ func (s *Server) cardPeople(ctx context.Context, b *Board, u *User, c *Card) []c
 	_ = s.db.Collection("cards").FindOne(ctx, bson.M{"_id": c.ID}).Decode(&card)
 	m := b.member(u.ID)
 	editable := b.Writable(u, "write", c) && (m == nil || !m.IsWorker) && !s.listRefuses(ctx, b, c.ListID, u.ID, "write")
+	targetBoard, target, raw := s.cardPeopleTarget(ctx, b, u, c, card)
+	var people []memberChoice
+	if target != nil {
+		_, people = s.cardMemberChoices(ctx, targetBoard, target)
+	}
 	var out []cardPerson
 	for _, f := range cardPeopleFields {
 		if board[f.Allows] == false {
@@ -2151,22 +2162,22 @@ func (s *Server) cardPeople(ctx context.Context, b *Board, u *User, c *Card) []c
 		}
 		v, _ := card[f.Field].(string)
 		person := cardPerson{Field: f.Field, Label: f.Label, Icon: f.Icon, Value: v, Editable: editable}
+		person.Role = "assigner"
 		if f.Field == "requestedBy" {
-			targetBoard, target, raw := s.requesterTarget(ctx, b, u, c, card)
-			if target != nil {
-				picked := minicardBoardPeople(targetBoard, raw["requesters"])
-				_, people := s.cardMemberChoices(ctx, targetBoard, target)
-				canPick := s.canEditRequesters(ctx, b, u, c) && s.canEditRequesters(ctx, targetBoard, u, target)
-				for _, member := range people {
-					if member.LoginDisabled {
-						continue
-					}
-					if slices.Contains(picked, member.ID) {
-						member.Selected = canPick
-						person.Requesters = append(person.Requesters, member)
-					} else if canPick {
-						person.Choices = append(person.Choices, member)
-					}
+			person.Role = "requester"
+		}
+		if target != nil {
+			picked := minicardBoardPeople(targetBoard, raw[person.Role+"s"])
+			canPick := s.canEditCardPeopleList(ctx, b, u, c, f.Allows) && s.canEditCardPeopleList(ctx, targetBoard, u, target, f.Allows)
+			for _, member := range people {
+				if member.LoginDisabled {
+					continue
+				}
+				if slices.Contains(picked, member.ID) {
+					member.Selected = canPick
+					person.Selected = append(person.Selected, cardPersonChoice{memberChoice: member, Role: person.Role})
+				} else if canPick {
+					person.Choices = append(person.Choices, member)
 				}
 			}
 		}
@@ -2193,11 +2204,18 @@ func (s *Server) cardPeoplePage(w http.ResponseWriter, r *http.Request, u *User)
 		return
 	}
 	field, value := r.FormValue("field"), strings.TrimSpace(r.FormValue("value"))
-	if field == "requester-add" || field == "requester-remove" {
+	var arrayField, setting string
+	switch field {
+	case "requester-add", "requester-remove":
+		arrayField, setting = "requesters", "allowsRequestedBy"
+	case "assigner-add", "assigner-remove":
+		arrayField, setting = "assigners", "allowsAssignedBy"
+	}
+	if arrayField != "" {
 		ctx := r.Context()
 		raw := s.findDoc(ctx, "cards", bson.M{"_id": eq(c.ID), "boardId": b.ID, "deletedAt": nil})
-		targetBoard, target, _ := s.requesterTarget(ctx, b, u, &c, raw)
-		if target == nil || !s.canEditRequesters(ctx, b, u, &c) || !s.canEditRequesters(ctx, targetBoard, u, target) {
+		targetBoard, target, _ := s.cardPeopleTarget(ctx, b, u, &c, raw)
+		if target == nil || !s.canEditCardPeopleList(ctx, b, u, &c, setting) || !s.canEditCardPeopleList(ctx, targetBoard, u, target, setting) {
 			http.Error(w, "this field is not yours to change", http.StatusForbidden)
 			return
 		}
@@ -2205,19 +2223,19 @@ func (s *Server) cardPeoplePage(w http.ResponseWriter, r *http.Request, u *User)
 			http.Error(w, "member not found", http.StatusNotFound)
 			return
 		}
-		update := bson.M{"$pull": bson.M{"requesters": value}}
-		if field == "requester-add" {
+		update := bson.M{"$pull": bson.M{arrayField: value}}
+		if strings.HasSuffix(field, "-add") {
 			user := s.findDoc(ctx, "users", bson.M{"_id": eq(value)})
 			if !targetBoard.MemberOf(value) || user == nil || user["loginDisabled"] == true {
-				http.Error(w, "only an active board member can be a requester", http.StatusBadRequest)
+				http.Error(w, "only an active board member can be picked", http.StatusBadRequest)
 				return
 			}
-			update = bson.M{"$addToSet": bson.M{"requesters": value}}
+			update = bson.M{"$addToSet": bson.M{arrayField: value}}
 		}
 		filter := bson.M{"_id": eq(target.ID), "boardId": eq(targetBoard.ID), "archived": false, "deletedAt": nil}
 		result, err := s.cardsUpdateOne(ctx, u.ID, filter, update)
 		if err != nil || result.MatchedCount != 1 {
-			http.Error(w, "could not update requesters", http.StatusConflict)
+			http.Error(w, "could not update card people list", http.StatusConflict)
 			return
 		}
 		if result.ModifiedCount != 0 {
