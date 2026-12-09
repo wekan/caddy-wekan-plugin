@@ -267,6 +267,29 @@ func TestQOIThumbnail(t *testing.T) {
 	}
 }
 
+func TestWBMPThumbnail(t *testing.T) {
+	row := make([]byte, 17)
+	row[0], row[16] = 128, 128
+	wbmp := append([]byte{0, 0, 0x81, 1, 2}, append(row, make([]byte, len(row))...)...)
+	preview, err := decodeThumbnailWBMP(wbmp)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if preview.Bounds().Size() != (image.Point{X: 129, Y: 2}) {
+		t.Fatal(preview.Bounds())
+	}
+	for point, want := range map[image.Point]uint8{{0, 0}: 255, {1, 0}: 0, {128, 0}: 255, {0, 1}: 0} {
+		if got := preview.At(point.X, point.Y); got != (color.Gray{Y: want}) {
+			t.Errorf("%v: got %v, want %d", point, got, want)
+		}
+	}
+	for _, bad := range [][]byte{wbmp[:len(wbmp)-1], {1, 0, 1, 1, 128}, {0, 128, 1, 1, 128}, {0, 0, 255, 255, 255, 255, 127, 1, 0}} {
+		if _, err := decodeThumbnailWBMP(bad); err == nil {
+			t.Errorf("accepted malformed WBMP: %x", bad)
+		}
+	}
+}
+
 const pamHeader = "P7\n# 16-bit image with opacity\nWIDTH 2\nHEIGHT 1\nDEPTH 4\nMAXVAL 1023\nTUPLTYPE RGB_ALPHA\nENDHDR\n"
 const pamSample = pamHeader + "\x03\xff\x00\x00\x00\x00\x01\x00\x00\x00\x03\xff\x00\x00\x03\xff"
 
@@ -520,6 +543,8 @@ func TestAttachmentThumbnails(t *testing.T) {
 	file("thIcon", "small.ico", "image/vnd.microsoft.icon", pngIcon(t, img(32, 16, true)))
 	file("thQOI", "sample.qoi", "image/qoi", qoiFixture(1, 0xff, 100, 200, 40, 128))
 	file("thPPM", "sample.ppm", "image/x-portable-pixmap", []byte("P6\n2 1\n255\n\xff\x00\x00\x00\x00\xff"))
+	file("thWBMP", "sample.wbmp", "image/vnd.wap.wbmp", []byte{0, 0, 2, 1, 128})
+	file("thWBMPSuffix", "sample.WBMP", "", []byte{0, 0, 2, 1, 128})
 	file("thPAM", "sample.pam", "image/x-portable-arbitrarymap", []byte(pamSample))
 	file("thPAMSuffix", "sample.PAM", "", []byte(pamSample))
 	file("thTarga", "sample.tga", "image/x-tga", targaFixture(2, 32, 8, 1, 1, 0, 0, 255, 128))
@@ -543,7 +568,7 @@ func TestAttachmentThumbnails(t *testing.T) {
 	for id, want := range map[string]struct {
 		typ  string
 		w, h int
-	}{"thAlpha": {"image/png", 512, 256}, "thPhoto": {"image/jpeg", 512, 384}, "thSmall": {"image/jpeg", 100, 100}, "thIcon": {"image/png", 32, 16}, "thQOI": {"image/png", 1, 1}, "thPPM": {"image/jpeg", 2, 1}, "thPAM": {"image/png", 2, 1}, "thPAMSuffix": {"image/png", 2, 1}, "thTarga": {"image/png", 1, 1}, "thTGASuffix": {"image/jpeg", 2, 1}, "thPCX": {"image/jpeg", 2, 1}, "thPCXSuffix": {"image/jpeg", 2, 1}, "thBitmapIcon": {"image/png", 2, 1}} {
+	}{"thAlpha": {"image/png", 512, 256}, "thPhoto": {"image/jpeg", 512, 384}, "thSmall": {"image/jpeg", 100, 100}, "thIcon": {"image/png", 32, 16}, "thQOI": {"image/png", 1, 1}, "thPPM": {"image/jpeg", 2, 1}, "thWBMP": {"image/jpeg", 2, 1}, "thWBMPSuffix": {"image/jpeg", 2, 1}, "thPAM": {"image/png", 2, 1}, "thPAMSuffix": {"image/png", 2, 1}, "thTarga": {"image/png", 1, 1}, "thTGASuffix": {"image/jpeg", 2, 1}, "thPCX": {"image/jpeg", 2, 1}, "thPCXSuffix": {"image/jpeg", 2, 1}, "thBitmapIcon": {"image/png", 2, 1}} {
 		res, data := get(cl, id)
 		if res.StatusCode != 200 || res.Header.Get("Content-Type") != want.typ {
 			t.Errorf("%s: %d %s", id, res.StatusCode, res.Header.Get("Content-Type"))

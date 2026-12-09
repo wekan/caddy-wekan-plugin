@@ -45,11 +45,11 @@ const (
 )
 
 var thumbnailTypes = map[string]bool{"image/png": true, "image/jpeg": true, "image/pjpeg": true, "image/gif": true,
-	"image/webp": true, "image/bmp": true, "image/tiff": true, "image/x-icon": true, "image/vnd.microsoft.icon": true, "image/qoi": true, "image/x-qoi": true,
+	"image/webp": true, "image/bmp": true, "image/vnd.wap.wbmp": true, "image/tiff": true, "image/x-icon": true, "image/vnd.microsoft.icon": true, "image/qoi": true, "image/x-qoi": true,
 	"image/x-portable-anymap": true, "image/x-portable-arbitrarymap": true, "image/x-portable-bitmap": true, "image/x-portable-graymap": true, "image/x-portable-pixmap": true, "image/x-tga": true, "image/x-targa": true, "image/x-pcx": true, "image/pcx": true, "image/vnd.zbrush.pcx": true}
 
 var thumbnailExtensions = map[string]bool{"png": true, "jpg": true, "jpeg": true, "jpe": true, "jfif": true, "gif": true,
-	"webp": true, "bmp": true, "tif": true, "tiff": true, "ico": true, "qoi": true, "pnm": true, "pam": true, "pbm": true, "pgm": true, "ppm": true, "tga": true, "pcx": true}
+	"webp": true, "bmp": true, "wbmp": true, "tif": true, "tiff": true, "ico": true, "qoi": true, "pnm": true, "pam": true, "pbm": true, "pgm": true, "ppm": true, "tga": true, "pcx": true}
 
 // canThumbnail is WeKan's: a raster type, or a raster extension when there is
 // no type - here only the formats Weddy reads.
@@ -69,13 +69,15 @@ func canThumbnail(a *Attachment) bool {
 // These formats need an attachment hint to distinguish their legacy headers.
 func thumbnailFormatHint(a *Attachment) string {
 	switch thumbnailMIME(a) {
+	case "image/vnd.wap.wbmp":
+		return "wbmp"
 	case "image/x-tga", "image/x-targa":
 		return "tga"
 	case "image/x-pcx", "image/pcx", "image/vnd.zbrush.pcx":
 		return "pcx"
 	case "":
 		switch ext := strings.ToLower(filepath.Ext(a.Name)); ext {
-		case ".tga", ".pcx":
+		case ".tga", ".pcx", ".wbmp":
 			return ext[1:]
 		}
 	}
@@ -229,6 +231,8 @@ func makeThumbnail(r io.Reader, formatHint string) ([]byte, string, error) {
 	var src image.Image
 	if formatHint == "tga" {
 		src, err = decodeThumbnailTarga(data)
+	} else if formatHint == "wbmp" {
+		src, err = decodeThumbnailWBMP(data)
 	} else if formatHint == "pcx" {
 		src, err = decodeThumbnailPCX(data)
 	} else if len(data) >= 4 && binary.LittleEndian.Uint32(data) == 0x00010000 {
