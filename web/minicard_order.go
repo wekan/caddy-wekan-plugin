@@ -38,6 +38,9 @@ func minicardParts(board bson.M) []minicardPart {
 		if sec == nil {
 			continue
 		}
+		if id == "scrum" {
+			out = append(out, minicardPart{"cardKind"})
+		}
 		for _, f := range flat {
 			if !slices.Contains(sec.Fields, f) {
 				continue

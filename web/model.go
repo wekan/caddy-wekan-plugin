@@ -426,6 +426,7 @@ type Card struct {
 	ID          string   `bson:"_id" json:"_id"`
 	Title       string   `bson:"title" json:"title"`
 	Description string   `bson:"description,omitempty" json:"description,omitempty"`
+	Kind        string   `bson:"cardKind,omitempty" json:"-"`
 	ParentID    string   `bson:"parentId,omitempty" json:"-"`
 	BoardID     string   `bson:"boardId" json:"boardId"`
 	ListID      string   `bson:"listId" json:"listId"`

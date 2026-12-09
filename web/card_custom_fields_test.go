@@ -168,13 +168,13 @@ func TestCardDetailsCustomFields(t *testing.T) {
 	if code := setCardKind(ann, "story"); code != http.StatusSeeOther || value("fstory") != nil {
 		t.Fatalf("Story must add its matching field: %d %v", code, value("fstory"))
 	}
-	if _, story := get(t, ann, cardURL); !strings.Contains(story, `data-field="fnum"`) || value("fnum") != 3.5 {
+	if _, story := get(t, ann, cardURL); !strings.Contains(story, `data-field="fnum"`) || !strings.Contains(story, `class="badge card-kind-badge" title="Story"`) || value("fnum") != 3.5 {
 		t.Error("story card must show the original field value")
 	}
 	if code := setCardKind(ann, "task"); code != http.StatusSeeOther {
 		t.Fatalf("Task: %d", code)
 	}
-	if _, task := get(t, ann, cardURL); strings.Contains(task, `data-field="fnum"`) || value("fnum") != 3.5 {
+	if _, task := get(t, ann, cardURL); strings.Contains(task, `data-field="fnum"`) || !strings.Contains(task, `class="badge card-kind-badge" title="Task"`) || value("fnum") != 3.5 {
 		t.Error("Task must hide the Story field and keep its value")
 	}
 	if code := setCardKind(ann, ""); code != http.StatusSeeOther {
@@ -183,7 +183,7 @@ func TestCardDetailsCustomFields(t *testing.T) {
 	if code := setKinds(`[]`); code != http.StatusOK {
 		t.Fatalf("clearing the kind restriction: %d", code)
 	}
-	if _, ordinary := get(t, ann, cardURL); !strings.Contains(ordinary, `data-field="fnum"`) {
+	if _, ordinary := get(t, ann, cardURL); !strings.Contains(ordinary, `data-field="fnum"`) || strings.Contains(ordinary, `class="badge card-kind-badge"`) {
 		t.Error("clearing restrictions must show the value on ordinary cards")
 	}
 	if code, answer := methodCall(t, w, ann, "/customFields/update",

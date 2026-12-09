@@ -1730,7 +1730,16 @@
                             as minicard_order.go has it: the card is $c in the loop.
                           | {{$c := .}}
                           each part in .MinicardParts
-                            if eq .Key "issueType"
+                            if eq .Key "cardKind"
+                              if eq $c.Kind "story"
+                                .badge.card-kind-badge(title="{{t $.L `card-kind-story`}}")
+                                  span.badge-icon
+                                    i.fa.fa-book(aria-hidden="true")
+                              else if eq $c.Kind "task"
+                                .badge.card-kind-badge(title="{{t $.L `card-kind-task`}}")
+                                  span.badge-icon
+                                    i.fa.fa-check-square-o(aria-hidden="true")
+                            else if eq .Key "issueType"
                               //- WeKan's work item type badge, unless Card Settings turned it off.
                               if $c.MinicardIssueType
                                 .badge.minicard-issue-type(class="issue-type-{{$c.MinicardIssueType.Tone}}", title="{{$c.MinicardIssueType.Name}}")
