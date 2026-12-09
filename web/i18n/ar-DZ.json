@@ -1,4 +1,9 @@
 {
+  "stop": "إيقاف",
+  "at-risk-reason-overdue": "متأخرة",
+  "at-risk-reason-due-soon": "مستحقة خلال يومين وأقل من نصف قائمة التحقق منجز",
+  "at-risk-reason-blocked": "محظورة بواسطة __card__",
+  "at-risk-reason-idle": "لا نشاط منذ __days__ يومًا",
   "above-selected-swimlane": "فوق المسار المحدد",
   "accept": "قبول",
   "account-locked": "الحساب مقفل مؤقتاً بسبب عدد كبير جداً من محاولات تسجيل الدخول الفاشلة. يُرجى المحاولة مرة أخرى لاحقاً.",

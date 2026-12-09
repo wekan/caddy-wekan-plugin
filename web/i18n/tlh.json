@@ -1,4 +1,9 @@
 {
+  "stop": "mev",
+  "at-risk-reason-overdue": "poH Hopqu' qaghpu'",
+  "at-risk-reason-due-soon": "cha' jajmey qaSpa' rInnIS 'ej tetlh bID rInpu'be'",
+  "at-risk-reason-blocked": "__card__ bot",
+  "at-risk-reason-idle": "__days__ jaj Qu' pagh",
   "above-selected-swimlane": "He wIvlu'pu'bogh DungDaq",
   "accept": "laj",
   "account-locked": "'elmeH nIDmey law' Qapbe'mo' lo'wI' ru' botlu'. ghIq yInIDqa'.",

@@ -1,4 +1,9 @@
 {
+  "stop": "Atura",
+  "at-risk-reason-overdue": "vençuda",
+  "at-risk-reason-due-soon": "venç en dos dies amb menys de la meitat de la llista de comprovació feta",
+  "at-risk-reason-blocked": "bloquejada per __card__",
+  "at-risk-reason-idle": "sense activitat des de fa __days__ dies",
   "above-selected-swimlane": "Sobre el carril seleccionat",
   "accept": "Acceptar",
   "account-locked": "El compte està bloquejat temporalment per massa intents d'inici de sessió fallits. Torneu-ho a provar més tard.",

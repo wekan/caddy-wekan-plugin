@@ -1,4 +1,9 @@
 {
+  "stop": "Stopp",
+  "at-risk-reason-overdue": "überfällig",
+  "at-risk-reason-due-soon": "in zwei Tagen fällig und weniger als die Hälfte der Checkliste erledigt",
+  "at-risk-reason-blocked": "blockiert durch __card__",
+  "at-risk-reason-idle": "seit __days__ Tagen keine Aktivität",
   "above-selected-swimlane": "Über der ausgewählten Swimlane",
   "accept": "Akzeptieren",
   "account-locked": "Das Konto wurde aufgrund zu vieler fehlgeschlagener Anmeldeversuche vorübergehend gesperrt. Bitte versuche es später erneut.",

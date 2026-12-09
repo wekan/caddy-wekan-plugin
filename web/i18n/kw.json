@@ -1,4 +1,9 @@
 {
+  "stop": "Astel",
+  "at-risk-reason-overdue": "diwedhes",
+  "at-risk-reason-due-soon": "termyn a-ji dhe dhew dhydh gans le ages hanter y rol gwrys",
+  "at-risk-reason-blocked": "lettys gans __card__",
+  "at-risk-reason-idle": "heb gwrians a-dhia __days__ dydh",
   "above-selected-swimlane": "A-ugh dhe'n hyns dewisys",
   "accept": "Degemer",
   "account-locked": "An akont yw alhwedhys rag pols drefen re lies assay omgelmi fyllis. Assaya arta diwettha mar pleg.",

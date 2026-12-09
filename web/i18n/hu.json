@@ -1,4 +1,9 @@
 {
+  "stop": "Leállítás",
+  "at-risk-reason-overdue": "késésben",
+  "at-risk-reason-due-soon": "két napon belül esedékes, és az ellenőrzőlista kevesebb mint fele kész",
+  "at-risk-reason-blocked": "blokkolja: __card__",
+  "at-risk-reason-idle": "__days__ napja nincs tevékenység",
   "above-selected-swimlane": "A kijelölt úszósáv fölé",
   "accept": "Elfogad",
   "account-locked": "A fiók ideiglenesen zárolva van a túl sok sikertelen bejelentkezési kísérlet miatt. Kérjük, próbáld újra később.",

@@ -1,4 +1,9 @@
 {
+  "stop": "Acha",
+  "at-risk-reason-overdue": "imechelewa",
+  "at-risk-reason-due-soon": "inakamilika ndani ya siku mbili na chini ya nusu ya orodha imekamilika",
+  "at-risk-reason-blocked": "imezuiwa na __card__",
+  "at-risk-reason-idle": "hakuna shughuli kwa siku __days__",
   "above-selected-swimlane": "Juu ya swimlane iliyochaguliwa",
   "accept": "Kubali",
   "account-locked": "Akaunti imefungwa kwa muda kwa sababu ya majaribio mengi sana ya kuingia ambayo hayakufaulu. Tafadhali jaribu tena baadaye.",

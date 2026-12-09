@@ -1,4 +1,9 @@
 {
+  "stop": "Bisekinîne",
+  "at-risk-reason-overdue": "dereng mayî",
+  "at-risk-reason-due-soon": "di du rojan de dawî tê û kêmtir ji nîvê lîsteya kontrolê hatiye kirin",
+  "at-risk-reason-blocked": "ji aliyê __card__ ve hatiye astengkirin",
+  "at-risk-reason-idle": "__days__ roj e çalakî tune",
   "above-selected-swimlane": "Li jor rêça hilbijartî",
   "accept": "Bipejirîne",
   "account-locked": "Hesab ji ber ceribandinên têketinê yên pir serneketî bi demkî hatiye girtin. Ji kerema xwe paşê dîsa biceribîne.",

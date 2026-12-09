@@ -1,4 +1,9 @@
 {
+  "stop": "Bisseha",
+  "at-risk-reason-overdue": "ádjánan",
+  "at-risk-reason-due-soon": "mearreáigi guovtti beaivvis ja unnit go bealli dárkkistanlisttas dahkkon",
+  "at-risk-reason-blocked": "__card__ hehtte",
+  "at-risk-reason-idle": "ii doaimma __days__ beaivvis",
   "above-selected-swimlane": "Válljejuvvon bálgá bajábeallái",
   "accept": "Dohkket",
   "account-locked": "Konto lea gaskaboddasaččat lohkaduvvon menddo máŋgga lihkostuvakeahtes sisaloggengéahččaleami geažil. Geahččal maŋŋelis fas.",

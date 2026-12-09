@@ -1,4 +1,9 @@
 {
+  "stop": "Yimiriza",
+  "at-risk-reason-overdue": "eyiseeko ekiseera",
+  "at-risk-reason-due-soon": "esembayo mu nnaku bbiri nga n'ekitundu ky'olukalala tekinnaba kuggwa",
+  "at-risk-reason-blocked": "eziyizibwa __card__",
+  "at-risk-reason-idle": "tewali kikolebwa nnaku __days__",
   "above-selected-swimlane": "Above kilondeddwa akakubo",
   "accept": "Kkiriza",
   "account-locked": "Akaawunti kiri temporarily kisibiddwa due eri too many kiremye okuyingira attempts. Please try again later.",

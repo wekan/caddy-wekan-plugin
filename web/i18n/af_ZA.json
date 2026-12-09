@@ -1,4 +1,9 @@
 {
+  "stop": "Staak",
+  "at-risk-reason-overdue": "agterstallig",
+  "at-risk-reason-due-soon": "binne twee dae verskuldig met minder as die helfte van sy kontrolelys gedoen",
+  "at-risk-reason-blocked": "geblokkeer deur __card__",
+  "at-risk-reason-idle": "geen aktiwiteit vir __days__ dae nie",
   "above-selected-swimlane": "Bo geselekteerde swembaan",
   "accept": "Aanvaar",
   "account-locked": "Rekening is tydelik gesluit weens te veel mislukte aanmeldpogings. Probeer asseblief later weer.",

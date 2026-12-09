@@ -1,4 +1,9 @@
 {
+  "stop": "Stop",
+  "at-risk-reason-overdue": "overdue",
+  "at-risk-reason-due-soon": "due within two days with less than half of its checklist done",
+  "at-risk-reason-blocked": "blocked by __card__",
+  "at-risk-reason-idle": "no activity for __days__ days",
   "above-selected-swimlane": "Above selected swimlane",
   "accept": "Accept",
   "account-locked": "Account is temporarily locked due to too many failed login attempts. Please try again later.",

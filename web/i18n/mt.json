@@ -1,4 +1,9 @@
 {
+  "stop": "Waqqaf",
+  "at-risk-reason-overdue": "tard",
+  "at-risk-reason-due-soon": "dovuta fi żmien jumejn b'inqas min nofs il-lista tagħha magħmula",
+  "at-risk-reason-blocked": "imblukkata minn __card__",
+  "at-risk-reason-idle": "l-ebda attività għal __days__ jum",
   "above-selected-swimlane": "Fuq il-korsija magħżula",
   "accept": "Aċċetta",
   "account-locked": "Il-kont huwa msakkar temporanjament minħabba wisq tentattivi ta’ dħul li fallew. Jekk jogħġbok erġa’ pprova aktar tard.",

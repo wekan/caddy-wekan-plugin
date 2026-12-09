@@ -1,4 +1,9 @@
 {
+  "stop": "Apturēt",
+  "at-risk-reason-overdue": "nokavēta",
+  "at-risk-reason-due-soon": "termiņš divu dienu laikā un izdarīts mazāk nekā puse kontrolsaraksta",
+  "at-risk-reason-blocked": "bloķē __card__",
+  "at-risk-reason-idle": "nav aktivitātes __days__ dienas",
   "above-selected-swimlane": "Virs atlasītās joslas",
   "accept": "Piekrist",
   "account-locked": "Konts ir īslaicīgi bloķēts pārāk daudzu neveiksmīgu pieteikšanās mēģinājumu dēļ. Lūdzu, mēģiniet vēlāk.",

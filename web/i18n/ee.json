@@ -1,4 +1,9 @@
 {
+  "stop": "Te",
+  "at-risk-reason-overdue": "eƒe ɣeyiɣi va yi",
+  "at-risk-reason-due-soon": "ele be woawu enu le ŋkeke eve me, eye wowɔ eƒe nuwo ƒe afã ko",
+  "at-risk-reason-blocked": "__card__ xe mɔ nɛ",
+  "at-risk-reason-idle": "dɔ aɖeke mele ŋkeke __days__ me o",
   "above-selected-swimlane": "Le tsiƒuƒu si wotia dzi",
   "accept": "Lɔ̃ ɖe edzi",
   "account-locked": "Woxe mɔ na akɔnta la ɣeyiɣi kpui aɖe le gegeɖeme ƒe kpɔkpɔ siwo medze edzi o sɔ gbɔ ta. Taflatse gbugbɔ kpɔ emegbe.",

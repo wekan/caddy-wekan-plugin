@@ -1,4 +1,9 @@
 {
+  "stop": "بند کریں",
+  "at-risk-reason-overdue": "تاخیر کا شکار",
+  "at-risk-reason-due-soon": "دو دن میں مقررہ اور چیک لسٹ کا آدھے سے کم مکمل",
+  "at-risk-reason-blocked": "__card__ نے روکا ہوا",
+  "at-risk-reason-idle": "__days__ دن سے کوئی سرگرمی نہیں",
   "above-selected-swimlane": "منتخب شدہ سویم لین کے اوپر",
   "accept": "قبول کریں",
   "account-locked": "بہت زیادہ ناکام لاگ ان کوششوں کی وجہ سے اکاؤنٹ عارضی طور پر مقفل ہے۔ براہ کرم بعد میں دوبارہ کوشش کریں۔",

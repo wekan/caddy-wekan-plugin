@@ -1,4 +1,9 @@
 {
+  "stop": "Pahunong",
+  "at-risk-reason-overdue": "lapos na ha takna",
+  "at-risk-reason-due-soon": "matatapos ha sulod han duha ka adlaw ngan diri pa katunga han listahan an nahuman",
+  "at-risk-reason-blocked": "ginbabagan han __card__",
+  "at-risk-reason-idle": "waray aktibidad ha __days__ ka adlaw",
   "above-selected-swimlane": "Ha igbaw han napili nga swimlane",
   "accept": "Dawaton",
   "account-locked": "Temporaryo nga naka-lock an account tungod han sobra kadamu nga napakyas nga pagsulod. Alayon sarihi utro ha urhi.",

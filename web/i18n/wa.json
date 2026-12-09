@@ -1,4 +1,9 @@
 {
+  "stop": "Arester",
+  "at-risk-reason-overdue": "e rtård",
+  "at-risk-reason-due-soon": "a echeyance dins deus djoûs avou moens del mitan di s' djivêye di verifiaedje fwaite",
+  "at-risk-reason-blocked": "blokêye pa __card__",
+  "at-risk-reason-idle": "nole activité dispoy __days__ djoûs",
   "above-selected-swimlane": "Pa dzeu l' coridôr tchoezi",
   "accept": "Dire oyi",
   "account-locked": "Li conte est bloké po on tins paski i gn a yeu trop d' sayes d' elodjaedje ki n' ont nén reüssi. Rissayîz pus tård.",

@@ -1,4 +1,9 @@
 {
+  "stop": "बंद करू",
+  "at-risk-reason-overdue": "समय सँ पाछाँ",
+  "at-risk-reason-due-soon": "दू दिन मे नियत आ चेकलिस्टक आधा सँ कम पूरा",
+  "at-risk-reason-blocked": "__card__ द्वारा अवरुद्ध",
+  "at-risk-reason-idle": "__days__ दिन सँ कोनो गतिविधि नहि",
   "above-selected-swimlane": "चुनल स्विमलेनक ऊपर",
   "accept": "स्वीकार करू",
   "account-locked": "बहुत बेसी विफल प्रवेश प्रयासक कारण खाता अस्थायी रूप सँ तालाबंद अछि। कृपया बादमे फेर प्रयास करू।",

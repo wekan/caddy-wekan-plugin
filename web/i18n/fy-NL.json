@@ -1,4 +1,9 @@
 {
+  "stop": "Ophâlde",
+  "at-risk-reason-overdue": "te let",
+  "at-risk-reason-due-soon": "binnen twa dagen ferfallen mei minder as de helte fan de kontrôlelist dien",
+  "at-risk-reason-blocked": "blokkearre troch __card__",
+  "at-risk-reason-idle": "gjin aktiviteit foar __days__ dagen",
   "above-selected-swimlane": "Boppe selektearre swimlane",
   "accept": "Oannimme",
   "account-locked": "Akkount is tydlik beskoattele fanwegen tefolle mislearre oanmeldpogingen. Besykje it letter nochris.",

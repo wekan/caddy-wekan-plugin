@@ -1,4 +1,9 @@
 {
+  "stop": "Ustavi",
+  "at-risk-reason-overdue": "zamuja",
+  "at-risk-reason-due-soon": "rok v dveh dneh in narejeno manj kot pol kontrolnega seznama",
+  "at-risk-reason-blocked": "blokira jo __card__",
+  "at-risk-reason-idle": "brez dejavnosti __days__ dni",
   "above-selected-swimlane": "Nad izbrano plavalno stezo",
   "accept": "Sprejmi",
   "account-locked": "Račun je začasno zaklenjen zaradi preveč neuspešnih poskusov prijave. Poskusite znova pozneje.",

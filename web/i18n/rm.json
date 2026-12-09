@@ -1,4 +1,9 @@
 {
+  "stop": "Fermar",
+  "at-risk-reason-overdue": "en retard",
+  "at-risk-reason-due-soon": "scada entaifer dus dis cun main che la mesadad da sia glista fatga",
+  "at-risk-reason-blocked": "bloccada da __card__",
+  "at-risk-reason-idle": "nagina activitad dapi __days__ dis",
   "above-selected-swimlane": "Survart la swimlane tschernida",
   "accept": "Acceptar",
   "account-locked": "Il cont è bloccà temporarmain pervia da memia bleras emprovas d’annunzia betg reussidas. Emprova per plaschair pli tard anc ina giada.",

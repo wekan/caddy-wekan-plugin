@@ -1,4 +1,9 @@
 {
+  "stop": "Ima",
+  "at-risk-reason-overdue": "sekudlule isikhathi",
+  "at-risk-reason-due-soon": "kumele kuphele ezinsukwini ezimbili kodwa kwenziwe ngaphansi kwengxenye yohlu",
+  "at-risk-reason-blocked": "kuvinjwe ngu __card__",
+  "at-risk-reason-idle": "akukho msebenzi izinsuku ezingu __days__",
   "above-selected-swimlane": "Ngaphezulu kwe-swimlane ekhethiwe",
   "accept": "Yamukela",
   "account-locked": "I-akhawunti ikhiyiwe okwesikhashana ngenxa yemizamo eminingi ehlulekile yokungena ngemvume. Sicela uzame futhi emuva kwesikhathi.",

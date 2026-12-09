@@ -1,4 +1,9 @@
 {
+  "stop": "Ferma",
+  "at-risk-reason-overdue": "'n ritardo",
+  "at-risk-reason-due-soon": "scade 'nfra duje juorne cu meno d''a metà d''a lista fatta",
+  "at-risk-reason-blocked": "bluccata 'a __card__",
+  "at-risk-reason-idle": "nisciuna attività 'a __days__ juorne",
   "above-selected-swimlane": "Ncopp'a swimlane scigliuta",
   "accept": "Accetta",
   "account-locked": "Ll'account è bluccato pe nu poco pecché ce so' troppi tentative fallute 'e trasì. Pròva n'ata vota cchiù tarde.",

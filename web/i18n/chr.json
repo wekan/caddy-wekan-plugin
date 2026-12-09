@@ -1,4 +1,9 @@
 {
+  "stop": "ᎠᏍᏓᏱᏗ",
+  "at-risk-reason-overdue": "ᎤᎵᏍᏆᏗ ᎤᏰᎵᏒ",
+  "at-risk-reason-due-soon": "ᏔᎵ ᏧᏒᎯᏛ ᎤᎵᏍᏆᏗᏍᏗ ᎠᎴ ᎠᏰᎵ ᎤᎵᏍᏛ",
+  "at-risk-reason-blocked": "__card__ ᎤᏃᏢᏅ",
+  "at-risk-reason-idle": "__days__ ᏧᏒᎯᏛ ᎥᏝ ᏳᎸᏫᏍᏓᏁᎴ",
   "above-selected-swimlane": "ᏍᏫᎻᎴᏅ ᎦᏑᏰᏒ ᎦᎸᎳᏗ",
   "accept": "ᎠᏓᏂᎸᏤᏗ",
   "account-locked": "ᎠᏎᎸ ᎢᎪᎯᏛ ᎠᏍᏚᏅ ᎤᏂᏣᏘ ᎤᏍᎦᏅᏨ ᎠᏴᎯᎲ ᎤᏁᎬ. ᎣᏂ ᏔᎵᏁ ᎭᏁᎵᏍᎩ.",

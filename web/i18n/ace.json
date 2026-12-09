@@ -1,4 +1,9 @@
 {
+  "stop": "Peu-eunteut",
+  "at-risk-reason-overdue": "leupah watèe",
+  "at-risk-reason-due-soon": "abéh lam dua uroe, kurang nibak siteungoh checklist ka lheuh",
+  "at-risk-reason-blocked": "geutham lé __card__",
+  "at-risk-reason-idle": "hana buet __days__ uroe",
   "above-selected-swimlane": "Di ateuh swimlane nyang geupileh",
   "accept": "Teurimong",
   "account-locked": "Akun geugunci keu siat kareuna le that ci tamong nyang gagai. Neuci lom teuma.",

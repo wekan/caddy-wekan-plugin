@@ -1,4 +1,9 @@
 {
+  "stop": "Misa",
+  "at-risk-reason-overdue": "yanonoka",
+  "at-risk-reason-due-soon": "inofanira kupera mumazuva maviri uye zvishoma pane hafu yerondedzero zvaitwa",
+  "at-risk-reason-blocked": "yakavharwa na __card__",
+  "at-risk-reason-idle": "hapana basa kwemazuva __days__",
   "above-selected-swimlane": "Pamusoro pemugwagwa wakasarudzwa",
   "accept": "gamuchira",
   "account-locked": "Akaundi yakavharwa kwechinguva nekuda kwekuedza kupinda kwakawandisa kwakakundikana. Ndapota edza zvakare gare gare.",

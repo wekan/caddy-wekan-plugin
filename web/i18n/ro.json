@@ -1,4 +1,9 @@
 {
+  "stop": "Oprește",
+  "at-risk-reason-overdue": "restant",
+  "at-risk-reason-due-soon": "scadent în două zile cu mai puțin de jumătate din listă făcută",
+  "at-risk-reason-blocked": "blocat de __card__",
+  "at-risk-reason-idle": "nicio activitate de __days__ zile",
   "above-selected-swimlane": "Deasupra culoarului selectat",
   "accept": "Acceptă",
   "account-locked": "Contul este blocat temporar din cauza prea multor încercări de autentificare nereușite. Încercați din nou mai târziu.",

@@ -1,4 +1,9 @@
 {
+  "stop": "Arrêter",
+  "at-risk-reason-overdue": "en retard",
+  "at-risk-reason-due-soon": "échéance dans deux jours avec moins de la moitié de sa checklist faite",
+  "at-risk-reason-blocked": "bloquée par __card__",
+  "at-risk-reason-idle": "aucune activité depuis __days__ jours",
   "above-selected-swimlane": "Au-dessus du couloir sélectionné",
   "accept": "Accepter",
   "account-locked": "Le compte est temporairement verrouillé en raison de trop de tentatives de connexion échouées. Veuillez réessayer plus tard.",

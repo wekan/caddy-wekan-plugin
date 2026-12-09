@@ -1,4 +1,9 @@
 {
+  "stop": "Zaustavi",
+  "at-risk-reason-overdue": "kasni",
+  "at-risk-reason-due-soon": "rok za dva dana, a urađeno je manje od pola kontrolne liste",
+  "at-risk-reason-blocked": "blokirana karticom __card__",
+  "at-risk-reason-idle": "nema aktivnosti __days__ dana",
   "above-selected-swimlane": "Iznad odabrane trake",
   "accept": "Prihvati",
   "account-locked": "Račun je privremeno zaključan zbog previše neuspjelih pokušaja prijave. Pokušajte ponovo kasnije.",

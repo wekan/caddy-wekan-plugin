@@ -1,4 +1,9 @@
 {
+  "stop": "Parar",
+  "at-risk-reason-overdue": "em atraso",
+  "at-risk-reason-due-soon": "termina em dois dias com menos de metade da lista feita",
+  "at-risk-reason-blocked": "bloqueado por __card__",
+  "at-risk-reason-idle": "sem atividade há __days__ dias",
   "above-selected-swimlane": "Acima da raia selecionada",
   "accept": "Aceitar",
   "account-locked": "A conta foi bloqueada temporariamente devido a um número excessivo de tentativas de login malsucedidas. Tente novamente mais tarde.",

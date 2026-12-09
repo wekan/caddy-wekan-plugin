@@ -1,4 +1,9 @@
 {
+  "stop": "Dhaabi Guutuu",
+  "at-risk-reason-overdue": "yeroon darbe",
+  "at-risk-reason-due-soon": "guyyaa lama keessatti xumuramuu qaba, tarree isaa walakkaa gadi hojjetame",
+  "at-risk-reason-blocked": "__card__ dhorkame",
+  "at-risk-reason-idle": "guyyaa __days__ hojiin hin jiru",
   "above-selected-swimlane": "Karaa filatame gubbaa",
   "accept": "Fudhu",
   "account-locked": "Yaalii seensaa kufaa baay’ee irraa kan ka’e herregichi yeroo muraasaaf cufameera. Maaloo booda irra deebi’ii yaali.",

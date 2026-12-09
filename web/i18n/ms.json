@@ -1,4 +1,9 @@
 {
+  "stop": "Hentikan",
+  "at-risk-reason-overdue": "tertunggak",
+  "at-risk-reason-due-soon": "perlu siap dalam dua hari dengan kurang daripada separuh senarai semak selesai",
+  "at-risk-reason-blocked": "disekat oleh __card__",
+  "at-risk-reason-idle": "tiada aktiviti selama __days__ hari",
   "above-selected-swimlane": "Di atas aliran renang yang dipilih",
   "accept": "Terima",
   "account-locked": "Akaun dikunci buat sementara waktu disebabkan terlalu banyak percubaan log masuk yang gagal. Sila cuba lagi kemudian.",

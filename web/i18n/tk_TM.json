@@ -1,4 +1,9 @@
 {
+  "stop": "Dur",
+  "at-risk-reason-overdue": "möhleti geçen",
+  "at-risk-reason-due-soon": "iki günüň içinde gutarmaly we barlag sanawynyň ýarysyndan azy edilen",
+  "at-risk-reason-blocked": "__card__ tarapyndan petiklenen",
+  "at-risk-reason-idle": "__days__ gün hiç hili hereket ýok",
   "above-selected-swimlane": "Saýlanan ýüzüjiniň ýokarsynda",
   "accept": "Kabul et",
   "account-locked": "Has köp giriş synanyşyklary sebäpli hasap wagtlaýyn gulplandy. Soňrak synanyşyň.",

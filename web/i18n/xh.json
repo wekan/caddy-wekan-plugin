@@ -1,4 +1,9 @@
 {
+  "stop": "Yeka",
+  "at-risk-reason-overdue": "idlulelwe lixesha",
+  "at-risk-reason-due-soon": "kufuneka igqitywe kwiintsuku ezimbini kwaye kwenziwe ngaphantsi kwesiqingatha soluhlu",
+  "at-risk-reason-blocked": "ivalwe ngu __card__",
+  "at-risk-reason-idle": "akukho msebenzi kwiintsuku ezingama __days__",
   "above-selected-swimlane": "Ngaphezulu kwendlela yokuqubha ekhethiweyo",
   "accept": "Yamkela",
   "account-locked": "Iakhawunti itshixiwe okwethutyana ngenxa yemizamo emininzi yokungena engaphumelelanga. Nceda uzame kwakhona mva.",

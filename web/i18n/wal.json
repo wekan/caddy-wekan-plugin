@@ -1,4 +1,9 @@
 {
+  "stop": "Eqqissa",
+  "at-risk-reason-overdue": "wodee aadhdhiis",
+  "at-risk-reason-due-soon": "naa gallassaa giddon wurssanaw bessees, qassi xaafettaa baggaappe guuxxiyaa oottiis",
+  "at-risk-reason-blocked": "__card__ diggiis",
+  "at-risk-reason-idle": "__days__ gallassaa oosoy baawa",
   "above-selected-swimlane": "Doorettida ogiyaappe bolla",
   "accept": "Ekka",
   "account-locked": "Daro wode gelanau paacci balettido gishshau akkawuntiyaa guutha wodiyau qolfettiis. Guyyiyan zaarettada paacca.",

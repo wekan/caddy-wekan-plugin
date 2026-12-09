@@ -1,4 +1,9 @@
 {
+  "stop": "Kwụsị",
+  "at-risk-reason-overdue": "agafela oge",
+  "at-risk-reason-due-soon": "ga-agwụ n'ime ụbọchị abụọ, ma emechaala ihe na-erughị ọkara ndepụta ya",
+  "at-risk-reason-blocked": "__card__ gbochiri ya",
+  "at-risk-reason-idle": "enweghị ọrụ ụbọchị __days__",
   "above-selected-swimlane": "N'elu ụgbọ mmiri ahọpụtara",
   "accept": "Kwere",
   "account-locked": "Akpọchiri akaụntụ nwa oge n'ihi ọtụtụ mbọ nbanye dara ada. Biko nwaa ọzọ ma emechaa.",

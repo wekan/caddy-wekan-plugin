@@ -1,4 +1,9 @@
 {
+  "stop": "ኣቋርጽ",
+  "at-risk-reason-overdue": "ግዜኡ ሓሊፉ",
+  "at-risk-reason-due-soon": "ኣብ ክልተ መዓልቲ ዝውዳእ ካብ ፍርቂ ዝንእስ ዝርዝሩ ዝተዛዘመ",
+  "at-risk-reason-blocked": "ብ__card__ ዝተዓገተ",
+  "at-risk-reason-idle": "ን__days__ መዓልቲ ዋላ ሓንቲ ንጥፈት የለን",
   "above-selected-swimlane": "ኣብ ላዕሊ ዝተመርጸ መስመር",
   "accept": "ተቐበል",
   "account-locked": "ብዙሕ ዝፈሸለ ፈተነ ምእታው ስለ ዝተገብረ መለያ ንግዚኡ ተዓጽዩ። በጃኻ ጸኒሕካ ደጊምካ ፈትን።",

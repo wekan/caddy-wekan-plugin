@@ -1,4 +1,9 @@
 {
+  "stop": "停止",
+  "at-risk-reason-overdue": "已逾期",
+  "at-risk-reason-due-soon": "兩天內到期且檢查清單完成不到一半",
+  "at-risk-reason-blocked": "被 __card__ 阻擋",
+  "at-risk-reason-idle": "已 __days__ 天沒有活動",
   "above-selected-swimlane": "選取的泳道之上",
   "accept": "接受",
   "account-locked": "帳號因登入嘗試次數過多而暫時鎖定，請稍後再試。",

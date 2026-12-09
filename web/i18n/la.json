@@ -1,4 +1,9 @@
 {
+  "stop": "Siste",
+  "at-risk-reason-overdue": "sero",
+  "at-risk-reason-due-soon": "intra duos dies debita et minus quam dimidium indicis factum",
+  "at-risk-reason-blocked": "impedita a __card__",
+  "at-risk-reason-idle": "nulla actio per __days__ dies",
   "above-selected-swimlane": "Supra semitam electam",
   "accept": "Accipe",
   "account-locked": "Ratio ad tempus exclusa est propter nimios conatus ingrediendi infelices. Iterum postea conare, quaeso.",

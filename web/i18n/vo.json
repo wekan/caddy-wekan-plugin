@@ -1,4 +1,9 @@
 {
+  "stop": "Stopön",
+  "at-risk-reason-overdue": "poedik",
+  "at-risk-reason-due-soon": "termadät in dels tel e läs ka lafik lisäda pedunon",
+  "at-risk-reason-blocked": "pebaron fa __card__",
+  "at-risk-reason-idle": "nos jäfidot dü dels __days__",
   "above-selected-swimlane": "Löpü dil horitätik pevälöl",
   "accept": "Lasumön",
   "account-locked": "Kal pefäilökon nelaidüpo demü steifüls tumödik no peplöpöl ad nunädön oki. Begö! steifülolös dönu poso.",

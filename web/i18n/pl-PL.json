@@ -1,4 +1,9 @@
 {
+  "stop": "Zatrzymaj",
+  "at-risk-reason-overdue": "po terminie",
+  "at-risk-reason-due-soon": "termin za dwa dni i zrobiono mniej niż połowę listy kontrolnej",
+  "at-risk-reason-blocked": "zablokowana przez __card__",
+  "at-risk-reason-idle": "brak aktywności od __days__ dni",
   "above-selected-swimlane": "Nad zaznaczoną ścieżką",
   "accept": "Akceptuj",
   "account-locked": "Konto jest tymczasowo zablokowane z powodu zbyt wielu nieudanych prób logowania. Spróbuj ponownie później.",

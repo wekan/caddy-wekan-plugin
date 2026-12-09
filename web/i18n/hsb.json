@@ -1,4 +1,9 @@
 {
+  "stop": "Zastajić",
+  "at-risk-reason-overdue": "po terminje",
+  "at-risk-reason-due-soon": "termin za dwaj dnjej a mjenje hač połojca kontrolneje lisćiny sčinjena",
+  "at-risk-reason-blocked": "zablokowana přez __card__",
+  "at-risk-reason-idle": "žana aktiwita wot __days__ dnjow",
   "above-selected-swimlane": "Nad wubranej dróhu",
   "accept": "Přiwzać",
   "account-locked": "Konto je dla přewjele njewuspěšnych pospytow přizjewjenja nachwilu zawrjene. Prošu spytaj pozdźišo hišće raz.",

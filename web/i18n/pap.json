@@ -1,4 +1,9 @@
 {
+  "stop": "Detener",
+  "at-risk-reason-overdue": "laat",
+  "at-risk-reason-due-soon": "ta bense den dos dia ku ménos ku mitar di su lista hasí",
+  "at-risk-reason-blocked": "bloká pa __card__",
+  "at-risk-reason-idle": "ningun aktividat pa __days__ dia",
   "above-selected-swimlane": "Ensima di e kaminda selecsionado",
   "accept": "Akseptá",
   "account-locked": "E kuenta ta blokeada temporalmente debido na demasiados intentos di kuminsamentu di sesión fayidos. Pa fabor inténtalo di nobo mas tarde.",

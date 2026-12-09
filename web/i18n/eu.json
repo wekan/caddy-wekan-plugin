@@ -1,4 +1,9 @@
 {
+  "stop": "Gelditu",
+  "at-risk-reason-overdue": "epez kanpo",
+  "at-risk-reason-due-soon": "bi egunen buruan muga, eta egiaztapen-zerrendaren erdia baino gutxiago eginda",
+  "at-risk-reason-blocked": "__card__ txartelak blokeatua",
+  "at-risk-reason-idle": "__days__ egun jarduerarik gabe",
   "above-selected-swimlane": "Hautatutako errailaren gainean",
   "accept": "Ados",
   "account-locked": "Kontua aldi baterako blokeatuta dago saio-hasiera huts gehiegi izan direlako. Mesedez, saiatu berriro geroago.",

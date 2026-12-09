@@ -1,4 +1,9 @@
 {
+  "stop": "Emisa",
+  "at-risk-reason-overdue": "e fetilwe ke nako",
+  "at-risk-reason-due-soon": "e tshwanetse go fela mo malatsing a mabedi mme go dirilwe ka fa tlase ga halofo ya lenaane",
+  "at-risk-reason-blocked": "e thibilwe ke __card__",
+  "at-risk-reason-idle": "ga go tiro mo malatsing a __days__",
   "above-selected-swimlane": "Fa godimo e tlhophilwe tsela",
   "accept": "Amogela",
   "account-locked": "Akhaonto ke temporarily e notletswe bofelo go le gone dintsi paletswe go tsena attempts. Tsweetswee try gape later.",

@@ -1,4 +1,9 @@
 {
+  "stop": "Tarova",
+  "at-risk-reason-overdue": "sa bera",
+  "at-risk-reason-due-soon": "me vakaoti ena rua na siga ka sega ni cakava na veimama ni kena lisi",
+  "at-risk-reason-blocked": "tarovi mai vei __card__",
+  "at-risk-reason-idle": "sega ni cakacaka ena __days__ na siga",
   "above-selected-swimlane": "E cake ni sala digitaki",
   "accept": "Ciqoma",
   "account-locked": "Sa sogoti vakawawa na akaude baleta na levu ni tovo ni curu e sega ni rawa. Yalovinaka tovolea tale mai muri.",

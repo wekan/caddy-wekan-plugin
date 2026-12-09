@@ -1,4 +1,9 @@
 {
+  "stop": "Xictlami",
+  "at-risk-reason-overdue": "ye opanoc",
+  "at-risk-reason-due-soon": "monequi ipan ome tonalli ihuan ahmo onechiuh tlahco",
+  "at-risk-reason-blocked": "quitzacuilia __card__",
+  "at-risk-reason-idle": "ahtle tequitl ipan __days__ tonalli",
   "above-selected-swimlane": "Tlacpac itech ohtli tlaixpehpenalli",
   "accept": "Xicseli",
   "account-locked": "Tlapohualiztli tzacua tepitzin ipampa miyac amo huelic calaquiliztli tlayeyecoliztin. Xicyeyeco occepa satepan.",

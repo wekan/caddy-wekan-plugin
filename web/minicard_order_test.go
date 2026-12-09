@@ -73,8 +73,43 @@ func TestMinicardDateFlags(t *testing.T) {
 	card := &Card{ReceivedAt: &date, StartAt: &date, DueAt: &date, EndAt: &date}
 	board := bson.M{"allowsReceivedDate": false, "allowsStartDate": false, "allowsDueDate": true,
 		"allowsStartDateOnMinicard": true, "allowsDueDateOnMinicard": false}
-	got := minicardDatesOf(board, card, "")
+	got := minicardDatesOf(board, card, "", nil)
 	if len(got) != 2 || got[0].Kind != "start" || got[1].Kind != "end" {
 		t.Fatalf("expected the explicit start and default end dates, got %+v", got)
+	}
+}
+
+func TestMinicardAtRisk(t *testing.T) {
+	w := newTestWeKan(t)
+	ctx := context.Background()
+	w.seedUser(t, "ann", "pw")
+	b := newRESTBoard(t, w, login(t, w, "ann"), "Risk")
+	client := w.client(t)
+	body(t, w.signIn(t, client, "ann", "pw"))
+	update := func(collection, id string, fields bson.M) {
+		t.Helper()
+		if _, err := w.db.Collection(collection).UpdateOne(ctx, bson.M{"_id": id}, bson.M{"$set": fields}); err != nil {
+			t.Fatal(err)
+		}
+	}
+	page := func() string {
+		t.Helper()
+		_, html := get(t, client, w.srv.URL+"/b/"+b.ID+"/risk")
+		return html
+	}
+	update("cards", b.Card, bson.M{"dueAt": time.Now().Add(-time.Hour)})
+	if html := page(); !strings.Contains(html, `js-minicard-at-risk" title="overdue"`) {
+		t.Fatalf("overdue card badge: class=%v tooltip=%v due=%v risk source=%+v order=%v",
+			strings.Contains(html, "js-minicard-at-risk"), strings.Contains(html, "overdue"), strings.Contains(html, "minicard-date-due"),
+			w.s.riskCards(ctx, bson.A{b.Card}), sideFieldOrder(bson.M{}, "minicard"))
+	}
+	update("cards", b.Card, bson.M{"dueComplete": true})
+	if strings.Contains(page(), "js-minicard-at-risk") {
+		t.Fatal("completed card shows the At Risk badge")
+	}
+	update("cards", b.Card, bson.M{"dueComplete": false})
+	update("boards", b.ID, bson.M{"allowsAtRiskOnMinicard": false})
+	if strings.Contains(page(), "js-minicard-at-risk") {
+		t.Fatal("card shows an At Risk badge disabled by the board")
 	}
 }

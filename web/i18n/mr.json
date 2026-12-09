@@ -1,4 +1,9 @@
 {
+  "stop": "बंद करा",
+  "at-risk-reason-overdue": "मुदत संपली",
+  "at-risk-reason-due-soon": "दोन दिवसांत देय आणि चेकलिस्टचे अर्ध्याहून कमी पूर्ण",
+  "at-risk-reason-blocked": "__card__ ने अडवले",
+  "at-risk-reason-idle": "__days__ दिवस कोणतीही हालचाल नाही",
   "above-selected-swimlane": "निवडलेल्या स्विमलेनच्या वर",
   "accept": "स्वीकारा",
   "account-locked": "खूप अयशस्वी लॉगिन प्रयत्नांमुळे खाते तात्पुरते लॉक केले आहे. कृपया नंतर पुन्हा प्रयत्न करा.",

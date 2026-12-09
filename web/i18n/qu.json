@@ -1,4 +1,9 @@
 {
+  "stop": "Sayachiy",
+  "at-risk-reason-overdue": "pachan pasasqa",
+  "at-risk-reason-due-soon": "iskay p'unchawpi tukunan, chekeo listanmanta kuskanmanta pisi rurasqa",
+  "at-risk-reason-blocked": "__card__ hark'asqa",
+  "at-risk-reason-idle": "__days__ p'unchawña mana ima ruraypas",
   "above-selected-swimlane": "Akllasqa ñanpa hawanpi",
   "accept": "Chaskiy",
   "account-locked": "Achka pantasqa yaykuy munasqakunarayku yupayqa kunanpaq wichqasqam. Ama hina kaspa qhipata wakmanta munay.",

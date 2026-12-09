@@ -1,4 +1,9 @@
 {
+  "stop": "Gyae",
+  "at-risk-reason-overdue": "ne bere atwam",
+  "at-risk-reason-due-soon": "ɛsɛ sɛ wowie no nna mmienu mu na ne checklist fã mmiaa nwiee",
+  "at-risk-reason-blocked": "__card__ asiw ano",
+  "at-risk-reason-idle": "dwumadi biara nni hɔ nna __days__",
   "above-selected-swimlane": "Above selected kwan",
   "accept": "Gye tom",
   "account-locked": "Wɔasiw akontaabu no kwan bere tiaa bi efisɛ mmɔden a wɔabɔ sɛ wɔbɛkɔ mu a ayɛ huammɔ no dɔɔso dodo. San sɔ hwɛ akyiri yi.",

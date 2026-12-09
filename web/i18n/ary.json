@@ -1,4 +1,9 @@
 {
+  "stop": "إيقاف",
+  "at-risk-reason-overdue": "فاتها الوقت",
+  "at-risk-reason-due-soon": "خاصها تسالا ف جوج أيام وأقل من نص اللائحة ديالها مكمّل",
+  "at-risk-reason-blocked": "محبوسة ب __card__",
+  "at-risk-reason-idle": "حتى نشاط هادي __days__ يوم",
   "above-selected-swimlane": "فوق المسار المحدد",
   "accept": "قبول",
   "account-locked": "الحساب مقفل مؤقتاً بسبب عدد كبير جداً من محاولات تسجيل الدخول الفاشلة. يُرجى المحاولة مرة أخرى لاحقاً.",

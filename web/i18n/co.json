@@ -1,4 +1,9 @@
 {
+  "stop": "Ferma",
+  "at-risk-reason-overdue": "in ritardu",
+  "at-risk-reason-due-soon": "scade in dui ghjorni cù menu di a metà di a so lista fatta",
+  "at-risk-reason-blocked": "bluccata da __card__",
+  "at-risk-reason-idle": "nisuna attività dapoi __days__ ghjorni",
   "above-selected-swimlane": "Sopra à a corsia scelta",
   "accept": "Accettà",
   "account-locked": "U contu hè bluccatu tempuraneamente per via di troppu tentativi di cunnessione fiascati. Pruvate torna più tardi.",

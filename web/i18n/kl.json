@@ -1,4 +1,9 @@
 {
+  "stop": "Taamaatitsiguk",
+  "at-risk-reason-overdue": "kingusinaarpoq",
+  "at-risk-reason-due-soon": "ulluni marlunni killigititaqarpoq, misissuiffissallu affaata ataa naammassineqarpoq",
+  "at-risk-reason-blocked": "__card__ -mit matuneqarpoq",
+  "at-risk-reason-idle": "ulluni __days__ -ni suliaqanngilaq",
   "above-selected-swimlane": "Aqqutip toqqakkap qulaani",
   "accept": "Akueri",
   "account-locked": "Iserniarnerit iluatsinngitsut amerlavallaarnerat pissutigalugu konto utaqqiisaasumik blokerneqarpoq. Kingusinnerusukkut misileqqiguk.",

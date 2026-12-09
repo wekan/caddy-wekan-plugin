@@ -1,4 +1,9 @@
 {
+  "stop": "עצירה",
+  "at-risk-reason-overdue": "באיחור",
+  "at-risk-reason-due-soon": "יעד בתוך יומיים ופחות ממחצית רשימת הבדיקה בוצעה",
+  "at-risk-reason-blocked": "חסום על ידי __card__",
+  "at-risk-reason-idle": "ללא פעילות כבר __days__ ימים",
   "above-selected-swimlane": "מעל למסלול הנבחר",
   "accept": "אישור",
   "account-locked": "החשבון נעול זמנית עקב יותר מדי ניסיונות גישה כושלים. נא לנסות שוב מאוחר יותר.",

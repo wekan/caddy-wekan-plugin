@@ -1,4 +1,9 @@
 {
+  "stop": "Ndalo",
+  "at-risk-reason-overdue": "me vonesë",
+  "at-risk-reason-due-soon": "afati brenda dy ditëve me më pak se gjysmën e listës së kryer",
+  "at-risk-reason-blocked": "bllokuar nga __card__",
+  "at-risk-reason-idle": "asnjë veprimtari prej __days__ ditësh",
   "above-selected-swimlane": "Mbi korsinë e zgjedhur",
   "accept": "Prano",
   "account-locked": "Llogaria është bllokuar përkohësisht për shkak të shumë përpjekjeve të dështuara për hyrje. Provo përsëri më vonë.",

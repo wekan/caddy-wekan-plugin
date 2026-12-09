@@ -1,4 +1,9 @@
 {
+  "stop": "Imitsani",
+  "at-risk-reason-overdue": "lachedwa",
+  "at-risk-reason-due-soon": "liyenera kutha m'masiku awiri koma osakwana theka la mndandanda latha",
+  "at-risk-reason-blocked": "latsekedwa ndi __card__",
+  "at-risk-reason-idle": "palibe ntchito kwa masiku __days__",
   "above-selected-swimlane": "Pamwamba pa mzere wosambira wosankhidwa",
   "accept": "Vomerezani",
   "account-locked": "Akaunti yatsekedwa kwakanthawi chifukwa cha zoyesa kulowa zolephera zambiri. Chonde yesaninso pambuyo pake.",

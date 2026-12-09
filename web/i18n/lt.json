@@ -1,4 +1,9 @@
 {
+  "stop": "Sustok",
+  "at-risk-reason-overdue": "pavėluota",
+  "at-risk-reason-due-soon": "terminas per dvi dienas, o atlikta mažiau nei pusė kontrolinio sąrašo",
+  "at-risk-reason-blocked": "užblokuota kortelės __card__",
+  "at-risk-reason-idle": "jokios veiklos __days__ dienas",
   "above-selected-swimlane": "Virš pasirinktos plaukimo juostos",
   "accept": "Priimti",
   "account-locked": "Paskyra laikinai užrakinta dėl per daug nesėkmingų bandymų prisijungti. Bandykite dar kartą vėliau.",

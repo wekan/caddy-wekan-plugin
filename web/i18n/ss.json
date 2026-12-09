@@ -1,4 +1,9 @@
 {
+  "stop": "Misa",
+  "at-risk-reason-overdue": "sesendlulile sikhatsi",
+  "at-risk-reason-due-soon": "kufanele kuphele emalangeni lamabili kodvwa kwentiwe ngaphansi kwesigamu seluhla",
+  "at-risk-reason-blocked": "kuvinjwe ngu __card__",
+  "at-risk-reason-idle": "kute umsebenti emalangeni langu __days__",
   "above-selected-swimlane": "Ngetulu kwemzila lokhetsiwe",
   "accept": "Yemukela",
   "account-locked": "I-akhawunti ikhiywe kwesikhashana ngenca yemetamo leminyenti yekungena leyehlulekile. Uyacelwa uphindze wetame ngekuhamba kwesikhatsi.",

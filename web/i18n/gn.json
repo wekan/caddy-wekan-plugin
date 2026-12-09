@@ -1,4 +1,9 @@
 {
+  "stop": "Emombyta",
+  "at-risk-reason-overdue": "ohasa ára",
+  "at-risk-reason-due-soon": "opáta mokõi ára ryepýpe ha ndojejapói pa'ũ checklist",
+  "at-risk-reason-blocked": "__card__ ojoko",
+  "at-risk-reason-idle": "ndaipóri tembiapo __days__ ára",
   "above-selected-swimlane": "Tape ojeporavóva ári",
   "accept": "Moneĩ",
   "account-locked": "Mba'ete ojejoko sapy'a heta jeike osẽvaíva rupi. Eñeha'ãjey ag̃ave.",

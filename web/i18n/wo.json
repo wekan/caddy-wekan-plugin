@@ -1,4 +1,9 @@
 {
+  "stop": "Ko dox",
+  "at-risk-reason-overdue": "jot gi weesu na",
+  "at-risk-reason-due-soon": "war na jeex ci ñaari fan te lu yées genn-wàll ci limu ko ñu def",
+  "at-risk-reason-blocked": "__card__ moo ko tëj",
+  "at-risk-reason-idle": "amul liggéey ci __days__ fan",
   "above-selected-swimlane": "Ci kaw yoon bi ñu tànn",
   "accept": "Nangu",
   "account-locked": "Tëj nañu kont bi ci diir bu gàtt ndax jéem yu bari yu lajj ngir dugg. Jéemaatal gannaaw.",

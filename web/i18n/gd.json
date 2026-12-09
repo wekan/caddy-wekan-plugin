@@ -1,4 +1,9 @@
 {
+  "stop": "Stad",
+  "at-risk-reason-overdue": "fadalach",
+  "at-risk-reason-due-soon": "ri phàigheadh taobh a-staigh dà latha le nas lugha na leth dhen liosta-dearbhaidh deiseil",
+  "at-risk-reason-blocked": "air a bhacadh le __card__",
+  "at-risk-reason-idle": "gun ghnìomhachd fad __days__ latha",
   "above-selected-swimlane": "Os cionn na sreath-snàmh taghte",
   "accept": "Gabh ris",
   "account-locked": "Tha an cunntas glaiste rè ùine air sgàth cus oidhirpean clàraidh a-steach a dh'fhàillig. Feuch ris a-rithist an ceann greis.",

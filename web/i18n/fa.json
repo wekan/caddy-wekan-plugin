@@ -1,4 +1,9 @@
 {
+  "stop": "توقف کامل",
+  "at-risk-reason-overdue": "از موعد گذشته",
+  "at-risk-reason-due-soon": "تا دو روز دیگر سررسید است و کمتر از نیمی از چک‌لیستش انجام شده",
+  "at-risk-reason-blocked": "مسدود شده توسط __card__",
+  "at-risk-reason-idle": "__days__ روز بدون فعالیت",
   "above-selected-swimlane": "بالای مسیر انتخاب‌شده",
   "accept": "پذیرفتن",
   "account-locked": "حساب به دلیل تلاش‌های ناموفق زیاد در ورود موقتاً قفل شده است. لطفاً بعداً دوباره تلاش کنید.",

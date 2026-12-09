@@ -1,4 +1,9 @@
 {
+  "stop": "بندول",
+  "at-risk-reason-overdue": "له وخته وتلې",
+  "at-risk-reason-due-soon": "په دوو ورځو کې باید بشپړه شي او د چک‌لیست له نیمایي لږ شوی",
+  "at-risk-reason-blocked": "د __card__ له خوا بنده شوې",
+  "at-risk-reason-idle": "__days__ ورځې هیڅ فعالیت نشته",
   "above-selected-swimlane": "د ټاکل شوې کرښې پورته",
   "accept": "منل",
   "account-locked": "ګڼون د ډېرو ناکامو ننوتلو هڅو له امله لنډمهاله بند دی. مهرباني وکړئ وروسته بيا هڅه وکړئ.",

@@ -1,4 +1,9 @@
 {
+  "stop": "Haɓtu",
+  "at-risk-reason-overdue": "sahaa mum ɓennii",
+  "at-risk-reason-due-soon": "ina timmoo e nder balɗe ɗiɗi, ko ɓuri famɗude feccere doggol mum waɗaa",
+  "at-risk-reason-blocked": "__card__ haɗii",
+  "at-risk-reason-idle": "alaa golle balɗe __days__",
   "above-selected-swimlane": "Dow laawol cuɓaangol",
   "accept": "Jaɓ",
   "account-locked": "Konte ɗee sokaama seeɗa sabu etorɗe ceŋagol wooruɗe keewɗe. Tiiɗno eto kadi caggal.",

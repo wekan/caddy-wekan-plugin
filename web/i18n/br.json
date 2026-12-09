@@ -1,4 +1,9 @@
 {
+  "stop": "Paouez",
+  "at-risk-reason-overdue": "dale ennañ",
+  "at-risk-reason-due-soon": "termen a-benn daou zevezh gant nebeutoc'h eget an hanter eus e roll-gwiriañ graet",
+  "at-risk-reason-blocked": "stanket gant __card__",
+  "at-risk-reason-idle": "oberiantiz ebet abaoe __days__ devezh",
   "above-selected-swimlane": "A-us d’an trepas dibabet",
   "accept": "Asantiñ",
   "account-locked": "Stanket eo ar gont evit ur pennad abalamour da re a daolioù kennaskañ c’hwitet. Klaskit en-dro diwezhatoc’h.",

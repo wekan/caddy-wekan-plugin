@@ -1,4 +1,9 @@
 {
+  "stop": "थांबोवात",
+  "at-risk-reason-overdue": "वेळ उतरलो",
+  "at-risk-reason-due-soon": "दोन दिसांनी निमाणी तारीख आनी चेकलिस्टीचो अर्दे परस उणो जाला",
+  "at-risk-reason-blocked": "__card__ न आडायला",
+  "at-risk-reason-idle": "__days__ दीस कसलीच हालचाल ना",
   "above-selected-swimlane": "निवडिल्ल्या मार्गाच्या वयर",
   "accept": "स्वीकारात",
   "account-locked": "खूब असफळ प्रवेश यत्नांमुळे खात्याक तात्पुरतें कुलूप लायलां. उपरांत परत यत्न करात.",

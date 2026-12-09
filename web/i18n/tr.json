@@ -1,4 +1,9 @@
 {
+  "stop": "Durdur",
+  "at-risk-reason-overdue": "gecikmiş",
+  "at-risk-reason-due-soon": "iki gün içinde bitmeli ve kontrol listesinin yarısından azı yapıldı",
+  "at-risk-reason-blocked": "__card__ tarafından engellendi",
+  "at-risk-reason-idle": "__days__ gündür etkinlik yok",
   "above-selected-swimlane": "Seçili kulvarın üstünde",
   "accept": "Kabul Et",
   "account-locked": "Çok fazla başarısız giriş denemesi nedeniyle hesap geçici olarak kilitlendi. Lütfen daha sonra tekrar deneyin.",

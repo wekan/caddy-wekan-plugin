@@ -1,4 +1,9 @@
 {
+  "stop": "Emisa",
+  "at-risk-reason-overdue": "e fetilwe ke nako",
+  "at-risk-reason-due-soon": "e lokela ho fela ka matsatsi a mabedi mme ho entswe ka tlase ho halofo ya lethathamo",
+  "at-risk-reason-blocked": "e thibilwe ke __card__",
+  "at-risk-reason-idle": "ha ho mosebetsi ka matsatsi a __days__",
   "above-selected-swimlane": "Ka hodima tsela e kgethilweng",
   "accept": "Amohela",
   "account-locked": "Akhaonto e notletswe nakwana ka lebaka la diteko tse ngata tse hlolehileng tsa ho kena. Ka kopo leka hape hamorao.",

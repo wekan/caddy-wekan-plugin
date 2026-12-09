@@ -1,4 +1,9 @@
 {
+  "stop": "Stopp",
+  "at-risk-reason-overdue": "forfalt",
+  "at-risk-reason-due-soon": "forfaller innen to dager med mindre enn halvparten av sjekklista gjort",
+  "at-risk-reason-blocked": "blokkert av __card__",
+  "at-risk-reason-idle": "ingen aktivitet på __days__ dager",
   "above-selected-swimlane": "Over valgt svømmebane",
   "accept": "Godkjenn",
   "account-locked": "Kontoen er midlertidig låst på grunn av for mange mislykkede innloggingsforsøk. Vennligst prøv igjen senere.",

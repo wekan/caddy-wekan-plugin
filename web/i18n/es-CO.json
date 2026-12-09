@@ -1,4 +1,9 @@
 {
+  "stop": "Detener",
+  "at-risk-reason-overdue": "vencida",
+  "at-risk-reason-due-soon": "vence en dos días con menos de la mitad de su lista de verificación hecha",
+  "at-risk-reason-blocked": "bloqueada por __card__",
+  "at-risk-reason-idle": "sin actividad en __days__ días",
   "above-selected-swimlane": "Encima del carril seleccionado",
   "accept": "Aceptar",
   "account-locked": "La cuenta está bloqueada temporalmente debido a demasiados intentos de inicio de sesión fallidos. Por favor inténtalo de nuevo más tarde.",

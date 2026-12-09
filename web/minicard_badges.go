@@ -3,6 +3,7 @@ package web
 import (
 	"context"
 	"strings"
+	"time"
 	"unicode/utf8"
 
 	"go.mongodb.org/mongo-driver/v2/bson"
@@ -230,7 +231,15 @@ func (s *Server) annotateMinicards(ctx context.Context, b *Board, viewer *User, 
 			checklistDateFormat = "YYYY-MM-DD"
 		}
 	}
-	checklists := s.minicardChecklists(ctx, cardIDs, boardFlag(board, "allowsChecklistCountBadgeOnMinicard", false), checklistDateFormat)
+	showCount := boardFlag(board, "allowsChecklistCountBadgeOnMinicard", false)
+	checklists := s.minicardChecklists(ctx, cardIDs, showCount, checklistDateFormat)
+	var risk map[string][]minicardRiskReason
+	for _, part := range parts {
+		if part.Key == "dates" && boardFlag(board, "allowsAtRiskOnMinicard", true) {
+			risk = s.minicardRisks(ctx, b, viewer, all, time.Now())
+			break
+		}
+	}
 	for i := range lanes {
 		for j := range lanes[i].Lists {
 			for k := range lanes[i].Lists[j].Cards {
@@ -262,7 +271,7 @@ func (s *Server) annotateMinicards(ctx context.Context, b *Board, viewer *User, 
 				c.MinicardShowCover = showCover
 				c.MinicardCanCollapse = allowCollapse
 				c.MinicardCanShowMenu = allowMenu && b.Writable(viewer, "write", c)
-				c.MinicardDates = minicardDatesOf(board, c, dateFormat)
+				c.MinicardDates = minicardDatesOf(board, c, dateFormat, risk[c.ID])
 				if showMembers {
 					for _, m := range c.Members {
 						if p, ok := names[m]; ok {

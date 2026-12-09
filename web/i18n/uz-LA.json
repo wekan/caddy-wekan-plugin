@@ -1,4 +1,9 @@
 {
+  "stop": "STOP",
+  "at-risk-reason-overdue": "muddati o'tgan",
+  "at-risk-reason-due-soon": "ikki kun ichida tugashi kerak va ro'yxatning yarmidan kami bajarilgan",
+  "at-risk-reason-blocked": "__card__ to'sib qo'ygan",
+  "at-risk-reason-idle": "__days__ kundan beri hech qanday faollik yo'q",
   "above-selected-swimlane": "Tanlangan suzish chizig'ining tepasida",
   "accept": "Qabul qiling",
   "account-locked": "Kirish uchun juda koʻp muvaffaqiyatsiz urinishlar tufayli hisob vaqtinchalik bloklangan. Keyinroq qayta urinib ko‘ring.",

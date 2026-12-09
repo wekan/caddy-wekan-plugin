@@ -1,4 +1,9 @@
 {
+  "stop": "Emiša",
+  "at-risk-reason-overdue": "e fetilwe ke nako",
+  "at-risk-reason-due-soon": "e swanetše go fela matšatšing a mabedi gomme go dirilwe ka tlase ga seripa sa lenaneo",
+  "at-risk-reason-blocked": "e thibilwe ke __card__",
+  "at-risk-reason-idle": "ga go mošomo matšatši a __days__",
   "above-selected-swimlane": "Godimo ga mothalo wa go rutha wo o kgethilwego",
   "accept": "Amogela",
   "account-locked": "Akhaonto e notletšwe nakwana ka lebaka la maiteko a mantši kudu a go tsena ao a paletšwego. Hle leka gape ka morago.",

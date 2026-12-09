@@ -1,4 +1,9 @@
 {
+  "stop": "Hentikan",
+  "at-risk-reason-overdue": "terlambat",
+  "at-risk-reason-due-soon": "jatuh tempo dalam dua hari dengan kurang dari separuh daftar periksa selesai",
+  "at-risk-reason-blocked": "diblokir oleh __card__",
+  "at-risk-reason-idle": "tidak ada aktivitas selama __days__ hari",
   "above-selected-swimlane": "Di atas swimlane yang dipilih",
   "accept": "Menerima",
   "account-locked": "Akun terkunci sementara karena terlalu banyak upaya login yang gagal. Silakan coba lagi nanti.",

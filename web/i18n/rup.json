@@ -1,4 +1,9 @@
 {
+  "stop": "Astãmãtsea",
+  "at-risk-reason-overdue": "tu amãnari",
+  "at-risk-reason-due-soon": "lipseashti s-bitiseascã tu doauã dzãli shi easti faptã ma putsãn di giumitati",
+  "at-risk-reason-blocked": "blucatã di __card__",
+  "at-risk-reason-idle": "tsiva activitati di __days__ dzãli",
   "above-selected-swimlane": "Nsus di calea aleaptã",
   "accept": "Aprochi",
   "account-locked": "Contul easti blocat ti niheam cã s-featsirã multi probi di intrari fãrã suxes. Ti pãlãcãrsescu, caftã diznou ma nãpoi.",

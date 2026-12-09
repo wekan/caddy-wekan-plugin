@@ -1,4 +1,9 @@
 {
+  "stop": "Whakamutu",
+  "at-risk-reason-overdue": "kua tōmuri",
+  "at-risk-reason-due-soon": "me oti i roto i ngā rā e rua, kāore anō kia oti te hāwhe o tana rārangi",
+  "at-risk-reason-blocked": "kua aukatia e __card__",
+  "at-risk-reason-idle": "kāore he mahi mō ngā rā __days__",
   "above-selected-swimlane": "Ki runga ake i te kauhanga kua tīpakohia",
   "accept": "Whakaae",
   "account-locked": "Kua maukati rangitahi te pūkete nā te nui rawa o ngā whakamātau takiuru rahua. Tēnā ngana anō ā muri ake.",

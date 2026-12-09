@@ -1,4 +1,9 @@
 {
+  "stop": "Cur stad er",
+  "at-risk-reason-overdue": "lurg y traa",
+  "at-risk-reason-due-soon": "cooie taghyn daa laa as ny sloo na lieh jeh'n rolley jeant",
+  "at-risk-reason-blocked": "er ny lhiettal liorish __card__",
+  "at-risk-reason-idle": "gyn obbyr rish __days__ laa",
   "above-selected-swimlane": "Heose er cassan reih't",
   "accept": "Gow",
   "account-locked": "Ta'n coontys glast rish tammylt kyndagh rish rouyr prowalyn çheet stiagh foillagh. Prow reesht ny s'anmey.",

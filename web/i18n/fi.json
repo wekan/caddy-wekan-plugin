@@ -1,4 +1,9 @@
 {
+  "stop": "Pysäytä",
+  "at-risk-reason-overdue": "myöhässä",
+  "at-risk-reason-due-soon": "erääntyy kahden päivän sisällä ja alle puolet tarkistuslistasta tehty",
+  "at-risk-reason-blocked": "estää __card__",
+  "at-risk-reason-idle": "ei toimintaa __days__ päivään",
   "above-selected-swimlane": "Valitun uimaradan yläpuolelle",
   "accept": "Hyväksy",
   "account-locked": "Tili on tilapäisesti lukittu liian monen epäonnistuneen kirjautumisyrityksen vuoksi. Yritä myöhemmin uudelleen.",

@@ -1,4 +1,9 @@
 {
+  "stop": "Stopp",
+  "at-risk-reason-overdue": "försenad",
+  "at-risk-reason-due-soon": "förfaller inom två dagar med mindre än hälften av checklistan klar",
+  "at-risk-reason-blocked": "blockerad av __card__",
+  "at-risk-reason-idle": "ingen aktivitet på __days__ dagar",
   "above-selected-swimlane": "Ovanför vald simbana",
   "accept": "Acceptera",
   "account-locked": "Kontot är tillfälligt låst på grund av för många misslyckade inloggningsförsök. Vänligen försök igen senare.",

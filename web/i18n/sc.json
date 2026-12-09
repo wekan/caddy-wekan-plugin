@@ -1,4 +1,9 @@
 {
+  "stop": "Firma",
+  "at-risk-reason-overdue": "in ritardu",
+  "at-risk-reason-due-soon": "iscadet intro de duas dies cun mancu de sa metade de sa lista fata",
+  "at-risk-reason-blocked": "blocada dae __card__",
+  "at-risk-reason-idle": "peruna atividade dae __days__ dies",
   "above-selected-swimlane": "Subra de sa corsia seletzionada",
   "accept": "Atzeta",
   "account-locked": "Su contu est blocadu pro unu pagu de tempus ca bi sunt istadas tropu proas de atzessu faddidas. Torra a proare prus a tardu.",

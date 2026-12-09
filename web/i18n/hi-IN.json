@@ -1,4 +1,9 @@
 {
+  "stop": "बंद करें",
+  "at-risk-reason-overdue": "समय से पीछे",
+  "at-risk-reason-due-soon": "दो दिन में नियत और चेकलिस्ट का आधे से कम पूरा",
+  "at-risk-reason-blocked": "__card__ द्वारा अवरुद्ध",
+  "at-risk-reason-idle": "__days__ दिन से कोई गतिविधि नहीं",
   "above-selected-swimlane": "चयनित स्विमलेन के ऊपर",
   "accept": "स्वीकार",
   "account-locked": "बहुत अधिक विफल लॉगिन प्रयासों के कारण खाता अस्थायी रूप से तालाबंद है। कृपया बाद में फिर से प्रयास करें।",

@@ -1,4 +1,9 @@
 {
+  "stop": "Stopem",
+  "at-risk-reason-overdue": "i let finis",
+  "at-risk-reason-due-soon": "i mas finis insaed long tu dei mo i no finisim haf blong cheklis",
+  "at-risk-reason-blocked": "__card__ i blokem",
+  "at-risk-reason-idle": "i no gat wok blong __days__ dei",
   "above-selected-swimlane": "Antap long swimlane we yu jusum",
   "accept": "Akseptem",
   "account-locked": "Oli lokem akaon smoltaem from oli traem go insaed plante taem tumas we i no wok. Plis traem bakegen biaen.",

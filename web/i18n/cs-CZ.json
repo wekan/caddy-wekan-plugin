@@ -1,4 +1,9 @@
 {
+  "stop": "Zastavit",
+  "at-risk-reason-overdue": "po termínu",
+  "at-risk-reason-due-soon": "termín do dvou dnů a hotová méně než polovina kontrolního seznamu",
+  "at-risk-reason-blocked": "blokovaná kartou __card__",
+  "at-risk-reason-idle": "žádná aktivita __days__ dní",
   "above-selected-swimlane": "Nad vybranou dráhou",
   "accept": "Přijmout",
   "account-locked": "Účet je dočasně uzamčen kvůli příliš mnoha neúspěšným pokusům o přihlášení. Zkuste to prosím později.",

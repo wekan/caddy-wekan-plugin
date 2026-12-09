@@ -1,4 +1,9 @@
 {
+  "stop": "Steðga",
+  "at-risk-reason-overdue": "farið um freist",
+  "at-risk-reason-due-soon": "freist innan tveir dagar og minni enn helvtin av kanningarlistanum gjørdur",
+  "at-risk-reason-blocked": "forðað av __card__",
+  "at-risk-reason-idle": "eingin virksemi í __days__ dagar",
   "above-selected-swimlane": "Oman fyri valda beinið",
   "accept": "Góðtak",
   "account-locked": "Kontan er læst fyribils vegna ov nógvar miseydnaðar innritanarroyndir. Royn aftur seinni.",

@@ -1,4 +1,9 @@
 {
+  "stop": "Stad",
+  "at-risk-reason-overdue": "thar téarma",
+  "at-risk-reason-due-soon": "dlite laistigh de dhá lá agus níos lú ná leath dá seicliosta déanta",
+  "at-risk-reason-blocked": "bactha ag __card__",
+  "at-risk-reason-idle": "gan aon ghníomhaíocht le __days__ lá",
   "above-selected-swimlane": "Os cionn an lána snámha roghnaithe",
   "accept": "Glac",
   "account-locked": "Tá an cuntas glasáilte go sealadach mar gheall ar an iomarca iarrachtaí logála isteach teipthe. Bain triail eile as ar ball.",

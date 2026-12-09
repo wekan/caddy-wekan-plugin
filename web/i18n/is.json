@@ -1,4 +1,9 @@
 {
+  "stop": "Stöðva",
+  "at-risk-reason-overdue": "komið fram yfir",
+  "at-risk-reason-due-soon": "skiladagur innan tveggja daga og minna en helmingur gátlistans búinn",
+  "at-risk-reason-blocked": "læst af __card__",
+  "at-risk-reason-idle": "engin virkni í __days__ daga",
   "above-selected-swimlane": "Fyrir ofan valda sundbraut",
   "accept": "Samþykkja",
   "account-locked": "Aðgangurinn er tímabundið læstur vegna of margra misheppnaðra innskráningartilrauna. Reyndu aftur síðar.",

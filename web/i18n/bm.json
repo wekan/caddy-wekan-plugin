@@ -1,4 +1,9 @@
 {
+  "stop": "A jɔ",
+  "at-risk-reason-overdue": "a waati tɛmɛna",
+  "at-risk-reason-due-soon": "a ka kan ka ban tile fila kɔnɔ, a ka lisɛli tilancɛ ma dafa",
+  "at-risk-reason-blocked": "__card__ y'a bali",
+  "at-risk-reason-idle": "baara si tɛ tile __days__",
   "above-selected-swimlane": "Swimlane sugandilen sanfɛ",
   "accept": "Sɔn",
   "account-locked": "Jatebɔsɛbɛn datugura waati dɔ kɔnɔ, sabu donni fililen caman kɛra. Aw ye a lajɛ kokura kɔfɛ.",

@@ -1,4 +1,9 @@
 {
+  "stop": "Seiska",
+  "at-risk-reason-overdue": "üle tähtaja",
+  "at-risk-reason-due-soon": "tähtaeg kahe päeva pärast ja vähem kui pool kontrollnimekirjast tehtud",
+  "at-risk-reason-blocked": "blokeeritud kaardi __card__ poolt",
+  "at-risk-reason-idle": "__days__ päeva ilma tegevuseta",
   "above-selected-swimlane": "Valitud ujumisraja kohal",
   "accept": "Aktsepteeri",
   "account-locked": "Konto on ajutiselt lukustatud liiga paljude ebaõnnestunud sisselogimiskatsete tõttu. Palun proovi hiljem uuesti.",

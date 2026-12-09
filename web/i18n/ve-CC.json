@@ -1,4 +1,9 @@
 {
+  "stop": "Ferma",
+  "at-risk-reason-overdue": "in ritardo",
+  "at-risk-reason-due-soon": "scade drento do dì co manco de ła metà de ła so lista fata",
+  "at-risk-reason-blocked": "blocà da __card__",
+  "at-risk-reason-idle": "nisuna atività da __days__ dì",
   "above-selected-swimlane": "Sora ła corsia sełesionà",
   "accept": "Acèta",
   "account-locked": "L'account el xe blocà temporaneamente par massa tentativi de login falìi. Par piaser prova de novo pì tardi.",

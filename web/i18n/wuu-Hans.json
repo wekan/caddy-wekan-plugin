@@ -1,4 +1,9 @@
 {
+  "stop": "停止",
+  "at-risk-reason-overdue": "已逾期",
+  "at-risk-reason-due-soon": "两天内到期且检查清单完成不到一半",
+  "at-risk-reason-blocked": "被 __card__ 阻塞",
+  "at-risk-reason-idle": "已 __days__ 天没有活动",
   "above-selected-swimlane": "勒选中个泳道上头",
   "accept": "接受",
   "account-locked": "登录失败次数忒多，账户暂时锁定仔。请过一歇再试。",

@@ -1,4 +1,9 @@
 {
+  "stop": "Hagarika",
+  "at-risk-reason-overdue": "yarenze igihe",
+  "at-risk-reason-due-soon": "itegerezwa kurangira mu misi ibiri kandi ibitarenze igice c'urutonde vyakozwe",
+  "at-risk-reason-blocked": "ihagaritswe na __card__",
+  "at-risk-reason-idle": "nta gikorwa mu misi __days__",
   "above-selected-swimlane": "Hejuru y'umurongo watowe",
   "accept": "Emera",
   "account-locked": "Konti yugariwe akanya kubera kugerageza kwinjira incuro nyinshi bikanka. Turagusavye wongere ugerageze hanyuma.",

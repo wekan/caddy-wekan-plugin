@@ -1,4 +1,9 @@
 {
+  "stop": "중지",
+  "at-risk-reason-overdue": "기한 지남",
+  "at-risk-reason-due-soon": "2일 이내 마감인데 체크리스트가 절반도 완료되지 않음",
+  "at-risk-reason-blocked": "__card__에 의해 차단됨",
+  "at-risk-reason-idle": "__days__일 동안 활동 없음",
   "above-selected-swimlane": "선택한 스윔레인 위",
   "accept": "확인",
   "account-locked": "로그인 시도 실패가 너무 많아 계정이 일시적으로 잠겼습니다. 나중에 다시 시도하세요.",

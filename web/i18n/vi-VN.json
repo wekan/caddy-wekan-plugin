@@ -1,4 +1,9 @@
 {
+  "stop": "Dừng",
+  "at-risk-reason-overdue": "quá hạn",
+  "at-risk-reason-due-soon": "đến hạn trong hai ngày mà chưa xong một nửa danh sách kiểm tra",
+  "at-risk-reason-blocked": "bị chặn bởi __card__",
+  "at-risk-reason-idle": "không có hoạt động trong __days__ ngày",
   "above-selected-swimlane": "Phía trên làn ngang đã chọn",
   "accept": "Chấp nhận",
   "account-locked": "Tài khoản tạm thời bị khóa do quá nhiều lần đăng nhập thất bại. Vui lòng thử lại sau.",

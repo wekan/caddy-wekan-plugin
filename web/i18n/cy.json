@@ -1,4 +1,9 @@
 {
+  "stop": "Stopio",
+  "at-risk-reason-overdue": "yn hwyr",
+  "at-risk-reason-due-soon": "yn ddyledus o fewn deuddydd gyda llai na hanner ei rhestr wirio wedi'i gwneud",
+  "at-risk-reason-blocked": "wedi'i rhwystro gan __card__",
+  "at-risk-reason-idle": "dim gweithgarwch ers __days__ diwrnod",
   "above-selected-swimlane": "Uchod y lôn nofio a ddewiswyd",
   "accept": "Derbyn",
   "account-locked": "Mae'r cyfrif wedi'i gloi dros dro oherwydd bod gormod o ymdrechion mewngofnodi wedi methu. Ceisiwch eto yn nes ymlaen.",

@@ -1,4 +1,9 @@
 {
+  "stop": "Stopp",
+  "at-risk-reason-overdue": "iwwerfälleg",
+  "at-risk-reason-due-soon": "bannent zwee Deeg fälleg a manner wéi d'Hallschent vun der Checklëscht gemaach",
+  "at-risk-reason-blocked": "blockéiert vun __card__",
+  "at-risk-reason-idle": "keng Aktivitéit zënter __days__ Deeg",
   "above-selected-swimlane": "Iwwer der ausgewielter Bunn",
   "accept": "Akzeptéieren",
   "account-locked": "De Kont ass wéinst ze vill feelgeschloene Umeldeversich temporär gespaart. Probéiert w.e.g. méi spéit nach eng Kéier.",

@@ -1,4 +1,9 @@
 {
+  "stop": "Ferme",
+  "at-risk-reason-overdue": "in ritart",
+  "at-risk-reason-due-soon": "e scjat in doi dîs cun mancul di metât de sô liste fate",
+  "at-risk-reason-blocked": "blocade di __card__",
+  "at-risk-reason-idle": "nissune ativitât di __days__ dîs",
   "above-selected-swimlane": "Sopra la swimlane selezioneta",
   "accept": "Acete",
   "account-locked": "L'account è temporisneamente bloccato a causa di troppi tentativi di accesso falliti. Riprova più tardi.",

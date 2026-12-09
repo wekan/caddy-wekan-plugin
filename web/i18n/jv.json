@@ -1,4 +1,9 @@
 {
+  "stop": "Mandheg",
+  "at-risk-reason-overdue": "telat",
+  "at-risk-reason-due-soon": "tenggat ing rong dina lan kurang saka separo daftar priksa rampung",
+  "at-risk-reason-blocked": "diblokir dening __card__",
+  "at-risk-reason-idle": "ora ana kagiyatan suwene __days__ dina",
   "above-selected-swimlane": "Ing ndhuwur swimlane sing dipilih",
   "accept": "Tampani",
   "account-locked": "Akun dikunci sauntara amarga kakehan upaya mlebu sing gagal. Mangga coba maneh mengko.",

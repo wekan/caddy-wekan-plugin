@@ -1,4 +1,9 @@
 {
+  "stop": "Dayan",
+  "at-risk-reason-overdue": "gecikib",
+  "at-risk-reason-due-soon": "iki gün ərzində bitməlidir və yoxlama siyahısının yarısından azı edilib",
+  "at-risk-reason-blocked": "__card__ tərəfindən bloklanıb",
+  "at-risk-reason-idle": "__days__ gündür heç bir fəaliyyət yoxdur",
   "above-selected-swimlane": "Seçilmiş üzgüçülük xəttinin üstündə",
   "accept": "Qəbul edin",
   "account-locked": "Hesab çoxlu uğursuz giriş cəhdləri səbəbindən müvəqqəti olaraq kilidlənib. Daha sonra yenidən cəhd edin.",

@@ -1,4 +1,9 @@
 {
+  "stop": "Kanpe",
+  "at-risk-reason-overdue": "an reta",
+  "at-risk-reason-due-soon": "dat limit nan de jou ak mwens pase mwatye lis verifikasyon an fèt",
+  "at-risk-reason-blocked": "bloke pa __card__",
+  "at-risk-reason-idle": "pa gen aktivite depi __days__ jou",
   "above-selected-swimlane": "Anlè kouloir ki chwazi a",
   "accept": "Aksepte",
   "account-locked": "Kont lan bloke tanporèman akoz twòp tantativ koneksyon ki echwe. Tanpri eseye ankò pita.",

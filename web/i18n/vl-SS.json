@@ -1,4 +1,9 @@
 {
+  "stop": "Stoppen",
+  "at-risk-reason-overdue": "te loate",
+  "at-risk-reason-due-soon": "vervalt binnen twee dagn me minder of de 'elft van de checklist gedoan",
+  "at-risk-reason-blocked": "geblokkeerd deur __card__",
+  "at-risk-reason-idle": "gin activiteit sinds __days__ dagn",
   "above-selected-swimlane": "Boven geselecteerde swimlane",
   "accept": "Accepteren",
   "account-locked": "Account tijdelijk geblokkeerd door te veel mislukte aanmeldpogingen. Probeer het later nog eens.",

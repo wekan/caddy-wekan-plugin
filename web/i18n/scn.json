@@ -1,4 +1,9 @@
 {
+  "stop": "Ferma",
+  "at-risk-reason-overdue": "n ritardu",
+  "at-risk-reason-due-soon": "scadi nta dui jorna cu menu dâ mità dâ lista fatta",
+  "at-risk-reason-blocked": "bluccata di __card__",
+  "at-risk-reason-idle": "nudda attività di __days__ jorna",
   "above-selected-swimlane": "Sopra la swimlane scegghita",
   "accept": "Accetta",
   "account-locked": "L'account è temporaneamenti bloccato a causa di troppi tentativi di accesso falliti. Riprova più tardi.",

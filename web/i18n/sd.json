@@ -1,4 +1,9 @@
 {
+  "stop": "بند ڪريو",
+  "at-risk-reason-overdue": "دير سان",
+  "at-risk-reason-due-soon": "ٻن ڏينهن ۾ مقرر ۽ چيڪ لسٽ جو اڌ کان گهٽ مڪمل",
+  "at-risk-reason-blocked": "__card__ طرفان روڪيل",
+  "at-risk-reason-idle": "__days__ ڏينهن کان ڪا سرگرمي ناهي",
   "above-selected-swimlane": "چونڊيل سوئم لين کان مٿي",
   "accept": "قبول ڪريو",
   "account-locked": "تمام گهڻين ناڪام لاگ ان ڪوششن سبب اڪائونٽ عارضي طور بند آهي. مهرباني ڪري پوءِ ٻيهر ڪوشش ڪريو.",

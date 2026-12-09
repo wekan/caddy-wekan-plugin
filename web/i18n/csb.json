@@ -1,4 +1,9 @@
 {
+  "stop": "Zatrzëmôj",
+  "at-risk-reason-overdue": "pò terminie",
+  "at-risk-reason-due-soon": "termin w dwa dni ë zrobiono mni jak pół lëstë",
+  "at-risk-reason-blocked": "zablokòwónô przez __card__",
+  "at-risk-reason-idle": "nijednégò dzejaniô òd __days__ dni",
   "above-selected-swimlane": "Nad wëbróną stegną",
   "accept": "Przëjimnij",
   "account-locked": "Kònto je timczasno zablokòwóné przez zbëtk nieùdałëch prób logòwaniô. Spróbùjë jesz rôz pózni.",

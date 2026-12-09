@@ -1,4 +1,9 @@
 {
+  "stop": "Taofi",
+  "at-risk-reason-overdue": "ua tuai",
+  "at-risk-reason-due-soon": "e tatau ona uma i aso e lua ma e itiiti ifo i le afa o lana lisi ua uma",
+  "at-risk-reason-blocked": "poloka e __card__",
+  "at-risk-reason-idle": "leai se gaioiga mo aso e __days__",
   "above-selected-swimlane": "I luga o le ala filifilia",
   "accept": "Talia",
   "account-locked": "Ua loka mo sina taimi le teugatupe ona o le tele o taumafaiga lē manuia e ulufale. Faamolemole toe taumafai mulimuli ane.",

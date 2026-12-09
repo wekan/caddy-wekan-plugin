@@ -1,4 +1,9 @@
 {
+  "stop": "hoʻōki",
+  "at-risk-reason-overdue": "ua hala ka manawa",
+  "at-risk-reason-due-soon": "pau i loko o ʻelua lā me ka emi ma lalo o ka hapalua o kona papa helu i hana ʻia",
+  "at-risk-reason-blocked": "ua pāpā ʻia e __card__",
+  "at-risk-reason-idle": "ʻaʻohe hana no nā lā __days__",
   "above-selected-swimlane": "ma luna koho ʻia ala ʻauʻau",
   "accept": "ʻae",
   "account-locked": "moʻokāki he kemapolalilawa laka ʻia kue i koo manawa hāʻule ʻeʻe nā hoʻāʻo. e ʻoluʻolu kalawa hou lakela.",

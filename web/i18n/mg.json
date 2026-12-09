@@ -1,4 +1,9 @@
 {
+  "stop": "Atsaharo",
+  "at-risk-reason-overdue": "tara",
+  "at-risk-reason-due-soon": "tokony ho vita ao anatin'ny roa andro nefa latsaky ny antsasaky ny lisitra no vita",
+  "at-risk-reason-blocked": "sakanan'ny __card__",
+  "at-risk-reason-idle": "tsy misy hetsika nandritra ny __days__ andro",
   "above-selected-swimlane": "Ambonin'ny lalana voafidy",
   "accept": "Ekeo",
   "account-locked": "Voahidy vetivety ny kaonty noho ny fanandramana fidirana tsy nahomby be loatra. Andramo indray afaka kelikely.",

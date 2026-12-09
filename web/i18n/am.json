@@ -1,4 +1,9 @@
 {
+  "stop": "አቁም",
+  "at-risk-reason-overdue": "ጊዜው ያለፈበት",
+  "at-risk-reason-due-soon": "በሁለት ቀናት ውስጥ የሚያበቃ እና ከዝርዝሩ ግማሽ ያነሰ የተጠናቀቀ",
+  "at-risk-reason-blocked": "በ__card__ የታገደ",
+  "at-risk-reason-idle": "ለ__days__ ቀናት ምንም እንቅስቃሴ የለም",
   "above-selected-swimlane": "ከተመረጠው የመዋኛ መስመር በላይ",
   "accept": "ተቀበል",
   "account-locked": "በጣም ብዙ ያልተሳኩ የመግቢያ ሙከራዎች ስለነበሩ መለያው ለጊዜው ተቆልፏል። እባክዎ ቆይተው እንደገና ይሞክሩ።",

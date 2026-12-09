@@ -1,4 +1,9 @@
 {
+  "stop": "Stopim",
+  "at-risk-reason-overdue": "lait pinis",
+  "at-risk-reason-due-soon": "mas pinis insait long tupela de na i no pinis yet hap bilong lis",
+  "at-risk-reason-blocked": "__card__ i pasim",
+  "at-risk-reason-idle": "i no gat wok long __days__ de",
   "above-selected-swimlane": "Antap long makim pinis rot",
   "accept": "Kisim",
   "account-locked": "Akaun i lok inap liklik taim bikos planti traim bilong go insait i no wok. Traim gen bihain.",

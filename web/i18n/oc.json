@@ -1,4 +1,9 @@
 {
+  "stop": "Arrestar",
+  "at-risk-reason-overdue": "en retard",
+  "at-risk-reason-due-soon": "escasença dins dos jorns amb mens de la mitat de sa lista facha",
+  "at-risk-reason-blocked": "blocada per __card__",
+  "at-risk-reason-idle": "cap d'activitat dempuèi __days__ jorns",
   "above-selected-swimlane": "Al dessús del corredor seleccionat",
   "accept": "Acceptar",
   "account-locked": "Lo compte es blocat temporàriament per tròp d'ensages de connexion fracassats. Tornatz ensajar pus tard.",

@@ -1,4 +1,9 @@
 {
+  "stop": "Ihinto",
+  "at-risk-reason-overdue": "lampas na",
+  "at-risk-reason-due-soon": "takdang petsa sa loob ng dalawang araw at wala pang kalahati ng checklist ang tapos",
+  "at-risk-reason-blocked": "hinarangan ng __card__",
+  "at-risk-reason-idle": "walang aktibidad sa loob ng __days__ araw",
   "above-selected-swimlane": "Above napili daan",
   "accept": "Tanggapin",
   "account-locked": "Account ay temporarily locked takda sa too many nabigo mag-login mga pagtatangka. Please try again mamaya.",

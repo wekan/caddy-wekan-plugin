@@ -1,4 +1,9 @@
 {
+  "stop": "Seižuta",
+  "at-risk-reason-overdue": "aig om mänd",
+  "at-risk-reason-due-soon": "lopaig kahten päivän aigan i tehtud om vähemba poliže nimikirjaspäi",
+  "at-risk-reason-blocked": "sen salbab __card__",
+  "at-risk-reason-idle": "ei ole radod __days__ päiväd",
   "above-selected-swimlane": "Valitud ujundšoidun päl",
   "accept": "Ota",
   "account-locked": "Akkauntal om keskaigaine saubatuz, sikš miše oma olnuded lujas äi vigoidenke sistemaha tulendan rohkaidusid. Ole hüvä, ladi möst möhemba.",

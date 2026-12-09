@@ -1,4 +1,9 @@
 {
+  "stop": "Yimisa",
+  "at-risk-reason-overdue": "yi hundzeriwile hi nkarhi",
+  "at-risk-reason-due-soon": "yi fanele ku hela hi masiku mambirhi naswona ku endliwile ehansi ka hafu ya nxaxamelo",
+  "at-risk-reason-blocked": "yi siveriwile hi __card__",
+  "at-risk-reason-idle": "a ku na ntirho eka masiku ya __days__",
   "above-selected-swimlane": "Ehenhla ka ndlela leyi hlawuriweke",
   "accept": "amukela",
   "account-locked": "Akhawunti yi pfaleriwile nkarhinyana hikwalaho ka ku ringeta ku nghena ko tala loku tsandzekeke. Hi kombela u ringeta nakambe endzhaku.",

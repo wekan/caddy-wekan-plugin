@@ -1,4 +1,9 @@
 {
+  "stop": "Duro",
+  "at-risk-reason-overdue": "àkókò rẹ̀ ti kọjá",
+  "at-risk-reason-due-soon": "yóò parí láàárín ọjọ́ méjì, kò sì tíì ṣe ìdajì àkójọ rẹ̀",
+  "at-risk-reason-blocked": "__card__ dí i lọ́nà",
+  "at-risk-reason-idle": "kò sí iṣẹ́ fún ọjọ́ __days__",
   "above-selected-swimlane": "Loke ti a ti yan swimlane",
   "accept": "Gba",
   "account-locked": "Akọọlẹ ti wa ni titiipa fun igba diẹ nitori ọpọlọpọ awọn igbiyanju iwọle ti kuna. Jọwọ gbiyanju lẹẹkansi nigbamii.",
