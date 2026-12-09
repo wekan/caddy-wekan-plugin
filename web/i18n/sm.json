@@ -2091,5 +2091,8 @@
   "custom-field-dropdown-options": "Filifiliga o le Lisi",
   "custom-field-dropdown-options-placeholder": "Oomi le enter e faaopoopo nisi filifiliga",
   "flow-interruptions": "%s faalavelave",
-  "pomodoro-completed": "%s ua maeʻa"
+  "pomodoro-completed": "%s ua maeʻa",
+  "flow-start": "Amata le Tafega",
+  "flow-stop": "Taofi le Tafega",
+  "flow-add-interruption": "Faaopoopo se Faalavelave"
 }

@@ -2091,5 +2091,8 @@
   "custom-field-dropdown-options": "Roghanna Liosta",
   "custom-field-dropdown-options-placeholder": "Brúigh Enter chun tuilleadh roghanna a chur leis",
   "flow-interruptions": "%s cur isteach",
-  "pomodoro-completed": "%s críochnaithe"
+  "pomodoro-completed": "%s críochnaithe",
+  "flow-start": "Tosaigh Sreabhadh",
+  "flow-stop": "Stop Sreabhadh",
+  "flow-add-interruption": "Cuir Cur Isteach Leis"
 }

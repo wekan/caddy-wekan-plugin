@@ -2091,5 +2091,8 @@
   "custom-field-dropdown-options": "Opsionet e listës",
   "custom-field-dropdown-options-placeholder": "Shtyp Enter për të shtuar më shumë opsione",
   "flow-interruptions": "%s ndërprerje",
-  "pomodoro-completed": "%s përfunduar"
+  "pomodoro-completed": "%s përfunduar",
+  "flow-start": "Fillo Rrjedhën",
+  "flow-stop": "Ndalo Rrjedhën",
+  "flow-add-interruption": "Shto Ndërprerje"
 }

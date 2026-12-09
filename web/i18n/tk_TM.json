@@ -2091,5 +2091,8 @@
   "custom-field-dropdown-options": "Sanawyň görnüşleri",
   "custom-field-dropdown-options-placeholder": "Has köp opsiýa goşmak üçin Enter basyň",
   "flow-interruptions": "%s bökdençlik",
-  "pomodoro-completed": "%s tamamlandy"
+  "pomodoro-completed": "%s tamamlandy",
+  "flow-start": "Akymy başlat",
+  "flow-stop": "Akymy duruzuň",
+  "flow-add-interruption": "Bökdençlik goşuň"
 }

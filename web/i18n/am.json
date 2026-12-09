@@ -2091,5 +2091,8 @@
   "custom-field-dropdown-options": "የዝርዝር አማራጮች",
   "custom-field-dropdown-options-placeholder": "ተጨማሪ አማራጮችን ለመጨመር Enter ይጫኑ",
   "flow-interruptions": "%s መቆራረጦች",
-  "pomodoro-completed": "%s ተጠናቅቋል"
+  "pomodoro-completed": "%s ተጠናቅቋል",
+  "flow-start": "ፍሰት ጀምር",
+  "flow-stop": "ፍሰት አቁም",
+  "flow-add-interruption": "መቆራረጥ ጨምር"
 }

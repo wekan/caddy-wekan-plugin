@@ -2091,5 +2091,8 @@
   "custom-field-dropdown-options": "Επιλογές Λίστας",
   "custom-field-dropdown-options-placeholder": "Πιέστε enter για να προσθέσετε περισσότερες επιλογές",
   "flow-interruptions": "%s διακοπές",
-  "pomodoro-completed": "%s ολοκληρώθηκαν"
+  "pomodoro-completed": "%s ολοκληρώθηκαν",
+  "flow-start": "Έναρξη Ροής",
+  "flow-stop": "Διακοπή Ροής",
+  "flow-add-interruption": "Προσθήκη Διακοπής"
 }

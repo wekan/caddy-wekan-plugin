@@ -2091,5 +2091,8 @@
   "custom-field-dropdown-options": "Zosankha za Mndandanda",
   "custom-field-dropdown-options-placeholder": "Dinani enter kuti muwonjezere zosankha zina",
   "flow-interruptions": "%s kusokoneza",
-  "pomodoro-completed": "%s zamalizidwa"
+  "pomodoro-completed": "%s zamalizidwa",
+  "flow-start": "Yambitsa Kuyenda",
+  "flow-stop": "Imitsa Kuyenda",
+  "flow-add-interruption": "Onjezani Kusokoneza"
 }

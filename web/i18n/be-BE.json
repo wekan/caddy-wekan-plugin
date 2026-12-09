@@ -2091,5 +2091,8 @@
   "custom-field-dropdown-options": "Варыянты спіса",
   "custom-field-dropdown-options-placeholder": "Націсніце Enter, каб дадаць больш варыянтаў",
   "flow-interruptions": "%s перапынкаў",
-  "pomodoro-completed": "%s завершана"
+  "pomodoro-completed": "%s завершана",
+  "flow-start": "Пачаць плынь",
+  "flow-stop": "Спыніць плынь",
+  "flow-add-interruption": "Дадаць перапынак"
 }

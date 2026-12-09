@@ -2091,5 +2091,8 @@
   "custom-field-dropdown-options": "Väls liseda",
   "custom-field-dropdown-options-placeholder": "Gebön klavi: Enter ad lüükön välis pluik",
   "flow-interruptions": "rops %s",
-  "pomodoro-completed": "%s pefinüköls"
+  "pomodoro-completed": "%s pefinüköls",
+  "flow-start": "Primön flumi",
+  "flow-stop": "Stopön flumi",
+  "flow-add-interruption": "Lüükön ropi"
 }

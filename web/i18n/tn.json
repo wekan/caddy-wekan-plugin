@@ -2091,5 +2091,8 @@
   "custom-field-dropdown-options": "Ditlhopho tsa lenaane",
   "custom-field-dropdown-options-placeholder": "Tobetsa enter go tsenya ditlhopho tse dingwe",
   "flow-interruptions": "%s dikgoreletso",
-  "pomodoro-completed": "%s e fedile"
+  "pomodoro-completed": "%s e fedile",
+  "flow-start": "Simolola Phologolo",
+  "flow-stop": "Emisa Phologolo",
+  "flow-add-interruption": "Oketsa Kgoreletso"
 }

@@ -2091,5 +2091,8 @@
   "custom-field-dropdown-options": "listahan Mga opsyon",
   "custom-field-dropdown-options-placeholder": "Press ilagay sa magdagdag higit pa mga opsyon",
   "flow-interruptions": "%s na abala",
-  "pomodoro-completed": "%s natapos"
+  "pomodoro-completed": "%s natapos",
+  "flow-start": "Simulan ang Daloy",
+  "flow-stop": "Ihinto ang Daloy",
+  "flow-add-interruption": "Magdagdag ng Abala"
 }

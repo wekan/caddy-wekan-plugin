@@ -2091,5 +2091,8 @@
   "custom-field-dropdown-options": "هەڵبژاردەکانی لیست",
   "custom-field-dropdown-options-placeholder": "Enter دابگرە بۆ زیادکردنی هەڵبژاردەی زیاتر",
   "flow-interruptions": "%s کێشە",
-  "pomodoro-completed": "%s تەواو بوو"
+  "pomodoro-completed": "%s تەواو بوو",
+  "flow-start": "دەستپێکردنی هەڵمژین",
+  "flow-stop": "وەستاندنی هەڵمژین",
+  "flow-add-interruption": "کێشە زیادبکە"
 }

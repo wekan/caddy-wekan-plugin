@@ -2091,5 +2091,8 @@
   "custom-field-dropdown-options": "პარამეტრების სია",
   "custom-field-dropdown-options-placeholder": "დამატებითი პარამეტრების სანახავად დააჭირეთ enter-ს.",
   "flow-interruptions": "%s შეწყვეტა",
-  "pomodoro-completed": "%s დასრულებული"
+  "pomodoro-completed": "%s დასრულებული",
+  "flow-start": "ნაკადის დაწყება",
+  "flow-stop": "ნაკადის გაჩერება",
+  "flow-add-interruption": "შეწყვეტის დამატება"
 }

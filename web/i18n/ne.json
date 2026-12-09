@@ -2091,5 +2091,8 @@
   "custom-field-dropdown-options": "सूची विकल्पहरू",
   "custom-field-dropdown-options-placeholder": "थप विकल्पहरू थप्न इन्टर थिच्नुहोस्",
   "flow-interruptions": "%s अवरोध",
-  "pomodoro-completed": "%s पूरा"
+  "pomodoro-completed": "%s पूरा",
+  "flow-start": "प्रवाह सुरु गर्नुहोस्",
+  "flow-stop": "प्रवाह रोक्नुहोस्",
+  "flow-add-interruption": "अवरोध थप्नुहोस्"
 }

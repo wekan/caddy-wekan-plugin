@@ -2091,5 +2091,8 @@
   "custom-field-dropdown-options": "Жагсаалтын шэлэлтэнүүд",
   "custom-field-dropdown-options-placeholder": "Ондоо шэлэлтэнүүдые нэмэхын тула Enter дарагты",
   "flow-interruptions": "%s тасалдал",
-  "pomodoro-completed": "%s дүүрэн"
+  "pomodoro-completed": "%s дүүрэн",
+  "flow-start": "Урдал эхилхэ",
+  "flow-stop": "Урдал болиулха",
+  "flow-add-interruption": "Тасалдал нэмэхэ"
 }

@@ -2091,5 +2091,8 @@
   "custom-field-dropdown-options": "Nā koho o ka papa inoa",
   "custom-field-dropdown-options-placeholder": "Kaomi iā Enter e hoʻohui i nā koho hou aku",
   "flow-interruptions": "%s hoʻopau",
-  "pomodoro-completed": "%s pau"
+  "pomodoro-completed": "%s pau",
+  "flow-start": "Hoʻomaka i ke Kahe",
+  "flow-stop": "Hoʻōki i ke Kahe",
+  "flow-add-interruption": "Hoʻohui i ka Hoʻopau"
 }

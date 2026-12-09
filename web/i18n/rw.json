@@ -2091,5 +2091,8 @@
   "custom-field-dropdown-options": "Amahitamo y'Urutonde",
   "custom-field-dropdown-options-placeholder": "Kanda Enter kugira wongereho andi mahitamo",
   "flow-interruptions": "%s ihagarikwa",
-  "pomodoro-completed": "%s byarangiye"
+  "pomodoro-completed": "%s byarangiye",
+  "flow-start": "Tangira Umuyoboro",
+  "flow-stop": "Hagarika Umuyoboro",
+  "flow-add-interruption": "Ongeraho Ihagarikwa"
 }

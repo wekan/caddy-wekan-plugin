@@ -2091,5 +2091,8 @@
   "custom-field-dropdown-options": "Allattorsimaffimmi toqqagassat",
   "custom-field-dropdown-options-placeholder": "Toqqagassat amerlanerusut ilanngunniarlugit enter tooruk",
   "flow-interruptions": "%s aqqutissat",
-  "pomodoro-completed": "%s naammassisimavoq"
+  "pomodoro-completed": "%s naammassisimavoq",
+  "flow-start": "Kuulliuttoq Aallartikkit",
+  "flow-stop": "Kuulliuttoq Unitsikkit",
+  "flow-add-interruption": "Aqqutissiaq Ilanngullugu"
 }

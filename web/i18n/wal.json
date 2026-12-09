@@ -2091,5 +2091,8 @@
   "custom-field-dropdown-options": "Mazgabaa doorettata",
   "custom-field-dropdown-options-placeholder": "Hara doorettata gujjanaw Enter qoxxa",
   "flow-interruptions": "%s metotto",
-  "pomodoro-completed": "%s polettis"
+  "pomodoro-completed": "%s polettis",
+  "flow-start": "Bishatte Doomma",
+  "flow-stop": "Bishatte Agissa",
+  "flow-add-interruption": "Metotto Gujji"
 }

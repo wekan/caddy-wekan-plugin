@@ -2091,5 +2091,8 @@
   "custom-field-dropdown-options": "Tilvalg for liste",
   "custom-field-dropdown-options-placeholder": "Tryk enter for at tilføje flere tilvalg",
   "flow-interruptions": "%s afbrydelser",
-  "pomodoro-completed": "%s fuldført"
+  "pomodoro-completed": "%s fuldført",
+  "flow-start": "Start flow",
+  "flow-stop": "Stop flow",
+  "flow-add-interruption": "Tilføj afbrydelse"
 }

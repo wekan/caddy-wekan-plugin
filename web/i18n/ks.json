@@ -2091,5 +2091,8 @@
   "custom-field-dropdown-options": "فہرست اختیار",
   "custom-field-dropdown-options-placeholder": "مزید اختیار شامل کرنہٕ خٲطرٕ انٹر دبٲویو",
   "flow-interruptions": "%s رکاوٹہٕ",
-  "pomodoro-completed": "%s مکمل"
+  "pomodoro-completed": "%s مکمل",
+  "flow-start": "بہاؤ شروع کریو",
+  "flow-stop": "بہاؤ بند کریو",
+  "flow-add-interruption": "رکاوٹ ہاوزیو"
 }

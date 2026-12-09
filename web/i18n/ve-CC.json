@@ -2091,5 +2091,8 @@
   "custom-field-dropdown-options": "Opsion de ła lista",
   "custom-field-dropdown-options-placeholder": "Struca Invio par zontar altre opsion",
   "flow-interruptions": "%s interusion",
-  "pomodoro-completed": "%s conpletà"
+  "pomodoro-completed": "%s conpletà",
+  "flow-start": "Taca el fluso",
+  "flow-stop": "Ferma el fluso",
+  "flow-add-interruption": "Zonta n'interusion"
 }

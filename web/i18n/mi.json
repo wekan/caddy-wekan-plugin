@@ -2091,5 +2091,8 @@
   "custom-field-dropdown-options": "Ngā Kōwhiringa Rārangi",
   "custom-field-dropdown-options-placeholder": "Pēhia te enter hei tāpiri kōwhiringa anō",
   "flow-interruptions": "%s whakararuraru",
-  "pomodoro-completed": "%s kua oti"
+  "pomodoro-completed": "%s kua oti",
+  "flow-start": "Tīmata Rere",
+  "flow-stop": "Whakamutu Rere",
+  "flow-add-interruption": "Tāpiri Whakararuraru"
 }

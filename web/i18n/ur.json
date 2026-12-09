@@ -2091,5 +2091,8 @@
   "custom-field-dropdown-options": "فہرست کے اختیارات",
   "custom-field-dropdown-options-placeholder": "مزید اختیارات شامل کرنے کے لیے Enter دبائیں",
   "flow-interruptions": "%s رکاوٹیں",
-  "pomodoro-completed": "%s مکمل"
+  "pomodoro-completed": "%s مکمل",
+  "flow-start": "بہاؤ شروع کریں",
+  "flow-stop": "بہاؤ روکیں",
+  "flow-add-interruption": "رکاوٹ شامل کریں"
 }

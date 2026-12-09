@@ -2091,5 +2091,8 @@
   "custom-field-dropdown-options": "Испииһэк талбыллара",
   "custom-field-dropdown-options-placeholder": "Атын талбыллары эбэргэ Enter баттаа",
   "flow-interruptions": "%s быстар",
-  "pomodoro-completed": "%s бүппүт"
+  "pomodoro-completed": "%s бүппүт",
+  "flow-start": "Урдугу саҕалаа",
+  "flow-stop": "Урдугу тохтот",
+  "flow-add-interruption": "Быстары эбии"
 }

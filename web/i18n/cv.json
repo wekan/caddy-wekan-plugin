@@ -2091,5 +2091,8 @@
   "custom-field-dropdown-options": "Список суйлавӗсем",
   "custom-field-dropdown-options-placeholder": "Ытти суйлавсене хушма Enter пусӑр",
   "flow-interruptions": "%s татăлу",
-  "pomodoro-completed": "%s пӗтнӗ"
+  "pomodoro-completed": "%s пӗтнӗ",
+  "flow-start": "Юхăма пуçлас",
+  "flow-stop": "Юхăма чарас",
+  "flow-add-interruption": "Татăлу хушас"
 }

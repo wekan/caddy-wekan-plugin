@@ -2091,5 +2091,8 @@
   "custom-field-dropdown-options": "List Options",
   "custom-field-dropdown-options-placeholder": "Press enter to add more options",
   "flow-interruptions": "%s interruptions",
-  "pomodoro-completed": "%s completed"
+  "pomodoro-completed": "%s completed",
+  "flow-start": "Start Flow",
+  "flow-stop": "Stop Flow",
+  "flow-add-interruption": "Add Interruption"
 }

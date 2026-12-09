@@ -2091,5 +2091,8 @@
   "custom-field-dropdown-options": "Možnosti seznama",
   "custom-field-dropdown-options-placeholder": "Pritisnite enter da dodate več možnosti",
   "flow-interruptions": "%s prekinitev",
-  "pomodoro-completed": "%s zaključenih"
+  "pomodoro-completed": "%s zaključenih",
+  "flow-start": "Začni pretok",
+  "flow-stop": "Ustavi pretok",
+  "flow-add-interruption": "Dodaj prekinitev"
 }

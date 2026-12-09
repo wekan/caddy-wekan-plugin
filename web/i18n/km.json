@@ -2091,5 +2091,8 @@
   "custom-field-dropdown-options": "បញ្ជីជម្រើស",
   "custom-field-dropdown-options-placeholder": "ចុច Enter ដើម្បីបន្ថែមជម្រើសបន្ថែមទៀត",
   "flow-interruptions": "%s ការរំខាន",
-  "pomodoro-completed": "%s បានបញ្ចប់"
+  "pomodoro-completed": "%s បានបញ្ចប់",
+  "flow-start": "ចាប់ផ្តើមលំហូរ",
+  "flow-stop": "បញ្ឈប់លំហូរ",
+  "flow-add-interruption": "បន្ថែមការរំខាន"
 }

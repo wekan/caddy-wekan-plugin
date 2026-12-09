@@ -2091,5 +2091,8 @@
   "custom-field-dropdown-options": "Optsiunili ali listã",
   "custom-field-dropdown-options-placeholder": "Calcã Enter ta s-adavdzã alti optsiuni",
   "flow-interruptions": "%s ntreruptsii",
-  "pomodoro-completed": "%s bitisitsã"
+  "pomodoro-completed": "%s bitisitsã",
+  "flow-start": "Ancepe Fluxlu",
+  "flow-stop": "Astãmãtseashti Fluxlu",
+  "flow-add-interruption": "Adavgã Ntreruptsii"
 }

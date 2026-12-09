@@ -364,6 +364,7 @@ func (s *Server) routes() {
 	m.HandleFunc("POST /b/{board}/cards/{card}/title", s.page(s.cardTitlePage))
 	s.registerChecklistWrites(m)
 	s.cardDateRoutes(m)
+	m.HandleFunc("POST /b/{board}/cards/{card}/flowtime/{action}", s.page(s.cardFlowtimePage))
 	s.cardCustomFieldRoutes(m)
 	s.boardAnnouncementRoutes(m)
 	m.HandleFunc("POST /b/{board}/auto-archive", s.page(s.saveAutoArchiveDays))
@@ -1291,6 +1292,12 @@ func (s *Server) boardPage(w http.ResponseWriter, r *http.Request, u *User) {
 			data["CardKind"] = docString(rawCard, "cardKind")
 			data["CanSetCardKind"] = !c.Archived && c.Type != "cardType-linkedCard" && c.Type != "cardType-linkedBoard" &&
 				b.WritableIn(r.Context(), s, u, "write", &c)
+			data["ShowCardFlowtime"] = boardFlag(rawBoard, "allowsFlowtime", true)
+			data["CanControlFlowtime"] = data["CanSetCardKind"]
+			data["FlowInterruptions"] = intOf(rawCard["flowInterruptions"])
+			if started, active := customFieldSummaryDate(rawCard["flowStartAt"]); active {
+				data["FlowStarted"] = started.UTC().Format(time.RFC3339)
+			}
 			data["CardSides"] = s.sidesOfOpenedCard(r.Context(), b, &c, u)
 			data["CanSetDates"] = s.canSetCardDates(r.Context(), b, u, &c)
 			// cardFieldSectionDescription: shown to an editor always, to anyone

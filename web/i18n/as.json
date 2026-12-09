@@ -2091,5 +2091,8 @@
   "custom-field-dropdown-options": "তালিকাৰ বিকল্পসমূহ",
   "custom-field-dropdown-options-placeholder": "অধিক বিকল্প যোগ কৰিবলৈ এণ্টাৰ টিপক",
   "flow-interruptions": "%s টা বাধা",
-  "pomodoro-completed": "%s সম্পূৰ্ণ"
+  "pomodoro-completed": "%s সম্পূৰ্ণ",
+  "flow-start": "প্ৰবাহ আৰম্ভ কৰক",
+  "flow-stop": "প্ৰবাহ বন্ধ কৰক",
+  "flow-add-interruption": "বাধা যোগ কৰক"
 }

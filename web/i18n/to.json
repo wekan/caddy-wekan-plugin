@@ -2091,5 +2091,8 @@
   "custom-field-dropdown-options": "Ngaahi fili ʻo e lisi",
   "custom-field-dropdown-options-placeholder": "Lomiʻi ʻa e enter ke tānaki ha ngaahi fili lahi ange",
   "flow-interruptions": "%s fakaʻafeʻi",
-  "pomodoro-completed": "%s kuo osi"
+  "pomodoro-completed": "%s kuo osi",
+  "flow-start": "Kamata Tafe",
+  "flow-stop": "Tuku Tafe",
+  "flow-add-interruption": "Tanaki Fakaʻafeʻi"
 }

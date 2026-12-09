@@ -2091,5 +2091,8 @@
   "custom-field-dropdown-options": "Nea wubetumi apaw wɔ din a wɔahyehyɛ no mu",
   "custom-field-dropdown-options-placeholder": "Mia Enter so na fa nea wubetumi apaw foforo ka ho",
   "flow-interruptions": "%s twaatwaa",
-  "pomodoro-completed": "%s awie"
+  "pomodoro-completed": "%s awie",
+  "flow-start": "Fi Flow Ase",
+  "flow-stop": "Gyae Flow",
+  "flow-add-interruption": "Fa Twaatwaa Ka Ho"
 }

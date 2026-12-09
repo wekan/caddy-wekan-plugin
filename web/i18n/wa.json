@@ -2091,5 +2091,8 @@
   "custom-field-dropdown-options": "Tchuzes del djivêye",
   "custom-field-dropdown-options-placeholder": "Tchôkîz so Enter po radjouter d' ôtès tchuzes",
   "flow-interruptions": "%s côpeures",
-  "pomodoro-completed": "%s fini"
+  "pomodoro-completed": "%s fini",
+  "flow-start": "Enonder li Flouw",
+  "flow-stop": "Arester li Flouw",
+  "flow-add-interruption": "Radjouter ene Côpeure"
 }

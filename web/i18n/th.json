@@ -2091,5 +2091,8 @@
   "custom-field-dropdown-options": "ตัวเลือกของรายการ",
   "custom-field-dropdown-options-placeholder": "กด Enter เพื่อเพิ่มตัวเลือก",
   "flow-interruptions": "%s ครั้งของการขัดจังหวะ",
-  "pomodoro-completed": "เสร็จสิ้น %s ครั้ง"
+  "pomodoro-completed": "เสร็จสิ้น %s ครั้ง",
+  "flow-start": "เริ่มโฟลว์",
+  "flow-stop": "หยุดโฟลว์",
+  "flow-add-interruption": "เพิ่มการขัดจังหวะ"
 }

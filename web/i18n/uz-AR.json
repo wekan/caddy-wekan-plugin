@@ -2091,5 +2091,8 @@
   "custom-field-dropdown-options": "رۉیخت اپسیه‌لری",
   "custom-field-dropdown-options-placeholder": "قۉشیمچه پارامیترلرنی قۉشیش اوچون Enter توگمه‌سینی باسینگ",
   "flow-interruptions": "%s اوزیلیش",
-  "pomodoro-completed": "%s توگللندی"
+  "pomodoro-completed": "%s توگللندی",
+  "flow-start": "آقیمنی باشلش",
+  "flow-stop": "آقیمنی تۉختتیش",
+  "flow-add-interruption": "اوزیلیش قۉشیش"
 }

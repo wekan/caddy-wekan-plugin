@@ -2091,5 +2091,8 @@
   "custom-field-dropdown-options": "Filannoowwan Tarree",
   "custom-field-dropdown-options-placeholder": "Filannoowwan dabalataa dabaluuf enter dhiibi",
   "flow-interruptions": "%s rakkoolee",
-  "pomodoro-completed": "%s xumurame"
+  "pomodoro-completed": "%s xumurame",
+  "flow-start": "Yaa’aa Jalqabi",
+  "flow-stop": "Yaa’aa Dhaabi",
+  "flow-add-interruption": "Rakkoo Dabali"
 }

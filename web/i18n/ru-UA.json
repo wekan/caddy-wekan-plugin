@@ -2091,5 +2091,8 @@
   "custom-field-dropdown-options": "Параметры списка",
   "custom-field-dropdown-options-placeholder": "Нажмите «Ввод», чтобы добавить дополнительные параметры.",
   "flow-interruptions": "%s прерываний",
-  "pomodoro-completed": "%s завершено"
+  "pomodoro-completed": "%s завершено",
+  "flow-start": "Начать поток",
+  "flow-stop": "Остановить поток",
+  "flow-add-interruption": "Добавить прерывание"
 }

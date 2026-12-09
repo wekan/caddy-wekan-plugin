@@ -2091,5 +2091,8 @@
   "custom-field-dropdown-options": "Xexlẽdzesi ƒe tiatiwo",
   "custom-field-dropdown-options-placeholder": "Zi enter dzi be nàtsɔ tiati bubuwo akpe ɖe eŋu",
   "flow-interruptions": "%s nuxaxa",
-  "pomodoro-completed": "%s wu enu"
+  "pomodoro-completed": "%s wu enu",
+  "flow-start": "Dze Sisɔsɔ Gɔme",
+  "flow-stop": "Tɔ Sisɔsɔ Te",
+  "flow-add-interruption": "Tsɔ Nuxaxa Kpe Ɖe Eŋu"
 }

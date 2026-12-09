@@ -2096,5 +2096,8 @@
   "custom-field-dropdown-options": "Lista lehetőségei",
   "custom-field-dropdown-options-placeholder": "Nyomd meg az Enter billentyűt több lehetőség hozzáadásához",
   "flow-interruptions": "%s megszakítás",
-  "pomodoro-completed": "%s befejezve"
+  "pomodoro-completed": "%s befejezve",
+  "flow-start": "Áramlás indítása",
+  "flow-stop": "Áramlás leállítása",
+  "flow-add-interruption": "Megszakítás hozzáadása"
 }

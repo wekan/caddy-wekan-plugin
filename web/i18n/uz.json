@@ -2091,5 +2091,8 @@
   "custom-field-dropdown-options": "Roʻyxat opsiyalari",
   "custom-field-dropdown-options-placeholder": "Qo'shimcha parametrlarni qo'shish uchun Enter tugmasini bosing",
   "flow-interruptions": "%s uzilish",
-  "pomodoro-completed": "%s tugallandi"
+  "pomodoro-completed": "%s tugallandi",
+  "flow-start": "Oqimni boshlash",
+  "flow-stop": "Oqimni to‘xtatish",
+  "flow-add-interruption": "Uzilish qo‘shish"
 }

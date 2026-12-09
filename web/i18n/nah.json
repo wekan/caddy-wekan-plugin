@@ -2091,5 +2091,8 @@
   "custom-field-dropdown-options": "Tocatlahtolli tlaixpehpenaltin",
   "custom-field-dropdown-options-placeholder": "Xictoca Enter inic ticaquitis occequintin tlaixpehpenaltin",
   "flow-interruptions": "%s cuepōnaliztli",
-  "pomodoro-completed": "%s tlamic"
+  "pomodoro-completed": "%s tlamic",
+  "flow-start": "Peuhcayotl Pehua",
+  "flow-stop": "Toltecayotl Cāhua",
+  "flow-add-interruption": "Cuepōnaliztli Tlapōhua"
 }

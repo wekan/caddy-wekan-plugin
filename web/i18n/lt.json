@@ -2091,5 +2091,8 @@
   "custom-field-dropdown-options": "Sąrašo parinktys",
   "custom-field-dropdown-options-placeholder": "Paspauskite Enter, kad pridėtumėte daugiau parinkčių",
   "flow-interruptions": "%s pertraukimai",
-  "pomodoro-completed": "%s baigta"
+  "pomodoro-completed": "%s baigta",
+  "flow-start": "Pradėti srautą",
+  "flow-stop": "Sustabdyti srautą",
+  "flow-add-interruption": "Pridėti pertraukimą"
 }

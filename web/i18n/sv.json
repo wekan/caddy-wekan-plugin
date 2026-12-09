@@ -2091,5 +2091,8 @@
   "custom-field-dropdown-options": "Listalternativ",
   "custom-field-dropdown-options-placeholder": "Tryck på enter för att lägga till fler alternativ",
   "flow-interruptions": "%s avbrott",
-  "pomodoro-completed": "%s slutförda"
+  "pomodoro-completed": "%s slutförda",
+  "flow-start": "Starta flöde",
+  "flow-stop": "Stoppa flöde",
+  "flow-add-interruption": "Lägg till avbrott"
 }

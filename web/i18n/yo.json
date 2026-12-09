@@ -2091,5 +2091,8 @@
   "custom-field-dropdown-options": "Akojọ Aw",
   "custom-field-dropdown-options-placeholder": "Tẹ tẹ lati fi awọn aṣayan diẹ kun",
   "flow-interruptions": "%s ìdíwọ́",
-  "pomodoro-completed": "%s ti parí"
+  "pomodoro-completed": "%s ti parí",
+  "flow-start": "Bẹ̀rẹ̀ Ìṣàn",
+  "flow-stop": "Dá Ìṣàn Dúró",
+  "flow-add-interruption": "Fi Ìdíwọ́ Kún"
 }

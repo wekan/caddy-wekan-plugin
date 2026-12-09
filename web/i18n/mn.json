@@ -2091,5 +2091,8 @@
   "custom-field-dropdown-options": "Жагсаалтын сонголтууд",
   "custom-field-dropdown-options-placeholder": "Нэмэлт сонголт нэмэхийн тулд Enter дарна уу",
   "flow-interruptions": "%s тасалдал",
-  "pomodoro-completed": "%s дууссан"
+  "pomodoro-completed": "%s дууссан",
+  "flow-start": "Урсгал эхлүүлэх",
+  "flow-stop": "Урсгал зогсоох",
+  "flow-add-interruption": "Тасалдал нэмэх"
 }

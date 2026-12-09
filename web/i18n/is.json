@@ -2091,5 +2091,8 @@
   "custom-field-dropdown-options": "Valkostir lista",
   "custom-field-dropdown-options-placeholder": "Ýttu á Enter til að bæta við fleiri valkostum",
   "flow-interruptions": "%s truflanir",
-  "pomodoro-completed": "%s lokið"
+  "pomodoro-completed": "%s lokið",
+  "flow-start": "Hefja flæði",
+  "flow-stop": "Stöðva flæði",
+  "flow-add-interruption": "Bæta við truflun"
 }

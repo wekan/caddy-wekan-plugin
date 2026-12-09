@@ -2091,5 +2091,8 @@
   "custom-field-dropdown-options": "Seznam možností",
   "custom-field-dropdown-options-placeholder": "Stiskněte enter pro přidání více možností",
   "flow-interruptions": "%s přerušení",
-  "pomodoro-completed": "%s dokončeno"
+  "pomodoro-completed": "%s dokončeno",
+  "flow-start": "Zahájit tok",
+  "flow-stop": "Zastavit tok",
+  "flow-add-interruption": "Přidat přerušení"
 }

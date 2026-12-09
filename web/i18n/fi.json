@@ -2091,5 +2091,8 @@
   "custom-field-dropdown-options": "Listan vaihtoehdot",
   "custom-field-dropdown-options-placeholder": "Paina Enter lisätäksesi lisää vaihtoehtoja",
   "flow-interruptions": "%s keskeytystä",
-  "pomodoro-completed": "%s valmiina"
+  "pomodoro-completed": "%s valmiina",
+  "flow-start": "Aloita virtaus",
+  "flow-stop": "Pysäytä virtaus",
+  "flow-add-interruption": "Lisää keskeytys"
 }

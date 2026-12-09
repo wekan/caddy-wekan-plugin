@@ -2091,5 +2091,8 @@
   "custom-field-dropdown-options": "Опции на списокот",
   "custom-field-dropdown-options-placeholder": "Притиснете Enter за да додадете повеќе опции",
   "flow-interruptions": "%s прекини",
-  "pomodoro-completed": "%s завршени"
+  "pomodoro-completed": "%s завршени",
+  "flow-start": "Започни тек",
+  "flow-stop": "Запри тек",
+  "flow-add-interruption": "Додај прекин"
 }

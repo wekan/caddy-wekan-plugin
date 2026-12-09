@@ -2091,5 +2091,8 @@
   "custom-field-dropdown-options": "Listaval",
   "custom-field-dropdown-options-placeholder": "Trýst á Enter fyri at leggja fleiri val afturat",
   "flow-interruptions": "%s afbrót",
-  "pomodoro-completed": "%s liðugt"
+  "pomodoro-completed": "%s liðugt",
+  "flow-start": "Byrja flot",
+  "flow-stop": "Steðga flot",
+  "flow-add-interruption": "Legg afbrót afturat"
 }

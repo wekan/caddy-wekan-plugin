@@ -2091,5 +2091,8 @@
   "custom-field-dropdown-options": "خيارات القائمة",
   "custom-field-dropdown-options-placeholder": "اضغط Enter لإضافة المزيد من الخيارات",
   "flow-interruptions": "%s مقاطعات",
-  "pomodoro-completed": "اكتمل %s"
+  "pomodoro-completed": "اكتمل %s",
+  "flow-start": "بدء التدفق",
+  "flow-stop": "إيقاف التدفق",
+  "flow-add-interruption": "إضافة مقاطعة"
 }

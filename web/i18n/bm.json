@@ -2091,5 +2091,8 @@
   "custom-field-dropdown-options": "Lisiti suganditaw",
   "custom-field-dropdown-options-placeholder": "Enter digi ka sugandita wɛrɛw fara a kan",
   "flow-interruptions": "%s balokun",
-  "pomodoro-completed": "%s banna"
+  "pomodoro-completed": "%s banna",
+  "flow-start": "Ka Taama Daminɛ",
+  "flow-stop": "Ka Taama Jɔ",
+  "flow-add-interruption": "Ka Balokun Fara A Kan"
 }

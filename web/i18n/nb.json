@@ -2091,5 +2091,8 @@
   "custom-field-dropdown-options": "Listevalg",
   "custom-field-dropdown-options-placeholder": "Trykk Enter for å legge til flere valg",
   "flow-interruptions": "%s avbrudd",
-  "pomodoro-completed": "%s fullført"
+  "pomodoro-completed": "%s fullført",
+  "flow-start": "Start flyt",
+  "flow-stop": "Stopp flyt",
+  "flow-add-interruption": "Legg til avbrudd"
 }

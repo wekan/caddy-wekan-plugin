@@ -2091,5 +2091,8 @@
   "custom-field-dropdown-options": "Digidigi ni Lisi",
   "custom-field-dropdown-options-placeholder": "Tabaka na enter mo kuria eso tale na digidigi",
   "flow-interruptions": "%s vakacegu",
-  "pomodoro-completed": "%s oti"
+  "pomodoro-completed": "%s oti",
+  "flow-start": "Tekivu na Waluvu",
+  "flow-stop": "Tarova na Waluvu",
+  "flow-add-interruption": "Kuria e Dua na Vakacegui"
 }

@@ -2091,5 +2091,8 @@
   "custom-field-dropdown-options": "ਸੂਚੀ ਵਿਕਲਪ",
   "custom-field-dropdown-options-placeholder": "ਹੋਰ ਵਿਕਲਪ ਜੋੜਨ ਲਈ ਐਂਟਰ ਦਬਾਓ",
   "flow-interruptions": "%s ਰੁਕਾਵਟਾਂ",
-  "pomodoro-completed": "%s ਪੂਰੇ"
+  "pomodoro-completed": "%s ਪੂਰੇ",
+  "flow-start": "ਪ੍ਰਵਾਹ ਸ਼ੁਰੂ ਕਰੋ",
+  "flow-stop": "ਪ੍ਰਵਾਹ ਬੰਦ ਕਰੋ",
+  "flow-add-interruption": "ਰੁਕਾਵਟ ਜੋੜੋ"
 }

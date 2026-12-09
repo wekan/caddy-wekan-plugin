@@ -2091,5 +2091,8 @@
   "custom-field-dropdown-options": "Opcje listy",
   "custom-field-dropdown-options-placeholder": "Naciśnij knefel Enter by zobaczyć wiyncyj opcji",
   "flow-interruptions": "%s przerw",
-  "pomodoro-completed": "%s durchanych"
+  "pomodoro-completed": "%s durchanych",
+  "flow-start": "Zacznij Flow",
+  "flow-stop": "Stopnij Flow",
+  "flow-add-interruption": "Dodej Przerwã"
 }

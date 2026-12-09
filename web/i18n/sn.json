@@ -2091,5 +2091,8 @@
   "custom-field-dropdown-options": "rondedzero sarudzo",
   "custom-field-dropdown-options-placeholder": "Dzvanya Enter kuti uwedzere dzimwe sarudzo",
   "flow-interruptions": "%s kukanganisa",
-  "pomodoro-completed": "%s zvapera"
+  "pomodoro-completed": "%s zvapera",
+  "flow-start": "Tanga Kuyerera",
+  "flow-stop": "Mira Kuyerera",
+  "flow-add-interruption": "Wedzera Kukanganisa"
 }

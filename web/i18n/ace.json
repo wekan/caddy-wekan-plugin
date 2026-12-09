@@ -2091,5 +2091,8 @@
   "custom-field-dropdown-options": "Pilehan Dapeuta",
   "custom-field-dropdown-options-placeholder": "Teugon Enter keu tamah pilehan lom",
   "flow-interruptions": "%s gangguan",
-  "pomodoro-completed": "%s ka lheuh"
+  "pomodoro-completed": "%s ka lheuh",
+  "flow-start": "Peuphon Alé",
+  "flow-stop": "Piôh Alé",
+  "flow-add-interruption": "Tamah Gangguan"
 }

@@ -2091,5 +2091,8 @@
   "custom-field-dropdown-options": "Khetho dza mutevhe",
   "custom-field-dropdown-options-placeholder": "Puṱedzani Enter u engedza dziṅwe khetho",
   "flow-interruptions": "%s khenguwo",
-  "pomodoro-completed": "%s yo fhedziswa"
+  "pomodoro-completed": "%s yo fhedziswa",
+  "flow-start": "Thoma Mutsindudzi",
+  "flow-stop": "Imisa Mutsindudzi",
+  "flow-add-interruption": "Engedza Khenguwo"
 }

@@ -2091,5 +2091,8 @@
   "custom-field-dropdown-options": "列表选项",
   "custom-field-dropdown-options-placeholder": "按 Enter 键添加更多选项",
   "flow-interruptions": "%s 趟中断",
-  "pomodoro-completed": "已完成 %s 个"
+  "pomodoro-completed": "已完成 %s 个",
+  "flow-start": "开始流态",
+  "flow-stop": "停止流态",
+  "flow-add-interruption": "加插入中断"
 }

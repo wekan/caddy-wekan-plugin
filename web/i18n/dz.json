@@ -2091,5 +2091,8 @@
   "custom-field-dropdown-options": "ཐོ་ཡིག་གདམ་ཁ་ཚུ།",
   "custom-field-dropdown-options-placeholder": "གདམ་ཁ་མངམ་ཁ་སྐོང་རྐྱབ་ནི་ལུ་ enter ཨེབ།",
   "flow-interruptions": "%s བར་འགལ།",
-  "pomodoro-completed": "%s མཇུག་བསྡུ"
+  "pomodoro-completed": "%s མཇུག་བསྡུ",
+  "flow-start": "འགྱོ་བ་འགོ་བཙུགས།",
+  "flow-stop": "འགྱོ་བ་མཚམས་འཇོག",
+  "flow-add-interruption": "བར་འགལ་ཁ་སྐོང"
 }

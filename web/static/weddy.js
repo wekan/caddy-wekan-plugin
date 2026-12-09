@@ -410,6 +410,18 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     var text = nativeDateText(at, system, /\d:\d/.test(el.dataset.gregorianText));
     if (text) el.textContent = text;
   }
+  up.compiler('.flow-elapsed[data-flow-start]', function (el) {
+    var started = Date.parse(el.dataset.flowStart);
+    if (!Number.isFinite(started)) return;
+    function tick() {
+      var seconds = Math.max(0, Math.floor((Date.now() - started) / 1000));
+      el.textContent = [Math.floor(seconds / 3600), Math.floor(seconds / 60) % 60, seconds % 60]
+        .map(function (value) { return String(value).padStart(2, '0'); }).join(':');
+    }
+    tick();
+    var timer = setInterval(tick, 1000);
+    return function () { clearInterval(timer); };
+  });
   up.compiler('time[datetime]', drawCalendarDate);
   window.weddyRedrawDates = function () { document.querySelectorAll('time[datetime]').forEach(drawCalendarDate); };
   // WeKan's Popup.back(): the pop-over this one was opened from, else none.

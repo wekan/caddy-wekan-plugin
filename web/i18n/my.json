@@ -2091,5 +2091,8 @@
   "custom-field-dropdown-options": "စာရင်းရွေးချယ်စရာများ",
   "custom-field-dropdown-options-placeholder": "ရွေးချယ်စရာများ ထပ်ထည့်ရန် Enter နှိပ်ပါ",
   "flow-interruptions": "%s အနှောင့်အယှက်",
-  "pomodoro-completed": "%s ပြီးစီး"
+  "pomodoro-completed": "%s ပြီးစီး",
+  "flow-start": "စီးဆင်းမှု စတင်ပါ",
+  "flow-stop": "စီးဆင်းမှု ရပ်ပါ",
+  "flow-add-interruption": "အနှောင့်အယှက် ထည့်ပါ"
 }

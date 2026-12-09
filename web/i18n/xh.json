@@ -2091,5 +2091,8 @@
   "custom-field-dropdown-options": "Uluhlu lweeKhetho",
   "custom-field-dropdown-options-placeholder": "Cofa u-enter ukongeza ezinye iinketho",
   "flow-interruptions": "%s uphazamiseko",
-  "pomodoro-completed": "%s kugqityiwe"
+  "pomodoro-completed": "%s kugqityiwe",
+  "flow-start": "Qalisa Ukuhamba",
+  "flow-stop": "Misa Ukuhamba",
+  "flow-add-interruption": "Yongeza Uphazamiseko"
 }

@@ -2091,5 +2091,8 @@
   "custom-field-dropdown-options": "പട്ടിക ഓപ്ഷനുകൾ",
   "custom-field-dropdown-options-placeholder": "കൂടുതൽ ഓപ്ഷനുകൾ ചേർക്കാൻ enter അമർത്തുക",
   "flow-interruptions": "%s തടസ്സങ്ങൾ",
-  "pomodoro-completed": "%s പൂർത്തിയായി"
+  "pomodoro-completed": "%s പൂർത്തിയായി",
+  "flow-start": "ഫ്ലോ ആരംഭിക്കുക",
+  "flow-stop": "ഫ്ലോ നിർത്തുക",
+  "flow-add-interruption": "തടസ്സം ചേർക്കുക"
 }

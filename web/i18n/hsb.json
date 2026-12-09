@@ -2091,5 +2091,8 @@
   "custom-field-dropdown-options": "Opcije lisćiny",
   "custom-field-dropdown-options-placeholder": "Tłóčće Enter, zo byšće dalše opcije přidał",
   "flow-interruptions": "%s přetorhnjenjow",
-  "pomodoro-completed": "%s dokónčenych"
+  "pomodoro-completed": "%s dokónčenych",
+  "flow-start": "Běženje startować",
+  "flow-stop": "Běženje zastajić",
+  "flow-add-interruption": "Přetorhnjenje přidać"
 }

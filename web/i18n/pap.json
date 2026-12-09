@@ -2091,5 +2091,8 @@
   "custom-field-dropdown-options": "Opshonnan di listas",
   "custom-field-dropdown-options-placeholder": "Pulsa Intro pa agregá mas opshonnan",
   "flow-interruptions": "%s interupshon",
-  "pomodoro-completed": "%s kompletá"
+  "pomodoro-completed": "%s kompletá",
+  "flow-start": "Kuminsá Fluho",
+  "flow-stop": "Stòp Fluho",
+  "flow-add-interruption": "Agregá Interupshon"
 }

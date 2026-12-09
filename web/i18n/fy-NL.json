@@ -2091,5 +2091,8 @@
   "custom-field-dropdown-options": "List Opsjes",
   "custom-field-dropdown-options-placeholder": "Druk op enter om mear opsjes ta te foegjen",
   "flow-interruptions": "%s underbrekkingen",
-  "pomodoro-completed": "%s klear"
+  "pomodoro-completed": "%s klear",
+  "flow-start": "Streamje starte",
+  "flow-stop": "Streamje stopje",
+  "flow-add-interruption": "Underbrekking tafoegje"
 }

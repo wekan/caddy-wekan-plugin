@@ -2091,5 +2091,8 @@
   "custom-field-dropdown-options": "Cuɓe doggol",
   "custom-field-dropdown-options-placeholder": "Dobo Enter ngam ɓeydude cuɓe goɗɗe",
   "flow-interruptions": "%s saɗteende",
-  "pomodoro-completed": "%s gasii"
+  "pomodoro-completed": "%s gasii",
+  "flow-start": "Fuɗɗu Njaajeendi",
+  "flow-stop": "Haaɗu Njaajeendi",
+  "flow-add-interruption": "Ɓeydu Saɗteende"
 }

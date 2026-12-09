@@ -2091,5 +2091,8 @@
   "custom-field-dropdown-options": "Optziones de sa lista",
   "custom-field-dropdown-options-placeholder": "Incarca Intro pro agiùnghere àteras optziones",
   "flow-interruptions": "%s interrutziones",
-  "pomodoro-completed": "%s cumpletados"
+  "pomodoro-completed": "%s cumpletados",
+  "flow-start": "Cumintza Fluxu",
+  "flow-stop": "Firma Fluxu",
+  "flow-add-interruption": "Agiunghe Interrutzione"
 }

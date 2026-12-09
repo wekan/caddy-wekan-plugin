@@ -272,6 +272,52 @@ func TestCardDetailsCustomFields(t *testing.T) {
 	if _, page := get(t, ann, cardURL); strings.Contains(page, "badge minicard-flowtime") || strings.Contains(page, "badge minicard-pomodoro") {
 		t.Error("stopped timers must hide their badges even with saved counts")
 	}
+	flow := func(action string) int {
+		t.Helper()
+		res, err := ann.PostForm(w.srv.URL+"/b/"+b.ID+"/cards/"+c.ID+"/flowtime/"+action, nil)
+		if err != nil {
+			t.Fatal(err)
+		}
+		res.Body.Close()
+		return res.StatusCode
+	}
+	_, _ = w.db.Collection("boards").UpdateOne(ctx, bson.M{"_id": b.ID}, bson.M{"$set": bson.M{"allowsFlowtime": false}})
+	if code := flow("start"); code != http.StatusForbidden {
+		t.Errorf("Flowtime must be enabled on this board: %d", code)
+	}
+	_, _ = w.db.Collection("boards").UpdateOne(ctx, bson.M{"_id": b.ID}, bson.M{"$set": bson.M{"allowsFlowtime": true}})
+	if code := flow("start"); code != http.StatusSeeOther {
+		t.Fatalf("start Flowtime: %d", code)
+	}
+	if code := flow("interrupt"); code != http.StatusSeeOther {
+		t.Fatalf("record interruption: %d", code)
+	}
+	if _, page := get(t, ann, cardURL); !strings.Contains(page, "1 interruptions") || !strings.Contains(page, "data-flow-start=") {
+		t.Error("active Flowtime should display its elapsed clock and interruption count")
+	}
+	_, _ = w.db.Collection("cards").UpdateOne(ctx, bson.M{"_id": c.ID}, bson.M{"$set": bson.M{
+		"flowStartAt": time.Now().Add(-time.Hour), "spentTime": 2,
+	}})
+	for range 2 {
+		if code := flow("stop"); code != http.StatusSeeOther {
+			t.Fatalf("stop Flowtime: %d", code)
+		}
+	}
+	var stopped bson.M
+	_ = w.db.Collection("cards").FindOne(ctx, bson.M{"_id": c.ID}).Decode(&stopped)
+	if hours := numberOf(stopped["spentTime"]); !(hours >= 3 && hours < 3.01) || stopped["flowStartAt"] != nil {
+		t.Errorf("stopping must add elapsed time once and clear the session: %v", hours)
+	}
+	timeRows := 0
+	for _, row := range historyRows(t, w, b.ID) {
+		content, _ := row["newContent"].(map[string]any)
+		if content["field"] == "spentTime" && row["cardId"] == c.ID {
+			timeRows++
+		}
+	}
+	if timeRows != 1 {
+		t.Errorf("stopping must record one spent-time History row, got %d", timeRows)
+	}
 	// Negatives.
 	if code := post(ann, "fdrop", url.Values{"value": {"huge"}}); code != http.StatusBadRequest || value("fdrop") != "big" {
 		t.Errorf("negative: not one of the items: %d", code)

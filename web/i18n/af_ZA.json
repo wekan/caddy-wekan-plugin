@@ -2091,5 +2091,8 @@
   "custom-field-dropdown-options": "Lys opsies",
   "custom-field-dropdown-options-placeholder": "Druk enter om meer opsies by te voeg",
   "flow-interruptions": "%s onderbrekings",
-  "pomodoro-completed": "%s voltooi"
+  "pomodoro-completed": "%s voltooi",
+  "flow-start": "Begin Vloei",
+  "flow-stop": "Stop Vloei",
+  "flow-add-interruption": "Voeg Onderbreking By"
 }

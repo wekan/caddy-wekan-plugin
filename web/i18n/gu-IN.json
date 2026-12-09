@@ -2091,5 +2091,8 @@
   "custom-field-dropdown-options": "યાદી વિકલ્પો",
   "custom-field-dropdown-options-placeholder": "વધુ વિકલ્પો ઉમેરવા માટે એન્ટર દબાવો",
   "flow-interruptions": "%s વિક્ષેપો",
-  "pomodoro-completed": "%s પૂર્ણ"
+  "pomodoro-completed": "%s પૂર્ણ",
+  "flow-start": "પ્રવાહ શરૂ કરો",
+  "flow-stop": "પ્રવાહ બંધ કરો",
+  "flow-add-interruption": "વિક્ષેપ ઉમેરો"
 }

@@ -2091,5 +2091,8 @@
   "custom-field-dropdown-options": "רשימה אָפּציעס",
   "custom-field-dropdown-options-placeholder": "דריקן אַרייַן צו לייגן מער אָפּציעס",
   "flow-interruptions": "%s אונטערברעכן",
-  "pomodoro-completed": "%s פארטיק"
+  "pomodoro-completed": "%s פארטיק",
+  "flow-start": "הייב אן פלוס",
+  "flow-stop": "שטעל אפ פלוס",
+  "flow-add-interruption": "צוגעבן אונטערברעך"
 }

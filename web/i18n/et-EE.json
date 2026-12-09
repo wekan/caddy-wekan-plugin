@@ -2091,5 +2091,8 @@
   "custom-field-dropdown-options": "Loetelu valikud",
   "custom-field-dropdown-options-placeholder": "Vajutage enter, et lisada rohkem valikuid",
   "flow-interruptions": "%s katkestust",
-  "pomodoro-completed": "%s lõpetatud"
+  "pomodoro-completed": "%s lõpetatud",
+  "flow-start": "Alusta voogu",
+  "flow-stop": "Peata voog",
+  "flow-add-interruption": "Lisa katkestus"
 }

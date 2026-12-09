@@ -2091,5 +2091,8 @@
   "custom-field-dropdown-options": "Mga Opsyon han Lista",
   "custom-field-dropdown-options-placeholder": "Iduot an enter basi magdugang hin dugang nga opsyon",
   "flow-interruptions": "%s nga pagsamok",
-  "pomodoro-completed": "%s an natapos"
+  "pomodoro-completed": "%s an natapos",
+  "flow-start": "Tikangi an padayon nga pagtrabaho",
+  "flow-stop": "Undanga an padayon nga pagtrabaho",
+  "flow-add-interruption": "Idugang an pagsamok"
 }

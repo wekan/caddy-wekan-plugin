@@ -2091,5 +2091,8 @@
   "custom-field-dropdown-options": "Opzions de liste",
   "custom-field-dropdown-options-placeholder": "Premi invio par aggiungere altre opzioni",
   "flow-interruptions": "%s interuzions",
-  "pomodoro-completed": "%s completâts"
+  "pomodoro-completed": "%s completâts",
+  "flow-start": "Tache il Flus",
+  "flow-stop": "Ferme il Flus",
+  "flow-add-interruption": "Zonte Interuzion"
 }

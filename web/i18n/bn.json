@@ -2091,5 +2091,8 @@
   "custom-field-dropdown-options": "তালিকার বিকল্প",
   "custom-field-dropdown-options-placeholder": "আরও বিকল্প যোগ করতে এন্টার চাপুন",
   "flow-interruptions": "%s বিঘ্ন",
-  "pomodoro-completed": "%s সম্পন্ন"
+  "pomodoro-completed": "%s সম্পন্ন",
+  "flow-start": "প্রবাহ শুরু করুন",
+  "flow-stop": "প্রবাহ বন্ধ করুন",
+  "flow-add-interruption": "বিঘ্ন যোগ করুন"
 }

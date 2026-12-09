@@ -2091,5 +2091,8 @@
   "custom-field-dropdown-options": "यादी पर्याय",
   "custom-field-dropdown-options-placeholder": "अधिक पर्याय जोडण्यासाठी एंटर दाबा",
   "flow-interruptions": "%s व्यत्यय",
-  "pomodoro-completed": "%s पूर्ण"
+  "pomodoro-completed": "%s पूर्ण",
+  "flow-start": "प्रवाह सुरू करा",
+  "flow-stop": "प्रवाह थांबवा",
+  "flow-add-interruption": "व्यत्यय जोडा"
 }

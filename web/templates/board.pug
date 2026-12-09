@@ -2091,6 +2091,24 @@
                   | {{template "_cardsec_labels" $}}
                 else if eq .ID "date"
                   | {{template "_cardsec_date" $}}
+                else if eq .ID "time"
+                  if $.ShowCardFlowtime
+                    .card-details-item.card-details-item-flow
+                      h3.card-details-item-title {{t $.L "flowtime"}}
+                      .card-flowtime
+                        if $.FlowStarted
+                          .flow-status
+                            span.flow-elapsed(data-flow-start="{{$.FlowStarted}}") 00:00:00
+                            span.flow-interruptions {{printf (t $.L "flow-interruptions") (printf "%d" $.FlowInterruptions)}}
+                        if $.CanControlFlowtime
+                          if $.FlowStarted
+                            form(method="post", action="/b/{{$.Board.ID}}/cards/{{$.Card.ID}}/flowtime/interrupt", up-submit, up-target=".board-wrapper")
+                              button.primary.js-add-flow-interruption(type="submit") {{t $.L "flow-add-interruption"}}
+                            form(method="post", action="/b/{{$.Board.ID}}/cards/{{$.Card.ID}}/flowtime/stop", up-submit, up-target=".board-wrapper")
+                              button.negate.js-stop-flow(type="submit") {{t $.L "flow-stop"}}
+                          else
+                            form(method="post", action="/b/{{$.Board.ID}}/cards/{{$.Card.ID}}/flowtime/start", up-submit, up-target=".board-wrapper")
+                              button.primary.js-start-flow(type="submit") {{t $.L "flow-start"}}
                 else if eq .ID "members"
                   | {{template "_cardsec_members" $}}
                 else if eq .ID "card"

@@ -2091,5 +2091,8 @@
   "custom-field-dropdown-options": "Opzions dla lista",
   "custom-field-dropdown-options-placeholder": "Struca Enter per ajonté autra opzions",
   "flow-interruptions": "%s interuzions",
-  "pomodoro-completed": "%s fenii"
+  "pomodoro-completed": "%s fenii",
+  "flow-start": "Scumencé l flus",
+  "flow-stop": "Fermé l flus",
+  "flow-add-interruption": "Ajonté n’interuzion"
 }

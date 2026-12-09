@@ -2091,5 +2091,8 @@
   "custom-field-dropdown-options": "Исемлек варианттары",
   "custom-field-dropdown-options-placeholder": "Тағы варианттар өҫтәү өсөн enter-ға баҫығыҙ",
   "flow-interruptions": "%s өҙөлеү",
-  "pomodoro-completed": "%s тамамланды"
+  "pomodoro-completed": "%s тамамланды",
+  "flow-start": "Ағымды башлау",
+  "flow-stop": "Ағымды туҡтатыу",
+  "flow-add-interruption": "Өҙөлеү өҫтәү"
 }

@@ -2091,5 +2091,8 @@
   "custom-field-dropdown-options": "Safidin'ny lisitra",
   "custom-field-dropdown-options-placeholder": "Tsindrio Enter hanampiana safidy hafa",
   "flow-interruptions": "%s fanelingelenana",
-  "pomodoro-completed": "%s vita"
+  "pomodoro-completed": "%s vita",
+  "flow-start": "Manomboka Fikorianana",
+  "flow-stop": "Ajanony Fikorianana",
+  "flow-add-interruption": "Ampio Fanelingelenana"
 }

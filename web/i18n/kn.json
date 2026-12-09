@@ -2091,5 +2091,8 @@
   "custom-field-dropdown-options": "ಪಟ್ಟಿ ಆಯ್ಕೆಗಳು",
   "custom-field-dropdown-options-placeholder": "ಹೆಚ್ಚಿನ ಆಯ್ಕೆಗಳನ್ನು ಸೇರಿಸಲು ಎಂಟರ್ ಒತ್ತಿ",
   "flow-interruptions": "%s ಅಡ್ಡಿಗಳು",
-  "pomodoro-completed": "%s ಪೂರ್ಣಗೊಂಡಿದೆ"
+  "pomodoro-completed": "%s ಪೂರ್ಣಗೊಂಡಿದೆ",
+  "flow-start": "ಹರಿವು ಪ್ರಾರಂಭಿಸಿ",
+  "flow-stop": "ಹರಿವು ನಿಲ್ಲಿಸಿ",
+  "flow-add-interruption": "ಅಡ್ಡಿ ಸೇರಿಸಿ"
 }

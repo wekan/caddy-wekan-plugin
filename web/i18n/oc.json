@@ -2091,5 +2091,8 @@
   "custom-field-dropdown-options": "Opcions de la tièra",
   "custom-field-dropdown-options-placeholder": "Apiejar sus \"Enter\" per apondre d'opcions",
   "flow-interruptions": "%s interrupcions",
-  "pomodoro-completed": "%s acabats"
+  "pomodoro-completed": "%s acabats",
+  "flow-start": "Aviar Flux",
+  "flow-stop": "Arrestar Flux",
+  "flow-add-interruption": "Apondre Interrupcion"
 }

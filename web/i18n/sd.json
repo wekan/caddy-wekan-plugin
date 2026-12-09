@@ -2091,5 +2091,8 @@
   "custom-field-dropdown-options": "فهرست جا اختيار",
   "custom-field-dropdown-options-placeholder": "وڌيڪ اختيار شامل ڪرڻ لاءِ enter دٻايو",
   "flow-interruptions": "%s رڪاوٽون",
-  "pomodoro-completed": "%s مڪمل"
+  "pomodoro-completed": "%s مڪمل",
+  "flow-start": "وهڪرو شروع ڪريو",
+  "flow-stop": "وهڪرو بند ڪريو",
+  "flow-add-interruption": "رڪاوٽ شامل ڪريو"
 }

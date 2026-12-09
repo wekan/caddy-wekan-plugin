@@ -2091,5 +2091,8 @@
   "custom-field-dropdown-options": "Tùy chọn danh sách",
   "custom-field-dropdown-options-placeholder": "Nhấn enter để thêm các tùy chọn khác",
   "flow-interruptions": "%s lần gián đoạn",
-  "pomodoro-completed": "%s đã hoàn thành"
+  "pomodoro-completed": "%s đã hoàn thành",
+  "flow-start": "Bắt đầu Dòng chảy",
+  "flow-stop": "Dừng Dòng chảy",
+  "flow-add-interruption": "Thêm Gián đoạn"
 }

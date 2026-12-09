@@ -2091,5 +2091,8 @@
   "custom-field-dropdown-options": "Doorashooyinka Liiska",
   "custom-field-dropdown-options-placeholder": "Riix Enter si aad doorashooyin kale ugu darto",
   "flow-interruptions": "%s carqalado",
-  "pomodoro-completed": "%s dhammaaday"
+  "pomodoro-completed": "%s dhammaaday",
+  "flow-start": "Bilaw Socodka",
+  "flow-stop": "Jooji Socodka",
+  "flow-add-interruption": "Ku Dar Carqalad"
 }

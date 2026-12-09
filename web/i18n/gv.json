@@ -2091,5 +2091,8 @@
   "custom-field-dropdown-options": "Reihyn y rolley",
   "custom-field-dropdown-options-placeholder": "Broogh er enter dy chur reihyn elley",
   "flow-interruptions": "%s sheiyt",
-  "pomodoro-completed": "%s jeant"
+  "pomodoro-completed": "%s jeant",
+  "flow-start": "Toshiaght Sheeiyn",
+  "flow-stop": "Lhiettal Sheeiyn",
+  "flow-add-interruption": "Cur Sheiyt Rish"
 }

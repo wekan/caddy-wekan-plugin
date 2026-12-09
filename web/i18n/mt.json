@@ -2091,5 +2091,8 @@
   "custom-field-dropdown-options": "Lista Options",
   "custom-field-dropdown-options-placeholder": "Agħfas enter biex iżżid aktar għażliet",
   "flow-interruptions": "%s interruzzjonijiet",
-  "pomodoro-completed": "%s lesti"
+  "pomodoro-completed": "%s lesti",
+  "flow-start": "Ibda l-Fluss",
+  "flow-stop": "Waqqaf il-Fluss",
+  "flow-add-interruption": "Żid Interruzzjoni"
 }

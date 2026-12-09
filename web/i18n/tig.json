@@ -2091,5 +2091,8 @@
   "custom-field-dropdown-options": "ምርጫታት ዝርዝር",
   "custom-field-dropdown-options-placeholder": "ተወሳኺ ምርጫታት ንምውሳኽ Enter ጠውቕ",
   "flow-interruptions": "%s መስተጓጕሊ",
-  "pomodoro-completed": "%s ተዛዚሙ"
+  "pomodoro-completed": "%s ተዛዚሙ",
+  "flow-start": "ውሒዝ ጀምር",
+  "flow-stop": "ውሒዝ ኣቁም",
+  "flow-add-interruption": "መስተጓጕሊ ወስኽ"
 }

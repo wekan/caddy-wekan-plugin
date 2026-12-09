@@ -2096,5 +2096,8 @@
   "custom-field-dropdown-options": "Listenoptionen",
   "custom-field-dropdown-options-placeholder": "Drücken Sie die Eingabetaste, um weitere Optionen hinzuzufügen",
   "flow-interruptions": "%s Unterbrechungen",
-  "pomodoro-completed": "%s abgeschlossen"
+  "pomodoro-completed": "%s abgeschlossen",
+  "flow-start": "Flow starten",
+  "flow-stop": "Flow stoppen",
+  "flow-add-interruption": "Unterbrechung hinzufügen"
 }

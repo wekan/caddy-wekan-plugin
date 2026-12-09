@@ -2091,5 +2091,8 @@
   "custom-field-dropdown-options": "lista Options",
   "custom-field-dropdown-options-placeholder": "Press qillqantaña ukaru yapxataña jukʼampi options",
   "flow-interruptions": "%s jark’awinaka",
-  "pomodoro-completed": "%s tukuyata"
+  "pomodoro-completed": "%s tukuyata",
+  "flow-start": "Jawsu Qalltaña",
+  "flow-stop": "Jawsu Jark’aña",
+  "flow-add-interruption": "Jark’awi Yapaña"
 }

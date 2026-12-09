@@ -2091,5 +2091,8 @@
   "custom-field-dropdown-options": "Lukalala Options",
   "custom-field-dropdown-options-placeholder": "Press yingiza eri yongerako ebisingawo options",
   "flow-interruptions": "%s okuziyizibwa",
-  "pomodoro-completed": "%s kimaze"
+  "pomodoro-completed": "%s kimaze",
+  "flow-start": "Tandika Omukutu",
+  "flow-stop": "Yimirira Omukutu",
+  "flow-add-interruption": "Gattako Okuziyizibwa"
 }

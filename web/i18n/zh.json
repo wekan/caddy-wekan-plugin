@@ -2091,5 +2091,8 @@
   "custom-field-dropdown-options": "列表选项",
   "custom-field-dropdown-options-placeholder": "回车可以加入更多选项",
   "flow-interruptions": "%s 次中断",
-  "pomodoro-completed": "已完成 %s 个"
+  "pomodoro-completed": "已完成 %s 个",
+  "flow-start": "开始心流",
+  "flow-stop": "停止心流",
+  "flow-add-interruption": "添加中断"
 }

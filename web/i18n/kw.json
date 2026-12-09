@@ -2091,5 +2091,8 @@
   "custom-field-dropdown-options": "Dewisyow rol",
   "custom-field-dropdown-options-placeholder": "Gwaska Enter rag keworra moy a dhewisyow",
   "flow-interruptions": "%s terroesans",
-  "pomodoro-completed": "%s gwrys"
+  "pomodoro-completed": "%s gwrys",
+  "flow-start": "Dalleth Fluster",
+  "flow-stop": "Hedhi Fluster",
+  "flow-add-interruption": "Keworta Terroesans"
 }

@@ -2091,5 +2091,8 @@
   "custom-field-dropdown-options": "ⵜⵉⴷⵖⵔⵉⵏ ⵏ ⵜⵍⴳⴰⵎⵜ",
   "custom-field-dropdown-options-placeholder": "ⵔⵏⵓ ⵜⵉⴷⵖⵔⵉⵏ ⵢⴰⴹⵏⵉⵏ ⵙ Enter",
   "flow-interruptions": "%s ⵉⵔⵥⵥⵓⵎⵏ",
-  "pomodoro-completed": "%s ⵉⵎⵎⴷ"
+  "pomodoro-completed": "%s ⵉⵎⵎⴷ",
+  "flow-start": "ⴱⴷⵓ ⴰⵣⵍⴰⴼ",
+  "flow-stop": "ⵃⴱⵙ ⴰⵣⵍⴰⴼ",
+  "flow-add-interruption": "ⵔⵏⵓ ⴰⵔⵥⵥⵓⵎ"
 }

@@ -2091,5 +2091,8 @@
   "custom-field-dropdown-options": "Имконоти рӯйхат",
   "custom-field-dropdown-options-placeholder": "Барои иловаи имконоти бештар Enter-ро пахш кунед",
   "flow-interruptions": "%s халал",
-  "pomodoro-completed": "%s анҷом ёфт"
+  "pomodoro-completed": "%s анҷом ёфт",
+  "flow-start": "Ҷараёнро оғоз кунед",
+  "flow-stop": "Ҷараёнро қатъ кунед",
+  "flow-add-interruption": "Халал илова кунед"
 }

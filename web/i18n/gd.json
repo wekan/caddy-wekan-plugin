@@ -2091,5 +2091,8 @@
   "custom-field-dropdown-options": "Roghainnean Liosta",
   "custom-field-dropdown-options-placeholder": "Brùth Enter gus barrachd roghainnean a chur ris",
   "flow-interruptions": "%s briseadh",
-  "pomodoro-completed": "%s air an coileanadh"
+  "pomodoro-completed": "%s air an coileanadh",
+  "flow-start": "Tòisich Sruth",
+  "flow-stop": "Sguir Sruth",
+  "flow-add-interruption": "Cuir Briseadh Ris"
 }

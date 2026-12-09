@@ -2091,5 +2091,8 @@
   "custom-field-dropdown-options": "リストの選択肢",
   "custom-field-dropdown-options-placeholder": "Enterキーを押して選択肢を追加します",
   "flow-interruptions": "%s 件の中断",
-  "pomodoro-completed": "%s 完了"
+  "pomodoro-completed": "%s 完了",
+  "flow-start": "フロー開始",
+  "flow-stop": "フロー停止",
+  "flow-add-interruption": "中断を追加"
 }

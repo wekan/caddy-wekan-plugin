@@ -2091,5 +2091,8 @@
   "custom-field-dropdown-options": "Llista d'opcions",
   "custom-field-dropdown-options-placeholder": "Premeu Intro per afegir més opcions",
   "flow-interruptions": "%s interrupcions",
-  "pomodoro-completed": "%s completats"
+  "pomodoro-completed": "%s completats",
+  "flow-start": "Inicia el Flux",
+  "flow-stop": "Atura el Flux",
+  "flow-add-interruption": "Afegeix Interrupció"
 }

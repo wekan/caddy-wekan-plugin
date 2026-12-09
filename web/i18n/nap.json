@@ -2091,5 +2091,8 @@
   "custom-field-dropdown-options": "Opzioni lista",
   "custom-field-dropdown-options-placeholder": "Premi invio pe azzeccà altre opzioni",
   "flow-interruptions": "%s interruzzione",
-  "pomodoro-completed": "%s cumpletate"
+  "pomodoro-completed": "%s cumpletate",
+  "flow-start": "Accummenza o Fluss",
+  "flow-stop": "Ferma o Fluss",
+  "flow-add-interruption": "Azzecca Interruzzione"
 }

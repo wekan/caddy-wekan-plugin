@@ -2091,5 +2091,8 @@
   "custom-field-dropdown-options": "பட்டியல் விருப்பங்கள்",
   "custom-field-dropdown-options-placeholder": "மேலும் விருப்பங்களைச் சேர்க்க Enter அழுத்தவும்",
   "flow-interruptions": "%s இடையூறுகள்",
-  "pomodoro-completed": "%s முடிந்தது"
+  "pomodoro-completed": "%s முடிந்தது",
+  "flow-start": "ஓட்டத்தைத் தொடங்கு",
+  "flow-stop": "ஓட்டத்தை நிறுத்து",
+  "flow-add-interruption": "இடையூறு சேர்"
 }

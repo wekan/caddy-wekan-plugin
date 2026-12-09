@@ -2091,5 +2091,8 @@
   "custom-field-dropdown-options": "ලැයිස්තු විකල්ප",
   "custom-field-dropdown-options-placeholder": "තවත් විකල්ප එක් කිරීමට enter ඔබන්න",
   "flow-interruptions": "%s බාධා",
-  "pomodoro-completed": "%s සම්පූර්ණයි"
+  "pomodoro-completed": "%s සම්පූර්ණයි",
+  "flow-start": "ගලායාම අරඹන්න",
+  "flow-stop": "ගලායාම නවත්වන්න",
+  "flow-add-interruption": "බාධාවක් එක් කරන්න"
 }

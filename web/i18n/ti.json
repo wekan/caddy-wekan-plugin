@@ -2091,5 +2091,8 @@
   "custom-field-dropdown-options": "ኣማራጺታት ዝርዝር",
   "custom-field-dropdown-options-placeholder": "ተወሰኽቲ ኣማራጺታት ንምውሳኽ Enter ጠውቕ",
   "flow-interruptions": "%s መቐይሮ",
-  "pomodoro-completed": "%s ተዛዚሙ"
+  "pomodoro-completed": "%s ተዛዚሙ",
+  "flow-start": "ፍስሓ ጀምር",
+  "flow-stop": "ፍስሓ ኣቁም",
+  "flow-add-interruption": "መቐይሮ ወስኽ"
 }

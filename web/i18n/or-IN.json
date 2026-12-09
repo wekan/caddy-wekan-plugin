@@ -2091,5 +2091,8 @@
   "custom-field-dropdown-options": "ତାଲିକା ବିକଳ୍ପଗୁଡ଼ିକ",
   "custom-field-dropdown-options-placeholder": "ଅଧିକ ବିକଳ୍ପ ଯୋଗ କରିବାକୁ ଏଣ୍ଟର୍ ଦାବନ୍ତୁ",
   "flow-interruptions": "%s ବାଧା",
-  "pomodoro-completed": "%s ସମ୍ପୂର୍ଣ୍ଣ"
+  "pomodoro-completed": "%s ସମ୍ପୂର୍ଣ୍ଣ",
+  "flow-start": "ପ୍ରବାହ ଆରମ୍ଭ କରନ୍ତୁ",
+  "flow-stop": "ପ୍ରବାହ ବନ୍ଦ କରନ୍ତୁ",
+  "flow-add-interruption": "ବାଧା ଯୋଗ କରନ୍ତୁ"
 }

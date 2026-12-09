@@ -2091,5 +2091,8 @@
   "custom-field-dropdown-options": "Ol Jois blong Lis",
   "custom-field-dropdown-options-placeholder": "Presem Enta blong adem moa jois",
   "flow-interruptions": "%s samting we i spolem wok",
-  "pomodoro-completed": "%s i finis"
+  "pomodoro-completed": "%s i finis",
+  "flow-start": "Statem Flo",
+  "flow-stop": "Stopem Flo",
+  "flow-add-interruption": "Adem Samting we i Spolem Wok"
 }

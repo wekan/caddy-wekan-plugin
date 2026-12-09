@@ -2091,5 +2091,8 @@
   "custom-field-dropdown-options": "Pilihan Daftar",
   "custom-field-dropdown-options-placeholder": "Tekan \"Enter\" untuk masukkan pilihan lain",
   "flow-interruptions": "%s interupsi",
-  "pomodoro-completed": "%s selesai"
+  "pomodoro-completed": "%s selesai",
+  "flow-start": "Mulai Flow",
+  "flow-stop": "Hentikan Flow",
+  "flow-add-interruption": "Tambah Interupsi"
 }

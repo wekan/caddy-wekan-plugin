@@ -2091,5 +2091,8 @@
   "custom-field-dropdown-options": "목록 선택항목",
   "custom-field-dropdown-options-placeholder": "더 많은 선택항목을 추가하려면 엔터를 누르세요",
   "flow-interruptions": "%s개 방해 요소",
-  "pomodoro-completed": "%s개 완료"
+  "pomodoro-completed": "%s개 완료",
+  "flow-start": "플로우 시작",
+  "flow-stop": "플로우 중지",
+  "flow-add-interruption": "방해 요소 추가"
 }

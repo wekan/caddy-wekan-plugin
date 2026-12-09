@@ -2091,5 +2091,8 @@
   "custom-field-dropdown-options": "Opsyon lis",
   "custom-field-dropdown-options-placeholder": "Peze Antre pou ajoute plis opsyon",
   "flow-interruptions": "%s entèripsyon",
-  "pomodoro-completed": "%s fini"
+  "pomodoro-completed": "%s fini",
+  "flow-start": "Kòmanse Koule",
+  "flow-stop": "Sispann Koule",
+  "flow-add-interruption": "Ajoute Entèripsyon"
 }

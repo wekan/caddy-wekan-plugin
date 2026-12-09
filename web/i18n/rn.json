@@ -2091,5 +2091,8 @@
   "custom-field-dropdown-options": "Amahitamwo y'urutonde",
   "custom-field-dropdown-options-placeholder": "Kanda Enter kugira wongereko ayandi mahitamwo",
   "flow-interruptions": "%s ivyo gutangaza",
-  "pomodoro-completed": "%s vyarangiye"
+  "pomodoro-completed": "%s vyarangiye",
+  "flow-start": "Tangura Umugezi",
+  "flow-stop": "Hagarika Umugezi",
+  "flow-add-interruption": "Ongeraho Ugutangaza"
 }

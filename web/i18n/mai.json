@@ -2091,5 +2091,8 @@
   "custom-field-dropdown-options": "सूची विकल्प",
   "custom-field-dropdown-options-placeholder": "आओर विकल्प जोड़बाक लेल Enter दबाउ",
   "flow-interruptions": "%s बाधा",
-  "pomodoro-completed": "%s पूर्ण"
+  "pomodoro-completed": "%s पूर्ण",
+  "flow-start": "प्रवाह शुरू करू",
+  "flow-stop": "प्रवाह रोकू",
+  "flow-add-interruption": "बाधा जोड़ू"
 }

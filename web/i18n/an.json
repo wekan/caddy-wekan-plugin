@@ -2091,5 +2091,8 @@
   "custom-field-dropdown-options": "Opciones de listas",
   "custom-field-dropdown-options-placeholder": "Pulsa Intro ta añadir mas opciones",
   "flow-interruptions": "%s interrupcions",
-  "pomodoro-completed": "%s rematatos"
+  "pomodoro-completed": "%s rematatos",
+  "flow-start": "Prencipiar Fluxo",
+  "flow-stop": "Aturar Fluxo",
+  "flow-add-interruption": "Adhibir Interrupción"
 }

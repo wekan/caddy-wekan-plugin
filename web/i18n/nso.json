@@ -2091,5 +2091,8 @@
   "custom-field-dropdown-options": "Dikgetho tša lenaneo",
   "custom-field-dropdown-options-placeholder": "Kgotla Enter go oketša dikgetho tše dingwe",
   "flow-interruptions": "%s dikgakgabjo",
-  "pomodoro-completed": "%s e feditšwego"
+  "pomodoro-completed": "%s e feditšwego",
+  "flow-start": "Thoma Phororo",
+  "flow-stop": "Emisa Phororo",
+  "flow-add-interruption": "Oketsa Kgakgabjo"
 }

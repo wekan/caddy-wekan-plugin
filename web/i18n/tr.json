@@ -2091,5 +2091,8 @@
   "custom-field-dropdown-options": "Liste seçenekleri",
   "custom-field-dropdown-options-placeholder": "Başka seçenekler eklemek için giriş tuşuna basınız",
   "flow-interruptions": "%s kesinti",
-  "pomodoro-completed": "%s tamamlandı"
+  "pomodoro-completed": "%s tamamlandı",
+  "flow-start": "Akışı Başlat",
+  "flow-stop": "Akışı Durdur",
+  "flow-add-interruption": "Kesinti Ekle"
 }

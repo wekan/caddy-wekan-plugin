@@ -2091,5 +2091,8 @@
   "custom-field-dropdown-options": "Опции на списъка",
   "custom-field-dropdown-options-placeholder": "Натиснете enter за добавяне на още опции",
   "flow-interruptions": "%s прекъсвания",
-  "pomodoro-completed": "%s завършени"
+  "pomodoro-completed": "%s завършени",
+  "flow-start": "Старт на потока",
+  "flow-stop": "Спри потока",
+  "flow-add-interruption": "Добави прекъсване"
 }

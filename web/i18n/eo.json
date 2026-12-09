@@ -2091,5 +2091,8 @@
   "custom-field-dropdown-options": "Opcioj de listo",
   "custom-field-dropdown-options-placeholder": "Premu la klavon Enter por aldoni pliajn opciojn",
   "flow-interruptions": "%s interrompoj",
-  "pomodoro-completed": "%s kompletigitaj"
+  "pomodoro-completed": "%s kompletigitaj",
+  "flow-start": "Ekigi Fluon",
+  "flow-stop": "Halti Fluon",
+  "flow-add-interruption": "Aldoni Interrompon"
 }

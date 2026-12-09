@@ -2091,5 +2091,8 @@
   "custom-field-dropdown-options": "Optiones indicis",
   "custom-field-dropdown-options-placeholder": "Preme Enter ut plures optiones addas",
   "flow-interruptions": "%s interruptiones",
-  "pomodoro-completed": "%s perfecta"
+  "pomodoro-completed": "%s perfecta",
+  "flow-start": "Fluxum Incipere",
+  "flow-stop": "Fluxum Sistere",
+  "flow-add-interruption": "Interruptionem Addere"
 }

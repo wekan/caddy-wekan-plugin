@@ -2091,5 +2091,8 @@
   "custom-field-dropdown-options": "Тизменин параметрлери",
   "custom-field-dropdown-options-placeholder": "Дагы параметрлерди кошуу үчүн Enter баскычын басыңыз",
   "flow-interruptions": "%s үзгүлтүк",
-  "pomodoro-completed": "%s аяктады"
+  "pomodoro-completed": "%s аяктады",
+  "flow-start": "Агымды баштоо",
+  "flow-stop": "Агымды токтотуу",
+  "flow-add-interruption": "Үзгүлтүк кошуу"
 }

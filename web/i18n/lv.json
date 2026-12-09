@@ -2091,5 +2091,8 @@
   "custom-field-dropdown-options": "Saraksta opcijas",
   "custom-field-dropdown-options-placeholder": "Spiediet enter lai pievienotu opcijas",
   "flow-interruptions": "%s pārtraukumi",
-  "pomodoro-completed": "%s pabeigti"
+  "pomodoro-completed": "%s pabeigti",
+  "flow-start": "Sākt plūsmu",
+  "flow-stop": "Apturēt plūsmu",
+  "flow-add-interruption": "Pievienot pārtraukumu"
 }

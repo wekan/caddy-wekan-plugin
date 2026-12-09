@@ -2092,5 +2092,8 @@
   "custom-field-dropdown-options": "Опції списку",
   "custom-field-dropdown-options-placeholder": "Натисніть enter, щоб додати більше опцій",
   "flow-interruptions": "%s переривань",
-  "pomodoro-completed": "%s завершено"
+  "pomodoro-completed": "%s завершено",
+  "flow-start": "Почати потік",
+  "flow-stop": "Зупинити потік",
+  "flow-add-interruption": "Додати переривання"
 }

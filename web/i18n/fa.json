@@ -2091,5 +2091,8 @@
   "custom-field-dropdown-options": "لیست امکانات",
   "custom-field-dropdown-options-placeholder": "کلید Enter را جهت افزودن امکانات بیشتر فشار دهید",
   "flow-interruptions": "%s وقفه",
-  "pomodoro-completed": "%s تکمیل شد"
+  "pomodoro-completed": "%s تکمیل شد",
+  "flow-start": "شروع جریان",
+  "flow-stop": "توقف جریان",
+  "flow-add-interruption": "افزودن وقفه"
 }

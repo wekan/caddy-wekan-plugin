@@ -2091,5 +2091,8 @@
   "custom-field-dropdown-options": "Tànneef yi ci limu bi",
   "custom-field-dropdown-options-placeholder": "Bësal Enter ngir yokk yeneen tànneef",
   "flow-interruptions": "%s jàmm-jàmm",
-  "pomodoro-completed": "%s parou"
+  "pomodoro-completed": "%s parou",
+  "flow-start": "Tambali Dellu",
+  "flow-stop": "Taxaw Dellu",
+  "flow-add-interruption": "Yokk Jàmm"
 }

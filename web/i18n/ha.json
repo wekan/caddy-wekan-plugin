@@ -2091,5 +2091,8 @@
   "custom-field-dropdown-options": "Zaɓuɓɓukan jeri",
   "custom-field-dropdown-options-placeholder": "Danna enter don ƙara ƙarin zaɓuɓɓuka",
   "flow-interruptions": "%s katsewa",
-  "pomodoro-completed": "%s an gama"
+  "pomodoro-completed": "%s an gama",
+  "flow-start": "Fara Kwarara",
+  "flow-stop": "Dakatar da Kwarara",
+  "flow-add-interruption": "Ƙara Katsewa"
 }

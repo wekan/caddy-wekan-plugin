@@ -2091,5 +2091,8 @@
   "custom-field-dropdown-options": "Vebijarkên lîsteyê",
   "custom-field-dropdown-options-placeholder": "Enter pêl bike da ku vebijarkên din zêde bikî",
   "flow-interruptions": "%s navber",
-  "pomodoro-completed": "%s temam bûn"
+  "pomodoro-completed": "%s temam bûn",
+  "flow-start": "Herikînê Dest Pê Bike",
+  "flow-stop": "Herikînê Rawestîne",
+  "flow-add-interruption": "Navberê Zêde Bike"
 }

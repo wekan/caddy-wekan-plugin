@@ -2091,5 +2091,8 @@
   "custom-field-dropdown-options": "Opțiunile listei",
   "custom-field-dropdown-options-placeholder": "Apăsați Enter pentru a adăuga alte opțiuni",
   "flow-interruptions": "%s întreruperi",
-  "pomodoro-completed": "%s finalizate"
+  "pomodoro-completed": "%s finalizate",
+  "flow-start": "Pornește Fluxul",
+  "flow-stop": "Oprește Fluxul",
+  "flow-add-interruption": "Adaugă Întrerupere"
 }

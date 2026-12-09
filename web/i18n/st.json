@@ -2091,5 +2091,8 @@
   "custom-field-dropdown-options": "Dikgetho tsa lenane",
   "custom-field-dropdown-options-placeholder": "Tobetsa enter ho eketsa dikgetho tse ding",
   "flow-interruptions": "%s litšitiso",
-  "pomodoro-completed": "%s e phethiloeng"
+  "pomodoro-completed": "%s e phethiloeng",
+  "flow-start": "Qala Phallo",
+  "flow-stop": "Emisa Phallo",
+  "flow-add-interruption": "Kenya Tšitiso"
 }
