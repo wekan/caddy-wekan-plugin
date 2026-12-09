@@ -12,6 +12,7 @@ import (
 	"net/http"
 	"os"
 	"path/filepath"
+	"strconv"
 	"testing"
 	"time"
 
@@ -164,6 +165,71 @@ func TestBitmapIconThumbnail(t *testing.T) {
 	}
 	if _, _, err := makeThumbnail(bytes.NewReader(bitmapIcon(24, nil, make([]byte, 8), nil))); err == nil {
 		t.Fatal("ICO with truncated transparency mask was accepted")
+	}
+}
+
+func TestBitmapIconHeaderVariants(t *testing.T) {
+	le := binary.LittleEndian
+	wrap := func(frame []byte) []byte {
+		header := bitmapIcon(24, nil, nil, nil)[:22]
+		le.PutUint32(header[14:], uint32(len(frame)))
+		return append(header, frame...)
+	}
+	core := make([]byte, 12)
+	le.PutUint32(core, 12)
+	le.PutUint16(core[4:], 2)
+	le.PutUint16(core[6:], 2)
+	le.PutUint16(core[8:], 1)
+	le.PutUint16(core[10:], 1)
+	core = append(core, 0, 0, 255, 255, 0, 0)         // red and blue palette entries
+	core = append(core, 0x40, 0, 0, 0, 0x40, 0, 0, 0) // pixels and AND mask
+	for _, headerSize := range []int{12, 40, 108, 124} {
+		t.Run(strconv.Itoa(headerSize), func(t *testing.T) {
+			frame := core
+			alpha := uint8(255)
+			if headerSize != 12 {
+				frame = make([]byte, max(headerSize, 52))
+				le.PutUint32(frame, uint32(headerSize))
+				le.PutUint32(frame[4:], 2)
+				le.PutUint32(frame[8:], 2)
+				le.PutUint16(frame[12:], 1)
+				le.PutUint32(frame[16:], 3)
+				if headerSize == 40 {
+					le.PutUint16(frame[14:], 16)
+					le.PutUint32(frame[40:], 0xf800)
+					le.PutUint32(frame[44:], 0x07e0)
+					le.PutUint32(frame[48:], 0x001f)
+					frame = append(frame, 0, 0xf8, 0x1f, 0, 0x40, 0, 0, 0)
+				} else {
+					le.PutUint16(frame[14:], 32)
+					le.PutUint32(frame[40:], 0x000000ff)
+					le.PutUint32(frame[44:], 0x0000ff00)
+					le.PutUint32(frame[48:], 0x00ff0000)
+					le.PutUint32(frame[52:], 0xff000000)
+					frame = append(frame, 255, 0, 0, 128, 0, 0, 255, 0)
+					alpha = 128
+				}
+			}
+			data, _, err := makeThumbnail(bytes.NewReader(wrap(frame)))
+			if err != nil {
+				t.Fatal(err)
+			}
+			got, err := png.Decode(bytes.NewReader(data))
+			if err != nil {
+				t.Fatal(err)
+			}
+			left := color.NRGBAModel.Convert(got.At(0, 0)).(color.NRGBA)
+			_, _, _, rightAlpha := got.At(1, 0).RGBA()
+			if left != (color.NRGBA{R: 255, A: alpha}) || rightAlpha != 0 {
+				t.Fatalf("ICO color or transparency: left %+v, right alpha %d", left, rightAlpha)
+			}
+			if headerSize != 12 {
+				le.PutUint32(frame[44:], le.Uint32(frame[40:]))
+				if _, _, err := makeThumbnail(bytes.NewReader(wrap(frame))); err == nil {
+					t.Fatal("ICO with overlapping color masks was accepted")
+				}
+			}
+		})
 	}
 }
 
