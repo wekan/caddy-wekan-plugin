@@ -130,6 +130,9 @@ func (s *Server) requireHistoryIntegrity(r *http.Request, u *User, row map[strin
 // currentHistoryContent is currentContentOf for what Weddy applies: a
 // list's lifecycle.
 func (s *Server) currentHistoryContent(ctx context.Context, row map[string]any) any {
+	if checklistTextHistoryRow(row) {
+		return s.currentChecklistTextHistory(ctx, row)
+	}
 	if docString(row, "entityType") == "rule" {
 		return s.ruleSnapshot(ctx, docString(row, "entityId"))
 	}
@@ -180,6 +183,9 @@ func (s *Server) currentHistoryContent(ctx context.Context, row map[string]any) 
 // replayHistoryRow applies card people changes with the same permissions as
 // the picker. Undo and redo also pin the expected list in the update selector.
 func (s *Server) replayHistoryRow(ctx context.Context, u *User, row map[string]any, direction string) (bool, error) {
+	if checklistTextHistoryRow(row) {
+		return s.replayChecklistTextHistory(ctx, u, row, direction)
+	}
 	field := docString(historyViewContent(row), "field")
 	var setting string
 	switch field {
