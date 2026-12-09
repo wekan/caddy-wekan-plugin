@@ -90,6 +90,30 @@ func TestHistoryView(t *testing.T) {
 	if !strings.Contains(moved, placement.ListID+" — Ready for review") {
 		t.Fatal("expected the saved destination ID for a move to another board")
 	}
+	for _, fixture := range []struct {
+		field string
+		value bson.M
+	}{
+		{"vote", bson.M{"question": "Ship <today>?", "positive": bson.A{"hidden-voter"}}},
+		{"poker", bson.M{"estimation": 0, "three": bson.A{"hidden-voter"}}},
+	} {
+		if _, err := w.db.Collection("changeHistory").InsertOne(ctx, bson.M{
+			"_id": fixture.field + "-history", "boardId": rb.ID, "entityType": "card", "entityId": rb.Card,
+			"cardId": rb.Card, "group": "customFields", "changeType": "edited", "userId": ann.ID,
+			"newContent": bson.M{"field": fixture.field, "value": fixture.value},
+		}); err != nil {
+			t.Fatal(err)
+		}
+	}
+	_, voting := get(t, c, page+"?card="+rb.Card+"&group=customFields")
+	if !strings.Contains(voting, "Ship &lt;today&gt;?") || !strings.Contains(voting, "Planning Poker") ||
+		!strings.Contains(voting, `class="history-content">0</td>`) || strings.Contains(voting, "hidden-voter") {
+		t.Fatalf("voting and Planning Poker summaries: %s", voting)
+	}
+	if _, err := w.db.Collection("changeHistory").DeleteMany(ctx,
+		bson.M{"_id": bson.M{"$in": bson.A{"vote-history", "poker-history"}}}); err != nil {
+		t.Fatal(err)
+	}
 	// The menus lead there.
 	if _, h := get(t, c, w.srv.URL+"/b/"+rb.ID+"/"+board.Slug+"/"+rb.Card); !strings.Contains(h, `href="/b/`+rb.ID+`/history"`) ||
 		!strings.Contains(h, `href="/b/`+rb.ID+`/history?card=`+rb.Card+`"`) {
@@ -459,6 +483,28 @@ func TestHistoryShowsBoardLabelAndMemberNames(t *testing.T) {
 		res, html := get(t, c, address)
 		if res.StatusCode != http.StatusOK || !strings.Contains(html, item.want) || strings.Contains(html, "outside-user") {
 			t.Fatalf("%s: expected %q and board-scoped names, got %d: %s", item.group, item.want, res.StatusCode, html)
+		}
+	}
+}
+
+func TestHistoryViewVotingSummary(t *testing.T) {
+	row := map[string]any{"entityType": "card", "group": "customFields"}
+	for _, tc := range []struct {
+		field, label, want string
+		value              any
+	}{
+		{"vote", "voting", "Ship this?", map[string]any{"question": "Ship this?", "positive": []any{"voter"}}},
+		{"vote", "voting", "—", map[string]any{"negative": []any{"voter"}}},
+		{"poker", "poker-question", "0", map[string]any{"estimation": int32(0)}},
+		{"poker", "poker-question", "3.5", map[string]any{"estimation": 3.5}},
+		{"poker", "poker-question", "—", map[string]any{"estimation": "3", "three": []any{"voter"}}},
+	} {
+		content := map[string]any{"field": tc.field, "value": tc.value}
+		if got := historyViewLabel("en", row, content); got != tr("en", tc.label) {
+			t.Errorf("%s label: %q", tc.field, got)
+		}
+		if got := historySummary("en", row, content); got != tc.want {
+			t.Errorf("%s summary: got %q, want %q", tc.field, got, tc.want)
 		}
 	}
 }

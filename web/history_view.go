@@ -61,6 +61,14 @@ func historyViewLabel(lang string, row, content map[string]any) string {
 		if docString(row, "group") == "lifecycle" {
 			return tr(lang, "archived")
 		}
+	case "vote":
+		if entity == "card" {
+			return tr(lang, "voting")
+		}
+	case "poker":
+		if entity == "card" {
+			return tr(lang, "poker-question")
+		}
 	case "wipLimit":
 		if entity == "list" {
 			return tr(lang, "edit-wip-limit")
@@ -189,6 +197,19 @@ func historySummary(lang string, row, content map[string]any) string {
 	if docString(row, "group") == "dates" && docString(row, "changeType") == "removed" && row["newContent"] == nil {
 		switch docString(content, "field") {
 		case "receivedAt", "startAt", "dueAt", "endAt":
+			return "—"
+		}
+	}
+	if docString(row, "entityType") == "card" {
+		settings, _ := content["value"].(map[string]any)
+		switch docString(content, "field") {
+		case "vote":
+			return orDefault(docString(settings, "question"), "—")
+		case "poker":
+			switch estimate := settings["estimation"].(type) {
+			case float64, int32, int64, int:
+				return jsonNumberOrBool(estimate)
+			}
 			return "—"
 		}
 	}
