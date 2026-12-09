@@ -3,8 +3,10 @@ package web
 import (
 	"bytes"
 	"container/list"
+	"encoding/binary"
 	"errors"
 	"image"
+	"image/color"
 	"image/draw"
 	_ "image/gif"
 	"image/jpeg"
@@ -102,6 +104,97 @@ func rememberThumbnail(t thumbnailEntry) {
 	}
 }
 
+// jpegOrientation reads the orientation in the first TIFF directory of an
+// EXIF APP1 segment. JPEG decoding can continue when the metadata is absent
+// or incomplete.
+func jpegOrientation(data []byte) int {
+	if len(data) < 2 || data[0] != 0xff || data[1] != 0xd8 {
+		return 1
+	}
+	for rest := data[2:]; len(rest) > 1 && rest[0] == 0xff; {
+		for len(rest) > 0 && rest[0] == 0xff {
+			rest = rest[1:]
+		}
+		if len(rest) == 0 || rest[0] == 0xda || rest[0] == 0xd9 {
+			break
+		}
+		marker := rest[0]
+		rest = rest[1:]
+		if marker == 1 || (marker >= 0xd0 && marker <= 0xd7) {
+			continue
+		}
+		if len(rest) < 2 {
+			break
+		}
+		size := int(binary.BigEndian.Uint16(rest))
+		if size < 2 || size > len(rest) {
+			break
+		}
+		segment := rest[2:size]
+		rest = rest[size:]
+		if marker != 0xe1 || len(segment) < 14 || !bytes.HasPrefix(segment, []byte("Exif\x00\x00")) {
+			continue
+		}
+		tiff := segment[6:]
+		var order binary.ByteOrder
+		switch string(tiff[:2]) {
+		case "II":
+			order = binary.LittleEndian
+		case "MM":
+			order = binary.BigEndian
+		default:
+			continue
+		}
+		offset := order.Uint32(tiff[4:8])
+		if order.Uint16(tiff[2:4]) != 42 || offset < 8 || offset > uint32(len(tiff)-2) {
+			continue
+		}
+		count := int(order.Uint16(tiff[offset:]))
+		entries := tiff[offset+2:]
+		if count > len(entries)/12 {
+			continue
+		}
+		for i := 0; i < count; i++ {
+			entry := entries[i*12 : (i+1)*12]
+			if order.Uint16(entry) == 0x0112 && order.Uint16(entry[2:]) == 3 && order.Uint32(entry[4:]) == 1 {
+				if value := int(order.Uint16(entry[8:])); value >= 1 && value <= 8 {
+					return value
+				}
+			}
+		}
+	}
+	return 1
+}
+
+type orientedJPEG struct {
+	image.Image
+	orientation int
+}
+
+func (src orientedJPEG) Bounds() image.Rectangle {
+	bounds := src.Image.Bounds()
+	if src.orientation >= 5 {
+		return image.Rect(0, 0, bounds.Dy(), bounds.Dx())
+	}
+	return image.Rect(0, 0, bounds.Dx(), bounds.Dy())
+}
+
+func (src orientedJPEG) At(x, y int) color.Color {
+	if src.orientation >= 5 {
+		x, y = y, x
+	}
+	bounds := src.Image.Bounds()
+	switch src.orientation {
+	case 2, 3, 7, 8:
+		x = bounds.Dx() - 1 - x
+	}
+	switch src.orientation {
+	case 3, 4, 6, 7:
+		y = bounds.Dy() - 1 - y
+	}
+	return src.Image.At(bounds.Min.X+x, bounds.Min.Y+y)
+}
+
 // makeThumbnail is WeKan's convertImageBufferToThumbnail: at most 512 on the
 // longest side, never enlarged, within WeKan's input limits.
 func makeThumbnail(r io.Reader) ([]byte, string, error) {
@@ -116,9 +209,14 @@ func makeThumbnail(r io.Reader) ([]byte, string, error) {
 	if err != nil || cfg.Width <= 0 || cfg.Height <= 0 || int64(cfg.Width)*int64(cfg.Height) > thumbnailMaxPixels {
 		return nil, "", errors.New("invalid image input")
 	}
-	src, _, err := image.Decode(bytes.NewReader(data))
+	src, format, err := image.Decode(bytes.NewReader(data))
 	if err != nil {
 		return nil, "", err
+	}
+	if format == "jpeg" {
+		if orientation := jpegOrientation(data); orientation != 1 {
+			src = orientedJPEG{src, orientation}
+		}
 	}
 	b := src.Bounds()
 	w, h := b.Dx(), b.Dy()
@@ -150,8 +248,8 @@ func (s *Server) serveAttachmentThumbnail(w http.ResponseWriter, r *http.Request
 		http.Error(w, "No thumbnail for this attachment", http.StatusNotFound)
 		return
 	}
-	// The file's identity, so a replaced file never gets its old preview.
-	key := a.ID + "|" + a.Versions.Original.Path + "|" + a.Versions.Original.Meta.GridFsFileID + "|" + strconv.FormatInt(a.Size, 10) + "|" + a.UploadedAt.String()
+	// Include the renderer version so old, unrotated previews are refreshed.
+	key := "exif-v1|" + a.ID + "|" + a.Versions.Original.Path + "|" + a.Versions.Original.Meta.GridFsFileID + "|" + strconv.FormatInt(a.Size, 10) + "|" + a.UploadedAt.String()
 	t, ok := cachedThumbnail(key)
 	if !ok {
 		f, err := s.openAttachment(r.Context(), a)

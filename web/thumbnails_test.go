@@ -18,6 +18,60 @@ import (
 	"go.mongodb.org/mongo-driver/v2/bson"
 )
 
+func TestJPEGThumbnailOrientation(t *testing.T) {
+	photo := image.NewRGBA(image.Rect(0, 0, 32, 16))
+	for y := 0; y < 16; y++ {
+		for x := 0; x < 32; x++ {
+			pixel := color.RGBA{R: 255, A: 255}
+			if x >= 16 {
+				pixel = color.RGBA{B: 255, A: 255}
+			}
+			photo.SetRGBA(x, y, pixel)
+		}
+	}
+	var plain bytes.Buffer
+	if err := jpeg.Encode(&plain, photo, nil); err != nil {
+		t.Fatal(err)
+	}
+	for _, order := range []binary.ByteOrder{binary.LittleEndian, binary.BigEndian} {
+		t.Run(order.String(), func(t *testing.T) {
+			app := make([]byte, 32)
+			copy(app, []byte{0xff, 0xe1, 0, 30, 'E', 'x', 'i', 'f', 0, 0})
+			tiff := app[10:]
+			if order == binary.LittleEndian {
+				copy(tiff, "II")
+			} else {
+				copy(tiff, "MM")
+			}
+			order.PutUint16(tiff[2:], 42)
+			order.PutUint32(tiff[4:], 8)
+			order.PutUint16(tiff[8:], 1)
+			order.PutUint16(tiff[10:], 0x0112)
+			order.PutUint16(tiff[12:], 3)
+			order.PutUint32(tiff[14:], 1)
+			order.PutUint16(tiff[18:], 6)
+			input := append([]byte{0xff, 0xd8}, app...)
+			input = append(input, plain.Bytes()[2:]...)
+			data, _, err := makeThumbnail(bytes.NewReader(input))
+			if err != nil {
+				t.Fatal(err)
+			}
+			got, err := jpeg.Decode(bytes.NewReader(data))
+			if err != nil {
+				t.Fatal(err)
+			}
+			if got.Bounds().Size() != (image.Point{X: 16, Y: 32}) {
+				t.Fatalf("rotated size: %v", got.Bounds())
+			}
+			topR, _, topB, _ := got.At(8, 4).RGBA()
+			bottomR, _, bottomB, _ := got.At(8, 27).RGBA()
+			if topR <= topB || bottomB <= bottomR {
+				t.Fatal("expected red above blue after clockwise rotation")
+			}
+		})
+	}
+}
+
 // #3275: an image attachment's thumbnail, behind the original's checks: at
 // most 512 on its longest side, never enlarged, JPEG or - with transparency -
 // PNG; none for SVG, text or a picture too large to read.
