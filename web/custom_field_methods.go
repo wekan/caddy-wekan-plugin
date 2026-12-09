@@ -107,6 +107,9 @@ func (s *Server) setCardCustomField(r *http.Request, u *User, cardID, fieldID, k
 	if field["readOnly"] == true && !b.AdminOf(u.ID) {
 		return nil, &methodError{"not-authorized", "Read-only custom field"}
 	}
+	if !fieldAppliesToCardKind(field, docString(raw, "cardKind")) {
+		return nil, &methodError{"custom-field-not-found", "custom-field-not-found"}
+	}
 	value, err := parse(field)
 	if err != nil {
 		return nil, err

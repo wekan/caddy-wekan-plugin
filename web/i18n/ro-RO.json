@@ -2075,5 +2075,8 @@
   "wsjf-score": "Scor WSJF",
   "yes": "Da",
   "zoom-in": "Mărește",
-  "zoom-out": "Micșorează"
+  "zoom-out": "Micșorează",
+  "custom-field-card-kinds": "Doar pe aceste tipuri de card (nimic bifat: fiecare card):",
+  "card-kind-story": "Poveste de utilizator",
+  "card-kind-task": "Sarcină"
 }

@@ -2075,5 +2075,8 @@
   "wsjf-score": "Puntu WSJF",
   "yes": "Iè",
   "zoom-in": "Ingrandisce",
-  "zoom-out": "Riduce"
+  "zoom-out": "Riduce",
+  "custom-field-card-kinds": "Solu nant'à sti tipi di carta (nisunu marcatu: ogni carta):",
+  "card-kind-story": "Storia",
+  "card-kind-task": "Compitu"
 }

@@ -2075,5 +2075,8 @@
   "wsjf-score": "Punteggio WSJF",
   "yes": "Sci",
   "zoom-in": "Fé plu grant",
-  "zoom-out": "Fé plu pitl"
+  "zoom-out": "Fé plu pitl",
+  "custom-field-card-kinds": "Mé per chësc sorts de ciarta (deguna marcheda: uni ciarta):",
+  "card-kind-story": "Storia",
+  "card-kind-task": "Lëur"
 }

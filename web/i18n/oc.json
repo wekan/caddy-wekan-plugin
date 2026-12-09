@@ -2075,5 +2075,8 @@
   "wsjf-score": "Nòta WSJF",
   "yes": "Òc",
   "zoom-in": "Zoom avant",
-  "zoom-out": "Zoom arrièr"
+  "zoom-out": "Zoom arrièr",
+  "custom-field-card-kinds": "Solament per aquestes tipes de carta (pas cap de marcat : totas las cartas) :",
+  "card-kind-story": "Istòria",
+  "card-kind-task": "Tasca"
 }

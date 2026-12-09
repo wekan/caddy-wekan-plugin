@@ -2075,5 +2075,8 @@
   "wsjf-score": "Pikët WSJF",
   "yes": "Po",
   "zoom-in": "Zmadho",
-  "zoom-out": "Zvogëlo"
+  "zoom-out": "Zvogëlo",
+  "custom-field-card-kinds": "Vetëm në këto lloje kartash (asnjë e shënuar: çdo kartë):",
+  "card-kind-story": "Histori",
+  "card-kind-task": "Detyrë"
 }

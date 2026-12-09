@@ -2075,5 +2075,8 @@
   "wsjf-score": "Nòt WSJF",
   "yes": "Wi",
   "zoom-in": "Rale pi pre",
-  "zoom-out": "Rale pi lwen"
+  "zoom-out": "Rale pi lwen",
+  "custom-field-card-kinds": "Sèlman sou kalite kat sa yo (anyen pa koche: tout kat):",
+  "card-kind-story": "Istwa",
+  "card-kind-task": "Travay"
 }

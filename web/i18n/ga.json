@@ -2075,5 +2075,8 @@
   "wsjf-score": "Scór WSJF",
   "yes": "Tá",
   "zoom-in": "Súmáil Isteach",
-  "zoom-out": "Súmáil Amach"
+  "zoom-out": "Súmáil Amach",
+  "custom-field-card-kinds": "Ar na cineálacha cárta seo amháin (gan aon cheann marcáilte: gach cárta):",
+  "card-kind-story": "Scéal",
+  "card-kind-task": "Tasc"
 }

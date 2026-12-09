@@ -2075,5 +2075,8 @@
   "wsjf-score": "WSJF अंक",
   "yes": "हँ",
   "zoom-in": "पैघ करू",
-  "zoom-out": "छोट करू"
+  "zoom-out": "छोट करू",
+  "custom-field-card-kinds": "केवल एहि कार्ड प्रकार सभ पर (किछु नहि चुनल: सभ कार्ड):",
+  "card-kind-story": "यूजर कथा",
+  "card-kind-task": "कार्य"
 }

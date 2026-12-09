@@ -2075,5 +2075,8 @@
   "wsjf-score": "คะแนน WSJF",
   "yes": "ใช่",
   "zoom-in": "ซูมเข้า",
-  "zoom-out": "ซูมออก"
+  "zoom-out": "ซูมออก",
+  "custom-field-card-kinds": "เฉพาะการ์ดชนิดเหล่านี้ (ไม่ได้เลือก: ทุกการ์ด):",
+  "card-kind-story": "สตอรี่",
+  "card-kind-task": "งาน"
 }

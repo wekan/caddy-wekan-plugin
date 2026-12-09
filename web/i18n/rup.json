@@ -2075,5 +2075,8 @@
   "wsjf-score": "Puntaj WSJF",
   "yes": "Ye",
   "zoom-in": "Mãreashti",
-  "zoom-out": "Njicureadzã"
+  "zoom-out": "Njicureadzã",
+  "custom-field-card-kinds": "Mash pi aesti soiuri di cartã (tsiva semnat: cathi cartã):",
+  "card-kind-story": "Pãrmithi",
+  "card-kind-task": "Huzmeti"
 }

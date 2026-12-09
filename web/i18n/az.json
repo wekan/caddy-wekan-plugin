@@ -2075,5 +2075,8 @@
   "wsjf-score": "WSJF balı",
   "yes": "Bəli",
   "zoom-in": "Böyüt",
-  "zoom-out": "Uzaqlaşdır"
+  "zoom-out": "Uzaqlaşdır",
+  "custom-field-card-kinds": "Yalnız bu kart növlərində (heç biri seçilməyib: hər kart):",
+  "card-kind-story": "Hekayə",
+  "card-kind-task": "Tapşırıq"
 }

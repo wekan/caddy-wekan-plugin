@@ -2075,5 +2075,8 @@
   "wsjf-score": "Puntuashon WSJF",
   "yes": "Sí",
   "zoom-in": "Asercar",
-  "zoom-out": "Alehar"
+  "zoom-out": "Alehar",
+  "custom-field-card-kinds": "Solamente riba e tiponan di karchi aki (niun marká: tur karchi):",
+  "card-kind-story": "Historia",
+  "card-kind-task": "Tarea"
 }

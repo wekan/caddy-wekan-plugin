@@ -131,6 +131,36 @@ func TestCardDetailsCustomFields(t *testing.T) {
 		!strings.Contains(edited, `name="automaticallyOnCard" checked`) || value("fnum") != 3.5 {
 		t.Error("editor should render the saved definition and preserve the card value")
 	}
+	setKinds := func(kinds string) int {
+		code, _ := methodCall(t, w, ann, "/customFields/update",
+			`[{"_id":"fnum"},{"$set":{"cardKinds":`+kinds+`}}]`)
+		return code
+	}
+	if code := setKinds(`["story","other"]`); code != http.StatusBadRequest {
+		t.Errorf("invalid card kind accepted: %d", code)
+	}
+	if code := setKinds(`["story"]`); code != http.StatusOK {
+		t.Fatalf("story restriction: %d", code)
+	}
+	_, scoped := get(t, ann, cardURL)
+	if strings.Contains(scoped, `data-field="fnum"`) || strings.Contains(scoped, `/custom-fields/fnum/toggle"`) ||
+		!strings.Contains(scoped, `data-card-kind="story" checked`) || value("fnum") != 3.5 {
+		t.Error("ordinary card must hide the field value and toggle while keeping the definition editable")
+	}
+	if code := post(ann, "fnum", url.Values{"value": {"9"}}); code != http.StatusNotFound {
+		t.Errorf("a nonmatching card cannot change a hidden value: %d", code)
+	}
+	_, _ = w.db.Collection("cards").UpdateOne(ctx, bson.M{"_id": c.ID}, bson.M{"$set": bson.M{"cardKind": "story"}})
+	if _, story := get(t, ann, cardURL); !strings.Contains(story, `data-field="fnum"`) || value("fnum") != 3.5 {
+		t.Error("story card must show the original field value")
+	}
+	_, _ = w.db.Collection("cards").UpdateOne(ctx, bson.M{"_id": c.ID}, bson.M{"$unset": bson.M{"cardKind": ""}})
+	if code := setKinds(`[]`); code != http.StatusOK {
+		t.Fatalf("clearing the kind restriction: %d", code)
+	}
+	if _, ordinary := get(t, ann, cardURL); !strings.Contains(ordinary, `data-field="fnum"`) {
+		t.Error("clearing restrictions must show the value on ordinary cards")
+	}
 	// Negatives.
 	if code := post(ann, "fdrop", url.Values{"value": {"huge"}}); code != http.StatusBadRequest || value("fdrop") != "big" {
 		t.Errorf("negative: not one of the items: %d", code)

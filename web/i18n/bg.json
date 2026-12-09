@@ -2075,5 +2075,8 @@
   "wsjf-score": "WSJF оценка",
   "yes": "Да",
   "zoom-in": "Приближи",
-  "zoom-out": "Отдалечи"
+  "zoom-out": "Отдалечи",
+  "custom-field-card-kinds": "Само за тези видове карти (нищо не е отметнато: всички карти):",
+  "card-kind-story": "История",
+  "card-kind-task": "Задача"
 }

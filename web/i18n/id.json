@@ -2075,5 +2075,8 @@
   "wsjf-score": "Skor WSJF",
   "yes": "Ya",
   "zoom-in": "Perbesar",
-  "zoom-out": "Perkecil"
+  "zoom-out": "Perkecil",
+  "custom-field-card-kinds": "Hanya pada jenis kartu ini (tidak ada yang dicentang: semua kartu):",
+  "card-kind-story": "Cerita",
+  "card-kind-task": "Tugas"
 }

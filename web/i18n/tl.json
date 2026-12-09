@@ -2075,5 +2075,8 @@
   "wsjf-score": "Iskor ng WSJF",
   "yes": "Oo",
   "zoom-in": "Pag-zoom Sa",
-  "zoom-out": "Pag-zoom Out"
+  "zoom-out": "Pag-zoom Out",
+  "custom-field-card-kinds": "Sa mga uring ito ng kard lamang (walang naka-tsek: bawat kard):",
+  "card-kind-story": "Kuwento",
+  "card-kind-task": "Gawain"
 }

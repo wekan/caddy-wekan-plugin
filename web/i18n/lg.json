@@ -2075,5 +2075,8 @@
   "wsjf-score": "Obubonero bwa WSJF",
   "yes": "Yee",
   "zoom-in": "Zoom Mu",
-  "zoom-out": "Kendeeza obunene"
+  "zoom-out": "Kendeeza obunene",
+  "custom-field-card-kinds": "Ku bika bino byokka eby'ekaadi (tewali kirondeddwa: buli kaadi):",
+  "card-kind-story": "Olugero",
+  "card-kind-task": "Omulimu"
 }

@@ -2075,5 +2075,8 @@
   "wsjf-score": "WSJF stig",
   "yes": "Ja",
   "zoom-in": "Størka",
-  "zoom-out": "Minka"
+  "zoom-out": "Minka",
+  "custom-field-card-kinds": "Bara á hesum kortsløgum (einki krossað: øll kort):",
+  "card-kind-story": "Søga",
+  "card-kind-task": "Uppgáva"
 }

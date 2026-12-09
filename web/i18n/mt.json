@@ -2075,5 +2075,8 @@
   "wsjf-score": "Punteġġ WSJF",
   "yes": "Iva",
   "zoom-in": "Kabbar",
-  "zoom-out": "Ċekken"
+  "zoom-out": "Ċekken",
+  "custom-field-card-kinds": "Biss fuq dawn it-tipi ta' karta (xejn immarkat: kull karta):",
+  "card-kind-story": "Storja",
+  "card-kind-task": "Kompitu"
 }

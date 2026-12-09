@@ -2075,5 +2075,8 @@
   "wsjf-score": "Skor WSJF",
   "yes": "Ea",
   "zoom-in": "Moyha",
-  "zoom-out": "Lehe"
+  "zoom-out": "Lehe",
+  "custom-field-card-kinds": "Unnsel war an eghennow karten ma (travyth merkys: pub karten):",
+  "card-kind-story": "Hwedhel",
+  "card-kind-task": "Ober"
 }

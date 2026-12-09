@@ -2075,5 +2075,8 @@
   "wsjf-score": "WSJF স্কোৰ",
   "yes": "হয়",
   "zoom-in": "ডাঙৰ কৰক",
-  "zoom-out": "সৰু কৰক"
+  "zoom-out": "সৰু কৰক",
+  "custom-field-card-kinds": "কেৱল এই কাৰ্ডৰ প্ৰকাৰবোৰত (একো বাছনি কৰা নাই: সকলো কাৰ্ডত):",
+  "card-kind-story": "কাহিনী",
+  "card-kind-task": "কাৰ্য"
 }

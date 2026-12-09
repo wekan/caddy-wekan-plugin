@@ -2075,5 +2075,8 @@
   "wsjf-score": "Scoar WSJF",
   "yes": "Ta",
   "zoom-in": "Mooadaghey",
-  "zoom-out": "Begganaghey"
+  "zoom-out": "Begganaghey",
+  "custom-field-card-kinds": "Ynrican er ny sorchyn kaart shoh (gyn veg cowrit: dy chooilley kaart):",
+  "card-kind-story": "Skeeal",
+  "card-kind-task": "Obbragh"
 }

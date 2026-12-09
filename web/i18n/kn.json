@@ -2075,5 +2075,8 @@
   "wsjf-score": "WSJF ಅಂಕ",
   "yes": "ಹೌದು",
   "zoom-in": "ಹಿಗ್ಗಿಸಿ",
-  "zoom-out": "ಕುಗ್ಗಿಸಿ"
+  "zoom-out": "ಕುಗ್ಗಿಸಿ",
+  "custom-field-card-kinds": "ಈ ಕಾರ್ಡ್ ಪ್ರಕಾರಗಳಲ್ಲಿ ಮಾತ್ರ (ಯಾವುದನ್ನೂ ಗುರುತಿಸಿಲ್ಲ: ಪ್ರತಿಯೊಂದು ಕಾರ್ಡ್):",
+  "card-kind-story": "ಕಥೆ",
+  "card-kind-task": "ಕಾರ್ಯ"
 }

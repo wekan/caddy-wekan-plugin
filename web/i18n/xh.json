@@ -2075,5 +2075,8 @@
   "wsjf-score": "Amanqaku e-WSJF",
   "yes": "Ewe",
   "zoom-in": "Zoma phakathi",
-  "zoom-out": "Sondeza ngaphandle"
+  "zoom-out": "Sondeza ngaphandle",
+  "custom-field-card-kinds": "Kuphela kwezi ntlobo zekhadi (akukho nanye ikhethiweyo: onke amakhadi):",
+  "card-kind-story": "Ibali",
+  "card-kind-task": "Umsebenzi"
 }

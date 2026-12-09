@@ -2075,5 +2075,8 @@
   "wsjf-score": "WSJF-telling",
   "yes": "Ja",
   "zoom-in": "Zoem in",
-  "zoom-out": "Zoem uit"
+  "zoom-out": "Zoem uit",
+  "custom-field-card-kinds": "Slegs op hierdie kaartsoorte (niks gemerk nie: elke kaart):",
+  "card-kind-story": "Gebruikersverhaal",
+  "card-kind-task": "Taak"
 }

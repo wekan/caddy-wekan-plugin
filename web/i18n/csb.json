@@ -2075,5 +2075,8 @@
   "wsjf-score": "Wënik WSJF",
   "yes": "Jo",
   "zoom-in": "Pòwiãkszë",
-  "zoom-out": "Zmniészë"
+  "zoom-out": "Zmniészë",
+  "custom-field-card-kinds": "Blós dlô tëch ôrtów kôrtów (nic nie zaznaczoné: wszëtczé kôrtë):",
+  "card-kind-story": "Historiô",
+  "card-kind-task": "Zadanié"
 }

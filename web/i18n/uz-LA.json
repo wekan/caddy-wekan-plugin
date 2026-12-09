@@ -2075,5 +2075,8 @@
   "wsjf-score": "WSJF bali",
   "yes": "Ha",
   "zoom-in": "Kattalashtirish",
-  "zoom-out": "Kichraytirish"
+  "zoom-out": "Kichraytirish",
+  "custom-field-card-kinds": "Faqat shu karta turlarida (hech narsa belgilanmagan: har bir karta):",
+  "card-kind-story": "Hikoya",
+  "card-kind-task": "Vazifa"
 }

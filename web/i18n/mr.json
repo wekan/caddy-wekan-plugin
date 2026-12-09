@@ -2075,5 +2075,8 @@
   "wsjf-score": "WSJF गुण",
   "yes": "होय",
   "zoom-in": "मोठे करा",
-  "zoom-out": "लहान करा"
+  "zoom-out": "लहान करा",
+  "custom-field-card-kinds": "फक्त या कार्ड प्रकारांवर (काहीही निवडले नाही: प्रत्येक कार्ड):",
+  "card-kind-story": "युजर स्टोरी",
+  "card-kind-task": "कार्य"
 }

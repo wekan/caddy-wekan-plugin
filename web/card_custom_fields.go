@@ -4,6 +4,7 @@ import (
 	"context"
 	"net/http"
 	"regexp"
+	"slices"
 	"sort"
 	"strconv"
 	"strings"
@@ -43,12 +44,13 @@ type cardFieldRow struct {
 	DefinitionEditable, DefinitionDeletable            bool
 	AccessEditable, AdminOnly, ReadOnly, ValueEditable bool
 	AddToNewCards, AddToAllCards                       bool
+	StoryOnly, TaskOnly                                bool
 	PickerIndex                                        int
 }
 
-// cardFieldDefinitions are the board's fields this member may see on a card
-// of this kind, in WeKan's order: sort, then those without one, by name.
-func (s *Server) cardFieldDefinitions(ctx context.Context, b *Board, u *User, kind string) []bson.M {
+// cardFieldDefinitions are the board's fields this member may see
+// on the board, in WeKan's order: sort, then those without one, by name.
+func (s *Server) cardFieldDefinitions(ctx context.Context, b *Board, u *User) []bson.M {
 	cur, err := s.db.Collection("customFields").Find(ctx, bson.M{"boardIds": b.ID})
 	if err != nil {
 		return nil
@@ -61,17 +63,7 @@ func (s *Server) cardFieldDefinitions(ctx context.Context, b *Board, u *User, ki
 		if d["adminOnly"] == true && !admin {
 			continue
 		}
-		if kinds, ok := d["cardKinds"].(bson.A); ok && len(kinds) > 0 {
-			found := false
-			for _, k := range kinds {
-				if k == kind {
-					found = true
-				}
-			}
-			if !found {
-				continue
-			}
-		}
+
 		out = append(out, d)
 	}
 	num := func(d bson.M) (float64, bool) {
@@ -97,6 +89,11 @@ func (s *Server) cardFieldDefinitions(ctx context.Context, b *Board, u *User, ki
 		return docString(out[i], "name") < docString(out[j], "name")
 	})
 	return out
+}
+
+func fieldAppliesToCardKind(def bson.M, kind string) bool {
+	kinds, _ := def["cardKinds"].(bson.A)
+	return len(kinds) == 0 || slices.Contains(stringsOf(kinds), kind)
 }
 
 func dropdownItemsOf(def bson.M) []cardFieldItem {
@@ -146,7 +143,8 @@ func formatFieldNumber(v any) string {
 // cardCustomFields are the card's fields (customFieldsWD) and, for the
 // picker, every field of the board with whether it is on the card.
 func (s *Server) cardCustomFields(ctx context.Context, b *Board, u *User, raw bson.M, format string, includePicker bool) (onCard, all []cardFieldRow) {
-	defs := s.cardFieldDefinitions(ctx, b, u, docString(raw, "cardKind"))
+	defs := s.cardFieldDefinitions(ctx, b, u)
+	kind := docString(raw, "cardKind")
 	values := map[string]any{}
 	has := map[string]bool{}
 	if a, ok := raw["customFields"].(bson.A); ok {
@@ -161,7 +159,8 @@ func (s *Server) cardCustomFields(ctx context.Context, b *Board, u *User, raw bs
 		row := cardFieldRow{ID: id, Name: name, Type: typ, OnCard: has[id],
 			ShowOnMinicard: boardFlag(d, "showOnCard", true), ShowMinicardLabel: d["showLabelOnMiniCard"] == true}
 		row.AdminOnly, row.ReadOnly = d["adminOnly"] == true, d["readOnly"] == true
-		row.ValueEditable = !row.ReadOnly || b.AdminOf(u.ID)
+		applies := fieldAppliesToCardKind(d, kind)
+		row.ValueEditable = applies && (!row.ReadOnly || b.AdminOf(u.ID))
 		if includePicker {
 			boardIDs := stringsOf(d["boardIds"])
 			if b.Writable(u, "write", nil) || s.anyBoardWritable(ctx, u, boardIDs) {
@@ -172,9 +171,14 @@ func (s *Server) cardCustomFields(ctx context.Context, b *Board, u *User, raw bs
 			row.PickerIndex = i
 			row.AddToNewCards = d["automaticallyOnCard"] == true
 			row.AddToAllCards = d["alwaysOnCard"] == true
-			all = append(all, row)
+			kinds := stringsOf(d["cardKinds"])
+			row.StoryOnly = slices.Contains(kinds, "story")
+			row.TaskOnly = slices.Contains(kinds, "task")
+			if applies || row.DefinitionEditable {
+				all = append(all, row)
+			}
 		}
-		if !has[id] {
+		if !applies || !has[id] {
 			continue
 		}
 		v := values[id]

@@ -2075,5 +2075,8 @@
   "wsjf-score": "Wynik WSJF",
   "yes": "Ja",
   "zoom-in": "Powiynksz",
-  "zoom-out": "Pōmniyjsz"
+  "zoom-out": "Pōmniyjsz",
+  "custom-field-card-kinds": "Ino lo tych zort kart (nic niy zaznaczōne: kŏżdŏ karta):",
+  "card-kind-story": "Gyszichta",
+  "card-kind-task": "Zadanie"
 }

@@ -2075,5 +2075,8 @@
   "wsjf-score": "Skor WSJF",
   "yes": "Ya",
   "zoom-in": "Zum masuk",
-  "zoom-out": "Zum keluar"
+  "zoom-out": "Zum keluar",
+  "custom-field-card-kinds": "Hanya pada jenis kad ini (tiada ditanda: semua kad):",
+  "card-kind-story": "Cerita",
+  "card-kind-task": "Tugas"
 }

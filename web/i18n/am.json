@@ -2075,5 +2075,8 @@
   "wsjf-score": "የWSJF ውጤት",
   "yes": "አዎ",
   "zoom-in": "አጉላ",
-  "zoom-out": "አሳንስ"
+  "zoom-out": "አሳንስ",
+  "custom-field-card-kinds": "በእነዚህ የካርድ አይነቶች ላይ ብቻ (ምንም ካልተመረጠ፦ በሁሉም ካርዶች)፦",
+  "card-kind-story": "የተጠቃሚ ታሪክ",
+  "card-kind-task": "ተግባር"
 }

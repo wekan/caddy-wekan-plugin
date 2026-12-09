@@ -2075,5 +2075,8 @@
   "wsjf-score": "Pontejo WSJF",
   "yes": "Sì",
   "zoom-in": "Ingrandisi",
-  "zoom-out": "Inpicenisi"
+  "zoom-out": "Inpicenisi",
+  "custom-field-card-kinds": "Soło so sti tipi de scheda (gnente segnà: ogni scheda):",
+  "card-kind-story": "Storia",
+  "card-kind-task": "Conpito"
 }

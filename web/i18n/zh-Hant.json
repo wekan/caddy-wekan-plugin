@@ -2075,5 +2075,8 @@
   "wsjf-score": "WSJF 分數",
   "yes": "是",
   "zoom-in": "放大",
-  "zoom-out": "縮小"
+  "zoom-out": "縮小",
+  "custom-field-card-kinds": "僅限這些卡片類型（皆未勾選：所有卡片）：",
+  "card-kind-story": "使用者故事",
+  "card-kind-task": "任務"
 }

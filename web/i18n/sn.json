@@ -2075,5 +2075,8 @@
   "wsjf-score": "Zvibodzwa zveWSJF",
   "yes": "Hongu",
   "zoom-in": "Swedera pedyo",
-  "zoom-out": "Deredza kukura"
+  "zoom-out": "Deredza kukura",
+  "custom-field-card-kinds": "Pamhando idzi dzemakadhi chete (hapana yakasarudzwa: kadhi rega rega):",
+  "card-kind-story": "Nyaya",
+  "card-kind-task": "Basa"
 }

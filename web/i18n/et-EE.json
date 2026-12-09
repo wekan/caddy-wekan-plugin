@@ -2075,5 +2075,8 @@
   "wsjf-score": "WSJF skoor",
   "yes": "Jah",
   "zoom-in": "Suumi sisse",
-  "zoom-out": "Suumi välja"
+  "zoom-out": "Suumi välja",
+  "custom-field-card-kinds": "Ainult nende kaardiliikide puhul (midagi märkimata: iga kaart):",
+  "card-kind-story": "Kasutajalugu",
+  "card-kind-task": "Ülesanne"
 }

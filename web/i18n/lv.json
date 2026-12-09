@@ -2075,5 +2075,8 @@
   "wsjf-score": "WSJF vērtējums",
   "yes": "Jā",
   "zoom-in": "Tuvināt",
-  "zoom-out": "Tālināt"
+  "zoom-out": "Tālināt",
+  "custom-field-card-kinds": "Tikai šiem kartiņu veidiem (nekas nav atzīmēts: katra kartiņa):",
+  "card-kind-story": "Stāsts",
+  "card-kind-task": "Uzdevums"
 }

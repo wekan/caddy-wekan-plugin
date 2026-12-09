@@ -2075,5 +2075,8 @@
   "wsjf-score": "WSJF ұпайы",
   "yes": "Иә",
   "zoom-in": "Үлкейту",
-  "zoom-out": "Кішірейту"
+  "zoom-out": "Кішірейту",
+  "custom-field-card-kinds": "Тек осы карточка түрлерінде (ештеңе белгіленбеген: әр карточка):",
+  "card-kind-story": "Оқиға",
+  "card-kind-task": "Тапсырма"
 }

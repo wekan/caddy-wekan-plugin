@@ -2075,5 +2075,8 @@
   "wsjf-score": "ነጥብ WSJF",
   "yes": "አይወ",
   "zoom-in": "ኣዕብይ",
-  "zoom-out": "ኣንእስ"
+  "zoom-out": "ኣንእስ",
+  "custom-field-card-kinds": "ሕድ እሎም ዓይነታት ወረቀት ካርድ ለሓለ (ሓደ ኢተሐረየ፡ ኵሉ ወረቀት ካርድ):",
+  "card-kind-story": "ዛንታ",
+  "card-kind-task": "ሹቁል"
 }

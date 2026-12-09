@@ -2075,5 +2075,8 @@
   "wsjf-score": "Wynik WSJF",
   "yes": "Tak",
   "zoom-in": "Powiększ",
-  "zoom-out": "Pomniejsz"
+  "zoom-out": "Pomniejsz",
+  "custom-field-card-kinds": "Tylko dla tych rodzajów kart (nic nie zaznaczono: każda karta):",
+  "card-kind-story": "Historyjka użytkownika",
+  "card-kind-task": "Zadanie"
 }

@@ -2075,5 +2075,8 @@
   "wsjf-score": "Puntuación WSJF",
   "yes": "Sí",
   "zoom-in": "Acercar",
-  "zoom-out": "Alejar"
+  "zoom-out": "Alejar",
+  "custom-field-card-kinds": "Namái nestes tribes de tarxeta (si nun se marca nenguna: toles tarxetes):",
+  "card-kind-story": "Historia",
+  "card-kind-task": "Xera"
 }

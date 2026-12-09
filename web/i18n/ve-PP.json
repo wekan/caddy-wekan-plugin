@@ -2075,5 +2075,8 @@
   "wsjf-score": "WSJF-ballad",
   "yes": "Ka",
   "zoom-in": "Surenda",
-  "zoom-out": "Penenda"
+  "zoom-out": "Penenda",
+  "custom-field-card-kinds": "Vaiše nenil kartoiden tipoil (nimidä ei ole valitud: kaik kartad):",
+  "card-kind-story": "Starin",
+  "card-kind-task": "Tego"
 }

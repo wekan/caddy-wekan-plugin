@@ -2075,5 +2075,8 @@
   "wsjf-score": "WSJF ਅੰਕ",
   "yes": "ਹਾਂ",
   "zoom-in": "ਜ਼ੂਮ ਇਨ ਕਰੋ",
-  "zoom-out": "ਜ਼ੂਮ ਆਉਟ ਕਰੋ"
+  "zoom-out": "ਜ਼ੂਮ ਆਉਟ ਕਰੋ",
+  "custom-field-card-kinds": "ਸਿਰਫ਼ ਇਹਨਾਂ ਕਾਰਡ ਕਿਸਮਾਂ 'ਤੇ (ਕੋਈ ਨਹੀਂ ਚੁਣਿਆ: ਹਰ ਕਾਰਡ):",
+  "card-kind-story": "ਕਹਾਣੀ",
+  "card-kind-task": "ਕਾਰਜ"
 }

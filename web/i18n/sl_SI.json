@@ -2075,5 +2075,8 @@
   "wsjf-score": "Ocena WSJF",
   "yes": "Da",
   "zoom-in": "Povečaj",
-  "zoom-out": "Pomanjšaj"
+  "zoom-out": "Pomanjšaj",
+  "custom-field-card-kinds": "Samo pri teh vrstah kartic (nič označeno: vsaka kartica):",
+  "card-kind-story": "Zgodba",
+  "card-kind-task": "Naloga"
 }

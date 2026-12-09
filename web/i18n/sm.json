@@ -2075,5 +2075,8 @@
   "wsjf-score": "Togi WSJF",
   "yes": "Ioe",
   "zoom-in": "Faalautele",
-  "zoom-out": "Faaitiitia"
+  "zoom-out": "Faaitiitia",
+  "custom-field-card-kinds": "Na'o ituaiga pepa nei (leai se mea ua siaki: pepa uma):",
+  "card-kind-story": "Tala",
+  "card-kind-task": "Galuega"
 }

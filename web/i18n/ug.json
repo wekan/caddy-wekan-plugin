@@ -2075,5 +2075,8 @@
   "wsjf-score": "WSJF نومۇرى",
   "yes": "ھەئە",
   "zoom-in": "چوڭايتىش",
-  "zoom-out": "چوڭايتىش"
+  "zoom-out": "چوڭايتىش",
+  "custom-field-card-kinds": "پەقەت مۇشۇ كارتا تۈرلىرىدە (ھېچنېمە تاللانمىغان: ھەر بىر كارتا):",
+  "card-kind-story": "ھېكايە",
+  "card-kind-task": "ۋەزىپە"
 }

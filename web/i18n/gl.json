@@ -2075,5 +2075,8 @@
   "wsjf-score": "Puntuación WSJF",
   "yes": "Si",
   "zoom-in": "Achegar",
-  "zoom-out": "Afastar"
+  "zoom-out": "Afastar",
+  "custom-field-card-kinds": "Só nestes tipos de tarxeta (ningún marcado: todas as tarxetas):",
+  "card-kind-story": "Historia",
+  "card-kind-task": "Tarefa"
 }

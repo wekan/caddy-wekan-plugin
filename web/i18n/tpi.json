@@ -2075,5 +2075,8 @@
   "wsjf-score": "Skor WSJF",
   "yes": "Em nau",
   "zoom-in": "Mekim bikpela",
-  "zoom-out": "Mekim liklik"
+  "zoom-out": "Mekim liklik",
+  "custom-field-card-kinds": "Long dispela kain kat tasol (i no gat wanpela makim: olgeta kat):",
+  "card-kind-story": "Stori",
+  "card-kind-task": "Wok"
 }

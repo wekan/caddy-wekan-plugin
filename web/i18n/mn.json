@@ -2075,5 +2075,8 @@
   "wsjf-score": "WSJF оноо",
   "yes": "Тийм",
   "zoom-in": "Томруулах",
-  "zoom-out": "Жижигрүүлэх"
+  "zoom-out": "Жижигрүүлэх",
+  "custom-field-card-kinds": "Зөвхөн эдгээр картын төрөлд (юу ч сонгоогүй: бүх карт):",
+  "card-kind-story": "Түүх",
+  "card-kind-task": "Даалгавар"
 }

@@ -2075,5 +2075,8 @@
   "wsjf-score": "WSJF baly",
   "yes": "Hawa",
   "zoom-in": "Ulaltmak",
-  "zoom-out": "Ulaltmak"
+  "zoom-out": "Ulaltmak",
+  "custom-field-card-kinds": "Diňe şu kart görnüşlerinde (hiç zat bellenmedik: ähli kartlar):",
+  "card-kind-story": "Hekaýa",
+  "card-kind-task": "Mesele"
 }

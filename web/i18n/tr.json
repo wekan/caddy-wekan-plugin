@@ -2075,5 +2075,8 @@
   "wsjf-score": "WSJF puanı",
   "yes": "Evet",
   "zoom-in": "Yakınlaştır",
-  "zoom-out": "Uzaklaştır"
+  "zoom-out": "Uzaklaştır",
+  "custom-field-card-kinds": "Yalnızca bu kart türlerinde (hiçbiri işaretli değil: tüm kartlar):",
+  "card-kind-story": "Kullanıcı hikayesi",
+  "card-kind-task": "Görev"
 }

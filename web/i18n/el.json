@@ -2075,5 +2075,8 @@
   "wsjf-score": "Βαθμολογία WSJF",
   "yes": "Ναι",
   "zoom-in": "Μεγέθυνση",
-  "zoom-out": "Σμίκρυνση"
+  "zoom-out": "Σμίκρυνση",
+  "custom-field-card-kinds": "Μόνο σε αυτά τα είδη κάρτας (χωρίς επιλογή: κάθε κάρτα):",
+  "card-kind-story": "Ιστορία",
+  "card-kind-task": "Εργασία"
 }

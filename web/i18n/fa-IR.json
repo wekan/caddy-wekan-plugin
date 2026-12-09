@@ -2075,5 +2075,8 @@
   "wsjf-score": "امتیاز WSJF",
   "yes": "بله",
   "zoom-in": "بزرگ‌نمایی",
-  "zoom-out": "کوچک‌نمایی"
+  "zoom-out": "کوچک‌نمایی",
+  "custom-field-card-kinds": "فقط برای این انواع کارت (هیچ‌کدام انتخاب نشده: همه کارت‌ها):",
+  "card-kind-story": "داستان کاربر",
+  "card-kind-task": "وظیفه"
 }

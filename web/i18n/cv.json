@@ -2075,5 +2075,8 @@
   "wsjf-score": "WSJF балӗ",
   "yes": "Ҫапла",
   "zoom-in": "Пысӑклатас",
-  "zoom-out": "Пӗчӗклетес"
+  "zoom-out": "Пӗчӗклетес",
+  "custom-field-card-kinds": "Ҫак карточка тӗсӗсенче ҫеҫ (нимӗн те паллӑ мар: кашни карточка):",
+  "card-kind-story": "Калав",
+  "card-kind-task": "Ӗҫ"
 }

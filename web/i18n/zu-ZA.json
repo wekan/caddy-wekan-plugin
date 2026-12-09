@@ -2075,5 +2075,8 @@
   "wsjf-score": "Amaphuzu e-WSJF",
   "yes": "Yebo",
   "zoom-in": "Sondeza",
-  "zoom-out": "Hlehlisa"
+  "zoom-out": "Hlehlisa",
+  "custom-field-card-kinds": "Kulezi zinhlobo zamakhadi kuphela (uma kungakhethwanga lutho: wonke amakhadi):",
+  "card-kind-story": "Indaba",
+  "card-kind-task": "Umsebenzi"
 }

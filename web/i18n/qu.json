@@ -2075,5 +2075,8 @@
   "wsjf-score": "WSJF puntu",
   "yes": "Arí",
   "zoom-in": "Hatunyachiy",
-  "zoom-out": "Huch'uyyachiy"
+  "zoom-out": "Huch'uyyachiy",
+  "custom-field-card-kinds": "Kay karta laykunallapi (mana imapas akllasqa: llapa kartakuna):",
+  "card-kind-story": "Willakuy",
+  "card-kind-task": "Llamkay"
 }

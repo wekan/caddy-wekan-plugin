@@ -2075,5 +2075,8 @@
   "wsjf-score": "WSJF akontaa",
   "yes": "Aane",
   "zoom-in": "Ma ɛnyɛ kɛse",
-  "zoom-out": "Ma ɛnyɛ ketewa"
+  "zoom-out": "Ma ɛnyɛ ketewa",
+  "custom-field-card-kinds": "Kaad su yi nko ara so (sɛ wompaw biara a: kaad biara):",
+  "card-kind-story": "Asɛm",
+  "card-kind-task": "Adwuma"
 }

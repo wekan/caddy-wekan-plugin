@@ -2075,5 +2075,8 @@
   "wsjf-score": "WSJF-Wäertung",
   "yes": "Jo",
   "zoom-in": "Vergréisseren",
-  "zoom-out": "Verklengeren"
+  "zoom-out": "Verklengeren",
+  "custom-field-card-kinds": "Nëmmen op dësen Kaartenaarten (keng ugekräizt: all Kaart):",
+  "card-kind-story": "Geschicht",
+  "card-kind-task": "Aufgab"
 }

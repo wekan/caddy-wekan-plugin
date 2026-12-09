@@ -2075,5 +2075,8 @@
   "wsjf-score": "Оценка WSJF",
   "yes": "Да",
   "zoom-in": "Увеличить",
-  "zoom-out": "Уменьшить"
+  "zoom-out": "Уменьшить",
+  "custom-field-card-kinds": "Только для этих типов карточек (ничего не отмечено: все карточки):",
+  "card-kind-story": "История",
+  "card-kind-task": "Задача"
 }

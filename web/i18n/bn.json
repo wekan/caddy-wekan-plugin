@@ -2075,5 +2075,8 @@
   "wsjf-score": "WSJF স্কোর",
   "yes": "হ্যাঁ",
   "zoom-in": "বড় করুন",
-  "zoom-out": "ছোট করুন"
+  "zoom-out": "ছোট করুন",
+  "custom-field-card-kinds": "শুধু এই কার্ডের ধরনগুলিতে (কিছুই চিহ্নিত না হলে: সব কার্ডে):",
+  "card-kind-story": "স্টোরি",
+  "card-kind-task": "কাজ"
 }

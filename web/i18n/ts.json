@@ -2075,5 +2075,8 @@
   "wsjf-score": "Mpimo wa WSJF",
   "yes": "Ina",
   "zoom-in": "mhaka eka",
-  "zoom-out": "Hunguta vukulu"
+  "zoom-out": "Hunguta vukulu",
+  "custom-field-card-kinds": "Eka mixaka leyi ya tikhadi ntsena (loko ku nga hlawuriwanga nchumu: khadi rin'wana na rin'wana):",
+  "card-kind-story": "Xitori",
+  "card-kind-task": "Ntirho"
 }

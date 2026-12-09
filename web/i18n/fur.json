@@ -2075,5 +2075,8 @@
   "wsjf-score": "Puntegjo WSJF",
   "yes": "Sì",
   "zoom-in": "Ingrandìs",
-  "zoom-out": "Ridûs"
+  "zoom-out": "Ridûs",
+  "custom-field-card-kinds": "Dome su chescj gjenars di cjartis (nissun segnât: dutis lis cjartis):",
+  "card-kind-story": "Storie",
+  "card-kind-task": "Ativitât"
 }

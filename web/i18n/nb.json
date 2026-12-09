@@ -2075,5 +2075,8 @@
   "wsjf-score": "WSJF-poengsum",
   "yes": "Ja",
   "zoom-in": "Zoom inn",
-  "zoom-out": "Zoom ut"
+  "zoom-out": "Zoom ut",
+  "custom-field-card-kinds": "Bare på disse korttypene (ingen avkrysset: alle kort):",
+  "card-kind-story": "Brukerhistorie",
+  "card-kind-task": "Oppgave"
 }

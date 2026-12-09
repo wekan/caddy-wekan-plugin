@@ -2075,5 +2075,8 @@
   "wsjf-score": "Dintlha tsa WSJF",
   "yes": "E",
   "zoom-in": "Atametsa",
-  "zoom-out": "Suthisetsa hole"
+  "zoom-out": "Suthisetsa hole",
+  "custom-field-card-kinds": "Feela mefuteng ena ya dikarete (ha ho e tshwailweng: dikarete tsohle):",
+  "card-kind-story": "Pale",
+  "card-kind-task": "Mosebetsi"
 }

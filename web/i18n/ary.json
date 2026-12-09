@@ -2075,5 +2075,8 @@
   "wsjf-score": "النقطة ديال WSJF",
   "yes": "نعم",
   "zoom-in": "تكبير",
-  "zoom-out": "تصغير"
+  "zoom-out": "تصغير",
+  "custom-field-card-kinds": "غير على هاد الأنواع ديال الكارطات (إلا ما ختاريتي والو: كاع الكارطات):",
+  "card-kind-story": "قصة",
+  "card-kind-task": "مهمة"
 }

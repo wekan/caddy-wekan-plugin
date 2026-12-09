@@ -2075,5 +2075,8 @@
   "wsjf-score": "Amanota ya WSJF",
   "yes": "Ego",
   "zoom-in": "Kwegera",
-  "zoom-out": "Kwigiza kure"
+  "zoom-out": "Kwigiza kure",
+  "custom-field-card-kinds": "Ku moko y'amakarata gusa (nta na kimwe catowe: amakarata yose):",
+  "card-kind-story": "Inkuru",
+  "card-kind-task": "Igikorwa"
 }

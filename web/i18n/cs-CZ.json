@@ -2075,5 +2075,8 @@
   "wsjf-score": "Skóre WSJF",
   "yes": "Ano",
   "zoom-in": "Přiblížit",
-  "zoom-out": "Oddálit"
+  "zoom-out": "Oddálit",
+  "custom-field-card-kinds": "Jen u těchto druhů karet (nic nezaškrtnuto: každá karta):",
+  "card-kind-story": "Příběh",
+  "card-kind-task": "Úkol"
 }

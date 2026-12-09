@@ -2075,5 +2075,8 @@
   "wsjf-score": "Skor WSJF",
   "yes": "Nyo",
   "zoom-in": "Zum tamong",
-  "zoom-out": "Zum teubiet"
+  "zoom-out": "Zum teubiet",
+  "custom-field-card-kinds": "Cuma bak jeunèh kad nyoe (hana nyang geucontreng: mandum kad):",
+  "card-kind-story": "Carita",
+  "card-kind-task": "Tugas"
 }

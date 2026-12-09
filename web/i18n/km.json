@@ -2075,5 +2075,8 @@
   "wsjf-score": "ពិន្ទុ WSJF",
   "yes": "បាទ",
   "zoom-in": "ពង្រីក",
-  "zoom-out": "ពង្រីក"
+  "zoom-out": "ពង្រីក",
+  "custom-field-card-kinds": "តែលើប្រភេទកាតទាំងនេះ (មិនបានធីក៖ កាតទាំងអស់)៖",
+  "card-kind-story": "រឿង",
+  "card-kind-task": "កិច្ចការ"
 }

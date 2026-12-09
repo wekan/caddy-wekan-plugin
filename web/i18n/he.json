@@ -2075,5 +2075,8 @@
   "wsjf-score": "ציון WSJF",
   "yes": "כן",
   "zoom-in": "התקרבות",
-  "zoom-out": "התרחקות"
+  "zoom-out": "התרחקות",
+  "custom-field-card-kinds": "רק בסוגי הכרטיסים האלה (אף אחד לא מסומן: כל כרטיס):",
+  "card-kind-story": "סיפור",
+  "card-kind-task": "משימה"
 }

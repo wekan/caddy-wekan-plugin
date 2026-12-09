@@ -2075,5 +2075,8 @@
   "wsjf-score": "Холи WSJF",
   "yes": "Ҳа",
   "zoom-in": "Калон кардан",
-  "zoom-out": "Хурд кардан"
+  "zoom-out": "Хурд кардан",
+  "custom-field-card-kinds": "Танҳо дар ин навъҳои корт (ҳеҷ чиз қайд нашудааст: ҳар корт):",
+  "card-kind-story": "Ҳикоя",
+  "card-kind-task": "Вазифа"
 }

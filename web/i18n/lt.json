@@ -2075,5 +2075,8 @@
   "wsjf-score": "WSJF balas",
   "yes": "Taip",
   "zoom-in": "Priartinti",
-  "zoom-out": "Sumažinti"
+  "zoom-out": "Sumažinti",
+  "custom-field-card-kinds": "Tik šių tipų kortelėms (nieko nepažymėta: visos kortelės):",
+  "card-kind-story": "Istorija",
+  "card-kind-task": "Užduotis"
 }

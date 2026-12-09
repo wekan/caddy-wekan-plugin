@@ -2080,5 +2080,8 @@
   "wsjf-score": "WSJF pontszám",
   "yes": "Igen",
   "zoom-in": "Nagyítás",
-  "zoom-out": "Kicsinyítés"
+  "zoom-out": "Kicsinyítés",
+  "custom-field-card-kinds": "Csak ezeknél a kártyatípusoknál (nincs bejelölve: minden kártya):",
+  "card-kind-story": "Felhasználói történet",
+  "card-kind-task": "Feladat"
 }

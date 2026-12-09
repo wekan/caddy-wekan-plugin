@@ -2075,5 +2075,8 @@
   "wsjf-score": "درجة WSJF",
   "yes": "نعم",
   "zoom-in": "تكبير",
-  "zoom-out": "تصغير"
+  "zoom-out": "تصغير",
+  "custom-field-card-kinds": "على أنواع البطاقات دي بس (لو مفيش اختيار: كل البطاقات):",
+  "card-kind-story": "قصة مستخدم",
+  "card-kind-task": "مهمة"
 }

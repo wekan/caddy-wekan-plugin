@@ -2075,5 +2075,8 @@
   "wsjf-score": "WSJF tlapohualli",
   "yes": "Quema",
   "zoom-in": "Xicueyilia tlachializtli",
-  "zoom-out": "Xictzincui tlachializtli"
+  "zoom-out": "Xictzincui tlachializtli",
+  "custom-field-card-kinds": "Zan ipan inin amatlapalli itlamantiliz (ayac machiyotilli: mochi amatlapalli):",
+  "card-kind-story": "Tlahtolpouhqui",
+  "card-kind-task": "Tequitl"
 }

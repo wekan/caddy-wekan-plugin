@@ -2075,5 +2075,8 @@
   "wsjf-score": "Maduo a WSJF",
   "yes": "Ee",
   "zoom-in": "Godisa",
-  "zoom-out": "Nnyefatsa"
+  "zoom-out": "Nnyefatsa",
+  "custom-field-card-kinds": "Fela mo mefuteng eno ya dikarata (ga go se se tshwailweng: karata nngwe le nngwe):",
+  "card-kind-story": "Kgang",
+  "card-kind-task": "Tiro"
 }

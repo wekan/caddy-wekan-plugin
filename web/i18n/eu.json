@@ -2075,5 +2075,8 @@
   "wsjf-score": "WSJF puntuazioa",
   "yes": "Bai",
   "zoom-in": "Handiagotu",
-  "zoom-out": "Txikiagotu"
+  "zoom-out": "Txikiagotu",
+  "custom-field-card-kinds": "Txartel mota hauetan soilik (bat ere ez markatuta: txartel guztiak):",
+  "card-kind-story": "Istorioa",
+  "card-kind-task": "Ataza"
 }

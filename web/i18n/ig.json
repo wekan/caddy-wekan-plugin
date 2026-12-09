@@ -2075,5 +2075,8 @@
   "wsjf-score": "Akara WSJF",
   "yes": "Ee",
   "zoom-in": "Bubata",
-  "zoom-out": "Bugharịa"
+  "zoom-out": "Bugharịa",
+  "custom-field-card-kinds": "Naanị n'ụdị kaadị ndị a (ọ dịghị nke akara: kaadị ọ bụla):",
+  "card-kind-story": "Akụkọ",
+  "card-kind-task": "Ọrụ"
 }

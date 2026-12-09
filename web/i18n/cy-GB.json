@@ -2075,5 +2075,8 @@
   "wsjf-score": "Sgôr WSJF",
   "yes": "Oes",
   "zoom-in": "Chwyddo i Mewn",
-  "zoom-out": "Chwyddo Allan"
+  "zoom-out": "Chwyddo Allan",
+  "custom-field-card-kinds": "Dim ond ar y mathau hyn o gerdyn (dim un wedi'i dicio: pob cerdyn):",
+  "card-kind-story": "Stori",
+  "card-kind-task": "Tasg"
 }

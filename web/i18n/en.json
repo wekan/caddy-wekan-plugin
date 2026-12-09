@@ -2083,5 +2083,8 @@
   "wsjf-score": "WSJF score",
   "yes": "Yes",
   "zoom-in": "Zoom In",
-  "zoom-out": "Zoom Out"
+  "zoom-out": "Zoom Out",
+  "custom-field-card-kinds": "Only on these card kinds (none ticked: every card):",
+  "card-kind-story": "Story",
+  "card-kind-task": "Task"
 }

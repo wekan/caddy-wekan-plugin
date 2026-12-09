@@ -2075,5 +2075,8 @@
   "wsjf-score": "Puntuació WSJF",
   "yes": "Si",
   "zoom-in": "Amplia",
-  "zoom-out": "Redueix"
+  "zoom-out": "Redueix",
+  "custom-field-card-kinds": "Només en estos tipus de fitxa (cap marcat: totes les fitxes):",
+  "card-kind-story": "Història",
+  "card-kind-task": "Tasca"
 }

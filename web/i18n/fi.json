@@ -2075,5 +2075,8 @@
   "wsjf-score": "WSJF-pisteet",
   "yes": "Kyllä",
   "zoom-in": "Lähennä",
-  "zoom-out": "Loitonna"
+  "zoom-out": "Loitonna",
+  "custom-field-card-kinds": "Vain näillä korttityypeillä (ei valintoja: kaikilla korteilla):",
+  "card-kind-story": "Käyttäjätarina",
+  "card-kind-task": "Tehtävä"
 }

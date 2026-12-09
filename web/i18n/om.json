@@ -2075,5 +2075,8 @@
   "wsjf-score": "Qabxii WSJF",
   "yes": "Eeyyee",
   "zoom-in": "Guddisi",
-  "zoom-out": "Xiqqeessi"
+  "zoom-out": "Xiqqeessi",
+  "custom-field-card-kinds": "Gosa kaardii kanneen qofa irratti (homtuu yoo hin filatamne: kaardii hunda):",
+  "card-kind-story": "Seenaa",
+  "card-kind-task": "Hojii"
 }

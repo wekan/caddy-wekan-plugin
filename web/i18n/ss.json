@@ -2075,5 +2075,8 @@
   "wsjf-score": "Emaphuzu e-WSJF",
   "yes": "Yebo",
   "zoom-in": "Khulisa",
-  "zoom-out": "Nciphisa"
+  "zoom-out": "Nciphisa",
+  "custom-field-card-kinds": "Kulolu luhlobo lwemakhadi kuphela (kungakhetfwanga lutfo: onkhe emakhadi):",
+  "card-kind-story": "Indzaba",
+  "card-kind-task": "Umsebenti"
 }

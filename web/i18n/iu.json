@@ -2075,5 +2075,8 @@
   "wsjf-score": "WSJF ᓈᓴᐅᑎ",
   "yes": "ᐄ",
   "zoom-in": "ᐊᖏᓪᓕᒋᐊᕐᓗᒍ",
-  "zoom-out": "ᒥᑭᓪᓕᒋᐊᕐᓗᒍ"
+  "zoom-out": "ᒥᑭᓪᓕᒋᐊᕐᓗᒍ",
+  "custom-field-card-kinds": "ᑖᒃᑯᓂᖓ ᐊᓪᓚᖅᓯᒪᔪᓂ ᑭᓯᐊᓂ (ᓇᓗᓇᐃᖅᑕᐅᙱᑦᑐᖅ: ᐊᓪᓚᖅᓯᒪᔪᑦ ᑕᒪᕐᒥᒃ):",
+  "card-kind-story": "ᐅᓂᑉᑳᖅ",
+  "card-kind-task": "ᐱᓕᕆᐊᖅ"
 }

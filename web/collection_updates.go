@@ -164,6 +164,22 @@ func (s *Server) methodUpdateCustomField(r *http.Request, u *User, args []json.R
 				return nil, accessDenied
 			}
 			out[k] = cleanImported(settings, "")
+		case k == "cardKinds":
+			kinds, ok := v.([]any)
+			if !ok {
+				return nil, accessDenied
+			}
+			seen := map[string]bool{}
+			valid := bson.A{}
+			for _, value := range kinds {
+				kind, ok := value.(string)
+				if !ok || (kind != "story" && kind != "task") || seen[kind] {
+					return nil, accessDenied
+				}
+				seen[kind] = true
+				valid = append(valid, kind)
+			}
+			out[k] = valid
 		case k == "sort":
 			// Its place among the board's fields (Card Settings' drag).
 			n, isNum := v.(float64)

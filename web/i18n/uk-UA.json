@@ -2076,5 +2076,8 @@
   "wsjf-score": "Оцінка WSJF",
   "yes": "Так",
   "zoom-in": "Збільшити",
-  "zoom-out": "Зменшити"
+  "zoom-out": "Зменшити",
+  "custom-field-card-kinds": "Лише для цих типів карток (нічого не позначено: кожна картка):",
+  "card-kind-story": "Історія",
+  "card-kind-task": "Завдання"
 }

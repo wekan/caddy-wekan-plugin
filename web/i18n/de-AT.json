@@ -2080,5 +2080,8 @@
   "wsjf-score": "WSJF-Wert",
   "yes": "Ja",
   "zoom-in": "Zoom vergrößern",
-  "zoom-out": "Zoom verkleinern"
+  "zoom-out": "Zoom verkleinern",
+  "custom-field-card-kinds": "Nur bei diesen Kartenarten (nichts angehakt: alle Karten):",
+  "card-kind-story": "User-Story",
+  "card-kind-task": "Aufgabe"
 }

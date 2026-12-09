@@ -2075,5 +2075,8 @@
   "wsjf-score": "WSJF بالی",
   "yes": "هه",
   "zoom-in": "کتّه‌لشتریش",
-  "zoom-out": "کیچریتیریش"
+  "zoom-out": "کیچریتیریش",
+  "custom-field-card-kinds": "فقط بو کارت تورلریده (هیچ نرسه بلگیلنمه‌گن: هر بیر کارت):",
+  "card-kind-story": "حکایه",
+  "card-kind-task": "وظیفه"
 }

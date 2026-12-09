@@ -1026,6 +1026,20 @@
                   |  {{t $.L "showLabel-field-on-card"}}
                 p.warning(role="alert", hidden)
                 button.primary.wide(type="submit") {{t $.L "save"}}
+                fieldset
+                  legend {{t $.L "custom-field-card-kinds"}}
+                  label
+                    if .StoryOnly
+                      input(type="checkbox", data-card-kind="story", checked)
+                    else
+                      input(type="checkbox", data-card-kind="story")
+                    |  {{t $.L "card-kind-story"}}
+                  label
+                    if .TaskOnly
+                      input(type="checkbox", data-card-kind="task", checked)
+                    else
+                      input(type="checkbox", data-card-kind="task")
+                    |  {{t $.L "card-kind-task"}}
                 if .AccessEditable
                   label
                     if .AdminOnly

@@ -2075,5 +2075,8 @@
   "wsjf-score": "Helu WSJF",
   "yes": "ʻAe",
   "zoom-in": "hoʻonui i",
-  "zoom-out": "hoʻonui ouka"
+  "zoom-out": "hoʻonui ouka",
+  "custom-field-card-kinds": "Ma kēia mau ʻano kāleka wale nō (ʻaʻohe i kaha ʻia: nā kāleka a pau):",
+  "card-kind-story": "Moʻolelo",
+  "card-kind-task": "Hana"
 }

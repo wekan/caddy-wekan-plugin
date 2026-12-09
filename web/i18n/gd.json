@@ -2075,5 +2075,8 @@
   "wsjf-score": "Sgòr WSJF",
   "yes": "Tha",
   "zoom-in": "Sùm A-steach",
-  "zoom-out": "Sùm A-mach"
+  "zoom-out": "Sùm A-mach",
+  "custom-field-card-kinds": "Air na seòrsaichean cairte seo a-mhàin (gun chomharra: gach cairt):",
+  "card-kind-story": "Sgeulachd",
+  "card-kind-task": "Gnìomh"
 }

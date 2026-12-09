@@ -2075,5 +2075,8 @@
   "wsjf-score": "WSJF pointit",
   "yes": "Aap",
   "zoom-in": "Angillisiguk",
-  "zoom-out": "Mikillisiguk"
+  "zoom-out": "Mikillisiguk",
+  "custom-field-card-kinds": "Kortsit suussusii makku kisiisa (sumik nalunaaqutaqanngitsoq: kortsit tamarmik):",
+  "card-kind-story": "Oqaluttuaq",
+  "card-kind-task": "Suliassaq"
 }

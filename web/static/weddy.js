@@ -2395,9 +2395,14 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     var name = form.elements.name;
     var changes = {};
     if (name.value !== name.defaultValue) changes.name = name.value.trim();
-    form.querySelectorAll('input[type="checkbox"]').forEach(function (flag) {
+    form.querySelectorAll('input[type="checkbox"][name]').forEach(function (flag) {
       if (flag.checked !== flag.defaultChecked) changes[flag.name] = flag.checked;
     });
+    var kinds = Array.from(form.querySelectorAll('[data-card-kind]'));
+    if (kinds.some(function (kind) { return kind.checked !== kind.defaultChecked; })) {
+      changes.cardKinds = kinds.filter(function (kind) { return kind.checked; })
+        .map(function (kind) { return kind.dataset.cardKind; });
+    }
     if (!Object.keys(changes).length) {
       openPopOver('card-custom-fields');
       return;

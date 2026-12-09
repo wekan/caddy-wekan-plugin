@@ -2075,5 +2075,8 @@
   "wsjf-score": "Puntaziun WSJF",
   "yes": "Gea",
   "zoom-in": "Engrondir",
-  "zoom-out": "Empitschnir"
+  "zoom-out": "Empitschnir",
+  "custom-field-card-kinds": "Mo per quests geners da carta (nagin marcà: mintga carta):",
+  "card-kind-story": "Istorgia",
+  "card-kind-task": "Incumbensa"
 }

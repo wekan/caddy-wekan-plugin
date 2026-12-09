@@ -2075,5 +2075,8 @@
   "wsjf-score": "Puntuación WSJF",
   "yes": "Sí",
   "zoom-in": "Acercar",
-  "zoom-out": "Alejar"
+  "zoom-out": "Alejar",
+  "custom-field-card-kinds": "Solo en estos tipos de tarjeta (ninguno marcado: todas las tarjetas):",
+  "card-kind-story": "Historia",
+  "card-kind-task": "Tarea"
 }

@@ -2075,5 +2075,8 @@
   "wsjf-score": "WSJF गूण",
   "yes": "हंय",
   "zoom-in": "व्हड करात",
-  "zoom-out": "ल्हान करात"
+  "zoom-out": "ल्हान करात",
+  "custom-field-card-kinds": "फकत ह्या कार्ड प्रकारांचेर (कांयच निवडूंक ना: दर कार्ड):",
+  "card-kind-story": "काणी",
+  "card-kind-task": "काम"
 }

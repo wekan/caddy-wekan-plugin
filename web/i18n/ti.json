@@ -2075,5 +2075,8 @@
   "wsjf-score": "ነጥቢ WSJF",
   "yes": "እወ",
   "zoom-in": "ኣዕቢ",
-  "zoom-out": "ኣንእስ"
+  "zoom-out": "ኣንእስ",
+  "custom-field-card-kinds": "ኣብዞም ዓይነታት ካርድ ጥራይ (ዝተመርጸ የለን፡ ኩሉ ካርድ)፡",
+  "card-kind-story": "ዛንታ",
+  "card-kind-task": "ዕማም"
 }

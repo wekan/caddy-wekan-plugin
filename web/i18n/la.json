@@ -2075,5 +2075,8 @@
   "wsjf-score": "Puncta WSJF",
   "yes": "Ita",
   "zoom-in": "Amplifica",
-  "zoom-out": "Minue"
+  "zoom-out": "Minue",
+  "custom-field-card-kinds": "Tantum in his chartarum generibus (nullo notato: omnis charta):",
+  "card-kind-story": "Fabula",
+  "card-kind-task": "Munus"
 }

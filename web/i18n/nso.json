@@ -2075,5 +2075,8 @@
   "wsjf-score": "Dintlha tša WSJF",
   "yes": "Ee",
   "zoom-in": "Godiša pono",
-  "zoom-out": "Fokotša pono"
+  "zoom-out": "Fokotša pono",
+  "custom-field-card-kinds": "Fela go mehuta ye ya dikarata (ga go se kgethilwego: karata ye nngwe le ye nngwe):",
+  "card-kind-story": "Kanegelo",
+  "card-kind-task": "Mošomo"
 }

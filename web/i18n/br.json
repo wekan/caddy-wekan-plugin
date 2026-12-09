@@ -2075,5 +2075,8 @@
   "wsjf-score": "Skor WSJF",
   "yes": "Ya",
   "zoom-in": "Brasaat",
-  "zoom-out": "Bihanaat"
+  "zoom-out": "Bihanaat",
+  "custom-field-card-kinds": "War ar seurtoù kartennoù-mañ hepken (netra merket: an holl gartennoù):",
+  "card-kind-story": "Istor",
+  "card-kind-task": "Trevell"
 }

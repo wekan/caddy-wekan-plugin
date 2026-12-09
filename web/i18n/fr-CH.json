@@ -2076,5 +2076,8 @@
   "wsjf-score": "Score WSJF",
   "yes": "Oui",
   "zoom-in": "Agrandir",
-  "zoom-out": "Réduire"
+  "zoom-out": "Réduire",
+  "custom-field-card-kinds": "Uniquement pour ces types de carte (aucun coché : toutes les cartes) :",
+  "card-kind-story": "Récit utilisateur",
+  "card-kind-task": "Tâche"
 }

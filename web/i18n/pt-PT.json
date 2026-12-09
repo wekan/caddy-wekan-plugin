@@ -2075,5 +2075,8 @@
   "wsjf-score": "Pontuação WSJF",
   "yes": "Sim",
   "zoom-in": "Aumentar Zoom",
-  "zoom-out": "Diminuir Zoom"
+  "zoom-out": "Diminuir Zoom",
+  "custom-field-card-kinds": "Apenas nestes tipos de cartão (nenhum assinalado: todos os cartões):",
+  "card-kind-story": "História de utilizador",
+  "card-kind-task": "Tarefa"
 }

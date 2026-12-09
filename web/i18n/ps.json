@@ -2075,5 +2075,8 @@
   "wsjf-score": "د WSJF نمره",
   "yes": "هو",
   "zoom-in": "لوی يې کړئ",
-  "zoom-out": "کوچنی يې کړئ"
+  "zoom-out": "کوچنی يې کړئ",
+  "custom-field-card-kinds": "یوازې په دې کارت ډولونو (هېڅ نه وي ټاکل شوی: هر کارت):",
+  "card-kind-story": "کیسه",
+  "card-kind-task": "دنده"
 }

@@ -2075,5 +2075,8 @@
   "wsjf-score": "خاڵی WSJF",
   "yes": "بەڵێ",
   "zoom-in": "گەورەکردن",
-  "zoom-out": "بچووککردن"
+  "zoom-out": "بچووککردن",
+  "custom-field-card-kinds": "تەنها لەسەر ئەم جۆرە کارتانە (هیچ نیشانە نەکراوە: هەموو کارتێک):",
+  "card-kind-story": "چیرۆک",
+  "card-kind-task": "ئەرک"
 }

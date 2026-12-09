@@ -2075,5 +2075,8 @@
   "wsjf-score": "Mbalo ya WSJF",
   "yes": "Ee",
   "zoom-in": "Hulisa",
-  "zoom-out": "Ṱhukhufhadza"
+  "zoom-out": "Ṱhukhufhadza",
+  "custom-field-card-kinds": "Kha tshaka idzi dza khadi fhedzi (a hu na yo nangiwaho: khadi iṅwe na iṅwe):",
+  "card-kind-story": "Ngano",
+  "card-kind-task": "Mushumo"
 }

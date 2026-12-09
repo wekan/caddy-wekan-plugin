@@ -2075,5 +2075,8 @@
   "wsjf-score": "WSJF einkunn",
   "yes": "Já",
   "zoom-in": "Þysja inn",
-  "zoom-out": "Þysja út"
+  "zoom-out": "Þysja út",
+  "custom-field-card-kinds": "Aðeins á þessum spjaldategundum (ekkert hakað: öll spjöld):",
+  "card-kind-story": "Notandasaga",
+  "card-kind-task": "Verk"
 }

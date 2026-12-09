@@ -2075,5 +2075,8 @@
   "wsjf-score": "Punteggio WSJF",
   "yes": "Sì",
   "zoom-in": "Ingrandisci",
-  "zoom-out": "Riduci"
+  "zoom-out": "Riduci",
+  "custom-field-card-kinds": "Solo su questi tipi di scheda (nessuno selezionato: tutte le schede):",
+  "card-kind-story": "Storia",
+  "card-kind-task": "Attività"
 }

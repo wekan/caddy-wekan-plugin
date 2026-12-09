@@ -2075,5 +2075,8 @@
   "wsjf-score": "Isa WSJF",
   "yes": "Eny",
   "zoom-in": "Zahao akaiky",
-  "zoom-out": "Zahao lavitra"
+  "zoom-out": "Zahao lavitra",
+  "custom-field-card-kinds": "Amin'ireto karazana karatra ireto ihany (tsy misy voafantina: karatra rehetra):",
+  "card-kind-story": "Tantara",
+  "card-kind-task": "Asa"
 }

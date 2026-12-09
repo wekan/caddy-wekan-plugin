@@ -2075,5 +2075,8 @@
   "wsjf-score": "Mapointi a WSJF",
   "yes": "Inde",
   "zoom-in": "Kulitsani",
-  "zoom-out": "Chepetsani"
+  "zoom-out": "Chepetsani",
+  "custom-field-card-kinds": "Pa mitundu iyi ya khadi yokha (palibe yosankhidwa: khadi lililonse):",
+  "card-kind-story": "Nkhani",
+  "card-kind-task": "Ntchito"
 }

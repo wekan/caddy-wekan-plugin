@@ -2075,5 +2075,8 @@
   "wsjf-score": "Num WSJF",
   "yes": "Si",
   "zoom-in": "Gretükön",
-  "zoom-out": "Smalükön"
+  "zoom-out": "Smalükön",
+  "custom-field-card-kinds": "Te su sots kadas at (nonik pevälon: kad alik):",
+  "card-kind-story": "Konot",
+  "card-kind-task": "Bligäd"
 }

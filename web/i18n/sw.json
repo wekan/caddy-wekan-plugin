@@ -2075,5 +2075,8 @@
   "wsjf-score": "Alama ya WSJF",
   "yes": "Ndiyo",
   "zoom-in": "Kuza",
-  "zoom-out": "Punguza Ukuzaji"
+  "zoom-out": "Punguza Ukuzaji",
+  "custom-field-card-kinds": "Kwenye aina hizi za kadi pekee (hakuna iliyochaguliwa: kila kadi):",
+  "card-kind-story": "Hadithi",
+  "card-kind-task": "Kazi"
 }

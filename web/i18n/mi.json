@@ -2075,5 +2075,8 @@
   "wsjf-score": "Kaute WSJF",
   "yes": "Āe",
   "zoom-in": "Topa Mai",
-  "zoom-out": "Topa Atu"
+  "zoom-out": "Topa Atu",
+  "custom-field-card-kinds": "Ki ēnei momo kāri anake (kāore he tohu: ia kāri):",
+  "card-kind-story": "Kōrero",
+  "card-kind-task": "Tūmahi"
 }
