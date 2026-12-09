@@ -34,7 +34,7 @@ each p in .People
         form(class="js-remove-card-{{.Role}}", method="post", action="/b/{{$.Board.ID}}/cards/{{$.Card.ID}}/people", up-submit, up-target=".board-wrapper")
           input(type="hidden", name="field", value="{{.Role}}-remove")
           input(type="hidden", name="value", value="{{.ID}}")
-          button(type="submit") {{t $.L "remove"}} {{.Username}}
+          button(type="submit") {{t $.L "r-remove"}} {{.Username}}
     if .Choices
       form(class="js-add-card-{{.Role}}", method="post", action="/b/{{$.Board.ID}}/cards/{{$.Card.ID}}/people", up-submit, up-target=".board-wrapper")
         input(type="hidden", name="field", value="{{.Role}}-add")
