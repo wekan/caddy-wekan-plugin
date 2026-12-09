@@ -171,7 +171,7 @@ func (s *Server) methodUpdateCustomField(r *http.Request, u *User, args []json.R
 				return nil, accessDenied
 			}
 			out[k] = n
-		case k == "adminOnly" || isCustomFieldFlag(k):
+		case k == "adminOnly" || k == "readOnly" || isCustomFieldFlag(k):
 			on, isBool := v.(bool)
 			if !isBool {
 				return nil, accessDenied
@@ -181,19 +181,24 @@ func (s *Server) methodUpdateCustomField(r *http.Request, u *User, args []json.R
 			return nil, accessDenied
 		}
 	}
-	if f["adminOnly"] == true || out["adminOnly"] == true {
-		for _, bid := range boardIDs {
-			var b Board
-			if !u.IsAdmin && (s.db.Collection("boards").FindOne(ctx, bson.M{"_id": eq(bid)}).Decode(&b) != nil || !b.AdminOf(u.ID)) {
-				s.recordSecurity(r, securityEvent{Key: "authz.admin-only-field", Action: "blocked", Source: "ddp:customFields.definition", UserID: u.ID,
-					Detail: "Tried to change an admin-only custom field without being an admin of its boards."})
-				return nil, accessDenied
-			}
+	if (f["adminOnly"] == true || out["adminOnly"] != nil || out["readOnly"] != nil) &&
+		!u.IsAdmin && s.notAdminOfAll(ctx, u, boardIDs) {
+		if f["adminOnly"] == true || out["adminOnly"] != nil {
+			s.recordSecurity(r, securityEvent{Key: "authz.admin-only-field", Action: "blocked", Source: "ddp:customFields.definition", UserID: u.ID,
+				Detail: "Tried to change an admin-only custom field without being an admin of its boards."})
 		}
+		return nil, accessDenied
 	}
-	res, err := s.db.Collection("customFields").UpdateOne(ctx, bson.M{"_id": eq(id)}, bson.M{"$set": out})
+	filter := bson.M{"_id": eq(id), "boardIds": bson.M{"$eq": f["boardIds"]}, "adminOnly": bson.M{"$ne": true}}
+	if f["adminOnly"] == true {
+		filter["adminOnly"] = true
+	}
+	res, err := s.db.Collection("customFields").UpdateOne(ctx, filter, bson.M{"$set": out})
 	if err != nil {
 		return nil, err
+	}
+	if res.MatchedCount == 0 {
+		return nil, accessDenied
 	}
 	// WeKan's CustomFields.after.update: a field always on cards is added to
 	// every card of its boards.

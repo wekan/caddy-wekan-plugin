@@ -93,7 +93,7 @@ func (s *Server) setCardCustomField(r *http.Request, u *User, cardID, fieldID, k
 	if !validID(fieldID) || s.db.Collection("customFields").FindOne(ctx, filter).Decode(&field) != nil {
 		return nil, &methodError{"custom-field-not-found", "custom-field-not-found"}
 	}
-	if field["adminOnly"] == true && kind != "assigned" {
+	if field["adminOnly"] == true {
 		if m := b.member(u.ID); m == nil || !m.IsAdmin {
 			source := map[string]string{"checkbox": "method:setCardCustomFieldCheckbox", "currency": "method:setCardCustomFieldCurrency"}[kind]
 			if source == "" {
@@ -103,6 +103,9 @@ func (s *Server) setCardCustomField(r *http.Request, u *User, cardID, fieldID, k
 				UserID: u.ID, Detail: "Protected custom-field mutation refused"})
 			return nil, &methodError{"not-authorized", "Protected custom field"}
 		}
+	}
+	if field["readOnly"] == true && !b.AdminOf(u.ID) {
+		return nil, &methodError{"not-authorized", "Read-only custom field"}
 	}
 	value, err := parse(field)
 	if err != nil {

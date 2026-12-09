@@ -976,8 +976,13 @@
           ul.pop-over-list
             each bf in .BoardFields
               li.item
-                form(method="post", action="/b/{{$.Board.ID}}/cards/{{$.Card.ID}}/custom-fields/{{.ID}}/toggle", up-submit, up-target=".board-wrapper")
-                  button.name.js-select-field(type="submit", title="{{t $.L `show-field-on-card`}}")
+                if .ValueEditable
+                  form(method="post", action="/b/{{$.Board.ID}}/cards/{{$.Card.ID}}/custom-fields/{{.ID}}/toggle", up-submit, up-target=".board-wrapper")
+                    button.name.js-select-field(type="submit", title="{{t $.L `show-field-on-card`}}")
+                      .materialCheckBox(class="{{if .OnCard}}is-checked{{end}}")
+                      span.full-name {{.Name}}
+                else
+                  span.name
                     .materialCheckBox(class="{{if .OnCard}}is-checked{{end}}")
                     span.full-name {{.Name}}
                 if .DefinitionEditable
@@ -1021,6 +1026,19 @@
                   |  {{t $.L "showLabel-field-on-card"}}
                 p.warning(role="alert", hidden)
                 button.primary.wide(type="submit") {{t $.L "save"}}
+                if .AccessEditable
+                  label
+                    if .AdminOnly
+                      input(type="checkbox", name="adminOnly", checked)
+                    else
+                      input(type="checkbox", name="adminOnly")
+                    |  {{t $.L "admin-only-field"}}
+                  label
+                    if .ReadOnly
+                      input(type="checkbox", name="readOnly", checked)
+                    else
+                      input(type="checkbox", name="readOnly")
+                    |  {{t $.L "read-only-field"}}
                 if .DefinitionDeletable
                   button.negate.wide.js-confirm-delete-custom-field(type="button", data-delete-popup="delete-custom-field-{{.PickerIndex}}", data-edit-popup="edit-custom-field-{{.PickerIndex}}") {{t $.L "delete"}}
           if .DefinitionDeletable

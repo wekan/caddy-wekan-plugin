@@ -40,9 +40,10 @@ type cardFieldRow struct {
 	OnCard                            bool
 	ShowOnMinicard, ShowMinicardLabel bool
 
-	DefinitionEditable, DefinitionDeletable bool
-	AddToNewCards, AddToAllCards            bool
-	PickerIndex                             int
+	DefinitionEditable, DefinitionDeletable            bool
+	AccessEditable, AdminOnly, ReadOnly, ValueEditable bool
+	AddToNewCards, AddToAllCards                       bool
+	PickerIndex                                        int
 }
 
 // cardFieldDefinitions are the board's fields this member may see on a card
@@ -159,12 +160,15 @@ func (s *Server) cardCustomFields(ctx context.Context, b *Board, u *User, raw bs
 		id, name, typ := docString(d, "_id"), docString(d, "name"), docString(d, "type")
 		row := cardFieldRow{ID: id, Name: name, Type: typ, OnCard: has[id],
 			ShowOnMinicard: boardFlag(d, "showOnCard", true), ShowMinicardLabel: d["showLabelOnMiniCard"] == true}
+		row.AdminOnly, row.ReadOnly = d["adminOnly"] == true, d["readOnly"] == true
+		row.ValueEditable = !row.ReadOnly || b.AdminOf(u.ID)
 		if includePicker {
 			boardIDs := stringsOf(d["boardIds"])
 			if b.Writable(u, "write", nil) || s.anyBoardWritable(ctx, u, boardIDs) {
-				row.DefinitionEditable = d["adminOnly"] != true || u.IsAdmin || !s.notAdminOfAll(ctx, u, boardIDs)
+				row.AccessEditable = b.AdminOf(u.ID) && !s.notAdminOfAll(ctx, u, boardIDs)
+				row.DefinitionEditable = !row.AdminOnly || u.IsAdmin || row.AccessEditable
 			}
-			row.DefinitionDeletable = row.DefinitionEditable && b.Writable(u, "write", nil)
+			row.DefinitionDeletable = row.DefinitionEditable && b.Writable(u, "write", nil) && (!row.ReadOnly || row.AccessEditable || u.IsAdmin)
 			row.PickerIndex = i
 			row.AddToNewCards = d["automaticallyOnCard"] == true
 			row.AddToAllCards = d["alwaysOnCard"] == true
@@ -238,7 +242,7 @@ func (s *Server) cardCustomFields(ctx context.Context, b *Board, u *User, raw bs
 		// The types the card details edit; the others are shown.
 		switch typ {
 		case "text", "number", "checkbox", "currency", "date", "dropdown", "dropdownMultiSelect", "stringtemplate":
-			row.Editable = true
+			row.Editable = row.ValueEditable
 		}
 		row.Title = name
 		if row.Set && row.Text != "" {
@@ -346,16 +350,18 @@ func (s *Server) deleteCardFieldDefinitionPage(w http.ResponseWriter, r *http.Re
 		return
 	}
 	ids := stringsOf(doc["boardIds"])
-	if doc["adminOnly"] == true && !u.IsAdmin && s.notAdminOfAll(ctx, u, ids) {
+	if (doc["adminOnly"] == true || doc["readOnly"] == true) && !u.IsAdmin && s.notAdminOfAll(ctx, u, ids) {
 		http.Error(w, "Access denied", http.StatusForbidden)
 		return
 	}
 	// Match the saved bindings and admin-only flag so a concurrent change
 	// cannot turn a detach into a delete or widen the authorized scope.
 	filter["boardIds"] = bson.M{"$eq": doc["boardIds"]}
-	filter["adminOnly"] = bson.M{"$ne": true}
-	if doc["adminOnly"] == true {
-		filter["adminOnly"] = true
+	for _, flag := range []string{"adminOnly", "readOnly"} {
+		filter[flag] = bson.M{"$ne": true}
+		if doc[flag] == true {
+			filter[flag] = true
+		}
 	}
 	var changed int64
 	var err error

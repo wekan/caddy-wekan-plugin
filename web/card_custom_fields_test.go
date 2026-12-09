@@ -143,6 +143,38 @@ func TestCardDetailsCustomFields(t *testing.T) {
 	}
 	bobc := w.client(t)
 	body(t, w.signIn(t, bobc, "bob", "pw"))
+	settings := func(cl *http.Client, setting string) int {
+		code, _ := methodCall(t, w, cl, "/customFields/update", `[{"_id":"fnum"},{"$set":`+setting+`}]`)
+		return code
+	}
+	if code := settings(bobc, `{"readOnly":true}`); code != http.StatusBadRequest {
+		t.Fatalf("member changed access settings: %d", code)
+	}
+	if code := settings(ann, `{"readOnly":true}`); code != http.StatusOK {
+		t.Fatalf("admin could not set read-only: %d", code)
+	}
+	_, memberPage := get(t, bobc, cardURL)
+	if strings.Contains(memberPage, `/custom-fields/fnum/toggle"`) ||
+		!strings.Contains(memberPage, "Project &amp; points") || !strings.Contains(memberPage, "3.5") {
+		t.Error("read-only field should show its value without a picker toggle")
+	}
+	if code := post(bobc, "fnum", url.Values{"value": {"9"}}); code != http.StatusForbidden || value("fnum") != 3.5 {
+		t.Errorf("member changed read-only field: %d", code)
+	}
+	if code := settings(ann, `{"adminOnly":true}`); code != http.StatusOK {
+		t.Fatalf("admin could not restrict visibility: %d", code)
+	}
+	_, memberPage = get(t, bobc, cardURL)
+	if strings.Contains(memberPage, "Project &amp; points") {
+		t.Error("admin-only field is visible to an ordinary member")
+	}
+	_, adminPage := get(t, ann, cardURL)
+	if !strings.Contains(adminPage, `name="adminOnly" checked`) || !strings.Contains(adminPage, `name="readOnly" checked`) {
+		t.Error("picker must reflect the saved access flags")
+	}
+	if code := settings(ann, `{"adminOnly":false,"readOnly":false}`); code != http.StatusOK {
+		t.Fatalf("admin could not clear access flags: %d", code)
+	}
 	// Seen before the attempt below: a member who attempts an admin-only
 	// field is signed out, as WeKan disables an account that tries a hole.
 	if _, html := get(t, bobc, cardURL); strings.Contains(html, ">Secret<") || strings.Contains(html, `data-field-id="fsecret"`) || !strings.Contains(html, `data-field-id="ftext"`) {

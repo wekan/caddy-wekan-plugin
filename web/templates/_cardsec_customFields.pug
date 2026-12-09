@@ -21,14 +21,14 @@ if .CardFieldsShown
           h3.card-details-item-title(class="{{if .Editable}}js-edit-card-custom-field-value is-editable{{end}}", role="{{if .Editable}}button{{end}}", tabindex="{{if .Editable}}0{{else}}-1{{end}}", title="{{if .Editable}}{{t $.L `edit`}}{{end}}")
             i.fa.fa-list
             |  {{.Name}}
-          if eq .Type "date"
+          if and .Editable (eq .Type "date")
             a.js-edit-date.js-custom-field-edit-trigger(href="#", title="{{.Title}}", aria-label="{{t $.L `edit`}}", data-url="/b/{{$.Board.ID}}/cards/{{$.Card.ID}}/custom-fields/{{.ID}}", data-date="{{.Date.ISO}}", data-default-time="now", data-title="{{.Name}}")
               if .Set
                 .card-date
                   time(datetime="{{.Date.ISO}}") {{.Text}}
               else
                 i.fa.fa-pencil-square-o(aria-hidden="true")
-          else if eq .Type "checkbox"
+          else if and .Editable (eq .Type "checkbox")
             form.js-card-custom-field-checkbox-toggle(method="post", action="/b/{{$.Board.ID}}/cards/{{$.Card.ID}}/custom-fields/{{.ID}}", up-submit, up-target=".board-wrapper")
               input(type="hidden", name="value", value="{{if .Checked}}false{{else}}true{{end}}")
             .js-card-custom-field-checkbox.js-edit-card-custom-field-value.checklist-item(class="{{if .Checked}}is-checked{{end}}", title="{{t $.L `edit`}}", aria-label="{{t $.L `edit`}}", role="button", tabindex="0")
@@ -49,6 +49,11 @@ if .CardFieldsShown
                 .edit-controls.clearfix
                   button.primary(type="submit") {{t $.L "save"}}
                   a.fa.fa-times-thin.js-close-inlined-form(href="#", title="{{t $.L `close`}}")
+          else if and .Set (eq .Type "date")
+            .card-date
+              time(datetime="{{.Date.ISO}}") {{.Text}}
+          else if eq .Type "checkbox"
+            .materialCheckBox(class="{{if .Checked}}is-checked{{end}}", role="checkbox", aria-checked="{{.Checked}}", aria-disabled="true", aria-label="{{.Name}}")
           else if .Editable
             a.js-edit-card-custom-field-value(href="#", title="{{t $.L `edit`}}", aria-label="{{t $.L `edit`}}")
               if .Set
