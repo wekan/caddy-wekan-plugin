@@ -54,7 +54,7 @@ func TestJPEGThumbnailOrientation(t *testing.T) {
 			order.PutUint16(tiff[18:], 6)
 			input := append([]byte{0xff, 0xd8}, app...)
 			input = append(input, plain.Bytes()[2:]...)
-			data, _, err := makeThumbnail(bytes.NewReader(input))
+			data, _, err := makeThumbnail(bytes.NewReader(input), false)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -96,7 +96,7 @@ func pngIcon(t *testing.T, frames ...image.Image) []byte {
 
 func TestPNGIconThumbnail(t *testing.T) {
 	icon := pngIcon(t, image.NewNRGBA(image.Rect(0, 0, 16, 16)), image.NewNRGBA(image.Rect(0, 0, 256, 64)))
-	data, mediaType, err := makeThumbnail(bytes.NewReader(icon))
+	data, mediaType, err := makeThumbnail(bytes.NewReader(icon), false)
 	if err != nil || mediaType != "image/png" {
 		t.Fatalf("ICO preview: %q, %v", mediaType, err)
 	}
@@ -107,7 +107,7 @@ func TestPNGIconThumbnail(t *testing.T) {
 	invalid := bytes.Clone(icon)
 	binary.LittleEndian.PutUint32(invalid[18:], ^uint32(0))
 	binary.LittleEndian.PutUint32(invalid[34:], ^uint32(0))
-	if _, _, err := makeThumbnail(bytes.NewReader(invalid)); err == nil {
+	if _, _, err := makeThumbnail(bytes.NewReader(invalid), false); err == nil {
 		t.Fatal("ICO with out-of-file frame offsets was accepted")
 	}
 }
@@ -149,7 +149,7 @@ func TestBitmapIconThumbnail(t *testing.T) {
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			icon := bitmapIcon(tc.depth, tc.palette, tc.pixels, tc.mask)
-			data, mediaType, err := makeThumbnail(bytes.NewReader(icon))
+			data, mediaType, err := makeThumbnail(bytes.NewReader(icon), false)
 			if err != nil || mediaType != "image/png" {
 				t.Fatalf("ICO preview: %q, %v", mediaType, err)
 			}
@@ -164,7 +164,7 @@ func TestBitmapIconThumbnail(t *testing.T) {
 			}
 		})
 	}
-	if _, _, err := makeThumbnail(bytes.NewReader(bitmapIcon(24, nil, make([]byte, 8), nil))); err == nil {
+	if _, _, err := makeThumbnail(bytes.NewReader(bitmapIcon(24, nil, make([]byte, 8), nil)), false); err == nil {
 		t.Fatal("ICO with truncated transparency mask was accepted")
 	}
 }
@@ -211,7 +211,7 @@ func TestBitmapIconHeaderVariants(t *testing.T) {
 					alpha = 128
 				}
 			}
-			data, _, err := makeThumbnail(bytes.NewReader(wrap(frame)))
+			data, _, err := makeThumbnail(bytes.NewReader(wrap(frame)), false)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -226,7 +226,7 @@ func TestBitmapIconHeaderVariants(t *testing.T) {
 			}
 			if headerSize != 12 {
 				le.PutUint32(frame[44:], le.Uint32(frame[40:]))
-				if _, _, err := makeThumbnail(bytes.NewReader(wrap(frame))); err == nil {
+				if _, _, err := makeThumbnail(bytes.NewReader(wrap(frame)), false); err == nil {
 					t.Fatal("ICO with overlapping color masks was accepted")
 				}
 			}
@@ -261,7 +261,7 @@ func TestQOIThumbnail(t *testing.T) {
 		qoiFixture(^uint32(0), 0xc0),
 		input[:len(input)-1],
 	} {
-		if _, _, err := makeThumbnail(bytes.NewReader(bad)); err == nil {
+		if _, _, err := makeThumbnail(bytes.NewReader(bad), false); err == nil {
 			t.Errorf("invalid QOI accepted: %x", bad)
 		}
 	}
@@ -305,8 +305,66 @@ func TestNetpbmThumbnail(t *testing.T) {
 		"P6 1 1 65535\n\x00\x01",
 		"P6 1 1 65536\n\x00\x01",
 	} {
-		if _, _, err := makeThumbnail(strings.NewReader(input)); err == nil {
+		if _, _, err := makeThumbnail(strings.NewReader(input), false); err == nil {
 			t.Errorf("invalid Netpbm accepted: %q", input)
+		}
+	}
+}
+
+func targaFixture(kind, depth, descriptor byte, width, height uint16, pixels ...byte) []byte {
+	header := make([]byte, 18)
+	header[2], header[16], header[17] = kind, depth, descriptor
+	binary.LittleEndian.PutUint16(header[12:], width)
+	binary.LittleEndian.PutUint16(header[14:], height)
+	return append(header, pixels...)
+}
+
+func TestTargaThumbnail(t *testing.T) {
+	indexed := targaFixture(9, 16, 0x20, 2, 1, 0, 0, 255, 0x81, 0x23, 1)
+	indexed[1], indexed[3], indexed[4], indexed[5], indexed[7] = 1, 0x23, 1, 1, 24
+	for _, tc := range []struct {
+		name  string
+		input []byte
+		want  []color.NRGBA
+	}{
+		{"raw-right-origin", targaFixture(2, 24, 0x30, 2, 1, 255, 0, 0, 0, 0, 255),
+			[]color.NRGBA{{255, 0, 0, 255}, {0, 0, 255, 255}}},
+		{"raw-bottom-origin", targaFixture(2, 15, 0, 1, 2, 31, 0, 0, 124),
+			[]color.NRGBA{{255, 0, 0, 255}, {0, 0, 255, 255}}},
+		{"uncompressed-gray", targaFixture(3, 8, 0, 1, 1, 96), []color.NRGBA{{96, 96, 96, 255}}},
+		{"rle-gray-alpha", targaFixture(11, 16, 0x28, 2, 1, 0x81, 80, 128),
+			[]color.NRGBA{{80, 80, 80, 128}, {80, 80, 80, 128}}},
+		{"rle-raw-rgba", targaFixture(10, 32, 0x28, 2, 1, 1, 0, 0, 255, 128, 255, 0, 0, 32),
+			[]color.NRGBA{{255, 0, 0, 128}, {0, 0, 255, 32}}},
+		{"indexed-with-offset", indexed, []color.NRGBA{{255, 0, 0, 255}, {255, 0, 0, 255}}},
+		{"1555-alpha", targaFixture(2, 16, 1, 1, 1, 0, 124), []color.NRGBA{{255, 0, 0, 0}}},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			src, err := decodeThumbnailTarga(tc.input)
+			if err != nil {
+				t.Fatal(err)
+			}
+			size := src.Bounds().Size()
+			if size.X*size.Y != len(tc.want) {
+				t.Fatalf("unexpected size: %v", size)
+			}
+			for i, want := range tc.want {
+				if got := color.NRGBAModel.Convert(src.At(i%size.X, i/size.X)); got != want {
+					t.Errorf("pixel %d: got %v, want %v", i, got, want)
+				}
+			}
+		})
+	}
+	badIndex := bytes.Clone(indexed)
+	badIndex[len(badIndex)-1] = 0
+	for _, bad := range [][]byte{
+		targaFixture(10, 24, 0, 1, 1, 0x81, 0, 0, 0),
+		targaFixture(2, 24, 0, 65535, 65535, 0, 0, 0),
+		targaFixture(2, 24, 0, 1, 1, 0, 0),
+		badIndex,
+	} {
+		if _, _, err := makeThumbnail(bytes.NewReader(bad), true); err == nil {
+			t.Errorf("invalid TGA accepted: %x", bad)
 		}
 	}
 }
@@ -371,6 +429,8 @@ func TestAttachmentThumbnails(t *testing.T) {
 	file("thIcon", "small.ico", "image/vnd.microsoft.icon", pngIcon(t, img(32, 16, true)))
 	file("thQOI", "sample.qoi", "image/qoi", qoiFixture(1, 0xff, 100, 200, 40, 128))
 	file("thPPM", "sample.ppm", "image/x-portable-pixmap", []byte("P6\n2 1\n255\n\xff\x00\x00\x00\x00\xff"))
+	file("thTarga", "sample.tga", "image/x-tga", targaFixture(2, 32, 8, 1, 1, 0, 0, 255, 128))
+	file("thTGASuffix", "sample.TGA", "", targaFixture(3, 8, 0, 2, 1, 64, 128))
 	file("thBitmapIcon", "bitmap.ico", "image/x-icon",
 		bitmapIcon(32, nil, []byte{0, 0, 255, 128, 255, 0, 0, 0}, nil))
 	file("thSVG", "x.svg", "image/svg+xml", []byte(`<svg xmlns="http://www.w3.org/2000/svg"><script>alert(1)</script></svg>`))
@@ -388,7 +448,7 @@ func TestAttachmentThumbnails(t *testing.T) {
 	for id, want := range map[string]struct {
 		typ  string
 		w, h int
-	}{"thAlpha": {"image/png", 512, 256}, "thPhoto": {"image/jpeg", 512, 384}, "thSmall": {"image/jpeg", 100, 100}, "thIcon": {"image/png", 32, 16}, "thQOI": {"image/png", 1, 1}, "thPPM": {"image/jpeg", 2, 1}, "thBitmapIcon": {"image/png", 2, 1}} {
+	}{"thAlpha": {"image/png", 512, 256}, "thPhoto": {"image/jpeg", 512, 384}, "thSmall": {"image/jpeg", 100, 100}, "thIcon": {"image/png", 32, 16}, "thQOI": {"image/png", 1, 1}, "thPPM": {"image/jpeg", 2, 1}, "thTarga": {"image/png", 1, 1}, "thTGASuffix": {"image/jpeg", 2, 1}, "thBitmapIcon": {"image/png", 2, 1}} {
 		res, data := get(cl, id)
 		if res.StatusCode != 200 || res.Header.Get("Content-Type") != want.typ {
 			t.Errorf("%s: %d %s", id, res.StatusCode, res.Header.Get("Content-Type"))
@@ -415,7 +475,7 @@ func TestAttachmentThumbnails(t *testing.T) {
 		t.Error("a thumbnail in the list for a raster image only")
 	}
 	// The bomb is refused at its header, before a pixel is decoded.
-	if _, _, err := makeThumbnail(bytes.NewReader(bomb)); err == nil || err.Error() != "invalid image input" {
+	if _, _, err := makeThumbnail(bytes.NewReader(bomb), false); err == nil || err.Error() != "invalid image input" {
 		t.Errorf("negative: too many pixels is refused unread: %v", err)
 	}
 	// The original's checks: signed in, and a reader of its board.

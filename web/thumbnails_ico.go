@@ -104,7 +104,7 @@ func iconMaskedColor(pixel, mask uint32) uint8 {
 	return uint8((uint64((pixel&mask)>>shift)*255 + maximum/2) / maximum)
 }
 
-func iconColor5(v uint16) uint8 {
+func expand5BitColor(v uint16) uint8 {
 	v &= 31
 	return uint8(v<<3 | v>>2)
 }
@@ -141,7 +141,7 @@ func (b iconBitmap) decode(width, height int) (image.Image, error) {
 				hasAlpha = hasAlpha || (b.masks[3] != 0 && px.A != 0)
 			case b.depth == 16:
 				p := binary.LittleEndian.Uint16(row[x*2:])
-				px.B, px.G, px.R = iconColor5(p), iconColor5(p>>5), iconColor5(p>>10)
+				px.B, px.G, px.R = expand5BitColor(p), expand5BitColor(p>>5), expand5BitColor(p>>10)
 			default:
 				p := x * (b.depth / 8)
 				px.B, px.G, px.R = row[p], row[p+1], row[p+2]

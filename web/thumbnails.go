@@ -46,15 +46,19 @@ const (
 
 var thumbnailTypes = map[string]bool{"image/png": true, "image/jpeg": true, "image/pjpeg": true, "image/gif": true,
 	"image/webp": true, "image/bmp": true, "image/tiff": true, "image/x-icon": true, "image/vnd.microsoft.icon": true, "image/qoi": true, "image/x-qoi": true,
-	"image/x-portable-anymap": true, "image/x-portable-bitmap": true, "image/x-portable-graymap": true, "image/x-portable-pixmap": true}
+	"image/x-portable-anymap": true, "image/x-portable-bitmap": true, "image/x-portable-graymap": true, "image/x-portable-pixmap": true, "image/x-tga": true, "image/x-targa": true}
 
 var thumbnailExtensions = map[string]bool{"png": true, "jpg": true, "jpeg": true, "jpe": true, "jfif": true, "gif": true,
-	"webp": true, "bmp": true, "tif": true, "tiff": true, "ico": true, "qoi": true, "pnm": true, "pbm": true, "pgm": true, "ppm": true}
+	"webp": true, "bmp": true, "tif": true, "tiff": true, "ico": true, "qoi": true, "pnm": true, "pbm": true, "pgm": true, "ppm": true, "tga": true}
 
 // canThumbnail is WeKan's: a raster type, or a raster extension when there is
 // no type - here only the formats Weddy reads.
+func thumbnailMIME(a *Attachment) string {
+	return strings.ToLower(strings.TrimSpace(strings.SplitN(a.Type, ";", 2)[0]))
+}
+
 func canThumbnail(a *Attachment) bool {
-	typ := strings.ToLower(strings.TrimSpace(strings.SplitN(a.Type, ";", 2)[0]))
+	typ := thumbnailMIME(a)
 	if typ != "" {
 		return thumbnailTypes[typ]
 	}
@@ -198,7 +202,7 @@ func (src orientedJPEG) At(x, y int) color.Color {
 
 // makeThumbnail is WeKan's convertImageBufferToThumbnail: at most 512 on the
 // longest side, never enlarged, within WeKan's input limits.
-func makeThumbnail(r io.Reader) ([]byte, string, error) {
+func makeThumbnail(r io.Reader, targa bool) ([]byte, string, error) {
 	data, err := io.ReadAll(io.LimitReader(r, thumbnailMaxBytes+1))
 	if err != nil {
 		return nil, "", err
@@ -207,7 +211,9 @@ func makeThumbnail(r io.Reader) ([]byte, string, error) {
 		return nil, "", errors.New("invalid image input")
 	}
 	var src image.Image
-	if len(data) >= 4 && binary.LittleEndian.Uint32(data) == 0x00010000 {
+	if targa {
+		src, err = decodeThumbnailTarga(data)
+	} else if len(data) >= 4 && binary.LittleEndian.Uint32(data) == 0x00010000 {
 		src, err = decodeThumbnailIcon(data)
 	} else if bytes.HasPrefix(data, []byte("qoif")) {
 		src, err = decodeThumbnailQOI(data)
@@ -268,7 +274,10 @@ func (s *Server) serveAttachmentThumbnail(w http.ResponseWriter, r *http.Request
 			http.Error(w, "Attachment not found", http.StatusNotFound)
 			return
 		}
-		data, typ, err := makeThumbnail(f)
+		mediaType := thumbnailMIME(a)
+		targa := mediaType == "image/x-tga" || mediaType == "image/x-targa" ||
+			(mediaType == "" && strings.EqualFold(filepath.Ext(a.Name), ".tga"))
+		data, typ, err := makeThumbnail(f, targa)
 		f.Close()
 		if err != nil {
 			// A damaged image falls back to its original, as WeKan's.
