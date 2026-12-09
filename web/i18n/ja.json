@@ -2094,5 +2094,8 @@
   "pomodoro-completed": "%s 完了",
   "flow-start": "フロー開始",
   "flow-stop": "フロー停止",
-  "flow-add-interruption": "中断を追加"
+  "flow-add-interruption": "中断を追加",
+  "pomodoro-start": "ポモドーロを開始",
+  "pomodoro-work": "作業",
+  "pomodoro-break": "休憩"
 }

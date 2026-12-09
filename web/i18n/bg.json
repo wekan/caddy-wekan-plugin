@@ -2094,5 +2094,8 @@
   "pomodoro-completed": "%s завършени",
   "flow-start": "Старт на потока",
   "flow-stop": "Спри потока",
-  "flow-add-interruption": "Добави прекъсване"
+  "flow-add-interruption": "Добави прекъсване",
+  "pomodoro-start": "Начало на Помодоро",
+  "pomodoro-work": "Работа",
+  "pomodoro-break": "Почивка"
 }

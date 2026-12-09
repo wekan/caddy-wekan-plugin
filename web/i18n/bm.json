@@ -2094,5 +2094,8 @@
   "pomodoro-completed": "%s banna",
   "flow-start": "Ka Taama Daminɛ",
   "flow-stop": "Ka Taama Jɔ",
-  "flow-add-interruption": "Ka Balokun Fara A Kan"
+  "flow-add-interruption": "Ka Balokun Fara A Kan",
+  "pomodoro-start": "Pomodoro daminɛ",
+  "pomodoro-work": "Baara",
+  "pomodoro-break": "Lafiɲɛbɔ"
 }

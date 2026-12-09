@@ -2094,5 +2094,8 @@
   "pomodoro-completed": "%s zaključenih",
   "flow-start": "Začni pretok",
   "flow-stop": "Ustavi pretok",
-  "flow-add-interruption": "Dodaj prekinitev"
+  "flow-add-interruption": "Dodaj prekinitev",
+  "pomodoro-start": "Zaženi Pomodoro",
+  "pomodoro-work": "Delo",
+  "pomodoro-break": "Odmor"
 }

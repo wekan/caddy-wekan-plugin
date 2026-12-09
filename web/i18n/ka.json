@@ -2094,5 +2094,8 @@
   "pomodoro-completed": "%s დასრულებული",
   "flow-start": "ნაკადის დაწყება",
   "flow-stop": "ნაკადის გაჩერება",
-  "flow-add-interruption": "შეწყვეტის დამატება"
+  "flow-add-interruption": "შეწყვეტის დამატება",
+  "pomodoro-start": "პომოდოროს დაწყება",
+  "pomodoro-work": "სამუშაო",
+  "pomodoro-break": "შესვენება"
 }

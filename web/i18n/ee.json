@@ -2094,5 +2094,8 @@
   "pomodoro-completed": "%s wu enu",
   "flow-start": "Dze Sisɔsɔ Gɔme",
   "flow-stop": "Tɔ Sisɔsɔ Te",
-  "flow-add-interruption": "Tsɔ Nuxaxa Kpe Ɖe Eŋu"
+  "flow-add-interruption": "Tsɔ Nuxaxa Kpe Ɖe Eŋu",
+  "pomodoro-start": "Dze Pomodoro gɔme",
+  "pomodoro-work": "Dɔwɔwɔ",
+  "pomodoro-break": "Dzudzɔ"
 }

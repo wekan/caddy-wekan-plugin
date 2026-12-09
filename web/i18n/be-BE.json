@@ -2094,5 +2094,8 @@
   "pomodoro-completed": "%s завершана",
   "flow-start": "Пачаць плынь",
   "flow-stop": "Спыніць плынь",
-  "flow-add-interruption": "Дадаць перапынак"
+  "flow-add-interruption": "Дадаць перапынак",
+  "pomodoro-start": "Пачаць Помодоро",
+  "pomodoro-work": "Праца",
+  "pomodoro-break": "Перапынак"
 }

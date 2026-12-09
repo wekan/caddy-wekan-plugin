@@ -2094,5 +2094,8 @@
   "pomodoro-completed": "%s perfecta",
   "flow-start": "Fluxum Incipere",
   "flow-stop": "Fluxum Sistere",
-  "flow-add-interruption": "Interruptionem Addere"
+  "flow-add-interruption": "Interruptionem Addere",
+  "pomodoro-start": "Pomodorum Incipe",
+  "pomodoro-work": "Opus",
+  "pomodoro-break": "Intermissio"
 }

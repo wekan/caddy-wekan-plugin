@@ -2094,5 +2094,8 @@
   "pomodoro-completed": "%s pau",
   "flow-start": "Hoʻomaka i ke Kahe",
   "flow-stop": "Hoʻōki i ke Kahe",
-  "flow-add-interruption": "Hoʻohui i ka Hoʻopau"
+  "flow-add-interruption": "Hoʻohui i ka Hoʻopau",
+  "pomodoro-start": "Hoʻomaka Pomodoro",
+  "pomodoro-work": "Hana",
+  "pomodoro-break": "Hoʻomaha"
 }

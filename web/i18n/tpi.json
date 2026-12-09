@@ -2094,5 +2094,8 @@
   "pomodoro-completed": "%s i pinis",
   "flow-start": "Statim Plo",
   "flow-stop": "Pinisim Plo",
-  "flow-add-interruption": "Adim Bagarap"
+  "flow-add-interruption": "Adim Bagarap",
+  "pomodoro-start": "Statim Pomodoro",
+  "pomodoro-work": "Wok",
+  "pomodoro-break": "Malolo"
 }

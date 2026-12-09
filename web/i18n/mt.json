@@ -2094,5 +2094,8 @@
   "pomodoro-completed": "%s lesti",
   "flow-start": "Ibda l-Fluss",
   "flow-stop": "Waqqaf il-Fluss",
-  "flow-add-interruption": "Żid Interruzzjoni"
+  "flow-add-interruption": "Żid Interruzzjoni",
+  "pomodoro-start": "Ibda Pomodoro",
+  "pomodoro-work": "Xogħol",
+  "pomodoro-break": "Waqfa"
 }

@@ -2094,5 +2094,8 @@
   "pomodoro-completed": "%s compii",
   "flow-start": "Cumincia u Flussu",
   "flow-stop": "Ferma u Flussu",
-  "flow-add-interruption": "Aghjunghje Interruzzione"
+  "flow-add-interruption": "Aghjunghje Interruzzione",
+  "pomodoro-start": "Principia Pomodoro",
+  "pomodoro-work": "Travagliu",
+  "pomodoro-break": "Pausa"
 }

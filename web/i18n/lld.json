@@ -2094,5 +2094,8 @@
   "pomodoro-completed": "%s fenii",
   "flow-start": "Scumencé l flus",
   "flow-stop": "Fermé l flus",
-  "flow-add-interruption": "Ajonté n’interuzion"
+  "flow-add-interruption": "Ajonté n’interuzion",
+  "pomodoro-start": "Scumencé l Pomodoro",
+  "pomodoro-work": "Lëur",
+  "pomodoro-break": "Pausa"
 }

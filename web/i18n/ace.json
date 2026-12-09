@@ -2094,5 +2094,8 @@
   "pomodoro-completed": "%s ka lheuh",
   "flow-start": "Peuphon Alé",
   "flow-stop": "Piôh Alé",
-  "flow-add-interruption": "Tamah Gangguan"
+  "flow-add-interruption": "Tamah Gangguan",
+  "pomodoro-start": "Peuphôn Pomodoro",
+  "pomodoro-work": "Buet",
+  "pomodoro-break": "Reuhat"
 }

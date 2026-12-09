@@ -2094,5 +2094,8 @@
   "pomodoro-completed": "%s аяктады",
   "flow-start": "Агымды баштоо",
   "flow-stop": "Агымды токтотуу",
-  "flow-add-interruption": "Үзгүлтүк кошуу"
+  "flow-add-interruption": "Үзгүлтүк кошуу",
+  "pomodoro-start": "Помодорону баштоо",
+  "pomodoro-work": "Иш",
+  "pomodoro-break": "Тыныгуу"
 }

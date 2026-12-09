@@ -2094,5 +2094,8 @@
   "pomodoro-completed": "%s פארטיק",
   "flow-start": "הייב אן פלוס",
   "flow-stop": "שטעל אפ פלוס",
-  "flow-add-interruption": "צוגעבן אונטערברעך"
+  "flow-add-interruption": "צוגעבן אונטערברעך",
+  "pomodoro-start": "אָנהייבן פאמאדאָרא",
+  "pomodoro-work": "אַרבעט",
+  "pomodoro-break": "פּויז"
 }

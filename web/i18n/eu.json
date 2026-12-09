@@ -2094,5 +2094,8 @@
   "pomodoro-completed": "%s osatuta",
   "flow-start": "Hasi Fluxua",
   "flow-stop": "Gelditu Fluxua",
-  "flow-add-interruption": "Gehitu Etenaldia"
+  "flow-add-interruption": "Gehitu Etenaldia",
+  "pomodoro-start": "Hasi Pomodoroa",
+  "pomodoro-work": "Lana",
+  "pomodoro-break": "Atsedena"
 }

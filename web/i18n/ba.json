@@ -2094,5 +2094,8 @@
   "pomodoro-completed": "%s тамамланды",
   "flow-start": "Ағымды башлау",
   "flow-stop": "Ағымды туҡтатыу",
-  "flow-add-interruption": "Өҙөлеү өҫтәү"
+  "flow-add-interruption": "Өҙөлеү өҫтәү",
+  "pomodoro-start": "Помодороны башлау",
+  "pomodoro-work": "Эш",
+  "pomodoro-break": "Тәнәфес"
 }

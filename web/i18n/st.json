@@ -2094,5 +2094,8 @@
   "pomodoro-completed": "%s e phethiloeng",
   "flow-start": "Qala Phallo",
   "flow-stop": "Emisa Phallo",
-  "flow-add-interruption": "Kenya Tšitiso"
+  "flow-add-interruption": "Kenya Tšitiso",
+  "pomodoro-start": "Qala Pomodoro",
+  "pomodoro-work": "Mosebetsi",
+  "pomodoro-break": "Phomolo"
 }

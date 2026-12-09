@@ -2094,5 +2094,8 @@
   "pomodoro-completed": "%s ti parí",
   "flow-start": "Bẹ̀rẹ̀ Ìṣàn",
   "flow-stop": "Dá Ìṣàn Dúró",
-  "flow-add-interruption": "Fi Ìdíwọ́ Kún"
+  "flow-add-interruption": "Fi Ìdíwọ́ Kún",
+  "pomodoro-start": "Bẹ̀rẹ̀ Pomodoro",
+  "pomodoro-work": "Iṣẹ́",
+  "pomodoro-break": "Ìsinmi"
 }

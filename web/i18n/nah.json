@@ -2094,5 +2094,8 @@
   "pomodoro-completed": "%s tlamic",
   "flow-start": "Peuhcayotl Pehua",
   "flow-stop": "Toltecayotl Cāhua",
-  "flow-add-interruption": "Cuepōnaliztli Tlapōhua"
+  "flow-add-interruption": "Cuepōnaliztli Tlapōhua",
+  "pomodoro-start": "Xipehua Pomodoro",
+  "pomodoro-work": "Tequitl",
+  "pomodoro-break": "Seuiliztli"
 }

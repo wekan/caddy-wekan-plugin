@@ -2094,5 +2094,8 @@
   "pomodoro-completed": "%s cumpletados",
   "flow-start": "Cumintza Fluxu",
   "flow-stop": "Firma Fluxu",
-  "flow-add-interruption": "Agiunghe Interrutzione"
+  "flow-add-interruption": "Agiunghe Interrutzione",
+  "pomodoro-start": "Incumintza Pomodoro",
+  "pomodoro-work": "Traballu",
+  "pomodoro-break": "Pasa"
 }

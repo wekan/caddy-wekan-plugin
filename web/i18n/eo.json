@@ -2094,5 +2094,8 @@
   "pomodoro-completed": "%s kompletigitaj",
   "flow-start": "Ekigi Fluon",
   "flow-stop": "Halti Fluon",
-  "flow-add-interruption": "Aldoni Interrompon"
+  "flow-add-interruption": "Aldoni Interrompon",
+  "pomodoro-start": "Komenci Pomodoron",
+  "pomodoro-work": "Laboro",
+  "pomodoro-break": "Paŭzo"
 }

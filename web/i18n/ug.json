@@ -2094,5 +2094,8 @@
   "pomodoro-completed": "%s تاماملاندى",
   "flow-start": "ئېقىشنى باشلاش",
   "flow-stop": "ئېقىشنى توختىتىش",
-  "flow-add-interruption": "توسالغۇ قوشۇش"
+  "flow-add-interruption": "توسالغۇ قوشۇش",
+  "pomodoro-start": "پومودورونى باشلاش",
+  "pomodoro-work": "خىزمەت",
+  "pomodoro-break": "دەم ئېلىش"
 }

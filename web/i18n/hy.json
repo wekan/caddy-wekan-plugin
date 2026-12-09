@@ -2094,5 +2094,8 @@
   "pomodoro-completed": "%s ավարտված",
   "flow-start": "Սկսել հոսքը",
   "flow-stop": "Կանգնեցնել հոսքը",
-  "flow-add-interruption": "Ավելացնել ընդհատում"
+  "flow-add-interruption": "Ավելացնել ընդհատում",
+  "pomodoro-start": "Սկսել Պոմոդորոն",
+  "pomodoro-work": "Աշխատանք",
+  "pomodoro-break": "Ընդմիջում"
 }

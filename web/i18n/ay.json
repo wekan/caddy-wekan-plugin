@@ -2094,5 +2094,8 @@
   "pomodoro-completed": "%s tukuyata",
   "flow-start": "Jawsu Qalltaña",
   "flow-stop": "Jawsu Jark’aña",
-  "flow-add-interruption": "Jark’awi Yapaña"
+  "flow-add-interruption": "Jark’awi Yapaña",
+  "pomodoro-start": "Pomodoro qalltaña",
+  "pomodoro-work": "Irnaqaña",
+  "pomodoro-break": "Samarayaña"
 }

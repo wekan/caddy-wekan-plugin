@@ -2094,5 +2094,8 @@
   "pomodoro-completed": "%s ಪೂರ್ಣಗೊಂಡಿದೆ",
   "flow-start": "ಹರಿವು ಪ್ರಾರಂಭಿಸಿ",
   "flow-stop": "ಹರಿವು ನಿಲ್ಲಿಸಿ",
-  "flow-add-interruption": "ಅಡ್ಡಿ ಸೇರಿಸಿ"
+  "flow-add-interruption": "ಅಡ್ಡಿ ಸೇರಿಸಿ",
+  "pomodoro-start": "ಪೊಮೊಡೊರೊ ಪ್ರಾರಂಭಿಸಿ",
+  "pomodoro-work": "ಕೆಲಸ",
+  "pomodoro-break": "ವಿರಾಮ"
 }

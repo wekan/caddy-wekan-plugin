@@ -2094,5 +2094,8 @@
   "pomodoro-completed": "%s air an coileanadh",
   "flow-start": "Tòisich Sruth",
   "flow-stop": "Sguir Sruth",
-  "flow-add-interruption": "Cuir Briseadh Ris"
+  "flow-add-interruption": "Cuir Briseadh Ris",
+  "pomodoro-start": "Tòisich Pomodoro",
+  "pomodoro-work": "Obair",
+  "pomodoro-break": "Fois"
 }

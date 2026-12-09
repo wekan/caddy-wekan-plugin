@@ -2094,5 +2094,8 @@
   "pomodoro-completed": "%s дүүрэн",
   "flow-start": "Урдал эхилхэ",
   "flow-stop": "Урдал болиулха",
-  "flow-add-interruption": "Тасалдал нэмэхэ"
+  "flow-add-interruption": "Тасалдал нэмэхэ",
+  "pomodoro-start": "Помодоро эхилэх",
+  "pomodoro-work": "Ажал",
+  "pomodoro-break": "Амаралта"
 }

@@ -2094,5 +2094,8 @@
   "pomodoro-completed": "%s polettis",
   "flow-start": "Bishatte Doomma",
   "flow-stop": "Bishatte Agissa",
-  "flow-add-interruption": "Metotto Gujji"
+  "flow-add-interruption": "Metotto Gujji",
+  "pomodoro-start": "Pomodoro doomma",
+  "pomodoro-work": "Oosho",
+  "pomodoro-break": "Shemppo"
 }

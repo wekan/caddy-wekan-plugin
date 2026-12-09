@@ -2094,5 +2094,8 @@
   "pomodoro-completed": "%s مکمل",
   "flow-start": "بہاؤ شروع کریو",
   "flow-stop": "بہاؤ بند کریو",
-  "flow-add-interruption": "رکاوٹ ہاوزیو"
+  "flow-add-interruption": "رکاوٹ ہاوزیو",
+  "pomodoro-start": "پومودورو شروع کریو",
+  "pomodoro-work": "کٲم",
+  "pomodoro-break": "وقفہ"
 }

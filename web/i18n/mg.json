@@ -2094,5 +2094,8 @@
   "pomodoro-completed": "%s vita",
   "flow-start": "Manomboka Fikorianana",
   "flow-stop": "Ajanony Fikorianana",
-  "flow-add-interruption": "Ampio Fanelingelenana"
+  "flow-add-interruption": "Ampio Fanelingelenana",
+  "pomodoro-start": "Manomboka Pomodoro",
+  "pomodoro-work": "Asa",
+  "pomodoro-break": "Fialan-tsasatra"
 }

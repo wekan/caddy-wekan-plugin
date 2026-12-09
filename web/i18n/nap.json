@@ -2094,5 +2094,8 @@
   "pomodoro-completed": "%s cumpletate",
   "flow-start": "Accummenza o Fluss",
   "flow-stop": "Ferma o Fluss",
-  "flow-add-interruption": "Azzecca Interruzzione"
+  "flow-add-interruption": "Azzecca Interruzzione",
+  "pomodoro-start": "Accumincia Pomodoro",
+  "pomodoro-work": "Fatica",
+  "pomodoro-break": "Pausa"
 }

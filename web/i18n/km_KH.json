@@ -2094,5 +2094,8 @@
   "pomodoro-completed": "%s បានបញ្ចប់",
   "flow-start": "ចាប់ផ្តើមលំហូរ",
   "flow-stop": "បញ្ឈប់លំហូរ",
-  "flow-add-interruption": "បន្ថែមការរំខាន"
+  "flow-add-interruption": "បន្ថែមការរំខាន",
+  "pomodoro-start": "ចាប់ផ្ដើមប៉ូម៉ូដូរ៉ូ",
+  "pomodoro-work": "ការងារ",
+  "pomodoro-break": "សម្រាក"
 }

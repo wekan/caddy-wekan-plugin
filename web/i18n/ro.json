@@ -2094,5 +2094,8 @@
   "pomodoro-completed": "%s finalizate",
   "flow-start": "Pornește Fluxul",
   "flow-stop": "Oprește Fluxul",
-  "flow-add-interruption": "Adaugă Întrerupere"
+  "flow-add-interruption": "Adaugă Întrerupere",
+  "pomodoro-start": "Pornește Pomodoro",
+  "pomodoro-work": "Muncă",
+  "pomodoro-break": "Pauză"
 }

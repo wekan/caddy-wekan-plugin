@@ -2094,5 +2094,8 @@
   "pomodoro-completed": "%s wedi'u cwblhau",
   "flow-start": "Dechrau Llif",
   "flow-stop": "Atal Llif",
-  "flow-add-interruption": "Ychwanegu Ymyriad"
+  "flow-add-interruption": "Ychwanegu Ymyriad",
+  "pomodoro-start": "Dechrau Pomodoro",
+  "pomodoro-work": "Gwaith",
+  "pomodoro-break": "Egwyl"
 }

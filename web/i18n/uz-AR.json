@@ -2094,5 +2094,8 @@
   "pomodoro-completed": "%s توگللندی",
   "flow-start": "آقیمنی باشلش",
   "flow-stop": "آقیمنی تۉختتیش",
-  "flow-add-interruption": "اوزیلیش قۉشیش"
+  "flow-add-interruption": "اوزیلیش قۉشیش",
+  "pomodoro-start": "پامادارانی باشلش",
+  "pomodoro-work": "ایش",
+  "pomodoro-break": "تنفس"
 }

@@ -2094,5 +2094,8 @@
   "pomodoro-completed": "%s ofgeschloss",
   "flow-start": "Flow starten",
   "flow-stop": "Flow stoppen",
-  "flow-add-interruption": "Ënnerbriechung derbäisetzen"
+  "flow-add-interruption": "Ënnerbriechung derbäisetzen",
+  "pomodoro-start": "Pomodoro starten",
+  "pomodoro-work": "Aarbecht",
+  "pomodoro-break": "Paus"
 }

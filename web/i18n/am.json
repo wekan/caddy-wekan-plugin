@@ -2094,5 +2094,8 @@
   "pomodoro-completed": "%s ተጠናቅቋል",
   "flow-start": "ፍሰት ጀምር",
   "flow-stop": "ፍሰት አቁም",
-  "flow-add-interruption": "መቆራረጥ ጨምር"
+  "flow-add-interruption": "መቆራረጥ ጨምር",
+  "pomodoro-start": "ፖሞዶሮ ጀምር",
+  "pomodoro-work": "ስራ",
+  "pomodoro-break": "እረፍት"
 }

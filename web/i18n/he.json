@@ -2094,5 +2094,8 @@
   "pomodoro-completed": "%s הושלמו",
   "flow-start": "התחל זרימה",
   "flow-stop": "עצור זרימה",
-  "flow-add-interruption": "הוסף הפרעה"
+  "flow-add-interruption": "הוסף הפרעה",
+  "pomodoro-start": "התחל פומודורו",
+  "pomodoro-work": "עבודה",
+  "pomodoro-break": "הפסקה"
 }

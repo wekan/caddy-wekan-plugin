@@ -2094,5 +2094,8 @@
   "pomodoro-completed": "%s loptud",
   "flow-start": "Augota virduz",
   "flow-stop": "Seižuta virduz",
-  "flow-add-interruption": "Ližada katkeduz"
+  "flow-add-interruption": "Ližada katkeduz",
+  "pomodoro-start": "Augota Pomodoro",
+  "pomodoro-work": "Rad",
+  "pomodoro-break": "Awela"
 }

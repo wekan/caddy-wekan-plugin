@@ -2094,5 +2094,8 @@
   "pomodoro-completed": "%s fini",
   "flow-start": "Enonder li Flouw",
   "flow-stop": "Arester li Flouw",
-  "flow-add-interruption": "Radjouter ene Côpeure"
+  "flow-add-interruption": "Radjouter ene Côpeure",
+  "pomodoro-start": "Enonder Pomodoro",
+  "pomodoro-work": "Bèsogne",
+  "pomodoro-break": "Pôse"
 }

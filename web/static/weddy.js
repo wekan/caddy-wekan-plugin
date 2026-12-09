@@ -422,6 +422,31 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     var timer = setInterval(tick, 1000);
     return function () { clearInterval(timer); };
   });
+  up.compiler('.pomodoro-remaining[data-pomodoro-end]', function (el) {
+    var deadline = Date.parse(el.dataset.pomodoroEnd);
+    if (!Number.isFinite(deadline)) return;
+    var retryAt = 0, pending = false;
+    function tick() {
+      var seconds = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
+      el.textContent = String(Math.floor(seconds / 60)).padStart(2, '0') + ':' + String(seconds % 60).padStart(2, '0');
+      if (seconds || !el.dataset.advance || pending || Date.now() < retryAt) return;
+      pending = true;
+      fetch(el.dataset.advance, {
+        method: 'POST', credentials: 'same-origin', headers: { 'X-Weddy-Page': pageId },
+        body: new URLSearchParams({ started: el.dataset.started, phase: el.dataset.phase })
+      }).then(function (response) {
+        if (response.ok && el.isConnected) reloadBoard();
+        if (response.ok) return;
+        throw new Error('Pomodoro transition refused');
+      }).catch(function () {
+        pending = false;
+        retryAt = Date.now() + 5000;
+      });
+    }
+    tick();
+    var timer = setInterval(tick, 1000);
+    return function () { clearInterval(timer); };
+  });
   up.compiler('time[datetime]', drawCalendarDate);
   window.weddyRedrawDates = function () { document.querySelectorAll('time[datetime]').forEach(drawCalendarDate); };
   // WeKan's Popup.back(): the pop-over this one was opened from, else none.

@@ -2094,5 +2094,8 @@
   "pomodoro-completed": "اكتمل %s",
   "flow-start": "بدء التدفق",
   "flow-stop": "إيقاف التدفق",
-  "flow-add-interruption": "إضافة مقاطعة"
+  "flow-add-interruption": "إضافة مقاطعة",
+  "pomodoro-start": "بدء بومودورو",
+  "pomodoro-work": "عمل",
+  "pomodoro-break": "استراحة"
 }

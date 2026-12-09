@@ -2094,5 +2094,8 @@
   "pomodoro-completed": "%s i finis",
   "flow-start": "Statem Flo",
   "flow-stop": "Stopem Flo",
-  "flow-add-interruption": "Adem Samting we i Spolem Wok"
+  "flow-add-interruption": "Adem Samting we i Spolem Wok",
+  "pomodoro-start": "Statem Pomodoro",
+  "pomodoro-work": "Wok",
+  "pomodoro-break": "Brek"
 }

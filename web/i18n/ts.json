@@ -2094,5 +2094,8 @@
   "pomodoro-completed": "%s hi ku hetisisa",
   "flow-start": "Sungula Mfuleletelo",
   "flow-stop": "Yimisa Mfuleletelo",
-  "flow-add-interruption": "Engetela Ku Phazamiseka"
+  "flow-add-interruption": "Engetela Ku Phazamiseka",
+  "pomodoro-start": "Sungula Pomodoro",
+  "pomodoro-work": "Ntirho",
+  "pomodoro-break": "Wurhelo"
 }

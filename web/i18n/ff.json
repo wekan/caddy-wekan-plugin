@@ -2094,5 +2094,8 @@
   "pomodoro-completed": "%s gasii",
   "flow-start": "Fuɗɗu Njaajeendi",
   "flow-stop": "Haaɗu Njaajeendi",
-  "flow-add-interruption": "Ɓeydu Saɗteende"
+  "flow-add-interruption": "Ɓeydu Saɗteende",
+  "pomodoro-start": "Fuɗɗ Pomodoro",
+  "pomodoro-work": "Golle",
+  "pomodoro-break": "Fooyre"
 }

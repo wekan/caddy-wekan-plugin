@@ -2094,5 +2094,8 @@
   "pomodoro-completed": "%s pabeigti",
   "flow-start": "Sākt plūsmu",
   "flow-stop": "Apturēt plūsmu",
-  "flow-add-interruption": "Pievienot pārtraukumu"
+  "flow-add-interruption": "Pievienot pārtraukumu",
+  "pomodoro-start": "Sākt Pomodoro",
+  "pomodoro-work": "Darbs",
+  "pomodoro-break": "Pārtraukums"
 }

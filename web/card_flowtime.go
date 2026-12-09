@@ -10,20 +10,29 @@ import (
 	"go.mongodb.org/mongo-driver/v2/bson"
 )
 
-func (s *Server) cardFlowtimePage(w http.ResponseWriter, r *http.Request, u *User) {
+func (s *Server) cardTimerTarget(w http.ResponseWriter, r *http.Request, u *User, flag string) (*Board, *Card, bool) {
 	b, c, _, ok := s.checklistTarget(w, r, u, false)
 	if !ok {
-		return
+		return nil, nil, false
 	}
 	ctx := r.Context()
 	var board bson.M
 	if c.Archived || c.Type == "cardType-linkedCard" || c.Type == "cardType-linkedBoard" ||
 		!b.WritableIn(ctx, s, u, "write", c) ||
 		s.db.Collection("boards").FindOne(ctx, bson.M{"_id": eq(b.ID)}).Decode(&board) != nil ||
-		!boardFlag(board, "allowsFlowtime", true) {
+		!boardFlag(board, flag, true) {
 		http.Error(w, "Access denied", http.StatusForbidden)
+		return nil, nil, false
+	}
+	return b, c, true
+}
+
+func (s *Server) cardFlowtimePage(w http.ResponseWriter, r *http.Request, u *User) {
+	b, c, ok := s.cardTimerTarget(w, r, u, "allowsFlowtime")
+	if !ok {
 		return
 	}
+	ctx := r.Context()
 	cards := s.db.Collection("cards")
 	filter := bson.M{"_id": eq(c.ID), "boardId": b.ID, "archived": bson.M{"$ne": true}, "deletedAt": nil}
 	var before bson.M
@@ -56,14 +65,7 @@ func (s *Server) cardFlowtimePage(w http.ResponseWriter, r *http.Request, u *Use
 			s.backToCard(w, r, b, c)
 			return
 		}
-		total = numberOf(before["spentTime"])
-		if legacy, ok := before["spentTime"].(string); ok {
-			total, _ = strconv.ParseFloat(strings.TrimSpace(legacy), 64)
-		}
-		if math.IsNaN(total) || math.IsInf(total, 0) || total < 0 {
-			total = 0
-		}
-		total += max(now.Sub(started).Hours(), 0)
+		total = cardTimerHours(before["spentTime"]) + max(now.Sub(started).Hours(), 0)
 		filter["spentTime"] = bson.M{"$eq": before["spentTime"]}
 		set["flowStartAt"], set["flowInterruptions"], set["flowUserId"], set["spentTime"] = nil, 0, nil, total
 	default:
@@ -80,10 +82,25 @@ func (s *Server) cardFlowtimePage(w http.ResponseWriter, r *http.Request, u *Use
 		return
 	}
 	if r.PathValue("action") == "stop" {
-		old := plain(before).(map[string]any)
-		after := plain(before).(map[string]any)
-		after["spentTime"] = total
-		s.recordFieldChanges(ctx, u.ID, "card", old, after, []string{"spentTime"})
+		s.recordCardTimerSpent(r, u, before, total)
 	}
 	s.backToCard(w, r, b, c)
+}
+
+func cardTimerHours(raw any) float64 {
+	total := numberOf(raw)
+	if legacy, ok := raw.(string); ok {
+		total, _ = strconv.ParseFloat(strings.TrimSpace(legacy), 64)
+	}
+	if math.IsNaN(total) || math.IsInf(total, 0) || total < 0 {
+		return 0
+	}
+	return total
+}
+
+func (s *Server) recordCardTimerSpent(r *http.Request, u *User, before bson.M, total float64) {
+	old := plain(before).(map[string]any)
+	after := plain(before).(map[string]any)
+	after["spentTime"] = total
+	s.recordFieldChanges(r.Context(), u.ID, "card", old, after, []string{"spentTime"})
 }

@@ -2094,5 +2094,8 @@
   "pomodoro-completed": "%s baigta",
   "flow-start": "Pradėti srautą",
   "flow-stop": "Sustabdyti srautą",
-  "flow-add-interruption": "Pridėti pertraukimą"
+  "flow-add-interruption": "Pridėti pertraukimą",
+  "pomodoro-start": "Pradėti Pomodoro",
+  "pomodoro-work": "Darbas",
+  "pomodoro-break": "Pertrauka"
 }

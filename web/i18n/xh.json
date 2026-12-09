@@ -2094,5 +2094,8 @@
   "pomodoro-completed": "%s kugqityiwe",
   "flow-start": "Qalisa Ukuhamba",
   "flow-stop": "Misa Ukuhamba",
-  "flow-add-interruption": "Yongeza Uphazamiseko"
+  "flow-add-interruption": "Yongeza Uphazamiseko",
+  "pomodoro-start": "Qalisa i-Pomodoro",
+  "pomodoro-work": "Umsebenzi",
+  "pomodoro-break": "Ikhefu"
 }

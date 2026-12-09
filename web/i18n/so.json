@@ -2094,5 +2094,8 @@
   "pomodoro-completed": "%s dhammaaday",
   "flow-start": "Bilaw Socodka",
   "flow-stop": "Jooji Socodka",
-  "flow-add-interruption": "Ku Dar Carqalad"
+  "flow-add-interruption": "Ku Dar Carqalad",
+  "pomodoro-start": "Bilow Pomodoro",
+  "pomodoro-work": "Shaqo",
+  "pomodoro-break": "Nasasho"
 }

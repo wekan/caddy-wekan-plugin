@@ -2094,5 +2094,8 @@
   "pomodoro-completed": "%s fullført",
   "flow-start": "Start flyt",
   "flow-stop": "Stopp flyt",
-  "flow-add-interruption": "Legg til avbrudd"
+  "flow-add-interruption": "Legg til avbrudd",
+  "pomodoro-start": "Begynn Pomodoro",
+  "pomodoro-work": "Arbeid",
+  "pomodoro-break": "Pause"
 }

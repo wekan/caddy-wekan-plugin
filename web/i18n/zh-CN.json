@@ -2094,5 +2094,8 @@
   "pomodoro-completed": "已完成 %s 个",
   "flow-start": "开始心流",
   "flow-stop": "停止心流",
-  "flow-add-interruption": "添加中断"
+  "flow-add-interruption": "添加中断",
+  "pomodoro-start": "开始番茄钟",
+  "pomodoro-work": "工作",
+  "pomodoro-break": "休息"
 }

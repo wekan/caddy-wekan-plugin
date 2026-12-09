@@ -2094,5 +2094,8 @@
   "pomodoro-completed": "%s vyarangiye",
   "flow-start": "Tangura Umugezi",
   "flow-stop": "Hagarika Umugezi",
-  "flow-add-interruption": "Ongeraho Ugutangaza"
+  "flow-add-interruption": "Ongeraho Ugutangaza",
+  "pomodoro-start": "Tangura Pomodoro",
+  "pomodoro-work": "Akazi",
+  "pomodoro-break": "Ikiruhuko"
 }

@@ -2094,5 +2094,8 @@
   "pomodoro-completed": "%s parou",
   "flow-start": "Tambali Dellu",
   "flow-stop": "Taxaw Dellu",
-  "flow-add-interruption": "Yokk Jàmm"
+  "flow-add-interruption": "Yokk Jàmm",
+  "pomodoro-start": "Tambali Pomodoro",
+  "pomodoro-work": "Liggéey",
+  "pomodoro-break": "Noppalu"
 }

@@ -2094,5 +2094,8 @@
   "pomodoro-completed": "%s valmiina",
   "flow-start": "Aloita virtaus",
   "flow-stop": "Pysäytä virtaus",
-  "flow-add-interruption": "Lisää keskeytys"
+  "flow-add-interruption": "Lisää keskeytys",
+  "pomodoro-start": "Aloita Pomodoro",
+  "pomodoro-work": "Työ",
+  "pomodoro-break": "Tauko"
 }

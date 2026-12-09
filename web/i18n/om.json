@@ -2094,5 +2094,8 @@
   "pomodoro-completed": "%s xumurame",
   "flow-start": "Yaa’aa Jalqabi",
   "flow-stop": "Yaa’aa Dhaabi",
-  "flow-add-interruption": "Rakkoo Dabali"
+  "flow-add-interruption": "Rakkoo Dabali",
+  "pomodoro-start": "Pomodoro jalqabi",
+  "pomodoro-work": "Hojii",
+  "pomodoro-break": "Boqonnaa"
 }

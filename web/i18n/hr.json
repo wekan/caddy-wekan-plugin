@@ -2094,5 +2094,8 @@
   "pomodoro-completed": "%s dovršeno",
   "flow-start": "Pokreni tok",
   "flow-stop": "Zaustavi tok",
-  "flow-add-interruption": "Dodaj prekid"
+  "flow-add-interruption": "Dodaj prekid",
+  "pomodoro-start": "Pokreni Pomodoro",
+  "pomodoro-work": "Rad",
+  "pomodoro-break": "Pauza"
 }

@@ -2094,5 +2094,8 @@
   "pomodoro-completed": "%s durchanych",
   "flow-start": "Zacznij Flow",
   "flow-stop": "Stopnij Flow",
-  "flow-add-interruption": "Dodej Przerwã"
+  "flow-add-interruption": "Dodej Przerwã",
+  "pomodoro-start": "Sztartnij Pomodoro",
+  "pomodoro-work": "Robota",
+  "pomodoro-break": "Pauza"
 }

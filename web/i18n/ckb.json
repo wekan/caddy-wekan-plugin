@@ -2094,5 +2094,8 @@
   "pomodoro-completed": "%s تەواو بوو",
   "flow-start": "دەستپێکردنی هەڵمژین",
   "flow-stop": "وەستاندنی هەڵمژین",
-  "flow-add-interruption": "کێشە زیادبکە"
+  "flow-add-interruption": "کێشە زیادبکە",
+  "pomodoro-start": "دەستپێکردنی پۆمۆدۆرۆ",
+  "pomodoro-work": "کار",
+  "pomodoro-break": "پشوو"
 }

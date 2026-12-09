@@ -2094,5 +2094,8 @@
   "pomodoro-completed": "%s pefinüköls",
   "flow-start": "Primön flumi",
   "flow-stop": "Stopön flumi",
-  "flow-add-interruption": "Lüükön ropi"
+  "flow-add-interruption": "Lüükön ropi",
+  "pomodoro-start": "Primön Pomodoro",
+  "pomodoro-work": "Vob",
+  "pomodoro-break": "Paud"
 }

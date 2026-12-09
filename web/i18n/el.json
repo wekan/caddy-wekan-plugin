@@ -2094,5 +2094,8 @@
   "pomodoro-completed": "%s ολοκληρώθηκαν",
   "flow-start": "Έναρξη Ροής",
   "flow-stop": "Διακοπή Ροής",
-  "flow-add-interruption": "Προσθήκη Διακοπής"
+  "flow-add-interruption": "Προσθήκη Διακοπής",
+  "pomodoro-start": "Έναρξη Πομοντόρο",
+  "pomodoro-work": "Εργασία",
+  "pomodoro-break": "Διάλειμμα"
 }

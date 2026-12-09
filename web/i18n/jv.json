@@ -2094,5 +2094,8 @@
   "pomodoro-completed": "%s rampung",
   "flow-start": "Wiwiti Flow",
   "flow-stop": "Mandhegake Flow",
-  "flow-add-interruption": "Tambahake Gangguan"
+  "flow-add-interruption": "Tambahake Gangguan",
+  "pomodoro-start": "Wiwiti Pomodoro",
+  "pomodoro-work": "Kerja",
+  "pomodoro-break": "Ngaso"
 }

@@ -2094,5 +2094,8 @@
   "pomodoro-completed": "%s সম্পন্ন",
   "flow-start": "প্রবাহ শুরু করুন",
   "flow-stop": "প্রবাহ বন্ধ করুন",
-  "flow-add-interruption": "বিঘ্ন যোগ করুন"
+  "flow-add-interruption": "বিঘ্ন যোগ করুন",
+  "pomodoro-start": "পোমোডোরো শুরু করুন",
+  "pomodoro-work": "কাজ",
+  "pomodoro-break": "বিরতি"
 }

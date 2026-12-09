@@ -2094,5 +2094,8 @@
   "pomodoro-completed": "%s ተዛዚሙ",
   "flow-start": "ውሒዝ ጀምር",
   "flow-stop": "ውሒዝ ኣቁም",
-  "flow-add-interruption": "መስተጓጕሊ ወስኽ"
+  "flow-add-interruption": "መስተጓጕሊ ወስኽ",
+  "pomodoro-start": "ፖሞዶሮ አንብት",
+  "pomodoro-work": "ሽቄ",
+  "pomodoro-break": "ዕርፍቲ"
 }

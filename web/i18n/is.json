@@ -2094,5 +2094,8 @@
   "pomodoro-completed": "%s lokið",
   "flow-start": "Hefja flæði",
   "flow-stop": "Stöðva flæði",
-  "flow-add-interruption": "Bæta við truflun"
+  "flow-add-interruption": "Bæta við truflun",
+  "pomodoro-start": "Byrja Pomodoro",
+  "pomodoro-work": "Vinna",
+  "pomodoro-break": "Hlé"
 }

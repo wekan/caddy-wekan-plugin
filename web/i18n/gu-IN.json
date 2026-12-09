@@ -2094,5 +2094,8 @@
   "pomodoro-completed": "%s પૂર્ણ",
   "flow-start": "પ્રવાહ શરૂ કરો",
   "flow-stop": "પ્રવાહ બંધ કરો",
-  "flow-add-interruption": "વિક્ષેપ ઉમેરો"
+  "flow-add-interruption": "વિક્ષેપ ઉમેરો",
+  "pomodoro-start": "પોમોડોરો શરૂ કરો",
+  "pomodoro-work": "કામ",
+  "pomodoro-break": "વિરામ"
 }

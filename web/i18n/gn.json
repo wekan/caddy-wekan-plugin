@@ -2094,5 +2094,8 @@
   "pomodoro-completed": "%s oĩma",
   "flow-start": "Osyryry Ñepyrũ",
   "flow-stop": "Osyryry Mombytu’u",
-  "flow-add-interruption": "Mbyaha Mbojoapy"
+  "flow-add-interruption": "Mbyaha Mbojoapy",
+  "pomodoro-start": "Pomodoro moñepyrũ",
+  "pomodoro-work": "Tembiapo",
+  "pomodoro-break": "Pytuʼu"
 }

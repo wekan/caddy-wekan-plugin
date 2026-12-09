@@ -2099,5 +2099,8 @@
   "pomodoro-completed": "%s befejezve",
   "flow-start": "Áramlás indítása",
   "flow-stop": "Áramlás leállítása",
-  "flow-add-interruption": "Megszakítás hozzáadása"
+  "flow-add-interruption": "Megszakítás hozzáadása",
+  "pomodoro-start": "Pomodoro indítása",
+  "pomodoro-work": "Munka",
+  "pomodoro-break": "Szünet"
 }

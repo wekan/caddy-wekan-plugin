@@ -2094,5 +2094,8 @@
   "pomodoro-completed": "%s echu",
   "flow-start": "Kregiñ ar Red",
   "flow-stop": "Paouez ar Red",
-  "flow-add-interruption": "Ouzhpennañ un Argaouiñ"
+  "flow-add-interruption": "Ouzhpennañ un Argaouiñ",
+  "pomodoro-start": "Kregiñ Pomodoro",
+  "pomodoro-work": "Labour",
+  "pomodoro-break": "Ehan"
 }

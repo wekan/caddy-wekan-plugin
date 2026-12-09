@@ -2094,5 +2094,8 @@
   "pomodoro-completed": "%s completâts",
   "flow-start": "Tache il Flus",
   "flow-stop": "Ferme il Flus",
-  "flow-add-interruption": "Zonte Interuzion"
+  "flow-add-interruption": "Zonte Interuzion",
+  "pomodoro-start": "Fâs partî Pomodoro",
+  "pomodoro-work": "Lavôr",
+  "pomodoro-break": "Pause"
 }

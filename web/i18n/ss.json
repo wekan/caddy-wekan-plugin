@@ -2094,5 +2094,8 @@
   "pomodoro-completed": "%s kuphelile",
   "flow-start": "Cala Umfudlana",
   "flow-stop": "Misa Umfudlana",
-  "flow-add-interruption": "Ngeta Kuphazanyiswa"
+  "flow-add-interruption": "Ngeta Kuphazanyiswa",
+  "pomodoro-start": "Cala iPomodoro",
+  "pomodoro-work": "Umsebenti",
+  "pomodoro-break": "Ikhefu"
 }

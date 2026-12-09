@@ -2094,5 +2094,8 @@
   "pomodoro-completed": "เสร็จสิ้น %s ครั้ง",
   "flow-start": "เริ่มโฟลว์",
   "flow-stop": "หยุดโฟลว์",
-  "flow-add-interruption": "เพิ่มการขัดจังหวะ"
+  "flow-add-interruption": "เพิ่มการขัดจังหวะ",
+  "pomodoro-start": "เริ่มโปโมโดโร",
+  "pomodoro-work": "งาน",
+  "pomodoro-break": "พัก"
 }

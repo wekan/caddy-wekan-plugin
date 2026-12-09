@@ -2094,5 +2094,8 @@
   "pomodoro-completed": "%s críochnaithe",
   "flow-start": "Tosaigh Sreabhadh",
   "flow-stop": "Stop Sreabhadh",
-  "flow-add-interruption": "Cuir Cur Isteach Leis"
+  "flow-add-interruption": "Cuir Cur Isteach Leis",
+  "pomodoro-start": "Tosaigh Pomodóró",
+  "pomodoro-work": "Obair",
+  "pomodoro-break": "Sos"
 }

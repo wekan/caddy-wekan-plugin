@@ -2094,5 +2094,8 @@
   "pomodoro-completed": "%s yo fhedziswa",
   "flow-start": "Thoma Mutsindudzi",
   "flow-stop": "Imisa Mutsindudzi",
-  "flow-add-interruption": "Engedza Khenguwo"
+  "flow-add-interruption": "Engedza Khenguwo",
+  "pomodoro-start": "Thoma Pomodoro",
+  "pomodoro-work": "Mushumo",
+  "pomodoro-break": "Khaṱhululo"
 }

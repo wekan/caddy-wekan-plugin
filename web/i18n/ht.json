@@ -2094,5 +2094,8 @@
   "pomodoro-completed": "%s fini",
   "flow-start": "Kòmanse Koule",
   "flow-stop": "Sispann Koule",
-  "flow-add-interruption": "Ajoute Entèripsyon"
+  "flow-add-interruption": "Ajoute Entèripsyon",
+  "pomodoro-start": "Kòmanse Pomodoro",
+  "pomodoro-work": "Travay",
+  "pomodoro-break": "Repo"
 }

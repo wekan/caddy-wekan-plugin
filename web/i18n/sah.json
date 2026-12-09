@@ -2094,5 +2094,8 @@
   "pomodoro-completed": "%s бүппүт",
   "flow-start": "Урдугу саҕалаа",
   "flow-stop": "Урдугу тохтот",
-  "flow-add-interruption": "Быстары эбии"
+  "flow-add-interruption": "Быстары эбии",
+  "pomodoro-start": "Помодору саҕалаа",
+  "pomodoro-work": "Үлэ",
+  "pomodoro-break": "Сынньалаҥ"
 }

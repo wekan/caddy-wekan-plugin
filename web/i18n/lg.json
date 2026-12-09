@@ -2094,5 +2094,8 @@
   "pomodoro-completed": "%s kimaze",
   "flow-start": "Tandika Omukutu",
   "flow-stop": "Yimirira Omukutu",
-  "flow-add-interruption": "Gattako Okuziyizibwa"
+  "flow-add-interruption": "Gattako Okuziyizibwa",
+  "pomodoro-start": "Tandika Pomodoro",
+  "pomodoro-work": "Omulimu",
+  "pomodoro-break": "Okuwummula"
 }

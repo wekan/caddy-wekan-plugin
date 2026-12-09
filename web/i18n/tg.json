@@ -2094,5 +2094,8 @@
   "pomodoro-completed": "%s анҷом ёфт",
   "flow-start": "Ҷараёнро оғоз кунед",
   "flow-stop": "Ҷараёнро қатъ кунед",
-  "flow-add-interruption": "Халал илова кунед"
+  "flow-add-interruption": "Халал илова кунед",
+  "pomodoro-start": "Оғоз кардани Помодоро",
+  "pomodoro-work": "Кор",
+  "pomodoro-break": "Танаффус"
 }

@@ -2094,5 +2094,8 @@
   "pomodoro-completed": "%s đã hoàn thành",
   "flow-start": "Bắt đầu Dòng chảy",
   "flow-stop": "Dừng Dòng chảy",
-  "flow-add-interruption": "Thêm Gián đoạn"
+  "flow-add-interruption": "Thêm Gián đoạn",
+  "pomodoro-start": "Bắt đầu Pomodoro",
+  "pomodoro-work": "Làm việc",
+  "pomodoro-break": "Nghỉ"
 }

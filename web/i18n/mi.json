@@ -2094,5 +2094,8 @@
   "pomodoro-completed": "%s kua oti",
   "flow-start": "Tīmata Rere",
   "flow-stop": "Whakamutu Rere",
-  "flow-add-interruption": "Tāpiri Whakararuraru"
+  "flow-add-interruption": "Tāpiri Whakararuraru",
+  "pomodoro-start": "Tīmata Pomodoro",
+  "pomodoro-work": "Mahi",
+  "pomodoro-break": "Okioki"
 }

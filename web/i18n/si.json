@@ -2094,5 +2094,8 @@
   "pomodoro-completed": "%s සම්පූර්ණයි",
   "flow-start": "ගලායාම අරඹන්න",
   "flow-stop": "ගලායාම නවත්වන්න",
-  "flow-add-interruption": "බාධාවක් එක් කරන්න"
+  "flow-add-interruption": "බාධාවක් එක් කරන්න",
+  "pomodoro-start": "පොමඩෝරෝ ආරම්භ කරන්න",
+  "pomodoro-work": "වැඩ",
+  "pomodoro-break": "විවේකය"
 }

@@ -2094,5 +2094,8 @@
   "pomodoro-completed": "%s пӗтнӗ",
   "flow-start": "Юхăма пуçлас",
   "flow-stop": "Юхăма чарас",
-  "flow-add-interruption": "Татăлу хушас"
+  "flow-add-interruption": "Татăлу хушас",
+  "pomodoro-start": "Помодоро пуҫлас",
+  "pomodoro-work": "Ӗҫ",
+  "pomodoro-break": "Кану"
 }

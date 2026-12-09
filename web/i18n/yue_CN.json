@@ -2094,5 +2094,8 @@
   "pomodoro-completed": "已完成 %s 個",
   "flow-start": "開始流動",
   "flow-stop": "停止流動",
-  "flow-add-interruption": "加入中斷"
+  "flow-add-interruption": "加入中斷",
+  "pomodoro-start": "開始番茄鐘",
+  "pomodoro-work": "工作",
+  "pomodoro-break": "休息"
 }

@@ -2094,5 +2094,8 @@
   "pomodoro-completed": "%s an natapos",
   "flow-start": "Tikangi an padayon nga pagtrabaho",
   "flow-stop": "Undanga an padayon nga pagtrabaho",
-  "flow-add-interruption": "Idugang an pagsamok"
+  "flow-add-interruption": "Idugang an pagsamok",
+  "pomodoro-start": "Tikangi an Pomodoro",
+  "pomodoro-work": "Buruhaton",
+  "pomodoro-break": "Pahuway"
 }

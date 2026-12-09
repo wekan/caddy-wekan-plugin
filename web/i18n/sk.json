@@ -2094,5 +2094,8 @@
   "pomodoro-completed": "%s dokončených",
   "flow-start": "Spustiť tok",
   "flow-stop": "Zastaviť tok",
-  "flow-add-interruption": "Pridať prerušenie"
+  "flow-add-interruption": "Pridať prerušenie",
+  "pomodoro-start": "Spustiť Pomodoro",
+  "pomodoro-work": "Práca",
+  "pomodoro-break": "Prestávka"
 }

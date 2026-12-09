@@ -2094,5 +2094,8 @@
   "pomodoro-completed": "%s e feditšwego",
   "flow-start": "Thoma Phororo",
   "flow-stop": "Emisa Phororo",
-  "flow-add-interruption": "Oketsa Kgakgabjo"
+  "flow-add-interruption": "Oketsa Kgakgabjo",
+  "pomodoro-start": "Thoma Pomodoro",
+  "pomodoro-work": "Mošomo",
+  "pomodoro-break": "Khutšo"
 }

@@ -2094,5 +2094,8 @@
   "pomodoro-completed": "%s fuldført",
   "flow-start": "Start flow",
   "flow-stop": "Stop flow",
-  "flow-add-interruption": "Tilføj afbrydelse"
+  "flow-add-interruption": "Tilføj afbrydelse",
+  "pomodoro-start": "Begynd Pomodoro",
+  "pomodoro-work": "Arbejde",
+  "pomodoro-break": "Pause"
 }

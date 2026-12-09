@@ -2094,5 +2094,8 @@
   "pomodoro-completed": "%s selesai",
   "flow-start": "Mula Flow",
   "flow-stop": "Hentikan Flow",
-  "flow-add-interruption": "Tambah Gangguan"
+  "flow-add-interruption": "Tambah Gangguan",
+  "pomodoro-start": "Mulakan Pomodoro",
+  "pomodoro-work": "Kerja",
+  "pomodoro-break": "Rehat"
 }

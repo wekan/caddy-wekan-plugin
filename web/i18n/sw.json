@@ -2094,5 +2094,8 @@
   "pomodoro-completed": "%s zimekamilika",
   "flow-start": "Anzisha Mtiririko",
   "flow-stop": "Simamisha Mtiririko",
-  "flow-add-interruption": "Ongeza Usumbufu"
+  "flow-add-interruption": "Ongeza Usumbufu",
+  "pomodoro-start": "Anzisha Pomodoro",
+  "pomodoro-work": "Kazi",
+  "pomodoro-break": "Mapumziko"
 }

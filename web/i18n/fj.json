@@ -2094,5 +2094,8 @@
   "pomodoro-completed": "%s oti",
   "flow-start": "Tekivu na Waluvu",
   "flow-stop": "Tarova na Waluvu",
-  "flow-add-interruption": "Kuria e Dua na Vakacegui"
+  "flow-add-interruption": "Kuria e Dua na Vakacegui",
+  "pomodoro-start": "Tekivu Pomodoro",
+  "pomodoro-work": "Cakacaka",
+  "pomodoro-break": "Vakacegu"
 }

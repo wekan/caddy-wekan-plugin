@@ -2094,5 +2094,8 @@
   "pomodoro-completed": "%s tamamlandı",
   "flow-start": "Axını Başlat",
   "flow-stop": "Axını Dayandır",
-  "flow-add-interruption": "Fasilə Əlavə Et"
+  "flow-add-interruption": "Fasilə Əlavə Et",
+  "pomodoro-start": "Pomodoronu Başlat",
+  "pomodoro-work": "İş",
+  "pomodoro-break": "Fasilə"
 }

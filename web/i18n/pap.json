@@ -2094,5 +2094,8 @@
   "pomodoro-completed": "%s kompletá",
   "flow-start": "Kuminsá Fluho",
   "flow-stop": "Stòp Fluho",
-  "flow-add-interruption": "Agregá Interupshon"
+  "flow-add-interruption": "Agregá Interupshon",
+  "pomodoro-start": "Cuminsá Pomodoro",
+  "pomodoro-work": "Trabou",
+  "pomodoro-break": "Deskanso"
 }

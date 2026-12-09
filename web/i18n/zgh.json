@@ -2094,5 +2094,8 @@
   "pomodoro-completed": "%s ⵉⵎⵎⴷ",
   "flow-start": "ⴱⴷⵓ ⴰⵣⵍⴰⴼ",
   "flow-stop": "ⵃⴱⵙ ⴰⵣⵍⴰⴼ",
-  "flow-add-interruption": "ⵔⵏⵓ ⴰⵔⵥⵥⵓⵎ"
+  "flow-add-interruption": "ⵔⵏⵓ ⴰⵔⵥⵥⵓⵎ",
+  "pomodoro-start": "ⴱⴷⵓ ⵒⵓⵎⵓⴷⵓⵔⵓ",
+  "pomodoro-work": "ⵜⴰⵡⵓⵔⵉ",
+  "pomodoro-break": "ⴰⵙⵓⵏⴼⵓ"
 }

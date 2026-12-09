@@ -2097,5 +2097,8 @@
   "pomodoro-completed": "%s rInpu'",
   "flow-start": "Qay tagh",
   "flow-stop": "Qay mev",
-  "flow-add-interruption": "toqmoH chelmoH"
+  "flow-add-interruption": "toqmoH chelmoH",
+  "pomodoro-start": "Pomodoro chen",
+  "pomodoro-work": "vum",
+  "pomodoro-break": "leS"
 }

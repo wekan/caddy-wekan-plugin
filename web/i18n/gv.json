@@ -2094,5 +2094,8 @@
   "pomodoro-completed": "%s jeant",
   "flow-start": "Toshiaght Sheeiyn",
   "flow-stop": "Lhiettal Sheeiyn",
-  "flow-add-interruption": "Cur Sheiyt Rish"
+  "flow-add-interruption": "Cur Sheiyt Rish",
+  "pomodoro-start": "Toshiaght Pomodoro",
+  "pomodoro-work": "Obbyr",
+  "pomodoro-break": "Fea"
 }

@@ -2094,5 +2094,8 @@
   "pomodoro-completed": "%s ပြီးစီး",
   "flow-start": "စီးဆင်းမှု စတင်ပါ",
   "flow-stop": "စီးဆင်းမှု ရပ်ပါ",
-  "flow-add-interruption": "အနှောင့်အယှက် ထည့်ပါ"
+  "flow-add-interruption": "အနှောင့်အယှက် ထည့်ပါ",
+  "pomodoro-start": "ပိုမိုဒိုရို စတင်ရန်",
+  "pomodoro-work": "အလုပ်",
+  "pomodoro-break": "နားခြင်း"
 }

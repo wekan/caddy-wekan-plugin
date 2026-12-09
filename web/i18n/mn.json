@@ -2094,5 +2094,8 @@
   "pomodoro-completed": "%s дууссан",
   "flow-start": "Урсгал эхлүүлэх",
   "flow-stop": "Урсгал зогсоох",
-  "flow-add-interruption": "Тасалдал нэмэх"
+  "flow-add-interruption": "Тасалдал нэмэх",
+  "pomodoro-start": "Помодороо эхлэх",
+  "pomodoro-work": "Ажил",
+  "pomodoro-break": "Завсарлага"
 }

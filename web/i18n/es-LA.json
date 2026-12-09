@@ -2094,5 +2094,8 @@
   "pomodoro-completed": "%s completados",
   "flow-start": "Iniciar Flujo",
   "flow-stop": "Detener Flujo",
-  "flow-add-interruption": "Agregar Interrupción"
+  "flow-add-interruption": "Agregar Interrupción",
+  "pomodoro-start": "Iniciar Pomodoro",
+  "pomodoro-work": "Trabajo",
+  "pomodoro-break": "Descanso"
 }

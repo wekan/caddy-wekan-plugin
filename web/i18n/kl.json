@@ -2094,5 +2094,8 @@
   "pomodoro-completed": "%s naammassisimavoq",
   "flow-start": "Kuulliuttoq Aallartikkit",
   "flow-stop": "Kuulliuttoq Unitsikkit",
-  "flow-add-interruption": "Aqqutissiaq Ilanngullugu"
+  "flow-add-interruption": "Aqqutissiaq Ilanngullugu",
+  "pomodoro-start": "Pomodoro aallartipaa",
+  "pomodoro-work": "Suliaq",
+  "pomodoro-break": "Innaallat"
 }

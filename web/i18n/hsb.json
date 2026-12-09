@@ -2094,5 +2094,8 @@
   "pomodoro-completed": "%s dokónčenych",
   "flow-start": "Běženje startować",
   "flow-stop": "Běženje zastajić",
-  "flow-add-interruption": "Přetorhnjenje přidać"
+  "flow-add-interruption": "Přetorhnjenje přidać",
+  "pomodoro-start": "Pomodoro startować",
+  "pomodoro-work": "Dźěło",
+  "pomodoro-break": "Přestawka"
 }

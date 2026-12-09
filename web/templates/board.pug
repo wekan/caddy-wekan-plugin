@@ -2100,7 +2100,7 @@
                           .flow-status
                             span.flow-elapsed(data-flow-start="{{$.FlowStarted}}") 00:00:00
                             span.flow-interruptions {{printf (t $.L "flow-interruptions") (printf "%d" $.FlowInterruptions)}}
-                        if $.CanControlFlowtime
+                        if $.CanControlCardTimers
                           if $.FlowStarted
                             form(method="post", action="/b/{{$.Board.ID}}/cards/{{$.Card.ID}}/flowtime/interrupt", up-submit, up-target=".board-wrapper")
                               button.primary.js-add-flow-interruption(type="submit") {{t $.L "flow-add-interruption"}}
@@ -2109,6 +2109,22 @@
                           else
                             form(method="post", action="/b/{{$.Board.ID}}/cards/{{$.Card.ID}}/flowtime/start", up-submit, up-target=".board-wrapper")
                               button.primary.js-start-flow(type="submit") {{t $.L "flow-start"}}
+                  if $.ShowCardPomodoro
+                    .card-details-item.card-details-item-pomodoro
+                      h3.card-details-item-title {{t $.L "pomodoro"}}
+                      .card-pomodoro
+                        if $.CardPomodoro.Phase
+                          .pomodoro-status
+                            span.pomodoro-phase {{if eq $.CardPomodoro.Phase "work"}}{{t $.L "pomodoro-work"}}{{else}}{{t $.L "pomodoro-break"}}{{end}}
+                            span.pomodoro-remaining(data-pomodoro-end="{{$.CardPomodoro.EndISO}}", data-started="{{$.CardPomodoro.StartISO}}", data-phase="{{$.CardPomodoro.Phase}}", data-advance="{{if $.CanControlCardTimers}}/b/{{$.Board.ID}}/cards/{{$.Card.ID}}/pomodoro/advance{{end}}") 00:00
+                            span.pomodoro-count {{printf (t $.L "pomodoro-completed") (printf "%d" $.CardPomodoro.Count)}}
+                          if $.CanControlCardTimers
+                            form(method="post", action="/b/{{$.Board.ID}}/cards/{{$.Card.ID}}/pomodoro/stop", up-submit, up-target=".board-wrapper")
+                              button.negate.js-stop-pomodoro(type="submit") {{t $.L "stop"}}
+                        else if $.CanControlCardTimers
+                          form(method="post", action="/b/{{$.Board.ID}}/cards/{{$.Card.ID}}/pomodoro/start", up-submit, up-target=".board-wrapper")
+                            input.js-pomodoro-work-minutes(type="number", name="minutes", min="1", max="1440", value="{{$.CardPomodoro.Minutes}}", required, aria-label="{{t $.L `pomodoro-work`}} ({{t $.L `minutes`}})")
+                            button.primary.js-start-pomodoro(type="submit") {{t $.L "pomodoro-start"}}
                 else if eq .ID "members"
                   | {{template "_cardsec_members" $}}
                 else if eq .ID "card"

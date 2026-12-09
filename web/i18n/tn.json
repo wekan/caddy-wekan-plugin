@@ -2094,5 +2094,8 @@
   "pomodoro-completed": "%s e fedile",
   "flow-start": "Simolola Phologolo",
   "flow-stop": "Emisa Phologolo",
-  "flow-add-interruption": "Oketsa Kgoreletso"
+  "flow-add-interruption": "Oketsa Kgoreletso",
+  "pomodoro-start": "Simolola Pomodoro",
+  "pomodoro-work": "Tiro",
+  "pomodoro-break": "Boikhutso"
 }

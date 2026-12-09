@@ -2094,5 +2094,8 @@
   "pomodoro-completed": "%s tamamlandy",
   "flow-start": "Akymy başlat",
   "flow-stop": "Akymy duruzuň",
-  "flow-add-interruption": "Bökdençlik goşuň"
+  "flow-add-interruption": "Bökdençlik goşuň",
+  "pomodoro-start": "Pomodory başlat",
+  "pomodoro-work": "Iş",
+  "pomodoro-break": "Dynç"
 }

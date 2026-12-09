@@ -142,7 +142,7 @@ func cardSectionsOf(data map[string]any, board bson.M, lang string) []cardSectio
 		"subtasks":     boardFlag(board, "allowsSubtasks", true),
 		"comments":     boardFlag(board, "allowsComments", true),
 		"date":         present(data["CardDates"]),
-		"time":         present(data["ShowCardFlowtime"]),
+		"time":         present(data["ShowCardFlowtime"]) || present(data["ShowCardPomodoro"]),
 		"customFields": present(data["CardFieldsShown"]),
 		"vote":         present(data["Vote"]),
 		"poker":        present(data["Poker"]),

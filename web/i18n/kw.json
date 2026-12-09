@@ -2094,5 +2094,8 @@
   "pomodoro-completed": "%s gwrys",
   "flow-start": "Dalleth Fluster",
   "flow-stop": "Hedhi Fluster",
-  "flow-add-interruption": "Keworta Terroesans"
+  "flow-add-interruption": "Keworta Terroesans",
+  "pomodoro-start": "Dalleth Pomodoro",
+  "pomodoro-work": "Ober",
+  "pomodoro-break": "Ambos"
 }

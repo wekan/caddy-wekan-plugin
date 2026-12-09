@@ -2094,5 +2094,8 @@
   "pomodoro-completed": "%s acabats",
   "flow-start": "Aviar Flux",
   "flow-stop": "Arrestar Flux",
-  "flow-add-interruption": "Apondre Interrupcion"
+  "flow-add-interruption": "Apondre Interrupcion",
+  "pomodoro-start": "Avia Pomodoro",
+  "pomodoro-work": "Trabalh",
+  "pomodoro-break": "Pausa"
 }

@@ -2094,5 +2094,8 @@
   "pomodoro-completed": "%s liðugt",
   "flow-start": "Byrja flot",
   "flow-stop": "Steðga flot",
-  "flow-add-interruption": "Legg afbrót afturat"
+  "flow-add-interruption": "Legg afbrót afturat",
+  "pomodoro-start": "Byrja Pomodoro",
+  "pomodoro-work": "Arbeiði",
+  "pomodoro-break": "Steðgur"
 }

@@ -2094,5 +2094,8 @@
   "pomodoro-completed": "%s kuo osi",
   "flow-start": "Kamata Tafe",
   "flow-stop": "Tuku Tafe",
-  "flow-add-interruption": "Tanaki Fakaʻafeʻi"
+  "flow-add-interruption": "Tanaki Fakaʻafeʻi",
+  "pomodoro-start": "Kamata Pomodoro",
+  "pomodoro-work": "Ngāue",
+  "pomodoro-break": "Malolo"
 }

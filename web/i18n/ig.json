@@ -2094,5 +2094,8 @@
   "pomodoro-completed": "%s emechara",
   "flow-start": "Malite Iso Ihe",
   "flow-stop": "Kwụsị Iso Ihe",
-  "flow-add-interruption": "Tinye Nkwụsịtụ"
+  "flow-add-interruption": "Tinye Nkwụsịtụ",
+  "pomodoro-start": "Malite Pomodoro",
+  "pomodoro-work": "Ọrụ",
+  "pomodoro-break": "Ezumike"
 }

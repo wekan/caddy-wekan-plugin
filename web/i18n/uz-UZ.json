@@ -2094,5 +2094,8 @@
   "pomodoro-completed": "%s tugallandi",
   "flow-start": "Oqimni boshlash",
   "flow-stop": "Oqimni to‘xtatish",
-  "flow-add-interruption": "Uzilish qo‘shish"
+  "flow-add-interruption": "Uzilish qo‘shish",
+  "pomodoro-start": "Pomodoroni boshlash",
+  "pomodoro-work": "Ish",
+  "pomodoro-break": "Tanaffus"
 }

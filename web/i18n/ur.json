@@ -2094,5 +2094,8 @@
   "pomodoro-completed": "%s مکمل",
   "flow-start": "بہاؤ شروع کریں",
   "flow-stop": "بہاؤ روکیں",
-  "flow-add-interruption": "رکاوٹ شامل کریں"
+  "flow-add-interruption": "رکاوٹ شامل کریں",
+  "pomodoro-start": "پومودورو شروع کریں",
+  "pomodoro-work": "کام",
+  "pomodoro-break": "وقفہ"
 }

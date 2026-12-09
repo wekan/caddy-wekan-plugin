@@ -2094,5 +2094,8 @@
   "pomodoro-completed": "%s ua maeʻa",
   "flow-start": "Amata le Tafega",
   "flow-stop": "Taofi le Tafega",
-  "flow-add-interruption": "Faaopoopo se Faalavelave"
+  "flow-add-interruption": "Faaopoopo se Faalavelave",
+  "pomodoro-start": "Amata Pomodoro",
+  "pomodoro-work": "Galuega",
+  "pomodoro-break": "Malolo"
 }

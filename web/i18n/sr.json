@@ -2094,5 +2094,8 @@
   "pomodoro-completed": "%s завршено",
   "flow-start": "Покрени ток",
   "flow-stop": "Заустави ток",
-  "flow-add-interruption": "Додај прекид"
+  "flow-add-interruption": "Додај прекид",
+  "pomodoro-start": "Покрени Помодоро",
+  "pomodoro-work": "Рад",
+  "pomodoro-break": "Пауза"
 }

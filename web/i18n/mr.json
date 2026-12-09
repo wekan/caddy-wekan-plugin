@@ -2094,5 +2094,8 @@
   "pomodoro-completed": "%s पूर्ण",
   "flow-start": "प्रवाह सुरू करा",
   "flow-stop": "प्रवाह थांबवा",
-  "flow-add-interruption": "व्यत्यय जोडा"
+  "flow-add-interruption": "व्यत्यय जोडा",
+  "pomodoro-start": "पोमोडोरो सुरू करा",
+  "pomodoro-work": "काम",
+  "pomodoro-break": "विश्रांती"
 }

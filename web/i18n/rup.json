@@ -2094,5 +2094,8 @@
   "pomodoro-completed": "%s bitisitsã",
   "flow-start": "Ancepe Fluxlu",
   "flow-stop": "Astãmãtseashti Fluxlu",
-  "flow-add-interruption": "Adavgã Ntreruptsii"
+  "flow-add-interruption": "Adavgã Ntreruptsii",
+  "pomodoro-start": "Ancepe Pomodoro",
+  "pomodoro-work": "Lucru",
+  "pomodoro-break": "Pauzã"
 }

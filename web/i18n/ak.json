@@ -2094,5 +2094,8 @@
   "pomodoro-completed": "%s awie",
   "flow-start": "Fi Flow Ase",
   "flow-stop": "Gyae Flow",
-  "flow-add-interruption": "Fa Twaatwaa Ka Ho"
+  "flow-add-interruption": "Fa Twaatwaa Ka Ho",
+  "pomodoro-start": "Fi Pomodoro ase",
+  "pomodoro-work": "Adwuma",
+  "pomodoro-break": "Home"
 }

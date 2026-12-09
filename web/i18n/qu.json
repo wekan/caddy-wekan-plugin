@@ -2094,5 +2094,8 @@
   "pomodoro-completed": "%s tukusqa",
   "flow-start": "Fluxuta Qallariy",
   "flow-stop": "Fluxuta Sayachiy",
-  "flow-add-interruption": "Hark’ayta Yapay"
+  "flow-add-interruption": "Hark’ayta Yapay",
+  "pomodoro-start": "Pomodoro qallariy",
+  "pomodoro-work": "Llamkay",
+  "pomodoro-break": "Samay"
 }

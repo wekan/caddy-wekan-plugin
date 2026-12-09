@@ -2094,5 +2094,8 @@
   "pomodoro-completed": "%s gárvánan",
   "flow-start": "Álggat golgama",
   "flow-stop": "Bissát golgama",
-  "flow-add-interruption": "Lasit gaskkaldusa"
+  "flow-add-interruption": "Lasit gaskkaldusa",
+  "pomodoro-start": "Álggat Pomodoro",
+  "pomodoro-work": "Bargu",
+  "pomodoro-break": "Bottu"
 }

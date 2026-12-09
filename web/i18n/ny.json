@@ -2094,5 +2094,8 @@
   "pomodoro-completed": "%s zamalizidwa",
   "flow-start": "Yambitsa Kuyenda",
   "flow-stop": "Imitsa Kuyenda",
-  "flow-add-interruption": "Onjezani Kusokoneza"
+  "flow-add-interruption": "Onjezani Kusokoneza",
+  "pomodoro-start": "Yambitsani Pomodoro",
+  "pomodoro-work": "Ntchito",
+  "pomodoro-break": "Kupuma"
 }
