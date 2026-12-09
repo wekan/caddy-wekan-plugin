@@ -61,6 +61,14 @@ func historyViewLabel(lang string, row, content map[string]any) string {
 		if docString(row, "group") == "lifecycle" {
 			return tr(lang, "archived")
 		}
+	case "requesters":
+		if entity == "card" {
+			return tr(lang, "requested-by")
+		}
+	case "assigners":
+		if entity == "card" {
+			return tr(lang, "assigned-by")
+		}
 	case "vote":
 		if entity == "card" {
 			return tr(lang, "voting")

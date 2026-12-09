@@ -114,6 +114,29 @@ func TestHistoryView(t *testing.T) {
 		bson.M{"_id": bson.M{"$in": bson.A{"vote-history", "poker-history"}}}); err != nil {
 		t.Fatal(err)
 	}
+	for _, fixture := range []struct {
+		field, group, label string
+	}{
+		{"requesters", "members", "requested-by"},
+		{"assigners", "assignees", "assigned-by"},
+	} {
+		historyID := fixture.field + "-history"
+		if _, err := w.db.Collection("changeHistory").InsertOne(ctx, bson.M{
+			"_id": historyID, "boardId": rb.ID, "entityType": "card", "entityId": rb.Card,
+			"cardId": rb.Card, "group": fixture.group, "changeType": "edited", "userId": ann.ID,
+			"newContent": bson.M{"field": fixture.field, "value": bson.A{ann.ID, "missing-person"}},
+		}); err != nil {
+			t.Fatal(err)
+		}
+		_, h := get(t, c, page+"?card="+rb.Card+"&group="+fixture.group)
+		if !strings.Contains(h, tr("en", fixture.label)) ||
+			!strings.Contains(h, `class="history-content">ann, missing-person</td>`) {
+			t.Errorf("%s History label or details missing", fixture.field)
+		}
+		if _, err := w.db.Collection("changeHistory").DeleteOne(ctx, bson.M{"_id": historyID}); err != nil {
+			t.Fatal(err)
+		}
+	}
 	// The menus lead there.
 	if _, h := get(t, c, w.srv.URL+"/b/"+rb.ID+"/"+board.Slug+"/"+rb.Card); !strings.Contains(h, `href="/b/`+rb.ID+`/history"`) ||
 		!strings.Contains(h, `href="/b/`+rb.ID+`/history?card=`+rb.Card+`"`) {
