@@ -14,5 +14,3 @@ file.
 
 - Push `main` (the Windows fix of the Cloud Panel test's 0600 check), after
   caddy-ferretdb-plugin.
-- Watch the next windows-latest Tests run: the Windows fixes were verified on
-  Linux and with `GOOS=windows go vet` only.
