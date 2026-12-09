@@ -1,4 +1,9 @@
 {
+  "edit-checklist-items-as-text": "Επεξεργασία ως κείμενο",
+  "editChecklistItemsAsTextPopup-title": "Επεξεργασία στοιχείων λίστας ελέγχου ως κείμενο",
+  "interrupted-import-keep": "Διατήρηση",
+  "legal-acceptance-changed": "Αυτή η σελίδα άλλαξε στο μεταξύ. Διαβάστε τη νέα έκδοση.",
+  "confirm-btn": "Επιβεβαίωση",
   "forecast-done": "50 % έως __p50__, 85 % έως __p85__",
   "stop": "Διακοπή",
   "at-risk-reason-overdue": "εκπρόθεσμη",

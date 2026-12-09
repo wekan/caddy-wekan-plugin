@@ -1,4 +1,9 @@
 {
+  "edit-checklist-items-as-text": "Redakto si tekst",
+  "editChecklistItemsAsTextPopup-title": "Redakto elementet e listës kontrolluese si tekst",
+  "interrupted-import-keep": "Mbaj",
+  "legal-acceptance-changed": "Kjo faqe ka ndryshuar ndërkohë. Ju lutemi lexoni versionin e ri.",
+  "confirm-btn": "Konfirmo",
   "forecast-done": "50 % deri më __p50__, 85 % deri më __p85__",
   "stop": "Ndalo",
   "at-risk-reason-overdue": "me vonesë",

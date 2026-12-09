@@ -1,4 +1,9 @@
 {
+  "edit-checklist-items-as-text": "Ovay ho lahatsoratra",
+  "editChecklistItemsAsTextPopup-title": "Ovay ho lahatsoratra ny singa ao amin'ny lisi-pandinihana",
+  "interrupted-import-keep": "Tazomy",
+  "legal-acceptance-changed": "Niova tamin'izany fotoana izany ity pejy ity. Vakio ny dika vaovao.",
+  "confirm-btn": "Hamafiso",
   "forecast-done": "50 % alohan'ny __p50__, 85 % alohan'ny __p85__",
   "stop": "Atsaharo",
   "at-risk-reason-overdue": "tara",

@@ -1,4 +1,9 @@
 {
+  "edit-checklist-items-as-text": "I-edit bilang teksto",
+  "editChecklistItemsAsTextPopup-title": "I-edit ang mga item ng checklist bilang teksto",
+  "interrupted-import-keep": "Panatilihin",
+  "legal-acceptance-changed": "Nagbago ang pahinang ito samantala. Pakibasa ang bagong bersyon.",
+  "confirm-btn": "Kumpirmahin",
   "forecast-done": "50 % sa __p50__, 85 % sa __p85__",
   "stop": "Ihinto",
   "at-risk-reason-overdue": "lampas na",

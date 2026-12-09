@@ -1,4 +1,9 @@
 {
+  "edit-checklist-items-as-text": "Fakatonutonu ko ha tohinima",
+  "editChecklistItemsAsTextPopup-title": "Fakatonutonu ngaahi kupu 'o e lisi fakamanatu ko ha tohinima",
+  "interrupted-import-keep": "Tauhi",
+  "legal-acceptance-changed": "Kuo liliu ʻa e peesi ko ʻeni ʻi he lolotonga ni. Kātaki ʻo lau ʻa e paaki foʻou.",
+  "confirm-btn": "Fakapapauʻi",
   "forecast-done": "50 % ʻi he __p50__, 85 % ʻi he __p85__",
   "stop": "Taʻofi",
   "at-risk-reason-overdue": "kuo tōmui",

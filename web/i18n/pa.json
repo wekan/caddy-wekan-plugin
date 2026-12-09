@@ -1,4 +1,9 @@
 {
+  "edit-checklist-items-as-text": "ਟੈਕਸਟ ਵਜੋਂ ਸੋਧੋ",
+  "editChecklistItemsAsTextPopup-title": "ਚੈੱਕਲਿਸਟ ਆਈਟਮਾਂ ਨੂੰ ਟੈਕਸਟ ਵਜੋਂ ਸੋਧੋ",
+  "interrupted-import-keep": "ਰੱਖੋ",
+  "legal-acceptance-changed": "ਇਸ ਦੌਰਾਨ ਇਹ ਪੰਨਾ ਬਦਲ ਗਿਆ ਹੈ। ਕਿਰਪਾ ਕਰਕੇ ਨਵਾਂ ਸੰਸਕਰਣ ਪੜ੍ਹੋ।",
+  "confirm-btn": "ਪੁਸ਼ਟੀ ਕਰੋ",
   "forecast-done": "__p50__ ਤੱਕ 50 %, __p85__ ਤੱਕ 85 %",
   "stop": "ਰੂਕੋ",
   "at-risk-reason-overdue": "ਮਿਆਦ ਲੰਘੀ",

@@ -1,4 +1,9 @@
 {
+  "edit-checklist-items-as-text": "Deasaich mar theacsa",
+  "editChecklistItemsAsTextPopup-title": "Deasaich nithean an liosta-sgrùdaidh mar theacsa",
+  "interrupted-import-keep": "Cùm",
+  "legal-acceptance-changed": "Dh’atharraich an duilleag seo san eadar-àm. Leugh an tionndadh ùr.",
+  "confirm-btn": "Dearbhaich",
   "forecast-done": "50 % ro __p50__, 85 % ro __p85__",
   "stop": "Stad",
   "at-risk-reason-overdue": "fadalach",

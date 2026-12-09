@@ -1,4 +1,9 @@
 {
+  "edit-checklist-items-as-text": "ویرایش به صورت متن",
+  "editChecklistItemsAsTextPopup-title": "ویرایش موارد چک‌لیست به صورت متن",
+  "interrupted-import-keep": "نگه داشتن",
+  "legal-acceptance-changed": "این صفحه در این فاصله تغییر کرده است. لطفاً نسخه جدید را بخوانید.",
+  "confirm-btn": "تأكيد",
   "forecast-done": "50 % تا __p50__، 85 % تا __p85__",
   "stop": "توقف کامل",
   "at-risk-reason-overdue": "از موعد گذشته",

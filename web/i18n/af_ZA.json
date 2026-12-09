@@ -1,4 +1,9 @@
 {
+  "edit-checklist-items-as-text": "Wysig as teks",
+  "editChecklistItemsAsTextPopup-title": "Wysig kontrolelysitems as teks",
+  "interrupted-import-keep": "Behou",
+  "legal-acceptance-changed": "Hierdie bladsy het intussen verander. Lees asseblief die nuwe weergawe.",
+  "confirm-btn": "Bevestig",
   "forecast-done": "50 % teen __p50__, 85 % teen __p85__",
   "stop": "Staak",
   "at-risk-reason-overdue": "agterstallig",

@@ -1,4 +1,9 @@
 {
+  "edit-checklist-items-as-text": "Edytuj jako tekst",
+  "editChecklistItemsAsTextPopup-title": "Edytuj elymynta listy kōntrolnyj jako tekst",
+  "interrupted-import-keep": "Ôstŏw",
+  "legal-acceptance-changed": "Ta strōna sie w miyndzyczasie zmiyniyła. Przeczytej nowo wersyjo.",
+  "confirm-btn": "Potwierdź",
   "forecast-done": "50 % do __p50__, 85 % do __p85__",
   "stop": "Zatrzymaj",
   "at-risk-reason-overdue": "po terminie",

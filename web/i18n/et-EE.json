@@ -1,4 +1,9 @@
 {
+  "edit-checklist-items-as-text": "Muuda tekstina",
+  "editChecklistItemsAsTextPopup-title": "Muuda kontrollnimekirja üksuseid tekstina",
+  "interrupted-import-keep": "Säilita",
+  "legal-acceptance-changed": "See leht on vahepeal muutunud. Palun loe uus versioon läbi.",
+  "confirm-btn": "Kinnitage",
   "forecast-done": "50 % hiljemalt __p50__, 85 % hiljemalt __p85__",
   "stop": "Seiska",
   "at-risk-reason-overdue": "üle tähtaja",

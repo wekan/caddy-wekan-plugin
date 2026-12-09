@@ -1,4 +1,9 @@
 {
+  "edit-checklist-items-as-text": "Mətn kimi redaktə et",
+  "editChecklistItemsAsTextPopup-title": "Yoxlama siyahısı elementlərini mətn kimi redaktə et",
+  "interrupted-import-keep": "Saxlayın",
+  "legal-acceptance-changed": "Bu səhifə bu arada dəyişib. Zəhmət olmasa yeni versiyanı oxuyun.",
+  "confirm-btn": "Təsdiq edin",
   "forecast-done": "__p50__ tarixinədək 50 %, __p85__ tarixinədək 85 %",
   "stop": "Dayan",
   "at-risk-reason-overdue": "gecikib",

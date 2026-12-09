@@ -1,4 +1,9 @@
 {
+  "edit-checklist-items-as-text": "Redigér som tekst",
+  "editChecklistItemsAsTextPopup-title": "Rediger tjeklisteelementer som tekst",
+  "interrupted-import-keep": "Behold",
+  "legal-acceptance-changed": "Denne side er ændret i mellemtiden. Læs venligst den nye udgave.",
+  "confirm-btn": "Bekræft",
   "forecast-done": "50 % senest __p50__, 85 % senest __p85__",
   "stop": "Stop",
   "at-risk-reason-overdue": "forfalden",

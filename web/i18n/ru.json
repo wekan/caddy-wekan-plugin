@@ -1,4 +1,9 @@
 {
+  "edit-checklist-items-as-text": "Редактировать как текст",
+  "editChecklistItemsAsTextPopup-title": "Редактировать элементы чек-листа как текст",
+  "interrupted-import-keep": "Оставить",
+  "legal-acceptance-changed": "Тем временем эта страница изменилась. Пожалуйста, прочитайте новую версию.",
+  "confirm-btn": "Подтвердить",
   "forecast-done": "50 % к __p50__, 85 % к __p85__",
   "stop": "Остановить",
   "at-risk-reason-overdue": "просрочена",

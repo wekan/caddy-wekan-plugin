@@ -1,4 +1,9 @@
 {
+  "edit-checklist-items-as-text": "मजकूर म्हणून संपादित करा",
+  "editChecklistItemsAsTextPopup-title": "चेकलिस्ट आयटम मजकूर म्हणून संपादित करा",
+  "interrupted-import-keep": "ठेवा",
+  "legal-acceptance-changed": "दरम्यान हे पृष्ठ बदलले आहे. कृपया नवीन आवृत्ती वाचा.",
+  "confirm-btn": "पुष्टी करा",
   "forecast-done": "__p50__ पर्यंत 50 %, __p85__ पर्यंत 85 %",
   "stop": "बंद करा",
   "at-risk-reason-overdue": "मुदत संपली",

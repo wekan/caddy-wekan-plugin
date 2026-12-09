@@ -1,4 +1,9 @@
 {
+  "edit-checklist-items-as-text": "编辑为文本",
+  "editChecklistItemsAsTextPopup-title": "将检查清单项目编辑为文本",
+  "interrupted-import-keep": "保留",
+  "legal-acceptance-changed": "此页面在此期间已更改。请阅读新版本。",
+  "confirm-btn": "确认",
   "forecast-done": "50 % 在 __p50__ 前，85 % 在 __p85__ 前",
   "stop": "停止",
   "at-risk-reason-overdue": "已逾期",

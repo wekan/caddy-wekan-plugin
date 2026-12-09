@@ -1,4 +1,9 @@
 {
+  "edit-checklist-items-as-text": "ⵙⵏⴼⵍ ⵙ ⵓⴹⵕⵉⵙ",
+  "editChecklistItemsAsTextPopup-title": "ⵙⵏⴼⵍ ⵉⴼⵔⴷⵉⵙⵏ ⵏ ⵜⵍⴳⴰⵎⵜ ⵏ ⵜⵎⵏⵥⵉⵜ ⵙ ⵓⴹⵕⵉⵚ",
+  "interrupted-import-keep": "ⵃⴹⵓ",
+  "legal-acceptance-changed": "ⵜⴰⵙⵏⴰ ⴰⴷ ⵜⵙⵏⴼⵍ ⴳ ⵡⴰⴽⵓⴷ ⴰⴷ. ⵜⵜⵅⵉⵍⴽ, ⵖⵔ ⵜⴰⵏⵖⵍⴰ ⵜⴰⵎⴰⵢⵏⵓⵜ.",
+  "confirm-btn": "ⵡⴰⵅⵅⴰ",
   "forecast-done": "50 % ⴰⵔ __p50__, 85 % ⴰⵔ __p85__",
   "stop": "ⵙⴱⴷⴷ",
   "at-risk-reason-overdue": "ⵉⵣⵔⵉ ⵓⴽⵓⴷ ⵏⵏⵙ",

@@ -1,4 +1,9 @@
 {
+  "edit-checklist-items-as-text": "Breyta sem texta",
+  "editChecklistItemsAsTextPopup-title": "Breyta gátlistaatriðum sem texta",
+  "interrupted-import-keep": "Halda",
+  "legal-acceptance-changed": "Þessi síða hefur breyst á meðan. Vinsamlegast lestu nýju útgáfuna.",
+  "confirm-btn": "Staðfesta",
   "forecast-done": "50 % fyrir __p50__, 85 % fyrir __p85__",
   "stop": "Stöðva",
   "at-risk-reason-overdue": "komið fram yfir",

@@ -1,4 +1,9 @@
 {
+  "edit-checklist-items-as-text": "Metin olarak düzenle",
+  "editChecklistItemsAsTextPopup-title": "Kontrol listesi öğelerini metin olarak düzenle",
+  "interrupted-import-keep": "Koru",
+  "legal-acceptance-changed": "Bu sayfa bu arada değişti. Lütfen yeni sürümü okuyun.",
+  "confirm-btn": "Onayla",
   "forecast-done": "__p50__ tarihine kadar 50 %, __p85__ tarihine kadar 85 %",
   "stop": "Durdur",
   "at-risk-reason-overdue": "gecikmiş",

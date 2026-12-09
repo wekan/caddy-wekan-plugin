@@ -1,4 +1,9 @@
 {
+  "edit-checklist-items-as-text": "Redakti kiel tekston",
+  "editChecklistItemsAsTextPopup-title": "Redakti la kontrolliston-elementojn kiel tekston",
+  "interrupted-import-keep": "Konservi",
+  "legal-acceptance-changed": "Ĉi tiu paĝo intertempe ŝanĝiĝis. Bonvolu legi la novan version.",
+  "confirm-btn": "Konfirmi",
   "forecast-done": "50 % ĝis __p50__, 85 % ĝis __p85__",
   "stop": "Haltigi",
   "at-risk-reason-overdue": "posttempa",

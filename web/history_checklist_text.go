@@ -204,8 +204,7 @@ func (s *Server) replayChecklistTextHistory(ctx context.Context, u *User, row ma
 			}
 		}
 	}
-	type write struct{ before, after bson.M }
-	writes := make([]write, 0, len(entries))
+	writes := make([]checklistTextWrite, 0, len(entries))
 	for _, entry := range entries {
 		before := live[entry.id]
 		if checklistTextMatches(checklistTextValue(before, entry.lifecycle), entry.value, entry.lifecycle) {
@@ -229,23 +228,40 @@ func (s *Server) replayChecklistTextHistory(ctx context.Context, u *User, row ma
 		if after != nil {
 			after["modifiedAt"] = time.Now().UTC().Truncate(time.Millisecond)
 		}
-		writes = append(writes, write{before, after})
+		writes = append(writes, checklistTextWrite{before, after})
 	}
-	coll := s.db.Collection("checklistItems")
-	for i, change := range writes {
-		if err := writeChecklistTextItem(ctx, coll, change.before, change.after); err != nil {
-			rollback, cancel := context.WithTimeout(context.WithoutCancel(ctx), 5*time.Second)
-			for j := i - 1; j >= 0; j-- {
-				if reverseErr := writeChecklistTextItem(rollback, coll, writes[j].after, writes[j].before); reverseErr != nil {
-					err = errors.Join(err, reverseErr)
-				}
-			}
-			cancel()
-			return false, err
-		}
+	if err := s.applyChecklistTextWrites(ctx, writes, nil); err != nil {
+		return false, err
 	}
 	s.hub.publish(boardID, "board-changed")
 	return true, nil
+}
+
+type checklistTextWrite struct{ before, after bson.M }
+
+func (s *Server) applyChecklistTextWrites(ctx context.Context, writes []checklistTextWrite, finish func() error) error {
+	coll := s.db.Collection("checklistItems")
+	rollback := func(applied int, err error) error {
+		ctx, cancel := context.WithTimeout(context.WithoutCancel(ctx), 5*time.Second)
+		defer cancel()
+		for i := applied - 1; i >= 0; i-- {
+			if reverseErr := writeChecklistTextItem(ctx, coll, writes[i].after, writes[i].before); reverseErr != nil {
+				err = errors.Join(err, reverseErr)
+			}
+		}
+		return err
+	}
+	for i, change := range writes {
+		if err := writeChecklistTextItem(ctx, coll, change.before, change.after); err != nil {
+			return rollback(i, err)
+		}
+	}
+	if finish != nil {
+		if err := finish(); err != nil {
+			return rollback(len(writes), err)
+		}
+	}
+	return nil
 }
 
 func writeChecklistTextItem(ctx context.Context, coll *mongo.Collection, before, after bson.M) error {

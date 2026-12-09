@@ -1,4 +1,9 @@
 {
+  "edit-checklist-items-as-text": "Guhindura nk'inyandiko",
+  "editChecklistItemsAsTextPopup-title": "Guhindura ibintu vya checklist nk'inyandiko",
+  "interrupted-import-keep": "Gumana",
+  "legal-acceptance-changed": "Uru rupapuro rwahindutse muri ico gihe. Turagusavye usome verisiyo nshasha.",
+  "confirm-btn": "Emeza",
   "forecast-done": "50 % imbere ya __p50__, 85 % imbere ya __p85__",
   "stop": "Hagarika",
   "at-risk-reason-overdue": "yarenze igihe",

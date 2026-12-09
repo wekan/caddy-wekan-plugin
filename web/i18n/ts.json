@@ -1,4 +1,9 @@
 {
+  "edit-checklist-items-as-text": "Cinca tanihi tsalwa",
+  "editChecklistItemsAsTextPopup-title": "Cinca swilo swa nxaxamelo wo kambela tanihi tsalwa",
+  "interrupted-import-keep": "Hlayisa",
+  "legal-acceptance-changed": "Pheji leri ri cincile hi nkarhi wolowo. Hi kombela u hlaya vuxokoxoko lebyintshwa.",
+  "confirm-btn": "tiyisisa",
   "forecast-done": "50 % hi __p50__, 85 % hi __p85__",
   "stop": "Yimisa",
   "at-risk-reason-overdue": "yi hundzeriwile hi nkarhi",

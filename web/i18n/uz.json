@@ -1,4 +1,9 @@
 {
+  "edit-checklist-items-as-text": "Matn sifatida tahrirlash",
+  "editChecklistItemsAsTextPopup-title": "Nazorat ro'yxati elementlarini matn sifatida tahrirlash",
+  "interrupted-import-keep": "Saqlash",
+  "legal-acceptance-changed": "Bu sahifa shu orada oʻzgardi. Iltimos, yangi versiyani oʻqing.",
+  "confirm-btn": "Tasdiqlang",
   "forecast-done": "__p50__ gacha 50 %, __p85__ gacha 85 %",
   "stop": "STOP",
   "at-risk-reason-overdue": "muddati o'tgan",

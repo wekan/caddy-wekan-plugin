@@ -1,4 +1,9 @@
 {
+  "edit-checklist-items-as-text": "Titirausilirtailuqtaq allattarumagit",
+  "editChecklistItemsAsTextPopup-title": "Nalunaiqsivik pittiaqutit titirausilirtailuqtaq allattarumagit",
+  "interrupted-import-keep": "ᐱᑕᖃᖏᓐᓇᖅᑎᓪᓗᒍ",
+  "legal-acceptance-changed": "ᑖᓐᓇ ᒪᑉᐱᒐᖅ ᐊᓯᔾᔨᖅᑕᐅᓯᒪᓕᖅᑐᖅ. ᐅᖃᓕᒫᕐᓗᒍ ᓄᑖᖅ.",
+  "confirm-btn": "ᓇᓗᓇᐃᕐᓗᒍ",
   "forecast-done": "50 % __p50__ ᓄᑦ, 85 % __p85__ ᓄᑦ",
   "stop": "ᓄᖅᑲᖅᑎᓪᓗᒍ",
   "at-risk-reason-overdue": "ᑭᖑᕙᖅᓯᒪᔪᖅ",

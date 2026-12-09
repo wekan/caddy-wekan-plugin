@@ -1,4 +1,9 @@
 {
+  "edit-checklist-items-as-text": "ಪಠ್ಯವಾಗಿ ಸಂಪಾದಿಸಿ",
+  "editChecklistItemsAsTextPopup-title": "ಪರಿಶೀಲನಾಪಟ್ಟಿ ಐಟಂಗಳನ್ನು ಪಠ್ಯವಾಗಿ ಸಂಪಾದಿಸಿ",
+  "interrupted-import-keep": "ಉಳಿಸಿಕೊಳ್ಳಿ",
+  "legal-acceptance-changed": "ಈ ಮಧ್ಯೆ ಈ ಪುಟ ಬದಲಾಗಿದೆ. ದಯವಿಟ್ಟು ಹೊಸ ಆವೃತ್ತಿಯನ್ನು ಓದಿ.",
+  "confirm-btn": "ದೃಢೀಕರಿಸಿ",
   "forecast-done": "__p50__ ರೊಳಗೆ 50 %, __p85__ ರೊಳಗೆ 85 %",
   "stop": "ನಿಲ್ಲಿಸಿ",
   "at-risk-reason-overdue": "ಅವಧಿ ಮೀರಿದೆ",

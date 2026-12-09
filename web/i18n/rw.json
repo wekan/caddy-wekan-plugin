@@ -1,4 +1,9 @@
 {
+  "edit-checklist-items-as-text": "Hindura nk'inyandiko",
+  "editChecklistItemsAsTextPopup-title": "Hindura ibintu by'urutonde rw'igenzura nk'inyandiko",
+  "interrupted-import-keep": "Gumana",
+  "legal-acceptance-changed": "Uru rupapuro rwahindutse muri icyo gihe. Turakwinginze usome verisiyo nshya.",
+  "confirm-btn": "Emeza",
   "forecast-done": "50 % mbere ya __p50__, 85 % mbere ya __p85__",
   "stop": "Hagarika",
   "at-risk-reason-overdue": "yarengeje igihe",

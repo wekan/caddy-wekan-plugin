@@ -1,4 +1,9 @@
 {
+  "edit-checklist-items-as-text": "පෙළ ලෙස සංස්කරණය කරන්න",
+  "editChecklistItemsAsTextPopup-title": "චෙක්ලිස්ට අයිතම පෙළ ලෙස සංස්කරණය කරන්න",
+  "interrupted-import-keep": "තබා ගන්න",
+  "legal-acceptance-changed": "මේ අතරතුර මෙම පිටුව වෙනස් වී ඇත. කරුණාකර නව අනුවාදය කියවන්න.",
+  "confirm-btn": "තහවුරු කරන්න",
   "forecast-done": "__p50__ වන විට 50 %, __p85__ වන විට 85 %",
   "stop": "නවත්වන්න",
   "at-risk-reason-overdue": "කල් ඉකුත්",

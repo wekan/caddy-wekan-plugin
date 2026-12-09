@@ -1,4 +1,9 @@
 {
+  "edit-checklist-items-as-text": "ପାଠ୍ୟ ଭାବରେ ସମ୍ପାଦନା କରନ୍ତୁ",
+  "editChecklistItemsAsTextPopup-title": "ଯାଞ୍ଚ ତାଲିକା ଆଇଟମ୍‌ଗୁଡ଼ିକୁ ପାଠ୍ୟ ଭାବରେ ସମ୍ପାଦନା କରନ୍ତୁ",
+  "interrupted-import-keep": "ରଖନ୍ତୁ",
+  "legal-acceptance-changed": "ଏହି ମଧ୍ୟରେ ଏହି ପୃଷ୍ଠା ବଦଳିଯାଇଛି। ଦୟାକରି ନୂଆ ସଂସ୍କରଣ ପଢ଼ନ୍ତୁ।",
+  "confirm-btn": "ନିଶ୍ଚିତ କରନ୍ତୁ",
   "forecast-done": "__p50__ ସୁଦ୍ଧା 50 %, __p85__ ସୁଦ୍ଧା 85 %",
   "stop": "ବନ୍ଦ କର",
   "at-risk-reason-overdue": "ବିଳମ୍ବ",

@@ -1,4 +1,9 @@
 {
+  "edit-checklist-items-as-text": "पाठको रूपमा सम्पादन गर्नुहोस्",
+  "editChecklistItemsAsTextPopup-title": "जाँचसूची वस्तुहरूलाई पाठको रूपमा सम्पादन गर्नुहोस्",
+  "interrupted-import-keep": "राख्नुहोस्",
+  "legal-acceptance-changed": "यस बीचमा यो पृष्ठ परिवर्तन भएको छ। कृपया नयाँ संस्करण पढ्नुहोस्।",
+  "confirm-btn": "पुष्टि गर्नुहोस्",
   "forecast-done": "__p50__ सम्म 50 %, __p85__ सम्म 85 %",
   "stop": "बन्द गर्नुहोस्",
   "at-risk-reason-overdue": "म्याद नाघेको",

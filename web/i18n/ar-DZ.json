@@ -1,4 +1,9 @@
 {
+  "edit-checklist-items-as-text": "تحرير كنص",
+  "editChecklistItemsAsTextPopup-title": "تحرير عناصر قائمة التحقق كنص",
+  "interrupted-import-keep": "الاحتفاظ",
+  "legal-acceptance-changed": "تم تغيير هذه الصفحة في الأثناء. يرجى قراءة الإصدار الجديد.",
+  "confirm-btn": "تأكيد",
   "forecast-done": "50 % بحلول __p50__، 85 % بحلول __p85__",
   "stop": "إيقاف",
   "at-risk-reason-overdue": "متأخرة",

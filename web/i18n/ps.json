@@ -1,4 +1,9 @@
 {
+  "edit-checklist-items-as-text": "د متن په توګه سمول",
+  "editChecklistItemsAsTextPopup-title": "د چک لست توکي د متن په توګه سمول",
+  "interrupted-import-keep": "ساتل",
+  "legal-acceptance-changed": "دا پاڼه په دې منځ کې بدله شوې ده. مهرباني وکړئ نوې نسخه ولولئ.",
+  "confirm-btn": "تاييد کړئ",
   "forecast-done": "تر __p50__ پورې 50 %، تر __p85__ پورې 85 %",
   "stop": "بندول",
   "at-risk-reason-overdue": "له وخته وتلې",

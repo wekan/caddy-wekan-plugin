@@ -1,4 +1,9 @@
 {
+  "edit-checklist-items-as-text": "Muokkaa tekstinä",
+  "editChecklistItemsAsTextPopup-title": "Muokkaa tarkistuslistan kohteita tekstinä",
+  "interrupted-import-keep": "Säilytä",
+  "legal-acceptance-changed": "Tämä sivu on muuttunut sillä välin. Lue uusi versio.",
+  "confirm-btn": "Varmista",
   "forecast-done": "50 % viimeistään __p50__, 85 % viimeistään __p85__",
   "stop": "Pysäytä",
   "at-risk-reason-overdue": "myöhässä",

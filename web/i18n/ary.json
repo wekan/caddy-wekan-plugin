@@ -1,4 +1,9 @@
 {
+  "edit-checklist-items-as-text": "تحرير كنص",
+  "editChecklistItemsAsTextPopup-title": "تحرير عناصر قائمة التحقق كنص",
+  "interrupted-import-keep": "خلي",
+  "legal-acceptance-changed": "هاد الصفحة تبدلات فهاد الوقت. عافاك قرا النسخة الجديدة.",
+  "confirm-btn": "تأكيد",
   "forecast-done": "50 % قبل __p50__، 85 % قبل __p85__",
   "stop": "إيقاف",
   "at-risk-reason-overdue": "فاتها الوقت",

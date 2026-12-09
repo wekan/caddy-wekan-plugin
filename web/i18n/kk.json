@@ -1,4 +1,9 @@
 {
+  "edit-checklist-items-as-text": "Мәтін ретінде өңдеу",
+  "editChecklistItemsAsTextPopup-title": "Тексеру тізімі элементтерін мәтін ретінде өңдеу",
+  "interrupted-import-keep": "Қалдыру",
+  "legal-acceptance-changed": "Осы уақыт ішінде бұл бет өзгерді. Жаңа нұсқасын оқыңыз.",
+  "confirm-btn": "Растау",
   "forecast-done": "__p50__ дейін 50 %, __p85__ дейін 85 %",
   "stop": "Тоқтату",
   "at-risk-reason-overdue": "мерзімі өткен",

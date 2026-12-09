@@ -1,4 +1,9 @@
 {
+  "edit-checklist-items-as-text": "ከም ጽሑፍ ኣርትዕ",
+  "editChecklistItemsAsTextPopup-title": "ናይ መርመራ ዝርዝር ኣቕሑ ከም ጽሑፍ ኣርትዕ",
+  "interrupted-import-keep": "ሓዝ",
+  "legal-acceptance-changed": "እዚ ገጽ ኣብዚ እዋን ተቐይሩ እዩ። በጃኹም ነቲ ሓድሽ ስሪት ኣንብቡ።",
+  "confirm-btn": "ኣረጋግጽ",
   "forecast-done": "50 % ክሳብ __p50__፣ 85 % ክሳብ __p85__",
   "stop": "ኣቋርጽ",
   "at-risk-reason-overdue": "ግዜኡ ሓሊፉ",

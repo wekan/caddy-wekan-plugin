@@ -1,4 +1,9 @@
 {
+  "edit-checklist-items-as-text": "Текст болгон засаха",
+  "editChecklistItemsAsTextPopup-title": "Шалгалтын жагсаалтын элементүүдые текст болгон засаха",
+  "interrupted-import-keep": "Үлөөхэ",
+  "legal-acceptance-changed": "Энэ хуудаһан энэ хоорондо хубилаа. Шэнэ хэлбэриень уншагты.",
+  "confirm-btn": "Баталха",
   "forecast-done": "__p50__ болотор 50 %, __p85__ болотор 85 %",
   "stop": "Болюулха",
   "at-risk-reason-overdue": "хожомдоһон",

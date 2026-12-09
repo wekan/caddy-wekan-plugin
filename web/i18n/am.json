@@ -1,4 +1,9 @@
 {
+  "edit-checklist-items-as-text": "እንደ ጽሑፍ አርትዕ",
+  "editChecklistItemsAsTextPopup-title": "የማረጋገጫ ዝርዝር ንጥሎችን እንደ ጽሑፍ አርትዕ",
+  "interrupted-import-keep": "አቆይ",
+  "legal-acceptance-changed": "ይህ ገጽ በዚህ መካከል ተቀይሯል። እባክዎ አዲሱን ስሪት ያንብቡ።",
+  "confirm-btn": "አረጋግጥ",
   "forecast-done": "50 % እስከ __p50__፣ 85 % እስከ __p85__",
   "stop": "አቁም",
   "at-risk-reason-overdue": "ጊዜው ያለፈበት",

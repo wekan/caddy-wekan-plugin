@@ -1,4 +1,9 @@
 {
+  "edit-checklist-items-as-text": "टेक्स्ट के रूप में संपादित करें",
+  "editChecklistItemsAsTextPopup-title": "चेकलिस्ट आइटम को टेक्स्ट के रूप में संपादित करें",
+  "interrupted-import-keep": "रखें",
+  "legal-acceptance-changed": "इस बीच यह पृष्ठ बदल गया है। कृपया नया संस्करण पढ़ें।",
+  "confirm-btn": "पुष्टि करें",
   "forecast-done": "__p50__ तक 50 %, __p85__ तक 85 %",
   "stop": "बंद करें",
   "at-risk-reason-overdue": "समय से पीछे",

@@ -1,4 +1,9 @@
 {
+  "edit-checklist-items-as-text": "Chỉnh sửa dưới dạng văn bản",
+  "editChecklistItemsAsTextPopup-title": "Chỉnh sửa các mục danh sách kiểm tra dưới dạng văn bản",
+  "interrupted-import-keep": "Giữ lại",
+  "legal-acceptance-changed": "Trang này đã thay đổi trong lúc đó. Vui lòng đọc phiên bản mới.",
+  "confirm-btn": "Xác nhận",
   "forecast-done": "50 % trước __p50__, 85 % trước __p85__",
   "stop": "Dừng",
   "at-risk-reason-overdue": "quá hạn",

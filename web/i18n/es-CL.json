@@ -1,4 +1,9 @@
 {
+  "edit-checklist-items-as-text": "Editar como texto",
+  "editChecklistItemsAsTextPopup-title": "Editar los elementos de la lista de verificación como texto",
+  "interrupted-import-keep": "Conservar",
+  "legal-acceptance-changed": "Esta página ha cambiado mientras tanto. Por favor, lea la nueva versión.",
+  "confirm-btn": "Confirmar",
   "forecast-done": "50 % para el __p50__, 85 % para el __p85__",
   "stop": "Detener",
   "at-risk-reason-overdue": "vencida",

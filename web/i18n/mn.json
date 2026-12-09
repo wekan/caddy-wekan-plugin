@@ -1,4 +1,9 @@
 {
+  "edit-checklist-items-as-text": "Текст болгон засах",
+  "editChecklistItemsAsTextPopup-title": "Хяналтын жагсаалтын зүйлсийг текст болгон засах",
+  "interrupted-import-keep": "Үлдээх",
+  "legal-acceptance-changed": "Энэ хооронд энэ хуудас өөрчлөгдсөн байна. Шинэ хувилбарыг уншина уу.",
+  "confirm-btn": "Баталгаажуулах",
   "forecast-done": "__p50__ гэхэд 50 %, __p85__ гэхэд 85 %",
   "stop": "Зогсоох",
   "at-risk-reason-overdue": "хугацаа хэтэрсэн",

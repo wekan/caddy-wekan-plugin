@@ -35,6 +35,7 @@ if or .Checklists .CanModifyCard
               h4.title
                 | {{viewer .Title $.TextPolicy}}
           if $.CanModifyCard
+            a.js-edit-checklist-items-as-text(href="/b/{{$.Board.ID}}/cards/{{$.Card.ID}}/checklists/{{.ID}}/items/text") {{t $.L "edit-checklist-items-as-text"}}
             form.js-checklist-visibility(method="post", action="/b/{{$.Board.ID}}/cards/{{$.Card.ID}}/checklists/{{.ID}}/visibility", up-submit, up-target=".board-wrapper")
               button(type="submit", name="hideCheckedChecklistItems", value="{{not .HideChecked}}", aria-pressed="{{.HideChecked}}") {{t $.L "hideCheckedChecklistItems"}}
               button(type="submit", name="hideAllChecklistItems", value="{{not .HideAll}}", aria-pressed="{{.HideAll}}") {{t $.L "hideAllChecklistItems"}}

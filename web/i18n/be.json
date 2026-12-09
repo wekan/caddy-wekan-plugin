@@ -1,4 +1,9 @@
 {
+  "edit-checklist-items-as-text": "Рэдагаваць як тэкст",
+  "editChecklistItemsAsTextPopup-title": "Рэдагаваць элементы спіса як тэкст",
+  "interrupted-import-keep": "Пакінуць",
+  "legal-acceptance-changed": "Тым часам гэтая старонка змянілася. Прачытайце новую версію.",
+  "confirm-btn": "Пацвердзіць",
   "forecast-done": "50 % да __p50__, 85 % да __p85__",
   "stop": "Спыніць",
   "at-risk-reason-overdue": "пратэрмінавана",

@@ -1,4 +1,9 @@
 {
+  "edit-checklist-items-as-text": "Ṣàtúnṣe gẹ́gẹ́ bí ọ̀rọ̀",
+  "editChecklistItemsAsTextPopup-title": "Ṣàtúnṣe àwọn nǹkan àkọsílẹ̀ àyẹ̀wò gẹ́gẹ́ bí ọ̀rọ̀",
+  "interrupted-import-keep": "Pa mọ",
+  "legal-acceptance-changed": "Ojú-ìwé yìí ti yípadà ní àkókò yìí. Jọ̀wọ́ ka ẹ̀dà tuntun.",
+  "confirm-btn": "Jẹrisi",
   "forecast-done": "50 % ní __p50__, 85 % ní __p85__",
   "stop": "Duro",
   "at-risk-reason-overdue": "àkókò rẹ̀ ti kọjá",

@@ -1,4 +1,9 @@
 {
+  "edit-checklist-items-as-text": "テキストとして編集",
+  "editChecklistItemsAsTextPopup-title": "チェックリスト項目をテキストとして編集",
+  "interrupted-import-keep": "残す",
+  "legal-acceptance-changed": "このページはその間に変更されました。新しいバージョンをお読みください。",
+  "confirm-btn": "確認",
   "forecast-done": "__p50__ までに 50 %、__p85__ までに 85 %",
   "stop": "停止",
   "at-risk-reason-overdue": "期限切れ",

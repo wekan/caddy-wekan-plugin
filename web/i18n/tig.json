@@ -1,4 +1,9 @@
 {
+  "edit-checklist-items-as-text": "ከም ክቱብ ኣርትዕ",
+  "editChecklistItemsAsTextPopup-title": "ናይ መርመራ ዝርዝር ነገራት ከም ጽሑፍ ኣርትዕ",
+  "interrupted-import-keep": "ዕቀብ",
+  "legal-acceptance-changed": "እሊ ገጽ ተበደለ። ስሪት ሐዲስ ቅራእ።",
+  "confirm-btn": "ኣክድ",
   "forecast-done": "50 % ሐተ __p50__፣ 85 % ሐተ __p85__",
   "stop": "ከሬ",
   "at-risk-reason-overdue": "ሰዓቱ ሐልፈ",

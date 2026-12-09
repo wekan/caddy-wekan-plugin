@@ -1,4 +1,9 @@
 {
+  "edit-checklist-items-as-text": "Szerkesztés szövegként",
+  "editChecklistItemsAsTextPopup-title": "Ellenőrzőlista elemeinek szerkesztése szövegként",
+  "interrupted-import-keep": "Megtartás",
+  "legal-acceptance-changed": "Ez az oldal időközben megváltozott. Olvassa el az új verziót.",
+  "confirm-btn": "Megerősítés",
   "forecast-done": "50 % eddig: __p50__, 85 % eddig: __p85__",
   "stop": "Leállítás",
   "at-risk-reason-overdue": "késésben",

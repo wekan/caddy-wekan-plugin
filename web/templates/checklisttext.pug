@@ -1,0 +1,32 @@
+.setting-content
+  h1 {{t $.L "editChecklistItemsAsTextPopup-title"}} · {{.Title}}
+  form.js-edit-checklist-items-as-text-form(method="post", action="{{.URL}}")
+    if .Preview
+      if .Changed
+        p.warning(role="alert") {{t $.L "legal-acceptance-changed"}}
+      input(type="hidden", name="token", value="{{.Preview.Token}}")
+      textarea(name="text", hidden) &#10;{{.Text}}
+      dl
+        dt {{t $.L "interrupted-import-keep"}}
+        dd {{.Preview.Kept}}
+        dt {{t $.L "added"}}
+        dd {{.Preview.Added}}
+        dt {{t $.L "history-change-removed"}}
+        dd {{len .Preview.Removed}}
+      if .Preview.Removed
+        ul
+          each item in .Preview.Removed
+            li
+              span {{.Title}}
+              if .HasDue
+                span.checklist-text-preview-detail {{t $.L "card-due"}}
+              if .HasAssignee
+                span.checklist-text-preview-detail {{t $.L "assignee"}}
+              if .HasLinkedCard
+                span.checklist-text-preview-detail {{t $.L "card-settings-linked-card"}}
+      button.primary.confirm(type="submit") {{t $.L "confirm-btn"}}
+      button.js-back-to-checklist-text(type="submit", name="step", value="back") {{t $.L "back"}}
+    else
+      textarea.js-checklist-items-as-text(name="text", rows="10", autofocus, maxlength="256000", aria-label="{{t $.L `editChecklistItemsAsTextPopup-title`}}") &#10;{{.Text}}
+      button.primary.confirm(type="submit") {{t $.L "preview"}}
+    a.js-cancel-checklist-items-as-text(href="{{.Back}}") {{t $.L "cancel"}}

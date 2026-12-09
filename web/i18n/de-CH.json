@@ -1,4 +1,9 @@
 {
+  "edit-checklist-items-as-text": "Als Text bearbeiten",
+  "editChecklistItemsAsTextPopup-title": "Checklistenelemente als Text bearbeiten",
+  "interrupted-import-keep": "Behalten",
+  "legal-acceptance-changed": "Diese Seite wurde inzwischen geändert. Bitte lesen Sie die neue Fassung.",
+  "confirm-btn": "Bestätigen",
   "forecast-done": "50 % bis __p50__, 85 % bis __p85__",
   "stop": "Stopp",
   "at-risk-reason-overdue": "überfällig",

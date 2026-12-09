@@ -1,4 +1,9 @@
 {
+  "edit-checklist-items-as-text": "Als tekst bewerken",
+  "editChecklistItemsAsTextPopup-title": "Checklistitems als tekst bewerken",
+  "interrupted-import-keep": "Houden",
+  "legal-acceptance-changed": "Deze pagina is intussen gewijzigd. Lees de nieuwe versie.",
+  "confirm-btn": "Bevestig",
   "forecast-done": "50 % tegen __p50__, 85 % tegen __p85__",
   "stop": "Stoppen",
   "at-risk-reason-overdue": "te loate",

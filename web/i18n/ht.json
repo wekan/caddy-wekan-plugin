@@ -1,4 +1,9 @@
 {
+  "edit-checklist-items-as-text": "Modifye kòm tèks",
+  "editChecklistItemsAsTextPopup-title": "Modifye eleman lis verifikasyon yo kòm tèks",
+  "interrupted-import-keep": "Kenbe",
+  "legal-acceptance-changed": "Paj sa a chanje antretan. Tanpri li nouvo vèsyon an.",
+  "confirm-btn": "Konfime",
   "forecast-done": "50 % anvan __p50__, 85 % anvan __p85__",
   "stop": "Kanpe",
   "at-risk-reason-overdue": "an reta",

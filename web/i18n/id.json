@@ -1,4 +1,9 @@
 {
+  "edit-checklist-items-as-text": "Edit sebagai teks",
+  "editChecklistItemsAsTextPopup-title": "Edit item daftar periksa sebagai teks",
+  "interrupted-import-keep": "Pertahankan",
+  "legal-acceptance-changed": "Halaman ini telah berubah sementara itu. Silakan baca versi barunya.",
+  "confirm-btn": "Sahkan",
   "forecast-done": "50 % pada __p50__, 85 % pada __p85__",
   "stop": "Hentikan",
   "at-risk-reason-overdue": "terlambat",

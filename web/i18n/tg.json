@@ -1,4 +1,9 @@
 {
+  "edit-checklist-items-as-text": "Таҳрир ҳамчун матн",
+  "editChecklistItemsAsTextPopup-title": "Унсурҳои рӯйхати санҷиширо ҳамчун матн таҳрир кунед",
+  "interrupted-import-keep": "Нигоҳ доштан",
+  "legal-acceptance-changed": "Ин саҳифа дар ин миён тағйир ёфтааст. Лутфан версияи навро хонед.",
+  "confirm-btn": "Тасдиқ кардан",
   "forecast-done": "то __p50__ 50 %, то __p85__ 85 %",
   "stop": "Қатъ кардан",
   "at-risk-reason-overdue": "мӯҳлаташ гузашта",

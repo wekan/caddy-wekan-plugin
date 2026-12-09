@@ -1,4 +1,9 @@
 {
+  "edit-checklist-items-as-text": "แก้ไขเป็นข้อความ",
+  "editChecklistItemsAsTextPopup-title": "แก้ไขรายการเช็คลิสต์เป็นข้อความ",
+  "interrupted-import-keep": "เก็บไว้",
+  "legal-acceptance-changed": "หน้านี้มีการเปลี่ยนแปลงในระหว่างนี้ โปรดอ่านเวอร์ชันใหม่",
+  "confirm-btn": "ยืนยัน",
   "forecast-done": "50 % ภายใน __p50__, 85 % ภายใน __p85__",
   "stop": "หยุด",
   "at-risk-reason-overdue": "เลยกำหนด",

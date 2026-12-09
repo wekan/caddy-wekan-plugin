@@ -1,4 +1,9 @@
 {
+  "edit-checklist-items-as-text": "စာသားအဖြစ် တည်းဖြတ်ပါ",
+  "editChecklistItemsAsTextPopup-title": "စစ်ဆေးရန်စာရင်းအချက်များကို စာသားအဖြစ်တည်းဖြတ်ပါ",
+  "interrupted-import-keep": "ထားရန်",
+  "legal-acceptance-changed": "ဤစာမျက်နှာသည် ယခုအတောအတွင်း ပြောင်းလဲသွားပါပြီ။ ဗားရှင်းအသစ်ကို ဖတ်ပါ။",
+  "confirm-btn": "အတည်ပြုရန်",
   "forecast-done": "__p50__ အထိ 50 %, __p85__ အထိ 85 %",
   "stop": "ရပ်ရန်",
   "at-risk-reason-overdue": "နောက်ကျနေ",

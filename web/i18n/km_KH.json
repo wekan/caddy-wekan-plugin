@@ -1,4 +1,9 @@
 {
+  "edit-checklist-items-as-text": "កែសម្រួលជាអត្ថបទ",
+  "editChecklistItemsAsTextPopup-title": "កែសម្រួលធាតុបញ្ជីត្រួតពិនិត្យជាអត្ថបទ",
+  "interrupted-import-keep": "រក្សា",
+  "legal-acceptance-changed": "ទំព័រនេះបានផ្លាស់ប្ដូរក្នុងពេលនេះ។ សូមអានកំណែថ្មី។",
+  "confirm-btn": "បញ្ជាក់",
   "forecast-done": "50 % ត្រឹម __p50__ 85 % ត្រឹម __p85__",
   "stop": "ឈប់",
   "at-risk-reason-overdue": "ហួសកំណត់",

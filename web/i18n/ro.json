@@ -1,4 +1,9 @@
 {
+  "edit-checklist-items-as-text": "Editează ca text",
+  "editChecklistItemsAsTextPopup-title": "Editează elementele listei de verificare ca text",
+  "interrupted-import-keep": "Păstrează",
+  "legal-acceptance-changed": "Între timp, această pagină s-a modificat. Vă rugăm să citiți noua versiune.",
+  "confirm-btn": "Confirmă",
   "forecast-done": "50 % până pe __p50__, 85 % până pe __p85__",
   "stop": "Oprește",
   "at-risk-reason-overdue": "restant",

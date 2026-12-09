@@ -1,4 +1,9 @@
 {
+  "edit-checklist-items-as-text": "Editatu testu gisa",
+  "editChecklistItemsAsTextPopup-title": "Editatu egiaztapen-zerrendako elementuak testu gisa",
+  "interrupted-import-keep": "Mantendu",
+  "legal-acceptance-changed": "Orri hau aldatu egin da bitartean. Irakurri bertsio berria.",
+  "confirm-btn": "Berretsi",
   "forecast-done": "50 % __p50__ arte, 85 % __p85__ arte",
   "stop": "Gelditu",
   "at-risk-reason-overdue": "epez kanpo",

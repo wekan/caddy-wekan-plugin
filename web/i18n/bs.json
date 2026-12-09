@@ -1,4 +1,9 @@
 {
+  "edit-checklist-items-as-text": "Uredi kao tekst",
+  "editChecklistItemsAsTextPopup-title": "Uredi stavke kontrolne liste kao tekst",
+  "interrupted-import-keep": "Zadrži",
+  "legal-acceptance-changed": "Ova stranica se u međuvremenu promijenila. Molimo pročitajte novu verziju.",
+  "confirm-btn": "Potvrdi",
   "forecast-done": "50 % do __p50__, 85 % do __p85__",
   "stop": "Zaustavi",
   "at-risk-reason-overdue": "kasni",

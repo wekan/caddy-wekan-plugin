@@ -1,4 +1,9 @@
 {
+  "edit-checklist-items-as-text": "Golygu fel testun",
+  "editChecklistItemsAsTextPopup-title": "Golygu eitemau'r rhestr wirio fel testun",
+  "interrupted-import-keep": "Cadw",
+  "legal-acceptance-changed": "Mae'r dudalen hon wedi newid yn y cyfamser. Darllenwch y fersiwn newydd.",
+  "confirm-btn": "Cadarnhau",
   "forecast-done": "50 % erbyn __p50__, 85 % erbyn __p85__",
   "stop": "Stopio",
   "at-risk-reason-overdue": "yn hwyr",

@@ -1,4 +1,9 @@
 {
+  "edit-checklist-items-as-text": "Редагувати як текст",
+  "editChecklistItemsAsTextPopup-title": "Редагувати елементи чек-листа як текст",
+  "interrupted-import-keep": "Залишити",
+  "legal-acceptance-changed": "Тим часом ця сторінка змінилася. Будь ласка, прочитайте нову версію.",
+  "confirm-btn": "Підтвердити",
   "forecast-done": "50 % до __p50__, 85 % до __p85__",
   "stop": "Стоп",
   "at-risk-reason-overdue": "прострочено",

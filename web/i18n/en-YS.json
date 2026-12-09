@@ -1,4 +1,9 @@
 {
+  "edit-checklist-items-as-text": "Edit as text",
+  "editChecklistItemsAsTextPopup-title": "Edit checklist items as text",
+  "interrupted-import-keep": "Keep",
+  "legal-acceptance-changed": "This page has changed meanwhile. Please read the new version.",
+  "confirm-btn": "Confirm",
   "forecast-done": "50 % by __p50__, 85 % by __p85__",
   "stop": "Stop",
   "at-risk-reason-overdue": "overdue",

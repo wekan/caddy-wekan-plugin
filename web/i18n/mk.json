@@ -1,4 +1,9 @@
 {
+  "edit-checklist-items-as-text": "Уреди како текст",
+  "editChecklistItemsAsTextPopup-title": "Уреди ги ставките на контролната листа како текст",
+  "interrupted-import-keep": "Задржи",
+  "legal-acceptance-changed": "Оваа страница во меѓувреме е променета. Ве молиме прочитајте ја новата верзија.",
+  "confirm-btn": "Потврди",
   "forecast-done": "50 % до __p50__, 85 % до __p85__",
   "stop": "Заустави",
   "at-risk-reason-overdue": "задоцнета",

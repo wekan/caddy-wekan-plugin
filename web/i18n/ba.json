@@ -1,4 +1,9 @@
 {
+  "edit-checklist-items-as-text": "Текст булараҡ үҙгәртеү",
+  "editChecklistItemsAsTextPopup-title": "Тикшереү исемлеге элементтарын текст булараҡ үҙгәртеү",
+  "interrupted-import-keep": "Ҡалдырыу",
+  "legal-acceptance-changed": "Был бит был арала үҙгәрҙе. Зинһар, яңы версияны уҡығыҙ.",
+  "confirm-btn": "Раҫларға",
   "forecast-done": "__p50__ тиклем 50 %, __p85__ тиклем 85 %",
   "stop": "Туҡтатырға",
   "at-risk-reason-overdue": "һуңлаған",

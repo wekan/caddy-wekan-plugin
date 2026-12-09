@@ -21,6 +21,8 @@ import (
 // completeChecklist or uncompleteChecklist, and removeChecklist.
 
 func (s *Server) registerChecklistWrites(m *http.ServeMux) {
+	m.HandleFunc("GET /b/{board}/cards/{card}/checklists/{checklist}/items/text", s.page(s.checklistTextPage))
+	m.HandleFunc("POST /b/{board}/cards/{card}/checklists/{checklist}/items/text", s.page(s.checklistTextPage))
 	m.HandleFunc("POST /b/{board}/cards/{card}/checklists", s.page(s.addChecklistPage))
 	m.HandleFunc("POST /b/{board}/cards/{card}/subtasks", s.page(s.addSubtaskPage))
 	m.HandleFunc("POST /b/{board}/cards/{card}/checklists/{checklist}/items", s.page(s.addChecklistItemPage))

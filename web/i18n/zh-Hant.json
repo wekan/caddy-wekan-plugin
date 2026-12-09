@@ -1,4 +1,9 @@
 {
+  "edit-checklist-items-as-text": "編輯為文字",
+  "editChecklistItemsAsTextPopup-title": "以文字形式編輯待辦清單項目",
+  "interrupted-import-keep": "保留",
+  "legal-acceptance-changed": "此頁面在這段期間已變更。請閱讀新版本。",
+  "confirm-btn": "確認",
   "forecast-done": "50 % 在 __p50__ 前，85 % 在 __p85__ 前",
   "stop": "停止",
   "at-risk-reason-overdue": "已逾期",

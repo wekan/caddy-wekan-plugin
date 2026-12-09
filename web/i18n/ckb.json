@@ -1,4 +1,9 @@
 {
+  "edit-checklist-items-as-text": "وەک دەق دەستکاری بکە",
+  "editChecklistItemsAsTextPopup-title": "بڕگەکانی لیستی پشکنین وەک دەق دەستکاری بکە",
+  "interrupted-import-keep": "هێشتنەوە",
+  "legal-acceptance-changed": "ئەم پەڕەیە لەم نێوانەدا گۆڕاوە. تکایە وەشانە نوێیەکە بخوێنەوە.",
+  "confirm-btn": "پشتڕاست بکەرەوە",
   "forecast-done": "50 % تا __p50__، 85 % تا __p85__",
   "stop": "بوەستێنە",
   "at-risk-reason-overdue": "دواکەوتووە",

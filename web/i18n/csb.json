@@ -1,4 +1,9 @@
 {
+  "edit-checklist-items-as-text": "Edytëjë jakò tekst",
+  "editChecklistItemsAsTextPopup-title": "Edytëjë elementë lëstë kòntrolnë jakò tekst",
+  "interrupted-import-keep": "Òstawi",
+  "legal-acceptance-changed": "Na ti starnie bëłë zmianë. Proszã przeczëtôj nową wersëjã.",
+  "confirm-btn": "Pòcwierdzë",
   "forecast-done": "50 % do __p50__, 85 % do __p85__",
   "stop": "Zatrzëmôj",
   "at-risk-reason-overdue": "pò terminie",

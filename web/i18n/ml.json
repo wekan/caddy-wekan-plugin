@@ -1,4 +1,9 @@
 {
+  "edit-checklist-items-as-text": "വാചകമായി എഡിറ്റ് ചെയ്യുക",
+  "editChecklistItemsAsTextPopup-title": "ചെക്ക്‌ലിസ്റ്റ് ഇനങ്ങൾ വാചകമായി എഡിറ്റ് ചെയ്യുക",
+  "interrupted-import-keep": "നിലനിർത്തുക",
+  "legal-acceptance-changed": "ഇതിനിടെ ഈ പേജ് മാറിയിരിക്കുന്നു. ദയവായി പുതിയ പതിപ്പ് വായിക്കുക.",
+  "confirm-btn": "സ്ഥിരീകരിക്കുക",
   "forecast-done": "__p50__ നകം 50 %, __p85__ നകം 85 %",
   "stop": "നിർത്തുക",
   "at-risk-reason-overdue": "കാലാവധി കഴിഞ്ഞു",

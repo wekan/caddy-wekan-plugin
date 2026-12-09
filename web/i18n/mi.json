@@ -1,4 +1,9 @@
 {
+  "edit-checklist-items-as-text": "Whakatika hei kuputuhi",
+  "editChecklistItemsAsTextPopup-title": "Whakatika ngā tūemi rārangi tirotiro hei kuputuhi",
+  "interrupted-import-keep": "Pupuri",
+  "legal-acceptance-changed": "Kua huri kē tēnei whārangi i tēnei wā. Pānuitia te putanga hou.",
+  "confirm-btn": "Whakaū",
   "forecast-done": "50 % i mua i __p50__, 85 % i mua i __p85__",
   "stop": "Whakamutu",
   "at-risk-reason-overdue": "kua tōmuri",

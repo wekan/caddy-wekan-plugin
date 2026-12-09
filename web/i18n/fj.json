@@ -1,4 +1,9 @@
 {
+  "edit-checklist-items-as-text": "Sasagataka me vosa vakavolatabu",
+  "editChecklistItemsAsTextPopup-title": "Sasagataka na iyaya ni lisi ni dikeva me vosa vakavolatabu",
+  "interrupted-import-keep": "Maroroya",
+  "legal-acceptance-changed": "Sa veisau na tabana oqo ena loma ni gauna oqo. Yalovinaka wilika na ivakarau vou.",
+  "confirm-btn": "Vakadeitaka",
   "forecast-done": "50 % ni bera __p50__, 85 % ni bera __p85__",
   "stop": "Tarova",
   "at-risk-reason-overdue": "sa bera",

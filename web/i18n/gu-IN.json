@@ -1,4 +1,9 @@
 {
+  "edit-checklist-items-as-text": "ટેક્સ્ટ તરીકે સંપાદિત કરો",
+  "editChecklistItemsAsTextPopup-title": "ચેકલિસ્ટ આઇટમ્સને ટેક્સ્ટ તરીકે સંપાદિત કરો",
+  "interrupted-import-keep": "રાખો",
+  "legal-acceptance-changed": "આ દરમિયાન આ પાનું બદલાઈ ગયું છે. કૃપા કરીને નવી આવૃત્તિ વાંચો.",
+  "confirm-btn": "પુષ્ટિ કરો",
   "forecast-done": "__p50__ સુધીમાં 50 %, __p85__ સુધીમાં 85 %",
   "stop": "રોકો",
   "at-risk-reason-overdue": "મુદત વીતી ગઈ",

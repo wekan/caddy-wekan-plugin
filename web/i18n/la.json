@@ -1,4 +1,9 @@
 {
+  "edit-checklist-items-as-text": "Ut textum recensere",
+  "editChecklistItemsAsTextPopup-title": "Res indicis inspectionis ut textum recensere",
+  "interrupted-import-keep": "Serva",
+  "legal-acceptance-changed": "Haec pagina interea mutata est. Quaeso, novam versionem lege.",
+  "confirm-btn": "Confirma",
   "forecast-done": "50 % ante __p50__, 85 % ante __p85__",
   "stop": "Siste",
   "at-risk-reason-overdue": "sero",

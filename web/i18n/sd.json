@@ -1,4 +1,9 @@
 {
+  "edit-checklist-items-as-text": "متن جي طور تي تبديل ڪريو",
+  "editChecklistItemsAsTextPopup-title": "چيڪ لسٽ شين کي متن جي طور تي تبديل ڪريو",
+  "interrupted-import-keep": "رکو",
+  "legal-acceptance-changed": "هي صفحو هن وچ ۾ بدلجي ويو آهي. مهرباني ڪري نئون ورجن پڙهو.",
+  "confirm-btn": "تصديق ڪريو",
   "forecast-done": "__p50__ تائين 50 %، __p85__ تائين 85 %",
   "stop": "بند ڪريو",
   "at-risk-reason-overdue": "دير سان",

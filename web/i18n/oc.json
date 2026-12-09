@@ -1,4 +1,9 @@
 {
+  "edit-checklist-items-as-text": "Modificar coma tèxte",
+  "editChecklistItemsAsTextPopup-title": "Modificar los elements de la lista de verificacion coma tèxte",
+  "interrupted-import-keep": "Gardar",
+  "legal-acceptance-changed": "Aquesta pagina a cambiat d'aquel temps. Mercés de legir l'edicion novèla.",
+  "confirm-btn": "Confirmar",
   "forecast-done": "50 % per lo __p50__, 85 % per lo __p85__",
   "stop": "Arrestar",
   "at-risk-reason-overdue": "en retard",

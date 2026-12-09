@@ -1,4 +1,9 @@
 {
+  "edit-checklist-items-as-text": "Editja bħala test",
+  "editChecklistItemsAsTextPopup-title": "Editja l-elementi tal-lista ta' verifika bħala test",
+  "interrupted-import-keep": "Żomm",
+  "legal-acceptance-changed": "Din il-paġna nbidlet sadanittant. Jekk jogħġbok aqra l-verżjoni l-ġdida.",
+  "confirm-btn": "Ikkonferma",
   "forecast-done": "50 % sa __p50__, 85 % sa __p85__",
   "stop": "Waqqaf",
   "at-risk-reason-overdue": "tard",

@@ -159,6 +159,7 @@ func (s *Server) methods() map[string]methodFunc {
 	for k, v := range s.scrumMethods() {
 		m[k] = v
 	}
+	m["checklists.editItemsAsText"] = s.methodChecklistText
 	for k, v := range s.historyMethods() {
 		m[k] = v
 	}

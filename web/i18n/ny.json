@@ -1,4 +1,9 @@
 {
+  "edit-checklist-items-as-text": "Sinthani ngati mawu",
+  "editChecklistItemsAsTextPopup-title": "Sinthani zinthu za checklist ngati mawu",
+  "interrupted-import-keep": "Sungani",
+  "legal-acceptance-changed": "Tsambali lasintha pakadali pano. Chonde werengani mtundu watsopano.",
+  "confirm-btn": "Tsimikizani",
   "forecast-done": "50 % pofika __p50__, 85 % pofika __p85__",
   "stop": "Imitsani",
   "at-risk-reason-overdue": "lachedwa",

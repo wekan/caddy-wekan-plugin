@@ -1,4 +1,9 @@
 {
+  "edit-checklist-items-as-text": "텍스트로 편집",
+  "editChecklistItemsAsTextPopup-title": "체크리스트 항목을 텍스트로 편집",
+  "interrupted-import-keep": "유지",
+  "legal-acceptance-changed": "그동안 이 페이지가 변경되었습니다. 새 버전을 읽어 주세요.",
+  "confirm-btn": "확인",
   "forecast-done": "__p50__까지 50 %, __p85__까지 85 %",
   "stop": "중지",
   "at-risk-reason-overdue": "기한 지남",

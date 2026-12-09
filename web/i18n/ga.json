@@ -1,4 +1,9 @@
 {
+  "edit-checklist-items-as-text": "Cuir in eagar mar théacs",
+  "editChecklistItemsAsTextPopup-title": "Cuir in eagar míreanna an tseiceliosta mar théacs",
+  "interrupted-import-keep": "Coinnigh",
+  "legal-acceptance-changed": "Athraíodh an leathanach seo idir an dá linn. Léigh an leagan nua.",
+  "confirm-btn": "Deimhnigh",
   "forecast-done": "50 % faoi __p50__, 85 % faoi __p85__",
   "stop": "Stad",
   "at-risk-reason-overdue": "thar téarma",
