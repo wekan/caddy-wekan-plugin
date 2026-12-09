@@ -10,6 +10,7 @@ import (
 	"time"
 
 	"go.mongodb.org/mongo-driver/v2/bson"
+	"go.mongodb.org/mongo-driver/v2/mongo"
 )
 
 // The card details' custom fields, as WeKan's cardFieldSectionCustomFields,
@@ -39,9 +40,9 @@ type cardFieldRow struct {
 	OnCard                            bool
 	ShowOnMinicard, ShowMinicardLabel bool
 
-	DefinitionEditable           bool
-	AddToNewCards, AddToAllCards bool
-	PickerIndex                  int
+	DefinitionEditable, DefinitionDeletable bool
+	AddToNewCards, AddToAllCards            bool
+	PickerIndex                             int
 }
 
 // cardFieldDefinitions are the board's fields this member may see on a card
@@ -163,6 +164,7 @@ func (s *Server) cardCustomFields(ctx context.Context, b *Board, u *User, raw bs
 			if b.Writable(u, "write", nil) || s.anyBoardWritable(ctx, u, boardIDs) {
 				row.DefinitionEditable = d["adminOnly"] != true || u.IsAdmin || !s.notAdminOfAll(ctx, u, boardIDs)
 			}
+			row.DefinitionDeletable = row.DefinitionEditable && b.Writable(u, "write", nil)
 			row.PickerIndex = i
 			row.AddToNewCards = d["automaticallyOnCard"] == true
 			row.AddToAllCards = d["alwaysOnCard"] == true
@@ -248,6 +250,7 @@ func (s *Server) cardCustomFields(ctx context.Context, b *Board, u *User, raw bs
 }
 
 func (s *Server) cardCustomFieldRoutes(m *http.ServeMux) {
+	m.HandleFunc("POST /b/{board}/cards/{card}/custom-fields/{field}/delete", s.page(s.deleteCardFieldDefinitionPage))
 	m.HandleFunc("POST /b/{board}/cards/{card}/custom-fields/{field}/toggle", s.page(s.toggleCardCustomFieldPage))
 	m.HandleFunc("POST /b/{board}/cards/{card}/custom-fields/{field}", s.page(s.cardCustomFieldValuePage))
 	m.HandleFunc("POST /b/{board}/custom-fields", s.page(s.createCustomFieldPage))
@@ -320,6 +323,64 @@ func (s *Server) toggleCardCustomFieldPage(w http.ResponseWriter, r *http.Reques
 		fieldWriteError(w, err)
 		return
 	}
+	s.backToCard(w, r, b, c)
+}
+
+// Deleting from the picker detaches a shared field from the current board.
+func (s *Server) deleteCardFieldDefinitionPage(w http.ResponseWriter, r *http.Request, u *User) {
+	b, c, _, ok := s.checklistTarget(w, r, u, false)
+	if !ok {
+		return
+	}
+	ctx := r.Context()
+	if !b.Writable(u, "write", nil) {
+		http.Error(w, "Access denied", http.StatusForbidden)
+		return
+	}
+	id := r.PathValue("field")
+	fields := s.db.Collection("customFields")
+	filter := bson.M{"_id": eq(id), "boardIds": b.ID}
+	var doc bson.M
+	if !validID(id) || fields.FindOne(ctx, filter).Decode(&doc) != nil {
+		http.NotFound(w, r)
+		return
+	}
+	ids := stringsOf(doc["boardIds"])
+	if doc["adminOnly"] == true && !u.IsAdmin && s.notAdminOfAll(ctx, u, ids) {
+		http.Error(w, "Access denied", http.StatusForbidden)
+		return
+	}
+	// Match the saved bindings and admin-only flag so a concurrent change
+	// cannot turn a detach into a delete or widen the authorized scope.
+	filter["boardIds"] = bson.M{"$eq": doc["boardIds"]}
+	filter["adminOnly"] = bson.M{"$ne": true}
+	if doc["adminOnly"] == true {
+		filter["adminOnly"] = true
+	}
+	var changed int64
+	var err error
+	if len(ids) > 1 {
+		var result *mongo.UpdateResult
+		result, err = fields.UpdateOne(ctx, filter, bson.M{"$pull": bson.M{"boardIds": b.ID}})
+		if err == nil {
+			changed = result.ModifiedCount
+		}
+	} else {
+		var result *mongo.DeleteResult
+		result, err = fields.DeleteOne(ctx, filter)
+		if err == nil {
+			changed = result.DeletedCount
+		}
+	}
+	if err != nil {
+		http.Error(w, "Could not delete custom field", http.StatusInternalServerError)
+		return
+	}
+	if changed == 0 {
+		http.Error(w, "Custom field changed", http.StatusConflict)
+		return
+	}
+	s.removeCustomFieldValues(r, u, b.ID, doc, bson.A{b.ID})
 	s.backToCard(w, r, b, c)
 }
 

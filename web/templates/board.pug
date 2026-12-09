@@ -981,7 +981,7 @@
                     .materialCheckBox(class="{{if .OnCard}}is-checked{{end}}")
                     span.full-name {{.Name}}
                 if .DefinitionEditable
-                  button.quiet-button.js-open-edit-custom-field(type="button", data-edit-popup="edit-custom-field-{{.PickerIndex}}") {{t $.L "editCustomFieldPopup-title"}}
+                  button.quiet-button.js-open-edit-custom-field(type="button", data-edit-popup="edit-custom-field-{{.PickerIndex}}") {{t $.L "edit"}}
           .card-custom-fields-more
             if .BoardFields
               hr
@@ -990,7 +990,7 @@
               span  {{t $.L "createCustomField"}}
         each bf in .BoardFields
           if .DefinitionEditable
-            template.js-pop-over-template(data-pop="edit-custom-field-{{.PickerIndex}}", data-title="{{t $.L `editCustomFieldPopup-title`}}")
+            template.js-pop-over-template(data-pop="edit-custom-field-{{.PickerIndex}}", data-title="{{t $.L `edit`}}")
               form.js-edit-custom-field(data-field-id="{{.ID}}")
                 label
                   | {{t $.L "name"}}
@@ -1021,6 +1021,14 @@
                   |  {{t $.L "showLabel-field-on-card"}}
                 p.warning(role="alert", hidden)
                 button.primary.wide(type="submit") {{t $.L "save"}}
+                if .DefinitionDeletable
+                  button.negate.wide.js-confirm-delete-custom-field(type="button", data-delete-popup="delete-custom-field-{{.PickerIndex}}", data-edit-popup="edit-custom-field-{{.PickerIndex}}") {{t $.L "delete"}}
+          if .DefinitionDeletable
+            template.js-pop-over-template(data-pop="delete-custom-field-{{.PickerIndex}}", data-title="{{t $.L `delete`}}")
+              form.js-delete-custom-field(method="post", action="/b/{{$.Board.ID}}/cards/{{$.Card.ID}}/custom-fields/{{.ID}}/delete")
+                p {{.Name}} — {{$.Board.Title}}
+                p.warning(role="alert", hidden)
+                button.negate.full(type="submit") {{t $.L "delete"}}
         //- WeKan's createCustomFieldPopup: a field's name and type, shown on cards.
         template.js-pop-over-template(data-pop="create-custom-field", data-title="{{t $.L `createCustomFieldPopup-title`}}")
           form.create-custom-field(method="post", action="/b/{{.Board.ID}}/custom-fields", up-submit, up-target=".board-wrapper")

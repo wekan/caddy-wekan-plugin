@@ -324,25 +324,27 @@ func (s *Server) apiDeleteCustomField(w http.ResponseWriter, r *http.Request, u 
 		apiError(w, http.StatusNotFound, "no such custom field on this board")
 		return
 	}
-	// WeKan's CustomFields.before.remove: the values leave every card of every
-	// board the field is on, each card through the hooked update - so each is a
-	// History row by whoever deleted the field.
 	boards := bson.A{b.ID}
 	if ids, ok := doc["boardIds"].(bson.A); ok && len(ids) > 0 {
 		boards = ids
 	}
+	s.removeCustomFieldValues(r, u, b.ID, doc, boards)
+	writeJSON(w, http.StatusOK, map[string]any{"_id": doc["_id"]})
+}
+
+// Remove values through the card hooks so each change is recorded in History.
+func (s *Server) removeCustomFieldValues(r *http.Request, u *User, boardID string, doc bson.M, boards bson.A) {
 	cur, err := s.db.Collection("cards").Find(r.Context(), bson.M{"boardId": dbIn(boards), "customFields._id": doc["_id"]},
-		options.Find().SetProjection(bson.M{"_id": 1}))
+		options.Find().SetProjection(bson.M{"_id": 1, "boardId": 1}))
 	if err == nil {
 		var cards []bson.M
 		_ = cur.All(r.Context(), &cards)
 		for _, c := range cards {
-			_, _ = s.cardsUpdateOne(r.Context(), u.ID, bson.M{"_id": c["_id"]},
+			_, _ = s.cardsUpdateOne(r.Context(), u.ID, bson.M{"_id": c["_id"], "boardId": c["boardId"]},
 				bson.M{"$pull": bson.M{"customFields": bson.M{"_id": doc["_id"]}}})
 		}
 	}
-	s.activity(r.Context(), u.ID, "deleteCustomField", bson.M{"boardId": b.ID, "customFieldId": doc["_id"], "customFieldName": doc["name"]})
-	writeJSON(w, http.StatusOK, map[string]any{"_id": doc["_id"]})
+	s.activity(r.Context(), u.ID, "deleteCustomField", bson.M{"boardId": boardID, "customFieldId": doc["_id"], "customFieldName": doc["name"]})
 }
 
 // cardOnBoard is the path's card, on the path's board.

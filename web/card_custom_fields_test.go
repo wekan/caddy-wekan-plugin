@@ -168,6 +168,45 @@ func TestCardDetailsCustomFields(t *testing.T) {
 	if code := post(ann, "ftext", url.Values{"value": {"x"}}); code != http.StatusNotFound {
 		t.Errorf("negative: a field not on the card: %d", code)
 	}
+	if code := post(rob, "fcur/delete", nil); code != http.StatusForbidden {
+		t.Errorf("a read-only member cannot delete a field: %d", code)
+	}
+	if code := post(ann, "felse/delete", nil); code != http.StatusNotFound {
+		t.Errorf("a field on another board cannot be deleted here: %d", code)
+	}
+	_, _ = w.db.Collection("customFields").UpdateOne(ctx, bson.M{"_id": "fcur"},
+		bson.M{"$set": bson.M{"boardIds": bson.A{b.ID, other.ID}}})
+	otherList, _ := w.s.AddList(ctx, other, "Other list")
+	var otherLane Swimlane
+	_ = w.db.Collection("swimlanes").FindOne(ctx, bson.M{"boardId": other.ID}).Decode(&otherLane)
+	otherCard, _ := w.s.AddCard(ctx, other, u, otherList.ID, otherLane.ID, "Other card")
+	_, _ = w.db.Collection("cards").UpdateOne(ctx, bson.M{"_id": otherCard.ID},
+		bson.M{"$set": bson.M{"customFields": bson.A{bson.M{"_id": "fcur", "value": 20}}}})
+	if _, html := get(t, ann, cardURL); !strings.Contains(html, `data-delete-popup="delete-custom-field-`) ||
+		!strings.Contains(html, `/custom-fields/fcur/delete"`) {
+		t.Error("picker must render the confirmation form")
+	}
+	if code := post(ann, "fcur/delete", nil); code != http.StatusSeeOther || value("fcur") != "absent" {
+		t.Fatalf("shared field should be removed from this board: %d", code)
+	}
+	var shared bson.M
+	if err := w.db.Collection("customFields").FindOne(ctx, bson.M{"_id": "fcur"}).Decode(&shared); err != nil {
+		t.Fatal(err)
+	}
+	boards := stringsOf(shared["boardIds"])
+	if len(boards) != 1 || boards[0] != other.ID {
+		t.Errorf("shared definition must survive on the other board: %v", boards)
+	}
+	if n, err := w.db.Collection("cards").CountDocuments(ctx,
+		bson.M{"_id": otherCard.ID, "customFields._id": "fcur"}); n != 1 || err != nil {
+		t.Errorf("shared value must survive on the other board: %d %v", n, err)
+	}
+	if code := post(ann, "fbox/delete", nil); code != http.StatusSeeOther || value("fbox") != "absent" {
+		t.Errorf("unshared field and its value should be deleted: %d", code)
+	}
+	if code := post(ann, "fbox/delete", nil); code != http.StatusNotFound {
+		t.Errorf("a repeated deletion should find no definition: %d", code)
+	}
 	_, _ = w.db.Collection("boards").UpdateOne(ctx, bson.M{"_id": b.ID}, bson.M{"$set": bson.M{"allowsCustomFields": false}})
 	if code := post(ann, "fnum", url.Values{"value": {"1"}}); code != http.StatusForbidden {
 		t.Errorf("negative: the board does not use custom fields: %d", code)

@@ -2414,6 +2414,28 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
       save.disabled = false;
     });
   });
+  up.on('click', '.js-pop-over .js-confirm-delete-custom-field', function (event, button) {
+    event.preventDefault();
+    openPopOverFrom(button.dataset.deletePopup, button.dataset.editPopup);
+  });
+  up.on('submit', '.js-pop-over .js-delete-custom-field', function (event, form) {
+    event.preventDefault();
+    var button = form.querySelector('button[type="submit"]');
+    if (button.disabled) return;
+    var error = form.querySelector('[role="alert"]');
+    error.hidden = true;
+    button.disabled = true;
+    fetch(form.action, { method: 'POST', credentials: 'same-origin', headers: { 'X-Weddy-Page': pageId } })
+      .then(function (response) {
+        if (!response.ok) return response.text().then(function (message) { throw new Error(message); });
+        if (form.isConnected) closePopOvers();
+        reloadBoard();
+      }).catch(function (failure) {
+        error.textContent = failure.message;
+        error.hidden = false;
+        button.disabled = false;
+      });
+  });
   up.on('click', '.js-pop-over .js-open-create-custom-field', function (event) {
     event.preventDefault();
     openPopOver('create-custom-field');
