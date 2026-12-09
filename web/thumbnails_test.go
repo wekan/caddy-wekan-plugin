@@ -13,6 +13,7 @@ import (
 	"os"
 	"path/filepath"
 	"strconv"
+	"strings"
 	"testing"
 	"time"
 
@@ -266,6 +267,50 @@ func TestQOIThumbnail(t *testing.T) {
 	}
 }
 
+func TestNetpbmThumbnail(t *testing.T) {
+	white := color.NRGBA{255, 255, 255, 255}
+	black := color.NRGBA{0, 0, 0, 255}
+	for _, tc := range []struct {
+		name, data string
+		want       []color.NRGBA
+	}{
+		{"P1", "P1\n# a comment\n2 1\n01\n", []color.NRGBA{white, black}},
+		{"P2", "P2\n2 1\n15\n0 # low\n15", []color.NRGBA{black, white}},
+		{"P3", "P3\n1 1\n3\n3 1 0", []color.NRGBA{{255, 85, 0, 255}}},
+		{"P4", "P4\n1 2# bottom row is white\n\x80\x00", []color.NRGBA{black, white}},
+		{"P5", "P5\n2 1\n255\n#\n", []color.NRGBA{{35, 35, 35, 255}, {10, 10, 10, 255}}},
+		{"P6", "P6\n1 1\n65535\n\xff\xff\x80\x00\x00\x00", []color.NRGBA{{255, 128, 0, 255}}},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			src, err := decodeThumbnailNetpbm([]byte(tc.data))
+			if err != nil {
+				t.Fatal(err)
+			}
+			size := src.Bounds().Size()
+			if size.X*size.Y != len(tc.want) {
+				t.Fatalf("unexpected size: %v", size)
+			}
+			for i, want := range tc.want {
+				if got := color.NRGBAModel.Convert(src.At(i%size.X, i/size.X)); got != want {
+					t.Errorf("pixel %d: got %v, want %v", i, got, want)
+				}
+			}
+		})
+	}
+	for _, input := range []string{
+		"P1 1 1 2",
+		"P2 1 1 15 16",
+		"P4 9 2\n\x80",
+		"P5 10000 10000 255\n\x00",
+		"P6 1 1 65535\n\x00\x01",
+		"P6 1 1 65536\n\x00\x01",
+	} {
+		if _, _, err := makeThumbnail(strings.NewReader(input)); err == nil {
+			t.Errorf("invalid Netpbm accepted: %q", input)
+		}
+	}
+}
+
 // #3275: an image attachment's thumbnail, behind the original's checks: at
 // most 512 on its longest side, never enlarged, JPEG or - with transparency -
 // PNG; none for SVG, text or a picture too large to read.
@@ -325,6 +370,7 @@ func TestAttachmentThumbnails(t *testing.T) {
 	file("thSmall", "small.png", "image/png", encode(img(100, 100, false), false))
 	file("thIcon", "small.ico", "image/vnd.microsoft.icon", pngIcon(t, img(32, 16, true)))
 	file("thQOI", "sample.qoi", "image/qoi", qoiFixture(1, 0xff, 100, 200, 40, 128))
+	file("thPPM", "sample.ppm", "image/x-portable-pixmap", []byte("P6\n2 1\n255\n\xff\x00\x00\x00\x00\xff"))
 	file("thBitmapIcon", "bitmap.ico", "image/x-icon",
 		bitmapIcon(32, nil, []byte{0, 0, 255, 128, 255, 0, 0, 0}, nil))
 	file("thSVG", "x.svg", "image/svg+xml", []byte(`<svg xmlns="http://www.w3.org/2000/svg"><script>alert(1)</script></svg>`))
@@ -342,7 +388,7 @@ func TestAttachmentThumbnails(t *testing.T) {
 	for id, want := range map[string]struct {
 		typ  string
 		w, h int
-	}{"thAlpha": {"image/png", 512, 256}, "thPhoto": {"image/jpeg", 512, 384}, "thSmall": {"image/jpeg", 100, 100}, "thIcon": {"image/png", 32, 16}, "thQOI": {"image/png", 1, 1}, "thBitmapIcon": {"image/png", 2, 1}} {
+	}{"thAlpha": {"image/png", 512, 256}, "thPhoto": {"image/jpeg", 512, 384}, "thSmall": {"image/jpeg", 100, 100}, "thIcon": {"image/png", 32, 16}, "thQOI": {"image/png", 1, 1}, "thPPM": {"image/jpeg", 2, 1}, "thBitmapIcon": {"image/png", 2, 1}} {
 		res, data := get(cl, id)
 		if res.StatusCode != 200 || res.Header.Get("Content-Type") != want.typ {
 			t.Errorf("%s: %d %s", id, res.StatusCode, res.Header.Get("Content-Type"))

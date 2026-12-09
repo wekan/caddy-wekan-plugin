@@ -45,10 +45,11 @@ const (
 )
 
 var thumbnailTypes = map[string]bool{"image/png": true, "image/jpeg": true, "image/pjpeg": true, "image/gif": true,
-	"image/webp": true, "image/bmp": true, "image/tiff": true, "image/x-icon": true, "image/vnd.microsoft.icon": true, "image/qoi": true, "image/x-qoi": true}
+	"image/webp": true, "image/bmp": true, "image/tiff": true, "image/x-icon": true, "image/vnd.microsoft.icon": true, "image/qoi": true, "image/x-qoi": true,
+	"image/x-portable-anymap": true, "image/x-portable-bitmap": true, "image/x-portable-graymap": true, "image/x-portable-pixmap": true}
 
 var thumbnailExtensions = map[string]bool{"png": true, "jpg": true, "jpeg": true, "jpe": true, "jfif": true, "gif": true,
-	"webp": true, "bmp": true, "tif": true, "tiff": true, "ico": true, "qoi": true}
+	"webp": true, "bmp": true, "tif": true, "tiff": true, "ico": true, "qoi": true, "pnm": true, "pbm": true, "pgm": true, "ppm": true}
 
 // canThumbnail is WeKan's: a raster type, or a raster extension when there is
 // no type - here only the formats Weddy reads.
@@ -210,6 +211,8 @@ func makeThumbnail(r io.Reader) ([]byte, string, error) {
 		src, err = decodeThumbnailIcon(data)
 	} else if bytes.HasPrefix(data, []byte("qoif")) {
 		src, err = decodeThumbnailQOI(data)
+	} else if isThumbnailNetpbm(data) {
+		src, err = decodeThumbnailNetpbm(data)
 	} else {
 		cfg, _, configErr := image.DecodeConfig(bytes.NewReader(data))
 		if configErr != nil || cfg.Width <= 0 || cfg.Height <= 0 || int64(cfg.Width)*int64(cfg.Height) > thumbnailMaxPixels {
