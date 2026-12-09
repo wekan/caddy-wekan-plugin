@@ -2083,5 +2083,6 @@
   "card-kind-none": "Adaty kart",
   "showSum-field-on-list": "Sanawyň başynda meýdanlaryň jemini görkeziň",
   "sum-of-number-fields": "Sanawyň ýokarsynda görkezilýän san görnüşli sazlanan meýdançalaryň jemi",
-  "date-range-of-fields": "Sanawyň başynda görkezilmek üçin bellenen sene sazlanylýan meýdanlarynyň sene aralygy"
+  "date-range-of-fields": "Sanawyň başynda görkezilmek üçin bellenen sene sazlanylýan meýdanlarynyň sene aralygy",
+  "custom-field-currency-option": "Walýuta kody"
 }

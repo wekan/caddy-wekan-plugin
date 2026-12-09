@@ -14,6 +14,7 @@ import (
 	"context"
 	"encoding/json"
 	"net/http"
+	"slices"
 	"strings"
 	"time"
 
@@ -164,6 +165,13 @@ func (s *Server) methodUpdateCustomField(r *http.Request, u *User, args []json.R
 				return nil, accessDenied
 			}
 			out[k] = cleanImported(settings, "")
+		case k == "settings.currencyCode":
+			code, ok := v.(string)
+			if !ok || f["type"] != "currency" || set["settings"] != nil || set["type"] != nil ||
+				!slices.ContainsFunc(customFieldCurrencies, func(choice customFieldCurrency) bool { return choice.Code == code }) {
+				return nil, accessDenied
+			}
+			out[k] = code
 		case k == "cardKinds":
 			kinds, ok := v.([]any)
 			if !ok {
@@ -208,6 +216,14 @@ func (s *Server) methodUpdateCustomField(r *http.Request, u *User, args []json.R
 	filter := bson.M{"_id": eq(id), "boardIds": bson.M{"$eq": f["boardIds"]}, "adminOnly": bson.M{"$ne": true}}
 	if f["adminOnly"] == true {
 		filter["adminOnly"] = true
+	}
+	if code, changesCurrency := out["settings.currencyCode"]; changesCurrency {
+		filter["type"] = "currency"
+		if settings, exists := f["settings"]; exists && settings == nil {
+			filter["settings"] = nil
+			delete(out, "settings.currencyCode")
+			out["settings"] = bson.M{"currencyCode": code}
+		}
 	}
 	res, err := s.db.Collection("customFields").UpdateOne(ctx, filter, bson.M{"$set": out})
 	if err != nil {

@@ -25,6 +25,29 @@ import (
 // hamburger every field of the board, ticked when it is on this card.
 // Writes go through setCardCustomField, the methods' own core.
 
+type customFieldCurrency struct{ Code, Name string }
+
+// The currency choices used by WeKan's custom field settings.
+var customFieldCurrencies = []customFieldCurrency{
+	{"USD", "US Dollar"}, {"EUR", "Euro"}, {"JPY", "Yen"}, {"GBP", "Pound Sterling"},
+	{"AUD", "Australian Dollar"}, {"CAD", "Canadian Dollar"}, {"CHF", "Swiss Franc"},
+	{"CNY", "Yuan Renminbi"}, {"HKD", "Hong Kong Dollar"}, {"NZD", "New Zealand Dollar"},
+}
+
+func customFieldCurrencyChoices(current string) []cardFieldItem {
+	choices := make([]cardFieldItem, 0, len(customFieldCurrencies)+1)
+	found := false
+	for _, currency := range customFieldCurrencies {
+		selected := currency.Code == current
+		found = found || selected
+		choices = append(choices, cardFieldItem{ID: currency.Code, Name: currency.Code + " - " + currency.Name, Selected: selected})
+	}
+	if !found {
+		choices = append([]cardFieldItem{{ID: current, Name: current, Selected: true}}, choices...)
+	}
+	return choices
+}
+
 type cardFieldItem struct {
 	ID, Name string
 	Selected bool
@@ -48,6 +71,7 @@ type cardFieldRow struct {
 	AddToNewCards, AddToAllCards                       bool
 	ShowListTotal                                      bool
 	StoryOnly, TaskOnly                                bool
+	CurrencyChoices                                    []cardFieldItem
 	PickerIndex                                        int
 }
 
@@ -334,6 +358,9 @@ func (s *Server) cardCustomFields(ctx context.Context, b *Board, u *User, raw bs
 			}
 			row.DefinitionDeletable = row.DefinitionEditable && b.Writable(u, "write", nil) && (!row.ReadOnly || row.AccessEditable || u.IsAdmin)
 			row.ShowListTotal = d["showSumAtTopOfList"] == true
+			if typ == "currency" {
+				row.CurrencyChoices = customFieldCurrencyChoices(docString(asM(d["settings"]), "currencyCode"))
+			}
 			row.PickerIndex = i
 			row.AddToNewCards = d["automaticallyOnCard"] == true
 			row.AddToAllCards = d["alwaysOnCard"] == true

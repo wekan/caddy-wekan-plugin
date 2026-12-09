@@ -2083,5 +2083,6 @@
   "card-kind-none": "Gewoane kaart",
   "showSum-field-on-list": "Toan som fan fjilden boppe oan list",
   "sum-of-number-fields": "Som fan numerike oanpaste fjilden dy't boppe oan de list werjûn wurde",
-  "date-range-of-fields": "Datumberik fan datum-oanpaste fjilden markearre om boppe oan de list te sjen"
+  "date-range-of-fields": "Datumberik fan datum-oanpaste fjilden markearre om boppe oan de list te sjen",
+  "custom-field-currency-option": "Faluta Code"
 }

@@ -2083,5 +2083,6 @@
   "card-kind-none": "Tarxeta normal",
   "showSum-field-on-list": "Mostra la suma de camps a la part superior de la llista",
   "sum-of-number-fields": "Suma de los campos numbéricos personalizaos amosaos enriba la llista",
-  "date-range-of-fields": "Rangu de feches de los campos personalizaos de tipu fecha marcaos pa amosase enriba de la llista"
+  "date-range-of-fields": "Rangu de feches de los campos personalizaos de tipu fecha marcaos pa amosase enriba de la llista",
+  "custom-field-currency-option": "Código de moneda"
 }

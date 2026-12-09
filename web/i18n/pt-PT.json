@@ -2083,5 +2083,6 @@
   "card-kind-none": "Cartão comum",
   "showSum-field-on-list": "Mostrar soma dos campos no topo da lista",
   "sum-of-number-fields": "Soma dos campos numéricos personalizados exibidos no topo da lista",
-  "date-range-of-fields": "Intervalo de datas dos campos personalizados do tipo data marcados para serem mostrados no topo da lista"
+  "date-range-of-fields": "Intervalo de datas dos campos personalizados do tipo data marcados para serem mostrados no topo da lista",
+  "custom-field-currency-option": "Código de Moeda"
 }

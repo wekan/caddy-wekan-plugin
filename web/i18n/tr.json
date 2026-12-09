@@ -2083,5 +2083,6 @@
   "card-kind-none": "Sıradan kart",
   "showSum-field-on-list": "Toplan alan sayısını listenin üstünde göster",
   "sum-of-number-fields": "Listenin üst kısmında gösterilen sayısal özel alanların toplamı",
-  "date-range-of-fields": "Listenin üstünde gösterilmek üzere işaretlenmiş tarih türündeki özel alanların tarih aralığı"
+  "date-range-of-fields": "Listenin üstünde gösterilmek üzere işaretlenmiş tarih türündeki özel alanların tarih aralığı",
+  "custom-field-currency-option": "Para birimi kodu"
 }

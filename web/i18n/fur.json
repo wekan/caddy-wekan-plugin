@@ -2083,5 +2083,6 @@
   "card-kind-none": "Cjarte ordenarie",
   "showSum-field-on-list": "Mostre la somma dai campi in cima alla lista",
   "sum-of-number-fields": "Sume dai cjamps numerics personalizâts mostrâts in cime ae liste",
-  "date-range-of-fields": "Interval di date dai cjamps personalizâts date segnâts par mostrâ insomp de liste"
+  "date-range-of-fields": "Interval di date dai cjamps personalizâts date segnâts par mostrâ insomp de liste",
+  "custom-field-currency-option": "Codiç de monede"
 }

@@ -2083,5 +2083,6 @@
   "card-kind-none": "Kadi vakatabakidua",
   "showSum-field-on-list": "Vakaraitaka na isoqoni ni vanua ena ulu ni lisi",
   "sum-of-number-fields": "Isogo ni yavu ni wili tabulewa e vakaraitaki ena delana ni lisi",
-  "date-range-of-fields": "Gauna ni yasana ni siga vakatabatabaki me vakaraitaki ena ulu ni ivakaro"
+  "date-range-of-fields": "Gauna ni yasana ni siga vakatabatabaki me vakaraitaki ena ulu ni ivakaro",
+  "custom-field-currency-option": "Kode ni iLavo"
 }

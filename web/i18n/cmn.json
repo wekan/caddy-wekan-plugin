@@ -2083,5 +2083,6 @@
   "card-kind-none": "普通卡片",
   "showSum-field-on-list": "在列表顶部显示字段总和",
   "sum-of-number-fields": "在清单顶部显示的数字自定义字段的总和",
-  "date-range-of-fields": "标记为在列表顶部显示的日期类型自定义字段的日期范围"
+  "date-range-of-fields": "标记为在列表顶部显示的日期类型自定义字段的日期范围",
+  "custom-field-currency-option": "货币代码"
 }

@@ -2083,5 +2083,6 @@
   "card-kind-none": "Scheda normałe",
   "showSum-field-on-list": "Mostra la soma dei campi in cima a la lista",
   "sum-of-number-fields": "Soma dei canpi personalizà numèrici segnà da mostrar in sima a la lista",
-  "date-range-of-fields": "Intervalo de date dei canpi personalizà de data segnà da mostrar in sima a la lista"
+  "date-range-of-fields": "Intervalo de date dei canpi personalizà de data segnà da mostrar in sima a la lista",
+  "custom-field-currency-option": "Còdexe de ła mòneda"
 }

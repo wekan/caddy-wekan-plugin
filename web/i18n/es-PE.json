@@ -2083,5 +2083,6 @@
   "card-kind-none": "Tarjeta normal",
   "showSum-field-on-list": "Mostrar la suma de los campos en la parte superior de la lista",
   "sum-of-number-fields": "Suma de los campos numéricos personalizados mostrados en la parte superior de la lista",
-  "date-range-of-fields": "Rango de fechas de los campos personalizados de tipo fecha marcados para mostrarse en la parte superior de la lista"
+  "date-range-of-fields": "Rango de fechas de los campos personalizados de tipo fecha marcados para mostrarse en la parte superior de la lista",
+  "custom-field-currency-option": "Código de divisa"
 }

@@ -2083,5 +2083,6 @@
   "card-kind-none": "Kat òdinè",
   "showSum-field-on-list": "Montre total chan yo anlè lis la",
   "sum-of-number-fields": "Sòm valè chan pèsonalize nimerik ki make pou parèt anlè lis la",
-  "date-range-of-fields": "Ranje dat pou chan pèsonalize dat ki make pou parèt anlè lis la"
+  "date-range-of-fields": "Ranje dat pou chan pèsonalize dat ki make pou parèt anlè lis la",
+  "custom-field-currency-option": "Kòd lajan"
 }

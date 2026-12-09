@@ -2083,5 +2083,6 @@
   "card-kind-none": "Parasta kartiņa",
   "showSum-field-on-list": "Rādīt lauku summu saraksta augšdaļā",
   "sum-of-number-fields": "Skaitlisko pielāgoto lauku summa, kas tiek rādīta saraksta augšpusē",
-  "date-range-of-fields": "Saraksta augšpusē rādāmo datuma tipa pielāgoto lauku datumu diapazons"
+  "date-range-of-fields": "Saraksta augšpusē rādāmo datuma tipa pielāgoto lauku datumu diapazons",
+  "custom-field-currency-option": "Valūtas kods"
 }

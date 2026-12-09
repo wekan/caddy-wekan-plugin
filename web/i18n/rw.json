@@ -2083,5 +2083,6 @@
   "card-kind-none": "Ikarita isanzwe",
   "showSum-field-on-list": "Erekana igiteranyo cy'imirima hejuru y'urutonde",
   "sum-of-number-fields": "Igiteranyo cy'imyanya y'imibare yihariye igaragazwa hejuru y'urutonde",
-  "date-range-of-fields": "Igihe cy'itariki cy'imyanya yihariye y'itariki yashyizweho ikimenyetso ngo igaragazwe hejuru y'urutonde"
+  "date-range-of-fields": "Igihe cy'itariki cy'imyanya yihariye y'itariki yashyizweho ikimenyetso ngo igaragazwe hejuru y'urutonde",
+  "custom-field-currency-option": "Kode y'Ifaranga"
 }

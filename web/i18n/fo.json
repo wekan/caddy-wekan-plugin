@@ -2083,5 +2083,6 @@
   "card-kind-none": "Vanligt kort",
   "showSum-field-on-list": "Vís økissamlagið ovast í listanum",
   "sum-of-number-fields": "Summa av talkendum sernøktum feltum, sum vísast ovast á listanum",
-  "date-range-of-fields": "Dagfestingarmanagement av serligum dagfestingarfeltum, ið eru merkt at vísast ovast í listanum"
+  "date-range-of-fields": "Dagfestingarmanagement av serligum dagfestingarfeltum, ið eru merkt at vísast ovast í listanum",
+  "custom-field-currency-option": "Gjaldoyrakota"
 }

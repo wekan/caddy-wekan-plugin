@@ -2083,5 +2083,6 @@
   "card-kind-none": "Ekaadi eya bulijjo",
   "showSum-field-on-list": "Laga sum lya nnimiro ku waggulu lya lukalala",
   "sum-of-number-fields": "Omugabi gw'ebifo by'ennamba ebyekozesebwa ebiraga waggulu w'olukalala",
-  "date-range-of-fields": "Ebbanga ly'ennaku ku bifo eby'ennaku ebyalondebwa okulabika waggulu w'olukalala"
+  "date-range-of-fields": "Ebbanga ly'ennaku ku bifo eby'ennaku ebyalondebwa okulabika waggulu w'olukalala",
+  "custom-field-currency-option": "Koodi y'ensimbi"
 }

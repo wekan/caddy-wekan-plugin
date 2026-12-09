@@ -2083,5 +2083,6 @@
   "card-kind-none": "Karatra tsotra",
   "showSum-field-on-list": "Asehoy eo an-tampon'ny lisitra ny fitambaran'ny saha",
   "sum-of-number-fields": "Fitambaran’ny sanda ao amin’ny saha manokana isa voamarika haseho eo ambonin’ny lisitra",
-  "date-range-of-fields": "Fe-potoana amin'ny saha manokana momba ny daty voamarika mba haseho eo ambonin'ny lisitra"
+  "date-range-of-fields": "Fe-potoana amin'ny saha manokana momba ny daty voamarika mba haseho eo ambonin'ny lisitra",
+  "custom-field-currency-option": "Kaodin'ny vola"
 }

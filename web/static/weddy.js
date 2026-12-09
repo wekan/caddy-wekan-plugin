@@ -2403,6 +2403,10 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
       changes.cardKinds = kinds.filter(function (kind) { return kind.checked; })
         .map(function (kind) { return kind.dataset.cardKind; });
     }
+    var currency = form.querySelector('.js-field-currency');
+    if (currency && !currency.options[currency.selectedIndex].defaultSelected) {
+      changes['settings.currencyCode'] = currency.value;
+    }
     if (!Object.keys(changes).length) {
       openPopOver('card-custom-fields');
       return;

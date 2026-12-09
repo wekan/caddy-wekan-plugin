@@ -2083,5 +2083,6 @@
   "card-kind-none": "Adi kart",
   "showSum-field-on-list": "Siyahının yuxarısında sahələrin cəmini göstərin",
   "sum-of-number-fields": "Siyahının yuxarısında göstərilən ədədi xüsusi sahələrin cəmi",
-  "date-range-of-fields": "Siyahının yuxarısında göstərilməsi üçün işarələnmiş tarix xüsusi sahələrinin tarix aralığı"
+  "date-range-of-fields": "Siyahının yuxarısında göstərilməsi üçün işarələnmiş tarix xüsusi sahələrinin tarix aralığı",
+  "custom-field-currency-option": "Valyuta kodu"
 }

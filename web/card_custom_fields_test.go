@@ -231,6 +231,29 @@ func TestCardDetailsCustomFields(t *testing.T) {
 		}
 	}
 	setDateSummary("false")
+	setCurrency := func(field, code string) int {
+		t.Helper()
+		status, _ := methodCall(t, w, ann, "/customFields/update",
+			`[{"_id":"`+field+`"},{"$set":{"settings.currencyCode":"`+code+`"}}]`)
+		return status
+	}
+	_, _ = w.db.Collection("customFields").UpdateOne(ctx, bson.M{"_id": "fcur"},
+		bson.M{"$set": bson.M{"settings.extra": "keep"}})
+	if setCurrency("fnum", "USD") != http.StatusBadRequest || setCurrency("fcur", "bogus") != http.StatusBadRequest {
+		t.Error("currency code writes must validate the field type and the selected code")
+	}
+	if code := setCurrency("fcur", "JPY"); code != http.StatusOK {
+		t.Fatalf("change currency: %d", code)
+	}
+	_, currencyPage := get(t, ann, cardURL)
+	if !strings.Contains(currencyPage, `value="JPY" selected`) || !strings.Contains(currencyPage, "123.45 JPY") {
+		t.Error("the currency picker and saved amount should show the new currency")
+	}
+	var currencyDefinition bson.M
+	if err := w.db.Collection("customFields").FindOne(ctx, bson.M{"_id": "fcur"}).Decode(&currencyDefinition); err != nil ||
+		nestedField(currencyDefinition, "settings", "extra") != "keep" || value("fcur") != 123.45 {
+		t.Errorf("currency change must preserve other settings and the amount: %v", err)
+	}
 	// Negatives.
 	if code := post(ann, "fdrop", url.Values{"value": {"huge"}}); code != http.StatusBadRequest || value("fdrop") != "big" {
 		t.Errorf("negative: not one of the items: %d", code)

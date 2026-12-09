@@ -2083,5 +2083,6 @@
   "card-kind-none": "Fitxa ordinària",
   "showSum-field-on-list": "Mostra la suma de camps a la part superior de la llista",
   "sum-of-number-fields": "Suma dels camps numèrics personalitzats mostrats a la part superior de la llista",
-  "date-range-of-fields": "Interval de dates dels camps personalitzats de tipus data marcats per mostrar a la part superior de la llista"
+  "date-range-of-fields": "Interval de dates dels camps personalitzats de tipus data marcats per mostrar a la part superior de la llista",
+  "custom-field-currency-option": "Codi de moneda"
 }

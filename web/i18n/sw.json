@@ -2083,5 +2083,6 @@
   "card-kind-none": "Kadi ya kawaida",
   "showSum-field-on-list": "Onyesha jumla ya sehemu juu ya orodha",
   "sum-of-number-fields": "Jumla ya sehemu maalum za nambari zinazoonyeshwa juu ya orodha",
-  "date-range-of-fields": "Wigo wa tarehe za sehemu maalum za aina ya tarehe zilizowekwa alama kuonyeshwa juu ya orodha"
+  "date-range-of-fields": "Wigo wa tarehe za sehemu maalum za aina ya tarehe zilizowekwa alama kuonyeshwa juu ya orodha",
+  "custom-field-currency-option": "Msimbo wa Sarafu"
 }

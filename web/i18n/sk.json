@@ -2083,5 +2083,6 @@
   "card-kind-none": "Bežná karta",
   "showSum-field-on-list": "Zobraziť súčet polí navrchu zoznamu",
   "sum-of-number-fields": "Súčet číselných vlastných polí zobrazených navrchu zoznamu",
-  "date-range-of-fields": "Rozsah dátumov vlastných polí typu dátum označených na zobrazenie v hornej časti zoznamu"
+  "date-range-of-fields": "Rozsah dátumov vlastných polí typu dátum označených na zobrazenie v hornej časti zoznamu",
+  "custom-field-currency-option": "Kód meny"
 }

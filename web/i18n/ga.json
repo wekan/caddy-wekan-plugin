@@ -2083,5 +2083,6 @@
   "card-kind-none": "Gnáthchárta",
   "showSum-field-on-list": "Taispeáin suim réimsí ag barr an liosta",
   "sum-of-number-fields": "Suim luachanna na réimsí uimhriúla saincheaptha atá marcáilte le taispeáint ag barr an liosta",
-  "date-range-of-fields": "Raon dátaí de na réimsí saincheaptha de chineál dáta atá marcáilte le taispeáint ag barr an liosta"
+  "date-range-of-fields": "Raon dátaí de na réimsí saincheaptha de chineál dáta atá marcáilte le taispeáint ag barr an liosta",
+  "custom-field-currency-option": "Cód Airgeadra"
 }

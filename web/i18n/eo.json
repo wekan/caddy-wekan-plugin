@@ -2083,5 +2083,6 @@
   "card-kind-none": "Ordinara karto",
   "showSum-field-on-list": "Montri sumon de kampoj supre de listo",
   "sum-of-number-fields": "Sumo de la numeraj propraj kampoj montrataj supre de la listo",
-  "date-range-of-fields": "Data intervalo de propraj kampoj de tipo dato markitaj por montriĝi supre de la listo"
+  "date-range-of-fields": "Data intervalo de propraj kampoj de tipo dato markitaj por montriĝi supre de la listo",
+  "custom-field-currency-option": "Valuta kodo"
 }

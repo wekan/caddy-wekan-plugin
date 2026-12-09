@@ -2083,5 +2083,6 @@
   "card-kind-none": "Karchi ordinario",
   "showSum-field-on-list": "Mustra e suma di e campos den e parte superior di e lista",
   "sum-of-number-fields": "Suma di e kamponan numériko personalisá ku ta wòrdu mustra riba lista",
-  "date-range-of-fields": "Rango di fecha di kamponan personalisá di fecha marká pa mustra na parti ariba di lista"
+  "date-range-of-fields": "Rango di fecha di kamponan personalisá di fecha marká pa mustra na parti ariba di lista",
+  "custom-field-currency-option": "Código di moneda"
 }

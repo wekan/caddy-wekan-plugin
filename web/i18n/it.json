@@ -2083,5 +2083,6 @@
   "card-kind-none": "Scheda ordinaria",
   "showSum-field-on-list": "Mostra la somma dei campi in cima alla lista",
   "sum-of-number-fields": "Somma dei campi personalizzati numerici mostrati in cima all'elenco",
-  "date-range-of-fields": "Intervallo di date dei campi personalizzati di tipo data contrassegnati per essere mostrati in cima all’elenco"
+  "date-range-of-fields": "Intervallo di date dei campi personalizzati di tipo data contrassegnati per essere mostrati in cima all’elenco",
+  "custom-field-currency-option": "Codice Valuta"
 }

@@ -2083,5 +2083,6 @@
   "card-kind-none": "Tavaline kaart",
   "showSum-field-on-list": "Näita väljade summat nimekirja ülaosas",
   "sum-of-number-fields": "Loendi ülaosas kuvatavate arvuliste kohandatud väljade summa",
-  "date-range-of-fields": "Loendi ülaosas kuvamiseks märgitud kuupäevatüüpi kohandatud väljade kuupäevavahemik"
+  "date-range-of-fields": "Loendi ülaosas kuvamiseks märgitud kuupäevatüüpi kohandatud väljade kuupäevavahemik",
+  "custom-field-currency-option": "Valuuta kood"
 }

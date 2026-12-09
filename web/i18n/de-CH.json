@@ -2088,5 +2088,6 @@
   "card-kind-none": "Gewöhnliche Karte",
   "showSum-field-on-list": "Zeige Summe der Felder oben in der Liste",
   "sum-of-number-fields": "Summe der numerischen benutzerdefinierten Felder, die oben in der Liste angezeigt werden",
-  "date-range-of-fields": "Datumsbereich der Datum-Benutzerdefinierten Felder, die oben in der Liste angezeigt werden sollen"
+  "date-range-of-fields": "Datumsbereich der Datum-Benutzerdefinierten Felder, die oben in der Liste angezeigt werden sollen",
+  "custom-field-currency-option": "Währungszeichen"
 }

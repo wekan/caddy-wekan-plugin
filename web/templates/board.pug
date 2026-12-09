@@ -1000,6 +1000,15 @@
                 label
                   | {{t $.L "name"}}
                   input(type="text", name="name", value="{{.Name}}", maxlength="200", required)
+                if .CurrencyChoices
+                  label
+                    | {{t $.L "custom-field-currency-option"}}
+                    select.js-field-currency
+                      each currency in .CurrencyChoices
+                        if .Selected
+                          option(value="{{.ID}}", selected) {{.Name}}
+                        else
+                          option(value="{{.ID}}") {{.Name}}
                 label
                   if .ShowOnMinicard
                     input(type="checkbox", name="showOnCard", checked)

@@ -2083,5 +2083,6 @@
   "card-kind-none": "Kartu biasa",
   "showSum-field-on-list": "Tampilkan jumlah nilai kolom di bagian atas daftar",
   "sum-of-number-fields": "Jumlah bidang khusus numerik yang ditampilkan di bagian atas daftar",
-  "date-range-of-fields": "Rentang tanggal bidang khusus bertipe tanggal yang ditandai untuk ditampilkan di bagian atas daftar"
+  "date-range-of-fields": "Rentang tanggal bidang khusus bertipe tanggal yang ditandai untuk ditampilkan di bagian atas daftar",
+  "custom-field-currency-option": "Kode Mata Uang"
 }

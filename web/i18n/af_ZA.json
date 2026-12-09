@@ -2083,5 +2083,6 @@
   "card-kind-none": "Gewone kaart",
   "showSum-field-on-list": "Wys som van velde boaan lys",
   "sum-of-number-fields": "Som van numeriese pasgemaakte velde wat bo-aan die lys gewys word",
-  "date-range-of-fields": "Datumreeks van datum-aangepaste velde gemerk om bo-aan die lys te wys"
+  "date-range-of-fields": "Datumreeks van datum-aangepaste velde gemerk om bo-aan die lys te wys",
+  "custom-field-currency-option": "Geldeenheid kode"
 }

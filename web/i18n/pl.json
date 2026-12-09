@@ -2083,5 +2083,6 @@
   "card-kind-none": "Zwykła karta",
   "showSum-field-on-list": "Pokaż sumę pól na górze listy",
   "sum-of-number-fields": "Suma liczbowych pól niestandardowych wyświetlanych na górze listy",
-  "date-range-of-fields": "Zakres dat niestandardowych pól typu data oznaczonych do wyświetlania na górze listy"
+  "date-range-of-fields": "Zakres dat niestandardowych pól typu data oznaczonych do wyświetlania na górze listy",
+  "custom-field-currency-option": "Kod waluty"
 }

@@ -2083,5 +2083,6 @@
   "card-kind-none": "Vanligt kort",
   "showSum-field-on-list": "Visa summan av alla fält i toppen av listan",
   "sum-of-number-fields": "Summan av numeriska anpassade fält som visas överst i listan",
-  "date-range-of-fields": "Datumintervall för anpassade datumfält markerade att visas överst i listan"
+  "date-range-of-fields": "Datumintervall för anpassade datumfält markerade att visas överst i listan",
+  "custom-field-currency-option": "Valutakod"
 }

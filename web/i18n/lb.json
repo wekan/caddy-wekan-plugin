@@ -2083,5 +2083,6 @@
   "card-kind-none": "Normal Kaart",
   "showSum-field-on-list": "Zeige Summe den Felder oben in den Lëscht",
   "sum-of-number-fields": "Zomm vun de numerëschen ugepassten Felder, déi uewe op der Lëscht ugewise ginn",
-  "date-range-of-fields": "Datumsberäich vun de Datumfelder déi markéiert sinn fir uewe bei der Lëscht ugewisen ze ginn"
+  "date-range-of-fields": "Datumsberäich vun de Datumfelder déi markéiert sinn fir uewe bei der Lëscht ugewisen ze ginn",
+  "custom-field-currency-option": "Währungscode"
 }

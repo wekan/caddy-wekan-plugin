@@ -2083,5 +2083,6 @@
   "card-kind-none": "Ikarata isanzwe",
   "showSum-field-on-list": "Erekana igiteranyo c'imirima hejuru y'urutonde",
   "sum-of-number-fields": "Igiteranyo c'ibipimo vy'imibare zihariye zerekanwa hejuru y'urutonde",
-  "date-range-of-fields": "Igihe c'imirwi y'itariki yagenywe kugira ngo yerekanwe hejuru y'urutonde"
+  "date-range-of-fields": "Igihe c'imirwi y'itariki yagenywe kugira ngo yerekanwe hejuru y'urutonde",
+  "custom-field-currency-option": "Kode y'amafaranga"
 }

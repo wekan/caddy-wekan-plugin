@@ -2083,5 +2083,6 @@
   "card-kind-none": "Ordinary card",
   "showSum-field-on-list": "Show sum of fields at top of list",
   "sum-of-number-fields": "Sum of number custom fields marked to show at top of list",
-  "date-range-of-fields": "Date range of date custom fields marked to show at top of list"
+  "date-range-of-fields": "Date range of date custom fields marked to show at top of list",
+  "custom-field-currency-option": "Currency Code"
 }

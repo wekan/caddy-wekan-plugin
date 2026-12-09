@@ -2083,5 +2083,6 @@
   "card-kind-none": "Gewone kaart",
   "showSum-field-on-list": "Toon totaal van velden bovenaan lijst",
   "sum-of-number-fields": "Som van de numerieke maatwerkvelden die bovenaan de lijst getoond worden",
-  "date-range-of-fields": "Datumbereik van de datum-maatwerkvelden die bovenaan de lijst getoond worden"
+  "date-range-of-fields": "Datumbereik van de datum-maatwerkvelden die bovenaan de lijst getoond worden",
+  "custom-field-currency-option": "Valuta Teken"
 }

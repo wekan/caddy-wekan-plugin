@@ -2083,5 +2083,6 @@
   "card-kind-none": "ልሙድ ካርድ",
   "showSum-field-on-list": "ድምር ዓውድታት ኣብ ላዕሊ ዝርዝር ኣርኢ",
   "sum-of-number-fields": "ድምር ናይቲ ኣብ ላዕሊ ዝርዝር ዚርአዩ ቁጽራዊ ፍሉያት ሜዳታት",
-  "date-range-of-fields": "ኣብ ላዕሊ ዝርዝር ንምርኣይ እተመልከተ ናይ ዕለት ጭቡጥ ሜዳታት ናይ ዕለት ደረጃ"
+  "date-range-of-fields": "ኣብ ላዕሊ ዝርዝር ንምርኣይ እተመልከተ ናይ ዕለት ጭቡጥ ሜዳታት ናይ ዕለት ደረጃ",
+  "custom-field-currency-option": "ኮድ ባጤራ"
 }

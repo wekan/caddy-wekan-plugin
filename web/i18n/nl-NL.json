@@ -2083,5 +2083,6 @@
   "card-kind-none": "Gewone kaart",
   "showSum-field-on-list": "Toon totaal van velden bovenaan lijst",
   "sum-of-number-fields": "Som van numerieke aangepaste velden die bovenaan de lijst worden weergegeven",
-  "date-range-of-fields": "Datumbereik van aangepaste velden van het type datum die zijn gemarkeerd om boven aan de lijst te worden weergegeven"
+  "date-range-of-fields": "Datumbereik van aangepaste velden van het type datum die zijn gemarkeerd om boven aan de lijst te worden weergegeven",
+  "custom-field-currency-option": "Valuta Teken"
 }

@@ -2083,5 +2083,6 @@
   "card-kind-none": "Kaart cadjin",
   "showSum-field-on-list": "Taishbyn sym magheryn er mullagh y rolley",
   "sum-of-number-fields": "Suim ny magheryn earrooagh sonraigit yeeit ec baare y rolley",
-  "date-range-of-fields": "Reamys date ny magh sonrail date ta cowragh dy hoilshaghey ec baare yn rolley"
+  "date-range-of-fields": "Reamys date ny magh sonrail date ta cowragh dy hoilshaghey ec baare yn rolley",
+  "custom-field-currency-option": "Coad argid"
 }

@@ -2083,5 +2083,6 @@
   "card-kind-none": "Venjulegt spjald",
   "showSum-field-on-list": "Sýna summu reita efst á lista",
   "sum-of-number-fields": "Summa talnasérsviða sem birt eru efst á listanum",
-  "date-range-of-fields": "Dagsetningarbil sérsniðinna dagsetningarreita sem eru merktir til að birtast efst á listanum"
+  "date-range-of-fields": "Dagsetningarbil sérsniðinna dagsetningarreita sem eru merktir til að birtast efst á listanum",
+  "custom-field-currency-option": "Gjaldmiðilskóði"
 }

@@ -2083,5 +2083,6 @@
   "card-kind-none": "Kadhi rakajairika",
   "showSum-field-on-list": "Ratidza huwandu hwese hweminda pamusoro perondedzero",
   "sum-of-number-fields": "Wongororo yemipata yenhamba yakagadzirwa inoratidzwa pamusoro perondedzero",
-  "date-range-of-fields": "Nguva yemazuva yeminda yakagadziridzwa yezuva yakanangwa kuti iratidzwe pamusoro pelisiti"
+  "date-range-of-fields": "Nguva yemazuva yeminda yakagadziridzwa yezuva yakanangwa kuti iratidzwe pamusoro pelisiti",
+  "custom-field-currency-option": "Kodhi yemari"
 }
