@@ -190,14 +190,18 @@ func TestCardDetailsCustomFields(t *testing.T) {
 		`[{"_id":"fnum"},{"$set":{"showSumAtTopOfList":true}}]`); code != http.StatusOK {
 		t.Fatalf("enable numeric total: %d %v", code, answer)
 	}
+	_, _ = w.s.AddCard(ctx, b, u, l.ID, sw.ID, "No numeric value")
+	low, _ := w.s.AddCard(ctx, b, u, l.ID, sw.ID, "Low numeric value")
+	_, _ = w.db.Collection("cards").UpdateOne(ctx, bson.M{"_id": low.ID},
+		bson.M{"$set": bson.M{"customFields": bson.A{bson.M{"_id": "fnum", "value": -2}}}})
 	_, total := get(t, ann, cardURL)
-	if !strings.Contains(total, `name="showSumAtTopOfList" checked`) || !strings.Contains(total, "∑ 3.5") {
+	if !strings.Contains(total, `name="showSumAtTopOfList" checked`) || !strings.Contains(total, "∑ 1.5") || !strings.Contains(total, "(-2–3.5, 2/3)") {
 		t.Error("picker must show the saved flag and the header must show the sum")
 	}
 	if code := setKinds(`["story"]`); code != http.StatusOK {
 		t.Fatalf("scope total to Story: %d", code)
 	}
-	if _, total := get(t, ann, cardURL); !strings.Contains(total, "∑ 0") || strings.Contains(total, "∑ 3.5") {
+	if _, total := get(t, ann, cardURL); !strings.Contains(total, "∑ 0") || strings.Contains(total, "(-2–3.5, 2/3)") {
 		t.Error("total must ignore values on cards of another kind")
 	}
 	if code := setKinds(`[]`); code != http.StatusOK {

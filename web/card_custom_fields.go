@@ -99,6 +99,25 @@ func fieldAppliesToCardKind(def bson.M, kind string) bool {
 	return len(kinds) == 0 || slices.Contains(stringsOf(kinds), kind)
 }
 
+type numericFieldSummary struct {
+	sum, min, max float64
+	count         int
+}
+
+func (summary *numericFieldSummary) merge(other numericFieldSummary) {
+	if other.count == 0 {
+		return
+	}
+	if summary.count == 0 {
+		summary.min, summary.max = other.min, other.max
+	} else {
+		summary.min = min(summary.min, other.min)
+		summary.max = max(summary.max, other.max)
+	}
+	summary.count += other.count
+	summary.sum += other.sum
+}
+
 // Board cards are grouped into list rows before applying display filters.
 func (s *Server) annotateListFieldTotals(ctx context.Context, b *Board, viewer *User, lanes []lane) {
 	definitions := map[string]bson.M{}
@@ -117,7 +136,7 @@ func (s *Server) annotateListFieldTotals(ctx context.Context, b *Board, viewer *
 		return
 	}
 	defer cur.Close(ctx)
-	sums := map[string]float64{}
+	summaries := map[string]numericFieldSummary{}
 	for cur.Next(ctx) {
 		var raw bson.M
 		if cur.Decode(&raw) != nil {
@@ -125,6 +144,7 @@ func (s *Server) annotateListFieldTotals(ctx context.Context, b *Board, viewer *
 		}
 		fields, _ := raw["customFields"].(bson.A)
 		seen := map[string]bool{}
+		var summary numericFieldSummary
 		for _, field := range fields {
 			id, _ := nestedField(field, "_id").(string)
 			def, show := definitions[id]
@@ -135,9 +155,10 @@ func (s *Server) annotateListFieldTotals(ctx context.Context, b *Board, viewer *
 			value := formatFieldNumber(nestedField(field, "value"))
 			n, err := strconv.ParseFloat(strings.Replace(strings.TrimSpace(value), ",", ".", 1), 64)
 			if err == nil && !math.IsNaN(n) && !math.IsInf(n, 0) {
-				sums[docString(raw, "_id")] += n
+				summary.merge(numericFieldSummary{sum: n, min: n, max: n, count: 1})
 			}
 		}
+		summaries[docString(raw, "_id")] = summary
 	}
 	if cur.Err() != nil {
 		return
@@ -146,14 +167,26 @@ func (s *Server) annotateListFieldTotals(ctx context.Context, b *Board, viewer *
 	for _, lane := range lanes {
 		for i := range lane.Lists {
 			list := &lane.Lists[i]
-			total := 0.0
+			var summary numericFieldSummary
+			cardCount := 0
 			for _, card := range list.Cards {
-				if !restricted || slices.Contains(card.Assignees, viewer.ID) {
-					total += sums[card.ID]
+				if restricted && !slices.Contains(card.Assignees, viewer.ID) {
+					continue
+				}
+				cardCount++
+				entry := summaries[card.ID]
+				if entry.count > 0 {
+					entry.count = 1
+					summary.merge(entry)
 				}
 			}
-			if !math.IsInf(total, 0) && !math.IsNaN(total) {
-				list.NumericFieldTotal = strconv.FormatFloat(total, 'f', -1, 64)
+			if !math.IsInf(summary.sum, 0) && !math.IsNaN(summary.sum) {
+				list.NumericFieldTotal = strconv.FormatFloat(summary.sum, 'f', -1, 64)
+			}
+			if summary.count > 0 {
+				list.NumericFieldStats = " (" + strconv.FormatFloat(summary.min, 'f', -1, 64) + "–" +
+					strconv.FormatFloat(summary.max, 'f', -1, 64) + ", " + strconv.Itoa(summary.count) + "/" +
+					strconv.Itoa(cardCount) + ")"
 			}
 		}
 	}

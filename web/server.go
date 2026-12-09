@@ -857,12 +857,12 @@ type lane struct {
 
 type laneList struct {
 	List
-	Lane              string // the swimlane this list is shown in
-	NumericFieldTotal string
-	Cards             []Card
-	Collapsed         bool // folded by this user, in this swimlane (#6712)
-	CanAdd            bool // this user may add a card here: the list's rule, else the board's (#4527)
-	Width             int  // drawn at this width in pixels, or the stylesheet's (resize.go)
+	Lane                                 string // the swimlane this list is shown in
+	NumericFieldTotal, NumericFieldStats string
+	Cards                                []Card
+	Collapsed                            bool // folded by this user, in this swimlane (#6712)
+	CanAdd                               bool // this user may add a card here: the list's rule, else the board's (#4527)
+	Width                                int  // drawn at this width in pixels, or the stylesheet's (resize.go)
 }
 
 func (l lane) ColorHex() string {
