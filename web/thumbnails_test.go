@@ -72,6 +72,44 @@ func TestJPEGThumbnailOrientation(t *testing.T) {
 	}
 }
 
+func pngIcon(t *testing.T, frames ...image.Image) []byte {
+	t.Helper()
+	header := make([]byte, 6+16*len(frames))
+	binary.LittleEndian.PutUint16(header[2:], 1)
+	binary.LittleEndian.PutUint16(header[4:], uint16(len(frames)))
+	var encoded bytes.Buffer
+	offset := len(header)
+	for i, frame := range frames {
+		length := encoded.Len()
+		if err := png.Encode(&encoded, frame); err != nil {
+			t.Fatal(err)
+		}
+		entry := header[6+16*i:]
+		entry[0], entry[1] = byte(frame.Bounds().Dx()), byte(frame.Bounds().Dy())
+		binary.LittleEndian.PutUint32(entry[8:], uint32(encoded.Len()-length))
+		binary.LittleEndian.PutUint32(entry[12:], uint32(offset+length))
+	}
+	return append(header, encoded.Bytes()...)
+}
+
+func TestPNGIconThumbnail(t *testing.T) {
+	icon := pngIcon(t, image.NewNRGBA(image.Rect(0, 0, 16, 16)), image.NewNRGBA(image.Rect(0, 0, 256, 64)))
+	data, mediaType, err := makeThumbnail(bytes.NewReader(icon))
+	if err != nil || mediaType != "image/png" {
+		t.Fatalf("ICO preview: %q, %v", mediaType, err)
+	}
+	cfg, err := png.DecodeConfig(bytes.NewReader(data))
+	if err != nil || cfg.Width != 256 || cfg.Height != 64 {
+		t.Fatalf("ICO frame dimensions: %+v, %v", cfg, err)
+	}
+	invalid := bytes.Clone(icon)
+	binary.LittleEndian.PutUint32(invalid[18:], ^uint32(0))
+	binary.LittleEndian.PutUint32(invalid[34:], ^uint32(0))
+	if _, _, err := makeThumbnail(bytes.NewReader(invalid)); err == nil {
+		t.Fatal("ICO with out-of-file frame offsets was accepted")
+	}
+}
+
 // #3275: an image attachment's thumbnail, behind the original's checks: at
 // most 512 on its longest side, never enlarged, JPEG or - with transparency -
 // PNG; none for SVG, text or a picture too large to read.
@@ -129,6 +167,7 @@ func TestAttachmentThumbnails(t *testing.T) {
 	file("thAlpha", "wide.png", "image/png", encode(img(2000, 1000, true), false))
 	file("thPhoto", "photo.jpg", "image/jpeg", encode(img(800, 600, false), true))
 	file("thSmall", "small.png", "image/png", encode(img(100, 100, false), false))
+	file("thIcon", "small.ico", "image/vnd.microsoft.icon", pngIcon(t, img(32, 16, true)))
 	file("thSVG", "x.svg", "image/svg+xml", []byte(`<svg xmlns="http://www.w3.org/2000/svg"><script>alert(1)</script></svg>`))
 	file("thText", "x.txt", "text/plain", []byte("hello"))
 	file("thBomb", "bomb.png", "image/png", bomb)
@@ -144,7 +183,7 @@ func TestAttachmentThumbnails(t *testing.T) {
 	for id, want := range map[string]struct {
 		typ  string
 		w, h int
-	}{"thAlpha": {"image/png", 512, 256}, "thPhoto": {"image/jpeg", 512, 384}, "thSmall": {"image/jpeg", 100, 100}} {
+	}{"thAlpha": {"image/png", 512, 256}, "thPhoto": {"image/jpeg", 512, 384}, "thSmall": {"image/jpeg", 100, 100}, "thIcon": {"image/png", 32, 16}} {
 		res, data := get(cl, id)
 		if res.StatusCode != 200 || res.Header.Get("Content-Type") != want.typ {
 			t.Errorf("%s: %d %s", id, res.StatusCode, res.Header.Get("Content-Type"))
