@@ -35,7 +35,13 @@ jobs:
           go-version-file: caddy-wekan-plugin/go.mod
       - name: Turn off Go toolchain telemetry
         run: go telemetry off
-      - run: go vet ./... && go test -count=1 ./...
+      - run: go vet ./... && go test -count=1 -skip '^TestScrumLargeClose$' ./...
+        shell: bash
+        working-directory: caddy-wekan-plugin
+        env:
+          CGO_ENABLED: "0"
+      - name: Test large Scrum sprint close and undo
+        run: go test -count=1 -run '^TestScrumLargeClose$' ./web
         shell: bash
         working-directory: caddy-wekan-plugin
         env:
