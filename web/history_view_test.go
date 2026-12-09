@@ -298,6 +298,20 @@ func TestHistoryViewRemovedScrumRecordSummary(t *testing.T) {
 	}
 }
 
+func TestHistoryViewChecklistTextSummary(t *testing.T) {
+	content := map[string]any{"field": "checklistItemsAsText", "value": []any{
+		map[string]any{"title": "Checked", "value": map[string]any{"isFinished": true}},
+		map[string]any{"title": "Unchecked", "value": map[string]any{"isFinished": false}},
+		map[string]any{"title": "New", "lifecycle": true, "value": map[string]any{"title": "New"}},
+		map[string]any{"title": "Gone", "lifecycle": true, "value": nil},
+	}}
+	row := map[string]any{"entityType": "checklist", "group": "checklists", "newContent": content}
+	want := "[x] Checked, [ ] Unchecked, " + tr("en", "added") + " New, " + tr("en", "history-change-removed") + " Gone"
+	if got := historySummary("en", row, content); got != want {
+		t.Fatalf("checklist text summary = %q, want %q", got, want)
+	}
+}
+
 func TestHistoryViewDocumentSummary(t *testing.T) {
 	for _, tc := range []struct {
 		content map[string]any

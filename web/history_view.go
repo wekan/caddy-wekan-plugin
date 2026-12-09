@@ -243,6 +243,9 @@ func historySummary(lang string, row, content map[string]any) string {
 			return strings.Join(parts, " · ")
 		}
 	case []any:
+		if docString(content, "field") == "checklistItemsAsText" {
+			return checklistTextHistorySummary(lang, x)
+		}
 		return historyNamedValues(x, func(id string) string { return id })
 	case float64, int32, int64, int:
 		return jsonNumberOrBool(x)
@@ -269,6 +272,30 @@ func historySummary(lang string, row, content map[string]any) string {
 		return tr(lang, "history-change-restored")
 	}
 	return ""
+}
+
+func checklistTextHistorySummary(lang string, entries []any) string {
+	parts := make([]string, 0, len(entries))
+	for _, item := range entries {
+		entry, _ := item.(map[string]any)
+		title := docString(entry, "title")
+		if title == "" {
+			continue
+		}
+		value, _ := entry["value"].(map[string]any)
+		prefix := "[ ]"
+		if entry["lifecycle"] == true {
+			key := "history-change-removed"
+			if value != nil {
+				key = "added"
+			}
+			prefix = tr(lang, key)
+		} else if value["isFinished"] == true {
+			prefix = "[x]"
+		}
+		parts = append(parts, prefix+" "+title)
+	}
+	return strings.Join(parts, ", ")
 }
 
 func historyNamedValues(values []any, nameOf func(string) string) string {
