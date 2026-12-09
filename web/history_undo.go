@@ -183,6 +183,8 @@ func (s *Server) replayHistoryRow(ctx context.Context, u *User, row map[string]a
 	field := docString(historyViewContent(row), "field")
 	var setting string
 	switch field {
+	case "cardDependencies":
+		return s.replayDependencyHistory(ctx, u, row, direction)
 	case "requesters":
 		setting = "allowsRequestedBy"
 	case "assigners":
@@ -269,6 +271,143 @@ func (s *Server) replayHistoryRow(ctx context.Context, u *User, row map[string]a
 			return false, &methodError{"history-conflict", "It changed after this history entry."}
 		}
 		return false, nil
+	}
+	s.hub.publish(board.ID, "board-changed")
+	return true, nil
+}
+
+// dependencyHistoryEdges reads the saved list, including legacy bare IDs.
+// Reject ambiguous or malformed edges instead of silently dropping them.
+func dependencyHistoryEdges(value any) ([]dependency, map[string]dependency, bool) {
+	edges := []dependency{}
+	byID := map[string]dependency{}
+	if value == nil {
+		return edges, byID, true
+	}
+	items, ok := plain(value).([]any)
+	if !ok {
+		return nil, nil, false
+	}
+	for _, item := range items {
+		var d dependency
+		switch v := item.(type) {
+		case string:
+			d.CardID = v
+		case map[string]any:
+			d.CardID = docString(v, "cardId")
+			for key, dst := range map[string]*string{"type": &d.Type, "color": &d.Color, "icon": &d.Icon} {
+				if field, exists := v[key]; exists {
+					text, ok := field.(string)
+					if !ok {
+						return nil, nil, false
+					}
+					*dst = text
+				}
+			}
+		default:
+			return nil, nil, false
+		}
+		if !validID(d.CardID) {
+			return nil, nil, false
+		}
+		if _, exists := byID[d.CardID]; exists {
+			return nil, nil, false
+		}
+		d = d.normalized()
+		edges = append(edges, d)
+		byID[d.CardID] = d
+	}
+	return edges, byID, true
+}
+
+func (s *Server) replayDependencyHistory(ctx context.Context, u *User, row map[string]any, direction string) (bool, error) {
+	if docString(row, "entityType") != "card" || docString(row, "group") != "dependencies" {
+		return false, nil
+	}
+	board, err := s.historyBoardWrite(ctx, u, docString(row, "boardId"))
+	if err != nil {
+		return false, err
+	}
+	id := docString(row, "entityId")
+	if !validID(id) || board.Archived {
+		return false, nil
+	}
+	cards := s.db.Collection("cards")
+	filter := bson.M{"_id": eq(id), "boardId": eq(board.ID), "archived": false, "deletedAt": nil}
+	var raw bson.D
+	if cards.FindOne(ctx, filter).Decode(&raw) != nil {
+		return false, nil
+	}
+	encoded, err := bson.Marshal(raw)
+	if err != nil {
+		return false, err
+	}
+	var source Card
+	if err := bson.Unmarshal(encoded, &source); err != nil {
+		return false, err
+	}
+	if !mayEditDependency(board, u, &source) {
+		return false, &methodError{"not-authorized", "You cannot change this card's dependencies."}
+	}
+
+	next, _ := row["newContent"].(map[string]any)
+	previous, _ := row["previousContent"].(map[string]any)
+	put, expected := next, previous
+	if direction == "undo" {
+		put, expected = previous, next
+	} else if direction == "restore" && put == nil {
+		put = previous
+	}
+	if docString(put, "field") != "cardDependencies" {
+		return false, nil
+	}
+	wanted, ok := put["value"]
+	if !ok || wanted == nil {
+		return false, nil
+	}
+	edges, _, ok := dependencyHistoryEdges(wanted)
+	if !ok {
+		return false, nil
+	}
+
+	current, present := docMap(raw)["cardDependencies"]
+	_, liveEdges, ok := dependencyHistoryEdges(current)
+	if !ok {
+		return false, nil
+	}
+	if direction != "restore" {
+		value, exists := expected["value"]
+		if docString(expected, "field") != "cardDependencies" || !exists {
+			return false, nil
+		}
+		_, expectedEdges, valid := dependencyHistoryEdges(value)
+		if !valid {
+			return false, nil
+		}
+		if !maps.Equal(liveEdges, expectedEdges) {
+			return false, &methodError{"history-conflict", "Dependencies changed after this history entry."}
+		}
+	}
+	for _, edge := range edges {
+		var target Card
+		if edge.CardID == id || cards.FindOne(ctx, bson.M{"_id": eq(edge.CardID), "boardId": eq(board.ID),
+			"archived": false, "deletedAt": nil}).Decode(&target) != nil {
+			return false, nil
+		}
+		if !mayEditDependency(board, u, &target) {
+			return false, &methodError{"not-authorized", "You cannot change the dependency target."}
+		}
+	}
+	filter["cardDependencies"] = bson.M{"$exists": false}
+	if present {
+		filter["cardDependencies"] = bson.M{"$eq": current, "$exists": true}
+	}
+	result, err := cards.UpdateOne(ctx, filter, bson.M{"$set": bson.M{"cardDependencies": edges}})
+	if err != nil {
+		return false, err
+	}
+	if result.MatchedCount != 1 {
+		return false, &methodError{"history-conflict", "Dependencies changed during replay."}
 	}
 	s.hub.publish(board.ID, "board-changed")
 	return true, nil

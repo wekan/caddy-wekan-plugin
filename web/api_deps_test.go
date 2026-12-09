@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"net/http"
 	"net/url"
+	"strings"
 	"testing"
 
 	"go.mongodb.org/mongo-driver/v2/bson"
@@ -27,11 +28,64 @@ func TestRESTDependencies(t *testing.T) {
 		return normalizeDependencies(docMap(raw)["cardDependencies"])
 	}
 
+	client := w.client(t)
+	body(t, w.signIn(t, client, "ann", "pw"))
+	replay := func(action, key, wantError, wantReason string) {
+		t.Helper()
+		req, err := http.NewRequest("POST", w.srv.URL+"/_methods/changeHistory."+action, strings.NewReader(`["`+b.ID+`"]`))
+		if err != nil {
+			t.Fatal(err)
+		}
+		req.Header.Set("Content-Type", "application/json")
+		res, err := client.Do(req)
+		if err != nil {
+			t.Fatal(err)
+		}
+		var reply struct {
+			Result map[string]any
+			Error  string
+		}
+		if err := json.Unmarshal([]byte(body(t, res)), &reply); err != nil {
+			t.Fatal(err)
+		}
+		if wantError != "" {
+			if reply.Error != wantError {
+				t.Fatalf("%s: expected %s, got %+v", action, wantError, reply)
+			}
+		} else if wantReason != "" {
+			if reply.Error != "" || reply.Result[key] != false || reply.Result["reason"] != wantReason {
+				t.Fatalf("%s: expected %s, got %+v", action, wantReason, reply)
+			}
+		} else if reply.Error != "" || reply.Result[key] != true {
+			t.Fatalf("%s: %+v", action, reply)
+		}
+	}
+	cards := w.db.Collection("cards")
+	update := func(id string, fields bson.M) {
+		t.Helper()
+		if _, err := cards.UpdateOne(context.Background(), bson.M{"_id": eq(id)}, bson.M{"$set": fields}); err != nil {
+			t.Fatal(err)
+		}
+	}
 	if code := call(t, "POST", base, a, `{"cardId":"`+c2.ID+`","type":"blocks","color":"#2196f3","icon":"lock"}`, nil); code != 200 {
 		t.Fatalf("add: %d", code)
 	}
 	if d := deps(); len(d) != 1 || d[0] != (dependency{c2.ID, "blocks", "#2196f3", "lock"}) {
 		t.Fatalf("stored as WeKan stores it: %+v", d)
+	}
+	replay("undoLast", "undone", "", "")
+	if d := deps(); len(d) != 0 {
+		t.Fatalf("undo dependency addition: %+v", d)
+	}
+	update(c2.ID, bson.M{"archived": true})
+	replay("redoLast", "redone", "", "not-applicable")
+	if d := deps(); len(d) != 0 {
+		t.Fatalf("archived target restored: %+v", d)
+	}
+	update(c2.ID, bson.M{"archived": false})
+	replay("redoLast", "redone", "", "")
+	if d := deps(); len(d) != 1 || d[0] != (dependency{c2.ID, "blocks", "#2196f3", "lock"}) {
+		t.Fatalf("redo dependency addition: %+v", d)
 	}
 	var lines []map[string]any
 	if code := call(t, "GET", w.srv.URL+"/api/boards/"+b.ID+"/dependencies", a, "", &lines); code != 200 || len(lines) != 1 ||
@@ -42,6 +96,21 @@ func TestRESTDependencies(t *testing.T) {
 	call(t, "POST", base, a, `{"cardId":"`+c2.ID+`","type":"fixes"}`, nil)
 	if d := deps(); len(d) != 1 || d[0].Type != "fixes" || d[0].Color != "#ff0000" {
 		t.Fatalf("edited, and the same target again is updated in place: %+v", d)
+	}
+	laterEdge := dependency{c2.ID, "duplicates", "#abcdef", "link"}
+	update(b.Card, bson.M{"cardDependencies": []dependency{laterEdge}})
+	replay("undoLast", "undone", "history-conflict", "")
+	if d := deps(); len(d) != 1 || d[0] != laterEdge {
+		t.Fatalf("stale undo overwrote a newer edge: %+v", d)
+	}
+	update(b.Card, bson.M{"cardDependencies": []dependency{{c2.ID, "fixes", "#ff0000", "lock"}}})
+	replay("undoLast", "undone", "", "")
+	if d := deps(); len(d) != 1 || d[0] != (dependency{c2.ID, "is-blocked-by", "#ff0000", "lock"}) {
+		t.Fatalf("undo dependency edit: %+v", d)
+	}
+	replay("redoLast", "redone", "", "")
+	if d := deps(); len(d) != 1 || d[0] != (dependency{c2.ID, "fixes", "#ff0000", "lock"}) {
+		t.Fatalf("redo dependency edit: %+v", d)
 	}
 	for _, bad := range []string{`{"cardId":"` + c2.ID + `","type":"not-a-type"}`, `{"cardId":"` + b.Card + `"}`, `{}`,
 		`{"cardId":"` + c2.ID + `","color":"red;background:url(x)"}`, `{"cardId":"` + c2.ID + `","icon":"<b>"}`, `{"cardId":"nosuchcard12345"}`} {
@@ -84,7 +153,7 @@ func TestRESTDependencies(t *testing.T) {
 	counts := map[string]int{}
 	var addedID string
 	for _, row := range historyRows(t, w, b.ID) {
-		if row["entityId"] != b.Card || row["group"] != "dependencies" {
+		if row["entityId"] != b.Card || row["group"] != "dependencies" || row["isCheckpoint"] == true {
 			continue
 		}
 		kind := docString(row, "changeType")
@@ -108,8 +177,6 @@ func TestRESTDependencies(t *testing.T) {
 	if len(counts) != 3 || counts["added"] != 1 || counts["edited"] != 2 || counts["removed"] != 1 {
 		t.Errorf("dependency History changes: %v", counts)
 	}
-	client := w.client(t)
-	body(t, w.signIn(t, client, "ann", "pw"))
 	response, _ := post(t, client, w.srv.URL+"/b/"+b.ID+"/history/restore", url.Values{"id": {addedID}})
 	if response.StatusCode != http.StatusSeeOther {
 		t.Fatalf("restore dependency History: %d", response.StatusCode)
