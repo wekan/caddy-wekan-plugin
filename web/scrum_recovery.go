@@ -110,12 +110,35 @@ func (t checkpointTarget) atBefore(state string) bool {
 	return state == "pending" || state == "applied" && canonical(t.before) == canonical(t.after)
 }
 
+// A stopped redo can leave a newly created planning record visible to other edits.
+func (s *Server) checkpointHasPlanningReferences(ctx context.Context, boardID string, t checkpointTarget) bool {
+	if t.before != nil || t.after == nil || (t.kind != "scrum-sprint" && t.kind != "scrum-release") {
+		return false
+	}
+	field := "sprintId"
+	if t.kind == "scrum-release" {
+		field = "releaseId"
+	}
+	refs := scrumPlanningReferences(boardID, field, t.id)
+	if field == "sprintId" {
+		refs = append(refs, scrumPlanningReference{"scrum-sprint", "scrumSprints", bson.M{"boardId": eq(boardID), "rolloverSprintId": eq(t.id)}})
+	}
+	for _, ref := range refs {
+		n, err := s.db.Collection(ref.coll).CountDocuments(ctx, ref.filter)
+		if err != nil || n != 0 {
+			return true
+		}
+	}
+	return false
+}
+
 func (s *Server) examineCheckpoint(ctx context.Context, boardID string) checkpointExam {
 	j := s.scrumJournal(ctx, boardID)
 	if j == nil {
 		return checkpointExam{}
 	}
 	ex := checkpointExam{present: true, checkpoint: j, key: checkpointKey(j)}
+	referenced := false
 	targets, ok := checkpointTargetsOf(j)
 	if !ok {
 		ex.reasons = append(ex.reasons, "malformed")
@@ -127,6 +150,7 @@ func (s *Server) examineCheckpoint(ctx context.Context, boardID string) checkpoi
 			switch st {
 			case "applied":
 				ex.applied++
+				referenced = referenced || s.checkpointHasPlanningReferences(ctx, boardID, t)
 			case "pending":
 				ex.pending++
 			default:
@@ -178,6 +202,8 @@ func (s *Server) examineCheckpoint(ctx context.Context, boardID string) checkpoi
 		ex.rollbackBlocked = "The board no longer exists; the checkpoint can only be discarded."
 	case ex.conflicts > 0:
 		ex.rollbackBlocked = "Someone changed some of its records since; rolling back would overwrite their changes. It can only be discarded."
+	case referenced:
+		ex.rollbackBlocked = "Another record references a planning record created by this operation. It can only be discarded."
 	case ex.recorded:
 		ex.rollbackBlocked = "Its History records were already written; it can only be discarded."
 	}
@@ -319,6 +345,9 @@ func (s *Server) resolveCheckpoint(ctx context.Context, boardID, action, key, ac
 			fence, _ := s.scrumWriteSelector(ctx, t.kind, scrumHistoryCollections[t.kind], t.id)
 			switch {
 			case before == nil:
+				if s.checkpointHasPlanningReferences(ctx, boardID, t) {
+					return release(recoveryErr(errCheckpointChanged))
+				}
 				if r, err := coll.DeleteOne(ctx, fence); err != nil || r.DeletedCount == 0 {
 					return release(recoveryErr(errCheckpointChanged))
 				}

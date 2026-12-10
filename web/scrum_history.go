@@ -57,6 +57,26 @@ func (s *Server) scrumHistorySnapshot(ctx context.Context, row map[string]any) a
 	return map[string]any{"records": out}
 }
 
+type scrumPlanningReference struct {
+	kind, coll string
+	filter     bson.M
+}
+
+func scrumPlanningReferences(boardID, field, id string) []scrumPlanningReference {
+
+	refs := []scrumPlanningReference{}
+	if field == "sprintId" {
+		refs = append(refs, scrumPlanningReference{"card", "cards", bson.M{"boardId": eq(boardID), "$or": bson.A{bson.M{"scrum.sprintId": eq(id)}, bson.M{"scrum.pastSprintIds": eq(id)}}}},
+			scrumPlanningReference{"swimlane", "swimlanes", bson.M{"boardId": eq(boardID), "scrum.sprintId": eq(id)}},
+			scrumPlanningReference{"scrum-event", "scrumEvents", bson.M{"boardId": eq(boardID), "sprintId": eq(id)}},
+			scrumPlanningReference{"scrum-daily", "scrumDailySnapshots", bson.M{"boardId": eq(boardID), "sprintId": eq(id)}})
+	} else {
+		refs = append(refs, scrumPlanningReference{"card", "cards", bson.M{"boardId": eq(boardID), "$or": bson.A{bson.M{"scrum.releaseId": eq(id)}, bson.M{"scrum.releaseIds": eq(id)}}}},
+			scrumPlanningReference{"swimlane", "swimlanes", bson.M{"boardId": eq(boardID), "scrum.releaseId": eq(id)}})
+	}
+	return refs
+}
+
 // validateScrumTargets is validateTargets(): may u write every record, and
 // would the result still be consistent.
 func (s *Server) validateScrumTargets(ctx context.Context, b *Board, board map[string]any, u *User, targets, current []map[string]any) error {
@@ -169,20 +189,7 @@ func (s *Server) validateScrumTargets(ctx context.Context, b *Board, board map[s
 			if kind == "scrum-release" {
 				field = "releaseId"
 			}
-			type ref struct {
-				kind, coll string
-				filter     bson.M
-			}
-			refs := []ref{}
-			if field == "sprintId" {
-				refs = append(refs, ref{"card", "cards", bson.M{"boardId": eq(b.ID), "$or": bson.A{bson.M{"scrum.sprintId": eq(id)}, bson.M{"scrum.pastSprintIds": eq(id)}}}},
-					ref{"swimlane", "swimlanes", bson.M{"boardId": eq(b.ID), "scrum.sprintId": eq(id)}},
-					ref{"scrum-event", "scrumEvents", bson.M{"boardId": eq(b.ID), "sprintId": eq(id)}},
-					ref{"scrum-daily", "scrumDailySnapshots", bson.M{"boardId": eq(b.ID), "sprintId": eq(id)}})
-			} else {
-				refs = append(refs, ref{"card", "cards", bson.M{"boardId": eq(b.ID), "$or": bson.A{bson.M{"scrum.releaseId": eq(id)}, bson.M{"scrum.releaseIds": eq(id)}}}},
-					ref{"swimlane", "swimlanes", bson.M{"boardId": eq(b.ID), "scrum.releaseId": eq(id)}})
-			}
+			refs := scrumPlanningReferences(b.ID, field, id)
 			for _, rf := range refs {
 				for _, d := range s.findDocs(ctx, rf.coll, rf.filter) {
 					key := rf.kind + ":" + docString(d, "_id")
