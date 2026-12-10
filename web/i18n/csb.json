@@ -1,4 +1,10 @@
 {
+  "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - kôrtë na tôflach pasownëch do pòdónégò *<title>*",
+  "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - kôrtë w lëstach pasownëch do pòdónégò *<title>*",
+  "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - kôrtë w stegnach pasownëch do pòdónégò *<title>*",
+  "operator-board": "tôblëca",
+  "operator-list": "lëstë",
+  "operator-swimlane": "stegna",
   "globalSearch-instructions-heading": "Wskôzë szëkaniô",
   "globalSearch-instructions-notes-3-2": "Dnie mòżna pòdac jakno dodatną abò ùjemną całkòwitą lëczbã, abò ùżëc `__predicate_week__`, `__predicate_month__`, `__predicate_quarter__` abò `__predicate_year__` dlô terôczasnégò òkresu.",
   "globalSearch-instructions-notes-4": "Szëkanié tekstu nie òdróżniô wiôldżich i môłëch lëtrów.",

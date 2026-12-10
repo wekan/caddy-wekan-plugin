@@ -1,4 +1,10 @@
 {
+  "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - tarjetas en tableros que coincidan con *<title>*",
+  "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - tarjetas en listas que coinciden con el *<title>* especificado",
+  "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - tarjetas en carriles que coinciden con el *<title>* especificado",
+  "operator-board": "tablero",
+  "operator-list": "lista",
+  "operator-swimlane": "carril",
   "globalSearch-instructions-heading": "Instrucciones de búsqueda",
   "globalSearch-instructions-notes-3-2": "Los días pueden especificarse como un entero positivo o negativo o usando `__predicate_week__`, `__predicate_month__`, `__predicate_quarter__` o `__predicate_year__` para el período actual.",
   "globalSearch-instructions-notes-4": "Las búsquedas de texto no distinguen entre mayúsculas y minúsculas.",

@@ -1,7 +1,9 @@
 package web
 
 import (
+	"context"
 	"regexp"
+	"slices"
 	"strconv"
 	"strings"
 	"time"
@@ -9,6 +11,7 @@ import (
 	"unicode/utf8"
 
 	"go.mongodb.org/mongo-driver/v2/bson"
+	"go.mongodb.org/mongo-driver/v2/mongo/options"
 )
 
 var globalSearchOperators = [...]struct{ name, key string }{
@@ -16,6 +19,12 @@ var globalSearchOperators = [...]struct{ name, key string }{
 	{"due", msg("operator-due")},
 	{"created", msg("operator-created")},
 	{"modified", msg("operator-modified")},
+}
+
+var globalSearchPlaces = [...]struct{ name, key, collection, field string }{
+	{"board", msg("operator-board"), "", ""},
+	{"list", msg("operator-list"), "lists", "listId"},
+	{"swimlane", msg("operator-swimlane"), "swimlanes", "swimlaneId"},
 }
 
 var globalSearchPeriods = [...]struct{ name, key string }{
@@ -29,6 +38,7 @@ var globalSearchPeriods = [...]struct{ name, key string }{
 type globalSearchQuery struct {
 	text    string
 	filters bson.A
+	places  [len(globalSearchPlaces)][]string
 }
 
 // Search words outside operators form the ordinary text query. Quoted values
@@ -75,6 +85,15 @@ func parseGlobalSearch(query, lang string, now time.Time) globalSearchQuery {
 					}
 					break
 				}
+				if token != "" {
+					for i, place := range globalSearchPlaces {
+						if strings.EqualFold(op, place.name) || strings.EqualFold(op, tr(lang, place.key)) {
+							parsed.places[i] = append(parsed.places[i], value)
+							token = ""
+							break
+						}
+					}
+				}
 			}
 		}
 		if token != "" {
@@ -89,7 +108,9 @@ func parseGlobalSearch(query, lang string, now time.Time) globalSearchQuery {
 			parsed.filters = append(parsed.filters, bson.M{"$or": group})
 		}
 	}
-	if len(parsed.filters) == 0 {
+	if len(parsed.filters) == 0 && !slices.ContainsFunc(parsed.places[:], func(values []string) bool {
+		return len(values) != 0
+	}) {
 		parsed.text = query
 	}
 	return parsed
@@ -132,4 +153,47 @@ func globalSearchDate(field, value, lang string, now time.Time) bson.M {
 		return bson.M{column: bson.M{"$lt": today.AddDate(0, 0, int(days+2))}}
 	}
 	return bson.M{column: bson.M{"$gte": today.AddDate(0, 0, int(-days))}}
+}
+
+// Resolve named lists and swimlanes within the board being searched. Two
+// filters of the same kind match either name, just like title filters.
+func (s *Server) globalSearchPlaceFilters(ctx context.Context, b Board, query globalSearchQuery) (bson.A, bool, error) {
+	out := slices.Clone(query.filters)
+	for i, values := range query.places {
+		if len(values) == 0 {
+			continue
+		}
+		place := globalSearchPlaces[i]
+		if place.name == "board" {
+			title := strings.ToLower(b.Title)
+			if !slices.ContainsFunc(values, func(value string) bool { return strings.Contains(title, strings.ToLower(value)) }) {
+				return nil, false, nil
+			}
+			continue
+		}
+		titles := make(bson.A, 0, len(values))
+		for _, value := range values {
+			titles = append(titles, bson.M{"title": bson.Regex{Pattern: queryText(regexp.QuoteMeta(value)), Options: "i"}})
+		}
+		cursor, err := s.db.Collection(place.collection).Find(ctx, bson.M{"boardId": eq(b.ID), "$or": titles},
+			options.Find().SetProjection(bson.M{"_id": 1}))
+		if err != nil {
+			return nil, false, err
+		}
+		var rows []struct {
+			ID string `bson:"_id"`
+		}
+		if err := cursor.All(ctx, &rows); err != nil {
+			return nil, false, err
+		}
+		if len(rows) == 0 {
+			return nil, false, nil
+		}
+		ids := make(bson.A, 0, len(rows))
+		for _, row := range rows {
+			ids = append(ids, row.ID)
+		}
+		out = append(out, bson.M{place.field: dbIn(ids)})
+	}
+	return out, true, nil
 }

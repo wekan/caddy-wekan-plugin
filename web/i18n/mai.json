@@ -1,4 +1,10 @@
 {
+  "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - निर्दिष्ट *<title>* सँ मिलैत बोर्डक कार्ड",
+  "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - निर्दिष्ट *<title>* सँ मिलैत सूचीक कार्ड",
+  "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - निर्दिष्ट *<title>* सँ मिलैत स्विमलेनक कार्ड",
+  "operator-board": "बोर्ड",
+  "operator-list": "सूची",
+  "operator-swimlane": "स्विमलेन",
   "globalSearch-instructions-heading": "खोज निर्देश",
   "globalSearch-instructions-notes-3-2": "दिन धनात्मक वा ऋणात्मक पूर्णांक, वा वर्तमान अवधिक लेल `__predicate_week__`, `__predicate_month__`, `__predicate_quarter__` वा `__predicate_year__` सँ निर्दिष्ट कएल जा सकैत अछि।",
   "globalSearch-instructions-notes-4": "पाठ खोज अक्षरक आकार सँ अप्रभावित अछि।",

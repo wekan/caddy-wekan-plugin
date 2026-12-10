@@ -1,4 +1,10 @@
 {
+  "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - amatlapaltin ipan huapaltin namictih ica *<title>*",
+  "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - amatlapaltin ipan tocatlahtoltin namictih ica *<title>*",
+  "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - amatlapaltin ipan ohtin namictih ica *<title>*",
+  "operator-board": "huapalli",
+  "operator-list": "tocatlahtolli",
+  "operator-swimlane": "ohtli",
   "globalSearch-instructions-heading": "Temoliztli tlanahuatiltin",
   "globalSearch-instructions-notes-3-2": "Tonaltin huel motlaliah quemeh positivo noso negativo tlapoualli, noso ica `__predicate_week__`, `__predicate_month__`, `__predicate_quarter__` noso `__predicate_year__` para axcan cahuitl.",
   "globalSearch-instructions-notes-4": "Tlahtol temoliztin amo quixeloah hueyi ihuan tzinco tlahtolli.",

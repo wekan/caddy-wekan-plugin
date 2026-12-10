@@ -1,4 +1,10 @@
 {
+  "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - ​​ਨਿਰਧਾਰਤ *<title>* ਨਾਲ ਮੇਲ ਖਾਂਦੇ ਬੋਰਡਾਂ ਵਿੱਚ ਕਾਰਡ",
+  "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - ​​ਨਿਰਧਾਰਤ *<title>* ਨਾਲ ਮੇਲ ਖਾਂਦੀਆਂ ਸੂਚੀਆਂ ਵਿੱਚ ਕਾਰਡ",
+  "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - ​​ਨਿਰਧਾਰਤ *<title>* ਨਾਲ ਮੇਲ ਖਾਂਦੇ ਸਵਿਮਲੇਨਾਂ ਵਿੱਚ ਕਾਰਡ",
+  "operator-board": "ਬੋਰਡ",
+  "operator-list": "ਸੂਚੀ",
+  "operator-swimlane": "ਤੈਰਾਕੀ",
   "globalSearch-instructions-heading": "ਖੋਜ ਨਿਰਦੇਸ਼",
   "globalSearch-instructions-notes-3-2": "ਦਿਨਾਂ ਨੂੰ ਇੱਕ ਸਕਾਰਾਤਮਕ ਜਾਂ ਨਕਾਰਾਤਮਕ ਪੂਰਨ ਅੰਕ ਵਜੋਂ ਜਾਂ ਮੌਜੂਦਾ ਮਿਆਦ ਲਈ `__predicate_week__`, `__predicate_month__`, `__predicate_quarter__` ਜਾਂ `__predicate_year__` ਦੀ ਵਰਤੋਂ ਕਰਕੇ ਨਿਰਧਾਰਤ ਕੀਤਾ ਜਾ ਸਕਦਾ ਹੈ।",
   "globalSearch-instructions-notes-4": "ਟੈਕਸਟ ਖੋਜਾਂ ਕੇਸ ਅਸੰਵੇਦਨਸ਼ੀਲ ਹਨ।",

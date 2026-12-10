@@ -34,9 +34,17 @@ func (s *Server) globalSearch(w http.ResponseWriter, r *http.Request, u *User) {
 			return
 		}
 		for _, board := range boards {
+			filters, matches, err := s.globalSearchPlaceFilters(ctx, board, query)
+			if err != nil {
+				http.Error(w, "Search unavailable", http.StatusInternalServerError)
+				return
+			}
+			if !matches {
+				continue
+			}
 			selector := s.searchCardsSelector(ctx, &board, u, query.text)
-			if len(query.filters) > 0 {
-				selector["$and"] = query.filters
+			if len(filters) > 0 {
+				selector["$and"] = filters
 			}
 			cardsCollection := s.db.Collection("cards")
 			if skip > 0 {
@@ -97,13 +105,17 @@ func globalSearchInstructions(lang string) []string {
 	for _, op := range globalSearchOperators {
 		replacements = append(replacements, "__operator_"+op.name+"__", tr(lang, op.key))
 	}
+	for _, place := range globalSearchPlaces {
+		replacements = append(replacements, "__operator_"+place.name+"__", tr(lang, place.key))
+	}
 	for _, period := range globalSearchPeriods {
 		replacements = append(replacements, "__predicate_"+period.name+"__", tr(lang, period.key))
 	}
 	expand := strings.NewReplacer(replacements...)
 	instructions := []string{"`" + tr(lang, "operator-title") + `:"Alpha Card"` + "`"}
 	for _, key := range []string{
-		msg("globalSearch-instructions-operator-due"), msg("globalSearch-instructions-operator-created"),
+		msg("globalSearch-instructions-operator-board"), msg("globalSearch-instructions-operator-list"),
+		msg("globalSearch-instructions-operator-swimlane"), msg("globalSearch-instructions-operator-due"), msg("globalSearch-instructions-operator-created"),
 		msg("globalSearch-instructions-operator-modified"), msg("globalSearch-instructions-notes-3-2"),
 		msg("globalSearch-instructions-notes-4"), msg("globalSearch-instructions-notes-5"),
 	} {

@@ -1,4 +1,10 @@
 {
+  "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - tarxetes en tableros que coincidan col *<title>* indicáu",
+  "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - fitxes a les llistes que coincideixen amb el *<title>* especificat",
+  "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - fitxes en carrils que coincideixen amb el *<title>* especificat",
+  "operator-board": "tablero",
+  "operator-list": "lista",
+  "operator-swimlane": "carril",
   "globalSearch-instructions-heading": "Instruiciones de busca",
   "globalSearch-instructions-notes-3-2": "Els dies es poden especificar com a nombre enter positiu o negatiu o utilitzant `__predicate_week__`, `__predicate_month__`, `__predicate_quarter__` o `__predicate_year__` per al període actual.",
   "globalSearch-instructions-notes-4": "Les busques de testu nun distinguen ente mayúscules y minúscules.",

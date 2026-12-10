@@ -1,4 +1,10 @@
 {
+  "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - 板中與指定 *<title>* 相符的卡",
+  "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - 清單中與指定 *<title>* 相符的卡",
+  "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - 泳道中與指定 *<title>* 相符的卡",
+  "operator-board": "看板",
+  "operator-list": "清單",
+  "operator-swimlane": "泳道",
   "globalSearch-instructions-heading": "搜尋說明",
   "globalSearch-instructions-notes-3-2": "天數可以指定為正整數或負整數，或使用`__predicate_week__`、`__predicate_month__`、`__predicate_quarter__` 或`__predicate_year__` 表示目前期間。",
   "globalSearch-instructions-notes-4": "文字搜尋不區分大小寫。",

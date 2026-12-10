@@ -1,4 +1,10 @@
 {
+  "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - ​​amakhadi kwiibhodi ahambelana nekhankanyiweyo *<title>*",
+  "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - ​​amakhadi akuluhlu oluhambelana nokukhankanyiweyo *<title>*",
+  "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - ​​amakhadi kwindawo yokuqubha ahambelana nekhankanyiweyo *<title>*",
+  "operator-board": "ibhodi",
+  "operator-list": "uluhlu",
+  "operator-swimlane": "ukuqubha",
   "globalSearch-instructions-heading": "Khangela Imiyalelo",
   "globalSearch-instructions-notes-3-2": "Iintsuku zinokuchazwa njengenani elichanekileyo okanye elichasayo okanye kusetyenziswa `__predicate_week__`, `__predicate_month__`, `__predicate_quarter__` okanye `__predicate_year__` okwangoku.",
   "globalSearch-instructions-notes-4": "Uphendlo lwesicatshulwa alunankathalo.",

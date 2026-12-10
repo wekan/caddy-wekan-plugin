@@ -1,4 +1,10 @@
 {
+  "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - cairtean ann am bùird a fhreagras ris an *<title>* shònraichte",
+  "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - cairtean ann an liostaichean a fhreagras ris an *<title>* shònraichte",
+  "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - cairtean ann an sreathan-snàmh a fhreagras ris an *<title>* shònraichte",
+  "operator-board": "bòrd",
+  "operator-list": "liosta",
+  "operator-swimlane": "sreath-snàmh",
   "globalSearch-instructions-heading": "Stiùireadh Luirg",
   "globalSearch-instructions-notes-3-2": "Faodar làithean a shònrachadh mar shlàn-àireamh dheimhinneach no àicheil, no le `__predicate_week__`, `__predicate_month__`, `__predicate_quarter__` no `__predicate_year__` airson na h-ùine làithreach.",
   "globalSearch-instructions-notes-4": "Chan eil lorg teacsa mothachail air litrichean mòra is beaga.",

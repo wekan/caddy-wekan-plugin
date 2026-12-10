@@ -1,4 +1,10 @@
 {
+  "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - палӑртнӑ *<title>* ятпа килӗшекен хӑмасенчи карточкӑсем",
+  "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - палӑртнӑ *<title>* ятпа килӗшекен списоксенчи карточкӑсем",
+  "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - палӑртнӑ *<title>* ятпа килӗшекен ҫулсенчи карточкӑсем",
+  "operator-board": "хӑма",
+  "operator-list": "список",
+  "operator-swimlane": "ҫул",
   "globalSearch-instructions-heading": "Шырав кӑтартӑвӗсем",
   "globalSearch-instructions-notes-3-2": "Кунсене ыңӑшлӑ е кирлӗ пӗтӗм хисеппе, е хальхи тапхӑр валли `__predicate_week__`, `__predicate_month__`, `__predicate_quarter__` е `__predicate_year__` тесе палӑртма пулать.",
   "globalSearch-instructions-notes-4": "Текст шыравӗ саспалли регистрне шута илмест.",

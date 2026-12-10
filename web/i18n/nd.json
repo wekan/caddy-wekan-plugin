@@ -1,4 +1,10 @@
 {
+  "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - amakhadi asemabhodini amadanisa *<title>* esichaziweyo",
+  "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - amakhadi asezinhleni ezimadanisa *<title>* esichaziweyo",
+  "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - amakhadi asemizileni emadanisa *<title>* esichaziweyo",
+  "operator-board": "ibhodi",
+  "operator-list": "uluhlu",
+  "operator-swimlane": "umzila",
   "globalSearch-instructions-heading": "Imilayo yokusesha",
   "globalSearch-instructions-notes-3-2": "Izinsuku zingachazwa ngenombolo epheleleyo engaphezu loba ngaphansi kukaziro, loba kusetshenziswe `__predicate_week__`, `__predicate_month__`, `__predicate_quarter__` loba `__predicate_year__` ngesikhathi samanje.",
   "globalSearch-instructions-notes-4": "Ukusesha umbhalo akunanzi ubukhulu bezinhlamvu.",

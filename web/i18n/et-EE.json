@@ -1,4 +1,10 @@
 {
+  "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - määratud *<<title>* kaardid, mis vastavad määratud *<title>* kaartidele.",
+  "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - kaardid nimekirjades, mis vastavad määratud *<title>*.",
+  "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - kaardid ujumisrajoonides, mis vastavad määratud *<title>*.",
+  "operator-board": "juhatus",
+  "operator-list": "nimekiri",
+  "operator-swimlane": "Swimlane",
   "globalSearch-instructions-heading": "Otsingu juhised",
   "globalSearch-instructions-notes-3-2": "Päevad võib määrata positiivse või negatiivse täisarvuna või kasutades `__predicate_week__`, `__predicate_month__`, `__predicate_quarter__` või `__predicate_year__` jooksva perioodi jaoks.",
   "globalSearch-instructions-notes-4": "Tekstiotsingud ei sõltu suur- ja väiketähest.",

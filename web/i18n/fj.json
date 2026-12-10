@@ -1,4 +1,10 @@
 {
+  "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - kadi ena vola e veiganiti kei na *<title>* sa vakarautaki",
+  "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - kadi ena lisi e veiganiti kei na *<title>* sa vakarautaki",
+  "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - kadi ena sala e veiganiti kei na *<title>* sa vakarautaki",
+  "operator-board": "vola",
+  "operator-list": "lisi",
+  "operator-swimlane": "sala",
   "globalSearch-instructions-heading": "iVakaro ni Vakasaqaqara",
   "globalSearch-instructions-notes-3-2": "Na siga e rawa ni vakarautaki me naba taucoko vinaka se ca, se vakayagataki na `__predicate_week__`, `__predicate_month__`, `__predicate_quarter__` se `__predicate_year__` me baleta na gauna oqo.",
   "globalSearch-instructions-notes-4": "Na vakasaqaqara itukutuku e sega ni kauwaitaka na matanivola levu se lailai.",

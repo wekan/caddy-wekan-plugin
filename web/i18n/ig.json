@@ -1,4 +1,10 @@
 {
+  "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - ​​kaadị dị na bọọdụ dabara kpọmkwem *<title>*",
+  "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - ​​kaadị dị na listi dabara nke akọwapụtara *<title>*",
+  "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - ​​kaadị ndị dị n'ụgbọ mmiri dabara nke akọwapụtara *<title>*",
+  "operator-board": "osisi",
+  "operator-list": "ndepụta",
+  "operator-swimlane": "ụgbọ mmiri",
   "globalSearch-instructions-heading": "Ntuziaka ntuziaka",
   "globalSearch-instructions-notes-3-2": "Enwere ike ịkọwa ụbọchị dị ka ọnụọgụ dị mma ma ọ bụ adịghị mma ma ọ bụ iji `__predicate_week__`, `__predicate_month__`, `__predicate_quarter__` ma ọ bụ `__predicate_year__` maka oge dị ugbu a.",
   "globalSearch-instructions-notes-4": "Ọchịchọ ederede enweghị mmetụta.",

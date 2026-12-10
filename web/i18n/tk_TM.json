@@ -1,4 +1,10 @@
 {
+  "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - görkezilen * <title> ​​* gabat gelýän tagtalarda kartoçkalar",
+  "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - görkezilen * <title> ​​* gabat gelýän sanawlardaky kartlar",
+  "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - görkezilen * <title> ​​* gabat gelýän ýüzüjilerdäki kartoçkalar",
+  "operator-board": "tagta",
+  "operator-list": "sanawy",
+  "operator-swimlane": "ýüzmek",
   "globalSearch-instructions-heading": "Gözleg görkezmeleri",
   "globalSearch-instructions-notes-3-2": "Günler polo positiveitel ýa-da otrisatel bitewi san hökmünde ýa-da häzirki döwür üçin `__predicate_week__`, `__predicate_month__`, `__predicate_quarter__` ýa-da `__predicate_year__` ulanyp kesgitlenip bilner.",
   "globalSearch-instructions-notes-4": "Tekst gözlegleri kän bir manysyz.",

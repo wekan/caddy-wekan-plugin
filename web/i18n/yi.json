@@ -1,4 +1,10 @@
 {
+  "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - ​​קאַרדס אין באָרדז וואָס ריכטן די ספּעסיפיעד *<title>*",
+  "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - ​​קאַרדס אין רשימות וואָס ריכטן זיך צו די ספּעסיפיעד *<title>*",
+  "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - ​​קאַרדס אין סווימליין וואָס ריכטן די ספּעסיפיעד *<title>*",
+  "operator-board": "ברעט",
+  "operator-list": "רשימה",
+  "operator-swimlane": "סווימליין",
   "globalSearch-instructions-heading": "זוכן אינסטרוקציעס",
   "globalSearch-instructions-notes-3-2": "טעג קענען זיין ספּעסיפיעד ווי אַ positive אָדער נעגאַטיוו ינטאַדזשער אָדער ניצן `__predicate_week__`, `__predicate_month__`, `__predicate_quarter__` אָדער `__predicate_year__` פֿאַר די קראַנט צייט.",
   "globalSearch-instructions-notes-4": "טעקסט אָנפֿרעגן זענען פאַל ינסענסיטיוו.",

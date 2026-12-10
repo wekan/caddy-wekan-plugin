@@ -1,4 +1,10 @@
 {
+  "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - katunan cikin allunan da suka dace da *<title>* da aka bayyana",
+  "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - katunan cikin jerin da suka dace da *<title>* da aka bayyana",
+  "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - katunan cikin layukan iyo da suka dace da *<title>* da aka bayyana",
+  "operator-board": "allo",
+  "operator-list": "jeri",
+  "operator-swimlane": "layin-iyo",
   "globalSearch-instructions-heading": "Umarnin bincike",
   "globalSearch-instructions-notes-3-2": "Ana iya bayyana kwanaki da cikakkiyar lamba tabbatacciya ko marar tabbas, ko ta amfani da `__predicate_week__`, `__predicate_month__`, `__predicate_quarter__` ko `__predicate_year__` don zangon yanzu.",
   "globalSearch-instructions-notes-4": "Binciken rubutu ba ya bambanta manyan da ƙananan haruffa.",

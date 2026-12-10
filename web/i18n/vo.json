@@ -1,4 +1,10 @@
 {
+  "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - kads in tabs, kels baiädons bai *<title>*",
+  "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - kads in liseds, kels baiädons bai *<title>*",
+  "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - kads in dils horitätik, kels baiädons bai *<title>* pelonöl",
+  "operator-board": "tab",
+  "operator-list": "listo",
+  "operator-swimlane": "dili horitätik",
   "globalSearch-instructions-heading": "Lejonods suka",
   "globalSearch-instructions-notes-3-2": "Dels kanons palonön as valodanum positik u negatik, u me `__predicate_week__`, `__predicate_month__`, `__predicate_quarter__` u `__predicate_year__` pro tim nuik.",
   "globalSearch-instructions-notes-4": "Suks vödema no distidons tonatis gretik e smalik.",

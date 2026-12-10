@@ -1,4 +1,10 @@
 {
+  "globalSearch-instructions-operator-board": "`__operator_board__:<title>` – Kaarten in Boards, op déi dat angegebene *<title>* passt",
+  "globalSearch-instructions-operator-list": "`__operator_list__:<title>` – Kaarten in Lëschten, op déi dat angegebene *<title>* passt",
+  "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` – Kaarten in Swimlanes, op déi dat angebene *<title>* passt",
+  "operator-board": "Board",
+  "operator-list": "Lëscht",
+  "operator-swimlane": "Swimlane",
   "globalSearch-instructions-heading": "Hinweise fir d' Sich",
   "globalSearch-instructions-notes-3-2": "Deeg kënnen als positive oder negative Ganzzahl angegeben ginn, oder man nutzt `__predicate_week__`, `__predicate_month__`, `__predicate_quarter__` oder `__predicate_year__` fir den jeweiligen Zeitraum.",
   "globalSearch-instructions-notes-4": "Bei der Sich an Texter ass Grouss- a Klengschreiwung egal.",

@@ -1,4 +1,10 @@
 {
+  "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - makadhi ari mumabhodhi anoenderana ne *<title>* yataurwa",
+  "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - makadhi ari mumarondedzero anoenderana ne *<title>* yataurwa",
+  "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - makadhi ari mumigwagwa inoenderana ne *<title>* yataurwa",
+  "operator-board": "bhodhi",
+  "operator-list": "rondedzero",
+  "operator-swimlane": "mukoto",
   "globalSearch-instructions-heading": "Mirayiridzo yekutsvaga",
   "globalSearch-instructions-notes-3-2": "Mazuva anogona kunyorwa senhamba yakazara yakanaka kana isina kunaka, kana kushandisa `__predicate_week__`, `__predicate_month__`, `__predicate_quarter__` kana `__predicate_year__` kuchinguva chiripo.",
   "globalSearch-instructions-notes-4": "Kutsvaga mashoko hakusiyanisi mavara makuru nemaduku.",

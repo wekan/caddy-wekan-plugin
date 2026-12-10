@@ -1,4 +1,10 @@
 {
+  "globalSearch-instructions-operator-board": "`__operator_board__:<title>` — karty na nástenkách zodpovedajúcich zadanému názvu *<title>*",
+  "globalSearch-instructions-operator-list": "`__operator_list__:<title>` — karty v zoznamoch zodpovedajúcich zadanému názvu *<title>*",
+  "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` — karty v dráhach zodpovedajúcich zadanému názvu *<title>*",
+  "operator-board": "nástenka",
+  "operator-list": "zoznam",
+  "operator-swimlane": "dráha",
   "globalSearch-instructions-heading": "Pokyny na vyhľadávanie",
   "globalSearch-instructions-notes-3-2": "Dni možno zadať ako kladné alebo záporné celé číslo alebo pomocou `__predicate_week__`, `__predicate_month__`, `__predicate_quarter__` alebo `__predicate_year__` pre aktuálne obdobie.",
   "globalSearch-instructions-notes-4": "Vyhľadávanie textu nerozlišuje veľké a malé písmená.",

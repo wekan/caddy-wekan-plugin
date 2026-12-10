@@ -1,4 +1,10 @@
 {
+  "globalSearch-instructions-operator-board": "`__operator_board__:<தலைப்பு>` - குறிப்பிட்ட *<தலைப்பு>* உடன் பொருந்தும் பலகைகளில் உள்ள அட்டைகள்",
+  "globalSearch-instructions-operator-list": "`__operator_list__:<தலைப்பு>` - குறிப்பிட்ட *<தலைப்பு>* உடன் பொருந்தும் பட்டியல்களில் உள்ள அட்டைகள்",
+  "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<தலைப்பு>` - குறிப்பிட்ட *<தலைப்பு>* உடன் பொருந்தும் நீச்சல்பாதைகளில் உள்ள அட்டைகள்",
+  "operator-board": "பலகை",
+  "operator-list": "பட்டியல்",
+  "operator-swimlane": "நீச்சல்பாதை",
   "globalSearch-instructions-heading": "தேடல் வழிமுறைகள்",
   "globalSearch-instructions-notes-3-2": "நாள்களை நேர்மறை அல்லது எதிர்மறை முழு எண்ணாகக் குறிப்பிடலாம், அல்லது தற்போதைய காலத்திற்கு `__predicate_week__`, `__predicate_month__`, `__predicate_quarter__` அல்லது `__predicate_year__` ஐப் பயன்படுத்தலாம்.",
   "globalSearch-instructions-notes-4": "உரைத் தேடல்களில் பேரெழுத்து-சிற்றெழுத்து வேறுபாடு இல்லை.",

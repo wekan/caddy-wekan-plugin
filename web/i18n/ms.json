@@ -1,4 +1,10 @@
 {
+  "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - kad dalam papan yang sepadan dengan *<title>* yang ditentukan",
+  "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - kad dalam senarai yang sepadan dengan *<title>* yang ditentukan",
+  "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - kad dalam aliran renang yang sepadan dengan *<title>* yang ditentukan",
+  "operator-board": "papan",
+  "operator-list": "senarai",
+  "operator-swimlane": "lorong renang",
   "globalSearch-instructions-heading": "Cari arahan",
   "globalSearch-instructions-notes-3-2": "Hari boleh ditentukan sebagai integer positif atau negatif atau menggunakan `__predicate_week__`, `__predicate_month__`, `__predicate_quarter__` atau `__predicate_year__` untuk tempoh semasa.",
   "globalSearch-instructions-notes-4": "Teks carian adalah sensitif-huruf",

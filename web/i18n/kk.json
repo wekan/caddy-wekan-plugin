@@ -1,4 +1,10 @@
 {
+  "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - көрсетілген *<title>* сәйкес тақталардағы карточкалар",
+  "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - көрсетілген *<title>* сәйкес тізімдердегі карточкалар",
+  "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - көрсетілген *<title>* сәйкес swimlane ішіндегі карточкалар",
+  "operator-board": "тақта",
+  "operator-list": "тізім",
+  "operator-swimlane": "жол",
   "globalSearch-instructions-heading": "Іздеу нұсқаулары",
   "globalSearch-instructions-notes-3-2": "Күндерді оң немесе теріс бүтін санмен не ағымдағы кезең үшін `__predicate_week__`, `__predicate_month__`, `__predicate_quarter__` немесе `__predicate_year__` арқылы көрсетуге болады.",
   "globalSearch-instructions-notes-4": "Мәтіндік іздеу әріп регистрін елемейді.",

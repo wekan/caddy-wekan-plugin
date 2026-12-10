@@ -1,4 +1,10 @@
 {
+  "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - നൽകിയ *<title>*-മായി പൊരുത്തപ്പെടുന്ന ബോർഡുകളിലെ കാർഡുകൾ",
+  "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - നൽകിയ *<title>*-മായി പൊരുത്തപ്പെടുന്ന പട്ടികകളിലെ കാർഡുകൾ",
+  "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - നൽകിയ *<title>*-മായി പൊരുത്തപ്പെടുന്ന സ്വിംലെയിനുകളിലെ കാർഡുകൾ",
+  "operator-board": "ബോർഡ്",
+  "operator-list": "പട്ടിക",
+  "operator-swimlane": "സ്വിംലെയിൻ",
   "globalSearch-instructions-heading": "തിരയൽ നിർദ്ദേശങ്ങൾ",
   "globalSearch-instructions-notes-3-2": "ദിവസങ്ങൾ ധനാത്മകമോ ഋണാത്മകമോ ആയ പൂർണ്ണസംഖ്യയായോ നിലവിലെ കാലയളവിനായി `__predicate_week__`, `__predicate_month__`, `__predicate_quarter__` അല്ലെങ്കിൽ `__predicate_year__` ഉപയോഗിച്ചോ നൽകാം.",
   "globalSearch-instructions-notes-4": "ടെക്സ്റ്റ് തിരയലിൽ അക്ഷരങ്ങളുടെ വലിപ്പവ്യത്യാസം പരിഗണിക്കില്ല.",

@@ -1,4 +1,10 @@
 {
+  "globalSearch-instructions-operator-board": "`__operator_board__:<სათაური>` - ბარათები დაფებში, რომლებიც ემთხვევა *<სათაურს>*",
+  "globalSearch-instructions-operator-list": "`__operator_list__:<სათაური>` - ბარათები სიებში, რომლებიც ემთხვევა *<სათაურს>*",
+  "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<სათაური>` - ბარათები ბილიკებში, რომლებიც ემთხვევა *<სათაურს>*",
+  "operator-board": "დაფა",
+  "operator-list": "სია",
+  "operator-swimlane": "ბილიკი",
   "globalSearch-instructions-heading": "ძებნის ინსტრუქცია",
   "globalSearch-instructions-notes-3-2": "დღეები შეიძლება მიეთითოს დადებითი ან უარყოფითი მთელი რიცხვით, ან მიმდინარე პერიოდისთვის `__predicate_week__`, `__predicate_month__`, `__predicate_quarter__`, `__predicate_year__`-ით.",
   "globalSearch-instructions-notes-4": "ტექსტის ძებნა რეგისტრს არ ითვალისწინებს.",

@@ -1,4 +1,10 @@
 {
+  "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - kartennoù en taolennoù a glot gant an *<title>* spisaet",
+  "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - kartennoù er rolloù a glot gant an titl *<title>* spisaet",
+  "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - kartennoù en trepasoù a glot gant an titl *<title>* spisaet",
+  "operator-board": "taolenn",
+  "operator-list": "roll",
+  "operator-swimlane": "bandenn",
   "globalSearch-instructions-heading": "Kemennoù enklask",
   "globalSearch-instructions-notes-3-2": "Gallout a reer spisaat an deizioù gant un niver anterin pozitivel pe negativel, pe gant `__predicate_week__`, `__predicate_month__`, `__predicate_quarter__` pe `__predicate_year__` evit ar prantad a-vremañ.",
   "globalSearch-instructions-notes-4": "Ne ra ket an enklaskoù testenn kemm etre lizherennoù bras ha bihan.",

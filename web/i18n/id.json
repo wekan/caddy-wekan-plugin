@@ -1,4 +1,10 @@
 {
+  "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - kartu di papan yang cocok dengan *<title>* yang ditentukan",
+  "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - kartu di daftar yang cocok dengan *<title>* yang ditentukan",
+  "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - kartu di swimlane yang cocok dengan *<title>* yang ditentukan",
+  "operator-board": "papan",
+  "operator-list": "daftar",
+  "operator-swimlane": "jalur renang",
   "globalSearch-instructions-heading": "Cari arahan",
   "globalSearch-instructions-notes-3-2": "Hari dapat ditentukan sebagai bilangan bulat positif atau negatif atau menggunakan `__predicate_week__`, `__predicate_month__`, `__predicate_quarter__` atau `__predicate_year__` untuk periode saat ini.",
   "globalSearch-instructions-notes-4": "Pencarian teks tidak membedakan huruf besar dan kecil.",

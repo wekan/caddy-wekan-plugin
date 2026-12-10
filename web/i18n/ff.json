@@ -1,4 +1,10 @@
 {
+  "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - karte e alluuje jaaɗɗe e *<title>* cuɓaaɗo",
+  "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - karte e doggi jaaɗɗi e *<title>* cuɓaaɗo",
+  "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - karte e laabi jaaɗɗi e *<title>* cuɓaaɗo",
+  "operator-board": "alluwal",
+  "operator-list": "doggol",
+  "operator-swimlane": "laawol",
   "globalSearch-instructions-heading": "Jamirooje njiilaw",
   "globalSearch-instructions-notes-3-2": "Balɗe mbaawi joopteede hono limoore timmunde ɓeyditte walla ustite, walla huutoraade `__predicate_week__`, `__predicate_month__`, `__predicate_quarter__` walla `__predicate_year__` ngam sahaa gonɗo.",
   "globalSearch-instructions-notes-4": "Njiilaw binndol reentataa darnde alkule.",

@@ -1,4 +1,10 @@
 {
+  "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - goarttat távvaliin mat heivejit meroštallon *<title>* árvui",
+  "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - goarttat listtuin mat heivejit meroštallon *<title>* árvui",
+  "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - goarttat bálgáin mat heivejit meroštallon *<title>* árvui",
+  "operator-board": "távval",
+  "operator-list": "listu",
+  "operator-swimlane": "bálggis",
   "globalSearch-instructions-heading": "Ohcanrávvagat",
   "globalSearch-instructions-notes-3-2": "Beivvit sáhttet mearriduvvot positiivvalaš dahje negatiivvalaš ollislohkun, dahje dálá áigodahkii dáiguin: `__predicate_week__`, `__predicate_month__`, `__predicate_quarter__` dahje `__predicate_year__`.",
   "globalSearch-instructions-notes-4": "Teakstaohcan ii earut stuora ja smávva bustávaid.",

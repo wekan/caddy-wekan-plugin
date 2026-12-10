@@ -1,4 +1,10 @@
 {
+  "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - ان بورڈز کے کارڈز جو بتائے گئے *<title>* سے مطابقت رکھتے ہیں",
+  "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - ان فہرستوں کے کارڈز جو بتائے گئے *<title>* سے مطابقت رکھتی ہیں",
+  "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - ان سویم لینوں کے کارڈز جو بتائے گئے *<title>* سے مطابقت رکھتی ہیں",
+  "operator-board": "بورڈ",
+  "operator-list": "فہرست",
+  "operator-swimlane": "لین",
   "globalSearch-instructions-heading": "تلاش کی ہدایات",
   "globalSearch-instructions-notes-3-2": "دن ایک مثبت یا منفی صحیح عدد کے طور پر، یا موجودہ مدت کے لیے `__predicate_week__`، `__predicate_month__`، `__predicate_quarter__` یا `__predicate_year__` استعمال کر کے بتائے جا سکتے ہیں۔",
   "globalSearch-instructions-notes-4": "متن کی تلاش میں چھوٹے بڑے حروف کا فرق نہیں کیا جاتا۔",

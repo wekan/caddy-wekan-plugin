@@ -1,4 +1,10 @@
 {
+  "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - کارت‌های بردهای منطبق با *<title>* مشخص‌شده",
+  "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - کارت‌های لیست‌های منطبق با *<title>* مشخص‌شده",
+  "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - کارت‌های مسیرهای منطبق با *<title>* مشخص‌شده",
+  "operator-board": "برد",
+  "operator-list": "لیست",
+  "operator-swimlane": "مسیر",
   "globalSearch-instructions-heading": "دستورالعمل جستجو",
   "globalSearch-instructions-notes-3-2": "روزها را می‌توان به‌صورت عدد صحیح مثبت یا منفی یا با استفاده از `__predicate_week__`، `__predicate_month__`، `__predicate_quarter__` یا `__predicate_year__` برای دوره جاری مشخص کرد.",
   "globalSearch-instructions-notes-4": "جستجوی متنی به کارکتر بزرگ و کوچک حساس است",

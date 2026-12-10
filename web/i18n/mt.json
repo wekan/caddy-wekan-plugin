@@ -1,4 +1,10 @@
 {
+  "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - karti f’bordijiet li jaqblu mat-*<title>* speċifikat",
+  "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - karti f’listi li jaqblu mat-*<title>* speċifikat",
+  "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - karti f’korsiji li jaqblu mat-*<title>* speċifikat",
+  "operator-board": "bord",
+  "operator-list": "lista",
+  "operator-swimlane": "korsija",
   "globalSearch-instructions-heading": "Fittex Instructions",
   "globalSearch-instructions-notes-3-2": "Il-jiem jistgħu jingħataw bħala numru sħiħ pożittiv jew negattiv, jew billi tuża `__predicate_week__`, `__predicate_month__`, `__predicate_quarter__` jew `__predicate_year__` għall-perjodu kurrenti.",
   "globalSearch-instructions-notes-4": "It-tfittxijiet tat-test ma jiddistingwux bejn ittri kbar u żgħar.",

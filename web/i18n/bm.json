@@ -1,4 +1,10 @@
 {
+  "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - karata minnu bɛ tabaliw kɔnɔ minnu bɛ bɛn *<title>* ma",
+  "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - karata minnu bɛ lisitiw kɔnɔ minnu bɛ bɛn *<title>* ma",
+  "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - karata minnu bɛ swimlanew kɔnɔ minnu bɛ bɛn *<title>* ma",
+  "operator-board": "tabali",
+  "operator-list": "lisiti",
+  "operator-swimlane": "swimlane sira",
   "globalSearch-instructions-heading": "Ɲinini kunnafoniw",
   "globalSearch-instructions-notes-3-2": "Donw bɛ se ka jira ni hakɛtilennen positifi walima negatifi ye, walima ni `__predicate_week__`, `__predicate_month__`, `__predicate_quarter__` walima `__predicate_year__` ye waati sisan kama.",
   "globalSearch-instructions-notes-4": "Sɛbɛnni ɲininiw tɛ a janto sɛbɛnni belebele ni fitini na.",

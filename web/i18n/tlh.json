@@ -1,4 +1,10 @@
 {
+  "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - *<title>* pong ghajbogh raSmey 'echletHommey",
+  "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - *<title>* pong ghajbogh tetlhmey 'echletHommey",
+  "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - *<title>* pong ghajbogh Hemey 'echletHommey",
+  "operator-board": "raS",
+  "operator-list": "tetlh",
+  "operator-swimlane": "He",
   "globalSearch-instructions-heading": "nejmeH mIwmey",
   "globalSearch-instructions-notes-3-2": "jaj mI' DelmeH mI' naQ 'oHlaH; 0 tIn law' mI' tIn puS pagh mI' tIn law' 0 tIn puS. DaH poH DelmeH `__predicate_week__`, `__predicate_month__`, `__predicate_quarter__` pagh `__predicate_year__` yIlo'.",
   "globalSearch-instructions-notes-4": "ghItlh nejlu'DI', pIqaD tIn mach je buSHa'lu'.",

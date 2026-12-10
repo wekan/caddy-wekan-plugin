@@ -1,4 +1,10 @@
 {
+  "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - kartat në tabelat që përputhen me *<title>*",
+  "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - kartat në listat që përputhen me *<title>*",
+  "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - kartat në korsitë që përputhen me *<title>*",
+  "operator-board": "tabela",
+  "operator-list": "lista",
+  "operator-swimlane": "korsia",
   "globalSearch-instructions-heading": "Udhëzimet e kërkimit",
   "globalSearch-instructions-notes-3-2": "Ditët mund të jepen si numër i plotë pozitiv ose negativ, ose me `__predicate_week__`, `__predicate_month__`, `__predicate_quarter__` ose `__predicate_year__` për periudhën aktuale.",
   "globalSearch-instructions-notes-4": "Kërkimet e tekstit nuk dallojnë shkronjat e mëdha nga të voglat.",

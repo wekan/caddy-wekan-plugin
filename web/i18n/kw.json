@@ -1,4 +1,10 @@
 {
+  "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - kartennow yn estyllennow owth omdhesedha an *<title>* merkys",
+  "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - kartennow yn rolyow owth omdhesedha an *<title>* merkys",
+  "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - kartennow yn hynsow owth omdhesedha an *<title>* merkys",
+  "operator-board": "estyllen",
+  "operator-list": "rol",
+  "operator-swimlane": "hyns",
   "globalSearch-instructions-heading": "Arghadowyow hwithrans",
   "globalSearch-instructions-notes-3-2": "Dedhyow a yll bos merkys avel niver kowal posek po negedhek, po gans `__predicate_week__`, `__predicate_month__`, `__predicate_quarter__` po `__predicate_year__` rag an termyn a-lemmyn.",
   "globalSearch-instructions-notes-4": "Hwithransow tekst yw heb bern a lytherennow bras po vyghan.",

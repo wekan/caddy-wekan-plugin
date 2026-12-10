@@ -1,4 +1,10 @@
 {
+  "globalSearch-instructions-operator-board": "`__operator_board__:<शीर्षक>` - उन बोर्डों के कार्ड जो *<शीर्षक>* से मेल खाते हैं",
+  "globalSearch-instructions-operator-list": "`__operator_list__:<शीर्षक>` - उन सूचियों के कार्ड जो *<शीर्षक>* से मेल खाती हैं",
+  "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<शीर्षक>` - उन स्विमलेन के कार्ड जो *<शीर्षक>* से मेल खाते हैं",
+  "operator-board": "बोर्ड",
+  "operator-list": "सूची",
+  "operator-swimlane": "स्विमलेन",
   "globalSearch-instructions-heading": "खोज निर्देश",
   "globalSearch-instructions-notes-3-2": "दिन धनात्मक या ऋणात्मक पूर्णांक के रूप में दिए जा सकते हैं, या वर्तमान अवधि के लिए `__predicate_week__`, `__predicate_month__`, `__predicate_quarter__` या `__predicate_year__` का उपयोग किया जा सकता है।",
   "globalSearch-instructions-notes-4": "पाठ खोज में छोटे-बड़े अक्षरों का अंतर नहीं होता।",

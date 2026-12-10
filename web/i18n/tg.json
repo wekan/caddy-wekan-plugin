@@ -1,4 +1,10 @@
 {
+  "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - кортҳои тахтаҳое, ки ба *<title>* мувофиқанд",
+  "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - кортҳои рӯйхатҳое, ки ба *<title>* мувофиқанд",
+  "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - кортҳои хатҳое, ки ба *<title>* мувофиқанд",
+  "operator-board": "тахта",
+  "operator-list": "рӯйхат",
+  "operator-swimlane": "хат",
   "globalSearch-instructions-heading": "Дастурҳои ҷустуҷӯ",
   "globalSearch-instructions-notes-3-2": "Рӯзҳоро метавон ҳамчун адади бутуни мусбат ё манфӣ ё бо `__predicate_week__`, `__predicate_month__`, `__predicate_quarter__` ё `__predicate_year__` барои давраи ҷорӣ муайян кард.",
   "globalSearch-instructions-notes-4": "Ҷустуҷӯи матн ба ҳарфи калон ё хурд ҳассос нест.",

@@ -1,4 +1,10 @@
 {
+  "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - karta yi ci tablo yi dëppoo ak *<title>* bi ñu wax",
+  "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - karta yi ci limu yi dëppoo ak *<title>* bi ñu wax",
+  "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - karta yi nekk ci yoon yi dëppoo ak *<title>* bi ñu wax",
+  "operator-board": "tablo",
+  "operator-list": "limu",
+  "operator-swimlane": "yoon",
   "globalSearch-instructions-heading": "Ndigal yi ngir seet",
   "globalSearch-instructions-notes-3-2": "Man nga wax fan yi ak lim bu mat bu am màndarga + walla -, walla jëfandikoo `__predicate_week__`, `__predicate_month__`, `__predicate_quarter__` walla `__predicate_year__` ngir diir bi ñu nekk.",
   "globalSearch-instructions-notes-4": "Seet mbind du wuute diggante araf yu mag ak araf yu ndaw.",

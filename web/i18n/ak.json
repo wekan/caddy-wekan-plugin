@@ -1,4 +1,10 @@
 {
+  "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - kaads wɔ bɔɔds matching no specified *<title>*",
+  "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - kaads wɔ nhyehyɛes matching no specified *<title>*",
+  "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - kaads wɔ kwans matching no specified *<title>*",
+  "operator-board": "bɔɔd",
+  "operator-list": "nhyehyɛe",
+  "operator-swimlane": "kwan",
   "globalSearch-instructions-heading": "Hwehwɛ Instructions",
   "globalSearch-instructions-notes-3-2": "Wubetumi akyerɛ nna sɛ nɔma mũ a ɛboro 0 anaa nea ɛba fam sen 0, anaa wode `__predicate_week__`, `__predicate_month__`, `__predicate_quarter__` anaa `__predicate_year__` akyerɛ bere a ɛwɔ hɔ seesei no.",
   "globalSearch-instructions-notes-4": "Nsɛm mu nhwehwɛmu no mfa nkyerɛwde akɛse ne nketewa nsonsonoe nyɛ adwuma.",

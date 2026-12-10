@@ -1,4 +1,10 @@
 {
+  "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - chartae in tabulis titulo *<title>* congruentibus",
+  "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - chartae in indicibus titulo *<title>* congruentibus",
+  "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - chartae in semitis titulo *<title>* congruentibus",
+  "operator-board": "tabula",
+  "operator-list": "index",
+  "operator-swimlane": "semita",
   "globalSearch-instructions-heading": "Praecepta quaerendi",
   "globalSearch-instructions-notes-3-2": "Dies indicari possunt numero integro positivo aut negativo, vel per `__predicate_week__`, `__predicate_month__`, `__predicate_quarter__` aut `__predicate_year__` pro spatio temporis praesenti.",
   "globalSearch-instructions-notes-4": "Quaestiones textus litteras maiusculas a minusculis non distinguunt.",

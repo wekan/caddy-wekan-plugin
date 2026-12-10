@@ -1,4 +1,10 @@
 {
+  "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - په هغو تختو کې کارتونه چې له ټاکلي *<title>* سره سمون لري",
+  "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - په هغو لړليکونو کې کارتونه چې له ټاکلي *<title>* سره سمون لري",
+  "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - په هغو کرښو کې کارتونه چې له ټاکلي *<title>* سره سمون لري",
+  "operator-board": "تخته",
+  "operator-list": "لړليک",
+  "operator-swimlane": "کرښه",
   "globalSearch-instructions-heading": "د لټون لارښوونې",
   "globalSearch-instructions-notes-3-2": "ورځې د مثبت يا منفي بشپړ شمېر په توګه، يا د اوسنۍ مودې لپاره د `__predicate_week__`، `__predicate_month__`، `__predicate_quarter__` يا `__predicate_year__` په کارولو ټاکل کېدای شي.",
   "globalSearch-instructions-notes-4": "متني لټون د لويو او کوچنيو تورو توپير نه کوي.",

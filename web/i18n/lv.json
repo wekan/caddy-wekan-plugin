@@ -1,4 +1,10 @@
 {
+  "globalSearch-instructions-operator-board": "`__operator_board__:<title>` — kartītes tāfelēs ar norādīto nosaukumu *<title>*",
+  "globalSearch-instructions-operator-list": "`__operator_list__:<title>` — kartītes sarakstos ar norādīto nosaukumu *<title>*",
+  "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` — kartītes joslās ar norādīto nosaukumu *<title>*",
+  "operator-board": "dēlis",
+  "operator-list": "saraksts",
+  "operator-swimlane": "plaukimo juosta",
   "globalSearch-instructions-heading": "Meklēšanas norādījumi",
   "globalSearch-instructions-notes-3-2": "Dienas var norādīt kā pozitīvu vai negatīvu veselu skaitli vai izmantot `__predicate_week__`, `__predicate_month__`, `__predicate_quarter__` vai `__predicate_year__` pašreizējam periodam.",
   "globalSearch-instructions-notes-4": "Teksta meklēšanā netiek ņemts vērā burtu lielums.",

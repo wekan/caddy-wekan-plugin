@@ -1,4 +1,10 @@
 {
+  "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - kort i tavler, der matcher den angivne *<title>*",
+  "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - kort i lister, der matcher den angivne *<title>*",
+  "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - kort i svømmebaner, der matcher den angivne *<title>*",
+  "operator-board": "tavle",
+  "operator-list": "liste",
+  "operator-swimlane": "svømmebane",
   "globalSearch-instructions-heading": "Søgevejledning",
   "globalSearch-instructions-notes-3-2": "Dage kan angives som et positivt eller negativt heltal eller med `__predicate_week__`, `__predicate_month__`, `__predicate_quarter__` eller `__predicate_year__` for den aktuelle periode.",
   "globalSearch-instructions-notes-4": "Tekstsøgninger skelner ikke mellem store og små bogstaver.",

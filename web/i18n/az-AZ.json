@@ -1,4 +1,10 @@
 {
+  "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - ​​göstərilən *<title>* ilə uyğun gələn lövhələrdəki kartlar",
+  "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - ​​göstərilən *<title>* ilə uyğun gələn siyahılardakı kartlar",
+  "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - ​​göstərilən *<title>* ilə uyğun gələn üzgüçülük zolaqlarında kartlar",
+  "operator-board": "lövhə",
+  "operator-list": "siyahı",
+  "operator-swimlane": "üzgüçülük yolu",
   "globalSearch-instructions-heading": "Axtarış Təlimatları",
   "globalSearch-instructions-notes-3-2": "Günlər müsbət və ya mənfi tam ədəd kimi və ya cari dövr üçün `__predicate_week__`, `__predicate_month__`, `__predicate_quarter__` və ya `__predicate_year__` istifadə edilə bilər.",
   "globalSearch-instructions-notes-4": "Mətn axtarışları hərflərə həssasdır.",

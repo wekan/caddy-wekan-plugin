@@ -1,4 +1,10 @@
 {
+  "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - kartad laudoil, miččiden nimes om *<title>*",
+  "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - kartad lugetišil, miččiden nimes om *<title>*",
+  "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - kartad ujundšoiduil, miččiden nimes om *<title>*",
+  "operator-board": "laud",
+  "operator-list": "lugetiž",
+  "operator-swimlane": "ujundšoid",
   "globalSearch-instructions-heading": "Ecindan opastused",
   "globalSearch-instructions-notes-3-2": "Päividen lugun voi märita pozitivine libo negativine kogonaine lugu, libo kävutada `__predicate_week__`, `__predicate_month__`, `__predicate_quarter__` libo `__predicate_year__` nügüdläižen aigkeskustan täht.",
   "globalSearch-instructions-notes-4": "Tekstan ecind ei erištele surid da penid kirjamid.",

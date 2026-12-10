@@ -1,4 +1,10 @@
 {
+  "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - карткі ў дошках, якія адпавядаюць указанаму *<title>*",
+  "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - карткі ў спісах, якія адпавядаюць указанаму *<title>*",
+  "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - карткі на дарожках, якія адпавядаюць указанаму *<title>*",
+  "operator-board": "дошка",
+  "operator-list": "спіс",
+  "operator-swimlane": "дарожка",
   "globalSearch-instructions-heading": "Інструкцыі па пошуку",
   "globalSearch-instructions-notes-3-2": "Дні могуць быць указаны як дадатны або адмоўны цэлы лік або з дапамогай `__predicate_week__`, `__predicate_month__`, `__predicate_quarter__` або `__predicate_year__` для бягучага перыяду.",
   "globalSearch-instructions-notes-4": "Пошук тэксту не ўлічвае рэгістр.",

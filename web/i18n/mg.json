@@ -1,4 +1,10 @@
 {
+  "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - karatra ao amin'ny solaitra mifanaraka amin'ny *<title>* voafaritra",
+  "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - karatra ao amin'ny lisitra mifanaraka amin'ny *<title>* voafaritra",
+  "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - karatra ao amin'ny lalana mifanaraka amin'ny *<title>* voafaritra",
+  "operator-board": "solaitra",
+  "operator-list": "lisitra",
+  "operator-swimlane": "lalana",
   "globalSearch-instructions-heading": "Torolalana fikarohana",
   "globalSearch-instructions-notes-3-2": "Azo faritana ho isa feno miabo na miiba ny andro, na amin'ny `__predicate_week__`, `__predicate_month__`, `__predicate_quarter__` na `__predicate_year__` ho an'ny vanim-potoana ankehitriny.",
   "globalSearch-instructions-notes-4": "Tsy manavaka renisoratra sy zanatsoratra ny fikarohana soratra.",

@@ -1,4 +1,10 @@
 {
+  "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - kards sa pisaras matching the specified *<title>*",
+  "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - kards sa listahans matching the specified *<title>*",
+  "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - kards sa daans matching the specified *<title>*",
+  "operator-board": "pisara",
+  "operator-list": "listahan",
+  "operator-swimlane": "daan",
   "globalSearch-instructions-heading": "Maghanap Instructions",
   "globalSearch-instructions-notes-3-2": "Mga araw maaaring maging specified bilang a positive o negative integer o using `__predicate_week__`, `__predicate_month__`, `__predicate_quarter__` o `__predicate_year__` para sa the kasalukuyan period.",
   "globalSearch-instructions-notes-4": "Teksto searches ay case insensitive.",

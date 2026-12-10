@@ -1,4 +1,10 @@
 {
+  "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - emakhadi lasemabhodini lahambelana ne-*<title>* lebaluliwe",
+  "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - emakhadi lasetinhlu lahambelana ne-*<title>* lebaluliwe",
+  "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - emakhadi lasemitileni lahambelana ne-*<title>* lebaluliwe",
+  "operator-board": "libhodi",
+  "operator-list": "luhlu",
+  "operator-swimlane": "umzila",
   "globalSearch-instructions-heading": "Ticondziso Tekusesha",
   "globalSearch-instructions-notes-3-2": "Emalanga angabalulwa ngenombolo lephelele lenhle noma lembi, noma ngekusebentisa `__predicate_week__`, `__predicate_month__`, `__predicate_quarter__` noma `__predicate_year__` kulesikhatsi sanyalo.",
   "globalSearch-instructions-notes-4": "Kusesha umbhalo akunandzaba nekutsi tinhlavu tinkhulu noma tincane.",

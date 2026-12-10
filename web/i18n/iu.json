@@ -1,4 +1,10 @@
 {
+  "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - ᓇᓗᓇᐃᖅᑕᐅᔪᒧᑦ *<title>* ᓇᓕᒧᑦᑐᓂ ᐊᓪᓚᕕᓐᓂ ᐊᓪᓚᖅᓯᒪᔪᑦ",
+  "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - ᓇᓗᓇᐃᖅᑕᐅᔪᒧᑦ *<title>* ᓇᓕᒧᑦᑐᓂ ᑎᑎᖅᑲᓕᐊᓂ ᐊᓪᓚᖅᓯᒪᔪᑦ",
+  "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - ᓇᓗᓇᐃᖅᑕᐅᔪᒧᑦ *<title>* ᓇᓕᒧᑦᑐᓂ ᐊᖅᑯᑎᓂ ᐊᓪᓚᖅᓯᒪᔪᑦ",
+  "operator-board": "ᐊᓪᓚᕕᒃ",
+  "operator-list": "ᑎᑎᖅᑲᓕᐊᖅ",
+  "operator-swimlane": "ᐊᖅᑯᑎ",
   "globalSearch-instructions-heading": "ᕿᓂᕐᓂᐅᑉ ᐊᑐᖅᑕᐅᓂᖓ",
   "globalSearch-instructions-notes-3-2": "ᐅᓪᓗᑦ ᓈᓴᐅᑎᓕᒫᒥᒃ ᐅᖓᑖᓂᒃ ᐅᕝᕙᓘᓐᓃᑦ ᑐᖔᓂᒃ ᐊᑐᕐᓗᒍ ᐅᕝᕙᓘᓐᓃᑦ ᒫᓐᓇᐅᔪᒧᑦ ᐱᕕᒃᓴᒧᑦ `__predicate_week__`, `__predicate_month__`, `__predicate_quarter__` ᐅᕝᕙᓘᓐᓃᑦ `__predicate_year__` ᐊᑐᕐᓗᒍ ᓇᓗᓇᐃᖅᑕᐅᒍᓐᓇᖅᑐᑦ.",
   "globalSearch-instructions-notes-4": "ᑎᑎᖅᑲᕐᒥᒃ ᕿᓂᕐᓂᖅ ᐊᖏᔪᓂᒃ ᒥᑭᔪᓂᓪᓗ ᑎᑎᖅᑲᓂᒃ ᐊᔾᔨᒌᑎᑦᓯᔪᖅ.",

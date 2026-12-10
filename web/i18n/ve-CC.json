@@ -1,4 +1,10 @@
 {
+  "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - schede inte quadri che i corisponde al *<title>* indicà",
+  "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - schede inte liste che łe corisponde al *<title>* indicà",
+  "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - schede inte corsie che łe corisponde al *<title>* indicà",
+  "operator-board": "bacheca",
+  "operator-list": "lista",
+  "operator-swimlane": "corsia",
   "globalSearch-instructions-heading": "Istrusion de serca",
   "globalSearch-instructions-notes-3-2": "I dì i se pol indicar co un nùmaro intero positivo o negativo, o doparando `__predicate_week__`, `__predicate_month__`, `__predicate_quarter__` o `__predicate_year__` par el periodo corente.",
   "globalSearch-instructions-notes-4": "Łe serche de testo no łe distingue maiùscołe e minùscołe.",

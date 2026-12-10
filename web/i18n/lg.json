@@ -1,4 +1,10 @@
 {
+  "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - kaadi mu mbaawo matching specified *<title>*",
+  "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - kaadi mu nkalala matching specified *<title>*",
+  "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - kaadi mu obukubo matching specified *<title>*",
+  "operator-board": "lubaawo",
+  "operator-list": "lukalala",
+  "operator-swimlane": "akakubo",
   "globalSearch-instructions-heading": "Noonya Instructions",
   "globalSearch-instructions-notes-3-2": "Nnaku sobola ba specified nga positive oba negative integer oba ng'okozesa `__predicate_week__`, `__predicate_month__`, `__predicate_quarter__` oba `__predicate_year__` ku lwa ekiriwo period.",
   "globalSearch-instructions-notes-4": "Bigambo searches biri case insensitive.",

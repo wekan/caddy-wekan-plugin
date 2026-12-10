@@ -1,4 +1,10 @@
 {
+  "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - fitxes en taulers que coincideixen amb el *<title>* especificat",
+  "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - fitxes a les llistes que coincideixen amb el *<title>* especificat",
+  "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - fitxes en carrils que coincideixen amb el *<title>* especificat",
+  "operator-board": "tauler",
+  "operator-list": "llista",
+  "operator-swimlane": "carril",
   "globalSearch-instructions-heading": "Instruccions de cerca",
   "globalSearch-instructions-notes-3-2": "Els dies es poden especificar com a nombre enter positiu o negatiu o utilitzant `__predicate_week__`, `__predicate_month__`, `__predicate_quarter__` o `__predicate_year__` per al període actual.",
   "globalSearch-instructions-notes-4": "Les cerques de text no distingeixen entre majúscules i minúscules.",

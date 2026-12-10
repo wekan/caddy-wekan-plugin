@@ -1,4 +1,10 @@
 {
+  "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - සඳහන් කළ *<title>* සමඟ ගැළපෙන පුවරුවල කාඩ්පත්",
+  "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - සඳහන් කළ *<title>* සමඟ ගැළපෙන ලැයිස්තුවල කාඩ්පත්",
+  "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - සඳහන් කළ *<title>* සමඟ ගැළපෙන පිහිනුම් මංතීරුවල කාඩ්පත්",
+  "operator-board": "පුවරුව",
+  "operator-list": "ලැයිස්තුව",
+  "operator-swimlane": "පිහිනුම්මංතීරුව",
   "globalSearch-instructions-heading": "සෙවුම් උපදෙස්",
   "globalSearch-instructions-notes-3-2": "දින ධන හෝ සෘණ පූර්ණ සංඛ්‍යාවක් ලෙස හෝ වත්මන් කාලසීමාව සඳහා `__predicate_week__`, `__predicate_month__`, `__predicate_quarter__` හෝ `__predicate_year__` භාවිතයෙන් දැක්විය හැක.",
   "globalSearch-instructions-notes-4": "පෙළ සෙවුම් විශාල හා කුඩා අකුරු නොසලකා හරියි.",

@@ -1,4 +1,10 @@
 {
+  "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - ನಿರ್ದಿಷ್ಟಪಡಿಸಿದ *<title>* ಗೆ ಹೊಂದುವ ಫಲಕಗಳಲ್ಲಿನ ಕಾರ್ಡ್‌ಗಳು",
+  "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - ನಿರ್ದಿಷ್ಟಪಡಿಸಿದ *<title>* ಗೆ ಹೊಂದುವ ಪಟ್ಟಿಗಳಲ್ಲಿನ ಕಾರ್ಡ್‌ಗಳು",
+  "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - ನಿರ್ದಿಷ್ಟಪಡಿಸಿದ *<title>* ಗೆ ಹೊಂದುವ ಪಥಗಳಲ್ಲಿನ ಕಾರ್ಡ್‌ಗಳು",
+  "operator-board": "ಫಲಕ",
+  "operator-list": "ಪಟ್ಟಿ",
+  "operator-swimlane": "ಪಥ",
   "globalSearch-instructions-heading": "ಹುಡುಕಾಟ ಸೂಚನೆಗಳು",
   "globalSearch-instructions-notes-3-2": "ದಿನಗಳನ್ನು ಧನಾತ್ಮಕ ಅಥವಾ ಋಣಾತ್ಮಕ ಪೂರ್ಣಾಂಕವಾಗಿ ಅಥವಾ ಪ್ರಸ್ತುತ ಅವಧಿಗೆ `__predicate_week__`, `__predicate_month__`, `__predicate_quarter__` ಅಥವಾ `__predicate_year__` ಬಳಸಿ ಸೂಚಿಸಬಹುದು.",
   "globalSearch-instructions-notes-4": "ಪಠ್ಯ ಹುಡುಕಾಟಗಳು ಅಕ್ಷರದ ದೊಡ್ಡ-ಚಿಕ್ಕ ವ್ಯತ್ಯಾಸವನ್ನು ಪರಿಗಣಿಸುವುದಿಲ್ಲ.",

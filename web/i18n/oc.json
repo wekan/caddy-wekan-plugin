@@ -1,4 +1,10 @@
 {
+  "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - cartas dels tablèus que correspondon al *<title>* indicat",
+  "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - cartas dins de listas que correspondon al *<title>* especificat",
+  "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - cartas dins de corredors que correspondon al *<title>* especificat",
+  "operator-board": "tablèu",
+  "operator-list": "lista",
+  "operator-swimlane": "linha de natacion",
   "globalSearch-instructions-heading": "Instruccions de recèrca",
   "globalSearch-instructions-notes-3-2": "Los jorns se pòdon especificar amb un nombre entièr positiu o negatiu, o amb `__predicate_week__`, `__predicate_month__`, `__predicate_quarter__` o `__predicate_year__` per la periòda actuala.",
   "globalSearch-instructions-notes-4": "Las recèrcas de tèxt fan pas de diferéncia entre majusculas e minusculas.",

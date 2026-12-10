@@ -1,4 +1,10 @@
 {
+  "globalSearch-instructions-operator-board": "`__operator_board__:<τίτλος>` - κάρτες σε πίνακες που ταιριάζουν με τον *<τίτλο>*",
+  "globalSearch-instructions-operator-list": "`__operator_list__:<τίτλος>` - κάρτες σε λίστες που ταιριάζουν με τον *<τίτλο>*",
+  "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<τίτλος>` - κάρτες σε διαδρόμους που ταιριάζουν με τον *<τίτλο>*",
+  "operator-board": "πίνακας",
+  "operator-list": "λίστα",
+  "operator-swimlane": "διάδρομος",
   "globalSearch-instructions-heading": "Οδηγίες αναζήτησης",
   "globalSearch-instructions-notes-3-2": "Οι ημέρες μπορούν να δοθούν ως θετικός ή αρνητικός ακέραιος, ή με `__predicate_week__`, `__predicate_month__`, `__predicate_quarter__` ή `__predicate_year__` για την τρέχουσα περίοδο.",
   "globalSearch-instructions-notes-4": "Οι αναζητήσεις κειμένου δεν κάνουν διάκριση πεζών-κεφαλαίων.",

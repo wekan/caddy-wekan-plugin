@@ -1,4 +1,10 @@
 {
+  "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - ​​పేర్కొన్న *<title>*కి సరిపోలే బోర్డులలోని కార్డ్‌లు",
+  "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - ​​పేర్కొన్న *<title>*కి సరిపోలే జాబితాలలోని కార్డ్‌లు",
+  "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - ​​పేర్కొన్న *<title>*కి సరిపోలే స్విమ్‌లేన్‌లలోని కార్డ్‌లు",
+  "operator-board": "బోర్డు",
+  "operator-list": "జాబితా",
+  "operator-swimlane": "ఈత కొట్టు",
   "globalSearch-instructions-heading": "శోధన సూచనలు",
   "globalSearch-instructions-notes-3-2": "రోజులను ధనాత్మక లేదా ప్రతికూల పూర్ణాంకంగా పేర్కొనవచ్చు లేదా ప్రస్తుత కాలానికి `__predicate_week__`, `__predicate_month__`, `__predicate_quarter__` లేదా `__predicate_year__`ని ఉపయోగించవచ్చు.",
   "globalSearch-instructions-notes-4": "వచన శోధనలు కేస్ సెన్సిటివ్‌గా ఉంటాయి.",

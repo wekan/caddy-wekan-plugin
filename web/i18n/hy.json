@@ -1,4 +1,10 @@
 {
+  "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - ​​քարտեր տախտակների մեջ, որոնք համապատասխանում են նշված *<title>*",
+  "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - ​​քարտեր ցուցակներում, որոնք համապատասխանում են նշված *<title>*",
+  "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - ​​քարտեր լողավազաններում, որոնք համապատասխանում են նշված *<title>*",
+  "operator-board": "տախտակ",
+  "operator-list": "ցուցակը",
+  "operator-swimlane": "լողացող",
   "globalSearch-instructions-heading": "Որոնման հրահանգներ",
   "globalSearch-instructions-notes-3-2": "Օրերը կարող են նշվել որպես դրական կամ բացասական ամբողջ թիվ կամ օգտագործելով `__predicate_week__`, `__predicate_month__`, `__predicate_quarter__` կամ `__predicate_year__` ընթացիկ ժամանակահատվածի համար:",
   "globalSearch-instructions-notes-4": "Տեքստային որոնումները մեծատառերի նկատմամբ զգայուն չեն:",

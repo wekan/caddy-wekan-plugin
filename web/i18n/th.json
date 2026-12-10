@@ -1,4 +1,10 @@
 {
+  "globalSearch-instructions-operator-board": "`__operator_board__:<หัวข้อ>` - การ์ดในบอร์ดที่ตรงกับ *<หัวข้อ>* ที่ระบุ",
+  "globalSearch-instructions-operator-list": "`__operator_list__:<หัวข้อ>` - การ์ดในรายการที่ตรงกับ *<หัวข้อ>* ที่ระบุ",
+  "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<หัวข้อ>` - การ์ดในสวิมเลนที่ตรงกับ *<หัวข้อ>* ที่ระบุ",
+  "operator-board": "บอร์ด",
+  "operator-list": "รายการ",
+  "operator-swimlane": "สวิมเลน",
   "globalSearch-instructions-heading": "คำแนะนำการค้นหา",
   "globalSearch-instructions-notes-3-2": "ระบุจำนวนวันเป็นจำนวนเต็มบวกหรือลบก็ได้ หรือใช้ `__predicate_week__`, `__predicate_month__`, `__predicate_quarter__` หรือ `__predicate_year__` สำหรับช่วงเวลาปัจจุบัน",
   "globalSearch-instructions-notes-4": "การค้นหาข้อความไม่แยกตัวพิมพ์ใหญ่เล็ก",

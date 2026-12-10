@@ -1,4 +1,10 @@
 {
+  "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - ыйыллыбыт *<title>* сөп түбэһэр дуоскалар карточкалара",
+  "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - ыйыллыбыт *<title>* сөп түбэһэр испииһэктэр карточкалара",
+  "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - ыйыллыбыт *<title>* сөп түбэһэр суоллар карточкалара",
+  "operator-board": "дуоска",
+  "operator-list": "испииһэк",
+  "operator-swimlane": "суол",
   "globalSearch-instructions-heading": "Көрдөөһүн нэһилиэгэ",
   "globalSearch-instructions-notes-3-2": "Күнү улахан нолуок эбэтэр отут нолуок бүтүн нүөмэринэн, эбэтэр билиҥҥи кэмнээҕи `__predicate_week__`, `__predicate_month__`, `__predicate_quarter__` эбэтэр `__predicate_year__` диэн ыйыахха сөп.",
   "globalSearch-instructions-notes-4": "Тиэкиһи көрдөөһүн улахан-кыра буукубаны араарбата.",

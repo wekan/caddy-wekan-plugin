@@ -1,4 +1,10 @@
 {
+  "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - གསལ་བཀོད་ *<title>* དང་མཐུན་པའི་བྱང་གཞི་ནང་གི་ཤོག་བྱང་།",
+  "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - གསལ་བཀོད་ *<title>* དང་མཐུན་པའི་ཐོ་གཞུང་ནང་གི་ཤོག་བྱང་།",
+  "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - གསལ་བཀོད་ *<title>* དང་མཐུན་པའི་ཆུ་ལམ་ནང་གི་ཤོག་བྱང་།",
+  "operator-board": "བྱང་གཞི།",
+  "operator-list": "ཐོ་གཞུང་།",
+  "operator-swimlane": "ཆུ་ལམ།",
   "globalSearch-instructions-heading": "འཚོལ་ཞིབ་བཀོད་ཁྱབ།",
   "globalSearch-instructions-notes-3-2": "ཉིན་གྲངས་ཕོ་ཡང་ན་མོ་ཧྲིལ་གྲངས་ཀྱིས་ཡང་ན་ད་ལྟའི་དུས་ཡུན་ལ་ `__predicate_week__`, `__predicate_month__`, `__predicate_quarter__` ཡང་ན་ `__predicate_year__` སྤྱད་ནས་གསལ་བཀོད་བྱེད་ཆོག",
   "globalSearch-instructions-notes-4": "ཡི་གེ་འཚོལ་ཞིབ་ཀྱིས་ཡིག་ཆེ་ཆུང་ལ་ཁྱད་པར་མི་བྱེད།",

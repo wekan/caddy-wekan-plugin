@@ -1,4 +1,10 @@
 {
+  "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - ngaahi kaati ʻi he ngaahi papa ʻoku fehoanaki mo e *<title>* kuo fakahā",
+  "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - ngaahi kaati ʻi he ngaahi lisi ʻoku fehoanaki mo e *<title>* kuo fakahā",
+  "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - ngaahi kaati ʻi he ngaahi hala ʻoku fehoanaki mo e *<title>* kuo fakahā",
+  "operator-board": "papa",
+  "operator-list": "lisi",
+  "operator-swimlane": "hala",
   "globalSearch-instructions-heading": "Ngaahi Fakahinohino ki he Kumi",
   "globalSearch-instructions-notes-3-2": "ʻE lava ke fakahā ʻa e ngaahi ʻaho ko ha fika kakato lahi ange pe siʻi ange ʻi he noa pe ʻaki ʻa e `__predicate_week__`, `__predicate_month__`, `__predicate_quarter__` pe `__predicate_year__` ki he vahaʻa taimi lolotonga.",
   "globalSearch-instructions-notes-4": "ʻOku ʻikai tokanga ʻa e kumi tohi ki he mataʻitohi lahi pe siʻi.",

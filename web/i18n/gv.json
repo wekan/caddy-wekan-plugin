@@ -1,4 +1,10 @@
 {
+  "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - kaartyn ayns boayrdyn ta coardail rish *<title>*",
+  "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - kaartyn ayns rolleyghyn ta coardail rish *<title>*",
+  "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - kaartyn ayns cassanyn ta coardail rish *<title>*",
+  "operator-board": "boayrd",
+  "operator-list": "rolley",
+  "operator-swimlane": "cassan",
   "globalSearch-instructions-heading": "Stiurey shirrey",
   "globalSearch-instructions-notes-3-2": "Foddee laghyn ve soilshit myr slane-earroo mie ny olk, ny lesh `__predicate_week__`, `__predicate_month__`, `__predicate_quarter__` ny `__predicate_year__` son yn earish t'ayn nish.",
   "globalSearch-instructions-notes-4": "Cha nel shirrey teks geillagh da case.",

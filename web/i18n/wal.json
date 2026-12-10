@@ -1,4 +1,10 @@
 {
+  "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - erissettida *<title>* sunttaara gaittiya bookkiyaatun de'iya kaardiyaata",
+  "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - erissettida *<title>* sunttaara gaittiya mazgabaatun de'iya kaardiyaata",
+  "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - erissettida *<title>* sunttaara gaittiya ogeta giddon de'iya kaardiyaata",
+  "operator-board": "bookkiya",
+  "operator-list": "mazgabaa",
+  "operator-swimlane": "ogiya",
   "globalSearch-instructions-heading": "Koyiyo kaaletuwaa",
   "globalSearch-instructions-notes-3-2": "Gallassati loo'o woykko iitta kumetta qoodan woykko ha77i wodiyaas `__predicate_week__`, `__predicate_month__`, `__predicate_quarter__` woykko `__predicate_year__` go'ettidi erissettana danddayoosona.",
   "globalSearch-instructions-notes-4": "Xaafuwaa koyiyoogee gita woykko guutha birshshettaa dummayissenna.",

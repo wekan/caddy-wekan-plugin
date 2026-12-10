@@ -1,4 +1,10 @@
 {
+  "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - karty na tabulach pasujących do klucza *<title>*",
+  "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - karty we listach ze wskŏzanym tytułym *<title>*",
+  "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - karty we torach ze wskŏzanym tytułym *<title>*",
+  "operator-board": "tabula",
+  "operator-list": "listy",
+  "operator-swimlane": "ścieżka",
   "globalSearch-instructions-heading": "Instrukcja wyszukiwania",
   "globalSearch-instructions-notes-3-2": "Dni można określać za pomocą liczby dodatniej abo ujemnej, albo za pomocą `__predicate_week__`, `__predicate_month__`, `__predicate_quarter__` abo `__predicate_year__` dlŏ bieżącego okresu.",
   "globalSearch-instructions-notes-4": "We kluczach wyszukiwania wielkie i małe litery można stosować zamiennie.",

@@ -1,4 +1,10 @@
 {
+  "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - 指定された *<title>* に一致するボード内のカード",
+  "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - 指定された *<title>* に一致するリスト内のカード",
+  "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - 指定された *<title>* に一致するスイムレーン内のカード",
+  "operator-board": "ボード",
+  "operator-list": "リスト",
+  "operator-swimlane": "スイムレーン",
   "globalSearch-instructions-heading": "検索手順",
   "globalSearch-instructions-notes-3-2": "日付には正負の整数や、現在からの期間として `__predicate_week__`、`__predicate_month__`、`__predicate_quarter__`、`__predicate_year__` を指定できます。",
   "globalSearch-instructions-notes-4": "テキスト検索では大文字と小文字は区別されません。",

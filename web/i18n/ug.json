@@ -1,4 +1,10 @@
 {
+  "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - كۆرسىتىلگەن * <title> ​​* ماس كېلىدىغان تاختايدىكى كارتا.",
+  "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - تىزىملىكتىكى كارتىلار كۆرسىتىلگەن * <title> ​​*",
+  "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - سۇ ئۈزۈش كۆلچىكىدە كۆرسىتىلگەن * <title> ​​*",
+  "operator-board": "تاختا",
+  "operator-list": "تىزىملىك",
+  "operator-swimlane": "يولاق",
   "globalSearch-instructions-heading": "ئىزدەش كۆرسەتمىسى",
   "globalSearch-instructions-notes-3-2": "كۈنلەرنى ئاكتىپ ياكى سەلبىي پۈتۈن سان قىلىپ بېكىتىشكە ياكى `__predicate_week__`, `__predicate_month__`, `__predicate_quarter__` ياكى `__predicate_year__` نى ئىشلىتىشكە بولىدۇ.",
   "globalSearch-instructions-notes-4": "تېكىست ئىزدەش ئەھۋالغا سەزگۈر ئەمەس.",

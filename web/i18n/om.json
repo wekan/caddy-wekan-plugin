@@ -1,4 +1,10 @@
 {
+  "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - kaardiiwwan gabateewwan *<title>* ibsameen walsiman keessa jiran",
+  "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - kaardiiwwan tarreewwan *<title>* ibsameen walsiman keessa jiran",
+  "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - kaardiiwwan karaalee *<title>* ibsameen walsiman keessa jiran",
+  "operator-board": "gabatee",
+  "operator-list": "tarree",
+  "operator-swimlane": "karaa",
   "globalSearch-instructions-heading": "Qajeelfama Barbaadaa",
   "globalSearch-instructions-notes-3-2": "Guyyoonni lakkoofsa guutuu poozatiivii ykn negaatiivii ta’een, yookaan yeroo ammaa irratti `__predicate_week__`, `__predicate_month__`, `__predicate_quarter__` ykn `__predicate_year__` fayyadamuun ibsamuu danda’u.",
   "globalSearch-instructions-notes-4": "Barbaachi barruu qubee guddaa fi xinnaa adda hin baasu.",

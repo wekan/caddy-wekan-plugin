@@ -1,4 +1,10 @@
 {
+  "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - ନିର୍ଦ୍ଦିଷ୍ଟ *<title>* ସହିତ ମେଳ ଖାଉଥିବା ବୋର୍ଡଗୁଡ଼ିକରେ କାର୍ଡ",
+  "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - ନିର୍ଦ୍ଦିଷ୍ଟ *<title>* ସହିତ ମେଳ ଖାଉଥିବା ତାଲିକାରେ କାର୍ଡ",
+  "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - ନିର୍ଦ୍ଦିଷ୍ଟ *<title>* ସହିତ ମେଳ ଖାଉଥିବା ସ୍ୱିମଲେନ୍‌ରେ କାର୍ଡ",
+  "operator-board": "ବୋର୍ଡ",
+  "operator-list": "ତାଲିକା",
+  "operator-swimlane": "ସ୍ୱିମଲେନ୍",
   "globalSearch-instructions-heading": "ସନ୍ଧାନ ନିର୍ଦ୍ଦେଶାବଳୀ",
   "globalSearch-instructions-notes-3-2": "ସାମ୍ପ୍ରତିକ ଅବଧି ପାଇଁ ଦିନଗୁଡିକ ଏକ ସକରାତ୍ମକ କିମ୍ବା ନକାରାତ୍ମକ ପୂର୍ଣ୍ଣ ସଂଖ୍ୟା ଭାବରେ କିମ୍ବା `__predicate_week__`, `__predicate_month__`, `__predicate_quarter__` କିମ୍ବା `__predicate_year__` ବ୍ୟବହାର କରି ନିର୍ଦ୍ଦିଷ୍ଟ କରାଯାଇପାରିବ।",
   "globalSearch-instructions-notes-4": "ପାଠ୍ୟ ସନ୍ଧାନଗୁଡ଼ିକ କେସ୍ ସମ୍ବେଦନଶୀଳ।",

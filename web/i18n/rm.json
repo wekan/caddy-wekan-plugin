@@ -1,4 +1,10 @@
 {
+  "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - cartas en tabellas che correspundan al *<title>* inditgà",
+  "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - cartas en glistas che correspundan al *<title>* inditgà",
+  "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - cartas en swimlanes che correspundan al *<title>* inditgà",
+  "operator-board": "tabella",
+  "operator-list": "glista",
+  "operator-swimlane": "via",
   "globalSearch-instructions-heading": "Instrucziuns per tschertgar",
   "globalSearch-instructions-notes-3-2": "Ils dis pon vegnir inditgads sco dumber entir positiv u negativ u cun `__predicate_week__`, `__predicate_month__`, `__predicate_quarter__` u `__predicate_year__` per la perioda actuala.",
   "globalSearch-instructions-notes-4": "Tschertgas da text na distinguan betg tranter maiusclas e minusclas.",

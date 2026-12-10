@@ -1,4 +1,10 @@
 {
+  "globalSearch-instructions-operator-board": "`__operator_board__:<title>` — карти на табли што одговараат на зададениот наслов *<title>*",
+  "globalSearch-instructions-operator-list": "`__operator_list__:<title>` — карти во списоци што одговараат на зададениот наслов *<title>*",
+  "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` — карти во ленти што одговараат на зададениот наслов *<title>*",
+  "operator-board": "табло",
+  "operator-list": "список",
+  "operator-swimlane": "поступак",
   "globalSearch-instructions-heading": "Упатства за пребарување",
   "globalSearch-instructions-notes-3-2": "Деновите може да се зададат како позитивен или негативен цел број или со `__predicate_week__`, `__predicate_month__`, `__predicate_quarter__` или `__predicate_year__` за тековниот период.",
   "globalSearch-instructions-notes-4": "Пребарувањата на текст не разликуваат мали и големи букви.",

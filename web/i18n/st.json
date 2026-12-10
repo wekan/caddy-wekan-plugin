@@ -1,4 +1,10 @@
 {
+  "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - dikarete dibotong tse tshwanang le *<title>*",
+  "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - dikarete mananeng a tshwanang le *<title>*",
+  "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - dikarete ditseleng tse tshwanang le *<title>*",
+  "operator-board": "boto",
+  "operator-list": "lenane",
+  "operator-swimlane": "tsela",
   "globalSearch-instructions-heading": "Ditaelo tsa ho batla",
   "globalSearch-instructions-notes-3-2": "Matsatsi a ka hlaloswa e le palo e felletseng e kgolo ho 0 kapa e ka tlase ho 0, kapa ka `__predicate_week__`, `__predicate_month__`, `__predicate_quarter__` kapa `__predicate_year__` bakeng sa nako ya jwale.",
   "globalSearch-instructions-notes-4": "Diphuputso tsa mongolo ha di kgetholle ditlhaku tse kgolo le tse nyenyane.",

@@ -1,4 +1,10 @@
 {
+  "globalSearch-instructions-operator-board": "`__operator_board__:<заглавие>` - карти в табла, съответстващи на зададеното *<заглавие>*",
+  "globalSearch-instructions-operator-list": "`__operator_list__:<заглавие>` - карти в списъци, съответстващи на зададеното *<заглавие>*",
+  "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<заглавие>` - карти в коридори, съответстващи на посоченото *<заглавие>*",
+  "operator-board": "табло",
+  "operator-list": "списък",
+  "operator-swimlane": "коридор",
   "globalSearch-instructions-heading": "Указания за търсене",
   "globalSearch-instructions-notes-3-2": "Дните могат да се задават като положително или отрицателно цяло число или чрез `__predicate_week__`, `__predicate_month__`, `__predicate_quarter__` или `__predicate_year__` за текущия период.",
   "globalSearch-instructions-notes-4": "При търсене в текст не се прави разлика между малки и главни букви.",

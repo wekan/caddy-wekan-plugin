@@ -1,4 +1,10 @@
 {
+  "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - karty w taflach, kotrež podatemu *<title>* wotpowěduja",
+  "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - karty w lisćinach, kotrež podatemu *<title>* wotpowěduja",
+  "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - karty w dróhach, kotrež podatemu *<title>* wotpowěduja",
+  "operator-board": "tafla",
+  "operator-list": "lisćina",
+  "operator-swimlane": "dróha",
   "globalSearch-instructions-heading": "Pokiwy za pytanje",
   "globalSearch-instructions-notes-3-2": "Dny hodźa so jako pozitiwna abo negatiwna cyła ličba podać abo z `__predicate_week__`, `__predicate_month__`, `__predicate_quarter__` abo `__predicate_year__` za aktualny čas.",
   "globalSearch-instructions-notes-4": "Tekstowe pytanja wulke a małe pismiki njerozeznawaja.",

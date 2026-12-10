@@ -1,4 +1,10 @@
 {
+  "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - दिल्ल्या *<title>* क जुळपी फळ्यांतलीं कार्डां",
+  "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - दिल्ल्या *<title>* क जुळपी वळेरींतलीं कार्डां",
+  "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - दिल्ल्या *<title>* क जुळपी मार्गांतलीं कार्डां",
+  "operator-board": "फळो",
+  "operator-list": "वळेरी",
+  "operator-swimlane": "मार्ग",
   "globalSearch-instructions-heading": "सोद सुचोवण्यो",
   "globalSearch-instructions-notes-3-2": "दीस धन वा ऋण पूर्णांकान वा सद्य कालखंडाखातीर `__predicate_week__`, `__predicate_month__`, `__predicate_quarter__` वा `__predicate_year__` वापरून दिवंक मेळटात.",
   "globalSearch-instructions-notes-4": "मजकूर सोद अक्षरांच्या आकाराक धरना.",

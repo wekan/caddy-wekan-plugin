@@ -1,4 +1,10 @@
 {
+  "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - ngā kāri i ngā papa e ōrite ana ki te *<title>* kua tohua",
+  "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - ngā kāri i ngā rārangi e ōrite ana ki te *<title>* kua tohua",
+  "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - ngā kāri i ngā kauhanga e ōrite ana ki te *<title>* kua tohua",
+  "operator-board": "papa",
+  "operator-list": "rārangi",
+  "operator-swimlane": "kauhanga",
   "globalSearch-instructions-heading": "Ngā Tohutohu Rapu",
   "globalSearch-instructions-notes-3-2": "Ka taea te tohu rā hei tau tōpū tōrunga, tōraro rānei, mā `__predicate_week__`, `__predicate_month__`, `__predicate_quarter__`, `__predicate_year__` rānei mō te wā o nāianei.",
   "globalSearch-instructions-notes-4": "Kāore ngā rapu kuputuhi e aro ki te pūmatua, pūriki rānei.",

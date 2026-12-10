@@ -1,4 +1,10 @@
 {
+  "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - ወረቀት ካርዳት ኣብ ምስ *<title>* ዝሰማምዓ ምዱዳት",
+  "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - ወረቀት ካርዳት ኣብ ምስ *<title>* ዝሰማምዑ ዝርዝራት",
+  "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - ወረቀት ካርዳት ኣብ ምስ *<title>* ዝሰማምዑ መገድታት",
+  "operator-board": "ምዱድ",
+  "operator-list": "ዝርዝር",
+  "operator-swimlane": "መገዲ",
   "globalSearch-instructions-heading": "መምርሒ ድለያ",
   "globalSearch-instructions-notes-3-2": "መዓልትታት ብኣወንታዊ ወይ ኣሉታዊ ምሉእ ቍጽሪ፣ ወይ ንናይ ሕጂ ግዜ ብ `__predicate_week__`፣ `__predicate_month__`፣ `__predicate_quarter__` ወይ `__predicate_year__` ክጽሓፉ ይኽእሉ።",
   "globalSearch-instructions-notes-4": "ድለያ ጽሑፍ ንዓበይትን ንኣሽቱን ፊደላት ኣይፈልን።",

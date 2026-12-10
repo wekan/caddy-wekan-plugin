@@ -1,4 +1,10 @@
 {
+  "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - kartoj en tabuloj kongruaj kun la indikita *<title>*",
+  "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - kartoj en listoj kongruaj kun la indikita *<title>*",
+  "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - kartoj en naĝlinioj kongruaj kun la indikita *<title>*",
+  "operator-board": "tabulo",
+  "operator-list": "listo",
+  "operator-swimlane": "naĝlinio",
   "globalSearch-instructions-heading": "Serĉaj instrukcioj",
   "globalSearch-instructions-notes-3-2": "Tagoj povas esti indikataj kiel pozitiva aŭ negativa entjero, aŭ per `__predicate_week__`, `__predicate_month__`, `__predicate_quarter__` aŭ `__predicate_year__` por la nuna periodo.",
   "globalSearch-instructions-notes-4": "Tekstaj serĉoj ne distingas usklecon.",

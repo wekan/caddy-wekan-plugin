@@ -1,4 +1,10 @@
 {
+  "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - নিৰ্দিষ্ট *<title>*-ৰ সৈতে মিলা বৰ্ডসমূহৰ কাৰ্ড",
+  "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - নিৰ্দিষ্ট *<title>*-ৰ সৈতে মিলা তালিকাসমূহৰ কাৰ্ড",
+  "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - নিৰ্দিষ্ট *<title>*-ৰ সৈতে মিলা ছুইমলেনসমূহৰ কাৰ্ড",
+  "operator-board": "বৰ্ড",
+  "operator-list": "তালিকা",
+  "operator-swimlane": "ছুইমলেন",
   "globalSearch-instructions-heading": "সন্ধানৰ নিৰ্দেশনা",
   "globalSearch-instructions-notes-3-2": "দিন ধনাত্মক বা ঋণাত্মক পূৰ্ণসংখ্যাৰে, অথবা বৰ্তমান সময়ছোৱাৰ বাবে `__predicate_week__`, `__predicate_month__`, `__predicate_quarter__` বা `__predicate_year__` ব্যৱহাৰ কৰি নিৰ্ধাৰণ কৰিব পাৰি।",
   "globalSearch-instructions-notes-4": "পাঠ সন্ধানত ডাঙৰ-সৰু আখৰৰ পাৰ্থক্য ধৰা নহয়।",

@@ -1,4 +1,10 @@
 {
+  "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - karchinan den tablanan ku coinsidan ku *<title>*",
+  "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - karchinan den listas ku coinsiden ku e *<title>* espesificado",
+  "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - karchinan den kamindanan ku coinsiden ku e *<title>* espesificado",
+  "operator-board": "tabla",
+  "operator-list": "lista",
+  "operator-swimlane": "kaminda",
   "globalSearch-instructions-heading": "Instrucshonnan di búskeda",
   "globalSearch-instructions-notes-3-2": "E dianan pueden espesificarse como un entero positibo òf negatibo òf usando `__predicate_week__`, `__predicate_month__`, `__predicate_quarter__` òf `__predicate_year__` pa e período actual.",
   "globalSearch-instructions-notes-4": "E búskedas di teksto no distinguen entre mayúsculas i minúsculas.",

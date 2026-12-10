@@ -1,4 +1,10 @@
 {
+  "globalSearch-instructions-operator-board": "`__operator_board__:<title>` — kartice na pločama koje odgovaraju zadanom naslovu *<title>*",
+  "globalSearch-instructions-operator-list": "`__operator_list__:<title>` — kartice u popisima koji odgovaraju zadanom naslovu *<title>*",
+  "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` — kartice u stazama koje odgovaraju zadanom naslovu *<title>*",
+  "operator-board": "ploča",
+  "operator-list": "lista",
+  "operator-swimlane": "traka",
   "globalSearch-instructions-heading": "Upute za pretraživanje",
   "globalSearch-instructions-notes-3-2": "Dani se mogu zadati kao pozitivan ili negativan cijeli broj ili pomoću `__predicate_week__`, `__predicate_month__`, `__predicate_quarter__` ili `__predicate_year__` za trenutačno razdoblje.",
   "globalSearch-instructions-notes-4": "Pretraživanje teksta ne razlikuje velika i mala slova.",

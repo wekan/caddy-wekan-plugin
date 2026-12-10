@@ -1,4 +1,10 @@
 {
+  "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - a megadott *<title>* címre illeszkedő táblákban lévő kártyák",
+  "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - a megadott *<title>* címre illeszkedő listákban lévő kártyák",
+  "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - a megadott *<title>* címre illeszkedő úszósávokban lévő kártyák",
+  "operator-board": "Tábla",
+  "operator-list": "Lista",
+  "operator-swimlane": "Úszósáv",
   "globalSearch-instructions-heading": "Keresési Utasítások",
   "globalSearch-instructions-notes-3-2": "A napok pozitív vagy negatív egész számként adhatók meg, vagy a `__predicate_week__`, `__predicate_month__`, `__predicate_quarter__` vagy `__predicate_year__` használatával az aktuális időszakra.",
   "globalSearch-instructions-notes-4": "A szöveges keresések immunisak a kis-nagybetűkre.",

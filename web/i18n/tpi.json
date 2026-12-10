@@ -1,4 +1,10 @@
 {
+  "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - ol kat insait long ol bot i gat nem i wankain long *<title>* yu makim",
+  "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - ol kat insait long ol lis i gat nem i wankain long *<title>* yu makim",
+  "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - ol kat insait long ol rot bilong kat i gat nem i wankain long *<title>* yu makim",
+  "operator-board": "Bot",
+  "operator-list": "Lis",
+  "operator-swimlane": "Rot",
   "globalSearch-instructions-heading": "Ol tok bilong helpim yu painim",
   "globalSearch-instructions-notes-3-2": "Yu ken makim ol de olsem namba i no gat hap i gat plus o minus, o yusim `__predicate_week__`, `__predicate_month__`, `__predicate_quarter__` o `__predicate_year__` bilong hap taim bilong nau.",
   "globalSearch-instructions-notes-4": "Painim teks i no skelim bikpela na liklik leta.",

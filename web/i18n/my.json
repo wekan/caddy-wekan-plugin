@@ -1,4 +1,10 @@
 {
+  "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - သတ်မှတ်ထားသော *<title>* နှင့် ကိုက်ညီသည့် ဘုတ်များရှိ ကတ်များ",
+  "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - သတ်မှတ်ထားသော *<title>* နှင့် ကိုက်ညီသည့် စာရင်းများရှိ ကတ်များ",
+  "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - သတ်မှတ်ထားသော *<title>* နှင့် ကိုက်ညီသည့် ရေကူးလမ်းကြောင်းများရှိ ကတ်များ",
+  "operator-board": "ဘုတ်",
+  "operator-list": "စာရင်း",
+  "operator-swimlane": "ရေကူးလမ်းကြောင်း",
   "globalSearch-instructions-heading": "ရှာဖွေရန် လမ်းညွှန်ချက်များ",
   "globalSearch-instructions-notes-3-2": "ရက်များကို အပေါင်း သို့မဟုတ် အနုတ်ကိန်းပြည့်ဖြင့်ဖြစ်စေ၊ လက်ရှိကာလအတွက် `__predicate_week__`, `__predicate_month__`, `__predicate_quarter__` သို့မဟုတ် `__predicate_year__` ဖြင့်ဖြစ်စေ သတ်မှတ်နိုင်သည်။",
   "globalSearch-instructions-notes-4": "စာသားရှာဖွေမှုသည် စာလုံးအကြီးအသေး မခွဲခြားပါ။",

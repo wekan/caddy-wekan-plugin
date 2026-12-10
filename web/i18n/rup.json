@@ -1,4 +1,10 @@
 {
+  "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - cãrtsã tu tabelili tsi corespundu la *<title>* specificat",
+  "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - cãrtsã tu listili tsi corespundu la *<title>* specificat",
+  "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - cãrtsã tu culoarili tsi corespundu la *<title>* specificat",
+  "operator-board": "bacheca",
+  "operator-list": "lista",
+  "operator-swimlane": "cali",
   "globalSearch-instructions-heading": "Instructsii di cãftari",
   "globalSearch-instructions-notes-3-2": "Dzãlili pot s-hibã specificati ca numir întreg pozitiv icã negativ, icã cu `__predicate_week__`, `__predicate_month__`, `__predicate_quarter__` icã `__predicate_year__` ti perioada curentã.",
   "globalSearch-instructions-notes-4": "Cãftãrli di text nu fac dispãrtsãri ãntrã grãmãtsi mãri shi njits.",

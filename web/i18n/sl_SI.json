@@ -1,4 +1,10 @@
 {
+  "globalSearch-instructions-operator-board": "`__operator_board__:<title>` – kartice na tablah, ki ustrezajo določenemu *<title>*",
+  "globalSearch-instructions-operator-list": "`__operator_list__:<title>` – kartice na seznamih, ki ustrezajo določenemu *<title>*",
+  "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` – kartice v stezah, ki ustrezajo določenemu *<title>*",
+  "operator-board": "tabla",
+  "operator-list": "seznam",
+  "operator-swimlane": "steza",
   "globalSearch-instructions-heading": "Navodila za iskanje",
   "globalSearch-instructions-notes-3-2": "Dneve lahko določite kot pozitivno ali negativno celo število ali uporabite `__predicate_week__`, `__predicate_month__`, `__predicate_quarter__` ali `__predicate_year__` za trenutno obdobje.",
   "globalSearch-instructions-notes-4": "Besedilno iskanje ne razlikuje med velikimi in malimi črkami.",

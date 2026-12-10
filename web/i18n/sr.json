@@ -1,4 +1,10 @@
 {
+  "globalSearch-instructions-operator-board": "`__operator_board__:<наслов>` - све картице на таблама са задатим *<насловом>*",
+  "globalSearch-instructions-operator-list": "`__operator_list__:<назив>` - све картице чији део поступка има следећи *<назив>*",
+  "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<врста>` - све картице које се налазе у задатој *<врсти>* поступка",
+  "operator-board": "списи",
+  "operator-list": "део",
+  "operator-swimlane": "ток",
   "globalSearch-instructions-heading": "Правилник за детаљно претраживање",
   "globalSearch-instructions-notes-3-2": "Дани се могу задати као позитивни или негативни цели бројеви или се користе `__predicate_week__`, `__predicate_month__`, `__predicate_quarter__` or `__predicate_year__` за текући период.",
   "globalSearch-instructions-notes-4": "Разлика између малих и великих слова се не узима у обзир.",

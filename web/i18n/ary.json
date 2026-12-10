@@ -1,4 +1,10 @@
 {
+  "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - البطاقات في اللوحات المطابقة لـ *<title>* المحدد",
+  "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - البطاقات في القوائم المطابقة لـ *<title>* المحدد",
+  "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - البطاقات في المسارات المطابقة لـ *<title>* المحدد",
+  "operator-board": "لوح",
+  "operator-list": "قائمة",
+  "operator-swimlane": "مسار",
   "globalSearch-instructions-heading": "تعليمات البحث",
   "globalSearch-instructions-notes-3-2": "يمكن تحديد الأيام كعدد صحيح موجب أو سالب أو باستخدام `__predicate_week__` أو `__predicate_month__` أو `__predicate_quarter__` أو `__predicate_year__` للفترة الحالية.",
   "globalSearch-instructions-notes-4": "البحث فالنص ما كيفرّقش بين الحروف الكبيرة والصغيرة.",

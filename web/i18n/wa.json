@@ -1,4 +1,10 @@
 {
+  "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - cåtes dins des tåvleas ki corespondèt å *<title>* dné",
+  "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - cåtes dins des djivêyes ki corespondèt å *<title>* dné",
+  "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - cåtes dins des coridôrs ki corespondèt å *<title>* dné",
+  "operator-board": "tåvlea",
+  "operator-list": "djivêye",
+  "operator-swimlane": "coridôr",
   "globalSearch-instructions-heading": "Instrucions di cweraedje",
   "globalSearch-instructions-notes-3-2": "Les djoûs polèt esse dnés come on nombe etîr pozitif ou negatif, ou avou `__predicate_week__`, `__predicate_month__`, `__predicate_quarter__` ou `__predicate_year__` po l' periode do moumint.",
   "globalSearch-instructions-notes-4": "Li cweraedje di tecse ni fwait nén d' diferince entre les grandès et les ptitès letes.",

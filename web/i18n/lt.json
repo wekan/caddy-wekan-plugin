@@ -1,4 +1,10 @@
 {
+  "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - ​​kortelės lentose, atitinkančios nurodytą *<title>*",
+  "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - ​​kortelės sąrašuose, atitinkančiose nurodytą *<title>*",
+  "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` – kortelės plaukimo juostose, atitinkančiose nurodytą *<title>*",
+  "operator-board": "lenta",
+  "operator-list": "sąrašą",
+  "operator-swimlane": "plaukimo juosta",
   "globalSearch-instructions-heading": "Paieškos instrukcijos",
   "globalSearch-instructions-notes-3-2": "Dienas galima nurodyti kaip teigiamą arba neigiamą sveikąjį skaičių arba naudojant `__predicate_week__`, `__predicate_month__`, `__predicate_quarter__` arba `__predicate_year__` esamam laikotarpiui.",
   "globalSearch-instructions-notes-4": "Teksto paieškose neskiriamos didžiosios ir mažosios raidės.",

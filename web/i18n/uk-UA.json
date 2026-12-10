@@ -1,4 +1,10 @@
 {
+  "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - картки на дошках із вказаною *<title>*",
+  "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - картки у списках із вказаною *<title>*",
+  "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - картки на доріжках із вказаною *<title>*",
+  "operator-board": "дошка",
+  "operator-list": "список",
+  "operator-swimlane": "лінія",
   "globalSearch-instructions-heading": "Інструкції пошуку",
   "globalSearch-instructions-notes-3-2": "Дні можна вказати додатним чи від’ємним цілим числом або через `__predicate_week__`, `__predicate_month__`, `__predicate_quarter__` чи `__predicate_year__` для поточного періоду.",
   "globalSearch-instructions-notes-4": "Пошук тексту нечутливий до регістру.",

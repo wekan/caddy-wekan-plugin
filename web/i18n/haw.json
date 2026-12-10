@@ -1,4 +1,10 @@
 {
+  "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - nā kāleka i nā papa makakinaka ka kapekipieka *<title>*",
+  "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - nā kāleka i nā papa inoa makakinaka ka kapekipieka *<title>*",
+  "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - nā kāleka i naā ala ʻauʻau makakinaka ka kapekipieka *<title>*",
+  "operator-board": "papa",
+  "operator-list": "papa inoa",
+  "operator-swimlane": "ala ʻauʻau",
   "globalSearch-instructions-heading": "ʻimi inakakalukakionaka",
   "globalSearch-instructions-notes-3-2": "nā lā hiki he kapekipieka aka he pokikile a i ʻole nekakile inakekela a i ʻole ukinaka `__predicate_week__`, `__predicate_month__`, `__predicate_quarter__` a i ʻole `__predicate_year__` pola ka kēia manawa pelioka.",
   "globalSearch-instructions-notes-4": "kikokikona kealakeka he kake inakenakikile.",

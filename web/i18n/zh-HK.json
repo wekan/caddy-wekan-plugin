@@ -1,4 +1,10 @@
 {
+  "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - 必須符合相對應的 *<title>*",
+  "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - 清單內的卡片必須符合對應的 *<title>*",
+  "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - 泳道中的卡片必須符合對應的 *<title>*",
+  "operator-board": "看板",
+  "operator-list": "清單",
+  "operator-swimlane": "泳道流程圖",
   "globalSearch-instructions-heading": "搜尋指引",
   "globalSearch-instructions-notes-3-2": "目前，天數可以設定為正或負整數，或是使用 `__predicate_week__`, `__predicate_month__`, `__predicate_quarter__` or `__predicate_year__`。",
   "globalSearch-instructions-notes-4": "英文搜尋忽略大小寫",

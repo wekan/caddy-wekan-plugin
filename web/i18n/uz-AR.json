@@ -1,4 +1,10 @@
 {
+  "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - ​​بیلگیلنگن *<title>* گه ماس کیله‌دیگن تخته‌لردگی کارتلر",
+  "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - ​​بیلگیلنگن *<title>* گه ماس کیله‌دیگن رۉیختلردگی کارتلر",
+  "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - ​​بیلگیلنگن *<title>* گه ماس کیله‌دیگن ایش یۉلکلریده کارتلر",
+  "operator-board": "تخته",
+  "operator-list": "رۉیختی",
+  "operator-swimlane": "ایش یۉلی",
   "globalSearch-instructions-heading": "قیدیروو کۉرستمه‌لری",
   "globalSearch-instructions-notes-3-2": "کونلرنی مثبت یاکی منفی بوتون سان صفتیده یاکی جاری دور اوچون `__predicate_week__`، `__predicate_month__`، `__predicate_quarter__` یاکی `__predicate_year__` یاردمیده بیلگیلش ممکن.",
   "globalSearch-instructions-notes-4": "متننی قیدیریشده کتته-کیچیک حرفلر فرقلندی.",

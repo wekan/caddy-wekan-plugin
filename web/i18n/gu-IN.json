@@ -1,4 +1,10 @@
 {
+  "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - ​​ઉલ્લેખિત *<title>* સાથે મેળ ખાતા બોર્ડમાં કાર્ડ્સ",
+  "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - ​​ઉલ્લેખિત *<title>* સાથે મેળ ખાતી સૂચિમાં કાર્ડ્સ",
+  "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - ​​ઉલ્લેખિત *<title>* સાથે મેળ ખાતા સ્વિમલેનમાં કાર્ડ્સ",
+  "operator-board": "બોર્ડ",
+  "operator-list": "યાદી",
+  "operator-swimlane": "સ્વિમલેન",
   "globalSearch-instructions-heading": "શોધ સૂચનાઓ",
   "globalSearch-instructions-notes-3-2": "દિવસો સકારાત્મક અથવા નકારાત્મક પૂર્ણાંક તરીકે અથવા વર્તમાન સમયગાળા માટે `__predicate_week__`, `__predicate_month__`, `__predicate_quarter__` અથવા `__predicate_year__` નો ઉપયોગ કરીને ઉલ્લેખિત કરી શકાય છે.",
   "globalSearch-instructions-notes-4": "ટેક્સ્ટની શોધ કેસ અસંવેદનશીલ છે.",

@@ -1,4 +1,10 @@
 {
+  "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - carte in e tavule chì currispondenu à u *<title>* specificatu",
+  "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - carte in e liste chì currispondenu à u *<title>* specificatu",
+  "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - carte in e corsie chì currispondenu à u *<title>* specificatu",
+  "operator-board": "tavula",
+  "operator-list": "lista",
+  "operator-swimlane": "corsia",
   "globalSearch-instructions-heading": "Istruzzioni di ricerca",
   "globalSearch-instructions-notes-3-2": "I ghjorni ponu esse specificati cù un numeru interu pusitivu o negativu, o cù `__predicate_week__`, `__predicate_month__`, `__predicate_quarter__` o `__predicate_year__` per u periodu attuale.",
   "globalSearch-instructions-notes-4": "E ricerche di testu ùn distinguenu micca e maiuscule da e minuscule.",

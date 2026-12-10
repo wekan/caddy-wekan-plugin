@@ -1,4 +1,10 @@
 {
+  "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - ciartes te tofles che va bën cun *<title>*",
+  "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - ciartes te listes che va bën cun *<title>*",
+  "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - ciartes te swimlanes che va bën cun *<title>*",
+  "operator-board": "tofl",
+  "operator-list": "lista",
+  "operator-swimlane": "streda",
   "globalSearch-instructions-heading": "Istruzions per crì",
   "globalSearch-instructions-notes-3-2": "I dis possa vester dac coche numer ntier positif o negatif o cun `__predicate_week__`, `__predicate_month__`, `__predicate_quarter__` o `__predicate_year__` per l tëmp atual.",
   "globalSearch-instructions-notes-4": "La crides de test ne fej nia desferënza danter lëtres granes y pitles.",

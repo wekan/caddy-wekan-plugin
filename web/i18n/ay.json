@@ -1,4 +1,10 @@
 {
+  "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - tarjetanaka mana pirqanaka matching the specified *<title>*",
+  "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - tarjetanaka mana listanaka matching the specified *<title>*",
+  "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - tarjetanaka mana swimlanes matching the specified *<title>*",
+  "operator-board": "pirqa",
+  "operator-list": "lista",
+  "operator-swimlane": "thakhi",
   "globalSearch-instructions-heading": "thaqaña Instructions",
   "globalSearch-instructions-notes-3-2": "urunaka can be specified as a positive jan ukax negative integer jan ukax using `__predicate_week__`, `__predicate_month__`, `__predicate_quarter__` jan ukax `__predicate_year__` for the jichha period.",
   "globalSearch-instructions-notes-4": "qillqa searches apxi case insensitive.",

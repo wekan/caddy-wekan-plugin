@@ -1,4 +1,10 @@
 {
+  "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - cartas in sas tàulas chi currispondent a *<title>*",
+  "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - cartas in sas listas chi currispondent a *<title>*",
+  "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - cartas in sas corsias chi currispondent a *<title>*",
+  "operator-board": "tàula",
+  "operator-list": "lista",
+  "operator-swimlane": "caminu",
   "globalSearch-instructions-heading": "Istrutziones de chirca",
   "globalSearch-instructions-notes-3-2": "Sas dies si podent indicare comente nùmeros intreos positivos o negativos o impreende `__predicate_week__`, `__predicate_month__`, `__predicate_quarter__` o `__predicate_year__` pro su perìodu atuale.",
   "globalSearch-instructions-notes-4": "Sas chircas de testu non distinghent intre majùsculas e minùsculas.",

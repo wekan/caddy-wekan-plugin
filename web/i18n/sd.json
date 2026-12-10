@@ -1,4 +1,10 @@
 {
+  "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - ڄاڻايل *<title>* سان ملندڙ بورڊن جا ڪارڊ",
+  "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - ڄاڻايل *<title>* سان ملندڙ فهرستن جا ڪارڊ",
+  "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - ڄاڻايل *<title>* سان ملندڙ سوئم لينن جا ڪارڊ",
+  "operator-board": "بورڊ",
+  "operator-list": "فهرست",
+  "operator-swimlane": "سوئم لين",
   "globalSearch-instructions-heading": "ڳولا جون هدايتون",
   "globalSearch-instructions-notes-3-2": "ڏينهن مثبت يا منفي صحيح انگ سان، يا هلندڙ مدي لاءِ `__predicate_week__`، `__predicate_month__`، `__predicate_quarter__` يا `__predicate_year__` سان ڏئي سگهجن ٿا.",
   "globalSearch-instructions-notes-4": "متن جي ڳولا ۾ اکرن جي وڏي ننڍي صورت جو فرق نٿو پوي.",

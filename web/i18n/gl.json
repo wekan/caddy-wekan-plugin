@@ -1,4 +1,10 @@
 {
+  "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - tarxetas en taboleiros que coinciden co *<title>* indicado",
+  "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - tarxetas en listas que coinciden co *<title>* indicado",
+  "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - tarxetas en carrís que coinciden co *<title>* indicado",
+  "operator-board": "taboleiro",
+  "operator-list": "lista",
+  "operator-swimlane": "carril",
   "globalSearch-instructions-heading": "Instrucións de procura",
   "globalSearch-instructions-notes-3-2": "Os días pódense indicar como un número enteiro positivo ou negativo, ou usando `__predicate_week__`, `__predicate_month__`, `__predicate_quarter__` ou `__predicate_year__` para o período actual.",
   "globalSearch-instructions-notes-4": "As procuras de texto non distinguen maiúsculas de minúsculas.",

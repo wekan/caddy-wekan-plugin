@@ -1,4 +1,10 @@
 {
+  "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - तोकिएको *<title>* सँग मिल्ने बोर्डका कार्डहरू",
+  "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - तोकिएको *<title>* सँग मिल्ने सूचीका कार्डहरू",
+  "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - तोकिएको *<title>* सँग मिल्ने स्विमलेनका कार्डहरू",
+  "operator-board": "बोर्ड",
+  "operator-list": "सूची",
+  "operator-swimlane": "स्विमलेन",
   "globalSearch-instructions-heading": "खोज निर्देशनहरू",
   "globalSearch-instructions-notes-3-2": "दिनलाई धनात्मक वा ऋणात्मक पूर्णाङ्क वा हालको अवधिका लागि `__predicate_week__`, `__predicate_month__`, `__predicate_quarter__` वा `__predicate_year__` प्रयोग गरी तोक्न सकिन्छ।",
   "globalSearch-instructions-notes-4": "पाठ खोजले अक्षरको ठूलो-सानो भेद गर्दैन।",

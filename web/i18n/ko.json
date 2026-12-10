@@ -1,4 +1,10 @@
 {
+  "globalSearch-instructions-operator-board": "`__operator_board__:<제목>` - 지정한 *<제목>* 과 일치하는 보드의 카드",
+  "globalSearch-instructions-operator-list": "`__operator_list__:<제목>` - 지정한 *<제목>* 과 일치하는 리스트의 카드",
+  "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<제목>` - 지정한 *<제목>* 과 일치하는 스윔레인의 카드",
+  "operator-board": "보드",
+  "operator-list": "목록",
+  "operator-swimlane": "스윔레인",
   "globalSearch-instructions-heading": "지침 검색",
   "globalSearch-instructions-notes-3-2": "일수는 양수나 음수로 쓰거나, 현재 기간을 뜻하는 `__predicate_week__`, `__predicate_month__`, `__predicate_quarter__`, `__predicate_year__` 로 쓸 수 있습니다.",
   "globalSearch-instructions-notes-4": "텍스트 검색은 대소문자를 구분하지 않습니다.",

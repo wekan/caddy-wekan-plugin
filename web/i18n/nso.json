@@ -1,4 +1,10 @@
 {
+  "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - dikarata dibotong tše di swanago le *<title>* ye e laeditšwego",
+  "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - dikarata mananeong tše di swanago le *<title>* ye e laeditšwego",
+  "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - dikarata methalong ya go rutha ye e swanago le *<title>* ye e laeditšwego",
+  "operator-board": "boto",
+  "operator-list": "lenaneo",
+  "operator-swimlane": "mothalowagorutha",
   "globalSearch-instructions-heading": "Ditaelo tša go Nyaka",
   "globalSearch-instructions-notes-3-2": "Matšatši a ka laetšwa ka palotlalo ya go feta goba ya ka fase ga lefeela goba ka `__predicate_week__`, `__predicate_month__`, `__predicate_quarter__` goba `__predicate_year__` bakeng sa nako ya bjale.",
   "globalSearch-instructions-notes-4": "Go nyaka sengwalwa ga go šetše tlhaka ye kgolo goba ye nnyane.",

@@ -1,4 +1,10 @@
 {
+  "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - kertu ing papan sing cocog karo *<title>* sing ditemtokake",
+  "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - kertu ing dhaptar sing cocog karo *<title>* sing ditemtokake",
+  "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - kertu ing swimlane sing cocog karo *<title>* sing ditemtokake",
+  "operator-board": "papan",
+  "operator-list": "dhaptar",
+  "operator-swimlane": "jalur",
   "globalSearch-instructions-heading": "Pituduh Panelusuran",
   "globalSearch-instructions-notes-3-2": "Dina bisa ditemtokake minangka wilangan wutuh positif utawa negatif, utawa nganggo `__predicate_week__`, `__predicate_month__`, `__predicate_quarter__` utawa `__predicate_year__` kanggo wektu saiki.",
   "globalSearch-instructions-notes-4": "Panelusuran teks ora mbedakake aksara gedhe lan cilik.",

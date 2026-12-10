@@ -1,4 +1,10 @@
 {
+  "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - کارتانی ناو تەختەکانی گونجاو لەگەڵ *<title>*ی دیاریکراو",
+  "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - کارتانی ناو لیستەکانی گونجاو لەگەڵ *<title>*ی دیاریکراو",
+  "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - کارتانی ناو ڕێڕەوەکانی گونجاو لەگەڵ *<title>*ی دیاریکراو",
+  "operator-board": "تەختە",
+  "operator-list": "لیست",
+  "operator-swimlane": "ڕێڕەو",
   "globalSearch-instructions-heading": "ڕێنماییەکانی گەڕان",
   "globalSearch-instructions-notes-3-2": "ڕۆژەکان دەتوانرێت بە ژمارەیەکی تەواوی ئەرێنی یان نەرێنی، یان بە `__predicate_week__`، `__predicate_month__`، `__predicate_quarter__` یان `__predicate_year__` بۆ ماوەی ئێستا دیاری بکرێن.",
   "globalSearch-instructions-notes-4": "گەڕانی دەق هەستی بە گەورە و بچووکبوونی پیت نییە.",

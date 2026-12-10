@@ -1,4 +1,10 @@
 {
+  "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - cártaí i gcláir a mheaitseálann an *<title>* sonraithe",
+  "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - cártaí i liostaí a mheaitseálann an *<title>* sonraithe",
+  "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - cártaí i lánaí snámha a mheaitseálann an *<title>* sonraithe",
+  "operator-board": "clár",
+  "operator-list": "liosta",
+  "operator-swimlane": "lána snámha",
   "globalSearch-instructions-heading": "Treoracha Cuardaigh",
   "globalSearch-instructions-notes-3-2": "Is féidir laethanta a shonrú mar shlánuimhir dheimhneach nó dhiúltach, nó trí `__predicate_week__`, `__predicate_month__`, `__predicate_quarter__` nó `__predicate_year__` a úsáid don tréimhse reatha.",
   "globalSearch-instructions-notes-4": "Ní bhraitheann cuardaigh téacs ar chás na litreacha.",

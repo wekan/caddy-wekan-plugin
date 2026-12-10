@@ -1,4 +1,10 @@
 {
+  "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - carti nta li tavuli ca currispùnninu a *<title>*",
+  "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - carti nta li listi ca currispùnninu a *<title>*",
+  "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - carti nta cursevi ca currispùnninu a *<title>*",
+  "operator-board": "tàvula",
+  "operator-list": "lista",
+  "operator-swimlane": "corsia",
   "globalSearch-instructions-heading": "Istruzzioni ricerca",
   "globalSearch-instructions-notes-3-2": "I giorni possunnu èssiri specificati comu numeri interi positivi/negativi oppure utilizzando `__predicate_week__`, `__predicate_month__`, `__predicate_quarter__` oppure `__predicate_year__` pi lu periodo corrente.",
   "globalSearch-instructions-notes-4": "Nta li circati di testu nun si fa diffirenza tra maiùsculi e minùsculi.",

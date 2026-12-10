@@ -1,4 +1,10 @@
 {
+  "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - makhadi eka tibodo leti fambelanaka na *<title>* leyi boxiweke",
+  "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - makhadi eka minxaxamelo leyi fambelanaka na *<title>* leyi boxiweke",
+  "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - makhadi eka tindlela leti fambelanaka na *<title>* leyi boxiweke",
+  "operator-board": "bodo",
+  "operator-list": "nxaxamelo",
+  "operator-swimlane": "ndlela",
   "globalSearch-instructions-heading": "lava mhaka",
   "globalSearch-instructions-notes-3-2": "Masiku ma nga boxiwa tanihi nomboro leyi heleleke ya positivhi kumbe ya negativhi kumbe hi ku tirhisa `__predicate_week__`, `__predicate_month__`, `__predicate_quarter__` kumbe `__predicate_year__` eka nkarhi wa sweswi.",
   "globalSearch-instructions-notes-4": "Ku lavisisa tsalwa a ku hlawuli maletere lamakulu na lamatsongo.",

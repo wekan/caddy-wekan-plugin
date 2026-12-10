@@ -1,4 +1,10 @@
 {
+  "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - mga card ha board nga natugma han gintakda nga *<title>*",
+  "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - mga card ha lista nga natugma han gintakda nga *<title>*",
+  "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - mga card ha swimlane nga natugma han gintakda nga *<title>*",
+  "operator-board": "pisara",
+  "operator-list": "lista",
+  "operator-swimlane": "agianan",
   "globalSearch-instructions-heading": "Mga Instruksyon ha Pagbiling",
   "globalSearch-instructions-notes-3-2": "An mga adlaw puydi itakda bilang positibo o negatibo nga integer o pinaagi han paggamit han `__predicate_week__`, `__predicate_month__`, `__predicate_quarter__` o `__predicate_year__` para ha yana nga peryodo.",
   "globalSearch-instructions-notes-4": "An mga pagbiling hin teksto diri sensitibo ha uppercase o lowercase.",

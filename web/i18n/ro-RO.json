@@ -1,4 +1,10 @@
 {
+  "globalSearch-instructions-operator-board": "`__operator_board__:<title>` — carduri din panouri care corespund titlului *<title>* specificat",
+  "globalSearch-instructions-operator-list": "`__operator_list__:<title>` — carduri din liste care corespund titlului *<title>* specificat",
+  "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` — carduri din culoare care corespund titlului *<title>* specificat",
+  "operator-board": "panou",
+  "operator-list": "listă",
+  "operator-swimlane": "culoar",
   "globalSearch-instructions-heading": "Instrucțiuni de căutare",
   "globalSearch-instructions-notes-3-2": "Zilele pot fi specificate ca numere întregi pozitive sau negative ori folosind `__predicate_week__`, `__predicate_month__`, `__predicate_quarter__` sau `__predicate_year__` pentru perioada curentă.",
   "globalSearch-instructions-notes-4": "Căutările de text nu disting între litere mari și mici.",

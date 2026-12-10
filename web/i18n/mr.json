@@ -1,4 +1,10 @@
 {
+  "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - दिलेल्या *<title>* शी जुळणाऱ्या फलकांतील कार्डे",
+  "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - दिलेल्या *<title>* शी जुळणाऱ्या याद्यांतील कार्डे",
+  "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - दिलेल्या *<title>* शी जुळणाऱ्या स्विमलेनमधील कार्डे",
+  "operator-board": "फलक",
+  "operator-list": "यादी",
+  "operator-swimlane": "स्विमलेन",
   "globalSearch-instructions-heading": "शोध सूचना",
   "globalSearch-instructions-notes-3-2": "दिवस धन किंवा ऋण पूर्णांक म्हणून किंवा सध्याच्या कालावधीसाठी `__predicate_week__`, `__predicate_month__`, `__predicate_quarter__` किंवा `__predicate_year__` वापरून निर्दिष्ट करता येतात.",
   "globalSearch-instructions-notes-4": "मजकूर शोध अक्षर आकाराबाबत असंवेदनशील असतात.",

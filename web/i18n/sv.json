@@ -1,4 +1,10 @@
 {
+  "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - kort i tavlor matchande den specifierade *<title>*",
+  "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - kort i listor matchande den specifierade *<title>*",
+  "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - kort i simbanor matchande den specifierade *<title>*",
+  "operator-board": "tavla",
+  "operator-list": "lista",
+  "operator-swimlane": "simbana",
   "globalSearch-instructions-heading": "Sökinstruktioner",
   "globalSearch-instructions-notes-3-2": "Dagarn kan vara angivna som positiva eller negativa tal eller använd `__predicate_week__`, `__predicate_month__`, `__predicate_quarter__` eller `__predicate_year__` för nuvarande period.",
   "globalSearch-instructions-notes-4": "Textsökningar är skiftlägeskänsliga.",

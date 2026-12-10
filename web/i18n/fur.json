@@ -1,4 +1,10 @@
 {
+  "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - cjartis nelle taulis corrispondenti a *<title>*",
+  "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - cjartis nelle liste corrispondenti a *<title>*",
+  "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - cjartis in swimlane corrispondenti a *<title>*",
+  "operator-board": "taule",
+  "operator-list": "liste",
+  "operator-swimlane": "corsie",
   "globalSearch-instructions-heading": "Istruzioni ricîr",
   "globalSearch-instructions-notes-3-2": "I dîs posa son essere specificati come numeri interi positivi/negativi oppure utilizzando `__predicate_week__`, `__predicate_month__`, `__predicate_quarter__` oppure `__predicate_year__` par il periodo corrente.",
   "globalSearch-instructions-notes-4": "La distinzione tra maiuscole e minuscole no viene effettuata nelle ricerche di testo.",

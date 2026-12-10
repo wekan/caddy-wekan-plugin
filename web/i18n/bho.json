@@ -1,4 +1,10 @@
 {
+  "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - बतावल *<title>* से मेल खाए वाला बोर्ड के कार्ड",
+  "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - बतावल *<title>* से मेल खाए वाला सूची के कार्ड",
+  "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - बतावल *<title>* से मेल खाए वाला स्विमलेन के कार्ड",
+  "operator-board": "बोर्ड",
+  "operator-list": "सूची",
+  "operator-swimlane": "स्विमलेन",
   "globalSearch-instructions-heading": "खोज निर्देश",
   "globalSearch-instructions-notes-3-2": "दिन धनात्मक चाहे ऋणात्मक पूर्णांक से, चाहे मौजूदा अवधि खातिर `__predicate_week__`, `__predicate_month__`, `__predicate_quarter__` अथवा `__predicate_year__` से बतावल जा सकेला।",
   "globalSearch-instructions-notes-4": "लिखाई खोज में अक्षर के बड़-छोट के फर्क नइखे पड़त।",

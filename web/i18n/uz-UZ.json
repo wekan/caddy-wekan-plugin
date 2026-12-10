@@ -1,4 +1,10 @@
 {
+  "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - ​​belgilangan *<title>* ga mos keladigan platalardagi kartalar",
+  "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - ​​belgilangan *<title>* ga mos keladigan roʻyxatlardagi kartalar",
+  "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - ​​belgilangan *<title>* ga mos keladigan suzish yo'laklarida kartalar",
+  "operator-board": "taxta",
+  "operator-list": "ro'yxati",
+  "operator-swimlane": "suzish yo'li",
   "globalSearch-instructions-heading": "Qidiruv ko'rsatmalari",
   "globalSearch-instructions-notes-3-2": "Kunlarni musbat yoki manfiy butun son sifatida yoki joriy davr uchun `__predicate_week__`, `__predicate_month__`, `__predicate_quarter__` yoki `__predicate_year__` yordamida belgilash mumkin.",
   "globalSearch-instructions-notes-4": "Matnni qidirishda katta-kichik harflar farqlanadi.",

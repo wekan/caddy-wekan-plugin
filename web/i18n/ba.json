@@ -1,4 +1,10 @@
 {
+  "globalSearch-instructions-operator-board": "`__operator_board__:<title>` — күрһәтелгән *<title>* исеменә тап килгән таҡталарҙағы карточкалар",
+  "globalSearch-instructions-operator-list": "`__operator_list__:<title>` — күрһәтелгән *<title>* исеменә тап килгән исемлектәрҙәге карточкалар",
+  "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` — күрһәтелгән *<title>* исеменә тап килгән йөҙөү юлдарындағы карточкалар",
+  "operator-board": "таҡта",
+  "operator-list": "исемлек",
+  "operator-swimlane": "йөҙөү юлы",
   "globalSearch-instructions-heading": "Эҙләү күрһәтмәләре",
   "globalSearch-instructions-notes-3-2": "Көндәрҙе ыңғай йәки кире бөтөн һан йә хәҙерге осор өсөн `__predicate_week__`, `__predicate_month__`, `__predicate_quarter__` йәки `__predicate_year__` менән күрһәтергә мөмкин.",
   "globalSearch-instructions-notes-4": "Текст эҙләү хәреф регистрын иҫәпкә алмай.",

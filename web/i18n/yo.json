@@ -1,4 +1,10 @@
 {
+  "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - ​​awọn kaadi ti o wa ninu awọn igbimọ ti o baamu pato *<title>*",
+  "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - ​​awọn kaadi ninu awọn akojọ ti o baamu pato *<title>*",
+  "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - ​​awọn kaadi ni awọn odo odo ti o baamu pato *<title>*",
+  "operator-board": "ọkọ",
+  "operator-list": "akojọ",
+  "operator-swimlane": "ọ̀nà ìwẹ̀",
   "globalSearch-instructions-heading": "Awọn itọnisọna wiwa",
   "globalSearch-instructions-notes-3-2": "Awọn ọjọ le jẹ asọye bi odidi rere tabi odi odi tabi lilo `__predicate_week__`, `__predicate_month__`, `__predicate_quarter__` tabi `__predicate_year__` fun asiko lọwọlọwọ.",
   "globalSearch-instructions-notes-4": "Awọn wiwa ọrọ jẹ aibikita.",

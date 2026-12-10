@@ -1,4 +1,10 @@
 {
+  "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - kuatia'i umi peteĩcha ojoajúva *<title>* oje'éva rehe",
+  "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - kuatia'i umi ysaja ojoajúva *<title>* oje'éva rehe",
+  "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - kuatia'i umi tape ojoajúva *<title>* oje'éva rehe",
+  "operator-board": "peteĩcha",
+  "operator-list": "ysaja",
+  "operator-swimlane": "tape",
   "globalSearch-instructions-heading": "Jeheka ñembohape",
   "globalSearch-instructions-notes-3-2": "Ára ikatu ojehai papapy oku'éva iporãva térã ivaíva ramo, térã `__predicate_week__`, `__predicate_month__`, `__predicate_quarter__` térã `__predicate_year__` rupive pe ára aty ko'ag̃aguápe g̃uarã.",
   "globalSearch-instructions-notes-4": "Jehaipy jeheka ndohechái taí tuicha térã michĩ joavy.",

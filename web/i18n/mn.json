@@ -1,4 +1,10 @@
 {
+  "globalSearch-instructions-operator-board": "`__operator_board__:<title>` — заасан *<title>* нэртэй самбаруудын картууд",
+  "globalSearch-instructions-operator-list": "`__operator_list__:<title>` — заасан *<title>* нэртэй жагсаалтуудын картууд",
+  "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` — заасан *<title>* нэртэй ажлын эгнээнүүдийн картууд",
+  "operator-board": "самбар",
+  "operator-list": "жагсаалт",
+  "operator-swimlane": "усан зам",
   "globalSearch-instructions-heading": "Хайлтын заавар",
   "globalSearch-instructions-notes-3-2": "Хоногийн тоог эерэг эсвэл сөрөг бүхэл тоогоор зааж болно. Одоогийн хугацааг сонгохдоо `__predicate_week__`, `__predicate_month__`, `__predicate_quarter__` эсвэл `__predicate_year__` ашиглана.",
   "globalSearch-instructions-notes-4": "Текст хайхдаа том, жижиг үсгийг ялгахгүй.",

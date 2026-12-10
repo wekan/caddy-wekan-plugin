@@ -1,4 +1,10 @@
 {
+  "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - makhadi a m'mabodi ofanana ndi *<title>* yomwe yalembedwa",
+  "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - makhadi a m'mindandanda yofanana ndi *<title>* yomwe yalembedwa",
+  "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - makhadi a m'mizere yosambira yofanana ndi *<title>* yomwe yalembedwa",
+  "operator-board": "bolodi",
+  "operator-list": "mndandanda",
+  "operator-swimlane": "mzerewosambira",
   "globalSearch-instructions-heading": "Malangizo osakira",
   "globalSearch-instructions-notes-3-2": "Masiku angalembedwe ngati nambala yathunthu yoposa kapena yochepera ziro, kapena pogwiritsa ntchito `__predicate_week__`, `__predicate_month__`, `__predicate_quarter__` kapena `__predicate_year__` pa nthawi yapano.",
   "globalSearch-instructions-notes-4": "Kusaka mawu sikusiyanitsa zilembo zazikulu ndi zazing'ono.",
