@@ -374,6 +374,10 @@
               i.fa.fa-sitemap
               |  {{t $.L "r-workflow-view"}}
           li
+            a.js-open-rules-history(href="/b/{{.Board.ID}}/history?group=rules")
+              i.fa.fa-history
+              |  {{t $.L "history"}}
+          li
             a.js-open-rules-import-export(href="/b/{{.Board.ID}}/{{.Board.Slug}}/rules?view=import", title="{{t $.L `rulesImportExportPopup-title`}}")
               i.fa.fa-exchange
               |  {{t $.L "rulesImportExportPopup-title"}}
