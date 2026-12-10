@@ -1,4 +1,13 @@
 {
+  "globalSearch-instructions-operator-has": "`__operator_has__:<field>` - ko te *<field>* tētahi o `__predicate_attachment__`, `__predicate_checklist__`, `__predicate_description__`, `__predicate_start__`, `__predicate_due__`, `__predicate_end__`, `__predicate_assignee__`, `__predicate_member__` rānei. Mā te tuku `-` ki mua o *<field>* ka rapu i te korenga o tētahi uara i taua āpure (hei tauira, ka rapu a `has:-due` i ngā kāri kāore he rā tika).",
+  "operator-has": "he",
+  "predicate-description": "whakaahuatanga",
+  "predicate-start": "tīmata",
+  "predicate-end": "mutunga",
+  "predicate-attachment": "āpitihanga",
+  "predicate-checklist": "rārangi-arowhai",
+  "predicate-assignee": "kaiwhiwhi",
+  "predicate-member": "mema",
   "operator-customfield": "āpure-ritenga",
   "operator-attachment-text": "āpitihanga",
   "operator-checklist-text": "rārangi-arowhai",

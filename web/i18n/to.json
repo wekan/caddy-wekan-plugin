@@ -1,4 +1,13 @@
 {
+  "globalSearch-instructions-operator-has": "`__operator_has__:<field>` - ʻa ia ko e *<field>* ko e taha ʻo e `__predicate_attachment__`, `__predicate_checklist__`, `__predicate_description__`, `__predicate_start__`, `__predicate_due__`, `__predicate_end__`, `__predicate_assignee__` pe `__predicate_member__`.  Ko hono tuku ha `-` ʻi muʻa ʻi he *<field>* ʻoku kumi ai ki he ʻikai ha mahuʻinga ʻi he malaʻe ko ia (hangē ko e `mau:-ngataanga` ʻoku kumi ki he ngaahi kaati ʻoku ʻikai ha ʻaho ngataʻanga).",
+  "operator-has": "mau",
+  "predicate-description": "fakamatala",
+  "predicate-start": "kamata",
+  "predicate-end": "ngata",
+  "predicate-attachment": "fakapipiki",
+  "predicate-checklist": "lisisivi",
+  "predicate-assignee": "tukukiai",
+  "predicate-member": "memipa",
   "operator-customfield": "malaefakatautaha",
   "operator-attachment-text": "fakapipiki",
   "operator-checklist-text": "lisisivi",

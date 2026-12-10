@@ -1,4 +1,13 @@
 {
+  "globalSearch-instructions-operator-has": "`__operator_has__:<field>` — kde *<field>* je jedno z `__predicate_attachment__`, `__predicate_checklist__`, `__predicate_description__`, `__predicate_start__`, `__predicate_due__`, `__predicate_end__`, `__predicate_assignee__` alebo `__predicate_member__`. Zadaním `-` pred *<field>* vyhľadáte karty bez hodnoty v tomto poli (napríklad `has:-due` vyhľadá karty bez termínu dokončenia).",
+  "operator-has": "má",
+  "predicate-description": "popis",
+  "predicate-start": "začiatok",
+  "predicate-end": "koniec",
+  "predicate-attachment": "príloha",
+  "predicate-checklist": "kontrolnýzoznam",
+  "predicate-assignee": "riešiteľ",
+  "predicate-member": "člen",
   "operator-customfield": "vlastnépole",
   "operator-attachment-text": "príloha",
   "operator-checklist-text": "kontrolnýzoznam",

@@ -1,4 +1,13 @@
 {
+  "globalSearch-instructions-operator-has": "`__operator_has__:<field>` - ​​wêrby *<field>* ien is fan `__predicate_attachment__`, `__predicate_checklist__`, `__predicate_description__`, `__predicate_start__`, `__predicate_due__`, `__predicate_end__`, `__predicate_assignee__` of `__predicate_member__`.  It pleatsen fan in `-` foar *<field>* siket nei it ûntbrekken fan in wearde yn dat fjild (bgl. `has:-due` siket nei kaarten sûnder in ferfaldatum).",
+  "operator-has": "hat",
+  "predicate-description": "beskriuwing",
+  "predicate-start": "begjin",
+  "predicate-end": "ein",
+  "predicate-attachment": "taheaksel",
+  "predicate-checklist": "kontrôlelist",
+  "predicate-assignee": "tawiisde",
+  "predicate-member": "lid",
   "operator-customfield": "eigenfjild",
   "operator-attachment-text": "taheaksel",
   "operator-checklist-text": "kontrolelist",

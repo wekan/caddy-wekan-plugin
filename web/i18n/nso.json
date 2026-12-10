@@ -1,4 +1,13 @@
 {
+  "globalSearch-instructions-operator-has": "`__operator_has__:<field>` - moo *<field>* e lego e tee ya `__predicate_attachment__`, `__predicate_checklist__`, `__predicate_description__`, `__predicate_start__`, `__predicate_due__`, `__predicate_end__`, `__predicate_assignee__` goba `__predicate_member__`. Go bea `-` pele ga *<field>* go nyaka go se be gona ga boleng lebaleng leo (mohl. `has:-due` e nyaka dikarata tše di se nago letšatšikgwedi la go swanela).",
+  "operator-has": "nale",
+  "predicate-description": "tlhalošo",
+  "predicate-start": "mathomo",
+  "predicate-end": "mafelelo",
+  "predicate-attachment": "sekgomaretšwa",
+  "predicate-checklist": "lenaneolagohlahloba",
+  "predicate-assignee": "moabiwa",
+  "predicate-member": "leloko",
   "operator-customfield": "lebalalatlwaelo",
   "operator-attachment-text": "sekgomaretšwa",
   "operator-checklist-text": "lenaneolagohlahloba",

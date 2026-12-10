@@ -1,4 +1,13 @@
 {
+  "globalSearch-instructions-operator-has": "`__operator_has__:<ฟิลด์>` - โดยที่ *<ฟิลด์>* เป็นอย่างใดอย่างหนึ่งต่อไปนี้: `__predicate_attachment__`, `__predicate_checklist__`, `__predicate_description__`, `__predicate_start__`, `__predicate_due__`, `__predicate_end__`, `__predicate_assignee__` หรือ `__predicate_member__`  การใส่ `-` ไว้หน้า *<ฟิลด์>* จะค้นหาการ์ดที่ไม่มีค่าในฟิลด์นั้น (เช่น `has:-due` ค้นหาการ์ดที่ไม่มีวันครบกำหนด)",
+  "operator-has": "มี",
+  "predicate-description": "คำอธิบาย",
+  "predicate-start": "เริ่มต้น",
+  "predicate-end": "สิ้นสุด",
+  "predicate-attachment": "สิ่งที่แนบมา",
+  "predicate-checklist": "รายการตรวจสอบ",
+  "predicate-assignee": "ผู้รับผิดชอบ",
+  "predicate-member": "สมาชิก",
   "operator-customfield": "ฟิลด์กำหนดเอง",
   "operator-attachment-text": "สิ่งที่แนบมา",
   "operator-checklist-text": "เช็คลิสต์",

@@ -1,4 +1,13 @@
 {
+  "globalSearch-instructions-operator-has": "`__operator_has__:<champ>` - où *<champ>* est l'un de `__predicate_attachment__`, `__predicate_checklist__`, `__predicate_description__`, `__predicate_start__`, `__predicate_due__`, `__predicate_end__`, `__predicate_assignee__` ou `__predicate_member__`. Placer un `-` devant *<champ>* recherche l'absence de valeur dans ce champ (par exemple, `has:-due` recherche les cartes sans date d'échéance).",
+  "operator-has": "a",
+  "predicate-description": "description recherchée",
+  "predicate-start": "début",
+  "predicate-end": "fin",
+  "predicate-attachment": "pièce jointe",
+  "predicate-checklist": "check-list",
+  "predicate-assignee": "intervenant",
+  "predicate-member": "participant",
   "operator-customfield": "Champ personnalisé",
   "operator-attachment-text": "pièce jointe",
   "operator-checklist-text": "check-list",

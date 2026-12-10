@@ -1,4 +1,13 @@
 {
+  "globalSearch-instructions-operator-has": "`__operator_has__:<field>` - ಇಲ್ಲಿ *<field>* ಎಂಬುದು `__predicate_attachment__`, `__predicate_checklist__`, `__predicate_description__`, `__predicate_start__`, `__predicate_due__`, `__predicate_end__`, `__predicate_assignee__` ಅಥವಾ `__predicate_member__` ಗಳಲ್ಲಿ ಒಂದಾಗಿದೆ. *<field>* ಮುಂದೆ `-` ಇಟ್ಟರೆ ಆ ಕ್ಷೇತ್ರದಲ್ಲಿ ಮೌಲ್ಯವಿಲ್ಲದಿರುವುದನ್ನು ಹುಡುಕುತ್ತದೆ (ಉದಾ. `has:-due` ಕೊನೆಯ ದಿನಾಂಕವಿಲ್ಲದ ಕಾರ್ಡ್‌ಗಳನ್ನು ಹುಡುಕುತ್ತದೆ).",
+  "operator-has": "ಹೊಂದಿದೆ",
+  "predicate-description": "ವಿವರಣೆ",
+  "predicate-start": "ಪ್ರಾರಂಭ",
+  "predicate-end": "ಅಂತ್ಯ",
+  "predicate-attachment": "ಲಗತ್ತು",
+  "predicate-checklist": "ಪರಿಶೀಲನಾ ಪಟ್ಟಿ",
+  "predicate-assignee": "ನಿಯೋಜಿತ",
+  "predicate-member": "ಸದಸ್ಯ",
   "operator-customfield": "ಕಸ್ಟಮ್ ಕ್ಷೇತ್ರ",
   "operator-attachment-text": "ಲಗತ್ತು",
   "operator-checklist-text": "ಪರಿಶೀಲನಾ ಪಟ್ಟಿ",

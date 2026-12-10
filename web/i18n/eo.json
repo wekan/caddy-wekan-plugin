@@ -1,4 +1,13 @@
 {
+  "globalSearch-instructions-operator-has": "`__operator_has__:<field>` - kie *<field>* estas unu el `__predicate_attachment__`, `__predicate_checklist__`, `__predicate_description__`, `__predicate_start__`, `__predicate_due__`, `__predicate_end__`, `__predicate_assignee__` aŭ `__predicate_member__`.  Metante `-` antaŭ *<field>* oni serĉas la foreston de valoro en tiu kampo (ekz. `has:-due` serĉas kartojn sen limdato).",
+  "operator-has": "havas",
+  "predicate-description": "priskribo",
+  "predicate-start": "komenco",
+  "predicate-end": "fino",
+  "predicate-attachment": "alligitaĵo",
+  "predicate-checklist": "kontrololisto",
+  "predicate-assignee": "asignito",
+  "predicate-member": "membro",
   "operator-customfield": "proprakampo",
   "operator-attachment-text": "alligitaĵo",
   "operator-checklist-text": "kontrololisto",

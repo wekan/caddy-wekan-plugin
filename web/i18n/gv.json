@@ -1,4 +1,13 @@
 {
+  "globalSearch-instructions-operator-has": "`__operator_has__:<field>` - raad ta *<field>* unnane jeh `__predicate_attachment__`, `__predicate_checklist__`, `__predicate_description__`, `__predicate_start__`, `__predicate_due__`, `__predicate_end__`, `__predicate_assignee__` ny `__predicate_member__`. Ta cur `-` roish *<field>* shirrey son gyn loght ayns y magher shen (m.s. ta `has:-due` shirrey kaartyn gyn date cooie).",
+  "operator-has": "echey",
+  "predicate-description": "coontey",
+  "predicate-start": "toshiaght",
+  "predicate-end": "jerrey",
+  "predicate-attachment": "kianglt",
+  "predicate-checklist": "rolley-scrutaghey",
+  "predicate-assignee": "obbreyder",
+  "predicate-member": "oltey",
   "operator-customfield": "magher-reih't",
   "operator-attachment-text": "kianglt",
   "operator-checklist-text": "rolley-scrutaghey",

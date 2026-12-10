@@ -1,4 +1,13 @@
 {
+  "globalSearch-instructions-operator-has": "`__operator_has__:<field>` - *<field>*qa kaykunamanta hukninmi: `__predicate_attachment__`, `__predicate_checklist__`, `__predicate_description__`, `__predicate_start__`, `__predicate_due__`, `__predicate_end__`, `__predicate_assignee__` utaq `__predicate_member__`. *<field>*pa ñawpaqninpi `-` churayqa chay kanchapi chani mana kasqanta maskan (kay hina `has:-due` mana tukuy pachayuq kartakunata maskan).",
+  "operator-has": "kapun",
+  "predicate-description": "willakuy",
+  "predicate-start": "qallariy",
+  "predicate-end": "tukukuy",
+  "predicate-attachment": "watasqa",
+  "predicate-checklist": "qhawanasutisuyu",
+  "predicate-assignee": "ruraq",
+  "predicate-member": "ayllumasi",
   "operator-customfield": "sapankancha",
   "operator-attachment-text": "watasqa",
   "operator-checklist-text": "qhawanasutisuyu",

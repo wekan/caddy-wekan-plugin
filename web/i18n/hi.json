@@ -1,4 +1,13 @@
 {
+  "globalSearch-instructions-operator-has": "`__operator_has__:<फ़ील्ड>` - जहाँ *<फ़ील्ड>* इनमें से एक है: `__predicate_attachment__`, `__predicate_checklist__`, `__predicate_description__`, `__predicate_start__`, `__predicate_due__`, `__predicate_end__`, `__predicate_assignee__` या `__predicate_member__`।  *<फ़ील्ड>* से पहले `-` लगाने पर उस फ़ील्ड में मान न होने की खोज होती है (जैसे `has:-due` उन कार्डों को खोजता है जिनकी नियत तिथि नहीं है)।",
+  "operator-has": "है",
+  "predicate-description": "विवरण",
+  "predicate-start": "प्रारंभ",
+  "predicate-end": "समाप्ति",
+  "predicate-attachment": "संलग्नक",
+  "predicate-checklist": "चेकलिस्ट",
+  "predicate-assignee": "कार्यभारी",
+  "predicate-member": "सदस्य",
   "operator-customfield": "कस्टमफ़ील्ड",
   "operator-attachment-text": "संलग्नक",
   "operator-checklist-text": "चेकलिस्ट",

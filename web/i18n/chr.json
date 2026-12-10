@@ -1,4 +1,13 @@
 {
+  "globalSearch-instructions-operator-has": "`__operator_has__:<field>` - *<field>* ᎯᎠ ᎢᎦᏛ ᎨᏒ `__predicate_attachment__`, `__predicate_checklist__`, `__predicate_description__`, `__predicate_start__`, `__predicate_due__`, `__predicate_end__`, `__predicate_assignee__` ᎠᎴ `__predicate_member__`.  `-` ᎢᎬᏱ *<field>* ᏱᏗᎪᏪᎳ ᎾᏍᎩ ᎧᏃᎮᏗ ᎠᏂᏯᎥᎾ ᎤᏂᎩᏍᏙᏗ (ᎠᏓᏁᎵᏍᎬ `has:-due` ᎤᎵᏍᏆᏗ ᎢᎦ ᎠᏂᏯᎥᎾ ᏗᎪᏪᎵ ᏗᏍᏗ ᎤᏂᎩᏍᏙᏗ).",
+  "operator-has": "ᎠᎭ",
+  "predicate-description": "ᎧᏃᎮᏓ",
+  "predicate-start": "ᎤᎴᏅᏗ",
+  "predicate-end": "ᎤᎵᏍᏆᏗ",
+  "predicate-attachment": "ᎦᏛᎯᏍᏔᏅ",
+  "predicate-checklist": "ᏗᎪᏪᎵ",
+  "predicate-assignee": "ᎠᏑᏰᏍᏔᏅ",
+  "predicate-member": "ᎠᎵᏏᎾᏓᏍᏗ",
   "operator-customfield": "ᎤᏩᏒ ᎧᏃᎮᏗ",
   "operator-attachment-text": "ᎦᏛᎯᏍᏔᏅ",
   "operator-checklist-text": "ᏗᎪᏪᎵ",

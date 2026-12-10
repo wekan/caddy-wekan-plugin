@@ -1,4 +1,13 @@
 {
+  "globalSearch-instructions-operator-has": "`__operator_has__:<field>` - *<field>* ҫаксенчен пӗри: `__predicate_attachment__`, `__predicate_checklist__`, `__predicate_description__`, `__predicate_start__`, `__predicate_due__`, `__predicate_end__`, `__predicate_assignee__` е `__predicate_member__`. *<field>* умне `-` лартни ҫав уйра пахалӑх ҫуккине шырать (сӑмахран, `has:-due` вӗҫленӳ кунӗ ҫук карточкӑсене шырать).",
+  "operator-has": "пур",
+  "predicate-description": "ӑнлантару",
+  "predicate-start": "пуҫламӑш",
+  "predicate-end": "вӗҫ",
+  "predicate-attachment": "ҫумлӑ файл",
+  "predicate-checklist": "тӗрӗслев списокӗ",
+  "predicate-assignee": "ӗҫе суйланни",
+  "predicate-member": "пайташ",
   "operator-customfield": "уйрӑм уй",
   "operator-attachment-text": "ҫумлӑ файл",
   "operator-checklist-text": "тӗрӗслев списокӗ",

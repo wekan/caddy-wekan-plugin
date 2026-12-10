@@ -1,4 +1,13 @@
 {
+  "globalSearch-instructions-operator-has": "`__operator_has__:<field>` - waar *<field>* is één van `__predicate_attachment__`, `__predicate_checklist__`, `__predicate_description__`, `__predicate_start__`, `__predicate_due__`, `__predicate_end__`, `__predicate_assignee__` of `__predicate_member__`. Het plaatsen van `-` voor *<field>* zoekt naar het ontbreken van een waarde in dat veld (b.v. `has:-due` zoekt naar kaarten zonder een einddatum).",
+  "operator-has": "heeft",
+  "predicate-description": "beschrijving",
+  "predicate-start": "begin",
+  "predicate-end": "einde",
+  "predicate-attachment": "bijlage",
+  "predicate-checklist": "controlelijstregel",
+  "predicate-assignee": "toegewezen aan",
+  "predicate-member": "lid",
   "operator-customfield": "maatwerkveld",
   "operator-attachment-text": "bijlage",
   "operator-checklist-text": "controlelijst",

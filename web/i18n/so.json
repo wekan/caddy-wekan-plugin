@@ -1,4 +1,13 @@
 {
+  "globalSearch-instructions-operator-has": "`__operator_has__:<field>` - halka *<field>* uu yahay mid ka mid ah `__predicate_attachment__`, `__predicate_checklist__`, `__predicate_description__`, `__predicate_start__`, `__predicate_due__`, `__predicate_end__`, `__predicate_assignee__` ama `__predicate_member__`. Ku dhejinta `-` horta *<field>* waxay raadisaa maqnaanshaha qiime goobtaas ku jira (tusaale `has:-due` wuxuu raadiyaa kaararka aan lahayn taariikh kama dambays ah).",
+  "operator-has": "leeyahay",
+  "predicate-description": "sharraxaad",
+  "predicate-start": "bilow",
+  "predicate-end": "dhammaad",
+  "predicate-attachment": "lifaaq",
+  "predicate-checklist": "liis-hubin",
+  "predicate-assignee": "loo-xilsaaray",
+  "predicate-member": "xubin",
   "operator-customfield": "goob-gaar-ah",
   "operator-attachment-text": "lifaaq",
   "operator-checklist-text": "liis-hubin",

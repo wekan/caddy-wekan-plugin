@@ -1,4 +1,13 @@
 {
+  "globalSearch-instructions-operator-has": "`__operator_has__:<field>` - nyang *<field>* saboh nibak `__predicate_attachment__`, `__predicate_checklist__`, `__predicate_description__`, `__predicate_start__`, `__predicate_due__`, `__predicate_end__`, `__predicate_assignee__` atawa `__predicate_member__`. Peuduek `-` di keue *<field>* keu cari nyang hana na nila bak ruang nyan (umpama `has:-due` cari kad nyang hana tanggal tempo).",
+  "operator-has": "na",
+  "predicate-description": "peunjelaih",
+  "predicate-start": "phôn",
+  "predicate-end": "abéh",
+  "predicate-attachment": "lampiran",
+  "predicate-checklist": "dapeutacek",
+  "predicate-assignee": "penerima tugas",
+  "predicate-member": "anggota",
   "operator-customfield": "ruweuengkeudroe",
   "operator-attachment-text": "lampiran",
   "operator-checklist-text": "dapeutacek",

@@ -1,4 +1,13 @@
 {
+  "globalSearch-instructions-operator-has": "`__operator_has__:<field>` - onde *<field>* é un de `__predicate_attachment__`, `__predicate_checklist__`, `__predicate_description__`, `__predicate_start__`, `__predicate_due__`, `__predicate_end__`, `__predicate_assignee__` ou `__predicate_member__`. Poñer un `-` diante de *<field>* procura a ausencia de valor nese campo (p. ex. `has:-due` procura tarxetas sen data de vencemento).",
+  "operator-has": "ten",
+  "predicate-description": "descrición",
+  "predicate-start": "inicio",
+  "predicate-end": "fin",
+  "predicate-attachment": "anexo",
+  "predicate-checklist": "lista de verificación",
+  "predicate-assignee": "asignado",
+  "predicate-member": "membro",
   "operator-customfield": "campo personalizado",
   "operator-attachment-text": "anexo",
   "operator-checklist-text": "lista de verificación",

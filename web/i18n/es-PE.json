@@ -1,4 +1,13 @@
 {
+  "globalSearch-instructions-operator-has": "`__operator_has__:<field>` - donde *<field>* puede ser `__predicate_attachment__`, `__predicate_checklist__`, `__predicate_description__`, `__predicate_start__`, `__predicate_due__`, `__predicate_end__`, `__predicate_assignee__` o `__predicate_member__`.  Colocando un `-` delante de *<field>* busca la ausencia del valor en ese campo (por ejemplo, `has:-due` busca tarjetas sin fecha de vencimiento).",
+  "operator-has": "tiene",
+  "predicate-description": "descripción",
+  "predicate-start": "comienza",
+  "predicate-end": "finalizado",
+  "predicate-attachment": "adjunto",
+  "predicate-checklist": "lista de comprobación",
+  "predicate-assignee": "Asignar",
+  "predicate-member": "miembro",
   "operator-customfield": "campopersonalizado",
   "operator-attachment-text": "adjunto",
   "operator-checklist-text": "lista de comprobación",

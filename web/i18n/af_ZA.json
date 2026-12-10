@@ -1,4 +1,13 @@
 {
+  "globalSearch-instructions-operator-has": "`__operator_has__:<field>` - ​​waar *<field>* een van `__predicate_attachment__`, `__predicate_checklist__`, `__predicate_description__`, `__predicate_start__`, `__predicate_due__`, `__predicate_end__`, `__predicate_assignee__` of `__predicate_member__` is.  Die plasing van 'n `-` voor *<field>* soek na die afwesigheid van 'n waarde in daardie veld (bv. `has:-due` soek na kaarte sonder 'n sperdatum).",
+  "operator-has": "het",
+  "predicate-description": "beskrywing",
+  "predicate-start": "begin",
+  "predicate-end": "einde",
+  "predicate-attachment": "aanhangsel",
+  "predicate-checklist": "kontrolelys",
+  "predicate-assignee": "gevolmagtigde",
+  "predicate-member": "lid",
   "operator-customfield": "pasgemaakte veld",
   "operator-attachment-text": "aanhangsel",
   "operator-checklist-text": "kontrolelys",

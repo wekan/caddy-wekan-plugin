@@ -1,4 +1,13 @@
 {
+  "globalSearch-instructions-operator-has": "`__operator_has__:<field>` - unni *<field>* è uno di `__predicate_attachment__`, `__predicate_checklist__`, `__predicate_description__`, `__predicate_start__`, `__predicate_due__`, `__predicate_end__`, `__predicate_assignee__` oppure `__predicate_member__`.  Inserendo `-` davanti a *<field>* cerca pi l'assenza di nu valore ntô campo (pi esempio `has:-due` cerca pi schede senza na data di scadenza).",
+  "operator-has": "possiede",
+  "predicate-description": "discrizzzioni",
+  "predicate-start": "inizio",
+  "predicate-end": "fine",
+  "predicate-attachment": "allicatu",
+  "predicate-checklist": "lista di controllo",
+  "predicate-assignee": "assegnatario",
+  "predicate-member": "membro",
   "operator-customfield": "campopersonalizzato",
   "operator-attachment-text": "allicatu",
   "operator-checklist-text": "listadicontrollo",

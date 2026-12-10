@@ -1,4 +1,13 @@
 {
+  "globalSearch-instructions-operator-has": "`__operator_has__:<field>` — каде што *<field>* е едно од `__predicate_attachment__`, `__predicate_checklist__`, `__predicate_description__`, `__predicate_start__`, `__predicate_due__`, `__predicate_end__`, `__predicate_assignee__` или `__predicate_member__`. Знакот `-` пред *<field>* пребарува отсуство на вредност во тоа поле (на пример, `has:-due` пребарува карти без рок).",
+  "operator-has": "има",
+  "predicate-description": "описао",
+  "predicate-start": "начало",
+  "predicate-end": "край",
+  "predicate-attachment": "приложио",
+  "predicate-checklist": "контролен список",
+  "predicate-assignee": "овластио",
+  "predicate-member": "член",
   "operator-customfield": "прилагоденополе",
   "operator-attachment-text": "приложио",
   "operator-checklist-text": "контролен список",

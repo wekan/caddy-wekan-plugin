@@ -1,4 +1,13 @@
 {
+  "globalSearch-instructions-operator-has": "`__operator_has__:<field>` - dove *<field>* è uno di `__predicate_attachment__`, `__predicate_checklist__`, `__predicate_description__`, `__predicate_start__`, `__predicate_due__`, `__predicate_end__`, `__predicate_assignee__` oppure `__predicate_member__`.  Inserendo `-` davanti a *<field>* cerca per l'assenza di un valore nel campo (per esempio `has:-due` cerca per schede senza una data di scadenza).",
+  "operator-has": "possiede",
+  "predicate-description": "descrizione",
+  "predicate-start": "inizio",
+  "predicate-end": "fine",
+  "predicate-attachment": "allegato",
+  "predicate-checklist": "lista di controllo",
+  "predicate-assignee": "assegnatario",
+  "predicate-member": "membro",
   "operator-customfield": "campopersonalizzato",
   "operator-attachment-text": "allegato",
   "operator-checklist-text": "listadicontrollo",

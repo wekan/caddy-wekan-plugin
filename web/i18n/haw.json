@@ -1,4 +1,13 @@
 {
+  "globalSearch-instructions-operator-has": "`__operator_has__:<field>` - wahele *<field>* he one o `__predicate_attachment__`, `__predicate_checklist__`, `__predicate_description__`, `__predicate_start__`, `__predicate_due__`, `__predicate_end__`, `__predicate_assignee__` a i ʻole `__predicate_member__`.  palakinaka he `-` i palonaka o *<field>* kealakeka pola ka apakenake o he waiwai i kaka pielaka (e.ka. `loaʻa:-kue` kealakeka pola nā kāleka wikouka he laā palena).",
+  "operator-has": "loaʻa",
+  "predicate-description": "wehewehe",
+  "predicate-start": "hoʻomaka",
+  "predicate-end": "enaka",
+  "predicate-attachment": "mea hoʻopili",
+  "predicate-checklist": "papa kaha",
+  "predicate-assignee": "akakikanee",
+  "predicate-member": "lālā",
   "operator-customfield": "kukakomapielaka",
   "operator-attachment-text": "mea hoʻopili",
   "operator-checklist-text": "papa kaha",

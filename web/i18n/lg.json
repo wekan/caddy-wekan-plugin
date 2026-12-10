@@ -1,4 +1,13 @@
 {
+  "globalSearch-instructions-operator-has": "`__operator_has__:<field>` - wa *<field>* kiri one lya `__predicate_attachment__`, `__predicate_checklist__`, `__predicate_description__`, `__predicate_start__`, `__predicate_due__`, `__predicate_end__`, `__predicate_assignee__` oba `__predicate_member__`. Placing `-` mu front lya *<field>* searches ku lwa absence lya muwendo mu ekyo nnimiro (e.g. `has:-due` searches ku lwa kaadi awatali ennaku ey'ekkomo).",
+  "operator-has": "kirina",
+  "predicate-description": "kunnyonnyola",
+  "predicate-start": "tandika",
+  "predicate-end": "enkomerero",
+  "predicate-attachment": "ekiyungiddwa",
+  "predicate-checklist": "lukalala-lw'okukebera",
+  "predicate-assignee": "aweereddwa",
+  "predicate-member": "memba",
   "operator-customfield": "ennimiro-ey'enjawulo",
   "operator-attachment-text": "ekiyungiddwa",
   "operator-checklist-text": "lukalala-lw'okukebera",

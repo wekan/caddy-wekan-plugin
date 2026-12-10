@@ -155,6 +155,7 @@ func globalSearchInstructions(lang string) []string {
 	replacements := []string{
 		"__operator_limit__", tr(lang, "operator-limit"),
 		"__operator_sort__", tr(lang, "operator-sort"),
+		"has:-due", tr(lang, "operator-has") + ":-" + tr(lang, "predicate-due"),
 		"__operator_label_abbrev__", tr(lang, "operator-label-abbrev"),
 		"__operator_user_abbrev__", tr(lang, "operator-user-abbrev"),
 	}
@@ -170,6 +171,9 @@ func globalSearchInstructions(lang string) []string {
 	for _, period := range globalSearchPeriods {
 		replacements = append(replacements, "__predicate_"+period.name+"__", tr(lang, period.key))
 	}
+	for _, field := range globalSearchPresenceFields {
+		replacements = append(replacements, "__predicate_"+field.name+"__", tr(lang, field.key))
+	}
 	expand := strings.NewReplacer(replacements...)
 	instructions := []string{
 		"`" + tr(lang, "operator-title") + `:"Alpha Card"` + "`",
@@ -180,7 +184,7 @@ func globalSearchInstructions(lang string) []string {
 	}
 	for _, key := range []string{
 		msg("globalSearch-instructions-operator-board"), msg("globalSearch-instructions-operator-list"),
-		msg("globalSearch-instructions-operator-swimlane"), msg("globalSearch-instructions-operator-comment"), msg("globalSearch-instructions-operator-label"),
+		msg("globalSearch-instructions-operator-swimlane"), msg("globalSearch-instructions-operator-has"), msg("globalSearch-instructions-operator-comment"), msg("globalSearch-instructions-operator-label"),
 		msg("globalSearch-instructions-operator-hash"), msg("globalSearch-instructions-operator-user"),
 		msg("globalSearch-instructions-operator-at"), msg("globalSearch-instructions-operator-member"),
 		msg("globalSearch-instructions-operator-assignee"), msg("globalSearch-instructions-operator-creator"), msg("globalSearch-instructions-operator-limit"), msg("globalSearch-instructions-operator-sort"), msg("globalSearch-instructions-operator-number"), msg("globalSearch-instructions-operator-due"), msg("globalSearch-instructions-operator-created"),

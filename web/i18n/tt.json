@@ -1,4 +1,13 @@
 {
+  "globalSearch-instructions-operator-has": "`__operator_has__:<field>` - монда *<field>* түбәндәгеләрнең берсе: `__predicate_attachment__`, `__predicate_checklist__`, `__predicate_description__`, `__predicate_start__`, `__predicate_due__`, `__predicate_end__`, `__predicate_assignee__` яки `__predicate_member__`. *<field>* алдына `-` кую бу кырда кыйммәт булмавын эзли (мәсәлән, `has:-due` үтәү вакыты булмаган карточкаларны эзли).",
+  "operator-has": "бар",
+  "predicate-description": "тасвирлама",
+  "predicate-start": "башлангыч",
+  "predicate-end": "тәмамлану",
+  "predicate-attachment": "беркетмә",
+  "predicate-checklist": "тикшерү",
+  "predicate-assignee": "җаваплы",
+  "predicate-member": "әгъза",
   "operator-customfield": "махсус",
   "operator-attachment-text": "беркетмә",
   "operator-checklist-text": "тикшерү",

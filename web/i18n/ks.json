@@ -1,4 +1,13 @@
 {
+  "globalSearch-instructions-operator-has": "`__operator_has__:<field>` - یِتھ *<field>*، `__predicate_attachment__`، `__predicate_checklist__`، `__predicate_description__`، `__predicate_start__`، `__predicate_due__`، `__predicate_end__`، `__predicate_assignee__` یا `__predicate_member__` منٛز اکھ آسِہ۔ *<field>* برونٛہہ `-` تھاونہٕ سٕتۍ تَتھ خانس منٛز قیمت نہٕ آسُن ژھانٛڈنہٕ ییہِ (مثلاً `has:-due` آخری تٲریخ بغیر کارڈ ژھانٛڈِ)۔",
+  "operator-has": "موجود",
+  "predicate-description": "تفصیل",
+  "predicate-start": "شروع",
+  "predicate-end": "اختتام",
+  "predicate-attachment": "اٹیچمنٹ",
+  "predicate-checklist": "چیکلسٹ",
+  "predicate-assignee": "ذمہدار",
+  "predicate-member": "ممبر",
   "operator-customfield": "مخصوصخانہٕ",
   "operator-attachment-text": "اٹیچمنٹ",
   "operator-checklist-text": "چیکلسٹ",

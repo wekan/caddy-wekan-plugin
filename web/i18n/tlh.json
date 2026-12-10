@@ -1,4 +1,13 @@
 {
+  "globalSearch-instructions-operator-has": "`__operator_has__:<Degh>` - `__predicate_attachment__`, `__predicate_checklist__`, `__predicate_description__`, `__predicate_start__`, `__predicate_due__`, `__predicate_end__`, `__predicate_assignee__` pagh `__predicate_member__` 'oHnIS *<Degh>*. *<Degh>* tlhopDaq `-` DalanDI', Deghvam Hutlhbogh 'echletHommey nej (chovnatlh: `has:-due`).",
+  "operator-has": "ghaj",
+  "predicate-description": "Del",
+  "predicate-start": "tagh",
+  "predicate-end": "bertlham",
+  "predicate-attachment": "rarDoch",
+  "predicate-checklist": "ta'tetlh",
+  "predicate-assignee": "Qu' Hevbogh lo'wI'",
+  "predicate-member": "lo'wI'",
   "operator-customfield": "le'De'",
   "operator-attachment-text": "rarDoch",
   "operator-checklist-text": "ta'tetlh",

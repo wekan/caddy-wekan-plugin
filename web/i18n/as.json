@@ -1,4 +1,13 @@
 {
+  "globalSearch-instructions-operator-has": "`__operator_has__:<field>` - য'ত *<field>* হৈছে `__predicate_attachment__`, `__predicate_checklist__`, `__predicate_description__`, `__predicate_start__`, `__predicate_due__`, `__predicate_end__`, `__predicate_assignee__` বা `__predicate_member__`-ৰ এটা। *<field>*-ৰ আগত `-` ৰাখিলে সেই ক্ষেত্ৰত মান নথকা ফল সন্ধান কৰে (যেনে `has:-due`-এ দেয় তাৰিখ নথকা কাৰ্ড সন্ধান কৰে)।",
+  "operator-has": "আছে",
+  "predicate-description": "বিৱৰণ",
+  "predicate-start": "আৰম্ভ",
+  "predicate-end": "শেষ",
+  "predicate-attachment": "সংলগ্নক",
+  "predicate-checklist": "চেকলিষ্ট",
+  "predicate-assignee": "নিযুক্ত ব্যক্তি",
+  "predicate-member": "সদস্য",
   "operator-customfield": "কাষ্টম ক্ষেত্ৰ",
   "operator-attachment-text": "সংলগ্নক",
   "operator-checklist-text": "চেকলিষ্ট",

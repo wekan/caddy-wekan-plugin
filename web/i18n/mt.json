@@ -1,4 +1,13 @@
 {
+  "globalSearch-instructions-operator-has": "`__operator_has__:<field>` - fejn *<field>* huwa wieħed minn `__predicate_attachment__`, `__predicate_checklist__`, `__predicate_description__`, `__predicate_start__`, `__predicate_due__`, `__predicate_end__`, `__predicate_assignee__` jew `__predicate_member__`. Jekk tpoġġi `-` quddiem *<field>* tfittex għan-nuqqas ta’ valur f’dak il-qasam (eż. `has:-due` ifittex karti mingħajr data ta’ skadenza).",
+  "operator-has": "għandu",
+  "predicate-description": "deskrizzjoni",
+  "predicate-start": "bidu",
+  "predicate-end": "tmiem",
+  "predicate-attachment": "anness",
+  "predicate-checklist": "listatakontroll",
+  "predicate-assignee": "assenjat",
+  "predicate-member": "membru",
   "operator-customfield": "qasampersonalizzat",
   "operator-attachment-text": "anness",
   "operator-checklist-text": "listatakontroll",

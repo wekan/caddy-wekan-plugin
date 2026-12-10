@@ -1,4 +1,13 @@
 {
+  "globalSearch-instructions-operator-has": "`__operator_has__:<field>` - *<field>* em wanpela bilong `__predicate_attachment__`, `__predicate_checklist__`, `__predicate_description__`, `__predicate_start__`, `__predicate_due__`, `__predicate_end__`, `__predicate_assignee__` o `__predicate_member__`. Putim `-` long fran bilong *<field>* bilong painim ol kat i no gat veliu long dispela bokis (olsem `gat:-diu` i painim ol kat i no gat de wok i mas pinis).",
+  "operator-has": "gat",
+  "predicate-description": "Toksave",
+  "predicate-start": "stat",
+  "predicate-end": "pinis",
+  "predicate-attachment": "Fail i pas",
+  "predicate-checklist": "Lis bilong sekim",
+  "predicate-assignee": "wokman",
+  "predicate-member": "Memba",
   "operator-customfield": "fil",
   "operator-attachment-text": "Fail i pas",
   "operator-checklist-text": "Lis bilong sekim",

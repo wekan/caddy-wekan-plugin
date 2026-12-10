@@ -1,4 +1,13 @@
 {
+  "globalSearch-instructions-operator-has": "`__operator_has__:<field>` - nirede * <field> ​​* `__predicate_attachment__`, `__predicate_checklist__`, `__predicate_description__`, `__predicate_start__`, `__predicate_due__`, `__predicate_end__`, `__predicate_assignee__` ýa-da `__predicate_member__`.  `-` * <field> * -iň öňünde goýmak, bu ugurda bahanyň ýoklugyny gözleýär (meselem, `has:-due` kartoçkany bellenilen senesiz gözleýär).",
+  "operator-has": "bar",
+  "predicate-description": "beýany",
+  "predicate-start": "başla",
+  "predicate-end": "soňy",
+  "predicate-attachment": "goşundy",
+  "predicate-checklist": "gözegçilik sanawy",
+  "predicate-assignee": "bellän",
+  "predicate-member": "agza",
   "operator-customfield": "Gümrük meýdançasy",
   "operator-attachment-text": "goşundy",
   "operator-checklist-text": "gözegçilik sanawy",

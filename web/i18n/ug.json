@@ -1,4 +1,13 @@
 {
+  "globalSearch-instructions-operator-has": "`__operator_has__:<field>` - بۇ يەردىكى *<field>* بولسا `__predicate_attachment__`، `__predicate_checklist__`، `__predicate_description__`، `__predicate_start__`، `__predicate_due__`، `__predicate_end__`، `__predicate_assignee__` ياكى `__predicate_member__` نىڭ بىرى. *<field>* نىڭ ئالدىغا `-` قويسىڭىز، شۇ ساھەدە قىممەت بولمىغان كارتىلارنى ئىزدەيدۇ (مەسىلەن، `has:-due` مۆھلىتى يوق كارتىلارنى ئىزدەيدۇ).",
+  "operator-has": "بار",
+  "predicate-description": "چۈشەندۈرۈش",
+  "predicate-start": "باشلاش",
+  "predicate-end": "ئاخىرى",
+  "predicate-attachment": "قوشۇمچە",
+  "predicate-checklist": "تەكشۈرۈش تىزىملىكى",
+  "predicate-assignee": "تاپشۇرۇۋالغۇچى",
+  "predicate-member": "ئەزا",
   "operator-customfield": "ئىختىيارىي بۆلەك",
   "operator-attachment-text": "قوشۇمچە",
   "operator-checklist-text": "تەكشۈرۈش تىزىملىكى",

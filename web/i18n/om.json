@@ -1,4 +1,13 @@
 {
+  "globalSearch-instructions-operator-has": "`__operator_has__:<field>` - *<field>* kanneen `__predicate_attachment__`, `__predicate_checklist__`, `__predicate_description__`, `__predicate_start__`, `__predicate_due__`, `__predicate_end__`, `__predicate_assignee__` yookaan `__predicate_member__` keessaa tokko. `-` *<field>* dura kaa'uun dirree sana keessatti gatiin akka hin jirre barbaada (fkn. `has:-due` kaardiiwwan guyyaa xumuraa hin qabne barbaada).",
+  "operator-has": "qaba",
+  "predicate-description": "ibsa",
+  "predicate-start": "jalqaba",
+  "predicate-end": "dhuma",
+  "predicate-attachment": "maxxansa",
+  "predicate-checklist": "tarreeqorannoo",
+  "predicate-assignee": "ramadamaa",
+  "predicate-member": "miseensa",
   "operator-customfield": "dirreedhuunfaa",
   "operator-attachment-text": "maxxansa",
   "operator-checklist-text": "tarreeqorannoo",

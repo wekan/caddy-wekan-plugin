@@ -1,4 +1,13 @@
 {
+  "globalSearch-instructions-operator-has": "`__operator_has__:<field>` - þar sem *<field>* er eitt af `__predicate_attachment__`, `__predicate_checklist__`, `__predicate_description__`, `__predicate_start__`, `__predicate_due__`, `__predicate_end__`, `__predicate_assignee__` eða `__predicate_member__`. Bandstrik `-` fyrir framan *<field>* leitar að reit án gildis (t.d. leitar `has:-due` að spjöldum án skiladags).",
+  "operator-has": "hefur",
+  "predicate-description": "lýsing",
+  "predicate-start": "upphaf",
+  "predicate-end": "lok",
+  "predicate-attachment": "viðhengi",
+  "predicate-checklist": "gátlisti",
+  "predicate-assignee": "ábyrgðaraðili",
+  "predicate-member": "meðlimur",
   "operator-customfield": "sérsniðinn reitur",
   "operator-attachment-text": "viðhengi",
   "operator-checklist-text": "gátlisti",

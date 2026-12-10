@@ -1,4 +1,13 @@
 {
+  "globalSearch-instructions-operator-has": "`__operator_has__:<field>` - áit a bhfuil *<field>* ar cheann de `__predicate_attachment__`, `__predicate_checklist__`, `__predicate_description__`, `__predicate_start__`, `__predicate_due__`, `__predicate_end__`, `__predicate_assignee__` nó `__predicate_member__`. Má chuirtear `-` roimh *<field>*, cuardaítear easpa luacha sa réimse sin (m.sh. cuardaíonn `has:-due` cártaí gan dáta dlite).",
+  "operator-has": "tá aige",
+  "predicate-description": "cur síos",
+  "predicate-start": "tús",
+  "predicate-end": "deireadh",
+  "predicate-attachment": "ceangaltán",
+  "predicate-checklist": "seicliosta",
+  "predicate-assignee": "sannaitheoir",
+  "predicate-member": "ball",
   "operator-customfield": "réimse saincheaptha",
   "operator-attachment-text": "ceangaltán",
   "operator-checklist-text": "seicliosta",

@@ -1,4 +1,13 @@
 {
+  "globalSearch-instructions-operator-has": "`__operator_has__:<field>` - o le *<field>* o se tasi o `__predicate_attachment__`, `__predicate_checklist__`, `__predicate_description__`, `__predicate_start__`, `__predicate_due__`, `__predicate_end__`, `__predicate_assignee__` po o `__predicate_member__`. O le tuuina o le `-` i luma o le *<field>* e saili ai le leai o se tau i lena fanua (faataitaiga `has:-due` e saili ai pepa e leai se aso e tatau ai).",
+  "operator-has": "e iai",
+  "predicate-description": "faamatalaga auiliili",
+  "predicate-start": "amata",
+  "predicate-end": "faaiu",
+  "predicate-attachment": "faapipii",
+  "predicate-checklist": "lisi siaki",
+  "predicate-assignee": "lē ua tofia",
+  "predicate-member": "sui",
   "operator-customfield": "fanua patino",
   "operator-attachment-text": "faapipii",
   "operator-checklist-text": "lisi siaki",

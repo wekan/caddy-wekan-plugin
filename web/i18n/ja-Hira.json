@@ -1,4 +1,13 @@
 {
+  "globalSearch-instructions-operator-has": "`__operator_has__:<field>` - *<field>* は`__predicate_attachment__`、`__predicate_checklist__`、`__predicate_description__`、`__predicate_start__`、`__predicate_due__`、`__predicate_end__`、`__predicate_assignee__`、`__predicate_member__` のいずれかを指定します。*<field>*  の前に「`-`」を記述すると、そのフィールドに値がないものを検索します（例：「`所有:-期限日`」は期限日がないカードを検索します）。",
+  "operator-has": "所有",
+  "predicate-description": "詳細",
+  "predicate-start": "開始",
+  "predicate-end": "終了",
+  "predicate-attachment": "添付",
+  "predicate-checklist": "チェックリスト",
+  "predicate-assignee": "担当者",
+  "predicate-member": "メンバー",
   "operator-customfield": "カスタムフィールド",
   "operator-attachment-text": "添付",
   "operator-checklist-text": "チェックリスト",

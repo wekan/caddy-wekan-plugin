@@ -1,4 +1,13 @@
 {
+  "globalSearch-instructions-operator-has": "`__operator_has__:<field>` - جہاں *<field>* ان میں سے ایک ہے: `__predicate_attachment__`، `__predicate_checklist__`، `__predicate_description__`، `__predicate_start__`، `__predicate_due__`، `__predicate_end__`، `__predicate_assignee__` یا `__predicate_member__`۔  *<field>* سے پہلے `-` لگانے سے اس فیلڈ میں قدر کی غیر موجودگی تلاش کی جاتی ہے (مثلاً `has:-due` ان کارڈز کو تلاش کرتا ہے جن کی کوئی مقررہ تاریخ نہیں)۔",
+  "operator-has": "موجود",
+  "predicate-description": "تفصیل",
+  "predicate-start": "آغاز",
+  "predicate-end": "اختتام",
+  "predicate-attachment": "منسلکہ",
+  "predicate-checklist": "جانچ",
+  "predicate-assignee": "تفویض",
+  "predicate-member": "رکن",
   "operator-customfield": "فیلڈ",
   "operator-attachment-text": "منسلکہ",
   "operator-checklist-text": "جانچ",

@@ -1,4 +1,13 @@
 {
+  "globalSearch-instructions-operator-has": "`__operator_has__:<field>` - kung saan *<field>* ay one of `__predicate_attachment__`, `__predicate_checklist__`, `__predicate_description__`, `__predicate_start__`, `__predicate_due__`, `__predicate_end__`, `__predicate_assignee__` o `__predicate_member__`.  Placing a `-` sa front of *<field>* searches para sa the absence of a halaga sa iyon field (e.g. `may:-takda` searches para sa kards nang walang a takdang petsa).",
+  "operator-has": "may",
+  "predicate-description": "paglalarawan",
+  "predicate-start": "simula",
+  "predicate-end": "wakas",
+  "predicate-attachment": "kalakip",
+  "predicate-checklist": "tsek-listahanahan",
+  "predicate-assignee": "itinalaga",
+  "predicate-member": "miyembro",
   "operator-customfield": "pasadyang patlang",
   "operator-attachment-text": "kalakip",
   "operator-checklist-text": "tsek-listahanahan",

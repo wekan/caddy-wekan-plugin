@@ -1,4 +1,13 @@
 {
+  "globalSearch-instructions-operator-has": "`__operator_has__:<field>` - *<field>* ha'e peteĩ `__predicate_attachment__`, `__predicate_checklist__`, `__predicate_description__`, `__predicate_start__`, `__predicate_due__`, `__predicate_end__`, `__predicate_assignee__` térã `__predicate_member__` apytégui. Emoĩramo `-` *<field>* renondépe, oheka ndaipóriha hepykue upe tendápe (techapyrã `has:-due` oheka kuatia'i arange paha'ỹva).",
+  "operator-has": "oguereko",
+  "predicate-description": "ñemombe'u",
+  "predicate-start": "ñepyrũ",
+  "predicate-end": "paha",
+  "predicate-attachment": "mbojoapyha",
+  "predicate-checklist": "ysaja ñehesa'ỹijo",
+  "predicate-assignee": "oñeme'ẽva",
+  "predicate-member": "rehegua",
   "operator-customfield": "tenda ñemomba'epyre",
   "operator-attachment-text": "mbojoapyha",
   "operator-checklist-text": "ysaja ñehesa'ỹijo",

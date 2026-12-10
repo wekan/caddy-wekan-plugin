@@ -1,4 +1,13 @@
 {
+  "globalSearch-instructions-operator-has": "`__operator_has__:<field>` - дар он *<field>* яке аз `__predicate_attachment__`, `__predicate_checklist__`, `__predicate_description__`, `__predicate_start__`, `__predicate_due__`, `__predicate_end__`, `__predicate_assignee__` ё `__predicate_member__` аст. Гузоштани `-` пеши *<field>* набудани қиматро дар он майдон меҷӯяд (масалан `has:-due` кортҳои бе санаи муҳлатро меҷӯяд).",
+  "operator-has": "дорад",
+  "predicate-description": "тавсиф",
+  "predicate-start": "оғоз",
+  "predicate-end": "анҷом",
+  "predicate-attachment": "замима",
+  "predicate-checklist": "рӯйхатисанҷиш",
+  "predicate-assignee": "масъул",
+  "predicate-member": "аъзо",
   "operator-customfield": "майдонифармоишӣ",
   "operator-attachment-text": "замима",
   "operator-checklist-text": "рӯйхатисанҷиш",

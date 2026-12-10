@@ -1,4 +1,13 @@
 {
+  "globalSearch-instructions-operator-has": "`__operator_has__:<field>` - *<field>* tassaavoq `__predicate_attachment__`, `__predicate_checklist__`, `__predicate_description__`, `__predicate_start__`, `__predicate_due__`, `__predicate_end__`, `__predicate_assignee__` imaluunniit `__predicate_member__`. *<field>*-ip siornanut `-` iligukku immikkoortumi naleqartitaqannginnera ujarneqassaaq (assersuutigalugu `has:-due` kortsinik killigititaqanngitsunik ujarpoq).",
+  "operator-has": "imaqarpoq",
+  "predicate-description": "nassuiaat",
+  "predicate-start": "aallartiffik",
+  "predicate-end": "naammassiffik",
+  "predicate-attachment": "ilanngussaq",
+  "predicate-checklist": "misissuiffiusoq",
+  "predicate-assignee": "akisussaasoq",
+  "predicate-member": "ilaasortaq",
   "operator-customfield": "immikkoortoq-nammineq-ilusiligaq",
   "operator-attachment-text": "ilanngussaq",
   "operator-checklist-text": "misissuiffiusoq",

@@ -1,4 +1,13 @@
 {
+  "globalSearch-instructions-operator-has": "`__operator_has__:<field>` - *<field>* el xe uno tra `__predicate_attachment__`, `__predicate_checklist__`, `__predicate_description__`, `__predicate_start__`, `__predicate_due__`, `__predicate_end__`, `__predicate_assignee__` o `__predicate_member__`. Meter un `-` davanti a *<field>* el serca ła mancansa de un vałor inte quel canpo (par esenpio `has:-due` el serca schede sensa data de scadensa).",
+  "operator-has": "ga",
+  "predicate-description": "descrision",
+  "predicate-start": "inisio",
+  "predicate-end": "fine",
+  "predicate-attachment": "ałegato",
+  "predicate-checklist": "listadecontrolo",
+  "predicate-assignee": "asegnatario",
+  "predicate-member": "membro",
   "operator-customfield": "canpopersonałizà",
   "operator-attachment-text": "ałegato",
   "operator-checklist-text": "listadecontrolo",

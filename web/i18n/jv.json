@@ -1,4 +1,13 @@
 {
+  "globalSearch-instructions-operator-has": "`__operator_has__:<field>` - ing ngendi *<field>* salah siji saka `__predicate_attachment__`, `__predicate_checklist__`, `__predicate_description__`, `__predicate_start__`, `__predicate_due__`, `__predicate_end__`, `__predicate_assignee__` utawa `__predicate_member__`. Tandha `-` ing ngarep *<field>* nggoleki kolom tanpa nilai (tuladhane `has:-due` nggoleki kertu tanpa tanggal tenggat).",
+  "operator-has": "nduweni",
+  "predicate-description": "isi-katrangan",
+  "predicate-start": "wiwitan",
+  "predicate-end": "pungkasan",
+  "predicate-attachment": "berkas-lampiran",
+  "predicate-checklist": "isi-dhaptarpriksa",
+  "predicate-assignee": "sing-ditugasake",
+  "predicate-member": "anggota-kertu",
   "operator-customfield": "kolomkustom",
   "operator-attachment-text": "lampiran",
   "operator-checklist-text": "dhaptarpriksa",

@@ -1,4 +1,13 @@
 {
+  "globalSearch-instructions-operator-has": "`__operator_has__:<field>` - ɗo *<field>* woni gooto e `__predicate_attachment__`, `__predicate_checklist__`, `__predicate_description__`, `__predicate_start__`, `__predicate_due__`, `__predicate_end__`, `__predicate_assignee__` walla `__predicate_member__`. Waɗde `-` yeeso *<field>* yiylata alaa kiisol e gallal ngal (yeru `has:-due` yiylata karte ɗe ngalaa ñalngu keerol).",
+  "operator-has": "jogii",
+  "predicate-description": "cifagol",
+  "predicate-start": "fuɗɗoode",
+  "predicate-end": "timmoode",
+  "predicate-attachment": "ceŋaagal",
+  "predicate-checklist": "doggol-ƴeewtagol",
+  "predicate-assignee": "halfinaaɗo",
+  "predicate-member": "tergal",
   "operator-customfield": "gallal-keeriɗo",
   "operator-attachment-text": "ceŋaagal",
   "operator-checklist-text": "doggol-ƴeewtagol",

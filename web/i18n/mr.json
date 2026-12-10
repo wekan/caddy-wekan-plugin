@@ -1,4 +1,13 @@
 {
+  "globalSearch-instructions-operator-has": "`__operator_has__:<field>` - जिथे *<field>* हे `__predicate_attachment__`, `__predicate_checklist__`, `__predicate_description__`, `__predicate_start__`, `__predicate_due__`, `__predicate_end__`, `__predicate_assignee__` किंवा `__predicate_member__` पैकी एक आहे. *<field>* च्या पुढे `-` लावल्यास त्या क्षेत्रात मूल्य नसलेली कार्डे शोधली जातात (उदा. `has:-due` देय तारीख नसलेली कार्डे शोधते).",
+  "operator-has": "आहे",
+  "predicate-description": "वर्णन",
+  "predicate-start": "प्रारंभ",
+  "predicate-end": "समाप्ती",
+  "predicate-attachment": "संलग्नक",
+  "predicate-checklist": "तपासणीसूची",
+  "predicate-assignee": "नियुक्त सदस्य",
+  "predicate-member": "सदस्य",
   "operator-customfield": "सानुकूल क्षेत्र",
   "operator-attachment-text": "संलग्नक",
   "operator-checklist-text": "तपासणीसूची",

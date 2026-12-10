@@ -1,4 +1,13 @@
 {
+  "globalSearch-instructions-operator-has": "`__operator_has__:<field>` - जतय *<field>* `__predicate_attachment__`, `__predicate_checklist__`, `__predicate_description__`, `__predicate_start__`, `__predicate_due__`, `__predicate_end__`, `__predicate_assignee__` वा `__predicate_member__` मे सँ एक अछि। *<field>* केर आगाँ `-` रखला पर ओहि क्षेत्रमे मानक अनुपस्थिति खोजल जाएत (उदाहरण `has:-due` नियत तिथि बिनु कार्ड खोजैत अछि)।",
+  "operator-has": "अछि",
+  "predicate-description": "विवरण",
+  "predicate-start": "आरंभ",
+  "predicate-end": "समाप्ति",
+  "predicate-attachment": "संलग्नक",
+  "predicate-checklist": "जाँचसूची",
+  "predicate-assignee": "नियुक्त",
+  "predicate-member": "सदस्य",
   "operator-customfield": "अनुकूलितक्षेत्र",
   "operator-attachment-text": "संलग्नक",
   "operator-checklist-text": "जाँचसूची",

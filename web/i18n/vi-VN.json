@@ -1,4 +1,13 @@
 {
+  "globalSearch-instructions-operator-has": "`__operator_has__:<field>` - trong đó *<field>* là một trong `__predicate_attachment__`, `__predicate_checklist__`, `__predicate_description__`, `__predicate_start__`, `__predicate_due__`, `__predicate_end__`, `__predicate_assignee__` hoặc `__predicate_member__`.  Đặt dấu `-` trước *<field>* sẽ tìm kiếm sự không có giá trị trong trường đó (ví dụ. `has:-due` tìm kiếm các thẻ không có ngày đến hạn).",
+  "operator-has": "có",
+  "predicate-description": "mô tả",
+  "predicate-start": "bắt đầu",
+  "predicate-end": "kết thúc",
+  "predicate-attachment": "tập đính kèm",
+  "predicate-checklist": "danh sách kiểm tra",
+  "predicate-assignee": "người được giao",
+  "predicate-member": "thành viên",
   "operator-customfield": "trườngtùychỉnh",
   "operator-attachment-text": "tập đính kèm",
   "operator-checklist-text": "danh sách kiểm tra",

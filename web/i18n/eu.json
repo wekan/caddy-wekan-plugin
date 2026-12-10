@@ -1,4 +1,13 @@
 {
+  "globalSearch-instructions-operator-has": "`__operator_has__:<field>` - non *<field>* hauetako bat den: `__predicate_attachment__`, `__predicate_checklist__`, `__predicate_description__`, `__predicate_start__`, `__predicate_due__`, `__predicate_end__`, `__predicate_assignee__` edo `__predicate_member__`.  *<field>* aurrean `-` jarrita, eremu horretan baliorik ez dutenak bilatzen dira (adib. `has:-due` eragileak epemugarik gabeko txartelak bilatzen ditu).",
+  "operator-has": "badu",
+  "predicate-description": "deskripzioa",
+  "predicate-start": "hasiera",
+  "predicate-end": "amaiera",
+  "predicate-attachment": "eranskina",
+  "predicate-checklist": "kontrol-zerrenda",
+  "predicate-assignee": "esleitua",
+  "predicate-member": "kidea",
   "operator-customfield": "eremu-pertsonalizatua",
   "operator-attachment-text": "eranskina",
   "operator-checklist-text": "kontrol-zerrenda",

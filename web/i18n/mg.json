@@ -1,4 +1,13 @@
 {
+  "globalSearch-instructions-operator-has": "`__operator_has__:<field>` - izay *<field>* dia iray amin'ny `__predicate_attachment__`, `__predicate_checklist__`, `__predicate_description__`, `__predicate_start__`, `__predicate_due__`, `__predicate_end__`, `__predicate_assignee__` na `__predicate_member__`. Ny fametrahana `-` eo alohan'ny *<field>* dia mikaroka ny tsy fisian'ny sanda ao amin'io saha io (ohatra `has:-due` mitady karatra tsy misy daty voatondro).",
+  "operator-has": "manana",
+  "predicate-description": "famaritana",
+  "predicate-start": "fanombohana",
+  "predicate-end": "fiafarana",
+  "predicate-attachment": "rakitra-miaraka",
+  "predicate-checklist": "lisitra-fanamarinana",
+  "predicate-assignee": "voatendry",
+  "predicate-member": "mpikambana",
   "operator-customfield": "saha-namboarina",
   "operator-attachment-text": "rakitra-miaraka",
   "operator-checklist-text": "lisitra-fanamarinana",

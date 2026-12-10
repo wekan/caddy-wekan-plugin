@@ -1,4 +1,13 @@
 {
+  "globalSearch-instructions-operator-has": "`__operator_has__:<fel>` - *<fel>* binon bal ela `__predicate_attachment__`, `__predicate_checklist__`, `__predicate_description__`, `__predicate_start__`, `__predicate_due__`, `__predicate_end__`, `__predicate_assignee__` u `__predicate_member__`. If `-` palon bü *<fel>*, kads nen völad in fel at pasekons (samo: `has:-due` sekan kadi nen deadatim).",
+  "operator-has": "labon",
+  "predicate-description": "beskrib",
+  "predicate-start": "komencas",
+  "predicate-end": "finis",
+  "predicate-attachment": "fimükot",
+  "predicate-checklist": "kontrolalised",
+  "predicate-assignee": "geban-pejonidüköl",
+  "predicate-member": "liman",
   "operator-customfield": "feli lönik",
   "operator-attachment-text": "fimükot",
   "operator-checklist-text": "kontrolalised",

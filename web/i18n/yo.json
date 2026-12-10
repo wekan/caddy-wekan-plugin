@@ -1,4 +1,13 @@
 {
+  "globalSearch-instructions-operator-has": "`__operator_has__:<field>` - ​​nibiti *<field>* jẹ ọkan ninu `__predicate_attachment__`, `__predicate_checklist__`, `__predicate_description__`, `__predicate_start__`, `__predicate_due__`, `__predicate_end__`, `__predicate_assignee__` tabi `__predicate_member__`.  Gbigbe `-` iwaju *<field>* awọn wiwa fun aini iye kan ni aaye yẹn (fun apẹẹrẹ `has:-due` awọn wiwa fun awọn kaadi laisi ọjọ ipari).",
+  "operator-has": "ni",
+  "predicate-description": "apejuwe",
+  "predicate-start": "bẹrẹ",
+  "predicate-end": "ipari",
+  "predicate-attachment": "asomọ",
+  "predicate-checklist": "akojọ ayẹwo",
+  "predicate-assignee": "asoju",
+  "predicate-member": "egbe",
   "operator-customfield": "aaye aṣa",
   "operator-attachment-text": "asomọ",
   "operator-checklist-text": "akojọ ayẹwo",

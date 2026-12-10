@@ -1,4 +1,13 @@
 {
+  "globalSearch-instructions-operator-has": "`__operator_has__:<field>` - ​​lapho *<field>* ingenye ye-`__predicate_attachment__`, `__predicate_checklist__`, `__predicate_description__`, `__predicate_start__`, `__predicate_due__`, `__predicate_end__`, `__predicate_assignee__` noma `__predicate_member__`.  Ukubeka okuthi `-` ngaphambi kokuthi *<field>* kusesha ukungabikho kwevelu kuleyo nkambu (isb. `has:-due` usesha amakhadi ngaphandle kwedethi yamanqamu).",
+  "operator-has": "unayo",
+  "predicate-description": "incazelo",
+  "predicate-start": "qala",
+  "predicate-end": "ukuphela",
+  "predicate-attachment": "okunamathiselwe",
+  "predicate-checklist": "uhlu lokuhlola",
+  "predicate-assignee": "owabelwe",
+  "predicate-member": "ilungu",
   "operator-customfield": "inkundla yangokwezifiso",
   "operator-attachment-text": "okunamathiselwe",
   "operator-checklist-text": "uhlu lokuhlola",

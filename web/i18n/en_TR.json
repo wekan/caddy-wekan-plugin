@@ -1,4 +1,13 @@
 {
+  "globalSearch-instructions-operator-has": "`__operator_has__:<field>` - where *<field>* is one of `__predicate_attachment__`, `__predicate_checklist__`, `__predicate_description__`, `__predicate_start__`, `__predicate_due__`, `__predicate_end__`, `__predicate_assignee__` or `__predicate_member__`.  Placing a `-` in front of *<field>* searches for the absence of a value in that field (e.g. `has:-due` searches for cards without a due date).",
+  "operator-has": "has",
+  "predicate-description": "description",
+  "predicate-start": "start",
+  "predicate-end": "end",
+  "predicate-attachment": "attachment",
+  "predicate-checklist": "checklist",
+  "predicate-assignee": "assignee",
+  "predicate-member": "member",
   "operator-customfield": "customfield",
   "operator-attachment-text": "attachment",
   "operator-checklist-text": "checklist",

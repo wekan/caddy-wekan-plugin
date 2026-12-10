@@ -1,4 +1,13 @@
 {
+  "globalSearch-instructions-operator-has": "`__operator_has__:<field>` - kwa *<field>* ke nngwe ya `__predicate_attachment__`, `__predicate_checklist__`, `__predicate_description__`, `__predicate_start__`, `__predicate_due__`, `__predicate_end__`, `__predicate_assignee__` kgotsa `__predicate_member__`. Placing e `-` mo front ya *<field>* dipatlisiso go absence ya e boleng mo seo lefelo (e.g. `e na le:-bofelo` dipatlisiso go dikarata ntle le e letlha la bofelo).",
+  "operator-has": "e na le",
+  "predicate-description": "tlhaloso",
+  "predicate-start": "simolola",
+  "predicate-end": "bofelo",
+  "predicate-attachment": "se se tshwaraganeng",
+  "predicate-checklist": "lenaane la tlhatlhobo",
+  "predicate-assignee": "yoabetsweng",
+  "predicate-member": "leloko",
   "operator-customfield": "tshimoyatlhaloso",
   "operator-attachment-text": "se se tshwaraganeng",
   "operator-checklist-text": "lenaane la tlhatlhobo",

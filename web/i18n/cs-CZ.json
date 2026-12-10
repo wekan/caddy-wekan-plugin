@@ -1,4 +1,13 @@
 {
+  "globalSearch-instructions-operator-has": "`__operator_has__:<field>` - kde *<field>* je jedno z `__predicate_attachment__`, `__predicate_checklist__`, `__predicate_description__`, `__predicate_start__`, `__predicate_due__`, `__predicate_end__`, `__predicate_assignee__` nebo `__predicate_member__`.  Zadáním `-` před *<field>* vyhledáte karty, které dané políčko nemají zadané (např. `has:-due` vyhledá karty bez zadaného termínu).",
+  "operator-has": "má",
+  "predicate-description": "popis",
+  "predicate-start": "začátek",
+  "predicate-end": "konec",
+  "predicate-attachment": "příloha",
+  "predicate-checklist": "zaškrtávací seznam",
+  "predicate-assignee": "řešitel",
+  "predicate-member": "člen",
   "operator-customfield": "vlastnípole",
   "operator-attachment-text": "příloha",
   "operator-checklist-text": "zaškrtávací seznam",

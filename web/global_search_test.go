@@ -384,3 +384,52 @@ func TestGlobalSearchAttachments(t *testing.T) {
 		}
 	}
 }
+
+func TestGlobalSearchPresence(t *testing.T) {
+	w := newTestWeKan(t)
+	owner := w.seedUser(t, "ann", "pw")
+	client := w.client(t)
+	w.signIn(t, client, "ann", "pw")
+	b := newRESTBoard(t, w, login(t, w, "ann"), "Presence search")
+	if _, err := w.db.Collection("users").UpdateOne(t.Context(), bson.M{"_id": owner.ID},
+		bson.M{"$set": bson.M{"profile.language": "fi"}}); err != nil {
+		t.Fatal(err)
+	}
+	for i, card := range []bson.M{
+		{"title": "Field sample with values", "description": "Notes", "dueAt": time.Now(), "startAt": time.Now(),
+			"endAt": time.Now(), "members": bson.A{owner.ID}, "assignees": bson.A{owner.ID}},
+		{"title": "Field sample without values", "description": " \t ", "dueAt": "not a date", "members": bson.A{}},
+	} {
+		card["_id"] = fmt.Sprintf("presence-%d", i)
+		card["boardId"], card["listId"], card["swimlaneId"], card["archived"] = b.ID, b.List, b.Swimlane, false
+		if _, err := w.db.Collection("cards").InsertOne(t.Context(), card); err != nil {
+			t.Fatal(err)
+		}
+	}
+	for _, doc := range []struct {
+		collection string
+		row        bson.M
+	}{
+		{"checklists", bson.M{"_id": "presence-checklist", "cardId": "presence-0", "boardId": b.ID}},
+		{"attachments", bson.M{"_id": "presence-live", "meta": bson.M{"boardId": b.ID, "cardId": "presence-0"}}},
+		{"attachments", bson.M{"_id": "presence-deleted", "meta": bson.M{"boardId": b.ID, "cardId": "presence-1"}, "deletedAt": time.Now()}},
+	} {
+		if _, err := w.db.Collection(doc.collection).InsertOne(t.Context(), doc.row); err != nil {
+			t.Fatal(err)
+		}
+	}
+	for _, field := range []string{"description", "start", "due", "end", "attachment", "checklist", "member", "assignee"} {
+		for _, tc := range []struct{ prefix, want string }{{"has:", "Field sample with values"}, {"has:-", "Field sample without values"}} {
+			query := "Field sample " + tc.prefix + field
+			res, html := get(t, client, w.srv.URL+"/global-search?q="+url.QueryEscape(query))
+			if res.StatusCode != 200 || strings.Count(html, "result-card-wrapper") != 1 || !strings.Contains(html, tc.want) {
+				t.Errorf("%q: expected %q, got HTTP %d and %d results", query, tc.want, res.StatusCode, strings.Count(html, "result-card-wrapper"))
+			}
+		}
+	}
+	query := "Field sample " + tr("fi", "operator-has") + ":-" + tr("fi", "predicate-due") + " has:attachment"
+	res, html := get(t, client, w.srv.URL+"/global-search?q="+url.QueryEscape(query))
+	if res.StatusCode != 200 || strings.Count(html, "result-card-wrapper") != 2 {
+		t.Errorf("repeated has filters should match either condition, got HTTP %d and %d results", res.StatusCode, strings.Count(html, "result-card-wrapper"))
+	}
+}

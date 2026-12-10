@@ -1,4 +1,13 @@
 {
+  "globalSearch-instructions-operator-has": "`__operator_has__:<field>` - ​​ambapo *<field>* ni mmoja wa `__predicate_attachment__`, `__predicate_checklist__`, `__predicate_description__`, `__predicate_start__`, `__predicate_due__`, `__predicate_end__`, `__predicate_assignee__` au `__predicate_member__`.  Kuweka `-` mbele ya *<field>* hutafuta kukosekana kwa thamani katika sehemu hiyo (k.m. `has:-due` hutafuta kadi bila tarehe ya kukamilika).",
+  "operator-has": "ina",
+  "predicate-description": "maelezo",
+  "predicate-start": "kuanza",
+  "predicate-end": "mwisho",
+  "predicate-attachment": "kiambatisho",
+  "predicate-checklist": "orodha ya ukaguzi",
+  "predicate-assignee": "mkabidhiwa",
+  "predicate-member": "mwanachama",
   "operator-customfield": "uwanja maalum",
   "operator-attachment-text": "kiambatisho",
   "operator-checklist-text": "orodha ya ukaguzi",

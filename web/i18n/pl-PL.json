@@ -1,4 +1,13 @@
 {
+  "globalSearch-instructions-operator-has": "`__operator_has__:<field>` - gdzie *<field>* to jeden z `__predicate_attachment__`, `__predicate_checklist__`, `__predicate_description__`, `__predicate_start__`, `__predicate_due__`, `__predicate_end__`, `__predicate_assignee__` lub `__predicate_member__`.  Umieszczenie znaku `-` na początku *<field>* spowoduje wyszukanie elementów, w których brakuje wartości w tym polu (np. `ma:-data_wykonania` wyszuka karty, które nie mają ustawionej daty wykonania).",
+  "operator-has": "ma",
+  "predicate-description": "opis",
+  "predicate-start": "rozpoczęcia",
+  "predicate-end": "zakończenia",
+  "predicate-attachment": "załącznik",
+  "predicate-checklist": "czeklistę",
+  "predicate-assignee": "przypisany",
+  "predicate-member": "użytkownika",
   "operator-customfield": "polewlasne",
   "operator-attachment-text": "załącznik",
   "operator-checklist-text": "czeklistę",

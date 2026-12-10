@@ -1,4 +1,13 @@
 {
+  "globalSearch-instructions-operator-has": "`__operator_has__:<field>` - мұнда *<field>* `__predicate_attachment__`, `__predicate_checklist__`, `__predicate_description__`, `__predicate_start__`, `__predicate_due__`, `__predicate_end__`, `__predicate_assignee__` немесе `__predicate_member__` мәндерінің бірі. *<field>* алдына `-` қою сол өрісте мәннің жоқтығын іздейді (мысалы, `has:-due` мерзімі жоқ карточкаларды іздейді).",
+  "operator-has": "бар",
+  "predicate-description": "сипаттама",
+  "predicate-start": "басталу",
+  "predicate-end": "аяқталу",
+  "predicate-attachment": "тіркеме",
+  "predicate-checklist": "тексерутізімі",
+  "predicate-assignee": "орындаушы",
+  "predicate-member": "мүше",
   "operator-customfield": "арнайыөріс",
   "operator-attachment-text": "тіркеме",
   "operator-checklist-text": "тексерутізімі",

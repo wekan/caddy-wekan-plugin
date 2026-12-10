@@ -1,4 +1,13 @@
 {
+  "globalSearch-instructions-operator-has": "`__operator_has__:<field>` - har *<field>* er eitt av `__predicate_attachment__`, `__predicate_checklist__`, `__predicate_description__`, `__predicate_start__`, `__predicate_due__`, `__predicate_end__`, `__predicate_assignee__` ella `__predicate_member__`. Eitt `-` framman fyri *<field>* leitar eftir, at virði vantar í økinum (t.d. leitar `has:-due` eftir kortum uttan freist).",
+  "operator-has": "hevur",
+  "predicate-description": "lýsing",
+  "predicate-start": "byrjan",
+  "predicate-end": "endi",
+  "predicate-attachment": "viðheft",
+  "predicate-checklist": "kanningarlisti",
+  "predicate-assignee": "ábyrgdari",
+  "predicate-member": "limur",
   "operator-customfield": "egiðøki",
   "operator-attachment-text": "viðheft",
   "operator-checklist-text": "kanningarlisti",

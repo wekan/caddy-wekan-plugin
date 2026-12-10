@@ -1,4 +1,13 @@
 {
+  "globalSearch-instructions-operator-has": "`__operator_has__:<field>` - diin an *<field>* usa han `__predicate_attachment__`, `__predicate_checklist__`, `__predicate_description__`, `__predicate_start__`, `__predicate_due__`, `__predicate_end__`, `__predicate_assignee__` o `__predicate_member__`.  An pagbutang hin `-` ha atubangan han *<field>* nagbibiling han kawara han bili hito nga field (e.g. `has:-due` nagbibiling hin mga card nga waray due date).",
+  "operator-has": "may",
+  "predicate-description": "paghulagway",
+  "predicate-start": "tinikangan",
+  "predicate-end": "kataposan",
+  "predicate-attachment": "kalakip",
+  "predicate-checklist": "listahansusi",
+  "predicate-assignee": "gintokahan",
+  "predicate-member": "membro",
   "operator-customfield": "pasadya",
   "operator-attachment-text": "kalakip",
   "operator-checklist-text": "listahansusi",

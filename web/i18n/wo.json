@@ -1,4 +1,13 @@
 {
+  "globalSearch-instructions-operator-has": "`__operator_has__:<tool>` - *<tool>* mooy benn ci `__predicate_attachment__`, `__predicate_checklist__`, `__predicate_description__`, `__predicate_start__`, `__predicate_due__`, `__predicate_end__`, `__predicate_assignee__` walla `__predicate_member__`. Bu ñu tegee `-` ci kanamu *<tool>*, dafay seet ñakkug njariñ ci tool boobu (misaal, `has:-due` dafay seet karta yi amul bés bu mu war a jeex).",
+  "operator-has": "dafa",
+  "predicate-description": "tektalu àtte",
+  "predicate-start": "Tambali",
+  "predicate-end": "Jeex",
+  "predicate-attachment": "Takkaay",
+  "predicate-checklist": "Limu bu seetlu",
+  "predicate-assignee": "personne assignée",
+  "predicate-member": "Way-bokk",
   "operator-customfield": "wàll yu dugal",
   "operator-attachment-text": "takkaay",
   "operator-checklist-text": "limu bu seetlu",

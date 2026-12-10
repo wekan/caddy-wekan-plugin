@@ -1,4 +1,13 @@
 {
+  "globalSearch-instructions-operator-has": "`__operator_has__:<field>` - мында *<field>* `__predicate_attachment__`, `__predicate_checklist__`, `__predicate_description__`, `__predicate_start__`, `__predicate_due__`, `__predicate_end__`, `__predicate_assignee__` же `__predicate_member__` маанилеринин бири. *<field>* алдына `-` коюу ошол талаада маани жоктугун издейт (мисалы `has:-due` бүтүрүү күнү жок карточкаларды издейт).",
+  "operator-has": "бар",
+  "predicate-description": "сүрөттөмө",
+  "predicate-start": "башталыш",
+  "predicate-end": "аяктоо",
+  "predicate-attachment": "тиркеме",
+  "predicate-checklist": "текшерүүтизмеси",
+  "predicate-assignee": "аткаруучу",
+  "predicate-member": "мүчө",
   "operator-customfield": "ыңгайлаштырылганталаа",
   "operator-attachment-text": "тиркеме",
   "operator-checklist-text": "текшерүүтизмеси",

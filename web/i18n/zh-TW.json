@@ -1,4 +1,13 @@
 {
+  "globalSearch-instructions-operator-has": "`__operator_has__:<field>` - 其中 *<field>* 為 `__predicate_attachment__`, `__predicate_checklist__`, `__predicate_description__`, `__predicate_start__`, `__predicate_due__`, `__predicate_end__`, `__predicate_assignee__` 或 `__predicate_member__` 的其中一個。在 *<field>* 前放置 `-` 會搜尋該欄位中是否缺少值（例如，`has:-due` 會搜尋沒有到期日的卡片）。",
+  "operator-has": "擁有",
+  "predicate-description": "描述",
+  "predicate-start": "開始",
+  "predicate-end": "完成",
+  "predicate-attachment": "附件",
+  "predicate-checklist": "待辦清單",
+  "predicate-assignee": "承辦人",
+  "predicate-member": "成員",
   "operator-customfield": "自訂欄位",
   "operator-attachment-text": "附件",
   "operator-checklist-text": "待辦清單",

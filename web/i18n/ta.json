@@ -1,4 +1,13 @@
 {
+  "globalSearch-instructions-operator-has": "`__operator_has__:<புலம்>` - இங்கு *<புலம்>* பின்வருவனவற்றுள் ஒன்று: `__predicate_attachment__`, `__predicate_checklist__`, `__predicate_description__`, `__predicate_start__`, `__predicate_due__`, `__predicate_end__`, `__predicate_assignee__` அல்லது `__predicate_member__`.  *<புலம்>* க்கு முன் `-` வைத்தால் அந்தப் புலத்தில் மதிப்பு இல்லாதவை தேடப்படும் (எ.கா. `has:-due` கெடு தேதி இல்லாத அட்டைகளைத் தேடும்).",
+  "operator-has": "உள்ளது",
+  "predicate-description": "விவரம்",
+  "predicate-start": "தொடக்கம்",
+  "predicate-end": "முடிவு",
+  "predicate-attachment": "இணைப்பு",
+  "predicate-checklist": "சரிபார்ப்பு",
+  "predicate-assignee": "ஒப்படைக்கப்பட்டவர்",
+  "predicate-member": "உறுப்பினர்",
   "operator-customfield": "தனிப்பயன்புலம்",
   "operator-attachment-text": "இணைப்பு",
   "operator-checklist-text": "சரிபார்ப்பு",

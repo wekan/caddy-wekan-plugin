@@ -1,4 +1,13 @@
 {
+  "globalSearch-instructions-operator-has": "`__operator_has__:<tchamp>` - la k' *<tchamp>* est `__predicate_attachment__`, `__predicate_checklist__`, `__predicate_description__`, `__predicate_start__`, `__predicate_due__`, `__predicate_end__`, `__predicate_assignee__` ou `__predicate_member__`. Mete on `-` divant *<tchamp>* po cweri l' mank di valixhance (metans, `has:-due` cwire les cåtes sins date d' echeyance).",
+  "operator-has": "a",
+  "predicate-description": "discrijhaedje",
+  "predicate-start": "cimince",
+  "predicate-end": "difén",
+  "predicate-attachment": "ataetche",
+  "predicate-checklist": "djivêye-di-verifiaedje",
+  "predicate-assignee": "personne assignée",
+  "predicate-member": "mimbe",
   "operator-customfield": "tchamp-da-vosse",
   "operator-attachment-text": "ataetche",
   "operator-checklist-text": "djivêye-di-verifiaedje",

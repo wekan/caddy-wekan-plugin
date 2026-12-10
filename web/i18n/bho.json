@@ -1,4 +1,13 @@
 {
+  "globalSearch-instructions-operator-has": "`__operator_has__:<field>` - जहाँ *<field>* `__predicate_attachment__`, `__predicate_checklist__`, `__predicate_description__`, `__predicate_start__`, `__predicate_due__`, `__predicate_end__`, `__predicate_assignee__` चाहे `__predicate_member__` में से एगो बा। *<field>* के आगे `-` लगइला से ओह खेत में मान ना होखे के खोज होला (जइसे `has:-due` बिना नियत तारीख वाला कार्ड खोजेला)।",
+  "operator-has": "बा",
+  "predicate-description": "विवरण",
+  "predicate-start": "शुरू",
+  "predicate-end": "अंत",
+  "predicate-attachment": "संलग्नक",
+  "predicate-checklist": "जाँच-सूची",
+  "predicate-assignee": "सौंपल व्यक्ति",
+  "predicate-member": "सदस्य",
   "operator-customfield": "मनपसंद खेत",
   "operator-attachment-text": "संलग्नक",
   "operator-checklist-text": "जाँच-सूची",

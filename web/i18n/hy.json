@@ -1,4 +1,13 @@
 {
+  "globalSearch-instructions-operator-has": "`__operator_has__:<field>` - ​​որտեղ *<field>*-ը `__predicate_attachment__`, `__predicate_checklist__`, `__predicate_description__`, `__predicate_start__`, `__predicate_due__`, `__predicate_end__`, `__predicate_assignee__` կամ `__predicate_member__` մեկն է:  `-` *<field>*-ի դիմաց տեղադրելով, որոնում է այդ դաշտում արժեքի բացակայությունը (օրինակ՝ `has:-due` որոնում է քարտեր առանց ժամկետի):",
+  "operator-has": "ունի",
+  "predicate-description": "նկարագրությունը",
+  "predicate-start": "սկսել",
+  "predicate-end": "վերջ",
+  "predicate-attachment": "հավելված",
+  "predicate-checklist": "ստուգաթերթ",
+  "predicate-assignee": "հանձնարարված",
+  "predicate-member": "անդամ",
   "operator-customfield": "հատուկդաշտ",
   "operator-attachment-text": "հավելված",
   "operator-checklist-text": "ստուգաթերթ",

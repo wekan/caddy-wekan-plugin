@@ -1,4 +1,13 @@
 {
+  "globalSearch-instructions-operator-has": "`__operator_has__:<field>` - hvor *<field>* er en av `__predicate_attachment__`, `__predicate_checklist__`, `__predicate_description__`, `__predicate_start__`, `__predicate_due__`, `__predicate_end__`, `__predicate_assignee__` eller `__predicate_member__`.  Plassering av et `-` foran *<field>* søk i mangel på en verdi i et felt (f.eks. `har:-forfall` søker etter alle kort uten en forfallsdato).",
+  "operator-has": "har",
+  "predicate-description": "beskrivelse",
+  "predicate-start": "begynnelse",
+  "predicate-end": "slutt",
+  "predicate-attachment": "vedlegg",
+  "predicate-checklist": "sjekkliste",
+  "predicate-assignee": "Rettighetstaker",
+  "predicate-member": "Medlem",
   "operator-customfield": "egendefinertfelt",
   "operator-attachment-text": "vedlegg",
   "operator-checklist-text": "sjekkliste",

@@ -1,4 +1,13 @@
 {
+  "globalSearch-instructions-operator-has": "`__operator_has__:<field>` - بو ییرده *<field>* `__predicate_attachment__`، `__predicate_checklist__`، `__predicate_description__`، `__predicate_start__`، `__predicate_due__`، `__predicate_end__`، `__predicate_assignee__` یاکی `__predicate_member__` دن بیری.  *<field>* آلدیگه `-` بیلگیسینی قۉییش شو میدانده قیمت یۉقلیگینی قیدیره‌دی (مثلاً، `has:-due` مدتی بیلگیلنمگن کارتلرنی قیدیره‌دی).",
+  "operator-has": "ایگه",
+  "predicate-description": "توصیفی",
+  "predicate-start": "باشلش",
+  "predicate-end": "آخیری",
+  "predicate-attachment": "بیریکتیرمه",
+  "predicate-checklist": "نظارت رۉیختی",
+  "predicate-assignee": "تاپشیرووچی",
+  "predicate-member": "اعضاسی",
   "operator-customfield": "مخصوص میدان",
   "operator-attachment-text": "بیریکتیرمه",
   "operator-checklist-text": "نظارت رۉیختی",

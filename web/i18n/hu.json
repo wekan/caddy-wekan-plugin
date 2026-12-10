@@ -1,4 +1,13 @@
 {
+  "globalSearch-instructions-operator-has": "`__operator_has__:<field>` - ahol *<field>* az alábbiak egyike: `__predicate_attachment__`, `__predicate_checklist__`, `__predicate_description__`, `__predicate_start__`, `__predicate_due__`, `__predicate_end__`, `__predicate_assignee__` vagy `__predicate_member__`.  Ha `-` jelet teszel a *<field>* elé, akkor az adott mezőben az érték hiányát keresi (pl. a `has:-due` a határidő nélküli kártyákat keresi).",
+  "operator-has": "tartalmaz",
+  "predicate-description": "leírás",
+  "predicate-start": "kezdet",
+  "predicate-end": "végzett",
+  "predicate-attachment": "csatolmány",
+  "predicate-checklist": "feladat-lista",
+  "predicate-assignee": "hozzárendelő",
+  "predicate-member": "tag",
   "operator-customfield": "egyénimező",
   "operator-attachment-text": "csatolmány",
   "operator-checklist-text": "feladat-lista",

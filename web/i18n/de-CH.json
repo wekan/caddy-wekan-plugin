@@ -1,4 +1,13 @@
 {
+  "globalSearch-instructions-operator-has": "`__operator_has__:<field>` – wobei *<field>* `__predicate_attachment__`, `__predicate_checklist__`, `__predicate_description__`, `__predicate_start__`, `__predicate_due__`, `__predicate_end__`, `__predicate_assignee__` oder `__predicate_member__` ist. Ein `-` vor *<field>* sucht nach einem fehlenden Wert (z. B. findet `has:-due` Karten ohne Fälligkeitsdatum).",
+  "operator-has": "hat",
+  "predicate-description": "Beschreibung",
+  "predicate-start": "Start",
+  "predicate-end": "Ende",
+  "predicate-attachment": "Anhang",
+  "predicate-checklist": "Checkliste",
+  "predicate-assignee": "Zugewiesener",
+  "predicate-member": "Mitglied",
   "operator-customfield": "benutzerdefiniertesfeld",
   "operator-attachment-text": "Anhang",
   "operator-checklist-text": "Checkliste",

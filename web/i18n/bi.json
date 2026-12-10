@@ -1,4 +1,13 @@
 {
+  "globalSearch-instructions-operator-has": "`__operator_has__:<field>` - wea *<field>* i one blong `__predicate_attachment__`, `__predicate_checklist__`, `__predicate_description__`, `__predicate_start__`, `__predicate_due__`, `__predicate_end__`, `__predicate_assignee__` o `__predicate_member__`. Placing wan `-` insaed long front blong *<field>* searches blong absence blong wan value insaed long hemia field (e.g. `has:-mas finis` searches blong ol kad we i no gat wan mas finis deit).",
+  "operator-has": "gat",
+  "predicate-description": "diskripsen",
+  "predicate-start": "statem",
+  "predicate-end": "en",
+  "predicate-attachment": "atajmen",
+  "predicate-checklist": "jeklis",
+  "predicate-assignee": "asaeni",
+  "predicate-member": "memba",
   "operator-customfield": "kastomfil",
   "operator-attachment-text": "atajmen",
   "operator-checklist-text": "jeklis",

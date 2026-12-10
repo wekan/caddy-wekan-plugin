@@ -1,4 +1,13 @@
 {
+  "globalSearch-instructions-operator-has": "`__operator_has__:<field>` — *<field>* ir viens no `__predicate_attachment__`, `__predicate_checklist__`, `__predicate_description__`, `__predicate_start__`, `__predicate_due__`, `__predicate_end__`, `__predicate_assignee__` vai `__predicate_member__`. Ievietojot `-` pirms *<field>*, tiek meklētas kartītes, kurās šim laukam nav vērtības (piemēram, `has:-due` meklē kartītes bez izpildes termiņa).",
+  "operator-has": "turi",
+  "predicate-description": "aprašymas",
+  "predicate-start": "sākums",
+  "predicate-end": "beigas",
+  "predicate-attachment": "priedas",
+  "predicate-checklist": "kontrolsaraksts",
+  "predicate-assignee": "izpildītājs",
+  "predicate-member": "dalībnieks",
   "operator-customfield": "Customfield",
   "operator-attachment-text": "priedas",
   "operator-checklist-text": "kontrolsaraksts",

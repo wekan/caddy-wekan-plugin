@@ -1,4 +1,13 @@
 {
+  "globalSearch-instructions-operator-has": "`__operator_has__:<field>` - inda *<field>* yake ɗaya daga `__predicate_attachment__`, `__predicate_checklist__`, `__predicate_description__`, `__predicate_start__`, `__predicate_due__`, `__predicate_end__`, `__predicate_assignee__` ko `__predicate_member__`. Sanya `-` a gaban *<field>* yana binciken rashin ƙima a wannan fili (misali `has:-due` yana binciken katunan da ba su da ranar ƙarewa).",
+  "operator-has": "yana-da",
+  "predicate-description": "bayani",
+  "predicate-start": "farawa",
+  "predicate-end": "ƙarshe",
+  "predicate-attachment": "maƙala",
+  "predicate-checklist": "jerin-dubawa",
+  "predicate-assignee": "wanda-aka-sanya-wa",
+  "predicate-member": "mamba",
   "operator-customfield": "fili-na-musamman",
   "operator-attachment-text": "maƙala",
   "operator-checklist-text": "jerin-dubawa",

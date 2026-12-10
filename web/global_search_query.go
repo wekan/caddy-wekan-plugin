@@ -28,6 +28,7 @@ var globalSearchScopedOperators = [...]struct{ name, key, collection, field stri
 	{"list", msg("operator-list"), "lists", "listId"},
 	{"swimlane", msg("operator-swimlane"), "swimlanes", "swimlaneId"},
 	{"label", msg("operator-label"), "", "labelIds"},
+	{"has", msg("operator-has"), "", ""},
 	{"customfield", msg("operator-customfield"), "", ""},
 	{"comment", msg("operator-comment"), "card_comments", "_id"},
 	{"attachment", msg("operator-attachment-text"), "attachments", "_id"},
@@ -50,6 +51,17 @@ var globalSearchSortFields = [...]struct{ name, key, field string }{
 	{"due", msg("predicate-due"), "dueAt"},
 	{"created", msg("predicate-created"), "createdAt"},
 	{"modified", msg("predicate-modified"), "modifiedAt"},
+}
+
+var globalSearchPresenceFields = [...]struct{ name, key string }{
+	{"description", msg("predicate-description")},
+	{"start", msg("predicate-start")},
+	{"due", msg("predicate-due")},
+	{"end", msg("predicate-end")},
+	{"attachment", msg("predicate-attachment")},
+	{"checklist", msg("predicate-checklist")},
+	{"assignee", msg("predicate-assignee")},
+	{"member", msg("predicate-member")},
 }
 
 type globalSearchQuery struct {
@@ -133,6 +145,12 @@ func parseGlobalSearch(query, lang string, now time.Time) globalSearchQuery {
 				if token != "" {
 					for i, place := range globalSearchScopedOperators {
 						if strings.EqualFold(op, place.name) || strings.EqualFold(op, tr(lang, place.key)) {
+							if place.name == "has" {
+								value = globalSearchPresenceName(value, lang)
+								if value == "" {
+									break
+								}
+							}
 							parsed.scopedValues[i] = append(parsed.scopedValues[i], value)
 							token = ""
 							break
@@ -309,6 +327,14 @@ func (s *Server) globalSearchBoardFilters(ctx context.Context, b Board, u *User,
 			out = append(out, bson.M{place.field: dbIn(ids)})
 			continue
 		}
+		if place.name == "has" {
+			filter, err := s.globalSearchPresenceFilter(ctx, b.ID, values)
+			if err != nil {
+				return nil, false, err
+			}
+			out = append(out, filter)
+			continue
+		}
 		if place.name == "customfield" {
 			reader := s.fieldReaderFor(ctx, &b, u)
 			var matches bson.A
@@ -408,6 +434,77 @@ func (s *Server) globalSearchChecklistItemCards(ctx context.Context, checklistSc
 	for _, item := range items {
 		if cardID := parentCards[item.ChecklistID]; cardID != "" && cardID == item.CardID {
 			ids = append(ids, cardID)
+		}
+	}
+	return ids, nil
+}
+
+func globalSearchPresenceName(value, lang string) string {
+	name, absent := strings.CutPrefix(value, "-")
+	for _, field := range globalSearchPresenceFields {
+		if strings.EqualFold(name, field.name) || strings.EqualFold(name, tr(lang, field.key)) {
+			if absent {
+				return "-" + field.name
+			}
+			return field.name
+		}
+	}
+	return ""
+}
+
+func (s *Server) globalSearchPresenceFilter(ctx context.Context, boardID string, values []string) (bson.M, error) {
+	matches := make(bson.A, 0, len(values))
+	related := make(map[string]bson.A)
+	for _, value := range values {
+		name, absent := strings.CutPrefix(value, "-")
+		var filter bson.M
+		switch name {
+		case "description":
+			filter = bson.M{"description": bson.Regex{Pattern: `\S`}}
+		case "start", "due", "end":
+			filter = bson.M{name + "At": bson.M{"$type": "date"}}
+		case "member", "assignee":
+			filter = bson.M{name + "s.0": bson.M{"$exists": true}}
+		case "attachment", "checklist":
+			ids, loaded := related[name]
+			if !loaded {
+				var err error
+				ids, err = s.globalSearchPresenceCardIDs(ctx, boardID, name)
+				if err != nil {
+					return nil, err
+				}
+				related[name] = ids
+			}
+			filter = bson.M{"_id": dbIn(ids)}
+		}
+		if absent {
+			filter = bson.M{"$nor": bson.A{filter}}
+		}
+		matches = append(matches, filter)
+	}
+	return bson.M{"$or": matches}, nil
+}
+
+func (s *Server) globalSearchPresenceCardIDs(ctx context.Context, boardID, name string) (bson.A, error) {
+	collection, field := "checklists", "cardId"
+	scope := bson.M{"$or": bson.A{bson.M{"boardId": eq(boardID)}, bson.M{"boardId": nil}}}
+	if name == "attachment" {
+		collection, field = "attachments", "meta.cardId"
+		scope = bson.M{"meta.boardId": eq(boardID), "deletedAt": nil}
+	}
+	cursor, err := s.db.Collection(collection).Find(ctx, scope, options.Find().SetProjection(bson.M{field: 1}))
+	if err != nil {
+		return nil, err
+	}
+	var rows []bson.M
+	if err = cursor.All(ctx, &rows); err != nil {
+		return nil, err
+	}
+	path := strings.Split(field, ".")
+	ids := make(bson.A, 0, len(rows))
+	for _, row := range rows {
+		if id, ok := nestedField(row, path...).(string); ok {
+			ids = append(ids, id)
 		}
 	}
 	return ids, nil

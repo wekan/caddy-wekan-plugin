@@ -1,4 +1,13 @@
 {
+  "globalSearch-instructions-operator-has": "`__operator_has__:<field>` — unde *<field>* este unul dintre `__predicate_attachment__`, `__predicate_checklist__`, `__predicate_description__`, `__predicate_start__`, `__predicate_due__`, `__predicate_end__`, `__predicate_assignee__` sau `__predicate_member__`. Un `-` înainte de *<field>* caută absența unei valori în acel câmp (de exemplu, `has:-due` caută carduri fără termen).",
+  "operator-has": "are",
+  "predicate-description": "descriere",
+  "predicate-start": "început",
+  "predicate-end": "sfârșit",
+  "predicate-attachment": "atașament",
+  "predicate-checklist": "verificare",
+  "predicate-assignee": "responsabil",
+  "predicate-member": "membru",
   "operator-customfield": "câmppersonalizat",
   "operator-attachment-text": "atașament",
   "operator-checklist-text": "verificare",

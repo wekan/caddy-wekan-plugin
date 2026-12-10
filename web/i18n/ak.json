@@ -1,4 +1,13 @@
 {
+  "globalSearch-instructions-operator-has": "`__operator_has__:<field>` - *<field>* yɛ `__predicate_attachment__`, `__predicate_checklist__`, `__predicate_description__`, `__predicate_start__`, `__predicate_due__`, `__predicate_end__`, `__predicate_assignee__` anaa `__predicate_member__` mu biako. Sɛ wode `-` di *<field>* anim a, ɛhwehwɛ sɛ botae biara nni saa afã no mu (sɛ nhwɛso no, `has:-due` hwehwɛ kaad a enni da a ɛsɛ sɛ wowie).",
+  "operator-has": "wɔ",
+  "predicate-description": "nkyerɛmu",
+  "predicate-start": "mfiase",
+  "predicate-end": "awiei",
+  "predicate-attachment": "nkatabo",
+  "predicate-checklist": "nhwehwɛmu",
+  "predicate-assignee": "nsahyɛfo",
+  "predicate-member": "ɔmannifo",
   "operator-customfield": "ankasaafã",
   "operator-attachment-text": "nkatabo",
   "operator-checklist-text": "nhwehwɛmu",

@@ -1,4 +1,13 @@
 {
+  "globalSearch-instructions-operator-has": "`__operator_has__:<camp>` - on *<camp>* és un de `__predicate_attachment__`, `__predicate_checklist__`, `__predicate_description__`, `__predicate_start__`, `__predicate_due__`, `__predicate_end__`, `__predicate_assignee__` o `__predicate_member__`. Si col·loqueu un `-` davant de *<camp>*, es cerca l'absència d'un valor en aquest camp (per exemple, `has:-due` cerca fitxes sense data de venciment).",
+  "operator-has": "té",
+  "predicate-description": "descripció",
+  "predicate-start": "començar",
+  "predicate-end": "final",
+  "predicate-attachment": "adjunt",
+  "predicate-checklist": "llistadecontrol",
+  "predicate-assignee": "cessionari",
+  "predicate-member": "membre",
   "operator-customfield": "campersonalitzat",
   "operator-attachment-text": "adjunt",
   "operator-checklist-text": "llistadecontrol",

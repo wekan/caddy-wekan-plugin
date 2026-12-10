@@ -1,4 +1,13 @@
 {
+  "globalSearch-instructions-operator-has": "`__operator_has__:<field>` - මෙහි *<field>* යනු `__predicate_attachment__`, `__predicate_checklist__`, `__predicate_description__`, `__predicate_start__`, `__predicate_due__`, `__predicate_end__`, `__predicate_assignee__` හෝ `__predicate_member__` අතරින් එකකි. *<field>* ඉදිරියේ `-` යෙදීමෙන් එම ක්ෂේත්‍රයේ අගයක් නොමැති බව සොයයි (උදා. `has:-due` නියමිත දිනයක් නැති කාඩ්පත් සොයයි).",
+  "operator-has": "සහිත",
+  "predicate-description": "විස්තරය",
+  "predicate-start": "ආරම්භය",
+  "predicate-end": "අවසන්",
+  "predicate-attachment": "ඇමුණුම",
+  "predicate-checklist": "පිරික්සුම්ලැයිස්තුව",
+  "predicate-assignee": "පැවරුම්ලාභියා",
+  "predicate-member": "සාමාජිකයා",
   "operator-customfield": "අභිරුචික්ෂේත්‍රය",
   "operator-attachment-text": "ඇමුණුම",
   "operator-checklist-text": "පිරික්සුම්ලැයිස්තුව",

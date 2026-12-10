@@ -1,4 +1,13 @@
 {
+  "globalSearch-instructions-operator-has": "`__operator_has__:<field>` - 其中 *<field>* 为 `__predicate_attachment__`、`__predicate_checklist__`、`__predicate_description__`、`__predicate_start__`、`__predicate_due__`、`__predicate_end__`、`__predicate_assignee__` 或 `__predicate_member__` 之一。在 *<field>* 前放置 `-` 可搜索该字段无值的情况（例如 `has:-due` 搜索没有截止日期的卡片）。",
+  "operator-has": "已有",
+  "predicate-description": "描述",
+  "predicate-start": "开始",
+  "predicate-end": "结束",
+  "predicate-attachment": "附件",
+  "predicate-checklist": "清单",
+  "predicate-assignee": "指定人",
+  "predicate-member": "成员",
   "operator-customfield": "自定义字段",
   "operator-attachment-text": "附件",
   "operator-checklist-text": "清单",

@@ -1,4 +1,13 @@
 {
+  "globalSearch-instructions-operator-has": "`__operator_has__:<field>` - যেখানে *<field>* হলো `__predicate_attachment__`, `__predicate_checklist__`, `__predicate_description__`, `__predicate_start__`, `__predicate_due__`, `__predicate_end__`, `__predicate_assignee__` বা `__predicate_member__`। *<field>*-এর আগে `-` দিলে সেই ক্ষেত্রে মান না থাকা খোঁজা হয় (যেমন `has:-due` নির্ধারিত তারিখবিহীন কার্ড খোঁজে)।",
+  "operator-has": "আছে",
+  "predicate-description": "বিবরণ",
+  "predicate-start": "শুরু",
+  "predicate-end": "শেষ",
+  "predicate-attachment": "সংযুক্তি",
+  "predicate-checklist": "যাচাইতালিকা",
+  "predicate-assignee": "দায়িত্বপ্রাপ্ত",
+  "predicate-member": "সদস্য",
   "operator-customfield": "কাস্টমক্ষেত্র",
   "operator-attachment-text": "সংযুক্তি",
   "operator-checklist-text": "যাচাইতালিকা",

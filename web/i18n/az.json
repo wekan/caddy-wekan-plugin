@@ -1,4 +1,13 @@
 {
+  "globalSearch-instructions-operator-has": "`__operator_has__:<field>` - ​​burada *<field>* `__predicate_attachment__`, `__predicate_checklist__`, `__predicate_description__`, `__predicate_start__`, `__predicate_due__`, `__predicate_end__`, `__predicate_assignee__` və ya `__predicate_member__`-dan biridir.  *<field>* qarşısında `-` işarəsinin qoyulması həmin sahədə dəyərin olmamasını axtarır (məsələn, `has:-due` son tarixi olmayan kartları axtarır).",
+  "operator-has": "var",
+  "predicate-description": "təsviri",
+  "predicate-start": "başlamaq",
+  "predicate-end": "son",
+  "predicate-attachment": "qoşma",
+  "predicate-checklist": "yoxlama siyahısı",
+  "predicate-assignee": "təyin edən",
+  "predicate-member": "üzv",
   "operator-customfield": "xüsusi sahə",
   "operator-attachment-text": "qoşma",
   "operator-checklist-text": "yoxlama siyahısı",

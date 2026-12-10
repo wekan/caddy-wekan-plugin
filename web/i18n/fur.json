@@ -1,4 +1,13 @@
 {
+  "globalSearch-instructions-operator-has": "`__operator_has__:<field>` - dove *<field>* è uno di `__predicate_attachment__`, `__predicate_checklist__`, `__predicate_description__`, `__predicate_start__`, `__predicate_due__`, `__predicate_end__`, `__predicate_assignee__` oppure `__predicate_member__`.  Inserendo `-` davanti a *<field>* cîr par l'assenza di un valoris nel campo (per esempio `has:-due` cîr par cjartis senza una date di scadenza).",
+  "operator-has": "al à",
+  "predicate-description": "descrizion",
+  "predicate-start": "inizi",
+  "predicate-end": "fin",
+  "predicate-attachment": "zonte",
+  "predicate-checklist": "liste di control",
+  "predicate-assignee": "assegnât",
+  "predicate-member": "membris",
   "operator-customfield": "campopersonalizât",
   "operator-attachment-text": "zonte",
   "operator-checklist-text": "listedicontrol",

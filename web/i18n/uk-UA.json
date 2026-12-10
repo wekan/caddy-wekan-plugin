@@ -1,4 +1,13 @@
 {
+  "globalSearch-instructions-operator-has": "`__operator_has__:<field>` - де *<field>* є одним із `__predicate_attachment__`, `__predicate_checklist__`, `__predicate_description__`, `__predicate_start__`, `__predicate_due__`, `__predicate_end__`, `__predicate_assignee__` або `__predicate_member__`. `-` перед *<field>* шукає відсутність значення (наприклад, `has:-due` шукає картки без терміну).",
+  "operator-has": "має",
+  "predicate-description": "опис",
+  "predicate-start": "початок",
+  "predicate-end": "кінець",
+  "predicate-attachment": "вкладення",
+  "predicate-checklist": "чеклист",
+  "predicate-assignee": "виконавець",
+  "predicate-member": "Користувач",
   "operator-customfield": "власнеполе",
   "operator-attachment-text": "вкладення",
   "operator-checklist-text": "чеклист",

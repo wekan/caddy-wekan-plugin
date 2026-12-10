@@ -1,4 +1,13 @@
 {
+  "globalSearch-instructions-operator-has": "`__operator_has__:<field>` - hvor *<field>* er en af `__predicate_attachment__`, `__predicate_checklist__`, `__predicate_description__`, `__predicate_start__`, `__predicate_due__`, `__predicate_end__`, `__predicate_assignee__` eller `__predicate_member__`. Et `-` foran *<field>* søger efter kort, hvor feltet ikke har nogen værdi (f.eks. søger `has:-due` efter kort uden forfaldsdato).",
+  "operator-has": "har",
+  "predicate-description": "beskrivelse",
+  "predicate-start": "begyndelse",
+  "predicate-end": "slutter",
+  "predicate-attachment": "vedhæftning",
+  "predicate-checklist": "tjekliste",
+  "predicate-assignee": "tildelt",
+  "predicate-member": "medlem",
   "operator-customfield": "brugerdefineret felt",
   "operator-attachment-text": "vedhæftning",
   "operator-checklist-text": "tjekliste",

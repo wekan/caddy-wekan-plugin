@@ -1,4 +1,13 @@
 {
+  "globalSearch-instructions-operator-has": "`__operator_has__:<field>` - kote *<field>* se youn nan `__predicate_attachment__`, `__predicate_checklist__`, `__predicate_description__`, `__predicate_start__`, `__predicate_due__`, `__predicate_end__`, `__predicate_assignee__` oswa `__predicate_member__`. Mete yon `-` devan *<field>* pou chèche absans yon valè nan chan sa a (pa egzanp `has:-due` chèche kat ki pa gen dat limit).",
+  "operator-has": "gen",
+  "predicate-description": "deskripsyon",
+  "predicate-start": "kòmansman",
+  "predicate-end": "fen",
+  "predicate-attachment": "pyès-atache",
+  "predicate-checklist": "lis-verifikasyon",
+  "predicate-assignee": "moun-asiyen",
+  "predicate-member": "manm",
   "operator-customfield": "chan-pèsonalize",
   "operator-attachment-text": "pyès-atache",
   "operator-checklist-text": "lis-verifikasyon",

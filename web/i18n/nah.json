@@ -1,4 +1,13 @@
 {
+  "globalSearch-instructions-operator-has": "`__operator_has__:<field>` - campa *<field>* cah ce itech `__predicate_attachment__`, `__predicate_checklist__`, `__predicate_description__`, `__predicate_start__`, `__predicate_due__`, `__predicate_end__`, `__predicate_assignee__` noso `__predicate_member__`. Xiclalili `-` iixpan *<field>* inic tictemos amo oncayotl ipan inon tlalli (machiyotl `has:-due` quitemoa amatlapaltin amo tlamiliztonalli).",
+  "operator-has": "quipia",
+  "predicate-description": "tlahtolli",
+  "predicate-start": "pehualiztli",
+  "predicate-end": "tlantzonzaliztli",
+  "predicate-attachment": "tlanamictilli",
+  "predicate-checklist": "tlanextiliztocatlahtolli",
+  "predicate-assignee": "tlanahuatilli",
+  "predicate-member": "tlacatl",
   "operator-customfield": "monemactlalli",
   "operator-attachment-text": "tlanamictilli",
   "operator-checklist-text": "tlanextiliztocatlahtolli",

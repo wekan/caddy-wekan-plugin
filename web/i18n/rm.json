@@ -1,4 +1,13 @@
 {
+  "globalSearch-instructions-operator-has": "`__operator_has__:<field>` - nua che *<field>* è in da `__predicate_attachment__`, `__predicate_checklist__`, `__predicate_description__`, `__predicate_start__`, `__predicate_due__`, `__predicate_end__`, `__predicate_assignee__` u `__predicate_member__`. Metter in `-` avant *<field>* tschertga l’absenza d’ina valur en quel champ (p.ex. `has:-due` tschertga cartas senza data da scadenza).",
+  "operator-has": "ha",
+  "predicate-description": "descripziun",
+  "predicate-start": "cumenzament",
+  "predicate-end": "fine",
+  "predicate-attachment": "agiunta",
+  "predicate-checklist": "glistadacontrolla",
+  "predicate-assignee": "responsabel",
+  "predicate-member": "membr",
   "operator-customfield": "champpersunalisà",
   "operator-attachment-text": "agiunta",
   "operator-checklist-text": "glistadacontrolla",

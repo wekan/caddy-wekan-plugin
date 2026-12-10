@@ -1,4 +1,13 @@
 {
+  "globalSearch-instructions-operator-has": "`__operator_has__:<field>` - چې *<field>* له `__predicate_attachment__`، `__predicate_checklist__`، `__predicate_description__`، `__predicate_start__`، `__predicate_due__`، `__predicate_end__`، `__predicate_assignee__` يا `__predicate_member__` څخه يو وي. د *<field>* مخکې `-` اېښودل په هغه ډګر کې د ارزښت نشتون لټوي (لکه `has:-due` د وروستۍ نېټې نه لرونکي کارتونه لټوي).",
+  "operator-has": "لري",
+  "predicate-description": "څرګندونه",
+  "predicate-start": "پيل",
+  "predicate-end": "پای",
+  "predicate-attachment": "ضميمه",
+  "predicate-checklist": "کتنليک",
+  "predicate-assignee": "ټاکلشوی",
+  "predicate-member": "غړی",
   "operator-customfield": "دوديزډګر",
   "operator-attachment-text": "ضميمه",
   "operator-checklist-text": "کتنليک",

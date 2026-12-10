@@ -1,4 +1,13 @@
 {
+  "globalSearch-instructions-operator-has": "`__operator_has__:<field>` - teƒe si *<field>* nye `__predicate_attachment__`, `__predicate_checklist__`, `__predicate_description__`, `__predicate_start__`, `__predicate_due__`, `__predicate_end__`, `__predicate_assignee__` alo `__predicate_member__` dometɔ ɖeka. `-` deɖe *<field>* ŋgɔ dia teƒe si asixɔxɔ aɖeke mele agble ma me o (kpɔɖeŋu `has:-due` dia kaɖi siwo si ŋkeke mamlɛ aɖeke meli o).",
+  "operator-has": "esi",
+  "predicate-description": "numeɖeɖe",
+  "predicate-start": "gɔmedzedze",
+  "predicate-end": "nuwuwu",
+  "predicate-attachment": "nusi wokpe ɖe eŋu",
+  "predicate-checklist": "ŋkuɖodzinudzesi",
+  "predicate-assignee": "dɔŋlɔla",
+  "predicate-member": "dzola",
   "operator-customfield": "agbletɔxɛ",
   "operator-attachment-text": "nusiwokpeɖeeŋu",
   "operator-checklist-text": "ŋkuɖodzinudzesi",

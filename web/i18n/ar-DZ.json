@@ -1,4 +1,13 @@
 {
+  "globalSearch-instructions-operator-has": "`__operator_has__:<field>` - حيث يكون *<field>* واحداً من `__predicate_attachment__` أو `__predicate_checklist__` أو `__predicate_description__` أو `__predicate_start__` أو `__predicate_due__` أو `__predicate_end__` أو `__predicate_assignee__` أو `__predicate_member__`. وضع `-` أمام *<field>* يبحث عن غياب القيمة في ذلك الحقل (مثال: `has:-due` يبحث عن البطاقات دون تاريخ استحقاق).",
+  "operator-has": "يحتوي",
+  "predicate-description": "وصف",
+  "predicate-start": "بداية",
+  "predicate-end": "نهاية",
+  "predicate-attachment": "ملحق",
+  "predicate-checklist": "قائمة تحقق",
+  "predicate-assignee": "المكلّف",
+  "predicate-member": "عضو",
   "operator-customfield": "حقلمخصص",
   "operator-attachment-text": "ملحق",
   "operator-checklist-text": "قائمة تحقق",

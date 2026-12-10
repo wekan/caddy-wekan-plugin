@@ -1,4 +1,13 @@
 {
+  "globalSearch-instructions-operator-has": "`__operator_has__:<field>` - onde *<field>* é um de `__predicate_attachment__`, `__predicate_checklist__`, `__predicate_description__`, `__predicate_start__`, `__predicate_due__`, `__predicate_end__`, `__predicate_assignee__` ou `__predicate_member__`. Ao colocar um `-` em frente a *<field>* pesquisa pela ausência de um valor naquele campo (ex. `has:-due` pesquisa por cartões sem uma data limite).",
+  "operator-has": "tem",
+  "predicate-description": "descrição",
+  "predicate-start": "início",
+  "predicate-end": "fim",
+  "predicate-attachment": "anexo",
+  "predicate-checklist": "lista de verificação",
+  "predicate-assignee": "responsável",
+  "predicate-member": "membro",
   "operator-customfield": "campo customizado",
   "operator-attachment-text": "anexo",
   "operator-checklist-text": "lista de verificação",
