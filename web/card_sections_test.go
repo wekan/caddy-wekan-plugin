@@ -43,8 +43,8 @@ func TestRowsForSide(t *testing.T) {
 		return " " + strings.Join(out, " ") + " "
 	}
 	got := keys(rowsForSide("card", applyCardLayout([]string{"dueDate", "receivedDate"})))
-	if !strings.Contains(got, " dueDate dueFromTitle atRisk ") && !strings.Contains(got, " dueDate atRisk dueFromTitle ") {
-		t.Fatalf("the due date's helpers under it: %s", got)
+	if !strings.Contains(got, " dueDate dueFromTitle ") || !strings.Contains(got, " atRisk forecast ") {
+		t.Fatalf("the due date and at-risk rows keep their own helpers: %s", got)
 	}
 	if strings.Index(got, " dueDate ") > strings.Index(got, " receivedDate ") {
 		t.Fatalf("the stored order: %s", got)

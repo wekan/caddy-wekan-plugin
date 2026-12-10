@@ -134,7 +134,7 @@ func checklistTextEditWrites(plan checklistTextPlan, items []checklistTextItem, 
 	for _, line := range plan.lines {
 		if line.itemID == "" {
 			id := randomID()
-			next := bson.M{"_id": id, "boardId": boardID, "cardId": cardID, "checklistId": checklistID,
+			next := bson.M{"_id": id, "boardId": boardID, "cardId": cardID, "checklistId": checklistID, // inserted, not a filter
 				"sort": float64(line.sort), "isFinished": line.finished, "title": line.title, "createdAt": stamp, "modifiedAt": stamp}
 			appendWrite(id, line.title, true, nil, next)
 			continue

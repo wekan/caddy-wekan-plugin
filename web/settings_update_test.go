@@ -107,7 +107,25 @@ func TestSettingsFieldsMatchWeKan(t *testing.T) {
 			t.Errorf("%s: WeKan's %v, Weddy's %v", name, kind, got)
 		}
 	}
-	for name := range settingsScalarFields {
+	// WeKan stores card visibility flags under one blackbox object. Validate
+	// the dotted boolean paths we expose against the shared card field catalog.
+	cardRows, err := os.ReadFile(filepath.Join("..", "..", "..", "..", "models", "lib", "cardSettingsRows.js"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	cardKeys := map[string]bool{}
+	for _, match := range regexp.MustCompile(`key:\s*['"]([a-zA-Z0-9_]+)['"]`).FindAllStringSubmatch(string(cardRows), -1) {
+		cardKeys[match[1]] = true
+	}
+	cardStates := regexp.MustCompile(`(?s)
+    cardFieldStates: \{[^}]*type: Object,[^}]*blackbox: true`).MatchString(s)
+	for name, kind := range settingsScalarFields {
+		if key, nested := strings.CutPrefix(name, "cardFieldStates."); nested {
+			if !cardStates || !cardKeys[key] || !slices.Equal(kind, []string{"bool"}) {
+				t.Errorf("%s is not a boolean card visibility setting in WeKan", name)
+			}
+			continue
+		}
 		if _, ok := want[name]; !ok {
 			t.Errorf("%s is no scalar field of WeKan's schema any more", name)
 		}

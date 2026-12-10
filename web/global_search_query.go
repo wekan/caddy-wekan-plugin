@@ -320,7 +320,7 @@ func (s *Server) globalSearchPeopleFilters(ctx context.Context, userID string, q
 			if strings.EqualFold(value, "me") {
 				ids = append(ids, userID)
 			} else {
-				usernames = append(usernames, bson.M{"username": bson.Regex{Pattern: queryText("^" + regexp.QuoteMeta(value) + "$"), Options: "i"}})
+				usernames = append(usernames, bson.M{"username": exactFold(value)})
 			}
 		}
 		if len(usernames) > 0 {
@@ -407,18 +407,17 @@ func (s *Server) globalSearchBoardFilters(ctx context.Context, b Board, u *User,
 			continue
 		}
 		textField, idField := "title", "_id"
-		boardScope := eq(b.ID)
-		scoped := bson.M{"boardId": boardScope}
+		scoped := bson.M{"boardId": eq(b.ID)}
 		if place.name == "comment" || place.name == "checklist" {
 			idField = "cardId"
-			scoped = bson.M{"$or": bson.A{bson.M{"boardId": boardScope}, bson.M{"boardId": nil}}}
+			scoped = bson.M{"$or": bson.A{bson.M{"boardId": eq(b.ID)}, bson.M{"boardId": bson.M{"$eq": nil}}}}
 		}
 		switch place.name {
 		case "comment":
 			textField = "text"
 		case "attachment":
 			textField, idField = "name", "meta.cardId"
-			scoped = bson.M{"meta.boardId": boardScope, "deletedAt": nil}
+			scoped = bson.M{"meta.boardId": eq(b.ID), "deletedAt": nil}
 		}
 		textMatches := make(bson.A, 0, len(values))
 		for _, value := range values {
@@ -546,7 +545,7 @@ func (s *Server) globalSearchPresenceFilter(ctx context.Context, boardID string,
 
 func (s *Server) globalSearchPresenceCardIDs(ctx context.Context, boardID, name string) (bson.A, error) {
 	collection, field := "checklists", "cardId"
-	scope := bson.M{"$or": bson.A{bson.M{"boardId": eq(boardID)}, bson.M{"boardId": nil}}}
+	scope := bson.M{"$or": bson.A{bson.M{"boardId": eq(boardID)}, bson.M{"boardId": bson.M{"$eq": nil}}}}
 	if name == "attachment" {
 		collection, field = "attachments", "meta.cardId"
 		scope = bson.M{"meta.boardId": eq(boardID), "deletedAt": nil}

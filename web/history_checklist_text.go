@@ -170,7 +170,7 @@ func (s *Server) replayChecklistTextHistory(ctx context.Context, u *User, row ma
 	}
 	var card Card
 	if s.db.Collection("cards").FindOne(ctx, bson.M{"_id": eq(cardID), "boardId": eq(boardID), "archived": bson.M{"$ne": true}, "deletedAt": nil}).Decode(&card) != nil ||
-		s.db.Collection("checklists").FindOne(ctx, bson.M{"_id": eq(checklistID), "cardId": eq(cardID), "$or": bson.A{bson.M{"boardId": nil}, bson.M{"boardId": eq(boardID)}}}).Err() != nil {
+		s.db.Collection("checklists").FindOne(ctx, bson.M{"_id": eq(checklistID), "cardId": eq(cardID), "$or": bson.A{bson.M{"boardId": bson.M{"$eq": nil}}, bson.M{"boardId": eq(boardID)}}}).Err() != nil {
 		return false, nil
 	}
 	if !board.WritableIn(ctx, s, u, "write", &card) {

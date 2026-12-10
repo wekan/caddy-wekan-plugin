@@ -25,7 +25,7 @@ import (
 // constantsOnly: a value made of nothing but constants and operators -
 // {"$in": [nil, ""]} - has no value from a request in it.
 func constantsOnly(v string) bool {
-	rest := regexp.MustCompile(`bson\.[MA]\{|"\$(in|ne|exists|nin)":|nil|""|true|false|\d+|[{},\s]`).ReplaceAllString(v, "")
+	rest := regexp.MustCompile(`bson\.[MA]\{|"\$(eq|in|ne|exists|nin)":|nil|""|true|false|\d+|[{},\s]`).ReplaceAllString(v, "")
 	return strings.HasPrefix(v, "bson.M{") && rest == ""
 }
 
