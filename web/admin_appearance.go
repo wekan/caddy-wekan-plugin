@@ -29,10 +29,15 @@ func (s *Server) adminAppearancePage(w http.ResponseWriter, r *http.Request, u *
 		formats = append(formats, dateOption{Value: f, Name: f, Selected: f == format})
 	}
 	lang := languageOf(r, u).Tag
+	appearance := tr(lang, "appearance")
+	if appearance == "appearance" {
+		appearance = "Appearance"
+	}
 	fields := s.siteMinicardFields(r.Context())
 	s.render(w, r, "adminappearance", http.StatusOK, map[string]any{
 		"Title": tr(lang, "layout"), "User": u, "SettingID": settings.ID,
-		"DateEnabled": settings.Date.Enabled, "DateFormats": formats, "SiteDate": settings.Date,
+		"HeaderPageTitle": tr(lang, "admin-panel") + " / " + tr(lang, "settings") + " / " + appearance,
+		"DateEnabled":     settings.Date.Enabled, "DateFormats": formats, "SiteDate": settings.Date,
 		"MinicardMenu": boardFlag(fields, "minicardMenu", true), "MinicardCollapse": boardFlag(fields, "collapse", true),
 		"ListTitle": boardFlag(fields, "listTitle", true), "Forecast": boardFlag(fields, "forecast", true),
 	})
