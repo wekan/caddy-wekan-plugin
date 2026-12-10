@@ -56,8 +56,14 @@ func (s *Server) adminImportSecurityPage(w http.ResponseWriter, r *http.Request,
 		http.Error(w, "Settings are unavailable", http.StatusInternalServerError)
 		return
 	}
+	lang := languageOf(r, u).Tag
+	security := tr(lang, "features-security")
+	if security == "features-security" {
+		security = "Security"
+	}
 	s.render(w, r, "adminimportsecurity", http.StatusOK, map[string]any{
-		"Title": tr(languageOf(r, u).Tag, "disable-all-import"), "User": u,
-		"SettingID": settings.ID, "DisableAllImport": settings.DisableAllImport,
+		"Title": tr(lang, "disable-all-import"), "User": u,
+		"HeaderPageTitle": tr(lang, "admin-panel") + " / " + tr(lang, "settings") + " / " + security,
+		"SettingID":       settings.ID, "DisableAllImport": settings.DisableAllImport,
 	})
 }
