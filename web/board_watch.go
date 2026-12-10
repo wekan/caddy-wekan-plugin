@@ -58,6 +58,24 @@ func (s *Server) boardStampWithDateFormat(ctx context.Context, id string, date s
 		}
 		_ = cur.Close(ctx)
 	}
+	// Direct database edits to template context may leave timestamps unchanged.
+	for _, name := range []string{"cards", "lists", "swimlanes"} {
+		projection := bson.M{"title": 1}
+		if name == "cards" {
+			projection["listId"] = 1
+			projection["swimlaneId"] = 1
+		}
+		cursor, err := s.db.Collection(name).Find(ctx, bson.M{"boardId": eq(id)},
+			options.Find().SetSort(bson.D{{Key: "_id", Value: 1}}).SetProjection(projection))
+		if err != nil {
+			continue
+		}
+		h.Write([]byte(name))
+		for cursor.Next(ctx) {
+			h.Write(cursor.Current)
+		}
+		_ = cursor.Close(ctx)
+	}
 	return hex.EncodeToString(h.Sum(nil)[:12])
 }
 
