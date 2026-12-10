@@ -3734,6 +3734,11 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
         window.alert(err.message || String(err));
       });
   });
+  up.on('change', '.js-search-move-card select', function (event, list) {
+    if (list.form.requestSubmit) list.form.requestSubmit();
+    else list.form.submit();
+  });
+
   up.on('click', '.js-pop-over a.js-move-card', function (event) {
     event.preventDefault();
     openPopOver('move-card');

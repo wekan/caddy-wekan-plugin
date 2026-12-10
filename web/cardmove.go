@@ -2,7 +2,9 @@ package web
 
 import (
 	"net/http"
+	"net/url"
 	"slices"
+	"strconv"
 	"strings"
 
 	"go.mongodb.org/mongo-driver/v2/bson"
@@ -162,6 +164,12 @@ func (s *Server) moveCardToPage(w http.ResponseWriter, r *http.Request, u *User)
 	}
 	s.hub.publishFrom(b.ID, "board-changed", r.Header.Get("X-Weddy-Page"))
 	s.hub.publishFrom(to.ID, "board-changed", r.Header.Get("X-Weddy-Page"))
+	if r.PostForm.Get("returnSearch") == "1" {
+		page, _ := strconv.ParseInt(r.PostForm.Get("page"), 10, 32)
+		query := url.Values{"q": {boardSearchText(r.PostForm.Get("q"))}, "page": {strconv.FormatInt(max(1, page), 10)}}
+		http.Redirect(w, r, "/global-search?"+query.Encode(), http.StatusSeeOther)
+		return
+	}
 	http.Redirect(w, r, "/b/"+to.ID+"/"+to.Slug+"/"+c.ID, http.StatusSeeOther)
 }
 

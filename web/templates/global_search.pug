@@ -11,6 +11,23 @@ section.global-search-page
           a.minicard-wrapper.js-minicard.card-title(href="{{.URL}}", up-follow)
             span.minicard-title(dir="auto") {{.Title}}
           small(dir="auto") {{.BoardTitle}}
+          if .Lists
+            | {{$card := .}}
+            form.js-search-move-card(method="post", action="/b/{{.BoardID}}/cards/{{.ID}}/move-to")
+              input(type="hidden", name="boardId", value="{{.BoardID}}")
+              input(type="hidden", name="swimlaneId", value="{{.SwimlaneID}}")
+              input(type="hidden", name="returnSearch", value="1")
+              input(type="hidden", name="q", value="{{$.Query}}")
+              input(type="hidden", name="page", value="{{$.Page}}")
+              label
+                | {{t $.L "list"}}
+                select(name="listId")
+                  each list in .Lists
+                    if eq .ID $card.ListID
+                      option(value="{{.ID}}", selected) {{.Title}}
+                    else
+                      option(value="{{.ID}}") {{.Title}}
+              button(type="submit") {{t $.L "move"}}
   else
     .global-search-help
       if .Query

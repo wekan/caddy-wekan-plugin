@@ -10,8 +10,9 @@ import (
 )
 
 type globalSearchResult struct {
-	boardSearchMatch
-	BoardTitle string
+	Card
+	URL, BoardTitle string
+	Lists           []placeOption
 }
 
 func (s *Server) globalSearch(w http.ResponseWriter, r *http.Request, u *User) {
@@ -43,17 +44,26 @@ func (s *Server) globalSearch(w http.ResponseWriter, r *http.Request, u *User) {
 				}
 			}
 			cur, err := cardsCollection.Find(ctx, selector, options.Find().SetSkip(skip).
-				SetProjection(bson.M{"title": 1}).
+				SetProjection(bson.M{"title": 1, "listId": 1, "swimlaneId": 1}).
 				SetSort(bson.D{{Key: "sort", Value: 1}, {Key: "_id", Value: 1}}).
 				SetLimit(int64(pageSize+1-len(results))))
-			var cards []boardSearchMatch
+			var cards []Card
 			if err != nil || cur.All(ctx, &cards) != nil {
 				http.Error(w, "Search unavailable", http.StatusInternalServerError)
 				return
 			}
+			var lists []placeOption
+			if len(cards) != 0 && board.Writable(u, "write", nil) {
+				lists, _ = s.boardPlaces(r, board.ID)
+			}
 			for _, card := range cards {
-				card.URL = "/b/" + url.PathEscape(board.ID) + "/" + url.PathEscape(board.Slug) + "/" + url.PathEscape(card.ID)
-				results = append(results, globalSearchResult{card, board.Title})
+				card.BoardID = board.ID
+				link := "/b/" + url.PathEscape(board.ID) + "/" + url.PathEscape(board.Slug) + "/" + url.PathEscape(card.ID)
+				result := globalSearchResult{Card: card, URL: link, BoardTitle: board.Title}
+				if len(lists) > 1 {
+					result.Lists = lists
+				}
+				results = append(results, result)
 			}
 			skip = 0
 			if len(results) > pageSize {
@@ -71,6 +81,6 @@ func (s *Server) globalSearch(w http.ResponseWriter, r *http.Request, u *User) {
 	}
 	w.Header().Set("Cache-Control", "private, no-store")
 	s.render(w, r, "global_search", http.StatusOK, map[string]any{
-		"Title": tr(languageOf(r, u).Tag, "globalSearch-title"), "User": u, "Query": term, "Results": results, "Previous": previous, "Next": next,
+		"Title": tr(languageOf(r, u).Tag, "globalSearch-title"), "User": u, "Query": term, "Page": page, "Results": results, "Previous": previous, "Next": next,
 	})
 }

@@ -2,6 +2,7 @@ package web
 
 import (
 	"fmt"
+	"net/url"
 	"strings"
 	"testing"
 
@@ -45,5 +46,51 @@ func TestGlobalSearchPagination(t *testing.T) {
 	res, outside := get(t, outsider, base)
 	if res.StatusCode != 200 || strings.Contains(outside, "result-card-wrapper") {
 		t.Fatalf("global search must exclude public boards the caller has not joined, got HTTP %d", res.StatusCode)
+	}
+}
+
+func TestGlobalSearchMove(t *testing.T) {
+	w := newTestWeKan(t)
+	w.seedUser(t, "ann", "pw")
+	client := w.client(t)
+	w.signIn(t, client, "ann", "pw")
+	board := newRESTBoard(t, w, login(t, w, "ann"), "Search moves")
+	list, err := w.s.AddList(t.Context(), &Board{ID: board.ID}, "Done")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := w.db.Collection("cards").UpdateOne(t.Context(), bson.M{"_id": board.Card},
+		bson.M{"$set": bson.M{"title": "Needle & pin"}}); err != nil {
+		t.Fatal(err)
+	}
+	search := w.srv.URL + "/global-search?q=Needle+%26+pin"
+	res, html := get(t, client, search)
+	if res.StatusCode != 200 || !strings.Contains(html, "js-search-move-card") ||
+		!strings.Contains(html, fmt.Sprintf(`<option value="%s" selected`, board.List)) {
+		t.Fatalf("the result should show its current list, got HTTP %d (selector present: %t)", res.StatusCode, strings.Contains(html, "js-search-move-card"))
+	}
+	res, err = client.PostForm(w.srv.URL+"/b/"+board.ID+"/cards/"+board.Card+"/move-to",
+		url.Values{"boardId": {board.ID}, "listId": {list.ID}, "swimlaneId": {board.Swimlane}, "returnSearch": {"1"}, "q": {"Needle & pin"}, "page": {"1"}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	res.Body.Close()
+	if res.StatusCode != 303 || res.Header.Get("Location") != "/global-search?page=1&q=Needle+%26+pin" {
+		t.Fatalf("move should return to the same search, got HTTP %d to %q", res.StatusCode, res.Header.Get("Location"))
+	}
+	res, html = get(t, client, search)
+	if res.StatusCode != 200 || !strings.Contains(html, fmt.Sprintf(`<option value="%s" selected`, list.ID)) {
+		t.Fatalf("the result should remain in the search with its new list, got HTTP %d", res.StatusCode)
+	}
+	reader := w.seedUser(t, "rob", "pw")
+	if _, err := w.db.Collection("boards").UpdateOne(t.Context(), bson.M{"_id": board.ID}, bson.M{"$push": bson.M{"members": bson.M{"userId": reader.ID, "isActive": true, "isReadOnly": true},
+	}}); err != nil {
+		t.Fatal(err)
+	}
+	readOnly := w.client(t)
+	w.signIn(t, readOnly, "rob", "pw")
+	res, html = get(t, readOnly, search)
+	if res.StatusCode != 200 || !strings.Contains(html, "result-card-wrapper") || strings.Contains(html, "js-search-move-card") {
+		t.Fatalf("a read-only member should see the card without a list selector, got HTTP %d", res.StatusCode)
 	}
 }
