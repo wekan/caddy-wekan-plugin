@@ -1,4 +1,7 @@
 {
+  "operator-debug": "pantamaskay",
+  "predicate-selector": "akllaq",
+  "predicate-projection": "rikuchiy",
   "globalSearch-instructions-description": "Maskaykunaqa operadorkunata apanmanmi maskayta allichanapaq. Operadorkunaqa operadorpa sutinta chanintawan iskay chiqitawan (:) t'aqaspa qillqasqa kanku. Kay hina, `list:Blocked` operadorqa maskayta *Blocked* sutiyuq sutisuyupi kaq kartakunallaman saywanman. Chanipi ch'usaq kitikuna utaq sapan siq'ikuna kaptinqa, rimay unanchakunapi wichqasqa kanan (kay hina `__operator_list__:\"To Review\"`).",
   "globalSearch-instructions-notes-1": "Achka operadorkunata churayta atikun.",
   "globalSearch-instructions-notes-2": "Kaqlla operadorkunaqa *UTAQ*wan huñusqa kanku. Mayqin kamachiywanpas tupaq kartakunam kutimun.\n`__operator_list__:Available __operator_list__:Blocked` *Blocked* utaq *Available* sutiyuq mayqin sutisuyupipas kaq kartakunata kutichimunman.",

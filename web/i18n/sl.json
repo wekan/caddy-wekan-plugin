@@ -1,4 +1,7 @@
 {
+  "operator-debug": "razhroščevanje",
+  "predicate-selector": "izbirnik",
+  "predicate-projection": "projekcija",
   "globalSearch-instructions-description": "Iskanje lahko vključuje operatorje za natančnejše rezultate. Operator določite tako, da njegovo ime in vrednost ločite z dvopičjem. Na primer, `list:Blocked` omeji iskanje na kartice na seznamu z imenom *Blocked*. Če vrednost vsebuje presledke ali posebne znake, jo morate obdati z narekovaji (npr. `__operator_list__:\"To Review\"`).",
   "globalSearch-instructions-notes-1": "Določite lahko več operatorjev.",
   "globalSearch-instructions-notes-2": "Enaki operatorji so povezani z logičnim *ALI*. Vrnjene so kartice, ki izpolnjujejo katerega koli od pogojev.\n`__operator_list__:Available __operator_list__:Blocked` vrne kartice na katerem koli seznamu z imenom *Blocked* ali *Available*.",

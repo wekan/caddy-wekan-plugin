@@ -1,4 +1,7 @@
 {
+  "operator-debug": "derinti",
+  "predicate-selector": "parinkiklis",
+  "predicate-projection": "projekcija",
   "globalSearch-instructions-description": "Meklēšanu var precizēt ar operatoriem. Operatora nosaukumu un vērtību raksta, atdalot ar kolu. Piemēram, `list:Blocked` ierobežo meklēšanu līdz kartītēm sarakstā *Blocked*. Ja vērtībā ir atstarpes vai īpašas rakstzīmes, tā jāievieto pēdiņās (piemēram, `__operator_list__:\"To Review\"`).",
   "globalSearch-instructions-notes-1": "Var norādīt vairākus operatorus.",
   "globalSearch-instructions-notes-2": "Vienādus operatorus apvieno ar nosacījumu *VAI*. Tiek atgrieztas kartītes, kas atbilst vismaz vienam nosacījumam.\n`__operator_list__:Available __operator_list__:Blocked` atgriež kartītes no sarakstiem ar nosaukumu *Blocked* vai *Available*.",

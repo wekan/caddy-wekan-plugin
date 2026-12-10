@@ -1,4 +1,7 @@
 {
+  "operator-debug": "kukkusumik misissuineq",
+  "predicate-selector": "toqqaasartoq",
+  "predicate-projection": "takussutissaq",
   "globalSearch-instructions-description": "Ujaasinerit operatorinik ujaasinermik erseqqissaanissamut imaqarsinnaapput. Operatorit aqqi naleqartitaallu colonimik immikkoortillugit allanneqartarput. Assersuutigalugu `list:Blocked`-mik operatori allakkukku ujaasineq kortsinut allattorsimaffimmi *Blocked*-imik atilimmiittunut killinneqassaaq. Naleqartitaq spaces-inik imaluunniit characters immikkut ittunik imaqarpat quotation marks-inut ilineqassaaq (assersuutigalugu `__operator_list__:\"To Review\"`).",
   "globalSearch-instructions-notes-1": "Operatorit arlallit allanneqarsinnaapput.",
   "globalSearch-instructions-notes-2": "Operatorit assingusut *OR*-imik ataatsimoortinneqartarput. Kortsit piumasaqaatit ilaannut naleqquttut utertinneqassapput.\n`__operator_list__:Available __operator_list__:Blocked` kortsinik allattorsimaffimmi *Blocked* imaluunniit *Available*-imik atilimmiittunik utertitsissaaq.",

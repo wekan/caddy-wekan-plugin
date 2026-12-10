@@ -1,4 +1,7 @@
 {
+  "operator-debug": "هەڵەدۆزی",
+  "predicate-selector": "هەڵبژێر",
+  "predicate-projection": "پیشاندان",
   "globalSearch-instructions-description": "گەڕانەکان دەتوانن کارپێکەر لەخۆ بگرن بۆ وردکردنەوەی گەڕان. کارپێکەرەکان بە نووسینی ناو و نرخی کارپێکەر کە بە دوو خاڵ جیا کراون دیاری دەکرێن. بۆ نموونە، دیاریکردنی کارپێکەری `list:Blocked` گەڕانەکە بەو کارتانە سنووردار دەکات کە لە لیستێک بە ناوی *Blocked* دان. ئەگەر نرخەکە بۆشایی یان نووسەی تایبەتی تێدا بێت دەبێت لە نیشانەی وتەدا بخرێت (وەک `__operator_list__:\"To Review\"`).",
   "globalSearch-instructions-notes-1": "دەتوانرێت چەندین کارپێکەر دیاری بکرێت.",
   "globalSearch-instructions-notes-2": "کارپێکەرە هاوشێوەکان بە *OR* پێکەوە دەبەسترێن. کارتە گونجاوەکان لەگەڵ هەر مەرجێک دەگەڕێندرێنەوە.\n`__operator_list__:Available __operator_list__:Blocked` ئەو کارتانە دەگەڕێنێتەوە کە لە هەر لیستێک بە ناوی *Blocked* یان *Available* دان.",

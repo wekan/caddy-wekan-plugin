@@ -1,4 +1,7 @@
 {
+  "operator-debug": "diagnostica",
+  "predicate-selector": "selettore",
+  "predicate-projection": "proiezione",
   "globalSearch-instructions-description": "E ricerche ponu cuntene operatori per precisà a ricerca. L’operatori si scrivenu cù u nome è u valore siparati da dui punti. Per esempiu, `list:Blocked` limita a ricerca à e carte chì sò in una lista chjamata *Blocked*. S’è u valore cuntene spazii o caratteri speciali, ci vole à mette lu trà virgulette (per esempiu, `__operator_list__:\"To Review\"`).",
   "globalSearch-instructions-notes-1": "Si ponu specificà parechji operatori.",
   "globalSearch-instructions-notes-2": "L’operatori simili sò cumbinati cù *OR*. Sò riturnate e carte chì currispondenu à almenu una di e cundizioni.\n`__operator_list__:Available __operator_list__:Blocked` riturna e carte in qualsiasi lista chjamata *Blocked* o *Available*.",

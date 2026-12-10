@@ -1,4 +1,7 @@
 {
+  "operator-debug": "除錯",
+  "predicate-selector": "選擇器",
+  "predicate-projection": "預測",
   "globalSearch-instructions-description": "搜索可以包括運算子以優化搜索結果。通過冒號分隔的運算子名稱和值來指定運算子。例如，運算子指定 `list:Blocked` 則會將搜索範圍限制在名為 *Blocked* 的清單中。如果值包含空格或特殊字符，則必須將其用引號標記（例如，`__operator_list__:\"To Review\"`）。",
   "globalSearch-instructions-notes-1": "將會指定給多位執行者",
   "globalSearch-instructions-notes-2": "類似的運算子透過 *OR* 組合在一起。符合任何條件的卡片將被退回。\n`__operator_list__:Available __operator_list__:Blocked` 將回傳任何名為 *Blocked* 或 *Available* 的清單中所包含的卡片。",

@@ -9,6 +9,10 @@ section.global-search-page
     ul
       each instruction in .Instructions
         li {{viewer .}}
+  if .Debug
+    details.global-search-debug(open)
+      summary {{t $.L "operator-debug"}}
+      pre {{.Debug}}
   if .Results
     .global-search-results-list-wrapper
       each card in .Results

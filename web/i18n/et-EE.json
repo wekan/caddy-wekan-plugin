@@ -1,4 +1,7 @@
 {
+  "operator-debug": "silumine",
+  "predicate-selector": "valija",
+  "predicate-projection": "projektsioon",
   "globalSearch-instructions-description": "Otsingud võivad sisaldada operaatoreid otsingu täpsustamiseks.  Operaatorid määratakse kindlaks, kirjutades operaatori nime ja väärtuse, mis on eraldatud kooloniga.  Näiteks operaatori `list:Blocked` määramine piirduks otsinguga kaartidele, mis sisalduvad nimekirjas nimega *Blocked*.  Kui väärtus sisaldab tühikuid või erimärke, tuleb see sulgeda jutumärkidesse (nt `__operator_list__: \"Läbivaatamiseks\"`).",
   "globalSearch-instructions-notes-1": "Võib määrata mitu operaatorit.",
   "globalSearch-instructions-notes-2": "Sarnased operaatorid on *OR* koos.  Tagastatakse kaardid, mis vastavad mis tahes tingimusele.\n`__operator_list__:Available __operator_list__:Blocked` tagastab kaardid, mis sisalduvad mis tahes nimekirjas nimega *Blocked* või *Available*.",

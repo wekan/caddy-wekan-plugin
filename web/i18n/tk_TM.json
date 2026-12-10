@@ -1,4 +1,7 @@
 {
+  "operator-debug": "düzediş",
+  "predicate-selector": "saýlaýjy",
+  "predicate-projection": "proýeksiýa",
   "globalSearch-instructions-description": "Gözlegler, gözlegi takyklamak üçin operatorlary öz içine alyp biler.  Operatorlar operatoryň adyny we sütün bilen bölünen bahany ýazmak arkaly kesgitlenilýär.  Mysal üçin, `list:Blocked` operatory spesifikasiýasy, gözleg * Blokirlenen * atly sanawdaky kartalar bilen çäklener.  Bahada boşluklar ýa-da ýörite nyşanlar bar bolsa, sitata belliklerinde bolmaly (meselem `__operator_list__:\"To Review\"`).",
   "globalSearch-instructions-notes-1": "Birnäçe operator kesgitlenip bilner.",
   "globalSearch-instructions-notes-2": "Şuňa meňzeş operatorlar bilelikde * OR * ed.  Islendik şertlere laýyk gelýän kartoçkalar yzyna gaýtarylar.\n`__operator_list__:Available __operator_list__:Blocked` * Bloklanan * ýa-da * Elýeterli * atly islendik sanawdaky kartlary yzyna gaýtaryp bererdi.",

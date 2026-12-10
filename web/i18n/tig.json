@@ -1,4 +1,7 @@
 {
+  "operator-debug": "ምፍታሽ",
+  "predicate-selector": "መራጺ",
+  "predicate-projection": "ኣርኣያ",
   "globalSearch-instructions-description": "ድለያ ንምጽራይ ኦፐሬተራት ክሓዝ ይኽእል። ኦፐሬተር ብስሙን ብዋጋኡን ብክልተ ነጥቢ ተፈልዩ ይጽሓፍ። ንኣብነት `list:Blocked` ድለያ ናብ ወረቀት ካርዳት ኣብ *Blocked* ዝተባህለ ዝርዝር ይድርቶ። ዋጋ ክፍተት ወይ ፍሉይ ምልክት እንተለዎ ኣብ ምልክት ጥቕሲ ክኣቱ ኣለዎ (ንኣብነት `__operator_list__:\"To Review\"`)።",
   "globalSearch-instructions-notes-1": "ብዙሓት ኦፐሬተራት ክጽሓፉ ይኽእሉ።",
   "globalSearch-instructions-notes-2": "ዝመሳሰሉ ኦፐሬተራት ብ *OR* ይተሓሓዙ። ምስ ዝኾነ ኩነት ዝሰማምዓ ወረቀት ካርዳት ይምለሳ።\n`__operator_list__:Available __operator_list__:Blocked` ኣብ *Blocked* ወይ *Available* ዝተባህለ ዝርዝር ዘለዋ ወረቀት ካርዳት ይመልስ።",

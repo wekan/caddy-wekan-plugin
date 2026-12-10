@@ -1,4 +1,7 @@
 {
+  "operator-debug": "yesani",
+  "predicate-selector": "chosankhira",
+  "predicate-projection": "chionetsero",
   "globalSearch-instructions-description": "Kusaka kungaphatikize ma operator kuti kulondole bwino. Ma operator amalembedwa polemba dzina la operator ndi mtengo wake zolekanitsidwa ndi colon. Mwachitsanzo, kulemba operator wa `list:Blocked` kungachepetse kusaka ku makhadi omwe ali mu mndandanda wotchedwa *Blocked*. Ngati mtengo uli ndi mipata kapena zilembo zapadera uyenera kuzunguliridwa ndi zizindikiro za mawu (mwachitsanzo `__operator_list__:\"To Review\"`).",
   "globalSearch-instructions-notes-1": "Ma operator ambiri angalembedwe.",
   "globalSearch-instructions-notes-2": "Ma operator ofanana amalumikizidwa ndi *OR*. Makhadi ofanana ndi chikhalidwe chilichonse adzabwezedwa.\n`__operator_list__:Available __operator_list__:Blocked` ingabweze makhadi a mu mndandanda uliwonse wotchedwa *Blocked* kapena *Available*.",

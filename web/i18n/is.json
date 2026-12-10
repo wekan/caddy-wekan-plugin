@@ -1,4 +1,7 @@
 {
+  "operator-debug": "kembing",
+  "predicate-selector": "valkvað",
+  "predicate-projection": "vörpun",
   "globalSearch-instructions-description": "Leit getur innihaldið virkja til að þrengja niðurstöður. Virkjar eru tilgreindir með heiti virkjans og gildi aðskildum með tvípunkti. Til dæmis takmarkar `list:Blocked` leitina við spjöld á lista sem heitir *Blocked*. Ef gildið inniheldur bil eða sértákn verður að setja það innan gæsalappa (t.d. `__operator_list__:\"To Review\"`).",
   "globalSearch-instructions-notes-1": "Hægt er að tilgreina marga virkja.",
   "globalSearch-instructions-notes-2": "Svipaðir virkjar eru tengdir með *OR*. Spjöld sem uppfylla eitthvert skilyrðanna birtast.\n`__operator_list__:Available __operator_list__:Blocked` skilar spjöldum á einhverjum lista sem heitir *Blocked* eða *Available*.",

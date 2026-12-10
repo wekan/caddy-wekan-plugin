@@ -1,4 +1,7 @@
 {
+  "operator-debug": "အမှားရှာဖွေခြင်း",
+  "predicate-selector": "ရွေးချယ်ကိရိယာ",
+  "predicate-projection": "ပြသမည့်အကွက်များ",
   "globalSearch-instructions-description": "ရှာဖွေမှုကို ပိုမိုတိကျစေရန် အော်ပရေတာများ ထည့်နိုင်သည်။ အော်ပရေတာအမည်နှင့် တန်ဖိုးကို ကော်လံဖြင့် ခွဲရေးပါ။ ဥပမာ `list:Blocked` သည် *Blocked* အမည်ရှိ စာရင်းထဲမှ ကတ်များသာ ရှာမည်။ တန်ဖိုးတွင် နေရာလွတ် သို့မဟုတ် အထူးအက္ခရာပါလျှင် ကိုးကားအမှတ်အတွင်း ထည့်ရမည် (ဥပမာ `__operator_list__:\"To Review\"`)။",
   "globalSearch-instructions-notes-1": "အော်ပရေတာများစွာကို သတ်မှတ်နိုင်သည်။",
   "globalSearch-instructions-notes-2": "တူညီသော အော်ပရေတာများကို *OR* ဖြင့် ပေါင်းစပ်သည်။ အခြေအနေတစ်ခုခုနှင့် ကိုက်ညီသော ကတ်များကို ပြန်ပေးမည်။\n`__operator_list__:Available __operator_list__:Blocked` သည် *Blocked* သို့မဟုတ် *Available* အမည်ရှိ စာရင်းတစ်ခုခုတွင် ပါသော ကတ်များကို ပြန်ပေးမည်။",

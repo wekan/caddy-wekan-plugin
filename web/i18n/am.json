@@ -1,4 +1,7 @@
 {
+  "operator-debug": "ማረሚያ",
+  "predicate-selector": "መራጭ",
+  "predicate-projection": "ትንበያ",
   "globalSearch-instructions-description": "ፍለጋዎች ፍለጋውን ለማጥራት ኦፕሬተሮችን ሊያካትቱ ይችላሉ። ኦፕሬተሮች የኦፕሬተሩን ስምና እሴት በኮለን በመለየት ይጻፋሉ። ለምሳሌ `list:Blocked` ፍለጋውን *Blocked* በተባለ ዝርዝር ውስጥ ላሉ ካርዶች ይገድባል። እሴቱ ባዶ ቦታዎች ወይም ልዩ ቁምፊዎች ካሉት በጥቅስ ምልክቶች ውስጥ መቀመጥ አለበት (ለምሳሌ `__operator_list__:\"To Review\"`)።",
   "globalSearch-instructions-notes-1": "ብዙ ኦፕሬተሮች ሊገለጹ ይችላሉ።",
   "globalSearch-instructions-notes-2": "ተመሳሳይ ኦፕሬተሮች በ*OR* ይጣመራሉ። ከሁኔታዎቹ ከማንኛውም ጋር የሚዛመዱ ካርዶች ይመለሳሉ።\n`__operator_list__:Available __operator_list__:Blocked` በ*Blocked* ወይም *Available* በተባለ ማንኛውም ዝርዝር ውስጥ ያሉ ካርዶችን ይመልሳል።",

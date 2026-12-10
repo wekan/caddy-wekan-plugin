@@ -1,4 +1,7 @@
 {
+  "operator-debug": "diagnostica",
+  "predicate-selector": "selettore",
+  "predicate-projection": "proiezzzioni",
   "globalSearch-instructions-description": "Per affinare li ricerche si possunnu includere dî operatori. Questi vanno specificati indicandone lu nomu ed lu valore separati dai due punti. Ad esempio, specificare `list:Blocked` limita la ricerca alli schede contenute ntâ lista denominata *Blocked*. Se lu valore del criterio contiene spazi o caratteri speciali, va racchiuso tra virgolette (es.: `__operator_list__:\"Da Controllare\"`)",
   "globalSearch-instructions-notes-1": "È possibili specificare più operatori.",
   "globalSearch-instructions-notes-2": "Valori diversi dellu stesso criterio di ricerca vengono combinati tramite *OR*. Vengono quindi scegghite tutte li schede che soddisfano almeno uno dei criteri. `__operator_list__:Availabli __operator_list__:Blocked` selezionerà li schede contenute in qualsiasi lista chiamata *Blocked* o *Available*.",

@@ -1,4 +1,7 @@
 {
+  "operator-debug": "ladenie",
+  "predicate-selector": "selektor",
+  "predicate-projection": "projekcia",
   "globalSearch-instructions-description": "Vyhľadávanie možno spresniť pomocou operátorov. Operátory sa zadávajú napísaním názvu operátora a hodnoty oddelených dvojbodkou. Napríklad `list:Blocked` obmedzí vyhľadávanie na karty v zozname s názvom *Blocked*. Ak hodnota obsahuje medzery alebo špeciálne znaky, musí byť uzavretá v úvodzovkách (napríklad `__operator_list__:\"To Review\"`).",
   "globalSearch-instructions-notes-1": "Možno zadať viacero operátorov.",
   "globalSearch-instructions-notes-2": "Podobné operátory sa spájajú pomocou *ALEBO*. Zobrazia sa karty zodpovedajúce ktorejkoľvek podmienke.\n`__operator_list__:Available __operator_list__:Blocked` zobrazí karty zo zoznamov s názvom *Blocked* alebo *Available*.",

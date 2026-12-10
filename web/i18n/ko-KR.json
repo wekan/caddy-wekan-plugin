@@ -1,4 +1,7 @@
 {
+  "operator-debug": "디버그",
+  "predicate-selector": "선택자",
+  "predicate-projection": "예상",
   "globalSearch-instructions-description": "검색에는 결과를 좁히는 연산자를 넣을 수 있습니다. 연산자는 이름과 값을 콜론으로 구분해 씁니다. 예를 들어 `list:Blocked` 는 *Blocked* 라는 이름의 리스트에 있는 카드로 검색을 한정합니다. 값에 공백이나 특수 문자가 들어가면 따옴표로 감싸야 합니다 (예: `__operator_list__:\"To Review\"`).",
   "globalSearch-instructions-notes-1": "연산자는 여러 개를 쓸 수 있습니다.",
   "globalSearch-instructions-notes-2": "같은 종류의 연산자는 *OR* 로 묶입니다. 조건 중 하나라도 맞는 카드가 반환됩니다.\n`__operator_list__:Available __operator_list__:Blocked` 는 *Blocked* 또는 *Available* 이라는 이름의 리스트에 있는 카드를 반환합니다.",

@@ -1,4 +1,7 @@
 {
+  "operator-debug": "kepuka",
+  "predicate-selector": "kelekakola",
+  "predicate-projection": "palokekakiona",
   "globalSearch-instructions-description": "kealakeka hiki inakaluke opelakolaka i lepine ka ʻimi.  opelakolaka he kapekipieka na walikinaka ka opelakola inoa a waiwai kepalakeka na he kolona.  pola laʻana, he opelakola kapekipikakiona o `papa inoa:ālai ʻia` woulaka limika ka ʻimi i nā kāleka kaka he konakaineka i he papa inoa nameka *ālai ʻia*.  ipa ka waiwai loaʻa kapakeka a i ʻole kapekiala kalakakelaka ika mukaka he enakalokeka i kuokakiona malakaka (e.ka. `__operator_list__:\"i leliewa\"`).",
   "globalSearch-instructions-notes-1": "mulakipale opelakolaka mawa he kapekipieka.",
   "globalSearch-instructions-notes-2": "kimilala opelakolaka he *OR*eka kokekela.  nā kāleka kaka makaka kekahi o ka konakikionaka wilala he lekulaneka.\n`__operator_list__:loaʻa __operator_list__:ālai ʻia` woulaka lekulana nā kāleka konakaineka i kekahi papa inoa nameka *ālai ʻia* a i ʻole *loaʻa*.",

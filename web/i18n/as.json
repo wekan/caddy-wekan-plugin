@@ -1,4 +1,7 @@
 {
+  "operator-debug": "ডিবাগ",
+  "predicate-selector": "নিৰ্বাচক",
+  "predicate-projection": "প্ৰক্ষেপণ",
   "globalSearch-instructions-description": "সন্ধান অধিক নিৰ্দিষ্ট কৰিবলৈ অপাৰেটৰ অন্তৰ্ভুক্ত কৰিব পাৰি। অপাৰেটৰৰ নাম আৰু মান ক'লনেৰে পৃথক কৰি লিখি অপাৰেটৰ নিৰ্ধাৰণ কৰা হয়। উদাহৰণস্বৰূপে, `list:Blocked` অপাৰেটৰ নিৰ্ধাৰণে সন্ধানটো *Blocked* নামৰ তালিকাত থকা কাৰ্ডসমূহলৈ সীমিত কৰিব। মানটোত খালী ঠাই বা বিশেষ আখৰ থাকিলে উদ্ধৃতি চিহ্নৰ ভিতৰত ৰাখিব লাগিব (যেনে `__operator_list__:\"To Review\"`)।",
   "globalSearch-instructions-notes-1": "একাধিক অপাৰেটৰ নিৰ্ধাৰণ কৰিব পাৰি।",
   "globalSearch-instructions-notes-2": "একে ধৰণৰ অপাৰেটৰসমূহ *OR*-ৰে সংযুক্ত হয়। যিকোনো চৰ্তৰ সৈতে মিলা কাৰ্ড ঘূৰাই দিয়া হ'ব।\n`__operator_list__:Available __operator_list__:Blocked`-এ *Blocked* বা *Available* নামৰ যিকোনো তালিকাত থকা কাৰ্ড ঘূৰাই দিব।",

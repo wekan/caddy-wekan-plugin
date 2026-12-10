@@ -1,4 +1,7 @@
 {
+  "operator-debug": "mfomsohwehwɛ",
+  "predicate-selector": "neaɛpaw",
+  "predicate-projection": "afãpaw",
   "globalSearch-instructions-description": "Wubetumi de ahyɛde aka nhwehwɛmu ho na ama nea worehwehwɛ no ada adi pɛpɛɛpɛ. Kyerɛw ahyɛde no din ne botae, na fa colon (:) kyekyɛ mu. Sɛ nhwɛso no, `list:Blocked` ma nhwehwɛmu no fa kaad a ɛwɔ din a wɔahyehyɛ a wɔfrɛ no *Blocked* mu nkutoo ho. Sɛ botae no wɔ ntam kwan anaa agyiraehyɛde soronko a, ɛsɛ sɛ wode hyɛ nsɛm a wɔafa mu sɛnkyerɛnne mu (sɛ nhwɛso no, `__operator_list__:\"To Review\"`).",
   "globalSearch-instructions-notes-1": "Wubetumi akyerɛ ahyɛde pii.",
   "globalSearch-instructions-notes-2": "Wɔde ahyɛde a ɛwɔ ɔkwan koro mu bom wɔ *OR* kwan so. Kaad a ɛne emu tebea biara hyia no bɛba.\n`__operator_list__:Available __operator_list__:Blocked` bɛma kaad a ɛwɔ din a wɔahyehyɛ a wɔfrɛ no *Blocked* anaa *Available* mu aba.",

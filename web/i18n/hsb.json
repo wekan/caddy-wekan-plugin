@@ -1,4 +1,7 @@
 {
+  "operator-debug": "debugowanje",
+  "predicate-selector": "selektor",
+  "predicate-projection": "projekcija",
   "globalSearch-instructions-description": "Pytanja móža operatory wobsahować, zo bychu pytanje wudokładnili. Operatory so podawaja, hdyž so mjeno operatora a hódnota, dźělenej z dwudypkom, napisatej. Na přikład podaće operatora `list:Blocked` by pytanje na karty wobmjezowało, kotrež su w lisćinje z mjenom *Blocked*. Jeli hódnota mjezery abo wosebite znamješka wobsahuje, dyrbi do pazorkow zasadźena być (na př. `__operator_list__:\"To Review\"`).",
   "globalSearch-instructions-notes-1": "Hodźa so wjacore operatory podać.",
   "globalSearch-instructions-notes-2": "Podobne operatory so z *OR* zwjazuja. Wróćeja so karty, kotrež někajkemu z wuměnjenjow wotpowěduja.\n`__operator_list__:Available __operator_list__:Blocked` by karty wróćiło, kotrež su w někajkej lisćinje z mjenom *Blocked* abo *Available*.",

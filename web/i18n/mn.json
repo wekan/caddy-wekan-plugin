@@ -1,4 +1,7 @@
 {
+  "operator-debug": "алдаа",
+  "predicate-selector": "сонгогч",
+  "predicate-projection": "тусгал",
   "globalSearch-instructions-description": "Хайлтыг нарийвчлахын тулд оператор ашиглаж болно. Операторын нэр болон утгыг хоёр цэгээр тусгаарлаж бичнэ. Жишээлбэл, `list:Blocked` нь *Blocked* нэртэй жагсаалтын картуудаар хайлтыг хязгаарлана. Утгад зай эсвэл тусгай тэмдэгт байвал хашилтад бичнэ (жишээлбэл, `__operator_list__:\"To Review\"`).",
   "globalSearch-instructions-notes-1": "Олон оператор зэрэг зааж болно.",
   "globalSearch-instructions-notes-2": "Ижил операторуудыг *ЭСВЭЛ* нөхцөлөөр нэгтгэнэ. Нөхцөлүүдийн аль нэгийг хангасан картуудыг харуулна.\n`__operator_list__:Available __operator_list__:Blocked` нь *Blocked* эсвэл *Available* нэртэй жагсаалтуудын картуудыг харуулна.",

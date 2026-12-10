@@ -1,7 +1,9 @@
 package web
 
 import (
+	"encoding/json"
 	"fmt"
+	"html"
 	"net/url"
 	"strings"
 	"testing"
@@ -556,6 +558,58 @@ func TestGlobalSearchBoardGroups(t *testing.T) {
 			if !strings.Contains(html, title) {
 				t.Errorf("%q: missing %q", tc.query, title)
 			}
+		}
+	}
+}
+
+func TestGlobalSearchDiagnostics(t *testing.T) {
+	w := newTestWeKan(t)
+	owner := w.seedUser(t, "ann", "pw")
+	client := w.client(t)
+	w.signIn(t, client, "ann", "pw")
+	if _, err := w.db.Collection("users").UpdateOne(t.Context(), bson.M{"_id": owner.ID},
+		bson.M{"$set": bson.M{"profile.language": "fi"}}); err != nil {
+		t.Fatal(err)
+	}
+	for _, tc := range []struct {
+		mode                 string
+		selector, projection bool
+	}{
+		{"virheenjäljitys:valitsin", true, false},
+		{"debug:projection", false, true},
+		{"debug:all", true, true},
+		{"debug:unsupported", false, false},
+	} {
+		query := "Needle title:alpha status:all sort:-due limit:3 " + tc.mode
+		res, body := get(t, client, w.srv.URL+"/global-search?page=2&q="+url.QueryEscape(query))
+		_, section, visible := strings.Cut(body, `class="global-search-debug"`)
+		if res.StatusCode != 200 || visible != (tc.selector || tc.projection) {
+			t.Fatalf("%q: unexpected diagnostic visibility %t and HTTP %d", tc.mode, visible, res.StatusCode)
+		}
+		if !visible {
+			continue
+		}
+		_, encoded, _ := strings.Cut(section, "<pre>")
+		encoded, _, _ = strings.Cut(encoded, "</pre>")
+		var info map[string]any
+		if err := json.Unmarshal([]byte(html.UnescapeString(encoded)), &info); err != nil {
+			t.Fatal(err)
+		}
+		if tc.selector {
+			filters, ok := info["filters"].([]any)
+			if !ok || len(filters) != 2 || filters[0] != "title:alpha" || filters[1] != "status:all" ||
+				info["text"] != "Needle" || info["includeArchive"] != true || info["sort"] != "dueAt descending" {
+				t.Errorf("%q: unexpected parsed selector details %#v", tc.mode, info)
+			}
+		} else if _, exists := info["filters"]; exists {
+			t.Errorf("%q: projection diagnostics should omit filter details", tc.mode)
+		}
+		if tc.projection {
+			if _, ok := info["fields"].([]any); !ok || info["page"] != float64(2) || info["limit"] != float64(3) {
+				t.Errorf("%q: unexpected page and projection details %#v", tc.mode, info)
+			}
+		} else if _, exists := info["fields"]; exists {
+			t.Errorf("%q: selector diagnostics should omit projection details", tc.mode)
 		}
 	}
 }

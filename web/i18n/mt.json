@@ -1,4 +1,7 @@
 {
+  "operator-debug": "dijanjostika",
+  "predicate-selector": "selettur",
+  "predicate-projection": "projezzjoni",
   "globalSearch-instructions-description": "It-tfittxijiet jistgħu jinkludu operaturi biex jirfinaw it-tfittxija. L-operaturi jiġu speċifikati billi tikteb l-isem tal-operatur u l-valur separati b’żewġ punti. Pereżempju, speċifikazzjoni ta’ operatur `list:Blocked` tillimita t-tfittxija għal karti li jinsabu f’lista bl-isem *Blocked*. Jekk il-valur fih spazji jew karattri speċjali, irid jitqiegħed bejn il-virgoletti (eż. `__operator_list__:\"To Review\"`).",
   "globalSearch-instructions-notes-1": "Jistgħu jiġu speċifikati diversi operaturi.",
   "globalSearch-instructions-notes-2": "Operaturi simili jingħaqdu b’*OR*. Jintwerew il-karti li jaqblu ma’ kwalunkwe waħda mill-kundizzjonijiet.\n`__operator_list__:Available __operator_list__:Blocked` juri l-karti li jinsabu f’kwalunkwe lista bl-isem *Blocked* jew *Available*.",

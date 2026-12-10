@@ -1,4 +1,7 @@
 {
+  "operator-debug": "දෝෂහරණය",
+  "predicate-selector": "තේරීම්කාරකය",
+  "predicate-projection": "ප්‍රක්ෂේපණය",
   "globalSearch-instructions-description": "සෙවුම වඩාත් නිශ්චිත කිරීමට ක්‍රියාකාරක ඇතුළත් කළ හැක. ක්‍රියාකාරක නම සහ අගය ද්විත්ව තිතකින් වෙන් කර ලිවීමෙන් ක්‍රියාකාරක දක්වයි. උදාහරණයක් ලෙස, `list:Blocked` යන ක්‍රියාකාරක පිරිවිතරය *Blocked* නම් ලැයිස්තුවක ඇති කාඩ්පත්වලට සෙවුම සීමා කරයි. අගයේ හිස්තැන් හෝ විශේෂ අක්ෂර තිබේ නම් එය උද්ධෘත ලකුණු තුළ යෙදිය යුතුය (උදා. `__operator_list__:\"To Review\"`).",
   "globalSearch-instructions-notes-1": "ක්‍රියාකාරක කිහිපයක් දැක්විය හැක.",
   "globalSearch-instructions-notes-2": "සමාන ක්‍රියාකාරක *OR* මඟින් එකට සම්බන්ධ කරයි. කොන්දේසි අතරින් ඕනෑම එකකට ගැළපෙන කාඩ්පත් ලබා දෙයි.\n`__operator_list__:Available __operator_list__:Blocked` මඟින් *Blocked* හෝ *Available* නම් ඕනෑම ලැයිස්තුවක ඇති කාඩ්පත් ලබා දෙයි.",

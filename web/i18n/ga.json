@@ -1,4 +1,7 @@
 {
+  "operator-debug": "dífhabhtú",
+  "predicate-selector": "roghnóir",
+  "predicate-projection": "teilgean",
   "globalSearch-instructions-description": "Is féidir oibreoirí a chur i gcuardaigh chun an cuardach a bheachtú. Sonraítear oibreoirí trí ainm agus luach an oibreora a scríobh agus idirstad eatarthu. Mar shampla, theorannódh sonraíocht oibreora `list:Blocked` an cuardach do chártaí atá i liosta darb ainm *Blocked*. Má tá spásanna nó carachtair speisialta sa luach, caithfear comharthaí athfhriotail a chur timpeall air (m.sh. `__operator_list__:\"To Review\"`).",
   "globalSearch-instructions-notes-1": "Is féidir il-oibreoirí a shonrú.",
   "globalSearch-instructions-notes-2": "Cuirtear *OR* idir oibreoirí comhchosúla. Tabharfar ar ais cártaí a mheaitseálann aon cheann de na coinníollacha.\nThabharfadh `__operator_list__:Available __operator_list__:Blocked` ar ais cártaí atá in aon liosta darb ainm *Blocked* nó *Available*.",

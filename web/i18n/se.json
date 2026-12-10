@@ -1,4 +1,7 @@
 {
+  "operator-debug": "dihkkáohcan",
+  "predicate-selector": "válljeaddji",
+  "predicate-projection": "čájeheapmi",
   "globalSearch-instructions-description": "Ohcamii sáhttá lasihit operáhtoriid dárkkistit ohcama. Operáhtor mearriduvvo čállimiin operáhtora nama ja árvvu maid earuha čuokkis. Ovdamearkka dihte `list:Blocked` ráddje ohcama goarttaide mat leat *Blocked*-nammasaš listtus. Jos árvvus leat gaskkat dahje erenoamáš mearkkat, de dat galgá leat hoahpuid siste (omd. `__operator_list__:\"To Review\"`).",
   "globalSearch-instructions-notes-1": "Sáhttá mearridit máŋga operáhtora.",
   "globalSearch-instructions-notes-2": "Sullasaš operáhtorat ovttastuvvojit *OR*:ain. Goarttat mat heivejit makkárge eaktui máhcahuvvojit.\n`__operator_list__:Available __operator_list__:Blocked` máhcaha goarttaid mat leat makkárge *Blocked*- dahje *Available*-nammasaš listtus.",

@@ -1,4 +1,7 @@
 {
+  "operator-debug": "sekim",
+  "predicate-selector": "makim",
+  "predicate-projection": "soim",
   "globalSearch-instructions-description": "Yu ken yusim ol tok bilong bosim painim bilong mekim painim i stret moa. Raitim nem bilong tok na veliu, na putim kolon namel long tupela. Olsem, `lis:Blok` i painim ol kat insait long lis i gat nem *Blok* tasol. Sapos veliu i gat spes o ol narakain mak, putim insait long tupela mak bilong toktok (olsem `__operator_list__:\"Bilong Sekim\"`).",
   "globalSearch-instructions-notes-1": "Yu ken makim planti tok bilong bosim painim.",
   "globalSearch-instructions-notes-2": "Ol tok bilong bosim painim i wankain i bung wantaim *O*. Ol kat i stret long wanpela bilong ol mak yu givim bai kamap.\n`__operator_list__:Redi __operator_list__:Blok` bai soim ol kat insait long ol lis i gat nem *Blok* o *Redi*.",

@@ -1,4 +1,7 @@
 {
+  "operator-debug": "diagnostica",
+  "predicate-selector": "selector",
+  "predicate-projection": "proiectio",
   "globalSearch-instructions-description": "Quaestiones operatores continere possunt ut quaestionem definiant. Operatores indicantur scribendo nomen operatoris et valorem duobus punctis separatos. Exempli gratia, `index:Impedita` quaestionem ad chartas in indice nomine *Impedita* restringit. Si valor spatia aut characteres speciales continet, inter signa citationis ponendus est (exempli gratia `__operator_list__:\"Ad recensendum\"`).",
   "globalSearch-instructions-notes-1": "Plures operatores indicari possunt.",
   "globalSearch-instructions-notes-2": "Similes operatores per *OR* (aut) coniunguntur. Chartae quae cuilibet condicionum congruunt redduntur.\n`__operator_list__:Parata __operator_list__:Impedita` chartas in quolibet indice nomine *Impedita* aut *Parata* reddit.",

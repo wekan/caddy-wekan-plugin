@@ -1,4 +1,7 @@
 {
+  "operator-debug": "lungisa iphutha",
+  "predicate-selector": "isikhethi",
+  "predicate-projection": "ukuqagela",
   "globalSearch-instructions-description": "Usesho lungabandakanya ama-opharetha ukuze acwenge ukusesha.  Ama-opharetha acaciswa ngokubhala igama lomsebenzisi nenani elihlukaniswe koloni.  Isibonelo, ukucaciswa komsebenzisi kokuthi `list:Blocked` kungakhawulela ukusesha kumakhadi aqukethwe ohlwini oluqanjwe ngokuthi *Ovinjiwe*.  Uma inani liqukethe izikhala noma izinhlamvu ezikhethekile kufanele lifakwe kuzimpawu zokucaphuna (isb. `__operator_list__:\"To Review\"`).",
   "globalSearch-instructions-notes-1": "Ama-opharetha amaningi angacaciswa.",
   "globalSearch-instructions-notes-2": "Ama-opharetha afanayo *NOMA* ahlanganiswe ndawonye.  Amakhadi afana nanoma yimiphi imibandela azobuyiswa.\nU-`__operator_list__:Available __operator_list__:Blocked` uzobuyisela amakhadi aqukethwe kunoma yiluphi uhlu oluqanjwe ngokuthi *Ovinjiwe* noma *Okutholakalayo*.",

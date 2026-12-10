@@ -1,4 +1,7 @@
 {
+  "operator-debug": "debugowanie",
+  "predicate-selector": "selektor",
+  "predicate-projection": "projekcja",
   "globalSearch-instructions-description": "We wyszukiwanym ciągu można umieszczać specjalne klucze, aby doprecyzować zapytanie. Klucz składa sie z operatora i argumentu, rozdzielonych dwukropkiem. Na przykład klucz `lista:Wstrzymane` zawęża szukanie do kart znajdujących sie na listach o nazwie *Wstrzymane*. Jeśli argument zawiera spacje abo znaki specjalne, trza go umieścić we cudzysłowie, np. `__operator_list__:\"Do uzgodnienia\"`.",
   "globalSearch-instructions-notes-1": "Można używać wielu kluczy we jednym zapytaniu.",
   "globalSearch-instructions-notes-2": "Operatory tego samego typu sōm traktowane jako alternatywy. To znaczy, że zwracane sōm wszyskie karty, we których spełnione je przynajmniej jedno z kryteriów.\n`__operator_list__:Dostępne __operator_list__:Wstrzymane` zwróci karty znajdujące sie na listach o nazwach *Dostępne* i *Wstrzymane*.",

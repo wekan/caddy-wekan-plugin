@@ -1,4 +1,7 @@
 {
+  "operator-debug": "diagnostiko",
+  "predicate-selector": "përzgjedhës",
+  "predicate-projection": "projeksion",
   "globalSearch-instructions-description": "Kërkimet mund të përfshijnë operatorë për të përmirësuar rezultatet. Operatorët shkruhen me emrin dhe vlerën të ndarë me dy pika. Për shembull, `list:Blocked` e kufizon kërkimin te kartat në një listë me emrin *Blocked*. Nëse vlera përmban hapësira ose shenja të veçanta, vendose në thonjëza (p.sh. `__operator_list__:\"Për shqyrtim\"`).",
   "globalSearch-instructions-notes-1": "Mund të përcaktohen disa operatorë.",
   "globalSearch-instructions-notes-2": "Operatorët e ngjashëm bashkohen me *OR*. Kthehen kartat që përputhen me cilindo kusht.\n`__operator_list__:Available __operator_list__:Blocked` kthen kartat në çdo listë me emrin *Blocked* ose *Available*.",

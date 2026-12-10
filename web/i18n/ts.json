@@ -1,4 +1,7 @@
 {
+  "operator-debug": "lulamisa",
+  "predicate-selector": "muhlawuri",
+  "predicate-projection": "nkombiso",
   "globalSearch-instructions-description": "Ku lavisisa ku nga katsa swiendli ku antswisa ku lavisisa.  Swiendli swi kombisiwa hi ku tsala vito ra xiendli na nkoka swi hambanisiwile hi koloni.  Xikombiso, xiendli xo fana na `list:Blocked` xi nga pimela ku lavisisa eka makhadi lama nga eka nxaxamelo lowu vitaniwaka *Blocked*.  Loko nkoka wu ri na swivandla kumbe swihlawulekisi swo hlawuleka wu fanele ku pfaleriwa hi swikoweto (xik. `__operator_list__:\"To Review\"`).",
   "globalSearch-instructions-notes-1": "Switirhisi swo tala swi nga boxiwa.",
   "globalSearch-instructions-notes-2": "Swiendli leswi fanaka swi hlanganisiwa hi *OR*.  Makhadi lama fambelanaka na xiyimo xin'wana na xin'wana ma ta vuyisiwa.\n`__operator_list__:Available __operator_list__:Blocked` yi ta vuyisa makhadi lama nga eka nxaxamelo wihi na wihi lowu vitaniwaka *Blocked* kumbe *Available*.",

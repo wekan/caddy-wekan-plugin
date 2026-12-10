@@ -1,4 +1,7 @@
 {
+  "operator-debug": "ནོར་སེལ།",
+  "predicate-selector": "འདེམས་བྱེད།",
+  "predicate-projection": "མངོན་སྟོན།",
   "globalSearch-instructions-description": "འཚོལ་ཞིབ་ཞིབ་ཕྲ་བཟོ་བར་བཀོལ་རྟགས་ཚུད་ཆོག བཀོལ་རྟགས་ཀྱི་མིང་དང་ཐང་དབྱེ་རྟགས་ཀྱིས་བཅད་ནས་འབྲི། དཔེར་ན། བཀོལ་རྟགས་ `list:Blocked` གྱིས་ *Blocked* ཞེས་པའི་ཐོ་གཞུང་ནང་གི་བྱང་བུ་ཁོ་ནར་འཚོལ་ཞིབ་ཚད་བཀག་བྱེད། ཐང་ནང་བར་སྟོང་ངམ་དམིགས་བསལ་ཡིག་རྟགས་ཡོད་ན་འདྲེན་རྟགས་ནང་འཇུག་དགོས། (དཔེར་ན་ `__operator_list__:\"To Review\"`)",
   "globalSearch-instructions-notes-1": "བཀོལ་རྟགས་མང་པོ་གཏན་འཁེལ་བྱེད་ཆོག",
   "globalSearch-instructions-notes-2": "འདྲ་བའི་བཀོལ་རྟགས་རྣམས་ *OR* ཡིས་མཉམ་སྦྲེལ་བྱེད། ཆ་རྐྱེན་གང་རུང་དང་མཐུན་པའི་བྱང་བུ་ཕྱིར་སྟོན།\n`__operator_list__:Available __operator_list__:Blocked` ཡིས་ *Blocked* ཡང་ན་ *Available* ཞེས་པའི་ཐོ་གཞུང་གང་རུང་ནང་གི་བྱང་བུ་ཕྱིར་སྟོན།",

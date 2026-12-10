@@ -1,4 +1,7 @@
 {
+  "operator-debug": "hata ayıklama",
+  "predicate-selector": "seçici",
+  "predicate-projection": "projeksiyon",
   "globalSearch-instructions-description": "Aramalar, aramayı daraltmak için operatörler içerebilir. Operatörler, operatör adı ve değeri iki nokta üst üste ile ayrılarak yazılarak belirtilir. Örneğin, \"list:Engellendi\" operatör belirtimi, aramayı *Engellendi* adlı bir listede bulunan kartlarla sınırlandırır. Değer boşluklar veya özel karakterler içeriyorsa, tırnak içine alınmalıdır (ör. `__operator_list__:\"İncelenecek\"`).",
   "globalSearch-instructions-notes-1": "Birden fazla operatör belirtilebilir.",
   "globalSearch-instructions-notes-2": "Benzer operatörler birbirleriyle *VEYA* ile birleştirilir.  Koşullardan herhangi biriyle eşleşen kartlar döndürülür.\n`__operator_list__:Available __operator_list__:Blocked` *Blocked* veya *Available* adlı herhangi bir listede bulunan kartları döndürür.",

@@ -1,4 +1,7 @@
 {
+  "operator-debug": "gukosora amakosa",
+  "predicate-selector": "igitora",
+  "predicate-projection": "ivyerekanwa",
   "globalSearch-instructions-description": "Ukurondera gushobora kubamwo abakoresha kugira gutomore ibisubizo. Abakoresha bagenwa mu kwandika izina ry'umukoresha n'agaciro bitandukanywa n'utudomo tubiri. Nk'akarorero, `list:Blocked` igabanya ukurondera ku makarata ari mu rutonde rwitwa *Blocked*. Iyo agaciro karimwo utwanya canke ibimenyetso bidasanzwe gategerezwa gushirwa hagati y'utwuguruzo (nk'akarorero `__operator_list__:\"To Review\"`).",
   "globalSearch-instructions-notes-1": "Abakoresha benshi bashobora kugenwa.",
   "globalSearch-instructions-notes-2": "Abakoresha basa bahuzwa na *CANKE*. Amakarata ahuye n'ikigenderwako ico ari co cose arasubizwa.\n`__operator_list__:Available __operator_list__:Blocked` isubiza amakarata ari mu rutonde urwo ari rwo rwose rwitwa *Blocked* canke *Available*.",

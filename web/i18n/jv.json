@@ -1,4 +1,7 @@
 {
+  "operator-debug": "telusur-cacat",
+  "predicate-selector": "pamilih",
+  "predicate-projection": "proyeksi-data",
   "globalSearch-instructions-description": "Panelusuran bisa ngemot operator kanggo nyaring asil. Operator ditulis nganggo jeneng operator lan nilai sing dipisah titik loro. Tuladhane, `list:Blocked` matesi panelusuran menyang kertu ing dhaptar kanthi jeneng *Blocked*. Yen nilai ngemot spasi utawa karakter khusus, kudu dikurung tandha petik (tuladhane `__operator_list__:\"To Review\"`).",
   "globalSearch-instructions-notes-1": "Sawetara operator bisa ditemtokake.",
   "globalSearch-instructions-notes-2": "Operator sing padha digabung nganggo *OR*. Kertu sing cocog karo salah siji syarat bakal ditampilake.\n`__operator_list__:Available __operator_list__:Blocked` nampilake kertu ing dhaptar kanthi jeneng *Blocked* utawa *Available*.",

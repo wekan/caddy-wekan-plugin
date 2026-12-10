@@ -1,4 +1,7 @@
 {
+  "operator-debug": "debugowanié",
+  "predicate-selector": "selektor",
+  "predicate-projection": "projekcjô",
   "globalSearch-instructions-description": "Szëkanié mòże miec òperatorë, żebë ùdokładnic wënik. Òperatorë pòdôwô sã przez wpisanié miona òperatora i wôrtnotë òddzélonëch dwùkrópkã. Na przëmiôr `list:Blocked` ògrańczi szëkanié do kôrtów w lësce z mionã *Blocked*. Jeżlë wôrtnota mô spacëje abò specjalné znaczi, mùszi bëc w cëdzësłowach (np. `__operator_list__:\"To Review\"`).",
   "globalSearch-instructions-notes-1": "Mòżna pòdac wiele òperatorów.",
   "globalSearch-instructions-notes-2": "Òperatorë tegò samégò ôrtu są sparłãczoné przez *OR*. Zwrócóné òstaną kôrtë pasowné do chòc jednegò warënkù.\n`__operator_list__:Available __operator_list__:Blocked` zwrócy kôrtë z dowòlny lëstë z mionã *Blocked* abò *Available*.",

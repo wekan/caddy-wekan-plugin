@@ -1,4 +1,7 @@
 {
+  "operator-debug": "utatuzi",
+  "predicate-selector": "kiteuzi",
+  "predicate-projection": "makadirio",
   "globalSearch-instructions-description": "Utafutaji unaweza kujumuisha waendeshaji ili kuboresha utafutaji.  Waendeshaji hubainishwa kwa kuandika jina la opereta na thamani iliyotenganishwa na koloni.  Kwa mfano, maelezo ya opereta ya `list:Blocked` yangewekea kikomo utafutaji kwa kadi zilizomo kwenye orodha iitwayo *Imezuiwa*.  Ikiwa thamani ina nafasi au vibambo maalum ni lazima iwekwe katika alama za nukuu (k.m. `__operator_list__:\"To Review\"`).",
   "globalSearch-instructions-notes-1": "Waendeshaji wengi wanaweza kubainishwa.",
   "globalSearch-instructions-notes-2": "Waendeshaji sawia wako *OR* pamoja.  Kadi zinazolingana na masharti yoyote zitarejeshwa.\n`__operator_list__:Available __operator_list__:Blocked` atarejesha kadi zilizo katika orodha yoyote inayoitwa *Imezuiwa* au *Inayopatikana*.",

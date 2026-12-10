@@ -1,4 +1,7 @@
 {
+  "operator-debug": "diagnosa",
+  "predicate-selector": "cernidëur",
+  "predicate-projection": "proiezion",
   "globalSearch-instructions-description": "La crides possa avëi operadëures per la fé plu fina.  I operadëures vën scric cun l inom dl operadëur y l valëur separei da doi ponc.  Per ejëmpl, l operadëur `list:Blocked` limitea la crida ala ciartes te na lista cun l inom *Blocked*.  Sce l valëur à spazi o caraters spezieles, muessel vester danter virgulëtes (p.ej. `__operator_list__:\"To Review\"`).",
   "globalSearch-instructions-notes-1": "L ie meso specifiché deplù operadours.",
   "globalSearch-instructions-notes-2": "I operadëures dl medem tip vën cumbinei cun *OR*.  Vën mustredes la ciartes che va bën cun una dla cundizions.\n`__operator_list__:Available __operator_list__:Blocked` dà la ciartes te uni lista cun l inom *Blocked* o *Available*.",

@@ -1,4 +1,7 @@
 {
+  "operator-debug": "otklanjanje_grešaka",
+  "predicate-selector": "selektor",
+  "predicate-projection": "projekcija",
   "globalSearch-instructions-description": "Pretrage mogu uključivati operatore radi preciznijeg pretraživanja. Operatori se navode pisanjem naziva operatora i vrijednosti razdvojenih dvotačkom. Na primjer, `list:Blocked` ograničava pretragu na kartice u listi naziva *Blocked*. Ako vrijednost sadrži razmake ili posebne znakove, mora biti u navodnicima (npr. `__operator_list__:\"To Review\"`).",
   "globalSearch-instructions-notes-1": "Možete navesti više operatora.",
   "globalSearch-instructions-notes-2": "Slični operatori povezuju se logičkim *ILI*. Vraćaju se kartice koje zadovoljavaju bilo koji uslov.\n`__operator_list__:Available __operator_list__:Blocked` vraća kartice iz bilo koje liste naziva *Blocked* ili *Available*.",

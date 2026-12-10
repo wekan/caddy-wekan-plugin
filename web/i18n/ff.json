@@ -1,4 +1,7 @@
 {
+  "operator-debug": "ƴeewndugol",
+  "predicate-selector": "cuɓirgal",
+  "predicate-projection": "jiytinol",
   "globalSearch-instructions-description": "Njiilaw ina waawi jogiide waɗe ngam ɓeydude laaɓugol. Waɗe kollirtee ko winndude innde waɗe e kiisol ceerndiraa e colon. Yeru, `list:Blocked` maa keer nuun karte gonɗe e doggol innde mum *Blocked*. So kiisol ngol jogii boowal walla alkule keeriɗe, ngol foti uddude e limle (yeru `__operator_list__:\"To Review\"`).",
   "globalSearch-instructions-notes-1": "Waɗe keewɗe mbaawi joopteede.",
   "globalSearch-instructions-notes-2": "Waɗe nannduɗe njokketee e *OR*. Karte jaaɗɗe e sarɗol kala maa ngartine.\n`__operator_list__:Available __operator_list__:Blocked` maa wartin karte gonɗe e doggol kala innde mum *Blocked* walla *Available*.",

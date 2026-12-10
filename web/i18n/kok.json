@@ -1,4 +1,7 @@
 {
+  "operator-debug": "चूकसोद",
+  "predicate-selector": "निवडपी",
+  "predicate-projection": "प्रक्षेपण",
   "globalSearch-instructions-description": "सोद नेमको करपाक ऑपरेटर वापरूं येतात. ऑपरेटर नांव आनी मूल्य द्विबिंदून वेगळें बरयतात. देखीक `list:Blocked` बरयल्यार *Blocked* नांवाच्या वळेरींतलींच कार्डां सोदतलीं. मूल्यांत सुवात वा खास वर्ण आसल्यार तें अवतरणांत दवरात (देखीक `__operator_list__:\"To Review\"`).",
   "globalSearch-instructions-notes-1": "जायते ऑपरेटर दिवंक मेळटात.",
   "globalSearch-instructions-notes-2": "सारके ऑपरेटर *OR* न जोडटात. खंयच्याय अटीक जुळपी कार्डां परत मेळटात.\n`__operator_list__:Available __operator_list__:Blocked` हें *Blocked* वा *Available* नांवाच्या खंयच्याय वळेरींतलीं कार्डां परत दितलें.",

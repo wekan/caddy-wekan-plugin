@@ -1,4 +1,7 @@
 {
+  "operator-debug": "peubeutôi",
+  "predicate-selector": "peumileh",
+  "predicate-projection": "proyeksi",
   "globalSearch-instructions-description": "Mita jeuet na operator keu peucok hasé mita. Operator geutuléh ngön nan operator ngön nilè nyang geupeuceurai lé titek dua. Umpama, operator `list:Blocked` bataih mita bak kad nyang na lam dapeuta nan *Blocked*. Meunyoe nilè na spasi atawa karakter khusus, beu geupeuduek lam tanda petik (umpama `__operator_list__:\"To Review\"`).",
   "globalSearch-instructions-notes-1": "Jeuet geubri le operator.",
   "globalSearch-instructions-notes-2": "Operator nyang saban geupeu-*OR*. Kad nyang cocok ngon barang saboh syarat geupeuwoe.\n`__operator_list__:Available __operator_list__:Blocked` peuwoe kad nyang na lam dapeuta nan *Blocked* atawa *Available*.",

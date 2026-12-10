@@ -1,4 +1,7 @@
 {
+  "operator-debug": "awakutu",
+  "predicate-selector": "pemilih",
+  "predicate-projection": "proyeksi",
   "globalSearch-instructions-description": "Pencarian dapat menyertakan operator untuk mempersempit pencarian.  Operator ditentukan dengan menuliskan nama operator dan nilai yang dipisahkan oleh titik dua.  Sebagai contoh, spesifikasi operator `list:Blocked` akan membatasi pencarian ke kartu yang berada dalam daftar bernama *Blocked*.  Jika nilai berisi spasi atau karakter khusus, nilai tersebut harus diapit tanda kutip (mis. `__operator_list__:\"To Review\"`).",
   "globalSearch-instructions-notes-1": "Beberapa operator dapat ditentukan.",
   "globalSearch-instructions-notes-2": "Operator yang serupa di-*OR*-kan bersama.  Kartu yang cocok dengan salah satu kondisi akan dikembalikan.\n`__operator_list__:Available __operator_list__:Blocked` akan mengembalikan kartu yang berada di daftar mana pun bernama *Blocked* atau *Available*.",

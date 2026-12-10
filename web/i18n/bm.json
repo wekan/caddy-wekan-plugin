@@ -1,4 +1,7 @@
 {
+  "operator-debug": "filiɲini",
+  "predicate-selector": "sugandila",
+  "predicate-projection": "ɲɛjira",
   "globalSearch-instructions-description": "Ɲininiw bɛ se ka kɛ ni kɛwalekɛlanw ye walasa ka ɲinini dantigɛ. Kɛwalekɛlan bɛ jira ni i ye a tɔgɔ ni hakɛ sɛbɛn, u faranfansilen don kolon fɛ. Misali, `list:Blocked` kɛwalekɛlan bɛ ɲinini dantigɛ karata minnu bɛ lisiti dɔ kɔnɔ min tɔgɔ ye *Blocked* ye. Ni yɔrɔlakolon walima taamasiyɛn kɛrɛnkɛrɛnnen bɛ hakɛ kɔnɔ, a ka kan ka datugu tɔgɔtaamasiyɛn na (misali `__operator_list__:\"To Review\"`).",
   "globalSearch-instructions-notes-1": "Kɛwalekɛlan caman bɛ se ka jira.",
   "globalSearch-instructions-notes-2": "Kɛwalekɛlan ɲɔgɔnnamaw bɛ fara ɲɔgɔn kan ni *OR* ye. Karata minnu bɛ bɛn cogoya dɔ la bɛ segin.\n`__operator_list__:Available __operator_list__:Blocked` bɛ karata minnu bɛ lisiti o lisiti kɔnɔ min tɔgɔ ye *Blocked* walima *Available* ye, olu segin.",

@@ -1,4 +1,7 @@
 {
+  "operator-debug": "sencimigo",
+  "predicate-selector": "elektilo",
+  "predicate-projection": "projekcio",
   "globalSearch-instructions-description": "Serĉoj povas enhavi operatorojn por rafini la serĉon.  Operatoroj estas indikataj skribante la nomon de la operatoro kaj la valoron apartigitajn per dupunkto.  Ekzemple, la operatora specifo `list:Blocked` limigus la serĉon al kartoj, kiuj troviĝas en listo nomata *Blocked*.  Se la valoro enhavas spacojn aŭ specialajn signojn, ĝi devas esti metita inter citilojn (ekz. `__operator_list__:\"To Review\"`).",
   "globalSearch-instructions-notes-1": "Pluraj operatoroj povas esti indikataj.",
   "globalSearch-instructions-notes-2": "Similaj operatoroj estas kunigataj per *AŬ*.  Kartoj kongruaj kun iu ajn el la kondiĉoj estos redonitaj.\n`__operator_list__:Available __operator_list__:Blocked` redonus kartojn troviĝantajn en iu ajn listo nomata *Blocked* aŭ *Available*.",

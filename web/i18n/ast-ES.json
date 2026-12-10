@@ -1,4 +1,7 @@
 {
+  "operator-debug": "depurar",
+  "predicate-selector": "seleicionador",
+  "predicate-projection": "proyección",
   "globalSearch-instructions-description": "Les busques pueden incluyir operadores pa precisar la busca. Los operadores especifíquense escribiendo el nome y el valor separaos por dos puntos. Por exemplu, `list:Blocked` llenda la busca a tarxetes nuna llista llamada *Blocked*. Si el valor contién espacios o caracteres especiales, tien de dir ente comines (por exemplu, `__operator_list__:\"To Review\"`).",
   "globalSearch-instructions-notes-1": "Puédense especificar dellos operadores.",
   "globalSearch-instructions-notes-2": "Los operadores asemeyaos combínense con *OR*. Devuélvense les tarxetes que coincidan con cualesquier condición.\n`__operator_list__:Available __operator_list__:Blocked` devuelve tarxetes en cualesquier llista llamada *Blocked* o *Available*.",

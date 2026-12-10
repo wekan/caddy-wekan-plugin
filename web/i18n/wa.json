@@ -1,4 +1,7 @@
 {
+  "operator-debug": "disbuguer",
+  "predicate-selector": "tchoezixheu",
+  "predicate-projection": "prôjeccion",
   "globalSearch-instructions-description": "Les cweraedjes polèt aveur des operateurs po-z afiner l' cweraedje. On dene les operateurs tot scrîjant leu no eyet leu valixhance separés pa deus ponts. Metans, `list:Blocked` limite li cweraedje ås cåtes dins ene djivêye lomêye *Blocked*. Si l' valixhance a des espåces ou des caracteres sipeciås, i fåt l' mete inte des wiyemets (metans `__operator_list__:\"To Review\"`).",
   "globalSearch-instructions-notes-1": "On pout dner pus d' on operateur.",
   "globalSearch-instructions-notes-2": "Les operateurs del minme sôre sont raloyîs avou *OR*. Les cåtes ki corespondèt a tot l' minme kéne condicion sont rindeus.\n`__operator_list__:Available __operator_list__:Blocked` rind les cåtes dins les djivêyes lomêyes *Blocked* ou *Available*.",

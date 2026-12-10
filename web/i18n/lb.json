@@ -1,4 +1,7 @@
 {
+  "operator-debug": "Debug",
+  "predicate-selector": "Auswiel",
+  "predicate-projection": "Projektion",
   "globalSearch-instructions-description": "Sichen kënnen Operatoren enthalen, fir d'Sich ze verfeineren. Operatore ginn ugi mam Numm vum Operator a sengem Wäert, getrennt duerch en Duebelpunkt. Zum Beispill géif d'Operatorangab `lëscht:Blockéiert` d'Sich op Kaarten an enger Lëscht mam Numm *Blockéiert* begrenzen. Wann de Wäert Espacen oder aner Spezialzeechen enthält, muss en an Ufroungszeechen stoen (z.B. `__operator_list__:\"Ze iwwerpréiwen\"`).",
   "globalSearch-instructions-notes-1": "Mehrere Operatoren kënnen angegeben ginn.",
   "globalSearch-instructions-notes-2": "Gleichartige Operatoren ginn Oder-verknüpft. Kaarten, fir déi eng Bedingung zutrifft, ginn ausgegeben.\n`__operator_list__:Disponibel __operator_list__:Blockiert` würde all Kaarten ausgeben, déi in irgendwelchen Lëschten mat den Namen *Disponibel* oder *Blockiert* stehen.",

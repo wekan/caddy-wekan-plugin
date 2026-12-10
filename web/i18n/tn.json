@@ -1,4 +1,7 @@
 {
+  "operator-debug": "diphoso",
+  "predicate-selector": "setlhophi",
+  "predicate-projection": "ponatshego",
   "globalSearch-instructions-description": "Dipatlisiso ka kgona include badiri go refine batla. Badiri di e tlhalositswe ka writing modiri leina le boleng kgaogantswe ka e colon. Go sekai, e modiri specification ya `lenaane:E thibetswe` would tekanyetso batla go dikarata seo di contained mo e lenaane named *E thibetswe*. Fa boleng e na le dibaka kgotsa special ditlhaka sona tshwanetse nna enclosed mo quotation marks (e.g. `__operator_list__:\"Go Review\"`).",
   "globalSearch-instructions-notes-1": "Multiple badiri ka nna e tlhalositswe.",
   "globalSearch-instructions-notes-2": "Similar badiri di *OR*ed together. Dikarata seo tshwantsha le fa e le efe ya conditions tla nna returned.\n`__operator_list__:E teng __operator_list__:E thibetswe` would return dikarata contained mo le fa e le efe lenaane named *E thibetswe* kgotsa *E teng*.",

@@ -1,4 +1,7 @@
 {
+  "operator-debug": "saili mea sese",
+  "predicate-selector": "filifiliga",
+  "predicate-projection": "faaaliga",
   "globalSearch-instructions-description": "E mafai ona aofia i sailiga ni faagaoioi e faamaoti ai le sailiga. E faailoa faagaoioi i le tusia o le igoa ma le tau o le faagaoioi ua tuueseese i se kolona. Mo se faataitaiga, o le faamatalaga o le faagaoioi `list:Blocked` e faatapulaa le sailiga i pepa o loo i se lisi e igoa *Blocked*. Afai e iai avanoa po o mataitusi faapitoa i le tau, e tatau ona siomia i faailoga sii (faataitaiga `__operator_list__:\"To Review\"`).",
   "globalSearch-instructions-notes-1": "E mafai ona faamaoti ni faagaoioi se tele.",
   "globalSearch-instructions-notes-2": "O faagaoioi tutusa e tuufaatasia i le *OR*. E toe faafoi pepa e fetaui ma soo se tuutuuga.\n`__operator_list__:Available __operator_list__:Blocked` e toe faafoi pepa o loo i soo se lisi e igoa *Blocked* po o *Available*.",

@@ -1,4 +1,7 @@
 {
+  "operator-debug": "depanaj",
+  "predicate-selector": "selektè",
+  "predicate-projection": "pwojeksyon",
   "globalSearch-instructions-description": "Rechèch yo ka gen operatè pou presize rechèch la. Ou defini yon operatè lè ou ekri non operatè a ak valè a, separe ak de pwen. Pa egzanp, `list:Blocked` ta limite rechèch la ak kat ki nan yon lis ki rele *Blocked*. Si valè a gen espas oswa karaktè espesyal, mete li ant gimè (pa egzanp `__operator_list__:\"To Review\"`).",
   "globalSearch-instructions-notes-1": "Ou ka presize plizyè operatè.",
   "globalSearch-instructions-notes-2": "Operatè ki sanble yo konbine avèk *OR*. Kat ki koresponn ak nenpòt kondisyon ap retounen.\n`__operator_list__:Available __operator_list__:Blocked` ta retounen kat ki nan nenpòt lis ki rele *Blocked* oswa *Available*.",

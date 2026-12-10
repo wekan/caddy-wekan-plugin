@@ -1,4 +1,7 @@
 {
+  "operator-debug": "balaa-koyiyo",
+  "predicate-selector": "doorissiyaagaa",
+  "predicate-projection": "bessiyoogaa",
   "globalSearch-instructions-description": "Koyiyoogaa loo'issanaw koyiyoogee oottiyaabata oykkana danddayees. Oottiyaabati oottiyaabaa sunttaanne wagaa (:) malaatan shaakkidi xaafiyoogan erissettoosona. Leemisuwas, `list:Blocked` giya oottiyaabay *Blocked* giya sunttay de'iya mazgabaa giddon de'iya kaardiyaatussi xalla koyees. Wagay mela bessaa woykko dumma malaatata oykkikko, qofaa malaatatu giddon wottettana koshshees (leemisuwas `__operator_list__:\"To Review\"`).",
   "globalSearch-instructions-notes-1": "Daro oottiyaabati erissettana danddayoosona.",
   "globalSearch-instructions-notes-2": "Issi mala oottiyaabati *WOYKKO* gididi gaittettoosona. Hanotatuppe issuwaara gaittiya kaardiyaati simmettoosona.\n`__operator_list__:Available __operator_list__:Blocked` *Blocked* woykko *Available* giya sunttay de'iya ay mazgabaa giddon de'iya kaardiyaata simmissees.",

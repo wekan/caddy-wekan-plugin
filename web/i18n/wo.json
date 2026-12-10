@@ -1,4 +1,7 @@
 {
+  "operator-debug": "débogage",
+  "predicate-selector": "Selector",
+  "predicate-projection": "woneef",
   "globalSearch-instructions-description": "Seet man na am ay operatër ngir gën a tànn li ñuy seet. Ñuy wax operatër bi ci bind turam ak dayo bi, séddale leen ak ñaari tomb (:). Ci misaal, `list:Blocked` dina yam seet bi ci karta yi nekk ci limu bu tudd *Blocked*. Bu dayo bi am ay diggante walla ay araf yu wuute, war nga ko wër ak ñaari màndarga wax (ci misaal `__operator_list__:\"To Review\"`).",
   "globalSearch-instructions-notes-1": "Man nga wax ay operatër yu bari.",
   "globalSearch-instructions-notes-2": "Operatër yi niroo dañuy boole ak *OR* (walla). Dinañu wone karta yi dëppoo ak benn ci sart yi.\n`__operator_list__:Available __operator_list__:Blocked` dina wone karta yi nekk ci limu bu tudd *Blocked* walla *Available*.",

@@ -1,4 +1,7 @@
 {
+  "operator-debug": "çewtîdîtin",
+  "predicate-selector": "hilbijêr",
+  "predicate-projection": "pêşandan",
   "globalSearch-instructions-description": "Lêgerîn dikare operatoran ji bo hûrkirinê bigire. Operator bi nivîsandina nav û nirxê operatorê ku bi du xal veqetandî ne tên diyarkirin. Mînak, `list:Blocked` lêgerînê bi kartên di lîsteya bi navê *Blocked* de sînordar dike. Heke nirx valahî an karakterên taybet dihewîne divê di nav nîşanên gotinê de be (mînak `__operator_list__:\"To Review\"`).",
   "globalSearch-instructions-notes-1": "Gelek operator dikarin bên diyarkirin.",
   "globalSearch-instructions-notes-2": "Operatorên heman cureyî bi *OR* re tên girêdan. Kartên ku bi yek ji mercan re li hev tên tên vegerandin.\n`__operator_list__:Available __operator_list__:Blocked` kartên di her lîsteya bi navê *Blocked* an *Available* de vedigerîne.",

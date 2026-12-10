@@ -1,4 +1,7 @@
 {
+  "operator-debug": "ontfout",
+  "predicate-selector": "keurder",
+  "predicate-projection": "projeksie",
   "globalSearch-instructions-description": "Soektogte kan operateurs insluit om die soektog te verfyn.  Operateurs word gespesifiseer deur die operateur se naam en waarde te skryf, geskei deur 'n dubbelpunt.  Byvoorbeeld, 'n operateurspesifikasie van `list:Blocked` sal die soektog beperk tot kaarte wat vervat is in 'n lys genaamd *Geblokkeer*.  As die waarde spasies of spesiale karakters bevat, moet dit tussen aanhalingstekens ingesluit word (bv. `__operator_list__:\"To Review\"`).",
   "globalSearch-instructions-notes-1": "Veelvuldige operateurs kan gespesifiseer word.",
   "globalSearch-instructions-notes-2": "Soortgelyke operateurs word saam *OF* saamgestel.  Kaarte wat by enige van die voorwaardes pas, sal teruggestuur word.\n`__operator_list__:Available __operator_list__:Blocked` sal kaarte terugstuur wat vervat is in enige lys genaamd *Geblokkeer* of *Beskikbaar*.",

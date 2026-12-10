@@ -1,4 +1,7 @@
 {
+  "operator-debug": "दोषनिवारण",
+  "predicate-selector": "निवडक",
+  "predicate-projection": "प्रक्षेपण",
   "globalSearch-instructions-description": "शोध अधिक नेमका करण्यासाठी ऑपरेटर समाविष्ट करता येतात. ऑपरेटरचे नाव आणि मूल्य कोलनने विभक्त लिहून ऑपरेटर निर्दिष्ट करतात. उदाहरणार्थ `list:Blocked` हे शोध *Blocked* नावाच्या यादीतील कार्डांपुरते मर्यादित करेल. मूल्यात जागा किंवा विशेष वर्ण असल्यास ते अवतरणचिन्हांत बंद करावे (उदा. `__operator_list__:\"To Review\"`).",
   "globalSearch-instructions-notes-1": "एकाधिक ऑपरेटर निर्दिष्ट करता येतात.",
   "globalSearch-instructions-notes-2": "समान ऑपरेटर *OR* ने जोडले जातात. कोणत्याही अटीशी जुळणारी कार्डे परत केली जातात.\n`__operator_list__:Available __operator_list__:Blocked` हे *Blocked* किंवा *Available* नावाच्या कोणत्याही यादीतील कार्डे परत करेल.",

@@ -1,4 +1,7 @@
 {
+  "operator-debug": "depurar",
+  "predicate-selector": "selector",
+  "predicate-projection": "projecció",
   "globalSearch-instructions-description": "Las recèrcas pòdon inclure d’operadors per precisar los resultats. Los operadors se definisson en escrivent lor nom e lor valor separats per dos ponches. Per exemple, `list:Blocked` limita la recèrca a las cartas contengudas dins una lista nomenada *Blocked*. Se la valor conten d’espacis o de caractèrs especials, deu èsser entre verguetas (per exemple, `__operator_list__:\"To Review\"`).",
   "globalSearch-instructions-notes-1": "Se pòdon especificar mantun operador.",
   "globalSearch-instructions-notes-2": "Los operadors semblables son combinats amb *OR* (O). Las cartas que correspondon a una de las condicions son retornadas.\n`__operator_list__:Available __operator_list__:Blocked` retorna las cartas contengudas dins una lista nomenada *Blocked* o *Available*.",

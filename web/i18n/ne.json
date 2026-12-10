@@ -1,4 +1,7 @@
 {
+  "operator-debug": "डिबग",
+  "predicate-selector": "चयनकर्ता",
+  "predicate-projection": "प्रक्षेपण",
   "globalSearch-instructions-description": "खोजलाई परिष्कृत गर्न अपरेटरहरू समावेश गर्न सकिन्छ। अपरेटरको नाम र मानलाई कोलोनले छुट्याएर लेखिन्छ। उदाहरणका लागि `list:Blocked` ले *Blocked* नामको सूचीमा भएका कार्डमा खोज सीमित गर्छ। मानमा खाली ठाउँ वा विशेष वर्ण भए उद्धरण चिन्हभित्र राख्नुपर्छ (जस्तै `__operator_list__:\"To Review\"`)।",
   "globalSearch-instructions-notes-1": "धेरै अपरेटर तोक्न सकिन्छ।",
   "globalSearch-instructions-notes-2": "उस्तै अपरेटरहरू *OR* द्वारा जोडिन्छन्। कुनै पनि सर्त मिल्ने कार्ड फर्काइन्छन्।\n`__operator_list__:Available __operator_list__:Blocked` ले *Blocked* वा *Available* नामका कुनै सूचीमा भएका कार्ड फर्काउँछ।",

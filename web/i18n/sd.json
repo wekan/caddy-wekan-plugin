@@ -1,4 +1,7 @@
 {
+  "operator-debug": "نقص جاچ",
+  "predicate-selector": "چونڊيندڙ",
+  "predicate-projection": "پروجيڪشن",
   "globalSearch-instructions-description": "ڳولا کي وڌيڪ درست ڪرڻ لاءِ ان ۾ عملگر شامل ڪري سگهجن ٿا. عملگر جو نالو ۽ قدر ڪولن سان ڌار ڪري لکيا وڃن ٿا. مثال طور، `list:Blocked` ڳولا کي *Blocked* نالي فهرست ۾ موجود ڪارڊن تائين محدود ڪندو. جيڪڏهن قدر ۾ وٿيون يا خاص اکر هجن ته ان کي واڪ جي نشانين ۾ رکڻ ضروري آهي (مثال `__operator_list__:\"To Review\"`).",
   "globalSearch-instructions-notes-1": "هڪ کان وڌيڪ عملگر ڏئي سگهجن ٿا.",
   "globalSearch-instructions-notes-2": "هڪجهڙا عملگر *OR* سان گڏ ڪيا وڃن ٿا. ڪنهن به شرط سان ملندڙ ڪارڊ موٽايا ويندا.\n`__operator_list__:Available __operator_list__:Blocked`، *Blocked* يا *Available* نالي ڪنهن به فهرست ۾ موجود ڪارڊ موٽائيندو.",

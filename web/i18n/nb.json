@@ -1,4 +1,7 @@
 {
+  "operator-debug": "feilsøk",
+  "predicate-selector": "utvelger",
+  "predicate-projection": "projeksjon",
   "globalSearch-instructions-description": "Søk kan inkludere operatorer for å avgrense søket. Operatoren spesifiseres ved å skrive operatorens navn og verdi, atskilt med et kolon. For eksempel vil en spesifisering av operatoren `liste:Blokkert' begrense søket til Kort som er inkludert i en liste med navnet \"Blokkert\". Hvis verdien inneholder mellomrom eller spesialtegn, må den være spesifisert i anførselstegn (f.eks. `__operator_list__:\"To Review\"`).",
   "globalSearch-instructions-notes-1": "Flere operatorer kan angis.",
   "globalSearch-instructions-notes-2": "Like operatorer er knyttet sammen med \"ELLER\".  Kort som samsvarer med noen av de angitte kriteriene vil returneres.\n`__operator_list__:Tilgjengelig __operator_list__:Blokkert` vil returnere Kort som inneholder lister med navnet \"Blokkert\" eller \"Tilgjengelig\".",

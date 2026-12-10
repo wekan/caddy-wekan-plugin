@@ -1,4 +1,7 @@
 {
+  "operator-debug": "depurar",
+  "predicate-selector": "seleccionador",
+  "predicate-projection": "proxección",
   "globalSearch-instructions-description": "As procuras poden incluír operadores para afinar a procura. Os operadores indícanse escribindo o nome do operador e o valor separados por dous puntos. Por exemplo, unha especificación de operador `list:Blocked` limitaría a procura ás tarxetas contidas nunha lista chamada *Blocked*. Se o valor contén espazos ou caracteres especiais, debe ir entre comiñas (p. ex. `__operator_list__:\"To Review\"`).",
   "globalSearch-instructions-notes-1": "Pódense indicar varios operadores.",
   "globalSearch-instructions-notes-2": "Os operadores semellantes únense con *OU*. Devolveranse as tarxetas que cumpran calquera das condicións.\n`__operator_list__:Available __operator_list__:Blocked` devolvería as tarxetas contidas en calquera lista chamada *Blocked* ou *Available*.",

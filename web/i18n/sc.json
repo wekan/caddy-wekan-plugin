@@ -1,4 +1,7 @@
 {
+  "operator-debug": "diagnòstica",
+  "predicate-selector": "seletore",
+  "predicate-projection": "projetzione",
   "globalSearch-instructions-description": "Sas chircas podent incluire operadores pro afinare sa chirca.  Sos operadores si sinnalant iscriende su nùmene de s'operadore e su valore separados dae sos duos puntos.  Pro esempru, un'operadore `list:Blocked` limitat sa chirca a sas cartas chi sunt in una lista mutida *Blocked*.  Si su valore cuntenet ispàtzios o caràteres ispetziales, depet èssere postu intre virgulitas (pro esempru `__operator_list__:\"De revisionare\"`).",
   "globalSearch-instructions-notes-1": "Si podent indicare prus operadores.",
   "globalSearch-instructions-notes-2": "Sos operadores chi si assimìgiant sunt cumbinados cun *OR*.  Benint torradas sas cartas chi currispondent a una cale si siat de sas cunditziones.\n`__operator_list__:Available __operator_list__:Blocked` torrat sas cartas chi sunt in cale si siat lista mutida *Blocked* o *Available*.",

@@ -1,4 +1,7 @@
 {
+  "operator-debug": "调试",
+  "predicate-selector": "选择器",
+  "predicate-projection": "预测",
   "globalSearch-instructions-description": "搜索可以包括用于细化搜索的运算符。 运算符是通过编写以冒号分隔的运算符名称和值来指定的。 例如，`list:Blocked` 的运算符规范会将搜索限制为包含在名为 *Blocked* 的列表中的卡片。 如果值包含空格或特殊字符，则必须用引号括起来（例如`__operator_list__:\"To Review\"`）。",
   "globalSearch-instructions-notes-1": "多操作者需要预先指定。",
   "globalSearch-instructions-notes-2": "相同的运算符之间以 *或* 连接。满足任一条件的卡片都会被返回。\n`__operator_list__:Available __operator_list__:Blocked` 将返回位于任何名为 *Blocked* 或 *Available* 的列表中的卡片。",

@@ -1,4 +1,7 @@
 {
+  "operator-debug": "nyahpepijat",
+  "predicate-selector": "pemilih",
+  "predicate-projection": "unjuran",
   "globalSearch-instructions-description": "Carian boleh merangkumi operator untuk memperhalusi carian.  Operator ditentukan dengan menulis nama operator dan nilai yang dipisahkan oleh titik bertindih.  Sebagai contoh, spesifikasi operator `list:Blocked` akan mengehadkan carian kepada kad yang terkandung dalam senarai bernama *Blocked*.  Jika nilai mengandungi ruang atau aksara khas, ia mesti disertakan dalam tanda petikan (cth. `__operator_list__:\"To Review\"`).",
   "globalSearch-instructions-notes-1": "Berbilang operator boleh ditentukan.",
   "globalSearch-instructions-notes-2": "Operator yang serupa digabungkan dengan *OR*.  Kad yang sepadan dengan mana-mana syarat akan dikembalikan.\n`__operator_list__:Available __operator_list__:Blocked` akan mengembalikan kad yang terkandung dalam mana-mana senarai bernama *Blocked* atau *Available*.",

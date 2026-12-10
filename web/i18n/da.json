@@ -1,4 +1,7 @@
 {
+  "operator-debug": "fejlsøg",
+  "predicate-selector": "vælger",
+  "predicate-projection": "projektion",
   "globalSearch-instructions-description": "Søgninger kan indeholde operatorer for at forfine søgningen. Operatorer angives ved at skrive operatorens navn og værdi adskilt af et kolon. For eksempel vil operatorangivelsen `list:Blocked` begrænse søgningen til kort, der ligger i en liste med navnet *Blocked*. Hvis værdien indeholder mellemrum eller specialtegn, skal den omsluttes af anførselstegn (f.eks. `__operator_list__:\"To Review\"`).",
   "globalSearch-instructions-notes-1": "Der kan angives flere operatorer.",
   "globalSearch-instructions-notes-2": "Ens operatorer kombineres med *ELLER*. Kort, der matcher en hvilken som helst af betingelserne, returneres.\n`__operator_list__:Available __operator_list__:Blocked` returnerer kort i enhver liste med navnet *Blocked* eller *Available*.",

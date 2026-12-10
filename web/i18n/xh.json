@@ -1,4 +1,7 @@
 {
+  "operator-debug": "ukulungisa ingxaki",
+  "predicate-selector": "umkhethi",
+  "predicate-projection": "uqikelelo",
   "globalSearch-instructions-description": "Uphendlo lungabandakanya abaqhubi ukucokisa uphendlo.  Abasebenzisi bachazwa ngokubhala igama lomsebenzisi kunye nexabiso elahlulwe yikholoni.  Umzekelo, iinkcukacha zomsebenzisi we- `list:Blocked` zinganciphisa uphendlo lwamakhadi aqulethwe kuluhlu olubizwa ngokuba *Ivaliwe*.  Ukuba ixabiso liqulathe izithuba okanye oonobumba abakhethekileyo kufuneka lifakwe kumanqaku okucaphula (umz. `__operator_list__:\"To Review\"`).",
   "globalSearch-instructions-notes-1": "Abasebenzisi abaninzi banokuchazwa.",
   "globalSearch-instructions-notes-2": "Abasebenzisi abafanayo bafakwe *OKANYE* kunye.  Amakhadi ahambelana nayo nayiphi na imiqathango aya kubuyiselwa.\n`__operator_list__:Available __operator_list__:Blocked` angabuyisela amakhadi aqulethwe kulo naluphi na uluhlu olunegama elithi *Ovaliweyo* okanye *Iyafumaneka*.",

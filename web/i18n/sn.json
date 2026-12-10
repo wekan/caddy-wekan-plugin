@@ -1,4 +1,7 @@
 {
+  "operator-debug": "ongorora-zvikanganiso",
+  "predicate-selector": "chisarudzi",
+  "predicate-projection": "kusarudza-minda",
   "globalSearch-instructions-description": "Kutsvaga kunogona kusanganisira maoperator kuti kuve kwakananga. Maoperator anotaurwa nekunyora zita reoperator nekukosha zvakaparadzaniswa nekoroni. Semuenzaniso, operator `list:Blocked` inoganhura kutsvaga kumakadhi ari murondedzero ine zita rinonzi *Blocked*. Kana kukosha kuine nzvimbo kana mavara akasiyana, kunofanira kuiswa mumakotesheni (semuenzaniso `__operator_list__:\"To Review\"`).",
   "globalSearch-instructions-notes-1": "Maoperator akawanda anogona kutaurwa.",
   "globalSearch-instructions-notes-2": "Maoperator akafanana anobatanidzwa ne *OR*.  Makadhi anoenderana nechero chimwe chezvinodiwa anodzoserwa.\n`__operator_list__:Available __operator_list__:Blocked` yaizodzosa makadhi ari murondedzero ipi neipi ine zita rinonzi *Blocked* kana *Available*.",

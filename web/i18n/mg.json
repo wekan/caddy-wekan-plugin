@@ -1,4 +1,7 @@
 {
+  "operator-debug": "famantarana lesoka",
+  "predicate-selector": "mpisafidy",
+  "predicate-projection": "fampisehoana",
   "globalSearch-instructions-description": "Afaka mampiditra mpikirakira ny fikarohana hanatsarana ny valiny. Faritana amin'ny fanoratana ny anaran'ny mpikirakira sy ny sanda sarahan-teboka roa ny mpikirakira. Ohatra, ny `list:Blocked` dia mametra ny fikarohana amin'ny karatra ao amin'ny lisitra mitondra ny anarana *Blocked*. Raha misy elanelana na tarehintsoratra manokana ny sanda dia tsy maintsy fonosina amin'ny faingo (ohatra `__operator_list__:\"To Review\"`).",
   "globalSearch-instructions-notes-1": "Azo faritana ny mpikirakira maro.",
   "globalSearch-instructions-notes-2": "Ampifandraisina amin'ny *OR* ny mpikirakira mitovy. Haverina ny karatra mifanaraka amin'ny iray amin'ireo fepetra.\n`__operator_list__:Available __operator_list__:Blocked` dia mamerina karatra ao amin'ny lisitra mitondra ny anarana *Blocked* na *Available*.",

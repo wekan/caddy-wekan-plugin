@@ -1,4 +1,7 @@
 {
+  "operator-debug": "اشکال",
+  "predicate-selector": "ټاکونکی",
+  "predicate-projection": "پروجيکشن",
   "globalSearch-instructions-description": "لټونونه د لټون د کره کولو لپاره عملګرونه لرلی شي. عملګر د عملګر نوم او ارزښت په ليکلو ټاکل کېږي چې په دونقطو بېل وي. د بېلګې په توګه، د عملګر `list:Blocked` ټاکنه به لټون هغو کارتونو ته محدود کړي چې د *Blocked* په نوم لړليک کې وي. که ارزښت تشې يا ځانګړي توري ولري، بايد د نقل نښانو ترمنځ راشي (لکه `__operator_list__:\"To Review\"`).",
   "globalSearch-instructions-notes-1": "ډېر عملګرونه ټاکل کېدای شي.",
   "globalSearch-instructions-notes-2": "ورته عملګرونه په *OR* سره يوځای کېږي. هغه کارتونه بېرته راځي چې له هر شرط سره سمون ولري.\n`__operator_list__:Available __operator_list__:Blocked` به هغه کارتونه راوړي چې د *Blocked* يا *Available* په نوم هر لړليک کې وي.",

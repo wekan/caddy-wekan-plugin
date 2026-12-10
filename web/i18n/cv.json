@@ -1,4 +1,7 @@
 {
+  "operator-debug": "йӑнӑш шыравӗ",
+  "predicate-selector": "суйлагӑч",
+  "predicate-projection": "проекци",
   "globalSearch-instructions-description": "Шырава тӗрӗслетме операторсем хушма пулать. Оператора оператор ячӗпе пахалӑхне икӗ пӑнчӑпа уйӑрса ҫыраҫҫӗ. Сӑмахран, `list:Blocked` операторӗ шыравӗ *Blocked* ятлӑ списокри карточкӑсемпе ҫеҫ чикленет. Пахалӑхра пушӑ вырӑн е уйрӑм паллӑсем пулсан, ӑна кавычкӑна хупламалла (сӑмахран, `__operator_list__:\"To Review\"`).",
   "globalSearch-instructions-notes-1": "Темиҫе оператор палӑртма пулать.",
   "globalSearch-instructions-notes-2": "Пӗр пек операторсене *Е* тесе пӗрлештереҫҫӗ. Условисенчен пӗринпе те килӗшекен карточкӑсем таврӑнаҫҫӗ.\n`__operator_list__:Available __operator_list__:Blocked` *Blocked* е *Available* ятлӑ списоксенчи карточкӑсене тавӑрать.",

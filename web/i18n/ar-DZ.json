@@ -1,4 +1,7 @@
 {
+  "operator-debug": "تصحيح",
+  "predicate-selector": "محدد",
+  "predicate-projection": "إسقاط",
   "globalSearch-instructions-description": "يمكن أن تتضمن عمليات البحث عوامل لتحسين البحث. تُحدَّد العوامل بكتابة اسم العامل وقيمته مفصولين بنقطتين. على سبيل المثال، تحديد العامل `list:Blocked` يقصر البحث على البطاقات الموجودة في قائمة باسم *Blocked*. إذا كانت القيمة تحتوي على مسافات أو أحرف خاصة فيجب وضعها بين علامتي اقتباس (مثال: `__operator_list__:\"To Review\"`).",
   "globalSearch-instructions-notes-1": "يمكن تحديد عدة عوامل.",
   "globalSearch-instructions-notes-2": "تُدمج العوامل المتشابهة بعلاقة *أو*. تُعاد البطاقات التي تطابق أياً من الشروط.\n`__operator_list__:Available __operator_list__:Blocked` سيعيد البطاقات الموجودة في أي قائمة باسم *Blocked* أو *Available*.",

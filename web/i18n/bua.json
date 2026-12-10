@@ -1,4 +1,7 @@
 {
+  "operator-debug": "алдуу бэдэрэлгэ",
+  "predicate-selector": "шэлэгшэ",
+  "predicate-projection": "харуулга",
   "globalSearch-instructions-description": "Бэдэрэлгые наринаар тохируулхын тула операторнууд хэрэглэжэ болоно. Операторой нэрэ ба утгые хоёр сэгээр илгажа бэшэнэ. Жэшээнь, `list:Blocked` оператор гансал *Blocked* нэрэтэй жагсаалтадахи картануудые бэдэрнэ. Утга зай гү, али тусхай тэмдэгтэй һаа хашалтада оруулагдаха ёһотой (жэшээнь `__operator_list__:\"To Review\"`).",
   "globalSearch-instructions-notes-1": "Олон оператор заажа болоно.",
   "globalSearch-instructions-notes-2": "Адли операторнууд *OR*-оор нэгэдэнэ. Ямар нэгэ нүхэсэлтэй таараһан картанууд бусаха.\n`__operator_list__:Available __operator_list__:Blocked` нь *Blocked* гү, али *Available* нэрэтэй ямаршье жагсаалтадахи картануудые бусаха.",

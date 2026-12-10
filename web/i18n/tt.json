@@ -1,4 +1,7 @@
 {
+  "operator-debug": "төзәтү",
+  "predicate-selector": "сайлагыч",
+  "predicate-projection": "проекция",
   "globalSearch-instructions-description": "Эзләүне төгәлләштерү өчен операторлар кулланырга мөмкин. Операторның исеме һәм кыйммәте ике нокта белән аерып языла. Мәсәлән, `list:Blocked` эзләүне *Blocked* исемле исемлектәге карточкалар белән чикли. Кыйммәттә бушлыклар яки махсус символлар булса, аны куштырнакларга алырга кирәк (мәсәлән, `__operator_list__:\"To Review\"`).",
   "globalSearch-instructions-notes-1": "Берничә оператор күрсәтергә мөмкин.",
   "globalSearch-instructions-notes-2": "Бер үк төрдәге операторлар *ЯКИ* шарты белән берләштерелә. Шартларның теләсә кайсысына туры килгән карточкалар кайтарыла.\n`__operator_list__:Available __operator_list__:Blocked` *Blocked* яки *Available* исемле теләсә кайсы исемлектәге карточкаларны кайтара.",

@@ -1,4 +1,7 @@
 {
+  "operator-debug": "გამართვა",
+  "predicate-selector": "ამომრჩევი",
+  "predicate-projection": "პროექცია",
   "globalSearch-instructions-description": "ძებნაში შეიძლება ოპერატორების გამოყენება შედეგის დასაზუსტებლად. ოპერატორი იწერება სახელით და მნიშვნელობით, ორწერტილით გამოყოფილი. მაგალითად `list:Blocked` ძებნას შემოსაზღვრავს იმ ბარათებით, რომლებიც *Blocked* სახელის სიაშია. თუ მნიშვნელობა შეიცავს ჰარეს ან სპეციალურ სიმბოლოებს, ბრჭყალებში უნდა ჩაისვას (მაგ. `__operator_list__:\"To Review\"`).",
   "globalSearch-instructions-notes-1": "შეიძლება რამდენიმე ოპერატორის მითითება.",
   "globalSearch-instructions-notes-2": "ერთნაირი ოპერატორები *OR*-ით ერთიანდება. დაბრუნდება ბარათები, რომლებიც რომელიმე პირობას აკმაყოფილებს.\n`__operator_list__:Available __operator_list__:Blocked` დააბრუნებს ბარათებს ნებისმიერი სიიდან სახელით *Blocked* ან *Available*.",

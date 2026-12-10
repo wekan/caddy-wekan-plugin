@@ -1,4 +1,7 @@
 {
+  "operator-debug": "налагодження",
+  "predicate-selector": "селектор",
+  "predicate-projection": "проекція",
   "globalSearch-instructions-description": "Пошук може містити оператори для уточнення результатів. Назву оператора та значення розділяють двокрапкою. Наприклад, `list:Blocked` обмежує пошук картками зі списку *Blocked*. Значення з пробілами або спеціальними символами беруть у лапки (наприклад, `__operator_list__:\"To Review\"`).",
   "globalSearch-instructions-notes-1": "Можна вказати кілька операторів.",
   "globalSearch-instructions-notes-2": "Подібні оператори поєднуються через *OR*. Повертаються картки, що відповідають будь-якій умові.\n`__operator_list__:Available __operator_list__:Blocked` повертає картки зі списку *Blocked* або *Available*.",

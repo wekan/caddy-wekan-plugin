@@ -1,4 +1,7 @@
 {
+  "operator-debug": "depurar",
+  "predicate-selector": "selector di predicado",
+  "predicate-projection": "proyecshon",
   "globalSearch-instructions-description": "Se pueden usar operadores pa refinar e búskeda. E operadores se espesifican escribiendo e nòmber di e operador i su balor separado pa dos puntos. Pa ehemplo, espesificar `lista:Blokeada` limitaría e búskeda na karchinan ku conengan un lista yamada *Blokeada*. Si e balor contiene espasios òf caracteres espesiales, mester escribirse entre comiyas (pa ehemplo: `__operator_list__:\"To Rebiew\"`).",
   "globalSearch-instructions-notes-1": "Se pueden espesificar múltiples operadores.",
   "globalSearch-instructions-notes-2": "Múltiples condishonnan di operadores paresidos se tratan internamente ku e operador lógico OR. Ta desir, e búskeda debolberá e karchinan ku coinsidan ku alguna di e condishonnan:\n`__operator_list__:Disponible __operator_list__:Blokeada` debolberá karchinan contenidas den cualkier lista nombrada *Blokeada* òf *Disponible*.",

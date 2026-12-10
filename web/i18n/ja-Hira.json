@@ -1,4 +1,7 @@
 {
+  "operator-debug": "デバッグ",
+  "predicate-selector": "選択者",
+  "predicate-projection": "投影",
   "globalSearch-instructions-description": "検索は演算子を含めた絞り込みが可能です。演算子は、演算子の名前と値を半角コロンで区切った記述で指定します。例えば、`リスト:対応不可`と指定すると、*対応不可*という名前のリストに含まれるカードという制約で検索します。値にスペースや特殊文字が含まれる場合は引用符で囲む必要があります（例：`__operator_list__:\"レビュー 本日中\"`）。",
   "globalSearch-instructions-notes-1": "複数の演算子を指定できます。",
   "globalSearch-instructions-notes-2": "同じ演算子はOR条件になります。複数の条件のいずれかに一致したカードが検索されます。`__operator_list__:有効 __operator_list__:対応不要` の場合、リスト名が *有効* または *対応不要* のカードが検索されます。",

@@ -1,4 +1,7 @@
 {
+  "operator-debug": "jekem",
+  "predicate-selector": "selekta",
+  "predicate-projection": "projeksen",
   "globalSearch-instructions-description": "Taem yu lukaotem, yu save yusum ol opereta blong mekem lukaotem i stret moa. Yu raetem nem blong opereta mo valiu, we wan kolon i seraotem. Eksampol, opereta `lis:Blocked` bae i lukaotem ol kad we oli stap insaed long wan lis we nem blong hem *Blocked* nomo. Sapos valiu i gat spes o spesel leta, hem i mas stap insaed long ol mak blong kotem (olsem `__operator_list__:\"To Review\"`).",
   "globalSearch-instructions-notes-1": "Yu save raetem plante opereta.",
   "globalSearch-instructions-notes-2": "Ol opereta we oli sem oli joen wetem *OR*. Ol kad we oli stret wetem eni long ol kondisen bae oli kamaot.\n`__operator_list__:Available __operator_list__:Blocked` bae i soemaot ol kad we oli stap insaed long eni lis we nem blong hem *Blocked* o *Available*.",

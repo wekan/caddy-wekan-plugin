@@ -1,4 +1,7 @@
 {
+  "operator-debug": "ukuhlola-iphutha",
+  "predicate-selector": "isikhethi",
+  "predicate-projection": "ukuboniswa",
   "globalSearch-instructions-description": "Ukusesha kungafaka izisebenzisi ukuze kucoliswe ukusesha. Izisebenzisi zichazwa ngokubhala ibizo lesisebenzisi lenani kuhlukaniswe yikholoni. Isibonelo, incazelo yesisebenzisi ethi `list:Blocked` inganciphisa ukusesha kube ngamakhadi asohlwini olubizwa *Blocked*. Nxa inani lilezikhala loba izimpawu ezikhethekileyo kumele lifakwe phakathi kwezimpawu zokucaphuna (isib. `__operator_list__:\"To Review\"`).",
   "globalSearch-instructions-notes-1": "Kungachazwa izisebenzisi ezinengi.",
   "globalSearch-instructions-notes-2": "Izisebenzisi ezifanayo zihlanganiswa ngo-*OR*. Amakhadi amadanisa loba yisiphi isimo ayabuyiselwa.\n`__operator_list__:Available __operator_list__:Blocked` ingabuyisela amakhadi akuloba yiluphi uluhlu olubizwa *Blocked* loba *Available*.",

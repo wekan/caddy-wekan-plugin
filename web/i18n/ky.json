@@ -1,4 +1,7 @@
 {
+  "operator-debug": "мүчүлүштүк",
+  "predicate-selector": "тандоочу",
+  "predicate-projection": "проекция",
   "globalSearch-instructions-description": "Издөөнү тактоо үчүн операторлорду кошууга болот. Оператор оператордун аталышы менен маанисин кош чекит аркылуу бөлүп жазуу менен көрсөтүлөт. Мисалы, `list:Blocked` оператору издөөнү *Blocked* аттуу тизмедеги карточкалар менен чектейт. Мааниде боштуктар же атайын белгилер болсо, аны тырмакчага алуу керек (мисалы `__operator_list__:\"To Review\"`).",
   "globalSearch-instructions-notes-1": "Бир нече операторду көрсөтүүгө болот.",
   "globalSearch-instructions-notes-2": "Окшош операторлор *OR* менен бириктирилет. Шарттардын бирине дал келген карточкалар кайтарылат.\n`__operator_list__:Available __operator_list__:Blocked` *Blocked* же *Available* аттуу каалаган тизмедеги карточкаларды кайтарат.",

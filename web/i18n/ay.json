@@ -1,4 +1,7 @@
 {
+  "operator-debug": "pantjanak thaqhaña",
+  "predicate-selector": "ajlliri",
+  "predicate-projection": "uñacht'awi",
   "globalSearch-instructions-description": "Searches can include operators ukaru refine the thaqaña.  Operators apxi specified by writing the operator suti ukat value separated by a colon.  For example, an operator specification -na `list:Blocked` would limit the thaqaña ukaru tarjetanaka uka apxi contained mana a lista named *Blocked*.  If the value contains spaces jan ukax special characters it must be enclosed mana quotation marks (e.g. `__operator_list__:\"To Review\"`).",
   "globalSearch-instructions-notes-1": "Walja luririnakaw qhanañchasispa.",
   "globalSearch-instructions-notes-2": "Similar operators apxi *jan ukax*ed together.  tarjetanaka uka match kawkiri -na the conditions will be returned.\n`__operator_list__:Available __operator_list__:Blocked` would return tarjetanaka contained mana kawkiri lista named *Blocked* jan ukax *Available*.",

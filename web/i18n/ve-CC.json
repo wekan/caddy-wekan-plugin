@@ -1,4 +1,7 @@
 {
+  "operator-debug": "depurasion",
+  "predicate-selector": "sełetor",
+  "predicate-projection": "proiesion",
   "globalSearch-instructions-description": "Łe serche łe pol includar operatori par afinar el rezultà. I operatori i se scrive col nome e el vałor separài da do ponti. Par esenpio, `list:Blocked` el łimita ła serca a łe schede inte na lista ciamà *Blocked*. Se el vałor el gà spàsi o caràteri spesiałi, el va messo tra virgołete (par esenpio `__operator_list__:\"To Review\"`).",
   "globalSearch-instructions-notes-1": "Se pol indicar pì operatori.",
   "globalSearch-instructions-notes-2": "Operatori del stesso tipo i se conbina co *OR*. Vien mostrà łe schede che łe sodisfa almanco na condision.\n`__operator_list__:Available __operator_list__:Blocked` el mostra łe schede inte na lista ciamà *Blocked* o *Available*.",

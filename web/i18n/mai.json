@@ -1,4 +1,7 @@
 {
+  "operator-debug": "डिबग",
+  "predicate-selector": "चयनकर्ता",
+  "predicate-projection": "प्रक्षेपण",
   "globalSearch-instructions-description": "खोज केँ परिष्कृत करबाक लेल ऑपरेटर शामिल कएल जा सकैत अछि। ऑपरेटरक नाम आ मान केँ कोलन सँ अलग लिखि ऑपरेटर निर्दिष्ट होइत अछि। उदाहरणतः `list:Blocked` खोज केँ *Blocked* नामक सूचीमे रहल कार्ड धरि सीमित करत। मानमे स्पेस वा विशेष वर्ण रहला पर ओकरा उद्धरण चिह्नमे राखू (उदाहरण `__operator_list__:\"To Review\"`)।",
   "globalSearch-instructions-notes-1": "अनेक ऑपरेटर निर्दिष्ट कएल जा सकैत अछि।",
   "globalSearch-instructions-notes-2": "समान ऑपरेटर केँ *OR* सँ जोड़ल जाइत अछि। कोनो शर्त सँ मिलैत कार्ड वापस होएत।\n`__operator_list__:Available __operator_list__:Blocked` *Blocked* वा *Available* नामक कोनो सूचीमे रहल कार्ड वापस करत।",

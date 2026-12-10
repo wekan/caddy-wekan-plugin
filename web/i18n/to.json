@@ -1,4 +1,7 @@
 {
+  "operator-debug": "fakatonu",
+  "predicate-selector": "fili",
+  "predicate-projection": "fakaha",
   "globalSearch-instructions-description": "ʻE lava ke ʻi ai ha ngaahi opalēta ʻi he kumi ke fakaleleiʻi ʻa e kumi.  ʻOku fakahā ʻa e ngaahi opalēta ʻaki hono tohi ʻa e hingoa opalēta mo e mahuʻinga vahevahe ʻaki ha koloni.  Hangē ko ʻeni, ko e opalēta `lisi:Taʻofi` ʻe fakangatangata ai ʻa e kumi ki he ngaahi kaati ʻoku ʻi ha lisi ʻoku hingoa ko *Taʻofi*.  Kapau ʻoku ʻi ai ha ngaahi vahaʻa pe ngaahi mataʻitohi makehe ʻi he mahuʻinga, kuo pau ke kofukofu ia ʻaki ha ngaahi fakaʻilonga lea (hangē ko e `__operator_list__:\"Ke Vakaiʻi\"`).",
   "globalSearch-instructions-notes-1": "ʻE lava ke fakahā ha ngaahi opalēta lahi.",
   "globalSearch-instructions-notes-2": "ʻOku fakataha ʻaki ʻa e *PE* ʻa e ngaahi opalēta tatau.  ʻE fakafoki mai ʻa e ngaahi kaati ʻoku fehoanaki mo ha taha ʻo e ngaahi tuʻunga.\n`__operator_list__:ʻAtā __operator_list__:Taʻofi` ʻe fakafoki mai ai ʻa e ngaahi kaati ʻoku ʻi ha lisi ʻoku hingoa ko *Taʻofi* pe *ʻAtā*.",

@@ -1,4 +1,7 @@
 {
+  "operator-debug": "ahcuallotemoliztli",
+  "predicate-selector": "tlapehpenaloni",
+  "predicate-projection": "tlanextiliztli",
   "globalSearch-instructions-description": "Temoliztin huel quipiah tequitiltin inic ocachi melahuac temoliztli. Tequitiltin motlahcuiloah ica itocayo ihuan ipatiuh moxeloh ica colon. Machiyotl, `list:Blocked` quinepantlalis temoliztli ipan amatlapaltin tlen oncateh ipan ce tocatlahtolli itocayo *Blocked*. Intla ipatiuh quipia cahcahualli noso iyoca machiyotl, monequi motzacua ica tlahtolmachiyotl (machiyotl `__operator_list__:\"To Review\"`).",
   "globalSearch-instructions-notes-1": "Huel motlaliah miyac tequitiltin.",
   "globalSearch-instructions-notes-2": "Tequitiltin san se monepanoah ica *OR*. Amatlapaltin namictih ica ce tlamantli mocuepah.\n`__operator_list__:Available __operator_list__:Blocked` quincuepaz amatlapaltin ipan ce tocatlahtolli itocayo *Blocked* noso *Available*.",

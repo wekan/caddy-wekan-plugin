@@ -1,4 +1,7 @@
 {
+  "operator-debug": "depanare",
+  "predicate-selector": "selectorul",
+  "predicate-projection": "proiecție",
   "globalSearch-instructions-description": "Căutările pot include operatori pentru a restrânge rezultatele. Operatorii se specifică scriind numele operatorului și valoarea, separate prin două puncte. De exemplu, `list:Blocked` limitează căutarea la cardurile dintr-o listă numită *Blocked*. Dacă valoarea conține spații sau caractere speciale, trebuie încadrată între ghilimele (de exemplu, `__operator_list__:\"To Review\"`).",
   "globalSearch-instructions-notes-1": "Pot fi specificați mai mulți operatori.",
   "globalSearch-instructions-notes-2": "Operatorii similari sunt combinați prin *SAU*. Sunt returnate cardurile care corespund oricăreia dintre condiții.\n`__operator_list__:Available __operator_list__:Blocked` returnează cardurile din orice listă numită *Blocked* sau *Available*.",

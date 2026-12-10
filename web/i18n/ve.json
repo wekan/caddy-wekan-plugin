@@ -1,4 +1,7 @@
 {
+  "operator-debug": "vhukhakhi",
+  "predicate-selector": "tshinanga",
+  "predicate-projection": "tsumbedzo",
   "globalSearch-instructions-description": "U ṱoḓa hu nga katela maipfi a ndaela u ṱalula zwine zwa ṱoḓiwa. Ṅwalani dzina ḽa ndaela na ndeme zwi tshi fhambanywa nga kholoni. Sa tsumbo, `list:Blocked` i ṱoḓa makhadi kha mutevhe une dzina ḽawo ḽa vha *Blocked*. Arali ndeme i na zwikhala kana zwiga zwo khetheaho, i fanela u vha vhukati ha zwiga zwa khotheisheni (sa `__operator_list__:\"To Review\"`).",
   "globalSearch-instructions-notes-1": "Ni nga ṅwala ndaela nnzhi.",
   "globalSearch-instructions-notes-2": "Ndaela dzi fanaho dzi ṱanganywa nga *OR* (kana). Hu ḓo bviswa makhadi ane a tevhela tshiṅwe na tshiṅwe tsha zwiimo.\n`__operator_list__:Available __operator_list__:Blocked` i bvisa makhadi kha mutevhe une dzina ḽawo ḽa vha *Blocked* kana *Available*.",

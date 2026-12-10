@@ -1,4 +1,7 @@
 {
+  "operator-debug": "ত্রুটিখোঁজ",
+  "predicate-selector": "নির্বাচক",
+  "predicate-projection": "প্রক্ষেপণ",
   "globalSearch-instructions-description": "অনুসন্ধান আরও নির্দিষ্ট করতে অপারেটর ব্যবহার করা যায়। কোলন দিয়ে পৃথক অপারেটরের নাম ও মান লিখে অপারেটর নির্ধারণ করা হয়। যেমন, `list:Blocked` লিখলে *Blocked* নামের তালিকায় থাকা কার্ডে অনুসন্ধান সীমিত হবে। মানে ফাঁক বা বিশেষ অক্ষর থাকলে উদ্ধৃতিচিহ্নে রাখতে হবে (যেমন `__operator_list__:\"To Review\"`)।",
   "globalSearch-instructions-notes-1": "একাধিক অপারেটর দেওয়া যায়।",
   "globalSearch-instructions-notes-2": "একই ধরনের অপারেটর *OR* দিয়ে যুক্ত হয়। যেকোনো শর্তের সঙ্গে মেলা কার্ড ফেরত আসে।\n`__operator_list__:Available __operator_list__:Blocked` লিখলে *Blocked* বা *Available* নামের যেকোনো তালিকার কার্ড ফেরত আসে।",

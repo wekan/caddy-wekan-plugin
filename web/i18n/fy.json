@@ -1,4 +1,7 @@
 {
+  "operator-debug": "foutsykjen",
+  "predicate-selector": "selektor",
+  "predicate-projection": "projeksje",
   "globalSearch-instructions-description": "Sykopdrachten kinne operators befetsje om it sykjen te ferfine.  Operators wurde oantsjutte troch it skriuwen fan de operator namme en wearde skieden troch in kolon.  Bygelyks, in operatorspesifikaasje fan `list:Blocked` soe it sykjen beheine ta kaarten dy't opnommen binne yn in list mei de namme *Blokkearre*.  As de wearde spaasjes of spesjale tekens befettet, moat it tusken oanhalingstekens ynsletten wurde (bygelyks `__operator_list__:\"To Review\"`).",
   "globalSearch-instructions-notes-1": "Meardere operators kinne wurde oantsjutte.",
   "globalSearch-instructions-notes-2": "Soartgelikense operators wurde *OR* tegearre.  Kaarten dy't oerienkomme mei ien fan 'e betingsten wurde weromjûn.\n`__operator_list__:Available __operator_list__:Blocked` soe kaarten weromjaan dy't opnommen binne yn elke list mei de namme *Blokkearre* of *Beskikber*.",

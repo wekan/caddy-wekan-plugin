@@ -1,4 +1,7 @@
 {
+  "operator-debug": "depurar",
+  "predicate-selector": "selector de regla",
+  "predicate-projection": "projecció",
   "globalSearch-instructions-description": "Les cerques poden incloure operadors per refinar la cerca. Els operadors s'especifiquen escrivint el nom i el valor de l'operador separats per dos punts. Per exemple, una especificació d'operador de `list:Blocked` limitaria la cerca a les fitxes contingudes en una llista anomenada *Blocked*. Si el valor conté espais o caràcters especials, s'ha d'entregar entre cometes (per exemple, `__operator_list__:\"Per revisar\"`).",
   "globalSearch-instructions-notes-1": "Es poden especificar diversos operadors.",
   "globalSearch-instructions-notes-2": "Els operadors similars s'uneixen *OR*. Es retornaran les fitxes que compleixin alguna de les condicions.\n`__operator_list__:Disponible __operator_list__:Blocked` retornaria les fitxes contingudes a qualsevol llista anomenada *Bloquejat* o *Disponible*.",

@@ -1,4 +1,7 @@
 {
+  "operator-debug": "digudhyans",
+  "predicate-selector": "dewiser",
+  "predicate-projection": "ragweles",
   "globalSearch-instructions-description": "Hwithransow a yll talghenna oberoryon rag afina an hwithrans. Oberoryon yw merkys dre skrifa hanow ha gwerth an oberer digemmys gans kolon. Rag ensampel, merk oberer `list:Blocked` a wra finwetha an hwithrans dhe gartennow yn rol henwys *Blocked*. Mar talghenn an gwerth spasys po arwodhow arbennik, res yw bos amgylghennys gans dyfynow (e.g. `__operator_list__:\"To Review\"`).",
   "globalSearch-instructions-notes-1": "Lies oberer a yll bos merkys.",
   "globalSearch-instructions-notes-2": "Oberoryon kehaval yw junys gans *OR*. Kartennow owth omdhesedha neb studh a vydh daskorrys.\n`__operator_list__:Available __operator_list__:Blocked` a wra daskorra kartennow yn neb rol henwys *Blocked* po *Available*.",

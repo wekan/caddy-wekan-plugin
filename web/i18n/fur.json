@@ -1,4 +1,7 @@
 {
+  "operator-debug": "debug",
+  "predicate-selector": "selettoris",
+  "predicate-projection": "proiezion",
   "globalSearch-instructions-description": "Per affinare le ricerche si posa son includere degli operatori. Chescj van specificati indicandone il nome ed il valoris separati dai due punti. Ad esempio, specificare `list:Blocked` limita la ricîr alle cjartis contenute nella lista denominata *Blocked*. Se il valoris dal criterio contiene spazi o caratteri speciali, va racchiuso tra virgolette (es.: `__operator_list__:\"Da Controllare\"`)",
   "globalSearch-instructions-notes-1": "Al è possibile specificare più operatori.",
   "globalSearch-instructions-notes-2": "Valori diversi dello stesso criterio di ricîr vengono combinati tramite *OR*. Vengono quindi selezionete dutis le cjartis che soddisfano almeno uno dai criteri. `__operator_list__:Available __operator_list__:Blocked` selezionrà le cjartis contenute in qualsiasi lista chiamata *Blocked* o *Available*.",

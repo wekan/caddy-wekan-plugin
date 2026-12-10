@@ -1,4 +1,7 @@
 {
+  "operator-debug": "okunoonya-ensobi",
+  "predicate-selector": "omulonzi",
+  "predicate-projection": "endaga",
   "globalSearch-instructions-description": "Searches sobola include operators eri refine noonya. Operators biri specified nga writing operator linnya ne muwendo separated nga colon. Ku lwa example, operator specification lya `lukalala:Blocked` would limit noonya eri kaadi ekyo biri contained mu lukalala named *Blocked*. Singa muwendo contains spaces oba special characters kyo kiteekwa ba enclosed mu quotation marks (e.g. `__operator_list__:\"Eri Review\"`).",
   "globalSearch-instructions-notes-1": "Multiple operators kiyinza ba specified.",
   "globalSearch-instructions-notes-2": "Similar operators biri *Oba*ed together. Kaadi ekyo match kyonna lya conditions kijja ba returned.\n`__operator_list__:Kiriwo __operator_list__:Blocked` would return kaadi contained mu kyonna lukalala named *Blocked* oba *Kiriwo*.",

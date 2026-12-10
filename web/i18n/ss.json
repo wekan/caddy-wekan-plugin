@@ -1,4 +1,7 @@
 {
+  "operator-debug": "hlola emaphutsa",
+  "predicate-selector": "sikhetsi",
+  "predicate-projection": "kuboniswa",
   "globalSearch-instructions-description": "Kusesha kungafaka tisebenti kute kucaciswe kusesha. Tisebenti tibhalwa ngekubhala ligama lesisebenti nelinani lehlukaniswe yikholoni. Sibonelo, kubhala sisebenti `list:Blocked` kungakhawulela kusesha kumakhadi laseluhlwini lolubitwa ngekutsi *Blocked*. Uma linani linetikhala noma timphawu letikhetsekile kufanele lifakwe etimphawini tekucaphuna (sib. `__operator_list__:\"To Review\"`).",
   "globalSearch-instructions-notes-1": "Kungabalulwa tisebenti letinyenti.",
   "globalSearch-instructions-notes-2": "Tisebenti letifanako tihlanganiswa nge-*OR*. Emakhadi lahambelana nanoma ngumuphi umbandzela atawubuyiswa.\n`__operator_list__:Available __operator_list__:Blocked` kungabuyisa emakhadi lakunoma nguluphi luhlu lolubitwa ngekutsi *Blocked* noma *Available*.",

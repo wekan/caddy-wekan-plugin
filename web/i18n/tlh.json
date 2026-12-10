@@ -1,4 +1,7 @@
 {
+  "operator-debug": "waH",
+  "predicate-selector": "wIvwI'",
+  "predicate-projection": "'angmeH De'",
   "globalSearch-instructions-description": "nejmeH QInmey Dalo'laH. QIn pong chutmey je ':' QInmo' chevlu'. ghantoH: `list:Blocked` ghItlhlu'DI', *Blocked* tetlh 'echletHommey neH tu'lu'. chImbogh Daqmey pagh QInmey le' ghajchugh chut, \" QInmeyDaq yIlan: `__operator_list__:\"To Review\"`.",
   "globalSearch-instructions-notes-1": "nejmeH QInmey law' Dalo'laH.",
   "globalSearch-instructions-notes-2": "QInmey rap *OR* lo'. wa' chut lughmoHbogh 'echletHommey tu'lu'. `__operator_list__:Available __operator_list__:Blocked` ghItlhlu'DI', *Blocked* pagh *Available* tetlhmey 'echletHommey tu'lu'.",

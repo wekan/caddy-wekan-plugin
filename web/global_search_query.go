@@ -75,13 +75,21 @@ var globalSearchStatuses = [...]struct{ name, key string }{
 	{"private", msg("predicate-private")},
 }
 
+var globalSearchDebugModes = [...]struct{ name, key string }{
+	{"all", msg("predicate-all")},
+	{"selector", msg("predicate-selector")},
+	{"projection", msg("predicate-projection")},
+}
+
 type globalSearchQuery struct {
-	text         string
-	pageSize     int64
-	statuses     []string
-	sort         bson.D
-	filters      bson.A
-	scopedValues [len(globalSearchScopedOperators)][]string
+	debugMode     string
+	parsedFilters []string
+	text          string
+	pageSize      int64
+	statuses      []string
+	sort          bson.D
+	filters       bson.A
+	scopedValues  [len(globalSearchScopedOperators)][]string
 }
 
 // Search words outside operators form the ordinary text query. Quoted values
@@ -105,6 +113,7 @@ func parseGlobalSearch(query, lang string, now time.Time) globalSearchQuery {
 		if token == "" {
 			continue
 		}
+		original := token
 		op, value, hasColon := strings.Cut(token, ":")
 		for _, shortcut := range []struct{ operator, translated, fallback string }{
 			{"label", tr(lang, msg("operator-label-abbrev")), "#"},
@@ -141,10 +150,17 @@ func parseGlobalSearch(query, lang string, now time.Time) globalSearchQuery {
 					continue
 				}
 			}
+			if strings.EqualFold(op, "debug") || strings.EqualFold(op, tr(lang, msg("operator-debug"))) {
+				if mode := globalSearchDebugMode(value, lang); mode != "" {
+					parsed.debugMode = mode
+					continue
+				}
+			}
 			if strings.EqualFold(op, "status") || strings.EqualFold(op, tr(lang, msg("operator-status"))) {
 				status := globalSearchStatus(value, lang)
 				if status != "" {
 					parsed.statuses = append(parsed.statuses, status)
+					parsed.parsedFilters = append(parsed.parsedFilters, original)
 					continue
 				}
 			}
@@ -180,6 +196,8 @@ func parseGlobalSearch(query, lang string, now time.Time) globalSearchQuery {
 		}
 		if token != "" {
 			words = append(words, token)
+		} else {
+			parsed.parsedFilters = append(parsed.parsedFilters, original)
 		}
 	}
 	parsed.text = strings.Join(words, " ")
@@ -190,12 +208,21 @@ func parseGlobalSearch(query, lang string, now time.Time) globalSearchQuery {
 			parsed.filters = append(parsed.filters, bson.M{"$or": group})
 		}
 	}
-	if parsed.pageSize == 0 && len(parsed.sort) == 0 && len(parsed.statuses) == 0 && len(parsed.filters) == 0 && !slices.ContainsFunc(parsed.scopedValues[:], func(values []string) bool {
+	if parsed.debugMode == "" && parsed.pageSize == 0 && len(parsed.sort) == 0 && len(parsed.statuses) == 0 && len(parsed.filters) == 0 && !slices.ContainsFunc(parsed.scopedValues[:], func(values []string) bool {
 		return len(values) != 0
 	}) {
 		parsed.text = query
 	}
 	return parsed
+}
+
+func globalSearchDebugMode(value, lang string) string {
+	for _, mode := range globalSearchDebugModes {
+		if strings.EqualFold(value, mode.name) || strings.EqualFold(value, tr(lang, mode.key)) {
+			return mode.name
+		}
+	}
+	return ""
 }
 
 func globalSearchStatus(value, lang string) string {

@@ -1,4 +1,7 @@
 {
+  "operator-debug": "dì-bhugachadh",
+  "predicate-selector": "roghnaiche",
+  "predicate-projection": "teilgeadh",
   "globalSearch-instructions-description": "Faodaidh gnìomhaichean a bhith ann an lorg gus a ghrinneachadh. Sònraich gnìomhaiche le ainm agus luach air an dealachadh le dà-phuing. Mar eisimpleir, cuingealaicheadh `list:Blocked` an lorg ri cairtean ann an liosta air a bheil *Blocked*. Ma tha beàrnan no caractaran sònraichte san luach, cuir eadar cromagan e (m.e. `__operator_list__:\"To Review\"`).",
   "globalSearch-instructions-notes-1": "Faodar iomadh gnìomhaiche a shònrachadh.",
   "globalSearch-instructions-notes-2": "Cuirtear *OR* eadar gnìomhaichean coltach. Tillidh cairtean a fhreagras ri cumha sam bith.\nThilleadh `__operator_list__:Available __operator_list__:Blocked` cairtean ann an liosta sam bith air a bheil *Blocked* no *Available*.",

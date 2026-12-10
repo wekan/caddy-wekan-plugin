@@ -1,4 +1,7 @@
 {
+  "operator-debug": "pölaseukam",
+  "predicate-selector": "välian",
+  "predicate-projection": "projet",
   "globalSearch-instructions-description": "Suks kanons keninädön miedis ad miedükön suki. Nems miedas suka e völads papenons peteilöl me mal \":\". Samo, `list:Blocked` miedükon suki ad kads in lised labü nem *Blocked*. If völad ninädon spadis u malis patik, muton binön vü saitamalüls (samo `__operator_list__:\"To Review\"`).",
   "globalSearch-instructions-notes-1": "Mieds suka mödik kanons palonön.",
   "globalSearch-instructions-notes-2": "Mieds suka sümik payümons me *OR* (u). Kads, kels baiädons bai stip seimik, pojonons.\n`__operator_list__:Available __operator_list__:Blocked` jonon kadis in lised seimik labü nem *Blocked* u *Available*.",

@@ -1,4 +1,7 @@
 {
+  "operator-debug": "dibug",
+  "predicate-selector": "aleadzitor",
+  "predicate-projection": "proiectsii",
   "globalSearch-instructions-description": "Cãutãrili pot s-includã operatori ti unã cãutari ma precisã. Operatorlji s-scriu cu numa shi valoarea separati di doauã puncti. Di exemplu, `list:Blocked` limiteadzã cãutarea la cãrtsãli di lista numitã *Blocked*. Dacã valoarea ari spatsii icã caractersi spetsiali, lipsea s-hibã închisã tu ghilimeali (di exemplu `__operator_list__:\"To Review\"`).",
   "globalSearch-instructions-notes-1": "Pot s-hibã specificats ma multi operatori.",
   "globalSearch-instructions-notes-2": "Operatorlji similari s-combinã cu *OR*. Suntu arãtati cãrtsãli tsi corespundu la vãrã unã di conditsii.\n`__operator_list__:Available __operator_list__:Blocked` aratã cãrtsãli di listili numiti *Blocked* icã *Available*.",

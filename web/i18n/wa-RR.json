@@ -1,4 +1,7 @@
 {
+  "operator-debug": "pagsusi",
+  "predicate-selector": "parapili",
+  "predicate-projection": "proyeksiyon",
   "globalSearch-instructions-description": "An mga pagbiling puydi mag-upod hin mga operator basi mapinuhon an biling.  An mga operator gin-tatakda pinaagi han pagsurat han ngaran han operator ngan bili nga ginbulag hin colon.  Pananglitan, an operator nga `list:Blocked` maglilimit han biling ha mga card nga nasusulod ha lista nga ginngaranan *Blocked*.  Kon an bili may espasyo o espesyal nga character kinahanglan ito ibutang ha sulod han quotation marks (e.g. `__operator_list__:\"To Review\"`).",
   "globalSearch-instructions-notes-1": "Puydi magtakda hin damu nga operator.",
   "globalSearch-instructions-notes-2": "An kaangay nga mga operator gin-*OR*-an.  An mga card nga natugma ha bisan ano nga kondisyon ibabalik.\n`__operator_list__:Available __operator_list__:Blocked` magbabalik hin mga card nga aada ha bisan ano nga lista nga ginngaranan *Blocked* o *Available*.",

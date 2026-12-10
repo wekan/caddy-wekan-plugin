@@ -1,4 +1,7 @@
 {
+  "operator-debug": "cilad-raac",
+  "predicate-selector": "xule",
+  "predicate-projection": "saadaalin",
   "globalSearch-instructions-description": "Raadintu waxay yeelan kartaa hawlwadeenno lagu sii qeexo raadinta. Hawlwadeennada waxaa lagu tilmaamaa iyadoo magaca hawlwadeenka iyo qiimaha lagu kala saarayo laba-dhibcood. Tusaale ahaan, qeexidda hawlwadeenka `list:Blocked` waxay raadinta ku koobaysaa kaararka ku jira liis la yiraahdo *Blocked*. Haddii qiimuhu leeyahay meelo bannaan ama xarfo gaar ah, waa in lagu dhex xiraa calaamadaha xigashada (tusaale `__operator_list__:\"To Review\"`).",
   "globalSearch-instructions-notes-1": "Hawlwadeenno badan ayaa la cayimi karaa.",
   "globalSearch-instructions-notes-2": "Hawlwadeennada isku midka ah waxaa la isugu daraa *OR*. Kaararka waafaqa mid kasta oo xaaladaha ka mid ah ayaa la soo celinayaa.\n`__operator_list__:Available __operator_list__:Blocked` wuxuu soo celinayaa kaararka ku jira liis kasta oo la yiraahdo *Blocked* ama *Available*.",

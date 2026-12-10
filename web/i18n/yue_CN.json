@@ -1,4 +1,7 @@
 {
+  "operator-debug": "偵錯",
+  "predicate-selector": "選擇器",
+  "predicate-projection": "投影",
   "globalSearch-instructions-description": "搜尋可以包括運算子來細化搜尋。  透過編寫以冒號分隔的運算子名稱和值來指定運算符。  例如，`list:Blocked` 的操作符規範會將搜尋限制為包含在名為 *Blocked* 的清單中的卡片。  如果值包含空格或特殊字符，則必須將其括在引號中（例如`__operator_list__:\"To Review\"`）。",
   "globalSearch-instructions-notes-1": "可以指定多個運算符。",
   "globalSearch-instructions-notes-2": "類似的運算子透過 *OR* 組合在一起。  符合任何條件的卡片將被退回。\n`__operator_list__:Available __operator_list__:Blocked` 將傳回任何名為 *Blocked* 或 *Available* 的清單中包含的卡片。",

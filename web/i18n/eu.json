@@ -1,4 +1,7 @@
 {
+  "operator-debug": "araztu",
+  "predicate-selector": "hautatzailea",
+  "predicate-projection": "proiekzioa",
   "globalSearch-instructions-description": "Bilaketek eragileak izan ditzakete bilaketa zehazteko.  Eragileak zehazteko, idatzi eragilearen izena eta balioa bi puntuz bereizita.  Adibidez, `list:Blocked` eragile-zehaztapenak bilaketa *Blocked* izeneko zerrenda batean dauden txarteletara mugatuko luke.  Balioak zuriuneak edo karaktere bereziak baditu, komatxo artean idatzi behar da (adib. `__operator_list__:\"To Review\"`).",
   "globalSearch-instructions-notes-1": "Eragile bat baino gehiago zehaztu daitezke.",
   "globalSearch-instructions-notes-2": "Eragile berdinak *OR* bidez konbinatzen dira.  Baldintzetako edozein betetzen duten txartelak itzuliko dira.\n`__operator_list__:Available __operator_list__:Blocked` eragileak *Blocked* edo *Available* izeneko edozein zerrendatako txartelak itzuliko lituzke.",

@@ -1,4 +1,7 @@
 {
+  "operator-debug": "diagnosa",
+  "predicate-selector": "selectur",
+  "predicate-projection": "projecziun",
   "globalSearch-instructions-description": "Tschertgas pon cuntegnair operaturs per precisar la tschertga. Ils operaturs vegnan inditgads cun scriver lur num e valur separads cun in punct dubel. Per exempel limitescha `list:Blocked` la tschertga a cartas en ina glista numnada *Blocked*. Sche la valur cuntegna spazis u caracters spezials, sto ella vegnir messa tranter virgulettas (p.ex. `__operator_list__:\"To Review\"`).",
   "globalSearch-instructions-notes-1": "I pon vegnir inditgads plirs operaturs.",
   "globalSearch-instructions-notes-2": "Operaturs sumegliants vegnan cumbinads cun *OR*. Cartas che correspundan ad almain ina da las cundiziuns vegnan returnadas.\n`__operator_list__:Available __operator_list__:Blocked` returnass cartas en mintga glista numnada *Blocked* u *Available*.",

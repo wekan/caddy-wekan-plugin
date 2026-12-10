@@ -2,6 +2,7 @@ package web
 
 import (
 	"context"
+	"encoding/json"
 	"net/http"
 	"net/url"
 	"strconv"
@@ -73,7 +74,7 @@ func (s *Server) globalSearch(w http.ResponseWriter, r *http.Request, u *User) {
 	}
 	w.Header().Set("Cache-Control", "private, no-store")
 	s.render(w, r, "global_search", http.StatusOK, map[string]any{
-		"Title": tr(lang, "globalSearch-title"), "User": u, "Query": term, "Instructions": globalSearchInstructions(lang), "Page": page, "Results": results, "Previous": previous, "Next": next,
+		"Title": tr(lang, "globalSearch-title"), "User": u, "Query": term, "Instructions": globalSearchInstructions(lang), "Debug": query.debugJSON(page, pageSize), "Page": page, "Results": results, "Previous": previous, "Next": next,
 	})
 }
 
@@ -181,6 +182,34 @@ func (s *Server) globalSearchResults(r *http.Request, u *User, boards []Board, a
 	return results
 }
 
+func (query globalSearchQuery) debugJSON(page, limit int64) string {
+	if query.debugMode == "" {
+		return ""
+	}
+	info := make(map[string]any)
+	if query.debugMode != "projection" {
+		sort := "board, sort ascending"
+		if len(query.sort) > 0 {
+			direction := " ascending"
+			if query.sort[0].Value == -1 {
+				direction = " descending"
+			}
+			sort = query.sort[0].Key + direction
+		}
+		info["text"] = query.text
+		info["filters"] = append([]string{}, query.parsedFilters...)
+		info["includeArchive"] = query.includesArchive()
+		info["sort"] = sort
+	}
+	if query.debugMode != "selector" {
+		info["fields"] = []string{"id", "title", "boardId", "swimlaneId", "listId", "archived"}
+		info["page"] = page
+		info["limit"] = limit
+	}
+	data, _ := json.MarshalIndent(info, "", "  ")
+	return string(data)
+}
+
 func globalSearchInstructions(lang string) []string {
 	replacements := []string{
 		"__operator_limit__", tr(lang, "operator-limit"),
@@ -234,5 +263,10 @@ func globalSearchInstructions(lang string) []string {
 	} {
 		instructions = append(instructions, expand.Replace(tr(lang, key)))
 	}
+	var debugExamples []string
+	for _, mode := range globalSearchDebugModes {
+		debugExamples = append(debugExamples, "`"+tr(lang, "operator-debug")+":"+tr(lang, mode.key)+"`")
+	}
+	instructions = append(instructions, strings.Join(debugExamples, ", "))
 	return instructions
 }

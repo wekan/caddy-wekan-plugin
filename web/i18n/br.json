@@ -1,4 +1,7 @@
 {
+  "operator-debug": "diveugañ",
+  "predicate-selector": "sijleetor",
+  "predicate-projection": "bannadur",
   "globalSearch-instructions-description": "Gallout a ra an enklaskoù kaout oberataerioù evit resisaat an enklask. Skrivit anv an oberataer hag e dalvoud dispartiet gant daouboent. Da skouer, `list:Blocked` a strishfe an enklask d’ar c’hartennoù er roll anvet *Blocked*. Ma vez spasoù pe arouezennoù dibar er talvoud, rankout a ra bezañ etre daouaskoù (da skouer `__operator_list__:\"To Review\"`).",
   "globalSearch-instructions-notes-1": "Gallout a reer spisaat meur a oberataer.",
   "globalSearch-instructions-notes-2": "Kevreet eo an oberataerioù heñvel gant *PE*. Distreiñ a reer ar c’hartennoù a glot gant unan bennak eus an amplegadoù.\n`__operator_list__:Available __operator_list__:Blocked` a zistrofe ar c’hartennoù en ur roll anvet *Blocked* pe *Available*.",

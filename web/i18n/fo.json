@@ -1,4 +1,7 @@
 {
+  "operator-debug": "villukanna",
+  "predicate-selector": "veljari",
+  "predicate-projection": "framsýning",
   "globalSearch-instructions-description": "Leitingar kunnu innihalda virkarar, sum nágreina leitingina. Virkarar verða skrivaðir við virkaranavni og virði, skild sundur við kolon. Til dømis avmarkar `list:Blocked` leitingina til kort í einum lista við navninum *Blocked*. Inniheldur virðið millumrúm ella sertekn, skal tað vera í gásareygum (t.d. `__operator_list__:\"To Review\"`).",
   "globalSearch-instructions-notes-1": "Fleiri virkarar kunnu verða ásettir.",
   "globalSearch-instructions-notes-2": "Líknandi virkarar verða bundnir saman við *ELLA*. Kort, sum samsvara við eina av treytunum, verða víst.\n`__operator_list__:Available __operator_list__:Blocked` vísir kort í einum hvørjum lista við navninum *Blocked* ella *Available*.",

@@ -1,4 +1,7 @@
 {
+  "operator-debug": "felsokning",
+  "predicate-selector": "väljare",
+  "predicate-projection": "projektion",
   "globalSearch-instructions-description": "Sökningar kan inkludera operatorer för att förfina sökningen. Operatorer är specifierade genon att skriva operator namn och värd separerat med ett kolon. Till exempel, en operator specifikation av 'list:Blocked' skulle limitera sökningen till kort som är innuti  en lista döpt till *Blocked*. Om värdet innehåller blanksteg eller specialtecken måste den vara innesluten med citations tecken. (t e x. `__operator_list__:\"To Review\"`).",
   "globalSearch-instructions-notes-1": "Multipla operatörer kan specifieras.",
   "globalSearch-instructions-notes-2": "Liknande operatörer *OR*ade  tillsammans. Kort som matchar någon av villkoren kommer returneras.\n`__operator_list__:Tillgängliga __operator_list__:Blockerad` skuille returnera kort i vilken list som helst som heter *Blockerad* eller *Tillgängliga*.",

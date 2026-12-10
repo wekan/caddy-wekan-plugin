@@ -1,4 +1,7 @@
 {
+  "operator-debug": "dadfygio",
+  "predicate-selector": "detholwr",
+  "predicate-projection": "rhagamcan",
   "globalSearch-instructions-description": "Gall chwiliadau gynnwys gweithredwyr i fireinio'r chwiliad.  Pennir gweithredwyr trwy ysgrifennu enw a gwerth y gweithredwr wedi'u gwahanu gan colon.  Er enghraifft, byddai manyleb gweithredwr o `list:Blocked` yn cyfyngu'r chwiliad i gardiau sydd wedi'u cynnwys mewn rhestr o'r enw *Wedi'i Rhwystro*.  Os yw'r gwerth yn cynnwys bylchau neu nodau arbennig rhaid ei amgáu mewn dyfynodau (e.e. `__operator_list__:\"To Review\"`).",
   "globalSearch-instructions-notes-1": "Gellir nodi gweithredwyr lluosog.",
   "globalSearch-instructions-notes-2": "Mae gweithredwyr tebyg yn *NEU* gyda'i gilydd.  Bydd cardiau sy'n cyd-fynd ag unrhyw un o'r amodau yn cael eu dychwelyd.\nByddai `__operator_list__:Available __operator_list__:Blocked` yn dychwelyd cardiau sydd wedi'u cynnwys mewn unrhyw restr o'r enw *Wedi'i Rhwystro* neu *Ar gael*.",

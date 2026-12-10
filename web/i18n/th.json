@@ -1,4 +1,7 @@
 {
+  "operator-debug": "ดีบัก",
+  "predicate-selector": "ตัวเลือก",
+  "predicate-projection": "การฉาย",
   "globalSearch-instructions-description": "การค้นหาสามารถใส่ตัวดำเนินการเพื่อจำกัดผลลัพธ์ได้  ตัวดำเนินการเขียนโดยใส่ชื่อและค่าคั่นด้วยเครื่องหมายทวิภาค  ตัวอย่างเช่น `list:Blocked` จะจำกัดการค้นหาให้เหลือเฉพาะการ์ดที่อยู่ในรายการชื่อ *Blocked*  หากค่ามีช่องว่างหรืออักขระพิเศษ ต้องใส่ไว้ในเครื่องหมายคำพูด (เช่น `__operator_list__:\"To Review\"`)",
   "globalSearch-instructions-notes-1": "สามารถระบุตัวดำเนินการได้มากกว่าหนึ่งตัว",
   "globalSearch-instructions-notes-2": "ตัวดำเนินการชนิดเดียวกันจะถูกรวมด้วย *OR*  การ์ดที่ตรงกับเงื่อนไขใดเงื่อนไขหนึ่งจะถูกส่งกลับ\n`__operator_list__:Available __operator_list__:Blocked` จะส่งกลับการ์ดที่อยู่ในรายการชื่อ *Blocked* หรือ *Available*",

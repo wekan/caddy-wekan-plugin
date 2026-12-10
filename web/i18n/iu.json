@@ -1,4 +1,7 @@
 {
+  "operator-debug": "ᑕᒻᒪᕈᑎᒥᒃ ᕿᓂᕐᓂᖅ",
+  "predicate-selector": "ᓂᕈᐊᕈᑎ",
+  "predicate-projection": "ᓴᖅᑭᑎᑕᐅᔪᒃᓴᖅ",
   "globalSearch-instructions-description": "ᕿᓂᕐᓂᖅ ᐱᓕᕆᔾᔪᑎᓂᒃ ᐃᓚᖃᕈᓐᓇᖅᑐᖅ ᓴᖅᑭᑕᓂᒃ ᓇᓗᓇᐃᖅᓯᓂᖅᓴᐅᓂᐊᕐᓗᓂ. ᐱᓕᕆᔾᔪᑏᑦ ᐊᑎᖓ ᐊᒻᒪ ᐊᑐᖅᑕᖓ colon-ᒧᑦ ᐊᕕᒃᑐᖅᓯᒪᓗᑎᒃ ᑎᑎᕋᖅᑕᐅᕗᑦ. ᐆᒃᑑᑎᒋᓗᒍ, `list:Blocked` ᕿᓂᕐᓂᖅ *Blocked*-ᒥᒃ ᐊᑎᓕᒻᒥ ᑎᑎᖅᑲᓕᐊᒦᑦᑐᓄᑦ ᐊᓪᓚᖅᓯᒪᔪᓄᑦ ᑭᒡᓕᓕᐅᖅᑐᖅ. ᐊᑐᖅᑕᖅ ᐊᕙᓗᖃᖅᐸᑦ ᐅᕝᕙᓘᓐᓃᑦ ᐊᐅᓚᑦᓯᔾᔪᑎᓂᒃ ᐱᑕᖃᖅᐸᑦ ᐅᖃᐅᓯᕐᓗᓐᓄᑦ ᐊᕙᓗᓯᔭᐅᒋᐊᖃᖅᑐᖅ (ᐆᒃᑑᑎ `__operator_list__:\"To Review\"`).",
   "globalSearch-instructions-notes-1": "ᐱᓕᕆᔾᔪᑏᑦ ᐊᒥᓱᑦ ᓇᓗᓇᐃᖅᑕᐅᒍᓐᓇᖅᑐᑦ.",
   "globalSearch-instructions-notes-2": "ᐊᔾᔨᒌᑦᑐᑦ ᐱᓕᕆᔾᔪᑏᑦ *OR*-ᒧᑦ ᑲᑎᑎᑕᐅᕗᑦ. ᒪᓕᒐᒃᓴᐅᑉ ᓇᓕᐊᑐᐃᓐᓇᖓᓄᑦ ᓇᓕᒧᑦᑐᑦ ᐊᓪᓚᖅᓯᒪᔪᑦ ᐅᑎᖅᑎᑕᐅᕗᑦ.\n`__operator_list__:Available __operator_list__:Blocked` *Blocked* ᐅᕝᕙᓘᓐᓃᑦ *Available*-ᒥᒃ ᐊᑎᓕᓐᓂ ᑎᑎᖅᑲᓕᐊᓂ ᐊᓪᓚᖅᓯᒪᔪᓂᒃ ᐅᑎᖅᑎᑦᓯᒐᔭᖅᑐᖅ.",

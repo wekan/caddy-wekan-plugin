@@ -1,4 +1,7 @@
 {
+  "operator-debug": "idozi",
+  "predicate-selector": "onye nhọpụta",
+  "predicate-projection": "amụma",
   "globalSearch-instructions-description": "Ọchụchọ nwere ike ịgụnye ndị na-arụ ọrụ iji mezie ọchụchọ ahụ.  A na-akọwapụta ndị na-arụ ọrụ site na ide aha onye ọrụ na uru nke eriri eriri kewapụrụ.  Dịka ọmụmaatụ, nkọwapụta onye ọrụ `list:Blocked` ga-amachi ọchụchọ ahụ na kaadị ndị dị n'ime ndepụta aha ya bụ * Gbochie*.  Ọ bụrụ na uru ahụ nwere oghere ma ọ bụ mkpụrụedemede pụrụ iche, a ga-etinyerịrị ya na akara ngụ (dịka `__operator_list__:\"To Review\"`).",
   "globalSearch-instructions-notes-1": "Enwere ike ịkọwa ọtụtụ ndị ọrụ.",
   "globalSearch-instructions-notes-2": "Ndị na-arụ ọrụ yiri nke ahụ bụ *OR*ed ọnụ.  A ga-eweghachite kaadị ndị dabara na ọnọdụ ọ bụla.\n`__operator_list__:Available __operator_list__:Blocked` ga-eweghachi kaadị ndị dị na ndepụta ọ bụla aha ya bụ * akpọchiela * ma ọ bụ * Dị *.",
