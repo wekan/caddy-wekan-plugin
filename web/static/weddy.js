@@ -1945,21 +1945,36 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     var i = el.querySelector('.fa');
     if (i) { i.classList.toggle('fa-window-maximize', !maximize); i.classList.toggle('fa-window-restore', maximize); }
   });
-  var popMove = null;
+  var popMove;
   document.addEventListener('pointerdown', function (event) {
-    var t = event.button === 0 && event.target.closest && event.target.closest('.js-pop-over[data-popup="boardCardSettingsPopup"] .header-title, .js-pop-over:has(form.edit-date) > .header .header-title');
-    if (!t) return;
-    var pop = t.closest('.js-pop-over'), r = pop.getBoundingClientRect();
-    pop.style.left = r.left + 'px'; pop.style.top = r.top + 'px'; pop.style.right = 'auto';
-    popMove = { pop: pop, x: event.clientX - r.left, y: event.clientY - r.top };
+    var header = event.target.closest('.js-pop-over > .header');
+    if (!header || !event.isPrimary || event.button !== 0 ||
+        event.target.closest('a, button, input, select, textarea')) return;
+    var pop = header.parentElement;
+    if (pop.classList.contains('pop-over--maximized')) return;
+    var box = pop.getBoundingClientRect();
+    popMove = { pop: pop, pointer: event.pointerId, x: event.clientX - box.left, y: event.clientY - box.top };
+    header.setPointerCapture(event.pointerId);
     event.preventDefault();
   }, true);
   document.addEventListener('pointermove', function (event) {
-    if (!popMove) return;
-    popMove.pop.style.left = Math.max(0, event.clientX - popMove.x) + 'px';
-    popMove.pop.style.top = Math.max(0, event.clientY - popMove.y) + 'px';
+    if (!popMove || popMove.pointer !== event.pointerId) return;
+    var pop = popMove.pop;
+    var box = pop.getBoundingClientRect();
+    var left = Math.max(12, Math.min(window.innerWidth - box.width - 12, event.clientX - popMove.x));
+    var top = Math.max(12, Math.min(window.innerHeight - box.height - 12, event.clientY - popMove.y));
+    pop.style.insetInlineStart = 'auto';
+    pop.style.insetInlineEnd = 'auto';
+    pop.style.right = 'auto';
+    pop.style.left = left + 'px';
+    pop.style.top = top + 'px';
   }, true);
-  document.addEventListener('pointerup', function () { popMove = null; }, true);
+  function endPopupDrag(event) {
+    if (popMove && popMove.pointer === event.pointerId) popMove = null;
+  }
+  document.addEventListener('pointerup', endPopupDrag, true);
+  document.addEventListener('pointercancel', endPopupDrag, true);
+  document.addEventListener('lostpointercapture', endPopupDrag, true);
   // WeKan's popup grip (main/popup.js resizeDatePopup): wider and taller by the
   // pointer or by 20px per arrow key, mirrored in a right-to-left page, kept
   // 12px inside the window, never under 320px wide.

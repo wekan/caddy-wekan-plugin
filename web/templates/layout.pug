@@ -107,6 +107,9 @@ html(lang="{{.L}}", dir="{{if .Lang.RTL}}rtl{{else}}ltr{{end}}", data-browser-la
             a.board-header-btn.js-toggle-page-sidebar(href="#", title="{{t $.L `sidebar-open`}} {{t $.L `or`}} {{t $.L `sidebar-close`}}", aria-label="{{t $.L `sidebar-open`}}") ☰
         //- WeKan's memberMenuPopup: what Weddy has of it.
         template.js-pop-over-template(data-pop="member-menu", data-title="{{t $.L `memberMenuPopup-title`}}")
+          .header
+            span.header-title {{t $.L "memberMenuPopup-title"}}
+            a.close-btn.js-close-pop-over(href="#", aria-label="{{t $.L `close`}}") ×
           .content
             ul.pop-over-list
               li
