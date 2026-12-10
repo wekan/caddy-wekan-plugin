@@ -11,10 +11,11 @@ if .CardFieldsShown
       i.fa.fa-caret-down
       i.fa.fa-list-alt
       |  {{t $.L "custom-fields"}}
-      a.card-details-section-menu.js-open-custom-fields-settings(href="#", title="{{t $.L `custom-fields`}}", aria-label="{{t $.L `custom-fields`}}")
-        i.fa.fa-navicon
-      button.custom-fields-layout-toggle#toggleCustomFieldsGridButton.js-section-open-only(type="button", title="{{t $.L `change`}} {{t $.L `custom-fields`}} {{t $.L `layout`}}", aria-label="{{t $.L `change`}} {{t $.L `custom-fields`}} {{t $.L `layout`}}")
-        i.fa.fa-th-large
+      if not .LinkedTemplateFields
+        a.card-details-section-menu.js-open-custom-fields-settings(href="#", title="{{t $.L `custom-fields`}}", aria-label="{{t $.L `custom-fields`}}")
+          i.fa.fa-navicon
+        button.custom-fields-layout-toggle#toggleCustomFieldsGridButton.js-section-open-only(type="button", title="{{t $.L `change`}} {{t $.L `custom-fields`}} {{t $.L `layout`}}", aria-label="{{t $.L `change`}} {{t $.L `custom-fields`}} {{t $.L `layout`}}")
+          i.fa.fa-th-large
     .card-details-group-body(class="{{if .User.Profile.CustomFieldsGrid}}custom-fields-one-per-row{{else}}custom-fields-grid{{end}}")
       each cf in .CardFields
         .card-details-item.card-details-item-customfield(data-field="{{.ID}}", data-type="{{.Type}}")

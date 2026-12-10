@@ -331,6 +331,15 @@ func formatFieldNumber(v any) string {
 	return ""
 }
 
+func (s *Server) templatePlacementTitle(ctx context.Context, collection, boardID, id string) string {
+	if !validID(id) {
+		return ""
+	}
+	var row struct{ Title string }
+	_ = s.db.Collection(collection).FindOne(ctx, bson.M{"_id": eq(id), "boardId": eq(boardID)}).Decode(&row)
+	return row.Title
+}
+
 // cardCustomFields are the card's fields (customFieldsWD) and, for the
 // picker, every field of the board with whether it is on the card.
 func (s *Server) cardCustomFields(ctx context.Context, b *Board, u *User, raw bson.M, format string, includePicker bool) (onCard, all []cardFieldRow) {
@@ -436,7 +445,7 @@ func (s *Server) cardCustomFields(ctx context.Context, b *Board, u *User, raw bs
 			settings := asM(d["settings"])
 			row.Text = formatStringTemplate(list, docString(settings, "stringtemplateFormat"), docString(settings, "stringtemplateSeparator"),
 				map[string]string{"card.title": docString(raw, "title"), "board.title": b.Title,
-					"list.title": s.titleOfID(ctx, "lists", docString(raw, "listId")), "swimlane.title": s.titleOfID(ctx, "swimlanes", docString(raw, "swimlaneId"))})
+					"list.title": s.templatePlacementTitle(ctx, "lists", b.ID, docString(raw, "listId")), "swimlane.title": s.templatePlacementTitle(ctx, "swimlanes", b.ID, docString(raw, "swimlaneId"))})
 			row.Set = len(row.Strings) > 0
 		default:
 			if str, ok := v.(string); ok {
