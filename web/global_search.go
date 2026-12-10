@@ -60,6 +60,11 @@ func (s *Server) globalSearch(w http.ResponseWriter, r *http.Request, u *User) {
 }
 
 func (s *Server) globalSearchCards(ctx context.Context, u *User, boards []Board, query globalSearchQuery, skip, limit int64) ([]Card, error) {
+	filters, matches, err := s.globalSearchPeopleFilters(ctx, u.ID, query)
+	if err != nil || !matches {
+		return nil, err
+	}
+	query.filters = filters
 	collection := s.db.Collection("cards")
 	var cards []Card
 	var selectors bson.A
@@ -151,6 +156,7 @@ func globalSearchInstructions(lang string) []string {
 		"__operator_limit__", tr(lang, "operator-limit"),
 		"__operator_sort__", tr(lang, "operator-sort"),
 		"__operator_label_abbrev__", tr(lang, "operator-label-abbrev"),
+		"__operator_user_abbrev__", tr(lang, "operator-user-abbrev"),
 	}
 	for _, field := range globalSearchSortFields {
 		replacements = append(replacements, "__predicate_"+field.name+"__", tr(lang, field.key))
@@ -158,7 +164,7 @@ func globalSearchInstructions(lang string) []string {
 	for _, op := range globalSearchOperators {
 		replacements = append(replacements, "__operator_"+op.name+"__", tr(lang, op.key))
 	}
-	for _, place := range globalSearchBoardOperators {
+	for _, place := range globalSearchScopedOperators {
 		replacements = append(replacements, "__operator_"+place.name+"__", tr(lang, place.key))
 	}
 	for _, period := range globalSearchPeriods {
@@ -172,7 +178,9 @@ func globalSearchInstructions(lang string) []string {
 	for _, key := range []string{
 		msg("globalSearch-instructions-operator-board"), msg("globalSearch-instructions-operator-list"),
 		msg("globalSearch-instructions-operator-swimlane"), msg("globalSearch-instructions-operator-label"),
-		msg("globalSearch-instructions-operator-hash"), msg("globalSearch-instructions-operator-limit"), msg("globalSearch-instructions-operator-sort"), msg("globalSearch-instructions-operator-number"), msg("globalSearch-instructions-operator-due"), msg("globalSearch-instructions-operator-created"),
+		msg("globalSearch-instructions-operator-hash"), msg("globalSearch-instructions-operator-user"),
+		msg("globalSearch-instructions-operator-at"), msg("globalSearch-instructions-operator-member"),
+		msg("globalSearch-instructions-operator-assignee"), msg("globalSearch-instructions-operator-creator"), msg("globalSearch-instructions-operator-limit"), msg("globalSearch-instructions-operator-sort"), msg("globalSearch-instructions-operator-number"), msg("globalSearch-instructions-operator-due"), msg("globalSearch-instructions-operator-created"),
 		msg("globalSearch-instructions-operator-modified"), msg("globalSearch-instructions-notes-3-2"),
 		msg("globalSearch-instructions-notes-4"), msg("globalSearch-instructions-notes-5"),
 	} {

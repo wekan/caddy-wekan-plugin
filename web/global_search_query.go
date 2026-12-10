@@ -23,11 +23,15 @@ var globalSearchOperators = [...]struct{ name, key string }{
 	{"number", msg("operator-number")},
 }
 
-var globalSearchBoardOperators = [...]struct{ name, key, collection, field string }{
+var globalSearchScopedOperators = [...]struct{ name, key, collection, field string }{
 	{"board", msg("operator-board"), "", ""},
 	{"list", msg("operator-list"), "lists", "listId"},
 	{"swimlane", msg("operator-swimlane"), "swimlanes", "swimlaneId"},
 	{"label", msg("operator-label"), "", "labelIds"},
+	{"user", msg("operator-user"), "users", ""},
+	{"member", msg("operator-member"), "users", "members"},
+	{"assignee", msg("operator-assignee"), "users", "assignees"},
+	{"creator", msg("operator-creator"), "users", "userId"},
 }
 
 var globalSearchPeriods = [...]struct{ name, key string }{
@@ -45,11 +49,11 @@ var globalSearchSortFields = [...]struct{ name, key, field string }{
 }
 
 type globalSearchQuery struct {
-	text        string
-	pageSize    int64
-	sort        bson.D
-	filters     bson.A
-	boardValues [len(globalSearchBoardOperators)][]string
+	text         string
+	pageSize     int64
+	sort         bson.D
+	filters      bson.A
+	scopedValues [len(globalSearchScopedOperators)][]string
 }
 
 // Search words outside operators form the ordinary text query. Quoted values
@@ -74,9 +78,16 @@ func parseGlobalSearch(query, lang string, now time.Time) globalSearchQuery {
 			continue
 		}
 		op, value, hasColon := strings.Cut(token, ":")
-		for _, prefix := range []string{tr(lang, msg("operator-label-abbrev")), "#"} {
-			if text, abbreviated := strings.CutPrefix(token, prefix); abbreviated && prefix != "" {
-				op, value, hasColon = "label", text, true
+		for _, shortcut := range []struct{ operator, translated, fallback string }{
+			{"label", tr(lang, msg("operator-label-abbrev")), "#"},
+			{"user", tr(lang, msg("operator-user-abbrev")), "@"},
+		} {
+			prefix := shortcut.translated
+			if prefix == "" || !strings.HasPrefix(token, prefix) {
+				prefix = shortcut.fallback
+			}
+			if text, abbreviated := strings.CutPrefix(token, prefix); abbreviated {
+				op, value, hasColon = shortcut.operator, text, true
 				break
 			}
 		}
@@ -110,9 +121,9 @@ func parseGlobalSearch(query, lang string, now time.Time) globalSearchQuery {
 					break
 				}
 				if token != "" {
-					for i, place := range globalSearchBoardOperators {
+					for i, place := range globalSearchScopedOperators {
 						if strings.EqualFold(op, place.name) || strings.EqualFold(op, tr(lang, place.key)) {
-							parsed.boardValues[i] = append(parsed.boardValues[i], value)
+							parsed.scopedValues[i] = append(parsed.scopedValues[i], value)
 							token = ""
 							break
 						}
@@ -132,7 +143,7 @@ func parseGlobalSearch(query, lang string, now time.Time) globalSearchQuery {
 			parsed.filters = append(parsed.filters, bson.M{"$or": group})
 		}
 	}
-	if parsed.pageSize == 0 && len(parsed.sort) == 0 && len(parsed.filters) == 0 && !slices.ContainsFunc(parsed.boardValues[:], func(values []string) bool {
+	if parsed.pageSize == 0 && len(parsed.sort) == 0 && len(parsed.filters) == 0 && !slices.ContainsFunc(parsed.scopedValues[:], func(values []string) bool {
 		return len(values) != 0
 	}) {
 		parsed.text = query
@@ -209,14 +220,61 @@ func globalSearchDate(field, value, lang string, now time.Time) bson.M {
 	return bson.M{column: bson.M{"$gte": today.AddDate(0, 0, int(-days))}}
 }
 
+// Resolve usernames once before applying the existing board and card scope.
+func (s *Server) globalSearchPeopleFilters(ctx context.Context, userID string, query globalSearchQuery) (bson.A, bool, error) {
+	out := slices.Clone(query.filters)
+	for i, values := range query.scopedValues {
+		operator := globalSearchScopedOperators[i]
+		if operator.collection != "users" || len(values) == 0 {
+			continue
+		}
+		var ids, usernames bson.A
+		for _, value := range values {
+			if strings.EqualFold(value, "me") {
+				ids = append(ids, userID)
+			} else {
+				usernames = append(usernames, bson.M{"username": bson.Regex{Pattern: queryText("^" + regexp.QuoteMeta(value) + "$"), Options: "i"}})
+			}
+		}
+		if len(usernames) > 0 {
+			cur, err := s.db.Collection("users").Find(ctx, bson.M{"$or": usernames},
+				options.Find().SetProjection(bson.M{"_id": 1}))
+			if err != nil {
+				return nil, false, err
+			}
+			var matches []struct {
+				ID string `bson:"_id"`
+			}
+			if err = cur.All(ctx, &matches); err != nil {
+				return nil, false, err
+			}
+			for _, person := range matches {
+				ids = append(ids, person.ID)
+			}
+		}
+		if len(ids) == 0 {
+			return nil, false, nil
+		}
+		if operator.name == "user" {
+			out = append(out, bson.M{"$or": bson.A{bson.M{"members": dbIn(ids)}, bson.M{"assignees": dbIn(ids)}}})
+		} else {
+			out = append(out, bson.M{operator.field: dbIn(ids)})
+		}
+	}
+	return out, true, nil
+}
+
 // Resolve board-scoped filters. Multiple values of one kind match any value.
 func (s *Server) globalSearchBoardFilters(ctx context.Context, b Board, query globalSearchQuery) (bson.A, bool, error) {
 	out := slices.Clone(query.filters)
-	for i, values := range query.boardValues {
+	for i, values := range query.scopedValues {
 		if len(values) == 0 {
 			continue
 		}
-		place := globalSearchBoardOperators[i]
+		place := globalSearchScopedOperators[i]
+		if place.collection == "users" {
+			continue
+		}
 		if place.name == "board" {
 			title := strings.ToLower(b.Title)
 			if !slices.ContainsFunc(values, func(value string) bool { return strings.Contains(title, strings.ToLower(value)) }) {

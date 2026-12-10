@@ -223,3 +223,51 @@ func TestGlobalSearchLabels(t *testing.T) {
 		}
 	}
 }
+
+func TestGlobalSearchPeople(t *testing.T) {
+	w := newTestWeKan(t)
+	owner := w.seedUser(t, "ann", "pw")
+	bob := w.seedUser(t, "bob", "pw")
+	matchingPrefix := w.seedUser(t, "bobby", "pw")
+	client := w.client(t)
+	w.signIn(t, client, "ann", "pw")
+	b := newRESTBoard(t, w, login(t, w, "ann"), "People search")
+	if _, err := w.db.Collection("users").UpdateOne(t.Context(), bson.M{"_id": owner.ID},
+		bson.M{"$set": bson.M{"profile.language": "fi"}}); err != nil {
+		t.Fatal(err)
+	}
+	for i, card := range []bson.M{
+		{"title": "Member card", "members": bson.A{bob.ID}, "userId": owner.ID},
+		{"title": "Assigned card", "assignees": bson.A{bob.ID}, "userId": owner.ID},
+		{"title": "Created card", "userId": bob.ID},
+		{"title": "Other card", "members": bson.A{matchingPrefix.ID}, "userId": owner.ID},
+	} {
+		card["_id"] = fmt.Sprintf("people-%d", i)
+		card["boardId"], card["listId"], card["swimlaneId"], card["archived"] = b.ID, b.List, b.Swimlane, false
+		if _, err := w.db.Collection("cards").InsertOne(t.Context(), card); err != nil {
+			t.Fatal(err)
+		}
+	}
+	for _, tc := range []struct {
+		query string
+		want  []string
+	}{
+		{"@BoB", []string{"Member card", "Assigned card"}},
+		{"jäsen:bob", []string{"Member card"}},
+		{"assignee:BOB creator:me", []string{"Assigned card"}},
+		{"luoja:bob", []string{"Created card"}},
+		{"member:missing member:bob", []string{"Member card"}},
+		{"user:bo", nil},
+	} {
+		res, html := get(t, client, w.srv.URL+"/global-search?q="+url.QueryEscape(tc.query))
+		if res.StatusCode != 200 || strings.Count(html, "result-card-wrapper") != len(tc.want) {
+			t.Errorf("%q: expected %d results, got HTTP %d and %d results", tc.query, len(tc.want), res.StatusCode, strings.Count(html, "result-card-wrapper"))
+			continue
+		}
+		for _, title := range tc.want {
+			if !strings.Contains(html, title) {
+				t.Errorf("%q: missing %q", tc.query, title)
+			}
+		}
+	}
+}
