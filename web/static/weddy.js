@@ -2263,9 +2263,9 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     event.preventDefault();
     d.item.style.top = (event.clientY - d.offset) + 'px';
     var hit = document.elementFromPoint(event.clientX, event.clientY);
-    var checklist = hit && hit.closest('.js-checklist');
+    var checklist = hit && hit.closest('.js-checklist, .minicard-checklist');
     var target = checklist && checklist.querySelector('.js-checklist-items');
-    if (target && target.closest('.card-checklist-items') === d.box.closest('.card-checklist-items') &&
+    if (target && target.closest('.card-checklist-items, .js-minicard') === d.box.closest('.card-checklist-items, .js-minicard') &&
         target.getAttribute('data-sort-url') && target.getAttribute('data-drag') !== 'off') d.target = target;
     var before = null;
     Array.prototype.some.call(d.target.querySelectorAll(':scope > .js-checklist-item'), function (el) {
@@ -2293,7 +2293,7 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     d.target.querySelectorAll(':scope > .js-checklist-item').forEach(function (el) { body.append('item', el.getAttribute('data-item')); });
     var moved = d.target !== d.box;
     if (moved) {
-      body.set('from', d.box.closest('.js-checklist').getAttribute('data-checklist'));
+      body.set('from', d.box.closest('.js-checklist, .minicard-checklist').getAttribute('data-checklist'));
       body.set('moved', d.item.getAttribute('data-item'));
     }
     fetch(d.target.getAttribute('data-sort-url'), { method: 'POST', credentials: 'same-origin', body: body, headers: { 'X-Weddy-Page': pageId } })
@@ -4612,7 +4612,7 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     interact.maxInteractions(Infinity); // MultiDrag: one interaction per pointer
     interact('.js-minicard[data-card]').draggable({
       allowFrom: '.js-minicard:not(.card-handle-mode), .js-card-drag-handle',
-      ignoreFrom: 'button, a, input, select, textarea',
+      ignoreFrom: 'button, a, input, select, textarea, .minicard-checklist-items[data-sort-url]:not([data-sort-url=""]) .js-checklist-item',
       inertia: false,
       autoScroll: true,
       listeners: {

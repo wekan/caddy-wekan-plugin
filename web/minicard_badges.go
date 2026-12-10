@@ -231,6 +231,7 @@ func (s *Server) annotateMinicards(ctx context.Context, b *Board, viewer *User, 
 		}
 	}
 	showCount := boardFlag(board, "allowsChecklistCountBadgeOnMinicard", false)
+	allowChecklistDrag := boardFlag(board, "allowsChecklistItemDragging", true)
 	checklistIDs := make(bson.A, 0, len(all))
 	for _, card := range all {
 		if card.minicardChecklistSource != "" {
@@ -260,6 +261,11 @@ func (s *Server) annotateMinicards(ctx context.Context, b *Board, viewer *User, 
 				c.MinicardChecklistTitle = showChecklistTitle
 				checklist := checklists[c.minicardChecklistSource]
 				c.MinicardChecklists = slices.Clone(checklist.shown)
+				if len(c.MinicardChecklists) > 0 && (!allowChecklistDrag || c.Type == "cardType-linkedCard" || !b.WritableIn(ctx, s, viewer, "write", c)) {
+					for i := range c.MinicardChecklists {
+						c.MinicardChecklists[i].Sortable = false
+					}
+				}
 				c.MinicardChecklistCount = checklist.count
 				if showLists || (allowIndividualList && c.minicardListRequested) {
 					c.MinicardListName = lanes[i].Lists[j].Title
@@ -331,6 +337,7 @@ func minicardPickedPeople(names map[string]minicardPerson, ids []string, boardID
 type minicardChecklist struct {
 	ID, Title, Due string
 	Percent        int
+	Sortable       bool
 	Items          []minicardChecklistItem
 	// Collapsed: folded by the user, on the minicard and the card alike (#1591).
 	Collapsed bool
@@ -429,7 +436,11 @@ func (s *Server) minicardChecklists(ctx context.Context, cardIDs bson.A, count b
 		if l.Shown {
 			entry := out[l.CardID]
 			tally := progress[l.ID]
-			item := minicardChecklist{ID: l.ID, Title: l.Title, Items: byList[l.ID], Percent: checklistPercent(tally.Finished, tally.Total)}
+			item := minicardChecklist{
+				ID: l.ID, Title: l.Title, Items: byList[l.ID],
+				Percent:  checklistPercent(tally.Finished, tally.Total),
+				Sortable: !l.HideAll && !l.HideChecked,
+			}
 			if due := dueDateOf(l.DueAt).At; dueFormat != "" && due != nil {
 				item.Due = formatDateByUserPreference(*due, dueFormat, true, "")
 			}
