@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-comment": "`__operator_comment__:<text>` - ​​*<text>* కలిగి ఉన్న వ్యాఖ్యతో కార్డ్‌లు.",
+  "operator-comment": "వ్యాఖ్యానించండి",
   "globalSearch-instructions-operator-assignee": "`__operator_assignee__:<username>` - ​​*<username>* *అసైనీ* అయిన కార్డ్‌లు",
   "globalSearch-instructions-operator-at": "`__operator_user_abbrev__username` - ​​`user:<username>` కోసం సంక్షిప్తలిపి",
   "globalSearch-instructions-operator-creator": "`__operator_creator__:<username>` - ​​*<username>* కార్డ్ సృష్టికర్త అయిన కార్డ్‌లు",

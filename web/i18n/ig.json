@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-comment": "`__operator_comment__:<text>` - ​​kaadị nwere nkọwa nwere *<text>*.",
+  "operator-comment": "ikwu okwu",
   "globalSearch-instructions-operator-assignee": "`__operator_assignee__:<username>` - ​​kaadị ebe *<username>* bụ onye ọrụ *",
   "globalSearch-instructions-operator-at": "`__operator_user_abbrev__username` - ​​mkpirisi maka `user:<username>`",
   "globalSearch-instructions-operator-creator": "`__operator_creator__:<username>` - ​​kaadị ebe *<username>* bụ onye kere kaadị ahụ",

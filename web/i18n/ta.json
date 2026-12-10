@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-comment": "`__operator_comment__:<உரை>` - *<உரை>* ஐக் கொண்ட கருத்து உள்ள அட்டைகள்.",
+  "operator-comment": "கருத்து",
   "globalSearch-instructions-operator-assignee": "`__operator_assignee__:<பயனர்பெயர்>` - *<பயனர்பெயர்>* *ஒப்படைக்கப்பட்டவராக* உள்ள அட்டைகள்",
   "globalSearch-instructions-operator-at": "`__operator_user_abbrev__பயனர்பெயர்` - `user:<பயனர்பெயர்>` இன் சுருக்கம்",
   "globalSearch-instructions-operator-creator": "`__operator_creator__:<பயனர்பெயர்>` - *<பயனர்பெயர்>* அட்டையை உருவாக்கியவராக உள்ள அட்டைகள்",

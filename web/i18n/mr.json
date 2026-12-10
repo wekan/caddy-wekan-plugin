@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-comment": "`__operator_comment__:<text>` - *<text>* असलेली टिप्पणी असणारी कार्डे.",
+  "operator-comment": "टिप्पणी",
   "globalSearch-instructions-operator-assignee": "`__operator_assignee__:<username>` - *<username>* हा *नियुक्त सदस्य* असलेली कार्डे",
   "globalSearch-instructions-operator-at": "`__operator_user_abbrev__username` - `user:<username>` चे लघुरूप",
   "globalSearch-instructions-operator-creator": "`__operator_creator__:<username>` - *<username>* हा कार्डाचा निर्माता असलेली कार्डे",

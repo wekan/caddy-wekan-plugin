@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-comment": "`__operator_comment__:<text>` - *<text>* ပါသော မှတ်ချက်ရှိသည့် ကတ်များ။",
+  "operator-comment": "မှတ်ချက်",
   "globalSearch-instructions-operator-assignee": "`__operator_assignee__:<username>` - *<username>* သည် *တာဝန်ပေးခံရသူ* ဖြစ်သော ကတ်များ",
   "globalSearch-instructions-operator-at": "`__operator_user_abbrev__username` - `user:<username>` ၏ အတိုကောက်",
   "globalSearch-instructions-operator-creator": "`__operator_creator__:<username>` - *<username>* သည် ကတ်ဖန်တီးသူ ဖြစ်သော ကတ်များ",

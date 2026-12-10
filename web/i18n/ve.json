@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-comment": "`__operator_comment__:<text>` - makhadi a re na muhumbulo u re na *<text>*.",
+  "operator-comment": "muhumbulo",
   "globalSearch-instructions-operator-assignee": "`__operator_assignee__:<username>` - makhadi ane *<username>* a vha o avhelwa mushumo wao",
   "globalSearch-instructions-operator-at": "`__operator_user_abbrev__username` - nḓila pfufhi ya `user:<username>`",
   "globalSearch-instructions-operator-creator": "`__operator_creator__:<username>` - makhadi ane *<username>* a vha musiki wao",

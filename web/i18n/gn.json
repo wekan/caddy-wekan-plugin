@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-comment": "`__operator_comment__:<text>` - kuatia'i oguerekóva ñe'ẽrysýi *<text>* reheve.",
+  "operator-comment": "ñe'ẽrysýi",
   "globalSearch-instructions-operator-assignee": "`__operator_assignee__:<username>` - kuatia'i *<username>* ha'ehápe *oñeme'ẽva*",
   "globalSearch-instructions-operator-at": "`__operator_user_abbrev__username` - ñemombyky `user:<username>` pegua",
   "globalSearch-instructions-operator-creator": "`__operator_creator__:<username>` - kuatia'i *<username>* ha'ehápe kuatia'i apohára",

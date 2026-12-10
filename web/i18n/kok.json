@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-comment": "`__operator_comment__:<text>` - *<text>* आशिल्ली टिप्पणी आसपी कार्डां.",
+  "operator-comment": "टिप्पणी",
   "globalSearch-instructions-operator-assignee": "`__operator_assignee__:<username>` - *<username>* नेमिल्लो आशिल्लीं कार्डां",
   "globalSearch-instructions-operator-at": "`__operator_user_abbrev__username` - `user:<username>` चें ल्हान रूप",
   "globalSearch-instructions-operator-creator": "`__operator_creator__:<username>` - *<username>* कार्डाचो निर्मातो आशिल्लीं कार्डां",

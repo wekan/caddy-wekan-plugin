@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-comment": "`__operator_comment__:<text>` - *<text>* وول تبصرٕ یِمن کارڈن منٛز چھُ۔",
+  "operator-comment": "تبصرٕ",
   "globalSearch-instructions-operator-assignee": "`__operator_assignee__:<username>` - یِتھ *<username>* اکھ *ذمہ دار* چھُ",
   "globalSearch-instructions-operator-at": "`__operator_user_abbrev__username` - `user:<username>` خٲطرٕ مختصر طریقہٕ",
   "globalSearch-instructions-operator-creator": "`__operator_creator__:<username>` - یِتھ *<username>* کارڈُک خالق چھُ",

@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-comment": "`__operator_comment__:<text>` - kartad, miččen sel’genzoituses om *<text>*.",
+  "operator-comment": "sel’genzoituz",
   "globalSearch-instructions-operator-assignee": "`__operator_assignee__:<username>` - kartad, miččil *<username>* om *märitud kävutai*",
   "globalSearch-instructions-operator-at": "`__operator_user_abbrev__username` - lühetud `kävutai:<username>`",
   "globalSearch-instructions-operator-creator": "`__operator_creator__:<username>` - kartad, miččil *<username>* om kartan tegii",

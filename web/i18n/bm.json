@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-comment": "`__operator_comment__:<text>` - karata minnu kuma kɔnɔ *<text>* bɛ yen.",
+  "operator-comment": "kuma",
   "globalSearch-instructions-operator-assignee": "`__operator_assignee__:<username>` - karata minnu na *<username>* ye *assignee* ye",
   "globalSearch-instructions-operator-at": "`__operator_user_abbrev__username` - surunsira `user:<username>` kama",
   "globalSearch-instructions-operator-creator": "`__operator_creator__:<username>` - karata minnu dabɔla ye *<username>* ye",

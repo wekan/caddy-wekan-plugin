@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-comment": "`__operator_comment__:<text>` - * <text> ​​* bolan teswirli kartoçkalar.",
+  "operator-comment": "teswir",
   "globalSearch-instructions-operator-assignee": "`__operator_assignee__:<username>` - * <username> ​​* * bellän * kartoçkalar",
   "globalSearch-instructions-operator-at": "`__operator_user_abbrev__username` - `user:<username>` ​​üçin stenografiýa",
   "globalSearch-instructions-operator-creator": "`__operator_creator__:<username>` - * <username> ​​* kartoçkany döreden kartoçkalar",

@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-comment": "`__operator_comment__:<text>` - kort við einari viðmerking, sum inniheldur *<text>*.",
+  "operator-comment": "viðmerking",
   "globalSearch-instructions-operator-assignee": "`__operator_assignee__:<username>` - kort, har *<username>* er *ábyrgdari*",
   "globalSearch-instructions-operator-at": "`__operator_user_abbrev__username` - stytting fyri `user:<username>`",
   "globalSearch-instructions-operator-creator": "`__operator_creator__:<username>` - kort, har *<username>* er stovnari kortsins",

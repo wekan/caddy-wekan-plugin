@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-comment": "`__operator_comment__:<text>` - ​​קאַרדס מיט אַ באַמערקונג מיט *<text>*.",
+  "operator-comment": "באַמערקונג",
   "globalSearch-instructions-operator-assignee": "`__operator_assignee__:<username>` - ​​קאַרדס ווו *<username>* איז אַן * אַסיינדעע*",
   "globalSearch-instructions-operator-at": "`__operator_user_abbrev__username` - ​​סטענאָגראַפיע פֿאַר `user:<username>`",
   "globalSearch-instructions-operator-creator": "`__operator_creator__:<username>` - ​​קאַרדס ווו *<username>* איז דער שאַפֿער פון די קאָרט",

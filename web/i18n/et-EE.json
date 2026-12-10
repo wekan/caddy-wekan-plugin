@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-comment": "`__operator_comment__:<tekst>` - kaardid, mille kommentaar sisaldab *<tekst>*.",
+  "operator-comment": "kuidas",
   "globalSearch-instructions-operator-assignee": "`__operator_assignee__:<username>` - kaardid, kus *<username>* on *assignee*.",
   "globalSearch-instructions-operator-at": "`__operator_user_abbrev__username` - lühend sõnastusele `user:<username>`.",
   "globalSearch-instructions-operator-creator": "`__operator_creator__:<username>` - kaardid, kus *<username>* on kaardi looja.",

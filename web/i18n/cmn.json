@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-comment": "`__operator_comment__:<text>` - 带有包含 *<text>* 的注释的卡片。",
+  "operator-comment": "评论",
   "globalSearch-instructions-operator-assignee": "`__operator_assignee__:<username>` - 卡，其中 *<username>* 是*受让人*",
   "globalSearch-instructions-operator-at": "`__operator_user_abbrev__username` - `user:<username>` 的简写",
   "globalSearch-instructions-operator-creator": "`__operator_creator__:<username>` - 卡，其中 *<username>* 是卡的创建者",

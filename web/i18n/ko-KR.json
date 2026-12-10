@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-comment": "`__operator_comment__:<텍스트>` - *<텍스트>* 를 포함하는 댓글이 있는 카드.",
+  "operator-comment": "댓글",
   "globalSearch-instructions-operator-assignee": "`__operator_assignee__:<사용자이름>` - *<사용자이름>* 이 *담당자* 인 카드",
   "globalSearch-instructions-operator-at": "`__operator_user_abbrev__사용자이름` - `user:<사용자이름>` 의 줄임 표현",
   "globalSearch-instructions-operator-creator": "`__operator_creator__:<사용자이름>` - *<사용자이름>* 이 카드를 만든 사람인 카드",

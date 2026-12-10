@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-comment": "`__operator_comment__:<text>` - cártaí le nóta tráchta ina bhfuil *<text>*.",
+  "operator-comment": "nóta tráchta",
   "globalSearch-instructions-operator-assignee": "`__operator_assignee__:<username>` - cártaí ina bhfuil *<username>* ina *shannaitheoir*",
   "globalSearch-instructions-operator-at": "`__operator_user_abbrev__username` - gearrleagan ar `user:<username>`",
   "globalSearch-instructions-operator-creator": "`__operator_creator__:<username>` - cártaí arb é *<username>* a gcruthaitheoir",

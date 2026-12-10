@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-comment": "`__operator_comment__:<text>` - spjöld með athugasemd sem inniheldur *<text>*.",
+  "operator-comment": "athugasemd",
   "globalSearch-instructions-operator-assignee": "`__operator_assignee__:<username>` - spjöld þar sem *<username>* er *ábyrgðaraðili*",
   "globalSearch-instructions-operator-at": "`__operator_user_abbrev__username` - stytting fyrir `user:<username>`",
   "globalSearch-instructions-operator-creator": "`__operator_creator__:<username>` - spjöld þar sem *<username>* er höfundur spjaldsins",

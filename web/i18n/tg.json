@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-comment": "`__operator_comment__:<text>` - кортҳое бо шарҳи дорои *<text>*.",
+  "operator-comment": "шарҳ",
   "globalSearch-instructions-operator-assignee": "`__operator_assignee__:<username>` - кортҳое, ки *<username>* дар онҳо *масъул* аст",
   "globalSearch-instructions-operator-at": "`__operator_user_abbrev__username` - шакли кӯтоҳи `user:<username>`",
   "globalSearch-instructions-operator-creator": "`__operator_creator__:<username>` - кортҳое, ки *<username>* созандаи корт аст",

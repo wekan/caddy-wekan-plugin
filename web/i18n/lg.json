@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-comment": "`__operator_comment__:<text>` - kaadi na ky'okwogera containing *<text>*.",
+  "operator-comment": "ky'okwogera",
   "globalSearch-instructions-operator-assignee": "`__operator_assignee__:<username>` - kaadi wa *<username>* kiri *assignee*",
   "globalSearch-instructions-operator-at": "`__operator_user_abbrev__username` - shorthand ku lwa `mukozesa:<username>`",
   "globalSearch-instructions-operator-creator": "`__operator_creator__:<username>` - kaadi wa *<username>* kiri card's omutonzi",

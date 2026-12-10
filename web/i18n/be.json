@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-comment": "`__operator_comment__:<text>` - карткі з каментарыем, які змяшчае *<text>*.",
+  "operator-comment": "каментар",
   "globalSearch-instructions-operator-assignee": "`__operator_assignee__:<username>` - карткі, дзе *<username>* з'яўляецца *прызначаным*",
   "globalSearch-instructions-operator-at": "`__operator_user_abbrev__username` - скарот для `user:<username>`",
   "globalSearch-instructions-operator-creator": "`__operator_creator__:<username>` - карткі, дзе *<username>* з'яўляецца стваральнікам карткі",

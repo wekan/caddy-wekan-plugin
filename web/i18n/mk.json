@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-comment": "`__operator_comment__:<text>` — карти со коментар што содржи *<text>*.",
+  "operator-comment": "коментар",
   "globalSearch-instructions-operator-assignee": "`__operator_assignee__:<username>` — карти каде што *<username>* е *одговорно лице*",
   "globalSearch-instructions-operator-at": "`__operator_user_abbrev__username` — кратенка за `user:<username>`",
   "globalSearch-instructions-operator-creator": "`__operator_creator__:<username>` — карти чиј создавач е *<username>*",

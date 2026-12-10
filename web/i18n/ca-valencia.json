@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-comment": "`__operator_comment__:<text>` - fitxes amb un comentari que contingui *<text>*.",
+  "operator-comment": "comentar",
   "globalSearch-instructions-operator-assignee": "`__operator_assignee__:<username>` - fitxes on *<username>* és un *assignat*",
   "globalSearch-instructions-operator-at": "`__operator_user_abbrev__username` - abreviatura de `user:<username>`",
   "globalSearch-instructions-operator-creator": "`__operator_creator__:<username>` - fitxes on *<username>* és el creador de la fitxa",

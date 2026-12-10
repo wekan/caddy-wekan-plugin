@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-comment": "`__operator_comment__:<text>` - kertu kanthi komentar sing ngemot *<text>*.",
+  "operator-comment": "komentar-teks",
   "globalSearch-instructions-operator-assignee": "`__operator_assignee__:<username>` - kertu sing *<username>* dadi *wong sing ditugasake*",
   "globalSearch-instructions-operator-at": "`__operator_user_abbrev__username` - cekakan kanggo `user:<username>`",
   "globalSearch-instructions-operator-creator": "`__operator_creator__:<username>` - kertu sing *<username>* dadi panggawe kertu",

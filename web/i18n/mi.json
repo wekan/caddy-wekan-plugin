@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-comment": "`__operator_comment__:<text>` - ngā kāri whai tākupu kei roto te *<text>*.",
+  "operator-comment": "tākupu",
   "globalSearch-instructions-operator-assignee": "`__operator_assignee__:<username>` - ngā kāri he *kaiwhiwhi* a *<username>*",
   "globalSearch-instructions-operator-at": "`__operator_user_abbrev__username` - whakapoto mō `user:<username>`",
   "globalSearch-instructions-operator-creator": "`__operator_creator__:<username>` - ngā kāri ko *<username>* te kaiwaihanga",

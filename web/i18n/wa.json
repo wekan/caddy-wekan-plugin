@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-comment": "`__operator_comment__:<text>` - cåtes avou ene rimåke ki contént *<text>*.",
+  "operator-comment": "rimåke",
   "globalSearch-instructions-operator-assignee": "`__operator_assignee__:<username>` - cåtes ki sont dinêyes a *<username>*",
   "globalSearch-instructions-operator-at": "`__operator_user_abbrev__no` - racourti po `user:<no>`",
   "globalSearch-instructions-operator-creator": "`__operator_creator__:<username>` - cåtes askepieyes pa *<username>*",

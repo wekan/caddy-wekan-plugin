@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-comment": "`__operator_comment__:<text>` - البطاقات التي بها تعليق يحتوي على *<text>*.",
+  "operator-comment": "تعليق",
   "globalSearch-instructions-operator-assignee": "`__operator_assignee__:<username>` - البطاقات التي يكون فيها *<username>* *مكلَّفاً*",
   "globalSearch-instructions-operator-at": "`__operator_user_abbrev__username` - اختصار لـ `user:<username>`",
   "globalSearch-instructions-operator-creator": "`__operator_creator__:<username>` - البطاقات التي يكون فيها *<username>* منشئ البطاقة",

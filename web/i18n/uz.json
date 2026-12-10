@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-comment": "`__operator_comment__:<text>` - ​​*<text>* ni o'z ichiga olgan izohli kartalar.",
+  "operator-comment": "izoh",
   "globalSearch-instructions-operator-assignee": "`__operator_assignee__:<username>` - ​​*<username>* *tayinlangan shaxs* boʻlgan kartalar",
   "globalSearch-instructions-operator-at": "`__operator_user_abbrev__username` - ​​`user:<username>` ning qisqartmasi",
   "globalSearch-instructions-operator-creator": "`__operator_creator__:<username>` - ​​*<username>* kartani yaratuvchisi bo'lgan kartalar",

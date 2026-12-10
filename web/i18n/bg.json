@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-comment": "`__operator_comment__:<текст>` - карти с коментар, съдържащ *<текст>*.",
+  "operator-comment": "коментар",
   "globalSearch-instructions-operator-assignee": "`__operator_assignee__:<потребителско име>` - карти, в които *<потребителско име>* е *изпълнител*",
   "globalSearch-instructions-operator-at": "`__operator_user_abbrev__потребителско_име` - съкратен запис за `user:<потребителско_име>`",
   "globalSearch-instructions-operator-creator": "`__operator_creator__:<потребителско име>` - карти, създадени от *<потребителско име>*",

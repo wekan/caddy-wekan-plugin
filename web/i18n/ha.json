@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-comment": "`__operator_comment__:<text>` - katunan da ke da sharhi mai ɗauke da *<text>*.",
+  "operator-comment": "sharhi",
   "globalSearch-instructions-operator-assignee": "`__operator_assignee__:<username>` - katunan da *<username>* yake *wanda aka sanya wa*",
   "globalSearch-instructions-operator-at": "`__operator_user_abbrev__username` - gajeriyar hanya ta `user:<username>`",
   "globalSearch-instructions-operator-creator": "`__operator_creator__:<username>` - katunan da *<username>* shi ne mai ƙirƙirar katin",

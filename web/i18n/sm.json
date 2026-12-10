@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-comment": "`__operator_comment__:<text>` - pepa e iai se faamatalaga o loo aofia ai le *<text>*.",
+  "operator-comment": "faamatalaga",
   "globalSearch-instructions-operator-assignee": "`__operator_assignee__:<username>` - pepa o loo avea ai *<username>* ma *lē ua tofia*",
   "globalSearch-instructions-operator-at": "`__operator_user_abbrev__username` - faapuupuuga mo `user:<username>`",
   "globalSearch-instructions-operator-creator": "`__operator_creator__:<username>` - pepa o *<username>* o lē na faia le pepa",

@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-comment": "`__operator_comment__:<text>` - kad ngon saboh komen nyang na *<text>*.",
+  "operator-comment": "komen",
   "globalSearch-instructions-operator-assignee": "`__operator_assignee__:<username>` - kad nyang *<username>* jadi *penerima tugas*",
   "globalSearch-instructions-operator-at": "`__operator_user_abbrev__username` - singkatan keu `user:<username>`",
   "globalSearch-instructions-operator-creator": "`__operator_creator__:<username>` - kad nyang *<username>* jadi peumbuet kad",

@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-comment": "`__operator_comment__:<text>` - *<text>* ଧାରଣ କରିଥିବା ଏକ ମନ୍ତବ୍ୟ ସହିତ କାର୍ଡ।",
+  "operator-comment": "ମନ୍ତବ୍ୟ",
   "globalSearch-instructions-operator-assignee": "`__operator_assignee__:<username>` - କାର୍ଡ ଯେଉଁଠାରେ *<username>* ଜଣେ *ନ୍ୟସ୍ତକାରୀ*",
   "globalSearch-instructions-operator-at": "`__operator_user_abbrev__username` - `user:<username>` ପାଇଁ ଶୋର୍ଥାଣ୍ଡ୍",
   "globalSearch-instructions-operator-creator": "`__operator_creator__:<username>` - କାର୍ଡ ଯେଉଁଠାରେ *<username>* କାର୍ଡର ସୃଷ୍ଟିକର୍ତ୍ତା",

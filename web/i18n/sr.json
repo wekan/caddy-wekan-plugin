@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-comment": "`__operator_comment__:<речи>` - све картице где су у расправи коришћене следеће *<речи>*.",
+  "operator-comment": "мишљење",
   "globalSearch-instructions-operator-assignee": "`__operator_assignee__:<неко>` - картице где је *<неко>* пуномоћник",
   "globalSearch-instructions-operator-at": "`__operator_user_abbrev__корисничко име` - скраћеница за `user:<корисничко име>`",
   "globalSearch-instructions-operator-creator": "`__operator_creator__:<неко>` - картице које је завео *<неко>*",

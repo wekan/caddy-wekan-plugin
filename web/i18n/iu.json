@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-comment": "`__operator_comment__:<text>` - *<text>* ᐃᓗᓕᓕᒻᒥᒃ ᐅᖃᐅᓯᓕᓐᓂ ᐊᓪᓚᖅᓯᒪᔪᑦ.",
+  "operator-comment": "ᐅᖃᐅᓯᖅ",
   "globalSearch-instructions-operator-assignee": "`__operator_assignee__:<username>` - *<username>* *ᑎᓕᔭᐅᕝᕕᖏᓐᓂ* ᐊᓪᓚᖅᓯᒪᔪᑦ",
   "globalSearch-instructions-operator-at": "`__operator_user_abbrev__username` - `user:<username>` ᓇᐃᓐᓂᖓ",
   "globalSearch-instructions-operator-creator": "`__operator_creator__:<username>` - *<username>* ᐊᓪᓚᖅᓯᒪᔫᑉ ᓴᓇᔨᐅᕝᕕᖏᓐᓂ ᐊᓪᓚᖅᓯᒪᔪᑦ",

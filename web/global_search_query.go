@@ -28,6 +28,7 @@ var globalSearchScopedOperators = [...]struct{ name, key, collection, field stri
 	{"list", msg("operator-list"), "lists", "listId"},
 	{"swimlane", msg("operator-swimlane"), "swimlanes", "swimlaneId"},
 	{"label", msg("operator-label"), "", "labelIds"},
+	{"comment", msg("operator-comment"), "card_comments", "_id"},
 	{"user", msg("operator-user"), "users", ""},
 	{"member", msg("operator-member"), "users", "members"},
 	{"assignee", msg("operator-assignee"), "users", "assignees"},
@@ -299,18 +300,24 @@ func (s *Server) globalSearchBoardFilters(ctx context.Context, b Board, query gl
 			out = append(out, bson.M{place.field: dbIn(ids)})
 			continue
 		}
-		titles := make(bson.A, 0, len(values))
-		for _, value := range values {
-			titles = append(titles, bson.M{"title": bson.Regex{Pattern: queryText(regexp.QuoteMeta(value)), Options: "i"}})
+		textField, idField := "title", "_id"
+		boardScope := eq(b.ID)
+		scoped := bson.M{"boardId": boardScope}
+		if place.name == "comment" {
+			textField, idField = "text", "cardId"
+			scoped = bson.M{"$or": bson.A{bson.M{"boardId": boardScope}, bson.M{"boardId": nil}}}
 		}
-		cursor, err := s.db.Collection(place.collection).Find(ctx, bson.M{"boardId": eq(b.ID), "$or": titles},
-			options.Find().SetProjection(bson.M{"_id": 1}))
+		textMatches := make(bson.A, 0, len(values))
+		for _, value := range values {
+			textMatches = append(textMatches, bson.M{textField: bson.Regex{Pattern: queryText(regexp.QuoteMeta(value)), Options: "i"}})
+		}
+		cursor, err := s.db.Collection(place.collection).Find(ctx,
+			bson.M{"$and": bson.A{scoped, bson.M{"$or": textMatches}}},
+			options.Find().SetProjection(bson.M{idField: 1}))
 		if err != nil {
 			return nil, false, err
 		}
-		var rows []struct {
-			ID string `bson:"_id"`
-		}
+		var rows []bson.M
 		if err := cursor.All(ctx, &rows); err != nil {
 			return nil, false, err
 		}
@@ -319,7 +326,7 @@ func (s *Server) globalSearchBoardFilters(ctx context.Context, b Board, query gl
 		}
 		ids := make(bson.A, 0, len(rows))
 		for _, row := range rows {
-			ids = append(ids, row.ID)
+			ids = append(ids, docString(row, idField))
 		}
 		out = append(out, bson.M{place.field: dbIn(ids)})
 	}

@@ -271,3 +271,46 @@ func TestGlobalSearchPeople(t *testing.T) {
 		}
 	}
 }
+
+func TestGlobalSearchComments(t *testing.T) {
+	w := newTestWeKan(t)
+	owner := w.seedUser(t, "ann", "pw")
+	client := w.client(t)
+	w.signIn(t, client, "ann", "pw")
+	token := login(t, w, "ann")
+	board := newRESTBoard(t, w, token, "Comment search")
+	other := newRESTBoard(t, w, token, "Other board")
+	update := func(collection, id string, values bson.M) {
+		t.Helper()
+		if _, err := w.db.Collection(collection).UpdateOne(t.Context(), bson.M{"_id": id},
+			bson.M{"$set": values}); err != nil {
+			t.Fatal(err)
+		}
+	}
+	update("users", owner.ID, bson.M{"profile.language": "fi"})
+	update("cards", board.Card, bson.M{"title": "Expected card"})
+	update("cards", other.Card, bson.M{"title": "Unrelated card", "description": "Review [today]"})
+	for _, comment := range []bson.M{
+		{"_id": "comment-legacy", "cardId": board.Card, "text": "Review [today]"},
+		{"_id": "comment-other", "cardId": other.Card, "boardId": other.ID, "text": "Review later"},
+		{"_id": "comment-wrong-board", "cardId": other.Card, "boardId": board.ID, "text": "Review [today]"},
+	} {
+		if _, err := w.db.Collection("card_comments").InsertOne(t.Context(), comment); err != nil {
+			t.Fatal(err)
+		}
+	}
+	for _, tc := range []struct {
+		query string
+		want  int
+	}{
+		{`kommentti:"Review [today]"`, 1},
+		{`kommentti:"Review [today]" comment:"Review later"`, 2},
+		{`comment:"Review [today]" title:Unrelated`, 0},
+	} {
+		res, html := get(t, client, w.srv.URL+"/global-search?q="+url.QueryEscape(tc.query))
+		if res.StatusCode != 200 || strings.Count(html, "result-card-wrapper") != tc.want ||
+			(tc.want == 1 && !strings.Contains(html, "Expected card")) {
+			t.Errorf("%q: expected %d results, got HTTP %d and %d results", tc.query, tc.want, res.StatusCode, strings.Count(html, "result-card-wrapper"))
+		}
+	}
+}

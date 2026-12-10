@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-comment": "`__operator_comment__:<text>` - *<text>* അടങ്ങിയ അഭിപ്രായമുള്ള കാർഡുകൾ.",
+  "operator-comment": "അഭിപ്രായം",
   "globalSearch-instructions-operator-assignee": "`__operator_assignee__:<username>` - *<username>* ഒരു *assignee* ആയ കാർഡുകൾ",
   "globalSearch-instructions-operator-at": "`__operator_user_abbrev__username` - `user:<username>` എന്നതിന്റെ ചുരുക്കരൂപം",
   "globalSearch-instructions-operator-creator": "`__operator_creator__:<username>` - *<username>* കാർഡിന്റെ സ്രഷ്ടാവായ കാർഡുകൾ",

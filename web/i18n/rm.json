@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-comment": "`__operator_comment__:<text>` - cartas cun in commentari che cuntegna *<text>*.",
+  "operator-comment": "coment",
   "globalSearch-instructions-operator-assignee": "`__operator_assignee__:<username>` - cartas nua che *<username>* è ina *persuna responsabla*",
   "globalSearch-instructions-operator-at": "`__operator_user_abbrev__username` - abbreviazion per `user:<username>`",
   "globalSearch-instructions-operator-creator": "`__operator_creator__:<username>` - cartas nua che *<username>* è il creatur da la carta",

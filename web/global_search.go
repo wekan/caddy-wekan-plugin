@@ -177,7 +177,7 @@ func globalSearchInstructions(lang string) []string {
 	}
 	for _, key := range []string{
 		msg("globalSearch-instructions-operator-board"), msg("globalSearch-instructions-operator-list"),
-		msg("globalSearch-instructions-operator-swimlane"), msg("globalSearch-instructions-operator-label"),
+		msg("globalSearch-instructions-operator-swimlane"), msg("globalSearch-instructions-operator-comment"), msg("globalSearch-instructions-operator-label"),
 		msg("globalSearch-instructions-operator-hash"), msg("globalSearch-instructions-operator-user"),
 		msg("globalSearch-instructions-operator-at"), msg("globalSearch-instructions-operator-member"),
 		msg("globalSearch-instructions-operator-assignee"), msg("globalSearch-instructions-operator-creator"), msg("globalSearch-instructions-operator-limit"), msg("globalSearch-instructions-operator-sort"), msg("globalSearch-instructions-operator-number"), msg("globalSearch-instructions-operator-due"), msg("globalSearch-instructions-operator-created"),

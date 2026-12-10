@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-comment": "`__operator_comment__:<text>` - kartennoù gant un evezhiadenn enni *<text>*.",
+  "operator-comment": "aneg",
   "globalSearch-instructions-operator-assignee": "`__operator_assignee__:<username>` - kartennoù ma’z eo *<username>* un den *karget* anezho",
   "globalSearch-instructions-operator-at": "`__operator_user_abbrev__anv` - berradur evit `user:<anv>`",
   "globalSearch-instructions-operator-creator": "`__operator_creator__:<username>` - kartennoù ma’z eo *<username>* krouer ar gartenn",

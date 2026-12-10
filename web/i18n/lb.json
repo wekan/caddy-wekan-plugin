@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-comment": "`__operator_comment__:<text>` – Kaarten mat engem Kommentar, dat *<text>* enthält.",
+  "operator-comment": "Kommentar",
   "globalSearch-instructions-operator-assignee": "`__operator_assignee__:<username>` – Kaarten, denen *<username>* *zugewiesen* ass",
   "globalSearch-instructions-operator-at": "`__operator_user_abbrev__username` – Kurzform fir `user:<username>`",
   "globalSearch-instructions-operator-creator": "`__operator_creator__:<username>` – Kaarten, déi vun *<username>* angelegt goufen",

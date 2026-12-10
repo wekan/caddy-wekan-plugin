@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-comment": "`__operator_comment__:<text>` - cjartis cun commenti contenenti *<text>*.",
+  "operator-comment": "coment",
   "globalSearch-instructions-operator-assignee": "`__operator_assignee__:<username>` - cjartis dove *<username>* è un *assegnatario*",
   "globalSearch-instructions-operator-at": "`__operator_user_abbrev__username` - abbreviazione par `user:<username>`",
   "globalSearch-instructions-operator-creator": "`__operator_creator__:<username>` - cjartis in cui *<username>* è il creetoris de cjarte",

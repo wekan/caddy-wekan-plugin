@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-comment": "`__operator_comment__:<text>` - dikarata ka e tlhaloso e e nang le *<text>*.",
+  "operator-comment": "tlhaloso",
   "globalSearch-instructions-operator-assignee": "`__operator_assignee__:<username>` - dikarata kwa *<username>* ke e *assignee*",
   "globalSearch-instructions-operator-at": "`__operator_user_abbrev__username` - shorthand go `modirisi:<username>`",
   "globalSearch-instructions-operator-creator": "`__operator_creator__:<username>` - dikarata kwa *<username>* ke card's modiri",

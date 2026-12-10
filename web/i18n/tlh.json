@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-comment": "`__operator_comment__:<text>` - *<text>* ghajbogh QInHom ghajbogh 'echletHommey",
+  "operator-comment": "QInHom",
   "globalSearch-instructions-operator-assignee": "`__operator_assignee__:<username>` - *<username>*vaD Qu' noblu'bogh 'echletHommey",
   "globalSearch-instructions-operator-at": "`__operator_user_abbrev__username` - `user:<username>` ghItlhmeH mIw ngoch",
   "globalSearch-instructions-operator-creator": "`__operator_creator__:<username>` - *<username>* chenmoHbogh 'echletHommey",

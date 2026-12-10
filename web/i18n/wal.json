@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-comment": "`__operator_comment__:<text>` - *<text>* oykkiya qofay de'iya kaardiyaata.",
+  "operator-comment": "qofaa",
   "globalSearch-instructions-operator-assignee": "`__operator_assignee__:<username>` - *<username>* *oosoy imettidaagaa* gidiya kaardiyaata",
   "globalSearch-instructions-operator-at": "`__operator_user_abbrev__username` - `user:<username>` guuxxa xaafettaa",
   "globalSearch-instructions-operator-creator": "`__operator_creator__:<username>` - *<username>* kaardiyaa medhdhidaagaa gidiya kaardiyaata",

@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-comment": "`__operator_comment__:<text>` - amatlapaltin ica tlahtolpehualiztli tlen quipia *<text>*.",
+  "operator-comment": "tlahtolpehualiztli",
   "globalSearch-instructions-operator-assignee": "`__operator_assignee__:<username>` - amatlapaltin campa *<username>* cah *tlanahuatilli*",
   "globalSearch-instructions-operator-at": "`__operator_user_abbrev__username` - ahci machiyotl para `user:<username>`",
   "globalSearch-instructions-operator-creator": "`__operator_creator__:<username>` - amatlapaltin campa *<username>* cah amatlapalli itlachihuani",

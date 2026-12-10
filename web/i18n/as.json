@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-comment": "`__operator_comment__:<text>` - *<text>* থকা মন্তব্যসহ কাৰ্ড।",
+  "operator-comment": "মন্তব্য",
   "globalSearch-instructions-operator-assignee": "`__operator_assignee__:<username>` - য'ত *<username>* এজন *নিযুক্ত ব্যক্তি* হোৱা কাৰ্ড",
   "globalSearch-instructions-operator-at": "`__operator_user_abbrev__username` - `user:<username>`-ৰ সংক্ষিপ্ত ৰূপ",
   "globalSearch-instructions-operator-creator": "`__operator_creator__:<username>` - য'ত *<username>* কাৰ্ডখনৰ সৃষ্টিকৰ্তা",

@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-comment": "`__operator_comment__:<text>` - *<text>* агуулһан тайлбаритай картанууд.",
+  "operator-comment": "тайлбари",
   "globalSearch-instructions-operator-assignee": "`__operator_assignee__:<username>` - *<username>* томилогдоһон хүн байһан картанууд",
   "globalSearch-instructions-operator-at": "`__operator_user_abbrev__username` - `user:<username>`-ай богони бэшэлгэ",
   "globalSearch-instructions-operator-creator": "`__operator_creator__:<username>` - *<username>* картые байгуулһан картанууд",
