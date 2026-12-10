@@ -1,4 +1,8 @@
 {
+  "activity-checked-item": "à marcà %s tla lista de control %s de %s",
+  "activity-checklist-completed": "à completà la lista de control %s de %s",
+  "activity-checklist-uncompleted": "à marcà coche nia cumpleda la lista de control %s de %s",
+  "activity-unchecked-item": "à tëut demez la marca da %s tla lista de control %s de %s",
   "moveSwimlanePopup-title": "Sposta swimlane",
   "move-card-down": "Sposté la ciarta en ju",
   "move-card-up": "Sposté la ciarta en su",

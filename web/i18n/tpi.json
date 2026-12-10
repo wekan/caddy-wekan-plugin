@@ -1,4 +1,8 @@
 {
+  "activity-checked-item": "Makim pinis %s long lis bilong sekim %s bilong %s",
+  "activity-checklist-completed": "Pinis lis bilong sekim %s bilong %s",
+  "activity-checklist-uncompleted": "Opim gen lis bilong sekim %s bilong %s",
+  "activity-unchecked-item": "Rausim mak long %s long lis bilong sekim %s bilong %s",
   "moveSwimlanePopup-title": "Movim rot",
   "move-card-down": "Muvim kat i go daun",
   "move-card-up": "Muvim kat i go antap",

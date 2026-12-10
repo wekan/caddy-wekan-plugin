@@ -1,4 +1,8 @@
 {
+  "activity-checked-item": "ⵉⵙⵎⴰⵜⵔ %s ⴳ ⵜⵍⴳⴰⵎⵜ ⵏ ⵜⵎⵏⵥⵉⵜ %s ⵏ %s",
+  "activity-checklist-completed": "ⵉⵙⵎⴷ ⵜⴰⵍⴳⴰⵎⵜ ⵏ ⵜⵎⵏⵥⵉⵜ %s ⵏ %s",
+  "activity-checklist-uncompleted": "ⵉⵙⵙⵔ ⴰⵙⵎⴰⴷ ⵏ ⵜⵍⴳⴰⵎⵜ ⵏ ⵜⵎⵏⵥⵉⵜ %s ⵏ %s",
+  "activity-unchecked-item": "ⵉⴽⴽⵙ ⴰⵙⵎⴰⵜⵔ ⵏ %s ⴳ ⵜⵍⴳⴰⵎⵜ ⵏ ⵜⵎⵏⵥⵉⵜ %s ⵏ %s",
   "moveSwimlanePopup-title": "ⵙⵎⵓⵜⵜⵉ ⴰⴱⵔⵉⴷ",
   "move-card-down": "ⵙⵎⵓⵜⵜⵉ ⵜⴰⴽⴰⵔⴹⴰ ⴷ ⵡⴰⴷⴷⴰ",
   "move-card-up": "ⵙⵎⵓⵜⵜⵉ ⵜⴰⴽⴰⵔⴹⴰ ⴷ ⴰⵙⴰⵡⴻⵏ",

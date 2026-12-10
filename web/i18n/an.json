@@ -1,4 +1,8 @@
 {
+  "activity-checked-item": "marcó %s en a lista de comprobación %s de %s",
+  "activity-checklist-completed": "completó a lista de comprobación %s de %s",
+  "activity-checklist-uncompleted": "marcó como incompleta a lista de comprobación %s de %s",
+  "activity-unchecked-item": "desmarcó %s en a lista de comprobación %s de %s",
   "moveSwimlanePopup-title": "Mover carril",
   "move-card-down": "Mover tarcheta abajo",
   "move-card-up": "Mover tarcheta arriba",

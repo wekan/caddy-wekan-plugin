@@ -181,6 +181,7 @@ func (s *Server) apiEditChecklistItem(w http.ResponseWriter, r *http.Request, u 
 			}
 			fields := place()
 			fields["checklistItemId"], fields["checklistItemName"] = it["_id"], it["title"]
+			fields["checklistName"] = checklist["title"]
 			if title, ok := set["title"]; ok {
 				fields["checklistItemName"] = title
 			}

@@ -1,4 +1,8 @@
 {
+  "activity-checked-item": "đã đánh dấu hoàn thành %s trong checklist %s của %s",
+  "activity-checklist-completed": "đã đánh dấu hoàn thành toàn bộ checklist %s của %s",
+  "activity-checklist-uncompleted": "đánh dấu chưa hoàn thành toàn bộ checklist %s của %s",
+  "activity-unchecked-item": "đã bỏ đánh dấu hoàn thành %s trong checklist %s của %s",
   "moveSwimlanePopup-title": "Di chuyển Làn ngang",
   "move-card-down": "Di chuyển thẻ xuống",
   "move-card-up": "Di chuyển thẻ lên",

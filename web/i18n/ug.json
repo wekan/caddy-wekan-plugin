@@ -1,4 +1,8 @@
 {
+  "activity-checked-item": "%s تۈرى %s تەكشۈرۈش تىزىملىكىدە، %s ئىچىدە بەلگە قىلىندى",
+  "activity-checklist-completed": "تاماملانغان تەكشۈرۈش تىزىملىكى %s ​​نىڭ %s",
+  "activity-checklist-uncompleted": "تەكشۈرۈش تىزىملىكى تاماملانمىغان %s نىڭ %s",
+  "activity-unchecked-item": "تەكشۈرۈلمىگەن %s تەكشۈرۈش تىزىملىكىدە %s ​​نىڭ %s",
   "moveSwimlanePopup-title": "Swimlane نى يۆتكەڭ",
   "move-card-down": "كارتىنى تۆۋەنگە يۆتكەش",
   "move-card-up": "كارتىنى يۇقىرىغا يۆتكەش",

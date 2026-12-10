@@ -1,4 +1,8 @@
 {
+  "activity-checked-item": "marcou %s na lista de verificação %s de %s",
+  "activity-checklist-completed": "completou a lista de verificação %s de %s",
+  "activity-checklist-uncompleted": "descompletou a lista de verificação %s de %s",
+  "activity-unchecked-item": "desmarcou %s na lista de verificação %s de %s",
   "moveSwimlanePopup-title": "Mover Pista",
   "move-card-down": "Mover cartão para baixo",
   "move-card-up": "Mover cartão para cima",

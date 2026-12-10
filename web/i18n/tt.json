@@ -1,4 +1,8 @@
 {
+  "activity-checked-item": "%s элементын %s тикшерү исемлегендә билгеләде (карточка: %s)",
+  "activity-checklist-completed": "%s тикшерү исемлеген тәмамлады (карточка: %s)",
+  "activity-checklist-uncompleted": "%s тикшерү исемлеген тәмамланмаган дип билгеләде (карточка: %s)",
+  "activity-unchecked-item": "%s элементының %s тикшерү исемлегендәге билгесен алды (карточка: %s)",
   "moveSwimlanePopup-title": "Юлакны күчерү",
   "move-card-down": "Карточканы аска күчерү",
   "move-card-up": "Карточканы өскә күчерү",

@@ -1,4 +1,8 @@
 {
+  "activity-checked-item": "segnà %s inte ła lista de controło %s de %s",
+  "activity-checklist-completed": "finìo ła lista de controło %s de %s",
+  "activity-checklist-uncompleted": "segnà come no finìa ła lista de controło %s de %s",
+  "activity-unchecked-item": "cavà el segno da %s inte ła lista de controło %s de %s",
   "moveSwimlanePopup-title": "Sposta swimlane",
   "move-card-down": "Sposta la scheda in zo",
   "move-card-up": "Sposta la scheda in su",

@@ -1,4 +1,8 @@
 {
+  "activity-checked-item": "%s의 체크리스트 %s에서 %s를 체크함",
+  "activity-checklist-completed": "%s의 %s 체크리스트를 작성함",
+  "activity-checklist-uncompleted": "완료되지 않은 확인목록 %s 중 %s",
+  "activity-unchecked-item": "%s의 체크리스트 %s에서 %s를 체크 해제함",
   "moveSwimlanePopup-title": "스윔레인 이동",
   "move-card-down": "카드 아래로 이동",
   "move-card-up": "카드 위로 이동",

@@ -1,4 +1,8 @@
 {
+  "activity-checked-item": "επιλέχθηκε %s στη λίστα ελέγχου - checlist %s του %s",
+  "activity-checklist-completed": "ολοκλήρωσε τη λίστα ελέγχου %s του %s",
+  "activity-checklist-uncompleted": "όρισε τη λίστα ελέγχου %s του %s ως μη ολοκληρωμένη",
+  "activity-unchecked-item": "αποεπέλεξε το %s στη λίστα ελέγχου %s του %s",
   "moveSwimlanePopup-title": "Μετακίνηση διαδρόμου",
   "move-card-down": "Μετακίνηση κάρτας κάτω",
   "move-card-up": "Μετακίνηση κάρτας πάνω",

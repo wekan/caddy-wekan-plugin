@@ -1,4 +1,8 @@
 {
+  "activity-checked-item": "shënoi %s në listën e kontrollit %s të %s",
+  "activity-checklist-completed": "përfundoi listën e kontrollit %s të %s",
+  "activity-checklist-uncompleted": "rihapi listën e kontrollit %s të %s",
+  "activity-unchecked-item": "hoqi shenjën nga %s në listën e kontrollit %s të %s",
   "moveSwimlanePopup-title": "Zhvendos korsinë",
   "move-card-down": "Zhvendos kartën poshtë",
   "move-card-up": "Zhvendos kartën lart",

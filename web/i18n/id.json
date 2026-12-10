@@ -1,4 +1,8 @@
 {
+  "activity-checked-item": "mencentang %s di checklist %s dari %s",
+  "activity-checklist-completed": "menyelesaikan checklist %s dari %s",
+  "activity-checklist-uncompleted": "membatalkan penyelesaian checklist %s dari %s",
+  "activity-unchecked-item": "membatalkan centang %s di checklist %s dari %s",
   "moveSwimlanePopup-title": "Pindahkan Jalur",
   "move-card-down": "Pindahkan kartu ke bawah",
   "move-card-up": "Pindahkan kartu ke atas",

@@ -1,4 +1,8 @@
 {
+  "activity-checked-item": "მონიშნა %s სიაში %s, %s",
+  "activity-checklist-completed": "დაასრულა სია %s, %s",
+  "activity-checklist-uncompleted": "მოხსნა დასრულება სიას %s, %s",
+  "activity-unchecked-item": "მოხსნა ნიშანი %s სიაში %s, %s",
   "moveSwimlanePopup-title": "ბილიკის გადატანა",
   "move-card-down": "ბარათის ჩამოწევა",
   "move-card-up": "ბარათის აწევა",

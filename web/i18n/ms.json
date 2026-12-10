@@ -1,4 +1,8 @@
 {
+  "activity-checked-item": "menanda %s dalam checklist %s bagi %s",
+  "activity-checklist-completed": "melengkapkan checklist %s bagi %s",
+  "activity-checklist-uncompleted": "menyahlengkap checklist %s bagi %s",
+  "activity-unchecked-item": "menyahtanda %s dalam checklist %s bagi %s",
   "moveSwimlanePopup-title": "Pindah aliranrenang",
   "move-card-down": "Alih kad ke bawah",
   "move-card-up": "Alih kad ke atas",

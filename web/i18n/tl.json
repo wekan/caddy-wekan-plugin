@@ -1,4 +1,8 @@
 {
+  "activity-checked-item": "may tsek %s sa tsek-listahanahan %s of %s",
+  "activity-checklist-completed": "nakumpleto tsek-listahanahan %s of %s",
+  "activity-checklist-uncompleted": "uncompleted the tsek-listahanahan %s of %s",
+  "activity-unchecked-item": "walang tsek %s sa tsek-listahanahan %s of %s",
   "moveSwimlanePopup-title": "Ilipat daan",
   "move-card-down": "Ilipat kard down",
   "move-card-up": "Ilipat kard up",

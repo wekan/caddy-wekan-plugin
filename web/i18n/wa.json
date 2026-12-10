@@ -1,4 +1,8 @@
 {
+  "activity-checked-item": "a marké %s dins l' djivêye di verifiaedje %s di %s",
+  "activity-checklist-completed": "a fini l' djivêye di verifiaedje %s di %s",
+  "activity-checklist-uncompleted": "a rimetou l' djivêye di verifiaedje %s di %s come nén fineye",
+  "activity-unchecked-item": "a oisté li marke di %s dins l' djivêye di verifiaedje %s di %s",
   "moveSwimlanePopup-title": "Bodjî l' coridôr",
   "move-card-down": "Bodjî l' cåte pa dzo",
   "move-card-up": "Bodjî l' cåte pa dzeu",

@@ -1,4 +1,8 @@
 {
+  "activity-checked-item": "hà marcatu %s in a lista di cuntrollu %s di %s",
+  "activity-checklist-completed": "hà compiu a lista di cuntrollu %s di %s",
+  "activity-checklist-uncompleted": "hà marcatu cum’è micca compia a lista di cuntrollu %s di %s",
+  "activity-unchecked-item": "hà cacciatu a marca di %s in a lista di cuntrollu %s di %s",
   "moveSwimlanePopup-title": "Move a corsia",
   "move-card-down": "Spustà a carta in ghjò",
   "move-card-up": "Spustà a carta in sù",

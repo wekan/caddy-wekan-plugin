@@ -1,4 +1,8 @@
 {
+  "activity-checked-item": "%sی لە لیستی پشکنینی %sی %s نیشان کرد",
+  "activity-checklist-completed": "لیستی پشکنینی %sی %s تەواو کرد",
+  "activity-checklist-uncompleted": "لیستی پشکنینی %sی %s ناتەواو کرد",
+  "activity-unchecked-item": "نیشانی %sی لە لیستی پشکنینی %sی %s لابرد",
   "moveSwimlanePopup-title": "ڕێڕەو بگوازەوە",
   "move-card-down": "کارت بگوازەوە خوارەوە",
   "move-card-up": "کارت بگوازەوە سەرەوە",

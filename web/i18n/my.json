@@ -1,4 +1,8 @@
 {
+  "activity-checked-item": "%s ရှိ စစ်ဆေးစာရင်း %s ထဲက %s ကို အမှန်ခြစ်ခဲ့သည်",
+  "activity-checklist-completed": "%s ၏ စစ်ဆေးစာရင်း %s ကို ပြီးစီးခဲ့သည်",
+  "activity-checklist-uncompleted": "%s ၏ စစ်ဆေးစာရင်း %s ကို မပြီးစီးသေးအဖြစ် ပြောင်းခဲ့သည်",
+  "activity-unchecked-item": "%s ရှိ စစ်ဆေးစာရင်း %s ထဲက %s ကို အမှန်ခြစ်ဖြုတ်ခဲ့သည်",
   "moveSwimlanePopup-title": "ရေကူးလမ်းကြောင်း ရွှေ့ရန်",
   "move-card-down": "ကတ်ကို အောက်ရွှေ့ရန်",
   "move-card-up": "ကတ်ကို အပေါ်ရွှေ့ရန်",

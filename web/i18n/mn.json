@@ -1,4 +1,8 @@
 {
+  "activity-checked-item": "%s-г %s шалгах хуудсанд тэмдэглэв (%s)",
+  "activity-checklist-completed": "%s шалгах хуудсыг %s-д дуусгав",
+  "activity-checklist-uncompleted": "%s шалгах хуудсыг %s-д дахин нээв",
+  "activity-unchecked-item": "%s-н тэмдэглэгээг %s шалгах хуудаснаас арилгав (%s)",
   "moveSwimlanePopup-title": "Усан замыг зөөх",
   "move-card-down": "Картыг доош зөөх",
   "move-card-up": "Картыг дээш зөөх",

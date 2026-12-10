@@ -1,4 +1,8 @@
 {
+  "activity-checked-item": "märkis %s kontrollnimekirjas %s objektil %s",
+  "activity-checklist-completed": "valminud kontrollnimekiri %s of %s",
+  "activity-checklist-uncompleted": "Täitmata kontrollnimekiri %s %s kohta",
+  "activity-unchecked-item": "eemaldas märke elemendilt %s kontrollnimekirjas %s objektil %s",
   "moveSwimlanePopup-title": "Liiguta ujula",
   "move-card-down": "Liiguta kaart alla",
   "move-card-up": "Liiguta kaart üles",

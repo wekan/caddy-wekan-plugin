@@ -1,4 +1,8 @@
 {
+  "activity-checked-item": "a coché %s dans la check-list %s de %s",
+  "activity-checklist-completed": "a complété la check-list %s de %s",
+  "activity-checklist-uncompleted": "a rendu incomplète la check-list %s de %s",
+  "activity-unchecked-item": "a décoché %s dans la check-list %s de %s",
   "moveSwimlanePopup-title": "Déplacer le couloir",
   "move-card-down": "Déplacer la carte vers le bas",
   "move-card-up": "Déplacer la carte vers le haut",

@@ -1,4 +1,8 @@
 {
+  "activity-checked-item": "faailoga %s i le lisi siaki %s o le %s",
+  "activity-checklist-completed": "faamaea le lisi siaki %s o le %s",
+  "activity-checklist-uncompleted": "toe tatala le lisi siaki %s o le %s",
+  "activity-unchecked-item": "aveese le faailoga o %s i le lisi siaki %s o le %s",
   "moveSwimlanePopup-title": "Siitia le Ala",
   "move-card-down": "Sii le pepa i lalo",
   "move-card-up": "Sii le pepa i luga",

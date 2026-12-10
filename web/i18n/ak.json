@@ -1,4 +1,8 @@
 {
+  "activity-checked-item": "checked %s wɔ nhwehwɛmu %s a %s",
+  "activity-checklist-completed": "awie nhwehwɛmu %s a ɛwɔ %s mu",
+  "activity-checklist-uncompleted": "uncompleted no nhwehwɛmu %s a %s",
+  "activity-unchecked-item": "unchecked %s wɔ nhwehwɛmu %s a %s",
   "moveSwimlanePopup-title": "Fa adwuma kwan kɔ baabi foforo",
   "move-card-down": "Fa kaad kɔ fam",
   "move-card-up": "Fa kaad kɔ soro",

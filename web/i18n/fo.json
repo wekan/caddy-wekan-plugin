@@ -1,4 +1,8 @@
 {
+  "activity-checked-item": "merkti %s á kanningarlistanum %s hjá %s",
+  "activity-checklist-completed": "gjørdi kanningarlistan %s hjá %s lidnan",
+  "activity-checklist-uncompleted": "gjørdi kanningarlistan %s hjá %s ólidnan",
+  "activity-unchecked-item": "tók merkingina av %s á kanningarlistanum %s hjá %s",
   "moveSwimlanePopup-title": "Flyt bein",
   "move-card-down": "Flyt kort niður",
   "move-card-up": "Flyt kort upp",

@@ -1,4 +1,8 @@
 {
+  "activity-checked-item": "merkti við %s í gátlista %s á %s",
+  "activity-checklist-completed": "lauk gátlista %s á %s",
+  "activity-checklist-uncompleted": "opnaði aftur gátlista %s á %s",
+  "activity-unchecked-item": "afmerkti %s í gátlista %s á %s",
   "moveSwimlanePopup-title": "Færa sundbraut",
   "move-card-down": "Færa spjald niður",
   "move-card-up": "Færa spjald upp",

@@ -1,4 +1,8 @@
 {
+  "activity-checked-item": "yoxlanılan %s yoxlanış siyahısında %s %s",
+  "activity-checklist-completed": "tamamlanmış yoxlama siyahısı %s və %s",
+  "activity-checklist-uncompleted": "%s yoxlama siyahısını %s daxilində tamamlanmamış etdi",
+  "activity-unchecked-item": "%s elementinin işarəsini %s yoxlama siyahısında, %s daxilində sildi",
   "moveSwimlanePopup-title": "Swimlane-i hərəkət etdirin",
   "move-card-down": "Kartı aşağı köçür",
   "move-card-up": "Kartı yuxarı köçür",

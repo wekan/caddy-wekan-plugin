@@ -1,4 +1,8 @@
 {
+  "activity-checked-item": "%sን በ%s የማረጋገጫ ዝርዝር ውስጥ ምልክት አድርጓል፤ %s",
+  "activity-checklist-completed": "የ%s የማረጋገጫ ዝርዝር %sን አጠናቋል",
+  "activity-checklist-uncompleted": "የ%s የማረጋገጫ ዝርዝር %sን እንዳልተጠናቀቀ አድርጓል",
+  "activity-unchecked-item": "%sን በ%s የማረጋገጫ ዝርዝር ውስጥ ምልክቱን አስወግዷል፤ %s",
   "moveSwimlanePopup-title": "የመዋኛ መስመር አንቀሳቅስ",
   "move-card-down": "ካርድን ወደ ታች አንቀሳቅስ",
   "move-card-up": "ካርድን ወደ ላይ አንቀሳቅስ",

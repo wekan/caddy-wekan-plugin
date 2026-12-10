@@ -1,4 +1,8 @@
 {
+  "activity-checked-item": "at marcadu %s in sa lista de controllu %s de %s",
+  "activity-checklist-completed": "at cumpletadu sa lista de controllu %s de %s",
+  "activity-checklist-uncompleted": "at torradu a abèrrere sa lista de controllu %s de %s",
+  "activity-unchecked-item": "at ismarcadu %s in sa lista de controllu %s de %s",
   "moveSwimlanePopup-title": "Move sa corsia",
   "move-card-down": "Move sa carta a giosso",
   "move-card-up": "Move sa carta a susu",

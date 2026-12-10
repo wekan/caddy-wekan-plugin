@@ -1,4 +1,8 @@
 {
+  "activity-checked-item": "o tshwaile %s lenaneng la tlhahlobo %s la %s",
+  "activity-checklist-completed": "o phethile lenane la tlhahlobo %s la %s",
+  "activity-checklist-uncompleted": "o buseditse lenane la tlhahlobo %s la %s boemong bo sa phethahalang",
+  "activity-unchecked-item": "o tlositse letshwao ho %s lenaneng la tlhahlobo %s la %s",
   "moveSwimlanePopup-title": "Tsamaisa tsela",
   "move-card-down": "Fallisetsa karete tlase",
   "move-card-up": "Fallisetsa karete hodimo",

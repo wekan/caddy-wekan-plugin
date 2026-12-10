@@ -1,4 +1,8 @@
 {
+  "activity-checked-item": "%s misissuiffiusumi %s-imi %s-imut nalunaaqutserpaa",
+  "activity-checklist-completed": "misissuiffiusumik allattorsimaffik %s %s-imi naammassivaa",
+  "activity-checklist-uncompleted": "misissuiffiusumik allattorsimaffik %s %s-imi naammassinngitsutut nalunaaqutserpaa",
+  "activity-unchecked-item": "%s misissuiffiusumi %s-imi %s-imut nalunaaqutaa peerpaa",
   "moveSwimlanePopup-title": "Aqqut nuuguk",
   "move-card-down": "Kortsi ammut nuuguk",
   "move-card-up": "Kortsi qummut nuuguk",

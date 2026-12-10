@@ -1,4 +1,8 @@
 {
+  "activity-checked-item": "ƴeewtii %s e doggol ƴeewndagol %s ngal %s",
+  "activity-checklist-completed": "timminti doggol ƴeewndagol %s ngal %s",
+  "activity-checklist-uncompleted": "firti timmugol doggol ƴeewndagol %s ngal %s",
+  "activity-unchecked-item": "Ittii ƴeewtagol %s e doggol ƴeewndagol %s ngal %s",
   "moveSwimlanePopup-title": "Dirtin laawol",
   "move-card-down": "Eggin kartal les",
   "move-card-up": "Eggin kartal dow",

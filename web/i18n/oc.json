@@ -1,4 +1,8 @@
 {
+  "activity-checked-item": "as croiat %s dins la checklist %s de %s",
+  "activity-checklist-completed": "a completat la lista de contraròtle %s de %s",
+  "activity-checklist-uncompleted": "as rendut incomplet la checklist %s de %s",
+  "activity-unchecked-item": "as descroiat %s dins la checklist %s de %s",
   "moveSwimlanePopup-title": "Desplaçar la linha de natacion",
   "move-card-down": "Desplaçar la carta aval",
   "move-card-up": "Desplaçar la carta amont",

@@ -1,4 +1,8 @@
 {
+  "activity-checked-item": "%s, %s පිරික්සුම් ලැයිස්තුවේ %s හි සලකුණු කළේය",
+  "activity-checklist-completed": "%s හි %s පිරික්සුම් ලැයිස්තුව සම්පූර්ණ කළේය",
+  "activity-checklist-uncompleted": "%s හි %s පිරික්සුම් ලැයිස්තුව අසම්පූර්ණ ලෙස සලකුණු කළේය",
+  "activity-unchecked-item": "%s, %s පිරික්සුම් ලැයිස්තුවේ %s හි සලකුණ ඉවත් කළේය",
   "moveSwimlanePopup-title": "පිහිනුම් මංතීරුව ගෙන යන්න",
   "move-card-down": "කාඩ්පත පහළට ගෙන යන්න",
   "move-card-up": "කාඩ්පත ඉහළට ගෙන යන්න",

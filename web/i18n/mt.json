@@ -1,4 +1,8 @@
 {
+  "activity-checked-item": "immarka %s fil-lista ta' verifika %s ta' %s",
+  "activity-checklist-completed": "temm il-lista ta’ verifika %s ta’ %s",
+  "activity-checklist-uncompleted": "immarka bħala mhux lesta l-lista ta’ verifika %s ta’ %s",
+  "activity-unchecked-item": "neħħa l-marka minn %s fil-lista ta' verifika %s ta' %s",
   "moveSwimlanePopup-title": "Mexxi Korsija",
   "move-card-down": "Mexxi l-karta 'l isfel",
   "move-card-up": "Mexxi l-karta 'l fuq",

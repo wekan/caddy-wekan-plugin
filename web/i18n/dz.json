@@ -1,4 +1,8 @@
 {
+  "activity-checked-item": "%s གི་ཞིབ་ཐོ་ %s ནང་གི་ %s ལུ་རྟགས་བཀལ་ཡོད།",
+  "activity-checklist-completed": "%s གི་ཞིབ་ཐོ་ %s མཇུག་བསྡུ་ཡོད།",
+  "activity-checklist-uncompleted": "%s གི་ཞིབ་ཐོ་ %s མཇུག་མ་བསྡུ་བར་བསྒྱུར་ཡོད།",
+  "activity-unchecked-item": "%s གི་ཞིབ་ཐོ་ %s ནང་གི་ %s གི་རྟགས་བཏོན་ཡོད།",
   "moveSwimlanePopup-title": "ཆུ་ལམ་སྤོ།",
   "move-card-down": "ཤོག་བྱང་མར་སྤོ།",
   "move-card-up": "ཤོག་བྱང་ཡར་སྤོ།",

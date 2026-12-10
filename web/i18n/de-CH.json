@@ -1,4 +1,8 @@
 {
+  "activity-checked-item": "markierte %s in Checkliste %s von %s",
+  "activity-checklist-completed": "hat die Checkliste %s von %s abgeschlossen",
+  "activity-checklist-uncompleted": "unvervollständigte die Checkliste %s von %s",
+  "activity-unchecked-item": "hat %s in Checkliste %s von %s abgewählt",
   "moveSwimlanePopup-title": "Swimlane verschieben",
   "move-card-down": "Karte nach unten verschieben",
   "move-card-up": "Karte nach oben verschieben",

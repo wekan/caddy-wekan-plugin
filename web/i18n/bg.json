@@ -1,4 +1,8 @@
 {
+  "activity-checked-item": "отбеляза%s в списък със задачи %s на %s",
+  "activity-checklist-completed": "завършен списък със задачи %s на %s",
+  "activity-checklist-uncompleted": "\"отзавърши\" чеклистта %s в %s",
+  "activity-unchecked-item": "размаркира %s от списък със задачи %s на %s",
   "moveSwimlanePopup-title": "Преместване на коридор",
   "move-card-down": "Премести картата надолу",
   "move-card-up": "Премести картата нагоре",

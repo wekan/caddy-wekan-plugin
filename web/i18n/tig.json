@@ -1,4 +1,8 @@
 {
+  "activity-checked-item": "%s ኣብ ናይ ምርመራ ዝርዝር %s ናይ %s ምልክት ገበረ",
+  "activity-checklist-completed": "ናይ ምርመራ ዝርዝር %s ናይ %s ወደአ",
+  "activity-checklist-uncompleted": "ናይ ምርመራ ዝርዝር %s ናይ %s ዘይተወድአ ገበረ",
+  "activity-unchecked-item": "ምልክት %s ኣብ ናይ ምርመራ ዝርዝር %s ናይ %s ኣልዐለ",
   "moveSwimlanePopup-title": "መገዲ ኣዛውር",
   "move-card-down": "ወረቀት ካርድ ንታሕቲ ኣንቀሳቕስ",
   "move-card-up": "ወረቀት ካርድ ንላዕሊ ኣንቀሳቕስ",

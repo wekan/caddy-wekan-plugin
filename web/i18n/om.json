@@ -1,4 +1,8 @@
 {
+  "activity-checked-item": "%s tarree qorannoo %s kan %s keessatti mirkaneesse",
+  "activity-checklist-completed": "tarree qorannoo %s kan %s xumure",
+  "activity-checklist-uncompleted": "tarree qorannoo %s kan %s akka hin xumuramne godhe",
+  "activity-unchecked-item": "%s tarree qorannoo %s kan %s keessatti mallattoo irraa kaase",
   "moveSwimlanePopup-title": "Karaa siqsi",
   "move-card-down": "Kaardii gadi siqsi",
   "move-card-up": "Kaardii ol siqsi",

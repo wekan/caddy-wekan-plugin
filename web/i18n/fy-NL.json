@@ -1,4 +1,8 @@
 {
+  "activity-checked-item": "kontrolearre %s yn checklist %s fan %s",
+  "activity-checklist-completed": "foltôge checklist %s fan %s",
+  "activity-checklist-uncompleted": "de checklist %s fan %s net foltôge",
+  "activity-unchecked-item": "unchecked %s yn checklist %s fan %s",
   "moveSwimlanePopup-title": "Swimlane ferpleatse",
   "move-card-down": "Kaart omleech ferpleatse",
   "move-card-up": "Kaart omheech ferpleatse",

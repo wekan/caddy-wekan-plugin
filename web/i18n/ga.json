@@ -1,4 +1,8 @@
 {
+  "activity-checked-item": "chuir tic le %s i seicliosta %s de %s",
+  "activity-checklist-completed": "chríochnaigh seicliosta %s de %s",
+  "activity-checklist-uncompleted": "mharcáil seicliosta %s de %s mar neamhiomlán",
+  "activity-unchecked-item": "bhain tic de %s i seicliosta %s de %s",
   "moveSwimlanePopup-title": "Bog Lána Snámha",
   "move-card-down": "Bog cárta síos",
   "move-card-up": "Bog cárta suas",

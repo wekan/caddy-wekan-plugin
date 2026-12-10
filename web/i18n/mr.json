@@ -1,4 +1,8 @@
 {
+  "activity-checked-item": "%s च्या %s तपासणीसूचीत %s निवडले",
+  "activity-checklist-completed": "%s ची %s तपासणीसूची पूर्ण केली",
+  "activity-checklist-uncompleted": "%s ची %s तपासणीसूची अपूर्ण केली",
+  "activity-unchecked-item": "%s च्या %s तपासणीसूचीत %s ची निवड काढली",
   "moveSwimlanePopup-title": "स्विमलेन हलवा",
   "move-card-down": "कार्ड खाली हलवा",
   "move-card-up": "कार्ड वर हलवा",

@@ -1,4 +1,8 @@
 {
+  "activity-checked-item": "zaškrtol(a) %s v kontrolnom zozname %s na karte %s",
+  "activity-checklist-completed": "dokončil(a) kontrolný zoznam %s na karte %s",
+  "activity-checklist-uncompleted": "zrušil(a) dokončenie kontrolného zoznamu %s na karte %s",
+  "activity-unchecked-item": "zrušil(a) zaškrtnutie %s v kontrolnom zozname %s na karte %s",
   "moveSwimlanePopup-title": "Presunúť dráhu",
   "move-card-down": "Presunúť kartu nadol",
   "move-card-up": "Presunúť kartu nahor",

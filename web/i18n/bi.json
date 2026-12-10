@@ -1,4 +1,8 @@
 {
+  "activity-checked-item": "tikim %s insaed long jeklis %s blong %s",
+  "activity-checklist-completed": "finis jeklis %s blong %s",
+  "activity-checklist-uncompleted": "mekem jeklis %s blong %s i no finis",
+  "activity-unchecked-item": "no tikim %s insaed long jeklis %s blong %s",
   "moveSwimlanePopup-title": "Movem Swimlane",
   "move-card-down": "Movem kad i go daon",
   "move-card-up": "Movem kad i go antap",

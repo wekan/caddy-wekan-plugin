@@ -1,4 +1,8 @@
 {
+  "activity-checked-item": "uhlole %s eluhlwini lwekuhlola %s lwa-%s",
+  "activity-checklist-completed": "ucedze luhlu lwekuhlola %s lwa-%s",
+  "activity-checklist-uncompleted": "ubuyisele luhlu lwekuhlola %s lwa-%s ekubeni lungakapheli",
+  "activity-unchecked-item": "ususe kuhlolwa kwa-%s eluhlwini lwekuhlola %s lwa-%s",
   "moveSwimlanePopup-title": "Hambisa Umzila",
   "move-card-down": "Yisa likhadi phansi",
   "move-card-up": "Yisa likhadi etulu",

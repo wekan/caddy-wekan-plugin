@@ -1,4 +1,8 @@
 {
+  "activity-checked-item": "marcat %s al checklist %s de %s",
+  "activity-checklist-completed": "checklist completat %s de %s",
+  "activity-checklist-uncompleted": "no ha completat el checklist %s de %s",
+  "activity-unchecked-item": "%s desmarcat al checklist %s de %s",
   "moveSwimlanePopup-title": "Mou el carril",
   "move-card-down": "Mou la fitxa avall",
   "move-card-up": "Mou la fitxa amunt",

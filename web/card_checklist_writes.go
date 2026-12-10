@@ -197,7 +197,7 @@ func (s *Server) toggleChecklistItemPage(w http.ResponseWriter, r *http.Request,
 	if finished {
 		kind = "uncheckedItem"
 	}
-	s.activity(r.Context(), u.ID, kind, with(bson.M{"checklistItemId": itemID, "checklistItemName": docString(it, "title")}))
+	s.activity(r.Context(), u.ID, kind, with(bson.M{"checklistItemId": itemID, "checklistItemName": docString(it, "title"), "checklistName": docString(cl, "title")}))
 	if s.checklistFinished(r.Context(), cl) {
 		s.activity(r.Context(), u.ID, "completeChecklist", with(bson.M{"checklistName": docString(cl, "title")}))
 	}

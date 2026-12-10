@@ -1,4 +1,8 @@
 {
+  "activity-checked-item": "gwirio %s yn rhestr wirio %s o %s",
+  "activity-checklist-completed": "rhestr wirio wedi'i chwblhau %s o %s",
+  "activity-checklist-uncompleted": "heb ei chwblhau ar y rhestr wirio %s o %s",
+  "activity-unchecked-item": "heb ei wirio %s yn rhestr wirio %s o %s",
   "moveSwimlanePopup-title": "Symud Swimlane",
   "move-card-down": "Symud cerdyn i lawr",
   "move-card-up": "Symud cerdyn i fyny",

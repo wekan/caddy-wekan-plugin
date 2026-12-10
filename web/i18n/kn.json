@@ -1,4 +1,8 @@
 {
+  "activity-checked-item": "%s ನ ಪರಿಶೀಲನಾ ಪಟ್ಟಿ %s ಯಲ್ಲಿ %s ಗುರುತಿಸಿದರು",
+  "activity-checklist-completed": "%s ನ ಪರಿಶೀಲನಾ ಪಟ್ಟಿ %s ಪೂರ್ಣಗೊಳಿಸಿದರು",
+  "activity-checklist-uncompleted": "%s ನ ಪರಿಶೀಲನಾ ಪಟ್ಟಿ %s ಅನ್ನು ಅಪೂರ್ಣವೆಂದು ಗುರುತಿಸಿದರು",
+  "activity-unchecked-item": "%s ನ ಪರಿಶೀಲನಾ ಪಟ್ಟಿ %s ಯಲ್ಲಿ %s ಗುರುತನ್ನು ತೆಗೆದರು",
   "moveSwimlanePopup-title": "ಪಥವನ್ನು ಸರಿಸಿ",
   "move-card-down": "ಕಾರ್ಡ್ ಅನ್ನು ಕೆಳಕ್ಕೆ ಸರಿಸಿ",
   "move-card-up": "ಕಾರ್ಡ್ ಅನ್ನು ಮೇಲಕ್ಕೆ ಸರಿಸಿ",

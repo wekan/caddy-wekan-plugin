@@ -1,4 +1,8 @@
 {
+  "activity-checked-item": "atzīmēja %s kontrolsarakstā %s no %s",
+  "activity-checklist-completed": "pabeidza kontrolsarakstu %s no %s",
+  "activity-checklist-uncompleted": "atsāka kontrolsarakstu %s no %s",
+  "activity-unchecked-item": "izņēma atzīmi %s kontrolsarakstā %s no %s",
   "moveSwimlanePopup-title": "Pārvietot joslu",
   "move-card-down": "Pārvietot kartiņu lejup",
   "move-card-up": "Pārvietot kartiņu augšup",

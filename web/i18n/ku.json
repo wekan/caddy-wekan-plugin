@@ -1,4 +1,8 @@
 {
+  "activity-checked-item": "%s di lîsteya kontrolê %s ya %s de nîşan kir",
+  "activity-checklist-completed": "lîsteya kontrolê %s ya %s qedand",
+  "activity-checklist-uncompleted": "lîsteya kontrolê %s ya %s neqedandî kir",
+  "activity-unchecked-item": "nîşana %s di lîsteya kontrolê %s ya %s de rakir",
   "moveSwimlanePopup-title": "Rêçê bar bike",
   "move-card-down": "Kartê bibe jêr",
   "move-card-up": "Kartê bibe jor",

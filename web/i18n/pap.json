@@ -1,4 +1,8 @@
 {
+  "activity-checked-item": "marcado %s den e lista di chèk %s di %s",
+  "activity-checklist-completed": "lista di chèk kompletá %s di %s",
+  "activity-checklist-uncompleted": "no kompletá e lista %s di %s",
+  "activity-unchecked-item": "desmarcado %s den lista  %s di %s",
   "moveSwimlanePopup-title": "Mobe kaminda",
   "move-card-down": "Mobe karchi abou",
   "move-card-up": "Mobe karchi ariba",

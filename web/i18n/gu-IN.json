@@ -1,4 +1,8 @@
 {
+  "activity-checked-item": "%s ના ચેકલિસ્ટ %s માં %s ચેક કર્યું",
+  "activity-checklist-completed": "પૂર્ણ થયેલ ચેકલિસ્ટ %s નું %s",
+  "activity-checklist-uncompleted": "અપૂર્ણ ચેકલિસ્ટ %s નું %s",
+  "activity-unchecked-item": "ચેકલિસ્ટમાં અનચેક કરેલ %s %s ના %s",
   "moveSwimlanePopup-title": "સ્વિમલેન ખસેડો",
   "move-card-down": "કાર્ડ નીચે ખસેડો",
   "move-card-up": "કાર્ડ ઉપર ખસેડો",

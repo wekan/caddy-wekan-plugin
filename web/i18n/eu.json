@@ -1,4 +1,8 @@
 {
+  "activity-checked-item": "%s markatu da %s kontrol-zerrendan ( %s)",
+  "activity-checklist-completed": "%s kontrol-zerrenda osatu da %s(e)n",
+  "activity-checklist-uncompleted": "%s kontrol-zerrenda osatu gabe utzi da %s(e)n",
+  "activity-unchecked-item": "%s desmarkatu da %s kontrol-zerrendan (%s)",
   "moveSwimlanePopup-title": "Mou el carril",
   "move-card-down": "Eraman txartela behera",
   "move-card-up": "Eraman txartela gora",

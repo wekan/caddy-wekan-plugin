@@ -1,4 +1,8 @@
 {
+  "activity-checked-item": "oquimachioti %s ipan tlanextiliztocatlahtolli %s itech %s",
+  "activity-checklist-completed": "oquitlami tlanextiliztocatlahtolli %s itech %s",
+  "activity-checklist-uncompleted": "oquicuepa amo tlamic tlanextiliztocatlahtolli %s itech %s",
+  "activity-unchecked-item": "oquiquixtili machiotl %s ipan tlanextiliztocatlahtolli %s itech %s",
   "moveSwimlanePopup-title": "Xicmijcueni ohtli",
   "move-card-down": "Xicuica amatlapalli tlani",
   "move-card-up": "Xicuica amatlapalli huehcapa",

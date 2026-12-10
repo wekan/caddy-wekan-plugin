@@ -1,4 +1,8 @@
 {
+  "activity-checked-item": "Znamoitud koht %s kodvindlugetišes %s azjal %s",
+  "activity-checklist-completed": "Loptud kodvindlugetiž %s azjal %s",
+  "activity-checklist-uncompleted": "Kodvindlugetiž %s om märitud kut lopmatoi azjal %s",
+  "activity-unchecked-item": "Heittud znam kohtaspäi %s kodvindlugetišes %s azjal %s",
   "moveSwimlanePopup-title": "Sirdä ujundšoid",
   "move-card-down": "Sirdä kart alahaks",
   "move-card-up": "Sirdä kart ülähäks",

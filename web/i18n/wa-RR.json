@@ -1,4 +1,8 @@
 {
+  "activity-checked-item": "gin-check an %s ha checklist %s han %s",
+  "activity-checklist-completed": "gintapos an checklist %s han %s",
+  "activity-checklist-uncompleted": "ginbalik nga waray tapos an checklist %s han %s",
+  "activity-unchecked-item": "gin-uncheck an %s ha checklist %s han %s",
   "moveSwimlanePopup-title": "Ibalhin an Swimlane",
   "move-card-down": "Ibalhin an card pailarom",
   "move-card-up": "Ibalhin an card paigbaw",

@@ -1,4 +1,8 @@
 {
+  "activity-checked-item": "bifã %s tu lista di verificari %s a %s",
+  "activity-checklist-completed": "bitisi lista di verificari %s a %s",
+  "activity-checklist-uncompleted": "sãmnã ca nibitisitã lista di verificari %s a %s",
+  "activity-unchecked-item": "dizbifã %s tu lista di verificari %s a %s",
   "moveSwimlanePopup-title": "Mutã calea",
   "move-card-down": "Mutã carta nghios",
   "move-card-up": "Mutã carta nsus",

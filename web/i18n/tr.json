@@ -1,4 +1,8 @@
 {
+  "activity-checked-item": "%s öğesi %s kontrol listesinde, %s içinde işaretlendi",
+  "activity-checklist-completed": "%s kontrol listesi %s içinde tamamlandı",
+  "activity-checklist-uncompleted": "%s kontrol listesi %s içinde tamamlanmamış olarak işaretlendi",
+  "activity-unchecked-item": "%s öğesinin %s kontrol listesindeki, %s içindeki işareti kaldırıldı",
   "moveSwimlanePopup-title": "Kulvarı Taşı",
   "move-card-down": "Kartı aşağı taşı",
   "move-card-up": "Kartı yukarı taşı",

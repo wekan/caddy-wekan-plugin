@@ -1,4 +1,8 @@
 {
+  "activity-checked-item": "Kipipálta %s ebben a Listában: %s ebből: %s",
+  "activity-checklist-completed": "befejezte %s ellenőrzőlistát innen: %s",
+  "activity-checklist-uncompleted": "befejezetlenné tett %s elemet %s listából",
+  "activity-unchecked-item": "Pipátlanította %s ebben a Listában: %s ebből:%s",
   "moveSwimlanePopup-title": "Úszósáv mozhatása",
   "move-card-down": "Kártya mozgatása lefelé",
   "move-card-up": "Kártya mozgatása felfelé",

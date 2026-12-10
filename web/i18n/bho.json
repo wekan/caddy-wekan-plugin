@@ -1,4 +1,8 @@
 {
+  "activity-checked-item": "%s मद पर %s जाँच-सूची में %s के निशान लगावल गइल",
+  "activity-checklist-completed": "%s जाँच-सूची के %s पर पूरा कइल गइल",
+  "activity-checklist-uncompleted": "%s जाँच-सूची के %s पर अधूरा कइल गइल",
+  "activity-unchecked-item": "%s मद पर %s जाँच-सूची में %s के निशान हटावल गइल",
   "moveSwimlanePopup-title": "स्विमलेन सरकाईं",
   "move-card-down": "कार्ड नीचे ले जाईं",
   "move-card-up": "कार्ड ऊपर ले जाईं",

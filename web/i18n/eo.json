@@ -1,4 +1,8 @@
 {
+  "activity-checked-item": "markis %s en kontrollisto %s de %s",
+  "activity-checklist-completed": "kompletigis kontrolliston %s de %s",
+  "activity-checklist-uncompleted": "malkompletigis la kontrolliston %s de %s",
+  "activity-unchecked-item": "malmarkis %s en kontrollisto %s de %s",
   "moveSwimlanePopup-title": "Movi naĝlinion",
   "move-card-down": "Movi karton malsupren",
   "move-card-up": "Movi karton supren",

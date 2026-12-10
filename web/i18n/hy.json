@@ -1,4 +1,8 @@
 {
+  "activity-checked-item": "ստուգել է %s %s %s-ի ստուգաթերթում",
+  "activity-checklist-completed": "լրացված ստուգաթերթ %s %s-ի",
+  "activity-checklist-uncompleted": "չավարտված %s %s ստուգաթերթը",
+  "activity-unchecked-item": "չստուգված %s ստուգաթերթում %s %s-ի",
   "moveSwimlanePopup-title": "Տեղափոխել Swimlane",
   "move-card-down": "Տեղափոխել քարտը վար",
   "move-card-up": "Տեղափոխել քարտը վեր",

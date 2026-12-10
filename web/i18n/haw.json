@@ -1,4 +1,8 @@
 {
+  "activity-checked-item": "kaha ʻia %s i papa kaha %s o %s",
+  "activity-checklist-completed": "pau papa kaha %s o %s",
+  "activity-checklist-uncompleted": "unakomapalekeka ka papa kaha %s o %s",
+  "activity-unchecked-item": "unakekakeka %s i papa kaha %s o %s",
   "moveSwimlanePopup-title": "neʻe ala ʻauʻau",
   "move-card-down": "neʻe kaāleka kowana",
   "move-card-up": "neʻe kaāleka upa",

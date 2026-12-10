@@ -1,4 +1,8 @@
 {
+  "activity-checked-item": "勾選 %s 於清單 %s 共 %s",
+  "activity-checklist-completed": "已完成待辦清單 %s 共 %s 項",
+  "activity-checklist-uncompleted": "未完成待辦清單 %s 共 %s 項",
+  "activity-unchecked-item": "取消勾選 %s  於清單 %s 共 %s",
   "moveSwimlanePopup-title": "移動泳道流程圖",
   "move-card-down": "將卡片向下移動",
   "move-card-up": "將卡片向上移動",

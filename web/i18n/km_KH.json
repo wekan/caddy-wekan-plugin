@@ -1,4 +1,8 @@
 {
+  "activity-checked-item": "បានពិនិត្យ %s ក្នុងបញ្ជីពិនិត្យ %s នៃ %s",
+  "activity-checklist-completed": "បានបញ្ចប់បញ្ជីត្រួតពិនិត្យ %s នៃ %s",
+  "activity-checklist-uncompleted": "មិនបានបំពេញបញ្ជីត្រួតពិនិត្យ %s នៃ %s",
+  "activity-unchecked-item": "មិនបានធីក %s ក្នុងបញ្ជីពិនិត្យ %s នៃ %s",
   "moveSwimlanePopup-title": "ផ្លាស់ទី Swimlane",
   "move-card-down": "ផ្លាស់ទីកាតចុះក្រោម",
   "move-card-up": "ផ្លាស់ទីកាតឡើងលើ",

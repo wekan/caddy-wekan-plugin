@@ -1,4 +1,8 @@
 {
+  "activity-checked-item": "obkljukal %s na kontrolnem seznamu %s od %s",
+  "activity-checklist-completed": "dokončan kontrolni seznam %s od %s",
+  "activity-checklist-uncompleted": "nedokončal kontrolni seznam %s od %s",
+  "activity-unchecked-item": "odkljukal %s na kontrolnem seznamu %s od %s",
   "moveSwimlanePopup-title": "Premakni plavalno stezo",
   "move-card-down": "Premakni kartico dol",
   "move-card-up": "Premakni kartico gor",

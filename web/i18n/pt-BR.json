@@ -1,4 +1,8 @@
 {
+  "activity-checked-item": "marcado %s na lista de verificação %s de %s",
+  "activity-checklist-completed": "listas de verificação completas %s de %s",
+  "activity-checklist-uncompleted": "não-completada a lista de verificação %s de %s",
+  "activity-unchecked-item": "desmarcado %s na lista de verificação %s de %s",
   "moveSwimlanePopup-title": "Mover Raia",
   "move-card-down": "Mover cartão para baixo",
   "move-card-up": "Mover cartão para cima",

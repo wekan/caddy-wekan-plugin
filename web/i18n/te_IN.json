@@ -1,4 +1,8 @@
 {
+  "activity-checked-item": "%s యొక్క %s చెక్‌లిస్ట్‌లో %sని తనిఖీ చేసారు",
+  "activity-checklist-completed": "%s యొక్క %s చెక్‌లిస్ట్ పూర్తయింది",
+  "activity-checklist-uncompleted": "%s యొక్క %s చెక్‌లిస్ట్ అసంపూర్తిగా ఉంది",
+  "activity-unchecked-item": "%s యొక్క %s చెక్‌లిస్ట్‌లో %s ఎంపిక చేయబడలేదు",
   "moveSwimlanePopup-title": "స్విమ్‌లేన్‌ని తరలించండి",
   "move-card-down": "కార్డ్‌ను కిందికి తరలించండి",
   "move-card-up": "కార్డ్‌ను పైకి తరలించండి",

@@ -1,4 +1,8 @@
 {
+  "activity-checked-item": "yashize akamenyetso kuri %s mu rutonde rwo kugenzura %s rwa %s",
+  "activity-checklist-completed": "yahejeje urutonde rwo kugenzura %s rwa %s",
+  "activity-checklist-uncompleted": "yakuye ikimenyetso c'uko urutonde rwo kugenzura %s rwa %s ruheze",
+  "activity-unchecked-item": "yakuye akamenyetso kuri %s mu rutonde rwo kugenzura %s rwa %s",
   "moveSwimlanePopup-title": "Himura Umurongo",
   "move-card-down": "Manura ikarata",
   "move-card-up": "Dugiza ikarata",

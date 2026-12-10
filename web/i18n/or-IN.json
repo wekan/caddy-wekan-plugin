@@ -1,4 +1,8 @@
 {
+  "activity-checked-item": "ଚେକ୍ ଲିଷ୍ଟରେ %s ଯାଞ୍ଚ କରାଯାଇଛି %s ର %s",
+  "activity-checklist-completed": "%s ର ଚେକଲିଷ୍ଟ %s ସମାପ୍ତ ହୋଇଛି",
+  "activity-checklist-uncompleted": "%s ର ଯାଞ୍ଚ ତାଲିକା %s ଅସମ୍ପୂର୍ଣ୍ଣ",
+  "activity-unchecked-item": "ଚେକ୍ ଲିଷ୍ଟରେ %s ଯାଞ୍ଚ କରାଯାଇ ନାହିଁ %s ର %s",
   "moveSwimlanePopup-title": "ସ୍ୱିମଲେନ୍‌କୁ ଘୁଞ୍ଚାନ୍ତୁ",
   "move-card-down": "କାର୍ଡକୁ ତଳକୁ ନିଅନ୍ତୁ",
   "move-card-up": "କାର୍ଡକୁ ଉପରକୁ ନିଅନ୍ତୁ",

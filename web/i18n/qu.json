@@ -1,4 +1,8 @@
 {
+  "activity-checked-item": "%s kaqta chiqaqcharqa %s qhawana sutisuyupi (%s)",
+  "activity-checklist-completed": "%s qhawana sutisuyuta tukurqa (%s)",
+  "activity-checklist-uncompleted": "%s qhawana sutisuyuta mana tukusqaman kutichirqa (%s)",
+  "activity-unchecked-item": "%s kaqta mana chiqaqchasqaman kutichirqa %s qhawana sutisuyupi (%s)",
   "moveSwimlanePopup-title": "Ñanta astay",
   "move-card-down": "Kartata uraman astay",
   "move-card-up": "Kartata hanaqman astay",

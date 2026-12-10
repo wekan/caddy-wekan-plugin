@@ -1,4 +1,8 @@
 {
+  "activity-checked-item": "%s ta'lu'pu'; %s ta'meH tetlh, %s",
+  "activity-checklist-completed": "%s ghItlhHommey tetlh %s rInmoH",
+  "activity-checklist-uncompleted": "rInbe' %s ghItlhHommey tetlh 'e' maq (%s 'echletHom)",
+  "activity-unchecked-item": "%s ta'lu'be' net per; %s ta'meH tetlh, %s",
   "moveSwimlanePopup-title": "He vIHmoH",
   "move-card-down": "nav bIngDaq vIHmoH",
   "move-card-up": "nav DungDaq vIHmoH",

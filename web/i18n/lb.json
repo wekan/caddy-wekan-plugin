@@ -1,4 +1,8 @@
 {
+  "activity-checked-item": "erledigt %s in Checklëscht %s vun %s",
+  "activity-checklist-completed": "huet déi Checklëscht %s vun %s abgeschlossen",
+  "activity-checklist-uncompleted": "unvervollständigte déi Checklëscht %s vun %s",
+  "activity-unchecked-item": "huet %s in Checklëscht %s vun %s abgewählt",
   "moveSwimlanePopup-title": "Swimlane verréckelen",
   "move-card-down": "Kaart no unten verréckelen",
   "move-card-up": "Kaart no oben verréckelen",

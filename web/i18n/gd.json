@@ -1,4 +1,8 @@
 {
+  "activity-checked-item": "chuir e comharra ri %s san liosta-sgrùdaidh %s de %s",
+  "activity-checklist-completed": "chrìochnaich e liosta-sgrùdaidh %s de %s",
+  "activity-checklist-uncompleted": "chomharraich e liosta-sgrùdaidh %s de %s mar neo-choileanta",
+  "activity-unchecked-item": "thug e an comharra far %s san liosta-sgrùdaidh %s de %s",
   "moveSwimlanePopup-title": "Gluais an t-sreath-snàmh",
   "move-card-down": "Gluais a' chairt sìos",
   "move-card-up": "Gluais a' chairt suas",

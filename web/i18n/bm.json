@@ -1,4 +1,8 @@
 {
+  "activity-checked-item": "%s lajɛra lajɛli lisiti %s kɔnɔ %s la",
+  "activity-checklist-completed": "lajɛli lisiti %s dafara %s la",
+  "activity-checklist-uncompleted": "lajɛli lisiti %s kɛra dafa bali ye %s la",
+  "activity-unchecked-item": "lajɛli bɔra %s kan lajɛli lisiti %s kɔnɔ %s la",
   "moveSwimlanePopup-title": "Swimlane yɛlɛma",
   "move-card-down": "Karata yɛlɛma duguma",
   "move-card-up": "Karata yɛlɛma sanfɛ",

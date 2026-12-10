@@ -1,4 +1,8 @@
 {
+  "activity-checked-item": "позначено виконаним %s у контрольному списку %s об’єкта %s",
+  "activity-checklist-completed": "завершено контрольний список %s у %s",
+  "activity-checklist-uncompleted": "скасовано завершення контрольного списку %s у %s",
+  "activity-unchecked-item": "знято позначку з %s у контрольному списку %s об’єкта %s",
   "moveSwimlanePopup-title": "Перемістити лінію плавання",
   "move-card-down": "Перемістити картку вниз",
   "move-card-up": "Перемістити картку вгору",

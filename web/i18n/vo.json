@@ -1,4 +1,8 @@
 {
+  "activity-checked-item": "emäkon eli %s in kontrolalised %s ela %s",
+  "activity-checklist-completed": "efimekon kontrolalisedi %s ela %s",
+  "activity-checklist-uncompleted": "esädunon fiduini kontrolaliseda %s ela %s",
+  "activity-unchecked-item": "esädunon mäkami ela %s in kontrolalised %s ela %s",
   "moveSwimlanePopup-title": "Mövön Dil Horitätik",
   "move-card-down": "Topätükön kadi donio",
   "move-card-up": "Topätükön kadi löpio",

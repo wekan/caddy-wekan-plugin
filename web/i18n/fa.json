@@ -1,4 +1,8 @@
 {
+  "activity-checked-item": "%s مورد در چک‌لیست %s از %s انتخاب‌شده",
+  "activity-checklist-completed": "چک‌لیست %s از %s کامل شده‌است",
+  "activity-checklist-uncompleted": "چک‌لیست %s از %s کامل نشده‌است",
+  "activity-unchecked-item": "%s مورد در چک‌لیست %s از %s انتخاب‌نشده",
   "moveSwimlanePopup-title": "انتقال مسیر",
   "move-card-down": "انتقال کارت به پایین",
   "move-card-up": "انتقال کارت به بالا",

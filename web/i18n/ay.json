@@ -1,4 +1,8 @@
 {
+  "activity-checked-item": "uñakipata %s mana uñakipañ lista %s -na %s",
+  "activity-checklist-completed": "tukuyata uñakipañ lista %s -na %s",
+  "activity-checklist-uncompleted": "uncompleted the uñakipañ lista %s -na %s",
+  "activity-unchecked-item": "jani uñakipata %s mana uñakipañ lista %s -na %s",
   "moveSwimlanePopup-title": "unxtayaña thakhi",
   "move-card-down": "unxtayaña tarjeta down",
   "move-card-up": "unxtayaña tarjeta up",

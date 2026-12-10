@@ -1,4 +1,8 @@
 {
+  "activity-checked-item": "ја означи ставката %s во списокот за проверка %s на %s",
+  "activity-checklist-completed": "го заврши списокот за проверка %s на %s",
+  "activity-checklist-uncompleted": "го поништи завршувањето на списокот за проверка %s на %s",
+  "activity-unchecked-item": "ја поништи ознаката на ставката %s во списокот за проверка %s на %s",
   "moveSwimlanePopup-title": "Премести лента",
   "move-card-down": "Помести ја картичката надолу",
   "move-card-up": "Помести ја картичката нагоре",

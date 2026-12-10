@@ -1,4 +1,8 @@
 {
+  "activity-checked-item": "sjekket %s i sjekkliste %s av %s",
+  "activity-checklist-completed": "ferdigstilt sjekkliste %s av %s",
+  "activity-checklist-uncompleted": "ikke ferdigstilt sjekkliste %s av %s",
+  "activity-unchecked-item": "ikke sjekket %s i sjekkliste %s av %s",
   "moveSwimlanePopup-title": "Flytt Svømmebane",
   "move-card-down": "Flytt kortet ned",
   "move-card-up": "Flytt kortet opp",

@@ -1,4 +1,8 @@
 {
+  "activity-checked-item": "vakadeitaka na %s ena lisi ni vakadinadina %s ni %s",
+  "activity-checklist-completed": "vakaotia na lisi ni vakadinadina %s ni %s",
+  "activity-checklist-uncompleted": "vakasuka na vakaoti ni lisi ni vakadinadina %s ni %s",
+  "activity-unchecked-item": "kauta na ivakatakilakila mai na %s ena lisi ni vakadinadina %s ni %s",
   "moveSwimlanePopup-title": "Tosoya na Sala",
   "move-card-down": "Tosoya na kadi sobu",
   "move-card-up": "Tosoya na kadi cake",

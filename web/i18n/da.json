@@ -1,4 +1,8 @@
 {
+  "activity-checked-item": "markerede %s i tjeklisten %s af %s",
+  "activity-checklist-completed": "færdiggjorde tjekliste %s af %s",
+  "activity-checklist-uncompleted": "ændrede tjekliste %s af %s til ikke-færdiggjort",
+  "activity-unchecked-item": "fjernede kryds %s i tjeklisten %s af %s",
   "moveSwimlanePopup-title": "Flyt svømmebane",
   "move-card-down": "Flyt kort ned",
   "move-card-up": "Flyt kort op",

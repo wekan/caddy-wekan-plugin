@@ -1,4 +1,8 @@
 {
+  "activity-checked-item": "merket %s er roll kontroll %s eus %s",
+  "activity-checklist-completed": "echuet ar roll kontroll %s eus %s",
+  "activity-checklist-uncompleted": "lakaet ar roll kontroll %s eus %s da vezañ diechu",
+  "activity-unchecked-item": "diverket %s er roll kontroll %s eus %s",
   "moveSwimlanePopup-title": "Dilec’hiañ ar vandenn",
   "move-card-down": "Dilec'hiañ ar gartenn d'an traoñ",
   "move-card-up": "Dilec'hiañ ar gartenn d'al laez",

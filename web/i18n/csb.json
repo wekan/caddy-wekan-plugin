@@ -1,4 +1,8 @@
 {
+  "activity-checked-item": "òznaczëł %s na lësce kòntrólny %s w %s",
+  "activity-checklist-completed": "skùńczëł lëstã kòntrólną %s w %s",
+  "activity-checklist-uncompleted": "cofnął ukończenié czeklisty %s z %s",
+  "activity-unchecked-item": "òdznaczëł %s na lësce kòntrólny %s w %s",
   "moveSwimlanePopup-title": "Przeniesë ścieżkę",
   "move-card-down": "Przesuń kôrtã w dòł",
   "move-card-up": "Przesuń kôrtã w gòrę",

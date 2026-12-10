@@ -1,4 +1,8 @@
 {
+  "activity-checked-item": "%s paacciya mazgabaa %s giddon %s malaatiis",
+  "activity-checklist-completed": "%s paacciya mazgabaa %s polliis",
+  "activity-checklist-uncompleted": "%s paacciya mazgabaa %s polettibeennaagaa oottiis",
+  "activity-unchecked-item": "%s paacciya mazgabaa %s giddon %s malaataa diggiis",
   "moveSwimlanePopup-title": "Ogiya sirssa",
   "move-card-down": "Kaardiya duge qaassa",
   "move-card-up": "Kaardiya pude qaassa",

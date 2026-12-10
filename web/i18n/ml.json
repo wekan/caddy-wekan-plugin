@@ -1,4 +1,8 @@
 {
+  "activity-checked-item": "%s എന്നതിലെ %s ചെക്ക്‌ലിസ്റ്റിൽ %s അടയാളപ്പെടുത്തി",
+  "activity-checklist-completed": "%s എന്നതിലെ %s ചെക്ക്‌ലിസ്റ്റ് പൂർത്തിയാക്കി",
+  "activity-checklist-uncompleted": "%s എന്നതിലെ %s ചെക്ക്‌ലിസ്റ്റ് പൂർത്തിയാകാത്തതായി മാറ്റി",
+  "activity-unchecked-item": "%s എന്നതിലെ %s ചെക്ക്‌ലിസ്റ്റിലെ %s അടയാളം നീക്കി",
   "moveSwimlanePopup-title": "സ്വിംലെയിൻ മാറ്റുക",
   "move-card-down": "കാർഡ് താഴേക്ക് മാറ്റുക",
   "move-card-up": "കാർഡ് മുകളിലേക്ക് മാറ്റുക",

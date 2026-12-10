@@ -1,4 +1,8 @@
 {
+  "activity-checked-item": "चिह्नित %s अंदर में चिह्नांकन-सूची %s of %s",
+  "activity-checklist-completed": "पूरी जाँच सूची%sकी %s",
+  "activity-checklist-uncompleted": "अपूर्ण चिह्नांकन-सूची %s of %s",
+  "activity-unchecked-item": "अचिह्नित %s अंदर में चिह्नांकन-सूची %s of %s",
   "moveSwimlanePopup-title": "स्विमलेन ले जाएँ",
   "move-card-down": "कार्ड नीचे ले जाएं",
   "move-card-up": "कार्ड ऊपर ले जाएं",

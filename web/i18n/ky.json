@@ -1,4 +1,8 @@
 {
+  "activity-checked-item": "%s пунктун %s текшерүү тизмесинде, %s ичинде белгиледи",
+  "activity-checklist-completed": "%s текшерүү тизмесин %s ичинде аяктады",
+  "activity-checklist-uncompleted": "%s текшерүү тизмесин %s ичинде бүтө элек деп белгиледи",
+  "activity-unchecked-item": "%s пунктунун белгисин %s текшерүү тизмесинде, %s ичинде алып салды",
   "moveSwimlanePopup-title": "Жолду жылдыруу",
   "move-card-down": "Карточканы ылдый жылдыруу",
   "move-card-up": "Карточканы өйдө жылдыруу",

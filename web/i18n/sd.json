@@ -1,4 +1,8 @@
 {
+  "activity-checked-item": "%s تي جاچ فهرست %s جي %s ۾ نشان لڳايو",
+  "activity-checklist-completed": "جاچ فهرست %s، %s جي، مڪمل ڪئي",
+  "activity-checklist-uncompleted": "جاچ فهرست %s، %s جي، نامڪمل ڪئي",
+  "activity-unchecked-item": "%s تان جاچ فهرست %s جي %s ۾ نشان هٽايو",
   "moveSwimlanePopup-title": "سوئم لين منتقل ڪريو",
   "move-card-down": "ڪارڊ هيٺ منتقل ڪريو",
   "move-card-up": "ڪارڊ مٿي منتقل ڪريو",

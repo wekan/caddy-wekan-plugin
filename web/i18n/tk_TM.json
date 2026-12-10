@@ -1,4 +1,8 @@
 {
+  "activity-checked-item": "%s elementi %s barlag sanawynda, %s içinde bellendi",
+  "activity-checklist-completed": "%s barlag sanawy %s içinde tamamlandy",
+  "activity-checklist-uncompleted": "gözegçilik sanawy %s %s",
+  "activity-unchecked-item": "gözegçilik sanawynda %s gözegçilik sanawynda %s ​​%s",
   "moveSwimlanePopup-title": "Swimüzmek",
   "move-card-down": "Kartoçkany aşak göçüriň",
   "move-card-up": "Kartoçkany ýokary göçüriň",

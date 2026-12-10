@@ -1,4 +1,8 @@
 {
+  "activity-checked-item": "%s ਚੈੱਕਲਿਸਟ %s %s ਵਿੱਚ ਚੈੱਕ ਕੀਤਾ ਗਿਆ",
+  "activity-checklist-completed": "ਪੂਰੀ ਕੀਤੀ ਚੈਕਲਿਸਟ %s of %s",
+  "activity-checklist-uncompleted": "ਅਧੂਰੀ ਚੈਕਲਿਸਟ %s of %s",
+  "activity-unchecked-item": "%s ਦੀ ਚੈਕਲਿਸਟ %s ਵਿੱਚ %s ਨੂੰ ਹਟਾਇਆ ਗਿਆ",
   "moveSwimlanePopup-title": "ਸਵੀਮਲੇਨ ਨੂੰ ਮੂਵ ਕਰੋ",
   "move-card-down": "ਕਾਰਡ ਹੇਠਾਂ ਲਿਜਾਓ",
   "move-card-up": "ਕਾਰਡ ਉੱਪਰ ਲਿਜਾਓ",

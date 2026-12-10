@@ -1,4 +1,8 @@
 {
+  "activity-checked-item": "ruksattu %s tarkistuslistassa %s / %s",
+  "activity-checklist-completed": "saatiin valmiiksi tarkistuslista %s / %s",
+  "activity-checklist-uncompleted": "keskeneräinen tarkistuslista %s / %s",
+  "activity-unchecked-item": "poistettu ruksi %s tarkistuslistassa %s / %s",
   "moveSwimlanePopup-title": "Siirrä uimarata",
   "move-card-down": "Siirrä korttia alaspäin",
   "move-card-up": "Siirrä korttia ylöspäin",

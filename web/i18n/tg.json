@@ -1,4 +1,8 @@
 {
+  "activity-checked-item": "%s-ро дар рӯйхати санҷиши %s-и %s қайд кард",
+  "activity-checklist-completed": "рӯйхати санҷиши %s-и %s-ро анҷом дод",
+  "activity-checklist-uncompleted": "анҷоми рӯйхати санҷиши %s-и %s-ро бекор кард",
+  "activity-unchecked-item": "қайдро аз %s дар рӯйхати санҷиши %s-и %s гирифт",
   "moveSwimlanePopup-title": "Кӯчонидани хат",
   "move-card-down": "Кортро поён кӯчонед",
   "move-card-up": "Кортро боло кӯчонед",

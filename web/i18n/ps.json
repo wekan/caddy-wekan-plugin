@@ -1,4 +1,8 @@
 {
+  "activity-checked-item": "%s يې د %s د کتنليک %s کې نښه کړ",
+  "activity-checklist-completed": "د %s کتنليک %s يې بشپړ کړ",
+  "activity-checklist-uncompleted": "د %s کتنليک %s يې نابشپړ کړ",
+  "activity-unchecked-item": "د %s د کتنليک %s څخه يې د %s نښه لرې کړه",
   "moveSwimlanePopup-title": "کرښه ولېږدوئ",
   "move-card-down": "کارت ښکته ولېږدوئ",
   "move-card-up": "کارت پورته ولېږدوئ",

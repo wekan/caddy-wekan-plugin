@@ -1,4 +1,8 @@
 {
+  "activity-checked-item": "selezioneta %s nella checklist %s di %s",
+  "activity-checklist-completed": "%s di %s checklists completete",
+  "activity-checklist-uncompleted": "la lista di controllo %s di %s no è stata completeta",
+  "activity-unchecked-item": "gjavade la segne a %s te liste di control %s di %s",
   "moveSwimlanePopup-title": "Sposte swimlane",
   "move-card-down": "Sposte cjarte giù",
   "move-card-up": "Sposte cjarte su",

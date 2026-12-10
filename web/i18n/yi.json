@@ -1,4 +1,8 @@
 {
+  "activity-checked-item": "אָפּגעשטעלט %s אין טשעקליסט %s פון %s",
+  "activity-checklist-completed": "געענדיקט טשעקליסט %s פון %s",
+  "activity-checklist-uncompleted": "אַנקאַמפּליטיד די טשעקליסט %s פון %s",
+  "activity-unchecked-item": "ניט אָפּגעשטעלט %s אין טשעקליסט %s פון %s",
   "moveSwimlanePopup-title": "מאַך סווימלאַנע",
   "move-card-down": "רוק קאָרט אַראָפּ",
   "move-card-up": "רוק קאָרט אַרויף",

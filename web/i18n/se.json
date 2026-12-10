@@ -1,4 +1,8 @@
 {
+  "activity-checked-item": "merkii %s dárkkistanlisttus %s dáppe %s",
+  "activity-checklist-completed": "gárvvii dárkkistanlisttu %s dáppe %s",
+  "activity-checklist-uncompleted": "merkii dárkkistanlisttu %s gárvvismeahttumin dáppe %s",
+  "activity-unchecked-item": "válddii eret mearkka %s dárkkistanlisttus %s dáppe %s",
   "moveSwimlanePopup-title": "Sirdde bálgá",
   "move-card-down": "Sirdde goartta vulos",
   "move-card-up": "Sirdde goartta bajás",

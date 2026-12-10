@@ -1,4 +1,8 @@
 {
+  "activity-checked-item": "%s چہِ چیک لسٹ %s منٛز %s نشان کٔر",
+  "activity-checklist-completed": "%s چہِ چیک لسٹ %s مکمل کٔر",
+  "activity-checklist-uncompleted": "%s چہِ چیک لسٹ %s نامکمل کٔر",
+  "activity-unchecked-item": "%s چہِ چیک لسٹ %s منٛز %s بے نشان کٔر",
   "moveSwimlanePopup-title": "وَتھ پکنٲویو",
   "move-card-down": "کارڈ بۄن پکنٲویو",
   "move-card-up": "کارڈ ہؠور پکنٲویو",

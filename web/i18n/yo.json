@@ -1,4 +1,8 @@
 {
+  "activity-checked-item": "ṣayẹwo %s ninu atokọ ayẹwo %s ti %s",
+  "activity-checklist-completed": "Ayẹwo ti pari %s ti %s",
+  "activity-checklist-uncompleted": "ko pari akojọ ayẹwo %s ti %s",
+  "activity-unchecked-item": "aiṣayẹwo %s ninu atokọ ayẹwo %s ti %s",
   "moveSwimlanePopup-title": "Gbe Swimlane",
   "move-card-down": "Gbe kaadi sisalẹ",
   "move-card-up": "Gbe kaadi soke",

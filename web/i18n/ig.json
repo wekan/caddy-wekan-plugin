@@ -1,4 +1,8 @@
 {
+  "activity-checked-item": "enyochala %s na listi nyocha %s nke %s",
+  "activity-checklist-completed": "Ndepụta nlele emechara %s nke %s",
+  "activity-checklist-uncompleted": "Emechaghi ndepụta nlele %s nke %s",
+  "activity-unchecked-item": "enyochaghị %s na listi nyocha %s nke %s",
   "moveSwimlanePopup-title": "Bugharịa Swimlane",
   "move-card-down": "Budata kaadị ala",
   "move-card-up": "Bugoo kaadị elu",

@@ -1,4 +1,8 @@
 {
+  "activity-checked-item": "anawunika %s mu mndandanda wowunika %s wa %s",
+  "activity-checklist-completed": "anamaliza mndandanda wowunika %s wa %s",
+  "activity-checklist-uncompleted": "anachotsa kumaliza kwa mndandanda wowunika %s wa %s",
+  "activity-unchecked-item": "anachotsa kuwunika pa %s mu mndandanda wowunika %s wa %s",
   "moveSwimlanePopup-title": "Sunthani mzere wosambira",
   "move-card-down": "Samutsani khadi pansi",
   "move-card-up": "Samutsani khadi m'mwamba",

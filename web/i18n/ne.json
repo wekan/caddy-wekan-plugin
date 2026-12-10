@@ -1,4 +1,8 @@
 {
+  "activity-checked-item": "%s को जाँचसूची %s मा %s चिन्ह लगायो",
+  "activity-checklist-completed": "%s को जाँचसूची %s पूरा गर्‍यो",
+  "activity-checklist-uncompleted": "%s को जाँचसूची %s अपूरो बनायो",
+  "activity-unchecked-item": "%s को जाँचसूची %s मा %s बाट चिन्ह हटायो",
   "moveSwimlanePopup-title": "स्विमलेन सार्नुहोस्",
   "move-card-down": "कार्ड तल सार्नुहोस्",
   "move-card-up": "कार्ड माथि सार्नुहोस्",

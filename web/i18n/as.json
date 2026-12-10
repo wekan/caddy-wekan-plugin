@@ -1,4 +1,8 @@
 {
+  "activity-checked-item": "%s ক %s পৰীক্ষা-তালিকাত %s ৰ বাবে চিহ্নিত কৰিলে",
+  "activity-checklist-completed": "%s পৰীক্ষা-তালিকা %s ৰ সম্পূৰ্ণ কৰিলে",
+  "activity-checklist-uncompleted": "%s পৰীক্ষা-তালিকা %s ৰ অসম্পূৰ্ণ কৰিলে",
+  "activity-unchecked-item": "%s ক %s পৰীক্ষা-তালিকাত %s ৰ বাবে অচিহ্নিত কৰিলে",
   "moveSwimlanePopup-title": "ছুইমলেন স্থানান্তৰ কৰক",
   "move-card-down": "কাৰ্ড তললৈ নিয়ক",
   "move-card-up": "কাৰ্ড ওপৰলৈ নিয়ক",

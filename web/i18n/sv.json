@@ -1,4 +1,8 @@
 {
+  "activity-checked-item": "klarmarkerade %s i checklistan %s av %s",
+  "activity-checklist-completed": "slutförde checklista %s av %s",
+  "activity-checklist-uncompleted": "ofullbordade checklistan %s av %s",
+  "activity-unchecked-item": "avmarkerade %s i checklistan %s av %s",
   "moveSwimlanePopup-title": "Flytta simbana",
   "move-card-down": "Flytta kort nedåt",
   "move-card-up": "Flytta kort uppåt",

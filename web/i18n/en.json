@@ -1,4 +1,8 @@
 {
+  "activity-checked-item": "checked %s in checklist %s of %s",
+  "activity-checklist-completed": "completed checklist %s of %s",
+  "activity-checklist-uncompleted": "uncompleted the checklist %s of %s",
+  "activity-unchecked-item": "unchecked %s in checklist %s of %s",
   "moveSwimlanePopup-title": "Move Swimlane",
   "move-card-down": "Move card down",
   "move-card-up": "Move card up",

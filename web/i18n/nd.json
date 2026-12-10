@@ -1,4 +1,8 @@
 {
+  "activity-checked-item": "uhlole %s kuluhlu lokuhlola %s luka-%s",
+  "activity-checklist-completed": "uqede uluhlu lokuhlola %s luka-%s",
+  "activity-checklist-uncompleted": "ubuyisele uluhlu lokuhlola %s luka-%s",
+  "activity-unchecked-item": "ususe ukuhlolwa ku-%s kuluhlu lokuhlola %s luka-%s",
   "moveSwimlanePopup-title": "Hambisa umzila",
   "move-card-down": "Hambisa ikhadi phansi",
   "move-card-up": "Hambisa ikhadi phezulu",

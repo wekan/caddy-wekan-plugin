@@ -1,4 +1,8 @@
 {
+  "activity-checked-item": "%s-ай %s шалгалтын жагсаалда %s тэмдэглээ",
+  "activity-checklist-completed": "%s-ай %s шалгалтын жагсаал дүүргээ",
+  "activity-checklist-uncompleted": "%s-ай %s шалгалтын жагсаал дүүрээгүй болгоо",
+  "activity-unchecked-item": "%s-ай %s шалгалтын жагсаалда %s тэмдэг абаа",
   "moveSwimlanePopup-title": "Мүр зөөхэ",
   "move-card-down": "Карта доошонь зөөхэ",
   "move-card-up": "Карта дээшэнь зөөхэ",

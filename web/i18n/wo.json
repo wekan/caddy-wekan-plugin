@@ -1,4 +1,8 @@
 {
+  "activity-checked-item": "màndargaal %s ci limu bu seetlu %s bu %s",
+  "activity-checklist-completed": "jeexal limu bu seetlu %s bu %s",
+  "activity-checklist-uncompleted": "defaat limu bu seetlu %s bu %s ni lu jeexul",
+  "activity-unchecked-item": "dindi màndarga bi ci %s ci limu bu seetlu %s bu %s",
   "moveSwimlanePopup-title": "Yóbbu yoon bi",
   "move-card-down": "Toxal kart ci suuf",
   "move-card-up": "Toxal kart ci kaw",

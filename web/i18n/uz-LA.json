@@ -1,4 +1,8 @@
 {
+  "activity-checked-item": "Belgilangan %s nazorat roʻyxatida %s, %s",
+  "activity-checklist-completed": "Toʻldirilgan nazorat roʻyxati %s / %s",
+  "activity-checklist-uncompleted": "%s dagi %s nazorat roʻyxati tugallanmagan.",
+  "activity-unchecked-item": "Belgilanmagan %s nazorat roʻyxatida %s, %s",
   "moveSwimlanePopup-title": "Swimlane-ni harakatlantiring",
   "move-card-down": "Kartani pastga koʻchirish",
   "move-card-up": "Kartani yuqoriga koʻchirish",

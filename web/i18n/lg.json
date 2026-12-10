@@ -1,4 +1,8 @@
 {
+  "activity-checked-item": "checked %s mu lukalala-lw'okukebera %s lya %s",
+  "activity-checklist-completed": "kiwedde lukalala-lw'okukebera %s lya %s",
+  "activity-checklist-uncompleted": "uncompleted lukalala-lw'okukebera %s lya %s",
+  "activity-unchecked-item": "unchecked %s mu lukalala-lw'okukebera %s lya %s",
   "moveSwimlanePopup-title": "Tambusa Akakubo",
   "move-card-down": "Tambusa kaadi down",
   "move-card-up": "Tambusa kaadi up",

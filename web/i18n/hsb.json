@@ -1,4 +1,8 @@
 {
+  "activity-checked-item": "je %s w kontrolnej lisćinje %s z %s markěrował/a",
+  "activity-checklist-completed": "je kontrolnu lisćinu %s z %s dokónčił/a",
+  "activity-checklist-uncompleted": "je kontrolnu lisćinu %s z %s zaso jako njedokónčenu markěrował/a",
+  "activity-unchecked-item": "je markěrowanje %s w kontrolnej lisćinje %s z %s wotstronił/a",
   "moveSwimlanePopup-title": "Dróhu přesunyć",
   "move-card-down": "Kartu dele přesunyć",
   "move-card-up": "Kartu horje přesunyć",

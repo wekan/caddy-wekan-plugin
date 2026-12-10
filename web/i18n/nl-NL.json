@@ -1,4 +1,8 @@
 {
+  "activity-checked-item": "%s aangevinkt in checklist %s van %s",
+  "activity-checklist-completed": "checklist %s afgewerkt van %s",
+  "activity-checklist-uncompleted": "checklist %s onafgewerkt van %s",
+  "activity-unchecked-item": "%s uitgevinkt in checklist %s van %s",
   "moveSwimlanePopup-title": "Verplaats Swimlane",
   "move-card-down": "Kaart omlaag verplaatsen",
   "move-card-up": "Kaart omhoog verplaatsen",

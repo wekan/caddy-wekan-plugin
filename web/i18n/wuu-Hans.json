@@ -1,4 +1,8 @@
 {
+  "activity-checked-item": "勾选 %s 仔，勒检查清单 %s 里向，所属卡片是 %s",
+  "activity-checklist-completed": "完成检查清单 %s 仔，所属卡片是 %s",
+  "activity-checklist-uncompleted": "拿检查清单 %s 改回还朆完成仔，所属卡片是 %s",
+  "activity-unchecked-item": "取消 %s 个勾选仔，勒检查清单 %s 里向，所属卡片是 %s",
   "moveSwimlanePopup-title": "移动泳道",
   "move-card-down": "下移卡片",
   "move-card-up": "上移卡片",

@@ -1,4 +1,8 @@
 {
+  "activity-checked-item": "pažymėta %s kontroliniame sąraše %s iš %s",
+  "activity-checklist-completed": "užpildytas kontrolinis sąrašas %s iš %s",
+  "activity-checklist-uncompleted": "neužpildytas %s kontrolinis sąrašas %s",
+  "activity-unchecked-item": "nepažymėtas %s kontroliniame sąraše %s iš %s",
   "moveSwimlanePopup-title": "Perkelti Swimlane",
   "move-card-down": "Perkelti kortelę žemyn",
   "move-card-up": "Perkelti kortelę aukštyn",

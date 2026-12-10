@@ -1,4 +1,8 @@
 {
+  "activity-checked-item": "selezionata %s int' 'a checklist %s 'e %s",
+  "activity-checklist-completed": "ha cumpletato 'a lista 'e cuntrollo %s 'e %s",
+  "activity-checklist-uncompleted": "'a lista 'e cuntrollo %s 'e %s nun è stata cumpletata",
+  "activity-unchecked-item": "disattivato %s int' 'a checklist %s 'e %s",
   "moveSwimlanePopup-title": "Spòsta swimlane",
   "move-card-down": "Spòsta carta giù",
   "move-card-up": "Spòsta carta 'ncopp'a",

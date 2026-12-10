@@ -1,4 +1,8 @@
 {
+  "activity-checked-item": "fakaʻilongaʻi ʻa e %s ʻi he lisi sivi %s ʻo e %s",
+  "activity-checklist-completed": "fakakakato ʻa e lisi sivi %s ʻo e %s",
+  "activity-checklist-uncompleted": "fakafoki ki he ʻikai kakato ʻa e lisi sivi %s ʻo e %s",
+  "activity-unchecked-item": "toʻo ʻa e fakaʻilonga mei he %s ʻi he lisi sivi %s ʻo e %s",
   "moveSwimlanePopup-title": "Hiki ʻa e hala",
   "move-card-down": "Hiki ʻa e kaati ki lalo",
   "move-card-up": "Hiki ʻa e kaati ki ʻolunga",

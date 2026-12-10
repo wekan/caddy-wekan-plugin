@@ -1,4 +1,8 @@
 {
+  "activity-checked-item": "geucek %s lam checklist %s nibak %s",
+  "activity-checklist-completed": "geupeuseuleusoe checklist %s nibak %s",
+  "activity-checklist-uncompleted": "geubatai seuleusoe checklist %s nibak %s",
+  "activity-unchecked-item": "geubatai cek %s lam checklist %s nibak %s",
   "moveSwimlanePopup-title": "Pinah Swimlane",
   "move-card-down": "Pindah kad u yup",
   "move-card-up": "Pindah kad u ateuh",

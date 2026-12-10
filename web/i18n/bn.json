@@ -1,4 +1,8 @@
 {
+  "activity-checked-item": "%s-এর যাচাইতালিকা %s-তে %s চিহ্নিত করেছেন",
+  "activity-checklist-completed": "%s-এর যাচাইতালিকা %s সম্পূর্ণ করেছেন",
+  "activity-checklist-uncompleted": "%s-এর যাচাইতালিকা %s অসম্পূর্ণ করেছেন",
+  "activity-unchecked-item": "%s-এর যাচাইতালিকা %s-তে %s চিহ্নমুক্ত করেছেন",
   "moveSwimlanePopup-title": "সাঁতারপথ সরান",
   "move-card-down": "কার্ড নিচে নিন",
   "move-card-up": "কার্ড উপরে নিন",

@@ -134,7 +134,13 @@ func (s *Server) activityRows(ctx context.Context, b *Board, filter bson.M, lang
 		if list == "" {
 			list = str("listName")
 		}
-		checklist := title("checklists", a["checklistId"])
+		checklist := str("checklistName")
+		if checklist == "" {
+			checklist = title("checklists", a["checklistId"])
+		}
+		if checklist == "" {
+			checklist = tr(lang, "checklist")
+		}
 		var key string
 		var args []string
 		var shown template.HTML // a text the viewer shows, in place of args[0]
@@ -166,6 +172,20 @@ func (s *Server) activityRows(ctx context.Context, b *Board, filter bson.M, lang
 			key, args = msg("activity-checklist-removed"), []string{card}
 		case "addChecklistItem", "addedChecklistItem":
 			key, args = msg("activity-checklist-item-added"), []string{checklist, card}
+		case "checkedItem", "uncheckedItem":
+			item := str("checklistItemName")
+			if item == "" {
+				item = title("checklistItems", a["checklistItemId"])
+			}
+			key = msg("activity-checked-item")
+			if str("activityType") == "uncheckedItem" {
+				key = msg("activity-unchecked-item")
+			}
+			args = []string{item, checklist, card}
+		case "completeChecklist":
+			key, args = msg("activity-checklist-completed"), []string{checklist, card}
+		case "uncompleteChecklist":
+			key, args = msg("activity-checklist-uncompleted"), []string{checklist, card}
 		case "addComment":
 			key, args = msg("activity-on"), []string{card}
 		case "editComment":

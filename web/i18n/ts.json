@@ -1,4 +1,8 @@
 {
+  "activity-checked-item": "mhaka %s eka nxaxamelo wo kambela %s ya %s",
+  "activity-checklist-completed": "hetisiwile nxaxamelo wo kambela %s ya %s",
+  "activity-checklist-uncompleted": "u endlile leswaku nxaxamelo wo kambela %s wa %s wu nga heti",
+  "activity-unchecked-item": "mhaka %s eka nxaxamelo wo kambela %s ya %s",
   "moveSwimlanePopup-title": "susa mhaka yisa ndlela",
   "move-card-down": "Yisa khadi ehansi",
   "move-card-up": "Yisa khadi ehenhla",

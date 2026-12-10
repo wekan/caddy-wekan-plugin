@@ -1,4 +1,8 @@
 {
+  "activity-checked-item": "在%s 的清单%s 中检查了%s",
+  "activity-checklist-completed": "已完成%s 的清单%s",
+  "activity-checklist-uncompleted": "未完成%s的清单%s",
+  "activity-unchecked-item": "%s 清单 %s 中未选中 %s",
   "moveSwimlanePopup-title": "移动泳道",
   "move-card-down": "下移卡片",
   "move-card-up": "上移卡片",

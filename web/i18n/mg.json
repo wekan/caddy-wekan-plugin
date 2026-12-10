@@ -1,4 +1,8 @@
 {
+  "activity-checked-item": "nanamarika an'i %s tao amin'ny lisitra fanamarinana %s an'i %s",
+  "activity-checklist-completed": "nahavita ny lisitra fanamarinana %s an'i %s",
+  "activity-checklist-uncompleted": "namerina ho tsy vita ny lisitra fanamarinana %s an'i %s",
+  "activity-unchecked-item": "nanala ny marika tamin'i %s tao amin'ny lisitra fanamarinana %s an'i %s",
   "moveSwimlanePopup-title": "Afindrao ny lalana",
   "move-card-down": "Afindrao midina ny karatra",
   "move-card-up": "Afindrao miakatra ny karatra",

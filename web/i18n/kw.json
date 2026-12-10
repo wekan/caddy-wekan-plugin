@@ -1,4 +1,8 @@
 {
+  "activity-checked-item": "checkys %s yn rol checkya %s a %s",
+  "activity-checklist-completed": "gorfenwys rol checkya %s a %s",
+  "activity-checklist-uncompleted": "digorfenwys rol checkya %s a %s",
+  "activity-unchecked-item": "discheckys %s yn rol checkya %s a %s",
   "moveSwimlanePopup-title": "Gwaya hyns",
   "move-card-down": "Gwaya karten yn-nans",
   "move-card-up": "Gwaya karten yn-bann",

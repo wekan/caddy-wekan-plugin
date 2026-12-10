@@ -1,4 +1,8 @@
 {
+  "activity-checked-item": "ikhangelwe %s kuluhlu lokukhangela %s of %s",
+  "activity-checklist-completed": "uluhlu lokutshekisha olugqityiweyo %s ye %s",
+  "activity-checklist-uncompleted": "alugqitywanga uluhlu lokutshekisha %s ye %s",
+  "activity-unchecked-item": "akukhange kukhangelwe %s kuluhlu lokukhangela %s we %s",
   "moveSwimlanePopup-title": "Hambisa Swimlane",
   "move-card-down": "Hambisa ikhadi ezantsi",
   "move-card-up": "Hambisa ikhadi phezulu",

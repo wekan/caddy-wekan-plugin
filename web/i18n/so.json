@@ -1,4 +1,8 @@
 {
+  "activity-checked-item": "wuxuu %s ku calaamadeeyay liiska hubinta %s ee %s",
+  "activity-checklist-completed": "wuxuu dhammaystiray liiska hubinta %s ee %s",
+  "activity-checklist-uncompleted": "wuxuu liiska hubinta %s ee %s ka dhigay mid aan dhammaystirnayn",
+  "activity-unchecked-item": "wuxuu calaamadda ka saaray %s ee liiska hubinta %s ee %s",
   "moveSwimlanePopup-title": "Dhaqaaji Waddada",
   "move-card-down": "Kaarka hoos u rar",
   "move-card-up": "Kaarka kor u rar",
