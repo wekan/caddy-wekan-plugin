@@ -132,6 +132,23 @@ func (s *Server) checkpointHasPlanningReferences(ctx context.Context, boardID st
 	return false
 }
 
+func (s *Server) checkpointChangesActiveSprintSettings(ctx context.Context, boardID string, t checkpointTarget) bool {
+	if t.kind != "board" {
+		return false
+	}
+	beforeDoc, _ := t.before.(map[string]any)
+	afterDoc, _ := t.after.(map[string]any)
+	before := scrumSettingsOf(beforeDoc["scrum"])
+	after := scrumSettingsOf(afterDoc["scrum"])
+	for _, key := range []string{"estimateSource", "estimateCustomFieldId", "estimateUnit", "completionPolicy"} {
+		if canonical(before[key]) != canonical(after[key]) {
+			count, err := s.db.Collection("scrumSprints").CountDocuments(ctx, bson.M{"boardId": eq(boardID), "state": "active"})
+			return err != nil || count > 0
+		}
+	}
+	return false
+}
+
 func (s *Server) examineCheckpoint(ctx context.Context, boardID string) checkpointExam {
 	j := s.scrumJournal(ctx, boardID)
 	if j == nil {
@@ -139,6 +156,7 @@ func (s *Server) examineCheckpoint(ctx context.Context, boardID string) checkpoi
 	}
 	ex := checkpointExam{present: true, checkpoint: j, key: checkpointKey(j)}
 	referenced := false
+	activeSprintSettings := false
 	targets, ok := checkpointTargetsOf(j)
 	if !ok {
 		ex.reasons = append(ex.reasons, "malformed")
@@ -151,6 +169,7 @@ func (s *Server) examineCheckpoint(ctx context.Context, boardID string) checkpoi
 			case "applied":
 				ex.applied++
 				referenced = referenced || s.checkpointHasPlanningReferences(ctx, boardID, t)
+				activeSprintSettings = activeSprintSettings || s.checkpointChangesActiveSprintSettings(ctx, boardID, t)
 			case "pending":
 				ex.pending++
 			default:
@@ -204,6 +223,8 @@ func (s *Server) examineCheckpoint(ctx context.Context, boardID string) checkpoi
 		ex.rollbackBlocked = "Someone changed some of its records since; rolling back would overwrite their changes. It can only be discarded."
 	case referenced:
 		ex.rollbackBlocked = "Another record references a planning record created by this operation. It can only be discarded."
+	case activeSprintSettings:
+		ex.rollbackBlocked = "Rollback would change the estimate settings of an active sprint."
 	case ex.recorded:
 		ex.rollbackBlocked = "Its History records were already written; it can only be discarded."
 	}
@@ -366,6 +387,9 @@ func (s *Server) resolveCheckpoint(ctx context.Context, boardID, action, key, ac
 				}
 				recreated++
 			case scrumMetadataType(t.kind):
+				if s.checkpointChangesActiveSprintSettings(ctx, boardID, t) {
+					return release(recoveryErr(errCheckpointChanged))
+				}
 				sc := before["scrum"]
 				if sc == nil {
 					sc = map[string]any{}
