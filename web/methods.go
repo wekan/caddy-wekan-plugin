@@ -32,6 +32,9 @@ func (e *methodError) Error() string { return e.Code }
 
 func (s *Server) methods() map[string]methodFunc {
 	m := map[string]methodFunc{
+		"addWipLimitGroup":                  s.methodWipLimitGroup("add"),
+		"updateWipLimitGroup":               s.methodWipLimitGroup("update"),
+		"removeWipLimitGroup":               s.methodWipLimitGroup("remove"),
 		"boardChartData":                    s.methodBoardChartData,
 		"setLanguage":                       s.methodSetLanguage,
 		"cards.pokerVote":                   s.methodPokerVote,
