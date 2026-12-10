@@ -102,6 +102,30 @@ func formatWrikeRows(d extBoard, rules []bson.M) workbookRows {
 			next++
 		}
 	}
+	predecessors := map[string][]string{}
+	for _, item := range d.Items {
+		if keyOf[item.CardID] == 0 {
+			continue
+		}
+		for _, dep := range item.Dependencies {
+			if dep.CardID == item.CardID || keyOf[dep.CardID] == 0 {
+				continue
+			}
+			target, predecessor := item.CardID, dep.CardID
+			switch dep.Type {
+			case "blocks":
+				target, predecessor = predecessor, target
+			case "is-blocked-by":
+			default:
+				continue
+			}
+			ref := strconv.Itoa(keyOf[predecessor]) + "FS"
+			if !contains(predecessors[target], ref) {
+				predecessors[target] = append(predecessors[target], ref)
+			}
+		}
+	}
+
 	for _, e := range order {
 		if e.item == nil {
 			var parts []string
@@ -151,7 +175,7 @@ func formatWrikeRows(d extBoard, rules []bson.M) workbookRows {
 		priority := priorities[jsLower(jsTrim(fieldText("priority")))]
 		v := map[string]any{"Key": e.key, "Parent Task": parent, "Title": title, "Workflow": workflowName, "Status": group,
 			"Custom Status": statusName, "Priority": priority, "Assigned To": strings.Join(people(i), ", "), "Start Date": obsidianDay(i.StartAt),
-			"Duration": fieldText("duration"), "End Date": obsidianDay(i.DueAt), "Depends On": "", "Start Date Constraint": "", "Description": i.Description}
+			"Duration": fieldText("duration"), "End Date": obsidianDay(i.DueAt), "Depends On": strings.Join(predecessors[i.CardID], ", "), "Start Date Constraint": "", "Description": i.Description}
 		row := make([]any, len(columns))
 		for c, name := range columns {
 			if x, ok := v[name]; ok {
