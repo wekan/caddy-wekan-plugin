@@ -64,9 +64,19 @@ var globalSearchPresenceFields = [...]struct{ name, key string }{
 	{"member", msg("predicate-member")},
 }
 
+var globalSearchStatuses = [...]struct{ name, key string }{
+	{"archived", msg("predicate-archived")},
+	{"all", msg("predicate-all")},
+	{"open", msg("predicate-open")},
+	{"ended", msg("predicate-ended")},
+	{"public", msg("predicate-public")},
+	{"private", msg("predicate-private")},
+}
+
 type globalSearchQuery struct {
 	text         string
 	pageSize     int64
+	statuses     []string
 	sort         bson.D
 	filters      bson.A
 	scopedValues [len(globalSearchScopedOperators)][]string
@@ -129,6 +139,13 @@ func parseGlobalSearch(query, lang string, now time.Time) globalSearchQuery {
 					continue
 				}
 			}
+			if strings.EqualFold(op, "status") || strings.EqualFold(op, tr(lang, msg("operator-status"))) {
+				status := globalSearchStatus(value, lang)
+				if status != "" {
+					parsed.statuses = append(parsed.statuses, status)
+					continue
+				}
+			}
 			if value != "" {
 				for i, operator := range globalSearchOperators {
 					name := operator.name
@@ -171,12 +188,25 @@ func parseGlobalSearch(query, lang string, now time.Time) globalSearchQuery {
 			parsed.filters = append(parsed.filters, bson.M{"$or": group})
 		}
 	}
-	if parsed.pageSize == 0 && len(parsed.sort) == 0 && len(parsed.filters) == 0 && !slices.ContainsFunc(parsed.scopedValues[:], func(values []string) bool {
+	if parsed.pageSize == 0 && len(parsed.sort) == 0 && len(parsed.statuses) == 0 && len(parsed.filters) == 0 && !slices.ContainsFunc(parsed.scopedValues[:], func(values []string) bool {
 		return len(values) != 0
 	}) {
 		parsed.text = query
 	}
 	return parsed
+}
+
+func globalSearchStatus(value, lang string) string {
+	for _, status := range globalSearchStatuses {
+		if strings.EqualFold(value, status.name) || strings.EqualFold(value, tr(lang, status.key)) {
+			return status.name
+		}
+	}
+	return ""
+}
+
+func (query globalSearchQuery) includesArchive() bool {
+	return slices.Contains(query.statuses, "archived") || slices.Contains(query.statuses, "all")
 }
 
 func globalSearchSort(value, lang string) bson.D {

@@ -433,3 +433,75 @@ func TestGlobalSearchPresence(t *testing.T) {
 		t.Errorf("repeated has filters should match either condition, got HTTP %d and %d results", res.StatusCode, strings.Count(html, "result-card-wrapper"))
 	}
 }
+
+func TestGlobalSearchStatus(t *testing.T) {
+	w := newTestWeKan(t)
+	owner := w.seedUser(t, "ann", "pw")
+	other := w.seedUser(t, "rob", "pw")
+	client := w.client(t)
+	w.signIn(t, client, "ann", "pw")
+	token := login(t, w, "ann")
+	board := newRESTBoard(t, w, token, "Status board")
+	archive := newRESTBoard(t, w, token, "Archived board")
+	foreign := newRESTBoard(t, w, login(t, w, other.Username), "Public archived board")
+	update := func(collection, id string, values bson.M) {
+		t.Helper()
+		if _, err := w.db.Collection(collection).UpdateOne(t.Context(), bson.M{"_id": id},
+			bson.M{"$set": values}); err != nil {
+			t.Fatal(err)
+		}
+	}
+	insert := func(collection string, row bson.M) {
+		t.Helper()
+		if _, err := w.db.Collection(collection).InsertOne(t.Context(), row); err != nil {
+			t.Fatal(err)
+		}
+	}
+	update("users", owner.ID, bson.M{"profile.language": "fi"})
+	update("boards", archive.ID, bson.M{"archived": true})
+	update("boards", foreign.ID, bson.M{"archived": true, "permission": "public"})
+	update("cards", board.Card, bson.M{"title": "Sample ended", "endAt": time.Now()})
+	update("cards", archive.Card, bson.M{"title": "Sample archived board"})
+	update("cards", foreign.Card, bson.M{"title": "Sample hidden board"})
+	insert("lists", bson.M{"_id": "status-list", "boardId": board.ID, "archived": true})
+	insert("swimlanes", bson.M{"_id": "status-lane", "boardId": board.ID, "archived": true})
+	for i, card := range []bson.M{
+		{"title": "Sample archived card", "archived": true},
+		{"title": "Sample archived list", "listId": "status-list"},
+		{"title": "Sample archived lane", "swimlaneId": "status-lane"},
+		{"title": "Sample deleted card", "deletedAt": time.Now(), "archived": true},
+		{"title": "Sample open"},
+	} {
+		card["_id"], card["boardId"] = fmt.Sprintf("status-%d", i), board.ID
+		insert("cards", card)
+	}
+	for _, tc := range []struct {
+		query string
+		want  []string
+	}{
+		{"Sample", []string{"Sample ended", "Sample open"}},
+		{"Sample " + tr("fi", "operator-status") + ":" + tr("fi", "predicate-archived"),
+			[]string{"Sample archived board", "Sample archived card", "Sample archived list", "Sample archived lane"}},
+		{"Sample status:all status:ended", []string{"Sample ended"}},
+		{"Sample status:open", []string{"Sample open"}},
+		{"Sample status:all status:public", nil},
+		{"Sample status:all status:private", []string{"Sample ended", "Sample open", "Sample archived board",
+			"Sample archived card", "Sample archived list", "Sample archived lane"}},
+	} {
+		res, html := get(t, client, w.srv.URL+"/global-search?q="+url.QueryEscape(tc.query))
+		if res.StatusCode != 200 || strings.Count(html, "result-card-wrapper") != len(tc.want) {
+			t.Errorf("%q: expected %d results, got HTTP %d and %d results", tc.query, len(tc.want), res.StatusCode, strings.Count(html, "result-card-wrapper"))
+			continue
+		}
+		for _, title := range tc.want {
+			if !strings.Contains(html, title) {
+				t.Errorf("%q: missing %q", tc.query, title)
+			}
+		}
+	}
+	update("boards", board.ID, bson.M{"permission": "public"})
+	res, html := get(t, client, w.srv.URL+"/global-search?q=Sample+status%3Apublic")
+	if res.StatusCode != 200 || strings.Count(html, "result-card-wrapper") != 2 || !strings.Contains(html, "Sample open") {
+		t.Errorf("public status should show open and ended cards on a joined public board, got HTTP %d", res.StatusCode)
+	}
+}

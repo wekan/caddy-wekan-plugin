@@ -16,6 +16,8 @@ section.global-search-page
           a.minicard-wrapper.js-minicard.card-title(href="{{.URL}}", up-follow)
             span.minicard-title(dir="auto") {{.Title}}
           small(dir="auto") {{.BoardTitle}}
+          if .Archived
+            span.quiet {{t $.L "archived"}}
           if .Lists
             | {{$card := .}}
             form.js-search-move-card(method="post", action="/b/{{.BoardID}}/cards/{{.ID}}/move-to")
