@@ -261,9 +261,18 @@ func (s *Server) annotateMinicards(ctx context.Context, b *Board, viewer *User, 
 				c.MinicardChecklistTitle = showChecklistTitle
 				checklist := checklists[c.minicardChecklistSource]
 				c.MinicardChecklists = slices.Clone(checklist.shown)
-				if len(c.MinicardChecklists) > 0 && (!allowChecklistDrag || c.Type == "cardType-linkedCard" || !b.WritableIn(ctx, s, viewer, "write", c)) {
+				if len(c.MinicardChecklists) > 0 {
+					directCard := c.Type != "cardType-linkedCard"
+					canWrite := directCard && b.WritableIn(ctx, s, viewer, "write", c)
+					var member *Member
+					if viewer != nil {
+						member = b.member(viewer.ID)
+					}
+					canCheck := directCard && (canWrite || (member != nil && member.IsActive && member.IsWorker))
 					for i := range c.MinicardChecklists {
-						c.MinicardChecklists[i].Sortable = false
+						cl := &c.MinicardChecklists[i]
+						cl.CanCheck = canCheck
+						cl.Sortable = cl.Sortable && allowChecklistDrag && canWrite
 					}
 				}
 				c.MinicardChecklistCount = checklist.count
@@ -338,6 +347,7 @@ type minicardChecklist struct {
 	ID, Title, Due string
 	Percent        int
 	Sortable       bool
+	CanCheck       bool
 	Items          []minicardChecklistItem
 	// Collapsed: folded by the user, on the minicard and the card alike (#1591).
 	Collapsed bool

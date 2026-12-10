@@ -682,7 +682,7 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     var item = form.closest('.js-checklist-item');
     var Audio = window.AudioContext || window.webkitAudioContext;
     if (!Audio || document.body.dataset.checklistDingSound !== 'true' ||
-        !item || item.getAttribute('aria-checked') === 'true') return;
+        !item || item.classList.contains('is-checked')) return;
     try {
       if (!checklistAudio) checklistAudio = new Audio();
       if (checklistAudio.state === 'suspended') checklistAudio.resume().catch(function () {});

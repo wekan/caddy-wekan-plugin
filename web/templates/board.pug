@@ -2021,7 +2021,12 @@
                                         .minicard-checklist-item.js-checklist-item(data-item="{{.ID}}", class="{{if .IsFinished}}is-checked{{end}}")
                                           if and $.CanEdit (ne $c.Type "cardType-linkedCard")
                                             button.materialCheckBox.multi-selection-checkbox.js-structural-selection.is-hidden(type="button", role="checkbox", aria-checked="false", aria-label="{{.Title}}", data-kind="item", data-id="{{.ID}}")
-                                          .materialCheckBox(class="{{if .IsFinished}}is-checked{{end}}")
+                                          if $miniChecklist.CanCheck
+                                            form.check-box-container.js-toggle-checklist-item(method="post", action="/b/{{$.Board.ID}}/cards/{{$c.ID}}/checklists/{{$miniChecklist.ID}}/items/{{.ID}}/toggle", up-submit, up-target=".board-wrapper")
+                                              input(type="hidden", name="returnBoard", value="1")
+                                              button.check-box.materialCheckBox(type="submit", role="checkbox", aria-checked="{{if .IsFinished}}true{{else}}false{{end}}", aria-label="{{.Title}}", class="{{if .IsFinished}}is-checked{{end}}")
+                                          else
+                                            .materialCheckBox(class="{{if .IsFinished}}is-checked{{end}}", aria-hidden="true")
                                           if and $miniChecklist.Sortable $.User.Profile.ShowDesktopDragHandles
                                             span.fa.fa-arrows.checklistitem-handle(title="{{t $.L `move-scope`}}")
                                           span.item-title {{.Title}}

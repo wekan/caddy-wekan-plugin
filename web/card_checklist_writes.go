@@ -161,6 +161,10 @@ func (s *Server) toggleChecklistItemPage(w http.ResponseWriter, r *http.Request,
 		http.Error(w, "your role on this board cannot change it", http.StatusForbidden)
 		return
 	}
+	if err := r.ParseForm(); err != nil {
+		http.Error(w, "bad form", http.StatusBadRequest)
+		return
+	}
 	clID := docString(cl, "_id")
 	it, ok := s.checklistItemOf(w, r, c, cl)
 	if !ok {
@@ -196,6 +200,11 @@ func (s *Server) toggleChecklistItemPage(w http.ResponseWriter, r *http.Request,
 	s.activity(r.Context(), u.ID, kind, with(bson.M{"checklistItemId": itemID, "checklistItemName": docString(it, "title")}))
 	if s.checklistFinished(r.Context(), cl) {
 		s.activity(r.Context(), u.ID, "completeChecklist", with(bson.M{"checklistName": docString(cl, "title")}))
+	}
+	if r.PostForm.Get("returnBoard") == "1" {
+		s.hub.publishFrom(b.ID, "board-changed", r.Header.Get("X-Weddy-Page"))
+		http.Redirect(w, r, "/b/"+b.ID+"/"+b.Slug, http.StatusSeeOther)
+		return
 	}
 	s.backToCard(w, r, b, c)
 }

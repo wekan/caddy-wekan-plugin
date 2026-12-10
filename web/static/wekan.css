@@ -469,9 +469,9 @@ body.desktop-mode .card-details.card-details-collapsed { inset-block-end: auto; 
 .checklist-item { display: flex; align-items: center; gap: .5em; padding: .15em 0; }
 .checklist-item.is-checked .item-title { text-decoration: line-through; color: #888; }
 .fa-trash::before { content: "\1F5D1"; }
-.checklist-item form.check-box-container { margin: 0; display: inline-flex; }
-.checklist-item button.check-box { border: 1px solid #888; background: #fff; width: 1em; height: 1em; padding: 0; cursor: pointer; border-radius: 2px; }
-.checklist-item button.check-box.is-checked { background: #3cb500; border-color: #3cb500; }
+.checklist-item form.check-box-container, .minicard-checklist-item form.check-box-container { margin: 0; display: inline-flex; }
+.checklist-item button.check-box, .minicard-checklist-item button.check-box { border: 1px solid #888; background: #fff; width: 1em; height: 1em; padding: 0; cursor: pointer; border-radius: 2px; }
+.checklist-item button.check-box.is-checked, .minicard-checklist-item button.check-box.is-checked { background: #3cb500; border-color: #3cb500; }
 .checklists-bottom-actions { margin: .3em 0; }
 .add-checklist-item, .add-checklist, .add-checklist-top { cursor: pointer; text-decoration: none; margin-left: .3em; }
 .fa-ban::before { content: "\26D4"; }
