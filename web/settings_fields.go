@@ -43,6 +43,8 @@ var settingsScalarFields = map[string][]string{
 	"hideBoardActivitiesOnAllBoards":    {"bool"},
 	"hideBoardMemberList":               {"bool"},
 	"hideCardCounterList":               {"bool"},
+	"cardFieldStates.minicardMenu":      {"bool"},
+	"cardFieldStates.collapse":          {"bool"},
 	"hideDateFormat":                    {"bool"},
 	"hideLogo":                          {"bool"},
 	"notifyDefaultEmail":                {"bool"},

@@ -22,3 +22,12 @@
           option(value="{{.Value}}") {{.Name}}
     p.error.js-admin-date-error(role="alert", hidden)
     button.js-visibility-date-save.primary(type="submit") {{t $.L "save"}}
+  section.admin-minicard-controls(data-setting="{{.SettingID}}")
+    h2 {{t $.L "show-on-minicard"}}
+    button.js-admin-minicard-control(type="button", role="switch", data-field="minicardMenu", aria-checked="{{.MinicardMenu}}")
+      span.materialCheckBox(class="{{if .MinicardMenu}}is-checked{{end}}", aria-hidden="true")
+      span {{t $.L "cardDetailsActionsPopup-title"}}
+    button.js-admin-minicard-control(type="button", role="switch", data-field="collapse", aria-checked="{{.MinicardCollapse}}")
+      span.materialCheckBox(class="{{if .MinicardCollapse}}is-checked{{end}}", aria-hidden="true")
+      span {{t $.L "collapse"}}
+    p.error.js-admin-minicard-error(role="alert", hidden)
