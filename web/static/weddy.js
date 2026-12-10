@@ -2265,7 +2265,7 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     var hit = document.elementFromPoint(event.clientX, event.clientY);
     var checklist = hit && hit.closest('.js-checklist, .minicard-checklist');
     var target = checklist && checklist.querySelector('.js-checklist-items');
-    if (target && target.closest('.card-checklist-items, .js-minicard') === d.box.closest('.card-checklist-items, .js-minicard') &&
+    if (target && target.closest('.card-checklist-items, .board-canvas') === d.box.closest('.card-checklist-items, .board-canvas') &&
         target.getAttribute('data-sort-url') && target.getAttribute('data-drag') !== 'off') d.target = target;
     var before = null;
     Array.prototype.some.call(d.target.querySelectorAll(':scope > .js-checklist-item'), function (el) {
@@ -2295,6 +2295,9 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     if (moved) {
       body.set('from', d.box.closest('.js-checklist, .minicard-checklist').getAttribute('data-checklist'));
       body.set('moved', d.item.getAttribute('data-item'));
+      var sourceCard = d.box.closest('.js-minicard[data-card]');
+      var targetCard = d.target.closest('.js-minicard[data-card]');
+      if (sourceCard && targetCard && sourceCard !== targetCard) body.set('fromCard', sourceCard.dataset.card);
     }
     fetch(d.target.getAttribute('data-sort-url'), { method: 'POST', credentials: 'same-origin', body: body, headers: { 'X-Weddy-Page': pageId } })
       .then(function (response) { if (moved || !response.ok) stale = true; })

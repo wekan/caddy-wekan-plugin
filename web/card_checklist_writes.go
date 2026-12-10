@@ -499,11 +499,27 @@ func (s *Server) sortChecklistItemsPage(w http.ResponseWriter, r *http.Request, 
 		return
 	}
 	sourceID, movedID := r.PostForm.Get("from"), r.PostForm.Get("moved")
+	sourceCardID := c.ID
+	if fromCard := r.PostForm.Get("fromCard"); fromCard != "" && fromCard != c.ID {
+		var source Card
+		if sourceID == "" || movedID == "" || !validID(fromCard) ||
+			s.db.Collection("cards").FindOne(r.Context(), bson.M{
+				"_id": eq(fromCard), "boardId": b.ID, "archived": bson.M{"$ne": true}, "deletedAt": nil,
+			}).Decode(&source) != nil || c.Archived || source.Type == "cardType-linkedCard" || c.Type == "cardType-linkedCard" {
+			http.Error(w, "not a movable source card on this board", http.StatusBadRequest)
+			return
+		}
+		if !b.WritableIn(r.Context(), s, u, "write", &source) {
+			http.Error(w, "your role cannot change the source card", http.StatusForbidden)
+			return
+		}
+		sourceCardID = source.ID
+	}
 	if sourceID != "" || movedID != "" {
 		if !validID(sourceID) || !validID(movedID) || sourceID == clID ||
-			s.db.Collection("checklists").FindOne(r.Context(), bson.M{"_id": eq(sourceID), "cardId": eq(c.ID)}).Err() != nil ||
+			s.db.Collection("checklists").FindOne(r.Context(), bson.M{"_id": eq(sourceID), "cardId": eq(sourceCardID)}).Err() != nil ||
 			s.db.Collection("checklistItems").FindOne(r.Context(),
-				bson.M{"_id": eq(movedID), "checklistId": eq(sourceID), "cardId": eq(c.ID)}).Err() != nil {
+				bson.M{"_id": eq(movedID), "checklistId": eq(sourceID), "cardId": eq(sourceCardID)}).Err() != nil {
 			http.Error(w, "not this card's checklist item", http.StatusBadRequest)
 			return
 		}
@@ -551,8 +567,8 @@ func (s *Server) sortChecklistItemsPage(w http.ResponseWriter, r *http.Request, 
 	}
 	if moveIndex >= 0 {
 		result, err := s.entityUpdateOne(r.Context(), u.ID, "checklistItem",
-			bson.M{"_id": eq(movedID), "checklistId": eq(sourceID), "cardId": eq(c.ID)},
-			bson.M{"$set": bson.M{"checklistId": clID, "sort": float64(moveIndex), "modifiedAt": now}})
+			bson.M{"_id": eq(movedID), "checklistId": eq(sourceID), "cardId": eq(sourceCardID)},
+			bson.M{"$set": bson.M{"checklistId": clID, "cardId": c.ID, "sort": float64(moveIndex), "modifiedAt": now}})
 		if err != nil || result.MatchedCount != 1 {
 			http.Error(w, "checklist item changed before the drop", http.StatusConflict)
 			return
