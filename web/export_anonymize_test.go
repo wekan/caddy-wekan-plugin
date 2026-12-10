@@ -50,6 +50,11 @@ func TestExportsAnonymizeUsers(t *testing.T) {
 		"dueAt": bson.DateTime(1800000000000)}})
 	_, _ = w.db.Collection("card_comments").InsertOne(ctx, bson.M{"_id": "anoncomment00001", "boardId": b.ID, "cardId": b.Card, // inserted, not a filter
 		"userId": bob.ID, "text": "thanks @annreal"})
+	if _, err := w.db.Collection("boards").UpdateOne(ctx, bson.M{"_id": b.ID}, bson.M{"$set": bson.M{
+		"scrum": bson.M{"productGoal": "Plan with @bobreal", "productOwnerId": bob.ID},
+	}}); err != nil {
+		t.Fatal(err)
+	}
 	get := func(url string) string {
 		req, _ := http.NewRequest("GET", w.srv.URL+url, nil)
 		req.Header.Set("Authorization", "Bearer "+a)
@@ -103,6 +108,10 @@ func TestExportsAnonymizeUsers(t *testing.T) {
 
 	if body := get(base + "/export"); !strings.Contains(body, `"username":"user`) || !strings.Contains(body, "thanks @user") || !strings.Contains(body, "ask @user") {
 		t.Errorf("the JSON export says user1, user2 ...: %.400s", body)
+	}
+	if body := get(base + "/export"); !strings.Contains(body, "Plan with @user") ||
+		!strings.Contains(body, `"productOwnerId":"`+bob.ID+`"`) {
+		t.Errorf("the native Scrum transfer must anonymize prose and retain the owner ID: %s", body)
 	}
 	if body := get(base + "/export/csv"); !strings.Contains(body, `"ask @user`) {
 		t.Errorf("the CSV's title: %.300s", body)
