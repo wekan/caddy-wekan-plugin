@@ -45,7 +45,7 @@ func (s *Server) importMappingStep(w http.ResponseWriter, r *http.Request, u *Us
 		list = append(list, importMappingPerson{Index: i, Key: p.key, Name: p.name})
 	}
 	data["MapMembers"] = map[string]any{"People": list, "Payload": base64.StdEncoding.EncodeToString(raw),
-		"Action": "/import/" + source + "/members", "Split": split, "Auth": auth}
+		"Action": "/import/" + source + "/members", "Split": split, "Auth": auth, "OmitScrum": source == "gitlab" && r.FormValue("scrumSelection") == "1" && r.FormValue("includeScrum") != "1"}
 	// The sign-in goes on in the step's form: the page is never kept.
 	w.Header().Set("Cache-Control", "no-store")
 	s.render(w, r, "import", http.StatusOK, data)
@@ -93,7 +93,7 @@ func (s *Server) importMembersPage(w http.ResponseWriter, r *http.Request, u *Us
 		fail(err.Error())
 		return
 	}
-	people := importPeopleOptions{Mode: "map", Mapping: map[string]string{}, Split: r.FormValue("splitBy") == "swimlane", Auth: importAuthOf(r)}
+	people := importPeopleOptions{Mode: "map", Mapping: map[string]string{}, Split: r.FormValue("splitBy") == "swimlane", Auth: importAuthOf(r), OmitScrum: source == "gitlab" && r.FormValue("omitScrum") == "1"}
 	if r.FormValue("skipMapping") != "" {
 		people.Mode = "placeholder"
 	} else {

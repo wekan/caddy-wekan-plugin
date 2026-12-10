@@ -31,6 +31,8 @@
         input(type="hidden", name="payload", value="{{.MapMembers.Payload}}")
         if .MapMembers.Split
           input(type="hidden", name="splitBy", value="swimlane")
+        if .MapMembers.OmitScrum
+          input(type="hidden", name="omitScrum", value="1")
         if .MapMembers.Auth
           input(type="hidden", name="attachmentUrl", value="{{.MapMembers.Auth.URL}}")
           input(type="hidden", name="attachmentUsername", value="{{.MapMembers.Auth.Username}}")
@@ -127,6 +129,11 @@
             input.js-import-attachment-username(id="import-attachment-username", name="attachmentUsername", type="text", autocomplete="off", maxlength="2048")
           label(for="import-attachment-token") {{t $.L "import-attachment-auth-token"}}
           input.js-import-attachment-token(id="import-attachment-token", name="attachmentToken", type="password", autocomplete="new-password", maxlength="2048")
+      if eq .Source "gitlab"
+        label
+          input.js-import-part-toggle(type="checkbox", data-field="scrum", name="includeScrum", value="1", checked)
+          input(type="hidden", name="scrumSelection", value="1")
+          |  {{t $.L "scrum-settings"}}
       //- "One board per project" (import_split.go): each swimlane the import
         would make becomes its own board.
       if and .General (ne .Source "trello")

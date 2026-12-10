@@ -600,6 +600,7 @@ func (s *Server) importGeneralPage(w http.ResponseWriter, r *http.Request, u *Us
 		fail(err.Error())
 		return
 	}
+	omitScrum := source == "gitlab" && r.FormValue("scrumSelection") == "1" && r.FormValue("includeScrum") != "1"
 	mode := importMembersMode(r.FormValue("membersMode"))
 	split := r.FormValue("splitBy") == "swimlane"
 	// WeKan's "Import" with "Choose an existing user for each of them": the
@@ -617,7 +618,7 @@ func (s *Server) importGeneralPage(w http.ResponseWriter, r *http.Request, u *Us
 			}
 		}
 	}
-	s.importFromPage(w, r, u, source, input, importPeopleOptions{Mode: mode, Split: split, Auth: importAuthOf(r)}, fail)
+	s.importFromPage(w, r, u, source, input, importPeopleOptions{Mode: mode, Split: split, Auth: importAuthOf(r), OmitScrum: omitScrum}, fail)
 }
 
 // importFromPage writes the page's document and opens the new board - or,

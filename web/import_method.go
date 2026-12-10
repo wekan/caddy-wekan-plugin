@@ -80,9 +80,10 @@ func validImportShape(source string, v any) bool {
 // Split is WeKan's splitBy "swimlane", "One board per project": each of the
 // document's swimlanes its own board (splitBySwimlane).
 type importPeopleOptions struct {
-	Mode    string
-	Mapping map[string]string
-	Split   bool
+	Mode      string
+	Mapping   map[string]string
+	Split     bool
+	OmitScrum bool
 	// Auth is data.attachmentAuth: the sign-in for the files of a Jira,
 	// Deck, OpenProject, Asana or GitLab import.
 	Auth *importAttachmentAuth
@@ -94,6 +95,11 @@ func (s *Server) importInput(r *http.Request, u *User, source string, input any,
 	parsed, err := s.importParse(r, u, source, input)
 	if err != nil {
 		return nil, err
+	}
+	if people.OmitScrum && source == "gitlab" {
+		parsed.del("gitlab_sprints")
+		parsed.del("gitlab_releases")
+		parsed.del("gitlab_planning_losses")
 	}
 	if !people.Split {
 		return s.importGeneral(r.Context(), u, parsed, source, people)
