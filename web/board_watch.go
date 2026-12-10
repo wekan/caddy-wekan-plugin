@@ -162,6 +162,7 @@ func (s *Server) linkedContextStamp(ctx context.Context, boardID string, viewer 
 			}
 			settings := asM(def["settings"])
 			raw, err := bson.Marshal(bson.D{{Key: "field", Value: id}, {Key: "value", Value: value},
+				{Key: "name", Value: docString(def, "name")},
 				{Key: "format", Value: docString(settings, "stringtemplateFormat")},
 				{Key: "separator", Value: docString(settings, "stringtemplateSeparator")}})
 			if err == nil {
