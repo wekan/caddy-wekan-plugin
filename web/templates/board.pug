@@ -63,7 +63,8 @@
         p.quiet {{t $.L "scrum-history-checkpoint-hint"}}
         if .HistoryCheckpoint.canRollback
           button.primary.js-history-checkpoint-rollback(type="button") {{t $.L "scrum-history-checkpoint-rollback"}}
-        button.js-history-checkpoint-discard(type="button") {{t $.L "scrum-history-checkpoint-discard"}}
+        if .HistoryCheckpoint.canDiscard
+          button.js-history-checkpoint-discard(type="button") {{t $.L "scrum-history-checkpoint-discard"}}
       else
         p.quiet {{t $.L "scrum-history-checkpoint-ask-admin"}}
       p.warning.js-history-checkpoint-error(role="alert", hidden)

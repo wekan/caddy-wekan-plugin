@@ -253,9 +253,10 @@ func (ex checkpointExam) report(boardID string) map[string]any {
 	if lf, _ := j["lastFailure"].(map[string]any); lf != nil {
 		lastFailure = map[string]any{"error": lf["error"], "at": lf["at"]}
 	}
+	claimed := ex.busy || ex.resolving["offline"] == true
 	return map[string]any{"present": true, "key": ex.key, "boardId": boardID, "rowId": j["rowId"], "userId": j["userId"], "direction": j["direction"],
 		"stuck": ex.stuck, "reasons": ex.reasons, "total": ex.total, "applied": ex.applied, "pending": ex.pending, "conflicted": ex.conflicts,
-		"canRollback": ex.rollbackBlocked == "", "rollbackBlocked": ex.rollbackBlocked, "canDiscard": ex.stuck, "historyRecorded": ex.recorded,
+		"canRollback": !claimed && ex.rollbackBlocked == "", "rollbackBlocked": ex.rollbackBlocked, "canDiscard": !claimed && ex.stuck, "historyRecorded": ex.recorded,
 		"resolving": resolving, "busy": ex.busy, "lastFailure": lastFailure, "targets": targets, "moreTargets": max(0, len(ex.targets)-checkpointTargets)}
 }
 
