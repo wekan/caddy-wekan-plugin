@@ -1,7 +1,9 @@
 {
+  "activity-added-label": "etiket '%s' by %s gevoeg",
   "activity-checked-item": "gemerk %s in kontrolelys %s van %s",
   "activity-checklist-completed": "voltooide kontrolelys %s van %s",
   "activity-checklist-uncompleted": "het die kontrolelys %s van %s onvoltooi",
+  "activity-removed-label": "verwyder etiket '%s' van %s",
   "activity-unchecked-item": "ongemerk %s in kontrolelys %s van %s",
   "moveSwimlanePopup-title": "Beweeg Swimlane",
   "move-card-down": "Skuif kaart af",

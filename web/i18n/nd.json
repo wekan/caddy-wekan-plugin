@@ -1,7 +1,9 @@
 {
+  "activity-added-label": "wengeze ilebula '%s' ku-%s",
   "activity-checked-item": "uhlole %s kuluhlu lokuhlola %s luka-%s",
   "activity-checklist-completed": "uqede uluhlu lokuhlola %s luka-%s",
   "activity-checklist-uncompleted": "ubuyisele uluhlu lokuhlola %s luka-%s",
+  "activity-removed-label": "ususe ilebula '%s' ku-%s",
   "activity-unchecked-item": "ususe ukuhlolwa ku-%s kuluhlu lokuhlola %s luka-%s",
   "moveSwimlanePopup-title": "Hambisa umzila",
   "move-card-down": "Hambisa ikhadi phansi",

@@ -1,7 +1,9 @@
 {
+  "activity-added-label": "agregada etiqueta «%s» a %s",
   "activity-checked-item": "marcado %s en la lista de comprobación %s de %s",
   "activity-checklist-completed": "lista de comprobación completada %s de %s",
   "activity-checklist-uncompleted": "no completado la lista de comprobación %s de %s",
+  "activity-removed-label": "eliminada etiqueta '%s' desde %s",
   "activity-unchecked-item": "desmarcado %s en la lista de comprobación %s de %s",
   "moveSwimlanePopup-title": "Mover carril",
   "move-card-down": "Mover tarjeta abajo",

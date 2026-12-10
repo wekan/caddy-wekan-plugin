@@ -1,7 +1,9 @@
 {
+  "activity-added-label": "te ajoute etikèt '%s' sou %s",
   "activity-checked-item": "make %s nan lis verifikasyon %s nan %s",
   "activity-checklist-completed": "fini lis verifikasyon %s nan %s",
   "activity-checklist-uncompleted": "remete lis verifikasyon %s nan %s kòm pa fini",
+  "activity-removed-label": "te retire etikèt '%s' sou %s",
   "activity-unchecked-item": "demake %s nan lis verifikasyon %s nan %s",
   "moveSwimlanePopup-title": "Deplase kouloir",
   "move-card-down": "Deplase kat anba",

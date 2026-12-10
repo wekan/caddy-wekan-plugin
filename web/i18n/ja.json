@@ -1,7 +1,9 @@
 {
+  "activity-added-label": "ラベル '%s' を %s に追加しました",
   "activity-checked-item": "チェックされました %s チェックリスト %s / %s",
   "activity-checklist-completed": "チェックリスト%s / %s が完了しました",
   "activity-checklist-uncompleted": "チェックリスト %s / %s が未完了になりました",
+  "activity-removed-label": "ラベル '%s' を %s から削除しました",
   "activity-unchecked-item": "チェックが外されました %s チェックリスト %s / %s",
   "moveSwimlanePopup-title": "スイムレーンを移動する",
   "move-card-down": "カードを下に移動",

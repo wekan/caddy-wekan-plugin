@@ -1,7 +1,9 @@
 {
+  "activity-added-label": "dodao/la oznaku '%s' kartici %s",
   "activity-checked-item": "označen %s u listi provjere %s od %s",
   "activity-checklist-completed": "dovršena lista provjere %s od %s",
   "activity-checklist-uncompleted": "nedovršena lista provjere %s od %s",
+  "activity-removed-label": "uklonio/la oznaku '%s' s kartice %s",
   "activity-unchecked-item": "odznačen %s u listi provjere %s od %s",
   "moveSwimlanePopup-title": "Premjesti traku",
   "move-card-down": "Pomakni karticu dolje",

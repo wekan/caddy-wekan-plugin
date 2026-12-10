@@ -1,7 +1,9 @@
 {
+  "activity-added-label": "زاد العلامة '%s' لـ %s",
   "activity-checked-item": "تحقق %s في قائمة التحقق %s من %s",
   "activity-checklist-completed": "أكمل قائمة التحقق %s من %s",
   "activity-checklist-uncompleted": "لم يتم انجاز قائمة التحقق %s من %s",
+  "activity-removed-label": "حيّد العلامة '%s' من %s",
   "activity-unchecked-item": "ازالة تحقق %s من قائمة التحقق %s من %s",
   "moveSwimlanePopup-title": "نقل المسار",
   "move-card-down": "نقل البطاقة للأسفل",

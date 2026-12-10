@@ -1,7 +1,9 @@
 {
+  "activity-added-label": "התווית ‚%s’ נוספה אל %s",
   "activity-checked-item": "%s סומן ברשימת המשימות %s מתוך %s",
   "activity-checklist-completed": "הושלמה רשימת משימות %s מתוך %s",
   "activity-checklist-uncompleted": "רשימת המשימות %s מתוך %s סומנה כבלתי מושלמת",
+  "activity-removed-label": "התווית ‚%s’ הוסרה מ־%s",
   "activity-unchecked-item": "בוטל הסימון של %s ברשימת המשימות %s מתוך %s",
   "moveSwimlanePopup-title": "העברת מסלול",
   "move-card-down": "הורדת כרטיס למטה",

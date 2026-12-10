@@ -1,7 +1,9 @@
 {
+  "activity-added-label": "ناونیشانی '%s'ی بۆ %s زیاد کرد",
   "activity-checked-item": "%sی لە لیستی پشکنینی %sی %s نیشان کرد",
   "activity-checklist-completed": "لیستی پشکنینی %sی %s تەواو کرد",
   "activity-checklist-uncompleted": "لیستی پشکنینی %sی %s ناتەواو کرد",
+  "activity-removed-label": "ناونیشانی '%s'ی لە %s لابرد",
   "activity-unchecked-item": "نیشانی %sی لە لیستی پشکنینی %sی %s لابرد",
   "moveSwimlanePopup-title": "ڕێڕەو بگوازەوە",
   "move-card-down": "کارت بگوازەوە خوارەوە",

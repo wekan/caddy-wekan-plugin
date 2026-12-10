@@ -1,7 +1,9 @@
 {
+  "activity-added-label": "i tāpiri i te tapanga '%s' ki %s",
   "activity-checked-item": "i tohu i a %s i te rārangi arowhai %s o %s",
   "activity-checklist-completed": "i whakaoti i te rārangi arowhai %s o %s",
   "activity-checklist-uncompleted": "i whakakore i te whakaotinga o te rārangi arowhai %s o %s",
+  "activity-removed-label": "i tango i te tapanga '%s' mai i %s",
   "activity-unchecked-item": "i tango i te tohu o %s i te rārangi arowhai %s o %s",
   "moveSwimlanePopup-title": "Neke Kauhanga",
   "move-card-down": "Neke kāri ki raro",

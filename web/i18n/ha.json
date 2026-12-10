@@ -1,7 +1,9 @@
 {
+  "activity-added-label": "ya ƙara alamar '%s' ga %s",
   "activity-checked-item": "ya yi wa %s alama a jerin dubawa %s na %s",
   "activity-checklist-completed": "ya kammala jerin dubawa %s na %s",
   "activity-checklist-uncompleted": "ya mayar da jerin dubawa %s na %s bai kammala ba",
+  "activity-removed-label": "ya cire alamar '%s' daga %s",
   "activity-unchecked-item": "ya cire alamar %s a jerin dubawa %s na %s",
   "moveSwimlanePopup-title": "Matsar da layin iyo",
   "move-card-down": "Matsar da kati ƙasa",

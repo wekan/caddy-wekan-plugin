@@ -9,6 +9,7 @@ import (
 	"errors"
 	"go.mongodb.org/mongo-driver/v2/mongo/options"
 	"html/template"
+	"strconv"
 	"strings"
 	"time"
 
@@ -145,6 +146,31 @@ func (s *Server) activityRows(ctx context.Context, b *Board, filter bson.M, lang
 		var args []string
 		var shown template.HTML // a text the viewer shows, in place of args[0]
 		switch str("activityType") {
+		case "addedLabel", "removedLabel":
+			key, args = msg("activity-added-label"), []string{str("labelName"), card}
+			if str("activityType") == "removedLabel" {
+				key = msg("activity-removed-label")
+			}
+			for _, label := range b.Labels {
+				if label.ID != str("labelId") {
+					continue
+				}
+				args[0] = label.Name
+				color := label.Color
+				if argb := xLabelColors[color]; len(argb) == 8 {
+					color = "#" + argb[2:]
+				}
+				if len(color) == 7 && hexColor.MatchString(color) {
+					rgb, _ := strconv.ParseUint(color[1:], 16, 24)
+					foreground := "#fff"
+					if 299*(rgb>>16)+587*((rgb>>8)&255)+114*(rgb&255) >= 128000 {
+						foreground = "#000"
+					}
+					shown = template.HTML(`<span class="activity-label" style="background-color:` + color +
+						`;color:` + foreground + `;border-radius:4px;padding:0 4px">` + template.HTMLEscapeString(label.Name) + `</span>`)
+				}
+				break
+			}
 		case "a-changedTitle":
 			key, args = msg("activity-changedTitle"), []string{"", card}
 			shown = viewer(str("value"), policy)

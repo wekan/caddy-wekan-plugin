@@ -1,7 +1,9 @@
 {
+  "activity-added-label": "asxaa '%s' %s irratti dabale",
   "activity-checked-item": "%s tarree qorannoo %s kan %s keessatti mirkaneesse",
   "activity-checklist-completed": "tarree qorannoo %s kan %s xumure",
   "activity-checklist-uncompleted": "tarree qorannoo %s kan %s akka hin xumuramne godhe",
+  "activity-removed-label": "asxaa '%s' %s irraa haqe",
   "activity-unchecked-item": "%s tarree qorannoo %s kan %s keessatti mallattoo irraa kaase",
   "moveSwimlanePopup-title": "Karaa siqsi",
   "move-card-down": "Kaardii gadi siqsi",

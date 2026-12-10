@@ -1,7 +1,9 @@
 {
+  "activity-added-label": "%s இல் '%s' லேபிளைச் சேர்த்தார்",
   "activity-checked-item": "%s இன் %s சரிபார்ப்புப் பட்டியலில் %s ஐக் குறித்தார்",
   "activity-checklist-completed": "%s இன் %s சரிபார்ப்புப் பட்டியலை முடித்தார்",
   "activity-checklist-uncompleted": "%s இன் %s சரிபார்ப்புப் பட்டியலை முடிக்கப்படாததாக மாற்றினார்",
+  "activity-removed-label": "%s இலிருந்து '%s' லேபிளை நீக்கினார்",
   "activity-unchecked-item": "%s இன் %s சரிபார்ப்புப் பட்டியலில் %s இன் குறியை நீக்கினார்",
   "moveSwimlanePopup-title": "நீச்சல்பாதையை நகர்த்து",
   "move-card-down": "அட்டையை கீழே நகர்த்து",

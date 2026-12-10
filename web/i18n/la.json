@@ -1,7 +1,9 @@
 {
+  "activity-added-label": "addidit titulum '%s' chartae %s",
   "activity-checked-item": "rem %s in indice probationis %s rei %s perfectam notavit",
   "activity-checklist-completed": "indicem probationis %s rei %s perfecit",
   "activity-checklist-uncompleted": "indicem probationis %s rei %s imperfectum notavit",
+  "activity-removed-label": "removit titulum '%s' ex charta %s",
   "activity-unchecked-item": "rem %s in indice probationis %s rei %s imperfectam notavit",
   "moveSwimlanePopup-title": "Move semitam",
   "move-card-down": "Move chartam deorsum",

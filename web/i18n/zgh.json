@@ -1,7 +1,9 @@
 {
+  "activity-added-label": "ⵉⵔⵏⴰ ⴰⵔⵛⵓⵎ '%s' ⵉ %s",
   "activity-checked-item": "ⵉⵙⵎⴰⵜⵔ %s ⴳ ⵜⵍⴳⴰⵎⵜ ⵏ ⵜⵎⵏⵥⵉⵜ %s ⵏ %s",
   "activity-checklist-completed": "ⵉⵙⵎⴷ ⵜⴰⵍⴳⴰⵎⵜ ⵏ ⵜⵎⵏⵥⵉⵜ %s ⵏ %s",
   "activity-checklist-uncompleted": "ⵉⵙⵙⵔ ⴰⵙⵎⴰⴷ ⵏ ⵜⵍⴳⴰⵎⵜ ⵏ ⵜⵎⵏⵥⵉⵜ %s ⵏ %s",
+  "activity-removed-label": "ⵉⴽⴽⵙ ⴰⵔⵛⵓⵎ '%s' ⵙⴳ %s",
   "activity-unchecked-item": "ⵉⴽⴽⵙ ⴰⵙⵎⴰⵜⵔ ⵏ %s ⴳ ⵜⵍⴳⴰⵎⵜ ⵏ ⵜⵎⵏⵥⵉⵜ %s ⵏ %s",
   "moveSwimlanePopup-title": "ⵙⵎⵓⵜⵜⵉ ⴰⴱⵔⵉⴷ",
   "move-card-down": "ⵙⵎⵓⵜⵜⵉ ⵜⴰⴽⴰⵔⴹⴰ ⴷ ⵡⴰⴷⴷⴰ",

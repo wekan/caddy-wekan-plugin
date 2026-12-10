@@ -1,7 +1,9 @@
 {
+  "activity-added-label": "добавил метку '%s' на %s",
   "activity-checked-item": "отметил %s в контрольном списке %s в %s",
   "activity-checklist-completed": "завершил чек-лист %s из %s",
   "activity-checklist-uncompleted": "вновь открыл контрольный список %s в %s",
+  "activity-removed-label": "удалил метку '%s' с %s",
   "activity-unchecked-item": "снял %s в контрольном списке %s в %s",
   "moveSwimlanePopup-title": "Переместить дорожку",
   "move-card-down": "Переместить карточку вниз",

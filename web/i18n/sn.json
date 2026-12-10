@@ -1,7 +1,9 @@
 {
+  "activity-added-label": "akawedzera chiratidzo '%s' ku %s",
   "activity-checked-item": "akamaka %s murondedzero yekuongorora %s ye %s",
   "activity-checklist-completed": "zvapedzwa rondedzero yekuongorora %s ye %s",
   "activity-checklist-uncompleted": "adzosa rondedzero yekuongorora %s ye %s kuti isati yapera",
+  "activity-removed-label": "zvabviswa chiratidzo '%s' kubva %s",
   "activity-unchecked-item": "akabvisa mucherechedzo pa %s murondedzero yekuongorora %s ye %s",
   "moveSwimlanePopup-title": "Tamisa mugwagwa",
   "move-card-down": "Fambisa kadhi pasi",

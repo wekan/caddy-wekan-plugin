@@ -1,7 +1,9 @@
 {
+  "activity-added-label": "ombojoapy techaukaha '%s' %s-pe",
   "activity-checked-item": "omongurusu %s ysaja ñehesa'ỹijo %s-pe, %s-gua",
   "activity-checklist-completed": "omohu'ã ysaja ñehesa'ỹijo %s, %s-gua",
   "activity-checklist-uncompleted": "ombojevy nahu'ãi ysaja ñehesa'ỹijo %s, %s-gua",
+  "activity-removed-label": "oipe'a techaukaha '%s' %s-gui",
   "activity-unchecked-item": "oipe'a kurusu %s ysaja ñehesa'ỹijo %s-gui, %s-gua",
   "moveSwimlanePopup-title": "Emongu'e tape",
   "move-card-down": "Emongu'e kuatia'i yvýpe",

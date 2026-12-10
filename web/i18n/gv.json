@@ -1,7 +1,9 @@
 {
+  "activity-added-label": "cur cowrey '%s' da %s",
   "activity-checked-item": "scrut %s ayns rolley scrutaghey %s jeh %s",
   "activity-checklist-completed": "chooilleen rolley scrutaghey %s jeh %s",
   "activity-checklist-uncompleted": "ren eh cooilleeney rolley scrutaghey %s jeh %s y lhieggal",
+  "activity-removed-label": "gow cowrey '%s' jeh %s",
   "activity-unchecked-item": "ren eh scrutaghey %s ayns rolley scrutaghey %s jeh %s y lhieggal",
   "moveSwimlanePopup-title": "Gleash cassan",
   "move-card-down": "Gleash kaart sheese",

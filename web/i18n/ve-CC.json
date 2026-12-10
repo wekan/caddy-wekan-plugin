@@ -1,7 +1,9 @@
 {
+  "activity-added-label": "zontà ła eticheta '%s' a %s",
   "activity-checked-item": "segnà %s inte ła lista de controło %s de %s",
   "activity-checklist-completed": "finìo ła lista de controło %s de %s",
   "activity-checklist-uncompleted": "segnà come no finìa ła lista de controło %s de %s",
+  "activity-removed-label": "cavà ła eticheta '%s' da %s",
   "activity-unchecked-item": "cavà el segno da %s inte ła lista de controło %s de %s",
   "moveSwimlanePopup-title": "Sposta swimlane",
   "move-card-down": "Sposta la scheda in zo",

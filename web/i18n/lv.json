@@ -1,7 +1,9 @@
 {
+  "activity-added-label": "pievinoja birku '%s' pie %s",
   "activity-checked-item": "atzīmēja %s kontrolsarakstā %s no %s",
   "activity-checklist-completed": "pabeidza kontrolsarakstu %s no %s",
   "activity-checklist-uncompleted": "atsāka kontrolsarakstu %s no %s",
+  "activity-removed-label": "noņēma birku '%s' no %s",
   "activity-unchecked-item": "izņēma atzīmi %s kontrolsarakstā %s no %s",
   "moveSwimlanePopup-title": "Pārvietot joslu",
   "move-card-down": "Pārvietot kartiņu lejup",

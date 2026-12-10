@@ -1,7 +1,9 @@
 {
+  "activity-added-label": "a radjouté l' etikète '%s' a %s",
   "activity-checked-item": "a marké %s dins l' djivêye di verifiaedje %s di %s",
   "activity-checklist-completed": "a fini l' djivêye di verifiaedje %s di %s",
   "activity-checklist-uncompleted": "a rimetou l' djivêye di verifiaedje %s di %s come nén fineye",
+  "activity-removed-label": "a oisté l' etikète '%s' di %s",
   "activity-unchecked-item": "a oisté li marke di %s dins l' djivêye di verifiaedje %s di %s",
   "moveSwimlanePopup-title": "Bodjî l' coridôr",
   "move-card-down": "Bodjî l' cåte pa dzo",

@@ -1,7 +1,9 @@
 {
+  "activity-added-label": "chuir e leubail '%s' ri %s",
   "activity-checked-item": "chuir e comharra ri %s san liosta-sgrùdaidh %s de %s",
   "activity-checklist-completed": "chrìochnaich e liosta-sgrùdaidh %s de %s",
   "activity-checklist-uncompleted": "chomharraich e liosta-sgrùdaidh %s de %s mar neo-choileanta",
+  "activity-removed-label": "thug e leubail '%s' far %s",
   "activity-unchecked-item": "thug e an comharra far %s san liosta-sgrùdaidh %s de %s",
   "moveSwimlanePopup-title": "Gluais an t-sreath-snàmh",
   "move-card-down": "Gluais a' chairt sìos",

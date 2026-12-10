@@ -1,7 +1,9 @@
 {
+  "activity-added-label": "nambah label '%s' menyang %s",
   "activity-checked-item": "menehi tandha %s ing dhaptar priksa %s saka %s",
   "activity-checklist-completed": "ngrampungake dhaptar priksa %s saka %s",
   "activity-checklist-uncompleted": "mbatalake rampunge dhaptar priksa %s saka %s",
+  "activity-removed-label": "mbusak label '%s' saka %s",
   "activity-unchecked-item": "mbusak tandha %s ing dhaptar priksa %s saka %s",
   "moveSwimlanePopup-title": "Pindhah Swimlane",
   "move-card-down": "Pindhah kertu mudhun",

@@ -1,7 +1,9 @@
 {
+  "activity-added-label": "ha aggiunto ll'etichetta '%s' a %s",
   "activity-checked-item": "selezionata %s int' 'a checklist %s 'e %s",
   "activity-checklist-completed": "ha cumpletato 'a lista 'e cuntrollo %s 'e %s",
   "activity-checklist-uncompleted": "'a lista 'e cuntrollo %s 'e %s nun è stata cumpletata",
+  "activity-removed-label": "ha levato ll'etichetta '%s' da %s",
   "activity-unchecked-item": "disattivato %s int' 'a checklist %s 'e %s",
   "moveSwimlanePopup-title": "Spòsta swimlane",
   "move-card-down": "Spòsta carta giù",

@@ -1,7 +1,9 @@
 {
+  "activity-added-label": "yongeye akamenyetso '%s' kuri %s",
   "activity-checked-item": "yashyize akamenyetso kuri %s mu rutonde rw'igenzura %s rwa %s",
   "activity-checklist-completed": "yarangije urutonde rw'igenzura %s rwa %s",
   "activity-checklist-uncompleted": "yakuyeho ko urutonde rw'igenzura %s rwa %s rwarangiye",
+  "activity-removed-label": "yakuye akamenyetso '%s' kuri %s",
   "activity-unchecked-item": "yakuye akamenyetso kuri %s mu rutonde rw'igenzura %s rwa %s",
   "moveSwimlanePopup-title": "Hindura aho umurongo uri",
   "move-card-down": "Imurira ikarita hasi",

@@ -1,7 +1,9 @@
 {
+  "activity-added-label": "à ajontà la eticheta '%s' a %s",
   "activity-checked-item": "à marcà %s tla lista de control %s de %s",
   "activity-checklist-completed": "à completà la lista de control %s de %s",
   "activity-checklist-uncompleted": "à marcà coche nia cumpleda la lista de control %s de %s",
+  "activity-removed-label": "à tëut demez la eticheta '%s' da %s",
   "activity-unchecked-item": "à tëut demez la marca da %s tla lista de control %s de %s",
   "moveSwimlanePopup-title": "Sposta swimlane",
   "move-card-down": "Sposté la ciarta en ju",

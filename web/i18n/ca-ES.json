@@ -1,7 +1,9 @@
 {
+  "activity-added-label": "s'ha afegit l'etiqueta '%s' a %s",
   "activity-checked-item": "marcat %s al checklist %s de %s",
   "activity-checklist-completed": "checklist completat %s de %s",
   "activity-checklist-uncompleted": "no ha completat el checklist %s de %s",
+  "activity-removed-label": "s'ha eliminat l'etiqueta '%s' de %s",
   "activity-unchecked-item": "%s desmarcat al checklist %s de %s",
   "moveSwimlanePopup-title": "Mou el carril",
   "move-card-down": "Mou la fitxa avall",

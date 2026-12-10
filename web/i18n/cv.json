@@ -1,7 +1,9 @@
 {
+  "activity-added-label": "'%s' паллӑна %s хушнӑ",
   "activity-checked-item": "%s пунктне %s тӗрӗслев списокӗнче %s ҫинче палӑртнӑ",
   "activity-checklist-completed": "%s тӗрӗслев списокне %s ҫинче вӗҫленӗ",
   "activity-checklist-uncompleted": "%s тӗрӗслев списокне %s ҫинче вӗҫленмен тесе палӑртнӑ",
+  "activity-removed-label": "'%s' паллӑна %s кӑларнӑ",
   "activity-unchecked-item": "%s пункт паллине %s тӗрӗслев списокӗнче %s ҫинче кӑларнӑ",
   "moveSwimlanePopup-title": "Ҫула куҫарас",
   "move-card-down": "Карточкӑна аялалла куҫарас",

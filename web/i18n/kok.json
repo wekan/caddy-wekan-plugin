@@ -1,7 +1,9 @@
 {
+  "activity-added-label": "लेबल '%s' %s क जोडलें",
   "activity-checked-item": "%s च्या तपास वळेरी %s त %s तपासलें",
   "activity-checklist-completed": "%s ची तपास वळेरी %s पुरी केली",
   "activity-checklist-uncompleted": "%s ची तपास वळेरी %s अपुरी केली",
+  "activity-removed-label": "लेबल '%s' %s तल्यान काडलें",
   "activity-unchecked-item": "%s च्या तपास वळेरी %s त %s ची खूण काडली",
   "moveSwimlanePopup-title": "मार्ग व्हरात",
   "move-card-down": "कार्ड सकयल व्हरात",

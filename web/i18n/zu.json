@@ -1,7 +1,9 @@
 {
+  "activity-added-label": "wengeze ilebula ethi '%s' ku-%s",
   "activity-checked-item": "kuhlolwe %s ohlwini lokuhlola %s lwe-%s",
   "activity-checklist-completed": "uhlu lokuhlola oluqediwe %s lwe-%s",
   "activity-checklist-uncompleted": "akaqedanga uhlu lokuhlola %s luka-%s",
+  "activity-removed-label": "ilebula isusiwe '%s' kokuthi %s",
   "activity-unchecked-item": "akumakiwe %s ohlwini lokuhlola %s luka-%s",
   "moveSwimlanePopup-title": "Nyakazisa i-Swimlane",
   "move-card-down": "Hambisa ikhadi phansi",

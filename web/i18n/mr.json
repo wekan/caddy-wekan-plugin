@@ -1,7 +1,9 @@
 {
+  "activity-added-label": "%s ला '%s' लेबल जोडले",
   "activity-checked-item": "%s च्या %s तपासणीसूचीत %s निवडले",
   "activity-checklist-completed": "%s ची %s तपासणीसूची पूर्ण केली",
   "activity-checklist-uncompleted": "%s ची %s तपासणीसूची अपूर्ण केली",
+  "activity-removed-label": "%s मधून '%s' लेबल काढले",
   "activity-unchecked-item": "%s च्या %s तपासणीसूचीत %s ची निवड काढली",
   "moveSwimlanePopup-title": "स्विमलेन हलवा",
   "move-card-down": "कार्ड खाली हलवा",

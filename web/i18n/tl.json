@@ -1,7 +1,9 @@
 {
+  "activity-added-label": "idinagdag etiketa '%s' sa %s",
   "activity-checked-item": "may tsek %s sa tsek-listahanahan %s of %s",
   "activity-checklist-completed": "nakumpleto tsek-listahanahan %s of %s",
   "activity-checklist-uncompleted": "uncompleted the tsek-listahanahan %s of %s",
+  "activity-removed-label": "inalis etiketa '%s' mula sa %s",
   "activity-unchecked-item": "walang tsek %s sa tsek-listahanahan %s of %s",
   "moveSwimlanePopup-title": "Ilipat daan",
   "move-card-down": "Ilipat kard down",

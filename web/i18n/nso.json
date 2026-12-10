@@ -1,7 +1,9 @@
 {
+  "activity-added-label": "o tsentše leibole ya '%s' go %s",
   "activity-checked-item": "swayile %s lenaneong la go hlahloba %s la %s",
   "activity-checklist-completed": "feditše lenaneo la go hlahloba %s la %s",
   "activity-checklist-uncompleted": "dirile lenaneo la go hlahloba %s la %s gore le se fele",
+  "activity-removed-label": "o tlošitše leibole ya '%s' go %s",
   "activity-unchecked-item": "tlošitše leswao go %s lenaneong la go hlahloba %s la %s",
   "moveSwimlanePopup-title": "Šuthiša Mothalo wa go Rutha",
   "move-card-down": "Iša karata tlase",

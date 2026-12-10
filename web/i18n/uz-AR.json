@@ -1,7 +1,9 @@
 {
+  "activity-added-label": "%s گه “%s” یارلیغی قۉشیلدی",
   "activity-checked-item": "%s نی بیلگیله‌دی؛ تیکشیروو رۉیختی: %s؛ تیگیشلی کارت: %s",
   "activity-checklist-completed": "%s تیکشیروو رۉیختینی بجریلگن دیب بیلگیله‌دی؛ تیگیشلی کارت: %s",
   "activity-checklist-uncompleted": "%s نینگ %s تیکشیرو رۉیختی توگاللنمدی.",
+  "activity-removed-label": "%s دن \"%s\" یارلیغی آلیب تشلندی",
   "activity-unchecked-item": "%s بیلگیسینی آلیب تشله‌دی؛ تیکشیروو رۉیختی: %s؛ تیگیشلی کارت: %s",
   "moveSwimlanePopup-title": "ایش یۉلگینی حرکتلنتیرینگ",
   "move-card-down": "کارتنی پستگه کۉچیریش",

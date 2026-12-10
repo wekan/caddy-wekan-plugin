@@ -1,7 +1,9 @@
 {
+  "activity-added-label": "o engedza ḽeibuḽu '%s' kha %s",
   "activity-checked-item": "o swaya %s kha mutevhe wa u sedza %s wa %s",
   "activity-checklist-completed": "o fhedza mutevhe wa u sedza %s wa %s",
   "activity-checklist-uncompleted": "o swaya mutevhe wa u sedza %s wa %s sa u sa athu fhela",
+  "activity-removed-label": "o bvisa ḽeibuḽu '%s' kha %s",
   "activity-unchecked-item": "o bvisa luswayo kha %s kha mutevhe wa u sedza %s wa %s",
   "moveSwimlanePopup-title": "Pfulusa ḽaini",
   "move-card-down": "Pfukisela khaḓi fhasi",

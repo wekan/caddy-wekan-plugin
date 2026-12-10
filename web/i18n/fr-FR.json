@@ -1,7 +1,9 @@
 {
+  "activity-added-label": "a ajouté l'étiquette '%s' à %s",
   "activity-checked-item": "a coché %s dans la checklist %s de %s",
   "activity-checklist-completed": "a complété la checklist %s de %s",
   "activity-checklist-uncompleted": "a rendu incomplète la checklist %s de %s",
+  "activity-removed-label": "a supprimé l'étiquette '%s' de %s",
   "activity-unchecked-item": "a décoché %s dans la checklist %s de %s",
   "moveSwimlanePopup-title": "Déplacer le couloir",
   "move-card-down": "Déplacer la carte vers le bas",

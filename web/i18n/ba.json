@@ -1,7 +1,9 @@
 {
+  "activity-added-label": "'%s' тамғаһын %s өсөн өҫтәне",
   "activity-checked-item": "%s пунктын %s тикшереү исемлегендә, %s өсөн билдәләне",
   "activity-checklist-completed": "%s тикшереү исемлеген %s өсөн тамамланы",
   "activity-checklist-uncompleted": "%s тикшереү исемлеген %s өсөн тамамланмаған тип билдәләне",
+  "activity-removed-label": "'%s' тамғаһын %s өсөн алып ташланы",
   "activity-unchecked-item": "%s пунктынан %s тикшереү исемлегендә, %s өсөн билдәне алды",
   "moveSwimlanePopup-title": "Йөҙөү юлын күсерергә",
   "move-card-down": "Карточканы аҫҡа күсерергә",

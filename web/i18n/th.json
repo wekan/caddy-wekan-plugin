@@ -1,7 +1,9 @@
 {
+  "activity-added-label": "เพิ่มป้ายกำกับ '%s' ใน %s",
   "activity-checked-item": "ทำเครื่องหมาย %s ในเช็คลิสต์ %s ของ %s",
   "activity-checklist-completed": "ทำเช็คลิสต์ %s ของ %s เสร็จสิ้น",
   "activity-checklist-uncompleted": "ทำให้เช็คลิสต์ %s ของ %s ยังไม่เสร็จ",
+  "activity-removed-label": "นำป้ายกำกับ '%s' ออกจาก %s",
   "activity-unchecked-item": "ยกเลิกเครื่องหมาย %s ในเช็คลิสต์ %s ของ %s",
   "moveSwimlanePopup-title": "ย้ายสวิมเลน",
   "move-card-down": "เลื่อนการ์ดลง",

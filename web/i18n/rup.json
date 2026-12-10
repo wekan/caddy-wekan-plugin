@@ -1,7 +1,9 @@
 {
+  "activity-added-label": "adãvgã eticheta '%s' la %s",
   "activity-checked-item": "bifã %s tu lista di verificari %s a %s",
   "activity-checklist-completed": "bitisi lista di verificari %s a %s",
   "activity-checklist-uncompleted": "sãmnã ca nibitisitã lista di verificari %s a %s",
+  "activity-removed-label": "scoasi eticheta '%s' di %s",
   "activity-unchecked-item": "dizbifã %s tu lista di verificari %s a %s",
   "moveSwimlanePopup-title": "Mutã calea",
   "move-card-down": "Mutã carta nghios",

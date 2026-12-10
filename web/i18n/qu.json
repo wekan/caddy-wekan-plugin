@@ -1,7 +1,9 @@
 {
+  "activity-added-label": "'%s' unanchata %s-man yaparqan",
   "activity-checked-item": "%s kaqta chiqaqcharqa %s qhawana sutisuyupi (%s)",
   "activity-checklist-completed": "%s qhawana sutisuyuta tukurqa (%s)",
   "activity-checklist-uncompleted": "%s qhawana sutisuyuta mana tukusqaman kutichirqa (%s)",
+  "activity-removed-label": "'%s' unanchata %s-manta hurqurqan",
   "activity-unchecked-item": "%s kaqta mana chiqaqchasqaman kutichirqa %s qhawana sutisuyupi (%s)",
   "moveSwimlanePopup-title": "Ñanta astay",
   "move-card-down": "Kartata uraman astay",

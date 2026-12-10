@@ -1,7 +1,9 @@
 {
+  "activity-added-label": "'%s' белгісін %s нысанына қосты",
   "activity-checked-item": "%s тармағын %s нысанының %s тексеру тізімінде белгіледі",
   "activity-checklist-completed": "%s нысанының %s тексеру тізімін аяқтады",
   "activity-checklist-uncompleted": "%s нысанының %s тексеру тізімін аяқталмаған деп белгіледі",
+  "activity-removed-label": "'%s' белгісін %s нысанынан алып тастады",
   "activity-unchecked-item": "%s тармағының белгісін %s нысанының %s тексеру тізімінен алып тастады",
   "moveSwimlanePopup-title": "Swimlane-ді жылжыту",
   "move-card-down": "Карточканы төмен жылжыту",

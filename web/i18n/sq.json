@@ -1,7 +1,9 @@
 {
+  "activity-added-label": "shtoi etiketën '%s' te %s",
   "activity-checked-item": "shënoi %s në listën e kontrollit %s të %s",
   "activity-checklist-completed": "përfundoi listën e kontrollit %s të %s",
   "activity-checklist-uncompleted": "rihapi listën e kontrollit %s të %s",
+  "activity-removed-label": "hoqi etiketën '%s' nga %s",
   "activity-unchecked-item": "hoqi shenjën nga %s në listën e kontrollit %s të %s",
   "moveSwimlanePopup-title": "Zhvendos korsinë",
   "move-card-down": "Zhvendos kartën poshtë",

@@ -1,7 +1,9 @@
 {
+  "activity-added-label": "'%s' бэлиэни %s иһигэр эппит",
   "activity-checked-item": "%s бэрэбиэркэ испииһэгэр %s манна %s бэлиэтээтэ",
   "activity-checklist-completed": "%s бэрэбиэркэ испииһэгин %s бүтэрдэ",
   "activity-checklist-uncompleted": "%s бэрэбиэркэ испииһэгин %s бүтэриллибэтэх гынна",
+  "activity-removed-label": "'%s' бэлиэни %s иһиттэн ылбыт",
   "activity-unchecked-item": "%s бэрэбиэркэ испииһэгэр %s мантан %s бэлиэтин уһулла",
   "moveSwimlanePopup-title": "Суолу көһөр",
   "move-card-down": "Карточканы аллараа көһөр",

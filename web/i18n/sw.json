@@ -1,7 +1,9 @@
 {
+  "activity-added-label": "aliongeza lebo '%s' kwa %s",
   "activity-checked-item": "imechaguliwa %s katika orodha tiki %s ya %s",
   "activity-checklist-completed": "orodha hakiki iliyokamilishwa %s ya %s",
   "activity-checklist-uncompleted": "haijakamilisha orodha ya ukaguzi %s ya %s",
+  "activity-removed-label": "ameondoa lebo '%s' kutoka kwa %s",
   "activity-unchecked-item": "haijachaguliwa %s katika orodha tiki %s ya %s",
   "moveSwimlanePopup-title": "Sogeza Swimlane",
   "move-card-down": "Sogeza kadi chini",

@@ -1,7 +1,9 @@
 {
+  "activity-added-label": "ምልክት '%s' ናብ %s ወሲኹ",
   "activity-checked-item": "%s ኣብ ዝርዝር መረጋገጺ %s ናይ %s ምልክት ገይሩ",
   "activity-checklist-completed": "ዝርዝር መረጋገጺ %s ናይ %s ወዲኡ",
   "activity-checklist-uncompleted": "ዝርዝር መረጋገጺ %s ናይ %s ዘይተወድአ ገይሩ",
+  "activity-removed-label": "ምልክት '%s' ካብ %s ኣወጊዱ",
   "activity-unchecked-item": "ምልክት %s ኣብ ዝርዝር መረጋገጺ %s ናይ %s ኣልዒሉ",
   "moveSwimlanePopup-title": "መስመር ኣዛውር",
   "move-card-down": "ካርድ ንታሕቲ ኣዛውር",

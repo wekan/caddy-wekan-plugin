@@ -1,7 +1,9 @@
 {
+  "activity-added-label": "መለያ '%s'ን ወደ %s ጨምሯል",
   "activity-checked-item": "%sን በ%s የማረጋገጫ ዝርዝር ውስጥ ምልክት አድርጓል፤ %s",
   "activity-checklist-completed": "የ%s የማረጋገጫ ዝርዝር %sን አጠናቋል",
   "activity-checklist-uncompleted": "የ%s የማረጋገጫ ዝርዝር %sን እንዳልተጠናቀቀ አድርጓል",
+  "activity-removed-label": "መለያ '%s'ን ከ%s አስወግዷል",
   "activity-unchecked-item": "%sን በ%s የማረጋገጫ ዝርዝር ውስጥ ምልክቱን አስወግዷል፤ %s",
   "moveSwimlanePopup-title": "የመዋኛ መስመር አንቀሳቅስ",
   "move-card-down": "ካርድን ወደ ታች አንቀሳቅስ",

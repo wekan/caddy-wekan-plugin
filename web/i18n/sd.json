@@ -1,7 +1,9 @@
 {
+  "activity-added-label": "ليبل '%s'، %s ۾ شامل ڪيو",
   "activity-checked-item": "%s تي جاچ فهرست %s جي %s ۾ نشان لڳايو",
   "activity-checklist-completed": "جاچ فهرست %s، %s جي، مڪمل ڪئي",
   "activity-checklist-uncompleted": "جاچ فهرست %s، %s جي، نامڪمل ڪئي",
+  "activity-removed-label": "ليبل '%s'، %s مان هٽايو",
   "activity-unchecked-item": "%s تان جاچ فهرست %s جي %s ۾ نشان هٽايو",
   "moveSwimlanePopup-title": "سوئم لين منتقل ڪريو",
   "move-card-down": "ڪارڊ هيٺ منتقل ڪريو",

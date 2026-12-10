@@ -1,7 +1,9 @@
 {
+  "activity-added-label": "라벨 '%s' 을(를) %s 에 추가했습니다",
   "activity-checked-item": "%s의 체크리스트 %s에서 %s를 체크함",
   "activity-checklist-completed": "%s의 %s 체크리스트를 작성함",
   "activity-checklist-uncompleted": "완료되지 않은 확인목록 %s 중 %s",
+  "activity-removed-label": "라벨 '%s' 을(를) %s 에서 제거했습니다",
   "activity-unchecked-item": "%s의 체크리스트 %s에서 %s를 체크 해제함",
   "moveSwimlanePopup-title": "스윔레인 이동",
   "move-card-down": "카드 아래로 이동",

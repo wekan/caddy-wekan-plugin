@@ -1,7 +1,9 @@
 {
+  "activity-added-label": "e tsentswe letshwao '%s' go %s",
   "activity-checked-item": "tshwaile %s mo lenaaneng la tlhatlhobo %s la %s",
   "activity-checklist-completed": "feditse lenaane la tlhatlhobo %s la %s",
   "activity-checklist-uncompleted": "buseditse lenaane la tlhatlhobo %s la %s go sa wediwa",
+  "activity-removed-label": "e tlositswe letshwao '%s' go tswa %s",
   "activity-unchecked-item": "tlositse letshwao mo go %s mo lenaaneng la tlhatlhobo %s la %s",
   "moveSwimlanePopup-title": "Sutisa Tsela",
   "move-card-down": "Sutisetsa karata kwa tlase",

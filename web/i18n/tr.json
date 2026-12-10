@@ -1,7 +1,9 @@
 {
+  "activity-added-label": "%s öğesine %setiketi eklendi",
   "activity-checked-item": "%s öğesi %s kontrol listesinde, %s içinde işaretlendi",
   "activity-checklist-completed": "%s kontrol listesi %s içinde tamamlandı",
   "activity-checklist-uncompleted": "%s kontrol listesi %s içinde tamamlanmamış olarak işaretlendi",
+  "activity-removed-label": "etiketi kaldırıldı '%s' itibaren%s",
   "activity-unchecked-item": "%s öğesinin %s kontrol listesindeki, %s içindeki işareti kaldırıldı",
   "moveSwimlanePopup-title": "Kulvarı Taşı",
   "move-card-down": "Kartı aşağı taşı",

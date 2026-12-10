@@ -1,7 +1,9 @@
 {
+  "activity-added-label": "Ližatud znam '%s' azjale %s",
   "activity-checked-item": "Znamoitud koht %s kodvindlugetišes %s azjal %s",
   "activity-checklist-completed": "Loptud kodvindlugetiž %s azjal %s",
   "activity-checklist-uncompleted": "Kodvindlugetiž %s om märitud kut lopmatoi azjal %s",
+  "activity-removed-label": "Heittud znam '%s' azjaspäi %s",
   "activity-unchecked-item": "Heittud znam kohtaspäi %s kodvindlugetišes %s azjal %s",
   "moveSwimlanePopup-title": "Sirdä ujundšoid",
   "move-card-down": "Sirdä kart alahaks",

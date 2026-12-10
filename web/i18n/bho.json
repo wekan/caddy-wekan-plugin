@@ -1,7 +1,9 @@
 {
+  "activity-added-label": "%s में '%s' लेबल जोड़ल गइल",
   "activity-checked-item": "%s मद पर %s जाँच-सूची में %s के निशान लगावल गइल",
   "activity-checklist-completed": "%s जाँच-सूची के %s पर पूरा कइल गइल",
   "activity-checklist-uncompleted": "%s जाँच-सूची के %s पर अधूरा कइल गइल",
+  "activity-removed-label": "%s से '%s' लेबल हटावल गइल",
   "activity-unchecked-item": "%s मद पर %s जाँच-सूची में %s के निशान हटावल गइल",
   "moveSwimlanePopup-title": "स्विमलेन सरकाईं",
   "move-card-down": "कार्ड नीचे ले जाईं",

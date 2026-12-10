@@ -1,7 +1,9 @@
 {
+  "activity-added-label": "ha agiuntà l'etichetta '%s' a %s",
   "activity-checked-item": "ha marcà %s en la glista da controlla %s da %s",
   "activity-checklist-completed": "terminà la glista da controlla %s da %s",
   "activity-checklist-uncompleted": "ha marcà la glista da controlla %s da %s sco betg terminada",
+  "activity-removed-label": "allontanà l’etichetta '%s' da %s",
   "activity-unchecked-item": "ha allontanà la marca da %s en la glista da controlla %s da %s",
   "moveSwimlanePopup-title": "Sposta swimlane",
   "move-card-down": "Spustar la carta engiu",

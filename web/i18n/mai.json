@@ -1,7 +1,9 @@
 {
+  "activity-added-label": "%s मे लेबल '%s' जोड़लक",
   "activity-checked-item": "%s केर जाँचसूची %s मे %s जाँचलक",
   "activity-checklist-completed": "%s केर जाँचसूची %s पूर्ण केलक",
   "activity-checklist-uncompleted": "%s केर जाँचसूची %s अपूर्ण केलक",
+  "activity-removed-label": "%s सँ लेबल '%s' हटौलक",
   "activity-unchecked-item": "%s केर जाँचसूची %s मे %s केर जाँच हटौलक",
   "moveSwimlanePopup-title": "स्विमलेन लऽ जाउ",
   "move-card-down": "कार्ड नीचा लऽ जाउ",

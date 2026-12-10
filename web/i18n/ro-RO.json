@@ -1,7 +1,9 @@
 {
+  "activity-added-label": "a adăugat eticheta «%s» la %s",
   "activity-checked-item": "a bifat %s în lista de verificare %s de pe %s",
   "activity-checklist-completed": "a finalizat lista de verificare %s de pe %s",
   "activity-checklist-uncompleted": "a marcat lista de verificare %s din %s ca nefinalizată",
+  "activity-removed-label": "a eliminat eticheta «%s» de pe %s",
   "activity-unchecked-item": "a debifat %s în lista de verificare %s de pe %s",
   "moveSwimlanePopup-title": "Mută culoarul",
   "move-card-down": "Mută cardul în jos",

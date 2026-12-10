@@ -1,7 +1,9 @@
 {
+  "activity-added-label": "залепљена налепница '%s' на %s",
   "activity-checked-item": "пријављује да је обавио помоћни задатак %s са списка %s у картици %s",
   "activity-checklist-completed": "је испунио све са контролне листе %s у картици %s",
   "activity-checklist-uncompleted": "ипак није испунио све са контролне листе %s у картици %s",
+  "activity-removed-label": "уклоњена је налепница '%s' са %s",
   "activity-unchecked-item": "повлачи пријаву да је обавио помоћни задатак %s са списка %s у картици %s",
   "moveSwimlanePopup-title": "Премештање тока поступка",
   "move-card-down": "Помери картицу доле",

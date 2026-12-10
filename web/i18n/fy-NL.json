@@ -1,7 +1,9 @@
 {
+  "activity-added-label": "label '%s' tafoege oan %s",
   "activity-checked-item": "kontrolearre %s yn checklist %s fan %s",
   "activity-checklist-completed": "foltôge checklist %s fan %s",
   "activity-checklist-uncompleted": "de checklist %s fan %s net foltôge",
+  "activity-removed-label": "label '%s' fuortsmiten fan %s",
   "activity-unchecked-item": "unchecked %s yn checklist %s fan %s",
   "moveSwimlanePopup-title": "Swimlane ferpleatse",
   "move-card-down": "Kaart omleech ferpleatse",
