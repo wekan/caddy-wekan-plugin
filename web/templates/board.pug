@@ -1803,14 +1803,14 @@
                                           i.fa.fa-line-chart(aria-hidden="true")
                                         span.badge-text {{.Text}}
                                     else if $.CanSetBoardDates
-                                      a.badge.js-edit-date(href="#", class="minicard-date minicard-date-{{.Kind}} date {{.Kind}}-date js-{{.Kind}}-date", title="{{t $.L .Title}}", data-url="/b/{{$.Board.ID}}/cards/{{$c.ID}}/dates/{{.Kind}}", data-date="{{.ISO}}", data-default-time="{{.DefaultTime}}", data-title="{{t $.L .PopupTitle}}")
+                                      a.badge.js-edit-date(href="#", class="card-date minicard-date minicard-date-{{.Kind}} date {{.Kind}}-date js-{{.Kind}}-date", title="{{t $.L .Title}}", data-url="/b/{{$.Board.ID}}/cards/{{$c.ID}}/dates/{{.Kind}}", data-date="{{.ISO}}", data-default-time="{{.DefaultTime}}", data-title="{{t $.L .PopupTitle}}")
                                         i.fa(class="{{.Icon}}")
                                         |  
                                         time(datetime="{{.ISO}}") {{.Text}}
                                         if $.ShowWeekOfYear
                                           b.card-date-iso-week {{isoDateWeek .ISO}}
                                     else
-                                      span.badge(class="minicard-date minicard-date-{{.Kind}} date {{.Kind}}-date", title="{{t $.L .Title}}")
+                                      span.badge(class="card-date minicard-date minicard-date-{{.Kind}} date {{.Kind}}-date", title="{{t $.L .Title}}")
                                         i.fa(class="{{.Icon}}")
                                         |  
                                         time(datetime="{{.ISO}}") {{.Text}}
