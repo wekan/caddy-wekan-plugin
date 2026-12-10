@@ -1,4 +1,9 @@
 {
+  "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - *<sort-name>* нь `__predicate_due__`, `__predicate_created__` гү, али `__predicate_modified__`-эй нэгэн. Урбуулһан эрэмбэдэ эрэмбын нэрын урда `-` табигты.",
+  "operator-sort": "эрэмбэ",
+  "predicate-due": "дүүргэхэ",
+  "predicate-created": "байгуулагдаһан",
+  "predicate-modified": "хубилгагдаһан",
   "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - *<n>* нь хуудаһан бүхэндэ харуулагдаха картануудай тоое зааһан эерэг бүхэли тоо.",
   "operator-limit": "хизаар",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - картын дугаарынь *<number>* байһан картанууд",

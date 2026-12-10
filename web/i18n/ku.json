@@ -1,4 +1,9 @@
 {
+  "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - ku *<sort-name>* yek ji `__predicate_due__`, `__predicate_created__` an `__predicate_modified__` e. Ji bo rêzkirina daketî, `-` li pêşiya navê rêzkirinê dayne.",
+  "operator-sort": "rêz",
+  "predicate-due": "dawî",
+  "predicate-created": "afirandî",
+  "predicate-modified": "guherandî",
   "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - ku *<n>* hejmareke tam a erênî ye û hejmara kartên ku di her rûpelê de tên nîşandan diyar dike.",
   "operator-limit": "sînor",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - kartên ku hejmara kartê wan *<number>* e",

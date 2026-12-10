@@ -1,4 +1,9 @@
 {
+  "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - apo *<sort-name>* iri imwe ye `__predicate_due__`, `__predicate_created__` kana `__predicate_modified__`.  Kuti urongedze zvichidzika, isa `-` pamberi pezita rekurongedza.",
+  "operator-sort": "ronga",
+  "predicate-due": "nguva-yekupedza",
+  "predicate-created": "zvagadzirwa",
+  "predicate-modified": "zvakachinjwa",
   "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - apo *<n>* inhamba yakazara iri pamusoro pe zero inoratidza kuti makadhi mangani anoratidzwa papeji imwe neimwe.",
   "operator-limit": "muganho",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - makadhi ane nhamba yekadhi *<number>*",

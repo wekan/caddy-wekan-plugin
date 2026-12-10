@@ -1,4 +1,9 @@
 {
+  "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - le may ma *<sort-name>* unn a `__predicate_due__`, `__predicate_created__` po `__predicate_modified__`. Rag orden diskennans, gorra `-` a-rag dhe hanow an sort.",
+  "operator-sort": "ordena",
+  "predicate-due": "termyn",
+  "predicate-created": "gwruthyl",
+  "predicate-modified": "chanjys",
   "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - le may ma *<n>* niver kowal posek ow tiskwedhes niver an kartennow dre folen.",
   "operator-limit": "fin",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - kartennow a'n niver karten yw *<number>*",

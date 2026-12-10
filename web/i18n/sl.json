@@ -1,4 +1,9 @@
 {
+  "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` – *<sort-name>* je eden od `__predicate_due__`, `__predicate_created__` ali `__predicate_modified__`. Za padajoče razvrščanje postavite `-` pred ime razvrščanja.",
+  "operator-sort": "razvrsti",
+  "predicate-due": "rok",
+  "predicate-created": "ustvarjeno",
+  "predicate-modified": "spremenjeno",
   "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` – *<n>* je pozitivno celo število, ki določa število kartic za prikaz na stran.",
   "operator-limit": "omejitev",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - kartice, katerih številka je *<number>*",

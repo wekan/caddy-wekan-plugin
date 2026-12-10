@@ -1,4 +1,9 @@
 {
+  "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - *<sort-name>* est `__predicate_due__`, `__predicate_created__` ou `__predicate_modified__`. Po on rindaedje decroexhant, mete on `-` divant l' no do rindaedje.",
+  "operator-sort": "rindjî",
+  "predicate-due": "dû",
+  "predicate-created": "creé",
+  "predicate-modified": "modifié",
   "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - *<n>* est on nombe etîr pozitif ki dene li nombe di cåtes a mostrer pa pådje.",
   "operator-limit": "limite",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - les cåtes ki leu limero est *<number>*",

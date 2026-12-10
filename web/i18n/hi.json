@@ -1,4 +1,9 @@
 {
+  "globalSearch-instructions-operator-sort": "`__operator_sort__:<क्रम-नाम>` - जहाँ *<क्रम-नाम>* इनमें से एक है: `__predicate_due__`, `__predicate_created__` या `__predicate_modified__`।  अवरोही क्रम के लिए क्रम-नाम से पहले `-` लगाएँ।",
+  "operator-sort": "क्रम",
+  "predicate-due": "नियत",
+  "predicate-created": "बनाया",
+  "predicate-modified": "संशोधित",
   "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - जहाँ *<n>* एक धनात्मक पूर्णांक है जो प्रति पृष्ठ दिखाए जाने वाले कार्डों की संख्या बताता है।",
   "operator-limit": "सीमा",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - वे कार्ड जिनकी कार्ड संख्या *<number>* है",

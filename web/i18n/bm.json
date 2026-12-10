@@ -1,4 +1,9 @@
 {
+  "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - *<sort-name>* ye `__predicate_due__`, `__predicate_created__` walima `__predicate_modified__` dɔ ye. Labɛnni jiginnen kama, `-` bila labɛnni tɔgɔ ɲɛ.",
+  "operator-sort": "labɛnni",
+  "predicate-due": "laban",
+  "predicate-created": "dabɔlen",
+  "predicate-modified": "yɛlɛmalen",
   "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - *<n>* ye hakɛtilennen positifi ye min bɛ karata hakɛ jira ɲɛ kelen kelen bɛɛ la.",
   "operator-limit": "dantigɛ",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - karata minnu ka karata nimɔrɔ ye *<number>*",

@@ -1,4 +1,9 @@
 {
+  "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - *<sort-name>* ҫаксенчен пӗри: `__predicate_due__`, `__predicate_created__` е `__predicate_modified__`. Каялла йӗркелеме ят умне `-` лартӑр.",
+  "operator-sort": "йӗркелев",
+  "predicate-due": "вӗҫленмелли",
+  "predicate-created": "тунӑ",
+  "predicate-modified": "улӑштарнӑ",
   "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - *<n>* кашни страницӑра кӑтартмалли карточкӑсен хисепне палӑртакан ыңӑшлӑ пӗтӗм хисеп.",
   "operator-limit": "чикӗ",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - карточка хисепӗ *<number>* пулнӑ карточкӑсем",

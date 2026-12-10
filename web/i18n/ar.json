@@ -1,4 +1,9 @@
 {
+  "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - حيث يكون *<sort-name>* واحداً من `__predicate_due__` أو `__predicate_created__` أو `__predicate_modified__`. للفرز التنازلي، ضع `-` أمام اسم الفرز.",
+  "operator-sort": "ترتيب",
+  "predicate-due": "مستحق",
+  "predicate-created": "أُنشئ",
+  "predicate-modified": "عُدّل",
   "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - حيث يكون *<n>* عدداً صحيحاً موجباً يعبّر عن عدد البطاقات المعروضة في كل صفحة.",
   "operator-limit": "حد",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - البطاقات التي رقمها *<number>*",

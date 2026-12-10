@@ -1,4 +1,9 @@
 {
+  "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - þar sem *<sort-name>* er eitt af `__predicate_due__`, `__predicate_created__` eða `__predicate_modified__`. Settu `-` fyrir framan röðunarheitið fyrir lækkandi röðun.",
+  "operator-sort": "röðun",
+  "predicate-due": "skil",
+  "predicate-created": "stofnað",
+  "predicate-modified": "breytt",
   "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - þar sem *<n>* er jákvæð heiltala sem segir hve mörg spjöld birtast á hverri síðu.",
   "operator-limit": "mörk",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - spjöld sem hafa spjaldsnúmerið *<number>*",

@@ -37,9 +37,16 @@ var globalSearchPeriods = [...]struct{ name, key string }{
 	{"year", msg("predicate-year")},
 }
 
+var globalSearchSortFields = [...]struct{ name, key, field string }{
+	{"due", msg("predicate-due"), "dueAt"},
+	{"created", msg("predicate-created"), "createdAt"},
+	{"modified", msg("predicate-modified"), "modifiedAt"},
+}
+
 type globalSearchQuery struct {
 	text     string
 	pageSize int64
+	sort     bson.D
 	filters  bson.A
 	places   [len(globalSearchPlaces)][]string
 }
@@ -73,6 +80,12 @@ func parseGlobalSearch(query, lang string, now time.Time) globalSearchQuery {
 			if strings.EqualFold(op, "limit") || strings.EqualFold(op, tr(lang, msg("operator-limit"))) {
 				if size, err := strconv.ParseUint(value, 10, 32); err == nil && size > 0 {
 					parsed.pageSize = int64(min(size, 500))
+					continue
+				}
+			}
+			if strings.EqualFold(op, "sort") || strings.EqualFold(op, tr(lang, msg("operator-sort"))) {
+				if order := globalSearchSort(value, lang); len(order) != 0 {
+					parsed.sort = order
 					continue
 				}
 			}
@@ -112,12 +125,26 @@ func parseGlobalSearch(query, lang string, now time.Time) globalSearchQuery {
 			parsed.filters = append(parsed.filters, bson.M{"$or": group})
 		}
 	}
-	if parsed.pageSize == 0 && len(parsed.filters) == 0 && !slices.ContainsFunc(parsed.places[:], func(values []string) bool {
+	if parsed.pageSize == 0 && len(parsed.sort) == 0 && len(parsed.filters) == 0 && !slices.ContainsFunc(parsed.places[:], func(values []string) bool {
 		return len(values) != 0
 	}) {
 		parsed.text = query
 	}
 	return parsed
+}
+
+func globalSearchSort(value, lang string) bson.D {
+	value, descending := strings.CutPrefix(value, "-")
+	direction := 1
+	if descending {
+		direction = -1
+	}
+	for _, field := range globalSearchSortFields {
+		if strings.EqualFold(value, field.name) || strings.EqualFold(value, tr(lang, field.key)) {
+			return bson.D{{Key: field.field, Value: direction}, {Key: "_id", Value: 1}}
+		}
+	}
+	return nil
 }
 
 func globalSearchCardFilter(name, value, lang string, now time.Time) bson.M {

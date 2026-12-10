@@ -1,4 +1,9 @@
 {
+  "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - pomwe *<sort-name>* ndi chimodzi mwa `__predicate_due__`, `__predicate_created__` kapena `__predicate_modified__`. Kuti musanje motsikira, ikani `-` kutsogolo kwa dzina la kasanjidwe.",
+  "operator-sort": "sanjani",
+  "predicate-due": "yomalizira",
+  "predicate-created": "yopangidwa",
+  "predicate-modified": "yosinthidwa",
   "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - pomwe *<n>* ndi nambala yathunthu yoposa ziro yosonyeza chiwerengero cha makhadi oonetsedwa pa tsamba lililonse.",
   "operator-limit": "malire",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - makhadi omwe nambala yake ya khadi ndi *<number>*",

@@ -1,4 +1,9 @@
 {
+  "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - *<sort-name>*qa kaykunamanta hukninmi: `__predicate_due__`, `__predicate_created__` utaq `__predicate_modified__`. Uraman ñiqichanapaqqa, ñiqichay sutip ñawpaqninpi `-` churay.",
+  "operator-sort": "ñiqichay",
+  "predicate-due": "tukuypacha",
+  "predicate-created": "kamasqa",
+  "predicate-modified": "tikrasqa",
   "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - *<n>*qa sapa p'anqapi rikuchina kartakunap yupayninta niq aswan ch'usaqmanta hatun hunt'a yupaymi.",
   "operator-limit": "saywa",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - kartakuna kartapa yupaynin *<number>* kaptin",

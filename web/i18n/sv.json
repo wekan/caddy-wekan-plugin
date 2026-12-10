@@ -1,4 +1,9 @@
 {
+  "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - där*<sort-name>* är en av `__predicate_due__`, `__predicate_created__` eller `__predicate_modified__`. för enm fallande sortering, placera en `-` framför sorteringsnamnet.",
+  "operator-sort": "sortera",
+  "predicate-due": "förfallotid",
+  "predicate-created": "skapad",
+  "predicate-modified": "ändrad",
   "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - där *<n>* är en positivc integer utryckandes antalet kort som ska visas per sida.",
   "operator-limit": "gräns",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - kort vars kortnummer är *<number>*",

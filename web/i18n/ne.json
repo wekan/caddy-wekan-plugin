@@ -1,4 +1,9 @@
 {
+  "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - जहाँ *<sort-name>* `__predicate_due__`, `__predicate_created__` वा `__predicate_modified__` मध्ये एक हो। घट्दो क्रममा क्रमबद्ध गर्न नामअघि `-` राख्नुहोस्।",
+  "operator-sort": "क्रम",
+  "predicate-due": "अन्तिम मिति",
+  "predicate-created": "सिर्जना गरिएको",
+  "predicate-modified": "परिवर्तन गरिएको",
   "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - जहाँ *<n>* प्रति पृष्ठ देखाइने कार्ड सङ्ख्या जनाउने धनात्मक पूर्णाङ्क हो।",
   "operator-limit": "सीमा",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - कार्ड सङ्ख्या *<number>* भएका कार्डहरू",

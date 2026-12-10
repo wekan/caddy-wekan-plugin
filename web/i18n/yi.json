@@ -1,4 +1,9 @@
 {
+  "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - ​​ווו *<sort-name>* איז איינער פון `__predicate_due__`, `__predicate_created__` אָדער `__predicate_modified__`.  פֿאַר אַ אַראָפּגיין סאָרט, שטעלן אַ `-` אין פראָנט פון די סאָרט נאָמען.",
+  "operator-sort": "סאָרט",
+  "predicate-due": "רעכט",
+  "predicate-created": "באשאפן",
+  "predicate-modified": "מאַדאַפייד",
   "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - ​​ווו *<n>* איז אַ positive ינטאַדזשער וואָס יקספּרעסאַז די נומער פון קאַרדס צו זיין געוויזן פּער בלאַט.",
   "operator-limit": "שיעור",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - קאַרטלעך וועמענס קאַרטל־נומער איז *<number>*",

@@ -1,4 +1,9 @@
 {
+  "globalSearch-instructions-operator-sort": "`__operator_sort__:<име за сортиране>` - където *<име за сортиране>* е едно от `__predicate_due__`, `__predicate_created__` или `__predicate_modified__`. За низходящо сортиране поставете `-` пред името за сортиране.",
+  "operator-sort": "подреди",
+  "predicate-due": "срок",
+  "predicate-created": "създаден",
+  "predicate-modified": "променен",
   "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - където *<n>* е положително цяло число, задаващо броя карти на страница.",
   "operator-limit": "ограничение",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - карти, чийто номер е *<number>*",

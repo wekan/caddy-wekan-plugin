@@ -1,4 +1,9 @@
 {
+  "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - inda *<sort-name>* yake ɗaya daga `__predicate_due__`, `__predicate_created__` ko `__predicate_modified__`. Don jeri mai gangarowa, sanya `-` a gaban sunan jeri.",
+  "operator-sort": "jeri",
+  "predicate-due": "ƙarewa",
+  "predicate-created": "an-ƙirƙira",
+  "predicate-modified": "an-gyara",
   "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - inda *<n>* yake cikakkiyar lamba tabbatacciya da ke bayyana yawan katunan da za a nuna a kowane shafi.",
   "operator-limit": "iyaka",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - katunan da lambar katinsu take *<number>*",

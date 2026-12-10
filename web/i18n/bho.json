@@ -1,4 +1,9 @@
 {
+  "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - जहाँ *<sort-name>* `__predicate_due__`, `__predicate_created__` चाहे `__predicate_modified__` में से एगो बा। घटत क्रम खातिर क्रम नाँव के आगे `-` लगाईं।",
+  "operator-sort": "क्रम",
+  "predicate-due": "नियत",
+  "predicate-created": "बनल",
+  "predicate-modified": "बदलल",
   "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - जहाँ *<n>* हर पन्ना पर देखावल जाए वाला कार्ड संख्या बतावे वाला धनात्मक पूर्णांक बा।",
   "operator-limit": "सीमा",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - जेकर कार्ड संख्या *<number>* बा ओह कार्डन के खोज",

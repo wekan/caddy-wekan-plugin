@@ -1,4 +1,9 @@
 {
+  "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - dove *<sort-name>* ie uno di `__predicate_due__`, `__predicate_created__` o `__predicate_modified__`.  Per un ordine discendente, agiuntar un `-` dinant al num.",
+  "operator-sort": "ordina",
+  "predicate-due": "scadenza",
+  "predicate-created": "creato",
+  "predicate-modified": "modifitgà",
   "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - nua che *<n>* è in dumber entir positiv che inditgescha il dumber da cartas da mussar per pagina.",
   "operator-limit": "limite",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - cartas cun il numer da carta *<number>*",

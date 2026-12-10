@@ -1,4 +1,9 @@
 {
+  "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - unni *<sort-name>* è uno dei `__predicate_due__`, `__predicate_created__` oppure `__predicate_modified__`.  Per nu ordine discendente, agghiunci nu `-` davanti al nomu.",
+  "operator-sort": "ordina",
+  "predicate-due": "scadenza",
+  "predicate-created": "creato",
+  "predicate-modified": "canciato",
   "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - unni *<n>* è nu numero intero positivo che esprime lu numero dî schede da ammustrare pi pagina.",
   "operator-limit": "limite",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - carti cu lu nùmmaru *<number>*",

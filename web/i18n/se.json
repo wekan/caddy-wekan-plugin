@@ -1,4 +1,9 @@
 {
+  "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - mas *<sort-name>* lea okta dáin: `__predicate_due__`, `__predicate_created__` dahje `__predicate_modified__`. Vulos manni ortnegii bija `-` ortnenama ovdii.",
+  "operator-sort": "ortnet",
+  "predicate-due": "mearreáigi",
+  "predicate-created": "ráhkaduvvon",
+  "predicate-modified": "rievdaduvvon",
   "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - mas *<n>* lea positiivvalaš ollislohku mii muitala juohke siiddus čájehuvvon goarttaid logu.",
   "operator-limit": "rádji",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - goarttat maid goartanummir lea *<number>*",

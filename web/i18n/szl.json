@@ -1,4 +1,9 @@
 {
+  "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - gdzie *<sort-name>* je jednym z `__predicate_due__`, `__predicate_created__` abo `__predicate_modified__`.  Aby sortować malejąco, umieść znak `-` przed operatorem.",
+  "operator-sort": "kategoria",
+  "predicate-due": "wykonania",
+  "predicate-created": "stworzono",
+  "predicate-modified": "zmodyfikowano",
   "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - gdzie *<n>* to liczba naturalna określająca liczbę kart wyświetlanych na strōnie.",
   "operator-limit": "ograniczenie",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - karty, kerych numer je *<number>*",

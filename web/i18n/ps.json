@@ -1,4 +1,9 @@
 {
+  "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - چې *<sort-name>* له `__predicate_due__`، `__predicate_created__` يا `__predicate_modified__` څخه يو وي. د نزولي ترتيب لپاره د ترتيب نوم مخکې `-` کېږدئ.",
+  "operator-sort": "ترتيب",
+  "predicate-due": "وروستی",
+  "predicate-created": "جوړشوی",
+  "predicate-modified": "بدلشوی",
   "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - چې *<n>* يو مثبت بشپړ شمېر وي او په هره پاڼه کې د ښودل کېدونکو کارتونو شمېر څرګندوي.",
   "operator-limit": "حد",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - هغه کارتونه چې د کارت شمېره يې *<number>* ده",

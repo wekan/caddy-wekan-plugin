@@ -1,4 +1,9 @@
 {
+  "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - onde *<sort-name>* é um de `__predicate_due__`, `__predicate_created__` ou `__predicate_modified__`. Para ordenação descendente, coloque um `-` em frente ao campo de ordenação.",
+  "operator-sort": "ordenar",
+  "predicate-due": "data limite",
+  "predicate-created": "criado",
+  "predicate-modified": "modificado",
   "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - onde *<n>* é um número positivo que indica o número de cartões a mostrar por página.",
   "operator-limit": "limite",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - cartões cujo número de cartão é *<number>*",

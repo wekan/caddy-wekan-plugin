@@ -1,4 +1,9 @@
 {
+  "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - kie *<sort-name>* estas unu el `__predicate_due__`, `__predicate_created__` aŭ `__predicate_modified__`.  Por malkreskanta ordigo, metu `-` antaŭ la nomon de la ordigo.",
+  "operator-sort": "ordigo",
+  "predicate-due": "limdato",
+  "predicate-created": "kreita",
+  "predicate-modified": "modifita",
   "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - kie *<n>* estas pozitiva entjero esprimanta la nombron de kartoj montrotaj per paĝo.",
   "operator-limit": "limo",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - kartoj kies karta numero estas *<number>*",

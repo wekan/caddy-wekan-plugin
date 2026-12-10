@@ -1,4 +1,9 @@
 {
+  "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - unan eus `__predicate_due__`, `__predicate_created__` pe `__predicate_modified__` eo *<sort-name>*. Evit urzhiañ dre ziskenn, lakait `-` dirak anv an urzhiañ.",
+  "operator-sort": "urzhiañ",
+  "predicate-due": "da zavod",
+  "predicate-created": "kread",
+  "predicate-modified": "kemmet",
   "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - un niver anterin pozitivel eo *<n>* hag a ro an niver a gartennoù da ziskouez dre bajenn.",
   "operator-limit": "bevenn",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - ar c'hartennoù a zo o niverenn *<number>*",

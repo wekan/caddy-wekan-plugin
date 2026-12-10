@@ -1,4 +1,9 @@
 {
+  "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - di mana *<sort-name>* adalah salah satu dari `__predicate_due__`, `__predicate_created__` atau `__predicate_modified__`.  Untuk urutan menurun, tempatkan `-` di depan nama sort.",
+  "operator-sort": "urutkan",
+  "predicate-due": "sampai",
+  "predicate-created": "dibuat",
+  "predicate-modified": "diubah",
   "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - di mana *<n>* adalah bilangan bulat positif yang menyatakan jumlah kartu yang ditampilkan per halaman.",
   "operator-limit": "batas",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - kartu yang nomor kartunya *<number>*",

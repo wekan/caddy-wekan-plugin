@@ -1,4 +1,9 @@
 {
+  "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - yang *<sort-name>* adalah salah satu daripada `__predicate_due__`, `__predicate_created__` atau `__predicate_modified__`.  Untuk susunan menurun, letakkan `-` di hadapan nama susunan.",
+  "operator-sort": "isih",
+  "predicate-due": "akhir",
+  "predicate-created": "dicipta",
+  "predicate-modified": "diubah suai",
   "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - yang *<n>* adalah integer positif yang menyatakan bilangan kad yang akan dipaparkan setiap halaman.",
   "operator-limit": "had",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - kad yang nombor kadnya *<number>*",

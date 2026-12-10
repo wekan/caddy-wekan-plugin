@@ -1,4 +1,9 @@
 {
+  "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - *<sort-name>* သည် `__predicate_due__`, `__predicate_created__` သို့မဟုတ် `__predicate_modified__` တစ်ခုဖြစ်သည်။ ကြီးစဉ်ငယ်လိုက် စီရန် အမည်ရှေ့တွင် `-` ထည့်ပါ။",
+  "operator-sort": "အစီအစဉ်",
+  "predicate-due": "သတ်မှတ်ရက်",
+  "predicate-created": "ဖန်တီးထားသော",
+  "predicate-modified": "ပြင်ဆင်ထားသော",
   "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - *<n>* သည် စာမျက်နှာတစ်ခုလျှင် ပြသမည့် ကတ်အရေအတွက်ကို ဖော်ပြသော အပေါင်းကိန်းပြည့် ဖြစ်သည်။",
   "operator-limit": "ကန့်သတ်ချက်",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - ကတ်နံပါတ် *<number>* ဖြစ်သော ကတ်များ",

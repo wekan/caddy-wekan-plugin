@@ -1,4 +1,9 @@
 {
+  "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - *<sort-name>* ᐅᑯᓇᙵᑦ ᐊᑕᐅᓯᐅᑎᓪᓗᒍ `__predicate_due__`, `__predicate_created__` ᐅᕝᕙᓘᓐᓃᑦ `__predicate_modified__`. ᐊᑖᓄᑦ ᐋᖅᑭᓐᓂᐊᕐᓗᒍ, `-` ᐋᖅᑭᒃᓯᒪᓂᐅᑉ ᐊᑎᖓᑕ ᓯᕗᓂᐊᓄᑦ ᐃᓕᓗᒍ.",
+  "operator-sort": "ᐋᖅᑭᒃᓯᓂᖅ",
+  "predicate-due": "ᐱᔭᕇᕐᕕᐅᔪᒃᓴᖅ",
+  "predicate-created": "ᓴᓇᔭᐅᔪᖅ",
+  "predicate-modified": "ᐊᓯᔾᔨᖅᑕᐅᔪᖅ",
   "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - *<n>* ᓈᓴᐅᑎᓕᒫᖅ ᐅᖓᑖᓂ, ᒪᒃᐱᒐᖅ ᐊᑐᓂ ᐊᓪᓚᖅᓯᒪᔪᑦ ᓴᖅᑭᑎᑕᐅᔪᑦ ᓈᓴᐅᑎᖓᓂᒃ ᓇᓗᓇᐃᖅᓯᔪᖅ.",
   "operator-limit": "ᑭᒡᓕᖅ",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - ᐊᓪᓚᖅᓯᒪᔫᑉ ᓈᓴᐅᑎᖓ *<number>*-ᖑᔪᑦ ᐊᓪᓚᖅᓯᒪᔪᑦ",

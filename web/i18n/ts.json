@@ -1,4 +1,9 @@
 {
+  "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - laha *<sort-name>* ku nga xin'we xa `__predicate_due__`, `__predicate_created__` kumbe `__predicate_modified__`.  Ku hlela ku suka ehenhla ku ya ehansi, veka `-` emahlweni ka vito ra ku hlela.",
+  "operator-sort": "hlela",
+  "predicate-due": "fanele",
+  "predicate-created": "endliwile",
+  "predicate-modified": "cinciwile",
   "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - laha *<n>* ku nga nomboro leyi heleleke ya positivhi leyi kombisaka nhlayo ya makhadi lama nga ta kombisiwa eka tluka rin'wana na rin'wana.",
   "operator-limit": "mpimo",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - makhadi lama nomboro ya wona ya khadi yi nga *<number>*",

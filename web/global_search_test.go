@@ -51,12 +51,39 @@ func TestGlobalSearchPagination(t *testing.T) {
 	if res.StatusCode != 200 || strings.Count(second, "result-card-wrapper") != 1 || strings.Contains(second, "js-next-page") {
 		t.Fatalf("the final page should contain only the remaining result, got HTTP %d", res.StatusCode)
 	}
+	now := time.Now()
+	for _, dated := range []struct {
+		id  string
+		due time.Time
+	}{
+		{"search-0-00", now},
+		{"search-0-01", now.Add(time.Hour)},
+		{"search-1-00", now.Add(2 * time.Hour)},
+	} {
+		if _, err := w.db.Collection("cards").UpdateOne(t.Context(), bson.M{"_id": dated.id},
+			bson.M{"$set": bson.M{"dueAt": dated.due}}); err != nil {
+			t.Fatal(err)
+		}
+	}
+	sorted := base + "+sort%3A-due+limit%3A2"
+	res, first = get(t, client, sorted)
+	earliest, latest := strings.Index(first, "Needle search-0-01"), strings.Index(first, "Needle search-1-00")
+	if res.StatusCode != 200 || latest < 0 || earliest < latest || strings.Count(first, "result-card-wrapper") != 2 {
+		t.Fatalf("the newest due dates should be first across boards, got HTTP %d", res.StatusCode)
+	}
+	res, second = get(t, client, sorted+"&page=2")
+	if res.StatusCode != 200 || !strings.Contains(second, "Needle search-0-00") ||
+		strings.Contains(second, "Needle search-1-00") || strings.Contains(second, "Needle search-0-01") {
+		t.Fatalf("the second sorted page should pick up after the first page, got HTTP %d", res.StatusCode)
+	}
 	w.seedUser(t, "rob", "pw")
 	outsider := w.client(t)
 	w.signIn(t, outsider, "rob", "pw")
-	res, outside := get(t, outsider, base)
-	if res.StatusCode != 200 || strings.Contains(outside, "result-card-wrapper") {
-		t.Fatalf("global search must exclude public boards the caller has not joined, got HTTP %d", res.StatusCode)
+	for _, search := range []string{base, sorted} {
+		res, outside := get(t, outsider, search)
+		if res.StatusCode != 200 || strings.Contains(outside, "result-card-wrapper") {
+			t.Fatalf("global search must exclude public boards the caller has not joined, got HTTP %d", res.StatusCode)
+		}
 	}
 }
 
@@ -140,5 +167,13 @@ func TestGlobalSearchPageSize(t *testing.T) {
 		if query.text != tc.text || query.pageSize != tc.size {
 			t.Errorf("%q: got text %q and page size %d, want %q and %d", tc.query, query.text, query.pageSize, tc.text, tc.size)
 		}
+	}
+}
+
+func TestGlobalSearchLocalizedSort(t *testing.T) {
+	query := parseGlobalSearch("Needle lajittele:-erääntyy", "fi", time.Now())
+	if query.text != "Needle" || len(query.sort) != 2 || query.sort[0] != (bson.E{Key: "dueAt", Value: -1}) ||
+		query.sort[1] != (bson.E{Key: "_id", Value: 1}) {
+		t.Fatalf("localized descending sort should preserve the search text and break ties by ID, got %#v", query)
 	}
 }

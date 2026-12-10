@@ -1,4 +1,9 @@
 {
+  "globalSearch-instructions-operator-sort": "`__operator_sort__:<வரிசைப் பெயர்>` - இங்கு *<வரிசைப் பெயர்>* பின்வருவனவற்றுள் ஒன்று: `__predicate_due__`, `__predicate_created__` அல்லது `__predicate_modified__`.  இறங்கு வரிசைக்கு வரிசைப் பெயருக்கு முன் `-` வைக்கவும்.",
+  "operator-sort": "வரிசை",
+  "predicate-due": "கெடு",
+  "predicate-created": "உருவாக்கப்பட்டது",
+  "predicate-modified": "மாற்றப்பட்டது",
   "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - இங்கு *<n>* என்பது ஒரு பக்கத்தில் காட்டப்பட வேண்டிய அட்டைகளின் எண்ணிக்கையைக் குறிக்கும் நேர்மறை முழு எண்.",
   "operator-limit": "வரம்பு",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - அட்டை எண் *<number>* உள்ள அட்டைகள்",

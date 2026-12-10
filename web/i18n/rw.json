@@ -1,4 +1,9 @@
 {
+  "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - aho *<sort-name>* ari kimwe muri `__predicate_due__`, `__predicate_created__` cyangwa `__predicate_modified__`. Kugira ngo bitondekwe mu buryo bugabanuka, shyira `-` imbere y'izina ry'itondeka.",
+  "operator-sort": "gutunganya",
+  "predicate-due": "igihe ntarengwa",
+  "predicate-created": "byaremwe",
+  "predicate-modified": "byahinduwe",
   "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - aho *<n>* ari umubare wuzuye uruta zeru ugaragaza umubare w'amakarita yerekanwa kuri buri paji.",
   "operator-limit": "urugero",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - amakarita afite nomero y'ikarita ingana na *<number>*",

@@ -1,4 +1,9 @@
 {
+  "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - nirede * <sort-name> ​​* `__predicate_due__`, `__predicate_created__` ýa-da `__predicate_modified__`.  Aşakdaky görnüş üçin, sort adynyň öňünde `-` goýuň.",
+  "operator-sort": "tertiple",
+  "predicate-due": "bermeli",
+  "predicate-created": "döredildi",
+  "predicate-modified": "üýtgedildi",
   "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - bu ýerde * <n> ​​* sahypada görkezilmeli kartlaryň sanyny görkezýän oňyn bitin san.",
   "operator-limit": "çäk",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - karta belgisi *<number>* bolan kartalar",

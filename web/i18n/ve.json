@@ -1,4 +1,9 @@
 {
+  "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - hune *<sort-name>* ya vha iṅwe ya `__predicate_due__`, `__predicate_created__` kana `__predicate_modified__`. U dzudzanya u bva nṱha u ya fhasi, vheani `-` phanḓa ha dzina ḽa u dzudzanya.",
+  "operator-sort": "dzudzanya",
+  "predicate-due": "fhedza",
+  "predicate-created": "sikwa",
+  "predicate-modified": "shandulwa",
   "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - hune *<n>* ya vha nomboro yo fhelelaho i re nṱha ha zero i sumbedzaho tshivhalo tsha makhadi a u sumbedza kha siaṱari ḽiṅwe na ḽiṅwe.",
   "operator-limit": "mukano",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - makhadi ane nomboro ya khadi ya vha *<number>*",

@@ -1,4 +1,9 @@
 {
+  "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - lapho *<sort-name>* kungokunye kwe-`__predicate_due__`, `__predicate_created__` loba `__predicate_modified__`. Ukuze uhlele ngokwehlayo, faka `-` phambi kwebizo lokuhlela.",
+  "operator-sort": "ukuhlela",
+  "predicate-due": "ukuphela",
+  "predicate-created": "kudalwe",
+  "predicate-modified": "kulungisiwe",
   "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - lapho *<n>* kuyinombolo epheleleyo engaphezu kukaziro echaza inani lamakhadi azaboniswa ekhasini ngalinye.",
   "operator-limit": "umkhawulo",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - amakhadi anenombolo yekhadi engu-*<number>*",

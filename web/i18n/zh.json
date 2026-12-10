@@ -1,4 +1,9 @@
 {
+  "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - 其中 *<sort-name>* 为 `__predicate_due__`、`__predicate_created__` 或 `__predicate_modified__` 之一。要按降序排序，请在排序名称前放置 `-`。",
+  "operator-sort": "排序",
+  "predicate-due": "至",
+  "predicate-created": "已创建",
+  "predicate-modified": "已编辑",
   "globalSearch-instructions-operator-limit": "__operator_limit__:<n> - <n>为每页所显示的卡片数量，必须为正整数。",
   "operator-limit": "限制",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - 卡片编号为 *<number>* 的卡片",

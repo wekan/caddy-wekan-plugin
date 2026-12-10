@@ -1,4 +1,9 @@
 {
+  "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - ​​ఇక్కడ *<sort-name>* `__predicate_due__`, `__predicate_created__` లేదా `__predicate_modified__`లో ఒకటి.  అవరోహణ క్రమబద్ధీకరణ కోసం, క్రమబద్ధీకరణ పేరు ముందు `-`ని ఉంచండి.",
+  "operator-sort": "క్రమబద్ధీకరించు",
+  "predicate-due": "రావాల్సి ఉంది",
+  "predicate-created": "సృష్టించారు",
+  "predicate-modified": "సవరించబడింది",
   "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - ​​ఇక్కడ *<n>* అనేది ఒక పేజీకి ప్రదర్శించబడే కార్డ్‌ల సంఖ్యను వ్యక్తీకరించే ధనాత్మక పూర్ణాంకం.",
   "operator-limit": "పరిమితి",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - కార్డు సంఖ్య *<number>* ఉన్న కార్డులు",

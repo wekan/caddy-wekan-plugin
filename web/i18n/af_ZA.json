@@ -1,4 +1,9 @@
 {
+  "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - ​​waar *<sort-name>* een van `__predicate_due__`, `__predicate_created__` of `__predicate_modified__` is.  Vir 'n dalende sorteer, plaas 'n `-` voor die sorteernaam.",
+  "operator-sort": "sorteer",
+  "predicate-due": "verskuldig",
+  "predicate-created": "geskep",
+  "predicate-modified": "gewysig",
   "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - ​​waar *<n>* 'n positiewe heelgetal is wat die aantal kaarte wat per bladsy vertoon moet word, uitdruk.",
   "operator-limit": "beperk",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - kaarte waarvan die kaartnommer *<number>* is",

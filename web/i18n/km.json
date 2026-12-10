@@ -1,4 +1,9 @@
 {
+  "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - ​​ដែល *<sort-name>* គឺជាផ្នែកមួយនៃ `__predicate_due__`, `__predicate_created__` ឬ `__predicate_modified__` ។  សម្រាប់ការតម្រៀបចុះក្រោម សូមដាក់ `-` នៅពីមុខឈ្មោះតម្រៀប។",
+  "operator-sort": "តម្រៀប",
+  "predicate-due": "ដល់​កំណត់",
+  "predicate-created": "បានបង្កើត",
+  "predicate-modified": "កែប្រែ",
   "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - ​​ដែល *<n>* ជាចំនួនគត់វិជ្ជមានដែលបង្ហាញពីចំនួនសន្លឹកបៀដែលត្រូវបង្ហាញក្នុងមួយទំព័រ។",
   "operator-limit": "ដែនកំណត់",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - កាតដែលមានលេខកាត *<number>*",

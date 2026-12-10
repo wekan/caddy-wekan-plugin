@@ -1,4 +1,9 @@
 {
+  "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - जिथे *<sort-name>* हे `__predicate_due__`, `__predicate_created__` किंवा `__predicate_modified__` पैकी एक आहे. उतरत्या क्रमासाठी क्रमवारी नावापुढे `-` लावा.",
+  "operator-sort": "क्रमवारी",
+  "predicate-due": "देय",
+  "predicate-created": "तयार केले",
+  "predicate-modified": "बदलले",
   "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - जिथे *<n>* हा प्रत्येक पृष्ठावर दाखवायच्या कार्डांची संख्या दर्शवणारा धन पूर्णांक आहे.",
   "operator-limit": "मर्यादा",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - कार्ड क्रमांक *<number>* असलेली कार्डे",

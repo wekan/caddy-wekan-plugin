@@ -1,4 +1,9 @@
 {
+  "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - halka *<sort-name>* uu yahay mid ka mid ah `__predicate_due__`, `__predicate_created__` ama `__predicate_modified__`. Kala-soocid hoos u socota, ku dheji `-` horta magaca kala-soocidda.",
+  "operator-sort": "kala-sooc",
+  "predicate-due": "kama-dambays",
+  "predicate-created": "la-abuuray",
+  "predicate-modified": "la-beddelay",
   "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - halka *<n>* uu yahay tiro togan oo dhan oo sheegaysa tirada kaararka lagu muujinayo bog kasta.",
   "operator-limit": "xad",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - kaararka lambarkooda kaarku yahay *<number>*",

@@ -1,4 +1,9 @@
 {
+  "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - *<sort-name>* DachermeH `__predicate_due__`, `__predicate_created__` pagh `__predicate_modified__` yIwIv. patlh jenvo' patlh 'eSvaD Dochmey DapatlhmoHmeH, patlhmoHmeH pong tlhopDaq `-` yIlan.",
+  "operator-sort": "pat",
+  "predicate-due": "poH",
+  "predicate-created": "chenmoHlu'",
+  "predicate-modified": "choHlu'",
   "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - nav wa'Daq 'anglu'bogh 'echletHommey mI' Del *<n>*. mI' naQ 'oHnIS; *<n>* tIn law' 0 tIn puS.",
   "operator-limit": "vuS",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - 'echletHommey mI' *<number>*",

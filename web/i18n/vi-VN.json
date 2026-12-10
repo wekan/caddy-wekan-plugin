@@ -1,4 +1,9 @@
 {
+  "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - trong đó *<sort-name>* là một trong `__predicate_due__`, `__predicate_created__` hoặc `__predicate_modified__`.  Đối với sắp xếp giảm dần, hãy đặt dấu `-` trước tên sắp xếp.",
+  "operator-sort": "sắp xếp",
+  "predicate-due": "đến hạn",
+  "predicate-created": "đã tạo",
+  "predicate-modified": "sửa đổi",
   "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - trong đó *<n>* là một số nguyên dương thể hiện số lượng thẻ được hiển thị trên mỗi trang.",
   "operator-limit": "giới hạn",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - các thẻ có số thẻ là *<number>*",

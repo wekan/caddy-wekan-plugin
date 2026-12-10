@@ -1,4 +1,9 @@
 {
+  "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - ​​burada *<sort-name>* `__predicate_due__`, `__predicate_created__` və ya `__predicate_modified__`-dan biridir.  Azalan çeşidləmə üçün sort adının qarşısına `-` qoyun.",
+  "operator-sort": "çeşidləmək",
+  "predicate-due": "görə",
+  "predicate-created": "yaradılmışdır",
+  "predicate-modified": "dəyişdirilmiş",
   "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - ​​burada *<n>* hər səhifədə göstəriləcək kartların sayını ifadə edən müsbət tam ədəddir.",
   "operator-limit": "hədd",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - kart nömrəsi *<number>* olan kartlar",

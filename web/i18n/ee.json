@@ -1,4 +1,9 @@
 {
+  "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - teƒe si *<sort-name>* nye `__predicate_due__`, `__predicate_created__` alo `__predicate_modified__` dometɔ ɖeka. Na ɖoɖo si dzea anyi la, tsɔ `-` de ɖoɖo ƒe ŋkɔ ŋgɔ.",
+  "operator-sort": "ɖoɖo",
+  "predicate-due": "mamlɛ",
+  "predicate-created": "wowɔ",
+  "predicate-modified": "wotrɔ̃",
   "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - teƒe si *<n>* nye blibo si le 0 dzi, si fia kaɖiwo ƒe xexlẽme si woafia le axa ɖesiaɖe dzi.",
   "operator-limit": "seƒoƒo",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - kaɖi siwo ƒe kaɖi ƒe xexlẽme nye *<number>*",

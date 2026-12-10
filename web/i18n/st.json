@@ -1,4 +1,9 @@
 {
+  "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - moo *<sort-name>* e leng e nngwe ya `__predicate_due__`, `__predicate_created__` kapa `__predicate_modified__`. Bakeng sa tlhophiso e theohang, beha `-` pele ho lebitso la tlhophiso.",
+  "operator-sort": "hlopha",
+  "predicate-due": "qetello",
+  "predicate-created": "thehilwe",
+  "predicate-modified": "fetotswe",
   "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - moo *<n>* e leng palo e felletseng e kgolo ho 0 e bontshang palo ya dikarete tse bontshwang leqepheng ka leng.",
   "operator-limit": "moedi",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - dikarete tseo nomoro ya karete e leng *<number>*",

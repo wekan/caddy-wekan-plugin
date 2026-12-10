@@ -1,4 +1,9 @@
 {
+  "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - donde *<sort-name>* por ser `__predicate_due__`, `__predicate_created__` òf `__predicate_modified__`.  Pa ordenar dessendentemente, coloca un `-` delante di e tipo di orden.",
+  "operator-sort": "ordenar",
+  "predicate-due": "bensimiento",
+  "predicate-created": "creado",
+  "predicate-modified": "modificado",
   "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - donde *<n>* ta un entero positibo ku expresa e número di karchinan ku se mustraán pa página.",
   "operator-limit": "límite",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - karchinan cuyo número di karchi ta *<number>*",

@@ -1,4 +1,9 @@
 {
+  "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - wea *<sort-name>* i one blong `__predicate_due__`, `__predicate_created__` o `__predicate_modified__`. For wan descending sort, place wan `-` insaed long front blong sort nem.",
+  "operator-sort": "oda",
+  "predicate-due": "dedlaen",
+  "predicate-created": "kriesen",
+  "predicate-modified": "jenis",
   "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - wea *<n>* i wan positive integer expressing number blong ol kad long stap displayed per page.",
   "operator-limit": "limitim",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - ol kad whose kad number i *<number>*",

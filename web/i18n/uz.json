@@ -1,4 +1,9 @@
 {
+  "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - ​​bu erda *<sort-name>* `__predicate_due__`, `__predicate_created__` yoki `__predicate_modified__` dan biri.  Kamayuvchi saralash uchun tartib nomining oldiga `-` belgisini qo'ying.",
+  "operator-sort": "saralash",
+  "predicate-due": "muddati",
+  "predicate-created": "yaratilgan",
+  "predicate-modified": "tahrirlangan",
   "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - ​​bu erda *<n>* har bir sahifada ko'rsatiladigan kartalar sonini ifodalovchi musbat butun son.",
   "operator-limit": "chegara",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - karta raqami *<number>* bo'lgan kartalar",

@@ -1,4 +1,9 @@
 {
+  "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - ​​apho *<sort-name>* yenye ye `__predicate_due__`, `__predicate_created__` okanye `__predicate_modified__`.  Kuhlobo oluhlayo, beka i-`-` phambi kohlobo lwegama.",
+  "operator-sort": "uhlobo",
+  "predicate-due": "ngenxa",
+  "predicate-created": "yenziwe",
+  "predicate-modified": "ilungisiwe",
   "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - ​​apho *<n>* iyinani elipheleleyo elibonisa inani lamakhadi aza kuboniswa kwiphepha ngalinye.",
   "operator-limit": "umda",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - amakhadi anenombolo yekhadi engu-*<number>*",

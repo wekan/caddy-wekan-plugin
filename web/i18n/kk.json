@@ -1,4 +1,9 @@
 {
+  "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - мұнда *<sort-name>* `__predicate_due__`, `__predicate_created__` немесе `__predicate_modified__` мәндерінің бірі. Кему ретімен сұрыптау үшін сұрыптау атауының алдына `-` қойыңыз.",
+  "operator-sort": "сұрыптау",
+  "predicate-due": "мерзім",
+  "predicate-created": "жасалған",
+  "predicate-modified": "өзгертілген",
   "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - мұнда *<n>* әр бетте көрсетілетін карточкалар санын білдіретін оң бүтін сан.",
   "operator-limit": "шек",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - карточка нөмірі *<number>* болатын карточкалар",

@@ -1,4 +1,9 @@
 {
+  "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - ​​nibiti *<sort-name>* jẹ ọkan ninu `__predicate_due__`, `__predicate_created__` tabi `__predicate_modified__`.  Fun iru sokale, gbe `-` siwaju orukọ too naa.",
+  "operator-sort": "too",
+  "predicate-due": "nitori",
+  "predicate-created": "ṣẹda",
+  "predicate-modified": "títúnṣe",
   "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - ​​nibiti *<n>* jẹ odidi rere ti n ṣalaye nọmba awọn kaadi ti yoo han ni oju-iwe kan.",
   "operator-limit": "ifilelẹ lọ",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - àwọn kaadi tí nọ́mbà wọn jẹ́ *<number>*",

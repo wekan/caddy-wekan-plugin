@@ -1,4 +1,9 @@
 {
+  "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - где*<sort-name>* что-либо из `__predicate_due__`, `__predicate_created__` или `__predicate_modified__`.  Для сортировки по убыванию, укажите `-` перед названием сортировки.",
+  "operator-sort": "сортировка",
+  "predicate-due": "выполнить к",
+  "predicate-created": "создано",
+  "predicate-modified": "изменено",
   "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - где *<n>* положительное целое определяющее количество карточек на одной странице.",
   "operator-limit": "лимит",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - карточки, номер которых *<number>*",

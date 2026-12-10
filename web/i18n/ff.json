@@ -1,4 +1,9 @@
 {
+  "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - ɗo *<sort-name>* woni gooto e `__predicate_due__`, `__predicate_created__` walla `__predicate_modified__`. Ngam deggondiral jippoowal, waɗ `-` yeeso innde deggondiral.",
+  "operator-sort": "deggondiral",
+  "predicate-due": "keerol",
+  "predicate-created": "sosaaɗo",
+  "predicate-modified": "waylaaɗo",
   "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - ɗo *<n>* woni limoore timmunde ɓeyditte kolliroore limooje karte e kala hello.",
   "operator-limit": "keerol",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - karte ɗe limoore kartal mum woni *<number>*",

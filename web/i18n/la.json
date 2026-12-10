@@ -1,4 +1,9 @@
 {
+  "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - ubi *<sort-name>* est `__predicate_due__`, `__predicate_created__` aut `__predicate_modified__`. Pro ordine descendente, pone `-` ante nomen ordinis.",
+  "operator-sort": "ordo",
+  "predicate-due": "debitum",
+  "predicate-created": "creatum",
+  "predicate-modified": "mutatum",
   "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - ubi *<n>* est numerus integer positivus qui numerum chartarum in quaque pagina monstrandarum indicat.",
   "operator-limit": "limes",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - chartae quarum numerus est *<number>*",

@@ -1,4 +1,9 @@
 {
+  "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - kde *<sort-name>* je jedno z `__predicate_due__`, `__predicate_created__` nebo `__predicate_modified__`.  Pro zeztupné řazení zadejte před mjeno `-`.",
+  "operator-sort": "sortěrować",
+  "predicate-due": "termin",
+  "predicate-created": "wutworjeny",
+  "predicate-modified": "změnjeny",
   "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - kde *<n>* je kladné celé čízlo vyjadřující počet karet zobrazených na jedné ztránce.",
   "operator-limit": "wobmjezowanje",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - karty, jejichž čízlo karty je *<number>*",

@@ -1,4 +1,9 @@
 {
+  "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - য'ত *<sort-name>* হৈছে `__predicate_due__`, `__predicate_created__` বা `__predicate_modified__`-ৰ এটা। অৱৰোহী ক্ৰমৰ বাবে সজোৱা নামৰ আগত `-` ৰাখক।",
+  "operator-sort": "সজোৱা",
+  "predicate-due": "দেয়",
+  "predicate-created": "সৃষ্টি কৰা",
+  "predicate-modified": "সলনি কৰা",
   "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - য'ত *<n>* হৈছে প্ৰতি পৃষ্ঠাত দেখুৱাবলগীয়া কাৰ্ডৰ সংখ্যা প্ৰকাশ কৰা এটা ধনাত্মক পূৰ্ণসংখ্যা।",
   "operator-limit": "সীমা",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - যিবোৰ কাৰ্ডৰ কাৰ্ড সংখ্যা *<number>*",

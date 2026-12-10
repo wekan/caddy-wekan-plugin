@@ -1,4 +1,9 @@
 {
+  "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - ​​ਜਿੱਥੇ *<sort-name>* `__predicate_due__`, `__predicate_created__` ਜਾਂ `__predicate_modified__` ਵਿੱਚੋਂ ਇੱਕ ਹੈ।  ਘਟਦੇ ਕ੍ਰਮ ਲਈ, ਕ੍ਰਮਬੱਧ ਨਾਮ ਦੇ ਅੱਗੇ `-` ਰੱਖੋ।",
+  "operator-sort": "ਲੜੀਬੱਧ",
+  "predicate-due": "ਬਕਾਇਆ",
+  "predicate-created": "ਬਣਾਇਆ",
+  "predicate-modified": "ਸੋਧਿਆ",
   "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - ​​ਜਿੱਥੇ *<n>* ਇੱਕ ਸਕਾਰਾਤਮਕ ਪੂਰਨ ਅੰਕ ਹੈ ਜੋ ਪ੍ਰਤੀ ਪੰਨੇ ਨੂੰ ਪ੍ਰਦਰਸ਼ਿਤ ਕੀਤੇ ਜਾਣ ਵਾਲੇ ਕਾਰਡਾਂ ਦੀ ਸੰਖਿਆ ਨੂੰ ਦਰਸਾਉਂਦਾ ਹੈ।",
   "operator-limit": "ਸੀਮਾ",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - ਉਹ ਕਾਰਡ ਜਿਨ੍ਹਾਂ ਦਾ ਕਾਰਡ ਨੰਬਰ *<number>* ਹੈ",

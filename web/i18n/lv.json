@@ -1,4 +1,9 @@
 {
+  "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` — *<sort-name>* ir viens no `__predicate_due__`, `__predicate_created__` vai `__predicate_modified__`. Dilstošai secībai ievietojiet `-` pirms kārtošanas nosaukuma.",
+  "operator-sort": "rūšiuoti",
+  "predicate-due": "līdz",
+  "predicate-created": "sukurtas",
+  "predicate-modified": "modifikuotas",
   "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` — *<n>* ir pozitīvs vesels skaitlis, kas norāda kartīšu skaitu vienā lapā.",
   "operator-limit": "riba",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - kartītes, kuru kartītes numurs ir *<number>*",

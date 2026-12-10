@@ -1,4 +1,9 @@
 {
+  "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - hvor *<sort-name>* er en af `__predicate_due__`, `__predicate_created__` eller `__predicate_modified__`. Sæt et `-` foran sorteringsnavnet for faldende sortering.",
+  "operator-sort": "sortér",
+  "predicate-due": "forfalder",
+  "predicate-created": "oprettet",
+  "predicate-modified": "ændret",
   "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - hvor *<n>* er et positivt heltal, der angiver antallet af kort, som vises pr. side.",
   "operator-limit": "grænse",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - kort hvis kortnummer er *<number>*",

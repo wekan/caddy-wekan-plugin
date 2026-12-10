@@ -1,4 +1,9 @@
 {
+  "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-nimi>` - kus *<sort-nimi>* on üks järgmistest: `__predicate_due__`, `__predicate_created__` või `__predicate_modified__`.  Alanduva sorteerimise korral tuleb sorteerimisnime ette panna `-`.",
+  "operator-sort": "õigekirja",
+  "predicate-due": "tähtaeg",
+  "predicate-created": "loodud",
+  "predicate-modified": "muudetud",
   "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - kus *<n>* on positiivne täisarv, mis väljendab lehekülje kohta kuvatavate kaartide arvu.",
   "operator-limit": "piirata",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - kaardid, mille kaardi number on *<number>*",

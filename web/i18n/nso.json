@@ -1,4 +1,9 @@
 {
+  "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - moo *<sort-name>* e lego e tee ya `__predicate_due__`, `__predicate_created__` goba `__predicate_modified__`. Go hlaola ka tatelano ya go theoga, bea `-` pele ga leina la go hlaola.",
+  "operator-sort": "hlaola",
+  "predicate-due": "swanela",
+  "predicate-created": "hlamilwe",
+  "predicate-modified": "fetotšwe",
   "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - moo *<n>* e lego palotlalo ya go feta lefeela ye e laetšago palo ya dikarata tše di tla bontšhwago letlakaleng le lengwe le le lengwe.",
   "operator-limit": "mollwane",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - dikarata tše nomoro ya tšona ya karata e lego *<number>*",

@@ -1,4 +1,9 @@
 {
+  "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - izay *<sort-name>* dia iray amin'ny `__predicate_due__`, `__predicate_created__` na `__predicate_modified__`. Ho an'ny fandaminana midina, apetraho eo alohan'ny anaran'ny fandaminana ny `-`.",
+  "operator-sort": "fandaminana",
+  "predicate-due": "voatondro",
+  "predicate-created": "noforonina",
+  "predicate-modified": "novaina",
   "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - izay *<n>* dia isa feno miabo milaza ny isan'ny karatra aseho isaky ny pejy.",
   "operator-limit": "fetra",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - karatra manana laharana *<number>*",

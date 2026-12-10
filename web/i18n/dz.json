@@ -1,4 +1,9 @@
 {
+  "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - *<sort-name>* ནི་ `__predicate_due__`, `__predicate_created__` ཡང་ན་ `__predicate_modified__` གཅིག་ཡིན། མར་འབབ་གོ་རིམ་ལ་གོ་རིམ་མིང་གི་གོང་དུ་ `-` ཞོག",
+  "operator-sort": "གོ་རིམ།",
+  "predicate-due": "དུས་བཀག",
+  "predicate-created": "གསར་བཟོས།",
+  "predicate-modified": "བསྒྱུར་བ།",
   "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - *<n>* ནི་ཤོག་ངོས་རེར་སྟོན་པའི་ཤོག་བྱང་གྲངས་མཚོན་པའི་ཕོ་ཧྲིལ་གྲངས་ཤིག་ཡིན།",
   "operator-limit": "ཚད།",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - ཤོག་བྱང་ཨང་གྲངས་ *<number>* ཡིན་པའི་ཤོག་བྱང་།",

@@ -1,4 +1,9 @@
 {
+  "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - כאשר *<sort-name>* הוא אחד מבין `__predicate_due__`, `__predicate_created__` או `__predicate_modified__`.  לסדר יורד יש להציב `-` לפני שם המיון.",
+  "operator-sort": "מיון",
+  "predicate-due": "תפוגה",
+  "predicate-created": "נוצר",
+  "predicate-modified": "נערך",
   "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - כאשר *<n>* הוא מספר שלם וחיובי שמבטא את מספר הכרטיסים שיופיעו בכל עמוד.",
   "operator-limit": "הגבלה",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - כרטיסים שמספר הכרטיס שלהם הוא *<number>*",

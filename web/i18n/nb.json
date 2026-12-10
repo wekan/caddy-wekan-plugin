@@ -1,4 +1,9 @@
 {
+  "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - hvor *<sort-name>* er en av `__predicate_due__`, `__predicate_created__` eller `__predicate_modified__`.  For en synkende  sortering, plassér en `-` foran navn på sortering.",
+  "operator-sort": "sorter",
+  "predicate-due": "forfall",
+  "predicate-created": "opprettet",
+  "predicate-modified": "endret",
   "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - hvor*<n>* er et positivt heltall som angir antall kort som skal vises på siden.",
   "operator-limit": "begens",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - kort med kortnummer *<number>*",

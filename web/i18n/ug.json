@@ -1,4 +1,9 @@
 {
+  "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - بۇ يەردە * <sort-name> ​​* بولسا `__predicate_due__` ، `__predicate_created__` ياكى `__predicate_modified__`.  تۆۋەنلەش تۈرى ئۈچۈن ، تەرتىپ نامىنىڭ ئالدىدا `-` قويۇڭ.",
+  "operator-sort": "تەرتىپلەش",
+  "predicate-due": "تېگىشلىك",
+  "predicate-created": "قۇرۇلدى",
+  "predicate-modified": "ئۆزگەرتىلدى",
   "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - بۇ يەردە * <n> ​​* ھەر بىر بەتتە كۆرسىتىلىدىغان كارتا سانىنى ئىپادىلەيدىغان ئاكتىپ پۈتۈن سان.",
   "operator-limit": "چەك",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - كارتا نومۇرى *<number>* بولغان كارتىلار",

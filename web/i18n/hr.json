@@ -1,4 +1,9 @@
 {
+  "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` — gdje je *<sort-name>* jedno od `__predicate_due__`, `__predicate_created__` ili `__predicate_modified__`. Za silazno razvrstavanje stavite `-` ispred naziva razvrstavanja.",
+  "operator-sort": "poredak",
+  "predicate-due": "rok",
+  "predicate-created": "stvoreno",
+  "predicate-modified": "izmijenjeno",
   "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` — gdje je *<n>* pozitivan cijeli broj koji određuje broj kartica prikazanih po stranici.",
   "operator-limit": "ograničenje",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - kartice čiji je broj *<number>*",

@@ -1,4 +1,9 @@
 {
+  "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - *<sort-name>* എന്നത് `__predicate_due__`, `__predicate_created__` അല്ലെങ്കിൽ `__predicate_modified__` എന്നിവയിൽ ഒന്നാണ്. അവരോഹണ ക്രമത്തിന് പേരിന് മുമ്പിൽ `-` നൽകുക.",
+  "operator-sort": "ക്രമം",
+  "predicate-due": "അവസാനതീയതി",
+  "predicate-created": "സൃഷ്ടിച്ചത്",
+  "predicate-modified": "മാറ്റിയത്",
   "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - *<n>* ഓരോ പേജിലും കാണിക്കേണ്ട കാർഡുകളുടെ എണ്ണം പറയുന്ന ധനാത്മക പൂർണ്ണസംഖ്യയാണ്.",
   "operator-limit": "പരിധി",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - കാർഡ് നമ്പർ *<number>* ആയ കാർഡുകൾ",

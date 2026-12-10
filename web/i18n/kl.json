@@ -1,4 +1,9 @@
 {
+  "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - *<sort-name>* tassaavoq `__predicate_due__`, `__predicate_created__` imaluunniit `__predicate_modified__`. Tulleriiaarineq kinguariartortoq atorlugu tulleriiaariniaruit aqqata siornanut `-` iliguk.",
+  "operator-sort": "tulleriiaarineq",
+  "predicate-due": "killigititaq",
+  "predicate-created": "pilersitaq",
+  "predicate-modified": "allanngortitaq",
   "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - *<n>* kisitsisaavoq positiviusoq kortsit quppernermi ataasiakkaani takutinneqartussat amerlassusiannik nalunaarsuisoq.",
   "operator-limit": "killiliissut",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - kortsit normuat *<number>*-iusoq",

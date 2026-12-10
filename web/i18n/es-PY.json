@@ -1,4 +1,9 @@
 {
+  "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - donde *<sort-name>* puede ser `__predicate_due__`, `__predicate_created__` o `__predicate_modified__`.  Para ordenar descendentemente, coloca un `-` delante del tipo de orden.",
+  "operator-sort": "ordenar",
+  "predicate-due": "vencimiento",
+  "predicate-created": "creado",
+  "predicate-modified": "modificado",
   "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - donde *<n>* es un entero positivo que expresa el número de tarjetas que se mostrarán por página.",
   "operator-limit": "límite",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - tarjetas cuyo número de tarjeta es *<number>*",

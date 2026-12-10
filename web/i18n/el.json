@@ -1,4 +1,9 @@
 {
+  "globalSearch-instructions-operator-sort": "`__operator_sort__:<όνομα ταξινόμησης>` - όπου το *<όνομα ταξινόμησης>* είναι ένα από τα `__predicate_due__`, `__predicate_created__` ή `__predicate_modified__`.  Για φθίνουσα ταξινόμηση, βάλτε ένα `-` πριν από το όνομα.",
+  "operator-sort": "ταξινόμηση",
+  "predicate-due": "προθεσμία",
+  "predicate-created": "δημιουργήθηκε",
+  "predicate-modified": "τροποποιήθηκε",
   "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - όπου το *<n>* είναι θετικός ακέραιος που δηλώνει τον αριθμό των καρτών ανά σελίδα.",
   "operator-limit": "όριο",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - κάρτες με αριθμό κάρτας *<number>*",

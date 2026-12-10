@@ -1,4 +1,9 @@
 {
+  "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - *<sort-name>* ሓደ ካብ `__predicate_due__`, `__predicate_created__` ወይ `__predicate_modified__` እዩ። ብዝወርድ ቅደም ተኸተል፣ ኣብ ቅድሚ ስም ምስራዕ `-` ኣቐምጥ።",
+  "operator-sort": "ስርዓት",
+  "predicate-due": "ገደብ",
+  "predicate-created": "ተፈጢሩ",
+  "predicate-modified": "ተቐይሩ",
   "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - *<n>* ኣብ ነፍሲ ወከፍ ገጽ ዝረኣዩ ብዝሒ ካርድታት ዝገልጽ ኣወንታዊ ምሉእ ቁጽሪ እዩ።",
   "operator-limit": "ደረት",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - ቁጽሪ ካርደን *<number>* ዝኾነ ካርድታት",

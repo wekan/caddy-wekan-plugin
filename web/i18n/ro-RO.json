@@ -1,4 +1,9 @@
 {
+  "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` — unde *<sort-name>* este unul dintre `__predicate_due__`, `__predicate_created__` sau `__predicate_modified__`. Pentru sortare descrescătoare, puneți un `-` înaintea numelui de sortare.",
+  "operator-sort": "sortare",
+  "predicate-due": "termen",
+  "predicate-created": "creat",
+  "predicate-modified": "modificat",
   "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` — unde *<n>* este un număr întreg pozitiv care exprimă numărul de carduri afișate pe pagină.",
   "operator-limit": "limită",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - carduri al căror număr este *<number>*",

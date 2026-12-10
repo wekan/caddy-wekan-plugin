@@ -1,4 +1,9 @@
 {
+  "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - де *<sort-name>* є `__predicate_due__`, `__predicate_created__` або `__predicate_modified__`. Для сортування за спаданням поставте `-` перед назвою.",
+  "operator-sort": "сортувати",
+  "predicate-due": "до",
+  "predicate-created": "створено",
+  "predicate-modified": "змінено",
   "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - де *<n>* є додатним цілим числом карток на сторінці.",
   "operator-limit": "обмеження",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - картки, номер яких *<number>*",

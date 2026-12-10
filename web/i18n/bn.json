@@ -1,4 +1,9 @@
 {
+  "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - যেখানে *<sort-name>* হলো `__predicate_due__`, `__predicate_created__` বা `__predicate_modified__`। অবরোহী সাজানোর জন্য নামের আগে `-` দিন।",
+  "operator-sort": "সাজানো",
+  "predicate-due": "নির্ধারিত",
+  "predicate-created": "তৈরি",
+  "predicate-modified": "পরিবর্তিত",
   "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - যেখানে *<n>* প্রতি পাতায় দেখানো কার্ডের সংখ্যা বোঝানো ধনাত্মক পূর্ণসংখ্যা।",
   "operator-limit": "সীমা",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - যেসব কার্ডের কার্ড নম্বর *<number>*",

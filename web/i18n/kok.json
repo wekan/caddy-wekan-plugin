@@ -1,4 +1,9 @@
 {
+  "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - *<sort-name>* हें `__predicate_due__`, `__predicate_created__` वा `__predicate_modified__` हांतूंतलें एक. उतरत्या क्रमाखातीर क्रमवारी नांवा पयलीं `-` दवरात.",
+  "operator-sort": "क्रमवारी",
+  "predicate-due": "निमाणें",
+  "predicate-created": "तयार",
+  "predicate-modified": "बदलिल्लें",
   "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - *<n>* हो दरेक पानार दाखोवपाच्या कार्डांची संख्या सांगपी धन पूर्णांक.",
   "operator-limit": "मर्यादा",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - कार्ड क्रमांक *<number>* आशिल्लीं कार्डां",

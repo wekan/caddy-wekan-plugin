@@ -1,4 +1,9 @@
 {
+  "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - where *<sort-name>* awa one -na `__predicate_due__`, `__predicate_created__` jan ukax `__predicate_modified__`.  For a descending sort, place a `-` mana front -na the sort suti.",
+  "operator-sort": "wakichaña",
+  "predicate-due": "tukuyañ",
+  "predicate-created": "uñstayata",
+  "predicate-modified": "mayjt'ayata",
   "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - where *<n>* awa a positive integer expressing the jakhu -na tarjetanaka ukaru be displayed per page.",
   "operator-limit": "tupu",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - tarjetanaka whose tarjeta jakhu awa *<number>*",

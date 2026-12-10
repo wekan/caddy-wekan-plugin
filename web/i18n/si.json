@@ -1,4 +1,9 @@
 {
+  "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - මෙහි *<sort-name>* යනු `__predicate_due__`, `__predicate_created__` හෝ `__predicate_modified__` අතරින් එකකි. බැසයන අනුපිළිවෙළක් සඳහා අනුපිළිවෙළ නම ඉදිරියේ `-` යොදන්න.",
+  "operator-sort": "අනුපිළිවෙළ",
+  "predicate-due": "නියමිත",
+  "predicate-created": "නිර්මාණය",
+  "predicate-modified": "වෙනස්කළ",
   "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - මෙහි *<n>* යනු පිටුවකට පෙන්විය යුතු කාඩ්පත් ගණන දක්වන ධන පූර්ණ සංඛ්‍යාවකි.",
   "operator-limit": "සීමාව",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - කාඩ්පත් අංකය *<number>* වන කාඩ්පත්",

@@ -1,4 +1,9 @@
 {
+  "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - where *<sort-name>* is one of `__predicate_due__`, `__predicate_created__` or `__predicate_modified__`.  For a descending sort, place a `-` in front of the sort name.",
+  "operator-sort": "sort",
+  "predicate-due": "due",
+  "predicate-created": "created",
+  "predicate-modified": "modified",
   "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - where *<n>* is a positive integer expressing the number of cards to be displayed per page.",
   "operator-limit": "limit",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - cards whose card number is *<number>*",

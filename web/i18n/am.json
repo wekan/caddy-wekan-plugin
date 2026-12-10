@@ -1,4 +1,9 @@
 {
+  "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - *<sort-name>* ከ`__predicate_due__`፣ `__predicate_created__` ወይም `__predicate_modified__` አንዱ ሲሆን። በወራጅ ለመደርደር ከድርደራ ስሙ ፊት `-` ያስቀምጡ።",
+  "operator-sort": "ድርደራ",
+  "predicate-due": "ማለቂያ",
+  "predicate-created": "የተፈጠረ",
+  "predicate-modified": "የተሻሻለ",
   "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - *<n>* በእያንዳንዱ ገጽ የሚታዩትን ካርዶች ብዛት የሚገልጽ አዎንታዊ ኢንቲጀር ሲሆን።",
   "operator-limit": "ገደብ",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - የካርድ ቁጥራቸው *<number>* የሆኑ ካርዶች",

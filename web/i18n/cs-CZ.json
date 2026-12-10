@@ -1,4 +1,9 @@
 {
+  "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - kde *<sort-name>* je jedno z `__predicate_due__`, `__predicate_created__` nebo `__predicate_modified__`.  Pro sestupné řazení zadejte před název `-`.",
+  "operator-sort": "třídění",
+  "predicate-due": "do",
+  "predicate-created": "vytvořeno",
+  "predicate-modified": "modifikováno",
   "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - kde *<n>* je kladné celé číslo vyjadřující počet karet zobrazených na jedné stránce.",
   "operator-limit": "omezení",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - karty, jejichž číslo karty je *<number>*",

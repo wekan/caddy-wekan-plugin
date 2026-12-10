@@ -1,4 +1,9 @@
 {
+  "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - addò *<sort-name>* è uno d''e `__predicate_due__`, `__predicate_created__` o sinnò `__predicate_modified__`.  Pe n'ordene discendente, aggiunge un `-` davanti ô nomme.",
+  "operator-sort": "ordina",
+  "predicate-due": "scadenza",
+  "predicate-created": "creato",
+  "predicate-modified": "cagnato",
   "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - addò *<n>* è nu nummero intero positivo che esprime 'o nummero d' 'e carte da visualizzare pe paggena.",
   "operator-limit": "limite",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - carte 'o cui nummero è *<number>*",

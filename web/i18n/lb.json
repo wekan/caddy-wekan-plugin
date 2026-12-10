@@ -1,4 +1,9 @@
 {
+  "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` – wou *<sort-name>* eent vun `__predicate_due__`, `__predicate_created__` oder `__predicate_modified__` ass.  Fir ofsteigend ze sortéieren, setzt en `-` virum Numm vun der Sortéierung.",
+  "operator-sort": "sortieren",
+  "predicate-due": "Fällig",
+  "predicate-created": "erstallt",
+  "predicate-modified": "geännert",
   "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` – wo *<n>* eng positive Ganzzahl ass, déi déi Anzahl Kaarten pro Seite darstellt.",
   "operator-limit": "Begrenzung",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` – Kaarten mat den Kartennummer *<number>*",

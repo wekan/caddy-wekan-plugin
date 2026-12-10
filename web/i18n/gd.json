@@ -1,4 +1,9 @@
 {
+  "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - far a bheil *<sort-name>* mar aon de `__predicate_due__`, `__predicate_created__` no `__predicate_modified__`. Airson seòrsachadh teàrnaidh, cuir `-` ro ainm an t-seòrsachaidh.",
+  "operator-sort": "seòrsachadh",
+  "predicate-due": "ri phàigheadh",
+  "predicate-created": "cruthaichte",
+  "predicate-modified": "atharraichte",
   "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - far a bheil *<n>* na shlàn-àireamh dheimhinneach airson àireamh nan cairtean gach duilleag.",
   "operator-limit": "crìoch",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - cairtean aig a bheil àireamh na cairt *<number>*",

@@ -1,4 +1,9 @@
 {
+  "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - *<sort-name>* binon bal se `__predicate_due__`, `__predicate_created__` u `__predicate_modified__`. Pro sotam de gretikum lü smalikum, pladolös `-` fo nem sotama.",
+  "operator-sort": "ordön",
+  "predicate-due": "termadat",
+  "predicate-created": "pejafon",
+  "predicate-modified": "pevotükon",
   "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - *<n>* binon valodanum positik, kel lonon mödoti kadas pojonöl pro pad alik.",
   "operator-limit": "mied",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - kads kels labons numi kadik *<number>*",

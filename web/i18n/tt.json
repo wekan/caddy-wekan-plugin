@@ -1,4 +1,9 @@
 {
+  "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - монда *<sort-name>* түбәндәгеләрнең берсе: `__predicate_due__`, `__predicate_created__` яки `__predicate_modified__`. Кимү тәртибендә тезү өчен тәртип исеменең алдына `-` куегыз.",
+  "operator-sort": "тәртип",
+  "predicate-due": "вакыт",
+  "predicate-created": "төзелгән",
+  "predicate-modified": "үзгәртелгән",
   "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - монда *<n>* һәр биттә күрсәтелә торган карточкалар санын белдерүче уңай бөтен сан.",
   "operator-limit": "чик",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` — карточка номеры *<number>* булган карточкалар",

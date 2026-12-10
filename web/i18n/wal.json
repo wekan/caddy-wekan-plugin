@@ -1,4 +1,9 @@
 {
+  "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - *<sort-name>* hayssatuppe issuwaa: `__predicate_due__`, `__predicate_created__` woykko `__predicate_modified__`. Gitaappe guuxxaakko maaranaw, maaraa sunttaa sinttan `-` wotta.",
+  "operator-sort": "maaraa",
+  "predicate-due": "wurssiyo",
+  "predicate-created": "medhettida",
+  "predicate-modified": "laamettida",
   "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - *<n>* issi sinttan bessettana koshshiya kaardiyaata qoodaa erissiya loo'o kumetta qoodaa.",
   "operator-limit": "dorttaa",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - kaardiyaa payduwaa *<number>* gidiya kaardiyata",

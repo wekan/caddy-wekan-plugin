@@ -1,4 +1,9 @@
 {
+  "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - jossa *<sort-name>* on yksi näistä: `__predicate_due__`, `__predicate_created__` tai `__predicate_modified__`.  Laskevaa järjestä varten voit laittaa `-` lajiteltavan nimen eteen.",
+  "operator-sort": "lajittele",
+  "predicate-due": "erääntyy",
+  "predicate-created": "luotu",
+  "predicate-modified": "muokattu",
   "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - jossa *<n>* on positiivinen kokonaisluku, joka ilmaisee näytettävien korttien määrän sivua kohden.",
   "operator-limit": "raja",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - kortit joiden kortin numero on *<number>*",

@@ -1,4 +1,9 @@
 {
+  "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - ing ngendi *<sort-name>* salah siji saka `__predicate_due__`, `__predicate_created__` utawa `__predicate_modified__`. Kanggo urutan mudhun, lebokake `-` ing ngarep jeneng urutan.",
+  "operator-sort": "urutan",
+  "predicate-due": "tenggat-wektu",
+  "predicate-created": "wis-digawe",
+  "predicate-modified": "wis-diowahi",
   "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - ing ngendi *<n>* yaiku wilangan wutuh positif kanggo cacah kertu sing ditampilake saben kaca.",
   "operator-limit": "wates",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - kertu sing nomer kertuné *<number>*",

@@ -1,4 +1,9 @@
 {
+  "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - campa *<sort-name>* cah ce itech `__predicate_due__`, `__predicate_created__` noso `__predicate_modified__`. Inic tictecpanas temoc, xiclalili `-` iixpan tlatecpanaliztocayotl.",
+  "operator-sort": "tlatecpanaliztli",
+  "predicate-due": "tlamiliztli",
+  "predicate-created": "tlachihualoc",
+  "predicate-modified": "patlaloc",
   "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - campa *<n>* cah ce positivo tlapoualli tlen quimati amatlapaltin tlapoualli tlanextililo ipan sesen amatl.",
   "operator-limit": "nepantlaliztli",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - amatlapaltin yej inamatlapal tlapohualiz ca *<number>*",

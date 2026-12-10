@@ -1,4 +1,9 @@
 {
+  "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - *<sort-name>* ha'e peteĩ `__predicate_due__`, `__predicate_created__` térã `__predicate_modified__` apytégui. Ñemohenda oguejývape g̃uarã, emoĩ `-` ñemohenda réra renondépe.",
+  "operator-sort": "ñemohenda",
+  "predicate-due": "paha",
+  "predicate-created": "ojejapóva",
+  "predicate-modified": "oñemoambuéva",
   "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - *<n>* ha'e papapy oku'éva ha iporãva omombe'úva mboy kuatia'ípa ojehechaukáta peteĩteĩ kuatiaroguépe.",
   "operator-limit": "jokoha",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - kuatia'i ipapapy ha'éva *<number>*",

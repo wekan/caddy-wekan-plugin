@@ -1,4 +1,9 @@
 {
+  "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - onde *<sort-name>* ye ún de `__predicate_due__`, `__predicate_created__` o `__predicate_modified__`. Pa ordenar de manera descendente, pon un `-` enantes del nome de la ordenación.",
+  "operator-sort": "ordenar",
+  "predicate-due": "vencimiento",
+  "predicate-created": "creado",
+  "predicate-modified": "modificado",
   "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - onde *<n>* ye un númberu enteru positivu que indica cuántes tarxetes se van mostrar por páxina.",
   "operator-limit": "límite",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - tarxetes col númberu de tarxeta *<number>*",

@@ -1,4 +1,9 @@
 {
+  "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - ಇಲ್ಲಿ *<sort-name>* ಎಂಬುದು `__predicate_due__`, `__predicate_created__` ಅಥವಾ `__predicate_modified__` ಗಳಲ್ಲಿ ಒಂದಾಗಿದೆ. ಅವರೋಹಣ ವಿಂಗಡಣೆಗೆ ವಿಂಗಡಣೆ ಹೆಸರಿನ ಮುಂದೆ `-` ಇರಿಸಿ.",
+  "operator-sort": "ವಿಂಗಡಣೆ",
+  "predicate-due": "ಕೊನೆಯ ದಿನಾಂಕ",
+  "predicate-created": "ರಚಿಸಿದ",
+  "predicate-modified": "ಮಾರ್ಪಡಿಸಿದ",
   "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - ಇಲ್ಲಿ *<n>* ಪ್ರತಿ ಪುಟದಲ್ಲಿ ತೋರಿಸಬೇಕಾದ ಕಾರ್ಡ್‌ಗಳ ಸಂಖ್ಯೆಯನ್ನು ಸೂಚಿಸುವ ಧನಾತ್ಮಕ ಪೂರ್ಣಾಂಕವಾಗಿದೆ.",
   "operator-limit": "ಮಿತಿ",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - ಕಾರ್ಡ್ ಸಂಖ್ಯೆ *<number>* ಆಗಿರುವ ಕಾರ್ಡ್‌ಗಳು",

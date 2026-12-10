@@ -1,4 +1,9 @@
 {
+  "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - har *<sort-name>* er eitt av `__predicate_due__`, `__predicate_created__` ella `__predicate_modified__`. Set eitt `-` framman fyri raðingarheitið fyri lækkandi raðing.",
+  "operator-sort": "raða",
+  "predicate-due": "freist",
+  "predicate-created": "stovnað",
+  "predicate-modified": "broytt",
   "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - har *<n>* er eitt positivt heiltal, sum sigur, hvussu nógv kort skulu vísast á hvørjari síðu.",
   "operator-limit": "mark",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - kort, hvørs kortnummar er *<number>*",

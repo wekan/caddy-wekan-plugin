@@ -1,4 +1,9 @@
 {
+  "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - ​​lle mae *<sort-name>* yn un o `__predicate_due__`, `__predicate_created__` neu `__predicate_modified__`.  Ar gyfer math disgynnol, rhowch `-` o flaen yr enw didoli.",
+  "operator-sort": "didoli",
+  "predicate-due": "dyledus",
+  "predicate-created": "creu",
+  "predicate-modified": "addasedig",
   "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - ​​lle mae *<n>* yn gyfanrif positif yn mynegi nifer y cardiau i'w harddangos ar bob tudalen.",
   "operator-limit": "terfyn",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - cardiau a'u rhif cerdyn yn *<number>*",

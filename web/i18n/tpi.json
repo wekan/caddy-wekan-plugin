@@ -1,4 +1,9 @@
 {
+  "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - *<sort-name>* em wanpela bilong `__predicate_due__`, `__predicate_created__` o `__predicate_modified__`. Bilong oda i go daun, putim `-` long fran bilong nem bilong oda.",
+  "operator-sort": "Stretim",
+  "predicate-due": "diu",
+  "predicate-created": "Wokim pinis",
+  "predicate-modified": "senisim",
   "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - *<n>* em namba i no gat hap na i bikpela moa long 0, i makim hamas kat bilong soim long wan wan pes.",
   "operator-limit": "maksimum",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - ol kat i gat namba *<number>*",

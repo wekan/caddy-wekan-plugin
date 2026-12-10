@@ -1,4 +1,9 @@
 {
+  "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - áit a bhfuil *<sort-name>* ar cheann de `__predicate_due__`, `__predicate_created__` nó `__predicate_modified__`. Le sórtáil íslitheach a dhéanamh, cuir `-` roimh ainm na sórtála.",
+  "operator-sort": "sórtáil",
+  "predicate-due": "dlite",
+  "predicate-created": "cruthaithe",
+  "predicate-modified": "athraithe",
   "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - áit a bhfuil *<n>* ina shlánuimhir dheimhneach a léiríonn líon na gcártaí atá le taispeáint ar gach leathanach.",
   "operator-limit": "teorainn",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - cártaí arb é *<number>* uimhir an chárta",

@@ -1,4 +1,9 @@
 {
+  "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` — *<sort-name>* ҡиммәте `__predicate_due__`, `__predicate_created__` йәки `__predicate_modified__` ҡиммәттәренең береһе. Кәмеү тәртибендә теҙеү өсөн исем алдына `-` ҡуйығыҙ.",
+  "operator-sort": "теҙеү",
+  "predicate-due": "тамамлау",
+  "predicate-created": "булдырылған",
+  "predicate-modified": "үҙгәртелгән",
   "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` — *<n>* һәр биттә күрһәтеләсәк карточкалар һанын белдергән ыңғай бөтөн һан.",
   "operator-limit": "сик",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` — карточка һаны *<number>* булған карточкалар",

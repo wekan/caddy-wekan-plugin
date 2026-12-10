@@ -1,4 +1,9 @@
 {
+  "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` — каде што *<sort-name>* е едно од `__predicate_due__`, `__predicate_created__` или `__predicate_modified__`. За опаѓачко подредување, ставете `-` пред името на подредувањето.",
+  "operator-sort": "подреди",
+  "predicate-due": "срок",
+  "predicate-created": "создадено",
+  "predicate-modified": "изменио",
   "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` — каде што *<n>* е позитивен цел број што го одредува бројот на карти прикажани по страница.",
   "operator-limit": "ограничење",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - картички чиј број е *<number>*",

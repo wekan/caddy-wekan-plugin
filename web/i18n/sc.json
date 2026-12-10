@@ -1,4 +1,9 @@
 {
+  "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - in ue *<sort-name>* est unu de `__predicate_due__`, `__predicate_created__` o `__predicate_modified__`.  Pro un'òrdine decrescente, pone unu `-` in antis de su nùmene.",
+  "operator-sort": "òrdina",
+  "predicate-due": "iscadèntzia",
+  "predicate-created": "creadu",
+  "predicate-modified": "modificadu",
   "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - in ue *<n>* est unu nùmeru intreu positivu chi indicat su nùmeru de cartas de mustrare pro pàgina.",
   "operator-limit": "lìmite",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - cartas chi tenent su nùmeru *<number>*",

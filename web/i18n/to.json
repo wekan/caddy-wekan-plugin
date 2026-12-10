@@ -1,4 +1,9 @@
 {
+  "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - ʻa ia ko e *<sort-name>* ko e taha ʻo e `__predicate_due__`, `__predicate_created__` pe `__predicate_modified__`.  Ki ha fakahokohoko fakasiʻisiʻi, tuku ha `-` ʻi muʻa ʻi he hingoa fakahokohoko.",
+  "operator-sort": "hokohoko",
+  "predicate-due": "ngataanga",
+  "predicate-created": "fakatupu",
+  "predicate-modified": "liliu",
   "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - ʻa ia ko e *<n>* ko ha fika kakato lahi ange ʻi he noa ʻoku fakahā ai ʻa e fika ʻo e ngaahi kaati ke fakahā ʻi he peesi taki taha.",
   "operator-limit": "ngata",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - ngaahi kaati ʻoku ko hono fika kaati ko e *<number>*",

@@ -1,4 +1,9 @@
 {
+  "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - fejn *<sort-name>* huwa wieħed minn `__predicate_due__`, `__predicate_created__` jew `__predicate_modified__`. Għal ordni dixxendenti, poġġi `-` quddiem l-isem tal-ordni.",
+  "operator-sort": "ordna",
+  "predicate-due": "skadenza",
+  "predicate-created": "ħoloq",
+  "predicate-modified": "modifikat",
   "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - fejn *<n>* huwa numru sħiħ pożittiv li jindika kemm karti jintwerew f’kull paġna.",
   "operator-limit": "limitu",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - karti li n-numru tal-karta tagħhom huwa *<number>*",

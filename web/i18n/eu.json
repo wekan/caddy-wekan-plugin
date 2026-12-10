@@ -1,4 +1,9 @@
 {
+  "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - non *<sort-name>* hauetako bat den: `__predicate_due__`, `__predicate_created__` edo `__predicate_modified__`.  Beheranzko ordenarako, jarri `-` ordena-izenaren aurrean.",
+  "operator-sort": "ordenatu",
+  "predicate-due": "epemuga",
+  "predicate-created": "sortua",
+  "predicate-modified": "aldatua",
   "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - non *<n>* orriko erakutsi beharreko txartel kopurua adierazten duen zenbaki oso positiboa den.",
   "operator-limit": "muga",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - txartel-zenbakia *<number>* duten txartelak",

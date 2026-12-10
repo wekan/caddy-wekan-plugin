@@ -1,4 +1,9 @@
 {
+  "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - kung saan *<sort-name>* ay one of `__predicate_due__`, `__predicate_created__` o `__predicate_modified__`.  Para sa a descending ayusin, place a `-` sa front of the ayusin pangalan.",
+  "operator-sort": "ayusin",
+  "predicate-due": "takda",
+  "predicate-created": "ginawa",
+  "predicate-modified": "binago",
   "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - kung saan *<n>* ay a positive integer expressing the bilang of kards sa maging displayed per pahina.",
   "operator-limit": "limitasyon",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - kards whose kard bilang ay *<number>*",

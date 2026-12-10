@@ -1,4 +1,9 @@
 {
+  "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - *<sort-name>* kanneen `__predicate_due__`, `__predicate_created__` yookaan `__predicate_modified__` keessaa tokko. Tartiiba gadi bu'uuf `-` maqaa tartiibaa dura kaa'i.",
+  "operator-sort": "tartiiba",
+  "predicate-due": "xumura",
+  "predicate-created": "uumame",
+  "predicate-modified": "jijjiirame",
   "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - bakka *<n>* lakkoofsa guutuu poozatiivii ta’ee baay’ina kaardiiwwan fuula tokko irratti agarsiifaman ibsutti.",
   "operator-limit": "daangaa",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - kaardiiwwan lakkoofsi kaardii isaanii *<number>* ta’e",

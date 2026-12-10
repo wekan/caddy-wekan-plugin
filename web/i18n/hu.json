@@ -1,4 +1,9 @@
 {
+  "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - ahol *<sort-name>* az alábbiak egyike: `__predicate_due__`, `__predicate_created__` vagy `__predicate_modified__`.  Csökkenő rendezéshez tegyél `-` jelet a rendezés neve elé.",
+  "operator-sort": "rendezés",
+  "predicate-due": "határidős",
+  "predicate-created": "létrehozva",
+  "predicate-modified": "módosítva",
   "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - ahol *<n>* egy pozitív egész szám, amely az oldalanként megjelenítendő kártyák számát fejezi ki.",
   "operator-limit": "határérték",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - kártyák, amelyek kártyaszáma *<number>*",

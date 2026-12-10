@@ -1,4 +1,9 @@
 {
+  "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - мында *<sort-name>* `__predicate_due__`, `__predicate_created__` же `__predicate_modified__` маанилеринин бири. Кемүү тартиби үчүн ирет аталышынын алдына `-` коюңуз.",
+  "operator-sort": "ирет",
+  "predicate-due": "мөөнөт",
+  "predicate-created": "түзүлгөн",
+  "predicate-modified": "өзгөртүлгөн",
   "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - мында *<n>* ар бир баракта көрсөтүлө турган карточкалардын санын билдирген оң бүтүн сан.",
   "operator-limit": "чек",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - карточка номери *<number>* болгон карточкалар",

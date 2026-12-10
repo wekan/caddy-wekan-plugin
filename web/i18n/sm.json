@@ -1,4 +1,9 @@
 {
+  "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - o le *<sort-name>* o se tasi o `__predicate_due__`, `__predicate_created__` po o `__predicate_modified__`. Mo se faavasegaga e alu ifo, tuu le `-` i luma o le igoa o le faavasegaga.",
+  "operator-sort": "faavasega",
+  "predicate-due": "e tatau ai",
+  "predicate-created": "na faia",
+  "predicate-modified": "na suia",
   "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - o le *<n>* o se numera atoa lelei e faailoa ai le aofaiga o pepa e faaali i itulau taitasi.",
   "operator-limit": "tapulaa",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - pepa e tutusa le numera o le pepa ma le *<number>*",

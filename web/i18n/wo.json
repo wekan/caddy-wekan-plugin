@@ -1,4 +1,9 @@
 {
+  "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - *<sort-name>* dafay doon `__predicate_due__`, `__predicate_created__` walla `__predicate_modified__`. Ngir toftale bu wàññiku, teg `-` ci kanamu turu toftale bi.",
+  "operator-sort": "tann",
+  "predicate-due": "bis bi ñu war a jeexal",
+  "predicate-created": "sos",
+  "predicate-modified": "mu nekk",
   "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - *<n>* mooy lim bu mat te ëpp 0, di limu karta yi ñuy wone ci xët wu nekk.",
   "operator-limit": "dig yi",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - karta yi nimero bi di *<number>*",

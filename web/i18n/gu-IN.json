@@ -1,4 +1,9 @@
 {
+  "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - ​​જ્યાં *<sort-name>* `__predicate_due__`, `__predicate_created__` અથવા `__predicate_modified__`માંથી એક છે.  ઉતરતા સૉર્ટ માટે, સૉર્ટ નામની આગળ `-` મૂકો.",
+  "operator-sort": "સૉર્ટ કરો",
+  "predicate-due": "બાકી",
+  "predicate-created": "બનાવ્યું",
+  "predicate-modified": "સંશોધિત",
   "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - ​​જ્યાં *<n>* એ એક સકારાત્મક પૂર્ણાંક છે જે પ્રતિ પૃષ્ઠ પ્રદર્શિત કરવા માટે કાર્ડની સંખ્યા દર્શાવે છે.",
   "operator-limit": "મર્યાદા",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - જે કાર્ડનો ક્રમાંક *<number>* છે તે કાર્ડ",

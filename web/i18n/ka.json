@@ -1,4 +1,9 @@
 {
+  "globalSearch-instructions-operator-sort": "`__operator_sort__:<დალაგების-სახელი>` - სადაც *<დალაგების-სახელი>* არის ერთ-ერთი: `__predicate_due__`, `__predicate_created__` ან `__predicate_modified__`. კლებადი დალაგებისთვის დასვით `-` სახელის წინ.",
+  "operator-sort": "დალაგება",
+  "predicate-due": "ვადა",
+  "predicate-created": "შექმნილი",
+  "predicate-modified": "შეცვლილი",
   "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - სადაც *<n>* არის დადებითი მთელი რიცხვი, გვერდზე საჩვენებელი ბარათების რაოდენობა.",
   "operator-limit": "ლიმიტი",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - ბარათები, რომელთა ნომერია *<number>*",

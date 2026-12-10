@@ -1,4 +1,9 @@
 {
+  "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - дзе *<sort-name>* адзін з `__predicate_due__`, `__predicate_created__` або `__predicate_modified__`. Для сартавання па змяншэнні размясціце `-` перад назвай сартавання.",
+  "operator-sort": "сартаванне",
+  "predicate-due": "тэрмін",
+  "predicate-created": "створана",
+  "predicate-modified": "зменена",
   "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - дзе *<n>* дадатны цэлы лік, які выражае колькасць картак для адлюстравання на старонцы.",
   "operator-limit": "ліміт",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - карткі, нумар якіх *<number>*",

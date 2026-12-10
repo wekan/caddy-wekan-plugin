@@ -1,4 +1,9 @@
 {
+  "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - کە *<sort-name>* یەکێکە لە `__predicate_due__`، `__predicate_created__` یان `__predicate_modified__`. بۆ ڕیزکردنی پێچەوانە، `-` لە پێش ناوی ڕیزکردن دابنێ.",
+  "operator-sort": "ڕیزکردن",
+  "predicate-due": "کۆتایی",
+  "predicate-created": "دروستکراو",
+  "predicate-modified": "دەستکاریکراو",
   "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - کە *<n>* ژمارەیەکی تەواوی ئەرێنییە و ژمارەی کارتەکانی پیشاندراو لە هەر پەڕەیەک دەردەبڕێت.",
   "operator-limit": "سنوور",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - ئەو کارتانەی ژمارەی کارتەکەیان *<number>*ە",

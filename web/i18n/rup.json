@@ -1,4 +1,9 @@
 {
+  "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - iu *<sort-name>* easti un di `__predicate_due__`, `__predicate_created__` icã `__predicate_modified__`. Ti arãndari descendentã, puni un `-` ninti a numãljei di arãndari.",
+  "operator-sort": "ordina",
+  "predicate-due": "scadenza",
+  "predicate-created": "creato",
+  "predicate-modified": "alãxit",
   "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - iu *<n>* easti un numir întreg pozitiv tsi aratã numirlu di cãrtsã ti afishari pi paginã.",
   "operator-limit": "limite",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - carduri al cãror numãr este *<number>*",

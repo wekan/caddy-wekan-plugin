@@ -1,4 +1,9 @@
 {
+  "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - *<sort-name>* ካብ `__predicate_due__`፣ `__predicate_created__` ወይ `__predicate_modified__` ሓደ እዩ። ንዝወርድ ስርዓት ኣብ ቅድሚ ስሜት ስርዓት `-` ኣቐምጥ።",
+  "operator-sort": "ስርዓም",
+  "predicate-due": "መወዳእታ",
+  "predicate-created": "ዝተፈጥረ",
+  "predicate-modified": "ዝተቐየረ",
   "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - *<n>* ኣብ ነፍሲ ወከፍ ገጽ ዝርኣያ ወረቀት ካርዳት ብዝሒ ዝገልጽ ኣወንታዊ ምሉእ ቍጽሪ እዩ።",
   "operator-limit": "ወሰን",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - ቍጽሪ ካርደን *<number>* ዝኾነ ወረቀት ካርዳት",

@@ -1,4 +1,9 @@
 {
+  "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - *<sort-name>* бу суолталар биирдэстэрэ: `__predicate_due__`, `__predicate_created__` эбэтэр `__predicate_modified__`. Хойутааҥыттан инники наардыырга наардааһын аатын иннигэр `-` туруор.",
+  "operator-sort": "наардааһын",
+  "predicate-due": "бүтэрэр болдьох",
+  "predicate-created": "оҥоһуллубут",
+  "predicate-modified": "уларытыллыбыт",
   "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - *<n>* сирэй аайы көрдөрүллэр карточка ахсаанын ыйар улахан нолуок бүтүн нүөмэр.",
   "operator-limit": "хааччах",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - карточка нүөмэрэ *<number>* буолар карточкалар",

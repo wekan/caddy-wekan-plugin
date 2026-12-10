@@ -1,4 +1,9 @@
 {
+  "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - induve *<sort-name>* hè unu di `__predicate_due__`, `__predicate_created__` o `__predicate_modified__`. Per un urdinamentu discendente, mettite un `-` davanti à u nome di l’urdinamentu.",
+  "operator-sort": "urdinà",
+  "predicate-due": "scadenza",
+  "predicate-created": "creatu",
+  "predicate-modified": "mudificatu",
   "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - induve *<n>* hè un numeru interu pusitivu chì indica u numeru di carte da mustrà per pagina.",
   "operator-limit": "limite",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - carte chì anu u numeru di carta *<number>*",

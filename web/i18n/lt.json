@@ -1,4 +1,9 @@
 {
+  "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` – kur *<sort-name>* yra vienas iš `__predicate_due__`, `__predicate_created__` arba `__predicate_modified__`.  Jei norite rūšiuoti mažėjančia tvarka, prieš rūšiavimo pavadinimą įrašykite `-`.",
+  "operator-sort": "rūšiuoti",
+  "predicate-due": "dėl",
+  "predicate-created": "sukurtas",
+  "predicate-modified": "modifikuotas",
   "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` – kur *<n>* yra teigiamas sveikasis skaičius, išreiškiantis kortelių, kurios turi būti rodomos puslapyje, skaičių.",
   "operator-limit": "riba",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - kortelės, kurių kortelės numeris yra *<number>*",

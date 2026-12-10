@@ -1,4 +1,9 @@
 {
+  "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - *<sort-name>* om üks neciš: `__predicate_due__`, `__predicate_created__` libo `__predicate_modified__`. Vastkarižen järgendusen täht pane `-` nimen edele.",
+  "operator-sort": "järgenduz",
+  "predicate-due": "märaig",
+  "predicate-created": "tehtud",
+  "predicate-modified": "vajehtadud",
   "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - *<n>* om kogonaine lugu, mi om suremb 0: kartoiden lugumär joga lehtpolel.",
   "operator-limit": "ülimär",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - kartad, miččiden kartan nomer om *<number>*",

@@ -1,4 +1,9 @@
 {
+  "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - जतय *<sort-name>* `__predicate_due__`, `__predicate_created__` वा `__predicate_modified__` मे सँ एक अछि। उतरैत क्रम लेल क्रम नामक आगाँ `-` राखू।",
+  "operator-sort": "क्रम",
+  "predicate-due": "नियत",
+  "predicate-created": "बनल",
+  "predicate-modified": "बदलल",
   "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - जतय *<n>* प्रत्येक पृष्ठ पर देखाओल कार्डक संख्या बतबैत धनात्मक पूर्णांक अछि।",
   "operator-limit": "सीमा",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - ओ कार्ड जकर कार्ड संख्या *<number>* अछि",

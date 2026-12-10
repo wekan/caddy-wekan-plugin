@@ -1,4 +1,9 @@
 {
+  "globalSearch-instructions-operator-sort": "`__operator_sort__:<ชื่อการเรียง>` - โดยที่ *<ชื่อการเรียง>* เป็นอย่างใดอย่างหนึ่งต่อไปนี้: `__predicate_due__`, `__predicate_created__` หรือ `__predicate_modified__`  หากต้องการเรียงจากมากไปน้อย ให้ใส่ `-` ไว้หน้าชื่อการเรียง",
+  "operator-sort": "เรียง",
+  "predicate-due": "ครบกำหนด",
+  "predicate-created": "สร้าง",
+  "predicate-modified": "แก้ไข",
   "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - โดยที่ *<n>* เป็นจำนวนเต็มบวกที่ระบุจำนวนการ์ดที่จะแสดงต่อหนึ่งหน้า",
   "operator-limit": "จำกัด",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - การ์ดที่มีหมายเลขการ์ดเป็น *<number>*",

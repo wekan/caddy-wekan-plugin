@@ -1,4 +1,9 @@
 {
+  "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - nyang *<sort-name>* saboh nibak `__predicate_due__`, `__predicate_created__` atawa `__predicate_modified__`. Keu susun meunuron, peuduek `-` di keue nama susun.",
+  "operator-sort": "susun",
+  "predicate-due": "akhé",
+  "predicate-created": "geupeugot",
+  "predicate-modified": "geuubah",
   "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - nyang *<n>* angka bulat positif nyang peunyata jumlah kad nyang geupeudeuh tiep halaman.",
   "operator-limit": "bataih",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - kad nyang lumboi kad jih *<number>*",

@@ -1,4 +1,9 @@
 {
+  "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - raad ta *<sort-name>* unnane jeh `__predicate_due__`, `__predicate_created__` ny `__predicate_modified__`. Son reaghey sheese, cur `-` roish ennym y reaghey.",
+  "operator-sort": "reaghey",
+  "predicate-due": "cooie",
+  "predicate-created": "crooit",
+  "predicate-modified": "caghlaait",
   "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - raad ta *<n>* slane-earroo mie ta soilshaghey earroo ny kaartyn dy ve taishbynit er dagh duillag.",
   "operator-limit": "eallagh",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - kaartyn ta'n earroo kaart oc *<number>*",

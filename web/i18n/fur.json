@@ -1,4 +1,9 @@
 {
+  "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - dove *<sort-name>* è uno dai `__predicate_due__`, `__predicate_created__` oppure `__predicate_modified__`.  Per un ordine discendente, zonte un `-` davanti al nome.",
+  "operator-sort": "ordene",
+  "predicate-due": "scjadince",
+  "predicate-created": "creeto",
+  "predicate-modified": "modificheto",
   "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - dove *<n>* è un numero intero positivo che esprime il numero des cjartis da visualizzare par pagina.",
   "operator-limit": "limit",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - cjartis il cui numero è *<number>*",

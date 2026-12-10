@@ -1,4 +1,9 @@
 {
+  "globalSearch-instructions-operator-sort": "`__operator_sort__:<nom-ordenació>` - on *<nom-ordenació>* és un de `__predicate_due__`, `__predicate_created__` o `__predicate_modified__`. Per a una ordenació descendent, col·loqueu un `-` davant del nom de l'ordenació.",
+  "operator-sort": "ordenar",
+  "predicate-due": "degut",
+  "predicate-created": "creat",
+  "predicate-modified": "modificat",
   "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - on *<n>* és un nombre enter positiu que expressa el nombre de fitxes que es mostraran per pàgina.",
   "operator-limit": "límit",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - targetes amb el número de targeta *<number>*",

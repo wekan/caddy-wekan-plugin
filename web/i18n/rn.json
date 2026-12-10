@@ -1,4 +1,9 @@
 {
+  "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - aho *<sort-name>* ari kimwe muri `__predicate_due__`, `__predicate_created__` canke `__predicate_modified__`. Kugira utunganye uva hejuru umanuka, shira `-` imbere y'izina ry'itunganywa.",
+  "operator-sort": "gutunganya",
+  "predicate-due": "igihe ntarengwa",
+  "predicate-created": "vyaremwe",
+  "predicate-modified": "vyahinduwe",
   "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - aho *<n>* ari igitigiri cuzuye kirenga zero cerekana amakarata yerekanwa ku rupapuro rumwe.",
   "operator-limit": "urugero",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - amakarata afise inomero y'ikarata *<number>*",

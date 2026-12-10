@@ -1,4 +1,9 @@
 {
+  "globalSearch-instructions-operator-sort": "`__operator_sort__:<правило>` - где је *<правило>* једно од `__predicate_due__`, `__predicate_created__` или `__predicate_modified__`.  За опадајући редослед уметните минус `-` испред правила.",
+  "operator-sort": "редослед",
+  "predicate-due": "рок",
+  "predicate-created": "завео",
+  "predicate-modified": "изменио",
   "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - позитиван цео број *<n>* представља број картица које се приказују по страни.",
   "operator-limit": "ограничење",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - картице чији је број *<number>*",

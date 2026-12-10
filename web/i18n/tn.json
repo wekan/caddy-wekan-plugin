@@ -1,4 +1,9 @@
 {
+  "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - kwa *<sort-name>* ke nngwe ya `__predicate_due__`, `__predicate_created__` kgotsa `__predicate_modified__`. Go e descending rulaganya, place e `-` mo front ya rulaganya leina.",
+  "operator-sort": "rulaganya",
+  "predicate-due": "bofelo",
+  "predicate-created": "e dirilwe",
+  "predicate-modified": "e fetotswe",
   "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - kwa *<n>* ke e e siameng integer expressing palo ya dikarata go nna displayed ka nngwe tsebe.",
   "operator-limit": "tekanyetso",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - dikarata whose karata palo ke *<number>*",

@@ -1,4 +1,9 @@
 {
+  "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - burada *<sort-name>* şunlardan biridir: `__predicate_due__`, `__predicate_created__` veya `__predicate_modified__`.  Azalan sıralama için sıralama adının önüne bir `-` koyun.",
+  "operator-sort": "sırala",
+  "predicate-due": "vade",
+  "predicate-created": "oluşturuldu",
+  "predicate-modified": "değiştirildi",
   "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - burada *<n>* sayfa başına gösterilecek kart sayısını ifade eden pozitif bir tam sayıdır.",
   "operator-limit": "sınır",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - kart numarası *<number>* olan kartlar",

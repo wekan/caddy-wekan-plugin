@@ -1,4 +1,9 @@
 {
+  "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - ko te *<sort-name>* tētahi o `__predicate_due__`, `__predicate_created__`, `__predicate_modified__` rānei. Mō te kōmaka heke, hoatu he `-` ki mua o te ingoa kōmaka.",
+  "operator-sort": "kōmaka",
+  "predicate-due": "tika",
+  "predicate-created": "waihanga",
+  "predicate-modified": "whakarerekē",
   "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - ko te *<n>* he tau tōpū tōrunga e whakaatu ana i te maha o ngā kāri ki ia whārangi.",
   "operator-limit": "tepe",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - ngā kāri he *<number>* tō rātou tau kāri",
