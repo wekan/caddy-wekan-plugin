@@ -1627,7 +1627,9 @@
                 tbody
                   each row in .Time.Report.byCard
                     tr
-                      td {{.Title}}{{if .IsOvertime}} ({{t $.L "overtime"}}){{end}}
+                      td
+                        .time-view-card-title {{viewer .Title $.TextPolicy}}
+                        | {{if .IsOvertime}} ({{t $.L "overtime"}}){{end}}
                       td {{.Hours}}
           section.stats-view-section.time-adjustments
             h3 {{t $.L "time-adjustments"}}
@@ -1654,7 +1656,8 @@
                 each row in .Time.Report.adjustments.entries
                   tr
                     td {{.at.Format "2006-01-02 15:04"}}
-                    td {{.title}}
+                    td
+                      .time-view-card-title {{viewer .title $.TextPolicy}}
                     td {{.author}}
                     td {{.hours}}
                     td {{.total}}
