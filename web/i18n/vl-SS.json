@@ -1929,6 +1929,7 @@
   "scrum-daily-observations-help": "Elke balk toont de eerste vastgelegde waarneming van een UTC-dag, op het weergegeven tijdstip. Ontbrekende dagen worden weggelaten. Deze waarnemingen leggen niet elke wijziging vast en tonen geen totalen aan het einde van de dag. Onbekende schattingen zijn niet nul. Gebruik Exporteren in dit onderdeel voor dagelijkse waarnemingen; Exporteren in de werkbalk exporteert sprintresultaten.",
   "scrum-daily-truncated": "Alleen de recentste 366 waarnemingen worden getoond.",
   "scrum-definition-of-done": "Definitie van gereed",
+  "scrum-definition-of-ready": "Definitie van startklaar",
   "scrum-edit-sprint": "Een geplande sprint maken of bewerken",
   "scrum-enabled": "Scrum-planning inschakelen",
   "scrum-estimate": "Schatting",

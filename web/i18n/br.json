@@ -1929,6 +1929,7 @@
   "scrum-daily-observations-help": "Pep barrenn a ziskouez arselladenn enrollet kentañ un devezh UTC, d'ar merk-amzer diskouezet. Lezet a-gostez e vez an devezhioù a vank. Ne enroll ket an arselladennoù-mañ pep cheñchamant ha ne ziskouezont ket sammad diwezh an devezh. An istimadennoù dianav n'int ket zero. Implijit ober Ezporzhiañ ar rann-mañ evit an arselladennoù pemdeziek; ober Ezporzhiañ ar varrenn ostilhoù a ezporzh disoc'hoù ar sprint.",
   "scrum-daily-truncated": "An 366 arselladenn nevesañ hepken zo diskouezet.",
   "scrum-definition-of-done": "Termenadur an echu",
+  "scrum-definition-of-ready": "Termenadur ar prest",
   "scrum-edit-sprint": "Krouiñ pe kemmañ ur sprint steuñvet",
   "scrum-enabled": "Gweredekaat ar steuñviñ Scrum",
   "scrum-estimate": "Istimadenn",

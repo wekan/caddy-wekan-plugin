@@ -1929,6 +1929,7 @@
   "scrum-daily-observations-help": "Kada bara ta mustra e promé opservashon registrá di un dia UTC, na e tempu indiká. Dianan ku falta ta omití. E opservashonnan aki no ta registrá tur kambio ni mustra totalnan na fin di dia. Estimashonnan deskonosí no ta zero. Usa e akshon Eksportá di e sekshon aki pa opservashonnan diario; e akshon Eksportá di e bara di herment ta eksportá resultadonan di sprint.",
   "scrum-daily-truncated": "Solamente e 366 opservashonnan mas resien ta mustrá.",
   "scrum-definition-of-done": "Definishon di terminá",
+  "scrum-definition-of-ready": "Definishon di kla pa kuminsá",
   "scrum-edit-sprint": "Krea òf editá un sprint planifiká",
   "scrum-enabled": "Aktivá planifikashon di Scrum",
   "scrum-estimate": "Estimashon",

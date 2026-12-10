@@ -1929,6 +1929,7 @@
   "scrum-daily-observations-help": "Kiekvienas stulpelis rodo pirmą užfiksuotą UTC dienos stebėjimą nurodytu laiku. Dienos be stebėjimų praleidžiamos. Šie stebėjimai nefiksuoja kiekvieno pakeitimo ir nerodo dienos pabaigos sumų. Nežinomi įverčiai nėra nuliai. Dienos stebėjimams eksportuoti naudokite šio skyriaus eksporto veiksmą; įrankių juostos eksporto veiksmas eksportuoja sprinto rezultatus.",
   "scrum-daily-truncated": "Rodomi tik naujausi 366 stebėjimai.",
   "scrum-definition-of-done": "Užbaigtumo apibrėžimas",
+  "scrum-definition-of-ready": "Pasirengimo apibrėžimas",
   "scrum-edit-sprint": "Sukurti arba redaguoti suplanuotą sprintą",
   "scrum-enabled": "Įjungti Scrum planavimą",
   "scrum-estimate": "Įvertis",

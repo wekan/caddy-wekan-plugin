@@ -1929,6 +1929,7 @@
   "scrum-daily-observations-help": "Hər sütun göstərilən vaxtda UTC gününün ilk qeydə alınmış müşahidəsini göstərir. Məlumat olmayan günlər buraxılır. Bu müşahidələr hər dəyişikliyi qeydə almır və günün sonundakı yekunları göstərmir. Naməlum qiymətləndirmələr sıfır deyil. Gündəlik müşahidələr üçün bu bölmənin İxrac əməliyyatından istifadə edin; alətlər panelindəki İxrac əməliyyatı sprint nəticələrini ixrac edir.",
   "scrum-daily-truncated": "Yalnız ən son 366 müşahidə göstərilir.",
   "scrum-definition-of-done": "Tamamlanma meyarları",
+  "scrum-definition-of-ready": "Hazırlıq meyarları",
   "scrum-edit-sprint": "Planlaşdırılmış sprint yarat və ya redaktə et",
   "scrum-enabled": "Scrum planlaşdırmasını aktiv et",
   "scrum-estimate": "Qiymətləndirmə",

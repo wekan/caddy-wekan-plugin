@@ -1929,6 +1929,7 @@
   "scrum-daily-observations-help": "Barra bakoitzak UTC egun bateko lehen behaketa erregistratua erakusten du, adierazitako denbora-markarekin. Falta diren egunak ez dira erakusten. Behaketa hauek ez dituzte aldaketa guztiak erregistratzen edo egun-amaierako guztizkoak erakusten. Estimazio ezezagunak ez dira zero. Erabili atal honetako Esportatu ekintza eguneroko behaketetarako; tresna-barrako Esportatu ekintzak sprintaren emaitzak esportatzen ditu.",
   "scrum-daily-truncated": "Azken 366 behaketak soilik erakusten dira.",
   "scrum-definition-of-done": "Egindakoaren definizioa",
+  "scrum-definition-of-ready": "Prestatutakoaren definizioa",
   "scrum-edit-sprint": "Sortu edo editatu planifikatutako sprint bat",
   "scrum-enabled": "Gaitu Scrum plangintza",
   "scrum-estimate": "Estimazioa",

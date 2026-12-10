@@ -1929,6 +1929,7 @@
   "scrum-daily-observations-help": "Bara nngwe le nngwe e bontsha tebo ya ntlha e e kwadilweng ya letsatsi la UTC, ka nako e e bontshitsweng. Malatsi a a seyong a tlogelwa. Ditebo tse ga di kwale phetogo nngwe le nngwe kgotsa ga di bontshe dipalo tsa bofelo jwa letsatsi. Dikakanyetso tse di sa itsiweng ga se lefela. Dirisa tiro ya Ntsha ya karolo e mo ditebong tsa letsatsi le letsatsi; tiro ya Ntsha ya bara ya didirisiwa e ntsha dipoelo tsa sprint.",
   "scrum-daily-truncated": "Ke ditebo di le 366 tsa bosheng fela tse di bontshiwang.",
   "scrum-definition-of-done": "Tlhaloso ya go Wediwa",
+  "scrum-definition-of-ready": "Tlhaloso ya go Ipaakanya",
   "scrum-edit-sprint": "Dira kgotsa baakanya sprint e e rulagantsweng",
   "scrum-enabled": "Bula thulaganyo ya Scrum",
   "scrum-estimate": "Bogolo",

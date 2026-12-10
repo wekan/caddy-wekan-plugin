@@ -1929,6 +1929,7 @@
   "scrum-daily-observations-help": "Ogni barra mostra a prima osservazione arregistrata d'un ghjornu UTC, à l'ora mustrata. I ghjorni mancanti sò omessi. St'osservazioni ùn arregistranu micca ogni cambiamentu è ùn mostranu micca i tutali di fine di ghjurnata. E stime scunnisciute ùn sò micca zeru. Aduprà l'azzione Espurtà di sta sezzione per l'osservazioni cutidiane; l'azzione Espurtà di a barra d'arnesi espurta i risultati di l'iterazione.",
   "scrum-daily-truncated": "Solu l'ultime 366 osservazioni sò mustrate.",
   "scrum-definition-of-done": "Definizione di compiu",
+  "scrum-definition-of-ready": "Definizione di prontu",
   "scrum-edit-sprint": "Creà o mudificà un'iterazione pianificata",
   "scrum-enabled": "Attivà a pianificazione Scrum",
   "scrum-estimate": "Stima",

@@ -1929,6 +1929,7 @@
   "scrum-daily-observations-help": "Ogwe ọ bụla na-egosi ihe mbụ edekọtara nʼụbọchị UTC, nʼoge egosiri. A na-ahapụ ụbọchị ndị na-adịghị. Ihe ndị a hụrụ anaghị edekọ mgbanwe niile ma ọ bụ gosi ngụkọta na njedebe ụbọchị. Atụmatụ a na-amaghị abụghị efu. Jiri omume mbupụ nke ngalaba a maka ihe a hụrụ kwa ụbọchị; omume mbupụ nke ogwe ngwaọrụ na-ebupụ nsonaazụ oge ọrụ dị mkpirikpi.",
   "scrum-daily-truncated": "A na-egosi naanị ihe 366 a hụrụ na nso nso a.",
   "scrum-definition-of-done": "Nkọwa nke ọrụ emechara",
+  "scrum-definition-of-ready": "Nkọwa nke ọrụ dị njikere",
   "scrum-edit-sprint": "Mepụta ma ọ bụ dezie oge ọrụ dị mkpirikpi e mere atụmatụ",
   "scrum-enabled": "Gbanye nhazi Scrum",
   "scrum-estimate": "Atụmatụ ọnụọgụ ọrụ",

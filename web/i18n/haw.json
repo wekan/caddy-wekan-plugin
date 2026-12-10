@@ -1929,6 +1929,7 @@
   "scrum-daily-observations-help": "Hōʻike kēlā me kēia ʻaukā i ka nānā mua i hoʻopaʻa ʻia o kekahi lā UTC, ma ka manawa i hōʻike ʻia. Waiho ʻia nā lā i loaʻa ʻole. ʻAʻole hoʻopaʻa kēia mau nānā i kēlā me kēia hoʻololi a ʻaʻole hōʻike i nā huina ma ka hopena o ka lā. ʻAʻole he 0 nā kuhi ʻike ʻole ʻia. Hoʻohana i ka hana Hoʻopuka o kēia māhele no nā nānā o kēlā me kēia lā; hoʻopuka ka hana Hoʻopuka o ka pā mea hana i nā hopena pōʻai hana.",
   "scrum-daily-truncated": "Hōʻike ʻia nā nānā 366 hou loa wale nō.",
   "scrum-definition-of-done": "Wehewehena o ka hana i pau",
+  "scrum-definition-of-ready": "Wehewehena o ka mākaukau",
   "scrum-edit-sprint": "Hana a hoʻoponopono paha i ka pōʻai hana i hoʻolālā ʻia",
   "scrum-enabled": "Hoʻā i ka hoʻolālā Scrum",
   "scrum-estimate": "Kuhi",

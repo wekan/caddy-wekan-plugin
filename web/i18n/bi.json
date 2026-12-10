@@ -1929,6 +1929,7 @@
   "scrum-daily-observations-help": "Wanwan ba i soem fas lukluk we oli rikodem long wan UTC dei, long taem we oli soem. Oli livimaot ol dei we oli no gat. Ol lukluk ia oli no rikodem evri jenis o soem ol total long en blong dei. Ol estimet we oli no save oli no ziro. Yusum aksen Eksport blong seksen ia blong ol lukluk blong evri dei; aksen Eksport long tulba i eksportem ol risal blong sprint.",
   "scrum-daily-truncated": "Oli soem 366 niufala lukluk nomo.",
   "scrum-definition-of-done": "Mining blong wok we i finis",
+  "scrum-definition-of-ready": "Mining blong wok we i redi",
   "scrum-edit-sprint": "Mekem o jenisim wan sprint we oli planem",
   "scrum-enabled": "Openem planing blong Scrum",
   "scrum-estimate": "Estimet",

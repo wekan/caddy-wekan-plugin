@@ -1929,6 +1929,7 @@
   "scrum-daily-observations-help": "Kożdy słupek pokŏzuje piyrszŏ zapisanŏ ôbserwacyjŏ dnia UTC, ze znacznikym czasu, kery je pokŏzany. Brakujōnce dni sōm pōmijane. Te ôbserwacyje niy zapisujōm kożdyj zmiany ani niy pokŏzujōm sum na kōniec dnia. Niyznane ôszacowania niy sōm zerym. Użyj akcyje Eksportuj w tyj sekcyji dlŏ dziynnych ôbserwacyji; akcyjŏ Eksportuj na pasku nŏczyniów eksportuje wyniki sprintu.",
   "scrum-daily-truncated": "Pokŏzane je ino ôstatnie 366 ôbserwacyji.",
   "scrum-definition-of-done": "Definicyjŏ dokończyniŏ",
+  "scrum-definition-of-ready": "Definicyjŏ gotowości",
   "scrum-edit-sprint": "Stwōrz abo edytuj zaplanowany sprint",
   "scrum-enabled": "Włōncz planowanie Scrum",
   "scrum-estimate": "Ôszacowanie",

@@ -1929,6 +1929,7 @@
   "scrum-daily-observations-help": "Quaeque virga primam observationem diei UTC consignatam ostendit, tempore indicato. Dies deficientes omittuntur. Hae observationes non omnes mutationes consignant nec summas in fine diei ostendunt. Aestimationes ignotae non sunt nullius valoris. Actionem Exporta huius sectionis adhibe pro observationibus cotidianis; actio Exporta in fascia instrumentorum exitus cursuum brevium exportat.",
   "scrum-daily-truncated": "Solum 366 observationes recentissimae ostenduntur.",
   "scrum-definition-of-done": "Definitio operis perfecti",
+  "scrum-definition-of-ready": "Definitio operis parati",
   "scrum-edit-sprint": "Cursum brevem destinatum crea vel muta",
   "scrum-enabled": "Consilium Scrum activa",
   "scrum-estimate": "Aestimatio",

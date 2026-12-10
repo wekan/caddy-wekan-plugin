@@ -1929,6 +1929,7 @@
   "scrum-daily-observations-help": "Saben batang nuduhake pengamatan kapisan sing direkam ing sawijining dina UTC, ing wektu sing ditampilake. Dina tanpa rekaman ora ditampilake. Pengamatan iki ora ngrekam saben owah-owahan utawa nuduhake gunggung ing pungkasan dina. Prakiraan sing ora dingerteni dudu nol. Gunakake tumindak Ekspor ing bagean iki kanggo pengamatan saben dina; tumindak Ekspor ing bilah piranti ngekspor asil sprint.",
   "scrum-daily-truncated": "Mung 366 pengamatan paling anyar sing ditampilake.",
   "scrum-definition-of-done": "Paugeran rampung",
+  "scrum-definition-of-ready": "Paugeran siyap",
   "scrum-edit-sprint": "Gawe utawa sunting sprint sing direncanakake",
   "scrum-enabled": "Uripake perencanaan Scrum",
   "scrum-estimate": "Prakiraan",

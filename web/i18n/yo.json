@@ -1929,6 +1929,7 @@
   "scrum-daily-observations-help": "Ọ̀pá kọ̀ọ̀kan fi àkíyèsí àkọ́kọ́ tí a kọ sílẹ̀ fún ọjọ́ UTC kan hàn, ní àkókò tí a fi hàn. A fo àwọn ọjọ́ tí kò sí sílẹ̀. Àwọn àkíyèsí yìí kò kọ gbogbo àyípadà sílẹ̀ tàbí fi àpapọ̀ ìparí ọjọ́ hàn. Àwọn ìṣírò tí a kò mọ̀ kì í ṣe òdo. Lo ìṣe ìkójáde ní abala yìí fún àwọn àkíyèsí ojoojúmọ́; ìṣe ìkójáde ní ọ̀pá irinṣẹ́ ń kó àbájáde àkókò iṣẹ́ kúkúrú jáde.",
   "scrum-daily-truncated": "Àwọn àkíyèsí 366 tó ṣẹ̀ṣẹ̀ wáyé nìkan ni a fi hàn.",
   "scrum-definition-of-done": "Ìtumọ̀ iṣẹ́ tí a parí",
+  "scrum-definition-of-ready": "Ìtumọ̀ iṣẹ́ tí ó ti ṣetán",
   "scrum-edit-sprint": "Ṣẹ̀dá tàbí ṣàtúnṣe àkókò iṣẹ́ kúkúrú tí a ti ṣètò",
   "scrum-enabled": "Jẹ́ kí ìṣètò Scrum ṣiṣẹ́",
   "scrum-estimate": "Ìṣírò iye iṣẹ́",

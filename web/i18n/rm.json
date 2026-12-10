@@ -1929,6 +1929,7 @@
   "scrum-daily-observations-help": "Mintga trav mussa l’emprima observaziun registrada d’in di UTC, cun il temp inditgà. Dis mancants vegnan omess. Questas observaziuns na registreschan betg mintga midada e na mussan betg ils totals a la fin dal di. Stimaziuns nunenconuschentas n’èn betg zero. Utilisar l’acziun d’export da questa secziun per las observaziuns quotidianas; l’acziun d’export en la trav d’utensils exportescha ils resultats dal cicli da lavur.",
   "scrum-daily-truncated": "Mo las ultimas 366 observaziuns vegnan mussadas.",
   "scrum-definition-of-done": "Definiziun da terminà",
+  "scrum-definition-of-ready": "Definiziun da pront",
   "scrum-edit-sprint": "Crear u modifitgar in cicli da lavur planisà",
   "scrum-enabled": "Activar la planisaziun cun Scrum",
   "scrum-estimate": "Stimaziun",

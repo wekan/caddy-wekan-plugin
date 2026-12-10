@@ -1929,6 +1929,7 @@
   "scrum-daily-observations-help": "Bhawa rimwe nerimwe rinoratidza zvakatanga kunyorwa pazuva reUTC, panguva yakaratidzwa. Mazuva asina zvinyorwa haasanganisirwi. Zvakaonekwa izvi hazvinyori shanduko dzose kana kuratidza huwandu hwekupera kwezuva. Fungidziro dzisingazivikanwi hadzisi zero. Shandisa chiito chekuburitsa chechikamu chino pazvakaonekwa zuva nezuva; chiito chekuburitsa chiri pabhawa rezvishandiso chinoburitsa zvabuda munguva pfupi yebasa.",
   "scrum-daily-truncated": "Zvakaonekwa 366 zvichangobva kunyorwa chete ndizvo zvinoratidzwa.",
   "scrum-definition-of-done": "Tsananguro yekuti basa rapera",
+  "scrum-definition-of-ready": "Tsananguro yekuti basa rakagadzirira",
   "scrum-edit-sprint": "Gadzira kana gadzirisa nguva pfupi yebasa yakarongwa",
   "scrum-enabled": "Bvumira kuronga kweScrum",
   "scrum-estimate": "Fungidziro",

@@ -5742,7 +5742,7 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
   up.on('submit', '.js-scrum-settings', function (event, form) {
     event.preventDefault();
     var v = scrumFields(form), fd = new FormData(form);
-    scrumMutate('scrum.configure', { enabled: v.enabled === 'on', productGoal: v.productGoal, definitionOfDone: v.definitionOfDone,
+    scrumMutate('scrum.configure', { enabled: v.enabled === 'on', productGoal: v.productGoal, definitionOfDone: v.definitionOfDone, definitionOfReady: v.definitionOfReady,
       estimateSource: v.estimateSource, estimateCustomFieldId: nullable(v.estimateCustomFieldId), estimateUnit: v.estimateUnit,
       completionPolicy: v.completionPolicy, productOwnerId: nullable(v.productOwnerId), scrumMasterId: nullable(v.scrumMasterId),
       developerIds: fd.getAll('developerIds'), workingDays: fd.getAll('workingDays').map(Number) },

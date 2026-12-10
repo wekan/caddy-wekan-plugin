@@ -1929,6 +1929,7 @@
   "scrum-daily-observations-help": "每根柱显示一个 UTC 日里最早记下来个观察，辰光就是显示个时间戳。缺失个日子会略脱。搿些观察勿会记录每一趟改动，也勿会显示一天结束个总数。勿晓得个估算勿是零。每日观察要用搿个部分个导出操作；工具栏个导出操作导出个是冲刺结果。",
   "scrum-daily-truncated": "只显示最近 366 条观察记录。",
   "scrum-definition-of-done": "做完个标准",
+  "scrum-definition-of-ready": "准备好个标准",
   "scrum-edit-sprint": "建立或者修改计划中个冲刺",
   "scrum-enabled": "启用 Scrum 规划",
   "scrum-estimate": "估算",

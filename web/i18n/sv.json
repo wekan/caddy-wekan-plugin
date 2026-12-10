@@ -1929,6 +1929,7 @@
   "scrum-daily-observations-help": "Varje stapel visar den första registrerade observationen under ett UTC-dygn, vid angiven tidpunkt. Saknade dagar utelämnas. Dessa observationer registrerar inte varje ändring och visar inte summor vid dagens slut. Okända uppskattningar är inte noll. Använd Exportera i detta avsnitt för dagliga observationer; Exportera i verktygsfältet exporterar sprintresultat.",
   "scrum-daily-truncated": "Endast de senaste 366 observationerna visas.",
   "scrum-definition-of-done": "Definition av klart",
+  "scrum-definition-of-ready": "Definition av redo",
   "scrum-edit-sprint": "Skapa eller redigera en planerad sprint",
   "scrum-enabled": "Aktivera Scrum-planering",
   "scrum-estimate": "Uppskattning",

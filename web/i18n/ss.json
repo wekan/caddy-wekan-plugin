@@ -1929,6 +1929,7 @@
   "scrum-daily-observations-help": "Libha ngalinye likhombisa lokubonakele kwekucala lokubhalwe kulilanga le-UTC, ngesikhatsi lesikhonjisiwe. Emalanga langekho ayayekelwa. Loku lokubonakele akubhali konkhe kushintja noma kukhombise emanani ekuphela kwelilanga. Kulinganisa lokungatiwa akusiko 0. Sebentisa sento sekuTfumela salesigaba kutfumela lokubonakele kwamalanga onkhe; sento sekuTfumela selibha lemathulusi sitfumela imiphumela ye-sprint.",
   "scrum-daily-truncated": "Kukhonjiswa lokubonakele kwakamuva lokungu-366 kuphela.",
   "scrum-definition-of-done": "Incazelo yalokuphelile",
+  "scrum-definition-of-ready": "Incazelo yalokulungele",
   "scrum-edit-sprint": "Yakha noma uhlele i-sprint lehleliwe",
   "scrum-enabled": "Vula kuhlela kwe-Scrum",
   "scrum-estimate": "Bukhulu",

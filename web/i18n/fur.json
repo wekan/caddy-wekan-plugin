@@ -1929,6 +1929,7 @@
   "scrum-daily-observations-help": "Ogni sbare e mostre la prime osservazion regjistrade di un dì UTC, ae marche temporâl mostrade. I dîs che a mancjin a vegnin saltâts. Chestis osservazions no regjistrin ogni modifiche e no mostrin i totâi ae fin de zornade. Lis stimis no cognossudis no son zero. Dopre la azion Esporte di cheste sezion pes osservazions di ogni dì; la azion Esporte de sbare dai struments e espuarte i risultâts dal cicli di lavôr.",
   "scrum-daily-truncated": "A vegnin mostradis dome lis ultimis 366 osservazions.",
   "scrum-definition-of-done": "Definizion di completât",
+  "scrum-definition-of-ready": "Definizion di pront",
   "scrum-edit-sprint": "Cree o modifiche un cicli di lavôr planificât",
   "scrum-enabled": "Ative la planificazion Scrum",
   "scrum-estimate": "Stime",

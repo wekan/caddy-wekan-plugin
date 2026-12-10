@@ -1929,6 +1929,7 @@
   "scrum-daily-observations-help": "Uni bara mostra la prima osservazion registreda de n di UTC, al mumënt indiqué. I dis che manca vën lascés ora. Chëstes osservazions ne registrea nia uni mudaziun y ne mostra nia i totai ala fin dl di. Les stimes nia cunescides ne é nia zero. Dauré l azion Esporté de chësta sezion per les osservazions de uni di; l azion Esporté tla bara di strumënc esportëia i resultac dl sprint.",
   "scrum-daily-truncated": "Al vën mostré demé les ultimes 366 osservazions.",
   "scrum-definition-of-done": "Definizion de laour fenì",
+  "scrum-definition-of-ready": "Definizion de laour pront",
   "scrum-edit-sprint": "Creé o mudé n sprint planifié",
   "scrum-enabled": "Ativé la planificazion Scrum",
   "scrum-estimate": "Stima",

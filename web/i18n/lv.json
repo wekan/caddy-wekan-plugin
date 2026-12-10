@@ -1929,6 +1929,7 @@
   "scrum-daily-observations-help": "Katrs stabiņš rāda pirmo reģistrēto UTC dienas novērojumu norādītajā laikā. Dienas bez novērojumiem tiek izlaistas. Šie novērojumi nereģistrē katru izmaiņu un nerāda dienas beigu kopsummas. Nezināmi novērtējumi nav nulle. Dienas novērojumiem izmantojiet šīs sadaļas eksportēšanas darbību; rīkjoslas eksportēšanas darbība eksportē sprinta rezultātus.",
   "scrum-daily-truncated": "Tiek rādīti tikai jaunākie 366 novērojumi.",
   "scrum-definition-of-done": "Pabeigtības definīcija",
+  "scrum-definition-of-ready": "Gatavības definīcija",
   "scrum-edit-sprint": "Izveidot vai rediģēt plānotu sprintu",
   "scrum-enabled": "Iespējot Scrum plānošanu",
   "scrum-estimate": "Novērtējums",

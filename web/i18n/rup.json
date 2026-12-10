@@ -1929,6 +1929,7 @@
   "scrum-daily-observations-help": "Cafi barã aratã prota observatsii aspusã di unã dzuã UTC, la timpul arãtat. Dzãlili cari lipsescu nu suntu bãgati. Aesti observatsii nu scriu cafi alãxiri sh-nu aratã totaluri di bitisirea a dzuãlji. Estimãrili nicunuscuti nu suntu zero. Uzeadzã actsiunea Exportã di aestã parti ti observatsiili di cafi dzuã; actsiunea Exportã dit bara di unelti exportã rezultatili a sprintului.",
   "scrum-daily-truncated": "S-aratã mash atseali 366 observatsii cama noi.",
   "scrum-definition-of-done": "Definitsia a lucrului bitisit",
+  "scrum-definition-of-ready": "Definitsia a lucrului etim",
   "scrum-edit-sprint": "Creeadzã icã editeadzã un sprintu planificat",
   "scrum-enabled": "Activeadzã planificarea Scrum",
   "scrum-estimate": "Estimari",

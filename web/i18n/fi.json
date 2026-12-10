@@ -1929,6 +1929,7 @@
   "scrum-daily-observations-help": "Kukin pylväs esittää UTC-vuorokauden ensimmäisen tallennetun havainnon näytettynä ajankohtana. Puuttuvat päivät jätetään pois. Havainnot eivät tallenna jokaista muutosta eivätkä esitä päivän lopun yhteismääriä. Tuntemattomia arvioita ei käsitellä nollina. Vie päivittäiset havainnot tämän osion vientitoiminnolla; työkalurivin vientitoiminto vie sprintin tulokset.",
   "scrum-daily-truncated": "Näytetään vain 366 uusinta havaintoa.",
   "scrum-definition-of-done": "Valmiin määritelmä",
+  "scrum-definition-of-ready": "Aloitusvalmiuden määritelmä",
   "scrum-edit-sprint": "Luo suunniteltu sprintti tai muokkaa sitä",
   "scrum-enabled": "Ota Scrum-suunnittelu käyttöön",
   "scrum-estimate": "Arvio",

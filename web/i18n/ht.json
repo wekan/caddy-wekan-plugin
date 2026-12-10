@@ -1929,6 +1929,7 @@
   "scrum-daily-observations-help": "Chak ba montre premye obsèvasyon ki anrejistre nan yon jou UTC, nan dat ak lè ki parèt la. Jou ki manke yo pa parèt. Obsèvasyon sa yo pa anrejistre chak chanjman ni montre total nan fen jounen an. Estimasyon enkoni yo pa zewo. Sèvi ak aksyon Ekspòte nan seksyon sa a pou obsèvasyon chak jou yo; aksyon Ekspòte nan ba zouti a ekspòte rezilta sprint yo.",
   "scrum-daily-truncated": "Se sèlman 366 obsèvasyon ki pi resan yo ki parèt.",
   "scrum-definition-of-done": "Definisyon travay fini",
+  "scrum-definition-of-ready": "Definisyon travay pare",
   "scrum-edit-sprint": "Kreye oswa modifye yon sprint planifye",
   "scrum-enabled": "Aktive planifikasyon Scrum",
   "scrum-estimate": "Estimasyon",

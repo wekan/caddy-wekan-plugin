@@ -1929,6 +1929,7 @@
   "scrum-daily-observations-help": "Yadua na bar e vakaraitaka na imatai ni ka e raici ka volai ena dua na siga UTC, ena gauna e vakaraitaki. Na siga e sega e biuti laivi. Na ka e raici oqo e sega ni volai kina na veisau kece se vakaraitaka na iwiliwili ni vakaotioti ni siga. Na ivakatautauvata e sega ni kilai e sega ni saiva. Vakayagataka na cakacaka Export ni iwasewase oqo me baleta na ka e raici veisiga; na cakacaka Export ena toolbar e vakauta yani na revurevu ni sprint.",
   "scrum-daily-truncated": "E vakaraitaki ga na 366 na ka e raici vou duadua.",
   "scrum-definition-of-done": "Ivakamacala ni Sa Oti",
+  "scrum-definition-of-ready": "Ivakamacala ni Sa Vakarau",
   "scrum-edit-sprint": "Buli se veisautaka e dua na sprint e vakarautaki",
   "scrum-enabled": "Vakayagataka na vakarautaki ni Scrum",
   "scrum-estimate": "Levu",

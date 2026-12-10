@@ -214,7 +214,7 @@ var scrumVisibilityKeys = []string{"cardSprint", "cardPastSprints", "cardRelease
 
 // defaultScrumSettings is DEFAULT_SCRUM_SETTINGS, a fresh copy each time.
 func defaultScrumSettings() map[string]any {
-	return map[string]any{"enabled": false, "productGoal": "", "definitionOfDone": "", "estimateSource": "poker",
+	return map[string]any{"enabled": false, "productGoal": "", "definitionOfDone": "", "definitionOfReady": "", "estimateSource": "poker",
 		"estimateCustomFieldId": nil, "estimateUnit": "points", "completionPolicy": "dueComplete",
 		"productOwnerId": nil, "scrumMasterId": nil, "developerIds": []any{}, "workingDays": []any{int32(1), int32(2), int32(3), int32(4), int32(5)},
 		"visibility": map[string]any{}}
@@ -239,7 +239,7 @@ func normalizeScrumSettings(v any) map[string]any {
 	return scrumNormalize(v, map[string]scrumDef{
 		"visibility":  func(v any) any { return scrumNormalize(v, vis) },
 		"enabled":     scrumBool("Invalid enabled flag"),
-		"productGoal": scrumText, "definitionOfDone": scrumText,
+		"productGoal": scrumText, "definitionOfDone": scrumText, "definitionOfReady": scrumText,
 		"estimateSource":        scrumChoice("poker", "customField"),
 		"estimateCustomFieldId": scrumID,
 		"estimateUnit": func(v any) any {

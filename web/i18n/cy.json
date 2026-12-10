@@ -1929,6 +1929,7 @@
   "scrum-daily-observations-help": "Mae pob bar yn dangos arsylwad cyntaf diwrnod UTC a gofnodwyd, ar y stamp amser a ddangosir. Hepgorir diwrnodau sydd ar goll. Nid yw'r arsylwadau hyn yn cofnodi pob newid nac yn dangos cyfansymiau diwedd dydd. Nid sero yw amcangyfrifon anhysbys. Defnyddiwch weithred Allforio'r adran hon ar gyfer arsylwadau dyddiol; mae gweithred Allforio'r bar offer yn allforio canlyniadau'r sbrint.",
   "scrum-daily-truncated": "Dim ond y 366 arsylwad diweddaraf a ddangosir.",
   "scrum-definition-of-done": "Diffiniad o gwblhau",
+  "scrum-definition-of-ready": "Diffiniad o barod",
   "scrum-edit-sprint": "Creu neu olygu sbrint wedi'i gynllunio",
   "scrum-enabled": "Galluogi cynllunio Scrum",
   "scrum-estimate": "Amcangyfrif",

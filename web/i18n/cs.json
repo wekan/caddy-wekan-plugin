@@ -1929,6 +1929,7 @@
   "scrum-daily-observations-help": "Každý sloupec ukazuje první zaznamenané pozorování daného dne UTC v uvedeném čase. Chybějící dny jsou vynechány. Tato pozorování nezaznamenávají každou změnu ani neukazují součty na konci dne. Neznámé odhady nejsou nulové. Pro denní pozorování použijte akci Exportovat v této sekci; akce Exportovat na panelu nástrojů exportuje výsledky sprintu.",
   "scrum-daily-truncated": "Zobrazuje se pouze posledních 366 pozorování.",
   "scrum-definition-of-done": "Definice dokončení",
+  "scrum-definition-of-ready": "Definice připravenosti",
   "scrum-edit-sprint": "Vytvořit nebo upravit plánovaný sprint",
   "scrum-enabled": "Povolit plánování Scrum",
   "scrum-estimate": "Odhad",

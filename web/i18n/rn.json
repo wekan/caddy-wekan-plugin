@@ -1929,6 +1929,7 @@
   "scrum-daily-observations-help": "Inkingi yose yerekana ivyabonywe vya mbere vyanditswe ku musi wa UTC, ku gihe kigaragara. Imisi ibuze ntiyerekanwa. Ivyo vyabonywe ntibyandika impinduka zose canke ngo vyerekane igiteranyo c'impera y'umusi. Ibigereranyo bitazwi si zero. Koresha igikorwa Export c'iki gice ku vyabonywe vya misi yose; igikorwa Export c'umurongo w'ibikoresho gisohora ivyavuye muri sprint.",
   "scrum-daily-truncated": "Ivyabonywe 366 vya vuba gusa ni vyo vyerekanwa.",
   "scrum-definition-of-done": "Insobanuro y'ibiheze",
+  "scrum-definition-of-ready": "Insobanuro y'ibiteguye",
   "scrum-edit-sprint": "Rema canke uhindure sprint yateguwe",
   "scrum-enabled": "Fungura gutegura kwa Scrum",
   "scrum-estimate": "Ubunini",

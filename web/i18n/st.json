@@ -1929,6 +1929,7 @@
   "scrum-daily-observations-help": "Bara ka nngwe e bontsha temoho ya pele e rekotilweng letsatsing la UTC, ka nako e bontshitsweng. Matsatsi a se nang data ha a bontshwe. Ditemoho tsena ha di rekote phetoho e nngwe le e nngwe kapa ho bontsha dikakaretso tsa qetellong ya letsatsi. Ditekanyo tse sa tsejweng ha se lefela. Sebedisa ketso ya Ntsha ya karolo ena bakeng sa ditemoho tsa letsatsi ka leng; ketso ya Ntsha bareng ya disebediswa e ntsha diphetho tsa potoloho ya Scrum.",
   "scrum-daily-truncated": "Ho bontshwa feela ditemoho tse 366 tsa moraorao.",
   "scrum-definition-of-done": "Tlhaloso ya ho phethwa",
+  "scrum-definition-of-ready": "Tlhaloso ya ho itokisa",
   "scrum-edit-sprint": "Theha kapa hlophisa potoloho ya Scrum e rerilweng",
   "scrum-enabled": "Bulela moralo wa Scrum",
   "scrum-estimate": "Tekanyo",

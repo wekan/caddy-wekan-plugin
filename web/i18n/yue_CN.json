@@ -1929,6 +1929,7 @@
   "scrum-daily-observations-help": "每條棒形都顯示 UTC 當日第一筆觀察記錄，時間以顯示嘅時間戳記為準。冇記錄嘅日子會略過。呢啲觀察唔會記錄每次更改，亦唔會顯示每日結束時嘅總數。不明估算唔係零。要匯出每日觀察記錄，請用呢個部分嘅匯出操作；工具列嘅匯出操作會匯出衝刺結果。",
   "scrum-daily-truncated": "只顯示最近 366 筆觀察記錄。",
   "scrum-definition-of-done": "完成定義",
+  "scrum-definition-of-ready": "就緒定義",
   "scrum-edit-sprint": "建立或者編輯已規劃嘅衝刺",
   "scrum-enabled": "啟用 Scrum 規劃",
   "scrum-estimate": "估算",

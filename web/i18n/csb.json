@@ -1929,6 +1929,7 @@
   "scrum-daily-observations-help": "Kòżdi słëpk pòkôzëje pierszą zapisóną òbserwacjã dnia UTC, przë pòkôzónym znacznikù czasu. Felëjącé dnie są pòminiãté. Ne òbserwacje nie zapisëją kòżdi zmianë ani nie pòkôzëją sëmów z kùńca dnia. Nieznóné òszacowania nie są zerã. Ùżëjë dzejbë Ekspòrt w ti sekcji dlô codniowëch òbserwacjów; dzejba Ekspòrt na listwie nôrzãdzów ekspòrtëje rezultatë sprintu.",
   "scrum-daily-truncated": "Pòkôzóné je blós slédné 366 òbserwacjów.",
   "scrum-definition-of-done": "Definicjô skùńczeniô",
+  "scrum-definition-of-ready": "Definicjô parôtnoscë",
   "scrum-edit-sprint": "Ùsôdzë abò edytùjë zaplanowóny sprint",
   "scrum-enabled": "Włączë planowanié Scrum",
   "scrum-estimate": "Òszacowanié",

@@ -1929,6 +1929,7 @@
   "scrum-daily-observations-help": "Hver søyle viser den første registrerte observasjonen i et UTC-døgn, på det viste tidspunktet. Manglende dager utelates. Disse observasjonene registrerer ikke hver endring eller viser totaler ved dagens slutt. Ukjente estimater er ikke null. Bruk Eksporter i denne delen for daglige observasjoner; Eksporter på verktøylinjen eksporterer sprintresultater.",
   "scrum-daily-truncated": "Bare de siste 366 observasjonene vises.",
   "scrum-definition-of-done": "Definisjon av ferdig",
+  "scrum-definition-of-ready": "Definisjon av klar",
   "scrum-edit-sprint": "Opprett eller rediger en planlagt sprint",
   "scrum-enabled": "Aktiver Scrum-planlegging",
   "scrum-estimate": "Estimat",

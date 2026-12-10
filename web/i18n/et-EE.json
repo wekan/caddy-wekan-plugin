@@ -1929,6 +1929,7 @@
   "scrum-daily-observations-help": "Iga tulp näitab UTC päeva esimest salvestatud vaatlust näidatud ajahetkel. Puuduvad päevad jäetakse välja. Need vaatlused ei salvesta iga muudatust ega näita päeva lõpu kogusummasid. Teadmata hinnangud ei ole nullid. Päevaste vaatluste jaoks kasuta selle jaotise eksporditoimingut; tööriistariba eksporditoiming ekspordib sprindi tulemused.",
   "scrum-daily-truncated": "Kuvatakse ainult 366 viimast vaatlust.",
   "scrum-definition-of-done": "Valmisoleku määratlus",
+  "scrum-definition-of-ready": "Alustamisvalmiduse määratlus",
   "scrum-edit-sprint": "Loo või muuda kavandatud sprinti",
   "scrum-enabled": "Luba Scrumi planeerimine",
   "scrum-estimate": "Hinnang",

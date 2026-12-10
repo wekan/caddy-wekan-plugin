@@ -1929,6 +1929,7 @@
   "scrum-daily-observations-help": "Her çubuk, gösterilen zaman damgasında bir UTC gününün ilk kaydedilen gözlemini gösterir. Eksik günler atlanır. Bu gözlemler her değişikliği kaydetmez ve gün sonu toplamlarını göstermez. Bilinmeyen tahminler sıfır değildir. Günlük gözlemler için bu bölümün Dışa aktar eylemini kullanın; araç çubuğundaki Dışa aktar eylemi sprint sonuçlarını dışa aktarır.",
   "scrum-daily-truncated": "Yalnızca son 366 gözlem gösterilir.",
   "scrum-definition-of-done": "Bitti Tanımı",
+  "scrum-definition-of-ready": "Hazır Tanımı",
   "scrum-edit-sprint": "Planlanmış sprint oluştur veya düzenle",
   "scrum-enabled": "Scrum planlamasını etkinleştir",
   "scrum-estimate": "Tahmin",

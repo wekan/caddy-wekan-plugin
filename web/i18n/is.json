@@ -1929,6 +1929,7 @@
   "scrum-daily-observations-help": "Hver súla sýnir fyrstu skráðu athugun hvers UTC-dags á tilgreindum tíma. Dögum án athugana er sleppt. Þessar athuganir skrá ekki hverja breytingu eða sýna heildartölur í lok dags. Óþekkt mat er ekki núll. Notaðu útflutningsaðgerð þessa hluta fyrir daglegar athuganir; útflutningsaðgerðin á tækjastikunni flytur út niðurstöður sprettsins.",
   "scrum-daily-truncated": "Aðeins nýjustu 366 athuganirnar eru sýndar.",
   "scrum-definition-of-done": "Skilgreining á loknu verki",
+  "scrum-definition-of-ready": "Skilgreining á tilbúnu verki",
   "scrum-edit-sprint": "Búa til eða breyta áætluðum spretti",
   "scrum-enabled": "Virkja Scrum-áætlanagerð",
   "scrum-estimate": "Mat",

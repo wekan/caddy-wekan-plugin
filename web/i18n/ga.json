@@ -1929,6 +1929,7 @@
   "scrum-daily-observations-help": "Taispeánann gach barra an chéad bhreathnú taifeadta de lá UTC, ag an stampa ama a thaispeántar. Fágtar laethanta atá ar iarraidh ar lár. Ní thaifeadann na breathnuithe seo gach athrú ná ní thaispeánann siad iomláin dheireadh an lae. Ní hionann meastacháin anaithnide agus nialas. Úsáid gníomh Easpórtáil na rannóige seo le haghaidh breathnuithe laethúla; easpórtálann gníomh Easpórtáil an bharra uirlisí torthaí ráibe.",
   "scrum-daily-truncated": "Ní thaispeántar ach na 366 breathnú is déanaí.",
   "scrum-definition-of-done": "Sainmhíniú ar chríochnú",
+  "scrum-definition-of-ready": "Sainmhíniú ar réidh",
   "scrum-edit-sprint": "Cruthaigh nó cuir ráib phleanáilte in eagar",
   "scrum-enabled": "Cumasaigh pleanáil Scrum",
   "scrum-estimate": "Meastachán",

@@ -1929,6 +1929,7 @@
   "scrum-daily-observations-help": "Ipinapakita ng bawat bar ang unang naitalang obserbasyon sa isang araw ayon sa UTC, sa ipinapakitang oras. Nilalaktawan ang mga araw na walang tala. Hindi itinatala ng mga obserbasyong ito ang bawat pagbabago o ipinapakita ang mga kabuuan sa pagtatapos ng araw. Hindi sero ang mga hindi alam na pagtataya. Gamitin ang aksyong I-export sa seksyong ito para sa araw-araw na mga obserbasyon; ang aksyong I-export sa toolbar ay nag-e-export ng mga resulta ng sprint.",
   "scrum-daily-truncated": "Ang pinakabagong 366 na obserbasyon lamang ang ipinapakita.",
   "scrum-definition-of-done": "Pamantayan ng pagkakatapos",
+  "scrum-definition-of-ready": "Pamantayan ng pagkahanda",
   "scrum-edit-sprint": "Gumawa o mag-edit ng nakaplanong sprint",
   "scrum-enabled": "Paganahin ang pagpaplano sa Scrum",
   "scrum-estimate": "Pagtataya",

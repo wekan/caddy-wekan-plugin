@@ -1929,6 +1929,7 @@
   "scrum-daily-observations-help": "Titarnaq tamarmi UTC-mi ullormi malugisaq siulleq allattorneqarsimasoq takutittarpaa, piffissap nalunaaqutaani takutinneqartumi. Ulluit amigaatigineqartut peerneqarput. Malugisat taakku allannguutit tamaasa allattortanngilaat ullulluunniit naggataani katinnerit takutittanngilaat. Missingersuutit ilisimaneqanngitsut 0-iunngillat. Ulluinnarni malugisanut immikkoortup matuma Nuussinera atoruk; sakkut titarnerata Nuussinera sprintip angusaanik nuussisarpoq.",
   "scrum-daily-truncated": "Malugisat kingullerpaat 366 kisimik takutinneqarput.",
   "scrum-definition-of-done": "Naammassinerup nassuiaataa",
+  "scrum-definition-of-ready": "Piareersimanerup nassuiaataa",
   "scrum-edit-sprint": "Sprinti pilersaarutigineqartoq pilersiguk imaluunniit aaqqissoruk",
   "scrum-enabled": "Scrum-imik pilersaarusiorneq atulersiguk",
   "scrum-estimate": "Angissuseq",

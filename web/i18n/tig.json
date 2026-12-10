@@ -1929,6 +1929,7 @@
   "scrum-daily-observations-help": "ነፍሲ ወከፍ ዓንዲ ቀዳማይ ዝተመዝገበ ዕዙብ ናይ ምዕል UTC ዲብቲ ዝተርኣየ ሰዓት የርኢ። ዝጎደሉ አምዕል ኣይኣትዉን። እዞም ዕዙባት ኩሉ ለውጢ ኣይምዝግቡን ወይ ድምር መወዳእታ ምዕል ኣየርእዩን። ዘይፍለጡ ግምታት ዜሮ ኢኮኑን። ን ዕዙባት ምዕል ትግባር Export ናይዚ ክፍሊ ተጠቐም፤ ትግባር Export ናይ መሳርሒ መስመር ውጽኢታት ስፕሪንት የግዕዝ።",
   "scrum-daily-truncated": "እቶም ናይ ቀረባ 366 ዕዙባት ጥራይ ይርኣዩ።",
   "scrum-definition-of-done": "ትርጉም ዝተወድአ",
+  "scrum-definition-of-ready": "ትርጉም ድሉው",
   "scrum-edit-sprint": "ዝተመደበ sprint ፍጠር ወይ አስነ",
   "scrum-enabled": "መደብ Scrum ክፈት",
   "scrum-estimate": "ቅያስ",

@@ -1929,6 +1929,7 @@
   "scrum-daily-observations-help": "Fiecare bară arată prima observație înregistrată într-o zi UTC, la momentul afișat. Zilele lipsă sunt omise. Aceste observații nu înregistrează fiecare modificare și nu arată totaluri la sfârșitul zilei. Estimările necunoscute nu sunt zero. Folosiți acțiunea Exportă din această secțiune pentru observațiile zilnice; acțiunea Exportă din bara de instrumente exportă rezultatele sprintului.",
   "scrum-daily-truncated": "Sunt afișate doar cele mai recente 366 de observații.",
   "scrum-definition-of-done": "Definiția finalizării",
+  "scrum-definition-of-ready": "Definiția pregătirii",
   "scrum-edit-sprint": "Creează sau editează un sprint planificat",
   "scrum-enabled": "Activează planificarea Scrum",
   "scrum-estimate": "Estimare",

@@ -1929,6 +1929,7 @@
   "scrum-daily-observations-help": "Jogahine pacaz ozutab UTC-päivän ezmäišt kirjutadud homaičendad, ozutadud aigan mödhe. Puttujad päiväd ei ozutagoi. Nened homaičendad ei kirjutagoi jogahišt vajehtust i ei ozutagoi päivän lopun summid. Tundmatomad arvostused ei olgoi nollad. Kävutagat necen palan Export-tegendad päiviženke homaičendoiden täht; azegištpanelin Export-tegend eksportiruib sprintan satused.",
   "scrum-daily-truncated": "Ozutadas vaiše 366 jäl'gmäšt homaičendad.",
   "scrum-definition-of-done": "Tehtud-märičend",
+  "scrum-definition-of-ready": "Vaumuden-märičend",
   "scrum-edit-sprint": "Tehta vai vajehtada planiruidud sprint",
   "scrum-enabled": "Kändta päle Scrum-plananduz",
   "scrum-estimate": "Suruz'",

@@ -1929,6 +1929,7 @@
   "scrum-daily-observations-help": "Cada barra mostra a primeira observação registrada de um dia UTC, com a hora indicada. Os dias em falta são omitidos. Estas observações não registram todas as alterações nem mostram totais de fim do dia. As estimativas desconhecidas não são zero. Use a ação Exportar desta seção para as observações diárias; a ação Exportar da barra de ferramentas exporta os resultados do sprint.",
   "scrum-daily-truncated": "São mostradas apenas as 366 observações mais recentes.",
   "scrum-definition-of-done": "Definição de concluído",
+  "scrum-definition-of-ready": "Definição de preparado",
   "scrum-edit-sprint": "Criar ou editar um sprint planejado",
   "scrum-enabled": "Ativar o planejamento Scrum",
   "scrum-estimate": "Estimativa",

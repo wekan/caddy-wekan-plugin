@@ -1929,6 +1929,7 @@
   "scrum-daily-observations-help": "Bara iṅwe na iṅwe i sumbedza zwo vhonwaho zwa u thoma zwo rekhodiwaho zwa ḓuvha ḽa UTC, kha tshifhinga tsho sumbedzwaho. Maḓuvha a si ho a sa sumbedzwi. Zwo vhonwaho izwi a zwi rekhodi tshanduko iṅwe na iṅwe kana u sumbedza tshanganyelo tsha magumo a ḓuvha. Khakhathelo dzi sa ḓivhiwi a si ziro. Shumisani nyito ya Export ya tshipiḓa itshi kha zwo vhonwaho zwa ḓuvha ḽiṅwe na ḽiṅwe; nyito ya Export ya bara ya zwishumiswa i bvisela nnḓa mvelelo dza sprint.",
   "scrum-daily-truncated": "Ho sumbedzwa zwo vhonwaho zwa 366 zwa zwino fhedzi.",
   "scrum-definition-of-done": "Ṱhalutshedzo ya zwo Fhela",
+  "scrum-definition-of-ready": "Ṱhalutshedzo ya zwo Lugela",
   "scrum-edit-sprint": "Ita kana lulamisa sprint yo dzudzanywaho",
   "scrum-enabled": "Thoma u dzudzanya ha Scrum",
   "scrum-estimate": "Nyanganyelo",

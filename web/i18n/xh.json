@@ -1929,6 +1929,7 @@
   "scrum-daily-observations-help": "Ibha nganye ibonisa okuqatshelwe kuqala kwaza kwarekhodwa ngosuku lwe-UTC, ngexesha elibonisiweyo. Iintsuku ezingekhoyo azifakwa. Oku kuqatshelweyo akurekhodi lonke utshintsho okanye kubonise amanani okuphela kosuku. Uqikelelo olungaziwayo alunguziro. Sebenzisa isenzo sokuthumela ngaphandle seli candelo ukufumana okuqatshelwe yonke imihla; isenzo sokuthumela ngaphandle kwibha yezixhobo sithumela iziphumo ze-sprint.",
   "scrum-daily-truncated": "Kuboniswa kuphela okuqatshelweyo kwamva nje okungu-366.",
   "scrum-definition-of-done": "Inkcazelo yokugqitywa komsebenzi",
+  "scrum-definition-of-ready": "Inkcazelo yokulungela umsebenzi",
   "scrum-edit-sprint": "Yenza okanye uhlele i-sprint ecwangcisiweyo",
   "scrum-enabled": "Vumela ucwangciso lwe-Scrum",
   "scrum-estimate": "Uqikelelo",

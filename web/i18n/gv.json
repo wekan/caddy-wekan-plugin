@@ -1929,6 +1929,7 @@
   "scrum-daily-observations-help": "Ta dagh barr taishbyney yn chied vaght recortit jeh laa UTC, ec y cowrey traa ry-akin. Ta laghyn coayllit faagit magh. Cha nel ny baghtyn shoh recortaghey dagh caghlaa ny taishbyney coontey slane ec jerrey yn laa. Cha nee nearee ta ooley gyn fys. Ymmyd Cur magh yn ayrn shoh son baghtyn gagh laa; ta Cur magh y varr greie cur magh eiyrtyssyn y ratch.",
   "scrum-daily-truncated": "Cha nel agh ny 366 baghtyn s'noa ry-akin.",
   "scrum-definition-of-done": "Meanaghey Jeant",
+  "scrum-definition-of-ready": "Meanaghey Aarloo",
   "scrum-edit-sprint": "Croo ny reaghey ratch plannit",
   "scrum-enabled": "Cur planney Scrum er",
   "scrum-estimate": "Ooley",

@@ -1929,6 +1929,7 @@
   "scrum-daily-observations-help": "Cada barra amuesa la primer observación rexistrada d'un día UTC, cola marca de tiempu amosada. Los díes ausentes omítense. Estes observaciones nun rexistren cada cambéu nin amuesen totales de fin de día. Les estimaciones desconocíes nun son cero. Usa l'aición Esportar d'esta seición pa les observaciones diaries; l'aición Esportar de la barra de ferramientes esporta los resultaos de la iteración.",
   "scrum-daily-truncated": "Namás s'amuesen les 366 observaciones más recientes.",
   "scrum-definition-of-done": "Definición de fecho",
+  "scrum-definition-of-ready": "Definición de preparáu",
   "scrum-edit-sprint": "Crear o editar una iteración planificada",
   "scrum-enabled": "Activar la planificación Scrum",
   "scrum-estimate": "Estimación",

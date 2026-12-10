@@ -1937,6 +1937,7 @@
   "scrum-daily-observations-help": "Each bar shows the first recorded observation of a UTC day, at the timestamp shown. Missing days are omitted. These observations do not record every change or show end-of-day totals. Unknown estimates are not zero. Use this section's Export action for daily observations; the toolbar Export action exports sprint results.",
   "scrum-daily-truncated": "Only the most recent 366 observations are shown.",
   "scrum-definition-of-done": "Definition of Done",
+  "scrum-definition-of-ready": "Definition of Ready",
   "scrum-edit-sprint": "Create or edit a planned sprint",
   "scrum-enabled": "Enable Scrum planning",
   "scrum-estimate": "Estimate",

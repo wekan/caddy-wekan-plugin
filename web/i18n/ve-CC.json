@@ -1929,6 +1929,7 @@
   "scrum-daily-observations-help": "Ogni bara ła mostra ła prima osservasion registrà de un dì UTC, a l'ora mostrà. I dì che manca i ze omessi. Ste osservasion no łe registra ogni canbiamento e no łe mostra i totałi de fine dì. Łe stime sconossùe no łe ze zero. Dòpara l'asion Esporta de sta sesion par łe osservasion de ogni dì; l'asion Esporta de ła bara dei strumenti ła esporta i risultati del sprint.",
   "scrum-daily-truncated": "Ghe ze mostrà soło łe 366 osservasion pì resenti.",
   "scrum-definition-of-done": "Definision de Fato",
+  "scrum-definition-of-ready": "Definision de Pronto",
   "scrum-edit-sprint": "Crea o modìfega un sprint pianificà",
   "scrum-enabled": "Ativa ła pianificasion Scrum",
   "scrum-estimate": "Stima",

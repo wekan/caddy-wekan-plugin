@@ -1929,6 +1929,7 @@
   "scrum-daily-observations-help": "Vsak stolpec prikazuje prvo zabeleženo opažanje dneva po UTC ob prikazanem časovnem žigu. Manjkajoči dnevi so izpuščeni. Ta opažanja ne beležijo vsake spremembe in ne prikazujejo skupnih vrednosti ob koncu dneva. Neznane ocene niso ničelne. Za dnevna opažanja uporabite dejanje Izvozi v tem razdelku; dejanje Izvozi v orodni vrstici izvozi rezultate sprinta.",
   "scrum-daily-truncated": "Prikazanih je le zadnjih 366 opažanj.",
   "scrum-definition-of-done": "Opredelitev dokončanosti",
+  "scrum-definition-of-ready": "Opredelitev pripravljenosti",
   "scrum-edit-sprint": "Ustvari ali uredi načrtovani sprint",
   "scrum-enabled": "Omogoči načrtovanje Scrum",
   "scrum-estimate": "Ocena",

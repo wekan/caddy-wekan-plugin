@@ -1929,6 +1929,7 @@
   "scrum-daily-observations-help": "Kóžda hrjada prěnje zapisane wobkedźbowanje dnja UTC při pokazanym časowym znamješku pokazuje. Falowace dny so wuwostaja. Tute wobkedźbowanja kóždu změnu njezapisuja ani cyłkowne hódnoty na kóncu dnja njepokazuja. Njeznate šacowanja njejsu nula. Wužiwajće akciju Eksportować tutoho wotrězka za wšědne wobkedźbowanja; akcija Eksportować w symbolowej lajsće wuslědki sprinta eksportuje.",
   "scrum-daily-truncated": "Jenož najnowše 366 wobkedźbowanjow so pokazuja.",
   "scrum-definition-of-done": "Definicija dokónčenja",
+  "scrum-definition-of-ready": "Definicija přihotowanosće",
   "scrum-edit-sprint": "Planowany sprint wutworić abo wobdźěłać",
   "scrum-enabled": "Planowanje Scrum zmóžnić",
   "scrum-estimate": "Šacowanje",

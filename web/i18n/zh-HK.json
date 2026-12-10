@@ -1929,6 +1929,7 @@
   "scrum-daily-observations-help": "每個長條顯示 UTC 當天在所示時間首次記錄的觀測值。沒有資料的日期會省略。這些觀測值不會記錄每次變更，也不代表每日結束時的總計。未知估算不等於零。請使用本區段的匯出動作匯出每日觀測值；工具列的匯出動作會匯出衝刺結果。",
   "scrum-daily-truncated": "僅顯示最近 366 筆觀測值。",
   "scrum-definition-of-done": "完成的定義",
+  "scrum-definition-of-ready": "就緒的定義",
   "scrum-edit-sprint": "建立或編輯已規劃的衝刺",
   "scrum-enabled": "啟用 Scrum 規劃",
   "scrum-estimate": "估算",

@@ -1929,6 +1929,7 @@
   "scrum-daily-observations-help": "Seallaidh gach bàr a' chiad bheachd clàraichte de latha UTC, aig an stampa-ama a chithear. Thèid làithean a tha a dhìth fhàgail às. Cha chlàraich na beachdan seo gach atharrachadh agus cha seall iad suimean iomlan deireadh an latha. Chan eil tuairmsean neo-aithnichte co-ionann ri neoni. Cleachd gnìomh Às-phortaich na h-earrainn seo airson nam beachdan làitheil; às-phortaichidh gnìomh Às-phortaich a' bhàr-inneal toraidhean an sprint.",
   "scrum-daily-truncated": "Chan fhaic thu ach na 366 beachdan clàraichte as ùire.",
   "scrum-definition-of-done": "Mìneachadh air Deiseil",
+  "scrum-definition-of-ready": "Mìneachadh air Ullamh",
   "scrum-edit-sprint": "Cruthaich no deasaich sprint planaichte",
   "scrum-enabled": "Cuir planadh Scrum an comas",
   "scrum-estimate": "Tuairmse",

@@ -1929,6 +1929,7 @@
   "scrum-daily-observations-help": "Buri murongo werekana icyagaragaye cya mbere cyanditswe ku munsi wa UTC, ku isaha yerekanwa. Iminsi ibura ntigaragazwa. Ibi byagaragaye ntibyandika buri mpinduka cyangwa ngo byerekane igiteranyo cyo ku iherezo ry'umunsi. Igereranya ritazwi si zeru. Koresha igikorwa cya Sohora cy'iki gice ku byagaragaye bya buri munsi; igikorwa cya Sohora cyo ku murongo w'ibikoresho gisohora ibyavuye muri sprint.",
   "scrum-daily-truncated": "Ibyagaragaye 366 biheruka gusa ni byo byerekanwa.",
   "scrum-definition-of-done": "Igisobanuro cy'Icyarangiye",
+  "scrum-definition-of-ready": "Igisobanuro cy'Icyiteguye",
   "scrum-edit-sprint": "Kora cyangwa uhindure sprint iteganyijwe",
   "scrum-enabled": "Fungura igenamigambi rya Scrum",
   "scrum-estimate": "Ingano",

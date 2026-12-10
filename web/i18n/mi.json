@@ -1929,6 +1929,7 @@
   "scrum-daily-observations-help": "Ka whakaatu ia pae i te kitenga tuatahi i tuhia mō tētahi rā UTC, i te waitohu wā e whakaaturia ana. Ka waiho ngā rā kāore he kitenga. Kāore ēnei kitenga e tuhi i ia panonitanga, e whakaatu rānei i ngā tapeke o te mutunga o te rā. Ko ngā whakatau tata kāore e mōhiotia ehara i te kore. Whakamahia te mahi Kaweatu o tēnei wāhanga mō ngā kitenga o ia rā; ko te mahi Kaweatu o te paeutauta ka kawe atu i ngā hua o te wā mahi poto.",
   "scrum-daily-truncated": "Ko ngā kitenga 366 hou rawa anake ka whakaaturia.",
   "scrum-definition-of-done": "Whakamāramatanga o te mahi kua oti",
+  "scrum-definition-of-ready": "Whakamāramatanga o te mahi kua rite",
   "scrum-edit-sprint": "Waihanga, whakatika rānei i tētahi wā mahi poto kua whakamaheretia",
   "scrum-enabled": "Whakahohe i te whakamahere Scrum",
   "scrum-estimate": "Whakatau tata",

@@ -1929,6 +1929,7 @@
   "scrum-daily-observations-help": "Cada barra ammustrat sa prima osservatzione registrada de una die UTC, a s'ora indicada. Is dies chi mancant sunt omìtidas. Custas osservatziones non registrant cada càmbiu e non ammustrant is totales de fine de die. Is istimas disconnotas non sunt zero. Imprea s'atzione Esporta de custa setzione pro is osservatziones de cada die; s'atzione Esporta de sa barra de ainas esportat is resurtados de s'iteratzione.",
   "scrum-daily-truncated": "Sunt ammustradas isceti is ùrtimas 366 osservatziones.",
   "scrum-definition-of-done": "Definitzione de cumpletadu",
+  "scrum-definition-of-ready": "Definitzione de prontu",
   "scrum-edit-sprint": "Crea o modìfica un'iteratzione pianificada",
   "scrum-enabled": "Ativa sa pianificatzione Scrum",
   "scrum-estimate": "Istima",

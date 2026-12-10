@@ -1929,6 +1929,7 @@
   "scrum-daily-observations-help": "Setiap bar menunjukkan pemerhatian pertama yang direkodkan pada hari UTC, pada cap masa yang dipaparkan. Hari tanpa data tidak disertakan. Pemerhatian ini tidak merekodkan setiap perubahan atau menunjukkan jumlah akhir hari. Anggaran yang tidak diketahui bukan sifar. Gunakan tindakan Eksport bahagian ini untuk pemerhatian harian; tindakan Eksport pada bar alat mengeksport hasil pecutan.",
   "scrum-daily-truncated": "Hanya 366 pemerhatian terkini ditunjukkan.",
   "scrum-definition-of-done": "Takrif selesai",
+  "scrum-definition-of-ready": "Takrif sedia",
   "scrum-edit-sprint": "Cipta atau sunting pecutan yang dirancang",
   "scrum-enabled": "Dayakan perancangan Scrum",
   "scrum-estimate": "Anggaran",

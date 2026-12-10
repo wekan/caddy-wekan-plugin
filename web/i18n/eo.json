@@ -1929,6 +1929,7 @@
   "scrum-daily-observations-help": "Ĉiu stango montras la unuan registritan observon de UTC-tago, je la montrita tempomarko. Mankantaj tagoj estas preterlasitaj. Ĉi tiuj observoj ne registras ĉiun ŝanĝon aŭ montras sumojn je la fino de la tago. Nekonataj taksoj ne estas nulaj. Uzu la agon Eksporti de ĉi tiu sekcio por ĉiutagaj observoj; la ago Eksporti en la ilobreto eksportas sprintajn rezultojn.",
   "scrum-daily-truncated": "Nur la plej lastaj 366 observoj estas montrataj.",
   "scrum-definition-of-done": "Difino de finiteco",
+  "scrum-definition-of-ready": "Difino de preteco",
   "scrum-edit-sprint": "Krei aŭ redakti planitan sprinton",
   "scrum-enabled": "Ŝalti planadon per Scrum",
   "scrum-estimate": "Takso",

@@ -43,6 +43,10 @@
                 .scrum-progress-bar(style="{{.HistoryJob.Style}}")
         if .Data.partial
           p.scrum-partial-report(role="status") {{t $.L "scrum-partial-report"}}
+        if .Settings.definitionOfReady
+          details.js-scrum-definition-of-ready
+            summary {{t $.L "scrum-definition-of-ready"}}
+            p.scrum-definition-text {{.Settings.definitionOfReady}}
         if .CanAdmin
           details.scrum-settings
             summary {{t $.L "scrum-settings"}}
@@ -57,6 +61,8 @@
                 textarea(name="productGoal") {{.Settings.productGoal}}
               label {{t $.L "scrum-definition-of-done"}}
                 textarea(name="definitionOfDone") {{.Settings.definitionOfDone}}
+              label {{t $.L "scrum-definition-of-ready"}}
+                textarea(name="definitionOfReady") {{.Settings.definitionOfReady}}
               each a in .Accountabilities
                 label {{.Label}}
                   if .Multiple

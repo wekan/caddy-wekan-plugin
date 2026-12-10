@@ -1929,6 +1929,7 @@
   "scrum-daily-observations-help": "Mỗi cột hiển thị ghi nhận đầu tiên của một ngày theo UTC, tại thời điểm được hiển thị. Những ngày thiếu được bỏ qua. Các ghi nhận này không lưu mọi thay đổi hay thể hiện tổng cuối ngày. Ước lượng chưa biết không phải bằng không. Dùng thao tác Xuất của mục này để xuất ghi nhận hằng ngày; thao tác Xuất trên thanh công cụ xuất kết quả đợt phát triển.",
   "scrum-daily-truncated": "Chỉ hiển thị 366 ghi nhận gần nhất.",
   "scrum-definition-of-done": "Tiêu chuẩn hoàn thành",
+  "scrum-definition-of-ready": "Tiêu chuẩn sẵn sàng",
   "scrum-edit-sprint": "Tạo hoặc chỉnh sửa đợt phát triển đã lên kế hoạch",
   "scrum-enabled": "Bật lập kế hoạch Scrum",
   "scrum-estimate": "Ước lượng",

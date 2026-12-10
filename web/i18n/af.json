@@ -1929,6 +1929,7 @@
   "scrum-daily-observations-help": "Elke staaf toon die eerste aangetekende waarneming van 'n UTC-dag op die aangeduide tydstip. Dae sonder waarnemings word weggelaat. Hierdie waarnemings teken nie elke verandering aan of toon totale aan die einde van die dag nie. Onbekende ramings is nie nul nie. Gebruik hierdie afdeling se uitvoerhandeling vir daaglikse waarnemings; die nutsbalk se uitvoerhandeling voer naelloopresultate uit.",
   "scrum-daily-truncated": "Slegs die jongste 366 waarnemings word gewys.",
   "scrum-definition-of-done": "Definisie van voltooi",
+  "scrum-definition-of-ready": "Definisie van gereed",
   "scrum-edit-sprint": "Skep of wysig 'n beplande naelloop",
   "scrum-enabled": "Aktiveer Scrum-beplanning",
   "scrum-estimate": "Raming",

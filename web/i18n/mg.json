@@ -1929,6 +1929,7 @@
   "scrum-daily-observations-help": "Ny tsanganana tsirairay dia mampiseho ny fandinihana voalohany voarakitra tamin'ny andro UTC iray, amin'ny fotoana voatondro. Tsy aseho ny andro tsy misy firaketana. Tsy mirakitra ny fiovana rehetra na mampiseho ny fitambaran'ny faran'ny andro ireo fandinihana ireo. Tsy aotra ny tombana tsy fantatra. Ampiasao ny hetsika Fanondranana ato amin'ity fizarana ity ho an'ny fandinihana isan'andro; ny hetsika Fanondranana eo amin'ny bara fitaovana dia manondrana ny vokatry ny tsingerin'asa.",
   "scrum-daily-truncated": "Ny fandinihana 366 farany indrindra ihany no aseho.",
   "scrum-definition-of-done": "Famaritana ny hoe vita",
+  "scrum-definition-of-ready": "Famaritana ny hoe vonona",
   "scrum-edit-sprint": "Mamoròna na ovay ny tsingerin'asa voalahatra",
   "scrum-enabled": "Alefaso ny fandrindrana Scrum",
   "scrum-estimate": "Tombana",

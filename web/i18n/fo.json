@@ -1929,6 +1929,7 @@
   "scrum-daily-observations-help": "Hvør stabbur vísir fyrstu skrásettu eygleiðingina ein UTC-dag, við vístu tíðarmerkingini. Dagar, ið vanta, verða lopnir um. Hesar eygleiðingar skráseta ikki hvørja broyting og vísa ikki samanteljingar við dagsenda. Ókendar metingar eru ikki null. Brúka útflutningsgerðina í hesum parti fyri dagligar eygleiðingar; útflutningsgerðin í amboðsstikuni flytur úrslitini av arbeiðsskeiðinum út.",
   "scrum-daily-truncated": "Bert tær seinastu 366 eygleiðingarnar verða vístar.",
   "scrum-definition-of-done": "Treytir fyri at vera liðugt",
+  "scrum-definition-of-ready": "Treytir fyri at vera klárt at byrja",
   "scrum-edit-sprint": "Stovna ella broyt eitt ætlað arbeiðsskeið",
   "scrum-enabled": "Virkja Scrum-ætlanlegging",
   "scrum-estimate": "Meting",

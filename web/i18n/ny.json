@@ -1929,6 +1929,7 @@
   "scrum-daily-observations-help": "Mzere uliwonse umaonetsa chowonedwa choyamba cholembedwa cha tsiku la UTC, pa nthawi yoonetsedwa. Masiku osowa sanaikidwe. Zowonedwa zimenezi sizilemba kusintha kulikonse kapena kuonetsa ziŵerengero za kumapeto kwa tsiku. Kuyerekeza kosadziwika si ziro. Gwiritsani ntchito chochita cha Tulutsani cha gawo ili pa zowonedwa za tsiku ndi tsiku; chochita cha Tulutsani pa bala ya zida chimatulutsa zotsatira za sprint.",
   "scrum-daily-truncated": "Zowonedwa 366 zaposachedwa kwambiri zokha ndi zomwe zikuonetsedwa.",
   "scrum-definition-of-done": "Tanthauzo la Kutha",
+  "scrum-definition-of-ready": "Tanthauzo la Kukonzeka",
   "scrum-edit-sprint": "Pangani kapena sinthani sprint yokonzedwa",
   "scrum-enabled": "Yatsani kukonzekera kwa Scrum",
   "scrum-estimate": "Kukula",

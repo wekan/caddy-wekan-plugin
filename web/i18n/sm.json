@@ -1929,6 +1929,7 @@
   "scrum-daily-observations-help": "O pa taitasi e faaali ai le matauga muamua na faamaumauina o se aso UTC, i le taimi o loo faaalia. O aso e misi e le faaalia. E le faamaumauina e nei matauga suiga uma pe faaali aofai i le faaiuga o le aso. O fuafuaga e le iloa e le o ni zero. Faaaoga le gaioiga Auina atu o lenei vaega mo matauga o aso taitasi; o le gaioiga Auina atu i le pa meafaigaluega e auina atu ai iuga o le sprint.",
   "scrum-daily-truncated": "E na o matauga lata mai e 366 o loo faaalia.",
   "scrum-definition-of-done": "Faauigaga o le Maea",
+  "scrum-definition-of-ready": "Faauigaga o le Sauni",
   "scrum-edit-sprint": "Fausia pe teuteu se sprint ua fuafuaina",
   "scrum-enabled": "Faaola le fuafuaga Scrum",
   "scrum-estimate": "Telē",

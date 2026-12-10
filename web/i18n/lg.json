@@ -1929,6 +1929,7 @@
   "scrum-daily-observations-help": "Buli kipande kiraga ekyetegerezeddwa ekisooka ekyawandiikibwa ku lunaku lwa UTC, ku kiseera ekiragiddwa. Ennaku ezibulawo zirekebwa. Ebyetegerezeddwa bino tebiwandiika buli nkyukakyuka wadde okulaga emigatte egy'enkomerero y'olunaku. Okubalirira okutamanyiddwa si zero. Kozesa ekikolwa kya Fulumya eky'ekitundu kino ku byetegerezeddwa bya buli lunaku; ekikolwa kya Fulumya eky'omu toolbar kifulumya ebivudde mu sprint.",
   "scrum-daily-truncated": "Ebyetegerezeddwa 366 ebisembyeyo byokka bye biragiddwa.",
   "scrum-definition-of-done": "Ennyonyola y'Ekiwedde",
+  "scrum-definition-of-ready": "Ennyonyola y'Ekyetegefu",
   "scrum-edit-sprint": "Kola oba kyusa sprint etegekeddwa",
   "scrum-enabled": "Koleeza entegeka ya Scrum",
   "scrum-estimate": "Bunene",

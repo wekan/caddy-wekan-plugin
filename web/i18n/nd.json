@@ -1929,6 +1929,7 @@
   "scrum-daily-observations-help": "Ibha ngayinye itshengisa okubonwe kokuqala okubhaliweyo kwelanga le-UTC, ngesikhathi esitshengisiweyo. Amalanga angekho atshiyiwe. Lokhu okubonwayo kakubhali konke ukutshintsha loba kutshengise izamba zokucina kwelanga. Izilinganiso ezingaziwayo kaziso zikazero. Sebenzisa isenzo esithi Thumela salesi sigaba ekuboneni kwansuku zonke; isenzo esithi Thumela sebha yamathuluzi sithumela imiphumela ye-sprint.",
   "scrum-daily-truncated": "Kutshengiswa okubonwe okungu-366 kwakamuva kuphela.",
   "scrum-definition-of-done": "Incazelo yokuqediweyo",
+  "scrum-definition-of-ready": "Incazelo yokulungele",
   "scrum-edit-sprint": "Dala loba uhlele i-sprint ehleliweyo",
   "scrum-enabled": "Vula ukuhlela kwe-Scrum",
   "scrum-estimate": "Ubukhulu",

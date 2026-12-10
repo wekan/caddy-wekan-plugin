@@ -1929,6 +1929,7 @@
   "scrum-daily-observations-help": "Har bir ustun UTC boʻyicha kunning birinchi qayd etilgan kuzatuvini koʻrsatilgan vaqtda aks ettiradi. Maʼlumot yoʻq kunlar tashlab ketiladi. Bu kuzatuvlar har bir oʻzgarishni qayd etmaydi va kun oxiridagi jami qiymatlarni koʻrsatmaydi. Nomaʼlum baholar nol emas. Kunlik kuzatuvlar uchun shu boʻlimdagi Eksport amalidan foydalaning; asboblar panelidagi Eksport amali sprint natijalarini eksport qiladi.",
   "scrum-daily-truncated": "Faqat eng soʻnggi 366 ta kuzatuv koʻrsatilgan.",
   "scrum-definition-of-done": "Bajarilganlik mezonlari",
+  "scrum-definition-of-ready": "Tayyorlik mezonlari",
   "scrum-edit-sprint": "Rejalashtirilgan sprintni yaratish yoki tahrirlash",
   "scrum-enabled": "Scrum rejalashtirishni yoqish",
   "scrum-estimate": "Baho",

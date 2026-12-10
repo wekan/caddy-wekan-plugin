@@ -1929,6 +1929,7 @@
   "scrum-daily-observations-help": "ʻOku fakahā ʻe he pā takitaha ʻa e vakai ʻuluaki naʻe lekooti ʻi ha ʻaho UTC, ʻi he taimi ʻoku fakahā. ʻOku ʻikai fakakau ʻa e ngaahi ʻaho ʻoku ʻikai ʻi ai. ʻOku ʻikai lekooti ʻe he ngaahi vakai ko ʻeni ʻa e liliu kotoa pē pe fakahā ʻa e fakakātoa ʻi he ngataʻanga ʻo e ʻaho. ʻOku ʻikai noa ʻa e ngaahi fakafuofua ʻikai ʻiloa. Ngāueʻaki ʻa e ngāue ʻAve ki tuʻa ʻo e konga ko ʻeni ki he ngaahi vakai fakaʻaho; ʻoku ʻave ki tuʻa ʻe he ngāue ʻAve ki tuʻa ʻi he laine meʻangāue ʻa e ngaahi ola ʻo e sprint.",
   "scrum-daily-truncated": "Ko e vakai fakamuimui taha pē ʻe 366 ʻoku fakahā.",
   "scrum-definition-of-done": "ʻUhinga ʻo e kuo ʻosi",
+  "scrum-definition-of-ready": "ʻUhinga ʻo e mateuteu",
   "scrum-edit-sprint": "Faʻu pe fakatonutonu ha sprint kuo palani",
   "scrum-enabled": "Fakaʻatā ʻa e palani Scrum",
   "scrum-estimate": "Fakafuofua",

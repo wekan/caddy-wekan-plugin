@@ -1934,6 +1934,7 @@
   "scrum-daily-observations-help": "Minden oszlop az adott UTC-nap első rögzített megfigyelését mutatja a feltüntetett időpontban. A hiányzó napok kimaradnak. Ezek a megfigyelések nem rögzítenek minden változást, és nem mutatnak nap végi összesítést. Az ismeretlen becslések nem nullák. A napi megfigyelésekhez ennek a szakasznak az Exportálás műveletét használja; az eszköztár Exportálás művelete a sprint eredményeit exportálja.",
   "scrum-daily-truncated": "Csak a legutóbbi 366 megfigyelés látható.",
   "scrum-definition-of-done": "A kész állapot meghatározása",
+  "scrum-definition-of-ready": "A kezdésre kész állapot meghatározása",
   "scrum-edit-sprint": "Tervezett sprint létrehozása vagy szerkesztése",
   "scrum-enabled": "Scrum-tervezés engedélyezése",
   "scrum-estimate": "Becslés",

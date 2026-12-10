@@ -1929,6 +1929,7 @@
   "scrum-daily-observations-help": "Ogni barra mostra 'a primma osservazzione registrata 'e nu juorno UTC, a ll'ora mustrata. 'E juorne ca mancano veneno omisse. St'osservazzione nun registrano ogni cagnamento e nun mostrano 'e tutale 'e fine jurnata. 'E stime scanusciute nun songo zero. Usa ll'azzione Esporta 'e sta sezzione pe ll'osservazzione 'e ogni juorno; ll'azzione Esporta d'a barra 'e strumiente esporta 'e resultate 'e ll'iterazzione.",
   "scrum-daily-truncated": "Veneno mustrate sulo ll'ùrdeme 366 osservazzione.",
   "scrum-definition-of-done": "Definizzione 'e fernuto",
+  "scrum-definition-of-ready": "Definizzione 'e pronto",
   "scrum-edit-sprint": "Crea o cagna n'iterazzione pianificata",
   "scrum-enabled": "Attiva 'a pianificazzione Scrum",
   "scrum-estimate": "Stima",

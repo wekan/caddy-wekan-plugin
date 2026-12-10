@@ -1929,6 +1929,7 @@
   "scrum-daily-observations-help": "Her sütün UTC gününiň ilkinji ýazga alnan gözegçiligini görkezilen wagt belliginde görkezýär. Maglumaty ýok günler goýberilýär. Bu gözegçilikler her üýtgeşmäni ýazga almaýar ýa-da günüň ahyryndaky jemi bahalary görkezmeýär. Näbelli çaklamalar nol däldir. Gündelik gözegçilikler üçin şu bölümiň Eksport hereketini ulan; gurallar paneliniň Eksport hereketi sprintiň netijelerini eksport edýär.",
   "scrum-daily-truncated": "Diňe iň soňky 366 gözegçilik görkezilýär.",
   "scrum-definition-of-done": "Tamamlanmagyň kesgitlemesi",
+  "scrum-definition-of-ready": "Taýýarlygyň kesgitlemesi",
   "scrum-edit-sprint": "Meýilleşdirilen sprinti döret ýa-da redaktirle",
   "scrum-enabled": "Scrum meýilnamalaşdyrmasyny işjeňleşdir",
   "scrum-estimate": "Çaklama",

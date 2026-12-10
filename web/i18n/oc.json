@@ -1929,6 +1929,7 @@
   "scrum-daily-observations-help": "Cada barra aficha la primièra observacion enregistrada d'un jorn UTC, a la data e l'ora indicadas. Los jorns absents son omeses. Aquestas observacions enregistran pas cada cambiament e afichan pas los totals de fin de jorn. Las estimacions desconegudas son pas zèro. Utilizatz l'accion Exportar d'aquesta seccion per las observacions quotidianas ; l'accion Exportar de la barra d'aisinas expòrta los resultats de l'iteracion.",
   "scrum-daily-truncated": "Sonque las 366 observacions mai recentas son afichadas.",
   "scrum-definition-of-done": "Definicion d'acabat",
+  "scrum-definition-of-ready": "Definicion de prèst",
   "scrum-edit-sprint": "Crear o modificar una iteracion planificada",
   "scrum-enabled": "Activar la planificacion Scrum",
   "scrum-estimate": "Estimacion",

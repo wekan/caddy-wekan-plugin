@@ -1929,6 +1929,7 @@
   "scrum-daily-observations-help": "Çdo shtyllë tregon vëzhgimin e parë të regjistruar të një dite UTC, në kohën e shënuar. Ditët që mungojnë nuk përfshihen. Këto vëzhgime nuk regjistrojnë çdo ndryshim dhe nuk tregojnë totalet në fund të ditës. Vlerësimet e panjohura nuk janë zero. Përdor veprimin Eksporto të këtij seksioni për vëzhgimet ditore; veprimi Eksporto në shiritin e mjeteve eksporton rezultatet e sprintit.",
   "scrum-daily-truncated": "Shfaqen vetëm 366 vëzhgimet më të fundit.",
   "scrum-definition-of-done": "Përkufizimi i përfundimit",
+  "scrum-definition-of-ready": "Përkufizimi i gatishmërisë",
   "scrum-edit-sprint": "Krijo ose redakto një sprint të planifikuar",
   "scrum-enabled": "Aktivizo planifikimin me Scrum",
   "scrum-estimate": "Vlerësimi",
