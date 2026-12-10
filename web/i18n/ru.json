@@ -1,4 +1,5 @@
 {
+  "at-risk-reason-sent-back": "возвращалась назад __count__ раз",
   "forecast-not-enough": "Недостаточно завершённых карточек для прогноза",
   "edit-checklist-items-as-text": "Редактировать как текст",
   "editChecklistItemsAsTextPopup-title": "Редактировать элементы чек-листа как текст",

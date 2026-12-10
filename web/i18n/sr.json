@@ -1,4 +1,5 @@
 {
+  "at-risk-reason-sent-back": "враћена уназад __count__ пута",
   "forecast-not-enough": "Нема довољно завршених картица за прогнозу",
   "edit-checklist-items-as-text": "Уреди као текст",
   "editChecklistItemsAsTextPopup-title": "Уреди ставке контролне листе као текст",

@@ -1,4 +1,5 @@
 {
+  "at-risk-reason-sent-back": "поверталася назад __count__ разів",
   "forecast-not-enough": "Недостатньо завершених карток для прогнозу",
   "edit-checklist-items-as-text": "Редагувати як текст",
   "editChecklistItemsAsTextPopup-title": "Редагувати елементи чек-листа як текст",

@@ -1,4 +1,5 @@
 {
+  "at-risk-reason-sent-back": "devuelta atrás __count__ veces",
   "forecast-not-enough": "No hay suficientes tarjetas terminadas para prever",
   "edit-checklist-items-as-text": "Editar como texto",
   "editChecklistItemsAsTextPopup-title": "Editar los elementos de la lista de verificación como texto",

@@ -97,11 +97,33 @@ func TestMinicardAtRisk(t *testing.T) {
 		_, html := get(t, client, w.srv.URL+"/b/"+b.ID+"/risk")
 		return html
 	}
+	details := func() string {
+		t.Helper()
+		_, html := get(t, client, w.srv.URL+"/b/"+b.ID+"/risk/"+b.Card)
+		return html
+	}
+	const later = "riskLaterList"
+	if _, err := w.db.Collection("lists").InsertOne(ctx, bson.M{"_id": later, "boardId": b.ID, "sort": 100, "archived": false}); err != nil {
+		t.Fatal(err)
+	}
+	for i := 0; i < 2; i++ {
+		if _, err := w.db.Collection("activities").InsertOne(ctx, bson.M{"_id": randomID(), "boardId": b.ID, "cardId": b.Card,
+			"listId": b.List, "oldListId": later, "activityType": "moveCard", "createdAt": time.Now()}); err != nil {
+			t.Fatal(err)
+		}
+	}
 	update("cards", b.Card, bson.M{"dueAt": time.Now().Add(-time.Hour)})
 	if html := page(); !strings.Contains(html, `js-minicard-at-risk" title="overdue"`) {
 		t.Fatalf("overdue card badge: class=%v tooltip=%v due=%v risk source=%+v order=%v",
 			strings.Contains(html, "js-minicard-at-risk"), strings.Contains(html, "overdue"), strings.Contains(html, "minicard-date-due"),
 			w.s.riskCards(ctx, bson.A{b.Card}), sideFieldOrder(bson.M{}, "minicard"))
+	}
+	if html := details(); !strings.Contains(html, "js-card-at-risk") || !strings.Contains(html, "moved back 2 times") {
+		t.Fatal("opened card is missing the backward-move reason")
+	}
+	update("boards", b.ID, bson.M{"allowsAtRiskOnCard": false})
+	if strings.Contains(details(), "js-card-at-risk") {
+		t.Fatal("opened card shows the disabled At Risk row")
 	}
 	update("cards", b.Card, bson.M{"dueComplete": true})
 	if strings.Contains(page(), "js-minicard-at-risk") {

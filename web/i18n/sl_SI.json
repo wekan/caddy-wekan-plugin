@@ -1,4 +1,5 @@
 {
+  "at-risk-reason-sent-back": "premaknjena nazaj __count__-krat",
   "forecast-not-enough": "Ni dovolj dokončanih kartic za napoved",
   "edit-checklist-items-as-text": "Uredi kot besedilo",
   "editChecklistItemsAsTextPopup-title": "Uredi elemente kontrolnega seznama kot besedilo",

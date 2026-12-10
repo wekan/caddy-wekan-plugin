@@ -1286,6 +1286,11 @@ func (s *Server) boardPage(w http.ResponseWriter, r *http.Request, u *User) {
 					}
 				}
 			}
+			if boardFlag(rawBoard, "allowsAtRiskOnCard", true) && rawCard["deletedAt"] == nil {
+				if risk := s.cardRisks(r.Context(), b, viewer, []*Card{&c}, time.Now(), true)[c.ID]; len(risk) != 0 {
+					dates = append(dates, cardDateRow{cardDateKind: cardDateKind{Kind: "atRisk"}, Risk: risk})
+				}
+			}
 			data["CardDates"] = orderCardDates(dates, rawBoard)
 			if b.WritableIn(r.Context(), s, u, "write", &c) {
 				targetID, shown := c.ID, c.minicardListRequested

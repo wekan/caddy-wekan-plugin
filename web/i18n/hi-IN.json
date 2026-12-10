@@ -1,4 +1,5 @@
 {
+  "at-risk-reason-sent-back": "__count__ बार पीछे भेजा गया",
   "forecast-not-enough": "पूर्वानुमान के लिए पर्याप्त पूर्ण कार्ड नहीं",
   "edit-checklist-items-as-text": "टेक्स्ट के रूप में संपादित करें",
   "editChecklistItemsAsTextPopup-title": "चेकलिस्ट आइटम को टेक्स्ट के रूप में संपादित करें",

@@ -29,6 +29,7 @@ type cardDateRow struct {
 	cardDateKind
 	Date                     dueDate
 	ForecastP50, ForecastP85 string
+	Risk                     []minicardRiskReason
 }
 
 // cardDates are the card's dates its board allows, in WeKan's order.

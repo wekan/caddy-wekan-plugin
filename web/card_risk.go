@@ -2,12 +2,12 @@ package web
 
 import (
 	"context"
-	"go.mongodb.org/mongo-driver/v2/bson"
-	"go.mongodb.org/mongo-driver/v2/mongo/options"
-
 	"strconv"
 	"strings"
 	"time"
+
+	"go.mongodb.org/mongo-driver/v2/bson"
+	"go.mongodb.org/mongo-driver/v2/mongo/options"
 )
 
 type minicardRiskReason struct {
@@ -19,6 +19,7 @@ type minicardRiskInput struct {
 	now, due, lastActivity        time.Time
 	complete, middleList          bool
 	checklistDone, checklistTotal int
+	backMoves                     int
 	openBlockers                  []string
 }
 
@@ -52,6 +53,10 @@ func minicardRisk(input minicardRiskInput) []minicardRiskReason {
 			score += 2
 		}
 	}
+	if input.backMoves >= 2 {
+		reasons = append(reasons, minicardRiskReason{"at-risk-reason-sent-back", strconv.Itoa(input.backMoves)})
+		score++
+	}
 	if score < 3 {
 		return nil
 	}
@@ -69,6 +74,8 @@ func riskText(lang string, reasons []minicardRiskReason) string {
 			label = tr(lang, "at-risk-reason-due-soon")
 		case "at-risk-reason-blocked":
 			label = strings.ReplaceAll(tr(lang, "at-risk-reason-blocked"), "__card__", reason.value)
+		case "at-risk-reason-sent-back":
+			label = strings.ReplaceAll(tr(lang, "at-risk-reason-sent-back"), "__count__", reason.value)
 		case "at-risk-reason-idle":
 			label = strings.ReplaceAll(tr(lang, "at-risk-reason-idle"), "__days__", reason.value)
 		}
@@ -110,7 +117,7 @@ func (s *Server) riskCards(ctx context.Context, ids bson.A) map[string]riskCard 
 	return out
 }
 
-func (s *Server) minicardRisks(ctx context.Context, board *Board, viewer *User, cards []*Card, now time.Time) map[string][]minicardRiskReason {
+func (s *Server) cardRisks(ctx context.Context, board *Board, viewer *User, cards []*Card, now time.Time, withMoves bool) map[string][]minicardRiskReason {
 	ids := bson.A{}
 	sourceFor := map[string]string{}
 	for _, card := range cards {
@@ -152,13 +159,15 @@ func (s *Server) minicardRisks(ctx context.Context, board *Board, viewer *User, 
 	checklists := s.minicardChecklists(ctx, checklistIDs, true, "")
 	type listGroup struct{ board, swimlane string }
 	groups := map[listGroup][]string{}
+	positions := map[string]int{}
 	if len(boardIDs) != 0 {
 		cur, err := s.db.Collection("lists").Find(ctx, bson.M{"boardId": dbIn(boardIDs), "archived": false},
 			options.Find().SetSort(bson.D{{Key: "sort", Value: 1}}).SetProjection(bson.M{"boardId": 1, "swimlaneId": 1}))
 		if err == nil {
 			var lists []List
 			if cur.All(ctx, &lists) == nil {
-				for _, list := range lists {
+				for i, list := range lists {
+					positions[list.ID] = i
 					group := listGroup{list.BoardID, list.SwimlaneID}
 					groups[group] = append(groups[group], list.ID)
 				}
@@ -178,6 +187,17 @@ func (s *Server) minicardRisks(ctx context.Context, board *Board, viewer *User, 
 			continue
 		}
 		input := minicardRiskInput{now: now, middleList: middle[card.ListID]}
+		if withMoves {
+			moves := s.findDocs(ctx, "activities", bson.M{"cardId": eq(source), "boardId": eq(card.BoardID), "activityType": "moveCard"},
+				options.Find().SetProjection(bson.M{"oldListId": 1, "listId": 1}))
+			for _, move := range moves {
+				from, hasFrom := positions[docString(move, "oldListId")]
+				to, hasTo := positions[docString(move, "listId")]
+				if hasFrom && hasTo && to < from {
+					input.backMoves++
+				}
+			}
+		}
 		if due := dueDateOf(card.DueAt).At; due != nil {
 			input.due = *due
 		}

@@ -172,7 +172,7 @@ func cardSectionsOf(data map[string]any, board bson.M, lang string) []cardSectio
 }
 
 // dateFieldKeys are the card dates' keys in cardFieldOrder.
-var dateFieldKeys = map[string]string{"received": "receivedDate", "start": "startDate", "due": "dueDate", "end": "endDate", "forecast": "forecast"}
+var dateFieldKeys = map[string]string{"received": "receivedDate", "start": "startDate", "due": "dueDate", "end": "endDate", "forecast": "forecast", "atRisk": "atRisk"}
 
 // orderCardDates puts the card's dates in the board's row order.
 func orderCardDates(rows []cardDateRow, board bson.M) []cardDateRow {

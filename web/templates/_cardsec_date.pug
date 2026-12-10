@@ -2,7 +2,11 @@
 //- WeKan's card dates: Received, Start, Due and End, as the board
   allows them - a badge, or a "+" for whoever may set them.
 each cd in .CardDates
-  if eq .Kind "forecast"
+  if eq .Kind "atRisk"
+    .card-details-at-risk.js-card-at-risk
+      i.fa.fa-exclamation-triangle(aria-hidden="true")
+      |  {{t $.L "at-risk"}}: {{riskText $.L .Risk}}
+  else if eq .Kind "forecast"
     .card-details-item.card-details-forecast.js-card-forecast
       h3.card-details-item-title
         i.fa.fa-line-chart(aria-hidden="true")

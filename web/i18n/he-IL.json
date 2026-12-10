@@ -1,4 +1,5 @@
 {
+  "at-risk-reason-sent-back": "הוחזר אחורה __count__ פעמים",
   "forecast-not-enough": "אין מספיק כרטיסים שהושלמו לתחזית",
   "edit-checklist-items-as-text": "ערוך כטקסט",
   "editChecklistItemsAsTextPopup-title": "ערוך פריטי רשימת בדיקה כטקסט",
