@@ -45,7 +45,17 @@ input[type=text], input[type=password], textarea { font: inherit; padding: 6px 8
 
 .card-details { position: fixed; inset-block: 44px 0; inset-inline-end: 0; width: min(480px, 100%); background: #fff; padding: 16px; overflow: auto; box-shadow: 0 0 12px rgba(0,0,0,.3); }
 .card-details-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
-body.desktop-mode .card-details:not(.card-details-maximized) .card-details-header { cursor: move; touch-action: none; user-select: none; }
+body.desktop-mode .card-details:not(.card-details-maximized) .card-details-header:not(.card-window-handle-mode) { cursor: move; touch-action: none; user-select: none; }
+body.desktop-mode .card-details-header .card-window-drag-handle {
+  display: inline-flex;
+  min-width: 24px;
+  min-height: 24px;
+  align-items: center;
+  justify-content: center;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
 body.desktop-mode .card-details.card-details-positioned {
   inset: var(--card-window-top) auto auto var(--card-window-left);
   max-height: calc(100dvh - var(--card-window-top));

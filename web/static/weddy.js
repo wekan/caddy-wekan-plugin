@@ -3828,6 +3828,7 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     var header = event.target.closest('.desktop-mode .card-details-header');
     if (!header || event.button !== 0 ||
         event.target.closest('.card-details-title, .js-card-details-title, input, textarea, select')) return;
+    if (header.classList.contains('card-window-handle-mode') && !event.target.closest('.card-window-drag-handle')) return;
     var card = header.closest('.card-details');
     if (card.classList.contains('card-details-maximized')) return;
     var box = card.getBoundingClientRect();
@@ -4584,7 +4585,7 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     }).catch(function () { control.disabled = false; });
   });
 
-  up.compiler('.js-card-drag-handle', function (handle) {
+  up.compiler('.js-minicard .js-card-drag-handle', function (handle) {
     var touch = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
     if (handle.dataset.desktop === 'true' || touch) {
       handle.classList.add('handle');

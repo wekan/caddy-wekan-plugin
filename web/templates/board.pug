@@ -2074,7 +2074,10 @@
   if .Card
     .card-details.js-card-details(data-card="{{.Card.ID}}", class="{{if .CardMaximized}}card-details-maximized{{end}} {{if .CardSides.Collapsed}}card-details-collapsed{{end}}")
       //- Card colour, Show on Card: the header's colour.
-      .card-details-header(class="{{.CardSides.ColorClass}}")
+      .card-details-header(class="{{.CardSides.ColorClass}} {{if and .CanEdit .User.Profile.ShowDesktopDragHandles (not .CardMaximized)}}card-window-handle-mode{{end}}")
+        if and .CanEdit .User.Profile.ShowDesktopDragHandles (not .CardMaximized)
+          span.card-window-drag-handle.js-card-drag-handle(aria-hidden="true")
+            i.fa.fa-arrows
         //- WeKan's caret folding the card's details, the user's own, unless
           the board turned it off (allowsCardCollapse).
         if .CardSides.Collapse
