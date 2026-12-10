@@ -721,7 +721,8 @@ func (s *Server) recoveryPage(w http.ResponseWriter, r *http.Request, u *User) {
 		s.render(w, r, "notfound", http.StatusNotFound, map[string]any{"Title": tr(lang, "error-notAuthorized"), "User": u})
 		return
 	}
-	data := map[string]any{"Title": tr(lang, "recoveryReportTitle"), "User": u}
+	data := map[string]any{"Title": tr(lang, "recoveryReportTitle"), "User": u,
+		"HeaderPageTitle": problemsPageTitle(lang, "recoveryReportTitle")}
 	for k, v := range s.recoveryEventsPage(r) {
 		data[k] = v
 	}
