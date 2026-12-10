@@ -39,15 +39,27 @@ func (s *Server) apiCardFieldHistory(w http.ResponseWriter, r *http.Request, u *
 	field, limitText, offsetText := single("field", "dueAt"), single("limit", "100"), single("offset", "0")
 	limit, _ := strconv.Atoi(limitText)
 	offset, _ := strconv.Atoi(offsetText)
-	if (field != "dueAt" && field != "startAt" && field != "endAt" && field != "listId") ||
-		!cardHistoryLimit.MatchString(limitText) || limit > 500 || !cardHistoryOffset.MatchString(offsetText) {
+	var dateField string
+	switch field {
+	case "dueAt":
+		dateField = "dueAt"
+	case "startAt":
+		dateField = "startAt"
+	case "endAt":
+		dateField = "endAt"
+	case "listId":
+	default:
+		apiError(w, http.StatusBadRequest, "Invalid history field, limit or offset")
+		return
+	}
+	if !cardHistoryLimit.MatchString(limitText) || limit > 500 || !cardHistoryOffset.MatchString(offsetText) {
 		apiError(w, http.StatusBadRequest, "Invalid history field, limit or offset")
 		return
 	}
 	filter := bson.M{"boardId": eq(board), "entityType": "card", "entityId": eq(card), "group": "position"}
-	if field != "listId" {
+	if dateField != "" {
 		filter["group"] = "dates"
-		filter["$or"] = bson.A{bson.M{"previousContent.field": field}, bson.M{"newContent.field": field}}
+		filter["$or"] = bson.A{bson.M{"previousContent.field": eq(dateField)}, bson.M{"newContent.field": eq(dateField)}}
 	}
 	cursor, err := s.db.Collection("changeHistory").Find(ctx, filter, options.Find().
 		SetSort(bson.D{{Key: "createdAt", Value: -1}, {Key: "_id", Value: -1}}).

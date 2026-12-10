@@ -504,6 +504,19 @@ func TestRESTDateClearHistory(t *testing.T) {
 			t.Fatalf("date edit returned %d", code)
 		}
 	}
+	historyURL := w.srv.URL + "/api/boards/" + board.ID + "/cards/" + board.Card + "/history?field="
+	for _, tc := range []struct {
+		field string
+		want  int
+	}{{"dueAt", 2}, {"startAt", 1}, {"endAt", 0}, {"listId", 0}} {
+		var rows []map[string]any
+		if code := call(t, "GET", historyURL+tc.field, token, "", &rows); code != http.StatusOK || len(rows) != tc.want {
+			t.Errorf("%s history returned %d and %d rows, want 200 and %d", tc.field, code, len(rows), tc.want)
+		}
+	}
+	if code := call(t, "GET", historyURL+url.QueryEscape("$ne"), token, "", nil); code != http.StatusBadRequest {
+		t.Errorf("unsupported history field returned %d, want 400", code)
+	}
 	var dueID string
 	var dates, clears int
 	for _, row := range historyRows(t, w, board.ID) {
