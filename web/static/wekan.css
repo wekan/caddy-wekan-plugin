@@ -1626,3 +1626,14 @@ body.desktop-mode .minicard .badges { clear: both; }
   vertical-align: middle;
 }
 .minicard-title-text > p { margin: 0; }
+
+.wip-group-count {
+  display: inline-block;
+  margin-inline-start: .4em;
+  font-size: .85em;
+}
+.wip-group-count.is-exceeded,
+.list-header-name.wip-group-exceeded {
+  background-color: #ffd5d2;
+  color: #6a1512;
+}

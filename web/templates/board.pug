@@ -1717,7 +1717,9 @@
               each li in .Lists
                 a.mini-list.js-select-list.mobile-view(href="#", data-list="{{.ID}}", data-swimlane="{{.Lane}}")
                   span.list-header
-                    span.list-header-name {{.Title}}
+                    span.list-header-name(class="{{if .WipExceeded}}highlight wip-group-exceeded{{end}}") {{.Title}}
+                    each badge in .WipGroups
+                      span.wip-group-count(class="{{if .Exceeded}}is-exceeded{{end}}", title="{{if .Name}}{{.Name}}{{else}}{{t $.L `wip-limit-groups`}}{{end}}") {{.Count}}/{{.Limit}}
                 .list.js-list(id="js-list-{{.ID}}", data-list="{{.ID}}", data-swimlane="{{.Lane}}", data-watching="{{if watching $.User .Watchers}}1{{end}}", class="{{if .Collapsed}}list-collapsed{{end}} {{if $.AutoWidthOn}}list-auto-width{{end}}", style="{{if and .Width (not .Collapsed)}}--list-width:{{.Width}}px;{{end}}")
                   .list-header
                     if $.CanEdit
@@ -1737,7 +1739,9 @@
                         if .LastFieldDate.ISO
                           | &nbsp;–&nbsp;
                           time(datetime="{{.LastFieldDate.ISO}}") {{.LastFieldDate.Text}}
-                    span.list-header-name {{.Title}}
+                    span.list-header-name(class="{{if .WipExceeded}}highlight wip-group-exceeded{{end}}") {{.Title}}
+                    each badge in .WipGroups
+                      span.wip-group-count(class="{{if .Exceeded}}is-exceeded{{end}}", title="{{if .Name}}{{.Name}}{{else}}{{t $.L `wip-limit-groups`}}{{end}}") {{.Count}}/{{.Limit}}
                     if watching $.User .Watchers
                       i.list-header-watch-icon.fa.fa-eye(title="{{t $.L `watching`}}")
                     if .CanAdd

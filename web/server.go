@@ -861,6 +861,8 @@ type lane struct {
 }
 
 type laneList struct {
+	WipGroups   []wipGroupBadge
+	WipExceeded bool
 	List
 	Lane                                 string // the swimlane this list is shown in
 	NumericFieldTotal, NumericFieldStats string
@@ -991,6 +993,7 @@ func (s *Server) boardPage(w http.ResponseWriter, r *http.Request, u *User) {
 			shown = ids
 		}
 	}
+	annotateWipGroupBadges(b, viewer, lanes)
 	// A search can draw one readable card through the display filter and
 	// temporarily unfold its lane and list without changing saved folds.
 	revealID := r.URL.Query().Get("searchReveal")

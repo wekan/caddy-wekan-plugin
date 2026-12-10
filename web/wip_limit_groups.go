@@ -3,6 +3,7 @@ package web
 import (
 	"encoding/json"
 	"net/http"
+	"slices"
 	"strings"
 	"time"
 
@@ -26,6 +27,59 @@ func (g wipLimitGroup) Includes(id string) bool {
 	return false
 }
 func (g wipLimitGroup) Disabled() bool { return g.Enabled != nil && !*g.Enabled }
+
+type wipGroupBadge struct {
+	Name     string
+	Count    int
+	Limit    float64
+	Exceeded bool
+}
+
+func annotateWipGroupBadges(board *Board, viewer *User, lanes []lane) {
+	if len(board.WipLimitGroups) == 0 {
+		return
+	}
+	active := map[string]bool{}
+	cards := map[string]map[string]bool{}
+	restricted := viewer != nil && !viewer.IsAdmin && assignedOnlyOn(board, viewer)
+	for _, lane := range lanes {
+		for _, list := range lane.Lists {
+			active[list.ID] = true
+			if cards[list.ID] == nil {
+				cards[list.ID] = map[string]bool{}
+			}
+			for _, card := range list.Cards {
+				if !restricted || slices.Contains(card.Assignees, viewer.ID) {
+					cards[list.ID][card.ID] = true
+				}
+			}
+		}
+	}
+	badges := map[string][]wipGroupBadge{}
+	for _, group := range board.WipLimitGroups {
+		if group.Disabled() || group.Limit <= 0 {
+			continue
+		}
+		count := 0
+		members := map[string]bool{}
+		for _, id := range group.ListIDs {
+			if active[id] && !members[id] {
+				members[id] = true
+				count += len(cards[id])
+			}
+		}
+		for id := range members {
+			badges[id] = append(badges[id], wipGroupBadge{group.Name, count, group.Limit, float64(count) > group.Limit})
+		}
+	}
+	for i := range lanes {
+		for j := range lanes[i].Lists {
+			list := &lanes[i].Lists[j]
+			list.WipGroups = badges[list.ID]
+			list.WipExceeded = slices.ContainsFunc(list.WipGroups, func(badge wipGroupBadge) bool { return badge.Exceeded })
+		}
+	}
+}
 
 func (s *Server) methodWipLimitGroup(action string) methodFunc {
 	return func(r *http.Request, u *User, args []json.RawMessage) (any, error) {
