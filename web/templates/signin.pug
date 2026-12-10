@@ -1,5 +1,7 @@
 .auth-layout
   .auth-dialog.at-form
+    if .SiteDate.LoginLogoURL
+      img.auth-logo(src="{{.SiteDate.LoginLogoURL}}", alt="WeKan")
     h1.at-title {{t $.L "log-in"}}
     if .Error
       .at-error.js-login-error {{t $.L .Error}}

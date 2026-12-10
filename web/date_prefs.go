@@ -3,9 +3,11 @@ package web
 import (
 	"context"
 	"encoding/json"
+	"html/template"
 	"net/http"
 	"slices"
 	"strconv"
+	"strings"
 	"time"
 
 	"go.mongodb.org/mongo-driver/v2/bson"
@@ -21,9 +23,29 @@ var dateFormats = []string{"YYYY-MM-DD", "DD-MM-YYYY", "MM-DD-YYYY",
 	"YYYY-MM-DD-date-only", "DD-MM-YYYY-date-only", "MM-DD-YYYY-date-only"}
 
 type siteDateFormat struct {
-	HideLogo bool   `bson:"hideLogo"`
-	Format   string `bson:"globalDateFormat"`
-	Enabled  bool   `bson:"hideDateFormat"`
+	LoginLogo  string `bson:"customLoginLogoImageUrl"`
+	HeaderLogo string `bson:"customTopLeftCornerLogoImageUrl"`
+	HideLogo   bool   `bson:"hideLogo"`
+	Format     string `bson:"globalDateFormat"`
+	Enabled    bool   `bson:"hideDateFormat"`
+}
+
+func logoImageURL(value string) template.URL {
+	value = strings.TrimSpace(value)
+	for _, prefix := range []string{"https://", "http://", "data:image/png;base64,", "data:image/jpeg;base64,", "data:image/gif;base64,", "data:image/webp;base64,"} {
+		if strings.HasPrefix(value, prefix) {
+			return template.URL(value)
+		}
+	}
+	return ""
+}
+
+func (site siteDateFormat) LoginLogoURL() template.URL { return logoImageURL(site.LoginLogo) }
+func (site siteDateFormat) HeaderLogoURL() template.URL {
+	if url := logoImageURL(site.HeaderLogo); url != "" {
+		return url
+	}
+	return "/static/logo-header.png"
 }
 
 func (s *Server) siteDateFormat(ctx context.Context) siteDateFormat {
