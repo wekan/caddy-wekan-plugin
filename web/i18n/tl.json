@@ -1,4 +1,6 @@
 {
+  "move-card-down": "Ilipat kard down",
+  "move-card-up": "Ilipat kard up",
   "globalSearch-instructions-operators": "Magagamit operators:",
   "heading-notes": "Mga tala",
   "operator-debug": "pag-debug",

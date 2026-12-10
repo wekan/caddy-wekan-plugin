@@ -1,4 +1,6 @@
 {
+  "move-card-down": "Liiguta kaart alla",
+  "move-card-up": "Liiguta kaart üles",
   "globalSearch-instructions-operators": "Kättesaadavad operaatorid:",
   "heading-notes": "Märkused",
   "operator-debug": "silumine",

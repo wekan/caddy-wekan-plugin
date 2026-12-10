@@ -1,4 +1,6 @@
 {
+  "move-card-down": "ⵙⵎⵓⵜⵜⵉ ⵜⴰⴽⴰⵔⴹⴰ ⴷ ⵡⴰⴷⴷⴰ",
+  "move-card-up": "ⵙⵎⵓⵜⵜⵉ ⵜⴰⴽⴰⵔⴹⴰ ⴷ ⴰⵙⴰⵡⴻⵏ",
   "globalSearch-instructions-operators": "ⵉⵍⵓⴳⵏⵏ ⵢⵉⵖⵏⵉ",
   "heading-notes": "ⵜⵉⵏⵓⵜⵉⵜⵉⵏ",
   "operator-debug": "debug",

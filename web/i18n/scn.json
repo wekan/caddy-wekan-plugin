@@ -1,4 +1,6 @@
 {
+  "move-card-down": "Sposta carta giù",
+  "move-card-up": "Sposta carta su",
   "globalSearch-instructions-operators": "Operatura dispunìbbili:",
   "heading-notes": "Noti",
   "operator-debug": "diagnostica",

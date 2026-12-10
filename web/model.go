@@ -504,6 +504,7 @@ type Card struct {
 	MinicardListName                  string              `bson:"-" json:"-"`
 	MinicardSwimlaneName              string              `bson:"-" json:"-"`
 	MinicardCanShowMenu               bool                `bson:"-" json:"-"`
+	MinicardCanMove                   bool                `bson:"-" json:"-"`
 	MinicardCanCollapse               bool                `bson:"-" json:"-"`
 	MinicardShowCover                 bool                `bson:"-" json:"-"`
 	MinicardShowSort                  bool                `bson:"-" json:"-"`

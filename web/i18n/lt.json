@@ -1,4 +1,6 @@
 {
+  "move-card-down": "Perkelti kortelę žemyn",
+  "move-card-up": "Perkelti kortelę aukštyn",
   "globalSearch-instructions-operators": "Galimi operatoriai:",
   "heading-notes": "Pastabos",
   "operator-debug": "derinti",

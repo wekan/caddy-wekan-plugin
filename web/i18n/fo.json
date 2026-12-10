@@ -1,4 +1,6 @@
 {
+  "move-card-down": "Flyt kort niður",
+  "move-card-up": "Flyt kort upp",
   "globalSearch-instructions-operators": "Tøkir virkarar:",
   "heading-notes": "Viðmerkingar",
   "operator-debug": "villukanna",

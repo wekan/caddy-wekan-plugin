@@ -1,4 +1,6 @@
 {
+  "move-card-down": "Move chartam deorsum",
+  "move-card-up": "Move chartam sursum",
   "globalSearch-instructions-operators": "Operatores praesto:",
   "heading-notes": "Notae",
   "operator-debug": "diagnostica",

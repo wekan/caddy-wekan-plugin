@@ -1,4 +1,6 @@
 {
+  "move-card-down": "Kartı aşağı taşı",
+  "move-card-up": "Kartı yukarı taşı",
   "globalSearch-instructions-operators": "Mevcut operatörler:",
   "heading-notes": "Notlar",
   "operator-debug": "hata ayıklama",

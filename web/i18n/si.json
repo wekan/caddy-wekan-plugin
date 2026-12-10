@@ -1,4 +1,6 @@
 {
+  "move-card-down": "කාඩ්පත පහළට ගෙන යන්න",
+  "move-card-up": "කාඩ්පත ඉහළට ගෙන යන්න",
   "globalSearch-instructions-operators": "පවතින ක්‍රියාකාරක:",
   "heading-notes": "සටහන්",
   "operator-debug": "දෝෂහරණය",

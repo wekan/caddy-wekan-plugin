@@ -1,4 +1,6 @@
 {
+  "move-card-down": "Mover a tarxeta cara abaixo",
+  "move-card-up": "Mover a tarxeta cara arriba",
   "globalSearch-instructions-operators": "Operadores dispoñibles:",
   "heading-notes": "Notas",
   "operator-debug": "depurar",

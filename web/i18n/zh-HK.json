@@ -1,4 +1,6 @@
 {
+  "move-card-down": "將卡片向下移動",
+  "move-card-up": "將卡片向上移動",
   "globalSearch-instructions-operators": "可用的執行者：",
   "heading-notes": "筆記",
   "operator-debug": "除錯",

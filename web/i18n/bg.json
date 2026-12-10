@@ -1,4 +1,6 @@
 {
+  "move-card-down": "Премести картата надолу",
+  "move-card-up": "Премести картата нагоре",
   "globalSearch-instructions-operators": "Налични оператори:",
   "heading-notes": "Бележки",
   "operator-debug": "дебъг",

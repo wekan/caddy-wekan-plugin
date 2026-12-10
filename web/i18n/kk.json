@@ -1,4 +1,6 @@
 {
+  "move-card-down": "Карточканы төмен жылжыту",
+  "move-card-up": "Карточканы жоғары жылжыту",
   "globalSearch-instructions-operators": "Қолжетімді операторлар:",
   "heading-notes": "Ескертпелер",
   "operator-debug": "жөндеу",

@@ -1,4 +1,6 @@
 {
+  "move-card-down": "Kártya mozgatása lefelé",
+  "move-card-up": "Kártya mozgatása felfelé",
   "globalSearch-instructions-operators": "Használható műveleti jelek:",
   "heading-notes": "Jegyzetek",
   "operator-debug": "hibakeresés",

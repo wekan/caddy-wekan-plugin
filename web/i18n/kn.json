@@ -1,4 +1,6 @@
 {
+  "move-card-down": "ಕಾರ್ಡ್ ಅನ್ನು ಕೆಳಕ್ಕೆ ಸರಿಸಿ",
+  "move-card-up": "ಕಾರ್ಡ್ ಅನ್ನು ಮೇಲಕ್ಕೆ ಸರಿಸಿ",
   "globalSearch-instructions-operators": "ಲಭ್ಯವಿರುವ ಆಪರೇಟರ್‌ಗಳು:",
   "heading-notes": "ಟಿಪ್ಪಣಿಗಳು",
   "operator-debug": "ದೋಷನಿದಾನ",

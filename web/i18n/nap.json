@@ -1,4 +1,6 @@
 {
+  "move-card-down": "Spòsta carta giù",
+  "move-card-up": "Spòsta carta 'ncopp'a",
   "globalSearch-instructions-operators": "Operatori disponibbile:",
   "heading-notes": "Note",
   "operator-debug": "diagnostica",

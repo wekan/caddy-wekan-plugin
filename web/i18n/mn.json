@@ -1,4 +1,6 @@
 {
+  "move-card-down": "Картыг доош зөөх",
+  "move-card-up": "Картыг дээш зөөх",
   "globalSearch-instructions-operators": "Боломжтой операторууд:",
   "heading-notes": "Тэмдэглэл",
   "operator-debug": "алдаа",

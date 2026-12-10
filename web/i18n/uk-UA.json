@@ -1,4 +1,6 @@
 {
+  "move-card-down": "Перемістити картку вниз",
+  "move-card-up": "Перемістити картку вгору",
   "globalSearch-instructions-operators": "Доступні оператори:",
   "heading-notes": "Нотатки",
   "operator-debug": "налагодження",

@@ -1,4 +1,6 @@
 {
+  "move-card-down": "Siirrä korttia alaspäin",
+  "move-card-up": "Siirrä korttia ylöspäin",
   "globalSearch-instructions-operators": "Saatavilla olevat operaattorit:",
   "heading-notes": "Huomioitavaa",
   "operator-debug": "virheenjäljitys",

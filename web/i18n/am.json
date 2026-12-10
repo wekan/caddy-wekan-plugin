@@ -1,4 +1,6 @@
 {
+  "move-card-down": "ካርድን ወደ ታች አንቀሳቅስ",
+  "move-card-up": "ካርድን ወደ ላይ አንቀሳቅስ",
   "globalSearch-instructions-operators": "የሚገኙ ኦፕሬተሮች፦",
   "heading-notes": "ማስታወሻዎች",
   "operator-debug": "ማረሚያ",

@@ -1,4 +1,6 @@
 {
+  "move-card-down": "Mover tarjeta abajo",
+  "move-card-up": "Mover tarjeta arriba",
   "globalSearch-instructions-operators": "Operadores disponibles:",
   "heading-notes": "Notas",
   "operator-debug": "depurar",

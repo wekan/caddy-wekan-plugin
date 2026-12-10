@@ -1,4 +1,6 @@
 {
+  "move-card-down": "Помести ја картичката надолу",
+  "move-card-up": "Помести ја картичката нагоре",
   "globalSearch-instructions-operators": "Достапни оператори:",
   "heading-notes": "Додатак",
   "operator-debug": "тражење грешака",

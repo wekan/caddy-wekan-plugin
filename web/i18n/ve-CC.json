@@ -1,4 +1,6 @@
 {
+  "move-card-down": "Sposta la scheda in zo",
+  "move-card-up": "Sposta la scheda in su",
   "globalSearch-instructions-operators": "Operatori disponibiłi:",
   "heading-notes": "Note",
   "operator-debug": "depurasion",

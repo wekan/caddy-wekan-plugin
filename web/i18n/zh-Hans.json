@@ -1,4 +1,6 @@
 {
+  "move-card-down": "下移卡片",
+  "move-card-up": "上移卡片",
   "globalSearch-instructions-operators": "可利用的维护人员",
   "heading-notes": "注释",
   "operator-debug": "调试",

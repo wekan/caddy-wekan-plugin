@@ -1,4 +1,6 @@
 {
+  "move-card-down": "Μετακίνηση κάρτας κάτω",
+  "move-card-up": "Μετακίνηση κάρτας πάνω",
   "globalSearch-instructions-operators": "Διαθέσιμοι τελεστές:",
   "heading-notes": "Note",
   "operator-debug": "αποσφαλμάτωση",

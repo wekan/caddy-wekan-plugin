@@ -1,4 +1,6 @@
 {
+  "move-card-down": "Færa spjald niður",
+  "move-card-up": "Færa spjald upp",
   "globalSearch-instructions-operators": "Tiltækir virkjar:",
   "heading-notes": "Athugasemdir",
   "operator-debug": "kembing",

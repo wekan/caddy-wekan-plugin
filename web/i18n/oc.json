@@ -1,4 +1,6 @@
 {
+  "move-card-down": "Desplaçar la carta aval",
+  "move-card-up": "Desplaçar la carta amont",
   "globalSearch-instructions-operators": "Operatoris disponiblos :",
   "heading-notes": "Nòtas",
   "operator-debug": "depurar",

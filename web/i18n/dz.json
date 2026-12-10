@@ -1,4 +1,6 @@
 {
+  "move-card-down": "ཤོག་བྱང་མར་སྤོ།",
+  "move-card-up": "ཤོག་བྱང་ཡར་སྤོ།",
   "globalSearch-instructions-operators": "སྤྱོད་ཆོག་པའི་བཀོལ་རྟགས།",
   "heading-notes": "དྲན་ཐོ།",
   "operator-debug": "སྐྱོན་སེལ།",

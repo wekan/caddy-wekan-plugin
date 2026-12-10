@@ -1,4 +1,6 @@
 {
+  "move-card-down": "Di chuyển thẻ xuống",
+  "move-card-up": "Di chuyển thẻ lên",
   "globalSearch-instructions-operators": "Các toán tử có sẵn:",
   "heading-notes": "Ghi chú",
   "operator-debug": "gỡlỗi",

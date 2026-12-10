@@ -1,4 +1,6 @@
 {
+  "move-card-down": "Kartani pastga koʻchirish",
+  "move-card-up": "Kartani yuqoriga koʻchirish",
   "globalSearch-instructions-operators": "Mavjud operatorlar:",
   "heading-notes": "Eslatmalar",
   "operator-debug": "disk raskadrovka",

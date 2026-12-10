@@ -1536,3 +1536,13 @@ body.has-hide-focus-outline :is(a, button, input, select, textarea, summary, [ta
   object-fit: cover;
   object-position: center;
 }
+
+/* Keep the keyboard reorder buttons available without taking up card space. */
+.minicard-move-buttons:not(:focus-within) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

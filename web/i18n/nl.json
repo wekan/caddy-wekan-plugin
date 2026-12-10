@@ -1,4 +1,6 @@
 {
+  "move-card-down": "Kaart omlaag verplaatsen",
+  "move-card-up": "Kaart omhoog verplaatsen",
   "globalSearch-instructions-operators": "Beschikbare expressies:",
   "heading-notes": "Notities",
   "operator-debug": "foutopsporing",

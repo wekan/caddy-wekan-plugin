@@ -1,4 +1,6 @@
 {
+  "move-card-down": "ბარათის ჩამოწევა",
+  "move-card-up": "ბარათის აწევა",
   "globalSearch-instructions-operators": "ხელმისაწვდომი ოპერატორები:",
   "heading-notes": "შენიშვნები",
   "operator-debug": "გამართვა",

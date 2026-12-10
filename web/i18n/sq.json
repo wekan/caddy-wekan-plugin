@@ -1,4 +1,6 @@
 {
+  "move-card-down": "Zhvendos kartën poshtë",
+  "move-card-up": "Zhvendos kartën lart",
   "globalSearch-instructions-operators": "Operatorët e disponueshëm:",
   "heading-notes": "Shënime",
   "operator-debug": "diagnostiko",

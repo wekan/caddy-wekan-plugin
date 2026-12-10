@@ -1,4 +1,6 @@
 {
+  "move-card-down": "Sposta scheda giù",
+  "move-card-up": "Sposta scheda su",
   "globalSearch-instructions-operators": "Operatori disponibili:",
   "heading-notes": "Note",
   "operator-debug": "diagnostica",

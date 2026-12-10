@@ -1,4 +1,6 @@
 {
+  "move-card-down": "Pārvietot kartiņu lejup",
+  "move-card-up": "Pārvietot kartiņu augšup",
   "globalSearch-instructions-operators": "Pieejamie operatori:",
   "heading-notes": "Piezīmes",
   "operator-debug": "derinti",

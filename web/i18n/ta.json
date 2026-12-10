@@ -1,4 +1,6 @@
 {
+  "move-card-down": "அட்டையை கீழே நகர்த்து",
+  "move-card-up": "அட்டையை மேலே நகர்த்து",
   "globalSearch-instructions-operators": "கிடைக்கும் செயற்குறிகள்:",
   "heading-notes": "குறிப்புகள்",
   "operator-debug": "பிழைத்திருத்தம்",

@@ -1,4 +1,6 @@
 {
+  "move-card-down": "Move sa carta a giosso",
+  "move-card-up": "Move sa carta a susu",
   "globalSearch-instructions-operators": "Operadores disponìbiles:",
   "heading-notes": "Notas",
   "operator-debug": "diagnòstica",

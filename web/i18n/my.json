@@ -1,4 +1,6 @@
 {
+  "move-card-down": "ကတ်ကို အောက်ရွှေ့ရန်",
+  "move-card-up": "ကတ်ကို အပေါ်ရွှေ့ရန်",
   "globalSearch-instructions-operators": "ရရှိနိုင်သော အော်ပရေတာများ-",
   "heading-notes": "မှတ်စုများ",
   "operator-debug": "အမှားရှာဖွေခြင်း",

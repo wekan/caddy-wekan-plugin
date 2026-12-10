@@ -1,4 +1,6 @@
 {
+  "move-card-down": "Symud cerdyn i lawr",
+  "move-card-up": "Symud cerdyn i fyny",
   "globalSearch-instructions-operators": "Gweithredwyr sydd ar gael:",
   "heading-notes": "Nodiadau",
   "operator-debug": "dadfygio",

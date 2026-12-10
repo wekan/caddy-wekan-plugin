@@ -1,4 +1,6 @@
 {
+  "move-card-down": "نقل البطاقة للأسفل",
+  "move-card-up": "نقل البطاقة للأعلى",
   "globalSearch-instructions-operators": "عوامل البحث المتاحة:",
   "heading-notes": "ملاحظات",
   "operator-debug": "تصحيح",

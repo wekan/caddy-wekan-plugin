@@ -1,4 +1,6 @@
 {
+  "move-card-down": "कार्ड नीचे ले जाईं",
+  "move-card-up": "कार्ड ऊपर ले जाईं",
   "globalSearch-instructions-operators": "उपलब्ध संचालक:",
   "heading-notes": "टिप्पणी",
   "operator-debug": "दोष-जाँच",

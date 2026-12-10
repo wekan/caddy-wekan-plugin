@@ -1,4 +1,6 @@
 {
+  "move-card-down": "কাৰ্ড তললৈ নিয়ক",
+  "move-card-up": "কাৰ্ড ওপৰলৈ নিয়ক",
   "globalSearch-instructions-operators": "উপলব্ধ অপাৰেটৰসমূহ:",
   "heading-notes": "টোকাসমূহ",
   "operator-debug": "ডিবাগ",

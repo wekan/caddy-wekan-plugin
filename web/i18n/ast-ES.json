@@ -1,4 +1,6 @@
 {
+  "move-card-down": "Mover la tarxeta p'abaxo",
+  "move-card-up": "Mover la tarxeta p'arriba",
   "globalSearch-instructions-operators": "Operadores disponibles:",
   "heading-notes": "Notas",
   "operator-debug": "depurar",

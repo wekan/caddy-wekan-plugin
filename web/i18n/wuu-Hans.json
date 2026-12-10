@@ -1,4 +1,6 @@
 {
+  "move-card-down": "下移卡片",
+  "move-card-up": "上移卡片",
   "globalSearch-instructions-operators": "可用的运算符：",
   "heading-notes": "笔记",
   "operator-debug": "调试",

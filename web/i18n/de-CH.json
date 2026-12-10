@@ -1,4 +1,6 @@
 {
+  "move-card-down": "Karte nach unten verschieben",
+  "move-card-up": "Karte nach oben verschieben",
   "globalSearch-instructions-operators": "Mögliche Operatoren:",
   "heading-notes": "Bemerkungen",
   "operator-debug": "Debug",

@@ -1,4 +1,6 @@
 {
+  "move-card-down": "كارتىنى تۆۋەنگە يۆتكەش",
+  "move-card-up": "كارتىنى يۇقىرىغا يۆتكەش",
   "globalSearch-instructions-operators": "ئىشلەتكۈچىلەر:",
   "heading-notes": "ئىزاھات",
   "operator-debug": "سازلاش",

@@ -1,4 +1,6 @@
 {
+  "move-card-down": "Kaart no unten verréckelen",
+  "move-card-up": "Kaart no oben verréckelen",
   "globalSearch-instructions-operators": "Disponibel Operatoren:",
   "heading-notes": "Notizen",
   "operator-debug": "Debug",

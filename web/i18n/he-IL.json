@@ -1,4 +1,6 @@
 {
+  "move-card-down": "הורדת כרטיס למטה",
+  "move-card-up": "העלאת כרטיס למעלה",
   "globalSearch-instructions-operators": "סימוני פעולה זמינים:",
   "heading-notes": "הערות",
   "operator-debug": "ניפוי שגיאות",

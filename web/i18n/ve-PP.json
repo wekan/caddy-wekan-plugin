@@ -1,4 +1,6 @@
 {
+  "move-card-down": "Sirdä kart alahaks",
+  "move-card-up": "Sirdä kart ülähäks",
   "globalSearch-instructions-operators": "Kävutandaha joudajad operatorad:",
   "heading-notes": "Homaičused",
   "operator-debug": "lungisa iphutha",

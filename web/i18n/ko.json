@@ -1,4 +1,6 @@
 {
+  "move-card-down": "카드 아래로 이동",
+  "move-card-up": "카드 위로 이동",
   "globalSearch-instructions-operators": "사용할 수 있는 연산자:",
   "heading-notes": "참고",
   "operator-debug": "디버그",

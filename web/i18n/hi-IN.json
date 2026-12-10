@@ -1,4 +1,6 @@
 {
+  "move-card-down": "कार्ड नीचे ले जाएं",
+  "move-card-up": "कार्ड ऊपर ले जाएं",
   "globalSearch-instructions-operators": "उपलब्ध ऑपरेटर:",
   "heading-notes": "टिप्पणियाँ",
   "operator-debug": "डिबग",

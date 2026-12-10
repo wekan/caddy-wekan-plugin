@@ -1,4 +1,6 @@
 {
+  "move-card-down": "Skuif kaart af",
+  "move-card-up": "Skuif kaart op",
   "globalSearch-instructions-operators": "Beskikbare operateurs:",
   "heading-notes": "Notas",
   "operator-debug": "ontfout",

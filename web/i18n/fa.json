@@ -1,4 +1,6 @@
 {
+  "move-card-down": "انتقال کارت به پایین",
+  "move-card-up": "انتقال کارت به بالا",
   "globalSearch-instructions-operators": "اپراتورها حاضر",
   "heading-notes": "یادداشت ها",
   "operator-debug": "اشکال‌زدایی",

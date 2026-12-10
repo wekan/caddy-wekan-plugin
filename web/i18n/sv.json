@@ -1,4 +1,6 @@
 {
+  "move-card-down": "Flytta kort nedåt",
+  "move-card-up": "Flytta kort uppåt",
   "globalSearch-instructions-operators": "Tillgängliga operatorer:",
   "heading-notes": "Noteringar",
   "operator-debug": "felsokning",
