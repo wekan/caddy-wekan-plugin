@@ -2551,6 +2551,10 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
         button.disabled = false;
       });
   });
+  up.on('change', '.js-field-type', function (event, field) {
+    var settings = field.form.querySelector('.js-field-settings-stringtemplate');
+    if (settings) settings.hidden = field.value !== 'stringtemplate';
+  });
   up.on('click', '.js-pop-over .js-open-create-custom-field', function (event) {
     event.preventDefault();
     openPopOver('create-custom-field');

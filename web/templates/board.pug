@@ -771,6 +771,9 @@
                                 option(value="checkbox") {{t $.L "custom-field-checkbox"}}
                                 option(value="currency") {{t $.L "custom-field-currency"}}
                                 option(value="dropdown") {{t $.L "custom-field-dropdown"}}
+                                option(value="stringtemplate") {{t $.L "custom-field-stringtemplate"}}
+                            .js-field-settings-stringtemplate(hidden)
+                              p.quiet {{t $.L "custom-field-stringtemplate-context-hint"}}
                             button.primary(type="submit") {{t $.L "create"}}
   if .CanEdit
     //- WeKan's swimlaneAddPopup: a swimlane below or above the chosen one.
@@ -1118,6 +1121,9 @@
                 option(value="checkbox") {{t $.L "custom-field-checkbox"}}
                 option(value="currency") {{t $.L "custom-field-currency"}}
                 option(value="dropdown") {{t $.L "custom-field-dropdown"}}
+                option(value="stringtemplate") {{t $.L "custom-field-stringtemplate"}}
+            .js-field-settings-stringtemplate(hidden)
+              p.quiet {{t $.L "custom-field-stringtemplate-context-hint"}}
             button.primary.wide(type="submit") {{t $.L "create"}}
       //- WeKan's cardAttachmentsPopup: a file from the computer; the upload
         rules where the file is chosen.
