@@ -56,3 +56,13 @@ func TestFormatStringTemplate(t *testing.T) {
 		t.Errorf("negative: (a+)+$ takes %s", time.Since(start))
 	}
 }
+
+func TestTemplateRegexReplacementContext(t *testing.T) {
+	got, ok := templateRegexReplace("猫1a2", `\d`, "g", "$"+string(rune(96))+"|$&|$'")
+	if !ok || got != "猫猫|1|a2a猫1a|2|" {
+		t.Fatalf("global replacement = %q, %t", got, ok)
+	}
+	if _, ok := templateRegexReplace(strings.Repeat("a", 2000), "a", "g", "$'"); ok {
+		t.Fatal("replacement exceeded the output limit")
+	}
+}

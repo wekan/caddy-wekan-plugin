@@ -27,8 +27,9 @@ var templateTokens = regexp.MustCompile(`\$\{(?:[^"{}]|"(?:\\.|[^"\\])*")*\}|%\{
 var templateContextKeys = map[string]bool{"card.title": true, "board.title": true, "list.title": true, "swimlane.title": true}
 
 const (
-	maxTemplateRegex = 200
-	maxTemplateValue = 10000
+	maxTemplateRegex  = 200
+	maxTemplateValue  = 10000
+	maxTemplateOutput = 1024 * 1024
 )
 
 // encodeURIComponent is JavaScript's: everything but A-Z a-z 0-9 - _ . ! ~ * ' ( ).
@@ -44,10 +45,13 @@ func encodeURIComponent(s string) string {
 	return b.String()
 }
 
-// jsReplacement is a JavaScript replacement string - $&, $1..$99, $$ - for one match.
-func jsReplacement(repl, value string, m []int) string {
+// jsReplacement expands a JavaScript replacement string for one match.
+func jsReplacement(repl, value string, m []int, limit int) (string, bool) {
 	var b strings.Builder
 	for i := 0; i < len(repl); i++ {
+		if b.Len() > limit {
+			return "", false
+		}
 		if repl[i] != '$' || i+1 >= len(repl) {
 			b.WriteByte(repl[i])
 			continue
@@ -59,6 +63,12 @@ func jsReplacement(repl, value string, m []int) string {
 			i++
 		case next == '&':
 			b.WriteString(value[m[0]:m[1]])
+			i++
+		case next == 0x60: // prefix
+			b.WriteString(value[:m[0]])
+			i++
+		case next == '\'': // suffix
+			b.WriteString(value[m[1]:])
 			i++
 		case next >= '0' && next <= '9':
 			// Two digits when that group exists, as JavaScript reads them.
@@ -80,7 +90,7 @@ func jsReplacement(repl, value string, m []int) string {
 			b.WriteByte('$')
 		}
 	}
-	return b.String()
+	return b.String(), b.Len() <= limit
 }
 
 // templateRegexReplace is String.prototype.replace with new RegExp(regex,
@@ -110,11 +120,18 @@ func templateRegexReplace(value, pattern, flags, repl string) (string, bool) {
 	last := 0
 	for _, m := range re.FindAllStringSubmatchIndex(value, -1) {
 		b.WriteString(value[last:m[0]])
-		b.WriteString(jsReplacement(repl, value, m))
+		expanded, ok := jsReplacement(repl, value, m, maxTemplateOutput-b.Len())
+		if !ok {
+			return "", false
+		}
+		b.WriteString(expanded)
 		last = m[1]
 		if !global {
 			break
 		}
+	}
+	if b.Len()+len(value)-last > maxTemplateOutput {
+		return "", false
 	}
 	b.WriteString(value[last:])
 	return b.String(), true
