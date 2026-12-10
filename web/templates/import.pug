@@ -105,7 +105,7 @@
       //- WeKan's "People in the file": each mapped to an existing user (the
         members-mapping step; nobody mapped is a placeholder), placeholder
         users keeping the names, or the person importing.
-      if and .General (ne .Source "trello")
+      if .General
         .import-members-mode
           p
             strong {{t $.L "import-members-mode-heading"}}

@@ -6385,9 +6385,11 @@ if (!window.Blaze) {
   document.addEventListener('submit', function (event) {
     var form = event.target;
     if (!form.dataset.trelloMapping) return;
+    var choice = form.querySelector('.js-import-members-mode-value');
+    var mode = choice && choice.value;
     var values = Object.create(null);
     form.querySelectorAll('.js-trello-member-username').forEach(function (input) {
-      if (input.value.trim()) values[input.dataset.personId] = input.value.trim();
+      if ((!mode || mode === 'map') && input.value.trim()) values[input.dataset.personId] = input.value.trim();
     });
     if (Object.keys(values).length === 0) return;
     event.preventDefault();
