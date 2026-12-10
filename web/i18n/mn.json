@@ -1,4 +1,12 @@
 {
+  "globalSearch-instructions-description": "Хайлтыг нарийвчлахын тулд оператор ашиглаж болно. Операторын нэр болон утгыг хоёр цэгээр тусгаарлаж бичнэ. Жишээлбэл, `list:Blocked` нь *Blocked* нэртэй жагсаалтын картуудаар хайлтыг хязгаарлана. Утгад зай эсвэл тусгай тэмдэгт байвал хашилтад бичнэ (жишээлбэл, `__operator_list__:\"To Review\"`).",
+  "globalSearch-instructions-notes-1": "Олон оператор зэрэг зааж болно.",
+  "globalSearch-instructions-notes-2": "Ижил операторуудыг *ЭСВЭЛ* нөхцөлөөр нэгтгэнэ. Нөхцөлүүдийн аль нэгийг хангасан картуудыг харуулна.\n`__operator_list__:Available __operator_list__:Blocked` нь *Blocked* эсвэл *Available* нэртэй жагсаалтуудын картуудыг харуулна.",
+  "globalSearch-instructions-notes-3": "Өөр төрлийн операторуудыг *БА* нөхцөлөөр нэгтгэнэ. Бүх операторын нөхцөлийг хангасан картуудыг л харуулна. `__operator_list__:Available __operator_label__:red` нь *Available* жагсаалтад байгаа, *red* шошготой картуудыг харуулна.",
+  "globalSearch-instructions-operator-org": "`__operator_org__:<display name|short name>` — *<name>* байгууллагад оноосон самбаруудын картууд",
+  "globalSearch-instructions-operator-team": "`__operator_team__:<display name|short name>` — *<name>* багт оноосон самбаруудын картууд",
+  "operator-org": "байгууллага",
+  "operator-team": "баг",
   "operator-status": "төлөв",
   "globalSearch-instructions-operator-status": "`__operator_status__:<status>` — *<status>* нь дараах утгуудын аль нэг байна:",
   "predicate-archived": "архивлагдсан",

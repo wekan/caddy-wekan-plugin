@@ -1,4 +1,12 @@
 {
+  "globalSearch-instructions-description": "Mita jeuet na operator keu peucok hasé mita. Operator geutuléh ngön nan operator ngön nilè nyang geupeuceurai lé titek dua. Umpama, operator `list:Blocked` bataih mita bak kad nyang na lam dapeuta nan *Blocked*. Meunyoe nilè na spasi atawa karakter khusus, beu geupeuduek lam tanda petik (umpama `__operator_list__:\"To Review\"`).",
+  "globalSearch-instructions-notes-1": "Jeuet geubri le operator.",
+  "globalSearch-instructions-notes-2": "Operator nyang saban geupeu-*OR*. Kad nyang cocok ngon barang saboh syarat geupeuwoe.\n`__operator_list__:Available __operator_list__:Blocked` peuwoe kad nyang na lam dapeuta nan *Blocked* atawa *Available*.",
+  "globalSearch-instructions-notes-3": "Operator nyang beda geupeu-*AND*. Mantong kad nyang cocok ngön mandum operator nyang beda nyang geupeuwoe. `__operator_list__:Available __operator_label__:red` peuwoe mantong kad lam dapeuta *Available* ngön label *red*.",
+  "globalSearch-instructions-operator-org": "`__operator_org__:<display name|short name>` - kad milik papan nyang geutetapkan bak organisasi *<name>*",
+  "globalSearch-instructions-operator-team": "`__operator_team__:<display name|short name>` - kad milik papan nyang geutetapkan bak tim *<name>*",
+  "operator-org": "organisasi",
+  "operator-team": "tim",
   "operator-status": "keuadaan",
   "globalSearch-instructions-operator-status": "`__operator_status__:<status>` - nyang *<status>* saboh nibak nyoe:",
   "predicate-archived": "geuarsip",

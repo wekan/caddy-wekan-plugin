@@ -1,4 +1,12 @@
 {
+  "globalSearch-instructions-description": "Les busques pueden incluyir operadores pa precisar la busca. Los operadores especifíquense escribiendo el nome y el valor separaos por dos puntos. Por exemplu, `list:Blocked` llenda la busca a tarxetes nuna llista llamada *Blocked*. Si el valor contién espacios o caracteres especiales, tien de dir ente comines (por exemplu, `__operator_list__:\"To Review\"`).",
+  "globalSearch-instructions-notes-1": "Puédense especificar dellos operadores.",
+  "globalSearch-instructions-notes-2": "Los operadores asemeyaos combínense con *OR*. Devuélvense les tarxetes que coincidan con cualesquier condición.\n`__operator_list__:Available __operator_list__:Blocked` devuelve tarxetes en cualesquier llista llamada *Blocked* o *Available*.",
+  "globalSearch-instructions-notes-3": "Los operadores distintos combínense con *AND*. Solo se devuelven tarxetes que coincidan con tolos operadores distintos. `__operator_list__:Available __operator_label__:red` devuelve solo tarxetes na llista *Available* con una etiqueta *red*.",
+  "globalSearch-instructions-operator-org": "`__operator_org__:<display name|short name>` - fitxes que pertanyen a un consell assignat a l'organització *<name>*",
+  "globalSearch-instructions-operator-team": "`__operator_team__:<display name|short name>` - tarxetes que pertenecen a un tableru asignáu al equipu *<name>*",
+  "operator-org": "organización",
+  "operator-team": "equipo",
   "operator-status": "estado",
   "globalSearch-instructions-operator-status": "`__operator_status__:<status>` - onde *<status>* ye ún de los siguientes:",
   "predicate-archived": "archivado",

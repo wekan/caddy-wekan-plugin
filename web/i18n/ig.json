@@ -1,4 +1,12 @@
 {
+  "globalSearch-instructions-description": "Ọchụchọ nwere ike ịgụnye ndị na-arụ ọrụ iji mezie ọchụchọ ahụ.  A na-akọwapụta ndị na-arụ ọrụ site na ide aha onye ọrụ na uru nke eriri eriri kewapụrụ.  Dịka ọmụmaatụ, nkọwapụta onye ọrụ `list:Blocked` ga-amachi ọchụchọ ahụ na kaadị ndị dị n'ime ndepụta aha ya bụ * Gbochie*.  Ọ bụrụ na uru ahụ nwere oghere ma ọ bụ mkpụrụedemede pụrụ iche, a ga-etinyerịrị ya na akara ngụ (dịka `__operator_list__:\"To Review\"`).",
+  "globalSearch-instructions-notes-1": "Enwere ike ịkọwa ọtụtụ ndị ọrụ.",
+  "globalSearch-instructions-notes-2": "Ndị na-arụ ọrụ yiri nke ahụ bụ *OR*ed ọnụ.  A ga-eweghachite kaadị ndị dabara na ọnọdụ ọ bụla.\n`__operator_list__:Available __operator_list__:Blocked` ga-eweghachi kaadị ndị dị na ndepụta ọ bụla aha ya bụ * akpọchiela * ma ọ bụ * Dị *.",
+  "globalSearch-instructions-notes-3": "Ndị ọrụ dị iche iche bụ * NA * ed ọnụ.  Naanị kaadị ndị dabara na ndị ọrụ niile dị iche ka a na-eweghachite.  `__operator_list__:Available __operator_label__:red` na-eweghachi naanị kaadị dị na listi * Dị* nwere akara * uhie*.",
+  "globalSearch-instructions-operator-org": "`__operator_org__:<display name|short name>` - ​​kaadị ndị nke otu bọọdụ e kenyere nhazi *<name>*",
+  "globalSearch-instructions-operator-team": "`__operator_team__:<display name|short name>` - ​​kaadị nke otu bọọdụ ekenyere otu *<name>*",
+  "operator-org": "otu",
+  "operator-team": "otu",
   "operator-status": "okwa",
   "globalSearch-instructions-operator-status": "`__operator_status__:<status>` - ​​ebe *<status>* bụ otu n'ime ihe ndị a:",
   "predicate-archived": "echekwara",

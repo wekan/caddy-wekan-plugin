@@ -1,4 +1,12 @@
 {
+  "globalSearch-instructions-description": "Diphuputso di ka kenyelletsa diopereita ho ntlafatsa patlo. Opereita e ngolwa ka lebitso le boleng bo arotsweng ke kolone. Mohlala, `list:Blocked` e lekanyetsa patlo dikareteng tse lenaneng le bitswang *Blocked*. Ha boleng bo na le dikgeo kapa matshwao a ikgethileng, bo lokela ho kenngwa matshwaong a qotso (mohlala `__operator_list__:\"To Review\"`).",
+  "globalSearch-instructions-notes-1": "Ho ka hlaloswa diopereita tse ngata.",
+  "globalSearch-instructions-notes-2": "Diopereita tse tshwanang di kopanngwa ka *OR*. Dikarete tse tshwanang le boemo bofe kapa bofe di a kgutliswa.\n`__operator_list__:Available __operator_list__:Blocked` e kgutlisa dikarete lenaneng lefe kapa lefe le bitswang *Blocked* kapa *Available*.",
+  "globalSearch-instructions-notes-3": "Diopereita tse fapaneng di kopanngwa ka *AND*. Ho kgutliswa feela dikarete tse tshwanang le diopereita tsohle. `__operator_list__:Available __operator_label__:red` e kgutlisa feela dikarete lenaneng *Available* tse nang le leibole e *red*.",
+  "globalSearch-instructions-operator-org": "`__operator_org__:<display name|short name>` - dikarete tsa boto e abetsweng mokgatlo *<name>*",
+  "globalSearch-instructions-operator-team": "`__operator_team__:<display name|short name>` - dikarete tsa boto e abetsweng sehlopha *<name>*",
+  "operator-org": "mokgatlo",
+  "operator-team": "sehlopha",
   "operator-status": "boemo",
   "globalSearch-instructions-operator-status": "`__operator_status__:<status>` - moo *<status>* e leng e nngwe ya tse latelang:",
   "predicate-archived": "polokelong",

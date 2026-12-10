@@ -1,4 +1,12 @@
 {
+  "globalSearch-instructions-description": "ਖੋਜਾਂ ਵਿੱਚ ਖੋਜ ਨੂੰ ਸੁਧਾਰਨ ਲਈ ਆਪਰੇਟਰ ਸ਼ਾਮਲ ਹੋ ਸਕਦੇ ਹਨ।  ਓਪਰੇਟਰਾਂ ਨੂੰ ਇੱਕ ਕੌਲਨ ਦੁਆਰਾ ਵੱਖ ਕੀਤੇ ਓਪਰੇਟਰ ਦਾ ਨਾਮ ਅਤੇ ਮੁੱਲ ਲਿਖ ਕੇ ਨਿਰਧਾਰਤ ਕੀਤਾ ਜਾਂਦਾ ਹੈ।  ਉਦਾਹਰਨ ਲਈ, `list:Blocked` ਦਾ ਇੱਕ ਆਪਰੇਟਰ ਨਿਰਧਾਰਨ ਉਹਨਾਂ ਕਾਰਡਾਂ ਤੱਕ ਖੋਜ ਨੂੰ ਸੀਮਿਤ ਕਰੇਗਾ ਜੋ *ਬਲਾਕ* ਨਾਮ ਦੀ ਸੂਚੀ ਵਿੱਚ ਸ਼ਾਮਲ ਹਨ।  ਜੇਕਰ ਮੁੱਲ ਵਿੱਚ ਸਪੇਸ ਜਾਂ ਵਿਸ਼ੇਸ਼ ਅੱਖਰ ਸ਼ਾਮਲ ਹਨ ਤਾਂ ਇਹ ਹਵਾਲਾ ਚਿੰਨ੍ਹ ਵਿੱਚ ਬੰਦ ਹੋਣਾ ਚਾਹੀਦਾ ਹੈ (ਉਦਾਹਰਨ ਲਈ `__operator_list__:\"To Review\"`)।",
+  "globalSearch-instructions-notes-1": "ਕਈ ਆਪਰੇਟਰ ਨਿਰਧਾਰਤ ਕੀਤੇ ਜਾ ਸਕਦੇ ਹਨ।",
+  "globalSearch-instructions-notes-2": "ਮਿਲਦੇ-ਜੁਲਦੇ ਓਪਰੇਟਰ *OR*ed ਇਕੱਠੇ ਹੁੰਦੇ ਹਨ।  ਕਿਸੇ ਵੀ ਸ਼ਰਤਾਂ ਨਾਲ ਮੇਲ ਖਾਂਦੇ ਕਾਰਡ ਵਾਪਸ ਕਰ ਦਿੱਤੇ ਜਾਣਗੇ।\n`__operator_list__:Available __operator_list__:Blocked` *ਬਲਾਕ* ਜਾਂ *ਉਪਲਬਧ* ਨਾਮਕ ਕਿਸੇ ਵੀ ਸੂਚੀ ਵਿੱਚ ਸ਼ਾਮਲ ਕਾਰਡ ਵਾਪਸ ਕਰੇਗਾ।",
+  "globalSearch-instructions-notes-3": "ਵੱਖੋ-ਵੱਖਰੇ ਆਪਰੇਟਰ *ਅਤੇ* ਐਡ ਇਕੱਠੇ ਹੁੰਦੇ ਹਨ।  ਸਿਰਫ਼ ਉਹੀ ਕਾਰਡ ਵਾਪਸ ਕੀਤੇ ਜਾਂਦੇ ਹਨ ਜੋ ਸਾਰੇ ਵੱਖ-ਵੱਖ ਓਪਰੇਟਰਾਂ ਨਾਲ ਮੇਲ ਖਾਂਦੇ ਹਨ।  `__operator_list__:Available __operator_label__:red` ਇੱਕ *ਲਾਲ* ਲੇਬਲ ਦੇ ਨਾਲ *ਉਪਲਬਧ* ਸੂਚੀ ਵਿੱਚ ਸਿਰਫ਼ ਕਾਰਡ ਹੀ ਵਾਪਸ ਕਰਦਾ ਹੈ।",
+  "globalSearch-instructions-operator-org": "`__operator_org__:<display name|short name>` - ​​ਸੰਸਥਾ ਨੂੰ ਸੌਂਪੇ ਗਏ ਬੋਰਡ ਨਾਲ ਸਬੰਧਤ ਕਾਰਡ *<name>*",
+  "globalSearch-instructions-operator-team": "`__operator_team__:<display name|short name>` - ​​ਟੀਮ ਨੂੰ ਸੌਂਪੇ ਗਏ ਬੋਰਡ ਨਾਲ ਸਬੰਧਤ ਕਾਰਡ *<name>*",
+  "operator-org": "ਸੰਸਥਾ",
+  "operator-team": "ਟੀਮ",
   "operator-status": "ਸਥਿਤੀ",
   "globalSearch-instructions-operator-status": "`__operator_status__:<status>` - ​​ਜਿੱਥੇ *<status>* ਹੇਠ ਲਿਖਿਆਂ ਵਿੱਚੋਂ ਇੱਕ ਹੈ:",
   "predicate-archived": "ਪੁਰਾਲੇਖ",

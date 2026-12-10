@@ -1,4 +1,12 @@
 {
+  "globalSearch-instructions-description": "kealakeka hiki inakaluke opelakolaka i lepine ka ʻimi.  opelakolaka he kapekipieka na walikinaka ka opelakola inoa a waiwai kepalakeka na he kolona.  pola laʻana, he opelakola kapekipikakiona o `papa inoa:ālai ʻia` woulaka limika ka ʻimi i nā kāleka kaka he konakaineka i he papa inoa nameka *ālai ʻia*.  ipa ka waiwai loaʻa kapakeka a i ʻole kapekiala kalakakelaka ika mukaka he enakalokeka i kuokakiona malakaka (e.ka. `__operator_list__:\"i leliewa\"`).",
+  "globalSearch-instructions-notes-1": "mulakipale opelakolaka mawa he kapekipieka.",
+  "globalSearch-instructions-notes-2": "kimilala opelakolaka he *OR*eka kokekela.  nā kāleka kaka makaka kekahi o ka konakikionaka wilala he lekulaneka.\n`__operator_list__:loaʻa __operator_list__:ālai ʻia` woulaka lekulana nā kāleka konakaineka i kekahi papa inoa nameka *ālai ʻia* a i ʻole *loaʻa*.",
+  "globalSearch-instructions-notes-3": "kipapelinaka opelakolaka he *AND*eka kokekela.  wale nō nā kāleka kaka makaka a pau o ka kipapelinaka opelakolaka he lekulaneka.  `__operator_list__:loaʻa __operator_label__:ʻulaʻula` lekulanaka wale nō nā kāleka i ka papa inoa *loaʻa* me he *ʻulaʻula* lepili.",
+  "globalSearch-instructions-operator-org": "`__operator_org__:<display name|short name>` - nā kāleka pelonakinaka i he papa akakikaneka i hui *<name>*",
+  "globalSearch-instructions-operator-team": "`__operator_team__:<display name|short name>` - nā kāleka pelonakinaka i he papa akakikaneka i kime *<name>*",
+  "operator-org": "olaka",
+  "operator-team": "kime",
   "operator-status": "kūlana",
   "globalSearch-instructions-operator-status": "`__operator_status__:<status>` - wahele *<status>* he one o ka polalowinaka:",
   "predicate-archived": "waihona ʻia",

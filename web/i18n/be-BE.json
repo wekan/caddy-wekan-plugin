@@ -1,4 +1,12 @@
 {
+  "globalSearch-instructions-description": "Пошук можа ўключаць аператары для ўдакладнення пошуку. Аператары задаюцца шляхам напісання назвы аператара і значэння, падзеленых двукроп'ем. Напрыклад, спецыфікацыя аператара `list:Blocked` абмяжуе пошук карткамі, якія знаходзяцца ў спісе з назвай *Blocked*. Калі значэнне змяшчае прабелы або спецыяльныя сімвалы, яно павінна быць заключана ў двукоссі (напрыклад, `__operator_list__:\"To Review\"`).",
+  "globalSearch-instructions-notes-1": "Можа быць указана некалькі аператараў.",
+  "globalSearch-instructions-notes-2": "Аднолькавыя аператары аб'ядноўваюцца праз *АБО*. Карткі, якія адпавядаюць любой з умоў, будуць вернуты.\n`__operator_list__:Available __operator_list__:Blocked` верне карткі, якія знаходзяцца ў любым спісе з назвай *Blocked* або *Available*.",
+  "globalSearch-instructions-notes-3": "Розныя аператары аб'ядноўваюцца праз *І*. Вяртаюцца толькі карткі, якія адпавядаюць усім розным аператарам. `__operator_list__:Available __operator_label__:red` вяртае толькі карткі ў спісе *Available* з *чырвонай* меткай.",
+  "globalSearch-instructions-operator-org": "`__operator_org__:<display name|short name>` - карткі, якія належаць дошцы, прызначанай арганізацыі *<name>*",
+  "globalSearch-instructions-operator-team": "`__operator_team__:<display name|short name>` - карткі, якія належаць дошцы, прызначанай камандзе *<name>*",
+  "operator-org": "арг",
+  "operator-team": "каманда",
   "operator-status": "стан",
   "globalSearch-instructions-operator-status": "`__operator_status__:<status>` - дзе *<status>* адзін з наступных:",
   "predicate-archived": "у архіве",

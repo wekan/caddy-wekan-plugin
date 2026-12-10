@@ -1,4 +1,12 @@
 {
+  "globalSearch-instructions-description": "Pencarian dapat menyertakan operator untuk mempersempit pencarian.  Operator ditentukan dengan menuliskan nama operator dan nilai yang dipisahkan oleh titik dua.  Sebagai contoh, spesifikasi operator `list:Blocked` akan membatasi pencarian ke kartu yang berada dalam daftar bernama *Blocked*.  Jika nilai berisi spasi atau karakter khusus, nilai tersebut harus diapit tanda kutip (mis. `__operator_list__:\"To Review\"`).",
+  "globalSearch-instructions-notes-1": "Beberapa operator dapat ditentukan.",
+  "globalSearch-instructions-notes-2": "Operator yang serupa di-*OR*-kan bersama.  Kartu yang cocok dengan salah satu kondisi akan dikembalikan.\n`__operator_list__:Available __operator_list__:Blocked` akan mengembalikan kartu yang berada di daftar mana pun bernama *Blocked* atau *Available*.",
+  "globalSearch-instructions-notes-3": "Operator yang berbeda di-*AND*-kan bersama.  Hanya kartu yang cocok dengan semua operator yang berbeda yang dikembalikan.  `__operator_list__:Available __operator_label__:red` mengembalikan hanya kartu di daftar *Available* dengan label *merah*.",
+  "globalSearch-instructions-operator-org": "`__operator_org__:<display name|short name>` - kartu milik papan yang ditetapkan ke organisasi *<name>*",
+  "globalSearch-instructions-operator-team": "`__operator_team__:<display name|short name>` - kartu milik papan yang ditetapkan ke tim *<name>*",
+  "operator-org": "organisasi",
+  "operator-team": "tim",
   "operator-status": "keadaan",
   "globalSearch-instructions-operator-status": "`__operator_status__:<status>` - di mana *<status>* adalah salah satu dari berikut:",
   "predicate-archived": "diarsipkan",

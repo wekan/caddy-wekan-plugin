@@ -1,4 +1,12 @@
 {
+  "globalSearch-instructions-description": "Axtarışlara axtarışı dəqiqləşdirmək üçün operatorlar daxil ola bilər.  Operatorlar operator adının və iki nöqtə ilə ayrılmış dəyərin yazılması ilə müəyyən edilir.  Məsələn, `list:Blocked` operator spesifikasiyası *Bloklanmış* adlı siyahıda olan kartların axtarışını məhdudlaşdıracaq.  Dəyərdə boşluqlar və ya xüsusi simvollar varsa, o, dırnaq işarəsinə alınmalıdır (məsələn, `__operator_list__:\"To Review\"`).",
+  "globalSearch-instructions-notes-1": "Bir neçə operator müəyyən edilə bilər.",
+  "globalSearch-instructions-notes-2": "Oxşar operatorlar birlikdə *VEYA*edilir.  Şərtlərdən hər hansı birinə uyğun gələn kartlar geri qaytarılacaq.\n`__operator_list__:Available __operator_list__:Blocked` *Bloklanmış* və ya *Mövcud* adlı hər hansı siyahıda olan kartları qaytaracaq.",
+  "globalSearch-instructions-notes-3": "Fərqli operatorlar birlikdə *VE*edilir.  Yalnız bütün fərqli operatorlara uyğun gələn kartlar geri qaytarılır.  `__operator_list__:Available __operator_label__:red` yalnız *qırmızı* etiketi ilə *Mövcud* siyahıdakı kartları qaytarır.",
+  "globalSearch-instructions-operator-org": "`__operator_org__:<display name|short name>` - ​​təşkilata təyin edilmiş idarə heyətinə aid kartlar *<name>*",
+  "globalSearch-instructions-operator-team": "`__operator_team__:<display name|short name>` - *<name>* komandasına təyin edilmiş lövhəyə aid kartlar",
+  "operator-org": "təşkilat",
+  "operator-team": "komanda",
   "operator-status": "vəziyyət",
   "globalSearch-instructions-operator-status": "`__operator_status__:<status>` - ​​burada *<status>* aşağıdakılardan biridir:",
   "predicate-archived": "arxivləşdirilmişdir",

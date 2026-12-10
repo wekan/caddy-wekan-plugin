@@ -1,4 +1,12 @@
 {
+  "globalSearch-instructions-description": "جست‌وجوها می‌توانند شامل عملگرها برای پالایش جست‌وجو باشند. عملگرها با نوشتن نام عملگر و مقدار جدا شده با دونقطه مشخص می‌شوند. برای مثال، مشخصات عملگر `list:Blocked` جست‌وجو را به کارت‌هایی که در لیستی به نام *Blocked* هستند محدود می‌کند. اگر مقدار حاوی فاصله یا کاراکترهای ویژه باشد باید در گیومه قرار گیرد (مثلاً `__operator_list__:\"To Review\"`).",
+  "globalSearch-instructions-notes-1": "می‌توان چند عملگر مشخص کرد.",
+  "globalSearch-instructions-notes-2": "عملگرهای مشابه با *OR* ترکیب می‌شوند. کارت‌هایی که با هر یک از شرایط منطبق باشند بازگردانده می‌شوند.\n`__operator_list__:Available __operator_list__:Blocked` کارت‌های موجود در هر لیستی به نام *Blocked* یا *Available* را بازمی‌گرداند.",
+  "globalSearch-instructions-notes-3": "عملگرهای متفاوت با *AND* ترکیب می‌شوند. فقط کارت‌هایی که با همه عملگرهای متفاوت منطبق باشند بازگردانده می‌شوند. `__operator_list__:Available __operator_label__:red` فقط کارت‌های لیست *Available* با برچسب *قرمز* را بازمی‌گرداند.",
+  "globalSearch-instructions-operator-org": "`__operator_org__:<display name|short name>` - کارت‌های متعلق به بردی که به سازمان *<name>* اختصاص یافته است",
+  "globalSearch-instructions-operator-team": "`__operator_team__:<display name|short name>` - کارت‌های متعلق به بردی که به تیم *<name>* اختصاص یافته است",
+  "operator-org": "سازمان",
+  "operator-team": "فريق",
   "operator-status": "وضعیت",
   "globalSearch-instructions-operator-status": "`__operator_status__:<status>` - که در آن *<status>* یکی از موارد زیر است:",
   "predicate-archived": "بایگانی شده",

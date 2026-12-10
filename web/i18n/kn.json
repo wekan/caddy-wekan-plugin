@@ -1,4 +1,12 @@
 {
+  "globalSearch-instructions-description": "ಹುಡುಕಾಟವನ್ನು ಪರಿಷ್ಕರಿಸಲು ಆಪರೇಟರ್‌ಗಳನ್ನು ಸೇರಿಸಬಹುದು. ಆಪರೇಟರ್ ಹೆಸರು ಮತ್ತು ಮೌಲ್ಯವನ್ನು ಕೊಲನ್‌ನಿಂದ ಬೇರ್ಪಡಿಸಿ ಬರೆಯಲಾಗುತ್ತದೆ. ಉದಾಹರಣೆಗೆ `list:Blocked` ಎಂಬ ನಿರ್ದಿಷ್ಟತೆ *Blocked* ಹೆಸರಿನ ಪಟ್ಟಿಯಲ್ಲಿರುವ ಕಾರ್ಡ್‌ಗಳಿಗೆ ಹುಡುಕಾಟವನ್ನು ಸೀಮಿತಗೊಳಿಸುತ್ತದೆ. ಮೌಲ್ಯದಲ್ಲಿ ಸ್ಥಳಗಳು ಅಥವಾ ವಿಶೇಷ ಅಕ್ಷರಗಳಿದ್ದರೆ ಅದನ್ನು ಉದ್ಧರಣ ಚಿಹ್ನೆಗಳಲ್ಲಿ ಇರಿಸಬೇಕು (ಉದಾ. `__operator_list__:\"To Review\"`).",
+  "globalSearch-instructions-notes-1": "ಅನೇಕ ಆಪರೇಟರ್‌ಗಳನ್ನು ನಿರ್ದಿಷ್ಟಪಡಿಸಬಹುದು.",
+  "globalSearch-instructions-notes-2": "ಒಂದೇ ರೀತಿಯ ಆಪರೇಟರ್‌ಗಳನ್ನು *OR* ಮೂಲಕ ಸೇರಿಸಲಾಗುತ್ತದೆ. ಯಾವುದೇ ಷರತ್ತಿಗೆ ಹೊಂದುವ ಕಾರ್ಡ್‌ಗಳನ್ನು ಹಿಂದಿರುಗಿಸಲಾಗುತ್ತದೆ.\n`__operator_list__:Available __operator_list__:Blocked` ಎಂಬುದು *Blocked* ಅಥವಾ *Available* ಹೆಸರಿನ ಯಾವುದೇ ಪಟ್ಟಿಯಲ್ಲಿರುವ ಕಾರ್ಡ್‌ಗಳನ್ನು ಹಿಂದಿರುಗಿಸುತ್ತದೆ.",
+  "globalSearch-instructions-notes-3": "ವಿಭಿನ್ನ ಆಪರೇಟರ್‌ಗಳನ್ನು *AND* ಮೂಲಕ ಸೇರಿಸಲಾಗುತ್ತದೆ. ಎಲ್ಲ ವಿಭಿನ್ನ ಆಪರೇಟರ್‌ಗಳಿಗೆ ಹೊಂದುವ ಕಾರ್ಡ್‌ಗಳನ್ನು ಮಾತ್ರ ಹಿಂದಿರುಗಿಸಲಾಗುತ್ತದೆ. `__operator_list__:Available __operator_label__:red` ಎಂಬುದು *Available* ಪಟ್ಟಿಯಲ್ಲಿ *red* ಲೇಬಲ್ ಇರುವ ಕಾರ್ಡ್‌ಗಳನ್ನು ಮಾತ್ರ ಹಿಂದಿರುಗಿಸುತ್ತದೆ.",
+  "globalSearch-instructions-operator-org": "`__operator_org__:<display name|short name>` - *<name>* ಸಂಸ್ಥೆಗೆ ನಿಯೋಜಿಸಿದ ಫಲಕದಲ್ಲಿರುವ ಕಾರ್ಡ್‌ಗಳು",
+  "globalSearch-instructions-operator-team": "`__operator_team__:<display name|short name>` - *<name>* ತಂಡಕ್ಕೆ ನಿಯೋಜಿಸಿದ ಫಲಕದಲ್ಲಿರುವ ಕಾರ್ಡ್‌ಗಳು",
+  "operator-org": "ಸಂಸ್ಥೆ",
+  "operator-team": "ತಂಡ",
   "operator-status": "ಸ್ಥಿತಿ",
   "globalSearch-instructions-operator-status": "`__operator_status__:<status>` - ಇಲ್ಲಿ *<status>* ಕೆಳಗಿನವುಗಳಲ್ಲಿ ಒಂದಾಗಿದೆ:",
   "predicate-archived": "ಸಂಗ್ರಹಿಸಲಾಗಿದೆ",

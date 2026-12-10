@@ -1,4 +1,12 @@
 {
+  "globalSearch-instructions-description": "Ɲininiw bɛ se ka kɛ ni kɛwalekɛlanw ye walasa ka ɲinini dantigɛ. Kɛwalekɛlan bɛ jira ni i ye a tɔgɔ ni hakɛ sɛbɛn, u faranfansilen don kolon fɛ. Misali, `list:Blocked` kɛwalekɛlan bɛ ɲinini dantigɛ karata minnu bɛ lisiti dɔ kɔnɔ min tɔgɔ ye *Blocked* ye. Ni yɔrɔlakolon walima taamasiyɛn kɛrɛnkɛrɛnnen bɛ hakɛ kɔnɔ, a ka kan ka datugu tɔgɔtaamasiyɛn na (misali `__operator_list__:\"To Review\"`).",
+  "globalSearch-instructions-notes-1": "Kɛwalekɛlan caman bɛ se ka jira.",
+  "globalSearch-instructions-notes-2": "Kɛwalekɛlan ɲɔgɔnnamaw bɛ fara ɲɔgɔn kan ni *OR* ye. Karata minnu bɛ bɛn cogoya dɔ la bɛ segin.\n`__operator_list__:Available __operator_list__:Blocked` bɛ karata minnu bɛ lisiti o lisiti kɔnɔ min tɔgɔ ye *Blocked* walima *Available* ye, olu segin.",
+  "globalSearch-instructions-notes-3": "Kɛwalekɛlan danfaralenw bɛ fara ɲɔgɔn kan ni *AND* ye. Karata minnu bɛ bɛn kɛwalekɛlan danfaralenw bɛɛ ma dɔrɔn bɛ segin. `__operator_list__:Available __operator_label__:red` bɛ karata minnu bɛ *Available* lisiti kɔnɔ ni *red* taamasiyɛn ye dɔrɔn segin.",
+  "globalSearch-instructions-operator-org": "`__operator_org__:<display name|short name>` - karata minnu bɛ tabali dɔ la min dira jɛkulu *<name>* ma",
+  "globalSearch-instructions-operator-team": "`__operator_team__:<display name|short name>` - karata minnu bɛ tabali dɔ la min dira kulu *<name>* ma",
+  "operator-org": "jɛkulu",
+  "operator-team": "kulu",
   "operator-status": "cogoya",
   "globalSearch-instructions-operator-status": "`__operator_status__:<status>` - *<status>* ye ninw dɔ ye:",
   "predicate-archived": "marayɔrɔ la",

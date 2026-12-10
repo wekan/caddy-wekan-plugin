@@ -1,4 +1,12 @@
 {
+  "globalSearch-instructions-description": "সন্ধান অধিক নিৰ্দিষ্ট কৰিবলৈ অপাৰেটৰ অন্তৰ্ভুক্ত কৰিব পাৰি। অপাৰেটৰৰ নাম আৰু মান ক'লনেৰে পৃথক কৰি লিখি অপাৰেটৰ নিৰ্ধাৰণ কৰা হয়। উদাহৰণস্বৰূপে, `list:Blocked` অপাৰেটৰ নিৰ্ধাৰণে সন্ধানটো *Blocked* নামৰ তালিকাত থকা কাৰ্ডসমূহলৈ সীমিত কৰিব। মানটোত খালী ঠাই বা বিশেষ আখৰ থাকিলে উদ্ধৃতি চিহ্নৰ ভিতৰত ৰাখিব লাগিব (যেনে `__operator_list__:\"To Review\"`)।",
+  "globalSearch-instructions-notes-1": "একাধিক অপাৰেটৰ নিৰ্ধাৰণ কৰিব পাৰি।",
+  "globalSearch-instructions-notes-2": "একে ধৰণৰ অপাৰেটৰসমূহ *OR*-ৰে সংযুক্ত হয়। যিকোনো চৰ্তৰ সৈতে মিলা কাৰ্ড ঘূৰাই দিয়া হ'ব।\n`__operator_list__:Available __operator_list__:Blocked`-এ *Blocked* বা *Available* নামৰ যিকোনো তালিকাত থকা কাৰ্ড ঘূৰাই দিব।",
+  "globalSearch-instructions-notes-3": "বেলেগ অপাৰেটৰসমূহ *AND*-ৰে সংযুক্ত হয়। সকলো বেলেগ অপাৰেটৰৰ সৈতে মিলা কাৰ্ডহে ঘূৰাই দিয়া হয়। `__operator_list__:Available __operator_label__:red`-এ *Available* তালিকাৰ *red* লেবেল থকা কাৰ্ডহে ঘূৰাই দিয়ে।",
+  "globalSearch-instructions-operator-org": "`__operator_org__:<display name|short name>` - *<name>* সংগঠনলৈ নিযুক্ত বৰ্ডৰ কাৰ্ড",
+  "globalSearch-instructions-operator-team": "`__operator_team__:<display name|short name>` - *<name>* দললৈ নিযুক্ত বৰ্ডৰ কাৰ্ড",
+  "operator-org": "সংগঠন",
+  "operator-team": "দল",
   "operator-status": "অৱস্থা",
   "globalSearch-instructions-operator-status": "`__operator_status__:<status>` - য'ত *<status>* তলৰ এটাঃ",
   "predicate-archived": "আৰ্কাইভ কৰা",

@@ -1,4 +1,12 @@
 {
+  "globalSearch-instructions-description": "खोज के सटीक बनावे खातिर संचालक शामिल कइल जा सकेला। संचालक के नाँव आ मान के कोलन से अलग लिखल जाला। उदाहरण खातिर `list:Blocked` संचालक खोज के खाली *Blocked* नाँव के सूची में मौजूद कार्ड तक सीमित करी। मान में खाली जगह चाहे खास अक्षर होखे त ओकरा के उद्धरण चिन्ह में राखे के पड़ी (जइसे `__operator_list__:\"To Review\"`)।",
+  "globalSearch-instructions-notes-1": "कई गो संचालक बतावल जा सकेला।",
+  "globalSearch-instructions-notes-2": "एक जइसन संचालक *OR* से जोड़ल जालें। कवनो शर्त से मेल खाए वाला कार्ड वापस मिली।\n`__operator_list__:Available __operator_list__:Blocked` *Blocked* चाहे *Available* नाँव के कवनो सूची के कार्ड वापस करी।",
+  "globalSearch-instructions-notes-3": "अलग संचालक *AND* से जोड़ल जालें। खाली सभ अलग संचालक से मेल खाए वाला कार्ड वापस मिली। `__operator_list__:Available __operator_label__:red` खाली *Available* सूची में *red* लेबल वाला कार्ड वापस करी।",
+  "globalSearch-instructions-operator-org": "`__operator_org__:<display name|short name>` - संगठन *<name>* के सौंपल बोर्ड के कार्ड",
+  "globalSearch-instructions-operator-team": "`__operator_team__:<display name|short name>` - टीम *<name>* के सौंपल बोर्ड के कार्ड",
+  "operator-org": "संगठन",
+  "operator-team": "टीम",
   "operator-status": "स्थिति",
   "globalSearch-instructions-operator-status": "`__operator_status__:<status>` - जहाँ *<status>* एहमें से एगो बा:",
   "predicate-archived": "संग्रहित",

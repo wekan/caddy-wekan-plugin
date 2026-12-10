@@ -1,4 +1,12 @@
 {
+  "globalSearch-instructions-description": "Temoliztin huel quipiah tequitiltin inic ocachi melahuac temoliztli. Tequitiltin motlahcuiloah ica itocayo ihuan ipatiuh moxeloh ica colon. Machiyotl, `list:Blocked` quinepantlalis temoliztli ipan amatlapaltin tlen oncateh ipan ce tocatlahtolli itocayo *Blocked*. Intla ipatiuh quipia cahcahualli noso iyoca machiyotl, monequi motzacua ica tlahtolmachiyotl (machiyotl `__operator_list__:\"To Review\"`).",
+  "globalSearch-instructions-notes-1": "Huel motlaliah miyac tequitiltin.",
+  "globalSearch-instructions-notes-2": "Tequitiltin san se monepanoah ica *OR*. Amatlapaltin namictih ica ce tlamantli mocuepah.\n`__operator_list__:Available __operator_list__:Blocked` quincuepaz amatlapaltin ipan ce tocatlahtolli itocayo *Blocked* noso *Available*.",
+  "globalSearch-instructions-notes-3": "Tequitiltin iyoca monepanoah ica *AND*. Zan amatlapaltin namictih ica mochi iyoca tlamantli mocuepah. `__operator_list__:Available __operator_label__:red` quincuepa zan amatlapaltin ipan tocatlahtolli *Available* ica machiotl *red*.",
+  "globalSearch-instructions-operator-org": "`__operator_org__:<display name|short name>` - amatlapaltin ipan ce huapalli tlanahuatilli ipan nechicoliztli *<name>*",
+  "globalSearch-instructions-operator-team": "`__operator_team__:<display name|short name>` - amatlapaltin ipan ce huapalli tlanahuatilli ipan tlanechicolli *<name>*",
+  "operator-org": "nechicoliztli",
+  "operator-team": "tlanechicolli",
   "operator-status": "nemiliztli",
   "globalSearch-instructions-operator-status": "`__operator_status__:<status>` - campa *<status>* cah ce itech inin:",
   "predicate-archived": "pixcalco",

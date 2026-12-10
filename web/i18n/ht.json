@@ -1,4 +1,12 @@
 {
+  "globalSearch-instructions-description": "Rechèch yo ka gen operatè pou presize rechèch la. Ou defini yon operatè lè ou ekri non operatè a ak valè a, separe ak de pwen. Pa egzanp, `list:Blocked` ta limite rechèch la ak kat ki nan yon lis ki rele *Blocked*. Si valè a gen espas oswa karaktè espesyal, mete li ant gimè (pa egzanp `__operator_list__:\"To Review\"`).",
+  "globalSearch-instructions-notes-1": "Ou ka presize plizyè operatè.",
+  "globalSearch-instructions-notes-2": "Operatè ki sanble yo konbine avèk *OR*. Kat ki koresponn ak nenpòt kondisyon ap retounen.\n`__operator_list__:Available __operator_list__:Blocked` ta retounen kat ki nan nenpòt lis ki rele *Blocked* oswa *Available*.",
+  "globalSearch-instructions-notes-3": "Operatè ki diferan yo konbine avèk *AND*. Se sèlman kat ki koresponn ak tout operatè diferan yo ki retounen. `__operator_list__:Available __operator_label__:red` retounen sèlman kat nan lis *Available* ki gen yon etikèt *red*.",
+  "globalSearch-instructions-operator-org": "`__operator_org__:<display name|short name>` - kat ki pou yon tablo asiyen ak òganizasyon *<name>*",
+  "globalSearch-instructions-operator-team": "`__operator_team__:<display name|short name>` - kat ki pou yon tablo asiyen ak ekip *<name>*",
+  "operator-org": "òganizasyon",
+  "operator-team": "ekip",
   "operator-status": "estati",
   "globalSearch-instructions-operator-status": "`__operator_status__:<status>` - kote *<status>* se youn nan sa yo:",
   "predicate-archived": "achive",

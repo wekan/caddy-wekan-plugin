@@ -1,4 +1,12 @@
 {
+  "globalSearch-instructions-description": "Ujaasinerit operatorinik ujaasinermik erseqqissaanissamut imaqarsinnaapput. Operatorit aqqi naleqartitaallu colonimik immikkoortillugit allanneqartarput. Assersuutigalugu `list:Blocked`-mik operatori allakkukku ujaasineq kortsinut allattorsimaffimmi *Blocked*-imik atilimmiittunut killinneqassaaq. Naleqartitaq spaces-inik imaluunniit characters immikkut ittunik imaqarpat quotation marks-inut ilineqassaaq (assersuutigalugu `__operator_list__:\"To Review\"`).",
+  "globalSearch-instructions-notes-1": "Operatorit arlallit allanneqarsinnaapput.",
+  "globalSearch-instructions-notes-2": "Operatorit assingusut *OR*-imik ataatsimoortinneqartarput. Kortsit piumasaqaatit ilaannut naleqquttut utertinneqassapput.\n`__operator_list__:Available __operator_list__:Blocked` kortsinik allattorsimaffimmi *Blocked* imaluunniit *Available*-imik atilimmiittunik utertitsissaaq.",
+  "globalSearch-instructions-notes-3": "Operatorit assigiinngitsut *AND*-imik ataatsimoortinneqartarput. Kortsit operatorinut assigiinngitsunut tamanut naleqquttut kisimik utertinneqassapput. `__operator_list__:Available __operator_label__:red` kortsit allattorsimaffimmi *Available*-imiittut nalunaaqutamillu *aappalaartumik* imallit kisimik utertissavai.",
+  "globalSearch-instructions-operator-org": "`__operator_org__:<display name|short name>` - kortsit ilisarnaammut peqatigiiffimmut *<name>*-imut suliassiissutigineqartumut ilaasut",
+  "globalSearch-instructions-operator-team": "`__operator_team__:<display name|short name>` - kortsit ilisarnaammut suleqatigiinnut *<name>*-imut suliassiissutigineqartumut ilaasut",
+  "operator-org": "peqatigiiffik",
+  "operator-team": "suleqatigiit",
   "operator-status": "killiffik",
   "globalSearch-instructions-operator-status": "`__operator_status__:<status>` - *<status>* makku arlaattut:",
   "predicate-archived": "toqqorsivimmiittoq",

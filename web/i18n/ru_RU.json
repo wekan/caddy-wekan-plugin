@@ -1,4 +1,12 @@
 {
+  "globalSearch-instructions-description": "Поисковая строка может содержать операторы для уточнения запроса. Оператор задается именем оператора и значением разделенными двоеточием. Например, оператор 'list:Blocked' ограничит результат запроса карточками состоящими в списке 'Blocked'. Если значение содержит пробелы или специальные символы, то оно должно быть заключено в кавычки(__operator_list__:\"To Review\").",
+  "globalSearch-instructions-notes-1": "Может быть задано несколько операторов.",
+  "globalSearch-instructions-notes-2": "Одинаковые операторы объединяются логическим \"ИЛИ\", например:\n`__operator_list__:Available __operator_list__:Blocked` вернет карточки, которые содержатся в списке *Blocked* или *Available*.",
+  "globalSearch-instructions-notes-3": "Разные операторы объединяются логическим \"И\". Возвращаются только объекты удовлетворяющие всем заданным условиям.`__operator_list__:Available __operator_label__:red` вернет карточки, которые содержатся в списке *Available* и имеют метку *red*.",
+  "globalSearch-instructions-operator-org": "`__operator_org__:1<display name|short name>` -  карточки принадлежащие доске организации *<name>*",
+  "globalSearch-instructions-operator-team": "`__operator_team__:<display name|short name>` - карточки принадлежащие доске команды *<name>*",
+  "operator-org": "орг",
+  "operator-team": "команда",
   "operator-status": "статус",
   "globalSearch-instructions-operator-status": "`__operator_status__:<status>` - где *<status>* что-то из следующего:",
   "predicate-archived": "архивировано",

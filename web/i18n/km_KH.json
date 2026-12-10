@@ -1,4 +1,12 @@
 {
+  "globalSearch-instructions-description": "ការស្វែងរកអាចរួមបញ្ចូលប្រតិបត្តិករដើម្បីកែលម្អការស្វែងរក។  ប្រតិបត្តិករត្រូវបានបញ្ជាក់ដោយការសរសេរឈ្មោះប្រតិបត្តិករ និងតម្លៃដែលបំបែកដោយសញ្ញា។  ឧទាហរណ៍ ការបញ្ជាក់ប្រតិបត្តិករនៃ `list:Blocked` នឹងកំណត់ការស្វែងរកទៅកាតដែលមាននៅក្នុងបញ្ជីឈ្មោះ *បានទប់ស្កាត់*។  ប្រសិនបើតម្លៃមានចន្លោះ ឬតួអក្សរពិសេស វាត្រូវតែត្រូវបានរុំព័ទ្ធក្នុងសញ្ញាសម្រង់ (ឧ. `__operator_list__:\"To Review\"`)។",
+  "globalSearch-instructions-notes-1": "ប្រតិបត្តិករច្រើនអាចត្រូវបានបញ្ជាក់។",
+  "globalSearch-instructions-notes-2": "ប្រតិបត្តិករស្រដៀងគ្នាគឺ *OR* រួមគ្នា។  កាតដែលត្រូវនឹងលក្ខខណ្ឌណាមួយនឹងត្រូវបានប្រគល់ជូនវិញ។\n`__operator_list__:Available __operator_list__:Blocked` នឹងប្រគល់ប័ណ្ណដែលមាននៅក្នុងបញ្ជីឈ្មោះ *បានទប់ស្កាត់* ឬ *មាន*។",
+  "globalSearch-instructions-notes-3": "ប្រតិបត្តិករផ្សេងគ្នាគឺ * និង * រួមគ្នា។  មានតែកាតដែលត្រូវគ្នានឹងប្រតិបត្តិករផ្សេងគ្នាទាំងអស់ត្រូវបានប្រគល់មកវិញ។  `__operator_list__:Available __operator_label__:red` ត្រឡប់តែសន្លឹកបៀក្នុងបញ្ជី *មាន* ដែលមានស្លាក *ក្រហម*។",
+  "globalSearch-instructions-operator-org": "`__operator_org__:<display name|short name>` - ​​កាតដែលជាកម្មសិទ្ធិរបស់ក្តារដែលត្រូវបានប្រគល់ឱ្យអង្គការ *<name>*",
+  "globalSearch-instructions-operator-team": "`__operator_team__:<display name|short name>` - ​​កាតដែលជាកម្មសិទ្ធិរបស់ក្តារដែលត្រូវបានចាត់តាំងឱ្យក្រុម *<name>*",
+  "operator-org": "អង្គភាព",
+  "operator-team": "ក្រុម",
   "operator-status": "ស្ថានភាព",
   "globalSearch-instructions-operator-status": "`__operator_status__:<status>` - ​​ដែល *<status>* ជាកន្លែងមួយដូចខាងក្រោម៖",
   "predicate-archived": "ទុកក្នុងប័ណ្ណសារ",

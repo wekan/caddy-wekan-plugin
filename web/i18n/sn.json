@@ -1,4 +1,12 @@
 {
+  "globalSearch-instructions-description": "Kutsvaga kunogona kusanganisira maoperator kuti kuve kwakananga. Maoperator anotaurwa nekunyora zita reoperator nekukosha zvakaparadzaniswa nekoroni. Semuenzaniso, operator `list:Blocked` inoganhura kutsvaga kumakadhi ari murondedzero ine zita rinonzi *Blocked*. Kana kukosha kuine nzvimbo kana mavara akasiyana, kunofanira kuiswa mumakotesheni (semuenzaniso `__operator_list__:\"To Review\"`).",
+  "globalSearch-instructions-notes-1": "Maoperator akawanda anogona kutaurwa.",
+  "globalSearch-instructions-notes-2": "Maoperator akafanana anobatanidzwa ne *OR*.  Makadhi anoenderana nechero chimwe chezvinodiwa anodzoserwa.\n`__operator_list__:Available __operator_list__:Blocked` yaizodzosa makadhi ari murondedzero ipi neipi ine zita rinonzi *Blocked* kana *Available*.",
+  "globalSearch-instructions-notes-3": "Maoperator akasiyana anobatanidzwa ne *AND*.  Makadhi anoenderana nemaoperator ose akasiyana chete ndiwo anodzoserwa.  `__operator_list__:Available __operator_label__:red` inodzosa chete makadhi ari murondedzero *Available* ane reberu *red*.",
+  "globalSearch-instructions-operator-org": "`__operator_org__:<display name|short name>` - makadhi ebhodhi rakapihwa sangano *<name>*",
+  "globalSearch-instructions-operator-team": "`__operator_team__:<display name|short name>` - makadhi ebhodhi rakapihwa chikwata *<name>*",
+  "operator-org": "sangano",
+  "operator-team": "chikwata",
   "operator-status": "mamiriro",
   "globalSearch-instructions-operator-status": "`__operator_status__:<status>` - apo *<status>* iri imwe yeizvi:",
   "predicate-archived": "zvakachengetwa",

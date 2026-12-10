@@ -1,4 +1,12 @@
 {
+  "globalSearch-instructions-description": "Njiilaw ina waawi jogiide waɗe ngam ɓeydude laaɓugol. Waɗe kollirtee ko winndude innde waɗe e kiisol ceerndiraa e colon. Yeru, `list:Blocked` maa keer nuun karte gonɗe e doggol innde mum *Blocked*. So kiisol ngol jogii boowal walla alkule keeriɗe, ngol foti uddude e limle (yeru `__operator_list__:\"To Review\"`).",
+  "globalSearch-instructions-notes-1": "Waɗe keewɗe mbaawi joopteede.",
+  "globalSearch-instructions-notes-2": "Waɗe nannduɗe njokketee e *OR*. Karte jaaɗɗe e sarɗol kala maa ngartine.\n`__operator_list__:Available __operator_list__:Blocked` maa wartin karte gonɗe e doggol kala innde mum *Blocked* walla *Available*.",
+  "globalSearch-instructions-notes-3": "Waɗe ceertuɗe njokketee e *AND*. Karte jaaɗɗe e waɗe ceertuɗe fof tan ngartintee. `__operator_list__:Available __operator_label__:red` wartinata tan karte e doggol *Available* jogiiɗe maantorol *red*.",
+  "globalSearch-instructions-operator-org": "`__operator_org__:<display name|short name>` - karte e alluwal halfinaangal fedde mawnde *<name>*",
+  "globalSearch-instructions-operator-team": "`__operator_team__:<display name|short name>` - karte e alluwal halfinaangal fedde *<name>*",
+  "operator-org": "fedde-mawnde",
+  "operator-team": "fedde",
   "operator-status": "ngonka",
   "globalSearch-instructions-operator-status": "`__operator_status__:<status>` - ɗo *<status>* woni gooto e ɗee:",
   "predicate-archived": "mooftaaɗo",

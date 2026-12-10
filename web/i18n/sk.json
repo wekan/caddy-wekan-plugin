@@ -1,4 +1,12 @@
 {
+  "globalSearch-instructions-description": "Vyhľadávanie možno spresniť pomocou operátorov. Operátory sa zadávajú napísaním názvu operátora a hodnoty oddelených dvojbodkou. Napríklad `list:Blocked` obmedzí vyhľadávanie na karty v zozname s názvom *Blocked*. Ak hodnota obsahuje medzery alebo špeciálne znaky, musí byť uzavretá v úvodzovkách (napríklad `__operator_list__:\"To Review\"`).",
+  "globalSearch-instructions-notes-1": "Možno zadať viacero operátorov.",
+  "globalSearch-instructions-notes-2": "Podobné operátory sa spájajú pomocou *ALEBO*. Zobrazia sa karty zodpovedajúce ktorejkoľvek podmienke.\n`__operator_list__:Available __operator_list__:Blocked` zobrazí karty zo zoznamov s názvom *Blocked* alebo *Available*.",
+  "globalSearch-instructions-notes-3": "Odlišné operátory sa spájajú pomocou *A*. Zobrazia sa iba karty zodpovedajúce všetkým odlišným operátorom. `__operator_list__:Available __operator_label__:red` zobrazí iba karty v zozname *Available* so štítkom *red*.",
+  "globalSearch-instructions-operator-org": "`__operator_org__:<zobrazovaný názov|krátky názov>` - karty patriace nástenke priradenej organizácii *<názov>*",
+  "globalSearch-instructions-operator-team": "`__operator_team__:<zobrazovaný názov|krátky názov>` - karty patriace nástenke priradenej tímu *<názov>*",
+  "operator-org": "organizácia",
+  "operator-team": "tím",
   "operator-status": "stav",
   "globalSearch-instructions-operator-status": "`__operator_status__:<status>` — kde *<status>* je jedna z nasledujúcich hodnôt:",
   "predicate-archived": "archivované",

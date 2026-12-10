@@ -1,4 +1,12 @@
 {
+  "globalSearch-instructions-description": "It-tfittxijiet jistgħu jinkludu operaturi biex jirfinaw it-tfittxija. L-operaturi jiġu speċifikati billi tikteb l-isem tal-operatur u l-valur separati b’żewġ punti. Pereżempju, speċifikazzjoni ta’ operatur `list:Blocked` tillimita t-tfittxija għal karti li jinsabu f’lista bl-isem *Blocked*. Jekk il-valur fih spazji jew karattri speċjali, irid jitqiegħed bejn il-virgoletti (eż. `__operator_list__:\"To Review\"`).",
+  "globalSearch-instructions-notes-1": "Jistgħu jiġu speċifikati diversi operaturi.",
+  "globalSearch-instructions-notes-2": "Operaturi simili jingħaqdu b’*OR*. Jintwerew il-karti li jaqblu ma’ kwalunkwe waħda mill-kundizzjonijiet.\n`__operator_list__:Available __operator_list__:Blocked` juri l-karti li jinsabu f’kwalunkwe lista bl-isem *Blocked* jew *Available*.",
+  "globalSearch-instructions-notes-3": "Operaturi differenti jingħaqdu b’*AND*. Jintwerew biss il-karti li jaqblu mal-operaturi differenti kollha. `__operator_list__:Available __operator_label__:red` juri biss il-karti fil-lista *Available* b’tikketta *red*.",
+  "globalSearch-instructions-operator-org": "`__operator_org__:<display name|short name>` - karti ta' bord assenjat lill-organizzazzjoni *<name>*",
+  "globalSearch-instructions-operator-team": "`__operator_team__:<display name|short name>` - karti ta' bord assenjat lit-tim *<name>*",
+  "operator-org": "organizzazzjoni",
+  "operator-team": "tim",
   "operator-status": "stat",
   "globalSearch-instructions-operator-status": "`__operator_status__:<status>` - fejn *<status>* huwa wieħed minn dawn li ġejjin:",
   "predicate-archived": "arkivjat",

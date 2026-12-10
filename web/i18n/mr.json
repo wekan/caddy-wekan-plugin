@@ -1,4 +1,12 @@
 {
+  "globalSearch-instructions-description": "शोध अधिक नेमका करण्यासाठी ऑपरेटर समाविष्ट करता येतात. ऑपरेटरचे नाव आणि मूल्य कोलनने विभक्त लिहून ऑपरेटर निर्दिष्ट करतात. उदाहरणार्थ `list:Blocked` हे शोध *Blocked* नावाच्या यादीतील कार्डांपुरते मर्यादित करेल. मूल्यात जागा किंवा विशेष वर्ण असल्यास ते अवतरणचिन्हांत बंद करावे (उदा. `__operator_list__:\"To Review\"`).",
+  "globalSearch-instructions-notes-1": "एकाधिक ऑपरेटर निर्दिष्ट करता येतात.",
+  "globalSearch-instructions-notes-2": "समान ऑपरेटर *OR* ने जोडले जातात. कोणत्याही अटीशी जुळणारी कार्डे परत केली जातात.\n`__operator_list__:Available __operator_list__:Blocked` हे *Blocked* किंवा *Available* नावाच्या कोणत्याही यादीतील कार्डे परत करेल.",
+  "globalSearch-instructions-notes-3": "भिन्न ऑपरेटर *AND* ने जोडले जातात. सर्व भिन्न ऑपरेटरशी जुळणारी कार्डेच परत केली जातात. `__operator_list__:Available __operator_label__:red` हे *Available* यादीतील *red* लेबल असलेली कार्डेच परत करते.",
+  "globalSearch-instructions-operator-org": "`__operator_org__:<display name|short name>` - संस्था *<name>* ला नियुक्त फलकाची कार्डे",
+  "globalSearch-instructions-operator-team": "`__operator_team__:<display name|short name>` - संघ *<name>* ला नियुक्त फलकाची कार्डे",
+  "operator-org": "संस्था",
+  "operator-team": "संघ",
   "operator-status": "स्थिती",
   "globalSearch-instructions-operator-status": "`__operator_status__:<status>` - जिथे *<status>* खालीलपैकी एक आहे:",
   "predicate-archived": "संग्रहित",

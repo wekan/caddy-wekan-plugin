@@ -1,4 +1,12 @@
 {
+  "globalSearch-instructions-description": "འཚོལ་ཞིབ་ཞིབ་ཕྲ་བཟོ་བར་བཀོལ་རྟགས་འཇུག་ཆོག བཀོལ་རྟགས་མིང་དང་རིན་ཐང་བར་གཉིས་རྟགས་ཀྱིས་ཕྱེ་ནས་འབྲི། དཔེར་ན་ `list:Blocked` གིས་ *Blocked* མིང་ཅན་གྱི་ཐོ་གཞུང་ནང་གི་ཤོག་བྱང་ཁོ་ནར་འཚོལ་ཞིབ་ཚད་འཛིན་བྱེད། རིན་ཐང་ནང་སྟོང་ཆའམ་དམིགས་བསལ་ཡིག་འབྲུ་ཡོད་ན་འདྲེན་རྟགས་ནང་འཇུག་དགོས། (དཔེར་ན་ `__operator_list__:\"To Review\"`)",
+  "globalSearch-instructions-notes-1": "བཀོལ་རྟགས་མང་པོ་གསལ་བཀོད་བྱེད་ཆོག",
+  "globalSearch-instructions-notes-2": "འདྲ་བའི་བཀོལ་རྟགས་རྣམས་ *OR* ཡིས་མཉམ་སྦྱོར་བྱེད། ཆ་རྐྱེན་གང་རུང་དང་མཐུན་པའི་ཤོག་བྱང་ཕྱིར་སྟོན།\n`__operator_list__:Available __operator_list__:Blocked` གིས་ *Blocked* ཡང་ན་ *Available* མིང་ཅན་གྱི་ཐོ་གཞུང་གང་རུང་ནང་གི་ཤོག་བྱང་སྟོན།",
+  "globalSearch-instructions-notes-3": "མི་འདྲ་བའི་བཀོལ་རྟགས་རྣམས་ *AND* ཡིས་མཉམ་སྦྱོར་བྱེད། མི་འདྲ་བའི་བཀོལ་རྟགས་ཚང་མ་དང་མཐུན་པའི་ཤོག་བྱང་ཁོ་ན་ཕྱིར་སྟོན། `__operator_list__:Available __operator_label__:red` གིས་ *Available* ཐོ་གཞུང་ནང་ *red* ཁ་བྱང་ཡོད་པའི་ཤོག་བྱང་ཁོ་ན་སྟོན།",
+  "globalSearch-instructions-operator-org": "`__operator_org__:<display name|short name>` - *<name>* ལས་སྡེར་ལས་བགོས་བྱས་པའི་བྱང་གཞི་ལ་གཏོགས་པའི་ཤོག་བྱང་།",
+  "globalSearch-instructions-operator-team": "`__operator_team__:<display name|short name>` - *<name>* རུ་ཁག་ལ་ལས་བགོས་བྱས་པའི་བྱང་གཞི་ལ་གཏོགས་པའི་ཤོག་བྱང་།",
+  "operator-org": "ལས་སྡེ།",
+  "operator-team": "རུ་ཁག",
   "operator-status": "གནས་ཚད།",
   "globalSearch-instructions-operator-status": "`__operator_status__:<status>` - *<status>* ནི་གཤམ་གསལ་གཅིག་ཡིན།",
   "predicate-archived": "ཡིག་མཛོད་དུ་བཞག་པ།",

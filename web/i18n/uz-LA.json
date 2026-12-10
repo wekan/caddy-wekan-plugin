@@ -1,4 +1,12 @@
 {
+  "globalSearch-instructions-description": "Qidiruvlar qidiruvni yaxshilash uchun operatorlarni o'z ichiga olishi mumkin.  Operatorlar operator nomi va qiymati ikki nuqta bilan ajratilgan holda yoziladi.  Masalan, `list:Blocked` operator spetsifikatsiyasi *Bloklangan* nomli roʻyxatdagi kartalar bilan qidirishni cheklaydi.  Agar qiymatda bo'shliqlar yoki maxsus belgilar bo'lsa, u qo'shtirnoq ichiga olinishi kerak (masalan, `__operator_list__:\"To Review\"`).",
+  "globalSearch-instructions-notes-1": "Bir nechta operatorlar belgilanishi mumkin.",
+  "globalSearch-instructions-notes-2": "Shunga o'xshash operatorlar birgalikda *YOKI* bo'ladi.  Har qanday shartga mos keladigan kartalar qaytariladi.\n`__operator_list__:Available __operator_list__:Blocked` *Bloklangan* yoki *Mavjud* deb nomlangan har qanday roʻyxatdagi kartalarni qaytaradi.",
+  "globalSearch-instructions-notes-3": "Turli operatorlar *VA* birga bo'ladi.  Faqat barcha turli operatorlarga mos keladigan kartalar qaytariladi.  `__operator_list__:Available __operator_label__:red` faqat *qizil* yorlig'i bilan *Mavjud* ro'yxatidagi kartalarni qaytaradi.",
+  "globalSearch-instructions-operator-org": "`__operator_org__:<display name|short name>` - ​​tashkilotga tayinlangan taxtaga tegishli kartalar *<name>*",
+  "globalSearch-instructions-operator-team": "`__operator_team__:<display name|short name>` - ​​jamoaga tayinlangan taxtaga tegishli kartalar *<name>*",
+  "operator-org": "tashkilot",
+  "operator-team": "jamoa",
   "operator-status": "holati",
   "globalSearch-instructions-operator-status": "`__operator_status__:<status>` - ​​bu erda *<status>* quyidagilardan biri:",
   "predicate-archived": "arxivlangan",

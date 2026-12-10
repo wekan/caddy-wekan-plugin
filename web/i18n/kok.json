@@ -1,4 +1,12 @@
 {
+  "globalSearch-instructions-description": "सोद नेमको करपाक ऑपरेटर वापरूं येतात. ऑपरेटर नांव आनी मूल्य द्विबिंदून वेगळें बरयतात. देखीक `list:Blocked` बरयल्यार *Blocked* नांवाच्या वळेरींतलींच कार्डां सोदतलीं. मूल्यांत सुवात वा खास वर्ण आसल्यार तें अवतरणांत दवरात (देखीक `__operator_list__:\"To Review\"`).",
+  "globalSearch-instructions-notes-1": "जायते ऑपरेटर दिवंक मेळटात.",
+  "globalSearch-instructions-notes-2": "सारके ऑपरेटर *OR* न जोडटात. खंयच्याय अटीक जुळपी कार्डां परत मेळटात.\n`__operator_list__:Available __operator_list__:Blocked` हें *Blocked* वा *Available* नांवाच्या खंयच्याय वळेरींतलीं कार्डां परत दितलें.",
+  "globalSearch-instructions-notes-3": "वेगळे ऑपरेटर *AND* न जोडटात. सगळ्या वेगळ्या ऑपरेटरांक जुळपी कार्डांच परत मेळटात. `__operator_list__:Available __operator_label__:red` हें *Available* वळेरींतलीं *red* लेबल आशिल्लीं कार्डांच परत दिता.",
+  "globalSearch-instructions-operator-org": "`__operator_org__:<display name|short name>` - संस्था *<name>* क नेमिल्ल्या फळ्याचीं कार्डां",
+  "globalSearch-instructions-operator-team": "`__operator_team__:<display name|short name>` - पंगड *<name>* क नेमिल्ल्या फळ्याचीं कार्डां",
+  "operator-org": "संस्था",
+  "operator-team": "पंगड",
   "operator-status": "स्थिती",
   "globalSearch-instructions-operator-status": "`__operator_status__:<status>` - *<status>* ह्या सकयल्या मूल्यांपैकी एक आसा:",
   "predicate-archived": "संग्रहांत",

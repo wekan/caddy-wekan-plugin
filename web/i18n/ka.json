@@ -1,4 +1,12 @@
 {
+  "globalSearch-instructions-description": "ძებნაში შეიძლება ოპერატორების გამოყენება შედეგის დასაზუსტებლად. ოპერატორი იწერება სახელით და მნიშვნელობით, ორწერტილით გამოყოფილი. მაგალითად `list:Blocked` ძებნას შემოსაზღვრავს იმ ბარათებით, რომლებიც *Blocked* სახელის სიაშია. თუ მნიშვნელობა შეიცავს ჰარეს ან სპეციალურ სიმბოლოებს, ბრჭყალებში უნდა ჩაისვას (მაგ. `__operator_list__:\"To Review\"`).",
+  "globalSearch-instructions-notes-1": "შეიძლება რამდენიმე ოპერატორის მითითება.",
+  "globalSearch-instructions-notes-2": "ერთნაირი ოპერატორები *OR*-ით ერთიანდება. დაბრუნდება ბარათები, რომლებიც რომელიმე პირობას აკმაყოფილებს.\n`__operator_list__:Available __operator_list__:Blocked` დააბრუნებს ბარათებს ნებისმიერი სიიდან სახელით *Blocked* ან *Available*.",
+  "globalSearch-instructions-notes-3": "სხვადასხვა ოპერატორები *AND*-ით ერთიანდება. დაბრუნდება მხოლოდ ის ბარათები, რომლებიც ყველა პირობას აკმაყოფილებს. `__operator_list__:Available __operator_label__:red` დააბრუნებს მხოლოდ *Available* სიის ბარათებს *წითელი* იარლიყით.",
+  "globalSearch-instructions-operator-org": "`__operator_org__:<საჩვენებელი სახელი|მოკლე სახელი>` - ბარათები იმ დაფებიდან, რომლებიც მიკუთვნებულია ორგანიზაციაზე",
+  "globalSearch-instructions-operator-team": "`__operator_team__:<საჩვენებელი სახელი|მოკლე სახელი>` - ბარათები იმ დაფებიდან, რომლებიც მიკუთვნებულია გუნდზე",
+  "operator-org": "ორგანიზაცია",
+  "operator-team": "გუნდი",
   "operator-status": "სტატუსი",
   "globalSearch-instructions-operator-status": "`__operator_status__:<სტატუსი>` - სადაც *<სტატუსი>* არის ერთ-ერთი შემდეგი:",
   "predicate-archived": "არქივირებული",

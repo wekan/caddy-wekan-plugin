@@ -1,4 +1,12 @@
 {
+  "globalSearch-instructions-description": "Kusaka kungaphatikize ma operator kuti kulondole bwino. Ma operator amalembedwa polemba dzina la operator ndi mtengo wake zolekanitsidwa ndi colon. Mwachitsanzo, kulemba operator wa `list:Blocked` kungachepetse kusaka ku makhadi omwe ali mu mndandanda wotchedwa *Blocked*. Ngati mtengo uli ndi mipata kapena zilembo zapadera uyenera kuzunguliridwa ndi zizindikiro za mawu (mwachitsanzo `__operator_list__:\"To Review\"`).",
+  "globalSearch-instructions-notes-1": "Ma operator ambiri angalembedwe.",
+  "globalSearch-instructions-notes-2": "Ma operator ofanana amalumikizidwa ndi *OR*. Makhadi ofanana ndi chikhalidwe chilichonse adzabwezedwa.\n`__operator_list__:Available __operator_list__:Blocked` ingabweze makhadi a mu mndandanda uliwonse wotchedwa *Blocked* kapena *Available*.",
+  "globalSearch-instructions-notes-3": "Ma operator osiyana amalumikizidwa ndi *AND*. Makhadi okhawo ofanana ndi ma operator onse osiyanasiyana ndi amene amabwezedwa. `__operator_list__:Available __operator_label__:red` imabweza makhadi a mu mndandanda wa *Available* okhala ndi chizindikiro cha *red* okha.",
+  "globalSearch-instructions-operator-org": "`__operator_org__:<display name|short name>` - makhadi a bolodi lopatsidwa ku bungwe la *<name>*",
+  "globalSearch-instructions-operator-team": "`__operator_team__:<display name|short name>` - makhadi a bolodi lopatsidwa ku gulu la *<name>*",
+  "operator-org": "bungwe",
+  "operator-team": "gulu",
   "operator-status": "mkhalidwe",
   "globalSearch-instructions-operator-status": "`__operator_status__:<status>` - pomwe *<status>* ndi chimodzi mwa izi:",
   "predicate-archived": "yosungidwa",

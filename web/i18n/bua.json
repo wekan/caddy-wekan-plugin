@@ -1,4 +1,12 @@
 {
+  "globalSearch-instructions-description": "Бэдэрэлгые наринаар тохируулхын тула операторнууд хэрэглэжэ болоно. Операторой нэрэ ба утгые хоёр сэгээр илгажа бэшэнэ. Жэшээнь, `list:Blocked` оператор гансал *Blocked* нэрэтэй жагсаалтадахи картануудые бэдэрнэ. Утга зай гү, али тусхай тэмдэгтэй һаа хашалтада оруулагдаха ёһотой (жэшээнь `__operator_list__:\"To Review\"`).",
+  "globalSearch-instructions-notes-1": "Олон оператор заажа болоно.",
+  "globalSearch-instructions-notes-2": "Адли операторнууд *OR*-оор нэгэдэнэ. Ямар нэгэ нүхэсэлтэй таараһан картанууд бусаха.\n`__operator_list__:Available __operator_list__:Blocked` нь *Blocked* гү, али *Available* нэрэтэй ямаршье жагсаалтадахи картануудые бусаха.",
+  "globalSearch-instructions-notes-3": "Ондоо операторнууд *AND*-аар нэгэдэнэ. Гансал бүхы ондоо операторнуудтай таараһан картанууд бусаха. `__operator_list__:Available __operator_label__:red` нь *Available* жагсаалтадахи *red* тэмдэгтэй картануудые бусаха.",
+  "globalSearch-instructions-operator-org": "`__operator_org__:<display name|short name>` - *<name>* эмхидэ томилогдоһон самбарай картанууд",
+  "globalSearch-instructions-operator-team": "`__operator_team__:<display name|short name>` - *<name>* бүлэгтэ томилогдоһон самбарай картанууд",
+  "operator-org": "эмхи",
+  "operator-team": "бүлэг",
   "operator-status": "түлэб",
   "globalSearch-instructions-operator-status": "`__operator_status__:<status>` - *<status>* удаадахи зүйлнүүдэй нэгэн:",
   "predicate-archived": "архивлагдаһан",

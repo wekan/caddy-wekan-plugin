@@ -1,4 +1,12 @@
 {
+  "globalSearch-instructions-description": "Іздеуді нақтылау үшін операторларды пайдалануға болады. Операторлар қос нүктемен бөлінген оператор атауы мен мәнін жазу арқылы көрсетіледі. Мысалы, `list:Blocked` операторы іздеуді *Blocked* деп аталатын тізімдегі карточкалармен шектейді. Мәнде бос орындар немесе арнайы таңбалар болса, ол тырнақшаға алынуы керек (мысалы, `__operator_list__:\"To Review\"`).",
+  "globalSearch-instructions-notes-1": "Бірнеше операторды көрсетуге болады.",
+  "globalSearch-instructions-notes-2": "Ұқсас операторлар *OR* арқылы біріктіріледі. Шарттардың кез келгеніне сәйкес карточкалар қайтарылады.\n`__operator_list__:Available __operator_list__:Blocked` *Blocked* немесе *Available* деп аталатын кез келген тізімдегі карточкаларды қайтарады.",
+  "globalSearch-instructions-notes-3": "Әртүрлі операторлар *AND* арқылы біріктіріледі. Әртүрлі операторлардың бәріне сәйкес карточкалар ғана қайтарылады. `__operator_list__:Available __operator_label__:red` *Available* тізіміндегі *red* белгісі бар карточкаларды ғана қайтарады.",
+  "globalSearch-instructions-operator-org": "`__operator_org__:<display name|short name>` - *<name>* ұйымына тағайындалған тақтадағы карточкалар",
+  "globalSearch-instructions-operator-team": "`__operator_team__:<display name|short name>` - *<name>* командасына тағайындалған тақтадағы карточкалар",
+  "operator-org": "ұйым",
+  "operator-team": "команда",
   "operator-status": "күй",
   "globalSearch-instructions-operator-status": "`__operator_status__:<status>` - мұнда *<status>* келесілердің бірі:",
   "predicate-archived": "мұрағатталған",

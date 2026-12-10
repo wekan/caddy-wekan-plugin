@@ -1,4 +1,12 @@
 {
+  "globalSearch-instructions-description": "Որոնումները կարող են ներառել օպերատորներ՝ որոնումը կատարելագործելու համար:  Օպերատորները նշվում են՝ գրելով օպերատորի անունը և արժեքը՝ բաժանված երկու կետով:  Օրինակ, `list:Blocked` օպերատորի հստակեցումը կսահմանափակի որոնումը միայն քարտերով, որոնք պարունակվում են *Blocked* անունով ցուցակում:  Եթե ​​արժեքը պարունակում է բացատներ կամ հատուկ նիշեր, այն պետք է փակցվի չակերտների մեջ (օրինակ՝ `__operator_list__:\"To Review\"`):",
+  "globalSearch-instructions-notes-1": "Մի քանի օպերատորներ կարող են նշվել:",
+  "globalSearch-instructions-notes-2": "Նմանատիպ օպերատորները *OR*ed միասին են:  Պայմաններից որևէ մեկին համապատասխանող քարտերը կվերադարձվեն:\n`__operator_list__:Available __operator_list__:Blocked`-ը կվերադարձնի քարտերը, որոնք պարունակվում են *Արգելափակված* կամ *Հասանելի* անուններով:",
+  "globalSearch-instructions-notes-3": "Տարբեր օպերատորները *AND*ed միասին են:  Վերադարձվում են միայն այն քարտերը, որոնք համապատասխանում են բոլոր տարբեր օպերատորներին:  `__operator_list__:Available __operator_label__:red` վերադարձնում է միայն քարտերը ցանկում *Հասանելի* *կարմիր* պիտակով:",
+  "globalSearch-instructions-operator-org": "`__operator_org__:<display name|short name>` - ​​քարտեր, որոնք պատկանում են կազմակերպությանը նշանակված խորհրդի *<name>*",
+  "globalSearch-instructions-operator-team": "`__operator_team__:<display name|short name>` - ​​քարտեր, որոնք պատկանում են թիմին նշանակված խաղատախտակին *<name>*",
+  "operator-org": "օրգ",
+  "operator-team": "թիմը",
   "operator-status": "կարգավիճակը",
   "globalSearch-instructions-operator-status": "`__operator_status__:<status>` - ​​որտեղ *<status>*-ը հետևյալներից մեկն է.",
   "predicate-archived": "արխիվացված",

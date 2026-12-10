@@ -1,4 +1,12 @@
 {
+  "globalSearch-instructions-description": "ရှာဖွေမှုကို ပိုမိုတိကျစေရန် အော်ပရေတာများ ထည့်နိုင်သည်။ အော်ပရေတာအမည်နှင့် တန်ဖိုးကို ကော်လံဖြင့် ခွဲရေးပါ။ ဥပမာ `list:Blocked` သည် *Blocked* အမည်ရှိ စာရင်းထဲမှ ကတ်များသာ ရှာမည်။ တန်ဖိုးတွင် နေရာလွတ် သို့မဟုတ် အထူးအက္ခရာပါလျှင် ကိုးကားအမှတ်အတွင်း ထည့်ရမည် (ဥပမာ `__operator_list__:\"To Review\"`)။",
+  "globalSearch-instructions-notes-1": "အော်ပရေတာများစွာကို သတ်မှတ်နိုင်သည်။",
+  "globalSearch-instructions-notes-2": "တူညီသော အော်ပရေတာများကို *OR* ဖြင့် ပေါင်းစပ်သည်။ အခြေအနေတစ်ခုခုနှင့် ကိုက်ညီသော ကတ်များကို ပြန်ပေးမည်။\n`__operator_list__:Available __operator_list__:Blocked` သည် *Blocked* သို့မဟုတ် *Available* အမည်ရှိ စာရင်းတစ်ခုခုတွင် ပါသော ကတ်များကို ပြန်ပေးမည်။",
+  "globalSearch-instructions-notes-3": "မတူညီသော အော်ပရေတာများကို *AND* ဖြင့် ပေါင်းစပ်သည်။ အခြေအနေအားလုံးနှင့် ကိုက်ညီသော ကတ်များသာ ပြန်ပေးမည်။ `__operator_list__:Available __operator_label__:red` သည် *Available* စာရင်းတွင်ရှိပြီး *red* အညွှန်းပါသော ကတ်များသာ ပြန်ပေးမည်။",
+  "globalSearch-instructions-operator-org": "`__operator_org__:<display name|short name>` - အဖွဲ့အစည်း *<name>* သို့ သတ်မှတ်ထားသော ဘုတ်ရှိ ကတ်များ",
+  "globalSearch-instructions-operator-team": "`__operator_team__:<display name|short name>` - အဖွဲ့ *<name>* သို့ သတ်မှတ်ထားသော ဘုတ်ရှိ ကတ်များ",
+  "operator-org": "အဖွဲ့အစည်း",
+  "operator-team": "အဖွဲ့",
   "operator-status": "အခြေအနေ",
   "globalSearch-instructions-operator-status": "`__operator_status__:<status>` - *<status>* သည် အောက်ပါတို့ထဲမှ တစ်ခုဖြစ်သည်-",
   "predicate-archived": "သိမ်းဆည်းထားသော",

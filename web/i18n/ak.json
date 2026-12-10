@@ -1,4 +1,12 @@
 {
+  "globalSearch-instructions-description": "Wubetumi de ahyɛde aka nhwehwɛmu ho na ama nea worehwehwɛ no ada adi pɛpɛɛpɛ. Kyerɛw ahyɛde no din ne botae, na fa colon (:) kyekyɛ mu. Sɛ nhwɛso no, `list:Blocked` ma nhwehwɛmu no fa kaad a ɛwɔ din a wɔahyehyɛ a wɔfrɛ no *Blocked* mu nkutoo ho. Sɛ botae no wɔ ntam kwan anaa agyiraehyɛde soronko a, ɛsɛ sɛ wode hyɛ nsɛm a wɔafa mu sɛnkyerɛnne mu (sɛ nhwɛso no, `__operator_list__:\"To Review\"`).",
+  "globalSearch-instructions-notes-1": "Wubetumi akyerɛ ahyɛde pii.",
+  "globalSearch-instructions-notes-2": "Wɔde ahyɛde a ɛwɔ ɔkwan koro mu bom wɔ *OR* kwan so. Kaad a ɛne emu tebea biara hyia no bɛba.\n`__operator_list__:Available __operator_list__:Blocked` bɛma kaad a ɛwɔ din a wɔahyehyɛ a wɔfrɛ no *Blocked* anaa *Available* mu aba.",
+  "globalSearch-instructions-notes-3": "Wɔde ahyɛde a ɛsono emu biara bom wɔ *AND* kwan so. Kaad a ɛne ahyɛde ahorow no nyinaa hyia nkutoo na ɛba. `__operator_list__:Available __operator_label__:red` de kaad a ɛwɔ *Available* din no mu a ɛwɔ *red* agyiraehyɛde nkutoo ba.",
+  "globalSearch-instructions-operator-org": "`__operator_org__:<display name|short name>` - kaad a ɛwɔ bɔɔd a wɔde ahyɛ ahyehyɛde *<name>* nsa so",
+  "globalSearch-instructions-operator-team": "`__operator_team__:<display name|short name>` - kaad a ɛwɔ bɔɔd a wɔde ahyɛ kuw *<name>* nsa so",
+  "operator-org": "ahyehyɛde",
+  "operator-team": "kuw",
   "operator-status": "tebea",
   "globalSearch-instructions-operator-status": "`__operator_status__:<status>` - *<status>* yɛ nea edidi so yi mu biako:",
   "predicate-archived": "wɔakora",

@@ -1,4 +1,12 @@
 {
+  "globalSearch-instructions-description": "Шырава тӗрӗслетме операторсем хушма пулать. Оператора оператор ячӗпе пахалӑхне икӗ пӑнчӑпа уйӑрса ҫыраҫҫӗ. Сӑмахран, `list:Blocked` операторӗ шыравӗ *Blocked* ятлӑ списокри карточкӑсемпе ҫеҫ чикленет. Пахалӑхра пушӑ вырӑн е уйрӑм паллӑсем пулсан, ӑна кавычкӑна хупламалла (сӑмахран, `__operator_list__:\"To Review\"`).",
+  "globalSearch-instructions-notes-1": "Темиҫе оператор палӑртма пулать.",
+  "globalSearch-instructions-notes-2": "Пӗр пек операторсене *Е* тесе пӗрлештереҫҫӗ. Условисенчен пӗринпе те килӗшекен карточкӑсем таврӑнаҫҫӗ.\n`__operator_list__:Available __operator_list__:Blocked` *Blocked* е *Available* ятлӑ списоксенчи карточкӑсене тавӑрать.",
+  "globalSearch-instructions-notes-3": "Тӗрлӗ операторсене *ТАТА* тесе пӗрлештереҫҫӗ. Тӗрлӗ операторсен пур условийӗпе те килӗшекен карточкӑсем ҫеҫ таврӑнаҫҫӗ. `__operator_list__:Available __operator_label__:red` *Available* списокӗнчи *red* паллӑллӑ карточкӑсене ҫеҫ тавӑрать.",
+  "globalSearch-instructions-operator-org": "`__operator_org__:<display name|short name>` - *<name>* организацие панӑ хӑмари карточкӑсем",
+  "globalSearch-instructions-operator-team": "`__operator_team__:<display name|short name>` - *<name>* командӑна панӑ хӑмари карточкӑсем",
+  "operator-org": "организаци",
+  "operator-team": "команда",
   "operator-status": "лару-тӑру",
   "globalSearch-instructions-operator-status": "`__operator_status__:<status>` - *<status>* ҫаксенчен пӗри пулать:",
   "predicate-archived": "архивра",

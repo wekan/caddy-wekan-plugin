@@ -1,4 +1,12 @@
 {
+  "globalSearch-instructions-description": "Otsingud võivad sisaldada operaatoreid otsingu täpsustamiseks.  Operaatorid määratakse kindlaks, kirjutades operaatori nime ja väärtuse, mis on eraldatud kooloniga.  Näiteks operaatori `list:Blocked` määramine piirduks otsinguga kaartidele, mis sisalduvad nimekirjas nimega *Blocked*.  Kui väärtus sisaldab tühikuid või erimärke, tuleb see sulgeda jutumärkidesse (nt `__operator_list__: \"Läbivaatamiseks\"`).",
+  "globalSearch-instructions-notes-1": "Võib määrata mitu operaatorit.",
+  "globalSearch-instructions-notes-2": "Sarnased operaatorid on *OR* koos.  Tagastatakse kaardid, mis vastavad mis tahes tingimusele.\n`__operator_list__:Available __operator_list__:Blocked` tagastab kaardid, mis sisalduvad mis tahes nimekirjas nimega *Blocked* või *Available*.",
+  "globalSearch-instructions-notes-3": "Erinevad operaatorid on *AND* koos.  Tagastatakse ainult need kaardid, mis vastavad kõigile erinevatele operaatoritele.  `__operator_list__:Available __operator_label__:red` tagastab ainult kaardid nimekirjast *Available*, millel on *punane* silt.",
+  "globalSearch-instructions-operator-org": "`__operator_org__:<kuvanimi|lühinimi>` - kaardid, mis kuuluvad organisatsioonile *<nimi>* määratud tahvlile.",
+  "globalSearch-instructions-operator-team": "`__operator_team__:<näidendi nimi|lühinimi>` - kaardid, mis kuuluvad meeskonnale *<nimi>* määratud lauale.",
+  "operator-org": "organisatsioon",
+  "operator-team": "meeskond",
   "operator-status": "olek",
   "globalSearch-instructions-operator-status": "`__operator_status__:<status>` - kus *<status>* on üks järgmistest:",
   "predicate-archived": "arhiveeritud",

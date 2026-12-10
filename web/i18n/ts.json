@@ -1,4 +1,12 @@
 {
+  "globalSearch-instructions-description": "Ku lavisisa ku nga katsa swiendli ku antswisa ku lavisisa.  Swiendli swi kombisiwa hi ku tsala vito ra xiendli na nkoka swi hambanisiwile hi koloni.  Xikombiso, xiendli xo fana na `list:Blocked` xi nga pimela ku lavisisa eka makhadi lama nga eka nxaxamelo lowu vitaniwaka *Blocked*.  Loko nkoka wu ri na swivandla kumbe swihlawulekisi swo hlawuleka wu fanele ku pfaleriwa hi swikoweto (xik. `__operator_list__:\"To Review\"`).",
+  "globalSearch-instructions-notes-1": "Switirhisi swo tala swi nga boxiwa.",
+  "globalSearch-instructions-notes-2": "Swiendli leswi fanaka swi hlanganisiwa hi *OR*.  Makhadi lama fambelanaka na xiyimo xin'wana na xin'wana ma ta vuyisiwa.\n`__operator_list__:Available __operator_list__:Blocked` yi ta vuyisa makhadi lama nga eka nxaxamelo wihi na wihi lowu vitaniwaka *Blocked* kumbe *Available*.",
+  "globalSearch-instructions-notes-3": "Swiendli leswi hambaneke swi hlanganisiwa hi *AND*.  Ku vuyisiwa ntsena makhadi lama fambelanaka na swiendli hinkwaswo leswi hambaneke.  `__operator_list__:Available __operator_label__:red` yi vuyisa ntsena makhadi lama nga eka nxaxamelo *Available* lama nga na xikombiso xa *red*.",
+  "globalSearch-instructions-operator-org": "`__operator_org__:<display name|short name>` - makhadi ya bodo leyi nyikiweke nhlangano *<name>*",
+  "globalSearch-instructions-operator-team": "`__operator_team__:<display name|short name>` - makhadi ya bodo leyi nyikiweke ntlawa *<name>*",
+  "operator-org": "nhlangano",
+  "operator-team": "ntlawa",
   "operator-status": "xiyimo",
   "globalSearch-instructions-operator-status": "`__operator_status__:<status>` - laha *<status>* ku nga xin'we xa leswi landzelaka:",
   "predicate-archived": "hlayisiwile",

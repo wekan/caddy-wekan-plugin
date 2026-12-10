@@ -1,4 +1,12 @@
 {
+  "globalSearch-instructions-description": "Sichen kënnen Operatoren enthalen, fir d'Sich ze verfeineren. Operatore ginn ugi mam Numm vum Operator a sengem Wäert, getrennt duerch en Duebelpunkt. Zum Beispill géif d'Operatorangab `lëscht:Blockéiert` d'Sich op Kaarten an enger Lëscht mam Numm *Blockéiert* begrenzen. Wann de Wäert Espacen oder aner Spezialzeechen enthält, muss en an Ufroungszeechen stoen (z.B. `__operator_list__:\"Ze iwwerpréiwen\"`).",
+  "globalSearch-instructions-notes-1": "Mehrere Operatoren kënnen angegeben ginn.",
+  "globalSearch-instructions-notes-2": "Gleichartige Operatoren ginn Oder-verknüpft. Kaarten, fir déi eng Bedingung zutrifft, ginn ausgegeben.\n`__operator_list__:Disponibel __operator_list__:Blockiert` würde all Kaarten ausgeben, déi in irgendwelchen Lëschten mat den Namen *Disponibel* oder *Blockiert* stehen.",
+  "globalSearch-instructions-notes-3": "Ënnerschiddlech Operatore ginn mat *AN* verbonnen. Nëmme Kaarten, op déi all déi ënnerschiddlech Operatoren zoutreffen, ginn zréckginn. `__operator_list__:Disponibel __operator_label__:rout` gëtt nëmme Kaarten aus der Lëscht *Disponibel* mat enger *rouder* Etikett zréck.",
+  "globalSearch-instructions-operator-org": "`__operator_org__:<display name|short name>` - Kaarten gehören zu engem Board, dass den Organisatioun *<name>* zugewiesen ass",
+  "globalSearch-instructions-operator-team": "`__operator_team__:<display name|short name>` - Kaarten gehören zu engem Board, dass Team *<name>* zugewiesen ass",
+  "operator-org": "Organisatioun",
+  "operator-team": "Team",
   "operator-status": "Status",
   "globalSearch-instructions-operator-status": "`__operator_status__:<status>` – wou *<status>* eent vun de folgenden ass:",
   "predicate-archived": "archiviert",

@@ -1,4 +1,12 @@
 {
+  "globalSearch-instructions-description": "Didiwo ate ŋu akpɔ dɔwɔnadzesiwo be woana didi la nu naɖi. Woɖea dɔwɔnadzesi fia to dɔwɔnadzesi ƒe ŋkɔ kple asixɔxɔ ŋɔŋlɔ si woma kple dzesi eve dzi. Le kpɔɖeŋu me, dɔwɔnadzesi `list:Blocked` aɖo didi la ƒe seƒoƒo ɖe kaɖi siwo le xexlẽdzesi si ƒe ŋkɔ nye *Blocked* me. Ne teƒe gbɔlo alo dzesi tɔxɛwo le asixɔxɔ la me la, ele be woatsɔe ade nyaŋɔŋlɔ ƒe dzesiwo me (kpɔɖeŋu `__operator_list__:\"To Review\"`).",
+  "globalSearch-instructions-notes-1": "Woate ŋu aɖe dɔwɔnadzesi geɖewo afia.",
+  "globalSearch-instructions-notes-2": "Woƒoa dɔwɔnadzesi siwo sɔ ƒu kple *OR*. Woagbugbɔ kaɖi siwo sɔ kple nɔnɔmeawo dometɔ ɖesiaɖe.\n`__operator_list__:Available __operator_list__:Blocked` agbugbɔ kaɖi siwo le xexlẽdzesi ɖesiaɖe si ƒe ŋkɔ nye *Blocked* alo *Available*.",
+  "globalSearch-instructions-notes-3": "Wokɔa dɔwɔnadzesi siwo me ɖe vovo kple *AND*. Kaɖi siwo sɔ kple dɔwɔnadzesi vovovoawo katã ko woagbugbɔ. `__operator_list__:Available __operator_label__:red` gbugbɔa kaɖi siwo le xexlẽdzesi *Available* me kple dzesi *red* ko.",
+  "globalSearch-instructions-operator-org": "`__operator_org__:<display name|short name>` - kaɖi siwo nye kpekpeɖeŋu si wode na habɔbɔ *<name>* tɔ",
+  "globalSearch-instructions-operator-team": "`__operator_team__:<display name|short name>` - kaɖi siwo nye kpekpeɖeŋu si wode na ƒuƒoƒo *<name>* tɔ",
+  "operator-org": "habɔbɔ",
+  "operator-team": "ƒuƒoƒo",
   "operator-status": "nɔnɔme",
   "globalSearch-instructions-operator-status": "`__operator_status__:<status>` - teƒe si *<status>* nye nusiwo gbɔna dometɔ ɖeka:",
   "predicate-archived": "le nudzraɖoƒe",

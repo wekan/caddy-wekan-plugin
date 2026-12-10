@@ -1,4 +1,12 @@
 {
+  "globalSearch-instructions-description": "Maskaykunaqa operadorkunata apanmanmi maskayta allichanapaq. Operadorkunaqa operadorpa sutinta chanintawan iskay chiqitawan (:) t'aqaspa qillqasqa kanku. Kay hina, `list:Blocked` operadorqa maskayta *Blocked* sutiyuq sutisuyupi kaq kartakunallaman saywanman. Chanipi ch'usaq kitikuna utaq sapan siq'ikuna kaptinqa, rimay unanchakunapi wichqasqa kanan (kay hina `__operator_list__:\"To Review\"`).",
+  "globalSearch-instructions-notes-1": "Achka operadorkunata churayta atikun.",
+  "globalSearch-instructions-notes-2": "Kaqlla operadorkunaqa *UTAQ*wan huñusqa kanku. Mayqin kamachiywanpas tupaq kartakunam kutimun.\n`__operator_list__:Available __operator_list__:Blocked` *Blocked* utaq *Available* sutiyuq mayqin sutisuyupipas kaq kartakunata kutichimunman.",
+  "globalSearch-instructions-notes-3": "Hukniray operadorkunaqa *HINALLATAQ*wan huñusqa kanku. Llapan hukniray operadorkunawan tupaq kartakunallam kutimun. `__operator_list__:Available __operator_label__:red` *Available* sutisuyupi *puka* unanchayuq kartakunallata kutichimun.",
+  "globalSearch-instructions-operator-org": "`__operator_org__:<display name|short name>` - *<name>* huñunakuyman churasqa pirqap kartankuna",
+  "globalSearch-instructions-operator-team": "`__operator_team__:<display name|short name>` - *<name>* huñuman churasqa pirqap kartankuna",
+  "operator-org": "huñunakuy",
+  "operator-team": "huñu",
   "operator-status": "kaynin",
   "globalSearch-instructions-operator-status": "`__operator_status__:<status>` - *<status>*qa kaykunamanta hukninmi:",
   "predicate-archived": "waqaychasqa",

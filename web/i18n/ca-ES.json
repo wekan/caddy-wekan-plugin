@@ -1,4 +1,12 @@
 {
+  "globalSearch-instructions-description": "Les cerques poden incloure operadors per refinar la cerca. Els operadors s'especifiquen escrivint el nom i el valor de l'operador separats per dos punts. Per exemple, una especificació d'operador de `list:Blocked` limitaria la cerca a les fitxes contingudes en una llista anomenada *Blocked*. Si el valor conté espais o caràcters especials, s'ha d'entregar entre cometes (per exemple, `__operator_list__:\"Per revisar\"`).",
+  "globalSearch-instructions-notes-1": "Es poden especificar diversos operadors.",
+  "globalSearch-instructions-notes-2": "Els operadors similars s'uneixen *OR*. Es retornaran les fitxes que compleixin alguna de les condicions.\n`__operator_list__:Disponible __operator_list__:Blocked` retornaria les fitxes contingudes a qualsevol llista anomenada *Bloquejat* o *Disponible*.",
+  "globalSearch-instructions-notes-3": "Els operadors diferents s'incorporen *AND* junts. Només es retornen les fitxes que coincideixen amb tots els operadors diferents. `__operator_list__:Disponible __operator_label__:red` retorna només les fitxes de la llista *Disponible* amb una etiqueta *vermella*.",
+  "globalSearch-instructions-operator-org": "`__operator_org__:<display name|short name>` - fitxes que pertanyen a un consell assignat a l'organització *<name>*",
+  "globalSearch-instructions-operator-team": "`__operator_team__:<display name|short name>` - fitxes que pertanyen a un tauler assignat a l'equip *<name>*",
+  "operator-org": "organització",
+  "operator-team": "equip",
   "operator-status": "estat",
   "globalSearch-instructions-operator-status": "`__operator_status__:<status>' - on *<status>* és un dels següents:",
   "predicate-archived": "arxivat",

@@ -1,4 +1,12 @@
 {
+  "globalSearch-instructions-description": "Seet man na am ay operatër ngir gën a tànn li ñuy seet. Ñuy wax operatër bi ci bind turam ak dayo bi, séddale leen ak ñaari tomb (:). Ci misaal, `list:Blocked` dina yam seet bi ci karta yi nekk ci limu bu tudd *Blocked*. Bu dayo bi am ay diggante walla ay araf yu wuute, war nga ko wër ak ñaari màndarga wax (ci misaal `__operator_list__:\"To Review\"`).",
+  "globalSearch-instructions-notes-1": "Man nga wax ay operatër yu bari.",
+  "globalSearch-instructions-notes-2": "Operatër yi niroo dañuy boole ak *OR* (walla). Dinañu wone karta yi dëppoo ak benn ci sart yi.\n`__operator_list__:Available __operator_list__:Blocked` dina wone karta yi nekk ci limu bu tudd *Blocked* walla *Available*.",
+  "globalSearch-instructions-notes-3": "Operatër yi wuute dañuy boole ak *AND* (ak). Karta yi dëppoo ak operatër yu wuute yépp rekk lañuy wone. `__operator_list__:Available __operator_label__:red` dina wone karta yi nekk ci limu *Available* te am etiket *red* rekk.",
+  "globalSearch-instructions-operator-org": "`__operator_org__:<display name|short name>` - karta yi nekk ci tablo bu ñu sas kureel *<name>*",
+  "globalSearch-instructions-operator-team": "`__operator_team__:<display name|short name>` - karta yi nekk ci tablo bu ñu sas ékip *<name>*",
+  "operator-org": "soxla",
+  "operator-team": "mbootaay",
   "operator-status": "nekkin",
   "globalSearch-instructions-operator-status": "`__operator_status__:<status>` - *<status>* mooy benn ci lii:",
   "predicate-archived": "àrsiw",

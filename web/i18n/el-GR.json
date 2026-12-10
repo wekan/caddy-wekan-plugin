@@ -1,4 +1,12 @@
 {
+  "globalSearch-instructions-description": "Οι αναζητήσεις μπορούν να περιλαμβάνουν τελεστές που περιορίζουν το αποτέλεσμα.  Ο τελεστής γράφεται ως όνομα και τιμή χωρισμένα με άνω και κάτω τελεία.  Για παράδειγμα, το `list:Blocked` περιορίζει την αναζήτηση στις κάρτες που βρίσκονται σε λίστα με όνομα *Blocked*.  Αν η τιμή περιέχει κενά ή ειδικούς χαρακτήρες, πρέπει να μπει σε εισαγωγικά (π.χ. `__operator_list__:\"To Review\"`).",
+  "globalSearch-instructions-notes-1": "Μπορούν να δοθούν περισσότεροι από ένας τελεστές.",
+  "globalSearch-instructions-notes-2": "Οι όμοιοι τελεστές συνδυάζονται με *OR*.  Επιστρέφονται οι κάρτες που ταιριάζουν με οποιαδήποτε από τις συνθήκες.\nΤο `__operator_list__:Available __operator_list__:Blocked` θα επιστρέψει κάρτες που βρίσκονται σε οποιαδήποτε λίστα με όνομα *Blocked* ή *Available*.",
+  "globalSearch-instructions-notes-3": "Οι διαφορετικοί τελεστές συνδυάζονται με *AND*.  Επιστρέφονται μόνο οι κάρτες που ταιριάζουν με όλους τους διαφορετικούς τελεστές.  Το `__operator_list__:Available __operator_label__:red` επιστρέφει μόνο κάρτες της λίστας *Available* με ετικέτα *red*.",
+  "globalSearch-instructions-operator-org": "`__operator_org__:<εμφανιζόμενο όνομα|σύντομο όνομα>` - κάρτες πίνακα που ανήκει στον οργανισμό *<όνομα>*",
+  "globalSearch-instructions-operator-team": "`__operator_team__:<εμφανιζόμενο όνομα|σύντομο όνομα>` - κάρτες πίνακα που ανήκει στην ομάδα *<όνομα>*",
+  "operator-org": "οργανισμός",
+  "operator-team": "ομάδα",
   "operator-status": "κατάσταση",
   "globalSearch-instructions-operator-status": "`__operator_status__:<κατάσταση>` - όπου η *<κατάσταση>* είναι μία από τις εξής:",
   "predicate-archived": "αρχειοθετημένα",

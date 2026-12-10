@@ -1,4 +1,12 @@
 {
+  "globalSearch-instructions-description": "E ricerche ponu cuntene operatori per precisà a ricerca. L’operatori si scrivenu cù u nome è u valore siparati da dui punti. Per esempiu, `list:Blocked` limita a ricerca à e carte chì sò in una lista chjamata *Blocked*. S’è u valore cuntene spazii o caratteri speciali, ci vole à mette lu trà virgulette (per esempiu, `__operator_list__:\"To Review\"`).",
+  "globalSearch-instructions-notes-1": "Si ponu specificà parechji operatori.",
+  "globalSearch-instructions-notes-2": "L’operatori simili sò cumbinati cù *OR*. Sò riturnate e carte chì currispondenu à almenu una di e cundizioni.\n`__operator_list__:Available __operator_list__:Blocked` riturna e carte in qualsiasi lista chjamata *Blocked* o *Available*.",
+  "globalSearch-instructions-notes-3": "L’operatori sfarenti sò cumbinati cù *AND*. Solu e carte chì currispondenu à tutti l’operatori sfarenti sò riturnate. `__operator_list__:Available __operator_label__:red` riturna solu e carte di a lista *Available* cù un’etichetta *red*.",
+  "globalSearch-instructions-operator-org": "`__operator_org__:<display name|short name>` - carte chì appartenenu à una tavula assignata à l’urganizazione *<name>*",
+  "globalSearch-instructions-operator-team": "`__operator_team__:<display name|short name>` - carte chì appartenenu à una tavula assignata à a squadra *<name>*",
+  "operator-org": "urganizazione",
+  "operator-team": "squadra",
   "operator-status": "statu",
   "globalSearch-instructions-operator-status": "`__operator_status__:<status>` - induve *<status>* hè unu di i valori seguenti:",
   "predicate-archived": "archiviatu",

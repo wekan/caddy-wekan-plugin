@@ -1,4 +1,12 @@
 {
+  "globalSearch-instructions-description": "ፍለጋዎች ፍለጋውን ለማጥራት ኦፕሬተሮችን ሊያካትቱ ይችላሉ። ኦፕሬተሮች የኦፕሬተሩን ስምና እሴት በኮለን በመለየት ይጻፋሉ። ለምሳሌ `list:Blocked` ፍለጋውን *Blocked* በተባለ ዝርዝር ውስጥ ላሉ ካርዶች ይገድባል። እሴቱ ባዶ ቦታዎች ወይም ልዩ ቁምፊዎች ካሉት በጥቅስ ምልክቶች ውስጥ መቀመጥ አለበት (ለምሳሌ `__operator_list__:\"To Review\"`)።",
+  "globalSearch-instructions-notes-1": "ብዙ ኦፕሬተሮች ሊገለጹ ይችላሉ።",
+  "globalSearch-instructions-notes-2": "ተመሳሳይ ኦፕሬተሮች በ*OR* ይጣመራሉ። ከሁኔታዎቹ ከማንኛውም ጋር የሚዛመዱ ካርዶች ይመለሳሉ።\n`__operator_list__:Available __operator_list__:Blocked` በ*Blocked* ወይም *Available* በተባለ ማንኛውም ዝርዝር ውስጥ ያሉ ካርዶችን ይመልሳል።",
+  "globalSearch-instructions-notes-3": "የተለያዩ ኦፕሬተሮች በ*AND* ይጣመራሉ። ከሁሉም የተለያዩ ኦፕሬተሮች ጋር የሚዛመዱ ካርዶች ብቻ ይመለሳሉ። `__operator_list__:Available __operator_label__:red` በ*Available* ዝርዝር ውስጥ *red* መለያ ያላቸውን ካርዶች ብቻ ይመልሳል።",
+  "globalSearch-instructions-operator-org": "`__operator_org__:<display name|short name>` - ለድርጅት *<name>* በተመደበ ሰሌዳ ላይ ያሉ ካርዶች",
+  "globalSearch-instructions-operator-team": "`__operator_team__:<display name|short name>` - ለቡድን *<name>* በተመደበ ሰሌዳ ላይ ያሉ ካርዶች",
+  "operator-org": "ድርጅት",
+  "operator-team": "ቡድን",
   "operator-status": "ሁኔታ",
   "globalSearch-instructions-operator-status": "`__operator_status__:<status>` - *<status>* ከሚከተሉት አንዱ ሲሆን፦",
   "predicate-archived": "በማህደር የተቀመጠ",

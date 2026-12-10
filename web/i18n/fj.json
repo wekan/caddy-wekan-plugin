@@ -1,4 +1,12 @@
 {
+  "globalSearch-instructions-description": "Na vakasaqaqara e rawa ni okati kina na dau cakacaka me vakamatailalaitaka na vakasaqaqara. E vakarautaki na dau cakacaka ena volai ni yacana kei na isau e wasei ena koloni. Me kena ivakaraitaki, na `list:Blocked` ena yalana na vakasaqaqara ki na kadi ena lisi e yacana *Blocked*. Kevaka e tiko na maliwa se ivakatakilakila digitaki ena isau, me virikotori ena ivakatakilakila vosa (me vaka `__operator_list__:\"To Review\"`).",
+  "globalSearch-instructions-notes-1": "E rawa ni vakarautaki e vica na dau cakacaka.",
+  "globalSearch-instructions-notes-2": "Na dau cakacaka tautauvata e cokovata ena *SE*. Ena vakalesui na kadi e veiganiti kei na dua vei na ituvaki.\n`__operator_list__:Available __operator_list__:Blocked` ena vakalesuya na kadi ena dua na lisi e yacana *Blocked* se *Available*.",
+  "globalSearch-instructions-notes-3": "Na dau cakacaka duidui e cokovata ena *KEI*. Ena vakalesui ga na kadi e veiganiti kei na dau cakacaka duidui kece. `__operator_list__:Available __operator_label__:red` e vakalesuya ga na kadi ena lisi *Available* e tiko na ivakatakilakila *red*.",
+  "globalSearch-instructions-operator-org": "`__operator_org__:<display name|short name>` - kadi ni dua na vola sa lesi ki na isoqosoqo *<name>*",
+  "globalSearch-instructions-operator-team": "`__operator_team__:<display name|short name>` - kadi ni dua na vola sa lesi ki na tim *<name>*",
+  "operator-org": "isoqosoqo",
+  "operator-team": "tim",
   "operator-status": "ituvaki",
   "globalSearch-instructions-operator-status": "`__operator_status__:<status>` - na *<status>* e dua vei ira oqo:",
   "predicate-archived": "maroroi",

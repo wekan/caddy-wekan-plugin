@@ -1,4 +1,12 @@
 {
+  "globalSearch-instructions-description": "Ishakisha rishobora kubamo opereteri kugira ngo risobanuke neza. Opereteri zigaragazwa no kwandika izina rya opereteri n'agaciro bitandukanyijwe n'utudomo tubiri. Urugero, `list:Blocked` yatuma ishakisha rigarukira ku makarita ari mu rutonde rwitwa *Blocked*. Niba agaciro karimo imyanya cyangwa ibimenyetso byihariye kagomba gushyirwa mu twuguruzo (urugero `__operator_list__:\"To Review\"`).",
+  "globalSearch-instructions-notes-1": "Opereteri nyinshi zishobora gutangwa.",
+  "globalSearch-instructions-notes-2": "Opereteri zisa zihuzwa na *OR*. Amakarita ahuye na kimwe mu bisabwa aragaragazwa.\n`__operator_list__:Available __operator_list__:Blocked` yagaragaza amakarita ari mu rutonde urwo ari rwo rwose rwitwa *Blocked* cyangwa *Available*.",
+  "globalSearch-instructions-notes-3": "Opereteri zitandukanye zihuzwa na *AND*. Hagaragazwa gusa amakarita ahuye na opereteri zose zitandukanye. `__operator_list__:Available __operator_label__:red` igaragaza gusa amakarita ari mu rutonde *Available* afite akamenyetso *red*.",
+  "globalSearch-instructions-operator-org": "`__operator_org__:<display name|short name>` - amakarita ari ku kibaho cyahawe ikigo *<name>*",
+  "globalSearch-instructions-operator-team": "`__operator_team__:<display name|short name>` - amakarita ari ku kibaho cyahawe itsinda *<name>*",
+  "operator-org": "ikigo",
+  "operator-team": "itsinda",
   "operator-status": "imiterere",
   "globalSearch-instructions-operator-status": "`__operator_status__:<status>` - aho *<status>* ari kimwe muri ibi bikurikira:",
   "predicate-archived": "byashyizwe mu bubiko",

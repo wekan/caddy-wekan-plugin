@@ -1,4 +1,12 @@
 {
+  "globalSearch-instructions-description": "Searches maaaring include operators sa refine the maghanap.  Operators ay specified ni writing the operator pangalan at halaga separated ni a colon.  Para sa example, an operator specification of `listahan:Hinarangan` would limitasyon the maghanap sa kards iyon ay contained sa a listahan named *Hinarangan*.  Kung the halaga contains spaces o espesyal characters it dapat maging enclosed sa quotation marks (e.g. `__operator_list__:\"Sa Review\"`).",
+  "globalSearch-instructions-notes-1": "Multiple operators may maging specified.",
+  "globalSearch-instructions-notes-2": "Similar operators ay *O*ed together.  kards iyon match any of the conditions ay maging returned.\n`__operator_list__:Magagamit __operator_list__:Hinarangan` would return kards contained sa any listahan named *Hinarangan* o *Magagamit*.",
+  "globalSearch-instructions-notes-3": "Differing operators ay *At*ed together.  Lamang kards iyon match lahat of the differing operators ay returned.  `__operator_list__:Magagamit __operator_label__:pula` returns lamang kards sa the listahan *Magagamit* kasama ang a *pula* etiketa.",
+  "globalSearch-instructions-operator-org": "`__operator_org__:<display name|short name>` - kards belonging sa a pisara itinalaga kay organisasyon *<name>*",
+  "globalSearch-instructions-operator-team": "`__operator_team__:<display name|short name>` - kards belonging sa a pisara itinalaga kay koponan *<name>*",
+  "operator-org": "organisasyon",
+  "operator-team": "koponan",
   "operator-status": "katayuan",
   "globalSearch-instructions-operator-status": "`__operator_status__:<status>` - kung saan *<status>* ay one of the following:",
   "predicate-archived": "inilipat sa arkibo",

@@ -1,4 +1,12 @@
 {
+  "globalSearch-instructions-description": "සෙවුම වඩාත් නිශ්චිත කිරීමට ක්‍රියාකාරක ඇතුළත් කළ හැක. ක්‍රියාකාරක නම සහ අගය ද්විත්ව තිතකින් වෙන් කර ලිවීමෙන් ක්‍රියාකාරක දක්වයි. උදාහරණයක් ලෙස, `list:Blocked` යන ක්‍රියාකාරක පිරිවිතරය *Blocked* නම් ලැයිස්තුවක ඇති කාඩ්පත්වලට සෙවුම සීමා කරයි. අගයේ හිස්තැන් හෝ විශේෂ අක්ෂර තිබේ නම් එය උද්ධෘත ලකුණු තුළ යෙදිය යුතුය (උදා. `__operator_list__:\"To Review\"`).",
+  "globalSearch-instructions-notes-1": "ක්‍රියාකාරක කිහිපයක් දැක්විය හැක.",
+  "globalSearch-instructions-notes-2": "සමාන ක්‍රියාකාරක *OR* මඟින් එකට සම්බන්ධ කරයි. කොන්දේසි අතරින් ඕනෑම එකකට ගැළපෙන කාඩ්පත් ලබා දෙයි.\n`__operator_list__:Available __operator_list__:Blocked` මඟින් *Blocked* හෝ *Available* නම් ඕනෑම ලැයිස්තුවක ඇති කාඩ්පත් ලබා දෙයි.",
+  "globalSearch-instructions-notes-3": "වෙනස් ක්‍රියාකාරක *AND* මඟින් එකට සම්බන්ධ කරයි. සියලු වෙනස් ක්‍රියාකාරකවලට ගැළපෙන කාඩ්පත් පමණක් ලබා දෙයි. `__operator_list__:Available __operator_label__:red` මඟින් *Available* ලැයිස්තුවේ *red* ලේබලයක් ඇති කාඩ්පත් පමණක් ලබා දෙයි.",
+  "globalSearch-instructions-operator-org": "`__operator_org__:<display name|short name>` - *<name>* සංවිධානයට පවරා ඇති පුවරුවකට අයත් කාඩ්පත්",
+  "globalSearch-instructions-operator-team": "`__operator_team__:<display name|short name>` - *<name>* කණ්ඩායමට පවරා ඇති පුවරුවකට අයත් කාඩ්පත්",
+  "operator-org": "සංවිධානය",
+  "operator-team": "කණ්ඩායම",
   "operator-status": "තත්ත්වය",
   "globalSearch-instructions-operator-status": "`__operator_status__:<status>` - මෙහි *<status>* පහත සඳහන් එකකි:",
   "predicate-archived": "සංරක්ෂිත",

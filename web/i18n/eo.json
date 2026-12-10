@@ -1,4 +1,12 @@
 {
+  "globalSearch-instructions-description": "Serĉoj povas enhavi operatorojn por rafini la serĉon.  Operatoroj estas indikataj skribante la nomon de la operatoro kaj la valoron apartigitajn per dupunkto.  Ekzemple, la operatora specifo `list:Blocked` limigus la serĉon al kartoj, kiuj troviĝas en listo nomata *Blocked*.  Se la valoro enhavas spacojn aŭ specialajn signojn, ĝi devas esti metita inter citilojn (ekz. `__operator_list__:\"To Review\"`).",
+  "globalSearch-instructions-notes-1": "Pluraj operatoroj povas esti indikataj.",
+  "globalSearch-instructions-notes-2": "Similaj operatoroj estas kunigataj per *AŬ*.  Kartoj kongruaj kun iu ajn el la kondiĉoj estos redonitaj.\n`__operator_list__:Available __operator_list__:Blocked` redonus kartojn troviĝantajn en iu ajn listo nomata *Blocked* aŭ *Available*.",
+  "globalSearch-instructions-notes-3": "Malsamaj operatoroj estas kunigataj per *KAJ*.  Nur kartoj kongruaj kun ĉiuj malsamaj operatoroj estas redonitaj.  `__operator_list__:Available __operator_label__:red` redonas nur kartojn en la listo *Available* kun *ruĝa* etikedo.",
+  "globalSearch-instructions-operator-org": "`__operator_org__:<display name|short name>` - kartoj apartenantaj al tabulo asignita al organizo *<name>*",
+  "globalSearch-instructions-operator-team": "`__operator_team__:<display name|short name>` - kartoj apartenantaj al tabulo asignita al teamo *<name>*",
+  "operator-org": "organizo",
+  "operator-team": "teamo",
   "operator-status": "stato",
   "globalSearch-instructions-operator-status": "`__operator_status__:<status>` - kie *<status>* estas unu el la jenaj:",
   "predicate-archived": "arkivita",

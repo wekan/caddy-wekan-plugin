@@ -1,4 +1,12 @@
 {
+  "globalSearch-instructions-description": "ସନ୍ଧାନକୁ ବିଶୋଧନ କରିବା ପାଇଁ ସର୍ଚ୍ଚ ଅପରେଟରମାନଙ୍କୁ ଅନ୍ତର୍ଭୁକ୍ତ କରିପାରେ।  ଏକ କୋଲନ୍ ଦ୍ୱାରା ପୃଥକ ଅପରେଟର୍ ନାମ ଏବଂ ମୂଲ୍ୟ ଲେଖିବା ଦ୍ୱାରା ଅପରେଟର୍ସ ନିର୍ଦ୍ଦିଷ୍ଟ କରାଯାଏ।  ଉଦାହରଣ ସ୍ୱରୂପ, `list:Blocked` ର ଏକ ଅପରେଟର୍ ସ୍ପେସିଫିକେସନ୍ *Blocked* ନାମକ ଏକ ତାଲିକାରେ ଥିବା କାର୍ଡରେ ସନ୍ଧାନକୁ ସୀମିତ କରିବ।  ଯଦି ମୂଲ୍ୟ ସ୍ପେସ୍ କିମ୍ବା ସ୍ୱତନ୍ତ୍ର ଅକ୍ଷର ଧାରଣ କରେ ତେବେ ଏହାକୁ କୋଟେସନ୍ ମାର୍କରେ ଆବଦ୍ଧ କରାଯିବା ଆବଶ୍ୟକ (ଯଥା `__operator_list__:\"To Review\"`)।",
+  "globalSearch-instructions-notes-1": "ଏକାଧିକ ଅପରେଟର୍ ନିର୍ଦ୍ଦିଷ୍ଟ ହୋଇପାରେ।",
+  "globalSearch-instructions-notes-2": "ସମାନ ଅପରେଟର୍ସ ଏକତ୍ର *OR* ଏଡ୍।  ଯେକୌଣସି ସର୍ତ୍ତ ସହିତ ମେଳ ଖାଉଥିବା କାର୍ଡଗୁଡିକ ଫେରସ୍ତ ହେବ।\n`__operator_list__:Available __operator_list__:Blocked` *ଅବରୋଧିତ* କିମ୍ବା *ଉପଲବ୍ଧ* ନାମକ ଯେକୌଣସି ତାଲିକାରେ ଥିବା କାର୍ଡଗୁଡ଼ିକୁ ଫେରସ୍ତ କରିବ।",
+  "globalSearch-instructions-notes-3": "ଭିନ୍ନ ଅପରେଟର୍ସ ଏକତ୍ର *ଏବଂ* ଏଡ୍।  ସମସ୍ତ ଭିନ୍ନ ଅପରେଟର୍ ସହିତ ମେଳ ଖାଉଥିବା କାର୍ଡଗୁଡିକ ଫେରସ୍ତ କରାଯାଇଥାଏ।  `__operator_list__:Available __operator_label__:red` ତାଲିକାରେ କେବଳ କାର୍ଡ ଫେରସ୍ତ କରେ *ଉପଲବ୍ଧ* ଏକ *ଲାଲ୍* ଲେବଲ୍ ସହିତ।",
+  "globalSearch-instructions-operator-org": "`__operator_org__:<display name|short name>` - ସଂସ୍ଥାକୁ ଦିଆଯାଇଥିବା ବୋର୍ଡର କାର୍ଡ *<name>*",
+  "globalSearch-instructions-operator-team": "`__operator_team__:<display name|short name>` - ଦଳକୁ ଦିଆଯାଇଥିବା ବୋର୍ଡର କାର୍ଡ *<name>*",
+  "operator-org": "ସଂସ୍ଥା",
+  "operator-team": "ଦଳ",
   "operator-status": "ସ୍ଥିତି",
   "globalSearch-instructions-operator-status": "`__operator_status__:<status>` - ଯେଉଁଠାରେ *<status>* ନିମ୍ନଲିଖିତ ମଧ୍ୟରୁ ଗୋଟିଏ:",
   "predicate-archived": "ସଂଗୃହିତ",

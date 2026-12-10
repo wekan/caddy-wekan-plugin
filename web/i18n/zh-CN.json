@@ -1,4 +1,12 @@
 {
+  "globalSearch-instructions-description": "搜索可以包括用于细化搜索的运算符。 运算符是通过编写以冒号分隔的运算符名称和值来指定的。 例如，`list:Blocked` 的运算符规范会将搜索限制为包含在名为 *Blocked* 的列表中的卡片。 如果值包含空格或特殊字符，则必须用引号括起来（例如`__operator_list__:\"To Review\"`）。",
+  "globalSearch-instructions-notes-1": "多操作者需要预先指定。",
+  "globalSearch-instructions-notes-2": "相同的运算符之间以 *或* 连接。满足任一条件的卡片都会被返回。\n`__operator_list__:Available __operator_list__:Blocked` 将返回位于任何名为 *Blocked* 或 *Available* 的列表中的卡片。",
+  "globalSearch-instructions-notes-3": "不同的运算符之间以 *与* 连接。只有满足所有不同运算符的卡片才会被返回。`__operator_list__:Available __operator_label__:red` 仅返回列表 *Available* 中带有 *red* 标签的卡片。",
+  "globalSearch-instructions-operator-org": "`__operator_org__:<display name|short name>` - 属于分配给组织 *<name>* 的看板的卡片",
+  "globalSearch-instructions-operator-team": "`__operator_team__:<display name|short name>` - 属于分配给团队 *<name>* 的看板的卡片",
+  "operator-org": "组织",
+  "operator-team": "团队",
   "operator-status": "状态",
   "globalSearch-instructions-operator-status": "`__operator_status__:<status>` - 其中 *<status>* 为以下之一：",
   "predicate-archived": "存档",

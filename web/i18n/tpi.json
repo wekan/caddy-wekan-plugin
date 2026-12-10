@@ -1,4 +1,12 @@
 {
+  "globalSearch-instructions-description": "Yu ken yusim ol tok bilong bosim painim bilong mekim painim i stret moa. Raitim nem bilong tok na veliu, na putim kolon namel long tupela. Olsem, `lis:Blok` i painim ol kat insait long lis i gat nem *Blok* tasol. Sapos veliu i gat spes o ol narakain mak, putim insait long tupela mak bilong toktok (olsem `__operator_list__:\"Bilong Sekim\"`).",
+  "globalSearch-instructions-notes-1": "Yu ken makim planti tok bilong bosim painim.",
+  "globalSearch-instructions-notes-2": "Ol tok bilong bosim painim i wankain i bung wantaim *O*. Ol kat i stret long wanpela bilong ol mak yu givim bai kamap.\n`__operator_list__:Redi __operator_list__:Blok` bai soim ol kat insait long ol lis i gat nem *Blok* o *Redi*.",
+  "globalSearch-instructions-notes-3": "Ol narapela narapela tok bilong bosim painim i bung wantaim *NA*. Ol kat i stret long olgeta mak bilong ol dispela tok tasol bai kamap. `__operator_list__:Redi __operator_label__:ret` i soim ol kat insait long lis *Redi* i gat mak *ret* tasol.",
+  "globalSearch-instructions-operator-org": "`__operator_org__:<display name|short name>` - ol kat bilong bot i stap long oganaisesen *<name>*",
+  "globalSearch-instructions-operator-team": "`__operator_team__:<display name|short name>` - ol kat bilong bot i stap long tim *<name>*",
+  "operator-org": "oganaisesen",
+  "operator-team": "Tim",
   "operator-status": "Stetus",
   "globalSearch-instructions-operator-status": "`__operator_status__:<status>` - *<status>* em wanpela bilong ol dispela:",
   "predicate-archived": "akaiv",

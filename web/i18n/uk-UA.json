@@ -1,4 +1,12 @@
 {
+  "globalSearch-instructions-description": "Пошук може містити оператори для уточнення результатів. Назву оператора та значення розділяють двокрапкою. Наприклад, `list:Blocked` обмежує пошук картками зі списку *Blocked*. Значення з пробілами або спеціальними символами беруть у лапки (наприклад, `__operator_list__:\"To Review\"`).",
+  "globalSearch-instructions-notes-1": "Можна вказати кілька операторів.",
+  "globalSearch-instructions-notes-2": "Подібні оператори поєднуються через *OR*. Повертаються картки, що відповідають будь-якій умові.\n`__operator_list__:Available __operator_list__:Blocked` повертає картки зі списку *Blocked* або *Available*.",
+  "globalSearch-instructions-notes-3": "Різні оператори поєднуються через *AND*. Повертаються лише картки, що відповідають усім умовам. `__operator_list__:Available __operator_label__:red` повертає картки зі списку *Available* з міткою *red*.",
+  "globalSearch-instructions-operator-org": "`__operator_org__:<display name|short name>` - картки дошки, призначеної організації *<name>*",
+  "globalSearch-instructions-operator-team": "`__operator_team__:<display name|short name>` - картки дошки, призначеної команді *<name>*",
+  "operator-org": "орг",
+  "operator-team": "команда",
   "operator-status": "статус",
   "globalSearch-instructions-operator-status": "`__operator_status__:<status>` - де *<status>* має одне з таких значень:",
   "predicate-archived": "архівовано",

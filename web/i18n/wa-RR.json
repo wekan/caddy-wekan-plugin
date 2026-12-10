@@ -1,4 +1,12 @@
 {
+  "globalSearch-instructions-description": "An mga pagbiling puydi mag-upod hin mga operator basi mapinuhon an biling.  An mga operator gin-tatakda pinaagi han pagsurat han ngaran han operator ngan bili nga ginbulag hin colon.  Pananglitan, an operator nga `list:Blocked` maglilimit han biling ha mga card nga nasusulod ha lista nga ginngaranan *Blocked*.  Kon an bili may espasyo o espesyal nga character kinahanglan ito ibutang ha sulod han quotation marks (e.g. `__operator_list__:\"To Review\"`).",
+  "globalSearch-instructions-notes-1": "Puydi magtakda hin damu nga operator.",
+  "globalSearch-instructions-notes-2": "An kaangay nga mga operator gin-*OR*-an.  An mga card nga natugma ha bisan ano nga kondisyon ibabalik.\n`__operator_list__:Available __operator_list__:Blocked` magbabalik hin mga card nga aada ha bisan ano nga lista nga ginngaranan *Blocked* o *Available*.",
+  "globalSearch-instructions-notes-3": "An magkaiba nga mga operator gin-*AND*-an.  An mga card la nga natugma han ngatanan nga magkaiba nga operator an ibabalik.  `__operator_list__:Available __operator_label__:red` nagbabalik la hin mga card ha lista nga *Available* nga may *red* nga label.",
+  "globalSearch-instructions-operator-org": "`__operator_org__:<display name|short name>` - mga card nga sakop han board nga gin-asignar ha organisasyon nga *<name>*",
+  "globalSearch-instructions-operator-team": "`__operator_team__:<display name|short name>` - mga card nga sakop han board nga gin-asignar ha team nga *<name>*",
+  "operator-org": "organisasyon",
+  "operator-team": "grupo",
   "operator-status": "kahimtang",
   "globalSearch-instructions-operator-status": "`__operator_status__:<status>` - diin an *<status>* usa hini:",
   "predicate-archived": "ginarkibo",

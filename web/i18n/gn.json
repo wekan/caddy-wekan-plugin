@@ -1,4 +1,12 @@
 {
+  "globalSearch-instructions-description": "Jeheka ikatu oguereko mbohapeha oñemohesakãve hag̃ua. Mbohapeha ojehai mbohapeha réra ha hepykue mokõi kyta rupive oñemboja'óva. Techapyrã, `list:Blocked` omomichĩ jeheka kuatia'i oĩva ysaja hérava *Blocked*-pe. Hepykue oguerekórõ pa'ũ térã ta'anga ijojaha'ỹva, oñemoĩva'erã ñe'ẽrenda ryepýpe (techapyrã `__operator_list__:\"To Review\"`).",
+  "globalSearch-instructions-notes-1": "Ikatu ojehai heta mbohapeha.",
+  "globalSearch-instructions-notes-2": "Mbohapeha ojoguáva oñembojoaju *OR* rupive. Oñeme'ẽta kuatia'i ojoajúva peteĩva umi tekóre.\n`__operator_list__:Available __operator_list__:Blocked` ome'ẽta kuatia'i oĩva oimeraẽ ysaja hérava *Blocked* térã *Available*-pe.",
+  "globalSearch-instructions-notes-3": "Mbohapeha ojoavy oñembojoaju *AND* rupive. Oñeme'ẽta kuatia'i ojoajúva opaite mbohapeha ojoavývare añónte. `__operator_list__:Available __operator_label__:red` ome'ẽ kuatia'i ysaja *Available*-pe oĩva techaukaha *red* reheve añónte.",
+  "globalSearch-instructions-operator-org": "`__operator_org__:<display name|short name>` - kuatia'i peteĩcha oñeme'ẽva atyguasu *<name>*-pe rehegua",
+  "globalSearch-instructions-operator-team": "`__operator_team__:<display name|short name>` - kuatia'i peteĩcha oñeme'ẽva aty *<name>*-pe rehegua",
+  "operator-org": "atyguasu",
+  "operator-team": "aty",
   "operator-status": "tekotee",
   "globalSearch-instructions-operator-status": "`__operator_status__:<status>` - *<status>* ha'e peteĩ ko'ãvagui:",
   "predicate-archived": "ñongatupyre",

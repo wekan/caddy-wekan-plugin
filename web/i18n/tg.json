@@ -1,4 +1,12 @@
 {
+  "globalSearch-instructions-description": "Ҷустуҷӯ метавонад барои дақиқ кардани натиҷа операторҳо дошта бошад. Операторҳо бо навиштани ном ва қимати оператор, ки бо дунуқта ҷудо шудаанд, муайян мешаванд. Масалан, `list:Blocked` ҷустуҷӯро ба кортҳои рӯйхате бо номи *Blocked* маҳдуд мекунад. Агар қимат фосила ё аломатҳои махсус дошта бошад, он бояд дар нохунак бошад (масалан `__operator_list__:\"To Review\"`).",
+  "globalSearch-instructions-notes-1": "Якчанд операторро муайян кардан мумкин аст.",
+  "globalSearch-instructions-notes-2": "Операторҳои монанд бо *Ё* пайваст мешаванд. Кортҳои мувофиқ ба ҳар яке аз шартҳо баргардонида мешаванд.\n`__operator_list__:Available __operator_list__:Blocked` кортҳои ҳар рӯйхати бо номи *Blocked* ё *Available*-ро бармегардонад.",
+  "globalSearch-instructions-notes-3": "Операторҳои гуногун бо *ВА* пайваст мешаванд. Танҳо кортҳои мувофиқ ба ҳамаи операторҳои гуногун баргардонида мешаванд. `__operator_list__:Available __operator_label__:red` танҳо кортҳои рӯйхати *Available*-ро бо барчаспи *red* бармегардонад.",
+  "globalSearch-instructions-operator-org": "`__operator_org__:<display name|short name>` - кортҳои тахтаи ба ташкилоти *<name>* таъиншуда",
+  "globalSearch-instructions-operator-team": "`__operator_team__:<display name|short name>` - кортҳои тахтаи ба дастаи *<name>* таъиншуда",
+  "operator-org": "ташкилот",
+  "operator-team": "даста",
   "operator-status": "вазъ",
   "globalSearch-instructions-operator-status": "`__operator_status__:<status>` - дар он *<status>* яке аз инҳост:",
   "predicate-archived": "бойгонишуда",

@@ -1,4 +1,12 @@
 {
+  "globalSearch-instructions-description": "Sökningar kan inkludera operatorer för att förfina sökningen. Operatorer är specifierade genon att skriva operator namn och värd separerat med ett kolon. Till exempel, en operator specifikation av 'list:Blocked' skulle limitera sökningen till kort som är innuti  en lista döpt till *Blocked*. Om värdet innehåller blanksteg eller specialtecken måste den vara innesluten med citations tecken. (t e x. `__operator_list__:\"To Review\"`).",
+  "globalSearch-instructions-notes-1": "Multipla operatörer kan specifieras.",
+  "globalSearch-instructions-notes-2": "Liknande operatörer *OR*ade  tillsammans. Kort som matchar någon av villkoren kommer returneras.\n`__operator_list__:Tillgängliga __operator_list__:Blockerad` skuille returnera kort i vilken list som helst som heter *Blockerad* eller *Tillgängliga*.",
+  "globalSearch-instructions-notes-3": "Liknande operatörer *AND*ade tillsammans. Kort som matchar någon av villkoren kommer returneras. `__operator_list__:Tillgängliga __operator_label__:red` skulle returnera kort i listan \"Tillgängliga\" med en röd etikett.",
+  "globalSearch-instructions-operator-org": "`__operator_org__:<display name|short name>` - kort tillhör en tavla kopplad till organisation *<name>*",
+  "globalSearch-instructions-operator-team": "`__operator_team__:<display name|short name>` - kort tillhör en tavla kopplad till team *<name>*",
+  "operator-org": "organisation",
+  "operator-team": "arbetsgrupp",
   "operator-status": "tillstånd",
   "globalSearch-instructions-operator-status": "`__operator_status__:<status>` - där*<status>* är en av följande:",
   "predicate-archived": "arkiverad",

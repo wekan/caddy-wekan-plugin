@@ -1,4 +1,12 @@
 {
+  "globalSearch-instructions-description": "Cãutãrili pot s-includã operatori ti unã cãutari ma precisã. Operatorlji s-scriu cu numa shi valoarea separati di doauã puncti. Di exemplu, `list:Blocked` limiteadzã cãutarea la cãrtsãli di lista numitã *Blocked*. Dacã valoarea ari spatsii icã caractersi spetsiali, lipsea s-hibã închisã tu ghilimeali (di exemplu `__operator_list__:\"To Review\"`).",
+  "globalSearch-instructions-notes-1": "Pot s-hibã specificats ma multi operatori.",
+  "globalSearch-instructions-notes-2": "Operatorlji similari s-combinã cu *OR*. Suntu arãtati cãrtsãli tsi corespundu la vãrã unã di conditsii.\n`__operator_list__:Available __operator_list__:Blocked` aratã cãrtsãli di listili numiti *Blocked* icã *Available*.",
+  "globalSearch-instructions-notes-3": "Operatorlji diferenti s-combinã cu *AND*. Suntu arãtati mash cãrtsãli tsi corespundu la tuts operatorlji diferenti. `__operator_list__:Available __operator_label__:red` aratã mash cãrtsãli di lista *Available* cu eticheta *red*.",
+  "globalSearch-instructions-operator-org": "`__operator_org__:<display name|short name>` - cartes appartenant à un tableau attribué à l'organisation *<name>*",
+  "globalSearch-instructions-operator-team": "`__operator_team__:<display name|short name>` - las tarjetas pertenecientes al tablero asignadas al equipo *<name>*",
+  "operator-org": "organizatsii",
+  "operator-team": "echipã",
   "operator-status": "stato",
   "globalSearch-instructions-operator-status": "`__operator_status__:<status>` - iu *<status>* easti un di aestili:",
   "predicate-archived": "arhivat",

@@ -1,4 +1,12 @@
 {
+  "globalSearch-instructions-description": "Taem yu lukaotem, yu save yusum ol opereta blong mekem lukaotem i stret moa. Yu raetem nem blong opereta mo valiu, we wan kolon i seraotem. Eksampol, opereta `lis:Blocked` bae i lukaotem ol kad we oli stap insaed long wan lis we nem blong hem *Blocked* nomo. Sapos valiu i gat spes o spesel leta, hem i mas stap insaed long ol mak blong kotem (olsem `__operator_list__:\"To Review\"`).",
+  "globalSearch-instructions-notes-1": "Yu save raetem plante opereta.",
+  "globalSearch-instructions-notes-2": "Ol opereta we oli sem oli joen wetem *OR*. Ol kad we oli stret wetem eni long ol kondisen bae oli kamaot.\n`__operator_list__:Available __operator_list__:Blocked` bae i soemaot ol kad we oli stap insaed long eni lis we nem blong hem *Blocked* o *Available*.",
+  "globalSearch-instructions-notes-3": "Ol opereta we oli defren oli joen wetem *AND*. Ol kad we oli stret wetem evri opereta we oli defren nomo oli kamaot. `__operator_list__:Available __operator_label__:red` i soemaot ol kad insaed long lis *Available* we oli gat wan mak *red* nomo.",
+  "globalSearch-instructions-operator-org": "`__operator_org__:<display name|short name>` - ol kad belonging long wan bod assigned long ogenaesesen *<name>*",
+  "globalSearch-instructions-operator-team": "`__operator_team__:<display name|short name>` - ol kad belonging long wan bod assigned long tim *<name>*",
+  "operator-org": "oganaesesen",
+  "operator-team": "tim",
   "operator-status": "stet",
   "globalSearch-instructions-operator-status": "`__operator_status__:<status>` - wea *<status>* i one blong following:",
   "predicate-archived": "akaev",

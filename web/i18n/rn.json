@@ -1,4 +1,12 @@
 {
+  "globalSearch-instructions-description": "Ukurondera gushobora kubamwo abakoresha kugira gutomore ibisubizo. Abakoresha bagenwa mu kwandika izina ry'umukoresha n'agaciro bitandukanywa n'utudomo tubiri. Nk'akarorero, `list:Blocked` igabanya ukurondera ku makarata ari mu rutonde rwitwa *Blocked*. Iyo agaciro karimwo utwanya canke ibimenyetso bidasanzwe gategerezwa gushirwa hagati y'utwuguruzo (nk'akarorero `__operator_list__:\"To Review\"`).",
+  "globalSearch-instructions-notes-1": "Abakoresha benshi bashobora kugenwa.",
+  "globalSearch-instructions-notes-2": "Abakoresha basa bahuzwa na *CANKE*. Amakarata ahuye n'ikigenderwako ico ari co cose arasubizwa.\n`__operator_list__:Available __operator_list__:Blocked` isubiza amakarata ari mu rutonde urwo ari rwo rwose rwitwa *Blocked* canke *Available*.",
+  "globalSearch-instructions-notes-3": "Abakoresha batandukanye bahuzwa na *KANDI*. Amakarata ahuye n'abakoresha bose batandukanye gusa ni yo asubizwa. `__operator_list__:Available __operator_label__:red` isubiza gusa amakarata yo mu rutonde *Available* afise akarango *red*.",
+  "globalSearch-instructions-operator-org": "`__operator_org__:<display name|short name>` - amakarata yo ku capa cashinzwe ishirahamwe *<name>*",
+  "globalSearch-instructions-operator-team": "`__operator_team__:<display name|short name>` - amakarata yo ku capa cashinzwe umugwi *<name>*",
+  "operator-org": "ishirahamwe",
+  "operator-team": "umugwi",
   "operator-status": "uko bimeze",
   "globalSearch-instructions-operator-status": "`__operator_status__:<status>` - aho *<status>* ari kimwe muri ibi:",
   "predicate-archived": "vyashizwe mu bubiko",

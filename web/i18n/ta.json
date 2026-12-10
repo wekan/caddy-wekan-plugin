@@ -1,4 +1,12 @@
 {
+  "globalSearch-instructions-description": "தேடலைக் குறுக்க அதில் செயற்குறிகளைச் சேர்க்கலாம்.  செயற்குறியின் பெயரையும் மதிப்பையும் முக்காற்புள்ளியால் பிரித்து எழுதுவதே செயற்குறி.  எடுத்துக்காட்டாக, `list:Blocked` என்பது *Blocked* எனும் பெயருடைய பட்டியலில் உள்ள அட்டைகளுக்குத் தேடலைக் குறுக்கும்.  மதிப்பில் இடைவெளிகளோ சிறப்பு எழுத்துகளோ இருந்தால் அதை மேற்கோள் குறிகளுக்குள் வைக்க வேண்டும் (எ.கா. `__operator_list__:\"To Review\"`).",
+  "globalSearch-instructions-notes-1": "ஒன்றுக்கு மேற்பட்ட செயற்குறிகளைக் குறிப்பிடலாம்.",
+  "globalSearch-instructions-notes-2": "ஒரே வகைச் செயற்குறிகள் *OR* ஆக இணைக்கப்படுகின்றன.  எந்த ஒரு நிபந்தனையுடன் பொருந்தும் அட்டைகளும் திரும்பக் கிடைக்கும்.\n`__operator_list__:Available __operator_list__:Blocked` என்பது *Blocked* அல்லது *Available* எனும் பெயருடைய எந்தப் பட்டியலிலும் உள்ள அட்டைகளைத் தரும்.",
+  "globalSearch-instructions-notes-3": "வெவ்வேறு செயற்குறிகள் *AND* ஆக இணைக்கப்படுகின்றன.  அனைத்து வெவ்வேறு செயற்குறிகளுடனும் பொருந்தும் அட்டைகள் மட்டுமே கிடைக்கும்.  `__operator_list__:Available __operator_label__:red` என்பது *Available* பட்டியலில் *red* லேபிள் உள்ள அட்டைகளை மட்டுமே தரும்.",
+  "globalSearch-instructions-operator-org": "`__operator_org__:<காட்சிப் பெயர்|சுருக்கப் பெயர்>` - *<பெயர்>* நிறுவனத்திற்கு ஒப்படைக்கப்பட்ட பலகையின் அட்டைகள்",
+  "globalSearch-instructions-operator-team": "`__operator_team__:<காட்சிப் பெயர்|சுருக்கப் பெயர்>` - *<பெயர்>* குழுவுக்கு ஒப்படைக்கப்பட்ட பலகையின் அட்டைகள்",
+  "operator-org": "நிறுவனம்",
+  "operator-team": "குழு",
   "operator-status": "நிலை",
   "globalSearch-instructions-operator-status": "`__operator_status__:<நிலை>` - இங்கு *<நிலை>* பின்வருவனவற்றுள் ஒன்று:",
   "predicate-archived": "காப்பகம்",

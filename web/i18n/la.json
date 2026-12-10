@@ -1,4 +1,12 @@
 {
+  "globalSearch-instructions-description": "Quaestiones operatores continere possunt ut quaestionem definiant. Operatores indicantur scribendo nomen operatoris et valorem duobus punctis separatos. Exempli gratia, `index:Impedita` quaestionem ad chartas in indice nomine *Impedita* restringit. Si valor spatia aut characteres speciales continet, inter signa citationis ponendus est (exempli gratia `__operator_list__:\"Ad recensendum\"`).",
+  "globalSearch-instructions-notes-1": "Plures operatores indicari possunt.",
+  "globalSearch-instructions-notes-2": "Similes operatores per *OR* (aut) coniunguntur. Chartae quae cuilibet condicionum congruunt redduntur.\n`__operator_list__:Parata __operator_list__:Impedita` chartas in quolibet indice nomine *Impedita* aut *Parata* reddit.",
+  "globalSearch-instructions-notes-3": "Diversi operatores per *AND* (et) coniunguntur. Solum chartae quae omnibus operatoribus diversis congruunt redduntur. `__operator_list__:Parata __operator_label__:red` solum chartas in indice *Parata* cum titulo coloris *red* (rubri) reddit.",
+  "globalSearch-instructions-operator-org": "`__operator_org__:<display name|short name>` - chartae pertinentes ad tabulam consociationi *<name>* assignatam",
+  "globalSearch-instructions-operator-team": "`__operator_team__:<display name|short name>` - chartae pertinentes ad tabulam manui *<name>* assignatam",
+  "operator-org": "consociatio",
+  "operator-team": "manus",
   "operator-status": "condicio",
   "globalSearch-instructions-operator-status": "`__operator_status__:<status>` - ubi *<status>* est unum ex his:",
   "predicate-archived": "archivatae",

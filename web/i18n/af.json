@@ -1,4 +1,12 @@
 {
+  "globalSearch-instructions-description": "Soektogte kan operateurs insluit om die soektog te verfyn.  Operateurs word gespesifiseer deur die operateur se naam en waarde te skryf, geskei deur 'n dubbelpunt.  Byvoorbeeld, 'n operateurspesifikasie van `list:Blocked` sal die soektog beperk tot kaarte wat vervat is in 'n lys genaamd *Geblokkeer*.  As die waarde spasies of spesiale karakters bevat, moet dit tussen aanhalingstekens ingesluit word (bv. `__operator_list__:\"To Review\"`).",
+  "globalSearch-instructions-notes-1": "Veelvuldige operateurs kan gespesifiseer word.",
+  "globalSearch-instructions-notes-2": "Soortgelyke operateurs word saam *OF* saamgestel.  Kaarte wat by enige van die voorwaardes pas, sal teruggestuur word.\n`__operator_list__:Available __operator_list__:Blocked` sal kaarte terugstuur wat vervat is in enige lys genaamd *Geblokkeer* of *Beskikbaar*.",
+  "globalSearch-instructions-notes-3": "Verskillende operateurs word saam *EN* saamgestel.  Slegs kaarte wat by al die verskillende operateurs pas, word teruggestuur.  `__operator_list__:Available __operator_label__:red` gee slegs kaarte in die lys *Beskikbaar* met 'n *rooi* etiket terug.",
+  "globalSearch-instructions-operator-org": "`__operator_org__:<display name|short name>` - ​​kaarte wat aan 'n bord behoort wat aan organisasie toegewys is *<name>*",
+  "globalSearch-instructions-operator-team": "`__operator_team__:<display name|short name>` - ​​kaarte wat aan 'n bord behoort wat aan span opgedra is *<name>*",
+  "operator-org": "organisasie",
+  "operator-team": "span",
   "operator-status": "toestand",
   "globalSearch-instructions-operator-status": "`__operator_status__:<status>` - ​​waar *<status>* een van die volgende is:",
   "predicate-archived": "geargiveer",

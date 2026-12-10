@@ -1,4 +1,12 @@
 {
+  "globalSearch-instructions-description": "Lêgerîn dikare operatoran ji bo hûrkirinê bigire. Operator bi nivîsandina nav û nirxê operatorê ku bi du xal veqetandî ne tên diyarkirin. Mînak, `list:Blocked` lêgerînê bi kartên di lîsteya bi navê *Blocked* de sînordar dike. Heke nirx valahî an karakterên taybet dihewîne divê di nav nîşanên gotinê de be (mînak `__operator_list__:\"To Review\"`).",
+  "globalSearch-instructions-notes-1": "Gelek operator dikarin bên diyarkirin.",
+  "globalSearch-instructions-notes-2": "Operatorên heman cureyî bi *OR* re tên girêdan. Kartên ku bi yek ji mercan re li hev tên tên vegerandin.\n`__operator_list__:Available __operator_list__:Blocked` kartên di her lîsteya bi navê *Blocked* an *Available* de vedigerîne.",
+  "globalSearch-instructions-notes-3": "Operatorên cuda bi *AND* re tên girêdan. Tenê kartên ku bi hemû operatorên cuda re li hev tên tên vegerandin. `__operator_list__:Available __operator_label__:red` tenê kartên di lîsteya *Available* de yên bi etîketa *red* vedigerîne.",
+  "globalSearch-instructions-operator-org": "`__operator_org__:<display name|short name>` - kartên depoyekê ku ji rêxistina *<name>* re hatiye tayînkirin",
+  "globalSearch-instructions-operator-team": "`__operator_team__:<display name|short name>` - kartên depoyekê ku ji tîma *<name>* re hatiye tayînkirin",
+  "operator-org": "rêxistin",
+  "operator-team": "tîm",
   "operator-status": "rewş",
   "globalSearch-instructions-operator-status": "`__operator_status__:<status>` - ku *<status>* yek ji van e:",
   "predicate-archived": "arşîvkirî",

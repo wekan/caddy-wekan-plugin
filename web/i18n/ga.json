@@ -1,4 +1,12 @@
 {
+  "globalSearch-instructions-description": "Is féidir oibreoirí a chur i gcuardaigh chun an cuardach a bheachtú. Sonraítear oibreoirí trí ainm agus luach an oibreora a scríobh agus idirstad eatarthu. Mar shampla, theorannódh sonraíocht oibreora `list:Blocked` an cuardach do chártaí atá i liosta darb ainm *Blocked*. Má tá spásanna nó carachtair speisialta sa luach, caithfear comharthaí athfhriotail a chur timpeall air (m.sh. `__operator_list__:\"To Review\"`).",
+  "globalSearch-instructions-notes-1": "Is féidir il-oibreoirí a shonrú.",
+  "globalSearch-instructions-notes-2": "Cuirtear *OR* idir oibreoirí comhchosúla. Tabharfar ar ais cártaí a mheaitseálann aon cheann de na coinníollacha.\nThabharfadh `__operator_list__:Available __operator_list__:Blocked` ar ais cártaí atá in aon liosta darb ainm *Blocked* nó *Available*.",
+  "globalSearch-instructions-notes-3": "Cuirtear *AND* idir oibreoirí éagsúla. Ní thugtar ar ais ach cártaí a mheaitseálann gach oibreoir éagsúil. Ní thugann `__operator_list__:Available __operator_label__:red` ar ais ach cártaí sa liosta *Available* a bhfuil lipéad *red* orthu.",
+  "globalSearch-instructions-operator-org": "`__operator_org__:<display name|short name>` - cártaí a bhaineann le clár atá sannta d'eagraíocht *<name>*",
+  "globalSearch-instructions-operator-team": "`__operator_team__:<display name|short name>` - cártaí a bhaineann le clár atá sannta d'fhoireann *<name>*",
+  "operator-org": "eagraíocht",
+  "operator-team": "foireann",
   "operator-status": "stádas",
   "globalSearch-instructions-operator-status": "`__operator_status__:<status>` - áit a bhfuil *<status>* ar cheann díobh seo a leanas:",
   "predicate-archived": "cartlannaithe",

@@ -1,4 +1,12 @@
 {
+  "globalSearch-instructions-description": "Paieškos gali apimti operatorius, kad patikslintų paiešką.  Operatoriai nurodomi parašant operatoriaus pavadinimą ir reikšmę, atskirtą dvitaškiu.  Pavyzdžiui, operatoriaus specifikacija `list:Blocked` apribotų paiešką iki kortelių, kurios yra sąraše pavadinimu *Užblokuota*.  Jei reikšmėje yra tarpų arba specialiųjų simbolių, ji turi būti rašoma kabutėse (pvz., `__operator_list__:\"To Review\"`).",
+  "globalSearch-instructions-notes-1": "Gali būti nurodyti keli operatoriai.",
+  "globalSearch-instructions-notes-2": "Panašūs operatoriai *OR* sujungiami.  Kortelės, atitinkančios bet kurią iš sąlygų, bus grąžinamos.\n`__operator_list__:Available __operator_list__:Blocked` grąžintų korteles, esančias bet kuriame sąraše pavadinimu *Užblokuota* arba *Galima*.",
+  "globalSearch-instructions-notes-3": "Skirtingi operatoriai *IR* sujungiami.  Grąžinamos tik tos kortelės, kurios atitinka visus skirtingus operatorius.  `__operator_list__:Available __operator_label__:red` pateikia tik sąrašo *Galima* korteles su *raudona* etikete.",
+  "globalSearch-instructions-operator-org": "`__operator_org__:<display name|short name>` - ​​kortelės, priklausančios valdybai, priskirtai organizacijai *<name>*",
+  "globalSearch-instructions-operator-team": "`__operator_team__:<display name|short name>` - ​​kortelės, priklausančios komandai *<name>*",
+  "operator-org": "organizacija",
+  "operator-team": "komanda",
   "operator-status": "statusą",
   "globalSearch-instructions-operator-status": "`__operator_status__:<status>` – kur *<status>* yra vienas iš šių:",
   "predicate-archived": "suarchyvuota",

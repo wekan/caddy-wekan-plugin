@@ -1,4 +1,12 @@
 {
+  "globalSearch-instructions-description": "تلاش بہتر بناونہٕ خٲطرٕ آپریٹر شامل کرِتھ ہؠکِو۔ آپریٹر ناو تہٕ قیمت کالن سٕتۍ جُدا لِکھِتھ آپریٹر مقرر گژھِ۔ مثالس پٲٹھۍ `list:Blocked` آپریٹر تلاش صرف تِمن کارڈن تام محدود کرِ یِم *Blocked* ناوٕچ فہرستِ منٛز چھِ۔ قیمٹس منٛز خٲلی جاے یا خاص حرف آسنس پؠٹھ سُہ گژھِ اقتباس نشانن منٛز آسُن (مثلاً `__operator_list__:\"To Review\"`)۔",
+  "globalSearch-instructions-notes-1": "واریاہ آپریٹر مقرر کرِتھ ہؠکِو۔",
+  "globalSearch-instructions-notes-2": "ہمان آپریٹر *OR* سٕتۍ جوڑنہٕ یِن۔ کانٛہہ تہِ شرط ملن وٲلۍ کارڈ یِن واپس۔\n`__operator_list__:Available __operator_list__:Blocked`، *Blocked* یا *Available* ناوٕچ کانٛہہ تہِ فہرستِ منٛز کارڈ واپس انِہ۔",
+  "globalSearch-instructions-notes-3": "مختلف آپریٹر *AND* سٕتۍ جوڑنہٕ یِن۔ صرف سٲرنۍ مختلف آپریٹرن سٕتۍ ملن وٲلۍ کارڈ یِن واپس۔ `__operator_list__:Available __operator_label__:red` صرف *Available* فہرستِ منٛز *red* لیبل وٲلۍ کارڈ واپس انِہ۔",
+  "globalSearch-instructions-operator-org": "`__operator_org__:<display name|short name>` - ادارٕ *<name>* سٕتۍ مقرر شُدٕ بورڈکۍ کارڈ",
+  "globalSearch-instructions-operator-team": "`__operator_team__:<display name|short name>` - ٹیم *<name>* سٕتۍ مقرر شُدٕ بورڈکۍ کارڈ",
+  "operator-org": "ادارٕ",
+  "operator-team": "ٹیم",
   "operator-status": "حالت",
   "globalSearch-instructions-operator-status": "`__operator_status__:<status>` - یِتھ *<status>* یِمن منٛز اکھ آسِہ:",
   "predicate-archived": "محفوظ",

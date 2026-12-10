@@ -1,4 +1,12 @@
 {
+  "globalSearch-instructions-description": "Gall chwiliadau gynnwys gweithredwyr i fireinio'r chwiliad.  Pennir gweithredwyr trwy ysgrifennu enw a gwerth y gweithredwr wedi'u gwahanu gan colon.  Er enghraifft, byddai manyleb gweithredwr o `list:Blocked` yn cyfyngu'r chwiliad i gardiau sydd wedi'u cynnwys mewn rhestr o'r enw *Wedi'i Rhwystro*.  Os yw'r gwerth yn cynnwys bylchau neu nodau arbennig rhaid ei amgáu mewn dyfynodau (e.e. `__operator_list__:\"To Review\"`).",
+  "globalSearch-instructions-notes-1": "Gellir nodi gweithredwyr lluosog.",
+  "globalSearch-instructions-notes-2": "Mae gweithredwyr tebyg yn *NEU* gyda'i gilydd.  Bydd cardiau sy'n cyd-fynd ag unrhyw un o'r amodau yn cael eu dychwelyd.\nByddai `__operator_list__:Available __operator_list__:Blocked` yn dychwelyd cardiau sydd wedi'u cynnwys mewn unrhyw restr o'r enw *Wedi'i Rhwystro* neu *Ar gael*.",
+  "globalSearch-instructions-notes-3": "Mae gweithredwyr gwahanol yn *A* gyda'i gilydd.  Dim ond cardiau sy'n cyfateb i'r holl weithredwyr gwahanol sy'n cael eu dychwelyd.  Mae `__operator_list__:Available __operator_label__:red` yn dychwelyd cardiau yn y rhestr *Ar gael* yn unig gyda label *coch*.",
+  "globalSearch-instructions-operator-org": "`__operator_org__:<display name|short name>` - ​​cardiau sy'n perthyn i fwrdd a neilltuwyd i sefydliad *<name>*",
+  "globalSearch-instructions-operator-team": "`__operator_team__:<display name|short name>` - ​​cardiau sy'n perthyn i fwrdd a neilltuwyd i'r tîm *<name>*",
+  "operator-org": "sefydliad",
+  "operator-team": "tîm",
   "operator-status": "statws",
   "globalSearch-instructions-operator-status": "`__operator_status__:<status>` - ​​lle mae *<status>* yn un o'r canlynol:",
   "predicate-archived": "harchifo",

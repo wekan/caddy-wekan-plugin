@@ -1,4 +1,12 @@
 {
+  "globalSearch-instructions-description": "אָנפֿרעגן קענען אַרייַננעמען אָפּערייטערז צו ראַפינירן די זוכן.  אָפּערייטערז זענען ספּעסיפיעד דורך שרייבן די אָפּעראַטאָר נאָמען און ווערט אפגעשיידט דורך אַ צווייפּינטל.  פֿאַר בייַשפּיל, אַן אָפּעראַטאָר ספּעסיפיקאַטיאָן פון `list:Blocked` וואָלט באַגרענעצן די זוכן צו קאַרדס וואָס זענען קאַנטיינד אין אַ רשימה געהייסן *בלאָקקעד*.  אויב די ווערט כּולל ספּייסאַז אָדער ספּעציעל אותיות, עס מוזן זיין ענקלאָוזד אין ציטאַט מאַרקס (למשל `__operator_list__:\"To Review\"`).",
+  "globalSearch-instructions-notes-1": "קייפל אָפּערייטערז קען זיין ספּעסיפיעד.",
+  "globalSearch-instructions-notes-2": "ענלעכע אָפּערייטערז זענען * אָדער * עד צוזאַמען.  קאַרדס וואָס גלייַכן קיין פון די באדינגונגען וועט זיין אומגעקערט.\n`__operator_list__:Available __operator_list__:Blocked` וואָלט צוריקקומען קאַרדס קאַנטיינד אין קיין רשימה געהייסן *בלאָקקעד* אָדער * בנימצא *.",
+  "globalSearch-instructions-notes-3": "פאַרשידענע אָפּערייטערז זענען * און * עד צוזאַמען.  בלויז קאַרדס וואָס גלייַכן אַלע די פאַרשידענע אָפּערייטערז זענען אומגעקערט.  `__operator_list__:Available __operator_label__:red` קערט בלויז קאַרדס אין דער רשימה * בנימצא * מיט אַ * רויט * פירמע.",
+  "globalSearch-instructions-operator-org": "`__operator_org__:<display name|short name>` - ​​קאַרדס וואָס געהערן צו אַ ברעט אַסיינד צו אָרגאַניזאַציע *<name>*",
+  "globalSearch-instructions-operator-team": "`__operator_team__:<display name|short name>` - ​​קאַרדס וואָס געהערן צו אַ ברעט אַסיינד צו מאַנשאַפֿט *<name>*",
+  "operator-org": "אָרגאַניזאַציע",
+  "operator-team": "מאַנשאַפֿט",
   "operator-status": "סטאַטוס",
   "globalSearch-instructions-operator-status": "`__operator_status__:<status>` - ​​ווו *<status>* איז איינער פון די פאלגענדע:",
   "predicate-archived": "אַרטשיוועד",

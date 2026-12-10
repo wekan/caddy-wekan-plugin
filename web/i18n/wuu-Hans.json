@@ -1,4 +1,12 @@
 {
+  "globalSearch-instructions-description": "搜索里向可以加运算符来缩小范围。运算符名字搭值之间用冒号分隔。比方讲，`list:Blocked` 只搜索名叫 *Blocked* 个列表里向个卡片。值里向假使有空格或者特殊字符，就一定要用引号括起来（比方讲 `__operator_list__:\"To Review\"`）。",
+  "globalSearch-instructions-notes-1": "可以指定多只运算符。",
+  "globalSearch-instructions-notes-2": "同类运算符用 *OR* 组合。满足任意一只条件个卡片侪会返回。\n`__operator_list__:Available __operator_list__:Blocked` 会返回名字是 *Blocked* 或者 *Available* 个任何列表里向个卡片。",
+  "globalSearch-instructions-notes-3": "勿同类个运算符用 *AND* 组合。只有满足所有勿同运算符个卡片才会返回。`__operator_list__:Available __operator_label__:red` 只返回 *Available* 列表里向带 *red* 标签个卡片。",
+  "globalSearch-instructions-operator-org": "`__operator_org__:<display name|short name>` - 所属看板分配畀组织 *<name>* 个卡片",
+  "globalSearch-instructions-operator-team": "`__operator_team__:<display name|short name>` - 所属看板分配畀团队 *<name>* 个卡片",
+  "operator-org": "组织",
+  "operator-team": "团队",
   "operator-status": "状态",
   "globalSearch-instructions-operator-status": "`__operator_status__:<status>` - 其中 *<status>* 是以下之一：",
   "predicate-archived": "已归档",

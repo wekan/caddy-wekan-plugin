@@ -1,4 +1,12 @@
 {
+  "globalSearch-instructions-description": "Foddee obbreyderyn ve ayns shirrey dy yannoo yn shirrey ny s'baghtal. Ta obbreyder er ny hoilshaghey liorish screeu ennym as loght yn obbreyder scarrit lesh daa-phoynt. Son sampleyr, lhieggagh `list:Blocked` yn shirrey gys kaartyn ayns rolley enmyssit *Blocked*. My ta reamyn ny cowraghyn er-lheh ayns y loght, shegin da ve ayns cowraghyn quoat (m.s. `__operator_list__:\"To Review\"`).",
+  "globalSearch-instructions-notes-1": "Foddee ymmodee obbreyderyn ve er nyn hoilshaghey.",
+  "globalSearch-instructions-notes-2": "Ta obbreyderyn cosoylagh er nyn giangley lesh *OR*. Bee kaartyn ta coardail rish stayd erbee er nyn chur er ash.\nYiarragh `__operator_list__:Available __operator_list__:Blocked` kaartyn ayns rolley erbee enmyssit *Blocked* ny *Available* er ash.",
+  "globalSearch-instructions-notes-3": "Ta obbreyderyn anchasley er nyn giangley lesh *AND*. Cha bee agh kaartyn ta coardail rish dy chooilley obbreyder anchasley er nyn chur er ash. Cha jean `__operator_list__:Available __operator_label__:red` agh kaartyn ayns rolley *Available* lesh cowrey *red* y chur er ash.",
+  "globalSearch-instructions-operator-org": "`__operator_org__:<display name|short name>` - kaartyn bentyn rish boayrd currit da reagheydys *<name>*",
+  "globalSearch-instructions-operator-team": "`__operator_team__:<display name|short name>` - kaartyn bentyn rish boayrd currit da possan *<name>*",
+  "operator-org": "reagheydys",
+  "operator-team": "possan",
   "operator-status": "stayd",
   "globalSearch-instructions-operator-status": "`__operator_status__:<status>` - raad ta *<status>* unnane jeh ny shoh:",
   "predicate-archived": "tashtey",

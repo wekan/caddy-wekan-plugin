@@ -1,4 +1,12 @@
 {
+  "globalSearch-instructions-description": "Leitingar kunnu innihalda virkarar, sum nágreina leitingina. Virkarar verða skrivaðir við virkaranavni og virði, skild sundur við kolon. Til dømis avmarkar `list:Blocked` leitingina til kort í einum lista við navninum *Blocked*. Inniheldur virðið millumrúm ella sertekn, skal tað vera í gásareygum (t.d. `__operator_list__:\"To Review\"`).",
+  "globalSearch-instructions-notes-1": "Fleiri virkarar kunnu verða ásettir.",
+  "globalSearch-instructions-notes-2": "Líknandi virkarar verða bundnir saman við *ELLA*. Kort, sum samsvara við eina av treytunum, verða víst.\n`__operator_list__:Available __operator_list__:Blocked` vísir kort í einum hvørjum lista við navninum *Blocked* ella *Available*.",
+  "globalSearch-instructions-notes-3": "Ymiskir virkarar verða bundnir saman við *OG*. Bert kort, sum samsvara við allar ymisku virkararnar, verða víst. `__operator_list__:Available __operator_label__:red` vísir bert kort í listanum *Available* við einum *reyðum* merki.",
+  "globalSearch-instructions-operator-org": "`__operator_org__:<display name|short name>` - kort á einari talvu, sum er tillutað felagsskapinum *<name>*",
+  "globalSearch-instructions-operator-team": "`__operator_team__:<display name|short name>` - kort á einari talvu, sum er tillutað liðnum *<name>*",
+  "operator-org": "felagsskapur",
+  "operator-team": "lið",
   "operator-status": "støða",
   "globalSearch-instructions-operator-status": "`__operator_status__:<status>` - har *<status>* er eitt av hesum:",
   "predicate-archived": "í goymslu",

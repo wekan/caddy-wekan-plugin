@@ -1,4 +1,12 @@
 {
+  "globalSearch-instructions-description": "Tschertgas pon cuntegnair operaturs per precisar la tschertga. Ils operaturs vegnan inditgads cun scriver lur num e valur separads cun in punct dubel. Per exempel limitescha `list:Blocked` la tschertga a cartas en ina glista numnada *Blocked*. Sche la valur cuntegna spazis u caracters spezials, sto ella vegnir messa tranter virgulettas (p.ex. `__operator_list__:\"To Review\"`).",
+  "globalSearch-instructions-notes-1": "I pon vegnir inditgads plirs operaturs.",
+  "globalSearch-instructions-notes-2": "Operaturs sumegliants vegnan cumbinads cun *OR*. Cartas che correspundan ad almain ina da las cundiziuns vegnan returnadas.\n`__operator_list__:Available __operator_list__:Blocked` returnass cartas en mintga glista numnada *Blocked* u *Available*.",
+  "globalSearch-instructions-notes-3": "Operaturs differents vegnan cumbinads cun *AND*. Mo cartas che correspundan a tut ils operaturs differents vegnan returnadas. `__operator_list__:Available __operator_label__:red` returna mo cartas en la glista *Available* cun in’etichetta *red*.",
+  "globalSearch-instructions-operator-org": "`__operator_org__:<display name|short name>` - cartas d’ina tabella attribuida a l’organisaziun *<name>*",
+  "globalSearch-instructions-operator-team": "`__operator_team__:<display name|short name>` - cartas d’ina tabella attribuida a la squadra *<name>*",
+  "operator-org": "organisaziun",
+  "operator-team": "squadra",
   "operator-status": "stato",
   "globalSearch-instructions-operator-status": "`__operator_status__:<status>` - nua che *<status>* è ina da las suandantas valurs:",
   "predicate-archived": "archivà",

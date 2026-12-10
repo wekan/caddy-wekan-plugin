@@ -1,4 +1,12 @@
 {
+  "globalSearch-instructions-description": "検索は演算子を含めた絞り込みが可能です。演算子は、演算子の名前と値を半角コロンで区切った記述で指定します。例えば、`リスト:対応不可`と指定すると、*対応不可*という名前のリストに含まれるカードという制約で検索します。値にスペースや特殊文字が含まれる場合は引用符で囲む必要があります（例：`__operator_list__:\"レビュー 本日中\"`）。",
+  "globalSearch-instructions-notes-1": "複数の演算子を指定できます。",
+  "globalSearch-instructions-notes-2": "同じ演算子はOR条件になります。複数の条件のいずれかに一致したカードが検索されます。`__operator_list__:有効 __operator_list__:対応不要` の場合、リスト名が *有効* または *対応不要* のカードが検索されます。",
+  "globalSearch-instructions-notes-3": "異なる演算子はAND条件になります。異なる演算子すべてに一致したカードのみが検索されます。`__operator_list__:有効 __operator_label__:赤` は、*有効* のリストの中の *赤* のラベルのカードのみが検索されます。",
+  "globalSearch-instructions-operator-org": "`__operator_org__:<表示名|短縮名>` - 組織 *<名前>* に割り当てられたボードに属するカード",
+  "globalSearch-instructions-operator-team": "`__operator_team__:<表示名|短縮名>` - チーム *<名前>* に割り当てられたボードに属するカード",
+  "operator-org": "組織",
+  "operator-team": "チーム",
   "operator-status": "ステータス",
   "globalSearch-instructions-operator-status": "`__operator_status__:<status>` - *<status>* が以下のうちのどれか:",
   "predicate-archived": "アーカイブ済み",

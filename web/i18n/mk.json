@@ -1,4 +1,12 @@
 {
+  "globalSearch-instructions-description": "Пребарувањата можат да содржат оператори за попрецизни резултати. Операторите се задаваат со нивното име и вредност, разделени со две точки. На пример, `list:Blocked` го ограничува пребарувањето на карти во список со име *Blocked*. Ако вредноста содржи празни места или посебни знаци, мора да биде во наводници (на пример, `__operator_list__:\"To Review\"`).",
+  "globalSearch-instructions-notes-1": "Може да се зададат повеќе оператори.",
+  "globalSearch-instructions-notes-2": "Сличните оператори се поврзуваат со логичко *ИЛИ*. Се враќаат картите што исполнуваат кој било од условите.\n`__operator_list__:Available __operator_list__:Blocked` ги враќа картите во кој било список со име *Blocked* или *Available*.",
+  "globalSearch-instructions-notes-3": "Различните оператори се поврзуваат со логичко *И*. Се враќаат само картите што ги исполнуваат сите различни оператори. `__operator_list__:Available __operator_label__:red` ги враќа само картите во списокот *Available* со ознака *red*.",
+  "globalSearch-instructions-operator-org": "`__operator_org__:<display name|short name>` — карти што припаѓаат на табла доделена на организацијата *<name>*",
+  "globalSearch-instructions-operator-team": "`__operator_team__:<display name|short name>` — карти што припаѓаат на табла доделена на тимот *<name>*",
+  "operator-org": "странка",
+  "operator-team": "тим",
   "operator-status": "состојба",
   "globalSearch-instructions-operator-status": "`__operator_status__:<status>` — каде што *<status>* е една од следните вредности:",
   "predicate-archived": "архивиран",

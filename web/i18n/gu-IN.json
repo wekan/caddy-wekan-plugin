@@ -1,4 +1,12 @@
 {
+  "globalSearch-instructions-description": "શોધમાં શોધને રિફાઇન કરવા માટે ઓપરેટરોનો સમાવેશ થઈ શકે છે.  ઓપરેટર્સ ઓપરેટરનું નામ અને કોલોન દ્વારા અલગ કરેલ મૂલ્ય લખીને સ્પષ્ટ કરવામાં આવે છે.  ઉદાહરણ તરીકે, `list:Blocked` નું ઓપરેટર સ્પષ્ટીકરણ *બ્લોક કરેલ* નામની સૂચિમાં સમાવિષ્ટ કાર્ડ્સ સુધી શોધને મર્યાદિત કરશે.  જો મૂલ્યમાં સ્પેસ અથવા વિશિષ્ટ અક્ષરો હોય તો તે અવતરણ ચિહ્નોમાં બંધ હોવું આવશ્યક છે (દા.ત. `__operator_list__:\"To Review\"`).",
+  "globalSearch-instructions-notes-1": "બહુવિધ ઓપરેટરોનો ઉલ્લેખ કરી શકાય છે.",
+  "globalSearch-instructions-notes-2": "સમાન ઓપરેટરો *OR*ed એકસાથે છે.  કોઈપણ શરતો સાથે મેળ ખાતા કાર્ડ પરત કરવામાં આવશે.\n`__operator_list__:Available __operator_list__:Blocked` *અવરોધિત* અથવા *ઉપલબ્ધ* નામની કોઈપણ યાદીમાં સમાવિષ્ટ કાર્ડ પરત કરશે.",
+  "globalSearch-instructions-notes-3": "ભિન્ન ઓપરેટરો *અને* એકસાથે છે.  માત્ર કાર્ડ જ પરત કરવામાં આવે છે જે તમામ અલગ-અલગ ઓપરેટરો સાથે મેળ ખાતા હોય છે.  `__operator_list__:Available __operator_label__:red` યાદીમાં ફક્ત *લાલ* લેબલ સાથે *ઉપલબ્ધ* કાર્ડ પરત કરે છે.",
+  "globalSearch-instructions-operator-org": "`__operator_org__:<display name|short name>` - ​​સંસ્થાને સોંપેલ બોર્ડ સાથે જોડાયેલા કાર્ડ *<name>*",
+  "globalSearch-instructions-operator-team": "`__operator_team__:<display name|short name>` - ​​ટીમને સોંપેલ બોર્ડ સાથે જોડાયેલા કાર્ડ *<name>*",
+  "operator-org": "સંસ્થા",
+  "operator-team": "ટીમ",
   "operator-status": "સ્થિતિ",
   "globalSearch-instructions-operator-status": "`__operator_status__:<status>` - ​​જ્યાં *<status>* નીચેનામાંથી એક છે:",
   "predicate-archived": "આર્કાઇવ કરેલ",

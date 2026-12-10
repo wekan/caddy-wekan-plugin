@@ -1,4 +1,12 @@
 {
+  "globalSearch-instructions-description": "Suks kanons keninädön miedis ad miedükön suki. Nems miedas suka e völads papenons peteilöl me mal \":\". Samo, `list:Blocked` miedükon suki ad kads in lised labü nem *Blocked*. If völad ninädon spadis u malis patik, muton binön vü saitamalüls (samo `__operator_list__:\"To Review\"`).",
+  "globalSearch-instructions-notes-1": "Mieds suka mödik kanons palonön.",
+  "globalSearch-instructions-notes-2": "Mieds suka sümik payümons me *OR* (u). Kads, kels baiädons bai stip seimik, pojonons.\n`__operator_list__:Available __operator_list__:Blocked` jonon kadis in lised seimik labü nem *Blocked* u *Available*.",
+  "globalSearch-instructions-notes-3": "Mieds suka votik payümons me *AND* (e). Te kads, kels baiädons bai mieds suka votik valik, pojonons. `__operator_list__:Available __operator_label__:red` jonon te kadis in lised *Available* labü ninädapenäd *red*.",
+  "globalSearch-instructions-operator-org": "`__operator_org__:<display name|short name>` - kads, kels dutons lü tab pejonidüköl lü klubäd *<name>*",
+  "globalSearch-instructions-operator-team": "`__operator_team__:<display name|short name>` - kads, kels dutons lü tab pejonidüköl lü kvip *<name>*",
+  "operator-org": "klubäd",
+  "operator-team": "kvip",
   "operator-status": "stad",
   "globalSearch-instructions-operator-status": "`__operator_status__:<status>` - *<status>* binon bal se väls sököl:",
   "predicate-archived": "in-ragiv",

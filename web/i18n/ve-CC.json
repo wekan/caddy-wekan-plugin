@@ -1,4 +1,12 @@
 {
+  "globalSearch-instructions-description": "Łe serche łe pol includar operatori par afinar el rezultà. I operatori i se scrive col nome e el vałor separài da do ponti. Par esenpio, `list:Blocked` el łimita ła serca a łe schede inte na lista ciamà *Blocked*. Se el vałor el gà spàsi o caràteri spesiałi, el va messo tra virgołete (par esenpio `__operator_list__:\"To Review\"`).",
+  "globalSearch-instructions-notes-1": "Se pol indicar pì operatori.",
+  "globalSearch-instructions-notes-2": "Operatori del stesso tipo i se conbina co *OR*. Vien mostrà łe schede che łe sodisfa almanco na condision.\n`__operator_list__:Available __operator_list__:Blocked` el mostra łe schede inte na lista ciamà *Blocked* o *Available*.",
+  "globalSearch-instructions-notes-3": "Operatori diversi i se conbina co *AND*. Vien mostrà soło łe schede che łe sodisfa tuti i operatori diversi. `__operator_list__:Available __operator_label__:red` el mostra soło łe schede inte ła lista *Available* co na eticheta *red*.",
+  "globalSearch-instructions-operator-org": "`__operator_org__:<display name|short name>` - schede che łe xe de un quadro asegnà a l'organizasion *<name>*",
+  "globalSearch-instructions-operator-team": "`__operator_team__:<display name|short name>` - schede che łe xe de un quadro asegnà a ła scuadra *<name>*",
+  "operator-org": "organizasion",
+  "operator-team": "scuadra",
   "operator-status": "stato",
   "globalSearch-instructions-operator-status": "`__operator_status__:<status>` - *<status>* el xe uno dei seguenti:",
   "predicate-archived": "archivià",

@@ -28,6 +28,8 @@ var globalSearchScopedOperators = [...]struct{ name, key, collection, field stri
 	{"list", msg("operator-list"), "lists", "listId"},
 	{"swimlane", msg("operator-swimlane"), "swimlanes", "swimlaneId"},
 	{"label", msg("operator-label"), "", "labelIds"},
+	{"org", msg("operator-org"), "org", ""},
+	{"team", msg("operator-team"), "team", ""},
 	{"has", msg("operator-has"), "", ""},
 	{"customfield", msg("operator-customfield"), "", ""},
 	{"comment", msg("operator-comment"), "card_comments", "_id"},
@@ -330,7 +332,7 @@ func (s *Server) globalSearchBoardFilters(ctx context.Context, b Board, u *User,
 			continue
 		}
 		place := globalSearchScopedOperators[i]
-		if place.collection == "users" {
+		if place.collection == "users" || place.name == "org" || place.name == "team" {
 			continue
 		}
 		if place.name == "board" {

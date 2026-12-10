@@ -348,18 +348,20 @@ type Label struct {
 
 // Board is a document of the boards collection.
 type Board struct {
-	Key         any      `bson:"key,omitempty" json:"-"`
-	ID          string   `bson:"_id" json:"_id"`
-	Title       string   `bson:"title" json:"title"`
-	Description string   `bson:"description,omitempty" json:"description,omitempty"`
-	Slug        string   `bson:"slug" json:"slug"`
-	Color       string   `bson:"color,omitempty" json:"color,omitempty"`
-	Archived    bool     `bson:"archived" json:"archived"`
-	Permission  string   `bson:"permission" json:"permission"` // private | public
-	Type        string   `bson:"type,omitempty" json:"type,omitempty"`
-	Sort        float64  `bson:"sort,omitempty" json:"sort,omitempty"`
-	Members     []Member `bson:"members" json:"members"`
-	Labels      []Label  `bson:"labels,omitempty" json:"labels,omitempty"`
+	Key         any         `bson:"key,omitempty" json:"-"`
+	ID          string      `bson:"_id" json:"_id"`
+	Title       string      `bson:"title" json:"title"`
+	Description string      `bson:"description,omitempty" json:"description,omitempty"`
+	Slug        string      `bson:"slug" json:"slug"`
+	Color       string      `bson:"color,omitempty" json:"color,omitempty"`
+	Archived    bool        `bson:"archived" json:"archived"`
+	Permission  string      `bson:"permission" json:"permission"` // private | public
+	Type        string      `bson:"type,omitempty" json:"type,omitempty"`
+	Sort        float64     `bson:"sort,omitempty" json:"sort,omitempty"`
+	Members     []Member    `bson:"members" json:"members"`
+	Labels      []Label     `bson:"labels,omitempty" json:"labels,omitempty"`
+	Teams       []boardTeam `bson:"teams,omitempty" json:"-"`
+	Orgs        []boardOrg  `bson:"orgs,omitempty" json:"-"`
 	// BackgroundImageURL is WeKan's: one of the board's image attachments.
 	BackgroundImageURL string    `bson:"backgroundImageURL,omitempty" json:"backgroundImageURL,omitempty"`
 	CreatedAt          time.Time `bson:"createdAt,omitempty" json:"createdAt,omitempty"`

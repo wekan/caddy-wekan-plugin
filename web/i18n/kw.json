@@ -1,4 +1,12 @@
 {
+  "globalSearch-instructions-description": "Hwithransow a yll talghenna oberoryon rag afina an hwithrans. Oberoryon yw merkys dre skrifa hanow ha gwerth an oberer digemmys gans kolon. Rag ensampel, merk oberer `list:Blocked` a wra finwetha an hwithrans dhe gartennow yn rol henwys *Blocked*. Mar talghenn an gwerth spasys po arwodhow arbennik, res yw bos amgylghennys gans dyfynow (e.g. `__operator_list__:\"To Review\"`).",
+  "globalSearch-instructions-notes-1": "Lies oberer a yll bos merkys.",
+  "globalSearch-instructions-notes-2": "Oberoryon kehaval yw junys gans *OR*. Kartennow owth omdhesedha neb studh a vydh daskorrys.\n`__operator_list__:Available __operator_list__:Blocked` a wra daskorra kartennow yn neb rol henwys *Blocked* po *Available*.",
+  "globalSearch-instructions-notes-3": "Oberoryon dyffrans yw junys gans *AND*. Kartennow owth omdhesedha pub oberer dyffrans hepken yw daskorrys. `__operator_list__:Available __operator_label__:red` a dhaskor kartennow yn rol *Available* hepken gans arwodh *red*.",
+  "globalSearch-instructions-operator-org": "`__operator_org__:<display name|short name>` - kartennow dhe estyllen arghadowys dhe gowethas *<name>*",
+  "globalSearch-instructions-operator-team": "`__operator_team__:<display name|short name>` - kartennow dhe estyllen arghadowys dhe vagas *<name>*",
+  "operator-org": "kowethas",
+  "operator-team": "bagas",
   "operator-status": "studh",
   "globalSearch-instructions-operator-status": "`__operator_status__:<status>` - le may ma *<status>* unn a'n re ma:",
   "predicate-archived": "kovskrifva",

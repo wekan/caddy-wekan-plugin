@@ -1,4 +1,12 @@
 {
+  "globalSearch-instructions-description": "Kusesha kungafaka tisebenti kute kucaciswe kusesha. Tisebenti tibhalwa ngekubhala ligama lesisebenti nelinani lehlukaniswe yikholoni. Sibonelo, kubhala sisebenti `list:Blocked` kungakhawulela kusesha kumakhadi laseluhlwini lolubitwa ngekutsi *Blocked*. Uma linani linetikhala noma timphawu letikhetsekile kufanele lifakwe etimphawini tekucaphuna (sib. `__operator_list__:\"To Review\"`).",
+  "globalSearch-instructions-notes-1": "Kungabalulwa tisebenti letinyenti.",
+  "globalSearch-instructions-notes-2": "Tisebenti letifanako tihlanganiswa nge-*OR*. Emakhadi lahambelana nanoma ngumuphi umbandzela atawubuyiswa.\n`__operator_list__:Available __operator_list__:Blocked` kungabuyisa emakhadi lakunoma nguluphi luhlu lolubitwa ngekutsi *Blocked* noma *Available*.",
+  "globalSearch-instructions-notes-3": "Tisebenti letehlukene tihlanganiswa nge-*AND*. Kubuyiswa kuphela emakhadi lahambelana nato tonkhe tisebenti letehlukene. `__operator_list__:Available __operator_label__:red` kubuyisa kuphela emakhadi laseluhlwini *Available* lanelebula *red*.",
+  "globalSearch-instructions-operator-org": "`__operator_org__:<display name|short name>` - emakhadi elibhodi lelabelwe inhlangano *<name>*",
+  "globalSearch-instructions-operator-team": "`__operator_team__:<display name|short name>` - emakhadi elibhodi lelabelwe licembu *<name>*",
+  "operator-org": "inhlangano",
+  "operator-team": "licembu",
   "operator-status": "simo",
   "globalSearch-instructions-operator-status": "`__operator_status__:<status>` - lapho *<status>* kungulokunye kwaloku lokulandzelako:",
   "predicate-archived": "lokugcinwe engobolwaneni",

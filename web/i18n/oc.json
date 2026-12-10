@@ -1,4 +1,12 @@
 {
+  "globalSearch-instructions-description": "Las recèrcas pòdon inclure d’operadors per precisar los resultats. Los operadors se definisson en escrivent lor nom e lor valor separats per dos ponches. Per exemple, `list:Blocked` limita la recèrca a las cartas contengudas dins una lista nomenada *Blocked*. Se la valor conten d’espacis o de caractèrs especials, deu èsser entre verguetas (per exemple, `__operator_list__:\"To Review\"`).",
+  "globalSearch-instructions-notes-1": "Se pòdon especificar mantun operador.",
+  "globalSearch-instructions-notes-2": "Los operadors semblables son combinats amb *OR* (O). Las cartas que correspondon a una de las condicions son retornadas.\n`__operator_list__:Available __operator_list__:Blocked` retorna las cartas contengudas dins una lista nomenada *Blocked* o *Available*.",
+  "globalSearch-instructions-notes-3": "Los operadors diferents son combinats amb *AND* (E). Son retornadas solament las cartas que correspondon a totes los operadors diferents. `__operator_list__:Available __operator_label__:red` retorna solament las cartas de la lista *Available* amb una etiqueta *red*.",
+  "globalSearch-instructions-operator-org": "`__operator_org__:<display name|short name>` - cartas d’un tablèu assignat a l’organizacion *<name>*",
+  "globalSearch-instructions-operator-team": "`__operator_team__:<display name|short name>` - cartas d’un tablèu assignat a l’equipa *<name>*",
+  "operator-org": "organizacion",
+  "operator-team": "equipe",
   "operator-status": "estat",
   "globalSearch-instructions-operator-status": "`__operator_status__:<status>` - *<status>* es una de las valors seguentas :",
   "predicate-archived": "archiu",

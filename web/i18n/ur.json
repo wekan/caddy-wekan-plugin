@@ -1,4 +1,12 @@
 {
+  "globalSearch-instructions-description": "تلاش کو بہتر بنانے کے لیے اس میں آپریٹرز شامل کیے جا سکتے ہیں۔  آپریٹر کا نام اور قدر لکھ کر، دونوں کو کولن سے الگ کر کے آپریٹر بتایا جاتا ہے۔  مثال کے طور پر، `list:Blocked` آپریٹر تلاش کو ان کارڈز تک محدود کر دے گا جو *Blocked* نامی فہرست میں ہیں۔  اگر قدر میں خالی جگہیں یا خاص حروف ہوں تو اسے واوین میں لکھنا لازمی ہے (مثلاً `__operator_list__:\"To Review\"`)۔",
+  "globalSearch-instructions-notes-1": "ایک سے زیادہ آپریٹرز بتائے جا سکتے ہیں۔",
+  "globalSearch-instructions-notes-2": "ایک جیسے آپریٹرز *OR* کے ساتھ جوڑے جاتے ہیں۔  جو کارڈز کسی بھی شرط سے مطابقت رکھیں وہ واپس کیے جائیں گے۔\n`__operator_list__:Available __operator_list__:Blocked` ان کارڈز کو واپس کرے گا جو *Blocked* یا *Available* نامی کسی بھی فہرست میں ہوں۔",
+  "globalSearch-instructions-notes-3": "مختلف آپریٹرز *AND* کے ساتھ جوڑے جاتے ہیں۔  صرف وہی کارڈز واپس کیے جاتے ہیں جو تمام مختلف آپریٹرز سے مطابقت رکھیں۔  `__operator_list__:Available __operator_label__:red` صرف فہرست *Available* کے وہ کارڈز واپس کرتا ہے جن پر *red* لیبل ہو۔",
+  "globalSearch-instructions-operator-org": "`__operator_org__:<display name|short name>` - تنظیم *<name>* کو تفویض کردہ بورڈ کے کارڈز",
+  "globalSearch-instructions-operator-team": "`__operator_team__:<display name|short name>` - ٹیم *<name>* کو تفویض کردہ بورڈ کے کارڈز",
+  "operator-org": "تنظیم",
+  "operator-team": "ٹیم",
   "operator-status": "حالت",
   "globalSearch-instructions-operator-status": "`__operator_status__:<status>` - جہاں *<status>* درج ذیل میں سے ایک ہے:",
   "predicate-archived": "محفوظ",

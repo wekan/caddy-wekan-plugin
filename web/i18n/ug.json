@@ -1,4 +1,12 @@
 {
+  "globalSearch-instructions-description": "ئىزدەشلەر تىجارەتچىلەرنى ئىزدەشنى ئۆز ئىچىگە ئالىدۇ.  مەشغۇلاتچىلار قوش چېكىت بىلەن ئايرىلغان تىجارەتچىنىڭ ئىسمى ۋە قىممىتىنى يېزىش ئارقىلىق بەلگىلىنىدۇ.  مەسىلەن ، `list:Blocked` نىڭ مەشغۇلات ئۆلچىمى * چەكلەنگەن * ئىسىملىك ​​تىزىملىكتىكى كارتىلارنى ئىزدەشنى چەكلەيدۇ.  ئەگەر قىممەت بوشلۇق ياكى ئالاھىدە ھەرپلەرنى ئۆز ئىچىگە ئالغان بولسا ، چوقۇم تىرناق بەلگىسى بولۇشى كېرەك (مەسىلەن `__operator_list__:\"To Review\"`).",
+  "globalSearch-instructions-notes-1": "كۆپ تىجارەتچىلەر بەلگىلىنىشى مۇمكىن.",
+  "globalSearch-instructions-notes-2": "مۇشۇنىڭغا ئوخشاش تىجارەتچىلەر * OR * تەھرىرلەنگەن.  ھەر قانداق شەرتكە ماس كېلىدىغان كارتا قايتۇرۇلىدۇ.\n`__operator_list__:Available __operator_list__:Blocked` * چەكلەنگەن * ياكى * ئىشلەتكىلى بولىدىغان * ئىسىملىك ​​ھەر قانداق تىزىملىكتىكى كارتىلارنى قايتۇرىدۇ.",
+  "globalSearch-instructions-notes-3": "ئوخشىمىغان تىجارەتچىلەر بىرلىكتە * ۋە * تەھرىرلىنىدۇ.  پەقەت ئوخشىمىغان تىجارەتچىلەرنىڭ ھەممىسىگە ماس كېلىدىغان كارتىلارلا قايتۇرۇلىدۇ.  `__operator_list__:Available __operator_label__:red` تىزىملىكتىكى كارتىلارنىلا قايتۇرىدۇ * ئىشلەتكىلى بولىدىغان * قىزىل * بەلگىسى بار.",
+  "globalSearch-instructions-operator-org": "`__operator_org__:<display name|short name>` - تەشكىلاتقا تەقسىم قىلىنغان مۇدىرىيەتكە تەۋە كارتا * <name> ​​*",
+  "globalSearch-instructions-operator-team": "`__operator_team__:<display name|short name>` - ئەترەتكە تەقسىم قىلىنغان تاختايغا تەۋە كارتا * <name> ​​*",
+  "operator-org": "تەشكىلات",
+  "operator-team": "گۇرۇپپا",
   "operator-status": "ھالەت",
   "globalSearch-instructions-operator-status": "`__operator_status__:<status>` - بۇ يەردە * <status> ​​* تۆۋەندىكىلەرنىڭ بىرى:",
   "predicate-archived": "ئارخىپلاشتۇرۇلغان",

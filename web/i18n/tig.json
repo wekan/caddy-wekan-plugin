@@ -1,4 +1,12 @@
 {
+  "globalSearch-instructions-description": "ድለያ ንምጽራይ ኦፐሬተራት ክሓዝ ይኽእል። ኦፐሬተር ብስሙን ብዋጋኡን ብክልተ ነጥቢ ተፈልዩ ይጽሓፍ። ንኣብነት `list:Blocked` ድለያ ናብ ወረቀት ካርዳት ኣብ *Blocked* ዝተባህለ ዝርዝር ይድርቶ። ዋጋ ክፍተት ወይ ፍሉይ ምልክት እንተለዎ ኣብ ምልክት ጥቕሲ ክኣቱ ኣለዎ (ንኣብነት `__operator_list__:\"To Review\"`)።",
+  "globalSearch-instructions-notes-1": "ብዙሓት ኦፐሬተራት ክጽሓፉ ይኽእሉ።",
+  "globalSearch-instructions-notes-2": "ዝመሳሰሉ ኦፐሬተራት ብ *OR* ይተሓሓዙ። ምስ ዝኾነ ኩነት ዝሰማምዓ ወረቀት ካርዳት ይምለሳ።\n`__operator_list__:Available __operator_list__:Blocked` ኣብ *Blocked* ወይ *Available* ዝተባህለ ዝርዝር ዘለዋ ወረቀት ካርዳት ይመልስ።",
+  "globalSearch-instructions-notes-3": "ዝተፈላለዩ ኦፐሬተራት ብ *AND* ይተሓሓዙ። ምስ ኵሎም ዝተፈላለዩ ኦፐሬተራት ዝሰማምዓ ወረቀት ካርዳት ጥራይ ይምለሳ። `__operator_list__:Available __operator_label__:red` ኣብ ዝርዝር *Available* ምስ ቀይሕ እሻረት ዘለዋ ወረቀት ካርዳት ጥራይ ይመልስ።",
+  "globalSearch-instructions-operator-org": "`__operator_org__:<display name|short name>` - ናይቲ ንመነዘመት *<name>* ዝተመደበ ምዱድ ወረቀት ካርዳት",
+  "globalSearch-instructions-operator-team": "`__operator_team__:<display name|short name>` - ናይቲ ንፈሪቅ *<name>* ዝተመደበ ምዱድ ወረቀት ካርዳት",
+  "operator-org": "መነዘመት",
+  "operator-team": "ፈሪቅ",
   "operator-status": "ሓላት",
   "globalSearch-instructions-operator-status": "`__operator_status__:<status>` - *<status>* ካብዞም ዝስዕቡ ሓደ እዩ፦",
   "predicate-archived": "ዝተዓቀበ",

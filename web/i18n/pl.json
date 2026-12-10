@@ -1,4 +1,12 @@
 {
+  "globalSearch-instructions-description": "W wyszukiwanym ciągu można umieszczać specjalne klucze, aby doprecyzować zapytanie. Klucz składa się z operatora i argumentu, rozdzielonych dwukropkiem. Na przykład klucz `lista:Wstrzymane` zawęża wyszukiwanie do kart znajdujących się na listach o nazwie *Wstrzymane*. Jeśli argument zawiera spacje lub znaki specjalne, należy go umieścić w cudzysłowie, np. `__operator_list__:\"Do uzgodnienia\"`.",
+  "globalSearch-instructions-notes-1": "Można używać wielu kluczy w jednym zapytaniu.",
+  "globalSearch-instructions-notes-2": "Operatory tego samego typu są traktowane jako alternatywy. To znaczy, że zwracane są wszystkie karty, w których spełnione jest przynajmniej jedno z kryteriów.\n`__operator_list__:Dostępne __operator_list__:Wstrzymane` zwróci karty znajdujące się na listach o nazwach *Dostępne* i *Wstrzymane*.",
+  "globalSearch-instructions-notes-3": "Operatory różnego typu traktowane są jako suma logiczna *AND*.  Zwracane są tylko karty pasujące do wszystkich operatorów różnego typu.  `__operator_list__:Dostępne __operator_label__:czerwona` zwróci tylko karty z listy *Dostępne*, które mają etykietę w kolorze *czerwonym*.",
+  "globalSearch-instructions-operator-org": "`__operator_org__:<display name|short name>` - karty należące do tablicy przypisanej do organizacji *<name>*",
+  "globalSearch-instructions-operator-team": "`__operator_team__:<display name|short name>` - karty należące do tablicy przypisanej do zespołu *<name>*",
+  "operator-org": "organizacja",
+  "operator-team": "zespol",
   "operator-status": "operator stanu",
   "globalSearch-instructions-operator-status": "`__operator_status__:<status>` - gdzie *<status>* jest jednym z:",
   "predicate-archived": "zarchiwizowane",

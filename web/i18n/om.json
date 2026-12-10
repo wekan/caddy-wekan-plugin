@@ -1,4 +1,12 @@
 {
+  "globalSearch-instructions-description": "Barbaacha sirreessuuf hojii raawwataawwan dabaluu dandeessa. Hojii raawwataan maqaa fi gatii hojii raawwataa tuqaa-lamaan addaan baasuun barreeffama. Fakkeenyaaf, `list:Blocked` barbaacha gara kaardiiwwan tarree *Blocked* jedhamu keessa jiraniitti daangessa. Gatiin iddoo duwwaa yookaan mallattoo addaa yoo qabaate mallattoo waraabbii keessa galuu qaba (fkn. `__operator_list__:\"To Review\"`).",
+  "globalSearch-instructions-notes-1": "Hojii raawwattoonni hedduun ibsamuu danda’u.",
+  "globalSearch-instructions-notes-2": "Hojii raawwattoonni wal fakkaatan *OR* dhaan walitti makamu. Kaardiiwwan ulaagaalee keessaa kamiyyuu guutan ni deebi’u.\n`__operator_list__:Available __operator_list__:Blocked` kaardiiwwan tarree *Blocked* ykn *Available* jedhamu kamiyyuu keessa jiran deebisa.",
+  "globalSearch-instructions-notes-3": "Hojii raawwattoonni adda addaa *AND* dhaan walitti makamu. Kaardiiwwan hojii raawwattoota adda addaa hunda guutan qofti deebi’u. `__operator_list__:Available __operator_label__:red` kaardiiwwan tarree *Available* keessa asxaa *red* qaban qofa deebisa.",
+  "globalSearch-instructions-operator-org": "`__operator_org__:<display name|short name>` - kaardiiwwan gabatee dhaabbata *<name>* tti ramadame keessaa",
+  "globalSearch-instructions-operator-team": "`__operator_team__:<display name|short name>` - kaardiiwwan gabatee garee *<name>* tti ramadame keessaa",
+  "operator-org": "dhaabbata",
+  "operator-team": "garee",
   "operator-status": "haala",
   "globalSearch-instructions-operator-status": "`__operator_status__:<status>` - *<status>* kanneen armaan gadii keessaa tokko:",
   "predicate-archived": "kuufame",

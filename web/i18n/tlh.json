@@ -1,4 +1,12 @@
 {
+  "globalSearch-instructions-description": "nejmeH QInmey Dalo'laH. QIn pong chutmey je ':' QInmo' chevlu'. ghantoH: `list:Blocked` ghItlhlu'DI', *Blocked* tetlh 'echletHommey neH tu'lu'. chImbogh Daqmey pagh QInmey le' ghajchugh chut, \" QInmeyDaq yIlan: `__operator_list__:\"To Review\"`.",
+  "globalSearch-instructions-notes-1": "nejmeH QInmey law' Dalo'laH.",
+  "globalSearch-instructions-notes-2": "QInmey rap *OR* lo'. wa' chut lughmoHbogh 'echletHommey tu'lu'. `__operator_list__:Available __operator_list__:Blocked` ghItlhlu'DI', *Blocked* pagh *Available* tetlhmey 'echletHommey tu'lu'.",
+  "globalSearch-instructions-notes-3": "QInmey pIm *AND* lo'. Hoch chutmey lughmoHbogh 'echletHommey neH tu'lu'. `__operator_list__:Available __operator_label__:red` ghItlhlu'DI', *Available* tetlhDaq *red* per ghajbogh 'echletHommey neH tu'lu'.",
+  "globalSearch-instructions-operator-org": "`__operator_org__:<display name|short name>` - *<name>* ghomvaD noblu'bogh raS 'echletHommey",
+  "globalSearch-instructions-operator-team": "`__operator_team__:<display name|short name>` - *<name>* Qu' ghomvaD noblu'bogh raS 'echletHommey",
+  "operator-org": "DIvI'",
+  "operator-team": "ghom",
   "operator-status": "Dotlh",
   "globalSearch-instructions-operator-status": "`__operator_status__:<status>` - *<status>*vaD wa' chutmeyvam lo'lu':",
   "predicate-archived": "pollu'",

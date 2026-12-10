@@ -1,4 +1,12 @@
 {
+  "globalSearch-instructions-description": "Эзләүне төгәлләштерү өчен операторлар кулланырга мөмкин. Операторның исеме һәм кыйммәте ике нокта белән аерып языла. Мәсәлән, `list:Blocked` эзләүне *Blocked* исемле исемлектәге карточкалар белән чикли. Кыйммәттә бушлыклар яки махсус символлар булса, аны куштырнакларга алырга кирәк (мәсәлән, `__operator_list__:\"To Review\"`).",
+  "globalSearch-instructions-notes-1": "Берничә оператор күрсәтергә мөмкин.",
+  "globalSearch-instructions-notes-2": "Бер үк төрдәге операторлар *ЯКИ* шарты белән берләштерелә. Шартларның теләсә кайсысына туры килгән карточкалар кайтарыла.\n`__operator_list__:Available __operator_list__:Blocked` *Blocked* яки *Available* исемле теләсә кайсы исемлектәге карточкаларны кайтара.",
+  "globalSearch-instructions-notes-3": "Төрле операторлар *ҺӘМ* шарты белән берләштерелә. Барлык төрле операторларга туры килгән карточкалар гына кайтарыла. `__operator_list__:Available __operator_label__:red` *Available* исемлегендәге *red* тамгалы карточкаларны гына кайтара.",
+  "globalSearch-instructions-operator-org": "`__operator_org__:<display name|short name>` - *<name>* оешмасына билгеләнгән тактадагы карточкалар",
+  "globalSearch-instructions-operator-team": "`__operator_team__:<display name|short name>` - *<name>* төркеменә билгеләнгән тактадагы карточкалар",
+  "operator-org": "оешма",
+  "operator-team": "төркем",
   "operator-status": "халәт",
   "globalSearch-instructions-operator-status": "`__operator_status__:<status>` - монда *<status>* түбәндәгеләрнең берсе:",
   "predicate-archived": "архивланган",

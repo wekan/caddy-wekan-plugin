@@ -1,4 +1,12 @@
 {
+  "globalSearch-instructions-description": "Per affinare le ricerche si posa son includere degli operatori. Chescj van specificati indicandone il nome ed il valoris separati dai due punti. Ad esempio, specificare `list:Blocked` limita la ricîr alle cjartis contenute nella lista denominata *Blocked*. Se il valoris dal criterio contiene spazi o caratteri speciali, va racchiuso tra virgolette (es.: `__operator_list__:\"Da Controllare\"`)",
+  "globalSearch-instructions-notes-1": "Al è possibile specificare più operatori.",
+  "globalSearch-instructions-notes-2": "Valori diversi dello stesso criterio di ricîr vengono combinati tramite *OR*. Vengono quindi selezionete dutis le cjartis che soddisfano almeno uno dai criteri. `__operator_list__:Available __operator_list__:Blocked` selezionrà le cjartis contenute in qualsiasi lista chiamata *Blocked* o *Available*.",
+  "globalSearch-instructions-notes-3": "Più criteri di ricîr a son combinati cun l'operatoris *AND*. Vengono selezionete solo le cjartis che soddisfano ducj gli operatori. `__operator_list__:Available __operator_label__:red` selezione solo le cjartis nella lista *Available* che han una etichete *red*.",
+  "globalSearch-instructions-operator-org": "`__operator_org__:<display name|short name>` - cjartis appartenenti a una taule assegnata all'organizazion *<name>*",
+  "globalSearch-instructions-operator-team": "`__operator_team__:<display name|short name>` - cjartis appartenenti a una taule assegnata al team *<name>*",
+  "operator-org": "organizazion",
+  "operator-team": "team",
   "operator-status": "stât",
   "globalSearch-instructions-operator-status": "`__operator_status__:<status>` - dove *<status>* è uno dai seguenti:",
   "predicate-archived": "archiviât",

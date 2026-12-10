@@ -1,4 +1,12 @@
 {
+  "globalSearch-instructions-description": "E mafai ona aofia i sailiga ni faagaoioi e faamaoti ai le sailiga. E faailoa faagaoioi i le tusia o le igoa ma le tau o le faagaoioi ua tuueseese i se kolona. Mo se faataitaiga, o le faamatalaga o le faagaoioi `list:Blocked` e faatapulaa le sailiga i pepa o loo i se lisi e igoa *Blocked*. Afai e iai avanoa po o mataitusi faapitoa i le tau, e tatau ona siomia i faailoga sii (faataitaiga `__operator_list__:\"To Review\"`).",
+  "globalSearch-instructions-notes-1": "E mafai ona faamaoti ni faagaoioi se tele.",
+  "globalSearch-instructions-notes-2": "O faagaoioi tutusa e tuufaatasia i le *OR*. E toe faafoi pepa e fetaui ma soo se tuutuuga.\n`__operator_list__:Available __operator_list__:Blocked` e toe faafoi pepa o loo i soo se lisi e igoa *Blocked* po o *Available*.",
+  "globalSearch-instructions-notes-3": "O faagaoioi eseese e tuufaatasia i le *AND*. E na o pepa e fetaui ma faagaoioi eseese uma e toe faafoi. `__operator_list__:Available __operator_label__:red` e toe faafoi na o pepa i le lisi *Available* e iai le igoa faailoga *red*.",
+  "globalSearch-instructions-operator-org": "`__operator_org__:<display name|short name>` - pepa e auai i se laupapa ua tofia i le faalapotopotoga *<name>*",
+  "globalSearch-instructions-operator-team": "`__operator_team__:<display name|short name>` - pepa e auai i se laupapa ua tofia i le au *<name>*",
+  "operator-org": "faalapotopotoga",
+  "operator-team": "au",
   "operator-status": "tulaga",
   "globalSearch-instructions-operator-status": "`__operator_status__:<status>` - o le *<status>* o se tasi o mea nei:",
   "predicate-archived": "ua teuina",

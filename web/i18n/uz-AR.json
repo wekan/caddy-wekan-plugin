@@ -1,4 +1,12 @@
 {
+  "globalSearch-instructions-description": "قیدیروولر قیدیروونی یخشیلش اوچون اپیراتارلرنی اۉز ایچیگه آلیشی ممکن.  اپیراتارلر اپیراتار نامی وه قیمتی ایککی نقطه بیلن اجرتیلگن حالده یازیله‌دی.  مثلاً، `list:Blocked` اپیراتار سپیتسیفیکاتسیه‌سی *بلاکلنگن* ناملی رۉیختدگی کارتلر بیلن قیدیریشنی چیکلیدی.  اگر قیمتده بۉشلیقلر یاکی مخصوص بیلگیلر بۉلسه، او قۉشتیرناق ایچیگه آلینیشی کیرک (مثلاً، `__operator_list__:\"To Review\"`).",
+  "globalSearch-instructions-notes-1": "بیر نیچته اپیراتارلر بیلگیلنیشی ممکن.",
+  "globalSearch-instructions-notes-2": "شونگه اۉخشش اپیراتارلر بیرگلیکده *یاکی* بۉله‌دی.  هر قندی شرطگه ماس کیله‌دیگن کارتلر قیتریله‌دی.\n`__operator_list__:Available __operator_list__:Blocked` *بلاکلنگن* یاکی *موجود* دیب ناملنگن هر قندی رۉیختدگی کارتلرنی قیتره‌دی.",
+  "globalSearch-instructions-notes-3": "تورلی اپیراتارلر *وه* بیرگه بۉله‌دی.  فقط برچه تورلی اپیراتارلرگه ماس کیله‌دیگن کارتلر قیتریله‌دی.  `__operator_list__:Available __operator_label__:red` فقط *قیزیل* یارلیغی بیلن *موجود* رۉیختیدگی کارتلرنی قیتره‌دی.",
+  "globalSearch-instructions-operator-org": "`__operator_org__:<display name|short name>` - *<name>* تشکیلاتیگه تعیینلنگن تخته‌گه تیگیشلی کارتلر",
+  "globalSearch-instructions-operator-team": "`__operator_team__:<display name|short name>` - *<name>* جماعه‌سیگه تعیینلنگن تخته‌گه تیگیشلی کارتلر",
+  "operator-org": "تشکیلات",
+  "operator-team": "جماعه",
   "operator-status": "حالتی",
   "globalSearch-instructions-operator-status": "`__operator_status__:<status>` - بو ییرده *<status>* قوییده‌گیلردن بیری:",
   "predicate-archived": "ارخیولنگن",

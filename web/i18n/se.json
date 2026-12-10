@@ -1,4 +1,12 @@
 {
+  "globalSearch-instructions-description": "Ohcamii sáhttá lasihit operáhtoriid dárkkistit ohcama. Operáhtor mearriduvvo čállimiin operáhtora nama ja árvvu maid earuha čuokkis. Ovdamearkka dihte `list:Blocked` ráddje ohcama goarttaide mat leat *Blocked*-nammasaš listtus. Jos árvvus leat gaskkat dahje erenoamáš mearkkat, de dat galgá leat hoahpuid siste (omd. `__operator_list__:\"To Review\"`).",
+  "globalSearch-instructions-notes-1": "Sáhttá mearridit máŋga operáhtora.",
+  "globalSearch-instructions-notes-2": "Sullasaš operáhtorat ovttastuvvojit *OR*:ain. Goarttat mat heivejit makkárge eaktui máhcahuvvojit.\n`__operator_list__:Available __operator_list__:Blocked` máhcaha goarttaid mat leat makkárge *Blocked*- dahje *Available*-nammasaš listtus.",
+  "globalSearch-instructions-notes-3": "Iešguđet operáhtorat ovttastuvvojit *AND*:ain. Dušše goarttat mat heivejit buot iešguđet operáhtoriidda máhcahuvvojit. `__operator_list__:Available __operator_label__:red` máhcaha dušše *Available*-listtu goarttaid main lea *red*-mearka.",
+  "globalSearch-instructions-operator-org": "`__operator_org__:<display name|short name>` - goarttat mat gullet organisašuvdnii *<name>* mearriduvvon távvalii",
+  "globalSearch-instructions-operator-team": "`__operator_team__:<display name|short name>` - goarttat mat gullet jovkui *<name>* mearriduvvon távvalii",
+  "operator-org": "organisašuvdna",
+  "operator-team": "joavku",
   "operator-status": "stáhtus",
   "globalSearch-instructions-operator-status": "`__operator_status__:<status>` - mas *<status>* lea okta dáin:",
   "predicate-archived": "vuorkái-sirdojuvvon",

@@ -505,3 +505,57 @@ func TestGlobalSearchStatus(t *testing.T) {
 		t.Errorf("public status should show open and ended cards on a joined public board, got HTTP %d", res.StatusCode)
 	}
 }
+
+func TestGlobalSearchBoardGroups(t *testing.T) {
+	w := newTestWeKan(t)
+	owner := w.seedUser(t, "ann", "pw")
+	client := w.client(t)
+	w.signIn(t, client, "ann", "pw")
+	token := login(t, w, "ann")
+	update := func(collection, id string, values bson.M) {
+		t.Helper()
+		if _, err := w.db.Collection(collection).UpdateOne(t.Context(), bson.M{"_id": id},
+			bson.M{"$set": values}); err != nil {
+			t.Fatal(err)
+		}
+	}
+	update("users", owner.ID, bson.M{"profile.language": "fi"})
+	if _, err := w.db.Collection("org").InsertOne(t.Context(), bson.M{"_id": "org-one", "orgShortName": "ops", "orgDisplayName": "Operations North"}); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := w.db.Collection("team").InsertOne(t.Context(), bson.M{"_id": "team-one", "teamShortName": "delivery", "teamDisplayName": "Core delivery"}); err != nil {
+		t.Fatal(err)
+	}
+	for i, title := range []string{"Active result", "Inactive result", "Other team result"} {
+		b := newRESTBoard(t, w, token, title+" board")
+		update("cards", b.Card, bson.M{"title": title})
+		team := "team-one"
+		if i == 2 {
+			team = "team-other"
+		}
+		update("boards", b.ID, bson.M{
+			"orgs":  []boardOrg{{OrgID: "org-one", OrgDisplayName: "Operations link", IsActive: i != 1}},
+			"teams": []boardTeam{{TeamID: team, TeamDisplayName: "Delivery link", IsActive: i != 1}},
+		})
+	}
+	for _, tc := range []struct {
+		query string
+		want  []string
+	}{
+		{`organisaatio:OPS tiimi:"Core delivery"`, []string{"Active result"}},
+		{`org:"Operations link" team:team-other`, []string{"Other team result"}},
+		{`org:org-one`, []string{"Active result", "Other team result"}},
+		{`org:"Operations"`, nil},
+	} {
+		res, html := get(t, client, w.srv.URL+"/global-search?q="+url.QueryEscape(tc.query))
+		if res.StatusCode != 200 || strings.Count(html, "result-card-wrapper") != len(tc.want) {
+			t.Errorf("%q: expected %d results, got HTTP %d and %d results", tc.query, len(tc.want), res.StatusCode, strings.Count(html, "result-card-wrapper"))
+			continue
+		}
+		for _, title := range tc.want {
+			if !strings.Contains(html, title) {
+				t.Errorf("%q: missing %q", tc.query, title)
+			}
+		}
+	}
+}

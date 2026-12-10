@@ -1,4 +1,12 @@
 {
+  "globalSearch-instructions-description": "অনুসন্ধান আরও নির্দিষ্ট করতে অপারেটর ব্যবহার করা যায়। কোলন দিয়ে পৃথক অপারেটরের নাম ও মান লিখে অপারেটর নির্ধারণ করা হয়। যেমন, `list:Blocked` লিখলে *Blocked* নামের তালিকায় থাকা কার্ডে অনুসন্ধান সীমিত হবে। মানে ফাঁক বা বিশেষ অক্ষর থাকলে উদ্ধৃতিচিহ্নে রাখতে হবে (যেমন `__operator_list__:\"To Review\"`)।",
+  "globalSearch-instructions-notes-1": "একাধিক অপারেটর দেওয়া যায়।",
+  "globalSearch-instructions-notes-2": "একই ধরনের অপারেটর *OR* দিয়ে যুক্ত হয়। যেকোনো শর্তের সঙ্গে মেলা কার্ড ফেরত আসে।\n`__operator_list__:Available __operator_list__:Blocked` লিখলে *Blocked* বা *Available* নামের যেকোনো তালিকার কার্ড ফেরত আসে।",
+  "globalSearch-instructions-notes-3": "ভিন্ন অপারেটর *AND* দিয়ে যুক্ত হয়। সব ভিন্ন অপারেটরের সঙ্গে মেলা কার্ডই শুধু ফেরত আসে। `__operator_list__:Available __operator_label__:red` শুধু *Available* তালিকার *red* লেবেলযুক্ত কার্ড ফেরত আনে।",
+  "globalSearch-instructions-operator-org": "`__operator_org__:<display name|short name>` - সংগঠন *<name>*-এ অর্পিত বোর্ডের কার্ড",
+  "globalSearch-instructions-operator-team": "`__operator_team__:<display name|short name>` - দল *<name>*-এ অর্পিত বোর্ডের কার্ড",
+  "operator-org": "সংগঠন",
+  "operator-team": "দল",
   "operator-status": "অবস্থা",
   "globalSearch-instructions-operator-status": "`__operator_status__:<status>` - যেখানে *<status>* নিচের যেকোনো একটি:",
   "predicate-archived": "সংরক্ষিত",

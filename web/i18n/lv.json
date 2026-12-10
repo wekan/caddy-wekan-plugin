@@ -1,4 +1,12 @@
 {
+  "globalSearch-instructions-description": "Meklēšanu var precizēt ar operatoriem. Operatora nosaukumu un vērtību raksta, atdalot ar kolu. Piemēram, `list:Blocked` ierobežo meklēšanu līdz kartītēm sarakstā *Blocked*. Ja vērtībā ir atstarpes vai īpašas rakstzīmes, tā jāievieto pēdiņās (piemēram, `__operator_list__:\"To Review\"`).",
+  "globalSearch-instructions-notes-1": "Var norādīt vairākus operatorus.",
+  "globalSearch-instructions-notes-2": "Vienādus operatorus apvieno ar nosacījumu *VAI*. Tiek atgrieztas kartītes, kas atbilst vismaz vienam nosacījumam.\n`__operator_list__:Available __operator_list__:Blocked` atgriež kartītes no sarakstiem ar nosaukumu *Blocked* vai *Available*.",
+  "globalSearch-instructions-notes-3": "Dažādus operatorus apvieno ar nosacījumu *UN*. Tiek atgrieztas tikai kartītes, kas atbilst visiem operatoriem. `__operator_list__:Available __operator_label__:red` atgriež tikai kartītes sarakstā *Available* ar etiķeti *red*.",
+  "globalSearch-instructions-operator-org": "`__operator_org__:<display name|short name>` — kartītes no tāfelēm, kas piešķirtas organizācijai *<name>*",
+  "globalSearch-instructions-operator-team": "`__operator_team__:<display name|short name>` — kartītes no tāfelēm, kas piešķirtas komandai *<name>*",
+  "operator-org": "organizācija",
+  "operator-team": "komanda",
   "operator-status": "statuss",
   "globalSearch-instructions-operator-status": "`__operator_status__:<status>` — *<status>* ir viena no šīm vērtībām:",
   "predicate-archived": "suarchyvuota",

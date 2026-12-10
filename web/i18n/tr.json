@@ -1,4 +1,12 @@
 {
+  "globalSearch-instructions-description": "Aramalar, aramayı daraltmak için operatörler içerebilir. Operatörler, operatör adı ve değeri iki nokta üst üste ile ayrılarak yazılarak belirtilir. Örneğin, \"list:Engellendi\" operatör belirtimi, aramayı *Engellendi* adlı bir listede bulunan kartlarla sınırlandırır. Değer boşluklar veya özel karakterler içeriyorsa, tırnak içine alınmalıdır (ör. `__operator_list__:\"İncelenecek\"`).",
+  "globalSearch-instructions-notes-1": "Birden fazla operatör belirtilebilir.",
+  "globalSearch-instructions-notes-2": "Benzer operatörler birbirleriyle *VEYA* ile birleştirilir.  Koşullardan herhangi biriyle eşleşen kartlar döndürülür.\n`__operator_list__:Available __operator_list__:Blocked` *Blocked* veya *Available* adlı herhangi bir listede bulunan kartları döndürür.",
+  "globalSearch-instructions-notes-3": "Farklı operatörler birbirleriyle *VE* ile birleştirilir.  Yalnızca farklı operatörlerin tümüyle eşleşen kartlar döndürülür.  `__operator_list__:Available __operator_label__:red` yalnızca *Available* listesindeki *red* etiketine sahip kartları döndürür.",
+  "globalSearch-instructions-operator-org": "`__operator_org__:<display name|short name>` - *<name>* organizasyonuna atanmış bir panoya ait kartlar",
+  "globalSearch-instructions-operator-team": "`__operator_team__:<display name|short name>` - *<name>* takımına atanmış bir panoya ait kartlar",
+  "operator-org": "organizasyon",
+  "operator-team": "takım",
   "operator-status": "durum",
   "globalSearch-instructions-operator-status": "`__operator_status__:<status>` - burada *<status>* şunlardan biridir:",
   "predicate-archived": "arşivlendi",

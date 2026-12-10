@@ -1,4 +1,12 @@
 {
+  "globalSearch-instructions-description": "Көрдөөһүнү чуолкайдыырга оператордары туттуохха сөп. Оператор аатын уонна суолтатын икки туочукатан арааран суруй. Холобур, `list:Blocked` оператор көрүҥэ көрдөөһүнү *Blocked* ааттаах испииһэк карточкаларыгар хааччахтыыр. Суолта пробеллаах эбэтэр ураты бэлиэлээх буоллаҕына, кавычкаҕа угуллуохтаах (холобур, `__operator_list__:\"To Review\"`).",
+  "globalSearch-instructions-notes-1": "Элбэх оператор ыйыллыан сөп.",
+  "globalSearch-instructions-notes-2": "Майгынныыр оператордар *ЭБЭТЭР* быһыытынан холбоһоллор. Усулуобуйалар ханнык баҕарар биирдэстэрин кытта сөп түбэһэр карточкалар төннүөхтэрэ.\n`__operator_list__:Available __operator_list__:Blocked` диэн *Blocked* эбэтэр *Available* ааттаах ханнык баҕарар испииһэк карточкаларын төннөрөр.",
+  "globalSearch-instructions-notes-3": "Атын оператордар *УОННА* быһыытынан холбоһоллор. Атын оператордар бары усулуобуйаларын кытта сөп түбэһэр карточкалар эрэ төннүөхтэрэ. `__operator_list__:Available __operator_label__:red` диэн *Available* испииһэк *red* бэлиэлээх карточкаларын эрэ төннөрөр.",
+  "globalSearch-instructions-operator-org": "`__operator_org__:<display name|short name>` - *<name>* тэрилтэҕэ анаммыт дуоска карточкалара",
+  "globalSearch-instructions-operator-team": "`__operator_team__:<display name|short name>` - *<name>* бөлөххө анаммыт дуоска карточкалара",
+  "operator-org": "тэрилтэ",
+  "operator-team": "бөлөх",
   "operator-status": "турук",
   "globalSearch-instructions-operator-status": "`__operator_status__:<status>` - *<status>* алларааҥы суолталар биирдэстэрэ:",
   "predicate-archived": "арһыыптаммыт",

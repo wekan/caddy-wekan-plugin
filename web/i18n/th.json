@@ -1,4 +1,12 @@
 {
+  "globalSearch-instructions-description": "การค้นหาสามารถใส่ตัวดำเนินการเพื่อจำกัดผลลัพธ์ได้  ตัวดำเนินการเขียนโดยใส่ชื่อและค่าคั่นด้วยเครื่องหมายทวิภาค  ตัวอย่างเช่น `list:Blocked` จะจำกัดการค้นหาให้เหลือเฉพาะการ์ดที่อยู่ในรายการชื่อ *Blocked*  หากค่ามีช่องว่างหรืออักขระพิเศษ ต้องใส่ไว้ในเครื่องหมายคำพูด (เช่น `__operator_list__:\"To Review\"`)",
+  "globalSearch-instructions-notes-1": "สามารถระบุตัวดำเนินการได้มากกว่าหนึ่งตัว",
+  "globalSearch-instructions-notes-2": "ตัวดำเนินการชนิดเดียวกันจะถูกรวมด้วย *OR*  การ์ดที่ตรงกับเงื่อนไขใดเงื่อนไขหนึ่งจะถูกส่งกลับ\n`__operator_list__:Available __operator_list__:Blocked` จะส่งกลับการ์ดที่อยู่ในรายการชื่อ *Blocked* หรือ *Available*",
+  "globalSearch-instructions-notes-3": "ตัวดำเนินการต่างชนิดกันจะถูกรวมด้วย *AND*  เฉพาะการ์ดที่ตรงกับตัวดำเนินการต่างชนิดทั้งหมดเท่านั้นที่จะถูกส่งกลับ  `__operator_list__:Available __operator_label__:red` จะส่งกลับเฉพาะการ์ดในรายการ *Available* ที่มีป้ายกำกับ *red*",
+  "globalSearch-instructions-operator-org": "`__operator_org__:<display name|short name>` - การ์ดที่อยู่ในบอร์ดที่กำหนดให้องค์กร *<name>*",
+  "globalSearch-instructions-operator-team": "`__operator_team__:<display name|short name>` - การ์ดที่อยู่ในบอร์ดที่กำหนดให้ทีม *<name>*",
+  "operator-org": "องค์กร",
+  "operator-team": "ทีม",
   "operator-status": "สถานะ",
   "globalSearch-instructions-operator-status": "`__operator_status__:<สถานะ>` - โดยที่ *<สถานะ>* เป็นอย่างใดอย่างหนึ่งต่อไปนี้:",
   "predicate-archived": "คลังเก็บ",

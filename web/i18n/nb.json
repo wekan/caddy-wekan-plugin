@@ -1,4 +1,12 @@
 {
+  "globalSearch-instructions-description": "Søk kan inkludere operatorer for å avgrense søket. Operatoren spesifiseres ved å skrive operatorens navn og verdi, atskilt med et kolon. For eksempel vil en spesifisering av operatoren `liste:Blokkert' begrense søket til Kort som er inkludert i en liste med navnet \"Blokkert\". Hvis verdien inneholder mellomrom eller spesialtegn, må den være spesifisert i anførselstegn (f.eks. `__operator_list__:\"To Review\"`).",
+  "globalSearch-instructions-notes-1": "Flere operatorer kan angis.",
+  "globalSearch-instructions-notes-2": "Like operatorer er knyttet sammen med \"ELLER\".  Kort som samsvarer med noen av de angitte kriteriene vil returneres.\n`__operator_list__:Tilgjengelig __operator_list__:Blokkert` vil returnere Kort som inneholder lister med navnet \"Blokkert\" eller \"Tilgjengelig\".",
+  "globalSearch-instructions-notes-3": "Forskjellige operatorer er knyttet sammen med *OG*. Bare kort som samsvarer med alle kriteriene returneres. `__operator_list__:Tilgjengelig __operator_label__:rød` returnerer bare kort i listen *Tilgjengelig* med en *rød* etikett.",
+  "globalSearch-instructions-operator-org": "`__operator_org__:<display name|short name>` - kort tilhørende en tavle tilknyttet organisasjonen  *<name>*",
+  "globalSearch-instructions-operator-team": "`__operator_team__:<display name|short name>` - kort som tilhører en tavle tilknyttet teamet *<name>*",
+  "operator-org": "organisasjon",
+  "operator-team": "arbeidslag",
   "operator-status": "tilstand",
   "globalSearch-instructions-operator-status": "`__operator_status__:<status>` - hvor *<status>* er en av de følgende:",
   "predicate-archived": "arkivert",

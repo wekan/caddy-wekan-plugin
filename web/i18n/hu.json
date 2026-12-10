@@ -1,4 +1,12 @@
 {
+  "globalSearch-instructions-description": "A keresések operátorokat tartalmazhatnak a keresés finomításához.  Az operátorokat úgy adhatod meg, hogy az operátor nevét és értékét kettősponttal elválasztva írod.  Például a `list:Blocked` operátor megadása a keresést a *Blocked* nevű listában található kártyákra korlátozná.  Ha az érték szóközöket vagy speciális karaktereket tartalmaz, akkor idézőjelbe kell tenni (pl. `__operator_list__:\"To Review\"`).",
+  "globalSearch-instructions-notes-1": "Többféle operátor is megadható.",
+  "globalSearch-instructions-notes-2": "A hasonló operátorok *VAGY* kapcsolatba kerülnek egymással.  A feltételek bármelyikére illeszkedő kártyák visszaadásra kerülnek.\n`__operator_list__:Available __operator_list__:Blocked` visszaadná a *Blocked* vagy *Available* nevű bármely listában lévő kártyákat.",
+  "globalSearch-instructions-notes-3": "A különböző operátorok *ÉS* kapcsolatba kerülnek egymással.  Csak azok a kártyák kerülnek visszaadásra, amelyek az összes eltérő operátorra illeszkednek.  A `__operator_list__:Available __operator_label__:red` csak az *Available* listában lévő, *red* címkéjű kártyákat adja vissza.",
+  "globalSearch-instructions-operator-org": "`__operator_org__:<display name|short name>` - egy *<name>* szervezethez rendelt táblához tartozó kártyák",
+  "globalSearch-instructions-operator-team": "`__operator_team__:<display name|short name>` - egy *<name>* csapathoz rendelt táblához tartozó kártyák",
+  "operator-org": "szervezet",
+  "operator-team": "csapat",
   "operator-status": "állapot",
   "globalSearch-instructions-operator-status": "`__operator_status__:<status>` - ahol *<status>* az alábbiak egyike:",
   "predicate-archived": "archiválva",

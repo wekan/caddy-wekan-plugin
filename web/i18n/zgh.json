@@ -1,4 +1,12 @@
 {
+  "globalSearch-instructions-description": "ⵉⵣⵎⵔ ⵓⵔⵣⵣⵓ ⴰⴷ ⵉⵙⵙⵎⵔⵙ ⵉⵎⵙⴽⵉⵔⵏ ⴰⴼⴰⴷ ⴰⴷ ⵉⵙⵙⴷⵓⵙ ⵉⴳⵎⴰⴹ. ⵜⵜⵓⵙⴱⴷⴷⵏ ⵉⵎⵙⴽⵉⵔⵏ ⵙ ⵜⵉⵔⵔⴰ ⵏ ⵉⵙⵎ ⵏ ⵓⵎⵙⴽⵉⵔ ⴷ ⵓⵜⵉⴳ ⵜⵜⵓⴼⵔⴰⵇⵏ ⵙ ⵜⵏⵇⵇⵉⴹⵜ. ⵉ ⵓⵎⴷⵢⴰ, `list:Blocked` ⴰⴷ ⵉⵙⴱⴷⴷ ⵓⵔⵣⵣⵓ ⵖⴼ ⵜⴽⴰⵕⴹⵉⵡⵉⵏ ⵉⵍⵍⴰⵏ ⴳ ⵜⵍⴳⴰⵎⵜ ⵙ ⵉⵙⵎ *Blocked*. ⵎⴽ ⵉⵍⵍⴰⵏ ⵉⵎⵏⴰⴷⵏ ⵏⵖ ⵉⵙⴽⴽⵉⵍⵏ ⵉⵥⵍⵉⵏ ⴳ ⵓⵜⵉⴳ, ⵉⵇⵇⴰⵏ ⴰⴷ ⵉⵍⵉ ⴳ ⵜⵙⴽⴽⴰⵔⵉⵏ (ⴰⵎ `__operator_list__:\"To Review\"`).",
+  "globalSearch-instructions-notes-1": "ⵜⵣⵎⵔⴷ ⴰⴷ ⵜⵙⵙⵎⵔⵙⴷ ⵉⵎⴰⵀⴰⵍⵏ ⵉⴳⴳⵓⵜⵏ.",
+  "globalSearch-instructions-notes-2": "ⵉⵎⴰⵀⴰⵍⵏ ⵉⵎⵙⴰⵙⴰⵏ ⵇⵇⵏⵏ ⵙ *OR* (ⵏⵖ). ⴰⵔ ⵜⵜⵢⴰⵔⴰⵔⵏⵜ ⵜⵉⴽⴰⵕⴹⵉⵡⵉⵏ ⵉⵎⵙⴰⵙⴰⵏ ⴷ ⴽⵔⴰ ⵏ ⵜⵡⵜⵉⵍⵜ.\n`__operator_list__:Available __operator_list__:Blocked` ⴰⵔ ⵉⵜⵜⴰⵔⴰⵔ ⵜⵉⴽⴰⵕⴹⵉⵡⵉⵏ ⴳ ⴽⵔⴰ ⵏ ⵜⵍⴳⴰⵎⵜ ⵉⵙⵎ ⵏⵏⵙ *Blocked* ⵏⵖ *Available*.",
+  "globalSearch-instructions-notes-3": "ⵉⵎⴰⵀⴰⵍⵏ ⵉⵎⵣⴰⵔⴰⵢⵏ ⵇⵇⵏⵏ ⵙ *AND* (ⴷ). ⴰⵔ ⵜⵜⵢⴰⵔⴰⵔⵏⵜ ⵜⵉⴽⴰⵕⴹⵉⵡⵉⵏ ⵉⵎⵙⴰⵙⴰⵏ ⴷ ⴰⴽⴽⵯ ⵉⵎⴰⵀⴰⵍⵏ ⵉⵎⵣⴰⵔⴰⵢⵏ ⵖⴰⵙ. `__operator_list__:Available __operator_label__:red` ⴰⵔ ⵉⵜⵜⴰⵔⴰⵔ ⵜⵉⴽⴰⵕⴹⵉⵡⵉⵏ ⴳ ⵜⵍⴳⴰⵎⵜ *Available* ⵙ ⵓⵔⵛⵓⵎ *red* ⵖⴰⵙ.",
+  "globalSearch-instructions-operator-org": "`__operator_org__:<display name|short name>` - ⵜⵉⴽⴰⵔⴹⵉⵡⵉⵏ ⵏ ⵜⴼⵍⵡⵉⵜ ⵜⵜⵓⴼⴽⴰⵏ ⵉ ⵜⵓⴷⴷⵙⴰ *<name>*",
+  "globalSearch-instructions-operator-team": "`__operator_team__:<display name|short name>` - ⵜⵉⴽⴰⵔⴹⵉⵡⵉⵏ ⵏ ⵜⴼⵍⵡⵉⵜ ⵜⵜⵓⴼⴽⴰⵏ ⵉ ⵜⴰⵔⴰⴱⴱⵓⵜ *<name>*",
+  "operator-org": "ⵜⵓⴷⴷⵙⴰ",
+  "operator-team": "ⵜⴰⵔⴰⴱⴱⵓⵜ",
   "operator-status": "ⴰⴷⴷⴰⴷ",
   "globalSearch-instructions-operator-status": "`__operator_status__:<ⴰⴷⴷⴰⴷ>` - ⵉⴳⴰ *<ⴰⴷⴷⴰⴷ>* ⵢⴰⵏ ⵙⴳ ⵉⴷⴷⴰⴷⵏ ⴰⴷ:",
   "predicate-archived": "ⴰⵔⵛⵉⴼ",

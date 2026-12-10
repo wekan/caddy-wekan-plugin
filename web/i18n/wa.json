@@ -1,4 +1,12 @@
 {
+  "globalSearch-instructions-description": "Les cweraedjes polèt aveur des operateurs po-z afiner l' cweraedje. On dene les operateurs tot scrîjant leu no eyet leu valixhance separés pa deus ponts. Metans, `list:Blocked` limite li cweraedje ås cåtes dins ene djivêye lomêye *Blocked*. Si l' valixhance a des espåces ou des caracteres sipeciås, i fåt l' mete inte des wiyemets (metans `__operator_list__:\"To Review\"`).",
+  "globalSearch-instructions-notes-1": "On pout dner pus d' on operateur.",
+  "globalSearch-instructions-notes-2": "Les operateurs del minme sôre sont raloyîs avou *OR*. Les cåtes ki corespondèt a tot l' minme kéne condicion sont rindeus.\n`__operator_list__:Available __operator_list__:Blocked` rind les cåtes dins les djivêyes lomêyes *Blocked* ou *Available*.",
+  "globalSearch-instructions-notes-3": "Les operateurs di diferinnès sôres sont raloyîs avou *AND*. Seulmint les cåtes ki corespondèt a tos les operateurs diferins sont rindeus. `__operator_list__:Available __operator_label__:red` rind seulmint les cåtes del djivêye *Available* avou ene etikète *red*.",
+  "globalSearch-instructions-operator-org": "`__operator_org__:<display name|short name>` - cåtes d' on tåvlea dné a l' organizåcion *<name>*",
+  "globalSearch-instructions-operator-team": "`__operator_team__:<display name|short name>` - cåtes d' on tåvlea dné a l' ekipe *<name>*",
+  "operator-org": "organizåcion",
+  "operator-team": "ekipe",
   "operator-status": "estat",
   "globalSearch-instructions-operator-status": "`__operator_status__:<status>` - *<status>* est onk des cayets ki shuvèt:",
   "predicate-archived": "årtchive",

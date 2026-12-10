@@ -1,4 +1,12 @@
 {
+  "globalSearch-instructions-description": "گەڕانەکان دەتوانن کارپێکەر لەخۆ بگرن بۆ وردکردنەوەی گەڕان. کارپێکەرەکان بە نووسینی ناو و نرخی کارپێکەر کە بە دوو خاڵ جیا کراون دیاری دەکرێن. بۆ نموونە، دیاریکردنی کارپێکەری `list:Blocked` گەڕانەکە بەو کارتانە سنووردار دەکات کە لە لیستێک بە ناوی *Blocked* دان. ئەگەر نرخەکە بۆشایی یان نووسەی تایبەتی تێدا بێت دەبێت لە نیشانەی وتەدا بخرێت (وەک `__operator_list__:\"To Review\"`).",
+  "globalSearch-instructions-notes-1": "دەتوانرێت چەندین کارپێکەر دیاری بکرێت.",
+  "globalSearch-instructions-notes-2": "کارپێکەرە هاوشێوەکان بە *OR* پێکەوە دەبەسترێن. کارتە گونجاوەکان لەگەڵ هەر مەرجێک دەگەڕێندرێنەوە.\n`__operator_list__:Available __operator_list__:Blocked` ئەو کارتانە دەگەڕێنێتەوە کە لە هەر لیستێک بە ناوی *Blocked* یان *Available* دان.",
+  "globalSearch-instructions-notes-3": "کارپێکەرە جیاوازەکان بە *AND* پێکەوە دەبەسترێن. تەنها ئەو کارتانە دەگەڕێندرێنەوە کە لەگەڵ هەموو کارپێکەرە جیاوازەکان دەگونجێن. `__operator_list__:Available __operator_label__:red` تەنها کارتانی لیستی *Available* بە ناونیشانی *red* دەگەڕێنێتەوە.",
+  "globalSearch-instructions-operator-org": "`__operator_org__:<display name|short name>` - کارتانی سەر بە تەختەیەک کە بۆ ڕێکخراوی *<name>* دیاری کراوە",
+  "globalSearch-instructions-operator-team": "`__operator_team__:<display name|short name>` - کارتانی سەر بە تەختەیەک کە بۆ تیمی *<name>* دیاری کراوە",
+  "operator-org": "ڕێکخراو",
+  "operator-team": "تیم",
   "operator-status": "دۆخ",
   "globalSearch-instructions-operator-status": "`__operator_status__:<status>` - کە *<status>* یەکێکە لەمانە:",
   "predicate-archived": "ئەرشیفکراو",

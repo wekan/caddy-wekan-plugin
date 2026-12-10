@@ -1,4 +1,12 @@
 {
+  "globalSearch-instructions-description": "खोज में परिणाम सीमित करने के लिए ऑपरेटर शामिल किए जा सकते हैं। ऑपरेटर का नाम और मान कोलन से अलग करके लिखे जाते हैं। उदाहरण के लिए `list:Blocked` खोज को *Blocked* नाम की सूची के कार्डों तक सीमित कर देगा। यदि मान में रिक्त स्थान या विशेष वर्ण हों तो उसे उद्धरण चिह्नों में लिखना होगा (जैसे `__operator_list__:\"To Review\"`).",
+  "globalSearch-instructions-notes-1": "एक से अधिक ऑपरेटर दिए जा सकते हैं।",
+  "globalSearch-instructions-notes-2": "समान ऑपरेटर आपस में *OR* किए जाते हैं।  जो कार्ड किसी भी शर्त से मेल खाते हैं वे लौटाए जाते हैं।\n`__operator_list__:Available __operator_list__:Blocked` उन कार्डों को लौटाएगा जो *Blocked* या *Available* नाम की किसी भी सूची में हैं।",
+  "globalSearch-instructions-notes-3": "भिन्न ऑपरेटर आपस में *AND* किए जाते हैं।  केवल वे कार्ड लौटाए जाते हैं जो सभी भिन्न ऑपरेटरों से मेल खाते हैं।  `__operator_list__:Available __operator_label__:red` केवल *Available* सूची के उन कार्डों को लौटाता है जिन पर *red* लेबल है।",
+  "globalSearch-instructions-operator-org": "`__operator_org__:<प्रदर्शित नाम|संक्षिप्त नाम>` - उन बोर्डों के कार्ड जो किसी संगठन को सौंपे गए हैं",
+  "globalSearch-instructions-operator-team": "`__operator_team__:<प्रदर्शित नाम|संक्षिप्त नाम>` - उन बोर्डों के कार्ड जो किसी टीम को सौंपे गए हैं",
+  "operator-org": "संगठन",
+  "operator-team": "टीम",
   "operator-status": "स्थिति",
   "globalSearch-instructions-operator-status": "`__operator_status__:<स्थिति>` - जहाँ *<स्थिति>* इनमें से एक है:",
   "predicate-archived": "संग्रहित",

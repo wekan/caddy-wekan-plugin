@@ -1,4 +1,12 @@
 {
+  "globalSearch-instructions-description": "لټونونه د لټون د کره کولو لپاره عملګرونه لرلی شي. عملګر د عملګر نوم او ارزښت په ليکلو ټاکل کېږي چې په دونقطو بېل وي. د بېلګې په توګه، د عملګر `list:Blocked` ټاکنه به لټون هغو کارتونو ته محدود کړي چې د *Blocked* په نوم لړليک کې وي. که ارزښت تشې يا ځانګړي توري ولري، بايد د نقل نښانو ترمنځ راشي (لکه `__operator_list__:\"To Review\"`).",
+  "globalSearch-instructions-notes-1": "ډېر عملګرونه ټاکل کېدای شي.",
+  "globalSearch-instructions-notes-2": "ورته عملګرونه په *OR* سره يوځای کېږي. هغه کارتونه بېرته راځي چې له هر شرط سره سمون ولري.\n`__operator_list__:Available __operator_list__:Blocked` به هغه کارتونه راوړي چې د *Blocked* يا *Available* په نوم هر لړليک کې وي.",
+  "globalSearch-instructions-notes-3": "بېلابېل عملګرونه په *AND* سره يوځای کېږي. يوازې هغه کارتونه بېرته راځي چې له ټولو بېلابېلو عملګرو سره سمون ولري. `__operator_list__:Available __operator_label__:red` يوازې د *Available* لړليک هغه کارتونه راوړي چې *red* نښان لري.",
+  "globalSearch-instructions-operator-org": "`__operator_org__:<display name|short name>` - هغه کارتونه چې په سازمان *<name>* پورې ټاکلې تختې سره تړاو لري",
+  "globalSearch-instructions-operator-team": "`__operator_team__:<display name|short name>` - هغه کارتونه چې ډلې *<name>* ته ټاکلې تختې سره تړاو لري",
+  "operator-org": "سازمان",
+  "operator-team": "ډله",
   "operator-status": "حالت",
   "globalSearch-instructions-operator-status": "`__operator_status__:<status>` - چې *<status>* له لاندې څخه يو وي:",
   "predicate-archived": "ارشيفشوی",

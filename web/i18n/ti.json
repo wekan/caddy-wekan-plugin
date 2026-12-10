@@ -1,4 +1,12 @@
 {
+  "globalSearch-instructions-description": "ምድላይ ንምጽራይ ተግበርቲ ክሓዝ ይኽእል። ተግበርቲ ስም ተግባርን ክብርን ብክልተ ነጥቢ ፈሊኻ ብምጽሓፍ ይግለጹ። ንኣብነት፣ `list:Blocked` ዝብል መግለጺ ተግባሪ ነቲ ምድላይ ኣብ *Blocked* ዝተባህለ ዝርዝር ዘለዉ ካርድታት ይድርቶ። እቲ ክብሪ ቦታታት ወይ ፍሉያት ፊደላት እንተሒዙ ኣብ ምልክት ጥቕሲ ክኣቱ ኣለዎ (ንኣብነት `__operator_list__:\"To Review\"`)።",
+  "globalSearch-instructions-notes-1": "ብዙሓት ተግበርቲ ክግለጹ ይኽእሉ።",
+  "globalSearch-instructions-notes-2": "ተመሳሰልቲ ተግበርቲ ብ*OR* ይተሓሓዙ። ምስ ዝኾነ ኩነት ዝሰማምዑ ካርድታት ይምለሱ።\n`__operator_list__:Available __operator_list__:Blocked` ኣብ *Blocked* ወይ *Available* ዝተባህለ ዝኾነ ዝርዝር ዘለዉ ካርድታት ይምልስ።",
+  "globalSearch-instructions-notes-3": "ዝተፈላለዩ ተግበርቲ ብ*AND* ይተሓሓዙ። ምስ ኩሎም ዝተፈላለዩ ተግበርቲ ዝሰማምዑ ካርድታት ጥራይ ይምለሱ። `__operator_list__:Available __operator_label__:red` ኣብ ዝርዝር *Available* ቀይሕ ምልክት ዘለዎም ካርድታት ጥራይ ይምልስ።",
+  "globalSearch-instructions-operator-org": "`__operator_org__:<display name|short name>` - ካርድታት ኣብ ናብ ውድብ *<name>* ዝተመደበት ሰሌዳ",
+  "globalSearch-instructions-operator-team": "`__operator_team__:<display name|short name>` - ካርድታት ኣብ ናብ ጉጅለ *<name>* ዝተመደበት ሰሌዳ",
+  "operator-org": "ውድብ",
+  "operator-team": "ጉጅለ",
   "operator-status": "ኩነታት",
   "globalSearch-instructions-operator-status": "`__operator_status__:<status>` - *<status>* ሓደ ካብዞም ዝስዕቡ እዩ፦",
   "predicate-archived": "ተመዝጊቡ",

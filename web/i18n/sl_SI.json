@@ -1,4 +1,12 @@
 {
+  "globalSearch-instructions-description": "Iskanje lahko vključuje operatorje za natančnejše rezultate. Operator določite tako, da njegovo ime in vrednost ločite z dvopičjem. Na primer, `list:Blocked` omeji iskanje na kartice na seznamu z imenom *Blocked*. Če vrednost vsebuje presledke ali posebne znake, jo morate obdati z narekovaji (npr. `__operator_list__:\"To Review\"`).",
+  "globalSearch-instructions-notes-1": "Določite lahko več operatorjev.",
+  "globalSearch-instructions-notes-2": "Enaki operatorji so povezani z logičnim *ALI*. Vrnjene so kartice, ki izpolnjujejo katerega koli od pogojev.\n`__operator_list__:Available __operator_list__:Blocked` vrne kartice na katerem koli seznamu z imenom *Blocked* ali *Available*.",
+  "globalSearch-instructions-notes-3": "Različni operatorji so povezani z logičnim *IN*. Vrnjene so samo kartice, ki izpolnjujejo vse različne operatorje. `__operator_list__:Available __operator_label__:red` vrne samo kartice na seznamu *Available* z oznako *red*.",
+  "globalSearch-instructions-operator-org": "`__operator_org__:<display name|short name>` – kartice na tabli, dodeljeni organizaciji *<name>*",
+  "globalSearch-instructions-operator-team": "`__operator_team__:<display name|short name>` – kartice na tabli, dodeljeni ekipi *<name>*",
+  "operator-org": "organizacija",
+  "operator-team": "ekipa",
   "operator-status": "stanje",
   "globalSearch-instructions-operator-status": "`__operator_status__:<status>` – *<status>* je eden od naslednjih:",
   "predicate-archived": "arhivirano",

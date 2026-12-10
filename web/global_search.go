@@ -50,6 +50,11 @@ func (s *Server) globalSearch(w http.ResponseWriter, r *http.Request, u *User) {
 				}
 			}
 		}
+		boards, err = s.globalSearchBoardsByGroup(ctx, boards, query)
+		if err != nil {
+			http.Error(w, "Search unavailable", http.StatusInternalServerError)
+			return
+		}
 		archives := make(map[string]globalSearchArchive)
 		cards, err := s.globalSearchCards(ctx, u, boards, archives, query, skip, pageSize+1)
 		if err != nil {
@@ -205,6 +210,7 @@ func globalSearchInstructions(lang string) []string {
 	}
 	expand := strings.NewReplacer(replacements...)
 	instructions := []string{
+		expand.Replace(tr(lang, msg("globalSearch-instructions-description"))),
 		"`" + tr(lang, "operator-title") + `:"Alpha Card"` + "`",
 		"`" + tr(lang, "operator-description") + `:"Alpha Card"` + "`",
 		"`" + tr(lang, "operator-checklist-text") + `:"Release review"` + "`",
@@ -213,14 +219,17 @@ func globalSearchInstructions(lang string) []string {
 	}
 	for _, key := range []string{
 		msg("globalSearch-instructions-operator-board"), msg("globalSearch-instructions-operator-list"),
-		msg("globalSearch-instructions-operator-swimlane"), msg("globalSearch-instructions-operator-status"),
+		msg("globalSearch-instructions-operator-swimlane"), msg("globalSearch-instructions-operator-org"),
+		msg("globalSearch-instructions-operator-team"), msg("globalSearch-instructions-operator-status"),
 		msg("globalSearch-instructions-status-archived"), msg("globalSearch-instructions-status-all"),
 		msg("globalSearch-instructions-status-ended"), msg("globalSearch-instructions-status-public"),
 		msg("globalSearch-instructions-status-private"), msg("globalSearch-instructions-operator-has"), msg("globalSearch-instructions-operator-comment"), msg("globalSearch-instructions-operator-label"),
 		msg("globalSearch-instructions-operator-hash"), msg("globalSearch-instructions-operator-user"),
 		msg("globalSearch-instructions-operator-at"), msg("globalSearch-instructions-operator-member"),
 		msg("globalSearch-instructions-operator-assignee"), msg("globalSearch-instructions-operator-creator"), msg("globalSearch-instructions-operator-limit"), msg("globalSearch-instructions-operator-sort"), msg("globalSearch-instructions-operator-number"), msg("globalSearch-instructions-operator-due"), msg("globalSearch-instructions-operator-created"),
-		msg("globalSearch-instructions-operator-modified"), msg("globalSearch-instructions-notes-3-2"),
+		msg("globalSearch-instructions-operator-modified"),
+		msg("globalSearch-instructions-notes-1"), msg("globalSearch-instructions-notes-2"),
+		msg("globalSearch-instructions-notes-3"), msg("globalSearch-instructions-notes-3-2"),
 		msg("globalSearch-instructions-notes-4"), msg("globalSearch-instructions-notes-5"),
 	} {
 		instructions = append(instructions, expand.Replace(tr(lang, key)))

@@ -1,4 +1,12 @@
 {
+  "globalSearch-instructions-description": "Go nyaka go ka akaretša didiriši go kaonafatša patlo. Didiriši di laetšwa ka go ngwala leina la sediriši le boleng di arogantšwe ka khutlonngwe. Mohlala, tlhaloso ya sediriši ya `list:Blocked` e tla lekanyetša patlo go dikarata tše di lego lenaneong le le bitšwago *Blocked*. Ge boleng bo na le dikgoba goba ditlhaka tše di kgethegilego bo swanetše go tsenywa ka gare ga maswao a ditsopolwa (mohl. `__operator_list__:\"To Review\"`).",
+  "globalSearch-instructions-notes-1": "Didiriši tše dintši di ka laetšwa.",
+  "globalSearch-instructions-notes-2": "Didiriši tše di swanago di kopanywa ka *OR*. Dikarata tše di swanago le seemo sefe goba sefe di tla bušwa.\n`__operator_list__:Available __operator_list__:Blocked` e tla buša dikarata tše di lego lenaneong lefe goba lefe le le bitšwago *Blocked* goba *Available*.",
+  "globalSearch-instructions-notes-3": "Didiriši tše di fapanego di kopanywa ka *AND*. Go bušwa feela dikarata tše di swanago le didiriši ka moka tše di fapanego. `__operator_list__:Available __operator_label__:red` e buša feela dikarata lenaneong la *Available* tše di nago le leibole ye *red*.",
+  "globalSearch-instructions-operator-org": "`__operator_org__:<display name|short name>` - dikarata tša boto ye e abetšwego mokgatlo wa *<name>*",
+  "globalSearch-instructions-operator-team": "`__operator_team__:<display name|short name>` - dikarata tša boto ye e abetšwego sehlopha sa *<name>*",
+  "operator-org": "mokgatlo",
+  "operator-team": "sehlopha",
   "operator-status": "boemo",
   "globalSearch-instructions-operator-status": "`__operator_status__:<status>` - moo *<status>* e lego e tee ya tše di latelago:",
   "predicate-archived": "polokelong",

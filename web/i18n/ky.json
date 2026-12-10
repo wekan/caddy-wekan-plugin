@@ -1,4 +1,12 @@
 {
+  "globalSearch-instructions-description": "Издөөнү тактоо үчүн операторлорду кошууга болот. Оператор оператордун аталышы менен маанисин кош чекит аркылуу бөлүп жазуу менен көрсөтүлөт. Мисалы, `list:Blocked` оператору издөөнү *Blocked* аттуу тизмедеги карточкалар менен чектейт. Мааниде боштуктар же атайын белгилер болсо, аны тырмакчага алуу керек (мисалы `__operator_list__:\"To Review\"`).",
+  "globalSearch-instructions-notes-1": "Бир нече операторду көрсөтүүгө болот.",
+  "globalSearch-instructions-notes-2": "Окшош операторлор *OR* менен бириктирилет. Шарттардын бирине дал келген карточкалар кайтарылат.\n`__operator_list__:Available __operator_list__:Blocked` *Blocked* же *Available* аттуу каалаган тизмедеги карточкаларды кайтарат.",
+  "globalSearch-instructions-notes-3": "Ар башка операторлор *AND* менен бириктирилет. Ар башка операторлордун баарына дал келген карточкалар гана кайтарылат. `__operator_list__:Available __operator_label__:red` *Available* тизмесиндеги *red* белгиси бар карточкаларды гана кайтарат.",
+  "globalSearch-instructions-operator-org": "`__operator_org__:<display name|short name>` - *<name>* уюмуна дайындалган тактадагы карточкалар",
+  "globalSearch-instructions-operator-team": "`__operator_team__:<display name|short name>` - *<name>* командасына дайындалган тактадагы карточкалар",
+  "operator-org": "уюм",
+  "operator-team": "команда",
   "operator-status": "абал",
   "globalSearch-instructions-operator-status": "`__operator_status__:<status>` - мында *<status>* төмөнкүлөрдүн бири:",
   "predicate-archived": "архивделген",

@@ -1,4 +1,12 @@
 {
+  "globalSearch-instructions-description": "Leit getur innihaldið virkja til að þrengja niðurstöður. Virkjar eru tilgreindir með heiti virkjans og gildi aðskildum með tvípunkti. Til dæmis takmarkar `list:Blocked` leitina við spjöld á lista sem heitir *Blocked*. Ef gildið inniheldur bil eða sértákn verður að setja það innan gæsalappa (t.d. `__operator_list__:\"To Review\"`).",
+  "globalSearch-instructions-notes-1": "Hægt er að tilgreina marga virkja.",
+  "globalSearch-instructions-notes-2": "Svipaðir virkjar eru tengdir með *OR*. Spjöld sem uppfylla eitthvert skilyrðanna birtast.\n`__operator_list__:Available __operator_list__:Blocked` skilar spjöldum á einhverjum lista sem heitir *Blocked* eða *Available*.",
+  "globalSearch-instructions-notes-3": "Ólíkir virkjar eru tengdir með *AND*. Aðeins spjöld sem uppfylla alla ólíku virkjana birtast. `__operator_list__:Available __operator_label__:red` skilar aðeins spjöldum á listanum *Available* með *rauðu* merki.",
+  "globalSearch-instructions-operator-org": "`__operator_org__:<display name|short name>` - spjöld á töflu sem tilheyrir stofnuninni *<name>*",
+  "globalSearch-instructions-operator-team": "`__operator_team__:<display name|short name>` - spjöld á töflu sem tilheyrir teyminu *<name>*",
+  "operator-org": "stofnun",
+  "operator-team": "teymi",
   "operator-status": "staða",
   "globalSearch-instructions-operator-status": "`__operator_status__:<status>` - þar sem *<status>* er eitt af eftirfarandi:",
   "predicate-archived": "í safni",

@@ -1,4 +1,12 @@
 {
+  "globalSearch-instructions-description": "Awọn wiwa le pẹlu awọn oniṣẹ lati tunse wiwa naa.  Awọn oniṣẹ ti wa ni pato nipa kikọ orukọ oniṣẹ ati iye ti o yapa nipasẹ oluṣafihan.  Fun apẹẹrẹ, sipesifikesonu oniṣẹ ti `list:Blocked` yoo fi opin si wiwa si awọn kaadi ti o wa ninu atokọ ti a npè ni *Ti dina*.  Ti iye naa ba ni awọn alafo tabi awọn ohun kikọ pataki o gbọdọ wa ni paamọ ni awọn ami asọye (fun apẹẹrẹ `__operator_list__:\"To Review\"`).",
+  "globalSearch-instructions-notes-1": "Awọn oniṣẹ lọpọlọpọ le wa ni pato.",
+  "globalSearch-instructions-notes-2": "Awọn oniṣẹ ti o jọra jẹ * OR * ed papọ.  Awọn kaadi ti o baramu eyikeyi ninu awọn ipo ni yoo da pada.\n`__operator_list__:Available __operator_list__:Blocked` yoo da awọn kaadi ti o wa ninu eyikeyi akojọ ti a npè ni *Ti dina mọ* tabi *Wa*.",
+  "globalSearch-instructions-notes-3": "Awọn oniṣẹ iyatọ jẹ * AND * ed papọ.  Awọn kaadi nikan ti o baamu gbogbo awọn oniṣẹ ti o yatọ ni a pada.  `__operator_list__:Available __operator_label__:red` awọn kaadi nikan pada wa ninu atokọ * Wa * pẹlu aami * pupa * kan.",
+  "globalSearch-instructions-operator-org": "`__operator_org__:<display name|short name>` - ​​awọn kaadi ti o jẹ ti igbimọ ti a yàn si agbari *<name>*",
+  "globalSearch-instructions-operator-team": "`__operator_team__:<display name|short name>` - ​​awọn kaadi ti o jẹ ti igbimọ ti a yàn si ẹgbẹ *<name>*",
+  "operator-org": "ajọ",
+  "operator-team": "egbe",
   "operator-status": "ipo",
   "globalSearch-instructions-operator-status": "`__operator_status__:<status>` - ​​nibiti *<status>* jẹ ọkan ninu awọn atẹle:",
   "predicate-archived": "gbepamo",

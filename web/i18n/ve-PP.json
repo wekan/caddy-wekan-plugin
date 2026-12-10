@@ -1,4 +1,12 @@
 {
+  "globalSearch-instructions-description": "Ecindas voib kävutada operatoroid, miše röunatada ecindad. Operatoran nimi da znamoičend kirjutadas erigoittud \":\"-znamal. Ozutesikš operator `lugetiž:Blocked` ecib vaiše kartoid lugetišespäi nimenke *Blocked*. Ku znamoičendas om keskustoid libo eriližid simvoloid, pane se velgznamoihe (ozutesikš `__operator_list__:\"Kodvi\"`).",
+  "globalSearch-instructions-notes-1": "Voib märita äi operatoroid.",
+  "globalSearch-instructions-notes-2": "Ühtejiččed operatorad ühtenzoitadas *LIBO*-kodvindanke. Näguba kartad, miččil om hot' üks neciš kodvindiš.\n`__operator_list__:Joudai __operator_list__:Seižutadud` ozutab kartoid lugetišiš *Joudai* libo *Seižutadud*.",
+  "globalSearch-instructions-notes-3": "Erazvuiččed operatorad ühtenzoitadas *DA*-kodvindanke. Näguba vaiše kartad, miččil oma kaik neced kodvindad. `__operator_list__:Joudai __operator_label__:rusked` ozutab vaiše kartoid lugetišes *Joudai* *rusked*-znamanke.",
+  "globalSearch-instructions-operator-org": "`__operator_org__:<display name|short name>` - kartad laudal, kudamb om märitud sebrale *<name>*",
+  "globalSearch-instructions-operator-team": "`__operator_team__:<display name|short name>` - kartad laudal, kudamb om märitud joukule *<name>*",
+  "operator-org": "inhlangano",
+  "operator-team": "jouk",
   "operator-status": "olo",
   "globalSearch-instructions-operator-status": "`__operator_status__:<status>` - *<status>* om üks neciš:",
   "predicate-archived": "arhivas",

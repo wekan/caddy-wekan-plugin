@@ -1,4 +1,12 @@
 {
+  "globalSearch-instructions-description": "Sykopdrachten kinne operators befetsje om it sykjen te ferfine.  Operators wurde oantsjutte troch it skriuwen fan de operator namme en wearde skieden troch in kolon.  Bygelyks, in operatorspesifikaasje fan `list:Blocked` soe it sykjen beheine ta kaarten dy't opnommen binne yn in list mei de namme *Blokkearre*.  As de wearde spaasjes of spesjale tekens befettet, moat it tusken oanhalingstekens ynsletten wurde (bygelyks `__operator_list__:\"To Review\"`).",
+  "globalSearch-instructions-notes-1": "Meardere operators kinne wurde oantsjutte.",
+  "globalSearch-instructions-notes-2": "Soartgelikense operators wurde *OR* tegearre.  Kaarten dy't oerienkomme mei ien fan 'e betingsten wurde weromjûn.\n`__operator_list__:Available __operator_list__:Blocked` soe kaarten weromjaan dy't opnommen binne yn elke list mei de namme *Blokkearre* of *Beskikber*.",
+  "globalSearch-instructions-notes-3": "Ferskillende operators wurde * EN * tegearre.  Allinnich kaarten dy't oerienkomme mei alle ferskillende operators wurde weromjûn.  `__operator_list__:Available __operator_label__:red` jout allinnich kaarten yn de list * Beskikber * mei in * read * label.",
+  "globalSearch-instructions-operator-org": "`__operator_org__:<display name|short name>` - ​​kaarten dy't hearre by in boerd tawiisd oan organisaasje *<name>*",
+  "globalSearch-instructions-operator-team": "`__operator_team__:<display name|short name>` - ​​kaarten dy't hearre ta in boerd tawiisd oan team *<name>*",
+  "operator-org": "organisaasje",
+  "operator-team": "ploech",
   "operator-status": "tastân",
   "globalSearch-instructions-operator-status": "`__operator_status__:<status>` - ​​wêrby *<status>* ien fan 'e folgjende is:",
   "predicate-archived": "argivearre",

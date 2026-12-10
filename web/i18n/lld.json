@@ -1,4 +1,12 @@
 {
+  "globalSearch-instructions-description": "La crides possa avëi operadëures per la fé plu fina.  I operadëures vën scric cun l inom dl operadëur y l valëur separei da doi ponc.  Per ejëmpl, l operadëur `list:Blocked` limitea la crida ala ciartes te na lista cun l inom *Blocked*.  Sce l valëur à spazi o caraters spezieles, muessel vester danter virgulëtes (p.ej. `__operator_list__:\"To Review\"`).",
+  "globalSearch-instructions-notes-1": "L ie meso specifiché deplù operadours.",
+  "globalSearch-instructions-notes-2": "I operadëures dl medem tip vën cumbinei cun *OR*.  Vën mustredes la ciartes che va bën cun una dla cundizions.\n`__operator_list__:Available __operator_list__:Blocked` dà la ciartes te uni lista cun l inom *Blocked* o *Available*.",
+  "globalSearch-instructions-notes-3": "I operadëures desferënc vën cumbinei cun *AND*.  Vën mustredes mé la ciartes che va bën cun duc i operadëures desferënc.  `__operator_list__:Available __operator_label__:red` dà mé la ciartes tla lista *Available* cun na eticheta *red*.",
+  "globalSearch-instructions-operator-org": "`__operator_org__:<display name|short name>` - ciartes appartenenti a una tofl assegnata all'organisazion *<name>*",
+  "globalSearch-instructions-operator-team": "`__operator_team__:<display name|short name>` - ciartes appartenenti a una tofl assegnata al team *<name>*",
+  "operator-org": "organisazion",
+  "operator-team": "grupa",
   "operator-status": "stato",
   "globalSearch-instructions-operator-status": "`__operator_status__:<status>` - dove *<status>* ie uno di seguenti:",
   "predicate-archived": "archivà",

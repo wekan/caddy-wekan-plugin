@@ -1,4 +1,12 @@
 {
+  "globalSearch-instructions-description": "खोजलाई परिष्कृत गर्न अपरेटरहरू समावेश गर्न सकिन्छ। अपरेटरको नाम र मानलाई कोलोनले छुट्याएर लेखिन्छ। उदाहरणका लागि `list:Blocked` ले *Blocked* नामको सूचीमा भएका कार्डमा खोज सीमित गर्छ। मानमा खाली ठाउँ वा विशेष वर्ण भए उद्धरण चिन्हभित्र राख्नुपर्छ (जस्तै `__operator_list__:\"To Review\"`)।",
+  "globalSearch-instructions-notes-1": "धेरै अपरेटर तोक्न सकिन्छ।",
+  "globalSearch-instructions-notes-2": "उस्तै अपरेटरहरू *OR* द्वारा जोडिन्छन्। कुनै पनि सर्त मिल्ने कार्ड फर्काइन्छन्।\n`__operator_list__:Available __operator_list__:Blocked` ले *Blocked* वा *Available* नामका कुनै सूचीमा भएका कार्ड फर्काउँछ।",
+  "globalSearch-instructions-notes-3": "फरक अपरेटरहरू *AND* द्वारा जोडिन्छन्। सबै फरक अपरेटर मिल्ने कार्ड मात्र फर्काइन्छन्। `__operator_list__:Available __operator_label__:red` ले *Available* सूचीमा *red* लेबल भएका कार्ड मात्र फर्काउँछ।",
+  "globalSearch-instructions-operator-org": "`__operator_org__:<display name|short name>` - संस्था *<name>* लाई तोकिएको बोर्डका कार्डहरू",
+  "globalSearch-instructions-operator-team": "`__operator_team__:<display name|short name>` - टोली *<name>* लाई तोकिएको बोर्डका कार्डहरू",
+  "operator-org": "संस्था",
+  "operator-team": "टोली",
   "operator-status": "स्थिति",
   "globalSearch-instructions-operator-status": "`__operator_status__:<status>` - जहाँ *<status>* निम्नमध्ये एक हो:",
   "predicate-archived": "अभिलेखित",

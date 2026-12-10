@@ -1,4 +1,12 @@
 {
+  "globalSearch-instructions-description": "Koyiyoogaa loo'issanaw koyiyoogee oottiyaabata oykkana danddayees. Oottiyaabati oottiyaabaa sunttaanne wagaa (:) malaatan shaakkidi xaafiyoogan erissettoosona. Leemisuwas, `list:Blocked` giya oottiyaabay *Blocked* giya sunttay de'iya mazgabaa giddon de'iya kaardiyaatussi xalla koyees. Wagay mela bessaa woykko dumma malaatata oykkikko, qofaa malaatatu giddon wottettana koshshees (leemisuwas `__operator_list__:\"To Review\"`).",
+  "globalSearch-instructions-notes-1": "Daro oottiyaabati erissettana danddayoosona.",
+  "globalSearch-instructions-notes-2": "Issi mala oottiyaabati *WOYKKO* gididi gaittettoosona. Hanotatuppe issuwaara gaittiya kaardiyaati simmettoosona.\n`__operator_list__:Available __operator_list__:Blocked` *Blocked* woykko *Available* giya sunttay de'iya ay mazgabaa giddon de'iya kaardiyaata simmissees.",
+  "globalSearch-instructions-notes-3": "Dumma dumma oottiyaabati *QASSI* gididi gaittettoosona. Dumma oottiyaabata ubbaara gaittiya kaardiyaati xalla simmettoosona. `__operator_list__:Available __operator_label__:red` *zo'o* malaatay de'iya *Available* mazgabaa giddon de'iya kaardiyaata xalla simmissees.",
+  "globalSearch-instructions-operator-org": "`__operator_org__:<display name|short name>` - *<name>* dirijjitiyaas imettida bookkiyaa kaardiyaata",
+  "globalSearch-instructions-operator-team": "`__operator_team__:<display name|short name>` - *<name>* kifiliyaas imettida bookkiyaa kaardiyaata",
+  "operator-org": "dirijjitiyaa",
+  "operator-team": "kifiliyaa",
   "operator-status": "hanotaa",
   "globalSearch-instructions-operator-status": "`__operator_status__:<status>` - *<status>* hayssatuppe issuwaa:",
   "predicate-archived": "naagettida",

@@ -1,4 +1,12 @@
 {
+  "globalSearch-instructions-description": "Szëkanié mòże miec òperatorë, żebë ùdokładnic wënik. Òperatorë pòdôwô sã przez wpisanié miona òperatora i wôrtnotë òddzélonëch dwùkrópkã. Na przëmiôr `list:Blocked` ògrańczi szëkanié do kôrtów w lësce z mionã *Blocked*. Jeżlë wôrtnota mô spacëje abò specjalné znaczi, mùszi bëc w cëdzësłowach (np. `__operator_list__:\"To Review\"`).",
+  "globalSearch-instructions-notes-1": "Mòżna pòdac wiele òperatorów.",
+  "globalSearch-instructions-notes-2": "Òperatorë tegò samégò ôrtu są sparłãczoné przez *OR*. Zwrócóné òstaną kôrtë pasowné do chòc jednegò warënkù.\n`__operator_list__:Available __operator_list__:Blocked` zwrócy kôrtë z dowòlny lëstë z mionã *Blocked* abò *Available*.",
+  "globalSearch-instructions-notes-3": "Òperatorë różnëch ôrtów są sparłãczoné przez *AND*. Zwrócóné òstaną blós kôrtë pasowné do wszëtczich różnëch òperatorów. `__operator_list__:Available __operator_label__:red` zwrôcô blós kôrtë z lëstë *Available* z etichetą *red*.",
+  "globalSearch-instructions-operator-org": "`__operator_org__:<display name|short name>` - kôrtë nôleżącé do tôflë przëpisóny do òrganizacëji *<name>*",
+  "globalSearch-instructions-operator-team": "`__operator_team__:<display name|short name>` - kôrtë nôleżącé do tôflë przëpisóny do karna *<name>*",
+  "operator-org": "organizacëjô",
+  "operator-team": "karno",
   "operator-status": "stón",
   "globalSearch-instructions-operator-status": "`__operator_status__:<status>` — gdze *<status>* je jedną z nôslédnëch wôrtnotów:",
   "predicate-archived": "zarchiwizowóné",

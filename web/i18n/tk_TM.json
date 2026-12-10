@@ -1,4 +1,12 @@
 {
+  "globalSearch-instructions-description": "Gözlegler, gözlegi takyklamak üçin operatorlary öz içine alyp biler.  Operatorlar operatoryň adyny we sütün bilen bölünen bahany ýazmak arkaly kesgitlenilýär.  Mysal üçin, `list:Blocked` operatory spesifikasiýasy, gözleg * Blokirlenen * atly sanawdaky kartalar bilen çäklener.  Bahada boşluklar ýa-da ýörite nyşanlar bar bolsa, sitata belliklerinde bolmaly (meselem `__operator_list__:\"To Review\"`).",
+  "globalSearch-instructions-notes-1": "Birnäçe operator kesgitlenip bilner.",
+  "globalSearch-instructions-notes-2": "Şuňa meňzeş operatorlar bilelikde * OR * ed.  Islendik şertlere laýyk gelýän kartoçkalar yzyna gaýtarylar.\n`__operator_list__:Available __operator_list__:Blocked` * Bloklanan * ýa-da * Elýeterli * atly islendik sanawdaky kartlary yzyna gaýtaryp bererdi.",
+  "globalSearch-instructions-notes-3": "Dürli operatorlar bilelikde * we * bilelikde ýazylýar.  Diňe dürli operatorlaryň hemmesine gabat gelýän kartoçkalar yzyna gaýtarylýar.  `__operator_list__:Available __operator_label__:red` sanawdaky diňe kartoçkalary görkezýär * Elýeterli * gyzyl * belligi bar.",
+  "globalSearch-instructions-operator-org": "`__operator_org__:<display name|short name>` - gurama berlen tagtanyň kartoçkalary * <name> ​​*",
+  "globalSearch-instructions-operator-team": "`__operator_team__:<display name|short name>` - topara berlen tagtanyň kartoçkalary * <name> ​​*",
+  "operator-org": "gurama",
+  "operator-team": "topary",
   "operator-status": "ýagdaýy",
   "globalSearch-instructions-operator-status": "`__operator_status__:<status>` - nirede * <status> ​​* aşakdakylardan biridir:",
   "predicate-archived": "arhiwlenen",

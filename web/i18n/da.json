@@ -1,4 +1,12 @@
 {
+  "globalSearch-instructions-description": "Søgninger kan indeholde operatorer for at forfine søgningen. Operatorer angives ved at skrive operatorens navn og værdi adskilt af et kolon. For eksempel vil operatorangivelsen `list:Blocked` begrænse søgningen til kort, der ligger i en liste med navnet *Blocked*. Hvis værdien indeholder mellemrum eller specialtegn, skal den omsluttes af anførselstegn (f.eks. `__operator_list__:\"To Review\"`).",
+  "globalSearch-instructions-notes-1": "Der kan angives flere operatorer.",
+  "globalSearch-instructions-notes-2": "Ens operatorer kombineres med *ELLER*. Kort, der matcher en hvilken som helst af betingelserne, returneres.\n`__operator_list__:Available __operator_list__:Blocked` returnerer kort i enhver liste med navnet *Blocked* eller *Available*.",
+  "globalSearch-instructions-notes-3": "Forskellige operatorer kombineres med *OG*. Kun kort, der matcher alle de forskellige operatorer, returneres. `__operator_list__:Available __operator_label__:red` returnerer kun kort i listen *Available* med en *rød* etiket.",
+  "globalSearch-instructions-operator-org": "`__operator_org__:<display name|short name>` - kort, der hører til en tavle tilknyttet organisationen *<name>*",
+  "globalSearch-instructions-operator-team": "`__operator_team__:<display name|short name>` - kort, der hører til en tavle tilknyttet teamet *<name>*",
+  "operator-org": "organisation",
+  "operator-team": "hold",
   "operator-status": "tilstand",
   "globalSearch-instructions-operator-status": "`__operator_status__:<status>` - hvor *<status>* er en af følgende:",
   "predicate-archived": "arkiveret",

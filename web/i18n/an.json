@@ -1,4 +1,12 @@
 {
+  "globalSearch-instructions-description": "Se pueden usar operadores ta refinar la búsqueda. Os operadores se especifican escribiendo el nombre d'o operador y su valor separado por dos puntos. Por ejemplo, especificar `lista:Bloqueada` limitaría la búsqueda a tarchetas que conengan una lista llamada *Bloqueada*. Si el valor contiene espacios o caracteres especiales, debe escribirse entre comillas (por ejemplo: `__operator_list__:\"To Review\"`).",
+  "globalSearch-instructions-notes-1": "Se pueden especificar multiples operadors.",
+  "globalSearch-instructions-notes-2": "Múltiples condiciones de operadores parecidos se tratan internamente con el operador lógico OR. Es decir, la búsqueda devolverá as tarchetas que coincidan con alguna de as condiciones:\n`__operator_list__:Disponible __operator_list__:Bloqueada` devolverá tarchetas contenidas en cualquier lista nombrada *Bloqueada* o *Disponible*.",
+  "globalSearch-instructions-notes-3": "Múltiples condiciones de operadores distintos se tratan internamente con el operador lógico AND. Es decir, la búsqueda devolverá as tarchetas que coincidan con TODAS as condiciones:\n`__operator_list__:Disponible __operator_label__:rojo` devuelve sólo as tarchetas en la lista *Disponible* con una etiqueta *roja*.",
+  "globalSearch-instructions-operator-org": "`__operator_org__:<display name|short name>` - tarchetas pertenecientes a un tablero asignado a la organización *<name>*",
+  "globalSearch-instructions-operator-team": "`__operator_team__:<display name|short name>` - as tarchetas pertenecientes t'o tablero asignadas t'o equipo *<name>*",
+  "operator-org": "organización",
+  "operator-team": "equipo",
   "operator-status": "estado",
   "globalSearch-instructions-operator-status": "`__operator_status__:<status>` - donde *<status>* puet ser uno de os siguientes:",
   "predicate-archived": "archivado",

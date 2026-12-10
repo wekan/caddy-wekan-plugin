@@ -1,4 +1,12 @@
 {
+  "globalSearch-instructions-description": "Pytanja móža operatory wobsahować, zo bychu pytanje wudokładnili. Operatory so podawaja, hdyž so mjeno operatora a hódnota, dźělenej z dwudypkom, napisatej. Na přikład podaće operatora `list:Blocked` by pytanje na karty wobmjezowało, kotrež su w lisćinje z mjenom *Blocked*. Jeli hódnota mjezery abo wosebite znamješka wobsahuje, dyrbi do pazorkow zasadźena być (na př. `__operator_list__:\"To Review\"`).",
+  "globalSearch-instructions-notes-1": "Hodźa so wjacore operatory podać.",
+  "globalSearch-instructions-notes-2": "Podobne operatory so z *OR* zwjazuja. Wróćeja so karty, kotrež někajkemu z wuměnjenjow wotpowěduja.\n`__operator_list__:Available __operator_list__:Blocked` by karty wróćiło, kotrež su w někajkej lisćinje z mjenom *Blocked* abo *Available*.",
+  "globalSearch-instructions-notes-3": "Rozdźělne operatory so z *AND* zwjazuja. Wróćeja so jenož karty, kotrež wšěm rozdźělnym operatoram wotpowěduja. `__operator_list__:Available __operator_label__:red` wróći jenož karty w lisćinje *Available* z *čerwjenej* etiketu.",
+  "globalSearch-instructions-operator-org": "`__operator_org__:<display name|short name>` - karty, kotrež słušeja k tafli, přidźělenej organizaciji *<name>*",
+  "globalSearch-instructions-operator-team": "`__operator_team__:<display name|short name>` - karty, kotrež słušeja k tafli, přidźělenej teamej *<name>*",
+  "operator-org": "organizacija",
+  "operator-team": "skupina",
   "operator-status": "staw",
   "globalSearch-instructions-operator-status": "`__operator_status__:<status>` - kde *<status>* je jedno z názledujících:",
   "predicate-archived": "archiwowany",

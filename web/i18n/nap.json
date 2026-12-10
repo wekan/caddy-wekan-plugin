@@ -1,4 +1,12 @@
 {
+  "globalSearch-instructions-description": "Pe affinare 'e ricerche si possono includere d''e operatori. Chiste vanno specificati indicandone 'o nomme e 'o valore separati dai due punti. Ad esempio, specificare `list:Blocked` limita 'a ricerca ê carte contenute int' 'a lista denominata *Blocked*. Se 'o valore d' 'o criterio contiene spazie o caratteri speciali, va racchiuso tra virgolette (es.: `__operator_list__:\"Da Controllare\"`)",
+  "globalSearch-instructions-notes-1": "È pussìbbile specificare cchiù operatori.",
+  "globalSearch-instructions-notes-2": "Valori diversi d' 'o stesso criterio 'e ricerca vengono combinati tramite *OR*. Vengono quindi selezionate tutte 'e carte che soddisfano almeno uno d''e criteri. `__operator_list__:Available __operator_list__:Blocked` selezionerà 'e carte contenute 'n qualsiasi lista chiamata *Blocked* o *Available*.",
+  "globalSearch-instructions-notes-3": "Cchiù criteri 'e ricerca so combinati cu l'operatore *AND*. Vengono selezionate sulo 'e carte che soddisfano tutte 'e operatori. `__operator_list__:Available __operator_label__:red` sceglie sulo 'e carte int' 'a lista *Available* che hanno na etichetta *red*.",
+  "globalSearch-instructions-operator-org": "`__operator_org__:<display name|short name>` - carte 'e na tavula assegnata a ll'urganizzazione *<name>*",
+  "globalSearch-instructions-operator-team": "`__operator_team__:<display name|short name>` - carte 'e na tavula assegnata ô team *<name>*",
+  "operator-org": "urganizzazione",
+  "operator-team": "squadra",
   "operator-status": "stato",
   "globalSearch-instructions-operator-status": "`__operator_status__:<status>` - addó *<status>* è uno 'e chiste:",
   "predicate-archived": "archiviato",

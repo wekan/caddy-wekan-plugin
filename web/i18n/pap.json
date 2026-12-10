@@ -1,4 +1,12 @@
 {
+  "globalSearch-instructions-description": "Se pueden usar operadores pa refinar e búskeda. E operadores se espesifican escribiendo e nòmber di e operador i su balor separado pa dos puntos. Pa ehemplo, espesificar `lista:Blokeada` limitaría e búskeda na karchinan ku conengan un lista yamada *Blokeada*. Si e balor contiene espasios òf caracteres espesiales, mester escribirse entre comiyas (pa ehemplo: `__operator_list__:\"To Rebiew\"`).",
+  "globalSearch-instructions-notes-1": "Se pueden espesificar múltiples operadores.",
+  "globalSearch-instructions-notes-2": "Múltiples condishonnan di operadores paresidos se tratan internamente ku e operador lógico OR. Ta desir, e búskeda debolberá e karchinan ku coinsidan ku alguna di e condishonnan:\n`__operator_list__:Disponible __operator_list__:Blokeada` debolberá karchinan contenidas den cualkier lista nombrada *Blokeada* òf *Disponible*.",
+  "globalSearch-instructions-notes-3": "Múltiples condishonnan di operadores distintos se tratan internamente ku e operador lógico AND. Ta desir, e búskeda debolberá e karchinan ku coinsidan ku Tur e condishonnan:\n`__operator_list__:Disponible __operator_label__:roho` debuelbe solamente e karchinan den e lista *Disponible* ku un etikèt *roha*.",
+  "globalSearch-instructions-operator-org": "`__operator_org__:<display name|short name>` - karchinan pertenesientes na un tabla asignado na e organisashon *<name>*",
+  "globalSearch-instructions-operator-team": "`__operator_team__:<display name|short name>` - e karchinan pertenesientes na e tabla asignadas na e tim *<name>*",
+  "operator-org": "organisashon",
+  "operator-team": "tim",
   "operator-status": "estado",
   "globalSearch-instructions-operator-status": "`__operator_status__:<status>` - donde *<status>* por ser uno di e siguientes:",
   "predicate-archived": "archibado",

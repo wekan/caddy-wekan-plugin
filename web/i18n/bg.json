@@ -1,4 +1,12 @@
 {
+  "globalSearch-instructions-description": "Търсенията могат да включват оператори за уточняване на резултатите. Операторите се задават чрез името на оператора и стойност, разделени с двоеточие. Например `list:Blocked` ограничава търсенето до карти в списък с име *Blocked*. Ако стойността съдържа интервали или специални знаци, тя трябва да е оградена с кавички (напр. `__operator_list__:\"За преглед\"`).",
+  "globalSearch-instructions-notes-1": "Може да се зададат няколко оператора.",
+  "globalSearch-instructions-notes-2": "Еднаквите оператори се комбинират с логическо *ИЛИ*. Връщат се картите, които отговарят на поне едно от условията.\n`__operator_list__:Available __operator_list__:Blocked` връща карти от всеки списък с име *Blocked* или *Available*.",
+  "globalSearch-instructions-notes-3": "Различните оператори се комбинират с логическо *И*. Връщат се само картите, които отговарят на всички различни оператори. `__operator_list__:Available __operator_label__:red` връща само карти в списъка *Available* с *червен* етикет.",
+  "globalSearch-instructions-operator-org": "`__operator_org__:<показвано име|кратко име>` - карти в табло, принадлежащо на организацията *<име>*",
+  "globalSearch-instructions-operator-team": "`__operator_team__:<показвано име|кратко име>` - карти в табло, принадлежащо на екипа *<име>*",
+  "operator-org": "организация",
+  "operator-team": "тим",
   "operator-status": "състояние",
   "globalSearch-instructions-operator-status": "`__operator_status__:<статус>` - където *<статус>* е една от следните стойности:",
   "predicate-archived": "архивиран",

@@ -1,4 +1,12 @@
 {
+  "globalSearch-instructions-description": "Uphendlo lungabandakanya abaqhubi ukucokisa uphendlo.  Abasebenzisi bachazwa ngokubhala igama lomsebenzisi kunye nexabiso elahlulwe yikholoni.  Umzekelo, iinkcukacha zomsebenzisi we- `list:Blocked` zinganciphisa uphendlo lwamakhadi aqulethwe kuluhlu olubizwa ngokuba *Ivaliwe*.  Ukuba ixabiso liqulathe izithuba okanye oonobumba abakhethekileyo kufuneka lifakwe kumanqaku okucaphula (umz. `__operator_list__:\"To Review\"`).",
+  "globalSearch-instructions-notes-1": "Abasebenzisi abaninzi banokuchazwa.",
+  "globalSearch-instructions-notes-2": "Abasebenzisi abafanayo bafakwe *OKANYE* kunye.  Amakhadi ahambelana nayo nayiphi na imiqathango aya kubuyiselwa.\n`__operator_list__:Available __operator_list__:Blocked` angabuyisela amakhadi aqulethwe kulo naluphi na uluhlu olunegama elithi *Ovaliweyo* okanye *Iyafumaneka*.",
+  "globalSearch-instructions-notes-3": "Abasebenzisi abohlukeneyo ba *AND*ed kunye.  Kuphela ngamakhadi afana nabo bonke abasebenzi abahlukeneyo abuyiselwayo.  `__operator_list__:Available __operator_label__:red` ubuyisela amakhadi kuphela kuluhlu *Iyafumaneka* enombhalo *obomvu*.",
+  "globalSearch-instructions-operator-org": "`__operator_org__:<display name|short name>` - ​​amakhadi ebhodi eyabelwe umbutho *<name>*",
+  "globalSearch-instructions-operator-team": "`__operator_team__:<display name|short name>` - ​​amakhadi ebhodi eyabelwe iqela *<name>*",
+  "operator-org": "umbutho",
+  "operator-team": "iqela",
   "operator-status": "ubume",
   "globalSearch-instructions-operator-status": "`__operator_status__:<status>` - ​​apho *<status>* yenye yezi zilandelayo:",
   "predicate-archived": "igcinwe",
