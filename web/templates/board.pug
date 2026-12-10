@@ -1999,7 +1999,7 @@
                               each cl in $c.MinicardChecklists
                                 .minicard-checklist(data-checklist="{{.ID}}")
                                   .checklist-header
-                                    if $.CanEdit
+                                    if and $.CanEdit (ne $c.Type "cardType-linkedCard")
                                       button.materialCheckBox.multi-selection-checkbox.js-structural-selection.is-hidden(type="button", role="checkbox", aria-checked="false", aria-label="{{.Title}}", data-kind="checklist", data-id="{{.ID}}")
                                     //- #1591: the same fold as in the opened card.
                                     a.fa.checklist-collapse.js-collapse-checklist(href="#", role="button", tabindex="0", data-checklist="{{.ID}}", data-collapsed="{{if .Collapsed}}true{{end}}", aria-expanded="{{if .Collapsed}}false{{else}}true{{end}}", class="{{if .Collapsed}}fa-caret-right{{else}}fa-caret-down{{end}}", title="{{if .Collapsed}}{{t $.L `expand-checklist`}}{{else}}{{t $.L `collapse-checklist`}}{{end}}")
@@ -2013,7 +2013,7 @@
                                     .minicard-checklist-items.js-checklist-items
                                       each it in .Items
                                         .minicard-checklist-item.js-checklist-item(data-item="{{.ID}}", class="{{if .IsFinished}}is-checked{{end}}")
-                                          if $.CanEdit
+                                          if and $.CanEdit (ne $c.Type "cardType-linkedCard")
                                             button.materialCheckBox.multi-selection-checkbox.js-structural-selection.is-hidden(type="button", role="checkbox", aria-checked="false", aria-label="{{.Title}}", data-kind="item", data-id="{{.ID}}")
                                           .materialCheckBox(class="{{if .IsFinished}}is-checked{{end}}")
                                           span.item-title {{.Title}}

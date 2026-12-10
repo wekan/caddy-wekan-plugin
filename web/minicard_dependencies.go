@@ -138,11 +138,6 @@ type minicardSourceSettings struct {
 	dateFormat, parentMode                                                                                                      string
 }
 
-func (show minicardSourceSettings) hasSourceFields() bool {
-	show.dateFormat = ""
-	return show != (minicardSourceSettings{})
-}
-
 func (s *Server) annotateMinicardSources(ctx context.Context, board *Board, viewer *User, cards []*Card, show minicardSourceSettings) {
 	linkedIDs := bson.A{}
 	for _, card := range cards {
@@ -278,6 +273,7 @@ func (s *Server) annotateMinicardSources(ctx context.Context, board *Board, view
 			key := minicardCardSource{BoardID: input.board.ID, CardID: laneID}
 			laneSources[key] = append(laneSources[key], card)
 		}
+		card.minicardChecklistSource = sourceID
 		if show.subtasks {
 			subtaskParents[sourceID] = append(subtaskParents[sourceID], card)
 		}

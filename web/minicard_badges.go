@@ -2,6 +2,7 @@ package web
 
 import (
 	"context"
+	"slices"
 	"strings"
 	"time"
 	"unicode/utf8"
@@ -128,9 +129,7 @@ func (s *Server) annotateMinicards(ctx context.Context, b *Board, viewer *User, 
 			show.parentMode = mode
 		}
 	}
-	if show.hasSourceFields() {
-		s.annotateMinicardSources(ctx, b, viewer, all, show)
-	}
+	s.annotateMinicardSources(ctx, b, viewer, all, show)
 	if show.creator || show.assignedBy || show.requestedBy {
 		for _, card := range all {
 			if card.minicardCreatorID != "" {
@@ -232,7 +231,13 @@ func (s *Server) annotateMinicards(ctx context.Context, b *Board, viewer *User, 
 		}
 	}
 	showCount := boardFlag(board, "allowsChecklistCountBadgeOnMinicard", false)
-	checklists := s.minicardChecklists(ctx, cardIDs, showCount, checklistDateFormat)
+	checklistIDs := make(bson.A, 0, len(all))
+	for _, card := range all {
+		if card.minicardChecklistSource != "" {
+			checklistIDs = append(checklistIDs, card.minicardChecklistSource)
+		}
+	}
+	checklists := s.minicardChecklists(ctx, checklistIDs, showCount, checklistDateFormat)
 	var risk map[string][]minicardRiskReason
 	var forecasts map[string]cardForecast
 	now := time.Now()
@@ -253,8 +258,9 @@ func (s *Server) annotateMinicards(ctx context.Context, b *Board, viewer *User, 
 			for k := range lanes[i].Lists[j].Cards {
 				c := &lanes[i].Lists[j].Cards[k]
 				c.MinicardChecklistTitle = showChecklistTitle
-				c.MinicardChecklists = checklists[c.ID].shown
-				c.MinicardChecklistCount = checklists[c.ID].count
+				checklist := checklists[c.minicardChecklistSource]
+				c.MinicardChecklists = slices.Clone(checklist.shown)
+				c.MinicardChecklistCount = checklist.count
 				if showLists || (allowIndividualList && c.minicardListRequested) {
 					c.MinicardListName = lanes[i].Lists[j].Title
 				}

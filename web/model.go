@@ -524,6 +524,7 @@ type Card struct {
 	// MinicardIssueType is the work item type's badge on the minicard,
 	// unless the board turned it off (allowsIssueTypeOnMinicard).
 	MinicardIssueType       *issueBadge        `bson:"-" json:"-"`
+	minicardChecklistSource string             `bson:"-" json:"-"`
 	minicardCommentSource   minicardCardSource `bson:"-" json:"-"`
 	MinicardParentPath      string             `bson:"-" json:"-"`
 	MinicardParentPrefix    bool               `bson:"-" json:"-"`
