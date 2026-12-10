@@ -1,4 +1,7 @@
 {
+  "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - જે કાર્ડનો ક્રમાંક *<number>* છે તે કાર્ડ",
+  "operator-description": "વર્ણન",
+  "operator-number": "ક્રમાંક",
   "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - ​​ઉલ્લેખિત *<title>* સાથે મેળ ખાતા બોર્ડમાં કાર્ડ્સ",
   "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - ​​ઉલ્લેખિત *<title>* સાથે મેળ ખાતી સૂચિમાં કાર્ડ્સ",
   "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - ​​ઉલ્લેખિત *<title>* સાથે મેળ ખાતા સ્વિમલેનમાં કાર્ડ્સ",

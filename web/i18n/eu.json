@@ -1,4 +1,7 @@
 {
+  "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - txartel-zenbakia *<number>* duten txartelak",
+  "operator-description": "deskripzioa",
+  "operator-number": "zenbakia",
   "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - zehaztutako *<title>* izenburuarekin bat datozen arbeletako txartelak",
   "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - fitxes a les llistes que coincideixen amb el *<title>* especificat",
   "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - fitxes en carrils que coincideixen amb el *<title>* especificat",

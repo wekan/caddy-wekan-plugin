@@ -1,4 +1,7 @@
 {
+  "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - kaararka lambarkooda kaarku yahay *<number>*",
+  "operator-description": "sharraxaad",
+  "operator-number": "tiro",
   "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - kaararka ku jira sabuuradaha la waafaqa *<title>* la cayimay",
   "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - kaararka ku jira liisaska la waafaqa *<title>* la cayimay",
   "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - kaararka ku jira waddooyinka la waafaqa *<title>* la cayimay",

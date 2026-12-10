@@ -1,4 +1,7 @@
 {
+  "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - كارتا نومۇرى *<number>* بولغان كارتىلار",
+  "operator-description": "چۈشەندۈرۈش",
+  "operator-number": "نومۇر",
   "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - كۆرسىتىلگەن * <title> ​​* ماس كېلىدىغان تاختايدىكى كارتا.",
   "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - تىزىملىكتىكى كارتىلار كۆرسىتىلگەن * <title> ​​*",
   "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - سۇ ئۈزۈش كۆلچىكىدە كۆرسىتىلگەن * <title> ​​*",

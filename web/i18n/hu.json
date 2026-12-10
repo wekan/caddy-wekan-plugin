@@ -1,4 +1,7 @@
 {
+  "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - kártyák, amelyek kártyaszáma *<number>*",
+  "operator-description": "leírás",
+  "operator-number": "szám",
   "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - a megadott *<title>* címre illeszkedő táblákban lévő kártyák",
   "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - a megadott *<title>* címre illeszkedő listákban lévő kártyák",
   "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - a megadott *<title>* címre illeszkedő úszósávokban lévő kártyák",

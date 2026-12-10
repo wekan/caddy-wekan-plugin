@@ -1,4 +1,7 @@
 {
+  "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - ቍጽሪ ካርደን *<number>* ዝኾነ ወረቀት ካርዳት",
+  "operator-description": "ዋስፎ",
+  "operator-number": "ቍጽሪ",
   "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - ወረቀት ካርዳት ኣብ ምስ *<title>* ዝሰማምዓ ምዱዳት",
   "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - ወረቀት ካርዳት ኣብ ምስ *<title>* ዝሰማምዑ ዝርዝራት",
   "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - ወረቀት ካርዳት ኣብ ምስ *<title>* ዝሰማምዑ መገድታት",

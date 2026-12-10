@@ -1,4 +1,7 @@
 {
+  "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - nā kāleka wahoke kāleka numapela he *<number>*",
+  "operator-description": "wehewehe",
+  "operator-number": "numapela",
   "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - nā kāleka i nā papa makakinaka ka kapekipieka *<title>*",
   "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - nā kāleka i nā papa inoa makakinaka ka kapekipieka *<title>*",
   "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - nā kāleka i naā ala ʻauʻau makakinaka ka kapekipieka *<title>*",

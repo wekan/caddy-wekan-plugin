@@ -1,4 +1,7 @@
 {
+  "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - քարտեր, որոնց քարտի համարը *<number>* է",
+  "operator-description": "նկարագրությունը",
+  "operator-number": "համար",
   "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - ​​քարտեր տախտակների մեջ, որոնք համապատասխանում են նշված *<title>*",
   "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - ​​քարտեր ցուցակներում, որոնք համապատասխանում են նշված *<title>*",
   "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - ​​քարտեր լողավազաններում, որոնք համապատասխանում են նշված *<title>*",

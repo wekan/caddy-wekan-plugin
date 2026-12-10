@@ -1,4 +1,7 @@
 {
+  "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - ngaahi kaati ʻoku ko hono fika kaati ko e *<number>*",
+  "operator-description": "fakamatala",
+  "operator-number": "fika",
   "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - ngaahi kaati ʻi he ngaahi papa ʻoku fehoanaki mo e *<title>* kuo fakahā",
   "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - ngaahi kaati ʻi he ngaahi lisi ʻoku fehoanaki mo e *<title>* kuo fakahā",
   "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - ngaahi kaati ʻi he ngaahi hala ʻoku fehoanaki mo e *<title>* kuo fakahā",

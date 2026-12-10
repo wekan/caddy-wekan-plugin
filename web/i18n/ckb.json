@@ -1,4 +1,7 @@
 {
+  "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - ئەو کارتانەی ژمارەی کارتەکەیان *<number>*ە",
+  "operator-description": "وەسف",
+  "operator-number": "ژمارە",
   "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - کارتانی ناو تەختەکانی گونجاو لەگەڵ *<title>*ی دیاریکراو",
   "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - کارتانی ناو لیستەکانی گونجاو لەگەڵ *<title>*ی دیاریکراو",
   "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - کارتانی ناو ڕێڕەوەکانی گونجاو لەگەڵ *<title>*ی دیاریکراو",

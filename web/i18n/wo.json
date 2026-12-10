@@ -1,4 +1,7 @@
 {
+  "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - karta yi nimero bi di *<number>*",
+  "operator-description": "tektalu doxalin",
+  "operator-number": "nimero",
   "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - karta yi ci tablo yi dëppoo ak *<title>* bi ñu wax",
   "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - karta yi ci limu yi dëppoo ak *<title>* bi ñu wax",
   "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - karta yi nekk ci yoon yi dëppoo ak *<title>* bi ñu wax",

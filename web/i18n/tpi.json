@@ -1,4 +1,7 @@
 {
+  "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - ol kat i gat namba *<number>*",
+  "operator-description": "Toksave",
+  "operator-number": "namba",
   "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - ol kat insait long ol bot i gat nem i wankain long *<title>* yu makim",
   "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - ol kat insait long ol lis i gat nem i wankain long *<title>* yu makim",
   "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - ol kat insait long ol rot bilong kat i gat nem i wankain long *<title>* yu makim",

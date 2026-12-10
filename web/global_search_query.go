@@ -19,6 +19,8 @@ var globalSearchOperators = [...]struct{ name, key string }{
 	{"due", msg("operator-due")},
 	{"created", msg("operator-created")},
 	{"modified", msg("operator-modified")},
+	{"description", msg("operator-description")},
+	{"number", msg("operator-number")},
 }
 
 var globalSearchPlaces = [...]struct{ name, key, collection, field string }{
@@ -73,12 +75,7 @@ func parseGlobalSearch(query, lang string, now time.Time) globalSearchQuery {
 					if !strings.EqualFold(op, name) && !strings.EqualFold(op, tr(lang, operator.key)) {
 						continue
 					}
-					var filter bson.M
-					if name == "title" {
-						filter = bson.M{"title": bson.Regex{Pattern: queryText(regexp.QuoteMeta(value)), Options: "i"}}
-					} else {
-						filter = globalSearchDate(name, value, lang, now)
-					}
+					filter := globalSearchCardFilter(name, value, lang, now)
 					if filter != nil {
 						groups[i] = append(groups[i], filter)
 						token = ""
@@ -114,6 +111,22 @@ func parseGlobalSearch(query, lang string, now time.Time) globalSearchQuery {
 		parsed.text = query
 	}
 	return parsed
+}
+
+func globalSearchCardFilter(name, value, lang string, now time.Time) bson.M {
+	switch name {
+	case "title", "description":
+		return bson.M{name: bson.Regex{Pattern: queryText(regexp.QuoteMeta(value)), Options: "i"}}
+	case "number":
+		if strings.IndexFunc(value, func(r rune) bool { return r < '0' || r > '9' }) == -1 {
+			if number, err := strconv.ParseInt(value, 10, 64); err == nil && number > 0 {
+				return bson.M{"cardNumber": number}
+			}
+		}
+		return nil
+	default:
+		return globalSearchDate(name, value, lang, now)
+	}
 }
 
 func globalSearchDate(field, value, lang string, now time.Time) bson.M {

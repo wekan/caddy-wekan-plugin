@@ -1,4 +1,7 @@
 {
+  "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - កាតដែលមានលេខកាត *<number>*",
+  "operator-description": "ការពិពណ៌នា",
+  "operator-number": "លេខ",
   "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - ​​សន្លឹកបៀក្នុងក្តារដែលត្រូវនឹង *<title>*",
   "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - ​​កាតក្នុងបញ្ជីដែលត្រូវនឹង *<title>* ដែលបានបញ្ជាក់",
   "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - ​​សន្លឹកបៀក្នុងហែលទឹកដែលត្រូវនឹង *<title>*",

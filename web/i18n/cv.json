@@ -1,4 +1,7 @@
 {
+  "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - карточка хисепӗ *<number>* пулнӑ карточкӑсем",
+  "operator-description": "ӑнлантару",
+  "operator-number": "хисеп",
   "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - палӑртнӑ *<title>* ятпа килӗшекен хӑмасенчи карточкӑсем",
   "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - палӑртнӑ *<title>* ятпа килӗшекен списоксенчи карточкӑсем",
   "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - палӑртнӑ *<title>* ятпа килӗшекен ҫулсенчи карточкӑсем",

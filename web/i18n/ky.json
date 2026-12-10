@@ -1,4 +1,7 @@
 {
+  "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - карточка номери *<number>* болгон карточкалар",
+  "operator-description": "сүрөттөмө",
+  "operator-number": "сан",
   "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - көрсөтүлгөн *<title>* менен дал келген такталардагы карточкалар",
   "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - көрсөтүлгөн *<title>* менен дал келген тизмелердеги карточкалар",
   "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - көрсөтүлгөн *<title>* менен дал келген жолдордогу карточкалар",

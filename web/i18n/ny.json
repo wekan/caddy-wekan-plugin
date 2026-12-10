@@ -1,4 +1,7 @@
 {
+  "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - makhadi omwe nambala yake ya khadi ndi *<number>*",
+  "operator-description": "mafotokozedwe",
+  "operator-number": "nambala",
   "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - makhadi a m'mabodi ofanana ndi *<title>* yomwe yalembedwa",
   "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - makhadi a m'mindandanda yofanana ndi *<title>* yomwe yalembedwa",
   "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - makhadi a m'mizere yosambira yofanana ndi *<title>* yomwe yalembedwa",

@@ -1,4 +1,7 @@
 {
+  "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - kort hvis kortnummer er *<number>*",
+  "operator-description": "beskrivelse",
+  "operator-number": "nummer",
   "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - kort i tavler, der matcher den angivne *<title>*",
   "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - kort i lister, der matcher den angivne *<title>*",
   "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - kort i svømmebaner, der matcher den angivne *<title>*",

@@ -1,4 +1,7 @@
 {
+  "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - kaardiiwwan lakkoofsi kaardii isaanii *<number>* ta’e",
+  "operator-description": "ibsa",
+  "operator-number": "lakkoofsa",
   "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - kaardiiwwan gabateewwan *<title>* ibsameen walsiman keessa jiran",
   "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - kaardiiwwan tarreewwan *<title>* ibsameen walsiman keessa jiran",
   "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - kaardiiwwan karaalee *<title>* ibsameen walsiman keessa jiran",

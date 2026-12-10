@@ -1,4 +1,7 @@
 {
+  "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - kuatia'i ipapapy ha'éva *<number>*",
+  "operator-description": "ñemombe'u",
+  "operator-number": "papapy",
   "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - kuatia'i umi peteĩcha ojoajúva *<title>* oje'éva rehe",
   "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - kuatia'i umi ysaja ojoajúva *<title>* oje'éva rehe",
   "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - kuatia'i umi tape ojoajúva *<title>* oje'éva rehe",

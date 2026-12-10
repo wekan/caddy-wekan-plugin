@@ -1,4 +1,7 @@
 {
+  "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - cardiau a'u rhif cerdyn yn *<number>*",
+  "operator-description": "disgrifiad",
+  "operator-number": "rhif",
   "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - ​​cardiau mewn byrddau sy'n cyfateb i'r *<title>* a nodir",
   "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - ​​cardiau mewn rhestrau sy'n cyfateb i'r *<title>* a nodir",
   "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - ​​cardiau mewn lonydd nofio yn cyfateb i'r *<title>**",

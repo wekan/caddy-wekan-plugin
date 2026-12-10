@@ -1,4 +1,7 @@
 {
+  "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - karta raqami *<number>* bo'lgan kartalar",
+  "operator-description": "tavsifi",
+  "operator-number": "raqam",
   "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - ​​belgilangan *<title>* ga mos keladigan platalardagi kartalar",
   "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - ​​belgilangan *<title>* ga mos keladigan roʻyxatlardagi kartalar",
   "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - ​​belgilangan *<title>* ga mos keladigan suzish yo'laklarida kartalar",

@@ -1,4 +1,7 @@
 {
+  "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - যেসব কার্ডের কার্ড নম্বর *<number>*",
+  "operator-description": "বিবরণ",
+  "operator-number": "সংখ্যা",
   "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - নির্দিষ্ট *<title>*-এর সঙ্গে মেলা বোর্ডের কার্ড",
   "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - নির্দিষ্ট *<title>*-এর সঙ্গে মেলা তালিকার কার্ড",
   "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - নির্দিষ্ট *<title>*-এর সঙ্গে মেলা সাঁতারপথের কার্ড",

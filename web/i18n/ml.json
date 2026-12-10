@@ -1,4 +1,7 @@
 {
+  "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - കാർഡ് നമ്പർ *<number>* ആയ കാർഡുകൾ",
+  "operator-description": "വിവരണം",
+  "operator-number": "സംഖ്യ",
   "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - നൽകിയ *<title>*-മായി പൊരുത്തപ്പെടുന്ന ബോർഡുകളിലെ കാർഡുകൾ",
   "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - നൽകിയ *<title>*-മായി പൊരുത്തപ്പെടുന്ന പട്ടികകളിലെ കാർഡുകൾ",
   "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - നൽകിയ *<title>*-മായി പൊരുത്തപ്പെടുന്ന സ്വിംലെയിനുകളിലെ കാർഡുകൾ",

@@ -1,4 +1,7 @@
 {
+  "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - dikarete tseo nomoro ya karete e leng *<number>*",
+  "operator-description": "tlhaloso",
+  "operator-number": "nomoro",
   "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - dikarete dibotong tse tshwanang le *<title>*",
   "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - dikarete mananeng a tshwanang le *<title>*",
   "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - dikarete ditseleng tse tshwanang le *<title>*",

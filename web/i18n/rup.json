@@ -1,4 +1,7 @@
 {
+  "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - carduri al cãror numãr este *<number>*",
+  "operator-description": "discriiri",
+  "operator-number": "numir",
   "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - cãrtsã tu tabelili tsi corespundu la *<title>* specificat",
   "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - cãrtsã tu listili tsi corespundu la *<title>* specificat",
   "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - cãrtsã tu culoarili tsi corespundu la *<title>* specificat",

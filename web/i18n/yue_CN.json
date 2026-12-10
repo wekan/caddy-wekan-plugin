@@ -1,4 +1,7 @@
 {
+  "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - 卡片編號為 *<number>* 的卡片",
+  "operator-description": "描述",
+  "operator-number": "編號",
   "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - 板中與指定 *<title>* 相符的卡",
   "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - 清單中與指定 *<title>* 相符的卡",
   "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - 泳道中與指定 *<title>* 相符的卡",

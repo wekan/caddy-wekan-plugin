@@ -1,4 +1,7 @@
 {
+  "globalSearch-instructions-operator-number": "`__operator_number__:<number>` — карточка номеры *<number>* булган карточкалар",
+  "operator-description": "тасвирлама",
+  "operator-number": "номер",
   "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - исеме күрсәтелгән *<title>* белән туры килгән такталардагы карточкалар",
   "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - исеме күрсәтелгән *<title>* белән туры килгән исемлекләрдәге карточкалар",
   "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - исеме күрсәтелгән *<title>* белән туры килгән юлаклардагы карточкалар",

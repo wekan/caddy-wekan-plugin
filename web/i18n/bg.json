@@ -1,4 +1,7 @@
 {
+  "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - карти, чийто номер е *<number>*",
+  "operator-description": "описание",
+  "operator-number": "номер",
   "globalSearch-instructions-operator-board": "`__operator_board__:<заглавие>` - карти в табла, съответстващи на зададеното *<заглавие>*",
   "globalSearch-instructions-operator-list": "`__operator_list__:<заглавие>` - карти в списъци, съответстващи на зададеното *<заглавие>*",
   "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<заглавие>` - карти в коридори, съответстващи на посоченото *<заглавие>*",

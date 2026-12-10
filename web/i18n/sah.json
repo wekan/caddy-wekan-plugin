@@ -1,4 +1,7 @@
 {
+  "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - карточка нүөмэрэ *<number>* буолар карточкалар",
+  "operator-description": "ойуулааһын",
+  "operator-number": "нүөмэр",
   "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - ыйыллыбыт *<title>* сөп түбэһэр дуоскалар карточкалара",
   "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - ыйыллыбыт *<title>* сөп түбэһэр испииһэктэр карточкалара",
   "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - ыйыллыбыт *<title>* сөп түбэһэр суоллар карточкалара",

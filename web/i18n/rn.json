@@ -1,4 +1,7 @@
 {
+  "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - amakarata afise inomero y'ikarata *<number>*",
+  "operator-description": "insiguro",
+  "operator-number": "igitigiri",
   "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - amakarata yo ku bicapo bifise *<title>* yatanzwe",
   "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - amakarata yo mu ntonde zifise *<title>* yatanzwe",
   "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - amakarata yo mu mirongo ifise *<title>* yatanzwe",

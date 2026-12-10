@@ -1,4 +1,7 @@
 {
+  "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - 'echletHommey mI' *<number>*",
+  "operator-description": "Del",
+  "operator-number": "mI'",
   "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - *<title>* pong ghajbogh raSmey 'echletHommey",
   "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - *<title>* pong ghajbogh tetlhmey 'echletHommey",
   "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - *<title>* pong ghajbogh Hemey 'echletHommey",

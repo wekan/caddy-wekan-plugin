@@ -1,4 +1,7 @@
 {
+  "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - ओ कार्ड जकर कार्ड संख्या *<number>* अछि",
+  "operator-description": "विवरण",
+  "operator-number": "संख्या",
   "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - निर्दिष्ट *<title>* सँ मिलैत बोर्डक कार्ड",
   "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - निर्दिष्ट *<title>* सँ मिलैत सूचीक कार्ड",
   "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - निर्दिष्ट *<title>* सँ मिलैत स्विमलेनक कार्ड",

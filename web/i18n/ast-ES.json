@@ -1,4 +1,7 @@
 {
+  "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - tarxetes col númberu de tarxeta *<number>*",
+  "operator-description": "descripción",
+  "operator-number": "númberu",
   "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - tarxetes en tableros que coincidan col *<title>* indicáu",
   "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - fitxes a les llistes que coincideixen amb el *<title>* especificat",
   "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - fitxes en carrils que coincideixen amb el *<title>* especificat",

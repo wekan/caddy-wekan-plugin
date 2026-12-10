@@ -1,4 +1,7 @@
 {
+  "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - وہ کارڈز جن کا کارڈ نمبر *<number>* ہے",
+  "operator-description": "تفصیل",
+  "operator-number": "نمبر",
   "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - ان بورڈز کے کارڈز جو بتائے گئے *<title>* سے مطابقت رکھتے ہیں",
   "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - ان فہرستوں کے کارڈز جو بتائے گئے *<title>* سے مطابقت رکھتی ہیں",
   "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - ان سویم لینوں کے کارڈز جو بتائے گئے *<title>* سے مطابقت رکھتی ہیں",

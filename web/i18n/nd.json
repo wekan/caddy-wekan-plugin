@@ -1,4 +1,7 @@
 {
+  "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - amakhadi anenombolo yekhadi engu-*<number>*",
+  "operator-description": "incazelo",
+  "operator-number": "inombolo",
   "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - amakhadi asemabhodini amadanisa *<title>* esichaziweyo",
   "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - amakhadi asezinhleni ezimadanisa *<title>* esichaziweyo",
   "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - amakhadi asemizileni emadanisa *<title>* esichaziweyo",

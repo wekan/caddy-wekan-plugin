@@ -1,4 +1,7 @@
 {
+  "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - اهي ڪارڊ جن جو ڪارڊ نمبر *<number>* آهي",
+  "operator-description": "وضاحت",
+  "operator-number": "انگ",
   "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - ڄاڻايل *<title>* سان ملندڙ بورڊن جا ڪارڊ",
   "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - ڄاڻايل *<title>* سان ملندڙ فهرستن جا ڪارڊ",
   "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - ڄاڻايل *<title>* سان ملندڙ سوئم لينن جا ڪارڊ",

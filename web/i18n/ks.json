@@ -1,4 +1,7 @@
 {
+  "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - تِم کارڈ یِمن ہُنٛد کارڈ نمبر *<number>* چھُ",
+  "operator-description": "تفصیل",
+  "operator-number": "نمبر",
   "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - مقرر *<title>* سٕتۍ ملن وٲلؠن بورڈن منٛز کارڈ",
   "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - مقرر *<title>* سٕتۍ ملن وٲلؠن فہرستن منٛز کارڈ",
   "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - مقرر *<title>* سٕتۍ ملن وٲلؠن وَتھن منٛز کارڈ",

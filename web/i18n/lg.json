@@ -1,4 +1,7 @@
 {
+  "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - kaadi whose kaadi namba kiri *<number>*",
+  "operator-description": "kunnyonnyola",
+  "operator-number": "namba",
   "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - kaadi mu mbaawo matching specified *<title>*",
   "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - kaadi mu nkalala matching specified *<title>*",
   "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - kaadi mu obukubo matching specified *<title>*",

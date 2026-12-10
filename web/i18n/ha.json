@@ -1,4 +1,7 @@
 {
+  "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - katunan da lambar katinsu take *<number>*",
+  "operator-description": "bayani",
+  "operator-number": "lamba",
   "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - katunan cikin allunan da suka dace da *<title>* da aka bayyana",
   "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - katunan cikin jerin da suka dace da *<title>* da aka bayyana",
   "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - katunan cikin layukan iyo da suka dace da *<title>* da aka bayyana",

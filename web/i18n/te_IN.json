@@ -1,4 +1,7 @@
 {
+  "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - కార్డు సంఖ్య *<number>* ఉన్న కార్డులు",
+  "operator-description": "వివరణ",
+  "operator-number": "సంఖ్య",
   "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - ​​పేర్కొన్న *<title>*కి సరిపోలే బోర్డులలోని కార్డ్‌లు",
   "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - ​​పేర్కొన్న *<title>*కి సరిపోలే జాబితాలలోని కార్డ్‌లు",
   "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - ​​పేర్కొన్న *<title>*కి సరిపోలే స్విమ్‌లేన్‌లలోని కార్డ్‌లు",

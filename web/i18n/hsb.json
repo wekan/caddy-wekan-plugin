@@ -1,4 +1,7 @@
 {
+  "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - karty, jejichž čízlo karty je *<number>*",
+  "operator-description": "wopisanje",
+  "operator-number": "čízlo",
   "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - karty w taflach, kotrež podatemu *<title>* wotpowěduja",
   "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - karty w lisćinach, kotrež podatemu *<title>* wotpowěduja",
   "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - karty w dróhach, kotrež podatemu *<title>* wotpowěduja",

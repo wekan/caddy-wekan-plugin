@@ -1,4 +1,7 @@
 {
+  "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - ཤོག་བྱང་ཨང་གྲངས་ *<number>* ཡིན་པའི་ཤོག་བྱང་།",
+  "operator-description": "འགྲེལ་བཤད།",
+  "operator-number": "གྲངས་ཀ",
   "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - གསལ་བཀོད་ *<title>* དང་མཐུན་པའི་བྱང་གཞི་ནང་གི་ཤོག་བྱང་།",
   "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - གསལ་བཀོད་ *<title>* དང་མཐུན་པའི་ཐོ་གཞུང་ནང་གི་ཤོག་བྱང་།",
   "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - གསལ་བཀོད་ *<title>* དང་མཐུན་པའི་ཆུ་ལམ་ནང་གི་ཤོག་བྱང་།",

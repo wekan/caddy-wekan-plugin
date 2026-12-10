@@ -1,4 +1,7 @@
 {
+  "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - kartoj kies karta numero estas *<number>*",
+  "operator-description": "priskribo",
+  "operator-number": "nombro",
   "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - kartoj en tabuloj kongruaj kun la indikita *<title>*",
   "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - kartoj en listoj kongruaj kun la indikita *<title>*",
   "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - kartoj en naĝlinioj kongruaj kun la indikita *<title>*",

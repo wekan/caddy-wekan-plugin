@@ -1,4 +1,7 @@
 {
+  "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - karatra manana laharana *<number>*",
+  "operator-description": "famaritana",
+  "operator-number": "isa",
   "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - karatra ao amin'ny solaitra mifanaraka amin'ny *<title>* voafaritra",
   "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - karatra ao amin'ny lisitra mifanaraka amin'ny *<title>* voafaritra",
   "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - karatra ao amin'ny lalana mifanaraka amin'ny *<title>* voafaritra",

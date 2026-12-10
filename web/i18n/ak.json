@@ -1,4 +1,7 @@
 {
+  "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - kaad a ne nɔma yɛ *<number>*",
+  "operator-description": "nkyerɛmu",
+  "operator-number": "nɔma",
   "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - kaads wɔ bɔɔds matching no specified *<title>*",
   "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - kaads wɔ nhyehyɛes matching no specified *<title>*",
   "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - kaads wɔ kwans matching no specified *<title>*",

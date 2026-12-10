@@ -1,4 +1,7 @@
 {
+  "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - kart numarası *<number>* olan kartlar",
+  "operator-description": "tanım",
+  "operator-number": "numara",
   "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - belirtilen *<title>* ile eşleşen panolardaki kartlar",
   "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - belirtilen *<title>* ile eşleşen listelerdeki kartlar",
   "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - belirtilen *<title>* ile eşleşen kulvarlardaki kartlar",

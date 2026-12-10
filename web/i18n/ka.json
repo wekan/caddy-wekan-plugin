@@ -1,4 +1,7 @@
 {
+  "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - ბარათები, რომელთა ნომერია *<number>*",
+  "operator-description": "აღწერა",
+  "operator-number": "ნომერი",
   "globalSearch-instructions-operator-board": "`__operator_board__:<სათაური>` - ბარათები დაფებში, რომლებიც ემთხვევა *<სათაურს>*",
   "globalSearch-instructions-operator-list": "`__operator_list__:<სათაური>` - ბარათები სიებში, რომლებიც ემთხვევა *<სათაურს>*",
   "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<სათაური>` - ბარათები ბილიკებში, რომლებიც ემთხვევა *<სათაურს>*",

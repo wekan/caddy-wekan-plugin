@@ -1,4 +1,7 @@
 {
+  "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - schede che ga el nùmaro de scheda *<number>*",
+  "operator-description": "descrision",
+  "operator-number": "inombolo",
   "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - schede inte quadri che i corisponde al *<title>* indicà",
   "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - schede inte liste che łe corisponde al *<title>* indicà",
   "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - schede inte corsie che łe corisponde al *<title>* indicà",

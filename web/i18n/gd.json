@@ -1,4 +1,7 @@
 {
+  "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - cairtean aig a bheil àireamh na cairt *<number>*",
+  "operator-description": "tuairisgeul",
+  "operator-number": "àireamh",
   "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - cairtean ann am bùird a fhreagras ris an *<title>* shònraichte",
   "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - cairtean ann an liostaichean a fhreagras ris an *<title>* shònraichte",
   "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - cairtean ann an sreathan-snàmh a fhreagras ris an *<title>* shònraichte",

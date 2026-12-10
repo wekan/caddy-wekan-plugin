@@ -1,4 +1,7 @@
 {
+  "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - goarttat maid goartanummir lea *<number>*",
+  "operator-description": "válddahus",
+  "operator-number": "lohku",
   "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - goarttat távvaliin mat heivejit meroštallon *<title>* árvui",
   "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - goarttat listtuin mat heivejit meroštallon *<title>* árvui",
   "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - goarttat bálgáin mat heivejit meroštallon *<title>* árvui",

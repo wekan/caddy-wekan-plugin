@@ -1,4 +1,7 @@
 {
+  "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - картички чиј број е *<number>*",
+  "operator-description": "описао",
+  "operator-number": "број",
   "globalSearch-instructions-operator-board": "`__operator_board__:<title>` — карти на табли што одговараат на зададениот наслов *<title>*",
   "globalSearch-instructions-operator-list": "`__operator_list__:<title>` — карти во списоци што одговараат на зададениот наслов *<title>*",
   "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` — карти во ленти што одговараат на зададениот наслов *<title>*",

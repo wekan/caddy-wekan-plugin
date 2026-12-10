@@ -1,4 +1,7 @@
 {
+  "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - அட்டை எண் *<number>* உள்ள அட்டைகள்",
+  "operator-description": "விவரம்",
+  "operator-number": "எண்",
   "globalSearch-instructions-operator-board": "`__operator_board__:<தலைப்பு>` - குறிப்பிட்ட *<தலைப்பு>* உடன் பொருந்தும் பலகைகளில் உள்ள அட்டைகள்",
   "globalSearch-instructions-operator-list": "`__operator_list__:<தலைப்பு>` - குறிப்பிட்ட *<தலைப்பு>* உடன் பொருந்தும் பட்டியல்களில் உள்ள அட்டைகள்",
   "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<தலைப்பு>` - குறிப்பிட்ட *<தலைப்பு>* உடன் பொருந்தும் நீச்சல்பாதைகளில் உள்ள அட்டைகள்",

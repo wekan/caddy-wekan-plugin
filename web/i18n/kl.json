@@ -1,4 +1,7 @@
 {
+  "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - kortsit normuat *<number>*-iusoq",
+  "operator-description": "nassuiaat",
+  "operator-number": "normu",
   "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - kortsit ilisarnaatini *<title>*-imut naleqquttuniittut",
   "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - kortsit allattorsimaffinni *<title>*-imut naleqquttuniittut",
   "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - kortsit aqqutini *<title>*-imut naleqquttuniittut",

@@ -1,4 +1,7 @@
 {
+  "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - kartennow a'n niver karten yw *<number>*",
+  "operator-description": "deskrifans",
+  "operator-number": "niver",
   "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - kartennow yn estyllennow owth omdhesedha an *<title>* merkys",
   "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - kartennow yn rolyow owth omdhesedha an *<title>* merkys",
   "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - kartennow yn hynsow owth omdhesedha an *<title>* merkys",

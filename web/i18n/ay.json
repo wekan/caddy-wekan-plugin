@@ -1,4 +1,7 @@
 {
+  "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - tarjetanaka whose tarjeta jakhu awa *<number>*",
+  "operator-description": "qhanañchäwi",
+  "operator-number": "jakhu",
   "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - tarjetanaka mana pirqanaka matching the specified *<title>*",
   "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - tarjetanaka mana listanaka matching the specified *<title>*",
   "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - tarjetanaka mana swimlanes matching the specified *<title>*",

@@ -1,4 +1,7 @@
 {
+  "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - 卡片编号是 *<number>* 个卡片",
+  "operator-description": "描述",
+  "operator-number": "编号",
   "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - 看板名字匹配指定个 *<title>* 个卡片",
   "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - 列表名字匹配指定个 *<title>* 个卡片",
   "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - 泳道名字匹配指定个 *<title>* 个卡片",

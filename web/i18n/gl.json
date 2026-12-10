@@ -1,4 +1,7 @@
 {
+  "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - tarxetas cuxo número de tarxeta é *<number>*",
+  "operator-description": "descrición",
+  "operator-number": "número",
   "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - tarxetas en taboleiros que coinciden co *<title>* indicado",
   "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - tarxetas en listas que coinciden co *<title>* indicado",
   "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - tarxetas en carrís que coinciden co *<title>* indicado",

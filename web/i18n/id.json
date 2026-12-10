@@ -1,4 +1,7 @@
 {
+  "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - kartu yang nomor kartunya *<number>*",
+  "operator-description": "huraian",
+  "operator-number": "nomor",
   "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - kartu di papan yang cocok dengan *<title>* yang ditentukan",
   "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - kartu di daftar yang cocok dengan *<title>* yang ditentukan",
   "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - kartu di swimlane yang cocok dengan *<title>* yang ditentukan",

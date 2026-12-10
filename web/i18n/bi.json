@@ -1,4 +1,7 @@
 {
+  "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - ol kad whose kad number i *<number>*",
+  "operator-description": "diskripsen",
+  "operator-number": "namba",
   "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - ol kad insaed long ol bod we oli stret wetem *<title>*",
   "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - ol kad insaed long ol lis we oli stret wetem *<title>*",
   "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - ol kad insaed long ol swimlane we oli stret wetem *<title>*",

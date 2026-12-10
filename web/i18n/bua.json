@@ -1,4 +1,7 @@
 {
+  "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - картын дугаарынь *<number>* байһан картанууд",
+  "operator-description": "тайлбари",
+  "operator-number": "дугаар",
   "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - заагдаһан *<title>*-тай таараха самбарнуудтахи картанууд",
   "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - заагдаһан *<title>*-тай таараха жагсаалтануудтахи картанууд",
   "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - заагдаһан *<title>*-тай таараха мүрнүүдтэхи картанууд",

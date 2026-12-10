@@ -1,4 +1,7 @@
 {
+  "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - कार्ड क्रमांक *<number>* असलेली कार्डे",
+  "operator-description": "वर्णन",
+  "operator-number": "संख्या",
   "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - दिलेल्या *<title>* शी जुळणाऱ्या फलकांतील कार्डे",
   "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - दिलेल्या *<title>* शी जुळणाऱ्या याद्यांतील कार्डे",
   "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - दिलेल्या *<title>* शी जुळणाऱ्या स्विमलेनमधील कार्डे",

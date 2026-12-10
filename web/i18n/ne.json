@@ -1,4 +1,7 @@
 {
+  "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - कार्ड सङ्ख्या *<number>* भएका कार्डहरू",
+  "operator-description": "विवरण",
+  "operator-number": "सङ्ख्या",
   "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - तोकिएको *<title>* सँग मिल्ने बोर्डका कार्डहरू",
   "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - तोकिएको *<title>* सँग मिल्ने सूचीका कार्डहरू",
   "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - तोकिएको *<title>* सँग मिल्ने स्विमलेनका कार्डहरू",

@@ -1,4 +1,7 @@
 {
+  "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - картын дугаар нь *<number>* байгаа картууд",
+  "operator-description": "Тайлбар",
+  "operator-number": "дугаар",
   "globalSearch-instructions-operator-board": "`__operator_board__:<title>` — заасан *<title>* нэртэй самбаруудын картууд",
   "globalSearch-instructions-operator-list": "`__operator_list__:<title>` — заасан *<title>* нэртэй жагсаалтуудын картууд",
   "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` — заасан *<title>* нэртэй ажлын эгнээнүүдийн картууд",

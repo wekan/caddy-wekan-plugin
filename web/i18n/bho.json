@@ -1,4 +1,7 @@
 {
+  "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - जेकर कार्ड संख्या *<number>* बा ओह कार्डन के खोज",
+  "operator-description": "विवरण",
+  "operator-number": "संख्या",
   "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - बतावल *<title>* से मेल खाए वाला बोर्ड के कार्ड",
   "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - बतावल *<title>* से मेल खाए वाला सूची के कार्ड",
   "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - बतावल *<title>* से मेल खाए वाला स्विमलेन के कार्ड",

@@ -1,4 +1,7 @@
 {
+  "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - carti cu lu nùmmaru *<number>*",
+  "operator-description": "discrizzzioni",
+  "operator-number": "numero",
   "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - carti nta li tavuli ca currispùnninu a *<title>*",
   "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - carti nta li listi ca currispùnninu a *<title>*",
   "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - carti nta cursevi ca currispùnninu a *<title>*",

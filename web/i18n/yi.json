@@ -1,4 +1,7 @@
 {
+  "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - קאַרטלעך וועמענס קאַרטל־נומער איז *<number>*",
+  "operator-description": "באַשרייַבונג",
+  "operator-number": "נומער",
   "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - ​​קאַרדס אין באָרדז וואָס ריכטן די ספּעסיפיעד *<title>*",
   "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - ​​קאַרדס אין רשימות וואָס ריכטן זיך צו די ספּעסיפיעד *<title>*",
   "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - ​​קאַרדס אין סווימליין וואָס ריכטן די ספּעסיפיעד *<title>*",

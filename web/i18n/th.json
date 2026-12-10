@@ -1,4 +1,7 @@
 {
+  "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - การ์ดที่มีหมายเลขการ์ดเป็น *<number>*",
+  "operator-description": "คำอธิบาย",
+  "operator-number": "หมายเลข",
   "globalSearch-instructions-operator-board": "`__operator_board__:<หัวข้อ>` - การ์ดในบอร์ดที่ตรงกับ *<หัวข้อ>* ที่ระบุ",
   "globalSearch-instructions-operator-list": "`__operator_list__:<หัวข้อ>` - การ์ดในรายการที่ตรงกับ *<หัวข้อ>* ที่ระบุ",
   "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<หัวข้อ>` - การ์ดในสวิมเลนที่ตรงกับ *<หัวข้อ>* ที่ระบุ",

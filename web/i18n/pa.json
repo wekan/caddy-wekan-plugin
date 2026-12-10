@@ -1,4 +1,7 @@
 {
+  "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - ਉਹ ਕਾਰਡ ਜਿਨ੍ਹਾਂ ਦਾ ਕਾਰਡ ਨੰਬਰ *<number>* ਹੈ",
+  "operator-description": "ਵਰਣਨ",
+  "operator-number": "ਨੰਬਰ",
   "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - ​​ਨਿਰਧਾਰਤ *<title>* ਨਾਲ ਮੇਲ ਖਾਂਦੇ ਬੋਰਡਾਂ ਵਿੱਚ ਕਾਰਡ",
   "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - ​​ਨਿਰਧਾਰਤ *<title>* ਨਾਲ ਮੇਲ ਖਾਂਦੀਆਂ ਸੂਚੀਆਂ ਵਿੱਚ ਕਾਰਡ",
   "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - ​​ਨਿਰਧਾਰਤ *<title>* ਨਾਲ ਮੇਲ ਖਾਂਦੇ ਸਵਿਮਲੇਨਾਂ ਵਿੱਚ ਕਾਰਡ",

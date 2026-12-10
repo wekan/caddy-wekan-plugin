@@ -1,4 +1,7 @@
 {
+  "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - kaarte waarvan die kaartnommer *<number>* is",
+  "operator-description": "beskrywing",
+  "operator-number": "nommer",
   "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - ​​kaarte in borde wat ooreenstem met die gespesifiseerde *<title>*",
   "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - ​​kaarte in lyste wat ooreenstem met die gespesifiseerde *<title>*",
   "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - ​​kaarte in swembane wat ooreenstem met die gespesifiseerde *<title>*",

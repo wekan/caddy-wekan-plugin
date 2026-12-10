@@ -1,4 +1,7 @@
 {
+  "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - karchinan cuyo número di karchi ta *<number>*",
+  "operator-description": "deskripshon",
+  "operator-number": "número",
   "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - karchinan den tablanan ku coinsidan ku *<title>*",
   "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - karchinan den listas ku coinsiden ku e *<title>* espesificado",
   "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - karchinan den kamindanan ku coinsiden ku e *<title>* espesificado",

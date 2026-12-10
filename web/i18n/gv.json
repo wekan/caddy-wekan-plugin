@@ -1,4 +1,7 @@
 {
+  "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - kaartyn ta'n earroo kaart oc *<number>*",
+  "operator-description": "coontey",
+  "operator-number": "earroo",
   "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - kaartyn ayns boayrdyn ta coardail rish *<title>*",
   "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - kaartyn ayns rolleyghyn ta coardail rish *<title>*",
   "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - kaartyn ayns cassanyn ta coardail rish *<title>*",

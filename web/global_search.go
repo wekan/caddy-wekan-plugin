@@ -112,10 +112,13 @@ func globalSearchInstructions(lang string) []string {
 		replacements = append(replacements, "__predicate_"+period.name+"__", tr(lang, period.key))
 	}
 	expand := strings.NewReplacer(replacements...)
-	instructions := []string{"`" + tr(lang, "operator-title") + `:"Alpha Card"` + "`"}
+	instructions := []string{
+		"`" + tr(lang, "operator-title") + `:"Alpha Card"` + "`",
+		"`" + tr(lang, "operator-description") + `:"Alpha Card"` + "`",
+	}
 	for _, key := range []string{
 		msg("globalSearch-instructions-operator-board"), msg("globalSearch-instructions-operator-list"),
-		msg("globalSearch-instructions-operator-swimlane"), msg("globalSearch-instructions-operator-due"), msg("globalSearch-instructions-operator-created"),
+		msg("globalSearch-instructions-operator-swimlane"), msg("globalSearch-instructions-operator-number"), msg("globalSearch-instructions-operator-due"), msg("globalSearch-instructions-operator-created"),
 		msg("globalSearch-instructions-operator-modified"), msg("globalSearch-instructions-notes-3-2"),
 		msg("globalSearch-instructions-notes-4"), msg("globalSearch-instructions-notes-5"),
 	} {

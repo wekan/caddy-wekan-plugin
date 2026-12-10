@@ -1,4 +1,7 @@
 {
+  "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - 카드 번호가 *<number>* 인 카드",
+  "operator-description": "상세",
+  "operator-number": "번호",
   "globalSearch-instructions-operator-board": "`__operator_board__:<제목>` - 지정한 *<제목>* 과 일치하는 보드의 카드",
   "globalSearch-instructions-operator-list": "`__operator_list__:<제목>` - 지정한 *<제목>* 과 일치하는 리스트의 카드",
   "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<제목>` - 지정한 *<제목>* 과 일치하는 스윔레인의 카드",

@@ -1,4 +1,7 @@
 {
+  "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - pepa e tutusa le numera o le pepa ma le *<number>*",
+  "operator-description": "faamatalaga auiliili",
+  "operator-number": "numera",
   "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - pepa i laupapa e fetaui ma le *<title>* ua faamaotiina",
   "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - pepa i lisi e fetaui ma le *<title>* ua faamaotiina",
   "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - pepa i ala e fetaui ma le *<title>* ua faamaotiina",

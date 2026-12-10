@@ -1,4 +1,7 @@
 {
+  "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - የካርድ ቁጥራቸው *<number>* የሆኑ ካርዶች",
+  "operator-description": "መግለጫ",
+  "operator-number": "ቁጥር",
   "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - ከተጠቀሰው *<title>* ጋር በሚዛመዱ ሰሌዳዎች ውስጥ ያሉ ካርዶች",
   "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - ከተጠቀሰው *<title>* ጋር በሚዛመዱ ዝርዝሮች ውስጥ ያሉ ካርዶች",
   "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - ከተጠቀሰው *<title>* ጋር በሚዛመዱ የመዋኛ መስመሮች ውስጥ ያሉ ካርዶች",

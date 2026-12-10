@@ -1,4 +1,7 @@
 {
+  "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - ⵜⵉⴽⴰⵕⴹⵉⵡⵉⵏ ⵍⵍⵉ ⵉⴳⴰ ⵓⵟⵟⵓⵏ ⵏⵏⵙⵏⵜ *<number>*",
+  "operator-description": "ⴰⴳⵍⴰⵎ",
+  "operator-number": "ⵓⵟⵟⵓⵏ",
   "globalSearch-instructions-operator-board": "`__operator_board__:<ⴰⵣⵡⵍ>` - ⵜⵉⴽⴰⵕⴹⵉⵡⵉⵏ ⴳ ⵜⴼⵍⵡⵉⵏ ⵉⵎⵙⴰⵙⴰⵏ ⴷ *<ⴰⵣⵡⵍ>* ⵉⵥⵍⵉⵏ",
   "globalSearch-instructions-operator-list": "`__operator_list__:<ⴰⵣⵡⵍ>` - ⵜⵉⴽⴰⵕⴹⵉⵡⵉⵏ ⴳ ⵜⵍⴳⴰⵎⵉⵏ ⵉⵎⵙⴰⵙⴰⵏ ⴷ *<ⴰⵣⵡⵍ>* ⵉⵥⵍⵉⵏ",
   "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - ⵜⵉⴽⴰⵔⴹⵉⵡⵉⵏ ⴳ ⵉⴱⵔⵉⴷⵏ ⵉⵎⵙⴰⵙⴰⵏ ⴷ ⵓⵣⵡⵍ ⵉⵜⵜⵓⴼⴽⴰⵏ *<title>*",

@@ -1,4 +1,7 @@
 {
+  "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - ar c'hartennoù a zo o niverenn *<number>*",
+  "operator-description": "deskrivadur",
+  "operator-number": "niverenn",
   "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - kartennoù en taolennoù a glot gant an *<title>* spisaet",
   "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - kartennoù er rolloù a glot gant an titl *<title>* spisaet",
   "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - kartennoù en trepasoù a glot gant an titl *<title>* spisaet",

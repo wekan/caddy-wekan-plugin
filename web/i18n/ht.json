@@ -1,4 +1,7 @@
 {
+  "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - kat ki gen nimewo kat *<number>*",
+  "operator-description": "deskripsyon",
+  "operator-number": "nimewo",
   "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - kat nan tablo ki koresponn ak *<title>* presize a",
   "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - kat nan lis ki koresponn ak *<title>* presize a",
   "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - kat nan kouloir ki koresponn ak *<title>* presize a",

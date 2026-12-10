@@ -1,4 +1,7 @@
 {
+  "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - ቁጽሪ ካርደን *<number>* ዝኾነ ካርድታት",
+  "operator-description": "መግለጺ",
+  "operator-number": "ቁጽሪ",
   "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - ካርድታት ኣብተን ምስቲ ዝተገልጸ *<title>* ዝሰማምዓ ሰሌዳታት",
   "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - ካርድታት ኣብቶም ምስቲ ዝተገልጸ *<title>* ዝሰማምዑ ዝርዝራት",
   "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - ካርድታት ኣብቶም ምስቲ ዝተገልጸ *<title>* ዝሰማምዑ መስመራት",

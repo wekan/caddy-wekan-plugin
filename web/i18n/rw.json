@@ -1,4 +1,7 @@
 {
+  "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - amakarita afite nomero y'ikarita ingana na *<number>*",
+  "operator-description": "ibisobanuro",
+  "operator-number": "umubare",
   "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - amakarita ari ku bibaho bihuye na *<title>* yatanzwe",
   "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - amakarita ari mu ntonde zihuye na *<title>* yatanzwe",
   "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - amakarita ari mu mirongo ihuye na *<title>* yatanzwe",

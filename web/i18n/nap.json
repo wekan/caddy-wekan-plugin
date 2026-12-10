@@ -1,4 +1,7 @@
 {
+  "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - carte 'o cui nummero è *<number>*",
+  "operator-description": "descrizzione",
+  "operator-number": "numero",
   "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - carte nelle tavule corrispondenti a *<title>*",
   "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - carte nelle liste corrispondenti a *<title>*",
   "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - carte 'n swimlane corrispondenti a *<title>*",

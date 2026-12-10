@@ -1,4 +1,7 @@
 {
+  "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - karata minnu ka karata nimɔrɔ ye *<number>*",
+  "operator-description": "ɲɛfɔli",
+  "operator-number": "nimɔrɔ",
   "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - karata minnu bɛ tabaliw kɔnɔ minnu bɛ bɛn *<title>* ma",
   "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - karata minnu bɛ lisitiw kɔnɔ minnu bɛ bɛn *<title>* ma",
   "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - karata minnu bɛ swimlanew kɔnɔ minnu bɛ bɛn *<title>* ma",

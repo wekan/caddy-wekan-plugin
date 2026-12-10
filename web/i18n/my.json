@@ -1,4 +1,7 @@
 {
+  "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - ကတ်နံပါတ် *<number>* ဖြစ်သော ကတ်များ",
+  "operator-description": "ဖော်ပြချက်",
+  "operator-number": "နံပါတ်",
   "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - သတ်မှတ်ထားသော *<title>* နှင့် ကိုက်ညီသည့် ဘုတ်များရှိ ကတ်များ",
   "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - သတ်မှတ်ထားသော *<title>* နှင့် ကိုက်ညီသည့် စာရင်းများရှိ ကတ်များ",
   "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - သတ်မှတ်ထားသော *<title>* နှင့် ကိုက်ညီသည့် ရေကူးလမ်းကြောင်းများရှိ ကတ်များ",

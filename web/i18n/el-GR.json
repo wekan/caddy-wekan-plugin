@@ -1,4 +1,7 @@
 {
+  "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - κάρτες με αριθμό κάρτας *<number>*",
+  "operator-description": "περιγραφή",
+  "operator-number": "αριθμός",
   "globalSearch-instructions-operator-board": "`__operator_board__:<τίτλος>` - κάρτες σε πίνακες που ταιριάζουν με τον *<τίτλο>*",
   "globalSearch-instructions-operator-list": "`__operator_list__:<τίτλος>` - κάρτες σε λίστες που ταιριάζουν με τον *<τίτλο>*",
   "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<τίτλος>` - κάρτες σε διαδρόμους που ταιριάζουν με τον *<τίτλο>*",

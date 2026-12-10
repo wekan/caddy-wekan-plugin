@@ -1,4 +1,7 @@
 {
+  "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - makhadi ane nomboro ya khadi ya vha *<number>*",
+  "operator-description": "ṱhaluso",
+  "operator-number": "nomboro",
   "globalSearch-instructions-operator-board": "`__operator_board__:<title>` - makhadi kha bodo dza Kanban dzi elanaho na *<title>* yo ṅwalwaho",
   "globalSearch-instructions-operator-list": "`__operator_list__:<title>` - makhadi kha mitevhe i elanaho na *<title>* yo ṅwalwaho",
   "globalSearch-instructions-operator-swimlane": "`__operator_swimlane__:<title>` - makhadi kha dziḽaini dzi elanaho na *<title>* yo ṅwalwaho",
