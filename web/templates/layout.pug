@@ -42,6 +42,8 @@ html(lang="{{.L}}", dir="{{if .Lang.RTL}}rtl{{else}}ltr{{end}}", data-browser-la
               a.board-header-btn.js-mobile-mode-toggle.desktop-active(href="#", title="{{t $.L `mobile-desktop-toggle`}}", aria-label="{{t $.L `mobile-desktop-toggle`}}", data-profile="{{.User.MobileModeChoice}}")
                 i.desktop-icon
                   i.fa.fa-desktop
+        else if .HeaderPageTitle
+          span.header-page-title(role="heading", aria-level="1", title="{{.HeaderPageTitle}}") {{.HeaderPageTitle}}
         if .MayCreateBoard
           //- WeKan's header.jade: the Create Board pop-over (createBoardForm).
           a#header-new-board-icon.board-header-btn.js-create-board(href="#", title="{{t $.L `add-board`}}", aria-label="{{t $.L `add-board`}}")
