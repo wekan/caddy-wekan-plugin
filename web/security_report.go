@@ -27,6 +27,14 @@ type securityReportRow struct {
 	Username, IP, Attempts, Detail                  string
 }
 
+func problemsPageTitle(lang, key string) string {
+	problems := tr(lang, "problems")
+	if problems == "problems" {
+		problems = "Problems"
+	}
+	return tr(lang, "admin-panel") + " / " + problems + " / " + tr(lang, key)
+}
+
 func (s *Server) securityReportPage(w http.ResponseWriter, r *http.Request, u *User) {
 	lang := languageOf(r, u).Tag
 	if !u.IsAdmin {
@@ -94,7 +102,7 @@ func (s *Server) securityReportPage(w http.ResponseWriter, r *http.Request, u *U
 		return "/admin/problems/security-report?" + v.Encode()
 	}
 	data := map[string]any{"Title": tr(lang, "securityReportTitle"), "User": u, "SecurityRows": rows, "SecuritySearch": search,
-		"SecurityTotal": total, "SecurityPage": page, "SecurityPages": pages}
+		"HeaderPageTitle": problemsPageTitle(lang, "securityReportTitle"), "SecurityTotal": total, "SecurityPage": page, "SecurityPages": pages}
 	if page > 1 {
 		data["SecurityPrev"] = link(page - 1)
 	}

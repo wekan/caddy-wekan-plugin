@@ -234,12 +234,8 @@ func (s *Server) passwordLengthPage(w http.ResponseWriter, r *http.Request, u *U
 	_ = s.db.Collection("settings").FindOne(ctx, bson.M{}).Decode(&set)
 	_, storedMin := set.LoginOptions["passwordMinLength"]
 	_, storedEnforce := set.LoginOptions["passwordMinLengthEnforce"]
-	problems := tr(lang, "problems")
-	if problems == "problems" {
-		problems = "Problems"
-	}
 	data := map[string]any{"Title": tr(lang, "password-length-report-title"), "User": u,
-		"HeaderPageTitle": tr(lang, "admin-panel") + " / " + problems + " / " + tr(lang, "password-length-report-title"),
+		"HeaderPageTitle": problemsPageTitle(lang, "password-length-report-title"),
 		"MinLength":       policy.MinLength, "Enforce": policy.Enforce, "Saved": q.Get("saved") != "",
 		"FromEnvironment": (!storedMin && os.Getenv("PASSWORD_MIN_LENGTH") != "") || (!storedEnforce && os.Getenv("PASSWORD_MIN_LENGTH_ENFORCE") != ""),
 		"Filter":          filter, "Search": q.Get("q"), "Rows": rows, "Total": total, "Page": page, "Pages": pages,
