@@ -41,6 +41,12 @@ func (s *Server) boardStampWithDateFormat(ctx context.Context, id string, date s
 	}
 	h := sha256.New()
 	h.Write(raw)
+	fields := s.siteMinicardFields(ctx)
+	for _, key := range []string{"minicardMenu", "collapse"} {
+		if !boardFlag(fields, key, true) {
+			h.Write([]byte(key))
+		}
+	}
 	// A site-level format change can redraw the cards of any open board.
 	if date.Enabled {
 		h.Write([]byte(date.Format))

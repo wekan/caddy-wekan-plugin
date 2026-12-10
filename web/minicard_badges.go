@@ -28,6 +28,13 @@ const (
 )
 
 // minicardFlag is getMinicardFlag.
+func (s *Server) siteMinicardFields(ctx context.Context) bson.M {
+	var site bson.M
+	_ = s.db.Collection("settings").FindOne(ctx, bson.M{},
+		options.FindOne().SetProjection(bson.M{"cardFieldStates": 1})).Decode(&site)
+	return asM(site["cardFieldStates"])
+}
+
 func minicardFlag(board bson.M, onMinicard, legacy string, def bool) bool {
 	if v, ok := board[onMinicard].(bool); ok {
 		return v
@@ -62,10 +69,7 @@ func (s *Server) annotateMinicards(ctx context.Context, b *Board, viewer *User, 
 	showFlow := boardFlag(board, "allowsFlowtimeOnMinicard", false)
 	showPomodoro := boardFlag(board, "allowsPomodoroOnMinicard", false)
 	parts := minicardParts(board)
-	var site bson.M
-	_ = s.db.Collection("settings").FindOne(ctx, bson.M{},
-		options.FindOne().SetProjection(bson.M{"cardFieldStates": 1})).Decode(&site)
-	fields := asM(site["cardFieldStates"])
+	fields := s.siteMinicardFields(ctx)
 	showLists := boardFlag(board, "allowsShowListsOnMinicard", false)
 	allowIndividualList := boardFlag(fields, "listTitle", true)
 	allowMenu := boardFlag(fields, "minicardMenu", true) && boardFlag(board, "allowsMinicardMenu", true)

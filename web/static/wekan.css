@@ -1595,7 +1595,18 @@ body.desktop-mode .minicard-controls > a {
   min-width: 24px;
   justify-content: center;
 }
-body.desktop-mode .minicard-title { display: flow-root; }
+body.desktop-mode .minicard-title { display: flow-root; min-height: 24px; }
+body.desktop-mode .minicard-collapse-toggle {
+  display: inline-flex;
+  min-width: 24px;
+  min-height: 24px;
+  align-items: center;
+  justify-content: center;
+}
+body.desktop-mode .minicard-controls > a { min-height: 24px; align-items: center; }
+body.desktop-mode .minicard:not(.minicard-no-menu) .minicard-labels,
+body.desktop-mode .minicard:not(.minicard-no-menu) .minicard-custom-fields { margin-inline-end: 44px; }
+button.card-field-order-toggle { border: 0; background: none; padding: 0; cursor: pointer; }
 body.desktop-mode .minicard .badges { clear: both; }
 .card-handle-mode .js-card-drag-handle,
 .js-swimlane-header-handle {

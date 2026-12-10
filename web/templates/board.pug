@@ -687,8 +687,12 @@
                         each line in .Lines
                           .card-settings-line.card-settings-inline-item.js-card-field-order-row(data-key="{{.Key}}", data-side="{{.Side}}", data-kind="{{.Kind}}", data-field="{{.Field}}", data-scrum="{{.Scrum}}", class="{{if .Positioned}}is-positioned{{end}}")
                             span.card-settings-side(class="card-settings-side-{{.Side}}")
-                              a.flex.card-field-order-toggle(href="#", class="{{if .Writable}}js-card-settings-toggle{{else}}is-disabled{{end}} {{if .Checked}}is-checked{{end}}", role="checkbox", aria-checked="{{if .Checked}}true{{else}}false{{end}}", aria-label="{{.Title}}")
-                                .materialCheckBox(class="{{if .Checked}}is-checked{{end}}")
+                              if .Writable
+                                button.flex.card-field-order-toggle.js-card-settings-toggle(type="button", class="{{if .Checked}}is-checked{{end}}", role="checkbox", aria-checked="{{if .Checked}}true{{else}}false{{end}}", aria-label="{{.Title}}")
+                                  span.materialCheckBox(class="{{if .Checked}}is-checked{{end}}")
+                              else
+                                button.flex.card-field-order-toggle.is-disabled(type="button", disabled, role="checkbox", aria-checked="{{if .Checked}}true{{else}}false{{end}}", aria-label="{{.Title}}")
+                                  span.materialCheckBox(class="{{if .Checked}}is-checked{{end}}")
                             //- What a row is dragged by (WeKan's cardSettingsRowLabel): with
                               the user's drag handles on, only its handle; else its name,
                               which the Up and Down keys also move. A row with no place of
@@ -1699,7 +1703,7 @@
                           own select checkbox.
                         if $.CanEdit
                           .materialCheckBox.multi-selection-checkbox.js-toggle-multi-selection.is-hidden(role="checkbox", aria-checked="false", tabindex="0", data-card="{{.ID}}")
-                        .minicard(class="{{if .MinicardCollapsed}}minicard-collapsed{{end}} {{.MinicardSides.ColorClass}}")
+                        .minicard(class="{{if not .MinicardCanShowMenu}}minicard-no-menu{{end}} {{if .MinicardCollapsed}}minicard-collapsed{{end}} {{.MinicardSides.ColorClass}}")
                           if .MinicardCanMove
                             .minicard-move-buttons
                               button.js-card-move-up(type="button") {{t $.L "move-card-up"}}
