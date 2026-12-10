@@ -1546,3 +1546,23 @@ body.has-hide-focus-outline :is(a, button, input, select, textarea, summary, [ta
   clip-path: inset(50%);
   white-space: nowrap;
 }
+
+.js-card-drag-handle { display: none; }
+.minicard-wrapper.card-handle-mode { touch-action: auto; }
+.card-handle-mode .minicard-controls {
+  float: inline-end;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-inline-start: .25rem;
+}
+.card-handle-mode .js-card-drag-handle,
+.js-swimlane-header-handle {
+  display: inline-flex;
+  min-width: 24px;
+  min-height: 24px;
+  align-items: center;
+  justify-content: center;
+  cursor: grab;
+  touch-action: none;
+}

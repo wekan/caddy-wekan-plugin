@@ -1624,6 +1624,9 @@
           if and $.CanResizeLanes (not .Collapsed)
             .swimlane-resize-handle.js-swimlane-resize-handle.nodragscroll
           .swimlane-header.js-swimlane-header(data-swimlane="{{.ID}}", style="{{if .ColorHex}}border-inline-start: 4px solid {{.ColorHex}}{{end}}")
+            if and $.CanEdit $.User.Profile.ShowDesktopDragHandles
+              span.swimlane-header-handle.handle.nodragscroll.js-swimlane-header-handle(title="{{t $.L `moveSwimlanePopup-title`}}")
+                i.fa.fa-arrows(aria-hidden="true")
             //- WeKan's structuralSelectionCheckbox: shown while Multi-Selection is on.
             if $.CanEdit
               button.materialCheckBox.multi-selection-checkbox.js-structural-selection.is-hidden(type="button", role="checkbox", aria-checked="false", aria-label="{{.Title}}", data-kind="swimlane", data-id="{{.ID}}")
@@ -1701,9 +1704,13 @@
                             .minicard-move-buttons
                               button.js-card-move-up(type="button") {{t $.L "move-card-up"}}
                               button.js-card-move-down(type="button") {{t $.L "move-card-down"}}
-                          if .MinicardCanShowMenu
-                            a.minicard-details-menu-with-handle.js-open-minicard-details-menu(href="/b/{{$.Board.ID}}/{{$.Board.Slug}}/{{.ID}}", title="{{t $.L `cardDetailsActionsPopup-title`}}", aria-label="{{t $.L `cardDetailsActionsPopup-title`}}")
-                              i.fa.fa-bars(aria-hidden="true")
+                          .minicard-controls
+                            if .MinicardCanMove
+                              span.js-card-drag-handle.nodragscroll(aria-hidden="true", data-desktop="{{$.User.Profile.ShowDesktopDragHandles}}")
+                                i.fa.fa-arrows
+                            if .MinicardCanShowMenu
+                              a.minicard-details-menu-with-handle.js-open-minicard-details-menu(href="/b/{{$.Board.ID}}/{{$.Board.Slug}}/{{.ID}}", title="{{t $.L `cardDetailsActionsPopup-title`}}", aria-label="{{t $.L `cardDetailsActionsPopup-title`}}")
+                                i.fa.fa-bars(aria-hidden="true")
                           if and .MinicardLabelsAbove .MinicardLabels (not .MinicardCollapsed)
                             .minicard-labels
                               | {{$showLabelText := .MinicardLabelText}}

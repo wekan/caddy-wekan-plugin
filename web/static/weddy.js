@@ -69,7 +69,8 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     var card = document.querySelector('.board-wrapper .js-card-details');
     var cardID = card && card.dataset.card;
     var open = openCardDetails();
-    var p = up.reload('.board-wrapper');
+    var focus = cardMoveFocusSelector(document.activeElement);
+    var p = up.reload('.board-wrapper', focus ? { focus: focus } : {});
     if (p && p.then) p.then(refreshCardSettings, function () {});
     if (p && p.then) p.then(function () {
       var now = document.querySelector('.board-wrapper .js-card-details');
@@ -4162,13 +4163,16 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
   // listens to them, so a drag of the selection never starts it too.
   var structuralDrag = null;
   document.addEventListener('pointerdown', function (event) {
-    if (event.button !== 0 || !multiSelection.on || !Object.keys(multiSelection.objects).length) return;
+    if (event.button !== 0) return;
+    var handle = event.target.closest('.js-swimlane-header-handle');
+    if (!handle && (!multiSelection.on || !Object.keys(multiSelection.objects).length)) return;
     if (event.target.closest('input,textarea,button,select,.materialCheckBox')) return;
     var entity = structuralEntityAt(event.target, false);
-    if (!entity || !structuralSelected(entity)) return;
+    if (!entity || (!handle && !structuralSelected(entity))) return;
     event.stopImmediatePropagation();
     event.preventDefault();
-    structuralDrag = { x: event.clientX, y: event.clientY, selection: mixedSelection() };
+    var selection = handle ? [{ kind: entity.kind, id: entity.id }] : mixedSelection();
+    structuralDrag = { x: event.clientX, y: event.clientY, selection: selection };
   }, true);
   document.addEventListener('pointermove', function (event) {
     var d = structuralDrag;
@@ -4498,9 +4502,17 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     return fetch(wrapper.getAttribute('data-move'), {
       method: 'POST',
       credentials: 'same-origin',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', 'X-Weddy-Page': pageId },
       body: JSON.stringify({ moves: moves }),
     }).then(function (res) { return res.ok; }, function () { return false; });
+  }
+
+  function cardMoveFocusSelector(control) {
+    if (!control || !control.matches('.js-card-move-up, .js-card-move-down')) return null;
+    var card = control.closest('.js-minicard[data-card]');
+    if (!card) return null;
+    var direction = control.classList.contains('js-card-move-up') ? '.js-card-move-up' : '.js-card-move-down';
+    return '.js-minicard[data-card="' + CSS.escape(card.dataset.card) + '"] ' + direction;
   }
 
   up.on('click', '.js-card-move-up, .js-card-move-down', function (event, control) {
@@ -4515,24 +4527,30 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     var sibling = cards[index + (upButton ? -1 : 1)];
     if (!sibling || control.disabled) return;
     control.disabled = true;
-    var id = card.dataset.card;
+    var focus = cardMoveFocusSelector(control);
     var target = upButton
       ? { body: body, before: cards[index - 2] || null, after: sibling }
       : { body: body, before: sibling, after: cards[index + 2] || null };
     saveCardMove(wrapper, [card], target).then(function (saved) {
       control.disabled = false;
       if (!saved) { control.focus(); return; }
-      return up.reload('.board-wrapper').then(function () {
-        var current = document.querySelector('.js-minicard[data-card="' + CSS.escape(id) + '"]');
-        var button = current && current.querySelector(upButton ? '.js-card-move-up' : '.js-card-move-down');
-        if (button) button.focus();
-      });
+      return up.reload('.board-wrapper', { focus: focus });
     }).catch(function () { control.disabled = false; });
+  });
+
+  up.compiler('.js-card-drag-handle', function (handle) {
+    var touch = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+    if (handle.dataset.desktop === 'true' || touch) {
+      handle.classList.add('handle');
+      handle.closest('.js-minicard').classList.add('card-handle-mode');
+    }
   });
 
   if (window.interact) {
     interact.maxInteractions(Infinity); // MultiDrag: one interaction per pointer
     interact('.js-minicard[data-card]').draggable({
+      allowFrom: '.js-minicard:not(.card-handle-mode), .js-card-drag-handle',
+      ignoreFrom: 'button, a, input, select, textarea',
       inertia: false,
       autoScroll: true,
       listeners: {
