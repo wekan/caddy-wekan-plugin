@@ -347,7 +347,7 @@ func parseJira(data any) (jsObject, error) {
 		}
 		if category != "" {
 			if previous := categories[column]; previous != "" && previous != category {
-				return nil, errors.New("Jira statuses with the same name have conflicting Scrum categories")
+				return nil, &methodError{"invalid-jira-scrum", "Jira statuses with the same name have conflicting Scrum categories"}
 			}
 			categories[column] = category
 		}
@@ -355,7 +355,7 @@ func parseJira(data any) (jsObject, error) {
 		if raw := jsGet(jsGet(fields, "issuetype"), "name"); raw != nil {
 			issueType, ok := raw.(string)
 			if !ok || utf16Len(issueType) > 100 || strings.ContainsRune(issueType, 0) {
-				return nil, errors.New("invalid Jira issue type")
+				return nil, &methodError{"invalid-jira-scrum", "invalid Jira issue type"}
 			}
 			task.set("jira_issue_type", issueType)
 		}

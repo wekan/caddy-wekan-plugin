@@ -209,6 +209,10 @@ func (s *Server) importParse(r *http.Request, u *User, source string, input any)
 			return nil, err
 		}
 		if parsed, err = importParsers[source](doc); err != nil {
+			var specific *methodError
+			if errors.As(err, &specific) {
+				return nil, specific
+			}
 			return nil, &methodError{"invalid-import-format", err.Error()}
 		}
 	}
