@@ -7,8 +7,8 @@ progress; update it with the template.
 
 | Status | Count |
 |---|---|
-| started - the first part of the page | 20 |
-| not yet | 154 |
+| started - the first part of the page | 21 |
+| not yet | 153 |
 
 | WeKan template | Go Pug | Status |
 |---|---|---|
@@ -22,7 +22,7 @@ progress; update it with the template.
 | `components/boards/boardBody.jade` | board.pug: the board canvas | started |
 | `components/boards/boardHeader.jade` | | not yet |
 | `components/boards/boardsList.jade` | boards.pug: the list of boards and Add Board | started |
-| `components/boards/calendarModeView.jade` | | not yet |
+| `components/boards/calendarModeView.jade` | board.pug: week and month grids, navigation and due cards | started |
 | `components/boards/chartPlaceholderViews.jade` | | not yet |
 | `components/boards/charts/boardCharts.jade` | | not yet |
 | `components/boards/charts/exportChart.jade` | | not yet |
