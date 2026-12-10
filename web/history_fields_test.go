@@ -722,3 +722,70 @@ func TestHistorySelectorKeepsOnlyScalarComparisons(t *testing.T) {
 		}
 	}
 }
+
+func TestAttachmentRenameHistory(t *testing.T) {
+	w := newTestWeKan(t)
+	ctx := context.Background()
+	w.s.FilesDir = t.TempDir()
+	user := w.seedUser(t, "ann", "pw")
+	b := newRESTBoard(t, w, login(t, w, "ann"), "Files")
+	var board Board
+	var card Card
+	if w.db.Collection("boards").FindOne(ctx, bson.M{"_id": b.ID}).Decode(&board) != nil ||
+		w.db.Collection("cards").FindOne(ctx, bson.M{"_id": b.Card}).Decode(&card) != nil {
+		t.Fatal("board fixture not found")
+	}
+	r, _ := http.NewRequestWithContext(ctx, http.MethodPost, "/", nil)
+	const bytes = "%PDF-1.4 fixture"
+	a, err := w.s.StoreAttachment(r, &board, &card, user, "report.pdf", "application/pdf", strings.NewReader(bytes))
+	if err != nil {
+		t.Fatal(err)
+	}
+	client := w.client(t)
+	body(t, w.signIn(t, client, "ann", "pw"))
+	_, page := get(t, client, w.srv.URL+"/b/"+b.ID+"/files/"+b.Card)
+	if !strings.Contains(page, "js-attachment-rename") || !strings.Contains(page, `value="report"`) {
+		t.Fatal("rename form missing or populated with the wrong stem")
+	}
+	endpoint := w.srv.URL + "/b/" + b.ID + "/cards/" + b.Card + "/attachments/" + a.ID + "/rename"
+	if res, _ := post(t, client, endpoint, url.Values{"name": {"../bad"}}); res.StatusCode != 400 {
+		t.Fatalf("invalid stem status = %d", res.StatusCode)
+	}
+	if res, _ := post(t, client, endpoint, url.Values{"name": {"new & name"}}); res.StatusCode != http.StatusSeeOther {
+		t.Fatalf("rename status = %d", res.StatusCode)
+	}
+	assertFile := func(name string) {
+		t.Helper()
+		res, payload := get(t, client, w.srv.URL+"/cdn/storage/attachments/"+a.ID+"?download=true")
+		header, _ := url.PathUnescape(res.Header.Get("Content-Disposition"))
+		if payload != bytes || !strings.Contains(header, name) {
+			t.Fatalf("file %q, data %q", header, payload)
+		}
+	}
+	assertFile("new & name.pdf")
+	var renameID string
+	for _, row := range historyRows(t, w, b.ID) {
+		if row["entityId"] == a.ID && attachmentNameHistoryRow(row) {
+			renameID = docString(row, "_id")
+		}
+	}
+	if renameID == "" {
+		t.Fatal("rename History row missing")
+	}
+	replay := func(method, argument, key string, want any) {
+		t.Helper()
+		raw, _ := json.Marshal([]any{argument})
+		status, out := methodCall(t, w, client, method, string(raw))
+		row, _ := out["result"].(map[string]any)
+		if status != 200 || row[key] != want {
+			t.Fatalf("%s: %d %v", method, status, out)
+		}
+	}
+	replay("changeHistory.undoLast", b.ID, "undone", true)
+	assertFile("report.pdf")
+	replay("changeHistory.redoLast", b.ID, "redone", true)
+	assertFile("new & name.pdf")
+	replay("changeHistory.undoLast", b.ID, "undone", true)
+	replay("changeHistory.restore", renameID, "restored", float64(1))
+	assertFile("new & name.pdf")
+}

@@ -35,6 +35,11 @@
               a.js-download(href="/cdn/storage/attachments/{{.ID}}/original/{{.Name}}?download=true", download="{{.Name}}", title="{{t $.L `download`}}", aria-label="{{t $.L `download`}}")
                 i.fa.fa-arrow-down
               if $.CanAddAttachment
+                form.js-attachment-rename(method="post", action="/b/{{$.Board.ID}}/cards/{{$.Card.ID}}/attachments/{{.ID}}/rename", up-submit, up-target=".board-wrapper")
+                  label
+                    | {{t $.L "rename"}}
+                    input(name="name", required, value="{{.NameStem}}")
+                  button(type="submit") {{t $.L "save"}}
                 form.js-attachment-delete(method="post", action="/attachments/{{.ID}}/delete", up-submit, up-target=".board-wrapper")
                   button.js-confirm-delete(type="submit", title="{{t $.L `delete`}}", aria-label="{{t $.L `delete`}}")
                     i.fa.fa-trash

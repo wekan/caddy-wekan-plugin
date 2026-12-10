@@ -286,6 +286,69 @@ func (s *Server) uploadAttachment(w http.ResponseWriter, r *http.Request, u *Use
 	http.Redirect(w, r, "/b/"+b.ID+"/"+b.Slug+"/"+c.ID, http.StatusSeeOther)
 }
 
+func (a Attachment) NameStem() string {
+	return strings.TrimSuffix(a.Name, filepath.Ext(a.Name))
+}
+
+func validAttachmentName(name string) bool {
+	return name != "" && name != "." && name != ".." && utf8.ValidString(name) &&
+		len(name) <= 255 && !strings.ContainsAny(name, "/\\") && strings.IndexFunc(name, unicode.IsControl) < 0
+}
+
+func attachmentNameFilter(id, boardID, cardID string) bson.M {
+	return bson.M{"_id": eq(id), "meta.boardId": eq(boardID), "meta.cardId": eq(cardID), "deletedAt": nil}
+}
+
+func (s *Server) renameAttachmentPage(w http.ResponseWriter, r *http.Request, u *User) {
+	boardID, cardID, id := r.PathValue("board"), r.PathValue("card"), r.PathValue("id")
+	b, c, code := s.boardCard(r, u, boardID, cardID)
+	if code != 0 {
+		http.Error(w, http.StatusText(code), code)
+		return
+	}
+	ctx := r.Context()
+	if b.Archived || c.Archived || s.db.Collection("cards").FindOne(ctx,
+		bson.M{"_id": eq(cardID), "boardId": eq(boardID), "deletedAt": nil}).Err() != nil {
+		http.NotFound(w, r)
+		return
+	}
+	files := s.db.Collection("attachments")
+	filter := attachmentNameFilter(id, boardID, cardID)
+	var a Attachment
+	if !validID(id) || files.FindOne(ctx, filter).Decode(&a) != nil {
+		http.NotFound(w, r)
+		return
+	}
+	r.Body = http.MaxBytesReader(w, r.Body, 8192)
+	if r.ParseForm() != nil {
+		http.Error(w, "Invalid attachment name", http.StatusBadRequest)
+		return
+	}
+	stem := strings.TrimSpace(r.PostForm.Get("name"))
+	name := stem + filepath.Ext(a.Name)
+	if !validAttachmentName(stem) || !validAttachmentName(name) {
+		http.Error(w, "Invalid attachment name", http.StatusBadRequest)
+		return
+	}
+	if name != a.Name {
+		filter["name"] = eq(a.Name)
+		saved, err := files.UpdateOne(ctx, filter, bson.M{"$set": bson.M{"name": name}})
+		if err != nil {
+			http.Error(w, "Could not rename attachment", http.StatusInternalServerError)
+			return
+		}
+		if saved.MatchedCount != 1 {
+			http.Error(w, "Attachment changed", http.StatusConflict)
+			return
+		}
+		s.recordHistory(ctx, historyChange{BoardID: b.ID, CardID: c.ID, ListID: c.ListID, SwimlaneID: c.SwimlaneID,
+			EntityType: "attachment", EntityID: id, Group: "attachments", ChangeType: "edited", UserID: u.ID,
+			PreviousContent: historyContent("name", a.Name, true), NewContent: historyContent("name", name, true)})
+		s.hub.publishFrom(b.ID, "board-changed", r.Header.Get("X-Weddy-Page"))
+	}
+	http.Redirect(w, r, "/b/"+b.ID+"/"+b.Slug+"/"+c.ID, http.StatusSeeOther)
+}
+
 func (s *Server) deleteAttachmentPage(w http.ResponseWriter, r *http.Request, u *User) {
 	a, err := s.attachment(r, r.PathValue("id"))
 	if err != nil {
@@ -398,6 +461,7 @@ func (s *Server) attachmentRoutes(m *http.ServeMux) {
 	m.HandleFunc("GET /cdn/storage/attachments/{id}/thumbnail", s.serveAttachmentThumbnail)
 	m.HandleFunc("GET /cdn/storage/attachments/{id}/zip-entries", s.serveZipEntries)
 	m.HandleFunc("POST /b/{board}/cards/{card}/attachments", s.page(s.uploadAttachment))
+	m.HandleFunc("POST /b/{board}/cards/{card}/attachments/{id}/rename", s.page(s.renameAttachmentPage))
 	m.HandleFunc("POST /attachments/{id}/delete", s.page(s.deleteAttachmentPage))
 	m.HandleFunc("POST /attachments/{id}/cover", s.page(s.attachmentCoverPage))
 	m.HandleFunc("POST /attachments/{id}/background", s.page(s.attachmentBackgroundPage))
@@ -1065,4 +1129,52 @@ func (s *Server) methodSearchDocumentText(r *http.Request, u *User, args []json.
 		out = append(out, map[string]any{"attachmentId": row["attachmentId"], "cardId": row["cardId"], "snippet": text[from:end]})
 	}
 	return out, nil
+}
+
+func attachmentNameHistoryRow(row map[string]any) bool {
+	return row["entityType"] == "attachment" && row["group"] == "attachments" && historyViewContent(row)["field"] == "name"
+}
+
+func (s *Server) replayAttachmentName(ctx context.Context, u *User, row map[string]any, direction string) (bool, error) {
+	boardID, cardID, id := docString(row, "boardId"), docString(row, "cardId"), docString(row, "entityId")
+	var c Card
+	if !validID(id) || !validID(cardID) || s.db.Collection("cards").FindOne(ctx, bson.M{
+		"_id": eq(cardID), "boardId": eq(boardID), "deletedAt": nil, "archived": bson.M{"$ne": true},
+	}).Decode(&c) != nil {
+		return false, nil
+	}
+	board, err := s.boardFor(ctx, boardID, u)
+	if err != nil || board.Archived || !board.WritableIn(ctx, s, u, "write", &c) {
+		return false, &methodError{"not-authorized", "You cannot rename this attachment."}
+	}
+	target, _ := row["newContent"].(map[string]any)
+	expected, _ := row["previousContent"].(map[string]any)
+	if direction == "undo" {
+		target, expected = expected, target
+	} else if direction == "restore" && target == nil {
+		target = expected
+	}
+	name, ok := target["value"].(string)
+	if target["field"] != "name" || !ok || !validAttachmentName(name) {
+		return false, nil
+	}
+	filter := attachmentNameFilter(id, boardID, cardID)
+	files := s.db.Collection("attachments")
+	var a Attachment
+	if files.FindOne(ctx, filter).Decode(&a) != nil {
+		return false, nil
+	}
+	if direction != "restore" && (expected["field"] != "name" || expected["value"] != a.Name) {
+		return false, &methodError{"history-conflict", "Attachment name changed after this history entry."}
+	}
+	filter["name"] = eq(a.Name)
+	result, err := files.UpdateOne(ctx, filter, bson.M{"$set": bson.M{"name": name}})
+	if err != nil {
+		return false, err
+	}
+	if result.MatchedCount != 1 {
+		return false, &methodError{"history-conflict", "Attachment name changed during replay."}
+	}
+	s.hub.publish(boardID, "board-changed")
+	return true, nil
 }

@@ -139,6 +139,14 @@ func (s *Server) currentHistoryContent(ctx context.Context, row map[string]any) 
 	if docString(row, "entityType") == "scrum" {
 		return s.scrumHistorySnapshot(ctx, row)
 	}
+	if attachmentNameHistoryRow(row) {
+		var a Attachment
+		filter := attachmentNameFilter(docString(row, "entityId"), docString(row, "boardId"), docString(row, "cardId"))
+		if s.db.Collection("attachments").FindOne(ctx, filter).Decode(&a) == nil {
+			return historyContent("name", a.Name, true)
+		}
+		return nil
+	}
 	for _, side := range []string{"newContent", "previousContent"} {
 		if c, ok := row[side].(map[string]any); ok {
 			if field, ok := c["field"].(string); ok {
@@ -183,6 +191,9 @@ func (s *Server) currentHistoryContent(ctx context.Context, row map[string]any) 
 // replayHistoryRow applies card people changes with the same permissions as
 // the picker. Undo and redo also pin the expected list in the update selector.
 func (s *Server) replayHistoryRow(ctx context.Context, u *User, row map[string]any, direction string) (bool, error) {
+	if attachmentNameHistoryRow(row) {
+		return s.replayAttachmentName(ctx, u, row, direction)
+	}
 	if checklistTextHistoryRow(row) {
 		return s.replayChecklistTextHistory(ctx, u, row, direction)
 	}
