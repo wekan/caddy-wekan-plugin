@@ -125,7 +125,7 @@ func sidesOfMinicard(board bson.M, c *Card, dateFormat string) minicardSides {
 // caret and whether the user folded the card, the swimlane's name, and the
 // description's badge.
 type openedCardSides struct {
-	ColorClass, SwimlaneName              string
+	ColorClass, SwimlaneName, CardKey     string
 	Collapse, Collapsed, DescriptionBadge bool
 }
 
@@ -145,6 +145,19 @@ func (s *Server) sidesOfOpenedCard(ctx context.Context, b *Board, c *Card, u *Us
 		}
 		if s.db.Collection("swimlanes").FindOne(ctx, bson.M{"_id": eq(c.SwimlaneID), "boardId": b.ID}).Decode(&sw) == nil {
 			out.SwimlaneName = sw.Title
+		}
+	}
+	if boardFlag(board, "allowsCardNumber", false) {
+		if c.Type == "cardType-linkedCard" {
+			source := s.minicardDependencyCards(ctx, bson.A{c.minicardLinkedID})[c.minicardLinkedID]
+			if source.ID != "" {
+				sourceBoard, _ := s.boardFor(ctx, source.BoardID, u)
+				if source.readable(sourceBoard, u) {
+					out.CardKey = displayMinicardKey(sourceBoard, source.CardNumber)
+				}
+			}
+		} else {
+			out.CardKey = displayMinicardKey(b, c.CardNumber)
 		}
 	}
 	out.DescriptionBadge = c.Description != "" && boardFlag(board, "allowsDescriptionBadgeOnCard", false)

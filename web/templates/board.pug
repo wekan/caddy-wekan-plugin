@@ -2083,6 +2083,8 @@
         if .CardSides.Collapse
           a.card-collapse-toggle.js-card-collapse-toggle(href="#", data-collapsed="{{if .CardSides.Collapsed}}true{{end}}", title="{{t $.L `collapse`}}", aria-label="{{t $.L `collapse`}}")
             i.fa(class="{{if .CardSides.Collapsed}}fa-caret-right{{else}}fa-caret-down{{end}}")
+        if .CardSides.CardKey
+          span.card-number {{.CardSides.CardKey}}
         //- WeKan's card title: its leading part opens the editor (Ctrl+Enter saves).
         h2.card-details-title.js-card-title
           if .CanEdit
