@@ -1,0 +1,25 @@
+section.global-search-page
+  h1 {{t $.L "globalSearch-title"}}
+  form.global-search-page.js-search-query-form(method="get", action="/global-search")
+    label.sr-only(for="global-search-input") {{t $.L "globalSearch-title"}}
+    input#global-search-input.global-search-query-input(type="search", name="q", value="{{.Query}}")
+    button(type="submit") {{t $.L "search"}}
+  if .Results
+    .global-search-results-list-wrapper
+      each card in .Results
+        article.result-card-wrapper
+          a.minicard-wrapper.js-minicard.card-title(href="{{.URL}}", up-follow)
+            span.minicard-title(dir="auto") {{.Title}}
+          small(dir="auto") {{.BoardTitle}}
+  else
+    .global-search-help
+      if .Query
+        p {{t $.L "no-results"}}
+  if or .Previous .Next
+    nav
+      form(method="get", action="/global-search")
+        input(type="hidden", name="q", value="{{.Query}}")
+        if .Previous
+          button.js-prev-page(type="submit", name="page", value="{{.Previous}}") {{t $.L "previous-page"}}
+        if .Next
+          button.js-next-page(type="submit", name="page", value="{{.Next}}") {{t $.L "next-page"}}

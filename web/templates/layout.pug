@@ -95,6 +95,8 @@ html(lang="{{.L}}", dir="{{if .Lang.RTL}}rtl{{else}}ltr{{end}}", data-browser-la
                   .notification-clear-item {{.HTML}}
                   .notification-date
                     small.quiet {{.Display}}
+        a.board-header-btn.js-global-search(href="/global-search", up-follow, title="{{t $.L `globalSearch-title`}}", aria-label="{{t $.L `globalSearch-title`}}")
+          i.fa.fa-search(aria-hidden="true")
         a.header-user.js-open-header-member-menu(href="/profile") {{memberName .User}}
         //- WeKan's sidebar hamburger (header.jade): at the end of the username,
           in the bar that is always on screen, on a board - the sidebar opens

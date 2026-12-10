@@ -1,6 +1,7 @@
 package web
 
 import (
+	"context"
 	"encoding/json"
 	"net/http"
 	"net/url"
@@ -48,6 +49,19 @@ func (fr *fieldReader) searchMatches(text string) bson.A {
 	return matches
 }
 
+func (s *Server) searchCardsSelector(ctx context.Context, b *Board, u *User, text string) bson.M {
+	alternatives := s.boardTextMatches(ctx, b.ID, text)
+	if u != nil {
+		reader := s.fieldReaderFor(ctx, b, u)
+		alternatives = append(alternatives, reader.searchMatches(text)...)
+	}
+	selector := bson.M{"boardId": eq(b.ID), "archived": false, "deletedAt": nil, "$or": alternatives}
+	if u != nil && !u.IsAdmin && assignedOnlyOn(b, u) {
+		selector["assignees"] = eq(u.ID)
+	}
+	return selector
+}
+
 func (s *Server) boardSearchMatches(w http.ResponseWriter, r *http.Request, u *User) {
 	ctx := r.Context()
 	b, err := s.boardFor(ctx, r.PathValue("board"), u)
@@ -59,17 +73,7 @@ func (s *Server) boardSearchMatches(w http.ResponseWriter, r *http.Request, u *U
 	matches := make([]boardSearchMatch, 0)
 	filter := parseBoardFilter(url.Values{"text": {r.URL.Query().Get("q")}}, b)
 	if filter.Text != "" {
-		alternatives := s.boardTextMatches(ctx, b.ID, filter.Text)
-		if u != nil {
-			reader := s.fieldReaderFor(ctx, b, u)
-			alternatives = append(alternatives, reader.searchMatches(filter.Text)...)
-		}
-		selector := bson.M{
-			"boardId": eq(b.ID), "archived": false, "deletedAt": nil, "$or": alternatives,
-		}
-		if u != nil && !u.IsAdmin && assignedOnlyOn(b, u) {
-			selector["assignees"] = eq(u.ID)
-		}
+		selector := s.searchCardsSelector(ctx, b, u, filter.Text)
 		cursor, err := s.db.Collection("cards").Find(ctx, selector, options.Find().
 			SetProjection(bson.M{"title": 1}).
 			SetSort(bson.D{{Key: "sort", Value: 1}, {Key: "_id", Value: 1}}))

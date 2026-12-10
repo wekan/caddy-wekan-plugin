@@ -34,11 +34,13 @@ type boardFilter struct {
 	And      bool
 }
 
+func boardSearchText(raw string) string {
+	text := []rune(strings.TrimSpace(raw))
+	return string(text[:min(len(text), maxFilterText)])
+}
+
 func parseBoardFilter(q url.Values, b *Board) boardFilter {
-	f := boardFilter{Text: strings.TrimSpace(q.Get("text")), And: q.Get("labelMode") == "and"}
-	if len([]rune(f.Text)) > maxFilterText {
-		f.Text = string([]rune(f.Text)[:maxFilterText])
-	}
+	f := boardFilter{Text: boardSearchText(q.Get("text")), And: q.Get("labelMode") == "and"}
 	// Only the board's own labels: anything else in the URL is not a filter,
 	// and what is put in the filter is the board's own id of the label, not
 	// the text of the URL.
