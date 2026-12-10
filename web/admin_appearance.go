@@ -34,6 +34,7 @@ func (s *Server) adminAppearancePage(w http.ResponseWriter, r *http.Request, u *
 		"Title": tr(lang, "layout"), "User": u, "SettingID": settings.ID,
 		"DateEnabled": settings.Date.Enabled, "DateFormats": formats, "SiteDate": settings.Date,
 		"MinicardMenu": boardFlag(fields, "minicardMenu", true), "MinicardCollapse": boardFlag(fields, "collapse", true),
+		"ListTitle": boardFlag(fields, "listTitle", true), "Forecast": boardFlag(fields, "forecast", true),
 	})
 }
 

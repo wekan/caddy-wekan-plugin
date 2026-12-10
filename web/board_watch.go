@@ -42,7 +42,7 @@ func (s *Server) boardStampWithDateFormat(ctx context.Context, id string, date s
 	h := sha256.New()
 	h.Write(raw)
 	fields := s.siteMinicardFields(ctx)
-	for _, key := range []string{"minicardMenu", "collapse"} {
+	for _, key := range []string{"minicardMenu", "collapse", "listTitle", "forecast"} {
 		if !boardFlag(fields, key, true) {
 			h.Write([]byte(key))
 		}

@@ -30,4 +30,10 @@
     button.js-admin-minicard-control(type="button", role="switch", data-field="collapse", aria-checked="{{.MinicardCollapse}}")
       span.materialCheckBox(class="{{if .MinicardCollapse}}is-checked{{end}}", aria-hidden="true")
       span {{t $.L "collapse"}}
+    button.js-admin-minicard-control(type="button", role="switch", data-field="listTitle", aria-checked="{{.ListTitle}}")
+      span.materialCheckBox(class="{{if .ListTitle}}is-checked{{end}}", aria-hidden="true")
+      span {{t $.L "list"}} {{t $.L "title"}}
+    button.js-admin-minicard-control(type="button", role="switch", data-field="forecast", aria-checked="{{.Forecast}}")
+      span.materialCheckBox(class="{{if .Forecast}}is-checked{{end}}", aria-hidden="true")
+      span {{t $.L "forecast"}}
     p.error.js-admin-minicard-error(role="alert", hidden)

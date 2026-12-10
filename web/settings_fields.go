@@ -45,6 +45,8 @@ var settingsScalarFields = map[string][]string{
 	"hideCardCounterList":               {"bool"},
 	"cardFieldStates.minicardMenu":      {"bool"},
 	"cardFieldStates.collapse":          {"bool"},
+	"cardFieldStates.listTitle":         {"bool"},
+	"cardFieldStates.forecast":          {"bool"},
 	"hideDateFormat":                    {"bool"},
 	"hideLogo":                          {"bool"},
 	"notifyDefaultEmail":                {"bool"},
