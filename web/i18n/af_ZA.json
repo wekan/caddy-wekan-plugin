@@ -1,4 +1,8 @@
 {
+  "globalSearch-instructions-operator-hash": "`__operator_label_abbrev__<name|color>` - ​​snelskrif vir `__operator_label__:<color>` of `__operator_label__:<name>`",
+  "globalSearch-instructions-operator-label": "`__operator_label__:<color>` `__operator_label__:<name>` - kaarte wat 'n etiket het wat ooreenstem met *<color>* of *<name>",
+  "operator-label": "etiket",
+  "operator-label-abbrev": "#",
   "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - ​​waar *<sort-name>* een van `__predicate_due__`, `__predicate_created__` of `__predicate_modified__` is.  Vir 'n dalende sorteer, plaas 'n `-` voor die sorteernaam.",
   "operator-sort": "sorteer",
   "predicate-due": "verskuldig",

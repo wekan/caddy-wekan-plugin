@@ -1,4 +1,8 @@
 {
+  "globalSearch-instructions-operator-hash": "`__operator_label_abbrev__<name|color>` - `__operator_label__:<color>` चाहे `__operator_label__:<name>` के छोट रूप",
+  "globalSearch-instructions-operator-label": "`__operator_label__:<color>` `__operator_label__:<name>` - *<color>* चाहे *<name>* से मेल खाए वाला लेबल के कार्ड",
+  "operator-label": "लेबल",
+  "operator-label-abbrev": "#",
   "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - जहाँ *<sort-name>* `__predicate_due__`, `__predicate_created__` चाहे `__predicate_modified__` में से एगो बा। घटत क्रम खातिर क्रम नाँव के आगे `-` लगाईं।",
   "operator-sort": "क्रम",
   "predicate-due": "नियत",

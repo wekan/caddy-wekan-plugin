@@ -1,4 +1,8 @@
 {
+  "globalSearch-instructions-operator-hash": "`__operator_label_abbrev__<name|color>` - shkurtim për `__operator_label__:<color>` ose `__operator_label__:<name>`",
+  "globalSearch-instructions-operator-label": "`__operator_label__:<color>` `__operator_label__:<name>` - kartat me etiketë që përputhet me *<color>* ose *<name>",
+  "operator-label": "etiketa",
+  "operator-label-abbrev": "#",
   "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - ku *<sort-name>* është një nga `__predicate_due__`, `__predicate_created__` ose `__predicate_modified__`. Për renditje zbritëse vendos `-` para emrit të renditjes.",
   "operator-sort": "rendit",
   "predicate-due": "afat",

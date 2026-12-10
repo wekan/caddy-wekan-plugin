@@ -1,4 +1,8 @@
 {
+  "globalSearch-instructions-operator-hash": "`__operator_label_abbrev__<name|color>` - shorthand for `__operator_label__:<color>` jan ukax `__operator_label__:<name>`",
+  "globalSearch-instructions-operator-label": "`__operator_label__:<color>` `__operator_label__:<name>` - tarjetanaka uka have a chimpuncha matching *<color>* jan ukax *<name>",
+  "operator-label": "chimpuncha",
+  "operator-label-abbrev": "#",
   "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - where *<sort-name>* awa one -na `__predicate_due__`, `__predicate_created__` jan ukax `__predicate_modified__`.  For a descending sort, place a `-` mana front -na the sort suti.",
   "operator-sort": "wakichaña",
   "predicate-due": "tukuyañ",

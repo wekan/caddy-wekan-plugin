@@ -1,4 +1,8 @@
 {
+  "globalSearch-instructions-operator-hash": "`__operator_label_abbrev__<name|color>` - сокращение для `__operator_label__:<color>` или `__operator_label__:<name>`",
+  "globalSearch-instructions-operator-label": "`__operator_label__:<color>` `__operator_label__:<name>` - карточки, которые имеют метку соответствующую *<color>* or *<name>",
+  "operator-label": "метку",
+  "operator-label-abbrev": "#",
   "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - где*<sort-name>* что-либо из `__predicate_due__`, `__predicate_created__` или `__predicate_modified__`.  Для сортировки по убыванию, укажите `-` перед названием сортировки.",
   "operator-sort": "сортировка",
   "predicate-due": "выполнить к",

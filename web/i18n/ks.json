@@ -1,4 +1,8 @@
 {
+  "globalSearch-instructions-operator-hash": "`__operator_label_abbrev__<name|color>` - `__operator_label__:<color>` یا `__operator_label__:<name>` خٲطرٕ مختصر طریقہٕ",
+  "globalSearch-instructions-operator-label": "`__operator_label__:<color>` `__operator_label__:<name>` - *<color>* یا *<name> سٕتۍ ملن وول لیبل یِمن کارڈن چھُ",
+  "operator-label": "لیبل",
+  "operator-label-abbrev": "#",
   "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - یِتھ *<sort-name>*، `__predicate_due__`، `__predicate_created__` یا `__predicate_modified__` منٛز اکھ آسِہ۔ اُلٹ ترتیب خٲطرٕ ترتیب ناو برونٛہہ `-` تھاویو۔",
   "operator-sort": "ترتیب",
   "predicate-due": "آخری",

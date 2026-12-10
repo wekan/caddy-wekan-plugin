@@ -1,4 +1,8 @@
 {
+  "globalSearch-instructions-operator-hash": "`__operator_label_abbrev__<name|color>` - oanehis hápmi dása `__operator_label__:<color>` dahje `__operator_label__:<name>`",
+  "globalSearch-instructions-operator-label": "`__operator_label__:<color>` `__operator_label__:<name>` - goarttat main lea *<color>* dahje *<name>* árvui heivvolaš mearka",
+  "operator-label": "mearka",
+  "operator-label-abbrev": "#",
   "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - mas *<sort-name>* lea okta dáin: `__predicate_due__`, `__predicate_created__` dahje `__predicate_modified__`. Vulos manni ortnegii bija `-` ortnenama ovdii.",
   "operator-sort": "ortnet",
   "predicate-due": "mearreáigi",

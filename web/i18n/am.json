@@ -1,4 +1,8 @@
 {
+  "globalSearch-instructions-operator-hash": "`__operator_label_abbrev__<name|color>` - ለ`__operator_label__:<color>` ወይም `__operator_label__:<name>` አጭር መንገድ",
+  "globalSearch-instructions-operator-label": "`__operator_label__:<color>` `__operator_label__:<name>` - ከ*<color>* ወይም *<name>* ጋር የሚዛመድ መለያ ያላቸው ካርዶች",
+  "operator-label": "መለያ",
+  "operator-label-abbrev": "#",
   "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - *<sort-name>* ከ`__predicate_due__`፣ `__predicate_created__` ወይም `__predicate_modified__` አንዱ ሲሆን። በወራጅ ለመደርደር ከድርደራ ስሙ ፊት `-` ያስቀምጡ።",
   "operator-sort": "ድርደራ",
   "predicate-due": "ማለቂያ",

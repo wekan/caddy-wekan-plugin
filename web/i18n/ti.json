@@ -1,4 +1,8 @@
 {
+  "globalSearch-instructions-operator-hash": "`__operator_label_abbrev__<name|color>` - ሓጺር ኣገባብ ን`__operator_label__:<color>` ወይ `__operator_label__:<name>`",
+  "globalSearch-instructions-operator-label": "`__operator_label__:<color>` `__operator_label__:<name>` - ምስ *<color>* ወይ *<name> ዝሰማማዕ ምልክት ዘለዎም ካርድታት",
+  "operator-label": "ምልክት",
+  "operator-label-abbrev": "#",
   "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - *<sort-name>* ሓደ ካብ `__predicate_due__`, `__predicate_created__` ወይ `__predicate_modified__` እዩ። ብዝወርድ ቅደም ተኸተል፣ ኣብ ቅድሚ ስም ምስራዕ `-` ኣቐምጥ።",
   "operator-sort": "ስርዓት",
   "predicate-due": "ገደብ",

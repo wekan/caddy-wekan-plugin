@@ -1,4 +1,8 @@
 {
+  "globalSearch-instructions-operator-hash": "`__operator_label_abbrev__<name|color>` - ​​`__operator_label__:<color>` ਜਾਂ `__operator_label__:<name>` ਲਈ ਸ਼ਾਰਟਹੈਂਡ",
+  "globalSearch-instructions-operator-label": "`__operator_label__:<color>` `__operator_label__:<name>` - ਕਾਰਡ ਜਿਨ੍ਹਾਂ ਵਿੱਚ *<color>* ਜਾਂ *<name> ਨਾਲ ਮੇਲ ਖਾਂਦਾ ਲੇਬਲ ਹੋਵੇ",
+  "operator-label": "ਲੇਬਲ",
+  "operator-label-abbrev": "#",
   "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - ​​ਜਿੱਥੇ *<sort-name>* `__predicate_due__`, `__predicate_created__` ਜਾਂ `__predicate_modified__` ਵਿੱਚੋਂ ਇੱਕ ਹੈ।  ਘਟਦੇ ਕ੍ਰਮ ਲਈ, ਕ੍ਰਮਬੱਧ ਨਾਮ ਦੇ ਅੱਗੇ `-` ਰੱਖੋ।",
   "operator-sort": "ਲੜੀਬੱਧ",
   "predicate-due": "ਬਕਾਇਆ",

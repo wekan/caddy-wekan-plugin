@@ -1,4 +1,8 @@
 {
+  "globalSearch-instructions-operator-hash": "`__operator_label_abbrev__<name|color>` - ukufitshanisa `__operator_label__:<color>` loba `__operator_label__:<name>`",
+  "globalSearch-instructions-operator-label": "`__operator_label__:<color>` `__operator_label__:<name>` - amakhadi alelebula emadanisa *<color>* loba *<name>",
+  "operator-label": "ilebula",
+  "operator-label-abbrev": "#",
   "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - lapho *<sort-name>* kungokunye kwe-`__predicate_due__`, `__predicate_created__` loba `__predicate_modified__`. Ukuze uhlele ngokwehlayo, faka `-` phambi kwebizo lokuhlela.",
   "operator-sort": "ukuhlela",
   "predicate-due": "ukuphela",

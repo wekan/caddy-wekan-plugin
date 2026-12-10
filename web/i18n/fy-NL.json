@@ -1,4 +1,8 @@
 {
+  "globalSearch-instructions-operator-hash": "`__operator_label_abbrev__<name|color>` - ​​shorthand foar `__operator_label__:<color>` of `__operator_label__:<name>`",
+  "globalSearch-instructions-operator-label": "`__operator_label__:<color>` `__operator_label__:<name>` - kaarten mei in label dat oerienkomt mei *<color>* of *<name>",
+  "operator-label": "etiket",
+  "operator-label-abbrev": "#",
   "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - ​​wêrby *<sort-name>* ien is fan `__predicate_due__`, `__predicate_created__` of `__predicate_modified__`.  Foar in delgeande sortearring, pleats in `-` foar de sortenamme.",
   "operator-sort": "sortearje",
   "predicate-due": "ferfaldatum",

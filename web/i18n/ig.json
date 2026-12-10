@@ -1,4 +1,8 @@
 {
+  "globalSearch-instructions-operator-hash": "`__operator_label_abbrev__<name|color>` - ​​mkpirisi maka `__operator_label__:<color>` ma ọ bụ `__operator_label__:<name>`",
+  "globalSearch-instructions-operator-label": "`__operator_label__:<color>` `__operator_label__:<name>` - kaadị nwere akara dakọtara *<color>* ma ọ bụ *<name>",
+  "operator-label": "akara",
+  "operator-label-abbrev": "#",
   "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - ​​ebe *<sort-name>* bụ otu n'ime `__predicate_due__`, `__predicate_created__` ma ọ bụ `__predicate_modified__`.  Maka ụdị na-agbada, tinye `-` n'ihu ụdị aha ahụ.",
   "operator-sort": "ụdị",
   "predicate-due": "ruru",

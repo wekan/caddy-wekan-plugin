@@ -1,4 +1,8 @@
 {
+  "globalSearch-instructions-operator-hash": "`__operator_label_abbrev__<name|color>` - `__operator_label__:<color>` 或 `__operator_label__:<name>` 的简写",
+  "globalSearch-instructions-operator-label": "`__operator_label__:<color>` `__operator_label__:<name>` - 标签与 *<color>* 或 *<name> 匹配的卡片",
+  "operator-label": "标签",
+  "operator-label-abbrev": "#",
   "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - 其中 *<sort-name>* 是 `__predicate_due__`、`__predicate_created__` 或 `__predicate_modified__` 之一。  对于降序排序，请在排序名称前面放置 `-`。",
   "operator-sort": "种类",
   "predicate-due": "到期的",

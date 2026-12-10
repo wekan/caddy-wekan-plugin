@@ -1,4 +1,8 @@
 {
+  "globalSearch-instructions-operator-hash": "`__operator_label_abbrev__<name|color>` - sifishaniso sa-`__operator_label__:<color>` noma `__operator_label__:<name>`",
+  "globalSearch-instructions-operator-label": "`__operator_label__:<color>` `__operator_label__:<name>` - emakhadi lanelebula lehambelana ne-*<color>* noma *<name>",
+  "operator-label": "ilebula",
+  "operator-label-abbrev": "#",
   "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - lapho *<sort-name>* kungulokunye kwa-`__predicate_due__`, `__predicate_created__` noma `__predicate_modified__`. Kute uhlele ngekuhlehla, beka `-` ngaphambi kweligama lekuhlela.",
   "operator-sort": "kuhlela",
   "predicate-due": "lokufanele",

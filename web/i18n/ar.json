@@ -1,4 +1,8 @@
 {
+  "globalSearch-instructions-operator-hash": "`__operator_label_abbrev__<name|color>` - اختصار لـ `__operator_label__:<color>` أو `__operator_label__:<name>`",
+  "globalSearch-instructions-operator-label": "`__operator_label__:<color>` `__operator_label__:<name>` - البطاقات التي بها تسمية مطابقة لـ *<color>* أو *<name>",
+  "operator-label": "تسمية",
+  "operator-label-abbrev": "#",
   "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - حيث يكون *<sort-name>* واحداً من `__predicate_due__` أو `__predicate_created__` أو `__predicate_modified__`. للفرز التنازلي، ضع `-` أمام اسم الفرز.",
   "operator-sort": "ترتيب",
   "predicate-due": "مستحق",

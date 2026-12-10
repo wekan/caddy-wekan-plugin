@@ -1,4 +1,8 @@
 {
+  "globalSearch-instructions-operator-hash": "`__operator_label_abbrev__<name|color>` - fanafohezana ny `__operator_label__:<color>` na `__operator_label__:<name>`",
+  "globalSearch-instructions-operator-label": "`__operator_label__:<color>` `__operator_label__:<name>` - karatra manana marika mifanaraka amin'ny *<color>* na *<name>",
+  "operator-label": "marika",
+  "operator-label-abbrev": "#",
   "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - izay *<sort-name>* dia iray amin'ny `__predicate_due__`, `__predicate_created__` na `__predicate_modified__`. Ho an'ny fandaminana midina, apetraho eo alohan'ny anaran'ny fandaminana ny `-`.",
   "operator-sort": "fandaminana",
   "predicate-due": "voatondro",

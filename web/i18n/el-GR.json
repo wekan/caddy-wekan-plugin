@@ -1,4 +1,8 @@
 {
+  "globalSearch-instructions-operator-hash": "`__operator_label_abbrev__<όνομα|χρώμα>` - συντομογραφία του `__operator_label__:<χρώμα>` ή του `__operator_label__:<όνομα>`",
+  "globalSearch-instructions-operator-label": "`__operator_label__:<χρώμα>` `__operator_label__:<όνομα>` - κάρτες με ετικέτα που ταιριάζει με το *<χρώμα>* ή το *<όνομα>*",
+  "operator-label": "ετικέτα",
+  "operator-label-abbrev": "#",
   "globalSearch-instructions-operator-sort": "`__operator_sort__:<όνομα ταξινόμησης>` - όπου το *<όνομα ταξινόμησης>* είναι ένα από τα `__predicate_due__`, `__predicate_created__` ή `__predicate_modified__`.  Για φθίνουσα ταξινόμηση, βάλτε ένα `-` πριν από το όνομα.",
   "operator-sort": "ταξινόμηση",
   "predicate-due": "προθεσμία",

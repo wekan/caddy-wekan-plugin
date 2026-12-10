@@ -1,4 +1,8 @@
 {
+  "globalSearch-instructions-operator-hash": "`__operator_label_abbrev__<name|color>` - `__operator_label__:<color>` немесе `__operator_label__:<name>` қысқартуы",
+  "globalSearch-instructions-operator-label": "`__operator_label__:<color>` `__operator_label__:<name>` - *<color>* немесе *<name>* сәйкес белгісі бар карточкалар",
+  "operator-label": "белгі",
+  "operator-label-abbrev": "#",
   "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - мұнда *<sort-name>* `__predicate_due__`, `__predicate_created__` немесе `__predicate_modified__` мәндерінің бірі. Кему ретімен сұрыптау үшін сұрыптау атауының алдына `-` қойыңыз.",
   "operator-sort": "сұрыптау",
   "predicate-due": "мерзім",

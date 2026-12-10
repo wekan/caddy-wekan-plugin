@@ -1,4 +1,8 @@
 {
+  "globalSearch-instructions-operator-hash": "`__operator_label_abbrev__<name|color>` - خلاصه‌ای برای `__operator_label__:<color>` یا `__operator_label__:<name>`",
+  "globalSearch-instructions-operator-label": "`__operator_label__:<color>` `__operator_label__:<name>` - کارت‌هایی که برچسبی منطبق با *<color>* یا *<name>* دارند",
+  "operator-label": "لیبل",
+  "operator-label-abbrev": "#",
   "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - که در آن *<sort-name>* یکی از `__predicate_due__`، `__predicate_created__` یا `__predicate_modified__` است. برای مرتب‌سازی نزولی، `-` را پیش از نام مرتب‌سازی قرار دهید.",
   "operator-sort": "مرتب سازی",
   "predicate-due": "ناشی از",

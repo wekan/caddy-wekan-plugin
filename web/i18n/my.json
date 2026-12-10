@@ -1,4 +1,8 @@
 {
+  "globalSearch-instructions-operator-hash": "`__operator_label_abbrev__<name|color>` - `__operator_label__:<color>` သို့မဟုတ် `__operator_label__:<name>` ၏ အတိုကောက်",
+  "globalSearch-instructions-operator-label": "`__operator_label__:<color>` `__operator_label__:<name>` - *<color>* သို့မဟုတ် *<name>* နှင့် ကိုက်ညီသည့် အညွှန်းရှိသော ကတ်များ",
+  "operator-label": "အညွှန်း",
+  "operator-label-abbrev": "#",
   "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - *<sort-name>* သည် `__predicate_due__`, `__predicate_created__` သို့မဟုတ် `__predicate_modified__` တစ်ခုဖြစ်သည်။ ကြီးစဉ်ငယ်လိုက် စီရန် အမည်ရှေ့တွင် `-` ထည့်ပါ။",
   "operator-sort": "အစီအစဉ်",
   "predicate-due": "သတ်မှတ်ရက်",

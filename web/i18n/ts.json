@@ -1,4 +1,8 @@
 {
+  "globalSearch-instructions-operator-hash": "`__operator_label_abbrev__<name|color>` - ndlela yo komisa ya `__operator_label__:<color>` kumbe `__operator_label__:<name>`",
+  "globalSearch-instructions-operator-label": "`__operator_label__:<color>` `__operator_label__:<name>` - makhadi lama nga na xikombiso lexi fambelanaka na *<color>* kumbe *<name>",
+  "operator-label": "leyibuli",
+  "operator-label-abbrev": "#",
   "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - laha *<sort-name>* ku nga xin'we xa `__predicate_due__`, `__predicate_created__` kumbe `__predicate_modified__`.  Ku hlela ku suka ehenhla ku ya ehansi, veka `-` emahlweni ka vito ra ku hlela.",
   "operator-sort": "hlela",
   "predicate-due": "fanele",

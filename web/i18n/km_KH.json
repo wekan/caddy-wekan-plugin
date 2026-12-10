@@ -1,4 +1,8 @@
 {
+  "globalSearch-instructions-operator-hash": "`__operator_label_abbrev__<name|color>` - ​​អក្សរកាត់សម្រាប់ `__operator_label__:<color>` ឬ `__operator_label__:<name>`",
+  "globalSearch-instructions-operator-label": "`__operator_label__:<color>` `__operator_label__:<name>` - កាតដែលមានស្លាកផ្គូផ្គង *<color>* ឬ *<name>",
+  "operator-label": "ស្លាក",
+  "operator-label-abbrev": "#",
   "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - ​​ដែល *<sort-name>* គឺជាផ្នែកមួយនៃ `__predicate_due__`, `__predicate_created__` ឬ `__predicate_modified__` ។  សម្រាប់ការតម្រៀបចុះក្រោម សូមដាក់ `-` នៅពីមុខឈ្មោះតម្រៀប។",
   "operator-sort": "តម្រៀប",
   "predicate-due": "ដល់​កំណត់",

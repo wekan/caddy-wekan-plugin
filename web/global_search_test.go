@@ -177,3 +177,49 @@ func TestGlobalSearchLocalizedSort(t *testing.T) {
 		t.Fatalf("localized descending sort should preserve the search text and break ties by ID, got %#v", query)
 	}
 }
+
+func TestGlobalSearchLabels(t *testing.T) {
+	w := newTestWeKan(t)
+	owner := w.seedUser(t, "ann", "pw")
+	client := w.client(t)
+	w.signIn(t, client, "ann", "pw")
+	token := login(t, w, "ann")
+	updates := func(collection, id string, values bson.M) {
+		t.Helper()
+		if _, err := w.db.Collection(collection).UpdateOne(t.Context(), bson.M{"_id": id},
+			bson.M{"$set": values}); err != nil {
+			t.Fatal(err)
+		}
+	}
+	updates("users", owner.ID, bson.M{"profile.language": "fi"})
+	for _, fixture := range []struct {
+		title, label, color string
+	}{
+		{"Candidate card", "Release [candidate]", "blue"},
+		{"Ready card", "Ready", "green"},
+		{"Other card", "Different label", "red"},
+	} {
+		board := newRESTBoard(t, w, token, fixture.title+" board")
+		updates("boards", board.ID, bson.M{"labels": []Label{{ID: "shared-label", Name: fixture.label, Color: fixture.color}}})
+		updates("cards", board.Card, bson.M{"title": fixture.title, "labelIds": bson.A{"shared-label"}})
+	}
+	for _, tc := range []struct {
+		query   string
+		matches []string
+	}{
+		{`nimilappu:"[candidate]"`, []string{"Candidate card"}},
+		{`#GREEN label:blue`, []string{"Candidate card", "Ready card"}},
+		{`#[candidate] title:Ready`, nil},
+	} {
+		res, html := get(t, client, w.srv.URL+"/global-search?q="+url.QueryEscape(tc.query))
+		if res.StatusCode != 200 || strings.Count(html, "result-card-wrapper") != len(tc.matches) {
+			t.Errorf("%q: expected %d results, got HTTP %d and %d results", tc.query, len(tc.matches), res.StatusCode, strings.Count(html, "result-card-wrapper"))
+			continue
+		}
+		for _, title := range tc.matches {
+			if !strings.Contains(html, title) {
+				t.Errorf("%q: missing %q", tc.query, title)
+			}
+		}
+	}
+}

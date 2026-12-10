@@ -1,4 +1,8 @@
 {
+  "globalSearch-instructions-operator-hash": "`__operator_label_abbrev__<name|color>` - founga nounou ki he `__operator_label__:<color>` pe `__operator_label__:<name>`",
+  "globalSearch-instructions-operator-label": "`__operator_label__:<color>` `__operator_label__:<name>` - ngaahi kaati ʻoku ʻi ai ha fakaʻilonga ʻoku fehoanaki mo e *<color>* pe *<name>",
+  "operator-label": "fakailonga",
+  "operator-label-abbrev": "#",
   "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - ʻa ia ko e *<sort-name>* ko e taha ʻo e `__predicate_due__`, `__predicate_created__` pe `__predicate_modified__`.  Ki ha fakahokohoko fakasiʻisiʻi, tuku ha `-` ʻi muʻa ʻi he hingoa fakahokohoko.",
   "operator-sort": "hokohoko",
   "predicate-due": "ngataanga",

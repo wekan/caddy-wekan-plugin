@@ -1,4 +1,8 @@
 {
+  "globalSearch-instructions-operator-hash": "`__operator_label_abbrev__<name|color>` - shorthand ku lwa `__operator_label__:<color>` oba `__operator_label__:<name>`",
+  "globalSearch-instructions-operator-label": "`__operator_label__:<color>` `__operator_label__:<name>` - kaadi ekyo have kabonero matching *<color>* oba *<name>",
+  "operator-label": "kabonero",
+  "operator-label-abbrev": "#",
   "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - wa *<sort-name>* kiri one lya `__predicate_due__`, `__predicate_created__` oba `__predicate_modified__`. Ku lwa descending tegeka, place `-` mu front lya tegeka linnya.",
   "operator-sort": "tegeka",
   "predicate-due": "olusembayo",

@@ -1,4 +1,8 @@
 {
+  "globalSearch-instructions-operator-hash": "`__operator_label_abbrev__<name|color>` - mallongigo por `__operator_label__:<color>` aŭ `__operator_label__:<name>`",
+  "globalSearch-instructions-operator-label": "`__operator_label__:<color>` `__operator_label__:<name>` - kartoj, kiuj havas etikedon kongruan kun *<color>* aŭ *<name>",
+  "operator-label": "etikedo",
+  "operator-label-abbrev": "#",
   "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - kie *<sort-name>* estas unu el `__predicate_due__`, `__predicate_created__` aŭ `__predicate_modified__`.  Por malkreskanta ordigo, metu `-` antaŭ la nomon de la ordigo.",
   "operator-sort": "ordigo",
   "predicate-due": "limdato",

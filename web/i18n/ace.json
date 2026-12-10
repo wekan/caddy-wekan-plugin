@@ -1,4 +1,8 @@
 {
+  "globalSearch-instructions-operator-hash": "`__operator_label_abbrev__<name|color>` - singkatan keu `__operator_label__:<color>` atawa `__operator_label__:<name>`",
+  "globalSearch-instructions-operator-label": "`__operator_label__:<color>` `__operator_label__:<name>` - kad nyang na label nyang cocok ngon *<color>* atawa *<name>",
+  "operator-label": "labe",
+  "operator-label-abbrev": "#",
   "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - nyang *<sort-name>* saboh nibak `__predicate_due__`, `__predicate_created__` atawa `__predicate_modified__`. Keu susun meunuron, peuduek `-` di keue nama susun.",
   "operator-sort": "susun",
   "predicate-due": "akhé",

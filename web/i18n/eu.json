@@ -1,4 +1,8 @@
 {
+  "globalSearch-instructions-operator-hash": "`__operator_label_abbrev__<name|color>` - `__operator_label__:<color>` edo `__operator_label__:<name>` eragileen laburdura",
+  "globalSearch-instructions-operator-label": "`__operator_label__:<color>` `__operator_label__:<name>`: fitxes que tenen una etiqueta que coincideix amb *<color>* o *<name>",
+  "operator-label": "etiketa",
+  "operator-label-abbrev": "#",
   "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - non *<sort-name>* hauetako bat den: `__predicate_due__`, `__predicate_created__` edo `__predicate_modified__`.  Beheranzko ordenarako, jarri `-` ordena-izenaren aurrean.",
   "operator-sort": "ordenatu",
   "predicate-due": "epemuga",

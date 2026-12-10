@@ -1,4 +1,8 @@
 {
+  "globalSearch-instructions-operator-hash": "`__operator_label_abbrev__<name|color>` - forma abreujada de `__operator_label__:<color>` o `__operator_label__:<name>`",
+  "globalSearch-instructions-operator-label": "`__operator_label__:<color>` `__operator_label__:<name>` - cartas amb una etiqueta que correspond a *<color>* o *<name>*.",
+  "operator-label": "etiqueta",
+  "operator-label-abbrev": "#",
   "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - *<sort-name>* es `__predicate_due__`, `__predicate_created__` o `__predicate_modified__`. Per un tri descreissent, plaçatz un `-` davant lo nom del tri.",
   "operator-sort": "ordenar",
   "predicate-due": "d'expiration",

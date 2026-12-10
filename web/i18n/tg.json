@@ -1,4 +1,8 @@
 {
+  "globalSearch-instructions-operator-hash": "`__operator_label_abbrev__<name|color>` - шакли кӯтоҳи `__operator_label__:<color>` ё `__operator_label__:<name>`",
+  "globalSearch-instructions-operator-label": "`__operator_label__:<color>` `__operator_label__:<name>` - кортҳое, ки барчаспи мувофиқ ба *<color>* ё *<name> доранд",
+  "operator-label": "барчасп",
+  "operator-label-abbrev": "#",
   "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - дар он *<sort-name>* яке аз `__predicate_due__`, `__predicate_created__` ё `__predicate_modified__` аст. Барои мураттабсозии поёнрав `-`-ро пеши номи мураттабсозӣ гузоред.",
   "operator-sort": "мураттаб",
   "predicate-due": "муҳлат",

@@ -1,4 +1,8 @@
 {
+  "globalSearch-instructions-operator-hash": "`__operator_label_abbrev__<name|color>` - `__operator_label__:<color>` ᎠᎴ `__operator_label__:<name>` ᎤᏍᏗ ᎪᏪᎵ",
+  "globalSearch-instructions-operator-label": "`__operator_label__:<color>` `__operator_label__:<name>` - ᎪᏪᎵ *<color>* ᎠᎴ *<name>* ᎢᎦᏛ ᎤᏠᏯᏍᏗ ᎠᏂᏯᎢ ᏗᎪᏪᎵ ᏗᏍᏗ",
+  "operator-label": "ᎪᏪᎵ",
+  "operator-label-abbrev": "#",
   "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - *<sort-name>* ᎯᎠ ᎢᎦᏛ ᎨᏒ `__predicate_due__`, `__predicate_created__` ᎠᎴ `__predicate_modified__`.  ᎡᎳᏗ ᏗᎦᎵᏍᏙᏗ, `-` ᎢᎬᏱ ᎦᎵᏍᏓᏁᏟᏴᏍᏗ ᎤᏙᎥ ᎯᎳ.",
   "operator-sort": "ᎦᎵᏍᏓᏁᏟᏴᏍᏗ",
   "predicate-due": "ᎤᎵᏍᏆᏗ",

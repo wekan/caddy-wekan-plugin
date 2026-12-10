@@ -1,4 +1,8 @@
 {
+  "globalSearch-instructions-operator-hash": "`__operator_label_abbrev__<name|color>` - berradur evit `__operator_label__:<color>` pe `__operator_label__:<name>`",
+  "globalSearch-instructions-operator-label": "`__operator_label__:<color>` `__operator_label__:<name>` - kartennoù gant un dikedenn a glot gant *<color>* pe *<name>*",
+  "operator-label": "etiket",
+  "operator-label-abbrev": "#",
   "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - unan eus `__predicate_due__`, `__predicate_created__` pe `__predicate_modified__` eo *<sort-name>*. Evit urzhiañ dre ziskenn, lakait `-` dirak anv an urzhiañ.",
   "operator-sort": "urzhiañ",
   "predicate-due": "da zavod",

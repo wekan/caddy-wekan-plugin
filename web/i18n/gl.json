@@ -1,4 +1,8 @@
 {
+  "globalSearch-instructions-operator-hash": "`__operator_label_abbrev__<name|color>` - abreviatura de `__operator_label__:<color>` ou `__operator_label__:<name>`",
+  "globalSearch-instructions-operator-label": "`__operator_label__:<color>` `__operator_label__:<name>` - tarxetas que teñen unha etiqueta que coincide con *<color>* ou *<name>*",
+  "operator-label": "etiqueta",
+  "operator-label-abbrev": "#",
   "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - onde *<sort-name>* é un de `__predicate_due__`, `__predicate_created__` ou `__predicate_modified__`. Para unha ordenación descendente, pon un `-` diante do nome de ordenación.",
   "operator-sort": "ordenar",
   "predicate-due": "vencemento",

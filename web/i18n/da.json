@@ -1,4 +1,8 @@
 {
+  "globalSearch-instructions-operator-hash": "`__operator_label_abbrev__<name|color>` - forkortelse for `__operator_label__:<color>` eller `__operator_label__:<name>`",
+  "globalSearch-instructions-operator-label": "`__operator_label__:<color>` `__operator_label__:<name>` - kort med en etiket, der matcher *<color>* eller *<name>",
+  "operator-label": "etikette",
+  "operator-label-abbrev": "#",
   "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - hvor *<sort-name>* er en af `__predicate_due__`, `__predicate_created__` eller `__predicate_modified__`. Sæt et `-` foran sorteringsnavnet for faldende sortering.",
   "operator-sort": "sortér",
   "predicate-due": "forfalder",

@@ -1,4 +1,8 @@
 {
+  "globalSearch-instructions-operator-hash": "`__operator_label_abbrev__<name|color>` - 的简写 `__operator_label__:1` 或 `__operator_label__:2`",
+  "globalSearch-instructions-operator-label": "`__operator_label__:<color>` `__operator_label__:<name>` - 标签与 *<color>* 或 *<name> 匹配的卡片",
+  "operator-label": "标签",
+  "operator-label-abbrev": "#",
   "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - 其中 *<sort-name>* 为 `__predicate_due__`、`__predicate_created__` 或 `__predicate_modified__` 之一。要按降序排序，请在排序名称前放置 `-`。",
   "operator-sort": "排序",
   "predicate-due": "至",

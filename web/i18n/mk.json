@@ -1,4 +1,8 @@
 {
+  "globalSearch-instructions-operator-hash": "`__operator_label_abbrev__<name|color>` — кратенка за `__operator_label__:<color>` или `__operator_label__:<name>`",
+  "globalSearch-instructions-operator-label": "`__operator_label__:<color>` `__operator_label__:<name>` — карти со ознака што одговара на бојата *<color>* или името *<name>*",
+  "operator-label": "етикет",
+  "operator-label-abbrev": "#",
   "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` — каде што *<sort-name>* е едно од `__predicate_due__`, `__predicate_created__` или `__predicate_modified__`. За опаѓачко подредување, ставете `-` пред името на подредувањето.",
   "operator-sort": "подреди",
   "predicate-due": "срок",

@@ -1,4 +1,8 @@
 {
+  "globalSearch-instructions-operator-hash": "`__operator_label_abbrev__<name|color>` - ​​isifinyezo sokuthi `__operator_label__:<color>` noma `__operator_label__:<name>`",
+  "globalSearch-instructions-operator-label": "`__operator_label__:<color>` `__operator_label__:<name>` - amakhadi anelebula ehambisanayo *<color>* noma *<name>",
+  "operator-label": "ilebula",
+  "operator-label-abbrev": "#",
   "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - ​​lapho *<sort-name>* ingenye ye-`__predicate_due__`, `__predicate_created__` noma `__predicate_modified__`.  Ukuze uthole uhlobo olwehlayo, beka `-` ngaphambi kwegama lokuhlunga.",
   "operator-sort": "hlunga",
   "predicate-due": "ngenxa",

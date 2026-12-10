@@ -1,4 +1,8 @@
 {
+  "globalSearch-instructions-operator-hash": "`__operator_label_abbrev__<name|color>` - scurtada per `__operator_label__:<color>` o `__operator_label__:<name>`",
+  "globalSearch-instructions-operator-label": "`__operator_label__:<color>` `__operator_label__:<name>` - ciartes aventi un'eticheta corrispondente a *<color>* o *<name>*",
+  "operator-label": "eticheta",
+  "operator-label-abbrev": "Scurta #",
   "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - dove *<sort-name>* ie uno di `__predicate_due__`, `__predicate_created__` o `__predicate_modified__`.  Per un ordine discendente, ajonté un `-` dinant al inom.",
   "operator-sort": "ordina",
   "predicate-due": "scadenza",

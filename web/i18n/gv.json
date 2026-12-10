@@ -1,4 +1,8 @@
 {
+  "globalSearch-instructions-operator-hash": "`__operator_label_abbrev__<name|color>` - giarey son `__operator_label__:<color>` ny `__operator_label__:<name>`",
+  "globalSearch-instructions-operator-label": "`__operator_label__:<color>` `__operator_label__:<name>` - kaartyn lesh cowrey ta coardail rish *<color>* ny *<name>",
+  "operator-label": "cowrey",
+  "operator-label-abbrev": "#",
   "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - raad ta *<sort-name>* unnane jeh `__predicate_due__`, `__predicate_created__` ny `__predicate_modified__`. Son reaghey sheese, cur `-` roish ennym y reaghey.",
   "operator-sort": "reaghey",
   "predicate-due": "cooie",

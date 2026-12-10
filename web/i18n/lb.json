@@ -1,4 +1,8 @@
 {
+  "globalSearch-instructions-operator-hash": "`__operator_label_abbrev__<name|color>` – Kurzform fir `__operator_label__:<color>` oder `__operator_label__:<name>`",
+  "globalSearch-instructions-operator-label": "`__operator_label__:<color>` `__operator_label__:<name>` – Kaarten, déi eng Etikett hunn, op déi *<color>* oder *<name> passt",
+  "operator-label": "Label",
+  "operator-label-abbrev": "Optioun: #",
   "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` – wou *<sort-name>* eent vun `__predicate_due__`, `__predicate_created__` oder `__predicate_modified__` ass.  Fir ofsteigend ze sortéieren, setzt en `-` virum Numm vun der Sortéierung.",
   "operator-sort": "sortieren",
   "predicate-due": "Fällig",

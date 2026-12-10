@@ -1,4 +1,8 @@
 {
+  "globalSearch-instructions-operator-hash": "`__operator_label_abbrev__<name|color>` - stytting fyrir `__operator_label__:<color>` eða `__operator_label__:<name>`",
+  "globalSearch-instructions-operator-label": "`__operator_label__:<color>` `__operator_label__:<name>` - spjöld með merki sem samsvarar *<color>* eða *<name>",
+  "operator-label": "merki",
+  "operator-label-abbrev": "#",
   "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - þar sem *<sort-name>* er eitt af `__predicate_due__`, `__predicate_created__` eða `__predicate_modified__`. Settu `-` fyrir framan röðunarheitið fyrir lækkandi röðun.",
   "operator-sort": "röðun",
   "predicate-due": "skil",

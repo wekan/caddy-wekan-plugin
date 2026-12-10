@@ -1,4 +1,8 @@
 {
+  "globalSearch-instructions-operator-hash": "`__operator_label_abbrev__<name|color>` - singkatan untuk `__operator_label__:<color>` atau `__operator_label__:<name>`",
+  "globalSearch-instructions-operator-label": "`__operator_label__:<color>` `__operator_label__:<name>` - kartu yang memiliki label yang cocok dengan *<color>* atau *<name>",
+  "operator-label": "labe",
+  "operator-label-abbrev": "#",
   "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - di mana *<sort-name>* adalah salah satu dari `__predicate_due__`, `__predicate_created__` atau `__predicate_modified__`.  Untuk urutan menurun, tempatkan `-` di depan nama sort.",
   "operator-sort": "urutkan",
   "predicate-due": "sampai",

@@ -1,4 +1,8 @@
 {
+  "globalSearch-instructions-operator-hash": "`__operator_label_abbrev__<name|color>` - کورتکراوەی `__operator_label__:<color>` یان `__operator_label__:<name>`",
+  "globalSearch-instructions-operator-label": "`__operator_label__:<color>` `__operator_label__:<name>` - کارتانی خاوەن ناونیشانێکی گونجاو لەگەڵ *<color>* یان *<name>",
+  "operator-label": "ناونیشان",
+  "operator-label-abbrev": "#",
   "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - کە *<sort-name>* یەکێکە لە `__predicate_due__`، `__predicate_created__` یان `__predicate_modified__`. بۆ ڕیزکردنی پێچەوانە، `-` لە پێش ناوی ڕیزکردن دابنێ.",
   "operator-sort": "ڕیزکردن",
   "predicate-due": "کۆتایی",

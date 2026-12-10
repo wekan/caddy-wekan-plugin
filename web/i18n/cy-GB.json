@@ -1,4 +1,8 @@
 {
+  "globalSearch-instructions-operator-hash": "`__operator_label_abbrev__<name|color>` - ​​llaw fer ar gyfer `__operator_label__:<color>` neu `__operator_label__:<name>`",
+  "globalSearch-instructions-operator-label": "`__operator_label__:<color>` `__operator_label__:<name>` - cardiau sydd â label yn cyfateb i *<color>* neu *<name>",
+  "operator-label": "gweithredydd label",
+  "operator-label-abbrev": "#",
   "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - ​​lle mae *<sort-name>* yn un o `__predicate_due__`, `__predicate_created__` neu `__predicate_modified__`.  Ar gyfer math disgynnol, rhowch `-` o flaen yr enw didoli.",
   "operator-sort": "didoli",
   "predicate-due": "dyledus",

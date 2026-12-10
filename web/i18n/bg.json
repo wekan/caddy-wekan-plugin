@@ -1,4 +1,8 @@
 {
+  "globalSearch-instructions-operator-hash": "`__operator_label_abbrev__<име|цвят>` - съкратен запис за `__operator_label__:<цвят>` или `__operator_label__:<име>`",
+  "globalSearch-instructions-operator-label": "`__operator_label__:<цвят>` `__operator_label__:<име>` - карти с етикет, съответстващ на *<цвят>* или *<име>*",
+  "operator-label": "етикет",
+  "operator-label-abbrev": "#",
   "globalSearch-instructions-operator-sort": "`__operator_sort__:<име за сортиране>` - където *<име за сортиране>* е едно от `__predicate_due__`, `__predicate_created__` или `__predicate_modified__`. За низходящо сортиране поставете `-` пред името за сортиране.",
   "operator-sort": "подреди",
   "predicate-due": "срок",

@@ -1,4 +1,8 @@
 {
+  "globalSearch-instructions-operator-hash": "`__operator_label_abbrev__<name|color>` - skrót dlŏ `__operator_label__:<color>` abo `__operator_label__:<name>`",
+  "globalSearch-instructions-operator-label": "`__operator_label__:<color>` `__operator_label__:<name>` - karty z etykietą pasującą do *<color>* abo *<name>",
+  "operator-label": "etykietę",
+  "operator-label-abbrev": "#",
   "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - gdzie *<sort-name>* je jednym z `__predicate_due__`, `__predicate_created__` abo `__predicate_modified__`.  Aby sortować malejąco, umieść znak `-` przed operatorem.",
   "operator-sort": "kategoria",
   "predicate-due": "wykonania",

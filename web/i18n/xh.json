@@ -1,4 +1,8 @@
 {
+  "globalSearch-instructions-operator-hash": "`__operator_label_abbrev__<name|color>` -isandla esifutshane se-`__operator_label__:<color>` okanye `__operator_label__:<name>`",
+  "globalSearch-instructions-operator-label": "`__operator_label__:<color>` `__operator_label__:<name>` - amakhadi anelebhile ehambelanayo *<color>* okanye *<name>",
+  "operator-label": "ileyibhile",
+  "operator-label-abbrev": "#",
   "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - ​​apho *<sort-name>* yenye ye `__predicate_due__`, `__predicate_created__` okanye `__predicate_modified__`.  Kuhlobo oluhlayo, beka i-`-` phambi kohlobo lwegama.",
   "operator-sort": "uhlobo",
   "predicate-due": "ngenxa",

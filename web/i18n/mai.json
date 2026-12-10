@@ -1,4 +1,8 @@
 {
+  "globalSearch-instructions-operator-hash": "`__operator_label_abbrev__<name|color>` - `__operator_label__:<color>` वा `__operator_label__:<name>` केर संक्षिप्त रूप",
+  "globalSearch-instructions-operator-label": "`__operator_label__:<color>` `__operator_label__:<name>` - *<color>* वा *<name> सँ मिलैत लेबलवाला कार्ड",
+  "operator-label": "लेबल",
+  "operator-label-abbrev": "#",
   "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - जतय *<sort-name>* `__predicate_due__`, `__predicate_created__` वा `__predicate_modified__` मे सँ एक अछि। उतरैत क्रम लेल क्रम नामक आगाँ `-` राखू।",
   "operator-sort": "क्रम",
   "predicate-due": "नियत",

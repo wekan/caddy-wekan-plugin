@@ -1,4 +1,8 @@
 {
+  "globalSearch-instructions-operator-hash": "`__operator_label_abbrev__<name|color>` - uburyo bugufi bwa `__operator_label__:<color>` canke `__operator_label__:<name>`",
+  "globalSearch-instructions-operator-label": "`__operator_label__:<color>` `__operator_label__:<name>` - amakarata afise akarango gahuye na *<color>* canke *<name>",
+  "operator-label": "akarango",
+  "operator-label-abbrev": "#",
   "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - aho *<sort-name>* ari kimwe muri `__predicate_due__`, `__predicate_created__` canke `__predicate_modified__`. Kugira utunganye uva hejuru umanuka, shira `-` imbere y'izina ry'itunganywa.",
   "operator-sort": "gutunganya",
   "predicate-due": "igihe ntarengwa",

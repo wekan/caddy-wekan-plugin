@@ -1,4 +1,8 @@
 {
+  "globalSearch-instructions-operator-hash": "`__operator_label_abbrev__<name|color>` - ​​`__operator_label__:<color>` yoki `__operator_label__:<name>` uchun qisqartma",
+  "globalSearch-instructions-operator-label": "`__operator_label__:<color>` `__operator_label__:<name>` - *<color>* yoki *<name> ga mos keladigan yorliqli kartalar",
+  "operator-label": "yorliq",
+  "operator-label-abbrev": "#",
   "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - ​​bu erda *<sort-name>* `__predicate_due__`, `__predicate_created__` yoki `__predicate_modified__` dan biri.  Kamayuvchi saralash uchun tartib nomining oldiga `-` belgisini qo'ying.",
   "operator-sort": "saralash",
   "predicate-due": "muddati",

@@ -1,4 +1,8 @@
 {
+  "globalSearch-instructions-operator-hash": "`__operator_label_abbrev__<name|color>` - skrócenié dlô `__operator_label__:<color>` abò `__operator_label__:<name>`",
+  "globalSearch-instructions-operator-label": "`__operator_label__:<color>` `__operator_label__:<name>` - kôrtë z etichetą pasowną do *<color>* abò *<name>",
+  "operator-label": "eticheta",
+  "operator-label-abbrev": "#",
   "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - gdze *<sort-name>* je jednym z `__predicate_due__`, `__predicate_created__` abò `__predicate_modified__`. Dlô sortowaniô òd nôwiãkszégò do nômniészégò wstawi `-` przed mionã sortowaniô.",
   "operator-sort": "sortowanié",
   "predicate-due": "termin",

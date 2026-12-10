@@ -1,4 +1,8 @@
 {
+  "globalSearch-instructions-operator-hash": "`__operator_label_abbrev__<name|color>` - `__operator_label__:<color>` କିମ୍ବା `__operator_label__:<name>` ପାଇଁ ସଂକ୍ଷିପ୍ତ ରୂପ",
+  "globalSearch-instructions-operator-label": "`__operator_label__:<color>` `__operator_label__:<name>` - କାର୍ଡ ଯେଉଁଥିରେ ଏକ ଲେବଲ୍ ମେଳ ଖାଉଛି *<color>* କିମ୍ବା *<name>*",
+  "operator-label": "ଲେବଲ୍",
+  "operator-label-abbrev": "#",
   "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - ଯେଉଁଠାରେ *<sort-name>* ହେଉଛି `__predicate_due__`, `__predicate_created__` କିମ୍ବା `__predicate_modified__` ମଧ୍ୟରୁ ଗୋଟିଏ। ଓଲଟା କ୍ରମ ପାଇଁ, କ୍ରମ ନାମ ସାମ୍ନାରେ ଏକ `-` ରଖନ୍ତୁ।",
   "operator-sort": "ସର୍ଟ",
   "predicate-due": "ଦେୟ",

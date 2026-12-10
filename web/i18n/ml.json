@@ -1,4 +1,8 @@
 {
+  "globalSearch-instructions-operator-hash": "`__operator_label_abbrev__<name|color>` - `__operator_label__:<color>` അല്ലെങ്കിൽ `__operator_label__:<name>` എന്നതിന്റെ ചുരുക്കരൂപം",
+  "globalSearch-instructions-operator-label": "`__operator_label__:<color>` `__operator_label__:<name>` - *<color>* അല്ലെങ്കിൽ *<name>*-മായി പൊരുത്തപ്പെടുന്ന ലേബലുള്ള കാർഡുകൾ",
+  "operator-label": "ലേബൽ",
+  "operator-label-abbrev": "#",
   "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - *<sort-name>* എന്നത് `__predicate_due__`, `__predicate_created__` അല്ലെങ്കിൽ `__predicate_modified__` എന്നിവയിൽ ഒന്നാണ്. അവരോഹണ ക്രമത്തിന് പേരിന് മുമ്പിൽ `-` നൽകുക.",
   "operator-sort": "ക്രമം",
   "predicate-due": "അവസാനതീയതി",

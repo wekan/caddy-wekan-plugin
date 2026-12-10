@@ -1,4 +1,8 @@
 {
+  "globalSearch-instructions-operator-hash": "`__operator_label_abbrev__<name|color>` - ​​סטענאָגראַפיע פֿאַר `__operator_label__:<color>` אָדער `__operator_label__:<name>`",
+  "globalSearch-instructions-operator-label": "`__operator_label__:<color>` `__operator_label__:<name>` - קאַרדס וואָס האָבן אַ פירמע וואָס ריכטן זיך *<color>* אָדער *<name>",
+  "operator-label": "פירמע",
+  "operator-label-abbrev": "#",
   "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - ​​ווו *<sort-name>* איז איינער פון `__predicate_due__`, `__predicate_created__` אָדער `__predicate_modified__`.  פֿאַר אַ אַראָפּגיין סאָרט, שטעלן אַ `-` אין פראָנט פון די סאָרט נאָמען.",
   "operator-sort": "סאָרט",
   "predicate-due": "רעכט",

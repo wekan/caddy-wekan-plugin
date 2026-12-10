@@ -1,4 +1,8 @@
 {
+  "globalSearch-instructions-operator-hash": "`__operator_label_abbrev__<name|color>` - `__operator_label__:<color>` वा `__operator_label__:<name>` को छोटकरी",
+  "globalSearch-instructions-operator-label": "`__operator_label__:<color>` `__operator_label__:<name>` - *<color>* वा *<name>* सँग मिल्ने लेबल भएका कार्डहरू",
+  "operator-label": "लेबल",
+  "operator-label-abbrev": "#",
   "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - जहाँ *<sort-name>* `__predicate_due__`, `__predicate_created__` वा `__predicate_modified__` मध्ये एक हो। घट्दो क्रममा क्रमबद्ध गर्न नामअघि `-` राख्नुहोस्।",
   "operator-sort": "क्रम",
   "predicate-due": "अन्तिम मिति",

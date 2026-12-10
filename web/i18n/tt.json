@@ -1,4 +1,8 @@
 {
+  "globalSearch-instructions-operator-hash": "`__operator_label_abbrev__<name|color>` - `__operator_label__:<color>` яки `__operator_label__:<name>` өчен кыскартма",
+  "globalSearch-instructions-operator-label": "`__operator_label__:<color>` `__operator_label__:<name>` - *<color>* яки *<name>* белән туры килгән тамгасы булган карточкалар",
+  "operator-label": "тамга",
+  "operator-label-abbrev": "#",
   "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - монда *<sort-name>* түбәндәгеләрнең берсе: `__predicate_due__`, `__predicate_created__` яки `__predicate_modified__`. Кимү тәртибендә тезү өчен тәртип исеменең алдына `-` куегыз.",
   "operator-sort": "тәртип",
   "predicate-due": "вакыт",

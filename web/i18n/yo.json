@@ -1,4 +1,8 @@
 {
+  "globalSearch-instructions-operator-hash": "`__operator_label_abbrev__<name|color>` - ​​shorthand fun `__operator_label__:<color>` tabi `__operator_label__:<name>`",
+  "globalSearch-instructions-operator-label": "`__operator_label__:<color>` `__operator_label__:<name>` - awọn kaadi ti o ni aami ibaamu *<color>* tabi *<name>",
+  "operator-label": "aami",
+  "operator-label-abbrev": "#",
   "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - ​​nibiti *<sort-name>* jẹ ọkan ninu `__predicate_due__`, `__predicate_created__` tabi `__predicate_modified__`.  Fun iru sokale, gbe `-` siwaju orukọ too naa.",
   "operator-sort": "too",
   "predicate-due": "nitori",

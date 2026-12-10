@@ -1,4 +1,8 @@
 {
+  "globalSearch-instructions-operator-hash": "`__operator_label_abbrev__<name|color>` – okrajšava za `__operator_label__:<color>` ali `__operator_label__:<name>`",
+  "globalSearch-instructions-operator-label": "`__operator_label__:<color>` `__operator_label__:<name>` – kartice z oznako, ki ustreza *<color>* ali *<name>*",
+  "operator-label": "oznaka",
+  "operator-label-abbrev": "#",
   "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` – *<sort-name>* je eden od `__predicate_due__`, `__predicate_created__` ali `__predicate_modified__`. Za padajoče razvrščanje postavite `-` pred ime razvrščanja.",
   "operator-sort": "razvrsti",
   "predicate-due": "rok",

@@ -1,4 +1,8 @@
 {
+  "globalSearch-instructions-operator-hash": "`__operator_label_abbrev__<name|color>` - gajeriyar hanya ta `__operator_label__:<color>` ko `__operator_label__:<name>`",
+  "globalSearch-instructions-operator-label": "`__operator_label__:<color>` `__operator_label__:<name>` - katunan da ke da alamar da ta dace da *<color>* ko *<name>",
+  "operator-label": "alama",
+  "operator-label-abbrev": "#",
   "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - inda *<sort-name>* yake ɗaya daga `__predicate_due__`, `__predicate_created__` ko `__predicate_modified__`. Don jeri mai gangarowa, sanya `-` a gaban sunan jeri.",
   "operator-sort": "jeri",
   "predicate-due": "ƙarewa",

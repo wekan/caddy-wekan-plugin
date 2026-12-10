@@ -1,4 +1,8 @@
 {
+  "globalSearch-instructions-operator-hash": "`__operator_label_abbrev__<name|color>` - bentuk ringkas bagi `__operator_label__:<color>` atau `__operator_label__:<name>`",
+  "globalSearch-instructions-operator-label": "`__operator_label__:<color>` `__operator_label__:<name>` - kad yang mempunyai label yang sepadan dengan *<color>* atau *<name>",
+  "operator-label": "labe",
+  "operator-label-abbrev": "#",
   "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - yang *<sort-name>* adalah salah satu daripada `__predicate_due__`, `__predicate_created__` atau `__predicate_modified__`.  Untuk susunan menurun, letakkan `-` di hadapan nama susunan.",
   "operator-sort": "isih",
   "predicate-due": "akhir",

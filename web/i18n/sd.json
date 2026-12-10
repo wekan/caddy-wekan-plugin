@@ -1,4 +1,8 @@
 {
+  "globalSearch-instructions-operator-hash": "`__operator_label_abbrev__<name|color>` - `__operator_label__:<color>` يا `__operator_label__:<name>` جو مختصر روپ",
+  "globalSearch-instructions-operator-label": "`__operator_label__:<color>` `__operator_label__:<name>` - *<color>* يا *<name>* سان ملندڙ ليبل وارا ڪارڊ",
+  "operator-label": "ليبل",
+  "operator-label-abbrev": "#",
   "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - جتي *<sort-name>* `__predicate_due__`، `__predicate_created__` يا `__predicate_modified__` مان هڪ آهي. لهندڙ ترتيب لاءِ ترتيب جي نالي اڳيان `-` رکو.",
   "operator-sort": "ترتيب",
   "predicate-due": "مقرر تاريخ",

@@ -1,4 +1,8 @@
 {
+  "globalSearch-instructions-operator-hash": "`__operator_label_abbrev__<name|color>` - `__operator_label__:<color>` е `__operator_label__:<name>` кӗске формӑчӗ",
+  "globalSearch-instructions-operator-label": "`__operator_label__:<color>` `__operator_label__:<name>` - *<color>* е *<name>* тӗсӗпе е ячӗпе килӗшекен паллӑллӑ карточкӑсем",
+  "operator-label": "паллӑ",
+  "operator-label-abbrev": "#",
   "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - *<sort-name>* ҫаксенчен пӗри: `__predicate_due__`, `__predicate_created__` е `__predicate_modified__`. Каялла йӗркелеме ят умне `-` лартӑр.",
   "operator-sort": "йӗркелев",
   "predicate-due": "вӗҫленмелли",

@@ -1,4 +1,8 @@
 {
+  "globalSearch-instructions-operator-hash": "`__operator_label_abbrev__<이름|색상>` - `__operator_label__:<색상>` 또는 `__operator_label__:<이름>` 의 줄임 표현",
+  "globalSearch-instructions-operator-label": "`__operator_label__:<색상>` `__operator_label__:<이름>` - *<색상>* 또는 *<이름>* 과 일치하는 라벨이 있는 카드",
+  "operator-label": "라벨",
+  "operator-label-abbrev": "#",
   "globalSearch-instructions-operator-sort": "`__operator_sort__:<정렬이름>` - *<정렬이름>* 은 `__predicate_due__`, `__predicate_created__`, `__predicate_modified__` 중 하나입니다. 내림차순으로 정렬하려면 정렬 이름 앞에 `-` 를 붙이세요.",
   "operator-sort": "정렬",
   "predicate-due": "마감",

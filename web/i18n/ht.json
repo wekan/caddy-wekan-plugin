@@ -1,4 +1,8 @@
 {
+  "globalSearch-instructions-operator-hash": "`__operator_label_abbrev__<name|color>` - fòm kout pou `__operator_label__:<color>` oswa `__operator_label__:<name>`",
+  "globalSearch-instructions-operator-label": "`__operator_label__:<color>` `__operator_label__:<name>` - kat ki gen yon etikèt ki koresponn ak *<color>* oswa *<name>",
+  "operator-label": "etikèt",
+  "operator-label-abbrev": "#",
   "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - kote *<sort-name>* se youn nan `__predicate_due__`, `__predicate_created__` oswa `__predicate_modified__`. Pou yon triyaj desandan, mete yon `-` devan non triyaj la.",
   "operator-sort": "triyaj",
   "predicate-due": "limit",

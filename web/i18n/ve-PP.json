@@ -1,4 +1,8 @@
 {
+  "globalSearch-instructions-operator-hash": "`__operator_label_abbrev__<name|color>` — lühüd muod `__operator_label__:<color>` libo `__operator_label__:<name>`",
+  "globalSearch-instructions-operator-label": "`__operator_label__:<color>` `__operator_label__:<name>` - kartad, miččil om znam, miččen muju om *<color>* libo nimi om *<name>*",
+  "operator-label": "znam",
+  "operator-label-abbrev": "#",
   "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - *<sort-name>* om üks neciš: `__predicate_due__`, `__predicate_created__` libo `__predicate_modified__`. Vastkarižen järgendusen täht pane `-` nimen edele.",
   "operator-sort": "järgenduz",
   "predicate-due": "märaig",

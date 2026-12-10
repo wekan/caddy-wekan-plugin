@@ -1,4 +1,8 @@
 {
+  "globalSearch-instructions-operator-hash": "`__operator_label_abbrev__<name|color>` - `__operator_label__:<color>` utaq `__operator_label__:<name>`-pa pisiyachisqan",
+  "globalSearch-instructions-operator-label": "`__operator_label__:<color>` `__operator_label__:<name>` - *<color>* utaq *<name>*wan tupaq unanchayuq kartakuna",
+  "operator-label": "unancha",
+  "operator-label-abbrev": "#",
   "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - *<sort-name>*qa kaykunamanta hukninmi: `__predicate_due__`, `__predicate_created__` utaq `__predicate_modified__`. Uraman ñiqichanapaqqa, ñiqichay sutip ñawpaqninpi `-` churay.",
   "operator-sort": "ñiqichay",
   "predicate-due": "tukuypacha",

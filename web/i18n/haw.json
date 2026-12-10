@@ -1,4 +1,8 @@
 {
+  "globalSearch-instructions-operator-hash": "`__operator_label_abbrev__<name|color>` - kolakanaka pola `__operator_label__:<color>` a i ʻole `__operator_label__:<name>`",
+  "globalSearch-instructions-operator-label": "`__operator_label__:<color>` `__operator_label__:<name>` - nā kāleka kaka loaʻa he lepili makakinaka *<color>* a i ʻole *<name>",
+  "operator-label": "lepili",
+  "operator-label-abbrev": "Ma ka ʻōlelo Hawaiʻi: #",
   "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - wahele *<sort-name>* he one o `__predicate_due__`, `__predicate_created__` a i ʻole `__predicate_modified__`.  pola he kekakenakinaka kolaka, palake he `-` i palonaka o ka kolaka inoa.",
   "operator-sort": "kolaka",
   "predicate-due": "kue",

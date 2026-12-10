@@ -1,4 +1,8 @@
 {
+  "globalSearch-instructions-operator-hash": "`__operator_label_abbrev__<name|color>` — `__operator_label__:<color>` эсвэл `__operator_label__:<name>`-ийн товчилсон хэлбэр",
+  "globalSearch-instructions-operator-label": "`__operator_label__:<color>` `__operator_label__:<name>` — *<color>* өнгө эсвэл *<name>* нэртэй тохирох шошготой картууд",
+  "operator-label": "шошго",
+  "operator-label-abbrev": "#",
   "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` — *<sort-name>* нь `__predicate_due__`, `__predicate_created__` эсвэл `__predicate_modified__`-ийн аль нэг байна. Буурах дарааллаар эрэмбэлэхийн тулд нэрийн өмнө `-` тавина.",
   "operator-sort": "Эрэмбэлэх",
   "predicate-due": "Дуусах хугацаа",

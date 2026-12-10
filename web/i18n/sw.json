@@ -1,4 +1,8 @@
 {
+  "globalSearch-instructions-operator-hash": "`__operator_label_abbrev__<name|color>` - ​​neno fupi la `__operator_label__:<color>` au `__operator_label__:<name>`",
+  "globalSearch-instructions-operator-label": "`__operator_label__:<color>` `__operator_label__:<name>` - kadi ambazo zina lebo inayolingana *<color>* au *<name>",
+  "operator-label": "lebo",
+  "operator-label-abbrev": "#",
   "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - ​​ambapo *<sort-name>* ni mojawapo ya `__predicate_due__`, `__predicate_created__` au `__predicate_modified__`.  Kwa aina ya kushuka, weka `-` mbele ya jina la kupanga.",
   "operator-sort": "aina",
   "predicate-due": "kutokana",

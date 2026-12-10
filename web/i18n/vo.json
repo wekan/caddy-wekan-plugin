@@ -1,4 +1,8 @@
 {
+  "globalSearch-instructions-operator-hash": "`__operator_label_abbrev__<name|color>` - brefükam pro `__operator_label__:<color>` u `__operator_label__:<name>`",
+  "globalSearch-instructions-operator-label": "`__operator_label__:<color>` `__operator_label__:<name>` - kads labü ninädapenäd, kel baiädon bai *<color>* u *<name>",
+  "operator-label": "etikedo",
+  "operator-label-abbrev": "#",
   "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - *<sort-name>* binon bal se `__predicate_due__`, `__predicate_created__` u `__predicate_modified__`. Pro sotam de gretikum lü smalikum, pladolös `-` fo nem sotama.",
   "operator-sort": "ordön",
   "predicate-due": "termadat",

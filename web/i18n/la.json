@@ -1,4 +1,8 @@
 {
+  "globalSearch-instructions-operator-hash": "`__operator_label_abbrev__<name|color>` - forma brevis pro `__operator_label__:<color>` aut `__operator_label__:<name>`",
+  "globalSearch-instructions-operator-label": "`__operator_label__:<color>` `__operator_label__:<name>` - chartae quae titulum habent colori *<color>* aut nomini *<name>* congruentem",
+  "operator-label": "titulus",
+  "operator-label-abbrev": "#",
   "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - ubi *<sort-name>* est `__predicate_due__`, `__predicate_created__` aut `__predicate_modified__`. Pro ordine descendente, pone `-` ante nomen ordinis.",
   "operator-sort": "ordo",
   "predicate-due": "debitum",

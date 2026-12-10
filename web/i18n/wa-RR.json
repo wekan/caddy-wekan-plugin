@@ -1,4 +1,8 @@
 {
+  "globalSearch-instructions-operator-hash": "`__operator_label_abbrev__<name|color>` - shorthand para ha `__operator_label__:<color>` o `__operator_label__:<name>`",
+  "globalSearch-instructions-operator-label": "`__operator_label__:<color>` `__operator_label__:<name>` - mga card nga may label nga natugma han *<color>* o *<name>",
+  "operator-label": "tigaman",
+  "operator-label-abbrev": "#",
   "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - diin an *<sort-name>* usa han `__predicate_due__`, `__predicate_created__` o `__predicate_modified__`.  Para ha pababa nga sort, ibutang an `-` ha atubangan han sort name.",
   "operator-sort": "pagsunod",
   "predicate-due": "takdangpetsa",

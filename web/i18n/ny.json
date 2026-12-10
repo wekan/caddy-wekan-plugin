@@ -1,4 +1,8 @@
 {
+  "globalSearch-instructions-operator-hash": "`__operator_label_abbrev__<name|color>` - njira yachidule ya `__operator_label__:<color>` kapena `__operator_label__:<name>`",
+  "globalSearch-instructions-operator-label": "`__operator_label__:<color>` `__operator_label__:<name>` - makhadi okhala ndi chizindikiro chofanana ndi *<color>* kapena *<name>",
+  "operator-label": "chizindikiro",
+  "operator-label-abbrev": "#",
   "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - pomwe *<sort-name>* ndi chimodzi mwa `__predicate_due__`, `__predicate_created__` kapena `__predicate_modified__`. Kuti musanje motsikira, ikani `-` kutsogolo kwa dzina la kasanjidwe.",
   "operator-sort": "sanjani",
   "predicate-due": "yomalizira",

@@ -1,4 +1,8 @@
 {
+  "globalSearch-instructions-operator-hash": "`__operator_label_abbrev__<name|color>` - `__operator_label__:<color>` гү, али `__operator_label__:<name>`-ай богони бэшэлгэ",
+  "globalSearch-instructions-operator-label": "`__operator_label__:<color>` `__operator_label__:<name>` - *<color>* гү, али *<name>*-тай таараха тэмдэгтэй картанууд",
+  "operator-label": "тэмдэг",
+  "operator-label-abbrev": "#",
   "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - *<sort-name>* нь `__predicate_due__`, `__predicate_created__` гү, али `__predicate_modified__`-эй нэгэн. Урбуулһан эрэмбэдэ эрэмбын нэрын урда `-` табигты.",
   "operator-sort": "эрэмбэ",
   "predicate-due": "дүүргэхэ",

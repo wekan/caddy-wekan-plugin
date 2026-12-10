@@ -1,4 +1,8 @@
 {
+  "globalSearch-instructions-operator-hash": "`__operator_label_abbrev__<name|color>` - `__operator_label__:<color>` ಅಥವಾ `__operator_label__:<name>` ಗೆ ಸಂಕ್ಷಿಪ್ತ ರೂಪ",
+  "globalSearch-instructions-operator-label": "`__operator_label__:<color>` `__operator_label__:<name>` - *<color>* ಅಥವಾ *<name> ಗೆ ಹೊಂದುವ ಲೇಬಲ್ ಹೊಂದಿರುವ ಕಾರ್ಡ್‌ಗಳು",
+  "operator-label": "ಲೇಬಲ್",
+  "operator-label-abbrev": "#",
   "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - ಇಲ್ಲಿ *<sort-name>* ಎಂಬುದು `__predicate_due__`, `__predicate_created__` ಅಥವಾ `__predicate_modified__` ಗಳಲ್ಲಿ ಒಂದಾಗಿದೆ. ಅವರೋಹಣ ವಿಂಗಡಣೆಗೆ ವಿಂಗಡಣೆ ಹೆಸರಿನ ಮುಂದೆ `-` ಇರಿಸಿ.",
   "operator-sort": "ವಿಂಗಡಣೆ",
   "predicate-due": "ಕೊನೆಯ ದಿನಾಂಕ",

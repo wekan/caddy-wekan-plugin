@@ -1,4 +1,8 @@
 {
+  "globalSearch-instructions-operator-hash": "`__operator_label_abbrev__<name|color>` - скарот для `__operator_label__:<color>` або `__operator_label__:<name>`",
+  "globalSearch-instructions-operator-label": "`__operator_label__:<color>` `__operator_label__:<name>` - карткі, якія маюць метку, што адпавядае *<color>* або *<name>",
+  "operator-label": "метка",
+  "operator-label-abbrev": "#",
   "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - дзе *<sort-name>* адзін з `__predicate_due__`, `__predicate_created__` або `__predicate_modified__`. Для сартавання па змяншэнні размясціце `-` перад назвай сартавання.",
   "operator-sort": "сартаванне",
   "predicate-due": "тэрмін",

@@ -1,4 +1,8 @@
 {
+  "globalSearch-instructions-operator-hash": "`__operator_label_abbrev__<name|color>` - gàttal bu `__operator_label__:<color>` walla `__operator_label__:<name>`",
+  "globalSearch-instructions-operator-label": "`__operator_label__:<color>` `__operator_label__:<name>` - karta yi am etiket bu dëppoo ak *<color>* walla *<name>*",
+  "operator-label": "etiket",
+  "operator-label-abbrev": "#",
   "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - *<sort-name>* dafay doon `__predicate_due__`, `__predicate_created__` walla `__predicate_modified__`. Ngir toftale bu wàññiku, teg `-` ci kanamu turu toftale bi.",
   "operator-sort": "tann",
   "predicate-due": "bis bi ñu war a jeexal",

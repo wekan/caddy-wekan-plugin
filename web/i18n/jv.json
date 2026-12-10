@@ -1,4 +1,8 @@
 {
+  "globalSearch-instructions-operator-hash": "`__operator_label_abbrev__<name|color>` - cekakan kanggo `__operator_label__:<color>` utawa `__operator_label__:<name>`",
+  "globalSearch-instructions-operator-label": "`__operator_label__:<color>` `__operator_label__:<name>` - kertu kanthi label sing cocog karo *<color>* utawa *<name>",
+  "operator-label": "tandha",
+  "operator-label-abbrev": "#",
   "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - ing ngendi *<sort-name>* salah siji saka `__predicate_due__`, `__predicate_created__` utawa `__predicate_modified__`. Kanggo urutan mudhun, lebokake `-` ing ngarep jeneng urutan.",
   "operator-sort": "urutan",
   "predicate-due": "tenggat-wektu",

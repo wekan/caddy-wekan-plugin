@@ -1,4 +1,8 @@
 {
+  "globalSearch-instructions-operator-hash": "`__operator_label_abbrev__<name|color>` - formã scurtã trã `__operator_label__:<color>` i `__operator_label__:<name>`",
+  "globalSearch-instructions-operator-label": "`__operator_label__:<color>` `__operator_label__:<name>` - cãrtsã cu etichetã tsi corespundi la *<color>* icã *<name>",
+  "operator-label": "etichetta",
+  "operator-label-abbrev": "#",
   "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - iu *<sort-name>* easti un di `__predicate_due__`, `__predicate_created__` icã `__predicate_modified__`. Ti arãndari descendentã, puni un `-` ninti a numãljei di arãndari.",
   "operator-sort": "ordina",
   "predicate-due": "scadenza",

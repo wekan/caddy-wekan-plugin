@@ -1,4 +1,8 @@
 {
+  "globalSearch-instructions-operator-hash": "`__operator_label_abbrev__<name|color>` - faapuupuuga mo `__operator_label__:<color>` po o `__operator_label__:<name>`",
+  "globalSearch-instructions-operator-label": "`__operator_label__:<color>` `__operator_label__:<name>` - pepa e iai se igoa faailoga e fetaui ma le *<color>* po o le *<name>",
+  "operator-label": "igoa faailoga",
+  "operator-label-abbrev": "#",
   "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - o le *<sort-name>* o se tasi o `__predicate_due__`, `__predicate_created__` po o `__predicate_modified__`. Mo se faavasegaga e alu ifo, tuu le `-` i luma o le igoa o le faavasegaga.",
   "operator-sort": "faavasega",
   "predicate-due": "e tatau ai",

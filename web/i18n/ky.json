@@ -1,4 +1,8 @@
 {
+  "globalSearch-instructions-operator-hash": "`__operator_label_abbrev__<name|color>` - `__operator_label__:<color>` же `__operator_label__:<name>` үчүн кыскача жазуу",
+  "globalSearch-instructions-operator-label": "`__operator_label__:<color>` `__operator_label__:<name>` - *<color>* же *<name>* менен дал келген белгиси бар карточкалар",
+  "operator-label": "белги",
+  "operator-label-abbrev": "#",
   "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - мында *<sort-name>* `__predicate_due__`, `__predicate_created__` же `__predicate_modified__` маанилеринин бири. Кемүү тартиби үчүн ирет аталышынын алдына `-` коюңуз.",
   "operator-sort": "ирет",
   "predicate-due": "мөөнөт",

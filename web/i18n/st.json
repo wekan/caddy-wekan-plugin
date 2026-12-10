@@ -1,4 +1,8 @@
 {
+  "globalSearch-instructions-operator-hash": "`__operator_label_abbrev__<name|color>` - kgaoletso ya `__operator_label__:<color>` kapa `__operator_label__:<name>`",
+  "globalSearch-instructions-operator-label": "`__operator_label__:<color>` `__operator_label__:<name>` - dikarete tse nang le leibole e tshwanang le *<color>* kapa *<name>",
+  "operator-label": "leibole",
+  "operator-label-abbrev": "#",
   "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - moo *<sort-name>* e leng e nngwe ya `__predicate_due__`, `__predicate_created__` kapa `__predicate_modified__`. Bakeng sa tlhophiso e theohang, beha `-` pele ho lebitso la tlhophiso.",
   "operator-sort": "hlopha",
   "predicate-due": "qetello",

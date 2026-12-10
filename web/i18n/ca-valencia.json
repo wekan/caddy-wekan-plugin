@@ -1,4 +1,8 @@
 {
+  "globalSearch-instructions-operator-hash": "`__operator_label_abbrev__<name|color>` - abreviatura de `__operator_label__:<color>` o `__operator_label__:<name>`",
+  "globalSearch-instructions-operator-label": "`__operator_label__:<color>` `__operator_label__:<name>`: fitxes que tenen una etiqueta que coincideix amb *<color>* o *<name>",
+  "operator-label": "etiqueta",
+  "operator-label-abbrev": "#",
   "globalSearch-instructions-operator-sort": "`__operator_sort__:<nom-ordenació>` - on *<nom-ordenació>* és un de `__predicate_due__`, `__predicate_created__` o `__predicate_modified__`. Per a una ordenació descendent, col·loqueu un `-` davant del nom de l'ordenació.",
   "operator-sort": "ordenar",
   "predicate-due": "degut",

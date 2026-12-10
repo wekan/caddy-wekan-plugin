@@ -23,10 +23,11 @@ var globalSearchOperators = [...]struct{ name, key string }{
 	{"number", msg("operator-number")},
 }
 
-var globalSearchPlaces = [...]struct{ name, key, collection, field string }{
+var globalSearchBoardOperators = [...]struct{ name, key, collection, field string }{
 	{"board", msg("operator-board"), "", ""},
 	{"list", msg("operator-list"), "lists", "listId"},
 	{"swimlane", msg("operator-swimlane"), "swimlanes", "swimlaneId"},
+	{"label", msg("operator-label"), "", "labelIds"},
 }
 
 var globalSearchPeriods = [...]struct{ name, key string }{
@@ -44,11 +45,11 @@ var globalSearchSortFields = [...]struct{ name, key, field string }{
 }
 
 type globalSearchQuery struct {
-	text     string
-	pageSize int64
-	sort     bson.D
-	filters  bson.A
-	places   [len(globalSearchPlaces)][]string
+	text        string
+	pageSize    int64
+	sort        bson.D
+	filters     bson.A
+	boardValues [len(globalSearchBoardOperators)][]string
 }
 
 // Search words outside operators form the ordinary text query. Quoted values
@@ -73,6 +74,12 @@ func parseGlobalSearch(query, lang string, now time.Time) globalSearchQuery {
 			continue
 		}
 		op, value, hasColon := strings.Cut(token, ":")
+		for _, prefix := range []string{tr(lang, msg("operator-label-abbrev")), "#"} {
+			if text, abbreviated := strings.CutPrefix(token, prefix); abbreviated && prefix != "" {
+				op, value, hasColon = "label", text, true
+				break
+			}
+		}
 		if hasColon && !quoted {
 			if strings.HasPrefix(value, `"`) && strings.HasSuffix(value, `"`) && len(value) >= 2 {
 				value = value[1 : len(value)-1]
@@ -103,9 +110,9 @@ func parseGlobalSearch(query, lang string, now time.Time) globalSearchQuery {
 					break
 				}
 				if token != "" {
-					for i, place := range globalSearchPlaces {
+					for i, place := range globalSearchBoardOperators {
 						if strings.EqualFold(op, place.name) || strings.EqualFold(op, tr(lang, place.key)) {
-							parsed.places[i] = append(parsed.places[i], value)
+							parsed.boardValues[i] = append(parsed.boardValues[i], value)
 							token = ""
 							break
 						}
@@ -125,7 +132,7 @@ func parseGlobalSearch(query, lang string, now time.Time) globalSearchQuery {
 			parsed.filters = append(parsed.filters, bson.M{"$or": group})
 		}
 	}
-	if parsed.pageSize == 0 && len(parsed.sort) == 0 && len(parsed.filters) == 0 && !slices.ContainsFunc(parsed.places[:], func(values []string) bool {
+	if parsed.pageSize == 0 && len(parsed.sort) == 0 && len(parsed.filters) == 0 && !slices.ContainsFunc(parsed.boardValues[:], func(values []string) bool {
 		return len(values) != 0
 	}) {
 		parsed.text = query
@@ -202,20 +209,36 @@ func globalSearchDate(field, value, lang string, now time.Time) bson.M {
 	return bson.M{column: bson.M{"$gte": today.AddDate(0, 0, int(-days))}}
 }
 
-// Resolve named lists and swimlanes within the board being searched. Two
-// filters of the same kind match either name, just like title filters.
-func (s *Server) globalSearchPlaceFilters(ctx context.Context, b Board, query globalSearchQuery) (bson.A, bool, error) {
+// Resolve board-scoped filters. Multiple values of one kind match any value.
+func (s *Server) globalSearchBoardFilters(ctx context.Context, b Board, query globalSearchQuery) (bson.A, bool, error) {
 	out := slices.Clone(query.filters)
-	for i, values := range query.places {
+	for i, values := range query.boardValues {
 		if len(values) == 0 {
 			continue
 		}
-		place := globalSearchPlaces[i]
+		place := globalSearchBoardOperators[i]
 		if place.name == "board" {
 			title := strings.ToLower(b.Title)
 			if !slices.ContainsFunc(values, func(value string) bool { return strings.Contains(title, strings.ToLower(value)) }) {
 				return nil, false, nil
 			}
+			continue
+		}
+		if place.name == "label" {
+			ids := make(bson.A, 0)
+			for _, label := range b.Labels {
+				name, color := strings.ToLower(label.Name), strings.ToLower(label.Color)
+				if slices.ContainsFunc(values, func(value string) bool {
+					value = strings.ToLower(value)
+					return strings.Contains(name, value) || strings.Contains(color, value)
+				}) {
+					ids = append(ids, label.ID)
+				}
+			}
+			if len(ids) == 0 {
+				return nil, false, nil
+			}
+			out = append(out, bson.M{place.field: dbIn(ids)})
 			continue
 		}
 		titles := make(bson.A, 0, len(values))

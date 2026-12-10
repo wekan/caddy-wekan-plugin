@@ -1,4 +1,8 @@
 {
+  "globalSearch-instructions-operator-hash": "`__operator_label_abbrev__<name|color>` - kurteya `__operator_label__:<color>` an `__operator_label__:<name>`",
+  "globalSearch-instructions-operator-label": "`__operator_label__:<color>` `__operator_label__:<name>` - kartên bi etîketa ku bi *<color>* an *<name> re li hev tê",
+  "operator-label": "etîket",
+  "operator-label-abbrev": "#",
   "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - ku *<sort-name>* yek ji `__predicate_due__`, `__predicate_created__` an `__predicate_modified__` e. Ji bo rêzkirina daketî, `-` li pêşiya navê rêzkirinê dayne.",
   "operator-sort": "rêz",
   "predicate-due": "dawî",

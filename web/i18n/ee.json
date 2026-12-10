@@ -1,4 +1,8 @@
 {
+  "globalSearch-instructions-operator-hash": "`__operator_label_abbrev__<name|color>` - mɔ kpui na `__operator_label__:<color>` alo `__operator_label__:<name>`",
+  "globalSearch-instructions-operator-label": "`__operator_label__:<color>` `__operator_label__:<name>` - kaɖi siwo si dzesi si sɔ kple *<color>* alo *<name>",
+  "operator-label": "dzesi",
+  "operator-label-abbrev": "#",
   "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - teƒe si *<sort-name>* nye `__predicate_due__`, `__predicate_created__` alo `__predicate_modified__` dometɔ ɖeka. Na ɖoɖo si dzea anyi la, tsɔ `-` de ɖoɖo ƒe ŋkɔ ŋgɔ.",
   "operator-sort": "ɖoɖo",
   "predicate-due": "mamlɛ",

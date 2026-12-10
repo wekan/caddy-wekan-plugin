@@ -1,4 +1,8 @@
 {
+  "globalSearch-instructions-operator-hash": "`__operator_label_abbrev__<name|color>` - sotfala fasin blong `__operator_label__:<color>` o `__operator_label__:<name>`",
+  "globalSearch-instructions-operator-label": "`__operator_label__:<color>` `__operator_label__:<name>` - ol kad hemia have wan mak matching *<color>* o *<name>",
+  "operator-label": "mak",
+  "operator-label-abbrev": "#",
   "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - wea *<sort-name>* i one blong `__predicate_due__`, `__predicate_created__` o `__predicate_modified__`. For wan descending sort, place wan `-` insaed long front blong sort nem.",
   "operator-sort": "oda",
   "predicate-due": "dedlaen",

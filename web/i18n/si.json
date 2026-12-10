@@ -1,4 +1,8 @@
 {
+  "globalSearch-instructions-operator-hash": "`__operator_label_abbrev__<name|color>` - `__operator_label__:<color>` හෝ `__operator_label__:<name>` සඳහා කෙටි ආකාරය",
+  "globalSearch-instructions-operator-label": "`__operator_label__:<color>` `__operator_label__:<name>` - *<color>* හෝ *<name>* සමඟ ගැළපෙන ලේබලයක් ඇති කාඩ්පත්",
+  "operator-label": "ලේබලය",
+  "operator-label-abbrev": "#",
   "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - මෙහි *<sort-name>* යනු `__predicate_due__`, `__predicate_created__` හෝ `__predicate_modified__` අතරින් එකකි. බැසයන අනුපිළිවෙළක් සඳහා අනුපිළිවෙළ නම ඉදිරියේ `-` යොදන්න.",
   "operator-sort": "අනුපිළිවෙළ",
   "predicate-due": "නියමිත",

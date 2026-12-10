@@ -1,4 +1,8 @@
 {
+  "globalSearch-instructions-operator-hash": "`__operator_label_abbrev__<name|color>` - `__operator_label__:<color>` বা `__operator_label__:<name>`-এর সংক্ষিপ্ত রূপ",
+  "globalSearch-instructions-operator-label": "`__operator_label__:<color>` `__operator_label__:<name>` - *<color>* বা *<name>*-এর সঙ্গে মেলা লেবেল থাকা কার্ড",
+  "operator-label": "লেবেল",
+  "operator-label-abbrev": "#",
   "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - যেখানে *<sort-name>* হলো `__predicate_due__`, `__predicate_created__` বা `__predicate_modified__`। অবরোহী সাজানোর জন্য নামের আগে `-` দিন।",
   "operator-sort": "সাজানো",
   "predicate-due": "নির্ধারিত",

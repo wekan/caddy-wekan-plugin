@@ -1,4 +1,8 @@
 {
+  "globalSearch-instructions-operator-hash": "`__operator_label_abbrev__<ชื่อ|สี>` - รูปย่อของ `__operator_label__:<สี>` หรือ `__operator_label__:<ชื่อ>`",
+  "globalSearch-instructions-operator-label": "`__operator_label__:<สี>` `__operator_label__:<ชื่อ>` - การ์ดที่มีป้ายกำกับตรงกับ *<สี>* หรือ *<ชื่อ>*",
+  "operator-label": "ป้ายกำกับ",
+  "operator-label-abbrev": "#",
   "globalSearch-instructions-operator-sort": "`__operator_sort__:<ชื่อการเรียง>` - โดยที่ *<ชื่อการเรียง>* เป็นอย่างใดอย่างหนึ่งต่อไปนี้: `__predicate_due__`, `__predicate_created__` หรือ `__predicate_modified__`  หากต้องการเรียงจากมากไปน้อย ให้ใส่ `-` ไว้หน้าชื่อการเรียง",
   "operator-sort": "เรียง",
   "predicate-due": "ครบกำหนด",

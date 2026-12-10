@@ -1,4 +1,8 @@
 {
+  "globalSearch-instructions-operator-hash": "`__operator_label_abbrev__<name|color>` - berrheans rag `__operator_label__:<color>` po `__operator_label__:<name>`",
+  "globalSearch-instructions-operator-label": "`__operator_label__:<color>` `__operator_label__:<name>` - kartennow gans arwodh owth omdhesedha *<color>* po *<name>",
+  "operator-label": "arwodh",
+  "operator-label-abbrev": "#",
   "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - le may ma *<sort-name>* unn a `__predicate_due__`, `__predicate_created__` po `__predicate_modified__`. Rag orden diskennans, gorra `-` a-rag dhe hanow an sort.",
   "operator-sort": "ordena",
   "predicate-due": "termyn",

@@ -1,4 +1,8 @@
 {
+  "globalSearch-instructions-operator-hash": "`__operator_label_abbrev__<name|color>` - `__operator_label__:<color>` veya `__operator_label__:<name>` için kısaltma",
+  "globalSearch-instructions-operator-label": "`__operator_label__:<color>` `__operator_label__:<name>` - *<color>* veya *<name> ile eşleşen bir etikete sahip kartlar",
+  "operator-label": "etiket",
+  "operator-label-abbrev": "#",
   "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - burada *<sort-name>* şunlardan biridir: `__predicate_due__`, `__predicate_created__` veya `__predicate_modified__`.  Azalan sıralama için sıralama adının önüne bir `-` koyun.",
   "operator-sort": "sırala",
   "predicate-due": "vade",

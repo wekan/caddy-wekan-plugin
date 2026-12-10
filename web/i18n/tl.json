@@ -1,4 +1,8 @@
 {
+  "globalSearch-instructions-operator-hash": "`__operator_label_abbrev__<name|color>` - shorthand para sa `__operator_label__:<color>` o `__operator_label__:<name>`",
+  "globalSearch-instructions-operator-label": "`__operator_label__:<color>` `__operator_label__:<name>` - kards iyon may a etiketa matching *<color>* o *<name>",
+  "operator-label": "etiketa",
+  "operator-label-abbrev": "#",
   "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - kung saan *<sort-name>* ay one of `__predicate_due__`, `__predicate_created__` o `__predicate_modified__`.  Para sa a descending ayusin, place a `-` sa front of the ayusin pangalan.",
   "operator-sort": "ayusin",
   "predicate-due": "takda",

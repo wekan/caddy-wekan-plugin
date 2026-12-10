@@ -1,4 +1,8 @@
 {
+  "globalSearch-instructions-operator-hash": "`__operator_label_abbrev__<name|color>` – `__operator_label__:<color>` arba `__operator_label__:<name>` trumpinys",
+  "globalSearch-instructions-operator-label": "`__operator_label__:<color>` `__operator_label__:<name>` – kortelės, kurių etiketė atitinka *<color>* arba *<name>",
+  "operator-label": "etiketė",
+  "operator-label-abbrev": "#",
   "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` – kur *<sort-name>* yra vienas iš `__predicate_due__`, `__predicate_created__` arba `__predicate_modified__`.  Jei norite rūšiuoti mažėjančia tvarka, prieš rūšiavimo pavadinimą įrašykite `-`.",
   "operator-sort": "rūšiuoti",
   "predicate-due": "dėl",

@@ -1,4 +1,8 @@
 {
+  "globalSearch-instructions-operator-hash": "`__operator_label_abbrev__<name|color>` - abbreviatzione de `__operator_label__:<color>` o `__operator_label__:<name>`",
+  "globalSearch-instructions-operator-label": "`__operator_label__:<color>` `__operator_label__:<name>` - cartas chi tenent un'eticheta chi currispondet a *<color>* o a *<name>*",
+  "operator-label": "eticheta",
+  "operator-label-abbrev": "#",
   "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - in ue *<sort-name>* est unu de `__predicate_due__`, `__predicate_created__` o `__predicate_modified__`.  Pro un'òrdine decrescente, pone unu `-` in antis de su nùmene.",
   "operator-sort": "òrdina",
   "predicate-due": "iscadèntzia",

@@ -1,4 +1,8 @@
 {
+  "globalSearch-instructions-operator-hash": "`__operator_label_abbrev__<name|color>` - `__operator_label__:<color>` یا `__operator_label__:<name>` کا مختصر طریقہ",
+  "globalSearch-instructions-operator-label": "`__operator_label__:<color>` `__operator_label__:<name>` - وہ کارڈز جن کا لیبل *<color>* یا *<name> سے مطابقت رکھتا ہو",
+  "operator-label": "لیبل",
+  "operator-label-abbrev": "#",
   "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - جہاں *<sort-name>* ان میں سے ایک ہے: `__predicate_due__`، `__predicate_created__` یا `__predicate_modified__`۔  نزولی ترتیب کے لیے ترتیب کے نام سے پہلے `-` لگائیں۔",
   "operator-sort": "ترتیب",
   "predicate-due": "مقررہ",

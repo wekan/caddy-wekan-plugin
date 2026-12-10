@@ -1,4 +1,8 @@
 {
+  "globalSearch-instructions-operator-hash": "`__operator_label_abbrev__<name|color>` - ahci machiyotl para `__operator_label__:<color>` noso `__operator_label__:<name>`",
+  "globalSearch-instructions-operator-label": "`__operator_label__:<color>` `__operator_label__:<name>` - amatlapaltin tlen quipiah ce machiotl namictih ica *<color>* noso *<name>*",
+  "operator-label": "machiotl",
+  "operator-label-abbrev": "#",
   "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - campa *<sort-name>* cah ce itech `__predicate_due__`, `__predicate_created__` noso `__predicate_modified__`. Inic tictecpanas temoc, xiclalili `-` iixpan tlatecpanaliztocayotl.",
   "operator-sort": "tlatecpanaliztli",
   "predicate-due": "tlamiliztli",

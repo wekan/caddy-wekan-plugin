@@ -1,4 +1,8 @@
 {
+  "globalSearch-instructions-operator-hash": "`__operator_label_abbrev__<name|color>` - nzira pfupi ye `__operator_label__:<color>` kana `__operator_label__:<name>`",
+  "globalSearch-instructions-operator-label": "`__operator_label__:<color>` `__operator_label__:<name>` - makadhi ane reberu inoenderana ne *<color>* kana *<name>*",
+  "operator-label": "chiratidzo",
+  "operator-label-abbrev": "#",
   "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - apo *<sort-name>* iri imwe ye `__predicate_due__`, `__predicate_created__` kana `__predicate_modified__`.  Kuti urongedze zvichidzika, isa `-` pamberi pezita rekurongedza.",
   "operator-sort": "ronga",
   "predicate-due": "nguva-yekupedza",

@@ -1,4 +1,8 @@
 {
+  "globalSearch-instructions-operator-hash": "`__operator_label_abbrev__<name|color>` - скорочення для `__operator_label__:<color>` або `__operator_label__:<name>`",
+  "globalSearch-instructions-operator-label": "`__operator_label__:<color>` `__operator_label__:<name>` - картки з міткою відповідного *<color>* або *<name>*",
+  "operator-label": "мітка",
+  "operator-label-abbrev": "#",
   "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - де *<sort-name>* є `__predicate_due__`, `__predicate_created__` або `__predicate_modified__`. Для сортування за спаданням поставте `-` перед назвою.",
   "operator-sort": "сортувати",
   "predicate-due": "до",

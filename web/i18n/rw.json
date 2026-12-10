@@ -1,4 +1,8 @@
 {
+  "globalSearch-instructions-operator-hash": "`__operator_label_abbrev__<name|color>` - impine ya `__operator_label__:<color>` cyangwa `__operator_label__:<name>`",
+  "globalSearch-instructions-operator-label": "`__operator_label__:<color>` `__operator_label__:<name>` - amakarita afite akamenyetso gahuye na *<color>* cyangwa *<name>",
+  "operator-label": "akamenyetso",
+  "operator-label-abbrev": "#",
   "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - aho *<sort-name>* ari kimwe muri `__predicate_due__`, `__predicate_created__` cyangwa `__predicate_modified__`. Kugira ngo bitondekwe mu buryo bugabanuka, shyira `-` imbere y'izina ry'itondeka.",
   "operator-sort": "gutunganya",
   "predicate-due": "igihe ntarengwa",

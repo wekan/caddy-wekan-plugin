@@ -1,4 +1,8 @@
 {
+  "globalSearch-instructions-operator-hash": "`__operator_label_abbrev__<name|color>` - rövidítés erre: `__operator_label__:<color>` vagy `__operator_label__:<name>`",
+  "globalSearch-instructions-operator-label": "`__operator_label__:<color>` `__operator_label__:<name>` - kártyák, amelyeknek van egy *<color>* színre vagy *<name>* névre illeszkedő címkéje",
+  "operator-label": "Címke",
+  "operator-label-abbrev": "#",
   "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - ahol *<sort-name>* az alábbiak egyike: `__predicate_due__`, `__predicate_created__` vagy `__predicate_modified__`.  Csökkenő rendezéshez tegyél `-` jelet a rendezés neve elé.",
   "operator-sort": "rendezés",
   "predicate-due": "határidős",

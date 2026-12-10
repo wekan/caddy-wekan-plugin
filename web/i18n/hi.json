@@ -1,4 +1,8 @@
 {
+  "globalSearch-instructions-operator-hash": "`__operator_label_abbrev__<नाम|रंग>` - `__operator_label__:<रंग>` या `__operator_label__:<नाम>` का संक्षिप्त रूप",
+  "globalSearch-instructions-operator-label": "`__operator_label__:<रंग>` `__operator_label__:<नाम>` - वे कार्ड जिनका लेबल *<रंग>* या *<नाम>* से मेल खाता है",
+  "operator-label": "लेबल",
+  "operator-label-abbrev": "#",
   "globalSearch-instructions-operator-sort": "`__operator_sort__:<क्रम-नाम>` - जहाँ *<क्रम-नाम>* इनमें से एक है: `__predicate_due__`, `__predicate_created__` या `__predicate_modified__`।  अवरोही क्रम के लिए क्रम-नाम से पहले `-` लगाएँ।",
   "operator-sort": "क्रम",
   "predicate-due": "नियत",

@@ -1,4 +1,8 @@
 {
+  "globalSearch-instructions-operator-hash": "`__operator_label_abbrev__<name|color>` - forma qasira ta' `__operator_label__:<color>` jew `__operator_label__:<name>`",
+  "globalSearch-instructions-operator-label": "`__operator_label__:<color>` `__operator_label__:<name>` - karti li għandhom tikketta li taqbel ma’ *<color>* jew *<name>*",
+  "operator-label": "tikketta",
+  "operator-label-abbrev": "#",
   "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - fejn *<sort-name>* huwa wieħed minn `__predicate_due__`, `__predicate_created__` jew `__predicate_modified__`. Għal ordni dixxendenti, poġġi `-` quddiem l-isem tal-ordni.",
   "operator-sort": "ordna",
   "predicate-due": "skadenza",

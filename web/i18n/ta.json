@@ -1,4 +1,8 @@
 {
+  "globalSearch-instructions-operator-hash": "`__operator_label_abbrev__<பெயர்|நிறம்>` - `__operator_label__:<நிறம்>` அல்லது `__operator_label__:<பெயர்>` இன் சுருக்கம்",
+  "globalSearch-instructions-operator-label": "`__operator_label__:<நிறம்>` `__operator_label__:<பெயர்>` - *<நிறம்>* அல்லது *<பெயர்>* உடன் பொருந்தும் லேபிள் உள்ள அட்டைகள்",
+  "operator-label": "லேபிள்",
+  "operator-label-abbrev": "#",
   "globalSearch-instructions-operator-sort": "`__operator_sort__:<வரிசைப் பெயர்>` - இங்கு *<வரிசைப் பெயர்>* பின்வருவனவற்றுள் ஒன்று: `__predicate_due__`, `__predicate_created__` அல்லது `__predicate_modified__`.  இறங்கு வரிசைக்கு வரிசைப் பெயருக்கு முன் `-` வைக்கவும்.",
   "operator-sort": "வரிசை",
   "predicate-due": "கெடு",

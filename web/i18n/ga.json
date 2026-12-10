@@ -1,4 +1,8 @@
 {
+  "globalSearch-instructions-operator-hash": "`__operator_label_abbrev__<name|color>` - gearrleagan ar `__operator_label__:<color>` nó `__operator_label__:<name>`",
+  "globalSearch-instructions-operator-label": "`__operator_label__:<color>` `__operator_label__:<name>` - cártaí a bhfuil lipéad acu a mheaitseálann *<color>* nó *<name>",
+  "operator-label": "lipéad",
+  "operator-label-abbrev": "#",
   "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - áit a bhfuil *<sort-name>* ar cheann de `__predicate_due__`, `__predicate_created__` nó `__predicate_modified__`. Le sórtáil íslitheach a dhéanamh, cuir `-` roimh ainm na sórtála.",
   "operator-sort": "sórtáil",
   "predicate-due": "dlite",

@@ -1,4 +1,8 @@
 {
+  "globalSearch-instructions-operator-hash": "`__operator_label_abbrev__<name|color>` — saīsinājums operatoram `__operator_label__:<color>` vai `__operator_label__:<name>`",
+  "globalSearch-instructions-operator-label": "`__operator_label__:<color>` `__operator_label__:<name>` — kartītes ar etiķeti, kas atbilst *<color>* vai *<name>*",
+  "operator-label": "birka",
+  "operator-label-abbrev": "#",
   "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` — *<sort-name>* ir viens no `__predicate_due__`, `__predicate_created__` vai `__predicate_modified__`. Dilstošai secībai ievietojiet `-` pirms kārtošanas nosaukuma.",
   "operator-sort": "rūšiuoti",
   "predicate-due": "līdz",

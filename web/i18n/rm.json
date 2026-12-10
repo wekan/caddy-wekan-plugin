@@ -1,4 +1,8 @@
 {
+  "globalSearch-instructions-operator-hash": "`__operator_label_abbrev__<name|color>` - abreviaziun per `__operator_label__:<color>` u `__operator_label__:<name>`",
+  "globalSearch-instructions-operator-label": "`__operator_label__:<color>` `__operator_label__:<name>` - cartas cun in’etichetta che correspunda a *<color>* u *<name>*",
+  "operator-label": "etichetta",
+  "operator-label-abbrev": "#",
   "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - dove *<sort-name>* ie uno di `__predicate_due__`, `__predicate_created__` o `__predicate_modified__`.  Per un ordine discendente, agiuntar un `-` dinant al num.",
   "operator-sort": "ordina",
   "predicate-due": "scadenza",

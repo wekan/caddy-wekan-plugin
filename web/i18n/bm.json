@@ -1,4 +1,8 @@
 {
+  "globalSearch-instructions-operator-hash": "`__operator_label_abbrev__<name|color>` - surunsira `__operator_label__:<color>` walima `__operator_label__:<name>` kama",
+  "globalSearch-instructions-operator-label": "`__operator_label__:<color>` `__operator_label__:<name>` - karata minnu taamasiyɛn bɛ bɛn *<color>* walima *<name> ma",
+  "operator-label": "taamasiyɛn",
+  "operator-label-abbrev": "#",
   "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - *<sort-name>* ye `__predicate_due__`, `__predicate_created__` walima `__predicate_modified__` dɔ ye. Labɛnni jiginnen kama, `-` bila labɛnni tɔgɔ ɲɛ.",
   "operator-sort": "labɛnni",
   "predicate-due": "laban",

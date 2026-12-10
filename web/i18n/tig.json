@@ -1,4 +1,8 @@
 {
+  "globalSearch-instructions-operator-hash": "`__operator_label_abbrev__<name|color>` - ሓጺር መንገዲ `__operator_label__:<color>` ወይ `__operator_label__:<name>`",
+  "globalSearch-instructions-operator-label": "`__operator_label__:<color>` `__operator_label__:<name>` - ምስ *<color>* ወይ *<name>* ዝሰማማዕ እሻረት ዘለወን ወረቀት ካርዳት",
+  "operator-label": "ናይ እተአመሮት እሻረት",
+  "operator-label-abbrev": "#",
   "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - *<sort-name>* ካብ `__predicate_due__`፣ `__predicate_created__` ወይ `__predicate_modified__` ሓደ እዩ። ንዝወርድ ስርዓት ኣብ ቅድሚ ስሜት ስርዓት `-` ኣቐምጥ።",
   "operator-sort": "ስርዓም",
   "predicate-due": "መወዳእታ",

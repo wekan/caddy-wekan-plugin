@@ -1,4 +1,8 @@
 {
+  "globalSearch-instructions-operator-hash": "`__operator_label_abbrev__<name|color>` - sala lekaleka ni `__operator_label__:<color>` se `__operator_label__:<name>`",
+  "globalSearch-instructions-operator-label": "`__operator_label__:<color>` `__operator_label__:<name>` - kadi e tiko kina na ivakatakilakila e veiganiti kei na *<color>* se *<name>",
+  "operator-label": "ivakatakilakila",
+  "operator-label-abbrev": "#",
   "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - na *<sort-name>* e dua vei `__predicate_due__`, `__predicate_created__` se `__predicate_modified__`. Me tuvani sobu, biuta e dua na `-` ena mata ni yaca ni tuvatuva.",
   "operator-sort": "tuvanaka",
   "predicate-due": "me vakaoti",

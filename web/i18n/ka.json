@@ -1,4 +1,8 @@
 {
+  "globalSearch-instructions-operator-hash": "`__operator_label_abbrev__<სახელი|ფერი>` - მოკლე ჩანაწერი `__operator_label__:<ფერი>`-სთვის ან `__operator_label__:<სახელი>`-სთვის",
+  "globalSearch-instructions-operator-label": "`__operator_label__:<ფერი>` `__operator_label__:<სახელი>` - ბარათები იარლიყით, რომელიც ემთხვევა *<ფერს>* ან *<სახელს>*",
+  "operator-label": "იარლიყი",
+  "operator-label-abbrev": "#",
   "globalSearch-instructions-operator-sort": "`__operator_sort__:<დალაგების-სახელი>` - სადაც *<დალაგების-სახელი>* არის ერთ-ერთი: `__predicate_due__`, `__predicate_created__` ან `__predicate_modified__`. კლებადი დალაგებისთვის დასვით `-` სახელის წინ.",
   "operator-sort": "დალაგება",
   "predicate-due": "ვადა",

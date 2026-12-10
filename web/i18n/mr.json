@@ -1,4 +1,8 @@
 {
+  "globalSearch-instructions-operator-hash": "`__operator_label_abbrev__<name|color>` - `__operator_label__:<color>` किंवा `__operator_label__:<name>` चे लघुरूप",
+  "globalSearch-instructions-operator-label": "`__operator_label__:<color>` `__operator_label__:<name>` - *<color>* किंवा *<name>* शी जुळणारे लेबल असलेली कार्डे",
+  "operator-label": "लेबल",
+  "operator-label-abbrev": "#",
   "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - जिथे *<sort-name>* हे `__predicate_due__`, `__predicate_created__` किंवा `__predicate_modified__` पैकी एक आहे. उतरत्या क्रमासाठी क्रमवारी नावापुढे `-` लावा.",
   "operator-sort": "क्रमवारी",
   "predicate-due": "देय",

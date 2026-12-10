@@ -1,4 +1,8 @@
 {
+  "globalSearch-instructions-operator-hash": "`__operator_label_abbrev__<name|color>` - `__operator_label__:<color>` ​​ýa-da `__operator_label__:<name>`",
+  "globalSearch-instructions-operator-label": "`__operator_label__:<color>` `__operator_label__:<name>` ​​- belligi gabat gelýän kartoçkalar * <color> * ýa-da * <name>",
+  "operator-label": "belligi",
+  "operator-label-abbrev": "#",
   "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - nirede * <sort-name> ​​* `__predicate_due__`, `__predicate_created__` ýa-da `__predicate_modified__`.  Aşakdaky görnüş üçin, sort adynyň öňünde `-` goýuň.",
   "operator-sort": "tertiple",
   "predicate-due": "bermeli",

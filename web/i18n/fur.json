@@ -1,4 +1,8 @@
 {
+  "globalSearch-instructions-operator-hash": "`__operator_label_abbrev__<name|color>` - abbreviazione di `__operator_label__:<color>` o `__operator_label__:<name>`",
+  "globalSearch-instructions-operator-label": "`__operator_label__:<color>` `__operator_label__:<name>` - cjartis aventi un'etichete corrispondente a *<color>* oppure *<name>*",
+  "operator-label": "etichete",
+  "operator-label-abbrev": "#",
   "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - dove *<sort-name>* è uno dai `__predicate_due__`, `__predicate_created__` oppure `__predicate_modified__`.  Per un ordine discendente, zonte un `-` davanti al nome.",
   "operator-sort": "ordene",
   "predicate-due": "scjadince",

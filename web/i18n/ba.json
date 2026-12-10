@@ -1,4 +1,8 @@
 {
+  "globalSearch-instructions-operator-hash": "`__operator_label_abbrev__<name|color>` — `__operator_label__:<color>` йәки `__operator_label__:<name>` өсөн ҡыҫҡартыу",
+  "globalSearch-instructions-operator-label": "`__operator_label__:<color>` `__operator_label__:<name>` — *<color>* йәки *<name>* ҡиммәтенә тап килгән тамғалы карточкалар",
+  "operator-label": "тамға",
+  "operator-label-abbrev": "#",
   "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` — *<sort-name>* ҡиммәте `__predicate_due__`, `__predicate_created__` йәки `__predicate_modified__` ҡиммәттәренең береһе. Кәмеү тәртибендә теҙеү өсөн исем алдына `-` ҡуйығыҙ.",
   "operator-sort": "теҙеү",
   "predicate-due": "тамамлау",

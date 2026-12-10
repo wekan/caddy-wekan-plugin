@@ -1,4 +1,8 @@
 {
+  "globalSearch-instructions-operator-hash": "`__operator_label_abbrev__<name|color>` - `__operator_label__:<color>` pagh `__operator_label__:<name>` ghItlhmeH mIw ngoch",
+  "globalSearch-instructions-operator-label": "`__operator_label__:<color>` `__operator_label__:<name>` - *<color>* pagh *<name>* per ghajbogh 'echletHommey",
+  "operator-label": "per",
+  "operator-label-abbrev": "#",
   "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - *<sort-name>* DachermeH `__predicate_due__`, `__predicate_created__` pagh `__predicate_modified__` yIwIv. patlh jenvo' patlh 'eSvaD Dochmey DapatlhmoHmeH, patlhmoHmeH pong tlhopDaq `-` yIlan.",
   "operator-sort": "pat",
   "predicate-due": "poH",

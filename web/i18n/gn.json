@@ -1,4 +1,8 @@
 {
+  "globalSearch-instructions-operator-hash": "`__operator_label_abbrev__<name|color>` - ñemombyky `__operator_label__:<color>` térã `__operator_label__:<name>` pegua",
+  "globalSearch-instructions-operator-label": "`__operator_label__:<color>` `__operator_label__:<name>` - kuatia'i oguerekóva techaukaha ojoajúva *<color>* térã *<name>",
+  "operator-label": "techaukaha",
+  "operator-label-abbrev": "#",
   "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - *<sort-name>* ha'e peteĩ `__predicate_due__`, `__predicate_created__` térã `__predicate_modified__` apytégui. Ñemohenda oguejývape g̃uarã, emoĩ `-` ñemohenda réra renondépe.",
   "operator-sort": "ñemohenda",
   "predicate-due": "paha",

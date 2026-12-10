@@ -1,4 +1,8 @@
 {
+  "globalSearch-instructions-operator-hash": "`__operator_label_abbrev__<nimi|värv>` - lühendiks `__operator_label__:<värv>` või `__operator_label__:<nimi>`.",
+  "globalSearch-instructions-operator-label": "`__operator_label__:<värv>` `__operator_label__:<nimi>` - kaardid, mille silt vastab *<värv>* või *<nimi>.",
+  "operator-label": "silt",
+  "operator-label-abbrev": "#",
   "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-nimi>` - kus *<sort-nimi>* on üks järgmistest: `__predicate_due__`, `__predicate_created__` või `__predicate_modified__`.  Alanduva sorteerimise korral tuleb sorteerimisnime ette panna `-`.",
   "operator-sort": "õigekirja",
   "predicate-due": "tähtaeg",

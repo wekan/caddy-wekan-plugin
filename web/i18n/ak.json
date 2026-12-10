@@ -1,4 +1,8 @@
 {
+  "globalSearch-instructions-operator-hash": "`__operator_label_abbrev__<name|color>` - ɔkwan tiaa a wɔde kyerɛ `__operator_label__:<color>` anaa `__operator_label__:<name>`",
+  "globalSearch-instructions-operator-label": "`__operator_label__:<color>` `__operator_label__:<name>` - kaad a ɛwɔ agyiraehyɛde a ɛne *<color>* anaa *<name> hyia",
+  "operator-label": "agyirae",
+  "operator-label-abbrev": "#",
   "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - *<sort-name>* yɛ `__predicate_due__`, `__predicate_created__` anaa `__predicate_modified__` mu biako. Sɛ wopɛ nhyehyɛe a efi soro ba fam a, fa `-` di nhyehyɛe din no anim.",
   "operator-sort": "hyehyɛ",
   "predicate-due": "wieberɛ",

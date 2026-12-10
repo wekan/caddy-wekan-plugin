@@ -1,4 +1,8 @@
 {
+  "globalSearch-instructions-operator-hash": "`__operator_label_abbrev__<name|color>` — prescurtare pentru `__operator_label__:<color>` sau `__operator_label__:<name>`",
+  "globalSearch-instructions-operator-label": "`__operator_label__:<color>` `__operator_label__:<name>` — carduri cu o etichetă care corespunde culorii *<color>* sau numelui *<name>*",
+  "operator-label": "etichetă",
+  "operator-label-abbrev": "#",
   "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` — unde *<sort-name>* este unul dintre `__predicate_due__`, `__predicate_created__` sau `__predicate_modified__`. Pentru sortare descrescătoare, puneți un `-` înaintea numelui de sortare.",
   "operator-sort": "sortare",
   "predicate-due": "termen",

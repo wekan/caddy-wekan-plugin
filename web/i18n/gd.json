@@ -1,4 +1,8 @@
 {
+  "globalSearch-instructions-operator-hash": "`__operator_label_abbrev__<name|color>` - giorrachadh airson `__operator_label__:<color>` no `__operator_label__:<name>`",
+  "globalSearch-instructions-operator-label": "`__operator_label__:<color>` `__operator_label__:<name>` - cairtean le leubail a fhreagras ri *<color>* no *<name>",
+  "operator-label": "leubail",
+  "operator-label-abbrev": "#",
   "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - far a bheil *<sort-name>* mar aon de `__predicate_due__`, `__predicate_created__` no `__predicate_modified__`. Airson seòrsachadh teàrnaidh, cuir `-` ro ainm an t-seòrsachaidh.",
   "operator-sort": "seòrsachadh",
   "predicate-due": "ri phàigheadh",

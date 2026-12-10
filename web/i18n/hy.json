@@ -1,4 +1,8 @@
 {
+  "globalSearch-instructions-operator-hash": "`__operator_label_abbrev__<name|color>` - ​​սղագրություն `__operator_label__:<color>` կամ `__operator_label__:<name>`",
+  "globalSearch-instructions-operator-label": "`__operator_label__:<color>` `__operator_label__:<name>` - քարտեր, որոնք ունեն *<color>* կամ *<name> համապատասխան պիտակ",
+  "operator-label": "պիտակ",
+  "operator-label-abbrev": "#",
   "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - ​​որտեղ *<sort-name>* մեկը `__predicate_due__`, `__predicate_created__` կամ `__predicate_modified__`-ից մեկն է:  Նվազող տեսակավորման համար դրեք `-` տեսակավորման անվան դիմաց:",
   "operator-sort": "տեսակավորել",
   "predicate-due": "պայմանավորված",

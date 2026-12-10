@@ -1,4 +1,8 @@
 {
+  "globalSearch-instructions-operator-hash": "`__operator_label_abbrev__<name|color>` — skratka pre `__operator_label__:<color>` alebo `__operator_label__:<name>`",
+  "globalSearch-instructions-operator-label": "`__operator_label__:<color>` `__operator_label__:<name>` — karty so štítkom zodpovedajúcim farbe *<color>* alebo názvu *<name>*",
+  "operator-label": "štítok",
+  "operator-label-abbrev": "#",
   "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` — kde *<sort-name>* je jedno z `__predicate_due__`, `__predicate_created__` alebo `__predicate_modified__`. Pre zostupné zoradenie zadajte `-` pred názov zoradenia.",
   "operator-sort": "zoradenie",
   "predicate-due": "do",

@@ -1,4 +1,8 @@
 {
+  "globalSearch-instructions-operator-hash": "`__operator_label_abbrev__<name|color>` - ​​`__operator_label__:<color>` లేదా `__operator_label__:<name>` కోసం సంక్షిప్తలిపి",
+  "globalSearch-instructions-operator-label": "`__operator_label__:<color>` `__operator_label__:<name>` - *<color>* లేదా *<name>కి సరిపోలే లేబుల్ ఉన్న కార్డ్‌లు",
+  "operator-label": "లేబుల్",
+  "operator-label-abbrev": "#",
   "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - ​​ఇక్కడ *<sort-name>* `__predicate_due__`, `__predicate_created__` లేదా `__predicate_modified__`లో ఒకటి.  అవరోహణ క్రమబద్ధీకరణ కోసం, క్రమబద్ధీకరణ పేరు ముందు `-`ని ఉంచండి.",
   "operator-sort": "క్రమబద్ధీకరించు",
   "predicate-due": "రావాల్సి ఉంది",

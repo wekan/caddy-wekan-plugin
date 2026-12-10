@@ -1,4 +1,8 @@
 {
+  "globalSearch-instructions-operator-hash": "`__operator_label_abbrev__<name|color>` - stytting fyri `__operator_label__:<color>` ella `__operator_label__:<name>`",
+  "globalSearch-instructions-operator-label": "`__operator_label__:<color>` `__operator_label__:<name>` - kort við einum merki, sum samsvarar við *<color>* ella *<name>",
+  "operator-label": "merki",
+  "operator-label-abbrev": "#",
   "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - har *<sort-name>* er eitt av `__predicate_due__`, `__predicate_created__` ella `__predicate_modified__`. Set eitt `-` framman fyri raðingarheitið fyri lækkandi raðing.",
   "operator-sort": "raða",
   "predicate-due": "freist",

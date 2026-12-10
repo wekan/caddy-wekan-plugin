@@ -1,4 +1,8 @@
 {
+  "globalSearch-instructions-operator-hash": "`__operator_label_abbrev__<name|color>` - `__operator_label__:<color>` বা `__operator_label__:<name>`-ৰ সংক্ষিপ্ত ৰূপ",
+  "globalSearch-instructions-operator-label": "`__operator_label__:<color>` `__operator_label__:<name>` - *<color>* বা *<name>*-ৰ সৈতে মিলা লেবেল থকা কাৰ্ড",
+  "operator-label": "লেবেল",
+  "operator-label-abbrev": "#",
   "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - য'ত *<sort-name>* হৈছে `__predicate_due__`, `__predicate_created__` বা `__predicate_modified__`-ৰ এটা। অৱৰোহী ক্ৰমৰ বাবে সজোৱা নামৰ আগত `-` ৰাখক।",
   "operator-sort": "সজোৱা",
   "predicate-due": "দেয়",

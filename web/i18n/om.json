@@ -1,4 +1,8 @@
 {
+  "globalSearch-instructions-operator-hash": "`__operator_label_abbrev__<name|color>` - gabaabduu `__operator_label__:<color>` yookaan `__operator_label__:<name>`",
+  "globalSearch-instructions-operator-label": "`__operator_label__:<color>` `__operator_label__:<name>` - kaardiiwwan asxaa *<color>* yookaan *<name> wajjin walsimu qaban",
+  "operator-label": "asxaa",
+  "operator-label-abbrev": "#",
   "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - *<sort-name>* kanneen `__predicate_due__`, `__predicate_created__` yookaan `__predicate_modified__` keessaa tokko. Tartiiba gadi bu'uuf `-` maqaa tartiibaa dura kaa'i.",
   "operator-sort": "tartiiba",
   "predicate-due": "xumura",

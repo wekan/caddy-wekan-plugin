@@ -1,4 +1,8 @@
 {
+  "globalSearch-instructions-operator-hash": "`__operator_label_abbrev__<name|color>` - nḓila pfufhi ya `__operator_label__:<color>` kana `__operator_label__:<name>`",
+  "globalSearch-instructions-operator-label": "`__operator_label__:<color>` `__operator_label__:<name>` - makhadi a re na ḽeibuḽu i elanaho na *<color>* kana *<name>*",
+  "operator-label": "ḽeibuḽu",
+  "operator-label-abbrev": "#",
   "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - hune *<sort-name>* ya vha iṅwe ya `__predicate_due__`, `__predicate_created__` kana `__predicate_modified__`. U dzudzanya u bva nṱha u ya fhasi, vheani `-` phanḓa ha dzina ḽa u dzudzanya.",
   "operator-sort": "dzudzanya",
   "predicate-due": "fhedza",

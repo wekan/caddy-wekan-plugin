@@ -1,4 +1,8 @@
 {
+  "globalSearch-instructions-operator-hash": "`__operator_label_abbrev__<name|color>` - sotpela rot bilong `__operator_label__:<color>` o `__operator_label__:<name>`",
+  "globalSearch-instructions-operator-label": "`__operator_label__:<color>` `__operator_label__:<name>` - ol kat i gat mak i wankain long *<color>* o *<name>*",
+  "operator-label": "Mak",
+  "operator-label-abbrev": "#",
   "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - *<sort-name>* em wanpela bilong `__predicate_due__`, `__predicate_created__` o `__predicate_modified__`. Bilong oda i go daun, putim `-` long fran bilong nem bilong oda.",
   "operator-sort": "Stretim",
   "predicate-due": "diu",

@@ -1,4 +1,8 @@
 {
+  "globalSearch-instructions-operator-hash": "`__operator_label_abbrev__<name|color>` - abbreviazione di `__operator_label__:<color>` o `__operator_label__:<name>`",
+  "globalSearch-instructions-operator-label": "`__operator_label__:<color>` `__operator_label__:<name>` - carte cù un’etichetta chì currisponde à *<color>* o *<name>*",
+  "operator-label": "etichetta",
+  "operator-label-abbrev": "#",
   "globalSearch-instructions-operator-sort": "`__operator_sort__:<sort-name>` - induve *<sort-name>* hè unu di `__predicate_due__`, `__predicate_created__` o `__predicate_modified__`. Per un urdinamentu discendente, mettite un `-` davanti à u nome di l’urdinamentu.",
   "operator-sort": "urdinà",
   "predicate-due": "scadenza",
