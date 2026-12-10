@@ -1566,3 +1566,11 @@ body.has-hide-focus-outline :is(a, button, input, select, textarea, summary, [ta
   cursor: grab;
   touch-action: none;
 }
+
+/* Keep rich card titles within one pointer target for title dragging. */
+.minicard-title-text {
+  display: inline-block;
+  max-width: 100%;
+  vertical-align: middle;
+}
+.minicard-title-text > p { margin: 0; }
