@@ -3819,12 +3819,58 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     setTimeout(function () { openPopOver(el.getAttribute('data-pop')); }, 0);
   });
 
-  // A card full-screen, or not: the user's own choice (toggleCardMaximized).
+  // Move the opened card by its desktop header, leaving the title editor alone.
+  var cardWindowDrag;
+  var suppressCardWindowClick = false;
+  document.addEventListener('pointerdown', function (event) {
+    if (!event.isPrimary) return;
+    suppressCardWindowClick = false;
+    var header = event.target.closest('.desktop-mode .card-details-header');
+    if (!header || event.button !== 0 ||
+        event.target.closest('.card-details-title, .js-card-details-title, input, textarea, select')) return;
+    var card = header.closest('.card-details');
+    if (card.classList.contains('card-details-maximized')) return;
+    var box = card.getBoundingClientRect();
+    cardWindowDrag = {
+      card: card, pointer: event.pointerId, x: event.clientX, y: event.clientY,
+      left: box.left, top: box.top, width: box.width,
+      threshold: event.pointerType === 'mouse' ? 4 : 8
+    };
+  });
+
+  document.addEventListener('pointermove', function (event) {
+    var drag = cardWindowDrag;
+    if (!drag || drag.pointer !== event.pointerId || !drag.card.isConnected) return;
+    var dx = event.clientX - drag.x;
+    var dy = event.clientY - drag.y;
+    if (!suppressCardWindowClick && Math.hypot(dx, dy) < drag.threshold) return;
+    suppressCardWindowClick = true;
+    var top = Math.max(0, Math.min(drag.top + dy, window.innerHeight - 48));
+    var left = Math.max(48 - drag.width, Math.min(drag.left + dx, window.innerWidth - 48));
+    drag.card.classList.add('card-details-positioned');
+    drag.card.style.setProperty('--card-window-left', left + 'px');
+    drag.card.style.setProperty('--card-window-top', top + 'px');
+    if (event.cancelable) event.preventDefault();
+  }, { passive: false });
+
+  function endCardWindowDrag(event) {
+    if (cardWindowDrag && cardWindowDrag.pointer === event.pointerId) cardWindowDrag = null;
+  }
+  document.addEventListener('pointerup', endCardWindowDrag);
+  document.addEventListener('pointercancel', endCardWindowDrag);
+  document.addEventListener('click', function (event) {
+    if (!suppressCardWindowClick || event.detail === 0) return;
+    suppressCardWindowClick = false;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+  }, true);
+
   // WeKan's card caret: the user's own fold of the opened card's details.
   up.on('click', '.js-card-collapse-toggle', function (event, el) {
     event.preventDefault();
     callAsync('setCardCollapsed', el.dataset.collapsed !== 'true').then(function () { up.reload('.board-wrapper'); });
   });
+  // A card full-screen, or not: the user's own choice (toggleCardMaximized).
   up.on('click', '.js-maximize-card-details, .js-minimize-card-details', function (event) {
     event.preventDefault();
     callAsync('toggleCardMaximized').then(function () { up.reload('.board-wrapper'); });
