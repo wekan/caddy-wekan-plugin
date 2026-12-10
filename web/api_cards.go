@@ -16,6 +16,7 @@ import (
 )
 
 func (s *Server) apiCardRoutes(m *http.ServeMux) {
+	m.HandleFunc("GET /api/boards/{board}/cards/{card}/history", s.api(s.apiCardFieldHistory))
 	m.HandleFunc("DELETE /api/boards/{board}/cards/bulk", s.api(s.apiBulkDeleteCards))
 	m.HandleFunc("POST /api/boards/{board}/lists/{list}/cards/{card}/copy", s.api(s.apiCopyCard))
 	m.HandleFunc("GET /api/boards/{board}/cardSettings", s.api(s.apiCardSettings))
