@@ -1139,6 +1139,7 @@ func (s *Server) boardPage(w http.ResponseWriter, r *http.Request, u *User) {
 	}
 	// The board as this page draws it, for its live connection (board_watch.go).
 	data["BoardStamp"] = s.boardStampWithDateFormat(r.Context(), b.ID, siteDate)
+	data["LinkedContextStamp"] = s.linkedContextStamp(r.Context(), b.ID, u)
 	data["UserStamp"] = s.userStamp(r.Context(), u.ID)
 	// The Calendar view: the same cards, on a calendar (calendar_view.go).
 	current := ""
@@ -2018,6 +2019,9 @@ func (s *Server) live(w http.ResponseWriter, r *http.Request, u *User) {
 		http.Error(w, "streaming unsupported", http.StatusInternalServerError)
 		return
 	}
+	linked := r.URL.Query().Get("l")
+	linkedPoll := time.NewTicker(boardWatchEvery)
+	defer linkedPoll.Stop()
 	ping := time.NewTicker(25 * time.Second)
 	defer ping.Stop()
 	guestCanRead := func() bool {
@@ -2048,6 +2052,17 @@ func (s *Server) live(w http.ResponseWriter, r *http.Request, u *User) {
 			}
 			fmt.Fprintf(w, "event: %s\ndata: %s\n\n", name, data)
 			rc.Flush()
+		case <-linkedPoll.C:
+			if updated := s.linkedContextStamp(r.Context(), b.ID, u); updated != linked {
+				if !guestCanRead() {
+					return
+				}
+				linked = updated
+				fmt.Fprintf(w, "event: board-changed\ndata: %s\n\n", b.ID)
+				if rc.Flush() != nil {
+					return
+				}
+			}
 		case <-ping.C:
 			if !guestCanRead() {
 				return

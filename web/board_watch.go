@@ -79,6 +79,64 @@ func (s *Server) boardStampWithDateFormat(ctx context.Context, id string, date s
 	return hex.EncodeToString(h.Sum(nil)[:12])
 }
 
+// linkedContextStamp tracks only source cards readable by this viewer.
+func (s *Server) linkedContextStamp(ctx context.Context, boardID string, viewer *User) string {
+	cursor, err := s.db.Collection("cards").Find(ctx,
+		bson.M{"boardId": eq(boardID), "type": "cardType-linkedCard", "archived": bson.M{"$ne": true}, "deletedAt": nil},
+		options.Find().SetSort(bson.D{{Key: "_id", Value: 1}}).SetProjection(bson.M{"linkedId": 1}))
+	if err != nil {
+		return ""
+	}
+	defer cursor.Close(ctx)
+	var links []struct {
+		LinkedID string `bson:"linkedId"`
+	}
+	if err := cursor.All(ctx, &links); err != nil || len(links) == 0 {
+		return ""
+	}
+	ids := bson.A{}
+	for _, link := range links {
+		if validID(link.LinkedID) {
+			ids = append(ids, link.LinkedID)
+		}
+	}
+	sources := s.minicardDependencyCards(ctx, ids)
+	boards := map[string]*Board{}
+	h := sha256.New()
+	for _, link := range links {
+		source := sources[link.LinkedID]
+		if source.ID == "" {
+			continue
+		}
+		board, cached := boards[source.BoardID]
+		if !cached {
+			board, _ = s.boardFor(ctx, source.BoardID, viewer)
+			boards[source.BoardID] = board
+		}
+		if !source.readable(board, viewer) {
+			continue
+		}
+		var doc struct {
+			Title      string `bson:"title"`
+			ListID     string `bson:"listId"`
+			SwimlaneID string `bson:"swimlaneId"`
+		}
+		err := s.db.Collection("cards").FindOne(ctx, bson.M{"_id": eq(source.ID), "boardId": eq(board.ID),
+			"archived": bson.M{"$ne": true}, "deletedAt": nil}).Decode(&doc)
+		if err != nil {
+			continue
+		}
+		raw, err := bson.Marshal(bson.D{{Key: "card", Value: source.ID}, {Key: "title", Value: doc.Title},
+			{Key: "board", Value: board.Title},
+			{Key: "list", Value: s.templatePlacementTitle(ctx, "lists", board.ID, doc.ListID)},
+			{Key: "swimlane", Value: s.templatePlacementTitle(ctx, "swimlanes", board.ID, doc.SwimlaneID)}})
+		if err == nil {
+			h.Write(raw)
+		}
+	}
+	return hex.EncodeToString(h.Sum(nil)[:12])
+}
+
 // openBoards are the boards some page has open, with their pages' channels.
 func (h *hub) openBoards() map[string][]chan string {
 	h.mu.Lock()
