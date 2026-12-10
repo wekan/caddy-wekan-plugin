@@ -2009,6 +2009,11 @@
                                       span.minicard-checklist-due(title="{{t $.L `card-due`}}")
                                         i.fa.fa-clock-o
                                         |  {{.Due}}
+                                  if .Percent
+                                    .checklist-progress-bar-container
+                                      .checklist-progress-text {{.Percent}}%
+                                      .checklist-progress-bar(role="progressbar", aria-valuemin="0", aria-valuemax="100", aria-valuenow="{{.Percent}}", aria-label="{{.Title}}")
+                                        .checklist-progress(style="width:{{.Percent}}%")
                                   if not .Collapsed
                                     .minicard-checklist-items.js-checklist-items
                                       each it in .Items

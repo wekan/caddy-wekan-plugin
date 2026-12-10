@@ -330,6 +330,7 @@ func minicardPickedPeople(names map[string]minicardPerson, ids []string, boardID
 // minicardChecklist): its title and its items, done or not.
 type minicardChecklist struct {
 	ID, Title, Due string
+	Percent        int
 	Items          []minicardChecklistItem
 	// Collapsed: folded by the user, on the minicard and the card alike (#1591).
 	Collapsed bool
@@ -388,7 +389,7 @@ func (s *Server) minicardChecklists(ctx context.Context, cardIDs bson.A, count b
 		if l.Shown && !l.HideAll {
 			preview[l.ID] = l.HideChecked
 		}
-		if count || (l.Shown && !l.HideAll) {
+		if count || l.Shown {
 			ids = append(ids, l.ID)
 		}
 	}
@@ -405,7 +406,14 @@ func (s *Server) minicardChecklists(ctx context.Context, cardIDs bson.A, count b
 		}
 	}
 	byList := map[string][]minicardChecklistItem{}
+	progress := map[string]minicardChecklistCount{}
 	for _, it := range items {
+		tally := progress[it.ChecklistID]
+		tally.Total++
+		if it.IsFinished {
+			tally.Finished++
+		}
+		progress[it.ChecklistID] = tally
 		if owner, ok := owners[it.ChecklistID]; ok {
 			total := out[owner].count
 			total.Total++
@@ -420,7 +428,8 @@ func (s *Server) minicardChecklists(ctx context.Context, cardIDs bson.A, count b
 	for _, l := range lists {
 		if l.Shown {
 			entry := out[l.CardID]
-			item := minicardChecklist{ID: l.ID, Title: l.Title, Items: byList[l.ID]}
+			tally := progress[l.ID]
+			item := minicardChecklist{ID: l.ID, Title: l.Title, Items: byList[l.ID], Percent: checklistPercent(tally.Finished, tally.Total)}
 			if due := dueDateOf(l.DueAt).At; dueFormat != "" && due != nil {
 				item.Due = formatDateByUserPreference(*due, dueFormat, true, "")
 			}
