@@ -175,3 +175,26 @@ func (a *anonMap) comments(comments []bson.M) {
 		}
 	}
 }
+
+// scrumTransfer rewrites exported prose without changing planning references.
+func (a *anonMap) scrumTransfer(transfer bson.M) {
+	rewrite := func(row bson.M, fields ...string) {
+		for _, field := range fields {
+			if value, ok := row[field].(string); ok {
+				row[field] = a.text(value)
+			}
+		}
+	}
+	rewrite(asM(transfer["settings"]), "productGoal", "definitionOfDone", "definitionOfReady")
+	for _, card := range asDocs(transfer["cards"]) {
+		rewrite(asM(card["scrum"]), "issueType", "acceptanceCriteria")
+	}
+	for _, lane := range asDocs(transfer["swimlanes"]) {
+		rewrite(asM(lane["scrum"]), "purpose")
+	}
+	for _, key := range []string{"sprints", "releases", "events"} {
+		for _, row := range asDocs(transfer[key]) {
+			rewrite(asM(row), "name", "goal", "notes", "cancellationReason")
+		}
+	}
+}

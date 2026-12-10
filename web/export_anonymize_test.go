@@ -151,3 +151,22 @@ func TestEveryExportOfUsersIsAnonymized(t *testing.T) {
 		t.Error("exportBoard anonymizes what boardDocs read")
 	}
 }
+
+func TestScrumTransferAnonymizesProse(t *testing.T) {
+	a := buildAnonMap(map[string]string{"alice-id": "alice"}, "user")
+	settings := map[string]any{"definitionOfReady": "Ask @alice", "productOwnerId": "alice-id"}
+	card := map[string]any{"acceptanceCriteria": "Reviewed by @alice", "sprintId": "sprint-id"}
+	lane := map[string]any{"purpose": "Help @alice"}
+	sprint := map[string]any{"goal": "Support @alice", "createdBy": "alice-id"}
+	a.scrumTransfer(bson.M{
+		"settings":  settings,
+		"cards":     []any{map[string]any{"scrum": card}},
+		"swimlanes": []any{map[string]any{"scrum": lane}},
+		"sprints":   []map[string]any{sprint},
+	})
+	if settings["definitionOfReady"] != "Ask @user1" || settings["productOwnerId"] != "alice-id" ||
+		card["acceptanceCriteria"] != "Reviewed by @user1" || card["sprintId"] != "sprint-id" ||
+		lane["purpose"] != "Help @user1" || sprint["goal"] != "Support @user1" || sprint["createdBy"] != "alice-id" {
+		t.Fatalf("unexpected anonymized Scrum transfer: %v %v %v %v", settings, card, lane, sprint)
+	}
+}

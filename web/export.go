@@ -126,6 +126,7 @@ func (s *Server) exportBoardWith(ctx context.Context, b *Board, o exportDocOptio
 		comments, _ := raw["comments"].([]bson.M)
 		a.cards(cards)
 		a.comments(comments)
+		a.scrumTransfer(asM(raw["scrumTransfer"]))
 	}
 	return sanitizeTransfer(raw, true)
 }
