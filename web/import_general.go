@@ -71,6 +71,7 @@ var allowedColors = append([]string{"white"}, labelPalette...)
 const importStoryPointsField = "Story points"
 
 type generalImport struct {
+	omitScrum         bool
 	jiraEstimateField string
 	releases          map[string]string
 	// losses are the creator's own, beside the parser's: fields, watchers,
@@ -154,7 +155,7 @@ func (s *Server) importGeneral(ctx context.Context, u *User, doc any, source str
 	if err := s.mayCreateBoard(ctx, u, "board", "import:"+source); err != nil {
 		return nil, err
 	}
-	g := &generalImport{s: s, ctx: ctx, u: u, source: source, now: time.Now().UTC(), lists: map[string]string{}, lanes: map[string]string{}, auth: people.Auth}
+	g := &generalImport{omitScrum: people.OmitScrum, s: s, ctx: ctx, u: u, source: source, now: time.Now().UTC(), lists: map[string]string{}, lanes: map[string]string{}, auth: people.Auth}
 	tasks := importTasks(doc)
 	// "me": every person of the file is the person importing; otherwise each
 	// becomes a placeholder user (import_placeholders.go).
@@ -215,7 +216,7 @@ func (s *Server) importGeneral(ctx context.Context, u *User, doc any, source str
 	}
 	columns := importNames(doc, "columns", []string{"title", "name"}, []string{"column_name", "column"}, "Imported")
 	jiraCategories := map[string]string{}
-	if source == "jira" {
+	if source == "jira" && !people.OmitScrum {
 		sourceColumns, _ := jsGet(doc, "columns").([]any)
 		for _, column := range sourceColumns {
 			jiraCategories[strOf(jsGet(column, "title"))] = strOf(jsGet(column, "jira_category"))
@@ -242,17 +243,17 @@ func (s *Server) importGeneral(ctx context.Context, u *User, doc any, source str
 			g.order = append(g.order, id)
 		}
 	}
-	if source == "taiga" || source == "jira" || source == "openproject" || source == "gitlab" || source == "pivotal" || source == "linear" {
+	if !people.OmitScrum && (source == "taiga" || source == "jira" || source == "openproject" || source == "gitlab" || source == "pivotal" || source == "linear") {
 		if err := g.importExternalSprints(b.ID, doc); err != nil {
 			return nil, err
 		}
 	}
-	if source == "jira" {
+	if !people.OmitScrum && (source == "jira") {
 		if err := g.importJiraEstimate(b.ID, jsGet(doc, "jira_estimate_mapping")); err != nil {
 			return nil, err
 		}
 	}
-	if source == "jira" || source == "openproject" || source == "gitlab" || source == "asana" || source == "linear" {
+	if !people.OmitScrum && (source == "jira" || source == "openproject" || source == "gitlab" || source == "asana" || source == "linear") {
 		if err := g.importExternalReleases(b.ID, doc); err != nil {
 			return nil, err
 		}
@@ -409,7 +410,7 @@ func (g *generalImport) cards(b *Board, tasks []any, columns []string, doc any) 
 		if len(values) > 0 {
 			card["customFields"] = values
 		}
-		if g.source == "jira" {
+		if g.source == "jira" && !g.omitScrum {
 			scrum := bson.M{}
 			if id := g.sprints[strOf(jsGet(task, "jira_sprint"))]; id != "" {
 				scrum["sprintId"] = id
@@ -436,6 +437,8 @@ func (g *generalImport) cards(b *Board, tasks []any, columns []string, doc any) 
 			if len(scrum) > 0 {
 				card["scrum"] = scrum
 			}
+		}
+		if g.source == "jira" {
 			if modified, ok := importedDate(jsGet(task, "date_modification")); ok {
 				card["modifiedAt"] = modified
 			}
@@ -495,7 +498,7 @@ func (g *generalImport) cards(b *Board, tasks []any, columns []string, doc any) 
 		}
 		cardID := card["_id"].(string)
 		cardIDs[n] = cardID
-		if logs, ok := jsGet(task, "jira_worklogs").([]jiraWorklog); g.source == "jira" && ok {
+		if logs, ok := jsGet(task, "jira_worklogs").([]jiraWorklog); g.source == "jira" && !g.omitScrum && ok {
 			total, _ := toFloat(card["spentTime"])
 			if err := g.storeJiraWorklogs(b.ID, cardID, logs, total); err != nil {
 				return err
@@ -600,7 +603,7 @@ func (s *Server) importGeneralPage(w http.ResponseWriter, r *http.Request, u *Us
 		fail(err.Error())
 		return
 	}
-	omitScrum := source == "gitlab" && r.FormValue("scrumSelection") == "1" && r.FormValue("includeScrum") != "1"
+	omitScrum := (source == "gitlab" || source == "jira") && r.FormValue("scrumSelection") == "1" && r.FormValue("includeScrum") != "1"
 	mode := importMembersMode(r.FormValue("membersMode"))
 	split := r.FormValue("splitBy") == "swimlane"
 	// WeKan's "Import" with "Choose an existing user for each of them": the

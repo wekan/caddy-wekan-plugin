@@ -129,7 +129,7 @@
             input.js-import-attachment-username(id="import-attachment-username", name="attachmentUsername", type="text", autocomplete="off", maxlength="2048")
           label(for="import-attachment-token") {{t $.L "import-attachment-auth-token"}}
           input.js-import-attachment-token(id="import-attachment-token", name="attachmentToken", type="password", autocomplete="new-password", maxlength="2048")
-      if eq .Source "gitlab"
+      if or (eq .Source "gitlab") (eq .Source "jira")
         label
           input.js-import-part-toggle(type="checkbox", data-field="scrum", name="includeScrum", value="1", checked)
           input(type="hidden", name="scrumSelection", value="1")
