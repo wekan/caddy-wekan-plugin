@@ -485,10 +485,6 @@ func parseIssuesArray(data any, system string) (jsObject, error) {
 		if jsTruthy(milestone) {
 			milestoneTitle = jsOr(jsGet(milestone, "title"), jsGet(milestone, "name"))
 		}
-		var extra []any
-		if a, ok := jsGet(issue, "assignees").([]any); ok && len(a) > 1 {
-			extra = a[1:]
-		}
 		tags := []any{}
 		labels, _ := jsOr(jsGet(issue, "labels"), []any{}).([]any)
 		for _, l := range labels {
@@ -500,14 +496,6 @@ func parseIssuesArray(data any, system string) (jsObject, error) {
 		}
 		if jsTruthy(milestoneTitle) {
 			tags = append(tags, "milestone:"+jsStr(milestoneTitle))
-		}
-		for _, a := range extra {
-			if login := jsOr(jsGet(a, "login"), jsGet(a, "username"), jsGet(a, "name")); a != nil && jsTruthy(login) {
-				tags = append(tags, "assignee:"+jsStr(login))
-			}
-		}
-		if len(extra) > 0 {
-			unsupported = append(unsupported, importUnsupportedObj(path+"/assignees", "only the first assignee becomes the task Owner; the rest are kept as tags"))
 		}
 		if r := jsGet(issue, "state_reason"); jsTruthy(r) && r != "completed" {
 			tags = append(tags, "state_reason:"+jsStr(r))
@@ -553,6 +541,17 @@ func parseIssuesArray(data any, system string) (jsObject, error) {
 			if v := jsOr(jsGet(a, "login"), jsGet(a, "username")); jsTruthy(v) {
 				t.set("owner_username", v)
 			}
+		}
+		var assignees []any
+		if values, ok := jsGet(issue, "assignees").([]any); ok {
+			for _, assignee := range values {
+				if name := jsOr(jsGet(assignee, "login"), jsGet(assignee, "username"), jsGet(assignee, "name")); jsTruthy(name) {
+					assignees = append(assignees, name)
+				}
+			}
+		}
+		if len(assignees) > 0 {
+			t.set("assignees", assignees)
 		}
 		var by any
 		if u := jsGet(issue, "user"); jsTruthy(u) {
