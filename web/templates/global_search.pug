@@ -23,7 +23,7 @@ section.global-search-page
     .global-search-results-list-wrapper
       each card in .Results
         article.result-card-wrapper
-          a.minicard-wrapper.js-minicard.card-title(href="{{.URL}}", up-follow)
+          a.minicard-wrapper.js-minicard.card-title(href="{{.URL}}")
             span.minicard-title(dir="auto") {{.Title}}
           small(dir="auto") {{.BoardTitle}}
           if .Archived

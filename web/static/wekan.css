@@ -89,6 +89,15 @@ body.desktop-mode .card-details.card-details-positioned {
 .board-sidebar.is-open { display: block; }
 /* An open card sits beside an open sidebar, and above it where both cannot fit. */
 .card-details { z-index: 21; }
+/* Keep the header below the card even when a scrolling board forms a stacking context. */
+body.desktop-mode:has(.board-wrapper > .card-details) > #header {
+  position: relative;
+  z-index: 0;
+}
+@media (min-width: 801px) {
+  body.desktop-mode .card-details:not(.card-details-positioned) { inset-block-start: 8px; }
+}
+body.desktop-mode .card-details.card-details-collapsed { inset-block-end: auto; }
 .board-sidebar.is-open ~ .card-details { inset-inline-end: 18em; }
 @media (max-width: 760px) { .board-sidebar.is-open ~ .card-details { inset-inline-end: 0; } }
 .sidebar-xmark { float: right; text-decoration: none; }
