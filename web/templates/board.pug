@@ -1743,6 +1743,12 @@
                                 .badge.card-kind-badge(title="{{t $.L `card-kind-task`}}")
                                   span.badge-icon
                                     i.fa.fa-check-square-o(aria-hidden="true")
+                            else if and (eq .Key "cardButtons") $c.MinicardShowRuleButtons $.MinicardRuleButtons
+                              .minicard-card-buttons
+                                each btn in $.MinicardRuleButtons
+                                  button.js-run-minicard-card-button(type="button", data-rule-id="{{.ID}}", title="{{.Label}}")
+                                    i.fa.fa-magic(aria-hidden="true")
+                                    |  {{.Label}}
                             else if eq .Key "issueType"
                               //- WeKan's work item type badge, unless Card Settings turned it off.
                               if $c.MinicardIssueType

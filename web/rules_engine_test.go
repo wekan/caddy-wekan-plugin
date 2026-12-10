@@ -191,10 +191,24 @@ func TestRuleButtonsShown(t *testing.T) {
 	if strings.Contains(html, "Hidden") {
 		t.Fatal("negative: a disabled rule has no button")
 	}
+	boardURL := strings.TrimSuffix(cardURL, "/"+c.ID)
+	if _, html := get(t, ann, boardURL); strings.Contains(html, "js-run-minicard-card-button") {
+		t.Fatal("negative: the minicard option is off by default")
+	}
+	if _, err := w.db.Collection("boards").UpdateOne(ctx, bson.M{"_id": b.ID}, bson.M{"$set": bson.M{"allowsCardButtonsOnMinicard": true}}); err != nil {
+		t.Fatal(err)
+	}
+	if _, html := get(t, ann, boardURL); !strings.Contains(html, "js-run-minicard-card-button") || !strings.Contains(html, "Card thing") {
+		t.Fatal("the enabled card rule is available on the minicard")
+	}
+
 	rob := w.client(t)
 	body(t, w.signIn(t, rob, "rob", "pw"))
 	if _, html := get(t, rob, cardURL); strings.Contains(html, "js-run-board-button") || strings.Contains(html, "js-run-card-button") {
 		t.Fatal("negative: none for a read-only member")
+	}
+	if _, html := get(t, rob, boardURL); strings.Contains(html, "js-run-minicard-card-button") {
+		t.Fatal("negative: the minicard has no button for a read-only member")
 	}
 }
 

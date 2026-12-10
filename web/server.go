@@ -1218,6 +1218,9 @@ func (s *Server) boardPage(w http.ResponseWriter, r *http.Request, u *User) {
 	if b.Writable(u, "write", nil) || (m != nil && b.Can(u.ID, "write")) {
 		data["BoardButtons"] = s.buttonRules(r.Context(), b.ID, "board")
 		data["CardButtons"] = s.buttonRules(r.Context(), b.ID, "card")
+		if b.AllowsCardButtonsOnMinicard {
+			data["MinicardRuleButtons"] = data["CardButtons"]
+		}
 	}
 	// sidebar.jade: the board's activities, for a board admin.
 	if b.AdminOf(u.ID) {

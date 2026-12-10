@@ -3520,12 +3520,16 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     return function () { clearInterval(timer); };
   });
 
-  // A button rule: run it, on the board or on the open card (rules.runButton).
-  up.on('click', '.js-run-board-button, .js-run-card-button', function (event, el) {
+  // Run the board or card rule in the context of its button.
+  up.on('click', '.js-run-board-button, .js-run-card-button, .js-run-minicard-card-button', function (event, el) {
     event.preventDefault();
     var args = ['rules.runButton', el.dataset.ruleId];
     var details = el.closest('.js-card-details');
     if (el.classList.contains('js-run-card-button') && details) args.push(details.dataset.card);
+    if (el.classList.contains('js-run-minicard-card-button')) {
+      event.stopPropagation();
+      args.push(el.closest('.js-minicard').dataset.card);
+    }
     callAsync.apply(null, args).then(function () { up.reload('.board-wrapper'); }, function () {});
   });
 

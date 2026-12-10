@@ -366,6 +366,7 @@ type Board struct {
 	// AllowsDueCompleteOnMinicard is Card Settings' "Show at Minicard" of
 	// "Mark as complete": off unless set.
 	AllowsDueCompleteOnMinicard bool `bson:"allowsDueCompleteOnMinicard,omitempty" json:"allowsDueCompleteOnMinicard,omitempty"`
+	AllowsCardButtonsOnMinicard bool `bson:"allowsCardButtonsOnMinicard,omitempty" json:"allowsCardButtonsOnMinicard,omitempty"`
 
 	// SharedListHeaders is Board Settings / Swimlane / One shared list header
 	// row (#2805, #6902): every swimlane shows every list of the board.
@@ -504,6 +505,7 @@ type Card struct {
 	MinicardCanCollapse               bool                `bson:"-" json:"-"`
 	MinicardShowCover                 bool                `bson:"-" json:"-"`
 	MinicardShowSort                  bool                `bson:"-" json:"-"`
+	MinicardShowRuleButtons           bool                `bson:"-" json:"-"`
 	MinicardParts                     []minicardPart      `bson:"-" json:"-"`
 	MinicardDates                     []minicardDate      `bson:"-" json:"-"`
 	MinicardMembers                   []minicardPerson    `bson:"-" json:"-"`

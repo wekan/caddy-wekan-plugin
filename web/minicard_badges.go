@@ -278,6 +278,7 @@ func (s *Server) annotateMinicards(ctx context.Context, b *Board, viewer *User, 
 				c.MinicardShowSort = showSort
 				c.MinicardShowCover = showCover
 				c.MinicardCanCollapse = allowCollapse
+				c.MinicardShowRuleButtons = b.AllowsCardButtonsOnMinicard && b.Writable(viewer, "write", c)
 				c.MinicardCanShowMenu = allowMenu && b.Writable(viewer, "write", c)
 				c.MinicardDates = minicardDatesOf(board, c, dateFormat, risk[c.ID], forecasts[c.ID])
 				if showMembers {

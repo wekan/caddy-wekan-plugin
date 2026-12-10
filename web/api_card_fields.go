@@ -200,7 +200,7 @@ var minicardLayout = fieldLayout{
 		{Key: "customFields", Fields: []string{"customFields"}},
 		{Key: "members", Fields: []string{"assignee", "members", "creator", "requestedBy", "assignedBy"}},
 		{Key: "checklists", Fields: []string{"checklists", "checklistCount"}},
-		{Key: "card", Fields: []string{"dependencies", "cardSortingByNumber", "showLists", "swimlaneName"}},
+		{Key: "card", Fields: []string{"dependencies", "cardSortingByNumber", "cardButtons", "showLists", "swimlaneName"}},
 		{Key: "comments", Fields: []string{"commentCount", "comments", "activities"}},
 		{Key: "vote", Fields: []string{"vote"}},
 		{Key: "poker", Fields: []string{"poker"}},
