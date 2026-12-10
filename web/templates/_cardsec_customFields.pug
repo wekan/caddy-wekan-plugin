@@ -55,14 +55,17 @@ if .CardFieldsShown
           else if eq .Type "checkbox"
             .materialCheckBox(class="{{if .Checked}}is-checked{{end}}", role="checkbox", aria-checked="{{.Checked}}", aria-disabled="true", aria-label="{{.Name}}")
           else if .Editable
-            a.js-edit-card-custom-field-value(href="#", title="{{t $.L `edit`}}", aria-label="{{t $.L `edit`}}")
-              if .Set
-                if eq .Type "text"
-                  | {{viewer .Text $.TextPolicy}}
+            if and .Set (eq .Type "stringtemplate")
+              | {{viewer .Text $.TextPolicy}}
+            else
+              a.js-edit-card-custom-field-value(href="#", title="{{t $.L `edit`}}", aria-label="{{t $.L `edit`}}")
+                if .Set
+                  if eq .Type "text"
+                    | {{viewer .Text $.TextPolicy}}
+                  else
+                    | {{.Text}}
                 else
-                  | {{.Text}}
-              else
-                i.fa.fa-pencil-square-o(aria-hidden="true")
+                  i.fa.fa-pencil-square-o(aria-hidden="true")
             form.js-inlined-form.is-hidden(class="js-card-customfield-{{.Type}}", method="post", action="/b/{{$.Board.ID}}/cards/{{$.Card.ID}}/custom-fields/{{.ID}}", up-submit, up-target=".board-wrapper")
               template.js-inlined-form-body
                 span.custom-field-copy-control
