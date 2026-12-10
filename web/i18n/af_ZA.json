@@ -1,4 +1,5 @@
 {
+  "operator-checklist-text": "kontrolelys",
   "globalSearch-instructions-operator-comment": "`__operator_comment__:<text>` - ​​kaarte met 'n opmerking wat *<text>* bevat.",
   "operator-comment": "kommentaar lewer",
   "globalSearch-instructions-operator-assignee": "`__operator_assignee__:<username>` - ​​kaarte waar *<username>* 'n *toegewysde* is",

@@ -1,4 +1,5 @@
 {
+  "operator-checklist-text": "የማረጋገጫ ዝርዝር",
   "globalSearch-instructions-operator-comment": "`__operator_comment__:<text>` - *<text>*ን የያዘ አስተያየት ያላቸው ካርዶች።",
   "operator-comment": "አስተያየት",
   "globalSearch-instructions-operator-assignee": "`__operator_assignee__:<username>` - *<username>* *ተመዳቢ* የሆነባቸው ካርዶች",

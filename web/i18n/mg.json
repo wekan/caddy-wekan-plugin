@@ -1,4 +1,5 @@
 {
+  "operator-checklist-text": "lisitra-fanamarinana",
   "globalSearch-instructions-operator-comment": "`__operator_comment__:<text>` - karatra misy fanamarihana mitahiry *<text>*.",
   "operator-comment": "fanamarihana",
   "globalSearch-instructions-operator-assignee": "`__operator_assignee__:<username>` - karatra izay maha-*voatendry* an'i *<username>*",

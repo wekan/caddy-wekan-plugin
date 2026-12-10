@@ -1,4 +1,5 @@
 {
+  "operator-checklist-text": "სია",
   "globalSearch-instructions-operator-comment": "`__operator_comment__:<ტექსტი>` - ბარათები კომენტარით, რომელიც შეიცავს *<ტექსტს>*.",
   "operator-comment": "კომენტარი",
   "globalSearch-instructions-operator-assignee": "`__operator_assignee__:<მომხმარებელი>` - ბარათები, სადაც *<მომხმარებელი>* არის *პასუხისმგებელი*",

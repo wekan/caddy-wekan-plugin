@@ -1,4 +1,5 @@
 {
+  "operator-checklist-text": "чеклист",
   "globalSearch-instructions-operator-comment": "`__operator_comment__:<text>` - картки з коментарем, що містить *<text>*.",
   "operator-comment": "коментар",
   "globalSearch-instructions-operator-assignee": "`__operator_assignee__:<username>` - картки, де *<username>* є *виконавцем*",

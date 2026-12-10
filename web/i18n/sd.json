@@ -1,4 +1,5 @@
 {
+  "operator-checklist-text": "جاچ فهرست",
   "globalSearch-instructions-operator-comment": "`__operator_comment__:<text>` - *<text>* تي مشتمل تبصري وارا ڪارڊ.",
   "operator-comment": "تبصرو",
   "globalSearch-instructions-operator-assignee": "`__operator_assignee__:<username>` - اهي ڪارڊ جن ۾ *<username>* مقرر ٿيل ماڻهو آهي",

@@ -1,4 +1,5 @@
 {
+  "operator-checklist-text": "待辦清單",
   "globalSearch-instructions-operator-comment": "`__operator_comment__:<text>` - 卡片評論包含 *<text>*.",
   "operator-comment": "評論",
   "globalSearch-instructions-operator-assignee": "`__operator_assignee__:<username>` - 卡片，其中 *<username>* 是 *承辦人*",

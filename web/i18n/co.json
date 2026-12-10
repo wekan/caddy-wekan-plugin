@@ -1,4 +1,5 @@
 {
+  "operator-checklist-text": "listadicuntrollu",
   "globalSearch-instructions-operator-comment": "`__operator_comment__:<text>` - carte cù un cummentu chì cuntene *<text>*.",
   "operator-comment": "cummentu",
   "globalSearch-instructions-operator-assignee": "`__operator_assignee__:<username>` - carte induve *<username>* hè un *assignatu*",

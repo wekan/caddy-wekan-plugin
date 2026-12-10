@@ -1,4 +1,5 @@
 {
+  "operator-checklist-text": "확인목록",
   "globalSearch-instructions-operator-comment": "`__operator_comment__:<텍스트>` - *<텍스트>* 를 포함하는 댓글이 있는 카드.",
   "operator-comment": "댓글",
   "globalSearch-instructions-operator-assignee": "`__operator_assignee__:<사용자이름>` - *<사용자이름>* 이 *담당자* 인 카드",

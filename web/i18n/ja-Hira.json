@@ -1,4 +1,5 @@
 {
+  "operator-checklist-text": "チェックリスト",
   "globalSearch-instructions-operator-comment": "`__operator_comment__:<text>` - *<text>* を含むコメントがあるカード",
   "operator-comment": "コメント",
   "globalSearch-instructions-operator-assignee": "`__operator_assignee__:<username>` - *<username>* が *担当者* のカード",

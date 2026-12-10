@@ -1,4 +1,5 @@
 {
+  "operator-checklist-text": "zaškrtávací seznam",
   "globalSearch-instructions-operator-comment": "`__operator_comment__:<text>` - karty s komentářem obsahujícím *<text>*.",
   "operator-comment": "komentář",
   "globalSearch-instructions-operator-assignee": "`__operator_assignee__:<username>` - karty, kde *<username>* je *assignee*",

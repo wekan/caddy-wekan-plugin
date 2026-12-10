@@ -1,4 +1,5 @@
 {
+  "operator-checklist-text": "senaraisemak",
   "globalSearch-instructions-operator-comment": "`__operator_comment__:<text>` - kad dengan komen yang mengandungi *<text>*.",
   "operator-comment": "ulasan",
   "globalSearch-instructions-operator-assignee": "`__operator_assignee__:<username>` - kad yang *<username>* adalah *assignee*",

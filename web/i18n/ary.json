@@ -1,4 +1,5 @@
 {
+  "operator-checklist-text": "قائمة تحقق",
   "globalSearch-instructions-operator-comment": "`__operator_comment__:<text>` - البطاقات التي بها تعليق يحتوي على *<text>*.",
   "operator-comment": "تعليق",
   "globalSearch-instructions-operator-assignee": "`__operator_assignee__:<username>` - البطاقات التي يكون فيها *<username>* *مكلَّفاً*",

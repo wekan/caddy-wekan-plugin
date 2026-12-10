@@ -1,4 +1,5 @@
 {
+  "operator-checklist-text": "lista de verificación",
   "globalSearch-instructions-operator-comment": "`__operator_comment__:<text>` - tarjetas con comentarios que contengan *<text>*.",
   "operator-comment": "comentar",
   "globalSearch-instructions-operator-assignee": "`__operator_assignee__:<username>` - tarjetas donde *<username>* es *asignado*",

@@ -1,4 +1,5 @@
 {
+  "operator-checklist-text": "لیستیپشکنین",
   "globalSearch-instructions-operator-comment": "`__operator_comment__:<text>` - کارتانی خاوەن لێدوانێک کە *<text>*ی تێدایە.",
   "operator-comment": "لێدوان",
   "globalSearch-instructions-operator-assignee": "`__operator_assignee__:<username>` - ئەو کارتانەی *<username>* تێیاندا *دیاریکراو*ە",

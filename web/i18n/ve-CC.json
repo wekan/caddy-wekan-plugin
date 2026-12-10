@@ -1,4 +1,5 @@
 {
+  "operator-checklist-text": "listadecontrolo",
   "globalSearch-instructions-operator-comment": "`__operator_comment__:<text>` - schede co un comento che el gà *<text>*.",
   "operator-comment": "commento",
   "globalSearch-instructions-operator-assignee": "`__operator_assignee__:<username>` - schede dove *<username>* el xe un *asegnatario*",

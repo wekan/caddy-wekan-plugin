@@ -1,4 +1,5 @@
 {
+  "operator-checklist-text": "清單",
   "globalSearch-instructions-operator-comment": "`__operator_comment__:<text>` - 帶有包含 *<text>* 的註釋的卡片。",
   "operator-comment": "評論",
   "globalSearch-instructions-operator-assignee": "`__operator_assignee__:<username>` - 卡，其中 *<username>* 是*受讓人*",

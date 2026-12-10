@@ -1,4 +1,5 @@
 {
+  "operator-checklist-text": "lëstakòntrólnô",
   "globalSearch-instructions-operator-comment": "`__operator_comment__:<text>` - kôrtë z dopòwiescą zamëkającą *<text>*.",
   "operator-comment": "dopòwiesc",
   "globalSearch-instructions-operator-assignee": "`__operator_assignee__:<username>` - kôrtë, gdze *<username>* je *przëpisóną òsobą*",

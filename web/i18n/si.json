@@ -1,4 +1,5 @@
 {
+  "operator-checklist-text": "පිරික්සුම්ලැයිස්තුව",
   "globalSearch-instructions-operator-comment": "`__operator_comment__:<text>` - *<text>* අඩංගු අදහසක් ඇති කාඩ්පත්.",
   "operator-comment": "අදහස",
   "globalSearch-instructions-operator-assignee": "`__operator_assignee__:<username>` - *<username>* *පැවරුම්ලාභියෙකු* වන කාඩ්පත්",

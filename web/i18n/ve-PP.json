@@ -1,4 +1,5 @@
 {
+  "operator-checklist-text": "kodvindlugetiž",
   "globalSearch-instructions-operator-comment": "`__operator_comment__:<text>` - kartad, miččen sel’genzoituses om *<text>*.",
   "operator-comment": "sel’genzoituz",
   "globalSearch-instructions-operator-assignee": "`__operator_assignee__:<username>` - kartad, miččil *<username>* om *märitud kävutai*",

@@ -1,4 +1,5 @@
 {
+  "operator-checklist-text": "जाँच-सूची",
   "globalSearch-instructions-operator-comment": "`__operator_comment__:<text>` - *<text>* वाला टिप्पणी के कार्ड।",
   "operator-comment": "टिप्पणी",
   "globalSearch-instructions-operator-assignee": "`__operator_assignee__:<username>` - जहाँ *<username>* एगो *assignee* बा, ओह कार्डन के खोज",

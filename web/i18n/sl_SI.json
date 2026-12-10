@@ -1,4 +1,5 @@
 {
+  "operator-checklist-text": "kontrolni seznam",
   "globalSearch-instructions-operator-comment": "`__operator_comment__:<text>` – kartice s komentarjem, ki vsebuje *<text>*.",
   "operator-comment": "komentar",
   "globalSearch-instructions-operator-assignee": "`__operator_assignee__:<username>` – kartice, pri katerih je *<username>* zadolženi uporabnik",

@@ -1,4 +1,5 @@
 {
+  "operator-checklist-text": "rārangi-arowhai",
   "globalSearch-instructions-operator-comment": "`__operator_comment__:<text>` - ngā kāri whai tākupu kei roto te *<text>*.",
   "operator-comment": "tākupu",
   "globalSearch-instructions-operator-assignee": "`__operator_assignee__:<username>` - ngā kāri he *kaiwhiwhi* a *<username>*",

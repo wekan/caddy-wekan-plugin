@@ -1,4 +1,5 @@
 {
+  "operator-checklist-text": "চেকলিষ্ট",
   "globalSearch-instructions-operator-comment": "`__operator_comment__:<text>` - *<text>* থকা মন্তব্যসহ কাৰ্ড।",
   "operator-comment": "মন্তব্য",
   "globalSearch-instructions-operator-assignee": "`__operator_assignee__:<username>` - য'ত *<username>* এজন *নিযুক্ত ব্যক্তি* হোৱা কাৰ্ড",

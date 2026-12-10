@@ -1,4 +1,5 @@
 {
+  "operator-checklist-text": "kontrolnýzoznam",
   "globalSearch-instructions-operator-comment": "`__operator_comment__:<text>` — karty s komentárom obsahujúcim *<text>*.",
   "operator-comment": "komentár",
   "globalSearch-instructions-operator-assignee": "`__operator_assignee__:<username>` — karty, na ktorých je *<username>* *zodpovednou osobou*",

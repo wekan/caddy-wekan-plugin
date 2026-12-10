@@ -1,4 +1,5 @@
 {
+  "operator-checklist-text": "czeklistę",
   "globalSearch-instructions-operator-comment": "`__operator_comment__:<text>` - karty z komentarzem zawierającym *<text>*.",
   "operator-comment": "komentarz",
   "globalSearch-instructions-operator-assignee": "`__operator_assignee__:<username>` - karty, do których *przypisany* jest użytkownik *<username>*",

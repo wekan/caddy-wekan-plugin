@@ -1,4 +1,5 @@
 {
+  "operator-checklist-text": "listakontrollit",
   "globalSearch-instructions-operator-comment": "`__operator_comment__:<text>` - kartat me një koment që përmban *<text>*.",
   "operator-comment": "komenti",
   "globalSearch-instructions-operator-assignee": "`__operator_assignee__:<username>` - kartat ku *<username>* është *i caktuar*",

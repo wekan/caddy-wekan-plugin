@@ -1,4 +1,5 @@
 {
+  "operator-checklist-text": "verificare",
   "globalSearch-instructions-operator-comment": "`__operator_comment__:<text>` — carduri cu un comentariu care conține *<text>*.",
   "operator-comment": "comentariu",
   "globalSearch-instructions-operator-assignee": "`__operator_assignee__:<username>` — carduri unde *<username>* este un *responsabil*",

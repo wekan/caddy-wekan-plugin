@@ -1,4 +1,5 @@
 {
+  "operator-checklist-text": "check-list",
   "globalSearch-instructions-operator-comment": "`__operator_comment__:<κείμενο>` - κάρτες με σχόλιο που περιέχει το *<κείμενο>*.",
   "operator-comment": "σχόλιο",
   "globalSearch-instructions-operator-assignee": "`__operator_assignee__:<όνομα χρήστη>` - κάρτες όπου ο *<όνομα χρήστη>* είναι *υπεύθυνος*",

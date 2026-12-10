@@ -1,4 +1,5 @@
 {
+  "operator-checklist-text": "yoxlama siyahısı",
   "globalSearch-instructions-operator-comment": "`__operator_comment__:<text>` - ​​*<text>* olan şərhi olan kartlar.",
   "operator-comment": "şərh",
   "globalSearch-instructions-operator-assignee": "`__operator_assignee__:<username>` - *<username>* adlı istifadəçinin *təyin edilmiş şəxs* olduğu kartlar",

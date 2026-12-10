@@ -1,4 +1,5 @@
 {
+  "operator-checklist-text": "ዝርዝርመረጋገጺ",
   "globalSearch-instructions-operator-comment": "`__operator_comment__:<text>` - *<text>* ዝሓዘ ርእይቶ ዘለዎም ካርድታት።",
   "operator-comment": "ርእይቶ",
   "globalSearch-instructions-operator-assignee": "`__operator_assignee__:<username>` - *<username>* *ተመዳቢ* ዝኾነሎም ካርድታት",

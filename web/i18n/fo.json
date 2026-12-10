@@ -1,4 +1,5 @@
 {
+  "operator-checklist-text": "kanningarlisti",
   "globalSearch-instructions-operator-comment": "`__operator_comment__:<text>` - kort við einari viðmerking, sum inniheldur *<text>*.",
   "operator-comment": "viðmerking",
   "globalSearch-instructions-operator-assignee": "`__operator_assignee__:<username>` - kort, har *<username>* er *ábyrgdari*",

@@ -1,4 +1,5 @@
 {
+  "operator-checklist-text": "controlelijst",
   "globalSearch-instructions-operator-comment": "`__operator_comment__:<text>` -kaarten met commentaar die bevat *<text>*",
   "operator-comment": "aantekening",
   "globalSearch-instructions-operator-assignee": "`__operator_assignee__:<username>` - kaarten waar *<username>* een *actiehouder* is",

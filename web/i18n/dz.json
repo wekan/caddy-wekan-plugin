@@ -1,4 +1,5 @@
 {
+  "operator-checklist-text": "ཞིབ་ཐོ།",
   "globalSearch-instructions-operator-comment": "`__operator_comment__:<text>` - *<text>* ཡོད་པའི་བསམ་བཀོད་དང་ལྡན་པའི་ཤོག་བྱང་།",
   "operator-comment": "བསམ་བཀོད།",
   "globalSearch-instructions-operator-assignee": "`__operator_assignee__:<username>` - *<username>* ནི་ *ལས་བགོས་མི* ཡིན་པའི་ཤོག་བྱང་།",

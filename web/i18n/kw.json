@@ -1,4 +1,5 @@
 {
+  "operator-checklist-text": "rolcheckya",
   "globalSearch-instructions-operator-comment": "`__operator_comment__:<text>` - kartennow gans kampoellyans ow talghenna *<text>*.",
   "operator-comment": "kampoellyans",
   "globalSearch-instructions-operator-assignee": "`__operator_assignee__:<username>` - kartennow may ma *<username>* yn *person arghadowys*",

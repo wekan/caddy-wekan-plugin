@@ -1,4 +1,5 @@
 {
+  "operator-checklist-text": "சரிபார்ப்பு",
   "globalSearch-instructions-operator-comment": "`__operator_comment__:<உரை>` - *<உரை>* ஐக் கொண்ட கருத்து உள்ள அட்டைகள்.",
   "operator-comment": "கருத்து",
   "globalSearch-instructions-operator-assignee": "`__operator_assignee__:<பயனர்பெயர்>` - *<பயனர்பெயர்>* *ஒப்படைக்கப்பட்டவராக* உள்ள அட்டைகள்",

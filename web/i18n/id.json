@@ -1,4 +1,5 @@
 {
+  "operator-checklist-text": "senaraisemak",
   "globalSearch-instructions-operator-comment": "`__operator_comment__:<text>` - kartu dengan komentar yang berisi *<text>*.",
   "operator-comment": "komentar",
   "globalSearch-instructions-operator-assignee": "`__operator_assignee__:<username>` - kartu di mana *<username>* adalah *penerima tugas*",

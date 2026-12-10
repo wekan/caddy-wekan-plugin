@@ -1,4 +1,5 @@
 {
+  "operator-checklist-text": "uñakipañ lista",
   "globalSearch-instructions-operator-comment": "`__operator_comment__:<text>` - tarjetanaka mpi a amuytʼawi containing *<text>*.",
   "operator-comment": "amuytʼawi",
   "globalSearch-instructions-operator-assignee": "`__operator_assignee__:<username>` - tarjetanaka where *<username>* awa an *assignee*",

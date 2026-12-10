@@ -1,4 +1,5 @@
 {
+  "operator-checklist-text": "تەكشۈرۈش تىزىملىكى",
   "globalSearch-instructions-operator-comment": "`__operator_comment__:<text>` - * <text> ​​* بار باھا يېزىلغان كارتا.",
   "operator-comment": "باھا",
   "globalSearch-instructions-operator-assignee": "`__operator_assignee__:<username>` - كارتا * * <username> ​​* * تاپشۇرۇۋالغۇچى *",

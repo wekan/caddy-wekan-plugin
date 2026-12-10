@@ -1,4 +1,5 @@
 {
+  "operator-checklist-text": "gátlisti",
   "globalSearch-instructions-operator-comment": "`__operator_comment__:<text>` - spjöld með athugasemd sem inniheldur *<text>*.",
   "operator-comment": "athugasemd",
   "globalSearch-instructions-operator-assignee": "`__operator_assignee__:<username>` - spjöld þar sem *<username>* er *ábyrgðaraðili*",

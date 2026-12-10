@@ -1,4 +1,5 @@
 {
+  "operator-checklist-text": "dárkkistanlistu",
   "globalSearch-instructions-operator-comment": "`__operator_comment__:<text>` - goarttat main lea *<text>* sisttisdoalli kommeanta.",
   "operator-comment": "kommeanta",
   "globalSearch-instructions-operator-assignee": "`__operator_assignee__:<username>` - goarttat main *<username>* lea *assignee*",

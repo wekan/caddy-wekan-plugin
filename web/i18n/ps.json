@@ -1,4 +1,5 @@
 {
+  "operator-checklist-text": "کتنليک",
   "globalSearch-instructions-operator-comment": "`__operator_comment__:<text>` - هغه کارتونه چې تبصره يې *<text>* لري.",
   "operator-comment": "تبصره",
   "globalSearch-instructions-operator-assignee": "`__operator_assignee__:<username>` - هغه کارتونه چې *<username>* يې *ټاکل شوی کس* وي",

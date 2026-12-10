@@ -1,4 +1,5 @@
 {
+  "operator-checklist-text": "lajɛli lisiti",
   "globalSearch-instructions-operator-comment": "`__operator_comment__:<text>` - karata minnu kuma kɔnɔ *<text>* bɛ yen.",
   "operator-comment": "kuma",
   "globalSearch-instructions-operator-assignee": "`__operator_assignee__:<username>` - karata minnu na *<username>* ye *assignee* ye",

@@ -29,6 +29,7 @@ var globalSearchScopedOperators = [...]struct{ name, key, collection, field stri
 	{"swimlane", msg("operator-swimlane"), "swimlanes", "swimlaneId"},
 	{"label", msg("operator-label"), "", "labelIds"},
 	{"comment", msg("operator-comment"), "card_comments", "_id"},
+	{"checklist", msg("operator-checklist-text"), "checklists", "_id"},
 	{"user", msg("operator-user"), "users", ""},
 	{"member", msg("operator-member"), "users", "members"},
 	{"assignee", msg("operator-assignee"), "users", "assignees"},
@@ -93,6 +94,9 @@ func parseGlobalSearch(query, lang string, now time.Time) globalSearchQuery {
 			}
 		}
 		if hasColon && !quoted {
+			if strings.EqualFold(op, "checklist-text") {
+				op = "checklist"
+			}
 			if strings.HasPrefix(value, `"`) && strings.HasSuffix(value, `"`) && len(value) >= 2 {
 				value = value[1 : len(value)-1]
 			}
@@ -303,9 +307,12 @@ func (s *Server) globalSearchBoardFilters(ctx context.Context, b Board, query gl
 		textField, idField := "title", "_id"
 		boardScope := eq(b.ID)
 		scoped := bson.M{"boardId": boardScope}
-		if place.name == "comment" {
-			textField, idField = "text", "cardId"
+		if place.name == "comment" || place.name == "checklist" {
+			idField = "cardId"
 			scoped = bson.M{"$or": bson.A{bson.M{"boardId": boardScope}, bson.M{"boardId": nil}}}
+		}
+		if place.name == "comment" {
+			textField = "text"
 		}
 		textMatches := make(bson.A, 0, len(values))
 		for _, value := range values {
@@ -321,14 +328,64 @@ func (s *Server) globalSearchBoardFilters(ctx context.Context, b Board, query gl
 		if err := cursor.All(ctx, &rows); err != nil {
 			return nil, false, err
 		}
-		if len(rows) == 0 {
-			return nil, false, nil
-		}
 		ids := make(bson.A, 0, len(rows))
 		for _, row := range rows {
 			ids = append(ids, docString(row, idField))
 		}
+		if place.name == "checklist" {
+			itemCards, err := s.globalSearchChecklistItemCards(ctx, scoped, textMatches)
+			if err != nil {
+				return nil, false, err
+			}
+			ids = append(ids, itemCards...)
+		}
+		if len(ids) == 0 {
+			return nil, false, nil
+		}
 		out = append(out, bson.M{place.field: dbIn(ids)})
 	}
 	return out, true, nil
+}
+
+func (s *Server) globalSearchChecklistItemCards(ctx context.Context, checklistScope bson.M, textMatches bson.A) (bson.A, error) {
+	cursor, err := s.db.Collection("checklistItems").Find(ctx, bson.M{"$or": textMatches},
+		options.Find().SetProjection(bson.M{"checklistId": 1, "cardId": 1}))
+	if err != nil {
+		return nil, err
+	}
+	var items []struct {
+		ChecklistID string `bson:"checklistId"`
+		CardID      string `bson:"cardId"`
+	}
+	if err = cursor.All(ctx, &items); err != nil || len(items) == 0 {
+		return nil, err
+	}
+	checklists := make(bson.A, 0, len(items))
+	for _, item := range items {
+		checklists = append(checklists, item.ChecklistID)
+	}
+	cursor, err = s.db.Collection("checklists").Find(ctx,
+		bson.M{"$and": bson.A{checklistScope, bson.M{"_id": dbIn(checklists)}}},
+		options.Find().SetProjection(bson.M{"cardId": 1}))
+	if err != nil {
+		return nil, err
+	}
+	var parents []struct {
+		ID     string `bson:"_id"`
+		CardID string `bson:"cardId"`
+	}
+	if err = cursor.All(ctx, &parents); err != nil {
+		return nil, err
+	}
+	parentCards := make(map[string]string, len(parents))
+	for _, parent := range parents {
+		parentCards[parent.ID] = parent.CardID
+	}
+	var ids bson.A
+	for _, item := range items {
+		if cardID := parentCards[item.ChecklistID]; cardID != "" && cardID == item.CardID {
+			ids = append(ids, cardID)
+		}
+	}
+	return ids, nil
 }

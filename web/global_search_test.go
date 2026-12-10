@@ -314,3 +314,43 @@ func TestGlobalSearchComments(t *testing.T) {
 		}
 	}
 }
+
+func TestGlobalSearchChecklists(t *testing.T) {
+	w := newTestWeKan(t)
+	owner := w.seedUser(t, "ann", "pw")
+	client := w.client(t)
+	w.signIn(t, client, "ann", "pw")
+	board := newRESTBoard(t, w, login(t, w, "ann"), "Checklist search")
+	if _, err := w.db.Collection("users").UpdateOne(t.Context(), bson.M{"_id": owner.ID},
+		bson.M{"$set": bson.M{"profile.language": "fi"}}); err != nil {
+		t.Fatal(err)
+	}
+	for _, doc := range []struct {
+		collection string
+		row        bson.M
+	}{
+		{"cards", bson.M{"_id": "another-card", "boardId": board.ID, "listId": board.List, "swimlaneId": board.Swimlane, "title": "Another card", "archived": false}},
+		{"checklists", bson.M{"_id": "release-list", "cardId": board.Card, "boardId": board.ID, "title": "Release gates"}},
+		{"checklistItems", bson.M{"_id": "review-item", "cardId": board.Card, "checklistId": "release-list", "title": "Review [today]"}},
+		{"checklistItems", bson.M{"_id": "orphan-item", "cardId": board.Card, "checklistId": "missing", "title": "Orphan check"}},
+		{"checklistItems", bson.M{"_id": "wrong-card-item", "cardId": "another-card", "checklistId": "release-list", "title": "Wrong card"}},
+	} {
+		if _, err := w.db.Collection(doc.collection).InsertOne(t.Context(), doc.row); err != nil {
+			t.Fatal(err)
+		}
+	}
+	for _, tc := range []struct {
+		query string
+		want  int
+	}{
+		{`tarkistuslista:"Review [today]"`, 1},
+		{`checklist:"Release gates" checklist-text:"Review [today]"`, 1},
+		{`checklist:"Orphan check"`, 0},
+		{`checklist:"Wrong card"`, 0},
+	} {
+		res, html := get(t, client, w.srv.URL+"/global-search?q="+url.QueryEscape(tc.query))
+		if res.StatusCode != 200 || strings.Count(html, "result-card-wrapper") != tc.want {
+			t.Errorf("%q: expected %d results, got HTTP %d and %d results", tc.query, tc.want, res.StatusCode, strings.Count(html, "result-card-wrapper"))
+		}
+	}
+}

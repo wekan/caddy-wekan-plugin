@@ -1,4 +1,5 @@
 {
+  "operator-checklist-text": "ചെക്ക്‌ലിസ്റ്റ്",
   "globalSearch-instructions-operator-comment": "`__operator_comment__:<text>` - *<text>* അടങ്ങിയ അഭിപ്രായമുള്ള കാർഡുകൾ.",
   "operator-comment": "അഭിപ്രായം",
   "globalSearch-instructions-operator-assignee": "`__operator_assignee__:<username>` - *<username>* ഒരു *assignee* ആയ കാർഡുകൾ",

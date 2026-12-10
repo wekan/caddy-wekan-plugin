@@ -1,4 +1,5 @@
 {
+  "operator-checklist-text": "рӯйхатисанҷиш",
   "globalSearch-instructions-operator-comment": "`__operator_comment__:<text>` - кортҳое бо шарҳи дорои *<text>*.",
   "operator-comment": "шарҳ",
   "globalSearch-instructions-operator-assignee": "`__operator_assignee__:<username>` - кортҳое, ки *<username>* дар онҳо *масъул* аст",

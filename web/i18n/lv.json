@@ -1,4 +1,5 @@
 {
+  "operator-checklist-text": "kontrolsaraksts",
   "globalSearch-instructions-operator-comment": "`__operator_comment__:<text>` — kartītes ar komentāru, kurā ir teksts *<text>*.",
   "operator-comment": "komentārs",
   "globalSearch-instructions-operator-assignee": "`__operator_assignee__:<username>` — kartītes, kurām *<username>* ir *atbildīgais*",

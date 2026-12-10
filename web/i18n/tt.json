@@ -1,4 +1,5 @@
 {
+  "operator-checklist-text": "тикшерү",
   "globalSearch-instructions-operator-comment": "`__operator_comment__:<text>` - аңлатмасында *<text>* тексты булган карточкалар.",
   "operator-comment": "аңлатма",
   "globalSearch-instructions-operator-assignee": "`__operator_assignee__:<username>` - *<username>* кулланучысы *җаваплы кеше* булган карточкалар",

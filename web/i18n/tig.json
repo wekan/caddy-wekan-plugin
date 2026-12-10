@@ -1,4 +1,5 @@
 {
+  "operator-checklist-text": "ዝርዝርምርመራ",
   "globalSearch-instructions-operator-comment": "`__operator_comment__:<text>` - ጽሑፍ *<text>* ዝሓዘ ርእይቶ ዘለወን ወረቀት ካርዳት።",
   "operator-comment": "ረአይ",
   "globalSearch-instructions-operator-assignee": "`__operator_assignee__:<username>` - *<username>* ተመዳቢ ዝኾነለን ወረቀት ካርዳት",

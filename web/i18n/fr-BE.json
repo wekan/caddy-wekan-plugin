@@ -1,4 +1,5 @@
 {
+  "operator-checklist-text": "check-list",
   "globalSearch-instructions-operator-comment": "`__operator_comment__:<texte>` - cartes dont le commentaire contient *<texte>*.",
   "operator-comment": "commentaire",
   "globalSearch-instructions-operator-assignee": "`__operator_assignee__:<nom>` - cartes *attribuées* à l'utilisateur *<nom>*",

@@ -1,4 +1,5 @@
 {
+  "operator-checklist-text": "feladat-lista",
   "globalSearch-instructions-operator-comment": "`__operator_comment__:<text>` - kártyák, amelyek egy *<text>* szöveget tartalmazó megjegyzéssel rendelkeznek.",
   "operator-comment": "megjegyzés",
   "globalSearch-instructions-operator-assignee": "`__operator_assignee__:<username>` - kártyák, ahol *<username>* egy *felelős*",

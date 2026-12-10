@@ -1,4 +1,5 @@
 {
+  "operator-checklist-text": "kontrololisto",
   "globalSearch-instructions-operator-comment": "`__operator_comment__:<text>` - kartoj kun komento enhavanta *<text>*.",
   "operator-comment": "komento",
   "globalSearch-instructions-operator-assignee": "`__operator_assignee__:<username>` - kartoj, kie *<username>* estas *asignito*",

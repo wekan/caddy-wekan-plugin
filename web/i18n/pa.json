@@ -1,4 +1,5 @@
 {
+  "operator-checklist-text": "ਚੈੱਕਲਿਸਟ",
   "globalSearch-instructions-operator-comment": "`__operator_comment__:<text>` - ​​*<text>* ਵਾਲੀ ਟਿੱਪਣੀ ਵਾਲੇ ਕਾਰਡ।",
   "operator-comment": "ਟਿੱਪਣੀ",
   "globalSearch-instructions-operator-assignee": "`__operator_assignee__:<username>` - ​​ਕਾਰਡ ਜਿੱਥੇ *<username>* ਇੱਕ *ਸਿੰਮੇਦਾਰ* ਹੈ",

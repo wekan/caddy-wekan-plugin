@@ -1,4 +1,5 @@
 {
+  "operator-checklist-text": "текшерүүтизмеси",
   "globalSearch-instructions-operator-comment": "`__operator_comment__:<text>` - *<text>* камтыган комментарийи бар карточкалар.",
   "operator-comment": "комментарий",
   "globalSearch-instructions-operator-assignee": "`__operator_assignee__:<username>` - *<username>* *аткаруучу* болгон карточкалар",

@@ -1,4 +1,5 @@
 {
+  "operator-checklist-text": "списък със задачи",
   "globalSearch-instructions-operator-comment": "`__operator_comment__:<текст>` - карти с коментар, съдържащ *<текст>*.",
   "operator-comment": "коментар",
   "globalSearch-instructions-operator-assignee": "`__operator_assignee__:<потребителско име>` - карти, в които *<потребителско име>* е *изпълнител*",

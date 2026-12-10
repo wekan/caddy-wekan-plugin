@@ -1,4 +1,5 @@
 {
+  "operator-checklist-text": "listahansusi",
   "globalSearch-instructions-operator-comment": "`__operator_comment__:<text>` - mga card nga may komento nga may sulod nga *<text>*.",
   "operator-comment": "komento",
   "globalSearch-instructions-operator-assignee": "`__operator_assignee__:<username>` - mga card diin an *<username>* usa nga *gin-asignaran*",
