@@ -1,4 +1,5 @@
 {
+  "forecast-not-enough": "পূর্বাভাসের জন্য যথেষ্ট সম্পন্ন কার্ড নেই",
   "edit-checklist-items-as-text": "টেক্সট হিসাবে সম্পাদনা করুন",
   "editChecklistItemsAsTextPopup-title": "চেকলিস্ট আইটেমগুলি টেক্সট হিসাবে সম্পাদনা করুন",
   "interrupted-import-keep": "রাখুন",

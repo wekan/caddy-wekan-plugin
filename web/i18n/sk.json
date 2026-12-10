@@ -1,4 +1,5 @@
 {
+  "forecast-not-enough": "Na predpoveď nie je dosť dokončených kariet",
   "edit-checklist-items-as-text": "Upraviť ako text",
   "editChecklistItemsAsTextPopup-title": "Upraviť položky kontrolného zoznamu ako text",
   "interrupted-import-keep": "Ponechať",

@@ -36,7 +36,7 @@ var cardLayout = fieldLayout{
 	Head: []string{"dueComplete", "cardNumber", "cover"},
 	Sections: []cardSection{
 		{Key: "labels", Fields: []string{"labels", "stickers", "location"}},
-		{Key: "date", Fields: []string{"receivedDate", "startDate", "dueDate", "endDate"}},
+		{Key: "date", Fields: []string{"receivedDate", "startDate", "dueDate", "forecast", "endDate"}},
 		{Key: "members", Fields: []string{"members", "assignee", "creator", "requestedBy", "assignedBy"}},
 		{Key: "card", Fields: []string{"dependencies", "cardSortingByNumber", "showLists", "cardButtons", "similarCards"}},
 		{Key: "time", Fields: []string{"spentTime", "flowtime", "pomodoro"}},

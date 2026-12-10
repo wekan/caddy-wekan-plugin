@@ -1,4 +1,5 @@
 {
+  "forecast-not-enough": "Nincs elég befejezett kártya az előrejelzéshez",
   "edit-checklist-items-as-text": "Szerkesztés szövegként",
   "editChecklistItemsAsTextPopup-title": "Ellenőrzőlista elemeinek szerkesztése szövegként",
   "interrupted-import-keep": "Megtartás",

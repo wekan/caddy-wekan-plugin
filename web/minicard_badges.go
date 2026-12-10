@@ -244,7 +244,7 @@ func (s *Server) annotateMinicards(ctx context.Context, b *Board, viewer *User, 
 			risk = s.minicardRisks(ctx, b, viewer, all, now)
 		}
 		if boardFlag(fields, "forecast", true) && boardFlag(board, "allowsForecastOnMinicard", false) {
-			forecasts = s.minicardForecasts(ctx, b, viewer, all, now)
+			forecasts = s.cardForecasts(ctx, b, viewer, all, now)
 		}
 		break
 	}

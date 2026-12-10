@@ -1,4 +1,5 @@
 {
+  "forecast-not-enough": "Ikke nok fullførte kort til en prognose",
   "edit-checklist-items-as-text": "Rediger som tekst",
   "editChecklistItemsAsTextPopup-title": "Rediger sjekklisteelementer som tekst",
   "interrupted-import-keep": "Behold",

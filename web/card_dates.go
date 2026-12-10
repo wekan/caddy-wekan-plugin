@@ -27,7 +27,8 @@ var cardDateKinds = []cardDateKind{
 // cardDateRow is one of them on the opened card.
 type cardDateRow struct {
 	cardDateKind
-	Date dueDate
+	Date                     dueDate
+	ForecastP50, ForecastP85 string
 }
 
 // cardDates are the card's dates its board allows, in WeKan's order.
@@ -39,7 +40,7 @@ func (s *Server) cardDates(ctx context.Context, boardID string, card bson.M) []c
 		if board[k.Allows] == false {
 			continue
 		}
-		out = append(out, cardDateRow{k, dueDateOf(card[k.Field])})
+		out = append(out, cardDateRow{cardDateKind: k, Date: dueDateOf(card[k.Field])})
 	}
 	return out
 }

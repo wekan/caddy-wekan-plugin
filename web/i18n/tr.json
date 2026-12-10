@@ -1,4 +1,5 @@
 {
+  "forecast-not-enough": "Tahmin için yeterli tamamlanmış kart yok",
   "edit-checklist-items-as-text": "Metin olarak düzenle",
   "editChecklistItemsAsTextPopup-title": "Kontrol listesi öğelerini metin olarak düzenle",
   "interrupted-import-keep": "Koru",

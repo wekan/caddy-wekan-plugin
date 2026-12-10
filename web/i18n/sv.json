@@ -1,4 +1,5 @@
 {
+  "forecast-not-enough": "Inte tillräckligt många klara kort för en prognos",
   "edit-checklist-items-as-text": "Redigera som text",
   "editChecklistItemsAsTextPopup-title": "Redigera checklisteobjekt som text",
   "interrupted-import-keep": "Behåll",

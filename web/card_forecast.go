@@ -129,7 +129,7 @@ func (s *Server) forecastSamples(ctx context.Context, board *Board, viewer *User
 	return cardCycleTimes(cards, now)
 }
 
-func (s *Server) minicardForecasts(ctx context.Context, board *Board, viewer *User, cards []*Card, now time.Time) map[string]cardForecast {
+func (s *Server) cardForecasts(ctx context.Context, board *Board, viewer *User, cards []*Card, now time.Time) map[string]cardForecast {
 	if viewer == nil {
 		return nil
 	}
@@ -179,7 +179,7 @@ func (s *Server) minicardForecasts(ctx context.Context, board *Board, viewer *Us
 			}
 			input = forecastInput(doc)
 		}
-		if !input.open() {
+		if !input.open() || input.startedAt().IsZero() {
 			continue
 		}
 		history, loaded := samples[source.ID]
@@ -187,9 +187,8 @@ func (s *Server) minicardForecasts(ctx context.Context, board *Board, viewer *Us
 			history = s.forecastSamples(ctx, source, viewer, now)
 			samples[source.ID] = history
 		}
-		if estimate, ok := forecastForCard(input, history, now); ok {
-			out[card.ID] = estimate
-		}
+		estimate, _ := forecastForCard(input, history, now)
+		out[card.ID] = estimate
 	}
 	return out
 }

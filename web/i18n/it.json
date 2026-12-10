@@ -1,4 +1,5 @@
 {
+  "forecast-not-enough": "Non ci sono abbastanza schede completate per una previsione",
   "edit-checklist-items-as-text": "Modifica come testo",
   "editChecklistItemsAsTextPopup-title": "Modifica gli elementi della lista di controllo come testo",
   "interrupted-import-keep": "Mantieni",

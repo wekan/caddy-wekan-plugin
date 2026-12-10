@@ -1,4 +1,5 @@
 {
+  "forecast-not-enough": "Ennusteeseen ei ole tarpeeksi valmiita kortteja",
   "edit-checklist-items-as-text": "Muokkaa tekstinä",
   "editChecklistItemsAsTextPopup-title": "Muokkaa tarkistuslistan kohteita tekstinä",
   "interrupted-import-keep": "Säilytä",

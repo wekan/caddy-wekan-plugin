@@ -1,4 +1,5 @@
 {
+  "forecast-not-enough": "Няма достатъчно завършени карти за прогноза",
   "edit-checklist-items-as-text": "Редактиране като текст",
   "editChecklistItemsAsTextPopup-title": "Редактиране на елементите на контролния списък като текст",
   "interrupted-import-keep": "Запазване",

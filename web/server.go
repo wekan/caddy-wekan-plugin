@@ -1271,8 +1271,22 @@ func (s *Server) boardPage(w http.ResponseWriter, r *http.Request, u *User) {
 				}
 				data["CardChecklistCount"] = fmt.Sprintf("%d/%d", done, total)
 			}
-			data["CardDates"] = orderCardDates(s.cardDates(r.Context(), b.ID, rawCard), rawBoard)
 			fillCardExtras(&c, rawCard)
+			dates := s.cardDates(r.Context(), b.ID, rawCard)
+			if !guest && boardFlag(rawBoard, "allowsForecastOnCard", true) && rawCard["deletedAt"] == nil {
+				site := s.findDoc(r.Context(), "settings", bson.M{})
+				if boardFlag(asM(site["cardFieldStates"]), "forecast", true) {
+					if estimate, ok := s.cardForecasts(r.Context(), b, u, []*Card{&c}, time.Now())[c.ID]; ok {
+						row := cardDateRow{cardDateKind: cardDateKind{Kind: "forecast"}}
+						if !estimate.p85.IsZero() {
+							row.ForecastP50 = formatDateByUserPreference(estimate.p50, dateFormat, false, "")
+							row.ForecastP85 = formatDateByUserPreference(estimate.p85, dateFormat, false, "")
+						}
+						dates = append(dates, row)
+					}
+				}
+			}
+			data["CardDates"] = orderCardDates(dates, rawBoard)
 			if b.WritableIn(r.Context(), s, u, "write", &c) {
 				targetID, shown := c.ID, c.minicardListRequested
 				switch c.Type {

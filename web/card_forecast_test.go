@@ -78,6 +78,24 @@ func TestMinicardForecast(t *testing.T) {
 		_, html := get(t, client, w.srv.URL+"/b/"+b.ID+"/forecast")
 		return html
 	}
+	details := func() string {
+		t.Helper()
+		_, html := get(t, client, w.srv.URL+"/b/"+b.ID+"/forecast/"+b.Card)
+		return html
+	}
+	if html := details(); !strings.Contains(html, "js-card-forecast") || !strings.Contains(html, "50 % by ") {
+		t.Fatal("opened card is missing the forecast date")
+	}
+	boards := w.db.Collection("boards")
+	if _, err := boards.UpdateOne(ctx, bson.M{"_id": b.ID}, bson.M{"$set": bson.M{"allowsForecastOnCard": false}}); err != nil {
+		t.Fatal(err)
+	}
+	if strings.Contains(details(), "js-card-forecast") {
+		t.Fatal("opened card shows a disabled forecast")
+	}
+	if _, err := boards.UpdateOne(ctx, bson.M{"_id": b.ID}, bson.M{"$unset": bson.M{"allowsForecastOnCard": ""}}); err != nil {
+		t.Fatal(err)
+	}
 	if strings.Contains(page(), "js-minicard-forecast") {
 		t.Fatal("forecast appeared before enabling Show on Minicard")
 	}
@@ -93,4 +111,8 @@ func TestMinicardForecast(t *testing.T) {
 	if strings.Contains(page(), "js-minicard-forecast") {
 		t.Fatal("forecast appeared with four samples")
 	}
+	if html := details(); !strings.Contains(html, "js-card-forecast") || !strings.Contains(html, "Not enough finished cards to forecast") {
+		t.Fatal("opened card is missing the insufficient history message")
+	}
+
 }

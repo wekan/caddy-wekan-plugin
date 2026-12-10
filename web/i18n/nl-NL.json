@@ -1,4 +1,5 @@
 {
+  "forecast-not-enough": "Niet genoeg afgeronde kaarten voor een prognose",
   "edit-checklist-items-as-text": "Bewerken als tekst",
   "editChecklistItemsAsTextPopup-title": "Controlelijstitems als tekst bewerken",
   "interrupted-import-keep": "Behouden",

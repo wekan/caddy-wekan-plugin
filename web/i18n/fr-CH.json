@@ -1,4 +1,5 @@
 {
+  "forecast-not-enough": "Pas assez de cartes terminées pour prévoir",
   "edit-checklist-items-as-text": "Modifier en texte",
   "editChecklistItemsAsTextPopup-title": "Modifier les éléments de la liste de contrôle en texte",
   "interrupted-import-keep": "Garder",

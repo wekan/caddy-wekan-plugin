@@ -1,4 +1,5 @@
 {
+  "forecast-not-enough": "Нема довољно завршених картица за прогнозу",
   "edit-checklist-items-as-text": "Уреди као текст",
   "editChecklistItemsAsTextPopup-title": "Уреди ставке контролне листе као текст",
   "interrupted-import-keep": "Задржи",

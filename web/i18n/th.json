@@ -1,4 +1,5 @@
 {
+  "forecast-not-enough": "มีการ์ดที่เสร็จแล้วไม่พอสำหรับการคาดการณ์",
   "edit-checklist-items-as-text": "แก้ไขเป็นข้อความ",
   "editChecklistItemsAsTextPopup-title": "แก้ไขรายการเช็คลิสต์เป็นข้อความ",
   "interrupted-import-keep": "เก็บไว้",

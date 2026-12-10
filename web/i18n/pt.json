@@ -1,4 +1,5 @@
 {
+  "forecast-not-enough": "Não há cartões concluídos suficientes para prever",
   "edit-checklist-items-as-text": "Editar como texto",
   "editChecklistItemsAsTextPopup-title": "Editar itens da lista de verificação como texto",
   "interrupted-import-keep": "Manter",

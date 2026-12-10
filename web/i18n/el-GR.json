@@ -1,4 +1,5 @@
 {
+  "forecast-not-enough": "Δεν υπάρχουν αρκετές ολοκληρωμένες κάρτες για πρόβλεψη",
   "edit-checklist-items-as-text": "Επεξεργασία ως κείμενο",
   "editChecklistItemsAsTextPopup-title": "Επεξεργασία στοιχείων λίστας ελέγχου ως κείμενο",
   "interrupted-import-keep": "Διατήρηση",

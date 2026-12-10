@@ -1,4 +1,5 @@
 {
+  "forecast-not-enough": "Not enough finished cards to forecast",
   "edit-checklist-items-as-text": "Edit as text",
   "editChecklistItemsAsTextPopup-title": "Edit checklist items as text",
   "interrupted-import-keep": "Keep",

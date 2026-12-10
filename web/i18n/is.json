@@ -1,4 +1,5 @@
 {
+  "forecast-not-enough": "Ekki nógu mörg kláruð spjöld fyrir spá",
   "edit-checklist-items-as-text": "Breyta sem texta",
   "editChecklistItemsAsTextPopup-title": "Breyta gátlistaatriðum sem texta",
   "interrupted-import-keep": "Halda",

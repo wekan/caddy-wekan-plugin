@@ -1,4 +1,5 @@
 {
+  "forecast-not-enough": "کارت‌های تمام‌شدهٔ کافی برای پیش‌بینی نیست",
   "edit-checklist-items-as-text": "ویرایش به صورت متن",
   "editChecklistItemsAsTextPopup-title": "ویرایش موارد چک‌لیست به صورت متن",
   "interrupted-import-keep": "نگه داشتن",

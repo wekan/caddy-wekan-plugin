@@ -1,4 +1,5 @@
 {
+  "forecast-not-enough": "Недостаточно завершённых карточек для прогноза",
   "edit-checklist-items-as-text": "Редактировать как текст",
   "editChecklistItemsAsTextPopup-title": "Редактировать элементы чек-листа как текст",
   "interrupted-import-keep": "Оставить",

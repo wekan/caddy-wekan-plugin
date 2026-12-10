@@ -1,4 +1,5 @@
 {
+  "forecast-not-enough": "Nicht genug fertige Karten für eine Prognose",
   "edit-checklist-items-as-text": "Als Text bearbeiten",
   "editChecklistItemsAsTextPopup-title": "Checklistenelemente als Text bearbeiten",
   "interrupted-import-keep": "Behalten",

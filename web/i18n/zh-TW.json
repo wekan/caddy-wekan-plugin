@@ -1,4 +1,5 @@
 {
+  "forecast-not-enough": "已完成的卡片不足，無法預測",
   "edit-checklist-items-as-text": "編輯為文字",
   "editChecklistItemsAsTextPopup-title": "以文字形式編輯待辦清單項目",
   "interrupted-import-keep": "保留",
