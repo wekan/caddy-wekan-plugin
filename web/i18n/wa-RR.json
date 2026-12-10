@@ -2206,5 +2206,10 @@
   "pomodoro-break": "Pahuway",
   "editCustomFieldPopup-title": "I-edit an Field",
   "next-page": "Sunod nga Pahina",
-  "previous-page": "Nakalabay nga Pahina"
+  "previous-page": "Nakalabay nga Pahina",
+  "wip-limit-groups": "I-enable an WIP Limit (Lista)",
+  "wip-limit-group-name-placeholder": "Ngaran (opsyonal)",
+  "wip-limit-group-add": "Idugang I-enable an WIP Limit",
+  "wip-limit-group-select-swimlane": "Pili-a an Board Couloir",
+  "wip-limit-group-apply-swimlane": "Igbutang Couloir"
 }

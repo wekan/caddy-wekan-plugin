@@ -2206,5 +2206,10 @@
   "pomodoro-break": "Fialan-tsasatra",
   "editCustomFieldPopup-title": "Ovay ny saha",
   "next-page": "Pejy manaraka",
-  "previous-page": "Pejy teo aloha"
+  "previous-page": "Pejy teo aloha",
+  "wip-limit-groups": "Vondrona fetra WIP",
+  "wip-limit-group-name-placeholder": "Anaran’ny vondrona (tsy voatery)",
+  "wip-limit-group-add": "Ampio vondrona fetra WIP",
+  "wip-limit-group-select-swimlane": "Fidio ny lalana",
+  "wip-limit-group-apply-swimlane": "Ampiharo amin’ny lalana"
 }

@@ -2206,5 +2206,10 @@
   "pomodoro-break": "बिराम",
   "editCustomFieldPopup-title": "खेत संपादित करीं",
   "next-page": "अगिला पन्ना",
-  "previous-page": "पिछिला पन्ना"
+  "previous-page": "पिछिला पन्ना",
+  "wip-limit-groups": "चालू काम के सीमा चालू करीं (सूची)",
+  "wip-limit-group-name-placeholder": "नाम (वैकल्पिक)",
+  "wip-limit-group-add": "जोड़ीं चालू काम के सीमा चालू करीं",
+  "wip-limit-group-select-swimlane": "चुनीं रस्ता",
+  "wip-limit-group-apply-swimlane": "लागू करीं रस्ता"
 }

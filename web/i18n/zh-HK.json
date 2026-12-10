@@ -2206,5 +2206,10 @@
   "pomodoro-break": "休息",
   "editCustomFieldPopup-title": "編輯欄位",
   "next-page": "下一頁",
-  "previous-page": "上一頁"
+  "previous-page": "上一頁",
+  "wip-limit-groups": "最大任務數限制組",
+  "wip-limit-group-name-placeholder": "組名（可選）",
+  "wip-limit-group-add": "新增最大任務數限制組",
+  "wip-limit-group-select-swimlane": "選擇 泳道流程圖",
+  "wip-limit-group-apply-swimlane": "應用 泳道流程圖"
 }

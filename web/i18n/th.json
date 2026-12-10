@@ -2206,5 +2206,10 @@
   "pomodoro-break": "พัก",
   "editCustomFieldPopup-title": "แก้ไขฟิลด์",
   "next-page": "หน้าถัดไป",
-  "previous-page": "หน้าก่อนหน้า"
+  "previous-page": "หน้าก่อนหน้า",
+  "wip-limit-groups": "กลุ่มจำกัด WIP",
+  "wip-limit-group-name-placeholder": "ชื่อกลุ่ม (ไม่บังคับ)",
+  "wip-limit-group-add": "เพิ่มกลุ่มจำกัด WIP",
+  "wip-limit-group-select-swimlane": "เลือกบอร์ด สวิมเลน",
+  "wip-limit-group-apply-swimlane": "นำมาใช้ สวิมเลน"
 }

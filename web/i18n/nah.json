@@ -2206,5 +2206,10 @@
   "pomodoro-break": "Seuiliztli",
   "editCustomFieldPopup-title": "Xicpatla tlalli",
   "next-page": "Niman amatl",
-  "previous-page": "Achto amatl"
+  "previous-page": "Achto amatl",
+  "wip-limit-groups": "Xicpatlahua WIP nepantlaliztli (Tocatlahtolli)",
+  "wip-limit-group-name-placeholder": "Tocaitl (huelitiz)",
+  "wip-limit-group-add": "Xicaquiti Xicpatlahua WIP nepantlaliztli",
+  "wip-limit-group-select-swimlane": "Xicpehpena huapalli Ohtli",
+  "wip-limit-group-apply-swimlane": "Xictequihui Ohtli"
 }

@@ -2206,5 +2206,10 @@
   "pomodoro-break": "Pausa",
   "editCustomFieldPopup-title": "Mudé l ciamp",
   "next-page": "Pagina successiva",
-  "previous-page": "Plata dant"
+  "previous-page": "Plata dant",
+  "wip-limit-groups": "Grops de limit WIP",
+  "wip-limit-group-name-placeholder": "Inom dl grop (sce te ues)",
+  "wip-limit-group-add": "Ajonté n grop de limit WIP",
+  "wip-limit-group-select-swimlane": "Cernì la swimlane",
+  "wip-limit-group-apply-swimlane": "Apliché ala swimlane"
 }

@@ -2206,5 +2206,10 @@
   "pomodoro-break": "Break",
   "editCustomFieldPopup-title": "Edit Field",
   "next-page": "Next Page",
-  "previous-page": "Previous Page"
+  "previous-page": "Previous Page",
+  "wip-limit-groups": "Enable WIP Limit (List)",
+  "wip-limit-group-name-placeholder": "Name (optional)",
+  "wip-limit-group-add": "Add Enable WIP Limit",
+  "wip-limit-group-select-swimlane": "Select Swimlane",
+  "wip-limit-group-apply-swimlane": "Apply Swimlane"
 }

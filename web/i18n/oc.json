@@ -2206,5 +2206,10 @@
   "pomodoro-break": "Pausa",
   "editCustomFieldPopup-title": "Modificar los camps",
   "next-page": "Pagina seguenta",
-  "previous-page": "Pagina precedenta"
+  "previous-page": "Pagina precedenta",
+  "wip-limit-groups": "Activar la WIP limit (Liste)",
+  "wip-limit-group-name-placeholder": "Nom (opcional)",
+  "wip-limit-group-add": "Apondre Activar la WIP limit",
+  "wip-limit-group-select-swimlane": "Seleccionar un corredor",
+  "wip-limit-group-apply-swimlane": "Aplicar Couloir"
 }

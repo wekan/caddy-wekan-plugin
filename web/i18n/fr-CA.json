@@ -2207,5 +2207,10 @@
   "pomodoro-break": "Pause",
   "editCustomFieldPopup-title": "Éditer le champ personnalisé",
   "next-page": "Page suivante",
-  "previous-page": "Page précédente"
+  "previous-page": "Page précédente",
+  "wip-limit-groups": "Groupes de limite WIP",
+  "wip-limit-group-name-placeholder": "Nom du groupe (optionnel)",
+  "wip-limit-group-add": "Ajouter un groupe de limite WIP",
+  "wip-limit-group-select-swimlane": "Sélectionner le tableau Couloir",
+  "wip-limit-group-apply-swimlane": "Appliquer Couloir"
 }

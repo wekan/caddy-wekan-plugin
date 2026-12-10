@@ -2206,5 +2206,10 @@
   "pomodoro-break": "تفریح",
   "editCustomFieldPopup-title": "ډګر سم کړئ",
   "next-page": "راتلونکې پاڼه",
-  "previous-page": "مخکينۍ پاڼه"
+  "previous-page": "مخکينۍ پاڼه",
+  "wip-limit-groups": "د روان کار (WIP) حد ډلې",
+  "wip-limit-group-name-placeholder": "نوم (اختياري)",
+  "wip-limit-group-add": "د روان کار (WIP) حد ډله زياته کړئ",
+  "wip-limit-group-select-swimlane": "کرښه وټاکئ",
+  "wip-limit-group-apply-swimlane": "پر کرښه پلي کړئ"
 }

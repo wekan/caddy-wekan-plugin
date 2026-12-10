@@ -2206,5 +2206,10 @@
   "pomodoro-break": "Brek",
   "editCustomFieldPopup-title": "Jenisim Fil",
   "next-page": "Nekis Pej",
-  "previous-page": "Pej Bifo"
+  "previous-page": "Pej Bifo",
+  "wip-limit-groups": "Ol Limit blong WIP (Lis)",
+  "wip-limit-group-name-placeholder": "Nem (yu save jusum)",
+  "wip-limit-group-add": "Adem Limit blong WIP",
+  "wip-limit-group-select-swimlane": "Jusum Rod",
+  "wip-limit-group-apply-swimlane": "Yusum long swimlane"
 }

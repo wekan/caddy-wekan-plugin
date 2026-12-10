@@ -2206,5 +2206,10 @@
   "pomodoro-break": "Paus",
   "editCustomFieldPopup-title": "Feld beaarbechten",
   "next-page": "Nächst Säit",
-  "previous-page": "Vireg Säit"
+  "previous-page": "Vireg Säit",
+  "wip-limit-groups": "WIP-Limit einschalten (Lëscht)",
+  "wip-limit-group-name-placeholder": "Numm (fakultativ)",
+  "wip-limit-group-add": "Derbäisetzen WIP-Limit einschalten",
+  "wip-limit-group-select-swimlane": "Board auswielen Bunn",
+  "wip-limit-group-apply-swimlane": "Übernehmen Bunn"
 }

@@ -2206,5 +2206,10 @@
   "pomodoro-break": "Hutu",
   "editCustomFieldPopup-title": "Gyara fili",
   "next-page": "Shafi na gaba",
-  "previous-page": "Shafi na baya"
+  "previous-page": "Shafi na baya",
+  "wip-limit-groups": "Ƙungiyoyin Iyakar WIP",
+  "wip-limit-group-name-placeholder": "Sunan ƙungiya (na zaɓi)",
+  "wip-limit-group-add": "Ƙara ƙungiyar iyakar WIP",
+  "wip-limit-group-select-swimlane": "Zaɓi allo Layi",
+  "wip-limit-group-apply-swimlane": "Aiwatar Layi"
 }

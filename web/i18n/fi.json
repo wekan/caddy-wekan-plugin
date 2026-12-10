@@ -2206,5 +2206,10 @@
   "pomodoro-break": "Tauko",
   "editCustomFieldPopup-title": "Muokkaa kenttää",
   "next-page": "Seuraava sivu",
-  "previous-page": "Edellinen sivu"
+  "previous-page": "Edellinen sivu",
+  "wip-limit-groups": "Keskeneräisen työn ryhmärajat",
+  "wip-limit-group-name-placeholder": "Ryhmän nimi (valinnainen)",
+  "wip-limit-group-add": "Lisää keskeneräisen työn ryhmäraja",
+  "wip-limit-group-select-swimlane": "Valitse taulu Uimarata",
+  "wip-limit-group-apply-swimlane": "Käytä Uimarata"
 }

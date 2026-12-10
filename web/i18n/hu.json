@@ -2211,5 +2211,10 @@
   "pomodoro-break": "Szünet",
   "editCustomFieldPopup-title": "Mező szerkesztése",
   "next-page": "Következő Oldal",
-  "previous-page": "Előző Oldal"
+  "previous-page": "Előző Oldal",
+  "wip-limit-groups": "WIP-korlát csoportok",
+  "wip-limit-group-name-placeholder": "Csoport neve (opcionális)",
+  "wip-limit-group-add": "WIP-korlát csoport hozzáadása",
+  "wip-limit-group-select-swimlane": "Válassz Táblát Úszósáv",
+  "wip-limit-group-apply-swimlane": "Alkalmaz Úszósáv"
 }

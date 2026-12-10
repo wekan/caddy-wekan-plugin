@@ -2206,5 +2206,10 @@
   "pomodoro-break": "Pauzã",
   "editCustomFieldPopup-title": "Editeadzã cãmpul",
   "next-page": "Pagina tsi yini",
-  "previous-page": "Pagina di dininti"
+  "previous-page": "Pagina di dininti",
+  "wip-limit-groups": "Grupuri di limitã WIP",
+  "wip-limit-group-name-placeholder": "Numa a grupului (cu vreari)",
+  "wip-limit-group-add": "Adavgã grup di limitã WIP",
+  "wip-limit-group-select-swimlane": "Aleadzi calea",
+  "wip-limit-group-apply-swimlane": "Aplicã la cali"
 }

@@ -2206,5 +2206,10 @@
   "pomodoro-break": "Pause",
   "editCustomFieldPopup-title": "Redigér felt",
   "next-page": "Næste side",
-  "previous-page": "Forrige side"
+  "previous-page": "Forrige side",
+  "wip-limit-groups": "WIP-grænsegrupper",
+  "wip-limit-group-name-placeholder": "Gruppenavn (valgfrit)",
+  "wip-limit-group-add": "Tilføj WIP-grænsegruppe",
+  "wip-limit-group-select-swimlane": "Vælg tavle Svømmebaner",
+  "wip-limit-group-apply-swimlane": "Anvend Svømmebaner"
 }

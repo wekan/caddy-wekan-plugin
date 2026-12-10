@@ -2206,5 +2206,10 @@
   "pomodoro-break": "Awela",
   "editCustomFieldPopup-title": "Vajehta pöud",
   "next-page": "uz' lehtpol'",
-  "previous-page": "enzne lehtpol'"
+  "previous-page": "enzne lehtpol'",
+  "wip-limit-groups": "WIP-röuniden joukud",
+  "wip-limit-group-name-placeholder": "Joukun nimi (ei ole tarbhine)",
+  "wip-limit-group-add": "Ližata WIP-röunan jouk",
+  "wip-limit-group-select-swimlane": "Valiče ujundšoid",
+  "wip-limit-group-apply-swimlane": "Kävuta ujundšoidule"
 }

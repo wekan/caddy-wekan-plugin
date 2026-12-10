@@ -2206,5 +2206,10 @@
   "pomodoro-break": "შესვენება",
   "editCustomFieldPopup-title": "ველების შესწორება",
   "next-page": "შემდეგი გვერდი",
-  "previous-page": "წინა გვერდი"
+  "previous-page": "წინა გვერდი",
+  "wip-limit-groups": "WIP ლიმიტის ჯგუფები",
+  "wip-limit-group-name-placeholder": "ჯგუფის სახელი (არასავალდებულო)",
+  "wip-limit-group-add": "WIP ლიმიტის ჯგუფის დამატება",
+  "wip-limit-group-select-swimlane": "აირჩიეთ ბილიკი",
+  "wip-limit-group-apply-swimlane": "გამოყენება ბილიკი"
 }

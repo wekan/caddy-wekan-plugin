@@ -2206,5 +2206,10 @@
   "pomodoro-break": "Repo",
   "editCustomFieldPopup-title": "Modifye chan",
   "next-page": "Paj apre",
-  "previous-page": "Paj anvan"
+  "previous-page": "Paj anvan",
+  "wip-limit-groups": "Gwoup limit WIP",
+  "wip-limit-group-name-placeholder": "Non gwoup la (opsyonèl)",
+  "wip-limit-group-add": "Ajoute yon gwoup limit WIP",
+  "wip-limit-group-select-swimlane": "Chwazi kouloir la",
+  "wip-limit-group-apply-swimlane": "Aplike nan kouloir la"
 }

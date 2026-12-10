@@ -2206,5 +2206,10 @@
   "pomodoro-break": "Pausa",
   "editCustomFieldPopup-title": "Modifitgar il champ",
   "next-page": "Pagina successiva",
-  "previous-page": "Pagina precedenta"
+  "previous-page": "Pagina precedenta",
+  "wip-limit-groups": "Gruppas da limita WIP",
+  "wip-limit-group-name-placeholder": "Num da la gruppa (facultativ)",
+  "wip-limit-group-add": "Agiuntar ina gruppa da limita WIP",
+  "wip-limit-group-select-swimlane": "Tscherner la swimlane",
+  "wip-limit-group-apply-swimlane": "Applitgar a la swimlane"
 }

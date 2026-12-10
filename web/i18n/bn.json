@@ -2206,5 +2206,10 @@
   "pomodoro-break": "বিরতি",
   "editCustomFieldPopup-title": "ক্ষেত্র সম্পাদনা করুন",
   "next-page": "পরের পাতা",
-  "previous-page": "আগের পাতা"
+  "previous-page": "আগের পাতা",
+  "wip-limit-groups": "WIP সীমা গ্রুপ",
+  "wip-limit-group-name-placeholder": "গ্রুপের নাম (ঐচ্ছিক)",
+  "wip-limit-group-add": "WIP সীমা গ্রুপ যোগ করুন",
+  "wip-limit-group-select-swimlane": "নির্বাচন করুন সাঁতারপথ",
+  "wip-limit-group-apply-swimlane": "প্রয়োগ করুন সাঁতারপথ"
 }

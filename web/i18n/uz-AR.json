@@ -2206,5 +2206,10 @@
   "pomodoro-break": "تنفس",
   "editCustomFieldPopup-title": "میداننی تحریرلش",
   "next-page": "کیینگی صحیفه",
-  "previous-page": "آلدینگی صحیفه"
+  "previous-page": "آلدینگی صحیفه",
+  "wip-limit-groups": "WIP چیگره‌سینی یاقینگ (رۉیخت)",
+  "wip-limit-group-name-placeholder": "اسم (اختیاری)",
+  "wip-limit-group-add": "قۉشیش WIP چیگره‌سینی یاقینگ",
+  "wip-limit-group-select-swimlane": "-نی تنلنگ ایش یۉلگی",
+  "wip-limit-group-apply-swimlane": "مراجعت قیلینگ ایش یۉلگی"
 }

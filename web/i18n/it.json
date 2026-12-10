@@ -2206,5 +2206,10 @@
   "pomodoro-break": "Pausa",
   "editCustomFieldPopup-title": "Modifica campo",
   "next-page": "Pagina successiva",
-  "previous-page": "Pagina precedente"
+  "previous-page": "Pagina precedente",
+  "wip-limit-groups": "Gruppi limite WIP",
+  "wip-limit-group-name-placeholder": "Nome del gruppo (opzionale)",
+  "wip-limit-group-add": "Aggiungi gruppo limite WIP",
+  "wip-limit-group-select-swimlane": "Seleziona bacheca Corsia",
+  "wip-limit-group-apply-swimlane": "Applica Corsia"
 }

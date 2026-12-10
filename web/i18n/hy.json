@@ -2206,5 +2206,10 @@
   "pomodoro-break": "Ընդմիջում",
   "editCustomFieldPopup-title": "Խմբագրել դաշտը",
   "next-page": "Հաջորդ էջը",
-  "previous-page": "Նախորդ Էջ"
+  "previous-page": "Նախորդ Էջ",
+  "wip-limit-groups": "WIP սահմանի խմբեր",
+  "wip-limit-group-name-placeholder": "Խմբի անունը (ընտրովի)",
+  "wip-limit-group-add": "Ավելացնել WIP սահմանի խումբ",
+  "wip-limit-group-select-swimlane": "Ընտրեք տախտակ Լողավազան",
+  "wip-limit-group-apply-swimlane": "Դիմել Լողավազան"
 }

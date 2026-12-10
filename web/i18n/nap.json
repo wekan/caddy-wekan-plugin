@@ -2206,5 +2206,10 @@
   "pomodoro-break": "Pausa",
   "editCustomFieldPopup-title": "Cagna campo",
   "next-page": "Paggena successiva",
-  "previous-page": "Paggena primma"
+  "previous-page": "Paggena primma",
+  "wip-limit-groups": "Attiva limite Work In Progress (Lista)",
+  "wip-limit-group-name-placeholder": "Nomme (facultativo)",
+  "wip-limit-group-add": "Azzeccà Attiva limite Work In Progress",
+  "wip-limit-group-select-swimlane": "Sceglie tavula Corsia",
+  "wip-limit-group-apply-swimlane": "Applica Corsia"
 }

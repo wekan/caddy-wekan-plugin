@@ -2206,5 +2206,10 @@
   "pomodoro-break": "Тәнәфес",
   "editCustomFieldPopup-title": "Яланды үҙгәртергә",
   "next-page": "Киләһе бит",
-  "previous-page": "Алдағы бит"
+  "previous-page": "Алдағы бит",
+  "wip-limit-groups": "WIP сикләүен ҡабыҙырға (Исемлек)",
+  "wip-limit-group-name-placeholder": "Исем (мотлаҡ түгел)",
+  "wip-limit-group-add": "Өҫтәү WIP сикләүен ҡабыҙырға",
+  "wip-limit-group-select-swimlane": "Таҡтаны һайларға Юл",
+  "wip-limit-group-apply-swimlane": "Ҡулланырға Юл"
 }

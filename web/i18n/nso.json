@@ -2206,5 +2206,10 @@
   "pomodoro-break": "Khutšo",
   "editCustomFieldPopup-title": "Rulaganya lefelo",
   "next-page": "Letlakala le le Latelago",
-  "previous-page": "Letlakala le le Fetilego"
+  "previous-page": "Letlakala le le Fetilego",
+  "wip-limit-groups": "Dumelela moedi wa WIP (Lelokelelo)",
+  "wip-limit-group-name-placeholder": "Leina (ga se gapeletšo)",
+  "wip-limit-group-add": "Oketša Dumelela moedi wa WIP",
+  "wip-limit-group-select-swimlane": "Kgetha boto Tsela",
+  "wip-limit-group-apply-swimlane": "Diriša Tsela"
 }

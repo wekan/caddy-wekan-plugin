@@ -2206,5 +2206,10 @@
   "pomodoro-break": "Pytuʼu",
   "editCustomFieldPopup-title": "Embosako'i tenda",
   "next-page": "Kuatiarogue upeigua",
-  "previous-page": "Kuatiarogue mboyvegua"
+  "previous-page": "Kuatiarogue mboyvegua",
+  "wip-limit-groups": "Emyendy WIP paha (Ysaja)",
+  "wip-limit-group-name-placeholder": "Téra (ikatúva)",
+  "wip-limit-group-add": "Mboja Emyendy WIP paha",
+  "wip-limit-group-select-swimlane": "Eiporavo peteĩcha Tape",
+  "wip-limit-group-apply-swimlane": "Emoañete Tape"
 }

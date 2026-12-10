@@ -2206,5 +2206,10 @@
   "pomodoro-break": "Istirahat",
   "editCustomFieldPopup-title": "Sunting Kolom",
   "next-page": "Halaman Berikutnya",
-  "previous-page": "Halaman Sebelumnya"
+  "previous-page": "Halaman Sebelumnya",
+  "wip-limit-groups": "Grup Batas WIP",
+  "wip-limit-group-name-placeholder": "Nama grup (opsional)",
+  "wip-limit-group-add": "Tambah grup batas WIP",
+  "wip-limit-group-select-swimlane": "Pilih Jalur",
+  "wip-limit-group-apply-swimlane": "Terapkan Jalur"
 }

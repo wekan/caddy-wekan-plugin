@@ -2206,5 +2206,10 @@
   "pomodoro-break": "Перерыв",
   "editCustomFieldPopup-title": "Редактировать поле",
   "next-page": "Следующая страница",
-  "previous-page": "Предыдущая страница"
+  "previous-page": "Предыдущая страница",
+  "wip-limit-groups": "Группы лимита задач",
+  "wip-limit-group-name-placeholder": "Название группы (необязательно)",
+  "wip-limit-group-add": "Добавить группу лимита задач",
+  "wip-limit-group-select-swimlane": "Выбрать доску Дорожка",
+  "wip-limit-group-apply-swimlane": "Применить Дорожка"
 }

@@ -2206,5 +2206,10 @@
   "pomodoro-break": "Ikhefu",
   "editCustomFieldPopup-title": "Hlela Inkambu",
   "next-page": "Ikhasi Elilandelayo",
-  "previous-page": "Ikhasi Elidlule"
+  "previous-page": "Ikhasi Elidlule",
+  "wip-limit-groups": "Amaqembu Omkhawulo we-WIP",
+  "wip-limit-group-name-placeholder": "Igama leqembu (okukhethwayo)",
+  "wip-limit-group-add": "Engeza iqembu lomkhawulo we-WIP",
+  "wip-limit-group-select-swimlane": "Khetha Umzila",
+  "wip-limit-group-apply-swimlane": "Faka isicelo Umzila"
 }

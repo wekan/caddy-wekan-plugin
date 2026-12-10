@@ -2206,5 +2206,10 @@
   "pomodoro-break": "Амаралта",
   "editCustomFieldPopup-title": "Талбар заһаха",
   "next-page": "Дараагай хуудаһан",
-  "previous-page": "Урда хуудаһан"
+  "previous-page": "Урда хуудаһан",
+  "wip-limit-groups": "WIP хизаар асааха (Жагсаалта)",
+  "wip-limit-group-name-placeholder": "Нэрэ (һайн дураараа)",
+  "wip-limit-group-add": "Нэмэхэ WIP хизаар асааха",
+  "wip-limit-group-select-swimlane": "шэлэхэ Зам",
+  "wip-limit-group-apply-swimlane": "Хэрэглэхэ Зам"
 }

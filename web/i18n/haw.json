@@ -2206,5 +2206,10 @@
   "pomodoro-break": "Hoʻomaha",
   "editCustomFieldPopup-title": "hoʻoponopono pielaka",
   "next-page": "aʻe ʻaoʻao",
-  "previous-page": "paleliouka ʻaoʻao"
+  "previous-page": "paleliouka ʻaoʻao",
+  "wip-limit-groups": "hoʻā WIP limika (Papa inoa)",
+  "wip-limit-group-name-placeholder": "Inoa (koho)",
+  "wip-limit-group-add": "Hoʻohui hoʻā WIP limika",
+  "wip-limit-group-select-swimlane": "koho papa Ala",
+  "wip-limit-group-apply-swimlane": "hoʻohana Ala"
 }

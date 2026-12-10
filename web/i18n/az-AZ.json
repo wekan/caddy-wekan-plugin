@@ -2206,5 +2206,10 @@
   "pomodoro-break": "Fasilə",
   "editCustomFieldPopup-title": "Redaktə Sahəsi",
   "next-page": "Növbəti Səhifə",
-  "previous-page": "Əvvəlki Səhifə"
+  "previous-page": "Əvvəlki Səhifə",
+  "wip-limit-groups": "WIP limit qrupları",
+  "wip-limit-group-name-placeholder": "Qrup adı (isteğe bağlı)",
+  "wip-limit-group-add": "WIP limit qrupu əlavə et",
+  "wip-limit-group-select-swimlane": "Lövhəni seçin Üzgüçülük zolağı",
+  "wip-limit-group-apply-swimlane": "Müraciət edin Üzgüçülük zolağı"
 }

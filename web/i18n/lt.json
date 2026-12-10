@@ -2206,5 +2206,10 @@
   "pomodoro-break": "Pertrauka",
   "editCustomFieldPopup-title": "Redaguoti lauką",
   "next-page": "Kitas puslapis",
-  "previous-page": "Ankstesnis puslapis"
+  "previous-page": "Ankstesnis puslapis",
+  "wip-limit-groups": "WIP ribos grupės",
+  "wip-limit-group-name-placeholder": "Grupės pavadinimas (neprivaloma)",
+  "wip-limit-group-add": "Pridėti WIP ribos grupę",
+  "wip-limit-group-select-swimlane": "Pasirinkite lentą Plaukimo juosta",
+  "wip-limit-group-apply-swimlane": "Taikyti Plaukimo juosta"
 }

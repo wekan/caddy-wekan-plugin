@@ -2206,5 +2206,10 @@
   "pomodoro-break": "Сынньалаҥ",
   "editCustomFieldPopup-title": "Паалатаны уларыт",
   "next-page": "Аныгыскы сирэй",
-  "previous-page": "Иннинээҕи сирэй"
+  "previous-page": "Иннинээҕи сирэй",
+  "wip-limit-groups": "WIP хааччаҕын холбуу (Испииһэк)",
+  "wip-limit-group-name-placeholder": "Аат (баҕарар буоллаххына)",
+  "wip-limit-group-add": "Эбэр WIP хааччаҕын холбуу",
+  "wip-limit-group-select-swimlane": "ны тал Суол",
+  "wip-limit-group-apply-swimlane": "Тутун Суол"
 }

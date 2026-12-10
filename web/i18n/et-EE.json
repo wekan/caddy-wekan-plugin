@@ -2206,5 +2206,10 @@
   "pomodoro-break": "Paus",
   "editCustomFieldPopup-title": "Välja redigeerimine",
   "next-page": "Järgmine lehekülg",
-  "previous-page": "Eelmine lehekülg"
+  "previous-page": "Eelmine lehekülg",
+  "wip-limit-groups": "WIP piirangugrupid",
+  "wip-limit-group-name-placeholder": "Rühma nimi (valikuline)",
+  "wip-limit-group-add": "Lisa WIP piirangugrupp",
+  "wip-limit-group-select-swimlane": "Valige ujumisrada",
+  "wip-limit-group-apply-swimlane": "Rakenda Ujumisrada"
 }

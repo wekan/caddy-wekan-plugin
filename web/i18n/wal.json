@@ -2206,5 +2206,10 @@
   "pomodoro-break": "Shemppo",
   "editCustomFieldPopup-title": "Saaxiniyaa laamma",
   "next-page": "Kaalliya sinttaa",
-  "previous-page": "Kase sinttaa"
+  "previous-page": "Kase sinttaa",
+  "wip-limit-groups": "WIP wurssettaa shiishshuwata",
+  "wip-limit-group-name-placeholder": "Sunttaa (dooruwaa)",
+  "wip-limit-group-add": "WIP wurssettaa shiishshuwaa gujja",
+  "wip-limit-group-select-swimlane": "Ogiyaa doora",
+  "wip-limit-group-apply-swimlane": "Ogiyaa bolla oosissa"
 }

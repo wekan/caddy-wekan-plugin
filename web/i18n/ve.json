@@ -2206,5 +2206,10 @@
   "pomodoro-break": "Khaṱhululo",
   "editCustomFieldPopup-title": "Khwinisa fhethu ha data",
   "next-page": "Siaṱari ḽi tevhelaho",
-  "previous-page": "Siaṱari ḽo fhiraho"
+  "previous-page": "Siaṱari ḽo fhiraho",
+  "wip-limit-groups": "Zwigwada zwa mukano wa WIP",
+  "wip-limit-group-name-placeholder": "Dzina ḽa tshigwada (a zwi kombetshedzwi)",
+  "wip-limit-group-add": "Engedza tshigwada tsha mukano wa WIP",
+  "wip-limit-group-select-swimlane": "Nanga ḽaini",
+  "wip-limit-group-apply-swimlane": "Shumisa kha ḽaini"
 }

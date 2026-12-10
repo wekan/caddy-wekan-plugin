@@ -2206,5 +2206,10 @@
   "pomodoro-break": "Pārtraukums",
   "editCustomFieldPopup-title": "Labot lauku",
   "next-page": "Nākamā lapa",
-  "previous-page": "Iepriekšējā lapa"
+  "previous-page": "Iepriekšējā lapa",
+  "wip-limit-groups": "WIP limita grupas",
+  "wip-limit-group-name-placeholder": "Grupas nosaukums (nav obligāts)",
+  "wip-limit-group-add": "Pievienot WIP limita grupu",
+  "wip-limit-group-select-swimlane": "Izvēlēties joslu",
+  "wip-limit-group-apply-swimlane": "Saglabāt Josla"
 }

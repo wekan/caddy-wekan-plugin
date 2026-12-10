@@ -2206,5 +2206,10 @@
   "pomodoro-break": "פּויז",
   "editCustomFieldPopup-title": "רעדאַגירן פעלד",
   "next-page": "ווייַטער בלאַט",
-  "previous-page": "פֿריִערדיקע בלאַט"
+  "previous-page": "פֿריִערדיקע בלאַט",
+  "wip-limit-groups": "געבן WIP לימיט (רשימה)",
+  "wip-limit-group-name-placeholder": "נאָמען (אַפּשאַנאַל)",
+  "wip-limit-group-add": "לייג געבן WIP לימיט",
+  "wip-limit-group-select-swimlane": "אויסקלייַבן סווימלאַנע",
+  "wip-limit-group-apply-swimlane": "צולייגן סווימלאַנע"
 }

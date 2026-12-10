@@ -2206,5 +2206,10 @@
   "pomodoro-break": "Přestawka",
   "editCustomFieldPopup-title": "Polo wobdźěłać",
   "next-page": "Přichodna strona",
-  "previous-page": "Předchadna strona"
+  "previous-page": "Předchadna strona",
+  "wip-limit-groups": "Skupiny WIP-limita",
+  "wip-limit-group-name-placeholder": "Mjeno skupiny (opcionalne)",
+  "wip-limit-group-add": "Skupinu WIP-limita přidać",
+  "wip-limit-group-select-swimlane": "Dróhu wubrać",
+  "wip-limit-group-apply-swimlane": "Na dróhu nałožić"
 }

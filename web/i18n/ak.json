@@ -2206,5 +2206,10 @@
   "pomodoro-break": "Home",
   "editCustomFieldPopup-title": "Sesa afã",
   "next-page": "Kratafa a edi hɔ",
-  "previous-page": "Kratafa a atwam"
+  "previous-page": "Kratafa a atwam",
+  "wip-limit-groups": "WIP anohyeto akuw",
+  "wip-limit-group-name-placeholder": "Din (wobɛtumi apaw)",
+  "wip-limit-group-add": "Fa WIP anohyeto kuw ka ho",
+  "wip-limit-group-select-swimlane": "Paw Kwan",
+  "wip-limit-group-apply-swimlane": "Fa di dwuma wɔ adwuma kwan no mu"
 }

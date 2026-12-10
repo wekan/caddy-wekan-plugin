@@ -2206,5 +2206,10 @@
   "pomodoro-break": "Pauze",
   "editCustomFieldPopup-title": "Wijzig Veld",
   "next-page": "Volgende Pagina",
-  "previous-page": "Vorige Pagina"
+  "previous-page": "Vorige Pagina",
+  "wip-limit-groups": "WIP-limietgroepen",
+  "wip-limit-group-name-placeholder": "Groepsnaam (optioneel)",
+  "wip-limit-group-add": "WIP-limietgroep toevoegen",
+  "wip-limit-group-select-swimlane": "Selecteer Werkbaan",
+  "wip-limit-group-apply-swimlane": "Aanmelden Werkbaan"
 }

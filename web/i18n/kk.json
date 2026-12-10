@@ -2206,5 +2206,10 @@
   "pomodoro-break": "Үзіліс",
   "editCustomFieldPopup-title": "Өрісті өзгерту",
   "next-page": "Келесі бет",
-  "previous-page": "Алдыңғы бет"
+  "previous-page": "Алдыңғы бет",
+  "wip-limit-groups": "WIP шектеу топтары",
+  "wip-limit-group-name-placeholder": "Топ атауы (міндетті емес)",
+  "wip-limit-group-add": "WIP шектеу тобын қосу",
+  "wip-limit-group-select-swimlane": "ны таңдау Жолақ",
+  "wip-limit-group-apply-swimlane": "Қолдану Жолақ"
 }

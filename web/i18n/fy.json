@@ -2206,5 +2206,10 @@
   "pomodoro-break": "Skoft",
   "editCustomFieldPopup-title": "Fjild bewurkje",
   "next-page": "Folgjende Side",
-  "previous-page": "Foarige side"
+  "previous-page": "Foarige side",
+  "wip-limit-groups": "WIP Limit ynskeakelje (Oersjochslist)",
+  "wip-limit-group-name-placeholder": "Namme (fakultatyf)",
+  "wip-limit-group-add": "Tafoegje WIP Limit ynskeakelje",
+  "wip-limit-group-select-swimlane": "Selektearje Board Swimbaan",
+  "wip-limit-group-apply-swimlane": "Tapasse Swimbaan"
 }

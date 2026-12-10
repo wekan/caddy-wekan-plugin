@@ -2206,5 +2206,10 @@
   "pomodoro-break": "Pausa",
   "editCustomFieldPopup-title": "Editar o campo",
   "next-page": "Pachina siguient",
-  "previous-page": "Página Anterior"
+  "previous-page": "Página Anterior",
+  "wip-limit-groups": "Habilitar el límite d'o trabajo en proceso (Lista)",
+  "wip-limit-group-name-placeholder": "Nombre (opcional)",
+  "wip-limit-group-add": "Adhibir Habilitar el límite d'o trabajo en proceso",
+  "wip-limit-group-select-swimlane": "Triar un carril",
+  "wip-limit-group-apply-swimlane": "Aplicar Carril"
 }

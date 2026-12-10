@@ -2206,5 +2206,10 @@
   "pomodoro-break": "Ikhefu",
   "editCustomFieldPopup-title": "Hlela Indzawo",
   "next-page": "Likhasi Lelilandzelako",
-  "previous-page": "Likhasi Lelendlulile"
+  "previous-page": "Likhasi Lelendlulile",
+  "wip-limit-groups": "Vumela Umkhawulo we-WIP (Luhla)",
+  "wip-limit-group-name-placeholder": "Ligama (akuphocelelekile)",
+  "wip-limit-group-add": "Ngeta Vumela Umkhawulo we-WIP",
+  "wip-limit-group-select-swimlane": "Khetsa Umtsandvo",
+  "wip-limit-group-apply-swimlane": "Sebentisa Umtsandvo"
 }

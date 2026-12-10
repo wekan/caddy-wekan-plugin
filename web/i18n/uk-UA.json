@@ -2207,5 +2207,10 @@
   "pomodoro-break": "Перерва",
   "editCustomFieldPopup-title": "Редагувати поле",
   "next-page": "Наступна сторінка",
-  "previous-page": "Попередня сторінка"
+  "previous-page": "Попередня сторінка",
+  "wip-limit-groups": "Групи ліміту завдань",
+  "wip-limit-group-name-placeholder": "Назва групи (необов'язково)",
+  "wip-limit-group-add": "Додати групу ліміту завдань",
+  "wip-limit-group-select-swimlane": "Обрати дошку Лінія",
+  "wip-limit-group-apply-swimlane": "Застосувати Лінія"
 }

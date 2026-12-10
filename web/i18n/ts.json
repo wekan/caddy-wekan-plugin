@@ -2206,5 +2206,10 @@
   "pomodoro-break": "Wurhelo",
   "editCustomFieldPopup-title": "hlela nsimu",
   "next-page": "Tluka leri landzelaka",
-  "previous-page": "Tluka leri hundzeke"
+  "previous-page": "Tluka leri hundzeke",
+  "wip-limit-groups": "Mintlawa ya Mpimo wa WIP",
+  "wip-limit-group-name-placeholder": "Vito (swa ku tihlawulela)",
+  "wip-limit-group-add": "Engetela ntlawa wa mpimo wa WIP",
+  "wip-limit-group-select-swimlane": "hlawula bodo Ndlela",
+  "wip-limit-group-apply-swimlane": "Tirhisa eka ndlela"
 }

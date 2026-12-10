@@ -2206,5 +2206,10 @@
   "pomodoro-break": "વિરામ",
   "editCustomFieldPopup-title": "ક્ષેત્ર સંપાદિત કરો",
   "next-page": "આગલું પૃષ્ઠ",
-  "previous-page": "પહેલાનું પેજ"
+  "previous-page": "પહેલાનું પેજ",
+  "wip-limit-groups": "WIP મર્યાદા જૂથો",
+  "wip-limit-group-name-placeholder": "જૂથનું નામ (વૈકલ્પિક)",
+  "wip-limit-group-add": "WIP મર્યાદા જૂથ ઉમેરો",
+  "wip-limit-group-select-swimlane": "પસંદ કરો સ્વિમલેન",
+  "wip-limit-group-apply-swimlane": "અરજી કરો સ્વિમલેન"
 }

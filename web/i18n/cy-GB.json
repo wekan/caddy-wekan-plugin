@@ -2206,5 +2206,10 @@
   "pomodoro-break": "Egwyl",
   "editCustomFieldPopup-title": "Maes Golygu",
   "next-page": "Tudalen Nesaf",
-  "previous-page": "Tudalen Flaenorol"
+  "previous-page": "Tudalen Flaenorol",
+  "wip-limit-groups": "Grwpiau Terfyn WIP",
+  "wip-limit-group-name-placeholder": "Enw'r grŵp (dewisol)",
+  "wip-limit-group-add": "Ychwanegu grŵp terfyn WIP",
+  "wip-limit-group-select-swimlane": "Dethol Lôn nofio",
+  "wip-limit-group-apply-swimlane": "Ymgeisiwch Lôn nofio"
 }

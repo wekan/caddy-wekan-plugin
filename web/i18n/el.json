@@ -2206,5 +2206,10 @@
   "pomodoro-break": "Διάλειμμα",
   "editCustomFieldPopup-title": "Επεξεργασία Πεδίου",
   "next-page": "Επόμενη σελίδα",
-  "previous-page": "Προηγούμενη σελίδα"
+  "previous-page": "Προηγούμενη σελίδα",
+  "wip-limit-groups": "Ομάδες ορίου WIP",
+  "wip-limit-group-name-placeholder": "Όνομα ομάδας (προαιρετικό)",
+  "wip-limit-group-add": "Προσθήκη ομάδας ορίου WIP",
+  "wip-limit-group-select-swimlane": "Επιλογή Πίνακα Διάδρομος",
+  "wip-limit-group-apply-swimlane": "Εφαρμογή Διάδρομος"
 }

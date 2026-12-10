@@ -2206,5 +2206,10 @@
   "pomodoro-break": "Dzudzɔ",
   "editCustomFieldPopup-title": "Trɔ̃ agble",
   "next-page": "Axa si gbɔna",
-  "previous-page": "Axa si va yi"
+  "previous-page": "Axa si va yi",
+  "wip-limit-groups": "Na mɔ WIP ƒe seƒoƒo (Xexlẽdzesi)",
+  "wip-limit-group-name-placeholder": "Ŋkɔ (ɖe wò lɔlɔ̃nu)",
+  "wip-limit-group-add": "Tsɔ kpe ɖe eŋu Na mɔ WIP ƒe seƒoƒo",
+  "wip-limit-group-select-swimlane": "Tia kpekpeɖeŋu Mɔ",
+  "wip-limit-group-apply-swimlane": "Zã Mɔ"
 }

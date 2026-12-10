@@ -2206,5 +2206,10 @@
   "pomodoro-break": "Пауза",
   "editCustomFieldPopup-title": "Наслов и поставка рубрике",
   "next-page": "Следећа страна",
-  "previous-page": "Претходна страна"
+  "previous-page": "Претходна страна",
+  "wip-limit-groups": "Групе ограничења WIP",
+  "wip-limit-group-name-placeholder": "Назив групе (опционо)",
+  "wip-limit-group-add": "Додај групу ограничења WIP",
+  "wip-limit-group-select-swimlane": "Изаберите поступак",
+  "wip-limit-group-apply-swimlane": "Примени Поступак"
 }

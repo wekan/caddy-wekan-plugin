@@ -2206,5 +2206,10 @@
   "pomodoro-break": "Ikiruhuko",
   "editCustomFieldPopup-title": "Hindura umurima",
   "next-page": "Urupapuro Rukurikira",
-  "previous-page": "Urupapuro Rubanza"
+  "previous-page": "Urupapuro Rubanza",
+  "wip-limit-groups": "Fungura urugero rwa WIP (Urutonde)",
+  "wip-limit-group-name-placeholder": "Izina (si ngombwa)",
+  "wip-limit-group-add": "Ongerako Fungura urugero rwa WIP",
+  "wip-limit-group-select-swimlane": "Hitamwo icapa Umurongo",
+  "wip-limit-group-apply-swimlane": "Shira mu ngiro Umurongo"
 }

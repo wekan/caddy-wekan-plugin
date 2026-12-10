@@ -2206,5 +2206,10 @@
   "pomodoro-break": "Ngaso",
   "editCustomFieldPopup-title": "Owahi Kolom",
   "next-page": "Kaca Sabanjure",
-  "previous-page": "Kaca Sadurunge"
+  "previous-page": "Kaca Sadurunge",
+  "wip-limit-groups": "Aktifake Wates WIP (Dhaptar)",
+  "wip-limit-group-name-placeholder": "Jeneng (opsional)",
+  "wip-limit-group-add": "Tambah Aktifake Wates WIP",
+  "wip-limit-group-select-swimlane": "Pilih Lajur",
+  "wip-limit-group-apply-swimlane": "Trapake Lajur"
 }

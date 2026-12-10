@@ -2206,5 +2206,10 @@
   "pomodoro-break": "休憩",
   "editCustomFieldPopup-title": "フィールドを編集",
   "next-page": "次のページ",
-  "previous-page": "前のページ"
+  "previous-page": "前のページ",
+  "wip-limit-groups": "WIP制限グループ",
+  "wip-limit-group-name-placeholder": "グループ名(任意)",
+  "wip-limit-group-add": "WIP制限グループを追加",
+  "wip-limit-group-select-swimlane": "を選択 スイムレーン",
+  "wip-limit-group-apply-swimlane": "適用 スイムレーン"
 }

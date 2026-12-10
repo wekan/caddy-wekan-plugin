@@ -2206,5 +2206,10 @@
   "pomodoro-break": "Rawestan",
   "editCustomFieldPopup-title": "Qadê biguherîne",
   "next-page": "Rûpela pêş",
-  "previous-page": "Rûpela berê"
+  "previous-page": "Rûpela berê",
+  "wip-limit-groups": "Sînorê WIP çalak bike (Lîste)",
+  "wip-limit-group-name-placeholder": "Nav (bijare)",
+  "wip-limit-group-add": "Zêde bike Sînorê WIP çalak bike",
+  "wip-limit-group-select-swimlane": "hilbijêre Rêç",
+  "wip-limit-group-apply-swimlane": "Bisepîne Rêç"
 }

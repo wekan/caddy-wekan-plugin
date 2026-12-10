@@ -2206,5 +2206,10 @@
   "pomodoro-break": "Кану",
   "editCustomFieldPopup-title": "Уйне улӑштарас",
   "next-page": "Тепӗр страницӑна",
-  "previous-page": "Малтанхи страницӑна"
+  "previous-page": "Малтанхи страницӑна",
+  "wip-limit-groups": "WIP чиккине хутас (Список)",
+  "wip-limit-group-name-placeholder": "Ят (кирлӗ мар)",
+  "wip-limit-group-add": "Хушас WIP чиккине хутас",
+  "wip-limit-group-select-swimlane": "суйлас Ҫул",
+  "wip-limit-group-apply-swimlane": "Усӑ курас Ҫул"
 }

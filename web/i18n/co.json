@@ -2206,5 +2206,10 @@
   "pomodoro-break": "Pausa",
   "editCustomFieldPopup-title": "Mudificà u campu",
   "next-page": "Pagina successiva",
-  "previous-page": "Pagina precedente"
+  "previous-page": "Pagina precedente",
+  "wip-limit-groups": "Gruppi di limiti WIP",
+  "wip-limit-group-name-placeholder": "Nome di u gruppu (facultativu)",
+  "wip-limit-group-add": "Aghjunghje un gruppu di limiti WIP",
+  "wip-limit-group-select-swimlane": "Selezziunà una corsia",
+  "wip-limit-group-apply-swimlane": "Appiecà à a corsia"
 }

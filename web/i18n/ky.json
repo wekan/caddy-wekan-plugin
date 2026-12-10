@@ -2206,5 +2206,10 @@
   "pomodoro-break": "Тыныгуу",
   "editCustomFieldPopup-title": "Талааны өзгөртүү",
   "next-page": "Кийинки барак",
-  "previous-page": "Мурунку барак"
+  "previous-page": "Мурунку барак",
+  "wip-limit-groups": "WIP чегин иштетүү (Тизме)",
+  "wip-limit-group-name-placeholder": "Аты (милдеттүү эмес)",
+  "wip-limit-group-add": "Кошуу WIP чегин иштетүү",
+  "wip-limit-group-select-swimlane": "ны тандоо Жол",
+  "wip-limit-group-apply-swimlane": "Колдонуу Жол"
 }

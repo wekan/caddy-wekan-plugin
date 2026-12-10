@@ -2206,5 +2206,10 @@
   "pomodoro-break": "Pôse",
   "editCustomFieldPopup-title": "Candjî l' tchamp",
   "next-page": "Pådje shuvante",
-  "previous-page": "Pådje di dvant"
+  "previous-page": "Pådje di dvant",
+  "wip-limit-groups": "Groupes di limite WIP",
+  "wip-limit-group-name-placeholder": "No do groupe (optèn)",
+  "wip-limit-group-add": "Radjouter on groupe di limite WIP",
+  "wip-limit-group-select-swimlane": "Tchoezi on coridôr",
+  "wip-limit-group-apply-swimlane": "Mete en ouve sol coridôr"
 }

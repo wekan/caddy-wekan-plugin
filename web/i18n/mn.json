@@ -2206,5 +2206,10 @@
   "pomodoro-break": "Завсарлага",
   "editCustomFieldPopup-title": "Талбарыг засварлах",
   "next-page": "Дараагийн хуудас",
-  "previous-page": "Өмнөх хуудас"
+  "previous-page": "Өмнөх хуудас",
+  "wip-limit-groups": "WIP хязгаарын бүлгүүд",
+  "wip-limit-group-name-placeholder": "Бүлгийн нэр (заавал биш)",
+  "wip-limit-group-add": "WIP хязгаарын бүлэг нэмэх",
+  "wip-limit-group-select-swimlane": "Усан зам сонгох",
+  "wip-limit-group-apply-swimlane": "Усан замд хэрэглэх"
 }

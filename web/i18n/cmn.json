@@ -2206,5 +2206,10 @@
   "pomodoro-break": "休息",
   "editCustomFieldPopup-title": "编辑字段",
   "next-page": "下一页",
-  "previous-page": "上一页"
+  "previous-page": "上一页",
+  "wip-limit-groups": "启用 WIP 限制 (列表)",
+  "wip-limit-group-name-placeholder": "姓名 (选修的)",
+  "wip-limit-group-add": "添加 启用 WIP 限制",
+  "wip-limit-group-select-swimlane": "选择主板 泳道",
+  "wip-limit-group-apply-swimlane": "申请 泳道"
 }

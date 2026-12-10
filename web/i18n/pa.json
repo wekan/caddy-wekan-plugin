@@ -2206,5 +2206,10 @@
   "pomodoro-break": "ਬਰੇਕ",
   "editCustomFieldPopup-title": "ਖੇਤਰ ਦਾ ਸੰਪਾਦਨ ਕਰੋ",
   "next-page": "ਅਗਲਾ ਪੰਨਾ",
-  "previous-page": "ਪਿਛਲਾ ਪੰਨਾ"
+  "previous-page": "ਪਿਛਲਾ ਪੰਨਾ",
+  "wip-limit-groups": "WIP ਸੀਮਾ ਸਮੂਹ",
+  "wip-limit-group-name-placeholder": "ਸਮੂਹ ਦਾ ਨਾਮ (ਚੋਣਵਾਂ)",
+  "wip-limit-group-add": "WIP ਸੀਮਾ ਸਮੂਹ ਸ਼ਾਮਲ ਕਰੋ",
+  "wip-limit-group-select-swimlane": "ਸਵਿਮਲੇਨ ਚੁਣੋ",
+  "wip-limit-group-apply-swimlane": "ਸਵਿਮਲੇਨ 'ਤੇ ਲਾਗੂ ਕਰੋ"
 }

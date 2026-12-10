@@ -2206,5 +2206,10 @@
   "pomodoro-break": "Deskanso",
   "editCustomFieldPopup-title": "Editá e campo",
   "next-page": "Página Siguiente",
-  "previous-page": "Página Anterior"
+  "previous-page": "Página Anterior",
+  "wip-limit-groups": "Habilitá e límite di e trabaho den proseso (Lista)",
+  "wip-limit-group-name-placeholder": "Nòmber (opshonal)",
+  "wip-limit-group-add": "Agregá Habilitá e límite di e trabaho den proseso",
+  "wip-limit-group-select-swimlane": "Selektá tabla Kaminda",
+  "wip-limit-group-apply-swimlane": "Aplicar Kaminda"
 }

@@ -2206,5 +2206,10 @@
   "pomodoro-break": "Okuwummula",
   "editCustomFieldPopup-title": "Kyusa Nnimiro",
   "next-page": "Next Muko",
-  "previous-page": "Previous Muko"
+  "previous-page": "Previous Muko",
+  "wip-limit-groups": "Sobozesa WIP Limit (Olukalala)",
+  "wip-limit-group-name-placeholder": "Erinnya (kya kwelonda)",
+  "wip-limit-group-add": "Yongerako Sobozesa WIP Limit",
+  "wip-limit-group-select-swimlane": "Londa Lubaawo Akakubo",
+  "wip-limit-group-apply-swimlane": "Kozesa ku kakubo"
 }

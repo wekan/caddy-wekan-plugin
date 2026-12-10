@@ -2206,5 +2206,10 @@
   "pomodoro-break": "Почивка",
   "editCustomFieldPopup-title": "Промени Полето",
   "next-page": "Следваща страница",
-  "previous-page": "Предишна страница"
+  "previous-page": "Предишна страница",
+  "wip-limit-groups": "Групи с лимит на задачите",
+  "wip-limit-group-name-placeholder": "Име на групата (незадължително)",
+  "wip-limit-group-add": "Добавяне на група с лимит",
+  "wip-limit-group-select-swimlane": "Изберете коридор",
+  "wip-limit-group-apply-swimlane": "Прилагане към коридор"
 }

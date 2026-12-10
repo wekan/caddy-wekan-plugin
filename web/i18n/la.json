@@ -2206,5 +2206,10 @@
   "pomodoro-break": "Intermissio",
   "editCustomFieldPopup-title": "Muta campum",
   "next-page": "Pagina sequens",
-  "previous-page": "Pagina prior"
+  "previous-page": "Pagina prior",
+  "wip-limit-groups": "Greges limitum WIP",
+  "wip-limit-group-name-placeholder": "Nomen (optativum)",
+  "wip-limit-group-add": "Adde gregem limitis WIP",
+  "wip-limit-group-select-swimlane": "Elige semitam",
+  "wip-limit-group-apply-swimlane": "Applica semitae"
 }

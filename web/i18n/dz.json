@@ -2206,5 +2206,10 @@
   "pomodoro-break": "ངལ་གསོ",
   "editCustomFieldPopup-title": "ས་སྒོ་ཞུན་དག་འབད།",
   "next-page": "ཤོག་ངོས་རྗེས་མ།",
-  "previous-page": "ཤོག་ངོས་སྔོན་མ།"
+  "previous-page": "ཤོག་ངོས་སྔོན་མ།",
+  "wip-limit-groups": "WIP ཚད་ལྕོགས་ཅན་བཟོ། (ཐོ་ཡིག)",
+  "wip-limit-group-name-placeholder": "མིང་། (གདམ་ཁ།)",
+  "wip-limit-group-add": "ཁ་སྐོང་། WIP ཚད་ལྕོགས་ཅན་བཟོ།",
+  "wip-limit-group-select-swimlane": "བྱང་གཞི་འདེམས། ལམ།",
+  "wip-limit-group-apply-swimlane": "འཇུག་སྤྱོད། ལམ།"
 }

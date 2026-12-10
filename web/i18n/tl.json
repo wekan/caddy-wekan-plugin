@@ -2206,5 +2206,10 @@
   "pomodoro-break": "Pahinga",
   "editCustomFieldPopup-title": "I-edit Field",
   "next-page": "Susunod Pahina",
-  "previous-page": "Nakaraan Pahina"
+  "previous-page": "Nakaraan Pahina",
+  "wip-limit-groups": "Mga Grupo ng Limitasyon ng WIP",
+  "wip-limit-group-name-placeholder": "Pangalan ng grupo (opsyonal)",
+  "wip-limit-group-add": "Magdagdag ng grupo ng limitasyon ng WIP",
+  "wip-limit-group-select-swimlane": "Piliin pisara Daanan",
+  "wip-limit-group-apply-swimlane": "Ilapat Daanan"
 }

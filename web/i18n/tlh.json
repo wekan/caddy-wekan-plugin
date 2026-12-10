@@ -2209,5 +2209,10 @@
   "pomodoro-break": "leS",
   "editCustomFieldPopup-title": "De' Daq choH",
   "next-page": "nav veb",
-  "previous-page": "nav vorgh"
+  "previous-page": "nav vorgh",
+  "wip-limit-groups": "WIP veH ghommey",
+  "wip-limit-group-name-placeholder": "ghom pong (DuH)",
+  "wip-limit-group-add": "WIP veH ghom yIchel",
+  "wip-limit-group-select-swimlane": "He yIwIv",
+  "wip-limit-group-apply-swimlane": "HevaD yIlo'"
 }

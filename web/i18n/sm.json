@@ -2206,5 +2206,10 @@
   "pomodoro-break": "Malolo",
   "editCustomFieldPopup-title": "Teuteu le Fanua",
   "next-page": "Itulau Sosoo",
-  "previous-page": "Itulau Muamua"
+  "previous-page": "Itulau Muamua",
+  "wip-limit-groups": "Faaola le Tapulaa WIP (Lisi)",
+  "wip-limit-group-name-placeholder": "Igoa (e le faamalosia)",
+  "wip-limit-group-add": "Faaopoopo Faaola le Tapulaa WIP",
+  "wip-limit-group-select-swimlane": "Filifili le Ala",
+  "wip-limit-group-apply-swimlane": "Faaaoga Ala"
 }

@@ -2206,5 +2206,10 @@
   "pomodoro-break": "Noppalu",
   "editCustomFieldPopup-title": "Soppi wàllu dugal",
   "next-page": "Xët wi ci topp",
-  "previous-page": "Xët wi jiitu"
+  "previous-page": "Xët wi jiitu",
+  "wip-limit-groups": "Activer la limite WIP (Limu)",
+  "wip-limit-group-name-placeholder": "Tur (optionnel)",
+  "wip-limit-group-add": "Yokk Activer la limite WIP",
+  "wip-limit-group-select-swimlane": "Sélectionner le tableau Yoon",
+  "wip-limit-group-apply-swimlane": "Appliquer Yoon"
 }

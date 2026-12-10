@@ -2206,5 +2206,10 @@
   "pomodoro-break": "Fois",
   "editCustomFieldPopup-title": "Deasaich Raon",
   "next-page": "An Ath Duilleag",
-  "previous-page": "An Duilleag Roimhe"
+  "previous-page": "An Duilleag Roimhe",
+  "wip-limit-groups": "Buidhnean Cuingealachaidh WIP",
+  "wip-limit-group-name-placeholder": "Ainm a bhuidhinn (roghainneil)",
+  "wip-limit-group-add": "Cuir buidheann cuingealachaidh WIP ris",
+  "wip-limit-group-select-swimlane": "Tagh Slighe",
+  "wip-limit-group-apply-swimlane": "Cuir an sàs Slighe"
 }

@@ -2206,5 +2206,10 @@
   "pomodoro-break": "Malolo",
   "editCustomFieldPopup-title": "Senisim fil",
   "next-page": "Nekis Page",
-  "previous-page": "Bipo Page"
+  "previous-page": "Bipo Page",
+  "wip-limit-groups": "Ol grup bilong mak bilong WIP",
+  "wip-limit-group-name-placeholder": "Nem (yu ken makim)",
+  "wip-limit-group-add": "Putim Larim i wok WIP Limit",
+  "wip-limit-group-select-swimlane": "Makim bot Rot",
+  "wip-limit-group-apply-swimlane": "Yusim long rot bilong kat"
 }

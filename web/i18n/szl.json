@@ -2206,5 +2206,10 @@
   "pomodoro-break": "Pauza",
   "editCustomFieldPopup-title": "Edytuj pole",
   "next-page": "Następna strōna",
-  "previous-page": "Poprzednia strōna"
+  "previous-page": "Poprzednia strōna",
+  "wip-limit-groups": "Załōncz limit kart na liście (Lista)",
+  "wip-limit-group-name-placeholder": "Miano (ôpcyjōnalne)",
+  "wip-limit-group-add": "Przidać Załōncz limit kart na liście",
+  "wip-limit-group-select-swimlane": "Ôbier tabula Ślak",
+  "wip-limit-group-apply-swimlane": "Zastosuj Ślak"
 }

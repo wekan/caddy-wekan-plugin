@@ -2206,5 +2206,10 @@
   "pomodoro-break": "Przerwa",
   "editCustomFieldPopup-title": "Edytuj pole",
   "next-page": "Następna strona",
-  "previous-page": "Poprzednia strona"
+  "previous-page": "Poprzednia strona",
+  "wip-limit-groups": "Grupy limitu WIP",
+  "wip-limit-group-name-placeholder": "Nazwa grupy (opcjonalnie)",
+  "wip-limit-group-add": "Dodaj grupę limitu WIP",
+  "wip-limit-group-select-swimlane": "Wybierz tablicę Ścieżka",
+  "wip-limit-group-apply-swimlane": "Zastosuj Ścieżka"
 }

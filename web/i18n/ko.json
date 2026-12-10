@@ -2206,5 +2206,10 @@
   "pomodoro-break": "휴식",
   "editCustomFieldPopup-title": "필드 수정",
   "next-page": "다음 페이지",
-  "previous-page": "이전 페이지"
+  "previous-page": "이전 페이지",
+  "wip-limit-groups": "WIP 제한 그룹",
+  "wip-limit-group-name-placeholder": "그룹 이름(선택 사항)",
+  "wip-limit-group-add": "WIP 제한 그룹 추가",
+  "wip-limit-group-select-swimlane": "선택 스윔레인",
+  "wip-limit-group-apply-swimlane": "적용 스윔레인"
 }

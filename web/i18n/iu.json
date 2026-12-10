@@ -2206,5 +2206,10 @@
   "pomodoro-break": "ᖁᕕᐊᓱᒃᑐᖅ",
   "editCustomFieldPopup-title": "ᐃᓂᒃ ᐋᖅᑭᒋᐊᕐᓗᒍ",
   "next-page": "ᑭᖑᓪᓕᖅ ᒪᒃᐱᒐᖅ",
-  "previous-page": "ᓯᕗᓪᓕᖅ ᒪᒃᐱᒐᖅ"
+  "previous-page": "ᓯᕗᓪᓕᖅ ᒪᒃᐱᒐᖅ",
+  "wip-limit-groups": "WIP ᑭᒡᓕᖓ ᐃᑭᑎᓪᓗᒍ (ᑎᑎᖅᑲᓕᐊᖅ)",
+  "wip-limit-group-name-placeholder": "ᐊᑎᖅ (ᐱᔭᕆᐊᖃᙱᑦᑐᖅ)",
+  "wip-limit-group-add": "ᐃᓚᒋᐊᖅᑕᐅᔪᖅ WIP ᑭᒡᓕᖓ ᐃᑭᑎᓪᓗᒍ",
+  "wip-limit-group-select-swimlane": "ᐊᓪᓚᕕᒻᒥᒃ ᓂᕈᐊᕐᓗᑎᑦ ᐊᖅᑯᑎ",
+  "wip-limit-group-apply-swimlane": "ᐊᑐᓕᖅᑎᓪᓗᒍ ᐊᖅᑯᑎ"
 }

@@ -2206,5 +2206,10 @@
   "pomodoro-break": "Nghỉ",
   "editCustomFieldPopup-title": "Sửa Trường",
   "next-page": "Trang tiếp theo",
-  "previous-page": "Trang trước"
+  "previous-page": "Trang trước",
+  "wip-limit-groups": "Nhóm giới hạn WIP",
+  "wip-limit-group-name-placeholder": "Tên nhóm (tùy chọn)",
+  "wip-limit-group-add": "Thêm nhóm giới hạn WIP",
+  "wip-limit-group-select-swimlane": "Chọn Làn ngang",
+  "wip-limit-group-apply-swimlane": "Áp Dụng Làn ngang"
 }

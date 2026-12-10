@@ -2211,5 +2211,10 @@
   "pomodoro-break": "Pause",
   "editCustomFieldPopup-title": "Feld bearbeiten",
   "next-page": "Nächste Seite",
-  "previous-page": "Vorherige Seite"
+  "previous-page": "Vorherige Seite",
+  "wip-limit-groups": "WIP-Limit-Gruppen",
+  "wip-limit-group-name-placeholder": "Gruppenname (optional)",
+  "wip-limit-group-add": "WIP-Limit-Gruppe hinzufügen",
+  "wip-limit-group-select-swimlane": "Board auswählen Arbeitsbahn",
+  "wip-limit-group-apply-swimlane": "Übernehmen Arbeitsbahn"
 }

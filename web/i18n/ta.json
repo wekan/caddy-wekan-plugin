@@ -2206,5 +2206,10 @@
   "pomodoro-break": "இடைவேளை",
   "editCustomFieldPopup-title": "புலத்தைத் திருத்து",
   "next-page": "அடுத்த பக்கம்",
-  "previous-page": "முந்தைய பக்கம்"
+  "previous-page": "முந்தைய பக்கம்",
+  "wip-limit-groups": "WIP வரம்பு குழுக்கள்",
+  "wip-limit-group-name-placeholder": "குழுவின் பெயர் (விருப்பத்தேர்வு)",
+  "wip-limit-group-add": "WIP வரம்பு குழு சேர்க்க",
+  "wip-limit-group-select-swimlane": "யைத் தேர்ந்தெடு நீச்சல்பாதை",
+  "wip-limit-group-apply-swimlane": "பயன்படுத்து நீச்சல்பாதை"
 }

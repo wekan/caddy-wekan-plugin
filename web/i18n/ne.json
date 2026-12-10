@@ -2206,5 +2206,10 @@
   "pomodoro-break": "विश्राम",
   "editCustomFieldPopup-title": "फिल्ड सम्पादन गर्नुहोस्",
   "next-page": "अर्को पृष्ठ",
-  "previous-page": "अघिल्लो पृष्ठ"
+  "previous-page": "अघिल्लो पृष्ठ",
+  "wip-limit-groups": "WIP सीमा समूहहरू",
+  "wip-limit-group-name-placeholder": "समूहको नाम (वैकल्पिक)",
+  "wip-limit-group-add": "WIP सीमा समूह थप्नुहोस्",
+  "wip-limit-group-select-swimlane": "चयन गर्नुहोस् मार्ग",
+  "wip-limit-group-apply-swimlane": "लागू गर्नुहोस् मार्ग"
 }

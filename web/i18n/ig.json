@@ -2206,5 +2206,10 @@
   "pomodoro-break": "Ezumike",
   "editCustomFieldPopup-title": "Ubi dezie",
   "next-page": "Ibe na-esote",
-  "previous-page": "Ibe gara aga"
+  "previous-page": "Ibe gara aga",
+  "wip-limit-groups": "Ìgùè Oke WIP",
+  "wip-limit-group-name-placeholder": "Aha ìgùè (nhọrọ)",
+  "wip-limit-group-add": "Tinye ìgùè oke WIP",
+  "wip-limit-group-select-swimlane": "Họrọ Ụgbọ mmiri",
+  "wip-limit-group-apply-swimlane": "Tinye Ụgbọ mmiri"
 }

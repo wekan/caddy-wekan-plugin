@@ -2206,5 +2206,10 @@
   "pomodoro-break": "Pausa",
   "editCustomFieldPopup-title": "Modìfega el canpo",
   "next-page": "Pagina successiva",
-  "previous-page": "Pagina precedente"
+  "previous-page": "Pagina precedente",
+  "wip-limit-groups": "Grupi de limiti WIP",
+  "wip-limit-group-name-placeholder": "Nome del grupo (facoltativo)",
+  "wip-limit-group-add": "Zonta un grupo de limiti WIP",
+  "wip-limit-group-select-swimlane": "Sernissi la corsia",
+  "wip-limit-group-apply-swimlane": "Àplica a la corsia"
 }

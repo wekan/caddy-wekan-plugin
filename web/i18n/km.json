@@ -2206,5 +2206,10 @@
   "pomodoro-break": "សម្រាក",
   "editCustomFieldPopup-title": "កែសម្រួលវាល",
   "next-page": "ទំព័របន្ទាប់",
-  "previous-page": "ទំព័រមុន។"
+  "previous-page": "ទំព័រមុន។",
+  "wip-limit-groups": "ក្រុមកំណត់ WIP",
+  "wip-limit-group-name-placeholder": "ឈ្មោះក្រុម (ស្រេចចិត្ត)",
+  "wip-limit-group-add": "បន្ថែមក្រុមកំណត់ WIP",
+  "wip-limit-group-select-swimlane": "ជ្រើសរើសផ្លូវហែលទឹក",
+  "wip-limit-group-apply-swimlane": "អនុវត្ត ផ្លូវហែលទឹក"
 }

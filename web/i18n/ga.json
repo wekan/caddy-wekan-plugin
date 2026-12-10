@@ -2206,5 +2206,10 @@
   "pomodoro-break": "Sos",
   "editCustomFieldPopup-title": "Cuir Réimse in Eagar",
   "next-page": "An Chéad Leathanach Eile",
-  "previous-page": "An Leathanach Roimhe Seo"
+  "previous-page": "An Leathanach Roimhe Seo",
+  "wip-limit-groups": "Grúpaí Teorainn WIP",
+  "wip-limit-group-name-placeholder": "Ainm an ghrúpa (roghnach)",
+  "wip-limit-group-add": "Cuir grúpa teorann WIP leis",
+  "wip-limit-group-select-swimlane": "Roghnaigh Lána",
+  "wip-limit-group-apply-swimlane": "Cuir i bhfeidhm ar an lána"
 }

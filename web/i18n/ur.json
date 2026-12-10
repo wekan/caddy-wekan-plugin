@@ -2206,5 +2206,10 @@
   "pomodoro-break": "وقفہ",
   "editCustomFieldPopup-title": "فیلڈ میں ترمیم کریں",
   "next-page": "اگلا صفحہ",
-  "previous-page": "پچھلا صفحہ"
+  "previous-page": "پچھلا صفحہ",
+  "wip-limit-groups": "WIP حد گروپس",
+  "wip-limit-group-name-placeholder": "گروپ کا نام (اختیاری)",
+  "wip-limit-group-add": "WIP حد گروپ شامل کریں",
+  "wip-limit-group-select-swimlane": "سویم لین منتخب کریں",
+  "wip-limit-group-apply-swimlane": "سویم لین پر لاگو کریں"
 }

@@ -2206,5 +2206,10 @@
   "pomodoro-break": "הפסקה",
   "editCustomFieldPopup-title": "עריכת שדה",
   "next-page": "העמוד הבא",
-  "previous-page": "העמוד הקודם"
+  "previous-page": "העמוד הקודם",
+  "wip-limit-groups": "קבוצות מגבלת עבודה בתהליך",
+  "wip-limit-group-name-placeholder": "שם הקבוצה (אופציונלי)",
+  "wip-limit-group-add": "הוספת קבוצת מגבלה",
+  "wip-limit-group-select-swimlane": "בחירת מסלול",
+  "wip-limit-group-apply-swimlane": "החלה מסלול"
 }

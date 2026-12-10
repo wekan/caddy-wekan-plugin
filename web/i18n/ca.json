@@ -2206,5 +2206,10 @@
   "pomodoro-break": "Pausa",
   "editCustomFieldPopup-title": "Camp de modificació",
   "next-page": "Pàgina següent",
-  "previous-page": "Pàgina anterior"
+  "previous-page": "Pàgina anterior",
+  "wip-limit-groups": "Grups de límit WIP",
+  "wip-limit-group-name-placeholder": "Nom del grup (opcional)",
+  "wip-limit-group-add": "Afegeix un grup de límit WIP",
+  "wip-limit-group-select-swimlane": "Selecciona tauler Carril",
+  "wip-limit-group-apply-swimlane": "Aplica Carril"
 }

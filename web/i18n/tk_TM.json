@@ -2206,5 +2206,10 @@
   "pomodoro-break": "Dynç",
   "editCustomFieldPopup-title": "Meýdany redaktirläň",
   "next-page": "Indiki sahypa",
-  "previous-page": "Öňki sahypa"
+  "previous-page": "Öňki sahypa",
+  "wip-limit-groups": "WIP çäklendirmesini açyň (Sanaw)",
+  "wip-limit-group-name-placeholder": "Ady (islege bagly)",
+  "wip-limit-group-add": "Goş WIP çäklendirmesini açyň",
+  "wip-limit-group-select-swimlane": "Tagtany saýlaň Swimüzmek",
+  "wip-limit-group-apply-swimlane": "Giriş Swimüzmek"
 }

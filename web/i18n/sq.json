@@ -2206,5 +2206,10 @@
   "pomodoro-break": "Pushim",
   "editCustomFieldPopup-title": "Redakto fushën",
   "next-page": "Faqja tjetër",
-  "previous-page": "Faqja e mëparshme"
+  "previous-page": "Faqja e mëparshme",
+  "wip-limit-groups": "Grupe kufiri WIP",
+  "wip-limit-group-name-placeholder": "Emri i grupit (opsionale)",
+  "wip-limit-group-add": "Shto grup kufiri WIP",
+  "wip-limit-group-select-swimlane": "Zgjidh tabelën Korsi",
+  "wip-limit-group-apply-swimlane": "Zbato Korsi"
 }

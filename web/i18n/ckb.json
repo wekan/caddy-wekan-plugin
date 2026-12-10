@@ -2206,5 +2206,10 @@
   "pomodoro-break": "پشوو",
   "editCustomFieldPopup-title": "دەستکاری خانە",
   "next-page": "پەڕەی داهاتوو",
-  "previous-page": "پەڕەی پێشوو"
+  "previous-page": "پەڕەی پێشوو",
+  "wip-limit-groups": "سنووری WIP چالاک بکە (لیست)",
+  "wip-limit-group-name-placeholder": "ناو (ئارەزوومەندانە)",
+  "wip-limit-group-add": "زیادکردن سنووری WIP چالاک بکە",
+  "wip-limit-group-select-swimlane": "هەڵبژێرە ڕێڕەو",
+  "wip-limit-group-apply-swimlane": "جێبەجێکردن ڕێڕەو"
 }

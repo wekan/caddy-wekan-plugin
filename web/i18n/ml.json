@@ -2206,5 +2206,10 @@
   "pomodoro-break": "ഇടവേള",
   "editCustomFieldPopup-title": "ഫീൽഡ് തിരുത്തുക",
   "next-page": "അടുത്ത പേജ്",
-  "previous-page": "മുമ്പത്തെ പേജ്"
+  "previous-page": "മുമ്പത്തെ പേജ്",
+  "wip-limit-groups": "WIP പരിധി ഗ്രൂപ്പുകൾ",
+  "wip-limit-group-name-placeholder": "ഗ്രൂപ്പിന്റെ പേര് (ഐച്ഛികം)",
+  "wip-limit-group-add": "WIP പരിധി ഗ്രൂപ്പ് ചേർക്കുക",
+  "wip-limit-group-select-swimlane": "തിരഞ്ഞെടുക്കുക പാത",
+  "wip-limit-group-apply-swimlane": "പ്രയോഗിക്കുക പാത"
 }

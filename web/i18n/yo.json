@@ -2206,5 +2206,10 @@
   "pomodoro-break": "Ìsinmi",
   "editCustomFieldPopup-title": "aaye Ṣatunkọ",
   "next-page": "Oju-iwe ti o tẹle",
-  "previous-page": "Oju-iwe ti tẹlẹ"
+  "previous-page": "Oju-iwe ti tẹlẹ",
+  "wip-limit-groups": "Àwùjọ Ààlà WIP",
+  "wip-limit-group-name-placeholder": "Orúkọ àwùjọ (àṣàyàn)",
+  "wip-limit-group-add": "Fi àwùjọ ààlà WIP kún",
+  "wip-limit-group-select-swimlane": "Yan Board Ọ̀nà ìwẹ̀",
+  "wip-limit-group-apply-swimlane": "Waye Ọ̀nà ìwẹ̀"
 }

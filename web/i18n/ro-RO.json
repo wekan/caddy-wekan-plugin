@@ -2206,5 +2206,10 @@
   "pomodoro-break": "Pauză",
   "editCustomFieldPopup-title": "Editează câmpul",
   "next-page": "Pagina următoare",
-  "previous-page": "Pagina anterioară"
+  "previous-page": "Pagina anterioară",
+  "wip-limit-groups": "Grupuri de limită WIP",
+  "wip-limit-group-name-placeholder": "Nume grup (opțional)",
+  "wip-limit-group-add": "Adaugă grup de limită WIP",
+  "wip-limit-group-select-swimlane": "Selectează culoarul",
+  "wip-limit-group-apply-swimlane": "Aplică la culoar"
 }

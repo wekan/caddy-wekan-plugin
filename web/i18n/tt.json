@@ -2206,5 +2206,10 @@
   "pomodoro-break": "Тәнәфес",
   "editCustomFieldPopup-title": "Кырны үзгәртү",
   "next-page": "Киләсе бит",
-  "previous-page": "Алдагы бит"
+  "previous-page": "Алдагы бит",
+  "wip-limit-groups": "Башкарылучы эш күләмен чикләү төркемнәре",
+  "wip-limit-group-name-placeholder": "Төркем исеме (мәҗбүри түгел)",
+  "wip-limit-group-add": "Башкарылучы эш күләмен чикләү төркемен өстәү",
+  "wip-limit-group-select-swimlane": "Юлакны сайлау",
+  "wip-limit-group-apply-swimlane": "Юлакка куллану"
 }

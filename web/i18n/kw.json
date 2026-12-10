@@ -2206,5 +2206,10 @@
   "pomodoro-break": "Ambos",
   "editCustomFieldPopup-title": "Chanjya maes",
   "next-page": "Folen nessa",
-  "previous-page": "Folen kyns"
+  "previous-page": "Folen kyns",
+  "wip-limit-groups": "Ena fin WIP (Rol)",
+  "wip-limit-group-name-placeholder": "Hanow (dewisyadow)",
+  "wip-limit-group-add": "Keworra Ena fin WIP",
+  "wip-limit-group-select-swimlane": "Dewis estyllen Hyns",
+  "wip-limit-group-apply-swimlane": "Gorra yn ober Hyns"
 }

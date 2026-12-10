@@ -2206,5 +2206,10 @@
   "pomodoro-break": "Fea",
   "editCustomFieldPopup-title": "Reaghey magher",
   "next-page": "Duillag er-gerrey",
-  "previous-page": "Duillag roish"
+  "previous-page": "Duillag roish",
+  "wip-limit-groups": "Cur eallagh WIP er (Rolley)",
+  "wip-limit-group-name-placeholder": "Ennym (reihyssagh)",
+  "wip-limit-group-add": "Cur rish Cur eallagh WIP er",
+  "wip-limit-group-select-swimlane": "Reih boayrd Cassan",
+  "wip-limit-group-apply-swimlane": "Cur rish Cassan"
 }

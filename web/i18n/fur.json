@@ -2206,5 +2206,10 @@
   "pomodoro-break": "Pause",
   "editCustomFieldPopup-title": "Modifiche campo",
   "next-page": "Pagjine sucessive",
-  "previous-page": "Pagjine precedente"
+  "previous-page": "Pagjine precedente",
+  "wip-limit-groups": "Attiva limite Work In Progress (Liste)",
+  "wip-limit-group-name-placeholder": "Non (opzionâl)",
+  "wip-limit-group-add": "Zonte Attiva limite Work In Progress",
+  "wip-limit-group-select-swimlane": "Selezione taule Corsie",
+  "wip-limit-group-apply-swimlane": "Applica Corsie"
 }

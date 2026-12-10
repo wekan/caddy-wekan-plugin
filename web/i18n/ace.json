@@ -2206,5 +2206,10 @@
   "pomodoro-break": "Reuhat",
   "editCustomFieldPopup-title": "Ubah Ruang",
   "next-page": "On Lheuh Nyoe",
-  "previous-page": "On Sigohlom"
+  "previous-page": "On Sigohlom",
+  "wip-limit-groups": "Grup Bataih WIP",
+  "wip-limit-group-name-placeholder": "Nan grup (hana wajéb)",
+  "wip-limit-group-add": "Tamah grup bataih WIP",
+  "wip-limit-group-select-swimlane": "Pileh swimlane",
+  "wip-limit-group-apply-swimlane": "Ngui keu swimlane"
 }

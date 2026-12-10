@@ -9,6 +9,24 @@ import (
 	"go.mongodb.org/mongo-driver/v2/bson"
 )
 
+type wipLimitGroup struct {
+	ID      string   `bson:"_id"`
+	Name    string   `bson:"name"`
+	Limit   float64  `bson:"limit"`
+	ListIDs []string `bson:"listIds"`
+	Enabled *bool    `bson:"enabled"`
+}
+
+func (g wipLimitGroup) Includes(id string) bool {
+	for _, listID := range g.ListIDs {
+		if listID == id {
+			return true
+		}
+	}
+	return false
+}
+func (g wipLimitGroup) Disabled() bool { return g.Enabled != nil && !*g.Enabled }
+
 func (s *Server) methodWipLimitGroup(action string) methodFunc {
 	return func(r *http.Request, u *User, args []json.RawMessage) (any, error) {
 		invalid := &methodError{"match-error", "Invalid WIP limit group arguments"}

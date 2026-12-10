@@ -2206,5 +2206,10 @@
   "pomodoro-break": "Okioki",
   "editCustomFieldPopup-title": "Whakatika Āpure",
   "next-page": "Whārangi Panuku",
-  "previous-page": "Whārangi o Mua"
+  "previous-page": "Whārangi o Mua",
+  "wip-limit-groups": "Whakahohe Tepe WIP (Rārangi)",
+  "wip-limit-group-name-placeholder": "Ingoa (kōwhiringa)",
+  "wip-limit-group-add": "Tāpiri Whakahohe Tepe WIP",
+  "wip-limit-group-select-swimlane": "Tīpako Ara",
+  "wip-limit-group-apply-swimlane": "Hoatu Ara"
 }

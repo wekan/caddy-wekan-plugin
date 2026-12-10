@@ -2206,5 +2206,10 @@
   "pomodoro-break": "विश्रांती",
   "editCustomFieldPopup-title": "क्षेत्र संपादित करा",
   "next-page": "पुढील पृष्ठ",
-  "previous-page": "मागील पृष्ठ"
+  "previous-page": "मागील पृष्ठ",
+  "wip-limit-groups": "WIP मर्यादा गट",
+  "wip-limit-group-name-placeholder": "गटाचे नाव (ऐच्छिक)",
+  "wip-limit-group-add": "WIP मर्यादा गट जोडा",
+  "wip-limit-group-select-swimlane": "निवडा मार्गिका",
+  "wip-limit-group-apply-swimlane": "लागू करा मार्गिका"
 }

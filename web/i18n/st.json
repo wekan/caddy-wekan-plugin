@@ -2206,5 +2206,10 @@
   "pomodoro-break": "Phomolo",
   "editCustomFieldPopup-title": "Hlophisa sebaka",
   "next-page": "Leqephe le latelang",
-  "previous-page": "Leqephe le fetileng"
+  "previous-page": "Leqephe le fetileng",
+  "wip-limit-groups": "Dihlopha tsa moedi wa WIP",
+  "wip-limit-group-name-placeholder": "Lebitso la sehlopha (boikhethelo)",
+  "wip-limit-group-add": "Eketsa sehlopha sa moedi wa WIP",
+  "wip-limit-group-select-swimlane": "Kgetha tsela",
+  "wip-limit-group-apply-swimlane": "Sebedisa tseleng"
 }

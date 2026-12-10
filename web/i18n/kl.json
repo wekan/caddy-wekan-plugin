@@ -2206,5 +2206,10 @@
   "pomodoro-break": "Innaallat",
   "editCustomFieldPopup-title": "Immikkoortoq allanngortiguk",
   "next-page": "Qupperneq tulleq",
-  "previous-page": "Qupperneq siulleq"
+  "previous-page": "Qupperneq siulleq",
+  "wip-limit-groups": "WIP-ip killissaa atulersiguk (Allattorsimaffik)",
+  "wip-limit-group-name-placeholder": "Ateq (piumasaqaataanngitsoq)",
+  "wip-limit-group-add": "Ilanngussuk WIP-ip killissaa atulersiguk",
+  "wip-limit-group-select-swimlane": "toqqaruk Aqqut",
+  "wip-limit-group-apply-swimlane": "Atoruk Aqqut"
 }

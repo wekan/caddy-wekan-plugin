@@ -2206,5 +2206,10 @@
   "pomodoro-break": "Samarayaña",
   "editCustomFieldPopup-title": "askichaña Field",
   "next-page": "jutiri Page",
-  "previous-page": "nayrïri Page"
+  "previous-page": "nayrïri Page",
+  "wip-limit-groups": "naktayaña WIP Limit (Sutinaka)",
+  "wip-limit-group-name-placeholder": "Suti (ajlliñataki)",
+  "wip-limit-group-add": "Yapaña naktayaña WIP Limit",
+  "wip-limit-group-select-swimlane": "ajlliña pirqa Thakhi",
+  "wip-limit-group-apply-swimlane": "Aymar aruna: Apply Thakhi"
 }

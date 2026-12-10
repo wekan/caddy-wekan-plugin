@@ -2206,5 +2206,10 @@
   "pomodoro-break": "Paŭzo",
   "editCustomFieldPopup-title": "Redakti kampon",
   "next-page": "Sekva paĝo",
-  "previous-page": "Antaŭa paĝo"
+  "previous-page": "Antaŭa paĝo",
+  "wip-limit-groups": "WIP-limaj grupoj",
+  "wip-limit-group-name-placeholder": "Grupa nomo (malnepra)",
+  "wip-limit-group-add": "Aldoni WIP-liman grupon",
+  "wip-limit-group-select-swimlane": "Elekti naĝlinion",
+  "wip-limit-group-apply-swimlane": "Apliki al naĝlinio"
 }

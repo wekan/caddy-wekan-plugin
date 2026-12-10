@@ -2206,5 +2206,10 @@
   "pomodoro-break": "ವಿರಾಮ",
   "editCustomFieldPopup-title": "ಕ್ಷೇತ್ರ ಸಂಪಾದಿಸಿ",
   "next-page": "ಮುಂದಿನ ಪುಟ",
-  "previous-page": "ಹಿಂದಿನ ಪುಟ"
+  "previous-page": "ಹಿಂದಿನ ಪುಟ",
+  "wip-limit-groups": "WIP ಮಿತಿ ಗುಂಪುಗಳು",
+  "wip-limit-group-name-placeholder": "ಗುಂಪಿನ ಹೆಸರು (ಐಚ್ಛಿಕ)",
+  "wip-limit-group-add": "WIP ಮಿತಿ ಗುಂಪು ಸೇರಿಸಿ",
+  "wip-limit-group-select-swimlane": "ಆಯ್ಕೆಮಾಡಿ ಪಥ",
+  "wip-limit-group-apply-swimlane": "ಅನ್ವಯಿಸಿ ಪಥ"
 }

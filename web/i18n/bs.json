@@ -2206,5 +2206,10 @@
   "pomodoro-break": "Pauza",
   "editCustomFieldPopup-title": "Uredi polje",
   "next-page": "Sljedeća stranica",
-  "previous-page": "Prethodna stranica"
+  "previous-page": "Prethodna stranica",
+  "wip-limit-groups": "Grupe WIP ograničenja",
+  "wip-limit-group-name-placeholder": "Naziv grupe (opciono)",
+  "wip-limit-group-add": "Dodaj grupu WIP ograničenja",
+  "wip-limit-group-select-swimlane": "Odaberite traku",
+  "wip-limit-group-apply-swimlane": "Primjeni Traka"
 }

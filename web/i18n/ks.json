@@ -2206,5 +2206,10 @@
   "pomodoro-break": "وقفہ",
   "editCustomFieldPopup-title": "خانہٕ بدلٲویو",
   "next-page": "اگلہٕ صفحہٕ",
-  "previous-page": "پچھلہٕ صفحہٕ"
+  "previous-page": "پچھلہٕ صفحہٕ",
+  "wip-limit-groups": "WIP حد فعال کریو (فہرست)",
+  "wip-limit-group-name-placeholder": "ناو (اختیاری)",
+  "wip-limit-group-add": "شامل کریو WIP حد فعال کریو",
+  "wip-limit-group-select-swimlane": "ژٲریو وَتھ",
+  "wip-limit-group-apply-swimlane": "لاگو کریو وَتھ"
 }

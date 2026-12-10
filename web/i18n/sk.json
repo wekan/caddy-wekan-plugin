@@ -2206,5 +2206,10 @@
   "pomodoro-break": "Prestávka",
   "editCustomFieldPopup-title": "Upraviť pole",
   "next-page": "Ďalšia strana",
-  "previous-page": "Predchádzajúca strana"
+  "previous-page": "Predchádzajúca strana",
+  "wip-limit-groups": "Skupiny limitu WIP",
+  "wip-limit-group-name-placeholder": "Názov skupiny (voliteľné)",
+  "wip-limit-group-add": "Pridať skupinu limitu WIP",
+  "wip-limit-group-select-swimlane": "Zvoliť nástenku Dráha",
+  "wip-limit-group-apply-swimlane": "Použiť Dráha"
 }

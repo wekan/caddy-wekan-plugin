@@ -2206,5 +2206,10 @@
   "pomodoro-break": "Zororo",
   "editCustomFieldPopup-title": "gadzirisa ndima",
   "next-page": "inotevera peji",
-  "previous-page": "yapfuura peji"
+  "previous-page": "yapfuura peji",
+  "wip-limit-groups": "Mapoka emuganhu webasa riri kuitwa (WIP)",
+  "wip-limit-group-name-placeholder": "Zita (kusarudza)",
+  "wip-limit-group-add": "Wedzera boka remuganhu webasa riri kuitwa (WIP)",
+  "wip-limit-group-select-swimlane": "sarudza bhodhi Mugwagwa",
+  "wip-limit-group-apply-swimlane": "Shandisa pamutsetse wekuronga mabasa"
 }

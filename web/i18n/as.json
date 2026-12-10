@@ -2206,5 +2206,10 @@
   "pomodoro-break": "বিৰতি",
   "editCustomFieldPopup-title": "ক্ষেত্ৰ সম্পাদনা কৰক",
   "next-page": "পৰৱৰ্তী পৃষ্ঠা",
-  "previous-page": "পূৰ্বৱৰ্তী পৃষ্ঠা"
+  "previous-page": "পূৰ্বৱৰ্তী পৃষ্ঠা",
+  "wip-limit-groups": "WIP সীমা সক্ষম কৰক (তালিকা)",
+  "wip-limit-group-name-placeholder": "নাম (ঐচ্ছিক)",
+  "wip-limit-group-add": "যোগ কৰক WIP সীমা সক্ষম কৰক",
+  "wip-limit-group-select-swimlane": "ব'ৰ্ড বাছক পথ",
+  "wip-limit-group-apply-swimlane": "প্ৰয়োগ কৰক পথ"
 }

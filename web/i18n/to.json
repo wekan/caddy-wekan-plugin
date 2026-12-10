@@ -2206,5 +2206,10 @@
   "pomodoro-break": "Malolo",
   "editCustomFieldPopup-title": "Fakatonutonu ʻa e konga",
   "next-page": "Peesi Hoko",
-  "previous-page": "Peesi Kimuʻa"
+  "previous-page": "Peesi Kimuʻa",
+  "wip-limit-groups": "Ngaahi kulupu ngataʻanga WIP",
+  "wip-limit-group-name-placeholder": "Hingoa (fili pē)",
+  "wip-limit-group-add": "Tānaki Faka-Tonga: Enable WIP Limit",
+  "wip-limit-group-select-swimlane": "Fili ha hala",
+  "wip-limit-group-apply-swimlane": "Fakahoko ki he hala"
 }

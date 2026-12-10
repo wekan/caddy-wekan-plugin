@@ -2206,5 +2206,10 @@
   "pomodoro-break": "ዕረፍቲ",
   "editCustomFieldPopup-title": "ዓውዲ ኣርም",
   "next-page": "ዝቕጽል ገጽ",
-  "previous-page": "ዝሓለፈ ገጽ"
+  "previous-page": "ዝሓለፈ ገጽ",
+  "wip-limit-groups": "ደረት WIP ኣኽእል (ዝርዝር)",
+  "wip-limit-group-name-placeholder": "ስም (ኣማራጺ)",
+  "wip-limit-group-add": "ወስኽ ደረት WIP ኣኽእል",
+  "wip-limit-group-select-swimlane": "ምረጽ መስመር",
+  "wip-limit-group-apply-swimlane": "ተግብር መስመር"
 }

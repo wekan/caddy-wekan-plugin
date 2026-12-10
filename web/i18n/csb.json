@@ -2206,5 +2206,10 @@
   "pomodoro-break": "Paùza",
   "editCustomFieldPopup-title": "Edytùjë pòle",
   "next-page": "Nôslédnô strona",
-  "previous-page": "Pòprzédnô strona"
+  "previous-page": "Pòprzédnô strona",
+  "wip-limit-groups": "Włącz limit kôrtòw na liście (Lësta)",
+  "wip-limit-group-name-placeholder": "Miono (òpcjonalné)",
+  "wip-limit-group-add": "Dodac Włącz limit kôrtòw na liście",
+  "wip-limit-group-select-swimlane": "Wëbierzë stegnã",
+  "wip-limit-group-apply-swimlane": "Zastosëjë do stegnë"
 }

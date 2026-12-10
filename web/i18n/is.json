@@ -2206,5 +2206,10 @@
   "pomodoro-break": "Hlé",
   "editCustomFieldPopup-title": "Breyta reit",
   "next-page": "Næsta síða",
-  "previous-page": "Fyrri síða"
+  "previous-page": "Fyrri síða",
+  "wip-limit-groups": "WIP-markahópar",
+  "wip-limit-group-name-placeholder": "Nafn hóps (valfrjálst)",
+  "wip-limit-group-add": "Bæta við WIP-markahópi",
+  "wip-limit-group-select-swimlane": "Velja töflu Sundbraut",
+  "wip-limit-group-apply-swimlane": "Virkja Sundbraut"
 }

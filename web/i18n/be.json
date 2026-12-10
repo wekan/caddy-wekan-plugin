@@ -2206,5 +2206,10 @@
   "pomodoro-break": "Перапынак",
   "editCustomFieldPopup-title": "Рэдагаваць поле",
   "next-page": "Наступная старонка",
-  "previous-page": "Папярэдняя старонка"
+  "previous-page": "Папярэдняя старонка",
+  "wip-limit-groups": "Групы ліміту WIP",
+  "wip-limit-group-name-placeholder": "Назва групы (неабавязкова)",
+  "wip-limit-group-add": "Дадаць групу ліміту WIP",
+  "wip-limit-group-select-swimlane": "Выберыце дошку Дарожка",
+  "wip-limit-group-apply-swimlane": "Ужыць Дарожка"
 }

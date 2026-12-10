@@ -2206,5 +2206,10 @@
   "pomodoro-break": "Ikhefu",
   "editCustomFieldPopup-title": "Hlela Ummandla",
   "next-page": "Iphepha Elilandelayo",
-  "previous-page": "Iphepha Elingaphambili"
+  "previous-page": "Iphepha Elingaphambili",
+  "wip-limit-groups": "Amaqela Omda we-WIP",
+  "wip-limit-group-name-placeholder": "Igama leqela (ngokukhetha)",
+  "wip-limit-group-add": "Yongeza iqela lomda we-WIP",
+  "wip-limit-group-select-swimlane": "Khetha iBhodi Ukuqubha",
+  "wip-limit-group-apply-swimlane": "Faka isicelo Ukuqubha"
 }

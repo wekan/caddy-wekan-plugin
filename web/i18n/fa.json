@@ -2206,5 +2206,10 @@
   "pomodoro-break": "استراحت",
   "editCustomFieldPopup-title": "ویرایش فیلد",
   "next-page": "صفحه بعد",
-  "previous-page": "صفحه قبلی"
+  "previous-page": "صفحه قبلی",
+  "wip-limit-groups": "گروه‌های محدودیت کار در جریان",
+  "wip-limit-group-name-placeholder": "نام گروه (اختیاری)",
+  "wip-limit-group-add": "افزودن گروه محدودیت",
+  "wip-limit-group-select-swimlane": "انتخاب مسیر",
+  "wip-limit-group-apply-swimlane": "اعمال مسیر"
 }

@@ -2206,5 +2206,10 @@
   "pomodoro-break": "Танаффус",
   "editCustomFieldPopup-title": "Таҳрири майдон",
   "next-page": "Саҳифаи навбатӣ",
-  "previous-page": "Саҳифаи пешина"
+  "previous-page": "Саҳифаи пешина",
+  "wip-limit-groups": "Фаъол кардани ҳадди WIP (Рӯйхат)",
+  "wip-limit-group-name-placeholder": "Ном (ихтиёрӣ)",
+  "wip-limit-group-add": "Илова кардан Фаъол кардани ҳадди WIP",
+  "wip-limit-group-select-swimlane": "Интихоби тахта Хат",
+  "wip-limit-group-apply-swimlane": "Татбиқ кардан Хат"
 }

@@ -2206,5 +2206,10 @@
   "pomodoro-break": "استراحة",
   "editCustomFieldPopup-title": "عدّل الحقل",
   "next-page": "الصفحة اللاحقة",
-  "previous-page": "الصفحة السابقة"
+  "previous-page": "الصفحة السابقة",
+  "wip-limit-groups": "مجموعات الحدّ ديال الخدمة الجارية (WIP)",
+  "wip-limit-group-name-placeholder": "اسم (اختياري)",
+  "wip-limit-group-add": "أضف تفعيل حد العمل الجاري (WIP)",
+  "wip-limit-group-select-swimlane": "ختار مسار",
+  "wip-limit-group-apply-swimlane": "طبّق على المسار"
 }

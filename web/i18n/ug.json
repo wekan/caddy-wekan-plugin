@@ -2206,5 +2206,10 @@
   "pomodoro-break": "دەم ئېلىش",
   "editCustomFieldPopup-title": "مەيداننى تەھرىرلەش",
   "next-page": "كېيىنكى بەت",
-  "previous-page": "ئالدىنقى بەت"
+  "previous-page": "ئالدىنقى بەت",
+  "wip-limit-groups": "WIP چەكلىمىسىنى قوزغىتىڭ (تىزىملىك)",
+  "wip-limit-group-name-placeholder": "ئىسمى (ئىختىيارىي)",
+  "wip-limit-group-add": "قوش WIP چەكلىمىسىنى قوزغىتىڭ",
+  "wip-limit-group-select-swimlane": "ينى تاللاڭ يول",
+  "wip-limit-group-apply-swimlane": "ئىلتىماس قىلىڭ يول"
 }

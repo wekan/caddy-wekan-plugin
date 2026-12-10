@@ -2206,5 +2206,10 @@
   "pomodoro-break": "Paus",
   "editCustomFieldPopup-title": "Redigera fält",
   "next-page": "Nästa sida",
-  "previous-page": "Föregående sida"
+  "previous-page": "Föregående sida",
+  "wip-limit-groups": "WIP-gränsgrupper",
+  "wip-limit-group-name-placeholder": "Gruppnamn (valfritt)",
+  "wip-limit-group-add": "Lägg till WIP-gränsgrupp",
+  "wip-limit-group-select-swimlane": "Välj tavla Simbana",
+  "wip-limit-group-apply-swimlane": "Tillämpa Simbana"
 }

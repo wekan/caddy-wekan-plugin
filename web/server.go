@@ -1092,6 +1092,11 @@ func (s *Server) boardPage(w http.ResponseWriter, r *http.Request, u *User) {
 	}
 	data["BoardDateFormats"] = boardFormats
 	data["IsBoardAdmin"] = b.AdminOf(u.ID)
+	if b.AdminOf(u.ID) {
+		groups := append([]wipLimitGroup(nil), b.WipLimitGroups...)
+		data["WipGroups"] = append(groups, wipLimitGroup{Limit: 1})
+	}
+
 	data["ShowBoardWebhooks"] = b.AdminOf(u.ID) && !s.webhooksOff(r.Context())
 	data["CardSettings"] = s.cardSettingsPanes(r.Context(), b, u, lang)
 	data["CardSettingsSplit"] = cardSettingsSplitOf(u)

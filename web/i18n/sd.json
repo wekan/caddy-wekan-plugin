@@ -2206,5 +2206,10 @@
   "pomodoro-break": "وقفو",
   "editCustomFieldPopup-title": "خانو سنواريو",
   "next-page": "اڳيون صفحو",
-  "previous-page": "پويون صفحو"
+  "previous-page": "پويون صفحو",
+  "wip-limit-groups": "جاري ڪم (WIP) جي حد جا گروپ",
+  "wip-limit-group-name-placeholder": "نالو (اختياري)",
+  "wip-limit-group-add": "جاري ڪم (WIP) جي حد جو گروپ شامل ڪريو",
+  "wip-limit-group-select-swimlane": "لڪير چونڊيو",
+  "wip-limit-group-apply-swimlane": "لڪير تي لاڳو ڪريو"
 }

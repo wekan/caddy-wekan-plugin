@@ -2206,5 +2206,10 @@
   "pomodoro-break": "Odmor",
   "editCustomFieldPopup-title": "Uredi polje",
   "next-page": "Naslednja stran",
-  "previous-page": "Prejšnja stran"
+  "previous-page": "Prejšnja stran",
+  "wip-limit-groups": "Skupine omejitev WIP",
+  "wip-limit-group-name-placeholder": "Ime skupine (neobvezno)",
+  "wip-limit-group-add": "Dodaj skupino omejitev WIP",
+  "wip-limit-group-select-swimlane": "Izberi plavalno stezo",
+  "wip-limit-group-apply-swimlane": "Uporabi za plavalno stezo"
 }

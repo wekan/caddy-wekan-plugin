@@ -2206,5 +2206,10 @@
   "pomodoro-break": "Fooyre",
   "editCustomFieldPopup-title": "Taƴto gallol",
   "next-page": "Hello aroowo",
-  "previous-page": "Hello ɓennuŋgo"
+  "previous-page": "Hello ɓennuŋgo",
+  "wip-limit-groups": "Hurmin keerol WIP (Doggol)",
+  "wip-limit-group-name-placeholder": "Innde (suɓaaɗum)",
+  "wip-limit-group-add": "Ɓeydu Hurmin keerol WIP",
+  "wip-limit-group-select-swimlane": "Suɓo alluwal Laawol",
+  "wip-limit-group-apply-swimlane": "Huuwtin Laawol"
 }

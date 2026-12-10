@@ -2206,5 +2206,10 @@
   "pomodoro-break": "Vakacegu",
   "editCustomFieldPopup-title": "Veisautaka na Vanua",
   "next-page": "Tabana Tarava",
-  "previous-page": "Tabana sa Oti"
+  "previous-page": "Tabana sa Oti",
+  "wip-limit-groups": "Vakatara na iYalayala WIP (Lisi)",
+  "wip-limit-group-name-placeholder": "Yaca (e sega ni dodonu)",
+  "wip-limit-group-add": "Kuria Vakatara na iYalayala WIP",
+  "wip-limit-group-select-swimlane": "Digitaka na Sala",
+  "wip-limit-group-apply-swimlane": "Vakayagataka Sala"
 }

@@ -2206,5 +2206,10 @@
   "pomodoro-break": "Mola",
   "editCustomFieldPopup-title": "Alanı düzenle",
   "next-page": "Sonraki sayfa",
-  "previous-page": "Önceki Sayfa"
+  "previous-page": "Önceki Sayfa",
+  "wip-limit-groups": "WIP Limit Grupları",
+  "wip-limit-group-name-placeholder": "Grup adı (isteğe bağlı)",
+  "wip-limit-group-add": "WIP limit grubu ekle",
+  "wip-limit-group-select-swimlane": "yu Seçin Kulvar",
+  "wip-limit-group-apply-swimlane": "Uygula Kulvar"
 }

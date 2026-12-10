@@ -2206,5 +2206,10 @@
   "pomodoro-break": "Waqfa",
   "editCustomFieldPopup-title": "Editja l-Qasam",
   "next-page": "Il-paġna li jmiss",
-  "previous-page": "Il-paġna ta’ qabel"
+  "previous-page": "Il-paġna ta’ qabel",
+  "wip-limit-groups": "Gruppi tal-Limitu WIP",
+  "wip-limit-group-name-placeholder": "Isem tal-grupp (mhux obbligatorju)",
+  "wip-limit-group-add": "Żid grupp tal-limitu WIP",
+  "wip-limit-group-select-swimlane": "Agħżel Korsija",
+  "wip-limit-group-apply-swimlane": "Applika għall-korsija"
 }

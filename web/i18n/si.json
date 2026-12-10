@@ -2206,5 +2206,10 @@
   "pomodoro-break": "විවේකය",
   "editCustomFieldPopup-title": "ක්ෂේත්‍රය සංස්කරණය කරන්න",
   "next-page": "ඊළඟ පිටුව",
-  "previous-page": "පෙර පිටුව"
+  "previous-page": "පෙර පිටුව",
+  "wip-limit-groups": "WIP සීමා කණ්ඩායම්",
+  "wip-limit-group-name-placeholder": "කණ්ඩායමේ නම (විකල්පයි)",
+  "wip-limit-group-add": "WIP සීමා කණ්ඩායමක් එක් කරන්න",
+  "wip-limit-group-select-swimlane": "තෝරන්න පථය",
+  "wip-limit-group-apply-swimlane": "යොදන්න පථය"
 }

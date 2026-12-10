@@ -2206,5 +2206,10 @@
   "pomodoro-break": "Paud",
   "editCustomFieldPopup-title": "Votükön feli",
   "next-page": "Pad sököl",
-  "previous-page": "Pad büik"
+  "previous-page": "Pad büik",
+  "wip-limit-groups": "Grups miedas WIP",
+  "wip-limit-group-name-placeholder": "Nem (no zesüdik)",
+  "wip-limit-group-add": "Läükön grupi miedas WIP",
+  "wip-limit-group-select-swimlane": "Välön dili horitätik",
+  "wip-limit-group-apply-swimlane": "Gebükön pro dil horitätik"
 }

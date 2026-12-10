@@ -2206,5 +2206,10 @@
   "pomodoro-break": "Steðgur",
   "editCustomFieldPopup-title": "Broyt øki",
   "next-page": "Næsta síða",
-  "previous-page": "Fyrra síða"
+  "previous-page": "Fyrra síða",
+  "wip-limit-groups": "Virkja WIP-mark (Listi)",
+  "wip-limit-group-name-placeholder": "Navn (valfrítt)",
+  "wip-limit-group-add": "Legg afturat Virkja WIP-mark",
+  "wip-limit-group-select-swimlane": "Vel talvu Bein",
+  "wip-limit-group-apply-swimlane": "Nýt Bein"
 }

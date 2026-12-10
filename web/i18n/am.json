@@ -2206,5 +2206,10 @@
   "pomodoro-break": "እረፍት",
   "editCustomFieldPopup-title": "መስክ አርትዕ",
   "next-page": "ቀጣይ ገጽ",
-  "previous-page": "ቀዳሚ ገጽ"
+  "previous-page": "ቀዳሚ ገጽ",
+  "wip-limit-groups": "የ WIP ገደብ ቡድኖች",
+  "wip-limit-group-name-placeholder": "የቡድን ስም (አማራጭ)",
+  "wip-limit-group-add": "የ WIP ገደብ ቡድን ጨምር",
+  "wip-limit-group-select-swimlane": "ይምረጡ መስመር",
+  "wip-limit-group-apply-swimlane": "ተግብር መስመር"
 }

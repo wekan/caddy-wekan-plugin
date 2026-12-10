@@ -292,6 +292,47 @@
   | {{template "_boardviews" .}}
   //- WeKan's boardAnnouncementPopup, for a board admin.
   if .IsBoardAdmin
+    if .IsBoardAdmin
+      template.js-pop-over-template(data-pop="wipLimitGroups", data-popup="wipLimitGroupsPopup", data-title="{{t $.L `wip-limit-groups`}}")
+        .header
+          span.header-title {{t $.L "wip-limit-groups"}}
+          a.close-btn.js-close-pop-over(href="#", aria-label="{{t $.L `close`}}") ×
+        .content.wip-limit-groups
+          each group in .WipGroups
+            form.js-wip-group-form(class="{{if .ID}}wip-limit-group{{else}}wip-limit-group-new{{end}}", data-board="{{$.Board.ID}}", data-group="{{.ID}}")
+              textarea(name="name", placeholder="{{t $.L `wip-limit-group-name-placeholder`}}") {{.Name}}
+              input(name="limit", type="number", min="1", step="any", required, value="{{.Limit}}", aria-label="{{t $.L `enable-wip-limit`}}")
+              | {{ $group := . }}
+              if .ID
+                label
+                  | {{t $.L "enable-wip-limit"}}
+                  select(name="enabled")
+                    if .Disabled
+                      option(value="true") {{t $.L "yes"}}
+                      option(value="false", selected) {{t $.L "no"}}
+                    else
+                      option(value="true", selected) {{t $.L "yes"}}
+                      option(value="false") {{t $.L "no"}}
+              each lane in $.Lanes
+                each list in .Lists
+                  label
+                    | {{if $group.Includes .ID}}
+                      input(type="checkbox", name="listIds", value="{{.ID}}", data-list-id="{{.ID}}", data-swimlane="{{.Lane}}", checked)
+                    | {{else}}
+                      input(type="checkbox", name="listIds", value="{{.ID}}", data-list-id="{{.ID}}", data-swimlane="{{.Lane}}")
+                    | {{end}}
+                    |  {{.Title}}
+              select.js-wip-limit-group-swimlane
+                option(value="") {{t $.L "wip-limit-group-select-swimlane"}}
+                each lane in $.Lanes
+                  option(value="{{.ID}}") {{.Title}}
+              button.js-wip-limit-group-apply-swimlane(type="button") {{t $.L "wip-limit-group-apply-swimlane"}}
+              if .ID
+                button.primary.js-wip-limit-group-save(type="submit") {{t $.L "apply"}}
+                button.js-wip-group-delete(type="button") {{t $.L "delete"}}
+              else
+                input.primary.js-wip-limit-group-new-save(type="submit", value="{{t $.L `wip-limit-group-add`}}")
+              p.js-wip-group-error(role="alert")
     template.js-pop-over-template(data-pop="board-announcement", data-popup="boardAnnouncementPopup", data-title="{{t $.L `board-announcement`}}")
       .header
         span.header-title {{t $.L "board-announcement"}}
@@ -353,6 +394,8 @@
               p.quiet#auto-archive-hint {{t $.L "auto-archive-hint"}}
               p.warning.js-auto-archive-error(role="alert", hidden) {{t $.L "server-error"}}
               button(type="submit") {{t $.L "save"}}
+          li
+            a.js-open-board-wip-limit-groups(href="#", data-pop="wipLimitGroups") {{t $.L "wip-limit-groups"}}
           li
             a.js-open-board-date-settings(href="#")
               i.fa.fa-calendar

@@ -2206,5 +2206,10 @@
   "pomodoro-break": "Kupuma",
   "editCustomFieldPopup-title": "Sinthani Malo",
   "next-page": "Tsamba lotsatira",
-  "previous-page": "Tsamba lapita"
+  "previous-page": "Tsamba lapita",
+  "wip-limit-groups": "Yatsani Malire a WIP (Mndandanda)",
+  "wip-limit-group-name-placeholder": "Dzina (mwakufuna)",
+  "wip-limit-group-add": "Onjezani Yatsani Malire a WIP",
+  "wip-limit-group-select-swimlane": "Sankhani bolodi Njira",
+  "wip-limit-group-apply-swimlane": "Gwiritsani ntchito Njira"
 }

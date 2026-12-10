@@ -2206,5 +2206,10 @@
   "pomodoro-break": "Nasasho",
   "editCustomFieldPopup-title": "Wax ka beddel Goobta",
   "next-page": "Bogga Xiga",
-  "previous-page": "Bogga Hore"
+  "previous-page": "Bogga Hore",
+  "wip-limit-groups": "Awood sii Xadka WIP (Liis)",
+  "wip-limit-group-name-placeholder": "Magac (ikhtiyaari)",
+  "wip-limit-group-add": "Ku dar Awood sii Xadka WIP",
+  "wip-limit-group-select-swimlane": "Dooro da Waddo",
+  "wip-limit-group-apply-swimlane": "Codso Waddo"
 }

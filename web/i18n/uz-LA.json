@@ -2206,5 +2206,10 @@
   "pomodoro-break": "Tanaffus",
   "editCustomFieldPopup-title": "Maydonni tahrirlash",
   "next-page": "Keyingi sahifa",
-  "previous-page": "Oldingi sahifa"
+  "previous-page": "Oldingi sahifa",
+  "wip-limit-groups": "WIP chegarasini yoqing (Roʻyxat)",
+  "wip-limit-group-name-placeholder": "Ism (ixtiyoriy)",
+  "wip-limit-group-add": "Qo'shish WIP chegarasini yoqing",
+  "wip-limit-group-select-swimlane": "-ni tanlang Suzish chizig'i",
+  "wip-limit-group-apply-swimlane": "Murojaat qiling Suzish chizig'i"
 }
