@@ -5,6 +5,7 @@ import (
 	"net/url"
 	"strings"
 	"testing"
+	"time"
 
 	"go.mongodb.org/mongo-driver/v2/bson"
 )
@@ -83,8 +84,7 @@ func TestGlobalSearchMove(t *testing.T) {
 		t.Fatalf("the result should remain in the search with its new list, got HTTP %d", res.StatusCode)
 	}
 	reader := w.seedUser(t, "rob", "pw")
-	if _, err := w.db.Collection("boards").UpdateOne(t.Context(), bson.M{"_id": board.ID}, bson.M{"$push": bson.M{"members": bson.M{"userId": reader.ID, "isActive": true, "isReadOnly": true},
-	}}); err != nil {
+	if _, err := w.db.Collection("boards").UpdateOne(t.Context(), bson.M{"_id": board.ID}, bson.M{"$push": bson.M{"members": bson.M{"userId": reader.ID, "isActive": true, "isReadOnly": true}}}); err != nil {
 		t.Fatal(err)
 	}
 	readOnly := w.client(t)
@@ -92,5 +92,24 @@ func TestGlobalSearchMove(t *testing.T) {
 	res, html = get(t, readOnly, search)
 	if res.StatusCode != 200 || !strings.Contains(html, "result-card-wrapper") || strings.Contains(html, "js-search-move-card") {
 		t.Fatalf("a read-only member should see the card without a list selector, got HTTP %d", res.StatusCode)
+	}
+}
+
+func TestGlobalSearchQueryGroups(t *testing.T) {
+	now := time.Date(2026, 12, 10, 12, 0, 0, 0, time.UTC)
+	query := parseGlobalSearch(`note tituluschartae:"Alpha [card]" title:Beta debitum:praeteritum`+"\u2003creatum:week", "la", now)
+	if query.text != "note" || len(query.filters) != 3 {
+		t.Fatalf("plain text and three operator groups expected, got %#v", query)
+	}
+	or := query.filters[0].(bson.M)["$or"].(bson.A)
+	if len(or) != 2 || or[0].(bson.M)["title"] != (bson.Regex{Pattern: `Alpha \[card\]`, Options: "i"}) {
+		t.Fatalf("title aliases should share one group and escape punctuation, got %#v", or)
+	}
+	if due := query.filters[1].(bson.M)["dueAt"].(bson.M)["$lt"]; due != now {
+		t.Fatalf("overdue cutoff must be now, got %v", due)
+	}
+	weekEnd := time.Date(2026, 12, 14, 0, 0, 0, 0, time.UTC)
+	if created := query.filters[2].(bson.M)["createdAt"].(bson.M)["$lt"]; created != weekEnd {
+		t.Fatalf("week cutoff must be Monday at midnight, got %v", created)
 	}
 }

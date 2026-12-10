@@ -50,12 +50,15 @@ func (fr *fieldReader) searchMatches(text string) bson.A {
 }
 
 func (s *Server) searchCardsSelector(ctx context.Context, b *Board, u *User, text string) bson.M {
-	alternatives := s.boardTextMatches(ctx, b.ID, text)
-	if u != nil {
-		reader := s.fieldReaderFor(ctx, b, u)
-		alternatives = append(alternatives, reader.searchMatches(text)...)
+	selector := bson.M{"boardId": eq(b.ID), "archived": false, "deletedAt": nil}
+	if text != "" {
+		alternatives := s.boardTextMatches(ctx, b.ID, text)
+		if u != nil {
+			reader := s.fieldReaderFor(ctx, b, u)
+			alternatives = append(alternatives, reader.searchMatches(text)...)
+		}
+		selector["$or"] = alternatives
 	}
-	selector := bson.M{"boardId": eq(b.ID), "archived": false, "deletedAt": nil, "$or": alternatives}
 	if u != nil && !u.IsAdmin && assignedOnlyOn(b, u) {
 		selector["assignees"] = eq(u.ID)
 	}

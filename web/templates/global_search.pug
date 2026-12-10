@@ -4,6 +4,11 @@ section.global-search-page
     label.sr-only(for="global-search-input") {{t $.L "globalSearch-title"}}
     input#global-search-input.global-search-query-input(type="search", name="q", value="{{.Query}}")
     button(type="submit") {{t $.L "search"}}
+  details.global-search-instructions
+    summary {{t $.L "globalSearch-instructions-heading"}}
+    ul
+      each instruction in .Instructions
+        li {{viewer .}}
   if .Results
     .global-search-results-list-wrapper
       each card in .Results
@@ -27,7 +32,7 @@ section.global-search-page
                       option(value="{{.ID}}", selected) {{.Title}}
                     else
                       option(value="{{.ID}}") {{.Title}}
-              button(type="submit") {{t $.L "move"}}
+              button(type="submit") {{t $.L "moveCardPopup-title"}}
   else
     .global-search-help
       if .Query

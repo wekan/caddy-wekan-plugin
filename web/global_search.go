@@ -4,6 +4,8 @@ import (
 	"net/http"
 	"net/url"
 	"strconv"
+	"strings"
+	"time"
 
 	"go.mongodb.org/mongo-driver/v2/bson"
 	"go.mongodb.org/mongo-driver/v2/mongo/options"
@@ -19,6 +21,8 @@ func (s *Server) globalSearch(w http.ResponseWriter, r *http.Request, u *User) {
 	const pageSize = 50
 	ctx := r.Context()
 	term := boardSearchText(r.URL.Query().Get("q"))
+	lang := languageOf(r, u).Tag
+	query := parseGlobalSearch(term, lang, time.Now())
 	page, _ := strconv.ParseInt(r.URL.Query().Get("page"), 10, 32)
 	page = max(1, page)
 	skip := (page - 1) * pageSize
@@ -30,7 +34,10 @@ func (s *Server) globalSearch(w http.ResponseWriter, r *http.Request, u *User) {
 			return
 		}
 		for _, board := range boards {
-			selector := s.searchCardsSelector(ctx, &board, u, term)
+			selector := s.searchCardsSelector(ctx, &board, u, query.text)
+			if len(query.filters) > 0 {
+				selector["$and"] = query.filters
+			}
 			cardsCollection := s.db.Collection("cards")
 			if skip > 0 {
 				count, err := cardsCollection.CountDocuments(ctx, selector)
@@ -81,6 +88,26 @@ func (s *Server) globalSearch(w http.ResponseWriter, r *http.Request, u *User) {
 	}
 	w.Header().Set("Cache-Control", "private, no-store")
 	s.render(w, r, "global_search", http.StatusOK, map[string]any{
-		"Title": tr(languageOf(r, u).Tag, "globalSearch-title"), "User": u, "Query": term, "Page": page, "Results": results, "Previous": previous, "Next": next,
+		"Title": tr(lang, "globalSearch-title"), "User": u, "Query": term, "Instructions": globalSearchInstructions(lang), "Page": page, "Results": results, "Previous": previous, "Next": next,
 	})
+}
+
+func globalSearchInstructions(lang string) []string {
+	var replacements []string
+	for _, op := range globalSearchOperators {
+		replacements = append(replacements, "__operator_"+op.name+"__", tr(lang, op.key))
+	}
+	for _, period := range globalSearchPeriods {
+		replacements = append(replacements, "__predicate_"+period.name+"__", tr(lang, period.key))
+	}
+	expand := strings.NewReplacer(replacements...)
+	instructions := []string{"`" + tr(lang, "operator-title") + `:"Alpha Card"` + "`"}
+	for _, key := range []string{
+		msg("globalSearch-instructions-operator-due"), msg("globalSearch-instructions-operator-created"),
+		msg("globalSearch-instructions-operator-modified"), msg("globalSearch-instructions-notes-3-2"),
+		msg("globalSearch-instructions-notes-4"), msg("globalSearch-instructions-notes-5"),
+	} {
+		instructions = append(instructions, expand.Replace(tr(lang, key)))
+	}
+	return instructions
 }
