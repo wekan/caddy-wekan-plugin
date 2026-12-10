@@ -2203,5 +2203,8 @@
   "flow-add-interruption": "Engetela Ku Phazamiseka",
   "pomodoro-start": "Sungula Pomodoro",
   "pomodoro-work": "Ntirho",
-  "pomodoro-break": "Wurhelo"
+  "pomodoro-break": "Wurhelo",
+  "editCustomFieldPopup-title": "hlela nsimu",
+  "next-page": "Tluka leri landzelaka",
+  "previous-page": "Tluka leri hundzeke"
 }

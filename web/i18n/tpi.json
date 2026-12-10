@@ -2203,5 +2203,8 @@
   "flow-add-interruption": "Adim Bagarap",
   "pomodoro-start": "Statim Pomodoro",
   "pomodoro-work": "Wok",
-  "pomodoro-break": "Malolo"
+  "pomodoro-break": "Malolo",
+  "editCustomFieldPopup-title": "Senisim fil",
+  "next-page": "Nekis Page",
+  "previous-page": "Bipo Page"
 }

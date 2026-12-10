@@ -2203,5 +2203,8 @@
   "flow-add-interruption": "Engeza Ukuphazanyiswa",
   "pomodoro-start": "Qala i-Pomodoro",
   "pomodoro-work": "Umsebenzi",
-  "pomodoro-break": "Ikhefu"
+  "pomodoro-break": "Ikhefu",
+  "editCustomFieldPopup-title": "Hlela Inkambu",
+  "next-page": "Ikhasi Elilandelayo",
+  "previous-page": "Ikhasi Elidlule"
 }

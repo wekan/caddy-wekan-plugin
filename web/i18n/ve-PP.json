@@ -2203,5 +2203,8 @@
   "flow-add-interruption": "Ližada katkeduz",
   "pomodoro-start": "Augota Pomodoro",
   "pomodoro-work": "Rad",
-  "pomodoro-break": "Awela"
+  "pomodoro-break": "Awela",
+  "editCustomFieldPopup-title": "Vajehta pöud",
+  "next-page": "uz' lehtpol'",
+  "previous-page": "enzne lehtpol'"
 }

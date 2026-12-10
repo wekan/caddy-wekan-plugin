@@ -2203,5 +2203,8 @@
   "flow-add-interruption": "Ajonté n’interuzion",
   "pomodoro-start": "Scumencé l Pomodoro",
   "pomodoro-work": "Lëur",
-  "pomodoro-break": "Pausa"
+  "pomodoro-break": "Pausa",
+  "editCustomFieldPopup-title": "Mudé l ciamp",
+  "next-page": "Pagina successiva",
+  "previous-page": "Plata dant"
 }

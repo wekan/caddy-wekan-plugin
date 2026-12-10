@@ -2203,5 +2203,8 @@
   "flow-add-interruption": "བར་ཆད་སྣོན།",
   "pomodoro-start": "པོ་མོ་དོ་རོ་འགོ་འཛུགས།",
   "pomodoro-work": "ལས་ཀ",
-  "pomodoro-break": "ངལ་གསོ"
+  "pomodoro-break": "ངལ་གསོ",
+  "editCustomFieldPopup-title": "ས་ཁོངས་རྩོམ་སྒྲིག",
+  "next-page": "ཤོག་ངོས་རྗེས་མ།",
+  "previous-page": "ཤོག་ངོས་སྔོན་མ།"
 }

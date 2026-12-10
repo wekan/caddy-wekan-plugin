@@ -2203,5 +2203,8 @@
   "flow-add-interruption": "Ychwanegu Ymyriad",
   "pomodoro-start": "Dechrau Pomodoro",
   "pomodoro-work": "Gwaith",
-  "pomodoro-break": "Egwyl"
+  "pomodoro-break": "Egwyl",
+  "editCustomFieldPopup-title": "Maes Golygu",
+  "next-page": "Tudalen Nesaf",
+  "previous-page": "Tudalen Flaenorol"
 }

@@ -2203,5 +2203,8 @@
   "flow-add-interruption": "Ongeraho Ihagarikwa",
   "pomodoro-start": "Tangira Pomodoro",
   "pomodoro-work": "Akazi",
-  "pomodoro-break": "Ikiruhuko"
+  "pomodoro-break": "Ikiruhuko",
+  "editCustomFieldPopup-title": "Hindura Umurima",
+  "next-page": "Paji ikurikira",
+  "previous-page": "Paji ibanza"
 }

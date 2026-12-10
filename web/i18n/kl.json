@@ -2203,5 +2203,8 @@
   "flow-add-interruption": "Aqqutissiaq Ilanngullugu",
   "pomodoro-start": "Pomodoro aallartipaa",
   "pomodoro-work": "Suliaq",
-  "pomodoro-break": "Innaallat"
+  "pomodoro-break": "Innaallat",
+  "editCustomFieldPopup-title": "Immikkoortoq allanngortiguk",
+  "next-page": "Qupperneq tulleq",
+  "previous-page": "Qupperneq siulleq"
 }

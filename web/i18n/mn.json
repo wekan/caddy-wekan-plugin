@@ -2203,5 +2203,8 @@
   "flow-add-interruption": "Тасалдал нэмэх",
   "pomodoro-start": "Помодороо эхлэх",
   "pomodoro-work": "Ажил",
-  "pomodoro-break": "Завсарлага"
+  "pomodoro-break": "Завсарлага",
+  "editCustomFieldPopup-title": "Талбарыг засварлах",
+  "next-page": "Дараагийн хуудас",
+  "previous-page": "Өмнөх хуудас"
 }

@@ -2203,5 +2203,8 @@
   "flow-add-interruption": "အနှောင့်အယှက် ထည့်ပါ",
   "pomodoro-start": "ပိုမိုဒိုရို စတင်ရန်",
   "pomodoro-work": "အလုပ်",
-  "pomodoro-break": "နားခြင်း"
+  "pomodoro-break": "နားခြင်း",
+  "editCustomFieldPopup-title": "အကွက် ပြင်ရန်",
+  "next-page": "နောက်စာမျက်နှာ",
+  "previous-page": "ယခင်စာမျက်နှာ"
 }

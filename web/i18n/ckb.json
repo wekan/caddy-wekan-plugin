@@ -2203,5 +2203,8 @@
   "flow-add-interruption": "کێشە زیادبکە",
   "pomodoro-start": "دەستپێکردنی پۆمۆدۆرۆ",
   "pomodoro-work": "کار",
-  "pomodoro-break": "پشوو"
+  "pomodoro-break": "پشوو",
+  "editCustomFieldPopup-title": "دەستکاری خانە",
+  "next-page": "پەڕەی داهاتوو",
+  "previous-page": "پەڕەی پێشوو"
 }

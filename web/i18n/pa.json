@@ -2203,5 +2203,8 @@
   "flow-add-interruption": "ਰੁਕਾਵਟ ਜੋੜੋ",
   "pomodoro-start": "ਪੋਮੋਡੋਰੋ ਸ਼ੁਰੂ ਕਰੋ",
   "pomodoro-work": "ਕੰਮ",
-  "pomodoro-break": "ਬਰੇਕ"
+  "pomodoro-break": "ਬਰੇਕ",
+  "editCustomFieldPopup-title": "ਖੇਤਰ ਦਾ ਸੰਪਾਦਨ ਕਰੋ",
+  "next-page": "ਅਗਲਾ ਪੰਨਾ",
+  "previous-page": "ਪਿਛਲਾ ਪੰਨਾ"
 }

@@ -2203,5 +2203,8 @@
   "flow-add-interruption": "Wedzera Kukanganisa",
   "pomodoro-start": "Tanga Pomodoro",
   "pomodoro-work": "Basa",
-  "pomodoro-break": "Zororo"
+  "pomodoro-break": "Zororo",
+  "editCustomFieldPopup-title": "gadzirisa ndima",
+  "next-page": "inotevera peji",
+  "previous-page": "yapfuura peji"
 }

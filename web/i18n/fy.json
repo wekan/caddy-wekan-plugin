@@ -2203,5 +2203,8 @@
   "flow-add-interruption": "Underbrekking tafoegje",
   "pomodoro-start": "Begjin Pomodoro",
   "pomodoro-work": "Wurk",
-  "pomodoro-break": "Skoft"
+  "pomodoro-break": "Skoft",
+  "editCustomFieldPopup-title": "Fjild bewurkje",
+  "next-page": "Folgjende Side",
+  "previous-page": "Foarige side"
 }

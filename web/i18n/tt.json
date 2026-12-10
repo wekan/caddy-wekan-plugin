@@ -2203,5 +2203,8 @@
   "flow-add-interruption": "Өзеклек өстәү",
   "pomodoro-start": "Помодороны башлау",
   "pomodoro-work": "Эш",
-  "pomodoro-break": "Тәнәфес"
+  "pomodoro-break": "Тәнәфес",
+  "editCustomFieldPopup-title": "Кырны үзгәртү",
+  "next-page": "Киләсе бит",
+  "previous-page": "Алдагы бит"
 }

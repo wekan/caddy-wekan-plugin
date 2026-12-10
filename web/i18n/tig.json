@@ -2203,5 +2203,8 @@
   "flow-add-interruption": "መስተጓጕሊ ወስኽ",
   "pomodoro-start": "ፖሞዶሮ አንብት",
   "pomodoro-work": "ሽቄ",
-  "pomodoro-break": "ዕርፍቲ"
+  "pomodoro-break": "ዕርፍቲ",
+  "editCustomFieldPopup-title": "ሜዳ አስነ",
+  "next-page": "ገጽ ላትተለ",
+  "previous-page": "ቀዳሚት ገጽ"
 }

@@ -2203,5 +2203,8 @@
   "flow-add-interruption": "Үзгүлтүк кошуу",
   "pomodoro-start": "Помодорону баштоо",
   "pomodoro-work": "Иш",
-  "pomodoro-break": "Тыныгуу"
+  "pomodoro-break": "Тыныгуу",
+  "editCustomFieldPopup-title": "Талааны өзгөртүү",
+  "next-page": "Кийинки барак",
+  "previous-page": "Мурунку барак"
 }

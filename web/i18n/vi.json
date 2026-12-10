@@ -2203,5 +2203,8 @@
   "flow-add-interruption": "Thêm Gián đoạn",
   "pomodoro-start": "Bắt đầu Pomodoro",
   "pomodoro-work": "Làm việc",
-  "pomodoro-break": "Nghỉ"
+  "pomodoro-break": "Nghỉ",
+  "editCustomFieldPopup-title": "Sửa Trường",
+  "next-page": "Trang tiếp theo",
+  "previous-page": "Trang trước"
 }

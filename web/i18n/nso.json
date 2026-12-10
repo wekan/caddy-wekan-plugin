@@ -2203,5 +2203,8 @@
   "flow-add-interruption": "Oketsa Kgakgabjo",
   "pomodoro-start": "Thoma Pomodoro",
   "pomodoro-work": "Mošomo",
-  "pomodoro-break": "Khutšo"
+  "pomodoro-break": "Khutšo",
+  "editCustomFieldPopup-title": "Rulaganya lefelo",
+  "next-page": "Letlakala le le Latelago",
+  "previous-page": "Letlakala le le Fetilego"
 }

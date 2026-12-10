@@ -2203,5 +2203,8 @@
   "flow-add-interruption": "Adavgã Ntreruptsii",
   "pomodoro-start": "Ancepe Pomodoro",
   "pomodoro-work": "Lucru",
-  "pomodoro-break": "Pauzã"
+  "pomodoro-break": "Pauzã",
+  "editCustomFieldPopup-title": "Editeadzã cãmpul",
+  "next-page": "Pagina tsi yini",
+  "previous-page": "Pagina di dininti"
 }

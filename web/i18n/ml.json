@@ -2203,5 +2203,8 @@
   "flow-add-interruption": "തടസ്സം ചേർക്കുക",
   "pomodoro-start": "പൊമോഡോറോ ആരംഭിക്കുക",
   "pomodoro-work": "ജോലി",
-  "pomodoro-break": "ഇടവേള"
+  "pomodoro-break": "ഇടവേള",
+  "editCustomFieldPopup-title": "ഫീൽഡ് തിരുത്തുക",
+  "next-page": "അടുത്ത പേജ്",
+  "previous-page": "മുമ്പത്തെ പേജ്"
 }

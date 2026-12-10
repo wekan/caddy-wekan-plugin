@@ -2203,5 +2203,8 @@
   "flow-add-interruption": "中断を追加",
   "pomodoro-start": "ポモドーロを開始",
   "pomodoro-work": "作業",
-  "pomodoro-break": "休憩"
+  "pomodoro-break": "休憩",
+  "editCustomFieldPopup-title": "フィールドを編集",
+  "next-page": "次のページ",
+  "previous-page": "前のページ"
 }

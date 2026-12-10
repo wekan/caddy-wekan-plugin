@@ -2203,5 +2203,8 @@
   "flow-add-interruption": "បន្ថែមការរំខាន",
   "pomodoro-start": "ចាប់ផ្ដើមប៉ូម៉ូដូរ៉ូ",
   "pomodoro-work": "ការងារ",
-  "pomodoro-break": "សម្រាក"
+  "pomodoro-break": "សម្រាក",
+  "editCustomFieldPopup-title": "កែសម្រួលវាល",
+  "next-page": "ទំព័របន្ទាប់",
+  "previous-page": "ទំព័រមុន។"
 }

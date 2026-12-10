@@ -2203,5 +2203,8 @@
   "flow-add-interruption": "Tambah Gangguan",
   "pomodoro-start": "Mulakan Pomodoro",
   "pomodoro-work": "Kerja",
-  "pomodoro-break": "Rehat"
+  "pomodoro-break": "Rehat",
+  "editCustomFieldPopup-title": "Ubah Ruangan",
+  "next-page": "Halaman Seterusnya",
+  "previous-page": "Halaman Sebelumnya"
 }

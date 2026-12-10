@@ -2203,5 +2203,8 @@
   "flow-add-interruption": "Uzilish qo‘shish",
   "pomodoro-start": "Pomodoroni boshlash",
   "pomodoro-work": "Ish",
-  "pomodoro-break": "Tanaffus"
+  "pomodoro-break": "Tanaffus",
+  "editCustomFieldPopup-title": "Maydonni tahrirlash",
+  "next-page": "Keyingi sahifa",
+  "previous-page": "Oldingi sahifa"
 }

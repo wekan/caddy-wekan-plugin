@@ -2203,5 +2203,8 @@
   "flow-add-interruption": "Zonte Interuzion",
   "pomodoro-start": "Fâs partî Pomodoro",
   "pomodoro-work": "Lavôr",
-  "pomodoro-break": "Pause"
+  "pomodoro-break": "Pause",
+  "editCustomFieldPopup-title": "Modifiche campo",
+  "next-page": "Pagjine sucessive",
+  "previous-page": "Pagjine precedente"
 }

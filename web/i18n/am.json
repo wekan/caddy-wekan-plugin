@@ -2203,5 +2203,8 @@
   "flow-add-interruption": "መቆራረጥ ጨምር",
   "pomodoro-start": "ፖሞዶሮ ጀምር",
   "pomodoro-work": "ስራ",
-  "pomodoro-break": "እረፍት"
+  "pomodoro-break": "እረፍት",
+  "editCustomFieldPopup-title": "መስክ አርትዕ",
+  "next-page": "ቀጣይ ገጽ",
+  "previous-page": "ቀዳሚ ገጽ"
 }

@@ -2203,5 +2203,8 @@
   "flow-add-interruption": "Interruptionem Addere",
   "pomodoro-start": "Pomodorum Incipe",
   "pomodoro-work": "Opus",
-  "pomodoro-break": "Intermissio"
+  "pomodoro-break": "Intermissio",
+  "editCustomFieldPopup-title": "Muta campum",
+  "next-page": "Pagina sequens",
+  "previous-page": "Pagina prior"
 }

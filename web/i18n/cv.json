@@ -2203,5 +2203,8 @@
   "flow-add-interruption": "Татăлу хушас",
   "pomodoro-start": "Помодоро пуҫлас",
   "pomodoro-work": "Ӗҫ",
-  "pomodoro-break": "Кану"
+  "pomodoro-break": "Кану",
+  "editCustomFieldPopup-title": "Уйне улӑштарас",
+  "next-page": "Тепӗр страницӑна",
+  "previous-page": "Малтанхи страницӑна"
 }

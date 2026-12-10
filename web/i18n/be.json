@@ -2203,5 +2203,8 @@
   "flow-add-interruption": "Дадаць перапынак",
   "pomodoro-start": "Пачаць Помодоро",
   "pomodoro-work": "Праца",
-  "pomodoro-break": "Перапынак"
+  "pomodoro-break": "Перапынак",
+  "editCustomFieldPopup-title": "Рэдагаваць поле",
+  "next-page": "Наступная старонка",
+  "previous-page": "Папярэдняя старонка"
 }

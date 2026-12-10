@@ -2203,5 +2203,8 @@
   "flow-add-interruption": "Халал илова кунед",
   "pomodoro-start": "Оғоз кардани Помодоро",
   "pomodoro-work": "Кор",
-  "pomodoro-break": "Танаффус"
+  "pomodoro-break": "Танаффус",
+  "editCustomFieldPopup-title": "Таҳрири майдон",
+  "next-page": "Саҳифаи навбатӣ",
+  "previous-page": "Саҳифаи пешина"
 }

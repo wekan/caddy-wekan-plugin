@@ -2203,5 +2203,8 @@
   "flow-add-interruption": "Ënnerbriechung derbäisetzen",
   "pomodoro-start": "Pomodoro starten",
   "pomodoro-work": "Aarbecht",
-  "pomodoro-break": "Paus"
+  "pomodoro-break": "Paus",
+  "editCustomFieldPopup-title": "Feld beaarbechten",
+  "next-page": "Nächst Säit",
+  "previous-page": "Vireg Säit"
 }

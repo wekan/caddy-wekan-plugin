@@ -2203,5 +2203,8 @@
   "flow-add-interruption": "Zonta n'interusion",
   "pomodoro-start": "Taca el Pomodoro",
   "pomodoro-work": "Łavoro",
-  "pomodoro-break": "Pausa"
+  "pomodoro-break": "Pausa",
+  "editCustomFieldPopup-title": "Modìfega el canpo",
+  "next-page": "Pagina successiva",
+  "previous-page": "Pagina precedente"
 }

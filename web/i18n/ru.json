@@ -2203,5 +2203,8 @@
   "flow-add-interruption": "Добавить прерывание",
   "pomodoro-start": "Начать Помодоро",
   "pomodoro-work": "Работа",
-  "pomodoro-break": "Перерыв"
+  "pomodoro-break": "Перерыв",
+  "editCustomFieldPopup-title": "Редактировать поле",
+  "next-page": "Следующая страница",
+  "previous-page": "Предыдущая страница"
 }

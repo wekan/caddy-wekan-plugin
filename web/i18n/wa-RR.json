@@ -2203,5 +2203,8 @@
   "flow-add-interruption": "Idugang an pagsamok",
   "pomodoro-start": "Tikangi an Pomodoro",
   "pomodoro-work": "Buruhaton",
-  "pomodoro-break": "Pahuway"
+  "pomodoro-break": "Pahuway",
+  "editCustomFieldPopup-title": "I-edit an Field",
+  "next-page": "Sunod nga Pahina",
+  "previous-page": "Nakalabay nga Pahina"
 }

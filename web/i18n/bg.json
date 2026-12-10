@@ -2203,5 +2203,8 @@
   "flow-add-interruption": "Добави прекъсване",
   "pomodoro-start": "Начало на Помодоро",
   "pomodoro-work": "Работа",
-  "pomodoro-break": "Почивка"
+  "pomodoro-break": "Почивка",
+  "editCustomFieldPopup-title": "Промени Полето",
+  "next-page": "Следваща страница",
+  "previous-page": "Предишна страница"
 }

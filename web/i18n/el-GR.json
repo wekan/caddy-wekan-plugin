@@ -2203,5 +2203,8 @@
   "flow-add-interruption": "Προσθήκη Διακοπής",
   "pomodoro-start": "Έναρξη Πομοντόρο",
   "pomodoro-work": "Εργασία",
-  "pomodoro-break": "Διάλειμμα"
+  "pomodoro-break": "Διάλειμμα",
+  "editCustomFieldPopup-title": "Επεξεργασία Πεδίου",
+  "next-page": "Επόμενη σελίδα",
+  "previous-page": "Προηγούμενη σελίδα"
 }

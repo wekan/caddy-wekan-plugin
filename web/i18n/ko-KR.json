@@ -2203,5 +2203,8 @@
   "flow-add-interruption": "방해 요소 추가",
   "pomodoro-start": "뽀모도로 시작",
   "pomodoro-work": "작업",
-  "pomodoro-break": "휴식"
+  "pomodoro-break": "휴식",
+  "editCustomFieldPopup-title": "필드 수정",
+  "next-page": "다음 페이지",
+  "previous-page": "이전 페이지"
 }

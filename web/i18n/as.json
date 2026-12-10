@@ -2203,5 +2203,8 @@
   "flow-add-interruption": "বাধা যোগ কৰক",
   "pomodoro-start": "পোমোডোৰো আৰম্ভ কৰক",
   "pomodoro-work": "কাম",
-  "pomodoro-break": "বিৰতি"
+  "pomodoro-break": "বিৰতি",
+  "editCustomFieldPopup-title": "ক্ষেত্ৰ সম্পাদনা কৰক",
+  "next-page": "পৰৱৰ্তী পৃষ্ঠা",
+  "previous-page": "পূৰ্বৱৰ্তী পৃষ্ঠা"
 }

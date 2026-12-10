@@ -2203,5 +2203,8 @@
   "flow-add-interruption": "Үзіліс қосу",
   "pomodoro-start": "Помодороны бастау",
   "pomodoro-work": "Жұмыс",
-  "pomodoro-break": "Үзіліс"
+  "pomodoro-break": "Үзіліс",
+  "editCustomFieldPopup-title": "Өрісті өзгерту",
+  "next-page": "Келесі бет",
+  "previous-page": "Алдыңғы бет"
 }

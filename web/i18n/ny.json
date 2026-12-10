@@ -2203,5 +2203,8 @@
   "flow-add-interruption": "Onjezani Kusokoneza",
   "pomodoro-start": "Yambitsani Pomodoro",
   "pomodoro-work": "Ntchito",
-  "pomodoro-break": "Kupuma"
+  "pomodoro-break": "Kupuma",
+  "editCustomFieldPopup-title": "Sinthani Malo",
+  "next-page": "Tsamba lotsatira",
+  "previous-page": "Tsamba lapita"
 }

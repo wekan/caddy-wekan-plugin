@@ -2203,5 +2203,8 @@
   "flow-add-interruption": "رکاوٹ ہاوزیو",
   "pomodoro-start": "پومودورو شروع کریو",
   "pomodoro-work": "کٲم",
-  "pomodoro-break": "وقفہ"
+  "pomodoro-break": "وقفہ",
+  "editCustomFieldPopup-title": "خانہٕ بدلٲویو",
+  "next-page": "اگلہٕ صفحہٕ",
+  "previous-page": "پچھلہٕ صفحہٕ"
 }

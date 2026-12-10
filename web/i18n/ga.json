@@ -2203,5 +2203,8 @@
   "flow-add-interruption": "Cuir Cur Isteach Leis",
   "pomodoro-start": "Tosaigh Pomodóró",
   "pomodoro-work": "Obair",
-  "pomodoro-break": "Sos"
+  "pomodoro-break": "Sos",
+  "editCustomFieldPopup-title": "Cuir Réimse in Eagar",
+  "next-page": "An Chéad Leathanach Eile",
+  "previous-page": "An Leathanach Roimhe Seo"
 }

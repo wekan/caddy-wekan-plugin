@@ -2204,5 +2204,8 @@
   "flow-add-interruption": "Додати переривання",
   "pomodoro-start": "Почати Помодоро",
   "pomodoro-work": "Робота",
-  "pomodoro-break": "Перерва"
+  "pomodoro-break": "Перерва",
+  "editCustomFieldPopup-title": "Редагувати поле",
+  "next-page": "Наступна сторінка",
+  "previous-page": "Попередня сторінка"
 }

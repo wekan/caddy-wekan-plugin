@@ -2203,5 +2203,8 @@
   "flow-add-interruption": "Быстары эбии",
   "pomodoro-start": "Помодору саҕалаа",
   "pomodoro-work": "Үлэ",
-  "pomodoro-break": "Сынньалаҥ"
+  "pomodoro-break": "Сынньалаҥ",
+  "editCustomFieldPopup-title": "Паалатаны уларыт",
+  "next-page": "Аныгыскы сирэй",
+  "previous-page": "Иннинээҕи сирэй"
 }

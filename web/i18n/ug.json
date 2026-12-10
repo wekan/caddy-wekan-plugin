@@ -2203,5 +2203,8 @@
   "flow-add-interruption": "توسالغۇ قوشۇش",
   "pomodoro-start": "پومودورونى باشلاش",
   "pomodoro-work": "خىزمەت",
-  "pomodoro-break": "دەم ئېلىش"
+  "pomodoro-break": "دەم ئېلىش",
+  "editCustomFieldPopup-title": "مەيداننى تەھرىرلەش",
+  "next-page": "كېيىنكى بەت",
+  "previous-page": "ئالدىنقى بەت"
 }

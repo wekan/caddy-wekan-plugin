@@ -2203,5 +2203,8 @@
   "flow-add-interruption": "இடையூறு சேர்",
   "pomodoro-start": "பொமடோரோவைத் தொடங்கு",
   "pomodoro-work": "வேலை",
-  "pomodoro-break": "இடைவேளை"
+  "pomodoro-break": "இடைவேளை",
+  "editCustomFieldPopup-title": "புலத்தைத் திருத்து",
+  "next-page": "அடுத்த பக்கம்",
+  "previous-page": "முந்தைய பக்கம்"
 }

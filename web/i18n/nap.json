@@ -2203,5 +2203,8 @@
   "flow-add-interruption": "Azzecca Interruzzione",
   "pomodoro-start": "Accumincia Pomodoro",
   "pomodoro-work": "Fatica",
-  "pomodoro-break": "Pausa"
+  "pomodoro-break": "Pausa",
+  "editCustomFieldPopup-title": "Cagna campo",
+  "next-page": "Paggena successiva",
+  "previous-page": "Paggena primma"
 }

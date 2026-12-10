@@ -2203,5 +2203,8 @@
   "flow-add-interruption": "Dodac Pòprzeriwanié",
   "pomodoro-start": "Zrëszë Pomodoro",
   "pomodoro-work": "Robota",
-  "pomodoro-break": "Paùza"
+  "pomodoro-break": "Paùza",
+  "editCustomFieldPopup-title": "Edytùjë pòle",
+  "next-page": "Nôslédnô strona",
+  "previous-page": "Pòprzédnô strona"
 }

@@ -2203,5 +2203,8 @@
   "flow-add-interruption": "Adem Samting we i Spolem Wok",
   "pomodoro-start": "Statem Pomodoro",
   "pomodoro-work": "Wok",
-  "pomodoro-break": "Brek"
+  "pomodoro-break": "Brek",
+  "editCustomFieldPopup-title": "Jenisim Fil",
+  "next-page": "Nekis Pej",
+  "previous-page": "Pej Bifo"
 }

@@ -2203,5 +2203,8 @@
   "flow-add-interruption": "Dodej Przerwã",
   "pomodoro-start": "Sztartnij Pomodoro",
   "pomodoro-work": "Robota",
-  "pomodoro-break": "Pauza"
+  "pomodoro-break": "Pauza",
+  "editCustomFieldPopup-title": "Edytuj pole",
+  "next-page": "Następna strōna",
+  "previous-page": "Poprzednia strōna"
 }

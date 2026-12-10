@@ -2203,5 +2203,8 @@
   "flow-add-interruption": "Přidat přerušení",
   "pomodoro-start": "Spustit Pomodoro",
   "pomodoro-work": "Práce",
-  "pomodoro-break": "Přestávka"
+  "pomodoro-break": "Přestávka",
+  "editCustomFieldPopup-title": "Upravit pole",
+  "next-page": "Následující stránka",
+  "previous-page": "Předchozí stránka"
 }

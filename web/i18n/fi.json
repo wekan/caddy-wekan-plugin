@@ -2203,5 +2203,8 @@
   "flow-add-interruption": "Lisää keskeytys",
   "pomodoro-start": "Aloita Pomodoro",
   "pomodoro-work": "Työ",
-  "pomodoro-break": "Tauko"
+  "pomodoro-break": "Tauko",
+  "editCustomFieldPopup-title": "Muokkaa kenttää",
+  "next-page": "Seuraava sivu",
+  "previous-page": "Edellinen sivu"
 }

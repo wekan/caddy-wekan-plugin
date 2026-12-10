@@ -2203,5 +2203,8 @@
   "flow-add-interruption": "Lisa katkestus",
   "pomodoro-start": "Alusta Pomodoro",
   "pomodoro-work": "Töö",
-  "pomodoro-break": "Paus"
+  "pomodoro-break": "Paus",
+  "editCustomFieldPopup-title": "Välja redigeerimine",
+  "next-page": "Järgmine lehekülg",
+  "previous-page": "Eelmine lehekülg"
 }

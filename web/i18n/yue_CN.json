@@ -2203,5 +2203,8 @@
   "flow-add-interruption": "加入中斷",
   "pomodoro-start": "開始番茄鐘",
   "pomodoro-work": "工作",
-  "pomodoro-break": "休息"
+  "pomodoro-break": "休息",
+  "editCustomFieldPopup-title": "編輯字段",
+  "next-page": "下一頁",
+  "previous-page": "上一頁"
 }

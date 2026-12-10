@@ -2203,5 +2203,8 @@
   "flow-add-interruption": "વિક્ષેપ ઉમેરો",
   "pomodoro-start": "પોમોડોરો શરૂ કરો",
   "pomodoro-work": "કામ",
-  "pomodoro-break": "વિરામ"
+  "pomodoro-break": "વિરામ",
+  "editCustomFieldPopup-title": "ક્ષેત્ર સંપાદિત કરો",
+  "next-page": "આગલું પૃષ્ઠ",
+  "previous-page": "પહેલાનું પેજ"
 }

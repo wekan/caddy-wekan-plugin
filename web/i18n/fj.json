@@ -2203,5 +2203,8 @@
   "flow-add-interruption": "Kuria e Dua na Vakacegui",
   "pomodoro-start": "Tekivu Pomodoro",
   "pomodoro-work": "Cakacaka",
-  "pomodoro-break": "Vakacegu"
+  "pomodoro-break": "Vakacegu",
+  "editCustomFieldPopup-title": "Veisautaka na Vanua",
+  "next-page": "Tabana Tarava",
+  "previous-page": "Tabana sa Oti"
 }

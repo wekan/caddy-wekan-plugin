@@ -2203,5 +2203,8 @@
   "flow-add-interruption": "Pievienot pārtraukumu",
   "pomodoro-start": "Sākt Pomodoro",
   "pomodoro-work": "Darbs",
-  "pomodoro-break": "Pārtraukums"
+  "pomodoro-break": "Pārtraukums",
+  "editCustomFieldPopup-title": "Labot lauku",
+  "next-page": "Nākamā lapa",
+  "previous-page": "Iepriekšējā lapa"
 }

@@ -2203,5 +2203,8 @@
   "flow-add-interruption": "Magdagdag ng Abala",
   "pomodoro-start": "Simulan ang Pomodoro",
   "pomodoro-work": "Trabaho",
-  "pomodoro-break": "Pahinga"
+  "pomodoro-break": "Pahinga",
+  "editCustomFieldPopup-title": "I-edit Field",
+  "next-page": "Susunod Pahina",
+  "previous-page": "Nakaraan Pahina"
 }

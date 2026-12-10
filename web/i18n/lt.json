@@ -2203,5 +2203,8 @@
   "flow-add-interruption": "Pridėti pertraukimą",
   "pomodoro-start": "Pradėti Pomodoro",
   "pomodoro-work": "Darbas",
-  "pomodoro-break": "Pertrauka"
+  "pomodoro-break": "Pertrauka",
+  "editCustomFieldPopup-title": "Redaguoti lauką",
+  "next-page": "Kitas puslapis",
+  "previous-page": "Ankstesnis puslapis"
 }

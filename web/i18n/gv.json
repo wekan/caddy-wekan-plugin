@@ -2203,5 +2203,8 @@
   "flow-add-interruption": "Cur Sheiyt Rish",
   "pomodoro-start": "Toshiaght Pomodoro",
   "pomodoro-work": "Obbyr",
-  "pomodoro-break": "Fea"
+  "pomodoro-break": "Fea",
+  "editCustomFieldPopup-title": "Reaghey magher",
+  "next-page": "Duillag er-gerrey",
+  "previous-page": "Duillag roish"
 }

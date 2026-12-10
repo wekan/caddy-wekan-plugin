@@ -2203,5 +2203,8 @@
   "flow-add-interruption": "Kesinti Ekle",
   "pomodoro-start": "Pomodoro Başlat",
   "pomodoro-work": "Çalışma",
-  "pomodoro-break": "Mola"
+  "pomodoro-break": "Mola",
+  "editCustomFieldPopup-title": "Alanı düzenle",
+  "next-page": "Sonraki sayfa",
+  "previous-page": "Önceki Sayfa"
 }

@@ -2203,5 +2203,8 @@
   "flow-add-interruption": "Dodaj prekid",
   "pomodoro-start": "Pokreni Pomodoro",
   "pomodoro-work": "Rad",
-  "pomodoro-break": "Pauza"
+  "pomodoro-break": "Pauza",
+  "editCustomFieldPopup-title": "Uredi polje",
+  "next-page": "Sljedeća stranica",
+  "previous-page": "Prethodna stranica"
 }

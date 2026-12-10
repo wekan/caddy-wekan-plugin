@@ -2203,5 +2203,8 @@
   "flow-add-interruption": "Adaugă Întrerupere",
   "pomodoro-start": "Pornește Pomodoro",
   "pomodoro-work": "Muncă",
-  "pomodoro-break": "Pauză"
+  "pomodoro-break": "Pauză",
+  "editCustomFieldPopup-title": "Editează câmpul",
+  "next-page": "Pagina următoare",
+  "previous-page": "Pagina anterioară"
 }

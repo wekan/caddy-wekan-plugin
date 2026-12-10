@@ -2203,5 +2203,8 @@
   "flow-add-interruption": "ځنډونه ورزیات کړئ",
   "pomodoro-start": "پوموډورو پیل کړئ",
   "pomodoro-work": "کار",
-  "pomodoro-break": "تفریح"
+  "pomodoro-break": "تفریح",
+  "editCustomFieldPopup-title": "ډګر سم کړئ",
+  "next-page": "راتلونکې پاڼه",
+  "previous-page": "مخکينۍ پاڼه"
 }

@@ -2203,5 +2203,8 @@
   "flow-add-interruption": "Lüükön ropi",
   "pomodoro-start": "Primön Pomodoro",
   "pomodoro-work": "Vob",
-  "pomodoro-break": "Paud"
+  "pomodoro-break": "Paud",
+  "editCustomFieldPopup-title": "Votükön feli",
+  "next-page": "Pad sököl",
+  "previous-page": "Pad büik"
 }

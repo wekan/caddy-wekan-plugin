@@ -2203,5 +2203,8 @@
   "flow-add-interruption": "Voeg Onderbreking By",
   "pomodoro-start": "Begin Pomodoro",
   "pomodoro-work": "Werk",
-  "pomodoro-break": "Pouse"
+  "pomodoro-break": "Pouse",
+  "editCustomFieldPopup-title": "Wysig veld",
+  "next-page": "Volgende Bladsy",
+  "previous-page": "Vorige Bladsy"
 }

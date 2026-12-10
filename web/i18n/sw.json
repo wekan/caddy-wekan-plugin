@@ -2203,5 +2203,8 @@
   "flow-add-interruption": "Ongeza Usumbufu",
   "pomodoro-start": "Anzisha Pomodoro",
   "pomodoro-work": "Kazi",
-  "pomodoro-break": "Mapumziko"
+  "pomodoro-break": "Mapumziko",
+  "editCustomFieldPopup-title": "Badilisha Sehemu",
+  "next-page": "Ukurasa Unaofuata",
+  "previous-page": "Ukurasa Uliopita"
 }

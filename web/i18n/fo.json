@@ -2203,5 +2203,8 @@
   "flow-add-interruption": "Legg afbrót afturat",
   "pomodoro-start": "Byrja Pomodoro",
   "pomodoro-work": "Arbeiði",
-  "pomodoro-break": "Steðgur"
+  "pomodoro-break": "Steðgur",
+  "editCustomFieldPopup-title": "Broyt øki",
+  "next-page": "Næsta síða",
+  "previous-page": "Fyrra síða"
 }

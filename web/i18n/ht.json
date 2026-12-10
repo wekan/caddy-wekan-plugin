@@ -2203,5 +2203,8 @@
   "flow-add-interruption": "Ajoute Entèripsyon",
   "pomodoro-start": "Kòmanse Pomodoro",
   "pomodoro-work": "Travay",
-  "pomodoro-break": "Repo"
+  "pomodoro-break": "Repo",
+  "editCustomFieldPopup-title": "Modifye chan",
+  "next-page": "Paj apre",
+  "previous-page": "Paj anvan"
 }

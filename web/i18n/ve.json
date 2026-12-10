@@ -2203,5 +2203,8 @@
   "flow-add-interruption": "Engedza Khenguwo",
   "pomodoro-start": "Thoma Pomodoro",
   "pomodoro-work": "Mushumo",
-  "pomodoro-break": "Khaṱhululo"
+  "pomodoro-break": "Khaṱhululo",
+  "editCustomFieldPopup-title": "Khwinisa fhethu ha data",
+  "next-page": "Siaṱari ḽi tevhelaho",
+  "previous-page": "Siaṱari ḽo fhiraho"
 }

@@ -2203,5 +2203,8 @@
   "flow-add-interruption": "رکاوٹ شامل کریں",
   "pomodoro-start": "پومودورو شروع کریں",
   "pomodoro-work": "کام",
-  "pomodoro-break": "وقفہ"
+  "pomodoro-break": "وقفہ",
+  "editCustomFieldPopup-title": "فیلڈ میں ترمیم کریں",
+  "next-page": "اگلا صفحہ",
+  "previous-page": "پچھلا صفحہ"
 }

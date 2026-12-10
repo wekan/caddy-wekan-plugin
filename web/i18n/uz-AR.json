@@ -2203,5 +2203,8 @@
   "flow-add-interruption": "اوزیلیش قۉشیش",
   "pomodoro-start": "پامادارانی باشلش",
   "pomodoro-work": "ایش",
-  "pomodoro-break": "تنفس"
+  "pomodoro-break": "تنفس",
+  "editCustomFieldPopup-title": "میداننی تحریرلش",
+  "next-page": "کیینگی صحیفه",
+  "previous-page": "آلدینگی صحیفه"
 }

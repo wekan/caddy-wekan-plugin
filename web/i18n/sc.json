@@ -2203,5 +2203,8 @@
   "flow-add-interruption": "Agiunghe Interrutzione",
   "pomodoro-start": "Incumintza Pomodoro",
   "pomodoro-work": "Traballu",
-  "pomodoro-break": "Pasa"
+  "pomodoro-break": "Pasa",
+  "editCustomFieldPopup-title": "Modìfica su campu",
+  "next-page": "Pàgina imbeniente",
+  "previous-page": "Pàgina de prima"
 }

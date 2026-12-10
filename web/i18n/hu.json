@@ -2208,5 +2208,8 @@
   "flow-add-interruption": "Megszakítás hozzáadása",
   "pomodoro-start": "Pomodoro indítása",
   "pomodoro-work": "Munka",
-  "pomodoro-break": "Szünet"
+  "pomodoro-break": "Szünet",
+  "editCustomFieldPopup-title": "Mező szerkesztése",
+  "next-page": "Következő Oldal",
+  "previous-page": "Előző Oldal"
 }

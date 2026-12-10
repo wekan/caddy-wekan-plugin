@@ -2203,5 +2203,8 @@
   "flow-add-interruption": "Додај прекид",
   "pomodoro-start": "Покрени Помодоро",
   "pomodoro-work": "Рад",
-  "pomodoro-break": "Пауза"
+  "pomodoro-break": "Пауза",
+  "editCustomFieldPopup-title": "Наслов и поставка рубрике",
+  "next-page": "Следећа страна",
+  "previous-page": "Претходна страна"
 }

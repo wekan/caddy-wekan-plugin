@@ -2203,5 +2203,8 @@
   "flow-add-interruption": "შეწყვეტის დამატება",
   "pomodoro-start": "პომოდოროს დაწყება",
   "pomodoro-work": "სამუშაო",
-  "pomodoro-break": "შესვენება"
+  "pomodoro-break": "შესვენება",
+  "editCustomFieldPopup-title": "ველების შესწორება",
+  "next-page": "შემდეგი გვერდი",
+  "previous-page": "წინა გვერდი"
 }

@@ -2203,5 +2203,8 @@
   "flow-add-interruption": "Gehitu Etenaldia",
   "pomodoro-start": "Hasi Pomodoroa",
   "pomodoro-work": "Lana",
-  "pomodoro-break": "Atsedena"
+  "pomodoro-break": "Atsedena",
+  "editCustomFieldPopup-title": "Editatu eremua",
+  "next-page": "Hurrengo orria",
+  "previous-page": "Aurreko orria"
 }

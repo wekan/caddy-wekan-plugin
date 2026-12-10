@@ -2203,5 +2203,8 @@
   "flow-add-interruption": "Tilføj afbrydelse",
   "pomodoro-start": "Begynd Pomodoro",
   "pomodoro-work": "Arbejde",
-  "pomodoro-break": "Pause"
+  "pomodoro-break": "Pause",
+  "editCustomFieldPopup-title": "Redigér felt",
+  "next-page": "Næste side",
+  "previous-page": "Forrige side"
 }

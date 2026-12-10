@@ -2203,5 +2203,8 @@
   "flow-add-interruption": "Żid Interruzzjoni",
   "pomodoro-start": "Ibda Pomodoro",
   "pomodoro-work": "Xogħol",
-  "pomodoro-break": "Waqfa"
+  "pomodoro-break": "Waqfa",
+  "editCustomFieldPopup-title": "Editja l-Qasam",
+  "next-page": "Il-paġna li jmiss",
+  "previous-page": "Il-paġna ta’ qabel"
 }

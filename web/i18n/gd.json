@@ -2203,5 +2203,8 @@
   "flow-add-interruption": "Cuir Briseadh Ris",
   "pomodoro-start": "Tòisich Pomodoro",
   "pomodoro-work": "Obair",
-  "pomodoro-break": "Fois"
+  "pomodoro-break": "Fois",
+  "editCustomFieldPopup-title": "Deasaich Raon",
+  "next-page": "An Ath Duilleag",
+  "previous-page": "An Duilleag Roimhe"
 }

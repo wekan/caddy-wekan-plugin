@@ -2203,5 +2203,8 @@
   "flow-add-interruption": "බාධාවක් එක් කරන්න",
   "pomodoro-start": "පොමඩෝරෝ ආරම්භ කරන්න",
   "pomodoro-work": "වැඩ",
-  "pomodoro-break": "විවේකය"
+  "pomodoro-break": "විවේකය",
+  "editCustomFieldPopup-title": "ක්ෂේත්‍රය සංස්කරණය කරන්න",
+  "next-page": "ඊළඟ පිටුව",
+  "previous-page": "පෙර පිටුව"
 }

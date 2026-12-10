@@ -2203,5 +2203,8 @@
   "flow-add-interruption": "Gattako Okuziyizibwa",
   "pomodoro-start": "Tandika Pomodoro",
   "pomodoro-work": "Omulimu",
-  "pomodoro-break": "Okuwummula"
+  "pomodoro-break": "Okuwummula",
+  "editCustomFieldPopup-title": "Kyusa Nnimiro",
+  "next-page": "Next Muko",
+  "previous-page": "Previous Muko"
 }

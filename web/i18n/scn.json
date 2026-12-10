@@ -2203,5 +2203,8 @@
   "flow-add-interruption": "Junci Nterruzzioni",
   "pomodoro-start": "Accumincia Pomodoro",
   "pomodoro-work": "Travagghiu",
-  "pomodoro-break": "Pàusa"
+  "pomodoro-break": "Pàusa",
+  "editCustomFieldPopup-title": "Cancia campo",
+  "next-page": "Pàggina appressu",
+  "previous-page": "Pàggina pricidenti"
 }

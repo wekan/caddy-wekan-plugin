@@ -2203,5 +2203,8 @@
   "flow-add-interruption": "Yokk Jàmm",
   "pomodoro-start": "Tambali Pomodoro",
   "pomodoro-work": "Liggéey",
-  "pomodoro-break": "Noppalu"
+  "pomodoro-break": "Noppalu",
+  "editCustomFieldPopup-title": "Soppi wàllu dugal",
+  "next-page": "Xët wi ci topp",
+  "previous-page": "Xët wi jiitu"
 }

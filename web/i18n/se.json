@@ -2203,5 +2203,8 @@
   "flow-add-interruption": "Lasit gaskkaldusa",
   "pomodoro-start": "Álggat Pomodoro",
   "pomodoro-work": "Bargu",
-  "pomodoro-break": "Bottu"
+  "pomodoro-break": "Bottu",
+  "editCustomFieldPopup-title": "Rievdat gietti",
+  "next-page": "Boahtte siidu",
+  "previous-page": "Ovddit siidu"
 }

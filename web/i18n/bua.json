@@ -2203,5 +2203,8 @@
   "flow-add-interruption": "Тасалдал нэмэхэ",
   "pomodoro-start": "Помодоро эхилэх",
   "pomodoro-work": "Ажал",
-  "pomodoro-break": "Амаралта"
+  "pomodoro-break": "Амаралта",
+  "editCustomFieldPopup-title": "Талбар заһаха",
+  "next-page": "Дараагай хуудаһан",
+  "previous-page": "Урда хуудаһан"
 }

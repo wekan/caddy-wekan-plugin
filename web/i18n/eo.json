@@ -2203,5 +2203,8 @@
   "flow-add-interruption": "Aldoni Interrompon",
   "pomodoro-start": "Komenci Pomodoron",
   "pomodoro-work": "Laboro",
-  "pomodoro-break": "Paŭzo"
+  "pomodoro-break": "Paŭzo",
+  "editCustomFieldPopup-title": "Redakti kampon",
+  "next-page": "Sekva paĝo",
+  "previous-page": "Antaŭa paĝo"
 }

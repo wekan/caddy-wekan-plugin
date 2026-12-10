@@ -2203,5 +2203,8 @@
   "flow-add-interruption": "Ngeta Kuphazanyiswa",
   "pomodoro-start": "Cala iPomodoro",
   "pomodoro-work": "Umsebenti",
-  "pomodoro-break": "Ikhefu"
+  "pomodoro-break": "Ikhefu",
+  "editCustomFieldPopup-title": "Hlela Indzawo",
+  "next-page": "Likhasi Lelilandzelako",
+  "previous-page": "Likhasi Lelendlulile"
 }

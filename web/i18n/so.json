@@ -2203,5 +2203,8 @@
   "flow-add-interruption": "Ku Dar Carqalad",
   "pomodoro-start": "Bilow Pomodoro",
   "pomodoro-work": "Shaqo",
-  "pomodoro-break": "Nasasho"
+  "pomodoro-break": "Nasasho",
+  "editCustomFieldPopup-title": "Wax ka beddel Goobta",
+  "next-page": "Bogga Xiga",
+  "previous-page": "Bogga Hore"
 }

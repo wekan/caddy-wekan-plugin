@@ -2203,5 +2203,8 @@
   "flow-add-interruption": "Oketsa Kgoreletso",
   "pomodoro-start": "Simolola Pomodoro",
   "pomodoro-work": "Tiro",
-  "pomodoro-break": "Boikhutso"
+  "pomodoro-break": "Boikhutso",
+  "editCustomFieldPopup-title": "Fetola lebala",
+  "next-page": "E e latelang Tsebe",
+  "previous-page": "E e fetileng Tsebe"
 }

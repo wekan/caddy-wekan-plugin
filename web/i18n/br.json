@@ -2203,5 +2203,8 @@
   "flow-add-interruption": "Ouzhpennañ un Argaouiñ",
   "pomodoro-start": "Kregiñ Pomodoro",
   "pomodoro-work": "Labour",
-  "pomodoro-break": "Ehan"
+  "pomodoro-break": "Ehan",
+  "editCustomFieldPopup-title": "Kemmañ ar maezienn",
+  "next-page": "Pajenn war-lerc'h",
+  "previous-page": "Pajenn a-raok"
 }

@@ -2203,5 +2203,8 @@
   "flow-add-interruption": "बाधा जोड़ू",
   "pomodoro-start": "पोमोडोरो शुरू करू",
   "pomodoro-work": "काम",
-  "pomodoro-break": "विराम"
+  "pomodoro-break": "विराम",
+  "editCustomFieldPopup-title": "क्षेत्र संपादित करू",
+  "next-page": "अगिला पृष्ठ",
+  "previous-page": "पछिला पृष्ठ"
 }

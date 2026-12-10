@@ -2203,5 +2203,8 @@
   "flow-add-interruption": "Bæta við truflun",
   "pomodoro-start": "Byrja Pomodoro",
   "pomodoro-work": "Vinna",
-  "pomodoro-break": "Hlé"
+  "pomodoro-break": "Hlé",
+  "editCustomFieldPopup-title": "Breyta reit",
+  "next-page": "Næsta síða",
+  "previous-page": "Fyrri síða"
 }

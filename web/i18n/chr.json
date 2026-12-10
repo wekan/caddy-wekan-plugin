@@ -2203,5 +2203,8 @@
   "flow-add-interruption": "ᏗᎦᏓᎳᏫᎩ ᎠᏆᏓᏙᎥᎯ",
   "pomodoro-start": "Pomodoro ᎠᏂᎩᏍᏗ",
   "pomodoro-work": "ᏗᎦᎸᏫᏍᏓᏁᏗ",
-  "pomodoro-break": "ᎠᏣᏪᏐᎸᏍᏙᏗ"
+  "pomodoro-break": "ᎠᏣᏪᏐᎸᏍᏙᏗ",
+  "editCustomFieldPopup-title": "ᎧᏃᎮᏗ ᎦᏁᏟᏴᏍᏗ",
+  "next-page": "ᎤᏟ ᎢᎦᏘ ᎤᏆᏓᏛ",
+  "previous-page": "ᎤᏓᏅᏘ ᎤᏆᏓᏛ"
 }

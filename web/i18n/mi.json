@@ -2203,5 +2203,8 @@
   "flow-add-interruption": "Tāpiri Whakararuraru",
   "pomodoro-start": "Tīmata Pomodoro",
   "pomodoro-work": "Mahi",
-  "pomodoro-break": "Okioki"
+  "pomodoro-break": "Okioki",
+  "editCustomFieldPopup-title": "Whakatika Āpure",
+  "next-page": "Whārangi Panuku",
+  "previous-page": "Whārangi o Mua"
 }

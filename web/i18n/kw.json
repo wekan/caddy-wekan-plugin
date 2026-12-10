@@ -2203,5 +2203,8 @@
   "flow-add-interruption": "Keworta Terroesans",
   "pomodoro-start": "Dalleth Pomodoro",
   "pomodoro-work": "Ober",
-  "pomodoro-break": "Ambos"
+  "pomodoro-break": "Ambos",
+  "editCustomFieldPopup-title": "Chanjya maes",
+  "next-page": "Folen nessa",
+  "previous-page": "Folen kyns"
 }

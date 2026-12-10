@@ -2203,5 +2203,8 @@
   "flow-add-interruption": "Hark’ayta Yapay",
   "pomodoro-start": "Pomodoro qallariy",
   "pomodoro-work": "Llamkay",
-  "pomodoro-break": "Samay"
+  "pomodoro-break": "Samay",
+  "editCustomFieldPopup-title": "Chaqrata allichay",
+  "next-page": "Qatiq p'anqa",
+  "previous-page": "Ñawpaq p'anqa"
 }

@@ -2203,5 +2203,8 @@
   "flow-add-interruption": "Ավելացնել ընդհատում",
   "pomodoro-start": "Սկսել Պոմոդորոն",
   "pomodoro-work": "Աշխատանք",
-  "pomodoro-break": "Ընդմիջում"
+  "pomodoro-break": "Ընդմիջում",
+  "editCustomFieldPopup-title": "Խմբագրել դաշտը",
+  "next-page": "Հաջորդ էջը",
+  "previous-page": "Նախորդ Էջ"
 }

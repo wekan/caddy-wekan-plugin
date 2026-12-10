@@ -2203,5 +2203,8 @@
   "flow-add-interruption": "הוסף הפרעה",
   "pomodoro-start": "התחל פומודורו",
   "pomodoro-work": "עבודה",
-  "pomodoro-break": "הפסקה"
+  "pomodoro-break": "הפסקה",
+  "editCustomFieldPopup-title": "עריכת שדה",
+  "next-page": "העמוד הבא",
+  "previous-page": "העמוד הקודם"
 }

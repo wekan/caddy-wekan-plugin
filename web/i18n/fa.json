@@ -2203,5 +2203,8 @@
   "flow-add-interruption": "افزودن وقفه",
   "pomodoro-start": "شروع پومودورو",
   "pomodoro-work": "کار",
-  "pomodoro-break": "استراحت"
+  "pomodoro-break": "استراحت",
+  "editCustomFieldPopup-title": "ویرایش فیلد",
+  "next-page": "صفحه بعد",
+  "previous-page": "صفحه قبلی"
 }
