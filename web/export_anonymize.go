@@ -185,16 +185,35 @@ func (a *anonMap) scrumTransfer(transfer bson.M) {
 			}
 		}
 	}
-	rewrite(asM(transfer["settings"]), "productGoal", "definitionOfDone", "definitionOfReady")
-	for _, card := range asDocs(transfer["cards"]) {
-		rewrite(asM(card["scrum"]), "issueType", "acceptanceCriteria")
+	rewriteChild := func(row bson.M, key string, fields ...string) {
+		if child := row[key]; child != nil {
+			doc := asM(child)
+			rewrite(doc, fields...)
+			row[key] = doc
+		}
 	}
-	for _, lane := range asDocs(transfer["swimlanes"]) {
-		rewrite(asM(lane["scrum"]), "purpose")
+	rewriteChild(transfer, "scrum", "productGoal", "definitionOfDone", "definitionOfReady")
+	rewrite(asM(transfer["settings"]), "productGoal", "definitionOfDone", "definitionOfReady")
+	for _, card := range exportScrumRows(transfer["cards"]) {
+		rewriteChild(card, "scrum", "issueType", "acceptanceCriteria")
+	}
+	for _, lane := range exportScrumRows(transfer["swimlanes"]) {
+		rewriteChild(lane, "scrum", "purpose")
 	}
 	for _, key := range []string{"sprints", "releases", "events"} {
 		for _, row := range asDocs(transfer[key]) {
 			rewrite(asM(row), "name", "goal", "notes", "cancellationReason")
 		}
 	}
+}
+
+func exportScrumRows(value any) []map[string]any {
+	if docs, ok := value.([]bson.M); ok {
+		rows := make([]map[string]any, 0, len(docs))
+		for _, doc := range docs {
+			rows = append(rows, map[string]any(doc))
+		}
+		return rows
+	}
+	return asDocs(value)
 }

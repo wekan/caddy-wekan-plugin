@@ -126,6 +126,7 @@ func (s *Server) exportBoardWith(ctx context.Context, b *Board, o exportDocOptio
 		comments, _ := raw["comments"].([]bson.M)
 		a.cards(cards)
 		a.comments(comments)
+		a.scrumTransfer(raw)
 		a.scrumTransfer(asM(raw["scrumTransfer"]))
 	}
 	return sanitizeTransfer(raw, true)
@@ -307,9 +308,11 @@ func (s *Server) boardDocs(ctx context.Context, b *Board, o exportDocOptions) (b
 	if err != nil {
 		return nil, err
 	}
-	for _, row := range append(append(append([]bson.M{result}, cards...), lists...), swimlanes...) {
-		delete(row, "scrum")
-		delete(row, "scrumRevision")
+	if !want.has("scrum") {
+		for _, row := range append(append(append([]bson.M{result}, cards...), lists...), swimlanes...) {
+			delete(row, "scrum")
+			delete(row, "scrumRevision")
+		}
 	}
 	// The native Scrum transfer (scrumTransferExport.js), of the exported
 	// cards, lists and swimlanes - unless the selection leaves Scrum out.
