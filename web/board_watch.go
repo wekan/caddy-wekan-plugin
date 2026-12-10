@@ -102,6 +102,11 @@ func (s *Server) linkedContextStamp(ctx context.Context, boardID string, viewer 
 	}
 	sources := s.minicardDependencyCards(ctx, ids)
 	boards := map[string]*Board{}
+	definitions := map[string][]bson.M{}
+	fieldViewer := viewer
+	if fieldViewer == nil {
+		fieldViewer = &User{}
+	}
 	h := sha256.New()
 	for _, link := range links {
 		source := sources[link.LinkedID]
@@ -118,6 +123,8 @@ func (s *Server) linkedContextStamp(ctx context.Context, boardID string, viewer 
 		}
 		var doc struct {
 			Title      string `bson:"title"`
+			Kind       string `bson:"cardKind"`
+			Fields     bson.A `bson:"customFields"`
 			ListID     string `bson:"listId"`
 			SwimlaneID string `bson:"swimlaneId"`
 		}
@@ -132,6 +139,34 @@ func (s *Server) linkedContextStamp(ctx context.Context, boardID string, viewer 
 			{Key: "swimlane", Value: s.templatePlacementTitle(ctx, "swimlanes", board.ID, doc.SwimlaneID)}})
 		if err == nil {
 			h.Write(raw)
+		}
+		if len(doc.Fields) == 0 {
+			continue
+		}
+		defs, cached := definitions[board.ID]
+		if !cached {
+			defs = s.cardFieldDefinitions(ctx, board, fieldViewer)
+			definitions[board.ID] = defs
+		}
+		values := make(map[string]any, len(doc.Fields))
+		for _, field := range doc.Fields {
+			if id, ok := nestedField(field, "_id").(string); ok {
+				values[id] = nestedField(field, "value")
+			}
+		}
+		for _, def := range defs {
+			id := docString(def, "_id")
+			value, set := values[id]
+			if !set || def["type"] != "stringtemplate" || !fieldAppliesToCardKind(def, doc.Kind) {
+				continue
+			}
+			settings := asM(def["settings"])
+			raw, err := bson.Marshal(bson.D{{Key: "field", Value: id}, {Key: "value", Value: value},
+				{Key: "format", Value: docString(settings, "stringtemplateFormat")},
+				{Key: "separator", Value: docString(settings, "stringtemplateSeparator")}})
+			if err == nil {
+				h.Write(raw)
+			}
 		}
 	}
 	return hex.EncodeToString(h.Sum(nil)[:12])
