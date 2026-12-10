@@ -46,7 +46,7 @@ func encodeURIComponent(s string) string {
 }
 
 // jsReplacement expands a JavaScript replacement string for one match.
-func jsReplacement(repl, value string, m []int, limit int) (string, bool) {
+func jsReplacement(repl, value string, m []int, names []string, hasNames bool, limit int) (string, bool) {
 	var b strings.Builder
 	for i := 0; i < len(repl); i++ {
 		if b.Len() > limit {
@@ -70,6 +70,20 @@ func jsReplacement(repl, value string, m []int, limit int) (string, bool) {
 		case next == '\'': // suffix
 			b.WriteString(value[m[1]:])
 			i++
+		case next == '<' && hasNames:
+			end := strings.IndexByte(repl[i+2:], '>')
+			if end < 0 {
+				b.WriteByte('$')
+				continue
+			}
+			name := repl[i+2 : i+2+end]
+			for group, candidate := range names {
+				if name != "" && candidate == name && m[2*group] >= 0 {
+					b.WriteString(value[m[2*group]:m[2*group+1]])
+					break
+				}
+			}
+			i += end + 2
 		case next >= '0' && next <= '9':
 			// Two digits when that group exists, as JavaScript reads them.
 			n, width := int(next-'0'), 1
@@ -117,10 +131,18 @@ func templateRegexReplace(value, pattern, flags, repl string) (string, bool) {
 		return "", false
 	}
 	var b strings.Builder
+	names := re.SubexpNames()
+	hasNames := false
+	for _, name := range names {
+		if name != "" {
+			hasNames = true
+			break
+		}
+	}
 	last := 0
 	for _, m := range re.FindAllStringSubmatchIndex(value, -1) {
 		b.WriteString(value[last:m[0]])
-		expanded, ok := jsReplacement(repl, value, m, maxTemplateOutput-b.Len())
+		expanded, ok := jsReplacement(repl, value, m, names, hasNames, maxTemplateOutput-b.Len())
 		if !ok {
 			return "", false
 		}

@@ -66,3 +66,20 @@ func TestTemplateRegexReplacementContext(t *testing.T) {
 		t.Fatal("replacement exceeded the output limit")
 	}
 }
+
+func TestTemplateRegexNamedReplacement(t *testing.T) {
+	tests := []struct {
+		value, pattern, replacement, want string
+	}{
+		{"a12 34", "(?<word>a+)?(?P<number>[0-9]+)", "[$<word>:$<number>:$<missing>]", "[a:12:] [:34:]"},
+		{"a", "(a)", "$<word>", "$<word>"},
+		{"a", "(?<word>a)", "$<word", "$<word"},
+		{"ab", "(?<v>a)|(?<v>b)", "<$<v>>", "<a><b>"},
+	}
+	for _, test := range tests {
+		got, ok := templateRegexReplace(test.value, test.pattern, "g", test.replacement)
+		if !ok || got != test.want {
+			t.Errorf("%s: got %q with success %v, want %q", test.pattern, got, ok, test.want)
+		}
+	}
+}
