@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - aho *<n>* ari umubare wuzuye uruta zeru ugaragaza umubare w'amakarita yerekanwa kuri buri paji.",
+  "operator-limit": "urugero",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - amakarita afite nomero y'ikarita ingana na *<number>*",
   "operator-description": "ibisobanuro",
   "operator-number": "umubare",

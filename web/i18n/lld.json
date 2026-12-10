@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - dove *<n>* ie un numero intero positivo che esprime il numero dles ciartes da mostrare por pagina.",
+  "operator-limit": "limite",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - ciartes il cui numero ie *<number>*",
   "operator-description": "descrizion",
   "operator-number": "numero",

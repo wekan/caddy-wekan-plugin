@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - non *<n>* orriko erakutsi beharreko txartel kopurua adierazten duen zenbaki oso positiboa den.",
+  "operator-limit": "muga",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - txartel-zenbakia *<number>* duten txartelak",
   "operator-description": "deskripzioa",
   "operator-number": "zenbakia",

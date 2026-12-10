@@ -38,9 +38,10 @@ var globalSearchPeriods = [...]struct{ name, key string }{
 }
 
 type globalSearchQuery struct {
-	text    string
-	filters bson.A
-	places  [len(globalSearchPlaces)][]string
+	text     string
+	pageSize int64
+	filters  bson.A
+	places   [len(globalSearchPlaces)][]string
 }
 
 // Search words outside operators form the ordinary text query. Quoted values
@@ -68,6 +69,12 @@ func parseGlobalSearch(query, lang string, now time.Time) globalSearchQuery {
 		if hasColon && !quoted {
 			if strings.HasPrefix(value, `"`) && strings.HasSuffix(value, `"`) && len(value) >= 2 {
 				value = value[1 : len(value)-1]
+			}
+			if strings.EqualFold(op, "limit") || strings.EqualFold(op, tr(lang, msg("operator-limit"))) {
+				if size, err := strconv.ParseUint(value, 10, 32); err == nil && size > 0 {
+					parsed.pageSize = int64(min(size, 500))
+					continue
+				}
 			}
 			if value != "" {
 				for i, operator := range globalSearchOperators {
@@ -105,7 +112,7 @@ func parseGlobalSearch(query, lang string, now time.Time) globalSearchQuery {
 			parsed.filters = append(parsed.filters, bson.M{"$or": group})
 		}
 	}
-	if len(parsed.filters) == 0 && !slices.ContainsFunc(parsed.places[:], func(values []string) bool {
+	if parsed.pageSize == 0 && len(parsed.filters) == 0 && !slices.ContainsFunc(parsed.places[:], func(values []string) bool {
 		return len(values) != 0
 	}) {
 		parsed.text = query

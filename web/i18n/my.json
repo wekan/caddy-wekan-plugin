@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - *<n>* သည် စာမျက်နှာတစ်ခုလျှင် ပြသမည့် ကတ်အရေအတွက်ကို ဖော်ပြသော အပေါင်းကိန်းပြည့် ဖြစ်သည်။",
+  "operator-limit": "ကန့်သတ်ချက်",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - ကတ်နံပါတ် *<number>* ဖြစ်သော ကတ်များ",
   "operator-description": "ဖော်ပြချက်",
   "operator-number": "နံပါတ်",

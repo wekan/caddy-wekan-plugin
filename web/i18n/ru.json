@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - где *<n>* положительное целое определяющее количество карточек на одной странице.",
+  "operator-limit": "лимит",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - карточки, номер которых *<number>*",
   "operator-description": "описание",
   "operator-number": "номер",

@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - onde *<n>* é um número positivo que indica o número de cartões a mostrar por página.",
+  "operator-limit": "limite",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - cartões cujo número de cartão é *<number>*",
   "operator-description": "descrição",
   "operator-number": "número",

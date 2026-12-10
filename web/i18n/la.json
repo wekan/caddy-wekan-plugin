@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - ubi *<n>* est numerus integer positivus qui numerum chartarum in quaque pagina monstrandarum indicat.",
+  "operator-limit": "limes",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - chartae quarum numerus est *<number>*",
   "operator-description": "descriptio",
   "operator-number": "numerus",

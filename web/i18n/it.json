@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - dove *<n>* è un numero intero positivo che esprime il numero delle schede da visualizzare per pagina.",
+  "operator-limit": "limite",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - schede il cui numero è *<number>*",
   "operator-description": "descrizione",
   "operator-number": "numero",

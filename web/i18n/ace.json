@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - nyang *<n>* angka bulat positif nyang peunyata jumlah kad nyang geupeudeuh tiep halaman.",
+  "operator-limit": "bataih",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - kad nyang lumboi kad jih *<number>*",
   "operator-description": "peunjelaih",
   "operator-number": "angka",

@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - جہاں *<n>* ایک مثبت صحیح عدد ہے جو بتاتا ہے کہ فی صفحہ کتنے کارڈز دکھائے جائیں۔",
+  "operator-limit": "حد",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - وہ کارڈز جن کا کارڈ نمبر *<number>* ہے",
   "operator-description": "تفصیل",
   "operator-number": "نمبر",

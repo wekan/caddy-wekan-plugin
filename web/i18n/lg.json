@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - wa *<n>* kiri positive integer expressing namba lya kaadi eri ba displayed per muko.",
+  "operator-limit": "ekkomo",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - kaadi whose kaadi namba kiri *<number>*",
   "operator-description": "kunnyonnyola",
   "operator-number": "namba",

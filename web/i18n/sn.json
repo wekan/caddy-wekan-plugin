@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - apo *<n>* inhamba yakazara iri pamusoro pe zero inoratidza kuti makadhi mangani anoratidzwa papeji imwe neimwe.",
+  "operator-limit": "muganho",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - makadhi ane nhamba yekadhi *<number>*",
   "operator-description": "tsananguro",
   "operator-number": "nhamba",

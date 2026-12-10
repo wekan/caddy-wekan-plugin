@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - diin an *<n>* positibo nga integer nga nagpapakita han ihap han card nga ipapakita kada pahina.",
+  "operator-limit": "utlanan",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - mga kard nga an numero amo an *<number>*",
   "operator-description": "paghulagway",
   "operator-number": "numero",

@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - onde *<n>* ye un númberu enteru positivu que indica cuántes tarxetes se van mostrar por páxina.",
+  "operator-limit": "límite",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - tarxetes col númberu de tarxeta *<number>*",
   "operator-description": "descripción",
   "operator-number": "númberu",

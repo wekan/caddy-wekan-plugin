@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - induve *<n>* hè un numeru interu pusitivu chì indica u numeru di carte da mustrà per pagina.",
+  "operator-limit": "limite",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - carte chì anu u numeru di carta *<number>*",
   "operator-description": "descrizzione",
   "operator-number": "numeru",

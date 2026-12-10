@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - *<n>* በእያንዳንዱ ገጽ የሚታዩትን ካርዶች ብዛት የሚገልጽ አዎንታዊ ኢንቲጀር ሲሆን።",
+  "operator-limit": "ገደብ",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - የካርድ ቁጥራቸው *<number>* የሆኑ ካርዶች",
   "operator-description": "መግለጫ",
   "operator-number": "ቁጥር",

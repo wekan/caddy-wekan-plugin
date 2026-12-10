@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - ku *<n>* është numër i plotë pozitiv që tregon numrin e kartave për faqe.",
+  "operator-limit": "kufiri",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - kartat, numri i kartës së të cilave është *<number>*",
   "operator-description": "përshkrimi",
   "operator-number": "numër",

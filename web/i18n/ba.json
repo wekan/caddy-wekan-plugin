@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` — *<n>* һәр биттә күрһәтеләсәк карточкалар һанын белдергән ыңғай бөтөн һан.",
+  "operator-limit": "сик",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` — карточка һаны *<number>* булған карточкалар",
   "operator-description": "тасуирлама",
   "operator-number": "һан",

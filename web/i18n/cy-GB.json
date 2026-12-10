@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - ​​lle mae *<n>* yn gyfanrif positif yn mynegi nifer y cardiau i'w harddangos ar bob tudalen.",
+  "operator-limit": "terfyn",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - cardiau a'u rhif cerdyn yn *<number>*",
   "operator-description": "disgrifiad",
   "operator-number": "rhif",

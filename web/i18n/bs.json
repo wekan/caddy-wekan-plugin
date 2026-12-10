@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - gdje je *<n>* pozitivan cijeli broj koji određuje broj kartica prikazanih po stranici.",
+  "operator-limit": "ograničenje",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - kartice čiji je broj *<number>*",
   "operator-description": "opis",
   "operator-number": "broj",

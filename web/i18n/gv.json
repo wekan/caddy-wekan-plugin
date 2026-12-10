@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - raad ta *<n>* slane-earroo mie ta soilshaghey earroo ny kaartyn dy ve taishbynit er dagh duillag.",
+  "operator-limit": "eallagh",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - kaartyn ta'n earroo kaart oc *<number>*",
   "operator-description": "coontey",
   "operator-number": "earroo",

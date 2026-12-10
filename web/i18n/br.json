@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - un niver anterin pozitivel eo *<n>* hag a ro an niver a gartennoù da ziskouez dre bajenn.",
+  "operator-limit": "bevenn",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - ar c'hartennoù a zo o niverenn *<number>*",
   "operator-description": "deskrivadur",
   "operator-number": "niverenn",

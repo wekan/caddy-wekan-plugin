@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - *<n>* ኣብ ነፍሲ ወከፍ ገጽ ዝረኣዩ ብዝሒ ካርድታት ዝገልጽ ኣወንታዊ ምሉእ ቁጽሪ እዩ።",
+  "operator-limit": "ደረት",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - ቁጽሪ ካርደን *<number>* ዝኾነ ካርድታት",
   "operator-description": "መግለጺ",
   "operator-number": "ቁጽሪ",

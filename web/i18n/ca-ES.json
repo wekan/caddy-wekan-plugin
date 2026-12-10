@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - on *<n>* és un nombre enter positiu que expressa el nombre de fitxes que es mostraran per pàgina.",
+  "operator-limit": "límit",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - targetes amb el número de targeta *<number>*",
   "operator-description": "descripció",
   "operator-number": "número",

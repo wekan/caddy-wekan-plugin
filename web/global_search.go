@@ -18,11 +18,15 @@ type globalSearchResult struct {
 }
 
 func (s *Server) globalSearch(w http.ResponseWriter, r *http.Request, u *User) {
-	const pageSize = 50
+	const defaultPageSize = 50
 	ctx := r.Context()
 	term := boardSearchText(r.URL.Query().Get("q"))
 	lang := languageOf(r, u).Tag
 	query := parseGlobalSearch(term, lang, time.Now())
+	pageSize := query.pageSize
+	if pageSize == 0 {
+		pageSize = defaultPageSize
+	}
 	page, _ := strconv.ParseInt(r.URL.Query().Get("page"), 10, 32)
 	page = max(1, page)
 	skip := (page - 1) * pageSize
@@ -61,7 +65,7 @@ func (s *Server) globalSearch(w http.ResponseWriter, r *http.Request, u *User) {
 			cur, err := cardsCollection.Find(ctx, selector, options.Find().SetSkip(skip).
 				SetProjection(bson.M{"title": 1, "listId": 1, "swimlaneId": 1}).
 				SetSort(bson.D{{Key: "sort", Value: 1}, {Key: "_id", Value: 1}}).
-				SetLimit(int64(pageSize+1-len(results))))
+				SetLimit(pageSize+1-int64(len(results))))
 			var cards []Card
 			if err != nil || cur.All(ctx, &cards) != nil {
 				http.Error(w, "Search unavailable", http.StatusInternalServerError)
@@ -81,7 +85,7 @@ func (s *Server) globalSearch(w http.ResponseWriter, r *http.Request, u *User) {
 				results = append(results, result)
 			}
 			skip = 0
-			if len(results) > pageSize {
+			if int64(len(results)) > pageSize {
 				break
 			}
 		}
@@ -90,7 +94,7 @@ func (s *Server) globalSearch(w http.ResponseWriter, r *http.Request, u *User) {
 	if term != "" && page > 1 {
 		previous = page - 1
 	}
-	if len(results) > pageSize {
+	if int64(len(results)) > pageSize {
 		next = page + 1
 		results = results[:pageSize]
 	}
@@ -101,7 +105,7 @@ func (s *Server) globalSearch(w http.ResponseWriter, r *http.Request, u *User) {
 }
 
 func globalSearchInstructions(lang string) []string {
-	var replacements []string
+	replacements := []string{"__operator_limit__", tr(lang, "operator-limit")}
 	for _, op := range globalSearchOperators {
 		replacements = append(replacements, "__operator_"+op.name+"__", tr(lang, op.key))
 	}
@@ -118,7 +122,7 @@ func globalSearchInstructions(lang string) []string {
 	}
 	for _, key := range []string{
 		msg("globalSearch-instructions-operator-board"), msg("globalSearch-instructions-operator-list"),
-		msg("globalSearch-instructions-operator-swimlane"), msg("globalSearch-instructions-operator-number"), msg("globalSearch-instructions-operator-due"), msg("globalSearch-instructions-operator-created"),
+		msg("globalSearch-instructions-operator-swimlane"), msg("globalSearch-instructions-operator-limit"), msg("globalSearch-instructions-operator-number"), msg("globalSearch-instructions-operator-due"), msg("globalSearch-instructions-operator-created"),
 		msg("globalSearch-instructions-operator-modified"), msg("globalSearch-instructions-notes-3-2"),
 		msg("globalSearch-instructions-notes-4"), msg("globalSearch-instructions-notes-5"),
 	} {

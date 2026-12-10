@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - जहाँ *<n>* हर पन्ना पर देखावल जाए वाला कार्ड संख्या बतावे वाला धनात्मक पूर्णांक बा।",
+  "operator-limit": "सीमा",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - जेकर कार्ड संख्या *<number>* बा ओह कार्डन के खोज",
   "operator-description": "विवरण",
   "operator-number": "संख्या",

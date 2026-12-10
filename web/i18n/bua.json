@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - *<n>* нь хуудаһан бүхэндэ харуулагдаха картануудай тоое зааһан эерэг бүхэли тоо.",
+  "operator-limit": "хизаар",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - картын дугаарынь *<number>* байһан картанууд",
   "operator-description": "тайлбари",
   "operator-number": "дугаар",

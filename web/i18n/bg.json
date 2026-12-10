@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - където *<n>* е положително цяло число, задаващо броя карти на страница.",
+  "operator-limit": "ограничение",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - карти, чийто номер е *<number>*",
   "operator-description": "описание",
   "operator-number": "номер",

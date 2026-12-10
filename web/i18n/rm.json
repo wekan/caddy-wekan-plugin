@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - nua che *<n>* è in dumber entir positiv che inditgescha il dumber da cartas da mussar per pagina.",
+  "operator-limit": "limite",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - cartas cun il numer da carta *<number>*",
   "operator-description": "descripziun",
   "operator-number": "numero",

@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-limit": "__operator_limit__:<n> - <n>为每页所显示的卡片数量，必须为正整数。",
+  "operator-limit": "限制",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - 卡片编号为 *<number>* 的卡片",
   "operator-description": "描述",
   "operator-number": "编号",

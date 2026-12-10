@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - ಇಲ್ಲಿ *<n>* ಪ್ರತಿ ಪುಟದಲ್ಲಿ ತೋರಿಸಬೇಕಾದ ಕಾರ್ಡ್‌ಗಳ ಸಂಖ್ಯೆಯನ್ನು ಸೂಚಿಸುವ ಧನಾತ್ಮಕ ಪೂರ್ಣಾಂಕವಾಗಿದೆ.",
+  "operator-limit": "ಮಿತಿ",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - ಕಾರ್ಡ್ ಸಂಖ್ಯೆ *<number>* ಆಗಿರುವ ಕಾರ್ಡ್‌ಗಳು",
   "operator-description": "ವಿವರಣೆ",
   "operator-number": "ಸಂಖ್ಯೆ",

@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - gdzie *<n>* to liczba naturalna określająca liczbę kart wyświetlanych na stronie.",
+  "operator-limit": "ograniczenie",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - karty, których numer karty to *<number>*",
   "operator-description": "opis",
   "operator-number": "numer",

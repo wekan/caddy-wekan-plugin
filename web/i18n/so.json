@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - halka *<n>* uu yahay tiro togan oo dhan oo sheegaysa tirada kaararka lagu muujinayo bog kasta.",
+  "operator-limit": "xad",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - kaararka lambarkooda kaarku yahay *<number>*",
   "operator-description": "sharraxaad",
   "operator-number": "tiro",

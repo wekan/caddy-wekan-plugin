@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - *<n>* сирэй аайы көрдөрүллэр карточка ахсаанын ыйар улахан нолуок бүтүн нүөмэр.",
+  "operator-limit": "хааччах",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - карточка нүөмэрэ *<number>* буолар карточкалар",
   "operator-description": "ойуулааһын",
   "operator-number": "нүөмэр",

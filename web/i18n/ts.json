@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - laha *<n>* ku nga nomboro leyi heleleke ya positivhi leyi kombisaka nhlayo ya makhadi lama nga ta kombisiwa eka tluka rin'wana na rin'wana.",
+  "operator-limit": "mpimo",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - makhadi lama nomboro ya wona ya khadi yi nga *<number>*",
   "operator-description": "nhlamuselo",
   "operator-number": "nhlayo",

@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - pomwe *<n>* ndi nambala yathunthu yoposa ziro yosonyeza chiwerengero cha makhadi oonetsedwa pa tsamba lililonse.",
+  "operator-limit": "malire",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - makhadi omwe nambala yake ya khadi ndi *<number>*",
   "operator-description": "mafotokozedwe",
   "operator-number": "nambala",

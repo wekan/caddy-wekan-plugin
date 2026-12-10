@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - nav wa'Daq 'anglu'bogh 'echletHommey mI' Del *<n>*. mI' naQ 'oHnIS; *<n>* tIn law' 0 tIn puS.",
+  "operator-limit": "vuS",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - 'echletHommey mI' *<number>*",
   "operator-description": "Del",
   "operator-number": "mI'",

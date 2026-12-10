@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - kung saan *<n>* ay a positive integer expressing the bilang of kards sa maging displayed per pahina.",
+  "operator-limit": "limitasyon",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - kards whose kard bilang ay *<number>*",
   "operator-description": "paglalarawan",
   "operator-number": "bilang",

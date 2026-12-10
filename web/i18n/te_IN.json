@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - ​​ఇక్కడ *<n>* అనేది ఒక పేజీకి ప్రదర్శించబడే కార్డ్‌ల సంఖ్యను వ్యక్తీకరించే ధనాత్మక పూర్ణాంకం.",
+  "operator-limit": "పరిమితి",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - కార్డు సంఖ్య *<number>* ఉన్న కార్డులు",
   "operator-description": "వివరణ",
   "operator-number": "సంఖ్య",

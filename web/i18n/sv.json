@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - där *<n>* är en positivc integer utryckandes antalet kort som ska visas per sida.",
+  "operator-limit": "gräns",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - kort vars kortnummer är *<number>*",
   "operator-description": "beskrivning",
   "operator-number": "nummer",

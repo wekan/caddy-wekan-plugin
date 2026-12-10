@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - aho *<n>* ari igitigiri cuzuye kirenga zero cerekana amakarata yerekanwa ku rupapuro rumwe.",
+  "operator-limit": "urugero",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - amakarata afise inomero y'ikarata *<number>*",
   "operator-description": "insiguro",
   "operator-number": "igitigiri",

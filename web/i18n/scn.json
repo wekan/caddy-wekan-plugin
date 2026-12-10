@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - unni *<n>* è nu numero intero positivo che esprime lu numero dî schede da ammustrare pi pagina.",
+  "operator-limit": "limite",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - carti cu lu nùmmaru *<number>*",
   "operator-description": "discrizzzioni",
   "operator-number": "numero",

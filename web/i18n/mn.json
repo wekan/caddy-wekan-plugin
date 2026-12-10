@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` — *<n>* нь нэг хуудсанд харуулах картын тоог заасан эерэг бүхэл тоо байна.",
+  "operator-limit": "хязгаар",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - картын дугаар нь *<number>* байгаа картууд",
   "operator-description": "Тайлбар",
   "operator-number": "дугаар",

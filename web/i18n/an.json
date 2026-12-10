@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - donde *<n>* es un entero positivo que expresa el número de tarchetas que se mostrarán por página.",
+  "operator-limit": "límite",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - tarchetas cuyo número de tarcheta es *<number>*",
   "operator-description": "descripción",
   "operator-number": "número",

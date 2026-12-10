@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` – wo *<n>* eng positive Ganzzahl ass, déi déi Anzahl Kaarten pro Seite darstellt.",
+  "operator-limit": "Begrenzung",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` – Kaarten mat den Kartennummer *<number>*",
   "operator-description": "Beschreiwung",
   "operator-number": "nummer",

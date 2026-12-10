@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - ahol *<n>* egy pozitív egész szám, amely az oldalanként megjelenítendő kártyák számát fejezi ki.",
+  "operator-limit": "határérték",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - kártyák, amelyek kártyaszáma *<number>*",
   "operator-description": "leírás",
   "operator-number": "szám",

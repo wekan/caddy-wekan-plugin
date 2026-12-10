@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - जिथे *<n>* हा प्रत्येक पृष्ठावर दाखवायच्या कार्डांची संख्या दर्शवणारा धन पूर्णांक आहे.",
+  "operator-limit": "मर्यादा",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - कार्ड क्रमांक *<number>* असलेली कार्डे",
   "operator-description": "वर्णन",
   "operator-number": "संख्या",

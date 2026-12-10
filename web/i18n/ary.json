@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - حيث يكون *<n>* عدداً صحيحاً موجباً يعبّر عن عدد البطاقات المعروضة في كل صفحة.",
+  "operator-limit": "حد",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - البطاقات التي رقمها *<number>*",
   "operator-description": "وصف",
   "operator-number": "رقم",

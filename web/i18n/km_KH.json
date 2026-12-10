@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - ​​ដែល *<n>* ជាចំនួនគត់វិជ្ជមានដែលបង្ហាញពីចំនួនសន្លឹកបៀដែលត្រូវបង្ហាញក្នុងមួយទំព័រ។",
+  "operator-limit": "ដែនកំណត់",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - កាតដែលមានលេខកាត *<number>*",
   "operator-description": "ការពិពណ៌នា",
   "operator-number": "លេខ",

@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - addò *<n>* è nu nummero intero positivo che esprime 'o nummero d' 'e carte da visualizzare pe paggena.",
+  "operator-limit": "limite",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - carte 'o cui nummero è *<number>*",
   "operator-description": "descrizzione",
   "operator-number": "numero",

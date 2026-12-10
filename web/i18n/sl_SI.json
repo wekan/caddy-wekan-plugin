@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` – *<n>* je pozitivno celo število, ki določa število kartic za prikaz na stran.",
+  "operator-limit": "omejitev",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - kartice, katerih številka je *<number>*",
   "operator-description": "opis",
   "operator-number": "številka",

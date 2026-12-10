@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - *<n>* кашни страницӑра кӑтартмалли карточкӑсен хисепне палӑртакан ыңӑшлӑ пӗтӗм хисеп.",
+  "operator-limit": "чикӗ",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - карточка хисепӗ *<number>* пулнӑ карточкӑсем",
   "operator-description": "ӑнлантару",
   "operator-number": "хисеп",

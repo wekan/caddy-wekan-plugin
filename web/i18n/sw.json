@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - ​​ambapo *<n>* ni nambari kamili inayoonyesha idadi ya kadi zitakazoonyeshwa kwa kila ukurasa.",
+  "operator-limit": "kikomo",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - kadi ambazo nambari yake ya kadi ni *<number>*",
   "operator-description": "maelezo",
   "operator-number": "nambari",

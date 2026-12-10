@@ -41,6 +41,16 @@ func TestGlobalSearchPagination(t *testing.T) {
 	if res.StatusCode != 200 || strings.Count(second, "result-card-wrapper") != 2 || !strings.Contains(second, "js-prev-page") || strings.Contains(second, "js-next-page") {
 		t.Fatalf("second page must contain 2 results and a previous link, got HTTP %d", res.StatusCode)
 	}
+	limited := base + "+limit%3A51"
+	res, first = get(t, client, limited)
+	if res.StatusCode != 200 || strings.Count(first, "result-card-wrapper") != 51 ||
+		!strings.Contains(first, `name="q" value="Needle limit:51"`) || !strings.Contains(first, "js-next-page") {
+		t.Fatalf("the page size should apply across boards and be retained for navigation, got HTTP %d", res.StatusCode)
+	}
+	res, second = get(t, client, limited+"&page=2")
+	if res.StatusCode != 200 || strings.Count(second, "result-card-wrapper") != 1 || strings.Contains(second, "js-next-page") {
+		t.Fatalf("the final page should contain only the remaining result, got HTTP %d", res.StatusCode)
+	}
 	w.seedUser(t, "rob", "pw")
 	outsider := w.client(t)
 	w.signIn(t, outsider, "rob", "pw")
@@ -111,5 +121,24 @@ func TestGlobalSearchQueryGroups(t *testing.T) {
 	weekEnd := time.Date(2026, 12, 14, 0, 0, 0, 0, time.UTC)
 	if created := query.filters[2].(bson.M)["createdAt"].(bson.M)["$lt"]; created != weekEnd {
 		t.Fatalf("week cutoff must be Monday at midnight, got %v", created)
+	}
+}
+
+func TestGlobalSearchPageSize(t *testing.T) {
+	now := time.Now()
+	for _, tc := range []struct {
+		query string
+		text  string
+		size  int64
+	}{
+		{"Needle raja:2", "Needle", 2},
+		{"raja:2 limit:3", "", 3},
+		{"limit:0", "limit:0", 0},
+		{"limit:9999", "", 500},
+	} {
+		query := parseGlobalSearch(tc.query, "fi", now)
+		if query.text != tc.text || query.pageSize != tc.size {
+			t.Errorf("%q: got text %q and page size %d, want %q and %d", tc.query, query.text, query.pageSize, tc.text, tc.size)
+		}
 	}
 }

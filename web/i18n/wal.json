@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - *<n>* issi sinttan bessettana koshshiya kaardiyaata qoodaa erissiya loo'o kumetta qoodaa.",
+  "operator-limit": "dorttaa",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - kaardiyaa payduwaa *<number>* gidiya kaardiyata",
   "operator-description": "qonccissuwaa",
   "operator-number": "qoodaa",

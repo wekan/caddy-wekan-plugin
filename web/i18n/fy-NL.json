@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - ​​wêrby *<n>* in posityf hiel getal is dat it oantal kaarten útdrukt dat per side werjûn wurde moat.",
+  "operator-limit": "beheine",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - kaarten mei kaartnûmer *<number>*",
   "operator-description": "beskriuwing",
   "operator-number": "nûmer",

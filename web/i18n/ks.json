@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - یِتھ *<n>* ہر صفحس پؠٹھ ہاونہٕ یِنہٕ وٲلؠن کارڈن ہُنٛد مثبت صحیح عدد آسِہ۔",
+  "operator-limit": "حد",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - تِم کارڈ یِمن ہُنٛد کارڈ نمبر *<number>* چھُ",
   "operator-description": "تفصیل",
   "operator-number": "نمبر",

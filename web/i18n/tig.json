@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - *<n>* ኣብ ነፍሲ ወከፍ ገጽ ዝርኣያ ወረቀት ካርዳት ብዝሒ ዝገልጽ ኣወንታዊ ምሉእ ቍጽሪ እዩ።",
+  "operator-limit": "ወሰን",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - ቍጽሪ ካርደን *<number>* ዝኾነ ወረቀት ካርዳት",
   "operator-description": "ዋስፎ",
   "operator-number": "ቍጽሪ",

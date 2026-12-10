@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - дар он *<n>* адади бутуни мусбатест, ки шумораи кортҳои намоишшавандаро дар ҳар саҳифа ифода мекунад.",
+  "operator-limit": "маҳдудият",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - кортҳое, ки рақами корташон *<number>* аст",
   "operator-description": "тавсиф",
   "operator-number": "рақам",

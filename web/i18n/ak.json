@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - *<n>* yɛ nɔma mũ a ɛboro 0 a ɛkyerɛ kaad dodow a wɔbɛkyerɛ wɔ kratafa biara so.",
+  "operator-limit": "ano",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - kaad a ne nɔma yɛ *<number>*",
   "operator-description": "nkyerɛmu",
   "operator-number": "nɔma",

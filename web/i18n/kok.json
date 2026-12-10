@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - *<n>* हो दरेक पानार दाखोवपाच्या कार्डांची संख्या सांगपी धन पूर्णांक.",
+  "operator-limit": "मर्यादा",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - कार्ड क्रमांक *<number>* आशिल्लीं कार्डां",
   "operator-description": "वर्णन",
   "operator-number": "क्रमांक",

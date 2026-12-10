@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - *<n>* em namba i no gat hap na i bikpela moa long 0, i makim hamas kat bilong soim long wan wan pes.",
+  "operator-limit": "maksimum",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - ol kat i gat namba *<number>*",
   "operator-description": "Toksave",
   "operator-number": "namba",

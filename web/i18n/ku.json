@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - ku *<n>* hejmareke tam a erênî ye û hejmara kartên ku di her rûpelê de tên nîşandan diyar dike.",
+  "operator-limit": "sînor",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - kartên ku hejmara kartê wan *<number>* e",
   "operator-description": "danasîn",
   "operator-number": "hejmar",

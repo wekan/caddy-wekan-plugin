@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - kde *<n>* je kladné celé čízlo vyjadřující počet karet zobrazených na jedné ztránce.",
+  "operator-limit": "wobmjezowanje",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - karty, jejichž čízlo karty je *<number>*",
   "operator-description": "wopisanje",
   "operator-number": "čízlo",

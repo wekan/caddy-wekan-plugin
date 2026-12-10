@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - áit a bhfuil *<n>* ina shlánuimhir dheimhneach a léiríonn líon na gcártaí atá le taispeáint ar gach leathanach.",
+  "operator-limit": "teorainn",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - cártaí arb é *<number>* uimhir an chárta",
   "operator-description": "cur síos",
   "operator-number": "uimhir",

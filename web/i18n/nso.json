@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - moo *<n>* e lego palotlalo ya go feta lefeela ye e laetšago palo ya dikarata tše di tla bontšhwago letlakaleng le lengwe le le lengwe.",
+  "operator-limit": "mollwane",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - dikarata tše nomoro ya tšona ya karata e lego *<number>*",
   "operator-description": "tlhalošo",
   "operator-number": "nomoro",

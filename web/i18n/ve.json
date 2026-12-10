@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - hune *<n>* ya vha nomboro yo fhelelaho i re nṱha ha zero i sumbedzaho tshivhalo tsha makhadi a u sumbedza kha siaṱari ḽiṅwe na ḽiṅwe.",
+  "operator-limit": "mukano",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - makhadi ane nomboro ya khadi ya vha *<number>*",
   "operator-description": "ṱhaluso",
   "operator-number": "nomboro",

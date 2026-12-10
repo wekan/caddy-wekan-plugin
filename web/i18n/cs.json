@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - kde *<n>* je kladné celé číslo vyjadřující počet karet zobrazených na jedné stránce.",
+  "operator-limit": "omezení",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - karty, jejichž číslo karty je *<number>*",
   "operator-description": "popis",
   "operator-number": "číslo",

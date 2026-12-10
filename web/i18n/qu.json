@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - *<n>*qa sapa p'anqapi rikuchina kartakunap yupayninta niq aswan ch'usaqmanta hatun hunt'a yupaymi.",
+  "operator-limit": "saywa",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - kartakuna kartapa yupaynin *<number>* kaptin",
   "operator-description": "willakuy",
   "operator-number": "yupay",

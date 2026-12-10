@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - بو ییرده *<n>* هر بیر صحیفه‌ده کۉرسه‌تیله‌دیگن کارتلر سانینی بیلدیره‌دیگن مثبت بوتون سان.",
+  "operator-limit": "چیگره",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - کارت رقمی *<number>* بۉلگن کارتلر",
   "operator-description": "توصیفی",
   "operator-number": "رقم",

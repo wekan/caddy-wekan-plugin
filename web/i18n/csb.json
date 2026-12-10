@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - gdze *<n>* je dodatną całkòwitą lëczbą òznôczającą lëczbã kôrtów do pòkazaniô na starnie.",
+  "operator-limit": "ograniczenié",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - kôrtë z numerã *<number>*",
   "operator-description": "òpisënk",
   "operator-number": "lëczba",

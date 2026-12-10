@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - campa *<n>* cah ce positivo tlapoualli tlen quimati amatlapaltin tlapoualli tlanextililo ipan sesen amatl.",
+  "operator-limit": "nepantlaliztli",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - amatlapaltin yej inamatlapal tlapohualiz ca *<number>*",
   "operator-description": "tlahtolli",
   "operator-number": "tlapohualiztli",

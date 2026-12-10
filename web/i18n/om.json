@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - bakka *<n>* lakkoofsa guutuu poozatiivii ta’ee baay’ina kaardiiwwan fuula tokko irratti agarsiifaman ibsutti.",
+  "operator-limit": "daangaa",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - kaardiiwwan lakkoofsi kaardii isaanii *<number>* ta’e",
   "operator-description": "ibsa",
   "operator-number": "lakkoofsa",

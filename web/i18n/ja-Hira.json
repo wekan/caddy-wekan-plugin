@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - 「*<n>*」には、ページごとに表示されるカードの数を表す正の整数を指定します。",
+  "operator-limit": "制限",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - カード番号が *<number>* のカード",
   "operator-description": "詳細",
   "operator-number": "番号",

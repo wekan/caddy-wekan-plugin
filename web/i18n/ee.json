@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - teƒe si *<n>* nye blibo si le 0 dzi, si fia kaɖiwo ƒe xexlẽme si woafia le axa ɖesiaɖe dzi.",
+  "operator-limit": "seƒoƒo",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - kaɖi siwo ƒe kaɖi ƒe xexlẽme nye *<number>*",
   "operator-description": "numeɖeɖe",
   "operator-number": "xexlẽme",

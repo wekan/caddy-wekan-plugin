@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - ​​waar *<n>* 'n positiewe heelgetal is wat die aantal kaarte wat per bladsy vertoon moet word, uitdruk.",
+  "operator-limit": "beperk",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - kaarte waarvan die kaartnommer *<number>* is",
   "operator-description": "beskrywing",
   "operator-number": "nommer",

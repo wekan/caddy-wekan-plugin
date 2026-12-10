@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - kie *<n>* estas pozitiva entjero esprimanta la nombron de kartoj montrotaj per paĝo.",
+  "operator-limit": "limo",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - kartoj kies karta numero estas *<number>*",
   "operator-description": "priskribo",
   "operator-number": "nombro",

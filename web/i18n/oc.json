@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - *<n>* es un nombre entièr positiu que definís lo nombre de cartas de mostrar per pagina.",
+  "operator-limit": "límit",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - cartas que lor numèro de carta es *<number>*",
   "operator-description": "descripció",
   "operator-number": "numèro",

@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - کە *<n>* ژمارەیەکی تەواوی ئەرێنییە و ژمارەی کارتەکانی پیشاندراو لە هەر پەڕەیەک دەردەبڕێت.",
+  "operator-limit": "سنوور",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - ئەو کارتانەی ژمارەی کارتەکەیان *<number>*ە",
   "operator-description": "وەسف",
   "operator-number": "ژمارە",

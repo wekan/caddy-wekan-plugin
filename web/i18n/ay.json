@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - where *<n>* awa a positive integer expressing the jakhu -na tarjetanaka ukaru be displayed per page.",
+  "operator-limit": "tupu",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - tarjetanaka whose tarjeta jakhu awa *<number>*",
   "operator-description": "qhanañchäwi",
   "operator-number": "jakhu",

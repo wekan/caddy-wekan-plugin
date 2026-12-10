@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - *<n>* kisitsisaavoq positiviusoq kortsit quppernermi ataasiakkaani takutinneqartussat amerlassusiannik nalunaarsuisoq.",
+  "operator-limit": "killiliissut",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - kortsit normuat *<number>*-iusoq",
   "operator-description": "nassuiaat",
   "operator-number": "normu",

@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - بۇ يەردە * <n> ​​* ھەر بىر بەتتە كۆرسىتىلىدىغان كارتا سانىنى ئىپادىلەيدىغان ئاكتىپ پۈتۈن سان.",
+  "operator-limit": "چەك",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - كارتا نومۇرى *<number>* بولغان كارتىلار",
   "operator-description": "چۈشەندۈرۈش",
   "operator-number": "نومۇر",

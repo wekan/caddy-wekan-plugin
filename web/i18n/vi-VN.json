@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - trong đó *<n>* là một số nguyên dương thể hiện số lượng thẻ được hiển thị trên mỗi trang.",
+  "operator-limit": "giới hạn",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - các thẻ có số thẻ là *<number>*",
   "operator-description": "mô tả",
   "operator-number": "số",

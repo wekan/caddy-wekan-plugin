@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - *<n>* ഓരോ പേജിലും കാണിക്കേണ്ട കാർഡുകളുടെ എണ്ണം പറയുന്ന ധനാത്മക പൂർണ്ണസംഖ്യയാണ്.",
+  "operator-limit": "പരിധി",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - കാർഡ് നമ്പർ *<number>* ആയ കാർഡുകൾ",
   "operator-description": "വിവരണം",
   "operator-number": "സംഖ്യ",

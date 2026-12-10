@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - სადაც *<n>* არის დადებითი მთელი რიცხვი, გვერდზე საჩვენებელი ბარათების რაოდენობა.",
+  "operator-limit": "ლიმიტი",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - ბარათები, რომელთა ნომერია *<number>*",
   "operator-description": "აღწერა",
   "operator-number": "ნომერი",

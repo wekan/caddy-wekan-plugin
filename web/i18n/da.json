@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - hvor *<n>* er et positivt heltal, der angiver antallet af kort, som vises pr. side.",
+  "operator-limit": "grænse",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - kort hvis kortnummer er *<number>*",
   "operator-description": "beskrivelse",
   "operator-number": "nummer",

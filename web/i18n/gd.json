@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - far a bheil *<n>* na shlàn-àireamh dheimhinneach airson àireamh nan cairtean gach duilleag.",
+  "operator-limit": "crìoch",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - cairtean aig a bheil àireamh na cairt *<number>*",
   "operator-description": "tuairisgeul",
   "operator-number": "àireamh",

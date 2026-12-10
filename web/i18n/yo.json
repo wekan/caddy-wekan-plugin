@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - ​​nibiti *<n>* jẹ odidi rere ti n ṣalaye nọmba awọn kaadi ti yoo han ni oju-iwe kan.",
+  "operator-limit": "ifilelẹ lọ",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - àwọn kaadi tí nọ́mbà wọn jẹ́ *<number>*",
   "operator-description": "apejuwe",
   "operator-number": "nọ́mbà",

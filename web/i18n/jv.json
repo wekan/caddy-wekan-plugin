@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - ing ngendi *<n>* yaiku wilangan wutuh positif kanggo cacah kertu sing ditampilake saben kaca.",
+  "operator-limit": "wates",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - kertu sing nomer kertuné *<number>*",
   "operator-description": "katrangan",
   "operator-number": "nomer",

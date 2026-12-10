@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - wea *<n>* i wan positive integer expressing number blong ol kad long stap displayed per page.",
+  "operator-limit": "limitim",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - ol kad whose kad number i *<number>*",
   "operator-description": "diskripsen",
   "operator-number": "namba",

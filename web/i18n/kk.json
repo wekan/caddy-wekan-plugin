@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - мұнда *<n>* әр бетте көрсетілетін карточкалар санын білдіретін оң бүтін сан.",
+  "operator-limit": "шек",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - карточка нөмірі *<number>* болатын карточкалар",
   "operator-description": "сипаттама",
   "operator-number": "нөмір",

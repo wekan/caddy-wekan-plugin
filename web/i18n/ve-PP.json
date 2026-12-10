@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - *<n>* om kogonaine lugu, mi om suremb 0: kartoiden lugumär joga lehtpolel.",
+  "operator-limit": "ülimär",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - kartad, miččiden kartan nomer om *<number>*",
   "operator-description": "Kirjutuz",
   "operator-number": "lugu",

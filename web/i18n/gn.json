@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - *<n>* ha'e papapy oku'éva ha iporãva omombe'úva mboy kuatia'ípa ojehechaukáta peteĩteĩ kuatiaroguépe.",
+  "operator-limit": "jokoha",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - kuatia'i ipapapy ha'éva *<number>*",
   "operator-description": "ñemombe'u",
   "operator-number": "papapy",

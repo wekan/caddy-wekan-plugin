@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - dove *<n>* è un numero intero positivo che esprime il numero des cjartis da visualizzare par pagina.",
+  "operator-limit": "limit",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - cjartis il cui numero è *<number>*",
   "operator-description": "descrizion",
   "operator-number": "numar",

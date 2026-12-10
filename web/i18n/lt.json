@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` – kur *<n>* yra teigiamas sveikasis skaičius, išreiškiantis kortelių, kurios turi būti rodomos puslapyje, skaičių.",
+  "operator-limit": "riba",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - kortelės, kurių kortelės numeris yra *<number>*",
   "operator-description": "aprašymas",
   "operator-number": "numeris",

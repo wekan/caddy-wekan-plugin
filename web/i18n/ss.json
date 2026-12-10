@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - lapho *<n>* kuyinombolo lephelele lenkhulu kunaziro lekhombisa linani lemakhadi latawukhonjiswa ekhasini ngalinye.",
+  "operator-limit": "umkhawulo",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - emakhadi lanenombolo yelikhadi lengu-*<number>*",
   "operator-description": "inchazelo",
   "operator-number": "inombolo",

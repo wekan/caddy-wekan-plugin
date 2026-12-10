@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - כאשר *<n>* הוא מספר שלם וחיובי שמבטא את מספר הכרטיסים שיופיעו בכל עמוד.",
+  "operator-limit": "הגבלה",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - כרטיסים שמספר הכרטיס שלהם הוא *<number>*",
   "operator-description": "תיאור",
   "operator-number": "מספר",

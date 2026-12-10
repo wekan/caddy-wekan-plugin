@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - இங்கு *<n>* என்பது ஒரு பக்கத்தில் காட்டப்பட வேண்டிய அட்டைகளின் எண்ணிக்கையைக் குறிக்கும் நேர்மறை முழு எண்.",
+  "operator-limit": "வரம்பு",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - அட்டை எண் *<number>* உள்ள அட்டைகள்",
   "operator-description": "விவரம்",
   "operator-number": "எண்",

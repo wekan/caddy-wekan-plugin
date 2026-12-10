@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - fejn *<n>* huwa numru sħiħ pożittiv li jindika kemm karti jintwerew f’kull paġna.",
+  "operator-limit": "limitu",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - karti li n-numru tal-karta tagħhom huwa *<number>*",
   "operator-description": "deskrizzjoni",
   "operator-number": "numru",

@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - монда *<n>* һәр биттә күрсәтелә торган карточкалар санын белдерүче уңай бөтен сан.",
+  "operator-limit": "чик",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` — карточка номеры *<number>* булган карточкалар",
   "operator-description": "тасвирлама",
   "operator-number": "номер",

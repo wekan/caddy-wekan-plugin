@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - in ue *<n>* est unu nùmeru intreu positivu chi indicat su nùmeru de cartas de mustrare pro pàgina.",
+  "operator-limit": "lìmite",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - cartas chi tenent su nùmeru *<number>*",
   "operator-description": "descritzione",
   "operator-number": "nùmeru",

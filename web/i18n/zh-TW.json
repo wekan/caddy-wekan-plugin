@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - 其中 *<n>* 是一個正整數，表示每頁要顯示的卡片數量。",
+  "operator-limit": "限制",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - 卡號為 *<number>* 的卡片",
   "operator-description": "描述",
   "operator-number": "數字",

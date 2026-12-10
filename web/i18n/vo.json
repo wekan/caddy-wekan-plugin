@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - *<n>* binon valodanum positik, kel lonon mödoti kadas pojonöl pro pad alik.",
+  "operator-limit": "mied",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - kads kels labons numi kadik *<number>*",
   "operator-description": "beskrib",
   "operator-number": "nüm",

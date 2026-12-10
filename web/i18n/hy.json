@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - ​​որտեղ *<n>*-ը դրական ամբողջ թիվ է, որն արտահայտում է մեկ էջում ցուցադրվող քարտերի քանակը:",
+  "operator-limit": "սահմանափակում",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - քարտեր, որոնց քարտի համարը *<number>* է",
   "operator-description": "նկարագրությունը",
   "operator-number": "համար",

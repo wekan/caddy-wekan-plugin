@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - ​​apho *<n>* iyinani elipheleleyo elibonisa inani lamakhadi aza kuboniswa kwiphepha ngalinye.",
+  "operator-limit": "umda",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - amakhadi anenombolo yekhadi engu-*<number>*",
   "operator-description": "inkcazelo",
   "operator-number": "inombolo",

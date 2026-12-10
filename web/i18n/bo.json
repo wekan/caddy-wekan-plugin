@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - *<n>* ནི་ཤོག་ངོས་རེར་སྟོན་རྒྱུའི་བྱང་བུའི་གྲངས་མཚོན་པའི་ཕོ་གྲངས་ཧྲིལ་པོ་ཞིག་ཡིན།",
+  "operator-limit": "ཚད།",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - བྱང་བུ་ཆུང་བའི་ཨང་གྲངས་ *<number>* ཡིན་པའི་བྱང་བུ་ཆུང་བ།",
   "operator-description": "འགྲེལ་བཤད།",
   "operator-number": "ཨང་གྲངས།",

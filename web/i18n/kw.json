@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - le may ma *<n>* niver kowal posek ow tiskwedhes niver an kartennow dre folen.",
+  "operator-limit": "fin",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - kartennow a'n niver karten yw *<number>*",
   "operator-description": "deskrifans",
   "operator-number": "niver",

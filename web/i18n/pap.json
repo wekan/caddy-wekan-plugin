@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - donde *<n>* ta un entero positibo ku expresa e número di karchinan ku se mustraán pa página.",
+  "operator-limit": "límite",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - karchinan cuyo número di karchi ta *<number>*",
   "operator-description": "deskripshon",
   "operator-number": "número",

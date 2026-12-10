@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - *<n>* ᎣᏍᏓ ᏗᎾᏎᎸ ᎾᏍᎩ ᏌᏊ ᎤᏆᏓᏛ ᎾᎿ ᏗᎪᏩᏛᏗ ᏗᎪᏪᎵ ᏗᏍᏗ ᎢᎦᎢ ᎠᏎᎯᎯ.",
+  "operator-limit": "ᎢᎦᎢ ᎤᏟᏍᏗ",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - ᎪᏪᎵ ᎤᏍᏗ ᎢᎦᎢ *<number>* ᎨᏒ ᏗᎪᏪᎵ ᏗᏍᏗ",
   "operator-description": "ᎧᏃᎮᏓ",
   "operator-number": "ᎢᎦᎢ",

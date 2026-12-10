@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - kwa *<n>* ke e e siameng integer expressing palo ya dikarata go nna displayed ka nngwe tsebe.",
+  "operator-limit": "tekanyetso",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - dikarata whose karata palo ke *<number>*",
   "operator-description": "tlhaloso",
   "operator-number": "palo",

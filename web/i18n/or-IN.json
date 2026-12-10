@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - ଯେଉଁଠାରେ *<n>* ହେଉଛି ଏକ ସକାରାତ୍ମକ ପୂର୍ଣ୍ଣ ସଂଖ୍ୟା ଯାହା ପ୍ରତି ପୃଷ୍ଠାରେ ପ୍ରଦର୍ଶିତ ହେବାକୁ ଥିବା କାର୍ଡ ସଂଖ୍ୟାକୁ ଦର୍ଶାଏ।",
+  "operator-limit": "ସୀମା",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - ଯେଉଁ କାର୍ଡର କାର୍ଡ ସଂଖ୍ୟା *<number>*",
   "operator-description": "ବର୍ଣ୍ଣନା",
   "operator-number": "ସଂଖ୍ୟା",

@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - na *<n>* e dua na naba taucoko vinaka e vakaraitaka na iwiliwili ni kadi me vakaraitaki ena tabana yadua.",
+  "operator-limit": "iyalayala",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - kadi e *<number>* na naba ni kena kadi",
   "operator-description": "ivakamacala",
   "operator-number": "naba",

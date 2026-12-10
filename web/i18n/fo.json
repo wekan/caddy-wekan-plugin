@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - har *<n>* er eitt positivt heiltal, sum sigur, hvussu nógv kort skulu vísast á hvørjari síðu.",
+  "operator-limit": "mark",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - kort, hvørs kortnummar er *<number>*",
   "operator-description": "lýsing",
   "operator-number": "tal",

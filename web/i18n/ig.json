@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - ​​ebe *<n>* bụ ọnụọgụ dị mma na-egosipụta ọnụọgụ kaadị a ga-egosipụta kwa ibe.",
+  "operator-limit": "oke",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - kaadị nwere nọmba kaadị *<number>*",
   "operator-description": "nkọwa",
   "operator-number": "nọmba",

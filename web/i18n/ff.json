@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - ɗo *<n>* woni limoore timmunde ɓeyditte kolliroore limooje karte e kala hello.",
+  "operator-limit": "keerol",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - karte ɗe limoore kartal mum woni *<number>*",
   "operator-description": "cifagol",
   "operator-number": "limoore",

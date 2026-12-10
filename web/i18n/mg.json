@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - izay *<n>* dia isa feno miabo milaza ny isan'ny karatra aseho isaky ny pejy.",
+  "operator-limit": "fetra",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - karatra manana laharana *<number>*",
   "operator-description": "famaritana",
   "operator-number": "isa",

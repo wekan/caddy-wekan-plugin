@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - *<n>* mooy lim bu mat te ëpp 0, di limu karta yi ñuy wone ci xët wu nekk.",
+  "operator-limit": "dig yi",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - karta yi nimero bi di *<number>*",
   "operator-description": "tektalu doxalin",
   "operator-number": "nimero",

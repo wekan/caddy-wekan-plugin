@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - *<n>* 은 한 페이지에 표시할 카드 수를 나타내는 양의 정수입니다.",
+  "operator-limit": "제한",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - 카드 번호가 *<number>* 인 카드",
   "operator-description": "상세",
   "operator-number": "번호",

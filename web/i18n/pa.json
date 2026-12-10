@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - ​​ਜਿੱਥੇ *<n>* ਇੱਕ ਸਕਾਰਾਤਮਕ ਪੂਰਨ ਅੰਕ ਹੈ ਜੋ ਪ੍ਰਤੀ ਪੰਨੇ ਨੂੰ ਪ੍ਰਦਰਸ਼ਿਤ ਕੀਤੇ ਜਾਣ ਵਾਲੇ ਕਾਰਡਾਂ ਦੀ ਸੰਖਿਆ ਨੂੰ ਦਰਸਾਉਂਦਾ ਹੈ।",
+  "operator-limit": "ਸੀਮਾ",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - ਉਹ ਕਾਰਡ ਜਿਨ੍ਹਾਂ ਦਾ ਕਾਰਡ ਨੰਬਰ *<number>* ਹੈ",
   "operator-description": "ਵਰਣਨ",
   "operator-number": "ਨੰਬਰ",

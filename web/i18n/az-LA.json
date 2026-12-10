@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - ​​burada *<n>* hər səhifədə göstəriləcək kartların sayını ifadə edən müsbət tam ədəddir.",
+  "operator-limit": "hədd",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - kart nömrəsi *<number>* olan kartlar",
   "operator-description": "təsviri",
   "operator-number": "nömrə",

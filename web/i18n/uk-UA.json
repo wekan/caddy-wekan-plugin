@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - де *<n>* є додатним цілим числом карток на сторінці.",
+  "operator-limit": "обмеження",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - картки, номер яких *<number>*",
   "operator-description": "опис",
   "operator-number": "номер",

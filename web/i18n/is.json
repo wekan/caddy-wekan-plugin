@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - þar sem *<n>* er jákvæð heiltala sem segir hve mörg spjöld birtast á hverri síðu.",
+  "operator-limit": "mörk",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - spjöld sem hafa spjaldsnúmerið *<number>*",
   "operator-description": "lýsing",
   "operator-number": "númer",

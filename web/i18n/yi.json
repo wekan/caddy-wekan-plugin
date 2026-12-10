@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - ​​ווו *<n>* איז אַ positive ינטאַדזשער וואָס יקספּרעסאַז די נומער פון קאַרדס צו זיין געוויזן פּער בלאַט.",
+  "operator-limit": "שיעור",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - קאַרטלעך וועמענס קאַרטל־נומער איז *<number>*",
   "operator-description": "באַשרייַבונג",
   "operator-number": "נומער",

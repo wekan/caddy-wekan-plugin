@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - kote *<n>* se yon nonb antye pozitif ki eksprime kantite kat pou afiche pa paj.",
+  "operator-limit": "plafon",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - kat ki gen nimewo kat *<number>*",
   "operator-description": "deskripsyon",
   "operator-number": "nimewo",

@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - මෙහි *<n>* යනු පිටුවකට පෙන්විය යුතු කාඩ්පත් ගණන දක්වන ධන පූර්ණ සංඛ්‍යාවකි.",
+  "operator-limit": "සීමාව",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - කාඩ්පත් අංකය *<number>* වන කාඩ්පත්",
   "operator-description": "විස්තරය",
   "operator-number": "අංකය",

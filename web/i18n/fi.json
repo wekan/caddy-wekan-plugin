@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - jossa *<n>* on positiivinen kokonaisluku, joka ilmaisee näytettävien korttien määrän sivua kohden.",
+  "operator-limit": "raja",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - kortit joiden kortin numero on *<number>*",
   "operator-description": "kuvaus",
   "operator-number": "numero",

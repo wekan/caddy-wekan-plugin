@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - โดยที่ *<n>* เป็นจำนวนเต็มบวกที่ระบุจำนวนการ์ดที่จะแสดงต่อหนึ่งหน้า",
+  "operator-limit": "จำกัด",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - การ์ดที่มีหมายเลขการ์ดเป็น *<number>*",
   "operator-description": "คำอธิบาย",
   "operator-number": "หมายเลข",

@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - *<n>* ye hakɛtilennen positifi ye min bɛ karata hakɛ jira ɲɛ kelen kelen bɛɛ la.",
+  "operator-limit": "dantigɛ",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - karata minnu ka karata nimɔrɔ ye *<number>*",
   "operator-description": "ɲɛfɔli",
   "operator-number": "nimɔrɔ",

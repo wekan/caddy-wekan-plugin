@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - inda *<n>* yake cikakkiyar lamba tabbatacciya da ke bayyana yawan katunan da za a nuna a kowane shafi.",
+  "operator-limit": "iyaka",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - katunan da lambar katinsu take *<number>*",
   "operator-description": "bayani",
   "operator-number": "lamba",

@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` - য'ত *<n>* হৈছে প্ৰতি পৃষ্ঠাত দেখুৱাবলগীয়া কাৰ্ডৰ সংখ্যা প্ৰকাশ কৰা এটা ধনাত্মক পূৰ্ণসংখ্যা।",
+  "operator-limit": "সীমা",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - যিবোৰ কাৰ্ডৰ কাৰ্ড সংখ্যা *<number>*",
   "operator-description": "বিৱৰণ",
   "operator-number": "সংখ্যা",

@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operator-limit": "`__operator_limit__:<n>` — unde *<n>* este un număr întreg pozitiv care exprimă numărul de carduri afișate pe pagină.",
+  "operator-limit": "limită",
   "globalSearch-instructions-operator-number": "`__operator_number__:<number>` - carduri al căror număr este *<number>*",
   "operator-description": "descriere",
   "operator-number": "număr",
