@@ -452,7 +452,7 @@ func parseJira(data any) (jsObject, error) {
 		}
 		owner, defined := jsOrDefined(jsGet(fields, "assignee"), "accountId", "name", "emailAddress")
 		task.setDefined("owner_username", owner, defined)
-		requester, defined := jsOrDefined(jsGet(fields, "reporter"), "displayName", "name", "emailAddress")
+		requester, defined := jsOrDefined(jsGet(fields, "reporter"), "displayName", "name", "emailAddress", "accountId")
 		task.setDefined("requested_by", requester, defined)
 		tags := []any{}
 		labels, _ := jsGet(fields, "labels").([]any)
