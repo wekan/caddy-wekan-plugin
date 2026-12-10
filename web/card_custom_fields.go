@@ -331,13 +331,15 @@ func formatFieldNumber(v any) string {
 	return ""
 }
 
-func (s *Server) templatePlacementTitle(ctx context.Context, collection, boardID, id string) string {
+func (s *Server) templatePlacementTitle(ctx context.Context, collection, boardID, id string) *string {
 	if !validID(id) {
-		return ""
+		return nil
 	}
 	var row struct{ Title string }
-	_ = s.db.Collection(collection).FindOne(ctx, bson.M{"_id": eq(id), "boardId": eq(boardID)}).Decode(&row)
-	return row.Title
+	if err := s.db.Collection(collection).FindOne(ctx, bson.M{"_id": eq(id), "boardId": eq(boardID)}).Decode(&row); err != nil {
+		return nil
+	}
+	return &row.Title
 }
 
 // cardCustomFields are the card's fields (customFieldsWD) and, for the
@@ -443,9 +445,14 @@ func (s *Server) cardCustomFields(ctx context.Context, b *Board, u *User, raw bs
 				}
 			}
 			settings := asM(d["settings"])
-			row.Text = formatStringTemplate(list, docString(settings, "stringtemplateFormat"), docString(settings, "stringtemplateSeparator"),
-				map[string]string{"card.title": docString(raw, "title"), "board.title": b.Title,
-					"list.title": s.templatePlacementTitle(ctx, "lists", b.ID, docString(raw, "listId")), "swimlane.title": s.templatePlacementTitle(ctx, "swimlanes", b.ID, docString(raw, "swimlaneId"))})
+			context := map[string]string{"card.title": docString(raw, "title"), "board.title": b.Title}
+			if title := s.templatePlacementTitle(ctx, "lists", b.ID, docString(raw, "listId")); title != nil {
+				context["list.title"] = *title
+			}
+			if title := s.templatePlacementTitle(ctx, "swimlanes", b.ID, docString(raw, "swimlaneId")); title != nil {
+				context["swimlane.title"] = *title
+			}
+			row.Text = formatStringTemplate(list, docString(settings, "stringtemplateFormat"), docString(settings, "stringtemplateSeparator"), context)
 			row.Set = len(row.Strings) > 0
 		default:
 			if str, ok := v.(string); ok {
