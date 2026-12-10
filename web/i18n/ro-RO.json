@@ -1,4 +1,5 @@
 {
+  "operator-customfield": "câmppersonalizat",
   "operator-attachment-text": "atașament",
   "operator-checklist-text": "verificare",
   "globalSearch-instructions-operator-comment": "`__operator_comment__:<text>` — carduri cu un comentariu care conține *<text>*.",

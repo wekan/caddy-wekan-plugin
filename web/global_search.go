@@ -69,7 +69,7 @@ func (s *Server) globalSearchCards(ctx context.Context, u *User, boards []Board,
 	var cards []Card
 	var selectors bson.A
 	for _, board := range boards {
-		filters, matches, err := s.globalSearchBoardFilters(ctx, board, query)
+		filters, matches, err := s.globalSearchBoardFilters(ctx, board, u, query)
 		if err != nil {
 			return nil, err
 		}
@@ -176,6 +176,7 @@ func globalSearchInstructions(lang string) []string {
 		"`" + tr(lang, "operator-description") + `:"Alpha Card"` + "`",
 		"`" + tr(lang, "operator-checklist-text") + `:"Release review"` + "`",
 		"`" + tr(lang, "operator-attachment-text") + `:"release notes.pdf"` + "`",
+		"`" + tr(lang, "operator-customfield") + `:"Release candidate"` + "`",
 	}
 	for _, key := range []string{
 		msg("globalSearch-instructions-operator-board"), msg("globalSearch-instructions-operator-list"),

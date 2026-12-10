@@ -1,4 +1,5 @@
 {
+  "operator-customfield": "campersonalitzat",
   "operator-attachment-text": "adjunt",
   "operator-checklist-text": "llistadecontrol",
   "globalSearch-instructions-operator-comment": "`__operator_comment__:<text>` - fitxes amb un comentari que contingui *<text>*.",

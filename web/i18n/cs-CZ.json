@@ -1,4 +1,5 @@
 {
+  "operator-customfield": "vlastnípole",
   "operator-attachment-text": "příloha",
   "operator-checklist-text": "zaškrtávací seznam",
   "globalSearch-instructions-operator-comment": "`__operator_comment__:<text>` - karty s komentářem obsahujícím *<text>*.",

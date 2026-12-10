@@ -1,4 +1,5 @@
 {
+  "operator-customfield": "自定义字段",
   "operator-attachment-text": "依恋",
   "operator-checklist-text": "清单",
   "globalSearch-instructions-operator-comment": "`__operator_comment__:<text>` - 带有包含 *<text>* 的注释的卡片。",

@@ -1,4 +1,5 @@
 {
+  "operator-customfield": "egendefinertfelt",
   "operator-attachment-text": "vedlegg",
   "operator-checklist-text": "sjekkliste",
   "globalSearch-instructions-operator-comment": "`__operator_comment__:<text>` - kort med en kommetar inneholdende *<text>*.",

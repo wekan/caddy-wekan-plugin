@@ -1,4 +1,5 @@
 {
+  "operator-customfield": "فیلد سفارشی",
   "operator-attachment-text": "ضمیمه",
   "operator-checklist-text": "چک‌لیست",
   "globalSearch-instructions-operator-comment": "`__operator_comment__:<text>` - کارت‌هایی با نظری حاوی *<text>*.",

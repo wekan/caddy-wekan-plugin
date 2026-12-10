@@ -1,4 +1,5 @@
 {
+  "operator-customfield": "prilagođeno polje",
   "operator-attachment-text": "privitak",
   "operator-checklist-text": "kontrolnalista",
   "globalSearch-instructions-operator-comment": "`__operator_comment__:<text>` — kartice s komentarom koji sadrži *<text>*.",

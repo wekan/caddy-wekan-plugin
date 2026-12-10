@@ -1,4 +1,5 @@
 {
+  "operator-customfield": "自訂欄位",
   "operator-attachment-text": "附件",
   "operator-checklist-text": "待辦清單",
   "globalSearch-instructions-operator-comment": "`__operator_comment__:<text>` - 卡片評論包含 *<text>*.",

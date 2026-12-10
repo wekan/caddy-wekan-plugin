@@ -116,6 +116,29 @@ func TestBoardSearchMatches(t *testing.T) {
 			t.Errorf("reveal %s: got status %d, card present %t, want %t", tc.id, res.StatusCode, shown, tc.want)
 		}
 	}
+	update("cards", "searchOther", bson.M{"$set": bson.M{"customFields": bson.A{
+		bson.M{"_id": "searchText", "value": "Readable phrase"},
+	}}})
+	update("users", assignee.ID, bson.M{"$set": bson.M{"profile.language": "fi"}})
+	for _, tc := range []struct {
+		client *http.Client
+		term   string
+		want   int
+	}{
+		{ownerClient, `customfield:"Readable phrase"`, 2},
+		{assigneeClient, `mukautettukenttä:"Readable phrase"`, 1},
+		{ownerClient, `customfield:"Restricted phrase"`, 1},
+		{assigneeClient, `customfield:"Restricted phrase"`, 0},
+		{assigneeClient, `customfield:12,5 customfield:81.25`, 1},
+		{assigneeClient, `customfield:12`, 0},
+		{ownerClient, `customfield:"Unknown phrase"`, 0},
+		{ownerClient, `customfield:"Search needle"`, 0},
+	} {
+		res, html := get(t, tc.client, w.srv.URL+"/global-search?q="+url.QueryEscape(tc.term))
+		if res.StatusCode != http.StatusOK || strings.Count(html, "result-card-wrapper") != tc.want {
+			t.Errorf("%q: expected %d results, got HTTP %d and %d results", tc.term, tc.want, res.StatusCode, strings.Count(html, "result-card-wrapper"))
+		}
+	}
 	search(w.client(t), "needle", http.StatusNotFound)
 	update("boards", board.ID, bson.M{"$set": bson.M{"permission": "public"}})
 	search(w.client(t), "needle", http.StatusOK, board.Card, "searchOther")

@@ -1,4 +1,5 @@
 {
+  "operator-customfield": "Customfield",
   "operator-attachment-text": "priedas",
   "operator-checklist-text": "kontrolinis sąrašas",
   "globalSearch-instructions-operator-comment": "`__operator_comment__:<text>` – kortelės su komentaru, kuriame yra *<text>*.",

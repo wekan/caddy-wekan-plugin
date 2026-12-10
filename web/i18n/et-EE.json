@@ -1,4 +1,5 @@
 {
+  "operator-customfield": "kohandatudväli",
   "operator-attachment-text": "lisa",
   "operator-checklist-text": "kontrollnimekiri",
   "globalSearch-instructions-operator-comment": "`__operator_comment__:<tekst>` - kaardid, mille kommentaar sisaldab *<tekst>*.",

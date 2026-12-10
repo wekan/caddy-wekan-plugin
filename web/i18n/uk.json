@@ -1,4 +1,5 @@
 {
+  "operator-customfield": "власнеполе",
   "operator-attachment-text": "вкладення",
   "operator-checklist-text": "чеклист",
   "globalSearch-instructions-operator-comment": "`__operator_comment__:<text>` - картки з коментарем, що містить *<text>*.",

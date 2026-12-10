@@ -28,6 +28,7 @@ var globalSearchScopedOperators = [...]struct{ name, key, collection, field stri
 	{"list", msg("operator-list"), "lists", "listId"},
 	{"swimlane", msg("operator-swimlane"), "swimlanes", "swimlaneId"},
 	{"label", msg("operator-label"), "", "labelIds"},
+	{"customfield", msg("operator-customfield"), "", ""},
 	{"comment", msg("operator-comment"), "card_comments", "_id"},
 	{"attachment", msg("operator-attachment-text"), "attachments", "_id"},
 	{"checklist", msg("operator-checklist-text"), "checklists", "_id"},
@@ -274,7 +275,7 @@ func (s *Server) globalSearchPeopleFilters(ctx context.Context, userID string, q
 }
 
 // Resolve board-scoped filters. Multiple values of one kind match any value.
-func (s *Server) globalSearchBoardFilters(ctx context.Context, b Board, query globalSearchQuery) (bson.A, bool, error) {
+func (s *Server) globalSearchBoardFilters(ctx context.Context, b Board, u *User, query globalSearchQuery) (bson.A, bool, error) {
 	out := slices.Clone(query.filters)
 	for i, values := range query.scopedValues {
 		if len(values) == 0 {
@@ -306,6 +307,18 @@ func (s *Server) globalSearchBoardFilters(ctx context.Context, b Board, query gl
 				return nil, false, nil
 			}
 			out = append(out, bson.M{place.field: dbIn(ids)})
+			continue
+		}
+		if place.name == "customfield" {
+			reader := s.fieldReaderFor(ctx, &b, u)
+			var matches bson.A
+			for _, value := range values {
+				matches = append(matches, reader.searchMatches(value)...)
+			}
+			if len(matches) == 0 {
+				return nil, false, nil
+			}
+			out = append(out, bson.M{"$or": matches})
 			continue
 		}
 		textField, idField := "title", "_id"

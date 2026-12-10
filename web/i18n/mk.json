@@ -1,4 +1,5 @@
 {
+  "operator-customfield": "прилагоденополе",
   "operator-attachment-text": "приложио",
   "operator-checklist-text": "контролен список",
   "globalSearch-instructions-operator-comment": "`__operator_comment__:<text>` — карти со коментар што содржи *<text>*.",

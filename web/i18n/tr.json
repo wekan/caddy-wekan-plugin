@@ -1,4 +1,5 @@
 {
+  "operator-customfield": "özelalan",
   "operator-attachment-text": "ek",
   "operator-checklist-text": "Kontrol Listesi",
   "globalSearch-instructions-operator-comment": "`__operator_comment__:<text>` - *<text>* içeren bir yoruma sahip kartlar.",

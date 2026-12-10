@@ -1,4 +1,5 @@
 {
+  "operator-customfield": "polepomeri",
   "operator-attachment-text": "priloga",
   "operator-checklist-text": "kontrolni seznam",
   "globalSearch-instructions-operator-comment": "`__operator_comment__:<text>` – kartice s komentarjem, ki vsebuje *<text>*.",
