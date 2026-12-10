@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operators": "Các toán tử có sẵn:",
+  "heading-notes": "Ghi chú",
   "operator-debug": "gỡlỗi",
   "predicate-selector": "bộchọn",
   "predicate-projection": "phépchiếu",

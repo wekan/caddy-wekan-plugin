@@ -6,8 +6,14 @@ section.global-search-page
     button(type="submit") {{t $.L "search"}}
   details.global-search-instructions
     summary {{t $.L "globalSearch-instructions-heading"}}
+    div {{viewer .Instructions.Intro}}
+    h2 {{t $.L "globalSearch-instructions-operators"}}
     ul
-      each instruction in .Instructions
+      each instruction in .Instructions.Operators
+        li {{viewer .}}
+    h2 {{t $.L "heading-notes"}}
+    ul
+      each note in .Instructions.Notes
         li {{viewer .}}
   if .Debug
     details.global-search-debug(open)

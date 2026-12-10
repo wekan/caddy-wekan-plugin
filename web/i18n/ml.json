@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operators": "ലഭ്യമായ ഓപ്പറേറ്ററുകൾ:",
+  "heading-notes": "കുറിപ്പുകൾ",
   "operator-debug": "ഡീബഗ്",
   "predicate-selector": "സെലക്ടർ",
   "predicate-projection": "പ്രൊജക്ഷൻ",

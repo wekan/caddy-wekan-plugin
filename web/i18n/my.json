@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operators": "ရရှိနိုင်သော အော်ပရေတာများ-",
+  "heading-notes": "မှတ်စုများ",
   "operator-debug": "အမှားရှာဖွေခြင်း",
   "predicate-selector": "ရွေးချယ်ကိရိယာ",
   "predicate-projection": "ပြသမည့်အကွက်များ",

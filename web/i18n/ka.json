@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operators": "ხელმისაწვდომი ოპერატორები:",
+  "heading-notes": "შენიშვნები",
   "operator-debug": "გამართვა",
   "predicate-selector": "ამომრჩევი",
   "predicate-projection": "პროექცია",

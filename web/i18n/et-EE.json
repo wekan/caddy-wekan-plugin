@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operators": "Kättesaadavad operaatorid:",
+  "heading-notes": "Märkused",
   "operator-debug": "silumine",
   "predicate-selector": "valija",
   "predicate-projection": "projektsioon",

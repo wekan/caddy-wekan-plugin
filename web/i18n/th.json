@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operators": "ตัวดำเนินการที่ใช้ได้:",
+  "heading-notes": "หมายเหตุ",
   "operator-debug": "ดีบัก",
   "predicate-selector": "ตัวเลือก",
   "predicate-projection": "การฉาย",

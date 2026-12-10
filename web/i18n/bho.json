@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operators": "उपलब्ध संचालक:",
+  "heading-notes": "टिप्पणी",
   "operator-debug": "दोष-जाँच",
   "predicate-selector": "चुनावकर्ता",
   "predicate-projection": "प्रक्षेपण",

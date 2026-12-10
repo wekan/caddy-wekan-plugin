@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operators": "Tillgängliga operatorer:",
+  "heading-notes": "Noteringar",
   "operator-debug": "felsokning",
   "predicate-selector": "väljare",
   "predicate-projection": "projektion",

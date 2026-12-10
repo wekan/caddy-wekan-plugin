@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operators": "Dostupné operátory:",
+  "heading-notes": "Poznámky",
   "operator-debug": "ladeni",
   "predicate-selector": "selektor",
   "predicate-projection": "projekce",

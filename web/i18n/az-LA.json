@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operators": "Mövcud operatorlar:",
+  "heading-notes": "Qeydlər",
   "operator-debug": "sazlama",
   "predicate-selector": "seçici",
   "predicate-projection": "proyeksiya",

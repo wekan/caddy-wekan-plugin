@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operators": "उपलब्ध ऑपरेटर:",
+  "heading-notes": "टिप्पणियाँ",
   "operator-debug": "डिबग",
   "predicate-selector": "चयनक",
   "predicate-projection": "प्रक्षेपण",

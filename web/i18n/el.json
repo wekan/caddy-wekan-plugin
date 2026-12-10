@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operators": "Διαθέσιμοι τελεστές:",
+  "heading-notes": "Note",
   "operator-debug": "αποσφαλμάτωση",
   "predicate-selector": "επιλογέας",
   "predicate-projection": "προβολή",

@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operators": "Beschikbare expressies:",
+  "heading-notes": "Notities",
   "operator-debug": "foutopsporing",
   "predicate-selector": "keuzeregel",
   "predicate-projection": "weergave",

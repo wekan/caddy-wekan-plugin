@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operators": "উপলব্ধ অপাৰেটৰসমূহ:",
+  "heading-notes": "টোকাসমূহ",
   "operator-debug": "ডিবাগ",
   "predicate-selector": "নিৰ্বাচক",
   "predicate-projection": "প্ৰক্ষেপণ",

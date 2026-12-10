@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operators": "అందుబాటులో ఉన్న ఆపరేటర్లు:",
+  "heading-notes": "గమనికలు",
   "operator-debug": "డీబగ్",
   "predicate-selector": "సెలెక్టర్",
   "predicate-projection": "ప్రొజెక్షన్",

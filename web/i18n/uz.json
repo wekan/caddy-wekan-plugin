@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operators": "Mavjud operatorlar:",
+  "heading-notes": "Eslatmalar",
   "operator-debug": "disk raskadrovka",
   "predicate-selector": "selektor",
   "predicate-projection": "proyeksiya",

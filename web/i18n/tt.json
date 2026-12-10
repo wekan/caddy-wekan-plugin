@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operators": "Кулланыла торган операторлар:",
+  "heading-notes": "Искәрмәләр",
   "operator-debug": "төзәтү",
   "predicate-selector": "сайлагыч",
   "predicate-projection": "проекция",

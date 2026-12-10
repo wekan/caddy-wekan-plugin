@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operators": "사용할 수 있는 연산자:",
+  "heading-notes": "참고",
   "operator-debug": "디버그",
   "predicate-selector": "선택자",
   "predicate-projection": "예상",

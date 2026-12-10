@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operators": "Operadors disponibles:",
+  "heading-notes": "Apunts",
   "operator-debug": "depurar",
   "predicate-selector": "selector de regla",
   "predicate-projection": "projecció",

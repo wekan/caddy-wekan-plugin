@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operators": "Magagamit operators:",
+  "heading-notes": "Mga tala",
   "operator-debug": "pag-debug",
   "predicate-selector": "tagapili",
   "predicate-projection": "proyeksiyon",

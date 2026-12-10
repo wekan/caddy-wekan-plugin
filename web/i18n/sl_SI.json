@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operators": "Razpoložljivi operatorji:",
+  "heading-notes": "Opombe",
   "operator-debug": "razhroščevanje",
   "predicate-selector": "izbirnik",
   "predicate-projection": "projekcija",

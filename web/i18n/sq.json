@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operators": "Operatorët e disponueshëm:",
+  "heading-notes": "Shënime",
   "operator-debug": "diagnostiko",
   "predicate-selector": "përzgjedhës",
   "predicate-projection": "projeksion",

@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operators": "उपलब्ध ऑपरेटर:",
+  "heading-notes": "टीपा",
   "operator-debug": "दोषनिवारण",
   "predicate-selector": "निवडक",
   "predicate-projection": "प्रक्षेपण",

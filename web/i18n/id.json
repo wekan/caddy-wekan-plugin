@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operators": "Operator yang tersedia:",
+  "heading-notes": "Nota-nota",
   "operator-debug": "awakutu",
   "predicate-selector": "pemilih",
   "predicate-projection": "proyeksi",

@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operators": "Mga available nga operator:",
+  "heading-notes": "Mga Nota",
   "operator-debug": "pagsusi",
   "predicate-selector": "parapili",
   "predicate-projection": "proyeksiyon",

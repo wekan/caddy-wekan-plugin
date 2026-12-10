@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operators": "Tiltækir virkjar:",
+  "heading-notes": "Athugasemdir",
   "operator-debug": "kembing",
   "predicate-selector": "valkvað",
   "predicate-projection": "vörpun",

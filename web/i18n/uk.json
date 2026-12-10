@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operators": "Доступні оператори:",
+  "heading-notes": "Нотатки",
   "operator-debug": "налагодження",
   "predicate-selector": "селектор",
   "predicate-projection": "проекція",

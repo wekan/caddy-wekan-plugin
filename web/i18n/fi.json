@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operators": "Saatavilla olevat operaattorit:",
+  "heading-notes": "Huomioitavaa",
   "operator-debug": "virheenjäljitys",
   "predicate-selector": "valitsin",
   "predicate-projection": "projektio",

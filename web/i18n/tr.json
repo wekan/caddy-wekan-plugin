@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operators": "Mevcut operatörler:",
+  "heading-notes": "Notlar",
   "operator-debug": "hata ayıklama",
   "predicate-selector": "seçici",
   "predicate-projection": "projeksiyon",

@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operators": "有効な演算子：",
+  "heading-notes": "注意",
   "operator-debug": "デバッグ",
   "predicate-selector": "選択者",
   "predicate-projection": "投影",

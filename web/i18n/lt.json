@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operators": "Galimi operatoriai:",
+  "heading-notes": "Pastabos",
   "operator-debug": "derinti",
   "predicate-selector": "parinkiklis",
   "predicate-projection": "projekcija",

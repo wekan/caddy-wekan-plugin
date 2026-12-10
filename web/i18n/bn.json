@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operators": "উপলভ্য অপারেটর:",
+  "heading-notes": "দ্রষ্টব্য",
   "operator-debug": "ত্রুটিখোঁজ",
   "predicate-selector": "নির্বাচক",
   "predicate-projection": "প্রক্ষেপণ",

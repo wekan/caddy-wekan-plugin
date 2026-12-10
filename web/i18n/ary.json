@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operators": "العوامل الموجودة:",
+  "heading-notes": "ملاحظات",
   "operator-debug": "تصحيح",
   "predicate-selector": "محدد",
   "predicate-projection": "إسقاط",

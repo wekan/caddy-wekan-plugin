@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operators": "Даступныя аператары:",
+  "heading-notes": "Заўвагі",
   "operator-debug": "адладка",
   "predicate-selector": "селектар",
   "predicate-projection": "праекцыя",

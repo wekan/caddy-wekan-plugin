@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operators": "उपलब्ध ऑपरेटर:",
+  "heading-notes": "नोंदी",
   "operator-debug": "चूकसोद",
   "predicate-selector": "निवडपी",
   "predicate-projection": "प्रक्षेपण",

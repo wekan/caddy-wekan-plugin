@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operators": "Használható műveleti jelek:",
+  "heading-notes": "Jegyzetek",
   "operator-debug": "hibakeresés",
   "predicate-selector": "kiválasztó",
   "predicate-projection": "vetület",

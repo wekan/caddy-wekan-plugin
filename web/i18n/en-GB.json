@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operators": "Available operators:",
+  "heading-notes": "Notes",
   "operator-debug": "debug",
   "predicate-selector": "selector",
   "predicate-projection": "projection",

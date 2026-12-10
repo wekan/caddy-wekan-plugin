@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operators": "Tøkir virkarar:",
+  "heading-notes": "Viðmerkingar",
   "operator-debug": "villukanna",
   "predicate-selector": "veljari",
   "predicate-projection": "framsýning",

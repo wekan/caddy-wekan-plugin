@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operators": "Достапни оператори:",
+  "heading-notes": "Додатак",
   "operator-debug": "тражење грешака",
   "predicate-selector": "изборник",
   "predicate-projection": "очекивање",

@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operators": "סימוני פעולה זמינים:",
+  "heading-notes": "הערות",
   "operator-debug": "ניפוי שגיאות",
   "predicate-selector": "בורר",
   "predicate-projection": "תחזית",

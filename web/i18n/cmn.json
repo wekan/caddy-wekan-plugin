@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operators": "可用的运算符：",
+  "heading-notes": "笔记",
   "operator-debug": "调试",
   "predicate-selector": "选择器",
   "predicate-projection": "投影",

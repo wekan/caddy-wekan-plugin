@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operators": "可用的執行者：",
+  "heading-notes": "筆記",
   "operator-debug": "除錯",
   "predicate-selector": "選擇器",
   "predicate-projection": "預測",

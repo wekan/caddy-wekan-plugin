@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operators": "Tilgængelige operatorer:",
+  "heading-notes": "Noter",
   "operator-debug": "fejlsøg",
   "predicate-selector": "vælger",
   "predicate-projection": "projektion",

@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operators": "Dostupni operatori:",
+  "heading-notes": "Napomene",
   "operator-debug": "otklanjanje_grešaka",
   "predicate-selector": "selektor",
   "predicate-projection": "projekcija",

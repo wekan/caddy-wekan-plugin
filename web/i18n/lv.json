@@ -1,4 +1,6 @@
 {
+  "globalSearch-instructions-operators": "Pieejamie operatori:",
+  "heading-notes": "Piezīmes",
   "operator-debug": "derinti",
   "predicate-selector": "parinkiklis",
   "predicate-projection": "projekcija",

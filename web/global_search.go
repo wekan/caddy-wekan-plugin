@@ -210,12 +210,17 @@ func (query globalSearchQuery) debugJSON(page, limit int64) string {
 	return string(data)
 }
 
-func globalSearchInstructions(lang string) []string {
+type globalSearchHelp struct {
+	Intro     string
+	Operators []string
+	Notes     []string
+}
+
+func globalSearchInstructions(lang string) globalSearchHelp {
 	replacements := []string{
 		"__operator_limit__", tr(lang, "operator-limit"),
 		"__operator_sort__", tr(lang, "operator-sort"),
 		"__operator_status__", tr(lang, "operator-status"),
-		"has:-due", tr(lang, "operator-has") + ":-" + tr(lang, "predicate-due"),
 		"__operator_label_abbrev__", tr(lang, "operator-label-abbrev"),
 		"__operator_user_abbrev__", tr(lang, "operator-user-abbrev"),
 	}
@@ -238,13 +243,19 @@ func globalSearchInstructions(lang string) []string {
 		replacements = append(replacements, "__predicate_"+status.name+"__", tr(lang, status.key))
 	}
 	expand := strings.NewReplacer(replacements...)
-	instructions := []string{
-		expand.Replace(tr(lang, msg("globalSearch-instructions-description"))),
-		"`" + tr(lang, "operator-title") + `:"Alpha Card"` + "`",
-		"`" + tr(lang, "operator-description") + `:"Alpha Card"` + "`",
-		"`" + tr(lang, "operator-checklist-text") + `:"Release review"` + "`",
-		"`" + tr(lang, "operator-attachment-text") + `:"release notes.pdf"` + "`",
-		"`" + tr(lang, "operator-customfield") + `:"Release candidate"` + "`",
+	markdownPlaceholders := strings.NewReplacer("*<", "`<", ">*", ">`")
+	instruction := func(key string) string {
+		return markdownPlaceholders.Replace(expand.Replace(tr(lang, key)))
+	}
+	help := globalSearchHelp{
+		Intro: instruction(msg("globalSearch-instructions-description")),
+		Operators: []string{
+			"`" + tr(lang, "operator-title") + `:"Alpha Card"` + "`",
+			"`" + tr(lang, "operator-description") + `:"Alpha Card"` + "`",
+			"`" + tr(lang, "operator-checklist-text") + `:"Release review"` + "`",
+			"`" + tr(lang, "operator-attachment-text") + `:"release notes.pdf"` + "`",
+			"`" + tr(lang, "operator-customfield") + `:"Release candidate"` + "`",
+		},
 	}
 	for _, key := range []string{
 		msg("globalSearch-instructions-operator-board"), msg("globalSearch-instructions-operator-list"),
@@ -257,16 +268,21 @@ func globalSearchInstructions(lang string) []string {
 		msg("globalSearch-instructions-operator-at"), msg("globalSearch-instructions-operator-member"),
 		msg("globalSearch-instructions-operator-assignee"), msg("globalSearch-instructions-operator-creator"), msg("globalSearch-instructions-operator-limit"), msg("globalSearch-instructions-operator-sort"), msg("globalSearch-instructions-operator-number"), msg("globalSearch-instructions-operator-due"), msg("globalSearch-instructions-operator-created"),
 		msg("globalSearch-instructions-operator-modified"),
+	} {
+		help.Operators = append(help.Operators, instruction(key))
+	}
+	help.Operators = append(help.Operators, "`"+tr(lang, "operator-status")+":"+tr(lang, "predicate-open")+"`")
+	for _, key := range []string{
 		msg("globalSearch-instructions-notes-1"), msg("globalSearch-instructions-notes-2"),
 		msg("globalSearch-instructions-notes-3"), msg("globalSearch-instructions-notes-3-2"),
 		msg("globalSearch-instructions-notes-4"), msg("globalSearch-instructions-notes-5"),
 	} {
-		instructions = append(instructions, expand.Replace(tr(lang, key)))
+		help.Notes = append(help.Notes, instruction(key))
 	}
 	var debugExamples []string
 	for _, mode := range globalSearchDebugModes {
 		debugExamples = append(debugExamples, "`"+tr(lang, "operator-debug")+":"+tr(lang, mode.key)+"`")
 	}
-	instructions = append(instructions, strings.Join(debugExamples, ", "))
-	return instructions
+	help.Operators = append(help.Operators, strings.Join(debugExamples, ", "))
+	return help
 }
