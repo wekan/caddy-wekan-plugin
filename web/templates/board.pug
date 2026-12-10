@@ -1940,9 +1940,10 @@
                                     |  {{t $.L `description`}}
                                 .minicard-description {{viewer $c.Description $.TextPolicy}}
                               else if $c.MinicardSides.DescriptionBadge
-                                .badge.badge-state-image-only(title="{{$c.Description}}")
-                                  span.badge-icon
-                                    i.fa.fa-file-text-o
+                                .badges
+                                  .badge.badge-state-image-only(title="{{$c.Description}}")
+                                    span.badge-icon
+                                      i.fa.fa-file-text-o
                             else if eq .Key "stickers"
                               if $c.MinicardStickers
                                 .badge.badge-state-image-only.minicard-stickers

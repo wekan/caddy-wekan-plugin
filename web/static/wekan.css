@@ -1581,6 +1581,22 @@ body.has-hide-focus-outline :is(a, button, input, select, textarea, summary, [ta
   align-items: center;
   margin-inline-start: .25rem;
 }
+/* Desktop controls share the title row and leave the badge rows clear. */
+body.desktop-mode .minicard-controls:has(a, .handle) {
+  float: inline-end;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  min-height: 24px;
+  margin-inline-start: 4px;
+}
+body.desktop-mode .minicard-controls > a {
+  display: inline-flex;
+  min-width: 24px;
+  justify-content: center;
+}
+body.desktop-mode .minicard-title { display: flow-root; }
+body.desktop-mode .minicard .badges { clear: both; }
 .card-handle-mode .js-card-drag-handle,
 .js-swimlane-header-handle {
   display: inline-flex;
