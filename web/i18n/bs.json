@@ -1,4 +1,5 @@
 {
+  "operator-attachment-text": "prilog",
   "operator-checklist-text": "kontrolna_lista",
   "globalSearch-instructions-operator-comment": "`__operator_comment__:<text>` - kartice s komentarom koji sadrži *<text>*.",
   "operator-comment": "komentar",

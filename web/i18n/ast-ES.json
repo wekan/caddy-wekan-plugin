@@ -1,4 +1,5 @@
 {
+  "operator-attachment-text": "adjunto",
   "operator-checklist-text": "lista de verificación",
   "globalSearch-instructions-operator-comment": "`__operator_comment__:<text>` - tarxetes con un comentariu que contenga *<text>*.",
   "operator-comment": "comentar",

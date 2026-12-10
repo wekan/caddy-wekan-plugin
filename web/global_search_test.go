@@ -354,3 +354,33 @@ func TestGlobalSearchChecklists(t *testing.T) {
 		}
 	}
 }
+
+func TestGlobalSearchAttachments(t *testing.T) {
+	w := newTestWeKan(t)
+	owner := w.seedUser(t, "ann", "pw")
+	client := w.client(t)
+	w.signIn(t, client, "ann", "pw")
+	token := login(t, w, "ann")
+	board := newRESTBoard(t, w, token, "Attachments search")
+	other := newRESTBoard(t, w, token, "Other board")
+	if _, err := w.db.Collection("users").UpdateOne(t.Context(), bson.M{"_id": owner.ID},
+		bson.M{"$set": bson.M{"profile.language": "fi"}}); err != nil {
+		t.Fatal(err)
+	}
+	for i, attachment := range []bson.M{
+		{"name": "Release notes [review].pdf", "meta": bson.M{"boardId": board.ID, "cardId": board.Card}},
+		{"name": "Release notes [review].pdf", "meta": bson.M{"boardId": other.ID, "cardId": other.Card}, "deletedAt": time.Now()},
+		{"name": "Release notes [review].pdf", "meta": bson.M{"boardId": board.ID, "cardId": other.Card}},
+	} {
+		attachment["_id"] = fmt.Sprintf("search-attachment-%d", i)
+		if _, err := w.db.Collection("attachments").InsertOne(t.Context(), attachment); err != nil {
+			t.Fatal(err)
+		}
+	}
+	for _, query := range []string{`liitetiedosto:"[review].pdf"`, `attachment-text:"release notes"`} {
+		res, html := get(t, client, w.srv.URL+"/global-search?q="+url.QueryEscape(query))
+		if res.StatusCode != 200 || strings.Count(html, "result-card-wrapper") != 1 || !strings.Contains(html, "Attachments search") {
+			t.Errorf("%q: expected only the card with a live attachment, got HTTP %d and %d results", query, res.StatusCode, strings.Count(html, "result-card-wrapper"))
+		}
+	}
+}

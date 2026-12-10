@@ -1,4 +1,5 @@
 {
+  "operator-attachment-text": "allegato",
   "operator-checklist-text": "listadicontrollo",
   "globalSearch-instructions-operator-comment": "`__operator_comment__:<text>` - schede con commenti contenenti *<text>*.",
   "operator-comment": "commento",

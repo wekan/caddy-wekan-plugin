@@ -1,4 +1,5 @@
 {
+  "operator-attachment-text": "anexo",
   "operator-checklist-text": "lista de verificación",
   "globalSearch-instructions-operator-comment": "`__operator_comment__:<text>` - tarxetas cun comentario que contén *<text>*.",
   "operator-comment": "comentar",

@@ -1,4 +1,5 @@
 {
+  "operator-attachment-text": "附件",
   "operator-checklist-text": "清單",
   "globalSearch-instructions-operator-comment": "`__operator_comment__:<text>` - 帶有包含 *<text>* 的註釋的卡片。",
   "operator-comment": "評論",

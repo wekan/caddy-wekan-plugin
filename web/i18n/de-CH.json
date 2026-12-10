@@ -1,4 +1,5 @@
 {
+  "operator-attachment-text": "Anhang",
   "operator-checklist-text": "Checkliste",
   "globalSearch-instructions-operator-comment": "`__operator_comment__:<text>` – Karten mit einem Kommentar, das *<text>* enthält.",
   "operator-comment": "kommentieren",

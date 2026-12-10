@@ -1,4 +1,5 @@
 {
+  "operator-attachment-text": "załącznik",
   "operator-checklist-text": "czeklistę",
   "globalSearch-instructions-operator-comment": "`__operator_comment__:<text>` - karty z komentarzem zawierającym *<text>*.",
   "operator-comment": "komentarz",

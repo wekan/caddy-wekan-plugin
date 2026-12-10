@@ -1,4 +1,5 @@
 {
+  "operator-attachment-text": "вложение",
   "operator-checklist-text": "контрольный список",
   "globalSearch-instructions-operator-comment": "`__operator_comment__:<text>` - карточки с комментарием содержащим *<text>*.",
   "operator-comment": "комментарий",

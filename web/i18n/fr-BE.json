@@ -1,4 +1,5 @@
 {
+  "operator-attachment-text": "pièce jointe",
   "operator-checklist-text": "check-list",
   "globalSearch-instructions-operator-comment": "`__operator_comment__:<texte>` - cartes dont le commentaire contient *<texte>*.",
   "operator-comment": "commentaire",

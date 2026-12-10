@@ -1,4 +1,5 @@
 {
+  "operator-attachment-text": "attachment",
   "operator-checklist-text": "checklist",
   "globalSearch-instructions-operator-comment": "`__operator_comment__:<text>` - cards with a comment containing *<text>*.",
   "operator-comment": "comment",

@@ -1,4 +1,5 @@
 {
+  "operator-attachment-text": "附件",
   "operator-checklist-text": "清单",
   "globalSearch-instructions-operator-comment": "`__operator_comment__:<text>` - 卡片评论包含 *<text>*.",
   "operator-comment": "评论",

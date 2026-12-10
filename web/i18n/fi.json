@@ -1,4 +1,5 @@
 {
+  "operator-attachment-text": "liitetiedosto",
   "operator-checklist-text": "tarkistuslista",
   "globalSearch-instructions-operator-comment": "`__operator_comment__:<text>` - kortit joilla on kommentti joka sisältää *<text>*.",
   "operator-comment": "kommentti",

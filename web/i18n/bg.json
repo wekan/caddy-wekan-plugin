@@ -1,4 +1,5 @@
 {
+  "operator-attachment-text": "прикачен-файл",
   "operator-checklist-text": "списък със задачи",
   "globalSearch-instructions-operator-comment": "`__operator_comment__:<текст>` - карти с коментар, съдържащ *<текст>*.",
   "operator-comment": "коментар",

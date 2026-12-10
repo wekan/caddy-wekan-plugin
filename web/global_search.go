@@ -175,6 +175,7 @@ func globalSearchInstructions(lang string) []string {
 		"`" + tr(lang, "operator-title") + `:"Alpha Card"` + "`",
 		"`" + tr(lang, "operator-description") + `:"Alpha Card"` + "`",
 		"`" + tr(lang, "operator-checklist-text") + `:"Release review"` + "`",
+		"`" + tr(lang, "operator-attachment-text") + `:"release notes.pdf"` + "`",
 	}
 	for _, key := range []string{
 		msg("globalSearch-instructions-operator-board"), msg("globalSearch-instructions-operator-list"),

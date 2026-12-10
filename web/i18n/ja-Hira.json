@@ -1,4 +1,5 @@
 {
+  "operator-attachment-text": "添付",
   "operator-checklist-text": "チェックリスト",
   "globalSearch-instructions-operator-comment": "`__operator_comment__:<text>` - *<text>* を含むコメントがあるカード",
   "operator-comment": "コメント",

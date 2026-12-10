@@ -29,6 +29,7 @@ var globalSearchScopedOperators = [...]struct{ name, key, collection, field stri
 	{"swimlane", msg("operator-swimlane"), "swimlanes", "swimlaneId"},
 	{"label", msg("operator-label"), "", "labelIds"},
 	{"comment", msg("operator-comment"), "card_comments", "_id"},
+	{"attachment", msg("operator-attachment-text"), "attachments", "_id"},
 	{"checklist", msg("operator-checklist-text"), "checklists", "_id"},
 	{"user", msg("operator-user"), "users", ""},
 	{"member", msg("operator-member"), "users", "members"},
@@ -94,6 +95,9 @@ func parseGlobalSearch(query, lang string, now time.Time) globalSearchQuery {
 			}
 		}
 		if hasColon && !quoted {
+			if strings.EqualFold(op, "attachment-text") {
+				op = "attachment"
+			}
 			if strings.EqualFold(op, "checklist-text") {
 				op = "checklist"
 			}
@@ -311,8 +315,12 @@ func (s *Server) globalSearchBoardFilters(ctx context.Context, b Board, query gl
 			idField = "cardId"
 			scoped = bson.M{"$or": bson.A{bson.M{"boardId": boardScope}, bson.M{"boardId": nil}}}
 		}
-		if place.name == "comment" {
+		switch place.name {
+		case "comment":
 			textField = "text"
+		case "attachment":
+			textField, idField = "name", "meta.cardId"
+			scoped = bson.M{"meta.boardId": boardScope, "deletedAt": nil}
 		}
 		textMatches := make(bson.A, 0, len(values))
 		for _, value := range values {
@@ -330,7 +338,9 @@ func (s *Server) globalSearchBoardFilters(ctx context.Context, b Board, query gl
 		}
 		ids := make(bson.A, 0, len(rows))
 		for _, row := range rows {
-			ids = append(ids, docString(row, idField))
+			if id, ok := nestedField(row, strings.Split(idField, ".")...).(string); ok {
+				ids = append(ids, id)
+			}
 		}
 		if place.name == "checklist" {
 			itemCards, err := s.globalSearchChecklistItemCards(ctx, scoped, textMatches)
