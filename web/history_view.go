@@ -119,7 +119,7 @@ func historySummary(lang string, row, content map[string]any) string {
 	if docString(row, "entityType") == "attachment" && docString(row, "group") == "lifecycle" {
 		if deleted, ok := content["deleted"].(bool); ok {
 			key := "history-change-restored"
-			if deleted {
+			if deleted || (row["newContent"] == nil && docString(row, "changeType") == "removed") {
 				key = "history-change-removed"
 			}
 			if name := docString(content, "name"); name != "" {
