@@ -4036,7 +4036,7 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     }
     return pendingFilter;
   }
-  function setBoardFilterParams(change) {
+  function setBoardFilterParams(change, restoreFocus) {
     var st = boardFilterState();
     Object.keys(change).forEach(function (k) { st[k] = change[k]; });
     var url = new URL(window.location.href);
@@ -4045,6 +4045,7 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     });
     var mine = ++filterNav;
     Promise.resolve(up.navigate({ url: url.pathname + url.search, target: '.board-wrapper', history: 'replace', cache: false }))
+      .then(function () { if (mine === filterNav && restoreFocus) restoreFocus(); })
       .finally(function () { if (mine === filterNav) pendingFilter = null; });
   }
   up.on('change', '.js-field-card-filter', function (event, el) {
@@ -4062,7 +4063,13 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     chosen = chosen.filter(function (x) { return x !== id; });
     excluded = excluded.filter(function (x) { return x !== id; });
     if (next === 'in') chosen.push(id); else if (next === 'out') excluded.push(id);
-    setBoardFilterParams({ labels: chosen.join(','), xlabels: excluded.join(',') });
+    var keyboard = event.detail === 0;
+    setBoardFilterParams({ labels: chosen.join(','), xlabels: excluded.join(',') }, keyboard && function () {
+      var labels = document.querySelectorAll('.js-toggle-label-filter');
+      var label = Array.prototype.find.call(labels, function (candidate) { return candidate.dataset.filterId === id; });
+      var input = label && label.querySelector('input');
+      if (input) input.focus({ preventScroll: true });
+    });
   });
   up.on('change', '.js-people-filter input', function (event, input) {
     var choice = input.closest('.js-people-filter');
