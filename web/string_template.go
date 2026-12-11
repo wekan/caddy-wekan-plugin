@@ -3,6 +3,7 @@ package web
 import (
 	"encoding/json"
 	"regexp"
+	"regexp/syntax"
 	"strconv"
 	"strings"
 	"unicode/utf8"
@@ -126,6 +127,9 @@ func flattenTemplateExactLiteral(pattern string) (string, bool) {
 		}
 	}
 	body, ok := flattenTemplateExactLiteralBody(pattern)
+	if !ok {
+		body, ok = expandTemplateExactGroup(pattern)
+	}
 	return start + body + end, ok
 }
 
@@ -166,6 +170,26 @@ func flattenTemplateExactLiteralBody(pattern string) (string, bool) {
 		body = "(?:" + body + ")?" + match[7]
 	}
 	return body, true
+}
+
+var exactTemplateGroup = regexp.MustCompile(`^\((\?:|\?<[A-Za-z_][A-Za-z0-9_]*>)?(.*)\)\{([0-9]{1,4})\}$`)
+
+// Expand only an outer exact count and only when its body has no captures.
+func expandTemplateExactGroup(pattern string) (string, bool) {
+	match := exactTemplateGroup.FindStringSubmatch(pattern)
+	if match == nil {
+		return "", false
+	}
+	count, _ := strconv.Atoi(match[3])
+	group := "(?:" + match[2] + ")"
+	if count < 2 || count > 1000 || count*len(group) > maxTemplateValue {
+		return "", false
+	}
+	parsed, err := syntax.Parse("("+match[2]+")", syntax.Perl)
+	if err != nil || parsed.Op != syntax.OpCapture || parsed.MaxCap() != 1 {
+		return "", false
+	}
+	return strings.Repeat(group, count-1) + "(" + match[1] + match[2] + ")", true
 }
 
 // templateRegexReplace is String.prototype.replace with new RegExp(regex,

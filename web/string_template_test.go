@@ -157,3 +157,11 @@ func TestTemplateRegexOpenNestedLiteralRepeat(t *testing.T) {
 		}
 	}
 }
+
+func TestTemplateRegexExactVariableWidthGroup(t *testing.T) {
+	value := strings.Repeat("a", 600) + "b" + strings.Repeat("a", 601) + "b"
+	got, ok := templateRegexReplace(value, `\A(a{600,601}b){2}\z`, "", "$1")
+	if !ok || got != strings.Repeat("a", 601)+"b" {
+		t.Fatalf("variable-width repeat: success %v, output length %d", ok, len(got))
+	}
+}
