@@ -144,7 +144,7 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
   // call (callAsync) does not name the page: it relies on the refresh.
   up.on('up:request:load', function (event) {
     var req = event.request;
-    if (req && req.method !== 'GET' && /\.board-wrapper/.test(String(req.target || ''))) req.headers['X-Weddy-Page'] = pageId;
+    if (req && req.method !== 'GET' && /\.(?:board-wrapper|card-details-section-date)/.test(String(req.target || ''))) req.headers['X-Weddy-Page'] = pageId;
   });
   var staleUnderPopOver = false; // the board changed while a pop-over was open
   var staleUnderForm = false;    // ... or while an inlined form was open
@@ -3105,6 +3105,7 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     var grip = pop.querySelector('.js-date-popup-resize');
     if (grip && grip.parentNode !== pop) pop.appendChild(grip);
     form.setAttribute('action', el.getAttribute('data-url'));
+    if (el.closest('.card-details-section-date')) form.setAttribute('up-target', '.card-details-section-date');
     var now = new Date();
     if (defaultTime === 'now') defaultTime = pad2(now.getHours()) + ':' + pad2(now.getMinutes());
     var at = el.getAttribute('data-date') ? new Date(el.getAttribute('data-date')) : null;
@@ -3196,7 +3197,7 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
   up.on('click', '.js-pop-over form.edit-date .js-delete-date', function (event, el) {
     var form = el.form;
     form.querySelector('[name=delete]').value = '1';
-    up.submit(form, { params: { delete: '1' } });
+    up.submit(form, { target: form.getAttribute('up-target'), params: { delete: '1' } });
   });
   up.on('up:form:submit', 'form.edit-date', function (event, form) {
     if (form.querySelector('[name=delete]').value === '1') return;
@@ -3422,7 +3423,7 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
   up.on('up:form:submit', '.js-pop-over form', function (event, form) { if (choiceForm(form)) closeAfterChoice = true; });
   up.on('submit', '.js-pop-over form', function (event, form) { if (choiceForm(form)) closeAfterChoice = true; });
   up.on('up:fragment:inserted', function (event, el) {
-    if (closeAfterChoice && el && el.matches && el.matches('.board-wrapper')) {
+    if (closeAfterChoice && el && el.matches && el.matches('.board-wrapper, .card-details-section-date')) {
       closeAfterChoice = false;
       closePopOvers();
     }
