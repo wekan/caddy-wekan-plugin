@@ -2234,5 +2234,10 @@
   "moscow-could": "Sáhtášii leat",
   "moscow-must": "Ferte leat",
   "moscow-should": "Galggašii leat",
-  "moscow-wont": "Ii šatta"
+  "moscow-wont": "Ii šatta",
+  "history-request-pending-undo": "Bálvá ii leat vel duođaštan du maŋimuš máhcaheami.",
+  "history-request-pending-redo": "Bálvá ii leat vel duođaštan du maŋimuš ođđasit dahkama.",
+  "history-request-hint": "Go geahččalat ođđasit, seamma bivdda sáddejuvvo ođđasit, nu ahte dat ii sáhte goassege máhcahit nuppi rievdadusa.",
+  "history-request-retry": "Geahččal ođđasit",
+  "history-request-forget": "Vajálduhte"
 }

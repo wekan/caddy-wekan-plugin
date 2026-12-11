@@ -2234,5 +2234,10 @@
   "moscow-could": "Podría tener",
   "moscow-must": "Ha de tener",
   "moscow-should": "Habría de tener",
-  "moscow-wont": "No tendrá"
+  "moscow-wont": "No tendrá",
+  "history-request-pending-undo": "O servidor encara no ha confirmau a tuya zaguera acción de desfer.",
+  "history-request-pending-redo": "O servidor encara no ha confirmau a tuya zaguera acción de refer.",
+  "history-request-hint": "Tornar a intentar repite a mesma petición, asinas que nunca no puede desfer un segundo cambio.",
+  "history-request-retry": "Tornar a intentar",
+  "history-request-forget": "Xuplidar-lo"
 }

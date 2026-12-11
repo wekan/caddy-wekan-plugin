@@ -2234,5 +2234,10 @@
   "moscow-could": "کولای شي ولري",
   "moscow-must": "باید ولري",
   "moscow-should": "ښه ده چې ولري",
-  "moscow-wont": "نه به لري"
+  "moscow-wont": "نه به لري",
+  "history-request-pending-undo": "ستاسو وروستی بېرته ګرځول لا د سرور له خوا نه دي تاييد شوي.",
+  "history-request-pending-redo": "ستاسو وروستی بيا کول لا د سرور له خوا نه دي تاييد شوي.",
+  "history-request-hint": "بيا هڅه هماغه غوښتنه تکراروي، نو هېڅکله دويم بدلون بېرته نه شي ګرځولی.",
+  "history-request-retry": "بيا هڅه وکړئ",
+  "history-request-forget": "هېر یې کړئ"
 }

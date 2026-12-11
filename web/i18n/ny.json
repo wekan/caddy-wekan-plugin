@@ -2234,5 +2234,10 @@
   "moscow-could": "Zitha kukhalapo",
   "moscow-must": "Ziyenera kukhalapo",
   "moscow-should": "Zikuyenera kukhalapo",
-  "moscow-wont": "Sizidzakhalapo"
+  "moscow-wont": "Sizidzakhalapo",
+  "history-request-pending-undo": "Seva sinatsimikizirebe kubweza kusintha kwanu komaliza.",
+  "history-request-pending-redo": "Seva sinatsimikizirebe kuchitanso kusintha kwanu komaliza.",
+  "history-request-hint": "Kuyesanso kumabwereza pempho lomwelo, choncho sikungabweze kusintha kwachiwiri.",
+  "history-request-retry": "Yesaninso",
+  "history-request-forget": "Iwalani izi"
 }

@@ -2234,5 +2234,10 @@
   "moscow-could": "Jeuet na",
   "moscow-must": "Wajéb na",
   "moscow-should": "Pathôt na",
-  "moscow-wont": "Hana na"
+  "moscow-wont": "Hana na",
+  "history-request-pending-undo": "Peuladèn gohlom geupeupasti peubatalan akhé droeneuh.",
+  "history-request-pending-redo": "Peuladèn gohlom geupeupasti peubuet lom akhé droeneuh.",
+  "history-request-hint": "Meunyo droeneuh cuba lom, nyan geuulang peumintaan nyang saban, jadi hana jeuet geupeubatal peugantian keudua.",
+  "history-request-retry": "Cuba lom",
+  "history-request-forget": "Tuwo keu nyan"
 }

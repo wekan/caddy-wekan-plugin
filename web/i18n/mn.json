@@ -2234,5 +2234,10 @@
   "moscow-could": "Байж болох",
   "moscow-must": "Заавал байх",
   "moscow-should": "Байх ёстой",
-  "moscow-wont": "Байхгүй"
+  "moscow-wont": "Байхгүй",
+  "history-request-pending-undo": "Таны сүүлийн буцаах үйлдлийг сервер хараахан баталгаажуулаагүй байна.",
+  "history-request-pending-redo": "Таны сүүлийн дахин хийх үйлдлийг сервер хараахан баталгаажуулаагүй байна.",
+  "history-request-hint": "Дахин оролдох нь ижил хүсэлтийг давтдаг тул хоёр дахь өөрчлөлтийг хэзээ ч буцаахгүй.",
+  "history-request-retry": "Дахин оролдох",
+  "history-request-forget": "Мартах"
 }

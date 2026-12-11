@@ -5752,10 +5752,9 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     var t = e.target;
     if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
     var wrapper = document.querySelector('.board-wrapper[data-board]');
-    if (!wrapper) return;
+    if (!wrapper || !historyCanRetry(wrapper) || historyRequestBusy) return;
     e.preventDefault();
-    historyKeystroke(wrapper.getAttribute('data-board'), e.shiftKey ? 'redo' : 'undo')
-      .then(function () { up.reload('.board-wrapper'); }, function () {});
+    runHistoryRequest(wrapper, e.shiftKey ? 'redo' : 'undo');
   });
 
   // WeKan's client/lib/historyKeyRequest.js: each keystroke's request id,
@@ -5763,6 +5762,56 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
   // retry repeats that request instead of undoing one more change. A row
   // the keyed path does not cover falls back to the ordinary call.
   var HISTORY_KEY = 'wekan-history-key-request', HISTORY_KEY_AGE = 10 * 60 * 1000;
+  var historyRequestBusy = false;
+  function historyCanRetry(wrapper) {
+    var template = wrapper.querySelector('.js-history-recovery-template');
+    return template && template.dataset.writable === 'true';
+  }
+  function showHistoryRequest(wrapper) {
+    var notice = wrapper.querySelector('.js-history-recovery-notice');
+    var pending = storedHistoryRequest(Date.now());
+    if (!pending || pending.boardId !== wrapper.dataset.board) {
+      if (notice) notice.remove();
+      return;
+    }
+    if (!notice) {
+      var template = wrapper.querySelector('.js-history-recovery-template');
+      if (!template) return;
+      notice = template.content.firstElementChild.cloneNode(true);
+      template.after(notice);
+    }
+    var message = notice.querySelector('.js-history-recovery-message');
+    message.textContent = message.dataset[pending.direction];
+    notice.querySelector('.js-history-retry').disabled = historyRequestBusy || !historyCanRetry(wrapper);
+    notice.querySelector('.js-history-forget').disabled = historyRequestBusy;
+  }
+  function runHistoryRequest(wrapper, direction) {
+    historyRequestBusy = true;
+    showHistoryRequest(wrapper);
+    historyKeystroke(wrapper.dataset.board, direction).then(function (outcome) {
+      historyRequestBusy = false;
+      var current = document.querySelector('.board-wrapper[data-board]');
+      if (!current || current.dataset.board !== wrapper.dataset.board) return;
+      showHistoryRequest(current);
+      if (outcome === 'settled') up.reload(current);
+    }, function () {
+      historyRequestBusy = false;
+      showHistoryRequest(wrapper);
+    });
+  }
+  up.compiler('.board-wrapper[data-board]', showHistoryRequest);
+  up.on('click', '.js-history-retry', function (event, button) {
+    var wrapper = button.closest('.board-wrapper');
+    var pending = storedHistoryRequest(Date.now());
+    if (pending && pending.boardId === wrapper.dataset.board && historyCanRetry(wrapper) && !historyRequestBusy) {
+      runHistoryRequest(wrapper, pending.direction);
+    }
+  });
+  up.on('click', '.js-history-forget', function (event, button) {
+    if (historyRequestBusy) return;
+    storeHistoryRequest(null);
+    showHistoryRequest(button.closest('.board-wrapper'));
+  });
   function newHistoryRequestId() {
     var a = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789', id = 'key-';
     for (var i = 0; i < 28; i++) id += a[Math.floor(Math.random() * a.length) % a.length];

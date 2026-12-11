@@ -2234,5 +2234,10 @@
   "moscow-could": "Пулма пултарать",
   "moscow-must": "Пулмаллах",
   "moscow-should": "Пулмалла",
-  "moscow-wont": "Пулмасть"
+  "moscow-wont": "Пулмасть",
+  "history-request-pending-undo": "Сервер сирӗн юлашки пӑрахӑҫлавӑра ҫирӗплетмен-ха.",
+  "history-request-pending-redo": "Сервер сирӗн юлашки улшӑнӑва каллех туса панине ҫирӗплетмен-ха.",
+  "history-request-hint": "Каллех тӑвас тесе пӑхни ҫав ыйтунах тепӗр хут ярать, ҫавӑнпа иккӗмӗш улшӑнӑва пӑрахӑҫлаймасть.",
+  "history-request-retry": "Каллех туса пӑхас",
+  "history-request-forget": "Манас"
 }

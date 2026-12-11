@@ -2234,5 +2234,10 @@
   "moscow-could": "Diat pòdere èssere",
   "moscow-must": "Depet èssere",
   "moscow-should": "Diat dèpere èssere",
-  "moscow-wont": "No at a èssere"
+  "moscow-wont": "No at a èssere",
+  "history-request-pending-undo": "S'ùrtimu annullamentu tuo non est ancora istadu cunfirmadu dae su serbidore.",
+  "history-request-pending-redo": "S'ùrtimu rifaghimentu tuo non est ancora istadu cunfirmadu dae su serbidore.",
+  "history-request-hint": "Torrare a proare repetit sa matessi rechesta, duncas non podet mai annullare unu segundu càmbiu.",
+  "history-request-retry": "Torra a proare",
+  "history-request-forget": "Iscaressi-lu"
 }

@@ -2234,5 +2234,10 @@
   "moscow-could": "Koe hawwe",
   "moscow-must": "Moat hawwe",
   "moscow-should": "Soe hawwe moatte",
-  "moscow-wont": "Sil net hawwe"
+  "moscow-wont": "Sil net hawwe",
+  "history-request-pending-undo": "Dyn lêste ûngedien meitsjen is noch net troch de tsjinner befêstige.",
+  "history-request-pending-redo": "Dyn lêste opnij dwaan is noch net troch de tsjinner befêstige.",
+  "history-request-hint": "Opnij besykje werhellet itselde fersyk en kin dêrom nea in twadde wiziging weromdraaie.",
+  "history-request-retry": "Besykje opnij",
+  "history-request-forget": "Ferjit it"
 }

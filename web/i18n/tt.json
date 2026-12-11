@@ -2234,5 +2234,10 @@
   "moscow-could": "Булырга мөмкин",
   "moscow-must": "Булырга тиеш",
   "moscow-should": "Булса яхшы",
-  "moscow-wont": "Булмаячак"
+  "moscow-wont": "Булмаячак",
+  "history-request-pending-undo": "Соңгы гамәлне кире кайтаруыгызны сервер әле расламады.",
+  "history-request-pending-redo": "Соңгы гамәлне кабат башкаруыгызны сервер әле расламады.",
+  "history-request-hint": "Кабат сынап карау шул ук сорауны кабатлый, шуңа күрә ул икенче үзгәрешне беркайчан да кире кайтара алмый.",
+  "history-request-retry": "Кабат сынап карарга",
+  "history-request-forget": "Онытырга"
 }

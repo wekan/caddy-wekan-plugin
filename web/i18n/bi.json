@@ -2234,5 +2234,10 @@
   "moscow-could": "I save gat",
   "moscow-must": "Mas gat",
   "moscow-should": "I sud gat",
-  "moscow-wont": "Bae i no gat"
+  "moscow-wont": "Bae i no gat",
+  "history-request-pending-undo": "Seva i no konfem yet se las jenis we yu tekemaot i bin tekemaot.",
+  "history-request-pending-redo": "Seva i no konfem yet se las jenis we yu mekem bakegen i bin mekem bakegen.",
+  "history-request-hint": "Taem yu traem bakegen, hem i ripitim semfala rikwest nomo, mekem se hem i no save tekemaot wan nara jenis.",
+  "history-request-retry": "Traem bakegen",
+  "history-request-forget": "Fogetem"
 }

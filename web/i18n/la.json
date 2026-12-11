@@ -2234,5 +2234,10 @@
   "moscow-could": "Posse habere",
   "moscow-must": "Necesse habere",
   "moscow-should": "Debere habere",
-  "moscow-wont": "Non habebitur"
+  "moscow-wont": "Non habebitur",
+  "history-request-pending-undo": "Ultima revocatio tua a ministro nondum confirmata est.",
+  "history-request-pending-redo": "Ultima repetitio tua a ministro nondum confirmata est.",
+  "history-request-hint": "Iterum conari eandem petitionem repetit, itaque alteram mutationem numquam revocare potest.",
+  "history-request-retry": "Iterum conare",
+  "history-request-forget": "Obliviscere"
 }

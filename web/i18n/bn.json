@@ -2234,5 +2234,10 @@
   "moscow-could": "থাকতে পারে",
   "moscow-must": "অবশ্যই থাকতে হবে",
   "moscow-should": "থাকা উচিত",
-  "moscow-wont": "থাকবে না"
+  "moscow-wont": "থাকবে না",
+  "history-request-pending-undo": "আপনার সর্বশেষ পূর্বাবস্থায় ফেরানো সার্ভার এখনো নিশ্চিত করেনি।",
+  "history-request-pending-redo": "আপনার সর্বশেষ পুনরায় করা সার্ভার এখনো নিশ্চিত করেনি।",
+  "history-request-hint": "আবার চেষ্টা করলে একই অনুরোধ পুনরাবৃত্তি হয়, তাই এটি কখনো দ্বিতীয় কোনো পরিবর্তন ফিরিয়ে নিতে পারে না।",
+  "history-request-retry": "আবার চেষ্টা করুন",
+  "history-request-forget": "ভুলে যান"
 }

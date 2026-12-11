@@ -2234,5 +2234,10 @@
   "moscow-could": "Y hyll kavos",
   "moscow-must": "Res yw kavos",
   "moscow-should": "Y tal kavos",
-  "moscow-wont": "Ny vydh"
+  "moscow-wont": "Ny vydh",
+  "history-request-pending-undo": "Agas diswul diwettha nyns yw afydhys gans an servell hwath.",
+  "history-request-pending-redo": "Agas daswul diwettha nyns yw afydhys gans an servell hwath.",
+  "history-request-hint": "Assaya arta a wra dasleverel an keth govyn, ytho ny yll diswul nessa chanj nevra.",
+  "history-request-retry": "Assaya arta",
+  "history-request-forget": "Ankevi henna"
 }

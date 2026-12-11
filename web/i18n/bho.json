@@ -2234,5 +2234,10 @@
   "moscow-could": "हो सकेला",
   "moscow-must": "जरूर होखे",
   "moscow-should": "होखे के चाहीं",
-  "moscow-wont": "ना होई"
+  "moscow-wont": "ना होई",
+  "history-request-pending-undo": "रउआ पिछिला बदलाव वापस लिहले रहीं, ओकर पुष्टि सर्वर अभी ले नइखे कइले।",
+  "history-request-pending-redo": "रउआ पिछिला बदलाव फेर से लागू कइले रहीं, ओकर पुष्टि सर्वर अभी ले नइखे कइले।",
+  "history-request-hint": "फेर से कोसिस कइला पर उहे अनुरोध दोहरावल जाला, एहसे कवनो दोसर बदलाव वापस ना लिहल जा सके।",
+  "history-request-retry": "फेर से कोसिस करीं",
+  "history-request-forget": "एकरा के भुला दीं"
 }

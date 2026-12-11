@@ -2234,5 +2234,10 @@
   "moscow-could": "Байжа болохо",
   "moscow-must": "Заабол байха",
   "moscow-should": "Байха ёһотой",
-  "moscow-wont": "Байхагүй"
+  "moscow-wont": "Байхагүй",
+  "history-request-pending-undo": "Сервер танай һүүлшын хубилалта болюулһые үшөө баталаагүй.",
+  "history-request-pending-redo": "Сервер танай һүүлшын хубилалта дахин хэһые үшөө баталаагүй.",
+  "history-request-hint": "Дахин туршахада, тэрэл хүсэлтэ дахин эльгээгдэхэ, тиимэһээ хоёрдохи хубилалтые болюулха аргагүй.",
+  "history-request-retry": "Дахин туршаха",
+  "history-request-forget": "Мартаха"
 }

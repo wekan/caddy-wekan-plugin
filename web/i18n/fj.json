@@ -2234,5 +2234,10 @@
   "moscow-could": "Rawa ni tiko",
   "moscow-must": "Me tiko vakaidina",
   "moscow-should": "Dodonu me tiko",
-  "moscow-wont": "Ena sega ni tiko"
+  "moscow-wont": "Ena sega ni tiko",
+  "history-request-pending-undo": "Na seva e se bera ni vakadeitaka na nomu iotioti ni vakasuka ni veisau.",
+  "history-request-pending-redo": "Na seva e se bera ni vakadeitaka na nomu iotioti ni cakava tale na veisau.",
+  "history-request-hint": "Ni o tovolea tale, ena vakau tale ga na kerekere vata oqori, o koya gona ena sega ni rawa ni vakasuka e dua na ikarua ni veisau.",
+  "history-request-retry": "Tovolea tale",
+  "history-request-forget": "Guilecava"
 }

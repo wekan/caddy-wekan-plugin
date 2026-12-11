@@ -2234,5 +2234,10 @@
   "moscow-could": "Болушу мүмкүн",
   "moscow-must": "Милдеттүү",
   "moscow-should": "Керек",
-  "moscow-wont": "Болбойт"
+  "moscow-wont": "Болбойт",
+  "history-request-pending-undo": "Акыркы артка кайтарууңуз сервер тарабынан ырастала элек.",
+  "history-request-pending-redo": "Акыркы кайталооңуз сервер тарабынан ырастала элек.",
+  "history-request-hint": "Кайра аракет кылуу ошол эле суроону кайталайт, ошондуктан экинчи өзгөрүүнү эч качан артка кайтарбайт.",
+  "history-request-retry": "Кайра аракет кылуу",
+  "history-request-forget": "Унутуу"
 }

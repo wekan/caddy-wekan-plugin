@@ -2234,5 +2234,10 @@
   "moscow-could": "Utjaspaw",
   "moscow-must": "Utjañapapuniw",
   "moscow-should": "Utjañapaw",
-  "moscow-wont": "Janiw utjkaniti"
+  "moscow-wont": "Janiw utjkaniti",
+  "history-request-pending-undo": "Luqtañ makina janiw qhipa kutt'ayawima chiqanchkiti.",
+  "history-request-pending-redo": "Luqtañ makina janiw qhipa wasitat lurawima chiqanchkiti.",
+  "history-request-hint": "Mayampi yant'asa, pachpa mayiwiw mayampi apayasi, ukatwa janipuni payïr mayjt'awi kutt'ayañjamäkiti.",
+  "history-request-retry": "Mayampi yant'am",
+  "history-request-forget": "Uk armasim"
 }

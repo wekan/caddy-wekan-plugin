@@ -2234,5 +2234,10 @@
   "moscow-could": "Pudess avëi",
   "moscow-must": "Muss avëi",
   "moscow-should": "Dess avëi",
-  "moscow-wont": "Ne vëniarà nia fat"
+  "moscow-wont": "Ne vëniarà nia fat",
+  "history-request-pending-undo": "Vosta ultima anulaziun ne é mo nia unida cunfermeda dal server.",
+  "history-request-pending-redo": "Vosta ultima repetiziun ne é mo nia unida cunfermeda dal server.",
+  "history-request-hint": "Proé danüef repët la medema domanda, y per chël ne pò nia anulé na segunda mudaziun.",
+  "history-request-retry": "Proé danüef",
+  "history-request-forget": "Desmentié"
 }

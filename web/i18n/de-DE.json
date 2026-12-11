@@ -2219,5 +2219,10 @@
   "moscow-could": "Könnte haben",
   "moscow-must": "Muss haben",
   "moscow-should": "Sollte haben",
-  "moscow-wont": "Wird nicht haben"
+  "moscow-wont": "Wird nicht haben",
+  "history-request-pending-undo": "Der Server hat dein letztes Rückgängigmachen noch nicht bestätigt.",
+  "history-request-pending-redo": "Der Server hat dein letztes Wiederherstellen noch nicht bestätigt.",
+  "history-request-hint": "Ein erneuter Versuch wiederholt dieselbe Anfrage und kann daher niemals eine zweite Änderung rückgängig machen.",
+  "history-request-retry": "Erneut versuchen",
+  "history-request-forget": "Anfrage vergessen"
 }

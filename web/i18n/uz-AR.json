@@ -2234,5 +2234,10 @@
   "moscow-could": "بۉلیشی ممکن",
   "moscow-must": "بۉلیشی شرط",
   "moscow-should": "بۉلیشی کېرک",
-  "moscow-wont": "بۉلمیدی"
+  "moscow-wont": "بۉلمیدی",
+  "history-request-pending-undo": "آخرگی بیکار قیلیش عملینگیز سیرویر تامانیدن هلی تصدیقلنمه‌گن.",
+  "history-request-pending-redo": "آخرگی قیته بجریش عملینگیز سیرویر تامانیدن هلی تصدیقلنمه‌گن.",
+  "history-request-hint": "قیته اورینیش اۉشه سۉراونی تکرارلیدی، شونینگ اوچون او هیچ قچان ایککینچی اۉزگریشنی بیکار قیلمیدی.",
+  "history-request-retry": "قیته اورینیش",
+  "history-request-forget": "اونوتیش"
 }

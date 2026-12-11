@@ -2234,5 +2234,10 @@
   "moscow-could": "Galėtų būti",
   "moscow-must": "Privaloma",
   "moscow-should": "Turėtų būti",
-  "moscow-wont": "Nebus"
+  "moscow-wont": "Nebus",
+  "history-request-pending-undo": "Serveris dar nepatvirtino paskutinio veiksmo atšaukimo.",
+  "history-request-pending-redo": "Serveris dar nepatvirtino paskutinio veiksmo pakartojimo.",
+  "history-request-hint": "Bandant dar kartą kartojama ta pati užklausa, todėl ji niekada negali atšaukti antro pakeitimo.",
+  "history-request-retry": "Bandyti dar kartą",
+  "history-request-forget": "Pamiršti"
 }

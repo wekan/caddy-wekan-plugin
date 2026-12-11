@@ -2234,5 +2234,10 @@
   "moscow-could": "Może być",
   "moscow-must": "Musi być",
   "moscow-should": "Powinno być",
-  "moscow-wont": "Niy bydzie"
+  "moscow-wont": "Niy bydzie",
+  "history-request-pending-undo": "Twoje ôstatnie cofniyńcie niy je jeszcze potwierdzōne bez serwer.",
+  "history-request-pending-redo": "Twoje ôstatnie ponowienie niy je jeszcze potwierdzōne bez serwer.",
+  "history-request-hint": "Nastympnŏ prōba powtŏrzŏ to samo żōndanie, tōż nigdy niy może cofnōńć drugij zmiany.",
+  "history-request-retry": "Sprōbuj zaś",
+  "history-request-forget": "Zapōmnij"
 }

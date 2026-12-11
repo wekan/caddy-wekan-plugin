@@ -2234,5 +2234,10 @@
   "moscow-could": "Kanos labön",
   "moscow-must": "Mutos labön",
   "moscow-should": "Sötos labön",
-  "moscow-wont": "No olabos"
+  "moscow-wont": "No olabos",
+  "history-request-pending-undo": "Dünan no nog efümükon sädunami lätik ola.",
+  "history-request-pending-redo": "Dünan no nog efümükon dönudunami lätik ola.",
+  "history-request-hint": "Steifülam dönu dönuon begi ot, klu no kanon sädunön votükami telid.",
+  "history-request-retry": "Steifülolöd dönu",
+  "history-request-forget": "Glömolöd osi"
 }

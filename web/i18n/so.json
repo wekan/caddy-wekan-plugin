@@ -2234,5 +2234,10 @@
   "moscow-could": "Wuu jiri karaa",
   "moscow-must": "Waa inuu jiraa",
   "moscow-should": "Waa inuu jiro",
-  "moscow-wont": "Ma jiri doono"
+  "moscow-wont": "Ma jiri doono",
+  "history-request-pending-undo": "Seerfarku weli ma xaqiijin ka-noqoshadaadii ugu dambaysay.",
+  "history-request-pending-redo": "Seerfarku weli ma xaqiijin dib-u-samayntaadii ugu dambaysay.",
+  "history-request-hint": "Isku dayga mar kale wuxuu ku celinayaa isla codsigii, sidaas darteed marna kama noqon karo isbeddel labaad.",
+  "history-request-retry": "Isku day mar kale",
+  "history-request-forget": "Iska ilow"
 }

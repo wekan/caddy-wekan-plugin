@@ -2234,5 +2234,10 @@
   "moscow-could": "Inap i gat",
   "moscow-must": "Mas i gat",
   "moscow-should": "I gutpela i gat",
-  "moscow-wont": "Bai i no gat"
+  "moscow-wont": "Bai i no gat",
+  "history-request-pending-undo": "Seva i no yet tok orait long las senis yu rausim bek.",
+  "history-request-pending-redo": "Seva i no yet tok orait long las senis yu mekim gen.",
+  "history-request-hint": "Taim yu traim gen, em i salim dispela wankain askim gen, olsem na em i no inap rausim namba tu senis.",
+  "history-request-retry": "Traim gen",
+  "history-request-forget": "Lusim tingting long en"
 }

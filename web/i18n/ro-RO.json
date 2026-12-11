@@ -2234,5 +2234,10 @@
   "moscow-could": "Ar putea",
   "moscow-must": "Obligatoriu",
   "moscow-should": "Ar trebui",
-  "moscow-wont": "Nu va avea"
+  "moscow-wont": "Nu va avea",
+  "history-request-pending-undo": "Serverul nu a confirmat încă ultima anulare.",
+  "history-request-pending-redo": "Serverul nu a confirmat încă ultima refacere.",
+  "history-request-hint": "Reîncercarea repetă aceeași cerere, deci nu poate anula niciodată o a doua modificare.",
+  "history-request-retry": "Încearcă din nou",
+  "history-request-forget": "Uită cererea"
 }

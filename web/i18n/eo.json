@@ -2234,5 +2234,10 @@
   "moscow-could": "Povus havi",
   "moscow-must": "Devas havi",
   "moscow-should": "Devus havi",
-  "moscow-wont": "Ne havos"
+  "moscow-wont": "Ne havos",
+  "history-request-pending-undo": "Via lasta malfaro ankoraŭ ne estas konfirmita de la servilo.",
+  "history-request-pending-redo": "Via lasta refaro ankoraŭ ne estas konfirmita de la servilo.",
+  "history-request-hint": "Reprovi ripetas la saman peton, do ĝi neniam povas malfari duan ŝanĝon.",
+  "history-request-retry": "Reprovi",
+  "history-request-forget": "Forgesi ĝin"
 }

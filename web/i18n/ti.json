@@ -2234,5 +2234,10 @@
   "moscow-could": "ክህሉ ይኽእል",
   "moscow-must": "ክህሉ ኣለዎ",
   "moscow-should": "ክህሉ ይግባእ",
-  "moscow-wont": "ኣይክህሉን እዩ"
+  "moscow-wont": "ኣይክህሉን እዩ",
+  "history-request-pending-undo": "ናይ መወዳእታ ናብ ድሕሪት ምምላስካ ገና ብሰርቨር ኣይተረጋገጸን።",
+  "history-request-pending-redo": "ናይ መወዳእታ ደጊምካ ምግባርካ ገና ብሰርቨር ኣይተረጋገጸን።",
+  "history-request-hint": "ደጊምካ ምፍታን ነቲ ተመሳሳሊ ሕቶ እዩ ዝደግም፣ ስለዚ ንኻልኣይ ለውጢ ናብ ድሕሪት ክመልስ ፈጺሙ ኣይክእልን።",
+  "history-request-retry": "ደጊምካ ፈትን",
+  "history-request-forget": "ርስዓዮ"
 }

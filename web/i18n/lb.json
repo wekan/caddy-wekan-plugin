@@ -2234,5 +2234,10 @@
   "moscow-could": "Kéint hunn",
   "moscow-must": "Muss hunn",
   "moscow-should": "Sollt hunn",
-  "moscow-wont": "Gëtt net gemaach"
+  "moscow-wont": "Gëtt net gemaach",
+  "history-request-pending-undo": "Är lescht Réckgängeg-Aktioun gouf nach net vum Server bestätegt.",
+  "history-request-pending-redo": "Är lescht Widderhuelungsaktioun gouf nach net vum Server bestätegt.",
+  "history-request-hint": "En neie Versuch widderhëlt déiselwecht Ufro a kann dofir ni eng zweet Ännerung réckgängeg maachen.",
+  "history-request-retry": "Nach eng Kéier probéieren",
+  "history-request-forget": "Vergiessen"
 }

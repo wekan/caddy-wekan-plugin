@@ -2234,5 +2234,10 @@
   "moscow-could": "D'fhéadfadh a bheith ann",
   "moscow-must": "Riachtanach",
   "moscow-should": "Ba chóir a bheith ann",
-  "moscow-wont": "Ní bheidh sé ann"
+  "moscow-wont": "Ní bheidh sé ann",
+  "history-request-pending-undo": "Níl do chealú deireanach deimhnithe ag an bhfreastalaí fós.",
+  "history-request-pending-redo": "Níl d'athdhéanamh deireanach deimhnithe ag an bhfreastalaí fós.",
+  "history-request-hint": "Athdhéanann triail eile an iarraidh chéanna, mar sin ní féidir léi an dara hathrú a chealú riamh.",
+  "history-request-retry": "Bain triail eile as",
+  "history-request-forget": "Déan dearmad air"
 }

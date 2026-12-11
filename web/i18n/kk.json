@@ -2234,5 +2234,10 @@
   "moscow-could": "Болуы мүмкін",
   "moscow-must": "Міндетті",
   "moscow-should": "Қажет",
-  "moscow-wont": "Болмайды"
+  "moscow-wont": "Болмайды",
+  "history-request-pending-undo": "Соңғы болдырмау әрекетіңізді сервер әлі растаған жоқ.",
+  "history-request-pending-redo": "Соңғы қайталау әрекетіңізді сервер әлі растаған жоқ.",
+  "history-request-hint": "Қайталап көру сол сұрауды қайта жібереді, сондықтан екінші өзгерісті ешқашан кері қайтармайды.",
+  "history-request-retry": "Қайталап көру",
+  "history-request-forget": "Ұмыту"
 }

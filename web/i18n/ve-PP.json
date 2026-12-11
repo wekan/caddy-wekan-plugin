@@ -2234,5 +2234,10 @@
   "moscow-could": "Voib olda",
   "moscow-must": "Pidab olda",
   "moscow-should": "Kaičeb olda",
-  "moscow-wont": "Ei olda"
+  "moscow-wont": "Ei olda",
+  "history-request-pending-undo": "Server ei völ vahvištand sinun jäl'gmaišt tagaze-otandad.",
+  "history-request-pending-redo": "Server ei völ vahvištand sinun jäl'gmaišt toižen kerdan tegentad.",
+  "history-request-hint": "Toižen kerdan opitand oigendab saman pakičendan, sikš se ei voi nikonz otta tagaze toišt vajehtust.",
+  "history-request-retry": "Opita toižen kerdan",
+  "history-request-forget": "Unohta"
 }

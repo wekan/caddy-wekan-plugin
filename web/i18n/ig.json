@@ -2234,5 +2234,10 @@
   "moscow-could": "Nwere ike inwe",
   "moscow-must": "Ga-enwerịrị",
   "moscow-should": "Kwesịrị inwe",
-  "moscow-wont": "Agaghị enwe"
+  "moscow-wont": "Agaghị enwe",
+  "history-request-pending-undo": "Nkesa akwadobeghị mweghachi azụ ikpeazụ gị.",
+  "history-request-pending-redo": "Nkesa akwadobeghị mmegharị ọzọ ikpeazụ gị.",
+  "history-request-hint": "Ịnwale ọzọ na-emeghachi otu arịrịọ ahụ, ya mere ọ nweghị ike iweghachite mgbanwe nke abụọ azụ.",
+  "history-request-retry": "Nwaa ọzọ",
+  "history-request-forget": "Chefuo ya"
 }

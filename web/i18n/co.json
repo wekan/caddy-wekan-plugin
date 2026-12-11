@@ -2234,5 +2234,10 @@
   "moscow-could": "Puderia avè",
   "moscow-must": "Deve avè",
   "moscow-should": "Duveria avè",
-  "moscow-wont": "Ùn averà micca"
+  "moscow-wont": "Ùn averà micca",
+  "history-request-pending-undo": "U vostru ultimu annullamentu ùn hè ancu statu cunfirmatu da u servitore.",
+  "history-request-pending-redo": "U vostru ultimu rifacimentu ùn hè ancu statu cunfirmatu da u servitore.",
+  "history-request-hint": "Pruvà torna ripete a listessa dumanda, dunque ùn pò mai annullà un secondu cambiamentu.",
+  "history-request-retry": "Pruvà torna",
+  "history-request-forget": "Scurdà lu"
 }

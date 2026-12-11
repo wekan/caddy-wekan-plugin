@@ -2234,5 +2234,10 @@
   "moscow-could": "Pudess avair",
   "moscow-must": "Sto avair",
   "moscow-should": "Duess avair",
-  "moscow-wont": "Na vegn betg fatg"
+  "moscow-wont": "Na vegn betg fatg",
+  "history-request-pending-undo": "Tes ultim far enavos n’è anc betg vegnì confermà dal server.",
+  "history-request-pending-redo": "Tes ultim repeter n’è anc betg vegnì confermà dal server.",
+  "history-request-hint": "Empruvar da nov repeta la medema dumonda e na po perquai mai far enavos ina segunda midada.",
+  "history-request-retry": "Empruvar da nov",
+  "history-request-forget": "Emblidar quai"
 }

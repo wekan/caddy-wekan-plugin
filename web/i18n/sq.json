@@ -2234,5 +2234,10 @@
   "moscow-could": "Mund ta ketë",
   "moscow-must": "Duhet ta ketë",
   "moscow-should": "Do të duhej ta ketë",
-  "moscow-wont": "Nuk do ta ketë"
+  "moscow-wont": "Nuk do ta ketë",
+  "history-request-pending-undo": "Zhbërja jote e fundit nuk është konfirmuar ende nga serveri.",
+  "history-request-pending-redo": "Ribërja jote e fundit nuk është konfirmuar ende nga serveri.",
+  "history-request-hint": "Riprovimi përsërit të njëjtën kërkesë, prandaj nuk mund të zhbëjë kurrë një ndryshim të dytë.",
+  "history-request-retry": "Provo sërish",
+  "history-request-forget": "Harroje"
 }

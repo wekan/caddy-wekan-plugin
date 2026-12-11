@@ -2234,5 +2234,10 @@
   "moscow-could": "Возможно",
   "moscow-must": "Обязательно",
   "moscow-should": "Желательно",
-  "moscow-wont": "Не будет"
+  "moscow-wont": "Не будет",
+  "history-request-pending-undo": "Сервер ещё не подтвердил последнюю отмену действия.",
+  "history-request-pending-redo": "Сервер ещё не подтвердил последнее повторение действия.",
+  "history-request-hint": "Повторная попытка отправляет тот же запрос, поэтому никогда не может отменить второе изменение.",
+  "history-request-retry": "Попробовать ещё раз",
+  "history-request-forget": "Забыть запрос"
 }

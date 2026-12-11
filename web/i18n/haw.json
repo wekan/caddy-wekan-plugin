@@ -2234,5 +2234,10 @@
   "moscow-could": "Hiki ke loaʻa",
   "moscow-must": "Pono e loaʻa",
   "moscow-should": "Maikaʻi ke loaʻa",
-  "moscow-wont": "ʻAʻole e loaʻa"
+  "moscow-wont": "ʻAʻole e loaʻa",
+  "history-request-pending-undo": "ʻAʻole i hōʻoia ke kikowaena i kāu wehe hope ʻana i kahi hoʻololi.",
+  "history-request-pending-redo": "ʻAʻole i hōʻoia ke kikowaena i kāu hana hou hope ʻana i kahi hoʻololi.",
+  "history-request-hint": "Ke hoʻāʻo hou ʻoe, hoʻouna hou ʻia ka noi hoʻokahi, no laila ʻaʻole hiki ke wehe i kahi hoʻololi ʻelua.",
+  "history-request-retry": "E hoʻāʻo hou",
+  "history-request-forget": "E poina i kēia"
 }

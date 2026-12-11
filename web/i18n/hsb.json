@@ -2234,5 +2234,10 @@
   "moscow-could": "Móhł by być",
   "moscow-must": "Dyrbi być",
   "moscow-should": "Měł by być",
-  "moscow-wont": "Njebudźe"
+  "moscow-wont": "Njebudźe",
+  "history-request-pending-undo": "Serwer waše poslednje wróćowzaće hišće njeje wobkrućił.",
+  "history-request-pending-redo": "Serwer waše poslednje wospjetowanje hišće njeje wobkrućił.",
+  "history-request-hint": "Nowy pospyt samsne naprašowanje wospjetuje, tak zo njemóže ženje druhu změnu cofnyć.",
+  "history-request-retry": "Hišće raz spytać",
+  "history-request-forget": "Zabyć"
 }

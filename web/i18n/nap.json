@@ -2234,5 +2234,10 @@
   "moscow-could": "Putess' esserce",
   "moscow-must": "Ha da esserce",
   "moscow-should": "Avess' 'a esserce",
-  "moscow-wont": "Nun ce starrà"
+  "moscow-wont": "Nun ce starrà",
+  "history-request-pending-undo": "Ll'ùrdemo annullamento tujo nun è ancora cunfermato dô server.",
+  "history-request-pending-redo": "Ll'ùrdema ripetizzione toja nun è ancora cunfermata dô server.",
+  "history-request-hint": "Ripruvà ripete 'a stessa richiesta, accussì nun pò maje annullà nu secunno cagnamento.",
+  "history-request-retry": "Ripruova",
+  "history-request-forget": "Scuordate"
 }

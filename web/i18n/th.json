@@ -2234,5 +2234,10 @@
   "moscow-could": "อาจมี",
   "moscow-must": "ต้องมี",
   "moscow-should": "ควรมี",
-  "moscow-wont": "จะไม่มี"
+  "moscow-wont": "จะไม่มี",
+  "history-request-pending-undo": "เซิร์ฟเวอร์ยังไม่ได้ยืนยันการเลิกทำครั้งล่าสุดของคุณ",
+  "history-request-pending-redo": "เซิร์ฟเวอร์ยังไม่ได้ยืนยันการทำซ้ำครั้งล่าสุดของคุณ",
+  "history-request-hint": "การลองอีกครั้งจะส่งคำขอเดิมซ้ำ จึงไม่สามารถย้อนกลับการเปลี่ยนแปลงที่สองได้",
+  "history-request-retry": "ลองอีกครั้ง",
+  "history-request-forget": "ลืมคำขอนี้"
 }

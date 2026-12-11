@@ -2234,5 +2234,10 @@
   "moscow-could": "Se poiriá aver",
   "moscow-must": "Cal aver",
   "moscow-should": "Caldriá aver",
-  "moscow-wont": "Aurem pas"
+  "moscow-wont": "Aurem pas",
+  "history-request-pending-undo": "Vòstra darrièra anullacion es pas encara estada confirmada pel servidor.",
+  "history-request-pending-redo": "Vòstre darrièr restabliment es pas encara estat confirmat pel servidor.",
+  "history-request-hint": "Tornar ensajar repetís la meteissa demanda, doncas aquò pòt pas jamai anullar un segond cambiament.",
+  "history-request-retry": "Tornar ensajar",
+  "history-request-forget": "Oblidar"
 }

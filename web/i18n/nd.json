@@ -2234,5 +2234,10 @@
   "moscow-could": "Kungaba khona",
   "moscow-must": "Kumele kube khona",
   "moscow-should": "Kufanele kube khona",
-  "moscow-wont": "Akuyikuba khona"
+  "moscow-wont": "Akuyikuba khona",
+  "history-request-pending-undo": "Iseva ayikaqinisekisi ukuhlehlisa kwakho untshintsho lokucina.",
+  "history-request-pending-redo": "Iseva ayikaqinisekisi ukuphinda wenze untshintsho lwakho lokucina.",
+  "history-request-hint": "Ukuzama futhi kuphinda isicelo esifanayo, ngakho akusoze kuhlehlise untshintsho lwesibili.",
+  "history-request-retry": "Zama futhi",
+  "history-request-forget": "Khohlwa ngakho"
 }

@@ -2234,5 +2234,10 @@
   "moscow-could": "Varētu būt",
   "moscow-must": "Obligāti jābūt",
   "moscow-should": "Vajadzētu būt",
-  "moscow-wont": "Nebūs"
+  "moscow-wont": "Nebūs",
+  "history-request-pending-undo": "Serveris vēl nav apstiprinājis jūsu pēdējo darbības atsaukšanu.",
+  "history-request-pending-redo": "Serveris vēl nav apstiprinājis jūsu pēdējo darbības atjaunošanu.",
+  "history-request-hint": "Atkārtots mēģinājums atkārto to pašu pieprasījumu, tāpēc tas nekad nevar atsaukt otru izmaiņu.",
+  "history-request-retry": "Mēģināt vēlreiz",
+  "history-request-forget": "Aizmirst"
 }

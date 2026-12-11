@@ -2234,5 +2234,10 @@
   "moscow-could": "Zou kunnen",
   "moscow-must": "Moet",
   "moscow-should": "Zou moeten",
-  "moscow-wont": "Komt er niet"
+  "moscow-wont": "Komt er niet",
+  "history-request-pending-undo": "De server heeft je laatste ongedaanmaking nog niet bevestigd.",
+  "history-request-pending-redo": "De server heeft je laatste opnieuw uitgevoerde actie nog niet bevestigd.",
+  "history-request-hint": "Opnieuw proberen herhaalt hetzelfde verzoek en kan dus nooit een tweede wijziging ongedaan maken.",
+  "history-request-retry": "Opnieuw proberen",
+  "history-request-forget": "Verzoek vergeten"
 }

@@ -2234,5 +2234,10 @@
   "moscow-could": "Ta ka genyen",
   "moscow-must": "Fòk genyen",
   "moscow-should": "Ta dwe genyen",
-  "moscow-wont": "Pap genyen"
+  "moscow-wont": "Pap genyen",
+  "history-request-pending-undo": "Sèvè a poko konfime dènye aksyon ou te anile a.",
+  "history-request-pending-redo": "Sèvè a poko konfime dènye aksyon ou te refè a.",
+  "history-request-hint": "Reeseye repete menm demann lan, kidonk li pa janm ka anile yon dezyèm chanjman.",
+  "history-request-retry": "Eseye ankò",
+  "history-request-forget": "Bliye li"
 }

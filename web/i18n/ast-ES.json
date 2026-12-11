@@ -2234,5 +2234,10 @@
   "moscow-could": "Podría tener",
   "moscow-must": "Tien que tener",
   "moscow-should": "Debería tener",
-  "moscow-wont": "Nun va tener"
+  "moscow-wont": "Nun va tener",
+  "history-request-pending-undo": "El sirvidor entá nun confirmó la to última aición de desfacer.",
+  "history-request-pending-redo": "El sirvidor entá nun confirmó la to última aición de refacer.",
+  "history-request-hint": "Volver intentar repite la mesma solicitú, polo que nunca pue desfacer un segundu cambéu.",
+  "history-request-retry": "Volver intentalo",
+  "history-request-forget": "Escaecelo"
 }

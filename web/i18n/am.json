@@ -2234,5 +2234,10 @@
   "moscow-could": "ሊኖር ይችላል",
   "moscow-must": "የግድ ያስፈልጋል",
   "moscow-should": "ሊኖር ይገባል",
-  "moscow-wont": "አይኖርም"
+  "moscow-wont": "አይኖርም",
+  "history-request-pending-undo": "የመጨረሻው የእርስዎ መቀልበስ ገና በአገልጋዩ አልተረጋገጠም።",
+  "history-request-pending-redo": "የመጨረሻው የእርስዎ ድጋሚ ማድረግ ገና በአገልጋዩ አልተረጋገጠም።",
+  "history-request-hint": "እንደገና መሞከር ተመሳሳይ ጥያቄን ይደግማል፣ ስለዚህ ሁለተኛ ለውጥን መቀልበስ ፈጽሞ አይችልም።",
+  "history-request-retry": "እንደገና ሞክር",
+  "history-request-forget": "እርሳው"
 }

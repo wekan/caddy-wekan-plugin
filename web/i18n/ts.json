@@ -2234,5 +2234,10 @@
   "moscow-could": "Yi nga va kona",
   "moscow-must": "Yi fanele ku va kona",
   "moscow-should": "Yi lava ku va kona",
-  "moscow-wont": "A yi nge vi kona"
+  "moscow-wont": "A yi nge vi kona",
+  "history-request-pending-undo": "Seva a yi si tiyisisa ku tlherisela endzhaku ku cinca ka wena ko hetelela.",
+  "history-request-pending-redo": "Seva a yi si tiyisisa ku tlhela u endla ku cinca ka wena ko hetelela.",
+  "history-request-hint": "Ku ringeta nakambe ku phindha xikombelo lexi fanaka, kutani a swi nge pfuki swi tlherisele endzhaku ku cinca ka vumbirhi.",
+  "history-request-retry": "Ringeta nakambe",
+  "history-request-forget": "Swi rivale"
 }

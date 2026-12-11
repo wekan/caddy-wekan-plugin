@@ -2234,5 +2234,10 @@
   "moscow-could": "Pôreut aveur",
   "moscow-must": "Doet aveur",
   "moscow-should": "Divreut aveur",
-  "moscow-wont": "N' årè nén"
+  "moscow-wont": "N' årè nén",
+  "history-request-pending-undo": "Li sierveu n' a nén co racertiné vosse dierin disfijhaedje.",
+  "history-request-pending-redo": "Li sierveu n' a nén co racertiné vosse dierin rifijhaedje.",
+  "history-request-hint": "Rsayî repete li minme dimande, ça fwait k' on n' sait måy disfè on deujhin candjmint.",
+  "history-request-retry": "Rsayî",
+  "history-request-forget": "Rouvyî çoula"
 }

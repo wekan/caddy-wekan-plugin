@@ -2234,5 +2234,10 @@
   "moscow-could": "Bisa ana",
   "moscow-must": "Kudu ana",
   "moscow-should": "Sakbecike ana",
-  "moscow-wont": "Ora bakal ana"
+  "moscow-wont": "Ora bakal ana",
+  "history-request-pending-undo": "Pambatalan tumindak pungkasan sampeyan durung dipesthekake dening server.",
+  "history-request-pending-redo": "Pambalen tumindak pungkasan sampeyan durung dipesthekake dening server.",
+  "history-request-hint": "Nyoba maneh mbaleni panjaluk sing padha, mula ora bakal mbatalake owah-owahan kapindho.",
+  "history-request-retry": "Coba maneh",
+  "history-request-forget": "Lalekake"
 }

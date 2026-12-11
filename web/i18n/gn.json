@@ -2234,5 +2234,10 @@
   "moscow-could": "Ikatu oiko",
   "moscow-must": "Tekotevẽ",
   "moscow-should": "Oiko va'erã",
-  "moscow-wont": "Ndoikomo'ãi"
+  "moscow-wont": "Ndoikomo'ãi",
+  "history-request-pending-undo": "Mohendahavusu neʼĩra omoneĩ nde ñemboguevi paha.",
+  "history-request-pending-redo": "Mohendahavusu neʼĩra omoneĩ nde jejapo jey paha.",
+  "history-request-hint": "Reñehaʼã jeýramo, pe jerure peteĩnte oñemondo jey, upévare ndaikatúi arakaʼeve omboguevi ambue ñemoambue.",
+  "history-request-retry": "Eñehaʼã jey",
+  "history-request-forget": "Eñembyesarái chugui"
 }

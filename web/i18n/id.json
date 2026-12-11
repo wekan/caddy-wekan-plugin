@@ -2234,5 +2234,10 @@
   "moscow-could": "Bisa ada",
   "moscow-must": "Harus ada",
   "moscow-should": "Sebaiknya ada",
-  "moscow-wont": "Tidak akan ada"
+  "moscow-wont": "Tidak akan ada",
+  "history-request-pending-undo": "Server belum mengonfirmasi tindakan urungkan terakhir Anda.",
+  "history-request-pending-redo": "Server belum mengonfirmasi tindakan ulangi terakhir Anda.",
+  "history-request-hint": "Mencoba lagi mengulangi permintaan yang sama, sehingga tidak akan pernah mengurungkan perubahan kedua.",
+  "history-request-retry": "Coba lagi",
+  "history-request-forget": "Lupakan permintaan"
 }

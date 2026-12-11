@@ -2234,5 +2234,10 @@
   "moscow-could": "Pigineqarsinnaavoq",
   "moscow-must": "Pisariaqarpoq",
   "moscow-should": "Pigineqartariaqarpoq",
-  "moscow-wont": "Pigineqassanngilaq"
+  "moscow-wont": "Pigineqassanngilaq",
+  "history-request-pending-undo": "Kingullermik utertitsinerit serverimit suli uppernarsarneqanngilaq.",
+  "history-request-pending-redo": "Kingullermik atoqqiinerit serverimit suli uppernarsarneqanngilaq.",
+  "history-request-hint": "Misileeqqikkuit qinnuteqaat taannaannaq nassiuteqqinneqassaaq, taamaattumik allannguutip aappaa utertinneqarsinnaanngilaq.",
+  "history-request-retry": "Misileqqiguk",
+  "history-request-forget": "Puigoruk"
 }

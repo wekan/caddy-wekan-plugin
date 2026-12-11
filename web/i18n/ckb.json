@@ -2234,5 +2234,10 @@
   "moscow-could": "دەکرێت هەبێت",
   "moscow-must": "دەبێت هەبێت",
   "moscow-should": "باشە هەبێت",
-  "moscow-wont": "نابێت"
+  "moscow-wont": "نابێت",
+  "history-request-pending-undo": "سێرڤەر هێشتا دوا پاشگەزبوونەوەکەتی پشتڕاست نەکردووەتەوە.",
+  "history-request-pending-redo": "سێرڤەر هێشتا دوا دووبارەکردنەوەکەتی پشتڕاست نەکردووەتەوە.",
+  "history-request-hint": "هەوڵدانەوە هەمان داواکاری دووبارە دەکاتەوە، بۆیە هەرگیز ناتوانێت گۆڕانکارییەکی دووەم هەڵبوەشێنێتەوە.",
+  "history-request-retry": "دووبارە هەوڵ بدەوە",
+  "history-request-forget": "لەبیری بکە"
 }

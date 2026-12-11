@@ -2234,5 +2234,10 @@
   "moscow-could": "Kiyinza okubaawo",
   "moscow-must": "Kiteekwa okubaawo",
   "moscow-should": "Kisaanidde okubaawo",
-  "moscow-wont": "Tekijja kubaawo"
+  "moscow-wont": "Tekijja kubaawo",
+  "history-request-pending-undo": "Seva tennakakasa kukomyawo mabega kwo okusembyeyo.",
+  "history-request-pending-redo": "Seva tennakakasa kuddamu kukola kwo okusembyeyo.",
+  "history-request-hint": "Bw'oddamu okugezaako, osindika okusaba kwe kumu nate, kale tekisobola kukomyawo mabega nkyukakyuka ya kubiri.",
+  "history-request-retry": "Ddamu ogezaako",
+  "history-request-forget": "Kyerabire"
 }

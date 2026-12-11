@@ -2234,5 +2234,10 @@
   "moscow-could": "ለሀሌ ቀድር",
   "moscow-must": "ለሀሌ ልብሉ",
   "moscow-should": "ለሀሌ ልትበሀግ",
-  "moscow-wont": "ኢሀሌ"
+  "moscow-wont": "ኢሀሌ",
+  "history-request-pending-undo": "ለሰርቨር ለአክር ምምላስካ እስከ አዜ ኢአረገጸ።",
+  "history-request-pending-redo": "ለሰርቨር ለአክር ምውዳድካ ካልእ ወቅት እስከ አዜ ኢአረገጸ።",
+  "history-request-hint": "ካልእ ወቅት ምጅራብ ለአምሳል ሱአል ልደግም፣ ስለ እሊ ካልኣይ ተቅዪር እግል ለምልስ አበደን ኢቀድር።",
+  "history-request-retry": "ካልእ ወቅት ጀርብ",
+  "history-request-forget": "ርሳዕ"
 }

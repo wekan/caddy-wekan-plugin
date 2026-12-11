@@ -2234,5 +2234,10 @@
   "moscow-could": "Ina waawi woodde",
   "moscow-must": "Ina haani woodde",
   "moscow-should": "Ina moƴƴi woodde",
-  "moscow-wont": "Alaa woodde"
+  "moscow-wont": "Alaa woodde",
+  "history-request-pending-undo": "Sarworde ndee tabbitinaani ɗimmitgol maa cakkitiingol tawo.",
+  "history-request-pending-redo": "Sarworde ndee tabbitinaani waɗtugol maa cakkitiingol tawo.",
+  "history-request-hint": "So a ƴeewtii kadi, ko ñaagol ngol gootol neldete kadi, ɗum waɗi ngal waawaa ɗimminde baylugol ɗiɗaɓol hay sahaa.",
+  "history-request-retry": "Ƴeewto kadi",
+  "history-request-forget": "Yejjit ɗum"
 }

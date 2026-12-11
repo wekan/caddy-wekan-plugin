@@ -2234,5 +2234,10 @@
   "moscow-could": "Ar putea s-aibã",
   "moscow-must": "Lipseaști s-aibã",
   "moscow-should": "Ar trã s-aibã",
-  "moscow-wont": "Nu va s-aibã"
+  "moscow-wont": "Nu va s-aibã",
+  "history-request-pending-undo": "Serverlu nica nu u-ari confirmatã disfaţirea ta di soni.",
+  "history-request-pending-redo": "Serverlu nica nu u-ari confirmatã fãţirea ta iara di soni.",
+  "history-request-hint": "Probarea iara trimeti iara idhya cãftari, ashi cã nu poati s-disfacã unã a doa alãxiri.",
+  "history-request-retry": "Probeadzã iara",
+  "history-request-forget": "Agãrseashti"
 }

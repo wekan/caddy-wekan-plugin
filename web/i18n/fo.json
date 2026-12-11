@@ -2234,5 +2234,10 @@
   "moscow-could": "Kann hava",
   "moscow-must": "Má hava",
   "moscow-should": "Eigur at hava",
-  "moscow-wont": "Fær ikki"
+  "moscow-wont": "Fær ikki",
+  "history-request-pending-undo": "Ambætarin hevur ikki enn váttað tína seinastu angring.",
+  "history-request-pending-redo": "Ambætarin hevur ikki enn váttað tína seinastu endurgerð.",
+  "history-request-hint": "Ein nýggj roynd endurtekur somu umbøn og kann tí ongantíð taka eina aðra broyting aftur.",
+  "history-request-retry": "Royn aftur",
+  "history-request-forget": "Gloym tað"
 }

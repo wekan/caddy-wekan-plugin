@@ -2234,5 +2234,10 @@
   "moscow-could": "Go ka ba gona",
   "moscow-must": "Go swanetše go ba gona",
   "moscow-should": "Go ka swanela go ba gona",
-  "moscow-wont": "Go ka se be gona"
+  "moscow-wont": "Go ka se be gona",
+  "history-request-pending-undo": "Seva ga se ya hlwa e netefatša go dirolla phetogo ya gago ya mafelelo.",
+  "history-request-pending-redo": "Seva ga se ya hlwa e netefatša go dira phetogo ya gago ya mafelelo gape.",
+  "history-request-hint": "Go leka gape go boeletša kgopelo yona yeo, ka gona go ka se ke gwa dirolla phetogo ya bobedi.",
+  "history-request-retry": "Leka gape",
+  "history-request-forget": "E lebale"
 }

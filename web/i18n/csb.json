@@ -2234,5 +2234,10 @@
   "moscow-could": "Mòże bëc",
   "moscow-must": "Mùszi bëc",
   "moscow-should": "Pòwinno bëc",
-  "moscow-wont": "Nie bãdze"
+  "moscow-wont": "Nie bãdze",
+  "history-request-pending-undo": "Serwer jesz nie pòcwierdzył Twòjégò slédnégò cofniãcô.",
+  "history-request-pending-redo": "Serwer jesz nie pòcwierdzył Twòjégò slédnégò pòwtórzeniô.",
+  "history-request-hint": "Pònownô próba pòwtôrzô ne samé żądanié, przez co nigdë nie mòże cofnąc drëdżi zmianë.",
+  "history-request-retry": "Spróbùjë znowa",
+  "history-request-forget": "Zabôczë ò tim"
 }

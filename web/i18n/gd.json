@@ -2234,5 +2234,10 @@
   "moscow-could": "Dh'fhaodadh a bhith ann",
   "moscow-must": "Feumaidh a bhith ann",
   "moscow-should": "Bu chòir a bhith ann",
-  "moscow-wont": "Cha bhi e ann"
+  "moscow-wont": "Cha bhi e ann",
+  "history-request-pending-undo": "Cha do dhearbh am frithealaiche an neo-dhèanamh mu dheireadh agad fhathast.",
+  "history-request-pending-redo": "Cha do dhearbh am frithealaiche an ath-dhèanamh mu dheireadh agad fhathast.",
+  "history-request-hint": "Nì ath-fheuchainn an aon iarrtas a-rithist, mar sin chan urrainn dha dàrna atharrachadh a thoirt air ais gu bràth.",
+  "history-request-retry": "Feuch a-rithist",
+  "history-request-forget": "Dìochuimhnich e"
 }

@@ -2234,5 +2234,10 @@
   "moscow-could": "Могло би имати",
   "moscow-must": "Мора имати",
   "moscow-should": "Требало би имати",
-  "moscow-wont": "Неће имати"
+  "moscow-wont": "Неће имати",
+  "history-request-pending-undo": "Сервер још није потврдио ваше последње поништавање.",
+  "history-request-pending-redo": "Сервер још није потврдио ваше последње понављање.",
+  "history-request-hint": "Поновни покушај понавља исти захтев па никада не може поништити још једну промену.",
+  "history-request-retry": "Покушај поново",
+  "history-request-forget": "Заборави"
 }

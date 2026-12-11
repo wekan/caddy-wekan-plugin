@@ -2234,5 +2234,10 @@
   "moscow-could": "可以有",
   "moscow-must": "必须有",
   "moscow-should": "应该有",
-  "moscow-wont": "不会有"
+  "moscow-wont": "不会有",
+  "history-request-pending-undo": "服务器尚未确认您上一次的撤销操作。",
+  "history-request-pending-redo": "服务器尚未确认您上一次的重做操作。",
+  "history-request-hint": "重试会重复同一个请求，因此绝不会撤销第二项更改。",
+  "history-request-retry": "重试",
+  "history-request-forget": "忘记此请求"
 }

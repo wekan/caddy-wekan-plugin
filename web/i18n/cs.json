@@ -2234,5 +2234,10 @@
   "moscow-could": "Mohl by mít",
   "moscow-must": "Musí mít",
   "moscow-should": "Měl by mít",
-  "moscow-wont": "Nebude mít"
+  "moscow-wont": "Nebude mít",
+  "history-request-pending-undo": "Server zatím nepotvrdil poslední vrácení akce zpět.",
+  "history-request-pending-redo": "Server zatím nepotvrdil poslední opakování akce.",
+  "history-request-hint": "Další pokus opakuje stejný požadavek, takže nikdy nemůže vrátit zpět druhou změnu.",
+  "history-request-retry": "Zkusit znovu",
+  "history-request-forget": "Zapomenout požadavek"
 }

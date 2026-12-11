@@ -2234,5 +2234,10 @@
   "moscow-could": "Inokubakho",
   "moscow-must": "Kufuneka ibekho",
   "moscow-should": "Kufanele ibekho",
-  "moscow-wont": "Ayizukubakho"
+  "moscow-wont": "Ayizukubakho",
+  "history-request-pending-undo": "Iseva ayikaqinisekisi ukuhlehlisa kwakho utshintsho lokugqibela.",
+  "history-request-pending-redo": "Iseva ayikaqinisekisi ukuphinda wenze utshintsho lwakho lokugqibela.",
+  "history-request-hint": "Ukuzama kwakhona kuphinda isicelo esinye, ngoko akunakuze kuhlehlise utshintsho lwesibini.",
+  "history-request-retry": "Zama kwakhona",
+  "history-request-forget": "Yilibale"
 }

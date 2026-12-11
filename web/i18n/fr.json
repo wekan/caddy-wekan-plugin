@@ -2235,5 +2235,10 @@
   "moscow-could": "Pourrait avoir",
   "moscow-must": "Doit avoir",
   "moscow-should": "Devrait avoir",
-  "moscow-wont": "N'aura pas"
+  "moscow-wont": "N'aura pas",
+  "history-request-pending-undo": "Le serveur n’a pas encore confirmé votre dernière annulation.",
+  "history-request-pending-redo": "Le serveur n’a pas encore confirmé votre dernier rétablissement.",
+  "history-request-hint": "Réessayer répète la même demande et ne peut donc jamais annuler une deuxième modification.",
+  "history-request-retry": "Réessayer",
+  "history-request-forget": "Oublier la demande"
 }

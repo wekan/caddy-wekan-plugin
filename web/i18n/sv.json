@@ -2234,5 +2234,10 @@
   "moscow-could": "Kan ha",
   "moscow-must": "Måste ha",
   "moscow-should": "Bör ha",
-  "moscow-wont": "Kommer inte att ha"
+  "moscow-wont": "Kommer inte att ha",
+  "history-request-pending-undo": "Servern har ännu inte bekräftat din senaste ångring.",
+  "history-request-pending-redo": "Servern har ännu inte bekräftat din senaste gör om-åtgärd.",
+  "history-request-hint": "Ett nytt försök upprepar samma begäran och kan därför aldrig ångra en andra ändring.",
+  "history-request-retry": "Försök igen",
+  "history-request-forget": "Glöm begäran"
 }

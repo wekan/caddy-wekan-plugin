@@ -2234,5 +2234,10 @@
   "moscow-could": "Toivottava",
   "moscow-must": "Pakollinen",
   "moscow-should": "Tärkeä",
-  "moscow-wont": "Ei tällä kertaa"
+  "moscow-wont": "Ei tällä kertaa",
+  "history-request-pending-undo": "Palvelin ei ole vielä vahvistanut viimeisintä kumoamistasi.",
+  "history-request-pending-redo": "Palvelin ei ole vielä vahvistanut viimeisintä uudelleentekoasi.",
+  "history-request-hint": "Uusi yritys toistaa saman pyynnön, joten se ei voi kumota toista muutosta.",
+  "history-request-retry": "Yritä uudelleen",
+  "history-request-forget": "Unohda pyyntö"
 }

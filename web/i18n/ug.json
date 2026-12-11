@@ -2234,5 +2234,10 @@
   "moscow-could": "بولسا بولىدۇ",
   "moscow-must": "چوقۇم بولۇشى كېرەك",
   "moscow-should": "بولۇشى كېرەك",
-  "moscow-wont": "بولمايدۇ"
+  "moscow-wont": "بولمايدۇ",
+  "history-request-pending-undo": "ئاخىرقى يېنىۋېلىشىڭىزنى مۇلازىمېتىر تېخى جەزملەشتۈرمىدى.",
+  "history-request-pending-redo": "ئاخىرقى قايتا قىلىشىڭىزنى مۇلازىمېتىر تېخى جەزملەشتۈرمىدى.",
+  "history-request-hint": "قايتا سىناش ئوخشاش تەلەپنى تەكرارلايدۇ، شۇڭا ئۇ ئىككىنچى ئۆزگەرتىشنى ھەرگىز قايتۇرۇۋالمايدۇ.",
+  "history-request-retry": "قايتا سىناڭ",
+  "history-request-forget": "ئۇنتۇڭ"
 }

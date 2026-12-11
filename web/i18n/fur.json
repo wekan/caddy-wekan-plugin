@@ -2234,5 +2234,10 @@
   "moscow-could": "Al podarès vê",
   "moscow-must": "Al à di vê",
   "moscow-should": "Al varès di vê",
-  "moscow-wont": "Nol varà"
+  "moscow-wont": "Nol varà",
+  "history-request-pending-undo": "Il servidôr nol à ancjemò confermât la tô ultime azion di disfâ.",
+  "history-request-pending-redo": "Il servidôr nol à ancjemò confermât la tô ultime azion di tornâ a fâ.",
+  "history-request-hint": "Tornâ a provâ al ripet la stesse domande, duncje nol pues mai disfâ une seconde modifiche.",
+  "history-request-retry": "Torne a provâ",
+  "history-request-forget": "Dismentee"
 }

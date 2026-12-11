@@ -2234,5 +2234,10 @@
   "moscow-could": "Poderia ter",
   "moscow-must": "Obrigatório",
   "moscow-should": "Deveria ter",
-  "moscow-wont": "Não terá"
+  "moscow-wont": "Não terá",
+  "history-request-pending-undo": "O servidor ainda não confirmou sua última ação de desfazer.",
+  "history-request-pending-redo": "O servidor ainda não confirmou sua última ação de refazer.",
+  "history-request-hint": "Tentar novamente repete a mesma solicitação, portanto nunca pode desfazer uma segunda alteração.",
+  "history-request-retry": "Tentar novamente",
+  "history-request-forget": "Esquecer a solicitação"
 }

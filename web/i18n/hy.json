@@ -2234,5 +2234,10 @@
   "moscow-could": "Կարող է լինել",
   "moscow-must": "Պարտադիր է",
   "moscow-should": "Ցանկալի է",
-  "moscow-wont": "Չի լինի"
+  "moscow-wont": "Չի լինի",
+  "history-request-pending-undo": "Ձեր վերջին հետարկումը սերվերը դեռ չի հաստատել։",
+  "history-request-pending-redo": "Ձեր վերջին կրկնակի կատարումը սերվերը դեռ չի հաստատել։",
+  "history-request-hint": "Կրկին փորձելը կրկնում է նույն հարցումը, ուստի այն երբեք չի կարող հետարկել երկրորդ փոփոխությունը։",
+  "history-request-retry": "Կրկին փորձել",
+  "history-request-forget": "Մոռանալ"
 }

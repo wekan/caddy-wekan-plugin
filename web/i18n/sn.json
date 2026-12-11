@@ -2234,5 +2234,10 @@
   "moscow-could": "Zvinogona kuvapo",
   "moscow-must": "Zvinofanira kuvapo",
   "moscow-should": "Zvingafanira kuvapo",
-  "moscow-wont": "Hazvizovepo"
+  "moscow-wont": "Hazvizovepo",
+  "history-request-pending-undo": "Kudzosera kwako kwekupedzisira hakusati kwasimbiswa nesevha.",
+  "history-request-pending-redo": "Kuitazve kwako kwekupedzisira hakusati kwasimbiswa nesevha.",
+  "history-request-hint": "Kuedzazve kunodzokorora chikumbiro chimwe chete, saka hakugoni kudzosa shanduko yechipiri.",
+  "history-request-retry": "Edzazve",
+  "history-request-forget": "Kanganwa nezvazvo"
 }

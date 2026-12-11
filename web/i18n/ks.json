@@ -2234,5 +2234,10 @@
   "moscow-could": "ہیٚکہِ ٲسِتھ",
   "moscow-must": "ضروری چھُ",
   "moscow-should": "گژھِ ٲسُن",
-  "moscow-wont": "آسہِ نہٕ"
+  "moscow-wont": "آسہِ نہٕ",
+  "history-request-pending-undo": "سرورَن چھِ نٕ وۄنۍ تُہنٛدِس آخری واپس کرنَس تصدیٖق کٔرمٕژ۔",
+  "history-request-pending-redo": "سرورَن چھِ نٕ وۄنۍ تُہنٛدِس آخری دوبارٕ کرنَس تصدیٖق کٔرمٕژ۔",
+  "history-request-hint": "دوبارٕ کوٗشِش کرنٕ سۭتۍ چھِ سۄے درخواست دوبارٕ سوزنہٕ یِوان، تَتھ پٲٹھۍ ہیکہِ نہٕ یہِ زانہہ دوٚیِم تبدیلی واپس کٔرِتھ۔",
+  "history-request-retry": "دوبارٕ کوٗشِش کٔریو",
+  "history-request-forget": "یہِ مۄشِراوِو"
 }

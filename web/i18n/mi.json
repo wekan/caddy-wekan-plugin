@@ -2234,5 +2234,10 @@
   "moscow-could": "Ka taea te whai",
   "moscow-must": "Me whai",
   "moscow-should": "Me whai pea",
-  "moscow-wont": "Kāore e whai"
+  "moscow-wont": "Kāore e whai",
+  "history-request-pending-undo": "Kāore anō te tūmau kia whakaū i tō whakakorenga whakamutunga.",
+  "history-request-pending-redo": "Kāore anō te tūmau kia whakaū i tō mahi anō whakamutunga.",
+  "history-request-hint": "Mā te whakamātau anō ka tukuna anō taua tono tonu, nō reira e kore rawa e taea te whakakore i tētahi panonitanga tuarua.",
+  "history-request-retry": "Whakamātau anō",
+  "history-request-forget": "Warewaretia"
 }

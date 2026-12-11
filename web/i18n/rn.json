@@ -2234,5 +2234,10 @@
   "moscow-could": "Bishobora kubaho",
   "moscow-must": "Bitegerezwa kubaho",
   "moscow-should": "Bikwiye kubaho",
-  "moscow-wont": "Ntibizobaho"
+  "moscow-wont": "Ntibizobaho",
+  "history-request-pending-undo": "Seriveri ntiremeza ugusubiza inyuma ihinduka ryawe rya nyuma.",
+  "history-request-pending-redo": "Seriveri ntiremeza ugusubira gukora ihinduka ryawe rya nyuma.",
+  "history-request-hint": "Gusubira kugerageza bisubiramwo ca gisabo nyene, rero ntibishobora kwigera bisubiza inyuma irindi hinduka.",
+  "history-request-retry": "Subira ugerageze",
+  "history-request-forget": "Vyibagire"
 }

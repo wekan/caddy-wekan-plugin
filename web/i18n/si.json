@@ -2234,5 +2234,10 @@
   "moscow-could": "තිබිය හැකි",
   "moscow-must": "අනිවාර්යයෙන් තිබිය යුතු",
   "moscow-should": "තිබිය යුතු",
-  "moscow-wont": "නොතිබෙනු ඇත"
+  "moscow-wont": "නොතිබෙනු ඇත",
+  "history-request-pending-undo": "ඔබ අවසන් වරට කළ අහෝසි කිරීම සේවාදායකය තවමත් තහවුරු කර නැත.",
+  "history-request-pending-redo": "ඔබ අවසන් වරට කළ නැවත කිරීම සේවාදායකය තවමත් තහවුරු කර නැත.",
+  "history-request-hint": "නැවත උත්සාහ කිරීම එම ඉල්ලීමම යළි යවයි, එබැවින් එයට කිසිවිටෙක දෙවන වෙනස්කමක් ආපසු හැරවිය නොහැක.",
+  "history-request-retry": "නැවත උත්සාහ කරන්න",
+  "history-request-forget": "එය අමතක කරන්න"
 }

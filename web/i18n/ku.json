@@ -2234,5 +2234,10 @@
   "moscow-could": "Dikare hebe",
   "moscow-must": "Divê hebe",
   "moscow-should": "Baş e ku hebe",
-  "moscow-wont": "Wê nebe"
+  "moscow-wont": "Wê nebe",
+  "history-request-pending-undo": "Vegerandina te ya dawî hê ji aliyê serverê ve nehatiye piştrastkirin.",
+  "history-request-pending-redo": "Dubarekirina te ya dawî hê ji aliyê serverê ve nehatiye piştrastkirin.",
+  "history-request-hint": "Dîsa ceribandin heman daxwazê dubare dike, ji ber vê yekê nikare guhertineke duyemîn vegerîne.",
+  "history-request-retry": "Dîsa biceribîne",
+  "history-request-forget": "Ji bîr bike"
 }

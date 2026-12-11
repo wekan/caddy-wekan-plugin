@@ -2237,5 +2237,10 @@
   "moscow-could": "ghajlaH",
   "moscow-must": "ghajnIS",
   "moscow-should": "ghajjaj",
-  "moscow-wont": "ghajbe'"
+  "moscow-wont": "ghajbe'",
+  "history-request-pending-undo": "ta'lIj Qav DaqIlpu' 'e' wej 'ol De'wI' toy'bogh.",
+  "history-request-pending-redo": "ta'lIj Qav Data'qa'pu' 'e' wej 'ol De'wI' toy'bogh.",
+  "history-request-hint": "bInIDqa'chugh, tlhobmeH QIn rap ngeHqa'lu'; vaj not choH cha'DIch qIllaH.",
+  "history-request-retry": "yInIDqa'",
+  "history-request-forget": "yIlIj"
 }

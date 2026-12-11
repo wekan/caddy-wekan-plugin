@@ -2234,5 +2234,10 @@
   "moscow-could": "Ate ŋu anɔ anyi",
   "moscow-must": "Ele be wòanɔ anyi",
   "moscow-should": "Edze be wòanɔ anyi",
-  "moscow-wont": "Manɔ anyi o"
+  "moscow-wont": "Manɔ anyi o",
+  "history-request-pending-undo": "Dɔdzikpɔla meɖo kpe wò tɔtrɔ mamlɛtɔ ƒe megbedede dzi haɖe o.",
+  "history-request-pending-redo": "Dɔdzikpɔla meɖo kpe wò tɔtrɔ mamlɛtɔ ƒe gbugbɔwɔwɔ dzi haɖe o.",
+  "history-request-hint": "Ne ègbugbɔ te kpɔ la, biabia ma ke ye woagbugbɔ aɖo ɖa, eya ta mate ŋu ade tɔtrɔ evelia megbe gbeɖe o.",
+  "history-request-retry": "Gbugbɔ te kpɔ",
+  "history-request-forget": "Ŋlɔe be"
 }

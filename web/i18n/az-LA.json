@@ -2234,5 +2234,10 @@
   "moscow-could": "Ola bilər",
   "moscow-must": "Mütləq olmalı",
   "moscow-should": "Olmalı",
-  "moscow-wont": "Olmayacaq"
+  "moscow-wont": "Olmayacaq",
+  "history-request-pending-undo": "Son geri alma əməliyyatınız hələ server tərəfindən təsdiqlənməyib.",
+  "history-request-pending-redo": "Son təkrar etmə əməliyyatınız hələ server tərəfindən təsdiqlənməyib.",
+  "history-request-hint": "Yenidən cəhd eyni sorğunu təkrarlayır, buna görə heç vaxt ikinci dəyişikliyi geri ala bilməz.",
+  "history-request-retry": "Yenidən cəhd et",
+  "history-request-forget": "Unut"
 }

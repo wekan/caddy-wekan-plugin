@@ -2234,5 +2234,10 @@
   "moscow-could": "Gæti haft",
   "moscow-must": "Verður að hafa",
   "moscow-should": "Ætti að hafa",
-  "moscow-wont": "Mun ekki hafa"
+  "moscow-wont": "Mun ekki hafa",
+  "history-request-pending-undo": "Þjónninn hefur ekki enn staðfest síðustu afturköllun þína.",
+  "history-request-pending-redo": "Þjónninn hefur ekki enn staðfest síðustu endurtekningu þína.",
+  "history-request-hint": "Endurtekin tilraun endurtekur sömu beiðni og getur því aldrei afturkallað aðra breytingu.",
+  "history-request-retry": "Reyna aftur",
+  "history-request-forget": "Gleyma"
 }

@@ -2234,5 +2234,10 @@
   "moscow-could": "Kan hê",
   "moscow-must": "Moet hê",
   "moscow-should": "Behoort te hê",
-  "moscow-wont": "Sal nie hê nie"
+  "moscow-wont": "Sal nie hê nie",
+  "history-request-pending-undo": "Jou laaste ongedaanmaking is nog nie deur die bediener bevestig nie.",
+  "history-request-pending-redo": "Jou laaste herdoening is nog nie deur die bediener bevestig nie.",
+  "history-request-hint": "Om weer te probeer herhaal dieselfde versoek, dus kan dit nooit 'n tweede verandering ongedaan maak nie.",
+  "history-request-retry": "Probeer weer",
+  "history-request-forget": "Vergeet dit"
 }

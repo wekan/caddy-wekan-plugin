@@ -2234,5 +2234,10 @@
   "moscow-could": "Gallout kaout",
   "moscow-must": "Ret eo kaout",
   "moscow-should": "Dleout kaout",
-  "moscow-wont": "Ne vo ket"
+  "moscow-wont": "Ne vo ket",
+  "history-request-pending-undo": "N'en deus ket ar servijer kadarnaet ho tizober diwezhañ c'hoazh.",
+  "history-request-pending-redo": "N'en deus ket ar servijer kadarnaet hoc'h adober diwezhañ c'hoazh.",
+  "history-request-hint": "Klask en-dro a adkas an hevelep goulenn, setu ne c'hall morse dizober un eil cheñchamant.",
+  "history-request-retry": "Klask en-dro",
+  "history-request-forget": "Ankounac'haat"
 }

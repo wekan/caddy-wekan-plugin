@@ -2234,5 +2234,10 @@
   "moscow-could": "E mafai ona i ai",
   "moscow-must": "E tatau ona i ai",
   "moscow-should": "E lelei ona i ai",
-  "moscow-wont": "E le i ai"
+  "moscow-wont": "E le i ai",
+  "history-request-pending-undo": "E leʻi faamaonia e le seva lau toe faaleaogāina mulimuli o se suiga.",
+  "history-request-pending-redo": "E leʻi faamaonia e le seva lau toe faia mulimuli o se suiga.",
+  "history-request-hint": "O le toe taumafai e toe lafo ai le talosaga lava e tasi, o lea e lē mafai ai ona faaleaogāina se suiga lona lua.",
+  "history-request-retry": "Toe taumafai",
+  "history-request-forget": "Faagalo"
 }

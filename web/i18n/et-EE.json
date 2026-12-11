@@ -2234,5 +2234,10 @@
   "moscow-could": "Võiks olla",
   "moscow-must": "Peab olema",
   "moscow-should": "Peaks olema",
-  "moscow-wont": "Seekord ei tule"
+  "moscow-wont": "Seekord ei tule",
+  "history-request-pending-undo": "Server pole sinu viimast tagasivõtmist veel kinnitanud.",
+  "history-request-pending-redo": "Server pole sinu viimast uuestitegemist veel kinnitanud.",
+  "history-request-hint": "Uuesti proovimine kordab sama päringut, seega ei saa see kunagi teist muudatust tagasi võtta.",
+  "history-request-retry": "Proovi uuesti",
+  "history-request-forget": "Unusta see"
 }

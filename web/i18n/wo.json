@@ -2234,5 +2234,10 @@
   "moscow-could": "Mën na am",
   "moscow-must": "War na am",
   "moscow-should": "Wara am",
-  "moscow-wont": "Du am"
+  "moscow-wont": "Du am",
+  "history-request-pending-undo": "Serwëër bi dëggagul sa delloo-gannaaw gu mujj.",
+  "history-request-pending-redo": "Serwëër bi dëggagul sa defaat gu mujj.",
+  "history-request-hint": "Soo jéemaat, laaj bi rekk la koy yónneeti, moo tax du man a delloo gannaaw ab soppi bu ñaareel.",
+  "history-request-retry": "Jéemaat",
+  "history-request-forget": "Fàtte ko"
 }

@@ -2234,5 +2234,10 @@
   "moscow-could": "E ka nna teng",
   "moscow-must": "E tshwanetse go nna teng",
   "moscow-should": "E tlhokega go nna teng",
-  "moscow-wont": "E ka se nne teng"
+  "moscow-wont": "E ka se nne teng",
+  "history-request-pending-undo": "Seva ga e ise e tlhomamise go dirolola phetogo ya gago ya bofelo.",
+  "history-request-pending-redo": "Seva ga e ise e tlhomamise go dira phetogo ya gago ya bofelo gape.",
+  "history-request-hint": "Go leka gape go boeletsa kopo e e tshwanang, ka jalo go ka se dirolole phetogo ya bobedi.",
+  "history-request-retry": "Leka gape",
+  "history-request-forget": "E lebale"
 }

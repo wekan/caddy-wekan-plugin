@@ -2234,5 +2234,10 @@
   "moscow-could": "Inaweza kuwa nayo",
   "moscow-must": "Lazima iwe nayo",
   "moscow-should": "Inapaswa kuwa nayo",
-  "moscow-wont": "Haitakuwa nayo"
+  "moscow-wont": "Haitakuwa nayo",
+  "history-request-pending-undo": "Utenguaji wako wa mwisho bado haujathibitishwa na seva.",
+  "history-request-pending-redo": "Urudiaji wako wa mwisho bado haujathibitishwa na seva.",
+  "history-request-hint": "Kujaribu tena hurudia ombi lilelile, kwa hiyo hakuwezi kutengua badiliko la pili.",
+  "history-request-retry": "Jaribu tena",
+  "history-request-forget": "Lisahau"
 }

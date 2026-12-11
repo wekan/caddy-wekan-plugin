@@ -2234,5 +2234,10 @@
   "moscow-could": "يمكن توفره",
   "moscow-must": "يجب توفره",
   "moscow-should": "ينبغي توفره",
-  "moscow-wont": "لن يتوفر"
+  "moscow-wont": "لن يتوفر",
+  "history-request-pending-undo": "لم يؤكد الخادم آخر عملية تراجع أجريتها بعد.",
+  "history-request-pending-redo": "لم يؤكد الخادم آخر عملية إعادة أجريتها بعد.",
+  "history-request-hint": "تكرر المحاولة مجددًا الطلب نفسه، لذا لا يمكنها التراجع عن تغيير ثانٍ.",
+  "history-request-retry": "حاول مجددًا",
+  "history-request-forget": "تجاهل الطلب"
 }

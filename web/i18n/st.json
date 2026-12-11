@@ -2234,5 +2234,10 @@
   "moscow-could": "E ka ba teng",
   "moscow-must": "E tlameha ho ba teng",
   "moscow-should": "E lokela ho ba teng",
-  "moscow-wont": "E ke ke ya ba teng"
+  "moscow-wont": "E ke ke ya ba teng",
+  "history-request-pending-undo": "Seva ha e so netefatse ho etsolla phetoho ea hao ea ho qetela.",
+  "history-request-pending-redo": "Seva ha e so netefatse ho etsa phetoho ea hao ea ho qetela hape.",
+  "history-request-hint": "Ho leka hape ho pheta kopo e tšoanang, kahoo ho ke ke ha etsolla phetoho ea bobeli.",
+  "history-request-retry": "Leka hape",
+  "history-request-forget": "E lebale"
 }

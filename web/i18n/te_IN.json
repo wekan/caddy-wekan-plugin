@@ -2187,5 +2187,10 @@
   "moscow-could": "ఉండవచ్చు",
   "moscow-must": "తప్పనిసరిగా ఉండాలి",
   "moscow-should": "ఉండాలి",
-  "moscow-wont": "ఉండదు"
+  "moscow-wont": "ఉండదు",
+  "history-request-pending-undo": "మీ చివరి రద్దు చర్యను సర్వర్ ఇంకా నిర్ధారించలేదు.",
+  "history-request-pending-redo": "మీ చివరి పునరావృత చర్యను సర్వర్ ఇంకా నిర్ధారించలేదు.",
+  "history-request-hint": "మళ్లీ ప్రయత్నించడం అదే అభ్యర్థనను పునరావృతం చేస్తుంది, కాబట్టి అది రెండవ మార్పును ఎన్నడూ వెనక్కి తీసుకోదు.",
+  "history-request-retry": "మళ్లీ ప్రయత్నించండి",
+  "history-request-forget": "దాన్ని మర్చిపోండి"
 }

@@ -2234,5 +2234,10 @@
   "moscow-could": "ⵉⵖⵉ ⴰⴷ ⵉⵍⵉ",
   "moscow-must": "ⵉⵇⵇⴰⵏ ⴰⴷ ⵉⵍⵉ",
   "moscow-should": "ⵉⵍⴰⵇ ⴰⴷ ⵉⵍⵉ",
-  "moscow-wont": "ⵓⵔ ⵔⴰⴷ ⵉⵍⵉ"
+  "moscow-wont": "ⵓⵔ ⵔⴰⴷ ⵉⵍⵉ",
+  "history-request-pending-undo": "ⵓⵔ ⵉⵙⵏⵜⵎ ⵓⵇⴷⴷⴰⵛ ⴰⵙⴼⵙⵅ ⵏⵏⴽ ⴰⵎⴳⴳⴰⵔⵓ ⴰⵔ ⴷⵖⵉ.",
+  "history-request-pending-redo": "ⵓⵔ ⵉⵙⵏⵜⵎ ⵓⵇⴷⴷⴰⵛ ⴰⵍⵍⵓⵙ ⵏⵏⴽ ⴰⵎⴳⴳⴰⵔⵓ ⴰⵔ ⴷⵖⵉ.",
+  "history-request-hint": "ⴰⵍⵍⵓⵙ ⵏ ⵓⵄⵔⴰⴹ ⴰⵔ ⵉⵜⵜⴰⵍⵙ ⴰⵣⵏ ⵏ ⵓⵙⵓⵜⵔ ⵏⵏⴰ ⵏⵉⵜ, ⵉⵀⵉ ⵓⵔ ⵉⵣⵎⵉⵔ ⴰⴷ ⵉⵙⴼⵙⵅ ⴰⵙⵏⴼⵍ ⵡⵉⵙⵙ ⵙⵉⵏ ⵄⵎⵎⵔⵙ.",
+  "history-request-retry": "ⵄⵔⴹ ⴷⴰⵖ",
+  "history-request-forget": "ⵜⵜⵓ ⵜ"
 }

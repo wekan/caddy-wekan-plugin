@@ -2234,5 +2234,10 @@
   "moscow-could": "Có thể có",
   "moscow-must": "Bắt buộc có",
   "moscow-should": "Nên có",
-  "moscow-wont": "Sẽ không có"
+  "moscow-wont": "Sẽ không có",
+  "history-request-pending-undo": "Máy chủ chưa xác nhận lần hoàn tác gần nhất của bạn.",
+  "history-request-pending-redo": "Máy chủ chưa xác nhận lần làm lại gần nhất của bạn.",
+  "history-request-hint": "Thử lại sẽ lặp lại cùng yêu cầu, nên không thể hoàn tác thêm một thay đổi thứ hai.",
+  "history-request-retry": "Thử lại",
+  "history-request-forget": "Bỏ qua"
 }

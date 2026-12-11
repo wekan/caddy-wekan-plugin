@@ -2234,5 +2234,10 @@
   "moscow-could": "Jista' jkun hemm",
   "moscow-must": "Għandu jkun hemm bilfors",
   "moscow-should": "Għandu jkun hemm",
-  "moscow-wont": "Mhux se jkun hemm"
+  "moscow-wont": "Mhux se jkun hemm",
+  "history-request-pending-undo": "L-aħħar azzjoni tiegħek biex treġġa’ lura bidla għadha ma ġietx ikkonfermata mis-servitur.",
+  "history-request-pending-redo": "L-aħħar azzjoni tiegħek biex terġa’ tapplika bidla għadha ma ġietx ikkonfermata mis-servitur.",
+  "history-request-hint": "Tentattiv ieħor jirrepeti l-istess talba, għalhekk qatt ma jista’ jreġġa’ lura bidla oħra.",
+  "history-request-retry": "Erġa’ pprova",
+  "history-request-forget": "Insieha"
 }

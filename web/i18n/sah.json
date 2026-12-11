@@ -2234,5 +2234,10 @@
   "moscow-could": "Баар буолуон сөп",
   "moscow-must": "Хайаан да баар буолуохтаах",
   "moscow-should": "Баар буолуохтаах",
-  "moscow-wont": "Суох буолуо"
+  "moscow-wont": "Суох буолуо",
+  "history-request-pending-undo": "Сиэрбэр бүтэһик төннөрүүгүн өссө бигэргэтэ илик.",
+  "history-request-pending-redo": "Сиэрбэр бүтэһик хатылаан оҥоруугун өссө бигэргэтэ илик.",
+  "history-request-hint": "Хат тургуттаххына, ол биир ыйытыы хатылаан ыытыллар, онон иккис уларытыыны төннөрөр кыаҕа суох.",
+  "history-request-retry": "Хат тургут",
+  "history-request-forget": "Умун"
 }

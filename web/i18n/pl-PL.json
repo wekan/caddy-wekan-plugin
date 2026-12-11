@@ -2234,5 +2234,10 @@
   "moscow-could": "Mogłaby mieć",
   "moscow-must": "Musi mieć",
   "moscow-should": "Powinna mieć",
-  "moscow-wont": "Nie będzie mieć"
+  "moscow-wont": "Nie będzie mieć",
+  "history-request-pending-undo": "Serwer nie potwierdził jeszcze ostatniego cofnięcia.",
+  "history-request-pending-redo": "Serwer nie potwierdził jeszcze ostatniego ponowienia.",
+  "history-request-hint": "Ponowna próba powtarza to samo żądanie, więc nigdy nie może cofnąć drugiej zmiany.",
+  "history-request-retry": "Spróbuj ponownie",
+  "history-request-forget": "Zapomnij żądanie"
 }

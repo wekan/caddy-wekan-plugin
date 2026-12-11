@@ -2234,5 +2234,10 @@
   "moscow-could": "Por tin",
   "moscow-must": "Mester tin",
   "moscow-should": "Mester por tin",
-  "moscow-wont": "Lo no tin"
+  "moscow-wont": "Lo no tin",
+  "history-request-pending-undo": "E sirbidó no a konfirmá ainda e último kambio ku bo a deshasí.",
+  "history-request-pending-redo": "E sirbidó no a konfirmá ainda e último kambio ku bo a hasi di nobo.",
+  "history-request-hint": "Si bo purba di nobo, e mesun petishon ta wòrdu repetí, asina ku e no por deshasí un di dos kambio.",
+  "history-request-retry": "Purba di nobo",
+  "history-request-forget": "Laga esaki bai"
 }

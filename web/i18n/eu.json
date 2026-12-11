@@ -2234,5 +2234,10 @@
   "moscow-could": "Aukerakoa",
   "moscow-must": "Derrigorrezkoa",
   "moscow-should": "Komenigarria",
-  "moscow-wont": "Ez da izango"
+  "moscow-wont": "Ez da izango",
+  "history-request-pending-undo": "Zerbitzariak ez du oraindik zure azken desegitea berretsi.",
+  "history-request-pending-redo": "Zerbitzariak ez du oraindik zure azken berregitea berretsi.",
+  "history-request-hint": "Berriro saiatzeak eskaera bera errepikatzen du; beraz, ezin du inoiz bigarren aldaketa bat desegin.",
+  "history-request-retry": "Saiatu berriro",
+  "history-request-forget": "Ahaztu"
 }

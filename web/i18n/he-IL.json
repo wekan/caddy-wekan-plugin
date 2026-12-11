@@ -2234,5 +2234,10 @@
   "moscow-could": "אפשרי",
   "moscow-must": "חובה",
   "moscow-should": "רצוי",
-  "moscow-wont": "לא יהיה"
+  "moscow-wont": "לא יהיה",
+  "history-request-pending-undo": "השרת עדיין לא אישר את הביטול האחרון שלך.",
+  "history-request-pending-redo": "השרת עדיין לא אישר את הביצוע החוזר האחרון שלך.",
+  "history-request-hint": "ניסיון נוסף חוזר על אותה בקשה, ולכן לעולם אינו יכול לבטל שינוי נוסף.",
+  "history-request-retry": "ניסיון נוסף",
+  "history-request-forget": "שכח מזה"
 }

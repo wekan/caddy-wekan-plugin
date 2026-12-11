@@ -2234,5 +2234,10 @@
   "moscow-could": "يقدر يكون",
   "moscow-must": "لازم يكون",
   "moscow-should": "حسن يكون",
-  "moscow-wont": "ماغاديش يكون"
+  "moscow-wont": "ماغاديش يكون",
+  "history-request-pending-undo": "السيرڤور مازال ما أكّدش آخر تراجع درتيه.",
+  "history-request-pending-redo": "السيرڤور مازال ما أكّدش آخر إعادة درتيها.",
+  "history-request-hint": "إلا عاودتي المحاولة، كيتعاود نفس الطلب، وهاكا ما يمكنش يتلغى تغيير ثاني.",
+  "history-request-retry": "عاود حاول",
+  "history-request-forget": "نساه"
 }

@@ -2234,5 +2234,10 @@
   "moscow-could": "Jiraachuu danda'a",
   "moscow-must": "Dirqama jiraachuu qaba",
   "moscow-should": "Jiraachuu qaba",
-  "moscow-wont": "Hin jiraatu"
+  "moscow-wont": "Hin jiraatu",
+  "history-request-pending-undo": "Gaabbiin kee inni dhumaa hanga ammaatti sarvaraan hin mirkanoofne.",
+  "history-request-pending-redo": "Irra deebiʼanii hojjechuun kee inni dhumaa hanga ammaatti sarvaraan hin mirkanoofne.",
+  "history-request-hint": "Irra deebiʼanii yaaluun gaaffii isuma sana irra deebiʼa; kanaaf jijjiirama lammaffaa gonkumaa duubatti deebisuu hin dandaʼu.",
+  "history-request-retry": "Irra deebiʼii yaali",
+  "history-request-forget": "Irraanfadhu"
 }

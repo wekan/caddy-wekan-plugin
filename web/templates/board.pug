@@ -53,6 +53,12 @@
       a.board-header-btn.js-sort-cards(href="#", title="{{t $.L `sort-cards`}}")
         i.fa.fa-sort
         span.board-header-btn-label {{t $.L "sort-cards"}}
+  template.js-history-recovery-template(data-writable="{{if .CanEdit}}true{{end}}")
+    .history-recovery-notice.js-history-recovery-notice(role="status", aria-live="polite")
+      p.js-history-recovery-message(data-undo="{{t $.L `history-request-pending-undo`}}", data-redo="{{t $.L `history-request-pending-redo`}}")
+      p.quiet {{t $.L "history-request-hint"}}
+      button.primary.js-history-retry(type="button") {{t $.L "history-request-retry"}}
+      button.js-history-forget(type="button") {{t $.L "history-request-forget"}}
   //- WeKan's historyRecoveryNotice: a stopped Scrum History operation, and
     for a board admin its rollback or discard.
   if .HistoryCheckpoint

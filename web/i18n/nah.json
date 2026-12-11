@@ -2234,5 +2234,10 @@
   "moscow-could": "Huelitiz",
   "moscow-must": "Monequi",
   "moscow-should": "Monequiz",
-  "moscow-wont": "Amo yez"
+  "moscow-wont": "Amo yez",
+  "history-request-pending-undo": "Teposcalli oc ahmo quimelahua in motlacuepaliz itlamian.",
+  "history-request-pending-redo": "Teposcalli oc ahmo quimelahua in tlen occeppa oticchih itlamian.",
+  "history-request-hint": "Intla occeppa ticyejyecoa, zan yehuatl tlatlaniliztli occeppa motitlani, ica ahmo quemman huel quicuepa occe tlapatlaliztli.",
+  "history-request-retry": "Occeppa xicyejyeco",
+  "history-request-forget": "Xiquilcahua"
 }

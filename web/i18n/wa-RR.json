@@ -2234,5 +2234,10 @@
   "moscow-could": "Puydi mayda",
   "moscow-must": "Kinahanglan mayda",
   "moscow-should": "Sadang mayda",
-  "moscow-wont": "Diri magkakaada"
+  "moscow-wont": "Diri magkakaada",
+  "history-request-pending-undo": "Waray pa kumpirmaha han serber an imo kataposan nga pagbawi hin pagbag-o.",
+  "history-request-pending-redo": "Waray pa kumpirmaha han serber an imo kataposan nga pag-utro hin pagbag-o.",
+  "history-request-hint": "Kon magsari ka utro, an amo la gihapon nga hangyo an uutrohon, salit diri gud hini mababawi an ikaduha nga pagbag-o.",
+  "history-request-retry": "Sari utro",
+  "history-request-forget": "Hikalimti ini"
 }

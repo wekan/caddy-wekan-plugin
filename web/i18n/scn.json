@@ -2234,5 +2234,10 @@
   "moscow-could": "Putissi èssiri",
   "moscow-must": "Havi a èssiri",
   "moscow-should": "Avissi a èssiri",
-  "moscow-wont": "Nun ci sarà"
+  "moscow-wont": "Nun ci sarà",
+  "history-request-pending-undo": "Lu tò ùrtimu annullamentu nun fu ancora cunfirmatu di lu sirvituri.",
+  "history-request-pending-redo": "Lu tò ùrtimu rifacimentu nun fu ancora cunfirmatu di lu sirvituri.",
+  "history-request-hint": "Pruvari arrè ripeti la stissa richiesta, perciò nun pò mai annullari un secunnu canciamentu.",
+  "history-request-retry": "Prova arrè",
+  "history-request-forget": "Scòrdalu"
 }

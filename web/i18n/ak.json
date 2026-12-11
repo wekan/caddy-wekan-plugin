@@ -2234,5 +2234,10 @@
   "moscow-could": "Yɛbɛtumi anya",
   "moscow-must": "Ɛsɛ sɛ yɛnya",
   "moscow-should": "Ɛfata sɛ yɛnya",
-  "moscow-wont": "Yɛrennya"
+  "moscow-wont": "Yɛrennya",
+  "history-request-pending-undo": "Sɛɛva no nnya nsii wo nsakrae a wosan yii fii hɔ a etwa to no so dua.",
+  "history-request-pending-redo": "Sɛɛva no nnya nsii wo nsakrae a woyɛɛ bio a etwa to no so dua.",
+  "history-request-hint": "Sɛ wosɔ hwɛ bio a, ɛsan soma abisade koro no ara, enti ɛrentumi nyi nsakrae a ɛto so abien mfi hɔ da.",
+  "history-request-retry": "Sɔ hwɛ bio",
+  "history-request-forget": "Ma wo werɛ mfi"
 }

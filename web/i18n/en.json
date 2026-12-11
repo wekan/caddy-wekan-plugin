@@ -2242,5 +2242,10 @@
   "moscow-could": "Could have",
   "moscow-must": "Must have",
   "moscow-should": "Should have",
-  "moscow-wont": "Won't have"
+  "moscow-wont": "Won't have",
+  "history-request-pending-undo": "Your last undo has not been confirmed by the server yet.",
+  "history-request-pending-redo": "Your last redo has not been confirmed by the server yet.",
+  "history-request-hint": "Trying again repeats the same request, so it can never take back a second change.",
+  "history-request-retry": "Try again",
+  "history-request-forget": "Forget it"
 }

@@ -2234,5 +2234,10 @@
   "moscow-could": "Mety hisy",
   "moscow-must": "Tsy maintsy misy",
   "moscow-should": "Tokony hisy",
-  "moscow-wont": "Tsy hisy"
+  "moscow-wont": "Tsy hisy",
+  "history-request-pending-undo": "Tsy mbola nohamarinin'ny mpizara ny fanafoanana farany nataonao.",
+  "history-request-pending-redo": "Tsy mbola nohamarinin'ny mpizara ny famerenana farany nataonao.",
+  "history-request-hint": "Mamerina ilay fangatahana ihany ny fanandramana indray, ka tsy afaka manafoana fanovana faharoa mihitsy.",
+  "history-request-retry": "Andramo indray",
+  "history-request-forget": "Adinoy izany"
 }

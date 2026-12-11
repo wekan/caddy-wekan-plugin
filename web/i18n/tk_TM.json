@@ -2234,5 +2234,10 @@
   "moscow-could": "Bolup biler",
   "moscow-must": "Hökman bolmaly",
   "moscow-should": "Bolmaly",
-  "moscow-wont": "Bolmaz"
+  "moscow-wont": "Bolmaz",
+  "history-request-pending-undo": "Soňky yza gaýtarmagyňyz serwer tarapyndan entek tassyklanmady.",
+  "history-request-pending-redo": "Soňky gaýtadan ýerine ýetirmegiňiz serwer tarapyndan entek tassyklanmady.",
+  "history-request-hint": "Gaýtadan synanyşmak şol bir haýyşy gaýtalaýar, şonuň üçin ol ikinji üýtgeşmäni hiç wagt yza gaýtaryp bilmez.",
+  "history-request-retry": "Gaýtadan synanyş",
+  "history-request-forget": "Ýatdan çykar"
 }

@@ -2234,5 +2234,10 @@
   "moscow-could": "हुन सक्ने",
   "moscow-must": "हुनैपर्छ",
   "moscow-should": "हुनुपर्ने",
-  "moscow-wont": "हुने छैन"
+  "moscow-wont": "हुने छैन",
+  "history-request-pending-undo": "तपाईंको पछिल्लो परिवर्तन उल्टाउने कार्य सर्भरले अझै पुष्टि गरेको छैन।",
+  "history-request-pending-redo": "तपाईंको पछिल्लो पुनः गर्ने कार्य सर्भरले अझै पुष्टि गरेको छैन।",
+  "history-request-hint": "फेरि प्रयास गर्दा उही अनुरोध दोहोरिन्छ, त्यसैले यसले दोस्रो परिवर्तन कहिल्यै उल्टाउन सक्दैन।",
+  "history-request-retry": "फेरि प्रयास गर्नुहोस्",
+  "history-request-forget": "बिर्सनुहोस्"
 }

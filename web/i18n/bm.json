@@ -2234,5 +2234,10 @@
   "moscow-could": "A bɛ se ka sɔrɔ",
   "moscow-must": "A ka kan ka sɔrɔ",
   "moscow-should": "A ka ɲi ka sɔrɔ",
-  "moscow-wont": "A tɛna sɔrɔ"
+  "moscow-wont": "A tɛna sɔrɔ",
+  "history-request-pending-undo": "Jɔyɔrɔ-masina ma i ka fɛn yɛlɛma laban laseginni sɛbɛya fɔlɔ.",
+  "history-request-pending-redo": "Jɔyɔrɔ-masina ma i ka fɛn yɛlɛma laban kɛli kokura sɛbɛya fɔlɔ.",
+  "history-request-hint": "Ni i ye a lajɛ kokura, ɲininkali kelen de bɛ ci tuguni, o la a tɛ se ka fɛn yɛlɛma filanan lasegin abada.",
+  "history-request-retry": "A lajɛ kokura",
+  "history-request-forget": "Ɲinɛ o kɔ"
 }

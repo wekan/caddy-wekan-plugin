@@ -2234,5 +2234,10 @@
   "moscow-could": "Za a iya samu",
   "moscow-must": "Dole ne a samu",
   "moscow-should": "Ya kamata a samu",
-  "moscow-wont": "Ba za a samu ba"
+  "moscow-wont": "Ba za a samu ba",
+  "history-request-pending-undo": "Sabar ba ta tabbatar da sokewar canjinka na ƙarshe ba tukuna.",
+  "history-request-pending-redo": "Sabar ba ta tabbatar da sake aiwatar da canjinka na ƙarshe ba tukuna.",
+  "history-request-hint": "Sake gwadawa yana maimaita buƙatar ɗaya, don haka ba zai taɓa soke canji na biyu ba.",
+  "history-request-retry": "Sake gwadawa",
+  "history-request-forget": "Manta da shi"
 }
