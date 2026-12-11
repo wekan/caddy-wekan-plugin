@@ -94,7 +94,7 @@ func (s *Server) apiCardFieldHistory(w http.ResponseWriter, r *http.Request, u *
 			}
 			switch v := value.(type) {
 			case time.Time:
-				return v.UTC().Format("2006-01-02T15:04:05.000Z")
+				return jsISO(v)
 			case string:
 				return v
 			default:
@@ -111,7 +111,7 @@ func (s *Server) apiCardFieldHistory(w http.ResponseWriter, r *http.Request, u *
 		}
 		date := plain(row["createdAt"])
 		if timestamp, ok := date.(time.Time); ok {
-			date = timestamp.UTC().Format("2006-01-02T15:04:05.000Z")
+			date = jsISO(timestamp)
 		}
 		rows = append(rows, map[string]any{"date": date, "userId": row["userId"], "oldValue": oldValue, "newValue": newValue})
 	}
