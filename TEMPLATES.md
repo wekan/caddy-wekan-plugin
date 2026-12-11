@@ -7,8 +7,8 @@ progress; update it with the template.
 
 | Status | Count |
 |---|---|
-| started - the first part of the page | 21 |
-| not yet | 153 |
+| started - the first part of the page | 27 |
+| not yet | 147 |
 
 | WeKan template | Go Pug | Status |
 |---|---|---|
@@ -47,23 +47,23 @@ progress; update it with the template.
 | `components/boards/timeView.jade` | | not yet |
 | `components/boards/versionControlView.jade` | | not yet |
 | `components/cards/attachments.jade` | board.pug: the card's attachment list, upload and delete | started |
-| `components/cards/cardCustomFields.jade` | | not yet |
-| `components/cards/cardDate.jade` | | not yet |
-| `components/cards/cardDescription.jade` | | not yet |
+| `components/cards/cardCustomFields.jade` | _cardsec_customFields.pug: card custom field values and editors | started |
+| `components/cards/cardDate.jade` | _cardsec_date.pug: scheduling dates and date editors | started |
+| `components/cards/cardDescription.jade` | _cardsec_description.pug: description and inline editing | started |
 | `components/cards/cardDetails.jade` | board.pug: title and description | started |
 | `components/cards/cardFlowtime.jade` | | not yet |
 | `components/cards/cardPomodoro.jade` | | not yet |
 | `components/cards/cardStickers.jade` | | not yet |
 | `components/cards/cardTextNotes.jade` | | not yet |
 | `components/cards/cardTime.jade` | | not yet |
-| `components/cards/checklists.jade` | | not yet |
+| `components/cards/checklists.jade` | _cardsec_checklists.pug: checklists, items and progress | started |
 | `components/cards/fromText.jade` | | not yet |
 | `components/cards/inlinedCardDescription.jade` | | not yet |
-| `components/cards/labels.jade` | | not yet |
+| `components/cards/labels.jade` | _cardsec_labels.pug: card labels | started |
 | `components/cards/minicard.jade` | board.pug: the title | started |
 | `components/cards/resultCard.jade` | | not yet |
 | `components/cards/similarCards.jade` | | not yet |
-| `components/cards/subtasks.jade` | | not yet |
+| `components/cards/subtasks.jade` | _cardsec_subtasks.pug: subtask list and progress | started |
 | `components/cards/whiteboard.jade` | | not yet |
 | `components/forms/calendarDateInput.jade` | | not yet |
 | `components/forms/calendarTimeInput.jade` | | not yet |
