@@ -815,6 +815,7 @@ body.is-dragging-checklist-item { user-select: none; -webkit-user-select: none; 
 .js-pop-over[data-popup="boardViewSettingsPopup"] { width: min(44rem, calc(100vw - 2rem)); }
 .board-view-settings-row { display: grid; grid-template-columns: repeat(4, 4.5rem) 1fr; align-items: center; gap: 0.3rem; padding: 2px 0; }
 .board-view-settings-head h4 { margin: 0; font-size: 0.75rem; font-weight: normal; color: #555; }
+.js-pop-over[data-popup="boardViewSettingsPopup"] > .content { min-height: 0; overflow: auto; }
 .board-view-settings-rows { max-height: 60vh; overflow-y: auto; }
 .board-view-settings-row a.flex { display: inline-flex; color: inherit; }
 .board-view-drag-label, .board-view-order-handle { cursor: grab; user-select: none; touch-action: none; }

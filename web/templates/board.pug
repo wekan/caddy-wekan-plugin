@@ -700,6 +700,8 @@
       .header
         span.header-title {{t $.L "board-view"}}
         a.close-btn.js-close-pop-over(href="#", aria-label="{{t $.L `close`}}") ×
+      button.js-date-popup-resize(type="button", aria-label="{{t $.L `size`}}", title="{{t $.L `size`}}")
+        span(aria-hidden="true") ◢
       .content
         form.board-view-settings(data-board="{{.Board.ID}}")
           .board-view-settings-row.board-view-settings-head
