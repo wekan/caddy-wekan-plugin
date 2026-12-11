@@ -11,6 +11,7 @@ import (
 	"time"
 
 	"go.mongodb.org/mongo-driver/v2/bson"
+	"go.mongodb.org/mongo-driver/v2/mongo"
 )
 
 // Labels, board members with roles, card members, dates and bulk cards - WeKan's
@@ -298,8 +299,8 @@ func (s *Server) apiBulkAddCards(w http.ResponseWriter, r *http.Request, u *User
 		return
 	}
 	var req struct {
-		SwimlaneID string           `json:"swimlaneId"`
-		Cards      []map[string]any `json:"cards"`
+		SwimlaneID any   `json:"swimlaneId"`
+		Cards      []any `json:"cards"`
 	}
 	if err := decodeJSON(r, &req); err != nil {
 		apiError(w, http.StatusBadRequest, err.Error())
@@ -310,24 +311,44 @@ func (s *Server) apiBulkAddCards(w http.ResponseWriter, r *http.Request, u *User
 		return
 	}
 	ids := make([]map[string]any, 0, len(req.Cards))
-	for i, c := range req.Cards {
-		swimlane := req.SwimlaneID
-		if v, ok := c["swimlaneId"].(string); ok && v != "" {
-			swimlane = v
+	for i, input := range req.Cards {
+		c, ok := input.(map[string]any)
+		if !ok {
+			ids = append(ids, map[string]any{"index": i, "error": "card must be an object"})
+			continue
 		}
-		// ParentBleed, bulk sibling: an entry whose parent the caller cannot see is
-		// refused alone, as WeKan's {index, error}, and the others are created.
-		if perr := s.setParent(r, u, c, bson.M{}); perr != nil {
-			var pe *parentError
-			if errors.As(perr, &pe) {
-				ids = append(ids, map[string]any{"index": i, "error": pe.code})
-				continue
-			}
+		lane := c["swimlaneId"]
+		switch lane {
+		case nil, "", false, float64(0):
+			lane = req.SwimlaneID
+		}
+		if lane == nil || lane == "" {
+			ids = append(ids, map[string]any{"index": i, "error": "swimlaneId is required"})
+			continue
+		}
+		swimlane, ok := lane.(string)
+		if !ok || !validID(swimlane) {
+			ids = append(ids, map[string]any{"index": i, "error": "swimlaneId does not belong to this board."})
+			continue
+		}
+		err := s.db.Collection("swimlanes").FindOne(r.Context(), bson.M{"_id": eq(swimlane), "boardId": b.ID}).Err()
+		if errors.Is(err, mongo.ErrNoDocuments) {
+			ids = append(ids, map[string]any{"index": i, "error": "swimlaneId does not belong to this board."})
+			continue
+		}
+		if err != nil {
+			apiError(w, http.StatusInternalServerError, err.Error())
+			return
 		}
 		id, err := s.addCardFrom(r, b, u, r.PathValue("list"), swimlane, c)
 		if err != nil {
-			apiError(w, http.StatusBadRequest, err.Error())
-			return
+			var parent *parentError
+			message := err.Error()
+			if errors.As(err, &parent) {
+				message = parent.code
+			}
+			ids = append(ids, map[string]any{"index": i, "error": message})
+			continue
 		}
 		ids = append(ids, map[string]any{"index": i, "_id": id})
 	}
