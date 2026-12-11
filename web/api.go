@@ -425,14 +425,29 @@ func (s *Server) apiAddList(w http.ResponseWriter, r *http.Request, u *User) {
 	if b == nil {
 		return
 	}
-	var req struct {
-		Title string `json:"title"`
-	}
+	var req map[string]any
 	if err := decodeJSON(r, &req); err != nil {
 		apiError(w, http.StatusBadRequest, err.Error())
 		return
 	}
-	l, err := s.AddList(r.Context(), b, req.Title)
+	ctx := r.Context()
+	lane, specified, err := s.restListLane(ctx, b.ID, req)
+	if err != nil {
+		apiError(w, http.StatusBadRequest, err.Error())
+		return
+	}
+	if !specified {
+		lane = s.firstSwimlane(ctx, b.ID)
+		if lane == "" {
+			if err := s.ensureSwimlaneAfterMove(ctx, b.ID); err != nil {
+				apiError(w, http.StatusInternalServerError, err.Error())
+				return
+			}
+			lane = s.firstSwimlane(ctx, b.ID)
+		}
+	}
+	title, _ := req["title"].(string)
+	l, err := s.AddList(ctx, b, title, lane)
 	if err != nil {
 		apiError(w, http.StatusBadRequest, err.Error())
 		return

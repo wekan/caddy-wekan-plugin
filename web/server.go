@@ -1814,13 +1814,16 @@ func (s *Server) nextSort(ctx context.Context, coll string, filter bson.M) float
 }
 
 // AddList adds a list at the end of the board.
-func (s *Server) AddList(ctx context.Context, b *Board, title string) (*List, error) {
+func (s *Server) AddList(ctx context.Context, b *Board, title string, lane ...string) (*List, error) {
 	title = strings.TrimSpace(title)
 	if title == "" {
 		return nil, errors.New("a list needs a title")
 	}
 	l := &List{ID: randomID(), Title: title, BoardID: b.ID, Type: "list",
 		Sort: s.nextSort(ctx, "lists", bson.M{"boardId": b.ID})}
+	if len(lane) != 0 {
+		l.SwimlaneID = lane[0]
+	}
 	_, err := s.db.Collection("lists").InsertOne(ctx, l)
 	return l, err
 }

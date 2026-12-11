@@ -1,6 +1,7 @@
 package web
 
 import (
+	"context"
 	"encoding/json"
 	"errors"
 	"math"
@@ -108,6 +109,19 @@ func (s *Server) apiGetOne(coll string) apiHandler {
 	}
 }
 
+func (s *Server) restListLane(ctx context.Context, boardID string, req map[string]any) (string, bool, error) {
+	raw, present := req["swimlaneId"]
+	if raw == nil || raw == "" {
+		return "", present, nil
+	}
+	lane, ok := raw.(string)
+	if !ok || !validID(lane) || s.db.Collection("swimlanes").FindOne(ctx,
+		bson.M{"_id": eq(lane), "boardId": boardID, "archived": false}).Err() != nil {
+		return "", true, errors.New("swimlaneId must identify an active swimlane on this board")
+	}
+	return lane, true, nil
+}
+
 func (s *Server) apiRename(coll string) apiHandler {
 	return func(w http.ResponseWriter, r *http.Request, u *User) {
 		b := s.apiBoardFor(w, r, u, true)
@@ -124,6 +138,19 @@ func (s *Server) apiRename(coll string) apiHandler {
 			return
 		}
 		set := bson.M{}
+		lane := ""
+		if coll == "lists" {
+			var specified bool
+			var err error
+			lane, specified, err = s.restListLane(r.Context(), b.ID, req)
+			if err != nil {
+				apiError(w, http.StatusBadRequest, err.Error())
+				return
+			}
+			if specified {
+				set["swimlaneId"] = lane
+			}
+		}
 		if raw, present := req["title"]; present && (coll != "lists" || (raw != nil && raw != "")) {
 			title, _ := raw.(string)
 			title = strings.TrimSpace(title)
@@ -196,6 +223,14 @@ func (s *Server) apiRename(coll string) apiHandler {
 			bson.M{"$set": set}); err != nil {
 			apiError(w, http.StatusInternalServerError, err.Error())
 			return
+		}
+		if lane != "" && lane != docString(doc, "swimlaneId") {
+			if _, err := s.db.Collection("cards").UpdateMany(r.Context(),
+				bson.M{"boardId": b.ID, "listId": doc["_id"], "swimlaneId": bson.M{"$ne": lane}},
+				bson.M{"$set": bson.M{"swimlaneId": lane, "modifiedAt": set["modifiedAt"]}}); err != nil {
+				apiError(w, http.StatusInternalServerError, err.Error())
+				return
+			}
 		}
 		s.hub.publishFrom(b.ID, "board-changed", r.Header.Get("X-Weddy-Page"))
 		writeJSON(w, http.StatusOK, map[string]any{"_id": doc["_id"]})
