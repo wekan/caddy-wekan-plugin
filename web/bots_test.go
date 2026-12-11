@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"net/http"
+	"net/http/httptest"
 	"net/url"
 	"strings"
 	"testing"
@@ -13,6 +14,46 @@ import (
 )
 
 // WeKan's tests/botRuns.test.cjs: what a report may change.
+func TestConcurrentBotStop(t *testing.T) {
+	w := newTestWeKan(t)
+	admin := w.seedUser(t, "admin", "pw")
+	ctx := context.Background()
+	board, err := w.s.CreateBoard(ctx, admin, "Bots")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := w.db.Collection("botRuns").InsertOne(ctx, bson.M{
+		"_id": "test-run", "boardId": board.ID, "status": "running",
+	}); err != nil {
+		t.Fatal(err)
+	}
+	start := make(chan struct{})
+	results := make(chan error, 8)
+	for range cap(results) {
+		go func() {
+			<-start
+			_, err := w.s.methodBotStop(httptest.NewRequest(http.MethodPost, "/", nil), admin, []json.RawMessage{json.RawMessage(`"test-run"`)})
+			results <- err
+		}()
+	}
+	close(start)
+	for range cap(results) {
+		if err := <-results; err != nil {
+			t.Error(err)
+		}
+	}
+	var run struct {
+		Status string
+		Events []bson.M
+	}
+	if err := w.db.Collection("botRuns").FindOne(ctx, bson.M{"_id": "test-run"}).Decode(&run); err != nil {
+		t.Fatal(err)
+	}
+	if run.Status != "stopped" || len(run.Events) != 1 || run.Events[0]["status"] != "stopped" {
+		t.Fatalf("expected one stopped event, got %+v", run)
+	}
+}
+
 func TestBotRunUpdates(t *testing.T) {
 	if _, err := cleanBotRunUpdate(map[string]any{"status": "hacked"}); err == nil {
 		t.Error("negative: an unknown status")

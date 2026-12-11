@@ -356,9 +356,19 @@ func (s *Server) methodBotStop(r *http.Request, u *User, args []json.RawMessage)
 		return st, nil
 	}
 	now := time.Now().UTC()
-	_, _ = s.db.Collection("botRuns").UpdateOne(ctx, bson.M{"_id": eq(runID)}, bson.M{
+	result, err := s.db.Collection("botRuns").UpdateOne(ctx, bson.M{"_id": eq(runID), "status": bson.M{"$nin": botFinal}}, bson.M{
 		"$set":  bson.M{"status": "stopped", "finishedAt": now, "updatedAt": now},
 		"$push": bson.M{"events": bson.M{"$each": bson.A{bson.M{"text": "stopped", "status": "stopped", "at": now}}, "$slice": -botMaxEvents}}})
+	if err != nil {
+		return nil, err
+	}
+	if result.MatchedCount == 0 {
+		latest, _, _, err := s.botRunForAdmin(ctx, u, runID)
+		if err != nil {
+			return nil, err
+		}
+		return docString(latest, "status"), nil
+	}
 	if isBot(bot) {
 		s.sendToBot(bot, map[string]any{"event": "bot.stop", "runId": runID, "cardId": docString(run, "cardId"), "boardId": docString(run, "boardId")})
 	}
