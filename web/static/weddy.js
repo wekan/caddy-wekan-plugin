@@ -4928,6 +4928,17 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
   function botsDone(promise, errorBox) {
     return promise.then(function () { location.reload(); }, function (e) {
       var box = errorBox && document.querySelector(errorBox);
+      if (!box) {
+        var header = document.querySelector('.bots-header');
+        if (!header) return;
+        box = header.querySelector('.js-bots-error');
+        if (!box) {
+          box = document.createElement('p');
+          box.className = 'warning js-bots-error';
+          box.setAttribute('role', 'alert');
+          header.appendChild(box);
+        }
+      }
       if (box) { box.textContent = (e && (e.reason || e.error)) || String(e); box.hidden = false; }
     });
   }
@@ -4973,11 +4984,13 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     var view = column.closest('.bots-view');
     var last = 0;
     column.querySelectorAll('.js-bots-card').forEach(function (c) { last = Math.max(last, Number(c.getAttribute('data-sort')) || 0); });
-    fetch('/b/' + view.dataset.board + '/move', {
+    botsDone(fetch('/b/' + view.dataset.board + '/move', {
       method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ moves: [{ cardId: card.getAttribute('data-card-id'), listId: column.getAttribute('data-list-id'),
         swimlaneId: card.getAttribute('data-swimlane-id'), sort: last + 1 }] }),
-    }).then(function () { location.reload(); });
+    }).then(function (response) {
+      if (!response.ok) throw new Error(response.statusText);
+    }));
   });
   // Export the ticked rules, or all of them.
   up.on('click', '.js-rules-export-json, .js-rules-export-csv', function (event, el) {
