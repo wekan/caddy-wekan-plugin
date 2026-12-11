@@ -36,6 +36,7 @@ func (s *Server) methods() map[string]methodFunc {
 		"updateWipLimitGroup":               s.methodWipLimitGroup("update"),
 		"removeWipLimitGroup":               s.methodWipLimitGroup("remove"),
 		"boardChartData":                    s.methodBoardChartData,
+		"setBoardView":                      s.methodSetBoardView,
 		"setLanguage":                       s.methodSetLanguage,
 		"cards.pokerVote":                   s.methodPokerVote,
 		"setListCollapsedState":             s.methodSetListCollapsedState,
@@ -308,6 +309,29 @@ func (s *Server) methodPokerVote(r *http.Request, u *User, args []json.RawMessag
 		return nil, &methodError{"not-authorized", "not-authorized"}
 	}
 	return 1, s.setPoker(r.Context(), c.ID, u.ID, state)
+}
+
+func (s *Server) methodSetBoardView(r *http.Request, u *User, args []json.RawMessage) (any, error) {
+	view, err := stringArg(args, 0)
+	if err != nil {
+		return nil, err
+	}
+	var boardID string
+	if len(args) > 2 || (len(args) == 2 && json.Unmarshal(args[1], &boardID) != nil) {
+		return nil, &methodError{"invalid-arguments", "Expected a view and optional board ID"}
+	}
+	if !isKnownBoardView(view) {
+		return nil, &methodError{"invalid-board-view", "Unknown board view"}
+	}
+	field := "profile.boardView"
+	if boardID != "" {
+		if s.refuseMapKeys(r, u, "setBoardView", boardID) || strings.ContainsRune(boardID, 0) {
+			return nil, &methodError{"invalid-map-key", "Invalid board ID"}
+		}
+		field = "profile.boardViews." + boardID
+	}
+	_, err = s.db.Collection("users").UpdateOne(r.Context(), bson.M{"_id": eq(u.ID)}, bson.M{"$set": bson.M{field: view}})
+	return nil, err
 }
 
 // methodSetLanguage is WeKan's setLanguage: one of WeKan's languages, kept in

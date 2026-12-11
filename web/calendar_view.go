@@ -216,12 +216,20 @@ func storedCalendarView(u *User, boardID string) string {
 	if u == nil {
 		return ""
 	}
-	views := map[string]string{"board-view-cal": "cal", "board-view-calendar-mode": "calendar-mode", "board-view-multiboard-cal": "multiboard-cal"}
 	if v, ok := u.Profile.BoardViews[boardID]; ok && slices.Contains(boardViewKeys, v) {
-		return views[v]
+		return boardViewSlug(v)
 	}
 	if slices.Contains(boardViewKeys, u.Profile.BoardView) {
-		return views[u.Profile.BoardView]
+		return boardViewSlug(u.Profile.BoardView)
 	}
 	return ""
+}
+
+func boardViewSlug(key string) string {
+	switch key {
+	case "board-view-swimlanes", "board-view-lists":
+		return ""
+	default:
+		return strings.TrimPrefix(key, "board-view-")
+	}
 }

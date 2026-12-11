@@ -5671,6 +5671,17 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     openPopOver('board-view');
   });
 
+  // Calendar selections are personal to the current board.
+  up.on('click', '.js-board-view-entry.js-open-cal-view, .js-board-view-entry.js-open-calendar-mode-view, .js-board-view-entry.js-open-multiboard-cal-view, .js-board-view-entry.js-open-swimlanes-view', function (event, entry) {
+    var board = location.pathname.match(/^\/b\/([^/]+)/);
+    if (!board || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    var view = entry.className.match(/\bjs-open-([a-z-]+)-view\b/);
+    if (!view) return;
+    event.preventDefault();
+    window.Meteor.callAsync('setBoardView', 'board-view-' + view[1], decodeURIComponent(board[1]))
+      .then(function () { location.href = entry.href; }, function () { location.href = entry.href; });
+  });
+
   // WeKan's Scrum views (scrumView.js), drawn by the server (scrum_view.go):
   // what the view has chosen is in its address, and every change is the
   // method WeKan's view calls, then the view drawn again - or the error.
