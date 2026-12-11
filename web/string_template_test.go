@@ -312,3 +312,17 @@ func TestTemplateRegexNullableCaptureRange(t *testing.T) {
 		}
 	}
 }
+
+func TestTemplateRegexOpenOptionalLiteralCapture(t *testing.T) {
+	block := strings.Repeat("a", 600)
+	for _, test := range []struct{ value, pattern, want string }{
+		{block + block + block, "((?:a{600})?){2,}", "[]"},
+		{block + block + block, "((?:a{600})?){2,}?", "[" + block + "]" + block},
+		{"!", "((?:a{600})?){2,}", "[]!"},
+	} {
+		got, ok := templateRegexReplace(test.value, test.pattern, "", "[$1]")
+		if !ok || got != test.want {
+			t.Errorf("%s: success %v, output length %d, want %d", test.pattern, ok, len(got), len(test.want))
+		}
+	}
+}
