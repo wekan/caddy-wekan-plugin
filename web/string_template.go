@@ -202,7 +202,7 @@ func expandTemplateBoundedGroup(pattern string) (string, []string, bool) {
 			captureCount++
 		}
 		if captureCount*parsed.MaxCap() > 64 ||
-			((open || minimum != maximum) && !templateRegexConsumes(parsed.Sub[0])) {
+			(open && !templateRegexConsumes(parsed.Sub[0])) {
 			return "", nil, false
 		}
 		iteration := "(" + match[1] + match[2] + ")"
@@ -240,9 +240,6 @@ func expandTemplateBoundedGroup(pattern string) (string, []string, bool) {
 	}
 	var capture []string
 	if match[1] != "?:" {
-		if !templateRegexConsumes(parsed.Sub[0]) {
-			return "", nil, false
-		}
 		capture = []string{strings.TrimSuffix(strings.TrimPrefix(match[1], "?<"), ">")}
 		group = "(" + match[2] + ")"
 		// Earlier required iterations never supply the final capture.
