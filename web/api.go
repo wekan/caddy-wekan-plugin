@@ -29,6 +29,7 @@ func (s *Server) apiRoutes(m *http.ServeMux) {
 	m.HandleFunc("POST /api/boards", s.api(s.apiCreateBoard))
 	m.HandleFunc("GET /api/boards/{board}", s.api(s.apiBoard))
 	m.HandleFunc("GET /api/boards/{board}/swimlanes", s.api(s.apiSwimlanes))
+	m.HandleFunc("GET /api/boards/{board}/members", s.api(s.apiBoardMembers))
 	m.HandleFunc("GET /api/boards/{board}/lists", s.api(s.apiLists))
 	m.HandleFunc("POST /api/boards/{board}/lists", s.api(s.apiAddList))
 	m.HandleFunc("GET /api/boards/{board}/lists/{list}/cards", s.api(s.apiCards))
