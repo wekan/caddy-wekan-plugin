@@ -4,6 +4,7 @@ import (
 	"context"
 	"net/url"
 	"regexp"
+	"strconv"
 	"strings"
 	"time"
 
@@ -77,6 +78,15 @@ func recencyDays(preset string) int {
 	return 0
 }
 
+// Browser offsets are minutes west of UTC at each local midnight.
+func movementOffset(raw string) time.Duration {
+	minutes, err := strconv.Atoi(raw)
+	if err != nil || minutes < -14*60 || minutes > 14*60 {
+		return 0
+	}
+	return time.Duration(minutes) * time.Minute
+}
+
 func parseBoardFilter(q url.Values, b *Board) boardFilter {
 	f := boardFilter{Text: boardSearchText(q.Get("text")), And: q.Get("labelMode") == "and"}
 	if recencyDays(q.Get("createdRecency")) > 0 {
@@ -115,10 +125,10 @@ func parseBoardFilter(q url.Values, b *Board) boardFilter {
 		(to == "" || endErr == nil) && (from == "" || to == "" || !start.After(end)) {
 		bounds := bson.M{"$type": 9}
 		if from != "" {
-			bounds["$gte"] = start
+			bounds["$gte"] = start.Add(movementOffset(q.Get("movementStartOffset")))
 		}
 		if to != "" {
-			bounds["$lt"] = end.AddDate(0, 0, 1)
+			bounds["$lt"] = end.AddDate(0, 0, 1).Add(movementOffset(q.Get("movementEndOffset")))
 		}
 		f.MovementFrom, f.MovementTo, f.MovementBounds = from, to, bounds
 	}

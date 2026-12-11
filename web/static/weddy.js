@@ -4032,7 +4032,7 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     if (!pendingFilter) {
       var q = new URL(window.location.href).searchParams;
       pendingFilter = {};
-      ['advanced', 'last', 'text', 'labels', 'xlabels', 'labelMode', 'sort', 'createdRecency', 'modifiedRecency', 'dateField', 'dateFrom', 'dateTo', 'dateMissing', 'movementFrom', 'movementTo', 'member', 'assignee', 'creator', 'duePreset', 'dueFrom', 'dueUntil'].forEach(function (k) { pendingFilter[k] = q.get(k) || ''; });
+      ['advanced', 'last', 'text', 'labels', 'xlabels', 'labelMode', 'sort', 'createdRecency', 'modifiedRecency', 'dateField', 'dateFrom', 'dateTo', 'dateMissing', 'movementFrom', 'movementTo', 'movementStartOffset', 'movementEndOffset', 'member', 'assignee', 'creator', 'duePreset', 'dueFrom', 'dueUntil'].forEach(function (k) { pendingFilter[k] = q.get(k) || ''; });
     }
     return pendingFilter;
   }
@@ -4083,7 +4083,7 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
   up.compiler('.js-label-filters input[data-indeterminate="true"]', function (input) { input.indeterminate = true; });
   up.on('click', '.js-filter-reset, .js-filter-view .js-clear-all', function (event) {
     event.preventDefault();
-    setBoardFilterParams({ advanced: '', last: '', text: '', labels: '', xlabels: '', labelMode: '', member: '', assignee: '', creator: '', createdRecency: '', modifiedRecency: '', dateField: '', dateFrom: '', dateTo: '', dateMissing: '', movementFrom: '', movementTo: '', duePreset: '', dueFrom: '', dueUntil: '' });
+    setBoardFilterParams({ advanced: '', last: '', text: '', labels: '', xlabels: '', labelMode: '', member: '', assignee: '', creator: '', createdRecency: '', modifiedRecency: '', dateField: '', dateFrom: '', dateTo: '', dateMissing: '', movementFrom: '', movementTo: '', movementStartOffset: '', movementEndOffset: '', duePreset: '', dueFrom: '', dueUntil: '' });
   });
   // WeKan's Sort Cards (cardsSortPopup): the board drawn in the order chosen,
   // kept in the URL beside the filter, and off again by its reset.
@@ -4139,11 +4139,19 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     var to = form.querySelector('.js-card-movement-to').value;
     var message = from && to && from > to ? form.dataset.invalid : '';
     dateRangeError(form, message);
-    if (!message) setBoardFilterParams({ movementFrom: from, movementTo: to });
+    if (message) return;
+    function offset(day, followingDay) {
+      if (!day) return '';
+      var midnight = new Date(day + 'T00:00:00');
+      if (followingDay) midnight.setDate(midnight.getDate() + 1);
+      return String(midnight.getTimezoneOffset());
+    }
+    setBoardFilterParams({ movementFrom: from, movementTo: to,
+      movementStartOffset: offset(from, false), movementEndOffset: offset(to, true) });
   });
   up.on('click', '.js-clear-movement-range', function (event, button) {
     dateRangeError(button.form, '');
-    setBoardFilterParams({ movementFrom: '', movementTo: '' });
+    setBoardFilterParams({ movementFrom: '', movementTo: '', movementStartOffset: '', movementEndOffset: '' });
   });
   up.on('change', '.js-due-preset', function (event, input) {
     var from, until, now = new Date();
