@@ -81,6 +81,32 @@ func TestRESTCustomFieldEditAndDropdownItems(t *testing.T) {
 			t.Errorf("%s = %v, want %v", key, mapped[key], expected)
 		}
 	}
+	exportURL := w.srv.URL + "/api/boards/" + b.ID + "/export?attachments=false"
+	code, exported := getAPI(t, exportURL, a)
+	if code != 200 {
+		t.Fatalf("export dropdown metadata: %d %s", code, exported)
+	}
+	var imported struct {
+		ID string `json:"_id"`
+	}
+	if code := call(t, "POST", w.srv.URL+"/api/boards/import", a, `{"board":`+string(exported)+`}`, &imported); code != 200 || imported.ID == "" {
+		t.Fatalf("import dropdown metadata: %d, board %q", code, imported.ID)
+	}
+	var importedField bson.M
+	err := w.db.Collection("customFields").FindOne(ctx, bson.M{"boardIds": imported.ID, "name": "Size2"}).Decode(&importedField)
+	if err != nil || importedField["_id"] == f.ID {
+		t.Fatalf("expected a remapped dropdown definition: %v, %v", importedField, err)
+	}
+	importedOptions := docMap(importedField["settings"].(bson.D))["dropdownItems"].(bson.A)
+	if len(importedOptions) != 1 {
+		t.Fatalf("expected one imported option: %v", importedOptions)
+	}
+	importedOption := docMap(importedOptions[0].(bson.D))
+	for key, expected := range mapped {
+		if importedOption[key] != expected {
+			t.Errorf("imported %s = %v, want %v", key, importedOption[key], expected)
+		}
+	}
 	setMember(t, w, b.ID, Member{UserID: bob.ID, IsActive: true, IsCommentOnly: true})
 	if code := call(t, "PUT", field, bt, `{"name":"x"}`, nil); code != 403 {
 		t.Fatalf("negative: a comment-only member: %d", code)
