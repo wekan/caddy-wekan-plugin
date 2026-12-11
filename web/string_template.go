@@ -199,13 +199,8 @@ func expandTemplateBoundedGroup(pattern string, subjectLength int) (string, []st
 	if open {
 		body := parsed.Sub[0]
 		if body.Op == syntax.OpQuest && body.Flags&syntax.NonGreedy == 0 {
-			literal := body.Sub[0]
-			for literal.Op == syntax.OpCapture {
-				literal = literal.Sub[0]
-			}
-			if literal.Op == syntax.OpRepeat && literal.Max >= literal.Min && literal.Min > 0 &&
-				literal.Sub[0].Op == syntax.OpLiteral && len(literal.Sub[0].Rune) == 1 {
-				maximum = max(minimum, subjectLength/literal.Min+1)
+			if width := templateRegexMinimumWidth(body.Sub[0]); width > 0 {
+				maximum = max(minimum, subjectLength/width+1)
 				open = false
 			}
 		}
@@ -216,7 +211,7 @@ func expandTemplateBoundedGroup(pattern string, subjectLength int) (string, []st
 			captureCount++
 		}
 		if captureCount*parsed.MaxCap() > 64 ||
-			(open && !templateRegexConsumes(parsed.Sub[0])) {
+			(open && templateRegexMinimumWidth(parsed.Sub[0]) == 0) {
 			return "", nil, false
 		}
 		iteration := "(" + match[1] + match[2] + ")"
@@ -236,7 +231,7 @@ func expandTemplateBoundedGroup(pattern string, subjectLength int) (string, []st
 		if match[1] == "?:" {
 			return strings.Repeat(group, minimum) + group + "*" + match[6], nil, true
 		}
-		if !templateRegexConsumes(parsed.Sub[0]) {
+		if templateRegexMinimumWidth(parsed.Sub[0]) == 0 {
 			return "", nil, false
 		}
 		captured := "(" + match[2] + ")"
@@ -273,33 +268,31 @@ func expandTemplateIterations(group string, minimum, maximum int, lazy string) s
 		strings.Repeat(")?"+lazy, maximum-minimum)
 }
 
-// A consuming group cannot leave an empty capture while testing a later
-// optional iteration.
-func templateRegexConsumes(re *syntax.Regexp) bool {
+// A positive minimum bounds the number of consuming iterations.
+func templateRegexMinimumWidth(re *syntax.Regexp) int {
 	switch re.Op {
 	case syntax.OpLiteral:
-		return len(re.Rune) > 0
+		return len(re.Rune)
 	case syntax.OpCharClass, syntax.OpAnyChar, syntax.OpAnyCharNotNL:
-		return true
+		return 1
 	case syntax.OpCapture, syntax.OpPlus:
-		return templateRegexConsumes(re.Sub[0])
+		return templateRegexMinimumWidth(re.Sub[0])
 	case syntax.OpRepeat:
-		return re.Min > 0 && templateRegexConsumes(re.Sub[0])
+		return min(maxTemplateValue+1, re.Min*templateRegexMinimumWidth(re.Sub[0]))
 	case syntax.OpConcat:
+		width := 0
 		for _, child := range re.Sub {
-			if templateRegexConsumes(child) {
-				return true
-			}
+			width = min(maxTemplateValue+1, width+templateRegexMinimumWidth(child))
 		}
+		return width
 	case syntax.OpAlternate:
+		width := maxTemplateValue + 1
 		for _, child := range re.Sub {
-			if !templateRegexConsumes(child) {
-				return false
-			}
+			width = min(width, templateRegexMinimumWidth(child))
 		}
-		return len(re.Sub) > 0
+		return width
 	}
-	return false
+	return 0
 }
 
 // templateRegexReplace is String.prototype.replace with new RegExp(regex,
