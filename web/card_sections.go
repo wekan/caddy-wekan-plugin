@@ -134,6 +134,9 @@ func present(v any) bool {
 
 // cardSectionsOf are the opened card's sections, from the page's data.
 func cardSectionsOf(data map[string]any, board bson.M, lang string) []cardSectionView {
+	dates, _ := data["CardDates"].([]cardDateRow)
+	// Forecast appears within Date when another row makes the section visible.
+	hasDate := slices.ContainsFunc(dates, func(row cardDateRow) bool { return row.Kind != "forecast" })
 	has := map[string]bool{
 		"card":         true,
 		"labels":       boardFlag(board, "allowsLabels", true),
@@ -141,7 +144,7 @@ func cardSectionsOf(data map[string]any, board bson.M, lang string) []cardSectio
 		"attachments":  boardFlag(board, "allowsAttachments", true),
 		"subtasks":     boardFlag(board, "allowsSubtasks", true),
 		"comments":     boardFlag(board, "allowsComments", true),
-		"date":         present(data["CardDates"]),
+		"date":         hasDate,
 		"time":         present(data["ShowCardFlowtime"]) || present(data["ShowCardPomodoro"]),
 		"customFields": present(data["CardFieldsShown"]),
 		"vote":         present(data["Vote"]),

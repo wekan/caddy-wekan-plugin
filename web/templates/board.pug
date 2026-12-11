@@ -2260,6 +2260,7 @@
         .card-details-items
           each sec in .CardSections
             .card-details-section(data-card-section="{{.ID}}", class="card-details-section-{{.ID}}")
+              hr.card-details-section-rule
               if .Header
                 h3.card-details-item-title.js-toggle-card-section(data-section="{{.ID}}")
                   button.card-details-section-toggle(type="button", aria-expanded="true")

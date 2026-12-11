@@ -791,6 +791,8 @@ body.is-dragging-checklist-item { user-select: none; -webkit-user-select: none; 
    checklists, attachments, comments ...) takes the whole width. */
 .card-details .card-details-items { display: block; }
 .card-details-items > .card-details-section { margin-bottom: 0.5em; }
+.card-details-section-rule { width: 100%; margin: 0.75em 0 0.35em; }
+.card-details-items > .card-details-section:first-child > .card-details-section-rule { display: none; }
 .card-details-section-body { display: flex; flex-wrap: wrap; gap: 0.5em; }
 .card-details-section-body > :not(.card-details-item) { flex: 1 1 100%; min-width: 0; }
 /* Card Settings' hamburger panels, under their section's line. */
