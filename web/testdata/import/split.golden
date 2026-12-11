@@ -1687,10 +1687,6 @@
           "reason": "Linear column \"Updated\" has no WeKan place and is not imported"
         },
         {
-          "path": "/columns/Triaged",
-          "reason": "Linear column \"Triaged\" has no WeKan place and is not imported"
-        },
-        {
           "path": "/columns/Initiatives",
           "reason": "Linear column \"Initiatives\" has no WeKan place and is not imported"
         },
