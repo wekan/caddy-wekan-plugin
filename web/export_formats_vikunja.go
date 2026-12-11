@@ -374,7 +374,18 @@ func formatVikunja(d extBoard, now time.Time) string {
 		if has {
 			checklists[taskID] = i.Checklists
 		}
-		t.set("description", vikunjaHTML(i.Description, checklists[taskID]))
+		description := i.Description
+		for _, field := range i.CustomFields {
+			switch field.Key {
+			case "Done", "Percent Done", "Priority":
+				continue
+			}
+			if description != "" {
+				description += "\n"
+			}
+			description += field.Key + ": " + cdString(field.Value)
+		}
+		t.set("description", vikunjaHTML(description, checklists[taskID]))
 		p.tasks = append(p.tasks, t)
 		if r, ok := refs[i.CardID]; ok && r.taskID == taskID {
 			r.task = t
