@@ -984,14 +984,16 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
   up.compiler('.board-wrapper[data-live]', function (el) {
     if (typeof EventSource === 'undefined') return;
     var board = el.getAttribute('data-board');
-    if (live && live.board === board) {
+    var url = el.getAttribute('data-live');
+    var watchesMovement = new URL(url, location.href).searchParams.has('m');
+    if (live && live.board === board && live.watchesMovement === watchesMovement) {
       clearTimeout(live.closing);
       live.closing = null;
     } else {
       if (live) live.es.close();
       // The page names itself, so a change it makes to its own user is not
       // announced back to it (X-Weddy-Live on its method calls).
-      var es = new EventSource(el.getAttribute('data-live') + '&p=' + pageId);
+      var es = new EventSource(url + '&p=' + pageId);
       es.addEventListener('board-changed', function (e) {
         // This page's own change (publishFrom) is on it already.
         if (String(e.data || '').split(' ')[1] === pageId) return;
@@ -1001,7 +1003,7 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
         es.close();
         window.location.reload();
       });
-      live = { board: board, es: es, closing: null };
+      live = { board: board, es: es, closing: null, watchesMovement: watchesMovement };
     }
     return function () {
       // A redraw puts the same board back at once; leaving it closes.

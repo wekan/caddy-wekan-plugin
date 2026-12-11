@@ -79,6 +79,26 @@ func (s *Server) boardStampWithDateFormat(ctx context.Context, id string, date s
 	return hex.EncodeToString(h.Sum(nil)[:12])
 }
 
+// movementHistoryStamp tracks recorded moves independently of card writes.
+func (s *Server) movementHistoryStamp(ctx context.Context, boardID string) string {
+	rows, err := s.db.Collection("activities").Find(ctx,
+		bson.M{"boardId": eq(boardID), "activityType": bson.M{"$in": []string{"moveCard", "moveCardBoard"}}},
+		options.Find().SetSort(bson.D{{Key: "_id", Value: 1}}).
+			SetProjection(bson.M{"cardId": 1, "createdAt": 1}))
+	if err != nil {
+		return ""
+	}
+	defer rows.Close(ctx)
+	h := sha256.New()
+	for rows.Next(ctx) {
+		h.Write(rows.Current)
+	}
+	if rows.Err() != nil {
+		return ""
+	}
+	return hex.EncodeToString(h.Sum(nil)[:12])
+}
+
 // linkedContextStamp tracks only source cards readable by this viewer.
 func (s *Server) linkedContextStamp(ctx context.Context, boardID string, viewer *User) string {
 	cursor, err := s.db.Collection("cards").Find(ctx,

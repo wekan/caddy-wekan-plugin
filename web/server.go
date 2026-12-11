@@ -991,6 +991,10 @@ func (s *Server) boardPage(w http.ResponseWriter, r *http.Request, u *User) {
 	// The sidebar's card text and label filters (board_filter.go), with the
 	// Advanced Filter: a card is shown when it matches both.
 	cardFilter := parseBoardFilter(r.URL.Query(), b)
+	var movementHistoryStamp string
+	if cardFilter.MovementBounds != nil {
+		movementHistoryStamp = s.movementHistoryStamp(r.Context(), b.ID)
+	}
 	if cardFilter.active() {
 		ids := s.boardFilterCardIDs(r.Context(), b.ID, cardFilter)
 		if shown != nil {
@@ -1173,6 +1177,7 @@ func (s *Server) boardPage(w http.ResponseWriter, r *http.Request, u *User) {
 	}
 	// The board as this page draws it, for its live connection (board_watch.go).
 	data["BoardStamp"] = s.boardStampWithDateFormat(r.Context(), b.ID, siteDate)
+	data["MovementHistoryStamp"] = movementHistoryStamp
 	data["LinkedContextStamp"] = s.linkedContextStamp(r.Context(), b.ID, u)
 	data["UserStamp"] = s.userStamp(r.Context(), u.ID)
 	// The Calendar view: the same cards, on a calendar (calendar_view.go).
@@ -2063,6 +2068,7 @@ func (s *Server) live(w http.ResponseWriter, r *http.Request, u *User) {
 		return
 	}
 	linked := r.URL.Query().Get("l")
+	movement := r.URL.Query().Get("m")
 	linkedPoll := time.NewTicker(boardWatchEvery)
 	defer linkedPoll.Stop()
 	ping := time.NewTicker(25 * time.Second)
@@ -2096,7 +2102,14 @@ func (s *Server) live(w http.ResponseWriter, r *http.Request, u *User) {
 			fmt.Fprintf(w, "event: %s\ndata: %s\n\n", name, data)
 			rc.Flush()
 		case <-linkedPoll.C:
-			if updated := s.linkedContextStamp(r.Context(), b.ID, u); updated != linked {
+			updated := s.linkedContextStamp(r.Context(), b.ID, u)
+			movementChanged := false
+			if movement != "" {
+				if stamp := s.movementHistoryStamp(r.Context(), b.ID); stamp != "" && stamp != movement {
+					movement, movementChanged = stamp, true
+				}
+			}
+			if updated != linked || movementChanged {
 				if !guestCanRead() {
 					return
 				}
