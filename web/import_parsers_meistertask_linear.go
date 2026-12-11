@@ -195,7 +195,7 @@ var (
 	linearPriorities = []string{"Urgent", "High", "Medium", "Low"}
 	linearRead       = map[string]bool{"ID": true, "Id": true, "Team": true, "Title": true, "Description": true, "Status": true,
 		"Estimate": true, "Priority": true, "Project ID": true, "Project": true, "Creator": true, "Assignee": true, "Labels": true,
-		"Cycle Number": true, "Cycle Name": true, "Created": true, "Started": true, "Triaged": true, "Completed": true, "Canceled": true,
+		"Cycle Number": true, "Cycle Name": true, "Created": true, "Updated": true, "Started": true, "Triaged": true, "Completed": true, "Canceled": true,
 		"Archived": true, "Due Date": true, "Parent issue": true, "Cycle Start": true, "Cycle End": true,
 		"Project Milestone ID": true, "Project Milestone": true, "Initiatives": true, "SLA Status": true}
 	linearDay      = regexp.MustCompile(`^\d{4}-\d{2}-\d{2}$`)
@@ -352,7 +352,7 @@ func parseLinearCsv(text string) (jsObject, error) {
 				t.set(f.key, v)
 			}
 		}
-		for _, f := range []struct{ key, col string }{{"date_creation", "Created"}, {"date_started", "Started"}, {"date_due", "Due Date"}} {
+		for _, f := range []struct{ key, col string }{{"date_creation", "Created"}, {"date_modified", "Updated"}, {"date_started", "Started"}, {"date_due", "Due Date"}} {
 			if v := date(f.col); v != "" {
 				t.set(f.key, v)
 			}

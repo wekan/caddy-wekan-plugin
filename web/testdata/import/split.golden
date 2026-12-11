@@ -1678,12 +1678,7 @@
         }
       ],
       "warnings": [],
-      "unsupported": [
-        {
-          "path": "/columns/Updated",
-          "reason": "Linear column \"Updated\" has no WeKan place and is not imported"
-        }
-      ]
+      "unsupported": []
     },
     {
       "board": {
