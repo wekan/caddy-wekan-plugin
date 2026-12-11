@@ -45,7 +45,8 @@ type boardResize struct {
 	// Auto is WeKan's automatic width (#6409, effectiveAutoWidth): the lists
 	// share the row, with no width of their own and no handle - the board's
 	// autoWidth, or in personal mode the viewer's profile.autoWidthBoards.
-	Auto bool
+	Auto         bool
+	DefaultWidth float64
 }
 
 func validListWidth(w float64) bool {
@@ -72,8 +73,11 @@ func (z boardResize) listWidth(listID string, own float64) int {
 		return defaultListWidth
 	case z.Personal && validListWidth(z.Personals[listID]):
 		return px(z.Personals[listID])
-	case validListWidth(own):
+	case own != defaultListWidth && validListWidth(own):
 		return px(own)
+	}
+	if z.DefaultWidth >= minListWidth {
+		return px(z.DefaultWidth)
 	}
 	return 0
 }
@@ -103,9 +107,17 @@ func (z boardResize) laneHeight(id string) int {
 	return int(math.Round(h)) + 5
 }
 
+func boardDefaultListWidth(raw bson.M) float64 {
+	width := numberOf(raw["defaultListWidth"])
+	if width >= minListWidth && !math.IsInf(width, 0) {
+		return width
+	}
+	return defaultListWidth
+}
+
 func (s *Server) resizeOf(ctx context.Context, userID, boardID string, rawB bson.M) boardResize {
 	z := boardResize{SameWidth: rawB["sameWidthForAllLists"] == true, ListLocked: rawB["listWidthResizeLocked"] == true,
-		LaneLocked: rawB["swimlaneHeightResizeLocked"] == true}
+		LaneLocked: rawB["swimlaneHeightResizeLocked"] == true, DefaultWidth: boardDefaultListWidth(rawB)}
 	z.SameWidthValue = numberOf(rawB["sameWidthForAllListsValue"])
 	if userID == "" {
 		z.Auto = autoWidthOn(false, rawB["autoWidth"] == true, false)

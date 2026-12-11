@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"net/http"
 	"slices"
+	"strconv"
 	"strings"
 
 	"go.mongodb.org/mongo-driver/v2/bson"
@@ -75,9 +76,11 @@ func defaultField(side string) string {
 
 // boardViewState is the part of a board these settings are.
 type boardViewState struct {
-	Settings map[string]map[string]any
-	Defaults map[string]string // side -> view
-	Order    []string
+	Settings         map[string]map[string]any
+	Defaults         map[string]string // side -> view
+	Order            []string
+	AutoWidth        bool
+	DefaultListWidth float64
 }
 
 func boardViewStateOf(doc bson.M) *boardViewState {
@@ -93,6 +96,8 @@ func boardViewStateOf(doc bson.M) *boardViewState {
 		st.Defaults[side], _ = doc[defaultField(side)].(string)
 	}
 	st.Order = stringsOf(doc["boardViewOrder"])
+	st.AutoWidth = doc["autoWidth"] == true
+	st.DefaultListWidth = boardDefaultListWidth(doc)
 	return st
 }
 
@@ -118,6 +123,7 @@ func (st *boardViewState) snapshot() map[string]any {
 		settings[v] = map[string]bool{"showOnPublic": st.shown(v, "public"), "showOnPrivate": st.shown(v, "private")}
 	}
 	return map[string]any{"boardViewSettings": settings, "defaultPublicBoardView": st.defaultView("public"),
+		"autoWidth": st.AutoWidth, "defaultListWidth": st.DefaultListWidth,
 		"defaultPrivateBoardView": st.defaultView("private"), "boardViewOrder": normalizeBoardViewOrder(st.Order), "keys": boardViewKeys}
 }
 
@@ -195,6 +201,27 @@ func boardViewRequest(st *boardViewState, input map[string]any) (bson.M, string)
 		}
 		st.Order = normalizeBoardViewOrder(order)
 		set["boardViewOrder"] = st.Order
+	}
+	if v, ok := input["autoWidth"]; ok {
+		switch v {
+		case true, "true":
+			set["autoWidth"] = true
+		case false, "false":
+			set["autoWidth"] = false
+		default:
+			return nil, "autoWidth must be a boolean"
+		}
+	}
+	if v, ok := input["defaultListWidth"]; ok {
+		text := strings.TrimSpace(fmt.Sprint(v))
+		if n, numeric := v.(float64); numeric {
+			text = strconv.FormatFloat(n, 'f', -1, 64)
+		}
+		width, err := strconv.ParseUint(text, 10, 53)
+		if err != nil || width < minListWidth {
+			return nil, "defaultListWidth must be a whole number of pixels, at least 200"
+		}
+		set["defaultListWidth"] = int64(width)
 	}
 	return set, ""
 }
