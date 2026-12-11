@@ -1734,5 +1734,6 @@ body.desktop-mode .minicard .badges { clear: both; }
 .card-details-header > .js-card-details-title { order: 1; flex: 0 0 100%; min-width: 0; }
 .card-details-title-edit-zone { display: block; cursor: text; user-select: text; }
 
-.history-back-arrow { display: inline-block; }
-[dir="rtl"] .history-back-arrow { transform: scaleX(-1); }
+.history-back-arrow, .board-search-arrow { display: inline-block; }
+.board-search-arrow { direction: ltr; unicode-bidi: isolate; }
+[dir="rtl"] .history-back-arrow, [dir="rtl"] .board-search-arrow { transform: scaleX(-1); }
