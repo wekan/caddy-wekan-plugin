@@ -586,7 +586,7 @@ func (s *Server) renderHistory(w http.ResponseWriter, r *http.Request, u *User, 
 			case "labelIds", "members", "assignees", "requesters", "assigners":
 				board := boardOf(docString(row, "boardId"))
 				if board != nil {
-					summary = historyNamedValues(values, func(id string) string {
+					nameOf := func(id string) string {
 						if field == "labelIds" {
 							for _, label := range board.Labels {
 								if label.ID == id {
@@ -613,7 +613,17 @@ func (s *Server) renderHistory(w http.ResponseWriter, r *http.Request, u *User, 
 							return name
 						}
 						return id
-					})
+					}
+					summary = historyNamedValues(values, nameOf)
+					if field != "labelIds" {
+						before, _ := row["previousContent"].(map[string]any)
+						if old, ok := before["value"].([]any); ok && docString(before, "field") == field {
+							previous := historyNamedValues(old, nameOf)
+							if previous != summary {
+								summary = orDefault(previous, "—") + " → " + orDefault(summary, "—")
+							}
+						}
+					}
 				}
 			}
 		}
