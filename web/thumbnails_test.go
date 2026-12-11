@@ -625,7 +625,7 @@ func TestAttachmentThumbnails(t *testing.T) {
 	for id, want := range map[string]struct {
 		typ  string
 		w, h int
-	}{"thBMPBinary": {"image/jpeg", 3, 2}, "thWebPBinary": {"image/jpeg", 1, 1}, "thGIFBinary": {"image/jpeg", 3, 2}, "thTIFFBinary": {"image/png", 4, 3}, "thCursor": {"image/png", 32, 16}, "thXBM": {"image/jpeg", 2, 1}, "thSunRaster": {"image/jpeg", 1, 2}, "thAlpha": {"image/png", 512, 256}, "thPhoto": {"image/jpeg", 512, 384}, "thSmall": {"image/jpeg", 100, 100}, "thIcon": {"image/png", 32, 16}, "thQOI": {"image/png", 1, 1}, "thPPM": {"image/jpeg", 2, 1}, "thFarbfeld": {"image/png", 1, 1}, "thFarbfeldSuffix": {"image/png", 1, 1}, "thFarbfeldBinary": {"image/png", 1, 1}, "thWBMP": {"image/jpeg", 2, 1}, "thWBMPSuffix": {"image/jpeg", 2, 1}, "thPAM": {"image/png", 2, 1}, "thPAMSuffix": {"image/png", 2, 1}, "thTarga": {"image/png", 1, 1}, "thTGASuffix": {"image/jpeg", 2, 1}, "thPCX": {"image/jpeg", 2, 1}, "thPCXSuffix": {"image/jpeg", 2, 1}, "thBitmapIcon": {"image/png", 2, 1}} {
+	}{"thBMPBinary": {"image/webp", 3, 2}, "thWebPBinary": {"image/webp", 1, 1}, "thGIFBinary": {"image/webp", 3, 2}, "thTIFFBinary": {"image/webp", 4, 3}, "thCursor": {"image/webp", 32, 16}, "thXBM": {"image/webp", 2, 1}, "thSunRaster": {"image/webp", 1, 2}, "thAlpha": {"image/webp", 512, 256}, "thPhoto": {"image/webp", 512, 384}, "thSmall": {"image/webp", 100, 100}, "thIcon": {"image/webp", 32, 16}, "thQOI": {"image/webp", 1, 1}, "thPPM": {"image/webp", 2, 1}, "thFarbfeld": {"image/webp", 1, 1}, "thFarbfeldSuffix": {"image/webp", 1, 1}, "thFarbfeldBinary": {"image/webp", 1, 1}, "thWBMP": {"image/webp", 2, 1}, "thWBMPSuffix": {"image/webp", 2, 1}, "thPAM": {"image/webp", 2, 1}, "thPAMSuffix": {"image/webp", 2, 1}, "thTarga": {"image/webp", 1, 1}, "thTGASuffix": {"image/webp", 2, 1}, "thPCX": {"image/webp", 2, 1}, "thPCXSuffix": {"image/webp", 2, 1}, "thBitmapIcon": {"image/webp", 2, 1}} {
 		res, data := get(cl, id)
 		if res.StatusCode != 200 || res.Header.Get("Content-Type") != want.typ {
 			t.Errorf("%s: %d %s", id, res.StatusCode, res.Header.Get("Content-Type"))
@@ -635,6 +635,14 @@ func TestAttachmentThumbnails(t *testing.T) {
 		if err != nil || cfg.Width != want.w || cfg.Height != want.h {
 			t.Errorf("%s: %dx%d, want %dx%d (%v)", id, cfg.Width, cfg.Height, want.w, want.h, err)
 		}
+	}
+	_, data := get(cl, "thAlpha")
+	decoded, _, err := image.Decode(bytes.NewReader(data))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, _, _, alpha := decoded.At(0, 0).RGBA(); alpha != 0 {
+		t.Errorf("WebP thumbnail lost transparency: alpha = %d", alpha)
 	}
 	for _, id := range []string{"thSVG", "thText"} {
 		if res, _ := get(cl, id); res.StatusCode != http.StatusNotFound {

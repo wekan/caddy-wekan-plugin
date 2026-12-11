@@ -18,11 +18,12 @@ import (
 	"strings"
 	"sync"
 
+	webpencode "github.com/gen2brain/webp"
 	xdraw "golang.org/x/image/draw"
 
 	_ "golang.org/x/image/bmp"
 	_ "golang.org/x/image/tiff"
-	_ "golang.org/x/image/webp"
+	webpdecode "golang.org/x/image/webp"
 )
 
 // An image attachment's thumbnail, as Node.js WeKan's #3275
@@ -30,11 +31,8 @@ import (
 // /cdn/storage/attachments/<id>/thumbnail, behind every check of the
 // original, at most 512 pixels on its longest side, never enlarged, kept in
 // memory - 500 at most, 64 MiB together, the least recently used dropped
-// first. WeKan's sharp writes WebP; pure Go has no WebP encoder, so Weddy
-// writes JPEG, or PNG for a picture with transparency - both shown wherever a
-// thumbnail is. SVG is never one (text that can carry scripts), nor are HEIC
-// and AVIF, which pure Go cannot read: those answer 404, as WeKan does for
-// what it cannot thumbnail.
+// first. Browser thumbnails use WebP, with JPEG and PNG as fallbacks.
+// Excel previews use JPEG or PNG. SVG, HEIC and AVIF return 404.
 
 const (
 	thumbnailEdge      = 512
@@ -265,6 +263,10 @@ func (src orientedJPEG) At(x, y int) color.Color {
 // makeThumbnail is WeKan's convertImageBufferToThumbnail: at most 512 on the
 // longest side, never enlarged, within WeKan's input limits.
 func makeThumbnail(r io.Reader, formatHint string) ([]byte, string, error) {
+	return renderThumbnail(r, formatHint, false)
+}
+
+func renderThumbnail(r io.Reader, formatHint string, preferWebP bool) ([]byte, string, error) {
 	data, err := io.ReadAll(io.LimitReader(r, thumbnailMaxBytes+1))
 	if err != nil {
 		return nil, "", err
@@ -297,12 +299,24 @@ func makeThumbnail(r io.Reader, formatHint string) ([]byte, string, error) {
 	} else if isThumbnailNetpbm(data) {
 		src, err = decodeThumbnailNetpbm(data)
 	} else {
-		cfg, _, configErr := image.DecodeConfig(bytes.NewReader(data))
+		decodeConfig, decode := image.DecodeConfig, image.Decode
+		isWebP := len(data) >= 12 && string(data[:4]) == "RIFF" && string(data[8:12]) == "WEBP"
+		if isWebP {
+			decodeConfig = func(r io.Reader) (image.Config, string, error) {
+				cfg, err := webpdecode.DecodeConfig(r)
+				return cfg, "webp", err
+			}
+			decode = func(r io.Reader) (image.Image, string, error) {
+				img, err := webpdecode.Decode(r)
+				return img, "webp", err
+			}
+		}
+		cfg, _, configErr := decodeConfig(bytes.NewReader(data))
 		if configErr != nil || cfg.Width <= 0 || cfg.Height <= 0 || int64(cfg.Width)*int64(cfg.Height) > thumbnailMaxPixels {
 			return nil, "", errors.New("invalid image input")
 		}
 		var format string
-		src, format, err = image.Decode(bytes.NewReader(data))
+		src, format, err = decode(bytes.NewReader(data))
 		if err == nil && format == "jpeg" {
 			if orientation := jpegOrientation(data); orientation != 1 {
 				src = orientedJPEG{src, orientation}
@@ -324,6 +338,12 @@ func makeThumbnail(r io.Reader, formatHint string) ([]byte, string, error) {
 	dst := image.NewRGBA(image.Rect(0, 0, w, h))
 	xdraw.CatmullRom.Scale(dst, dst.Bounds(), src, b, draw.Src, nil)
 	var out bytes.Buffer
+	if preferWebP {
+		if err := webpencode.Encode(&out, dst, webpencode.Options{Quality: 80, Method: 3}); err == nil {
+			return out.Bytes(), "image/webp", nil
+		}
+		out.Reset()
+	}
 	if dst.Opaque() {
 		err = jpeg.Encode(&out, dst, &jpeg.Options{Quality: 80})
 		return out.Bytes(), "image/jpeg", err
@@ -342,8 +362,8 @@ func (s *Server) serveAttachmentThumbnail(w http.ResponseWriter, r *http.Request
 		http.Error(w, "No thumbnail for this attachment", http.StatusNotFound)
 		return
 	}
-	// Include the renderer version so old, unrotated previews are refreshed.
-	key := "exif-v1|" + a.ID + "|" + a.Versions.Original.Path + "|" + a.Versions.Original.Meta.GridFsFileID + "|" + strconv.FormatInt(a.Size, 10) + "|" + a.UploadedAt.String()
+	// Include the renderer version so clients revalidate older previews.
+	key := "webp-v1|" + a.ID + "|" + a.Versions.Original.Path + "|" + a.Versions.Original.Meta.GridFsFileID + "|" + strconv.FormatInt(a.Size, 10) + "|" + a.UploadedAt.String()
 	t, ok := cachedThumbnail(key)
 	if !ok {
 		f, err := s.openAttachment(r.Context(), a)
@@ -351,7 +371,7 @@ func (s *Server) serveAttachmentThumbnail(w http.ResponseWriter, r *http.Request
 			http.Error(w, "Attachment not found", http.StatusNotFound)
 			return
 		}
-		data, typ, err := makeThumbnail(f, thumbnailFormatHint(a))
+		data, typ, err := renderThumbnail(f, thumbnailFormatHint(a), true)
 		f.Close()
 		if err != nil {
 			// A damaged image falls back to its original, as WeKan's.
