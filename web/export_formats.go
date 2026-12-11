@@ -398,7 +398,7 @@ func (s *Server) collectExternal(ctx context.Context, b *Board, u *User, format 
 	var jiraTimeIds [2]string
 	var taigaPointsField string
 	var nativeJiraFields map[string]bool
-	if (format == "kanri" || format == "nullboard" || format == "markdown" || format == "leo" || format == "opml" || format == "taskwarrior" || format == "github" || format == "gitea" || format == "forgejo" || format == "gitlab" || format == "openproject" || format == "kanboard" || format == "orgmode" || format == "trello" || format == "trellozip" || format == "asana" || format == "zenkit" || format == "linear" || format == "quire" || format == "pivotal" || format == "redmine" || format == "clickup" || format == "ticktick" || format == "notion" || format == "focalboard" || format == "obsidian" || format == "vikunja" || format == "tasksorg" || format == "superproductivity" || format == "planner" || format == "teamwork" || format == "monday" || format == "businessmap" || format == "wrike" || format == "azuredevops" || format == "mslists" || format == "jira" || format == "taiga") && want.has("custom-fields") {
+	if (format == "todotxt" || format == "kanri" || format == "nullboard" || format == "markdown" || format == "leo" || format == "opml" || format == "taskwarrior" || format == "github" || format == "gitea" || format == "forgejo" || format == "gitlab" || format == "openproject" || format == "kanboard" || format == "orgmode" || format == "trello" || format == "trellozip" || format == "asana" || format == "zenkit" || format == "linear" || format == "quire" || format == "pivotal" || format == "redmine" || format == "clickup" || format == "ticktick" || format == "notion" || format == "focalboard" || format == "obsidian" || format == "vikunja" || format == "tasksorg" || format == "superproductivity" || format == "planner" || format == "teamwork" || format == "monday" || format == "businessmap" || format == "wrike" || format == "azuredevops" || format == "mslists" || format == "jira" || format == "taiga") && want.has("custom-fields") {
 		exportFields = s.fieldReaderFor(ctx, b, u)
 		if format == "taiga" && want.has("scrum") {
 			settings := asM(bdoc["scrum"])
@@ -811,6 +811,9 @@ func formatTodoTxt(d extBoard) string {
 				pri = m[1]
 				break
 			}
+		}
+		if value := strings.ToUpper(jsTrim(cdString(jsGet(i.CustomFields, "Priority")))); len(value) == 1 && value[0] >= 'A' && value[0] <= 'Z' {
+			pri = value
 		}
 		var head []string
 		if done {
