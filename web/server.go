@@ -2388,9 +2388,11 @@ func (s *Server) addSwimlanePage(w http.ResponseWriter, r *http.Request, u *User
 	if b == nil {
 		return
 	}
-	title := strings.TrimSpace(r.FormValue("title"))
-	if title == "" || len(title) > 1000 {
-		http.Error(w, "a swimlane needs a title", http.StatusBadRequest)
+	titles := creationTitles(r.FormValue("title"), r.FormValue("titleMode") == "separate")
+	if len(titles) == 0 || len(titles) > 100 || slices.ContainsFunc(titles, func(title string) bool {
+		return len(title) > 1000 || strings.ContainsRune(title, 0)
+	}) {
+		http.Error(w, "Invalid swimlane titles", http.StatusBadRequest)
 		return
 	}
 	ctx := r.Context()
@@ -2400,29 +2402,45 @@ func (s *Server) addSwimlanePage(w http.ResponseWriter, r *http.Request, u *User
 		return
 	}
 	var lanes []Swimlane
-	_ = cur.All(ctx, &lanes)
-	sort := s.nextSort(ctx, "swimlanes", bson.M{"boardId": b.ID})
-	if i := slices.IndexFunc(lanes, func(l Swimlane) bool { return l.ID == r.FormValue("after") }); i >= 0 {
-		if r.FormValue("placement") == "above" {
-			sort = lanes[i].Sort - 1
-			if i > 0 {
-				sort = (lanes[i-1].Sort + lanes[i].Sort) / 2
-			}
-		} else {
-			sort = lanes[i].Sort + 1
-			if i+1 < len(lanes) {
-				sort = (lanes[i].Sort + lanes[i+1].Sort) / 2
-			}
+	if err := cur.All(ctx, &lanes); err != nil {
+		http.Error(w, "Could not read swimlane order", http.StatusInternalServerError)
+		return
+	}
+	at := len(lanes)
+	if anchor := r.FormValue("after"); anchor != "" {
+		at = slices.IndexFunc(lanes, func(l Swimlane) bool { return l.ID == anchor })
+		if at < 0 {
+			http.NotFound(w, r)
+			return
+		}
+		if r.FormValue("placement") != "above" {
+			at++
 		}
 	}
+	start, step := 0.0, 1.0
+	switch {
+	case len(lanes) == 0:
+	case at == 0:
+		start = lanes[0].Sort - float64(len(titles))
+	case at == len(lanes):
+		start = lanes[at-1].Sort + 1
+	default:
+		step = (lanes[at].Sort - lanes[at-1].Sort) / float64(len(titles)+1)
+		start = lanes[at-1].Sort + step
+	}
 	now := time.Now().UTC()
-	sw := bson.M{"_id": randomID(), "title": title, "boardId": b.ID, "archived": false, "type": "swimlane", // inserted, not a filter
-		"sort": sort, "createdAt": now, "modifiedAt": now} // inserted, not a filter
-	if _, err := s.db.Collection("swimlanes").InsertOne(ctx, sw); err != nil {
+	docs := make([]bson.M, 0, len(titles))
+	for i, title := range titles {
+		docs = append(docs, bson.M{"_id": randomID(), "title": title, "boardId": b.ID,
+			"archived": false, "type": "swimlane", "sort": start + float64(i)*step, "createdAt": now, "modifiedAt": now})
+	}
+	if _, err := s.db.Collection("swimlanes").InsertMany(ctx, docs); err != nil {
 		http.Error(w, err.Error(), http.StatusInternalServerError)
 		return
 	}
-	s.activity(ctx, u.ID, "createSwimlane", bson.M{"boardId": b.ID, "swimlaneId": sw["_id"]})
+	for _, doc := range docs {
+		s.activity(ctx, u.ID, "createSwimlane", bson.M{"boardId": b.ID, "swimlaneId": doc["_id"]})
+	}
 	s.hub.publishFrom(b.ID, "board-changed", r.Header.Get("X-Weddy-Page"))
 	http.Redirect(w, r, "/b/"+b.ID+"/"+b.Slug, http.StatusSeeOther)
 }

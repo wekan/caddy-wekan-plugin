@@ -983,6 +983,14 @@
       form.js-add-swimlane-form(method="post", action="/b/{{.Board.ID}}/swimlanes", up-submit, up-target=".board-wrapper")
         input.js-swimlane-after(type="hidden", name="after")
         textarea.swimlane-name-input.full-line(name="title", rows="2", dir="auto", placeholder="{{t $.L `add-swimlane`}}", aria-label="{{t $.L `add-swimlane`}}", autocomplete="off", required)
+        fieldset.multiline-title-choice
+          legend {{t $.L "add-many-lines-as"}}
+          label
+            input.js-multiline-title-mode(type="radio", name="titleMode", value="one", checked)
+            |  1 {{t $.L "swimlane"}}
+          label
+            input.js-multiline-title-mode(type="radio", name="titleMode", value="separate")
+            |  {{tv $.L "many-items" "items" (t $.L "swimlanes")}}
         label.swimlane-placement-option
           input.js-swimlane-placement(type="radio", name="placement", value="below", checked)
           span(dir="auto") {{t $.L "below-selected-swimlane"}}
