@@ -6,10 +6,12 @@ import (
 	"math"
 	"net/http"
 	"slices"
+	"strconv"
 	"strings"
 	"time"
 
 	"go.mongodb.org/mongo-driver/v2/bson"
+	"go.mongodb.org/mongo-driver/v2/mongo"
 	"go.mongodb.org/mongo-driver/v2/mongo/options"
 )
 
@@ -801,6 +803,12 @@ func (s *Server) apiMoveSwimlane(w http.ResponseWriter, r *http.Request, u *User
 	if sw == nil {
 		return
 	}
+	for _, list := range s.swimlaneLists(r.Context(), b, docString(sw, "_id")) {
+		if s.refuseInList(r.Context(), b, docString(list, "_id"), u, "write", "rest:swimlane-move") {
+			apiError(w, http.StatusForbidden, "Forbidden")
+			return
+		}
+	}
 	if err := s.moveSwimlaneTo(r, u, b, to, sw, req); err != nil {
 		apiError(w, err.status, err.msg)
 		return
@@ -855,8 +863,38 @@ func (s *Server) moveSwimlaneTo(r *http.Request, u *User, b, to *Board, sw bson.
 			return &laneError{http.StatusInternalServerError, err.Error()}
 		}
 	}
+	if to.ID != b.ID {
+		if err := s.ensureSwimlaneAfterMove(ctx, b.ID); err != nil {
+			return &laneError{http.StatusInternalServerError, err.Error()}
+		}
+	}
 	s.reposition(ctx, "swimlanes", id, to.ID, req.Position)
 	s.hub.publishFrom(b.ID, "board-changed", r.Header.Get("X-Weddy-Page"))
 	s.hub.publishFrom(to.ID, "board-changed", r.Header.Get("X-Weddy-Page"))
 	return nil
+}
+
+// A deterministic ID makes concurrent repairs converge, while archived and
+// moved defaults keep their original documents.
+func (s *Server) ensureSwimlaneAfterMove(ctx context.Context, boardID string) error {
+	lanes := s.db.Collection("swimlanes")
+	for index := 0; ; index++ {
+		err := lanes.FindOne(ctx, bson.M{"boardId": boardID, "archived": bson.M{"$ne": true}}).Err()
+		if err == nil {
+			return nil
+		}
+		if !errors.Is(err, mongo.ErrNoDocuments) {
+			return err
+		}
+		id := boardID + "-default"
+		if index > 0 {
+			id += "-" + strconv.Itoa(index)
+		}
+		now := time.Now().UTC()
+		_, err = lanes.InsertOne(ctx, bson.M{"_id": id, "boardId": boardID, "title": "Default",
+			"archived": false, "type": "swimlane", "sort": 0, "createdAt": now, "modifiedAt": now})
+		if !mongo.IsDuplicateKeyError(err) {
+			return err
+		}
+	}
 }
