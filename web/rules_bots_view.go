@@ -181,6 +181,15 @@ func (s *Server) botsViewData(ctx context.Context, b *Board, selected, lang stri
 	if cur, err := s.db.Collection("lists").Find(ctx, bson.M{"boardId": b.ID, "archived": bson.M{"$ne": true}}, options.Find().SetSort(bson.D{{Key: "sort", Value: 1}})); err == nil {
 		_ = cur.All(ctx, &lists)
 	}
+	archivedLanes := map[string]bool{}
+	if cur, err := s.db.Collection("swimlanes").Find(ctx, bson.M{"boardId": b.ID, "archived": true}); err == nil {
+		var lanes []bson.M
+		if cur.All(ctx, &lanes) == nil {
+			for _, lane := range lanes {
+				archivedLanes[docString(lane, "_id")] = true
+			}
+		}
+	}
 	var cards []Card
 	if cur, err := s.db.Collection("cards").Find(ctx, bson.M{"boardId": b.ID, "archived": bson.M{"$ne": true}}, options.Find().SetSort(bson.D{{Key: "sort", Value: 1}})); err == nil {
 		_ = cur.All(ctx, &cards)
@@ -190,7 +199,7 @@ func (s *Server) botsViewData(ctx context.Context, b *Board, selected, lang stri
 	for _, l := range lists {
 		col := botColumnView{ID: l.ID, Title: l.Title, Cards: []botCardView{}}
 		for _, c := range cards {
-			if c.ListID != l.ID {
+			if c.ListID != l.ID || archivedLanes[c.SwimlaneID] {
 				continue
 			}
 			titleOf[c.ID] = c.Title
