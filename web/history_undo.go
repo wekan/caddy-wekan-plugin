@@ -139,6 +139,14 @@ func (s *Server) currentHistoryContent(ctx context.Context, row map[string]any) 
 	if docString(row, "entityType") == "scrum" {
 		return s.scrumHistorySnapshot(ctx, row)
 	}
+	if docString(row, "entityType") == "attachment" && docString(row, "group") == "lifecycle" {
+		var a Attachment
+		filter := bson.M{"_id": eq(docString(row, "entityId")), "meta.boardId": eq(docString(row, "boardId")), "meta.cardId": eq(docString(row, "cardId"))}
+		if s.db.Collection("attachments").FindOne(ctx, filter).Decode(&a) == nil {
+			return map[string]any{"deleted": a.DeletedAt != nil, "name": a.Name}
+		}
+		return nil
+	}
 	if attachmentNameHistoryRow(row) {
 		var a Attachment
 		filter := attachmentNameFilter(docString(row, "entityId"), docString(row, "boardId"), docString(row, "cardId"))
