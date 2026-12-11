@@ -146,7 +146,8 @@ func (s *Server) apiEditDropdownItem(w http.ResponseWriter, r *http.Request, u *
 		}
 		// The list as a whole, not the positional $ operator, which FerretDB has not.
 		settings, _ := f["settings"].(bson.D)
-		items, _ := docMap(settings)["dropdownItems"].(bson.A)
+		previous, _ := docMap(settings)["dropdownItems"].(bson.A)
+		items := append(bson.A(nil), previous...)
 		changed := false
 		for i, e := range items {
 			d, _ := e.(bson.D)
@@ -157,9 +158,16 @@ func (s *Server) apiEditDropdownItem(w http.ResponseWriter, r *http.Request, u *
 			}
 		}
 		if changed {
-			if _, err := s.db.Collection("customFields").UpdateOne(r.Context(), bson.M{"_id": f["_id"]},
-				bson.M{"$set": bson.M{"settings.dropdownItems": items}}); err != nil {
+			filter := bson.M{"_id": f["_id"], "boardIds": b.ID,
+				"settings.dropdownItems": bson.M{"$eq": previous}}
+			result, err := s.db.Collection("customFields").UpdateOne(r.Context(), filter,
+				bson.M{"$set": bson.M{"settings.dropdownItems": items}})
+			if err != nil {
 				apiError(w, http.StatusInternalServerError, err.Error())
+				return
+			}
+			if result.MatchedCount == 0 {
+				apiError(w, http.StatusConflict, "Dropdown options changed")
 				return
 			}
 			s.hub.publishFrom(b.ID, "board-changed", r.Header.Get("X-Weddy-Page"))
