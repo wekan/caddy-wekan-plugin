@@ -2239,5 +2239,10 @@
   "history-request-pending-redo": "သင်၏ နောက်ဆုံးပြန်လုပ်မှုကို ဆာဗာက အတည်မပြုရသေးပါ။",
   "history-request-hint": "ပြန်ကြိုးစားခြင်းသည် တောင်းဆိုမှုတစ်ခုတည်းကို ထပ်လုပ်ခြင်းဖြစ်သောကြောင့် ဒုတိယပြောင်းလဲမှုကို မည်သည့်အခါမျှ နောက်ပြန်ဖျက်မည်မဟုတ်ပါ။",
   "history-request-retry": "ပြန်ကြိုးစားရန်",
-  "history-request-forget": "မေ့ထားလိုက်ရန်"
+  "history-request-forget": "မေ့ထားလိုက်ရန်",
+  "filter-recency-any": "မည်သည့်အချိန်မဆို",
+  "filter-recency-day": "လွန်ခဲ့သော 24 နာရီအတွင်း",
+  "filter-recency-week": "လွန်ခဲ့သော 7 ရက်အတွင်း",
+  "filter-recency-month": "လွန်ခဲ့သော 30 ရက်အတွင်း",
+  "filter-recency-older": "လွန်ခဲ့သော ရက် 30 ထက်စော၍"
 }

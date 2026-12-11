@@ -2239,5 +2239,10 @@
   "history-request-pending-redo": "Li sierveu n' a nén co racertiné vosse dierin rifijhaedje.",
   "history-request-hint": "Rsayî repete li minme dimande, ça fwait k' on n' sait måy disfè on deujhin candjmint.",
   "history-request-retry": "Rsayî",
-  "history-request-forget": "Rouvyî çoula"
+  "history-request-forget": "Rouvyî çoula",
+  "filter-recency-any": "A tot moumint",
+  "filter-recency-day": "Ès 24 dierinnes eures",
+  "filter-recency-week": "Ès 7 dierins djoûs",
+  "filter-recency-month": "Ès 30 dierins djoûs",
+  "filter-recency-older": "I gn a pus d’ 30 djoûs"
 }

@@ -2239,5 +2239,10 @@
   "history-request-pending-redo": "S'ùrtimu rifaghimentu tuo non est ancora istadu cunfirmadu dae su serbidore.",
   "history-request-hint": "Torrare a proare repetit sa matessi rechesta, duncas non podet mai annullare unu segundu càmbiu.",
   "history-request-retry": "Torra a proare",
-  "history-request-forget": "Iscaressi-lu"
+  "history-request-forget": "Iscaressi-lu",
+  "filter-recency-any": "In cale si siat mamentu",
+  "filter-recency-day": "In is ùrtimas 24 oras",
+  "filter-recency-week": "In is ùrtimos 7 dies",
+  "filter-recency-month": "In is ùrtimos 30 dies",
+  "filter-recency-older": "Prus de 30 dies a como"
 }

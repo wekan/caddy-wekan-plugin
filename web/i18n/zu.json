@@ -2239,5 +2239,10 @@
   "history-request-pending-redo": "Iseva ayikakuqinisekisi ukwenza kwakho ushintsho lokugcina futhi.",
   "history-request-hint": "Ukuzama futhi kuphinda isicelo esifanayo, ngakho akusoze kwahlehlisa ushintsho lwesibili.",
   "history-request-retry": "Zama futhi",
-  "history-request-forget": "Khohlwa yikho"
+  "history-request-forget": "Khohlwa yikho",
+  "filter-recency-any": "Noma nini",
+  "filter-recency-day": "Emahoreni angu-24 adlule",
+  "filter-recency-week": "Ezinsukwini ezingu-7 ezidlule",
+  "filter-recency-month": "Ezinsukwini ezingu-30 ezidlule",
+  "filter-recency-older": "Ngaphezu kwezinsuku ezingu-30 ezedlule"
 }

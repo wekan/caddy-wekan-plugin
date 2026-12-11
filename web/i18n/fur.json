@@ -2239,5 +2239,10 @@
   "history-request-pending-redo": "Il servidôr nol à ancjemò confermât la tô ultime azion di tornâ a fâ.",
   "history-request-hint": "Tornâ a provâ al ripet la stesse domande, duncje nol pues mai disfâ une seconde modifiche.",
   "history-request-retry": "Torne a provâ",
-  "history-request-forget": "Dismentee"
+  "history-request-forget": "Dismentee",
+  "filter-recency-any": "In cualsisei moment",
+  "filter-recency-day": "Intes ultimis 24 oris",
+  "filter-recency-week": "Tai ultims 7 dîs",
+  "filter-recency-month": "Tai ultims 30 dîs",
+  "filter-recency-older": "Plui di 30 dîs indaûr"
 }

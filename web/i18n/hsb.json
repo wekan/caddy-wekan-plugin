@@ -2239,5 +2239,10 @@
   "history-request-pending-redo": "Serwer waše poslednje wospjetowanje hišće njeje wobkrućił.",
   "history-request-hint": "Nowy pospyt samsne naprašowanje wospjetuje, tak zo njemóže ženje druhu změnu cofnyć.",
   "history-request-retry": "Hišće raz spytać",
-  "history-request-forget": "Zabyć"
+  "history-request-forget": "Zabyć",
+  "filter-recency-any": "Kóždy čas",
+  "filter-recency-day": "W běhu poslednich 24 hodźin",
+  "filter-recency-week": "W běhu poslednich 7 dnjow",
+  "filter-recency-month": "W běhu poslednich 30 dnjow",
+  "filter-recency-older": "Před wjace hač 30 dnjemi"
 }

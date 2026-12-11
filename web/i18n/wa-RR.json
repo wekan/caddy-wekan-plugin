@@ -2239,5 +2239,10 @@
   "history-request-pending-redo": "Waray pa kumpirmaha han serber an imo kataposan nga pag-utro hin pagbag-o.",
   "history-request-hint": "Kon magsari ka utro, an amo la gihapon nga hangyo an uutrohon, salit diri gud hini mababawi an ikaduha nga pagbag-o.",
   "history-request-retry": "Sari utro",
-  "history-request-forget": "Hikalimti ini"
+  "history-request-forget": "Hikalimti ini",
+  "filter-recency-any": "Bisan san-o",
+  "filter-recency-day": "Ha sulod han naglabay nga 24 ka oras",
+  "filter-recency-week": "Ha sulod han naglabay nga 7 ka adlaw",
+  "filter-recency-month": "Ha sulod han naglabay nga 30 ka adlaw",
+  "filter-recency-older": "Sobra 30 ka adlaw na an naglabay"
 }

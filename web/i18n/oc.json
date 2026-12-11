@@ -2239,5 +2239,10 @@
   "history-request-pending-redo": "Vòstre darrièr restabliment es pas encara estat confirmat pel servidor.",
   "history-request-hint": "Tornar ensajar repetís la meteissa demanda, doncas aquò pòt pas jamai anullar un segond cambiament.",
   "history-request-retry": "Tornar ensajar",
-  "history-request-forget": "Oblidar"
+  "history-request-forget": "Oblidar",
+  "filter-recency-any": "A quin moment que siá",
+  "filter-recency-day": "Dins las darrièras 24 oras",
+  "filter-recency-week": "Dins los darrièrs 7 jorns",
+  "filter-recency-month": "Dins los darrièrs 30 jorns",
+  "filter-recency-older": "Fa mai de 30 jorns"
 }

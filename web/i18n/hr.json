@@ -2239,5 +2239,10 @@
   "history-request-pending-redo": "Poslužitelj još nije potvrdio vaše posljednje ponavljanje.",
   "history-request-hint": "Ponovni pokušaj ponavlja isti zahtjev pa nikada ne može poništiti još jednu promjenu.",
   "history-request-retry": "Pokušaj ponovno",
-  "history-request-forget": "Zaboravi"
+  "history-request-forget": "Zaboravi",
+  "filter-recency-any": "Bilo kada",
+  "filter-recency-day": "U posljednja 24 sata",
+  "filter-recency-week": "U posljednjih 7 dana",
+  "filter-recency-month": "U posljednjih 30 dana",
+  "filter-recency-older": "Prije više od 30 dana"
 }

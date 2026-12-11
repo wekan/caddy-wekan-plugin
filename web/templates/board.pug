@@ -199,6 +199,71 @@
                 span.card-label.square(class="card-label-{{.Color}}")
                 span.sidebar-list-item-description {{.Name}}
         hr
+        fieldset.filter-native-group
+          legend {{t $.L "createdAt"}}
+          label.filter-native-choice
+            if eq .CreatedRecency ""
+              input.js-card-date-recency(type="radio", name="filter-recency-createdAt", data-field="createdAt", value="", checked)
+            else
+              input.js-card-date-recency(type="radio", name="filter-recency-createdAt", data-field="createdAt", value="")
+            span {{t $.L "filter-recency-any"}}
+          label.filter-native-choice
+            if eq .CreatedRecency "day"
+              input.js-card-date-recency(type="radio", name="filter-recency-createdAt", data-field="createdAt", value="day", checked)
+            else
+              input.js-card-date-recency(type="radio", name="filter-recency-createdAt", data-field="createdAt", value="day")
+            span {{t $.L "filter-recency-day"}}
+          label.filter-native-choice
+            if eq .CreatedRecency "week"
+              input.js-card-date-recency(type="radio", name="filter-recency-createdAt", data-field="createdAt", value="week", checked)
+            else
+              input.js-card-date-recency(type="radio", name="filter-recency-createdAt", data-field="createdAt", value="week")
+            span {{t $.L "filter-recency-week"}}
+          label.filter-native-choice
+            if eq .CreatedRecency "month"
+              input.js-card-date-recency(type="radio", name="filter-recency-createdAt", data-field="createdAt", value="month", checked)
+            else
+              input.js-card-date-recency(type="radio", name="filter-recency-createdAt", data-field="createdAt", value="month")
+            span {{t $.L "filter-recency-month"}}
+          label.filter-native-choice
+            if eq .CreatedRecency "older"
+              input.js-card-date-recency(type="radio", name="filter-recency-createdAt", data-field="createdAt", value="older", checked)
+            else
+              input.js-card-date-recency(type="radio", name="filter-recency-createdAt", data-field="createdAt", value="older")
+            span {{t $.L "filter-recency-older"}}
+        fieldset.filter-native-group
+          legend {{t $.L "modifiedAt"}}
+          label.filter-native-choice
+            if eq .ModifiedRecency ""
+              input.js-card-date-recency(type="radio", name="filter-recency-modifiedAt", data-field="modifiedAt", value="", checked)
+            else
+              input.js-card-date-recency(type="radio", name="filter-recency-modifiedAt", data-field="modifiedAt", value="")
+            span {{t $.L "filter-recency-any"}}
+          label.filter-native-choice
+            if eq .ModifiedRecency "day"
+              input.js-card-date-recency(type="radio", name="filter-recency-modifiedAt", data-field="modifiedAt", value="day", checked)
+            else
+              input.js-card-date-recency(type="radio", name="filter-recency-modifiedAt", data-field="modifiedAt", value="day")
+            span {{t $.L "filter-recency-day"}}
+          label.filter-native-choice
+            if eq .ModifiedRecency "week"
+              input.js-card-date-recency(type="radio", name="filter-recency-modifiedAt", data-field="modifiedAt", value="week", checked)
+            else
+              input.js-card-date-recency(type="radio", name="filter-recency-modifiedAt", data-field="modifiedAt", value="week")
+            span {{t $.L "filter-recency-week"}}
+          label.filter-native-choice
+            if eq .ModifiedRecency "month"
+              input.js-card-date-recency(type="radio", name="filter-recency-modifiedAt", data-field="modifiedAt", value="month", checked)
+            else
+              input.js-card-date-recency(type="radio", name="filter-recency-modifiedAt", data-field="modifiedAt", value="month")
+            span {{t $.L "filter-recency-month"}}
+          label.filter-native-choice
+            if eq .ModifiedRecency "older"
+              input.js-card-date-recency(type="radio", name="filter-recency-modifiedAt", data-field="modifiedAt", value="older", checked)
+            else
+              input.js-card-date-recency(type="radio", name="filter-recency-modifiedAt", data-field="modifiedAt", value="older")
+            span {{t $.L "filter-recency-older"}}
+        button.js-clear-all(type="button") {{t $.L "filter-clear"}}
         h3 {{t $.L "advanced-filter-label"}}
         input.js-field-advanced-filter(type="text", value="{{.AdvancedFilter}}")
         span {{t $.L "advanced-filter-description"}}

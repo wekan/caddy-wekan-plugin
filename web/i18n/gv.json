@@ -2239,5 +2239,10 @@
   "history-request-pending-redo": "Cha nel yn shirveishagh er hickyraghey yn aayannoo s'jerree ayd foast.",
   "history-request-hint": "Myr t'ou prowal reesht, ta'n aghin cheddin er ny choyrt reesht, myr shen cha nod eh yn nah chaghlaa y neu-yannoo.",
   "history-request-retry": "Prow reesht",
-  "history-request-forget": "Jarrood eh"
+  "history-request-forget": "Jarrood eh",
+  "filter-recency-any": "Ec traa erbee",
+  "filter-recency-day": "Ayns ny 24 oor jerrinagh",
+  "filter-recency-week": "Ayns ny 7 laghyn jerrinagh",
+  "filter-recency-month": "Ayns ny 30 laa jerrinagh",
+  "filter-recency-older": "Ny smoo na 30 laa er dy henney"
 }

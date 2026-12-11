@@ -2239,5 +2239,10 @@
   "history-request-pending-redo": "Server ei völ vahvištand sinun jäl'gmaišt toižen kerdan tegentad.",
   "history-request-hint": "Toižen kerdan opitand oigendab saman pakičendan, sikš se ei voi nikonz otta tagaze toišt vajehtust.",
   "history-request-retry": "Opita toižen kerdan",
-  "history-request-forget": "Unohta"
+  "history-request-forget": "Unohta",
+  "filter-recency-any": "Mitte aigal tahes",
+  "filter-recency-day": "Jäl'gmäižiden 24 časan aigan",
+  "filter-recency-week": "Jäl'gmäižiden 7 päivän aigan",
+  "filter-recency-month": "Jäl'gmäižiden 30 päivän aigan",
+  "filter-recency-older": "Enamb ku 30 päiväd tagaši"
 }

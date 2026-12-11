@@ -2239,5 +2239,10 @@
   "history-request-pending-redo": "Servern har ännu inte bekräftat din senaste gör om-åtgärd.",
   "history-request-hint": "Ett nytt försök upprepar samma begäran och kan därför aldrig ångra en andra ändring.",
   "history-request-retry": "Försök igen",
-  "history-request-forget": "Glöm begäran"
+  "history-request-forget": "Glöm begäran",
+  "filter-recency-any": "När som helst",
+  "filter-recency-day": "Under de senaste 24 timmarna",
+  "filter-recency-week": "Under de senaste 7 dagarna",
+  "filter-recency-month": "Under de senaste 30 dagarna",
+  "filter-recency-older": "För mer än 30 dagar sedan"
 }

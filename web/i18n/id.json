@@ -2239,5 +2239,10 @@
   "history-request-pending-redo": "Server belum mengonfirmasi tindakan ulangi terakhir Anda.",
   "history-request-hint": "Mencoba lagi mengulangi permintaan yang sama, sehingga tidak akan pernah mengurungkan perubahan kedua.",
   "history-request-retry": "Coba lagi",
-  "history-request-forget": "Lupakan permintaan"
+  "history-request-forget": "Lupakan permintaan",
+  "filter-recency-any": "Kapan saja",
+  "filter-recency-day": "Dalam 24 jam terakhir",
+  "filter-recency-week": "Dalam 7 hari terakhir",
+  "filter-recency-month": "Dalam 30 hari terakhir",
+  "filter-recency-older": "Lebih dari 30 hari yang lalu"
 }

@@ -2239,5 +2239,10 @@
   "history-request-pending-redo": "Dubarekirina te ya dawî hê ji aliyê serverê ve nehatiye piştrastkirin.",
   "history-request-hint": "Dîsa ceribandin heman daxwazê dubare dike, ji ber vê yekê nikare guhertineke duyemîn vegerîne.",
   "history-request-retry": "Dîsa biceribîne",
-  "history-request-forget": "Ji bîr bike"
+  "history-request-forget": "Ji bîr bike",
+  "filter-recency-any": "Her dem",
+  "filter-recency-day": "Di 24 saetên dawî de",
+  "filter-recency-week": "Di 7 rojên dawî de",
+  "filter-recency-month": "Di 30 rojên dawî de",
+  "filter-recency-older": "Zêdetirî 30 rojan berê"
 }

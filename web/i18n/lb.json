@@ -2239,5 +2239,10 @@
   "history-request-pending-redo": "Är lescht Widderhuelungsaktioun gouf nach net vum Server bestätegt.",
   "history-request-hint": "En neie Versuch widderhëlt déiselwecht Ufro a kann dofir ni eng zweet Ännerung réckgängeg maachen.",
   "history-request-retry": "Nach eng Kéier probéieren",
-  "history-request-forget": "Vergiessen"
+  "history-request-forget": "Vergiessen",
+  "filter-recency-any": "Zu all Zäit",
+  "filter-recency-day": "An de leschte 24 Stonnen",
+  "filter-recency-week": "An de leschte 7 Deeg",
+  "filter-recency-month": "An de leschten 30 Deeg",
+  "filter-recency-older": "Viru méi wéi 30 Deeg"
 }

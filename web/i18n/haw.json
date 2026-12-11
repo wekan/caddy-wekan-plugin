@@ -2239,5 +2239,10 @@
   "history-request-pending-redo": "ʻAʻole i hōʻoia ke kikowaena i kāu hana hou hope ʻana i kahi hoʻololi.",
   "history-request-hint": "Ke hoʻāʻo hou ʻoe, hoʻouna hou ʻia ka noi hoʻokahi, no laila ʻaʻole hiki ke wehe i kahi hoʻololi ʻelua.",
   "history-request-retry": "E hoʻāʻo hou",
-  "history-request-forget": "E poina i kēia"
+  "history-request-forget": "E poina i kēia",
+  "filter-recency-any": "I nā manawa a pau",
+  "filter-recency-day": "I loko o nā hola 24 i hala",
+  "filter-recency-week": "I loko o nā lā 7 i hala",
+  "filter-recency-month": "I loko o nā lā 30 i hala",
+  "filter-recency-older": "ʻOi aku ma mua o 30 lā i hala"
 }

@@ -2239,5 +2239,10 @@
   "history-request-pending-redo": "Serveris dar nepatvirtino paskutinio veiksmo pakartojimo.",
   "history-request-hint": "Bandant dar kartą kartojama ta pati užklausa, todėl ji niekada negali atšaukti antro pakeitimo.",
   "history-request-retry": "Bandyti dar kartą",
-  "history-request-forget": "Pamiršti"
+  "history-request-forget": "Pamiršti",
+  "filter-recency-any": "Bet kada",
+  "filter-recency-day": "Per paskutines 24 valandas",
+  "filter-recency-week": "Per paskutines 7 dienas",
+  "filter-recency-month": "Per paskutines 30 dienų",
+  "filter-recency-older": "Daugiau nei prieš 30 dienų"
 }

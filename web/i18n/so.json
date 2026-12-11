@@ -2239,5 +2239,10 @@
   "history-request-pending-redo": "Seerfarku weli ma xaqiijin dib-u-samayntaadii ugu dambaysay.",
   "history-request-hint": "Isku dayga mar kale wuxuu ku celinayaa isla codsigii, sidaas darteed marna kama noqon karo isbeddel labaad.",
   "history-request-retry": "Isku day mar kale",
-  "history-request-forget": "Iska ilow"
+  "history-request-forget": "Iska ilow",
+  "filter-recency-any": "Waqti kasta",
+  "filter-recency-day": "24-kii saacadood ee u dambeeyay",
+  "filter-recency-week": "7-dii maalmood ee u dambeeyay",
+  "filter-recency-month": "30-kii maalmood ee u dambeeyay",
+  "filter-recency-older": "In ka badan 30 maalmood ka hor"
 }

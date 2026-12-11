@@ -2239,5 +2239,10 @@
   "history-request-pending-redo": "Kuo teʻeki ke fakapapauʻi ʻe he sevá hoʻo toe fakahoko fakamuimui ha liliu.",
   "history-request-hint": "Kapau te ke toe feinga, ʻe toe ʻave ʻa e kole tatau pē, ko ia heʻikai lava ke fakataʻeʻaongaʻi ha liliu hono ua.",
   "history-request-retry": "Toe feinga",
-  "history-request-forget": "Fakangaloʻi ia"
+  "history-request-forget": "Fakangaloʻi ia",
+  "filter-recency-any": "Ha taimi pē",
+  "filter-recency-day": "ʻI loto ʻi he houa ʻe 24 kuo maliu atu",
+  "filter-recency-week": "ʻI loto ʻi he ʻaho ʻe 7 kuo maliu atu",
+  "filter-recency-month": "ʻI loto ʻi he ʻaho ʻe 30 kuo maliu atu",
+  "filter-recency-older": "Laka hake ʻi he ʻaho ʻe 30 kuo maliu atu"
 }

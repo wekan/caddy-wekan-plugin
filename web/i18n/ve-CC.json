@@ -2239,5 +2239,10 @@
   "history-request-pending-redo": "El server no ga ancora confermà el to ùltimo rifar.",
   "history-request-hint": "Provar de novo ripete ła stessa richiesta, par cui no se pol mai anular un secondo canbiamento.",
   "history-request-retry": "Prova de novo",
-  "history-request-forget": "Desmenteghete"
+  "history-request-forget": "Desmenteghete",
+  "filter-recency-any": "In qualsiasi momento",
+  "filter-recency-day": "Inte łe ultime 24 ore",
+  "filter-recency-week": "Inte i ultimi 7 dì",
+  "filter-recency-month": "Inte i ultimi 30 dì",
+  "filter-recency-older": "Pì de 30 dì fa"
 }

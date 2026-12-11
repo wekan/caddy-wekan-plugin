@@ -2239,5 +2239,10 @@
   "history-request-pending-redo": "Jou laaste herdoening is nog nie deur die bediener bevestig nie.",
   "history-request-hint": "Om weer te probeer herhaal dieselfde versoek, dus kan dit nooit 'n tweede verandering ongedaan maak nie.",
   "history-request-retry": "Probeer weer",
-  "history-request-forget": "Vergeet dit"
+  "history-request-forget": "Vergeet dit",
+  "filter-recency-any": "Enige tyd",
+  "filter-recency-day": "Binne die afgelope 24 uur",
+  "filter-recency-week": "Binne die afgelope 7 dae",
+  "filter-recency-month": "Binne die afgelope 30 dae",
+  "filter-recency-older": "Meer as 30 dae gelede"
 }

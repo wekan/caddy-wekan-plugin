@@ -2239,5 +2239,10 @@
   "history-request-pending-redo": "Сиэрбэр бүтэһик хатылаан оҥоруугун өссө бигэргэтэ илик.",
   "history-request-hint": "Хат тургуттаххына, ол биир ыйытыы хатылаан ыытыллар, онон иккис уларытыыны төннөрөр кыаҕа суох.",
   "history-request-retry": "Хат тургут",
-  "history-request-forget": "Умун"
+  "history-request-forget": "Умун",
+  "filter-recency-any": "Ханнык баҕарар кэм",
+  "filter-recency-day": "Ааспыт 24 чаас иһигэр",
+  "filter-recency-week": "Ааспыт 7 хонук иһигэр",
+  "filter-recency-month": "Ааспыт 30 хонук иһигэр",
+  "filter-recency-older": "30 хонуктан ордук ынараа өттүгэр"
 }

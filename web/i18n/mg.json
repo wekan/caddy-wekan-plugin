@@ -2239,5 +2239,10 @@
   "history-request-pending-redo": "Tsy mbola nohamarinin'ny mpizara ny famerenana farany nataonao.",
   "history-request-hint": "Mamerina ilay fangatahana ihany ny fanandramana indray, ka tsy afaka manafoana fanovana faharoa mihitsy.",
   "history-request-retry": "Andramo indray",
-  "history-request-forget": "Adinoy izany"
+  "history-request-forget": "Adinoy izany",
+  "filter-recency-any": "Na oviana na oviana",
+  "filter-recency-day": "Tao anatin'ny 24 ora farany",
+  "filter-recency-week": "Tao anatin'ny 7 andro farany",
+  "filter-recency-month": "Tao anatin'ny 30 andro farany",
+  "filter-recency-older": "Maherin'ny 30 andro lasa izay"
 }

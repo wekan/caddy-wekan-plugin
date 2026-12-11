@@ -2239,5 +2239,10 @@
   "history-request-pending-redo": "तुमचो निमाणो बदल परत लागू करपाची सर्वरान अजून खात्री केल्ली ना.",
   "history-request-hint": "परत यत्न केल्यार तीच विनंती परत धाडटात, देखून दुसरो बदल केन्नाच फाटीं घेतलो वचना.",
   "history-request-retry": "परत यत्न करचो",
-  "history-request-forget": "हें विसरचें"
+  "history-request-forget": "हें विसरचें",
+  "filter-recency-any": "खंयच्याय वेळार",
+  "filter-recency-day": "निमाण्या 24 वरांभितर",
+  "filter-recency-week": "निमाण्या 7 दिसांभितर",
+  "filter-recency-month": "निमाण्या 30 दिसांभितर",
+  "filter-recency-older": "30 दिसांपरस आदीं"
 }

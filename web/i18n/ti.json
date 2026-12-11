@@ -2239,5 +2239,10 @@
   "history-request-pending-redo": "ናይ መወዳእታ ደጊምካ ምግባርካ ገና ብሰርቨር ኣይተረጋገጸን።",
   "history-request-hint": "ደጊምካ ምፍታን ነቲ ተመሳሳሊ ሕቶ እዩ ዝደግም፣ ስለዚ ንኻልኣይ ለውጢ ናብ ድሕሪት ክመልስ ፈጺሙ ኣይክእልን።",
   "history-request-retry": "ደጊምካ ፈትን",
-  "history-request-forget": "ርስዓዮ"
+  "history-request-forget": "ርስዓዮ",
+  "filter-recency-any": "ኣብ ዝኾነ እዋን",
+  "filter-recency-day": "ኣብ ዝሓለፉ 24 ሰዓታት",
+  "filter-recency-week": "ኣብ ዝሓለፉ 7 መዓልታት",
+  "filter-recency-month": "ኣብ ዝሓለፉ 30 መዓልታት",
+  "filter-recency-older": "ቅድሚ ልዕሊ 30 መዓልታት"
 }

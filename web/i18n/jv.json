@@ -2239,5 +2239,10 @@
   "history-request-pending-redo": "Pambalen tumindak pungkasan sampeyan durung dipesthekake dening server.",
   "history-request-hint": "Nyoba maneh mbaleni panjaluk sing padha, mula ora bakal mbatalake owah-owahan kapindho.",
   "history-request-retry": "Coba maneh",
-  "history-request-forget": "Lalekake"
+  "history-request-forget": "Lalekake",
+  "filter-recency-any": "Kapan wae",
+  "filter-recency-day": "Sajrone 24 jam pungkasan",
+  "filter-recency-week": "Sajrone 7 dina pungkasan",
+  "filter-recency-month": "Sajrone 30 dina pungkasan",
+  "filter-recency-older": "Luwih saka 30 dina kepungkur"
 }

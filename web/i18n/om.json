@@ -2239,5 +2239,10 @@
   "history-request-pending-redo": "Irra deebiʼanii hojjechuun kee inni dhumaa hanga ammaatti sarvaraan hin mirkanoofne.",
   "history-request-hint": "Irra deebiʼanii yaaluun gaaffii isuma sana irra deebiʼa; kanaaf jijjiirama lammaffaa gonkumaa duubatti deebisuu hin dandaʼu.",
   "history-request-retry": "Irra deebiʼii yaali",
-  "history-request-forget": "Irraanfadhu"
+  "history-request-forget": "Irraanfadhu",
+  "filter-recency-any": "Yeroo kamiyyuu",
+  "filter-recency-day": "Sa'aatii 24 darban keessatti",
+  "filter-recency-week": "Guyyaa 7 darban keessatti",
+  "filter-recency-month": "Guyyaa 30 darban keessatti",
+  "filter-recency-older": "Guyyaa 30 ol dura"
 }

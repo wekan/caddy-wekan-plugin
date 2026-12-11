@@ -2239,5 +2239,10 @@
   "history-request-pending-redo": "Mohendahavusu neʼĩra omoneĩ nde jejapo jey paha.",
   "history-request-hint": "Reñehaʼã jeýramo, pe jerure peteĩnte oñemondo jey, upévare ndaikatúi arakaʼeve omboguevi ambue ñemoambue.",
   "history-request-retry": "Eñehaʼã jey",
-  "history-request-forget": "Eñembyesarái chugui"
+  "history-request-forget": "Eñembyesarái chugui",
+  "filter-recency-any": "Oimeraẽ aravo",
+  "filter-recency-day": "Ohasa va'ekue 24 aravo ryepýpe",
+  "filter-recency-week": "Ohasa va'ekue 7 ára ryepýpe",
+  "filter-recency-month": "Ohasa va'ekue 30 ára ryepýpe",
+  "filter-recency-older": "Ojapóma 30 ára rasave"
 }

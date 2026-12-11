@@ -2239,5 +2239,10 @@
   "history-request-pending-redo": "ការធ្វើឡើងវិញចុងក្រោយរបស់អ្នកមិនទាន់ត្រូវបានបញ្ជាក់ដោយម៉ាស៊ីនមេទេ។",
   "history-request-hint": "ការព្យាយាមម្តងទៀតធ្វើសំណើដដែលឡើងវិញ ដូច្នេះវាមិនអាចត្រឡប់ការផ្លាស់ប្តូរទីពីរទៅសភាពដើមបានទេ។",
   "history-request-retry": "ព្យាយាមម្តងទៀត",
-  "history-request-forget": "បំភ្លេចវា"
+  "history-request-forget": "បំភ្លេចវា",
+  "filter-recency-any": "ពេលណាក៏បាន",
+  "filter-recency-day": "ក្នុងរយៈពេល 24 ម៉ោងចុងក្រោយ",
+  "filter-recency-week": "ក្នុងរយៈពេល 7 ថ្ងៃចុងក្រោយ",
+  "filter-recency-month": "ក្នុងរយៈពេល 30 ថ្ងៃចុងក្រោយ",
+  "filter-recency-older": "លើសពី 30 ថ្ងៃមុន"
 }

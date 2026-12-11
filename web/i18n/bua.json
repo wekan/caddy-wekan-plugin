@@ -2239,5 +2239,10 @@
   "history-request-pending-redo": "Сервер танай һүүлшын хубилалта дахин хэһые үшөө баталаагүй.",
   "history-request-hint": "Дахин туршахада, тэрэл хүсэлтэ дахин эльгээгдэхэ, тиимэһээ хоёрдохи хубилалтые болюулха аргагүй.",
   "history-request-retry": "Дахин туршаха",
-  "history-request-forget": "Мартаха"
+  "history-request-forget": "Мартаха",
+  "filter-recency-any": "Ямаршье үедэ",
+  "filter-recency-day": "Һүүлшын 24 часай туршада",
+  "filter-recency-week": "Һүүлшын 7 үдэрэй туршада",
+  "filter-recency-month": "Һүүлшын 30 үдэрэй туршада",
+  "filter-recency-older": "30 үдэрһөө урда"
 }

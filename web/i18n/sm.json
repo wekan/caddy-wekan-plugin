@@ -2239,5 +2239,10 @@
   "history-request-pending-redo": "E leʻi faamaonia e le seva lau toe faia mulimuli o se suiga.",
   "history-request-hint": "O le toe taumafai e toe lafo ai le talosaga lava e tasi, o lea e lē mafai ai ona faaleaogāina se suiga lona lua.",
   "history-request-retry": "Toe taumafai",
-  "history-request-forget": "Faagalo"
+  "history-request-forget": "Faagalo",
+  "filter-recency-any": "Soo se taimi",
+  "filter-recency-day": "I totonu o itula e 24 ua mavae",
+  "filter-recency-week": "I totonu o aso e 7 ua mavae",
+  "filter-recency-month": "I totonu o aso e 30 ua mavae",
+  "filter-recency-older": "Sili atu i le 30 aso ua mavae"
 }

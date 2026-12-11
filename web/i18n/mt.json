@@ -2239,5 +2239,10 @@
   "history-request-pending-redo": "L-aħħar azzjoni tiegħek biex terġa’ tapplika bidla għadha ma ġietx ikkonfermata mis-servitur.",
   "history-request-hint": "Tentattiv ieħor jirrepeti l-istess talba, għalhekk qatt ma jista’ jreġġa’ lura bidla oħra.",
   "history-request-retry": "Erġa’ pprova",
-  "history-request-forget": "Insieha"
+  "history-request-forget": "Insieha",
+  "filter-recency-any": "Fi kwalunkwe ħin",
+  "filter-recency-day": "Fl-aħħar 24 siegħa",
+  "filter-recency-week": "Fl-aħħar 7 ijiem",
+  "filter-recency-month": "Fl-aħħar 30 jum",
+  "filter-recency-older": "Aktar minn 30 jum ilu"
 }

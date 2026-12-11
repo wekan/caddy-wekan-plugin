@@ -2239,5 +2239,10 @@
   "history-request-pending-redo": "Bálvá ii leat vel duođaštan du maŋimuš ođđasit dahkama.",
   "history-request-hint": "Go geahččalat ođđasit, seamma bivdda sáddejuvvo ođđasit, nu ahte dat ii sáhte goassege máhcahit nuppi rievdadusa.",
   "history-request-retry": "Geahččal ođđasit",
-  "history-request-forget": "Vajálduhte"
+  "history-request-forget": "Vajálduhte",
+  "filter-recency-any": "Vaikko goas",
+  "filter-recency-day": "Maŋimuš 24 diimmu siste",
+  "filter-recency-week": "Maŋimuš 7 beaivvi siste",
+  "filter-recency-month": "Maŋimuš 30 beaivvi siste",
+  "filter-recency-older": "Eanet go 30 beaivvi dás ovdal"
 }

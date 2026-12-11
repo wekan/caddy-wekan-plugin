@@ -2239,5 +2239,10 @@
   "history-request-pending-redo": "Iseva ayikakucinisekisi kuphindza wente lushintjo lwakho lwekugcina.",
   "history-request-hint": "Kwetama futsi kuphindza sicelo lesifanako, ngako angeke kuhlehlise lushintjo lwesibili.",
   "history-request-retry": "Yetama futsi",
-  "history-request-forget": "Kukhohlwe"
+  "history-request-forget": "Kukhohlwe",
+  "filter-recency-any": "Nobe kunini",
+  "filter-recency-day": "Emahoreni langu-24 lendlulile",
+  "filter-recency-week": "Emalangeni langu-7 lendlulile",
+  "filter-recency-month": "Emalangeni langu-30 lendlulile",
+  "filter-recency-older": "Sekuphele emalanga langetulu kwa-30"
 }

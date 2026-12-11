@@ -2239,5 +2239,10 @@
   "history-request-pending-redo": "Соңғы қайталау әрекетіңізді сервер әлі растаған жоқ.",
   "history-request-hint": "Қайталап көру сол сұрауды қайта жібереді, сондықтан екінші өзгерісті ешқашан кері қайтармайды.",
   "history-request-retry": "Қайталап көру",
-  "history-request-forget": "Ұмыту"
+  "history-request-forget": "Ұмыту",
+  "filter-recency-any": "Кез келген уақытта",
+  "filter-recency-day": "Соңғы 24 сағат ішінде",
+  "filter-recency-week": "Соңғы 7 күн ішінде",
+  "filter-recency-month": "Соңғы 30 күн ішінде",
+  "filter-recency-older": "30 күннен астам уақыт бұрын"
 }

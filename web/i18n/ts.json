@@ -2239,5 +2239,10 @@
   "history-request-pending-redo": "Seva a yi si tiyisisa ku tlhela u endla ku cinca ka wena ko hetelela.",
   "history-request-hint": "Ku ringeta nakambe ku phindha xikombelo lexi fanaka, kutani a swi nge pfuki swi tlherisele endzhaku ku cinca ka vumbirhi.",
   "history-request-retry": "Ringeta nakambe",
-  "history-request-forget": "Swi rivale"
+  "history-request-forget": "Swi rivale",
+  "filter-recency-any": "Nkarhi wihi na wihi",
+  "filter-recency-day": "Eka tiawara ta 24 leti hundzeke",
+  "filter-recency-week": "Eka masiku ya 7 lama hundzeke",
+  "filter-recency-month": "Eka masiku ya 30 lama hundzeke",
+  "filter-recency-older": "Ku hundze masiku yo tlula 30"
 }

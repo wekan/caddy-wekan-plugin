@@ -2239,5 +2239,10 @@
   "history-request-pending-redo": "伺服器尚未確認您上一次的重做操作。",
   "history-request-hint": "重試會重複同一個請求，因此絕不會復原第二項變更。",
   "history-request-retry": "重試",
-  "history-request-forget": "忘記此請求"
+  "history-request-forget": "忘記此請求",
+  "filter-recency-any": "不限時間",
+  "filter-recency-day": "過去 24 小時內",
+  "filter-recency-week": "過去 7 天內",
+  "filter-recency-month": "過去 30 天內",
+  "filter-recency-older": "超過 30 天前"
 }

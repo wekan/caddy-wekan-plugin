@@ -2239,5 +2239,10 @@
   "history-request-pending-redo": "Kuitazve kwako kwekupedzisira hakusati kwasimbiswa nesevha.",
   "history-request-hint": "Kuedzazve kunodzokorora chikumbiro chimwe chete, saka hakugoni kudzosa shanduko yechipiri.",
   "history-request-retry": "Edzazve",
-  "history-request-forget": "Kanganwa nezvazvo"
+  "history-request-forget": "Kanganwa nezvazvo",
+  "filter-recency-any": "Chero nguva",
+  "filter-recency-day": "Mumaawa 24 apfuura",
+  "filter-recency-week": "Mumazuva 7 apfuura",
+  "filter-recency-month": "Mumazuva 30 apfuura",
+  "filter-recency-older": "Kupfuura mazuva 30 apfuura"
 }

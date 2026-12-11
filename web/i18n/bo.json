@@ -2239,5 +2239,10 @@
   "history-request-pending-redo": "ཁྱེད་ཀྱི་ཆེས་མཐའ་མའི་བསྐྱར་བཟོ་དེ་ཞབས་ཞུ་ཆས་ཀྱིས་ད་དུང་ངེས་གཏན་བཟོས་མེད།",
   "history-request-hint": "བསྐྱར་དུ་ཚོད་ལྟ་བྱས་ན་རེ་ཞུ་དེ་རང་བསྐྱར་དུ་གཏོང་བ་ཡིན་པས། འགྱུར་བ་གཉིས་པ་ཞིག་ཕྱིར་འཐེན་བྱེད་མི་སྲིད།",
   "history-request-retry": "བསྐྱར་དུ་ཚོད་ལྟ་བྱེད།",
-  "history-request-forget": "དེ་བརྗེད་པར་བྱེད།"
+  "history-request-forget": "དེ་བརྗེད་པར་བྱེད།",
+  "filter-recency-any": "དུས་ནམ་ཡང་།",
+  "filter-recency-day": "འདས་པའི་ཆུ་ཚོད་ 24 ནང་།",
+  "filter-recency-week": "འདས་པའི་ཉིན་ 7 ནང་།",
+  "filter-recency-month": "འདས་པའི་ཉིན་ 30 ནང་།",
+  "filter-recency-older": "ཉིན་ 30 ལས་མང་བའི་སྔོན་དུ།"
 }

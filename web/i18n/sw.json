@@ -2239,5 +2239,10 @@
   "history-request-pending-redo": "Urudiaji wako wa mwisho bado haujathibitishwa na seva.",
   "history-request-hint": "Kujaribu tena hurudia ombi lilelile, kwa hiyo hakuwezi kutengua badiliko la pili.",
   "history-request-retry": "Jaribu tena",
-  "history-request-forget": "Lisahau"
+  "history-request-forget": "Lisahau",
+  "filter-recency-any": "Wakati wowote",
+  "filter-recency-day": "Ndani ya saa 24 zilizopita",
+  "filter-recency-week": "Ndani ya siku 7 zilizopita",
+  "filter-recency-month": "Ndani ya siku 30 zilizopita",
+  "filter-recency-older": "Zaidi ya siku 30 zilizopita"
 }

@@ -2239,5 +2239,10 @@
   "history-request-pending-redo": "Vosta ultima repetiziun ne é mo nia unida cunfermeda dal server.",
   "history-request-hint": "Proé danüef repët la medema domanda, y per chël ne pò nia anulé na segunda mudaziun.",
   "history-request-retry": "Proé danüef",
-  "history-request-forget": "Desmentié"
+  "history-request-forget": "Desmentié",
+  "filter-recency-any": "Te uni mumënt",
+  "filter-recency-day": "Tla ultimes 24 ëures",
+  "filter-recency-week": "Ti ultimi 7 dis",
+  "filter-recency-month": "Ti ultimi 30 dis",
+  "filter-recency-older": "Plu de 30 dis dant"
 }

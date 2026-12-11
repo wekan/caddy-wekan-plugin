@@ -2239,5 +2239,10 @@
   "history-request-pending-redo": "U vostru ultimu rifacimentu ùn hè ancu statu cunfirmatu da u servitore.",
   "history-request-hint": "Pruvà torna ripete a listessa dumanda, dunque ùn pò mai annullà un secondu cambiamentu.",
   "history-request-retry": "Pruvà torna",
-  "history-request-forget": "Scurdà lu"
+  "history-request-forget": "Scurdà lu",
+  "filter-recency-any": "À ogni mumentu",
+  "filter-recency-day": "In l'ultime 24 ore",
+  "filter-recency-week": "In l'ultimi 7 ghjorni",
+  "filter-recency-month": "In l'ultimi 30 ghjorni",
+  "filter-recency-older": "Più di 30 ghjorni fà"
 }

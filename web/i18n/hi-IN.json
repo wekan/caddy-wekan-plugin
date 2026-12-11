@@ -2239,5 +2239,10 @@
   "history-request-pending-redo": "सर्वर ने अभी आपके अंतिम फिर से करने की पुष्टि नहीं की है।",
   "history-request-hint": "फिर प्रयास करने पर वही अनुरोध दोहराया जाता है, इसलिए यह कभी दूसरे बदलाव को वापस नहीं ले सकता।",
   "history-request-retry": "फिर प्रयास करें",
-  "history-request-forget": "भूल जाएँ"
+  "history-request-forget": "भूल जाएँ",
+  "filter-recency-any": "किसी भी समय",
+  "filter-recency-day": "पिछले 24 घंटों में",
+  "filter-recency-week": "पिछले 7 दिनों में",
+  "filter-recency-month": "पिछले 30 दिनों में",
+  "filter-recency-older": "30 दिन से अधिक पहले"
 }

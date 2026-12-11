@@ -2239,5 +2239,10 @@
   "history-request-pending-redo": "เซิร์ฟเวอร์ยังไม่ได้ยืนยันการทำซ้ำครั้งล่าสุดของคุณ",
   "history-request-hint": "การลองอีกครั้งจะส่งคำขอเดิมซ้ำ จึงไม่สามารถย้อนกลับการเปลี่ยนแปลงที่สองได้",
   "history-request-retry": "ลองอีกครั้ง",
-  "history-request-forget": "ลืมคำขอนี้"
+  "history-request-forget": "ลืมคำขอนี้",
+  "filter-recency-any": "เวลาใดก็ได้",
+  "filter-recency-day": "ภายใน 24 ชั่วโมงที่ผ่านมา",
+  "filter-recency-week": "ภายใน 7 วันที่ผ่านมา",
+  "filter-recency-month": "ภายใน 30 วันที่ผ่านมา",
+  "filter-recency-older": "นานกว่า 30 วันที่แล้ว"
 }

@@ -2239,5 +2239,10 @@
   "history-request-pending-redo": "Ribërja jote e fundit nuk është konfirmuar ende nga serveri.",
   "history-request-hint": "Riprovimi përsërit të njëjtën kërkesë, prandaj nuk mund të zhbëjë kurrë një ndryshim të dytë.",
   "history-request-retry": "Provo sërish",
-  "history-request-forget": "Harroje"
+  "history-request-forget": "Harroje",
+  "filter-recency-any": "Në çdo kohë",
+  "filter-recency-day": "Brenda 24 orëve të fundit",
+  "filter-recency-week": "Brenda 7 ditëve të fundit",
+  "filter-recency-month": "Brenda 30 ditëve të fundit",
+  "filter-recency-older": "Më shumë se 30 ditë më parë"
 }

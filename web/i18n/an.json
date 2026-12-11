@@ -2239,5 +2239,10 @@
   "history-request-pending-redo": "O servidor encara no ha confirmau a tuya zaguera acción de refer.",
   "history-request-hint": "Tornar a intentar repite a mesma petición, asinas que nunca no puede desfer un segundo cambio.",
   "history-request-retry": "Tornar a intentar",
-  "history-request-forget": "Xuplidar-lo"
+  "history-request-forget": "Xuplidar-lo",
+  "filter-recency-any": "En cualsiquier momento",
+  "filter-recency-day": "En as zagueras 24 horas",
+  "filter-recency-week": "En os zagueros 7 días",
+  "filter-recency-month": "En os zagueros 30 días",
+  "filter-recency-older": "Fa más de 30 días"
 }

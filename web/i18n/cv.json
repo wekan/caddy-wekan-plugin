@@ -2239,5 +2239,10 @@
   "history-request-pending-redo": "Сервер сирӗн юлашки улшӑнӑва каллех туса панине ҫирӗплетмен-ха.",
   "history-request-hint": "Каллех тӑвас тесе пӑхни ҫав ыйтунах тепӗр хут ярать, ҫавӑнпа иккӗмӗш улшӑнӑва пӑрахӑҫлаймасть.",
   "history-request-retry": "Каллех туса пӑхас",
-  "history-request-forget": "Манас"
+  "history-request-forget": "Манас",
+  "filter-recency-any": "Хӑҫан та пулин",
+  "filter-recency-day": "Юлашки 24 сехет хушшинче",
+  "filter-recency-week": "Юлашки 7 кун хушшинче",
+  "filter-recency-month": "Юлашки 30 кун хушшинче",
+  "filter-recency-older": "30 кун ытла каялла"
 }

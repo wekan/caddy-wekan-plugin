@@ -2239,5 +2239,10 @@
   "history-request-pending-redo": "Tes ultim repeter n’è anc betg vegnì confermà dal server.",
   "history-request-hint": "Empruvar da nov repeta la medema dumonda e na po perquai mai far enavos ina segunda midada.",
   "history-request-retry": "Empruvar da nov",
-  "history-request-forget": "Emblidar quai"
+  "history-request-forget": "Emblidar quai",
+  "filter-recency-any": "Da tut temp",
+  "filter-recency-day": "Entaifer las ultimas 24 uras",
+  "filter-recency-week": "Entaifer ils ultims 7 dis",
+  "filter-recency-month": "Entaifer ils ultims 30 dis",
+  "filter-recency-older": "Avant dapli che 30 dis"
 }

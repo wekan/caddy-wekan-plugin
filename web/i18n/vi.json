@@ -2239,5 +2239,10 @@
   "history-request-pending-redo": "Máy chủ chưa xác nhận lần làm lại gần nhất của bạn.",
   "history-request-hint": "Thử lại sẽ lặp lại cùng yêu cầu, nên không thể hoàn tác thêm một thay đổi thứ hai.",
   "history-request-retry": "Thử lại",
-  "history-request-forget": "Bỏ qua"
+  "history-request-forget": "Bỏ qua",
+  "filter-recency-any": "Bất kỳ lúc nào",
+  "filter-recency-day": "Trong 24 giờ qua",
+  "filter-recency-week": "Trong 7 ngày qua",
+  "filter-recency-month": "Trong 30 ngày qua",
+  "filter-recency-older": "Hơn 30 ngày trước"
 }

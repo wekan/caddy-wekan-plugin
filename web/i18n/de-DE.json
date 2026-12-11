@@ -2224,5 +2224,10 @@
   "history-request-pending-redo": "Der Server hat dein letztes Wiederherstellen noch nicht bestätigt.",
   "history-request-hint": "Ein erneuter Versuch wiederholt dieselbe Anfrage und kann daher niemals eine zweite Änderung rückgängig machen.",
   "history-request-retry": "Erneut versuchen",
-  "history-request-forget": "Anfrage vergessen"
+  "history-request-forget": "Anfrage vergessen",
+  "filter-recency-any": "Jederzeit",
+  "filter-recency-day": "Innerhalb der letzten 24 Stunden",
+  "filter-recency-week": "Innerhalb der letzten 7 Tage",
+  "filter-recency-month": "Innerhalb der letzten 30 Tage",
+  "filter-recency-older": "Vor mehr als 30 Tagen"
 }

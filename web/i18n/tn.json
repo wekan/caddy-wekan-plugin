@@ -2239,5 +2239,10 @@
   "history-request-pending-redo": "Seva ga e ise e tlhomamise go dira phetogo ya gago ya bofelo gape.",
   "history-request-hint": "Go leka gape go boeletsa kopo e e tshwanang, ka jalo go ka se dirolole phetogo ya bobedi.",
   "history-request-retry": "Leka gape",
-  "history-request-forget": "E lebale"
+  "history-request-forget": "E lebale",
+  "filter-recency-any": "Nako nngwe le nngwe",
+  "filter-recency-day": "Mo diureng tse 24 tse di fetileng",
+  "filter-recency-week": "Mo malatsing a 7 a a fetileng",
+  "filter-recency-month": "Mo malatsing a 30 a a fetileng",
+  "filter-recency-older": "Malatsi a a fetang 30 a a fetileng"
 }

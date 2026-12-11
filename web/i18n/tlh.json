@@ -2242,5 +2242,10 @@
   "history-request-pending-redo": "ta'lIj Qav Data'qa'pu' 'e' wej 'ol De'wI' toy'bogh.",
   "history-request-hint": "bInIDqa'chugh, tlhobmeH QIn rap ngeHqa'lu'; vaj not choH cha'DIch qIllaH.",
   "history-request-retry": "yInIDqa'",
-  "history-request-forget": "yIlIj"
+  "history-request-forget": "yIlIj",
+  "filter-recency-any": "Hoch poH",
+  "filter-recency-day": "qaStaHvIS 24 rep rInpu'bogh",
+  "filter-recency-week": "qaStaHvIS 7 jaj rInpu'bogh",
+  "filter-recency-month": "qaStaHvIS 30 jaj rInpu'bogh",
+  "filter-recency-older": "30 jaj ret poH nungbogh poH"
 }

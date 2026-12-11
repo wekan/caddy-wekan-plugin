@@ -2219,5 +2219,10 @@
   "history-request-pending-redo": "ଆପଣଙ୍କ ଶେଷ ପରିବର୍ତ୍ତନ ପୁଣି କରିବାକୁ ସର୍ଭର ଏପର୍ଯ୍ୟନ୍ତ ନିଶ୍ଚିତ କରିନାହିଁ।",
   "history-request-hint": "ପୁଣି ଚେଷ୍ଟା କଲେ ସେହି ଅନୁରୋଧ ପୁନରାବୃତ୍ତି ହୁଏ, ତେଣୁ ଏହା କେବେ ମଧ୍ୟ ଦ୍ୱିତୀୟ ପରିବର୍ତ୍ତନକୁ ପୂର୍ବବତ୍ କରିପାରିବ ନାହିଁ।",
   "history-request-retry": "ପୁଣି ଚେଷ୍ଟା କରନ୍ତୁ",
-  "history-request-forget": "ଏହାକୁ ଭୁଲିଯାଆନ୍ତୁ"
+  "history-request-forget": "ଏହାକୁ ଭୁଲିଯାଆନ୍ତୁ",
+  "filter-recency-any": "ଯେକୌଣସି ସମୟ",
+  "filter-recency-day": "ଗତ 24 ଘଣ୍ଟା ମଧ୍ୟରେ",
+  "filter-recency-week": "ଗତ 7 ଦିନ ମଧ୍ୟରେ",
+  "filter-recency-month": "ଗତ 30 ଦିନ ମଧ୍ୟରେ",
+  "filter-recency-older": "30 ଦିନରୁ ଅଧିକ ପୂର୍ବରୁ"
 }

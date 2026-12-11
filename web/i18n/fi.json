@@ -2239,5 +2239,10 @@
   "history-request-pending-redo": "Palvelin ei ole vielä vahvistanut viimeisintä uudelleentekoasi.",
   "history-request-hint": "Uusi yritys toistaa saman pyynnön, joten se ei voi kumota toista muutosta.",
   "history-request-retry": "Yritä uudelleen",
-  "history-request-forget": "Unohda pyyntö"
+  "history-request-forget": "Unohda pyyntö",
+  "filter-recency-any": "Milloin tahansa",
+  "filter-recency-day": "Viimeisten 24 tunnin aikana",
+  "filter-recency-week": "Viimeisten 7 päivän aikana",
+  "filter-recency-month": "Viimeisten 30 päivän aikana",
+  "filter-recency-older": "Yli 30 päivää sitten"
 }

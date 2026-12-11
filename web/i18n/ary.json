@@ -2239,5 +2239,10 @@
   "history-request-pending-redo": "السيرڤور مازال ما أكّدش آخر إعادة درتيها.",
   "history-request-hint": "إلا عاودتي المحاولة، كيتعاود نفس الطلب، وهاكا ما يمكنش يتلغى تغيير ثاني.",
   "history-request-retry": "عاود حاول",
-  "history-request-forget": "نساه"
+  "history-request-forget": "نساه",
+  "filter-recency-any": "أي وقت",
+  "filter-recency-day": "فآخر 24 ساعة",
+  "filter-recency-week": "فآخر 7 أيام",
+  "filter-recency-month": "فآخر 30 يوم",
+  "filter-recency-older": "من كثر من 30 يوم"
 }

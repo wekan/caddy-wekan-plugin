@@ -2239,5 +2239,10 @@
   "history-request-pending-redo": "ᑭᖑᓪᓕᖅᐹᒥᒃ ᐱᓕᕆᒃᑲᓐᓂᓚᐅᕐᓃᑦ ᓱᓕ ᐊᐅᓚᑦᓯᕕᖕᒧᑦ ᓇᓗᓇᐃᖅᑕᐅᓯᒪᙱᓚᖅ.",
   "history-request-hint": "ᐆᒃᑐᒃᑲᓐᓂᕈᕕᑦ, ᑖᓐᓇᑐᐊᖅ ᑐᒃᓯᕋᐅᑎ ᐊᐅᓪᓚᖅᑎᑕᐅᒃᑲᓐᓂᖅᐳᖅ, ᑕᐃᒪᐃᒻᒪᑦ ᐊᐃᑉᐹ ᐊᓯᔾᔨᖅᑕᐅᓂᖅ ᐅᑎᖅᑎᑕᐅᔪᓐᓇᙱᓚᖅ.",
   "history-request-retry": "ᐆᒃᑐᒃᑲᓐᓂᕆᑦ",
-  "history-request-forget": "ᐳᐃᒍᕈᒃ"
+  "history-request-forget": "ᐳᐃᒍᕈᒃ",
+  "filter-recency-any": "ᖃᖓᒃᑯᑐᐃᓐᓇᖅ",
+  "filter-recency-day": "ᐃᑲᕐᕋᓂ 24-ᓂ ᐊᓂᒍᖅᑐᓂ",
+  "filter-recency-week": "ᐅᓪᓗᓂ 7-ᓂ ᐊᓂᒍᖅᑐᓂ",
+  "filter-recency-month": "ᐅᓪᓗᓂ 30-ᓂ ᐊᓂᒍᖅᑐᓂ",
+  "filter-recency-older": "ᐅᓪᓗᑦ 30 ᐅᖓᑖᓂ ᐊᓂᒍᖅᓯᒪᓕᖅᑐᑦ"
 }

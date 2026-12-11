@@ -2239,5 +2239,10 @@
   "history-request-pending-redo": "रउआ पिछिला बदलाव फेर से लागू कइले रहीं, ओकर पुष्टि सर्वर अभी ले नइखे कइले।",
   "history-request-hint": "फेर से कोसिस कइला पर उहे अनुरोध दोहरावल जाला, एहसे कवनो दोसर बदलाव वापस ना लिहल जा सके।",
   "history-request-retry": "फेर से कोसिस करीं",
-  "history-request-forget": "एकरा के भुला दीं"
+  "history-request-forget": "एकरा के भुला दीं",
+  "filter-recency-any": "कबो भी",
+  "filter-recency-day": "पिछला 24 घंटा के भीतर",
+  "filter-recency-week": "पिछला 7 दिन के भीतर",
+  "filter-recency-month": "पिछला 30 दिन के भीतर",
+  "filter-recency-older": "30 दिन से अधिका पहिले"
 }

@@ -2239,5 +2239,10 @@
   "history-request-pending-redo": "Ambætarin hevur ikki enn váttað tína seinastu endurgerð.",
   "history-request-hint": "Ein nýggj roynd endurtekur somu umbøn og kann tí ongantíð taka eina aðra broyting aftur.",
   "history-request-retry": "Royn aftur",
-  "history-request-forget": "Gloym tað"
+  "history-request-forget": "Gloym tað",
+  "filter-recency-any": "Nær sum helst",
+  "filter-recency-day": "Seinastu 24 tímarnar",
+  "filter-recency-week": "Seinastu 7 dagarnar",
+  "filter-recency-month": "Seinastu 30 dagarnar",
+  "filter-recency-older": "Fyri meira enn 30 døgum síðani"
 }

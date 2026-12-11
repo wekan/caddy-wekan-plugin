@@ -2239,5 +2239,10 @@
   "history-request-pending-redo": "Sèvè a poko konfime dènye aksyon ou te refè a.",
   "history-request-hint": "Reeseye repete menm demann lan, kidonk li pa janm ka anile yon dezyèm chanjman.",
   "history-request-retry": "Eseye ankò",
-  "history-request-forget": "Bliye li"
+  "history-request-forget": "Bliye li",
+  "filter-recency-any": "Nenpòt lè",
+  "filter-recency-day": "Nan dènye 24 èdtan yo",
+  "filter-recency-week": "Nan dènye 7 jou yo",
+  "filter-recency-month": "Nan dènye 30 jou yo",
+  "filter-recency-older": "Sa fè plis pase 30 jou"
 }

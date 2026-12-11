@@ -2239,5 +2239,10 @@
   "history-request-pending-redo": "השרת עדיין לא אישר את הביצוע החוזר האחרון שלך.",
   "history-request-hint": "ניסיון נוסף חוזר על אותה בקשה, ולכן לעולם אינו יכול לבטל שינוי נוסף.",
   "history-request-retry": "ניסיון נוסף",
-  "history-request-forget": "שכח מזה"
+  "history-request-forget": "שכח מזה",
+  "filter-recency-any": "בכל זמן",
+  "filter-recency-day": "ב־24 השעות האחרונות",
+  "filter-recency-week": "ב־7 הימים האחרונים",
+  "filter-recency-month": "ב־30 הימים האחרונים",
+  "filter-recency-older": "לפני יותר מ־30 יום"
 }

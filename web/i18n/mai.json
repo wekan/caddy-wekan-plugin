@@ -2239,5 +2239,10 @@
   "history-request-pending-redo": "अहाँक पछिला परिवर्तन फेर लागू करबाक अनुरोधक पुष्टि सर्वर एखन धरि नहि कएलक अछि।",
   "history-request-hint": "फेर प्रयास केलासँ ओही अनुरोध केँ दोहराओल जाइत अछि, तेँ दोसर परिवर्तन कहियो वापस नहि लेल जा सकैत अछि।",
   "history-request-retry": "फेर प्रयास करू",
-  "history-request-forget": "एकरा बिसरू"
+  "history-request-forget": "एकरा बिसरू",
+  "filter-recency-any": "कोनो समय",
+  "filter-recency-day": "पछिला 24 घंटाक भीतर",
+  "filter-recency-week": "पछिला 7 दिनक भीतर",
+  "filter-recency-month": "पछिला 30 दिनक भीतर",
+  "filter-recency-older": "30 दिन सँ बेसी पहिने"
 }

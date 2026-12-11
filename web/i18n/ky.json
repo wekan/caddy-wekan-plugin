@@ -2239,5 +2239,10 @@
   "history-request-pending-redo": "Акыркы кайталооңуз сервер тарабынан ырастала элек.",
   "history-request-hint": "Кайра аракет кылуу ошол эле суроону кайталайт, ошондуктан экинчи өзгөрүүнү эч качан артка кайтарбайт.",
   "history-request-retry": "Кайра аракет кылуу",
-  "history-request-forget": "Унутуу"
+  "history-request-forget": "Унутуу",
+  "filter-recency-any": "Каалаган убакта",
+  "filter-recency-day": "Акыркы 24 саат ичинде",
+  "filter-recency-week": "Акыркы 7 күн ичинде",
+  "filter-recency-month": "Акыркы 30 күн ичинде",
+  "filter-recency-older": "30 күндөн ашык убакыт мурун"
 }

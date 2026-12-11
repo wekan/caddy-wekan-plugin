@@ -2239,5 +2239,10 @@
   "history-request-pending-redo": "Oxirgi qayta bajarish amalingiz server tomonidan hali tasdiqlanmagan.",
   "history-request-hint": "Qayta urinish oʻsha soʻrovni takrorlaydi, shuning uchun u hech qachon ikkinchi oʻzgarishni bekor qilmaydi.",
   "history-request-retry": "Qayta urinish",
-  "history-request-forget": "Unutish"
+  "history-request-forget": "Unutish",
+  "filter-recency-any": "Istalgan vaqt",
+  "filter-recency-day": "Oxirgi 24 soat ichida",
+  "filter-recency-week": "Oxirgi 7 kun ichida",
+  "filter-recency-month": "Oxirgi 30 kun ichida",
+  "filter-recency-older": "30 kundan oldin"
 }

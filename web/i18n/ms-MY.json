@@ -2239,5 +2239,10 @@
   "history-request-pending-redo": "Tindakan buat semula terakhir anda belum disahkan oleh pelayan.",
   "history-request-hint": "Mencuba lagi mengulangi permintaan yang sama, jadi ia tidak sekali-kali boleh membuat asal perubahan kedua.",
   "history-request-retry": "Cuba lagi",
-  "history-request-forget": "Lupakan"
+  "history-request-forget": "Lupakan",
+  "filter-recency-any": "Bila-bila masa",
+  "filter-recency-day": "Dalam 24 jam terakhir",
+  "filter-recency-week": "Dalam 7 hari terakhir",
+  "filter-recency-month": "Dalam 30 hari terakhir",
+  "filter-recency-older": "Lebih daripada 30 hari lalu"
 }

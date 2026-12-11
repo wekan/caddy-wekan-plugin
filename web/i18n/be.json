@@ -2239,5 +2239,10 @@
   "history-request-pending-redo": "Сервер яшчэ не пацвердзіў апошняе паўтарэнне дзеяння.",
   "history-request-hint": "Паўторная спроба паўтарае той жа запыт, таму яна ніколі не можа адмяніць другую змену.",
   "history-request-retry": "Паўтарыць спробу",
-  "history-request-forget": "Забыць"
+  "history-request-forget": "Забыць",
+  "filter-recency-any": "У любы час",
+  "filter-recency-day": "За апошнія 24 гадзіны",
+  "filter-recency-week": "За апошнія 7 дзён",
+  "filter-recency-month": "За апошнія 30 дзён",
+  "filter-recency-older": "Больш за 30 дзён таму"
 }

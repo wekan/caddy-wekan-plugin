@@ -2239,5 +2239,10 @@
   "history-request-pending-redo": "ለሰርቨር ለአክር ምውዳድካ ካልእ ወቅት እስከ አዜ ኢአረገጸ።",
   "history-request-hint": "ካልእ ወቅት ምጅራብ ለአምሳል ሱአል ልደግም፣ ስለ እሊ ካልኣይ ተቅዪር እግል ለምልስ አበደን ኢቀድር።",
   "history-request-retry": "ካልእ ወቅት ጀርብ",
-  "history-request-forget": "ርሳዕ"
+  "history-request-forget": "ርሳዕ",
+  "filter-recency-any": "አዪ ወቅት",
+  "filter-recency-day": "እት ለሐልፈው 24 ሰዓታት",
+  "filter-recency-week": "እት ለሐልፈው 7 አምዕል",
+  "filter-recency-month": "እት ለሐልፈው 30 አምዕል",
+  "filter-recency-older": "ምን 30 አምዕል ለበዝሕ ቀደም"
 }

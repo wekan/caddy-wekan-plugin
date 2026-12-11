@@ -2239,5 +2239,10 @@
   "history-request-pending-redo": "Þjónninn hefur ekki enn staðfest síðustu endurtekningu þína.",
   "history-request-hint": "Endurtekin tilraun endurtekur sömu beiðni og getur því aldrei afturkallað aðra breytingu.",
   "history-request-retry": "Reyna aftur",
-  "history-request-forget": "Gleyma"
+  "history-request-forget": "Gleyma",
+  "filter-recency-any": "Hvenær sem er",
+  "filter-recency-day": "Á síðustu 24 klukkustundum",
+  "filter-recency-week": "Á síðustu 7 dögum",
+  "filter-recency-month": "Á síðustu 30 dögum",
+  "filter-recency-older": "Fyrir meira en 30 dögum"
 }

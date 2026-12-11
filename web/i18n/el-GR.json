@@ -2239,5 +2239,10 @@
   "history-request-pending-redo": "Η τελευταία επανάληψή σας δεν έχει επιβεβαιωθεί ακόμη από τον διακομιστή.",
   "history-request-hint": "Μια νέα προσπάθεια επαναλαμβάνει το ίδιο αίτημα, οπότε δεν μπορεί ποτέ να αναιρέσει δεύτερη αλλαγή.",
   "history-request-retry": "Δοκιμή ξανά",
-  "history-request-forget": "Παράβλεψη"
+  "history-request-forget": "Παράβλεψη",
+  "filter-recency-any": "Οποιαδήποτε στιγμή",
+  "filter-recency-day": "Τις τελευταίες 24 ώρες",
+  "filter-recency-week": "Τις τελευταίες 7 ημέρες",
+  "filter-recency-month": "Τις τελευταίες 30 ημέρες",
+  "filter-recency-older": "Πριν από περισσότερες από 30 ημέρες"
 }

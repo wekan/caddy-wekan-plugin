@@ -2239,5 +2239,10 @@
   "history-request-pending-redo": "Soňky gaýtadan ýerine ýetirmegiňiz serwer tarapyndan entek tassyklanmady.",
   "history-request-hint": "Gaýtadan synanyşmak şol bir haýyşy gaýtalaýar, şonuň üçin ol ikinji üýtgeşmäni hiç wagt yza gaýtaryp bilmez.",
   "history-request-retry": "Gaýtadan synanyş",
-  "history-request-forget": "Ýatdan çykar"
+  "history-request-forget": "Ýatdan çykar",
+  "filter-recency-any": "Islendik wagt",
+  "filter-recency-day": "Soňky 24 sagadyň dowamynda",
+  "filter-recency-week": "Soňky 7 günüň dowamynda",
+  "filter-recency-month": "Soňky 30 günüň dowamynda",
+  "filter-recency-older": "30 günden köp wagt öň"
 }

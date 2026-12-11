@@ -2239,5 +2239,10 @@
   "history-request-pending-redo": "Lu tò ùrtimu rifacimentu nun fu ancora cunfirmatu di lu sirvituri.",
   "history-request-hint": "Pruvari arrè ripeti la stissa richiesta, perciò nun pò mai annullari un secunnu canciamentu.",
   "history-request-retry": "Prova arrè",
-  "history-request-forget": "Scòrdalu"
+  "history-request-forget": "Scòrdalu",
+  "filter-recency-any": "A qual è gghiè mumentu",
+  "filter-recency-day": "Nta l'ùrtimi 24 uri",
+  "filter-recency-week": "Nta l'ùrtimi 7 jorna",
+  "filter-recency-month": "Nta l'ùrtimi 30 jorna",
+  "filter-recency-older": "Cchiù di 30 jorna fa"
 }

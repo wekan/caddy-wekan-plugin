@@ -2239,5 +2239,10 @@
   "history-request-pending-redo": "Ll'ùrdema ripetizzione toja nun è ancora cunfermata dô server.",
   "history-request-hint": "Ripruvà ripete 'a stessa richiesta, accussì nun pò maje annullà nu secunno cagnamento.",
   "history-request-retry": "Ripruova",
-  "history-request-forget": "Scuordate"
+  "history-request-forget": "Scuordate",
+  "filter-recency-any": "A qualunque mumento",
+  "filter-recency-day": "Dint'ê ùrdeme 24 ore",
+  "filter-recency-week": "Dint'ê ùrdeme 7 juorne",
+  "filter-recency-month": "Dint'ê ùrdeme 30 juorne",
+  "filter-recency-older": "Cchiù 'e 30 juorne fa"
 }

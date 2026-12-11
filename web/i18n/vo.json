@@ -2239,5 +2239,10 @@
   "history-request-pending-redo": "Dünan no nog efümükon dönudunami lätik ola.",
   "history-request-hint": "Steifülam dönu dönuon begi ot, klu no kanon sädunön votükami telid.",
   "history-request-retry": "Steifülolöd dönu",
-  "history-request-forget": "Glömolöd osi"
+  "history-request-forget": "Glömolöd osi",
+  "filter-recency-any": "Üp alik",
+  "filter-recency-day": "Du düps 24 pasetik",
+  "filter-recency-week": "Du dels 7 pasetik",
+  "filter-recency-month": "Du dels 30 pasetik",
+  "filter-recency-older": "Bü plu ka dels 30"
 }

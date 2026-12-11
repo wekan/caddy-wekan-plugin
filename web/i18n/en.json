@@ -2247,5 +2247,10 @@
   "history-request-pending-redo": "Your last redo has not been confirmed by the server yet.",
   "history-request-hint": "Trying again repeats the same request, so it can never take back a second change.",
   "history-request-retry": "Try again",
-  "history-request-forget": "Forget it"
+  "history-request-forget": "Forget it",
+  "filter-recency-any": "Any time",
+  "filter-recency-day": "Within the last 24 hours",
+  "filter-recency-week": "Within the last 7 days",
+  "filter-recency-month": "Within the last 30 days",
+  "filter-recency-older": "More than 30 days ago"
 }

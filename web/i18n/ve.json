@@ -2239,5 +2239,10 @@
   "history-request-pending-redo": "Seva a i athu u khwaṱhisedza u dovha na ita tshanduko yaṋu ya u fhedzisela.",
   "history-request-hint": "U lingedza hafhu zwi dovholola khumbelo yeneyo, ngauralo zwi nga si vhuye zwa humisela murahu tshanduko ya vhuvhili.",
   "history-request-retry": "Lingedzani hafhu",
-  "history-request-forget": "Zwi hangweni"
+  "history-request-forget": "Zwi hangweni",
+  "filter-recency-any": "Tshifhinga tshiṅwe na tshiṅwe",
+  "filter-recency-day": "Kha awara dza 24 dzo fhiraho",
+  "filter-recency-week": "Kha maḓuvha a 7 o fhiraho",
+  "filter-recency-month": "Kha maḓuvha a 30 o fhiraho",
+  "filter-recency-older": "Maḓuvha a fhiraho 30 o no fhela"
 }

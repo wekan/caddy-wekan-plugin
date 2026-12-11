@@ -2239,5 +2239,10 @@
   "history-request-pending-redo": "Ձեր վերջին կրկնակի կատարումը սերվերը դեռ չի հաստատել։",
   "history-request-hint": "Կրկին փորձելը կրկնում է նույն հարցումը, ուստի այն երբեք չի կարող հետարկել երկրորդ փոփոխությունը։",
   "history-request-retry": "Կրկին փորձել",
-  "history-request-forget": "Մոռանալ"
+  "history-request-forget": "Մոռանալ",
+  "filter-recency-any": "Ցանկացած ժամանակ",
+  "filter-recency-day": "Վերջին 24 ժամվա ընթացքում",
+  "filter-recency-week": "Վերջին 7 օրվա ընթացքում",
+  "filter-recency-month": "Վերջին 30 օրվա ընթացքում",
+  "filter-recency-older": "Ավելի քան 30 օր առաջ"
 }

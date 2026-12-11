@@ -2239,5 +2239,10 @@
   "history-request-pending-redo": "Server pole sinu viimast uuestitegemist veel kinnitanud.",
   "history-request-hint": "Uuesti proovimine kordab sama päringut, seega ei saa see kunagi teist muudatust tagasi võtta.",
   "history-request-retry": "Proovi uuesti",
-  "history-request-forget": "Unusta see"
+  "history-request-forget": "Unusta see",
+  "filter-recency-any": "Mis tahes ajal",
+  "filter-recency-day": "Viimase 24 tunni jooksul",
+  "filter-recency-week": "Viimase 7 päeva jooksul",
+  "filter-recency-month": "Viimase 30 päeva jooksul",
+  "filter-recency-older": "Rohkem kui 30 päeva tagasi"
 }

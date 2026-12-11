@@ -2239,5 +2239,10 @@
   "history-request-pending-redo": "Sabar ba ta tabbatar da sake aiwatar da canjinka na ƙarshe ba tukuna.",
   "history-request-hint": "Sake gwadawa yana maimaita buƙatar ɗaya, don haka ba zai taɓa soke canji na biyu ba.",
   "history-request-retry": "Sake gwadawa",
-  "history-request-forget": "Manta da shi"
+  "history-request-forget": "Manta da shi",
+  "filter-recency-any": "Kowane lokaci",
+  "filter-recency-day": "Cikin awanni 24 da suka gabata",
+  "filter-recency-week": "Cikin kwanaki 7 da suka gabata",
+  "filter-recency-month": "Cikin kwanaki 30 da suka gabata",
+  "filter-recency-older": "Fiye da kwanaki 30 da suka gabata"
 }

@@ -2239,5 +2239,10 @@
   "history-request-pending-redo": "Serwëër bi dëggagul sa defaat gu mujj.",
   "history-request-hint": "Soo jéemaat, laaj bi rekk la koy yónneeti, moo tax du man a delloo gannaaw ab soppi bu ñaareel.",
   "history-request-retry": "Jéemaat",
-  "history-request-forget": "Fàtte ko"
+  "history-request-forget": "Fàtte ko",
+  "filter-recency-any": "Ci waxtu wu nekk",
+  "filter-recency-day": "Ci 24 waxtu yi mujj",
+  "filter-recency-week": "Ci 7 fan yi mujj",
+  "filter-recency-month": "Ci 30 fan yi mujj",
+  "filter-recency-older": "Lu ëpp 30 fan la am"
 }

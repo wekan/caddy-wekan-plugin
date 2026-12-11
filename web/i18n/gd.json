@@ -2239,5 +2239,10 @@
   "history-request-pending-redo": "Cha do dhearbh am frithealaiche an ath-dhèanamh mu dheireadh agad fhathast.",
   "history-request-hint": "Nì ath-fheuchainn an aon iarrtas a-rithist, mar sin chan urrainn dha dàrna atharrachadh a thoirt air ais gu bràth.",
   "history-request-retry": "Feuch a-rithist",
-  "history-request-forget": "Dìochuimhnich e"
+  "history-request-forget": "Dìochuimhnich e",
+  "filter-recency-any": "Uair sam bith",
+  "filter-recency-day": "Taobh a-staigh nan 24 uairean a thìde mu dheireadh",
+  "filter-recency-week": "Taobh a-staigh nan 7 làithean mu dheireadh",
+  "filter-recency-month": "Taobh a-staigh nan 30 làithean mu dheireadh",
+  "filter-recency-older": "Còrr is 30 latha air ais"
 }

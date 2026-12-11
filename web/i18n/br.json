@@ -2239,5 +2239,10 @@
   "history-request-pending-redo": "N'en deus ket ar servijer kadarnaet hoc'h adober diwezhañ c'hoazh.",
   "history-request-hint": "Klask en-dro a adkas an hevelep goulenn, setu ne c'hall morse dizober un eil cheñchamant.",
   "history-request-retry": "Klask en-dro",
-  "history-request-forget": "Ankounac'haat"
+  "history-request-forget": "Ankounac'haat",
+  "filter-recency-any": "Forzh pegoulz",
+  "filter-recency-day": "E-pad an 24 eur diwezhañ",
+  "filter-recency-week": "E-pad ar 7 devezh diwezhañ",
+  "filter-recency-month": "E-pad an 30 devezh diwezhañ",
+  "filter-recency-older": "Ouzhpenn 30 devezh zo"
 }

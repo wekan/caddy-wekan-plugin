@@ -2239,5 +2239,10 @@
   "history-request-pending-redo": "E sirbidó no a konfirmá ainda e último kambio ku bo a hasi di nobo.",
   "history-request-hint": "Si bo purba di nobo, e mesun petishon ta wòrdu repetí, asina ku e no por deshasí un di dos kambio.",
   "history-request-retry": "Purba di nobo",
-  "history-request-forget": "Laga esaki bai"
+  "history-request-forget": "Laga esaki bai",
+  "filter-recency-any": "Kualke momento",
+  "filter-recency-day": "Den e último 24 oranan",
+  "filter-recency-week": "Den e último 7 dianan",
+  "filter-recency-month": "Den e último 30 dianan",
+  "filter-recency-older": "Mas ku 30 dia pasá"
 }

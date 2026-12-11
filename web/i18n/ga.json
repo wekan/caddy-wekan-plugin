@@ -2239,5 +2239,10 @@
   "history-request-pending-redo": "Níl d'athdhéanamh deireanach deimhnithe ag an bhfreastalaí fós.",
   "history-request-hint": "Athdhéanann triail eile an iarraidh chéanna, mar sin ní féidir léi an dara hathrú a chealú riamh.",
   "history-request-retry": "Bain triail eile as",
-  "history-request-forget": "Déan dearmad air"
+  "history-request-forget": "Déan dearmad air",
+  "filter-recency-any": "Am ar bith",
+  "filter-recency-day": "Le 24 uair an chloig anuas",
+  "filter-recency-week": "Le 7 lá anuas",
+  "filter-recency-month": "Le 30 lá anuas",
+  "filter-recency-older": "Níos mó ná 30 lá ó shin"
 }

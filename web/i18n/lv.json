@@ -2239,5 +2239,10 @@
   "history-request-pending-redo": "Serveris vēl nav apstiprinājis jūsu pēdējo darbības atjaunošanu.",
   "history-request-hint": "Atkārtots mēģinājums atkārto to pašu pieprasījumu, tāpēc tas nekad nevar atsaukt otru izmaiņu.",
   "history-request-retry": "Mēģināt vēlreiz",
-  "history-request-forget": "Aizmirst"
+  "history-request-forget": "Aizmirst",
+  "filter-recency-any": "Jebkurā laikā",
+  "filter-recency-day": "Pēdējo 24 stundu laikā",
+  "filter-recency-week": "Pēdējo 7 dienu laikā",
+  "filter-recency-month": "Pēdējo 30 dienu laikā",
+  "filter-recency-older": "Vairāk nekā pirms 30 dienām"
 }

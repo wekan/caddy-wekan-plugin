@@ -2239,5 +2239,10 @@
   "history-request-pending-redo": "Teposcalli oc ahmo quimelahua in tlen occeppa oticchih itlamian.",
   "history-request-hint": "Intla occeppa ticyejyecoa, zan yehuatl tlatlaniliztli occeppa motitlani, ica ahmo quemman huel quicuepa occe tlapatlaliztli.",
   "history-request-retry": "Occeppa xicyejyeco",
-  "history-request-forget": "Xiquilcahua"
+  "history-request-forget": "Xiquilcahua",
+  "filter-recency-any": "Zazo catli cahuitl",
+  "filter-recency-day": "Ipan 24 horas tlen opanohqueh",
+  "filter-recency-week": "Ipan 7 tonaltin tlen opanohqueh",
+  "filter-recency-month": "Ipan 30 tonaltin tlen opanohqueh",
+  "filter-recency-older": "Ocachi 30 tonaltin achto"
 }

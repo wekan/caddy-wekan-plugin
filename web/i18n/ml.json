@@ -2239,5 +2239,10 @@
   "history-request-pending-redo": "നിങ്ങളുടെ അവസാന വീണ്ടും ചെയ്യൽ സർവർ ഇതുവരെ സ്ഥിരീകരിച്ചിട്ടില്ല.",
   "history-request-hint": "വീണ്ടും ശ്രമിക്കുന്നത് അതേ അഭ്യർത്ഥന ആവർത്തിക്കുന്നു, അതിനാൽ അതിന് ഒരിക്കലും രണ്ടാമത്തെ മാറ്റം പഴയപടിയാക്കാനാകില്ല.",
   "history-request-retry": "വീണ്ടും ശ്രമിക്കുക",
-  "history-request-forget": "അത് മറക്കുക"
+  "history-request-forget": "അത് മറക്കുക",
+  "filter-recency-any": "ഏതു സമയത്തും",
+  "filter-recency-day": "കഴിഞ്ഞ 24 മണിക്കൂറിനുള്ളിൽ",
+  "filter-recency-week": "കഴിഞ്ഞ 7 ദിവസത്തിനുള്ളിൽ",
+  "filter-recency-month": "കഴിഞ്ഞ 30 ദിവസത്തിനുള്ളിൽ",
+  "filter-recency-older": "30 ദിവസത്തിലധികം മുമ്പ്"
 }

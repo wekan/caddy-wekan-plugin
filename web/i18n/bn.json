@@ -2239,5 +2239,10 @@
   "history-request-pending-redo": "আপনার সর্বশেষ পুনরায় করা সার্ভার এখনো নিশ্চিত করেনি।",
   "history-request-hint": "আবার চেষ্টা করলে একই অনুরোধ পুনরাবৃত্তি হয়, তাই এটি কখনো দ্বিতীয় কোনো পরিবর্তন ফিরিয়ে নিতে পারে না।",
   "history-request-retry": "আবার চেষ্টা করুন",
-  "history-request-forget": "ভুলে যান"
+  "history-request-forget": "ভুলে যান",
+  "filter-recency-any": "যেকোনো সময়",
+  "filter-recency-day": "গত 24 ঘণ্টার মধ্যে",
+  "filter-recency-week": "গত 7 দিনের মধ্যে",
+  "filter-recency-month": "গত 30 দিনের মধ্যে",
+  "filter-recency-older": "30 দিনেরও বেশি আগে"
 }

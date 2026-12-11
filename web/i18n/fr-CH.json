@@ -2240,5 +2240,10 @@
   "history-request-pending-redo": "Le serveur n’a pas encore confirmé votre dernier rétablissement.",
   "history-request-hint": "Réessayer répète la même demande et ne peut donc jamais annuler une deuxième modification.",
   "history-request-retry": "Réessayer",
-  "history-request-forget": "Oublier la demande"
+  "history-request-forget": "Oublier la demande",
+  "filter-recency-any": "À tout moment",
+  "filter-recency-day": "Au cours des dernières 24 heures",
+  "filter-recency-week": "Au cours des 7 derniers jours",
+  "filter-recency-month": "Au cours des 30 derniers jours",
+  "filter-recency-older": "Il y a plus de 30 jours"
 }

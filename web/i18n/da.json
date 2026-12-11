@@ -2239,5 +2239,10 @@
   "history-request-pending-redo": "Serveren har endnu ikke bekræftet din seneste gendannelse.",
   "history-request-hint": "Et nyt forsøg gentager den samme anmodning og kan derfor aldrig fortryde endnu en ændring.",
   "history-request-retry": "Prøv igen",
-  "history-request-forget": "Glem anmodningen"
+  "history-request-forget": "Glem anmodningen",
+  "filter-recency-any": "Når som helst",
+  "filter-recency-day": "Inden for de seneste 24 timer",
+  "filter-recency-week": "Inden for de seneste 7 dage",
+  "filter-recency-month": "Inden for de seneste 30 dage",
+  "filter-recency-older": "For mere end 30 dage siden"
 }

@@ -2239,5 +2239,10 @@
   "history-request-pending-redo": "Serwer nie potwierdził jeszcze ostatniego ponowienia.",
   "history-request-hint": "Ponowna próba powtarza to samo żądanie, więc nigdy nie może cofnąć drugiej zmiany.",
   "history-request-retry": "Spróbuj ponownie",
-  "history-request-forget": "Zapomnij żądanie"
+  "history-request-forget": "Zapomnij żądanie",
+  "filter-recency-any": "W dowolnym czasie",
+  "filter-recency-day": "W ciągu ostatnich 24 godzin",
+  "filter-recency-week": "W ciągu ostatnich 7 dni",
+  "filter-recency-month": "W ciągu ostatnich 30 dni",
+  "filter-recency-older": "Ponad 30 dni temu"
 }

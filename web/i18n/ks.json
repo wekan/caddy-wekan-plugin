@@ -2239,5 +2239,10 @@
   "history-request-pending-redo": "سرورَن چھِ نٕ وۄنۍ تُہنٛدِس آخری دوبارٕ کرنَس تصدیٖق کٔرمٕژ۔",
   "history-request-hint": "دوبارٕ کوٗشِش کرنٕ سۭتۍ چھِ سۄے درخواست دوبارٕ سوزنہٕ یِوان، تَتھ پٲٹھۍ ہیکہِ نہٕ یہِ زانہہ دوٚیِم تبدیلی واپس کٔرِتھ۔",
   "history-request-retry": "دوبارٕ کوٗشِش کٔریو",
-  "history-request-forget": "یہِ مۄشِراوِو"
+  "history-request-forget": "یہِ مۄشِراوِو",
+  "filter-recency-any": "کانٛہہ تہِ وقت",
+  "filter-recency-day": "پتِمَن 24 گھنٹن منٛز",
+  "filter-recency-week": "پتِمَن 7 دۄہن منٛز",
+  "filter-recency-month": "پتِمَن 30 دۄہن منٛز",
+  "filter-recency-older": "30 دۄہن کھۄتہٕ زیٛادٕ برونٛہہ"
 }

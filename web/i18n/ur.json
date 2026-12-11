@@ -2239,5 +2239,10 @@
   "history-request-pending-redo": "سرور نے آپ کی آخری دوبارہ کرنے کی کارروائی کی ابھی تصدیق نہیں کی۔",
   "history-request-hint": "دوبارہ کوشش سے وہی درخواست دہرائی جاتی ہے، اس لیے یہ کبھی دوسری تبدیلی واپس نہیں لے سکتی۔",
   "history-request-retry": "دوبارہ کوشش کریں",
-  "history-request-forget": "بھول جائیں"
+  "history-request-forget": "بھول جائیں",
+  "filter-recency-any": "کسی بھی وقت",
+  "filter-recency-day": "گزشتہ 24 گھنٹوں میں",
+  "filter-recency-week": "گزشتہ 7 دنوں میں",
+  "filter-recency-month": "گزشتہ 30 دنوں میں",
+  "filter-recency-older": "30 دن سے زیادہ پہلے"
 }

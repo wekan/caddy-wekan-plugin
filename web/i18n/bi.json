@@ -2239,5 +2239,10 @@
   "history-request-pending-redo": "Seva i no konfem yet se las jenis we yu mekem bakegen i bin mekem bakegen.",
   "history-request-hint": "Taem yu traem bakegen, hem i ripitim semfala rikwest nomo, mekem se hem i no save tekemaot wan nara jenis.",
   "history-request-retry": "Traem bakegen",
-  "history-request-forget": "Fogetem"
+  "history-request-forget": "Fogetem",
+  "filter-recency-any": "Eni taem",
+  "filter-recency-day": "Insaed long las 24 aoa",
+  "filter-recency-week": "Insaed long las 7 dei",
+  "filter-recency-month": "Insaed long las 30 dei",
+  "filter-recency-older": "Moa long 30 dei i pas"
 }

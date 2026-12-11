@@ -2239,5 +2239,10 @@
   "history-request-pending-redo": "Sirwiqqa qhipa yapamanta ruwasqaykita manaraq takyachinchu.",
   "history-request-hint": "Yapamanta malliptiykiqa, kikin mañakuyllatam yapamanta kachachin, chayrayku manam hayk'aqpas iskay ñiqin tikrayta kutichiyta atinchu.",
   "history-request-retry": "Yapamanta malliy",
-  "history-request-forget": "Chayta qunqay"
+  "history-request-forget": "Chayta qunqay",
+  "filter-recency-any": "Ima pachapas",
+  "filter-recency-day": "Qhipa 24 ura ukhupi",
+  "filter-recency-week": "Qhipa 7 p'unchaw ukhupi",
+  "filter-recency-month": "Qhipa 30 p'unchaw ukhupi",
+  "filter-recency-older": "30 p'unchawmanta aswan ñawpaqta"
 }

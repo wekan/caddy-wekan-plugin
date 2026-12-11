@@ -2239,5 +2239,10 @@
   "history-request-pending-redo": "உங்கள் கடைசி மீண்டும் செய்யும் செயலைச் சேவையகம் இன்னும் உறுதிப்படுத்தவில்லை.",
   "history-request-hint": "மீண்டும் முயற்சிப்பது அதே கோரிக்கையைத் திரும்ப அனுப்பும்; எனவே இரண்டாவது மாற்றத்தை ஒருபோதும் திரும்பப் பெறாது.",
   "history-request-retry": "மீண்டும் முயற்சிக்கவும்",
-  "history-request-forget": "மறந்துவிடவும்"
+  "history-request-forget": "மறந்துவிடவும்",
+  "filter-recency-any": "எந்த நேரமும்",
+  "filter-recency-day": "கடந்த 24 மணிநேரத்திற்குள்",
+  "filter-recency-week": "கடந்த 7 நாட்களுக்குள்",
+  "filter-recency-month": "கடந்த 30 நாட்களுக்குள்",
+  "filter-recency-older": "30 நாட்களுக்கு முன்பு"
 }

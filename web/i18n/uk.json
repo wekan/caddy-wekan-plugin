@@ -2240,5 +2240,10 @@
   "history-request-pending-redo": "Сервер ще не підтвердив останнє повторення дії.",
   "history-request-hint": "Повторна спроба надсилає той самий запит, тому ніколи не може скасувати другу зміну.",
   "history-request-retry": "Спробувати ще раз",
-  "history-request-forget": "Забути запит"
+  "history-request-forget": "Забути запит",
+  "filter-recency-any": "Будь-коли",
+  "filter-recency-day": "За останні 24 години",
+  "filter-recency-week": "За останні 7 днів",
+  "filter-recency-month": "За останні 30 днів",
+  "filter-recency-older": "Понад 30 днів тому"
 }

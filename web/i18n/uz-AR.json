@@ -2239,5 +2239,10 @@
   "history-request-pending-redo": "آخرگی قیته بجریش عملینگیز سیرویر تامانیدن هلی تصدیقلنمه‌گن.",
   "history-request-hint": "قیته اورینیش اۉشه سۉراونی تکرارلیدی، شونینگ اوچون او هیچ قچان ایککینچی اۉزگریشنی بیکار قیلمیدی.",
   "history-request-retry": "قیته اورینیش",
-  "history-request-forget": "اونوتیش"
+  "history-request-forget": "اونوتیش",
+  "filter-recency-any": "ایستلگن وقت",
+  "filter-recency-day": "آخرگی 24 ساعت ایچیده",
+  "filter-recency-week": "آخرگی 7 کون ایچیده",
+  "filter-recency-month": "آخرگی 30 کون ایچیده",
+  "filter-recency-older": "30 کوندن آلدین"
 }

@@ -2239,5 +2239,10 @@
   "history-request-pending-redo": "Nkesa akwadobeghị mmegharị ọzọ ikpeazụ gị.",
   "history-request-hint": "Ịnwale ọzọ na-emeghachi otu arịrịọ ahụ, ya mere ọ nweghị ike iweghachite mgbanwe nke abụọ azụ.",
   "history-request-retry": "Nwaa ọzọ",
-  "history-request-forget": "Chefuo ya"
+  "history-request-forget": "Chefuo ya",
+  "filter-recency-any": "Oge ọ bụla",
+  "filter-recency-day": "Nʼime awa 24 gara aga",
+  "filter-recency-week": "Nʼime ụbọchị 7 gara aga",
+  "filter-recency-month": "Nʼime ụbọchị 30 gara aga",
+  "filter-recency-older": "Ihe karịrị ụbọchị 30 gara aga"
 }

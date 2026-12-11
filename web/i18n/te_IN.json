@@ -2192,5 +2192,10 @@
   "history-request-pending-redo": "మీ చివరి పునరావృత చర్యను సర్వర్ ఇంకా నిర్ధారించలేదు.",
   "history-request-hint": "మళ్లీ ప్రయత్నించడం అదే అభ్యర్థనను పునరావృతం చేస్తుంది, కాబట్టి అది రెండవ మార్పును ఎన్నడూ వెనక్కి తీసుకోదు.",
   "history-request-retry": "మళ్లీ ప్రయత్నించండి",
-  "history-request-forget": "దాన్ని మర్చిపోండి"
+  "history-request-forget": "దాన్ని మర్చిపోండి",
+  "filter-recency-any": "ఎప్పుడైనా",
+  "filter-recency-day": "గత 24 గంటల్లో",
+  "filter-recency-week": "గత 7 రోజుల్లో",
+  "filter-recency-month": "గత 30 రోజుల్లో",
+  "filter-recency-older": "30 రోజుల కంటే ముందు"
 }

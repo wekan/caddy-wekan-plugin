@@ -2239,5 +2239,10 @@
   "history-request-pending-redo": "Seva tennakakasa kuddamu kukola kwo okusembyeyo.",
   "history-request-hint": "Bw'oddamu okugezaako, osindika okusaba kwe kumu nate, kale tekisobola kukomyawo mabega nkyukakyuka ya kubiri.",
   "history-request-retry": "Ddamu ogezaako",
-  "history-request-forget": "Kyerabire"
+  "history-request-forget": "Kyerabire",
+  "filter-recency-any": "Ekiseera kyonna",
+  "filter-recency-day": "Mu ssaawa 24 eziyise",
+  "filter-recency-week": "Mu nnaku 7 eziyise",
+  "filter-recency-month": "Mu nnaku 30 eziyise",
+  "filter-recency-older": "Emabega w’ennaku ezisukka mu 30"
 }

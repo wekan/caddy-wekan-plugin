@@ -2239,5 +2239,10 @@
   "history-request-pending-redo": "আপুনি শেষবাৰ পুনৰ কৰা কাৰ্য চাৰ্ভাৰে এতিয়াও নিশ্চিত কৰা নাই।",
   "history-request-hint": "পুনৰ চেষ্টা কৰিলে একেটা অনুৰোধ পুনৰ পঠিওৱা হয়, সেয়ে ই দ্বিতীয় এটা পৰিৱৰ্তন কেতিয়াও ঘূৰাই নলয়।",
   "history-request-retry": "পুনৰ চেষ্টা কৰক",
-  "history-request-forget": "বাদ দিয়ক"
+  "history-request-forget": "বাদ দিয়ক",
+  "filter-recency-any": "যিকোনো সময়",
+  "filter-recency-day": "যোৱা ২৪ ঘণ্টাৰ ভিতৰত",
+  "filter-recency-week": "যোৱা ৭ দিনৰ ভিতৰত",
+  "filter-recency-month": "যোৱা ৩০ দিনৰ ভিতৰত",
+  "filter-recency-older": "৩০ দিনতকৈ আগতে"
 }

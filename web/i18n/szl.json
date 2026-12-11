@@ -2239,5 +2239,10 @@
   "history-request-pending-redo": "Twoje ôstatnie ponowienie niy je jeszcze potwierdzōne bez serwer.",
   "history-request-hint": "Nastympnŏ prōba powtŏrzŏ to samo żōndanie, tōż nigdy niy może cofnōńć drugij zmiany.",
   "history-request-retry": "Sprōbuj zaś",
-  "history-request-forget": "Zapōmnij"
+  "history-request-forget": "Zapōmnij",
+  "filter-recency-any": "Dowolny czas",
+  "filter-recency-day": "We ôstatnich 24 godzinach",
+  "filter-recency-week": "We ôstatnich 7 dniach",
+  "filter-recency-month": "We ôstatnich 30 dniach",
+  "filter-recency-older": "Wiyncyj jak 30 dni tymu"
 }

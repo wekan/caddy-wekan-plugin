@@ -2239,5 +2239,10 @@
   "history-request-pending-redo": "Sarworde ndee tabbitinaani waɗtugol maa cakkitiingol tawo.",
   "history-request-hint": "So a ƴeewtii kadi, ko ñaagol ngol gootol neldete kadi, ɗum waɗi ngal waawaa ɗimminde baylugol ɗiɗaɓol hay sahaa.",
   "history-request-retry": "Ƴeewto kadi",
-  "history-request-forget": "Yejjit ɗum"
+  "history-request-forget": "Yejjit ɗum",
+  "filter-recency-any": "Sahaa kala",
+  "filter-recency-day": "E nder waktuji 24 ɓennuɗi",
+  "filter-recency-week": "E nder balɗe 7 ɓennuɗe",
+  "filter-recency-month": "E nder balɗe 30 ɓennuɗe",
+  "filter-recency-older": "Ko ɓuri balɗe 30 ko ɓenni"
 }

@@ -2239,5 +2239,10 @@
   "history-request-pending-redo": "Iseva ayikaqinisekisi ukuphinda wenze utshintsho lwakho lokugqibela.",
   "history-request-hint": "Ukuzama kwakhona kuphinda isicelo esinye, ngoko akunakuze kuhlehlise utshintsho lwesibini.",
   "history-request-retry": "Zama kwakhona",
-  "history-request-forget": "Yilibale"
+  "history-request-forget": "Yilibale",
+  "filter-recency-any": "Nanini na",
+  "filter-recency-day": "Kwiiyure ezingama-24 ezidlulileyo",
+  "filter-recency-week": "Kwiintsuku ezisi-7 ezidlulileyo",
+  "filter-recency-month": "Kwiintsuku ezingama-30 ezidlulileyo",
+  "filter-recency-older": "Ngaphezu kweentsuku ezingama-30 ezidlulileyo"
 }

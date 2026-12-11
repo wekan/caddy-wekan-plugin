@@ -2239,5 +2239,10 @@
   "history-request-pending-redo": "Nid yw'r gweinydd wedi cadarnhau eich ail-wneud diwethaf eto.",
   "history-request-hint": "Mae rhoi cynnig arall arni yn ailadrodd yr un cais, felly ni all byth ddadwneud ail newid.",
   "history-request-retry": "Rhoi cynnig arall arni",
-  "history-request-forget": "Anghofio amdano"
+  "history-request-forget": "Anghofio amdano",
+  "filter-recency-any": "Unrhyw bryd",
+  "filter-recency-day": "O fewn y 24 awr diwethaf",
+  "filter-recency-week": "O fewn y 7 diwrnod diwethaf",
+  "filter-recency-month": "O fewn y 30 diwrnod diwethaf",
+  "filter-recency-older": "Dros 30 diwrnod yn ôl"
 }

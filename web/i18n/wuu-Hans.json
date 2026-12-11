@@ -2239,5 +2239,10 @@
   "history-request-pending-redo": "侬上趟重做还呒没得到服务器确认。",
   "history-request-hint": "再试会重复同一个请求，所以绝勿会再撤销第二趟改动。",
   "history-request-retry": "再试一趟",
-  "history-request-forget": "忘脱伊"
+  "history-request-forget": "忘脱伊",
+  "filter-recency-any": "啥辰光侪好",
+  "filter-recency-day": "最近 24 个钟头里向",
+  "filter-recency-week": "最近 7 天里向",
+  "filter-recency-month": "最近 30 天里向",
+  "filter-recency-older": "超过 30 天以前"
 }

@@ -2239,5 +2239,10 @@
   "history-request-pending-redo": "דער סערווער האָט נאָך נישט באַשטעטיקט דאָס לעצטע איבערמאַכן.",
   "history-request-hint": "נאָכאַמאָל פּרוּוון חזרט איבער די זעלבע בקשה, אַזוי אַז עס קען קיינמאָל נישט צוריקנעמען אַ צווייטע ענדערונג.",
   "history-request-retry": "פּרוּווט נאָכאַמאָל",
-  "history-request-forget": "פֿאַרגעסט עס"
+  "history-request-forget": "פֿאַרגעסט עס",
+  "filter-recency-any": "יעדער צײַט",
+  "filter-recency-day": "אין די לעצטע 24 שעה",
+  "filter-recency-week": "אין די לעצטע 7 טעג",
+  "filter-recency-month": "אין די לעצטע 30 טעג",
+  "filter-recency-older": "מער ווי 30 טעג צוריק"
 }

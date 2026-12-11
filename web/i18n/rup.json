@@ -2239,5 +2239,10 @@
   "history-request-pending-redo": "Serverlu nica nu u-ari confirmatã fãţirea ta iara di soni.",
   "history-request-hint": "Probarea iara trimeti iara idhya cãftari, ashi cã nu poati s-disfacã unã a doa alãxiri.",
   "history-request-retry": "Probeadzã iara",
-  "history-request-forget": "Agãrseashti"
+  "history-request-forget": "Agãrseashti",
+  "filter-recency-any": "Tu cafi chiro",
+  "filter-recency-day": "Tu 24 di ori di ma nãpoi",
+  "filter-recency-week": "Tu 7 di dzãli di ma nãpoi",
+  "filter-recency-month": "Tu 30 di dzãli di ma nãpoi",
+  "filter-recency-older": "Ma multu di 30 di dzãli nãinti"
 }

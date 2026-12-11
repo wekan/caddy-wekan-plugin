@@ -2239,5 +2239,10 @@
   "history-request-pending-redo": "Seriveri ntiremeza kongera gukora impinduka yawe ya nyuma.",
   "history-request-hint": "Kongera kugerageza bisubiramo ubusabe bumwe, bityo ntibishobora na rimwe gusubiza inyuma indi mpinduka.",
   "history-request-retry": "Ongera ugerageze",
-  "history-request-forget": "Ibyibagirwe"
+  "history-request-forget": "Ibyibagirwe",
+  "filter-recency-any": "Igihe icyo ari cyo cyose",
+  "filter-recency-day": "Mu masaha 24 ashize",
+  "filter-recency-week": "Mu minsi 7 ishize",
+  "filter-recency-month": "Mu minsi 30 ishize",
+  "filter-recency-older": "Hashize iminsi irenga 30"
 }

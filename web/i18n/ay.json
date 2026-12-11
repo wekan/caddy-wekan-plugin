@@ -2239,5 +2239,10 @@
   "history-request-pending-redo": "Luqtañ makina janiw qhipa wasitat lurawima chiqanchkiti.",
   "history-request-hint": "Mayampi yant'asa, pachpa mayiwiw mayampi apayasi, ukatwa janipuni payïr mayjt'awi kutt'ayañjamäkiti.",
   "history-request-retry": "Mayampi yant'am",
-  "history-request-forget": "Uk armasim"
+  "history-request-forget": "Uk armasim",
+  "filter-recency-any": "Kawkïri pachasa",
+  "filter-recency-day": "Qhipa 24 urasanakana",
+  "filter-recency-week": "Qhipa 7 urunakana",
+  "filter-recency-month": "Qhipa 30 urunakana",
+  "filter-recency-older": "30 urunakat sipansa nayrampi"
 }

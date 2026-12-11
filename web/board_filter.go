@@ -5,6 +5,7 @@ import (
 	"net/url"
 	"regexp"
 	"strings"
+	"time"
 
 	"go.mongodb.org/mongo-driver/v2/bson"
 )
@@ -27,11 +28,12 @@ const (
 )
 
 type boardFilter struct {
-	Text     string
-	Labels   []string // chosen labels, without noLabel
-	NoLabel  bool
-	Excluded []string
-	And      bool
+	CreatedRecency, ModifiedRecency string
+	Text                            string
+	Labels                          []string // chosen labels, without noLabel
+	NoLabel                         bool
+	Excluded                        []string
+	And                             bool
 }
 
 func boardSearchText(raw string) string {
@@ -39,8 +41,26 @@ func boardSearchText(raw string) string {
 	return string(text[:min(len(text), maxFilterText)])
 }
 
+func recencyDays(preset string) int {
+	switch preset {
+	case "day":
+		return 1
+	case "week":
+		return 7
+	case "month", "older":
+		return 30
+	}
+	return 0
+}
+
 func parseBoardFilter(q url.Values, b *Board) boardFilter {
 	f := boardFilter{Text: boardSearchText(q.Get("text")), And: q.Get("labelMode") == "and"}
+	if recencyDays(q.Get("createdRecency")) > 0 {
+		f.CreatedRecency = q.Get("createdRecency")
+	}
+	if recencyDays(q.Get("modifiedRecency")) > 0 {
+		f.ModifiedRecency = q.Get("modifiedRecency")
+	}
 	// Only the board's own labels: anything else in the URL is not a filter,
 	// and what is put in the filter is the board's own id of the label, not
 	// the text of the URL.
@@ -66,7 +86,7 @@ func parseBoardFilter(q url.Values, b *Board) boardFilter {
 }
 
 func (f boardFilter) active() bool {
-	return f.Text != "" || len(f.Labels) > 0 || f.NoLabel || len(f.Excluded) > 0
+	return f.CreatedRecency != "" || f.ModifiedRecency != "" || f.Text != "" || len(f.Labels) > 0 || f.NoLabel || len(f.Excluded) > 0
 }
 
 // labelSelector is WeKan's: the chosen labels - any of them, or all of them in
@@ -101,6 +121,17 @@ func (f boardFilter) labelSelector() bson.M {
 // boardFilterSelector matches a board's cards by labels and searchable text.
 func (s *Server) boardFilterSelector(ctx context.Context, boardID string, f boardFilter) bson.M {
 	sel := bson.A{bson.M{"boardId": eq(boardID)}, f.labelSelector()}
+	now := time.Now().UTC()
+	for field, preset := range map[string]string{"createdAt": f.CreatedRecency, "modifiedAt": f.ModifiedRecency} {
+		if days := recencyDays(preset); days > 0 {
+			cutoff := now.Add(-time.Duration(days) * 24 * time.Hour)
+			bounds := bson.M{"$type": 9, "$gte": cutoff, "$lte": now}
+			if preset == "older" {
+				bounds = bson.M{"$type": 9, "$lt": cutoff}
+			}
+			sel = append(sel, bson.M{field: bounds})
+		}
+	}
 	if f.Text != "" {
 		matched := s.boardTextMatches(ctx, boardID, f.Text)
 		sel = append(sel, bson.M{"$or": matched})

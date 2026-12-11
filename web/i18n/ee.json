@@ -2239,5 +2239,10 @@
   "history-request-pending-redo": "Dɔdzikpɔla meɖo kpe wò tɔtrɔ mamlɛtɔ ƒe gbugbɔwɔwɔ dzi haɖe o.",
   "history-request-hint": "Ne ègbugbɔ te kpɔ la, biabia ma ke ye woagbugbɔ aɖo ɖa, eya ta mate ŋu ade tɔtrɔ evelia megbe gbeɖe o.",
   "history-request-retry": "Gbugbɔ te kpɔ",
-  "history-request-forget": "Ŋlɔe be"
+  "history-request-forget": "Ŋlɔe be",
+  "filter-recency-any": "Ɣeyiɣi ɖe sia ɖe",
+  "filter-recency-day": "Le gaƒoƒo 24 mamlɛawo me",
+  "filter-recency-week": "Le ŋkeke 7 mamlɛawo me",
+  "filter-recency-month": "Le ŋkeke 30 mamlɛawo me",
+  "filter-recency-older": "Ɣeyiɣi si va yi ŋkeke 30 kple edzivɔe nye esi"
 }

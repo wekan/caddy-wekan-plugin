@@ -2239,5 +2239,10 @@
   "history-request-pending-redo": "Сервер још није потврдио ваше последње понављање.",
   "history-request-hint": "Поновни покушај понавља исти захтев па никада не може поништити још једну промену.",
   "history-request-retry": "Покушај поново",
-  "history-request-forget": "Заборави"
+  "history-request-forget": "Заборави",
+  "filter-recency-any": "Било када",
+  "filter-recency-day": "У последња 24 сата",
+  "filter-recency-week": "У последњих 7 дана",
+  "filter-recency-month": "У последњих 30 дана",
+  "filter-recency-older": "Пре више од 30 дана"
 }

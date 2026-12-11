@@ -2239,5 +2239,10 @@
   "history-request-pending-redo": "ਤੁਹਾਡੀ ਆਖ਼ਰੀ ਦੁਬਾਰਾ ਕਰਨ ਦੀ ਕਾਰਵਾਈ ਦੀ ਸਰਵਰ ਨੇ ਹਾਲੇ ਪੁਸ਼ਟੀ ਨਹੀਂ ਕੀਤੀ ਹੈ।",
   "history-request-hint": "ਮੁੜ ਕੋਸ਼ਿਸ਼ ਕਰਨ ਨਾਲ ਉਹੀ ਬੇਨਤੀ ਦੁਹਰਾਈ ਜਾਂਦੀ ਹੈ, ਇਸ ਲਈ ਇਹ ਕਦੇ ਵੀ ਦੂਜੀ ਤਬਦੀਲੀ ਵਾਪਸ ਨਹੀਂ ਕਰ ਸਕਦੀ।",
   "history-request-retry": "ਮੁੜ ਕੋਸ਼ਿਸ਼ ਕਰੋ",
-  "history-request-forget": "ਇਸ ਨੂੰ ਭੁੱਲ ਜਾਓ"
+  "history-request-forget": "ਇਸ ਨੂੰ ਭੁੱਲ ਜਾਓ",
+  "filter-recency-any": "ਕਿਸੇ ਵੀ ਸਮੇਂ",
+  "filter-recency-day": "ਪਿਛਲੇ 24 ਘੰਟਿਆਂ ਵਿੱਚ",
+  "filter-recency-week": "ਪਿਛਲੇ 7 ਦਿਨਾਂ ਵਿੱਚ",
+  "filter-recency-month": "ਪਿਛਲੇ 30 ਦਿਨਾਂ ਵਿੱਚ",
+  "filter-recency-older": "30 ਦਿਨਾਂ ਤੋਂ ਵੱਧ ਪਹਿਲਾਂ"
 }

@@ -2239,5 +2239,10 @@
   "history-request-pending-redo": "Ultima repetitio tua a ministro nondum confirmata est.",
   "history-request-hint": "Iterum conari eandem petitionem repetit, itaque alteram mutationem numquam revocare potest.",
   "history-request-retry": "Iterum conare",
-  "history-request-forget": "Obliviscere"
+  "history-request-forget": "Obliviscere",
+  "filter-recency-any": "Quovis tempore",
+  "filter-recency-day": "Intra ultimas 24 horas",
+  "filter-recency-week": "Intra ultimos 7 dies",
+  "filter-recency-month": "Intra ultimos 30 dies",
+  "filter-recency-older": "Ante plus quam 30 dies"
 }

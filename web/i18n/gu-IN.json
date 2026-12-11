@@ -2239,5 +2239,10 @@
   "history-request-pending-redo": "તમારા છેલ્લા ફરી કરવાના કાર્યની સર્વરે હજી પુષ્ટિ કરી નથી.",
   "history-request-hint": "ફરી પ્રયાસથી એ જ વિનંતી પુનરાવર્તિત થાય છે, તેથી તે બીજા ફેરફારને ક્યારેય પાછો લઈ શકતું નથી.",
   "history-request-retry": "ફરી પ્રયાસ કરો",
-  "history-request-forget": "ભૂલી જાઓ"
+  "history-request-forget": "ભૂલી જાઓ",
+  "filter-recency-any": "કોઈપણ સમયે",
+  "filter-recency-day": "છેલ્લા 24 કલાકમાં",
+  "filter-recency-week": "છેલ્લા 7 દિવસમાં",
+  "filter-recency-month": "છેલ્લા 30 દિવસમાં",
+  "filter-recency-older": "30 દિવસથી વધુ પહેલાં"
 }

@@ -2239,5 +2239,10 @@
   "history-request-pending-redo": "Strežnik še ni potrdil vaše zadnje ponovitve.",
   "history-request-hint": "Ponovni poskus ponovi isto zahtevo, zato nikoli ne more razveljaviti še druge spremembe.",
   "history-request-retry": "Poskusi znova",
-  "history-request-forget": "Pozabi"
+  "history-request-forget": "Pozabi",
+  "filter-recency-any": "Kadar koli",
+  "filter-recency-day": "V zadnjih 24 urah",
+  "filter-recency-week": "V zadnjih 7 dneh",
+  "filter-recency-month": "V zadnjih 30 dneh",
+  "filter-recency-older": "Pred več kot 30 dnevi"
 }

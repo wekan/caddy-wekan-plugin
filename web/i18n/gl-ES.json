@@ -2239,5 +2239,10 @@
   "history-request-pending-redo": "O servidor aínda non confirmou a túa última acción de refacer.",
   "history-request-hint": "Tentalo de novo repite a mesma solicitude, polo que nunca pode desfacer un segundo cambio.",
   "history-request-retry": "Tentar de novo",
-  "history-request-forget": "Esquecer a solicitude"
+  "history-request-forget": "Esquecer a solicitude",
+  "filter-recency-any": "En calquera momento",
+  "filter-recency-day": "Nas últimas 24 horas",
+  "filter-recency-week": "Nos últimos 7 días",
+  "filter-recency-month": "Nos últimos 30 días",
+  "filter-recency-older": "Hai máis de 30 días"
 }

@@ -2239,5 +2239,10 @@
   "history-request-pending-redo": "የመጨረሻው የእርስዎ ድጋሚ ማድረግ ገና በአገልጋዩ አልተረጋገጠም።",
   "history-request-hint": "እንደገና መሞከር ተመሳሳይ ጥያቄን ይደግማል፣ ስለዚህ ሁለተኛ ለውጥን መቀልበስ ፈጽሞ አይችልም።",
   "history-request-retry": "እንደገና ሞክር",
-  "history-request-forget": "እርሳው"
+  "history-request-forget": "እርሳው",
+  "filter-recency-any": "በማንኛውም ጊዜ",
+  "filter-recency-day": "ባለፉት 24 ሰዓታት ውስጥ",
+  "filter-recency-week": "ባለፉት 7 ቀናት ውስጥ",
+  "filter-recency-month": "ባለፉት 30 ቀናት ውስጥ",
+  "filter-recency-older": "ከ30 ቀናት በፊት"
 }

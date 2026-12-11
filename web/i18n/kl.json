@@ -2239,5 +2239,10 @@
   "history-request-pending-redo": "Kingullermik atoqqiinerit serverimit suli uppernarsarneqanngilaq.",
   "history-request-hint": "Misileeqqikkuit qinnuteqaat taannaannaq nassiuteqqinneqassaaq, taamaattumik allannguutip aappaa utertinneqarsinnaanngilaq.",
   "history-request-retry": "Misileqqiguk",
-  "history-request-forget": "Puigoruk"
+  "history-request-forget": "Puigoruk",
+  "filter-recency-any": "Piffissaq sunaluunnii",
+  "filter-recency-day": "Nalunaaquttap akunnerini 24-ni kingullerni",
+  "filter-recency-week": "Ulluni 7-ini kingullerni",
+  "filter-recency-month": "Ulluni 30-ni kingullerni",
+  "filter-recency-older": "Ullut 30-t sinnerlugit matuma siorna"
 }

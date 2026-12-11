@@ -2239,5 +2239,10 @@
   "history-request-pending-redo": "Seva ha e so netefatse ho etsa phetoho ea hao ea ho qetela hape.",
   "history-request-hint": "Ho leka hape ho pheta kopo e tšoanang, kahoo ho ke ke ha etsolla phetoho ea bobeli.",
   "history-request-retry": "Leka hape",
-  "history-request-forget": "E lebale"
+  "history-request-forget": "E lebale",
+  "filter-recency-any": "Nako efe kapa efe",
+  "filter-recency-day": "Dihoreng tse 24 tse fetileng",
+  "filter-recency-week": "Matsatsing a 7 a fetileng",
+  "filter-recency-month": "Matsatsing a 30 a fetileng",
+  "filter-recency-older": "Matsatsi a fetang 30 a fetileng"
 }

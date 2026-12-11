@@ -2239,5 +2239,10 @@
   "history-request-pending-redo": "ئاخىرقى قايتا قىلىشىڭىزنى مۇلازىمېتىر تېخى جەزملەشتۈرمىدى.",
   "history-request-hint": "قايتا سىناش ئوخشاش تەلەپنى تەكرارلايدۇ، شۇڭا ئۇ ئىككىنچى ئۆزگەرتىشنى ھەرگىز قايتۇرۇۋالمايدۇ.",
   "history-request-retry": "قايتا سىناڭ",
-  "history-request-forget": "ئۇنتۇڭ"
+  "history-request-forget": "ئۇنتۇڭ",
+  "filter-recency-any": "ھەر قانداق ۋاقىت",
+  "filter-recency-day": "ئاخىرقى 24 سائەت ئىچىدە",
+  "filter-recency-week": "ئاخىرقى 7 كۈن ئىچىدە",
+  "filter-recency-month": "ئاخىرقى 30 كۈن ئىچىدە",
+  "filter-recency-older": "30 كۈندىن بۇرۇن"
 }

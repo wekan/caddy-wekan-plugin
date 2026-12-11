@@ -2239,5 +2239,10 @@
   "history-request-pending-redo": "Serwer jesz nie pòcwierdzył Twòjégò slédnégò pòwtórzeniô.",
   "history-request-hint": "Pònownô próba pòwtôrzô ne samé żądanié, przez co nigdë nie mòże cofnąc drëdżi zmianë.",
   "history-request-retry": "Spróbùjë znowa",
-  "history-request-forget": "Zabôczë ò tim"
+  "history-request-forget": "Zabôczë ò tim",
+  "filter-recency-any": "Kòżdi czas",
+  "filter-recency-day": "W slédnëch 24 gòdzënach",
+  "filter-recency-week": "W slédnëch 7 dniach",
+  "filter-recency-month": "W slédnëch 30 dniach",
+  "filter-recency-older": "Wicy jak 30 dni temù"
 }

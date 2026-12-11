@@ -2239,5 +2239,10 @@
   "history-request-pending-redo": "توهان جي آخري ٻيهر ڪرڻ واري عمل جي سرور اڃا تصديق نه ڪئي آهي.",
   "history-request-hint": "ٻيهر ڪوشش ساڳي درخواست ورجائي ٿي، تنهنڪري اها ڪڏهن به ٻي تبديلي واپس نٿي ڪري سگهي.",
   "history-request-retry": "ٻيهر ڪوشش ڪريو",
-  "history-request-forget": "وساري ڇڏيو"
+  "history-request-forget": "وساري ڇڏيو",
+  "filter-recency-any": "ڪنهن به وقت",
+  "filter-recency-day": "گذريل 24 ڪلاڪن اندر",
+  "filter-recency-week": "گذريل 7 ڏينهن اندر",
+  "filter-recency-month": "گذريل 30 ڏينهن اندر",
+  "filter-recency-older": "30 ڏينهن کان وڌيڪ اڳ"
 }

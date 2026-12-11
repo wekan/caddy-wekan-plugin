@@ -2239,5 +2239,10 @@
   "history-request-pending-redo": "لم يؤكد الخادم آخر عملية إعادة أجريتها بعد.",
   "history-request-hint": "تكرر المحاولة مجددًا الطلب نفسه، لذا لا يمكنها التراجع عن تغيير ثانٍ.",
   "history-request-retry": "حاول مجددًا",
-  "history-request-forget": "تجاهل الطلب"
+  "history-request-forget": "تجاهل الطلب",
+  "filter-recency-any": "في أي وقت",
+  "filter-recency-day": "خلال آخر 24 ساعة",
+  "filter-recency-week": "خلال آخر 7 أيام",
+  "filter-recency-month": "خلال آخر 30 يومًا",
+  "filter-recency-older": "منذ أكثر من 30 يومًا"
 }

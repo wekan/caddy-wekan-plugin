@@ -2219,5 +2219,10 @@
   "history-request-pending-redo": "El servidor encara no ha confirmat la vostra última acció de refer.",
   "history-request-hint": "Tornar-ho a provar repeteix la mateixa petició, de manera que mai no pot desfer un segon canvi.",
   "history-request-retry": "Torna-ho a provar",
-  "history-request-forget": "Oblida-ho"
+  "history-request-forget": "Oblida-ho",
+  "filter-recency-any": "En qualsevol moment",
+  "filter-recency-day": "Durant les darreres 24 hores",
+  "filter-recency-week": "Durant els darrers 7 dies",
+  "filter-recency-month": "Durant els darrers 30 dies",
+  "filter-recency-older": "Fa més de 30 dies"
 }

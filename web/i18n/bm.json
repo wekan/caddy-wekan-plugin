@@ -2239,5 +2239,10 @@
   "history-request-pending-redo": "Jɔyɔrɔ-masina ma i ka fɛn yɛlɛma laban kɛli kokura sɛbɛya fɔlɔ.",
   "history-request-hint": "Ni i ye a lajɛ kokura, ɲininkali kelen de bɛ ci tuguni, o la a tɛ se ka fɛn yɛlɛma filanan lasegin abada.",
   "history-request-retry": "A lajɛ kokura",
-  "history-request-forget": "Ɲinɛ o kɔ"
+  "history-request-forget": "Ɲinɛ o kɔ",
+  "filter-recency-any": "Tuma o tuma",
+  "filter-recency-day": "Lɛrɛ 24 laban tɛmɛnen kɔnɔ",
+  "filter-recency-week": "Don 7 laban tɛmɛnen kɔnɔ",
+  "filter-recency-month": "Don 30 laban tɛmɛnen kɔnɔ",
+  "filter-recency-older": "Don 30 ni kɔ ye"
 }

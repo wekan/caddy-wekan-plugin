@@ -2239,5 +2239,10 @@
   "history-request-pending-redo": "Dyn lêste opnij dwaan is noch net troch de tsjinner befêstige.",
   "history-request-hint": "Opnij besykje werhellet itselde fersyk en kin dêrom nea in twadde wiziging weromdraaie.",
   "history-request-retry": "Besykje opnij",
-  "history-request-forget": "Ferjit it"
+  "history-request-forget": "Ferjit it",
+  "filter-recency-any": "Elk momint",
+  "filter-recency-day": "Yn de ôfrûne 24 oeren",
+  "filter-recency-week": "Yn de ôfrûne 7 dagen",
+  "filter-recency-month": "Yn de ôfrûne 30 dagen",
+  "filter-recency-older": "Mear as 30 dagen lyn"
 }

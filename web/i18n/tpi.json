@@ -2239,5 +2239,10 @@
   "history-request-pending-redo": "Seva i no yet tok orait long las senis yu mekim gen.",
   "history-request-hint": "Taim yu traim gen, em i salim dispela wankain askim gen, olsem na em i no inap rausim namba tu senis.",
   "history-request-retry": "Traim gen",
-  "history-request-forget": "Lusim tingting long en"
+  "history-request-forget": "Lusim tingting long en",
+  "filter-recency-any": "Long wanem taim tu",
+  "filter-recency-day": "Insait long 24 aua i go pinis",
+  "filter-recency-week": "Insait long 7 de i go pinis",
+  "filter-recency-month": "Insait long 30 de i go pinis",
+  "filter-recency-older": "Winim 30 de i go pinis"
 }

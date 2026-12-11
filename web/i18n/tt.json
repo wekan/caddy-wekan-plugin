@@ -2239,5 +2239,10 @@
   "history-request-pending-redo": "Соңгы гамәлне кабат башкаруыгызны сервер әле расламады.",
   "history-request-hint": "Кабат сынап карау шул ук сорауны кабатлый, шуңа күрә ул икенче үзгәрешне беркайчан да кире кайтара алмый.",
   "history-request-retry": "Кабат сынап карарга",
-  "history-request-forget": "Онытырга"
+  "history-request-forget": "Онытырга",
+  "filter-recency-any": "Теләсә кайсы вакытта",
+  "filter-recency-day": "Соңгы 24 сәгать эчендә",
+  "filter-recency-week": "Соңгы 7 көн эчендә",
+  "filter-recency-month": "Соңгы 30 көн эчендә",
+  "filter-recency-older": "30 көннән артык элек"
 }

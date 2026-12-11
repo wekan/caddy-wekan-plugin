@@ -2239,5 +2239,10 @@
   "history-request-pending-redo": "Son təkrar etmə əməliyyatınız hələ server tərəfindən təsdiqlənməyib.",
   "history-request-hint": "Yenidən cəhd eyni sorğunu təkrarlayır, buna görə heç vaxt ikinci dəyişikliyi geri ala bilməz.",
   "history-request-retry": "Yenidən cəhd et",
-  "history-request-forget": "Unut"
+  "history-request-forget": "Unut",
+  "filter-recency-any": "İstənilən vaxt",
+  "filter-recency-day": "Son 24 saat ərzində",
+  "filter-recency-week": "Son 7 gün ərzində",
+  "filter-recency-month": "Son 30 gün ərzində",
+  "filter-recency-older": "30 gündən daha əvvəl"
 }

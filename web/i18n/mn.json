@@ -2239,5 +2239,10 @@
   "history-request-pending-redo": "Таны сүүлийн дахин хийх үйлдлийг сервер хараахан баталгаажуулаагүй байна.",
   "history-request-hint": "Дахин оролдох нь ижил хүсэлтийг давтдаг тул хоёр дахь өөрчлөлтийг хэзээ ч буцаахгүй.",
   "history-request-retry": "Дахин оролдох",
-  "history-request-forget": "Мартах"
+  "history-request-forget": "Мартах",
+  "filter-recency-any": "Аль ч үед",
+  "filter-recency-day": "Сүүлийн 24 цагийн дотор",
+  "filter-recency-week": "Сүүлийн 7 хоногийн дотор",
+  "filter-recency-month": "Сүүлийн 30 хоногийн дотор",
+  "filter-recency-older": "30-аас дээш хоногийн өмнө"
 }

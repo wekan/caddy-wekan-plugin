@@ -2239,5 +2239,10 @@
   "history-request-pending-redo": "Сървърът все още не е потвърдил последното повторение на действие.",
   "history-request-hint": "Повторният опит изпраща същата заявка, така че никога не може да отмени втора промяна.",
   "history-request-retry": "Опитайте отново",
-  "history-request-forget": "Забравяне на заявката"
+  "history-request-forget": "Забравяне на заявката",
+  "filter-recency-any": "По всяко време",
+  "filter-recency-day": "През последните 24 часа",
+  "filter-recency-week": "През последните 7 дни",
+  "filter-recency-month": "През последните 30 дни",
+  "filter-recency-older": "Преди повече от 30 дни"
 }

@@ -2239,5 +2239,10 @@
   "history-request-pending-redo": "Kāore anō te tūmau kia whakaū i tō mahi anō whakamutunga.",
   "history-request-hint": "Mā te whakamātau anō ka tukuna anō taua tono tonu, nō reira e kore rawa e taea te whakakore i tētahi panonitanga tuarua.",
   "history-request-retry": "Whakamātau anō",
-  "history-request-forget": "Warewaretia"
+  "history-request-forget": "Warewaretia",
+  "filter-recency-any": "Ahakoa te wā",
+  "filter-recency-day": "I ngā hāora 24 kua pahure",
+  "filter-recency-week": "I ngā rā 7 kua pahure",
+  "filter-recency-month": "I ngā rā 30 kua pahure",
+  "filter-recency-older": "Neke atu i te 30 rā ki muri"
 }

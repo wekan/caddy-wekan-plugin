@@ -2239,5 +2239,10 @@
   "history-request-pending-redo": "Via lasta refaro ankoraŭ ne estas konfirmita de la servilo.",
   "history-request-hint": "Reprovi ripetas la saman peton, do ĝi neniam povas malfari duan ŝanĝon.",
   "history-request-retry": "Reprovi",
-  "history-request-forget": "Forgesi ĝin"
+  "history-request-forget": "Forgesi ĝin",
+  "filter-recency-any": "Iam ajn",
+  "filter-recency-day": "Dum la lastaj 24 horoj",
+  "filter-recency-week": "Dum la lastaj 7 tagoj",
+  "filter-recency-month": "Dum la lastaj 30 tagoj",
+  "filter-recency-older": "Antaŭ pli ol 30 tagoj"
 }

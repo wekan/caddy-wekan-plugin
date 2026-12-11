@@ -2244,5 +2244,10 @@
   "history-request-pending-redo": "A kiszolgáló még nem erősítette meg az utolsó újraalkalmazást.",
   "history-request-hint": "Az újrapróbálkozás ugyanazt a kérést ismétli meg, így soha nem vonhat vissza egy második módosítást.",
   "history-request-retry": "Újrapróbálkozás",
-  "history-request-forget": "Kérés elfelejtése"
+  "history-request-forget": "Kérés elfelejtése",
+  "filter-recency-any": "Bármikor",
+  "filter-recency-day": "Az elmúlt 24 órában",
+  "filter-recency-week": "Az elmúlt 7 napban",
+  "filter-recency-month": "Az elmúlt 30 napban",
+  "filter-recency-older": "Több mint 30 napja"
 }
