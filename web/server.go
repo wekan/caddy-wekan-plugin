@@ -1146,6 +1146,7 @@ func (s *Server) boardPage(w http.ResponseWriter, r *http.Request, u *User) {
 	data["CanChangeAutoWidth"] = !guest && (sizes.Personal || b.Writable(u, "write", nil))
 	data["CanResizeLists"] = sizes.canResize(b.Writable(u, "write", nil))
 	data["CanResizeLanes"] = !guest && !sizes.LaneLocked
+	data["CardDragOff"] = rawB["allowsCardDragging"] == false
 	if b.MemberOf(u.ID) || u.IsAdmin { // not a write: what Card's hamburger shows
 		data["AskForMoveReason"] = rawB["askForMoveReason"] == true
 		data["CardDragRows"] = cardDragRowsOf(rawB, lang)
@@ -1992,9 +1993,14 @@ func (s *Server) moveCards(w http.ResponseWriter, r *http.Request, u *User) {
 	}
 	var req struct {
 		Moves []Move `json:"moves"`
+		Drag  bool   `json:"drag"`
 	}
 	if err := decodeJSON(r, &req); err != nil {
 		http.Error(w, err.Error(), http.StatusBadRequest)
+		return
+	}
+	if req.Drag && !s.boardAllows(r.Context(), b.ID, "allowsCardDragging") {
+		http.Error(w, "drag-disabled", http.StatusForbidden)
 		return
 	}
 	for _, m := range req.Moves {

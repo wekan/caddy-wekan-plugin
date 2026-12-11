@@ -4759,10 +4759,10 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     var target = dropTarget(event.client.x, event.client.y, moving);
     resetPosition(el);
     if (!target) return Promise.resolve(false);
-    return saveCardMove(wrapper, moving, target);
+    return saveCardMove(wrapper, moving, target, true);
   }
 
-  function saveCardMove(wrapper, moving, target) {
+  function saveCardMove(wrapper, moving, target, drag) {
     var place = sorts(target, moving.length);
     var moves = moving.map(function (card, i) {
       return {
@@ -4783,7 +4783,7 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
       method: 'POST',
       credentials: 'same-origin',
       headers: { 'Content-Type': 'application/json', 'X-Weddy-Page': pageId },
-      body: JSON.stringify({ moves: moves }),
+      body: JSON.stringify({ moves: moves, drag: !!drag }),
     }).then(function (res) { return res.ok; }, function () { return false; });
   }
 
@@ -4828,7 +4828,7 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
 
   if (window.interact) {
     interact.maxInteractions(Infinity); // MultiDrag: one interaction per pointer
-    interact('.js-minicard[data-card]').draggable({
+    interact('.board-wrapper:not([data-card-drag="off"]) .js-minicard[data-card]').draggable({
       allowFrom: '.js-minicard:not(.card-handle-mode), .js-card-drag-handle',
       ignoreFrom: 'button, a, input, select, textarea, .minicard-checklist-items[data-sort-url]:not([data-sort-url=""]) .js-checklist-item',
       inertia: false,
