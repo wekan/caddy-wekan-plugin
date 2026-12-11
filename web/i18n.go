@@ -34,6 +34,9 @@ type catalog struct {
 var translations catalog
 
 func langKey(s string) string {
+	if strings.EqualFold(strings.TrimSpace(s), "ca@valencia") {
+		return "ca-valencia"
+	}
 	return strings.ReplaceAll(strings.ToLower(strings.TrimSpace(s)), "_", "-")
 }
 
