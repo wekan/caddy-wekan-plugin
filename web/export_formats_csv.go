@@ -139,7 +139,7 @@ func formatMeisterTaskCsv(d extBoard) string {
 				tags = append(tags, t)
 			}
 		}
-		rows = append(rows, []string{project, section, name, i.Description, due, status, strings.Join(tags, "; ")})
+		rows = append(rows, []string{project, section, name, outlineCardBody(i), due, status, strings.Join(tags, "; ")})
 	}
 	return writeCSVRows(rows, csvField, "\r\n")
 }
