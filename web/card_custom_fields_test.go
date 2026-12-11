@@ -593,7 +593,7 @@ func TestCardCustomFieldsMultiAndTemplate(t *testing.T) {
 		t.Helper()
 		status, _ := methodCall(t, w, ann, "/customFields/update",
 			`[{"_id":"fmulti"},{"$set":{"settings.dropdownItems":{"previous":`+previous+
-				`,"items":[{"id":"blue","name":"Azure"},{"id":"","name":"Green"}]}}}]`)
+				`,"items":[{"id":"","name":"Green"},{"id":"blue","name":"Azure"}]}}}]`)
 		return status
 	}
 	previous := `[{"id":"red","name":"Red"},{"id":"blue","name":"Blue"}]`
@@ -616,7 +616,13 @@ func TestCardCustomFieldsMultiAndTemplate(t *testing.T) {
 	if len(options) != 2 {
 		t.Fatalf("expected renamed and new options: %v", options)
 	}
-	option := asM(options[0])
+	if first := asM(options[0]); first["name"] != "Green" || first["_id"] == "red" || first["_id"] == "blue" {
+		t.Fatalf("new option should appear first with a fresh ID: %v", first)
+	}
+	option := asM(options[1])
+	if option["_id"] != "blue" || option["name"] != "Azure" {
+		t.Fatalf("renamed option should appear second with its original ID: %v", option)
+	}
 	if option["openProjectHref"] != "/api/v3/users/9" || option["openProjectWeight"] != "1.25" {
 		t.Errorf("card editor lost option metadata: %v", option)
 	}
