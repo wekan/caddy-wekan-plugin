@@ -7,10 +7,11 @@ if .CardFieldsShown
   .card-details-group.card-details-group-custom-fields
     //- cardSectionHeader: its caret folds the section; the hamburger and,
       while open, the layout toggle (one per row, or a grid) beside it.
-    h3.card-details-item-title.js-toggle-card-section(data-section="customFields", role="button", tabindex="0")
-      i.fa.fa-caret-down
-      i.fa.fa-list-alt
-      |  {{t $.L "custom-fields"}}
+    h3.card-details-item-title.js-toggle-card-section(data-section="customFields")
+      button.card-details-section-toggle(type="button", aria-expanded="true")
+        i.fa.fa-caret-down
+        i.fa.fa-list-alt
+        |  {{t $.L "custom-fields"}}
       if not .LinkedTemplateFields
         a.card-details-section-menu.js-open-custom-fields-settings(href="#", title="{{t $.L `custom-fields`}}", aria-label="{{t $.L `custom-fields`}}")
           i.fa.fa-navicon

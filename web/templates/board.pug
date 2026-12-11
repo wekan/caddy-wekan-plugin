@@ -2197,9 +2197,10 @@
           each sec in .CardSections
             .card-details-section(data-card-section="{{.ID}}", class="card-details-section-{{.ID}}")
               if .Header
-                h3.card-details-item-title.js-toggle-card-section(data-section="{{.ID}}", role="button", tabindex="0")
-                  i.fa(class="{{.Icon}}", aria-hidden="true")
-                  |  {{.Title}}
+                h3.card-details-item-title.js-toggle-card-section(data-section="{{.ID}}")
+                  button.card-details-section-toggle(type="button", aria-expanded="true")
+                    i.fa(class="{{.Icon}}", aria-hidden="true")
+                    |  {{.Title}}
               .card-details-section-body
                 if eq .ID "labels"
                   | {{template "_cardsec_labels" $}}
@@ -2261,9 +2262,10 @@
                   | {{template "_cardsec_attachments" $}}
                 else if eq .ID "comments"
                   | {{template "_cardsec_comments" $}}
-      h3.card-details-item-title.js-toggle-card-section(data-section="activities", role="button", tabindex="0")
-        i.fa.fa-caret-right
-        |  {{t $.L "activities"}}
+      h3.card-details-item-title.js-toggle-card-section(data-section="activities")
+        button.card-details-section-toggle(type="button", aria-expanded="false")
+          i.fa.fa-caret-right
+          |  {{t $.L "activities"}}
       .card-details-section.js-card-section.is-hidden(data-section="activities")
         .activities.js-card-activities
           each act in .CardActivities

@@ -1,9 +1,10 @@
 //- The opened card's poker section (card_sections.go), called with the page's data.
 if .Poker
   .card-details-group.card-details-group-poker
-    h3.card-details-item-title.js-toggle-card-section(data-section="poker", role="button", tabindex="0")
-      i.fa.fa-caret-down
-      |  {{t $.L "poker-question"}}
+    h3.card-details-item-title.js-toggle-card-section(data-section="poker")
+      button.card-details-section-toggle(type="button", aria-expanded="true")
+        i.fa.fa-caret-down
+        |  {{t $.L "poker-question"}}
     .card-details-section(data-section="poker")
       .viewer {{.Poker.Question}}
       if .Poker.CanVote

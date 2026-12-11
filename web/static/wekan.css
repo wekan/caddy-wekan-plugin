@@ -517,7 +517,7 @@ body.is-dragging-checklist-item { user-select: none; -webkit-user-select: none; 
 .card-details-group-description textarea.js-new-description-input { width: 100%; min-height: 8em; }
 
 /* listBody.jade's closed bottom composer, hidden while the composer is open. */
-.open-minicard-composer { display: block; padding: .3em .5em; color: #5e6c84; text-decoration: none; }
+.open-minicard-composer { display: block; padding: .3em .5em; color: #45536a; text-decoration: none; }
 .open-minicard-composer:hover { background: rgba(9,30,66,.08); color: #172b4d; }
 .js-list:has(form.js-card-composer) .open-minicard-composer { display: none; }
 .minicard-composer textarea { width: 100%; border: 0; resize: both; min-height: 3em; }
@@ -1647,3 +1647,16 @@ body.desktop-mode .minicard .badges { clear: both; }
   min-width: 24px;
   min-height: 24px;
 }
+
+.card-details-section-toggle {
+  background: transparent;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+  min-height: 24px;
+  padding: 0 4px;
+  text-align: start;
+}
+
+.custom-fields-layout-toggle { min-width: 24px; min-height: 24px; }

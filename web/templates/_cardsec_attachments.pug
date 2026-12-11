@@ -4,13 +4,14 @@
   thumbnail or its extension, which opens attachmentViewer - with its
   name, size and actions.
 .card-checklist-attachmentGallery.card-attachmentGallery
-  h3.card-details-item-title.js-toggle-card-section(data-section="attachments", role="button", tabindex="0")
-    i.fa.fa-caret-down
-    i.fa.fa-paperclip
-    |  {{t $.L "attachments"}}
-    if .CardAttachmentCount
-      span.card-details-item-count.card-attachment-count
-        | ({{.CardAttachmentCount}})
+  h3.card-details-item-title.js-toggle-card-section(data-section="attachments")
+    button.card-details-section-toggle(type="button", aria-expanded="true")
+      i.fa.fa-caret-down
+      i.fa.fa-paperclip
+      |  {{t $.L "attachments"}}
+      if .CardAttachmentCount
+        span.card-details-item-count.card-attachment-count
+          | ({{.CardAttachmentCount}})
   .attachment-gallery.attachments.js-attachments
     if .CanAddAttachment
       a.card-label.add-label.add-attachment.js-add-attachment(href="#", title="{{t $.L `add-attachment`}}", aria-label="{{t $.L `add-attachment`}}")

@@ -1,9 +1,10 @@
 //- The opened card's vote section (card_sections.go), called with the page's data.
 if .Vote
   .card-details-group.card-details-group-vote
-    h3.card-details-item-title.js-toggle-card-section(data-section="vote", role="button", tabindex="0")
-      i.fa.fa-caret-down
-      |  {{t $.L "vote-question"}}
+    h3.card-details-item-title.js-toggle-card-section(data-section="vote")
+      button.card-details-section-toggle(type="button", aria-expanded="true")
+        i.fa.fa-caret-down
+        |  {{t $.L "vote-question"}}
     .card-details-section(data-section="vote")
       .vote-result
         if .Vote.Public
