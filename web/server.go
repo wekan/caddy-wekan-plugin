@@ -2659,8 +2659,8 @@ func (s *Server) cardTitlePage(w http.ResponseWriter, r *http.Request, u *User) 
 		http.Error(w, "your role on this board cannot change it", http.StatusForbidden)
 		return
 	}
-	if title == "" || len(title) > 10000 {
-		http.Error(w, "a card needs a title", http.StatusBadRequest)
+	if !r.PostForm.Has("title") || len(title) > 10000 {
+		http.Error(w, "invalid card title", http.StatusBadRequest)
 		return
 	}
 	if title != c.Title {

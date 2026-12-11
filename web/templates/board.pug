@@ -2232,7 +2232,7 @@
           i.fa.fa-file-text-o.card-details-description-badge(title="{{t $.L `description`}}")
         if .CanEdit
           form.js-card-details-title.js-inlined-form.is-hidden(method="post", action="/b/{{.Board.ID}}/cards/{{.Card.ID}}/title", up-submit, up-target=".board-wrapper")
-            textarea.js-edit-card-title(name="title", rows="2", dir="auto", aria-label="{{t $.L `title`}}", required) {{.Card.Title}}
+            textarea.js-edit-card-title(name="title", rows="2", dir="auto", aria-label="{{t $.L `title`}}") {{.Card.Title}}
             button.primary(type="submit") {{t $.L "save"}}
         if .CardMaximized
           a.js-minimize-card-details(href="#", title="{{t $.L `minimize-card`}}", aria-label="{{t $.L `minimize-card`}}") 🗗

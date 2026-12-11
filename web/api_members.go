@@ -67,10 +67,10 @@ var dateFields = []string{"dueAt", "startAt", "endAt", "receivedAt"}
 func cardFields(req map[string]any) (bson.M, bson.M, error) {
 	set, unset := bson.M{}, bson.M{}
 	if v, ok := req["title"]; ok {
-		t, _ := v.(string)
+		t, ok := v.(string)
 		t = strings.TrimSpace(t)
-		if t == "" || len(t) > 1000 {
-			return nil, nil, errors.New("a card needs a title")
+		if !ok || len(t) > 1000 {
+			return nil, nil, errors.New("invalid card title")
 		}
 		set["title"] = t
 	}
