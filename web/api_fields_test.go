@@ -3,6 +3,8 @@ package web
 import (
 	"context"
 	"fmt"
+	"net/http"
+	"net/url"
 	"os"
 	"path/filepath"
 	"reflect"
@@ -182,6 +184,38 @@ func TestRESTCustomFieldEditAndDropdownItems(t *testing.T) {
 	if scalars["currencyCode"] != "EUR" || scalars["stringtemplateFormat"] != "%{card.title} 漢" ||
 		scalars["stringtemplateSeparator"] != "" {
 		t.Fatalf("invalid scalar requests changed stored settings: %v", scalars)
+	}
+	postForm := func(method, path string, fields url.Values) int {
+		t.Helper()
+		req, err := http.NewRequest(method, path, strings.NewReader(fields.Encode()))
+		if err != nil {
+			t.Fatal(err)
+		}
+		req.Header.Set("Content-Type", "application/x-www-form-urlencoded")
+		req.Header.Set("Authorization", "Bearer "+a)
+		res, err := testClient.Do(req)
+		if err != nil {
+			t.Fatal(err)
+		}
+		defer res.Body.Close()
+		return res.StatusCode
+	}
+	formSettings := `{"currencyCode":"CHF","stringtemplateSeparator":" / "}`
+	if code := postForm("POST", base, url.Values{"name": {"Form field"}, "type": {"currency"}, "settings": {formSettings}}); code != 200 {
+		t.Fatalf("form creation with settings: %d", code)
+	}
+	if code := postForm("PUT", field, url.Values{"settings": {formSettings}}); code != 200 {
+		t.Fatalf("form update with settings: %d", code)
+	}
+	if settings := docMap(get()["settings"].(bson.D)); settings["currencyCode"] != "CHF" ||
+		settings["stringtemplateSeparator"] != " / " {
+		t.Fatalf("form settings were not stored: %v", settings)
+	}
+	if code := postForm("PUT", field, url.Values{"settings": {"null"}}); code != 400 {
+		t.Fatalf("null form settings: %d", code)
+	}
+	if code := call(t, "PUT", field, a, `{"settings":"{}"}`, nil); code != 400 {
+		t.Fatalf("string settings in a JSON body: %d", code)
 	}
 	const metadata = `{"settings":{"dropdownItems":[{"_id":"mapped","name":"Mapped","openProjectHref":"/api/v3/users/9","openProjectLabel":"Imported","openProjectWeight":"1.25","openProjectUnweighted":false}]}}`
 	if code := call(t, "PUT", field, a, metadata, nil); code != 200 {

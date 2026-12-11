@@ -257,13 +257,14 @@ func (s *Server) apiAddCustomField(w http.ResponseWriter, r *http.Request, u *Us
 		return
 	}
 	var req struct {
-		Name                string          `json:"name"`
-		Type                string          `json:"type"`
-		Settings            json.RawMessage `json:"settings"`
-		ShowOnCard          bool            `json:"showOnCard"`
-		AutomaticallyOnCard bool            `json:"automaticallyOnCard"`
-		ShowLabelOnMiniCard bool            `json:"showLabelOnMiniCard"`
-		ShowSumAtTopOfList  bool            `json:"showSumAtTopOfList"`
+		Name     string          `json:"name"`
+		Type     string          `json:"type"`
+		Settings json.RawMessage `json:"settings"`
+
+		ShowOnCard          bool `json:"showOnCard"`
+		AutomaticallyOnCard bool `json:"automaticallyOnCard"`
+		ShowLabelOnMiniCard bool `json:"showLabelOnMiniCard"`
+		ShowSumAtTopOfList  bool `json:"showSumAtTopOfList"`
 	}
 	if err := decodeJSON(r, &req); err != nil {
 		apiError(w, http.StatusBadRequest, err.Error())
@@ -276,7 +277,14 @@ func (s *Server) apiAddCustomField(w http.ResponseWriter, r *http.Request, u *Us
 	}
 	settings := map[string]any{}
 	if req.Settings != nil {
-		if err := json.Unmarshal(req.Settings, &settings); err != nil || settings == nil {
+		var value any
+		if err := json.Unmarshal(req.Settings, &value); err != nil {
+			apiError(w, http.StatusBadRequest, "settings is an object")
+			return
+		}
+		var ok bool
+		settings, ok = customFieldSettingsObject(r, value)
+		if !ok {
 			apiError(w, http.StatusBadRequest, "settings is an object")
 			return
 		}

@@ -2,6 +2,8 @@ package web
 
 import (
 	"context"
+	"encoding/json"
+	"mime"
 	"net/http"
 	"regexp"
 	"slices"
@@ -140,6 +142,25 @@ func validCustomFieldImportSettings(settings map[string]any) bool {
 	return true
 }
 
+func customFieldSettingsObject(r *http.Request, value any) (map[string]any, bool) {
+	if settings, ok := value.(map[string]any); ok && settings != nil {
+		return settings, true
+	}
+	contentType, _, _ := mime.ParseMediaType(r.Header.Get("Content-Type"))
+	if contentType != "application/x-www-form-urlencoded" && contentType != "multipart/form-data" {
+		return nil, false
+	}
+	text, ok := value.(string)
+	if !ok {
+		return nil, false
+	}
+	var settings map[string]any
+	if err := json.Unmarshal([]byte(text), &settings); err != nil || settings == nil {
+		return nil, false
+	}
+	return settings, true
+}
+
 func (s *Server) apiEditCustomField(w http.ResponseWriter, r *http.Request, u *User) {
 	b := s.apiBoardFor(w, r, u, true)
 	if b == nil {
@@ -172,7 +193,7 @@ func (s *Server) apiEditCustomField(w http.ResponseWriter, r *http.Request, u *U
 		set["type"] = typ
 	}
 	if v, ok := req["settings"]; ok {
-		settings, isMap := v.(map[string]any)
+		settings, isMap := customFieldSettingsObject(r, v)
 		if !isMap {
 			apiError(w, http.StatusBadRequest, "settings is an object")
 			return
