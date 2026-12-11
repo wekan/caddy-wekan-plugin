@@ -2,6 +2,7 @@ package web
 
 import (
 	"context"
+	"fmt"
 	"net/http"
 	"net/url"
 	"reflect"
@@ -642,6 +643,28 @@ func TestCardCustomFieldsMultiAndTemplate(t *testing.T) {
 	}
 	if got, ok := value("fmulti").(bson.A); !ok || len(got) != 1 || got[0] != "blue" {
 		t.Errorf("existing selection must keep its option ID: %v", value("fmulti"))
+	}
+	previous = fmt.Sprintf(`[{"id":%q,"name":"Green"},{"id":"blue","name":"Azure"}]`, asM(options[0])["_id"])
+	if code, answer := methodCall(t, w, ann, "/customFields/update",
+		`[{"_id":"fmulti"},{"$set":{"settings.dropdownItems":{"previous":`+previous+`,"items":[]}}}]`); code != http.StatusOK {
+		t.Fatalf("clear options: %d %v", code, answer)
+	}
+	if err := w.db.Collection("customFields").FindOne(ctx, bson.M{"_id": "fmulti"}).Decode(&definition); err != nil {
+		t.Fatal(err)
+	}
+	if cleared, ok := nestedField(definition, "settings", "dropdownItems").(bson.A); !ok || len(cleared) != 0 {
+		t.Fatalf("expected an explicit empty options array: %v", definition)
+	}
+	if code, answer := methodCall(t, w, ann, "/customFields/update",
+		`[{"_id":"fmulti"},{"$set":{"settings.dropdownItems":{"previous":[],"items":[{"id":"","name":"After clear"}]}}}]`); code != http.StatusOK {
+		t.Fatalf("add an option after clearing: %d %v", code, answer)
+	}
+	if err := w.db.Collection("customFields").FindOne(ctx, bson.M{"_id": "fmulti"}).Decode(&definition); err != nil {
+		t.Fatal(err)
+	}
+	if rebuilt, ok := nestedField(definition, "settings", "dropdownItems").(bson.A); !ok || len(rebuilt) != 1 ||
+		asM(rebuilt[0])["name"] != "After clear" {
+		t.Fatalf("expected the new option after clearing: %v", definition)
 	}
 	_, _ = w.db.Collection("customFields").InsertOne(ctx,
 		bson.M{"_id": "fempty", "boardIds": bson.A{b.ID}, "name": "Initial option", "type": "dropdown"})
