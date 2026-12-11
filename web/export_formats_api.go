@@ -272,6 +272,16 @@ func formatKanboard(d extBoard) any {
 		if value := jsGet(i.CustomFields, "Reference"); value != nil {
 			t.Reference = cdString(value)
 		}
+		for _, field := range i.CustomFields {
+			switch field.Key {
+			case "Time estimate (hours)", "Score", "Reference":
+				continue
+			}
+			if t.Description != "" {
+				t.Description += "\n"
+			}
+			t.Description += field.Key + ": " + cdString(field.Value)
+		}
 		out.Tasks = append(out.Tasks, t)
 	}
 	return out
