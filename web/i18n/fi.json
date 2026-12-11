@@ -1,4 +1,5 @@
 {
+  "card-comments-title": "Tässä kortissa on %s kommenttia.",
   "activity-added-label": "lisätty nimilappu '%s' kohteeseen %s",
   "activity-checked-item": "ruksattu %s tarkistuslistassa %s / %s",
   "activity-checklist-completed": "saatiin valmiiksi tarkistuslista %s / %s",

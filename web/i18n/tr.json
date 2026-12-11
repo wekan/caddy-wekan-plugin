@@ -1,4 +1,5 @@
 {
+  "card-comments-title": "Bu kartta %s yorum var.",
   "activity-added-label": "%s öğesine %setiketi eklendi",
   "activity-checked-item": "%s öğesi %s kontrol listesinde, %s içinde işaretlendi",
   "activity-checklist-completed": "%s kontrol listesi %s içinde tamamlandı",

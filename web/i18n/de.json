@@ -1,4 +1,5 @@
 {
+  "card-comments-title": "Diese Karte hat %s Kommentar(e).",
   "activity-added-label": "fügte Label '%s' zu %s hinzu",
   "activity-checked-item": "erledigt %s in Checkliste %s von %s",
   "activity-checklist-completed": "hat die Checkliste %s von %s abgeschlossen",

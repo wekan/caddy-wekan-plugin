@@ -3,6 +3,7 @@ package web
 import (
 	"context"
 	"slices"
+	"strconv"
 	"strings"
 	"time"
 	"unicode/utf8"
@@ -176,6 +177,7 @@ func (s *Server) annotateMinicards(ctx context.Context, b *Board, viewer *User, 
 	comments := map[string][]string{}
 	more := map[string]bool{}
 	commentCounts := map[minicardCardSource]int{}
+	commentTexts := map[minicardCardSource]string{}
 	commentIDs := append(bson.A{}, cardIDs...)
 	for _, card := range all {
 		source := card.minicardCommentSource
@@ -185,9 +187,7 @@ func (s *Server) annotateMinicards(ctx context.Context, b *Board, viewer *User, 
 	}
 	if (showComments || show.commentCount) && len(commentIDs) > 0 {
 		projection := bson.M{"cardId": 1, "boardId": 1}
-		if showComments {
-			projection["text"] = 1
-		}
+		projection["text"] = 1
 		cur, err := s.db.Collection("card_comments").Find(ctx, bson.M{"cardId": dbIn(commentIDs)},
 			options.Find().SetSort(bson.D{{Key: "createdAt", Value: -1}}).SetProjection(projection))
 		if err == nil {
@@ -197,7 +197,14 @@ func (s *Server) annotateMinicards(ctx context.Context, b *Board, viewer *User, 
 				id := docString(d, "cardId")
 				boardID := docString(d, "boardId")
 				if show.commentCount {
-					commentCounts[minicardCardSource{BoardID: boardID, CardID: id}]++
+					source := minicardCardSource{BoardID: boardID, CardID: id}
+					commentCounts[source]++
+					switch commentCounts[source] {
+					case 1:
+						commentTexts[source] = docString(d, "text")
+					case 2:
+						delete(commentTexts, source)
+					}
 				}
 				if !showComments || boardID != b.ID {
 					continue
@@ -330,6 +337,7 @@ func (s *Server) annotateMinicards(ctx context.Context, b *Board, viewer *User, 
 				}
 				c.MinicardTextNoteCount = noteCounts[c.ID]
 				c.MinicardCommentCount = commentCounts[c.minicardCommentSource]
+				c.minicardCommentText = commentTexts[c.minicardCommentSource]
 				c.MinicardComments, c.MinicardMoreComments = comments[c.ID], more[c.ID]
 			}
 		}
@@ -467,4 +475,11 @@ func (s *Server) minicardChecklists(ctx context.Context, cardIDs bson.A, count b
 		}
 	}
 	return out
+}
+
+func (c Card) MinicardCommentTitle(lang string) string {
+	if c.MinicardCommentCount == 1 && strings.TrimSpace(c.minicardCommentText) != "" {
+		return c.minicardCommentText
+	}
+	return strings.Replace(tr(lang, "card-comments-title"), "%s", strconv.Itoa(c.MinicardCommentCount), 1)
 }

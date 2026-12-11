@@ -1,4 +1,5 @@
 {
+  "card-comments-title": "ਇਸ ਕਾਰਡ ਵਿੱਚ %s ਟਿੱਪਣੀ ਹੈ।",
   "activity-added-label": "%s ਵਿੱਚ '%s' ਲੇਬਲ ਜੋੜਿਆ ਗਿਆ",
   "activity-checked-item": "%s ਚੈੱਕਲਿਸਟ %s %s ਵਿੱਚ ਚੈੱਕ ਕੀਤਾ ਗਿਆ",
   "activity-checklist-completed": "ਪੂਰੀ ਕੀਤੀ ਚੈਕਲਿਸਟ %s of %s",

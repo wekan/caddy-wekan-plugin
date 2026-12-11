@@ -1,4 +1,5 @@
 {
+  "card-comments-title": "該卡片有 %s 條評論",
   "activity-added-label": "增加標籤%s至%s",
   "activity-checked-item": "勾選 %s 於清單 %s 共 %s",
   "activity-checklist-completed": "已完成待辦清單 %s 共 %s 項",

@@ -1,4 +1,5 @@
 {
+  "card-comments-title": "%s 件のコメントがあります。",
   "activity-added-label": "ラベル '%s' を %s に追加しました",
   "activity-checked-item": "チェックされました %s チェックリスト %s / %s",
   "activity-checklist-completed": "チェックリスト%s / %s が完了しました",

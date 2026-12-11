@@ -1,4 +1,5 @@
 {
+  "card-comments-title": "Acest card are %s comentarii.",
   "activity-added-label": "a adăugat eticheta «%s» la %s",
   "activity-checked-item": "a bifat %s în lista de verificare %s de pe %s",
   "activity-checklist-completed": "a finalizat lista de verificare %s de pe %s",

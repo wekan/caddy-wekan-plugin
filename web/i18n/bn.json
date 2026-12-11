@@ -1,4 +1,5 @@
 {
+  "card-comments-title": "এই কার্ডে %sটি মন্তব্য আছে।",
   "activity-added-label": "%s-এ '%s' লেবেল যোগ করেছেন",
   "activity-checked-item": "%s-এর যাচাইতালিকা %s-তে %s চিহ্নিত করেছেন",
   "activity-checklist-completed": "%s-এর যাচাইতালিকা %s সম্পূর্ণ করেছেন",

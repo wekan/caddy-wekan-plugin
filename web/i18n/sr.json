@@ -1,4 +1,5 @@
 {
+  "card-comments-title": "На овој картици у расправи је исказано %s мишљења.",
   "activity-added-label": "залепљена налепница '%s' на %s",
   "activity-checked-item": "пријављује да је обавио помоћни задатак %s са списка %s у картици %s",
   "activity-checklist-completed": "је испунио све са контролне листе %s у картици %s",

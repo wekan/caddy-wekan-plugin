@@ -1,4 +1,5 @@
 {
+  "card-comments-title": "Αυτή η κάρτα έχει %s σχόλιο.",
   "activity-added-label": "πρόσθεσε την ετικέτα '%s' στο %s",
   "activity-checked-item": "επιλέχθηκε %s στη λίστα ελέγχου - checlist %s του %s",
   "activity-checklist-completed": "ολοκλήρωσε τη λίστα ελέγχου %s του %s",

@@ -1,4 +1,5 @@
 {
+  "card-comments-title": "Este cartão possui %s comentários.",
   "activity-added-label": "adicionada etiqueta '%s' para %s",
   "activity-checked-item": "marcado %s na lista de verificação %s de %s",
   "activity-checklist-completed": "listas de verificação completas %s de %s",

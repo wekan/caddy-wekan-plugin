@@ -1,4 +1,5 @@
 {
+  "card-comments-title": "Ця картка має %s коментар.",
   "activity-added-label": "додано мітку '%s' до %s",
   "activity-checked-item": "позначено виконаним %s у контрольному списку %s об’єкта %s",
   "activity-checklist-completed": "завершено контрольний список %s у %s",

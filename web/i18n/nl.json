@@ -1,4 +1,5 @@
 {
+  "card-comments-title": "Deze kaart heeft %s aantekening(en).",
   "activity-added-label": "label toegevoegd '%s' aan %s",
   "activity-checked-item": "%s aangevinkt in checklist %s van %s",
   "activity-checklist-completed": "checklist %s afgewerkt van %s",

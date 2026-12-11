@@ -1,4 +1,5 @@
 {
+  "card-comments-title": "Тази карта има %s коментар.",
   "activity-added-label": "добави етикет '%s' към %s",
   "activity-checked-item": "отбеляза%s в списък със задачи %s на %s",
   "activity-checklist-completed": "завършен списък със задачи %s на %s",

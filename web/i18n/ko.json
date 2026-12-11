@@ -1,4 +1,5 @@
 {
+  "card-comments-title": "이 카드에 %s 코멘트가 있습니다.",
   "activity-added-label": "라벨 '%s' 을(를) %s 에 추가했습니다",
   "activity-checked-item": "%s의 체크리스트 %s에서 %s를 체크함",
   "activity-checklist-completed": "%s의 %s 체크리스트를 작성함",

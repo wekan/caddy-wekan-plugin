@@ -1,4 +1,5 @@
 {
+  "card-comments-title": "Detta kort har %s kommentar.",
   "activity-added-label": "lade till etiketten '%s' till %s",
   "activity-checked-item": "klarmarkerade %s i checklistan %s av %s",
   "activity-checklist-completed": "slutförde checklista %s av %s",

@@ -2194,7 +2194,7 @@
                                   span.badge-text {{$c.MinicardVote.Negative}}
                             else if eq .Key "commentCount"
                               if $c.MinicardCommentCount
-                                .badge.minicard-comment-count(title="{{t $.L `comments`}}")
+                                .badge.minicard-comment-count(title="{{$c.MinicardCommentTitle $.L}}")
                                   span.badge-icon.badge-comment.badge-text
                                     i.fa.fa-comment-o
                                     |  {{$c.MinicardCommentCount}}
