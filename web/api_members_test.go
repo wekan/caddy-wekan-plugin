@@ -84,10 +84,19 @@ func TestRESTLabelsMembersDates(t *testing.T) {
 	if code := call(t, "POST", board+"/members/"+u.ID+"/add", o.Token, `{"action":"add","role":"admin"}`, nil); code != 403 {
 		t.Fatalf("negative: a non-admin member adds members: %d", code)
 	}
-	call(t, "POST", board+"/members/"+v.ID+"/add", a.Token, `{"action":"add","role":"admin"}`, nil)
+	if code := call(t, "POST", board+"/members/"+v.ID+"/add", a.Token, `{"action":"add","role":"admin"}`, nil); code != 200 {
+		t.Fatalf("repeated add: %d", code)
+	}
+	_ = w.db.Collection("boards").FindOne(context.Background(), bson.M{"_id": b.ID}).Decode(&brd)
+	if !brd.MemberOf(v.ID) || brd.AdminOf(v.ID) || len(brd.Members) != 2 {
+		t.Fatalf("repeated add preserves the active member's role and entry: %+v", brd.Members)
+	}
+	if code := call(t, "POST", board+"/members/"+v.ID, a.Token, `{"role":"admin"}`, nil); code != 200 {
+		t.Fatalf("set member role: %d", code)
+	}
 	_ = w.db.Collection("boards").FindOne(context.Background(), bson.M{"_id": b.ID}).Decode(&brd)
 	if !brd.AdminOf(v.ID) || len(brd.Members) != 2 {
-		t.Fatalf("role=admin makes an admin, without a second entry: %+v", brd.Members)
+		t.Fatalf("role update makes an admin without a second entry: %+v", brd.Members)
 	}
 
 	// Card members: only board members.
