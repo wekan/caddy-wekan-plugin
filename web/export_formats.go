@@ -398,7 +398,7 @@ func (s *Server) collectExternal(ctx context.Context, b *Board, u *User, format 
 	var jiraTimeIds [2]string
 	var taigaPointsField string
 	var nativeJiraFields map[string]bool
-	if (format == "taskwarrior" || format == "github" || format == "gitea" || format == "forgejo" || format == "gitlab" || format == "openproject" || format == "kanboard" || format == "orgmode" || format == "trello" || format == "trellozip" || format == "asana" || format == "zenkit" || format == "linear" || format == "quire" || format == "pivotal" || format == "redmine" || format == "clickup" || format == "ticktick" || format == "notion" || format == "focalboard" || format == "obsidian" || format == "vikunja" || format == "tasksorg" || format == "superproductivity" || format == "planner" || format == "teamwork" || format == "monday" || format == "businessmap" || format == "wrike" || format == "azuredevops" || format == "mslists" || format == "jira" || format == "taiga") && want.has("custom-fields") {
+	if (format == "opml" || format == "taskwarrior" || format == "github" || format == "gitea" || format == "forgejo" || format == "gitlab" || format == "openproject" || format == "kanboard" || format == "orgmode" || format == "trello" || format == "trellozip" || format == "asana" || format == "zenkit" || format == "linear" || format == "quire" || format == "pivotal" || format == "redmine" || format == "clickup" || format == "ticktick" || format == "notion" || format == "focalboard" || format == "obsidian" || format == "vikunja" || format == "tasksorg" || format == "superproductivity" || format == "planner" || format == "teamwork" || format == "monday" || format == "businessmap" || format == "wrike" || format == "azuredevops" || format == "mslists" || format == "jira" || format == "taiga") && want.has("custom-fields") {
 		exportFields = s.fieldReaderFor(ctx, b, u)
 		if format == "taiga" && want.has("scrum") {
 			settings := asM(bdoc["scrum"])
@@ -761,7 +761,14 @@ func formatOpml(d extBoard) string {
 						categories = append(categories, category)
 					}
 				}
-				return outline(i.Title, i.Description, isClosedList(i.ListTitle), created, strings.Join(categories, ","), cks, ind)
+				notes := []string{}
+				if i.Description != "" {
+					notes = append(notes, i.Description)
+				}
+				for _, field := range i.CustomFields {
+					notes = append(notes, field.Key+": "+cdString(field.Value))
+				}
+				return outline(i.Title, strings.Join(notes, "\n"), isClosedList(i.ListTitle), created, strings.Join(categories, ","), cks, ind)
 			})
 		}
 		body = append(body, outline(t, "", false, "", "", kids, "    "))
