@@ -129,3 +129,17 @@ func TestTemplateRegexNestedLiteralRange(t *testing.T) {
 		}
 	}
 }
+
+func TestTemplateRegexAnchoredNestedRepeat(t *testing.T) {
+	value := strings.Repeat("a", 2000)
+	for _, test := range []struct{ value, pattern, flags, want string }{
+		{value, `\A(?:a{1000}){2}\z`, "", "X"},
+		{value + "!", `\A(?:a{1000}){2}\z`, "", value + "!"},
+		{"before\n" + value + "\nafter", "^(?:a{1000}){2}$", "m", "before\nX\nafter"},
+	} {
+		got, ok := templateRegexReplace(test.value, test.pattern, test.flags, "X")
+		if !ok || got != test.want {
+			t.Errorf("%s: success %v, output length %d, want %d", test.pattern, ok, len(got), len(test.want))
+		}
+	}
+}
