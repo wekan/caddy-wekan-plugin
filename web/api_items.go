@@ -556,7 +556,7 @@ func (s *Server) apiSwimlaneCards(w http.ResponseWriter, r *http.Request, u *Use
 	}
 	sw := r.PathValue("swimlane")
 	if !validID(sw) {
-		writeJSON(w, http.StatusOK, []bson.M{})
+		writeConditionalJSON(w, r, []bson.M{})
 		return
 	}
 	cards := s.findCards(w, r, bson.M{"boardId": b.ID, "swimlaneId": eq(sw), "archived": false})
@@ -573,7 +573,7 @@ func (s *Server) apiSwimlaneCards(w http.ResponseWriter, r *http.Request, u *Use
 		out = append(out, item)
 	}
 	s.addCardRelatedCounts(r, b.ID, out)
-	writeJSON(w, http.StatusOK, out)
+	writeConditionalJSON(w, r, out)
 }
 
 func addCardSyncFields(reader *fieldReader, card bson.M, item map[string]any) {

@@ -1,8 +1,10 @@
 package web
 
 import (
+	"crypto/sha256"
 	"encoding/json"
 	"errors"
+	"fmt"
 	"math"
 	"mime"
 	"net"
@@ -82,6 +84,29 @@ func writeJSON(w http.ResponseWriter, status int, v any) {
 	w.Header().Set("Content-Type", "application/json")
 	w.WriteHeader(status)
 	_ = json.NewEncoder(w).Encode(v)
+}
+
+func writeConditionalJSON(w http.ResponseWriter, r *http.Request, value any) {
+	body, err := json.Marshal(value)
+	if err != nil {
+		apiError(w, http.StatusInternalServerError, err.Error())
+		return
+	}
+	body = append(body, '\n')
+	tag := fmt.Sprintf(`"%x"`, sha256.Sum256(body))
+	w.Header().Set("ETag", tag)
+	w.Header().Set("Cache-Control", "private, no-cache")
+	for _, header := range r.Header.Values("If-None-Match") {
+		for _, candidate := range strings.Split(header, ",") {
+			candidate = strings.TrimSpace(candidate)
+			if candidate == "*" || strings.TrimPrefix(candidate, "W/") == tag {
+				w.WriteHeader(http.StatusNotModified)
+				return
+			}
+		}
+	}
+	w.Header().Set("Content-Type", "application/json")
+	_, _ = w.Write(body)
 }
 
 func apiError(w http.ResponseWriter, status int, msg string) {
@@ -362,8 +387,13 @@ func (s *Server) idTitles(w http.ResponseWriter, r *http.Request, coll string, f
 		apiError(w, http.StatusInternalServerError, err.Error())
 		return
 	}
-	if docs == nil {
-		docs = docs[:0]
+	if coll == "lists" {
+		if docs == nil {
+			writeConditionalJSON(w, r, []any{})
+			return
+		}
+		writeConditionalJSON(w, r, docs)
+		return
 	}
 	writeJSON(w, http.StatusOK, docs)
 }
@@ -431,7 +461,7 @@ func (s *Server) apiCards(w http.ResponseWriter, r *http.Request, u *User) {
 		out = append(out, item)
 	}
 	s.addCardRelatedCounts(r, b.ID, out)
-	writeJSON(w, http.StatusOK, out)
+	writeConditionalJSON(w, r, out)
 }
 
 // apiCardsCount: the board's or a list's open cards, as WeKan answers
