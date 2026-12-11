@@ -57,6 +57,18 @@ func thumbnailMIME(a *Attachment) string {
 	typ := strings.ToLower(strings.TrimSpace(strings.SplitN(a.Type, ";", 2)[0]))
 	if typ == "application/octet-stream" {
 		switch strings.ToLower(filepath.Ext(a.Name)) {
+		case ".tga":
+			return "image/x-tga"
+		case ".pcx":
+			return "image/x-pcx"
+		case ".wbmp":
+			return "image/vnd.wap.wbmp"
+		case ".qoi":
+			return "image/qoi"
+		case ".pam":
+			return "image/x-portable-arbitrarymap"
+		case ".pbm", ".pgm", ".ppm", ".pnm":
+			return "image/x-portable-anymap"
 		case ".ff", ".farbfeld":
 			return "image/farbfeld"
 		case ".xbm":
