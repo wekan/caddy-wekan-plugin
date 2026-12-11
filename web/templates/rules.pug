@@ -31,15 +31,15 @@
               a.js-open-rules-workflow-view(href="/b/{{.Board.ID}}/{{.Board.Slug}}/rules?view=workflow", title="{{t $.L `r-workflow-view`}}")
                 i.fa.fa-sitemap
                 |  {{t $.L "r-workflow-view"}}
-            li
-              a.js-open-rules-blocks-view(href="/b/{{.Board.ID}}/{{.Board.Slug}}/rules?view=blocks", title="{{t $.L `r-blocks-view`}}")
-                i.fa.fa-puzzle-piece
-                |  {{t $.L "r-blocks-view"}}
             if not .WebhooksOff
               li
                 a.js-open-rules-bots-view(href="/b/{{.Board.ID}}/{{.Board.Slug}}/rules?view=bots", title="{{t $.L `bots`}}")
                   i.fa.fa-android
                   |  {{t $.L "bots"}}
+            li
+              a.js-open-rules-blocks-view(href="/b/{{.Board.ID}}/{{.Board.Slug}}/rules?view=blocks", title="{{t $.L `r-blocks-view`}}")
+                i.fa.fa-puzzle-piece
+                |  {{t $.L "r-blocks-view"}}
             li
               a.js-open-rules-history(href="/b/{{.Board.ID}}/history?group=rules")
                 i.fa.fa-history

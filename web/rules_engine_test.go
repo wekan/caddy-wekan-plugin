@@ -282,6 +282,15 @@ func TestRulesPage(t *testing.T) {
 			t.Errorf("the Rules page has %s (%d)", want, res.StatusCode)
 		}
 	}
+	boardURL := strings.TrimSuffix(rulesURL, "/rules")
+	for _, url := range []string{boardURL, rulesURL} {
+		_, html := get(t, ann, url)
+		bots := strings.Index(html, "js-open-rules-bots-view")
+		blocks := strings.Index(html, "js-open-rules-blocks-view")
+		if bots < 0 || blocks <= bots {
+			t.Errorf("expected Bots before Blocks at %s", url)
+		}
+	}
 	if _, html := get(t, ann, rulesURL); !strings.Contains(html, "js-open-rules-bots-view") {
 		t.Fatal("Bots navigation is missing while webhooks are enabled")
 	}
@@ -292,6 +301,10 @@ func TestRulesPage(t *testing.T) {
 		strings.Contains(html, "js-open-rules-bots-view") || strings.Contains(html, "js-bots-add") ||
 		!strings.Contains(html, "Archive new") {
 		t.Fatal("Rules should remain available with Bots hidden while webhooks are disabled")
+	}
+	if _, html := get(t, ann, boardURL); strings.Contains(html, "js-open-rules-bots-view") ||
+		!strings.Contains(html, "js-open-rules-blocks-view") {
+		t.Fatal("board menu should keep Blocks and hide Bots while webhooks are disabled")
 	}
 	bc := w.client(t)
 	body(t, w.signIn(t, bc, "bob", "pw"))

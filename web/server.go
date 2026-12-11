@@ -1103,7 +1103,9 @@ func (s *Server) boardPage(w http.ResponseWriter, r *http.Request, u *User) {
 		data["WipGroups"] = append(groups, wipLimitGroup{Limit: 1})
 	}
 
-	data["ShowBoardWebhooks"] = b.AdminOf(u.ID) && !s.webhooksOff(r.Context())
+	webhooksOff := s.webhooksOff(r.Context())
+	data["WebhooksOff"] = webhooksOff
+	data["ShowBoardWebhooks"] = b.AdminOf(u.ID) && !webhooksOff
 	data["CardSettings"] = s.cardSettingsPanes(r.Context(), b, u, lang)
 	data["CardSettingsSplit"] = cardSettingsSplitOf(u)
 	// Card's hamburger is every member's to read (WeKan's
