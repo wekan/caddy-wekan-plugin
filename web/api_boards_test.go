@@ -71,6 +71,13 @@ func TestRESTBoardsTitleAndMemberRoles(t *testing.T) {
 		t.Fatalf("negative: an empty title: %d", code)
 	}
 
+	if code := call(t, "POST", board+"/members/"+bob.ID+"/remove", a, `{"action":"remove"}`, nil); code != 200 {
+		t.Fatalf("remove active member: %d", code)
+	}
+	if code := call(t, "POST", board+"/members/"+bob.ID+"/remove", a, `{"action":"remove"}`, nil); code != 404 {
+		t.Fatalf("remove inactive member: %d", code)
+	}
+
 	// The boards anybody may open, and their count: a site admin only.
 	_, _ = w.db.Collection("boards").UpdateOne(ctx, bson.M{"_id": b.ID}, bson.M{"$set": bson.M{"permission": "public"}})
 	_, _ = w.db.Collection("boards").InsertOne(ctx, bson.M{"_id": "template0000001", "title": "^Templates^", "type": "board", "permission": "public"})

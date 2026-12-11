@@ -5,6 +5,7 @@ import (
 	"errors"
 	"fmt"
 	"net/http"
+	"reflect"
 	"slices"
 	"strconv"
 	"strings"
@@ -12,6 +13,7 @@ import (
 
 	"go.mongodb.org/mongo-driver/v2/bson"
 	"go.mongodb.org/mongo-driver/v2/mongo"
+	"go.mongodb.org/mongo-driver/v2/mongo/options"
 )
 
 // Labels, board members with roles, card members, dates and bulk cards - WeKan's
@@ -621,34 +623,77 @@ func (s *Server) apiBoardMember(w http.ResponseWriter, r *http.Request, u *User)
 	userID := r.PathValue("user")
 	var target User
 	if !validID(userID) || s.db.Collection("users").FindOne(r.Context(), bson.M{"_id": eq(userID)}).Decode(&target) != nil {
-		apiError(w, http.StatusNotFound, "no such user")
+		writeJSON(w, http.StatusNotFound, map[string]string{"error": "User not found"})
 		return
 	}
 	if action == "add" && target.LoginDisabled {
 		apiError(w, http.StatusBadRequest, "a disabled user cannot be added (#1894)")
 		return
 	}
+	current := b.member(target.ID)
+	if action == "remove" && current == nil {
+		writeJSON(w, http.StatusNotFound, map[string]string{"error": "Member not found"})
+		return
+	}
+	if action == "add" && current != nil {
+		writeJSON(w, http.StatusOK, map[string]string{"_id": b.ID})
+		return
+	}
 	role.UserID, role.IsActive = target.ID, action == "add"
 	if action == "remove" {
 		role = Member{UserID: target.ID}
 	}
-	members := make([]Member, 0, len(b.Members)+1)
-	found := false
-	for _, m := range b.Members {
-		if m.UserID == target.ID {
-			m, found = role, true
-		}
-		members = append(members, m)
+	if current != nil && current.IsAdmin && !slices.ContainsFunc(b.Members, func(m Member) bool {
+		return m.UserID != target.ID && m.IsAdmin && m.IsActive
+	}) {
+		apiError(w, http.StatusConflict, "The last board admin cannot be removed")
+		return
 	}
-	if !found {
-		if action == "remove" {
-			writeJSON(w, http.StatusOK, map[string]string{"_id": b.ID})
-			return
-		}
-		members = append(members, role)
+	ctx := r.Context()
+	var snapshot struct {
+		Members bson.A `bson:"members"`
 	}
-	if _, err := s.db.Collection("boards").UpdateOne(r.Context(), bson.M{"_id": b.ID}, bson.M{"$set": bson.M{"members": members}}); err != nil {
+	if err := s.db.Collection("boards").FindOne(ctx, bson.M{"_id": b.ID},
+		options.FindOne().SetProjection(bson.M{"members": 1})).Decode(&snapshot); err != nil {
 		apiError(w, http.StatusInternalServerError, err.Error())
+		return
+	}
+	var fresh []Member
+	raw, err := bson.Marshal(snapshot)
+	if err == nil {
+		var typed struct{ Members []Member }
+		err = bson.Unmarshal(raw, &typed)
+		fresh = typed.Members
+	}
+	if err != nil {
+		apiError(w, http.StatusInternalServerError, err.Error())
+		return
+	}
+	if !reflect.DeepEqual(fresh, b.Members) {
+		apiError(w, http.StatusConflict, "Board membership changed")
+		return
+	}
+	members := slices.Clone(snapshot.Members)
+	index := slices.IndexFunc(b.Members, func(m Member) bool { return m.UserID == target.ID })
+	if index < 0 {
+		members = append(members, role)
+	} else if action == "remove" {
+		entry, _ := members[index].(bson.D)
+		member := docMap(entry)
+		member["isActive"], member["isAdmin"] = false, false
+		members[index] = member
+	} else {
+		members[index] = role
+	}
+	result, err := s.db.Collection("boards").UpdateOne(ctx,
+		bson.M{"_id": b.ID, "members": bson.M{"$eq": snapshot.Members}},
+		bson.M{"$set": bson.M{"members": members}})
+	if err != nil {
+		apiError(w, http.StatusInternalServerError, err.Error())
+		return
+	}
+	if result.MatchedCount == 0 {
+		apiError(w, http.StatusConflict, "Board membership changed")
 		return
 	}
 	if b.MemberOf(target.ID) != role.IsActive {
