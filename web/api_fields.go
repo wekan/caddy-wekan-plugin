@@ -1,6 +1,7 @@
 package web
 
 import (
+	"context"
 	"net/http"
 	"strings"
 
@@ -158,15 +159,12 @@ func (s *Server) apiEditDropdownItem(w http.ResponseWriter, r *http.Request, u *
 			}
 		}
 		if changed {
-			filter := bson.M{"_id": f["_id"], "boardIds": b.ID,
-				"settings.dropdownItems": bson.M{"$eq": previous}}
-			result, err := s.db.Collection("customFields").UpdateOne(r.Context(), filter,
-				bson.M{"$set": bson.M{"settings.dropdownItems": items}})
+			saved, err := s.saveDropdownRename(r.Context(), f["_id"], b.ID, previous, items)
 			if err != nil {
 				apiError(w, http.StatusInternalServerError, err.Error())
 				return
 			}
-			if result.MatchedCount == 0 {
+			if !saved {
 				apiError(w, http.StatusConflict, "Dropdown options changed")
 				return
 			}
@@ -174,6 +172,17 @@ func (s *Server) apiEditDropdownItem(w http.ResponseWriter, r *http.Request, u *
 		}
 	}
 	writeJSON(w, http.StatusOK, map[string]any{"_id": item})
+}
+
+func (s *Server) saveDropdownRename(ctx context.Context, fieldID any, boardID string, previous, items bson.A) (bool, error) {
+	filter := bson.M{"_id": fieldID, "boardIds": boardID,
+		"settings.dropdownItems": bson.M{"$eq": previous}}
+	result, err := s.db.Collection("customFields").UpdateOne(ctx, filter,
+		bson.M{"$set": bson.M{"settings.dropdownItems": items}})
+	if err != nil {
+		return false, err
+	}
+	return result.MatchedCount == 1, nil
 }
 
 func (s *Server) apiDeleteDropdownItem(w http.ResponseWriter, r *http.Request, u *User) {

@@ -107,6 +107,21 @@ func TestRESTCustomFieldEditAndDropdownItems(t *testing.T) {
 			t.Errorf("imported %s = %v, want %v", key, importedOption[key], expected)
 		}
 	}
+	previous := items
+	latest := append(append(bson.A(nil), previous...), bson.M{"_id": "concurrent", "name": "Newer option"})
+	if _, err := w.db.Collection("customFields").UpdateOne(ctx, bson.M{"_id": f.ID},
+		bson.M{"$set": bson.M{"settings.dropdownItems": latest}}); err != nil {
+		t.Fatal(err)
+	}
+	stale := bson.A{bson.M{"_id": "mapped", "name": "Stale rename"}}
+	if saved, err := w.s.saveDropdownRename(ctx, f.ID, b.ID, previous, stale); err != nil || saved {
+		t.Fatalf("stale rename saved=%v, err=%v", saved, err)
+	}
+	items = docMap(get()["settings"].(bson.D))["dropdownItems"].(bson.A)
+	if len(items) != 2 || docMap(items[0].(bson.D))["name"] != "Renamed" ||
+		docMap(items[1].(bson.D))["name"] != "Newer option" {
+		t.Fatalf("stale rename changed the newer array: %v", items)
+	}
 	setMember(t, w, b.ID, Member{UserID: bob.ID, IsActive: true, IsCommentOnly: true})
 	if code := call(t, "PUT", field, bt, `{"name":"x"}`, nil); code != 403 {
 		t.Fatalf("negative: a comment-only member: %d", code)
