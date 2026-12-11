@@ -3,6 +3,8 @@ package web
 import (
 	"context"
 	"net/http"
+	"regexp"
+	"slices"
 	"strings"
 
 	"go.mongodb.org/mongo-driver/v2/bson"
@@ -32,7 +34,13 @@ func (s *Server) fieldOf(w http.ResponseWriter, r *http.Request, b *Board) bson.
 
 var customFieldFlags = []string{"showOnCard", "automaticallyOnCard", "alwaysOnCard", "showLabelOnMiniCard", "showSumAtTopOfList"}
 
-func validCustomFieldImportFlags(settings map[string]any) bool {
+var customFieldImportPatterns = map[string]*regexp.Regexp{
+	"jiraEstimateFieldId":      regexp.MustCompile(`^customfield_[0-9]{1,20}$`),
+	"openProjectChoiceBinding": regexp.MustCompile(`^[a-f0-9]{64}$`),
+	"openProjectCommentKey":    regexp.MustCompile(`^custom(Field|Comment)[1-9][0-9]{0,15}$`),
+}
+
+func validCustomFieldImportSettings(settings map[string]any) bool {
 	for _, key := range []string{
 		"jiraDateOnly", "jiraDateTime", "openProjectDateOnly",
 		"openProjectDerivedDate", "openProjectLink", "openProjectFormattable",
@@ -41,6 +49,32 @@ func validCustomFieldImportFlags(settings map[string]any) bool {
 			if _, ok := value.(bool); !ok {
 				return false
 			}
+		}
+	}
+	for key, pattern := range customFieldImportPatterns {
+		if value, present := settings[key]; present {
+			text, ok := value.(string)
+			if !ok || !pattern.MatchString(text) {
+				return false
+			}
+		}
+	}
+	for key, allowed := range map[string][]string{
+		"jiraTimeField":                  {"original", "remaining"},
+		"openProjectEmptyChoiceResource": {"principals", "versions", "custom_field_items", "custom_options"},
+		"openProjectScalarType":          {"Integer", "Float", "Boolean", "String", "DateTime"},
+	} {
+		if value, present := settings[key]; present {
+			text, ok := value.(string)
+			if !ok || !slices.Contains(allowed, text) {
+				return false
+			}
+		}
+	}
+	if value, present := settings["jiraEstimateUnit"]; present {
+		text, ok := value.(string)
+		if !ok || strings.ContainsRune(text, 0) || utf16Len(text) > 80 {
+			return false
 		}
 	}
 	return true
@@ -83,8 +117,8 @@ func (s *Server) apiEditCustomField(w http.ResponseWriter, r *http.Request, u *U
 			apiError(w, http.StatusBadRequest, "settings is an object")
 			return
 		}
-		if !validCustomFieldImportFlags(settings) {
-			apiError(w, http.StatusBadRequest, "Jira and OpenProject flags must be Boolean")
+		if !validCustomFieldImportSettings(settings) {
+			apiError(w, http.StatusBadRequest, "Invalid Jira or OpenProject custom-field settings")
 			return
 		}
 		set["settings"] = cleanImported(settings, "")

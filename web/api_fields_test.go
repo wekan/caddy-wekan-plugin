@@ -19,7 +19,7 @@ func TestRESTCustomFieldEditAndDropdownItems(t *testing.T) {
 	a, bt := login(t, w, "ann"), login(t, w, "bob")
 	b := newRESTBoard(t, w, a, "Fields")
 	base := w.srv.URL + "/api/boards/" + b.ID + "/custom-fields"
-	for _, settings := range []string{`{"jiraDateOnly":"true"}`, `{"openProjectLink":1}`, `{"openProjectFormattable":null}`} {
+	for _, settings := range []string{`{"jiraDateOnly":"true"}`, `{"openProjectLink":1}`, `{"openProjectFormattable":null}`, `{"jiraEstimateFieldId":"customfield_"}`, `{"jiraTimeField":"spent"}`} {
 		if code := call(t, "POST", base, a, `{"name":"Rejected","type":"text","settings":`+settings+`}`, nil); code != 400 {
 			t.Fatalf("invalid create flags %s: %d", settings, code)
 		}
@@ -68,10 +68,10 @@ func TestRESTCustomFieldEditAndDropdownItems(t *testing.T) {
 	if items = docMap(get()["settings"].(bson.D))["dropdownItems"].(bson.A); len(items) != 2 {
 		t.Fatalf("deleted: %v", items)
 	}
-	if code := call(t, "PUT", field, a, `{"settings":{"jiraDateTime":true,"openProjectDerivedDate":false}}`, nil); code != 200 {
+	if code := call(t, "PUT", field, a, `{"settings":{"jiraDateTime":true,"openProjectDerivedDate":false,"jiraEstimateFieldId":"customfield_123","openProjectCommentKey":"customComment2","openProjectScalarType":"DateTime"}}`, nil); code != 200 {
 		t.Fatalf("valid import flags: %d", code)
 	}
-	for _, settings := range []string{`{"jiraDateTime":0}`, `{"openProjectDerivedDate":"false"}`, `{"openProjectDateOnly":null}`} {
+	for _, settings := range []string{`{"jiraDateTime":0}`, `{"openProjectDerivedDate":"false"}`, `{"openProjectDateOnly":null}`, `{"openProjectCommentKey":"customField01"}`, `{"openProjectChoiceBinding":false}`, `{"openProjectScalarType":"integer"}`, `{"openProjectEmptyChoiceResource":"users"}`} {
 		if code := call(t, "PUT", field, a, `{"settings":`+settings+`}`, nil); code != 400 {
 			t.Fatalf("invalid replacement flags %s: %d", settings, code)
 		}

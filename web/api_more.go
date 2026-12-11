@@ -276,8 +276,8 @@ func (s *Server) apiAddCustomField(w http.ResponseWriter, r *http.Request, u *Us
 	if req.Settings == nil {
 		req.Settings = map[string]any{}
 	}
-	if !validCustomFieldImportFlags(req.Settings) {
-		apiError(w, http.StatusBadRequest, "Jira and OpenProject flags must be Boolean")
+	if !validCustomFieldImportSettings(req.Settings) {
+		apiError(w, http.StatusBadRequest, "Invalid Jira or OpenProject custom-field settings")
 		return
 	}
 	doc := bson.M{"_id": randomID(), "name": req.Name, "type": req.Type, "settings": cleanImported(req.Settings, ""), // never an operator or a path
