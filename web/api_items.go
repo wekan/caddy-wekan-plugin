@@ -681,6 +681,12 @@ func (s *Server) cardWithChecklists(r *http.Request, b *Board, u *User, card bso
 		}
 		out = append(out, cl)
 	}
+	for _, date := range cardDateKinds {
+		switch value := card[date.Field].(type) {
+		case bson.DateTime:
+			card[date.Field] = value.Time().UTC().Format("2006-01-02T15:04:05.000Z")
+		}
+	}
 	card["checklists"] = out
 	return card
 }

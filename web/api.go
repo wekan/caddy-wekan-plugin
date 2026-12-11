@@ -640,8 +640,9 @@ func (s *Server) apiEditCard(w http.ResponseWriter, r *http.Request, u *User) {
 	}
 	scope := bson.M{"_id": eq(cardID), "boardId": b.ID, "listId": eq(listID),
 		"archived": bson.M{"$ne": true}, "deletedAt": nil}
-	c := new(Card)
-	if err := s.db.Collection("cards").FindOne(ctx, scope).Decode(c); err != nil {
+	cards := s.db.Collection("cards")
+	var snapshot bson.Raw
+	if err := cards.FindOne(ctx, scope).Decode(&snapshot); err != nil {
 		if errors.Is(err, mongo.ErrNoDocuments) {
 			notFound()
 		} else {
@@ -649,9 +650,18 @@ func (s *Server) apiEditCard(w http.ResponseWriter, r *http.Request, u *User) {
 		}
 		return
 	}
+	c := new(Card)
+	var raw bson.M
+	if bson.Unmarshal(snapshot, c) != nil || bson.Unmarshal(snapshot, &raw) != nil {
+		apiError(w, http.StatusInternalServerError, "Could not read card")
+		return
+	}
 	// A list that refuses the caller's role refuses the API too.
 	if s.refuseInList(r.Context(), b, c.ListID, u, "write", "rest:card-edit") {
 		apiError(w, http.StatusForbidden, "Forbidden")
+		return
+	}
+	if !checkRESTRevision(w, r, raw) {
 		return
 	}
 	var req map[string]any
@@ -766,8 +776,6 @@ func (s *Server) apiEditCard(w http.ResponseWriter, r *http.Request, u *User) {
 			apiError(w, http.StatusBadRequest, "customFields is a list")
 			return
 		}
-		var raw bson.M
-		_ = s.db.Collection("cards").FindOne(r.Context(), bson.M{"_id": eq(c.ID)}).Decode(&raw)
 		before := plain(raw).(map[string]any)
 		if s.fieldWriteRefused(r, u, b, before, map[string]any{"customFields": list}, "rest:card-edit") {
 			apiError(w, http.StatusForbidden, "Protected custom field")
@@ -830,58 +838,61 @@ func (s *Server) apiEditCard(w http.ResponseWriter, r *http.Request, u *User) {
 		hasList, hasSwimlane = false, false
 	}
 	if hasList || hasSwimlane {
-		m := Move{CardID: c.ID, ListID: c.ListID, SwimlaneID: c.SwimlaneID, Sort: c.Sort, reason: &reason}
+		list, lane := c.ListID, c.SwimlaneID
 		if hasList {
-			m.ListID = destinationList
+			list = destinationList
 		}
 		if hasSwimlane {
-			m.SwimlaneID = swimlaneID
+			lane = swimlaneID
 		}
-		if sort, ok := set["sort"].(float64); ok {
-			m.Sort = sort
-		}
-		if err := s.MoveCards(r.Context(), b, u, []Move{m}); err != nil {
-			code := http.StatusBadRequest
-			if errors.Is(err, errForbidden) {
-				code = http.StatusForbidden
+		for coll, id := range map[string]string{"lists": list, "swimlanes": lane} {
+			if !validID(id) || s.db.Collection(coll).FindOne(ctx, bson.M{"_id": eq(id), "boardId": b.ID}).Err() != nil {
+				apiError(w, http.StatusBadRequest, "Invalid destination "+strings.TrimSuffix(coll, "s"))
+				return
 			}
-			apiError(w, code, err.Error())
+		}
+		if s.refuseInList(ctx, b, c.ListID, u, "moveCard", "list-locked:move-out") ||
+			c.ListID != list && s.refuseInList(ctx, b, list, u, "moveCard", "list-locked:move-into") {
+			apiError(w, http.StatusForbidden, "Forbidden")
 			return
 		}
-		scope["listId"] = eq(m.ListID)
-	}
-	var beforeDates bson.M
-	for _, kind := range cardDateKinds {
-		if _, changed := set[kind.Field]; changed || unset[kind.Field] != nil {
-			_ = s.db.Collection("cards").FindOne(r.Context(), bson.M{"_id": eq(c.ID)}).Decode(&beforeDates)
-			break
-		}
+		set["listId"], set["swimlaneId"], set["lastMoveReason"] = list, lane, reason
 	}
 	update := bson.M{"$set": set}
 	if len(unset) > 0 {
 		update["$unset"] = unset
 	}
-	result, err := s.cardsUpdateOne(ctx, u.ID, scope, update)
+	guard := restRevisionScope(raw, set)
+	for field := range unset {
+		if _, exists := raw[field]; !exists {
+			guard[field] = bson.M{"$exists": false}
+		}
+	}
+	var saved bson.M
+	err = cards.FindOneAndUpdate(ctx, guard, update, options.FindOneAndUpdate().SetReturnDocument(options.After)).Decode(&saved)
+	if errors.Is(err, mongo.ErrNoDocuments) {
+		apiError(w, http.StatusPreconditionFailed, "Revision no longer matches")
+		return
+	}
 	if err != nil {
 		apiError(w, http.StatusInternalServerError, err.Error())
 		return
 	}
-	if result.MatchedCount == 0 {
-		notFound()
-		return
-	}
-	if beforeDates != nil {
-		for _, kind := range cardDateKinds {
-			if value, changed := set[kind.Field]; changed || unset[kind.Field] != nil {
-				s.cardDateActivity(r.Context(), u, beforeDates, kind.Field, value)
-			}
+	s.recordEntityUpdate(ctx, u.ID, "card", raw, saved, update)
+	for _, kind := range cardDateKinds {
+		if value, changed := set[kind.Field]; changed || unset[kind.Field] != nil {
+			s.cardDateActivity(ctx, u, raw, kind.Field, value)
 		}
+	}
+	if list, lane := docString(saved, "listId"), docString(saved, "swimlaneId"); list != c.ListID || lane != c.SwimlaneID {
+		s.activity(ctx, u.ID, "moveCard", bson.M{"boardId": b.ID, "cardId": c.ID, "cardTitle": c.Title,
+			"oldListId": c.ListID, "listId": list, "listName": s.titleOfID(ctx, "lists", list),
+			"oldSwimlaneId": c.SwimlaneID, "swimlaneId": lane, "swimlaneName": s.titleOfID(ctx, "swimlanes", lane),
+			"moveReason": reason})
 	}
 	s.cardTextActivities(r.Context(), u, c, set)
 	if moveTo != nil {
-		var raw bson.M
-		_ = s.db.Collection("cards").FindOne(r.Context(), bson.M{"_id": c.ID}).Decode(&raw)
-		if err := s.moveCardTo(r.Context(), u, raw, b, moveTo, newSwimlane, newList, reason); err != nil {
+		if err := s.moveCardTo(r.Context(), u, saved, b, moveTo, newSwimlane, newList, reason); err != nil {
 			apiError(w, http.StatusInternalServerError, err.Error())
 			return
 		}
