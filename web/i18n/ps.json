@@ -1,4 +1,6 @@
 {
+  "maximize-window": "لوی کړئ",
+  "minimize-window": "کوچنی کړئ",
   "card-comments-title": "دا کارت %s تبصره لري.",
   "activity-added-label": "نښان '%s' يې %s ته زيات کړ",
   "activity-checked-item": "%s يې د %s د کتنليک %s کې نښه کړ",

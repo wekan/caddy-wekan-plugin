@@ -1,4 +1,6 @@
 {
+  "maximize-window": "अधिकतम करीं",
+  "minimize-window": "न्यूनतम करीं",
   "card-comments-title": "एह कार्ड पर %s टिप्पणी बा।",
   "activity-added-label": "%s में '%s' लेबल जोड़ल गइल",
   "activity-checked-item": "%s मद पर %s जाँच-सूची में %s के निशान लगावल गइल",

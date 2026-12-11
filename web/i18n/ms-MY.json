@@ -1,4 +1,6 @@
 {
+  "maximize-window": "Besarkan",
+  "minimize-window": "Kecilkan",
   "card-comments-title": "Kad ini ada %skomen",
   "activity-added-label": "tambah label '%s' ke %s",
   "activity-checked-item": "menanda %s dalam checklist %s bagi %s",

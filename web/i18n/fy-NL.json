@@ -1,4 +1,6 @@
 {
+  "maximize-window": "Maksimalisearje",
+  "minimize-window": "Minimalisearje",
   "card-comments-title": "Dizze kaart hat %s opmerking.",
   "activity-added-label": "label '%s' tafoege oan %s",
   "activity-checked-item": "kontrolearre %s yn checklist %s fan %s",

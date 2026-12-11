@@ -1,4 +1,6 @@
 {
+  "maximize-window": "Kulitsani",
+  "minimize-window": "Chepetsani",
   "card-comments-title": "Khadi ili lili ndi ndemanga %s.",
   "activity-added-label": "waonjezera chizindikiro cha '%s' ku %s",
   "activity-checked-item": "anawunika %s mu mndandanda wowunika %s wa %s",

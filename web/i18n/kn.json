@@ -1,4 +1,6 @@
 {
+  "maximize-window": "ಗರಿಷ್ಠಗೊಳಿಸಿ",
+  "minimize-window": "ಕನಿಷ್ಠಗೊಳಿಸಿ",
   "card-comments-title": "ಈ ಕಾರ್ಡ್‌ನಲ್ಲಿ %s ಕಾಮೆಂಟ್ ಇದೆ.",
   "activity-added-label": "%s ಗೆ '%s' ಲೇಬಲ್ ಸೇರಿಸಿದರು",
   "activity-checked-item": "%s ನ ಪರಿಶೀಲನಾ ಪಟ್ಟಿ %s ಯಲ್ಲಿ %s ಗುರುತಿಸಿದರು",

@@ -1,4 +1,6 @@
 {
+  "maximize-window": "ডাঙৰ কৰক",
+  "minimize-window": "সৰু কৰক",
   "card-comments-title": "এই কাৰ্ডত %s টা মন্তব্য আছে।",
   "activity-added-label": "লেবেল '%s' %s ত যোগ কৰিলে",
   "activity-checked-item": "%s ক %s পৰীক্ষা-তালিকাত %s ৰ বাবে চিহ্নিত কৰিলে",

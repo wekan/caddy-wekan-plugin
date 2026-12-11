@@ -1,4 +1,6 @@
 {
+  "maximize-window": "تكبير",
+  "minimize-window": "تصغير",
   "card-comments-title": "%s تعليقات لهذه البطاقة",
   "activity-added-label": "أضاف التسمية '%s' إلى %s",
   "activity-checked-item": "تحقق %s في قائمة التحقق %s من %s",

@@ -12,6 +12,45 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
 (function () {
   'use strict';
 
+  up.compiler('.js-toggle-fullscreen', function (button) {
+    var root = document.documentElement;
+    var enter = root.requestFullscreen || root.webkitRequestFullscreen;
+    var exit = document.exitFullscreen || document.webkitExitFullscreen;
+    if (!(document.fullscreenEnabled || document.webkitFullscreenEnabled) || !enter || !exit) {
+      button.remove();
+      return;
+    }
+    function active() {
+      return !!(document.fullscreenElement || document.webkitFullscreenElement);
+    }
+    function render() {
+      var pressed = active();
+      var label = pressed ? button.dataset.exitLabel : button.dataset.enterLabel;
+      button.title = label;
+      button.setAttribute('aria-label', label);
+      button.setAttribute('aria-pressed', String(pressed));
+      button.firstElementChild.classList.toggle('fa-compress', pressed);
+      button.firstElementChild.classList.toggle('fa-expand', !pressed);
+    }
+    button.addEventListener('click', async function () {
+      try {
+        if (active()) await exit.call(document);
+        else await enter.call(root);
+      } catch (_) {
+        // The browser can refuse full screen. Keep the actual state.
+      }
+      render();
+    });
+    document.addEventListener('fullscreenchange', render);
+    document.addEventListener('webkitfullscreenchange', render);
+    render();
+    button.hidden = false;
+    return function () {
+      document.removeEventListener('fullscreenchange', render);
+      document.removeEventListener('webkitfullscreenchange', render);
+    };
+  });
+
   up.on('click', '.js-open-daily-standup', function (event) {
     event.preventDefault();
     openPopOver('daily-standup');

@@ -1,4 +1,6 @@
 {
+  "maximize-window": "Зголеми",
+  "minimize-window": "Намали",
   "card-comments-title": "Оваа карта има %s коментар.",
   "activity-added-label": "додаде ознака «%s» на %s",
   "activity-checked-item": "ја означи ставката %s во списокот за проверка %s на %s",

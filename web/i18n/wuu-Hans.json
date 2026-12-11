@@ -1,4 +1,6 @@
 {
+  "maximize-window": "最大化",
+  "minimize-window": "最小化",
   "card-comments-title": "搿张卡片有 %s 条评论。",
   "activity-added-label": "加仔标签“%s”，加到 %s 浪",
   "activity-checked-item": "勾选 %s 仔，勒检查清单 %s 里向，所属卡片是 %s",

@@ -1,4 +1,6 @@
 {
+  "maximize-window": "Увеличаване",
+  "minimize-window": "Намаляване",
   "card-comments-title": "Тази карта има %s коментар.",
   "activity-added-label": "добави етикет '%s' към %s",
   "activity-checked-item": "отбеляза%s в списък със задачи %s на %s",

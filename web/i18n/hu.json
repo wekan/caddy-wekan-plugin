@@ -1,4 +1,6 @@
 {
+  "maximize-window": "Teljes méret",
+  "minimize-window": "Kis méret",
   "card-comments-title": "Ez a kártya %s hozzászólást tartalmaz.",
   "activity-added-label": "hozzáadta ezt a Címkét: \"%s\" ehhez: %s",
   "activity-checked-item": "Kipipálta %s ebben a Listában: %s ebből: %s",

@@ -1,4 +1,6 @@
 {
+  "maximize-window": "Phóng to",
+  "minimize-window": "Thu nhỏ",
   "card-comments-title": "Thẻ này có %s bình luận.",
   "activity-added-label": "đã thêm nhãn '%s' vào %s",
   "activity-checked-item": "đã đánh dấu hoàn thành %s trong checklist %s của %s",

@@ -1,4 +1,6 @@
 {
+  "maximize-window": "Зурайту",
+  "minimize-window": "Кечерәйтү",
   "card-comments-title": "Бу карточкада %s аңлатма бар.",
   "activity-added-label": "'%s' тамгасын %s эченә өстәде",
   "activity-checked-item": "%s элементын %s тикшерү исемлегендә билгеләде (карточка: %s)",

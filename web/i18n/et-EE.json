@@ -1,4 +1,6 @@
 {
+  "maximize-window": "Maksimeeri",
+  "minimize-window": "Minimeeri",
   "card-comments-title": "Sellel kaardil on %s kommentaar.",
   "activity-added-label": "lisatud silt \"%s\" aadressile %s",
   "activity-checked-item": "märkis %s kontrollnimekirjas %s objektil %s",

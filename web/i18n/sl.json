@@ -1,4 +1,6 @@
 {
+  "maximize-window": "Povečaj",
+  "minimize-window": "Pomanjšaj",
   "card-comments-title": "Ta kartica ima %s komentar.",
   "activity-added-label": "dodal oznako '%s' do %s",
   "activity-checked-item": "obkljukal %s na kontrolnem seznamu %s od %s",

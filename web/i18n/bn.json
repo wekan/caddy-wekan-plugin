@@ -1,4 +1,6 @@
 {
+  "maximize-window": "সর্বাধিক করুন",
+  "minimize-window": "সর্বনিম্ন করুন",
   "card-comments-title": "এই কার্ডে %sটি মন্তব্য আছে।",
   "activity-added-label": "%s-এ '%s' লেবেল যোগ করেছেন",
   "activity-checked-item": "%s-এর যাচাইতালিকা %s-তে %s চিহ্নিত করেছেন",

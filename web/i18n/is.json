@@ -1,4 +1,6 @@
 {
+  "maximize-window": "Hámarka",
+  "minimize-window": "Lágmarka",
   "card-comments-title": "Þetta spjald hefur %s athugasemd.",
   "activity-added-label": "bætti merkinu „%s“ við %s",
   "activity-checked-item": "merkti við %s í gátlista %s á %s",

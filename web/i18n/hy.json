@@ -1,4 +1,6 @@
 {
+  "maximize-window": "Առավելագույնի հասցնել",
+  "minimize-window": "Նվազագույնի հասցնել",
   "card-comments-title": "Այս քարտն ունի %s մեկնաբանություն:",
   "activity-added-label": "ավելացրել է «%s» պիտակը %s-ին",
   "activity-checked-item": "ստուգել է %s %s %s-ի ստուգաթերթում",

@@ -1,4 +1,6 @@
 {
+  "maximize-window": "Vakalevutaka",
+  "minimize-window": "Vakalailaitaka",
   "card-comments-title": "Na kadi oqo e tiko kina %s na vakasama.",
   "activity-added-label": "sa kuria na ivakatakilakila '%s' ki na %s",
   "activity-checked-item": "vakadeitaka na %s ena lisi ni vakadinadina %s ni %s",

@@ -1,4 +1,6 @@
 {
+  "maximize-window": "Maximize",
+  "minimize-window": "Minimize",
   "card-comments-title": "This card has %s comment.",
   "activity-added-label": "added label '%s' to %s",
   "activity-checked-item": "checked %s in checklist %s of %s",

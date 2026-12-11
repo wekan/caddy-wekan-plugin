@@ -1,4 +1,6 @@
 {
+  "maximize-window": "Разгарнуць",
+  "minimize-window": "Згарнуць",
   "card-comments-title": "Гэтая картка мае %s каментарыяў.",
   "activity-added-label": "дадаў(ла) метку '%s' да %s",
   "activity-checked-item": "адзначыў(ла) %s у кантрольным спісе %s у %s",

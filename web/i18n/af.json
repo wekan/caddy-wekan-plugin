@@ -1,4 +1,6 @@
 {
+  "maximize-window": "Maksimeer",
+  "minimize-window": "Minimaliseer",
   "card-comments-title": "Hierdie kaart het %s opmerking.",
   "activity-added-label": "etiket '%s' by %s gevoeg",
   "activity-checked-item": "gemerk %s in kontrolelys %s van %s",

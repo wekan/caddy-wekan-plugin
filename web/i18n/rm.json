@@ -1,4 +1,6 @@
 {
+  "maximize-window": "Maximar",
+  "minimize-window": "Minimar",
   "card-comments-title": "Questa carta ha %s commentari.",
   "activity-added-label": "ha agiuntà l'etichetta '%s' a %s",
   "activity-checked-item": "ha marcà %s en la glista da controlla %s da %s",

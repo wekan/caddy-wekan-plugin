@@ -122,6 +122,8 @@ body.desktop-mode .card-details.card-details-collapsed { inset-block-end: auto; 
 /* The Font Awesome icons Weddy's pages use, as characters: WeKan's class names,
    no icon font to load. */
 .fa { display: inline-block; font-style: normal; min-width: 1em; text-align: center; }
+.js-toggle-fullscreen .fa-expand::before { content: "\2922"; }
+.js-toggle-fullscreen .fa-compress::before { content: "\2921"; }
 .fa-plus::before { content: "+"; }
 .fa-bars::before, .fa-navicon::before { content: "\2630"; }
 .fa-pencil-square-o::before { content: "\270E"; }

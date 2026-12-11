@@ -1,4 +1,6 @@
 {
+  "maximize-window": "Развернуть",
+  "minimize-window": "Свернуть",
   "card-comments-title": "Комментарии (%s)",
   "activity-added-label": "добавил метку '%s' на %s",
   "activity-checked-item": "отметил %s в контрольном списке %s в %s",

@@ -1,4 +1,6 @@
 {
+  "maximize-window": "Чоңойтуу",
+  "minimize-window": "Кичирейтүү",
   "card-comments-title": "Бул карточкада %s комментарий бар.",
   "activity-added-label": "'%s' белгисин %s ичине кошту",
   "activity-checked-item": "%s пунктун %s текшерүү тизмесинде, %s ичинде белгиледи",

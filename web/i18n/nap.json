@@ -1,4 +1,6 @@
 {
+  "maximize-window": "Massimizza",
+  "minimize-window": "Minimizza",
   "card-comments-title": "Chesta carta ha %s cummento.",
   "activity-added-label": "ha aggiunto ll'etichetta '%s' a %s",
   "activity-checked-item": "selezionata %s int' 'a checklist %s 'e %s",

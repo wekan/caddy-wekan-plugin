@@ -1,4 +1,6 @@
 {
+  "maximize-window": "Үлкейту",
+  "minimize-window": "Кішірейту",
   "card-comments-title": "Бұл карточкада %s пікір бар.",
   "activity-added-label": "'%s' белгісін %s нысанына қосты",
   "activity-checked-item": "%s тармағын %s нысанының %s тексеру тізімінде белгіледі",

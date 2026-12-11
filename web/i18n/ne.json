@@ -1,4 +1,6 @@
 {
+  "maximize-window": "ठूलो पार्नुहोस्",
+  "minimize-window": "सानो पार्नुहोस्",
   "card-comments-title": "यो कार्डमा %s टिप्पणी छ।",
   "activity-added-label": "%s मा लेबल '%s' थप्यो",
   "activity-checked-item": "%s को जाँचसूची %s मा %s चिन्ह लगायो",

@@ -1,4 +1,6 @@
 {
+  "maximize-window": "I-maximize",
+  "minimize-window": "I-minimize",
   "card-comments-title": "Ito kard may %s komento.",
   "activity-added-label": "idinagdag etiketa '%s' sa %s",
   "activity-checked-item": "may tsek %s sa tsek-listahanahan %s of %s",

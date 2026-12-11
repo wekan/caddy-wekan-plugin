@@ -1,4 +1,6 @@
 {
+  "maximize-window": "Kattalashtirish",
+  "minimize-window": "Kichraytirish",
   "card-comments-title": "Ushbu kartada %s izohi bor.",
   "activity-added-label": "%s ga “%s” yorligʻi qoʻshildi",
   "activity-checked-item": "Belgilangan %s nazorat roʻyxatida %s, %s",

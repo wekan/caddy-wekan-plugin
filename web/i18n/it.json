@@ -1,4 +1,6 @@
 {
+  "maximize-window": "Massimizza",
+  "minimize-window": "Minimizza",
   "card-comments-title": "Questa scheda ha %s commento.",
   "activity-added-label": "ha aggiunto l'etichetta  '%s' a %s",
   "activity-checked-item": "selezionata %s nella checklist %s di %s",

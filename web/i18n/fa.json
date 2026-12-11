@@ -1,4 +1,6 @@
 {
+  "maximize-window": "بیشینه کردن",
+  "minimize-window": "کمینه کردن",
   "card-comments-title": "این کارت دارای %s نظر است.",
   "activity-added-label": "افزودن لیبل '%s' به %s",
   "activity-checked-item": "%s مورد در چک‌لیست %s از %s انتخاب‌شده",

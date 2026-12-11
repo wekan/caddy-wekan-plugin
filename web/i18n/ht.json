@@ -1,4 +1,6 @@
 {
+  "maximize-window": "Maksimize",
+  "minimize-window": "Diminye",
   "card-comments-title": "Kat sa a gen %s kòmantè.",
   "activity-added-label": "te ajoute etikèt '%s' sou %s",
   "activity-checked-item": "make %s nan lis verifikasyon %s nan %s",

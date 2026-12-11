@@ -1,4 +1,6 @@
 {
+  "maximize-window": "Maximizar",
+  "minimize-window": "Minimizar",
   "card-comments-title": "Ista tarcheta tiene %s comentarios.",
   "activity-added-label": "añadida etiqueta %s a %s",
   "activity-checked-item": "marcó %s en a lista de comprobación %s de %s",

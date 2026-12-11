@@ -1,4 +1,6 @@
 {
+  "maximize-window": "Padidinti",
+  "minimize-window": "Sumažinti",
   "card-comments-title": "Šioje kortelėje yra %s komentaras.",
   "activity-added-label": "pridėjo etiketę „%s“ prie %s",
   "activity-checked-item": "pažymėta %s kontroliniame sąraše %s iš %s",

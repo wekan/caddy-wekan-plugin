@@ -1,4 +1,6 @@
 {
+  "maximize-window": "አሳድግ",
+  "minimize-window": "አሳንስ",
   "card-comments-title": "ይህ ካርድ %s አስተያየት አለው።",
   "activity-added-label": "መለያ '%s'ን ወደ %s ጨምሯል",
   "activity-checked-item": "%sን በ%s የማረጋገጫ ዝርዝር ውስጥ ምልክት አድርጓል፤ %s",

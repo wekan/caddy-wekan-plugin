@@ -1,4 +1,6 @@
 {
+  "maximize-window": "Maksimizēt",
+  "minimize-window": "Minimizēt",
   "card-comments-title": "Šai kartiņai ir %s komentārs.",
   "activity-added-label": "pievinoja birku '%s' pie %s",
   "activity-checked-item": "atzīmēja %s kontrolsarakstā %s no %s",

@@ -1,4 +1,6 @@
 {
+  "maximize-window": "Büyüt",
+  "minimize-window": "Küçült",
   "card-comments-title": "Bu kartta %s yorum var.",
   "activity-added-label": "%s öğesine %setiketi eklendi",
   "activity-checked-item": "%s öğesi %s kontrol listesinde, %s içinde işaretlendi",

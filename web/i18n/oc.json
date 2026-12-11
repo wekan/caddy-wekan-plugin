@@ -1,4 +1,6 @@
 {
+  "maximize-window": "Maximizar",
+  "minimize-window": "Minimizar",
   "card-comments-title": "Aquesta carta a %s comentari(s).",
   "activity-added-label": "a apondut l'etiqueta '%s' a %s",
   "activity-checked-item": "as croiat %s dins la checklist %s de %s",

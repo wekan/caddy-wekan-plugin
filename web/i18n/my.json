@@ -1,4 +1,6 @@
 {
+  "maximize-window": "အကြီးဆုံးချဲ့ရန်",
+  "minimize-window": "အသေးဆုံးချုံ့ရန်",
   "card-comments-title": "ဤကတ်တွင် မှတ်ချက် %s ခု ရှိသည်။",
   "activity-added-label": "အညွှန်း '%s' ကို %s သို့ ထည့်ခဲ့သည်",
   "activity-checked-item": "%s ရှိ စစ်ဆေးစာရင်း %s ထဲက %s ကို အမှန်ခြစ်ခဲ့သည်",

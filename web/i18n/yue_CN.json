@@ -1,4 +1,6 @@
 {
+  "maximize-window": "最大化",
+  "minimize-window": "最小化",
   "card-comments-title": "這張卡有%s評論。",
   "activity-added-label": "將標籤“%s”加入%s",
   "activity-checked-item": "在%s 的清單%s 中檢查了%s",

@@ -1,4 +1,6 @@
 {
+  "maximize-window": "Maximalizovat",
+  "minimize-window": "Minimalizovat",
   "card-comments-title": "Tato karta má %s komentářů.",
   "activity-added-label": "přidal(a) štítek „%s“ ke kartě %s",
   "activity-checked-item": "dokončen %s v seznamu %s z %s",

@@ -1,4 +1,6 @@
 {
+  "maximize-window": "さいだいか",
+  "minimize-window": "さいしょうか",
   "card-comments-title": "%s 件のコメントがあります。",
   "activity-added-label": "ラベル '%s' を %s に追加しました",
   "activity-checked-item": "チェックされました %s チェックリスト %s / %s",

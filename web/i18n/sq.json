@@ -1,4 +1,6 @@
 {
+  "maximize-window": "Maksimizo",
+  "minimize-window": "Minimizo",
   "card-comments-title": "Kjo kartë ka %s koment.",
   "activity-added-label": "shtoi etiketën '%s' te %s",
   "activity-checked-item": "shënoi %s në listën e kontrollit %s të %s",

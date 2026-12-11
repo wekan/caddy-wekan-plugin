@@ -1,4 +1,6 @@
 {
+  "maximize-window": "Maksiměrować",
+  "minimize-window": "Miniměrować",
   "card-comments-title": "Tuta karta ma %s komentar(ow).",
   "activity-added-label": "je etiketu '%s' k %s přidał(a)",
   "activity-checked-item": "je %s w kontrolnej lisćinje %s z %s markěrował/a",

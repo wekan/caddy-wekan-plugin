@@ -1,4 +1,6 @@
 {
+  "maximize-window": "Maximam fac",
+  "minimize-window": "Minimam fac",
   "card-comments-title": "Haec charta %s commentarium habet.",
   "activity-added-label": "addidit titulum '%s' chartae %s",
   "activity-checked-item": "rem %s in indice probationis %s rei %s perfectam notavit",

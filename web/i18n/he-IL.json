@@ -1,4 +1,6 @@
 {
+  "maximize-window": "הגדלה",
+  "minimize-window": "מזעור",
   "card-comments-title": "לכרטיס זה %s תגובות.",
   "activity-added-label": "התווית ‚%s’ נוספה אל %s",
   "activity-checked-item": "%s סומן ברשימת המשימות %s מתוך %s",

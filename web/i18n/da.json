@@ -1,4 +1,6 @@
 {
+  "maximize-window": "Maksimér",
+  "minimize-window": "Minimér",
   "card-comments-title": "Dette kort har %s kommentar.",
   "activity-added-label": "tilføjede etiketten '%s' til %s",
   "activity-checked-item": "markerede %s i tjeklisten %s af %s",

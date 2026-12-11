@@ -1,4 +1,6 @@
 {
+  "maximize-window": "बड़ा करें",
+  "minimize-window": "छोटा करें",
   "card-comments-title": "इस कार्ड में %s टिप्पणी है।",
   "activity-added-label": "संकलित label '%s' तक %s",
   "activity-checked-item": "चिह्नित %s अंदर में चिह्नांकन-सूची %s of %s",

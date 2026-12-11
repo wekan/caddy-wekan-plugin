@@ -1,4 +1,6 @@
 {
+  "maximize-window": "Maximizatu",
+  "minimize-window": "Minimizatu",
   "card-comments-title": "Txartel honek iruzkin %s  dauka.",
   "activity-added-label": "'%s' etiketa gehitu da %s(e)ra",
   "activity-checked-item": "%s markatu da %s kontrol-zerrendan ( %s)",

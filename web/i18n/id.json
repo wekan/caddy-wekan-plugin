@@ -1,4 +1,6 @@
 {
+  "maximize-window": "Perbesar",
+  "minimize-window": "Perkecil",
   "card-comments-title": "Kartu ini punya %s komentar",
   "activity-added-label": "tambah label '%s' ke %s",
   "activity-checked-item": "mencentang %s di checklist %s dari %s",

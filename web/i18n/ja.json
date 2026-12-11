@@ -1,4 +1,6 @@
 {
+  "maximize-window": "最大化",
+  "minimize-window": "最小化",
   "card-comments-title": "%s 件のコメントがあります。",
   "activity-added-label": "ラベル '%s' を %s に追加しました",
   "activity-checked-item": "チェックされました %s チェックリスト %s / %s",

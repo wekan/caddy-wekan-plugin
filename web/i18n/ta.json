@@ -1,4 +1,6 @@
 {
+  "maximize-window": "பெரிதாக்கு",
+  "minimize-window": "சிறிதாக்கு",
   "card-comments-title": "இந்த அட்டையில் %s கருத்து உள்ளது.",
   "activity-added-label": "%s இல் '%s' லேபிளைச் சேர்த்தார்",
   "activity-checked-item": "%s இன் %s சரிபார்ப்புப் பட்டியலில் %s ஐக் குறித்தார்",

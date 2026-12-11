@@ -1,4 +1,6 @@
 {
+  "maximize-window": "最大化",
+  "minimize-window": "最小化",
   "card-comments-title": "該卡片有 %s 條評論",
   "activity-added-label": "增加標籤%s至%s",
   "activity-checked-item": "勾選 %s 於清單 %s 共 %s",

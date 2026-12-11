@@ -1,4 +1,6 @@
 {
+  "maximize-window": "Povećaj",
+  "minimize-window": "Smanji",
   "card-comments-title": "Broj komentara na ovoj kartici je %s.",
   "activity-added-label": "dodao/la oznaku '%s' kartici %s",
   "activity-checked-item": "označen %s u listi provjere %s od %s",

@@ -1,4 +1,6 @@
 {
+  "maximize-window": "ពង្រីកអតិបរមា",
+  "minimize-window": "បង្រួម",
   "card-comments-title": "កាតនេះមានមតិ %s ។",
   "activity-added-label": "បានបន្ថែមស្លាក '%s' ទៅ %s",
   "activity-checked-item": "បានពិនិត្យ %s ក្នុងបញ្ជីពិនិត្យ %s នៃ %s",

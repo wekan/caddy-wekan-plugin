@@ -1,4 +1,6 @@
 {
+  "maximize-window": "ขยายใหญ่สุด",
+  "minimize-window": "ย่อเล็กสุด",
   "card-comments-title": "การ์ดนี้มี %s ความเห็น.",
   "activity-added-label": "เพิ่มป้ายกำกับ '%s' ใน %s",
   "activity-checked-item": "ทำเครื่องหมาย %s ในเช็คลิสต์ %s ของ %s",
