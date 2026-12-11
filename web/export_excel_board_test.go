@@ -190,6 +190,8 @@ func TestExcelExportThumbnailAttachments(t *testing.T) {
 		{"alpha.pam", "image/x-portable-arbitrarymap", board.ID, []byte(pamSample)},
 		{"sample.WBMP", "", board.ID, []byte{0, 0, 2, 1, 128}},
 		{"sample.ff", "image/farbfeld", board.ID, []byte(farbfeldSample)},
+		{"sample.im24", "application/octet-stream", board.ID, sunRasterFixture(1, 1, 24, 1, nil, []byte{0, 0, 255, 0})},
+		{"broken.ras", "image/x-sun-raster", board.ID, sunRasterFixture(1, 1, 8, 2, nil, []byte{128, 2, 1})},
 		{"broken.pam", "image/x-portable-arbitrarymap", board.ID, []byte("P7\nWIDTH 2\n")},
 		{"foreign.pam", "image/x-portable-arbitrarymap", "foreign", []byte(pamSample)},
 	} {
@@ -239,8 +241,8 @@ func TestExcelExportThumbnailAttachments(t *testing.T) {
 			}
 			formats[format]++
 		}
-		if len(formats) != 2 || formats["png"] != 2 || formats["jpeg"] != 1 {
-			t.Fatalf("%s: want 2 PNG and 1 JPEG previews, got %v", path, formats)
+		if len(formats) != 2 || formats["png"] != 2 || formats["jpeg"] != 2 {
+			t.Fatalf("%s: want 2 PNG and 2 JPEG previews, got %v", path, formats)
 		}
 	}
 }
