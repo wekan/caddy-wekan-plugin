@@ -189,21 +189,27 @@ func expandTemplateBoundedGroup(pattern string, subjectLength int) (string, []st
 		maximum, _ = strconv.Atoi(match[5])
 	}
 	group := "(?:" + match[2] + ")"
-	if maximum < 1 || maximum < minimum || maximum > 1000 || maximum*len(group) > maxTemplateValue {
+	if maximum < 1 || maximum < minimum || maximum > 1000 {
 		return "", nil, false
 	}
 	parsed, err := syntax.Parse("("+match[2]+")", syntax.Perl)
 	if err != nil || parsed.Op != syntax.OpCapture {
 		return "", nil, false
 	}
-	if open {
-		body := parsed.Sub[0]
-		if body.Op == syntax.OpQuest && body.Flags&syntax.NonGreedy == 0 {
-			if width := templateRegexMinimumWidth(body.Sub[0]); width > 0 {
-				maximum = max(minimum, subjectLength/width+1)
-				open = false
+	body := parsed.Sub[0]
+	if body.Op == syntax.OpQuest && body.Flags&syntax.NonGreedy == 0 {
+		if width := templateRegexMinimumWidth(body.Sub[0]); width > 0 {
+			bound := max(minimum, subjectLength/width+1)
+			if open {
+				maximum = bound
+			} else {
+				maximum = min(maximum, bound)
 			}
+			open = false
 		}
+	}
+	if maximum*len(group) > maxTemplateValue {
+		return "", nil, false
 	}
 	if parsed.MaxCap() > 1 {
 		captureCount := maximum

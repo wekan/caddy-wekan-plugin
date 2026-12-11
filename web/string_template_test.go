@@ -391,3 +391,16 @@ func TestTemplateRegexOpenOptionalAlternativesCapture(t *testing.T) {
 		}
 	}
 }
+
+func TestTemplateRegexSubjectBoundsFiniteOptionalRepeat(t *testing.T) {
+	block := strings.Repeat("a", 600)
+	for _, test := range []struct{ pattern, want string }{
+		{"((?<inner>a{600})?){2,1000}", "[:" + block + "]"},
+		{"((?<inner>a{600})?){2,1000}?", "[" + block + ":" + block + "]" + block},
+	} {
+		got, ok := templateRegexReplace(block+block+block, test.pattern, "", "[$1:$<inner>]")
+		if !ok || got != test.want {
+			t.Errorf("%s: success %v, output length %d, want %d", test.pattern, ok, len(got), len(test.want))
+		}
+	}
+}
