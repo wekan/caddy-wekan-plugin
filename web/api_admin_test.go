@@ -35,6 +35,19 @@ func TestRESTAdminProblems(t *testing.T) {
 	if code := call(t, "GET", api+"/security?search=parent&limit=5", a, "", &page); code != 200 || page["total"] != float64(1) {
 		t.Fatalf("the stream, searched: %d %v", code, page)
 	}
+	for _, test := range []struct {
+		query string
+		want  float64
+	}{
+		{"4294967296", 4294967296},
+		{"9007199254740993", 1 << 53},
+		{"-1", 0},
+		{"invalid", 0},
+	} {
+		if code := call(t, "GET", api+"/security?skip="+test.query, a, "", &page); code != 200 || page["skip"] != test.want {
+			t.Fatalf("skip=%s: status %d, response %v, want skip %v", test.query, code, page, test.want)
+		}
+	}
 	call(t, "GET", api+"/security?search=nomatch", a, "", &page)
 	if page["total"] != float64(0) {
 		t.Fatal("negative: a search that matches nothing")
