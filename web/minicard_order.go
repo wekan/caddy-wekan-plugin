@@ -20,7 +20,7 @@ var minicardPartOf = map[string]string{
 	"scrumBacklogRank": "scrum", "scrumIssueType": "issueType",
 	"receivedDate": "dates", "startDate": "dates", "dueDate": "dates", "endDate": "dates", "atRisk": "dates", "forecast": "dates",
 	"cardButtons": "cardButtons", "showLists": "showLists", "swimlaneName": "swimlaneName", "customFields": "customFields", "labels": "labels", "location": "location", "assignee": "assignee", "members": "members", "requestedBy": "requestedBy", "assignedBy": "assignedBy",
-	"spentTime": "spentTime", "flowtime": "flowtime", "pomodoro": "pomodoro", "textNotes": "textNotes", "attachments": "attachments", "attachmentCount": "attachmentCount", "creator": "creator", "dependencies": "dependencies", "cardSortingByNumber": "cardSortingByNumber", "subtasks": "subtasks", "checklists": "checklists", "checklistCount": "checklistCount", "stickers": "stickers", "poker": "poker", "vote": "vote", "commentCount": "commentCount", "comments": "comments", "activities": "activities", "descriptionText": "descriptionBadge",
+	"spentTime": "spentTime", "flowtime": "flowtime", "pomodoro": "pomodoro", "textNotes": "textNotes", "attachments": "attachments", "attachmentCount": "attachmentCount", "creator": "creator", "dependencies": "dependencies", "blocked": "blocked", "cardSortingByNumber": "cardSortingByNumber", "subtasks": "subtasks", "checklists": "checklists", "checklistCount": "checklistCount", "stickers": "stickers", "poker": "poker", "vote": "vote", "commentCount": "commentCount", "comments": "comments", "activities": "activities", "descriptionText": "descriptionBadge",
 }
 
 // minicardPart is one part of the minicard, by its key.

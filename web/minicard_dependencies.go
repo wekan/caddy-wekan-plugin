@@ -60,6 +60,7 @@ type minicardDependencyCard struct {
 	Stickers     any      `bson:"stickers"`
 	Poker        any      `bson:"poker"`
 	Vote         any      `bson:"vote"`
+	Flow         any      `bson:"flow"`
 	Dependencies any      `bson:"cardDependencies"`
 }
 
@@ -94,7 +95,7 @@ func (s *Server) minicardDependencyCards(ctx context.Context, ids bson.A) map[st
 		return cards
 	}
 	cur, err := s.db.Collection("cards").Find(ctx, bson.M{"_id": dbIn(ids), "archived": bson.M{"$ne": true}, "deletedAt": nil},
-		options.Find().SetProjection(bson.M{"boardId": 1, "swimlaneId": 1, "showListOnMinicard": 1, "labelIds": 1, "assignees": 1, "cardNumber": 1, "userId": 1, "requestedBy": 1, "requesters": 1, "assignedBy": 1, "assigners": 1, "spentTime": 1, "isOvertime": 1, "vote": 1, "poker": 1, "stickers": 1, "cardDependencies": 1}))
+		options.Find().SetProjection(bson.M{"boardId": 1, "swimlaneId": 1, "showListOnMinicard": 1, "labelIds": 1, "assignees": 1, "cardNumber": 1, "userId": 1, "requestedBy": 1, "requesters": 1, "assignedBy": 1, "assigners": 1, "spentTime": 1, "isOvertime": 1, "vote": 1, "poker": 1, "stickers": 1, "cardDependencies": 1, "flow": 1}))
 	if err != nil {
 		return cards
 	}
@@ -135,6 +136,7 @@ func minicardBoardPeople(board *Board, value any) []string {
 type minicardSourceSettings struct {
 	dependencies, number, creator, attachments, attachmentCount, spentTime, assignedBy, requestedBy, commentCount, swimlaneName bool
 	linkedCard, labels, labelsAbove, labelText, customFields, vote, poker, stickers, subtasks                                   bool
+	blocked                                                                                                                     bool
 	dateFormat, parentMode                                                                                                      string
 }
 
@@ -168,6 +170,7 @@ func (s *Server) annotateMinicardSources(ctx context.Context, board *Board, view
 			card.MinicardParentPath = s.minicardParentPath(ctx, viewer, boards, card, strings.HasSuffix(show.parentMode, "-full-path"))
 		}
 		input := cardDeps{board, card.minicardDepsRaw}
+		flow := card.minicardFlow
 		number := card.CardNumber
 		creator := card.UserID
 		vote, poker, stickers := card.minicardVoteRaw, card.minicardPokerRaw, card.minicardStickersRaw
@@ -189,6 +192,7 @@ func (s *Server) annotateMinicardSources(ctx context.Context, board *Board, view
 				card.MinicardLinkIcon = "fa-id-card"
 			}
 			input = cardDeps{sourceBoard, normalizeDependencies(source.Dependencies)}
+			flow = source.Flow
 			number = source.CardNumber
 			creator = source.CreatorID
 			vote, poker, stickers = source.Vote, source.Poker, source.Stickers
@@ -211,6 +215,11 @@ func (s *Server) annotateMinicardSources(ctx context.Context, board *Board, view
 				card.MinicardLinkURL = "/b/" + url.PathEscape(target.ID) + "/" + url.PathEscape(target.Slug)
 				card.MinicardLinkIcon = "fa-folder"
 			}
+		}
+		if show.blocked {
+			fields := asM(flow)
+			card.MinicardBlocked, _ = fields["blocked"].(bool)
+			card.MinicardBlockedReason, _ = fields["blockedReason"].(string)
 		}
 		if show.spentTime {
 			card.MinicardSpent = minicardSpentDuration(hours)

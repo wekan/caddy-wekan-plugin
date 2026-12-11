@@ -1883,6 +1883,12 @@
                                   span.badge-icon(style="color:{{$c.MinicardDeps.Color}}")
                                     i.fa(class="fa-{{$c.MinicardDeps.Icon}}")
                                   span.badge-text {{$c.MinicardDeps.Count}}
+                            else if eq .Key "blocked"
+                              if $c.MinicardBlocked
+                                .badge.minicard-flow-blocked.js-minicard-flow-blocked(title="{{t $.L `card-blocked`}}{{if $c.MinicardBlockedReason}}: {{$c.MinicardBlockedReason}}{{end}}")
+                                  span.badge-icon
+                                    i.fa.fa-ban
+                                  span.badge-text {{t $.L `card-blocked`}}
                             else if eq .Key "dates"
                               //- WeKan's minicard dates line: each date the board shows there.
                               if $c.MinicardDates

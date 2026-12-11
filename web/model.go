@@ -482,6 +482,9 @@ type Card struct {
 	MinicardAssigners         []minicardPerson        `bson:"-" json:"-"`
 	MinicardCreator           *minicardPerson         `bson:"-" json:"-"`
 	MinicardKey               string                  `bson:"-" json:"-"`
+	MinicardBlocked           bool                    `bson:"-" json:"-"`
+	MinicardBlockedReason     string                  `bson:"-" json:"-"`
+	minicardFlow              any                     `bson:"-" json:"-"`
 	MinicardDeps              minicardDependencyBadge `bson:"-" json:"-"`
 	MinicardSides             minicardSides           `bson:"-" json:"-"`
 	// The card's dates (WeKan's receivedAt, startAt, dueAt, endAt), and what
