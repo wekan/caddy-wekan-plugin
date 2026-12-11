@@ -45,11 +45,11 @@ const (
 )
 
 var thumbnailTypes = map[string]bool{"image/png": true, "image/jpeg": true, "image/pjpeg": true, "image/gif": true,
-	"image/webp": true, "image/bmp": true, "image/vnd.wap.wbmp": true, "image/tiff": true, "image/x-icon": true, "image/vnd.microsoft.icon": true, "image/qoi": true, "image/x-qoi": true, "image/farbfeld": true, "image/x-farbfeld": true,
+	"image/webp": true, "image/bmp": true, "image/vnd.wap.wbmp": true, "image/tiff": true, "image/x-icon": true, "image/vnd.microsoft.icon": true, "image/qoi": true, "image/x-qoi": true, "image/farbfeld": true, "image/x-farbfeld": true, "image/x-sun-raster": true, "image/x-sun-rasterfile": true, "image/x-ora-rasf": true,
 	"image/x-portable-anymap": true, "image/x-portable-arbitrarymap": true, "image/x-portable-bitmap": true, "image/x-portable-graymap": true, "image/x-portable-pixmap": true, "image/x-tga": true, "image/x-targa": true, "image/x-pcx": true, "image/pcx": true, "image/vnd.zbrush.pcx": true}
 
 var thumbnailExtensions = map[string]bool{"png": true, "jpg": true, "jpeg": true, "jpe": true, "jfif": true, "gif": true,
-	"webp": true, "bmp": true, "wbmp": true, "tif": true, "tiff": true, "ico": true, "qoi": true, "ff": true, "farbfeld": true, "pnm": true, "pam": true, "pbm": true, "pgm": true, "ppm": true, "tga": true, "pcx": true}
+	"webp": true, "bmp": true, "wbmp": true, "tif": true, "tiff": true, "ico": true, "qoi": true, "ff": true, "farbfeld": true, "ras": true, "sun": true, "sunras": true, "im1": true, "im8": true, "im24": true, "pnm": true, "pam": true, "pbm": true, "pgm": true, "ppm": true, "tga": true, "pcx": true}
 
 // canThumbnail is WeKan's: a raster type, or a raster extension when there is
 // no type - here only the formats Weddy reads.
@@ -59,6 +59,8 @@ func thumbnailMIME(a *Attachment) string {
 		switch strings.ToLower(filepath.Ext(a.Name)) {
 		case ".ff", ".farbfeld":
 			return "image/farbfeld"
+		case ".ras", ".sun", ".sunras", ".im1", ".im8", ".im24":
+			return "image/x-sun-raster"
 		}
 	}
 	return typ
@@ -248,6 +250,8 @@ func makeThumbnail(r io.Reader, formatHint string) ([]byte, string, error) {
 		src, err = decodeThumbnailQOI(data)
 	} else if bytes.HasPrefix(data, []byte("farbfeld")) {
 		src, err = decodeThumbnailFarbfeld(data)
+	} else if len(data) >= 4 && binary.BigEndian.Uint32(data) == 0x59a66a95 {
+		src, err = decodeThumbnailSunRaster(data)
 	} else if isThumbnailNetpbm(data) {
 		src, err = decodeThumbnailNetpbm(data)
 	} else {
