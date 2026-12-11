@@ -218,13 +218,19 @@ func expandTemplateBoundedGroup(pattern string) (string, string, bool) {
 	}
 	capture := ""
 	if match[1] != "?:" {
-		if maximum > maxRangeExpansion || !templateRegexConsumes(parsed.Sub[0]) {
+		if !templateRegexConsumes(parsed.Sub[0]) {
 			return "", "", false
 		}
 		capture = "(" + match[1]
 		group = "(" + match[2] + ")"
+		// Earlier required iterations never supply the final capture.
+		if minimum > 0 {
+			prefix.WriteString(strings.Repeat("(?:"+match[2]+")", minimum-1))
+			prefix.WriteString(group)
+		}
+	} else {
+		prefix.WriteString(strings.Repeat(group, minimum))
 	}
-	prefix.WriteString(strings.Repeat(group, minimum))
 	for count := minimum; count < maximum; count++ {
 		prefix.WriteString("(?:" + group)
 	}

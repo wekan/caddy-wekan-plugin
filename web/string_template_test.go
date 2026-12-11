@@ -220,3 +220,18 @@ func TestTemplateRegexOpenVariableWidthCapture(t *testing.T) {
 		}
 	}
 }
+
+func TestTemplateRegexLargeRequiredVariableWidthRange(t *testing.T) {
+	block := strings.Repeat("a", 16) + "b"
+	last := strings.Repeat("a", 17) + "b"
+	value := strings.Repeat(block, 64) + last
+	for _, test := range []struct{ pattern, want string }{
+		{"(a{16,17}b){64,65}", "[" + last + "]"},
+		{"(a{16,17}b){64,65}?", "[" + block + "]" + last},
+	} {
+		got, ok := templateRegexReplace(value, test.pattern, "", "[$1]")
+		if !ok || got != test.want {
+			t.Errorf("%s: success %v, output length %d, want %d", test.pattern, ok, len(got), len(test.want))
+		}
+	}
+}
