@@ -564,6 +564,11 @@ func TestAttachmentThumbnails(t *testing.T) {
 	cursor := pngIcon(t, img(32, 16, true))
 	cursor[2] = 2
 	file("thCursor", "sample.CUR", "application/octet-stream", cursor)
+	truncatedCursor := cursor[:len(cursor)-1]
+	file("thBadCursor", "broken.cur", "application/octet-stream", truncatedCursor)
+	icon := bytes.Clone(cursor)
+	icon[2] = 1
+	file("thWrongCursor", "wrong.cur", "application/octet-stream", icon)
 	file("thQOI", "sample.qoi", "application/octet-stream", qoiFixture(1, 0xff, 100, 200, 40, 128))
 	file("thPPM", "sample.ppm", "application/octet-stream", []byte("P6\n2 1\n255\n\xff\x00\x00\x00\x00\xff"))
 	file("thFarbfeld", "sample.ff", "image/x-farbfeld", []byte(farbfeldSample))
@@ -622,6 +627,19 @@ func TestAttachmentThumbnails(t *testing.T) {
 	}
 	if res, _ := get(&noRedirect, "thBadSunRaster"); res.StatusCode != http.StatusFound || res.Header.Get("Location") != "/cdn/storage/attachments/thBadSunRaster" {
 		t.Errorf("malformed Sun raster fallback: %d %s", res.StatusCode, res.Header.Get("Location"))
+	}
+	for id, original := range map[string][]byte{"thBadCursor": truncatedCursor, "thWrongCursor": icon} {
+		location := "/cdn/storage/attachments/" + id
+		if res, _ := get(&noRedirect, id); res.StatusCode != http.StatusFound || res.Header.Get("Location") != location {
+			t.Errorf("%s: malformed cursor fallback: %d %s", id, res.StatusCode, res.Header.Get("Location"))
+		}
+		res, err := cl.Get(w.srv.URL + location)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if data := body(t, res); res.StatusCode != http.StatusOK || !bytes.Equal([]byte(data), original) {
+			t.Errorf("%s: original cursor response changed (status %d)", id, res.StatusCode)
+		}
 	}
 	originalResponse, err := cl.Get(w.srv.URL + "/cdn/storage/attachments/thSunRaster")
 	if err != nil {

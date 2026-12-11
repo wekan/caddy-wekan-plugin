@@ -93,6 +93,9 @@ func canThumbnail(a *Attachment) bool {
 
 // These formats need an attachment hint to distinguish their legacy headers.
 func thumbnailFormatHint(a *Attachment) string {
+	if strings.EqualFold(filepath.Ext(a.Name), ".cur") {
+		return "cur"
+	}
 	switch thumbnailMIME(a) {
 	case "image/x-xbitmap", "image/x-xbm":
 		return "xbm"
@@ -256,7 +259,12 @@ func makeThumbnail(r io.Reader, formatHint string) ([]byte, string, error) {
 		return nil, "", errors.New("invalid image input")
 	}
 	var src image.Image
-	if formatHint == "xbm" {
+	if formatHint == "cur" {
+		if len(data) < 4 || binary.LittleEndian.Uint32(data) != 0x00020000 {
+			return nil, "", errors.New("invalid cursor directory")
+		}
+		src, err = decodeThumbnailIcon(data)
+	} else if formatHint == "xbm" {
 		src, err = decodeThumbnailXBM(data)
 	} else if formatHint == "tga" {
 		src, err = decodeThumbnailTarga(data)
