@@ -197,14 +197,24 @@ func expandTemplateBoundedGroup(pattern string) (string, []string, bool) {
 		return "", nil, false
 	}
 	if parsed.MaxCap() > 1 {
-		if open || maximum*parsed.MaxCap() > 64 ||
-			(minimum != maximum && !templateRegexConsumes(parsed.Sub[0])) {
+		captureCount := maximum
+		if open {
+			captureCount++
+		}
+		if captureCount*parsed.MaxCap() > 64 ||
+			((open || minimum != maximum) && !templateRegexConsumes(parsed.Sub[0])) {
 			return "", nil, false
 		}
 		iteration := "(" + match[1] + match[2] + ")"
 		compiled, err := regexp.Compile(iteration)
 		if err != nil {
 			return "", nil, false
+		}
+		if open {
+			// RE2 retains the last participating capture within the repeated
+			// tail. The substitution also considers the required iterations.
+			tail := "(?:" + iteration + ")*" + match[6]
+			return strings.Repeat(iteration, minimum) + tail, compiled.SubexpNames()[1:], true
 		}
 		return expandTemplateIterations(iteration, minimum, maximum, match[6]), compiled.SubexpNames()[1:], true
 	}

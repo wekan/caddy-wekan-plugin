@@ -256,3 +256,17 @@ func TestTemplateRegexNestedCaptureRange(t *testing.T) {
 		}
 	}
 }
+
+func TestTemplateRegexOpenNestedCapture(t *testing.T) {
+	block := strings.Repeat("a", 600)
+	value := "x" + block + "y" + block + block
+	for _, test := range []struct{ pattern, want string }{
+		{`((?<prefix>[xy])?a{600}){2,}`, "y:" + block + ":$3"},
+		{`((?<prefix>[xy])?a{600}){2,}?`, "y:y" + block + ":$3" + block},
+	} {
+		got, ok := templateRegexReplace(value, test.pattern, "", "$<prefix>:$1:$3")
+		if !ok || got != test.want {
+			t.Errorf("%s: success %v, output length %d, want %d", test.pattern, ok, len(got), len(test.want))
+		}
+	}
+}
