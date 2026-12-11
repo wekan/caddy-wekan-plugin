@@ -116,6 +116,18 @@ func historySummary(lang string, row, content map[string]any) string {
 	if content == nil {
 		return ""
 	}
+	if docString(row, "entityType") == "attachment" && docString(row, "group") == "lifecycle" {
+		if deleted, ok := content["deleted"].(bool); ok {
+			key := "history-change-restored"
+			if deleted {
+				key = "history-change-removed"
+			}
+			if name := docString(content, "name"); name != "" {
+				return name + " — " + tr(lang, key)
+			}
+			return tr(lang, key)
+		}
+	}
 	// A Scrum row: each record's name (or id), state and Scrum metadata.
 	if docString(row, "entityType") == "scrum" {
 		var parts []string
