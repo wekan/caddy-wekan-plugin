@@ -90,6 +90,14 @@ func validCustomFieldDropdownItems(value any) bool {
 }
 
 func validCustomFieldImportSettings(settings map[string]any) bool {
+	for _, key := range []string{"currencyCode", "stringtemplateFormat", "stringtemplateSeparator"} {
+		if value, present := settings[key]; present {
+			text, ok := value.(string)
+			if !ok || strings.ContainsRune(text, 0) {
+				return false
+			}
+		}
+	}
 	for _, key := range []string{
 		"jiraDateOnly", "jiraDateTime", "openProjectDateOnly",
 		"openProjectDerivedDate", "openProjectLink", "openProjectFormattable",

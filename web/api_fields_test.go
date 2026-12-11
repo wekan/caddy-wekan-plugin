@@ -146,6 +146,27 @@ func TestRESTCustomFieldEditAndDropdownItems(t *testing.T) {
 			}
 		}
 	}
+	scalarSettings := `{"currencyCode":"EUR","stringtemplateFormat":"%{card.title} 漢","stringtemplateSeparator":""}`
+	if code := call(t, "PUT", field, a, `{"settings":`+scalarSettings+`}`, nil); code != 200 {
+		t.Fatalf("valid string settings: %d", code)
+	}
+	for _, settings := range []string{
+		`{"currencyCode":7}`,
+		`{"stringtemplateFormat":"bad\u0000format"}`,
+		`{"stringtemplateSeparator":null}`,
+	} {
+		if code := call(t, "PUT", field, a, `{"settings":`+settings+`}`, nil); code != 400 {
+			t.Fatalf("invalid scalar settings on update %s: %d", settings, code)
+		}
+		if code := call(t, "POST", base, a, `{"name":"Rejected settings","type":"text","settings":`+settings+`}`, nil); code != 400 {
+			t.Fatalf("invalid scalar settings on create %s: %d", settings, code)
+		}
+	}
+	scalars := docMap(get()["settings"].(bson.D))
+	if scalars["currencyCode"] != "EUR" || scalars["stringtemplateFormat"] != "%{card.title} 漢" ||
+		scalars["stringtemplateSeparator"] != "" {
+		t.Fatalf("invalid scalar requests changed stored settings: %v", scalars)
+	}
 	const metadata = `{"settings":{"dropdownItems":[{"_id":"mapped","name":"Mapped","openProjectHref":"/api/v3/users/9","openProjectLabel":"Imported","openProjectWeight":"1.25","openProjectUnweighted":false}]}}`
 	if code := call(t, "PUT", field, a, metadata, nil); code != 200 {
 		t.Fatalf("replace dropdown metadata: %d", code)
