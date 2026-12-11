@@ -126,6 +126,16 @@ func flattenTemplateExactLiteral(pattern string, subjectLength int) (string, []s
 			break
 		}
 	}
+	// Only plain trailing punctuation is peeled off. This leaves group
+	// boundaries and capture numbering intact when rebuilding the pattern.
+	for len(pattern) > 0 && strings.ContainsRune("!,:;-", rune(pattern[len(pattern)-1])) {
+		last := len(pattern) - 1
+		if last > 0 && pattern[last-1] == '\\' {
+			break
+		}
+		end = pattern[last:] + end
+		pattern = pattern[:last]
+	}
 	body, ok := flattenTemplateExactLiteralBody(pattern)
 	if ok {
 		return start + body + end, nil, true

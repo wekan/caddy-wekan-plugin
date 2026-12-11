@@ -415,3 +415,16 @@ func TestTemplateRegexAnchoredLazyOptionalSequence(t *testing.T) {
 		}
 	}
 }
+
+func TestTemplateRegexMaximumOptionalRepeatBeforeSuffix(t *testing.T) {
+	short := strings.Repeat("a", 1000) + "!"
+	for _, test := range []struct{ value, want string }{
+		{"!", "[]"},
+		{short, short},
+	} {
+		got, ok := templateRegexReplace(test.value, "^((?:a{1000}b{1000})?){1,1000}!$", "", "[$1]")
+		if !ok || got != test.want {
+			t.Errorf("subject length %d: success %v, output length %d, want %d", len(test.value), ok, len(got), len(test.want))
+		}
+	}
+}
