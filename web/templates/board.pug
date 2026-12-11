@@ -2389,6 +2389,11 @@
                 else if eq .ID "date"
                   | {{template "_cardsec_date" $}}
                 else if eq .ID "time"
+                  if $.CardSpentDuration
+                    .card-details-item
+                      span.card-time(class="{{if $.CardSpentOvertime}}card-label-red{{else}}card-label-green{{end}}", title="{{t $.L `time`}}")
+                        i.fa.fa-clock-o(aria-hidden="true")
+                        |  {{$.CardSpentDuration}}
                   if $.ShowCardFlowtime
                     .card-details-item.card-details-item-flow
                       h3.card-details-item-title {{t $.L "flowtime"}}

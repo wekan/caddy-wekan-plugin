@@ -1305,6 +1305,10 @@ func (s *Server) boardPage(w http.ResponseWriter, r *http.Request, u *User) {
 				}
 				data["CardChecklistCount"] = fmt.Sprintf("%d/%d", done, total)
 			}
+			if boardFlag(rawBoard, "allowsSpentTime", true) {
+				data["CardSpentDuration"] = minicardSpentDuration(rawCard["spentTime"])
+				data["CardSpentOvertime"], _ = rawCard["isOvertime"].(bool)
+			}
 			fillCardExtras(&c, rawCard)
 			dates := s.cardDates(r.Context(), b.ID, rawCard)
 			if !guest && boardFlag(rawBoard, "allowsForecastOnCard", true) && rawCard["deletedAt"] == nil {
