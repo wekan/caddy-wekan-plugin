@@ -2244,5 +2244,11 @@
   "filter-recency-day": "ኣብ ዝሓለፉ 24 ሰዓታት",
   "filter-recency-week": "ኣብ ዝሓለፉ 7 መዓልታት",
   "filter-recency-month": "ኣብ ዝሓለፉ 30 መዓልታት",
-  "filter-recency-older": "ቅድሚ ልዕሊ 30 መዓልታት"
+  "filter-recency-older": "ቅድሚ ልዕሊ 30 መዓልታት",
+  "filter-date-range-field": "ዓውዲ ዕለት",
+  "filter-date-range-from": "ካብ (ነዚ ዕለት ሓዊሱ)",
+  "filter-date-range-to": "ክሳዕ (ነዚ ዕለት ሓዊሱ)",
+  "filter-date-range-missing": "እዚ ዕለት ዘይብሎም ካርዳት ሓውስ",
+  "filter-date-range-list-entry": "ናብ ህሉው ዝርዝር ዝኣተዉ",
+  "filter-date-range-invalid": "ቅኑዕ ዕለታት ምረጽ፤ መወዳእታ ምስ መጀመርታ ማዕረ ወይ ድሕሪኡ ክኸውን ኣለዎ።"
 }

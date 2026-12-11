@@ -3867,7 +3867,7 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     if (!pendingFilter) {
       var q = new URL(window.location.href).searchParams;
       pendingFilter = {};
-      ['advanced', 'last', 'text', 'labels', 'xlabels', 'labelMode', 'sort', 'createdRecency', 'modifiedRecency'].forEach(function (k) { pendingFilter[k] = q.get(k) || ''; });
+      ['advanced', 'last', 'text', 'labels', 'xlabels', 'labelMode', 'sort', 'createdRecency', 'modifiedRecency', 'dateField', 'dateFrom', 'dateTo', 'dateMissing'].forEach(function (k) { pendingFilter[k] = q.get(k) || ''; });
     }
     return pendingFilter;
   }
@@ -3902,7 +3902,7 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
   up.compiler('.js-label-filters input[data-indeterminate="true"]', function (input) { input.indeterminate = true; });
   up.on('click', '.js-filter-reset, .js-filter-view .js-clear-all', function (event) {
     event.preventDefault();
-    setBoardFilterParams({ advanced: '', last: '', text: '', labels: '', xlabels: '', labelMode: '', createdRecency: '', modifiedRecency: '' });
+    setBoardFilterParams({ advanced: '', last: '', text: '', labels: '', xlabels: '', labelMode: '', createdRecency: '', modifiedRecency: '', dateField: '', dateFrom: '', dateTo: '', dateMissing: '' });
   });
   // WeKan's Sort Cards (cardsSortPopup): the board drawn in the order chosen,
   // kept in the URL beside the filter, and off again by its reset.
@@ -3918,6 +3918,35 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
   up.on('click', '.js-sort-reset', function (event) {
     event.preventDefault();
     setBoardFilterParams({ sort: '' });
+  });
+  function dateRangeError(form, message) {
+    var to = form.querySelector('.js-card-date-to');
+    to.setCustomValidity(message);
+    var error = form.querySelector('.js-card-date-range-error');
+    if (error) error.remove();
+    if (!message) return;
+    error = document.createElement('p');
+    error.className = 'warning js-card-date-range-error';
+    error.setAttribute('role', 'alert');
+    error.textContent = message;
+    form.appendChild(error);
+  }
+  up.on('input', '.js-card-date-range input[type=date]', function (event, input) {
+    dateRangeError(input.form, '');
+  });
+  up.on('submit', '.js-card-date-range', function (event, form) {
+    event.preventDefault();
+    var from = form.querySelector('.js-card-date-from').value;
+    var to = form.querySelector('.js-card-date-to').value;
+    var message = from && to && from > to ? form.dataset.invalid : '';
+    dateRangeError(form, message);
+    if (message) return;
+    setBoardFilterParams({ dateField: form.querySelector('select').value, dateFrom: from, dateTo: to,
+      dateMissing: form.querySelector('.js-card-date-missing').checked ? '1' : '' });
+  });
+  up.on('click', '.js-clear-date-range', function (event, button) {
+    dateRangeError(button.form, '');
+    setBoardFilterParams({ dateField: '', dateFrom: '', dateTo: '', dateMissing: '' });
   });
   up.on('change', '.js-card-date-recency', function (event, input) {
     var change = {};

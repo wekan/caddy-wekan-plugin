@@ -2244,5 +2244,11 @@
   "filter-recency-day": "Дар давоми 24 соати охир",
   "filter-recency-week": "Дар давоми 7 рӯзи охир",
   "filter-recency-month": "Дар давоми 30 рӯзи охир",
-  "filter-recency-older": "Зиёда аз 30 рӯз пеш"
+  "filter-recency-older": "Зиёда аз 30 рӯз пеш",
+  "filter-date-range-field": "Майдони сана",
+  "filter-date-range-from": "Аз (бо шумули ин сана)",
+  "filter-date-range-to": "То (бо шумули ин сана)",
+  "filter-date-range-missing": "Кортҳои бе ин санаро низ дохил кунед",
+  "filter-date-range-list-entry": "Ба рӯйхати ҷорӣ ворид шудааст",
+  "filter-date-range-invalid": "Санаҳои дурустро интихоб кунед: санаи анҷом бояд ба санаи оғоз баробар ё баъд аз он бошад."
 }

@@ -2244,5 +2244,11 @@
   "filter-recency-day": "We ôstatnich 24 godzinach",
   "filter-recency-week": "We ôstatnich 7 dniach",
   "filter-recency-month": "We ôstatnich 30 dniach",
-  "filter-recency-older": "Wiyncyj jak 30 dni tymu"
+  "filter-recency-older": "Wiyncyj jak 30 dni tymu",
+  "filter-date-range-field": "Pole daty",
+  "filter-date-range-from": "Ôd (włōncznie)",
+  "filter-date-range-to": "Do (włōncznie)",
+  "filter-date-range-missing": "Pokoż tyż karty bez tyj daty",
+  "filter-date-range-list-entry": "Dodano do teroźnyj listy",
+  "filter-date-range-invalid": "Ôbier prawidłowe daty; data kōńcowŏ musi być takŏ samŏ jak poczōntkowŏ abo pōźniyjszŏ."
 }

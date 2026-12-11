@@ -2244,5 +2244,11 @@
   "filter-recency-day": "ב־24 השעות האחרונות",
   "filter-recency-week": "ב־7 הימים האחרונים",
   "filter-recency-month": "ב־30 הימים האחרונים",
-  "filter-recency-older": "לפני יותר מ־30 יום"
+  "filter-recency-older": "לפני יותר מ־30 יום",
+  "filter-date-range-field": "שדה תאריך",
+  "filter-date-range-from": "מתאריך (כולל)",
+  "filter-date-range-to": "עד תאריך (כולל)",
+  "filter-date-range-missing": "הכללת כרטיסים ללא התאריך הזה",
+  "filter-date-range-list-entry": "כניסה לרשימה הנוכחית",
+  "filter-date-range-invalid": "יש לבחור תאריכים תקינים, כשהסיום הוא בתאריך ההתחלה או אחריו."
 }

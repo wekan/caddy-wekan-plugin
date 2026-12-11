@@ -2244,5 +2244,11 @@
   "filter-recency-day": "Mu ssaawa 24 eziyise",
   "filter-recency-week": "Mu nnaku 7 eziyise",
   "filter-recency-month": "Mu nnaku 30 eziyise",
-  "filter-recency-older": "Emabega w’ennaku ezisukka mu 30"
+  "filter-recency-older": "Emabega w’ennaku ezisukka mu 30",
+  "filter-date-range-field": "Ekifo ky’olunaku",
+  "filter-date-range-from": "Okuva (n’olunaku luno lulimu)",
+  "filter-date-range-to": "Okutuuka (n’olunaku luno lulimu)",
+  "filter-date-range-missing": "Yongerako kaadi ezitalina lunaku luno",
+  "filter-date-range-list-entry": "Yayingira mu lukalala oluliko kati",
+  "filter-date-range-invalid": "Londa ennaku entuufu; olunaku lw’enkomerero lube lwe lumu n’olw’entandikwa oba lube luvannyuma lwalwo."
 }

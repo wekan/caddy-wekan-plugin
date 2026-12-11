@@ -2244,5 +2244,11 @@
   "filter-recency-day": "Oxirgi 24 soat ichida",
   "filter-recency-week": "Oxirgi 7 kun ichida",
   "filter-recency-month": "Oxirgi 30 kun ichida",
-  "filter-recency-older": "30 kundan oldin"
+  "filter-recency-older": "30 kundan oldin",
+  "filter-date-range-field": "Sana maydoni",
+  "filter-date-range-from": "Boshlanish sanasi (shu jumladan)",
+  "filter-date-range-to": "Tugash sanasi (shu jumladan)",
+  "filter-date-range-missing": "Bu sanasi yoʻq kartalarni ham kiritish",
+  "filter-date-range-list-entry": "Joriy roʻyxatga kirgan",
+  "filter-date-range-invalid": "Yaroqli sanalarni tanlang: tugash sanasi boshlanish sanasiga teng yoki undan keyin boʻlsin."
 }

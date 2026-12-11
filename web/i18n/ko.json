@@ -2244,5 +2244,11 @@
   "filter-recency-day": "최근 24시간 이내",
   "filter-recency-week": "최근 7일 이내",
   "filter-recency-month": "최근 30일 이내",
-  "filter-recency-older": "30일 이전"
+  "filter-recency-older": "30일 이전",
+  "filter-date-range-field": "날짜 필드",
+  "filter-date-range-from": "시작일 (포함)",
+  "filter-date-range-to": "종료일 (포함)",
+  "filter-date-range-missing": "이 날짜가 없는 카드 포함",
+  "filter-date-range-list-entry": "현재 목록에 들어온 날짜",
+  "filter-date-range-invalid": "종료일이 시작일과 같거나 이후인 유효한 날짜를 선택하세요."
 }

@@ -2244,5 +2244,11 @@
   "filter-recency-day": "Insait long 24 aua i go pinis",
   "filter-recency-week": "Insait long 7 de i go pinis",
   "filter-recency-month": "Insait long 30 de i go pinis",
-  "filter-recency-older": "Winim 30 de i go pinis"
+  "filter-recency-older": "Winim 30 de i go pinis",
+  "filter-date-range-field": "Bokis bilong de",
+  "filter-date-range-from": "Stat long (dispela de tu)",
+  "filter-date-range-to": "I go inap long (dispela de tu)",
+  "filter-date-range-missing": "Soim tu ol kat i no gat dispela de",
+  "filter-date-range-list-entry": "Taim kat i kam insait long dispela lis",
+  "filter-date-range-invalid": "Makim ol de i stret; de bilong pinis i mas wankain olsem de bilong stat o bihain long en."
 }

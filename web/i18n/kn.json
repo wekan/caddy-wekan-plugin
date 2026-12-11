@@ -2244,5 +2244,11 @@
   "filter-recency-day": "ಕಳೆದ 24 ಗಂಟೆಗಳಲ್ಲಿ",
   "filter-recency-week": "ಕಳೆದ 7 ದಿನಗಳಲ್ಲಿ",
   "filter-recency-month": "ಕಳೆದ 30 ದಿನಗಳಲ್ಲಿ",
-  "filter-recency-older": "30 ದಿನಗಳಿಗಿಂತ ಹಿಂದೆ"
+  "filter-recency-older": "30 ದಿನಗಳಿಗಿಂತ ಹಿಂದೆ",
+  "filter-date-range-field": "ದಿನಾಂಕದ ಕ್ಷೇತ್ರ",
+  "filter-date-range-from": "ಇಂದ (ಈ ದಿನಾಂಕವೂ ಸೇರಿ)",
+  "filter-date-range-to": "ವರೆಗೆ (ಈ ದಿನಾಂಕವೂ ಸೇರಿ)",
+  "filter-date-range-missing": "ಈ ದಿನಾಂಕವಿಲ್ಲದ ಕಾರ್ಡ್‌ಗಳನ್ನೂ ಸೇರಿಸಿ",
+  "filter-date-range-list-entry": "ಪ್ರಸ್ತುತ ಪಟ್ಟಿಗೆ ಸೇರಿದ ದಿನಾಂಕ",
+  "filter-date-range-invalid": "ಮಾನ್ಯ ದಿನಾಂಕಗಳನ್ನು ಆಯ್ಕೆಮಾಡಿ; ಅಂತ್ಯದ ದಿನಾಂಕವು ಪ್ರಾರಂಭದ ದಿನಾಂಕದಂದು ಅಥವಾ ನಂತರ ಇರಬೇಕು."
 }

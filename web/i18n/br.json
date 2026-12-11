@@ -2244,5 +2244,11 @@
   "filter-recency-day": "E-pad an 24 eur diwezhañ",
   "filter-recency-week": "E-pad ar 7 devezh diwezhañ",
   "filter-recency-month": "E-pad an 30 devezh diwezhañ",
-  "filter-recency-older": "Ouzhpenn 30 devezh zo"
+  "filter-recency-older": "Ouzhpenn 30 devezh zo",
+  "filter-date-range-field": "Maezienn deiziad",
+  "filter-date-range-from": "Adalek (enlakaet)",
+  "filter-date-range-to": "Betek (enlakaet)",
+  "filter-date-range-missing": "Enlakaat ar c'hartennoù hep an deiziad-mañ",
+  "filter-date-range-list-entry": "Enanket er roll bremañ",
+  "filter-date-range-invalid": "Dibabit deiziadoù reizh, gant an dibenn d'an deroù pe war e lerc'h."
 }

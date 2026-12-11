@@ -2244,5 +2244,11 @@
   "filter-recency-day": "पछिल्ला २४ घण्टाभित्र",
   "filter-recency-week": "पछिल्ला ७ दिनभित्र",
   "filter-recency-month": "पछिल्ला ३० दिनभित्र",
-  "filter-recency-older": "३० दिनभन्दा पहिले"
+  "filter-recency-older": "३० दिनभन्दा पहिले",
+  "filter-date-range-field": "मितिको फिल्ड",
+  "filter-date-range-from": "देखि (त्यो मितिसहित)",
+  "filter-date-range-to": "सम्म (त्यो मितिसहित)",
+  "filter-date-range-missing": "यो मिति नभएका कार्डहरू पनि समावेश गर्नुहोस्",
+  "filter-date-range-list-entry": "हालको सूचीमा प्रवेश गरेको मिति",
+  "filter-date-range-invalid": "मान्य मितिहरू छान्नुहोस्; अन्तिम मिति सुरु मितिकै दिन वा त्यसपछि हुनुपर्छ।"
 }

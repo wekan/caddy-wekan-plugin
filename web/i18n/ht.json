@@ -2244,5 +2244,11 @@
   "filter-recency-day": "Nan dènye 24 èdtan yo",
   "filter-recency-week": "Nan dènye 7 jou yo",
   "filter-recency-month": "Nan dènye 30 jou yo",
-  "filter-recency-older": "Sa fè plis pase 30 jou"
+  "filter-recency-older": "Sa fè plis pase 30 jou",
+  "filter-date-range-field": "Chan dat",
+  "filter-date-range-from": "Depi (dat sa a ladan tou)",
+  "filter-date-range-to": "Jiska (dat sa a ladan tou)",
+  "filter-date-range-missing": "Mete kat ki pa gen dat sa a ladan tou",
+  "filter-date-range-list-entry": "Antre nan lis aktyèl la",
+  "filter-date-range-invalid": "Chwazi dat ki valab; dat fen an dwe menm jou ak dat kòmansman an oswa apre li."
 }

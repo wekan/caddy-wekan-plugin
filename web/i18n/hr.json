@@ -2244,5 +2244,11 @@
   "filter-recency-day": "U posljednja 24 sata",
   "filter-recency-week": "U posljednjih 7 dana",
   "filter-recency-month": "U posljednjih 30 dana",
-  "filter-recency-older": "Prije više od 30 dana"
+  "filter-recency-older": "Prije više od 30 dana",
+  "filter-date-range-field": "Datumsko polje",
+  "filter-date-range-from": "Od (uključivo)",
+  "filter-date-range-to": "Do (uključivo)",
+  "filter-date-range-missing": "Uključi kartice bez ovog datuma",
+  "filter-date-range-list-entry": "Ulazak na trenutačni popis",
+  "filter-date-range-invalid": "Odaberite valjane datume; završetak mora biti na datum početka ili nakon njega."
 }

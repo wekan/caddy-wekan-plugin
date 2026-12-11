@@ -2244,5 +2244,11 @@
   "filter-recency-day": "Seinastu 24 tímarnar",
   "filter-recency-week": "Seinastu 7 dagarnar",
   "filter-recency-month": "Seinastu 30 dagarnar",
-  "filter-recency-older": "Fyri meira enn 30 døgum síðani"
+  "filter-recency-older": "Fyri meira enn 30 døgum síðani",
+  "filter-date-range-field": "Dagfestingarteigur",
+  "filter-date-range-from": "Frá (viðroknað)",
+  "filter-date-range-to": "Til (viðroknað)",
+  "filter-date-range-missing": "Tak kort uttan hesa dagfesting við",
+  "filter-date-range-list-entry": "Kom á verandi lista",
+  "filter-date-range-invalid": "Vel gildugar dagfestingar, har endin er sama dag sum byrjanin ella seinni."
 }

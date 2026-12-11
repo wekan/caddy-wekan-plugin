@@ -2244,5 +2244,11 @@
   "filter-recency-day": "لە ماوەی 24 کاتژمێری ڕابردوودا",
   "filter-recency-week": "لە ماوەی 7 ڕۆژی ڕابردوودا",
   "filter-recency-month": "لە ماوەی 30 ڕۆژی ڕابردوودا",
-  "filter-recency-older": "زیاتر لە 30 ڕۆژ لەمەوبەر"
+  "filter-recency-older": "زیاتر لە 30 ڕۆژ لەمەوبەر",
+  "filter-date-range-field": "خانەی بەروار",
+  "filter-date-range-from": "لە (ئەو ڕۆژەش دەگرێتەوە)",
+  "filter-date-range-to": "تا (ئەو ڕۆژەش دەگرێتەوە)",
+  "filter-date-range-missing": "کارتە بێ ئەم بەروارەش بخەرە ناو",
+  "filter-date-range-list-entry": "کاتی چوونە ناو لیستی ئێستا",
+  "filter-date-range-invalid": "بەرواری دروست هەڵبژێرە؛ بەرواری کۆتایی دەبێت لە هەمان ڕۆژی دەستپێک یان دوای ئەو بێت."
 }

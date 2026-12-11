@@ -2244,5 +2244,11 @@
   "filter-recency-day": "Ès 24 dierinnes eures",
   "filter-recency-week": "Ès 7 dierins djoûs",
   "filter-recency-month": "Ès 30 dierins djoûs",
-  "filter-recency-older": "I gn a pus d’ 30 djoûs"
+  "filter-recency-older": "I gn a pus d’ 30 djoûs",
+  "filter-date-range-field": "Tchamp di date",
+  "filter-date-range-from": "Dispoy (date comprise)",
+  "filter-date-range-to": "Djusk’a (date comprise)",
+  "filter-date-range-missing": "Mete eto les cåtes sins cisse date",
+  "filter-date-range-list-entry": "Intrêye el djivêye do moumint",
+  "filter-date-range-invalid": "Tchoezixhoz des dates valåbes; li date di fén doet esse li minme ki l’ date di cmince ou après."
 }

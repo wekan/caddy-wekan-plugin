@@ -2244,5 +2244,11 @@
   "filter-recency-day": "গত 24 ঘণ্টার মধ্যে",
   "filter-recency-week": "গত 7 দিনের মধ্যে",
   "filter-recency-month": "গত 30 দিনের মধ্যে",
-  "filter-recency-older": "30 দিনেরও বেশি আগে"
+  "filter-recency-older": "30 দিনেরও বেশি আগে",
+  "filter-date-range-field": "তারিখের ঘর",
+  "filter-date-range-from": "থেকে (এই দিনসহ)",
+  "filter-date-range-to": "পর্যন্ত (এই দিনসহ)",
+  "filter-date-range-missing": "এই তারিখ ছাড়া কার্ডও অন্তর্ভুক্ত করুন",
+  "filter-date-range-list-entry": "বর্তমান তালিকায় প্রবেশ",
+  "filter-date-range-invalid": "বৈধ তারিখ বাছুন; শেষের তারিখ শুরুর তারিখের সমান বা পরের হতে হবে।"
 }

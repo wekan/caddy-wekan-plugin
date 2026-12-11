@@ -2244,5 +2244,11 @@
   "filter-recency-day": "過去24時間以内",
   "filter-recency-week": "過去7日以内",
   "filter-recency-month": "過去30日以内",
-  "filter-recency-older": "30日より前"
+  "filter-recency-older": "30日より前",
+  "filter-date-range-field": "日付フィールド",
+  "filter-date-range-from": "開始日（含む）",
+  "filter-date-range-to": "終了日（含む）",
+  "filter-date-range-missing": "この日付がないカードを含める",
+  "filter-date-range-list-entry": "現在のリストに入った日",
+  "filter-date-range-invalid": "終了日が開始日以降になる有効な日付を選択してください。"
 }

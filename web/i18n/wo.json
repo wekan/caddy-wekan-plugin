@@ -2244,5 +2244,11 @@
   "filter-recency-day": "Ci 24 waxtu yi mujj",
   "filter-recency-week": "Ci 7 fan yi mujj",
   "filter-recency-month": "Ci 30 fan yi mujj",
-  "filter-recency-older": "Lu ëpp 30 fan la am"
+  "filter-recency-older": "Lu ëpp 30 fan la am",
+  "filter-date-range-field": "Wàllu bés",
+  "filter-date-range-from": "Dale ko ci (bés bii bokk na)",
+  "filter-date-range-to": "Ba ci (bés bii bokk na)",
+  "filter-date-range-missing": "Booletal karta yi amul bés bii",
+  "filter-date-range-list-entry": "Dugg ci limu bi nekk fi léegi",
+  "filter-date-range-invalid": "Tànnal bés yu baax, te bés bu mujj bi nekk ci bés bu jëkk bi walla gannaawam."
 }

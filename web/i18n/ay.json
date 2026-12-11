@@ -2244,5 +2244,11 @@
   "filter-recency-day": "Qhipa 24 urasanakana",
   "filter-recency-week": "Qhipa 7 urunakana",
   "filter-recency-month": "Qhipa 30 urunakana",
-  "filter-recency-older": "30 urunakat sipansa nayrampi"
+  "filter-recency-older": "30 urunakat sipansa nayrampi",
+  "filter-date-range-field": "Uru yatiyawi",
+  "filter-date-range-from": "Akatpacha (aka urumpi)",
+  "filter-date-range-to": "Akkama (aka urumpi)",
+  "filter-date-range-missing": "Jan aka uruni kartanakampi",
+  "filter-date-range-list-entry": "Jichha sutinakaru mantata",
+  "filter-date-range-invalid": "Wakiskiri urunaka ajllima; tukuyañ uruxa qalltañ urumpi chikaki jan ukaxa qhipapankañapawa."
 }

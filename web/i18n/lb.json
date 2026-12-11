@@ -2244,5 +2244,11 @@
   "filter-recency-day": "An de leschte 24 Stonnen",
   "filter-recency-week": "An de leschte 7 Deeg",
   "filter-recency-month": "An de leschten 30 Deeg",
-  "filter-recency-older": "Viru méi wéi 30 Deeg"
+  "filter-recency-older": "Viru méi wéi 30 Deeg",
+  "filter-date-range-field": "Datumsfeld",
+  "filter-date-range-from": "Vun (abegraff)",
+  "filter-date-range-to": "Bis (abegraff)",
+  "filter-date-range-missing": "Kaarten ouni dësen Datum abannen",
+  "filter-date-range-list-entry": "An déi aktuell Lëscht komm",
+  "filter-date-range-invalid": "Wielt gülteg Datumer, mam Enn um oder nom Ufank."
 }

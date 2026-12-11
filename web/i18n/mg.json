@@ -2244,5 +2244,11 @@
   "filter-recency-day": "Tao anatin'ny 24 ora farany",
   "filter-recency-week": "Tao anatin'ny 7 andro farany",
   "filter-recency-month": "Tao anatin'ny 30 andro farany",
-  "filter-recency-older": "Maherin'ny 30 andro lasa izay"
+  "filter-recency-older": "Maherin'ny 30 andro lasa izay",
+  "filter-date-range-field": "Saha daty",
+  "filter-date-range-from": "Manomboka amin'ny (tafiditra)",
+  "filter-date-range-to": "Hatramin'ny (tafiditra)",
+  "filter-date-range-missing": "Ampidiro ny karatra tsy manana ity daty ity",
+  "filter-date-range-list-entry": "Niditra tao amin'ny lisitra ankehitriny",
+  "filter-date-range-invalid": "Misafidiana daty manan-kery, ka ny farany dia mitovy na aorian'ny fiandohana."
 }

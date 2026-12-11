@@ -2244,5 +2244,11 @@
   "filter-recency-day": "கடந்த 24 மணிநேரத்திற்குள்",
   "filter-recency-week": "கடந்த 7 நாட்களுக்குள்",
   "filter-recency-month": "கடந்த 30 நாட்களுக்குள்",
-  "filter-recency-older": "30 நாட்களுக்கு முன்பு"
+  "filter-recency-older": "30 நாட்களுக்கு முன்பு",
+  "filter-date-range-field": "தேதிப் புலம்",
+  "filter-date-range-from": "தொடக்கம் (அந்தத் தேதியும் உட்பட)",
+  "filter-date-range-to": "முடிவு (அந்தத் தேதியும் உட்பட)",
+  "filter-date-range-missing": "இந்தத் தேதி இல்லாத அட்டைகளையும் சேர்க்கவும்",
+  "filter-date-range-list-entry": "தற்போதைய பட்டியலில் நுழைந்த தேதி",
+  "filter-date-range-invalid": "செல்லுபடியாகும் தேதிகளைத் தேர்ந்தெடுக்கவும்; முடிவுத் தேதி தொடக்கத் தேதியாகவோ அதற்குப் பிறகாகவோ இருக்க வேண்டும்."
 }

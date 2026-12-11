@@ -2244,5 +2244,11 @@
   "filter-recency-day": "Qhipa 24 ura ukhupi",
   "filter-recency-week": "Qhipa 7 p'unchaw ukhupi",
   "filter-recency-month": "Qhipa 30 p'unchaw ukhupi",
-  "filter-recency-older": "30 p'unchawmanta aswan ñawpaqta"
+  "filter-recency-older": "30 p'unchawmanta aswan ñawpaqta",
+  "filter-date-range-field": "P'unchawpa willaynin",
+  "filter-date-range-from": "Kaymanta (kay p'unchawtapas churaspa)",
+  "filter-date-range-to": "Kaykama (kay p'unchawtapas churaspa)",
+  "filter-date-range-missing": "Kay p'unchaw mana kaq kartakunatapas churay",
+  "filter-date-range-list-entry": "Kunan sutisuyuman yaykusqa",
+  "filter-date-range-invalid": "Allin p'unchawkunata akllay; tukukuynin qallariyninwan kuska utaq qhipanpi kanan."
 }

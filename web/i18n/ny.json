@@ -2244,5 +2244,11 @@
   "filter-recency-day": "M'maola 24 apitawa",
   "filter-recency-week": "M'masiku 7 apitawa",
   "filter-recency-month": "M'masiku 30 apitawa",
-  "filter-recency-older": "Kuposa masiku 30 apitawo"
+  "filter-recency-older": "Kuposa masiku 30 apitawo",
+  "filter-date-range-field": "Malo a deti",
+  "filter-date-range-from": "Kuyambira (kuphatikiza tsikulo)",
+  "filter-date-range-to": "Kufikira (kuphatikiza tsikulo)",
+  "filter-date-range-missing": "Phatikizani makhadi opanda detili",
+  "filter-date-range-list-entry": "Nthawi yolowa m'ndandanda wapano",
+  "filter-date-range-invalid": "Sankhani madeti oyenera; deti lomaliza liyenera kukhala lofanana ndi loyambira kapena likhale pambuyo pake."
 }

@@ -2224,5 +2224,11 @@
   "filter-recency-day": "ଗତ 24 ଘଣ୍ଟା ମଧ୍ୟରେ",
   "filter-recency-week": "ଗତ 7 ଦିନ ମଧ୍ୟରେ",
   "filter-recency-month": "ଗତ 30 ଦିନ ମଧ୍ୟରେ",
-  "filter-recency-older": "30 ଦିନରୁ ଅଧିକ ପୂର୍ବରୁ"
+  "filter-recency-older": "30 ଦିନରୁ ଅଧିକ ପୂର୍ବରୁ",
+  "filter-date-range-field": "ତାରିଖ କ୍ଷେତ୍ର",
+  "filter-date-range-from": "ଏହି ତାରିଖରୁ (ଏହି ଦିନ ସମେତ)",
+  "filter-date-range-to": "ଏହି ତାରିଖ ପର୍ଯ୍ୟନ୍ତ (ଏହି ଦିନ ସମେତ)",
+  "filter-date-range-missing": "ଏହି ତାରିଖ ନ ଥିବା କାର୍ଡଗୁଡ଼ିକୁ ମଧ୍ୟ ସାମିଲ କରନ୍ତୁ",
+  "filter-date-range-list-entry": "ବର୍ତ୍ତମାନର ତାଲିକାରେ ପ୍ରବେଶ କରିଥିବା ସମୟ",
+  "filter-date-range-invalid": "ବୈଧ ତାରିଖ ବାଛନ୍ତୁ; ଶେଷ ତାରିଖ ଆରମ୍ଭ ତାରିଖ ସହ ସମାନ କିମ୍ବା ତାହା ପରେ ହେବା ଆବଶ୍ୟକ।"
 }

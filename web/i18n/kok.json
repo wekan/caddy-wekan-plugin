@@ -2244,5 +2244,11 @@
   "filter-recency-day": "निमाण्या 24 वरांभितर",
   "filter-recency-week": "निमाण्या 7 दिसांभितर",
   "filter-recency-month": "निमाण्या 30 दिसांभितर",
-  "filter-recency-older": "30 दिसांपरस आदीं"
+  "filter-recency-older": "30 दिसांपरस आदीं",
+  "filter-date-range-field": "तारखेचें क्षेत्र",
+  "filter-date-range-from": "ह्या तारखे सावन (हो दीस धरून)",
+  "filter-date-range-to": "ह्या तारखे मेरेन (हो दीस धरून)",
+  "filter-date-range-missing": "ही तारीख नाशिल्लीं कार्डांय समाविष्ट करात",
+  "filter-date-range-list-entry": "सध्याच्या वळेरेंत प्रवेश केल्लो वेळ",
+  "filter-date-range-invalid": "योग्य तारखो वेंचात; निमाणी तारीख सुरवातीच्या तारखे इतली वा तिचे उपरांत आसपाक जाय."
 }

@@ -2244,5 +2244,11 @@
   "filter-recency-day": "In l'ultime 24 ore",
   "filter-recency-week": "In l'ultimi 7 ghjorni",
   "filter-recency-month": "In l'ultimi 30 ghjorni",
-  "filter-recency-older": "Più di 30 ghjorni fà"
+  "filter-recency-older": "Più di 30 ghjorni fà",
+  "filter-date-range-field": "Campu di data",
+  "filter-date-range-from": "Da (inclusu)",
+  "filter-date-range-to": "Finu à (inclusu)",
+  "filter-date-range-missing": "Include e carte senza sta data",
+  "filter-date-range-list-entry": "Entrata in a lista attuale",
+  "filter-date-range-invalid": "Sceglie date valide, cù a fine à a data d'iniziu o dopu."
 }

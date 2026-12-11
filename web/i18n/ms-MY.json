@@ -2244,5 +2244,11 @@
   "filter-recency-day": "Dalam 24 jam terakhir",
   "filter-recency-week": "Dalam 7 hari terakhir",
   "filter-recency-month": "Dalam 30 hari terakhir",
-  "filter-recency-older": "Lebih daripada 30 hari lalu"
+  "filter-recency-older": "Lebih daripada 30 hari lalu",
+  "filter-date-range-field": "Medan tarikh",
+  "filter-date-range-from": "Dari (termasuk tarikh ini)",
+  "filter-date-range-to": "Hingga (termasuk tarikh ini)",
+  "filter-date-range-missing": "Sertakan kad tanpa tarikh ini",
+  "filter-date-range-list-entry": "Memasuki senarai semasa",
+  "filter-date-range-invalid": "Pilih tarikh yang sah, dengan tarikh akhir pada atau selepas tarikh mula."
 }

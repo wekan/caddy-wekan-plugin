@@ -2244,5 +2244,11 @@
   "filter-recency-day": "Soňky 24 sagadyň dowamynda",
   "filter-recency-week": "Soňky 7 günüň dowamynda",
   "filter-recency-month": "Soňky 30 günüň dowamynda",
-  "filter-recency-older": "30 günden köp wagt öň"
+  "filter-recency-older": "30 günden köp wagt öň",
+  "filter-date-range-field": "Sene meýdany",
+  "filter-date-range-from": "Başlangyç (şol gün hem girýär)",
+  "filter-date-range-to": "Ahyrky sene (şol gün hem girýär)",
+  "filter-date-range-missing": "Bu senesi bolmadyk kartlary hem goşuň",
+  "filter-date-range-list-entry": "Häzirki sanawa giren wagty",
+  "filter-date-range-invalid": "Dogry seneleri saýlaň: ahyrky sene başlangyç senä deň ýa-da ondan soň bolmaly."
 }

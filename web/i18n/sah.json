@@ -2244,5 +2244,11 @@
   "filter-recency-day": "Ааспыт 24 чаас иһигэр",
   "filter-recency-week": "Ааспыт 7 хонук иһигэр",
   "filter-recency-month": "Ааспыт 30 хонук иһигэр",
-  "filter-recency-older": "30 хонуктан ордук ынараа өттүгэр"
+  "filter-recency-older": "30 хонуктан ордук ынараа өттүгэр",
+  "filter-date-range-field": "Күн хонуута",
+  "filter-date-range-from": "Мантан (бу күн эмиэ киирэр)",
+  "filter-date-range-to": "Манна диэри (бу күн эмиэ киирэр)",
+  "filter-date-range-missing": "Бу күнэ суох карточкалары эмиэ киллэр",
+  "filter-date-range-list-entry": "Билиҥҥи испииһэккэ киирбит",
+  "filter-date-range-invalid": "Сөптөөх күннэри тал; бүтэр күн саҕаланар күннээҕэр эрдэ буолуо суохтаах."
 }

@@ -2244,5 +2244,11 @@
   "filter-recency-day": "Lam 24 jeum nyang ka leupah",
   "filter-recency-week": "Lam 7 uroe nyang ka leupah",
   "filter-recency-month": "Lam 30 uroe nyang ka leupah",
-  "filter-recency-older": "Leubèh nibak 30 uroe nyang ka leupah"
+  "filter-recency-older": "Leubèh nibak 30 uroe nyang ka leupah",
+  "filter-date-range-field": "Rueng tanggai",
+  "filter-date-range-from": "Phon (ngön uroe nyan cit)",
+  "filter-date-range-to": "Sampoe (ngön uroe nyan cit)",
+  "filter-date-range-missing": "Peutamong cit kad nyang hana tanggai nyoe",
+  "filter-date-range-list-entry": "Tamong bak dapeuta jinoe",
+  "filter-date-range-invalid": "Piléh tanggai nyang beutôi; tanggai akhé harôh saban ngön tanggai phon atawa lheuehnyan."
 }

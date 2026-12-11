@@ -2244,5 +2244,11 @@
   "filter-recency-day": "လွန်ခဲ့သော 24 နာရီအတွင်း",
   "filter-recency-week": "လွန်ခဲ့သော 7 ရက်အတွင်း",
   "filter-recency-month": "လွန်ခဲ့သော 30 ရက်အတွင်း",
-  "filter-recency-older": "လွန်ခဲ့သော ရက် 30 ထက်စော၍"
+  "filter-recency-older": "လွန်ခဲ့သော ရက် 30 ထက်စော၍",
+  "filter-date-range-field": "ရက်စွဲအကွက်",
+  "filter-date-range-from": "မှ (ထိုရက်အပါအဝင်)",
+  "filter-date-range-to": "အထိ (ထိုရက်အပါအဝင်)",
+  "filter-date-range-missing": "ဤရက်စွဲမရှိသော ကတ်များကို ထည့်သွင်းရန်",
+  "filter-date-range-list-entry": "လက်ရှိစာရင်းသို့ ဝင်ခဲ့သည့်ရက်",
+  "filter-date-range-invalid": "မှန်ကန်သော ရက်စွဲများကို ရွေးပါ။ အဆုံးရက်သည် အစရက်နှင့် တူညီရမည် သို့မဟုတ် နောက်ကျရမည်။"
 }

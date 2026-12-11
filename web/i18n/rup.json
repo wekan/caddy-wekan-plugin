@@ -2244,5 +2244,11 @@
   "filter-recency-day": "Tu 24 di ori di ma nãpoi",
   "filter-recency-week": "Tu 7 di dzãli di ma nãpoi",
   "filter-recency-month": "Tu 30 di dzãli di ma nãpoi",
-  "filter-recency-older": "Ma multu di 30 di dzãli nãinti"
+  "filter-recency-older": "Ma multu di 30 di dzãli nãinti",
+  "filter-date-range-field": "Cãmpu di datã",
+  "filter-date-range-from": "Di la (cu dzua aistã cu tut)",
+  "filter-date-range-to": "Pãnã la (cu dzua aistã cu tut)",
+  "filter-date-range-missing": "Bagã shi cartili fãrã data aistã",
+  "filter-date-range-list-entry": "Intratã tu lista di tora",
+  "filter-date-range-invalid": "Aleadzi dati valabili; data di bitisiri lipseashti s-hibã idghia cu data di ahurhiri icã dupã nãsã."
 }

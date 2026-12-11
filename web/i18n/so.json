@@ -2244,5 +2244,11 @@
   "filter-recency-day": "24-kii saacadood ee u dambeeyay",
   "filter-recency-week": "7-dii maalmood ee u dambeeyay",
   "filter-recency-month": "30-kii maalmood ee u dambeeyay",
-  "filter-recency-older": "In ka badan 30 maalmood ka hor"
+  "filter-recency-older": "In ka badan 30 maalmood ka hor",
+  "filter-date-range-field": "Goobta taariikhda",
+  "filter-date-range-from": "Laga bilaabo (maalintaasna ku jirto)",
+  "filter-date-range-to": "Ilaa (maalintaasna ku jirto)",
+  "filter-date-range-missing": "Ku dar kaararka aan lahayn taariikhdan",
+  "filter-date-range-list-entry": "Waqtiga uu galay liiska hadda",
+  "filter-date-range-invalid": "Dooro taariikho sax ah; taariikhda dhammaadku ha la mid noqoto taariikhda bilowga ama ha ka dambayso."
 }

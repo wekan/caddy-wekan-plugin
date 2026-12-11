@@ -2244,5 +2244,11 @@
   "filter-recency-day": "Za posledných 24 hodín",
   "filter-recency-week": "Za posledných 7 dní",
   "filter-recency-month": "Za posledných 30 dní",
-  "filter-recency-older": "Pred viac ako 30 dňami"
+  "filter-recency-older": "Pred viac ako 30 dňami",
+  "filter-date-range-field": "Pole s dátumom",
+  "filter-date-range-from": "Od (vrátane)",
+  "filter-date-range-to": "Do (vrátane)",
+  "filter-date-range-missing": "Zahrnúť karty bez tohto dátumu",
+  "filter-date-range-list-entry": "Zaradenie do aktuálneho zoznamu",
+  "filter-date-range-invalid": "Vyberte platné dátumy. Koncový dátum nesmie predchádzať počiatočnému."
 }

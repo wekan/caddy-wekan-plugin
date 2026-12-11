@@ -2244,5 +2244,11 @@
   "filter-recency-day": "I loko o nā hola 24 i hala",
   "filter-recency-week": "I loko o nā lā 7 i hala",
   "filter-recency-month": "I loko o nā lā 30 i hala",
-  "filter-recency-older": "ʻOi aku ma mua o 30 lā i hala"
+  "filter-recency-older": "ʻOi aku ma mua o 30 lā i hala",
+  "filter-date-range-field": "Kahua lā",
+  "filter-date-range-from": "Mai (me ia lā pū)",
+  "filter-date-range-to": "A hiki i (me ia lā pū)",
+  "filter-date-range-missing": "E hoʻokomo pū i nā kāleka me ka ʻole o kēia lā",
+  "filter-date-range-list-entry": "Ka manawa i komo ai i ka papa inoa o kēia manawa",
+  "filter-date-range-invalid": "E koho i nā lā kūpono; pono ka lā pau ma ka lā hoʻomaka a i ʻole ma hope o ia lā."
 }

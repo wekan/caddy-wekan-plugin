@@ -2244,5 +2244,11 @@
   "filter-recency-day": "Du düps 24 pasetik",
   "filter-recency-week": "Du dels 7 pasetik",
   "filter-recency-month": "Du dels 30 pasetik",
-  "filter-recency-older": "Bü plu ka dels 30"
+  "filter-recency-older": "Bü plu ka dels 30",
+  "filter-date-range-field": "Dätafel",
+  "filter-date-range-from": "De (del at ko)",
+  "filter-date-range-to": "Jü (del at ko)",
+  "filter-date-range-missing": "Koletön kadis nen dät at",
+  "filter-date-range-list-entry": "Enükömöl lü lised anuik",
+  "filter-date-range-invalid": "Välön dätis verätik; dät fina binon ot ka dät primäda u pos on."
 }

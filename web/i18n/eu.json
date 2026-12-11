@@ -2244,5 +2244,11 @@
   "filter-recency-day": "Azken 24 orduetan",
   "filter-recency-week": "Azken 7 egunetan",
   "filter-recency-month": "Azken 30 egunetan",
-  "filter-recency-older": "Duela 30 egun baino gehiago"
+  "filter-recency-older": "Duela 30 egun baino gehiago",
+  "filter-date-range-field": "Data-eremua",
+  "filter-date-range-from": "Noiztik (barne)",
+  "filter-date-range-to": "Noiz arte (barne)",
+  "filter-date-range-missing": "Sartu data hori ez duten txartelak",
+  "filter-date-range-list-entry": "Uneko zerrendan sartu zen",
+  "filter-date-range-invalid": "Aukeratu baliozko datak; amaierak hasieraren egun berean edo geroago izan behar du."
 }

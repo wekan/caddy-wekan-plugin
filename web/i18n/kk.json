@@ -2244,5 +2244,11 @@
   "filter-recency-day": "Соңғы 24 сағат ішінде",
   "filter-recency-week": "Соңғы 7 күн ішінде",
   "filter-recency-month": "Соңғы 30 күн ішінде",
-  "filter-recency-older": "30 күннен астам уақыт бұрын"
+  "filter-recency-older": "30 күннен астам уақыт бұрын",
+  "filter-date-range-field": "Күн өрісі",
+  "filter-date-range-from": "Бастап (осы күнді қоса)",
+  "filter-date-range-to": "Дейін (осы күнді қоса)",
+  "filter-date-range-missing": "Бұл күні көрсетілмеген карточкаларды қосу",
+  "filter-date-range-list-entry": "Ағымдағы тізімге қосылған",
+  "filter-date-range-invalid": "Жарамды күндерді таңдаңыз: аяқталу күні басталу күнімен бірдей немесе одан кейін болуы керек."
 }

@@ -2244,5 +2244,11 @@
   "filter-recency-day": "Le gaƒoƒo 24 mamlɛawo me",
   "filter-recency-week": "Le ŋkeke 7 mamlɛawo me",
   "filter-recency-month": "Le ŋkeke 30 mamlɛawo me",
-  "filter-recency-older": "Ɣeyiɣi si va yi ŋkeke 30 kple edzivɔe nye esi"
+  "filter-recency-older": "Ɣeyiɣi si va yi ŋkeke 30 kple edzivɔe nye esi",
+  "filter-date-range-field": "Ŋkeke ƒe teƒe",
+  "filter-date-range-from": "Tso (ŋkeke sia hã le eme)",
+  "filter-date-range-to": "Va se ɖe (ŋkeke sia hã le eme)",
+  "filter-date-range-missing": "Tsɔ agbalẽvi siwo si ŋkeke sia mele o hã kpe ɖe eŋu",
+  "filter-date-range-list-entry": "Ge ɖe xexlẽdzesi si le afisia fifia me",
+  "filter-date-range-invalid": "Tia ŋkeke siwo sɔ, ne nuwuwu le ŋkeke si wòdze egɔme dzi alo le emegbe."
 }

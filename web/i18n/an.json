@@ -2244,5 +2244,11 @@
   "filter-recency-day": "En as zagueras 24 horas",
   "filter-recency-week": "En os zagueros 7 días",
   "filter-recency-month": "En os zagueros 30 días",
-  "filter-recency-older": "Fa más de 30 días"
+  "filter-recency-older": "Fa más de 30 días",
+  "filter-date-range-field": "Campo de data",
+  "filter-date-range-from": "Dende (incluyiu)",
+  "filter-date-range-to": "Dica (incluyiu)",
+  "filter-date-range-missing": "Incluir tarchetas sin ista data",
+  "filter-date-range-list-entry": "Dentrada en a lista actual",
+  "filter-date-range-invalid": "Triga datas validas, con a fin igual u posterior a l'inicio."
 }

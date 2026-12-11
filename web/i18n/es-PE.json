@@ -2244,5 +2244,11 @@
   "filter-recency-day": "En las últimas 24 horas",
   "filter-recency-week": "En los últimos 7 días",
   "filter-recency-month": "En los últimos 30 días",
-  "filter-recency-older": "Hace más de 30 días"
+  "filter-recency-older": "Hace más de 30 días",
+  "filter-date-range-field": "Campo de fecha",
+  "filter-date-range-from": "Desde (inclusive)",
+  "filter-date-range-to": "Hasta (inclusive)",
+  "filter-date-range-missing": "Incluir tarjetas sin esta fecha",
+  "filter-date-range-list-entry": "Entrada en la lista actual",
+  "filter-date-range-invalid": "Elige fechas válidas, con la fecha final igual o posterior a la inicial."
 }

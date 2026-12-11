@@ -2244,5 +2244,11 @@
   "filter-recency-day": "گذريل 24 ڪلاڪن اندر",
   "filter-recency-week": "گذريل 7 ڏينهن اندر",
   "filter-recency-month": "گذريل 30 ڏينهن اندر",
-  "filter-recency-older": "30 ڏينهن کان وڌيڪ اڳ"
+  "filter-recency-older": "30 ڏينهن کان وڌيڪ اڳ",
+  "filter-date-range-field": "تاريخ جو خانو",
+  "filter-date-range-from": "کان (هي ڏينهن شامل)",
+  "filter-date-range-to": "تائين (هي ڏينهن شامل)",
+  "filter-date-range-missing": "هن تاريخ کان سواءِ ڪارڊ به شامل ڪريو",
+  "filter-date-range-list-entry": "موجوده فهرست ۾ داخل ٿيو",
+  "filter-date-range-invalid": "صحيح تاريخون چونڊيو؛ آخري تاريخ شروعاتي تاريخ جي برابر يا ان کان پوءِ هجڻ گهرجي."
 }

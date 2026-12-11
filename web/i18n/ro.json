@@ -2244,5 +2244,11 @@
   "filter-recency-day": "În ultimele 24 de ore",
   "filter-recency-week": "În ultimele 7 zile",
   "filter-recency-month": "În ultimele 30 de zile",
-  "filter-recency-older": "Acum mai mult de 30 de zile"
+  "filter-recency-older": "Acum mai mult de 30 de zile",
+  "filter-date-range-field": "Câmp de dată",
+  "filter-date-range-from": "De la (inclusiv)",
+  "filter-date-range-to": "Până la (inclusiv)",
+  "filter-date-range-missing": "Include cardurile fără această dată",
+  "filter-date-range-list-entry": "Intrat în lista curentă",
+  "filter-date-range-invalid": "Alegeți date valide, cu data de sfârșit egală sau ulterioară celei de început."
 }

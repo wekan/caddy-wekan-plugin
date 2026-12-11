@@ -2244,5 +2244,11 @@
   "filter-recency-day": "Inden for de seneste 24 timer",
   "filter-recency-week": "Inden for de seneste 7 dage",
   "filter-recency-month": "Inden for de seneste 30 dage",
-  "filter-recency-older": "For mere end 30 dage siden"
+  "filter-recency-older": "For mere end 30 dage siden",
+  "filter-date-range-field": "Datofelt",
+  "filter-date-range-from": "Fra og med",
+  "filter-date-range-to": "Til og med",
+  "filter-date-range-missing": "Medtag kort uden denne dato",
+  "filter-date-range-list-entry": "Flyttet til den nuværende liste",
+  "filter-date-range-invalid": "Vælg gyldige datoer, hvor slutdatoen er den samme som eller senere end startdatoen."
 }

@@ -2244,5 +2244,11 @@
   "filter-recency-day": "گزشتہ 24 گھنٹوں میں",
   "filter-recency-week": "گزشتہ 7 دنوں میں",
   "filter-recency-month": "گزشتہ 30 دنوں میں",
-  "filter-recency-older": "30 دن سے زیادہ پہلے"
+  "filter-recency-older": "30 دن سے زیادہ پہلے",
+  "filter-date-range-field": "تاریخ کا خانہ",
+  "filter-date-range-from": "سے (یہ تاریخ بھی شامل)",
+  "filter-date-range-to": "تک (یہ تاریخ بھی شامل)",
+  "filter-date-range-missing": "یہ تاریخ نہ رکھنے والے کارڈز بھی شامل کریں",
+  "filter-date-range-list-entry": "موجودہ فہرست میں داخل ہونے کی تاریخ",
+  "filter-date-range-invalid": "درست تاریخیں منتخب کریں؛ اختتامی تاریخ آغاز کی تاریخ یا اس کے بعد ہونی چاہیے۔"
 }

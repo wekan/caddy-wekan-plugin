@@ -2244,5 +2244,11 @@
   "filter-recency-day": "Ayns ny 24 oor jerrinagh",
   "filter-recency-week": "Ayns ny 7 laghyn jerrinagh",
   "filter-recency-month": "Ayns ny 30 laa jerrinagh",
-  "filter-recency-older": "Ny smoo na 30 laa er dy henney"
+  "filter-recency-older": "Ny smoo na 30 laa er dy henney",
+  "filter-date-range-field": "Magher dait",
+  "filter-date-range-from": "Veih (goaill stiagh yn laa shen)",
+  "filter-date-range-to": "Gys (goaill stiagh yn laa shen)",
+  "filter-date-range-missing": "Gow stiagh kaartyn gyn yn dait shoh",
+  "filter-date-range-list-entry": "Haink stiagh 'sy rolley t'ayn nish",
+  "filter-date-range-invalid": "Reih daityn kiart: shegin da'n dait jerrinagh ve er yn dait toshee ny ny s'anmey."
 }

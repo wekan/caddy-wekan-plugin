@@ -2244,5 +2244,11 @@
   "filter-recency-day": "पछिला 24 घंटाक भीतर",
   "filter-recency-week": "पछिला 7 दिनक भीतर",
   "filter-recency-month": "पछिला 30 दिनक भीतर",
-  "filter-recency-older": "30 दिन सँ बेसी पहिने"
+  "filter-recency-older": "30 दिन सँ बेसी पहिने",
+  "filter-date-range-field": "तारीखक क्षेत्र",
+  "filter-date-range-from": "एहि तारीख सँ (ई दिन सेहो सम्मिलित)",
+  "filter-date-range-to": "एहि तारीख धरि (ई दिन सेहो सम्मिलित)",
+  "filter-date-range-missing": "एहि तारीख बिनु कार्ड सभकेँ सेहो सम्मिलित करू",
+  "filter-date-range-list-entry": "वर्तमान सूची मे प्रवेशक समय",
+  "filter-date-range-invalid": "सही तारीख चुनू; अन्तिम तारीख आरम्भक तारीखक बराबर वा ओकर बाद होयबाक चाही।"
 }

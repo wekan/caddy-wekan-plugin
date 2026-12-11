@@ -2244,5 +2244,11 @@
   "filter-recency-day": "Per paskutines 24 valandas",
   "filter-recency-week": "Per paskutines 7 dienas",
   "filter-recency-month": "Per paskutines 30 dienų",
-  "filter-recency-older": "Daugiau nei prieš 30 dienų"
+  "filter-recency-older": "Daugiau nei prieš 30 dienų",
+  "filter-date-range-field": "Datos laukas",
+  "filter-date-range-from": "Nuo (imtinai)",
+  "filter-date-range-to": "Iki (imtinai)",
+  "filter-date-range-missing": "Įtraukti korteles be šios datos",
+  "filter-date-range-list-entry": "Pateko į dabartinį sąrašą",
+  "filter-date-range-invalid": "Pasirinkite tinkamas datas: pabaiga turi sutapti su pradžia arba būti vėlesnė."
 }

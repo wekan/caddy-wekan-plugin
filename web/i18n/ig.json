@@ -2244,5 +2244,11 @@
   "filter-recency-day": "Nʼime awa 24 gara aga",
   "filter-recency-week": "Nʼime ụbọchị 7 gara aga",
   "filter-recency-month": "Nʼime ụbọchị 30 gara aga",
-  "filter-recency-older": "Ihe karịrị ụbọchị 30 gara aga"
+  "filter-recency-older": "Ihe karịrị ụbọchị 30 gara aga",
+  "filter-date-range-field": "Oghere ụbọchị",
+  "filter-date-range-from": "Site na (gụnyere ụbọchị a)",
+  "filter-date-range-to": "Ruo (gụnyere ụbọchị a)",
+  "filter-date-range-missing": "Gụnye kaadị ndị na-enweghị ụbọchị a",
+  "filter-date-range-list-entry": "Batara na ndepụta dị ugbu a",
+  "filter-date-range-invalid": "Họrọ ụbọchị ziri ezi, ka njedebe dị nʼụbọchị mmalite ma ọ bụ mgbe ọ gachara."
 }

@@ -2244,5 +2244,11 @@
   "filter-recency-day": "Һуңғы 24 сәғәт эсендә",
   "filter-recency-week": "Һуңғы 7 көн эсендә",
   "filter-recency-month": "Һуңғы 30 көн эсендә",
-  "filter-recency-older": "30 көндән ашыу элек"
+  "filter-recency-older": "30 көндән ашыу элек",
+  "filter-date-range-field": "Дата ҡыры",
+  "filter-date-range-from": "Башланышы (индереп)",
+  "filter-date-range-to": "Аҙағы (индереп)",
+  "filter-date-range-missing": "Был датаһы булмаған карточкаларҙы индерергә",
+  "filter-date-range-list-entry": "Хәҙерге исемлеккә ингән ваҡыт",
+  "filter-date-range-invalid": "Дөрөҫ даталар һайлағыҙ: тамамланыу датаһы башланыу датаһынан алда булмаҫҡа тейеш."
 }

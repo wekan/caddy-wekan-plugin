@@ -2244,5 +2244,11 @@
   "filter-recency-day": "ក្នុងរយៈពេល 24 ម៉ោងចុងក្រោយ",
   "filter-recency-week": "ក្នុងរយៈពេល 7 ថ្ងៃចុងក្រោយ",
   "filter-recency-month": "ក្នុងរយៈពេល 30 ថ្ងៃចុងក្រោយ",
-  "filter-recency-older": "លើសពី 30 ថ្ងៃមុន"
+  "filter-recency-older": "លើសពី 30 ថ្ងៃមុន",
+  "filter-date-range-field": "វាលកាលបរិច្ឆេទ",
+  "filter-date-range-from": "ចាប់ពី (រួមទាំងថ្ងៃនោះ)",
+  "filter-date-range-to": "រហូតដល់ (រួមទាំងថ្ងៃនោះ)",
+  "filter-date-range-missing": "រួមបញ្ចូលកាតដែលគ្មានកាលបរិច្ឆេទនេះ",
+  "filter-date-range-list-entry": "បានចូលបញ្ជីបច្ចុប្បន្ន",
+  "filter-date-range-invalid": "ជ្រើសរើសកាលបរិច្ឆេទត្រឹមត្រូវ ដោយថ្ងៃបញ្ចប់ត្រូវនៅថ្ងៃចាប់ផ្តើម ឬក្រោយថ្ងៃចាប់ផ្តើម។"
 }

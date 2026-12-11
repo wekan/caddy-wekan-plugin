@@ -2244,5 +2244,11 @@
   "filter-recency-day": "ᐃᑲᕐᕋᓂ 24-ᓂ ᐊᓂᒍᖅᑐᓂ",
   "filter-recency-week": "ᐅᓪᓗᓂ 7-ᓂ ᐊᓂᒍᖅᑐᓂ",
   "filter-recency-month": "ᐅᓪᓗᓂ 30-ᓂ ᐊᓂᒍᖅᑐᓂ",
-  "filter-recency-older": "ᐅᓪᓗᑦ 30 ᐅᖓᑖᓂ ᐊᓂᒍᖅᓯᒪᓕᖅᑐᑦ"
+  "filter-recency-older": "ᐅᓪᓗᑦ 30 ᐅᖓᑖᓂ ᐊᓂᒍᖅᓯᒪᓕᖅᑐᑦ",
+  "filter-date-range-field": "ᐅᓪᓗᕐᒧᑦ ᑎᑎᕋᕐᕕᒃ",
+  "filter-date-range-from": "ᐱᒋᐊᕐᓗᒍ (ᑖᓐᓇ ᐅᓪᓗᖅ ᐃᓚᐅᑎᓪᓗᒍ)",
+  "filter-date-range-to": "ᑎᑭᓪᓗᒍ (ᑖᓐᓇ ᐅᓪᓗᖅ ᐃᓚᐅᑎᓪᓗᒍ)",
+  "filter-date-range-missing": "ᐊᓪᓚᖅᓯᒪᔪᑦ ᑖᔅᓱᒥᖓ ᐅᓪᓗᖃᙱᑦᑐᑦ ᐃᓚᐅᓕᑦ",
+  "filter-date-range-list-entry": "ᒫᓐᓇ ᑎᑎᖅᑲᓕᐊᒧᑦ ᐃᓚᓕᐅᑎᔭᐅᔪᖅ",
+  "filter-date-range-invalid": "ᐅᓪᓗᓂᒃ ᐊᑐᖅᑐᓂᒃ ᓂᕈᐊᕆᑦ; ᐃᓱᓕᕝᕕᒃ ᐱᒋᐊᕐᕕᖓᓂ ᐅᓪᓘᔭᕆᐊᓕᒃ ᐅᕝᕙᓘᓐᓃᑦ ᑭᖑᓂᐊᓂ."
 }

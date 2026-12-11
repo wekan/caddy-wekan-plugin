@@ -2244,5 +2244,11 @@
   "filter-recency-day": "Yn de ôfrûne 24 oeren",
   "filter-recency-week": "Yn de ôfrûne 7 dagen",
   "filter-recency-month": "Yn de ôfrûne 30 dagen",
-  "filter-recency-older": "Mear as 30 dagen lyn"
+  "filter-recency-older": "Mear as 30 dagen lyn",
+  "filter-date-range-field": "Datumfjild",
+  "filter-date-range-from": "Fan (ynklusyf)",
+  "filter-date-range-to": "Oant en mei",
+  "filter-date-range-missing": "Nim kaarten sûnder dizze datum mei",
+  "filter-date-range-list-entry": "Yn de hjoeddeistige oersjochslist kaam",
+  "filter-date-range-invalid": "Kies jildige datums, mei de eindatum op of nei de begjindatum."
 }

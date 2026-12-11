@@ -2244,5 +2244,11 @@
   "filter-recency-day": "Sa'aatii 24 darban keessatti",
   "filter-recency-week": "Guyyaa 7 darban keessatti",
   "filter-recency-month": "Guyyaa 30 darban keessatti",
-  "filter-recency-older": "Guyyaa 30 ol dura"
+  "filter-recency-older": "Guyyaa 30 ol dura",
+  "filter-date-range-field": "Dirree guyyaa",
+  "filter-date-range-from": "Irraa (guyyaa sanas dabalatee)",
+  "filter-date-range-to": "Hanga (guyyaa sanas dabalatee)",
+  "filter-date-range-missing": "Kaardiiwwan guyyaa kana hin qabnes dabali",
+  "filter-date-range-list-entry": "Yeroo gara tarree ammaa seene",
+  "filter-date-range-invalid": "Guyyoota sirrii filadhu; guyyaan xumuraa guyyaa jalqabaa wajjin tokko yookaan isa booda ta'uu qaba."
 }

@@ -2244,5 +2244,11 @@
   "filter-recency-day": "Emahoreni langu-24 lendlulile",
   "filter-recency-week": "Emalangeni langu-7 lendlulile",
   "filter-recency-month": "Emalangeni langu-30 lendlulile",
-  "filter-recency-older": "Sekuphele emalanga langetulu kwa-30"
+  "filter-recency-older": "Sekuphele emalanga langetulu kwa-30",
+  "filter-date-range-field": "Indzawo yelusuku",
+  "filter-date-range-from": "Kusukela (nalelo langa lifakiwe)",
+  "filter-date-range-to": "Kuze kube (nalelo langa lifakiwe)",
+  "filter-date-range-missing": "Faka nemakhadi langanalo lelusuku",
+  "filter-date-range-list-entry": "Sikhatsi sekungena eluhlwini lwanyalo",
+  "filter-date-range-invalid": "Khetsa tinsuku letifanele; lusuku lwekuphela kufanele lufane nelwekucala nobe lube ngemuva kwalo."
 }

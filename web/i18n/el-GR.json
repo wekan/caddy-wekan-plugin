@@ -2244,5 +2244,11 @@
   "filter-recency-day": "Τις τελευταίες 24 ώρες",
   "filter-recency-week": "Τις τελευταίες 7 ημέρες",
   "filter-recency-month": "Τις τελευταίες 30 ημέρες",
-  "filter-recency-older": "Πριν από περισσότερες από 30 ημέρες"
+  "filter-recency-older": "Πριν από περισσότερες από 30 ημέρες",
+  "filter-date-range-field": "Πεδίο ημερομηνίας",
+  "filter-date-range-from": "Από (συμπεριλαμβάνεται)",
+  "filter-date-range-to": "Έως (συμπεριλαμβάνεται)",
+  "filter-date-range-missing": "Συμπερίληψη καρτών χωρίς αυτή την ημερομηνία",
+  "filter-date-range-list-entry": "Εισαγωγή στην τρέχουσα λίστα",
+  "filter-date-range-invalid": "Επιλέξτε έγκυρες ημερομηνίες, με τη λήξη ίδια ή μεταγενέστερη της έναρξης."
 }

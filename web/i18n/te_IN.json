@@ -2197,5 +2197,11 @@
   "filter-recency-day": "గత 24 గంటల్లో",
   "filter-recency-week": "గత 7 రోజుల్లో",
   "filter-recency-month": "గత 30 రోజుల్లో",
-  "filter-recency-older": "30 రోజుల కంటే ముందు"
+  "filter-recency-older": "30 రోజుల కంటే ముందు",
+  "filter-date-range-field": "తేదీ ఫీల్డ్",
+  "filter-date-range-from": "నుండి (ఆ తేదీతో సహా)",
+  "filter-date-range-to": "వరకు (ఆ తేదీతో సహా)",
+  "filter-date-range-missing": "ఈ తేదీ లేని కార్డులను చేర్చండి",
+  "filter-date-range-list-entry": "ప్రస్తుత జాబితాలో చేరిన తేదీ",
+  "filter-date-range-invalid": "చెల్లుబాటు అయ్యే తేదీలను ఎంచుకోండి. ముగింపు తేదీ ప్రారంభ తేదీతో సమానంగా లేదా ఆ తర్వాత ఉండాలి."
 }

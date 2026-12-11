@@ -2244,5 +2244,11 @@
   "filter-recency-day": "Viimeisten 24 tunnin aikana",
   "filter-recency-week": "Viimeisten 7 päivän aikana",
   "filter-recency-month": "Viimeisten 30 päivän aikana",
-  "filter-recency-older": "Yli 30 päivää sitten"
+  "filter-recency-older": "Yli 30 päivää sitten",
+  "filter-date-range-field": "Päivämääräkenttä",
+  "filter-date-range-from": "Alkaen (mukaan lukien)",
+  "filter-date-range-to": "Päättyen (mukaan lukien)",
+  "filter-date-range-missing": "Sisällytä kortit, joilta tämä päivämäärä puuttuu",
+  "filter-date-range-list-entry": "Siirretty nykyiseen listaan",
+  "filter-date-range-invalid": "Valitse kelvolliset päivämäärät. Loppupäivä ei saa olla ennen alkupäivää."
 }

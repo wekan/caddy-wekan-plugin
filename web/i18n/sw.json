@@ -2244,5 +2244,11 @@
   "filter-recency-day": "Ndani ya saa 24 zilizopita",
   "filter-recency-week": "Ndani ya siku 7 zilizopita",
   "filter-recency-month": "Ndani ya siku 30 zilizopita",
-  "filter-recency-older": "Zaidi ya siku 30 zilizopita"
+  "filter-recency-older": "Zaidi ya siku 30 zilizopita",
+  "filter-date-range-field": "Sehemu ya tarehe",
+  "filter-date-range-from": "Kuanzia (tarehe hiyo ikijumuishwa)",
+  "filter-date-range-to": "Hadi (tarehe hiyo ikijumuishwa)",
+  "filter-date-range-missing": "Jumuisha kadi zisizo na tarehe hii",
+  "filter-date-range-list-entry": "Iliingia kwenye orodha ya sasa",
+  "filter-date-range-invalid": "Chagua tarehe halali, tarehe ya mwisho ikiwa sawa na au baada ya tarehe ya mwanzo."
 }

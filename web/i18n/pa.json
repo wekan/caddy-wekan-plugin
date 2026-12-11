@@ -2244,5 +2244,11 @@
   "filter-recency-day": "ਪਿਛਲੇ 24 ਘੰਟਿਆਂ ਵਿੱਚ",
   "filter-recency-week": "ਪਿਛਲੇ 7 ਦਿਨਾਂ ਵਿੱਚ",
   "filter-recency-month": "ਪਿਛਲੇ 30 ਦਿਨਾਂ ਵਿੱਚ",
-  "filter-recency-older": "30 ਦਿਨਾਂ ਤੋਂ ਵੱਧ ਪਹਿਲਾਂ"
+  "filter-recency-older": "30 ਦਿਨਾਂ ਤੋਂ ਵੱਧ ਪਹਿਲਾਂ",
+  "filter-date-range-field": "ਤਾਰੀਖ ਦਾ ਖੇਤਰ",
+  "filter-date-range-from": "ਤੋਂ (ਇਹ ਤਾਰੀਖ ਵੀ ਸ਼ਾਮਲ)",
+  "filter-date-range-to": "ਤੱਕ (ਇਹ ਤਾਰੀਖ ਵੀ ਸ਼ਾਮਲ)",
+  "filter-date-range-missing": "ਇਸ ਤਾਰੀਖ ਤੋਂ ਬਿਨਾਂ ਕਾਰਡ ਵੀ ਸ਼ਾਮਲ ਕਰੋ",
+  "filter-date-range-list-entry": "ਮੌਜੂਦਾ ਸੂਚੀ ਵਿੱਚ ਦਾਖਲ ਹੋਇਆ",
+  "filter-date-range-invalid": "ਵੈਧ ਤਾਰੀਖਾਂ ਚੁਣੋ; ਅੰਤ ਦੀ ਤਾਰੀਖ ਸ਼ੁਰੂਆਤ ਦੀ ਤਾਰੀਖ ਦੇ ਬਰਾਬਰ ਜਾਂ ਉਸ ਤੋਂ ਬਾਅਦ ਹੋਣੀ ਚਾਹੀਦੀ ਹੈ।"
 }

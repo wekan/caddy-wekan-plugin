@@ -2244,5 +2244,11 @@
   "filter-recency-day": "Ha sulod han naglabay nga 24 ka oras",
   "filter-recency-week": "Ha sulod han naglabay nga 7 ka adlaw",
   "filter-recency-month": "Ha sulod han naglabay nga 30 ka adlaw",
-  "filter-recency-older": "Sobra 30 ka adlaw na an naglabay"
+  "filter-recency-older": "Sobra 30 ka adlaw na an naglabay",
+  "filter-date-range-field": "Patlang han petsa",
+  "filter-date-range-from": "Tikang (upod ini nga petsa)",
+  "filter-date-range-to": "Kutob (upod ini nga petsa)",
+  "filter-date-range-missing": "Iupod an mga kard nga waray hini nga petsa",
+  "filter-date-range-list-entry": "Nasulod ha yana nga lista",
+  "filter-date-range-invalid": "Pagpili hin husto nga mga petsa; an kataposan kinahanglan amo gihapon han tinikangan o mas urhi hini."
 }

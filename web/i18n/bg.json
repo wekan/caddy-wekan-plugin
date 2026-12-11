@@ -2244,5 +2244,11 @@
   "filter-recency-day": "През последните 24 часа",
   "filter-recency-week": "През последните 7 дни",
   "filter-recency-month": "През последните 30 дни",
-  "filter-recency-older": "Преди повече от 30 дни"
+  "filter-recency-older": "Преди повече от 30 дни",
+  "filter-date-range-field": "Поле за дата",
+  "filter-date-range-from": "От (включително)",
+  "filter-date-range-to": "До (включително)",
+  "filter-date-range-missing": "Включване на карти без тази дата",
+  "filter-date-range-list-entry": "Влизане в текущия списък",
+  "filter-date-range-invalid": "Изберете валидни дати, като крайната е на или след началната."
 }

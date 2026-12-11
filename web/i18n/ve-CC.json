@@ -2244,5 +2244,11 @@
   "filter-recency-day": "Inte łe ultime 24 ore",
   "filter-recency-week": "Inte i ultimi 7 dì",
   "filter-recency-month": "Inte i ultimi 30 dì",
-  "filter-recency-older": "Pì de 30 dì fa"
+  "filter-recency-older": "Pì de 30 dì fa",
+  "filter-date-range-field": "Canpo de data",
+  "filter-date-range-from": "Da (con sto dì compreso)",
+  "filter-date-range-to": "Fina a (con sto dì compreso)",
+  "filter-date-range-missing": "Includi łe schede sensa sta data",
+  "filter-date-range-list-entry": "Entrà inte ła lista corente",
+  "filter-date-range-invalid": "Sieli date valide, co ła fine el stesso dì de l’inisio o dopo."
 }

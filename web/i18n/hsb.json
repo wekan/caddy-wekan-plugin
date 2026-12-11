@@ -2244,5 +2244,11 @@
   "filter-recency-day": "W běhu poslednich 24 hodźin",
   "filter-recency-week": "W běhu poslednich 7 dnjow",
   "filter-recency-month": "W běhu poslednich 30 dnjow",
-  "filter-recency-older": "Před wjace hač 30 dnjemi"
+  "filter-recency-older": "Před wjace hač 30 dnjemi",
+  "filter-date-range-field": "Datumowe polo",
+  "filter-date-range-from": "Wot (inkluziwnje)",
+  "filter-date-range-to": "Hač do (inkluziwnje)",
+  "filter-date-range-missing": "Tež karty bjez tutoho datuma zapřijeć",
+  "filter-date-range-list-entry": "Do aktualneje lisćiny přidate",
+  "filter-date-range-invalid": "Wubjerće płaćiwe datumy; kónčny datum dyrbi na spočatnym datumje abo po nim być."
 }

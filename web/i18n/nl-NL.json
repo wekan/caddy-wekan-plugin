@@ -2244,5 +2244,11 @@
   "filter-recency-day": "In de afgelopen 24 uur",
   "filter-recency-week": "In de afgelopen 7 dagen",
   "filter-recency-month": "In de afgelopen 30 dagen",
-  "filter-recency-older": "Meer dan 30 dagen geleden"
+  "filter-recency-older": "Meer dan 30 dagen geleden",
+  "filter-date-range-field": "Datumveld",
+  "filter-date-range-from": "Vanaf (inclusief)",
+  "filter-date-range-to": "Tot en met",
+  "filter-date-range-missing": "Kaarten zonder deze datum opnemen",
+  "filter-date-range-list-entry": "Toegevoegd aan huidige lijst",
+  "filter-date-range-invalid": "Kies geldige datums, met de einddatum op of na de begindatum."
 }

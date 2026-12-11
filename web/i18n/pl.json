@@ -2244,5 +2244,11 @@
   "filter-recency-day": "W ciągu ostatnich 24 godzin",
   "filter-recency-week": "W ciągu ostatnich 7 dni",
   "filter-recency-month": "W ciągu ostatnich 30 dni",
-  "filter-recency-older": "Ponad 30 dni temu"
+  "filter-recency-older": "Ponad 30 dni temu",
+  "filter-date-range-field": "Pole daty",
+  "filter-date-range-from": "Od (włącznie)",
+  "filter-date-range-to": "Do (włącznie)",
+  "filter-date-range-missing": "Uwzględnij karty bez tej daty",
+  "filter-date-range-list-entry": "Dodanie do bieżącej listy",
+  "filter-date-range-invalid": "Wybierz prawidłowe daty. Data końcowa nie może być wcześniejsza niż początkowa."
 }

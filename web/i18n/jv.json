@@ -2244,5 +2244,11 @@
   "filter-recency-day": "Sajrone 24 jam pungkasan",
   "filter-recency-week": "Sajrone 7 dina pungkasan",
   "filter-recency-month": "Sajrone 30 dina pungkasan",
-  "filter-recency-older": "Luwih saka 30 dina kepungkur"
+  "filter-recency-older": "Luwih saka 30 dina kepungkur",
+  "filter-date-range-field": "Kolom tanggal",
+  "filter-date-range-from": "Wiwit (kalebu tanggal iki)",
+  "filter-date-range-to": "Nganti (kalebu tanggal iki)",
+  "filter-date-range-missing": "Kalebu kertu sing ora duwe tanggal iki",
+  "filter-date-range-list-entry": "Mlebu dhaptar saiki",
+  "filter-date-range-invalid": "Pilih tanggal sing bener, kanthi tanggal pungkasan padha karo utawa sawise tanggal wiwitan."
 }

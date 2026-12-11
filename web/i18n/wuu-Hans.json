@@ -2244,5 +2244,11 @@
   "filter-recency-day": "最近 24 个钟头里向",
   "filter-recency-week": "最近 7 天里向",
   "filter-recency-month": "最近 30 天里向",
-  "filter-recency-older": "超过 30 天以前"
+  "filter-recency-older": "超过 30 天以前",
+  "filter-date-range-field": "日期字段",
+  "filter-date-range-from": "从搿天起（搿天也算）",
+  "filter-date-range-to": "到搿天为止（搿天也算）",
+  "filter-date-range-missing": "呒没搿个日期个卡片也算进去",
+  "filter-date-range-list-entry": "进到眼前搿个列表个辰光",
+  "filter-date-range-invalid": "选有效个日期；结束日期要搭开始日期一样，或者比伊晚。"
 }

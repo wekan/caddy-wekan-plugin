@@ -2244,5 +2244,11 @@
   "filter-recency-day": "Brenda 24 orëve të fundit",
   "filter-recency-week": "Brenda 7 ditëve të fundit",
   "filter-recency-month": "Brenda 30 ditëve të fundit",
-  "filter-recency-older": "Më shumë se 30 ditë më parë"
+  "filter-recency-older": "Më shumë se 30 ditë më parë",
+  "filter-date-range-field": "Fusha e datës",
+  "filter-date-range-from": "Nga (përfshirë)",
+  "filter-date-range-to": "Deri më (përfshirë)",
+  "filter-date-range-missing": "Përfshi kartat pa këtë datë",
+  "filter-date-range-list-entry": "Hyri në listën aktuale",
+  "filter-date-range-invalid": "Zgjidh data të vlefshme, ku data e mbarimit është e njëjtë me ose pas datës së fillimit."
 }

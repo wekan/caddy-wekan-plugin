@@ -2244,5 +2244,11 @@
   "filter-recency-day": "Nelle ultime 24 ore",
   "filter-recency-week": "Negli ultimi 7 giorni",
   "filter-recency-month": "Negli ultimi 30 giorni",
-  "filter-recency-older": "Più di 30 giorni fa"
+  "filter-recency-older": "Più di 30 giorni fa",
+  "filter-date-range-field": "Campo data",
+  "filter-date-range-from": "Dal (incluso)",
+  "filter-date-range-to": "Al (incluso)",
+  "filter-date-range-missing": "Includi le schede senza questa data",
+  "filter-date-range-list-entry": "Ingresso nella lista attuale",
+  "filter-date-range-invalid": "Scegli date valide, con la fine uguale o successiva all'inizio."
 }

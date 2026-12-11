@@ -2244,5 +2244,11 @@
   "filter-recency-day": "ภายใน 24 ชั่วโมงที่ผ่านมา",
   "filter-recency-week": "ภายใน 7 วันที่ผ่านมา",
   "filter-recency-month": "ภายใน 30 วันที่ผ่านมา",
-  "filter-recency-older": "นานกว่า 30 วันที่แล้ว"
+  "filter-recency-older": "นานกว่า 30 วันที่แล้ว",
+  "filter-date-range-field": "ช่องวันที่",
+  "filter-date-range-from": "ตั้งแต่ (รวมวันนี้)",
+  "filter-date-range-to": "ถึง (รวมวันนี้)",
+  "filter-date-range-missing": "รวมการ์ดที่ไม่มีวันที่นี้",
+  "filter-date-range-list-entry": "เข้าสู่รายการปัจจุบัน",
+  "filter-date-range-invalid": "เลือกวันที่ที่ถูกต้อง โดยวันสิ้นสุดต้องตรงกับหรืออยู่หลังวันเริ่มต้น"
 }

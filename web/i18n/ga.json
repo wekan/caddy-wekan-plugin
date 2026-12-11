@@ -2244,5 +2244,11 @@
   "filter-recency-day": "Le 24 uair an chloig anuas",
   "filter-recency-week": "Le 7 lá anuas",
   "filter-recency-month": "Le 30 lá anuas",
-  "filter-recency-older": "Níos mó ná 30 lá ó shin"
+  "filter-recency-older": "Níos mó ná 30 lá ó shin",
+  "filter-date-range-field": "Réimse dáta",
+  "filter-date-range-from": "Ó (san áireamh)",
+  "filter-date-range-to": "Go dtí (san áireamh)",
+  "filter-date-range-missing": "Cuir cártaí gan an dáta seo san áireamh",
+  "filter-date-range-list-entry": "Curtha sa liosta reatha",
+  "filter-date-range-invalid": "Roghnaigh dátaí bailí, agus an deireadh ar an tús nó ina dhiaidh."
 }

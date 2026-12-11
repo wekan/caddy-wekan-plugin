@@ -2244,5 +2244,11 @@
   "filter-recency-day": "Intes ultimis 24 oris",
   "filter-recency-week": "Tai ultims 7 dîs",
   "filter-recency-month": "Tai ultims 30 dîs",
-  "filter-recency-older": "Plui di 30 dîs indaûr"
+  "filter-recency-older": "Plui di 30 dîs indaûr",
+  "filter-date-range-field": "Cjamp de date",
+  "filter-date-range-from": "Di (includût)",
+  "filter-date-range-to": "Fin a (includût)",
+  "filter-date-range-missing": "Inclût lis cjartis cence cheste date",
+  "filter-date-range-list-entry": "Jentrade te liste atuâl",
+  "filter-date-range-invalid": "Sielç datis validis, cu la fin te stesse date dal inizi o dopo."
 }

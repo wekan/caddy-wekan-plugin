@@ -2244,5 +2244,11 @@
   "filter-recency-day": "پتِمَن 24 گھنٹن منٛز",
   "filter-recency-week": "پتِمَن 7 دۄہن منٛز",
   "filter-recency-month": "پتِمَن 30 دۄہن منٛز",
-  "filter-recency-older": "30 دۄہن کھۄتہٕ زیٛادٕ برونٛہہ"
+  "filter-recency-older": "30 دۄہن کھۄتہٕ زیٛادٕ برونٛہہ",
+  "filter-date-range-field": "تٲریٖخُک خانہٕ",
+  "filter-date-range-from": "پؠٹھہٕ (یِہ تٲریٖخ تہِ شٲمل)",
+  "filter-date-range-to": "تام (یِہ تٲریٖخ تہِ شٲمل)",
+  "filter-date-range-missing": "یِمہِ تٲریٖخہٕ بغٲر کارڈ تہِ کٔریو شٲمل",
+  "filter-date-range-list-entry": "موجودٕ فہرستس منٛز داخل گٔو",
+  "filter-date-range-invalid": "صحیح تٲریٖخ ژٲریو، یتھ منٛز آخری تٲریٖخ شروعات کس دۄہس پؠٹھ یا تَمہِ پتہٕ آسِ۔"
 }

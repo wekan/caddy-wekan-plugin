@@ -2244,5 +2244,11 @@
   "filter-recency-day": "خلال آخر 24 ساعة",
   "filter-recency-week": "خلال آخر 7 أيام",
   "filter-recency-month": "خلال آخر 30 يومًا",
-  "filter-recency-older": "منذ أكثر من 30 يومًا"
+  "filter-recency-older": "منذ أكثر من 30 يومًا",
+  "filter-date-range-field": "حقل التاريخ",
+  "filter-date-range-from": "من (شاملًا)",
+  "filter-date-range-to": "إلى (شاملًا)",
+  "filter-date-range-missing": "تضمين البطاقات التي لا تحتوي على هذا التاريخ",
+  "filter-date-range-list-entry": "الدخول إلى القائمة الحالية",
+  "filter-date-range-invalid": "اختر تاريخين صالحين، على أن يكون تاريخ النهاية مساويًا لتاريخ البداية أو لاحقًا له."
 }

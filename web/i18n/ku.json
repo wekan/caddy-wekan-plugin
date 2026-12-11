@@ -2244,5 +2244,11 @@
   "filter-recency-day": "Di 24 saetên dawî de",
   "filter-recency-week": "Di 7 rojên dawî de",
   "filter-recency-month": "Di 30 rojên dawî de",
-  "filter-recency-older": "Zêdetirî 30 rojan berê"
+  "filter-recency-older": "Zêdetirî 30 rojan berê",
+  "filter-date-range-field": "Qada dîrokê",
+  "filter-date-range-from": "Ji (ev roj jî tê de ye)",
+  "filter-date-range-to": "Heta (ev roj jî tê de ye)",
+  "filter-date-range-missing": "Kartên bê vê dîrokê jî têxe nav",
+  "filter-date-range-list-entry": "Dema ketina lîsteya niha",
+  "filter-date-range-invalid": "Dîrokên derbasdar hilbijêre; dîroka dawiyê divê heman roja destpêkê an piştî wê be."
 }

@@ -2244,5 +2244,11 @@
   "filter-recency-day": "පසුගිය පැය 24 තුළ",
   "filter-recency-week": "පසුගිය දින 7 තුළ",
   "filter-recency-month": "පසුගිය දින 30 තුළ",
-  "filter-recency-older": "දින 30කට පෙර"
+  "filter-recency-older": "දින 30කට පෙර",
+  "filter-date-range-field": "දින ක්ෂේත්‍රය",
+  "filter-date-range-from": "සිට (එම දිනය ඇතුළුව)",
+  "filter-date-range-to": "දක්වා (එම දිනය ඇතුළුව)",
+  "filter-date-range-missing": "මෙම දිනය නොමැති කාඩ්පත් ඇතුළත් කරන්න",
+  "filter-date-range-list-entry": "වත්මන් ලැයිස්තුවට ඇතුළු වූ දිනය",
+  "filter-date-range-invalid": "වලංගු දින තෝරන්න. අවසන් දිනය ආරම්භක දිනය හෝ ඊට පසු දිනයක් විය යුතුය."
 }

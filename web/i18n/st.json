@@ -2244,5 +2244,11 @@
   "filter-recency-day": "Dihoreng tse 24 tse fetileng",
   "filter-recency-week": "Matsatsing a 7 a fetileng",
   "filter-recency-month": "Matsatsing a 30 a fetileng",
-  "filter-recency-older": "Matsatsi a fetang 30 a fetileng"
+  "filter-recency-older": "Matsatsi a fetang 30 a fetileng",
+  "filter-date-range-field": "Sebaka sa letsatsi",
+  "filter-date-range-from": "Ho tloha (ho kenyeletswa letsatsi leo)",
+  "filter-date-range-to": "Ho fihlela (ho kenyeletswa letsatsi leo)",
+  "filter-date-range-missing": "Kenyeletsa dikarete tse se nang letsatsi lena",
+  "filter-date-range-list-entry": "Nako ya ho kena lenaneng la jwale",
+  "filter-date-range-invalid": "Kgetha matsatsi a nepahetseng; letsatsi la ho qetela le lokela ho tshwana le la ho qala kapa le tle ka mora lona."
 }

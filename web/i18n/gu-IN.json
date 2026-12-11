@@ -2244,5 +2244,11 @@
   "filter-recency-day": "છેલ્લા 24 કલાકમાં",
   "filter-recency-week": "છેલ્લા 7 દિવસમાં",
   "filter-recency-month": "છેલ્લા 30 દિવસમાં",
-  "filter-recency-older": "30 દિવસથી વધુ પહેલાં"
+  "filter-recency-older": "30 દિવસથી વધુ પહેલાં",
+  "filter-date-range-field": "તારીખનું ક્ષેત્ર",
+  "filter-date-range-from": "થી (આ તારીખ સહિત)",
+  "filter-date-range-to": "સુધી (આ તારીખ સહિત)",
+  "filter-date-range-missing": "આ તારીખ વગરના કાર્ડ પણ સામેલ કરો",
+  "filter-date-range-list-entry": "હાલની યાદીમાં પ્રવેશની તારીખ",
+  "filter-date-range-invalid": "માન્ય તારીખો પસંદ કરો; અંતિમ તારીખ શરૂઆતની તારીખ જેટલી અથવા તેના પછીની હોવી જોઈએ."
 }

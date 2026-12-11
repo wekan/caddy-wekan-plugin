@@ -2244,5 +2244,11 @@
   "filter-recency-day": "Emahoreni angu-24 adlule",
   "filter-recency-week": "Ezinsukwini ezingu-7 ezidlule",
   "filter-recency-month": "Ezinsukwini ezingu-30 ezidlule",
-  "filter-recency-older": "Ngaphezu kwezinsuku ezingu-30 ezedlule"
+  "filter-recency-older": "Ngaphezu kwezinsuku ezingu-30 ezedlule",
+  "filter-date-range-field": "Inkambu yedethi",
+  "filter-date-range-from": "Kusukela (nalolo suku lufakiwe)",
+  "filter-date-range-to": "Kuze kube (nalolo suku lufakiwe)",
+  "filter-date-range-missing": "Faka namakhadi angenayo le dethi",
+  "filter-date-range-list-entry": "Isikhathi sokungena ohlwini lwamanje",
+  "filter-date-range-invalid": "Khetha izinsuku ezifanele; idethi yokuphela kufanele ibe ngosuku olufanayo nolokuqala noma ngemva kwalo."
 }

@@ -2244,5 +2244,11 @@
   "filter-recency-day": "آخرگی 24 ساعت ایچیده",
   "filter-recency-week": "آخرگی 7 کون ایچیده",
   "filter-recency-month": "آخرگی 30 کون ایچیده",
-  "filter-recency-older": "30 کوندن آلدین"
+  "filter-recency-older": "30 کوندن آلدین",
+  "filter-date-range-field": "سنه میدانی",
+  "filter-date-range-from": "باشلنیش سنه‌سی (شو جمله‌دن)",
+  "filter-date-range-to": "توگش سنه‌سی (شو جمله‌دن)",
+  "filter-date-range-missing": "بو سنه‌سی یۉق کارت‌لرنی هم کیریتش",
+  "filter-date-range-list-entry": "جاری رۉیختگه کیرگن",
+  "filter-date-range-invalid": "یاراقلی سنه‌لرنی تنلنگ: توگش سنه‌سی باشلنیش سنه‌سیگه تینگ یا اوندن کیین بۉلسین."
 }

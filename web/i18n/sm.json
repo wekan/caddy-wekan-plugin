@@ -2244,5 +2244,11 @@
   "filter-recency-day": "I totonu o itula e 24 ua mavae",
   "filter-recency-week": "I totonu o aso e 7 ua mavae",
   "filter-recency-month": "I totonu o aso e 30 ua mavae",
-  "filter-recency-older": "Sili atu i le 30 aso ua mavae"
+  "filter-recency-older": "Sili atu i le 30 aso ua mavae",
+  "filter-date-range-field": "Avanoa mo le aso",
+  "filter-date-range-from": "Mai (e aofia ai lea aso)",
+  "filter-date-range-to": "Seʻia oo i (e aofia ai lea aso)",
+  "filter-date-range-missing": "Faaopoopo pepa e leai lenei aso",
+  "filter-date-range-list-entry": "Taimi na ulufale ai i le lisi o loo iai nei",
+  "filter-date-range-invalid": "Filifili aso saʻo; e tatau ona tutusa le aso faaiʻu ma le aso amata pe mulimuli mai ai."
 }

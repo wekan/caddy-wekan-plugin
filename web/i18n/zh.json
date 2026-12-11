@@ -2244,5 +2244,11 @@
   "filter-recency-day": "过去 24 小时内",
   "filter-recency-week": "过去 7 天内",
   "filter-recency-month": "过去 30 天内",
-  "filter-recency-older": "超过 30 天前"
+  "filter-recency-older": "超过 30 天前",
+  "filter-date-range-field": "日期字段",
+  "filter-date-range-from": "开始日期（含）",
+  "filter-date-range-to": "结束日期（含）",
+  "filter-date-range-missing": "包含没有此日期的卡片",
+  "filter-date-range-list-entry": "进入当前列表的日期",
+  "filter-date-range-invalid": "请选择有效日期，结束日期须等于或晚于开始日期。"
 }

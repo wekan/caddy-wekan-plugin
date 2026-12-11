@@ -2244,5 +2244,11 @@
   "filter-recency-day": "Kha awara dza 24 dzo fhiraho",
   "filter-recency-week": "Kha maḓuvha a 7 o fhiraho",
   "filter-recency-month": "Kha maḓuvha a 30 o fhiraho",
-  "filter-recency-older": "Maḓuvha a fhiraho 30 o no fhela"
+  "filter-recency-older": "Maḓuvha a fhiraho 30 o no fhela",
+  "filter-date-range-field": "Tshipiḓa tsha datumu",
+  "filter-date-range-from": "U bva (na ḓuvha iḽi)",
+  "filter-date-range-to": "U swika (na ḓuvha iḽi)",
+  "filter-date-range-missing": "Katela garaṱa dzi si na datumu iyi",
+  "filter-date-range-list-entry": "Yo dzheniswa kha mutevhe wa zwino",
+  "filter-date-range-invalid": "Nangani datumu dzo teaho, magumo a vhe nga ḓuvha ḽa mathomo kana nga murahu haḽo."
 }

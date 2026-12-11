@@ -2244,5 +2244,11 @@
   "filter-recency-day": "Insaed long las 24 aoa",
   "filter-recency-week": "Insaed long las 7 dei",
   "filter-recency-month": "Insaed long las 30 dei",
-  "filter-recency-older": "Moa long 30 dei i pas"
+  "filter-recency-older": "Moa long 30 dei i pas",
+  "filter-date-range-field": "Bokis blong deit",
+  "filter-date-range-from": "Stat long (wetem dei ia tu)",
+  "filter-date-range-to": "Kasem (wetem dei ia tu)",
+  "filter-date-range-missing": "Soemaot ol kad we oli no gat deit ia tu",
+  "filter-date-range-list-entry": "Taem we kad i kam insaed long lis blong naoia",
+  "filter-date-range-invalid": "Jusum ol deit we oli stret; deit blong finis i mas sem dei olsem deit blong stat o afta long hem."
 }

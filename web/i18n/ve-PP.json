@@ -2244,5 +2244,11 @@
   "filter-recency-day": "Jäl'gmäižiden 24 časan aigan",
   "filter-recency-week": "Jäl'gmäižiden 7 päivän aigan",
   "filter-recency-month": "Jäl'gmäižiden 30 päivän aigan",
-  "filter-recency-older": "Enamb ku 30 päiväd tagaši"
+  "filter-recency-older": "Enamb ku 30 päiväd tagaši",
+  "filter-date-range-field": "Päivmäran pöud",
+  "filter-date-range-from": "Algus (nece päiv ühtes)",
+  "filter-date-range-to": "Lopuni (nece päiv ühtes)",
+  "filter-date-range-missing": "Otta ühtes kartad necida päivmärata",
+  "filter-date-range-list-entry": "Tuli nügüd'žehe lugetižehe",
+  "filter-date-range-invalid": "Valiče oiktad päivmärad: lopun päiv olgu algusen päiväl vai jäl'ges sidä."
 }

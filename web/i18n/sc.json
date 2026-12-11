@@ -2244,5 +2244,11 @@
   "filter-recency-day": "In is ùrtimas 24 oras",
   "filter-recency-week": "In is ùrtimos 7 dies",
   "filter-recency-month": "In is ùrtimos 30 dies",
-  "filter-recency-older": "Prus de 30 dies a como"
+  "filter-recency-older": "Prus de 30 dies a como",
+  "filter-date-range-field": "Campu de data",
+  "filter-date-range-from": "Dae (inclùdidu)",
+  "filter-date-range-to": "Fintzas a (inclùdidu)",
+  "filter-date-range-missing": "Include is cartas sena custa data",
+  "filter-date-range-list-entry": "Intrada in sa lista atuale",
+  "filter-date-range-invalid": "Sèbera datas vàlidas, cun sa fine in sa data de cumintzu o a pustis."
 }

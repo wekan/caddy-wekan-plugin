@@ -2244,5 +2244,11 @@
   "filter-recency-day": "Юлашки 24 сехет хушшинче",
   "filter-recency-week": "Юлашки 7 кун хушшинче",
   "filter-recency-month": "Юлашки 30 кун хушшинче",
-  "filter-recency-older": "30 кун ытла каялла"
+  "filter-recency-older": "30 кун ытла каялла",
+  "filter-date-range-field": "Кун уйӗ",
+  "filter-date-range-from": "Пуҫламӑшран (ҫак куна кӗртсе)",
+  "filter-date-range-to": "Вӗҫне ҫитиччен (ҫак куна кӗртсе)",
+  "filter-date-range-missing": "Ҫак кунӗ ҫук карточкӑсене те кӗртес",
+  "filter-date-range-list-entry": "Хальхи списка кӗнӗ",
+  "filter-date-range-invalid": "Тӗрӗс кунсене суйлӑр: вӗҫленӗ кун пуҫланӑ кунпа пӗр е унтан кайран пулмалла."
 }

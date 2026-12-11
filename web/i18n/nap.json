@@ -2244,5 +2244,11 @@
   "filter-recency-day": "Dint'ê ùrdeme 24 ore",
   "filter-recency-week": "Dint'ê ùrdeme 7 juorne",
   "filter-recency-month": "Dint'ê ùrdeme 30 juorne",
-  "filter-recency-older": "Cchiù 'e 30 juorne fa"
+  "filter-recency-older": "Cchiù 'e 30 juorne fa",
+  "filter-date-range-field": "Campo d''a data",
+  "filter-date-range-from": "Da (cumpreso)",
+  "filter-date-range-to": "Nfino a (cumpreso)",
+  "filter-date-range-missing": "Miette pure 'e carte senza sta data",
+  "filter-date-range-list-entry": "Trasuta dint'â lista attuale",
+  "filter-date-range-invalid": "Sceglie date valide, cu 'a fine uguale o doppo 'o principio."
 }

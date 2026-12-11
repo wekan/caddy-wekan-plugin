@@ -2244,5 +2244,11 @@
   "filter-recency-day": "ʻI loto ʻi he houa ʻe 24 kuo maliu atu",
   "filter-recency-week": "ʻI loto ʻi he ʻaho ʻe 7 kuo maliu atu",
   "filter-recency-month": "ʻI loto ʻi he ʻaho ʻe 30 kuo maliu atu",
-  "filter-recency-older": "Laka hake ʻi he ʻaho ʻe 30 kuo maliu atu"
+  "filter-recency-older": "Laka hake ʻi he ʻaho ʻe 30 kuo maliu atu",
+  "filter-date-range-field": "Feituʻu ʻaho",
+  "filter-date-range-from": "Mei (kau ai ʻa e ʻaho ko ia)",
+  "filter-date-range-to": "ʻO aʻu ki (kau ai ʻa e ʻaho ko ia)",
+  "filter-date-range-missing": "Fakakau ʻa e ngaahi kaati ʻoku ʻikai ha ʻaho ko ʻeni",
+  "filter-date-range-list-entry": "Taimi naʻe hū ai ki he lisi lolotonga",
+  "filter-date-range-invalid": "Fili ha ngaahi ʻaho totonu; kuo pau ke tatau ʻa e ʻaho fakaʻosi mo e ʻaho kamata pe kimui ange ai."
 }

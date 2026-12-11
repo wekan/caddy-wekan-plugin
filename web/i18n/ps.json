@@ -2244,5 +2244,11 @@
   "filter-recency-day": "په تېرو ۲۴ ساعتونو کې",
   "filter-recency-week": "په تېرو ۷ ورځو کې",
   "filter-recency-month": "په تېرو ۳۰ ورځو کې",
-  "filter-recency-older": "له ۳۰ ورځو څخه پخوا"
+  "filter-recency-older": "له ۳۰ ورځو څخه پخوا",
+  "filter-date-range-field": "د نېټې ډګر",
+  "filter-date-range-from": "له (د دې نېټې په ګډون)",
+  "filter-date-range-to": "تر (د دې نېټې په ګډون)",
+  "filter-date-range-missing": "هغه کارتونه هم شامل کړئ چې دا نېټه نه لري",
+  "filter-date-range-list-entry": "اوسني لړليک ته ننوتل",
+  "filter-date-range-invalid": "سمې نېټې وټاکئ، چې د پای نېټه د پيل له نېټې سره برابره يا تر هغې وروسته وي."
 }

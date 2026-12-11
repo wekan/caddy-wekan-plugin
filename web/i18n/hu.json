@@ -2249,5 +2249,11 @@
   "filter-recency-day": "Az elmúlt 24 órában",
   "filter-recency-week": "Az elmúlt 7 napban",
   "filter-recency-month": "Az elmúlt 30 napban",
-  "filter-recency-older": "Több mint 30 napja"
+  "filter-recency-older": "Több mint 30 napja",
+  "filter-date-range-field": "Dátummező",
+  "filter-date-range-from": "Ettől (beleértve)",
+  "filter-date-range-to": "Eddig (beleértve)",
+  "filter-date-range-missing": "Az e dátum nélküli kártyák belefoglalása",
+  "filter-date-range-list-entry": "Az aktuális listába kerülés",
+  "filter-date-range-invalid": "Válasszon érvényes dátumokat. A záródátum nem lehet korábbi a kezdődátumnál."
 }

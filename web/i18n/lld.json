@@ -2244,5 +2244,11 @@
   "filter-recency-day": "Tla ultimes 24 ëures",
   "filter-recency-week": "Ti ultimi 7 dis",
   "filter-recency-month": "Ti ultimi 30 dis",
-  "filter-recency-older": "Plu de 30 dis dant"
+  "filter-recency-older": "Plu de 30 dis dant",
+  "filter-date-range-field": "Ciamp dla data",
+  "filter-date-range-from": "Da (cumpres)",
+  "filter-date-range-to": "Fin a (cumpres)",
+  "filter-date-range-missing": "Tò ite la ciartes zënza chësta data",
+  "filter-date-range-list-entry": "Ruà tla lista atuala",
+  "filter-date-range-invalid": "Sieljëi dates valides, cun la fin al medemo di dl scumenciamënt o do."
 }

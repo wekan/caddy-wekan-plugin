@@ -2244,5 +2244,11 @@
   "filter-recency-day": "Ohasa va'ekue 24 aravo ryepýpe",
   "filter-recency-week": "Ohasa va'ekue 7 ára ryepýpe",
   "filter-recency-month": "Ohasa va'ekue 30 ára ryepýpe",
-  "filter-recency-older": "Ojapóma 30 ára rasave"
+  "filter-recency-older": "Ojapóma 30 ára rasave",
+  "filter-date-range-field": "Ára renda",
+  "filter-date-range-from": "Guive (ko ára avei)",
+  "filter-date-range-to": "Peve (ko ára avei)",
+  "filter-date-range-missing": "Emoinge avei kuatia'i ko ára'ỹre",
+  "filter-date-range-list-entry": "Oike ysaja ko'ag̃aguápe",
+  "filter-date-range-invalid": "Eiporavo ára hekopete: ára paha ha ára ñepyrũ peteĩcha térã ára paha upe rire va'erã."
 }

@@ -2244,5 +2244,11 @@
   "filter-recency-day": "Durant les darreres 24 hores",
   "filter-recency-week": "Durant els darrers 7 dies",
   "filter-recency-month": "Durant els darrers 30 dies",
-  "filter-recency-older": "Fa més de 30 dies"
+  "filter-recency-older": "Fa més de 30 dies",
+  "filter-date-range-field": "Camp de data",
+  "filter-date-range-from": "Des de (inclòs)",
+  "filter-date-range-to": "Fins a (inclòs)",
+  "filter-date-range-missing": "Inclou les fitxes sense aquesta data",
+  "filter-date-range-list-entry": "Entrada a la llista actual",
+  "filter-date-range-invalid": "Trieu dates vàlides, amb la final igual o posterior a la inicial."
 }

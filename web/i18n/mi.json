@@ -2244,5 +2244,11 @@
   "filter-recency-day": "I ngā hāora 24 kua pahure",
   "filter-recency-week": "I ngā rā 7 kua pahure",
   "filter-recency-month": "I ngā rā 30 kua pahure",
-  "filter-recency-older": "Neke atu i te 30 rā ki muri"
+  "filter-recency-older": "Neke atu i te 30 rā ki muri",
+  "filter-date-range-field": "Āpure rā",
+  "filter-date-range-from": "Mai i (tae atu ki taua rā)",
+  "filter-date-range-to": "Tae noa ki (tae atu ki taua rā)",
+  "filter-date-range-missing": "Whakaurua ngā kāri kāore tēnei rā",
+  "filter-date-range-list-entry": "Te urunga ki te rārangi o nāianei",
+  "filter-date-range-invalid": "Kōwhiria ngā rā tika; me ōrite te rā mutunga ki te rā tīmatanga, me whai rānei i muri i te rā tīmatanga."
 }

@@ -2244,5 +2244,11 @@
   "filter-recency-day": "Fl-aħħar 24 siegħa",
   "filter-recency-week": "Fl-aħħar 7 ijiem",
   "filter-recency-month": "Fl-aħħar 30 jum",
-  "filter-recency-older": "Aktar minn 30 jum ilu"
+  "filter-recency-older": "Aktar minn 30 jum ilu",
+  "filter-date-range-field": "Qasam tad-data",
+  "filter-date-range-from": "Minn (inkluż)",
+  "filter-date-range-to": "Sa (inkluż)",
+  "filter-date-range-missing": "Inkludi karti mingħajr din id-data",
+  "filter-date-range-list-entry": "Daħlet fil-lista attwali",
+  "filter-date-range-invalid": "Agħżel dati validi, bit-tmiem fl-istess data tal-bidu jew warajha."
 }

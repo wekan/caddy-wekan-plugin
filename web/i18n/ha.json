@@ -2244,5 +2244,11 @@
   "filter-recency-day": "Cikin awanni 24 da suka gabata",
   "filter-recency-week": "Cikin kwanaki 7 da suka gabata",
   "filter-recency-month": "Cikin kwanaki 30 da suka gabata",
-  "filter-recency-older": "Fiye da kwanaki 30 da suka gabata"
+  "filter-recency-older": "Fiye da kwanaki 30 da suka gabata",
+  "filter-date-range-field": "Filin kwanan wata",
+  "filter-date-range-from": "Daga (har da wannan ranar)",
+  "filter-date-range-to": "Zuwa (har da wannan ranar)",
+  "filter-date-range-missing": "Haɗa katunan da ba su da wannan kwanan wata",
+  "filter-date-range-list-entry": "Ya shiga jerin na yanzu",
+  "filter-date-range-invalid": "Zaɓi kwanakin da suka dace, tare da ƙarshen a ranar farawa ko bayanta."
 }

@@ -2244,5 +2244,11 @@
   "filter-recency-day": "Dins las darrièras 24 oras",
   "filter-recency-week": "Dins los darrièrs 7 jorns",
   "filter-recency-month": "Dins los darrièrs 30 jorns",
-  "filter-recency-older": "Fa mai de 30 jorns"
+  "filter-recency-older": "Fa mai de 30 jorns",
+  "filter-date-range-field": "Camp de data",
+  "filter-date-range-from": "De (inclús)",
+  "filter-date-range-to": "Fins a (inclús)",
+  "filter-date-range-missing": "Inclure las cartas sens aquesta data",
+  "filter-date-range-list-entry": "Entrada dins la lista actuala",
+  "filter-date-range-invalid": "Causissètz de datas validas, amb la fin egala o posteriora al començament."
 }

@@ -2244,5 +2244,11 @@
   "filter-recency-day": "Taobh a-staigh nan 24 uairean a thìde mu dheireadh",
   "filter-recency-week": "Taobh a-staigh nan 7 làithean mu dheireadh",
   "filter-recency-month": "Taobh a-staigh nan 30 làithean mu dheireadh",
-  "filter-recency-older": "Còrr is 30 latha air ais"
+  "filter-recency-older": "Còrr is 30 latha air ais",
+  "filter-date-range-field": "Raon cinn-latha",
+  "filter-date-range-from": "Bho (an latha sin nam measg)",
+  "filter-date-range-to": "Gu (an latha sin nam measg)",
+  "filter-date-range-missing": "Gabh a-steach cairtean às aonais a' chinn-latha seo",
+  "filter-date-range-list-entry": "Air a chur san liosta làithreach",
+  "filter-date-range-invalid": "Tagh cinn-latha dhligheach, leis a' cheann mu dheireadh air no às dèidh a' chiad latha."
 }

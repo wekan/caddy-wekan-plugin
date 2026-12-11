@@ -2244,5 +2244,11 @@
   "filter-recency-day": "Y'n 24 eur diwettha",
   "filter-recency-week": "Y'n 7 dedh diwettha",
   "filter-recency-month": "Y'n 30 dedh diwettha",
-  "filter-recency-older": "Moy es 30 dedh yn-rag"
+  "filter-recency-older": "Moy es 30 dedh yn-rag",
+  "filter-date-range-field": "Maes dedhyas",
+  "filter-date-range-from": "Dhyworth (dalghus)",
+  "filter-date-range-to": "Bys dhe (dalghus)",
+  "filter-date-range-missing": "Komprehendya kartennow heb an dedhyas ma",
+  "filter-date-range-list-entry": "Devedhys a-berth y'n rol a-lemmyn",
+  "filter-date-range-invalid": "Dewisewgh dedhyasow ewn, gans an diwedh war an dalleth po war-lergh an dalleth."
 }

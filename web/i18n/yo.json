@@ -2244,5 +2244,11 @@
   "filter-recency-day": "Láàárín wákàtí 24 tó kọjá",
   "filter-recency-week": "Láàárín ọjọ́ 7 tó kọjá",
   "filter-recency-month": "Láàárín ọjọ́ 30 tó kọjá",
-  "filter-recency-older": "Ó ti lé ní ọjọ́ 30 sẹ́yìn"
+  "filter-recency-older": "Ó ti lé ní ọjọ́ 30 sẹ́yìn",
+  "filter-date-range-field": "Ààyè ọjọ́",
+  "filter-date-range-from": "Láti (pẹ̀lú ọjọ́ náà)",
+  "filter-date-range-to": "Títí dé (pẹ̀lú ọjọ́ náà)",
+  "filter-date-range-missing": "Fi àwọn káàdì tí kò ní ọjọ́ yìí kún un",
+  "filter-date-range-list-entry": "Wọ inú àkọjọ lọ́wọ́lọ́wọ́",
+  "filter-date-range-invalid": "Yan àwọn ọjọ́ tó tọ́, kí ọjọ́ ìparí jẹ́ ọjọ́ ìbẹ̀rẹ̀ tàbí lẹ́yìn rẹ̀."
 }

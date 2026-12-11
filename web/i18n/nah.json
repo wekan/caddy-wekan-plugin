@@ -2244,5 +2244,11 @@
   "filter-recency-day": "Ipan 24 horas tlen opanohqueh",
   "filter-recency-week": "Ipan 7 tonaltin tlen opanohqueh",
   "filter-recency-month": "Ipan 30 tonaltin tlen opanohqueh",
-  "filter-recency-older": "Ocachi 30 tonaltin achto"
+  "filter-recency-older": "Ocachi 30 tonaltin achto",
+  "filter-date-range-field": "Tonalli itlac",
+  "filter-date-range-from": "Ipeuhyan (noihqui inin tonalli)",
+  "filter-date-range-to": "Itlamiyan (noihqui inin tonalli)",
+  "filter-date-range-missing": "Noihqui xiquintlalili amatlapaltin tlen amo quipiah inin tonalli",
+  "filter-date-range-list-entry": "Ocalac ipan axcan tocatlahtolli",
+  "filter-date-range-invalid": "Xicpehpena melahuac tonaltin; tlamiliztonalli ma yeto san se ica pehualiztonalli o zatepan."
 }

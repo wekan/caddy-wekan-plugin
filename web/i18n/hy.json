@@ -2244,5 +2244,11 @@
   "filter-recency-day": "Վերջին 24 ժամվա ընթացքում",
   "filter-recency-week": "Վերջին 7 օրվա ընթացքում",
   "filter-recency-month": "Վերջին 30 օրվա ընթացքում",
-  "filter-recency-older": "Ավելի քան 30 օր առաջ"
+  "filter-recency-older": "Ավելի քան 30 օր առաջ",
+  "filter-date-range-field": "Ամսաթվի դաշտ",
+  "filter-date-range-from": "Սկսած (ներառյալ)",
+  "filter-date-range-to": "Մինչև (ներառյալ)",
+  "filter-date-range-missing": "Ներառել այս ամսաթիվը չունեցող քարտերը",
+  "filter-date-range-list-entry": "Մուտք է գործել ընթացիկ ցուցակ",
+  "filter-date-range-invalid": "Ընտրեք վավեր ամսաթվեր, որոնց ավարտը համընկնում է սկզբի հետ կամ հաջորդում է դրան։"
 }

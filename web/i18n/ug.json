@@ -2244,5 +2244,11 @@
   "filter-recency-day": "ئاخىرقى 24 سائەت ئىچىدە",
   "filter-recency-week": "ئاخىرقى 7 كۈن ئىچىدە",
   "filter-recency-month": "ئاخىرقى 30 كۈن ئىچىدە",
-  "filter-recency-older": "30 كۈندىن بۇرۇن"
+  "filter-recency-older": "30 كۈندىن بۇرۇن",
+  "filter-date-range-field": "چېسلا مەيدانى",
+  "filter-date-range-from": "باشلىنىش (ئۆز ئىچىگە ئالىدۇ)",
+  "filter-date-range-to": "ئاخىرلىشىش (ئۆز ئىچىگە ئالىدۇ)",
+  "filter-date-range-missing": "بۇ چېسلاسى يوق كارتىلارنىمۇ ئۆز ئىچىگە ئالسۇن",
+  "filter-date-range-list-entry": "ھازىرقى تىزىملىككە كىرگەن ۋاقىت",
+  "filter-date-range-invalid": "ئىناۋەتلىك چېسلالارنى تاللاڭ؛ ئاخىرلىشىش چېسلاسى باشلىنىشتىن بۇرۇن بولماسلىقى كېرەك."
 }

@@ -2244,5 +2244,11 @@
   "filter-recency-day": "אין די לעצטע 24 שעה",
   "filter-recency-week": "אין די לעצטע 7 טעג",
   "filter-recency-month": "אין די לעצטע 30 טעג",
-  "filter-recency-older": "מער ווי 30 טעג צוריק"
+  "filter-recency-older": "מער ווי 30 טעג צוריק",
+  "filter-date-range-field": "דאַטע־פֿעלד",
+  "filter-date-range-from": "פֿון (אַרײַנגערעכנט דעם טאָג)",
+  "filter-date-range-to": "ביז (אַרײַנגערעכנט דעם טאָג)",
+  "filter-date-range-missing": "אַרײַננעמען קאָרטן אָן דער דאָזיקער דאַטע",
+  "filter-date-range-list-entry": "אַרײַנגעקומען אין דער איצטיקער רשימה",
+  "filter-date-range-invalid": "קלײַבט גילטיקע דאַטעס; די סוף־דאַטע מוז זײַן דעם זעלבן טאָג ווי די אָנהייב־דאַטע אָדער שפּעטער."
 }

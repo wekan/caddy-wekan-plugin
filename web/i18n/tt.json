@@ -2244,5 +2244,11 @@
   "filter-recency-day": "Соңгы 24 сәгать эчендә",
   "filter-recency-week": "Соңгы 7 көн эчендә",
   "filter-recency-month": "Соңгы 30 көн эчендә",
-  "filter-recency-older": "30 көннән артык элек"
+  "filter-recency-older": "30 көннән артык элек",
+  "filter-date-range-field": "Дата кыры",
+  "filter-date-range-from": "Башлангыч (бу көнне дә кертеп)",
+  "filter-date-range-to": "Ахыргы көнгә кадәр (бу көнне дә кертеп)",
+  "filter-date-range-missing": "Бу датасы булмаган карточкаларны да кертү",
+  "filter-date-range-list-entry": "Хәзерге исемлеккә кергән вакыт",
+  "filter-date-range-invalid": "Дөрес даталарны сайлагыз: ахыргы дата башлангыч дата белән бер үк көндә яки аннан соң булырга тиеш."
 }

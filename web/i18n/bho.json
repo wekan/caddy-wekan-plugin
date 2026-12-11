@@ -2244,5 +2244,11 @@
   "filter-recency-day": "पिछला 24 घंटा के भीतर",
   "filter-recency-week": "पिछला 7 दिन के भीतर",
   "filter-recency-month": "पिछला 30 दिन के भीतर",
-  "filter-recency-older": "30 दिन से अधिका पहिले"
+  "filter-recency-older": "30 दिन से अधिका पहिले",
+  "filter-date-range-field": "तारीख के खाना",
+  "filter-date-range-from": "एह तारीख से (ई दिनो शामिल बा)",
+  "filter-date-range-to": "एह तारीख तक (ई दिनो शामिल बा)",
+  "filter-date-range-missing": "बिना एह तारीख वाला कार्ड सभ के शामिल करीं",
+  "filter-date-range-list-entry": "मौजूदा सूची में आवे के समय",
+  "filter-date-range-invalid": "सही तारीख चुनीं; आखिरी तारीख शुरुआत के तारीख के बराबर भा ओकरा बाद होखे के चाहीं।"
 }

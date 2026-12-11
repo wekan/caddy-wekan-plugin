@@ -2244,5 +2244,11 @@
   "filter-recency-day": "Nalunaaquttap akunnerini 24-ni kingullerni",
   "filter-recency-week": "Ulluni 7-ini kingullerni",
   "filter-recency-month": "Ulluni 30-ni kingullerni",
-  "filter-recency-older": "Ullut 30-t sinnerlugit matuma siorna"
+  "filter-recency-older": "Ullut 30-t sinnerlugit matuma siorna",
+  "filter-date-range-field": "Ullormut immersugassaq",
+  "filter-date-range-from": "Aallarnerfigalugu (ulloq ilanngullugu)",
+  "filter-date-range-to": "Tikillugu (ulloq ilanngullugu)",
+  "filter-date-range-missing": "Kortit ullormik matuminnga peqanngitsut ilanngukkit",
+  "filter-date-range-list-entry": "Maannakkut allattorsimaffimmut ilanngunneqartoq",
+  "filter-date-range-invalid": "Ullut atuuttut toqqakkit; ulloq naggataarutaasoq aallartiffiup ulluanit siusinnerusinnaanngilaq."
 }

@@ -2244,5 +2244,11 @@
   "filter-recency-day": "Kwiiyure ezingama-24 ezidlulileyo",
   "filter-recency-week": "Kwiintsuku ezisi-7 ezidlulileyo",
   "filter-recency-month": "Kwiintsuku ezingama-30 ezidlulileyo",
-  "filter-recency-older": "Ngaphezu kweentsuku ezingama-30 ezidlulileyo"
+  "filter-recency-older": "Ngaphezu kweentsuku ezingama-30 ezidlulileyo",
+  "filter-date-range-field": "Indawo yomhla",
+  "filter-date-range-from": "Ukusuka (kuquka olo suku)",
+  "filter-date-range-to": "Ukuya kutsho (kuquka olo suku)",
+  "filter-date-range-missing": "Bandakanya amakhadi angenalo olu suku",
+  "filter-date-range-list-entry": "Ixesha lokungena kuluhlu lwangoku",
+  "filter-date-range-invalid": "Khetha imihla efanelekileyo; umhla wokuphela kufuneka ube lusuku olunye nomhla wokuqala okanye ube semva kwawo."
 }

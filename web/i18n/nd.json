@@ -2244,5 +2244,11 @@
   "filter-recency-day": "Emaholeni angu-24 adlulileyo",
   "filter-recency-week": "Ensukwini ezingu-7 ezidlulileyo",
   "filter-recency-month": "Ensukwini ezingu-30 ezidlulileyo",
-  "filter-recency-older": "Kudlule insuku ezedlula 30"
+  "filter-recency-older": "Kudlule insuku ezedlula 30",
+  "filter-date-range-field": "Indawo yelanga",
+  "filter-date-range-from": "Kusukela (kugoqela lelolanga)",
+  "filter-date-range-to": "Kuze kube (kugoqela lelolanga)",
+  "filter-date-range-missing": "Goqela amakhadi angelalo leli langa",
+  "filter-date-range-list-entry": "Isikhathi sokungena kuluhlu lwakhathesi",
+  "filter-date-range-invalid": "Khetha amalanga afaneleyo; ilanga lokucina kumele lifane lelokuqala kumbe libe ngemva kwalo."
 }

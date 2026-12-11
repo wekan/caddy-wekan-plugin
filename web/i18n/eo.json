@@ -2244,5 +2244,11 @@
   "filter-recency-day": "Dum la lastaj 24 horoj",
   "filter-recency-week": "Dum la lastaj 7 tagoj",
   "filter-recency-month": "Dum la lastaj 30 tagoj",
-  "filter-recency-older": "Antaŭ pli ol 30 tagoj"
+  "filter-recency-older": "Antaŭ pli ol 30 tagoj",
+  "filter-date-range-field": "Datkampo",
+  "filter-date-range-from": "Ekde (inkluzive)",
+  "filter-date-range-to": "Ĝis (inkluzive)",
+  "filter-date-range-missing": "Inkluzivi kartojn sen ĉi tiu dato",
+  "filter-date-range-list-entry": "Eniris la nunan liston",
+  "filter-date-range-invalid": "Elektu validajn datojn, kun la fino je aŭ post la komenco."
 }

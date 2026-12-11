@@ -2244,5 +2244,11 @@
   "filter-recency-day": "Under de senaste 24 timmarna",
   "filter-recency-week": "Under de senaste 7 dagarna",
   "filter-recency-month": "Under de senaste 30 dagarna",
-  "filter-recency-older": "För mer än 30 dagar sedan"
+  "filter-recency-older": "För mer än 30 dagar sedan",
+  "filter-date-range-field": "Datumfält",
+  "filter-date-range-from": "Från och med",
+  "filter-date-range-to": "Till och med",
+  "filter-date-range-missing": "Inkludera kort utan detta datum",
+  "filter-date-range-list-entry": "Flyttat till nuvarande lista",
+  "filter-date-range-invalid": "Välj giltiga datum där slutdatumet är samma som eller senare än startdatumet."
 }

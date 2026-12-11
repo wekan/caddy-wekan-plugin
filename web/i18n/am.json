@@ -2244,5 +2244,11 @@
   "filter-recency-day": "ባለፉት 24 ሰዓታት ውስጥ",
   "filter-recency-week": "ባለፉት 7 ቀናት ውስጥ",
   "filter-recency-month": "ባለፉት 30 ቀናት ውስጥ",
-  "filter-recency-older": "ከ30 ቀናት በፊት"
+  "filter-recency-older": "ከ30 ቀናት በፊት",
+  "filter-date-range-field": "የቀን መስክ",
+  "filter-date-range-from": "ከ (ይህን ቀን ጨምሮ)",
+  "filter-date-range-to": "እስከ (ይህን ቀን ጨምሮ)",
+  "filter-date-range-missing": "ይህ ቀን የሌላቸውን ካርዶች አካትት",
+  "filter-date-range-list-entry": "ወደ አሁኑ ዝርዝር የገባበት",
+  "filter-date-range-invalid": "ትክክለኛ ቀናትን ይምረጡ፤ የመጨረሻው ቀን ከመጀመሪያው ቀን ጋር እኩል ወይም ከእሱ በኋላ መሆን አለበት።"
 }

@@ -2244,5 +2244,11 @@
   "filter-recency-day": "Mo diureng tse 24 tse di fetileng",
   "filter-recency-week": "Mo malatsing a 7 a a fetileng",
   "filter-recency-month": "Mo malatsing a 30 a a fetileng",
-  "filter-recency-older": "Malatsi a a fetang 30 a a fetileng"
+  "filter-recency-older": "Malatsi a a fetang 30 a a fetileng",
+  "filter-date-range-field": "Lefelo la letlha",
+  "filter-date-range-from": "Go simolola ka (go akaretsa letsatsi leo)",
+  "filter-date-range-to": "Go fitlha ka (go akaretsa letsatsi leo)",
+  "filter-date-range-missing": "Akaretsa dikarata tse di se nang letlha leno",
+  "filter-date-range-list-entry": "Nako ya go tsena mo lenaaneng la jaanong",
+  "filter-date-range-invalid": "Tlhopha matlha a a siameng; letlha la bofelo le tshwanetse go tshwana le la tshimologo kgotsa le tle morago ga lone."
 }

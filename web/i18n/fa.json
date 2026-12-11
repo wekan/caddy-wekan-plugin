@@ -2244,5 +2244,11 @@
   "filter-recency-day": "در ۲۴ ساعت گذشته",
   "filter-recency-week": "در ۷ روز گذشته",
   "filter-recency-month": "در ۳۰ روز گذشته",
-  "filter-recency-older": "بیش از ۳۰ روز پیش"
+  "filter-recency-older": "بیش از ۳۰ روز پیش",
+  "filter-date-range-field": "فیلد تاریخ",
+  "filter-date-range-from": "از تاریخ (شامل خود آن روز)",
+  "filter-date-range-to": "تا تاریخ (شامل خود آن روز)",
+  "filter-date-range-missing": "شامل کارت‌های بدون این تاریخ",
+  "filter-date-range-list-entry": "ورود به فهرست فعلی",
+  "filter-date-range-invalid": "تاریخ‌های معتبر انتخاب کنید؛ پایان باید هم‌زمان با شروع یا پس از آن باشد."
 }

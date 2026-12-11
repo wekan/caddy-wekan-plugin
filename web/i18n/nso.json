@@ -2244,5 +2244,11 @@
   "filter-recency-day": "Diri tše 24 tše di fetilego",
   "filter-recency-week": "Matšatšing a 7 a a fetilego",
   "filter-recency-month": "Matšatšing a 30 a a fetilego",
-  "filter-recency-older": "Matšatši a go feta 30 a a fetilego"
+  "filter-recency-older": "Matšatši a go feta 30 a a fetilego",
+  "filter-date-range-field": "Lefelo la letšatšikgwedi",
+  "filter-date-range-from": "Go thoma ka (go akaretša letšatši leo)",
+  "filter-date-range-to": "Go fihla ka (go akaretša letšatši leo)",
+  "filter-date-range-missing": "Akaretša dikarata tše di se nago letšatšikgwedi le",
+  "filter-date-range-list-entry": "Nako ya go tsena lelokelelong la bjale",
+  "filter-date-range-invalid": "Kgetha matšatšikgwedi a a nepagetšego; la mafelelo le swanetše go swana le la mathomo goba le tle ka morago ga lona."
 }

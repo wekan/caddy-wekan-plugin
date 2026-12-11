@@ -2244,5 +2244,11 @@
   "filter-recency-day": "Binne die afgelope 24 uur",
   "filter-recency-week": "Binne die afgelope 7 dae",
   "filter-recency-month": "Binne die afgelope 30 dae",
-  "filter-recency-older": "Meer as 30 dae gelede"
+  "filter-recency-older": "Meer as 30 dae gelede",
+  "filter-date-range-field": "Datumveld",
+  "filter-date-range-from": "Vanaf (ingesluit)",
+  "filter-date-range-to": "Tot en met (ingesluit)",
+  "filter-date-range-missing": "Sluit kaarte sonder hierdie datum in",
+  "filter-date-range-list-entry": "By huidige lys gevoeg",
+  "filter-date-range-invalid": "Kies geldige datums met die einde op of ná die begin."
 }

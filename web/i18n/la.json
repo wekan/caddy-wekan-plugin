@@ -2244,5 +2244,11 @@
   "filter-recency-day": "Intra ultimas 24 horas",
   "filter-recency-week": "Intra ultimos 7 dies",
   "filter-recency-month": "Intra ultimos 30 dies",
-  "filter-recency-older": "Ante plus quam 30 dies"
+  "filter-recency-older": "Ante plus quam 30 dies",
+  "filter-date-range-field": "Campus diei",
+  "filter-date-range-from": "Ab (incluso)",
+  "filter-date-range-to": "Usque ad (incluso)",
+  "filter-date-range-missing": "Chartas sine hoc die include",
+  "filter-date-range-list-entry": "Ingressus in indicem praesentem",
+  "filter-date-range-invalid": "Dies validos elige; finis initio aequalis aut posterior sit."
 }

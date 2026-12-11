@@ -2244,5 +2244,11 @@
   "filter-recency-day": "Mumaawa 24 apfuura",
   "filter-recency-week": "Mumazuva 7 apfuura",
   "filter-recency-month": "Mumazuva 30 apfuura",
-  "filter-recency-older": "Kupfuura mazuva 30 apfuura"
+  "filter-recency-older": "Kupfuura mazuva 30 apfuura",
+  "filter-date-range-field": "Munda wezuva",
+  "filter-date-range-from": "Kubva (kusanganisira zuva iri)",
+  "filter-date-range-to": "Kusvika (kusanganisira zuva iri)",
+  "filter-date-range-missing": "Batanidza makadhi asina zuva iri",
+  "filter-date-range-list-entry": "Akapinda murondedzero yazvino",
+  "filter-date-range-invalid": "Sarudza mazuva akarurama, zuva rekuguma riri rimwe chete nerekutanga kana kuti richitevera rekutanga."
 }

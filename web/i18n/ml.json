@@ -2244,5 +2244,11 @@
   "filter-recency-day": "കഴിഞ്ഞ 24 മണിക്കൂറിനുള്ളിൽ",
   "filter-recency-week": "കഴിഞ്ഞ 7 ദിവസത്തിനുള്ളിൽ",
   "filter-recency-month": "കഴിഞ്ഞ 30 ദിവസത്തിനുള്ളിൽ",
-  "filter-recency-older": "30 ദിവസത്തിലധികം മുമ്പ്"
+  "filter-recency-older": "30 ദിവസത്തിലധികം മുമ്പ്",
+  "filter-date-range-field": "തീയതി ഫീൽഡ്",
+  "filter-date-range-from": "മുതൽ (ഉൾപ്പെടെ)",
+  "filter-date-range-to": "വരെ (ഉൾപ്പെടെ)",
+  "filter-date-range-missing": "ഈ തീയതിയില്ലാത്ത കാർഡുകളും ഉൾപ്പെടുത്തുക",
+  "filter-date-range-list-entry": "നിലവിലെ പട്ടികയിൽ പ്രവേശിച്ചത്",
+  "filter-date-range-invalid": "സാധുവായ തീയതികൾ തിരഞ്ഞെടുക്കുക; അവസാന തീയതി ആരംഭ തീയതിയിലോ അതിനു ശേഷമോ ആയിരിക്കണം."
 }

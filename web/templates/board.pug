@@ -263,6 +263,29 @@
             else
               input.js-card-date-recency(type="radio", name="filter-recency-modifiedAt", data-field="modifiedAt", value="older")
             span {{t $.L "filter-recency-older"}}
+        form.js-card-date-range(data-invalid="{{t $.L `filter-date-range-invalid`}}")
+          label
+            span {{t $.L "filter-date-range-field"}}
+            select
+              each field in .DateFields
+                if eq .ID $.DateField
+                  option(value="{{.ID}}", selected) {{t $.L .Label}}
+                else
+                  option(value="{{.ID}}") {{t $.L .Label}}
+          label
+            span {{t $.L "filter-date-range-from"}}
+            input.js-card-date-from(type="date", value="{{.DateFrom}}")
+          label
+            span {{t $.L "filter-date-range-to"}}
+            input.js-card-date-to(type="date", value="{{.DateTo}}")
+          label
+            if .DateMissing
+              input.js-card-date-missing(type="checkbox", checked)
+            else
+              input.js-card-date-missing(type="checkbox")
+            span {{t $.L "filter-date-range-missing"}}
+          button(type="submit") {{t $.L "apply"}}
+          button.js-clear-date-range(type="button") {{t $.L "filter-clear"}}
         button.js-clear-all(type="button") {{t $.L "filter-clear"}}
         h3 {{t $.L "advanced-filter-label"}}
         input.js-field-advanced-filter(type="text", value="{{.AdvancedFilter}}")

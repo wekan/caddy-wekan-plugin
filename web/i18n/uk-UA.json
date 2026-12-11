@@ -2245,5 +2245,11 @@
   "filter-recency-day": "За останні 24 години",
   "filter-recency-week": "За останні 7 днів",
   "filter-recency-month": "За останні 30 днів",
-  "filter-recency-older": "Понад 30 днів тому"
+  "filter-recency-older": "Понад 30 днів тому",
+  "filter-date-range-field": "Поле дати",
+  "filter-date-range-from": "Від (включно)",
+  "filter-date-range-to": "До (включно)",
+  "filter-date-range-missing": "Включати картки без цієї дати",
+  "filter-date-range-list-entry": "Додавання до поточного списку",
+  "filter-date-range-invalid": "Виберіть дійсні дати. Кінцева дата не може передувати початковій."
 }

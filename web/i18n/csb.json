@@ -2244,5 +2244,11 @@
   "filter-recency-day": "W slédnëch 24 gòdzënach",
   "filter-recency-week": "W slédnëch 7 dniach",
   "filter-recency-month": "W slédnëch 30 dniach",
-  "filter-recency-older": "Wicy jak 30 dni temù"
+  "filter-recency-older": "Wicy jak 30 dni temù",
+  "filter-date-range-field": "Pòle datë",
+  "filter-date-range-from": "Òd (razã z tim dniã)",
+  "filter-date-range-to": "Do (razã z tim dniã)",
+  "filter-date-range-missing": "Òbjimôj kôrtë bez ti datë",
+  "filter-date-range-list-entry": "Weszło na terôczasną lëstã",
+  "filter-date-range-invalid": "Wëbierzë pòprawné datë; kùńc mùszi bëc w dniu zaczãcô abò pò nim."
 }

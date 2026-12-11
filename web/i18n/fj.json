@@ -2244,5 +2244,11 @@
   "filter-recency-day": "Ena loma ni 24 na auwa sa oti",
   "filter-recency-week": "Ena loma ni 7 na siga sa oti",
   "filter-recency-month": "Ena loma ni 30 na siga sa oti",
-  "filter-recency-older": "Sivia na 30 na siga sa oti"
+  "filter-recency-older": "Sivia na 30 na siga sa oti",
+  "filter-date-range-field": "Vanua ni tikinisiga",
+  "filter-date-range-from": "Mai (wili kina na siga oya)",
+  "filter-date-range-to": "Me yacova (wili kina na siga oya)",
+  "filter-date-range-missing": "Okata tale ga na kadi e sega ni tiko kina na tikinisiga oqo",
+  "filter-date-range-list-entry": "Gauna e curu kina ena lisi e tiko kina oqo",
+  "filter-date-range-invalid": "Digitaka na tikinisiga dodonu; na tikinisiga ni oti e dodonu me tautauvata kei na tikinisiga ni tekivu se me muri mai."
 }

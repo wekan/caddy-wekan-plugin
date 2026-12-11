@@ -2244,5 +2244,11 @@
   "filter-recency-day": "Sa loob ng nakaraang 24 na oras",
   "filter-recency-week": "Sa loob ng nakaraang 7 araw",
   "filter-recency-month": "Sa loob ng nakaraang 30 araw",
-  "filter-recency-older": "Mahigit 30 araw na ang nakalipas"
+  "filter-recency-older": "Mahigit 30 araw na ang nakalipas",
+  "filter-date-range-field": "Field ng petsa",
+  "filter-date-range-from": "Mula (kasama ang petsang ito)",
+  "filter-date-range-to": "Hanggang (kasama ang petsang ito)",
+  "filter-date-range-missing": "Isama ang mga kard na walang petsang ito",
+  "filter-date-range-list-entry": "Pumasok sa kasalukuyang listahan",
+  "filter-date-range-invalid": "Pumili ng wastong mga petsa; ang pagtatapos ay dapat kapareho o mas huli kaysa sa simula."
 }

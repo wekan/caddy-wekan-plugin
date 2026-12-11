@@ -2244,5 +2244,11 @@
   "filter-recency-day": "Viimase 24 tunni jooksul",
   "filter-recency-week": "Viimase 7 päeva jooksul",
   "filter-recency-month": "Viimase 30 päeva jooksul",
-  "filter-recency-older": "Rohkem kui 30 päeva tagasi"
+  "filter-recency-older": "Rohkem kui 30 päeva tagasi",
+  "filter-date-range-field": "Kuupäevaväli",
+  "filter-date-range-from": "Alates (kaasa arvatud)",
+  "filter-date-range-to": "Kuni (kaasa arvatud)",
+  "filter-date-range-missing": "Kaasa kaardid, millel see kuupäev puudub",
+  "filter-date-range-list-entry": "Praegusesse loendisse lisatud",
+  "filter-date-range-invalid": "Vali kehtivad kuupäevad; lõpp peab olema algusega samal päeval või hiljem."
 }

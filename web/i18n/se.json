@@ -2244,5 +2244,11 @@
   "filter-recency-day": "Maŋimuš 24 diimmu siste",
   "filter-recency-week": "Maŋimuš 7 beaivvi siste",
   "filter-recency-month": "Maŋimuš 30 beaivvi siste",
-  "filter-recency-older": "Eanet go 30 beaivvi dás ovdal"
+  "filter-recency-older": "Eanet go 30 beaivvi dás ovdal",
+  "filter-date-range-field": "Beaivemearregieddi",
+  "filter-date-range-from": "Álgubeaivi (mielde)",
+  "filter-date-range-to": "Loahppabeaivi (mielde)",
+  "filter-date-range-missing": "Váldde mielde goarttaid main dát beaivemearri váilu",
+  "filter-date-range-list-entry": "Lasihuvvon dálá listui",
+  "filter-date-range-invalid": "Vállje dohkálaš beaivemeriid; loahppabeaivi galgá leat seamma beaivi go álgubeaivi dahje dan maŋŋá."
 }

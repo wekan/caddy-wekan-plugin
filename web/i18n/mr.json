@@ -2244,5 +2244,11 @@
   "filter-recency-day": "मागील २४ तासांत",
   "filter-recency-week": "मागील ७ दिवसांत",
   "filter-recency-month": "मागील ३० दिवसांत",
-  "filter-recency-older": "३० दिवसांपेक्षा पूर्वी"
+  "filter-recency-older": "३० दिवसांपेक्षा पूर्वी",
+  "filter-date-range-field": "दिनांकाचे क्षेत्र",
+  "filter-date-range-from": "पासून (हा दिनांक धरून)",
+  "filter-date-range-to": "पर्यंत (हा दिनांक धरून)",
+  "filter-date-range-missing": "हा दिनांक नसलेली कार्डे समाविष्ट करा",
+  "filter-date-range-list-entry": "सध्याच्या यादीत प्रवेश",
+  "filter-date-range-invalid": "वैध दिनांक निवडा. शेवटचा दिनांक सुरुवातीच्या दिनांकाच्या दिवशी किंवा त्यानंतर असावा."
 }

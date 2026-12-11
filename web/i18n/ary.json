@@ -2244,5 +2244,11 @@
   "filter-recency-day": "فآخر 24 ساعة",
   "filter-recency-week": "فآخر 7 أيام",
   "filter-recency-month": "فآخر 30 يوم",
-  "filter-recency-older": "من كثر من 30 يوم"
+  "filter-recency-older": "من كثر من 30 يوم",
+  "filter-date-range-field": "خانة التاريخ",
+  "filter-date-range-from": "من (حتى هاد النهار محسوب)",
+  "filter-date-range-to": "حتى (حتى هاد النهار محسوب)",
+  "filter-date-range-missing": "دخل حتى البطاقات اللي ما عندهاش هاد التاريخ",
+  "filter-date-range-list-entry": "الوقت اللي دخلات فيه للقائمة الحالية",
+  "filter-date-range-invalid": "ختار تواريخ صحيحة؛ تاريخ النهاية خاصو يكون نفس نهار البداية ولا من بعدو."
 }

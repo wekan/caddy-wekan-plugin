@@ -2244,5 +2244,11 @@
   "filter-recency-day": "Á síðustu 24 klukkustundum",
   "filter-recency-week": "Á síðustu 7 dögum",
   "filter-recency-month": "Á síðustu 30 dögum",
-  "filter-recency-older": "Fyrir meira en 30 dögum"
+  "filter-recency-older": "Fyrir meira en 30 dögum",
+  "filter-date-range-field": "Dagsetningarreitur",
+  "filter-date-range-from": "Frá (að meðtöldum deginum)",
+  "filter-date-range-to": "Til (að meðtöldum deginum)",
+  "filter-date-range-missing": "Taka með spjöld án þessarar dagsetningar",
+  "filter-date-range-list-entry": "Kom á núverandi lista",
+  "filter-date-range-invalid": "Veldu gildar dagsetningar þar sem lokadagur er á eða eftir upphafsdegi."
 }

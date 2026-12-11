@@ -2244,5 +2244,11 @@
   "filter-recency-day": "Pēdējo 24 stundu laikā",
   "filter-recency-week": "Pēdējo 7 dienu laikā",
   "filter-recency-month": "Pēdējo 30 dienu laikā",
-  "filter-recency-older": "Vairāk nekā pirms 30 dienām"
+  "filter-recency-older": "Vairāk nekā pirms 30 dienām",
+  "filter-date-range-field": "Datuma lauks",
+  "filter-date-range-from": "No (ieskaitot)",
+  "filter-date-range-to": "Līdz (ieskaitot)",
+  "filter-date-range-missing": "Iekļaut kartiņas bez šī datuma",
+  "filter-date-range-list-entry": "Ievietots pašreizējā sarakstā",
+  "filter-date-range-invalid": "Izvēlieties derīgus datumus; beigām jāsakrīt ar sākumu vai jābūt vēlāk."
 }

@@ -27,7 +27,17 @@ const (
 	noLabel       = "__none__"
 )
 
+type boardDateField struct{ ID, Label string }
+
+var boardDateFields = []boardDateField{
+	{"createdAt", "createdAt"}, {"modifiedAt", "modifiedAt"}, {"receivedAt", "card-received"},
+	{"startAt", "card-start"}, {"dueAt", "card-due"}, {"endAt", "card-end"}, {"listEnteredAt", "filter-date-range-list-entry"},
+}
+
 type boardFilter struct {
+	DateField, DateFrom, DateTo     string
+	DateMissing                     bool
+	DateSelector                    bson.M
 	CreatedRecency, ModifiedRecency string
 	Text                            string
 	Labels                          []string // chosen labels, without noLabel
@@ -61,6 +71,29 @@ func parseBoardFilter(q url.Values, b *Board) boardFilter {
 	if recencyDays(q.Get("modifiedRecency")) > 0 {
 		f.ModifiedRecency = q.Get("modifiedRecency")
 	}
+	if field := q.Get("dateField"); cardDateFields["@"+strings.ToLower(field)] == field && field != "" {
+		from, to := q.Get("dateFrom"), q.Get("dateTo")
+		start, startErr := time.Parse(time.DateOnly, from)
+		end, endErr := time.Parse(time.DateOnly, to)
+		if (from == "" || startErr == nil) && (to == "" || endErr == nil) &&
+			(from == "" || to == "" || !start.After(end)) {
+			f.DateField, f.DateFrom, f.DateTo = field, from, to
+			f.DateMissing = q.Get("dateMissing") == "1"
+			if from != "" || to != "" {
+				bounds := bson.M{"$type": 9}
+				if from != "" {
+					bounds["$gte"] = start
+				}
+				if to != "" {
+					bounds["$lt"] = end.AddDate(0, 0, 1)
+				}
+				f.DateSelector = bson.M{field: bounds}
+				if f.DateMissing {
+					f.DateSelector = bson.M{"$or": bson.A{f.DateSelector, bson.M{field: bson.M{"$type": 10}}, bson.M{field: bson.M{"$exists": false}}}}
+				}
+			}
+		}
+	}
 	// Only the board's own labels: anything else in the URL is not a filter,
 	// and what is put in the filter is the board's own id of the label, not
 	// the text of the URL.
@@ -86,7 +119,7 @@ func parseBoardFilter(q url.Values, b *Board) boardFilter {
 }
 
 func (f boardFilter) active() bool {
-	return f.CreatedRecency != "" || f.ModifiedRecency != "" || f.Text != "" || len(f.Labels) > 0 || f.NoLabel || len(f.Excluded) > 0
+	return f.DateSelector != nil || f.CreatedRecency != "" || f.ModifiedRecency != "" || f.Text != "" || len(f.Labels) > 0 || f.NoLabel || len(f.Excluded) > 0
 }
 
 // labelSelector is WeKan's: the chosen labels - any of them, or all of them in
@@ -121,6 +154,9 @@ func (f boardFilter) labelSelector() bson.M {
 // boardFilterSelector matches a board's cards by labels and searchable text.
 func (s *Server) boardFilterSelector(ctx context.Context, boardID string, f boardFilter) bson.M {
 	sel := bson.A{bson.M{"boardId": eq(boardID)}, f.labelSelector()}
+	if f.DateSelector != nil {
+		sel = append(sel, f.DateSelector)
+	}
 	now := time.Now().UTC()
 	for field, preset := range map[string]string{"createdAt": f.CreatedRecency, "modifiedAt": f.ModifiedRecency} {
 		if days := recencyDays(preset); days > 0 {

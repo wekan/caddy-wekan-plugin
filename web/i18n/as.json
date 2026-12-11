@@ -2244,5 +2244,11 @@
   "filter-recency-day": "যোৱা ২৪ ঘণ্টাৰ ভিতৰত",
   "filter-recency-week": "যোৱা ৭ দিনৰ ভিতৰত",
   "filter-recency-month": "যোৱা ৩০ দিনৰ ভিতৰত",
-  "filter-recency-older": "৩০ দিনতকৈ আগতে"
+  "filter-recency-older": "৩০ দিনতকৈ আগতে",
+  "filter-date-range-field": "তাৰিখৰ ক্ষেত্ৰ",
+  "filter-date-range-from": "আৰম্ভণি (অন্তৰ্ভুক্ত)",
+  "filter-date-range-to": "শেষলৈ (অন্তৰ্ভুক্ত)",
+  "filter-date-range-missing": "এই তাৰিখ নথকা কাৰ্ড অন্তৰ্ভুক্ত কৰক",
+  "filter-date-range-list-entry": "বৰ্তমানৰ তালিকাত প্ৰৱেশ",
+  "filter-date-range-invalid": "বৈধ তাৰিখ বাছক; শেষৰ তাৰিখ আৰম্ভণিৰ তাৰিখৰ সমান বা পিছৰ হ’ব লাগিব।"
 }

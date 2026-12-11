@@ -2244,5 +2244,11 @@
   "filter-recency-day": "O fewn y 24 awr diwethaf",
   "filter-recency-week": "O fewn y 7 diwrnod diwethaf",
   "filter-recency-month": "O fewn y 30 diwrnod diwethaf",
-  "filter-recency-older": "Dros 30 diwrnod yn ôl"
+  "filter-recency-older": "Dros 30 diwrnod yn ôl",
+  "filter-date-range-field": "Maes dyddiad",
+  "filter-date-range-from": "O (yn gynwysedig)",
+  "filter-date-range-to": "Hyd at (yn gynwysedig)",
+  "filter-date-range-missing": "Cynnwys cardiau heb y dyddiad hwn",
+  "filter-date-range-list-entry": "Ymunodd â'r rhestr gyfredol",
+  "filter-date-range-invalid": "Dewiswch ddyddiadau dilys, gyda'r diwedd ar y dechrau neu ar ei ôl."
 }

@@ -2244,5 +2244,11 @@
   "filter-recency-day": "Son 24 saat ərzində",
   "filter-recency-week": "Son 7 gün ərzində",
   "filter-recency-month": "Son 30 gün ərzində",
-  "filter-recency-older": "30 gündən daha əvvəl"
+  "filter-recency-older": "30 gündən daha əvvəl",
+  "filter-date-range-field": "Tarix sahəsi",
+  "filter-date-range-from": "Başlanğıc (daxil olmaqla)",
+  "filter-date-range-to": "Son (daxil olmaqla)",
+  "filter-date-range-missing": "Bu tarixi olmayan kartları daxil et",
+  "filter-date-range-list-entry": "Cari siyahıya daxil olma tarixi",
+  "filter-date-range-invalid": "Düzgün tarixlər seçin; son tarix başlanğıc tarixi ilə eyni və ya ondan sonra olmalıdır."
 }

@@ -2244,5 +2244,11 @@
   "filter-recency-day": "Nta l'ùrtimi 24 uri",
   "filter-recency-week": "Nta l'ùrtimi 7 jorna",
   "filter-recency-month": "Nta l'ùrtimi 30 jorna",
-  "filter-recency-older": "Cchiù di 30 jorna fa"
+  "filter-recency-older": "Cchiù di 30 jorna fa",
+  "filter-date-range-field": "Campu di data",
+  "filter-date-range-from": "Di (nclusu)",
+  "filter-date-range-to": "Nzinu a (nclusu)",
+  "filter-date-range-missing": "Ncludi li carti senza sta data",
+  "filter-date-range-list-entry": "Trasuta nta la lista attuali",
+  "filter-date-range-invalid": "Scegghi dati vàlidi, cu la fini a la data d'accuminciata o doppu."
 }

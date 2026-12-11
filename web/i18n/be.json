@@ -2244,5 +2244,11 @@
   "filter-recency-day": "За апошнія 24 гадзіны",
   "filter-recency-week": "За апошнія 7 дзён",
   "filter-recency-month": "За апошнія 30 дзён",
-  "filter-recency-older": "Больш за 30 дзён таму"
+  "filter-recency-older": "Больш за 30 дзён таму",
+  "filter-date-range-field": "Поле даты",
+  "filter-date-range-from": "Ад (уключна)",
+  "filter-date-range-to": "Да (уключна)",
+  "filter-date-range-missing": "Уключыць карткі без гэтай даты",
+  "filter-date-range-list-entry": "Траплянне ў бягучы спіс",
+  "filter-date-range-invalid": "Выберыце правільныя даты; канец павінен быць у дзень пачатку або пазней."
 }
