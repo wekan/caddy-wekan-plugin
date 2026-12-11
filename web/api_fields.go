@@ -189,7 +189,7 @@ func (s *Server) apiEditCustomField(w http.ResponseWriter, r *http.Request, u *U
 	if v, ok := req["type"]; ok {
 		typ, _ := v.(string)
 		if !customFieldTypes[typ] {
-			apiError(w, http.StatusInternalServerError, "Could not update custom field")
+			apiError(w, http.StatusBadRequest, "one of WeKan's custom field types")
 			return
 		}
 		set["type"] = typ
@@ -197,7 +197,7 @@ func (s *Server) apiEditCustomField(w http.ResponseWriter, r *http.Request, u *U
 	if v, ok := req["settings"]; ok {
 		settings, isMap := customFieldSettingsObject(r, v)
 		if !isMap {
-			apiError(w, http.StatusInternalServerError, "Could not update custom field")
+			apiError(w, http.StatusBadRequest, "settings is an object")
 			return
 		}
 		if !validCustomFieldImportSettings(settings) {
