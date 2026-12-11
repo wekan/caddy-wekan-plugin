@@ -2,6 +2,7 @@ package web
 
 import (
 	"context"
+	"encoding/json"
 	"fmt"
 	"net/http"
 	"net/url"
@@ -643,6 +644,38 @@ func TestCardCustomFieldsMultiAndTemplate(t *testing.T) {
 	}
 	if got, ok := value("fmulti").(bson.A); !ok || len(got) != 1 || got[0] != "blue" {
 		t.Errorf("existing selection must keep its option ID: %v", value("fmulti"))
+	}
+	code, rawExport := getAPI(t, w.srv.URL+"/api/boards/"+b.ID+"/export?attachments=false", login(t, w, "ann"))
+	if code != http.StatusOK {
+		t.Fatalf("export edited dropdown: %d %s", code, rawExport)
+	}
+	var exported struct {
+		CustomFields []struct {
+			ID       string `json:"_id"`
+			Settings struct {
+				Items []map[string]any `json:"dropdownItems"`
+			} `json:"settings"`
+		} `json:"customFields"`
+	}
+	if err := json.Unmarshal([]byte(rawExport), &exported); err != nil {
+		t.Fatal(err)
+	}
+	found := false
+	for _, field := range exported.CustomFields {
+		if field.ID != "fmulti" {
+			continue
+		}
+		found = true
+		items := field.Settings.Items
+		if len(items) != 2 || items[0]["_id"] != asM(options[0])["_id"] ||
+			items[1]["_id"] != "blue" || items[1]["name"] != "Azure" ||
+			items[1]["openProjectHref"] != option["openProjectHref"] ||
+			items[1]["openProjectWeight"] != option["openProjectWeight"] {
+			t.Fatalf("export changed the edited dropdown choices: %v", items)
+		}
+	}
+	if !found {
+		t.Fatal("board export omitted the edited dropdown definition")
 	}
 	previous = fmt.Sprintf(`[{"id":%q,"name":"Green"},{"id":"blue","name":"Azure"}]`, asM(options[0])["_id"])
 	if code, answer := methodCall(t, w, ann, "/customFields/update",
