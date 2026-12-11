@@ -2,6 +2,7 @@ package web
 
 import (
 	"context"
+	"fmt"
 	"os"
 	"path/filepath"
 	"reflect"
@@ -119,6 +120,30 @@ func TestRESTCustomFieldEditAndDropdownItems(t *testing.T) {
 		}
 		if code := call(t, "POST", base, a, `{"name":"Rejected options","type":"dropdown","settings":`+settings+`}`, nil); code != 400 {
 			t.Fatalf("invalid dropdown array on create %s: %d", items, code)
+		}
+	}
+	for _, test := range []struct {
+		setting string
+		length  int
+		limit   int
+	}{
+		{setting: "jiraEstimateUnit", length: 78, limit: 80},
+		{setting: "openProjectLabel", length: 498, limit: 500},
+		{setting: "openProjectShort", length: 498, limit: 500},
+	} {
+		for _, extra := range []int{0, 1} {
+			value := strings.Repeat("x", test.length+extra) + "😀"
+			settings := fmt.Sprintf(`{"%s":%q}`, test.setting, value)
+			if test.setting != "jiraEstimateUnit" {
+				settings = `{"dropdownItems":[{"_id":"x","name":"X",` + settings[1:len(settings)-1] + `}]}`
+			}
+			want := 200
+			if extra != 0 {
+				want = 400
+			}
+			if code := call(t, "PUT", field, a, `{"settings":`+settings+`}`, nil); code != want {
+				t.Fatalf("%s at %d UTF-16 units: got %d, want %d", test.setting, test.limit+extra, code, want)
+			}
 		}
 	}
 	const metadata = `{"settings":{"dropdownItems":[{"_id":"mapped","name":"Mapped","openProjectHref":"/api/v3/users/9","openProjectLabel":"Imported","openProjectWeight":"1.25","openProjectUnweighted":false}]}}`
