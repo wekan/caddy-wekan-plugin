@@ -270,3 +270,18 @@ func TestTemplateRegexOpenNestedCapture(t *testing.T) {
 		}
 	}
 }
+
+func TestTemplateRegexNullableNonCapturingRange(t *testing.T) {
+	block := strings.Repeat("a", 600)
+	for _, test := range []struct{ value, pattern, want string }{
+		{block + block, `(?:(?:a{600})?){1,2}`, "X"},
+		{block + block, `(?:(?:a{600})?){1,2}?`, "X" + block},
+		{"!", `\A(?:(?:a{600})?){1,2}\z`, "!"},
+		{"", `\A(?:(?:a{600})?){1,2}\z`, "X"},
+	} {
+		got, ok := templateRegexReplace(test.value, test.pattern, "", "X")
+		if !ok || got != test.want {
+			t.Errorf("%s: success %v, output length %d, want %d", test.pattern, ok, len(got), len(test.want))
+		}
+	}
+}
