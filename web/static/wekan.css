@@ -19,7 +19,7 @@ input[type=text], input[type=password], textarea { font: inherit; padding: 6px 8
 .board-list-item { display: block; min-height: 80px; padding: 12px; border-radius: 4px; background: #2980b9; color: #fff; font-weight: 600; text-decoration: none; }
 .js-add-board form { display: grid; gap: 6px; }
 
-.board-wrapper { display: flex; flex-direction: column; min-height: calc(100vh - 44px); background: #2980b9; }
+.board-wrapper { display: flex; flex-direction: column; min-height: calc(100vh - 44px); background: #216592; }
 .board-header { padding: 8px 12px; color: #fff; }
 .board-header h1 { margin: 0; font-size: 18px; }
 .board-canvas { flex: 1; overflow: auto; padding: 0 8px 8px; }
@@ -83,7 +83,7 @@ body.desktop-mode .card-details.card-details-positioned {
 
 /* The board's sidebar and WeKan's pop-overs. */
 .board-header { display: flex; align-items: center; gap: .5em; }
-.board-header-btn { cursor: pointer; text-decoration: none; padding: 0 .4em; }
+.board-header-btn { color: inherit; cursor: pointer; text-decoration: none; padding: 0 .4em; }
 .board-sidebar { display: none; position: fixed; top: var(--weddy-header-height, 0px); right: 0; bottom: 0; width: 18em; max-width: 100%;
   background: #f7f7f7; box-shadow: -2px 0 6px rgba(0,0,0,.2); padding: 1em; z-index: 20; overflow-y: auto; }
 .board-sidebar.is-open { display: block; }
@@ -1636,4 +1636,14 @@ body.desktop-mode .minicard .badges { clear: both; }
 .list-header-name.wip-group-exceeded {
   background-color: #ffd5d2;
   color: #6a1512;
+}
+
+#header-quick-access .header-home-link,
+#header-quick-access .js-toggle-header-icons-collapsed,
+.swimlane-header .js-open-swimlane-history {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  min-height: 24px;
 }

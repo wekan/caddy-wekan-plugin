@@ -11,7 +11,7 @@ html(lang="{{.L}}", dir="{{if .Lang.RTL}}rtl{{else}}ltr{{end}}", data-browser-la
     script(src="/static/weddy.js")
   body(data-checklist-ding-sound="{{if .User}}{{.User.Profile.ChecklistDingSound}}{{end}}", data-submit-on-enter="{{if .User}}{{if .User.Profile.SubmitOnEnter}}true{{end}}{{end}}", data-keep-add-card-form-open="{{if .User}}{{if .User.Profile.KeepAddCardFormOpen}}true{{end}}{{end}}", class="{{if .User}}{{if .User.Profile.HideFocusOutline}}has-hide-focus-outline{{end}}{{end}}")
     if .User
-      #header.header-bar
+      header#header.header-bar
         a.header-all-boards.js-all-boards(href="/", up-follow) {{t $.L "all-boards"}}
         if not .SiteDate.HideLogo
           img.header-logo(src="{{.SiteDate.HeaderLogoURL}}", alt="WeKan", height="27")
