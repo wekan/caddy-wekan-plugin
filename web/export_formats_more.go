@@ -80,7 +80,7 @@ func nullboardNote(i extItem) string {
 		title = "Untitled"
 	}
 	var blocks []string
-	if d := jsTrimEnd(i.Description); d != "" {
+	if d := jsTrimEnd(outlineCardBody(i)); d != "" {
 		blocks = append(blocks, d)
 	}
 	for _, c := range i.Checklists {
