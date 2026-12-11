@@ -40,6 +40,41 @@ var customFieldImportPatterns = map[string]*regexp.Regexp{
 	"openProjectCommentKey":    regexp.MustCompile(`^custom(Field|Comment)[1-9][0-9]{0,15}$`),
 }
 
+var openProjectOptionPatterns = map[string]*regexp.Regexp{
+	"openProjectParentHref": regexp.MustCompile(`^/api/v3/custom_field_items/[1-9][0-9]{0,15}$`),
+	"openProjectHref":       regexp.MustCompile(`^/api/v3/(users|groups|placeholder_users|versions|custom_options|custom_field_items)/[1-9][0-9]{0,15}$`),
+	"openProjectWeight":     regexp.MustCompile(`^[+-]?[0-9]{1,40}(\.[0-9]{1,40})?([eE][+-]?[0-9]{1,4})?$`),
+}
+
+func validOpenProjectDropdownMetadata(value any) bool {
+	items, _ := value.([]any)
+	for _, raw := range items {
+		option, _ := raw.(map[string]any)
+		for key, pattern := range openProjectOptionPatterns {
+			if value, present := option[key]; present {
+				text, ok := value.(string)
+				if !ok || !pattern.MatchString(text) {
+					return false
+				}
+			}
+		}
+		for _, key := range []string{"openProjectLabel", "openProjectShort"} {
+			if value, present := option[key]; present {
+				text, ok := value.(string)
+				if !ok || strings.ContainsRune(text, 0) || utf16Len(text) > 500 {
+					return false
+				}
+			}
+		}
+		if value, present := option["openProjectUnweighted"]; present {
+			if _, ok := value.(bool); !ok {
+				return false
+			}
+		}
+	}
+	return true
+}
+
 func validCustomFieldImportSettings(settings map[string]any) bool {
 	for _, key := range []string{
 		"jiraDateOnly", "jiraDateTime", "openProjectDateOnly",
@@ -77,7 +112,7 @@ func validCustomFieldImportSettings(settings map[string]any) bool {
 			return false
 		}
 	}
-	return true
+	return validOpenProjectDropdownMetadata(settings["dropdownItems"])
 }
 
 func (s *Server) apiEditCustomField(w http.ResponseWriter, r *http.Request, u *User) {

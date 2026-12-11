@@ -80,6 +80,21 @@ func TestRESTCustomFieldEditAndDropdownItems(t *testing.T) {
 	if flags["jiraDateTime"] != true || flags["openProjectDerivedDate"] != false {
 		t.Fatalf("invalid settings changed stored import flags: %v", flags)
 	}
+	for _, item := range []string{
+		`{"_id":"x","name":"X","openProjectHref":"/api/v3/users/01"}`,
+		`{"_id":"x","name":"X","openProjectParentHref":"/api/v3/users/1"}`,
+		`{"_id":"x","name":"X","openProjectWeight":"1e12345"}`,
+		`{"_id":"x","name":"X","openProjectUnweighted":"false"}`,
+		`{"_id":"x","name":"X","openProjectShort":null}`,
+	} {
+		settings := `{"dropdownItems":[` + item + `]}`
+		if code := call(t, "PUT", field, a, `{"settings":`+settings+`}`, nil); code != 400 {
+			t.Fatalf("invalid option metadata on update %s: %d", item, code)
+		}
+		if code := call(t, "POST", base, a, `{"name":"Rejected metadata","type":"dropdown","settings":`+settings+`}`, nil); code != 400 {
+			t.Fatalf("invalid option metadata on create %s: %d", item, code)
+		}
+	}
 	const metadata = `{"settings":{"dropdownItems":[{"_id":"mapped","name":"Mapped","openProjectHref":"/api/v3/users/9","openProjectLabel":"Imported","openProjectWeight":"1.25","openProjectUnweighted":false}]}}`
 	if code := call(t, "PUT", field, a, metadata, nil); code != 200 {
 		t.Fatalf("replace dropdown metadata: %d", code)
