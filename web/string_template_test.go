@@ -243,3 +243,16 @@ func TestTemplateRegexNestedOptionalCaptureRetention(t *testing.T) {
 		t.Fatalf("nested captures: success %v, output length %d", ok, len(got))
 	}
 }
+
+func TestTemplateRegexNestedCaptureRange(t *testing.T) {
+	block := strings.Repeat("a", 600)
+	for _, test := range []struct{ pattern, want string }{
+		{`((?<prefix>x)?a{600}){1,2}`, "x:" + block + ":$3"},
+		{`((?<prefix>x)?a{600}){1,2}?`, "x:x" + block + ":$3" + block},
+	} {
+		got, ok := templateRegexReplace("x"+block+block, test.pattern, "", "$<prefix>:$1:$3")
+		if !ok || got != test.want {
+			t.Errorf("%s: success %v, output length %d, want %d", test.pattern, ok, len(got), len(test.want))
+		}
+	}
+}

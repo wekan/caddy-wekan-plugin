@@ -197,7 +197,8 @@ func expandTemplateBoundedGroup(pattern string) (string, []string, bool) {
 		return "", nil, false
 	}
 	if parsed.MaxCap() > 1 {
-		if open || minimum != maximum || maximum*parsed.MaxCap() > 64 {
+		if open || maximum*parsed.MaxCap() > 64 ||
+			(minimum != maximum && !templateRegexConsumes(parsed.Sub[0])) {
 			return "", nil, false
 		}
 		iteration := "(" + match[1] + match[2] + ")"
@@ -205,7 +206,7 @@ func expandTemplateBoundedGroup(pattern string) (string, []string, bool) {
 		if err != nil {
 			return "", nil, false
 		}
-		return strings.Repeat(iteration, minimum), compiled.SubexpNames()[1:], true
+		return expandTemplateIterations(iteration, minimum, maximum, match[6]), compiled.SubexpNames()[1:], true
 	}
 	if open {
 		if !templateRegexConsumes(parsed.Sub[0]) {
@@ -242,13 +243,13 @@ func expandTemplateBoundedGroup(pattern string) (string, []string, bool) {
 	} else {
 		prefix.WriteString(strings.Repeat(group, minimum))
 	}
-	for count := minimum; count < maximum; count++ {
-		prefix.WriteString("(?:" + group)
-	}
-	for count := minimum; count < maximum; count++ {
-		prefix.WriteString(")?" + match[6])
-	}
-	return prefix.String(), capture, true
+	return prefix.String() + expandTemplateIterations(group, 0, maximum-minimum, match[6]), capture, true
+}
+
+func expandTemplateIterations(group string, minimum, maximum int, lazy string) string {
+	return strings.Repeat(group, minimum) +
+		strings.Repeat("(?:"+group, maximum-minimum) +
+		strings.Repeat(")?"+lazy, maximum-minimum)
 }
 
 // A consuming group cannot leave an empty capture while testing a later
