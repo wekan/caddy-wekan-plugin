@@ -835,6 +835,7 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     el.dataset.saving = '1';
     callAsync('toggleDesktopDragHandles').then(function (on) {
       desktopDragHandles = on;
+      syncPopupDragHandle(document.querySelector('.js-pop-over'));
       el.setAttribute('aria-checked', String(on));
       reloadBoard(true);
     }, csFail).finally(function () { delete el.dataset.saving; });
@@ -1282,6 +1283,23 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     var t = document.querySelector('template.js-pop-over-template[data-pop="' + name + '"]');
     if (t) openPopOverTemplate(t);
   }
+  function syncPopupDragHandle(pop) {
+    var header = pop && pop.querySelector(':scope > .header');
+    if (!header) return;
+    var enabled = desktopDragHandles === undefined ? document.body.dataset.desktopDragHandles === 'true' : desktopDragHandles;
+    pop.classList.toggle('popup-handle-mode', enabled);
+    var handle = header.querySelector('.js-popup-drag-handle');
+    if (!enabled) {
+      if (handle) handle.remove();
+      return;
+    }
+    if (handle) return;
+    handle = document.createElement('span');
+    handle.className = 'js-popup-drag-handle';
+    handle.setAttribute('aria-hidden', 'true');
+    handle.innerHTML = '<i class="fa fa-arrows"></i>';
+    header.prepend(handle);
+  }
   function openPopOverTemplate(t) {
     var p = document.createElement('div');
     p.className = 'pop-over js-pop-over';
@@ -1290,6 +1308,21 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     // WeKan's pop-over names itself by its template (popup.jade data-popup).
     if (t.dataset.popup) p.setAttribute('data-popup', t.dataset.popup);
     p.appendChild(t.content.cloneNode(true));
+    if (!p.querySelector(':scope > .header')) {
+      var header = document.createElement('div');
+      header.className = 'header';
+      var title = document.createElement('span');
+      title.className = 'header-title';
+      title.textContent = p.getAttribute('aria-label');
+      var close = document.createElement('button');
+      close.type = 'button';
+      close.className = 'close-btn js-close-pop-over';
+      close.setAttribute('aria-label', document.body.dataset.popupCloseLabel);
+      close.textContent = '×';
+      header.append(title, close);
+      p.prepend(header);
+    }
+    syncPopupDragHandle(p);
     document.body.appendChild(p);
     up.hello(p);
   }
@@ -2205,7 +2238,8 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     if (!header || !event.isPrimary || event.button !== 0 ||
         event.target.closest('a, button, input, select, textarea')) return;
     var pop = header.parentElement;
-    if (pop.classList.contains('pop-over--maximized')) return;
+    if (pop.classList.contains('pop-over--maximized') ||
+        (pop.classList.contains('popup-handle-mode') && !event.target.closest('.js-popup-drag-handle'))) return;
     var box = pop.getBoundingClientRect();
     popMove = { pop: pop, pointer: event.pointerId, x: event.clientX - box.left, y: event.clientY - box.top };
     header.setPointerCapture(event.pointerId);

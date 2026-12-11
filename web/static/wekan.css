@@ -1717,3 +1717,13 @@ body.desktop-mode .minicard .badges { clear: both; }
 .swimlane-header-name { white-space: pre-wrap; }
 
 .list-header-name { white-space: pre-wrap; }
+
+.pop-over.popup-handle-mode > .header { cursor: auto; }
+.pop-over > .header .js-popup-drag-handle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  cursor: move;
+  touch-action: none;
+}
