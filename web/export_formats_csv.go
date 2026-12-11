@@ -332,6 +332,9 @@ func formatLinearCsv(d extBoard) string {
 			"Priority": priority, "Estimate": estimate, "Project ID": jsOrString(jsGet(fields, "Project ID")), "Project": jsOrString(jsGet(fields, "Project")), "Cycle Name": jsOrString(jsGet(fields, "Cycle")), "Creator": creator, "Assignee": i.Owner, "Labels": strings.Join(labels, ", "),
 			"Created": isoDate(parseISO(i.CreatedAt)), "Updated": isoDate(parseISO(i.ModifiedAt)), "Started": isoDate(parseISO(i.StartAt)), "Triaged": isoDate(parseISO(jsOrString(jsGet(fields, "Triaged")))), "Completed": completed, "Canceled": canceled,
 			"Due Date": due, "Parent issue": i.ParentCardID, "Initiatives": jsOrString(jsGet(fields, "Initiatives")), "SLA Status": jsOrString(jsGet(fields, "SLA Status"))}
+		if i.Archived {
+			v["Archived"] = i.ArchivedAt
+		}
 		if cycle, ok := cycles[i.SprintID]; ok {
 			v["Cycle Number"], v["Cycle Name"] = cycle.number, cycle.name
 			v["Cycle Start"], v["Cycle End"] = cycle.start, cycle.end

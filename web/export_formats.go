@@ -100,6 +100,7 @@ type extItem struct {
 	BacklogRank   *float64        `json:"-"`
 	Blocked       bool            `json:"-"`
 	BlockedReason string          `json:"-"`
+	ArchivedAt    string          `json:"archivedAt,omitempty"`
 	Archived      bool            `json:"archived,omitempty"`
 	ModifiedAt    string          `json:"modifiedAt,omitempty"`
 	CustomFields  jsObject        `json:"-"`
@@ -221,7 +222,8 @@ func parseISO(s string) time.Time {
 //
 // want is the export's ?fields= selection (exportWanted): a section left out
 // is not read, and gateItem's description, labels and due date are emptied.
-func (s *Server) collectExternal(ctx context.Context, b *Board, u *User, format string, want exportWant) extBoard {
+func (s *Server) collectExternal(ctx context.Context, b *Board, u *User, format string, want exportWant, includeArchived ...bool) extBoard {
+	linearArchive := format == "linear" && len(includeArchived) > 0 && includeArchived[0]
 	var out extBoard
 	out.Board.ID, out.Board.Title, out.Board.Labels = b.ID, b.Title, b.Labels
 	if (format == "pivotal" || format == "linear" || format == "openproject" || format == "gitlab" || format == "taiga" || format == "jira") && want.has("scrum") {
@@ -245,7 +247,7 @@ func (s *Server) collectExternal(ctx context.Context, b *Board, u *User, format 
 	listCategories := map[string]string{}
 	for coll, dst := range map[string]*[]extNamed{"lists": &out.Lists, "swimlanes": &out.Swimlanes} {
 		filter := bson.M{"boardId": b.ID, "archived": false}
-		if (format == "trello" || format == "trellozip") && coll == "lists" {
+		if linearArchive || ((format == "trello" || format == "trellozip") && coll == "lists") {
 			delete(filter, "archived")
 			filter["deletedAt"] = nil
 		}
@@ -283,7 +285,7 @@ func (s *Server) collectExternal(ctx context.Context, b *Board, u *User, format 
 	}
 	var cards []bson.M
 	cardFilter := bson.M{"boardId": b.ID, "archived": false}
-	if format == "trello" || format == "trellozip" {
+	if linearArchive || format == "trello" || format == "trellozip" {
 		delete(cardFilter, "archived")
 		cardFilter["deletedAt"] = nil
 	}
@@ -426,7 +428,7 @@ func (s *Server) collectExternal(ctx context.Context, b *Board, u *User, format 
 	}
 	for _, c := range cards {
 		id := strOf(c["_id"])
-		it := extItem{Archived: c["archived"] == true, ModifiedAt: isoDate(c["modifiedAt"]), CardID: id, ListID: strOf(c["listId"]), Title: strOf(c["title"]), Description: strOf(c["description"]),
+		it := extItem{Archived: c["archived"] == true, ArchivedAt: isoDate(c["archivedAt"]), ModifiedAt: isoDate(c["modifiedAt"]), CardID: id, ListID: strOf(c["listId"]), Title: strOf(c["title"]), Description: strOf(c["description"]),
 			ListTitle: listTitle[strOf(c["listId"])], SwimlaneTitle: laneTitle[strOf(c["swimlaneId"])],
 			DueAt: isoDate(c["dueAt"]), Color: strOf(c["color"]), LabelIDs: []string{}, Labels: []string{},
 			StartAt: isoDate(c["startAt"]), EndAt: isoDate(c["endAt"]), CreatedAt: isoDate(c["createdAt"]),
@@ -553,6 +555,7 @@ func (s *Server) collectExternal(ctx context.Context, b *Board, u *User, format 
 		// dueComplete stays, as WeKan's does - it is read from the card's
 		// due date before gateItem drops that.
 		if !want.has("dates") {
+			it.ArchivedAt = ""
 			it.StartAt, it.EndAt, it.CreatedAt, it.ModifiedAt, it.SpentTime, it.DueAt = "", "", "", "", 0, ""
 			if format == "trello" || format == "trellozip" {
 				it.DueComplete = false
@@ -863,8 +866,8 @@ func formatTodoTxt(d extBoard) string {
 }
 
 // externalExport is a board in one of the formats.
-func (s *Server) externalExport(ctx context.Context, b *Board, u *User, format string, want exportWant) []byte {
-	d := s.collectExternal(ctx, b, u, format, want)
+func (s *Server) externalExport(ctx context.Context, b *Board, u *User, format string, want exportWant, includeArchived ...bool) []byte {
+	d := s.collectExternal(ctx, b, u, format, want, includeArchived...)
 	switch format {
 	case "markdown":
 		return []byte(formatMarkdownKanban(d))
@@ -1006,6 +1009,6 @@ func (s *Server) apiExportFormat(format string) http.HandlerFunc {
 		w.Header().Set("Content-Type", exportContentType(ext))
 		w.Header().Set("Content-Disposition", `attachment; filename="export-board-`+b.ID+`.`+ext[0]+`"`)
 		w.Header().Set("Cache-Control", "no-store")
-		_, _ = w.Write(s.externalExport(r.Context(), b, u, format, exportWanted(r.URL.Query().Get("fields"))))
+		_, _ = w.Write(s.externalExport(r.Context(), b, u, format, exportWanted(r.URL.Query().Get("fields")), r.URL.Query().Get("archived") == "true"))
 	}
 }
