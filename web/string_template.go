@@ -316,10 +316,15 @@ func templateRegexReplace(value, pattern, flags, repl string) (string, bool) {
 	}
 	var capture []string
 	re, err := regexp.Compile(prefix + pattern)
-	if err != nil {
-		if literal, logicalCapture, ok := flattenTemplateExactLiteral(pattern, utf8.RuneCountInString(value)); ok {
-			capture = logicalCapture
-			re, err = regexp.Compile(prefix + literal)
+	// Go accepts a single required iteration of a nullable group, but its
+	// unbounded loop can stop before consuming the remaining blocks.
+	if err != nil || strings.HasSuffix(pattern, "{1,}") || strings.HasSuffix(pattern, "{1,}\\z") ||
+		strings.HasSuffix(pattern, "{1,}$") {
+		if literal, logicalCapture, ok := flattenTemplateExactLiteral(pattern, utf8.RuneCountInString(value)); ok &&
+			(err != nil || len(logicalCapture) != 0) {
+			if fallback, fallbackErr := regexp.Compile(prefix + literal); fallbackErr == nil {
+				re, err, capture = fallback, nil, logicalCapture
+			}
 		}
 	}
 	if err != nil {

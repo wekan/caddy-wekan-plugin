@@ -368,3 +368,12 @@ func TestTemplateRegexOpenOptionalSequenceCapture(t *testing.T) {
 		}
 	}
 }
+
+func TestTemplateRegexOpenOptionalSequenceSingleRequiredCapture(t *testing.T) {
+	first := strings.Repeat("a", 600) + "b"
+	second := strings.Repeat("a", 601) + "b"
+	got, ok := templateRegexReplace(first+second, "((?<inner>a{600,601}b)?){1,}", "", "[$1:$<inner>]")
+	if !ok || got != "[:"+second+"]" {
+		t.Fatalf("single required capture: success %v, output length %d", ok, len(got))
+	}
+}
