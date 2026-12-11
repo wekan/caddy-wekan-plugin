@@ -1,4 +1,7 @@
 {
+  "keyboard-shortcuts": "Atalhos do teclado",
+  "shortcut-edit-due-date": "Editar o prazo final do cartão aberto",
+  "shortcut-show-shortcuts": "Mostrar lista de atalhos",
   "filter-due-any": "Qualquer prazo (incluindo sem prazo)",
   "filter-due-previous-week": "Com prazo na semana anterior",
   "filter-due-next-month": "Com prazo no próximo mês",

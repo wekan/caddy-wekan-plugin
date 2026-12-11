@@ -1,4 +1,7 @@
 {
+  "keyboard-shortcuts": "Гарын товчлолууд",
+  "shortcut-edit-due-date": "Нээлттэй картын дуусах өдрийг засах",
+  "shortcut-show-shortcuts": "Энэ товчлолын жагсаалтыг харуулах",
   "filter-due-any": "Аль ч дуусгах хугацаа (хугацаагүйг мөн оруулна)",
   "filter-due-previous-week": "Өнгөрсөн долоо хоногт дуусгах ёстой",
   "filter-due-next-month": "Ирэх сард дуусгах ёстой",

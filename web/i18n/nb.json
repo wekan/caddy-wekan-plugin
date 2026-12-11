@@ -1,4 +1,7 @@
 {
+  "keyboard-shortcuts": "Hurtigtaster",
+  "shortcut-edit-due-date": "Rediger forfallsdatoen for det åpne kortet",
+  "shortcut-show-shortcuts": "Ta frem denne snarveilisten",
   "filter-due-any": "Alle forfallsdatoer (også ingen)",
   "filter-due-previous-week": "Forfalt forrige uke",
   "filter-due-next-month": "Forfaller neste måned",

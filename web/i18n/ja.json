@@ -1,4 +1,7 @@
 {
+  "keyboard-shortcuts": "キーボード・ショートカット",
+  "shortcut-edit-due-date": "開いているカードの期限を編集",
+  "shortcut-show-shortcuts": "このショートカットリストを表示する",
   "filter-due-any": "すべての期限（期限なしを含む）",
   "filter-due-previous-week": "先週が期限",
   "filter-due-next-month": "来月が期限",

@@ -1,4 +1,7 @@
 {
+  "keyboard-shortcuts": "कुंजीपटल शॉर्टकट",
+  "shortcut-edit-due-date": "खुलल कार्डक नियत तिथि बदलू",
+  "shortcut-show-shortcuts": "ई शॉर्टकट सूची देखाउ",
   "filter-due-any": "कोनो अन्तिम तारीख (बिनु तारीखक सेहो)",
   "filter-due-previous-week": "पछिला सप्ताह पूरा होयबाक छल",
   "filter-due-next-month": "अगिला मास पूरा होयबाक अछि",

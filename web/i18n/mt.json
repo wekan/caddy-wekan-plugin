@@ -1,4 +1,7 @@
 {
+  "keyboard-shortcuts": "Taqsiriet tat-tastiera",
+  "shortcut-edit-due-date": "Editja d-data ta’ skadenza tal-karta miftuħa",
+  "shortcut-show-shortcuts": "Uri din il-lista ta’ shortcuts",
   "filter-due-any": "Kwalunkwe data ta’ skadenza (inkluż mingħajr data)",
   "filter-due-previous-week": "Tiskadi fil-ġimgħa ta’ qabel",
   "filter-due-next-month": "Tiskadi x-xahar id-dieħel",

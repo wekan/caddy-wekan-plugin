@@ -1,4 +1,7 @@
 {
+  "keyboard-shortcuts": "Klavye surunyaw",
+  "shortcut-edit-due-date": "Karti dayɛlɛlen laban don yɛlɛma",
+  "shortcut-show-shortcuts": "Surunsira lisiti in jira",
   "filter-due-any": "Ban don o don (don tɛ minnu la, olu fana b’a la)",
   "filter-due-previous-week": "A ka kan ka ban dɔgɔkun tɛmɛnen na",
   "filter-due-next-month": "A ka kan ka ban kalo nata la",

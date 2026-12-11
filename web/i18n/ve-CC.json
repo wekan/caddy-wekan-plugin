@@ -1,4 +1,7 @@
 {
+  "keyboard-shortcuts": "Scurtatoie de tastiera",
+  "shortcut-edit-due-date": "Modìfega ła data de scadensa de ła scheda verta",
+  "shortcut-show-shortcuts": "Verzi sta lista de scurtatoie",
   "filter-due-any": "Qualsiasi data de scadensa (anca sensa data)",
   "filter-due-previous-week": "In scadensa ła setimana passada",
   "filter-due-next-month": "In scadensa el mese che vien",

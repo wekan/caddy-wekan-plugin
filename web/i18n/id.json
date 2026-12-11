@@ -1,4 +1,7 @@
 {
+  "keyboard-shortcuts": "Pintasan kibor",
+  "shortcut-edit-due-date": "Ubah tanggal jatuh tempo kartu yang terbuka",
+  "shortcut-show-shortcuts": "Tampilkan daftar pintasan ini",
   "filter-due-any": "Tanggal jatuh tempo apa pun (termasuk tanpa tanggal)",
   "filter-due-previous-week": "Jatuh tempo minggu lalu",
   "filter-due-next-month": "Jatuh tempo bulan depan",

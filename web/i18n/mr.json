@@ -1,4 +1,7 @@
 {
+  "keyboard-shortcuts": "कीबोर्ड शॉर्टकट",
+  "shortcut-edit-due-date": "उघडलेल्या कार्डची देय तारीख संपादित करा",
+  "shortcut-show-shortcuts": "ही शॉर्टकट यादी दाखवा",
   "filter-due-any": "कोणताही अंतिम दिनांक (दिनांक नसलेलीही)",
   "filter-due-previous-week": "मागील आठवड्यात अंतिम मुदत असलेली",
   "filter-due-next-month": "पुढील महिन्यात अंतिम मुदत असलेली",

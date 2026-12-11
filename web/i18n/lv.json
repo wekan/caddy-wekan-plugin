@@ -1,4 +1,7 @@
 {
+  "keyboard-shortcuts": "Karstie taustiņi",
+  "shortcut-edit-due-date": "Rediģēt atvērtās kartiņas termiņu",
+  "shortcut-show-shortcuts": "Atvērt saīšņu sarakstu",
   "filter-due-any": "Jebkurš termiņš (arī bez termiņa)",
   "filter-due-previous-week": "Termiņš iepriekšējā nedēļā",
   "filter-due-next-month": "Termiņš nākamajā mēnesī",

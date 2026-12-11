@@ -1,4 +1,7 @@
 {
+  "keyboard-shortcuts": "Scurciatoi dâ tastiera",
+  "shortcut-edit-due-date": "Cancia la data dâ scadenza dâ carta aperta",
+  "shortcut-show-shortcuts": "Apri chista lista di scorciatoie",
   "filter-due-any": "Quarsiasi data dâ scadenza (macari senza data)",
   "filter-due-previous-week": "Scadenza la simana passata",
   "filter-due-next-month": "Scadenza lu misi chi veni",

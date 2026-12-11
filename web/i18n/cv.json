@@ -1,4 +1,7 @@
 {
+  "keyboard-shortcuts": "Клавиатура кӗске ҫулӗсем",
+  "shortcut-edit-due-date": "Уҫӑ карточкӑн вӗҫленӳ кунне улӑштарас",
+  "shortcut-show-shortcuts": "Кӗске ҫулсен ҫак списокне кӑтартас",
   "filter-due-any": "Мӗнле вӗҫлев кунӗ те (кунӗ ҫукки те)",
   "filter-due-previous-week": "Иртнӗ эрнере вӗҫлемелли",
   "filter-due-next-month": "Ҫитес уйӑхра вӗҫлемелли",

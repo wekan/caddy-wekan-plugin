@@ -1,4 +1,7 @@
 {
+  "keyboard-shortcuts": "Atajos de teclado",
+  "shortcut-edit-due-date": "Editar la data de vencimientu de la tarxeta abierta",
+  "shortcut-show-shortcuts": "Amosar esta llista d’atayos",
   "filter-due-any": "Cualquier vencimientu (tamién ensin fecha)",
   "filter-due-previous-week": "Vencimientu na selmana anterior",
   "filter-due-next-month": "Vencimientu'l mes que vien",

@@ -1,4 +1,7 @@
 {
+  "keyboard-shortcuts": "Klawiatura salgylanmalary",
+  "shortcut-edit-due-date": "Açyk kartyň bellenen senesini üýtgediň",
+  "shortcut-show-shortcuts": "Bu gysga ýollaryň sanawyny getiriň",
   "filter-due-any": "Islendik möhlet (möhleti ýoklar hem girýär)",
   "filter-due-previous-week": "Möhleti geçen hepde dolan",
   "filter-due-next-month": "Möhleti indiki aý dolýan",

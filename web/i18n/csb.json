@@ -1,4 +1,7 @@
 {
+  "keyboard-shortcuts": "Skròty klawiaturowé",
+  "shortcut-edit-due-date": "Zmień termin òtemkłi kôrtë",
+  "shortcut-show-shortcuts": "Przypnij do lëstë skròtòw",
   "filter-due-any": "Kòżdi termin (téż bez terminu)",
   "filter-due-previous-week": "Termin w pòprzédnym tidzéniu",
   "filter-due-next-month": "Termin w nôslédnym miesącu",

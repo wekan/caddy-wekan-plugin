@@ -1,4 +1,7 @@
 {
+  "keyboard-shortcuts": "แป้นพิมพ์ลัด",
+  "shortcut-edit-due-date": "แก้ไขวันครบกำหนดของการ์ดที่เปิดอยู่",
+  "shortcut-show-shortcuts": "นำรายการทางลัดนี้ขึ้น",
   "filter-due-any": "วันครบกำหนดใดก็ได้ (รวมที่ไม่มี)",
   "filter-due-previous-week": "ครบกำหนดในสัปดาห์ก่อน",
   "filter-due-next-month": "ครบกำหนดเดือนหน้า",

@@ -1,4 +1,7 @@
 {
+  "keyboard-shortcuts": "Пречице на тастатури",
+  "shortcut-edit-due-date": "Измени крајњи рок отворене картице",
+  "shortcut-show-shortcuts": "Прикажи овај подсетник са пречицама",
   "filter-due-any": "Било који рок (укључујући без рока)",
   "filter-due-previous-week": "Рок у претходној недељи",
   "filter-due-next-month": "Рок следећег месеца",

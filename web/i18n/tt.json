@@ -1,4 +1,7 @@
 {
+  "keyboard-shortcuts": "Клавиатура кыска юллары",
+  "shortcut-edit-due-date": "Ачык карточканың үтәү вакытын үзгәртү",
+  "shortcut-show-shortcuts": "Бу кыска юллар исемлеген ачу",
   "filter-due-any": "Теләсә кайсы соңгы вакыт (билгеләнмәгәннәре дә)",
   "filter-due-previous-week": "Соңгы вакыты узган атнада",
   "filter-due-next-month": "Соңгы вакыты киләсе айда",

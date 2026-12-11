@@ -1,4 +1,7 @@
 {
+  "keyboard-shortcuts": "Klaviatuuri otseteed",
+  "shortcut-edit-due-date": "Muuda avatud kaardi tähtpäeva",
+  "shortcut-show-shortcuts": "Tooge üles see otseteede nimekiri",
   "filter-due-any": "Mis tahes tähtaeg (ka puuduv)",
   "filter-due-previous-week": "Tähtaeg eelmisel nädalal",
   "filter-due-next-month": "Tähtaeg järgmisel kuul",

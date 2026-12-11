@@ -1,4 +1,7 @@
 {
+  "keyboard-shortcuts": "Klaviatura qısa yolları",
+  "shortcut-edit-due-date": "Açıq kartın son tarixini redaktə et",
+  "shortcut-show-shortcuts": "Bu qısayollar siyahısını gətirin",
   "filter-due-any": "İstənilən son tarix (tarixsizlər daxil olmaqla)",
   "filter-due-previous-week": "Son tarixi əvvəlki həftədə olanlar",
   "filter-due-next-month": "Son tarixi gələn ayda olanlar",

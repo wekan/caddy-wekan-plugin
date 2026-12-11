@@ -1,4 +1,7 @@
 {
+  "keyboard-shortcuts": "Кратенки на тастатурата",
+  "shortcut-edit-due-date": "Уреди го рокот на отворената карта",
+  "shortcut-show-shortcuts": "Прикажи го овој список со кратенки",
   "filter-due-any": "Кој било рок (вклучувајќи без рок)",
   "filter-due-previous-week": "Рок во претходната недела",
   "filter-due-next-month": "Рок следниот месец",

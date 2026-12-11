@@ -1,4 +1,7 @@
 {
+  "keyboard-shortcuts": "ⵉⵙⵓⵏⴰⴼ ⵏ ⵜⵏⴰⵙⵜ",
+  "shortcut-edit-due-date": "ⵙⵏⴼⵍ ⴰⵙⴰⴽⵓⴷ ⴰⵎⴳⴳⴰⵔⵓ ⵏ ⵜⴽⴰⵔⴹⴰ ⵉⵔⵥⵎⵏ",
+  "shortcut-show-shortcuts": "ⵙⴽⵏ ⵜⴰⵍⴳⴰⵎⵜ ⴰⴷ ⵏ ⵉⵙⵓⵏⴰⴼ",
   "filter-due-any": "ⵢⴰⵍ ⴰⵙⴰⴽⵓⴷ ⵏ ⵜⴰⴳⴳⴰⵔⴰ (ⵓⵍⴰ ⵡⵉⵏ ⵡⴰⵔ ⴰⵙⴰⴽⵓⴷ)",
   "filter-due-previous-week": "ⴰⴷ ⵉⴽⴼⵓ ⴳ ⵉⵎⴰⵍⴰⵙⵙ ⵉⵣⵔⵉⵏ",
   "filter-due-next-month": "ⴰⴷ ⵉⴽⴼⵓ ⴳ ⵡⴰⵢⵢⵓⵔ ⴷ ⵉⵜⵜⴻⴷⴷⵓⵏ",

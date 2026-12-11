@@ -1,4 +1,7 @@
 {
+  "keyboard-shortcuts": "Klavabüds",
+  "shortcut-edit-due-date": "Votükön däti finama kada maifik",
+  "shortcut-show-shortcuts": "Jonön lisedi at klavabüdas",
   "filter-due-any": "Dät alik fina (ko nen dät)",
   "filter-due-previous-week": "Finükön pö vig pasetik",
   "filter-due-next-month": "Finükön pö mul fütürik",

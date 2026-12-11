@@ -1,4 +1,7 @@
 {
+  "keyboard-shortcuts": "Comenzi rapide de la tastatură",
+  "shortcut-edit-due-date": "Editează data scadentă a cardului deschis",
+  "shortcut-show-shortcuts": "Afișează această listă de scurtături",
   "filter-due-any": "Orice termen-limită (inclusiv fără termen)",
   "filter-due-previous-week": "Cu termenul în săptămâna trecută",
   "filter-due-next-month": "Cu termenul luna viitoare",

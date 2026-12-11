@@ -1,4 +1,7 @@
 {
+  "keyboard-shortcuts": "কীব'ৰ্ড চমুপথসমূহ",
+  "shortcut-edit-due-date": "খোলা কাৰ্ডৰ নিৰ্ধাৰিত তাৰিখ সম্পাদনা কৰক",
+  "shortcut-show-shortcuts": "এই চমুপথ তালিকা দেখুৱাওক",
   "filter-due-any": "যিকোনো শেষ তাৰিখ (তাৰিখ নথকাবোৰো অন্তৰ্ভুক্ত)",
   "filter-due-previous-week": "যোৱা সপ্তাহত শেষ তাৰিখ থকা",
   "filter-due-next-month": "অহা মাহত শেষ তাৰিখ থকা",

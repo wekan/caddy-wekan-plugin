@@ -1,4 +1,7 @@
 {
+  "keyboard-shortcuts": "Pintasan papan kekunci",
+  "shortcut-edit-due-date": "Edit tarikh tamat kad yang dibuka",
+  "shortcut-show-shortcuts": "Papar senarai pintasan ini",
   "filter-due-any": "Sebarang tarikh akhir (termasuk tiada)",
   "filter-due-previous-week": "Tarikh akhir pada minggu lepas",
   "filter-due-next-month": "Tarikh akhir pada bulan depan",

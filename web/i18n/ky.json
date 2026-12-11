@@ -1,4 +1,7 @@
 {
+  "keyboard-shortcuts": "Баскычтоп жарлыктары",
+  "shortcut-edit-due-date": "Ачык карточканын бүтүрүү күнүн өзгөртүү",
+  "shortcut-show-shortcuts": "Бул жарлыктар тизмесин көрсөтүү",
   "filter-due-any": "Каалаган мөөнөт (мөөнөтү жокторду кошкондо)",
   "filter-due-previous-week": "Мөөнөтү өткөн жумада бүткөн",
   "filter-due-next-month": "Мөөнөтү кийинки айда бүтөт",

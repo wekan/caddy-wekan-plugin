@@ -3196,6 +3196,18 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
       pop.style.top = Math.max(gap, Math.min(rect.top, innerHeight - height - gap)) + 'px';
     }
   }
+  document.addEventListener('keydown', function (event) {
+    if (event.key !== '?' || event.defaultPrevented || event.isComposing || event.repeat ||
+        event.altKey || event.ctrlKey || event.metaKey) return;
+    if (event.target.isContentEditable || event.target.closest('input, textarea, select, [role="textbox"]')) return;
+    if (!document.querySelector('.board-wrapper[data-keyboard-shortcuts="true"]') ||
+        document.querySelector('.js-pop-over')) return;
+    var help = document.querySelector('.js-shortcuts');
+    if (!help) return;
+    event.preventDefault();
+    help.click();
+  });
+
   var openingDueCard = null;
   up.on('up:link:follow', function (event) {
     var card = event.target.closest('.board-wrapper[data-keyboard-shortcuts="true"] .js-minicard[data-card]');

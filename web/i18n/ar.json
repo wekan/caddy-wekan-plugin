@@ -1,4 +1,7 @@
 {
+  "keyboard-shortcuts": "اختصار لوحة المفاتيح",
+  "shortcut-edit-due-date": "تعديل تاريخ استحقاق البطاقة المفتوحة",
+  "shortcut-show-shortcuts": "عرض قائمة الإختصارات ،تلك",
   "filter-due-any": "أي تاريخ استحقاق (بما في ذلك عدم وجود تاريخ)",
   "filter-due-previous-week": "مستحقة في الأسبوع السابق",
   "filter-due-next-month": "مستحقة في الشهر المقبل",

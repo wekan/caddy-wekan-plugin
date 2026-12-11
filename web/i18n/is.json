@@ -1,4 +1,7 @@
 {
+  "keyboard-shortcuts": "Flýtilyklar",
+  "shortcut-edit-due-date": "Breyta skiladegi opna spjaldsins",
+  "shortcut-show-shortcuts": "Sýna þennan flýtilykla-lista",
   "filter-due-any": "Hvaða skiladagur sem er (einnig enginn)",
   "filter-due-previous-week": "Skil í síðustu viku",
   "filter-due-next-month": "Skil í næsta mánuði",

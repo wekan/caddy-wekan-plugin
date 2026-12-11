@@ -1,4 +1,7 @@
 {
+  "keyboard-shortcuts": "Shkurtoret e tastierës",
+  "shortcut-edit-due-date": "Ndrysho afatin e kartës së hapur",
+  "shortcut-show-shortcuts": "Shfaq këtë listë shkurtoresh",
   "filter-due-any": "Çdo afat (përfshirë kartat pa afat)",
   "filter-due-previous-week": "Afati në javën e kaluar",
   "filter-due-next-month": "Afati muajin e ardhshëm",

@@ -1,4 +1,7 @@
 {
+  "keyboard-shortcuts": "ኣቋራጭ መፋትሕ",
+  "shortcut-edit-due-date": "ናይቲ ዝተኸፍተ ካርድ ዕለት ገደብ ቀይር",
+  "shortcut-show-shortcuts": "እዚ ዝርዝር ኣቋራጮት ኣርኢ",
   "filter-due-any": "ዝኾነ መወዳእታ ዕለት (ዕለት ዘይብሎም እውን)",
   "filter-due-previous-week": "ኣብ ዝሓለፈ ሰሙን ክውድኡ ዝነበሮም",
   "filter-due-next-month": "ኣብ ዝመጽእ ወርሒ ክውድኡ ዘለዎም",

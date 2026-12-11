@@ -1,4 +1,7 @@
 {
+  "keyboard-shortcuts": "Klávesové zkratky",
+  "shortcut-edit-due-date": "Upravit termín dokončení otevřené karty",
+  "shortcut-show-shortcuts": "Otevřít tento seznam odkazů",
   "filter-due-any": "Libovolný termín (včetně žádného)",
   "filter-due-previous-week": "Termín v předchozím týdnu",
   "filter-due-next-month": "Termín v příštím měsíci",

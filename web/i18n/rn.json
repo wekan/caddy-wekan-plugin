@@ -1,4 +1,7 @@
 {
+  "keyboard-shortcuts": "Inzira ngufi za klavye",
+  "shortcut-edit-due-date": "Hindura itariki ntarengwa y’ikarata yuguruye",
+  "shortcut-show-shortcuts": "Erekana uru rutonde rw'inzira ngufi",
   "filter-due-any": "Itariki iyo ari yo yose ntarengwa (harimwo n'adafise itariki)",
   "filter-due-previous-week": "Bitegerezwa kurangira mu ndwi iheze",
   "filter-due-next-month": "Bitegerezwa kurangira mu kwezi kuza",

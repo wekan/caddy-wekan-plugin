@@ -1,4 +1,7 @@
 {
+  "keyboard-shortcuts": "Комбінації клавіш",
+  "shortcut-edit-due-date": "Змінити кінцеву дату відкритої картки",
+  "shortcut-show-shortcuts": "Показати цей список ярликів",
   "filter-due-any": "Будь-який термін (зокрема відсутній)",
   "filter-due-previous-week": "Термін минулого тижня",
   "filter-due-next-month": "Термін наступного місяця",

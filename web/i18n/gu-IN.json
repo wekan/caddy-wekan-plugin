@@ -1,4 +1,7 @@
 {
+  "keyboard-shortcuts": "કીબોર્ડ શોર્ટકટ્સ",
+  "shortcut-edit-due-date": "ખુલ્લા કાર્ડની નિયત તારીખ સંપાદિત કરો",
+  "shortcut-show-shortcuts": "આ શૉર્ટકટ્સ સૂચિ લાવો",
   "filter-due-any": "કોઈપણ નિયત તારીખ (તારીખ વગરના પણ)",
   "filter-due-previous-week": "ગયા અઠવાડિયે પૂર્ણ કરવાના",
   "filter-due-next-month": "આવતા મહિને પૂર્ણ કરવાના",

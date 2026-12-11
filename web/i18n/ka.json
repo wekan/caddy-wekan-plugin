@@ -1,4 +1,7 @@
 {
+  "keyboard-shortcuts": "კლავიატურის კომბინაციები",
+  "shortcut-edit-due-date": "გახსნილი ბარათის ვადის შეცვლა",
+  "shortcut-show-shortcuts": "ამ მალსახმობების სიის გამოტანა",
   "filter-due-any": "ნებისმიერი ვადა (ვადის არმქონეთა ჩათვლით)",
   "filter-due-previous-week": "ვადა გასულ კვირაში",
   "filter-due-next-month": "ვადა მომავალ თვეში",

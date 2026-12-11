@@ -1,4 +1,7 @@
 {
+  "keyboard-shortcuts": "କୀବୋର୍ଡ୍ ସର୍ଟକଟ୍",
+  "shortcut-edit-due-date": "ଖୋଲା କାର୍ଡର ଧାର୍ଯ୍ୟ ତାରିଖ ସଂପାଦନ କରନ୍ତୁ",
+  "shortcut-show-shortcuts": "ଏହି ସର୍ଟକଟ୍ ତାଲିକା ଆଣ",
   "filter-due-any": "ଯେକୌଣସି ଶେଷ ତାରିଖ (ତାରିଖ ନ ଥିବା କାର୍ଡ ସମେତ)",
   "filter-due-previous-week": "ଗତ ସପ୍ତାହରେ ଶେଷ ହେବାର ଥିଲା",
   "filter-due-next-month": "ଆସନ୍ତା ମାସରେ ଶେଷ ହେବାର ଅଛି",

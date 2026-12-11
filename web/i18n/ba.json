@@ -1,4 +1,7 @@
 {
+  "keyboard-shortcuts": "Клавиатура ҡыҫҡартыуҙары",
+  "shortcut-edit-due-date": "Асыҡ карточканың үтәү датаһын үҙгәртергә",
+  "shortcut-show-shortcuts": "Ҡыҫҡа юлдар исемлеген асырға",
   "filter-due-any": "Теләһә ниндәй үтәү ваҡыты (ваҡытһыҙҙарҙы ла индереп)",
   "filter-due-previous-week": "Үтәү ваҡыты үткән аҙнала",
   "filter-due-next-month": "Үтәү ваҡыты киләһе айҙа",

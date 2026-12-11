@@ -1,4 +1,7 @@
 {
+  "keyboard-shortcuts": "Tastaturkürzel",
+  "shortcut-edit-due-date": "Fälligkeitsdatum der geöffneten Karte bearbeiten",
+  "shortcut-show-shortcuts": "Liste der Tastaturkürzel anzeigen",
   "filter-due-any": "Beliebiges Fälligkeitsdatum (auch keines)",
   "filter-due-previous-week": "In der Vorwoche fällig",
   "filter-due-next-month": "Im nächsten Monat fällig",

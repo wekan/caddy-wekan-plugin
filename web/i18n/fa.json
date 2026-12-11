@@ -1,4 +1,7 @@
 {
+  "keyboard-shortcuts": "میانبر کلیدها",
+  "shortcut-edit-due-date": "ویرایش تاریخ پایان کارت بازشده",
+  "shortcut-show-shortcuts": "بالا آوردن میانبر این لیست",
   "filter-due-any": "هر سررسیدی (شامل بدون سررسید)",
   "filter-due-previous-week": "سررسید در هفتهٔ گذشته",
   "filter-due-next-month": "سررسید در ماه آینده",

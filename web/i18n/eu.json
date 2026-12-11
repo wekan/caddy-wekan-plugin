@@ -1,4 +1,7 @@
 {
+  "keyboard-shortcuts": "Teklatu laster-bideak",
+  "shortcut-edit-due-date": "Editatu irekitako txartelaren epemuga",
+  "shortcut-show-shortcuts": "Erakutsi lasterbideen zerrenda hau",
   "filter-due-any": "Edozein epemuga (epemugarik gabeak barne)",
   "filter-due-previous-week": "Aurreko astean epemuga zutenak",
   "filter-due-next-month": "Datorren hilean epemuga dutenak",

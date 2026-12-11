@@ -1,4 +1,7 @@
 {
+  "keyboard-shortcuts": "Drecs de clavièr",
+  "shortcut-edit-due-date": "Modificar la data de fin de la carta dobèrta",
+  "shortcut-show-shortcuts": "Mostrar aquesta lista d’acorchis",
   "filter-due-any": "Quina escasença que siá (quitament sens data)",
   "filter-due-previous-week": "Escasença la setmana precedenta",
   "filter-due-next-month": "Escasença lo mes venent",

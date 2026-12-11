@@ -1,4 +1,7 @@
 {
+  "keyboard-shortcuts": "Skróty klawiaturowe",
+  "shortcut-edit-due-date": "Edytuj termin wykonania otwartej karty",
+  "shortcut-show-shortcuts": "Przypnij do listy skrótów",
   "filter-due-any": "Dowolny termin (również brak)",
   "filter-due-previous-week": "Termin w poprzednim tygodniu",
   "filter-due-next-month": "Termin w przyszłym miesiącu",

@@ -1,4 +1,7 @@
 {
+  "keyboard-shortcuts": "Compendia claviaturae",
+  "shortcut-edit-due-date": "Muta diem debitum chartae apertae",
+  "shortcut-show-shortcuts": "Monstra hunc indicem compendiorum",
   "filter-due-any": "Quilibet dies debitus (etiam nullus)",
   "filter-due-previous-week": "Debitae hebdomade superiore",
   "filter-due-next-month": "Debitae mense proximo",

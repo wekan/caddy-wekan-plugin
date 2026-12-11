@@ -1,4 +1,7 @@
 {
+  "keyboard-shortcuts": "Klaviaturan käskud",
+  "shortcut-edit-due-date": "Vajehta avaidud kartan märaigan päivmär",
+  "shortcut-show-shortcuts": "Ozuta nece klaviaturan käskuiden lugetiž",
   "filter-due-any": "Mitte märaigan päivmär tahes (ka päivmärata)",
   "filter-due-previous-week": "Märaig oli mändud nädälil",
   "filter-due-next-month": "Märaig om tuleval kul",

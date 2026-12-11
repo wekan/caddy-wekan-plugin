@@ -1,4 +1,7 @@
 {
+  "keyboard-shortcuts": "Atajos de teclado",
+  "shortcut-edit-due-date": "Cambiar la calendata de vencimiento d’a tarcheta ubierta",
+  "shortcut-show-shortcuts": "Mostrar ista lista de atajos",
   "filter-due-any": "Cualsiquier vencimiento (tamién sin data)",
   "filter-due-previous-week": "Vencimiento en a semana anterior",
   "filter-due-next-month": "Vencimiento o mes que viene",

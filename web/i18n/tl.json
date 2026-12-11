@@ -1,4 +1,7 @@
 {
+  "keyboard-shortcuts": "Keypisara shortcuts",
+  "shortcut-edit-due-date": "Baguhin ang takdang petsa ng nakabukas na kard",
+  "shortcut-show-shortcuts": "Bring up ito shortcuts listahan",
   "filter-due-any": "Anumang takdang petsa (kabilang ang wala)",
   "filter-due-previous-week": "Nakatakda noong nakaraang linggo",
   "filter-due-next-month": "Nakatakda sa susunod na buwan",

@@ -1,4 +1,7 @@
 {
+  "keyboard-shortcuts": "Genvejstaster",
+  "shortcut-edit-due-date": "Rediger forfaldsdatoen for det åbne kort",
+  "shortcut-show-shortcuts": "Fremvis denne liste med genveje",
   "filter-due-any": "Alle forfaldsdatoer (også ingen)",
   "filter-due-previous-week": "Forfaldt i sidste uge",
   "filter-due-next-month": "Forfalder næste måned",

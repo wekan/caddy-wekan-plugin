@@ -1,4 +1,7 @@
 {
+  "keyboard-shortcuts": "د کيبورډ لنډلارې",
+  "shortcut-edit-due-date": "د پرانیستي کارت وروستۍ نېټه سمول",
+  "shortcut-show-shortcuts": "د لنډلارو دا لړليک راښکاره کړئ",
   "filter-due-any": "د پای هره نېټه (بې نېټې هم)",
   "filter-due-previous-week": "د پای نېټه په تېره اوونۍ کې",
   "filter-due-next-month": "د پای نېټه په راتلونکې مياشت کې",

@@ -1,4 +1,7 @@
 {
+  "keyboard-shortcuts": "ផ្លូវកាត់ក្តារចុច",
+  "shortcut-edit-due-date": "កែសម្រួលកាលបរិច្ឆេទផុតកំណត់នៃកាតដែលកំពុងបើក",
+  "shortcut-show-shortcuts": "បង្ហាញបញ្ជីផ្លូវកាត់នេះ។",
   "filter-due-any": "កាលបរិច្ឆេទកំណត់ណាមួយ (រួមទាំងគ្មាន)",
   "filter-due-previous-week": "ដល់កំណត់នៅសប្តាហ៍មុន",
   "filter-due-next-month": "ដល់កំណត់នៅខែក្រោយ",

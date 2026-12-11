@@ -1,4 +1,7 @@
 {
+  "keyboard-shortcuts": "Сочетания клавиш",
+  "shortcut-edit-due-date": "Изменить срок выполнения открытой карточки",
+  "shortcut-show-shortcuts": "Поднять список ярлыков",
   "filter-due-any": "Любой срок (включая отсутствие срока)",
   "filter-due-previous-week": "Срок на прошлой неделе",
   "filter-due-next-month": "Срок в следующем месяце",

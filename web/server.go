@@ -400,6 +400,11 @@ func (s *Server) routes() {
 	m.HandleFunc("POST /b/{board}/move", s.page(s.moveCards))
 	m.HandleFunc("GET /b/{board}/search/matches", s.publicBoardRead(s.boardSearchMatches))
 	m.HandleFunc("GET /b/{board}/live", s.publicBoardRead(s.live))
+	m.HandleFunc("GET /shortcuts", s.page(func(w http.ResponseWriter, r *http.Request, u *User) {
+		s.render(w, r, "shortcuts", http.StatusOK, map[string]any{
+			"Title": tr(languageOf(r, u).Tag, "keyboard-shortcuts"), "User": u,
+		})
+	}))
 	m.HandleFunc("GET /language", s.page(s.languagePage))
 	s.notificationRoutes(m)
 	s.methodRoutes(m)

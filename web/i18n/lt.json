@@ -1,4 +1,7 @@
 {
+  "keyboard-shortcuts": "Spartieji klavišai",
+  "shortcut-edit-due-date": "Redaguoti atvertos kortelės terminą",
+  "shortcut-show-shortcuts": "Iškvieskite šį sparčiųjų klavišų sąrašą",
   "filter-due-any": "Bet koks terminas (įskaitant korteles be termino)",
   "filter-due-previous-week": "Terminas praėjusią savaitę",
   "filter-due-next-month": "Terminas kitą mėnesį",

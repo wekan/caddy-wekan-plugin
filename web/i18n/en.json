@@ -1,4 +1,7 @@
 {
+  "keyboard-shortcuts": "Keyboard shortcuts",
+  "shortcut-edit-due-date": "Edit the due date of the opened card",
+  "shortcut-show-shortcuts": "Bring up this shortcuts list",
   "filter-due-any": "Any due date (including none)",
   "filter-due-previous-week": "Due in the previous week",
   "filter-due-next-month": "Due next month",

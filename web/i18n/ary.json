@@ -1,4 +1,7 @@
 {
+  "keyboard-shortcuts": "اختصار لوحة المفاتيح",
+  "shortcut-edit-due-date": "بدّل تاريخ الاستحقاق ديال البطاقة المحلولة",
+  "shortcut-show-shortcuts": "عرض قائمة الإختصارات ،تلك",
   "filter-due-any": "أي تاريخ نهائي (حتى اللي ما عندهاش تاريخ)",
   "filter-due-previous-week": "خاصها تسالي فالسيمانة اللي فاتت",
   "filter-due-next-month": "خاصها تسالي فالشهر الجاي",

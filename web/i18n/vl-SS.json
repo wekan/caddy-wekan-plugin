@@ -1,4 +1,7 @@
 {
+  "keyboard-shortcuts": "Toetsenbord snelkoppelingen",
+  "shortcut-edit-due-date": "Bewerk de vervaldatum van de geopende kaart",
+  "shortcut-show-shortcuts": "Haal lijst met snelkoppelingen tevoorschijn",
   "filter-due-any": "Elke vervaldatum (ook geen)",
   "filter-due-previous-week": "Vervallen in de vorige week",
   "filter-due-next-month": "Vervalt volgende maand",

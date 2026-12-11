@@ -1,4 +1,7 @@
 {
+  "keyboard-shortcuts": "Tastaturofkierzungen",
+  "shortcut-edit-due-date": "De Verfallsdatum vun der oppener Kaart änneren",
+  "shortcut-show-shortcuts": "Lëscht den Tastaturkürzel uweisen",
   "filter-due-any": "All Fällegkeetsdatum (och ouni Datum)",
   "filter-due-previous-week": "An der viregter Woch fälleg",
   "filter-due-next-month": "Den nächste Mount fälleg",

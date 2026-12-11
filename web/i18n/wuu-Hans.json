@@ -1,4 +1,7 @@
 {
+  "keyboard-shortcuts": "键盘快捷键",
+  "shortcut-edit-due-date": "修改打开个卡片个截止日期",
+  "shortcut-show-shortcuts": "显示搿份快捷键列表",
   "filter-due-any": "随便啥到期日期（呒没日期也算）",
   "filter-due-previous-week": "上个礼拜到期",
   "filter-due-next-month": "下个月到期",

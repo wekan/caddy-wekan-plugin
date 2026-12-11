@@ -1,4 +1,7 @@
 {
+  "keyboard-shortcuts": "Pikanäppäimet",
+  "shortcut-edit-due-date": "Muokkaa avoimen kortin eräpäivää",
+  "shortcut-show-shortcuts": "Tuo esiin tämä pikavalintalista",
   "filter-due-any": "Mikä tahansa eräpäivä (myös puuttuva)",
   "filter-due-previous-week": "Eräpäivä viime viikolla",
   "filter-due-next-month": "Eräpäivä ensi kuussa",

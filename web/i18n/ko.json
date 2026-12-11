@@ -1,4 +1,7 @@
 {
+  "keyboard-shortcuts": "키보드 단축키",
+  "shortcut-edit-due-date": "열려 있는 카드의 마감일 수정",
+  "shortcut-show-shortcuts": "바로가기 목록을 가져오십시오.",
   "filter-due-any": "모든 마감일 (마감일 없음 포함)",
   "filter-due-previous-week": "지난주 마감",
   "filter-due-next-month": "다음 달 마감",

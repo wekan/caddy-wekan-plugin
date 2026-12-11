@@ -1,4 +1,7 @@
 {
+  "keyboard-shortcuts": "Klavaraj fulmoklavoj",
+  "shortcut-edit-due-date": "Redakti la limdaton de la malfermita karto",
+  "shortcut-show-shortcuts": "Montri ĉi tiun liston de fulmoklavoj",
   "filter-due-any": "Ajna limdato (inkluzive de neniu)",
   "filter-due-previous-week": "Limdato en la antaŭa semajno",
   "filter-due-next-month": "Limdato en la venonta monato",

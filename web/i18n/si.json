@@ -1,4 +1,7 @@
 {
+  "keyboard-shortcuts": "යතුරුපුවරු කෙටිමං",
+  "shortcut-edit-due-date": "විවෘත කර ඇති කාඩ්පතේ නියමිත දිනය සංස්කරණය කරන්න",
+  "shortcut-show-shortcuts": "මෙම කෙටිමං ලැයිස්තුව පෙන්වන්න",
   "filter-due-any": "ඕනෑම නියමිත දිනයක් (දිනයක් නොමැති ඒවාද ඇතුළුව)",
   "filter-due-previous-week": "පසුගිය සතියේ නියමිත වූ",
   "filter-due-next-month": "ලබන මාසයේ නියමිත",

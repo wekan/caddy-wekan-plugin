@@ -1,4 +1,7 @@
 {
+  "keyboard-shortcuts": "किबोर्ड सर्टकटहरू",
+  "shortcut-edit-due-date": "खुला कार्डको अन्तिम मिति सम्पादन गर्नुहोस्",
+  "shortcut-show-shortcuts": "यो सर्टकट सूची देखाउनुहोस्",
   "filter-due-any": "जुनसुकै म्याद (म्याद नभएका पनि)",
   "filter-due-previous-week": "अघिल्लो हप्तामा म्याद भएका",
   "filter-due-next-month": "अर्को महिनामा म्याद भएका",

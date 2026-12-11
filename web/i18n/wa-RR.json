@@ -1,4 +1,7 @@
 {
+  "keyboard-shortcuts": "Mga keyboard shortcut",
+  "shortcut-edit-due-date": "Igliwat an kataposan nga petsa han abrido nga kard",
+  "shortcut-show-shortcuts": "Ipakita ini nga lista han mga shortcut",
   "filter-due-any": "Bisan ano nga deadline (upod an waray)",
   "filter-due-previous-week": "Deadline ha naglabay nga semana",
   "filter-due-next-month": "Deadline ha sunod nga bulan",

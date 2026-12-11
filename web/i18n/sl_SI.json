@@ -1,4 +1,7 @@
 {
+  "keyboard-shortcuts": "Bližnjice",
+  "shortcut-edit-due-date": "Uredi datum zapadlosti odprte kartice",
+  "shortcut-show-shortcuts": "Prikaži seznam bližnjic",
   "filter-due-any": "Kateri koli rok (tudi brez roka)",
   "filter-due-previous-week": "Rok v prejšnjem tednu",
   "filter-due-next-month": "Rok naslednji mesec",

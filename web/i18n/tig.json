@@ -1,4 +1,7 @@
 {
+  "keyboard-shortcuts": "ኣሕጽሮተ መፍትሕ ሰሌዳ",
+  "shortcut-edit-due-date": "አምዐል መዋዕድ ናይ ክፉት ወረቀት ካርድ ቀይር",
+  "shortcut-show-shortcuts": "እዚ ዝርዝር ኣሕጽሮተ መንገዲ ኣርኢ",
   "filter-due-any": "አዪ ተመር ናይ ተማም (ለአልበን እንዴ ምስሉ)",
   "filter-due-previous-week": "እት ለሐልፈ እስቡዕ ልትመም ብቱ",
   "filter-due-next-month": "እት ለመጽእ ወርሕ ልትመም ብቱ",

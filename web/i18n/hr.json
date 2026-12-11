@@ -1,4 +1,7 @@
 {
+  "keyboard-shortcuts": "Tipkovnički prečaci",
+  "shortcut-edit-due-date": "Uredi datum dospijeća otvorene kartice",
+  "shortcut-show-shortcuts": "Prikaži ovaj popis prečaca",
   "filter-due-any": "Bilo koji rok (uključujući bez roka)",
   "filter-due-previous-week": "Rok u prethodnom tjednu",
   "filter-due-next-month": "Rok sljedećeg mjeseca",

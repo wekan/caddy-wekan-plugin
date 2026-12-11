@@ -1,4 +1,7 @@
 {
+  "keyboard-shortcuts": "Atallos de teclado",
+  "shortcut-edit-due-date": "Editar a data límite da tarxeta aberta",
+  "shortcut-show-shortcuts": "Mostrar esta lista de atallos",
   "filter-due-any": "Calquera vencemento (incluído ningún)",
   "filter-due-previous-week": "Con vencemento na semana anterior",
   "filter-due-next-month": "Con vencemento o mes que vén",

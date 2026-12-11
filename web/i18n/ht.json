@@ -1,4 +1,7 @@
 {
+  "keyboard-shortcuts": "Rakousi klavye",
+  "shortcut-edit-due-date": "Modifye dat limit kat ki louvri a",
+  "shortcut-show-shortcuts": "Montre lis rakousi sa a",
   "filter-due-any": "Nenpòt dat limit (menm si pa genyen)",
   "filter-due-previous-week": "Dat limit nan semèn pase a",
   "filter-due-next-month": "Dat limit nan mwa pwochen an",

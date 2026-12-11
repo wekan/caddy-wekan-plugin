@@ -1,4 +1,7 @@
 {
+  "keyboard-shortcuts": "Tastowe skrótšenki",
+  "shortcut-edit-due-date": "Termin spadnjenja wočinjeneje kartki změnić",
+  "shortcut-show-shortcuts": "Tutu lisćinu tastowych skrótšenkow wočinić",
   "filter-due-any": "Kóždy termin dospěća (tež bjez termina)",
   "filter-due-previous-week": "Termin dospěća w zašłym tydźenju",
   "filter-due-next-month": "Termin dospěća w přichodnym měsacu",

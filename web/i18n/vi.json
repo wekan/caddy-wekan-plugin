@@ -1,4 +1,7 @@
 {
+  "keyboard-shortcuts": "Các phím tắt",
+  "shortcut-edit-due-date": "Chỉnh sửa ngày đến hạn của thẻ đang mở",
+  "shortcut-show-shortcuts": "Hiển thị danh sách phím tắt",
   "filter-due-any": "Bất kỳ hạn chót nào (kể cả chưa có)",
   "filter-due-previous-week": "Đến hạn trong tuần trước",
   "filter-due-next-month": "Đến hạn vào tháng sau",

@@ -1,4 +1,7 @@
 {
+  "keyboard-shortcuts": "Skróty klawiaturowe",
+  "shortcut-edit-due-date": "Zmiyn datã wykōnanio ôtwartej karty",
+  "shortcut-show-shortcuts": "Pokŏż tã listã skrōtōw",
   "filter-due-any": "Dowolny termin (tyż bez terminu)",
   "filter-due-previous-week": "Termin we zeszłym tydniu",
   "filter-due-next-month": "Termin we prziszłym miesiōncu",

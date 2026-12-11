@@ -1,4 +1,7 @@
 {
+  "keyboard-shortcuts": "కీబోర్డ్ సత్వరమార్గాలు",
+  "shortcut-edit-due-date": "తెరిచి ఉన్న కార్డు గడువు తేదీని సవరించండి",
+  "shortcut-show-shortcuts": "ఈ సత్వరమార్గాల జాబితాను తీసుకురండి",
   "filter-due-any": "ఏ గడువు తేదీ అయినా (గడువు లేనివాటితో సహా)",
   "filter-due-previous-week": "గత వారంలో గడువు ముగిసినవి",
   "filter-due-next-month": "వచ్చే నెలలో గడువు ముగిసేవి",

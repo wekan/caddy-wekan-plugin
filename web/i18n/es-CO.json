@@ -1,4 +1,7 @@
 {
+  "keyboard-shortcuts": "Atajos de teclado",
+  "shortcut-edit-due-date": "Editar la fecha de vencimiento de la tarjeta abierta",
+  "shortcut-show-shortcuts": "Mostrar esta lista de atajos",
   "filter-due-any": "Cualquier vencimiento (incluidas las tarjetas sin fecha)",
   "filter-due-previous-week": "Con vencimiento la semana anterior",
   "filter-due-next-month": "Con vencimiento el mes próximo",

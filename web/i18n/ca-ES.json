@@ -1,4 +1,7 @@
 {
+  "keyboard-shortcuts": "Dreceres de teclat",
+  "shortcut-edit-due-date": "Edita la data de venciment de la fitxa oberta",
+  "shortcut-show-shortcuts": "Mostra aquesta llista d'accessoris directes",
   "filter-due-any": "Qualsevol venciment (inclòs sense venciment)",
   "filter-due-previous-week": "Venciment la setmana anterior",
   "filter-due-next-month": "Venciment el mes vinent",

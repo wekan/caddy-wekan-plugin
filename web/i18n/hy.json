@@ -1,4 +1,7 @@
 {
+  "keyboard-shortcuts": "Ստեղնաշարի դյուրանցումներ",
+  "shortcut-edit-due-date": "Խմբագրել բաց քարտի վերջնաժամկետը",
+  "shortcut-show-shortcuts": "Բերե՛ք այս դյուրանցումների ցանկը",
   "filter-due-any": "Ցանկացած վերջնաժամկետ (ներառյալ առանց վերջնաժամկետի)",
   "filter-due-previous-week": "Վերջնաժամկետը՝ նախորդ շաբաթ",
   "filter-due-next-month": "Վերջնաժամկետը՝ հաջորդ ամիս",
