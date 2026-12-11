@@ -135,7 +135,7 @@ func trelloImport(raw []byte) (map[string]any, error) {
 				addPerson(id, "", id)
 			}
 		}
-		row["assignees"] = assignees
+		row["members"], row["assignees"] = assignees, assignees
 		custom := []any{}
 		used := map[string]bool{}
 		for _, item := range docsOf(card, "customFieldItems") {
