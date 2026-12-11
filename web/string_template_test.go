@@ -192,3 +192,17 @@ func TestTemplateRegexBoundedVariableWidthCapture(t *testing.T) {
 		}
 	}
 }
+
+func TestTemplateRegexZeroMinimumVariableWidthCapture(t *testing.T) {
+	block := strings.Repeat("a", 600) + "b"
+	for _, test := range []struct{ value, pattern, want string }{
+		{block, "(a{600,601}b){0,2}?", "[:$2]" + block},
+		{"x", "(a{600,601}b){0,2}", "[:$2]x"},
+		{block, "(a{600,601}b){0,2}", "[" + block + ":$2]"},
+	} {
+		got, ok := templateRegexReplace(test.value, test.pattern, "", "[$1:$2]")
+		if !ok || got != test.want {
+			t.Errorf("%s: success %v, output length %d, want %d", test.pattern, ok, len(got), len(test.want))
+		}
+	}
+}

@@ -188,7 +188,7 @@ func expandTemplateBoundedGroup(pattern string) (string, string, bool) {
 		maximum, _ = strconv.Atoi(match[4])
 	}
 	group := "(?:" + match[2] + ")"
-	if minimum < 1 || maximum < minimum || maximum > 1000 || maximum*len(group) > maxTemplateValue {
+	if maximum < 1 || maximum < minimum || maximum > 1000 || maximum*len(group) > maxTemplateValue {
 		return "", "", false
 	}
 	parsed, err := syntax.Parse("("+match[2]+")", syntax.Perl)
@@ -301,12 +301,14 @@ func templateRegexReplace(value, pattern, flags, repl string) (string, bool) {
 	last := 0
 	for _, m := range re.FindAllStringSubmatchIndex(value, -1) {
 		if capture != "" {
+			lastCapture := []int{m[0], m[1], -1, -1}
 			for i := len(m) - 2; i >= 2; i -= 2 {
 				if m[i] >= 0 {
-					m = []int{m[0], m[1], m[i], m[i+1]}
+					lastCapture[2], lastCapture[3] = m[i], m[i+1]
 					break
 				}
 			}
+			m = lastCapture
 		}
 		b.WriteString(value[last:m[0]])
 		expanded, ok := jsReplacement(repl, value, m, names, hasNames, maxTemplateOutput-b.Len())
