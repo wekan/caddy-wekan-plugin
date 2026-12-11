@@ -491,7 +491,7 @@ func (s *Server) parseLaneSource(w http.ResponseWriter, r *http.Request, u *User
 func (s *Server) listOf(w http.ResponseWriter, r *http.Request, b *Board) bson.M {
 	id := r.PathValue("list")
 	var l bson.M
-	if !validID(id) || s.db.Collection("lists").FindOne(r.Context(), bson.M{"_id": eq(id), "boardId": b.ID}).Decode(&l) != nil {
+	if !validID(id) || s.db.Collection("lists").FindOne(r.Context(), bson.M{"_id": eq(id), "boardId": b.ID, "deletedAt": nil}).Decode(&l) != nil {
 		apiError(w, http.StatusNotFound, "List not found")
 		return nil
 	}
@@ -501,6 +501,7 @@ func (s *Server) listOf(w http.ResponseWriter, r *http.Request, b *Board) bson.M
 // laneCards is the open cards of a list (and, when swimlane is set, of a swimlane).
 func (s *Server) laneCards(ctx context.Context, filter bson.M) []bson.M {
 	filter["archived"] = false
+	filter["deletedAt"] = nil
 	cur, err := s.db.Collection("cards").Find(ctx, filter, options.Find().SetSort(bson.D{{Key: "sort", Value: 1}}))
 	cards := []bson.M{}
 	if err == nil {

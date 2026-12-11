@@ -46,22 +46,29 @@ var softRestore = bson.M{"$unset": bson.M{"deletedAt": "", "deletedBy": "", "del
 
 // softRemoveList is WeKan's: the list and its live cards marked deleted as
 // one batch, and the lifecycle row recorded.
-func (s *Server) softRemoveList(ctx context.Context, u *User, list bson.M) string {
+func (s *Server) softRemoveList(ctx context.Context, u *User, list bson.M) (string, bool, error) {
 	at := time.Now().UTC().Truncate(time.Millisecond)
 	batch := randomID()
 	listID, boardID := docString(list, "_id"), docString(list, "boardId")
-	_, _ = s.db.Collection("cards").UpdateMany(ctx, bson.M{"listId": eq(listID), "boardId": eq(boardID), "deletedAt": nil},
-		bson.M{"$set": softDeleteSet(u.ID, batch, at)})
-	res, err := s.db.Collection("lists").UpdateOne(ctx, bson.M{"_id": eq(listID), "boardId": eq(boardID), "deletedAt": nil},
-		bson.M{"$set": softDeleteSet(u.ID, batch, at)})
-	if err == nil && res.ModifiedCount > 0 {
-		s.activity(ctx, u.ID, "removeList", bson.M{"boardId": boardID, "listId": listID, "title": list["title"]}) // document, not a filter
+	scope := bson.M{"_id": eq(listID), "boardId": eq(boardID), "deletedAt": nil}
+	res, err := s.db.Collection("lists").UpdateOne(ctx, scope, bson.M{"$set": softDeleteSet(u.ID, batch, at)})
+	if err != nil {
+		return "", false, err
 	}
+	if res.ModifiedCount == 0 {
+		return "", false, nil
+	}
+	if _, err := s.db.Collection("cards").UpdateMany(ctx,
+		bson.M{"listId": eq(listID), "boardId": eq(boardID), "deletedAt": nil},
+		bson.M{"$set": softDeleteSet(u.ID, batch, at)}); err != nil {
+		return batch, true, err
+	}
+	s.activity(ctx, u.ID, "removeList", bson.M{"boardId": boardID, "listId": listID, "title": list["title"]})
 	s.recordHistory(ctx, historyChange{BoardID: boardID, SwimlaneID: list["swimlaneId"], ListID: listID, EntityType: "list", EntityID: listID,
 		Group: "lifecycle", ChangeType: "removed", PreviousContent: map[string]any{"deleted": false, "deleteBatchId": batch},
 		NewContent: map[string]any{"deleted": true, "deletedAt": at, "deleteBatchId": batch}, UserID: u.ID, BatchID: batch})
 	s.hub.publish(boardID, "board-changed")
-	return batch
+	return batch, true, nil
 }
 
 // historyBoardWrite is requireBoardWrite: a board whose role table lets the
@@ -90,7 +97,17 @@ func (s *Server) methodListSoftRemove(r *http.Request, u *User, args []json.RawM
 	if list["deletedAt"] != nil {
 		return map[string]any{"deleted": true, "batchId": list["deleteBatchId"]}, nil
 	}
-	return map[string]any{"deleted": true, "batchId": s.softRemoveList(ctx, u, list)}, nil
+	batch, removed, err := s.softRemoveList(ctx, u, list)
+	if err != nil {
+		return nil, err
+	}
+	if !removed {
+		if err := s.db.Collection("lists").FindOne(ctx, bson.M{"_id": eq(listID), "boardId": docString(list, "boardId")}).Decode(&list); err != nil {
+			return nil, err
+		}
+		return map[string]any{"deleted": list["deletedAt"] != nil, "batchId": list["deleteBatchId"]}, nil
+	}
+	return map[string]any{"deleted": true, "batchId": batch}, nil
 }
 
 // requireHistoryIntegrity is WeKan's: the row's own hash, its predecessor

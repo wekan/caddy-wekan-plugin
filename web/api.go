@@ -408,7 +408,7 @@ func (s *Server) apiSwimlanes(w http.ResponseWriter, r *http.Request, u *User) {
 
 func (s *Server) apiLists(w http.ResponseWriter, r *http.Request, u *User) {
 	if b := s.apiBoardFor(w, r, u, false); b != nil {
-		s.idTitles(w, r, "lists", bson.M{"boardId": b.ID, "archived": false})
+		s.idTitles(w, r, "lists", bson.M{"boardId": b.ID, "archived": false, "deletedAt": nil})
 	}
 }
 
@@ -444,7 +444,7 @@ func (s *Server) apiCards(w http.ResponseWriter, r *http.Request, u *User) {
 		apiError(w, http.StatusNotFound, "no such list")
 		return
 	}
-	cur, err := s.db.Collection("cards").Find(r.Context(), bson.M{"boardId": b.ID, "listId": eq(list), "archived": false},
+	cur, err := s.db.Collection("cards").Find(r.Context(), bson.M{"boardId": b.ID, "listId": eq(list), "archived": false, "deletedAt": nil},
 		options.Find().SetSort(bson.D{{Key: "sort", Value: 1}}))
 	if err != nil {
 		apiError(w, http.StatusInternalServerError, err.Error())
@@ -474,7 +474,7 @@ func (s *Server) apiCardsCount(w http.ResponseWriter, r *http.Request, u *User) 
 	if b == nil {
 		return
 	}
-	filter, key := bson.M{"boardId": b.ID, "archived": false}, "board_cards_count"
+	filter, key := bson.M{"boardId": b.ID, "archived": false, "deletedAt": nil}, "board_cards_count"
 	if list := r.PathValue("list"); list != "" {
 		if !validID(list) {
 			apiError(w, http.StatusNotFound, "no such list")
@@ -571,7 +571,7 @@ func (s *Server) cardOf(w http.ResponseWriter, r *http.Request, b *Board) *Card 
 		return nil
 	}
 	var c Card
-	err := s.db.Collection("cards").FindOne(r.Context(), bson.M{"_id": eq(card), "boardId": b.ID, "listId": eq(list)}).Decode(&c)
+	err := s.db.Collection("cards").FindOne(r.Context(), bson.M{"_id": eq(card), "boardId": b.ID, "listId": eq(list), "deletedAt": nil}).Decode(&c)
 	if err != nil {
 		if errors.Is(err, mongo.ErrNoDocuments) {
 			apiError(w, http.StatusNotFound, "no such card")

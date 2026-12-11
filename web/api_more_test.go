@@ -50,8 +50,16 @@ func TestRESTAPIMore(t *testing.T) {
 		if code := call(t, "PUT", board+"/"+coll+"/"+id.ID, tok, `{"title":"  "}`, nil); code != 400 {
 			t.Fatalf("negative: an empty title for %s: %d", coll, code)
 		}
-		if code := call(t, "DELETE", board+"/"+coll+"/"+id.ID, tok, "", nil); code != 200 || find(coll, id.ID) != nil {
+		if code := call(t, "DELETE", board+"/"+coll+"/"+id.ID, tok, "", nil); code != 200 {
 			t.Fatalf("DELETE %s: %d", coll, code)
+		}
+		deleted := find(coll, id.ID)
+		if coll == "lists" {
+			if deleted["deletedAt"] == nil || deleted["deleteBatchId"] == nil {
+				t.Fatal("the deleted list must retain its recovery markers")
+			}
+		} else if deleted != nil {
+			t.Fatal("the deleted swimlane must be removed")
 		}
 		if code := call(t, "GET", board+"/"+coll+"/"+id.ID, tok, "", nil); code != 404 {
 			t.Fatalf("the deleted %s is gone: %d", coll, code)

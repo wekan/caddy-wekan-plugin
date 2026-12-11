@@ -2,6 +2,7 @@ package web
 
 import (
 	"encoding/json"
+	"errors"
 	"math"
 	"net/http"
 	"slices"
@@ -9,6 +10,7 @@ import (
 	"time"
 
 	"go.mongodb.org/mongo-driver/v2/bson"
+	"go.mongodb.org/mongo-driver/v2/mongo"
 	"go.mongodb.org/mongo-driver/v2/mongo/options"
 )
 
@@ -84,8 +86,12 @@ func (s *Server) apiAddSwimlane(w http.ResponseWriter, r *http.Request, u *User)
 // oneOf is the document of coll with the path's id on the path's board.
 func (s *Server) oneOf(w http.ResponseWriter, r *http.Request, b *Board, coll string) bson.M {
 	id := r.PathValue("id")
+	scope := bson.M{"_id": eq(id), "boardId": b.ID}
+	if coll == "lists" {
+		scope["deletedAt"] = nil
+	}
 	var doc bson.M
-	if !validID(id) || s.db.Collection(coll).FindOne(r.Context(), bson.M{"_id": eq(id), "boardId": b.ID}).Decode(&doc) != nil {
+	if !validID(id) || s.db.Collection(coll).FindOne(r.Context(), scope).Decode(&doc) != nil {
 		apiError(w, http.StatusNotFound, "not found")
 		return nil
 	}
@@ -203,29 +209,72 @@ func (s *Server) apiDelete(coll string) apiHandler {
 		if b == nil {
 			return
 		}
-		doc := s.oneOf(w, r, b, coll)
-		if doc == nil {
+		id := r.PathValue("id")
+		ctx := r.Context()
+		message := "Swimlane not found"
+		if coll == "lists" {
+			message = "List not found"
+		}
+		notFound := func() {
+			writeJSON(w, http.StatusNotFound, map[string]string{"error": message})
+		}
+		if !validID(id) {
+			notFound()
 			return
 		}
-		field := map[string]string{"swimlanes": "swimlaneId", "lists": "listId"}[coll]
-		if _, err := s.db.Collection("cards").DeleteMany(r.Context(), bson.M{"boardId": b.ID, field: doc["_id"]}); err != nil {
-			apiError(w, http.StatusInternalServerError, err.Error())
+		scope := bson.M{"_id": eq(id), "boardId": b.ID}
+		var doc bson.M
+		err := s.db.Collection(coll).FindOne(ctx, scope).Decode(&doc)
+		if errors.Is(err, mongo.ErrNoDocuments) {
+			notFound()
 			return
 		}
-		res, err := s.db.Collection(coll).DeleteOne(r.Context(), bson.M{"_id": doc["_id"], "boardId": b.ID})
 		if err != nil {
 			apiError(w, http.StatusInternalServerError, err.Error())
 			return
 		}
-		if res.DeletedCount > 0 {
-			kind := "removeList"
-			if coll == "swimlanes" {
-				kind = "removeSwimlane"
+		if coll == "lists" {
+			if doc["deletedAt"] != nil {
+				notFound()
+				return
 			}
-			s.activity(r.Context(), u.ID, kind, bson.M{"boardId": b.ID, field: doc["_id"], "title": doc["title"]})
+			if s.refuseInList(ctx, b, id, u, "write", "rest:list-delete") {
+				apiError(w, http.StatusForbidden, "Forbidden")
+				return
+			}
+			_, removed, err := s.softRemoveList(ctx, u, doc)
+			if err != nil {
+				apiError(w, http.StatusInternalServerError, err.Error())
+				return
+			}
+			if !removed {
+				notFound()
+				return
+			}
+		} else {
+			for _, list := range s.swimlaneLists(ctx, b, id) {
+				if s.refuseInList(ctx, b, docString(list, "_id"), u, "write", "rest:swimlane-delete") {
+					apiError(w, http.StatusForbidden, "Forbidden")
+					return
+				}
+			}
+			res, err := s.db.Collection(coll).DeleteOne(ctx, scope)
+			if err != nil {
+				apiError(w, http.StatusInternalServerError, err.Error())
+				return
+			}
+			if res.DeletedCount == 0 {
+				notFound()
+				return
+			}
+			if _, err := s.db.Collection("cards").DeleteMany(ctx, bson.M{"boardId": b.ID, "swimlaneId": eq(id)}); err != nil {
+				apiError(w, http.StatusInternalServerError, err.Error())
+				return
+			}
+			s.activity(ctx, u.ID, "removeSwimlane", bson.M{"boardId": b.ID, "swimlaneId": id, "title": doc["title"]})
+			s.hub.publishFrom(b.ID, "board-changed", r.Header.Get("X-Weddy-Page"))
 		}
-		s.hub.publishFrom(b.ID, "board-changed", r.Header.Get("X-Weddy-Page"))
-		writeJSON(w, http.StatusOK, map[string]any{"_id": doc["_id"]})
+		writeJSON(w, http.StatusOK, map[string]string{"_id": id})
 	}
 }
 
