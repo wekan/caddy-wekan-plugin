@@ -183,6 +183,8 @@ func TestExcelExportThumbnailAttachments(t *testing.T) {
 	if err := os.MkdirAll(w.s.attachmentsDir(), 0o755); err != nil {
 		t.Fatal(err)
 	}
+	cursor := bitmapIcon(32, nil, []byte{0, 0, 255, 128, 255, 0, 0, 0}, nil)
+	cursor[2] = 2
 	for i, fixture := range []struct {
 		name, mediaType, scope string
 		data                   []byte
@@ -196,6 +198,7 @@ func TestExcelExportThumbnailAttachments(t *testing.T) {
 		{"sample.PCX", "application/octet-stream", board.ID, pcxFixture(2, 1, 1, 1, 0, 2, 0x40, 0)},
 		{"sample.QOI", "application/octet-stream", board.ID, qoiFixture(1, 0xff, 100, 200, 40, 128)},
 		{"sample.PPM", "application/octet-stream", board.ID, []byte("P6\n2 1\n255\n\xff\x00\x00\x00\x00\xff")},
+		{"sample.CUR", "application/octet-stream", board.ID, cursor},
 		{"broken.ras", "image/x-sun-raster", board.ID, sunRasterFixture(1, 1, 8, 2, nil, []byte{128, 2, 1})},
 		{"broken.pam", "application/octet-stream", board.ID, []byte("P7\nWIDTH 2\n")},
 		{"foreign.pam", "image/x-portable-arbitrarymap", "foreign", []byte(pamSample)},
@@ -246,8 +249,8 @@ func TestExcelExportThumbnailAttachments(t *testing.T) {
 			}
 			formats[format]++
 		}
-		if len(formats) != 2 || formats["png"] != 4 || formats["jpeg"] != 5 {
-			t.Fatalf("%s: want 4 PNG and 5 JPEG previews, got %v", path, formats)
+		if len(formats) != 2 || formats["png"] != 5 || formats["jpeg"] != 5 {
+			t.Fatalf("%s: want 5 PNG and 5 JPEG previews, got %v", path, formats)
 		}
 	}
 }
