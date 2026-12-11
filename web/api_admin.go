@@ -1,21 +1,76 @@
 package web
 
 import (
+	"errors"
 	"net/http"
 	"slices"
 	"strconv"
 	"time"
 
 	"go.mongodb.org/mongo-driver/v2/bson"
+	"go.mongodb.org/mongo-driver/v2/mongo"
 	"go.mongodb.org/mongo-driver/v2/mongo/options"
 )
 
 // Admin Panel -> Problems over REST, as Node.js WeKan (server/models/eventLog.js):
 // for a site admin only, read-only apart from acknowledging a stream.
 func (s *Server) apiAdminRoutes(m *http.ServeMux) {
+	for kind, label := range map[string]string{"org": "Organization", "team": "Team"} {
+		m.HandleFunc("PUT /api/admin/"+kind+"s/{id}/features", s.api(s.apiGroupFeatures(kind, label)))
+	}
 	m.HandleFunc("GET /api/admin/problems", s.api(s.apiProblems))
 	m.HandleFunc("GET /api/admin/problems/{stream}", s.api(s.apiProblemStream))
 	m.HandleFunc("POST /api/admin/problems/{stream}/acknowledge", s.api(s.apiAcknowledge))
+}
+
+// apiGroupFeatures updates the supported flags and returns the saved record.
+func (s *Server) apiGroupFeatures(kind, label string) func(http.ResponseWriter, *http.Request, *User) {
+	return func(w http.ResponseWriter, r *http.Request, u *User) {
+		if !siteAdmin(w, u) {
+			return
+		}
+		id := r.PathValue("id")
+		if !validID(id) {
+			writeJSON(w, http.StatusNotFound, map[string]string{"error": label + " not found"})
+			return
+		}
+		var body map[string]any
+		if r.ContentLength != 0 && decodeJSON(r, &body) != nil {
+			apiError(w, http.StatusBadRequest, "Invalid feature update")
+			return
+		}
+		set := bson.M{}
+		for _, field := range groupFeatures[kind] {
+			if value, present := body[field]; present {
+				flag, ok := value.(bool)
+				if !ok {
+					apiError(w, http.StatusBadRequest, "Invalid feature value")
+					return
+				}
+				set[field] = flag
+			}
+		}
+
+		collection := s.db.Collection(kind)
+		filter := bson.M{"_id": eq(id)}
+		var result *mongo.SingleResult
+		if len(set) == 0 {
+			result = collection.FindOne(r.Context(), filter)
+		} else {
+			result = collection.FindOneAndUpdate(r.Context(), filter, bson.M{"$set": set},
+				options.FindOneAndUpdate().SetReturnDocument(options.After))
+		}
+		var record bson.M
+		if err := result.Decode(&record); err != nil {
+			if errors.Is(err, mongo.ErrNoDocuments) {
+				writeJSON(w, http.StatusNotFound, map[string]string{"error": label + " not found"})
+			} else {
+				apiError(w, http.StatusInternalServerError, "Could not update group features")
+			}
+			return
+		}
+		writeJSON(w, http.StatusOK, record)
+	}
 }
 
 // eventStreams is WeKan's EVENT_STREAMS.
