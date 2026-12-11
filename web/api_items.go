@@ -8,6 +8,7 @@ import (
 	"time"
 
 	"go.mongodb.org/mongo-driver/v2/bson"
+	"go.mongodb.org/mongo-driver/v2/mongo"
 	"go.mongodb.org/mongo-driver/v2/mongo/options"
 )
 
@@ -445,7 +446,7 @@ func (s *Server) apiSetCardField(w http.ResponseWriter, r *http.Request, u *User
 	card, list, field := r.PathValue("card"), r.PathValue("list"), r.PathValue("field")
 	var raw bson.M
 	if !validID(card) || !validID(list) || s.db.Collection("cards").FindOne(r.Context(),
-		bson.M{"_id": eq(card), "listId": eq(list), "boardId": b.ID, "archived": false}).Decode(&raw) != nil {
+		bson.M{"_id": eq(card), "listId": eq(list), "boardId": b.ID, "archived": false, "deletedAt": nil}).Decode(&raw) != nil {
 		apiError(w, http.StatusNotFound, "Card not found")
 		return
 	}
@@ -473,25 +474,44 @@ func (s *Server) apiSetCardField(w http.ResponseWriter, r *http.Request, u *User
 		apiError(w, http.StatusBadRequest, "a custom field's value is text, a number, true or false, or a list of them")
 		return
 	}
-	changed := false
+	attached, changed := false, false
 	fields := bson.A{}
 	arr, _ := raw["customFields"].(bson.A)
 	for _, e := range arr {
 		d, _ := e.(bson.D)
 		m := docMap(d)
 		if m["_id"] == field {
+			attached = true
 			changed = !sameFieldValue(m["value"], value)
 			m = map[string]any{"_id": m["_id"], "value": value}
 		}
 		fields = append(fields, m)
 	}
-	result, err := s.cardsUpdateOne(r.Context(), u.ID, bson.M{"_id": raw["_id"], "boardId": b.ID, "listId": eq(list), "archived": false}, bson.M{"$set": bson.M{"customFields": fields}})
+	if !attached {
+		apiError(w, http.StatusConflict, "Custom field is not attached to this card")
+		return
+	}
+	scope := bson.M{"_id": raw["_id"], "boardId": b.ID, "listId": eq(list), "archived": false, "deletedAt": nil}
+	filter := bson.M{}
+	for key, val := range scope {
+		filter[key] = val
+	}
+	filter["customFields"] = arr
+	result, err := s.cardsUpdateOne(r.Context(), u.ID, filter, bson.M{"$set": bson.M{"customFields": fields}})
 	if err != nil {
 		apiError(w, http.StatusInternalServerError, err.Error())
 		return
 	}
 	if result.MatchedCount == 0 {
-		apiError(w, http.StatusNotFound, "Card not found")
+		if err := s.db.Collection("cards").FindOne(r.Context(), scope).Err(); err != nil {
+			if errors.Is(err, mongo.ErrNoDocuments) {
+				apiError(w, http.StatusNotFound, "Card not found")
+			} else {
+				apiError(w, http.StatusInternalServerError, err.Error())
+			}
+			return
+		}
+		apiError(w, http.StatusConflict, "Card custom fields changed")
 		return
 	}
 	if changed && result.ModifiedCount > 0 {

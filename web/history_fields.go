@@ -425,6 +425,15 @@ func historySelector(filter bson.M) (bson.M, error) {
 		}
 		out["dateLastActivity"] = bson.M{"$lt": cutoff}
 	}
+	// The REST custom-field editor compares the array read from the database
+	// before replacing it. The explicit equality keeps its documents literal.
+	if value, exists := filter["customFields"]; exists {
+		fields, ok := value.(bson.A)
+		if !ok {
+			return nil, fmt.Errorf("unsupported history custom fields comparison")
+		}
+		out["customFields"] = bson.M{"$eq": fields}
+	}
 	// Build the selector from fixed keys. A caller supplies only the operands.
 	for _, key := range [...]string{
 		"_id", "boardId", "listId", "swimlaneId", "cardId", "checklistId", "deletedAt", "archived",
