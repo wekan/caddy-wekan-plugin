@@ -339,7 +339,7 @@ func TestRESTCustomFieldEditAndDropdownItems(t *testing.T) {
 		t.Fatal(err)
 	}
 	stale := bson.A{bson.M{"_id": "mapped", "name": "Stale rename"}}
-	if saved, err := w.s.saveDropdownRename(ctx, f.ID, b.ID, previous, stale); err != nil || saved {
+	if saved, err := w.s.saveDropdownOptions(ctx, f.ID, b.ID, previous, stale); err != nil || saved {
 		t.Fatalf("stale rename saved=%v, err=%v", saved, err)
 	}
 	items = docMap(get()["settings"].(bson.D))["dropdownItems"].(bson.A)

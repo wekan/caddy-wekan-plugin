@@ -3,6 +3,7 @@ package web
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"mime"
 	"net/http"
 	"regexp"
@@ -10,6 +11,7 @@ import (
 	"strings"
 
 	"go.mongodb.org/mongo-driver/v2/bson"
+	"go.mongodb.org/mongo-driver/v2/mongo"
 )
 
 // Editing a custom field and its dropdown items, as Node.js WeKan
@@ -258,52 +260,82 @@ func (s *Server) apiAddDropdownItems(w http.ResponseWriter, r *http.Request, u *
 }
 
 func (s *Server) apiEditDropdownItem(w http.ResponseWriter, r *http.Request, u *User) {
+	s.apiMutateDropdownItem(w, r, u, false)
+}
+
+func (s *Server) apiMutateDropdownItem(w http.ResponseWriter, r *http.Request, u *User, remove bool) {
 	b := s.apiBoardFor(w, r, u, true)
 	if b == nil {
 		return
 	}
-	f := s.fieldOf(w, r, b)
-	if f == nil {
+	notFound := func() {
+		writeJSON(w, http.StatusNotFound, map[string]string{"error": "Dropdown item not found"})
+	}
+	fieldID := r.PathValue("field")
+	var field bson.M
+	if !validID(fieldID) {
+		notFound()
 		return
 	}
-	var req map[string]any
-	if err := decodeJSON(r, &req); err != nil {
-		apiError(w, http.StatusBadRequest, err.Error())
+	ctx := r.Context()
+	err := s.db.Collection("customFields").FindOne(ctx, bson.M{"_id": eq(fieldID), "boardIds": b.ID}).Decode(&field)
+	if errors.Is(err, mongo.ErrNoDocuments) {
+		notFound()
+		return
+	}
+	if err != nil {
+		apiError(w, http.StatusInternalServerError, err.Error())
 		return
 	}
 	item := r.PathValue("item")
-	if v, ok := req["name"]; ok && validID(item) {
-		name, ok := dropdownName(v)
-		if !ok {
+	settings, _ := field["settings"].(bson.D)
+	previous, _ := docMap(settings)["dropdownItems"].(bson.A)
+	index := slices.IndexFunc(previous, func(value any) bool {
+		option, _ := value.(bson.D)
+		return docMap(option)["_id"] == item
+	})
+	if index < 0 {
+		notFound()
+		return
+	}
+	if (field["adminOnly"] == true || field["readOnly"] == true) && !u.IsAdmin && !b.AdminOf(u.ID) {
+		apiError(w, http.StatusForbidden, "Dropdown mutation forbidden")
+		return
+	}
+	items := slices.Clone(previous)
+	replyID := item
+	if remove {
+		items = slices.Delete(items, index, index+1)
+		replyID = fieldID
+	} else {
+		var req map[string]any
+		if err := decodeJSON(r, &req); err != nil {
+			apiError(w, http.StatusBadRequest, err.Error())
+			return
+		}
+		value, present := req["name"]
+		if !present {
+			writeJSON(w, http.StatusOK, map[string]string{"_id": item})
+			return
+		}
+		name, ok := dropdownName(value)
+		if !ok || strings.TrimSpace(name) == "" || strings.ContainsRune(name, 0) {
 			apiError(w, http.StatusBadRequest, "a dropdown item's name is text")
 			return
 		}
-		// The list as a whole, not the positional $ operator, which FerretDB has not.
-		settings, _ := f["settings"].(bson.D)
-		previous, _ := docMap(settings)["dropdownItems"].(bson.A)
-		items := append(bson.A(nil), previous...)
-		changed := false
-		for i, e := range items {
-			d, _ := e.(bson.D)
-			if docMap(d)["_id"] != item {
-				continue
-			}
-			items[i], changed = renamedDropdownOption(d, name), true
-		}
-		if changed {
-			saved, err := s.saveDropdownRename(r.Context(), f["_id"], b.ID, previous, items)
-			if err != nil {
-				apiError(w, http.StatusInternalServerError, err.Error())
-				return
-			}
-			if !saved {
-				apiError(w, http.StatusConflict, "Dropdown options changed")
-				return
-			}
-			s.hub.publishFrom(b.ID, "board-changed", r.Header.Get("X-Weddy-Page"))
-		}
+		items[index] = renamedDropdownOption(previous[index].(bson.D), name)
 	}
-	writeJSON(w, http.StatusOK, map[string]any{"_id": item})
+	saved, err := s.saveDropdownOptions(ctx, field["_id"], b.ID, previous, items)
+	if err != nil {
+		apiError(w, http.StatusInternalServerError, err.Error())
+		return
+	}
+	if !saved {
+		apiError(w, http.StatusConflict, "Dropdown options changed")
+		return
+	}
+	s.hub.publishFrom(b.ID, "board-changed", r.Header.Get("X-Weddy-Page"))
+	writeJSON(w, http.StatusOK, map[string]string{"_id": replyID})
 }
 
 func renamedDropdownOption(option bson.D, name string) bson.D {
@@ -317,7 +349,7 @@ func renamedDropdownOption(option bson.D, name string) bson.D {
 	return append(updated, bson.E{Key: "name", Value: name})
 }
 
-func (s *Server) saveDropdownRename(ctx context.Context, fieldID any, boardID string, previous, items bson.A) (bool, error) {
+func (s *Server) saveDropdownOptions(ctx context.Context, fieldID any, boardID string, previous, items bson.A) (bool, error) {
 	filter := bson.M{"_id": fieldID, "boardIds": boardID,
 		"settings.dropdownItems": bson.M{"$eq": previous}}
 	result, err := s.db.Collection("customFields").UpdateOne(ctx, filter,
@@ -329,21 +361,5 @@ func (s *Server) saveDropdownRename(ctx context.Context, fieldID any, boardID st
 }
 
 func (s *Server) apiDeleteDropdownItem(w http.ResponseWriter, r *http.Request, u *User) {
-	b := s.apiBoardFor(w, r, u, true)
-	if b == nil {
-		return
-	}
-	f := s.fieldOf(w, r, b)
-	if f == nil {
-		return
-	}
-	if item := r.PathValue("item"); validID(item) {
-		if _, err := s.db.Collection("customFields").UpdateOne(r.Context(), bson.M{"_id": f["_id"]},
-			bson.M{"$pull": bson.M{"settings.dropdownItems": bson.M{"_id": eq(item)}}}); err != nil {
-			apiError(w, http.StatusInternalServerError, err.Error())
-			return
-		}
-		s.hub.publishFrom(b.ID, "board-changed", r.Header.Get("X-Weddy-Page"))
-	}
-	writeJSON(w, http.StatusOK, map[string]any{"_id": f["_id"]})
+	s.apiMutateDropdownItem(w, r, u, true)
 }
