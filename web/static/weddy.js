@@ -320,7 +320,7 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
   }, true);
 
   function openEditorForm() {
-    return document.querySelector('.board-wrapper .js-card-details .js-inlined-form:not(.is-hidden), .board-wrapper form.js-card-composer');
+    return document.querySelector('.board-wrapper .js-card-details .js-inlined-form:not(.is-hidden), .board-wrapper form.js-card-composer, .board-wrapper .js-add-list-inline-form');
   }
   // A form sent is answered with the whole board: what was waiting is in it.
   up.on('up:form:submit', function () { staleUnderForm = false; });
@@ -443,13 +443,14 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
   // after that list; it adds the lists right after it, in order, through
   // createListAfter.
   function closeAddListInline() {
-    document.querySelectorAll('.js-add-list-inline').forEach(function (n) { n.remove(); });
+    document.querySelectorAll('.js-add-list-inline').forEach(function (n) { n.dataset.closed = 'true'; n.remove(); });
+    if (staleUnderForm && !openEditorForm()) { staleUnderForm = false; setTimeout(reloadBoard, 0); }
   }
   up.on('click', '.js-add-list-here', function (event) {
     event.preventDefault();
     event.stopPropagation();
-    closeAddListInline();
     var list = this.closest('.js-list');
+    closeAddListInline();
     var tpl = document.querySelector('template.js-add-list-inline-template');
     if (!list || !tpl) return;
     var node = tpl.content.firstElementChild.cloneNode(true);
@@ -488,9 +489,29 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
       });
     };
     next().then(function () {
-      closeAddListInline();
-      up.reload('.board-wrapper');
+      staleUnderForm = false;
+      var keepOpen = node.isConnected;
+      if (keepOpen) node.dataset.after = after;
+      up.reload('.board-wrapper').then(function () {
+        if (!keepOpen || node.dataset.closed || document.querySelector('.js-add-list-inline')) return;
+        var list = Array.prototype.find.call(document.querySelectorAll('.js-list[data-list]'), function (candidate) {
+          return candidate.dataset.list === after && candidate.dataset.swimlane === node.dataset.swimlane;
+        });
+        if (!list) return;
+        input.value = '';
+        input.disabled = false;
+        delete form.dataset.busy;
+        list.after(node);
+        input.focus();
+      }, function () {
+        if (!node.isConnected) return;
+        input.value = '';
+        input.disabled = false;
+        delete form.dataset.busy;
+        input.focus();
+      });
     }, function () {
+      node.dataset.after = after;
       // What was not added stays in the composer, as WeKan's.
       input.value = titles.slice(done).join('\n');
       input.disabled = false;
@@ -3414,6 +3435,7 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     if (event.key === 'Escape') {
       // WeKan's EscapeActions: a pop-over first, else an inlined form of the card.
       if (document.querySelector('.js-pop-over')) closePopOvers();
+      else if (document.querySelector('.js-add-list-inline')) closeAddListInline();
       else document.querySelectorAll('.js-card-details .js-checklists-section .js-inlined-form:not(.is-hidden), .js-card-details .card-details-group-description .js-inlined-form:not(.is-hidden), .js-card-details .card-details-item-customfield .js-inlined-form:not(.is-hidden)').forEach(function (f) { closeInlinedForm(f); });
       if (staleUnderForm && !openEditorForm()) { staleUnderForm = false; setTimeout(reloadBoard, 0); }
     }
