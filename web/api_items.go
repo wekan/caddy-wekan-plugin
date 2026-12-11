@@ -411,7 +411,7 @@ func (s *Server) apiArchiveCard(archive bool) apiHandler {
 		scope := bson.M{"_id": eq(card), "listId": eq(list), "boardId": b.ID, "archived": !archive, "deletedAt": nil}
 		if !validID(card) || !validID(list) || s.db.Collection("cards").FindOne(r.Context(),
 			scope).Decode(&c) != nil {
-			apiError(w, http.StatusNotFound, "Card not found")
+			writeJSON(w, http.StatusNotFound, map[string]string{"error": "Card not found"})
 			return
 		}
 		now := time.Now().UTC()
@@ -428,7 +428,7 @@ func (s *Server) apiArchiveCard(archive bool) apiHandler {
 			return
 		}
 		if result.MatchedCount == 0 {
-			apiError(w, http.StatusNotFound, "Card not found")
+			writeJSON(w, http.StatusNotFound, map[string]string{"error": "Card not found"})
 			return
 		}
 		s.activity(r.Context(), u.ID, kind, bson.M{"boardId": b.ID, "cardId": c.ID, "listId": c.ListID, "swimlaneId": c.SwimlaneID})
