@@ -209,7 +209,7 @@ func formatTodoistCsv(d extBoard) string {
 			if title == "" {
 				title = "Untitled"
 			}
-			v := map[string]string{"TYPE": "task", "CONTENT": strings.Join(append([]string{title}, tags...), " "), "DESCRIPTION": i.Description,
+			v := map[string]string{"TYPE": "task", "CONTENT": strings.Join(append([]string{title}, tags...), " "), "DESCRIPTION": outlineCardBody(i),
 				"PRIORITY": priority, "INDENT": "1", "RESPONSIBLE": i.Owner}
 			start, due := todoistDate(i.StartAt), todoistDate(i.DueAt)
 			switch {
