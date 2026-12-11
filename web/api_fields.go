@@ -150,8 +150,10 @@ func (s *Server) apiEditDropdownItem(w http.ResponseWriter, r *http.Request, u *
 		changed := false
 		for i, e := range items {
 			d, _ := e.(bson.D)
-			if docMap(d)["_id"] == item {
-				items[i], changed = bson.M{"_id": item, "name": name}, true // inserted, not a filter
+			option := docMap(d)
+			if option["_id"] == item {
+				option["name"] = name
+				items[i], changed = option, true
 			}
 		}
 		if changed {

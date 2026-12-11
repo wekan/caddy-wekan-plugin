@@ -61,6 +61,26 @@ func TestRESTCustomFieldEditAndDropdownItems(t *testing.T) {
 	if items = docMap(get()["settings"].(bson.D))["dropdownItems"].(bson.A); len(items) != 2 {
 		t.Fatalf("deleted: %v", items)
 	}
+	const metadata = `{"settings":{"dropdownItems":[{"_id":"mapped","name":"Mapped","openProjectHref":"/api/v3/users/9","openProjectLabel":"Imported","openProjectWeight":"1.25","openProjectUnweighted":false}]}}`
+	if code := call(t, "PUT", field, a, metadata, nil); code != 200 {
+		t.Fatalf("replace dropdown metadata: %d", code)
+	}
+	if code := call(t, "PUT", field+"/dropdown-items/mapped", a, `{"name":"Renamed"}`, nil); code != 200 {
+		t.Fatalf("rename mapped option: %d", code)
+	}
+	items = docMap(get()["settings"].(bson.D))["dropdownItems"].(bson.A)
+	if len(items) != 1 {
+		t.Fatalf("expected one replacement option: %v", items)
+	}
+	mapped := docMap(items[0].(bson.D))
+	for key, expected := range map[string]any{
+		"name": "Renamed", "openProjectHref": "/api/v3/users/9",
+		"openProjectLabel": "Imported", "openProjectWeight": "1.25", "openProjectUnweighted": false,
+	} {
+		if mapped[key] != expected {
+			t.Errorf("%s = %v, want %v", key, mapped[key], expected)
+		}
+	}
 	setMember(t, w, b.ID, Member{UserID: bob.ID, IsActive: true, IsCommentOnly: true})
 	if code := call(t, "PUT", field, bt, `{"name":"x"}`, nil); code != 403 {
 		t.Fatalf("negative: a comment-only member: %d", code)
