@@ -258,7 +258,7 @@ func (f advancedFilter) condition(field, op string, value filterToken) (bson.M, 
 	return elem(bson.M{cmp: n}), nil
 }
 
-var cardDateFields = map[string]string{"@createdat": "createdAt", "@receivedat": "receivedAt", "@startat": "startAt",
+var cardDateFields = map[string]string{"@createdat": "createdAt", "@modifiedat": "modifiedAt", "@receivedat": "receivedAt", "@startat": "startAt",
 	"@dueat": "dueAt", "@endat": "endAt", "@listenteredat": "listEnteredAt"}
 
 // cardDateCondition is WeKan's: @dueAt and the card's other dates, "none" for
