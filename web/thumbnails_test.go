@@ -565,6 +565,7 @@ func TestAttachmentThumbnails(t *testing.T) {
 	file("thPPM", "sample.ppm", "image/x-portable-pixmap", []byte("P6\n2 1\n255\n\xff\x00\x00\x00\x00\xff"))
 	file("thFarbfeld", "sample.ff", "image/x-farbfeld", []byte(farbfeldSample))
 	raster := sunRasterFixture(1, 2, 8, 2, []byte{0, 255, 0, 0, 0, 0}, []byte{128, 3, 1})
+	file("thXBM", "sample.XBM", "application/octet-stream", []byte(xbmSample))
 	file("thSunRaster", "sample.sunras", "application/octet-stream", raster)
 	file("thBadSunRaster", "broken.ras", "image/x-sun-raster", raster[:len(raster)-1])
 	file("thFarbfeldSuffix", "sample.ff", "", []byte(farbfeldSample))
@@ -594,7 +595,7 @@ func TestAttachmentThumbnails(t *testing.T) {
 	for id, want := range map[string]struct {
 		typ  string
 		w, h int
-	}{"thSunRaster": {"image/jpeg", 1, 2}, "thAlpha": {"image/png", 512, 256}, "thPhoto": {"image/jpeg", 512, 384}, "thSmall": {"image/jpeg", 100, 100}, "thIcon": {"image/png", 32, 16}, "thQOI": {"image/png", 1, 1}, "thPPM": {"image/jpeg", 2, 1}, "thFarbfeld": {"image/png", 1, 1}, "thFarbfeldSuffix": {"image/png", 1, 1}, "thFarbfeldBinary": {"image/png", 1, 1}, "thWBMP": {"image/jpeg", 2, 1}, "thWBMPSuffix": {"image/jpeg", 2, 1}, "thPAM": {"image/png", 2, 1}, "thPAMSuffix": {"image/png", 2, 1}, "thTarga": {"image/png", 1, 1}, "thTGASuffix": {"image/jpeg", 2, 1}, "thPCX": {"image/jpeg", 2, 1}, "thPCXSuffix": {"image/jpeg", 2, 1}, "thBitmapIcon": {"image/png", 2, 1}} {
+	}{"thXBM": {"image/jpeg", 2, 1}, "thSunRaster": {"image/jpeg", 1, 2}, "thAlpha": {"image/png", 512, 256}, "thPhoto": {"image/jpeg", 512, 384}, "thSmall": {"image/jpeg", 100, 100}, "thIcon": {"image/png", 32, 16}, "thQOI": {"image/png", 1, 1}, "thPPM": {"image/jpeg", 2, 1}, "thFarbfeld": {"image/png", 1, 1}, "thFarbfeldSuffix": {"image/png", 1, 1}, "thFarbfeldBinary": {"image/png", 1, 1}, "thWBMP": {"image/jpeg", 2, 1}, "thWBMPSuffix": {"image/jpeg", 2, 1}, "thPAM": {"image/png", 2, 1}, "thPAMSuffix": {"image/png", 2, 1}, "thTarga": {"image/png", 1, 1}, "thTGASuffix": {"image/jpeg", 2, 1}, "thPCX": {"image/jpeg", 2, 1}, "thPCXSuffix": {"image/jpeg", 2, 1}, "thBitmapIcon": {"image/png", 2, 1}} {
 		res, data := get(cl, id)
 		if res.StatusCode != 200 || res.Header.Get("Content-Type") != want.typ {
 			t.Errorf("%s: %d %s", id, res.StatusCode, res.Header.Get("Content-Type"))

@@ -6,6 +6,8 @@ import (
 	"testing"
 )
 
+const xbmSample = "#define sample_width 2\n#define sample_height 1\nstatic unsigned char sample_bits[] = {0x01};"
+
 func TestXBMThumbnail(t *testing.T) {
 	header := "#define example_width 2\n#define example_height 2\n"
 	for _, source := range []string{
