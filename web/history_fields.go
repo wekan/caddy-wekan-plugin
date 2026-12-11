@@ -367,6 +367,9 @@ func (s *Server) recordFieldChanges(ctx context.Context, userID, entity string, 
 		row := where
 		row.EntityType, row.EntityID, row.Group, row.ChangeType = entity, docString(after, "_id"), c.Group, c.ChangeType
 		row.PreviousContent, row.NewContent, row.UserID, row.BatchID = c.PreviousContent, c.NewContent, userID, batch
+		if ctx.Value(bulkCardFieldsKey{}) != nil {
+			row.Source = "rest"
+		}
 		s.recordHistory(ctx, row)
 	}
 }

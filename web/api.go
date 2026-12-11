@@ -669,6 +669,29 @@ func (s *Server) apiEditCard(w http.ResponseWriter, r *http.Request, u *User) {
 		apiError(w, http.StatusBadRequest, err.Error())
 		return
 	}
+	if bulk, ok := ctx.Value(bulkCardFieldsKey{}).([]bulkCardField); ok && len(bulk) > 0 {
+		merged := []any{}
+		for _, entry := range fieldValues(plain(raw).(map[string]any)) {
+			merged = append(merged, entry)
+		}
+		for _, field := range bulk {
+			index := -1
+			for i, entry := range merged {
+				if docString(entry.(bson.M), "_id") == field.ID {
+					index = i
+					break
+				}
+			}
+			if index < 0 {
+				apiError(w, http.StatusConflict, "Custom field is not attached to this card")
+				return
+			}
+			next := maps.Clone(merged[index].(bson.M))
+			next["value"] = field.Value
+			merged[index] = next
+		}
+		req["customFields"] = merged
+	}
 	if value, present := req["title"]; present {
 		title, ok := value.(string)
 		if !ok || strings.ContainsRune(title, 0) || len(strings.TrimSpace(title)) > 1000 {
@@ -879,6 +902,9 @@ func (s *Server) apiEditCard(w http.ResponseWriter, r *http.Request, u *User) {
 		return
 	}
 	s.recordEntityUpdate(ctx, u.ID, "card", raw, saved, update)
+	if ctx.Value(bulkCardFieldsKey{}) != nil {
+		s.activity(ctx, u.ID, "editCard", bson.M{"boardId": b.ID, "cardId": c.ID, "listId": saved["listId"], "swimlaneId": saved["swimlaneId"]})
+	}
 	for _, kind := range cardDateKinds {
 		if value, changed := set[kind.Field]; changed || unset[kind.Field] != nil {
 			s.cardDateActivity(ctx, u, raw, kind.Field, value)
