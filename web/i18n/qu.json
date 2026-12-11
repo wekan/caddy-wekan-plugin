@@ -2220,5 +2220,10 @@
   "standup-minutes": "Sapa runapaq minutukuna",
   "standup-shuffle": "Chaqruy",
   "standup-total": "Llapan: __time__",
-  "standup-done": "Huñunakuyqa __time__ unarqan."
+  "standup-done": "Huñunakuyqa __time__ unarqan.",
+  "retrospective-board": "Qhipaman qhawariy pirqa",
+  "retrospective-board-title": "__board__ - qhipaman qhawariy __date__",
+  "retro-start": "Ruwayta qallariy",
+  "retro-stop": "Ruwayta saqiy",
+  "retro-continue": "Ruwaspa kachkay"
 }

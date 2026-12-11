@@ -2220,5 +2220,10 @@
   "standup-minutes": "Imizuzu ngamunye",
   "standup-shuffle": "Hlanganisa",
   "standup-total": "Kukonkhe: __time__",
-  "standup-done": "Umhlangano utsatse __time__."
+  "standup-done": "Umhlangano utsatse __time__.",
+  "retrospective-board": "Libhodi lekubuka emuva",
+  "retrospective-board-title": "__board__ - kubuka emuva __date__",
+  "retro-start": "Cala kwenta",
+  "retro-stop": "Yekela kwenta",
+  "retro-continue": "Chubeka wenta"
 }

@@ -2220,5 +2220,10 @@
   "standup-minutes": "Munudau i bob person",
   "standup-shuffle": "Cymysgu",
   "standup-total": "Cyfanswm: __time__",
-  "standup-done": "Parhaodd y cyfarfod sefyll __time__."
+  "standup-done": "Parhaodd y cyfarfod sefyll __time__.",
+  "retrospective-board": "Bwrdd ôl-adolygu",
+  "retrospective-board-title": "__board__ - ôl-adolygiad __date__",
+  "retro-start": "Dechrau gwneud",
+  "retro-stop": "Peidio â gwneud",
+  "retro-continue": "Dal ati i wneud"
 }

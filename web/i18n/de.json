@@ -2225,5 +2225,10 @@
   "standup-minutes": "Minuten pro Person",
   "standup-shuffle": "Mischen",
   "standup-total": "Gesamt: __time__",
-  "standup-done": "Das Standup dauerte __time__."
+  "standup-done": "Das Standup dauerte __time__.",
+  "retrospective-board": "Retrospektiven-Board",
+  "retrospective-board-title": "__board__ - Retrospektive __date__",
+  "retro-start": "Damit anfangen",
+  "retro-stop": "Damit aufhören",
+  "retro-continue": "Weitermachen"
 }

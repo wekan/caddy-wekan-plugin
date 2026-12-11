@@ -2220,5 +2220,10 @@
   "standup-minutes": "प्रति व्यक्ति मिनेट",
   "standup-shuffle": "फिट्नुहोस्",
   "standup-total": "जम्मा: __time__",
-  "standup-done": "स्ट्यान्डअपमा __time__ लाग्यो।"
+  "standup-done": "स्ट्यान्डअपमा __time__ लाग्यो।",
+  "retrospective-board": "पुनरावलोकन बोर्ड",
+  "retrospective-board-title": "__board__ - पुनरावलोकन __date__",
+  "retro-start": "गर्न सुरु गर्नुहोस्",
+  "retro-stop": "गर्न छोड्नुहोस्",
+  "retro-continue": "गरिरहनुहोस्"
 }

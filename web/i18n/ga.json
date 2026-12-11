@@ -2220,5 +2220,10 @@
   "standup-minutes": "Nóiméid an duine",
   "standup-shuffle": "Suaith",
   "standup-total": "Iomlán: __time__",
-  "standup-done": "Mhair an cruinniú laethúil __time__."
+  "standup-done": "Mhair an cruinniú laethúil __time__.",
+  "retrospective-board": "Clár súil siar",
+  "retrospective-board-title": "__board__ - súil siar __date__",
+  "retro-start": "Tosaigh ag déanamh",
+  "retro-stop": "Stop ag déanamh",
+  "retro-continue": "Lean ort ag déanamh"
 }

@@ -2220,5 +2220,10 @@
   "standup-minutes": "Minuty na osoba",
   "standup-shuffle": "Pomiyszej",
   "standup-total": "Społym: __time__",
-  "standup-done": "Standup trwoł __time__."
+  "standup-done": "Standup trwoł __time__.",
+  "retrospective-board": "Tabula retrospektywy",
+  "retrospective-board-title": "__board__ - retrospektywa __date__",
+  "retro-start": "Zacznij robić",
+  "retro-stop": "Przestoń robić",
+  "retro-continue": "Rōb dalij"
 }

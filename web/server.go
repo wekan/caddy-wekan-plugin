@@ -372,6 +372,8 @@ func (s *Server) routes() {
 	s.cardCustomFieldRoutes(m)
 	s.boardAnnouncementRoutes(m)
 	m.HandleFunc("POST /b/{board}/auto-archive", s.page(s.saveAutoArchiveDays))
+	m.HandleFunc("POST /b/{board}/retrospective", s.page(s.createRetrospective))
+	m.HandleFunc("GET /b/{board}/meeting-features", s.page(s.meetingAvailability))
 	m.HandleFunc("POST /b/{board}/cards/{card}/complete", s.page(s.cardCompletePage))
 	m.HandleFunc("POST /b/{board}/title", s.page(s.renameBoardPage))
 	m.HandleFunc("POST /b/{board}/restore", s.page(s.restoreBoardPage))
@@ -1108,12 +1110,8 @@ func (s *Server) boardPage(w http.ResponseWriter, r *http.Request, u *User) {
 	var rawB bson.M
 	_ = s.db.Collection("boards").FindOne(r.Context(), bson.M{"_id": eq(b.ID)}).Decode(&rawB)
 	if !guest {
-		var settings struct {
-			FeatureStates bson.M `bson:"featureStates"`
-		}
-		_ = s.db.Collection("settings").FindOne(r.Context(), bson.M{}).Decode(&settings)
 		scrum := asM(rawB["scrum"])
-		data["StandupOn"] = settings.FeatureStates["standup-timer"] != false && scrum["standupTimer"] != false
+		data["MeetingMenu"] = true
 		minutes := scrum["standupMinutes"]
 		if minutes == nil {
 			minutes = 2

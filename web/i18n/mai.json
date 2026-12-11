@@ -2220,5 +2220,10 @@
   "standup-minutes": "प्रति व्यक्ति मिनट",
   "standup-shuffle": "फेंटू",
   "standup-total": "कुल: __time__",
-  "standup-done": "स्टैंडअप बैसक __time__ लेलक।"
+  "standup-done": "स्टैंडअप बैसक __time__ लेलक।",
+  "retrospective-board": "पुनरावलोकन पट्ट",
+  "retrospective-board-title": "__board__ - पुनरावलोकन __date__",
+  "retro-start": "करब शुरू करू",
+  "retro-stop": "करब बंद करू",
+  "retro-continue": "करैत रहू"
 }

@@ -2220,5 +2220,10 @@
   "standup-minutes": "Minute pe perzona",
   "standup-shuffle": "Ammisca",
   "standup-total": "Tutale: __time__",
-  "standup-done": "'A riunione ha durato __time__."
+  "standup-done": "'A riunione ha durato __time__.",
+  "retrospective-board": "Tavula 'e retrospettiva",
+  "retrospective-board-title": "__board__ - retrospettiva __date__",
+  "retro-start": "Accummencia a fà",
+  "retro-stop": "Fernisce 'e fà",
+  "retro-continue": "Cuntinua a fà"
 }

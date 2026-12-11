@@ -2220,5 +2220,10 @@
   "standup-minutes": "Бер кешегә минуттар",
   "standup-shuffle": "Бутау",
   "standup-total": "Барыһы: __time__",
-  "standup-done": "Йыйылыш __time__ барҙы."
+  "standup-done": "Йыйылыш __time__ барҙы.",
+  "retrospective-board": "Ретроспектива таҡтаһы",
+  "retrospective-board-title": "__board__ - ретроспектива __date__",
+  "retro-start": "Эшләй башларға",
+  "retro-stop": "Эшләүҙе туҡтатырға",
+  "retro-continue": "Эшләүҙе дауам итергә"
 }

@@ -2220,5 +2220,10 @@
   "standup-minutes": "Kişi başına dakika",
   "standup-shuffle": "Karıştır",
   "standup-total": "Toplam: __time__",
-  "standup-done": "Toplantı __time__ sürdü."
+  "standup-done": "Toplantı __time__ sürdü.",
+  "retrospective-board": "Retrospektif panosu",
+  "retrospective-board-title": "__board__ - retrospektif __date__",
+  "retro-start": "Yapmaya başla",
+  "retro-stop": "Yapmayı bırak",
+  "retro-continue": "Yapmaya devam et"
 }

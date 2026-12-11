@@ -2220,5 +2220,10 @@
   "standup-minutes": "Har bir kishiga daqiqa",
   "standup-shuffle": "Aralashtirish",
   "standup-total": "Jami: __time__",
-  "standup-done": "Yigʻilish __time__ davom etdi."
+  "standup-done": "Yigʻilish __time__ davom etdi.",
+  "retrospective-board": "Retrospektiva taxtasi",
+  "retrospective-board-title": "__board__ - retrospektiva __date__",
+  "retro-start": "Qilishni boshlash",
+  "retro-stop": "Qilishni toʻxtatish",
+  "retro-continue": "Qilishda davom etish"
 }

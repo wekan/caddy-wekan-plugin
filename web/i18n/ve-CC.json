@@ -2220,5 +2220,10 @@
   "standup-minutes": "Minuti par persona",
   "standup-shuffle": "Mescola",
   "standup-total": "Totale: __time__",
-  "standup-done": "La riunion la ga durà __time__."
+  "standup-done": "La riunion la ga durà __time__.",
+  "retrospective-board": "Quadro de retrospetiva",
+  "retrospective-board-title": "__board__ - retrospetiva __date__",
+  "retro-start": "Scominsia a far",
+  "retro-stop": "Smeti de far",
+  "retro-continue": "Continua a far"
 }

@@ -2220,5 +2220,10 @@
   "standup-minutes": "Sapa jaqitakix minutonaka",
   "standup-shuffle": "Mayjt'ayaña",
   "standup-total": "Taqpacha: __time__",
-  "standup-done": "Tantachäwix __time__ apasïna."
+  "standup-done": "Tantachäwix __time__ apasïna.",
+  "retrospective-board": "Qhipar uñtawi pirqa",
+  "retrospective-board-title": "__board__ - qhipar uñtawi __date__",
+  "retro-start": "Lurañ qallta",
+  "retro-stop": "Lurañ jaytma",
+  "retro-continue": "Lurañ sarantma"
 }

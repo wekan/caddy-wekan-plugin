@@ -2220,5 +2220,10 @@
   "standup-minutes": "Minit pou chak moun",
   "standup-shuffle": "Melanje",
   "standup-total": "An tou: __time__",
-  "standup-done": "Reyinyon chak jou a te dire __time__."
+  "standup-done": "Reyinyon chak jou a te dire __time__.",
+  "retrospective-board": "Tablo retwospektiv",
+  "retrospective-board-title": "__board__ - retwospektiv __date__",
+  "retro-start": "Kòmanse fè",
+  "retro-stop": "Sispann fè",
+  "retro-continue": "Kontinye fè"
 }

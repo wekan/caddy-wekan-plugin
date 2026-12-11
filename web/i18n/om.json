@@ -2220,5 +2220,10 @@
   "standup-minutes": "Daqiiqaa nama tokkoof",
   "standup-shuffle": "Walmakaa",
   "standup-total": "Waliigala: __time__",
-  "standup-done": "Walgahichi __time__ fudhate."
+  "standup-done": "Walgahichi __time__ fudhate.",
+  "retrospective-board": "Gabatee duubatti ilaalchaa",
+  "retrospective-board-title": "__board__ - duubatti ilaalcha __date__",
+  "retro-start": "Gochuu jalqabi",
+  "retro-stop": "Gochuu dhiisi",
+  "retro-continue": "Gochuu itti fufi"
 }

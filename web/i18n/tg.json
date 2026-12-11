@@ -2220,5 +2220,10 @@
   "standup-minutes": "Дақиқа барои ҳар нафар",
   "standup-shuffle": "Омехта кардан",
   "standup-total": "Ҳамагӣ: __time__",
-  "standup-done": "Вохӯрӣ __time__ давом кард."
+  "standup-done": "Вохӯрӣ __time__ давом кард.",
+  "retrospective-board": "Тахтаи бознигарӣ",
+  "retrospective-board-title": "__board__ - бознигарӣ __date__",
+  "retro-start": "Оғоз кардан",
+  "retro-stop": "Бас кардан",
+  "retro-continue": "Идома додан"
 }

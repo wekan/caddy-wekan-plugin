@@ -2220,5 +2220,10 @@
   "standup-minutes": "מינוטן פּער מענטש",
   "standup-shuffle": "אויסמישן",
   "standup-total": "סך־הכּל: __time__",
-  "standup-done": "די זיצונג האָט געדויערט __time__."
+  "standup-done": "די זיצונג האָט געדויערט __time__.",
+  "retrospective-board": "צוריקבליק־ברעט",
+  "retrospective-board-title": "__board__ - צוריקבליק __date__",
+  "retro-start": "אָנהייבן טאָן",
+  "retro-stop": "אויפֿהערן טאָן",
+  "retro-continue": "ווײַטער טאָן"
 }

@@ -2220,5 +2220,10 @@
   "standup-minutes": "Minutten pro Persoun",
   "standup-shuffle": "Mëschen",
   "standup-total": "Insgesamt: __time__",
-  "standup-done": "De Standup huet __time__ gedauert."
+  "standup-done": "De Standup huet __time__ gedauert.",
+  "retrospective-board": "Retrospektiv-Tafel",
+  "retrospective-board-title": "__board__ - Retrospektiv __date__",
+  "retro-start": "Ufänken ze maachen",
+  "retro-stop": "Ophale mat",
+  "retro-continue": "Weider maachen"
 }

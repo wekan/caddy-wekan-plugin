@@ -2220,5 +2220,10 @@
   "standup-minutes": "Mionaidean gach neach",
   "standup-shuffle": "Measgaich",
   "standup-total": "Iomlan: __time__",
-  "standup-done": "Mhair a' choinneamh làitheil __time__."
+  "standup-done": "Mhair a' choinneamh làitheil __time__.",
+  "retrospective-board": "Bòrd sùil air ais",
+  "retrospective-board-title": "__board__ - sùil air ais __date__",
+  "retro-start": "Tòisich air a dhèanamh",
+  "retro-stop": "Sguir dheth",
+  "retro-continue": "Cùm a' dol leis"
 }

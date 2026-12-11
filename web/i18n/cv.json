@@ -2220,5 +2220,10 @@
   "standup-minutes": "Пӗр ҫынна минут",
   "standup-shuffle": "Хутӑштар",
   "standup-total": "Пурӗ: __time__",
-  "standup-done": "Пуху __time__ пычӗ."
+  "standup-done": "Пуху __time__ пычӗ.",
+  "retrospective-board": "Ретроспектива хӑми",
+  "retrospective-board-title": "__board__ - ретроспектива __date__",
+  "retro-start": "Тума пуҫла",
+  "retro-stop": "Тума пӑрах",
+  "retro-continue": "Тума малалла тӑс"
 }

@@ -2220,5 +2220,10 @@
   "standup-minutes": "Minit long wanpela wanpela man",
   "standup-shuffle": "Miksim",
   "standup-total": "Olgeta: __time__",
-  "standup-done": "Miting i kisim __time__."
+  "standup-done": "Miting i kisim __time__.",
+  "retrospective-board": "Bot bilong lukluk bek",
+  "retrospective-board-title": "__board__ - lukluk bek __date__",
+  "retro-start": "Kirap mekim",
+  "retro-stop": "Lusim mekim",
+  "retro-continue": "Wok yet long mekim"
 }

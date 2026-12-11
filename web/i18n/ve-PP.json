@@ -2220,5 +2220,10 @@
   "standup-minutes": "Minutad mehele",
   "standup-shuffle": "Segoitada",
   "standup-total": "Kaik: __time__",
-  "standup-done": "Kogoneminpird kesti __time__."
+  "standup-done": "Kogoneminpird kesti __time__.",
+  "retrospective-board": "Retrospektivan laud",
+  "retrospective-board-title": "__board__ - retrospektiv __date__",
+  "retro-start": "Zavodi tehta",
+  "retro-stop": "Lopi tehta",
+  "retro-continue": "Jatka tehta"
 }

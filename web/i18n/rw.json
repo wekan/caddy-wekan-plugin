@@ -2220,5 +2220,10 @@
   "standup-minutes": "Iminota kuri buri muntu",
   "standup-shuffle": "Vanga",
   "standup-total": "Igiteranyo: __time__",
-  "standup-done": "Inama yamaze __time__."
+  "standup-done": "Inama yamaze __time__.",
+  "retrospective-board": "Ikibaho cy'isubiramo",
+  "retrospective-board-title": "__board__ - isubiramo __date__",
+  "retro-start": "Tangira gukora",
+  "retro-stop": "Reka gukora",
+  "retro-continue": "Komeza gukora"
 }

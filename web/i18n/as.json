@@ -2220,5 +2220,10 @@
   "standup-minutes": "প্ৰতিজনৰ বাবে মিনিট",
   "standup-shuffle": "সানমিহলি কৰক",
   "standup-total": "মুঠ: __time__",
-  "standup-done": "থিয় বৈঠকত __time__ লাগিল।"
+  "standup-done": "থিয় বৈঠকত __time__ লাগিল।",
+  "retrospective-board": "পৰ্যালোচনা ফলক",
+  "retrospective-board-title": "__board__ - পৰ্যালোচনা __date__",
+  "retro-start": "কৰিবলৈ আৰম্ভ কৰক",
+  "retro-stop": "কৰা বন্ধ কৰক",
+  "retro-continue": "কৰি থাকক"
 }

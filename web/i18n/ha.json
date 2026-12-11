@@ -2220,5 +2220,10 @@
   "standup-minutes": "Mintuna ga kowane mutum",
   "standup-shuffle": "Gauraya",
   "standup-total": "Jimilla: __time__",
-  "standup-done": "Taron tsaye ya ɗauki __time__."
+  "standup-done": "Taron tsaye ya ɗauki __time__.",
+  "retrospective-board": "Allon nazari",
+  "retrospective-board-title": "__board__ - nazari __date__",
+  "retro-start": "Fara yi",
+  "retro-stop": "Daina yi",
+  "retro-continue": "Ci gaba da yi"
 }

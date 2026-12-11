@@ -2220,5 +2220,10 @@
   "standup-minutes": "တစ်ဦးချင်း မိနစ်",
   "standup-shuffle": "ရောမွှေရန်",
   "standup-total": "စုစုပေါင်း: __time__",
-  "standup-done": "အစည်းအဝေးသည် __time__ ကြာခဲ့သည်။"
+  "standup-done": "အစည်းအဝေးသည် __time__ ကြာခဲ့သည်။",
+  "retrospective-board": "ပြန်လည်သုံးသပ်ခြင်း ဘုတ်",
+  "retrospective-board-title": "__board__ - ပြန်လည်သုံးသပ်ခြင်း __date__",
+  "retro-start": "စတင်လုပ်ရန်",
+  "retro-stop": "ရပ်တန့်ရန်",
+  "retro-continue": "ဆက်လုပ်ရန်"
 }

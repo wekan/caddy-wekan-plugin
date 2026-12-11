@@ -2220,5 +2220,10 @@
   "standup-minutes": "Mynnidyn son dagh peiagh",
   "standup-shuffle": "Measkee",
   "standup-total": "Ooilley: __time__",
-  "standup-done": "Ghow yn co-chaglym gagh laa __time__."
+  "standup-done": "Ghow yn co-chaglym gagh laa __time__.",
+  "retrospective-board": "Boayrd jeeaghyn er ash",
+  "retrospective-board-title": "__board__ - jeeaghyn er ash __date__",
+  "retro-start": "Toshee jannoo",
+  "retro-stop": "Scuirr jeh jannoo",
+  "retro-continue": "Freill ort jannoo"
 }

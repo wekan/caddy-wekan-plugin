@@ -2220,5 +2220,10 @@
   "standup-minutes": "Meneti mō ia tangata",
   "standup-shuffle": "Kōrapurapu",
   "standup-total": "Tapeke: __time__",
-  "standup-done": "I roa te hui tū __time__."
+  "standup-done": "I roa te hui tū __time__.",
+  "retrospective-board": "Papa whakaaro whakamuri",
+  "retrospective-board-title": "__board__ - whakaaro whakamuri __date__",
+  "retro-start": "Tīmata ki te mahi",
+  "retro-stop": "Kāti te mahi",
+  "retro-continue": "Haere tonu te mahi"
 }

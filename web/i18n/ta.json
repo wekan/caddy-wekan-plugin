@@ -2220,5 +2220,10 @@
   "standup-minutes": "ஒருவருக்கு நிமிடங்கள்",
   "standup-shuffle": "கலக்கு",
   "standup-total": "மொத்தம்: __time__",
-  "standup-done": "கூட்டம் __time__ எடுத்தது."
+  "standup-done": "கூட்டம் __time__ எடுத்தது.",
+  "retrospective-board": "மீளாய்வுப் பலகை",
+  "retrospective-board-title": "__board__ - மீளாய்வு __date__",
+  "retro-start": "செய்யத் தொடங்கு",
+  "retro-stop": "செய்வதை நிறுத்து",
+  "retro-continue": "தொடர்ந்து செய்"
 }

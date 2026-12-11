@@ -2220,5 +2220,10 @@
   "standup-minutes": "דקות לאדם",
   "standup-shuffle": "ערבוב",
   "standup-total": "סה״כ: __time__",
-  "standup-done": "ישיבת העמידה נמשכה __time__."
+  "standup-done": "ישיבת העמידה נמשכה __time__.",
+  "retrospective-board": "לוח רטרוספקטיבה",
+  "retrospective-board-title": "__board__ - רטרוספקטיבה __date__",
+  "retro-start": "להתחיל לעשות",
+  "retro-stop": "להפסיק לעשות",
+  "retro-continue": "להמשיך לעשות"
 }

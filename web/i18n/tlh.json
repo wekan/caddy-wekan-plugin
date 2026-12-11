@@ -2223,5 +2223,10 @@
   "standup-minutes": "nuv wa' tup'mey",
   "standup-shuffle": "DuD",
   "standup-total": "Hoch: __time__",
-  "standup-done": "ghom: __time__ poH."
+  "standup-done": "ghom: __time__ poH.",
+  "retrospective-board": "ret nuD 'echlet",
+  "retrospective-board-title": "__board__ - ret nuD __date__",
+  "retro-start": "ta' yItagh",
+  "retro-stop": "ta' yImev",
+  "retro-continue": "ta' yItaH"
 }

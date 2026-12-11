@@ -2220,5 +2220,10 @@
   "standup-minutes": "Mimunithi nga muthu",
   "standup-shuffle": "Ṱanganya",
   "standup-total": "Zwoṱhe: __time__",
-  "standup-done": "Muṱangano wo dzhia __time__."
+  "standup-done": "Muṱangano wo dzhia __time__.",
+  "retrospective-board": "Bodo ya u sedza murahu",
+  "retrospective-board-title": "__board__ - u sedza murahu __date__",
+  "retro-start": "Thoma u ita",
+  "retro-stop": "Litsha u ita",
+  "retro-continue": "Bvela phanḓa u ita"
 }

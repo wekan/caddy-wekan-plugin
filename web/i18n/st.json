@@ -2220,5 +2220,10 @@
   "standup-minutes": "Metsotso ka motho",
   "standup-shuffle": "Kopanya",
   "standup-total": "Kakaretso: __time__",
-  "standup-done": "Kopano e nkile __time__."
+  "standup-done": "Kopano e nkile __time__.",
+  "retrospective-board": "Boto ya ho hetla morao",
+  "retrospective-board-title": "__board__ - ho hetla morao __date__",
+  "retro-start": "Qala ho etsa",
+  "retro-stop": "Emisa ho etsa",
+  "retro-continue": "Tswela pele ho etsa"
 }

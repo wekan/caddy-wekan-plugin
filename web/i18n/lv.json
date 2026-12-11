@@ -2220,5 +2220,10 @@
   "standup-minutes": "Minūtes katram dalībniekam",
   "standup-shuffle": "Sajaukt",
   "standup-total": "Kopā: __time__",
-  "standup-done": "Sapulce ilga __time__."
+  "standup-done": "Sapulce ilga __time__.",
+  "retrospective-board": "Retrospekcijas dēlis",
+  "retrospective-board-title": "__board__ - retrospekcija __date__",
+  "retro-start": "Sākt darīt",
+  "retro-stop": "Pārstāt darīt",
+  "retro-continue": "Turpināt darīt"
 }

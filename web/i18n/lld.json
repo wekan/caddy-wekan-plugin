@@ -2220,5 +2220,10 @@
   "standup-minutes": "Minuc per persona",
   "standup-shuffle": "Mescedé",
   "standup-total": "Dut adum: __time__",
-  "standup-done": "La scontra é dureda __time__."
+  "standup-done": "La scontra é dureda __time__.",
+  "retrospective-board": "Tofl de retrospectiva",
+  "retrospective-board-title": "__board__ - retrospectiva __date__",
+  "retro-start": "Scomencé a fé",
+  "retro-stop": "Ressé de fé",
+  "retro-continue": "Jì inant a fé"
 }

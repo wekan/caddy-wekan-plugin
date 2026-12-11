@@ -2220,5 +2220,10 @@
   "standup-minutes": "Minûts par persone",
   "standup-shuffle": "Messede",
   "standup-total": "Totâl: __time__",
-  "standup-done": "La riunion di ogni dì e à durât __time__."
+  "standup-done": "La riunion di ogni dì e à durât __time__.",
+  "retrospective-board": "Taule di retrospetive",
+  "retrospective-board-title": "__board__ - retrospetive __date__",
+  "retro-start": "Scomence a fâ",
+  "retro-stop": "Smet di fâ",
+  "retro-continue": "Continue a fâ"
 }

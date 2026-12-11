@@ -2220,5 +2220,10 @@
   "standup-minutes": "Minuti pi pirsuna",
   "standup-shuffle": "Ammisca",
   "standup-total": "Tutali: __time__",
-  "standup-done": "La riunioni durau __time__."
+  "standup-done": "La riunioni durau __time__.",
+  "retrospective-board": "Tavula di ritruspittiva",
+  "retrospective-board-title": "__board__ - ritruspittiva __date__",
+  "retro-start": "Accumincia a fari",
+  "retro-stop": "Finisci di fari",
+  "retro-continue": "Cuntinua a fari"
 }

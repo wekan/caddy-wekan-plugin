@@ -2220,5 +2220,10 @@
   "standup-minutes": "Edakiika buli muntu",
   "standup-shuffle": "Tabula",
   "standup-total": "Awamu: __time__",
-  "standup-done": "Olukung'aana lwatwala __time__."
+  "standup-done": "Olukung'aana lwatwala __time__.",
+  "retrospective-board": "Olubaawo lw'okutunuulira emabega",
+  "retrospective-board-title": "__board__ - okutunuulira emabega __date__",
+  "retro-start": "Tandika okukola",
+  "retro-stop": "Lekera awo okukola",
+  "retro-continue": "Weyongere okukola"
 }

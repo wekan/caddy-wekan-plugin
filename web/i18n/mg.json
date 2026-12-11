@@ -2220,5 +2220,10 @@
   "standup-minutes": "Minitra isaky ny olona",
   "standup-shuffle": "Afangaroy",
   "standup-total": "Totaliny: __time__",
-  "standup-done": "Naharitra __time__ ny fivoriana."
+  "standup-done": "Naharitra __time__ ny fivoriana.",
+  "retrospective-board": "Solaitra fiverenana mijery",
+  "retrospective-board-title": "__board__ - fiverenana mijery __date__",
+  "retro-start": "Atombohy atao",
+  "retro-stop": "Atsaharo atao",
+  "retro-continue": "Tohizo atao"
 }

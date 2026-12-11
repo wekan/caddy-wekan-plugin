@@ -2220,5 +2220,10 @@
   "standup-minutes": "นาทีต่อคน",
   "standup-shuffle": "สุ่มลำดับ",
   "standup-total": "รวม: __time__",
-  "standup-done": "การประชุมใช้เวลา __time__"
+  "standup-done": "การประชุมใช้เวลา __time__",
+  "retrospective-board": "บอร์ดทบทวนบทเรียน",
+  "retrospective-board-title": "__board__ - ทบทวนบทเรียน __date__",
+  "retro-start": "เริ่มทำ",
+  "retro-stop": "หยุดทำ",
+  "retro-continue": "ทำต่อไป"
 }

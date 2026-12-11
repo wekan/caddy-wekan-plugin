@@ -2220,5 +2220,10 @@
   "standup-minutes": "په هر کس دقیقې",
   "standup-shuffle": "ګډوډ کړئ",
   "standup-total": "ټول: __time__",
-  "standup-done": "غونډه __time__ ونیوله."
+  "standup-done": "غونډه __time__ ونیوله.",
+  "retrospective-board": "د بیاکتنې تخته",
+  "retrospective-board-title": "__board__ - بیاکتنه __date__",
+  "retro-start": "کول پیل کړئ",
+  "retro-stop": "کول بند کړئ",
+  "retro-continue": "کول دوام ورکړئ"
 }

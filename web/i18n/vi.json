@@ -2220,5 +2220,10 @@
   "standup-minutes": "Số phút mỗi người",
   "standup-shuffle": "Xáo trộn",
   "standup-total": "Tổng: __time__",
-  "standup-done": "Buổi họp kéo dài __time__."
+  "standup-done": "Buổi họp kéo dài __time__.",
+  "retrospective-board": "Bảng rút kinh nghiệm",
+  "retrospective-board-title": "__board__ - rút kinh nghiệm __date__",
+  "retro-start": "Bắt đầu làm",
+  "retro-stop": "Ngừng làm",
+  "retro-continue": "Tiếp tục làm"
 }

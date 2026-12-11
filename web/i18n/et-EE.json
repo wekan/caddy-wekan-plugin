@@ -2220,5 +2220,10 @@
   "standup-minutes": "Minutit inimese kohta",
   "standup-shuffle": "Sega",
   "standup-total": "Kokku: __time__",
-  "standup-done": "Igapäevane koosolek kestis __time__."
+  "standup-done": "Igapäevane koosolek kestis __time__.",
+  "retrospective-board": "Tagasivaate tahvel",
+  "retrospective-board-title": "__board__ - tagasivaade __date__",
+  "retro-start": "Hakka tegema",
+  "retro-stop": "Lõpeta tegemine",
+  "retro-continue": "Jätka tegemist"
 }

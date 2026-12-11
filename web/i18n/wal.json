@@ -2220,5 +2220,10 @@
   "standup-minutes": "Issi issi asaas daqiiqaa",
   "standup-shuffle": "Walahha",
   "standup-total": "Wurssi: __time__",
-  "standup-done": "Shiiquwaa __time__ ekkiis."
+  "standup-done": "Shiiquwaa __time__ ekkiis.",
+  "retrospective-board": "Guyye xeelliya bookkiya",
+  "retrospective-board-title": "__board__ - guyye xeelluwaa __date__",
+  "retro-start": "Oosuwaa doomma",
+  "retro-stop": "Oosuwaa aggi",
+  "retro-continue": "Oosuwaa minththa"
 }

@@ -2220,5 +2220,10 @@
   "standup-minutes": "Minuti per persona",
   "standup-shuffle": "Mischjà",
   "standup-total": "Totale: __time__",
-  "standup-done": "A riunione hè durata __time__."
+  "standup-done": "A riunione hè durata __time__.",
+  "retrospective-board": "Tavula di retrospettiva",
+  "retrospective-board-title": "__board__ - retrospettiva __date__",
+  "retro-start": "Principià à fà",
+  "retro-stop": "Piantà di fà",
+  "retro-continue": "Cuntinuà à fà"
 }

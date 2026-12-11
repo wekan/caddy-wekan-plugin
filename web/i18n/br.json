@@ -2220,5 +2220,10 @@
   "standup-minutes": "Munutennoù dre zen",
   "standup-shuffle": "Meskañ",
   "standup-total": "Hollad: __time__",
-  "standup-done": "Padet en deus an emvod __time__."
+  "standup-done": "Padet en deus an emvod __time__.",
+  "retrospective-board": "Taolenn sell war-gil",
+  "retrospective-board-title": "__board__ - sell war-gil __date__",
+  "retro-start": "Kregiñ d'ober",
+  "retro-stop": "Paouez d'ober",
+  "retro-continue": "Kenderc'hel d'ober"
 }

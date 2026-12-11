@@ -2220,5 +2220,10 @@
   "standup-minutes": "Minutter pr. person",
   "standup-shuffle": "Bland",
   "standup-total": "I alt: __time__",
-  "standup-done": "Standup-mødet tog __time__."
+  "standup-done": "Standup-mødet tog __time__.",
+  "retrospective-board": "Retrospektivtavle",
+  "retrospective-board-title": "__board__ - retrospektiv __date__",
+  "retro-start": "Begynd at gøre",
+  "retro-stop": "Hold op med at gøre",
+  "retro-continue": "Bliv ved med at gøre"
 }

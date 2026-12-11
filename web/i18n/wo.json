@@ -2220,5 +2220,10 @@
   "standup-minutes": "Simili ci ku nekk",
   "standup-shuffle": "Jaxase",
   "standup-total": "Lépp: __time__",
-  "standup-done": "Ndaje bi yàgg na __time__."
+  "standup-done": "Ndaje bi yàgg na __time__.",
+  "retrospective-board": "Tablo xoolaat",
+  "retrospective-board-title": "__board__ - xoolaat __date__",
+  "retro-start": "Tàmbali def",
+  "retro-stop": "Bàyyi def",
+  "retro-continue": "Wéy ci def"
 }

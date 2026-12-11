@@ -2220,5 +2220,10 @@
   "standup-minutes": "Minute mo le tagata",
   "standup-shuffle": "Fefiloi",
   "standup-total": "Aofaʻi: __time__",
-  "standup-done": "Na umi le fonotaga __time__."
+  "standup-done": "Na umi le fonotaga __time__.",
+  "retrospective-board": "Laupapa o toe mafaufauga",
+  "retrospective-board-title": "__board__ - toe mafaufauga __date__",
+  "retro-start": "Amata ona fai",
+  "retro-stop": "Taofi ona fai",
+  "retro-continue": "Faʻaauau ona fai"
 }

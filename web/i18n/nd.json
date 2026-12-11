@@ -2220,5 +2220,10 @@
   "standup-minutes": "Imizuzu ngomuntu ngamunye",
   "standup-shuffle": "Xuba",
   "standup-total": "Isamba: __time__",
-  "standup-done": "Umhlangano uthathe __time__."
+  "standup-done": "Umhlangano uthathe __time__.",
+  "retrospective-board": "Ibhodi lokukhangela emuva",
+  "retrospective-board-title": "__board__ - ukukhangela emuva __date__",
+  "retro-start": "Qala ukwenza",
+  "retro-stop": "Yekela ukwenza",
+  "retro-continue": "Qhubeka wenza"
 }

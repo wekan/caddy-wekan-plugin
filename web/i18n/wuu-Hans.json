@@ -2220,5 +2220,10 @@
   "standup-minutes": "每人分钟数",
   "standup-shuffle": "打乱",
   "standup-total": "总共：__time__",
-  "standup-done": "站会用脱 __time__。"
+  "standup-done": "站会用脱 __time__。",
+  "retrospective-board": "回顾看板",
+  "retrospective-board-title": "__board__ - 回顾 __date__",
+  "retro-start": "开始做",
+  "retro-stop": "勿要再做",
+  "retro-continue": "继续做"
 }

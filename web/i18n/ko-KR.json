@@ -2220,5 +2220,10 @@
   "standup-minutes": "1인당 분",
   "standup-shuffle": "섞기",
   "standup-total": "합계: __time__",
-  "standup-done": "스탠드업에 __time__ 걸렸습니다."
+  "standup-done": "스탠드업에 __time__ 걸렸습니다.",
+  "retrospective-board": "회고 보드",
+  "retrospective-board-title": "__board__ - 회고 __date__",
+  "retro-start": "시작할 것",
+  "retro-stop": "멈출 것",
+  "retro-continue": "계속할 것"
 }

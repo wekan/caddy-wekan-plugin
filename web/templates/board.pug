@@ -346,7 +346,7 @@
             .materialCheckBox(class="{{if .AnnouncementEnabled}}is-checked{{end}}")
             span {{t $.L "board-announcement-enabled"}}
           button.primary.wide.js-board-announcement-save(type="submit") {{t $.L "save"}}
-  if .StandupOn
+  if .MeetingMenu
     template.js-pop-over-template(data-pop="daily-standup", data-popup="dailyStandupPopup", data-title="{{t $.L `dailyStandupPopup-title`}}")
       .header
         span.header-title {{t $.L "dailyStandupPopup-title"}}
@@ -370,15 +370,19 @@
             button.primary.js-standup-next(type="button") {{t $.L "next"}}
             button.js-standup-reset(type="button") {{t $.L "stop"}}
           p.daily-standup-done(hidden)
-  template.js-pop-over-template(data-pop="board-menu", data-popup="boardInfoOnMyBoardsPopup", data-title="{{t $.L `boardMenuPopup-title`}}")
+  template.js-pop-over-template(data-pop="board-menu", data-meetings="/b/{{.Board.ID}}/meeting-features", data-popup="boardInfoOnMyBoardsPopup", data-title="{{t $.L `boardMenuPopup-title`}}")
     .header
       span.header-title {{t $.L "boardMenuPopup-title"}}
       a.close-btn.js-close-pop-over(href="#", aria-label="{{t $.L `close`}}") ×
     .content
       ul.pop-over-list
-        if .StandupOn
-          li
+        if .MeetingMenu
+          li(data-meeting="standup")
             a.js-open-daily-standup(href="#") {{t $.L "daily-standup"}}
+        if .MeetingMenu
+          li(data-meeting="retrospective")
+            form(method="post", action="/b/{{.Board.ID}}/retrospective")
+              button.js-create-retrospective-board(type="submit") {{t $.L "retrospective-board"}}
         li
           a.js-open-archives(href="#")
             i.fa.fa-archive

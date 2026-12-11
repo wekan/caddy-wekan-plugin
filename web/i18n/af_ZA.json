@@ -2220,5 +2220,10 @@
   "standup-minutes": "Minute per persoon",
   "standup-shuffle": "Skommel",
   "standup-total": "Totaal: __time__",
-  "standup-done": "Die staanvergadering het __time__ geduur."
+  "standup-done": "Die staanvergadering het __time__ geduur.",
+  "retrospective-board": "Terugblikbord",
+  "retrospective-board-title": "__board__ - terugblik __date__",
+  "retro-start": "Begin doen",
+  "retro-stop": "Hou op doen",
+  "retro-continue": "Hou aan doen"
 }

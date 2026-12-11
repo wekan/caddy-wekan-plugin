@@ -2220,5 +2220,10 @@
   "standup-minutes": "每人分鐘數",
   "standup-shuffle": "隨機排序",
   "standup-total": "總計：__time__",
-  "standup-done": "站會用時 __time__。"
+  "standup-done": "站會用時 __time__。",
+  "retrospective-board": "回顧看板",
+  "retrospective-board-title": "__board__ - 回顧 __date__",
+  "retro-start": "開始做",
+  "retro-stop": "停止做",
+  "retro-continue": "繼續做"
 }

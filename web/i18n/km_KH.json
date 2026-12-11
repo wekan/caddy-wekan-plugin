@@ -2220,5 +2220,10 @@
   "standup-minutes": "នាទីក្នុងម្នាក់",
   "standup-shuffle": "ច្របល់លំដាប់",
   "standup-total": "សរុប៖ __time__",
-  "standup-done": "កិច្ចប្រជុំឈរបានចំណាយពេល __time__។"
+  "standup-done": "កិច្ចប្រជុំឈរបានចំណាយពេល __time__។",
+  "retrospective-board": "ក្តារឆ្លុះបញ្ចាំង",
+  "retrospective-board-title": "__board__ - ការឆ្លុះបញ្ចាំង __date__",
+  "retro-start": "ចាប់ផ្តើមធ្វើ",
+  "retro-stop": "ឈប់ធ្វើ",
+  "retro-continue": "បន្តធ្វើ"
 }

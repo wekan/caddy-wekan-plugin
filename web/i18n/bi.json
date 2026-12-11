@@ -2220,5 +2220,10 @@
   "standup-minutes": "Minit long wan wan man",
   "standup-shuffle": "Miksimap",
   "standup-total": "Olgeta: __time__",
-  "standup-done": "Miting i tekem __time__."
+  "standup-done": "Miting i tekem __time__.",
+  "retrospective-board": "Bod blong lukbak",
+  "retrospective-board-title": "__board__ - lukbak __date__",
+  "retro-start": "Statem mekem",
+  "retro-stop": "Stop mekem",
+  "retro-continue": "Gohed mekem"
 }

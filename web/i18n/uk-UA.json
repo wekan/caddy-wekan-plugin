@@ -2221,5 +2221,10 @@
   "standup-minutes": "Хвилин на особу",
   "standup-shuffle": "Перемішати",
   "standup-total": "Загалом: __time__",
-  "standup-done": "Стендап тривав __time__."
+  "standup-done": "Стендап тривав __time__.",
+  "retrospective-board": "Дошка ретроспективи",
+  "retrospective-board-title": "__board__ - ретроспектива __date__",
+  "retro-start": "Почати робити",
+  "retro-stop": "Припинити робити",
+  "retro-continue": "Продовжувати робити"
 }

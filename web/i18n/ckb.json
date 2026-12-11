@@ -2220,5 +2220,10 @@
   "standup-minutes": "خولەک بۆ هەر کەسێک",
   "standup-shuffle": "تێکەڵکردن",
   "standup-total": "کۆی گشتی: __time__",
-  "standup-done": "کۆبوونەوەکە __time__ی خایاند."
+  "standup-done": "کۆبوونەوەکە __time__ی خایاند.",
+  "retrospective-board": "تەختەی پێداچوونەوە",
+  "retrospective-board-title": "__board__ - پێداچوونەوە __date__",
+  "retro-start": "دەست بکە بە کردن",
+  "retro-stop": "واز لە کردن بهێنە",
+  "retro-continue": "بەردەوام بە لە کردن"
 }

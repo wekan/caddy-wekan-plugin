@@ -2220,5 +2220,10 @@
   "standup-minutes": "প্রতি জনে মিনিট",
   "standup-shuffle": "এলোমেলো করুন",
   "standup-total": "মোট: __time__",
-  "standup-done": "স্ট্যান্ডআপে __time__ লেগেছে।"
+  "standup-done": "স্ট্যান্ডআপে __time__ লেগেছে।",
+  "retrospective-board": "রেট্রোস্পেক্টিভ বোর্ড",
+  "retrospective-board-title": "__board__ - রেট্রোস্পেক্টিভ __date__",
+  "retro-start": "করা শুরু করুন",
+  "retro-stop": "করা বন্ধ করুন",
+  "retro-continue": "করতে থাকুন"
 }

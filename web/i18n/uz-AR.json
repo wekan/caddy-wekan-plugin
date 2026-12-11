@@ -2220,5 +2220,10 @@
   "standup-minutes": "هر بیر کیشیگه دقیقه",
   "standup-shuffle": "آره‌لشتیریش",
   "standup-total": "جمی: __time__",
-  "standup-done": "ییغیلیش __time__ دوام ایتدی."
+  "standup-done": "ییغیلیش __time__ دوام ایتدی.",
+  "retrospective-board": "رتروسپکتیوا تخته‌سی",
+  "retrospective-board-title": "__board__ - رتروسپکتیوا __date__",
+  "retro-start": "قیلیشنی باشلش",
+  "retro-stop": "قیلیشنی توختتیش",
+  "retro-continue": "قیلیشده دوام ایتیش"
 }

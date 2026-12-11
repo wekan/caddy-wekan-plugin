@@ -2220,5 +2220,10 @@
   "standup-minutes": "Hər nəfərə dəqiqə",
   "standup-shuffle": "Qarışdır",
   "standup-total": "Cəmi: __time__",
-  "standup-done": "Ayaqüstü görüş __time__ çəkdi."
+  "standup-done": "Ayaqüstü görüş __time__ çəkdi.",
+  "retrospective-board": "Retrospektiv lövhə",
+  "retrospective-board-title": "__board__ - retrospektiv __date__",
+  "retro-start": "Etməyə başla",
+  "retro-stop": "Etməyi dayandır",
+  "retro-continue": "Etməyə davam et"
 }

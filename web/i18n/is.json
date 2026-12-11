@@ -2220,5 +2220,10 @@
   "standup-minutes": "Mínútur á mann",
   "standup-shuffle": "Stokka",
   "standup-total": "Samtals: __time__",
-  "standup-done": "Stöðufundurinn tók __time__."
+  "standup-done": "Stöðufundurinn tók __time__.",
+  "retrospective-board": "Endurlitstafla",
+  "retrospective-board-title": "__board__ - endurlit __date__",
+  "retro-start": "Byrja að gera",
+  "retro-stop": "Hætta að gera",
+  "retro-continue": "Halda áfram að gera"
 }

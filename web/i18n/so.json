@@ -2220,5 +2220,10 @@
   "standup-minutes": "Daqiiqado qofkiiba",
   "standup-shuffle": "Isku qas",
   "standup-total": "Wadarta: __time__",
-  "standup-done": "Kulanku wuxuu qaatay __time__."
+  "standup-done": "Kulanku wuxuu qaatay __time__.",
+  "retrospective-board": "Sabuuradda dib-u-milicsiga",
+  "retrospective-board-title": "__board__ - dib-u-milicsi __date__",
+  "retro-start": "Bilow samaynta",
+  "retro-stop": "Jooji samaynta",
+  "retro-continue": "Sii wad samaynta"
 }

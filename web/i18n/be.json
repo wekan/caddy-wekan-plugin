@@ -2220,5 +2220,10 @@
   "standup-minutes": "Хвілін на чалавека",
   "standup-shuffle": "Перамяшаць",
   "standup-total": "Усяго: __time__",
-  "standup-done": "Стэндап доўжыўся __time__."
+  "standup-done": "Стэндап доўжыўся __time__.",
+  "retrospective-board": "Дошка рэтраспектывы",
+  "retrospective-board-title": "__board__ - рэтраспектыва __date__",
+  "retro-start": "Пачаць рабіць",
+  "retro-stop": "Перастаць рабіць",
+  "retro-continue": "Працягваць рабіць"
 }

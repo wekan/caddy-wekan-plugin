@@ -2220,5 +2220,10 @@
   "standup-minutes": "Ìṣẹ́jú fún ẹnìkọ̀ọ̀kan",
   "standup-shuffle": "Dàpọ̀",
   "standup-total": "Àpapọ̀: __time__",
-  "standup-done": "Ìpàdé náà gba __time__."
+  "standup-done": "Ìpàdé náà gba __time__.",
+  "retrospective-board": "Pátákó ìwòẹ̀yìn",
+  "retrospective-board-title": "__board__ - ìwòẹ̀yìn __date__",
+  "retro-start": "Bẹ̀rẹ̀ sí ṣe",
+  "retro-stop": "Dẹ́kun ṣíṣe",
+  "retro-continue": "Máa ṣe é lọ"
 }

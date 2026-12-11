@@ -2220,5 +2220,10 @@
   "standup-minutes": "Minuto kada tawo",
   "standup-shuffle": "Isagol",
   "standup-total": "Kabug-osan: __time__",
-  "standup-done": "Inabot an standup hin __time__."
+  "standup-done": "Inabot an standup hin __time__.",
+  "retrospective-board": "Pisara han pagtan-aw balik",
+  "retrospective-board-title": "__board__ - pagtan-aw balik __date__",
+  "retro-start": "Tikanga buhaton",
+  "retro-stop": "Untati an pagbuhat",
+  "retro-continue": "Padayon nga buhaton"
 }

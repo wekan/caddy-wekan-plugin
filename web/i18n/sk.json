@@ -2220,5 +2220,10 @@
   "standup-minutes": "Minúty na osobu",
   "standup-shuffle": "Zamiešať",
   "standup-total": "Spolu: __time__",
-  "standup-done": "Stretnutie trvalo __time__."
+  "standup-done": "Stretnutie trvalo __time__.",
+  "retrospective-board": "Nástenka retrospektívy",
+  "retrospective-board-title": "__board__ - retrospektíva __date__",
+  "retro-start": "Začať robiť",
+  "retro-stop": "Prestať robiť",
+  "retro-continue": "Pokračovať"
 }

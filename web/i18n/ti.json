@@ -2220,5 +2220,10 @@
   "standup-minutes": "ደቓይቕ ንነፍሲ ወከፍ ሰብ",
   "standup-shuffle": "ሕወስ",
   "standup-total": "ድምር: __time__",
-  "standup-done": "ኣኼባ __time__ ወሲዱ።"
+  "standup-done": "ኣኼባ __time__ ወሲዱ።",
+  "retrospective-board": "ሰሌዳ ድሕሪት ምጥማት",
+  "retrospective-board-title": "__board__ - ድሕሪት ምጥማት __date__",
+  "retro-start": "ምግባር ጀምር",
+  "retro-stop": "ምግባር ኣቋርጽ",
+  "retro-continue": "ምግባር ቀጽል"
 }

@@ -2220,5 +2220,10 @@
   "standup-minutes": "Minutos pro persone",
   "standup-shuffle": "Ammestura",
   "standup-total": "Totale: __time__",
-  "standup-done": "Sa riunione at duradu __time__."
+  "standup-done": "Sa riunione at duradu __time__.",
+  "retrospective-board": "Tàula de retrospetiva",
+  "retrospective-board-title": "__board__ - retrospetiva __date__",
+  "retro-start": "Comintza a fàghere",
+  "retro-stop": "Lassa de fàghere",
+  "retro-continue": "Sighi a fàghere"
 }

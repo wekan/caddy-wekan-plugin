@@ -2220,5 +2220,10 @@
   "standup-minutes": "فی شخص منٹ",
   "standup-shuffle": "ترتیب بدلیں",
   "standup-total": "کل: __time__",
-  "standup-done": "اسٹینڈ اپ میں __time__ لگے۔"
+  "standup-done": "اسٹینڈ اپ میں __time__ لگے۔",
+  "retrospective-board": "جائزے کا بورڈ",
+  "retrospective-board-title": "__board__ - جائزہ __date__",
+  "retro-start": "کرنا شروع کریں",
+  "retro-stop": "کرنا بند کریں",
+  "retro-continue": "کرتے رہیں"
 }

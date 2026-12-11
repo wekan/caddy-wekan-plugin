@@ -2220,5 +2220,10 @@
   "standup-minutes": "Minuta per personam",
   "standup-shuffle": "Misce",
   "standup-total": "Summa: __time__",
-  "standup-done": "Conventus cotidianus __time__ duravit."
+  "standup-done": "Conventus cotidianus __time__ duravit.",
+  "retrospective-board": "Tabula retrospectiva",
+  "retrospective-board-title": "__board__ - retrospectiva __date__",
+  "retro-start": "Incipe facere",
+  "retro-stop": "Desine facere",
+  "retro-continue": "Perge facere"
 }

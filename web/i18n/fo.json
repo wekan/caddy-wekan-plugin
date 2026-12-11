@@ -2220,5 +2220,10 @@
   "standup-minutes": "Minuttir fyri hvønn persón",
   "standup-shuffle": "Bland",
   "standup-total": "Tilsamans: __time__",
-  "standup-done": "Dagligi fundurin vardi __time__."
+  "standup-done": "Dagligi fundurin vardi __time__.",
+  "retrospective-board": "Afturlitstalva",
+  "retrospective-board-title": "__board__ - afturlit __date__",
+  "retro-start": "Byrja at gera",
+  "retro-stop": "Halt uppat at gera",
+  "retro-continue": "Halt fram at gera"
 }

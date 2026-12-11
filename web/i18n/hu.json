@@ -2225,5 +2225,10 @@
   "standup-minutes": "Perc fejenként",
   "standup-shuffle": "Keverés",
   "standup-total": "Összesen: __time__",
-  "standup-done": "Az állómegbeszélés __time__ ideig tartott."
+  "standup-done": "Az állómegbeszélés __time__ ideig tartott.",
+  "retrospective-board": "Visszatekintő tábla",
+  "retrospective-board-title": "__board__ - visszatekintés __date__",
+  "retro-start": "Kezdjük el",
+  "retro-stop": "Hagyjuk abba",
+  "retro-continue": "Folytassuk"
 }

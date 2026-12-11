@@ -2220,5 +2220,10 @@
   "standup-minutes": "Mynysennow rag pub den",
   "standup-shuffle": "Kemmyska",
   "standup-total": "Oll warbarth: __time__",
-  "standup-done": "An guntelles a dhuryas __time__."
+  "standup-done": "An guntelles a dhuryas __time__.",
+  "retrospective-board": "Estyllen mires war-dhelergh",
+  "retrospective-board-title": "__board__ - mires war-dhelergh __date__",
+  "retro-start": "Dalleth gul",
+  "retro-stop": "Hedhi gul",
+  "retro-continue": "Pesya gul"
 }

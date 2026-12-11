@@ -2220,5 +2220,10 @@
   "standup-minutes": "Minit setiap orang",
   "standup-shuffle": "Kocok",
   "standup-total": "Jumlah: __time__",
-  "standup-done": "Mesyuarat harian mengambil masa __time__."
+  "standup-done": "Mesyuarat harian mengambil masa __time__.",
+  "retrospective-board": "Papan retrospektif",
+  "retrospective-board-title": "__board__ - retrospektif __date__",
+  "retro-start": "Mula lakukan",
+  "retro-stop": "Berhenti lakukan",
+  "retro-continue": "Teruskan lakukan"
 }

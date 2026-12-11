@@ -2220,5 +2220,10 @@
   "standup-minutes": "Бір адамға минут",
   "standup-shuffle": "Араластыру",
   "standup-total": "Барлығы: __time__",
-  "standup-done": "Жиналыс __time__ уақыт алды."
+  "standup-done": "Жиналыс __time__ уақыт алды.",
+  "retrospective-board": "Ретроспектива тақтасы",
+  "retrospective-board-title": "__board__ - ретроспектива __date__",
+  "retro-start": "Бастау керек",
+  "retro-stop": "Тоқтату керек",
+  "retro-continue": "Жалғастыру керек"
 }

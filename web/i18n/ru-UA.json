@@ -2220,5 +2220,10 @@
   "standup-minutes": "Минут на человека",
   "standup-shuffle": "Перемешать",
   "standup-total": "Всего: __time__",
-  "standup-done": "Планёрка заняла __time__."
+  "standup-done": "Планёрка заняла __time__.",
+  "retrospective-board": "Доска ретроспективы",
+  "retrospective-board-title": "__board__ - ретроспектива __date__",
+  "retro-start": "Начать делать",
+  "retro-stop": "Перестать делать",
+  "retro-continue": "Продолжать делать"
 }

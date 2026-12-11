@@ -2220,5 +2220,10 @@
   "standup-minutes": "Iminota ku muntu",
   "standup-shuffle": "Vangavanga",
   "standup-total": "Igiteranyo: __time__",
-  "standup-done": "Inama yamaze __time__."
+  "standup-done": "Inama yamaze __time__.",
+  "retrospective-board": "Icapa co gusubiza amaso inyuma",
+  "retrospective-board-title": "__board__ - gusubiza amaso inyuma __date__",
+  "retro-start": "Tangura gukora",
+  "retro-stop": "Reka gukora",
+  "retro-continue": "Bandanya gukora"
 }

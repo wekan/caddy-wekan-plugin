@@ -2220,5 +2220,10 @@
   "standup-minutes": "दर मनशाक मिनटां",
   "standup-shuffle": "मिसळात",
   "standup-total": "एकूण: __time__",
-  "standup-done": "बसकेक __time__ लागलो."
+  "standup-done": "बसकेक __time__ लागलो.",
+  "retrospective-board": "फाटल्यान पळोवपाचो फळो",
+  "retrospective-board-title": "__board__ - फाटल्यान पळोवप __date__",
+  "retro-start": "करपाक सुरवात करात",
+  "retro-stop": "करप बंद करात",
+  "retro-continue": "करीत रावात"
 }

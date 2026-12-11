@@ -2220,5 +2220,10 @@
   "standup-minutes": "Minüt pa persona",
   "standup-shuffle": "Mesklá",
   "standup-total": "Tur tempu: __time__",
-  "standup-done": "E reunion a dura __time__."
+  "standup-done": "E reunion a dura __time__.",
+  "retrospective-board": "Tabla di retrospektiva",
+  "retrospective-board-title": "__board__ - retrospektiva __date__",
+  "retro-start": "Kuminsá hasi",
+  "retro-stop": "Stop di hasi",
+  "retro-continue": "Sigui hasi"
 }

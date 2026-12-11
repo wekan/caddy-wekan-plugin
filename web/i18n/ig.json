@@ -2220,5 +2220,10 @@
   "standup-minutes": "Nkeji maka onye ọ bụla",
   "standup-shuffle": "Gwakọta",
   "standup-total": "Ngụkọta: __time__",
-  "standup-done": "Nzukọ kwa ụbọchị were __time__."
+  "standup-done": "Nzukọ kwa ụbọchị were __time__.",
+  "retrospective-board": "Bọọdụ ntụgharị uche",
+  "retrospective-board-title": "__board__ - ntụgharị uche __date__",
+  "retro-start": "Malite ime",
+  "retro-stop": "Kwụsị ime",
+  "retro-continue": "Gaa n'ihu ime"
 }

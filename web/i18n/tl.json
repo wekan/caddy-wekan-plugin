@@ -2220,5 +2220,10 @@
   "standup-minutes": "Minuto bawat tao",
   "standup-shuffle": "Paghaluin",
   "standup-total": "Kabuuan: __time__",
-  "standup-done": "Tumagal ang standup nang __time__."
+  "standup-done": "Tumagal ang standup nang __time__.",
+  "retrospective-board": "Pisara ng pagbabalik-tanaw",
+  "retrospective-board-title": "__board__ - pagbabalik-tanaw __date__",
+  "retro-start": "Simulang gawin",
+  "retro-stop": "Itigil ang paggawa",
+  "retro-continue": "Ipagpatuloy ang paggawa"
 }

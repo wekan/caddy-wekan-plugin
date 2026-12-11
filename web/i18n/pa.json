@@ -2220,5 +2220,10 @@
   "standup-minutes": "ਪ੍ਰਤੀ ਵਿਅਕਤੀ ਮਿੰਟ",
   "standup-shuffle": "ਰਲਾਓ",
   "standup-total": "ਕੁੱਲ: __time__",
-  "standup-done": "ਸਟੈਂਡਅੱਪ ਨੂੰ __time__ ਲੱਗਾ।"
+  "standup-done": "ਸਟੈਂਡਅੱਪ ਨੂੰ __time__ ਲੱਗਾ।",
+  "retrospective-board": "ਪਿਛਲਝਾਤ ਬੋਰਡ",
+  "retrospective-board-title": "__board__ - ਪਿਛਲਝਾਤ __date__",
+  "retro-start": "ਕਰਨਾ ਸ਼ੁਰੂ ਕਰੋ",
+  "retro-stop": "ਕਰਨਾ ਬੰਦ ਕਰੋ",
+  "retro-continue": "ਕਰਦੇ ਰਹੋ"
 }

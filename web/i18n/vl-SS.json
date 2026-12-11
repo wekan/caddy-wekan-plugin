@@ -2220,5 +2220,10 @@
   "standup-minutes": "Minuutn per persoon",
   "standup-shuffle": "Schuddn",
   "standup-total": "Totoal: __time__",
-  "standup-done": "De standup duurde __time__."
+  "standup-done": "De standup duurde __time__.",
+  "retrospective-board": "Terugblikbord",
+  "retrospective-board-title": "__board__ - terugblik __date__",
+  "retro-start": "Beginn mee doen",
+  "retro-stop": "Stoppn mee doen",
+  "retro-continue": "Blyvn doen"
 }

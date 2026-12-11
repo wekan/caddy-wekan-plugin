@@ -2220,5 +2220,10 @@
   "standup-minutes": "ᎢᏳᏟᎶᏛ ᏌᏉ ᎠᏴᏫ ᎢᏳᏍᏗ",
   "standup-shuffle": "ᏚᏟᏍᏔᏅ",
   "standup-total": "ᏂᎦᏛ: __time__",
-  "standup-done": "ᏗᎦᏓᏡᎬ __time__ ᎤᏪᏙᎵᏨ."
+  "standup-done": "ᏗᎦᏓᏡᎬ __time__ ᎤᏪᏙᎵᏨ.",
+  "retrospective-board": "ᎣᏂᏗᏢ ᎠᎦᏔᏗ ᏗᏟᎶᏍᏙᏗ",
+  "retrospective-board-title": "__board__ - ᎣᏂᏗᏢ ᎠᎦᏔᏗ __date__",
+  "retro-start": "ᎠᎴᏅᏗ ᎠᏛᏁᏗ",
+  "retro-stop": "ᎠᏲᎯᏍᏗ ᎠᏛᏁᏗ",
+  "retro-continue": "ᎠᏍᏓᏩᏛᏍᏗ ᎠᏛᏁᏗ"
 }

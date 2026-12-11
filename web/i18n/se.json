@@ -2220,5 +2220,10 @@
   "standup-minutes": "Minuhtat juohke olbmui",
   "standup-shuffle": "Seagut",
   "standup-total": "Oktiibuot: __time__",
-  "standup-done": "Čoahkkin bisttii __time__."
+  "standup-done": "Čoahkkin bisttii __time__.",
+  "retrospective-board": "Maŋoščalmmusteapmi-távval",
+  "retrospective-board-title": "__board__ - maŋoščalmmusteapmi __date__",
+  "retro-start": "Álgge dahkat",
+  "retro-stop": "Heaittit dahkamis",
+  "retro-continue": "Joatkke dahkat"
 }

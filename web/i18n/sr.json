@@ -2220,5 +2220,10 @@
   "standup-minutes": "Минута по особи",
   "standup-shuffle": "Промешај",
   "standup-total": "Укупно: __time__",
-  "standup-done": "Састанак је трајао __time__."
+  "standup-done": "Састанак је трајао __time__.",
+  "retrospective-board": "Табла ретроспективе",
+  "retrospective-board-title": "__board__ - ретроспектива __date__",
+  "retro-start": "Почни да радиш",
+  "retro-stop": "Престани да радиш",
+  "retro-continue": "Настави да радиш"
 }

@@ -2220,5 +2220,10 @@
   "standup-minutes": "ደቂቃ ለአንድ ሰው",
   "standup-shuffle": "አደባልቅ",
   "standup-total": "ጠቅላላ፦ __time__",
-  "standup-done": "ስብሰባው __time__ ፈጅቷል።"
+  "standup-done": "ስብሰባው __time__ ፈጅቷል።",
+  "retrospective-board": "የኋላ ግምገማ ሰሌዳ",
+  "retrospective-board-title": "__board__ - የኋላ ግምገማ __date__",
+  "retro-start": "ማድረግ ጀምር",
+  "retro-stop": "ማድረግ አቁም",
+  "retro-continue": "ማድረግ ቀጥል"
 }

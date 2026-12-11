@@ -2220,5 +2220,10 @@
   "standup-minutes": "Minutter per person",
   "standup-shuffle": "Stokk om",
   "standup-total": "Totalt: __time__",
-  "standup-done": "Standupen tok __time__."
+  "standup-done": "Standupen tok __time__.",
+  "retrospective-board": "Retrospektivtavle",
+  "retrospective-board-title": "__board__ - retrospektiv __date__",
+  "retro-start": "Begynn å gjøre",
+  "retro-stop": "Slutt å gjøre",
+  "retro-continue": "Fortsett å gjøre"
 }

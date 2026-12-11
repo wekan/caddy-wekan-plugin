@@ -2220,5 +2220,10 @@
   "standup-minutes": "Нэгэ хүндэ минута",
   "standup-shuffle": "Холижо табиха",
   "standup-total": "Бүгэдэ: __time__",
-  "standup-done": "Суглаан __time__ үргэлжэлбэ."
+  "standup-done": "Суглаан __time__ үргэлжэлбэ.",
+  "retrospective-board": "Ретроспективын самбар",
+  "retrospective-board-title": "__board__ - ретроспектива __date__",
+  "retro-start": "Хэжэ эхилхэ",
+  "retro-stop": "Хэхэеэ болихо",
+  "retro-continue": "Хэсээр байха"
 }

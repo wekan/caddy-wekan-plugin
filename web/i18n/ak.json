@@ -2220,5 +2220,10 @@
   "standup-minutes": "Simma ma obiara",
   "standup-shuffle": "Fra",
   "standup-total": "Ne nyinaa: __time__",
-  "standup-done": "Nhyiam no dii __time__."
+  "standup-done": "Nhyiam no dii __time__.",
+  "retrospective-board": "Bɔɔd a wɔde dwennwen nea atwam",
+  "retrospective-board-title": "__board__ - nea atwam ho adwinnwen __date__",
+  "retro-start": "Fi ase yɛ",
+  "retro-stop": "Gyae yɛ",
+  "retro-continue": "Kɔ so yɛ"
 }

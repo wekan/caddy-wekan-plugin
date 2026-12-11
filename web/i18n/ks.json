@@ -2220,5 +2220,10 @@
   "standup-minutes": "فی شخص منٹ",
   "standup-shuffle": "ملاوِو",
   "standup-total": "کُل: __time__",
-  "standup-done": "میٹنگہِ لوٚگ __time__۔"
+  "standup-done": "میٹنگہِ لوٚگ __time__۔",
+  "retrospective-board": "پتھ کُن نظرُک بورڈ",
+  "retrospective-board-title": "__board__ - پتھ کُن نظر __date__",
+  "retro-start": "کرُن شروع کٔرِو",
+  "retro-stop": "کرُن بند کٔرِو",
+  "retro-continue": "کران روٗزِو"
 }

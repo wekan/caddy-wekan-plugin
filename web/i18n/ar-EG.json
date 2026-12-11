@@ -2220,5 +2220,10 @@
   "standup-minutes": "دقائق لكل شخص",
   "standup-shuffle": "خلط",
   "standup-total": "الإجمالي: __time__",
-  "standup-done": "استغرق اجتماع الوقوف __time__."
+  "standup-done": "استغرق اجتماع الوقوف __time__.",
+  "retrospective-board": "لوحة الاستعراض الرجعي",
+  "retrospective-board-title": "__board__ - استعراض رجعي __date__",
+  "retro-start": "ابدأ بفعله",
+  "retro-stop": "توقف عن فعله",
+  "retro-continue": "استمر في فعله"
 }

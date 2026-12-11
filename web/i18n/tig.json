@@ -2220,5 +2220,10 @@
   "standup-minutes": "ደቂቅ ለኵሉ ሰብ",
   "standup-shuffle": "ሐልጥ",
   "standup-total": "ጅምላ: __time__",
-  "standup-done": "ኣኼባ __time__ ነሥአ።"
+  "standup-done": "ኣኼባ __time__ ነሥአ።",
+  "retrospective-board": "ምዱድ ድሕረ-ግምገማ",
+  "retrospective-board-title": "__board__ - ድሕረ-ግምገማ __date__",
+  "retro-start": "ዐማል ጀምር",
+  "retro-stop": "ዐማል ዐርፍ",
+  "retro-continue": "ዐማል ቀጽል"
 }

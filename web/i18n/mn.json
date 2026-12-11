@@ -2220,5 +2220,10 @@
   "standup-minutes": "Хүн тус бүрт минут",
   "standup-shuffle": "Холих",
   "standup-total": "Нийт: __time__",
-  "standup-done": "Уулзалт __time__ үргэлжилсэн."
+  "standup-done": "Уулзалт __time__ үргэлжилсэн.",
+  "retrospective-board": "Эргэцүүллийн самбар",
+  "retrospective-board-title": "__board__ - эргэцүүлэл __date__",
+  "retro-start": "Хийж эхлэх",
+  "retro-stop": "Хийхээ болих",
+  "retro-continue": "Үргэлжлүүлэн хийх"
 }

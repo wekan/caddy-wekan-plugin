@@ -2220,5 +2220,10 @@
   "standup-minutes": "Րոպե յուրաքանչյուր անձի համար",
   "standup-shuffle": "Խառնել",
   "standup-total": "Ընդամենը՝ __time__",
-  "standup-done": "Հանդիպումը տևեց __time__։"
+  "standup-done": "Հանդիպումը տևեց __time__։",
+  "retrospective-board": "Հետահայաց քննարկման տախտակ",
+  "retrospective-board-title": "__board__ - հետահայաց քննարկում __date__",
+  "retro-start": "Սկսել անել",
+  "retro-stop": "Դադարել անել",
+  "retro-continue": "Շարունակել անել"
 }

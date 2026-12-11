@@ -2220,5 +2220,10 @@
   "standup-minutes": "ഓരോ ആൾക്കും മിനിറ്റ്",
   "standup-shuffle": "കലർത്തുക",
   "standup-total": "ആകെ: __time__",
-  "standup-done": "സ്റ്റാൻഡ്അപ്പ് __time__ എടുത്തു."
+  "standup-done": "സ്റ്റാൻഡ്അപ്പ് __time__ എടുത്തു.",
+  "retrospective-board": "പുനരവലോകന ബോർഡ്",
+  "retrospective-board-title": "__board__ - പുനരവലോകനം __date__",
+  "retro-start": "ചെയ്യാൻ തുടങ്ങുക",
+  "retro-stop": "ചെയ്യുന്നത് നിർത്തുക",
+  "retro-continue": "തുടർന്നും ചെയ്യുക"
 }
