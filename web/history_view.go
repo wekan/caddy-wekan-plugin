@@ -239,11 +239,24 @@ func historySummary(lang string, row, content map[string]any) string {
 		add(tr(lang, key))
 		return strings.Join(bits, " — ")
 	}
-	// An unset date has no new snapshot. The previous one identifies the field.
-	if docString(row, "group") == "dates" && docString(row, "changeType") == "removed" && row["newContent"] == nil {
-		switch docString(content, "field") {
+	if entity == "card" && docString(row, "group") == "dates" {
+		switch field {
 		case "receivedAt", "startAt", "dueAt", "endAt":
-			return "—"
+			before, _ := row["previousContent"].(map[string]any)
+			after, _ := row["newContent"].(map[string]any)
+			dateText := func(snapshot map[string]any) string {
+				if value, ok := historyValue(snapshot); ok {
+					if date, ok := value.(time.Time); ok {
+						return date.Format("2006-01-02 15:04")
+					}
+				}
+				return "—"
+			}
+			previous, current := dateText(before), dateText(after)
+			if previous != current {
+				return previous + " → " + current
+			}
+			return current
 		}
 	}
 	if docString(row, "entityType") == "card" {
