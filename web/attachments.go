@@ -634,24 +634,54 @@ func (s *Server) apiListAttachments(w http.ResponseWriter, r *http.Request, u *U
 		apiError(w, http.StatusForbidden, "You do not have permission to access this board")
 		return
 	}
+	ctx := r.Context()
 	filter := bson.M{"meta.boardId": b.ID, "deletedAt": nil}
+	location := bson.M{"boardId": eq(b.ID)}
+	withoutCard := bson.M{"meta.cardId": nil}
+	for _, field := range []string{"swimlane", "list"} {
+		if v := r.PathValue(field); v != "" && v != "null" {
+			if !validID(v) {
+				writeJSON(w, http.StatusOK, map[string]any{"success": true, "attachments": []any{}, "count": 0})
+				return
+			}
+			location[field+"Id"] = eq(v)
+			withoutCard["meta."+field+"Id"] = eq(v)
+		}
+	}
+	clauses := bson.A{}
+	if cardID := r.PathValue("card"); cardID != "" && cardID != "null" {
+		var card Card
+		if !validID(cardID) || s.db.Collection("cards").FindOne(ctx, bson.M{"_id": eq(cardID), "boardId": eq(b.ID)}).Decode(&card) != nil {
+			apiError(w, http.StatusNotFound, "Card not found")
+			return
+		}
+		location["_id"] = eq(cardID)
+	}
+	if len(location) > 1 {
+		ids := []string{}
+		for _, card := range s.findDocs(ctx, "cards", location) {
+			if id, ok := card["_id"].(string); ok {
+				ids = append(ids, id)
+			}
+		}
+		match := bson.M{"meta.cardId": bson.M{"$in": ids}}
+		if _, scoped := location["_id"]; scoped {
+			clauses = append(clauses, match)
+		} else {
+			clauses = append(clauses, bson.M{"$or": bson.A{match, withoutCard}})
+		}
+	}
 	if !u.IsAdmin && assignedOnlyOn(b, u) {
 		ids := []string{}
-		for _, c := range s.findDocs(r.Context(), "cards", bson.M{"boardId": eq(b.ID), "assignees": eq(u.ID)}) {
+		for _, c := range s.findDocs(ctx, "cards", bson.M{"boardId": eq(b.ID), "assignees": eq(u.ID)}) {
 			if id, ok := c["_id"].(string); ok {
 				ids = append(ids, id)
 			}
 		}
-		filter["meta.cardId"] = bson.M{"$in": ids}
+		clauses = append(clauses, bson.M{"meta.cardId": bson.M{"$in": ids}})
 	}
-	for field, key := range map[string]string{"swimlane": "meta.swimlaneId", "list": "meta.listId", "card": "meta.cardId"} {
-		if v := r.PathValue(field); v != "" && v != "null" {
-			if !validID(v) {
-				apiError(w, http.StatusNotFound, "not found")
-				return
-			}
-			filter[key] = eq(v)
-		}
+	if len(clauses) > 0 {
+		filter["$and"] = clauses
 	}
 	cur, err := s.db.Collection("attachments").Find(r.Context(), filter, options.Find().SetSort(bson.D{{Key: "uploadedAt", Value: 1}}))
 	if err != nil {
@@ -663,6 +693,34 @@ func (s *Server) apiListAttachments(w http.ResponseWriter, r *http.Request, u *U
 	out := make([]map[string]any, 0, len(list))
 	for i := range list {
 		out = append(out, attachmentJSON(&list[i]))
+	}
+	// CollectionFS stored location on the card rather than on the file.
+	if cardID, ok := location["_id"]; ok {
+		if !u.IsAdmin && assignedOnlyOn(b, u) {
+			location["assignees"] = eq(u.ID)
+		}
+		var card Card
+		if s.db.Collection("cards").FindOne(ctx, location).Decode(&card) == nil {
+			seen := make(map[string]bool, len(list))
+			for _, attachment := range list {
+				seen[attachment.ID] = true
+			}
+			for _, record := range s.findDocs(ctx, "cfs.attachments.filerecord", bson.M{
+				"boardId": eq(b.ID), "cardId": cardID, "deletedAt": nil,
+			}) {
+				id, ok := record["_id"].(string)
+				if !ok || seen[id] {
+					continue
+				}
+				rawOriginal, _ := record["original"].(bson.D)
+				original := docMap(rawOriginal)
+				out = append(out, map[string]any{
+					"attachmentId": id, "fileName": original["name"], "fileSize": original["size"],
+					"fileType": original["type"], "storageBackend": "gridfs",
+					"boardId": b.ID, "cardId": card.ID, "listId": card.ListID, "swimlaneId": card.SwimlaneID,
+				})
+			}
+		}
 	}
 	writeJSON(w, http.StatusOK, map[string]any{"success": true, "attachments": out, "count": len(out)})
 }
