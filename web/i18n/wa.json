@@ -1,4 +1,7 @@
 {
+  "filter-due-any": "Totes dates d' echeyance (eto les cåtes sins date)",
+  "filter-due-previous-week": "Echeyance li samwinne passêye",
+  "filter-due-next-month": "Echeyance li moes ki vént",
   "maximize-window": "Macsimizer",
   "minimize-window": "Minimizer",
   "card-comments-title": "Cisse cåte ci a %s rimåke.",

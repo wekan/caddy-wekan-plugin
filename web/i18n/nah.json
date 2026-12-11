@@ -1,4 +1,7 @@
 {
+  "filter-due-any": "Zazo catli tlamiliztonalli (noihqui tlen amo quipiah)",
+  "filter-due-previous-week": "Monequi tlamiz ipan chicomeilhuitl tlen opanoc",
+  "filter-due-next-month": "Monequi tlamiz ipan metztli tlen huallauh",
   "maximize-window": "Xichueyiti",
   "minimize-window": "Xictzincui",
   "card-comments-title": "Inin amatlapalli quipia %s tlahtolpehualiztli.",

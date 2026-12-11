@@ -1,4 +1,7 @@
 {
+  "filter-due-any": "هر سررسیدی (شامل بدون سررسید)",
+  "filter-due-previous-week": "سررسید در هفتهٔ گذشته",
+  "filter-due-next-month": "سررسید در ماه آینده",
   "maximize-window": "بیشینه کردن",
   "minimize-window": "کمینه کردن",
   "card-comments-title": "این کارت دارای %s نظر است.",

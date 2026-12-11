@@ -1,4 +1,7 @@
 {
+  "filter-due-any": "Pub dedhyas termyn (yn komprehendya heb dedhyas)",
+  "filter-due-previous-week": "Termyn y'n seythen kyns",
+  "filter-due-next-month": "Termyn y'n mis nessa",
   "maximize-window": "Moyha",
   "minimize-window": "Byghanna",
   "card-comments-title": "Yma %s kampoellyans dhe'n garten ma.",

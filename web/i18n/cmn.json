@@ -1,4 +1,7 @@
 {
+  "filter-due-any": "任意截止日期（含未设置）",
+  "filter-due-previous-week": "上周到期",
+  "filter-due-next-month": "下个月到期",
   "maximize-window": "最大化",
   "minimize-window": "最小化",
   "card-comments-title": "这张卡有%s评论。",

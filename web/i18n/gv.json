@@ -1,4 +1,7 @@
 {
+  "filter-due-any": "Dait jerrinagh erbee (goaill stiagh gyn dait)",
+  "filter-due-previous-week": "Ry ve jeant 'sy çhiaghtin shoh chaie",
+  "filter-due-next-month": "Ry ve jeant 'sy vee shoh çheet",
   "maximize-window": "Mooadaghey",
   "minimize-window": "Begganaghey",
   "card-comments-title": "Ta %s cooish ec y kaart shoh.",

@@ -1,4 +1,7 @@
 {
+  "filter-due-any": "ایستلگن مدت (مدتسیزلر هم)",
+  "filter-due-previous-week": "مدتی اۉتگن هفته‌ده توگگن",
+  "filter-due-next-month": "مدتی کیینگی آیده توگیدی",
   "maximize-window": "کتته‌لشتیریش",
   "minimize-window": "کیچره‌یتیریش",
   "card-comments-title": "بو کارتده %s ته ایضاح بار.",

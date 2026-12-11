@@ -1,4 +1,7 @@
 {
+  "filter-due-any": "Vaikko makkár mearreáigi (maiddái mearreáiggi haga)",
+  "filter-due-previous-week": "Mearreáigi ovddit vahkus",
+  "filter-due-next-month": "Mearreáigi boahtte mánus",
   "maximize-window": "Stuorit",
   "minimize-window": "Unnit",
   "card-comments-title": "Dán goarttas lea %s kommeanta.",

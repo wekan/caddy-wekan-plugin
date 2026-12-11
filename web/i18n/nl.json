@@ -1,4 +1,7 @@
 {
+  "filter-due-any": "Elke vervaldatum (ook geen)",
+  "filter-due-previous-week": "Vervallen in de vorige week",
+  "filter-due-next-month": "Vervalt volgende maand",
   "maximize-window": "Maximaliseren",
   "minimize-window": "Minimaliseren",
   "card-comments-title": "Deze kaart heeft %s aantekening(en).",

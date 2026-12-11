@@ -1,4 +1,7 @@
 {
+  "filter-due-any": "ᓇᓪᓕᐊᑐᐃᓐᓇᖅ ᐱᔭᕇᕐᕕᒃ (ᐅᓪᓗᖃᙱᑦᑐᑦ ᐃᓚᐅᑎᓪᓗᒋᑦ)",
+  "filter-due-previous-week": "ᐱᓇᓱᐊᕈᓯᕐᒥ ᐊᓂᒍᖅᑐᒥ ᐱᔭᕇᕆᐊᓕᒃ",
+  "filter-due-next-month": "ᑕᖅᑭᕐᒥ ᐊᒡᒋᖅᑐᒥ ᐱᔭᕇᕆᐊᓕᒃ",
   "maximize-window": "ᐊᖏᓂᖅᐹᙳᖅᑎᓪᓗᒍ",
   "minimize-window": "ᒥᑭᓂᖅᐹᙳᖅᑎᓪᓗᒍ",
   "card-comments-title": "ᐊᓪᓚᖅᓯᒪᔪᖅ %s ᐅᖃᐅᓯᖃᖅᑐᖅ.",

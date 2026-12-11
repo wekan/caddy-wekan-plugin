@@ -1,4 +1,7 @@
 {
+  "filter-due-any": "Eni dedlaen (wetem ol kad we oli no gat deit tu)",
+  "filter-due-previous-week": "Dedlaen long las wik",
+  "filter-due-next-month": "Dedlaen long nekis manis",
   "maximize-window": "Mekem i Bigwan Olgeta",
   "minimize-window": "Mekem i Smol",
   "card-comments-title": "Kad ia i gat %s komen.",

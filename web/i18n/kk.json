@@ -1,4 +1,7 @@
 {
+  "filter-due-any": "Кез келген мерзім (мерзімі жоқтарды қоса)",
+  "filter-due-previous-week": "Мерзімі өткен аптада аяқталған",
+  "filter-due-next-month": "Мерзімі келесі айда аяқталады",
   "maximize-window": "Үлкейту",
   "minimize-window": "Кішірейту",
   "card-comments-title": "Бұл карточкада %s пікір бар.",

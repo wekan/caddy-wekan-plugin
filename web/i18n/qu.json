@@ -1,4 +1,7 @@
 {
+  "filter-due-any": "Ima tukukuy p'unchawpas (mana kaqkunatapas churaspa)",
+  "filter-due-previous-week": "Qayna simanapi tukunan",
+  "filter-due-next-month": "Hamuq killapi tukunan",
   "maximize-window": "Hatunyachiy",
   "minimize-window": "Huch'uyachiy",
   "card-comments-title": "Kay kartaqa %s rimasqayuq.",

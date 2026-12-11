@@ -1,4 +1,7 @@
 {
+  "filter-due-any": "ھەر قانداق مۆھلەت (مۆھلىتى يوقلىرىنىمۇ ئۆز ئىچىگە ئالىدۇ)",
+  "filter-due-previous-week": "مۆھلىتى ئالدىنقى ھەپتىدە",
+  "filter-due-next-month": "مۆھلىتى كېلەر ئايدا",
   "maximize-window": "چوڭايتىش",
   "minimize-window": "كىچىكلىتىش",
   "card-comments-title": "بۇ كارتىنىڭ %s ئىزاھاتى بار.",

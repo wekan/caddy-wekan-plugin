@@ -1,4 +1,7 @@
 {
+  "filter-due-any": "Всеки краен срок (включително без срок)",
+  "filter-due-previous-week": "С краен срок през предходната седмица",
+  "filter-due-next-month": "С краен срок следващия месец",
   "maximize-window": "Увеличаване",
   "minimize-window": "Намаляване",
   "card-comments-title": "Тази карта има %s коментар.",

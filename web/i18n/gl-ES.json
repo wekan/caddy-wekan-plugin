@@ -1,4 +1,7 @@
 {
+  "filter-due-any": "Calquera vencemento (incluído ningún)",
+  "filter-due-previous-week": "Con vencemento na semana anterior",
+  "filter-due-next-month": "Con vencemento o mes que vén",
   "maximize-window": "Maximizar",
   "minimize-window": "Minimizar",
   "card-comments-title": "Esta tarxeta ten %s comentario.",

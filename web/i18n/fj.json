@@ -1,4 +1,7 @@
 {
+  "filter-due-any": "Na tikinisiga cava ga me oti kina (wili kina na kena e sega ni tikinisiga)",
+  "filter-due-previous-week": "Me oti ena macawa sa oti",
+  "filter-due-next-month": "Me oti ena vula mai oqo",
   "maximize-window": "Vakalevutaka",
   "minimize-window": "Vakalailaitaka",
   "card-comments-title": "Na kadi oqo e tiko kina %s na vakasama.",

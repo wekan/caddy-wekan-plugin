@@ -1,4 +1,7 @@
 {
+  "filter-due-any": "Nenpòt dat limit (menm si pa genyen)",
+  "filter-due-previous-week": "Dat limit nan semèn pase a",
+  "filter-due-next-month": "Dat limit nan mwa pwochen an",
   "maximize-window": "Maksimize",
   "minimize-window": "Diminye",
   "card-comments-title": "Kat sa a gen %s kòmantè.",

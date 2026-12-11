@@ -1,4 +1,7 @@
 {
+  "filter-due-any": "Qualsiasi data de scadensa (anca sensa data)",
+  "filter-due-previous-week": "In scadensa ła setimana passada",
+  "filter-due-next-month": "In scadensa el mese che vien",
   "maximize-window": "Masimiza",
   "minimize-window": "Minimiza",
   "card-comments-title": "Sta scheda ła gà %s comento.",

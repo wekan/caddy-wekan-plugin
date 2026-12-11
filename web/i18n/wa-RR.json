@@ -1,4 +1,7 @@
 {
+  "filter-due-any": "Bisan ano nga deadline (upod an waray)",
+  "filter-due-previous-week": "Deadline ha naglabay nga semana",
+  "filter-due-next-month": "Deadline ha sunod nga bulan",
   "maximize-window": "Padak-a",
   "minimize-window": "Pagutiayon",
   "card-comments-title": "Ini nga card may %s komento.",

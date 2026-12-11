@@ -1,4 +1,7 @@
 {
+  "filter-due-any": "Toute échéance (y compris aucune)",
+  "filter-due-previous-week": "Échéance la semaine précédente",
+  "filter-due-next-month": "Échéance le mois prochain",
   "maximize-window": "Maximiser",
   "minimize-window": "Minimiser",
   "card-comments-title": "Cette carte a %s commentaires.",

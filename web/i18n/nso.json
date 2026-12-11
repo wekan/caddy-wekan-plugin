@@ -1,4 +1,7 @@
 {
+  "filter-due-any": "Letšatšikgwedi lefe goba lefe la mafelelo (go akaretša tše di se nago lona)",
+  "filter-due-previous-week": "Tše di swanetšego go fetšwa bekeng ye e fetilego",
+  "filter-due-next-month": "Tše di swanetšego go fetšwa kgweding ye e tlago",
   "maximize-window": "Godiša",
   "minimize-window": "Nyenyefatša",
   "card-comments-title": "Karata ye e na le tshwayotshwayo e %s.",

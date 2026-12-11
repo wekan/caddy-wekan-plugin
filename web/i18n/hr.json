@@ -1,4 +1,7 @@
 {
+  "filter-due-any": "Bilo koji rok (uključujući bez roka)",
+  "filter-due-previous-week": "Rok u prethodnom tjednu",
+  "filter-due-next-month": "Rok sljedećeg mjeseca",
   "maximize-window": "Povećaj",
   "minimize-window": "Smanji",
   "card-comments-title": "Broj komentara na ovoj kartici je %s.",

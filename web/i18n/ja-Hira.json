@@ -1,4 +1,7 @@
 {
+  "filter-due-any": "すべての期限（期限なしを含む）",
+  "filter-due-previous-week": "先週が期限",
+  "filter-due-next-month": "来月が期限",
   "maximize-window": "さいだいか",
   "minimize-window": "さいしょうか",
   "card-comments-title": "%s 件のコメントがあります。",

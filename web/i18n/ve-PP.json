@@ -1,4 +1,7 @@
 {
+  "filter-due-any": "Mitte märaigan päivmär tahes (ka päivmärata)",
+  "filter-due-previous-week": "Märaig oli mändud nädälil",
+  "filter-due-next-month": "Märaig om tuleval kul",
   "maximize-window": "Suurenda",
   "minimize-window": "Pičenda",
   "card-comments-title": "Necil kartal om %s sel’genzoituz.",

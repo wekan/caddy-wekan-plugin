@@ -1,4 +1,7 @@
 {
+  "filter-due-any": "Mintga data da scadenza (era nagina)",
+  "filter-due-previous-week": "Scadì l'emna passada",
+  "filter-due-next-month": "Scada il proxim mais",
   "maximize-window": "Maximar",
   "minimize-window": "Minimar",
   "card-comments-title": "Questa carta ha %s commentari.",

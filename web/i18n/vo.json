@@ -1,4 +1,7 @@
 {
+  "filter-due-any": "Dät alik fina (ko nen dät)",
+  "filter-due-previous-week": "Finükön pö vig pasetik",
+  "filter-due-next-month": "Finükön pö mul fütürik",
   "maximize-window": "Gretükön",
   "minimize-window": "Smalükön",
   "card-comments-title": "Kad at labon noetis: %s.",

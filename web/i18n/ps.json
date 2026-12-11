@@ -1,4 +1,7 @@
 {
+  "filter-due-any": "د پای هره نېټه (بې نېټې هم)",
+  "filter-due-previous-week": "د پای نېټه په تېره اوونۍ کې",
+  "filter-due-next-month": "د پای نېټه په راتلونکې مياشت کې",
   "maximize-window": "لوی کړئ",
   "minimize-window": "کوچنی کړئ",
   "card-comments-title": "دا کارت %s تبصره لري.",

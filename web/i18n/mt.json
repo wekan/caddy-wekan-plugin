@@ -1,4 +1,7 @@
 {
+  "filter-due-any": "Kwalunkwe data ta’ skadenza (inkluż mingħajr data)",
+  "filter-due-previous-week": "Tiskadi fil-ġimgħa ta’ qabel",
+  "filter-due-next-month": "Tiskadi x-xahar id-dieħel",
   "maximize-window": "Kabbar",
   "minimize-window": "Ċekken",
   "card-comments-title": "Din il-karta għandha %s kumment.",

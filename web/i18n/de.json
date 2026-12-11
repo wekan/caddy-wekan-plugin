@@ -1,4 +1,7 @@
 {
+  "filter-due-any": "Beliebiges Fälligkeitsdatum (auch keines)",
+  "filter-due-previous-week": "In der Vorwoche fällig",
+  "filter-due-next-month": "Im nächsten Monat fällig",
   "maximize-window": "Maximieren",
   "minimize-window": "Minimieren",
   "card-comments-title": "Diese Karte hat %s Kommentar(e).",

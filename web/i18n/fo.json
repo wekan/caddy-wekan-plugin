@@ -1,4 +1,7 @@
 {
+  "filter-due-any": "Allar freistir (eisini eingin freist)",
+  "filter-due-previous-week": "Freist í síðstu viku",
+  "filter-due-next-month": "Freist næsta mánað",
   "maximize-window": "Størstager",
   "minimize-window": "Minstager",
   "card-comments-title": "Hetta kortið hevur %s viðmerking.",

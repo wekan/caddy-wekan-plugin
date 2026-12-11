@@ -1,4 +1,7 @@
 {
+  "filter-due-any": "எந்தக் கெடு தேதியும் (தேதி இல்லாதவையும் உட்பட)",
+  "filter-due-previous-week": "முந்தைய வாரத்தில் முடிக்க வேண்டியவை",
+  "filter-due-next-month": "அடுத்த மாதத்தில் முடிக்க வேண்டியவை",
   "maximize-window": "பெரிதாக்கு",
   "minimize-window": "சிறிதாக்கு",
   "card-comments-title": "இந்த அட்டையில் %s கருத்து உள்ளது.",

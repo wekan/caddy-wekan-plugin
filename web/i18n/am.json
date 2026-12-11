@@ -1,4 +1,7 @@
 {
+  "filter-due-any": "ማንኛውም የመጨረሻ ቀን (ቀን የሌላቸውንም ጨምሮ)",
+  "filter-due-previous-week": "የመጨረሻ ቀናቸው ባለፈው ሳምንት የነበሩ",
+  "filter-due-next-month": "የመጨረሻ ቀናቸው በሚቀጥለው ወር የሆኑ",
   "maximize-window": "አሳድግ",
   "minimize-window": "አሳንስ",
   "card-comments-title": "ይህ ካርድ %s አስተያየት አለው።",

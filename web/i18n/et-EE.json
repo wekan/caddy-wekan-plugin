@@ -1,4 +1,7 @@
 {
+  "filter-due-any": "Mis tahes tähtaeg (ka puuduv)",
+  "filter-due-previous-week": "Tähtaeg eelmisel nädalal",
+  "filter-due-next-month": "Tähtaeg järgmisel kuul",
   "maximize-window": "Maksimeeri",
   "minimize-window": "Minimeeri",
   "card-comments-title": "Sellel kaardil on %s kommentaar.",

@@ -1,4 +1,7 @@
 {
+  "filter-due-any": "ଯେକୌଣସି ଶେଷ ତାରିଖ (ତାରିଖ ନ ଥିବା କାର୍ଡ ସମେତ)",
+  "filter-due-previous-week": "ଗତ ସପ୍ତାହରେ ଶେଷ ହେବାର ଥିଲା",
+  "filter-due-next-month": "ଆସନ୍ତା ମାସରେ ଶେଷ ହେବାର ଅଛି",
   "maximize-window": "ସର୍ବାଧିକ କରନ୍ତୁ",
   "minimize-window": "କମ୍ କରନ୍ତୁ",
   "card-comments-title": "ଏହି କାର୍ଡରେ %s ମନ୍ତବ୍ୟ ଅଛି।",

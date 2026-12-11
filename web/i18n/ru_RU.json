@@ -1,4 +1,7 @@
 {
+  "filter-due-any": "Любой срок (включая отсутствие срока)",
+  "filter-due-previous-week": "Срок на прошлой неделе",
+  "filter-due-next-month": "Срок в следующем месяце",
   "maximize-window": "Развернуть",
   "minimize-window": "Свернуть",
   "card-comments-title": "Комментарии (%s)",

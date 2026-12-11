@@ -1,4 +1,7 @@
 {
+  "filter-due-any": "Kowane ranar ƙarewa (har da babu)",
+  "filter-due-previous-week": "Lokacin ƙarewa a makon da ya gabata",
+  "filter-due-next-month": "Lokacin ƙarewa a wata mai zuwa",
   "maximize-window": "Girmama",
   "minimize-window": "Rage",
   "card-comments-title": "Wannan kati yana da sharhi %s.",

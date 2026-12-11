@@ -1,4 +1,7 @@
 {
+  "filter-due-any": "Ceann-latha lìbhrigidh sam bith (a' gabhail a-steach feadhainn gun cheann-latha)",
+  "filter-due-previous-week": "Ri lìbhrigeadh san t-seachdain roimhe",
+  "filter-due-next-month": "Ri lìbhrigeadh an ath mhìos",
   "maximize-window": "Meudaich",
   "minimize-window": "Lùghdaich",
   "card-comments-title": "Tha %s beachd aig a' chairt seo.",

@@ -1,4 +1,7 @@
 {
+  "filter-due-any": "ዝኾነ መወዳእታ ዕለት (ዕለት ዘይብሎም እውን)",
+  "filter-due-previous-week": "ኣብ ዝሓለፈ ሰሙን ክውድኡ ዝነበሮም",
+  "filter-due-next-month": "ኣብ ዝመጽእ ወርሒ ክውድኡ ዘለዎም",
   "maximize-window": "ኣዕብይ",
   "minimize-window": "ኣንእስ",
   "card-comments-title": "እዚ ካርድ %s ርእይቶ ኣለዎ።",

@@ -1,4 +1,7 @@
 {
+  "filter-due-any": "Oimeraẽ ára paha (ára'ỹre avei)",
+  "filter-due-previous-week": "Oñemohu'ã va'erã arapokõindy ohasa va'ekuépe",
+  "filter-due-next-month": "Oñemohu'ã va'erã jasy oúvape",
   "maximize-window": "Embotuicha",
   "minimize-window": "Emomichĩ",
   "card-comments-title": "Ko kuatia'i oreko %s je'epy.",

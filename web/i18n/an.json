@@ -1,4 +1,7 @@
 {
+  "filter-due-any": "Cualsiquier vencimiento (tamién sin data)",
+  "filter-due-previous-week": "Vencimiento en a semana anterior",
+  "filter-due-next-month": "Vencimiento o mes que viene",
   "maximize-window": "Maximizar",
   "minimize-window": "Minimizar",
   "card-comments-title": "Ista tarcheta tiene %s comentarios.",

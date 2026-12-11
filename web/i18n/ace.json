@@ -1,4 +1,7 @@
 {
+  "filter-due-any": "Tanggai bataih peu mantong (ngön nyang hana tanggai cit)",
+  "filter-due-previous-week": "Bataih bak minggu nyang ka leupah",
+  "filter-due-next-month": "Bataih bak buleuen nyang teuma teuka",
   "maximize-window": "Peurayeuk",
   "minimize-window": "Peuubit",
   "card-comments-title": "Kad nyoe na %s komen.",

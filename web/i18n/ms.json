@@ -1,4 +1,7 @@
 {
+  "filter-due-any": "Sebarang tarikh akhir (termasuk tiada)",
+  "filter-due-previous-week": "Tarikh akhir pada minggu lepas",
+  "filter-due-next-month": "Tarikh akhir pada bulan depan",
   "maximize-window": "Besarkan",
   "minimize-window": "Kecilkan",
   "card-comments-title": "Kad ini ada %skomen",

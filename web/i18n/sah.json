@@ -1,4 +1,7 @@
 {
+  "filter-due-any": "Ханнык баҕарар бүтэр күн (күнэ суохтар эмиэ киирэллэр)",
+  "filter-due-previous-week": "Ааспыт нэдиэлэҕэ бүтүөхтээх",
+  "filter-due-next-month": "Кэлэр ыйга бүтүөхтээх",
   "maximize-window": "Улаатыннар",
   "minimize-window": "Кыччат",
   "card-comments-title": "Бу карточка %s ырытыылаах.",

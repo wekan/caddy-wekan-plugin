@@ -1,4 +1,7 @@
 {
+  "filter-due-any": "کوئی بھی آخری تاریخ (بغیر تاریخ والے بھی)",
+  "filter-due-previous-week": "گزشتہ ہفتے واجب الادا",
+  "filter-due-next-month": "اگلے مہینے واجب الادا",
   "maximize-window": "بڑا کریں",
   "minimize-window": "چھوٹا کریں",
   "card-comments-title": "اس کارڈ پر %s تبصرہ ہے۔",

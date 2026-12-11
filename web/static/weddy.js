@@ -3906,7 +3906,7 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     if (!pendingFilter) {
       var q = new URL(window.location.href).searchParams;
       pendingFilter = {};
-      ['advanced', 'last', 'text', 'labels', 'xlabels', 'labelMode', 'sort', 'createdRecency', 'modifiedRecency', 'dateField', 'dateFrom', 'dateTo', 'dateMissing'].forEach(function (k) { pendingFilter[k] = q.get(k) || ''; });
+      ['advanced', 'last', 'text', 'labels', 'xlabels', 'labelMode', 'sort', 'createdRecency', 'modifiedRecency', 'dateField', 'dateFrom', 'dateTo', 'dateMissing', 'duePreset', 'dueFrom', 'dueUntil'].forEach(function (k) { pendingFilter[k] = q.get(k) || ''; });
     }
     return pendingFilter;
   }
@@ -3941,7 +3941,7 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
   up.compiler('.js-label-filters input[data-indeterminate="true"]', function (input) { input.indeterminate = true; });
   up.on('click', '.js-filter-reset, .js-filter-view .js-clear-all', function (event) {
     event.preventDefault();
-    setBoardFilterParams({ advanced: '', last: '', text: '', labels: '', xlabels: '', labelMode: '', createdRecency: '', modifiedRecency: '', dateField: '', dateFrom: '', dateTo: '', dateMissing: '' });
+    setBoardFilterParams({ advanced: '', last: '', text: '', labels: '', xlabels: '', labelMode: '', createdRecency: '', modifiedRecency: '', dateField: '', dateFrom: '', dateTo: '', dateMissing: '', duePreset: '', dueFrom: '', dueUntil: '' });
   });
   // WeKan's Sort Cards (cardsSortPopup): the board drawn in the order chosen,
   // kept in the URL beside the filter, and off again by its reset.
@@ -3986,6 +3986,19 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
   up.on('click', '.js-clear-date-range', function (event, button) {
     dateRangeError(button.form, '');
     setBoardFilterParams({ dateField: '', dateFrom: '', dateTo: '', dateMissing: '' });
+  });
+  up.on('change', '.js-due-preset', function (event, input) {
+    var from, until, now = new Date();
+    if (input.value === 'previousweek') {
+      var weekStart = Number(document.documentElement.dataset.startDay || 1);
+      if (!Number.isInteger(weekStart) || weekStart < 0 || weekStart > 6) weekStart = 1;
+      until = new Date(now.getFullYear(), now.getMonth(), now.getDate() - (now.getDay() - weekStart + 7) % 7);
+      from = new Date(until.getFullYear(), until.getMonth(), until.getDate() - 7);
+    } else if (input.value === 'nextmonth') {
+      from = new Date(now.getFullYear(), now.getMonth() + 1, 1);
+      until = new Date(now.getFullYear(), now.getMonth() + 2, 1);
+    }
+    setBoardFilterParams({ duePreset: input.value, dueFrom: from ? from.toISOString() : '', dueUntil: until ? until.toISOString() : '' });
   });
   up.on('change', '.js-card-date-recency', function (event, input) {
     var change = {};

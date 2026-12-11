@@ -37,7 +37,8 @@ var boardDateFields = []boardDateField{
 type boardFilter struct {
 	DateField, DateFrom, DateTo     string
 	DateMissing                     bool
-	DateSelector                    bson.M
+	DateSelector, DueSelector       bson.M
+	DuePreset                       string
 	CreatedRecency, ModifiedRecency string
 	Text                            string
 	Labels                          []string // chosen labels, without noLabel
@@ -94,6 +95,14 @@ func parseBoardFilter(q url.Values, b *Board) boardFilter {
 			}
 		}
 	}
+	if preset := q.Get("duePreset"); preset == "previousweek" || preset == "nextmonth" {
+		start, startErr := time.Parse(time.RFC3339, q.Get("dueFrom"))
+		end, endErr := time.Parse(time.RFC3339, q.Get("dueUntil"))
+		if startErr == nil && endErr == nil && start.Before(end) {
+			f.DuePreset = preset
+			f.DueSelector = bson.M{"dueAt": bson.M{"$type": 9, "$gte": start, "$lt": end}}
+		}
+	}
 	// Only the board's own labels: anything else in the URL is not a filter,
 	// and what is put in the filter is the board's own id of the label, not
 	// the text of the URL.
@@ -119,7 +128,7 @@ func parseBoardFilter(q url.Values, b *Board) boardFilter {
 }
 
 func (f boardFilter) active() bool {
-	return f.DateSelector != nil || f.CreatedRecency != "" || f.ModifiedRecency != "" || f.Text != "" || len(f.Labels) > 0 || f.NoLabel || len(f.Excluded) > 0
+	return f.DueSelector != nil || f.DateSelector != nil || f.CreatedRecency != "" || f.ModifiedRecency != "" || f.Text != "" || len(f.Labels) > 0 || f.NoLabel || len(f.Excluded) > 0
 }
 
 // labelSelector is WeKan's: the chosen labels - any of them, or all of them in
@@ -154,6 +163,9 @@ func (f boardFilter) labelSelector() bson.M {
 // boardFilterSelector matches a board's cards by labels and searchable text.
 func (s *Server) boardFilterSelector(ctx context.Context, boardID string, f boardFilter) bson.M {
 	sel := bson.A{bson.M{"boardId": eq(boardID)}, f.labelSelector()}
+	if f.DueSelector != nil {
+		sel = append(sel, f.DueSelector)
+	}
 	if f.DateSelector != nil {
 		sel = append(sel, f.DateSelector)
 	}

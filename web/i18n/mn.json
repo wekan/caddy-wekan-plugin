@@ -1,4 +1,7 @@
 {
+  "filter-due-any": "Аль ч дуусгах хугацаа (хугацаагүйг мөн оруулна)",
+  "filter-due-previous-week": "Өнгөрсөн долоо хоногт дуусгах ёстой",
+  "filter-due-next-month": "Ирэх сард дуусгах ёстой",
   "maximize-window": "Томруулах",
   "minimize-window": "Жижигрүүлэх",
   "card-comments-title": "Энэ карт %s сэтгэгдэлтэй.",

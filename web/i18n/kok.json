@@ -1,4 +1,7 @@
 {
+  "filter-due-any": "खंयचीच निमाणी तारीख (तारीख नाशिल्लेंय धरून)",
+  "filter-due-previous-week": "फाटल्या आठवड्यांत पुराय करपाचें आशिल्लें",
+  "filter-due-next-month": "फुडल्या म्हयन्यांत पुराय करपाचें",
   "maximize-window": "पुराय व्हड करात",
   "minimize-window": "ल्हान करात",
   "card-comments-title": "ह्या कार्डाक %s टिप्पणी आसा.",

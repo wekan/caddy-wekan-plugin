@@ -1,4 +1,7 @@
 {
+  "filter-due-any": "Istalgan muddat (muddatsizlar ham)",
+  "filter-due-previous-week": "Muddati oʻtgan haftada tugagan",
+  "filter-due-next-month": "Muddati keyingi oyda tugaydi",
   "maximize-window": "Kattalashtirish",
   "minimize-window": "Kichraytirish",
   "card-comments-title": "Ushbu kartada %s izohi bor.",

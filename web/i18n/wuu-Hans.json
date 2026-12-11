@@ -1,4 +1,7 @@
 {
+  "filter-due-any": "随便啥到期日期（呒没日期也算）",
+  "filter-due-previous-week": "上个礼拜到期",
+  "filter-due-next-month": "下个月到期",
   "maximize-window": "最大化",
   "minimize-window": "最小化",
   "card-comments-title": "搿张卡片有 %s 条评论。",

@@ -1,4 +1,7 @@
 {
+  "filter-due-any": "Dáta dlite ar bith (nó gan dáta)",
+  "filter-due-previous-week": "Dlite an tseachtain roimhe seo",
+  "filter-due-next-month": "Dlite an mhí seo chugainn",
   "maximize-window": "Uasmhéadaigh",
   "minimize-window": "Íosmhéadaigh",
   "card-comments-title": "Tá %s nóta ar an gcárta seo.",

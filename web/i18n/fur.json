@@ -1,4 +1,7 @@
 {
+  "filter-due-any": "Cualsisei date di scjadence (ancje cence date)",
+  "filter-due-previous-week": "In scjadence te setemane precedente",
+  "filter-due-next-month": "In scjadence il mês che al ven",
   "maximize-window": "Massimizâ",
   "minimize-window": "Minimizâ",
   "card-comments-title": "Cheste cjarte ha %s commento.",

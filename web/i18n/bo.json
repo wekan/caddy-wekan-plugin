@@ -1,4 +1,7 @@
 {
+  "filter-due-any": "དུས་བཀག་ཚེས་གྲངས་གང་རུང་། (ཚེས་གྲངས་མེད་པ་ཡང་ཚུད་པ།)",
+  "filter-due-previous-week": "གཟའ་འཁོར་སྔོན་མར་དུས་བཀག་ཐོན་པ།",
+  "filter-due-next-month": "ཟླ་རྗེས་མར་དུས་བཀག་ཐོན་པ།",
   "maximize-window": "ཆེ་ཤོས་བཟོ།",
   "minimize-window": "ཆུང་ཤོས་བཟོ།",
   "card-comments-title": "བྱང་བུ་འདིར་མཆན་བུ་ %s ཡོད།",

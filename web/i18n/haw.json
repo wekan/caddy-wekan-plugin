@@ -1,4 +1,7 @@
 {
+  "filter-due-any": "Kekahi lā palena (me nā kāleka lā palena ʻole pū)",
+  "filter-due-previous-week": "Ka lā palena i ka pule i hala",
+  "filter-due-next-month": "Ka lā palena i kēia mahina aʻe",
   "maximize-window": "Makimike",
   "minimize-window": "Minimike",
   "card-comments-title": "kēia kāleka loaʻa %s manaʻo.",

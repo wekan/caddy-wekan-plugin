@@ -1,4 +1,7 @@
 {
+  "filter-due-any": "Bet koks terminas (įskaitant korteles be termino)",
+  "filter-due-previous-week": "Terminas praėjusią savaitę",
+  "filter-due-next-month": "Terminas kitą mėnesį",
   "maximize-window": "Padidinti",
   "minimize-window": "Sumažinti",
   "card-comments-title": "Šioje kortelėje yra %s komentaras.",

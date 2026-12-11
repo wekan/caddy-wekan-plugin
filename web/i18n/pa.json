@@ -1,4 +1,7 @@
 {
+  "filter-due-any": "ਕੋਈ ਵੀ ਨਿਯਤ ਤਾਰੀਖ (ਬਿਨਾਂ ਤਾਰੀਖ ਵਾਲੇ ਵੀ)",
+  "filter-due-previous-week": "ਪਿਛਲੇ ਹਫ਼ਤੇ ਨਿਯਤ",
+  "filter-due-next-month": "ਅਗਲੇ ਮਹੀਨੇ ਨਿਯਤ",
   "maximize-window": "ਵੱਡਾ ਕਰੋ",
   "minimize-window": "ਛੋਟਾ ਕਰੋ",
   "card-comments-title": "ਇਸ ਕਾਰਡ ਵਿੱਚ %s ਟਿੱਪਣੀ ਹੈ।",

@@ -1,4 +1,7 @@
 {
+  "filter-due-any": "Bés bu ñu war a jeexal bu nekk (ak yi amul bés)",
+  "filter-due-previous-week": "Waroon na jeex ci ayu-bés bi weesu",
+  "filter-due-next-month": "War na jeex ci weer wi di ñëw",
   "maximize-window": "Tammu",
   "minimize-window": "Timmu",
   "card-comments-title": "Karta bii am na %s xalaat.",

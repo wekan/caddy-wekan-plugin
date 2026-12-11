@@ -1,4 +1,7 @@
 {
+  "filter-due-any": "कवनो भी आखिरी तारीख (बिना तारीख वाला भी)",
+  "filter-due-previous-week": "पिछला हफ्ता पूरा होखे के रहे",
+  "filter-due-next-month": "अगिला महीना पूरा होखे के बा",
   "maximize-window": "अधिकतम करीं",
   "minimize-window": "न्यूनतम करीं",
   "card-comments-title": "एह कार्ड पर %s टिप्पणी बा।",

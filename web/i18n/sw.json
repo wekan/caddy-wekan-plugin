@@ -1,4 +1,7 @@
 {
+  "filter-due-any": "Tarehe yoyote ya mwisho (pamoja na zisizo nayo)",
+  "filter-due-previous-week": "Zilizopaswa kukamilika wiki iliyopita",
+  "filter-due-next-month": "Zinazopaswa kukamilika mwezi ujao",
   "maximize-window": "Ongeza",
   "minimize-window": "Punguza",
   "card-comments-title": "Kadi hii ina maoni %s.",

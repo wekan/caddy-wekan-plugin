@@ -1,4 +1,7 @@
 {
+  "filter-due-any": "Каалаган мөөнөт (мөөнөтү жокторду кошкондо)",
+  "filter-due-previous-week": "Мөөнөтү өткөн жумада бүткөн",
+  "filter-due-next-month": "Мөөнөтү кийинки айда бүтөт",
   "maximize-window": "Чоңойтуу",
   "minimize-window": "Кичирейтүү",
   "card-comments-title": "Бул карточкада %s комментарий бар.",

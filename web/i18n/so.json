@@ -1,4 +1,7 @@
 {
+  "filter-due-any": "Taariikh kasta oo kama dambays ah (xitaa kuwa aan lahayn)",
+  "filter-due-previous-week": "Wakhtigooda kama dambaysta ahi ahaa toddobaadkii hore",
+  "filter-due-next-month": "Wakhtigooda kama dambaysta ahi yahay bisha soo socota",
   "maximize-window": "Weynee",
   "minimize-window": "Yaree",
   "card-comments-title": "Kaarkani wuxuu leeyahay %s faallo.",

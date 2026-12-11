@@ -1,4 +1,7 @@
 {
+  "filter-due-any": "Ahakoa te rā whakatutuki (tae atu ki ngā kāri kāore he rā)",
+  "filter-due-previous-week": "Me oti i tērā wiki",
+  "filter-due-next-month": "Me oti ā tērā marama",
   "maximize-window": "Whakarahitia",
   "minimize-window": "Whakaititia",
   "card-comments-title": "He %s tākupu tō tēnei kāri.",

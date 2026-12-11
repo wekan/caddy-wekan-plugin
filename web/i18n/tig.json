@@ -1,4 +1,7 @@
 {
+  "filter-due-any": "አዪ ተመር ናይ ተማም (ለአልበን እንዴ ምስሉ)",
+  "filter-due-previous-week": "እት ለሐልፈ እስቡዕ ልትመም ብቱ",
+  "filter-due-next-month": "እት ለመጽእ ወርሕ ልትመም ብቱ",
   "maximize-window": "ኣዕብይ",
   "minimize-window": "ኣንእስ",
   "card-comments-title": "እዚ ወረቀት ካርድ %s ርእይ ኣለዎ።",

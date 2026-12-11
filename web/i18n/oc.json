@@ -1,4 +1,7 @@
 {
+  "filter-due-any": "Quina escasença que siá (quitament sens data)",
+  "filter-due-previous-week": "Escasença la setmana precedenta",
+  "filter-due-next-month": "Escasença lo mes venent",
   "maximize-window": "Maximizar",
   "minimize-window": "Minimizar",
   "card-comments-title": "Aquesta carta a %s comentari(s).",

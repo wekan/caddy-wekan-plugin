@@ -1,4 +1,7 @@
 {
+  "filter-due-any": "Her dîroka dawî (yên bê dîrok jî)",
+  "filter-due-previous-week": "Dîroka dawî di hefteya borî de",
+  "filter-due-next-month": "Dîroka dawî di meha bê de",
   "maximize-window": "Herî mezin bike",
   "minimize-window": "Herî biçûk bike",
   "card-comments-title": "Vê kartê %s şîrove heye.",

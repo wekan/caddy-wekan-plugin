@@ -1,4 +1,7 @@
 {
+  "filter-due-any": "Qualunque scadenza (pure senza)",
+  "filter-due-previous-week": "Scadenza dint'â semmana passata",
+  "filter-due-next-month": "Scadenza 'o mese ca vene",
   "maximize-window": "Massimizza",
   "minimize-window": "Minimizza",
   "card-comments-title": "Chesta carta ha %s cummento.",

@@ -1,4 +1,7 @@
 {
+  "filter-due-any": "કોઈપણ નિયત તારીખ (તારીખ વગરના પણ)",
+  "filter-due-previous-week": "ગયા અઠવાડિયે પૂર્ણ કરવાના",
+  "filter-due-next-month": "આવતા મહિને પૂર્ણ કરવાના",
   "maximize-window": "મહત્તમ કરો",
   "minimize-window": "નાનું કરો",
   "card-comments-title": "આ કાર્ડમાં %s ટિપ્પણી છે.",

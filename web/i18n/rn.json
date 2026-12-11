@@ -1,4 +1,7 @@
 {
+  "filter-due-any": "Itariki iyo ari yo yose ntarengwa (harimwo n'adafise itariki)",
+  "filter-due-previous-week": "Bitegerezwa kurangira mu ndwi iheze",
+  "filter-due-next-month": "Bitegerezwa kurangira mu kwezi kuza",
   "maximize-window": "Ongereza bishoboka",
   "minimize-window": "Gabanya",
   "card-comments-title": "Iyi karata ifise iciyumviro %s.",

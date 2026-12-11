@@ -1,4 +1,7 @@
 {
+  "filter-due-any": "Noma iyiphi idethi yamanqamu (kuhlanganise nangenayo)",
+  "filter-due-previous-week": "Okufanele kuqedwe ngesonto eledlule",
+  "filter-due-next-month": "Okufanele kuqedwe ngenyanga ezayo",
   "maximize-window": "Khulisa",
   "minimize-window": "Nciphisa",
   "card-comments-title": "Leli khadi linamazwana angu-%s.",

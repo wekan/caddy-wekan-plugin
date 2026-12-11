@@ -1,4 +1,7 @@
 {
+  "filter-due-any": "Quilibet dies debitus (etiam nullus)",
+  "filter-due-previous-week": "Debitae hebdomade superiore",
+  "filter-due-next-month": "Debitae mense proximo",
   "maximize-window": "Maximam fac",
   "minimize-window": "Minimam fac",
   "card-comments-title": "Haec charta %s commentarium habet.",

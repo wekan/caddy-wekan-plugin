@@ -1,4 +1,7 @@
 {
+  "filter-due-any": "任何到期日（含未設定）",
+  "filter-due-previous-week": "上週到期",
+  "filter-due-next-month": "下個月到期",
   "maximize-window": "最大化",
   "minimize-window": "最小化",
   "card-comments-title": "該卡片有 %s 條評論",

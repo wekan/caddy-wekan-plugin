@@ -1,4 +1,7 @@
 {
+  "filter-due-any": "Ñalnde sakket kala (haa tee ɗe alaa ñalnde)",
+  "filter-due-previous-week": "Foti joofde e yontere ɓennde",
+  "filter-due-next-month": "Foti joofde e lewru garowru",
   "maximize-window": "Mawnin",
   "minimize-window": "Ustin",
   "card-comments-title": "Kartal ngal jogii yowre %s.",

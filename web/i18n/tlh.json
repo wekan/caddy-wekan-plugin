@@ -1,4 +1,7 @@
 {
+  "filter-due-any": "Hoch qaSmeH jaj (jaj Hutlhbogh 'echletHommey je)",
+  "filter-due-previous-week": "qaStaHvIS Hogh rInpu'bogh rInnISpu'",
+  "filter-due-next-month": "qaStaHvIS jar veb rInnIS",
   "maximize-window": "tInmoH",
   "minimize-window": "machmoH",
   "card-comments-title": "'echletHomvam QInHommey mI': %s.",

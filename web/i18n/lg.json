@@ -1,4 +1,7 @@
 {
+  "filter-due-any": "Olunaku lwonna olw’okumaliriza (n’ezitalulina zirimu)",
+  "filter-due-previous-week": "Zaalina okuggwa mu wiiki ewedde",
+  "filter-due-next-month": "Zirina okuggwa omwezi ogujja",
   "maximize-window": "Gaziya",
   "minimize-window": "Kendeeza",
   "card-comments-title": "Kino kaadi has %s ky'okwogera.",

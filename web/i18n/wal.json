@@ -1,4 +1,7 @@
 {
+  "filter-due-any": "Ay polettiyo gallassaa (gallassai baynnaytakka gujjidi)",
+  "filter-due-previous-week": "Aadhdhida saaminttan poletana bessees",
+  "filter-due-next-month": "Kaalliya aginan poletana bessees",
   "maximize-window": "Gitissa",
   "minimize-window": "Guuxissa",
   "card-comments-title": "Ha kaardiyan %s qofay de'ees.",

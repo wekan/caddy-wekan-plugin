@@ -1,4 +1,7 @@
 {
+  "filter-due-any": "Будь-який термін (зокрема відсутній)",
+  "filter-due-previous-week": "Термін минулого тижня",
+  "filter-due-next-month": "Термін наступного місяця",
   "maximize-window": "Розгорнути",
   "minimize-window": "Згорнути",
   "card-comments-title": "Ця картка має %s коментар.",

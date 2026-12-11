@@ -1,4 +1,7 @@
 {
+  "filter-due-any": "Ŋkeke mamlɛtɔ ɖe sia ɖe (si ŋkeke mele o hã)",
+  "filter-due-previous-week": "Ele be woawu enu le kwasiɖa si va yi me",
+  "filter-due-next-month": "Ele be woawu enu le ɣleti si gbɔna me",
   "maximize-window": "Na wòalolo",
   "minimize-window": "Na wòasue",
   "card-comments-title": "Nyaŋuɖoɖo %s le kaɖi sia ŋu.",

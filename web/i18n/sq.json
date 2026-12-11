@@ -1,4 +1,7 @@
 {
+  "filter-due-any": "Çdo afat (përfshirë kartat pa afat)",
+  "filter-due-previous-week": "Afati në javën e kaluar",
+  "filter-due-next-month": "Afati muajin e ardhshëm",
   "maximize-window": "Maksimizo",
   "minimize-window": "Minimizo",
   "card-comments-title": "Kjo kartë ka %s koment.",

@@ -1,4 +1,7 @@
 {
+  "filter-due-any": "Alla förfallodatum (även utan datum)",
+  "filter-due-previous-week": "Förföll förra veckan",
+  "filter-due-next-month": "Förfaller nästa månad",
   "maximize-window": "Maximera",
   "minimize-window": "Minimera",
   "card-comments-title": "Detta kort har %s kommentar.",

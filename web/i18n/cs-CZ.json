@@ -1,4 +1,7 @@
 {
+  "filter-due-any": "Libovolný termín (včetně žádného)",
+  "filter-due-previous-week": "Termín v předchozím týdnu",
+  "filter-due-next-month": "Termín v příštím měsíci",
   "maximize-window": "Maximalizovat",
   "minimize-window": "Minimalizovat",
   "card-comments-title": "Tato karta má %s komentářů.",

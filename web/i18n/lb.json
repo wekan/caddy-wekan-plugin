@@ -1,4 +1,7 @@
 {
+  "filter-due-any": "All Fällegkeetsdatum (och ouni Datum)",
+  "filter-due-previous-week": "An der viregter Woch fälleg",
+  "filter-due-next-month": "Den nächste Mount fälleg",
   "maximize-window": "Maximéieren",
   "minimize-window": "Miniméieren",
   "card-comments-title": "Dës Kaart huet %s Kommentar(e).",

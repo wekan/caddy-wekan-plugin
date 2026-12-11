@@ -1,4 +1,7 @@
 {
+  "filter-due-any": "Kòżdi termin (téż bez terminu)",
+  "filter-due-previous-week": "Termin w pòprzédnym tidzéniu",
+  "filter-due-next-month": "Termin w nôslédnym miesącu",
   "maximize-window": "Zwiãkszë do nôwiãkszi miarë",
   "minimize-window": "Zmniszë do nômniészi miarë",
   "card-comments-title": "Ta kôrta ma %s komentarzy.",

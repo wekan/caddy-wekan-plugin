@@ -1,4 +1,7 @@
 {
+  "filter-due-any": "Elke ferfaldatum (ek sûnder datum)",
+  "filter-due-previous-week": "Ferfalt yn de foarige wike",
+  "filter-due-next-month": "Ferfalt oare moanne",
   "maximize-window": "Maksimalisearje",
   "minimize-window": "Minimalisearje",
   "card-comments-title": "Dizze kaart hat %s opmerking.",

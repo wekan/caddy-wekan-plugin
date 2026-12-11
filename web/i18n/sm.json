@@ -1,4 +1,7 @@
 {
+  "filter-due-any": "Soo se aso e tatau ona maeʻa ai (e aofia ai pepa e leai se aso)",
+  "filter-due-previous-week": "E tatau ona maeʻa i le vaiaso ua mavae",
+  "filter-due-next-month": "E tatau ona maeʻa i le masina fou",
   "maximize-window": "Faatele",
   "minimize-window": "Faaitiitia",
   "card-comments-title": "E iai faamatalaga %s a lenei pepa.",

@@ -1,4 +1,7 @@
 {
+  "filter-due-any": "Οποιαδήποτε προθεσμία (και χωρίς προθεσμία)",
+  "filter-due-previous-week": "Προθεσμία την προηγούμενη εβδομάδα",
+  "filter-due-next-month": "Προθεσμία τον επόμενο μήνα",
   "maximize-window": "Μεγιστοποίηση",
   "minimize-window": "Ελαχιστοποίηση",
   "card-comments-title": "Αυτή η κάρτα έχει %s σχόλιο.",

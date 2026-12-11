@@ -1,4 +1,7 @@
 {
+  "filter-due-any": "Hvaða skiladagur sem er (einnig enginn)",
+  "filter-due-previous-week": "Skil í síðustu viku",
+  "filter-due-next-month": "Skil í næsta mánuði",
   "maximize-window": "Hámarka",
   "minimize-window": "Lágmarka",
   "card-comments-title": "Þetta spjald hefur %s athugasemd.",

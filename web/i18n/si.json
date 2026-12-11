@@ -1,4 +1,7 @@
 {
+  "filter-due-any": "ඕනෑම නියමිත දිනයක් (දිනයක් නොමැති ඒවාද ඇතුළුව)",
+  "filter-due-previous-week": "පසුගිය සතියේ නියමිත වූ",
+  "filter-due-next-month": "ලබන මාසයේ නියමිත",
   "maximize-window": "උපරිම කරන්න",
   "minimize-window": "අවම කරන්න",
   "card-comments-title": "මෙම කාඩ්පතට අදහස් %s ක් ඇත.",

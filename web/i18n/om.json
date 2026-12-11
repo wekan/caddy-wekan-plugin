@@ -1,4 +1,7 @@
 {
+  "filter-due-any": "Guyyaa xumuraa kamiyyuu (kan hin qabnes dabalatee)",
+  "filter-due-previous-week": "Torban darbe xumuramuu qabu",
+  "filter-due-next-month": "Ji'a dhufu xumuramuu qabu",
   "maximize-window": "Guddisi",
   "minimize-window": "Xiqqeessi",
   "card-comments-title": "Kaardiin kun yaada %s qaba.",

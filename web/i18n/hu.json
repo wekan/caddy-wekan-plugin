@@ -1,4 +1,7 @@
 {
+  "filter-due-any": "Bármilyen határidő (a hiányzót is beleértve)",
+  "filter-due-previous-week": "Határidő az előző héten",
+  "filter-due-next-month": "Határidő a következő hónapban",
   "maximize-window": "Teljes méret",
   "minimize-window": "Kis méret",
   "card-comments-title": "Ez a kártya %s hozzászólást tartalmaz.",

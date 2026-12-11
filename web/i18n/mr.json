@@ -1,4 +1,7 @@
 {
+  "filter-due-any": "कोणताही अंतिम दिनांक (दिनांक नसलेलीही)",
+  "filter-due-previous-week": "मागील आठवड्यात अंतिम मुदत असलेली",
+  "filter-due-next-month": "पुढील महिन्यात अंतिम मुदत असलेली",
   "maximize-window": "कमाल करा",
   "minimize-window": "किमान करा",
   "card-comments-title": "या कार्डावर %s टिप्पणी आहे.",

@@ -1,4 +1,7 @@
 {
+  "filter-due-any": "Cualquier vencimiento (incluidas las tarjetas sin fecha)",
+  "filter-due-previous-week": "Con vencimiento la semana anterior",
+  "filter-due-next-month": "Con vencimiento el mes próximo",
   "maximize-window": "Maximizar",
   "minimize-window": "Minimizar",
   "card-comments-title": "Esta tarjeta tiene %s comentarios.",

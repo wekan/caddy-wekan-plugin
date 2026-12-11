@@ -1,4 +1,7 @@
 {
+  "filter-due-any": "जुनसुकै म्याद (म्याद नभएका पनि)",
+  "filter-due-previous-week": "अघिल्लो हप्तामा म्याद भएका",
+  "filter-due-next-month": "अर्को महिनामा म्याद भएका",
   "maximize-window": "ठूलो पार्नुहोस्",
   "minimize-window": "सानो पार्नुहोस्",
   "card-comments-title": "यो कार्डमा %s टिप्पणी छ।",

@@ -1,4 +1,7 @@
 {
+  "filter-due-any": "أي تاريخ استحقاق (بما في ذلك عدم وجود تاريخ)",
+  "filter-due-previous-week": "مستحقة في الأسبوع السابق",
+  "filter-due-next-month": "مستحقة في الشهر المقبل",
   "maximize-window": "تكبير",
   "minimize-window": "تصغير",
   "card-comments-title": "%s تعليقات لهذه البطاقة",

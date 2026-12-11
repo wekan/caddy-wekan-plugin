@@ -1,4 +1,7 @@
 {
+  "filter-due-any": "Mikä tahansa eräpäivä (myös puuttuva)",
+  "filter-due-previous-week": "Eräpäivä viime viikolla",
+  "filter-due-next-month": "Eräpäivä ensi kuussa",
   "maximize-window": "Suurenna",
   "minimize-window": "Pienennä",
   "card-comments-title": "Tässä kortissa on %s kommenttia.",

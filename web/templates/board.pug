@@ -263,6 +263,26 @@
             else
               input.js-card-date-recency(type="radio", name="filter-recency-modifiedAt", data-field="modifiedAt", value="older")
             span {{t $.L "filter-recency-older"}}
+        fieldset.filter-native-group
+          legend {{t $.L "due-date"}}
+          label.filter-native-choice
+            if eq .DuePreset ""
+              input.js-due-preset.js-due-unrestricted(type="radio", name="filter-due", value="", checked)
+            else
+              input.js-due-preset.js-due-unrestricted(type="radio", name="filter-due", value="")
+            span {{t $.L "filter-due-any"}}
+          label.filter-native-choice
+            if eq .DuePreset "previousweek"
+              input.js-due-preset.js-toggle-due-previous-week-filter(type="radio", name="filter-due", value="previousweek", checked)
+            else
+              input.js-due-preset.js-toggle-due-previous-week-filter(type="radio", name="filter-due", value="previousweek")
+            span {{t $.L "filter-due-previous-week"}}
+          label.filter-native-choice
+            if eq .DuePreset "nextmonth"
+              input.js-due-preset.js-toggle-due-next-month-filter(type="radio", name="filter-due", value="nextmonth", checked)
+            else
+              input.js-due-preset.js-toggle-due-next-month-filter(type="radio", name="filter-due", value="nextmonth")
+            span {{t $.L "filter-due-next-month"}}
         form.js-card-date-range(data-invalid="{{t $.L `filter-date-range-invalid`}}")
           label
             span {{t $.L "filter-date-range-field"}}

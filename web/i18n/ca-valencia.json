@@ -1,4 +1,7 @@
 {
+  "filter-due-any": "Qualsevol venciment (inclòs sense venciment)",
+  "filter-due-previous-week": "Venciment la setmana anterior",
+  "filter-due-next-month": "Venciment el mes vinent",
   "maximize-window": "Maximitzar",
   "minimize-window": "Minimitzar",
   "card-comments-title": "Aquesta fitxa té %s comentaris.",

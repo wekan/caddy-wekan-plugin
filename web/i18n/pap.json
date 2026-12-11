@@ -1,4 +1,7 @@
 {
+  "filter-due-any": "Kualke fecha di entrega (inkluyendo esnan sin fecha)",
+  "filter-due-previous-week": "Fecha di entrega den e siman pasá",
+  "filter-due-next-month": "Fecha di entrega den e luna ku ta bini",
   "maximize-window": "Maximizá",
   "minimize-window": "Minimizá",
   "card-comments-title": "E karchi tin %s komentarionan.",

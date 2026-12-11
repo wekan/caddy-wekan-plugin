@@ -1,4 +1,7 @@
 {
+  "filter-due-any": "أي تاريخ نهائي (حتى اللي ما عندهاش تاريخ)",
+  "filter-due-previous-week": "خاصها تسالي فالسيمانة اللي فاتت",
+  "filter-due-next-month": "خاصها تسالي فالشهر الجاي",
   "maximize-window": "كبّر",
   "minimize-window": "صغّر",
   "card-comments-title": "%s تعليقات لهذه البطاقة",

@@ -1,4 +1,7 @@
 {
+  "filter-due-any": "कोई भी नियत तिथि (बिना तिथि वाले भी)",
+  "filter-due-previous-week": "पिछले सप्ताह की नियत तिथि",
+  "filter-due-next-month": "अगले महीने की नियत तिथि",
   "maximize-window": "बड़ा करें",
   "minimize-window": "छोटा करें",
   "card-comments-title": "इस कार्ड में %s टिप्पणी है।",

@@ -1,4 +1,7 @@
 {
+  "filter-due-any": "Chero zuva rekupedza (kusanganisira risipo)",
+  "filter-due-previous-week": "Nguva yekupedza iri muvhiki rapfuura",
+  "filter-due-next-month": "Nguva yekupedza iri mumwedzi unouya",
   "maximize-window": "Kurisa",
   "minimize-window": "Deredza",
   "card-comments-title": "Kadhi iri rine mhinduro %s.",

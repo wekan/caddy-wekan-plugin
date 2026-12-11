@@ -1,4 +1,7 @@
 {
+  "filter-due-any": "Orice termen-limită (inclusiv fără termen)",
+  "filter-due-previous-week": "Cu termenul în săptămâna trecută",
+  "filter-due-next-month": "Cu termenul luna viitoare",
   "maximize-window": "Maximizează",
   "minimize-window": "Minimizează",
   "card-comments-title": "Acest card are %s comentarii.",

@@ -1,4 +1,7 @@
 {
+  "filter-due-any": "Tenggat kapan wae (kalebu tanpa tenggat)",
+  "filter-due-previous-week": "Tenggate minggu kepungkur",
+  "filter-due-next-month": "Tenggate wulan ngarep",
   "maximize-window": "Gedhekake",
   "minimize-window": "Cilikake",
   "card-comments-title": "Kertu iki nduweni %s komentar.",

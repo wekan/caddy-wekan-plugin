@@ -1,4 +1,7 @@
 {
+  "filter-due-any": "Ụbọchị ngwụcha ọ bụla (gụnyere enweghị ụbọchị)",
+  "filter-due-previous-week": "Oge ngwụcha dị nʼizu gara aga",
+  "filter-due-next-month": "Oge ngwụcha dị nʼọnwa na-abịa",
   "maximize-window": "Bulie",
   "minimize-window": "Wedata",
   "card-comments-title": "Kaadị a nwere okwu %s.",

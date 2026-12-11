@@ -1,4 +1,7 @@
 {
+  "filter-due-any": "Теләһә ниндәй үтәү ваҡыты (ваҡытһыҙҙарҙы ла индереп)",
+  "filter-due-previous-week": "Үтәү ваҡыты үткән аҙнала",
+  "filter-due-next-month": "Үтәү ваҡыты киләһе айҙа",
   "maximize-window": "Ҙурайтырға",
   "minimize-window": "Бәләкәйләтергә",
   "card-comments-title": "Был карточкала %s аңлатма бар.",

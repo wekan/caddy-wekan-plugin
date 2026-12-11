@@ -1,4 +1,7 @@
 {
+  "filter-due-any": "Ha ʻaho fakaʻosi pē (kau ai ʻa e ʻikai ha ʻaho)",
+  "filter-due-previous-week": "ʻAho fakaʻosi ʻi he uike kuo maliu atu",
+  "filter-due-next-month": "ʻAho fakaʻosi ʻi he māhina ka hoko",
   "maximize-window": "Fakalahi",
   "minimize-window": "Fakasiʻi",
   "card-comments-title": "ʻOku ʻi he kaati ko ʻení ha fakamatala ʻe %s.",

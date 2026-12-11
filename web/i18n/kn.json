@@ -1,4 +1,7 @@
 {
+  "filter-due-any": "ಯಾವುದೇ ಗಡುವಿನ ದಿನಾಂಕ (ಇಲ್ಲದವುಗಳೂ ಸೇರಿ)",
+  "filter-due-previous-week": "ಹಿಂದಿನ ವಾರದಲ್ಲಿ ಗಡುವಿದ್ದವು",
+  "filter-due-next-month": "ಮುಂದಿನ ತಿಂಗಳು ಗಡುವಿರುವವು",
   "maximize-window": "ಗರಿಷ್ಠಗೊಳಿಸಿ",
   "minimize-window": "ಕನಿಷ್ಠಗೊಳಿಸಿ",
   "card-comments-title": "ಈ ಕಾರ್ಡ್‌ನಲ್ಲಿ %s ಕಾಮೆಂಟ್ ಇದೆ.",

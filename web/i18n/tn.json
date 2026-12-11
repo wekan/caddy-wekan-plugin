@@ -1,4 +1,7 @@
 {
+  "filter-due-any": "Letlha lengwe le lengwe la bofelo (go akaretsa tse di se nang lone)",
+  "filter-due-previous-week": "Tse di tshwanetseng go wediwa mo bekeng e e fetileng",
+  "filter-due-next-month": "Tse di tshwanetseng go wediwa mo kgweding e e tlang",
   "maximize-window": "Godisa",
   "minimize-window": "Fokotsa",
   "card-comments-title": "Karata eno e na le tshwaelo e le %s.",

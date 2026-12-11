@@ -1,4 +1,7 @@
 {
+  "filter-due-any": "Enige sperdatum (ook geen)",
+  "filter-due-previous-week": "Sperdatum in die vorige week",
+  "filter-due-next-month": "Sperdatum volgende maand",
   "maximize-window": "Maksimeer",
   "minimize-window": "Minimaliseer",
   "card-comments-title": "Hierdie kaart het %s opmerking.",

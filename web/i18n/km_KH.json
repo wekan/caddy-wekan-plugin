@@ -1,4 +1,7 @@
 {
+  "filter-due-any": "កាលបរិច្ឆេទកំណត់ណាមួយ (រួមទាំងគ្មាន)",
+  "filter-due-previous-week": "ដល់កំណត់នៅសប្តាហ៍មុន",
+  "filter-due-next-month": "ដល់កំណត់នៅខែក្រោយ",
   "maximize-window": "ពង្រីកអតិបរមា",
   "minimize-window": "បង្រួម",
   "card-comments-title": "កាតនេះមានមតិ %s ។",

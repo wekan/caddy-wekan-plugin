@@ -1,4 +1,7 @@
 {
+  "filter-due-any": "Letsatsi lefe kapa lefe la ho qetela (ho kenyeletswa tse se nang lona)",
+  "filter-due-previous-week": "Tse lokelang ho phethwa bekeng e fetileng",
+  "filter-due-next-month": "Tse lokelang ho phethwa kgweding e tlang",
   "maximize-window": "Hodisa",
   "minimize-window": "Nyenyefatsa",
   "card-comments-title": "Karete ena e na le maikutlo a %s.",

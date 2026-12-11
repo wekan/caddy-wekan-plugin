@@ -1,4 +1,7 @@
 {
+  "filter-due-any": "Кој било рок (вклучувајќи без рок)",
+  "filter-due-previous-week": "Рок во претходната недела",
+  "filter-due-next-month": "Рок следниот месец",
   "maximize-window": "Зголеми",
   "minimize-window": "Намали",
   "card-comments-title": "Оваа карта има %s коментар.",

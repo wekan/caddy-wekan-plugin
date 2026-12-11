@@ -1,4 +1,7 @@
 {
+  "filter-due-any": "Itariki iyo ari yo yose ntarengwa (harimo n'adafite itariki)",
+  "filter-due-previous-week": "Bigomba kurangira mu cyumweru gishize",
+  "filter-due-next-month": "Bigomba kurangira mu kwezi gutaha",
   "maximize-window": "Agura",
   "minimize-window": "Gabanya",
   "card-comments-title": "Iyi karita ifite igitekerezo %s.",

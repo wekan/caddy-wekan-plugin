@@ -1,4 +1,7 @@
 {
+  "filter-due-any": "Било који рок (укључујући без рока)",
+  "filter-due-previous-week": "Рок у претходној недељи",
+  "filter-due-next-month": "Рок следећег месеца",
   "maximize-window": "Увећај",
   "minimize-window": "Умањи",
   "card-comments-title": "На овој картици у расправи је исказано %s мишљења.",

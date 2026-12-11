@@ -1,4 +1,7 @@
 {
+  "filter-due-any": "Теләсә кайсы соңгы вакыт (билгеләнмәгәннәре дә)",
+  "filter-due-previous-week": "Соңгы вакыты узган атнада",
+  "filter-due-next-month": "Соңгы вакыты киләсе айда",
   "maximize-window": "Зурайту",
   "minimize-window": "Кечерәйтү",
   "card-comments-title": "Бу карточкада %s аңлатма бар.",

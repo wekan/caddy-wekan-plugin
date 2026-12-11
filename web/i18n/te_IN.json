@@ -1,4 +1,7 @@
 {
+  "filter-due-any": "ఏ గడువు తేదీ అయినా (గడువు లేనివాటితో సహా)",
+  "filter-due-previous-week": "గత వారంలో గడువు ముగిసినవి",
+  "filter-due-next-month": "వచ్చే నెలలో గడువు ముగిసేవి",
   "maximize-window": "గరిష్టీకరించండి",
   "minimize-window": "కనిష్టీకరించండి",
   "card-comments-title": "ఈ కార్డ్‌లో %s వ్యాఖ్య ఉంది.",

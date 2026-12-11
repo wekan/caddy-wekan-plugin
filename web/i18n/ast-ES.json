@@ -1,4 +1,7 @@
 {
+  "filter-due-any": "Cualquier vencimientu (tamién ensin fecha)",
+  "filter-due-previous-week": "Vencimientu na selmana anterior",
+  "filter-due-next-month": "Vencimientu'l mes que vien",
   "maximize-window": "Maximizar",
   "minimize-window": "Minimizar",
   "card-comments-title": "Esta tarxeta tien %s comentariu.",

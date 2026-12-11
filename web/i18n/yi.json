@@ -1,4 +1,7 @@
 {
+  "filter-due-any": "יעדער טערמין (אויך אָן אַ טערמין)",
+  "filter-due-previous-week": "טערמין אין דער פֿאַרגאַנגענער וואָך",
+  "filter-due-next-month": "טערמין אינעם קומענדיקן חודש",
   "maximize-window": "מאַקסימיזירן",
   "minimize-window": "מינימיזירן",
   "card-comments-title": "די קאָרט האט %s באַמערקונג.",

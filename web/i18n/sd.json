@@ -1,4 +1,7 @@
 {
+  "filter-due-any": "ڪا به آخري تاريخ (بغير تاريخ وارا به شامل)",
+  "filter-due-previous-week": "آخري تاريخ گذريل هفتي ۾",
+  "filter-due-next-month": "آخري تاريخ ايندڙ مهيني ۾",
   "maximize-window": "وڌ ۾ وڌ ڪريو",
   "minimize-window": "گهٽ ۾ گهٽ ڪريو",
   "card-comments-title": "هن ڪارڊ تي %s تبصرو آهي.",

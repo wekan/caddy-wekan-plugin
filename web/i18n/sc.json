@@ -1,4 +1,7 @@
 {
+  "filter-due-any": "Cale si siat data de iscadèntzia (fintzas sena data)",
+  "filter-due-previous-week": "Iscadèntzia in sa chida passada",
+  "filter-due-next-month": "Iscadèntzia in su mese chi benit",
   "maximize-window": "Ismànnia",
   "minimize-window": "Mìnima",
   "card-comments-title": "Custa carta tenet %s cummentu.",

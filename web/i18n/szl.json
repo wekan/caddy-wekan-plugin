@@ -1,4 +1,7 @@
 {
+  "filter-due-any": "Dowolny termin (tyż bez terminu)",
+  "filter-due-previous-week": "Termin we zeszłym tydniu",
+  "filter-due-next-month": "Termin we prziszłym miesiōncu",
   "maximize-window": "Maksymalizuj",
   "minimize-window": "Minimalizuj",
   "card-comments-title": "Ta karta ma %s kōmyntŏrzy.",

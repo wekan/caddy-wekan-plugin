@@ -1,4 +1,7 @@
 {
+  "filter-due-any": "Мӗнле вӗҫлев кунӗ те (кунӗ ҫукки те)",
+  "filter-due-previous-week": "Иртнӗ эрнере вӗҫлемелли",
+  "filter-due-next-month": "Ҫитес уйӑхра вӗҫлемелли",
   "maximize-window": "Пысӑклатас",
   "minimize-window": "Пӗчӗклетес",
   "card-comments-title": "Ҫак карточкӑра %s хушса калани пур.",

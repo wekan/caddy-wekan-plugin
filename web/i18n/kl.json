@@ -1,4 +1,7 @@
 {
+  "filter-due-any": "Naammassiffissaq sunaluunnii (peqanngitsut ilanngullugit)",
+  "filter-due-previous-week": "Sapaatip akunnerani kingullermi naammassisussaavoq",
+  "filter-due-next-month": "Qaammatip tulliani naammassisussaavoq",
   "maximize-window": "Annerpaaffissaanut angillisiguk",
   "minimize-window": "Minnerpaaffissaanut mikillisiguk",
   "card-comments-title": "Kortsi una %s-mik oqaaseqaateqarpoq.",

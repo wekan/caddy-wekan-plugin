@@ -1,4 +1,7 @@
 {
+  "filter-due-any": "Qualsiasi scadenza (anche nessuna)",
+  "filter-due-previous-week": "In scadenza nella settimana precedente",
+  "filter-due-next-month": "In scadenza il mese prossimo",
   "maximize-window": "Massimizza",
   "minimize-window": "Minimizza",
   "card-comments-title": "Questa scheda ha %s commento.",

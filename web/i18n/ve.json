@@ -1,4 +1,7 @@
 {
+  "filter-due-any": "Datumu iṅwe na iṅwe ya u fhedza (na dzi si na datumu)",
+  "filter-due-previous-week": "Yo vha yo tea u fhela kha vhege yo fhiraho",
+  "filter-due-next-month": "I tea u fhela ṅwedzi u ḓaho",
   "maximize-window": "Hulisa",
   "minimize-window": "Ṱhukhufhadza",
   "card-comments-title": "Khadi iḽi ḽi na mihumbulo ya %s.",

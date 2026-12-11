@@ -1,4 +1,7 @@
 {
+  "filter-due-any": "कोनो अन्तिम तारीख (बिनु तारीखक सेहो)",
+  "filter-due-previous-week": "पछिला सप्ताह पूरा होयबाक छल",
+  "filter-due-next-month": "अगिला मास पूरा होयबाक अछि",
   "maximize-window": "अधिकतम करू",
   "minimize-window": "न्यूनतम करू",
   "card-comments-title": "एहि कार्ड पर %s टिप्पणी अछि।",

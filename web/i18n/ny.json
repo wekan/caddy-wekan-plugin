@@ -1,4 +1,7 @@
 {
+  "filter-due-any": "Deti lililonse lomalizira (kuphatikiza opanda deti)",
+  "filter-due-previous-week": "Zoyenera kumalizidwa sabata yapitayo",
+  "filter-due-next-month": "Zoyenera kumalizidwa mwezi wamawa",
   "maximize-window": "Kulitsani",
   "minimize-window": "Chepetsani",
   "card-comments-title": "Khadi ili lili ndi ndemanga %s.",

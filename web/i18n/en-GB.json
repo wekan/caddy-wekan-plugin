@@ -1,4 +1,7 @@
 {
+  "filter-due-any": "Any due date (including none)",
+  "filter-due-previous-week": "Due in the previous week",
+  "filter-due-next-month": "Due next month",
   "maximize-window": "Maximize",
   "minimize-window": "Minimize",
   "card-comments-title": "This card has %s comment.",

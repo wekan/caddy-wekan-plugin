@@ -1,4 +1,7 @@
 {
+  "filter-due-any": "วันครบกำหนดใดก็ได้ (รวมที่ไม่มี)",
+  "filter-due-previous-week": "ครบกำหนดในสัปดาห์ก่อน",
+  "filter-due-next-month": "ครบกำหนดเดือนหน้า",
   "maximize-window": "ขยายใหญ่สุด",
   "minimize-window": "ย่อเล็กสุด",
   "card-comments-title": "การ์ดนี้มี %s ความเห็น.",

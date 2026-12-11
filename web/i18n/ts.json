@@ -1,4 +1,7 @@
 {
+  "filter-due-any": "Siku rihi na rihi ro heta (ku katsa lama nga riki na rona)",
+  "filter-due-previous-week": "Leswi faneleke ku hela vhiki leri hundzeke",
+  "filter-due-next-month": "Leswi faneleke ku hela n’hweti leyi taka",
   "maximize-window": "Kurisa",
   "minimize-window": "Hunguta",
   "card-comments-title": "Khadi leri ri na mbulavulo wa %s.",

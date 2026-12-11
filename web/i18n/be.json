@@ -1,4 +1,7 @@
 {
+  "filter-due-any": "Любы тэрмін (у тым ліку без тэрміну)",
+  "filter-due-previous-week": "Тэрмін на мінулым тыдні",
+  "filter-due-next-month": "Тэрмін у наступным месяцы",
   "maximize-window": "Разгарнуць",
   "minimize-window": "Згарнуць",
   "card-comments-title": "Гэтая картка мае %s каментарыяў.",

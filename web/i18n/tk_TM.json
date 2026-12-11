@@ -1,4 +1,7 @@
 {
+  "filter-due-any": "Islendik möhlet (möhleti ýoklar hem girýär)",
+  "filter-due-previous-week": "Möhleti geçen hepde dolan",
+  "filter-due-next-month": "Möhleti indiki aý dolýan",
   "maximize-window": "Ulalt",
   "minimize-window": "Kiçelt",
   "card-comments-title": "Bu kartoçkada %s teswir bar.",

@@ -1,4 +1,7 @@
 {
+  "filter-due-any": "Ban don o don (don tɛ minnu la, olu fana b’a la)",
+  "filter-due-previous-week": "A ka kan ka ban dɔgɔkun tɛmɛnen na",
+  "filter-due-next-month": "A ka kan ka ban kalo nata la",
   "maximize-window": "Bonya",
   "minimize-window": "Dɔgɔya",
   "card-comments-title": "Karata in bɛ ni kuma %s ye.",

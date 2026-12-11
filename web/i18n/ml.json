@@ -1,4 +1,7 @@
 {
+  "filter-due-any": "ഏത് അവസാന തീയതിയും (തീയതിയില്ലാത്തവ ഉൾപ്പെടെ)",
+  "filter-due-previous-week": "കഴിഞ്ഞ ആഴ്ച പൂർത്തിയാക്കേണ്ടത്",
+  "filter-due-next-month": "അടുത്ത മാസം പൂർത്തിയാക്കേണ്ടത്",
   "maximize-window": "പരമാവധിയാക്കുക",
   "minimize-window": "ചെറുതാക്കുക",
   "card-comments-title": "ഈ കാർഡിന് %s അഭിപ്രായമുണ്ട്.",

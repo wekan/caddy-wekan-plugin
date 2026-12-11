@@ -1,4 +1,7 @@
 {
+  "filter-due-any": "Forzh peseurt deiziad termen (pe hep hini)",
+  "filter-due-previous-week": "Termen e-pad ar sizhun gent",
+  "filter-due-next-month": "Termen er miz a zeu",
   "maximize-window": "Brasaat",
   "minimize-window": "Bihanaat",
   "card-comments-title": "%s evezhiadenn zo gant ar gartenn-mañ.",

@@ -1,4 +1,7 @@
 {
+  "filter-due-any": "هەر بەروارێکی کۆتایی (بێ بەروارەکانیش)",
+  "filter-due-previous-week": "بەرواری کۆتایی لە هەفتەی ڕابردوودا",
+  "filter-due-next-month": "بەرواری کۆتایی لە مانگی داهاتوودا",
   "maximize-window": "گەورە بکە",
   "minimize-window": "بچووک بکە",
   "card-comments-title": "ئەم کارتەت %s لێدوانی هەیە.",

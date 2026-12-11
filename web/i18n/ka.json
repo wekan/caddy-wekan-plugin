@@ -1,4 +1,7 @@
 {
+  "filter-due-any": "ნებისმიერი ვადა (ვადის არმქონეთა ჩათვლით)",
+  "filter-due-previous-week": "ვადა გასულ კვირაში",
+  "filter-due-next-month": "ვადა მომავალ თვეში",
   "maximize-window": "გადიდება",
   "minimize-window": "დაპატარავება",
   "card-comments-title": "ამ ბარათს ჰქონდა%s კომენტარი.",

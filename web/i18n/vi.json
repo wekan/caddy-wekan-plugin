@@ -1,4 +1,7 @@
 {
+  "filter-due-any": "Bất kỳ hạn chót nào (kể cả chưa có)",
+  "filter-due-previous-week": "Đến hạn trong tuần trước",
+  "filter-due-next-month": "Đến hạn vào tháng sau",
   "maximize-window": "Phóng to",
   "minimize-window": "Thu nhỏ",
   "card-comments-title": "Thẻ này có %s bình luận.",

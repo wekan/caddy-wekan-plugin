@@ -1,4 +1,7 @@
 {
+  "filter-due-any": "যেকোনো নির্ধারিত তারিখ (তারিখ না থাকলেও)",
+  "filter-due-previous-week": "গত সপ্তাহে নির্ধারিত",
+  "filter-due-next-month": "পরের মাসে নির্ধারিত",
   "maximize-window": "সর্বাধিক করুন",
   "minimize-window": "সর্বনিম্ন করুন",
   "card-comments-title": "এই কার্ডে %sটি মন্তব্য আছে।",

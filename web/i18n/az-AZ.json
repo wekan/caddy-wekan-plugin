@@ -1,4 +1,7 @@
 {
+  "filter-due-any": "İstənilən son tarix (tarixsizlər daxil olmaqla)",
+  "filter-due-previous-week": "Son tarixi əvvəlki həftədə olanlar",
+  "filter-due-next-month": "Son tarixi gələn ayda olanlar",
   "maximize-window": "Maksimuma çatdır",
   "minimize-window": "Minimuma endir",
   "card-comments-title": "Bu kartda %s şərhi var.",
