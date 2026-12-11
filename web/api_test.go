@@ -17,6 +17,19 @@ func call(t *testing.T, method, u, token, reqBody string, out any) int {
 	if token != "" {
 		req.Header.Set("Authorization", "Bearer "+token)
 	}
+	if method == http.MethodPut && (strings.HasSuffix(u, "/title") || strings.Contains(u, "/lists/") || strings.Contains(u, "/swimlanes/")) {
+		readURL := strings.TrimSuffix(u, "/title")
+		read, _ := http.NewRequest(http.MethodGet, readURL, nil)
+		read.Header.Set("Authorization", "Bearer "+token)
+		snapshot, err := testClient.Do(read)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if tag := snapshot.Header.Get("ETag"); tag != "" {
+			req.Header.Set("If-Match", tag)
+		}
+		snapshot.Body.Close()
+	}
 	res, err := testClient.Do(req)
 	if err != nil {
 		t.Fatal(err)

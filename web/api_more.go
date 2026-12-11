@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
+	"maps"
 	"math"
 	"net/http"
 	"slices"
@@ -103,7 +104,7 @@ func (s *Server) apiGetOne(coll string) apiHandler {
 	return func(w http.ResponseWriter, r *http.Request, u *User) {
 		if b := s.apiBoardFor(w, r, u, false); b != nil {
 			if doc := s.oneOf(w, r, b, coll); doc != nil {
-				writeJSON(w, http.StatusOK, doc)
+				writeRESTRevision(w, doc, maps.Clone(doc))
 			}
 		}
 	}
@@ -130,6 +131,9 @@ func (s *Server) apiRename(coll string) apiHandler {
 		}
 		doc := s.oneOf(w, r, b, coll)
 		if doc == nil {
+			return
+		}
+		if !checkRESTRevision(w, r, doc) {
 			return
 		}
 		var req map[string]any
@@ -219,10 +223,22 @@ func (s *Server) apiRename(coll string) apiHandler {
 			return
 		}
 		set["modifiedAt"] = time.Now().UTC()
-		if _, err := s.entityUpdateOne(r.Context(), u.ID, strings.TrimSuffix(coll, "s"), bson.M{"_id": doc["_id"], "boardId": b.ID},
-			bson.M{"$set": set}); err != nil {
+		ctx := r.Context()
+		store := s.db.Collection(coll)
+		result, err := store.UpdateOne(ctx, restRevisionScope(doc, set), bson.M{"$set": set})
+		if err != nil {
 			apiError(w, http.StatusInternalServerError, err.Error())
 			return
+		}
+		if result.MatchedCount == 0 {
+			apiError(w, http.StatusPreconditionFailed, "Revision no longer matches")
+			return
+		}
+		if result.ModifiedCount != 0 {
+			var after bson.M
+			if store.FindOne(ctx, bson.M{"_id": doc["_id"]}).Decode(&after) == nil {
+				s.recordEntityUpdate(ctx, u.ID, strings.TrimSuffix(coll, "s"), doc, after, bson.M{"$set": set})
+			}
 		}
 		if lane != "" && lane != docString(doc, "swimlaneId") {
 			if _, err := s.db.Collection("cards").UpdateMany(r.Context(),

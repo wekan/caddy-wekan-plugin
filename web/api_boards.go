@@ -71,6 +71,15 @@ func (s *Server) apiBoardTitle(w http.ResponseWriter, r *http.Request, u *User) 
 	if b == nil {
 		return
 	}
+	var doc bson.M
+	ctx := r.Context()
+	if err := s.db.Collection("boards").FindOne(ctx, bson.M{"_id": b.ID}).Decode(&doc); err != nil {
+		apiError(w, http.StatusNotFound, "Board not found")
+		return
+	}
+	if !checkRESTRevision(w, r, doc) {
+		return
+	}
 	var req struct {
 		Title string `json:"title"`
 	}
@@ -83,8 +92,14 @@ func (s *Server) apiBoardTitle(w http.ResponseWriter, r *http.Request, u *User) 
 		apiError(w, http.StatusBadRequest, "a board needs a title")
 		return
 	}
-	if _, err := s.db.Collection("boards").UpdateOne(r.Context(), bson.M{"_id": b.ID}, bson.M{"$set": bson.M{"title": title, "slug": slugify(title)}}); err != nil {
+	set := bson.M{"title": title, "slug": slugify(title)}
+	res, err := s.db.Collection("boards").UpdateOne(ctx, restRevisionScope(doc, set), bson.M{"$set": set})
+	if err != nil {
 		apiError(w, http.StatusInternalServerError, err.Error())
+		return
+	}
+	if res.MatchedCount == 0 {
+		apiError(w, http.StatusPreconditionFailed, "Revision no longer matches")
 		return
 	}
 	if title != b.Title {

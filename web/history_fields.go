@@ -500,17 +500,21 @@ func (s *Server) entityUpdateOne(ctx context.Context, userID, entity string, fil
 	afterSelector, selectorErr := historySelector(bson.M{"_id": before["_id"]})
 	if selectorErr == nil && before["_id"] != nil && coll.FindOne(ctx, afterSelector).Decode(&after) == nil {
 		u, _ := update.(bson.M)
-		s.recordFieldChanges(ctx, userID, entity, plain(before).(map[string]any), plain(after).(map[string]any), updateFields(u))
-		if (entity == "list" || entity == "swimlane") && slices.Contains(updateFields(u), "title") &&
-			docString(before, "title") != docString(after, "title") {
-			kind, field := "changedListTitle", "listId"
-			if entity == "swimlane" {
-				kind, field = "changedSwimlaneTitle", "swimlaneId"
-			}
-			s.activity(ctx, userID, kind, bson.M{"boardId": after["boardId"], field: after["_id"], "title": after["title"]}) // document, not a filter
-		}
+		s.recordEntityUpdate(ctx, userID, entity, before, after, u)
 	}
 	return res, nil
+}
+
+func (s *Server) recordEntityUpdate(ctx context.Context, userID, entity string, before, after, u bson.M) {
+	s.recordFieldChanges(ctx, userID, entity, plain(before).(map[string]any), plain(after).(map[string]any), updateFields(u))
+	if (entity == "list" || entity == "swimlane") && slices.Contains(updateFields(u), "title") &&
+		docString(before, "title") != docString(after, "title") {
+		kind, field := "changedListTitle", "listId"
+		if entity == "swimlane" {
+			kind, field = "changedSwimlaneTitle", "swimlaneId"
+		}
+		s.activity(ctx, userID, kind, bson.M{"boardId": after["boardId"], field: after["_id"], "title": after["title"]}) // document, not a filter
+	}
 }
 
 // historyPositionChange is timeHistory.js positionChange: a card moved - its

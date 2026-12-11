@@ -371,15 +371,21 @@ func (s *Server) apiBoardCan(w http.ResponseWriter, r *http.Request, u *User, ca
 
 func (s *Server) apiBoard(w http.ResponseWriter, r *http.Request, u *User) {
 	if b := s.apiBoardFor(w, r, u, false); b != nil {
-		var domains *[]boardDomain
-		if u.IsAdmin || b.MemberOf(u.ID) {
-			current := s.domainsOf(r, b.ID)
-			domains = &current
+		var doc bson.M
+		if err := s.db.Collection("boards").FindOne(r.Context(), bson.M{"_id": b.ID}).Decode(&doc); err != nil {
+			apiError(w, http.StatusNotFound, "Board not found")
+			return
 		}
-		writeJSON(w, http.StatusOK, struct {
-			*Board
-			Domains *[]boardDomain `json:"domains,omitempty"`
-		}{Board: b, Domains: domains})
+		encoded, err := json.Marshal(b)
+		var payload bson.M
+		if err != nil || json.Unmarshal(encoded, &payload) != nil {
+			apiError(w, http.StatusInternalServerError, "Could not encode board")
+			return
+		}
+		if u.IsAdmin || b.MemberOf(u.ID) {
+			payload["domains"] = s.domainsOf(r, b.ID)
+		}
+		writeRESTRevision(w, doc, payload)
 	}
 }
 
