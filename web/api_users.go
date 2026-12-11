@@ -117,6 +117,10 @@ func (s *Server) apiEditUser(w http.ResponseWriter, r *http.Request, u *User) {
 	ctx := r.Context()
 	switch {
 	case req.Action == "takeOwnership":
+		if id == u.ID {
+			writeJSON(w, http.StatusOK, []map[string]string{})
+			return
+		}
 		// The admin takes the user's place on every board the user administers.
 		cur, err := s.db.Collection("boards").Find(ctx, bson.M{"members": bson.M{"$elemMatch": bson.M{"userId": eq(id), "isAdmin": true}}},
 			options.Find().SetSort(bson.D{{Key: "sort", Value: 1}}))
