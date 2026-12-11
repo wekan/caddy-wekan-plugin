@@ -57,6 +57,14 @@ func thumbnailMIME(a *Attachment) string {
 	typ := strings.ToLower(strings.TrimSpace(strings.SplitN(a.Type, ";", 2)[0]))
 	if typ == "application/octet-stream" {
 		switch strings.ToLower(filepath.Ext(a.Name)) {
+		case ".png":
+			return "image/png"
+		case ".jpg", ".jpeg":
+			return "image/jpeg"
+		case ".bmp":
+			return "image/bmp"
+		case ".ico":
+			return "image/x-icon"
 		case ".webp":
 			return "image/webp"
 		case ".gif":

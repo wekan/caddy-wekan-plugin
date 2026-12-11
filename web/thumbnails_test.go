@@ -20,6 +20,7 @@ import (
 
 	"go.mongodb.org/mongo-driver/v2/bson"
 
+	"golang.org/x/image/bmp"
 	"golang.org/x/image/tiff"
 )
 
@@ -562,10 +563,10 @@ func TestAttachmentThumbnails(t *testing.T) {
 			"meta": bson.M{"boardId": b.ID, "cardId": "c"}, "uploadedAt": time.Now()})
 		_ = os.WriteFile(filepath.Join(w.s.FilesDir, "attachments", id), data, 0o640)
 	}
-	file("thAlpha", "wide.png", "image/png", encode(img(2000, 1000, true), false))
-	file("thPhoto", "photo.jpg", "image/jpeg", encode(img(800, 600, false), true))
+	file("thAlpha", "wide.png", "application/octet-stream", encode(img(2000, 1000, true), false))
+	file("thPhoto", "photo.jpg", "application/octet-stream", encode(img(800, 600, false), true))
 	file("thSmall", "small.png", "image/png", encode(img(100, 100, false), false))
-	file("thIcon", "small.ico", "image/vnd.microsoft.icon", pngIcon(t, img(32, 16, true)))
+	file("thIcon", "small.ico", "application/octet-stream", pngIcon(t, img(32, 16, true)))
 	cursor := pngIcon(t, img(32, 16, true))
 	cursor[2] = 2
 	file("thCursor", "sample.CUR", "application/octet-stream", cursor)
@@ -585,6 +586,11 @@ func TestAttachmentThumbnails(t *testing.T) {
 	file("thTIFFBinary", "sample.TIFF", "application/octet-stream", tiffData.Bytes())
 	file("thWebPBinary", "sample.WEBP", "application/octet-stream", []byte(losslessWebPSample))
 	file("thBadWebP", "broken.webp", "application/octet-stream", []byte(losslessWebPSample[:26]))
+	var bmpData bytes.Buffer
+	if err := bmp.Encode(&bmpData, img(3, 2, false)); err != nil {
+		t.Fatal(err)
+	}
+	file("thBMPBinary", "sample.BMP", "application/octet-stream", bmpData.Bytes())
 	file("thQOI", "sample.qoi", "application/octet-stream", qoiFixture(1, 0xff, 100, 200, 40, 128))
 	file("thPPM", "sample.ppm", "application/octet-stream", []byte("P6\n2 1\n255\n\xff\x00\x00\x00\x00\xff"))
 	file("thFarbfeld", "sample.ff", "image/x-farbfeld", []byte(farbfeldSample))
@@ -619,7 +625,7 @@ func TestAttachmentThumbnails(t *testing.T) {
 	for id, want := range map[string]struct {
 		typ  string
 		w, h int
-	}{"thWebPBinary": {"image/jpeg", 1, 1}, "thGIFBinary": {"image/jpeg", 3, 2}, "thTIFFBinary": {"image/png", 4, 3}, "thCursor": {"image/png", 32, 16}, "thXBM": {"image/jpeg", 2, 1}, "thSunRaster": {"image/jpeg", 1, 2}, "thAlpha": {"image/png", 512, 256}, "thPhoto": {"image/jpeg", 512, 384}, "thSmall": {"image/jpeg", 100, 100}, "thIcon": {"image/png", 32, 16}, "thQOI": {"image/png", 1, 1}, "thPPM": {"image/jpeg", 2, 1}, "thFarbfeld": {"image/png", 1, 1}, "thFarbfeldSuffix": {"image/png", 1, 1}, "thFarbfeldBinary": {"image/png", 1, 1}, "thWBMP": {"image/jpeg", 2, 1}, "thWBMPSuffix": {"image/jpeg", 2, 1}, "thPAM": {"image/png", 2, 1}, "thPAMSuffix": {"image/png", 2, 1}, "thTarga": {"image/png", 1, 1}, "thTGASuffix": {"image/jpeg", 2, 1}, "thPCX": {"image/jpeg", 2, 1}, "thPCXSuffix": {"image/jpeg", 2, 1}, "thBitmapIcon": {"image/png", 2, 1}} {
+	}{"thBMPBinary": {"image/jpeg", 3, 2}, "thWebPBinary": {"image/jpeg", 1, 1}, "thGIFBinary": {"image/jpeg", 3, 2}, "thTIFFBinary": {"image/png", 4, 3}, "thCursor": {"image/png", 32, 16}, "thXBM": {"image/jpeg", 2, 1}, "thSunRaster": {"image/jpeg", 1, 2}, "thAlpha": {"image/png", 512, 256}, "thPhoto": {"image/jpeg", 512, 384}, "thSmall": {"image/jpeg", 100, 100}, "thIcon": {"image/png", 32, 16}, "thQOI": {"image/png", 1, 1}, "thPPM": {"image/jpeg", 2, 1}, "thFarbfeld": {"image/png", 1, 1}, "thFarbfeldSuffix": {"image/png", 1, 1}, "thFarbfeldBinary": {"image/png", 1, 1}, "thWBMP": {"image/jpeg", 2, 1}, "thWBMPSuffix": {"image/jpeg", 2, 1}, "thPAM": {"image/png", 2, 1}, "thPAMSuffix": {"image/png", 2, 1}, "thTarga": {"image/png", 1, 1}, "thTGASuffix": {"image/jpeg", 2, 1}, "thPCX": {"image/jpeg", 2, 1}, "thPCXSuffix": {"image/jpeg", 2, 1}, "thBitmapIcon": {"image/png", 2, 1}} {
 		res, data := get(cl, id)
 		if res.StatusCode != 200 || res.Header.Get("Content-Type") != want.typ {
 			t.Errorf("%s: %d %s", id, res.StatusCode, res.Header.Get("Content-Type"))
