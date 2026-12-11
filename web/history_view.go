@@ -128,10 +128,12 @@ func historySummary(lang string, row, content map[string]any) string {
 			return tr(lang, key)
 		}
 	}
-	if docString(row, "entityType") == "attachment" && docString(content, "field") == "name" {
+	entity, field := docString(row, "entityType"), docString(content, "field")
+	if (entity == "attachment" && field == "name") ||
+		((entity == "checklist" || entity == "checklistItem") && field == "title") {
 		before, _ := row["previousContent"].(map[string]any)
 		oldName, name := docString(before, "value"), docString(content, "value")
-		if docString(before, "field") == "name" && oldName != "" && name != "" && oldName != name {
+		if docString(before, "field") == field && oldName != "" && name != "" && oldName != name {
 			return oldName + " → " + name
 		}
 	}
