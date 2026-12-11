@@ -152,11 +152,21 @@ func (s *Server) apiEditDropdownItem(w http.ResponseWriter, r *http.Request, u *
 		changed := false
 		for i, e := range items {
 			d, _ := e.(bson.D)
-			option := docMap(d)
-			if option["_id"] == item {
-				option["name"] = name
-				items[i], changed = option, true
+			if docMap(d)["_id"] != item {
+				continue
 			}
+			option := append(bson.D(nil), d...)
+			renamed := false
+			for j := range option {
+				if option[j].Key == "name" {
+					option[j].Value = name
+					renamed = true
+				}
+			}
+			if !renamed {
+				option = append(option, bson.E{Key: "name", Value: name})
+			}
+			items[i], changed = option, true
 		}
 		if changed {
 			saved, err := s.saveDropdownRename(r.Context(), f["_id"], b.ID, previous, items)

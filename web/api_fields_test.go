@@ -4,6 +4,7 @@ import (
 	"context"
 	"os"
 	"path/filepath"
+	"reflect"
 	"regexp"
 	"strings"
 	"testing"
@@ -65,6 +66,20 @@ func TestRESTCustomFieldEditAndDropdownItems(t *testing.T) {
 	if code := call(t, "PUT", field, a, metadata, nil); code != 200 {
 		t.Fatalf("replace dropdown metadata: %d", code)
 	}
+	ordered := bson.D{
+		{Key: "openProjectHref", Value: "/api/v3/users/9"},
+		{Key: "_id", Value: "mapped"},
+		{Key: "name", Value: "Mapped"},
+		{Key: "openProjectLabel", Value: "Imported"},
+		{Key: "openProjectWeight", Value: "1.25"},
+		{Key: "openProjectUnweighted", Value: false},
+		{Key: "extra", Value: int64(9007199254740993)},
+	}
+	if _, err := w.db.Collection("customFields").UpdateOne(ctx, bson.M{"_id": f.ID},
+		bson.M{"$set": bson.M{"settings.dropdownItems": bson.A{ordered}}}); err != nil {
+		t.Fatal(err)
+	}
+	ordered = docMap(get()["settings"].(bson.D))["dropdownItems"].(bson.A)[0].(bson.D)
 	if code := call(t, "PUT", field+"/dropdown-items/mapped", a, `{"name":"Renamed"}`, nil); code != 200 {
 		t.Fatalf("rename mapped option: %d", code)
 	}
@@ -72,7 +87,16 @@ func TestRESTCustomFieldEditAndDropdownItems(t *testing.T) {
 	if len(items) != 1 {
 		t.Fatalf("expected one replacement option: %v", items)
 	}
-	mapped := docMap(items[0].(bson.D))
+	savedOption := items[0].(bson.D)
+	for i := range ordered {
+		if ordered[i].Key == "name" {
+			ordered[i].Value = "Renamed"
+		}
+	}
+	if !reflect.DeepEqual(savedOption, ordered) {
+		t.Fatalf("rename changed field ordering or typed metadata: %v", savedOption)
+	}
+	mapped := docMap(savedOption)
 	for key, expected := range map[string]any{
 		"name": "Renamed", "openProjectHref": "/api/v3/users/9",
 		"openProjectLabel": "Imported", "openProjectWeight": "1.25", "openProjectUnweighted": false,
@@ -103,6 +127,9 @@ func TestRESTCustomFieldEditAndDropdownItems(t *testing.T) {
 	}
 	importedOption := docMap(importedOptions[0].(bson.D))
 	for key, expected := range mapped {
+		if key == "extra" {
+			continue
+		}
 		if importedOption[key] != expected {
 			t.Errorf("imported %s = %v, want %v", key, importedOption[key], expected)
 		}
