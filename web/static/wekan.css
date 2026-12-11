@@ -538,11 +538,11 @@ body.is-dragging-checklist-item { user-select: none; -webkit-user-select: none; 
 .js-card-customfield-stringtemplate-item { display: block; width: 100%; margin-bottom: .2em; }
 .card-details-item-customfield { min-width: 8em; }
 .card-details-item-customfield .is-editable { cursor: pointer; }
-.card-details-section-menu { margin-left: .4em; text-decoration: none; }
+.card-details-section-menu { margin-inline-start: .4em; text-decoration: none; }
 .js-card-custom-field-checkbox { cursor: pointer; display: inline-flex; }
-.js-copy-custom-field { text-decoration: none; margin-right: .3em; }
+.js-copy-custom-field { text-decoration: none; margin-inline-end: .3em; }
 .js-copy-custom-field.is-copied::after { content: " \2713"; color: #3cb500; }
-.js-pop-over li.item .js-select-field { background: none; border: 0; display: flex; gap: .5em; align-items: center; width: 100%; text-align: left; cursor: pointer; padding: .3em .5em; }
+.js-pop-over li.item .js-select-field { background: none; border: 0; display: flex; gap: .5em; align-items: center; width: 100%; text-align: start; cursor: pointer; padding: .3em .5em; }
 /* WeKan's forms.css materialCheckBox, wherever the card details and their
    pop-overs show one: a square, the tick when it is on. */
 .card-details .materialCheckBox, .js-pop-over .materialCheckBox { display: inline-block; position: relative; width: 13px; height: 13px; border: 2px solid #5a5a5a; border-radius: 1px; flex: none; cursor: pointer; box-sizing: content-box; }
