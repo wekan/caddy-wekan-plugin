@@ -13,6 +13,7 @@ func TestXBMThumbnail(t *testing.T) {
 	for _, source := range []string{
 		"static unsigned char example_bits[] = {0x01, /* row */ 0x02};",
 		"static short example_bits[] = {0x0001, 0x0002,};",
+		"static unsigned char example_bits[] = {0x01, 0x02}; /* trailing comment */",
 	} {
 		img, err := decodeThumbnailXBM([]byte(header + source))
 		if err != nil {
@@ -37,6 +38,8 @@ func TestXBMThumbnail(t *testing.T) {
 		"static char example_bits[] = {0x01};",
 		"static char example_bits[] = {0x100, 0x02};",
 		"static char example_bits[] = {0x01 0x02};",
+		"static char example_bits[] = {0x01, 0x02}; extra",
+		"static char example_bits[] = {0x01, 0x02}; /* unfinished",
 	} {
 		if _, err := decodeThumbnailXBM([]byte(header + source)); err == nil {
 			t.Errorf("accepted malformed bitmap: %s", source)
