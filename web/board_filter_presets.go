@@ -23,15 +23,26 @@ func (s *Server) boardFilterPresets(w http.ResponseWriter, r *http.Request, u *U
 	scope := bson.M{"boardId": b.ID, "ownerId": u.ID}
 	switch r.Method {
 	case http.MethodGet:
-		rows := []struct {
+		type presetRow struct {
 			ID    string `bson:"_id" json:"id"`
 			Name  string `bson:"name" json:"name"`
 			Query string `bson:"query" json:"query"`
-		}{}
-		cursor, err := coll.Find(r.Context(), scope, options.Find().SetSort(bson.D{{Key: "name", Value: 1}}))
-		if err != nil || cursor.All(r.Context(), &rows) != nil {
-			http.Error(w, "Could not read filters", http.StatusInternalServerError)
-			return
+			State bson.M `bson:"state" json:"state,omitempty"`
+		}
+		rows := []presetRow{}
+		for _, collection := range []string{"boardFilterPresets", "savedCardFilters"} {
+			var batch []presetRow
+			cursor, err := s.db.Collection(collection).Find(r.Context(), scope, options.Find().SetSort(bson.D{{Key: "name", Value: 1}}))
+			if err != nil || cursor.All(r.Context(), &batch) != nil {
+				http.Error(w, "Could not read filters", http.StatusInternalServerError)
+				return
+			}
+			if collection == "savedCardFilters" {
+				for i := range batch {
+					batch[i].ID = "wekan:" + batch[i].ID
+				}
+			}
+			rows = append(rows, batch...)
 		}
 		writeJSON(w, http.StatusOK, rows)
 	case http.MethodPost:

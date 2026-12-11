@@ -4066,7 +4066,8 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     select.replaceChildren(new Option('', ''));
     (await response.json()).forEach(function (preset) {
       var option = new Option(preset.name, preset.id);
-      option.dataset.query = preset.query;
+      option.dataset.query = preset.query || '';
+      if (preset.id.startsWith('wekan:')) option.dataset.wekanState = JSON.stringify(preset.state || null);
       select.add(option);
       if (preset.name === selectedName || preset.id === selected) select.value = preset.id;
     });
@@ -4100,13 +4101,55 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
   up.on('click', '.js-remove-filter-preset', function (event, button) {
     var panel = button.closest('.js-board-filter-presets');
     var id = panel.querySelector('.js-filter-preset-select').value;
+    if (id.startsWith('wekan:')) { presetStatus(panel, 'error'); return; }
     if (id) void changePreset(panel, { operation: 'delete', id: id }, 'deleted');
   });
+  function wekanPresetParams(state) {
+    if (!state || ![1, 2].includes(state.version) || !state.sets || !state.texts ||
+        !state.dateRange || !state.movementDate || !state.dateRecency || !state.columnAge) return null;
+    // Refuse presets with active filters the board cannot restore.
+    var keys = { labelIds: 'labels', excludedLabelIds: 'xlabels', members: 'member', assignees: 'assignee', userId: 'creator' };
+    var params = new URLSearchParams();
+    for (var field of Object.keys(state.sets)) {
+      var values = state.sets[field];
+      var supported = Object.hasOwn(keys, field);
+      if (!Array.isArray(values) || values.some(function (value) {
+        return value !== null && (typeof value !== 'string' || value.includes(','));
+      }) || (!supported && values.length)) return null;
+      if (supported) params.set(keys[field], values.map(function (value) { return value === null ? '__none__' : value; }).join(','));
+    }
+    if (state.texts.title || state.texts.lists || state.columnAge.listId ||
+        Object.keys(state.providers || {}).length) return null;
+    if (typeof state.texts.text !== 'string' || typeof state.texts.advanced !== 'string' ||
+        !['and', 'or'].includes(state.labelMode)) return null;
+    params.set('text', state.texts.text);
+    params.set('advanced', state.texts.advanced);
+    params.set('labelMode', state.labelMode);
+    params.set('createdRecency', state.dateRecency.createdAt || '');
+    params.set('modifiedRecency', state.dateRecency.modifiedAt || '');
+    var range = state.dateRange, movement = state.movementDate;
+    params.set('dateField', range.field || '');
+    params.set('dateFrom', range.from || '');
+    params.set('dateTo', range.to || '');
+    if (range.includeMissing) params.set('dateMissing', '1');
+    var offsets = movementRangeParams(movement.from || '', movement.to || '');
+    Object.keys(offsets).forEach(function (key) { params.set(key, offsets[key]); });
+    if (state.due !== null) {
+      if (!['noDate', 'past', 'today', 'tomorrow', 'previousweek', 'thisweek', 'nextweek', 'nextmonth'].includes(state.due)) return null;
+      var due = duePresetParams(state.due);
+      Object.keys(due).forEach(function (key) { params.set(key, due[key]); });
+    }
+    return params;
+  }
   up.on('click', '.js-apply-filter-preset', function (event, button) {
     var panel = button.closest('.js-board-filter-presets');
     var option = panel.querySelector('.js-filter-preset-select').selectedOptions[0];
     if (!option || !option.value) return;
     var params = new URLSearchParams(option.dataset.query), change = {};
+    if (option.dataset.wekanState) {
+      params = wekanPresetParams(JSON.parse(option.dataset.wekanState));
+      if (!params) { presetStatus(panel, 'error'); return; }
+    }
     Object.keys(boardFilterState()).forEach(function (key) {
       if (key !== 'sort' && key !== 'last') change[key] = params.get(key) || '';
     });
@@ -4208,36 +4251,42 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     var message = from && to && from > to ? form.dataset.invalid : '';
     dateRangeError(form, message);
     if (message) return;
+    setBoardFilterParams(movementRangeParams(from, to));
+  });
+  function movementRangeParams(from, to) {
     function offset(day, followingDay) {
       if (!day) return '';
       var midnight = new Date(day + 'T00:00:00');
       if (followingDay) midnight.setDate(midnight.getDate() + 1);
       return String(midnight.getTimezoneOffset());
     }
-    setBoardFilterParams({ movementFrom: from, movementTo: to,
-      movementStartOffset: offset(from, false), movementEndOffset: offset(to, true) });
-  });
+    return { movementFrom: from, movementTo: to,
+      movementStartOffset: offset(from, false), movementEndOffset: offset(to, true) };
+  }
   up.on('click', '.js-clear-movement-range', function (event, button) {
     dateRangeError(button.form, '');
     setBoardFilterParams({ movementFrom: '', movementTo: '', movementStartOffset: '', movementEndOffset: '' });
   });
-  up.on('change', '.js-due-preset', function (event, input) {
+  function duePresetParams(preset) {
     var from, until, now = new Date();
-    if (input.value === 'today' || input.value === 'tomorrow') {
+    if (preset === 'today' || preset === 'tomorrow') {
       from = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-      until = new Date(now.getFullYear(), now.getMonth(), now.getDate() + (input.value === 'today' ? 1 : 2));
-    } else if (['previousweek', 'thisweek', 'nextweek'].includes(input.value)) {
+      until = new Date(now.getFullYear(), now.getMonth(), now.getDate() + (preset === 'today' ? 1 : 2));
+    } else if (['previousweek', 'thisweek', 'nextweek'].includes(preset)) {
       var weekStart = Number(document.documentElement.dataset.startDay || 1);
       if (!Number.isInteger(weekStart) || weekStart < 0 || weekStart > 6) weekStart = 1;
-      var offset = { previousweek: -7, thisweek: 0, nextweek: 7 }[input.value];
+      var offset = { previousweek: -7, thisweek: 0, nextweek: 7 }[preset];
       var first = now.getDate() - (now.getDay() - weekStart + 7) % 7 + offset;
       from = new Date(now.getFullYear(), now.getMonth(), first);
       until = new Date(now.getFullYear(), now.getMonth(), first + 7);
-    } else if (input.value === 'nextmonth') {
+    } else if (preset === 'nextmonth') {
       from = new Date(now.getFullYear(), now.getMonth() + 1, 1);
       until = new Date(now.getFullYear(), now.getMonth() + 2, 1);
     }
-    setBoardFilterParams({ duePreset: input.value, dueFrom: from ? from.toISOString() : '', dueUntil: until ? until.toISOString() : '' });
+    return { duePreset: preset, dueFrom: from ? from.toISOString() : '', dueUntil: until ? until.toISOString() : '' };
+  }
+  up.on('change', '.js-due-preset', function (event, input) {
+    setBoardFilterParams(duePresetParams(input.value));
   });
   up.on('change', '.js-card-date-recency', function (event, input) {
     var change = {};
