@@ -112,7 +112,7 @@ func jsReplacement(repl, value string, m []int, names []string, hasNames bool, l
 // groups. Capture only the final iteration while keeping its name.
 var nestedExactLiteral = regexp.MustCompile(`^\((\?:|\?<[A-Za-z_][A-Za-z0-9_]*>)?([A-Za-z0-9])\{([0-9]{1,4})\}\)\{([0-9]{1,4})(,([0-9]{0,4}))?\}(\?)?$`)
 
-func flattenTemplateExactLiteral(pattern string) (string, bool) {
+func flattenTemplateExactLiteral(pattern string) (string, string, bool) {
 	start, end := "", ""
 	for _, anchor := range []string{`\A`, "^"} {
 		if body, ok := strings.CutPrefix(pattern, anchor); ok {
@@ -127,10 +127,11 @@ func flattenTemplateExactLiteral(pattern string) (string, bool) {
 		}
 	}
 	body, ok := flattenTemplateExactLiteralBody(pattern)
-	if !ok {
-		body, ok = expandTemplateBoundedGroup(pattern)
+	if ok {
+		return start + body + end, "", true
 	}
-	return start + body + end, ok
+	body, capture, ok := expandTemplateBoundedGroup(pattern)
+	return start + body + end, capture, ok
 }
 
 func flattenTemplateExactLiteralBody(pattern string) (string, bool) {
@@ -174,11 +175,12 @@ func flattenTemplateExactLiteralBody(pattern string) (string, bool) {
 
 var boundedTemplateGroup = regexp.MustCompile(`^\((\?:|\?<[A-Za-z_][A-Za-z0-9_]*>)?(.*)\)\{([0-9]{1,4})(?:,([0-9]{1,4}))?\}(\?)?$`)
 
-// Expand a bounded group without introducing new capture numbers.
-func expandTemplateBoundedGroup(pattern string) (string, bool) {
+// Expand a bounded group. Variable-count captures are collapsed to the last
+// participating iteration when substituting the match.
+func expandTemplateBoundedGroup(pattern string) (string, string, bool) {
 	match := boundedTemplateGroup.FindStringSubmatch(pattern)
 	if match == nil {
-		return "", false
+		return "", "", false
 	}
 	minimum, _ := strconv.Atoi(match[3])
 	maximum := minimum
@@ -187,27 +189,29 @@ func expandTemplateBoundedGroup(pattern string) (string, bool) {
 	}
 	group := "(?:" + match[2] + ")"
 	if minimum < 1 || maximum < minimum || maximum > 1000 || maximum*len(group) > maxTemplateValue {
-		return "", false
+		return "", "", false
 	}
 	parsed, err := syntax.Parse("("+match[2]+")", syntax.Perl)
 	if err != nil || parsed.Op != syntax.OpCapture || parsed.MaxCap() != 1 {
-		return "", false
+		return "", "", false
 	}
 	var prefix strings.Builder
 	// The optional iterations are nested so an earlier iteration's choices
 	// are explored before moving on to the next iteration.
 	const maxRangeExpansion = 64
 	if maximum-minimum > maxRangeExpansion {
-		return "", false
-	}
-	// A repeated prefix followed by the last capture is sound for an exact
-	// count. A variable count needs the same ordering for all iterations,
-	// which we can preserve for non-capturing ranges with nested optionals.
-	if maximum != minimum && match[1] != "?:" {
-		return "", false
+		return "", "", false
 	}
 	if maximum == minimum {
-		return strings.Repeat(group, minimum-1) + "(" + match[1] + match[2] + ")", true
+		return strings.Repeat(group, minimum-1) + "(" + match[1] + match[2] + ")", "", true
+	}
+	capture := ""
+	if match[1] != "?:" {
+		if maximum > maxRangeExpansion || !templateRegexConsumes(parsed.Sub[0]) {
+			return "", "", false
+		}
+		capture = "(" + match[1]
+		group = "(" + match[2] + ")"
 	}
 	prefix.WriteString(strings.Repeat(group, minimum))
 	for count := minimum; count < maximum; count++ {
@@ -216,7 +220,36 @@ func expandTemplateBoundedGroup(pattern string) (string, bool) {
 	for count := minimum; count < maximum; count++ {
 		prefix.WriteString(")?" + match[5])
 	}
-	return prefix.String(), true
+	return prefix.String(), capture, true
+}
+
+// A consuming group cannot leave an empty capture while testing a later
+// optional iteration.
+func templateRegexConsumes(re *syntax.Regexp) bool {
+	switch re.Op {
+	case syntax.OpLiteral:
+		return len(re.Rune) > 0
+	case syntax.OpCharClass, syntax.OpAnyChar, syntax.OpAnyCharNotNL:
+		return true
+	case syntax.OpCapture, syntax.OpPlus:
+		return templateRegexConsumes(re.Sub[0])
+	case syntax.OpRepeat:
+		return re.Min > 0 && templateRegexConsumes(re.Sub[0])
+	case syntax.OpConcat:
+		for _, child := range re.Sub {
+			if templateRegexConsumes(child) {
+				return true
+			}
+		}
+	case syntax.OpAlternate:
+		for _, child := range re.Sub {
+			if !templateRegexConsumes(child) {
+				return false
+			}
+		}
+		return len(re.Sub) > 0
+	}
+	return false
 }
 
 // templateRegexReplace is String.prototype.replace with new RegExp(regex,
@@ -238,9 +271,11 @@ func templateRegexReplace(value, pattern, flags, repl string) (string, bool) {
 	if prefix != "" {
 		prefix = "(?" + prefix + ")"
 	}
+	capture := ""
 	re, err := regexp.Compile(prefix + pattern)
 	if err != nil {
-		if literal, ok := flattenTemplateExactLiteral(pattern); ok {
+		if literal, logicalCapture, ok := flattenTemplateExactLiteral(pattern); ok {
+			capture = logicalCapture
 			re, err = regexp.Compile(prefix + literal)
 		}
 	}
@@ -249,6 +284,13 @@ func templateRegexReplace(value, pattern, flags, repl string) (string, bool) {
 	}
 	var b strings.Builder
 	names := re.SubexpNames()
+	if capture != "" {
+		name := strings.TrimSuffix(strings.TrimPrefix(capture, "(?<"), ">")
+		if capture == "(" {
+			name = ""
+		}
+		names = []string{"", name}
+	}
 	hasNames := false
 	for _, name := range names {
 		if name != "" {
@@ -258,6 +300,14 @@ func templateRegexReplace(value, pattern, flags, repl string) (string, bool) {
 	}
 	last := 0
 	for _, m := range re.FindAllStringSubmatchIndex(value, -1) {
+		if capture != "" {
+			for i := len(m) - 2; i >= 2; i -= 2 {
+				if m[i] >= 0 {
+					m = []int{m[0], m[1], m[i], m[i+1]}
+					break
+				}
+			}
+		}
 		b.WriteString(value[last:m[0]])
 		expanded, ok := jsReplacement(repl, value, m, names, hasNames, maxTemplateOutput-b.Len())
 		if !ok {
