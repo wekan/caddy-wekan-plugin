@@ -704,7 +704,7 @@ func formatKanri(d extBoard, now time.Time) []byte {
 		if color == "" {
 			color = "bg-elevation-2"
 		}
-		c := kanriCard{ID: i.CardID, Name: name, Description: i.Description, Color: color, Tasks: []kanriTask{}, Tags: tags}
+		c := kanriCard{ID: i.CardID, Name: name, Description: outlineCardBody(i), Color: color, Tasks: []kanriTask{}, Tags: tags}
 		if i.DueAt != "" {
 			due := i.DueAt
 			c.DueDate, c.IsDueDateCompleted = &due, i.DueComplete
