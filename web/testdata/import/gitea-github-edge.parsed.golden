@@ -24,13 +24,16 @@
       "swimlane_name": "Default",
       "date_due": "2026-12-01T00:00:00Z",
       "owner_username": "ann",
+      "assignees": [
+        "ann",
+        "bob",
+        "Carl"
+      ],
       "requested_by": "dee",
       "tags": [
         "bug",
         "plain",
         "milestone:v1",
-        "assignee:bob",
-        "assignee:Carl",
         "state_reason:not_planned"
       ],
       "comments": [
@@ -87,10 +90,6 @@
   ],
   "warnings": [],
   "unsupported": [
-    {
-      "path": "/0/assignees",
-      "reason": "only the first assignee becomes the task Owner; the rest are kept as tags"
-    },
     {
       "path": "/0/comments_data/1",
       "reason": "comment has no text; not imported"

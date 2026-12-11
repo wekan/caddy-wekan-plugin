@@ -88,6 +88,10 @@
       "name": "bob"
     },
     {
+      "key": "Carl",
+      "name": "Carl"
+    },
+    {
       "key": "eve",
       "name": "eve"
     },
@@ -104,6 +108,10 @@
     {
       "key": "bob",
       "name": "bob"
+    },
+    {
+      "key": "bob, jr",
+      "name": "bob, jr"
     }
   ],
   "gitea-wekan-gitea": [],
@@ -115,6 +123,10 @@
     {
       "key": "bob",
       "name": "bob"
+    },
+    {
+      "key": "Carl",
+      "name": "Carl"
     },
     {
       "key": "eve",
@@ -133,6 +145,10 @@
     {
       "key": "bob",
       "name": "bob"
+    },
+    {
+      "key": "bob, jr",
+      "name": "bob, jr"
     }
   ],
   "forgejo-wekan-forgejo": [],
@@ -144,6 +160,10 @@
     {
       "key": "bob",
       "name": "bob"
+    },
+    {
+      "key": "bob, jr",
+      "name": "bob, jr"
     }
   ],
   "gitlab-wekan-gitlab": [
