@@ -191,26 +191,42 @@ func (s *Server) crossBoardFields(ctx context.Context, u *User, card bson.M, fro
 // moveCardTo moves a card to a list and swimlane of another board, on top of
 // the list, and its comments, checklists and attachments with it (#6793).
 func (s *Server) moveCardTo(ctx context.Context, u *User, card bson.M, from, to *Board, swimlaneID, listID string, reasons ...string) error {
-	set, err := s.crossBoardFields(ctx, u, card, from, to)
+	var reason *string
+	if len(reasons) != 0 {
+		reason = &reasons[0]
+	}
+	set, err := s.crossBoardMoveFields(ctx, u, card, from, to, swimlaneID, listID, reason)
 	if err != nil {
 		return err
 	}
+	id, _ := card["_id"].(string)
+	if _, err := s.cardsUpdateOne(ctx, u.ID, bson.M{"_id": eq(id), "boardId": from.ID}, bson.M{"$set": set}); err != nil {
+		return err
+	}
+	s.finishCrossBoardMove(ctx, u, card, from, to, swimlaneID, listID, docString(set, "lastMoveReason"))
+	return nil
+}
+
+func (s *Server) crossBoardMoveFields(ctx context.Context, u *User, card bson.M, from, to *Board, swimlaneID, listID string, reason *string) (bson.M, error) {
+	set, err := s.crossBoardFields(ctx, u, card, from, to)
+	if err != nil {
+		return nil, err
+	}
 	set["boardId"], set["swimlaneId"], set["listId"] = to.ID, swimlaneID, listID
 	set["sort"], set["modifiedAt"] = s.topSort(ctx, to.ID, listID), time.Now().UTC()
-	reason := ""
-	if len(reasons) != 0 {
-		reason = reasons[0]
-		set["lastMoveReason"] = reason
+	if reason != nil {
+		set["lastMoveReason"] = *reason
 	}
 	// Its sprint and releases linked by name there, the rest of the board's
 	// own dropped (movedScrumMetadata), never pointing at the board left.
 	for k, v := range movedScrum(plain(card).(map[string]any), to.ID, s.scrumPlanningPair(ctx, from.ID, to.ID)) {
 		set[k] = v
 	}
+	return set, nil
+}
+
+func (s *Server) finishCrossBoardMove(ctx context.Context, u *User, card bson.M, from, to *Board, swimlaneID, listID, reason string) {
 	id, _ := card["_id"].(string)
-	if _, err := s.cardsUpdateOne(ctx, u.ID, bson.M{"_id": eq(id), "boardId": from.ID}, bson.M{"$set": set}); err != nil {
-		return err
-	}
 	byCard := bson.M{"cardId": eq(id)}
 	_, _ = s.db.Collection("card_comments").UpdateMany(ctx, byCard, bson.M{"$set": bson.M{"boardId": to.ID}})
 	_, _ = s.db.Collection("checklists").UpdateMany(ctx, bson.M{"cardId": eq(id), "boardId": bson.M{"$exists": true}}, bson.M{"$set": bson.M{"boardId": to.ID}})
@@ -219,7 +235,6 @@ func (s *Server) moveCardTo(ctx context.Context, u *User, card bson.M, from, to 
 	title, _ := card["title"].(string)
 	s.activity(ctx, u.ID, "moveCard", bson.M{"boardId": to.ID, "cardId": id, "cardTitle": title, "listId": listID, // inserted, not a filter
 		"swimlaneId": swimlaneID, "oldBoardId": from.ID, "oldListId": card["listId"], "oldSwimlaneId": card["swimlaneId"], "moveReason": reason})
-	return nil
 }
 
 // copyCardTo is WeKan's Card.copy: the whole card, on the list and swimlane of

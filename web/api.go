@@ -881,6 +881,22 @@ func (s *Server) apiEditCard(w http.ResponseWriter, r *http.Request, u *User) {
 		}
 		set["listId"], set["swimlaneId"], set["lastMoveReason"] = list, lane, reason
 	}
+	if moveTo != nil {
+		proposed := maps.Clone(raw)
+		maps.Copy(proposed, set)
+		for field := range unset {
+			delete(proposed, field)
+		}
+		moveFields, err := s.crossBoardMoveFields(ctx, u, proposed, b, moveTo, newSwimlane, newList, &reason)
+		if err != nil {
+			apiError(w, http.StatusInternalServerError, err.Error())
+			return
+		}
+		for field, value := range moveFields {
+			set[field] = value
+			delete(unset, field)
+		}
+	}
 	update := bson.M{"$set": set}
 	if len(unset) > 0 {
 		update["$unset"] = unset
@@ -910,7 +926,7 @@ func (s *Server) apiEditCard(w http.ResponseWriter, r *http.Request, u *User) {
 			s.cardDateActivity(ctx, u, raw, kind.Field, value)
 		}
 	}
-	if list, lane := docString(saved, "listId"), docString(saved, "swimlaneId"); list != c.ListID || lane != c.SwimlaneID {
+	if list, lane := docString(saved, "listId"), docString(saved, "swimlaneId"); moveTo == nil && (list != c.ListID || lane != c.SwimlaneID) {
 		s.activity(ctx, u.ID, "moveCard", bson.M{"boardId": b.ID, "cardId": c.ID, "cardTitle": c.Title,
 			"oldListId": c.ListID, "listId": list, "listName": s.titleOfID(ctx, "lists", list),
 			"oldSwimlaneId": c.SwimlaneID, "swimlaneId": lane, "swimlaneName": s.titleOfID(ctx, "swimlanes", lane),
@@ -918,10 +934,9 @@ func (s *Server) apiEditCard(w http.ResponseWriter, r *http.Request, u *User) {
 	}
 	s.cardTextActivities(r.Context(), u, c, set)
 	if moveTo != nil {
-		if err := s.moveCardTo(r.Context(), u, saved, b, moveTo, newSwimlane, newList, reason); err != nil {
-			apiError(w, http.StatusInternalServerError, err.Error())
-			return
-		}
+		originalPlacement := maps.Clone(raw)
+		originalPlacement["title"] = saved["title"]
+		s.finishCrossBoardMove(ctx, u, originalPlacement, b, moveTo, newSwimlane, newList, reason)
 		s.hub.publishFrom(moveTo.ID, "board-changed", r.Header.Get("X-Weddy-Page"))
 	}
 	s.hub.publishFrom(b.ID, "board-changed", r.Header.Get("X-Weddy-Page"))
