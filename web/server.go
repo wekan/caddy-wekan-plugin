@@ -1147,6 +1147,7 @@ func (s *Server) boardPage(w http.ResponseWriter, r *http.Request, u *User) {
 	data["CanResizeLists"] = sizes.canResize(b.Writable(u, "write", nil))
 	data["CanResizeLanes"] = !guest && !sizes.LaneLocked
 	data["CardDragOff"] = rawB["allowsCardDragging"] == false
+	data["SwimlaneDragOff"] = rawB["allowsSwimlaneDragging"] == false
 	if b.MemberOf(u.ID) || u.IsAdmin { // not a write: what Card's hamburger shows
 		data["AskForMoveReason"] = rawB["askForMoveReason"] == true
 		data["CardDragRows"] = cardDragRowsOf(rawB, lang)

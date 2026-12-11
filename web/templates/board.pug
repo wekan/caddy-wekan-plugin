@@ -1716,7 +1716,7 @@
           if and $.CanResizeLanes (not .Collapsed)
             .swimlane-resize-handle.js-swimlane-resize-handle.nodragscroll
           .swimlane-header.js-swimlane-header(data-swimlane="{{.ID}}", style="{{if .ColorHex}}border-inline-start: 4px solid {{.ColorHex}}{{end}}")
-            if and $.CanEdit $.User.Profile.ShowDesktopDragHandles
+            if and $.CanEdit $.User.Profile.ShowDesktopDragHandles (not $.SwimlaneDragOff)
               span.swimlane-header-handle.handle.nodragscroll.js-swimlane-header-handle(title="{{t $.L `moveSwimlanePopup-title`}}")
                 i.fa.fa-arrows(aria-hidden="true")
             //- WeKan's structuralSelectionCheckbox: shown while Multi-Selection is on.
