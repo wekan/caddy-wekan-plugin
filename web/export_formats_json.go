@@ -145,6 +145,32 @@ func formatTaskwarrior(d extBoard) string {
 		t := twTask{UUID: taskwarriorUUID(source), Status: map[bool]string{true: "completed", false: "pending"}[done], Description: desc,
 			Entry: compactDate(i.CreatedAt), Due: compactDate(i.DueAt), Scheduled: compactDate(i.StartAt),
 			Project: project, Priority: priority, Tags: tags, WekanList: i.ListTitle, WekanDescription: i.Description}
+		for _, field := range i.CustomFields {
+			text := cdString(field.Value)
+			switch field.Key {
+			case "Priority":
+				switch strings.ToUpper(jsTrim(text)) {
+				case "H", "HIGH":
+					t.Priority = "H"
+					continue
+				case "M", "MEDIUM":
+					t.Priority = "M"
+					continue
+				case "L", "LOW":
+					t.Priority = "L"
+					continue
+				}
+			case "Project":
+				if project := jsTrim(text); project != "" {
+					t.Project = project
+					continue
+				}
+			}
+			if t.WekanDescription != "" {
+				t.WekanDescription += "\n"
+			}
+			t.WekanDescription += field.Key + ": " + text
+		}
 		if done {
 			t.End = compactDate(i.EndAt)
 		}
