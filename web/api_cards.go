@@ -75,6 +75,21 @@ func (s *Server) DeleteCard(ctx context.Context, b *Board, u *User, c *Card) err
 			Detail: "card " + c.ID + " left board " + b.ID + " before it was deleted; nothing removed"})
 		return errCardGone
 	}
+	cur, err := s.db.Collection("attachments").Find(ctx,
+		bson.M{"meta.boardId": b.ID, "meta.cardId": c.ID, "deletedAt": nil})
+	if err != nil {
+		return err
+	}
+	var files []Attachment
+	if err := cur.All(ctx, &files); err != nil {
+		return err
+	}
+	now, batch := time.Now().UTC().Truncate(time.Millisecond), randomID()
+	for i := range files {
+		if _, err := s.markAttachmentDeleted(ctx, &files[i], u, true, now, batch); err != nil {
+			return err
+		}
+	}
 	snapshot := bson.M{"_id": c.ID, "boardId": b.ID, "title": c.Title, "listId": c.ListID, "swimlaneId": c.SwimlaneID}
 	row := s.historyLocate(ctx, "card", snapshot)
 	row.EntityType, row.EntityID, row.Group, row.ChangeType = "card", c.ID, "lifecycle", "removed"

@@ -404,10 +404,26 @@ func orNilString(v string) any {
 func (s *Server) softDeleteAttachmentAs(r *http.Request, a *Attachment, u *User, record bool) (string, error) {
 	now := time.Now().UTC().Truncate(time.Millisecond)
 	batch := "attachment-" + a.ID + "-" + strconv.FormatInt(now.UnixMilli(), 10)
-	ctx := r.Context()
-	if _, err := s.db.Collection("attachments").UpdateOne(ctx, bson.M{"_id": a.ID},
-		bson.M{"$set": bson.M{"deletedAt": now, "deletedBy": u.ID, "deleteBatchId": batch}}); err != nil {
+	return s.markAttachmentDeleted(r.Context(), a, u, record, now, batch)
+}
+
+func (s *Server) markAttachmentDeleted(ctx context.Context, a *Attachment, u *User, record bool, now time.Time, batch string) (string, error) {
+	filter := bson.M{"_id": a.ID, "deletedAt": nil}
+	if a.Meta.CardID != "" {
+		filter["meta.cardId"] = eq(a.Meta.CardID)
+		filter["meta.boardId"] = eq(a.Meta.BoardID)
+	}
+	result, err := s.db.Collection("attachments").UpdateOne(ctx, filter,
+		bson.M{"$set": bson.M{"deletedAt": now, "deletedBy": u.ID, "deleteBatchId": batch}})
+	if err != nil {
 		return "", err
+	}
+	if result.MatchedCount == 0 {
+		var existing struct {
+			Batch string `bson:"deleteBatchId"`
+		}
+		err := s.db.Collection("attachments").FindOne(ctx, bson.M{"_id": a.ID}).Decode(&existing)
+		return existing.Batch, err
 	}
 	if a.Meta.CardID != "" {
 		_, _ = s.db.Collection("cards").UpdateOne(ctx, bson.M{"_id": eq(a.Meta.CardID), "coverId": a.ID}, bson.M{"$unset": bson.M{"coverId": ""}})
@@ -569,8 +585,15 @@ func attachmentJSON(a *Attachment) map[string]any {
 }
 
 func (s *Server) apiDownloadAttachment(w http.ResponseWriter, r *http.Request, u *User) {
-	a, b := s.readableAttachment(w, r, u)
-	if a == nil {
+	id := r.PathValue("id")
+	a := new(Attachment)
+	if !validID(id) || s.db.Collection("attachments").FindOne(r.Context(), bson.M{"_id": eq(id)}).Decode(a) != nil {
+		apiError(w, http.StatusNotFound, "Attachment not found")
+		return
+	}
+	b, err := s.boardFor(r.Context(), a.Meta.BoardID, u)
+	if err != nil {
+		apiError(w, http.StatusForbidden, "Forbidden")
 		return
 	}
 	if !s.assignedMayRead(r, u, b, a, "attachment-api:read") {
@@ -580,6 +603,14 @@ func (s *Server) apiDownloadAttachment(w http.ResponseWriter, r *http.Request, u
 	data, err := s.readAttachmentBytes(r.Context(), a)
 	if err != nil {
 		apiError(w, http.StatusNotFound, "Attachment file not found")
+		return
+	}
+	if r.URL.Query().Get("raw") == "1" {
+		w.Header().Set("Content-Type", "application/octet-stream")
+		w.Header().Set("Content-Disposition", mime.FormatMediaType("attachment", map[string]string{"filename": a.Name}))
+		w.Header().Set("X-Content-Type-Options", "nosniff")
+		w.Header().Set("Cache-Control", "private, no-store")
+		_, _ = w.Write(data)
 		return
 	}
 	out := attachmentJSON(a)
