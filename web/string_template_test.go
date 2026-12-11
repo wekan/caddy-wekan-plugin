@@ -404,3 +404,14 @@ func TestTemplateRegexSubjectBoundsFiniteOptionalRepeat(t *testing.T) {
 		}
 	}
 }
+
+func TestTemplateRegexAnchoredLazyOptionalSequence(t *testing.T) {
+	block := strings.Repeat("a", 600)
+	for _, value := range []string{block, block + block} {
+		got, ok := templateRegexReplace(value, "^((?<inner>a{600})??){1,2}$", "", "[$1:$<inner>]")
+		want := "[" + block + ":" + block + "]"
+		if !ok || got != want {
+			t.Errorf("subject length %d: success %v, output length %d, want %d", len(value), ok, len(got), len(want))
+		}
+	}
+}
