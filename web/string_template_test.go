@@ -83,3 +83,18 @@ func TestTemplateRegexNamedReplacement(t *testing.T) {
 		}
 	}
 }
+
+func TestTemplateRegexNestedExactLiteral(t *testing.T) {
+	value := strings.Repeat("a", 2000)
+	got, ok := templateRegexReplace(value+"!", "(?:a{1000}){2}", "", "matched")
+	if !ok || got != "matched!" {
+		t.Fatalf("nested count: success %v, output length %d", ok, len(got))
+	}
+	got, ok = templateRegexReplace(value[:len(value)-1], "(?:a{1000}){2}", "", "matched")
+	if !ok || got != value[:len(value)-1] {
+		t.Fatal("short subject should remain unchanged")
+	}
+	if _, ok := templateRegexReplace(value, "(?:a{1000}){1000}", "", "matched"); ok {
+		t.Fatal("expanded pattern exceeds the subject budget")
+	}
+}

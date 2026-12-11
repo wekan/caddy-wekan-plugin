@@ -107,6 +107,23 @@ func jsReplacement(repl, value string, m []int, names []string, hasNames bool, l
 	return b.String(), b.Len() <= limit
 }
 
+// A non-capturing exact repeat of an exact literal can be flattened
+// without changing capture numbering or matching order.
+var nestedExactLiteral = regexp.MustCompile(`^\(\?:([A-Za-z0-9])\{([0-9]{1,4})\}\)\{([0-9]{1,4})\}$`)
+
+func flattenTemplateExactLiteral(pattern string) (string, bool) {
+	match := nestedExactLiteral.FindStringSubmatch(pattern)
+	if match == nil {
+		return "", false
+	}
+	inner, _ := strconv.Atoi(match[2])
+	outer, _ := strconv.Atoi(match[3])
+	if inner < 1 || outer < 1 || inner > 1000 || outer > 1000 || inner*outer > maxTemplateValue {
+		return "", false
+	}
+	return strings.Repeat(match[1], inner*outer), true
+}
+
 // templateRegexReplace is String.prototype.replace with new RegExp(regex,
 // flags): flag g replaces every match, i, m and s are RE2's own. ok is false
 // for flags or a pattern it cannot run.
@@ -127,6 +144,11 @@ func templateRegexReplace(value, pattern, flags, repl string) (string, bool) {
 		prefix = "(?" + prefix + ")"
 	}
 	re, err := regexp.Compile(prefix + pattern)
+	if err != nil {
+		if literal, ok := flattenTemplateExactLiteral(pattern); ok {
+			re, err = regexp.Compile(prefix + literal)
+		}
+	}
 	if err != nil {
 		return "", false
 	}
