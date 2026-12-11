@@ -3181,6 +3181,18 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     form._focus = null;
     drawCalendar(form);
   }
+  document.addEventListener('keydown', function (event) {
+    if (event.defaultPrevented || event.isComposing || event.repeat ||
+        event.altKey || event.ctrlKey || event.metaKey || event.key.toLowerCase() !== 'd') return;
+    var target = event.target;
+    if (target.isContentEditable || target.closest('input, textarea, select, button, a, [role="textbox"]')) return;
+    if (document.querySelector('.js-pop-over')) return;
+    var panel = document.querySelector('.board-wrapper[data-keyboard-shortcuts="true"] > .js-card-details');
+    var due = panel && panel.querySelector('a.js-due-date[data-url], button.js-due-date[data-url], .due-date.js-edit-date[data-url], .due-date .js-edit-date[data-url]');
+    if (!due || !due.getClientRects().length) return;
+    event.preventDefault();
+    due.click();
+  });
   up.on('click', '.js-checklist-due-date, .js-checklist-item-due-date, .js-checklists-section .js-edit-date', function (event, el) {
     event.preventDefault();
     event.stopPropagation();

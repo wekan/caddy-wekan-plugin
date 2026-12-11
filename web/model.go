@@ -170,6 +170,8 @@ type User struct {
 		CardCollapsed bool `bson:"cardCollapsed,omitempty" json:"cardCollapsed,omitempty"`
 		// CardSettingsSplit: the Minicard pane's share of Card Settings' width.
 		CardSettingsSplit float64 `bson:"cardSettingsSplit,omitempty" json:"cardSettingsSplit,omitempty"`
+		KeyboardShortcuts *bool   `bson:"keyboardShortcuts,omitempty" json:"keyboardShortcuts,omitempty"`
+
 		// SubmitOnEnter: Enter saves an editor and Shift+Enter is a new line
 		// (WeKan's profile.submitOnEnter); off, Ctrl/Cmd+Enter saves.
 		SubmitOnEnter       bool `bson:"submitOnEnter,omitempty" json:"submitOnEnter,omitempty"`
