@@ -1,6 +1,7 @@
 package web
 
 import (
+	"encoding/json"
 	"math"
 	"net/http"
 	"slices"
@@ -256,13 +257,13 @@ func (s *Server) apiAddCustomField(w http.ResponseWriter, r *http.Request, u *Us
 		return
 	}
 	var req struct {
-		Name                string         `json:"name"`
-		Type                string         `json:"type"`
-		Settings            map[string]any `json:"settings"`
-		ShowOnCard          bool           `json:"showOnCard"`
-		AutomaticallyOnCard bool           `json:"automaticallyOnCard"`
-		ShowLabelOnMiniCard bool           `json:"showLabelOnMiniCard"`
-		ShowSumAtTopOfList  bool           `json:"showSumAtTopOfList"`
+		Name                string          `json:"name"`
+		Type                string          `json:"type"`
+		Settings            json.RawMessage `json:"settings"`
+		ShowOnCard          bool            `json:"showOnCard"`
+		AutomaticallyOnCard bool            `json:"automaticallyOnCard"`
+		ShowLabelOnMiniCard bool            `json:"showLabelOnMiniCard"`
+		ShowSumAtTopOfList  bool            `json:"showSumAtTopOfList"`
 	}
 	if err := decodeJSON(r, &req); err != nil {
 		apiError(w, http.StatusBadRequest, err.Error())
@@ -273,14 +274,18 @@ func (s *Server) apiAddCustomField(w http.ResponseWriter, r *http.Request, u *Us
 		apiError(w, http.StatusBadRequest, "a name and a known type are needed")
 		return
 	}
-	if req.Settings == nil {
-		req.Settings = map[string]any{}
+	settings := map[string]any{}
+	if req.Settings != nil {
+		if err := json.Unmarshal(req.Settings, &settings); err != nil || settings == nil {
+			apiError(w, http.StatusBadRequest, "settings is an object")
+			return
+		}
 	}
-	if !validCustomFieldImportSettings(req.Settings) {
+	if !validCustomFieldImportSettings(settings) {
 		apiError(w, http.StatusBadRequest, "Invalid Jira or OpenProject custom-field settings")
 		return
 	}
-	doc := bson.M{"_id": randomID(), "name": req.Name, "type": req.Type, "settings": cleanImported(req.Settings, ""), // never an operator or a path
+	doc := bson.M{"_id": randomID(), "name": req.Name, "type": req.Type, "settings": cleanImported(settings, ""), // never an operator or a path
 		"showOnCard": req.ShowOnCard, "automaticallyOnCard": req.AutomaticallyOnCard,
 		"showLabelOnMiniCard": req.ShowLabelOnMiniCard, "showSumAtTopOfList": req.ShowSumAtTopOfList,
 		"boardIds": []string{b.ID}, "createdAt": time.Now().UTC()}

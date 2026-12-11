@@ -25,9 +25,22 @@ func TestRESTCustomFieldEditAndDropdownItems(t *testing.T) {
 			t.Fatalf("invalid create flags %s: %d", settings, code)
 		}
 	}
+	if code := call(t, "POST", base, a, `{"name":"Null settings","type":"text","settings":null}`, nil); code != 400 {
+		t.Fatalf("explicit null settings: %d", code)
+	}
 	ctx := context.Background()
 	var f struct {
 		ID string `json:"_id"`
+	}
+	if code := call(t, "POST", base, a, `{"name":"Default settings","type":"text"}`, &f); code != 200 {
+		t.Fatalf("omitted settings: %d", code)
+	}
+	var defaultField bson.M
+	if err := w.db.Collection("customFields").FindOne(ctx, bson.M{"_id": f.ID}).Decode(&defaultField); err != nil {
+		t.Fatal(err)
+	}
+	if settings, ok := defaultField["settings"].(bson.D); !ok || len(settings) != 0 {
+		t.Fatalf("omitted settings should create an empty object: %v", defaultField)
 	}
 	call(t, "POST", w.srv.URL+"/api/boards/"+b.ID+"/custom-fields", a, `{"name":"Size","type":"dropdown","settings":{"$where":"1","ok":1}}`, &f)
 	field := w.srv.URL + "/api/boards/" + b.ID + "/custom-fields/" + f.ID
