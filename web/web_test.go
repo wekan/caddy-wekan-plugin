@@ -287,10 +287,28 @@ func TestBoardListsCardsAndMultiDrag(t *testing.T) {
 		t.Fatalf("cards: %d", len(cards))
 	}
 	moves := []Move{{CardID: cards[0].ID, ListID: done.ID, SwimlaneID: sw.ID, Sort: 1}, {CardID: cards[1].ID, ListID: done.ID, SwimlaneID: sw.ID, Sort: 2}}
+	moveURL := w.srv.URL + "/b/" + boardID + "/move"
+	if _, err := w.db.Collection("boards").UpdateOne(context.Background(), bson.M{"_id": boardID},
+		bson.M{"$set": bson.M{"allowsCardDragging": false}}); err != nil {
+		t.Fatal(err)
+	}
+	drag, _ := json.Marshal(map[string]any{"moves": moves, "drag": true})
+	res, err = c.Post(moveURL, "application/json", strings.NewReader(string(drag)))
+	if err != nil {
+		t.Fatal(err)
+	}
+	res.Body.Close()
+	if res.StatusCode != http.StatusForbidden {
+		t.Fatalf("disabled drag returned %d, want 403", res.StatusCode)
+	}
+	if n, err := w.db.Collection("cards").CountDocuments(context.Background(), bson.M{"listId": done.ID}); err != nil || n != 0 {
+		t.Fatalf("disabled drag moved %d cards: %v", n, err)
+	}
+
 	b, _ := json.Marshal(map[string]any{"moves": moves})
-	res, err = c.Post(w.srv.URL+"/b/"+boardID+"/move", "application/json", strings.NewReader(string(b)))
+	res, err = c.Post(moveURL, "application/json", strings.NewReader(string(b)))
 	if err != nil || res.StatusCode != http.StatusNoContent {
-		t.Fatalf("MultiDrag move of two cards: %v %d", err, res.StatusCode)
+		t.Fatalf("explicit move of two cards: %v %d", err, res.StatusCode)
 	}
 	if n, _ := w.db.Collection("cards").CountDocuments(context.Background(), bson.M{"listId": done.ID}); n != 2 {
 		t.Fatalf("two cards must be in Done: %d", n)
