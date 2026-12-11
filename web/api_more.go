@@ -629,21 +629,69 @@ func (s *Server) apiComments(w http.ResponseWriter, r *http.Request, u *User) {
 	if b == nil {
 		return
 	}
-	c := s.cardOnBoard(w, r, b)
-	if c == nil {
+	if c := s.cardOnBoard(w, r, b); c != nil {
+		s.writeComments(w, r, bson.M{"cardId": c.ID}, false)
+	}
+}
+
+func (s *Server) apiBoardComments(w http.ResponseWriter, r *http.Request, u *User) {
+	b := s.apiBoardFor(w, r, u, false)
+	if b == nil {
 		return
 	}
-	cur, err := s.db.Collection("card_comments").Find(r.Context(), bson.M{"boardId": b.ID, "cardId": c.ID},
-		options.Find().SetSort(bson.D{{Key: "createdAt", Value: 1}}))
+	if !u.IsAdmin && b.member(u.ID) == nil {
+		apiError(w, http.StatusForbidden, "Forbidden")
+		return
+	}
+	filter := bson.M{}
+	if query := r.URL.Query(); query.Has("since") {
+		value := query.Get("since")
+		since, err := time.Parse(time.RFC3339Nano, value)
+		if len(query["since"]) != 1 || err != nil || !boardCardTimestamp.MatchString(value) {
+			apiError(w, http.StatusBadRequest, "since must be an ISO timestamp with a time zone")
+			return
+		}
+		recent := bson.M{"$gte": since}
+		filter["$or"] = bson.A{bson.M{"createdAt": recent}, bson.M{"modifiedAt": recent}}
+	}
+	var ids []string
+	err := s.db.Collection("cards").Distinct(r.Context(), "_id", bson.M{"boardId": b.ID, "deletedAt": nil}).Decode(&ids)
 	if err != nil {
 		apiError(w, http.StatusInternalServerError, err.Error())
 		return
 	}
-	docs := []bson.M{}
-	_ = cur.All(r.Context(), &docs)
+	if len(ids) == 0 {
+		writeJSON(w, http.StatusOK, []any{})
+		return
+	}
+	filter["cardId"] = bson.M{"$in": ids}
+	s.writeComments(w, r, filter, true)
+}
+
+func (s *Server) writeComments(w http.ResponseWriter, r *http.Request, filter bson.M, includeCard bool) {
+	dateField := "createdAt"
+	if includeCard {
+		dateField = "modifiedAt"
+	}
+	cur, err := s.db.Collection("card_comments").Find(r.Context(), filter,
+		options.Find().SetSort(bson.D{{Key: dateField, Value: 1}, {Key: "_id", Value: 1}}))
+	if err != nil {
+		apiError(w, http.StatusInternalServerError, err.Error())
+		return
+	}
+	var docs []bson.M
+	if err := cur.All(r.Context(), &docs); err != nil {
+		apiError(w, http.StatusInternalServerError, err.Error())
+		return
+	}
 	out := make([]map[string]any, 0, len(docs))
-	for _, d := range docs {
-		out = append(out, map[string]any{"_id": d["_id"], "comment": d["text"], "authorId": d["userId"], "createdAt": d["createdAt"]})
+	for _, doc := range docs {
+		row := map[string]any{"_id": doc["_id"], "comment": doc["text"], "authorId": doc["userId"],
+			"createdAt": doc["createdAt"], "modifiedAt": doc["modifiedAt"], "parentId": docString(doc, "parentId")}
+		if includeCard {
+			row["cardId"] = doc["cardId"]
+		}
+		out = append(out, row)
 	}
 	writeJSON(w, http.StatusOK, out)
 }
@@ -672,7 +720,8 @@ func (s *Server) apiAddComment(w http.ResponseWriter, r *http.Request, u *User) 
 		return
 	}
 	var req struct {
-		Comment string `json:"comment"`
+		Comment string          `json:"comment"`
+		Parent  json.RawMessage `json:"parentId"`
 	}
 	if err := decodeJSON(r, &req); err != nil {
 		apiError(w, http.StatusBadRequest, err.Error())
@@ -682,10 +731,33 @@ func (s *Server) apiAddComment(w http.ResponseWriter, r *http.Request, u *User) 
 		apiError(w, http.StatusBadRequest, "a comment is needed")
 		return
 	}
+	parent := ""
+	if req.Parent != nil {
+		if string(req.Parent) == "null" || json.Unmarshal(req.Parent, &parent) != nil {
+			apiError(w, http.StatusBadRequest, "parentId must be a string")
+			return
+		}
+	}
+	if parent != "" {
+		ctx := r.Context()
+		var doc bson.M
+		if !validID(parent) || s.db.Collection("card_comments").FindOne(ctx, bson.M{"_id": eq(parent), "cardId": c.ID}).Decode(&doc) != nil {
+			apiError(w, http.StatusNotFound, "Parent comment not found")
+			return
+		}
+		if root := docString(doc, "parentId"); root != "" {
+			var rootDoc bson.M
+			if s.db.Collection("card_comments").FindOne(ctx, bson.M{"_id": eq(root), "cardId": c.ID}).Decode(&rootDoc) != nil || docString(rootDoc, "parentId") != "" {
+				apiError(w, http.StatusNotFound, "Parent comment not found")
+				return
+			}
+			parent = root
+		}
+	}
 	now := time.Now().UTC()
 	id := randomID()
 	if _, err := s.insertRecorded(r.Context(), u.ID, "comment", bson.M{"_id": id, "boardId": b.ID, "cardId": c.ID,
-		"text": req.Comment, "userId": u.ID, "createdAt": now, "modifiedAt": now}); err != nil {
+		"text": req.Comment, "userId": u.ID, "createdAt": now, "modifiedAt": now, "parentId": parent}); err != nil {
 		apiError(w, http.StatusInternalServerError, err.Error())
 		return
 	}

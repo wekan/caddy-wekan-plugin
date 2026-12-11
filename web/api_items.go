@@ -19,6 +19,7 @@ func (s *Server) apiItemRoutes(m *http.ServeMux) {
 	m.HandleFunc("GET "+item, s.api(s.apiChecklistItem))
 	m.HandleFunc("PUT "+item, s.api(s.apiEditChecklistItem))
 	m.HandleFunc("DELETE "+item, s.api(s.apiDeleteChecklistItem))
+	m.HandleFunc("GET /api/boards/{board}/comments", s.api(s.apiBoardComments))
 	comment := "/api/boards/{board}/cards/{card}/comments/{comment}"
 	m.HandleFunc("GET "+comment, s.api(s.apiComment))
 	m.HandleFunc("PUT "+comment, s.api(s.apiEditComment))
