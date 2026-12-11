@@ -508,7 +508,7 @@ func TestCardCustomFieldsMultiAndTemplate(t *testing.T) {
 	c, _ := w.s.AddCard(ctx, b, u, l.ID, sw.ID, "Card one")
 	_, _ = w.db.Collection("customFields").InsertMany(ctx, []any{
 		bson.M{"_id": "fmulti", "boardIds": bson.A{b.ID}, "name": "Tags", "type": "dropdownMultiSelect",
-			"settings": bson.M{"dropdownItems": bson.A{bson.M{"_id": "red", "name": "Red"}, bson.M{"_id": "blue", "name": "Blue"}}}},
+			"settings": bson.M{"dropdownItems": bson.A{bson.M{"_id": "red", "name": "Red"}, bson.M{"_id": "blue", "name": "Blue", "openProjectHref": "/api/v3/users/9", "openProjectWeight": "1.25"}}}},
 		bson.M{"_id": "ftpl", "boardIds": bson.A{b.ID}, "name": "Links", "type": "stringtemplate",
 			"settings": bson.M{"stringtemplateFormat": "[%{value}]", "stringtemplateSeparator": " + "}},
 	})
@@ -607,6 +607,18 @@ func TestCardCustomFieldsMultiAndTemplate(t *testing.T) {
 	if !strings.Contains(renamed, `data-option-id="blue" value="Azure"`) ||
 		!strings.Contains(renamed, `value="Green"`) || strings.Contains(renamed, `data-option-id="red"`) {
 		t.Error("option editor must show the rename, addition, and removal")
+	}
+	var definition bson.M
+	if err := w.db.Collection("customFields").FindOne(ctx, bson.M{"_id": "fmulti"}).Decode(&definition); err != nil {
+		t.Fatal(err)
+	}
+	options, _ := nestedField(definition, "settings", "dropdownItems").(bson.A)
+	if len(options) != 2 {
+		t.Fatalf("expected renamed and new options: %v", options)
+	}
+	option := asM(options[0])
+	if option["openProjectHref"] != "/api/v3/users/9" || option["openProjectWeight"] != "1.25" {
+		t.Errorf("card editor lost option metadata: %v", option)
 	}
 	if got, ok := value("fmulti").(bson.A); !ok || len(got) != 1 || got[0] != "blue" {
 		t.Errorf("existing selection must keep its option ID: %v", value("fmulti"))
