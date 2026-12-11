@@ -1075,7 +1075,10 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
   // its <template>, closing it takes it away.
   function closePopOvers() {
     var had = document.querySelector('.js-pop-over');
+    var opener = had && had._focusOpener;
+    var restore = opener && had.contains(document.activeElement);
     document.querySelectorAll('.js-pop-over').forEach(function (p) { p.remove(); });
+    if (restore && opener.isConnected) opener.focus();
     if (had && staleUnderPopOver) {
       staleUnderPopOver = false;
       setTimeout(reloadBoard, 0);
@@ -5668,9 +5671,14 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
   window.weddyMultiDrag = { sorts: sorts }; // for the tests
 
   // WeKan's Board View button (boardChangeViewPopup): the views this board has.
-  up.on('click', '.js-toggle-board-view', function (event) {
+  up.on('click', '.js-toggle-board-view', function (event, opener) {
     event.preventDefault();
     openPopOver('board-view');
+    var popup = document.querySelector('.js-pop-over');
+    if (!popup) return;
+    popup._focusOpener = opener;
+    var first = popup.querySelector('.js-board-view-entry') || popup.querySelector('.js-close-pop-over');
+    if (first) first.focus();
   });
 
   // Calendar selections are personal to the current board.
