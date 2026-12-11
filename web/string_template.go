@@ -112,7 +112,7 @@ func jsReplacement(repl, value string, m []int, names []string, hasNames bool, l
 // groups. Capture only the final iteration while keeping its name.
 var nestedExactLiteral = regexp.MustCompile(`^\((\?:|\?<[A-Za-z_][A-Za-z0-9_]*>)?([A-Za-z0-9])\{([0-9]{1,4})\}\)\{([0-9]{1,4})(,([0-9]{0,4}))?\}(\?)?$`)
 
-func flattenTemplateExactLiteral(pattern string) (string, string, bool) {
+func flattenTemplateExactLiteral(pattern string) (string, []string, bool) {
 	start, end := "", ""
 	for _, anchor := range []string{`\A`, "^"} {
 		if body, ok := strings.CutPrefix(pattern, anchor); ok {
@@ -128,7 +128,7 @@ func flattenTemplateExactLiteral(pattern string) (string, string, bool) {
 	}
 	body, ok := flattenTemplateExactLiteralBody(pattern)
 	if ok {
-		return start + body + end, "", true
+		return start + body + end, nil, true
 	}
 	body, capture, ok := expandTemplateBoundedGroup(pattern)
 	return start + body + end, capture, ok
@@ -177,10 +177,10 @@ var boundedTemplateGroup = regexp.MustCompile(`^\((\?:|\?<[A-Za-z_][A-Za-z0-9_]*
 
 // Expand a bounded group. Variable-count captures are collapsed to the last
 // participating iteration when substituting the match.
-func expandTemplateBoundedGroup(pattern string) (string, string, bool) {
+func expandTemplateBoundedGroup(pattern string) (string, []string, bool) {
 	match := boundedTemplateGroup.FindStringSubmatch(pattern)
 	if match == nil {
-		return "", "", false
+		return "", nil, false
 	}
 	minimum, _ := strconv.Atoi(match[3])
 	maximum := minimum
@@ -190,38 +190,49 @@ func expandTemplateBoundedGroup(pattern string) (string, string, bool) {
 	}
 	group := "(?:" + match[2] + ")"
 	if maximum < 1 || maximum < minimum || maximum > 1000 || maximum*len(group) > maxTemplateValue {
-		return "", "", false
+		return "", nil, false
 	}
 	parsed, err := syntax.Parse("("+match[2]+")", syntax.Perl)
-	if err != nil || parsed.Op != syntax.OpCapture || parsed.MaxCap() != 1 {
-		return "", "", false
+	if err != nil || parsed.Op != syntax.OpCapture {
+		return "", nil, false
+	}
+	if parsed.MaxCap() > 1 {
+		if open || minimum != maximum || maximum*parsed.MaxCap() > 64 {
+			return "", nil, false
+		}
+		iteration := "(" + match[1] + match[2] + ")"
+		compiled, err := regexp.Compile(iteration)
+		if err != nil {
+			return "", nil, false
+		}
+		return strings.Repeat(iteration, minimum), compiled.SubexpNames()[1:], true
 	}
 	if open {
 		if !templateRegexConsumes(parsed.Sub[0]) {
-			return "", "", false
+			return "", nil, false
 		}
 		if match[1] == "?:" {
-			return strings.Repeat(group, minimum) + group + "*" + match[6], "", true
+			return strings.Repeat(group, minimum) + group + "*" + match[6], nil, true
 		}
 		captured := "(" + match[2] + ")"
-		return strings.Repeat(group, minimum-1) + captured + captured + "*" + match[6], "(" + match[1], true
+		return strings.Repeat(group, minimum-1) + captured + captured + "*" + match[6], []string{strings.TrimSuffix(strings.TrimPrefix(match[1], "?<"), ">")}, true
 	}
 	var prefix strings.Builder
 	// The optional iterations are nested so an earlier iteration's choices
 	// are explored before moving on to the next iteration.
 	const maxRangeExpansion = 64
 	if maximum-minimum > maxRangeExpansion {
-		return "", "", false
+		return "", nil, false
 	}
 	if maximum == minimum {
-		return strings.Repeat(group, minimum-1) + "(" + match[1] + match[2] + ")", "", true
+		return strings.Repeat(group, minimum-1) + "(" + match[1] + match[2] + ")", nil, true
 	}
-	capture := ""
+	var capture []string
 	if match[1] != "?:" {
 		if !templateRegexConsumes(parsed.Sub[0]) {
-			return "", "", false
+			return "", nil, false
 		}
-		capture = "(" + match[1]
+		capture = []string{strings.TrimSuffix(strings.TrimPrefix(match[1], "?<"), ">")}
 		group = "(" + match[2] + ")"
 		// Earlier required iterations never supply the final capture.
 		if minimum > 0 {
@@ -288,7 +299,7 @@ func templateRegexReplace(value, pattern, flags, repl string) (string, bool) {
 	if prefix != "" {
 		prefix = "(?" + prefix + ")"
 	}
-	capture := ""
+	var capture []string
 	re, err := regexp.Compile(prefix + pattern)
 	if err != nil {
 		if literal, logicalCapture, ok := flattenTemplateExactLiteral(pattern); ok {
@@ -301,12 +312,8 @@ func templateRegexReplace(value, pattern, flags, repl string) (string, bool) {
 	}
 	var b strings.Builder
 	names := re.SubexpNames()
-	if capture != "" {
-		name := strings.TrimSuffix(strings.TrimPrefix(capture, "(?<"), ">")
-		if capture == "(" {
-			name = ""
-		}
-		names = []string{"", name}
+	if len(capture) != 0 {
+		names = append([]string{""}, capture...)
 	}
 	hasNames := false
 	for _, name := range names {
@@ -317,15 +324,19 @@ func templateRegexReplace(value, pattern, flags, repl string) (string, bool) {
 	}
 	last := 0
 	for _, m := range re.FindAllStringSubmatchIndex(value, -1) {
-		if capture != "" {
-			lastCapture := []int{m[0], m[1], -1, -1}
-			for i := len(m) - 2; i >= 2; i -= 2 {
-				if m[i] >= 0 {
-					lastCapture[2], lastCapture[3] = m[i], m[i+1]
-					break
+		if len(capture) != 0 {
+			logical := make([]int, 2+2*len(capture))
+			logical[0], logical[1] = m[0], m[1]
+			for group := range capture {
+				start, end := -1, -1
+				for i := 2 + 2*group; i < len(m); i += 2 * len(capture) {
+					if m[i] >= 0 {
+						start, end = m[i], m[i+1]
+					}
 				}
+				logical[2+2*group], logical[3+2*group] = start, end
 			}
-			m = lastCapture
+			m = logical
 		}
 		b.WriteString(value[last:m[0]])
 		expanded, ok := jsReplacement(repl, value, m, names, hasNames, maxTemplateOutput-b.Len())

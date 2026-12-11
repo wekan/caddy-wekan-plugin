@@ -235,3 +235,11 @@ func TestTemplateRegexLargeRequiredVariableWidthRange(t *testing.T) {
 		}
 	}
 }
+
+func TestTemplateRegexNestedOptionalCaptureRetention(t *testing.T) {
+	block := strings.Repeat("a", 600)
+	got, ok := templateRegexReplace("x"+block+block, `((?<prefix>x)?a{600}){2}`, "", "$<prefix>:$1:$3")
+	if !ok || got != "x:"+block+":$3" {
+		t.Fatalf("nested captures: success %v, output length %d", ok, len(got))
+	}
+}
