@@ -874,8 +874,22 @@ func (s *Server) apiDeleteCard(w http.ResponseWriter, r *http.Request, u *User) 
 	if b == nil {
 		return
 	}
-	c := s.cardOf(w, r, b)
-	if c == nil {
+	cardID, listID := r.PathValue("card"), r.PathValue("list")
+	notFound := func() {
+		writeJSON(w, http.StatusNotFound, map[string]string{"error": "Card not found"})
+	}
+	if !validID(cardID) || !validID(listID) {
+		notFound()
+		return
+	}
+	c := new(Card)
+	scope := bson.M{"_id": eq(cardID), "boardId": b.ID, "listId": eq(listID), "deletedAt": nil}
+	if err := s.db.Collection("cards").FindOne(r.Context(), scope).Decode(c); err != nil {
+		if errors.Is(err, mongo.ErrNoDocuments) {
+			notFound()
+		} else {
+			apiError(w, http.StatusInternalServerError, err.Error())
+		}
 		return
 	}
 	// A list that refuses the caller's role refuses the API too.
@@ -884,7 +898,7 @@ func (s *Server) apiDeleteCard(w http.ResponseWriter, r *http.Request, u *User) 
 		return
 	}
 	if err := s.DeleteCard(r.Context(), b, u, c); errors.Is(err, errCardGone) {
-		apiError(w, http.StatusNotFound, "no such card")
+		notFound()
 		return
 	} else if err != nil {
 		apiError(w, http.StatusInternalServerError, err.Error())
