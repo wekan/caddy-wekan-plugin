@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "Numa a grupului (cu vreari)",
   "wip-limit-group-add": "Adavgã grup di limitã WIP",
   "wip-limit-group-select-swimlane": "Aleadzi calea",
-  "wip-limit-group-apply-swimlane": "Aplicã la cali"
+  "wip-limit-group-apply-swimlane": "Aplicã la cali",
+  "daily-standup": "Adunari di cafi dzuã",
+  "dailyStandupPopup-title": "Adunari di cafi dzuã",
+  "standup-minutes": "Minuti di persoanã",
+  "standup-shuffle": "Amisticã",
+  "standup-total": "Tut: __time__",
+  "standup-done": "Adunarea ţãnu __time__."
 }

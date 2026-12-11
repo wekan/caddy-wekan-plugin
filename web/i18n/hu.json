@@ -2219,5 +2219,11 @@
   "wip-limit-group-name-placeholder": "Csoport neve (opcionális)",
   "wip-limit-group-add": "WIP-korlát csoport hozzáadása",
   "wip-limit-group-select-swimlane": "Válassz Táblát Úszósáv",
-  "wip-limit-group-apply-swimlane": "Alkalmaz Úszósáv"
+  "wip-limit-group-apply-swimlane": "Alkalmaz Úszósáv",
+  "daily-standup": "Napi állómegbeszélés",
+  "dailyStandupPopup-title": "Napi állómegbeszélés",
+  "standup-minutes": "Perc fejenként",
+  "standup-shuffle": "Keverés",
+  "standup-total": "Összesen: __time__",
+  "standup-done": "Az állómegbeszélés __time__ ideig tartott."
 }

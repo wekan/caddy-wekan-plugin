@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "שם הקבוצה (אופציונלי)",
   "wip-limit-group-add": "הוספת קבוצת מגבלה",
   "wip-limit-group-select-swimlane": "בחירת מסלול",
-  "wip-limit-group-apply-swimlane": "החלה מסלול"
+  "wip-limit-group-apply-swimlane": "החלה מסלול",
+  "daily-standup": "ישיבת עמידה יומית",
+  "dailyStandupPopup-title": "ישיבת עמידה יומית",
+  "standup-minutes": "דקות לאדם",
+  "standup-shuffle": "ערבוב",
+  "standup-total": "סה״כ: __time__",
+  "standup-done": "ישיבת העמידה נמשכה __time__."
 }

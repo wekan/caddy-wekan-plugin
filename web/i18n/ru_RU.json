@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "Название группы (необязательно)",
   "wip-limit-group-add": "Добавить группу лимита задач",
   "wip-limit-group-select-swimlane": "Выбрать доску Дорожка",
-  "wip-limit-group-apply-swimlane": "Применить Дорожка"
+  "wip-limit-group-apply-swimlane": "Применить Дорожка",
+  "daily-standup": "Ежедневная планёрка",
+  "dailyStandupPopup-title": "Ежедневная планёрка",
+  "standup-minutes": "Минут на человека",
+  "standup-shuffle": "Перемешать",
+  "standup-total": "Всего: __time__",
+  "standup-done": "Планёрка заняла __time__."
 }

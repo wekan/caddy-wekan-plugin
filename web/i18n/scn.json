@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "Nomu (facultativu)",
   "wip-limit-group-add": "Aggiunciri Attiva limite Work In Progress",
   "wip-limit-group-select-swimlane": "Scegghi tàvula Curseva",
-  "wip-limit-group-apply-swimlane": "Applica Curseva"
+  "wip-limit-group-apply-swimlane": "Applica Curseva",
+  "daily-standup": "Riunioni di ogni jornu",
+  "dailyStandupPopup-title": "Riunioni di ogni jornu",
+  "standup-minutes": "Minuti pi pirsuna",
+  "standup-shuffle": "Ammisca",
+  "standup-total": "Tutali: __time__",
+  "standup-done": "La riunioni durau __time__."
 }

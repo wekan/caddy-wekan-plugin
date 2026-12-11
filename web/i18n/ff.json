@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "Innde (suɓaaɗum)",
   "wip-limit-group-add": "Ɓeydu Hurmin keerol WIP",
   "wip-limit-group-select-swimlane": "Suɓo alluwal Laawol",
-  "wip-limit-group-apply-swimlane": "Huuwtin Laawol"
+  "wip-limit-group-apply-swimlane": "Huuwtin Laawol",
+  "daily-standup": "Batu ñalnde",
+  "dailyStandupPopup-title": "Batu ñalnde",
+  "standup-minutes": "Majaango e neɗɗo kala",
+  "standup-shuffle": "Jillin",
+  "standup-total": "Fof: __time__",
+  "standup-done": "Batu ñalnde ngu juuti __time__."
 }

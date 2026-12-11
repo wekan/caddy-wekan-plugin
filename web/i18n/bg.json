@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "Име на групата (незадължително)",
   "wip-limit-group-add": "Добавяне на група с лимит",
   "wip-limit-group-select-swimlane": "Изберете коридор",
-  "wip-limit-group-apply-swimlane": "Прилагане към коридор"
+  "wip-limit-group-apply-swimlane": "Прилагане към коридор",
+  "daily-standup": "Ежедневна среща на крак",
+  "dailyStandupPopup-title": "Ежедневна среща на крак",
+  "standup-minutes": "Минути на човек",
+  "standup-shuffle": "Разбъркай",
+  "standup-total": "Общо: __time__",
+  "standup-done": "Срещата продължи __time__."
 }

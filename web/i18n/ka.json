@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "ჯგუფის სახელი (არასავალდებულო)",
   "wip-limit-group-add": "WIP ლიმიტის ჯგუფის დამატება",
   "wip-limit-group-select-swimlane": "აირჩიეთ ბილიკი",
-  "wip-limit-group-apply-swimlane": "გამოყენება ბილიკი"
+  "wip-limit-group-apply-swimlane": "გამოყენება ბილიკი",
+  "daily-standup": "ყოველდღიური შეხვედრა",
+  "dailyStandupPopup-title": "ყოველდღიური შეხვედრა",
+  "standup-minutes": "წუთი თითო ადამიანზე",
+  "standup-shuffle": "არევა",
+  "standup-total": "სულ: __time__",
+  "standup-done": "შეხვედრამ გასტანა __time__."
 }

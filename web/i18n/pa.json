@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "ਸਮੂਹ ਦਾ ਨਾਮ (ਚੋਣਵਾਂ)",
   "wip-limit-group-add": "WIP ਸੀਮਾ ਸਮੂਹ ਸ਼ਾਮਲ ਕਰੋ",
   "wip-limit-group-select-swimlane": "ਸਵਿਮਲੇਨ ਚੁਣੋ",
-  "wip-limit-group-apply-swimlane": "ਸਵਿਮਲੇਨ 'ਤੇ ਲਾਗੂ ਕਰੋ"
+  "wip-limit-group-apply-swimlane": "ਸਵਿਮਲੇਨ 'ਤੇ ਲਾਗੂ ਕਰੋ",
+  "daily-standup": "ਰੋਜ਼ਾਨਾ ਸਟੈਂਡਅੱਪ",
+  "dailyStandupPopup-title": "ਰੋਜ਼ਾਨਾ ਸਟੈਂਡਅੱਪ",
+  "standup-minutes": "ਪ੍ਰਤੀ ਵਿਅਕਤੀ ਮਿੰਟ",
+  "standup-shuffle": "ਰਲਾਓ",
+  "standup-total": "ਕੁੱਲ: __time__",
+  "standup-done": "ਸਟੈਂਡਅੱਪ ਨੂੰ __time__ ਲੱਗਾ।"
 }

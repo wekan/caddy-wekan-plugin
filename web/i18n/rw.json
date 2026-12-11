@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "Izina ry'itsinda (si ngombwa)",
   "wip-limit-group-add": "Ongeraho itsinda ry'urugero rwa WIP",
   "wip-limit-group-select-swimlane": "Hitamo umurongo",
-  "wip-limit-group-apply-swimlane": "Shyira ku murongo"
+  "wip-limit-group-apply-swimlane": "Shyira ku murongo",
+  "daily-standup": "Inama ya buri munsi",
+  "dailyStandupPopup-title": "Inama ya buri munsi",
+  "standup-minutes": "Iminota kuri buri muntu",
+  "standup-shuffle": "Vanga",
+  "standup-total": "Igiteranyo: __time__",
+  "standup-done": "Inama yamaze __time__."
 }

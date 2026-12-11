@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "Ngaran (opsyonal)",
   "wip-limit-group-add": "Idugang I-enable an WIP Limit",
   "wip-limit-group-select-swimlane": "Pili-a an Board Couloir",
-  "wip-limit-group-apply-swimlane": "Igbutang Couloir"
+  "wip-limit-group-apply-swimlane": "Igbutang Couloir",
+  "daily-standup": "Adlaw-adlaw nga standup",
+  "dailyStandupPopup-title": "Adlaw-adlaw nga standup",
+  "standup-minutes": "Minuto kada tawo",
+  "standup-shuffle": "Isagol",
+  "standup-total": "Kabug-osan: __time__",
+  "standup-done": "Inabot an standup hin __time__."
 }

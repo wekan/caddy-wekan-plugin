@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "Tɔgɔ (i sago)",
   "wip-limit-group-add": "Fara a kan WIP dantigɛ da",
   "wip-limit-group-select-swimlane": "Tabali sugandi Sira",
-  "wip-limit-group-apply-swimlane": "A kɛ Sira"
+  "wip-limit-group-apply-swimlane": "A kɛ Sira",
+  "daily-standup": "Don o don jɔlen ɲɔgɔnye",
+  "dailyStandupPopup-title": "Don o don jɔlen ɲɔgɔnye",
+  "standup-minutes": "Miniti mɔgɔ kelen kelen ye",
+  "standup-shuffle": "Ka ɲagami",
+  "standup-total": "A bɛɛ lajɛlen: __time__",
+  "standup-done": "Ɲɔgɔnye in mɛnna __time__."
 }

@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "Leina (ga se gapeletšo)",
   "wip-limit-group-add": "Oketša Dumelela moedi wa WIP",
   "wip-limit-group-select-swimlane": "Kgetha boto Tsela",
-  "wip-limit-group-apply-swimlane": "Diriša Tsela"
+  "wip-limit-group-apply-swimlane": "Diriša Tsela",
+  "daily-standup": "Kopano ya letšatši le letšatši",
+  "dailyStandupPopup-title": "Kopano ya letšatši le letšatši",
+  "standup-minutes": "Metsotso ka motho",
+  "standup-shuffle": "Hlakanya",
+  "standup-total": "Palomoka: __time__",
+  "standup-done": "Kopano e tšere __time__."
 }

@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "Nan grup (hana wajéb)",
   "wip-limit-group-add": "Tamah grup bataih WIP",
   "wip-limit-group-select-swimlane": "Pileh swimlane",
-  "wip-limit-group-apply-swimlane": "Ngui keu swimlane"
+  "wip-limit-group-apply-swimlane": "Ngui keu swimlane",
+  "daily-standup": "Rapat beudoh tiep uroe",
+  "dailyStandupPopup-title": "Rapat beudoh tiep uroe",
+  "standup-minutes": "Menit per ureuëng",
+  "standup-shuffle": "Acak",
+  "standup-total": "Jumlah: __time__",
+  "standup-done": "Rapat beudoh nyoe makan watèe __time__."
 }

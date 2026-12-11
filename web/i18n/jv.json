@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "Jeneng (opsional)",
   "wip-limit-group-add": "Tambah Aktifake Wates WIP",
   "wip-limit-group-select-swimlane": "Pilih Lajur",
-  "wip-limit-group-apply-swimlane": "Trapake Lajur"
+  "wip-limit-group-apply-swimlane": "Trapake Lajur",
+  "daily-standup": "Rapat saben dina",
+  "dailyStandupPopup-title": "Rapat saben dina",
+  "standup-minutes": "Menit saben wong",
+  "standup-shuffle": "Kocok",
+  "standup-total": "Gunggung: __time__",
+  "standup-done": "Rapat saben dina mlaku __time__."
 }

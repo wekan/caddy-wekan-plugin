@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "Inoa (koho)",
   "wip-limit-group-add": "Hoʻohui hoʻā WIP limika",
   "wip-limit-group-select-swimlane": "koho papa Ala",
-  "wip-limit-group-apply-swimlane": "hoʻohana Ala"
+  "wip-limit-group-apply-swimlane": "hoʻohana Ala",
+  "daily-standup": "Hālāwai kū o kēlā me kēia lā",
+  "dailyStandupPopup-title": "Hālāwai kū o kēlā me kēia lā",
+  "standup-minutes": "Nā minuke no kēlā me kēia kanaka",
+  "standup-shuffle": "Hoʻohuikau",
+  "standup-total": "Huina: __time__",
+  "standup-done": "Ua lōʻihi ka hālāwai kū he __time__."
 }

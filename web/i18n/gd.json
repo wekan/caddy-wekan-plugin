@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "Ainm a bhuidhinn (roghainneil)",
   "wip-limit-group-add": "Cuir buidheann cuingealachaidh WIP ris",
   "wip-limit-group-select-swimlane": "Tagh Slighe",
-  "wip-limit-group-apply-swimlane": "Cuir an sàs Slighe"
+  "wip-limit-group-apply-swimlane": "Cuir an sàs Slighe",
+  "daily-standup": "Coinneamh làitheil",
+  "dailyStandupPopup-title": "Coinneamh làitheil",
+  "standup-minutes": "Mionaidean gach neach",
+  "standup-shuffle": "Measgaich",
+  "standup-total": "Iomlan: __time__",
+  "standup-done": "Mhair a' choinneamh làitheil __time__."
 }

@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "Lebitso la sehlopha (boikhethelo)",
   "wip-limit-group-add": "Eketsa sehlopha sa moedi wa WIP",
   "wip-limit-group-select-swimlane": "Kgetha tsela",
-  "wip-limit-group-apply-swimlane": "Sebedisa tseleng"
+  "wip-limit-group-apply-swimlane": "Sebedisa tseleng",
+  "daily-standup": "Kopano ya letsatsi le letsatsi",
+  "dailyStandupPopup-title": "Kopano ya letsatsi le letsatsi",
+  "standup-minutes": "Metsotso ka motho",
+  "standup-shuffle": "Kopanya",
+  "standup-total": "Kakaretso: __time__",
+  "standup-done": "Kopano e nkile __time__."
 }

@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "Namme (fakultatyf)",
   "wip-limit-group-add": "Tafoegje WIP Limit ynskeakelje",
   "wip-limit-group-select-swimlane": "Selektearje Board Swimbaan",
-  "wip-limit-group-apply-swimlane": "Tapasse Swimbaan"
+  "wip-limit-group-apply-swimlane": "Tapasse Swimbaan",
+  "daily-standup": "Deistich oerlis",
+  "dailyStandupPopup-title": "Deistich oerlis",
+  "standup-minutes": "Minuten per persoan",
+  "standup-shuffle": "Skodzje",
+  "standup-total": "Totaal: __time__",
+  "standup-done": "It deistich oerlis duorre __time__."
 }

@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "Нэрэ (һайн дураараа)",
   "wip-limit-group-add": "Нэмэхэ WIP хизаар асааха",
   "wip-limit-group-select-swimlane": "шэлэхэ Зам",
-  "wip-limit-group-apply-swimlane": "Хэрэглэхэ Зам"
+  "wip-limit-group-apply-swimlane": "Хэрэглэхэ Зам",
+  "daily-standup": "Үдэр бүриин зогсоолтой суглаан",
+  "dailyStandupPopup-title": "Үдэр бүриин зогсоолтой суглаан",
+  "standup-minutes": "Нэгэ хүндэ минута",
+  "standup-shuffle": "Холижо табиха",
+  "standup-total": "Бүгэдэ: __time__",
+  "standup-done": "Суглаан __time__ үргэлжэлбэ."
 }

@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "Nama kumpulan (pilihan)",
   "wip-limit-group-add": "Tambah kumpulan had WIP",
   "wip-limit-group-select-swimlane": "Pilih Aliran Renang",
-  "wip-limit-group-apply-swimlane": "Guna Aliran Renang"
+  "wip-limit-group-apply-swimlane": "Guna Aliran Renang",
+  "daily-standup": "Mesyuarat harian",
+  "dailyStandupPopup-title": "Mesyuarat harian",
+  "standup-minutes": "Minit setiap orang",
+  "standup-shuffle": "Kocok",
+  "standup-total": "Jumlah: __time__",
+  "standup-done": "Mesyuarat harian mengambil masa __time__."
 }

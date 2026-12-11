@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "Rühma nimi (valikuline)",
   "wip-limit-group-add": "Lisa WIP piirangugrupp",
   "wip-limit-group-select-swimlane": "Valige ujumisrada",
-  "wip-limit-group-apply-swimlane": "Rakenda Ujumisrada"
+  "wip-limit-group-apply-swimlane": "Rakenda Ujumisrada",
+  "daily-standup": "Igapäevane koosolek",
+  "dailyStandupPopup-title": "Igapäevane koosolek",
+  "standup-minutes": "Minutit inimese kohta",
+  "standup-shuffle": "Sega",
+  "standup-total": "Kokku: __time__",
+  "standup-done": "Igapäevane koosolek kestis __time__."
 }

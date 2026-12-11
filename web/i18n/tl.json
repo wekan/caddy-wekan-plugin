@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "Pangalan ng grupo (opsyonal)",
   "wip-limit-group-add": "Magdagdag ng grupo ng limitasyon ng WIP",
   "wip-limit-group-select-swimlane": "Piliin pisara Daanan",
-  "wip-limit-group-apply-swimlane": "Ilapat Daanan"
+  "wip-limit-group-apply-swimlane": "Ilapat Daanan",
+  "daily-standup": "Araw-araw na standup",
+  "dailyStandupPopup-title": "Araw-araw na standup",
+  "standup-minutes": "Minuto bawat tao",
+  "standup-shuffle": "Paghaluin",
+  "standup-total": "Kabuuan: __time__",
+  "standup-done": "Tumagal ang standup nang __time__."
 }

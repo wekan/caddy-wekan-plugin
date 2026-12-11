@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "Nem (yu ken makim)",
   "wip-limit-group-add": "Putim Larim i wok WIP Limit",
   "wip-limit-group-select-swimlane": "Makim bot Rot",
-  "wip-limit-group-apply-swimlane": "Yusim long rot bilong kat"
+  "wip-limit-group-apply-swimlane": "Yusim long rot bilong kat",
+  "daily-standup": "Miting bilong olgeta de",
+  "dailyStandupPopup-title": "Miting bilong olgeta de",
+  "standup-minutes": "Minit long wanpela wanpela man",
+  "standup-shuffle": "Miksim",
+  "standup-total": "Olgeta: __time__",
+  "standup-done": "Miting i kisim __time__."
 }

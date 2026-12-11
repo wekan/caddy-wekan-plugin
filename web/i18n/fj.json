@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "Yaca (e sega ni dodonu)",
   "wip-limit-group-add": "Kuria Vakatara na iYalayala WIP",
   "wip-limit-group-select-swimlane": "Digitaka na Sala",
-  "wip-limit-group-apply-swimlane": "Vakayagataka Sala"
+  "wip-limit-group-apply-swimlane": "Vakayagataka Sala",
+  "daily-standup": "Bose ni veisiga",
+  "dailyStandupPopup-title": "Bose ni veisiga",
+  "standup-minutes": "Miniti me dua na tamata",
+  "standup-shuffle": "Veisautaka na ituvatuva",
+  "standup-total": "Taucoko: __time__",
+  "standup-done": "A bose ni veisiga e taura e __time__."
 }

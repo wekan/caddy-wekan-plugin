@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "נאָמען (אַפּשאַנאַל)",
   "wip-limit-group-add": "לייג געבן WIP לימיט",
   "wip-limit-group-select-swimlane": "אויסקלייַבן סווימלאַנע",
-  "wip-limit-group-apply-swimlane": "צולייגן סווימלאַנע"
+  "wip-limit-group-apply-swimlane": "צולייגן סווימלאַנע",
+  "daily-standup": "טעגלעכע שטייענדיקע זיצונג",
+  "dailyStandupPopup-title": "טעגלעכע שטייענדיקע זיצונג",
+  "standup-minutes": "מינוטן פּער מענטש",
+  "standup-shuffle": "אויסמישן",
+  "standup-total": "סך־הכּל: __time__",
+  "standup-done": "די זיצונג האָט געדויערט __time__."
 }

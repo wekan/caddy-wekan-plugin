@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "Non gwoup la (opsyonèl)",
   "wip-limit-group-add": "Ajoute yon gwoup limit WIP",
   "wip-limit-group-select-swimlane": "Chwazi kouloir la",
-  "wip-limit-group-apply-swimlane": "Aplike nan kouloir la"
+  "wip-limit-group-apply-swimlane": "Aplike nan kouloir la",
+  "daily-standup": "Reyinyon chak jou",
+  "dailyStandupPopup-title": "Reyinyon chak jou",
+  "standup-minutes": "Minit pou chak moun",
+  "standup-shuffle": "Melanje",
+  "standup-total": "An tou: __time__",
+  "standup-done": "Reyinyon chak jou a te dire __time__."
 }

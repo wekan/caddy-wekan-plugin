@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "Joukun nimi (ei ole tarbhine)",
   "wip-limit-group-add": "Ližata WIP-röunan jouk",
   "wip-limit-group-select-swimlane": "Valiče ujundšoid",
-  "wip-limit-group-apply-swimlane": "Kävuta ujundšoidule"
+  "wip-limit-group-apply-swimlane": "Kävuta ujundšoidule",
+  "daily-standup": "Päivine kogoneminpird",
+  "dailyStandupPopup-title": "Päivine kogoneminpird",
+  "standup-minutes": "Minutad mehele",
+  "standup-shuffle": "Segoitada",
+  "standup-total": "Kaik: __time__",
+  "standup-done": "Kogoneminpird kesti __time__."
 }

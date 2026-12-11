@@ -2215,5 +2215,11 @@
   "wip-limit-group-name-placeholder": "Назва групи (необов'язково)",
   "wip-limit-group-add": "Додати групу ліміту завдань",
   "wip-limit-group-select-swimlane": "Обрати дошку Лінія",
-  "wip-limit-group-apply-swimlane": "Застосувати Лінія"
+  "wip-limit-group-apply-swimlane": "Застосувати Лінія",
+  "daily-standup": "Щоденний стендап",
+  "dailyStandupPopup-title": "Щоденний стендап",
+  "standup-minutes": "Хвилин на особу",
+  "standup-shuffle": "Перемішати",
+  "standup-total": "Загалом: __time__",
+  "standup-done": "Стендап тривав __time__."
 }

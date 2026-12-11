@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "Ime skupine (neobvezno)",
   "wip-limit-group-add": "Dodaj skupino omejitev WIP",
   "wip-limit-group-select-swimlane": "Izberi plavalno stezo",
-  "wip-limit-group-apply-swimlane": "Uporabi za plavalno stezo"
+  "wip-limit-group-apply-swimlane": "Uporabi za plavalno stezo",
+  "daily-standup": "Dnevni sestanek",
+  "dailyStandupPopup-title": "Dnevni sestanek",
+  "standup-minutes": "Minut na osebo",
+  "standup-shuffle": "Premešaj",
+  "standup-total": "Skupaj: __time__",
+  "standup-done": "Sestanek je trajal __time__."
 }

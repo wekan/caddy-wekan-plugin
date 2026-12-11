@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "Groepsnaam (optioneel)",
   "wip-limit-group-add": "WIP-limietgroep toevoegen",
   "wip-limit-group-select-swimlane": "Selecteer Werkbaan",
-  "wip-limit-group-apply-swimlane": "Aanmelden Werkbaan"
+  "wip-limit-group-apply-swimlane": "Aanmelden Werkbaan",
+  "daily-standup": "Dagelijkse stand-up",
+  "dailyStandupPopup-title": "Dagelijkse stand-up",
+  "standup-minutes": "Minuten per persoon",
+  "standup-shuffle": "Schudden",
+  "standup-total": "Totaal: __time__",
+  "standup-done": "De stand-up duurde __time__."
 }

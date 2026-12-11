@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "የቡድን ስም (አማራጭ)",
   "wip-limit-group-add": "የ WIP ገደብ ቡድን ጨምር",
   "wip-limit-group-select-swimlane": "ይምረጡ መስመር",
-  "wip-limit-group-apply-swimlane": "ተግብር መስመር"
+  "wip-limit-group-apply-swimlane": "ተግብር መስመር",
+  "daily-standup": "ዕለታዊ የቆሞ ስብሰባ",
+  "dailyStandupPopup-title": "ዕለታዊ የቆሞ ስብሰባ",
+  "standup-minutes": "ደቂቃ ለአንድ ሰው",
+  "standup-shuffle": "አደባልቅ",
+  "standup-total": "ጠቅላላ፦ __time__",
+  "standup-done": "ስብሰባው __time__ ፈጅቷል።"
 }

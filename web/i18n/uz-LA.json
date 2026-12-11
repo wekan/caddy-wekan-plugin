@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "Ism (ixtiyoriy)",
   "wip-limit-group-add": "Qo'shish WIP chegarasini yoqing",
   "wip-limit-group-select-swimlane": "-ni tanlang Suzish chizig'i",
-  "wip-limit-group-apply-swimlane": "Murojaat qiling Suzish chizig'i"
+  "wip-limit-group-apply-swimlane": "Murojaat qiling Suzish chizig'i",
+  "daily-standup": "Kundalik yigʻilish",
+  "dailyStandupPopup-title": "Kundalik yigʻilish",
+  "standup-minutes": "Har bir kishiga daqiqa",
+  "standup-shuffle": "Aralashtirish",
+  "standup-total": "Jami: __time__",
+  "standup-done": "Yigʻilish __time__ davom etdi."
 }

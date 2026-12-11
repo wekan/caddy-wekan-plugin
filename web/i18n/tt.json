@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "Төркем исеме (мәҗбүри түгел)",
   "wip-limit-group-add": "Башкарылучы эш күләмен чикләү төркемен өстәү",
   "wip-limit-group-select-swimlane": "Юлакны сайлау",
-  "wip-limit-group-apply-swimlane": "Юлакка куллану"
+  "wip-limit-group-apply-swimlane": "Юлакка куллану",
+  "daily-standup": "Көндәлек кыска җыелыш",
+  "dailyStandupPopup-title": "Көндәлек кыска җыелыш",
+  "standup-minutes": "Бер кешегә минутлар",
+  "standup-shuffle": "Бутау",
+  "standup-total": "Барлыгы: __time__",
+  "standup-done": "Җыелыш __time__ дәвам итте."
 }

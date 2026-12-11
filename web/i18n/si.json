@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "කණ්ඩායමේ නම (විකල්පයි)",
   "wip-limit-group-add": "WIP සීමා කණ්ඩායමක් එක් කරන්න",
   "wip-limit-group-select-swimlane": "තෝරන්න පථය",
-  "wip-limit-group-apply-swimlane": "යොදන්න පථය"
+  "wip-limit-group-apply-swimlane": "යොදන්න පථය",
+  "daily-standup": "දෛනික නැගී සිටීමේ රැස්වීම",
+  "dailyStandupPopup-title": "දෛනික නැගී සිටීමේ රැස්වීම",
+  "standup-minutes": "පුද්ගලයෙකුට මිනිත්තු",
+  "standup-shuffle": "කලවම් කරන්න",
+  "standup-total": "එකතුව: __time__",
+  "standup-done": "රැස්වීම __time__ ගත විය."
 }

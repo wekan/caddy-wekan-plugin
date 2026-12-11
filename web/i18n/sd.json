@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "نالو (اختياري)",
   "wip-limit-group-add": "جاري ڪم (WIP) جي حد جو گروپ شامل ڪريو",
   "wip-limit-group-select-swimlane": "لڪير چونڊيو",
-  "wip-limit-group-apply-swimlane": "لڪير تي لاڳو ڪريو"
+  "wip-limit-group-apply-swimlane": "لڪير تي لاڳو ڪريو",
+  "daily-standup": "روزاني اسٽينڊ اپ",
+  "dailyStandupPopup-title": "روزاني اسٽينڊ اپ",
+  "standup-minutes": "في ماڻهو منٽ",
+  "standup-shuffle": "ملايو",
+  "standup-total": "ڪل: __time__",
+  "standup-done": "اسٽينڊ اپ __time__ ورتو."
 }

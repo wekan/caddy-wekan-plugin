@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "Gruppenavn (valgfritt)",
   "wip-limit-group-add": "Legg til WIP-grensegruppe",
   "wip-limit-group-select-swimlane": "Velg Svømmebane",
-  "wip-limit-group-apply-swimlane": "Lagre Svømmebane"
+  "wip-limit-group-apply-swimlane": "Lagre Svømmebane",
+  "daily-standup": "Daglig standup",
+  "dailyStandupPopup-title": "Daglig standup",
+  "standup-minutes": "Minutter per person",
+  "standup-shuffle": "Stokk om",
+  "standup-total": "Totalt: __time__",
+  "standup-done": "Standupen tok __time__."
 }

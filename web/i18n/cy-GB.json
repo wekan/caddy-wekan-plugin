@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "Enw'r grŵp (dewisol)",
   "wip-limit-group-add": "Ychwanegu grŵp terfyn WIP",
   "wip-limit-group-select-swimlane": "Dethol Lôn nofio",
-  "wip-limit-group-apply-swimlane": "Ymgeisiwch Lôn nofio"
+  "wip-limit-group-apply-swimlane": "Ymgeisiwch Lôn nofio",
+  "daily-standup": "Cyfarfod sefyll dyddiol",
+  "dailyStandupPopup-title": "Cyfarfod sefyll dyddiol",
+  "standup-minutes": "Munudau i bob person",
+  "standup-shuffle": "Cymysgu",
+  "standup-total": "Cyfanswm: __time__",
+  "standup-done": "Parhaodd y cyfarfod sefyll __time__."
 }

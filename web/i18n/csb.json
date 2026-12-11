@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "Miono (òpcjonalné)",
   "wip-limit-group-add": "Dodac Włącz limit kôrtòw na liście",
   "wip-limit-group-select-swimlane": "Wëbierzë stegnã",
-  "wip-limit-group-apply-swimlane": "Zastosëjë do stegnë"
+  "wip-limit-group-apply-swimlane": "Zastosëjë do stegnë",
+  "daily-standup": "Codniowé stojącé zéńdzenié",
+  "dailyStandupPopup-title": "Codniowé stojącé zéńdzenié",
+  "standup-minutes": "Minutë na òsobã",
+  "standup-shuffle": "Pòmieszôj",
+  "standup-total": "Razã: __time__",
+  "standup-done": "Zéńdzenié trwało __time__."
 }

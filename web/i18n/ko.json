@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "그룹 이름(선택 사항)",
   "wip-limit-group-add": "WIP 제한 그룹 추가",
   "wip-limit-group-select-swimlane": "선택 스윔레인",
-  "wip-limit-group-apply-swimlane": "적용 스윔레인"
+  "wip-limit-group-apply-swimlane": "적용 스윔레인",
+  "daily-standup": "데일리 스탠드업",
+  "dailyStandupPopup-title": "데일리 스탠드업",
+  "standup-minutes": "1인당 분",
+  "standup-shuffle": "섞기",
+  "standup-total": "합계: __time__",
+  "standup-done": "스탠드업에 __time__ 걸렸습니다."
 }

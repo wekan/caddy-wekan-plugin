@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "ناو (ئارەزوومەندانە)",
   "wip-limit-group-add": "زیادکردن سنووری WIP چالاک بکە",
   "wip-limit-group-select-swimlane": "هەڵبژێرە ڕێڕەو",
-  "wip-limit-group-apply-swimlane": "جێبەجێکردن ڕێڕەو"
+  "wip-limit-group-apply-swimlane": "جێبەجێکردن ڕێڕەو",
+  "daily-standup": "کۆبوونەوەی ڕۆژانەی بە پێوە",
+  "dailyStandupPopup-title": "کۆبوونەوەی ڕۆژانەی بە پێوە",
+  "standup-minutes": "خولەک بۆ هەر کەسێک",
+  "standup-shuffle": "تێکەڵکردن",
+  "standup-total": "کۆی گشتی: __time__",
+  "standup-done": "کۆبوونەوەکە __time__ی خایاند."
 }

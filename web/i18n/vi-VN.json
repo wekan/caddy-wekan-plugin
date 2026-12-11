@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "Tên nhóm (tùy chọn)",
   "wip-limit-group-add": "Thêm nhóm giới hạn WIP",
   "wip-limit-group-select-swimlane": "Chọn Làn ngang",
-  "wip-limit-group-apply-swimlane": "Áp Dụng Làn ngang"
+  "wip-limit-group-apply-swimlane": "Áp Dụng Làn ngang",
+  "daily-standup": "Họp đứng hằng ngày",
+  "dailyStandupPopup-title": "Họp đứng hằng ngày",
+  "standup-minutes": "Số phút mỗi người",
+  "standup-shuffle": "Xáo trộn",
+  "standup-total": "Tổng: __time__",
+  "standup-done": "Buổi họp kéo dài __time__."
 }

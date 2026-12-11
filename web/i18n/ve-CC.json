@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "Nome del grupo (facoltativo)",
   "wip-limit-group-add": "Zonta un grupo de limiti WIP",
   "wip-limit-group-select-swimlane": "Sernissi la corsia",
-  "wip-limit-group-apply-swimlane": "Àplica a la corsia"
+  "wip-limit-group-apply-swimlane": "Àplica a la corsia",
+  "daily-standup": "Riunion in pie de ogni dì",
+  "dailyStandupPopup-title": "Riunion in pie de ogni dì",
+  "standup-minutes": "Minuti par persona",
+  "standup-shuffle": "Mescola",
+  "standup-total": "Totale: __time__",
+  "standup-done": "La riunion la ga durà __time__."
 }

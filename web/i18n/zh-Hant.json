@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "群組名稱（選擇性）",
   "wip-limit-group-add": "新增 WIP 限制群組",
   "wip-limit-group-select-swimlane": "選取泳道",
-  "wip-limit-group-apply-swimlane": "套用至泳道"
+  "wip-limit-group-apply-swimlane": "套用至泳道",
+  "daily-standup": "每日站會",
+  "dailyStandupPopup-title": "每日站會",
+  "standup-minutes": "每人分鐘數",
+  "standup-shuffle": "隨機排序",
+  "standup-total": "總計：__time__",
+  "standup-done": "站會用時 __time__。"
 }

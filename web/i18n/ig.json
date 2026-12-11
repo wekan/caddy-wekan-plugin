@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "Aha ìgùè (nhọrọ)",
   "wip-limit-group-add": "Tinye ìgùè oke WIP",
   "wip-limit-group-select-swimlane": "Họrọ Ụgbọ mmiri",
-  "wip-limit-group-apply-swimlane": "Tinye Ụgbọ mmiri"
+  "wip-limit-group-apply-swimlane": "Tinye Ụgbọ mmiri",
+  "daily-standup": "Nzukọ kwa ụbọchị",
+  "dailyStandupPopup-title": "Nzukọ kwa ụbọchị",
+  "standup-minutes": "Nkeji maka onye ọ bụla",
+  "standup-shuffle": "Gwakọta",
+  "standup-total": "Ngụkọta: __time__",
+  "standup-done": "Nzukọ kwa ụbọchị were __time__."
 }

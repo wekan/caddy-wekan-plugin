@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "Mjeno skupiny (opcionalne)",
   "wip-limit-group-add": "Skupinu WIP-limita přidać",
   "wip-limit-group-select-swimlane": "Dróhu wubrać",
-  "wip-limit-group-apply-swimlane": "Na dróhu nałožić"
+  "wip-limit-group-apply-swimlane": "Na dróhu nałožić",
+  "daily-standup": "Wšědna zhromadźizna",
+  "dailyStandupPopup-title": "Wšědna zhromadźizna",
+  "standup-minutes": "Mjeńšiny na wosobu",
+  "standup-shuffle": "Měšeć",
+  "standup-total": "Dohromady: __time__",
+  "standup-done": "Wšědna zhromadźizna traješe __time__."
 }

@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "نوم (اختياري)",
   "wip-limit-group-add": "د روان کار (WIP) حد ډله زياته کړئ",
   "wip-limit-group-select-swimlane": "کرښه وټاکئ",
-  "wip-limit-group-apply-swimlane": "پر کرښه پلي کړئ"
+  "wip-limit-group-apply-swimlane": "پر کرښه پلي کړئ",
+  "daily-standup": "ورځنۍ ولاړه غونډه",
+  "dailyStandupPopup-title": "ورځنۍ ولاړه غونډه",
+  "standup-minutes": "په هر کس دقیقې",
+  "standup-shuffle": "ګډوډ کړئ",
+  "standup-total": "ټول: __time__",
+  "standup-done": "غونډه __time__ ونیوله."
 }

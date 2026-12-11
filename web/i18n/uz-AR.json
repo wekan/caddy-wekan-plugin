@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "اسم (اختیاری)",
   "wip-limit-group-add": "قۉشیش WIP چیگره‌سینی یاقینگ",
   "wip-limit-group-select-swimlane": "-نی تنلنگ ایش یۉلگی",
-  "wip-limit-group-apply-swimlane": "مراجعت قیلینگ ایش یۉلگی"
+  "wip-limit-group-apply-swimlane": "مراجعت قیلینگ ایش یۉلگی",
+  "daily-standup": "کوندلیک ییغیلیش",
+  "dailyStandupPopup-title": "کوندلیک ییغیلیش",
+  "standup-minutes": "هر بیر کیشیگه دقیقه",
+  "standup-shuffle": "آره‌لشتیریش",
+  "standup-total": "جمی: __time__",
+  "standup-done": "ییغیلیش __time__ دوام ایتدی."
 }

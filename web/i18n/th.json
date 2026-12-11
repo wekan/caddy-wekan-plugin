@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "ชื่อกลุ่ม (ไม่บังคับ)",
   "wip-limit-group-add": "เพิ่มกลุ่มจำกัด WIP",
   "wip-limit-group-select-swimlane": "เลือกบอร์ด สวิมเลน",
-  "wip-limit-group-apply-swimlane": "นำมาใช้ สวิมเลน"
+  "wip-limit-group-apply-swimlane": "นำมาใช้ สวิมเลน",
+  "daily-standup": "ประชุมสแตนด์อัปรายวัน",
+  "dailyStandupPopup-title": "ประชุมสแตนด์อัปรายวัน",
+  "standup-minutes": "นาทีต่อคน",
+  "standup-shuffle": "สุ่มลำดับ",
+  "standup-total": "รวม: __time__",
+  "standup-done": "การประชุมใช้เวลา __time__"
 }

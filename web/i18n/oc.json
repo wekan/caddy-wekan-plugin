@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "Nom (opcional)",
   "wip-limit-group-add": "Apondre Activar la WIP limit",
   "wip-limit-group-select-swimlane": "Seleccionar un corredor",
-  "wip-limit-group-apply-swimlane": "Aplicar Couloir"
+  "wip-limit-group-apply-swimlane": "Aplicar Couloir",
+  "daily-standup": "Reünion quotidiana",
+  "dailyStandupPopup-title": "Reünion quotidiana",
+  "standup-minutes": "Minutas per persona",
+  "standup-shuffle": "Mesclar",
+  "standup-total": "En tot : __time__",
+  "standup-done": "La reünion durèt __time__."
 }

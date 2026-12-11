@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "Nòmber (opshonal)",
   "wip-limit-group-add": "Agregá Habilitá e límite di e trabaho den proseso",
   "wip-limit-group-select-swimlane": "Selektá tabla Kaminda",
-  "wip-limit-group-apply-swimlane": "Aplicar Kaminda"
+  "wip-limit-group-apply-swimlane": "Aplicar Kaminda",
+  "daily-standup": "Reunion diario",
+  "dailyStandupPopup-title": "Reunion diario",
+  "standup-minutes": "Minüt pa persona",
+  "standup-shuffle": "Mesklá",
+  "standup-total": "Tur tempu: __time__",
+  "standup-done": "E reunion a dura __time__."
 }

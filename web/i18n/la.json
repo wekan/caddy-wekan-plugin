@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "Nomen (optativum)",
   "wip-limit-group-add": "Adde gregem limitis WIP",
   "wip-limit-group-select-swimlane": "Elige semitam",
-  "wip-limit-group-apply-swimlane": "Applica semitae"
+  "wip-limit-group-apply-swimlane": "Applica semitae",
+  "daily-standup": "Conventus cotidianus",
+  "dailyStandupPopup-title": "Conventus cotidianus",
+  "standup-minutes": "Minuta per personam",
+  "standup-shuffle": "Misce",
+  "standup-total": "Summa: __time__",
+  "standup-done": "Conventus cotidianus __time__ duravit."
 }

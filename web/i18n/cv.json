@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "Ят (кирлӗ мар)",
   "wip-limit-group-add": "Хушас WIP чиккине хутас",
   "wip-limit-group-select-swimlane": "суйлас Ҫул",
-  "wip-limit-group-apply-swimlane": "Усӑ курас Ҫул"
+  "wip-limit-group-apply-swimlane": "Усӑ курас Ҫул",
+  "daily-standup": "Кунсерен тӑрса пуху",
+  "dailyStandupPopup-title": "Кунсерен тӑрса пуху",
+  "standup-minutes": "Пӗр ҫынна минут",
+  "standup-shuffle": "Хутӑштар",
+  "standup-total": "Пурӗ: __time__",
+  "standup-done": "Пуху __time__ пычӗ."
 }

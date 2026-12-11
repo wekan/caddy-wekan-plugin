@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "Nav (bijare)",
   "wip-limit-group-add": "Zêde bike Sînorê WIP çalak bike",
   "wip-limit-group-select-swimlane": "hilbijêre Rêç",
-  "wip-limit-group-apply-swimlane": "Bisepîne Rêç"
+  "wip-limit-group-apply-swimlane": "Bisepîne Rêç",
+  "daily-standup": "Civîna rojane",
+  "dailyStandupPopup-title": "Civîna rojane",
+  "standup-minutes": "Deqe ji bo her kesî",
+  "standup-shuffle": "Tevlihev bike",
+  "standup-total": "Tevahî: __time__",
+  "standup-done": "Civîna rojane __time__ ajot."
 }

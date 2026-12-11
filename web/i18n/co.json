@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "Nome di u gruppu (facultativu)",
   "wip-limit-group-add": "Aghjunghje un gruppu di limiti WIP",
   "wip-limit-group-select-swimlane": "Selezziunà una corsia",
-  "wip-limit-group-apply-swimlane": "Appiecà à a corsia"
+  "wip-limit-group-apply-swimlane": "Appiecà à a corsia",
+  "daily-standup": "Riunione cutidiana in piedi",
+  "dailyStandupPopup-title": "Riunione cutidiana in piedi",
+  "standup-minutes": "Minuti per persona",
+  "standup-shuffle": "Mischjà",
+  "standup-total": "Totale: __time__",
+  "standup-done": "A riunione hè durata __time__."
 }

@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "Nem (yu save jusum)",
   "wip-limit-group-add": "Adem Limit blong WIP",
   "wip-limit-group-select-swimlane": "Jusum Rod",
-  "wip-limit-group-apply-swimlane": "Yusum long swimlane"
+  "wip-limit-group-apply-swimlane": "Yusum long swimlane",
+  "daily-standup": "Miting blong evri dei",
+  "dailyStandupPopup-title": "Miting blong evri dei",
+  "standup-minutes": "Minit long wan wan man",
+  "standup-shuffle": "Miksimap",
+  "standup-total": "Olgeta: __time__",
+  "standup-done": "Miting i tekem __time__."
 }

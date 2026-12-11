@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "グループ名(任意)",
   "wip-limit-group-add": "WIP制限グループを追加",
   "wip-limit-group-select-swimlane": "を選択 スイムレーン",
-  "wip-limit-group-apply-swimlane": "適用 スイムレーン"
+  "wip-limit-group-apply-swimlane": "適用 スイムレーン",
+  "daily-standup": "デイリースタンドアップ",
+  "dailyStandupPopup-title": "デイリースタンドアップ",
+  "standup-minutes": "1人あたりの分数",
+  "standup-shuffle": "シャッフル",
+  "standup-total": "合計: __time__",
+  "standup-done": "スタンドアップの所要時間は __time__ でした。"
 }

@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "گروپ کا نام (اختیاری)",
   "wip-limit-group-add": "WIP حد گروپ شامل کریں",
   "wip-limit-group-select-swimlane": "سویم لین منتخب کریں",
-  "wip-limit-group-apply-swimlane": "سویم لین پر لاگو کریں"
+  "wip-limit-group-apply-swimlane": "سویم لین پر لاگو کریں",
+  "daily-standup": "روزانہ اسٹینڈ اپ",
+  "dailyStandupPopup-title": "روزانہ اسٹینڈ اپ",
+  "standup-minutes": "فی شخص منٹ",
+  "standup-shuffle": "ترتیب بدلیں",
+  "standup-total": "کل: __time__",
+  "standup-done": "اسٹینڈ اپ میں __time__ لگے۔"
 }

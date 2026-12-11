@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "Emri i grupit (opsionale)",
   "wip-limit-group-add": "Shto grup kufiri WIP",
   "wip-limit-group-select-swimlane": "Zgjidh tabelën Korsi",
-  "wip-limit-group-apply-swimlane": "Zbato Korsi"
+  "wip-limit-group-apply-swimlane": "Zbato Korsi",
+  "daily-standup": "Takimi i përditshëm",
+  "dailyStandupPopup-title": "Takimi i përditshëm",
+  "standup-minutes": "Minuta për person",
+  "standup-shuffle": "Përziej",
+  "standup-total": "Gjithsej: __time__",
+  "standup-done": "Takimi zgjati __time__."
 }

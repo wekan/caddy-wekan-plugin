@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "ഗ്രൂപ്പിന്റെ പേര് (ഐച്ഛികം)",
   "wip-limit-group-add": "WIP പരിധി ഗ്രൂപ്പ് ചേർക്കുക",
   "wip-limit-group-select-swimlane": "തിരഞ്ഞെടുക്കുക പാത",
-  "wip-limit-group-apply-swimlane": "പ്രയോഗിക്കുക പാത"
+  "wip-limit-group-apply-swimlane": "പ്രയോഗിക്കുക പാത",
+  "daily-standup": "ദൈനംദിന സ്റ്റാൻഡ്അപ്പ്",
+  "dailyStandupPopup-title": "ദൈനംദിന സ്റ്റാൻഡ്അപ്പ്",
+  "standup-minutes": "ഓരോ ആൾക്കും മിനിറ്റ്",
+  "standup-shuffle": "കലർത്തുക",
+  "standup-total": "ആകെ: __time__",
+  "standup-done": "സ്റ്റാൻഡ്അപ്പ് __time__ എടുത്തു."
 }

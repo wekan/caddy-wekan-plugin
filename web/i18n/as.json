@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "নাম (ঐচ্ছিক)",
   "wip-limit-group-add": "যোগ কৰক WIP সীমা সক্ষম কৰক",
   "wip-limit-group-select-swimlane": "ব'ৰ্ড বাছক পথ",
-  "wip-limit-group-apply-swimlane": "প্ৰয়োগ কৰক পথ"
+  "wip-limit-group-apply-swimlane": "প্ৰয়োগ কৰক পথ",
+  "daily-standup": "দৈনিক থিয় বৈঠক",
+  "dailyStandupPopup-title": "দৈনিক থিয় বৈঠক",
+  "standup-minutes": "প্ৰতিজনৰ বাবে মিনিট",
+  "standup-shuffle": "সানমিহলি কৰক",
+  "standup-total": "মুঠ: __time__",
+  "standup-done": "থিয় বৈঠকত __time__ লাগিল।"
 }

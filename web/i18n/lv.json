@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "Grupas nosaukums (nav obligāts)",
   "wip-limit-group-add": "Pievienot WIP limita grupu",
   "wip-limit-group-select-swimlane": "Izvēlēties joslu",
-  "wip-limit-group-apply-swimlane": "Saglabāt Josla"
+  "wip-limit-group-apply-swimlane": "Saglabāt Josla",
+  "daily-standup": "Ikdienas sapulce",
+  "dailyStandupPopup-title": "Ikdienas sapulce",
+  "standup-minutes": "Minūtes katram dalībniekam",
+  "standup-shuffle": "Sajaukt",
+  "standup-total": "Kopā: __time__",
+  "standup-done": "Sapulce ilga __time__."
 }

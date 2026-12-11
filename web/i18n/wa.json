@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "No do groupe (optèn)",
   "wip-limit-group-add": "Radjouter on groupe di limite WIP",
   "wip-limit-group-select-swimlane": "Tchoezi on coridôr",
-  "wip-limit-group-apply-swimlane": "Mete en ouve sol coridôr"
+  "wip-limit-group-apply-swimlane": "Mete en ouve sol coridôr",
+  "daily-standup": "Assimblêye di tos les djoûs",
+  "dailyStandupPopup-title": "Assimblêye di tos les djoûs",
+  "standup-minutes": "Munutes pa djin",
+  "standup-shuffle": "Mak'ter",
+  "standup-total": "Totå: __time__",
+  "standup-done": "L' assimblêye a duré __time__."
 }

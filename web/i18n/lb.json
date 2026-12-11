@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "Numm (fakultativ)",
   "wip-limit-group-add": "Derbäisetzen WIP-Limit einschalten",
   "wip-limit-group-select-swimlane": "Board auswielen Bunn",
-  "wip-limit-group-apply-swimlane": "Übernehmen Bunn"
+  "wip-limit-group-apply-swimlane": "Übernehmen Bunn",
+  "daily-standup": "Deeglecht Standup",
+  "dailyStandupPopup-title": "Deeglecht Standup",
+  "standup-minutes": "Minutten pro Persoun",
+  "standup-shuffle": "Mëschen",
+  "standup-total": "Insgesamt: __time__",
+  "standup-done": "De Standup huet __time__ gedauert."
 }

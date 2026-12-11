@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "Magac (ikhtiyaari)",
   "wip-limit-group-add": "Ku dar Awood sii Xadka WIP",
   "wip-limit-group-select-swimlane": "Dooro da Waddo",
-  "wip-limit-group-apply-swimlane": "Codso Waddo"
+  "wip-limit-group-apply-swimlane": "Codso Waddo",
+  "daily-standup": "Kulan maalinle ah",
+  "dailyStandupPopup-title": "Kulan maalinle ah",
+  "standup-minutes": "Daqiiqado qofkiiba",
+  "standup-shuffle": "Isku qas",
+  "standup-total": "Wadarta: __time__",
+  "standup-done": "Kulanku wuxuu qaatay __time__."
 }

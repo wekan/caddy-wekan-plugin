@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "Anv ar strollad (diret)",
   "wip-limit-group-add": "Ouzhpennañ ur strollad bevennoù WIP",
   "wip-limit-group-select-swimlane": "Dibab ur vandenn",
-  "wip-limit-group-apply-swimlane": "Arloañ ouzh ar vandenn"
+  "wip-limit-group-apply-swimlane": "Arloañ ouzh ar vandenn",
+  "daily-standup": "Emvod pemdeziek en sav",
+  "dailyStandupPopup-title": "Emvod pemdeziek en sav",
+  "standup-minutes": "Munutennoù dre zen",
+  "standup-shuffle": "Meskañ",
+  "standup-total": "Hollad: __time__",
+  "standup-done": "Padet en deus an emvod __time__."
 }

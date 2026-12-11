@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "Sunttaa (dooruwaa)",
   "wip-limit-group-add": "WIP wurssettaa shiishshuwaa gujja",
   "wip-limit-group-select-swimlane": "Ogiyaa doora",
-  "wip-limit-group-apply-swimlane": "Ogiyaa bolla oosissa"
+  "wip-limit-group-apply-swimlane": "Ogiyaa bolla oosissa",
+  "daily-standup": "Gallassaa shiiquwaa",
+  "dailyStandupPopup-title": "Gallassaa shiiquwaa",
+  "standup-minutes": "Issi issi asaas daqiiqaa",
+  "standup-shuffle": "Walahha",
+  "standup-total": "Wurssi: __time__",
+  "standup-done": "Shiiquwaa __time__ ekkiis."
 }

@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "Име на групата (не е задолжително)",
   "wip-limit-group-add": "Додади група со ограничување на WIP",
   "wip-limit-group-select-swimlane": "Изберете табло Поступак",
-  "wip-limit-group-apply-swimlane": "Приложи Поступак"
+  "wip-limit-group-apply-swimlane": "Приложи Поступак",
+  "daily-standup": "Дневен состанок",
+  "dailyStandupPopup-title": "Дневен состанок",
+  "standup-minutes": "Минути по лице",
+  "standup-shuffle": "Измешај",
+  "standup-total": "Вкупно: __time__",
+  "standup-done": "Состанокот траеше __time__."
 }

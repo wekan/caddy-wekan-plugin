@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "ስም (ኣማራጺ)",
   "wip-limit-group-add": "ወስኽ ደረት WIP ኣኽእል",
   "wip-limit-group-select-swimlane": "ምረጽ መስመር",
-  "wip-limit-group-apply-swimlane": "ተግብር መስመር"
+  "wip-limit-group-apply-swimlane": "ተግብር መስመር",
+  "daily-standup": "መዓልታዊ ናይ ደው ምባል ኣኼባ",
+  "dailyStandupPopup-title": "መዓልታዊ ናይ ደው ምባል ኣኼባ",
+  "standup-minutes": "ደቓይቕ ንነፍሲ ወከፍ ሰብ",
+  "standup-shuffle": "ሕወስ",
+  "standup-total": "ድምር: __time__",
+  "standup-done": "ኣኼባ __time__ ወሲዱ።"
 }

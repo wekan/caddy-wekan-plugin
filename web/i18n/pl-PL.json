@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "Nazwa grupy (opcjonalnie)",
   "wip-limit-group-add": "Dodaj grupę limitu WIP",
   "wip-limit-group-select-swimlane": "Wybierz tablicę Ścieżka",
-  "wip-limit-group-apply-swimlane": "Zastosuj Ścieżka"
+  "wip-limit-group-apply-swimlane": "Zastosuj Ścieżka",
+  "daily-standup": "Codzienne spotkanie",
+  "dailyStandupPopup-title": "Codzienne spotkanie",
+  "standup-minutes": "Minuty na osobę",
+  "standup-shuffle": "Przetasuj",
+  "standup-total": "Łącznie: __time__",
+  "standup-done": "Spotkanie trwało __time__."
 }

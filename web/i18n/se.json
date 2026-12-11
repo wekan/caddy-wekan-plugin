@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "Namma (eaktodáhtolaš)",
   "wip-limit-group-add": "Lasit Bija WIP-ráji ala",
   "wip-limit-group-select-swimlane": "Vállje távvala Bálggis",
-  "wip-limit-group-apply-swimlane": "Geavat Bálggis"
+  "wip-limit-group-apply-swimlane": "Geavat Bálggis",
+  "daily-standup": "Beaivválaš čoahkkin",
+  "dailyStandupPopup-title": "Beaivválaš čoahkkin",
+  "standup-minutes": "Minuhtat juohke olbmui",
+  "standup-shuffle": "Seagut",
+  "standup-total": "Oktiibuot: __time__",
+  "standup-done": "Čoahkkin bisttii __time__."
 }

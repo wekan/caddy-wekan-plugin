@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "Ingoa (kōwhiringa)",
   "wip-limit-group-add": "Tāpiri Whakahohe Tepe WIP",
   "wip-limit-group-select-swimlane": "Tīpako Ara",
-  "wip-limit-group-apply-swimlane": "Hoatu Ara"
+  "wip-limit-group-apply-swimlane": "Hoatu Ara",
+  "daily-standup": "Hui tū o ia rā",
+  "dailyStandupPopup-title": "Hui tū o ia rā",
+  "standup-minutes": "Meneti mō ia tangata",
+  "standup-shuffle": "Kōrapurapu",
+  "standup-total": "Tapeke: __time__",
+  "standup-done": "I roa te hui tū __time__."
 }

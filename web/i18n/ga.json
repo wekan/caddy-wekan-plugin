@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "Ainm an ghrúpa (roghnach)",
   "wip-limit-group-add": "Cuir grúpa teorann WIP leis",
   "wip-limit-group-select-swimlane": "Roghnaigh Lána",
-  "wip-limit-group-apply-swimlane": "Cuir i bhfeidhm ar an lána"
+  "wip-limit-group-apply-swimlane": "Cuir i bhfeidhm ar an lána",
+  "daily-standup": "Cruinniú laethúil",
+  "dailyStandupPopup-title": "Cruinniú laethúil",
+  "standup-minutes": "Nóiméid an duine",
+  "standup-shuffle": "Suaith",
+  "standup-total": "Iomlán: __time__",
+  "standup-done": "Mhair an cruinniú laethúil __time__."
 }

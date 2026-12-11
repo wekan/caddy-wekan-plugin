@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "গ্রুপের নাম (ঐচ্ছিক)",
   "wip-limit-group-add": "WIP সীমা গ্রুপ যোগ করুন",
   "wip-limit-group-select-swimlane": "নির্বাচন করুন সাঁতারপথ",
-  "wip-limit-group-apply-swimlane": "প্রয়োগ করুন সাঁতারপথ"
+  "wip-limit-group-apply-swimlane": "প্রয়োগ করুন সাঁতারপথ",
+  "daily-standup": "দৈনিক স্ট্যান্ডআপ",
+  "dailyStandupPopup-title": "দৈনিক স্ট্যান্ডআপ",
+  "standup-minutes": "প্রতি জনে মিনিট",
+  "standup-shuffle": "এলোমেলো করুন",
+  "standup-total": "মোট: __time__",
+  "standup-done": "স্ট্যান্ডআপে __time__ লেগেছে।"
 }

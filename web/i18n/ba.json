@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "Исем (мотлаҡ түгел)",
   "wip-limit-group-add": "Өҫтәү WIP сикләүен ҡабыҙырға",
   "wip-limit-group-select-swimlane": "Таҡтаны һайларға Юл",
-  "wip-limit-group-apply-swimlane": "Ҡулланырға Юл"
+  "wip-limit-group-apply-swimlane": "Ҡулланырға Юл",
+  "daily-standup": "Көндәлек баҫып йыйылыш",
+  "dailyStandupPopup-title": "Көндәлек баҫып йыйылыш",
+  "standup-minutes": "Бер кешегә минуттар",
+  "standup-shuffle": "Бутау",
+  "standup-total": "Барыһы: __time__",
+  "standup-done": "Йыйылыш __time__ барҙы."
 }

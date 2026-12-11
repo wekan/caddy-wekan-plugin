@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "Groepnaam (opsioneel)",
   "wip-limit-group-add": "Voeg WIP-perkgroep by",
   "wip-limit-group-select-swimlane": "Kies Swembaan",
-  "wip-limit-group-apply-swimlane": "Doen aansoek Swembaan"
+  "wip-limit-group-apply-swimlane": "Doen aansoek Swembaan",
+  "daily-standup": "Daaglikse staanvergadering",
+  "dailyStandupPopup-title": "Daaglikse staanvergadering",
+  "standup-minutes": "Minute per persoon",
+  "standup-shuffle": "Skommel",
+  "standup-total": "Totaal: __time__",
+  "standup-done": "Die staanvergadering het __time__ geduur."
 }

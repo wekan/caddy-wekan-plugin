@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "Vito (swa ku tihlawulela)",
   "wip-limit-group-add": "Engetela ntlawa wa mpimo wa WIP",
   "wip-limit-group-select-swimlane": "hlawula bodo Ndlela",
-  "wip-limit-group-apply-swimlane": "Tirhisa eka ndlela"
+  "wip-limit-group-apply-swimlane": "Tirhisa eka ndlela",
+  "daily-standup": "Nhlengeletano ya siku na siku",
+  "dailyStandupPopup-title": "Nhlengeletano ya siku na siku",
+  "standup-minutes": "Timinete hi munhu",
+  "standup-shuffle": "Pfanganisa",
+  "standup-total": "Hinkwaswo: __time__",
+  "standup-done": "Nhlengeletano yi teke __time__."
 }

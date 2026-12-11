@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "Nume grup (opțional)",
   "wip-limit-group-add": "Adaugă grup de limită WIP",
   "wip-limit-group-select-swimlane": "Selectează culoarul",
-  "wip-limit-group-apply-swimlane": "Aplică la culoar"
+  "wip-limit-group-apply-swimlane": "Aplică la culoar",
+  "daily-standup": "Ședință zilnică",
+  "dailyStandupPopup-title": "Ședință zilnică",
+  "standup-minutes": "Minute de persoană",
+  "standup-shuffle": "Amestecă",
+  "standup-total": "În total: __time__",
+  "standup-done": "Ședința a durat __time__."
 }

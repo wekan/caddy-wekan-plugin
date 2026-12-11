@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "نام گروه (اختیاری)",
   "wip-limit-group-add": "افزودن گروه محدودیت",
   "wip-limit-group-select-swimlane": "انتخاب مسیر",
-  "wip-limit-group-apply-swimlane": "اعمال مسیر"
+  "wip-limit-group-apply-swimlane": "اعمال مسیر",
+  "daily-standup": "جلسه روزانه ایستاده",
+  "dailyStandupPopup-title": "جلسه روزانه ایستاده",
+  "standup-minutes": "دقیقه برای هر نفر",
+  "standup-shuffle": "ترتیب تصادفی",
+  "standup-total": "مجموع: __time__",
+  "standup-done": "جلسه روزانه __time__ طول کشید."
 }

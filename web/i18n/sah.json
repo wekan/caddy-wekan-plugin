@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "Аат (баҕарар буоллаххына)",
   "wip-limit-group-add": "Эбэр WIP хааччаҕын холбуу",
   "wip-limit-group-select-swimlane": "ны тал Суол",
-  "wip-limit-group-apply-swimlane": "Тутун Суол"
+  "wip-limit-group-apply-swimlane": "Тутун Суол",
+  "daily-standup": "Күннээҕи мунньах",
+  "dailyStandupPopup-title": "Күннээҕи мунньах",
+  "standup-minutes": "Киһиэхэ минуута",
+  "standup-shuffle": "Булкуй",
+  "standup-total": "Барыта: __time__",
+  "standup-done": "Мунньах __time__ барда."
 }

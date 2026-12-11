@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "Nome do grupo (opcional)",
   "wip-limit-group-add": "Adicionar grupo de limite WIP",
   "wip-limit-group-select-swimlane": "Selecionar Raia",
-  "wip-limit-group-apply-swimlane": "Aplicar Raia"
+  "wip-limit-group-apply-swimlane": "Aplicar Raia",
+  "daily-standup": "Reunião diária",
+  "dailyStandupPopup-title": "Reunião diária",
+  "standup-minutes": "Minutos por pessoa",
+  "standup-shuffle": "Embaralhar",
+  "standup-total": "No total: __time__",
+  "standup-done": "A reunião diária durou __time__."
 }

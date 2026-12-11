@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "Miano (ôpcyjōnalne)",
   "wip-limit-group-add": "Przidać Załōncz limit kart na liście",
   "wip-limit-group-select-swimlane": "Ôbier tabula Ślak",
-  "wip-limit-group-apply-swimlane": "Zastosuj Ślak"
+  "wip-limit-group-apply-swimlane": "Zastosuj Ślak",
+  "daily-standup": "Codziynny standup",
+  "dailyStandupPopup-title": "Codziynny standup",
+  "standup-minutes": "Minuty na osoba",
+  "standup-shuffle": "Pomiyszej",
+  "standup-total": "Społym: __time__",
+  "standup-done": "Standup trwoł __time__."
 }

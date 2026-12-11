@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "Maqaa (filannoo)",
   "wip-limit-group-add": "Dabali Daangaa WIP Bani",
   "wip-limit-group-select-swimlane": "Fili Karaa",
-  "wip-limit-group-apply-swimlane": "Hojiirra oolchi Karaa"
+  "wip-limit-group-apply-swimlane": "Hojiirra oolchi Karaa",
+  "daily-standup": "Walgahii guyyaa guyyaa",
+  "dailyStandupPopup-title": "Walgahii guyyaa guyyaa",
+  "standup-minutes": "Daqiiqaa nama tokkoof",
+  "standup-shuffle": "Walmakaa",
+  "standup-total": "Waliigala: __time__",
+  "standup-done": "Walgahichi __time__ fudhate."
 }

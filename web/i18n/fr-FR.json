@@ -2215,5 +2215,11 @@
   "wip-limit-group-name-placeholder": "Nom du groupe (optionnel)",
   "wip-limit-group-add": "Ajouter un groupe de limite WIP",
   "wip-limit-group-select-swimlane": "Sélectionner le tableau Couloir",
-  "wip-limit-group-apply-swimlane": "Appliquer Couloir"
+  "wip-limit-group-apply-swimlane": "Appliquer Couloir",
+  "daily-standup": "Mêlée quotidienne",
+  "dailyStandupPopup-title": "Mêlée quotidienne",
+  "standup-minutes": "Minutes par personne",
+  "standup-shuffle": "Mélanger",
+  "standup-total": "Durée totale : __time__",
+  "standup-done": "La mêlée quotidienne a duré __time__."
 }

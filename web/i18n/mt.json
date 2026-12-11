@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "Isem tal-grupp (mhux obbligatorju)",
   "wip-limit-group-add": "Żid grupp tal-limitu WIP",
   "wip-limit-group-select-swimlane": "Agħżel Korsija",
-  "wip-limit-group-apply-swimlane": "Applika għall-korsija"
+  "wip-limit-group-apply-swimlane": "Applika għall-korsija",
+  "daily-standup": "Laqgħa ta' kuljum",
+  "dailyStandupPopup-title": "Laqgħa ta' kuljum",
+  "standup-minutes": "Minuti għal kull persuna",
+  "standup-shuffle": "Ħawwad",
+  "standup-total": "B'kollox: __time__",
+  "standup-done": "Il-laqgħa damet __time__."
 }

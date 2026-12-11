@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "Nome del gruppo (opzionale)",
   "wip-limit-group-add": "Aggiungi gruppo limite WIP",
   "wip-limit-group-select-swimlane": "Seleziona bacheca Corsia",
-  "wip-limit-group-apply-swimlane": "Applica Corsia"
+  "wip-limit-group-apply-swimlane": "Applica Corsia",
+  "daily-standup": "Stand-up giornaliero",
+  "dailyStandupPopup-title": "Stand-up giornaliero",
+  "standup-minutes": "Minuti a persona",
+  "standup-shuffle": "Mescola",
+  "standup-total": "Totale: __time__",
+  "standup-done": "Lo stand-up è durato __time__."
 }

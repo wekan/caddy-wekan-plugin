@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "Ady (islege bagly)",
   "wip-limit-group-add": "Goş WIP çäklendirmesini açyň",
   "wip-limit-group-select-swimlane": "Tagtany saýlaň Swimüzmek",
-  "wip-limit-group-apply-swimlane": "Giriş Swimüzmek"
+  "wip-limit-group-apply-swimlane": "Giriş Swimüzmek",
+  "daily-standup": "Gündelik ýygnak",
+  "dailyStandupPopup-title": "Gündelik ýygnak",
+  "standup-minutes": "Her adama minut",
+  "standup-shuffle": "Garyşdyr",
+  "standup-total": "Jemi: __time__",
+  "standup-done": "Ýygnak __time__ dowam etdi."
 }

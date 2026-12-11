@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "Dzina ḽa tshigwada (a zwi kombetshedzwi)",
   "wip-limit-group-add": "Engedza tshigwada tsha mukano wa WIP",
   "wip-limit-group-select-swimlane": "Nanga ḽaini",
-  "wip-limit-group-apply-swimlane": "Shumisa kha ḽaini"
+  "wip-limit-group-apply-swimlane": "Shumisa kha ḽaini",
+  "daily-standup": "Muṱangano wa ḓuvha ḽiṅwe na ḽiṅwe",
+  "dailyStandupPopup-title": "Muṱangano wa ḓuvha ḽiṅwe na ḽiṅwe",
+  "standup-minutes": "Mimunithi nga muthu",
+  "standup-shuffle": "Ṱanganya",
+  "standup-total": "Zwoṱhe: __time__",
+  "standup-done": "Muṱangano wo dzhia __time__."
 }

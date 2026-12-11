@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "Hingoa (fili pē)",
   "wip-limit-group-add": "Tānaki Faka-Tonga: Enable WIP Limit",
   "wip-limit-group-select-swimlane": "Fili ha hala",
-  "wip-limit-group-apply-swimlane": "Fakahoko ki he hala"
+  "wip-limit-group-apply-swimlane": "Fakahoko ki he hala",
+  "daily-standup": "Fakataha tuʻu fakaʻaho",
+  "dailyStandupPopup-title": "Fakataha tuʻu fakaʻaho",
+  "standup-minutes": "Miniti ki he tokotaha",
+  "standup-shuffle": "Fakafefiofi",
+  "standup-total": "Fakakātoa: __time__",
+  "standup-done": "Naʻe fai ʻa e fakataha ʻi he __time__."
 }

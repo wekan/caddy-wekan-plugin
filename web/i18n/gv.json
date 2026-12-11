@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "Ennym (reihyssagh)",
   "wip-limit-group-add": "Cur rish Cur eallagh WIP er",
   "wip-limit-group-select-swimlane": "Reih boayrd Cassan",
-  "wip-limit-group-apply-swimlane": "Cur rish Cassan"
+  "wip-limit-group-apply-swimlane": "Cur rish Cassan",
+  "daily-standup": "Co-chaglym gagh laa",
+  "dailyStandupPopup-title": "Co-chaglym gagh laa",
+  "standup-minutes": "Mynnidyn son dagh peiagh",
+  "standup-shuffle": "Measkee",
+  "standup-total": "Ooilley: __time__",
+  "standup-done": "Ghow yn co-chaglym gagh laa __time__."
 }

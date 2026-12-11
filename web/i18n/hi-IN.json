@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "समूह का नाम (वैकल्पिक)",
   "wip-limit-group-add": "WIP सीमा समूह जोड़ें",
   "wip-limit-group-select-swimlane": "चुनें स्विमलेन",
-  "wip-limit-group-apply-swimlane": "लागू करें स्विमलेन"
+  "wip-limit-group-apply-swimlane": "लागू करें स्विमलेन",
+  "daily-standup": "दैनिक स्टैंडअप",
+  "dailyStandupPopup-title": "दैनिक स्टैंडअप",
+  "standup-minutes": "प्रति व्यक्ति मिनट",
+  "standup-shuffle": "फेरबदल करें",
+  "standup-total": "कुल: __time__",
+  "standup-done": "स्टैंडअप में __time__ लगा।"
 }

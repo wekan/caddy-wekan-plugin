@@ -12,6 +12,85 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
 (function () {
   'use strict';
 
+  up.on('click', '.js-open-daily-standup', function (event) {
+    event.preventDefault();
+    openPopOver('daily-standup');
+    var panel = document.querySelector('.js-pop-over .js-daily-standup');
+    if (!panel) return;
+    var order = panel.querySelector('.daily-standup-order');
+    var people = Array.from(order.children);
+    var setup = panel.querySelector('.js-standup-setup');
+    var live = panel.querySelector('.js-standup-live');
+    var done = panel.querySelector('.daily-standup-done');
+    var timer;
+    var index, started, speakingSince;
+    var minutes = Number(panel.dataset.minutes);
+    if (!Number.isFinite(minutes)) minutes = 2;
+    minutes = Math.min(15, Math.max(1, Math.round(minutes)));
+    panel.querySelector('.js-standup-minutes').textContent = minutes;
+    function shuffle() {
+      for (var i = people.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1));
+        [people[i], people[j]] = [people[j], people[i]];
+      }
+      people.forEach(function (person) { order.appendChild(person); });
+    }
+    function clock(seconds) {
+      var absolute = Math.abs(seconds);
+      return (seconds < 0 ? '-' : '') + Math.floor(absolute / 60) + ':' +
+        String(absolute % 60).padStart(2, '0');
+    }
+    function tick() {
+      if (!panel.isConnected) { clearInterval(timer); return; }
+      var now = Date.now();
+      var remaining = minutes * 60 - Math.floor((now - speakingSince) / 1000);
+      var display = panel.querySelector('.daily-standup-clock');
+      display.textContent = clock(remaining);
+      display.classList.toggle('is-overtime', remaining < 0);
+      panel.querySelector('.daily-standup-total').textContent =
+        panel.dataset.total.replace('__time__', clock(Math.floor((now - started) / 1000)));
+    }
+    function showSpeaker() {
+      panel.querySelector('.daily-standup-position').textContent = (index + 1) + ' / ' + people.length;
+      panel.querySelector('.daily-standup-speaker').textContent = people[index].textContent;
+      tick();
+    }
+    panel.querySelector('.js-standup-shuffle').onclick = shuffle;
+    var start = panel.querySelector('.js-standup-start');
+    start.disabled = !people.length;
+    shuffle();
+    start.onclick = function () {
+      index = 0;
+      started = speakingSince = Date.now();
+      setup.hidden = true;
+      done.hidden = true;
+      live.hidden = false;
+      showSpeaker();
+      timer = setInterval(tick, 1000);
+      panel.querySelector('.js-standup-next').focus();
+    };
+    panel.querySelector('.js-standup-next').onclick = function () {
+      index++;
+      if (index < people.length) {
+        speakingSince = Date.now();
+        showSpeaker();
+        return;
+      }
+      clearInterval(timer);
+      live.hidden = true;
+      done.hidden = false;
+      done.textContent = panel.dataset.done.replace('__time__', clock(Math.floor((Date.now() - started) / 1000)));
+      setup.hidden = false;
+      start.focus();
+    };
+    panel.querySelector('.js-standup-reset').onclick = function () {
+      clearInterval(timer);
+      live.hidden = true;
+      setup.hidden = false;
+      start.focus();
+    };
+  });
+
   function openWipGroups() {
     window.Popup.open('wipLimitGroups')();
   }

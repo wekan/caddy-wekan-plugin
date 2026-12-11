@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "အုပ်စု အမည် (ရွေးချယ်နိုင်သည်)",
   "wip-limit-group-add": "WIP ကန့်သတ်အုပ်စု ထည့်ရန်",
   "wip-limit-group-select-swimlane": "ရွေးရန် လမ်းကြောင်း",
-  "wip-limit-group-apply-swimlane": "အသုံးချရန် လမ်းကြောင်း"
+  "wip-limit-group-apply-swimlane": "အသုံးချရန် လမ်းကြောင်း",
+  "daily-standup": "နေ့စဉ် မတ်တပ်အစည်းအဝေး",
+  "dailyStandupPopup-title": "နေ့စဉ် မတ်တပ်အစည်းအဝေး",
+  "standup-minutes": "တစ်ဦးချင်း မိနစ်",
+  "standup-shuffle": "ရောမွှေရန်",
+  "standup-total": "စုစုပေါင်း: __time__",
+  "standup-done": "အစည်းအဝေးသည် __time__ ကြာခဲ့သည်။"
 }

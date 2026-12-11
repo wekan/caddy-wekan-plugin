@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "Num da la gruppa (facultativ)",
   "wip-limit-group-add": "Agiuntar ina gruppa da limita WIP",
   "wip-limit-group-select-swimlane": "Tscherner la swimlane",
-  "wip-limit-group-apply-swimlane": "Applitgar a la swimlane"
+  "wip-limit-group-apply-swimlane": "Applitgar a la swimlane",
+  "daily-standup": "Sentupada quotidiana",
+  "dailyStandupPopup-title": "Sentupada quotidiana",
+  "standup-minutes": "Minutas per persuna",
+  "standup-shuffle": "Maschadar",
+  "standup-total": "En tut: __time__",
+  "standup-done": "La sentupada ha durà __time__."
 }

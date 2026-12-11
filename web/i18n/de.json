@@ -2219,5 +2219,11 @@
   "wip-limit-group-name-placeholder": "Gruppenname (optional)",
   "wip-limit-group-add": "WIP-Limit-Gruppe hinzufügen",
   "wip-limit-group-select-swimlane": "Board auswählen Arbeitsbahn",
-  "wip-limit-group-apply-swimlane": "Übernehmen Arbeitsbahn"
+  "wip-limit-group-apply-swimlane": "Übernehmen Arbeitsbahn",
+  "daily-standup": "Tägliches Standup",
+  "dailyStandupPopup-title": "Tägliches Standup",
+  "standup-minutes": "Minuten pro Person",
+  "standup-shuffle": "Mischen",
+  "standup-total": "Gesamt: __time__",
+  "standup-done": "Das Standup dauerte __time__."
 }

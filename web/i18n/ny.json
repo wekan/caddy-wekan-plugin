@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "Dzina (mwakufuna)",
   "wip-limit-group-add": "Onjezani Yatsani Malire a WIP",
   "wip-limit-group-select-swimlane": "Sankhani bolodi Njira",
-  "wip-limit-group-apply-swimlane": "Gwiritsani ntchito Njira"
+  "wip-limit-group-apply-swimlane": "Gwiritsani ntchito Njira",
+  "daily-standup": "Msonkhano wa tsiku ndi tsiku",
+  "dailyStandupPopup-title": "Msonkhano wa tsiku ndi tsiku",
+  "standup-minutes": "Mphindi pa munthu aliyense",
+  "standup-shuffle": "Sakanizani",
+  "standup-total": "Zonse: __time__",
+  "standup-done": "Msonkhano watenga __time__."
 }

@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "Nom del grup (opcional)",
   "wip-limit-group-add": "Afegeix un grup de límit WIP",
   "wip-limit-group-select-swimlane": "Selecciona tauler Carril",
-  "wip-limit-group-apply-swimlane": "Aplica Carril"
+  "wip-limit-group-apply-swimlane": "Aplica Carril",
+  "daily-standup": "Reunió diària dempeus",
+  "dailyStandupPopup-title": "Reunió diària dempeus",
+  "standup-minutes": "Minuts per persona",
+  "standup-shuffle": "Barreja",
+  "standup-total": "Temps total: __time__",
+  "standup-done": "La reunió diària ha durat __time__."
 }

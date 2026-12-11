@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "Igoa (e le faamalosia)",
   "wip-limit-group-add": "Faaopoopo Faaola le Tapulaa WIP",
   "wip-limit-group-select-swimlane": "Filifili le Ala",
-  "wip-limit-group-apply-swimlane": "Faaaoga Ala"
+  "wip-limit-group-apply-swimlane": "Faaaoga Ala",
+  "daily-standup": "Fonotaga o aso taitasi",
+  "dailyStandupPopup-title": "Fonotaga o aso taitasi",
+  "standup-minutes": "Minute mo le tagata",
+  "standup-shuffle": "Fefiloi",
+  "standup-total": "Aofaʻi: __time__",
+  "standup-done": "Na umi le fonotaga __time__."
 }

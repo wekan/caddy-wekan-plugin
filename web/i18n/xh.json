@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "Igama leqela (ngokukhetha)",
   "wip-limit-group-add": "Yongeza iqela lomda we-WIP",
   "wip-limit-group-select-swimlane": "Khetha iBhodi Ukuqubha",
-  "wip-limit-group-apply-swimlane": "Faka isicelo Ukuqubha"
+  "wip-limit-group-apply-swimlane": "Faka isicelo Ukuqubha",
+  "daily-standup": "Intlanganiso yemihla ngemihla",
+  "dailyStandupPopup-title": "Intlanganiso yemihla ngemihla",
+  "standup-minutes": "Imizuzu ngomntu ngamnye",
+  "standup-shuffle": "Xuba",
+  "standup-total": "Iyonke: __time__",
+  "standup-done": "Intlanganiso ithathe __time__."
 }

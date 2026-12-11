@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "જૂથનું નામ (વૈકલ્પિક)",
   "wip-limit-group-add": "WIP મર્યાદા જૂથ ઉમેરો",
   "wip-limit-group-select-swimlane": "પસંદ કરો સ્વિમલેન",
-  "wip-limit-group-apply-swimlane": "અરજી કરો સ્વિમલેન"
+  "wip-limit-group-apply-swimlane": "અરજી કરો સ્વિમલેન",
+  "daily-standup": "દૈનિક સ્ટેન્ડઅપ",
+  "dailyStandupPopup-title": "દૈનિક સ્ટેન્ડઅપ",
+  "standup-minutes": "વ્યક્તિ દીઠ મિનિટ",
+  "standup-shuffle": "ફેરબદલ કરો",
+  "standup-total": "કુલ: __time__",
+  "standup-done": "સ્ટેન્ડઅપમાં __time__ લાગ્યો."
 }

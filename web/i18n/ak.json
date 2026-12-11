@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "Din (wobɛtumi apaw)",
   "wip-limit-group-add": "Fa WIP anohyeto kuw ka ho",
   "wip-limit-group-select-swimlane": "Paw Kwan",
-  "wip-limit-group-apply-swimlane": "Fa di dwuma wɔ adwuma kwan no mu"
+  "wip-limit-group-apply-swimlane": "Fa di dwuma wɔ adwuma kwan no mu",
+  "daily-standup": "Da biara nhyiam a wɔgyina",
+  "dailyStandupPopup-title": "Da biara nhyiam a wɔgyina",
+  "standup-minutes": "Simma ma obiara",
+  "standup-shuffle": "Fra",
+  "standup-total": "Ne nyinaa: __time__",
+  "standup-done": "Nhyiam no dii __time__."
 }

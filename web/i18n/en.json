@@ -2222,5 +2222,11 @@
   "wip-limit-group-name-placeholder": "Group name (optional)",
   "wip-limit-group-add": "Add WIP limit group",
   "wip-limit-group-select-swimlane": "Select swimlane",
-  "wip-limit-group-apply-swimlane": "Apply to swimlane"
+  "wip-limit-group-apply-swimlane": "Apply to swimlane",
+  "daily-standup": "Daily standup",
+  "dailyStandupPopup-title": "Daily standup",
+  "standup-minutes": "Minutes per person",
+  "standup-shuffle": "Shuffle",
+  "standup-total": "Total: __time__",
+  "standup-done": "The standup took __time__."
 }

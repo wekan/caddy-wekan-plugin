@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "Ligama (akuphocelelekile)",
   "wip-limit-group-add": "Ngeta Vumela Umkhawulo we-WIP",
   "wip-limit-group-select-swimlane": "Khetsa Umtsandvo",
-  "wip-limit-group-apply-swimlane": "Sebentisa Umtsandvo"
+  "wip-limit-group-apply-swimlane": "Sebentisa Umtsandvo",
+  "daily-standup": "Umhlangano walamalanga onkhe",
+  "dailyStandupPopup-title": "Umhlangano walamalanga onkhe",
+  "standup-minutes": "Imizuzu ngamunye",
+  "standup-shuffle": "Hlanganisa",
+  "standup-total": "Kukonkhe: __time__",
+  "standup-done": "Umhlangano utsatse __time__."
 }

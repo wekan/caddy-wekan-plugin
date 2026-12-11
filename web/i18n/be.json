@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "Назва групы (неабавязкова)",
   "wip-limit-group-add": "Дадаць групу ліміту WIP",
   "wip-limit-group-select-swimlane": "Выберыце дошку Дарожка",
-  "wip-limit-group-apply-swimlane": "Ужыць Дарожка"
+  "wip-limit-group-apply-swimlane": "Ужыць Дарожка",
+  "daily-standup": "Штодзённы стэндап",
+  "dailyStandupPopup-title": "Штодзённы стэндап",
+  "standup-minutes": "Хвілін на чалавека",
+  "standup-shuffle": "Перамяшаць",
+  "standup-total": "Усяго: __time__",
+  "standup-done": "Стэндап доўжыўся __time__."
 }

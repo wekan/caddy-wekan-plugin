@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "Název skupiny (volitelné)",
   "wip-limit-group-add": "Přidat skupinu limitu WIP",
   "wip-limit-group-select-swimlane": "Vybrat tablo Dráha",
-  "wip-limit-group-apply-swimlane": "Použít Dráha"
+  "wip-limit-group-apply-swimlane": "Použít Dráha",
+  "daily-standup": "Denní stand-up",
+  "dailyStandupPopup-title": "Denní stand-up",
+  "standup-minutes": "Minut na osobu",
+  "standup-shuffle": "Zamíchat",
+  "standup-total": "Celkem: __time__",
+  "standup-done": "Stand-up trval __time__."
 }

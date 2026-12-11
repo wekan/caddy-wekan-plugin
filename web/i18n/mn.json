@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "Бүлгийн нэр (заавал биш)",
   "wip-limit-group-add": "WIP хязгаарын бүлэг нэмэх",
   "wip-limit-group-select-swimlane": "Усан зам сонгох",
-  "wip-limit-group-apply-swimlane": "Усан замд хэрэглэх"
+  "wip-limit-group-apply-swimlane": "Усан замд хэрэглэх",
+  "daily-standup": "Өдөр тутмын уулзалт",
+  "dailyStandupPopup-title": "Өдөр тутмын уулзалт",
+  "standup-minutes": "Хүн тус бүрт минут",
+  "standup-shuffle": "Холих",
+  "standup-total": "Нийт: __time__",
+  "standup-done": "Уулзалт __time__ үргэлжилсэн."
 }

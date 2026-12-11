@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "ⵉⵙⵎ ⵏ ⵜⵔⴰⴱⴱⵓⵜ (ⴰⵔⵓⵛⵛⵉⵍ)",
   "wip-limit-group-add": "ⵔⵏⵓ ⵜⴰⵔⴰⴱⴱⵓⵜ ⵏ ⵓⵡⵜⵜⵓ WIP",
   "wip-limit-group-select-swimlane": "ⵙⵜⵉ ⴰⴱⵔⵉⴷ",
-  "wip-limit-group-apply-swimlane": "ⵙⵙⵎⵔⵙ ⵖⴼ ⵓⴱⵔⵉⴷ"
+  "wip-limit-group-apply-swimlane": "ⵙⵙⵎⵔⵙ ⵖⴼ ⵓⴱⵔⵉⴷ",
+  "daily-standup": "ⴰⵎⵓⵏ ⵏ ⴽⵓ ⴰⵙⵙ",
+  "dailyStandupPopup-title": "ⴰⵎⵓⵏ ⵏ ⴽⵓ ⴰⵙⵙ",
+  "standup-minutes": "ⵜⵓⵙⴷⵉⴷⵉⵏ ⵉ ⴽⵓ ⵢⴰⵏ",
+  "standup-shuffle": "ⵙⵎⵙⴰⵙⴰ",
+  "standup-total": "ⴰⴽⴽⵯ: __time__",
+  "standup-done": "ⵢⵓⵡⵉ ⵓⵎⵓⵏ __time__."
 }

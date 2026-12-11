@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "Ateq (piumasaqaataanngitsoq)",
   "wip-limit-group-add": "Ilanngussuk WIP-ip killissaa atulersiguk",
   "wip-limit-group-select-swimlane": "toqqaruk Aqqut",
-  "wip-limit-group-apply-swimlane": "Atoruk Aqqut"
+  "wip-limit-group-apply-swimlane": "Atoruk Aqqut",
+  "daily-standup": "Ullormut ataatsimiinneq",
+  "dailyStandupPopup-title": "Ullormut ataatsimiinneq",
+  "standup-minutes": "Minutsit inummut ataatsimut",
+  "standup-shuffle": "Akulerussiguk",
+  "standup-total": "Katillugit: __time__",
+  "standup-done": "Ataatsimiinneq sivisussuseqarpoq __time__."
 }

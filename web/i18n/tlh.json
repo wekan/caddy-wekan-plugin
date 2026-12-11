@@ -2217,5 +2217,11 @@
   "wip-limit-group-name-placeholder": "ghom pong (DuH)",
   "wip-limit-group-add": "WIP veH ghom yIchel",
   "wip-limit-group-select-swimlane": "He yIwIv",
-  "wip-limit-group-apply-swimlane": "HevaD yIlo'"
+  "wip-limit-group-apply-swimlane": "HevaD yIlo'",
+  "daily-standup": "jaj Hoch ghom",
+  "dailyStandupPopup-title": "jaj Hoch ghom",
+  "standup-minutes": "nuv wa' tup'mey",
+  "standup-shuffle": "DuD",
+  "standup-total": "Hoch: __time__",
+  "standup-done": "ghom: __time__ poH."
 }

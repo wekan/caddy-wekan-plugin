@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "Ŋkɔ (ɖe wò lɔlɔ̃nu)",
   "wip-limit-group-add": "Tsɔ kpe ɖe eŋu Na mɔ WIP ƒe seƒoƒo",
   "wip-limit-group-select-swimlane": "Tia kpekpeɖeŋu Mɔ",
-  "wip-limit-group-apply-swimlane": "Zã Mɔ"
+  "wip-limit-group-apply-swimlane": "Zã Mɔ",
+  "daily-standup": "Gbesiagbe tsitretsitsi ƒe kpekpe",
+  "dailyStandupPopup-title": "Gbesiagbe tsitretsitsi ƒe kpekpe",
+  "standup-minutes": "Aɖabaƒoƒo ɖe ame ɖeka ɖe sia ɖe",
+  "standup-shuffle": "Tsakae",
+  "standup-total": "Katã: __time__",
+  "standup-done": "Kpekpea xɔ __time__."
 }

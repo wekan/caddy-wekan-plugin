@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "ឈ្មោះក្រុម (ស្រេចចិត្ត)",
   "wip-limit-group-add": "បន្ថែមក្រុមកំណត់ WIP",
   "wip-limit-group-select-swimlane": "ជ្រើសរើសផ្លូវហែលទឹក",
-  "wip-limit-group-apply-swimlane": "អនុវត្ត ផ្លូវហែលទឹក"
+  "wip-limit-group-apply-swimlane": "អនុវត្ត ផ្លូវហែលទឹក",
+  "daily-standup": "កិច្ចប្រជុំឈរប្រចាំថ្ងៃ",
+  "dailyStandupPopup-title": "កិច្ចប្រជុំឈរប្រចាំថ្ងៃ",
+  "standup-minutes": "នាទីក្នុងម្នាក់",
+  "standup-shuffle": "ច្របល់លំដាប់",
+  "standup-total": "សរុប៖ __time__",
+  "standup-done": "កិច្ចប្រជុំឈរបានចំណាយពេល __time__។"
 }

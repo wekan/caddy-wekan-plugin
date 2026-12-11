@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "Խմբի անունը (ընտրովի)",
   "wip-limit-group-add": "Ավելացնել WIP սահմանի խումբ",
   "wip-limit-group-select-swimlane": "Ընտրեք տախտակ Լողավազան",
-  "wip-limit-group-apply-swimlane": "Դիմել Լողավազան"
+  "wip-limit-group-apply-swimlane": "Դիմել Լողավազան",
+  "daily-standup": "Ամենօրյա կանգնած հանդիպում",
+  "dailyStandupPopup-title": "Ամենօրյա կանգնած հանդիպում",
+  "standup-minutes": "Րոպե յուրաքանչյուր անձի համար",
+  "standup-shuffle": "Խառնել",
+  "standup-total": "Ընդամենը՝ __time__",
+  "standup-done": "Հանդիպումը տևեց __time__։"
 }

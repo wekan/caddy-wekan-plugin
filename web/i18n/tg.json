@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "Ном (ихтиёрӣ)",
   "wip-limit-group-add": "Илова кардан Фаъол кардани ҳадди WIP",
   "wip-limit-group-select-swimlane": "Интихоби тахта Хат",
-  "wip-limit-group-apply-swimlane": "Татбиқ кардан Хат"
+  "wip-limit-group-apply-swimlane": "Татбиқ кардан Хат",
+  "daily-standup": "Вохӯрии ҳаррӯза",
+  "dailyStandupPopup-title": "Вохӯрии ҳаррӯза",
+  "standup-minutes": "Дақиқа барои ҳар нафар",
+  "standup-shuffle": "Омехта кардан",
+  "standup-total": "Ҳамагӣ: __time__",
+  "standup-done": "Вохӯрӣ __time__ давом кард."
 }

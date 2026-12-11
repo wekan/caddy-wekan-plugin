@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "اسم المجموعة (اختياري)",
   "wip-limit-group-add": "إضافة مجموعة حد العمل الجاري",
   "wip-limit-group-select-swimlane": "اختيار مسار",
-  "wip-limit-group-apply-swimlane": "تطبيق على المسار"
+  "wip-limit-group-apply-swimlane": "تطبيق على المسار",
+  "daily-standup": "اجتماع الوقوف اليومي",
+  "dailyStandupPopup-title": "اجتماع الوقوف اليومي",
+  "standup-minutes": "دقائق لكل شخص",
+  "standup-shuffle": "خلط",
+  "standup-total": "الإجمالي: __time__",
+  "standup-done": "استغرق اجتماع الوقوف __time__."
 }

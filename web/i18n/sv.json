@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "Gruppnamn (valfritt)",
   "wip-limit-group-add": "Lägg till WIP-gränsgrupp",
   "wip-limit-group-select-swimlane": "Välj tavla Simbana",
-  "wip-limit-group-apply-swimlane": "Tillämpa Simbana"
+  "wip-limit-group-apply-swimlane": "Tillämpa Simbana",
+  "daily-standup": "Daglig standup",
+  "dailyStandupPopup-title": "Daglig standup",
+  "standup-minutes": "Minuter per person",
+  "standup-shuffle": "Blanda",
+  "standup-total": "Totalt: __time__",
+  "standup-done": "Standupen tog __time__."
 }

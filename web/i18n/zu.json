@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "Igama leqembu (okukhethwayo)",
   "wip-limit-group-add": "Engeza iqembu lomkhawulo we-WIP",
   "wip-limit-group-select-swimlane": "Khetha Umzila",
-  "wip-limit-group-apply-swimlane": "Faka isicelo Umzila"
+  "wip-limit-group-apply-swimlane": "Faka isicelo Umzila",
+  "daily-standup": "Umhlangano wansuku zonke",
+  "dailyStandupPopup-title": "Umhlangano wansuku zonke",
+  "standup-minutes": "Imizuzu ngomuntu ngamunye",
+  "standup-shuffle": "Xuba",
+  "standup-total": "Isamba: __time__",
+  "standup-done": "Umhlangano uthathe __time__."
 }

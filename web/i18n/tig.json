@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "ስሜት (ብድልየት)",
   "wip-limit-group-add": "ወስክ ደረት WIP ፍቐድ",
   "wip-limit-group-select-swimlane": "ምረጽ መገዲ",
-  "wip-limit-group-apply-swimlane": "ተግብር መገዲ"
+  "wip-limit-group-apply-swimlane": "ተግብር መገዲ",
+  "daily-standup": "ኣኼባ ናይ ኵል ምዕል",
+  "dailyStandupPopup-title": "ኣኼባ ናይ ኵል ምዕል",
+  "standup-minutes": "ደቂቅ ለኵሉ ሰብ",
+  "standup-shuffle": "ሐልጥ",
+  "standup-total": "ጅምላ: __time__",
+  "standup-done": "ኣኼባ __time__ ነሥአ።"
 }

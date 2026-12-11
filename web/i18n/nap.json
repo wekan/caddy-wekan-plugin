@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "Nomme (facultativo)",
   "wip-limit-group-add": "Azzeccà Attiva limite Work In Progress",
   "wip-limit-group-select-swimlane": "Sceglie tavula Corsia",
-  "wip-limit-group-apply-swimlane": "Applica Corsia"
+  "wip-limit-group-apply-swimlane": "Applica Corsia",
+  "daily-standup": "Riunione 'e ogne juorno",
+  "dailyStandupPopup-title": "Riunione 'e ogne juorno",
+  "standup-minutes": "Minute pe perzona",
+  "standup-shuffle": "Ammisca",
+  "standup-total": "Tutale: __time__",
+  "standup-done": "'A riunione ha durato __time__."
 }

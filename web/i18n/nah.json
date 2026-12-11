@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "Tocaitl (huelitiz)",
   "wip-limit-group-add": "Xicaquiti Xicpatlahua WIP nepantlaliztli",
   "wip-limit-group-select-swimlane": "Xicpehpena huapalli Ohtli",
-  "wip-limit-group-apply-swimlane": "Xictequihui Ohtli"
+  "wip-limit-group-apply-swimlane": "Xictequihui Ohtli",
+  "daily-standup": "Sesen tonalli nechicoliztli",
+  "dailyStandupPopup-title": "Sesen tonalli nechicoliztli",
+  "standup-minutes": "Cahuitl ic cecen tlacatl",
+  "standup-shuffle": "Xiquinahuatequi",
+  "standup-total": "Mochi: __time__",
+  "standup-done": "In nechicoliztli oquiz __time__."
 }

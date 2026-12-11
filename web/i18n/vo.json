@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "Nem (no zesüdik)",
   "wip-limit-group-add": "Läükön grupi miedas WIP",
   "wip-limit-group-select-swimlane": "Välön dili horitätik",
-  "wip-limit-group-apply-swimlane": "Gebükön pro dil horitätik"
+  "wip-limit-group-apply-swimlane": "Gebükön pro dil horitätik",
+  "daily-standup": "Kobikam delik",
+  "dailyStandupPopup-title": "Kobikam delik",
+  "standup-minutes": "Minuts a pösod",
+  "standup-shuffle": "Migön",
+  "standup-total": "Valod: __time__",
+  "standup-done": "Kobikam äduron __time__."
 }

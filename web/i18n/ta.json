@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "குழுவின் பெயர் (விருப்பத்தேர்வு)",
   "wip-limit-group-add": "WIP வரம்பு குழு சேர்க்க",
   "wip-limit-group-select-swimlane": "யைத் தேர்ந்தெடு நீச்சல்பாதை",
-  "wip-limit-group-apply-swimlane": "பயன்படுத்து நீச்சல்பாதை"
+  "wip-limit-group-apply-swimlane": "பயன்படுத்து நீச்சல்பாதை",
+  "daily-standup": "தினசரி நிலைக் கூட்டம்",
+  "dailyStandupPopup-title": "தினசரி நிலைக் கூட்டம்",
+  "standup-minutes": "ஒருவருக்கு நிமிடங்கள்",
+  "standup-shuffle": "கலக்கு",
+  "standup-total": "மொத்தம்: __time__",
+  "standup-done": "கூட்டம் __time__ எடுத்தது."
 }

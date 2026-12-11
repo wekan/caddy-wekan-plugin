@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "Navn (valfrítt)",
   "wip-limit-group-add": "Legg afturat Virkja WIP-mark",
   "wip-limit-group-select-swimlane": "Vel talvu Bein",
-  "wip-limit-group-apply-swimlane": "Nýt Bein"
+  "wip-limit-group-apply-swimlane": "Nýt Bein",
+  "daily-standup": "Dagligur fundur",
+  "dailyStandupPopup-title": "Dagligur fundur",
+  "standup-minutes": "Minuttir fyri hvønn persón",
+  "standup-shuffle": "Bland",
+  "standup-total": "Tilsamans: __time__",
+  "standup-done": "Dagligi fundurin vardi __time__."
 }

@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "Naziv grupe (opciono)",
   "wip-limit-group-add": "Dodaj grupu WIP ograničenja",
   "wip-limit-group-select-swimlane": "Odaberite traku",
-  "wip-limit-group-apply-swimlane": "Primjeni Traka"
+  "wip-limit-group-apply-swimlane": "Primjeni Traka",
+  "daily-standup": "Dnevni stand-up sastanak",
+  "dailyStandupPopup-title": "Dnevni stand-up sastanak",
+  "standup-minutes": "Minuta po osobi",
+  "standup-shuffle": "Izmiješaj",
+  "standup-total": "Ukupno: __time__",
+  "standup-done": "Stand-up je trajao __time__."
 }

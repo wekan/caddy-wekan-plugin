@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "ناو (اختیاری)",
   "wip-limit-group-add": "شامل کریو WIP حد فعال کریو",
   "wip-limit-group-select-swimlane": "ژٲریو وَتھ",
-  "wip-limit-group-apply-swimlane": "لاگو کریو وَتھ"
+  "wip-limit-group-apply-swimlane": "لاگو کریو وَتھ",
+  "daily-standup": "روزانہ میٹنگ",
+  "dailyStandupPopup-title": "روزانہ میٹنگ",
+  "standup-minutes": "فی شخص منٹ",
+  "standup-shuffle": "ملاوِو",
+  "standup-total": "کُل: __time__",
+  "standup-done": "میٹنگہِ لوٚگ __time__۔"
 }

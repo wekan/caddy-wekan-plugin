@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "اسم (اختياري)",
   "wip-limit-group-add": "أضف تفعيل حد العمل الجاري (WIP)",
   "wip-limit-group-select-swimlane": "ختار مسار",
-  "wip-limit-group-apply-swimlane": "طبّق على المسار"
+  "wip-limit-group-apply-swimlane": "طبّق على المسار",
+  "daily-standup": "لقاء الوقفة اليومي",
+  "dailyStandupPopup-title": "لقاء الوقفة اليومي",
+  "standup-minutes": "دقايق لكل واحد",
+  "standup-shuffle": "خلّط",
+  "standup-total": "المجموع: __time__",
+  "standup-done": "لقاء الوقفة دام __time__."
 }

@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "Orúkọ àwùjọ (àṣàyàn)",
   "wip-limit-group-add": "Fi àwùjọ ààlà WIP kún",
   "wip-limit-group-select-swimlane": "Yan Board Ọ̀nà ìwẹ̀",
-  "wip-limit-group-apply-swimlane": "Waye Ọ̀nà ìwẹ̀"
+  "wip-limit-group-apply-swimlane": "Waye Ọ̀nà ìwẹ̀",
+  "daily-standup": "Ìpàdé ìdúró ojoojúmọ́",
+  "dailyStandupPopup-title": "Ìpàdé ìdúró ojoojúmọ́",
+  "standup-minutes": "Ìṣẹ́jú fún ẹnìkọ̀ọ̀kan",
+  "standup-shuffle": "Dàpọ̀",
+  "standup-total": "Àpapọ̀: __time__",
+  "standup-done": "Ìpàdé náà gba __time__."
 }

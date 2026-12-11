@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "Sunan ƙungiya (na zaɓi)",
   "wip-limit-group-add": "Ƙara ƙungiyar iyakar WIP",
   "wip-limit-group-select-swimlane": "Zaɓi allo Layi",
-  "wip-limit-group-apply-swimlane": "Aiwatar Layi"
+  "wip-limit-group-apply-swimlane": "Aiwatar Layi",
+  "daily-standup": "Taron tsaye na kullum",
+  "dailyStandupPopup-title": "Taron tsaye na kullum",
+  "standup-minutes": "Mintuna ga kowane mutum",
+  "standup-shuffle": "Gauraya",
+  "standup-total": "Jimilla: __time__",
+  "standup-done": "Taron tsaye ya ɗauki __time__."
 }

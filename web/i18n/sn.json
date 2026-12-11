@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "Zita (kusarudza)",
   "wip-limit-group-add": "Wedzera boka remuganhu webasa riri kuitwa (WIP)",
   "wip-limit-group-select-swimlane": "sarudza bhodhi Mugwagwa",
-  "wip-limit-group-apply-swimlane": "Shandisa pamutsetse wekuronga mabasa"
+  "wip-limit-group-apply-swimlane": "Shandisa pamutsetse wekuronga mabasa",
+  "daily-standup": "Musangano wezuva nezuva",
+  "dailyStandupPopup-title": "Musangano wezuva nezuva",
+  "standup-minutes": "Maminitsi pamunhu",
+  "standup-shuffle": "Sanganisa",
+  "standup-total": "Pamwe chete: __time__",
+  "standup-done": "Musangano watora __time__."
 }

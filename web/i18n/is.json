@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "Nafn hóps (valfrjálst)",
   "wip-limit-group-add": "Bæta við WIP-markahópi",
   "wip-limit-group-select-swimlane": "Velja töflu Sundbraut",
-  "wip-limit-group-apply-swimlane": "Virkja Sundbraut"
+  "wip-limit-group-apply-swimlane": "Virkja Sundbraut",
+  "daily-standup": "Daglegur stöðufundur",
+  "dailyStandupPopup-title": "Daglegur stöðufundur",
+  "standup-minutes": "Mínútur á mann",
+  "standup-shuffle": "Stokka",
+  "standup-total": "Samtals: __time__",
+  "standup-done": "Stöðufundurinn tók __time__."
 }

@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "Grupa nomo (malnepra)",
   "wip-limit-group-add": "Aldoni WIP-liman grupon",
   "wip-limit-group-select-swimlane": "Elekti naĝlinion",
-  "wip-limit-group-apply-swimlane": "Apliki al naĝlinio"
+  "wip-limit-group-apply-swimlane": "Apliki al naĝlinio",
+  "daily-standup": "Ĉiutaga starkunveno",
+  "dailyStandupPopup-title": "Ĉiutaga starkunveno",
+  "standup-minutes": "Minutoj por persono",
+  "standup-shuffle": "Miksi",
+  "standup-total": "Sume: __time__",
+  "standup-done": "La starkunveno daŭris __time__."
 }

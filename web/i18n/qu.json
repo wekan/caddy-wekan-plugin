@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "Suti (akllanapaq)",
   "wip-limit-group-add": "WIP saywa huñuta yapay",
   "wip-limit-group-select-swimlane": "Ñanta akllay",
-  "wip-limit-group-apply-swimlane": "Ñanman churay"
+  "wip-limit-group-apply-swimlane": "Ñanman churay",
+  "daily-standup": "Sapa p'unchaw huñunakuy",
+  "dailyStandupPopup-title": "Sapa p'unchaw huñunakuy",
+  "standup-minutes": "Sapa runapaq minutukuna",
+  "standup-shuffle": "Chaqruy",
+  "standup-total": "Llapan: __time__",
+  "standup-done": "Huñunakuyqa __time__ unarqan."
 }

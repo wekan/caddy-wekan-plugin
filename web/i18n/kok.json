@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "नांव (मर्जेन)",
   "wip-limit-group-add": "जोडचें WIP मर्यादा सक्षम करात",
   "wip-limit-group-select-swimlane": "निवडात वाट",
-  "wip-limit-group-apply-swimlane": "लागू करात वाट"
+  "wip-limit-group-apply-swimlane": "लागू करात वाट",
+  "daily-standup": "दिसपट्टी बसका",
+  "dailyStandupPopup-title": "दिसपट्टी बसका",
+  "standup-minutes": "दर मनशाक मिनटां",
+  "standup-shuffle": "मिसळात",
+  "standup-total": "एकूण: __time__",
+  "standup-done": "बसकेक __time__ लागलो."
 }

@@ -1107,6 +1107,19 @@ func (s *Server) boardPage(w http.ResponseWriter, r *http.Request, u *User) {
 	// cardSettingsInlinePanel: what is not a field), a board admin's to change.
 	var rawB bson.M
 	_ = s.db.Collection("boards").FindOne(r.Context(), bson.M{"_id": eq(b.ID)}).Decode(&rawB)
+	if !guest {
+		var settings struct {
+			FeatureStates bson.M `bson:"featureStates"`
+		}
+		_ = s.db.Collection("settings").FindOne(r.Context(), bson.M{}).Decode(&settings)
+		scrum := asM(rawB["scrum"])
+		data["StandupOn"] = settings.FeatureStates["standup-timer"] != false && scrum["standupTimer"] != false
+		minutes := scrum["standupMinutes"]
+		if minutes == nil {
+			minutes = 2
+		}
+		data["StandupMinutes"] = minutes
+	}
 	if days := autoArchiveDays(rawB["autoArchiveInactiveDays"]); days > 0 {
 		data["AutoArchiveDays"] = days
 	}

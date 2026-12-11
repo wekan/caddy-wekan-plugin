@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "Nombre (opcional)",
   "wip-limit-group-add": "Añadir Habilitar el límite del trabajo en proceso",
   "wip-limit-group-select-swimlane": "Seleicionar un carril",
-  "wip-limit-group-apply-swimlane": "Aplicar Carril"
+  "wip-limit-group-apply-swimlane": "Aplicar Carril",
+  "daily-standup": "Reunión diaria de pie",
+  "dailyStandupPopup-title": "Reunión diaria de pie",
+  "standup-minutes": "Minutos por persona",
+  "standup-shuffle": "Barayar",
+  "standup-total": "Tiempu total: __time__",
+  "standup-done": "La reunión diaria duró __time__."
 }

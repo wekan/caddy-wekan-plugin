@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "Nama grup (opsional)",
   "wip-limit-group-add": "Tambah grup batas WIP",
   "wip-limit-group-select-swimlane": "Pilih Jalur",
-  "wip-limit-group-apply-swimlane": "Terapkan Jalur"
+  "wip-limit-group-apply-swimlane": "Terapkan Jalur",
+  "daily-standup": "Rapat harian",
+  "dailyStandupPopup-title": "Rapat harian",
+  "standup-minutes": "Menit per orang",
+  "standup-shuffle": "Acak",
+  "standup-total": "Jumlah: __time__",
+  "standup-done": "Rapat harian berlangsung __time__."
 }

@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "Qrup adı (isteğe bağlı)",
   "wip-limit-group-add": "WIP limit qrupu əlavə et",
   "wip-limit-group-select-swimlane": "Lövhəni seçin Üzgüçülük zolağı",
-  "wip-limit-group-apply-swimlane": "Müraciət edin Üzgüçülük zolağı"
+  "wip-limit-group-apply-swimlane": "Müraciət edin Üzgüçülük zolağı",
+  "daily-standup": "Gündəlik ayaqüstü görüş",
+  "dailyStandupPopup-title": "Gündəlik ayaqüstü görüş",
+  "standup-minutes": "Hər nəfərə dəqiqə",
+  "standup-shuffle": "Qarışdır",
+  "standup-total": "Cəmi: __time__",
+  "standup-done": "Ayaqüstü görüş __time__ çəkdi."
 }

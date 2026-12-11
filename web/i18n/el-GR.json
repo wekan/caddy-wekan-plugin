@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "Όνομα ομάδας (προαιρετικό)",
   "wip-limit-group-add": "Προσθήκη ομάδας ορίου WIP",
   "wip-limit-group-select-swimlane": "Επιλογή Πίνακα Διάδρομος",
-  "wip-limit-group-apply-swimlane": "Εφαρμογή Διάδρομος"
+  "wip-limit-group-apply-swimlane": "Εφαρμογή Διάδρομος",
+  "daily-standup": "Καθημερινή σύντομη συνάντηση",
+  "dailyStandupPopup-title": "Καθημερινή σύντομη συνάντηση",
+  "standup-minutes": "Λεπτά ανά άτομο",
+  "standup-shuffle": "Ανακάτεμα",
+  "standup-total": "Σύνολο: __time__",
+  "standup-done": "Η συνάντηση διήρκεσε __time__."
 }

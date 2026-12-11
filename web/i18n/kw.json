@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "Hanow (dewisyadow)",
   "wip-limit-group-add": "Keworra Ena fin WIP",
   "wip-limit-group-select-swimlane": "Dewis estyllen Hyns",
-  "wip-limit-group-apply-swimlane": "Gorra yn ober Hyns"
+  "wip-limit-group-apply-swimlane": "Gorra yn ober Hyns",
+  "daily-standup": "Kuntelles pub dydh",
+  "dailyStandupPopup-title": "Kuntelles pub dydh",
+  "standup-minutes": "Mynysennow rag pub den",
+  "standup-shuffle": "Kemmyska",
+  "standup-total": "Oll warbarth: __time__",
+  "standup-done": "An guntelles a dhuryas __time__."
 }

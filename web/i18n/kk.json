@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "Топ атауы (міндетті емес)",
   "wip-limit-group-add": "WIP шектеу тобын қосу",
   "wip-limit-group-select-swimlane": "ны таңдау Жолақ",
-  "wip-limit-group-apply-swimlane": "Қолдану Жолақ"
+  "wip-limit-group-apply-swimlane": "Қолдану Жолақ",
+  "daily-standup": "Күнделікті жиналыс",
+  "dailyStandupPopup-title": "Күнделікті жиналыс",
+  "standup-minutes": "Бір адамға минут",
+  "standup-shuffle": "Араластыру",
+  "standup-total": "Барлығы: __time__",
+  "standup-done": "Жиналыс __time__ уақыт алды."
 }

@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "Jina la kikundi (hiari)",
   "wip-limit-group-add": "Ongeza kikundi cha kikomo cha WIP",
   "wip-limit-group-select-swimlane": "Chagua Njia",
-  "wip-limit-group-apply-swimlane": "Omba Njia"
+  "wip-limit-group-apply-swimlane": "Omba Njia",
+  "daily-standup": "Kikao cha kila siku cha kusimama",
+  "dailyStandupPopup-title": "Kikao cha kila siku cha kusimama",
+  "standup-minutes": "Dakika kwa kila mtu",
+  "standup-shuffle": "Changanya",
+  "standup-total": "Jumla: __time__",
+  "standup-done": "Kikao kilichukua __time__."
 }

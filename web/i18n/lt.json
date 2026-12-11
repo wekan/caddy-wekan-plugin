@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "Grupės pavadinimas (neprivaloma)",
   "wip-limit-group-add": "Pridėti WIP ribos grupę",
   "wip-limit-group-select-swimlane": "Pasirinkite lentą Plaukimo juosta",
-  "wip-limit-group-apply-swimlane": "Taikyti Plaukimo juosta"
+  "wip-limit-group-apply-swimlane": "Taikyti Plaukimo juosta",
+  "daily-standup": "Kasdienis susitikimas",
+  "dailyStandupPopup-title": "Kasdienis susitikimas",
+  "standup-minutes": "Minučių vienam asmeniui",
+  "standup-shuffle": "Sumaišyti",
+  "standup-total": "Iš viso: __time__",
+  "standup-done": "Susitikimas truko __time__."
 }

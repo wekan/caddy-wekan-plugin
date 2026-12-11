@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "Erinnya (kya kwelonda)",
   "wip-limit-group-add": "Yongerako Sobozesa WIP Limit",
   "wip-limit-group-select-swimlane": "Londa Lubaawo Akakubo",
-  "wip-limit-group-apply-swimlane": "Kozesa ku kakubo"
+  "wip-limit-group-apply-swimlane": "Kozesa ku kakubo",
+  "daily-standup": "Olukung'aana lwa buli lunaku",
+  "dailyStandupPopup-title": "Olukung'aana lwa buli lunaku",
+  "standup-minutes": "Edakiika buli muntu",
+  "standup-shuffle": "Tabula",
+  "standup-total": "Awamu: __time__",
+  "standup-done": "Olukung'aana lwatwala __time__."
 }

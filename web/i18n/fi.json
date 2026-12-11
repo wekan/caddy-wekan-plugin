@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "Ryhmän nimi (valinnainen)",
   "wip-limit-group-add": "Lisää keskeneräisen työn ryhmäraja",
   "wip-limit-group-select-swimlane": "Valitse taulu Uimarata",
-  "wip-limit-group-apply-swimlane": "Käytä Uimarata"
+  "wip-limit-group-apply-swimlane": "Käytä Uimarata",
+  "daily-standup": "Päivittäispalaveri",
+  "dailyStandupPopup-title": "Päivittäispalaveri",
+  "standup-minutes": "Minuuttia henkilöä kohden",
+  "standup-shuffle": "Sekoita",
+  "standup-total": "Yhteensä: __time__",
+  "standup-done": "Päivittäispalaveri kesti __time__."
 }

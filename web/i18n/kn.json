@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "ಗುಂಪಿನ ಹೆಸರು (ಐಚ್ಛಿಕ)",
   "wip-limit-group-add": "WIP ಮಿತಿ ಗುಂಪು ಸೇರಿಸಿ",
   "wip-limit-group-select-swimlane": "ಆಯ್ಕೆಮಾಡಿ ಪಥ",
-  "wip-limit-group-apply-swimlane": "ಅನ್ವಯಿಸಿ ಪಥ"
+  "wip-limit-group-apply-swimlane": "ಅನ್ವಯಿಸಿ ಪಥ",
+  "daily-standup": "ದೈನಂದಿನ ಸ್ಟ್ಯಾಂಡ್‌ಅಪ್",
+  "dailyStandupPopup-title": "ದೈನಂದಿನ ಸ್ಟ್ಯಾಂಡ್‌ಅಪ್",
+  "standup-minutes": "ಪ್ರತಿ ವ್ಯಕ್ತಿಗೆ ನಿಮಿಷಗಳು",
+  "standup-shuffle": "ಕಲಸು",
+  "standup-total": "ಒಟ್ಟು: __time__",
+  "standup-done": "ಸ್ಟ್ಯಾಂಡ್‌ಅಪ್‌ಗೆ __time__ ಹಿಡಿಯಿತು."
 }

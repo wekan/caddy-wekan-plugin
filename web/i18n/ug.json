@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "ئىسمى (ئىختىيارىي)",
   "wip-limit-group-add": "قوش WIP چەكلىمىسىنى قوزغىتىڭ",
   "wip-limit-group-select-swimlane": "ينى تاللاڭ يول",
-  "wip-limit-group-apply-swimlane": "ئىلتىماس قىلىڭ يول"
+  "wip-limit-group-apply-swimlane": "ئىلتىماس قىلىڭ يول",
+  "daily-standup": "كۈندىلىك ئۆرە يىغىن",
+  "dailyStandupPopup-title": "كۈندىلىك ئۆرە يىغىن",
+  "standup-minutes": "ھەر ئادەمگە مىنۇت",
+  "standup-shuffle": "ئارىلاشتۇرۇش",
+  "standup-total": "جەمئىي: __time__",
+  "standup-done": "يىغىن __time__ داۋاملاشتى."
 }

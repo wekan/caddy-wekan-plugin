@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "Inom dl grop (sce te ues)",
   "wip-limit-group-add": "Ajonté n grop de limit WIP",
   "wip-limit-group-select-swimlane": "Cernì la swimlane",
-  "wip-limit-group-apply-swimlane": "Apliché ala swimlane"
+  "wip-limit-group-apply-swimlane": "Apliché ala swimlane",
+  "daily-standup": "Scontra de uni di",
+  "dailyStandupPopup-title": "Scontra de uni di",
+  "standup-minutes": "Minuc per persona",
+  "standup-shuffle": "Mescedé",
+  "standup-total": "Dut adum: __time__",
+  "standup-done": "La scontra é dureda __time__."
 }

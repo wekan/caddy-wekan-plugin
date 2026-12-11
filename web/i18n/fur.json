@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "Non (opzionâl)",
   "wip-limit-group-add": "Zonte Attiva limite Work In Progress",
   "wip-limit-group-select-swimlane": "Selezione taule Corsie",
-  "wip-limit-group-apply-swimlane": "Applica Corsie"
+  "wip-limit-group-apply-swimlane": "Applica Corsie",
+  "daily-standup": "Riunion di ogni dì",
+  "dailyStandupPopup-title": "Riunion di ogni dì",
+  "standup-minutes": "Minûts par persone",
+  "standup-shuffle": "Messede",
+  "standup-total": "Totâl: __time__",
+  "standup-done": "La riunion di ogni dì e à durât __time__."
 }

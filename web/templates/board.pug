@@ -346,12 +346,39 @@
             .materialCheckBox(class="{{if .AnnouncementEnabled}}is-checked{{end}}")
             span {{t $.L "board-announcement-enabled"}}
           button.primary.wide.js-board-announcement-save(type="submit") {{t $.L "save"}}
+  if .StandupOn
+    template.js-pop-over-template(data-pop="daily-standup", data-popup="dailyStandupPopup", data-title="{{t $.L `dailyStandupPopup-title`}}")
+      .header
+        span.header-title {{t $.L "dailyStandupPopup-title"}}
+        a.close-btn.js-close-pop-over(href="#", aria-label="{{t $.L `close`}}") ×
+      .content
+        .daily-standup.js-daily-standup(data-minutes="{{.StandupMinutes}}", data-total="{{t $.L `standup-total`}}", data-done="{{t $.L `standup-done`}}")
+          .js-standup-setup
+            ol.daily-standup-order
+              each mem in .SidebarMembers
+                li {{if .Fullname}}{{.Fullname}}{{else}}{{.Username}}{{end}}
+            button.js-standup-shuffle(type="button") {{t $.L "standup-shuffle"}}
+            p.quiet
+              | {{t $.L "standup-minutes"}}:
+              span.js-standup-minutes
+            button.primary.js-standup-start(type="button") {{t $.L "start"}}
+          .js-standup-live(hidden)
+            p.daily-standup-position
+            h3.daily-standup-speaker
+            p.daily-standup-clock
+            p.quiet.daily-standup-total
+            button.primary.js-standup-next(type="button") {{t $.L "next"}}
+            button.js-standup-reset(type="button") {{t $.L "stop"}}
+          p.daily-standup-done(hidden)
   template.js-pop-over-template(data-pop="board-menu", data-popup="boardInfoOnMyBoardsPopup", data-title="{{t $.L `boardMenuPopup-title`}}")
     .header
       span.header-title {{t $.L "boardMenuPopup-title"}}
       a.close-btn.js-close-pop-over(href="#", aria-label="{{t $.L `close`}}") ×
     .content
       ul.pop-over-list
+        if .StandupOn
+          li
+            a.js-open-daily-standup(href="#") {{t $.L "daily-standup"}}
         li
           a.js-open-archives(href="#")
             i.fa.fa-archive

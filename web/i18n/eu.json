@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "Taldearen izena (aukerakoa)",
   "wip-limit-group-add": "Gehitu WIP mugaren taldea",
   "wip-limit-group-select-swimlane": "Hautatu arbela Carril",
-  "wip-limit-group-apply-swimlane": "Aplikatu Carril"
+  "wip-limit-group-apply-swimlane": "Aplikatu Carril",
+  "daily-standup": "Eguneroko bilera",
+  "dailyStandupPopup-title": "Eguneroko bilera",
+  "standup-minutes": "Minutuak pertsonako",
+  "standup-shuffle": "Nahastu",
+  "standup-total": "Guztira: __time__",
+  "standup-done": "Eguneroko bilerak __time__ iraun du."
 }

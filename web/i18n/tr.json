@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "Grup adı (isteğe bağlı)",
   "wip-limit-group-add": "WIP limit grubu ekle",
   "wip-limit-group-select-swimlane": "yu Seçin Kulvar",
-  "wip-limit-group-apply-swimlane": "Uygula Kulvar"
+  "wip-limit-group-apply-swimlane": "Uygula Kulvar",
+  "daily-standup": "Günlük ayakta toplantı",
+  "dailyStandupPopup-title": "Günlük ayakta toplantı",
+  "standup-minutes": "Kişi başına dakika",
+  "standup-shuffle": "Karıştır",
+  "standup-total": "Toplam: __time__",
+  "standup-done": "Toplantı __time__ sürdü."
 }

@@ -2214,5 +2214,11 @@
   "wip-limit-group-name-placeholder": "Tur (optionnel)",
   "wip-limit-group-add": "Yokk Activer la limite WIP",
   "wip-limit-group-select-swimlane": "Sélectionner le tableau Yoon",
-  "wip-limit-group-apply-swimlane": "Appliquer Yoon"
+  "wip-limit-group-apply-swimlane": "Appliquer Yoon",
+  "daily-standup": "Ndaje bu bés bu nekk",
+  "dailyStandupPopup-title": "Ndaje bu bés bu nekk",
+  "standup-minutes": "Simili ci ku nekk",
+  "standup-shuffle": "Jaxase",
+  "standup-total": "Lépp: __time__",
+  "standup-done": "Ndaje bi yàgg na __time__."
 }
