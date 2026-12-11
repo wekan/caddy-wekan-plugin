@@ -341,3 +341,16 @@ func TestTemplateRegexOpenOptionalInnerCapture(t *testing.T) {
 		}
 	}
 }
+
+func TestTemplateRegexOpenOptionalLiteralRangeCapture(t *testing.T) {
+	block := strings.Repeat("a", 600)
+	for _, test := range []struct{ pattern, want string }{
+		{"((?<inner>a{600,601})?){2,}", "[:" + block + "]"},
+		{"((?<inner>a{600,601})?){2,}?", "[" + block + ":" + block + "]"},
+	} {
+		got, ok := templateRegexReplace(block+block+"a", test.pattern, "", "[$1:$<inner>]")
+		if !ok || got != test.want {
+			t.Errorf("%s: success %v, output length %d, want %d", test.pattern, ok, len(got), len(test.want))
+		}
+	}
+}

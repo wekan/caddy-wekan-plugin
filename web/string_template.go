@@ -203,7 +203,7 @@ func expandTemplateBoundedGroup(pattern string, subjectLength int) (string, []st
 			for literal.Op == syntax.OpCapture {
 				literal = literal.Sub[0]
 			}
-			if literal.Op == syntax.OpRepeat && literal.Min == literal.Max && literal.Min > 0 &&
+			if literal.Op == syntax.OpRepeat && literal.Max >= literal.Min && literal.Min > 0 &&
 				literal.Sub[0].Op == syntax.OpLiteral && len(literal.Sub[0].Rune) == 1 {
 				maximum = max(minimum, subjectLength/literal.Min+1)
 				open = false
