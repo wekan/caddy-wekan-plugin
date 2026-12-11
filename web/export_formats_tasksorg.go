@@ -168,8 +168,18 @@ func formatTasksOrgBackup(d extBoard, now time.Time) any {
 		if v := tasksorgMillis(i.EndAt, false); v != 0 {
 			task.set("completionDate", v)
 		}
+		var notes []string
 		if i.Description != "" {
-			task.set("notes", i.Description)
+			notes = append(notes, i.Description)
+		}
+		for _, field := range i.CustomFields {
+			if field.Key == "Priority" || field.Key == "Estimate (hours)" {
+				continue
+			}
+			notes = append(notes, field.Key+": "+cdString(field.Value))
+		}
+		if len(notes) > 0 {
+			task.set("notes", strings.Join(notes, "\n\n"))
 		}
 		if hours, ok := jsToNumber(cdString(jsGet(i.CustomFields, "Estimate (hours)"))); ok && hours > 0 {
 			if seconds := hours * 3600; !math.IsInf(seconds, 0) {
