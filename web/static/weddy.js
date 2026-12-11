@@ -4324,7 +4324,7 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     suppressCardWindowClick = false;
     var header = event.target.closest('.desktop-mode .card-details-header');
     if (!header || event.button !== 0 ||
-        event.target.closest('.card-details-title, .js-card-details-title, input, textarea, select')) return;
+        event.target.closest('.card-details-title, .js-card-details-title, a, button, input, textarea, select')) return;
     if (header.classList.contains('card-window-handle-mode') && !event.target.closest('.card-window-drag-handle')) return;
     var card = header.closest('.card-details');
     if (card.classList.contains('card-details-maximized')) return;

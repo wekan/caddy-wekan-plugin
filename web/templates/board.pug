@@ -2378,6 +2378,8 @@
           form.js-card-details-title.js-inlined-form.is-hidden(method="post", action="/b/{{.Board.ID}}/cards/{{.Card.ID}}/title", up-submit, up-target=".board-wrapper")
             textarea.js-edit-card-title(name="title", rows="2", dir="auto", aria-label="{{t $.L `title`}}") {{.Card.Title}}
             button.primary(type="submit") {{t $.L "save"}}
+            button.js-close-inlined-form(type="button") {{t $.L "cancel"}}
+        .card-window-drag-space(aria-hidden="true")
         if .CardMaximized
           a.js-minimize-card-details(href="#", title="{{t $.L `minimize-card`}}", aria-label="{{t $.L `minimize-card`}}") 🗗
         else

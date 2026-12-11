@@ -1727,3 +1727,9 @@ body.desktop-mode .minicard .badges { clear: both; }
   cursor: move;
   touch-action: none;
 }
+
+.card-details-header { flex-wrap: wrap; }
+.card-window-drag-space { flex: 1 1 0; align-self: stretch; }
+.card-details-header > .card-details-title,
+.card-details-header > .js-card-details-title { order: 1; flex: 0 0 100%; min-width: 0; }
+.card-details-title-edit-zone { display: block; cursor: text; user-select: text; }
