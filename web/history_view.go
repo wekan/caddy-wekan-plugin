@@ -615,13 +615,11 @@ func (s *Server) renderHistory(w http.ResponseWriter, r *http.Request, u *User, 
 						return id
 					}
 					summary = historyNamedValues(values, nameOf)
-					if field != "labelIds" {
-						before, _ := row["previousContent"].(map[string]any)
-						if old, ok := before["value"].([]any); ok && docString(before, "field") == field {
-							previous := historyNamedValues(old, nameOf)
-							if previous != summary {
-								summary = orDefault(previous, "—") + " → " + orDefault(summary, "—")
-							}
+					before, _ := row["previousContent"].(map[string]any)
+					if old, ok := before["value"].([]any); ok && docString(before, "field") == field {
+						previous := historyNamedValues(old, nameOf)
+						if previous != summary {
+							summary = orDefault(previous, "—") + " → " + orDefault(summary, "—")
 						}
 					}
 				}
