@@ -1,4 +1,12 @@
 {
+  "filter-preset-choose": "Izberite shranjene filtre",
+  "filter-preset-name": "Ime filtra",
+  "filter-preset-save": "Shrani trenutne filtre",
+  "filter-preset-replace-hint": "Na tej tabli so vidni samo vam. Shranjevanje z enakim imenom jih nadomesti.",
+  "filter-preset-saved": "Filtri so shranjeni.",
+  "filter-preset-applied": "Shranjeni filtri so uporabljeni.",
+  "filter-preset-deleted": "Shranjeni filtri so izbrisani.",
+  "filter-preset-error": "Teh filtrov ni bilo mogoče shraniti ali uporabiti. Preverite ime, izraz filtra in svoj dostop do table.",
   "filter-movement-range": "Premaknjeno v obdobju (zabeležena zgodovina)",
   "filter-member-label": "Filtriraj po članu",
   "filter-assignee-label": "Filtriraj po dodeljeni osebi",

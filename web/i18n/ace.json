@@ -1,4 +1,12 @@
 {
+  "filter-preset-choose": "Piléh saréng nyang ka teukeubah",
+  "filter-preset-name": "Nan saréng",
+  "filter-preset-save": "Keubah saréng jinoe",
+  "filter-preset-replace-hint": "Keu droeneuh mantong bak papan nyoe. Keubah ngon nan nyang saban jipeugantoë nyang dilee.",
+  "filter-preset-saved": "Saréng ka teukeubah.",
+  "filter-preset-applied": "Saréng nyang ka teukeubah ka teungui.",
+  "filter-preset-deleted": "Saréng nyang ka teukeubah ka teusampôh.",
+  "filter-preset-error": "Hana jeuët keubah atawa ngui saréng nyoe. Perèksa nan, haba saréng ngon idin droeneuh keu tamong u papan.",
   "filter-movement-range": "Geupinah lam watèe nyoe (riwayat nyang teucatat)",
   "filter-member-label": "Saréng meunurôt anggota",
   "filter-assignee-label": "Saring meunurot nyang geubri tugas",

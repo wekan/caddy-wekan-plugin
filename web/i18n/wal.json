@@ -1,4 +1,12 @@
 {
+  "filter-preset-choose": "Naagettida piltterata doora",
+  "filter-preset-name": "Piltteriyaa sunttaa",
+  "filter-preset-save": "Ha'i de'iya piltterata naaga",
+  "filter-preset-replace-hint": "Ha bookkiyaa bolla neessa xalaala. Issi sunttan naagiyoogee kasaa laammees.",
+  "filter-preset-saved": "Piltterati naagettidosona.",
+  "filter-preset-applied": "Naagettida piltterati go'ettidosona.",
+  "filter-preset-deleted": "Naagettida piltterati quccettidosona.",
+  "filter-preset-error": "Ha piltterata naaganau woikko go'ettanau danddayetibeenna. Sunttaa, piltteriyaa qalaa, qassi bookkiyaako gelanau neessi de'iya shene immuwaa be'a.",
   "filter-movement-range": "Ha woden sohuwaa laammida (xaafettida taarikiya)",
   "filter-member-label": "Yaraan piltterissa",
   "filter-assignee-label": "Oosoy imettidoogaan piltterissa",

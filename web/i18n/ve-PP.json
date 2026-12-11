@@ -1,4 +1,12 @@
 {
+  "filter-preset-choose": "Valiče kaičtud puhtastimed",
+  "filter-preset-name": "Puhtastimen nimi",
+  "filter-preset-save": "Kaiče nügüdläižed puhtastimed",
+  "filter-preset-replace-hint": "Vai sinule necil laudal. Sama nimehe kaičend vaihtab endižen.",
+  "filter-preset-saved": "Puhtastimed oma kaičtud.",
+  "filter-preset-applied": "Kaičtud puhtastimed oma kävutud.",
+  "filter-preset-deleted": "Kaičtud puhtastimed oma heittud.",
+  "filter-preset-error": "Necid puhtastimid ei voinu kaičta vai kävutada. Kacu nimi, puhtastimen lauseh da sinun oiktuz mänta laudale.",
   "filter-movement-range": "Sirdetud aigal (kirjutadud istorii)",
   "filter-member-label": "Puhtasta ühtnikan mödhe",
   "filter-assignee-label": "Puhtasta märitud kävutajan mödhe",

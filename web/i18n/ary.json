@@ -1,4 +1,12 @@
 {
+  "filter-preset-choose": "ختار الفيلترات المحفوظة",
+  "filter-preset-name": "سمية الفيلتر",
+  "filter-preset-save": "حفظ الفيلترات الحالية",
+  "filter-preset-replace-hint": "خاصة غير بيك فهاد البرد. إلا حفظتي بنفس السمية، الجديد كيعوض القديم.",
+  "filter-preset-saved": "تحفظو الفيلترات.",
+  "filter-preset-applied": "تطبقو الفيلترات المحفوظة.",
+  "filter-preset-deleted": "تمسحو الفيلترات المحفوظة.",
+  "filter-preset-error": "ما قدرناش نحفظو ولا نطبقو هاد الفيلترات. راجع السمية، تعبير الفيلتر، والصلاحية ديالك للدخول للبرد.",
   "filter-movement-range": "تنقلات فهاد المدة (السجل المحفوظ)",
   "filter-member-label": "صفّي بالعضو",
   "filter-assignee-label": "تصفية حسب المكلّف",

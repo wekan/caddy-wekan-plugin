@@ -1,4 +1,12 @@
 {
+  "filter-preset-choose": "Pilih filter tersimpan",
+  "filter-preset-name": "Nama filter",
+  "filter-preset-save": "Simpan filter saat ini",
+  "filter-preset-replace-hint": "Pribadi untuk Anda di papan ini. Menyimpan dengan nama yang sama akan menggantinya.",
+  "filter-preset-saved": "Filter disimpan.",
+  "filter-preset-applied": "Filter tersimpan diterapkan.",
+  "filter-preset-deleted": "Filter tersimpan dihapus.",
+  "filter-preset-error": "Tidak dapat menyimpan atau menerapkan filter ini. Periksa nama, ekspresi filter, dan akses Anda ke papan.",
   "filter-movement-range": "Dipindahkan selama (riwayat tercatat)",
   "filter-member-label": "Saring berdasarkan anggota",
   "filter-assignee-label": "Saring berdasarkan penerima tugas",

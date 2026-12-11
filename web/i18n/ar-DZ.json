@@ -1,4 +1,12 @@
 {
+  "filter-preset-choose": "اختيار مرشحات محفوظة",
+  "filter-preset-name": "اسم المرشح",
+  "filter-preset-save": "حفظ المرشحات الحالية",
+  "filter-preset-replace-hint": "خاصة بك في هذه اللوحة. الحفظ بالاسم نفسه يستبدل المرشحات السابقة.",
+  "filter-preset-saved": "حُفظت المرشحات.",
+  "filter-preset-applied": "طُبّقت المرشحات المحفوظة.",
+  "filter-preset-deleted": "حُذفت المرشحات المحفوظة.",
+  "filter-preset-error": "تعذر حفظ هذه المرشحات أو تطبيقها. تحقق من الاسم وتعبير التصفية وصلاحية وصولك إلى اللوحة.",
   "filter-movement-range": "نُقلت خلال الفترة (السجل المحفوظ)",
   "filter-member-label": "التصفية حسب العضو",
   "filter-assignee-label": "تصفية حسب المكلّف",

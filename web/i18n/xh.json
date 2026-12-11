@@ -1,4 +1,12 @@
 {
+  "filter-preset-choose": "Khetha izihluzi ezigciniweyo",
+  "filter-preset-name": "Igama lesihluzi",
+  "filter-preset-save": "Gcina izihluzi zangoku",
+  "filter-preset-replace-hint": "Zezakho kuphela kule bhodi. Ukugcina ngegama elifanayo kuthatha indawo yezangaphambili.",
+  "filter-preset-saved": "Izihluzi zigciniwe.",
+  "filter-preset-applied": "Izihluzi ezigciniweyo zisetyenzisiwe.",
+  "filter-preset-deleted": "Izihluzi ezigciniweyo zicinyiwe.",
+  "filter-preset-error": "Ezi zihluzi azikwazanga ukugcinwa okanye ukusetyenziswa. Jonga igama, intetho yesihluzi nemvume yakho yokufikelela ebhodini.",
   "filter-movement-range": "Kuhanjiswe ngeli xesha (imbali erekhodiweyo)",
   "filter-member-label": "Hluza ngelungu",
   "filter-assignee-label": "Hluza ngokomsebenzi",

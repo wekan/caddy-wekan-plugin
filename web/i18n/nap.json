@@ -1,4 +1,12 @@
 {
+  "filter-preset-choose": "Sceglie filtre sarvate",
+  "filter-preset-name": "Nomme d''o filtro",
+  "filter-preset-save": "Sarva 'e filtre attuale",
+  "filter-preset-replace-hint": "Private pe te ncopp'a sta tavula. Si sarve cu 'o stesso nomme, 'o rimpiazze.",
+  "filter-preset-saved": "Filtre sarvate.",
+  "filter-preset-applied": "Filtre sarvate applicate.",
+  "filter-preset-deleted": "Filtre sarvate scancellate.",
+  "filter-preset-error": "Nun se ponno sarvà o applicà sti filtre. Cuntrulla 'o nomme, ll'espressione d''o filtro e ll'accesso tujo â tavula.",
   "filter-movement-range": "Spostate dint'ô periodo (storia registrata)",
   "filter-member-label": "Filtra secondo 'o membro",
   "filter-assignee-label": "Filtra pe assegnatario",

@@ -1,4 +1,12 @@
 {
+  "filter-preset-choose": "Elegir filtros guardados",
+  "filter-preset-name": "Nombre del filtro",
+  "filter-preset-save": "Guardar los filtros actuales",
+  "filter-preset-replace-hint": "Son privados para ti en este tablero. Guardarlos con el mismo nombre reemplaza los anteriores.",
+  "filter-preset-saved": "Filtros guardados.",
+  "filter-preset-applied": "Filtros guardados aplicados.",
+  "filter-preset-deleted": "Filtros guardados eliminados.",
+  "filter-preset-error": "No se pudieron guardar o aplicar estos filtros. Comprueba el nombre, la expresión de filtrado y tu acceso al tablero.",
   "filter-movement-range": "Movidas durante el período (historial registrado)",
   "filter-member-label": "Filtrar por miembro",
   "filter-assignee-label": "Filtrar por asignado",

@@ -1,4 +1,12 @@
 {
+  "filter-preset-choose": "Alege filtre salvate",
+  "filter-preset-name": "Numele filtrului",
+  "filter-preset-save": "Salvează filtrele curente",
+  "filter-preset-replace-hint": "Sunt private, doar pentru dvs. pe acest panou. Salvarea cu același nume le înlocuiește.",
+  "filter-preset-saved": "Filtrele au fost salvate.",
+  "filter-preset-applied": "Filtrele salvate au fost aplicate.",
+  "filter-preset-deleted": "Filtrele salvate au fost șterse.",
+  "filter-preset-error": "Aceste filtre nu au putut fi salvate sau aplicate. Verificați numele, expresia filtrului și accesul la panou.",
   "filter-movement-range": "Mutat în intervalul (istoric înregistrat)",
   "filter-member-label": "Filtrează după membru",
   "filter-assignee-label": "Filtrează după responsabil",

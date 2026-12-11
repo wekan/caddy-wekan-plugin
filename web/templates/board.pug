@@ -371,6 +371,19 @@
               input.js-card-movement-to(type="date", value="{{.MovementTo}}")
             button.primary(type="submit") {{t $.L "apply"}}
             button.js-clear-movement-range(type="button") {{t $.L "filter-clear"}}
+        if .User
+          fieldset.js-board-filter-presets(data-url="/b/{{.Board.ID}}/filter-presets", data-saved="{{t $.L `filter-preset-saved`}}", data-applied="{{t $.L `filter-preset-applied`}}", data-deleted="{{t $.L `filter-preset-deleted`}}", data-error="{{t $.L `filter-preset-error`}}")
+            legend {{t $.L "filter-preset-choose"}}
+            form.js-save-filter-preset
+              label
+                | {{t $.L "filter-preset-name"}}
+                input.js-filter-preset-name(required, maxlength="80")
+              p {{t $.L "filter-preset-replace-hint"}}
+              button(type="submit") {{t $.L "filter-preset-save"}}
+            select.js-filter-preset-select(aria-label="{{t $.L `filter-preset-choose`}}")
+            button.js-apply-filter-preset(type="button") {{t $.L "apply"}}
+            button.js-remove-filter-preset(type="button") {{t $.L "delete"}}
+            p.js-filter-preset-message(role="status")
         button.js-clear-all(type="button") {{t $.L "filter-clear"}}
         h3 {{t $.L "advanced-filter-label"}}
         input.js-field-advanced-filter(type="text", value="{{.AdvancedFilter}}")

@@ -1,4 +1,12 @@
 {
+  "filter-preset-choose": "Sèbera filtros sarvados",
+  "filter-preset-name": "Nòmene de su filtru",
+  "filter-preset-save": "Sarva is filtros atuales",
+  "filter-preset-replace-hint": "Privados pro tie in custa tàula. Sarvare cun su matessi nòmene lu sostituit.",
+  "filter-preset-saved": "Filtros sarvados.",
+  "filter-preset-applied": "Filtros sarvados aplicados.",
+  "filter-preset-deleted": "Filtros sarvados cantzellados.",
+  "filter-preset-error": "Impossìbile sarvare o aplicare custos filtros. Verìfica su nòmene, s'espressione de filtru e s'atzessu tuo a sa tàula.",
   "filter-movement-range": "Mòvidas durante (istòria registrada)",
   "filter-member-label": "Filtra pro sòtziu",
   "filter-assignee-label": "Filtra pro assignadu",

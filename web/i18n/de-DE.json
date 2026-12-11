@@ -1,4 +1,12 @@
 {
+  "filter-preset-choose": "Gespeicherte Filter auswählen",
+  "filter-preset-name": "Filtername",
+  "filter-preset-save": "Aktuelle Filter speichern",
+  "filter-preset-replace-hint": "Auf dieser Arbeitstafel nur für dich verfügbar. Speichern unter demselben Namen ersetzt die bisherigen Filter.",
+  "filter-preset-saved": "Filter gespeichert.",
+  "filter-preset-applied": "Gespeicherte Filter angewendet.",
+  "filter-preset-deleted": "Gespeicherte Filter gelöscht.",
+  "filter-preset-error": "Diese Filter konnten nicht gespeichert oder angewendet werden. Namen, Filterausdruck und Zugriff auf die Arbeitstafel prüfen.",
   "filter-movement-range": "In diesem Zeitraum verschoben (aufgezeichneter Verlauf)",
   "filter-member-label": "Nach Nutzer filtern",
   "filter-assignee-label": "Nach Zuordnung filtern",

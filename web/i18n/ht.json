@@ -1,4 +1,12 @@
 {
+  "filter-preset-choose": "Chwazi filtè anrejistre",
+  "filter-preset-name": "Non filtè a",
+  "filter-preset-save": "Anrejistre filtè aktyèl yo",
+  "filter-preset-replace-hint": "Se ou sèlman ki ka wè yo sou tablo sa a. Lè ou anrejistre menm non an, li ranplase sa ki te la a.",
+  "filter-preset-saved": "Filtè yo anrejistre.",
+  "filter-preset-applied": "Filtè anrejistre yo aplike.",
+  "filter-preset-deleted": "Filtè anrejistre yo efase.",
+  "filter-preset-error": "Nou pa t kapab anrejistre oswa aplike filtè sa yo. Verifye non an, ekspresyon filtè a ak aksè ou nan tablo a.",
   "filter-movement-range": "Deplase pandan peryòd sa a (istorik anrejistre)",
   "filter-member-label": "Filtre pa manm",
   "filter-assignee-label": "Filtre pa moun ki asiyen",

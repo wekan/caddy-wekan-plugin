@@ -1,4 +1,12 @@
 {
+  "filter-preset-choose": "Paw nneɛma a wɔde yiyi mu a wɔasie",
+  "filter-preset-name": "Ade a wɔde yiyi mu no din",
+  "filter-preset-save": "Sie nneɛma a wɔde yiyi mu mprempren",
+  "filter-preset-replace-hint": "Ɛyɛ wo nkutoo dea wɔ saa bɔɔd yi so. Sɛ wode din koro no ara sie a, ɛhyɛ nea edi kan no ananmu.",
+  "filter-preset-saved": "Wɔasie nneɛma a wɔde yiyi mu no.",
+  "filter-preset-applied": "Wɔde nneɛma a wɔde yiyi mu a wɔasie no adi dwuma.",
+  "filter-preset-deleted": "Wɔapepa nneɛma a wɔde yiyi mu a wɔasie no.",
+  "filter-preset-error": "Wɔantumi ansie anaa amfa saa nneɛma a wɔde yiyi mu yi anni dwuma. Hwɛ din no, nsɛm a ɛkyerɛ sɛnea wɔbɛyiyi mu ne wo kwan a wowɔ sɛ wobɛkɔ bɔɔd no so.",
   "filter-movement-range": "Wɔde kɔɔ baabi foforo wɔ saa bere yi mu (abakɔsɛm a wɔakyerɛw)",
   "filter-member-label": "Yi mu denam ɔmannifo",
   "filter-assignee-label": "Yi mu denam assignee",

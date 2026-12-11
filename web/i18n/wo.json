@@ -1,4 +1,12 @@
 {
+  "filter-preset-choose": "Tànnal tànneef yi ñu denc",
+  "filter-preset-name": "Tur wiñ jox tànneef gi",
+  "filter-preset-save": "Denc tànneef yi nekk léegi",
+  "filter-preset-replace-hint": "Yaa ko moom yaw rekk ci tablo bii. Denc ak tur wu niroo day wuutu wa njëkk.",
+  "filter-preset-saved": "Denc nañu tànneef yi.",
+  "filter-preset-applied": "Jëfandikoo nañu tànneef yi ñu denc.",
+  "filter-preset-deleted": "Far nañu tànneef yi ñu denc.",
+  "filter-preset-error": "Mënuñu denc walla jëfandikoo tànneef yii. Seetal tur wi, waxin wu tànneef gi ak sa ndigal ngir dugg ci tablo bi.",
   "filter-movement-range": "Ñu toxal ko ci diggante (jaar-jaar yi ñu denc)",
   "filter-member-label": "Fëltar ci bokkkat",
   "filter-assignee-label": "Fëltar ci ki ñu sas",

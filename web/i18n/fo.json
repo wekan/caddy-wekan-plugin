@@ -1,4 +1,12 @@
 {
+  "filter-preset-choose": "Vel goymd sáld",
+  "filter-preset-name": "Navn á sáldi",
+  "filter-preset-save": "Goym verandi sáld",
+  "filter-preset-replace-hint": "Bara tú sært hetta á hesi talvuni. Goymir tú við sama navni, verður tað gamla skift út.",
+  "filter-preset-saved": "Sáld goymd.",
+  "filter-preset-applied": "Goymd sáld tikin í nýtslu.",
+  "filter-preset-deleted": "Goymd sáld strikað.",
+  "filter-preset-error": "Kundi ikki goyma ella brúka hesi sáld. Kanna navnið, sáldingarúttrykkið og tína atgongd til talvuna.",
   "filter-movement-range": "Flutt í tíðarskeiðinum (skrásett søga)",
   "filter-member-label": "Sálda eftir limi",
   "filter-assignee-label": "Sálda eftir ábyrgdara",

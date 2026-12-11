@@ -1,4 +1,12 @@
 {
+  "filter-preset-choose": "Waqaychasqa suysunakunata akllay",
+  "filter-preset-name": "Suysunap sutin",
+  "filter-preset-save": "Kunan suysunakunata waqaychay",
+  "filter-preset-replace-hint": "Kay pirqapi qanpaq sapallaykipaqmi. Kikin sutiwan waqaychaspaqa ñawpaqta rantinchan.",
+  "filter-preset-saved": "Suysunakuna waqaychasqa.",
+  "filter-preset-applied": "Waqaychasqa suysunakuna churakusqa.",
+  "filter-preset-deleted": "Waqaychasqa suysunakuna pichasqa.",
+  "filter-preset-error": "Kay suysunakunata waqaychay utaq churakuy mana atikurqanchu. Sutita, suysunap rimayninta hinaspa pirqaman yaykunaykipaq saqillayta qhaway.",
   "filter-movement-range": "Kay pachapi kuyuchisqa (qillqasqa ñawpa ruwasqakuna)",
   "filter-member-label": "Ayllumasiwan suysuy",
   "filter-assignee-label": "Churasqawan suysuy",

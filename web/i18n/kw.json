@@ -1,4 +1,12 @@
 {
+  "filter-preset-choose": "Dewis hidlow gwithys",
+  "filter-preset-name": "Hanow an hidl",
+  "filter-preset-save": "Gwitha an hidlow a-lemmyn",
+  "filter-preset-replace-hint": "Privet dhywgh war an estyllen ma. Gwitha an keth hanow a worr an hidlow nowydh yn aga le.",
+  "filter-preset-saved": "Hidlow gwithys.",
+  "filter-preset-applied": "Hidlow gwithys devnydhys.",
+  "filter-preset-deleted": "Hidlow gwithys dileys.",
+  "filter-preset-error": "Ny yllir gwitha po devnydhya an hidlow ma. Gwiryewgh an hanow, an lavarenn hidla ha'gas hedhas dhe'n estyllen.",
   "filter-movement-range": "Gwayys dres (istori rekordys)",
   "filter-member-label": "Hidla dre esel",
   "filter-assignee-label": "Hidla dre berson arghadowys",

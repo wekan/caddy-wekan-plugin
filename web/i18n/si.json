@@ -1,4 +1,12 @@
 {
+  "filter-preset-choose": "සුරැකි පෙරහන් තෝරන්න",
+  "filter-preset-name": "පෙරහනේ නම",
+  "filter-preset-save": "වත්මන් පෙරහන් සුරකින්න",
+  "filter-preset-replace-hint": "මෙම පුවරුවේ ඔබට පමණක් පෞද්ගලිකයි. එම නමින්ම සුරැකීමෙන් පෙර එක ප්‍රතිස්ථාපනය වේ.",
+  "filter-preset-saved": "පෙරහන් සුරකින ලදී.",
+  "filter-preset-applied": "සුරැකි පෙරහන් යොදන ලදී.",
+  "filter-preset-deleted": "සුරැකි පෙරහන් මකා දමන ලදී.",
+  "filter-preset-error": "මෙම පෙරහන් සුරැකීමට හෝ යෙදීමට නොහැකි විය. නම, පෙරහන් ප්‍රකාශනය සහ පුවරුවට ඔබගේ ප්‍රවේශය පරීක්ෂා කරන්න.",
   "filter-movement-range": "මෙම කාලය තුළ ගෙන ගිය (සටහන් කළ ඉතිහාසය)",
   "filter-member-label": "සාමාජිකයා අනුව පෙරහන් කරන්න",
   "filter-assignee-label": "පැවරුම්ලාභියා අනුව පෙරහන් කරන්න",

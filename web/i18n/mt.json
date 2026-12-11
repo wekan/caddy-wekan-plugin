@@ -1,4 +1,12 @@
 {
+  "filter-preset-choose": "Agħżel filtri ssejvjati",
+  "filter-preset-name": "Isem tal-filtru",
+  "filter-preset-save": "Issejvja l-filtri attwali",
+  "filter-preset-replace-hint": "Privati għalik fuq dan il-bord. Jekk tissejvja bl-istess isem, tissostitwixxihom.",
+  "filter-preset-saved": "Il-filtri ġew issejvjati.",
+  "filter-preset-applied": "Il-filtri ssejvjati ġew applikati.",
+  "filter-preset-deleted": "Il-filtri ssejvjati ġew imħassra.",
+  "filter-preset-error": "Ma setgħux jiġu ssejvjati jew applikati dawn il-filtri. Iċċekkja l-isem, l-espressjoni tal-filtru u l-aċċess tiegħek għall-bord.",
   "filter-movement-range": "Imċaqalqa matul (l-istorja rreġistrata)",
   "filter-member-label": "Iffiltra skont il-membru",
   "filter-assignee-label": "Iffiltra skont il-persuna assenjata",

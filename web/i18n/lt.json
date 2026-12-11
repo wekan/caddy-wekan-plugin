@@ -1,4 +1,12 @@
 {
+  "filter-preset-choose": "Pasirinkti išsaugotus filtrus",
+  "filter-preset-name": "Filtro pavadinimas",
+  "filter-preset-save": "Išsaugoti dabartinius filtrus",
+  "filter-preset-replace-hint": "Šioje lentoje prieinami tik jums. Išsaugojus tuo pačiu pavadinimu, ankstesni filtrai pakeičiami.",
+  "filter-preset-saved": "Filtrai išsaugoti.",
+  "filter-preset-applied": "Išsaugoti filtrai pritaikyti.",
+  "filter-preset-deleted": "Išsaugoti filtrai ištrinti.",
+  "filter-preset-error": "Nepavyko išsaugoti arba pritaikyti šių filtrų. Patikrinkite pavadinimą, filtro išraišką ir savo prieigą prie lentos.",
   "filter-movement-range": "Perkelta per laikotarpį (įrašyta istorija)",
   "filter-member-label": "Filtruoti pagal narį",
   "filter-assignee-label": "Filtruoti pagal perėmėją",

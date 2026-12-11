@@ -1,4 +1,12 @@
 {
+  "filter-preset-choose": "Tia nutitianu siwo woadzra ɖo",
+  "filter-preset-name": "Nutitianua ƒe ŋkɔ",
+  "filter-preset-save": "Dzra nutitianu siwo nèle zãm fifia la ɖo",
+  "filter-preset-replace-hint": "Wò ɖeka tɔe le ŋɔŋlɔkpe sia dzi. Ne èdzrae ɖo kple ŋkɔ ma ke la, eya yeyea axɔ xoxoa ƒe teƒe.",
+  "filter-preset-saved": "Woadzra nutitianuawo ɖo.",
+  "filter-preset-applied": "Wozã nutitianu siwo woadzra ɖo la.",
+  "filter-preset-deleted": "Wotutu nutitianu siwo woadzra ɖo la.",
+  "filter-preset-error": "Womete ŋu dzra nutitianu siawo ɖo alo zã wo o. Lé ŋku ɖe ŋkɔa, nutitianua ƒe nyaɖeɖefia kple mɔɖeɖe si le asiwò be nàge ɖe ŋɔŋlɔkpea dzi la ŋu.",
   "filter-movement-range": "Woʋu le ɣeyiɣi sia me (ŋutinya si woŋlɔ ɖi)",
   "filter-member-label": "Mɔ to dzola dzi",
   "filter-assignee-label": "Mɔ to dɔŋlɔla dzi",

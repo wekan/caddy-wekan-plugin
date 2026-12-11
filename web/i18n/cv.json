@@ -1,4 +1,12 @@
 {
+  "filter-preset-choose": "Упранӑ фильтрсене суйлӑр",
+  "filter-preset-name": "Фильтр ячӗ",
+  "filter-preset-save": "Хальхи фильтрсене упрас",
+  "filter-preset-replace-hint": "Ку хӑма ҫинче сирӗншӗн ҫеҫ. Ҫав ятпах упрани малтанхине улӑштарать.",
+  "filter-preset-saved": "Фильтрсем упранӑ.",
+  "filter-preset-applied": "Упранӑ фильтрсене усӑ курнӑ.",
+  "filter-preset-deleted": "Упранӑ фильтрсем пӗтерӗннӗ.",
+  "filter-preset-error": "Ку фильтрсене упрама е усӑ курма май пулмарӗ. Ятне, фильтр палӑртӑвне тата хӑма патне кӗме сирӗн ирӗке тӗрӗслӗр.",
   "filter-movement-range": "Ҫак вӑхӑтра куҫарнӑ (ҫырса хунӑ истори)",
   "filter-member-label": "Хутшӑнаканпа фильтрлес",
   "filter-assignee-label": "Палӑртнӑ ҫынпа фильтрлес",

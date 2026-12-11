@@ -1,4 +1,12 @@
 {
+  "filter-preset-choose": "Cribra servata elige",
+  "filter-preset-name": "Nomen cribri",
+  "filter-preset-save": "Cribra praesentia serva",
+  "filter-preset-replace-hint": "Tibi soli in hac tabula visibilia. Eodem nomine servata priora substituunt.",
+  "filter-preset-saved": "Cribra servata.",
+  "filter-preset-applied": "Cribra servata adhibita.",
+  "filter-preset-deleted": "Cribra servata deleta.",
+  "filter-preset-error": "Haec cribra servari vel adhiberi non potuerunt. Nomen, expressionem cribri et accessum tuum ad tabulam examina.",
   "filter-movement-range": "Motae hoc tempore (historia consignata)",
   "filter-member-label": "Filtra secundum membrum",
   "filter-assignee-label": "Filtra secundum eum cui assignatum est",

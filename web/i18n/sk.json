@@ -1,4 +1,12 @@
 {
+  "filter-preset-choose": "Vybrať uložené filtre",
+  "filter-preset-name": "Názov filtra",
+  "filter-preset-save": "Uložiť aktuálne filtre",
+  "filter-preset-replace-hint": "Na tejto nástenke sú prístupné iba vám. Uloženie pod rovnakým názvom nahradí predchádzajúci záznam.",
+  "filter-preset-saved": "Filtre boli uložené.",
+  "filter-preset-applied": "Uložené filtre boli použité.",
+  "filter-preset-deleted": "Uložené filtre boli odstránené.",
+  "filter-preset-error": "Tieto filtre sa nepodarilo uložiť alebo použiť. Skontrolujte názov, výraz filtra a svoj prístup k nástenke.",
   "filter-movement-range": "Presunuté v období (zaznamenaná história)",
   "filter-member-label": "Filtrovať podľa člena",
   "filter-assignee-label": "Filtrovať podľa riešiteľa",

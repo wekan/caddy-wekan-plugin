@@ -1,4 +1,12 @@
 {
+  "filter-preset-choose": "保存済みフィルターを選択",
+  "filter-preset-name": "フィルター名",
+  "filter-preset-save": "現在のフィルターを保存",
+  "filter-preset-replace-hint": "このボードで自分だけが使用できます。同じ名前で保存すると以前のフィルターを置き換えます。",
+  "filter-preset-saved": "フィルターを保存しました。",
+  "filter-preset-applied": "保存済みフィルターを適用しました。",
+  "filter-preset-deleted": "保存済みフィルターを削除しました。",
+  "filter-preset-error": "フィルターを保存または適用できませんでした。名前、フィルター式、ボードへのアクセス権を確認してください。",
   "filter-movement-range": "この期間に移動（記録された履歴）",
   "filter-member-label": "メンバーによるフィルタ",
   "filter-assignee-label": "担当書によるフィルタ",

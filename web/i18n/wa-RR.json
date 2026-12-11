@@ -1,4 +1,12 @@
 {
+  "filter-preset-choose": "Pilia an mga saraan nga gintipigan",
+  "filter-preset-name": "Ngaran han saraan",
+  "filter-preset-save": "Igtipig an yana nga mga saraan",
+  "filter-preset-replace-hint": "Para la ha imo hini nga pisara. An pagtipig gamit an amo gihapon nga ngaran nasaliwan han daan.",
+  "filter-preset-saved": "Natipigan na an mga saraan.",
+  "filter-preset-applied": "Gin-gamit na an mga saraan nga gintipigan.",
+  "filter-preset-deleted": "Ginpara na an mga saraan nga gintipigan.",
+  "filter-preset-error": "Waray matipigi o magamiti ini nga mga saraan. Usisaha an ngaran, an pahayag han saraan ngan an imo pagtugot ha pagsulod ha pisara.",
   "filter-movement-range": "Ginbalhin durante hini nga panahon (narekord nga kasaysayan)",
   "filter-member-label": "I-filter pinaagi han membro",
   "filter-assignee-label": "I-filter pinaagi han gin-asignaran",

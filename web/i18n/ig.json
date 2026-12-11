@@ -1,4 +1,12 @@
 {
+  "filter-preset-choose": "Họrọ nzacha echekwara",
+  "filter-preset-name": "Aha nzacha",
+  "filter-preset-save": "Chekwa nzacha dị ugbu a",
+  "filter-preset-replace-hint": "Ọ bụ nke gị naanị na bọọdụ a. Ichekwa otu aha ahụ na-anọchi nke mbụ.",
+  "filter-preset-saved": "Echekwara nzacha.",
+  "filter-preset-applied": "Etinyere nzacha echekwara nʼọrụ.",
+  "filter-preset-deleted": "Ehichapụrụ nzacha echekwara.",
+  "filter-preset-error": "Enweghị ike ichekwa ma ọ bụ itinye nzacha ndị a nʼọrụ. Lelee aha, okwu nzacha na ikike gị ịbanye na bọọdụ.",
   "filter-movement-range": "Ebugharịrị nʼoge (akụkọ ihe mere eme edekọtara)",
   "filter-member-label": "Wepụta site na onye otu",
   "filter-assignee-label": "Wepụta site n'aka onye ọrụ",

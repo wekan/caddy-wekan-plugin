@@ -1,4 +1,12 @@
 {
+  "filter-preset-choose": "Khetsa tihlungi letigciniwe",
+  "filter-preset-name": "Ligama lesihlungi",
+  "filter-preset-save": "Gcina tihlungi tanyalo",
+  "filter-preset-replace-hint": "Takho wedvwa kulelibhodi. Kugcina ngeligama lelifanako kufaka letinsha esikhundleni saletindzala.",
+  "filter-preset-saved": "Tihlungi tigciniwe.",
+  "filter-preset-applied": "Tihlungi letigciniwe tisetjentisiwe.",
+  "filter-preset-deleted": "Tihlungi letigciniwe tisusiwe.",
+  "filter-preset-error": "Letihlungi atikakwati kugcinwa noma kusetjentiswa. Hlola ligama, umusho wesihlungi nemvume yakho yekungena ebhodini.",
   "filter-movement-range": "Kuhanjiswe ngalesikhatsi (umlandvo lorekhodiwe)",
   "filter-member-label": "Hluza ngelilunga",
   "filter-assignee-label": "Hluza ngalabelwe",

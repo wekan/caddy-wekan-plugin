@@ -1,4 +1,12 @@
 {
+  "filter-preset-choose": "Tria filtres desats",
+  "filter-preset-name": "Nom del filtre",
+  "filter-preset-save": "Desa els filtres actuals",
+  "filter-preset-replace-hint": "Privats per a vosaltres en aquest tauler. Desar amb el mateix nom els substitueix.",
+  "filter-preset-saved": "S'han desat els filtres.",
+  "filter-preset-applied": "S'han aplicat els filtres desats.",
+  "filter-preset-deleted": "S'han eliminat els filtres desats.",
+  "filter-preset-error": "No s'han pogut desar o aplicar aquests filtres. Comproveu el nom, l'expressió del filtre i el vostre accés al tauler.",
   "filter-movement-range": "Moguda durant (historial registrat)",
   "filter-member-label": "Filtra per membre",
   "filter-assignee-label": "Filtra per cessionari",

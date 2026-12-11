@@ -1,4 +1,12 @@
 {
+  "filter-preset-choose": "Trigar filtros alzaus",
+  "filter-preset-name": "Nombre d'o filtro",
+  "filter-preset-save": "Alzar os filtros actuals",
+  "filter-preset-replace-hint": "Privaus ta tu en iste tablero. Alzar con o mesmo nombre lo substituye.",
+  "filter-preset-saved": "Filtros alzaus.",
+  "filter-preset-applied": "Filtros alzaus aplicaus.",
+  "filter-preset-deleted": "Filtros alzaus borraus.",
+  "filter-preset-error": "No s'han puesto alzar u aplicar istos filtros. Compreba o nombre, a expresión d'o filtro y o tuyo acceso a lo tablero.",
   "filter-movement-range": "Movidas durant (historial rechistrau)",
   "filter-member-label": "Filtrar por miembro",
   "filter-assignee-label": "Filtrar por asignado",

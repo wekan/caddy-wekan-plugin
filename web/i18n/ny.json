@@ -1,4 +1,12 @@
 {
+  "filter-preset-choose": "Sankhani zosefera zosungidwa",
+  "filter-preset-name": "Dzina la chosefera",
+  "filter-preset-save": "Sungani zosefera zapano",
+  "filter-preset-replace-hint": "Ndi zanu zokha pa bolodi ili. Kusunga ndi dzina lomwelo kumalowa m'malo mwa zomwe zinalipo.",
+  "filter-preset-saved": "Zosefera zasungidwa.",
+  "filter-preset-applied": "Zosefera zosungidwa zagwiritsidwa ntchito.",
+  "filter-preset-deleted": "Zosefera zosungidwa zachotsedwa.",
+  "filter-preset-error": "Sitinathe kusunga kapena kugwiritsa ntchito zoseferazi. Onani dzina, mawu a chosefera ndi chilolezo chanu cholowa pa bolodi.",
   "filter-movement-range": "Zinasunthidwa panthawiyi (mbiri yolembedwa)",
   "filter-member-label": "Sefani potengera membala",
   "filter-assignee-label": "Sefani potengera wopatsidwa ntchito",

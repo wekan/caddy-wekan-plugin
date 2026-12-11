@@ -1,4 +1,12 @@
 {
+  "filter-preset-choose": "Immikkoortiterutit toqqorneqarsimasut toqqakkit",
+  "filter-preset-name": "Immikkoortiterutip aqqa",
+  "filter-preset-save": "Maanna immikkoortiterutit toqqukkit",
+  "filter-preset-replace-hint": "Allattarfissuarmi uani illit kisivit takusinnaavatit. Ateq taanna atorlugu toqqorsiguit siornatigut toqqorneqarsimasoq taarserneqassaaq.",
+  "filter-preset-saved": "Immikkoortiterutit toqqorneqarput.",
+  "filter-preset-applied": "Immikkoortiterutit toqqorneqarsimasut atorneqalerput.",
+  "filter-preset-deleted": "Immikkoortiterutit toqqorneqarsimasut peerneqarput.",
+  "filter-preset-error": "Immikkoortiterutit uku toqqorneqarsinnaanngillat atorneqarsinnaanatilluunniit. Ateq, immikkoortiterutip oqaasertai allattarfissuarmullu isersinnaatitaanerit misissukkit.",
   "filter-movement-range": "Piffissami nuunneqartut (oqaluttuarisaanermi nalunaarsorneqartut)",
   "filter-member-label": "Ilaasortaq naapertorlugu immikkoortiteruk",
   "filter-assignee-label": "Akisussaasoq naapertorlugu immikkoortiteruk",

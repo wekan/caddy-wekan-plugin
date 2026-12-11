@@ -1,4 +1,12 @@
 {
+  "filter-preset-choose": "Kayıtlı filtreleri seç",
+  "filter-preset-name": "Filtre adı",
+  "filter-preset-save": "Geçerli filtreleri kaydet",
+  "filter-preset-replace-hint": "Bu panoda size özeldir. Aynı adla kaydetmek öncekinin yerini alır.",
+  "filter-preset-saved": "Filtreler kaydedildi.",
+  "filter-preset-applied": "Kayıtlı filtreler uygulandı.",
+  "filter-preset-deleted": "Kayıtlı filtreler silindi.",
+  "filter-preset-error": "Bu filtreler kaydedilemedi veya uygulanamadı. Adı, filtre ifadesini ve panoya erişiminizi kontrol edin.",
   "filter-movement-range": "Şu dönemde taşınanlar (kayıtlı geçmiş)",
   "filter-member-label": "Üyeye göre filtrele",
   "filter-assignee-label": "Atanana göre filtrele",

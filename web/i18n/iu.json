@@ -1,4 +1,12 @@
 {
+  "filter-preset-choose": "ᓴᖅᑭᑎᑕᐅᔪᒃᓴᓂᒃ ᓂᕈᐊᕈᑏᑦ ᑐᖅᑯᖅᑕᐅᓯᒪᔪᑦ ᓂᕈᐊᒃᑭᑦ",
+  "filter-preset-name": "ᓂᕈᐊᕈᑎᐅᑉ ᐊᑎᖓ",
+  "filter-preset-save": "ᒫᓐᓇ ᓂᕈᐊᕈᑏᑦ ᑐᖅᑯᕐᓗᒋᑦ",
+  "filter-preset-replace-hint": "ᐃᓕᓐᓄᑦ ᑭᓯᐊᓂ ᑕᑯᔭᒃᓴᐅᕗᑦ ᐊᓪᓚᕕᖕᒥ ᐅᕙᓂ. ᐊᑎᖓ ᐊᔾᔨᒌᒃᑎᓪᓗᒍ ᑐᖅᑯᐃᒍᕕᑦ ᓯᕗᓪᓕᖅ ᑕᐅᖅᓯᖅᑕᐅᓂᐊᖅᑐᖅ.",
+  "filter-preset-saved": "ᓂᕈᐊᕈᑏᑦ ᑐᖅᑯᖅᑕᐅᕗᑦ.",
+  "filter-preset-applied": "ᑐᖅᑯᖅᑕᐅᓯᒪᔪᑦ ᓂᕈᐊᕈᑏᑦ ᐊᑐᖅᑕᐅᓕᖅᑐᑦ.",
+  "filter-preset-deleted": "ᑐᖅᑯᖅᑕᐅᓯᒪᔪᑦ ᓂᕈᐊᕈᑏᑦ ᐲᖅᑕᐅᕗᑦ.",
+  "filter-preset-error": "ᓂᕈᐊᕈᑏᑦ ᐅᑯᐊ ᑐᖅᑯᖅᑕᐅᔪᓐᓇᙱᓚᑦ ᐊᑐᖅᑕᐅᔪᓐᓇᙱᓚᓪᓗ. ᐊᑎᖓ, ᓂᕈᐊᕈᑎᐅᑉ ᐅᖃᐅᓯᖏᑦ ᐊᓪᓚᕕᖕᒧᓪᓗ ᐃᓯᕈᓐᓇᕐᓂᕆᔭᐃᑦ ᖃᐅᔨᓴᒃᑭᑦ.",
   "filter-movement-range": "ᑕᐃᒃᑯᓇᓂ ᓅᑕᐅᔪᑦ (ᑎᑎᕋᖅᑕᐅᓯᒪᔪᑦ ᖃᓄᐃᓕᐅᕈᑏᑦ)",
   "filter-member-label": "ᐃᓚᐅᔪᖅ ᒪᓕᓪᓗᒍ ᓱᖑᐃᓪᓗᒍ",
   "filter-assignee-label": "ᑎᓕᔭᐅᓯᒪᔪᖅ ᒪᓕᓪᓗᒍ ᓱᖑᐃᓪᓗᒍ",

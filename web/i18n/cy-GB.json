@@ -1,4 +1,12 @@
 {
+  "filter-preset-choose": "Dewis hidlyddion wedi'u cadw",
+  "filter-preset-name": "Enw'r hidlydd",
+  "filter-preset-save": "Cadw'r hidlyddion cyfredol",
+  "filter-preset-replace-hint": "Yn breifat i chi ar y bwrdd hwn. Mae cadw gyda'r un enw yn disodli'r un blaenorol.",
+  "filter-preset-saved": "Hidlyddion wedi'u cadw.",
+  "filter-preset-applied": "Hidlyddion wedi'u cadw wedi'u cymhwyso.",
+  "filter-preset-deleted": "Hidlyddion wedi'u cadw wedi'u dileu.",
+  "filter-preset-error": "Methu cadw neu gymhwyso'r hidlyddion hyn. Gwiriwch yr enw, mynegiad yr hidlydd a'ch mynediad at y bwrdd.",
   "filter-movement-range": "Symudwyd yn ystod (hanes a gofnodwyd)",
   "filter-member-label": "Hidlo yn ôl aelod",
   "filter-assignee-label": "Hidlo yn ôl aseinai",

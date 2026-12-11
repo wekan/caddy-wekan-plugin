@@ -341,6 +341,8 @@ func (s *Server) routes() {
 	m.HandleFunc("GET /allboards/{section...}", s.page(s.allBoards))
 	m.HandleFunc("GET /global-search", s.page(s.globalSearch))
 	m.HandleFunc("POST /boards", s.page(s.createBoard))
+	m.HandleFunc("GET /b/{board}/filter-presets", s.page(s.boardFilterPresets))
+	m.HandleFunc("POST /b/{board}/filter-presets", s.page(s.boardFilterPresets))
 	m.HandleFunc("GET /b/{board}/{slug}", s.publicBoardRead(s.boardPage))
 	m.HandleFunc("GET /b/{board}/{slug}/{card}", s.publicBoardRead(s.boardPage))
 	m.HandleFunc("GET /b/{board}/{slug}/rules", s.page(s.rulesPage))

@@ -1,4 +1,12 @@
 {
+  "filter-preset-choose": "Reih sheeltaghyn sauailt",
+  "filter-preset-name": "Ennym y heeltagh",
+  "filter-preset-save": "Sauail ny sheeltaghyn t'ayn nish",
+  "filter-preset-replace-hint": "Privaadjagh dhyt er y voayrd shoh. My hauail oo lesh yn ennym cheddin, gowee eh ynnyd yn fer roish.",
+  "filter-preset-saved": "Ta ny sheeltaghyn sauailt.",
+  "filter-preset-applied": "Ta ny sheeltaghyn sauailt currit ayns ymmyd.",
+  "filter-preset-deleted": "Ta ny sheeltaghyn sauailt scrysst.",
+  "filter-preset-error": "Cha dod shin ny sheeltaghyn shoh y hauail ny y chur ayns ymmyd. Scrutee yn ennym, raa y heeltagh as y kied ayd dy roshtyn y boayrd.",
   "filter-movement-range": "Gleast car (shennaghys recortit)",
   "filter-member-label": "Screeu liorish oltey",
   "filter-assignee-label": "Screeu liorish peiagh lesh obbyr",

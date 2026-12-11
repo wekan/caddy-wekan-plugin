@@ -1,4 +1,12 @@
 {
+  "filter-preset-choose": "Elekti konservitajn filtrilojn",
+  "filter-preset-name": "Filtrila nomo",
+  "filter-preset-save": "Konservi la nunajn filtrilojn",
+  "filter-preset-replace-hint": "Privataj al vi en ĉi tiu tabulo. Konservi kun la sama nomo anstataŭigas ilin.",
+  "filter-preset-saved": "Filtriloj konservitaj.",
+  "filter-preset-applied": "Konservitaj filtriloj aplikitaj.",
+  "filter-preset-deleted": "Konservitaj filtriloj forigitaj.",
+  "filter-preset-error": "Ne eblis konservi aŭ apliki ĉi tiujn filtrilojn. Kontrolu la nomon, la filtrilan esprimon kaj vian aliron al la tabulo.",
   "filter-movement-range": "Movita dum (registrita historio)",
   "filter-member-label": "Filtri laŭ membro",
   "filter-assignee-label": "Filtri laŭ atribuito",

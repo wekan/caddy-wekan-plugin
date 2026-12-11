@@ -1,4 +1,12 @@
 {
+  "filter-preset-choose": "Dooro shaandhooyinka la kaydiyey",
+  "filter-preset-name": "Magaca shaandhada",
+  "filter-preset-save": "Kaydi shaandhooyinka hadda",
+  "filter-preset-replace-hint": "Adiga oo keliya ayaa ku arki kara sabuuraddan. Ku kaydinta isla magaca waxay beddeshaa tii hore.",
+  "filter-preset-saved": "Shaandhooyinka waa la kaydiyey.",
+  "filter-preset-applied": "Shaandhooyinka la kaydiyey waa la adeegsaday.",
+  "filter-preset-deleted": "Shaandhooyinka la kaydiyey waa la tirtiray.",
+  "filter-preset-error": "Lama kaydin karin ama adeegsan karin shaandhooyinkan. Hubi magaca, weedha shaandhada iyo oggolaanshahaaga gelitaanka sabuuradda.",
   "filter-movement-range": "La raray muddadan (taariikhda la diiwaangeliyay)",
   "filter-member-label": "Ku shaandhee xubinta",
   "filter-assignee-label": "Ku shaandhee qofka loo xilsaaray",

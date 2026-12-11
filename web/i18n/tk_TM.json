@@ -1,4 +1,12 @@
 {
+  "filter-preset-choose": "Saklanan süzgüçleri saýlaň",
+  "filter-preset-name": "Süzgüjiň ady",
+  "filter-preset-save": "Häzirki süzgüçleri saklaň",
+  "filter-preset-replace-hint": "Bu tagtada diňe size görünýär. Şol bir at bilen saklamak öňküsiniň ornuny tutýar.",
+  "filter-preset-saved": "Süzgüçler saklandy.",
+  "filter-preset-applied": "Saklanan süzgüçler ulanyldy.",
+  "filter-preset-deleted": "Saklanan süzgüçler pozuldy.",
+  "filter-preset-error": "Bu süzgüçleri saklap ýa-da ulanyp bolmady. Adyny, süzgüç aňlatmasyny we tagta giriş rugsadyňyzy barlaň.",
   "filter-movement-range": "Şu döwürde göçürilen (ýazga alnan taryh)",
   "filter-member-label": "Agza boýunça süzgüç",
   "filter-assignee-label": "Bellenen tarapyndan süzgüç",

@@ -1,4 +1,12 @@
 {
+  "filter-preset-choose": "Fili ʻa e ngaahi meʻasivi kuo tauhi",
+  "filter-preset-name": "Hingoa ʻo e meʻasivi",
+  "filter-preset-save": "Tauhi ʻa e ngaahi meʻasivi lolotonga",
+  "filter-preset-replace-hint": "Maʻau pē ʻi he papa ko ʻení. Ko e tauhi ʻaki ʻa e hingoa tatau ʻoku fetongi ai ʻa e meʻa ki muʻá.",
+  "filter-preset-saved": "Kuo tauhi ʻa e ngaahi meʻasivi.",
+  "filter-preset-applied": "Kuo ngāueʻaki ʻa e ngaahi meʻasivi kuo tauhi.",
+  "filter-preset-deleted": "Kuo tamateʻi ʻa e ngaahi meʻasivi kuo tauhi.",
+  "filter-preset-error": "Naʻe ʻikai lava ʻo tauhi pe ngāueʻaki ʻa e ngaahi meʻasivi ko ʻení. Vakaiʻi ʻa e hingoa, fakalea ʻo e meʻasivi mo hoʻo ngofua ke hū ki he papa.",
   "filter-movement-range": "Naʻe hiki lolotonga (hisitōlia kuo lekooti)",
   "filter-member-label": "Sivi ʻaki ʻa e mēmipa",
   "filter-assignee-label": "Sivi ʻaki ʻa e tokotaha kuo vaheʻi",

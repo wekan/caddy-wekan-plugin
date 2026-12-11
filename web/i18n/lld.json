@@ -1,4 +1,12 @@
 {
+  "filter-preset-choose": "Cernì filtri salvei",
+  "filter-preset-name": "Inom dl filter",
+  "filter-preset-save": "Salvé i filtri atuei",
+  "filter-preset-replace-hint": "Privat per te sun chësta tofl. Salvé cun l medemo inuem sostituësc l filter.",
+  "filter-preset-saved": "Filtri salvei.",
+  "filter-preset-applied": "Filtri salvei aplichei.",
+  "filter-preset-deleted": "Filtri salvei scancelei.",
+  "filter-preset-error": "Ne n’ie nia stat meso salvé o apliché chisc filtri. Cuntrolea l inom, la espresion dl filter y tie azes ala tofl.",
   "filter-movement-range": "Spostà ntan chësc tëmp (storia registrada)",
   "filter-member-label": "Filtré do mëmber",
   "filter-assignee-label": "Filtré do la persona enciariada",

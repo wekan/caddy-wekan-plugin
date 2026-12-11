@@ -1,4 +1,12 @@
 {
+  "filter-preset-choose": "सहेजे गए फ़िल्टर चुनें",
+  "filter-preset-name": "फ़िल्टर का नाम",
+  "filter-preset-save": "वर्तमान फ़िल्टर सहेजें",
+  "filter-preset-replace-hint": "इस बोर्ड पर केवल आपके लिए निजी हैं। उसी नाम से सहेजने पर पुराने फ़िल्टर बदल जाते हैं।",
+  "filter-preset-saved": "फ़िल्टर सहेजे गए।",
+  "filter-preset-applied": "सहेजे गए फ़िल्टर लागू किए गए।",
+  "filter-preset-deleted": "सहेजे गए फ़िल्टर मिटाए गए।",
+  "filter-preset-error": "ये फ़िल्टर सहेजे या लागू नहीं किए जा सके। नाम, फ़िल्टर व्यंजक और बोर्ड पर अपनी पहुँच जाँचें।",
   "filter-movement-range": "इस अवधि में स्थानांतरित (दर्ज इतिहास)",
   "filter-member-label": "सदस्य द्वारा फ़िल्टर करें",
   "filter-assignee-label": "संपत्ति-भागी द्वारा फ़िल्टर करें",

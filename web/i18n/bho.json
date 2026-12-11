@@ -1,4 +1,12 @@
 {
+  "filter-preset-choose": "सहेजल छन्नी सभ चुनीं",
+  "filter-preset-name": "छन्नी के नाम",
+  "filter-preset-save": "अभी के छन्नी सभ सहेजीं",
+  "filter-preset-replace-hint": "एह बोर्ड पर खाली रउआ खातिर निजी बा। उहे नाम से सहेजला पर पहिले वाला बदल जाई।",
+  "filter-preset-saved": "छन्नी सभ सहेजा गइल।",
+  "filter-preset-applied": "सहेजल छन्नी सभ लागू भइल।",
+  "filter-preset-deleted": "सहेजल छन्नी सभ मिटा दिहल गइल।",
+  "filter-preset-error": "ई छन्नी सभ सहेजल चाहे लागू कइल ना जा सकल। नाम, छाँटे के अभिव्यक्ति आ बोर्ड तक पहुँच के अनुमति जाँचीं।",
   "filter-movement-range": "एह समय में दोसर जगह ले जाइल (दर्ज इतिहास)",
   "filter-member-label": "सदस्य से छाँटीं",
   "filter-assignee-label": "सौंपल व्यक्ति से छाँटीं",

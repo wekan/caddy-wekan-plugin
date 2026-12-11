@@ -1,4 +1,12 @@
 {
+  "filter-preset-choose": "选择已保存的筛选条件",
+  "filter-preset-name": "筛选条件名称",
+  "filter-preset-save": "保存当前筛选条件",
+  "filter-preset-replace-hint": "仅供您在此看板使用。以相同名称保存会替换原有条件。",
+  "filter-preset-saved": "已保存筛选条件。",
+  "filter-preset-applied": "已应用保存的筛选条件。",
+  "filter-preset-deleted": "已删除保存的筛选条件。",
+  "filter-preset-error": "无法保存或应用这些筛选条件。请检查名称、筛选表达式及您的看板访问权限。",
   "filter-movement-range": "在此期间移动（已记录的历史）",
   "filter-member-label": "按成员过滤",
   "filter-assignee-label": "按受让人过滤",

@@ -4050,6 +4050,72 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
       .then(function () { if (mine === filterNav && restoreFocus) restoreFocus(); })
       .finally(function () { if (mine === filterNav) pendingFilter = null; });
   }
+  var lastPresetStatus;
+  function presetStatus(panel, state) {
+    lastPresetStatus = { url: panel.dataset.url, state: state };
+    var current = document.querySelector('.js-board-filter-presets');
+    if (current && current.dataset.url === panel.dataset.url) panel = current;
+    var output = panel.querySelector('.js-filter-preset-message');
+    output.textContent = panel.dataset[state];
+  }
+  async function loadPresets(panel, selectedName) {
+    var response = await fetch(panel.dataset.url, { cache: 'no-store' });
+    if (!response.ok) throw new Error('Preset request failed');
+    var select = panel.querySelector('.js-filter-preset-select');
+    var selected = select.value;
+    select.replaceChildren(new Option('', ''));
+    (await response.json()).forEach(function (preset) {
+      var option = new Option(preset.name, preset.id);
+      option.dataset.query = preset.query;
+      select.add(option);
+      if (preset.name === selectedName || preset.id === selected) select.value = preset.id;
+    });
+  }
+  up.compiler('.js-board-filter-presets', function (panel) {
+    if (lastPresetStatus && lastPresetStatus.url === panel.dataset.url) presetStatus(panel, lastPresetStatus.state);
+    loadPresets(panel).catch(function () {});
+  });
+  async function changePreset(panel, fields, status) {
+    try {
+      var response = await fetch(panel.dataset.url, { method: 'POST', body: new URLSearchParams(fields) });
+      if (!response.ok) throw new Error('Preset request failed');
+      await loadPresets(panel, fields.name);
+      presetStatus(panel, status);
+    } catch (_) {
+      presetStatus(panel, 'error');
+    }
+  }
+  up.on('submit', '.js-save-filter-preset', function (event, form) {
+    event.preventDefault();
+    var panel = form.closest('.js-board-filter-presets');
+    var state = Object.assign({}, boardFilterState());
+    var text = document.querySelector('.js-field-card-filter');
+    var advanced = document.querySelector('.js-field-advanced-filter');
+    state.text = text.value.trim();
+    state.advanced = advanced.value.trim();
+    delete state.last;
+    delete state.sort;
+    void changePreset(panel, { name: form.querySelector('input').value, query: new URLSearchParams(state).toString() }, 'saved');
+  });
+  up.on('click', '.js-remove-filter-preset', function (event, button) {
+    var panel = button.closest('.js-board-filter-presets');
+    var id = panel.querySelector('.js-filter-preset-select').value;
+    if (id) void changePreset(panel, { operation: 'delete', id: id }, 'deleted');
+  });
+  up.on('click', '.js-apply-filter-preset', function (event, button) {
+    var panel = button.closest('.js-board-filter-presets');
+    var option = panel.querySelector('.js-filter-preset-select').selectedOptions[0];
+    if (!option || !option.value) return;
+    var params = new URLSearchParams(option.dataset.query), change = {};
+    Object.keys(boardFilterState()).forEach(function (key) {
+      if (key !== 'sort' && key !== 'last') change[key] = params.get(key) || '';
+    });
+    change.last = '';
+    setBoardFilterParams(change, function () {
+      var current = document.querySelector('.js-board-filter-presets');
+      if (current) presetStatus(current, 'applied');
+    });
+  });
   up.on('change', '.js-field-card-filter', function (event, el) {
     setBoardFilterParams({ text: el.value.trim() });
   });

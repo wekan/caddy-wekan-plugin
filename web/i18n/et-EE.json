@@ -1,4 +1,12 @@
 {
+  "filter-preset-choose": "Vali salvestatud filtrid",
+  "filter-preset-name": "Filtri nimi",
+  "filter-preset-save": "Salvesta praegused filtrid",
+  "filter-preset-replace-hint": "Sellel tahvlil nähtavad ainult sulle. Sama nimega salvestamine asendab varasema.",
+  "filter-preset-saved": "Filtrid salvestatud.",
+  "filter-preset-applied": "Salvestatud filtrid rakendatud.",
+  "filter-preset-deleted": "Salvestatud filtrid kustutatud.",
+  "filter-preset-error": "Neid filtreid ei saanud salvestada ega rakendada. Kontrolli nime, filtrilauset ja oma juurdepääsu tahvlile.",
   "filter-movement-range": "Teisaldatud ajavahemikus (salvestatud ajalugu)",
   "filter-member-label": "Filtreeri liikme järgi",
   "filter-assignee-label": "Filtreeri saaja järgi",

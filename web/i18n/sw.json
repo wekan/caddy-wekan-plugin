@@ -1,4 +1,12 @@
 {
+  "filter-preset-choose": "Chagua vichujio vilivyohifadhiwa",
+  "filter-preset-name": "Jina la kichujio",
+  "filter-preset-save": "Hifadhi vichujio vya sasa",
+  "filter-preset-replace-hint": "Ni vya faragha kwako kwenye bodi hii. Kuhifadhi kwa jina lilelile huvibadilisha.",
+  "filter-preset-saved": "Vichujio vimehifadhiwa.",
+  "filter-preset-applied": "Vichujio vilivyohifadhiwa vimetumika.",
+  "filter-preset-deleted": "Vichujio vilivyohifadhiwa vimefutwa.",
+  "filter-preset-error": "Haikuwezekana kuhifadhi au kutumia vichujio hivi. Angalia jina, usemi wa kichujio na ufikiaji wako wa bodi.",
   "filter-movement-range": "Zilizohamishwa katika kipindi hiki (historia iliyorekodiwa)",
   "filter-member-label": "Chuja kulingana na mwanachama",
   "filter-assignee-label": "Chuja kulingana na mkabidhiwa",

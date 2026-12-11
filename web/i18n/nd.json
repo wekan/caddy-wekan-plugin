@@ -1,4 +1,12 @@
 {
+  "filter-preset-choose": "Khetha izihlungi ezilondoloziweyo",
+  "filter-preset-name": "Ibizo lesihlungi",
+  "filter-preset-save": "Londoloza izihlungi zamanje",
+  "filter-preset-replace-hint": "Ngezakho kuphela kuleli bhodi. Ukulondoloza ngebizo elifanayo kufaka ezintsha esikhundleni sezangaphambili.",
+  "filter-preset-saved": "Izihlungi zilondoloziwe.",
+  "filter-preset-applied": "Izihlungi ezilondoloziweyo zisetshenzisiwe.",
+  "filter-preset-deleted": "Izihlungi ezilondoloziweyo zesuliwe.",
+  "filter-preset-error": "Izihlungi lezi azikwazanga ukulondolozwa kumbe ukusetshenziswa. Khangela ibizo, umutsho wesihlungi lemvumo yakho yokungena ebhodini.",
   "filter-movement-range": "Kuthuthwe phakathi kwalesi sikhathi (imbali erekhodiweyo)",
   "filter-member-label": "Hlunga ngelunga",
   "filter-assignee-label": "Hlunga ngowabelweyo",

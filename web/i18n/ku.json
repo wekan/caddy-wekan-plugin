@@ -1,4 +1,12 @@
 {
+  "filter-preset-choose": "Parzûnên tomarkirî hilbijêre",
+  "filter-preset-name": "Navê parzûnê",
+  "filter-preset-save": "Parzûnên heyî tomar bike",
+  "filter-preset-replace-hint": "Li ser vê depoyê tenê ji te re taybet e. Tomarkirina bi heman navî ya berê diguherîne.",
+  "filter-preset-saved": "Parzûn hatin tomarkirin.",
+  "filter-preset-applied": "Parzûnên tomarkirî hatin sepandin.",
+  "filter-preset-deleted": "Parzûnên tomarkirî hatin jêbirin.",
+  "filter-preset-error": "Ev parzûn nehatin tomarkirin an sepandin. Nav, vegotina parzûnê û destûra xwe ya gihîştina depoyê kontrol bike.",
   "filter-movement-range": "Di vê demê de hatine veguhastin (dîroka tomarkirî)",
   "filter-member-label": "Bi endamî parzûn bike",
   "filter-assignee-label": "Bi berpirsî parzûn bike",

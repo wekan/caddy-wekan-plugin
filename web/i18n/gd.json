@@ -1,4 +1,12 @@
 {
+  "filter-preset-choose": "Tagh criathragan sàbhailte",
+  "filter-preset-name": "Ainm na criathraige",
+  "filter-preset-save": "Sàbhail na criathragan làithreach",
+  "filter-preset-replace-hint": "Prìobhaideach dhut air a' bhòrd seo. Ma shàbhaileas tu leis an aon ainm, thèid fear ùr na àite.",
+  "filter-preset-saved": "Chaidh na criathragan a shàbhaladh.",
+  "filter-preset-applied": "Chaidh na criathragan sàbhailte a chur an sàs.",
+  "filter-preset-deleted": "Chaidh na criathragan sàbhailte a sguabadh às.",
+  "filter-preset-error": "Cha b' urrainn dhuinn na criathragan seo a shàbhaladh no a chur an sàs. Thoir sùil air an ainm, abairt na criathraige agus do chothrom air a' bhòrd.",
   "filter-movement-range": "Air a ghluasad rè (eachdraidh chlàraichte)",
   "filter-member-label": "Criathraich a rèir ball",
   "filter-assignee-label": "Criathraich a rèir neach-sònraichte",

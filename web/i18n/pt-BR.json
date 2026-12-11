@@ -1,4 +1,12 @@
 {
+  "filter-preset-choose": "Escolher filtros salvos",
+  "filter-preset-name": "Nome do filtro",
+  "filter-preset-save": "Salvar os filtros atuais",
+  "filter-preset-replace-hint": "São privados para você neste quadro. Salvar com o mesmo nome substitui os anteriores.",
+  "filter-preset-saved": "Filtros salvos.",
+  "filter-preset-applied": "Filtros salvos aplicados.",
+  "filter-preset-deleted": "Filtros salvos eliminados.",
+  "filter-preset-error": "Não foi possível salvar ou aplicar estes filtros. Verifique o nome, a expressão do filtro e o seu acesso ao quadro.",
   "filter-movement-range": "Movidos durante o período (histórico registrado)",
   "filter-member-label": "Filtrar por membro",
   "filter-assignee-label": "Filtrar por responsável",

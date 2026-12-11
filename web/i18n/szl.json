@@ -1,4 +1,12 @@
 {
+  "filter-preset-choose": "Ôbier zapisane filtry",
+  "filter-preset-name": "Miano filtra",
+  "filter-preset-save": "Zapisz teroźne filtry",
+  "filter-preset-replace-hint": "Prywatne dlŏ ciebie na tyj tabuli. Zapis pod tym samym mianym zastympuje poprzedni.",
+  "filter-preset-saved": "Filtry zapisane.",
+  "filter-preset-applied": "Zapisane filtry użyte.",
+  "filter-preset-deleted": "Zapisane filtry skasowane.",
+  "filter-preset-error": "Niy szło zapisać abo użyć tych filtrōw. Sprawdź miano, wyrażynie filtra i twōj dostymp do tabule.",
   "filter-movement-range": "Przeniysiōne we ôkresie (zapisano historyjŏ)",
   "filter-member-label": "Filtruj wg używŏcza",
   "filter-assignee-label": "Filtruj podug przipisanyj ôsoby",

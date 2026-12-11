@@ -1,4 +1,12 @@
 {
+  "filter-preset-choose": "Kies gestoorde filters",
+  "filter-preset-name": "Filternaam",
+  "filter-preset-save": "Stoor huidige filters",
+  "filter-preset-replace-hint": "Privaat vir jou op hierdie bord. As jy dieselfde naam stoor, word die vorige een vervang.",
+  "filter-preset-saved": "Filters gestoor.",
+  "filter-preset-applied": "Gestoorde filters toegepas.",
+  "filter-preset-deleted": "Gestoorde filters geskrap.",
+  "filter-preset-error": "Kon nie hierdie filters stoor of toepas nie. Gaan die naam, filteruitdrukking en jou bordtoegang na.",
   "filter-movement-range": "Verskuif gedurende (aangetekende geskiedenis)",
   "filter-member-label": "Filter volgens lid",
   "filter-assignee-label": "Filtreer volgens gevolmagtigde",

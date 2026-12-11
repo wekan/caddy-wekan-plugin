@@ -1,4 +1,12 @@
 {
+  "filter-preset-choose": "Mentett szűrők kiválasztása",
+  "filter-preset-name": "Szűrő neve",
+  "filter-preset-save": "Aktuális szűrők mentése",
+  "filter-preset-replace-hint": "Ezen a táblán csak Önnek érhetők el. Az azonos néven történő mentés felülírja az előzőt.",
+  "filter-preset-saved": "Szűrők mentve.",
+  "filter-preset-applied": "Mentett szűrők alkalmazva.",
+  "filter-preset-deleted": "Mentett szűrők törölve.",
+  "filter-preset-error": "Nem sikerült menteni vagy alkalmazni ezeket a szűrőket. Ellenőrizze a nevet, a szűrőkifejezést és a táblához való hozzáférését.",
   "filter-movement-range": "Áthelyezve ebben az időszakban (rögzített előzmények)",
   "filter-member-label": "Tagok szerinti szűrés",
   "filter-assignee-label": "Hozzárendelt Tag szerinti szűrés",

@@ -1,4 +1,12 @@
 {
+  "filter-preset-choose": "સાચવેલા ફિલ્ટર પસંદ કરો",
+  "filter-preset-name": "ફિલ્ટરનું નામ",
+  "filter-preset-save": "હાલના ફિલ્ટર સાચવો",
+  "filter-preset-replace-hint": "આ બોર્ડ પર ફક્ત તમારા માટે ખાનગી છે. એ જ નામથી સાચવવાથી જૂનું બદલાઈ જાય છે.",
+  "filter-preset-saved": "ફિલ્ટર સાચવ્યા.",
+  "filter-preset-applied": "સાચવેલા ફિલ્ટર લાગુ કર્યા.",
+  "filter-preset-deleted": "સાચવેલા ફિલ્ટર કાઢી નાખ્યા.",
+  "filter-preset-error": "આ ફિલ્ટર સાચવી કે લાગુ કરી શકાયા નહીં. નામ, ફિલ્ટરનું વ્યંજક અને બોર્ડ પર તમારો પ્રવેશ તપાસો.",
   "filter-movement-range": "આ સમયગાળામાં ખસેડેલા (નોંધાયેલો ઇતિહાસ)",
   "filter-member-label": "સભ્ય દ્વારા ફિલ્ટર કરો",
   "filter-assignee-label": "સોંપનાર દ્વારા ફિલ્ટર કરો",

@@ -1,4 +1,12 @@
 {
+  "filter-preset-choose": "Gespäichert Filteren auswielen",
+  "filter-preset-name": "Filternumm",
+  "filter-preset-save": "Aktuell Filtere späicheren",
+  "filter-preset-replace-hint": "Nëmme fir Iech op dëser Tafel. Wann Dir ënner dem selwechten Numm späichert, gëtt de viregte Filter ersat.",
+  "filter-preset-saved": "Filtere gespäichert.",
+  "filter-preset-applied": "Gespäichert Filteren ugewannt.",
+  "filter-preset-deleted": "Gespäichert Filtere geläscht.",
+  "filter-preset-error": "Dës Filtere konnten net gespäichert oder ugewannt ginn. Iwwerpréift den Numm, de Filterausdrock an Ären Zougang zur Tafel.",
   "filter-movement-range": "Verréckelt am Zäitraum (opgezeechente Verlaf)",
   "filter-member-label": "No Member filteren",
   "filter-assignee-label": "No Zoustännegem filteren",

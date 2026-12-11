@@ -1,4 +1,12 @@
 {
+  "filter-preset-choose": "Выберыце захаваныя фільтры",
+  "filter-preset-name": "Назва фільтра",
+  "filter-preset-save": "Захаваць бягучыя фільтры",
+  "filter-preset-replace-hint": "На гэтай дошцы бачныя толькі вам. Захаванне пад той жа назвай замяняе іх.",
+  "filter-preset-saved": "Фільтры захаваны.",
+  "filter-preset-applied": "Захаваныя фільтры ўжыты.",
+  "filter-preset-deleted": "Захаваныя фільтры выдалены.",
+  "filter-preset-error": "Не ўдалося захаваць або ўжыць гэтыя фільтры. Праверце назву, выраз фільтра і свой доступ да дошкі.",
   "filter-movement-range": "Перамешчана ў перыяд (запісаная гісторыя)",
   "filter-member-label": "Фільтраваць па ўдзельніку",
   "filter-assignee-label": "Фільтраваць па прызначаным",

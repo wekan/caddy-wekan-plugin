@@ -1,4 +1,12 @@
 {
+  "filter-preset-choose": "Odaberite spremljene filtre",
+  "filter-preset-name": "Naziv filtra",
+  "filter-preset-save": "Spremi trenutačne filtre",
+  "filter-preset-replace-hint": "Na ovoj ploči vidljivi su samo vama. Spremanje pod istim nazivom zamjenjuje ih.",
+  "filter-preset-saved": "Filtri su spremljeni.",
+  "filter-preset-applied": "Spremljeni filtri su primijenjeni.",
+  "filter-preset-deleted": "Spremljeni filtri su izbrisani.",
+  "filter-preset-error": "Nije moguće spremiti ili primijeniti ove filtre. Provjerite naziv, izraz filtra i svoj pristup ploči.",
   "filter-movement-range": "Premješteno tijekom (zabilježena povijest)",
   "filter-member-label": "Filtriraj prema članu",
   "filter-assignee-label": "Filtriraj prema zaduženoj osobi",

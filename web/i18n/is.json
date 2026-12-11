@@ -1,4 +1,12 @@
 {
+  "filter-preset-choose": "Velja vistaðar síur",
+  "filter-preset-name": "Heiti síu",
+  "filter-preset-save": "Vista núverandi síur",
+  "filter-preset-replace-hint": "Aðeins aðgengilegar þér á þessari töflu. Vistun með sama heiti kemur í stað fyrri vistunar.",
+  "filter-preset-saved": "Síur vistaðar.",
+  "filter-preset-applied": "Vistaðar síur notaðar.",
+  "filter-preset-deleted": "Vistuðum síum eytt.",
+  "filter-preset-error": "Ekki tókst að vista eða nota þessar síur. Athugaðu heitið, síuskilyrðið og aðgang þinn að töflunni.",
   "filter-movement-range": "Fært á tímabilinu (skráð saga)",
   "filter-member-label": "Sía eftir meðlim",
   "filter-assignee-label": "Sía eftir ábyrgðaraðila",

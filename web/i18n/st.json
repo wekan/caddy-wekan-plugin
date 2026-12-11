@@ -1,4 +1,12 @@
 {
+  "filter-preset-choose": "Khetha lisefe tse bolokiloeng",
+  "filter-preset-name": "Lebitso la sefe",
+  "filter-preset-save": "Boloka lisefe tsa hona joale",
+  "filter-preset-replace-hint": "Ke tsa hao feela botong ena. Ho boloka ka lebitso le tšoanang ho nkela tse fetileng sebaka.",
+  "filter-preset-saved": "Lisefe li bolokiloe.",
+  "filter-preset-applied": "Lisefe tse bolokiloeng li sebelisitsoe.",
+  "filter-preset-deleted": "Lisefe tse bolokiloeng li hlakotsoe.",
+  "filter-preset-error": "Ha hoa khoneha ho boloka kapa ho sebelisa lisefe tsena. Hlahloba lebitso, polelo ea sefe le tumello ea hao ea ho kena botong.",
   "filter-movement-range": "E suthisitswe nakong ena (histori e tlalehilweng)",
   "filter-member-label": "Sefa ka setho",
   "filter-assignee-label": "Sefa ka ya abetsweng",

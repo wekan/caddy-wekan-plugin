@@ -1,4 +1,12 @@
 {
+  "filter-preset-choose": "Escolher filtros guardados",
+  "filter-preset-name": "Nome do filtro",
+  "filter-preset-save": "Guardar os filtros atuais",
+  "filter-preset-replace-hint": "São privados para si neste quadro. Guardar com o mesmo nome substitui os anteriores.",
+  "filter-preset-saved": "Filtros guardados.",
+  "filter-preset-applied": "Filtros guardados aplicados.",
+  "filter-preset-deleted": "Filtros guardados eliminados.",
+  "filter-preset-error": "Não foi possível guardar ou aplicar estes filtros. Verifique o nome, a expressão do filtro e o seu acesso ao quadro.",
   "filter-movement-range": "Movidos durante o período (histórico registado)",
   "filter-member-label": "Filtrar por membro",
   "filter-assignee-label": "Filtrar por responsável",

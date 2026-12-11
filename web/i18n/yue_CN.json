@@ -1,4 +1,12 @@
 {
+  "filter-preset-choose": "選擇已儲存嘅篩選",
+  "filter-preset-name": "篩選名稱",
+  "filter-preset-save": "儲存目前篩選",
+  "filter-preset-replace-hint": "只限你喺呢個看板使用。用同一個名稱儲存會取代原有設定。",
+  "filter-preset-saved": "篩選已儲存。",
+  "filter-preset-applied": "已套用儲存嘅篩選。",
+  "filter-preset-deleted": "已刪除儲存嘅篩選。",
+  "filter-preset-error": "無法儲存或套用呢啲篩選。請檢查名稱、篩選運算式同你嘅看板存取權限。",
   "filter-movement-range": "喺以下期間移動過（已記錄嘅歷史）",
   "filter-member-label": "按成員過濾",
   "filter-assignee-label": "按受讓人過濾",

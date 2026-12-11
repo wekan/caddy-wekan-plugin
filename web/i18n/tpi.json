@@ -1,4 +1,12 @@
 {
+  "filter-preset-choose": "Makim ol filta yu seivim",
+  "filter-preset-name": "Nem bilong filta",
+  "filter-preset-save": "Seivim ol filta bilong nau",
+  "filter-preset-replace-hint": "Long dispela bot, yu wanpela tasol inap lukim ol. Sapos yu seivim long wankain nem, nupela bai kisim ples bilong olpela.",
+  "filter-preset-saved": "Ol filta i seiv pinis.",
+  "filter-preset-applied": "Ol filta yu seivim i wok nau.",
+  "filter-preset-deleted": "Ol filta yu seivim i raus pinis.",
+  "filter-preset-error": "I no inap seivim o yusim ol dispela filta. Sekim nem, tok bilong filta na rait bilong yu long go insait long bot.",
   "filter-movement-range": "Ol i bin muv long dispela taim (histori ol i bin rekodim)",
   "filter-member-label": "Sivim long memba",
   "filter-assignee-label": "Sivim long manmeri i kisim wok",

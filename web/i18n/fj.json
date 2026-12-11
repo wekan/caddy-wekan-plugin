@@ -1,4 +1,12 @@
 {
+  "filter-preset-choose": "Digitaka na veivakasavasavataki sa maroroi",
+  "filter-preset-name": "Yaca ni veivakasavasavataki",
+  "filter-preset-save": "Maroroya na veivakasavasavataki ni gauna oqo",
+  "filter-preset-replace-hint": "E nomu duadua ga ena papa oqo. Na maroroi ena yaca vata ga e sosomitaka na kena e liu.",
+  "filter-preset-saved": "Sa maroroi na veivakasavasavataki.",
+  "filter-preset-applied": "Sa vakayagataki na veivakasavasavataki sa maroroi.",
+  "filter-preset-deleted": "Sa bokoci na veivakasavasavataki sa maroroi.",
+  "filter-preset-error": "E sega ni rawa ni maroroi se vakayagataki na veivakasavasavataki oqo. Dikeva na yaca, na ivakamacala ni veivakasavasavataki kei na nomu lewa ni curu ena papa.",
   "filter-movement-range": "Tosoyaki ena gauna oqo (itukutuku makawa sa volai)",
   "filter-member-label": "Vakatautaka ena lewe ni soqosoqo",
   "filter-assignee-label": "Vakatautaka ena tamata lesi",

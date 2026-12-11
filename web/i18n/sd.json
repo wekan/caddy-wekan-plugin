@@ -1,4 +1,12 @@
 {
+  "filter-preset-choose": "محفوظ ٿيل ڇاڻيون چونڊيو",
+  "filter-preset-name": "ڇاڻي جو نالو",
+  "filter-preset-save": "موجوده ڇاڻيون محفوظ ڪريو",
+  "filter-preset-replace-hint": "هن بورڊ تي رڳو توهان لاءِ نجي آهي. ساڳئي نالي سان محفوظ ڪرڻ اڳئين کي بدلائي ٿو.",
+  "filter-preset-saved": "ڇاڻيون محفوظ ٿي ويون.",
+  "filter-preset-applied": "محفوظ ٿيل ڇاڻيون لاڳو ٿي ويون.",
+  "filter-preset-deleted": "محفوظ ٿيل ڇاڻيون ڊهي ويون.",
+  "filter-preset-error": "اهي ڇاڻيون محفوظ يا لاڳو نه ٿي سگهيون. نالو، ڇاڻي جو اظهار ۽ بورڊ تائين پنهنجي رسائي چڪاس ڪريو.",
   "filter-movement-range": "هن عرصي دوران منتقل ٿيل (رڪارڊ ٿيل تاريخ)",
   "filter-member-label": "ميمبر موجب ڇاڻي ڏسو",
   "filter-assignee-label": "مقرر ٿيل ماڻهو موجب ڇاڻي ڏسو",

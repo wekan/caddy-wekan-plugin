@@ -1,4 +1,12 @@
 {
+  "filter-preset-choose": "Vælg gemte filtre",
+  "filter-preset-name": "Filternavn",
+  "filter-preset-save": "Gem nuværende filtre",
+  "filter-preset-replace-hint": "Private for dig på denne tavle. Hvis du gemmer med samme navn, erstattes de.",
+  "filter-preset-saved": "Filtrene er gemt.",
+  "filter-preset-applied": "De gemte filtre er anvendt.",
+  "filter-preset-deleted": "De gemte filtre er slettet.",
+  "filter-preset-error": "Kunne ikke gemme eller anvende disse filtre. Kontrollér navnet, filterudtrykket og din adgang til tavlen.",
   "filter-movement-range": "Flyttet i perioden (registreret historik)",
   "filter-member-label": "Filtrer på medlem",
   "filter-assignee-label": "Filtrer på tildelt til",

@@ -1,4 +1,12 @@
 {
+  "filter-preset-choose": "Aukeratu gordetako iragazkiak",
+  "filter-preset-name": "Iragazkiaren izena",
+  "filter-preset-save": "Gorde uneko iragazkiak",
+  "filter-preset-replace-hint": "Zuretzat pribatuak dira arbel honetan. Izen berarekin gordetzeak aurrekoa ordezten du.",
+  "filter-preset-saved": "Iragazkiak gordeta.",
+  "filter-preset-applied": "Gordetako iragazkiak aplikatuta.",
+  "filter-preset-deleted": "Gordetako iragazkiak ezabatuta.",
+  "filter-preset-error": "Ezin izan dira iragazki hauek gorde edo aplikatu. Egiaztatu izena, iragazkiaren adierazpena eta arbelera sartzeko baimena.",
   "filter-movement-range": "Tarte honetan mugituta (erregistratutako historia)",
   "filter-member-label": "Iragazi kidearen arabera",
   "filter-assignee-label": "Iragazi esleipenaren arabera",

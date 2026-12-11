@@ -1,4 +1,12 @@
 {
+  "filter-preset-choose": "Sarudza masefa akachengetwa",
+  "filter-preset-name": "Zita resefa",
+  "filter-preset-save": "Chengeta masefa azvino",
+  "filter-preset-replace-hint": "Anoonekwa newe chete pabhodhi iri. Kuchengeta nezita rimwe chete kunotsiva akare.",
+  "filter-preset-saved": "Masefa achengetwa.",
+  "filter-preset-applied": "Masefa akachengetwa ashandiswa.",
+  "filter-preset-deleted": "Masefa akachengetwa adzimwa.",
+  "filter-preset-error": "Hatina kukwanisa kuchengetedza kana kushandisa masefa aya. Tarisa zita, chirevo chesefa uye kodzero yako yekuwana bhodhi.",
   "filter-movement-range": "Zvakatamiswa panguva iyi (nhoroondo yakanyorwa)",
   "filter-member-label": "sefa na nhengo",
   "filter-assignee-label": "Sefa newapihwa basa",

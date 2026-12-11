@@ -1,4 +1,12 @@
 {
+  "filter-preset-choose": "Wëbierzë zapisóné filtrë",
+  "filter-preset-name": "Miono filtra",
+  "filter-preset-save": "Zapiszë terôczasné filtrë",
+  "filter-preset-replace-hint": "Priwatné dlô Ce na ti tôfli. Zapis pòd tim samim mionã zastãpùje pòprzédny.",
+  "filter-preset-saved": "Filtrë zapisóné.",
+  "filter-preset-applied": "Zapisóné filtrë ùżëté.",
+  "filter-preset-deleted": "Zapisóné filtrë rëmniãté.",
+  "filter-preset-error": "Nie dało sã zapisac abò ùżëc nëch filtrów. Sprôwdzë miono, wërażenié filtra i swój przistãp do tôflë.",
   "filter-movement-range": "Przeniesóné w czasie (zapisónô historiô)",
   "filter-member-label": "Filtruj wg brëkòwnika",
   "filter-assignee-label": "Filtrëjë wedle przëpisóny òsobë",

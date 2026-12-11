@@ -1,4 +1,12 @@
 {
+  "filter-preset-choose": "选保存好个筛选",
+  "filter-preset-name": "筛选个名字",
+  "filter-preset-save": "保存眼前个筛选",
+  "filter-preset-replace-hint": "勒搿个看板里只有侬自己好用。同样个名字再保存会替换原来个。",
+  "filter-preset-saved": "筛选保存好哉。",
+  "filter-preset-applied": "保存好个筛选用上哉。",
+  "filter-preset-deleted": "保存好个筛选删脱哉。",
+  "filter-preset-error": "搿些筛选保存或者应用勿了。检查名字、筛选表达式搭侬个看板访问权限。",
   "filter-movement-range": "勒搿段辰光里移动过（记下来个历史）",
   "filter-member-label": "按成员过滤",
   "filter-assignee-label": "按负责人筛选",

@@ -1,4 +1,12 @@
 {
+  "filter-preset-choose": "Londa obusengejja obuterekeddwa",
+  "filter-preset-name": "Erinnya ly'akasengejja",
+  "filter-preset-save": "Tereka obusengejja obuliwo kati",
+  "filter-preset-replace-hint": "Bubwo wekka ku lubaawo luno. Bw'otereka n'erinnya lye limu, obupya budda mu kifo ky'obwabaddewo.",
+  "filter-preset-saved": "Obusengejja buterekeddwa.",
+  "filter-preset-applied": "Obusengejja obuterekeddwa bukozeseddwa.",
+  "filter-preset-deleted": "Obusengejja obuterekeddwa busanguddwa.",
+  "filter-preset-error": "Tekisobose kutereka oba kukozesa busengejja buno. Kebera erinnya, ebigambo by'akasengejja n'olukusa lwo okuyingira ku lubaawo.",
   "filter-movement-range": "Zikyusiddwa ekifo mu kiseera kino (ebyafaayo ebiwandiikiddwa)",
   "filter-member-label": "Sengeka nga memba",
   "filter-assignee-label": "Sengeka nga assignee",

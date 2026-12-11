@@ -1,4 +1,12 @@
 {
+  "filter-preset-choose": "Hlawula swisefi leswi hlayisiweke",
+  "filter-preset-name": "Vito ra xisefi",
+  "filter-preset-save": "Hlayisa swisefi swa sweswi",
+  "filter-preset-replace-hint": "I swa wena ntsena eka bodo leyi. Ku hlayisa hi vito leri fanaka swi siva swa khale.",
+  "filter-preset-saved": "Swisefi swi hlayisiwile.",
+  "filter-preset-applied": "Swisefi leswi hlayisiweke swi tirhisiwile.",
+  "filter-preset-deleted": "Swisefi leswi hlayisiweke swi susiwile.",
+  "filter-preset-error": "Swisefi leswi a swi kotanga ku hlayisiwa kumbe ku tirhisiwa. Kambisisa vito, xivulwa xa xisefi ni mpfumelelo wa wena wo nghena eka bodo.",
   "filter-movement-range": "Swi rhurhisiwe hi nkarhi lowu (matimu lama rhekhodiweke)",
   "filter-member-label": "sefa hi xirho",
   "filter-assignee-label": "sefa hi mhaka",

@@ -1,4 +1,12 @@
 {
+  "filter-preset-choose": "የተቀመጡ ማጣሪያዎችን ምረጥ",
+  "filter-preset-name": "የማጣሪያ ስም",
+  "filter-preset-save": "የአሁኑን ማጣሪያዎች አስቀምጥ",
+  "filter-preset-replace-hint": "በዚህ ሰሌዳ ላይ ለእርስዎ ብቻ የግል ነው። በተመሳሳይ ስም ማስቀመጥ የቀድሞውን ይተካል።",
+  "filter-preset-saved": "ማጣሪያዎች ተቀምጠዋል።",
+  "filter-preset-applied": "የተቀመጡ ማጣሪያዎች ተተግብረዋል።",
+  "filter-preset-deleted": "የተቀመጡ ማጣሪያዎች ተሰርዘዋል።",
+  "filter-preset-error": "እነዚህን ማጣሪያዎች ማስቀመጥ ወይም መተግበር አልተቻለም። ስሙን፣ የማጣሪያ አገላለጹን እና የሰሌዳ መዳረሻ ፈቃድዎን ያረጋግጡ።",
   "filter-movement-range": "በዚህ ጊዜ ውስጥ የተንቀሳቀሱ (የተመዘገበ ታሪክ)",
   "filter-member-label": "በአባል አጣራ",
   "filter-assignee-label": "በተመዳቢ አጣራ",

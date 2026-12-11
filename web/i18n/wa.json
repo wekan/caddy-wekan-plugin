@@ -1,4 +1,12 @@
 {
+  "filter-preset-choose": "Tchoezixhoz des passetes schapêyes",
+  "filter-preset-name": "No del passete",
+  "filter-preset-save": "Schaper les passetes do moumint",
+  "filter-preset-replace-hint": "Privé po vos seulmint so ci tåvlea ci. Schaper avou l' minme no replaece li ci di dvant.",
+  "filter-preset-saved": "Les passetes sont schapêyes.",
+  "filter-preset-applied": "Les passetes schapêyes sont metowes en ouve.",
+  "filter-preset-deleted": "Les passetes schapêyes sont disfacêyes.",
+  "filter-preset-error": "Dji n' a savou schaper ou mete en ouve ces passetes ci. Verifyîz l' no, li formule del passete et vos droets d' accès å tåvlea.",
   "filter-movement-range": "Bodjîs sol termene (istwere edjîstrêye)",
   "filter-member-label": "Passer pa mimbe",
   "filter-assignee-label": "Passer pa responsåve",

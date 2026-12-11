@@ -1,4 +1,12 @@
 {
+  "filter-preset-choose": "Opgeslagen filters kiezen",
+  "filter-preset-name": "Filternaam",
+  "filter-preset-save": "Huidige filters opslaan",
+  "filter-preset-replace-hint": "Alleen voor jou op dit bord. Opslaan onder dezelfde naam vervangt ze.",
+  "filter-preset-saved": "Filters opgeslagen.",
+  "filter-preset-applied": "Opgeslagen filters toegepast.",
+  "filter-preset-deleted": "Opgeslagen filters verwijderd.",
+  "filter-preset-error": "Deze filters konden niet worden opgeslagen of toegepast. Controleer de naam, de filterexpressie en je toegang tot het bord.",
   "filter-movement-range": "Verplaatst in de periode (vastgelegde geschiedenis)",
   "filter-member-label": "Filter op lid",
   "filter-assignee-label": "Filter op toegewezen persoon",

@@ -1,4 +1,12 @@
 {
+  "filter-preset-choose": "Tlhopha disefo tse di bolokilweng",
+  "filter-preset-name": "Leina la sefo",
+  "filter-preset-save": "Boloka disefo tsa jaanong",
+  "filter-preset-replace-hint": "Ke tsa gago fela mo botong eno. Go boloka ka leina le le tshwanang go emisetsa tsa pele.",
+  "filter-preset-saved": "Disefo di bolokilwe.",
+  "filter-preset-applied": "Disefo tse di bolokilweng di dirisitswe.",
+  "filter-preset-deleted": "Disefo tse di bolokilweng di phimotswe.",
+  "filter-preset-error": "Ga go a kgonega go boloka kgotsa go dirisa disefo tseno. Tlhola leina, polelwana ya sefo le tetla ya gago ya go tsena mo botong.",
   "filter-movement-range": "E fudusitswe mo nakong eno (hisitori e e rekotilweng)",
   "filter-member-label": "Sefa ka leloko",
   "filter-assignee-label": "Sefa ka moabelwa",

@@ -1,4 +1,12 @@
 {
+  "filter-preset-choose": "Scegghi filtri sarvati",
+  "filter-preset-name": "Nomu di lu filtru",
+  "filter-preset-save": "Sarva li filtri attuali",
+  "filter-preset-replace-hint": "Privati pi tia nta sta tavula. Sarvari cu lu stissu nomu lu sustituisci.",
+  "filter-preset-saved": "Filtri sarvati.",
+  "filter-preset-applied": "Filtri sarvati applicati.",
+  "filter-preset-deleted": "Filtri sarvati cancillati.",
+  "filter-preset-error": "Nun si pottiru sarvari o applicari sti filtri. Virifica lu nomu, l'esprissioni di lu filtru e lu tò accessu a la tavula.",
   "filter-movement-range": "Spustati duranti (storia riggistrata)",
   "filter-member-label": "Filtra secondo lu membro",
   "filter-assignee-label": "Filtra pi assignatu",

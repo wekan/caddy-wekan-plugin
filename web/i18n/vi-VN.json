@@ -1,4 +1,12 @@
 {
+  "filter-preset-choose": "Chọn bộ lọc đã lưu",
+  "filter-preset-name": "Tên bộ lọc",
+  "filter-preset-save": "Lưu bộ lọc hiện tại",
+  "filter-preset-replace-hint": "Chỉ riêng bạn thấy trên bảng này. Lưu cùng tên sẽ thay thế bộ lọc cũ.",
+  "filter-preset-saved": "Đã lưu bộ lọc.",
+  "filter-preset-applied": "Đã áp dụng bộ lọc đã lưu.",
+  "filter-preset-deleted": "Đã xóa bộ lọc đã lưu.",
+  "filter-preset-error": "Không thể lưu hoặc áp dụng các bộ lọc này. Kiểm tra tên, biểu thức lọc và quyền truy cập bảng của bạn.",
   "filter-movement-range": "Đã di chuyển trong khoảng (theo lịch sử đã ghi)",
   "filter-member-label": "Lọc theo thành viên",
   "filter-assignee-label": "Lọc theo người được giao",

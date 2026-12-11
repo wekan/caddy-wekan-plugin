@@ -1,4 +1,12 @@
 {
+  "filter-preset-choose": "خوندي شوي چاڼونه وټاکئ",
+  "filter-preset-name": "د چاڼ نوم",
+  "filter-preset-save": "اوسني چاڼونه خوندي کړئ",
+  "filter-preset-replace-hint": "په دې تخته کې يوازې ستاسو لپاره شخصي دي. په هماغه نوم خوندي کول یې ځای نيسي.",
+  "filter-preset-saved": "چاڼونه خوندي شول.",
+  "filter-preset-applied": "خوندي شوي چاڼونه پلي شول.",
+  "filter-preset-deleted": "خوندي شوي چاڼونه ړنګ شول.",
+  "filter-preset-error": "دا چاڼونه خوندي يا پلي نه شول. نوم، د چاڼ څرګندونه او تختې ته خپل لاسرسی وګورئ.",
   "filter-movement-range": "په دې موده کې لېږدول شوي (ثبت شوی تاريخ)",
   "filter-member-label": "د غړي له مخې چاڼ کړئ",
   "filter-assignee-label": "د ټاکل شوي کس له مخې چاڼ کړئ",

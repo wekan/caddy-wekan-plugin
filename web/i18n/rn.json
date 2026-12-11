@@ -1,4 +1,12 @@
 {
+  "filter-preset-choose": "Hitamwo muyungurura zabitswe",
+  "filter-preset-name": "Izina rya muyungurura",
+  "filter-preset-save": "Bika muyungurura zikoreshwa ubu",
+  "filter-preset-replace-hint": "Ni izawe wenyene kuri iki capa. Kubika ukoresheje izina rimwe bisubirira izari zisanzwe.",
+  "filter-preset-saved": "Muyungurura zabitswe.",
+  "filter-preset-applied": "Muyungurura zabitswe zakoreshejwe.",
+  "filter-preset-deleted": "Muyungurura zabitswe zahanaguwe.",
+  "filter-preset-error": "Ntivyashobotse kubika canke gukoresha izi muyungurura. Raba izina, imvugo ya muyungurura n'uburenganzira bwawe bwo gushika ku capa.",
   "filter-movement-range": "Vyimuwe muri iki gihe (kahise kabitswe)",
   "filter-member-label": "Muyungurura ukoresheje umunywanyi",
   "filter-assignee-label": "Muyungurura ukoresheje uwashinzwe",

@@ -1,4 +1,12 @@
 {
+  "filter-preset-choose": "Izvēlēties saglabātos filtrus",
+  "filter-preset-name": "Filtra nosaukums",
+  "filter-preset-save": "Saglabāt pašreizējos filtrus",
+  "filter-preset-replace-hint": "Šajā dēlī pieejami tikai jums. Saglabājot ar to pašu nosaukumu, iepriekšējie filtri tiek aizstāti.",
+  "filter-preset-saved": "Filtri saglabāti.",
+  "filter-preset-applied": "Saglabātie filtri lietoti.",
+  "filter-preset-deleted": "Saglabātie filtri dzēsti.",
+  "filter-preset-error": "Neizdevās saglabāt vai lietot šos filtrus. Pārbaudiet nosaukumu, filtra izteiksmi un savu piekļuvi dēlim.",
   "filter-movement-range": "Pārvietots laikposmā (reģistrētā vēsture)",
   "filter-member-label": "Filtrēt pēc dalībniekiem",
   "filter-assignee-label": "Filtrēt pēc īpašnieka",

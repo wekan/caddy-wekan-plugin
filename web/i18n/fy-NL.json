@@ -1,4 +1,12 @@
 {
+  "filter-preset-choose": "Kies opsleine filters",
+  "filter-preset-name": "Filternamme",
+  "filter-preset-save": "Sla de hjoeddeistige filters op",
+  "filter-preset-replace-hint": "Allinnich foar dy op dit boerd. Opslaan mei deselde namme ferfangt it âlde filter.",
+  "filter-preset-saved": "Filters opslein.",
+  "filter-preset-applied": "Opsleine filters tapast.",
+  "filter-preset-deleted": "Opsleine filters fuortsmiten.",
+  "filter-preset-error": "Dizze filters koene net opslein of tapast wurde. Kontrolearje de namme, de filterútdrukking en dyn tagong ta it boerd.",
   "filter-movement-range": "Ferpleatst yn (fêstleine skiednis)",
   "filter-member-label": "Filterje op lid",
   "filter-assignee-label": "Filterje op oannimmer",

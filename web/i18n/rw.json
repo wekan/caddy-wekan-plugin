@@ -1,4 +1,12 @@
 {
+  "filter-preset-choose": "Hitamo muyunguruzi zabitswe",
+  "filter-preset-name": "Izina rya muyunguruzi",
+  "filter-preset-save": "Bika muyunguruzi zikoreshwa ubu",
+  "filter-preset-replace-hint": "Ni izawe wenyine kuri iki kibaho. Kubika ukoresheje izina rimwe bisimbura izari zisanzwe.",
+  "filter-preset-saved": "Muyunguruzi zabitswe.",
+  "filter-preset-applied": "Muyunguruzi zabitswe zakoreshejwe.",
+  "filter-preset-deleted": "Muyunguruzi zabitswe zasibwe.",
+  "filter-preset-error": "Ntibyashobotse kubika cyangwa gukoresha izi muyunguruzi. Reba izina, imvugo ya muyunguruzi n'uburenganzira bwawe bwo kugera ku kibaho.",
   "filter-movement-range": "Byimuwe muri iki gihe (amateka yabitswe)",
   "filter-member-label": "Shungura ukurikije umunyamuryango",
   "filter-assignee-label": "Shungura ukurikije uwashinzwe",

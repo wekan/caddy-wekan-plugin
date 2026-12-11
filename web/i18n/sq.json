@@ -1,4 +1,12 @@
 {
+  "filter-preset-choose": "Zgjidh filtra të ruajtur",
+  "filter-preset-name": "Emri i filtrit",
+  "filter-preset-save": "Ruaj filtrat aktualë",
+  "filter-preset-replace-hint": "Privatë për ty në këtë tabelë. Ruajtja me të njëjtin emër i zëvendëson.",
+  "filter-preset-saved": "Filtrat u ruajtën.",
+  "filter-preset-applied": "Filtrat e ruajtur u zbatuan.",
+  "filter-preset-deleted": "Filtrat e ruajtur u fshinë.",
+  "filter-preset-error": "Këta filtra nuk mund të ruheshin ose zbatoheshin. Kontrollo emrin, shprehjen e filtrit dhe qasjen tënde në tabelë.",
   "filter-movement-range": "Zhvendosur gjatë (historikut të regjistruar)",
   "filter-member-label": "Filtro sipas anëtarit",
   "filter-assignee-label": "Filtro sipas të caktuarit",

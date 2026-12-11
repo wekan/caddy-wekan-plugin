@@ -1,4 +1,12 @@
 {
+  "filter-preset-choose": "Pilih penapis tersimpan",
+  "filter-preset-name": "Nama penapis",
+  "filter-preset-save": "Simpan penapis semasa",
+  "filter-preset-replace-hint": "Peribadi untuk anda pada papan ini. Menyimpan dengan nama yang sama akan menggantikannya.",
+  "filter-preset-saved": "Penapis disimpan.",
+  "filter-preset-applied": "Penapis tersimpan digunakan.",
+  "filter-preset-deleted": "Penapis tersimpan dipadamkan.",
+  "filter-preset-error": "Penapis ini tidak dapat disimpan atau digunakan. Semak nama, ungkapan penapis dan akses anda kepada papan.",
   "filter-movement-range": "Dipindahkan dalam tempoh (sejarah yang direkodkan)",
   "filter-member-label": "Tapis mengikut ahli",
   "filter-assignee-label": "Tapis mengikut penerima tugasan",

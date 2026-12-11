@@ -1,4 +1,12 @@
 {
+  "filter-preset-choose": "Kōwhiria ngā tātari kua tiakina",
+  "filter-preset-name": "Ingoa tātari",
+  "filter-preset-save": "Tiakina ngā tātari o nāianei",
+  "filter-preset-replace-hint": "Māu anake ēnei i tēnei papa. Ki te tiaki ki taua ingoa anō, ka whakakapia te mea o mua.",
+  "filter-preset-saved": "Kua tiakina ngā tātari.",
+  "filter-preset-applied": "Kua whakamahia ngā tātari kua tiakina.",
+  "filter-preset-deleted": "Kua mukua ngā tātari kua tiakina.",
+  "filter-preset-error": "Kāore i taea te tiaki, te whakamahi rānei i ēnei tātari. Tirohia te ingoa, te kīanga tātari me tō whakaaetanga uru ki te papa.",
   "filter-movement-range": "I nekehia i tēnei wā (hītori kua tuhia)",
   "filter-member-label": "Tātari mā te mema",
   "filter-assignee-label": "Tātari mā te kaiwhiwhi",

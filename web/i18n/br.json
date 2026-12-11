@@ -1,4 +1,12 @@
 {
+  "filter-preset-choose": "Dibab siloù enrollet",
+  "filter-preset-name": "Anv ar sil",
+  "filter-preset-save": "Enrollañ ar siloù bremañ",
+  "filter-preset-replace-hint": "Prevez evidoc'h war an daolenn-mañ. Enrollañ gant an hevelep anv a erlec'h anezhañ.",
+  "filter-preset-saved": "Siloù enrollet.",
+  "filter-preset-applied": "Siloù enrollet arloet.",
+  "filter-preset-deleted": "Siloù enrollet diverket.",
+  "filter-preset-error": "N'eus ket bet gallet enrollañ pe arloañ ar siloù-mañ. Gwiriit an anv, jedad ar sil hag ho gwirioù war an daolenn.",
   "filter-movement-range": "Dilec'hiet e-pad (istor enrollet)",
   "filter-member-label": "Silañ dre ezel",
   "filter-assignee-label": "Silañ dre zen karget",

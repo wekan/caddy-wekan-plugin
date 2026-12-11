@@ -1,4 +1,12 @@
 {
+  "filter-preset-choose": "Sielç filtris salvâts",
+  "filter-preset-name": "Non dal filtri",
+  "filter-preset-save": "Salve i filtris atuâi",
+  "filter-preset-replace-hint": "Privât par te su cheste taule. Salvâ cul stes non al sostituìs il filtri precedent.",
+  "filter-preset-saved": "Filtris salvâts.",
+  "filter-preset-applied": "Filtris salvâts aplicâts.",
+  "filter-preset-deleted": "Filtris salvâts eliminâts.",
+  "filter-preset-error": "Impussibil salvâ o aplicâ chescj filtris. Controle il non, la espression dal filtri e il to acès ae taule.",
   "filter-movement-range": "Spostade dilunc di (cronologjie regjistrade)",
   "filter-member-label": "Filtra secondo il membris",
   "filter-assignee-label": "Filtre par assegnât",

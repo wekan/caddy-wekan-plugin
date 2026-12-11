@@ -1,4 +1,12 @@
 {
+  "filter-preset-choose": "Roghnaigh scagairí sábháilte",
+  "filter-preset-name": "Ainm an scagaire",
+  "filter-preset-save": "Sábháil na scagairí reatha",
+  "filter-preset-replace-hint": "Príobháideach duitse ar an gclár seo. Má shábhálann tú leis an ainm céanna, cuirtear ina ionad é.",
+  "filter-preset-saved": "Scagairí sábháilte.",
+  "filter-preset-applied": "Scagairí sábháilte curtha i bhfeidhm.",
+  "filter-preset-deleted": "Scagairí sábháilte scriosta.",
+  "filter-preset-error": "Níorbh fhéidir na scagairí seo a shábháil ná a chur i bhfeidhm. Seiceáil an t-ainm, slonn an scagaire agus do rochtain ar an gclár.",
   "filter-movement-range": "Bogtha le linn (stair thaifeadta)",
   "filter-member-label": "Scag de réir baill",
   "filter-assignee-label": "Scag de réir sannaitheora",

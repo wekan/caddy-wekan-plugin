@@ -1,4 +1,12 @@
 {
+  "filter-preset-choose": "Nangani zwisefo zwo vhulungwaho",
+  "filter-preset-name": "Dzina ḽa tshisefo",
+  "filter-preset-save": "Vhulungani zwisefo zwa zwino",
+  "filter-preset-replace-hint": "Ndi zwavho fhedzi kha bodo iyi. U vhulunga nga dzina ḽi fanaho hu dzhiela zwa kale vhudzulo.",
+  "filter-preset-saved": "Zwisefo zwo vhulungwa.",
+  "filter-preset-applied": "Zwisefo zwo vhulungwaho zwo shumiswa.",
+  "filter-preset-deleted": "Zwisefo zwo vhulungwaho zwo bviswa.",
+  "filter-preset-error": "Zwisefo izwi a zwo ngo kona u vhulungwa kana u shumiswa. Ṱolani dzina, mubulo wa tshisefo na thendelo yavho ya u dzhena kha bodo.",
   "filter-movement-range": "Yo sudzuluswa nga tshifhinga (ḓivhazwakale yo ṅwaliwaho)",
   "filter-member-label": "Ṱalula nga muraḓo",
   "filter-assignee-label": "Ṱalula nga o avhelwaho",

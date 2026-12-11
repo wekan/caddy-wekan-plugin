@@ -1,4 +1,12 @@
 {
+  "filter-preset-choose": "เลือกตัวกรองที่บันทึกไว้",
+  "filter-preset-name": "ชื่อตัวกรอง",
+  "filter-preset-save": "บันทึกตัวกรองปัจจุบัน",
+  "filter-preset-replace-hint": "เป็นส่วนตัวสำหรับคุณบนบอร์ดนี้ การบันทึกด้วยชื่อเดิมจะแทนที่ของเดิม",
+  "filter-preset-saved": "บันทึกตัวกรองแล้ว",
+  "filter-preset-applied": "ใช้ตัวกรองที่บันทึกไว้แล้ว",
+  "filter-preset-deleted": "ลบตัวกรองที่บันทึกไว้แล้ว",
+  "filter-preset-error": "ไม่สามารถบันทึกหรือใช้ตัวกรองเหล่านี้ได้ ตรวจสอบชื่อ นิพจน์ตัวกรอง และสิทธิ์เข้าถึงบอร์ดของคุณ",
   "filter-movement-range": "ย้ายในช่วง (ประวัติที่บันทึกไว้)",
   "filter-member-label": "กรองตามสมาชิก",
   "filter-assignee-label": "กรองตามผู้รับผิดชอบ",

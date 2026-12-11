@@ -1,4 +1,12 @@
 {
+  "filter-preset-choose": "Saqlangan filtrlarni tanlash",
+  "filter-preset-name": "Filtr nomi",
+  "filter-preset-save": "Joriy filtrlarni saqlash",
+  "filter-preset-replace-hint": "Bu taxtada faqat sizga tegishli. Xuddi shu nom bilan saqlash avvalgisini almashtiradi.",
+  "filter-preset-saved": "Filtrlar saqlandi.",
+  "filter-preset-applied": "Saqlangan filtrlar qoʻllandi.",
+  "filter-preset-deleted": "Saqlangan filtrlar oʻchirildi.",
+  "filter-preset-error": "Bu filtrlarni saqlab yoki qoʻllab boʻlmadi. Nom, filtr ifodasi va taxtaga kirish huquqingizni tekshiring.",
   "filter-movement-range": "Shu davrda koʻchirilgan (qayd etilgan tarix)",
   "filter-member-label": "A'zo bo'yicha filtrlash",
   "filter-assignee-label": "Belgilangan shaxs bo'yicha filtrlash",

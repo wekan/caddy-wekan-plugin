@@ -1,4 +1,12 @@
 {
+  "filter-preset-choose": "Wolomalan maralenw sugandi",
+  "filter-preset-name": "Wolomalan tɔgɔ",
+  "filter-preset-save": "Sisan wolomalanw mara",
+  "filter-preset-replace-hint": "I kelen ta don nin walan kan. Ni i y'a mara tɔgɔ kelen na, kura bɛ kɔrɔ nɔ bɔ.",
+  "filter-preset-saved": "Wolomalanw marala.",
+  "filter-preset-applied": "Wolomalan maralenw baarala.",
+  "filter-preset-deleted": "Wolomalan maralenw josira.",
+  "filter-preset-error": "Nin wolomalanw mara walima u baara ma se ka kɛ. Tɔgɔ, wolomalan kuma ni i ka donyamaruya walan kan sɛgɛsɛgɛ.",
   "filter-movement-range": "A yɔrɔ yɛlɛmana tuma nin na (tariku sɛbɛnnen)",
   "filter-member-label": "Sɛgɛsɛgɛ mɔgɔ fɛ",
   "filter-assignee-label": "Sɛgɛsɛgɛ baarakɛla fɛ",

@@ -1,4 +1,12 @@
 {
+  "filter-preset-choose": "Zaɓi matatan da aka ajiye",
+  "filter-preset-name": "Sunan mataci",
+  "filter-preset-save": "Ajiye matatan yanzu",
+  "filter-preset-replace-hint": "Naka ne kawai a wannan allon. Ajiye da suna ɗaya zai maye gurbin na baya.",
+  "filter-preset-saved": "An ajiye matata.",
+  "filter-preset-applied": "An yi amfani da matatan da aka ajiye.",
+  "filter-preset-deleted": "An goge matatan da aka ajiye.",
+  "filter-preset-error": "An kasa ajiye ko amfani da waɗannan matatan. Duba suna, furucin tacewa da izinin shiga allonka.",
   "filter-movement-range": "An matsar a lokacin (tarihin da aka rubuta)",
   "filter-member-label": "Tace ta memba",
   "filter-assignee-label": "Tace ta wanda aka ba",

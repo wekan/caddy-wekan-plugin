@@ -1,4 +1,12 @@
 {
+  "filter-preset-choose": "Xicpehpena tlaixpehpenaliztli tlen mopiya",
+  "filter-preset-name": "Tlaixpehpenaliztli itoca",
+  "filter-preset-save": "Xicpiya axcan tlaixpehpenaliztli",
+  "filter-preset-replace-hint": "Zan motech pohui ipan inin huapalli. Intla ticpiya ica zan no itoca, yancuic quipatla achto tlen catca.",
+  "filter-preset-saved": "Tlaixpehpenaliztli omopix.",
+  "filter-preset-applied": "Tlaixpehpenaliztli tlen mopiya omotequihuih.",
+  "filter-preset-deleted": "Tlaixpehpenaliztli tlen mopiya omopolo.",
+  "filter-preset-error": "Amo ohuelic mopiyaz anozo motequihuiz inin tlaixpehpenaliztli. Xiquitta itoca, tlaixpehpenaliztli itlahtol ihuan motecahuiliz huapalli ic ticcalaquiz.",
   "filter-movement-range": "Mopatlac itlaltzin ipan (tlahtolpohualiztli tlahcuilolli)",
   "filter-member-label": "Xicchipahua ica tlacatl",
   "filter-assignee-label": "Xicchipahua ica tlanahuatilli",

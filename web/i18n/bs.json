@@ -1,4 +1,12 @@
 {
+  "filter-preset-choose": "Odaberite sačuvane filtere",
+  "filter-preset-name": "Naziv filtera",
+  "filter-preset-save": "Sačuvaj trenutne filtere",
+  "filter-preset-replace-hint": "Na ovoj tabli vidljivi su samo vama. Čuvanje pod istim nazivom ih zamjenjuje.",
+  "filter-preset-saved": "Filteri su sačuvani.",
+  "filter-preset-applied": "Sačuvani filteri su primijenjeni.",
+  "filter-preset-deleted": "Sačuvani filteri su izbrisani.",
+  "filter-preset-error": "Nije moguće sačuvati ili primijeniti ove filtere. Provjerite naziv, izraz filtera i svoj pristup tabli.",
   "filter-movement-range": "Premješteno tokom (zabilježena historija)",
   "filter-member-label": "Filtriraj po članu",
   "filter-assignee-label": "Filtriraj po zaduženom",

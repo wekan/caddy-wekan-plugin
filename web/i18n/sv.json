@@ -1,4 +1,12 @@
 {
+  "filter-preset-choose": "Välj sparade filter",
+  "filter-preset-name": "Filternamn",
+  "filter-preset-save": "Spara nuvarande filter",
+  "filter-preset-replace-hint": "Privata för dig på denna tavla. Om du sparar med samma namn ersätts de.",
+  "filter-preset-saved": "Filter sparade.",
+  "filter-preset-applied": "Sparade filter tillämpade.",
+  "filter-preset-deleted": "Sparade filter borttagna.",
+  "filter-preset-error": "Det gick inte att spara eller tillämpa dessa filter. Kontrollera namnet, filteruttrycket och din åtkomst till tavlan.",
   "filter-movement-range": "Flyttat under (registrerad historik)",
   "filter-member-label": "Filtrera på medlem",
   "filter-assignee-label": "Filtrera på tilldelad till",

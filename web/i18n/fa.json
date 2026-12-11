@@ -1,4 +1,12 @@
 {
+  "filter-preset-choose": "انتخاب فیلترهای ذخیره‌شده",
+  "filter-preset-name": "نام فیلتر",
+  "filter-preset-save": "ذخیرهٔ فیلترهای فعلی",
+  "filter-preset-replace-hint": "در این تابلو فقط برای شماست. ذخیره با همان نام، مورد قبلی را جایگزین می‌کند.",
+  "filter-preset-saved": "فیلترها ذخیره شدند.",
+  "filter-preset-applied": "فیلترهای ذخیره‌شده اعمال شدند.",
+  "filter-preset-deleted": "فیلترهای ذخیره‌شده حذف شدند.",
+  "filter-preset-error": "ذخیره یا اعمال این فیلترها ممکن نشد. نام، عبارت فیلتر و دسترسی خود به تابلو را بررسی کنید.",
   "filter-movement-range": "جابه‌جاشده در بازهٔ زمانی (تاریخچهٔ ثبت‌شده)",
   "filter-member-label": "فیلتر کردن با عضو",
   "filter-assignee-label": "فیلتر کردن با مسئول",

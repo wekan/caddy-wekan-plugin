@@ -1,4 +1,12 @@
 {
+  "filter-preset-choose": "ዝተቐመጡ መጻረዪታት ምረጽ",
+  "filter-preset-name": "ስም መጻረዪ",
+  "filter-preset-save": "ናይ ሕጂ መጻረዪታት ኣቐምጥ",
+  "filter-preset-replace-hint": "ኣብዚ ሰሌዳ ንዓኻ ጥራይ ዝረኣዩ እዮም። ብተመሳሳሊ ስም ምቕማጥ ነቲ ናይ ቅድሚ ሕጂ ይትክኦ።",
+  "filter-preset-saved": "መጻረዪታት ተቐሚጦም።",
+  "filter-preset-applied": "ዝተቐመጡ መጻረዪታት ተተግቢሮም።",
+  "filter-preset-deleted": "ዝተቐመጡ መጻረዪታት ተደምሲሶም።",
+  "filter-preset-error": "ነዞም መጻረዪታት ምቕማጥ ወይ ምትግባር ኣይተኻእለን። ስም፣ መግለጺ መጻረዪን ፍቓድካ ናብ ሰሌዳ ንምእታውን መርምር።",
   "filter-movement-range": "ኣብዚ እዋን ዝተንቀሳቐሱ (ዝተመዝገበ ታሪኽ)",
   "filter-member-label": "ብኣባል ኣጻሪ",
   "filter-assignee-label": "ብተመዳቢ ኣጻሪ",

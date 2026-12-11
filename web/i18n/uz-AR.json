@@ -1,4 +1,12 @@
 {
+  "filter-preset-choose": "سقلنگن فیلترلرنی تنلش",
+  "filter-preset-name": "فیلتر نامی",
+  "filter-preset-save": "جاری فیلترلرنی سقلش",
+  "filter-preset-replace-hint": "بو تخته‌ده فقط سیزگه تیگیشلی. خوددی شو نام بیلن سقلش اولگیسینی المشتیره‌دی.",
+  "filter-preset-saved": "فیلترلر سقلندی.",
+  "filter-preset-applied": "سقلنگن فیلترلر قۉللندی.",
+  "filter-preset-deleted": "سقلنگن فیلترلر اۉچیریلدی.",
+  "filter-preset-error": "بو فیلترلرنی سقلب یا قۉللب بۉلمدی. نام، فیلتر افاده‌سی و تخته‌گه کیریش حقوقینگیزنی تیکشیرینگ.",
   "filter-movement-range": "شو دورده کۉچیریلگن (قید ایتیلگن تاریخ)",
   "filter-member-label": "اعضا بۉییچه فیلترلش",
   "filter-assignee-label": "بیلگیلنگن شخص بۉییچه فیلترلش",

@@ -1,4 +1,12 @@
 {
+  "filter-preset-choose": "Pumili ng mga naka-save na salaan",
+  "filter-preset-name": "Pangalan ng salaan",
+  "filter-preset-save": "I-save ang kasalukuyang mga salaan",
+  "filter-preset-replace-hint": "Pribado para sa iyo sa pisarang ito. Mapapalitan ito kapag nag-save gamit ang parehong pangalan.",
+  "filter-preset-saved": "Na-save ang mga salaan.",
+  "filter-preset-applied": "Nailapat ang mga naka-save na salaan.",
+  "filter-preset-deleted": "Nabura ang mga naka-save na salaan.",
+  "filter-preset-error": "Hindi ma-save o mailapat ang mga salaang ito. Suriin ang pangalan, ekspresyon ng salaan at ang iyong access sa pisara.",
   "filter-movement-range": "Inilipat noong (naitalang kasaysayan)",
   "filter-member-label": "Salain ni miyembro",
   "filter-assignee-label": "Salain ni itinalaga",

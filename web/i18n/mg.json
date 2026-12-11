@@ -1,4 +1,12 @@
 {
+  "filter-preset-choose": "Misafidiana sivana voatahiry",
+  "filter-preset-name": "Anaran'ny sivana",
+  "filter-preset-save": "Tehirizo ny sivana ankehitriny",
+  "filter-preset-replace-hint": "Ho anao irery amin'ity solaitra ity. Ny fitahirizana amin'ny anarana mitovy dia manolo azy.",
+  "filter-preset-saved": "Voatahiry ny sivana.",
+  "filter-preset-applied": "Nampiharina ny sivana voatahiry.",
+  "filter-preset-deleted": "Voafafa ny sivana voatahiry.",
+  "filter-preset-error": "Tsy afaka nitahiry na nampihatra ireo sivana ireo. Hamarino ny anarana, ny fanehoana sivana ary ny fahazoanao miditra amin'ny solaitra.",
   "filter-movement-range": "Nafindra nandritra ny (tantara voarakitra)",
   "filter-member-label": "Sivanina araka ny mpikambana",
   "filter-assignee-label": "Sivanina araka ny voatendry",

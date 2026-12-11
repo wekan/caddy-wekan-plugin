@@ -1,4 +1,12 @@
 {
+  "filter-preset-choose": "Skohe filtronan wardá",
+  "filter-preset-name": "Nòmber di filtro",
+  "filter-preset-save": "Warda e filtronan aktual",
+  "filter-preset-replace-hint": "Privá pa bo so riba e tabla aki. Wardando ku e mes nòmber ta remplasá esun anterior.",
+  "filter-preset-saved": "Filtronan wardá.",
+  "filter-preset-applied": "Filtronan wardá a wordu apliká.",
+  "filter-preset-deleted": "Filtronan wardá a wordu eliminá.",
+  "filter-preset-error": "No por a warda òf apliká e filtronan aki. Kontrolá e nòmber, e ekspreshon di filtro i bo akseso na e tabla.",
   "filter-movement-range": "Moví durante (historia registrá)",
   "filter-member-label": "Filtrar pa miembro",
   "filter-assignee-label": "Filtrar pa asignado",

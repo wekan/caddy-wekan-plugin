@@ -1,4 +1,12 @@
 {
+  "filter-preset-choose": "Eiporavo mba'embogua oñeñongatúva",
+  "filter-preset-name": "Mba'embogua réra",
+  "filter-preset-save": "Eñongatu ko'ág̃agua mba'embogua",
+  "filter-preset-replace-hint": "Nemba'énte ko tembiapo rendápe. Reñongatúramo peteĩchagua térape, ipyahu omyengovia ymaguare.",
+  "filter-preset-saved": "Mba'embogua oñeñongatúma.",
+  "filter-preset-applied": "Mba'embogua oñeñongatúva ojeporúma.",
+  "filter-preset-deleted": "Mba'embogua oñeñongatúva oñemboguéma.",
+  "filter-preset-error": "Ndaikatúi oñeñongatu térã ojeporu ko'ã mba'embogua. Ehecha téra, mba'embogua ñe'ẽjoaju ha nde jeike ñemoneĩ tembiapo rendápe.",
   "filter-movement-range": "Oñemomýi ko aravópe (tembiasakue oñongatupyre)",
   "filter-member-label": "Embogua rehegua rupive",
   "filter-assignee-label": "Embogua oñeme'ẽva rupive",

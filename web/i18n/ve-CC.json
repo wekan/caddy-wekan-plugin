@@ -1,4 +1,12 @@
 {
+  "filter-preset-choose": "Sieli i filtri salvai",
+  "filter-preset-name": "Nome del filtro",
+  "filter-preset-save": "Salva i filtri de desso",
+  "filter-preset-replace-hint": "Privà par ti solo su sta bacheca. Salvar col steso nome sostituise quel de prima.",
+  "filter-preset-saved": "Filtri salvai.",
+  "filter-preset-applied": "I filtri salvai i xe stai aplicai.",
+  "filter-preset-deleted": "I filtri salvai i xe stai scancelai.",
+  "filter-preset-error": "No se ga podesto salvar o aplicar sti filtri. Controła el nome, l'espresion del filtro e el to permesso de entrar ne la bacheca.",
   "filter-movement-range": "Spostà durante (storia registrà)",
   "filter-member-label": "Filtra par membro",
   "filter-assignee-label": "Filtra par asegnatario",

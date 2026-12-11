@@ -1,4 +1,12 @@
 {
+  "filter-preset-choose": "Saxlanılmış filtrləri seçin",
+  "filter-preset-name": "Filtrin adı",
+  "filter-preset-save": "Cari filtrləri saxla",
+  "filter-preset-replace-hint": "Bu lövhədə yalnız sizə məxsusdur. Eyni adla saxlamaq əvvəlkini əvəz edir.",
+  "filter-preset-saved": "Filtrlər saxlanıldı.",
+  "filter-preset-applied": "Saxlanılmış filtrlər tətbiq edildi.",
+  "filter-preset-deleted": "Saxlanılmış filtrlər silindi.",
+  "filter-preset-error": "Bu filtrləri saxlamaq və ya tətbiq etmək mümkün olmadı. Adı, filtr ifadəsini və lövhəyə giriş hüququnuzu yoxlayın.",
   "filter-movement-range": "Köçürülmə dövrü (qeydə alınmış tarixçə)",
   "filter-member-label": "Üzvə görə süzün",
   "filter-assignee-label": "Təyin edilmiş şəxsə görə süzün",

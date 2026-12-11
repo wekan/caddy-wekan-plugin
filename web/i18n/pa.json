@@ -1,4 +1,12 @@
 {
+  "filter-preset-choose": "ਸੰਭਾਲੇ ਹੋਏ ਫਿਲਟਰ ਚੁਣੋ",
+  "filter-preset-name": "ਫਿਲਟਰ ਦਾ ਨਾਮ",
+  "filter-preset-save": "ਮੌਜੂਦਾ ਫਿਲਟਰ ਸੰਭਾਲੋ",
+  "filter-preset-replace-hint": "ਇਸ ਬੋਰਡ 'ਤੇ ਸਿਰਫ਼ ਤੁਹਾਡੇ ਲਈ ਨਿੱਜੀ ਹਨ। ਇੱਕੋ ਨਾਮ ਨਾਲ ਸੰਭਾਲਣ ਨਾਲ ਪੁਰਾਣਾ ਬਦਲ ਜਾਂਦਾ ਹੈ।",
+  "filter-preset-saved": "ਫਿਲਟਰ ਸੰਭਾਲੇ ਗਏ।",
+  "filter-preset-applied": "ਸੰਭਾਲੇ ਹੋਏ ਫਿਲਟਰ ਲਾਗੂ ਕੀਤੇ ਗਏ।",
+  "filter-preset-deleted": "ਸੰਭਾਲੇ ਹੋਏ ਫਿਲਟਰ ਮਿਟਾਏ ਗਏ।",
+  "filter-preset-error": "ਇਹ ਫਿਲਟਰ ਸੰਭਾਲੇ ਜਾਂ ਲਾਗੂ ਨਹੀਂ ਕੀਤੇ ਜਾ ਸਕੇ। ਨਾਮ, ਫਿਲਟਰ ਸਮੀਕਰਨ ਅਤੇ ਬੋਰਡ ਲਈ ਆਪਣੀ ਪਹੁੰਚ ਦੀ ਜਾਂਚ ਕਰੋ।",
   "filter-movement-range": "ਇਸ ਦੌਰਾਨ ਹਿਲਾਏ ਗਏ (ਦਰਜ ਇਤਿਹਾਸ)",
   "filter-member-label": "ਮੈਂਬਰ ਦੁਆਰਾ ਫਿਲਟਰ ਕਰੋ",
   "filter-assignee-label": "ਨਿਯੁਕਤੀ ਦੁਆਰਾ ਫਿਲਟਰ ਕਰੋ",

@@ -1,4 +1,12 @@
 {
+  "filter-preset-choose": "Aleadzi filtri avigljati",
+  "filter-preset-name": "Numa a filtrului",
+  "filter-preset-save": "Avleadzi filtrili di tora",
+  "filter-preset-replace-hint": "Privat mash trã tini pi aestã tabelã. Avigljarea cu idyea numã u alãxeashti atsea di nãinti.",
+  "filter-preset-saved": "Filtrili furã avigljati.",
+  "filter-preset-applied": "Filtrili avigljati furã aplicati.",
+  "filter-preset-deleted": "Filtrili avigljati furã ashtearsi.",
+  "filter-preset-error": "Nu s-putu s-avleagã i s-aplicã aesti filtri. Mutrea numa, expresia a filtrului shi dreptul a tãu pi tabelã.",
   "filter-movement-range": "Mutati tu interval (istoria aridjistratã)",
   "filter-member-label": "Filtreadzã dupã membru",
   "filter-assignee-label": "Filtreadzã dupã persoana atribuitã",

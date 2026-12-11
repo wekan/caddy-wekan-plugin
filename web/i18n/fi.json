@@ -1,4 +1,12 @@
 {
+  "filter-preset-choose": "Valitse tallennetut suodattimet",
+  "filter-preset-name": "Suodattimen nimi",
+  "filter-preset-save": "Tallenna nykyiset suodattimet",
+  "filter-preset-replace-hint": "Vain sinun käytettävissäsi tällä taululla. Samalla nimellä tallentaminen korvaa aiemman tallennuksen.",
+  "filter-preset-saved": "Suodattimet tallennettu.",
+  "filter-preset-applied": "Tallennetut suodattimet otettu käyttöön.",
+  "filter-preset-deleted": "Tallennetut suodattimet poistettu.",
+  "filter-preset-error": "Suodattimia ei voitu tallentaa tai ottaa käyttöön. Tarkista nimi, suodatuslauseke ja käyttöoikeutesi tauluun.",
   "filter-movement-range": "Siirretty ajanjaksolla (tallennettu historia)",
   "filter-member-label": "Suodata jäsen",
   "filter-assignee-label": "Suodata käsittelijä",

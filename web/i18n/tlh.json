@@ -1,4 +1,12 @@
 {
+  "filter-preset-choose": "wIvmeH mIwmey polta'lu'bogh tIwIv",
+  "filter-preset-name": "wIvmeH mIw pong",
+  "filter-preset-save": "DaH wIvmeH mIwmey tIpol",
+  "filter-preset-replace-hint": "'echletvamDaq SoHvaD neH bIH. pong rap Dalo'taHvIS bIpolchugh, mIw ngo' cho' mIw chu'.",
+  "filter-preset-saved": "wIvmeH mIwmey polta'lu'.",
+  "filter-preset-applied": "wIvmeH mIwmey polta'lu'bogh lo'ta'lu'.",
+  "filter-preset-deleted": "wIvmeH mIwmey polta'lu'bogh teqta'lu'.",
+  "filter-preset-error": "wIvmeH mIwmeyvam polmeH pagh lo'meH Qapbe' Qu'. pong, wIvmeH mu'tlhegh, 'ej 'echlet Dalo' 'e' chaw'lu'pu'ghach tInuD.",
   "filter-movement-range": "qaStaHvIS poHvam vIHmoHlu' (qun qonlu'bogh)",
   "filter-member-label": "lo'wI'mo' De' wIv",
   "filter-assignee-label": "Qu' Hevbogh lo'wI'mo' De' wIv",

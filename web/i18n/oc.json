@@ -1,4 +1,12 @@
 {
+  "filter-preset-choose": "Causir de filtres salvats",
+  "filter-preset-name": "Nom del filtre",
+  "filter-preset-save": "Salvar los filtres actuals",
+  "filter-preset-replace-hint": "Privats per vos sus aqueste tablèu. Salvar amb lo meteis nom lo remplaça.",
+  "filter-preset-saved": "Filtres salvats.",
+  "filter-preset-applied": "Filtres salvats aplicats.",
+  "filter-preset-deleted": "Filtres salvats suprimits.",
+  "filter-preset-error": "Impossible de salvar o d'aplicar aquestes filtres. Verificatz lo nom, l'expression del filtre e vòstre accès al tablèu.",
   "filter-movement-range": "Desplaçadas pendent (istoric enregistrat)",
   "filter-member-label": "Filtrar per membre",
   "filter-assignee-label": "Filtrar per assignat",

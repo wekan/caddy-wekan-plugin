@@ -1,4 +1,12 @@
 {
+  "filter-preset-choose": "Vállje vurkejuvvon silliid",
+  "filter-preset-name": "Silli namma",
+  "filter-preset-save": "Vurke dálá sillit",
+  "filter-preset-replace-hint": "Dušše dutnje dán távvalis. Seamma namain vurken buhtte ovddit.",
+  "filter-preset-saved": "Sillit leat vurkejuvvon.",
+  "filter-preset-applied": "Vurkejuvvon sillit leat váldojuvvon atnui.",
+  "filter-preset-deleted": "Vurkejuvvon sillit leat sihkkojuvvon.",
+  "filter-preset-error": "Dáid silliid ii sáhttán vurket dahje váldit atnui. Dárkkis nama, silli cealkaga ja iežat beassanvuoigatvuođa távvalii.",
   "filter-movement-range": "Sirdon áigodagas (vurkejuvvon historjá)",
   "filter-member-label": "Sille lahtu mielde",
   "filter-assignee-label": "Sille ovddasvástideaddji mielde",

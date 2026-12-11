@@ -1,4 +1,12 @@
 {
+  "filter-preset-choose": "محفوظ فلٹرز منتخب کریں",
+  "filter-preset-name": "فلٹر کا نام",
+  "filter-preset-save": "موجودہ فلٹرز محفوظ کریں",
+  "filter-preset-replace-hint": "اس بورڈ پر صرف آپ کے لیے نجی ہے۔ اسی نام سے محفوظ کرنے پر پرانا بدل دیا جاتا ہے۔",
+  "filter-preset-saved": "فلٹرز محفوظ ہو گئے۔",
+  "filter-preset-applied": "محفوظ فلٹرز لاگو ہو گئے۔",
+  "filter-preset-deleted": "محفوظ فلٹرز حذف ہو گئے۔",
+  "filter-preset-error": "یہ فلٹرز محفوظ یا لاگو نہیں ہو سکے۔ نام، فلٹر کی عبارت اور بورڈ تک اپنی رسائی جانچیں۔",
   "filter-movement-range": "اس دوران منتقل ہوئے (درج شدہ تاریخچہ)",
   "filter-member-label": "رکن کے لحاظ سے فلٹر کریں",
   "filter-assignee-label": "مقرر کردہ کے لحاظ سے فلٹر کریں",

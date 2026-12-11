@@ -1,4 +1,12 @@
 {
+  "filter-preset-choose": "Sceglie filtri salvati",
+  "filter-preset-name": "Nome di u filtru",
+  "filter-preset-save": "Salvà i filtri attuali",
+  "filter-preset-replace-hint": "Privati per voi nant'à sta tavula. Salvà cù u listessu nome rimpiazza u filtru.",
+  "filter-preset-saved": "Filtri salvati.",
+  "filter-preset-applied": "Filtri salvati appiecati.",
+  "filter-preset-deleted": "Filtri salvati squassati.",
+  "filter-preset-error": "Impussibule di salvà o appiecà sti filtri. Verificà u nome, l'espressione di filtru è u vostru accessu à a tavula.",
   "filter-movement-range": "Spustate durante (storia arregistrata)",
   "filter-member-label": "Filtrà secondu u membru",
   "filter-assignee-label": "Filtrà secondu u risponsabile",

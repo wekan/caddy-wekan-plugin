@@ -1,4 +1,12 @@
 {
+  "filter-preset-choose": "Suɓo ceerndirɗe danndaaɗe",
+  "filter-preset-name": "Innde ceerndirgal",
+  "filter-preset-save": "Danndu ceerndirɗe gonaaɗe jooni",
+  "filter-preset-replace-hint": "Ko maa tan e alluwal ngal. Danndude e innde wooto lomtina ko adii.",
+  "filter-preset-saved": "Ceerndirɗe danndaama.",
+  "filter-preset-applied": "Ceerndirɗe danndaaɗe kuutiraama.",
+  "filter-preset-deleted": "Ceerndirɗe danndaaɗe momtaama.",
+  "filter-preset-error": "Horiima danndude walla huutoraade ceerndirɗe ɗee. Ƴeewto innde nde, konngol ceerndirgal ngal e yamiroore maa naatde e alluwal ngal.",
   "filter-movement-range": "Dirtinaa e sahaa (daartol binndangol)",
   "filter-member-label": "Siiwtu e tergal",
   "filter-assignee-label": "Siiwtu e halfinaaɗo",

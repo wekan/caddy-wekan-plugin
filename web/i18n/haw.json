@@ -1,4 +1,12 @@
 {
+  "filter-preset-choose": "E koho i nā kānana i mālama ʻia",
+  "filter-preset-name": "Inoa kānana",
+  "filter-preset-save": "E mālama i nā kānana o kēia manawa",
+  "filter-preset-replace-hint": "Nou wale nō ma kēia papa. ʻO ka mālama ʻana me ka inoa like ka mea e pani ai i ka mea mua.",
+  "filter-preset-saved": "Ua mālama ʻia nā kānana.",
+  "filter-preset-applied": "Ua hoʻohana ʻia nā kānana i mālama ʻia.",
+  "filter-preset-deleted": "Ua holoi ʻia nā kānana i mālama ʻia.",
+  "filter-preset-error": "ʻAʻole hiki ke mālama a hoʻohana paha i kēia mau kānana. E nānā i ka inoa, ka ʻōlelo kānana a me kou ʻae komo i ka papa.",
   "filter-movement-range": "Ua hoʻoneʻe ʻia i kēia wā (mōʻaukala i hoʻopaʻa ʻia)",
   "filter-member-label": "kānana na lālā",
   "filter-assignee-label": "kānana na akakikanee",

@@ -1,4 +1,12 @@
 {
+  "filter-preset-choose": "Filifili faamama ua sefe",
+  "filter-preset-name": "Igoa o le faamama",
+  "filter-preset-save": "Sefe faamama o loo iai nei",
+  "filter-preset-replace-hint": "E na o oe e vaai i ai i lenei laupapa. O le sefeina i le igoa lava e tasi e sui ai le mea muamua.",
+  "filter-preset-saved": "Ua sefe faamama.",
+  "filter-preset-applied": "Ua faaaogā faamama ua sefe.",
+  "filter-preset-deleted": "Ua tape faamama ua sefe.",
+  "filter-preset-error": "E leʻi mafai ona sefe pe faaaogā nei faamama. Siaki le igoa, le faaupuga o le faamama ma lau faatagaga e ulufale ai i le laupapa.",
   "filter-movement-range": "Na sii i lenei vaitaimi (talaʻaga na faamauina)",
   "filter-member-label": "Faamama i le sui",
   "filter-assignee-label": "Faamama i le tagata tofia",

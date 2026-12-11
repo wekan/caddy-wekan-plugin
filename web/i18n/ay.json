@@ -1,4 +1,12 @@
 {
+  "filter-preset-choose": "Imat suysuñanak ajllim",
+  "filter-preset-name": "Suysuñan sutipa",
+  "filter-preset-save": "Jichha suysuñanak imam",
+  "filter-preset-replace-hint": "Aka pirqanx jumatakikiwa. Pachpa sutimpi imañax nayrïrin lanti uskuña sañ muni.",
+  "filter-preset-saved": "Suysuñanakax imatäxiwa.",
+  "filter-preset-applied": "Imat suysuñanakax apnaqatäxiwa.",
+  "filter-preset-deleted": "Imat suysuñanakax chhaqtayatäxiwa.",
+  "filter-preset-error": "Aka suysuñanakax janiw imañjamäkiti ni apnaqañjamäkisa. Suti, suysuñan arupa ukhamarak pirqar mantañatak juman permisom uñakipam.",
   "filter-movement-range": "Aka pachana jitt'ayata (qillqata lurawinaka)",
   "filter-member-label": "susuña by miembro",
   "filter-assignee-label": "susuña by assignee",

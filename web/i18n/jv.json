@@ -1,4 +1,12 @@
 {
+  "filter-preset-choose": "Pilih saringan sing disimpen",
+  "filter-preset-name": "Jeneng saringan",
+  "filter-preset-save": "Simpen saringan saiki",
+  "filter-preset-replace-hint": "Mung kanggo sampeyan ing papan iki. Nyimpen nganggo jeneng sing padha bakal ngganti sing lawas.",
+  "filter-preset-saved": "Saringan disimpen.",
+  "filter-preset-applied": "Saringan sing disimpen ditrapake.",
+  "filter-preset-deleted": "Saringan sing disimpen dibusak.",
+  "filter-preset-error": "Ora bisa nyimpen utawa ngetrapake saringan iki. Priksa jeneng, ekspresi saringan lan akses sampeyan menyang papan.",
   "filter-movement-range": "Dipindhah sajrone (riwayat sing kacathet)",
   "filter-member-label": "Saring miturut anggota",
   "filter-assignee-label": "Saring miturut wong sing ditugasake",

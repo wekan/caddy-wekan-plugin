@@ -1,4 +1,12 @@
 {
+  "filter-preset-choose": "Escoyer filtros guardaos",
+  "filter-preset-name": "Nome del filtru",
+  "filter-preset-save": "Guardar los filtros actuales",
+  "filter-preset-replace-hint": "Privaos pa ti nesti tableru. Guardar col mesmu nome sustitúyelu.",
+  "filter-preset-saved": "Filtros guardaos.",
+  "filter-preset-applied": "Filtros guardaos aplicaos.",
+  "filter-preset-deleted": "Filtros guardaos desaniciaos.",
+  "filter-preset-error": "Nun se pudieron guardar o aplicar estos filtros. Comprueba'l nome, la espresión del filtru y el to accesu al tableru.",
   "filter-movement-range": "Movíes durante (historial rexistráu)",
   "filter-member-label": "Filtrar por miembro",
   "filter-assignee-label": "Filtrar por asignado",

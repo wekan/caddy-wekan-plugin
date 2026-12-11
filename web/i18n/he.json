@@ -1,4 +1,12 @@
 {
+  "filter-preset-choose": "בחירת מסננים שמורים",
+  "filter-preset-name": "שם המסנן",
+  "filter-preset-save": "שמירת המסננים הנוכחיים",
+  "filter-preset-replace-hint": "פרטי עבורך בלוח הזה. שמירה באותו שם מחליפה את הקודם.",
+  "filter-preset-saved": "המסננים נשמרו.",
+  "filter-preset-applied": "המסננים השמורים הוחלו.",
+  "filter-preset-deleted": "המסננים השמורים נמחקו.",
+  "filter-preset-error": "לא ניתן לשמור או להחיל את המסננים האלה. יש לבדוק את השם, את ביטוי הסינון ואת הרשאת הגישה שלך ללוח.",
   "filter-movement-range": "הועבר במהלך (היסטוריה מתועדת)",
   "filter-member-label": "סינון לפי חבר",
   "filter-assignee-label": "סינון לפי הקצאה",

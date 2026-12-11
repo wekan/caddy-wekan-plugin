@@ -1,4 +1,12 @@
 {
+  "filter-preset-choose": "Choisir des filtres enregistrés",
+  "filter-preset-name": "Nom du filtre",
+  "filter-preset-save": "Enregistrer les filtres actuels",
+  "filter-preset-replace-hint": "Ils sont privés et réservés à votre usage sur ce tableau. Enregistrer sous le même nom remplace les filtres précédents.",
+  "filter-preset-saved": "Filtres enregistrés.",
+  "filter-preset-applied": "Filtres enregistrés appliqués.",
+  "filter-preset-deleted": "Filtres enregistrés supprimés.",
+  "filter-preset-error": "Impossible d’enregistrer ou d’appliquer ces filtres. Vérifiez le nom, l’expression du filtre et votre accès au tableau.",
   "filter-movement-range": "Déplacées pendant la période (historique enregistré)",
   "filter-member-label": "Filtrer par participant",
   "filter-assignee-label": "Filtrer par intervenant",

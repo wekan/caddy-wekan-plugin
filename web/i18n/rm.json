@@ -1,4 +1,12 @@
 {
+  "filter-preset-choose": "Tscherner filters memorisads",
+  "filter-preset-name": "Num dal filter",
+  "filter-preset-save": "Memorisar ils filters actuals",
+  "filter-preset-replace-hint": "Privat per tai sin questa tabella. Memorisar sut il medem num remplazza il filter existent.",
+  "filter-preset-saved": "Ils filters èn memorisads.",
+  "filter-preset-applied": "Ils filters memorisads èn applitgads.",
+  "filter-preset-deleted": "Ils filters memorisads èn stizzads.",
+  "filter-preset-error": "Impussibel da memorisar u d’applitgar quests filters. Controllar il num, l’expressiun dal filter e tes access a la tabella.",
   "filter-movement-range": "Spustà durant (istoric registrà)",
   "filter-member-label": "Filtrar tenor commember",
   "filter-assignee-label": "Filtrar tenor la persuna responsabla",

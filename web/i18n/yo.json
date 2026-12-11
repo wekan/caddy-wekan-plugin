@@ -1,4 +1,12 @@
 {
+  "filter-preset-choose": "Yan àwọn àlẹ̀ tí a fipamọ́",
+  "filter-preset-name": "Orúkọ àlẹ̀",
+  "filter-preset-save": "Fi àwọn àlẹ̀ lọ́wọ́lọ́wọ́ pamọ́",
+  "filter-preset-replace-hint": "Ó jẹ́ tìrẹ nìkan lórí pátákó yìí. Fífipamọ́ pẹ̀lú orúkọ kan náà rọ́pò rẹ̀.",
+  "filter-preset-saved": "A ti fi àwọn àlẹ̀ pamọ́.",
+  "filter-preset-applied": "A ti lo àwọn àlẹ̀ tí a fipamọ́.",
+  "filter-preset-deleted": "A ti pa àwọn àlẹ̀ tí a fipamọ́ rẹ́.",
+  "filter-preset-error": "Kò ṣeé fi àwọn àlẹ̀ wọ̀nyí pamọ́ tàbí lò wọ́n. Ṣàyẹ̀wò orúkọ, ọ̀rọ̀ àlẹ̀ àti àṣẹ rẹ láti wọ pátákó.",
   "filter-movement-range": "Tí a gbé ní àkókò yìí (ìtàn tí a gbasilẹ)",
   "filter-member-label": "Àlẹmọ nipa omo egbe",
   "filter-assignee-label": "Àlẹmọ nipa assigner",

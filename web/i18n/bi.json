@@ -1,4 +1,12 @@
 {
+  "filter-preset-choose": "Jusum ol filta we yu sevem",
+  "filter-preset-name": "Nem blong filta",
+  "filter-preset-save": "Sevem ol filta blong naoia",
+  "filter-preset-replace-hint": "Long bod ya, yu wan nomo yu save luk olgeta. Sapos yu sevem wetem sem nem, hem i tekem ples blong olfala wan.",
+  "filter-preset-saved": "Oli sevem ol filta finis.",
+  "filter-preset-applied": "Oli yusum ol filta we yu sevem finis.",
+  "filter-preset-deleted": "Oli diletem ol filta we yu sevem finis.",
+  "filter-preset-error": "I no save sevem o yusum ol filta ya. Jekem nem, toktok blong filta mo raet blong yu blong go insaed long bod.",
   "filter-movement-range": "Oli muv long taem ia (histori we oli rekodem)",
   "filter-member-label": "Filtarem folem memba",
   "filter-assignee-label": "Filtarem folem man we oli givim wok long hem",

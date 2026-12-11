@@ -1,4 +1,12 @@
 {
+  "filter-preset-choose": "Välolös filütis pedakipöl",
+  "filter-preset-name": "Nem filüta",
+  "filter-preset-save": "Dakipolös filütis anuik",
+  "filter-preset-replace-hint": "Te pro ol su tab at. Dakipam labü nem ot plaädon uti büik.",
+  "filter-preset-saved": "Filüts pedakipons.",
+  "filter-preset-applied": "Filüts pedakipöl pegebons.",
+  "filter-preset-deleted": "Filüts pedakipöl pemoükons.",
+  "filter-preset-error": "No eplöpon ad dakipön u gebön filütis at. Logolös nemi, notodi filüta e dalodi ola ad nügolön lü tab.",
   "filter-movement-range": "Petopätüköl du (jenotem peregistaröl)",
   "filter-member-label": "Sulön ma liman",
   "filter-assignee-label": "Sulön ma geban pejonidüköl",

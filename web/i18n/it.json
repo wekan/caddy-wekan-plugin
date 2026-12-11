@@ -1,4 +1,12 @@
 {
+  "filter-preset-choose": "Scegli filtri salvati",
+  "filter-preset-name": "Nome del filtro",
+  "filter-preset-save": "Salva i filtri attuali",
+  "filter-preset-replace-hint": "Sono privati per te in questa bacheca. Salvare con lo stesso nome sostituisce i filtri precedenti.",
+  "filter-preset-saved": "Filtri salvati.",
+  "filter-preset-applied": "Filtri salvati applicati.",
+  "filter-preset-deleted": "Filtri salvati eliminati.",
+  "filter-preset-error": "Impossibile salvare o applicare questi filtri. Controlla il nome, l'espressione del filtro e il tuo accesso alla bacheca.",
   "filter-movement-range": "Spostate nel periodo (cronologia registrata)",
   "filter-member-label": "Filtra secondo il membro",
   "filter-assignee-label": "Filtra secondo l'assegnatario",

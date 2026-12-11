@@ -1,4 +1,12 @@
 {
+  "filter-preset-choose": "Wybierz zapisane filtry",
+  "filter-preset-name": "Nazwa filtra",
+  "filter-preset-save": "Zapisz bieżące filtry",
+  "filter-preset-replace-hint": "Dostępne tylko dla Ciebie na tej tablicy. Zapisanie pod tą samą nazwą zastępuje poprzedni zapis.",
+  "filter-preset-saved": "Zapisano filtry.",
+  "filter-preset-applied": "Zastosowano zapisane filtry.",
+  "filter-preset-deleted": "Usunięto zapisane filtry.",
+  "filter-preset-error": "Nie udało się zapisać ani zastosować tych filtrów. Sprawdź nazwę, wyrażenie filtra i swój dostęp do tablicy.",
   "filter-movement-range": "Przeniesione w okresie (zapisana historia)",
   "filter-member-label": "Filtruj wg użytkownika",
   "filter-assignee-label": "Filtruj wg osoby przypisanej",

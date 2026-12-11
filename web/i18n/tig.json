@@ -1,4 +1,12 @@
 {
+  "filter-preset-choose": "ለትዐቀበ መጻረይ ሕረ",
+  "filter-preset-name": "ስሜት ናይ መጻረይ",
+  "filter-preset-save": "ለህዬ መጻረይ ዕቀብ",
+  "filter-preset-replace-hint": "እት እሊ ምዱድ እግልከ አብሬ ቱ። እብ ለሓደ ስሜት ምዕቃብ ለቀደም ለሀለ ለቀይር።",
+  "filter-preset-saved": "መጻረይ ትዐቀበ።",
+  "filter-preset-applied": "ለትዐቀበ መጻረይ ትነፍዐ።",
+  "filter-preset-deleted": "ለትዐቀበ መጻረይ ትደምሰሰ።",
+  "filter-preset-error": "እሊ መጻረይ እግል ልትዐቀብ አው ልትነፍዕ ኢቀደረ። ለስሜት፣ ለቃል ናይ መጻረይ ወለናይከ እዝን እግል ምዱድ ትእተ ርአ።",
   "filter-movement-range": "እት ለእሊ ወቅት ለትነቀለ (ለትከተበ ታሪኽ)",
   "filter-member-label": "እብ አባል ኣጻሪ",
   "filter-assignee-label": "ብሓላፍነት ዝተዋህቦ ኣጻሪ",

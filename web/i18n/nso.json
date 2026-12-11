@@ -1,4 +1,12 @@
 {
+  "filter-preset-choose": "Kgetha disefo tše di bolokilwego",
+  "filter-preset-name": "Leina la sefo",
+  "filter-preset-save": "Boloka disefo tša bjale",
+  "filter-preset-replace-hint": "Ke tša gago fela mo potong ye. Go boloka ka leina le le swanago go tšeela tša pele sebaka.",
+  "filter-preset-saved": "Disefo di bolokilwe.",
+  "filter-preset-applied": "Disefo tše di bolokilwego di dirišitšwe.",
+  "filter-preset-deleted": "Disefo tše di bolokilwego di phumotšwe.",
+  "filter-preset-error": "Ga go a kgonega go boloka goba go diriša disefo tše. Lekola leina, polelwana ya sefo le tumelelo ya gago ya go tsena potong.",
   "filter-movement-range": "E šuthišitšwe nakong ye (histori ye e rekotilwego)",
   "filter-member-label": "Sefa ka leloko",
   "filter-assignee-label": "Sefa ka moabelwa",

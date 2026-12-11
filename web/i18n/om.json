@@ -1,4 +1,12 @@
 {
+  "filter-preset-choose": "Calaltuuwwan olkaa'aman filadhu",
+  "filter-preset-name": "Maqaa calaltuu",
+  "filter-preset-save": "Calaltuuwwan ammaa olkaa'i",
+  "filter-preset-replace-hint": "Gabatee kana irratti siif qofa dhuunfaa dha. Maqaa walfakkaatuun olkaa'uun isa duraa bakka buusa.",
+  "filter-preset-saved": "Calaltuuwwan olkaa'amaniiru.",
+  "filter-preset-applied": "Calaltuuwwan olkaa'aman hojii irra oolaniiru.",
+  "filter-preset-deleted": "Calaltuuwwan olkaa'aman haqamaniiru.",
+  "filter-preset-error": "Calaltuuwwan kana olkaa'uu ykn hojii irra oolchuun hin danda'amne. Maqaa, ibsa calaltuu fi hayyama gabatee seenuu kee mirkaneessi.",
   "filter-movement-range": "Yeroo kana keessatti socho'e (seenaa galmaa'e)",
   "filter-member-label": "Miseensaan calali",
   "filter-assignee-label": "Ramadamaadhaan calali",
