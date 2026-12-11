@@ -155,18 +155,7 @@ func (s *Server) apiEditDropdownItem(w http.ResponseWriter, r *http.Request, u *
 			if docMap(d)["_id"] != item {
 				continue
 			}
-			option := append(bson.D(nil), d...)
-			renamed := false
-			for j := range option {
-				if option[j].Key == "name" {
-					option[j].Value = name
-					renamed = true
-				}
-			}
-			if !renamed {
-				option = append(option, bson.E{Key: "name", Value: name})
-			}
-			items[i], changed = option, true
+			items[i], changed = renamedDropdownOption(d, name), true
 		}
 		if changed {
 			saved, err := s.saveDropdownRename(r.Context(), f["_id"], b.ID, previous, items)
@@ -182,6 +171,17 @@ func (s *Server) apiEditDropdownItem(w http.ResponseWriter, r *http.Request, u *
 		}
 	}
 	writeJSON(w, http.StatusOK, map[string]any{"_id": item})
+}
+
+func renamedDropdownOption(option bson.D, name string) bson.D {
+	updated := append(bson.D(nil), option...)
+	for i := range updated {
+		if updated[i].Key == "name" {
+			updated[i].Value = name
+			return updated
+		}
+	}
+	return append(updated, bson.E{Key: "name", Value: name})
 }
 
 func (s *Server) saveDropdownRename(ctx context.Context, fieldID any, boardID string, previous, items bson.A) (bool, error) {

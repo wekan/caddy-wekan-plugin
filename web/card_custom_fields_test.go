@@ -4,6 +4,7 @@ import (
 	"context"
 	"net/http"
 	"net/url"
+	"reflect"
 	"strings"
 	"testing"
 	"time"
@@ -508,7 +509,7 @@ func TestCardCustomFieldsMultiAndTemplate(t *testing.T) {
 	c, _ := w.s.AddCard(ctx, b, u, l.ID, sw.ID, "Card one")
 	_, _ = w.db.Collection("customFields").InsertMany(ctx, []any{
 		bson.M{"_id": "fmulti", "boardIds": bson.A{b.ID}, "name": "Tags", "type": "dropdownMultiSelect",
-			"settings": bson.M{"dropdownItems": bson.A{bson.M{"_id": "red", "name": "Red"}, bson.M{"_id": "blue", "name": "Blue", "openProjectHref": "/api/v3/users/9", "openProjectWeight": "1.25"}}}},
+			"settings": bson.M{"dropdownItems": bson.A{bson.M{"_id": "red", "name": "Red"}, bson.M{"_id": "blue", "name": "Blue", "openProjectHref": "/api/v3/users/9", "openProjectWeight": "1.25", "extra": int64(9007199254740993)}}}},
 		bson.M{"_id": "ftpl", "boardIds": bson.A{b.ID}, "name": "Links", "type": "stringtemplate",
 			"settings": bson.M{"stringtemplateFormat": "[%{value}]", "stringtemplateSeparator": " + "}},
 	})
@@ -596,6 +597,16 @@ func TestCardCustomFieldsMultiAndTemplate(t *testing.T) {
 				`,"items":[{"id":"","name":"Green"},{"id":"blue","name":"Azure"}]}}}]`)
 		return status
 	}
+	var before bson.M
+	if err := w.db.Collection("customFields").FindOne(ctx, bson.M{"_id": "fmulti"}).Decode(&before); err != nil {
+		t.Fatal(err)
+	}
+	expected := nestedField(before, "settings", "dropdownItems").(bson.A)[1].(bson.D)
+	for i := range expected {
+		if expected[i].Key == "name" {
+			expected[i].Value = "Azure"
+		}
+	}
 	previous := `[{"id":"red","name":"Red"},{"id":"blue","name":"Blue"}]`
 	if code := updateOptions(previous); code != http.StatusOK {
 		t.Fatalf("update options: %d", code)
@@ -618,6 +629,9 @@ func TestCardCustomFieldsMultiAndTemplate(t *testing.T) {
 	}
 	if first := asM(options[0]); first["name"] != "Green" || first["_id"] == "red" || first["_id"] == "blue" {
 		t.Fatalf("new option should appear first with a fresh ID: %v", first)
+	}
+	if !reflect.DeepEqual(options[1], expected) {
+		t.Fatalf("card editor changed option field order or typed metadata: %v", options[1])
 	}
 	option := asM(options[1])
 	if option["_id"] != "blue" || option["name"] != "Azure" {

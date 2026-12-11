@@ -13,7 +13,6 @@ package web
 import (
 	"context"
 	"encoding/json"
-	"maps"
 	"net/http"
 	"slices"
 	"strings"
@@ -296,10 +295,14 @@ func editedDropdownItems(definition bson.M, payload any) (bson.A, bool) {
 	if len(edit.Previous) != len(current) {
 		return nil, false
 	}
-	old := make(map[string]bson.M, len(current))
+	old := make(map[string]bson.D, len(current))
 	for i, raw := range current {
-		option := asM(raw)
-		id, name := docString(option, "_id"), docString(option, "name")
+		option, ok := raw.(bson.D)
+		if !ok {
+			return nil, false
+		}
+		fields := docMap(option)
+		id, name := docString(fields, "_id"), docString(fields, "name")
 		if id == "" || edit.Previous[i] != (dropdownOption{ID: id, Name: name}) {
 			return nil, false
 		}
@@ -312,21 +315,20 @@ func editedDropdownItems(definition bson.M, payload any) (bson.A, bool) {
 		if !ok || name == "" || strings.ContainsRune(name, 0) {
 			return nil, false
 		}
-		var item bson.M
+		var item bson.D
 		if option.ID == "" {
 			id := randomString(idAlphabet, 6)
 			for old[id] != nil || used[id] {
 				id = randomString(idAlphabet, 6)
 			}
 			option.ID = id
-			item = bson.M{"_id": id} // document, not a filter
+			item = bson.D{{Key: "_id", Value: id}, {Key: "name", Value: name}}
 		} else {
 			if old[option.ID] == nil || used[option.ID] {
 				return nil, false
 			}
-			item = maps.Clone(old[option.ID])
+			item = renamedDropdownOption(old[option.ID], name)
 		}
-		item["name"] = name
 		used[option.ID] = true
 		items = append(items, item)
 	}
