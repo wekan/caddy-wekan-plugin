@@ -371,7 +371,15 @@ func (s *Server) apiBoardCan(w http.ResponseWriter, r *http.Request, u *User, ca
 
 func (s *Server) apiBoard(w http.ResponseWriter, r *http.Request, u *User) {
 	if b := s.apiBoardFor(w, r, u, false); b != nil {
-		writeJSON(w, http.StatusOK, b)
+		var domains *[]boardDomain
+		if u.IsAdmin || b.MemberOf(u.ID) {
+			current := s.domainsOf(r, b.ID)
+			domains = &current
+		}
+		writeJSON(w, http.StatusOK, struct {
+			*Board
+			Domains *[]boardDomain `json:"domains,omitempty"`
+		}{Board: b, Domains: domains})
 	}
 }
 
