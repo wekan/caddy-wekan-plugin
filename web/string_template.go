@@ -173,7 +173,7 @@ func flattenTemplateExactLiteralBody(pattern string) (string, bool) {
 	return body, true
 }
 
-var boundedTemplateGroup = regexp.MustCompile(`^\((\?:|\?<[A-Za-z_][A-Za-z0-9_]*>)?(.*)\)\{([0-9]{1,4})(?:,([0-9]{1,4}))?\}(\?)?$`)
+var boundedTemplateGroup = regexp.MustCompile(`^\((\?:|\?<[A-Za-z_][A-Za-z0-9_]*>)?(.*)\)\{([0-9]{1,4})(,([0-9]{0,4}))?\}(\?)?$`)
 
 // Expand a bounded group. Variable-count captures are collapsed to the last
 // participating iteration when substituting the match.
@@ -184,8 +184,9 @@ func expandTemplateBoundedGroup(pattern string) (string, string, bool) {
 	}
 	minimum, _ := strconv.Atoi(match[3])
 	maximum := minimum
-	if match[4] != "" {
-		maximum, _ = strconv.Atoi(match[4])
+	open := match[4] != "" && match[5] == ""
+	if match[5] != "" {
+		maximum, _ = strconv.Atoi(match[5])
 	}
 	group := "(?:" + match[2] + ")"
 	if maximum < 1 || maximum < minimum || maximum > 1000 || maximum*len(group) > maxTemplateValue {
@@ -194,6 +195,16 @@ func expandTemplateBoundedGroup(pattern string) (string, string, bool) {
 	parsed, err := syntax.Parse("("+match[2]+")", syntax.Perl)
 	if err != nil || parsed.Op != syntax.OpCapture || parsed.MaxCap() != 1 {
 		return "", "", false
+	}
+	if open {
+		if !templateRegexConsumes(parsed.Sub[0]) {
+			return "", "", false
+		}
+		if match[1] == "?:" {
+			return strings.Repeat(group, minimum) + group + "*" + match[6], "", true
+		}
+		captured := "(" + match[2] + ")"
+		return strings.Repeat(group, minimum-1) + captured + captured + "*" + match[6], "(" + match[1], true
 	}
 	var prefix strings.Builder
 	// The optional iterations are nested so an earlier iteration's choices
@@ -218,7 +229,7 @@ func expandTemplateBoundedGroup(pattern string) (string, string, bool) {
 		prefix.WriteString("(?:" + group)
 	}
 	for count := minimum; count < maximum; count++ {
-		prefix.WriteString(")?" + match[5])
+		prefix.WriteString(")?" + match[6])
 	}
 	return prefix.String(), capture, true
 }
