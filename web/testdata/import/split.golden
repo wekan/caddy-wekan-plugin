@@ -1420,6 +1420,7 @@
             "Priority": "Urgent",
             "Estimate": 16,
             "Project": "Garden",
+            "SLA Status": "x",
             "Cycle": "Cycle 3"
           }
         },
@@ -1438,10 +1439,6 @@
       ],
       "warnings": [],
       "unsupported": [
-        {
-          "path": "/columns/SLA Status",
-          "reason": "Linear column \"SLA Status\" has no WeKan place and is not imported"
-        },
         {
           "path": "/columns/Extra",
           "reason": "Linear column \"Extra\" has no WeKan place and is not imported"
@@ -1685,10 +1682,6 @@
         {
           "path": "/columns/Updated",
           "reason": "Linear column \"Updated\" has no WeKan place and is not imported"
-        },
-        {
-          "path": "/columns/SLA Status",
-          "reason": "Linear column \"SLA Status\" has no WeKan place and is not imported"
         }
       ]
     },
