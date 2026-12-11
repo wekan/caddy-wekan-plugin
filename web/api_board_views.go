@@ -2,6 +2,7 @@ package web
 
 import (
 	"encoding/json"
+	"errors"
 	"fmt"
 	"net/http"
 	"slices"
@@ -9,6 +10,8 @@ import (
 	"strings"
 
 	"go.mongodb.org/mongo-driver/v2/bson"
+	"go.mongodb.org/mongo-driver/v2/mongo"
+	"go.mongodb.org/mongo-driver/v2/mongo/options"
 )
 
 // A board's views - which the Board View menu shows on a public and a private
@@ -234,7 +237,8 @@ func (s *Server) boardDoc(r *http.Request, b *Board) bson.M {
 
 func (s *Server) apiBoardViewSettings(w http.ResponseWriter, r *http.Request, u *User) {
 	if b := s.apiBoardFor(w, r, u, false); b != nil {
-		writeJSON(w, http.StatusOK, boardViewStateOf(s.boardDoc(r, b)).snapshot())
+		doc := s.boardDoc(r, b)
+		writeRESTRevision(w, doc, bson.M(boardViewStateOf(doc).snapshot()))
 	}
 }
 
@@ -243,6 +247,10 @@ func (s *Server) apiBoardViewSettings(w http.ResponseWriter, r *http.Request, u 
 func (s *Server) apiSetBoardViewSettings(w http.ResponseWriter, r *http.Request, u *User) {
 	b := s.apiBoardAdmin(w, r, u)
 	if b == nil {
+		return
+	}
+	doc := s.boardDoc(r, b)
+	if !checkRESTRevision(w, r, doc) {
 		return
 	}
 	var input map[string]any
@@ -264,7 +272,7 @@ func (s *Server) apiSetBoardViewSettings(w http.ResponseWriter, r *http.Request,
 			}
 		}
 	}
-	st := boardViewStateOf(s.boardDoc(r, b))
+	st := boardViewStateOf(doc)
 	set, problem := boardViewRequest(st, input)
 	if problem != "" {
 		apiError(w, http.StatusBadRequest, problem)
@@ -274,10 +282,16 @@ func (s *Server) apiSetBoardViewSettings(w http.ResponseWriter, r *http.Request,
 		apiError(w, http.StatusBadRequest, "no recognized board view settings in body")
 		return
 	}
-	if _, err := s.db.Collection("boards").UpdateOne(r.Context(), bson.M{"_id": b.ID}, bson.M{"$set": set}); err != nil {
+	var saved bson.M
+	err := s.db.Collection("boards").FindOneAndUpdate(r.Context(), restRevisionScope(doc, set), bson.M{"$set": set}, options.FindOneAndUpdate().SetReturnDocument(options.After)).Decode(&saved)
+	if errors.Is(err, mongo.ErrNoDocuments) {
+		apiError(w, http.StatusPreconditionFailed, "Revision no longer matches")
+		return
+	}
+	if err != nil {
 		apiError(w, http.StatusInternalServerError, err.Error())
 		return
 	}
 	s.hub.publishFrom(b.ID, "board-changed", r.Header.Get("X-Weddy-Page"))
-	writeJSON(w, http.StatusOK, boardViewStateOf(s.boardDoc(r, b)).snapshot())
+	writeRESTRevision(w, saved, bson.M(boardViewStateOf(saved).snapshot()))
 }
