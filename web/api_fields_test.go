@@ -95,6 +95,20 @@ func TestRESTCustomFieldEditAndDropdownItems(t *testing.T) {
 			t.Fatalf("invalid option metadata on create %s: %d", item, code)
 		}
 	}
+	for _, settings := range []string{
+		`{"jiraDateOnly":"true"}`,
+		`{"openProjectCommentKey":"customField01"}`,
+		`{"dropdownItems":[{"_id":"x","name":"X","openProjectWeight":"1e12345"}]}`,
+	} {
+		payload := `{"board":{"_format":"wekan-board-1.0.0","title":"Rejected metadata import","customFields":[{"_id":"import-field","name":"Field","type":"dropdown","settings":` + settings + `}]}}`
+		if code := call(t, "POST", w.srv.URL+"/api/boards/import", a, payload, nil); code != 400 {
+			t.Fatalf("invalid board import settings %s: %d", settings, code)
+		}
+		count, err := w.db.Collection("boards").CountDocuments(ctx, bson.M{"title": "Rejected metadata import"})
+		if err != nil || count != 0 {
+			t.Fatalf("invalid metadata left a board: count=%d, err=%v", count, err)
+		}
+	}
 	const metadata = `{"settings":{"dropdownItems":[{"_id":"mapped","name":"Mapped","openProjectHref":"/api/v3/users/9","openProjectLabel":"Imported","openProjectWeight":"1.25","openProjectUnweighted":false}]}}`
 	if code := call(t, "PUT", field, a, metadata, nil); code != 200 {
 		t.Fatalf("replace dropdown metadata: %d", code)

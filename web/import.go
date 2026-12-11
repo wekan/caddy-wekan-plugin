@@ -200,6 +200,20 @@ func (s *Server) importBoardWith(r *http.Request, u *User, export map[string]any
 			return "", err
 		}
 	}
+	if fields, ok := export["customFields"].([]any); ok {
+		for _, raw := range fields {
+			field, ok := raw.(map[string]any)
+			if !ok {
+				continue
+			}
+			if rawSettings, present := field["settings"]; present {
+				settings, ok := rawSettings.(map[string]any)
+				if !ok || !validCustomFieldImportSettings(settings) {
+					return "", errors.New("invalid custom-field settings")
+				}
+			}
+		}
+	}
 	title := strings.TrimSpace(str(export, "title"))
 	if title == "" {
 		title = "Imported board"
