@@ -336,7 +336,7 @@ var orgRepeaters = map[string]string{"daily": "+1d", "weekly": "+1w", "monthly":
 
 var orgPropertySeparators = regexp.MustCompile(`[\s\p{Z}\x{FEFF}:]+`)
 
-func (fr *fieldReader) externalFieldValues(card map[string]any, excluded map[string]bool) jsObject {
+func (fr *fieldReader) externalFieldValues(card map[string]any, excluded map[string]bool, keepMultiSelect bool) jsObject {
 	type property struct {
 		name  string
 		value any
@@ -363,11 +363,15 @@ func (fr *fieldReader) externalFieldValues(card map[string]any, excluded map[str
 		}
 		resolved := optionValue(value)
 		if strOf(def["type"]) == "dropdownMultiSelect" {
-			var names []string
+			names := []string{}
 			for _, id := range cdList(value) {
 				names = append(names, cdString(optionValue(id)))
 			}
-			resolved = strings.Join(names, ", ")
+			if keepMultiSelect {
+				resolved = names
+			} else {
+				resolved = strings.Join(names, ", ")
+			}
 		}
 		order := float64(0)
 		switch n := def["sort"].(type) {

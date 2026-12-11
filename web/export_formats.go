@@ -531,7 +531,7 @@ func (s *Server) collectExternal(ctx context.Context, b *Board, u *User, format 
 			}
 		}
 		if exportFields != nil {
-			it.CustomFields = exportFields.externalFieldValues(c, nativeJiraFields)
+			it.CustomFields = exportFields.externalFieldValues(c, nativeJiraFields, format == "zenkit")
 			if taigaPointsField != "" {
 				for _, field := range fieldValues(c) {
 					if strOf(field["_id"]) == taigaPointsField {
