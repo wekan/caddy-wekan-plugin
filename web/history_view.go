@@ -567,7 +567,7 @@ func (s *Server) renderHistory(w http.ResponseWriter, r *http.Request, u *User, 
 			case "cardDependencies":
 				boardID := docString(row, "boardId")
 				board := boardOf(boardID)
-				summary = historyDependencySummary(lang, values, func(id string) string {
+				titleOf := func(id string) string {
 					if board == nil || !validID(id) {
 						return id
 					}
@@ -582,7 +582,14 @@ func (s *Server) renderHistory(w http.ResponseWriter, r *http.Request, u *User, 
 					title := orDefault(docString(s.findDoc(r.Context(), "cards", filter), "title"), id)
 					dependencyTitles[key] = title
 					return title
-				})
+				}
+				summary = historyDependencySummary(lang, values, titleOf)
+				before, _ := row["previousContent"].(map[string]any)
+				if previous, ok := before["value"].([]any); ok && docString(before, "field") == field {
+					if old := historyDependencySummary(lang, previous, titleOf); old != summary {
+						summary = old + " → " + summary
+					}
+				}
 			case "labelIds", "members", "assignees", "requesters", "assigners":
 				board := boardOf(docString(row, "boardId"))
 				if board != nil {
