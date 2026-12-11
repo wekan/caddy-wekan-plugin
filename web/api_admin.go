@@ -79,7 +79,12 @@ func (s *Server) apiProblemStream(w http.ResponseWriter, r *http.Request, u *Use
 		return
 	}
 	q := r.URL.Query()
-	limit, skip := clampInt(q.Get("limit"), 50, 1, 200), clampInt(q.Get("skip"), 0, 0, 1<<53)
+	limit := clampInt(q.Get("limit"), 50, 1, 200)
+	skip, err := strconv.ParseInt(q.Get("skip"), 10, 64)
+	if err != nil {
+		skip = 0
+	}
+	skip = max(0, min(1<<53, skip))
 	filter := bson.M{"stream": stream}
 	if search := q.Get("search"); search != "" && len(search) <= 200 {
 		rx := containsFold(search)
@@ -94,7 +99,7 @@ func (s *Server) apiProblemStream(w http.ResponseWriter, r *http.Request, u *Use
 		sort = bson.D{{Key: "count", Value: -1}, {Key: "at", Value: -1}}
 	}
 	total, _ := s.db.Collection("eventlog").CountDocuments(r.Context(), filter)
-	cur, err := s.db.Collection("eventlog").Find(r.Context(), filter, options.Find().SetSort(sort).SetLimit(int64(limit)).SetSkip(int64(skip)))
+	cur, err := s.db.Collection("eventlog").Find(r.Context(), filter, options.Find().SetSort(sort).SetLimit(int64(limit)).SetSkip(skip))
 	if err != nil {
 		apiError(w, http.StatusInternalServerError, err.Error())
 		return
