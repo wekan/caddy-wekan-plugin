@@ -1681,3 +1681,30 @@ body.desktop-mode .minicard .badges { clear: both; }
   margin-block: 4px;
   padding-inline-start: 20px;
 }
+
+.minicard .minicard-flow-blocked {
+  color: #fff;
+  background: #c0392b;
+  border-radius: 3px;
+  padding: 0 4px;
+}
+.minicard .minicard-flow-class.flow-class-expedite {
+  color: #fff;
+  background: #d35400;
+  border-radius: 3px;
+  padding: 0 4px;
+}
+.minicard .minicard-flow-class.flow-class-fixed-date {
+  color: #8e44ad;
+}
+.minicard .minicard-flow-moscow {
+  border: 1px solid currentColor;
+  border-radius: 3px;
+  padding: 0 4px;
+}
+.minicard .minicard-flow-moscow.flow-moscow-must {
+  color: #c0392b;
+}
+.minicard .minicard-flow-moscow.flow-moscow-wont {
+  color: #7f8c8d;
+}
