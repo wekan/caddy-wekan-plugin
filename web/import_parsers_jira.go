@@ -392,6 +392,11 @@ func parseJira(data any) (jsObject, error) {
 			task.set("spentTime", spent)
 		}
 		customFields := jsObject{}
+		creator, _ := jsGet(jsGet(fields, "creator"), "displayName").(string)
+		if creator != "" && creator == jsTrim(creator) && utf16Len(creator) <= 255 &&
+			strings.IndexFunc(creator, func(r rune) bool { return r < 32 || r == 127 }) < 0 {
+			customFields.set("Jira creator", creator)
+		}
 		if votes, ok := scrumSafeInt(jsGet(jsGet(fields, "votes"), "votes")); ok && votes > 0 {
 			customFields.set("Jira votes", votes)
 		}
