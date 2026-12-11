@@ -575,6 +575,20 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     if (p && back) p.dataset.back = back;
     return p;
   }
+  up.compiler('.js-pop-over #calendar-system', function (select) {
+    Array.from(select.options).forEach(function (option) {
+      // Preserve the saved value when editing other settings in this browser.
+      if (option.selected || option.value === 'gregorian' || option.value === 'jalali') return;
+      var supported;
+      try {
+        supported = new Intl.DateTimeFormat('en', { calendar: option.value })
+          .resolvedOptions().calendar === option.value;
+      } catch (error) {
+        supported = false;
+      }
+      if (!supported) option.remove();
+    });
+  });
   up.on('click', '.js-member-date-settings', function (event) {
     event.preventDefault();
     var popup = openPopOverFrom('member-date-settings', 'member-menu');
