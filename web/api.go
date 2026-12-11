@@ -652,7 +652,7 @@ func (s *Server) apiEditCard(w http.ResponseWriter, r *http.Request, u *User) {
 		case false, "false":
 			set["isOvertime"] = false
 		default:
-			apiError(w, http.StatusBadRequest, "Invalid isOverTime")
+			writeJSON(w, http.StatusBadRequest, map[string]string{"error": "Invalid isOverTime"})
 			return
 		}
 	}
