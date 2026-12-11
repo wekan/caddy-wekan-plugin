@@ -2225,5 +2225,6 @@
   "retrospective-board-title": "__board__ - استعراض رجعي __date__",
   "retro-start": "ابدأ بفعله",
   "retro-stop": "توقف عن فعله",
-  "retro-continue": "استمر في فعله"
+  "retro-continue": "استمر في فعله",
+  "features": "الميزات"
 }

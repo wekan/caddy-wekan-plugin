@@ -2225,5 +2225,6 @@
   "retrospective-board-title": "__board__ - 회고 __date__",
   "retro-start": "시작할 것",
   "retro-stop": "멈출 것",
-  "retro-continue": "계속할 것"
+  "retro-continue": "계속할 것",
+  "features": "기능"
 }

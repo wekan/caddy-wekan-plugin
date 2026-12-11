@@ -2225,5 +2225,6 @@
   "retrospective-board-title": "__board__ - 回顧 __date__",
   "retro-start": "開始做",
   "retro-stop": "唔好再做",
-  "retro-continue": "繼續做"
+  "retro-continue": "繼續做",
+  "features": "功能"
 }

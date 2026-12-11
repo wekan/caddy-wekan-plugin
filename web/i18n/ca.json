@@ -2225,5 +2225,6 @@
   "retrospective-board-title": "__board__ - retrospectiva __date__",
   "retro-start": "Començar a fer",
   "retro-stop": "Deixar de fer",
-  "retro-continue": "Continuar fent"
+  "retro-continue": "Continuar fent",
+  "features": "Funcionalitats"
 }

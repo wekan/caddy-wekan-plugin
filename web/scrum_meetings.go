@@ -18,6 +18,26 @@ func (s *Server) meetingFeatures(ctx context.Context) bson.M {
 	return settings.FeatureStates
 }
 
+func (s *Server) adminMeetingFeaturesPage(w http.ResponseWriter, r *http.Request, u *User) {
+	if !u.IsAdmin {
+		http.NotFound(w, r)
+		return
+	}
+	var settings struct {
+		ID            string `bson:"_id"`
+		FeatureStates bson.M `bson:"featureStates"`
+	}
+	if err := s.db.Collection("settings").FindOne(r.Context(), bson.M{}).Decode(&settings); err != nil {
+		http.Error(w, "Settings are unavailable", http.StatusInternalServerError)
+		return
+	}
+	s.render(w, r, "adminmeetingfeatures", http.StatusOK, map[string]any{
+		"Title": tr(languageOf(r, u).Tag, "features"), "User": u, "SettingID": settings.ID,
+		"Standup":       settings.FeatureStates["standup-timer"] != false,
+		"Retrospective": settings.FeatureStates["retrospective-board"] != false,
+	})
+}
+
 func (s *Server) meetingAvailability(w http.ResponseWriter, r *http.Request, u *User) {
 	ctx := r.Context()
 	board, err := s.boardFor(ctx, r.PathValue("board"), u)

@@ -2225,5 +2225,6 @@
   "retrospective-board-title": "__board__ - retrospektif __date__",
   "retro-start": "Mulai lakukan",
   "retro-stop": "Berhenti lakukan",
-  "retro-continue": "Tetap lakukan"
+  "retro-continue": "Tetap lakukan",
+  "features": "Fitur"
 }

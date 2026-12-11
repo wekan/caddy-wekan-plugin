@@ -2225,5 +2225,6 @@
   "retrospective-board-title": "__board__ - endurlit __date__",
   "retro-start": "Byrja að gera",
   "retro-stop": "Hætta að gera",
-  "retro-continue": "Halda áfram að gera"
+  "retro-continue": "Halda áfram að gera",
+  "features": "Eiginleikar"
 }

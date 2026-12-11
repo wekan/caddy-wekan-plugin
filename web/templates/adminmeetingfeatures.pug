@@ -1,0 +1,18 @@
+main.setting-content
+  a(href="/admin/settings/appearance") {{t $.L "settings"}}
+  h1 {{t $.L "features"}}
+  form.js-admin-meeting-features(data-setting="{{.SettingID}}", data-error="{{t $.L `server-error`}}")
+    label
+      if .Standup
+        input(type="checkbox", name="standup", checked)
+      else
+        input(type="checkbox", name="standup")
+      | {{t $.L "daily-standup"}}
+    label
+      if .Retrospective
+        input(type="checkbox", name="retrospective", checked)
+      else
+        input(type="checkbox", name="retrospective")
+      | {{t $.L "retrospective-board"}}
+    button.primary(type="submit") {{t $.L "save"}}
+    p.js-meeting-feature-status(role="status")

@@ -5857,6 +5857,26 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
       if (bar) bar.style.width = sr.dataset[metric === 'estimate' ? 'widthEstimate' : 'widthCount'] + '%';
     });
   });
+  up.on('submit', '.js-admin-meeting-features', async function (event, form) {
+    event.preventDefault();
+    var submit = form.querySelector('button[type=submit]');
+    if (submit.disabled) return;
+    var status = form.querySelector('.js-meeting-feature-status');
+    var settings = new FormData(form);
+    submit.disabled = true;
+    status.textContent = '';
+    try {
+      await window.Meteor.callAsync('/settings/update', { _id: form.dataset.setting }, { $set: {
+        'featureStates.standup-timer': settings.has('standup'),
+        'featureStates.retrospective-board': settings.has('retrospective'),
+      } });
+      window.location.reload();
+    } catch (error) {
+      status.textContent = form.dataset.error;
+      submit.disabled = false;
+    }
+  });
+
   up.on('submit', '.js-scrum-settings', function (event, form) {
     event.preventDefault();
     var v = scrumFields(form), fd = new FormData(form);

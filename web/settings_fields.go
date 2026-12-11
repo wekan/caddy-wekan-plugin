@@ -38,6 +38,8 @@ var settingsScalarFields = map[string][]string{
 	"displayAuthenticationMethod":       {"bool"},
 	"enablePermanentDelete":             {"bool"},
 	"enableSyncCronEffects":             {"bool"},
+	"featureStates.standup-timer":       {"bool"},
+	"featureStates.retrospective-board": {"bool"},
 	"featureApprovalRequired":           {"bool"},
 	"featurePreviewAdmins":              {"bool"},
 	"hideBoardActivitiesOnAllBoards":    {"bool"},

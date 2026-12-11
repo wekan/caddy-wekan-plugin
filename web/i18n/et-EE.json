@@ -2225,5 +2225,6 @@
   "retrospective-board-title": "__board__ - tagasivaade __date__",
   "retro-start": "Hakka tegema",
   "retro-stop": "Lõpeta tegemine",
-  "retro-continue": "Jätka tegemist"
+  "retro-continue": "Jätka tegemist",
+  "features": "Funktsioonid"
 }

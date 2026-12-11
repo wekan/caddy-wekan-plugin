@@ -2225,5 +2225,6 @@
   "retrospective-board-title": "__board__ - ทบทวนบทเรียน __date__",
   "retro-start": "เริ่มทำ",
   "retro-stop": "หยุดทำ",
-  "retro-continue": "ทำต่อไป"
+  "retro-continue": "ทำต่อไป",
+  "features": "คุณสมบัติ"
 }

@@ -2225,5 +2225,6 @@
   "retrospective-board-title": "__board__ - ретроспекция __date__",
   "retro-start": "Започнете да правите",
   "retro-stop": "Спрете да правите",
-  "retro-continue": "Продължете да правите"
+  "retro-continue": "Продължете да правите",
+  "features": "Функции"
 }

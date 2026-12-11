@@ -2225,5 +2225,6 @@
   "retrospective-board-title": "__board__ - 振り返り __date__",
   "retro-start": "始めること",
   "retro-stop": "やめること",
-  "retro-continue": "続けること"
+  "retro-continue": "続けること",
+  "features": "機能"
 }
