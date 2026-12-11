@@ -295,9 +295,9 @@ func formatLinearCsv(d extBoard) string {
 		if i.SwimlaneTitle != "" && i.SwimlaneTitle != "Default" {
 			team = i.SwimlaneTitle
 		}
-		creator := i.Creator
+		creator := i.RequestedBy
 		if creator == "" {
-			creator = i.RequestedBy
+			creator = i.Creator
 		}
 		labels := make([]string, len(i.Labels))
 		for k, l := range i.Labels {
