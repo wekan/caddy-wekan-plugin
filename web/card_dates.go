@@ -145,6 +145,16 @@ func (s *Server) cardDatePage(w http.ResponseWriter, r *http.Request, u *User) {
 		value = *at
 	}
 	s.cardDateActivity(r.Context(), u, before, kind.Field, value)
+	if query := r.URL.Query(); query.Get("returnBoard") == "1" {
+		query.Del("returnBoard")
+		back := "/b/" + b.ID + "/" + b.Slug
+		if len(query) > 0 {
+			back += "?" + query.Encode()
+		}
+		s.hub.publishFrom(b.ID, "board-changed", r.Header.Get("X-Weddy-Page"))
+		http.Redirect(w, r, back, http.StatusSeeOther)
+		return
+	}
 	s.backToCard(w, r, b, c)
 }
 

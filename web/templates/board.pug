@@ -1918,7 +1918,7 @@
                     each c in .Cards
                       //- A block that opens the card, not a link: a link in its title
                         must not sit inside another link (WeKan's minicard is a block too).
-                      .minicard-wrapper.js-minicard(up-href="/b/{{$.Board.ID}}/{{$.Board.Slug}}/{{.ID}}", up-follow, up-clickable, up-target=".board-wrapper", data-card="{{.ID}}", data-card-id="{{.ID}}", data-sort="{{.Sort}}", data-selection-labels="{{if $.CanEdit}}{{selectionIDs .LabelIDs}}{{end}}", data-selection-members="{{if $.CanEdit}}{{selectionIDs .Members}}{{end}}")
+                      .minicard-wrapper.js-minicard(up-href="/b/{{$.Board.ID}}/{{$.Board.Slug}}/{{.ID}}", up-follow, up-clickable, up-target=".board-wrapper", data-card="{{.ID}}", data-card-id="{{.ID}}", data-url="{{if and $.CanSetBoardDates $.DueDateEnabled}}/b/{{$.Board.ID}}/cards/{{.ID}}/dates/due{{end}}", data-date="{{if .DueAt}}{{.DueAt.Format `2006-01-02T15:04:05Z07:00`}}{{end}}", data-title="{{t $.L `editCardDueDatePopup-title`}}", data-sort="{{.Sort}}", data-selection-labels="{{if $.CanEdit}}{{selectionIDs .LabelIDs}}{{end}}", data-selection-members="{{if $.CanEdit}}{{selectionIDs .Members}}{{end}}")
                         //- WeKan's listBody.jade: while Multi-Selection is on, the card's
                           own select checkbox.
                         if $.CanEdit

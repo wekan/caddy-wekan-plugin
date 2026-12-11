@@ -3154,7 +3154,7 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     fill(form.querySelector('.js-calendar-minute'), 60, pad2(+(p[1] || 0)));
     form.querySelector('.js-time-field').value = pad2(+p[0]) + ':' + pad2(+(p[1] || 0));
   }
-  function openDatePicker(el, defaultTime) {
+  function openDatePicker(el, defaultTime, anchor) {
     openPopOver('edit-date');
     var form = document.querySelector('.js-pop-over form.edit-date');
     if (!form) return;
@@ -3180,18 +3180,42 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     form._shown = calDay(at || now, 0);
     form._focus = null;
     drawCalendar(form);
+    if (anchor) {
+      if (!document.querySelector('.board-wrapper > .js-card-details')) {
+        var back = new URLSearchParams(location.search);
+        back.set('returnBoard', '1');
+        form.setAttribute('action', form.getAttribute('action') + '?' + back.toString());
+      }
+      var rect = anchor.getBoundingClientRect(), gap = 8;
+      var width = pop.offsetWidth, height = pop.offsetHeight;
+      var left = rect.right + gap;
+      if (left + width > innerWidth - gap) left = rect.left - width - gap;
+      pop.style.right = 'auto';
+      pop.style.left = Math.max(gap, Math.min(left, innerWidth - width - gap)) + 'px';
+      pop.style.top = Math.max(gap, Math.min(rect.top, innerHeight - height - gap)) + 'px';
+    }
   }
   document.addEventListener('keydown', function (event) {
     if (event.defaultPrevented || event.isComposing || event.repeat ||
         event.altKey || event.ctrlKey || event.metaKey || event.key.toLowerCase() !== 'd') return;
     var target = event.target;
-    if (target.isContentEditable || target.closest('input, textarea, select, button, a, [role="textbox"]')) return;
+    if (target.isContentEditable || target.closest('input, textarea, select, button, [role="textbox"]')) return;
+    if (target.closest('a') && !target.matches('.js-minicard')) return;
     if (document.querySelector('.js-pop-over')) return;
-    var panel = document.querySelector('.board-wrapper[data-keyboard-shortcuts="true"] > .js-card-details');
-    var due = panel && panel.querySelector('a.js-due-date[data-url], button.js-due-date[data-url], .due-date.js-edit-date[data-url], .due-date .js-edit-date[data-url]');
-    if (!due || !due.getClientRects().length) return;
+    var board = document.querySelector('.board-wrapper[data-keyboard-shortcuts="true"]');
+    if (!board) return;
+    var panel = board.querySelector(':scope > .js-card-details');
+    if (panel) {
+      var due = panel.querySelector('.js-due-date[data-url], .due-date.js-edit-date[data-url], .due-date .js-edit-date[data-url]');
+      if (!due || !due.getClientRects().length) return;
+      event.preventDefault();
+      due.click();
+      return;
+    }
+    var card = board.querySelector('.board-canvas .js-minicard:hover');
+    if (!card || !card.dataset.url) return;
     event.preventDefault();
-    due.click();
+    openDatePicker(card, '17:00', card);
   });
   up.on('click', '.js-checklist-due-date, .js-checklist-item-due-date, .js-checklists-section .js-edit-date', function (event, el) {
     event.preventDefault();
@@ -3201,7 +3225,7 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
   up.on('click', '.js-card-details .card-details-item .js-edit-date, .js-received-date, .js-start-date, .js-due-date, .js-end-date', function (event, el) {
     event.preventDefault();
     event.stopPropagation();
-    openDatePicker(el, el.getAttribute('data-default-time') || '12:00');
+    openDatePicker(el, el.getAttribute('data-default-time') || '12:00', el.closest('.js-minicard'));
   });
   up.on('change', '.js-pop-over form.edit-date .js-calendar-hour, .js-pop-over form.edit-date .js-calendar-minute', function (event, el) {
     var form = el.form;

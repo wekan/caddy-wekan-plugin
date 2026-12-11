@@ -1060,7 +1060,7 @@ func (s *Server) boardPage(w http.ResponseWriter, r *http.Request, u *User) {
 			ll.CanAdd = s.canAddCardIn(r.Context(), b, ll.ID, u)
 		}
 	}
-	data := map[string]any{"Title": b.Title, "User": viewer, "Board": b, "Lanes": lanes, "CanEdit": b.Writable(u, "write", nil), "CanSetBoardDates": canSetBoardDates(b, u), "Starred": starred, "Invited": invited,
+	data := map[string]any{"Title": b.Title, "User": viewer, "Board": b, "Lanes": lanes, "CanEdit": b.Writable(u, "write", nil), "CanSetBoardDates": canSetBoardDates(b, u), "DueDateEnabled": s.boardAllows(r.Context(), b.ID, "allowsDueDate"), "Starred": starred, "Invited": invited,
 		"SearchReveal": revealID, "AdvancedFilter": typed, "AppliedFilter": applied, "FilterActive": applied != "" || cardFilter.active(),
 		"CardSort": cardSort, "CardSorts": cardSorts, "FilterText": cardFilter.Text, "DateFields": boardDateFields, "DateField": cardFilter.DateField, "DateFrom": cardFilter.DateFrom, "DateTo": cardFilter.DateTo, "DateMissing": cardFilter.DateMissing, "DuePreset": cardFilter.DuePreset, "CreatedRecency": cardFilter.CreatedRecency, "ModifiedRecency": cardFilter.ModifiedRecency, "FilterNoLabel": cardFilter.NoLabel, "FilterLabelAnd": cardFilter.And, "FilterLabels": cardFilter.sidebarLabels(b)}
 	// WeKan's sidebar: the board menu for a member who is not comment-only or a
