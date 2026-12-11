@@ -107,9 +107,9 @@ func jsReplacement(repl, value string, m []int, names []string, hasNames bool, l
 	return b.String(), b.Len() <= limit
 }
 
-// An exact repeat of an exact literal can be flattened. A capturing
-// group retains the final iteration, with its original name or number.
-var nestedExactLiteral = regexp.MustCompile(`^\((\?:|\?<[A-Za-z_][A-Za-z0-9_]*>)?([A-Za-z0-9])\{([0-9]{1,4})\}\)\{([0-9]{1,4})\}$`)
+// A finite repeat of an exact literal can be rewritten using fixed-width
+// groups. Capture only the final iteration while keeping its name.
+var nestedExactLiteral = regexp.MustCompile(`^\((\?:|\?<[A-Za-z_][A-Za-z0-9_]*>)?([A-Za-z0-9])\{([0-9]{1,4})\}\)\{([0-9]{1,4})(?:,([0-9]{1,4}))?\}(\?)?$`)
 
 func flattenTemplateExactLiteral(pattern string) (string, bool) {
 	match := nestedExactLiteral.FindStringSubmatch(pattern)
@@ -117,15 +117,33 @@ func flattenTemplateExactLiteral(pattern string) (string, bool) {
 		return "", false
 	}
 	inner, _ := strconv.Atoi(match[3])
-	outer, _ := strconv.Atoi(match[4])
-	if inner < 1 || outer < 1 || inner > 1000 || outer > 1000 || inner*outer > maxTemplateValue {
+	minimum, _ := strconv.Atoi(match[4])
+	maximum := minimum
+	if match[5] != "" {
+		maximum, _ = strconv.Atoi(match[5])
+	}
+	if inner < 1 || inner > 1000 || minimum > maximum || maximum > 1000 || inner*maximum > maxTemplateValue {
 		return "", false
 	}
-	if match[1] == "?:" {
-		return strings.Repeat(match[2], inner*outer), true
+	block := strings.Repeat(match[2], inner)
+	quantifier := func(minimum, maximum int) string {
+		if minimum == maximum {
+			return "{" + strconv.Itoa(minimum) + "}"
+		}
+		return "{" + strconv.Itoa(minimum) + "," + strconv.Itoa(maximum) + "}" + match[6]
 	}
-	prefix := strings.Repeat(match[2], inner*(outer-1))
-	return prefix + "(" + match[1] + strings.Repeat(match[2], inner) + ")", true
+	if match[1] == "?:" {
+		return "(?:" + block + ")" + quantifier(minimum, maximum), true
+	}
+	if maximum == 0 {
+		return "(" + match[1] + block + "){0}", true
+	}
+	required := max(1, minimum)
+	body := "(?:" + block + ")" + quantifier(required-1, maximum-1) + "(" + match[1] + block + ")"
+	if minimum == 0 {
+		body = "(?:" + body + ")?" + match[6]
+	}
+	return body, true
 }
 
 // templateRegexReplace is String.prototype.replace with new RegExp(regex,

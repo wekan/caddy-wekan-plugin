@@ -111,3 +111,21 @@ func TestTemplateRegexNestedExactCapture(t *testing.T) {
 		}
 	}
 }
+
+func TestTemplateRegexNestedLiteralRange(t *testing.T) {
+	lower, upper := strings.Repeat("a", 1000), strings.Repeat("A", 1000)
+	value := lower + upper
+	tests := []struct{ pattern, replacement, want string }{
+		{"(?:a{1000}){1,2}", "X", "X"},
+		{"(?:a{1000}){1,2}?", "X", "X" + upper},
+		{"(a{1000}){1,2}", "[$1]", "[" + upper + "]"},
+		{"(?<last>a{1000}){1,2}?", "[$<last>]", "[" + lower + "]" + upper},
+		{"(a{1000}){0,2}?", "[$1]", "[]" + value},
+	}
+	for _, test := range tests {
+		got, ok := templateRegexReplace(value, test.pattern, "i", test.replacement)
+		if !ok || got != test.want {
+			t.Errorf("%s: success %v, output length %d, want %d", test.pattern, ok, len(got), len(test.want))
+		}
+	}
+}
