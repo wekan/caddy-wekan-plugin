@@ -1,4 +1,6 @@
 {
+  "filter-no-due-date": "ۋاقتى توشمىغان",
+  "filter-overdue": "ۋاقتى ئۆتۈپ كەتتى",
   "keyboard-shortcuts": "كۇنۇپكا تاختىسى تېزلەتمىسى",
   "shortcut-edit-due-date": "ئېچىلغان كارتىنىڭ قەرەلى توشىدىغان چېسلانى تەھرىرلەش",
   "shortcut-show-shortcuts": "بۇ تېزلەتمە تىزىملىكىنى ئېلىپ كېلىڭ",

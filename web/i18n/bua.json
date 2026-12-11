@@ -1,4 +1,6 @@
 {
+  "filter-no-due-date": "Дүүргэхэ үдэргүй",
+  "filter-overdue": "Хугацаа үнгэрһэн",
   "keyboard-shortcuts": "Гарһаа түргэн тушаалнууд",
   "shortcut-edit-due-date": "Нээлтэтэй карточкын дүүргэхэ үдэрые хубилгаха",
   "shortcut-show-shortcuts": "Энэ түргэн тушаалнуудай жагсаалта харуулха",

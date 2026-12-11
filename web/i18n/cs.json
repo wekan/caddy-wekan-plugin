@@ -1,4 +1,6 @@
 {
+  "filter-no-due-date": "Bez termínu",
+  "filter-overdue": "po termínu",
   "keyboard-shortcuts": "Klávesové zkratky",
   "shortcut-edit-due-date": "Upravit termín dokončení otevřené karty",
   "shortcut-show-shortcuts": "Otevřít tento seznam odkazů",

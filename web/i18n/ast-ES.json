@@ -1,4 +1,6 @@
 {
+  "filter-no-due-date": "Sin fecha de vencimiento",
+  "filter-overdue": "Atrasado",
   "keyboard-shortcuts": "Atajos de teclado",
   "shortcut-edit-due-date": "Editar la data de vencimientu de la tarxeta abierta",
   "shortcut-show-shortcuts": "Amosar esta llista d’atayos",

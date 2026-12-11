@@ -1,4 +1,6 @@
 {
+  "filter-no-due-date": "Epemugarik ez",
+  "filter-overdue": "Atzeratuta",
   "keyboard-shortcuts": "Teklatu laster-bideak",
   "shortcut-edit-due-date": "Editatu irekitako txartelaren epemuga",
   "shortcut-show-shortcuts": "Erakutsi lasterbideen zerrenda hau",

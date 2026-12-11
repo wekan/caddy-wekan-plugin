@@ -1,4 +1,6 @@
 {
+  "filter-no-due-date": "Bez termiņa",
+  "filter-overdue": "Nokavēts",
   "keyboard-shortcuts": "Karstie taustiņi",
   "shortcut-edit-due-date": "Rediģēt atvērtās kartiņas termiņu",
   "shortcut-show-shortcuts": "Atvērt saīšņu sarakstu",

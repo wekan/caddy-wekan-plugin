@@ -1,4 +1,6 @@
 {
+  "filter-no-due-date": "নির্ধারিত তারিখ নেই",
+  "filter-overdue": "সময় পেরিয়ে গেছে",
   "keyboard-shortcuts": "কীবোর্ড শর্টকাট",
   "shortcut-edit-due-date": "খোলা কার্ডের নির্ধারিত তারিখ সম্পাদনা করুন",
   "shortcut-show-shortcuts": "এই শর্টকাট তালিকা দেখান",

@@ -1,4 +1,6 @@
 {
+  "filter-no-due-date": "Без рок",
+  "filter-overdue": "Со поминат рок",
   "keyboard-shortcuts": "Кратенки на тастатурата",
   "shortcut-edit-due-date": "Уреди го рокот на отворената карта",
   "shortcut-show-shortcuts": "Прикажи го овој список со кратенки",

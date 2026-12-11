@@ -1,4 +1,6 @@
 {
+  "filter-no-due-date": "Eingin freist",
+  "filter-overdue": "Freistin farin",
   "keyboard-shortcuts": "Knappaborðssnarvegir",
   "shortcut-edit-due-date": "Broyt freistina á opna kortinum",
   "shortcut-show-shortcuts": "Vís henda snarvegalistan",

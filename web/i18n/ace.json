@@ -1,4 +1,6 @@
 {
+  "filter-no-due-date": "hana tanggai tempo",
+  "filter-overdue": "Ka leupah tempo",
   "keyboard-shortcuts": "Pinteuh keyboard",
   "shortcut-edit-due-date": "Gantoe tanggai akhé kad nyang ka teupeuhah",
   "shortcut-show-shortcuts": "Peuleumah senarai pintasan nyoe",

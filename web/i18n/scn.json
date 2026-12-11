@@ -1,4 +1,6 @@
 {
+  "filter-no-due-date": "Senza data dâ scadenza",
+  "filter-overdue": "Scaduta",
   "keyboard-shortcuts": "Scurciatoi dâ tastiera",
   "shortcut-edit-due-date": "Cancia la data dâ scadenza dâ carta aperta",
   "shortcut-show-shortcuts": "Apri chista lista di scorciatoie",

@@ -1,4 +1,6 @@
 {
+  "filter-no-due-date": "သတ်မှတ်ရက်မရှိ",
+  "filter-overdue": "ရက်ကျော်",
   "keyboard-shortcuts": "ကီးဘုတ်ဖြတ်လမ်းများ",
   "shortcut-edit-due-date": "ဖွင့်ထားသောကတ်၏ သတ်မှတ်ရက်ကို ပြင်ဆင်ရန်",
   "shortcut-show-shortcuts": "ဤဖြတ်လမ်းစာရင်းကို ပြရန်",

@@ -1,4 +1,6 @@
 {
+  "filter-no-due-date": "Enginn skiladagur",
+  "filter-overdue": "Komið fram yfir skiladag",
   "keyboard-shortcuts": "Flýtilyklar",
   "shortcut-edit-due-date": "Breyta skiladegi opna spjaldsins",
   "shortcut-show-shortcuts": "Sýna þennan flýtilykla-lista",

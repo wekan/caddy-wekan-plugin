@@ -1,4 +1,6 @@
 {
+  "filter-no-due-date": "Бе муҳлати анҷом",
+  "filter-overdue": "Муҳлат гузаштааст",
   "keyboard-shortcuts": "Миёнбурҳои клавиатура",
   "shortcut-edit-due-date": "Таҳрири муҳлати анҷоми корти кушода",
   "shortcut-show-shortcuts": "Нишон додани ин рӯйхати миёнбурҳо",

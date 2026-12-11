@@ -1,4 +1,6 @@
 {
+  "filter-no-due-date": "Gjin ferfaldatum",
+  "filter-overdue": "Efterstallich",
   "keyboard-shortcuts": "Toetseboerd fluchtoetsen",
   "shortcut-edit-due-date": "Bewurkje de ferfaldatum fan de iepen kaart",
   "shortcut-show-shortcuts": "Bring dizze fluchtoetslist op",

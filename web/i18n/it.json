@@ -1,4 +1,6 @@
 {
+  "filter-no-due-date": "Senza data scadenza",
+  "filter-overdue": "Scaduta",
   "keyboard-shortcuts": "Scorciatoie da tastiera",
   "shortcut-edit-due-date": "Modifica la data di scadenza della scheda aperta",
   "shortcut-show-shortcuts": "Apri questa lista di scorciatoie",

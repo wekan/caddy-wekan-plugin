@@ -1,4 +1,6 @@
 {
+  "filter-no-due-date": "بێ بەرواری کۆتایی",
+  "filter-overdue": "کاتی تێپەڕیوە",
   "keyboard-shortcuts": "قەدبڕەکانی تەختەکلیل",
   "shortcut-edit-due-date": "دەستکاری بەرواری کۆتایی کارتە کراوەکە بکە",
   "shortcut-show-shortcuts": "ئەم لیستی قەدبڕانە پیشان بدە",

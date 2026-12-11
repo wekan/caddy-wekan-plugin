@@ -1,4 +1,6 @@
 {
+  "filter-no-due-date": "אין מועד סיום",
+  "filter-overdue": "מועד הסיום עבר",
   "keyboard-shortcuts": "קיצורי מקלדת",
   "shortcut-edit-due-date": "עריכת תאריך היעד של הכרטיס הפתוח",
   "shortcut-show-shortcuts": "העלאת רשימת קיצורים זו",

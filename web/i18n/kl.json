@@ -1,4 +1,6 @@
 {
+  "filter-no-due-date": "Killigititaqanngilaq",
+  "filter-overdue": "Killigititaq qaangiuppoq",
   "keyboard-shortcuts": "Naqitassanik aqqutissat",
   "shortcut-edit-due-date": "Kortip ammasup killigititaa allanngortiguk",
   "shortcut-show-shortcuts": "Naqitassanik aqqutissat allattorsimaffiat takutiguk",

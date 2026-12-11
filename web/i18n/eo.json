@@ -1,4 +1,6 @@
 {
+  "filter-no-due-date": "Sen limdato",
+  "filter-overdue": "Malfrua",
   "keyboard-shortcuts": "Klavaraj fulmoklavoj",
   "shortcut-edit-due-date": "Redakti la limdaton de la malfermita karto",
   "shortcut-show-shortcuts": "Montri ĉi tiun liston de fulmoklavoj",

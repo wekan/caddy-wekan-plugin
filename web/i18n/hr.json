@@ -1,4 +1,6 @@
 {
+  "filter-no-due-date": "Bez roka",
+  "filter-overdue": "Rok je prošao",
   "keyboard-shortcuts": "Tipkovnički prečaci",
   "shortcut-edit-due-date": "Uredi datum dospijeća otvorene kartice",
   "shortcut-show-shortcuts": "Prikaži ovaj popis prečaca",

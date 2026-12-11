@@ -1,4 +1,6 @@
 {
+  "filter-no-due-date": "గడువు తేదీ లేదు",
+  "filter-overdue": "గడువు దాటిపోయింది",
   "keyboard-shortcuts": "కీబోర్డ్ సత్వరమార్గాలు",
   "shortcut-edit-due-date": "తెరిచి ఉన్న కార్డు గడువు తేదీని సవరించండి",
   "shortcut-show-shortcuts": "ఈ సత్వరమార్గాల జాబితాను తీసుకురండి",

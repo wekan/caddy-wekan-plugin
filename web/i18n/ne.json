@@ -1,4 +1,6 @@
 {
+  "filter-no-due-date": "अन्तिम मिति छैन",
+  "filter-overdue": "म्याद नाघेको",
   "keyboard-shortcuts": "किबोर्ड सर्टकटहरू",
   "shortcut-edit-due-date": "खुला कार्डको अन्तिम मिति सम्पादन गर्नुहोस्",
   "shortcut-show-shortcuts": "यो सर्टकट सूची देखाउनुहोस्",

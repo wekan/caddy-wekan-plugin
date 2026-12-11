@@ -1,4 +1,6 @@
 {
+  "filter-no-due-date": "Taariikh kama dambays ah ma jiro",
+  "filter-overdue": "Waqtigu dhaafay",
   "keyboard-shortcuts": "Gaabiyeyaasha kiiboodhka",
   "shortcut-edit-due-date": "Wax ka beddel taariikhda kama dambaysta ah ee kaarka furan",
   "shortcut-show-shortcuts": "Soo bandhig liiskan gaabiyeyaasha",

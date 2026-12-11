@@ -95,7 +95,14 @@ func parseBoardFilter(q url.Values, b *Board) boardFilter {
 			}
 		}
 	}
-	if preset := q.Get("duePreset"); preset == "previousweek" || preset == "nextmonth" {
+	switch preset := q.Get("duePreset"); preset {
+	case "noDate":
+		f.DuePreset = preset
+		f.DueSelector = bson.M{"dueAt": nil}
+	case "past":
+		f.DuePreset = preset
+		f.DueSelector = bson.M{"dueAt": bson.M{"$type": 9, "$lte": time.Now().UTC()}}
+	case "previousweek", "nextmonth":
 		start, startErr := time.Parse(time.RFC3339, q.Get("dueFrom"))
 		end, endErr := time.Parse(time.RFC3339, q.Get("dueUntil"))
 		if startErr == nil && endErr == nil && start.Before(end) {

@@ -1,4 +1,6 @@
 {
+  "filter-no-due-date": "Sin calendata de vencimiento",
+  "filter-overdue": "Atrasado",
   "keyboard-shortcuts": "Atajos de teclado",
   "shortcut-edit-due-date": "Cambiar la calendata de vencimiento d’a tarcheta ubierta",
   "shortcut-show-shortcuts": "Mostrar ista lista de atajos",

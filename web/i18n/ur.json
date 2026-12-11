@@ -1,4 +1,6 @@
 {
+  "filter-no-due-date": "کوئی مقررہ تاریخ نہیں",
+  "filter-overdue": "مقررہ تاریخ گزر چکی",
   "keyboard-shortcuts": "کی بورڈ شارٹ کٹس",
   "shortcut-edit-due-date": "کھلے ہوئے کارڈ کی مقررہ تاریخ میں ترمیم کریں",
   "shortcut-show-shortcuts": "شارٹ کٹس کی یہ فہرست کھولیں",

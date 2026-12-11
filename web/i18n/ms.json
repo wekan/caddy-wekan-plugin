@@ -1,4 +1,6 @@
 {
+  "filter-no-due-date": "tiada tarikh tamat",
+  "filter-overdue": "Lewat",
   "keyboard-shortcuts": "Pintasan papan kekunci",
   "shortcut-edit-due-date": "Edit tarikh tamat kad yang dibuka",
   "shortcut-show-shortcuts": "Papar senarai pintasan ini",

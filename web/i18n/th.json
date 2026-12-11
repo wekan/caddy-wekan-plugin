@@ -1,4 +1,6 @@
 {
+  "filter-no-due-date": "ไม่มีวันครบกำหนด",
+  "filter-overdue": "เกินกำหนด",
   "keyboard-shortcuts": "แป้นพิมพ์ลัด",
   "shortcut-edit-due-date": "แก้ไขวันครบกำหนดของการ์ดที่เปิดอยู่",
   "shortcut-show-shortcuts": "นำรายการทางลัดนี้ขึ้น",

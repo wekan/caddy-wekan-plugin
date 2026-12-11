@@ -1,4 +1,6 @@
 {
+  "filter-no-due-date": "期限なし",
+  "filter-overdue": "期限切れ",
   "keyboard-shortcuts": "キーボード・ショートカット",
   "shortcut-edit-due-date": "開いているカードの期限を編集",
   "shortcut-show-shortcuts": "このショートカットリストを表示する",

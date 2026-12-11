@@ -1,4 +1,6 @@
 {
+  "filter-no-due-date": "कवनो नियत तारीख नइखे",
+  "filter-overdue": "नियत समय बीत गइल",
   "keyboard-shortcuts": "कुंजीपटल छोट रास्ता",
   "shortcut-edit-due-date": "खुलल कार्ड के नियत तारीख बदलीं",
   "shortcut-show-shortcuts": "ई छोट रास्ता सूची देखाईं",

@@ -1,4 +1,6 @@
 {
+  "filter-no-due-date": "དུས་ཚོད་ཚང་ཚེས་མེད།",
+  "filter-overdue": "དུས་ཚོད་ཡོལ།",
   "keyboard-shortcuts": "མཐེབ་གཞོང་མགྱོགས་ཐབས།",
   "shortcut-edit-due-date": "ཁ་ཕྱེ་ཟིན་པའི་ཤོག་བྱང་གི་དུས་བཀག་ཚེས་གྲངས་བཟོ་བཅོས་བྱེད།",
   "shortcut-show-shortcuts": "མགྱོགས་ཐབས་ཐོ་གཞུང་འདི་སྟོན།",

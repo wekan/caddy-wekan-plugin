@@ -1,4 +1,6 @@
 {
+  "filter-no-due-date": "Muddati yo'q",
+  "filter-overdue": "Muddati o'tgan",
   "keyboard-shortcuts": "Klaviatura yorliqlari",
   "shortcut-edit-due-date": "Ochiq kartaning tugash sanasini tahrirlash",
   "shortcut-show-shortcuts": "Ushbu yorliqlar ro'yxatini keltiring",

@@ -1,4 +1,6 @@
 {
+  "filter-no-due-date": "Hindi takdang petsa",
+  "filter-overdue": "Lampas sa takda",
   "keyboard-shortcuts": "Keypisara shortcuts",
   "shortcut-edit-due-date": "Baguhin ang takdang petsa ng nakabukas na kard",
   "shortcut-show-shortcuts": "Bring up ito shortcuts listahan",

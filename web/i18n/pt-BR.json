@@ -1,4 +1,6 @@
 {
+  "filter-no-due-date": "Sem prazo final",
+  "filter-overdue": "Atrasado",
   "keyboard-shortcuts": "Atalhos do teclado",
   "shortcut-edit-due-date": "Editar o prazo final do cartão aberto",
   "shortcut-show-shortcuts": "Mostrar lista de atalhos",

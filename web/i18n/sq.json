@@ -1,4 +1,6 @@
 {
+  "filter-no-due-date": "Pa afat",
+  "filter-overdue": "Me afat të kaluar",
   "keyboard-shortcuts": "Shkurtoret e tastierës",
   "shortcut-edit-due-date": "Ndrysho afatin e kartës së hapur",
   "shortcut-show-shortcuts": "Shfaq këtë listë shkurtoresh",

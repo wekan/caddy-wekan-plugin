@@ -1,4 +1,6 @@
 {
+  "filter-no-due-date": "ಕೊನೆಯ ದಿನಾಂಕವಿಲ್ಲ",
+  "filter-overdue": "ಅವಧಿ ಮೀರಿದೆ",
   "keyboard-shortcuts": "ಕೀಲಿಮಣೆ ಶಾರ್ಟ್‌ಕಟ್‌ಗಳು",
   "shortcut-edit-due-date": "ತೆರೆದಿರುವ ಕಾರ್ಡ್‌ನ ಕೊನೆಯ ದಿನಾಂಕವನ್ನು ಸಂಪಾದಿಸಿ",
   "shortcut-show-shortcuts": "ಈ ಶಾರ್ಟ್‌ಕಟ್ ಪಟ್ಟಿಯನ್ನು ತೋರಿಸಿ",

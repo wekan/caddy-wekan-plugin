@@ -1,4 +1,6 @@
 {
+  "filter-no-due-date": "Үтәү вакыты юк",
+  "filter-overdue": "Үтәү вакыты узган",
   "keyboard-shortcuts": "Клавиатура кыска юллары",
   "shortcut-edit-due-date": "Ачык карточканың үтәү вакытын үзгәртү",
   "shortcut-show-shortcuts": "Бу кыска юллар исемлеген ачу",

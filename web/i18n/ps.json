@@ -1,4 +1,6 @@
 {
+  "filter-no-due-date": "وروستۍ نېټه نشته",
+  "filter-overdue": "له وخته تېر",
   "keyboard-shortcuts": "د کيبورډ لنډلارې",
   "shortcut-edit-due-date": "د پرانیستي کارت وروستۍ نېټه سمول",
   "shortcut-show-shortcuts": "د لنډلارو دا لړليک راښکاره کړئ",

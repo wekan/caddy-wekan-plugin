@@ -1,4 +1,6 @@
 {
+  "filter-no-due-date": "Son tarix yoxdur",
+  "filter-overdue": "Vaxtı keçmiş",
   "keyboard-shortcuts": "Klaviatura qısa yolları",
   "shortcut-edit-due-date": "Açıq kartın son tarixini redaktə et",
   "shortcut-show-shortcuts": "Bu qısayollar siyahısını gətirin",

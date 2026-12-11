@@ -1,4 +1,6 @@
 {
+  "filter-no-due-date": "Brak terminu",
+  "filter-overdue": "Termin minął",
   "keyboard-shortcuts": "Skróty klawiaturowe",
   "shortcut-edit-due-date": "Zmiyn datã wykōnanio ôtwartej karty",
   "shortcut-show-shortcuts": "Pokŏż tã listã skrōtōw",

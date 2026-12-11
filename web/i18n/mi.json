@@ -1,4 +1,6 @@
 {
+  "filter-no-due-date": "Kāore he rā tika",
+  "filter-overdue": "Kua hipa te wā",
   "keyboard-shortcuts": "Ngā pokatata papapātuhi",
   "shortcut-edit-due-date": "Whakatika i te rā kati o te kāri kua tuwhera",
   "shortcut-show-shortcuts": "Whakaputa i tēnei rārangi pokatata",

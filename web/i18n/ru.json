@@ -1,4 +1,6 @@
 {
+  "filter-no-due-date": "Без срока выполнения",
+  "filter-overdue": "Просрочено",
   "keyboard-shortcuts": "Сочетания клавиш",
   "shortcut-edit-due-date": "Изменить срок выполнения открытой карточки",
   "shortcut-show-shortcuts": "Поднять список ярлыков",

@@ -1,4 +1,6 @@
 {
+  "filter-no-due-date": "Ii mearreáigi",
+  "filter-overdue": "Mearreáigi lea mannan",
   "keyboard-shortcuts": "Boallobeavde-oanehisgeainnut",
   "shortcut-edit-due-date": "Rievdat rabas goartta mearreáiggi",
   "shortcut-show-shortcuts": "Čájet dán oanehisgeaidnolistu",

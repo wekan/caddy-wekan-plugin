@@ -1,4 +1,6 @@
 {
+  "filter-no-due-date": "कोई नियत तिथि नहीं",
+  "filter-overdue": "अतिदेय",
   "keyboard-shortcuts": "Keyबोर्ड shortcuts",
   "shortcut-edit-due-date": "खुले कार्ड की नियत तिथि संपादित करें",
   "shortcut-show-shortcuts": "Bring up  यह shortcuts list",

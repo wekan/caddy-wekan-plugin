@@ -1,4 +1,6 @@
 {
+  "filter-no-due-date": "e-e fanele siku",
+  "filter-overdue": "Hundzile nkarhi",
   "keyboard-shortcuts": "Tindlela to koma ta khibodi",
   "shortcut-edit-due-date": "Cinca siku ro hetelela ra khadi leri pfuriweke",
   "shortcut-show-shortcuts": "Pfula nxaxamelo lowu wa tindlela to hatlisa",

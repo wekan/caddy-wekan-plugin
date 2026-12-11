@@ -1,4 +1,6 @@
 {
+  "filter-no-due-date": "അവസാന തീയതിയില്ല",
+  "filter-overdue": "കാലഹരണപ്പെട്ടു",
   "keyboard-shortcuts": "കീബോർഡ് കുറുക്കുവഴികൾ",
   "shortcut-edit-due-date": "തുറന്നിരിക്കുന്ന കാർഡിന്റെ അവസാന തീയതി തിരുത്തുക",
   "shortcut-show-shortcuts": "ഈ കുറുക്കുവഴിപ്പട്ടിക കാണിക്കുക",

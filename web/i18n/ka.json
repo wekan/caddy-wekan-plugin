@@ -1,4 +1,6 @@
 {
+  "filter-no-due-date": "ვადის თარიღის გარეშე",
+  "filter-overdue": "ვადაგადაცილებული",
   "keyboard-shortcuts": "კლავიატურის კომბინაციები",
   "shortcut-edit-due-date": "გახსნილი ბარათის ვადის შეცვლა",
   "shortcut-show-shortcuts": "ამ მალსახმობების სიის გამოტანა",

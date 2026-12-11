@@ -1,4 +1,6 @@
 {
+  "filter-no-due-date": "መወዳእታ ዕለት የለን",
+  "filter-overdue": "ግዜኡ ዝሓለፈ",
   "keyboard-shortcuts": "ኣሕጽሮተ መፍትሕ ሰሌዳ",
   "shortcut-edit-due-date": "አምዐል መዋዕድ ናይ ክፉት ወረቀት ካርድ ቀይር",
   "shortcut-show-shortcuts": "እዚ ዝርዝር ኣሕጽሮተ መንገዲ ኣርኢ",

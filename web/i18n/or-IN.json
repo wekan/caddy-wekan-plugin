@@ -1,4 +1,6 @@
 {
+  "filter-no-due-date": "କୌଣସି ଧାର୍ଯ୍ୟ ତାରିଖ ନାହିଁ",
+  "filter-overdue": "ସମୟସୀମା",
   "keyboard-shortcuts": "କୀବୋର୍ଡ୍ ସର୍ଟକଟ୍",
   "shortcut-edit-due-date": "ଖୋଲା କାର୍ଡର ଧାର୍ଯ୍ୟ ତାରିଖ ସଂପାଦନ କରନ୍ତୁ",
   "shortcut-show-shortcuts": "ଏହି ସର୍ଟକଟ୍ ତାଲିକା ଆଣ",

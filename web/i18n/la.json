@@ -1,4 +1,6 @@
 {
+  "filter-no-due-date": "Sine die debito",
+  "filter-overdue": "Dies debitus praeteriit",
   "keyboard-shortcuts": "Compendia claviaturae",
   "shortcut-edit-due-date": "Muta diem debitum chartae apertae",
   "shortcut-show-shortcuts": "Monstra hunc indicem compendiorum",

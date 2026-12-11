@@ -1,4 +1,6 @@
 {
+  "filter-no-due-date": "Nogat det bilong pinis",
+  "filter-overdue": "Taim bilong pinis i lus pinis",
   "keyboard-shortcuts": "Ol sotkat bilong kibot",
   "shortcut-edit-due-date": "Senisim de wok i mas pinis bilong kat i stap op",
   "shortcut-show-shortcuts": "Soim dispela lis bilong ol sotkat",

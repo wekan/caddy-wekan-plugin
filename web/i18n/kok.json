@@ -1,4 +1,6 @@
 {
+  "filter-no-due-date": "निमाणी तारीख ना",
+  "filter-overdue": "वेळ सरली",
   "keyboard-shortcuts": "कळफलक लघुमार्ग",
   "shortcut-edit-due-date": "उगडिल्ल्या कार्डाची निमाणी तारीख बदलात",
   "shortcut-show-shortcuts": "ही लघुमार्ग वळेरी दाखयात",

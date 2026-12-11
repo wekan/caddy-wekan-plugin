@@ -1,4 +1,6 @@
 {
+  "filter-no-due-date": "Вӗҫленӳ кунӗ ҫук",
+  "filter-overdue": "Вӑхӑт иртнӗ",
   "keyboard-shortcuts": "Клавиатура кӗске ҫулӗсем",
   "shortcut-edit-due-date": "Уҫӑ карточкӑн вӗҫленӳ кунне улӑштарас",
   "shortcut-show-shortcuts": "Кӗске ҫулсен ҫак списокне кӑтартас",

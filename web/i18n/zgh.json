@@ -1,4 +1,6 @@
 {
+  "filter-no-due-date": "ⵓⵔ ⵉⵍⵍⵉ ⵓⵙⴰⴽⵓⴷ ⴰⵎⴳⴳⴰⵔⵓ",
+  "filter-overdue": "ⵢⴻⵄⴷⴷⴰ",
   "keyboard-shortcuts": "ⵉⵙⵓⵏⴰⴼ ⵏ ⵜⵏⴰⵙⵜ",
   "shortcut-edit-due-date": "ⵙⵏⴼⵍ ⴰⵙⴰⴽⵓⴷ ⴰⵎⴳⴳⴰⵔⵓ ⵏ ⵜⴽⴰⵔⴹⴰ ⵉⵔⵥⵎⵏ",
   "shortcut-show-shortcuts": "ⵙⴽⵏ ⵜⴰⵍⴳⴰⵎⵜ ⴰⴷ ⵏ ⵉⵙⵓⵏⴰⴼ",

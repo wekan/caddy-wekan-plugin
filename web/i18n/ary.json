@@ -1,4 +1,6 @@
 {
+  "filter-no-due-date": "بلا تاريخ استحقاق",
+  "filter-overdue": "فات الأجل ديالها",
   "keyboard-shortcuts": "اختصار لوحة المفاتيح",
   "shortcut-edit-due-date": "بدّل تاريخ الاستحقاق ديال البطاقة المحلولة",
   "shortcut-show-shortcuts": "عرض قائمة الإختصارات ،تلك",

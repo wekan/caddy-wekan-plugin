@@ -1,4 +1,6 @@
 {
+  "filter-no-due-date": "Geen vervaldatum",
+  "filter-overdue": "verlopen",
   "keyboard-shortcuts": "Toetsenbord snelkoppelingen",
   "shortcut-edit-due-date": "De vervaldatum van de geopende kaart wijzigen",
   "shortcut-show-shortcuts": "Haal lijst met snelkoppelingen tevoorschijn",

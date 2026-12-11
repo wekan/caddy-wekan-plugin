@@ -1,4 +1,6 @@
 {
+  "filter-no-due-date": "Ayikho idethi yamanqamu",
+  "filter-overdue": "Sekwephuzile",
   "keyboard-shortcuts": "Izinqamuleli zekhibhodi",
   "shortcut-edit-due-date": "Hlela idethi yamanqamu yekhadi elivuliwe",
   "shortcut-show-shortcuts": "Letha lolu hlu lwezinqamuleli",

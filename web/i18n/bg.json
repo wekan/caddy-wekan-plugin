@@ -1,4 +1,6 @@
 {
+  "filter-no-due-date": "Без краен срок",
+  "filter-overdue": "Просрочени",
   "keyboard-shortcuts": "Преки пътища с клавиатурата",
   "shortcut-edit-due-date": "Редактиране на крайния срок на отворената карта",
   "shortcut-show-shortcuts": "Показване на този списък с клавишни комбинации",

@@ -1,4 +1,6 @@
 {
+  "filter-no-due-date": "Akula suku lokuphela",
+  "filter-overdue": "Sekudlule isikhathi",
   "keyboard-shortcuts": "Izinqamuleli zekhibhodi",
   "shortcut-edit-due-date": "Tshintsha usuku lokuphela lwekhadi elivuliweyo",
   "shortcut-show-shortcuts": "Vula lolu luhlu lwezinqamuleli",

@@ -1,4 +1,6 @@
 {
+  "filter-no-due-date": "Мерзімі жоқ",
+  "filter-overdue": "Мерзімі өткен",
   "keyboard-shortcuts": "Пернетақта төте жолдары",
   "shortcut-edit-due-date": "Ашық картаның аяқталу күнін өңдеу",
   "shortcut-show-shortcuts": "Осы төте жолдар тізімін көрсету",

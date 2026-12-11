@@ -1,4 +1,6 @@
 {
+  "filter-no-due-date": "Без тэрміну выканання",
+  "filter-overdue": "Пратэрмінавана",
   "keyboard-shortcuts": "Клавіятурныя скароты",
   "shortcut-edit-due-date": "Змяніць тэрмін выканання адкрытай карткі",
   "shortcut-show-shortcuts": "Паказаць гэты спіс скаротаў",

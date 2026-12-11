@@ -1,4 +1,6 @@
 {
+  "filter-no-due-date": "Үтәү датаһы юҡ",
+  "filter-overdue": "Ваҡыты үткән",
   "keyboard-shortcuts": "Клавиатура ҡыҫҡартыуҙары",
   "shortcut-edit-due-date": "Асыҡ карточканың үтәү датаһын үҙгәртергә",
   "shortcut-show-shortcuts": "Ҡыҫҡа юлдар исемлеген асырға",

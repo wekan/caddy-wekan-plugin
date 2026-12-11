@@ -1,4 +1,6 @@
 {
+  "filter-no-due-date": "Brez roka",
+  "filter-overdue": "Zapadlo",
   "keyboard-shortcuts": "Bližnjice",
   "shortcut-edit-due-date": "Uredi datum zapadlosti odprte kartice",
   "shortcut-show-shortcuts": "Prikaži seznam bližnjic",

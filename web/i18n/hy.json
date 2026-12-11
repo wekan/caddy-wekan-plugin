@@ -1,4 +1,6 @@
 {
+  "filter-no-due-date": "Ժամկետ չկա",
+  "filter-overdue": "Ժամկետանց",
   "keyboard-shortcuts": "Ստեղնաշարի դյուրանցումներ",
   "shortcut-edit-due-date": "Խմբագրել բաց քարտի վերջնաժամկետը",
   "shortcut-show-shortcuts": "Բերե՛ք այս դյուրանցումների ցանկը",

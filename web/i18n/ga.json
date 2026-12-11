@@ -1,4 +1,6 @@
 {
+  "filter-no-due-date": "Gan spriocdháta",
+  "filter-overdue": "Thar téarma",
   "keyboard-shortcuts": "Aicearraí méarchláir",
   "shortcut-edit-due-date": "Cuir spriocdháta an chárta oscailte in eagar",
   "shortcut-show-shortcuts": "Taispeáin an liosta aicearraí seo",

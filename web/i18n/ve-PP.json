@@ -1,4 +1,6 @@
 {
+  "filter-no-due-date": "Ei ole märaigan päivmärad",
+  "filter-overdue": "Märaig om männu",
   "keyboard-shortcuts": "Klaviaturan käskud",
   "shortcut-edit-due-date": "Vajehta avaidud kartan märaigan päivmär",
   "shortcut-show-shortcuts": "Ozuta nece klaviaturan käskuiden lugetiž",

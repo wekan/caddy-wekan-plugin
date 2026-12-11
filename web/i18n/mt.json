@@ -1,4 +1,6 @@
 {
+  "filter-no-due-date": "L-ebda data ta’ skadenza",
+  "filter-overdue": "Skaduti",
   "keyboard-shortcuts": "Taqsiriet tat-tastiera",
   "shortcut-edit-due-date": "Editja d-data ta’ skadenza tal-karta miftuħa",
   "shortcut-show-shortcuts": "Uri din il-lista ta’ shortcuts",

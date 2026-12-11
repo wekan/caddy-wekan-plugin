@@ -272,6 +272,18 @@
               input.js-due-preset.js-due-unrestricted(type="radio", name="filter-due", value="")
             span {{t $.L "filter-due-any"}}
           label.filter-native-choice
+            if eq .DuePreset "noDate"
+              input.js-due-preset.js-toggle-no-due-date-filter(type="radio", name="filter-due", value="noDate", checked)
+            else
+              input.js-due-preset.js-toggle-no-due-date-filter(type="radio", name="filter-due", value="noDate")
+            span {{t $.L "filter-no-due-date"}}
+          label.filter-native-choice
+            if eq .DuePreset "past"
+              input.js-due-preset.js-toggle-overdue-filter(type="radio", name="filter-due", value="past", checked)
+            else
+              input.js-due-preset.js-toggle-overdue-filter(type="radio", name="filter-due", value="past")
+            span {{t $.L "filter-overdue"}}
+          label.filter-native-choice
             if eq .DuePreset "previousweek"
               input.js-due-preset.js-toggle-due-previous-week-filter(type="radio", name="filter-due", value="previousweek", checked)
             else

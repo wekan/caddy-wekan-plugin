@@ -1,4 +1,6 @@
 {
+  "filter-no-due-date": "Žadyn termin dospěća",
+  "filter-overdue": "Zapozdźene",
   "keyboard-shortcuts": "Tastowe skrótšenki",
   "shortcut-edit-due-date": "Termin spadnjenja wočinjeneje kartki změnić",
   "shortcut-show-shortcuts": "Tutu lisćinu tastowych skrótšenkow wočinić",

@@ -1,4 +1,6 @@
 {
+  "filter-no-due-date": "Pas de date d'échéance",
+  "filter-overdue": "Échue",
   "keyboard-shortcuts": "Raccourcis clavier",
   "shortcut-edit-due-date": "Modifier la date d’échéance de la carte ouverte",
   "shortcut-show-shortcuts": "Afficher cette liste de raccourcis",

@@ -1,4 +1,6 @@
 {
+  "filter-no-due-date": "Бүтэрэр болдьоҕо суох",
+  "filter-overdue": "Болдьоҕо ааспыт",
   "keyboard-shortcuts": "Кылабыатура кылгас баттаныылара",
   "shortcut-edit-due-date": "Аһаҕас карточка бүтэрэр болдьоҕун уларыт",
   "shortcut-show-shortcuts": "Кылгас баттаныылар испииһэгин көрдөр",

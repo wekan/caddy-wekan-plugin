@@ -1,4 +1,6 @@
 {
+  "filter-no-due-date": "Ha ho letsatsi la ho qetela",
+  "filter-overdue": "E fetilwe ke nako",
   "keyboard-shortcuts": "Dikgaoletso tsa keyboard",
   "shortcut-edit-due-date": "Fetola letsatsi la ho qetela la karete e butsoeng",
   "shortcut-show-shortcuts": "Bontsha lenane lena la dikgaoletso",

@@ -1,4 +1,6 @@
 {
+  "filter-no-due-date": "Бүтүрүү күнү жок",
+  "filter-overdue": "Мөөнөтү өткөн",
   "keyboard-shortcuts": "Баскычтоп жарлыктары",
   "shortcut-edit-due-date": "Ачык карточканын бүтүрүү күнүн өзгөртүү",
   "shortcut-show-shortcuts": "Бул жарлыктар тизмесин көрсөтүү",

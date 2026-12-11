@@ -1,4 +1,6 @@
 {
+  "filter-no-due-date": "Không có ngày đến hạn",
+  "filter-overdue": "Quá hạn",
   "keyboard-shortcuts": "Các phím tắt",
   "shortcut-edit-due-date": "Chỉnh sửa ngày đến hạn của thẻ đang mở",
   "shortcut-show-shortcuts": "Hiển thị danh sách phím tắt",

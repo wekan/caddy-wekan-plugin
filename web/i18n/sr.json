@@ -1,4 +1,6 @@
 {
+  "filter-no-due-date": "Где није постављен рок",
+  "filter-overdue": "Где је пробијен рок",
   "keyboard-shortcuts": "Пречице на тастатури",
   "shortcut-edit-due-date": "Измени крајњи рок отворене картице",
   "shortcut-show-shortcuts": "Прикажи овај подсетник са пречицама",

@@ -1,4 +1,6 @@
 {
+  "filter-no-due-date": "Kein Fälligkeitsdatum",
+  "filter-overdue": "Überfällig",
   "keyboard-shortcuts": "Tastaturkürzel",
   "shortcut-edit-due-date": "Fälligkeitsdatum der geöffneten Karte bearbeiten",
   "shortcut-show-shortcuts": "Liste der Tastaturkürzel anzeigen",

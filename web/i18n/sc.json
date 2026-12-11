@@ -1,4 +1,6 @@
 {
+  "filter-no-due-date": "Sena data de iscadèntzia",
+  "filter-overdue": "Iscadida",
   "keyboard-shortcuts": "Incurtzaduras de tecladu",
   "shortcut-edit-due-date": "Càmbia sa data de iscadèntzia de sa carta aberta",
   "shortcut-show-shortcuts": "Aberi custa lista de curtzadòrgios",

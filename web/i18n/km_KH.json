@@ -1,4 +1,6 @@
 {
+  "filter-no-due-date": "គ្មានកាលបរិច្ឆេទកំណត់",
+  "filter-overdue": "ហួសកំណត់",
   "keyboard-shortcuts": "ផ្លូវកាត់ក្តារចុច",
   "shortcut-edit-due-date": "កែសម្រួលកាលបរិច្ឆេទផុតកំណត់នៃកាតដែលកំពុងបើក",
   "shortcut-show-shortcuts": "បង្ហាញបញ្ជីផ្លូវកាត់នេះ។",

@@ -1,4 +1,6 @@
 {
+  "filter-no-due-date": "Kee Verfallsdatum",
+  "filter-overdue": "Iwwerfälleg",
   "keyboard-shortcuts": "Tastaturofkierzungen",
   "shortcut-edit-due-date": "De Verfallsdatum vun der oppener Kaart änneren",
   "shortcut-show-shortcuts": "Lëscht den Tastaturkürzel uweisen",

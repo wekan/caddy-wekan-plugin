@@ -1,4 +1,6 @@
 {
+  "filter-no-due-date": "Nėra termino",
+  "filter-overdue": "Pavėluota",
   "keyboard-shortcuts": "Spartieji klavišai",
   "shortcut-edit-due-date": "Redaguoti atvertos kortelės terminą",
   "shortcut-show-shortcuts": "Iškvieskite šį sparčiųjų klavišų sąrašą",

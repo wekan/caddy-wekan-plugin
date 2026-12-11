@@ -1,4 +1,6 @@
 {
+  "filter-no-due-date": "Dim dyddiad dyledus",
+  "filter-overdue": "Hwyr",
   "keyboard-shortcuts": "Llwybrau byr bysellfwrdd",
   "shortcut-edit-due-date": "Golygu dyddiad dyledus y cerdyn agored",
   "shortcut-show-shortcuts": "Codwch y rhestr llwybrau byr hon",

@@ -1,4 +1,6 @@
 {
+  "filter-no-due-date": "Дуусах хугацаагүй",
+  "filter-overdue": "Хугацаа хэтэрсэн",
   "keyboard-shortcuts": "Гарын товчлолууд",
   "shortcut-edit-due-date": "Нээлттэй картын дуусах өдрийг засах",
   "shortcut-show-shortcuts": "Энэ товчлолын жагсаалтыг харуулах",

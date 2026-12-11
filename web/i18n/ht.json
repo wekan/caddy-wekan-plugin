@@ -1,4 +1,6 @@
 {
+  "filter-no-due-date": "San dat limit",
+  "filter-overdue": "Anreta",
   "keyboard-shortcuts": "Rakousi klavye",
   "shortcut-edit-due-date": "Modifye dat limit kat ki louvri a",
   "shortcut-show-shortcuts": "Montre lis rakousi sa a",

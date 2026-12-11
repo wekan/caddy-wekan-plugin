@@ -1,4 +1,6 @@
 {
+  "filter-no-due-date": "የማለቂያ ቀን የለም",
+  "filter-overdue": "ጊዜው ያለፈ",
   "keyboard-shortcuts": "የቁልፍ ሰሌዳ አቋራጮች",
   "shortcut-edit-due-date": "የተከፈተውን ካርድ የማለቂያ ቀን አርትዕ",
   "shortcut-show-shortcuts": "ይህን የአቋራጮች ዝርዝር አሳይ",

@@ -1,4 +1,6 @@
 {
+  "filter-no-due-date": "Nta tariki ntarengwa",
+  "filter-overdue": "Vyararengeje igihe",
   "keyboard-shortcuts": "Inzira ngufi za klavye",
   "shortcut-edit-due-date": "Hindura itariki ntarengwa y’ikarata yuguruye",
   "shortcut-show-shortcuts": "Erekana uru rutonde rw'inzira ngufi",

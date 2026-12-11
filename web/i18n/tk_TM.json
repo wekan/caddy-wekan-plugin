@@ -1,4 +1,6 @@
 {
+  "filter-no-due-date": "Bellenen senesi ýok",
+  "filter-overdue": "Wagtyň geçmegi",
   "keyboard-shortcuts": "Klawiatura salgylanmalary",
   "shortcut-edit-due-date": "Açyk kartyň bellenen senesini üýtgediň",
   "shortcut-show-shortcuts": "Bu gysga ýollaryň sanawyny getiriň",

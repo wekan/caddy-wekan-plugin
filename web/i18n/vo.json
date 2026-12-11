@@ -1,4 +1,6 @@
 {
+  "filter-no-due-date": "Termadat nonik",
+  "filter-overdue": "Tu lätik",
   "keyboard-shortcuts": "Klavabüds",
   "shortcut-edit-due-date": "Votükön däti finama kada maifik",
   "shortcut-show-shortcuts": "Jonön lisedi at klavabüdas",

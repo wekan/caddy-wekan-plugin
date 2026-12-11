@@ -1,4 +1,6 @@
 {
+  "filter-no-due-date": "Ei eräpäivää",
+  "filter-overdue": "Myöhässä",
   "keyboard-shortcuts": "Pikanäppäimet",
   "shortcut-edit-due-date": "Muokkaa avoimen kortin eräpäivää",
   "shortcut-show-shortcuts": "Tuo esiin tämä pikavalintalista",

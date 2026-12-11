@@ -1,4 +1,6 @@
 {
+  "filter-no-due-date": "නියමිත දිනයක් නැත",
+  "filter-overdue": "කල් ඉකුත් වී ඇත",
   "keyboard-shortcuts": "යතුරුපුවරු කෙටිමං",
   "shortcut-edit-due-date": "විවෘත කර ඇති කාඩ්පතේ නියමිත දිනය සංස්කරණය කරන්න",
   "shortcut-show-shortcuts": "මෙම කෙටිමං ලැයිස්තුව පෙන්වන්න",

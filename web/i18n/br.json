@@ -1,4 +1,6 @@
 {
+  "filter-no-due-date": "Deiziad termen ebet",
+  "filter-overdue": "Termen tremenet",
   "keyboard-shortcuts": "Boulevroù klavet",
   "shortcut-edit-due-date": "Kemmañ deiziad termen ar gartenn digor",
   "shortcut-show-shortcuts": "Diskouez ar roll berradennoù-mañ",

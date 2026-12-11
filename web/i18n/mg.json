@@ -1,4 +1,6 @@
 {
+  "filter-no-due-date": "Tsy misy daty voatondro",
+  "filter-overdue": "Tara",
   "keyboard-shortcuts": "Hitsin-dàlana fitendry",
   "shortcut-edit-due-date": "Ovay ny daty voatondron’ny karatra misokatra",
   "shortcut-show-shortcuts": "Asehoy ity lisitry ny hitsin-dàlana ity",

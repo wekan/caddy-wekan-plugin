@@ -1,4 +1,6 @@
 {
+  "filter-no-due-date": "Ingen forfallsdato",
+  "filter-overdue": "Forfalt",
   "keyboard-shortcuts": "Hurtigtaster",
   "shortcut-edit-due-date": "Rediger forfallsdatoen for det åpne kortet",
   "shortcut-show-shortcuts": "Ta frem denne snarveilisten",

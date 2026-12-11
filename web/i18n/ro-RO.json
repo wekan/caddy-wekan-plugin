@@ -1,4 +1,6 @@
 {
+  "filter-no-due-date": "Fără termen",
+  "filter-overdue": "Depășit",
   "keyboard-shortcuts": "Comenzi rapide de la tastatură",
   "shortcut-edit-due-date": "Editează data scadentă a cardului deschis",
   "shortcut-show-shortcuts": "Afișează această listă de scurtături",

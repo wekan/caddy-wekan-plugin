@@ -1,4 +1,6 @@
 {
+  "filter-no-due-date": "Pas de data de termin",
+  "filter-overdue": "En retard",
   "keyboard-shortcuts": "Drecs de clavièr",
   "shortcut-edit-due-date": "Modificar la data de fin de la carta dobèrta",
   "shortcut-show-shortcuts": "Mostrar aquesta lista d’acorchis",

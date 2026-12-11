@@ -1,4 +1,6 @@
 {
+  "filter-no-due-date": "بدون تاریخ مقرر",
+  "filter-overdue": "منقضی شده",
   "keyboard-shortcuts": "میانبر کلیدها",
   "shortcut-edit-due-date": "ویرایش تاریخ پایان کارت بازشده",
   "shortcut-show-shortcuts": "بالا آوردن میانبر این لیست",

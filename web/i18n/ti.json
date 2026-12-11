@@ -1,4 +1,6 @@
 {
+  "filter-no-due-date": "ዕለት ገደብ የለን",
+  "filter-overdue": "ገደቡ ዝሓለፈ",
   "keyboard-shortcuts": "ኣቋራጭ መፋትሕ",
   "shortcut-edit-due-date": "ናይቲ ዝተኸፍተ ካርድ ዕለት ገደብ ቀይር",
   "shortcut-show-shortcuts": "እዚ ዝርዝር ኣቋራጮት ኣርኢ",

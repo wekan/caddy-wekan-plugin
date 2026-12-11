@@ -1,4 +1,6 @@
 {
+  "filter-no-due-date": "呒没截止日期",
+  "filter-overdue": "逾期",
   "keyboard-shortcuts": "键盘快捷键",
   "shortcut-edit-due-date": "修改打开个卡片个截止日期",
   "shortcut-show-shortcuts": "显示搿份快捷键列表",

@@ -1,4 +1,6 @@
 {
+  "filter-no-due-date": "Waray due date",
+  "filter-overdue": "Lapas na ha deadline",
   "keyboard-shortcuts": "Mga keyboard shortcut",
   "shortcut-edit-due-date": "Igliwat an kataposan nga petsa han abrido nga kard",
   "shortcut-show-shortcuts": "Ipakita ini nga lista han mga shortcut",

@@ -1,4 +1,6 @@
 {
+  "filter-no-due-date": "I no gat dedlaen",
+  "filter-overdue": "Taem i pas finis",
   "keyboard-shortcuts": "Ol sotkat blong kibod",
   "shortcut-edit-due-date": "Jenisim deit we wok i mas finis long kad we i open",
   "shortcut-show-shortcuts": "Soemaot lis blong ol sotkat ia",

@@ -1,4 +1,6 @@
 {
+  "filter-no-due-date": "Tidak ada tanggal jatuh tempo",
+  "filter-overdue": "Lewat",
   "keyboard-shortcuts": "Pintasan kibor",
   "shortcut-edit-due-date": "Ubah tanggal jatuh tempo kartu yang terbuka",
   "shortcut-show-shortcuts": "Tampilkan daftar pintasan ini",

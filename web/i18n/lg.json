@@ -1,4 +1,6 @@
 {
+  "filter-no-due-date": "Nedda ennaku ey'ekkomo",
+  "filter-overdue": "Ebiyise olunaku",
   "keyboard-shortcuts": "Amakubo amampi ag'oku kiwandiiko",
   "shortcut-edit-due-date": "Kyusa olunaku olw'ekkomo olw'ekaadi eggule",
   "shortcut-show-shortcuts": "Bring up kino shortcuts lukalala",

@@ -1,4 +1,6 @@
 {
+  "filter-no-due-date": "Sense data de venciment",
+  "filter-overdue": "Endarrerit",
   "keyboard-shortcuts": "Dreceres de teclat",
   "shortcut-edit-due-date": "Edita la data de venciment de la fitxa oberta",
   "shortcut-show-shortcuts": "Mostra aquesta llista d'accessoris directes",

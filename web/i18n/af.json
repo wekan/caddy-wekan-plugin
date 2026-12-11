@@ -1,4 +1,6 @@
 {
+  "filter-no-due-date": "Geen sperdatum nie",
+  "filter-overdue": "Agterstallig",
   "keyboard-shortcuts": "Sleutelbordkortpaaie",
   "shortcut-edit-due-date": "Wysig die sperdatum van die oop kaart",
   "shortcut-show-shortcuts": "Bring hierdie kortpadlys op",

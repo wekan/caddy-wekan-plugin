@@ -1,4 +1,6 @@
 {
+  "filter-no-due-date": "Ora ana tanggal tenggat",
+  "filter-overdue": "Wis liwat tenggat",
   "keyboard-shortcuts": "Trabasan keyboard",
   "shortcut-edit-due-date": "Owahi tanggal tenggat kertu sing dibukak",
   "shortcut-show-shortcuts": "Tampilake dhaptar trabasan iki",

@@ -1,4 +1,6 @@
 {
+  "filter-no-due-date": "देय तारीख नाही",
+  "filter-overdue": "मुदत उलटलेले",
   "keyboard-shortcuts": "कीबोर्ड शॉर्टकट",
   "shortcut-edit-due-date": "उघडलेल्या कार्डची देय तारीख संपादित करा",
   "shortcut-show-shortcuts": "ही शॉर्टकट यादी दाखवा",

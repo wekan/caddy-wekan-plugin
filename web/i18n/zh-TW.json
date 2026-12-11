@@ -1,4 +1,6 @@
 {
+  "filter-no-due-date": "沒有到期日",
+  "filter-overdue": "逾期",
   "keyboard-shortcuts": "鍵盤快捷鍵",
   "shortcut-edit-due-date": "編輯已開啟卡片的到期日期",
   "shortcut-show-shortcuts": "顯示此快速鍵清單",

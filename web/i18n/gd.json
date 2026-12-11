@@ -1,4 +1,6 @@
 {
+  "filter-no-due-date": "Gun cheann-là ri phàigheadh",
+  "filter-overdue": "Thar an ama",
   "keyboard-shortcuts": "Ath-ghoiridean meur-chlàir",
   "shortcut-edit-due-date": "Deasaich ceann-là crìochnachaidh na cairte fosgailte",
   "shortcut-show-shortcuts": "Fosgail liosta nan ath-ghoiridean seo",

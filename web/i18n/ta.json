@@ -1,4 +1,6 @@
 {
+  "filter-no-due-date": "கெடு தேதி இல்லை",
+  "filter-overdue": "கெடு முடிந்தவை",
   "keyboard-shortcuts": "விசைப்பலகை குறுக்குவழிகள்",
   "shortcut-edit-due-date": "திறந்திருக்கும் அட்டையின் கெடு தேதியைத் திருத்து",
   "shortcut-show-shortcuts": "இந்தக் குறுக்குவழிப் பட்டியலைக் கொண்டுவா",

@@ -1,4 +1,6 @@
 {
+  "filter-no-due-date": "Nincs lejártati idő",
+  "filter-overdue": "Lejárt",
   "keyboard-shortcuts": "Gyorsbillentyűk",
   "shortcut-edit-due-date": "A megnyitott kártya határidejének szerkesztése",
   "shortcut-show-shortcuts": "A hivatkozási lista előre hozása",

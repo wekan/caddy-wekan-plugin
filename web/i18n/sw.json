@@ -1,4 +1,6 @@
 {
+  "filter-no-due-date": "Hakuna tarehe ya kukamilisha",
+  "filter-overdue": "Imepitwa na wakati",
   "keyboard-shortcuts": "Njia za mkato za kibodi",
   "shortcut-edit-due-date": "Hariri tarehe ya mwisho ya kadi iliyo wazi",
   "shortcut-show-shortcuts": "Leta orodha hii ya njia za mkato",

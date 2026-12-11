@@ -1,4 +1,6 @@
 {
+  "filter-no-due-date": "Inget förfallodatum",
+  "filter-overdue": "Försenad",
   "keyboard-shortcuts": "Tangentbordsgenvägar",
   "shortcut-edit-due-date": "Ändra förfallodatum för det öppna kortet",
   "shortcut-show-shortcuts": "Ta fram denna genvägslista",

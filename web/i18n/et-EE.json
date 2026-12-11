@@ -1,4 +1,6 @@
 {
+  "filter-no-due-date": "Ei ole kahte kuupäeva",
+  "filter-overdue": "Hilinenud",
   "keyboard-shortcuts": "Klaviatuuri otseteed",
   "shortcut-edit-due-date": "Muuda avatud kaardi tähtpäeva",
   "shortcut-show-shortcuts": "Tooge üles see otseteede nimekiri",
