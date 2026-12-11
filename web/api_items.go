@@ -2,6 +2,7 @@ package web
 
 import (
 	"errors"
+	"maps"
 	"net/http"
 	"regexp"
 	"strings"
@@ -695,6 +696,6 @@ func (s *Server) apiCardByID(w http.ResponseWriter, r *http.Request, u *User) {
 	boardID, _ := card["boardId"].(string)
 	r.SetPathValue("board", boardID)
 	if b := s.apiBoardFor(w, r, u, false); b != nil {
-		writeJSON(w, http.StatusOK, s.cardWithChecklists(r, b, u, card))
+		writeRESTRevision(w, card, s.cardWithChecklists(r, b, u, maps.Clone(card)))
 	}
 }
