@@ -427,6 +427,7 @@ func (s *Server) apiCards(w http.ResponseWriter, r *http.Request, u *User) {
 	for _, c := range cards {
 		out = append(out, map[string]any{"_id": c.ID, "title": c.Title, "description": c.Description, "swimlaneId": c.SwimlaneID})
 	}
+	s.addCardRelatedCounts(r, b.ID, out)
 	writeJSON(w, http.StatusOK, out)
 }
 

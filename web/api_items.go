@@ -569,7 +569,57 @@ func (s *Server) apiSwimlaneCards(w http.ResponseWriter, r *http.Request, u *Use
 			"receivedAt": c["receivedAt"], "startAt": c["startAt"], "dueAt": c["dueAt"], "endAt": c["endAt"],
 			"assignees": c["assignees"], "sort": c["sort"]})
 	}
+	s.addCardRelatedCounts(r, b.ID, out)
 	writeJSON(w, http.StatusOK, out)
+}
+
+func (s *Server) addCardRelatedCounts(r *http.Request, boardID string, cards []map[string]any) {
+	const batchSize = 250
+	for start := 0; start < len(cards); start += batchSize {
+		batch := cards[start:min(start+batchSize, len(cards))]
+		byID := make(map[string]map[string]any, len(batch))
+		ids := make([]string, 0, len(batch))
+		for _, card := range batch {
+			id, _ := card["_id"].(string)
+			byID[id] = card
+			ids = append(ids, id)
+			card["commentsCount"], card["lastCommentAt"] = 0, nil
+			card["checklistItemsTotal"], card["checklistItemsFinished"], card["attachmentsCount"] = 0, 0, 0
+		}
+		ctx := r.Context()
+		cardIDs := bson.M{"$in": ids}
+		for _, comment := range s.findDocs(ctx, "card_comments", bson.M{"boardId": eq(boardID), "cardId": cardIDs},
+			options.Find().SetProjection(bson.M{"cardId": 1, "createdAt": 1})) {
+			id, _ := comment["cardId"].(string)
+			if card := byID[id]; card != nil {
+				card["commentsCount"] = card["commentsCount"].(int) + 1
+				at, ok := timeOf(comment["createdAt"])
+				last, hasLast := timeOf(card["lastCommentAt"])
+				if ok && (!hasLast || at.After(last)) {
+					card["lastCommentAt"] = at
+				}
+			}
+		}
+		for _, item := range s.findDocs(ctx, "checklistItems", bson.M{"cardId": cardIDs},
+			options.Find().SetProjection(bson.M{"cardId": 1, "isFinished": 1})) {
+			id, _ := item["cardId"].(string)
+			if card := byID[id]; card != nil {
+				card["checklistItemsTotal"] = card["checklistItemsTotal"].(int) + 1
+				if done, _ := item["isFinished"].(bool); done {
+					card["checklistItemsFinished"] = card["checklistItemsFinished"].(int) + 1
+				}
+			}
+		}
+		for _, attachment := range s.findDocs(ctx, "attachments",
+			bson.M{"meta.boardId": eq(boardID), "meta.cardId": cardIDs, "deletedAt": nil},
+			options.Find().SetProjection(bson.M{"meta.cardId": 1})) {
+			meta, _ := attachment["meta"].(map[string]any)
+			id, _ := meta["cardId"].(string)
+			if card := byID[id]; card != nil {
+				card["attachmentsCount"] = card["attachmentsCount"].(int) + 1
+			}
+		}
+	}
 }
 
 // cardWithChecklists is WeKan's: the card, and its checklists with their items.
