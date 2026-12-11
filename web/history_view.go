@@ -283,10 +283,17 @@ func historySummary(lang string, row, content map[string]any) string {
 	case bool:
 		switch docString(content, "field") {
 		case "dueComplete", "isOvertime", "isFinished", "hideCheckedChecklistItems", "hideAllChecklistItems", "archived":
-			if x {
-				return tr(lang, "yes")
+			label := func(value bool) string {
+				if value {
+					return tr(lang, "yes")
+				}
+				return tr(lang, "no")
 			}
-			return tr(lang, "no")
+			before, _ := row["previousContent"].(map[string]any)
+			if old, ok := before["value"].(bool); ok && docString(before, "field") == field && old != x {
+				return label(old) + " → " + label(x)
+			}
+			return label(x)
 		}
 		return jsonNumberOrBool(x)
 	case map[string]any:
