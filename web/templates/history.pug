@@ -4,7 +4,9 @@
   restored at once (changeHistory.restore). Only what the viewer may read.
 .history-table(data-error="{{t $.L `error`}}")
   .history-header
-    a.js-history-back(href="{{.Back}}") &larr; {{.BackTitle}}
+    a.js-history-back(href="{{.Back}}")
+      span.history-back-arrow(aria-hidden="true") &larr;
+      |  {{.BackTitle}}
     h2 {{t $.L "history"}}
   if .Contributors
     .history-nav
