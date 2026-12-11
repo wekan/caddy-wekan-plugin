@@ -32,6 +32,20 @@ func (s *Server) fieldOf(w http.ResponseWriter, r *http.Request, b *Board) bson.
 
 var customFieldFlags = []string{"showOnCard", "automaticallyOnCard", "alwaysOnCard", "showLabelOnMiniCard", "showSumAtTopOfList"}
 
+func validCustomFieldImportFlags(settings map[string]any) bool {
+	for _, key := range []string{
+		"jiraDateOnly", "jiraDateTime", "openProjectDateOnly",
+		"openProjectDerivedDate", "openProjectLink", "openProjectFormattable",
+	} {
+		if value, present := settings[key]; present {
+			if _, ok := value.(bool); !ok {
+				return false
+			}
+		}
+	}
+	return true
+}
+
 func (s *Server) apiEditCustomField(w http.ResponseWriter, r *http.Request, u *User) {
 	b := s.apiBoardFor(w, r, u, true)
 	if b == nil {
@@ -67,6 +81,10 @@ func (s *Server) apiEditCustomField(w http.ResponseWriter, r *http.Request, u *U
 		settings, isMap := v.(map[string]any)
 		if !isMap {
 			apiError(w, http.StatusBadRequest, "settings is an object")
+			return
+		}
+		if !validCustomFieldImportFlags(settings) {
+			apiError(w, http.StatusBadRequest, "Jira and OpenProject flags must be Boolean")
 			return
 		}
 		set["settings"] = cleanImported(settings, "")

@@ -18,6 +18,12 @@ func TestRESTCustomFieldEditAndDropdownItems(t *testing.T) {
 	bob := w.seedUser(t, "bob", "pw")
 	a, bt := login(t, w, "ann"), login(t, w, "bob")
 	b := newRESTBoard(t, w, a, "Fields")
+	base := w.srv.URL + "/api/boards/" + b.ID + "/custom-fields"
+	for _, settings := range []string{`{"jiraDateOnly":"true"}`, `{"openProjectLink":1}`, `{"openProjectFormattable":null}`} {
+		if code := call(t, "POST", base, a, `{"name":"Rejected","type":"text","settings":`+settings+`}`, nil); code != 400 {
+			t.Fatalf("invalid create flags %s: %d", settings, code)
+		}
+	}
 	ctx := context.Background()
 	var f struct {
 		ID string `json:"_id"`
@@ -61,6 +67,18 @@ func TestRESTCustomFieldEditAndDropdownItems(t *testing.T) {
 	call(t, "DELETE", field+"/dropdown-items/"+id, a, "", nil)
 	if items = docMap(get()["settings"].(bson.D))["dropdownItems"].(bson.A); len(items) != 2 {
 		t.Fatalf("deleted: %v", items)
+	}
+	if code := call(t, "PUT", field, a, `{"settings":{"jiraDateTime":true,"openProjectDerivedDate":false}}`, nil); code != 200 {
+		t.Fatalf("valid import flags: %d", code)
+	}
+	for _, settings := range []string{`{"jiraDateTime":0}`, `{"openProjectDerivedDate":"false"}`, `{"openProjectDateOnly":null}`} {
+		if code := call(t, "PUT", field, a, `{"settings":`+settings+`}`, nil); code != 400 {
+			t.Fatalf("invalid replacement flags %s: %d", settings, code)
+		}
+	}
+	flags := docMap(get()["settings"].(bson.D))
+	if flags["jiraDateTime"] != true || flags["openProjectDerivedDate"] != false {
+		t.Fatalf("invalid settings changed stored import flags: %v", flags)
 	}
 	const metadata = `{"settings":{"dropdownItems":[{"_id":"mapped","name":"Mapped","openProjectHref":"/api/v3/users/9","openProjectLabel":"Imported","openProjectWeight":"1.25","openProjectUnweighted":false}]}}`
 	if code := call(t, "PUT", field, a, metadata, nil); code != 200 {
