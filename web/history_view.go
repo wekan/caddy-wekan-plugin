@@ -30,8 +30,8 @@ func historyTypeKey(t string) string {
 }
 
 type historyViewRow struct {
-	ID, Type, Group, Summary, When string
-	Selectable                     bool
+	ID, Type, Group, Summary, When, Author, Source string
+	Selectable                                     bool
 }
 
 func historyViewContent(row map[string]any) map[string]any {
@@ -666,8 +666,33 @@ func (s *Server) renderHistory(w http.ResponseWriter, r *http.Request, u *User, 
 			board := boardOf(docString(row, "boardId"))
 			selectable = board != nil && board.AdminOf(u.ID)
 		}
+		author, source := "", ""
+		if boardLabelHistoryWebSource(row) != "" {
+			board := boardOf(docString(row, "boardId"))
+			selectable = u.IsAdmin || (board != nil && board.AdminOf(u.ID))
+			label, _ := content["label"].(map[string]any)
+			summary = orDefault(docString(label, "name"), docString(label, "color"))
+		}
+		switch docString(row, "source") {
+		case "rest":
+			source = "REST API"
+		case "web":
+			source = "Web / DDP"
+		}
+		if source != "" {
+			id := docString(row, "userId")
+			if name, ok := userNames[id]; ok {
+				author = name
+			} else if validID(id) {
+				var user User
+				if s.db.Collection("users").FindOne(r.Context(), bson.M{"_id": eq(id)}).Decode(&user) == nil {
+					author = user.Username
+					userNames[id] = author
+				}
+			}
+		}
 		rows = append(rows, historyViewRow{ID: id, Type: tr(lang, historyTypeKey(changeType)),
-			Group: historyViewLabel(lang, row, content), Summary: summary, When: when, Selectable: selectable})
+			Group: historyViewLabel(lang, row, content), Summary: summary, When: when, Author: author, Source: source, Selectable: selectable})
 	}
 	pageN, size, total := res["page"].(int64), res["pageSize"].(int64), res["total"].(int64)
 	pages := max(1, (total+size-1)/size)

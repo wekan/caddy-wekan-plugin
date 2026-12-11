@@ -63,7 +63,12 @@
                     span.history-change-type {{.Type}}
                     if .Group
                       span.quiet.history-group  {{.Group}}
-                  td.history-content {{.Summary}}
+                  td.history-content
+                    | {{.Summary}}
+                    if .Author
+                      span.quiet.history-author  {{.Author}}
+                    if .Source
+                      span.quiet.history-source  {{.Source}}
                   td.history-when {{.When}}
         button.js-history-restore.primary(type="submit")
           i.fa.fa-undo
