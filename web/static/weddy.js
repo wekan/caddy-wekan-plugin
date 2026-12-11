@@ -2568,15 +2568,51 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
   });
   // attachmentViewer: a tile opens its file in the overlay - an image, a PDF,
   // video, audio or text - and anything else in its own tab.
+  var officePreview;
+  function closeOfficePreview() {
+    if (!officePreview) return;
+    officePreview.controller.abort();
+    if (officePreview.viewer) officePreview.viewer.destroy();
+    officePreview.container.remove();
+    officePreview = null;
+  }
+  up.compiler('#viewer-overlay', function () { return closeOfficePreview; });
   up.on('click', '.card-attachmentGallery .open-preview', function (event, el) {
     event.preventDefault();
     var kind = el.getAttribute('data-kind'), src = el.getAttribute('data-src');
     var overlay = document.getElementById('viewer-overlay');
+    closeOfficePreview();
     if (!overlay || kind === 'none') { window.open(src, '_blank', 'noopener'); return; }
     ['image-viewer', 'video-viewer', 'audio-viewer', 'pdf-viewer', 'txt-viewer', 'office-viewer', 'zip-viewer'].forEach(function (id) {
       var v = document.getElementById(id);
       if (v) v.classList.add('hidden');
     });
+    if (kind === 'docx' || kind === 'xlsx' || kind === 'pptx') {
+      var office = document.getElementById('office-viewer');
+      office.classList.remove('hidden');
+      document.getElementById('attachment-name').textContent = el.getAttribute('data-name') || '';
+      overlay.classList.remove('hidden');
+      var container = document.createElement('div');
+      office.appendChild(container);
+      var preview = { controller: new AbortController(), container: container };
+      officePreview = preview;
+      import('/static/office/officeAttachmentViewer.js')
+        .then(function (adapter) {
+          if (preview.controller.signal.aborted) return;
+          return adapter.openOfficeAttachment({ container: container, extension: kind,
+            signal: preview.controller.signal, url: src });
+        }).then(function (viewer) {
+          if (!viewer) return;
+          if (officePreview === preview) preview.viewer = viewer;
+          else viewer.destroy();
+        }).catch(function () {
+          if (officePreview !== preview) return;
+          closeOfficePreview();
+          overlay.classList.add('hidden');
+          window.location.assign(src);
+        });
+      return;
+    }
     if (kind === 'zip') {
       // WeKan's ZIP preview: the entry names, as inert text, never links.
       var zip = document.getElementById('zip-viewer');
@@ -2606,6 +2642,7 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
   up.on('click', '#viewer-close', function () {
     var overlay = document.getElementById('viewer-overlay');
     if (!overlay) return;
+    closeOfficePreview();
     overlay.classList.add('hidden');
     overlay.querySelectorAll('video, audio').forEach(function (m) { m.pause(); });
   });

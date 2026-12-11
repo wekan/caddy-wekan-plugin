@@ -431,6 +431,12 @@ func (a Attachment) PreviewKind() string {
 		return "audio"
 	case t == "text/plain" || a.Ext() == "txt":
 		return "text"
+	case t == "application/vnd.openxmlformats-officedocument.wordprocessingml.document":
+		return "docx"
+	case t == "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet":
+		return "xlsx"
+	case t == "application/vnd.openxmlformats-officedocument.presentationml.presentation":
+		return "pptx"
 	case isZipAttachment(a.Type, a.Name):
 		return "zip"
 	}
