@@ -219,11 +219,11 @@ func expandTemplateBoundedGroup(pattern string) (string, []string, bool) {
 		return expandTemplateIterations(iteration, minimum, maximum, match[6]), compiled.SubexpNames()[1:], true
 	}
 	if open {
-		if !templateRegexConsumes(parsed.Sub[0]) {
-			return "", nil, false
-		}
 		if match[1] == "?:" {
 			return strings.Repeat(group, minimum) + group + "*" + match[6], nil, true
+		}
+		if !templateRegexConsumes(parsed.Sub[0]) {
+			return "", nil, false
 		}
 		captured := "(" + match[2] + ")"
 		return strings.Repeat(group, minimum-1) + captured + captured + "*" + match[6], []string{strings.TrimSuffix(strings.TrimPrefix(match[1], "?<"), ">")}, true
