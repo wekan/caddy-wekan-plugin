@@ -645,7 +645,8 @@ func TestCardCustomFieldsMultiAndTemplate(t *testing.T) {
 	if got, ok := value("fmulti").(bson.A); !ok || len(got) != 1 || got[0] != "blue" {
 		t.Errorf("existing selection must keep its option ID: %v", value("fmulti"))
 	}
-	code, rawExport := getAPI(t, w.srv.URL+"/api/boards/"+b.ID+"/export?attachments=false", login(t, w, "ann"))
+	apiToken := login(t, w, "ann")
+	code, rawExport := getAPI(t, w.srv.URL+"/api/boards/"+b.ID+"/export?attachments=false", apiToken)
 	if code != http.StatusOK {
 		t.Fatalf("export edited dropdown: %d %s", code, rawExport)
 	}
@@ -676,6 +677,30 @@ func TestCardCustomFieldsMultiAndTemplate(t *testing.T) {
 	}
 	if !found {
 		t.Fatal("board export omitted the edited dropdown definition")
+	}
+	var imported struct {
+		ID string `json:"_id"`
+	}
+	if code := call(t, "POST", w.srv.URL+"/api/boards/import", apiToken,
+		`{"board":`+rawExport+`}`, &imported); code != http.StatusOK || imported.ID == "" || imported.ID == b.ID {
+		t.Fatalf("reimport edited dropdown: %d, board %q", code, imported.ID)
+	}
+	var importedField bson.M
+	if err := w.db.Collection("customFields").FindOne(ctx, bson.M{"boardIds": imported.ID, "name": "Tags"}).Decode(&importedField); err != nil {
+		t.Fatal(err)
+	}
+	if importedField["_id"] == "fmulti" {
+		t.Fatal("reimport did not remap the edited dropdown definition ID")
+	}
+	importedOptions, _ := nestedField(importedField, "settings", "dropdownItems").(bson.A)
+	if len(importedOptions) != 2 || asM(importedOptions[0])["_id"] != asM(options[0])["_id"] {
+		t.Fatalf("reimport changed the first dropdown choice: %v", importedOptions)
+	}
+	retained := asM(importedOptions[1])
+	for _, key := range []string{"_id", "name", "openProjectHref", "openProjectWeight"} {
+		if retained[key] != option[key] {
+			t.Fatalf("reimport changed %s on the retained choice: %v", key, retained)
+		}
 	}
 	previous = fmt.Sprintf(`[{"id":%q,"name":"Green"},{"id":"blue","name":"Azure"}]`, asM(options[0])["_id"])
 	if code, answer := methodCall(t, w, ann, "/customFields/update",
