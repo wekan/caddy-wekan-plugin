@@ -509,6 +509,8 @@ func TestPCXThumbnail(t *testing.T) {
 // #3275: an image attachment's thumbnail, behind the original's checks: at
 // most 512 on its longest side, never enlarged, JPEG or - with transparency -
 // PNG; none for SVG, text or a picture too large to read.
+const losslessWebPSample = "RIFF\x1c\x00\x00\x00WEBPVP8L\x10\x00\x00\x00/\x00\x00\x00\x00\x07P\xc2\xfeG\xff\x03\x11\xd1\xff\x00"
+
 func TestAttachmentThumbnails(t *testing.T) {
 	w := newTestWeKan(t)
 	w.s.FilesDir = filepath.Join(t.TempDir(), "files")
@@ -581,6 +583,8 @@ func TestAttachmentThumbnails(t *testing.T) {
 	}
 	file("thGIFBinary", "sample.GIF", "application/octet-stream", gifData.Bytes())
 	file("thTIFFBinary", "sample.TIFF", "application/octet-stream", tiffData.Bytes())
+	file("thWebPBinary", "sample.WEBP", "application/octet-stream", []byte(losslessWebPSample))
+	file("thBadWebP", "broken.webp", "application/octet-stream", []byte(losslessWebPSample[:26]))
 	file("thQOI", "sample.qoi", "application/octet-stream", qoiFixture(1, 0xff, 100, 200, 40, 128))
 	file("thPPM", "sample.ppm", "application/octet-stream", []byte("P6\n2 1\n255\n\xff\x00\x00\x00\x00\xff"))
 	file("thFarbfeld", "sample.ff", "image/x-farbfeld", []byte(farbfeldSample))
@@ -615,7 +619,7 @@ func TestAttachmentThumbnails(t *testing.T) {
 	for id, want := range map[string]struct {
 		typ  string
 		w, h int
-	}{"thGIFBinary": {"image/jpeg", 3, 2}, "thTIFFBinary": {"image/png", 4, 3}, "thCursor": {"image/png", 32, 16}, "thXBM": {"image/jpeg", 2, 1}, "thSunRaster": {"image/jpeg", 1, 2}, "thAlpha": {"image/png", 512, 256}, "thPhoto": {"image/jpeg", 512, 384}, "thSmall": {"image/jpeg", 100, 100}, "thIcon": {"image/png", 32, 16}, "thQOI": {"image/png", 1, 1}, "thPPM": {"image/jpeg", 2, 1}, "thFarbfeld": {"image/png", 1, 1}, "thFarbfeldSuffix": {"image/png", 1, 1}, "thFarbfeldBinary": {"image/png", 1, 1}, "thWBMP": {"image/jpeg", 2, 1}, "thWBMPSuffix": {"image/jpeg", 2, 1}, "thPAM": {"image/png", 2, 1}, "thPAMSuffix": {"image/png", 2, 1}, "thTarga": {"image/png", 1, 1}, "thTGASuffix": {"image/jpeg", 2, 1}, "thPCX": {"image/jpeg", 2, 1}, "thPCXSuffix": {"image/jpeg", 2, 1}, "thBitmapIcon": {"image/png", 2, 1}} {
+	}{"thWebPBinary": {"image/jpeg", 1, 1}, "thGIFBinary": {"image/jpeg", 3, 2}, "thTIFFBinary": {"image/png", 4, 3}, "thCursor": {"image/png", 32, 16}, "thXBM": {"image/jpeg", 2, 1}, "thSunRaster": {"image/jpeg", 1, 2}, "thAlpha": {"image/png", 512, 256}, "thPhoto": {"image/jpeg", 512, 384}, "thSmall": {"image/jpeg", 100, 100}, "thIcon": {"image/png", 32, 16}, "thQOI": {"image/png", 1, 1}, "thPPM": {"image/jpeg", 2, 1}, "thFarbfeld": {"image/png", 1, 1}, "thFarbfeldSuffix": {"image/png", 1, 1}, "thFarbfeldBinary": {"image/png", 1, 1}, "thWBMP": {"image/jpeg", 2, 1}, "thWBMPSuffix": {"image/jpeg", 2, 1}, "thPAM": {"image/png", 2, 1}, "thPAMSuffix": {"image/png", 2, 1}, "thTarga": {"image/png", 1, 1}, "thTGASuffix": {"image/jpeg", 2, 1}, "thPCX": {"image/jpeg", 2, 1}, "thPCXSuffix": {"image/jpeg", 2, 1}, "thBitmapIcon": {"image/png", 2, 1}} {
 		res, data := get(cl, id)
 		if res.StatusCode != 200 || res.Header.Get("Content-Type") != want.typ {
 			t.Errorf("%s: %d %s", id, res.StatusCode, res.Header.Get("Content-Type"))
@@ -640,17 +644,17 @@ func TestAttachmentThumbnails(t *testing.T) {
 	if res, _ := get(&noRedirect, "thBadSunRaster"); res.StatusCode != http.StatusFound || res.Header.Get("Location") != "/cdn/storage/attachments/thBadSunRaster" {
 		t.Errorf("malformed Sun raster fallback: %d %s", res.StatusCode, res.Header.Get("Location"))
 	}
-	for id, original := range map[string][]byte{"thBadCursor": truncatedCursor, "thWrongCursor": icon} {
+	for id, original := range map[string][]byte{"thBadCursor": truncatedCursor, "thWrongCursor": icon, "thBadWebP": []byte(losslessWebPSample[:26])} {
 		location := "/cdn/storage/attachments/" + id
 		if res, _ := get(&noRedirect, id); res.StatusCode != http.StatusFound || res.Header.Get("Location") != location {
-			t.Errorf("%s: malformed cursor fallback: %d %s", id, res.StatusCode, res.Header.Get("Location"))
+			t.Errorf("%s: malformed image fallback: %d %s", id, res.StatusCode, res.Header.Get("Location"))
 		}
 		res, err := cl.Get(w.srv.URL + location)
 		if err != nil {
 			t.Fatal(err)
 		}
 		if data := body(t, res); res.StatusCode != http.StatusOK || !bytes.Equal([]byte(data), original) {
-			t.Errorf("%s: original cursor response changed (status %d)", id, res.StatusCode)
+			t.Errorf("%s: original image response changed (status %d)", id, res.StatusCode)
 		}
 	}
 	originalResponse, err := cl.Get(w.srv.URL + "/cdn/storage/attachments/thSunRaster")
