@@ -617,14 +617,22 @@ func (s *Server) renderHistory(w http.ResponseWriter, r *http.Request, u *User, 
 			}
 		}
 		if docString(row, "group") == "position" {
-			boardID, listID := docString(row, "boardId"), docString(content, "listId")
-			destinationBoard := docString(content, "boardId")
-			if (destinationBoard == "" || destinationBoard == boardID) && validID(boardID) && validID(listID) {
-				list := s.findDoc(r.Context(), "lists", bson.M{"_id": eq(listID), "boardId": eq(boardID)})
-				if title := docString(list, "title"); title != "" {
-					summary = historyMoveSummary(title, docString(content, "lastMoveReason"))
+			boardID := docString(row, "boardId")
+			listTitle := func(snapshot map[string]any) string {
+				listID, snapshotBoard := docString(snapshot, "listId"), docString(snapshot, "boardId")
+				if (snapshotBoard == "" || snapshotBoard == boardID) && validID(boardID) && validID(listID) {
+					list := s.findDoc(r.Context(), "lists", bson.M{"_id": eq(listID), "boardId": eq(boardID)})
+					return orDefault(docString(list, "title"), listID)
 				}
+				return listID
 			}
+			before, _ := row["previousContent"].(map[string]any)
+			destination := listTitle(content)
+			if source := listTitle(before); source != "" && destination != "" &&
+				docString(before, "listId") != docString(content, "listId") {
+				destination = source + " → " + destination
+			}
+			summary = historyMoveSummary(destination, docString(content, "lastMoveReason"))
 		}
 		selectable := true
 		if listWipHistoryRow(row) {
