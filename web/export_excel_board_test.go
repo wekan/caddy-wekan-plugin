@@ -187,13 +187,17 @@ func TestExcelExportThumbnailAttachments(t *testing.T) {
 		name, mediaType, scope string
 		data                   []byte
 	}{
-		{"alpha.pam", "image/x-portable-arbitrarymap", board.ID, []byte(pamSample)},
-		{"sample.WBMP", "", board.ID, []byte{0, 0, 2, 1, 128}},
+		{"alpha.pam", "application/octet-stream", board.ID, []byte(pamSample)},
+		{"sample.WBMP", "application/octet-stream", board.ID, []byte{0, 0, 2, 1, 128}},
 		{"sample.ff", "image/farbfeld", board.ID, []byte(farbfeldSample)},
 		{"sample.xbm", "application/octet-stream", board.ID, []byte(xbmSample)},
 		{"sample.im24", "application/octet-stream", board.ID, sunRasterFixture(1, 1, 24, 1, nil, []byte{0, 0, 255, 0})},
+		{"sample.TGA", "application/octet-stream", board.ID, targaFixture(2, 32, 8, 1, 1, 0, 0, 255, 128)},
+		{"sample.PCX", "application/octet-stream", board.ID, pcxFixture(2, 1, 1, 1, 0, 2, 0x40, 0)},
+		{"sample.QOI", "application/octet-stream", board.ID, qoiFixture(1, 0xff, 100, 200, 40, 128)},
+		{"sample.PPM", "application/octet-stream", board.ID, []byte("P6\n2 1\n255\n\xff\x00\x00\x00\x00\xff")},
 		{"broken.ras", "image/x-sun-raster", board.ID, sunRasterFixture(1, 1, 8, 2, nil, []byte{128, 2, 1})},
-		{"broken.pam", "image/x-portable-arbitrarymap", board.ID, []byte("P7\nWIDTH 2\n")},
+		{"broken.pam", "application/octet-stream", board.ID, []byte("P7\nWIDTH 2\n")},
 		{"foreign.pam", "image/x-portable-arbitrarymap", "foreign", []byte(pamSample)},
 	} {
 		id := "previewAttach" + string(rune('0'+i))
@@ -242,8 +246,8 @@ func TestExcelExportThumbnailAttachments(t *testing.T) {
 			}
 			formats[format]++
 		}
-		if len(formats) != 2 || formats["png"] != 2 || formats["jpeg"] != 3 {
-			t.Fatalf("%s: want 2 PNG and 3 JPEG previews, got %v", path, formats)
+		if len(formats) != 2 || formats["png"] != 4 || formats["jpeg"] != 5 {
+			t.Fatalf("%s: want 4 PNG and 5 JPEG previews, got %v", path, formats)
 		}
 	}
 }
