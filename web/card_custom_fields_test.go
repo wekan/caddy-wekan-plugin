@@ -702,6 +702,28 @@ func TestCardCustomFieldsMultiAndTemplate(t *testing.T) {
 			t.Fatalf("reimport changed %s on the retained choice: %v", key, retained)
 		}
 	}
+	var importedCard bson.M
+	if err := w.db.Collection("cards").FindOne(ctx, bson.M{"boardId": imported.ID, "title": "Card one"}).Decode(&importedCard); err != nil {
+		t.Fatal(err)
+	}
+	if importedCard["_id"] == c.ID {
+		t.Fatal("reimport did not remap the card ID")
+	}
+	importedValues, _ := importedCard["customFields"].(bson.A)
+	selected := false
+	for _, raw := range importedValues {
+		field := asM(raw)
+		if field["_id"] != importedField["_id"] {
+			continue
+		}
+		selected = true
+		if !reflect.DeepEqual(field["value"], bson.A{"blue"}) {
+			t.Fatalf("reimport changed the selected option: %v", field)
+		}
+	}
+	if !selected {
+		t.Fatalf("reimport omitted the remapped dropdown assignment: %v", importedValues)
+	}
 	previous = fmt.Sprintf(`[{"id":%q,"name":"Green"},{"id":"blue","name":"Azure"}]`, asM(options[0])["_id"])
 	if code, answer := methodCall(t, w, ann, "/customFields/update",
 		`[{"_id":"fmulti"},{"$set":{"settings.dropdownItems":{"previous":`+previous+`,"items":[]}}}]`); code != http.StatusOK {
