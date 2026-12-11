@@ -291,23 +291,15 @@ func historySummary(lang string, row, content map[string]any) string {
 		return jsonNumberOrBool(x)
 	case map[string]any:
 		if docString(content, "field") == "wipLimit" && docString(row, "entityType") == "list" {
-			var parts []string
-			switch count := x["value"].(type) {
-			case float64, int32, int64, int:
-				parts = append(parts, jsonNumberOrBool(count))
-			}
-			for _, field := range []struct{ name, label string }{
-				{"enabled", msg("enable-wip-limit")}, {"soft", msg("soft-wip-limit")},
-			} {
-				if setting, ok := x[field.name].(bool); ok {
-					key := "no"
-					if setting {
-						key = "yes"
-					}
-					parts = append(parts, tr(lang, field.label)+": "+tr(lang, key))
+			summary := historyWipSummary(lang, x)
+			before, _ := row["previousContent"].(map[string]any)
+			oldLimit, _ := before["value"].(map[string]any)
+			if docString(before, "field") == "wipLimit" && oldLimit != nil {
+				if previous := historyWipSummary(lang, oldLimit); previous != "" && previous != summary {
+					return previous + " → " + summary
 				}
 			}
-			return strings.Join(parts, " · ")
+			return summary
 		}
 	case []any:
 		if docString(content, "field") == "checklistItemsAsText" {
@@ -339,6 +331,26 @@ func historySummary(lang string, row, content map[string]any) string {
 		return tr(lang, "history-change-restored")
 	}
 	return ""
+}
+
+func historyWipSummary(lang string, value map[string]any) string {
+	var parts []string
+	switch count := value["value"].(type) {
+	case float64, int32, int64, int:
+		parts = append(parts, jsonNumberOrBool(count))
+	}
+	for _, field := range []struct{ name, label string }{
+		{"enabled", msg("enable-wip-limit")}, {"soft", msg("soft-wip-limit")},
+	} {
+		if setting, ok := value[field.name].(bool); ok {
+			key := "no"
+			if setting {
+				key = "yes"
+			}
+			parts = append(parts, tr(lang, field.label)+": "+tr(lang, key))
+		}
+	}
+	return strings.Join(parts, " · ")
 }
 
 func checklistTextHistorySummary(lang string, entries []any) string {
