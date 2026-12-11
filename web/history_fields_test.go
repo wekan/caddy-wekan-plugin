@@ -517,7 +517,7 @@ func TestRESTDateClearHistory(t *testing.T) {
 	if code := call(t, "GET", historyURL+url.QueryEscape("$ne"), token, "", nil); code != http.StatusBadRequest {
 		t.Errorf("unsupported history field returned %d, want 400", code)
 	}
-	var dueID string
+	var dueID, clearedDueID string
 	var dates, clears int
 	for _, row := range historyRows(t, w, board.ID) {
 		if row["group"] != "dates" {
@@ -531,6 +531,7 @@ func TestRESTDateClearHistory(t *testing.T) {
 			dueID = docString(row, "_id")
 		case prior["field"] == "dueAt" && row["changeType"] == "removed" && content["value"] == nil:
 			clears++
+			clearedDueID = docString(row, "_id")
 		}
 	}
 	if dates != 3 || clears != 1 || dueID == "" {
@@ -539,8 +540,10 @@ func TestRESTDateClearHistory(t *testing.T) {
 	c := w.client(t)
 	body(t, w.signIn(t, c, "ann", "pw"))
 	_, html := get(t, c, w.srv.URL+"/b/"+board.ID+"/history?group=dates")
-	if !strings.Contains(html, `class="history-content">—</td>`) {
-		t.Fatal("cleared due date should display an empty value")
+	clearedRow := regexp.MustCompile(`(?s)<tr[^>]*data-id="` +
+		regexp.QuoteMeta(clearedDueID) + `"[^>]*>.*?</tr>`).FindString(html)
+	if clearedDueID == "" || !strings.Contains(clearedRow, `class="history-content">2027-01-01 10:00 → —</td>`) {
+		t.Fatalf("cleared due date should display its previous value and the empty value: %s", clearedRow)
 	}
 	response, _ := post(t, c, w.srv.URL+"/b/"+board.ID+"/history/restore", url.Values{"id": {dueID}})
 	if response.StatusCode != http.StatusSeeOther {
