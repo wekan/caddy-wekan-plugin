@@ -202,6 +202,14 @@ func jiraExportVoteCount(name string, raw any) (float64, bool) {
 	return value, ok && value > 0 && value <= 9007199254740991 && value == math.Trunc(value)
 }
 
+func jiraExportCreator(field string, value any) string {
+	name, _ := value.(string)
+	if field == "Jira creator" && validJiraCreator(name) {
+		return name
+	}
+	return ""
+}
+
 func formatJira(d extBoard) any {
 	keys := map[string]string{}
 	fieldKeys := map[string]string{}
@@ -219,7 +227,7 @@ func formatJira(d extBoard) any {
 	for idx, i := range d.Items {
 		keys[i.CardID] = "WEKAN-" + strconv.Itoa(idx+1)
 		for _, field := range i.CustomFields {
-			if _, native := jiraExportVoteCount(field.Key, field.Value); native {
+			if _, native := jiraExportVoteCount(field.Key, field.Value); native || jiraExportCreator(field.Key, field.Value) != "" {
 				continue
 			}
 			if _, exists := fieldKeys[field.Key]; exists {
@@ -430,7 +438,9 @@ func formatJira(d extBoard) any {
 			f.set("comment", comment)
 		}
 		for _, field := range i.CustomFields {
-			if votes, native := jiraExportVoteCount(field.Key, field.Value); native {
+			if creator := jiraExportCreator(field.Key, field.Value); creator != "" {
+				f.set("creator", jsObject{{"displayName", creator}})
+			} else if votes, native := jiraExportVoteCount(field.Key, field.Value); native {
 				f.set("votes", jsObject{{"votes", votes}})
 			} else {
 				f.set(fieldKeys[field.Key], field.Value)

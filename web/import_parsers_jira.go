@@ -12,6 +12,11 @@ import (
 
 func init() { importParsers["jira"] = parseJira }
 
+func validJiraCreator(value string) bool {
+	return value != "" && value == jsTrim(value) && utf16Len(value) <= 255 &&
+		strings.IndexFunc(value, func(r rune) bool { return r < 32 || r == 127 }) < 0
+}
+
 func jiraDescription(value any, markdown bool) string {
 	var out strings.Builder
 	var walk func(any, int)
@@ -393,8 +398,7 @@ func parseJira(data any) (jsObject, error) {
 		}
 		customFields := jsObject{}
 		creator, _ := jsGet(jsGet(fields, "creator"), "displayName").(string)
-		if creator != "" && creator == jsTrim(creator) && utf16Len(creator) <= 255 &&
-			strings.IndexFunc(creator, func(r rune) bool { return r < 32 || r == 127 }) < 0 {
+		if validJiraCreator(creator) {
 			customFields.set("Jira creator", creator)
 		}
 		if votes, ok := scrumSafeInt(jsGet(jsGet(fields, "votes"), "votes")); ok && votes > 0 {
