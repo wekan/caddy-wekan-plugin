@@ -438,6 +438,17 @@ func (s *Server) replayDependencyHistory(ctx context.Context, u *User, row map[s
 	return true, nil
 }
 
+func attachmentReplayDeletion(row map[string]any, direction string, content map[string]any) (bool, bool) {
+	deleted, ok := content["deleted"].(bool)
+	if !ok && content == nil && direction == "undo" && docString(row, "changeType") == "restored" &&
+		docString(row, "restoredFromId") != "" {
+		next, _ := row["newContent"].(map[string]any)
+		live, recorded := next["deleted"].(bool)
+		deleted, ok = true, recorded && !live
+	}
+	return deleted, ok
+}
+
 // applyHistoryRow is applyRow for a list's lifecycle (listLifecyclePlan):
 // false when it cannot be applied.
 func (s *Server) applyHistoryRow(ctx context.Context, row map[string]any, direction string) bool {
@@ -466,9 +477,9 @@ func (s *Server) applyHistoryRow(ctx context.Context, row map[string]any, direct
 		docString(row, "changeType") == "removed" {
 		return s.restoreRemovedComment(ctx, row, content)
 	}
-	// An attachment's lifecycle: deleted or restored again (applyAttachmentContent).
-	if docString(row, "entityType") == "attachment" && docString(row, "group") == "lifecycle" && content != nil {
-		deleted, ok := content["deleted"].(bool)
+	// Older selected restores recorded only the live state on the new side.
+	if docString(row, "entityType") == "attachment" && docString(row, "group") == "lifecycle" {
+		deleted, ok := attachmentReplayDeletion(row, direction, content)
 		if !ok {
 			return false
 		}
