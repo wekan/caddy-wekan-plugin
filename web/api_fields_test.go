@@ -99,6 +99,9 @@ func TestRESTCustomFieldEditAndDropdownItems(t *testing.T) {
 	for _, settings := range []string{
 		`{"jiraDateOnly":"true"}`,
 		`{"openProjectCommentKey":"customField01"}`,
+		`{"currencyCode":7}`,
+		`{"stringtemplateFormat":"bad\u0000format"}`,
+		`{"stringtemplateSeparator":null}`,
 		`{"dropdownItems":[{"_id":"x","name":"X","openProjectWeight":"1e12345"}]}`,
 	} {
 		payload := `{"board":{"_format":"wekan-board-1.0.0","title":"Rejected metadata import","customFields":[{"_id":"import-field","name":"Field","type":"dropdown","settings":` + settings + `}]}}`
