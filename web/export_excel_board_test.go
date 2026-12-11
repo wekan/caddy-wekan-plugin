@@ -216,6 +216,8 @@ func TestExcelExportThumbnailAttachments(t *testing.T) {
 		{"sample.CUR", "application/octet-stream", board.ID, cursor},
 		{"sample.GIF", "application/octet-stream", board.ID, gifData.Bytes()},
 		{"sample.TIFF", "application/octet-stream", board.ID, tiffData.Bytes()},
+		{"sample.WEBP", "application/octet-stream", board.ID, []byte(losslessWebPSample)},
+		{"broken.webp", "application/octet-stream", board.ID, []byte(losslessWebPSample[:26])},
 		{"broken.gif", "application/octet-stream", board.ID, []byte("GIF89a")},
 		{"broken.tiff", "application/octet-stream", board.ID, []byte("II*\x00")},
 		{"truncated.cur", "application/octet-stream", board.ID, cursor[:len(cursor)-1]},
@@ -283,8 +285,8 @@ func TestExcelExportThumbnailAttachments(t *testing.T) {
 		if cursorPreviews != 1 {
 			t.Fatalf("%s: want one exact cursor preview, got %d", path, cursorPreviews)
 		}
-		if len(formats) != 2 || formats["png"] != 6 || formats["jpeg"] != 6 {
-			t.Fatalf("%s: want 6 PNG and 6 JPEG previews, got %v", path, formats)
+		if len(formats) != 2 || formats["png"] != 6 || formats["jpeg"] != 7 {
+			t.Fatalf("%s: want 6 PNG and 7 JPEG previews, got %v", path, formats)
 		}
 	}
 }
