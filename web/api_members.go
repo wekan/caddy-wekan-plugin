@@ -672,8 +672,24 @@ func (s *Server) apiCardMember(field string, add bool) apiHandler {
 		if b == nil {
 			return
 		}
-		c := s.cardOf(w, r, b)
-		if c == nil {
+		ctx := r.Context()
+		cardID, listID := r.PathValue("card"), r.PathValue("list")
+		notFound := func() {
+			writeJSON(w, http.StatusNotFound, map[string]string{"error": "Card not found"})
+		}
+		if !validID(cardID) || !validID(listID) {
+			notFound()
+			return
+		}
+		scope := bson.M{"_id": eq(cardID), "boardId": b.ID, "listId": eq(listID),
+			"archived": bson.M{"$ne": true}, "deletedAt": nil}
+		var c Card
+		if err := s.db.Collection("cards").FindOne(ctx, scope).Decode(&c); err != nil {
+			if errors.Is(err, mongo.ErrNoDocuments) {
+				notFound()
+			} else {
+				apiError(w, http.StatusInternalServerError, err.Error())
+			}
 			return
 		}
 		if s.refuseInList(r.Context(), b, c.ListID, u, "write", "rest:card-"+field) {
@@ -683,19 +699,20 @@ func (s *Server) apiCardMember(field string, add bool) apiHandler {
 		userID := r.PathValue("user")
 		update := bson.M{"$pull": bson.M{field: userID}}
 		if add {
-			if !validID(userID) || !b.MemberOf(userID) {
-				apiError(w, http.StatusBadRequest, "userId is not an active member of this board")
+			if !validID(userID) || !b.MemberOf(userID) || s.db.Collection("users").FindOne(ctx,
+				bson.M{"_id": eq(userID), "loginDisabled": bson.M{"$ne": true}}).Err() != nil {
+				writeJSON(w, http.StatusBadRequest, map[string]string{"error": "userId is not an active member of this board"})
 				return
 			}
 			update = bson.M{"$addToSet": bson.M{field: userID}}
 		}
-		result, err := s.cardsUpdateOne(r.Context(), u.ID, bson.M{"_id": c.ID, "boardId": b.ID, "listId": c.ListID, "archived": bson.M{"$ne": true}, "deletedAt": nil}, update)
+		result, err := s.cardsUpdateOne(ctx, u.ID, scope, update)
 		if err != nil {
 			apiError(w, http.StatusInternalServerError, err.Error())
 			return
 		}
 		if result.MatchedCount == 0 {
-			apiError(w, http.StatusNotFound, "Card not found")
+			notFound()
 			return
 		}
 		if result.ModifiedCount > 0 {
