@@ -81,13 +81,19 @@ func TestCardsUpdateCollectionWrite(t *testing.T) {
 			t.Errorf("negative: a selector other than one id: %s %v", sel, out)
 		}
 	}
-	for _, bad := range []string{`{"$set":{"color":"red;background:url(x)"}}`, `{"$set":{"color":"#abc"}}`, `{"$set":{"title":"  "}}`, `{"$unset":{"title":""}}`, `{"$set":{"title":5}}`, `{"$set":{"archived":"yes"}}`, `{"$unset":{"archived":""}}`} {
+	for _, bad := range []string{`{"$set":{"color":"red;background:url(x)"}}`, `{"$set":{"color":"#abc"}}`, `{"$unset":{"title":""}}`, `{"$set":{"title":5}}`, `{"$set":{"archived":"yes"}}`, `{"$unset":{"archived":""}}`} {
 		if out := asAnn(`[{"_id":"` + c.ID + `"},` + bad + `]`); out["error"] != 400.0 {
 			t.Errorf("negative: %s: %v", bad, out)
 		}
 	}
 	if r := card(); r["title"] != "Urgent fix" || r["archived"] == true || r["sort"] == 1.0 {
 		t.Errorf("negative: nothing refused was written: %v", r)
+	}
+	if out := asAnn(`[{"_id":"` + c.ID + `"},{"$set":{"title":"  "}}]`); out["result"] != 1.0 {
+		t.Errorf("clear title: %v", out)
+	}
+	if r := card(); r["title"] != "" {
+		t.Errorf("whitespace-only title was not cleared: %v", r["title"])
 	}
 	// Archived once: one activity, and none for the same again.
 	count := func(kind string) int64 {

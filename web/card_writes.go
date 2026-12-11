@@ -95,12 +95,15 @@ func (s *Server) methodCardsUpdate(r *http.Request, u *User, args []json.RawMess
 			switch {
 			case !ok:
 				return nil, &methodError{"400", k + " must be text"}
-			case k == "title" && (strings.TrimSpace(str) == "" || len(str) > 10000):
-				return nil, &methodError{"400", "Title is required"}
+			case k == "title" && len(str) > 10000:
+				return nil, &methodError{"400", "invalid card title"}
 			case k == "description" && len(str) > 1<<20:
 				return nil, &methodError{"400", "the description is too long"}
 			case k == "color" && str != "" && !cardColors[str] && !hexColor.MatchString(str):
 				return nil, &methodError{"400", "not a card color"}
+			}
+			if k == "title" && strings.TrimSpace(str) == "" {
+				str = ""
 			}
 			set[k] = str
 		}
