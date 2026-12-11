@@ -128,7 +128,7 @@ func flattenTemplateExactLiteral(pattern string) (string, bool) {
 	}
 	body, ok := flattenTemplateExactLiteralBody(pattern)
 	if !ok {
-		body, ok = expandTemplateExactGroup(pattern)
+		body, ok = expandTemplateBoundedGroup(pattern)
 	}
 	return start + body + end, ok
 }
@@ -172,24 +172,51 @@ func flattenTemplateExactLiteralBody(pattern string) (string, bool) {
 	return body, true
 }
 
-var exactTemplateGroup = regexp.MustCompile(`^\((\?:|\?<[A-Za-z_][A-Za-z0-9_]*>)?(.*)\)\{([0-9]{1,4})\}$`)
+var boundedTemplateGroup = regexp.MustCompile(`^\((\?:|\?<[A-Za-z_][A-Za-z0-9_]*>)?(.*)\)\{([0-9]{1,4})(?:,([0-9]{1,4}))?\}(\?)?$`)
 
-// Expand only an outer exact count and only when its body has no captures.
-func expandTemplateExactGroup(pattern string) (string, bool) {
-	match := exactTemplateGroup.FindStringSubmatch(pattern)
+// Expand a bounded group without introducing new capture numbers.
+func expandTemplateBoundedGroup(pattern string) (string, bool) {
+	match := boundedTemplateGroup.FindStringSubmatch(pattern)
 	if match == nil {
 		return "", false
 	}
-	count, _ := strconv.Atoi(match[3])
+	minimum, _ := strconv.Atoi(match[3])
+	maximum := minimum
+	if match[4] != "" {
+		maximum, _ = strconv.Atoi(match[4])
+	}
 	group := "(?:" + match[2] + ")"
-	if count < 2 || count > 1000 || count*len(group) > maxTemplateValue {
+	if minimum < 1 || maximum < minimum || maximum > 1000 || maximum*len(group) > maxTemplateValue {
 		return "", false
 	}
 	parsed, err := syntax.Parse("("+match[2]+")", syntax.Perl)
 	if err != nil || parsed.Op != syntax.OpCapture || parsed.MaxCap() != 1 {
 		return "", false
 	}
-	return strings.Repeat(group, count-1) + "(" + match[1] + match[2] + ")", true
+	var prefix strings.Builder
+	// The optional iterations are nested so an earlier iteration's choices
+	// are explored before moving on to the next iteration.
+	const maxRangeExpansion = 64
+	if maximum-minimum > maxRangeExpansion {
+		return "", false
+	}
+	// A repeated prefix followed by the last capture is sound for an exact
+	// count. A variable count needs the same ordering for all iterations,
+	// which we can preserve for non-capturing ranges with nested optionals.
+	if maximum != minimum && match[1] != "?:" {
+		return "", false
+	}
+	if maximum == minimum {
+		return strings.Repeat(group, minimum-1) + "(" + match[1] + match[2] + ")", true
+	}
+	prefix.WriteString(strings.Repeat(group, minimum))
+	for count := minimum; count < maximum; count++ {
+		prefix.WriteString("(?:" + group)
+	}
+	for count := minimum; count < maximum; count++ {
+		prefix.WriteString(")?" + match[5])
+	}
+	return prefix.String(), true
 }
 
 // templateRegexReplace is String.prototype.replace with new RegExp(regex,

@@ -165,3 +165,16 @@ func TestTemplateRegexExactVariableWidthGroup(t *testing.T) {
 		t.Fatalf("variable-width repeat: success %v, output length %d", ok, len(got))
 	}
 }
+
+func TestTemplateRegexBoundedVariableWidthGroup(t *testing.T) {
+	block := strings.Repeat("a", 600) + "b"
+	for _, test := range []struct{ pattern, want string }{
+		{`(?:a{600,601}b){1,2}`, "X"},
+		{`(?:a{600,601}b){1,2}?`, "X" + block},
+	} {
+		got, ok := templateRegexReplace(block+block, test.pattern, "", "X")
+		if !ok || got != test.want {
+			t.Errorf("%s: success %v, output length %d", test.pattern, ok, len(got))
+		}
+	}
+}
