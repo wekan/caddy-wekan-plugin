@@ -695,12 +695,18 @@ func TestAttachmentThumbnails(t *testing.T) {
 	if v := res.Header.Get("Vary"); v != "Cookie, Authorization, X-Auth-Token" {
 		t.Errorf("CacheBleed: Vary %q", v)
 	}
-	req, _ := http.NewRequest("GET", w.srv.URL+"/cdn/storage/attachments/thPhoto/thumbnail", nil)
-	req.Header.Set("If-None-Match", res.Header.Get("ETag"))
-	if again, err := cl.Do(req); err != nil || again.StatusCode != http.StatusNotModified {
-		t.Errorf("revalidated with its ETag: %v", again)
-	} else {
-		again.Body.Close()
+	etag := res.Header.Get("ETag")
+	for _, validator := range []string{etag, "W/" + etag, `"old,tag", W/` + etag, "*"} {
+		req, _ := http.NewRequest("GET", w.srv.URL+"/cdn/storage/attachments/thPhoto/thumbnail", nil)
+		req.Header.Set("If-None-Match", validator)
+		again, err := cl.Do(req)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if data := body(t, again); again.StatusCode != http.StatusNotModified || data != "" ||
+			again.Header.Get("Cache-Control") != "private, no-cache" || again.Header.Get("ETag") != etag {
+			t.Errorf("validator %q: status %d, headers %v, body length %d", validator, again.StatusCode, again.Header, len(data))
+		}
 	}
 	zed := w.client(t)
 	body(t, w.signIn(t, zed, "zed", "pw"))

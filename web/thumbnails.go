@@ -17,6 +17,7 @@ import (
 	"strconv"
 	"strings"
 	"sync"
+	"time"
 
 	webpencode "github.com/gen2brain/webp"
 	xdraw "golang.org/x/image/draw"
@@ -387,12 +388,8 @@ func (s *Server) serveAttachmentThumbnail(w http.ResponseWriter, r *http.Request
 	h.Set("X-Content-Type-Options", "nosniff")
 	h.Set("Content-Security-Policy", "sandbox; default-src 'none'")
 	h.Set("Cache-Control", "private, no-cache")
-	if r.Header.Get("If-None-Match") == etag {
-		w.WriteHeader(http.StatusNotModified)
-		return
-	}
 	h.Set("Content-Type", t.typ)
-	_, _ = w.Write(t.data)
+	http.ServeContent(w, r, "", time.Time{}, bytes.NewReader(t.data))
 }
 
 // Thumbnail tells the card's attachment list to show a's thumbnail.
