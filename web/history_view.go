@@ -263,18 +263,26 @@ func historySummary(lang string, row, content map[string]any) string {
 			return current
 		}
 	}
-	if docString(row, "entityType") == "card" {
-		settings, _ := content["value"].(map[string]any)
-		switch docString(content, "field") {
-		case "vote":
-			return orDefault(docString(settings, "question"), "—")
-		case "poker":
+	if entity == "card" && (field == "vote" || field == "poker") {
+		display := func(snapshot map[string]any) string {
+			settings, _ := snapshot["value"].(map[string]any)
+			if field == "vote" {
+				return orDefault(docString(settings, "question"), "—")
+			}
 			switch estimate := settings["estimation"].(type) {
 			case float64, int32, int64, int:
 				return jsonNumberOrBool(estimate)
 			}
 			return "—"
 		}
+		current := display(content)
+		before, _ := row["previousContent"].(map[string]any)
+		if docString(before, "field") == field {
+			if old := display(before); old != current {
+				return old + " → " + current
+			}
+		}
+		return current
 	}
 	v, has := content["value"]
 	switch {
