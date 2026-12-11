@@ -94,7 +94,7 @@ func formatLeo(d extBoard) string {
 				if created := parseISO(i.CreatedAt); !created.IsZero() {
 					stamp = created.Format("20060102150405")
 				}
-				return node(i.Title, i.Description, stamp, isClosedList(i.ListTitle), cls, indent)
+				return node(i.Title, outlineCardBody(i), stamp, isClosedList(i.ListTitle), cls, indent)
 			})
 		}
 		vnodes = append(vnodes, node(l.Title, "", "1", false, cards, ""))
