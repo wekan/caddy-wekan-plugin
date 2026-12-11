@@ -96,14 +96,6 @@ func (s *Server) apiBoardDomains(w http.ResponseWriter, r *http.Request, u *User
 	writeJSON(w, http.StatusOK, s.domainsOf(r, id))
 }
 
-func (s *Server) setDomains(w http.ResponseWriter, r *http.Request, b *Board, domains []boardDomain) {
-	if _, err := s.db.Collection("boards").UpdateOne(r.Context(), bson.M{"_id": b.ID}, bson.M{"$set": bson.M{"domains": domains}}); err != nil {
-		apiError(w, http.StatusInternalServerError, err.Error())
-		return
-	}
-	writeJSON(w, http.StatusOK, s.domainsOf(r, b.ID))
-}
-
 // apiAddBoardDomain: a board admin or a site admin adds a domain, once.
 func (s *Server) apiAddBoardDomain(w http.ResponseWriter, r *http.Request, u *User) {
 	b := s.apiBoardAdmin(w, r, u)
@@ -122,14 +114,34 @@ func (s *Server) apiAddBoardDomain(w http.ResponseWriter, r *http.Request, u *Us
 		apiError(w, http.StatusBadRequest, "Invalid domain: "+raw)
 		return
 	}
-	domains := s.domainsOf(r, b.ID)
-	for _, x := range domains {
-		if x.Domain == d {
-			writeJSON(w, http.StatusOK, domains)
+	var doc bson.M
+	ctx := r.Context()
+	if err := s.db.Collection("boards").FindOne(ctx, bson.M{"_id": b.ID}).Decode(&doc); err != nil {
+		apiError(w, http.StatusInternalServerError, err.Error())
+		return
+	}
+	previous := doc["domains"]
+	values, _ := previous.(bson.A)
+	for _, entry := range values {
+		option, _ := entry.(bson.D)
+		if docMap(option)["domain"] == d {
+			writeJSON(w, http.StatusOK, s.domainsOf(r, b.ID))
 			return
 		}
 	}
-	s.setDomains(w, r, b, append(domains, boardDomain{Domain: d, IsActive: true}))
+	values = append(values, boardDomain{Domain: d, IsActive: true})
+	result, err := s.db.Collection("boards").UpdateOne(ctx,
+		bson.M{"_id": b.ID, "domains": bson.M{"$eq": previous}},
+		bson.M{"$set": bson.M{"domains": values}})
+	if err != nil {
+		apiError(w, http.StatusInternalServerError, err.Error())
+		return
+	}
+	if result.MatchedCount == 0 {
+		apiError(w, http.StatusConflict, "Board domains changed")
+		return
+	}
+	writeJSON(w, http.StatusOK, s.domainsOf(r, b.ID))
 }
 
 func (s *Server) apiDeleteBoardDomain(w http.ResponseWriter, r *http.Request, u *User) {
@@ -138,13 +150,18 @@ func (s *Server) apiDeleteBoardDomain(w http.ResponseWriter, r *http.Request, u 
 		return
 	}
 	d := strings.ToLower(strings.TrimSpace(r.PathValue("domain")))
-	kept := []boardDomain{}
-	for _, x := range s.domainsOf(r, b.ID) {
-		if x.Domain != d {
-			kept = append(kept, x)
-		}
+	result, err := s.db.Collection("boards").UpdateOne(r.Context(),
+		bson.M{"_id": b.ID, "domains.domain": eq(d)},
+		bson.M{"$pull": bson.M{"domains": bson.M{"domain": eq(d)}}})
+	if err != nil {
+		apiError(w, http.StatusInternalServerError, err.Error())
+		return
 	}
-	s.setDomains(w, r, b, kept)
+	if result.MatchedCount == 0 {
+		writeJSON(w, http.StatusNotFound, map[string]string{"error": "Domain not found"})
+		return
+	}
+	writeJSON(w, http.StatusOK, s.domainsOf(r, b.ID))
 }
 
 func pickSettings(doc bson.M) map[string]any {
