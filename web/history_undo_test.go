@@ -6,6 +6,7 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"net/url"
+	"slices"
 	"strings"
 	"sync"
 	"testing"
@@ -321,4 +322,103 @@ func TestRESTCustomFieldHistoryReplay(t *testing.T) {
 		}
 	}
 	t.Fatal("missing first custom-field edit in History")
+}
+
+func TestRESTBoardLabelHistoryReplay(t *testing.T) {
+	w := newTestWeKan(t)
+	ctx := context.Background()
+	w.seedUser(t, "ann", "pw")
+	token := login(t, w, "ann")
+	board := newRESTBoard(t, w, token, "Label history")
+	base := w.srv.URL + "/api/boards/" + board.ID
+	label := bson.M{"_id": "removedLabel", "name": "Removed", "color": "green"}
+	kept := bson.M{"_id": "keptLabel", "name": "Kept", "color": "red"}
+	if _, err := w.db.Collection("boards").UpdateOne(ctx, bson.M{"_id": board.ID},
+		bson.M{"$set": bson.M{"labels": bson.A{label, kept}}}); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := w.db.Collection("cards").UpdateOne(ctx, bson.M{"_id": board.Card},
+		bson.M{"$set": bson.M{"labelIds": bson.A{"removedLabel", "keptLabel"}}}); err != nil {
+		t.Fatal(err)
+	}
+	auth := func(method, url, tag string) *http.Response {
+		t.Helper()
+		req, err := http.NewRequest(method, url, nil)
+		if err != nil {
+			t.Fatal(err)
+		}
+		req.Header.Set("Authorization", "Bearer "+token)
+		if tag != "" {
+			req.Header.Set("If-Match", tag)
+		}
+		res, err := testClient.Do(req)
+		if err != nil {
+			t.Fatal(err)
+		}
+		res.Body.Close()
+		if res.StatusCode != 200 {
+			t.Fatalf("%s %s: %d", method, url, res.StatusCode)
+		}
+		return res
+	}
+	tag := auth("GET", base, "").Header.Get("ETag")
+	auth("DELETE", base+"/labels/removedLabel", tag)
+	var original bson.M
+	if err := w.db.Collection("changeHistory").FindOne(ctx, bson.M{"entityId": "removedLabel", "changeType": "removed"}).Decode(&original); err != nil {
+		t.Fatal(err)
+	}
+	client := w.client(t)
+	body(t, w.signIn(t, client, "ann", "pw"))
+	replay := func(method string, args any, key string, want any) {
+		t.Helper()
+		payload, err := json.Marshal(args)
+		if err != nil {
+			t.Fatal(err)
+		}
+		res, err := client.Post(w.srv.URL+"/_methods/changeHistory."+method,
+			"application/json", strings.NewReader(string(payload)))
+		if err != nil {
+			t.Fatal(err)
+		}
+		defer res.Body.Close()
+		var out struct {
+			Result map[string]any
+			Error  any
+		}
+		if err := json.NewDecoder(res.Body).Decode(&out); err != nil ||
+			res.StatusCode != http.StatusOK || out.Error != nil || out.Result[key] != want {
+			t.Fatalf("%s: HTTP %d, %#v, %v", method, res.StatusCode, out, err)
+		}
+	}
+	checkState := func(restored bool) {
+		t.Helper()
+		var boardDoc struct{ Labels []Label }
+		var card struct {
+			LabelIDs []string `bson:"labelIds"`
+		}
+		if err := w.db.Collection("boards").FindOne(ctx, bson.M{"_id": board.ID}).Decode(&boardDoc); err != nil {
+			t.Fatal(err)
+		}
+		if err := w.db.Collection("cards").FindOne(ctx, bson.M{"_id": board.Card}).Decode(&card); err != nil {
+			t.Fatal(err)
+		}
+		if restored {
+			if len(boardDoc.Labels) != 2 || boardDoc.Labels[0].ID != "removedLabel" || boardDoc.Labels[1].ID != "keptLabel" || !slices.Contains(card.LabelIDs, "removedLabel") || !slices.Contains(card.LabelIDs, "keptLabel") {
+				t.Fatalf("restored labels: %v, %v", boardDoc.Labels, card.LabelIDs)
+			}
+		} else if len(boardDoc.Labels) != 1 || boardDoc.Labels[0].ID != "keptLabel" || !slices.Equal(card.LabelIDs, []string{"keptLabel"}) {
+			t.Fatalf("deleted labels: %v, %v", boardDoc.Labels, card.LabelIDs)
+		}
+	}
+	checkState(false)
+	replay("undoLast", []string{board.ID}, "undone", true)
+	checkState(true)
+	var reversal bson.M
+	if err := w.db.Collection("changeHistory").FindOne(ctx, bson.M{"restoredFromId": original["_id"], "source": "web"}).Decode(&reversal); err != nil {
+		t.Fatal(err)
+	}
+	replay("redoLast", []string{board.ID}, "redone", true)
+	checkState(false)
+	replay("restore", []any{original["_id"]}, "restored", float64(1))
+	checkState(true)
 }
