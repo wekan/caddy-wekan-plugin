@@ -143,3 +143,17 @@ func TestTemplateRegexAnchoredNestedRepeat(t *testing.T) {
 		}
 	}
 }
+
+func TestTemplateRegexOpenNestedLiteralRepeat(t *testing.T) {
+	lower, upper := strings.Repeat("a", 600), strings.Repeat("A", 600)
+	value := lower + upper + lower
+	for _, test := range []struct{ pattern, want string }{
+		{"(a{600}){2,}", "[" + lower + "]"},
+		{"(a{600}){2,}?", "[" + upper + "]" + lower},
+	} {
+		got, ok := templateRegexReplace(value, test.pattern, "i", "[$1]")
+		if !ok || got != test.want {
+			t.Errorf("%s: success %v, output length %d", test.pattern, ok, len(got))
+		}
+	}
+}

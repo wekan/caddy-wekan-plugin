@@ -107,9 +107,9 @@ func jsReplacement(repl, value string, m []int, names []string, hasNames bool, l
 	return b.String(), b.Len() <= limit
 }
 
-// A finite repeat of an exact literal can be rewritten using fixed-width
+// A repeat of an exact literal can be rewritten using fixed-width
 // groups. Capture only the final iteration while keeping its name.
-var nestedExactLiteral = regexp.MustCompile(`^\((\?:|\?<[A-Za-z_][A-Za-z0-9_]*>)?([A-Za-z0-9])\{([0-9]{1,4})\}\)\{([0-9]{1,4})(?:,([0-9]{1,4}))?\}(\?)?$`)
+var nestedExactLiteral = regexp.MustCompile(`^\((\?:|\?<[A-Za-z_][A-Za-z0-9_]*>)?([A-Za-z0-9])\{([0-9]{1,4})\}\)\{([0-9]{1,4})(,([0-9]{0,4}))?\}(\?)?$`)
 
 func flattenTemplateExactLiteral(pattern string) (string, bool) {
 	start, end := "", ""
@@ -137,29 +137,33 @@ func flattenTemplateExactLiteralBody(pattern string) (string, bool) {
 	inner, _ := strconv.Atoi(match[3])
 	minimum, _ := strconv.Atoi(match[4])
 	maximum := minimum
-	if match[5] != "" {
-		maximum, _ = strconv.Atoi(match[5])
+	open := match[5] != "" && match[6] == ""
+	if match[6] != "" {
+		maximum, _ = strconv.Atoi(match[6])
 	}
 	if inner < 1 || inner > 1000 || minimum > maximum || maximum > 1000 || inner*maximum > maxTemplateValue {
 		return "", false
 	}
 	block := strings.Repeat(match[2], inner)
 	quantifier := func(minimum, maximum int) string {
+		if open {
+			return "{" + strconv.Itoa(minimum) + ",}" + match[7]
+		}
 		if minimum == maximum {
 			return "{" + strconv.Itoa(minimum) + "}"
 		}
-		return "{" + strconv.Itoa(minimum) + "," + strconv.Itoa(maximum) + "}" + match[6]
+		return "{" + strconv.Itoa(minimum) + "," + strconv.Itoa(maximum) + "}" + match[7]
 	}
 	if match[1] == "?:" {
 		return "(?:" + block + ")" + quantifier(minimum, maximum), true
 	}
-	if maximum == 0 {
+	if maximum == 0 && !open {
 		return "(" + match[1] + block + "){0}", true
 	}
 	required := max(1, minimum)
 	body := "(?:" + block + ")" + quantifier(required-1, maximum-1) + "(" + match[1] + block + ")"
 	if minimum == 0 {
-		body = "(?:" + body + ")?" + match[6]
+		body = "(?:" + body + ")?" + match[7]
 	}
 	return body, true
 }
