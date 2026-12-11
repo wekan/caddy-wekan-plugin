@@ -112,8 +112,12 @@ func TestRESTAPI(t *testing.T) {
 	if len(listed) != 1 || listed[0]["title"] != "Write more docs" {
 		t.Fatalf("GET cards: %v", listed)
 	}
-	if code := call(t, "PUT", cards+"/"+card.ID, tok, `{"title":"   "}`, nil); code != 400 {
-		t.Fatalf("negative: an empty title: %d", code)
+	if code := call(t, "PUT", cards+"/"+card.ID, tok, `{"title":"   "}`, nil); code != 200 {
+		t.Fatalf("clear title with whitespace: %d", code)
+	}
+	var cleared map[string]any
+	if code := call(t, "GET", cards+"/"+card.ID, tok, "", &cleared); code != 200 || cleared["title"] != "" {
+		t.Fatalf("cleared title: status %d, title %q", code, cleared["title"])
 	}
 	if code := call(t, "POST", cards, tok, `{"title":"x","swimlaneId":"nope"}`, nil); code != 400 {
 		t.Fatalf("negative: a swimlane not of the board: %d", code)
