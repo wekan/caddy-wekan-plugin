@@ -4101,7 +4101,6 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
   up.on('click', '.js-remove-filter-preset', function (event, button) {
     var panel = button.closest('.js-board-filter-presets');
     var id = panel.querySelector('.js-filter-preset-select').value;
-    if (id.startsWith('wekan:')) { presetStatus(panel, 'error'); return; }
     if (id) void changePreset(panel, { operation: 'delete', id: id }, 'deleted');
   });
   function wekanPresetParams(state) {

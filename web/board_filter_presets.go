@@ -52,7 +52,12 @@ func (s *Server) boardFilterPresets(w http.ResponseWriter, r *http.Request, u *U
 			return
 		}
 		if r.PostFormValue("operation") == "delete" {
-			scope["_id"] = r.PostFormValue("id")
+			id := r.PostFormValue("id")
+			if imported, ok := strings.CutPrefix(id, "wekan:"); ok {
+				coll = s.db.Collection("savedCardFilters")
+				id = imported
+			}
+			scope["_id"] = id
 			result, err := coll.DeleteOne(r.Context(), scope)
 			if err != nil {
 				http.Error(w, "Could not delete filter", http.StatusInternalServerError)
