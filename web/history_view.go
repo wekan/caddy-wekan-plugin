@@ -128,6 +128,13 @@ func historySummary(lang string, row, content map[string]any) string {
 			return tr(lang, key)
 		}
 	}
+	if docString(row, "entityType") == "attachment" && docString(content, "field") == "name" {
+		before, _ := row["previousContent"].(map[string]any)
+		oldName, name := docString(before, "value"), docString(content, "value")
+		if docString(before, "field") == "name" && oldName != "" && name != "" && oldName != name {
+			return oldName + " → " + name
+		}
+	}
 	// A Scrum row: each record's name (or id), state and Scrum metadata.
 	if docString(row, "entityType") == "scrum" {
 		var parts []string
