@@ -564,13 +564,23 @@ func (s *Server) apiSwimlaneCards(w http.ResponseWriter, r *http.Request, u *Use
 		return
 	}
 	out := make([]map[string]any, 0, len(cards))
+	reader := s.fieldReaderFor(r.Context(), b, u)
 	for _, c := range cards {
-		out = append(out, map[string]any{"_id": c["_id"], "title": c["title"], "description": c["description"], "listId": c["listId"],
+		item := map[string]any{"_id": c["_id"], "title": c["title"], "description": c["description"], "listId": c["listId"],
 			"receivedAt": c["receivedAt"], "startAt": c["startAt"], "dueAt": c["dueAt"], "endAt": c["endAt"],
-			"assignees": c["assignees"], "sort": c["sort"]})
+			"assignees": c["assignees"], "sort": c["sort"]}
+		addCardSyncFields(reader, c, item)
+		out = append(out, item)
 	}
 	s.addCardRelatedCounts(r, b.ID, out)
 	writeJSON(w, http.StatusOK, out)
+}
+
+func addCardSyncFields(reader *fieldReader, card bson.M, item map[string]any) {
+	reader.redactCard(card)
+	for _, key := range []string{"modifiedAt", "dateLastActivity", "labelIds", "members", "customFields"} {
+		item[key] = card[key]
+	}
 }
 
 func (s *Server) addCardRelatedCounts(r *http.Request, boardID string, cards []map[string]any) {

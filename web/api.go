@@ -418,14 +418,17 @@ func (s *Server) apiCards(w http.ResponseWriter, r *http.Request, u *User) {
 		apiError(w, http.StatusInternalServerError, err.Error())
 		return
 	}
-	var cards []Card
+	var cards []bson.M
 	if err := cur.All(r.Context(), &cards); err != nil {
 		apiError(w, http.StatusInternalServerError, err.Error())
 		return
 	}
 	out := make([]map[string]any, 0, len(cards))
+	reader := s.fieldReaderFor(r.Context(), b, u)
 	for _, c := range cards {
-		out = append(out, map[string]any{"_id": c.ID, "title": c.Title, "description": c.Description, "swimlaneId": c.SwimlaneID})
+		item := map[string]any{"_id": c["_id"], "title": docString(c, "title"), "description": docString(c, "description"), "swimlaneId": docString(c, "swimlaneId")}
+		addCardSyncFields(reader, c, item)
+		out = append(out, item)
 	}
 	s.addCardRelatedCounts(r, b.ID, out)
 	writeJSON(w, http.StatusOK, out)
