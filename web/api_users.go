@@ -259,11 +259,16 @@ func (s *Server) apiDeleteToken(w http.ResponseWriter, r *http.Request, u *User)
 			if storedHash(req.Token) != "" {
 				updates = append(updates, bson.M{"$pull": bson.M{"services.resume.loginTokens": bson.M{"hashedToken": storedHash(req.Token)}}})
 			}
-			msg = "Delete token: [" + req.Token + "] from user: " + req.UserID
+			msg = "Deleted token from user: " + req.UserID
 		}
 		for _, update := range updates {
-			if _, err := s.db.Collection("users").UpdateOne(r.Context(), bson.M{"_id": eq(req.UserID)}, update); err != nil {
+			result, err := s.db.Collection("users").UpdateOne(r.Context(), bson.M{"_id": eq(req.UserID)}, update)
+			if err != nil {
 				apiError(w, http.StatusInternalServerError, err.Error())
+				return
+			}
+			if result.MatchedCount == 0 {
+				writeJSON(w, http.StatusNotFound, map[string]string{"error": "User not found"})
 				return
 			}
 		}

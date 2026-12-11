@@ -288,8 +288,13 @@ func (s *Server) apiEditDependency(w http.ResponseWriter, r *http.Request, u *Us
 		apiError(w, http.StatusBadRequest, "Provide at least one of type, color, icon")
 		return
 	}
+	target := r.PathValue("target")
+	if !hasDependency(deps, target) {
+		writeJSON(w, http.StatusNotFound, map[string]string{"error": "Dependency not found"})
+		return
+	}
 	for i := range deps {
-		if deps[i].CardID == r.PathValue("target") {
+		if deps[i].CardID == target {
 			if d.Type != "" {
 				deps[i].Type = d.Type
 			}
@@ -324,6 +329,10 @@ func (s *Server) apiDeleteDependency(w http.ResponseWriter, r *http.Request, u *
 		return
 	}
 	target := r.PathValue("target")
+	if !hasDependency(deps, target) {
+		writeJSON(w, http.StatusNotFound, map[string]string{"error": "Dependency not found"})
+		return
+	}
 	deps = slices.DeleteFunc(deps, func(x dependency) bool { return x.CardID == target })
 	if _, err := s.cardsUpdateOne(r.Context(), u.ID, bson.M{"_id": c.ID}, bson.M{"$set": bson.M{"cardDependencies": deps}}); err != nil {
 		apiError(w, http.StatusInternalServerError, err.Error())
@@ -331,4 +340,8 @@ func (s *Server) apiDeleteDependency(w http.ResponseWriter, r *http.Request, u *
 	}
 	s.hub.publishFrom(b.ID, "board-changed", r.Header.Get("X-Weddy-Page"))
 	writeJSON(w, http.StatusOK, map[string]string{"_id": c.ID})
+}
+
+func hasDependency(deps []dependency, target string) bool {
+	return slices.ContainsFunc(deps, func(dep dependency) bool { return dep.CardID == target })
 }
