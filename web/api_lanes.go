@@ -628,6 +628,14 @@ func (s *Server) moveListTo(ctx context.Context, u *User, b, to *Board, l bson.M
 }
 
 func (s *Server) swimlaneTitlePage(w http.ResponseWriter, r *http.Request, u *User) {
+	s.containerTitlePage(w, r, u, "swimlane", r.PostFormValue("lane"))
+}
+
+func (s *Server) listTitlePage(w http.ResponseWriter, r *http.Request, u *User) {
+	s.containerTitlePage(w, r, u, "list", r.PostFormValue("list"))
+}
+
+func (s *Server) containerTitlePage(w http.ResponseWriter, r *http.Request, u *User, kind, id string) {
 	ctx := r.Context()
 	b, err := s.boardFor(ctx, r.PathValue("board"), u)
 	if err != nil {
@@ -638,7 +646,6 @@ func (s *Server) swimlaneTitlePage(w http.ResponseWriter, r *http.Request, u *Us
 		http.Error(w, "Forbidden", http.StatusForbidden)
 		return
 	}
-	id := r.PostFormValue("lane")
 	titles := creationTitles(r.PostFormValue("title"), false)
 	title := ""
 	if len(titles) != 0 {
@@ -649,14 +656,14 @@ func (s *Server) swimlaneTitlePage(w http.ResponseWriter, r *http.Request, u *Us
 		return
 	}
 	if title == "" || strings.ContainsRune(title, 0) {
-		http.Error(w, "Invalid swimlane title", http.StatusBadRequest)
+		http.Error(w, "Invalid title", http.StatusBadRequest)
 		return
 	}
-	result, err := s.entityUpdateOne(ctx, u.ID, "swimlane",
-		bson.M{"_id": eq(id), "boardId": b.ID, "archived": bson.M{"$ne": true}, "type": bson.M{"$ne": "template-container"}},
+	result, err := s.entityUpdateOne(ctx, u.ID, kind,
+		bson.M{"_id": eq(id), "boardId": b.ID, "archived": bson.M{"$ne": true}, "deletedAt": nil, "type": bson.M{"$ne": "template-container"}},
 		bson.M{"$set": bson.M{"title": title}})
 	if err != nil {
-		http.Error(w, "Could not update swimlane title", http.StatusInternalServerError)
+		http.Error(w, "Could not update title", http.StatusInternalServerError)
 		return
 	}
 	if result.MatchedCount == 0 {

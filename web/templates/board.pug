@@ -1911,7 +1911,16 @@
                         if .LastFieldDate.ISO
                           | &nbsp;–&nbsp;
                           time(datetime="{{.LastFieldDate.ISO}}") {{.LastFieldDate.Text}}
-                    span.list-header-name(class="{{if .WipExceeded}}highlight wip-group-exceeded{{end}}") {{.Title}}
+                    if $.CanEdit
+                      details.list-rename
+                        summary(title="{{t $.L `rename`}}")
+                          span.list-header-name(class="{{if .WipExceeded}}highlight wip-group-exceeded{{end}}") {{.Title}}
+                        form(method="post", action="/b/{{$.Board.ID}}/lists/title", up-submit, up-target=".board-wrapper")
+                          input(type="hidden", name="list", value="{{.ID}}")
+                          textarea.list-name-input(name="title", rows="2", dir="auto", required, aria-label="{{t $.L `rename`}}") {{.Title}}
+                          button.primary(type="submit") {{t $.L "save"}}
+                    else
+                      span.list-header-name(class="{{if .WipExceeded}}highlight wip-group-exceeded{{end}}") {{.Title}}
                     each badge in .WipGroups
                       span.wip-group-count(class="{{if .Exceeded}}is-exceeded{{end}}", title="{{if .Name}}{{.Name}}{{else}}{{t $.L `wip-limit-groups`}}{{end}}") {{.Count}}/{{.Limit}}
                     if watching $.User .Watchers

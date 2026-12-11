@@ -1714,3 +1714,5 @@ body.desktop-mode .minicard .badges { clear: both; }
 }
 
 .swimlane-header-name { white-space: pre-wrap; }
+
+.list-header-name { white-space: pre-wrap; }

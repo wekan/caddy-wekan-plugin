@@ -385,6 +385,7 @@ func (s *Server) routes() {
 	m.HandleFunc("POST /b/{board}/archive/restore-all-cards", s.page(s.restoreAllArchivedCardsPage))
 	m.HandleFunc("POST /b/{board}/lists", s.page(s.addList))
 	m.HandleFunc("POST /b/{board}/swimlanes/color", s.page(s.swimlaneColorPage))
+	m.HandleFunc("POST /b/{board}/lists/title", s.page(s.listTitlePage))
 	m.HandleFunc("POST /b/{board}/swimlanes/title", s.page(s.swimlaneTitlePage))
 	m.HandleFunc("POST /b/{board}/swimlanes/archive", s.page(s.archiveSwimlanePage))
 	m.HandleFunc("POST /b/{board}/swimlanes", s.page(s.addSwimlanePage))
