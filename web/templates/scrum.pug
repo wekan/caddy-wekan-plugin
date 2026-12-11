@@ -63,6 +63,20 @@
                 textarea(name="definitionOfDone") {{.Settings.definitionOfDone}}
               label {{t $.L "scrum-definition-of-ready"}}
                 textarea(name="definitionOfReady") {{.Settings.definitionOfReady}}
+              label
+                if .Settings.standupTimer
+                  input(type="checkbox", name="standupTimer", checked)
+                else
+                  input(type="checkbox", name="standupTimer")
+                | {{t $.L "daily-standup"}}
+              label {{t $.L "standup-minutes"}}
+                input(type="number", name="standupMinutes", min="1", max="15", required, value="{{.Settings.standupMinutes}}")
+              label
+                if .Settings.retrospectiveBoard
+                  input(type="checkbox", name="retrospectiveBoard", checked)
+                else
+                  input(type="checkbox", name="retrospectiveBoard")
+                | {{t $.L "retrospective-board"}}
               each a in .Accountabilities
                 label {{.Label}}
                   if .Multiple

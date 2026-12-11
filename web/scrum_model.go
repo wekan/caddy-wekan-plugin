@@ -217,7 +217,7 @@ func defaultScrumSettings() map[string]any {
 	return map[string]any{"enabled": false, "productGoal": "", "definitionOfDone": "", "definitionOfReady": "", "estimateSource": "poker",
 		"estimateCustomFieldId": nil, "estimateUnit": "points", "completionPolicy": "dueComplete",
 		"productOwnerId": nil, "scrumMasterId": nil, "developerIds": []any{}, "workingDays": []any{int32(1), int32(2), int32(3), int32(4), int32(5)},
-		"visibility": map[string]any{}}
+		"standupTimer": true, "standupMinutes": int32(2), "retrospectiveBoard": true, "visibility": map[string]any{}}
 }
 
 // scrumSettingsOf is {...DEFAULT_SCRUM_SETTINGS, ...board.scrum}.
@@ -237,8 +237,17 @@ func normalizeScrumSettings(v any) map[string]any {
 		vis[k] = scrumBool("Invalid visibility flag")
 	}
 	return scrumNormalize(v, map[string]scrumDef{
-		"visibility":  func(v any) any { return scrumNormalize(v, vis) },
-		"enabled":     scrumBool("Invalid enabled flag"),
+		"visibility":         func(v any) any { return scrumNormalize(v, vis) },
+		"enabled":            scrumBool("Invalid enabled flag"),
+		"standupTimer":       scrumBool("Invalid standup flag"),
+		"retrospectiveBoard": scrumBool("Invalid retrospective flag"),
+		"standupMinutes": func(v any) any {
+			n := numberOf(v)
+			if n != math.Trunc(n) || n < 1 || n > 15 {
+				sfail("Invalid standup minutes")
+			}
+			return int32(n)
+		},
 		"productGoal": scrumText, "definitionOfDone": scrumText, "definitionOfReady": scrumText,
 		"estimateSource":        scrumChoice("poker", "customField"),
 		"estimateCustomFieldId": scrumID,

@@ -5863,6 +5863,8 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     scrumMutate('scrum.configure', { enabled: v.enabled === 'on', productGoal: v.productGoal, definitionOfDone: v.definitionOfDone, definitionOfReady: v.definitionOfReady,
       estimateSource: v.estimateSource, estimateCustomFieldId: nullable(v.estimateCustomFieldId), estimateUnit: v.estimateUnit,
       completionPolicy: v.completionPolicy, productOwnerId: nullable(v.productOwnerId), scrumMasterId: nullable(v.scrumMasterId),
+      standupTimer: fd.has('standupTimer'), standupMinutes: Number(fd.get('standupMinutes')),
+      retrospectiveBoard: fd.has('retrospectiveBoard'),
       developerIds: fd.getAll('developerIds'), workingDays: fd.getAll('workingDays').map(Number) },
     Number(scrumView().dataset.settingsRevision));
   });
