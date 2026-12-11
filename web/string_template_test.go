@@ -98,3 +98,16 @@ func TestTemplateRegexNestedExactLiteral(t *testing.T) {
 		t.Fatal("expanded pattern exceeds the subject budget")
 	}
 }
+
+func TestTemplateRegexNestedExactCapture(t *testing.T) {
+	value := strings.Repeat("a", 1000) + strings.Repeat("A", 1000)
+	for _, test := range []struct{ pattern, replacement string }{
+		{"(a{1000}){2}", "$1"},
+		{"(?<last>a{1000}){2}", "$<last>"},
+	} {
+		got, ok := templateRegexReplace(value+"!", test.pattern, "i", test.replacement)
+		if !ok || got != strings.Repeat("A", 1000)+"!" {
+			t.Errorf("%s: success %v, output length %d", test.pattern, ok, len(got))
+		}
+	}
+}

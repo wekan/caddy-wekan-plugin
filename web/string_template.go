@@ -107,21 +107,25 @@ func jsReplacement(repl, value string, m []int, names []string, hasNames bool, l
 	return b.String(), b.Len() <= limit
 }
 
-// A non-capturing exact repeat of an exact literal can be flattened
-// without changing capture numbering or matching order.
-var nestedExactLiteral = regexp.MustCompile(`^\(\?:([A-Za-z0-9])\{([0-9]{1,4})\}\)\{([0-9]{1,4})\}$`)
+// An exact repeat of an exact literal can be flattened. A capturing
+// group retains the final iteration, with its original name or number.
+var nestedExactLiteral = regexp.MustCompile(`^\((\?:|\?<[A-Za-z_][A-Za-z0-9_]*>)?([A-Za-z0-9])\{([0-9]{1,4})\}\)\{([0-9]{1,4})\}$`)
 
 func flattenTemplateExactLiteral(pattern string) (string, bool) {
 	match := nestedExactLiteral.FindStringSubmatch(pattern)
 	if match == nil {
 		return "", false
 	}
-	inner, _ := strconv.Atoi(match[2])
-	outer, _ := strconv.Atoi(match[3])
+	inner, _ := strconv.Atoi(match[3])
+	outer, _ := strconv.Atoi(match[4])
 	if inner < 1 || outer < 1 || inner > 1000 || outer > 1000 || inner*outer > maxTemplateValue {
 		return "", false
 	}
-	return strings.Repeat(match[1], inner*outer), true
+	if match[1] == "?:" {
+		return strings.Repeat(match[2], inner*outer), true
+	}
+	prefix := strings.Repeat(match[2], inner*(outer-1))
+	return prefix + "(" + match[1] + strings.Repeat(match[2], inner) + ")", true
 }
 
 // templateRegexReplace is String.prototype.replace with new RegExp(regex,
