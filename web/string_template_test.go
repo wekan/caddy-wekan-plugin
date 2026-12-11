@@ -377,3 +377,17 @@ func TestTemplateRegexOpenOptionalSequenceSingleRequiredCapture(t *testing.T) {
 		t.Fatalf("single required capture: success %v, output length %d", ok, len(got))
 	}
 }
+
+func TestTemplateRegexOpenOptionalAlternativesCapture(t *testing.T) {
+	first := strings.Repeat("a", 600) + "b"
+	second := strings.Repeat("c", 601) + "d"
+	for _, test := range []struct{ pattern, want string }{
+		{`((?<inner>a{600}b|c{601}d)?){1,}`, "[:" + first + "]"},
+		{`((?<inner>a{600}b|c{601}d)?){2,}?`, "[" + second + ":" + second + "]" + first},
+	} {
+		got, ok := templateRegexReplace(first+second+first, test.pattern, "", "[$1:$<inner>]")
+		if !ok || got != test.want {
+			t.Errorf("%s: success %v, output length %d, want %d", test.pattern, ok, len(got), len(test.want))
+		}
+	}
+}
