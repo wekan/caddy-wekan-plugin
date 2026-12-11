@@ -95,7 +95,7 @@ func formatDeck(d extBoard) any {
 			if !matches {
 				continue
 			}
-			c := deckCard{Title: i.Title, Description: i.Description, Duedate: i.DueAt,
+			c := deckCard{Title: i.Title, Description: outlineCardBody(i), Duedate: i.DueAt,
 				Timetracking: i.Timetracking, Labels: []deckTitle{}, CreatedAt: i.CreatedAt}
 			if i.EndAt != "" {
 				c.Done = i.EndAt
