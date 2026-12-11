@@ -2226,5 +2226,13 @@
   "retro-start": "Почни да радиш",
   "retro-stop": "Престани да радиш",
   "retro-continue": "Настави да радиш",
-  "features": "Функције"
+  "features": "Функције",
+  "class-of-service-expedite": "Хитна",
+  "class-of-service-fixed-date": "Фиксни датум",
+  "class-of-service-intangible": "Нематеријална",
+  "class-of-service-standard": "Стандардна",
+  "moscow-could": "Могло би имати",
+  "moscow-must": "Мора имати",
+  "moscow-should": "Требало би имати",
+  "moscow-wont": "Неће имати"
 }

@@ -2231,5 +2231,13 @@
   "retro-start": "Damit anfangen",
   "retro-stop": "Damit aufhören",
   "retro-continue": "Weitermachen",
-  "features": "Funktionen"
+  "features": "Funktionen",
+  "class-of-service-expedite": "Dringend",
+  "class-of-service-fixed-date": "Fester Termin",
+  "class-of-service-intangible": "Immateriell",
+  "class-of-service-standard": "Normal",
+  "moscow-could": "Könnte haben",
+  "moscow-must": "Muss haben",
+  "moscow-should": "Sollte haben",
+  "moscow-wont": "Wird nicht haben"
 }

@@ -2226,5 +2226,13 @@
   "retro-start": "Cala kwenta",
   "retro-stop": "Yekela kwenta",
   "retro-continue": "Chubeka wenta",
-  "features": "Tici"
+  "features": "Tici",
+  "class-of-service-expedite": "Lokusheshisako",
+  "class-of-service-fixed-date": "Lusuku lolubekiwe",
+  "class-of-service-intangible": "Lokungabambeki",
+  "class-of-service-standard": "Lokujwayelekile",
+  "moscow-could": "Kungaba khona",
+  "moscow-must": "Kufanele kube khona",
+  "moscow-should": "Kungafanele kube khona",
+  "moscow-wont": "Ngeke kube khona"
 }

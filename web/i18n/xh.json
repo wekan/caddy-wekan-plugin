@@ -2226,5 +2226,13 @@
   "retro-start": "Qala ukwenza",
   "retro-stop": "Yeka ukwenza",
   "retro-continue": "Qhubeka usenza",
-  "features": "Iimpawu"
+  "features": "Iimpawu",
+  "class-of-service-expedite": "Ngokukhawuleza",
+  "class-of-service-fixed-date": "Umhla omiselweyo",
+  "class-of-service-intangible": "Engabambekiyo",
+  "class-of-service-standard": "Okuqhelekileyo",
+  "moscow-could": "Inokubakho",
+  "moscow-must": "Kufuneka ibekho",
+  "moscow-should": "Kufanele ibekho",
+  "moscow-wont": "Ayizukubakho"
 }

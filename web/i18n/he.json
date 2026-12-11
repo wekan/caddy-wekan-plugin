@@ -2226,5 +2226,13 @@
   "retro-start": "להתחיל לעשות",
   "retro-stop": "להפסיק לעשות",
   "retro-continue": "להמשיך לעשות",
-  "features": "תכונות"
+  "features": "תכונות",
+  "class-of-service-expedite": "דחוף",
+  "class-of-service-fixed-date": "תאריך קבוע",
+  "class-of-service-intangible": "בלתי מוחשי",
+  "class-of-service-standard": "רגיל",
+  "moscow-could": "אפשרי",
+  "moscow-must": "חובה",
+  "moscow-should": "רצוי",
+  "moscow-wont": "לא יהיה"
 }

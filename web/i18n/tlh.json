@@ -2229,5 +2229,13 @@
   "retro-start": "ta' yItagh",
   "retro-stop": "ta' yImev",
   "retro-continue": "ta' yItaH",
-  "features": "laHmey"
+  "features": "laHmey",
+  "class-of-service-expedite": "nom",
+  "class-of-service-fixed-date": "jaj choHbe'",
+  "class-of-service-intangible": "Hotlaw'be'",
+  "class-of-service-standard": "motlh",
+  "moscow-could": "ghajlaH",
+  "moscow-must": "ghajnIS",
+  "moscow-should": "ghajjaj",
+  "moscow-wont": "ghajbe'"
 }

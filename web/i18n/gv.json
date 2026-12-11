@@ -2226,5 +2226,13 @@
   "retro-start": "Toshee jannoo",
   "retro-stop": "Scuirr jeh jannoo",
   "retro-continue": "Freill ort jannoo",
-  "features": "Feayrtyn"
+  "features": "Feayrtyn",
+  "class-of-service-expedite": "Siyragh",
+  "class-of-service-fixed-date": "Date shickyr",
+  "class-of-service-intangible": "Neu-vaaneagh",
+  "class-of-service-standard": "Cadjin",
+  "moscow-could": "Oddagh ve",
+  "moscow-must": "Shegin ve",
+  "moscow-should": "Lhisagh ve",
+  "moscow-wont": "Cha bee"
 }

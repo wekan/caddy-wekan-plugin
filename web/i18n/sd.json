@@ -2226,5 +2226,13 @@
   "retro-start": "ڪرڻ شروع ڪريو",
   "retro-stop": "ڪرڻ بند ڪريو",
   "retro-continue": "ڪندا رهو",
-  "features": "سهولتون"
+  "features": "سهولتون",
+  "class-of-service-expedite": "تڪڙو",
+  "class-of-service-fixed-date": "مقرر تاريخ",
+  "class-of-service-intangible": "غير محسوس",
+  "class-of-service-standard": "معياري",
+  "moscow-could": "ٿي سگهي ٿو",
+  "moscow-must": "لازمي هجي",
+  "moscow-should": "هجڻ گهرجي",
+  "moscow-wont": "نه هوندو"
 }

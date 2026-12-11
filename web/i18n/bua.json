@@ -2226,5 +2226,13 @@
   "retro-start": "Хэжэ эхилхэ",
   "retro-stop": "Хэхэеэ болихо",
   "retro-continue": "Хэсээр байха",
-  "features": "Боломжонууд"
+  "features": "Боломжонууд",
+  "class-of-service-expedite": "Яаралтай",
+  "class-of-service-fixed-date": "Тодорхой үдэр",
+  "class-of-service-intangible": "Бодото бэшэ",
+  "class-of-service-standard": "Стандарт",
+  "moscow-could": "Байжа болохо",
+  "moscow-must": "Заабол байха",
+  "moscow-should": "Байха ёһотой",
+  "moscow-wont": "Байхагүй"
 }

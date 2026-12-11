@@ -2226,5 +2226,13 @@
   "retro-start": "Scomencé a fé",
   "retro-stop": "Ressé de fé",
   "retro-continue": "Jì inant a fé",
-  "features": "Funzions"
+  "features": "Funzions",
+  "class-of-service-expedite": "Urgent",
+  "class-of-service-fixed-date": "Data fissa",
+  "class-of-service-intangible": "Nia tangibl",
+  "class-of-service-standard": "Normal",
+  "moscow-could": "Pudess avëi",
+  "moscow-must": "Muss avëi",
+  "moscow-should": "Dess avëi",
+  "moscow-wont": "Ne vëniarà nia fat"
 }

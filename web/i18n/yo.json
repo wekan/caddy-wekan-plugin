@@ -2226,5 +2226,13 @@
   "retro-start": "Bẹ̀rẹ̀ sí ṣe",
   "retro-stop": "Dẹ́kun ṣíṣe",
   "retro-continue": "Máa ṣe é lọ",
-  "features": "Awọn ẹya"
+  "features": "Awọn ẹya",
+  "class-of-service-expedite": "Kíákíá",
+  "class-of-service-fixed-date": "Ọjọ́ tí a ti yàn",
+  "class-of-service-intangible": "Àìfojúrí",
+  "class-of-service-standard": "Déédé",
+  "moscow-could": "Lè ní",
+  "moscow-must": "Gbọ́dọ̀ ní",
+  "moscow-should": "Yẹ kí ó ní",
+  "moscow-wont": "Kò ní ní"
 }

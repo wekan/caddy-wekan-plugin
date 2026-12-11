@@ -2226,5 +2226,13 @@
   "retro-start": "Započeć činić",
   "retro-stop": "Přestać činić",
   "retro-continue": "Dale činić",
-  "features": "Funkcije"
+  "features": "Funkcije",
+  "class-of-service-expedite": "Nuzny",
+  "class-of-service-fixed-date": "Kruty datum",
+  "class-of-service-intangible": "Njematerialny",
+  "class-of-service-standard": "Standardny",
+  "moscow-could": "Móhł by być",
+  "moscow-must": "Dyrbi być",
+  "moscow-should": "Měł by być",
+  "moscow-wont": "Njebudźe"
 }

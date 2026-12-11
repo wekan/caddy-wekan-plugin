@@ -2226,5 +2226,13 @@
   "retro-start": "Scomence a fâ",
   "retro-stop": "Smet di fâ",
   "retro-continue": "Continue a fâ",
-  "features": "Funzionalitâts"
+  "features": "Funzionalitâts",
+  "class-of-service-expedite": "Urgjent",
+  "class-of-service-fixed-date": "Date fisse",
+  "class-of-service-intangible": "Imateriâl",
+  "class-of-service-standard": "Normâl",
+  "moscow-could": "Al podarès vê",
+  "moscow-must": "Al à di vê",
+  "moscow-should": "Al varès di vê",
+  "moscow-wont": "Nol varà"
 }

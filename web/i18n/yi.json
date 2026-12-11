@@ -2226,5 +2226,13 @@
   "retro-start": "אָנהייבן טאָן",
   "retro-stop": "אויפֿהערן טאָן",
   "retro-continue": "ווײַטער טאָן",
-  "features": "פֿעאַטורעס"
+  "features": "פֿעאַטורעס",
+  "class-of-service-expedite": "דרינגלעך",
+  "class-of-service-fixed-date": "פֿיקסירטע דאַטע",
+  "class-of-service-intangible": "אומבאַגרײַפֿלעך",
+  "class-of-service-standard": "סטאַנדאַרט",
+  "moscow-could": "קען האָבן",
+  "moscow-must": "מוז האָבן",
+  "moscow-should": "זאָל האָבן",
+  "moscow-wont": "וועט נישט האָבן"
 }

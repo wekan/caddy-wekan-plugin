@@ -2226,5 +2226,13 @@
   "retro-start": "Fillo të bësh",
   "retro-stop": "Ndalo së bëri",
   "retro-continue": "Vazhdo të bësh",
-  "features": "Veçoritë"
+  "features": "Veçoritë",
+  "class-of-service-expedite": "Urgjente",
+  "class-of-service-fixed-date": "Datë fikse",
+  "class-of-service-intangible": "E paprekshme",
+  "class-of-service-standard": "Standarde",
+  "moscow-could": "Mund ta ketë",
+  "moscow-must": "Duhet ta ketë",
+  "moscow-should": "Do të duhej ta ketë",
+  "moscow-wont": "Nuk do ta ketë"
 }

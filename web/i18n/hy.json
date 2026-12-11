@@ -2226,5 +2226,13 @@
   "retro-start": "Սկսել անել",
   "retro-stop": "Դադարել անել",
   "retro-continue": "Շարունակել անել",
-  "features": "Հատկություններ"
+  "features": "Հատկություններ",
+  "class-of-service-expedite": "Շտապ",
+  "class-of-service-fixed-date": "Ֆիքսված ամսաթիվ",
+  "class-of-service-intangible": "Ոչ նյութական",
+  "class-of-service-standard": "Ստանդարտ",
+  "moscow-could": "Կարող է լինել",
+  "moscow-must": "Պարտադիր է",
+  "moscow-should": "Ցանկալի է",
+  "moscow-wont": "Չի լինի"
 }

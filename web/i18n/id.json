@@ -2226,5 +2226,13 @@
   "retro-start": "Mulai lakukan",
   "retro-stop": "Berhenti lakukan",
   "retro-continue": "Tetap lakukan",
-  "features": "Fitur"
+  "features": "Fitur",
+  "class-of-service-expedite": "Dipercepat",
+  "class-of-service-fixed-date": "Tanggal tetap",
+  "class-of-service-intangible": "Tak berwujud",
+  "class-of-service-standard": "Standar",
+  "moscow-could": "Bisa ada",
+  "moscow-must": "Harus ada",
+  "moscow-should": "Sebaiknya ada",
+  "moscow-wont": "Tidak akan ada"
 }

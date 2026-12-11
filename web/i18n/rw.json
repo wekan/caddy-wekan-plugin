@@ -2226,5 +2226,13 @@
   "retro-start": "Tangira gukora",
   "retro-stop": "Reka gukora",
   "retro-continue": "Komeza gukora",
-  "features": "Ibiranga"
+  "features": "Ibiranga",
+  "class-of-service-expedite": "Byihutirwa",
+  "class-of-service-fixed-date": "Itariki yagenwe",
+  "class-of-service-intangible": "Bidafatika",
+  "class-of-service-standard": "Bisanzwe",
+  "moscow-could": "Bishobora kubaho",
+  "moscow-must": "Bigomba kubaho",
+  "moscow-should": "Bikwiye kubaho",
+  "moscow-wont": "Ntibizabaho"
 }

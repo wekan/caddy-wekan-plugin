@@ -2226,5 +2226,13 @@
   "retro-start": "Hakka tegema",
   "retro-stop": "Lõpeta tegemine",
   "retro-continue": "Jätka tegemist",
-  "features": "Funktsioonid"
+  "features": "Funktsioonid",
+  "class-of-service-expedite": "Kiirendatud",
+  "class-of-service-fixed-date": "Kindel kuupäev",
+  "class-of-service-intangible": "Mittemateriaalne",
+  "class-of-service-standard": "Tavaline",
+  "moscow-could": "Võiks olla",
+  "moscow-must": "Peab olema",
+  "moscow-should": "Peaks olema",
+  "moscow-wont": "Seekord ei tule"
 }

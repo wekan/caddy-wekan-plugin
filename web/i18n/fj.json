@@ -2226,5 +2226,13 @@
   "retro-start": "Tekivu me caka",
   "retro-stop": "Tarova me caka",
   "retro-continue": "Tomana me caka",
-  "features": "iTovo"
+  "features": "iTovo",
+  "class-of-service-expedite": "Totolo",
+  "class-of-service-fixed-date": "Tiki ni siga dei",
+  "class-of-service-intangible": "Sega ni tara rawa",
+  "class-of-service-standard": "Vakatautauvata",
+  "moscow-could": "Rawa ni tiko",
+  "moscow-must": "Me tiko vakaidina",
+  "moscow-should": "Dodonu me tiko",
+  "moscow-wont": "Ena sega ni tiko"
 }

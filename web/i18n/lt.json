@@ -2226,5 +2226,13 @@
   "retro-start": "Pradėti daryti",
   "retro-stop": "Nustoti daryti",
   "retro-continue": "Toliau daryti",
-  "features": "Funkcijos"
+  "features": "Funkcijos",
+  "class-of-service-expedite": "Skubi",
+  "class-of-service-fixed-date": "Fiksuota data",
+  "class-of-service-intangible": "Neapčiuopiama",
+  "class-of-service-standard": "Standartinė",
+  "moscow-could": "Galėtų būti",
+  "moscow-must": "Privaloma",
+  "moscow-should": "Turėtų būti",
+  "moscow-wont": "Nebus"
 }

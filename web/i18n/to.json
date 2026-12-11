@@ -2226,5 +2226,13 @@
   "retro-start": "Kamata fai",
   "retro-stop": "Taʻofi fai",
   "retro-continue": "Hokohoko atu fai",
-  "features": "Ngaahi me'a ke ngāue'aki"
+  "features": "Ngaahi me'a ke ngāue'aki",
+  "class-of-service-expedite": "Fakavavevave",
+  "class-of-service-fixed-date": "ʻAho tuʻumaʻu",
+  "class-of-service-intangible": "Taʻehāmai",
+  "class-of-service-standard": "Angamaheni",
+  "moscow-could": "ʻE lava ke maʻu",
+  "moscow-must": "Kuo pau ke maʻu",
+  "moscow-should": "ʻOku totonu ke maʻu",
+  "moscow-wont": "ʻE ʻikai maʻu"
 }

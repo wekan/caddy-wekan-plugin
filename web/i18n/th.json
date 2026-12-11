@@ -2226,5 +2226,13 @@
   "retro-start": "เริ่มทำ",
   "retro-stop": "หยุดทำ",
   "retro-continue": "ทำต่อไป",
-  "features": "คุณสมบัติ"
+  "features": "คุณสมบัติ",
+  "class-of-service-expedite": "เร่งด่วน",
+  "class-of-service-fixed-date": "วันที่กำหนด",
+  "class-of-service-intangible": "นามธรรม",
+  "class-of-service-standard": "มาตรฐาน",
+  "moscow-could": "อาจมี",
+  "moscow-must": "ต้องมี",
+  "moscow-should": "ควรมี",
+  "moscow-wont": "จะไม่มี"
 }

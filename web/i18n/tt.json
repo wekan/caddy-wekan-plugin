@@ -2226,5 +2226,13 @@
   "retro-start": "Эшли башларга",
   "retro-stop": "Эшләүне туктатырга",
   "retro-continue": "Эшләүне дәвам итәргә",
-  "features": "Мөмкинлекләр"
+  "features": "Мөмкинлекләр",
+  "class-of-service-expedite": "Ашыгыч",
+  "class-of-service-fixed-date": "Билгеле дата",
+  "class-of-service-intangible": "Матди булмаган",
+  "class-of-service-standard": "Гадәти",
+  "moscow-could": "Булырга мөмкин",
+  "moscow-must": "Булырга тиеш",
+  "moscow-should": "Булса яхшы",
+  "moscow-wont": "Булмаячак"
 }

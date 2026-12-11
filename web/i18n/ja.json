@@ -2226,5 +2226,13 @@
   "retro-start": "始めること",
   "retro-stop": "やめること",
   "retro-continue": "続けること",
-  "features": "機能"
+  "features": "機能",
+  "class-of-service-expedite": "緊急",
+  "class-of-service-fixed-date": "固定日",
+  "class-of-service-intangible": "無形",
+  "class-of-service-standard": "標準",
+  "moscow-could": "可能であれば",
+  "moscow-must": "必須",
+  "moscow-should": "推奨",
+  "moscow-wont": "今回は対象外"
 }

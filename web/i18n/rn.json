@@ -2226,5 +2226,13 @@
   "retro-start": "Tangura gukora",
   "retro-stop": "Reka gukora",
   "retro-continue": "Bandanya gukora",
-  "features": "Ubushobozi"
+  "features": "Ubushobozi",
+  "class-of-service-expedite": "Byihutirwa",
+  "class-of-service-fixed-date": "Itariki ishinzwe",
+  "class-of-service-intangible": "Bitabonekwa",
+  "class-of-service-standard": "Bisanzwe",
+  "moscow-could": "Bishobora kubaho",
+  "moscow-must": "Bitegerezwa kubaho",
+  "moscow-should": "Bikwiye kubaho",
+  "moscow-wont": "Ntibizobaho"
 }

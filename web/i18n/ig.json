@@ -2226,5 +2226,13 @@
   "retro-start": "Malite ime",
   "retro-stop": "Kwụsị ime",
   "retro-continue": "Gaa n'ihu ime",
-  "features": "Njirimara"
+  "features": "Njirimara",
+  "class-of-service-expedite": "Ngwa ngwa",
+  "class-of-service-fixed-date": "Ụbọchị edoziri",
+  "class-of-service-intangible": "Enweghị ahụ",
+  "class-of-service-standard": "Nkịtị",
+  "moscow-could": "Nwere ike inwe",
+  "moscow-must": "Ga-enwerịrị",
+  "moscow-should": "Kwesịrị inwe",
+  "moscow-wont": "Agaghị enwe"
 }

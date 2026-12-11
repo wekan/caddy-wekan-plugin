@@ -2226,5 +2226,13 @@
   "retro-start": "Xipeua xicchihua",
   "retro-stop": "Ma ticcahua",
   "retro-continue": "Ma tiquitzquia",
-  "features": "Tlatequipanoliztin"
+  "features": "Tlatequipanoliztin",
+  "class-of-service-expedite": "Iciuhca",
+  "class-of-service-fixed-date": "Tonalli tlaquetzalli",
+  "class-of-service-intangible": "Amo matoca",
+  "class-of-service-standard": "Momachtilli",
+  "moscow-could": "Huelitiz",
+  "moscow-must": "Monequi",
+  "moscow-should": "Monequiz",
+  "moscow-wont": "Amo yez"
 }

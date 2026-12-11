@@ -2226,5 +2226,13 @@
   "retro-start": "Mula lakukan",
   "retro-stop": "Berhenti lakukan",
   "retro-continue": "Teruskan lakukan",
-  "features": "Ciri"
+  "features": "Ciri",
+  "class-of-service-expedite": "Segera",
+  "class-of-service-fixed-date": "Tarikh tetap",
+  "class-of-service-intangible": "Tidak ketara",
+  "class-of-service-standard": "Piawai",
+  "moscow-could": "Boleh ada",
+  "moscow-must": "Mesti ada",
+  "moscow-should": "Patut ada",
+  "moscow-wont": "Tidak akan ada"
 }

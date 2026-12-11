@@ -1889,6 +1889,22 @@
                                   span.badge-icon
                                     i.fa.fa-ban
                                   span.badge-text {{t $.L `card-blocked`}}
+                            else if eq .Key "classOfService"
+                              if $c.MinicardClass
+                                .badge.minicard-flow-class(class="flow-class-{{$c.MinicardClass}}" title="{{t $.L `class-of-service`}}: {{t $.L (printf `class-of-service-%s` $c.MinicardClass)}}")
+                                  span.badge-icon
+                                    i.fa.fa-road
+                                  span.badge-text {{t $.L (printf `class-of-service-%s` $c.MinicardClass)}}
+                            else if eq .Key "moscow"
+                              if $c.MinicardMoscow
+                                .badge.minicard-flow-moscow(class="flow-moscow-{{$c.MinicardMoscow}}" title="{{t $.L `moscow-priority`}}: {{t $.L (printf `moscow-%s` $c.MinicardMoscow)}}")
+                                  span.badge-text {{t $.L (printf `moscow-%s` $c.MinicardMoscow)}}
+                            else if eq .Key "wsjf"
+                              if $c.MinicardWSJF
+                                .badge.minicard-flow-wsjf(title="{{t $.L `wsjf-score`}}")
+                                  span.badge-icon
+                                    i.fa.fa-balance-scale
+                                  span.badge-text {{$c.MinicardWSJF}}
                             else if eq .Key "dates"
                               //- WeKan's minicard dates line: each date the board shows there.
                               if $c.MinicardDates

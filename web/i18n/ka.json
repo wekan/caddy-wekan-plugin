@@ -2226,5 +2226,13 @@
   "retro-start": "დავიწყოთ კეთება",
   "retro-stop": "შევწყვიტოთ კეთება",
   "retro-continue": "გავაგრძელოთ კეთება",
-  "features": "შესაძლებლობები"
+  "features": "შესაძლებლობები",
+  "class-of-service-expedite": "სასწრაფო",
+  "class-of-service-fixed-date": "ფიქსირებული თარიღი",
+  "class-of-service-intangible": "არამატერიალური",
+  "class-of-service-standard": "სტანდარტული",
+  "moscow-could": "შესაძლებელია",
+  "moscow-must": "აუცილებელია",
+  "moscow-should": "სასურველია",
+  "moscow-wont": "არ იქნება"
 }

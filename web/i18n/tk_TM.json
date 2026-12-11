@@ -2226,5 +2226,13 @@
   "retro-start": "Etmäge başla",
   "retro-stop": "Etmegi bes et",
   "retro-continue": "Etmegi dowam et",
-  "features": "Aýratynlyklar"
+  "features": "Aýratynlyklar",
+  "class-of-service-expedite": "Gyssagly",
+  "class-of-service-fixed-date": "Kesgitli sene",
+  "class-of-service-intangible": "Maddy däl",
+  "class-of-service-standard": "Adaty",
+  "moscow-could": "Bolup biler",
+  "moscow-must": "Hökman bolmaly",
+  "moscow-should": "Bolmaly",
+  "moscow-wont": "Bolmaz"
 }

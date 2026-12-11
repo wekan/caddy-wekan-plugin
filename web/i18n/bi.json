@@ -2226,5 +2226,13 @@
   "retro-start": "Statem mekem",
   "retro-stop": "Stop mekem",
   "retro-continue": "Gohed mekem",
-  "features": "Ol samting we sistem i save mekem"
+  "features": "Ol samting we sistem i save mekem",
+  "class-of-service-expedite": "Hariap",
+  "class-of-service-fixed-date": "Deit we i fiks",
+  "class-of-service-intangible": "Samting we yu no save tajem",
+  "class-of-service-standard": "Standet",
+  "moscow-could": "I save gat",
+  "moscow-must": "Mas gat",
+  "moscow-should": "I sud gat",
+  "moscow-wont": "Bae i no gat"
 }

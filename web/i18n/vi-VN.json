@@ -2226,5 +2226,13 @@
   "retro-start": "Bắt đầu làm",
   "retro-stop": "Ngừng làm",
   "retro-continue": "Tiếp tục làm",
-  "features": "Tính năng"
+  "features": "Tính năng",
+  "class-of-service-expedite": "Khẩn cấp",
+  "class-of-service-fixed-date": "Ngày cố định",
+  "class-of-service-intangible": "Vô hình",
+  "class-of-service-standard": "Tiêu chuẩn",
+  "moscow-could": "Có thể có",
+  "moscow-must": "Bắt buộc có",
+  "moscow-should": "Nên có",
+  "moscow-wont": "Sẽ không có"
 }

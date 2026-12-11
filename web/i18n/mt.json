@@ -2226,5 +2226,13 @@
   "retro-start": "Ibda agħmel",
   "retro-stop": "Ieqaf agħmel",
   "retro-continue": "Kompli agħmel",
-  "features": "Karatteristiċi"
+  "features": "Karatteristiċi",
+  "class-of-service-expedite": "Urġenti",
+  "class-of-service-fixed-date": "Data fissa",
+  "class-of-service-intangible": "Intanġibbli",
+  "class-of-service-standard": "Normali",
+  "moscow-could": "Jista' jkun hemm",
+  "moscow-must": "Għandu jkun hemm bilfors",
+  "moscow-should": "Għandu jkun hemm",
+  "moscow-wont": "Mhux se jkun hemm"
 }

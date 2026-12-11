@@ -2226,5 +2226,13 @@
   "retro-start": "Tàmbali def",
   "retro-stop": "Bàyyi def",
   "retro-continue": "Wéy ci def",
-  "features": "Feem yi"
+  "features": "Feem yi",
+  "class-of-service-expedite": "Gaaw-gaaw",
+  "class-of-service-fixed-date": "Bis bu dëgër",
+  "class-of-service-intangible": "Lu ñu mënul laal",
+  "class-of-service-standard": "Aada",
+  "moscow-could": "Mën na am",
+  "moscow-must": "War na am",
+  "moscow-should": "Wara am",
+  "moscow-wont": "Du am"
 }

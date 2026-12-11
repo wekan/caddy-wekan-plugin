@@ -2226,5 +2226,13 @@
   "retro-start": "Beginn mee doen",
   "retro-stop": "Stoppn mee doen",
   "retro-continue": "Blyvn doen",
-  "features": "Functies"
+  "features": "Functies",
+  "class-of-service-expedite": "Spoed",
+  "class-of-service-fixed-date": "Vaste datum",
+  "class-of-service-intangible": "Immaterieel",
+  "class-of-service-standard": "Standaard",
+  "moscow-could": "Kan hebben",
+  "moscow-must": "Moet hebben",
+  "moscow-should": "Zou moeten hebben",
+  "moscow-wont": "Zal niet hebben"
 }

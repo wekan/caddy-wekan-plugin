@@ -2226,5 +2226,13 @@
   "retro-start": "করা শুরু করুন",
   "retro-stop": "করা বন্ধ করুন",
   "retro-continue": "করতে থাকুন",
-  "features": "বৈশিষ্ট্য"
+  "features": "বৈশিষ্ট্য",
+  "class-of-service-expedite": "জরুরি",
+  "class-of-service-fixed-date": "নির্দিষ্ট তারিখ",
+  "class-of-service-intangible": "অস্পর্শনীয়",
+  "class-of-service-standard": "মানক",
+  "moscow-could": "থাকতে পারে",
+  "moscow-must": "অবশ্যই থাকতে হবে",
+  "moscow-should": "থাকা উচিত",
+  "moscow-wont": "থাকবে না"
 }

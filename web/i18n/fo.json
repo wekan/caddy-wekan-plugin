@@ -2226,5 +2226,13 @@
   "retro-start": "Byrja at gera",
   "retro-stop": "Halt uppat at gera",
   "retro-continue": "Halt fram at gera",
-  "features": "Eginleikar"
+  "features": "Eginleikar",
+  "class-of-service-expedite": "Skundað",
+  "class-of-service-fixed-date": "Fastur dagur",
+  "class-of-service-intangible": "Óítøkiligt",
+  "class-of-service-standard": "Vanligt",
+  "moscow-could": "Kann hava",
+  "moscow-must": "Má hava",
+  "moscow-should": "Eigur at hava",
+  "moscow-wont": "Fær ikki"
 }

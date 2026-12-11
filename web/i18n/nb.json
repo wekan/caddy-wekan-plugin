@@ -2226,5 +2226,13 @@
   "retro-start": "Begynn å gjøre",
   "retro-stop": "Slutt å gjøre",
   "retro-continue": "Fortsett å gjøre",
-  "features": "Funksjoner"
+  "features": "Funksjoner",
+  "class-of-service-expedite": "Haster",
+  "class-of-service-fixed-date": "Fast dato",
+  "class-of-service-intangible": "Uhåndgripelig",
+  "class-of-service-standard": "Standardklasse",
+  "moscow-could": "Kan ha",
+  "moscow-must": "Må ha",
+  "moscow-should": "Bør ha",
+  "moscow-wont": "Skal ikke ha"
 }

@@ -2226,5 +2226,13 @@
   "retro-start": "செய்யத் தொடங்கு",
   "retro-stop": "செய்வதை நிறுத்து",
   "retro-continue": "தொடர்ந்து செய்",
-  "features": "அம்சங்கள்"
+  "features": "அம்சங்கள்",
+  "class-of-service-expedite": "அவசரம்",
+  "class-of-service-fixed-date": "நிர்ணயிக்கப்பட்ட நாள்",
+  "class-of-service-intangible": "அருவமானது",
+  "class-of-service-standard": "நிலையானது",
+  "moscow-could": "இருக்கலாம்",
+  "moscow-must": "கட்டாயம் வேண்டும்",
+  "moscow-should": "இருக்க வேண்டும்",
+  "moscow-wont": "இருக்காது"
 }

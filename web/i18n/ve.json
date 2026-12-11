@@ -2226,5 +2226,13 @@
   "retro-start": "Thoma u ita",
   "retro-stop": "Litsha u ita",
   "retro-continue": "Bvela phanḓa u ita",
-  "features": "Zwiitwa"
+  "features": "Zwiitwa",
+  "class-of-service-expedite": "Zwa u ṱavhanya",
+  "class-of-service-fixed-date": "Ḓuvha ḽo tiwaho",
+  "class-of-service-intangible": "Zwi sa farei",
+  "class-of-service-standard": "Zwa misi",
+  "moscow-could": "Zwi nga vha hone",
+  "moscow-must": "Zwi fanela u vha hone",
+  "moscow-should": "Zwi tea u vha hone",
+  "moscow-wont": "A zwi nga vhi hone"
 }

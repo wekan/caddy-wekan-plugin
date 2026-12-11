@@ -2226,5 +2226,13 @@
   "retro-start": "Fara yi",
   "retro-stop": "Daina yi",
   "retro-continue": "Ci gaba da yi",
-  "features": "Fasali"
+  "features": "Fasali",
+  "class-of-service-expedite": "Gaggawa",
+  "class-of-service-fixed-date": "Ƙayyadadden kwanan wata",
+  "class-of-service-intangible": "Marar ganuwa",
+  "class-of-service-standard": "Na yau da kullum",
+  "moscow-could": "Za a iya samu",
+  "moscow-must": "Dole ne a samu",
+  "moscow-should": "Ya kamata a samu",
+  "moscow-wont": "Ba za a samu ba"
 }

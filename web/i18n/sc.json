@@ -2226,5 +2226,13 @@
   "retro-start": "Comintza a fàghere",
   "retro-stop": "Lassa de fàghere",
   "retro-continue": "Sighi a fàghere",
-  "features": "Funtzionalidades"
+  "features": "Funtzionalidades",
+  "class-of-service-expedite": "Urgente",
+  "class-of-service-fixed-date": "Data fissa",
+  "class-of-service-intangible": "Intangìbile",
+  "class-of-service-standard": "Normale",
+  "moscow-could": "Diat pòdere èssere",
+  "moscow-must": "Depet èssere",
+  "moscow-should": "Diat dèpere èssere",
+  "moscow-wont": "No at a èssere"
 }

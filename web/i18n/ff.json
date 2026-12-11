@@ -2226,5 +2226,13 @@
   "retro-start": "Fuɗɗo waɗde",
   "retro-stop": "Accu waɗde",
   "retro-continue": "Jokku waɗde",
-  "features": "Baawɗe"
+  "features": "Baawɗe",
+  "class-of-service-expedite": "Yaawnde",
+  "class-of-service-fixed-date": "Ñalnde tabitinde",
+  "class-of-service-intangible": "Ko meeɗetaake",
+  "class-of-service-standard": "Ko woowaa",
+  "moscow-could": "Ina waawi woodde",
+  "moscow-must": "Ina haani woodde",
+  "moscow-should": "Ina moƴƴi woodde",
+  "moscow-wont": "Alaa woodde"
 }

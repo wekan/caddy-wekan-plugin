@@ -2226,5 +2226,13 @@
   "retro-start": "Zaczni robic",
   "retro-stop": "Przestóń robic",
   "retro-continue": "Robi dali",
-  "features": "Fùnkcëje"
+  "features": "Fùnkcëje",
+  "class-of-service-expedite": "Pilnô",
+  "class-of-service-fixed-date": "Ùstalonô data",
+  "class-of-service-intangible": "Niematerialnô",
+  "class-of-service-standard": "Sztandardowô",
+  "moscow-could": "Mòże bëc",
+  "moscow-must": "Mùszi bëc",
+  "moscow-should": "Pòwinno bëc",
+  "moscow-wont": "Nie bãdze"
 }

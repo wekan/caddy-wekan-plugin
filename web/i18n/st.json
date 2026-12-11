@@ -2226,5 +2226,13 @@
   "retro-start": "Qala ho etsa",
   "retro-stop": "Emisa ho etsa",
   "retro-continue": "Tswela pele ho etsa",
-  "features": "Dikarolo"
+  "features": "Dikarolo",
+  "class-of-service-expedite": "Potlako",
+  "class-of-service-fixed-date": "Letsatsi le tsitsitseng",
+  "class-of-service-intangible": "E sa bonahaleng",
+  "class-of-service-standard": "E tlwaelehileng",
+  "moscow-could": "E ka ba teng",
+  "moscow-must": "E tlameha ho ba teng",
+  "moscow-should": "E lokela ho ba teng",
+  "moscow-wont": "E ke ke ya ba teng"
 }

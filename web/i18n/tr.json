@@ -2226,5 +2226,13 @@
   "retro-start": "Yapmaya başla",
   "retro-stop": "Yapmayı bırak",
   "retro-continue": "Yapmaya devam et",
-  "features": "Özellikler"
+  "features": "Özellikler",
+  "class-of-service-expedite": "Acil",
+  "class-of-service-fixed-date": "Sabit tarih",
+  "class-of-service-intangible": "Soyut",
+  "class-of-service-standard": "Standart",
+  "moscow-could": "Olabilir",
+  "moscow-must": "Kesinlikle olmalı",
+  "moscow-should": "Olmalı",
+  "moscow-wont": "Olmayacak"
 }

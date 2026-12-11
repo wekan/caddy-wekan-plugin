@@ -2226,5 +2226,13 @@
   "retro-start": "Accumincia a fari",
   "retro-stop": "Finisci di fari",
   "retro-continue": "Cuntinua a fari",
-  "features": "Funziunalitati"
+  "features": "Funziunalitati",
+  "class-of-service-expedite": "Urgenti",
+  "class-of-service-fixed-date": "Data fissa (stabbilita)",
+  "class-of-service-intangible": "Intangìbbili",
+  "class-of-service-standard": "Nurmali",
+  "moscow-could": "Putissi èssiri",
+  "moscow-must": "Havi a èssiri",
+  "moscow-should": "Avissi a èssiri",
+  "moscow-wont": "Nun ci sarà"
 }

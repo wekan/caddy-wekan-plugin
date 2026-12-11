@@ -2226,5 +2226,13 @@
   "retro-start": "Tandika okukola",
   "retro-stop": "Lekera awo okukola",
   "retro-continue": "Weyongere okukola",
-  "features": "Ebikozesebwa"
+  "features": "Ebikozesebwa",
+  "class-of-service-expedite": "Kya mangu",
+  "class-of-service-fixed-date": "Olunaku olugere",
+  "class-of-service-intangible": "Ekitalabika",
+  "class-of-service-standard": "Kya bulijjo",
+  "moscow-could": "Kiyinza okubaawo",
+  "moscow-must": "Kiteekwa okubaawo",
+  "moscow-should": "Kisaanidde okubaawo",
+  "moscow-wont": "Tekijja kubaawo"
 }

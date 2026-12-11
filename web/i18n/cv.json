@@ -2226,5 +2226,13 @@
   "retro-start": "Тума пуҫла",
   "retro-stop": "Тума пӑрах",
   "retro-continue": "Тума малалла тӑс",
-  "features": "Функцисем"
+  "features": "Функцисем",
+  "class-of-service-expedite": "Васкавлӑ",
+  "class-of-service-fixed-date": "Палӑртнӑ кун",
+  "class-of-service-intangible": "Материаллӑ мар",
+  "class-of-service-standard": "Стандартлӑ",
+  "moscow-could": "Пулма пултарать",
+  "moscow-must": "Пулмаллах",
+  "moscow-should": "Пулмалла",
+  "moscow-wont": "Пулмасть"
 }

@@ -2226,5 +2226,13 @@
   "retro-start": "Dechrau gwneud",
   "retro-stop": "Peidio â gwneud",
   "retro-continue": "Dal ati i wneud",
-  "features": "Nodweddion"
+  "features": "Nodweddion",
+  "class-of-service-expedite": "Brys",
+  "class-of-service-fixed-date": "Dyddiad penodol",
+  "class-of-service-intangible": "Anniriaethol",
+  "class-of-service-standard": "Safonol",
+  "moscow-could": "Gellid ei gael",
+  "moscow-must": "Rhaid ei gael",
+  "moscow-should": "Dylid ei gael",
+  "moscow-wont": "Ni fydd gennym"
 }

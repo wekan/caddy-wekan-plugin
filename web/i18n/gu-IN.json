@@ -2226,5 +2226,13 @@
   "retro-start": "કરવાનું શરૂ કરો",
   "retro-stop": "કરવાનું બંધ કરો",
   "retro-continue": "કરતા રહો",
-  "features": "સુવિધાઓ"
+  "features": "સુવિધાઓ",
+  "class-of-service-expedite": "તાકીદનું",
+  "class-of-service-fixed-date": "નિશ્ચિત તારીખ",
+  "class-of-service-intangible": "અમૂર્ત",
+  "class-of-service-standard": "માનક",
+  "moscow-could": "હોઈ શકે",
+  "moscow-must": "હોવું જ જોઈએ",
+  "moscow-should": "હોવું જોઈએ",
+  "moscow-wont": "નહીં હોય"
 }

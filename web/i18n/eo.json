@@ -2226,5 +2226,13 @@
   "retro-start": "Komenci fari",
   "retro-stop": "Ĉesi fari",
   "retro-continue": "Daŭre fari",
-  "features": "Funkcioj"
+  "features": "Funkcioj",
+  "class-of-service-expedite": "Urĝa",
+  "class-of-service-fixed-date": "Fiksa dato",
+  "class-of-service-intangible": "Netuŝebla",
+  "class-of-service-standard": "Norma",
+  "moscow-could": "Povus havi",
+  "moscow-must": "Devas havi",
+  "moscow-should": "Devus havi",
+  "moscow-wont": "Ne havos"
 }

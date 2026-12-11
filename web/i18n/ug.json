@@ -2226,5 +2226,13 @@
   "retro-start": "قىلىشنى باشلاش",
   "retro-stop": "قىلىشنى توختىتىش",
   "retro-continue": "قىلىشنى داۋاملاشتۇرۇش",
-  "features": "ئىقتىدارلار"
+  "features": "ئىقتىدارلار",
+  "class-of-service-expedite": "جىددىي",
+  "class-of-service-fixed-date": "مۇقىم چېسلا",
+  "class-of-service-intangible": "ماددىي ئەمەس",
+  "class-of-service-standard": "ئۆلچەملىك",
+  "moscow-could": "بولسا بولىدۇ",
+  "moscow-must": "چوقۇم بولۇشى كېرەك",
+  "moscow-should": "بولۇشى كېرەك",
+  "moscow-wont": "بولمايدۇ"
 }

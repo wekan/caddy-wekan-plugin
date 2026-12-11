@@ -2226,5 +2226,13 @@
   "retro-start": "Хийж эхлэх",
   "retro-stop": "Хийхээ болих",
   "retro-continue": "Үргэлжлүүлэн хийх",
-  "features": "Онцлогууд"
+  "features": "Онцлогууд",
+  "class-of-service-expedite": "Яаралтай",
+  "class-of-service-fixed-date": "Тогтсон огноо",
+  "class-of-service-intangible": "Биет бус",
+  "class-of-service-standard": "Энгийн",
+  "moscow-could": "Байж болох",
+  "moscow-must": "Заавал байх",
+  "moscow-should": "Байх ёстой",
+  "moscow-wont": "Байхгүй"
 }

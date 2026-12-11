@@ -2226,5 +2226,13 @@
   "retro-start": "Simolola go dira",
   "retro-stop": "Emisa go dira",
   "retro-continue": "Tswelela go dira",
-  "features": "Dikarolo"
+  "features": "Dikarolo",
+  "class-of-service-expedite": "Potlako",
+  "class-of-service-fixed-date": "Letlha le le tlhomamisitsweng",
+  "class-of-service-intangible": "E e sa bonaleng",
+  "class-of-service-standard": "E e tlwaelegileng",
+  "moscow-could": "E ka nna teng",
+  "moscow-must": "E tshwanetse go nna teng",
+  "moscow-should": "E tlhokega go nna teng",
+  "moscow-wont": "E ka se nne teng"
 }

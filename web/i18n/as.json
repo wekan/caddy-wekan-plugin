@@ -2226,5 +2226,13 @@
   "retro-start": "কৰিবলৈ আৰম্ভ কৰক",
   "retro-stop": "কৰা বন্ধ কৰক",
   "retro-continue": "কৰি থাকক",
-  "features": "সুবিধাসমূহ"
+  "features": "সুবিধাসমূহ",
+  "class-of-service-expedite": "জৰুৰী",
+  "class-of-service-fixed-date": "নিৰ্দিষ্ট তাৰিখ",
+  "class-of-service-intangible": "অস্পৃশ্য",
+  "class-of-service-standard": "মানক",
+  "moscow-could": "থাকিব পাৰে",
+  "moscow-must": "থাকিবই লাগিব",
+  "moscow-should": "থাকিব লাগে",
+  "moscow-wont": "নাথাকিব"
 }

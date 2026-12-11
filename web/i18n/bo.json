@@ -2226,5 +2226,13 @@
   "retro-start": "བྱེད་འགོ་ཚུགས།",
   "retro-stop": "བྱེད་མཚམས་འཇོག",
   "retro-continue": "མུ་མཐུད་བྱེད།",
-  "features": "ཁྱད་ཆོས།"
+  "features": "ཁྱད་ཆོས།",
+  "class-of-service-expedite": "འཕྲལ་མཁོ།",
+  "class-of-service-fixed-date": "ཚེས་གྲངས་གཏན་འཁེལ།",
+  "class-of-service-intangible": "ལག་ཏུ་རེག་མི་ཐུབ་པ།",
+  "class-of-service-standard": "ཚད་ལྡན།",
+  "moscow-could": "ཡོད་ཆོག",
+  "moscow-must": "ངེས་པར་དགོས།",
+  "moscow-should": "དགོས།",
+  "moscow-wont": "མེད།"
 }

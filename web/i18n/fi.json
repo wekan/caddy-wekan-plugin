@@ -2226,5 +2226,13 @@
   "retro-start": "Aloitetaan",
   "retro-stop": "Lopetetaan",
   "retro-continue": "Jatketaan",
-  "features": "Ominaisuudet"
+  "features": "Ominaisuudet",
+  "class-of-service-expedite": "Kiireellinen",
+  "class-of-service-fixed-date": "Kiinteä päivämäärä",
+  "class-of-service-intangible": "Aineeton",
+  "class-of-service-standard": "Vakio",
+  "moscow-could": "Toivottava",
+  "moscow-must": "Pakollinen",
+  "moscow-should": "Tärkeä",
+  "moscow-wont": "Ei tällä kertaa"
 }

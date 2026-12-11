@@ -2226,5 +2226,13 @@
   "retro-start": "開始做",
   "retro-stop": "停止做",
   "retro-continue": "繼續做",
-  "features": "功能"
+  "features": "功能",
+  "class-of-service-expedite": "加急",
+  "class-of-service-fixed-date": "固定日期",
+  "class-of-service-intangible": "無形",
+  "class-of-service-standard": "標準",
+  "moscow-could": "可以有",
+  "moscow-must": "必須有",
+  "moscow-should": "應該有",
+  "moscow-wont": "不會有"
 }

@@ -2226,5 +2226,13 @@
   "retro-start": "Tikanga buhaton",
   "retro-stop": "Untati an pagbuhat",
   "retro-continue": "Padayon nga buhaton",
-  "features": "Mga Feature"
+  "features": "Mga Feature",
+  "class-of-service-expedite": "Dinalian",
+  "class-of-service-fixed-date": "Pirmi nga petsa",
+  "class-of-service-intangible": "Diri nahihikap",
+  "class-of-service-standard": "Kasagaran",
+  "moscow-could": "Puydi mayda",
+  "moscow-must": "Kinahanglan mayda",
+  "moscow-should": "Sadang mayda",
+  "moscow-wont": "Diri magkakaada"
 }

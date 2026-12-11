@@ -2226,5 +2226,13 @@
   "retro-start": "Hasi egiten",
   "retro-stop": "Utzi egiteari",
   "retro-continue": "Jarraitu egiten",
-  "features": "Ezaugarriak"
+  "features": "Ezaugarriak",
+  "class-of-service-expedite": "Presazkoa",
+  "class-of-service-fixed-date": "Data finkoa",
+  "class-of-service-intangible": "Ukiezina",
+  "class-of-service-standard": "Estandarra",
+  "moscow-could": "Aukerakoa",
+  "moscow-must": "Derrigorrezkoa",
+  "moscow-should": "Komenigarria",
+  "moscow-wont": "Ez da izango"
 }

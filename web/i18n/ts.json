@@ -2226,5 +2226,13 @@
   "retro-start": "Sungula ku endla",
   "retro-stop": "Yima ku endla",
   "retro-continue": "Yisa emahlweni ku endla",
-  "features": "Swihlawulekisi"
+  "features": "Swihlawulekisi",
+  "class-of-service-expedite": "Xihatla",
+  "class-of-service-fixed-date": "Siku leri vekiweke",
+  "class-of-service-intangible": "Leyi nga khumbekiki",
+  "class-of-service-standard": "Ntolovelo",
+  "moscow-could": "Yi nga va kona",
+  "moscow-must": "Yi fanele ku va kona",
+  "moscow-should": "Yi lava ku va kona",
+  "moscow-wont": "A yi nge vi kona"
 }

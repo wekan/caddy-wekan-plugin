@@ -2226,5 +2226,13 @@
   "retro-start": "Ufänken ze maachen",
   "retro-stop": "Ophale mat",
   "retro-continue": "Weider maachen",
-  "features": "Funktiounen"
+  "features": "Funktiounen",
+  "class-of-service-expedite": "Beschleunegt",
+  "class-of-service-fixed-date": "Fixen Datum",
+  "class-of-service-intangible": "Net-greifbar",
+  "class-of-service-standard": "Standardklass",
+  "moscow-could": "Kéint hunn",
+  "moscow-must": "Muss hunn",
+  "moscow-should": "Sollt hunn",
+  "moscow-wont": "Gëtt net gemaach"
 }

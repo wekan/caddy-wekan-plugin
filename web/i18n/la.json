@@ -2226,5 +2226,13 @@
   "retro-start": "Incipe facere",
   "retro-stop": "Desine facere",
   "retro-continue": "Perge facere",
-  "features": "Facultates"
+  "features": "Facultates",
+  "class-of-service-expedite": "Accelerandum",
+  "class-of-service-fixed-date": "Dies fixa",
+  "class-of-service-intangible": "Intangibile",
+  "class-of-service-standard": "Ordinarium",
+  "moscow-could": "Posse habere",
+  "moscow-must": "Necesse habere",
+  "moscow-should": "Debere habere",
+  "moscow-wont": "Non habebitur"
 }

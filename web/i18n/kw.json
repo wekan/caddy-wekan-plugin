@@ -2226,5 +2226,13 @@
   "retro-start": "Dalleth gul",
   "retro-stop": "Hedhi gul",
   "retro-continue": "Pesya gul",
-  "features": "Nasyow"
+  "features": "Nasyow",
+  "class-of-service-expedite": "Toth",
+  "class-of-service-fixed-date": "Dydhyas fast",
+  "class-of-service-intangible": "Heb sylwedh",
+  "class-of-service-standard": "Usys",
+  "moscow-could": "Y hyll kavos",
+  "moscow-must": "Res yw kavos",
+  "moscow-should": "Y tal kavos",
+  "moscow-wont": "Ny vydh"
 }

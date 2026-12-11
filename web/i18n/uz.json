@@ -2226,5 +2226,13 @@
   "retro-start": "Qilishni boshlash",
   "retro-stop": "Qilishni toʻxtatish",
   "retro-continue": "Qilishda davom etish",
-  "features": "Xususiyatlar"
+  "features": "Xususiyatlar",
+  "class-of-service-expedite": "Shoshilinch",
+  "class-of-service-fixed-date": "Belgilangan sana",
+  "class-of-service-intangible": "Nomoddiy",
+  "class-of-service-standard": "Standart",
+  "moscow-could": "Bo'lishi mumkin",
+  "moscow-must": "Bo'lishi shart",
+  "moscow-should": "Bo'lishi kerak",
+  "moscow-wont": "Bo'lmaydi"
 }

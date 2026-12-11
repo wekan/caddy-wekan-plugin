@@ -2226,5 +2226,13 @@
   "retro-start": "Cumenzar a far",
   "retro-stop": "Chalar da far",
   "retro-continue": "Cuntinuar a far",
-  "features": "Funcziuns"
+  "features": "Funcziuns",
+  "class-of-service-expedite": "Urgent",
+  "class-of-service-fixed-date": "Data fixa",
+  "class-of-service-intangible": "Intangibel",
+  "class-of-service-standard": "Normal",
+  "moscow-could": "Pudess avair",
+  "moscow-must": "Sto avair",
+  "moscow-should": "Duess avair",
+  "moscow-wont": "Na vegn betg fatg"
 }

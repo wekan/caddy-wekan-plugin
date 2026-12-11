@@ -2206,5 +2206,13 @@
   "flow-add-interruption": "Afegeix Interrupció",
   "pomodoro-start": "Inicia Pomodoro",
   "pomodoro-work": "Treball",
-  "pomodoro-break": "Pausa"
+  "pomodoro-break": "Pausa",
+  "class-of-service-expedite": "Urgent",
+  "class-of-service-fixed-date": "Data fixa",
+  "class-of-service-intangible": "Immaterial",
+  "class-of-service-standard": "Estàndard",
+  "moscow-could": "Opcional",
+  "moscow-must": "Imprescindible",
+  "moscow-should": "Recomanable",
+  "moscow-wont": "No s'inclourà"
 }

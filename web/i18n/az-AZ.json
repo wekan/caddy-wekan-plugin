@@ -2226,5 +2226,13 @@
   "retro-start": "Etməyə başla",
   "retro-stop": "Etməyi dayandır",
   "retro-continue": "Etməyə davam et",
-  "features": "Xüsusiyyətlər"
+  "features": "Xüsusiyyətlər",
+  "class-of-service-expedite": "Təcili",
+  "class-of-service-fixed-date": "Sabit tarix",
+  "class-of-service-intangible": "Qeyri-maddi",
+  "class-of-service-standard": "Standart",
+  "moscow-could": "Ola bilər",
+  "moscow-must": "Mütləq olmalı",
+  "moscow-should": "Olmalı",
+  "moscow-wont": "Olmayacaq"
 }

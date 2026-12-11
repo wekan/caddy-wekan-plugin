@@ -2226,5 +2226,13 @@
   "retro-start": "Începe să faci",
   "retro-stop": "Nu mai face",
   "retro-continue": "Continuă să faci",
-  "features": "Funcționalități"
+  "features": "Funcționalități",
+  "class-of-service-expedite": "Urgent",
+  "class-of-service-fixed-date": "Dată fixă",
+  "class-of-service-intangible": "Intangibil",
+  "class-of-service-standard": "Obișnuit",
+  "moscow-could": "Ar putea",
+  "moscow-must": "Obligatoriu",
+  "moscow-should": "Ar trebui",
+  "moscow-wont": "Nu va avea"
 }

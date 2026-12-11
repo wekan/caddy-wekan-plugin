@@ -2226,5 +2226,13 @@
   "retro-start": "시작할 것",
   "retro-stop": "멈출 것",
   "retro-continue": "계속할 것",
-  "features": "기능"
+  "features": "기능",
+  "class-of-service-expedite": "긴급",
+  "class-of-service-fixed-date": "고정 날짜",
+  "class-of-service-intangible": "무형",
+  "class-of-service-standard": "표준",
+  "moscow-could": "있으면 좋음",
+  "moscow-must": "반드시 필요",
+  "moscow-should": "필요",
+  "moscow-wont": "이번에는 제외"
 }

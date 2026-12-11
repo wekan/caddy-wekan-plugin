@@ -2226,5 +2226,13 @@
   "retro-start": "Cominçî a fé",
   "retro-stop": "Arester d' fé",
   "retro-continue": "Continuwer a fé",
-  "features": "Fonccionålités"
+  "features": "Fonccionålités",
+  "class-of-service-expedite": "Urdjince",
+  "class-of-service-fixed-date": "Date fixe",
+  "class-of-service-intangible": "Nén tocåve",
+  "class-of-service-standard": "Ordinaire",
+  "moscow-could": "Pôreut aveur",
+  "moscow-must": "Doet aveur",
+  "moscow-should": "Divreut aveur",
+  "moscow-wont": "N' årè nén"
 }

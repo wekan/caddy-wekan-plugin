@@ -2226,5 +2226,13 @@
   "retro-start": "Començar de far",
   "retro-stop": "Arrestar de far",
   "retro-continue": "Contunhar de far",
-  "features": "Foncionalitats"
+  "features": "Foncionalitats",
+  "class-of-service-expedite": "Urgent",
+  "class-of-service-fixed-date": "Data fixa",
+  "class-of-service-intangible": "Intangibla",
+  "class-of-service-standard": "Estandard",
+  "moscow-could": "Se poiriá aver",
+  "moscow-must": "Cal aver",
+  "moscow-should": "Caldriá aver",
+  "moscow-wont": "Aurem pas"
 }

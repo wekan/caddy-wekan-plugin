@@ -2226,5 +2226,13 @@
   "retro-start": "Byrja að gera",
   "retro-stop": "Hætta að gera",
   "retro-continue": "Halda áfram að gera",
-  "features": "Eiginleikar"
+  "features": "Eiginleikar",
+  "class-of-service-expedite": "Hraðað",
+  "class-of-service-fixed-date": "Fastur dagur",
+  "class-of-service-intangible": "Óáþreifanlegt",
+  "class-of-service-standard": "Venjulegt",
+  "moscow-could": "Gæti haft",
+  "moscow-must": "Verður að hafa",
+  "moscow-should": "Ætti að hafa",
+  "moscow-wont": "Mun ekki hafa"
 }

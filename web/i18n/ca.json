@@ -2226,5 +2226,13 @@
   "retro-start": "Començar a fer",
   "retro-stop": "Deixar de fer",
   "retro-continue": "Continuar fent",
-  "features": "Funcionalitats"
+  "features": "Funcionalitats",
+  "class-of-service-expedite": "Urgent",
+  "class-of-service-fixed-date": "Data fixa",
+  "class-of-service-intangible": "Immaterial",
+  "class-of-service-standard": "Estàndard",
+  "moscow-could": "Opcional",
+  "moscow-must": "Imprescindible",
+  "moscow-should": "Recomanable",
+  "moscow-wont": "No s'inclourà"
 }

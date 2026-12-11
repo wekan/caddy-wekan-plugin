@@ -2226,5 +2226,13 @@
   "retro-start": "Kregiñ d'ober",
   "retro-stop": "Paouez d'ober",
   "retro-continue": "Kenderc'hel d'ober",
-  "features": "Arc'hweladurioù"
+  "features": "Arc'hweladurioù",
+  "class-of-service-expedite": "Mallus",
+  "class-of-service-fixed-date": "Deiziad resis",
+  "class-of-service-intangible": "Andournadus",
+  "class-of-service-standard": "Boas",
+  "moscow-could": "Gallout kaout",
+  "moscow-must": "Ret eo kaout",
+  "moscow-should": "Dleout kaout",
+  "moscow-wont": "Ne vo ket"
 }

@@ -2226,5 +2226,13 @@
   "retro-start": "Dze wɔwɔ gɔme",
   "retro-stop": "Dzudzɔ wɔwɔ",
   "retro-continue": "Yi wɔwɔ dzi",
-  "features": "Dɔwɔnawo"
+  "features": "Dɔwɔnawo",
+  "class-of-service-expedite": "Kabakaba",
+  "class-of-service-fixed-date": "Ŋkeke si woɖo",
+  "class-of-service-intangible": "Nusi womate ŋu aka asi o",
+  "class-of-service-standard": "Gbadza",
+  "moscow-could": "Ate ŋu anɔ anyi",
+  "moscow-must": "Ele be wòanɔ anyi",
+  "moscow-should": "Edze be wòanɔ anyi",
+  "moscow-wont": "Manɔ anyi o"
 }

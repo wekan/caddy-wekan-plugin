@@ -2226,5 +2226,13 @@
   "retro-start": "ምግባር ጀምር",
   "retro-stop": "ምግባር ኣቋርጽ",
   "retro-continue": "ምግባር ቀጽል",
-  "features": "ባህርያት"
+  "features": "ባህርያት",
+  "class-of-service-expedite": "ህጹጽ",
+  "class-of-service-fixed-date": "ዝተወሰነ ዕለት",
+  "class-of-service-intangible": "ዘይጭበጥ",
+  "class-of-service-standard": "ልሙድ",
+  "moscow-could": "ክህሉ ይኽእል",
+  "moscow-must": "ክህሉ ኣለዎ",
+  "moscow-should": "ክህሉ ይግባእ",
+  "moscow-wont": "ኣይክህሉን እዩ"
 }

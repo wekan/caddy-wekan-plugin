@@ -2226,5 +2226,13 @@
   "retro-start": "Begjinne mei",
   "retro-stop": "Ophâlde mei",
   "retro-continue": "Trochgean mei",
-  "features": "Funksjes"
+  "features": "Funksjes",
+  "class-of-service-expedite": "Mei spoed",
+  "class-of-service-fixed-date": "Fêste datum",
+  "class-of-service-intangible": "Net taastber",
+  "class-of-service-standard": "Standert",
+  "moscow-could": "Koe hawwe",
+  "moscow-must": "Moat hawwe",
+  "moscow-should": "Soe hawwe moatte",
+  "moscow-wont": "Sil net hawwe"
 }

@@ -2226,5 +2226,13 @@
   "retro-start": "Eñepyrũ ejapo",
   "retro-stop": "Anive ejapo",
   "retro-continue": "Ejapo jey",
-  "features": "Teko kuéra"
+  "features": "Teko kuéra",
+  "class-of-service-expedite": "Pya'eterei",
+  "class-of-service-fixed-date": "Ára oñemohendáva",
+  "class-of-service-intangible": "Ndojepokóiva",
+  "class-of-service-standard": "Jepiguáicha",
+  "moscow-could": "Ikatu oiko",
+  "moscow-must": "Tekotevẽ",
+  "moscow-should": "Oiko va'erã",
+  "moscow-wont": "Ndoikomo'ãi"
 }

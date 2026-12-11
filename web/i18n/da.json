@@ -2226,5 +2226,13 @@
   "retro-start": "Begynd at gøre",
   "retro-stop": "Hold op med at gøre",
   "retro-continue": "Bliv ved med at gøre",
-  "features": "Funktioner"
+  "features": "Funktioner",
+  "class-of-service-expedite": "Haster",
+  "class-of-service-fixed-date": "Fast dato",
+  "class-of-service-intangible": "Uhåndgribelig",
+  "class-of-service-standard": "Almindelig",
+  "moscow-could": "Kunne have",
+  "moscow-must": "Skal have",
+  "moscow-should": "Bør have",
+  "moscow-wont": "Får ikke"
 }

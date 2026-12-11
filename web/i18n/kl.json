@@ -2226,5 +2226,13 @@
   "retro-start": "Aallartiguk",
   "retro-stop": "Unitsiguk",
   "retro-continue": "Ingerlatiguk",
-  "features": "Periarfissat"
+  "features": "Periarfissat",
+  "class-of-service-expedite": "Tuaviortoq",
+  "class-of-service-fixed-date": "Ulloq aalajangersimasoq",
+  "class-of-service-intangible": "Tigussaanngitsoq",
+  "class-of-service-standard": "Nalinginnaasoq",
+  "moscow-could": "Pigineqarsinnaavoq",
+  "moscow-must": "Pisariaqarpoq",
+  "moscow-should": "Pigineqartariaqarpoq",
+  "moscow-wont": "Pigineqassanngilaq"
 }

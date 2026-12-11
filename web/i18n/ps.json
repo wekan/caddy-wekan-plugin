@@ -2226,5 +2226,13 @@
   "retro-start": "کول پیل کړئ",
   "retro-stop": "کول بند کړئ",
   "retro-continue": "کول دوام ورکړئ",
-  "features": "وړتياوې"
+  "features": "وړتياوې",
+  "class-of-service-expedite": "بیړنی",
+  "class-of-service-fixed-date": "ټاکلې نېټه",
+  "class-of-service-intangible": "غیر محسوس",
+  "class-of-service-standard": "معیاري",
+  "moscow-could": "کولای شي ولري",
+  "moscow-must": "باید ولري",
+  "moscow-should": "ښه ده چې ولري",
+  "moscow-wont": "نه به لري"
 }

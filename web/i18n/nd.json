@@ -2226,5 +2226,13 @@
   "retro-start": "Qala ukwenza",
   "retro-stop": "Yekela ukwenza",
   "retro-continue": "Qhubeka wenza",
-  "features": "Izici"
+  "features": "Izici",
+  "class-of-service-expedite": "Okuphangisayo",
+  "class-of-service-fixed-date": "Ilanga elimisiweyo",
+  "class-of-service-intangible": "Okungabambekiyo",
+  "class-of-service-standard": "Okujwayelekileyo",
+  "moscow-could": "Kungaba khona",
+  "moscow-must": "Kumele kube khona",
+  "moscow-should": "Kufanele kube khona",
+  "moscow-wont": "Akuyikuba khona"
 }

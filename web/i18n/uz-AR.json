@@ -2226,5 +2226,13 @@
   "retro-start": "قیلیشنی باشلش",
   "retro-stop": "قیلیشنی توختتیش",
   "retro-continue": "قیلیشده دوام ایتیش",
-  "features": "خصوصیتلر"
+  "features": "خصوصیتلر",
+  "class-of-service-expedite": "شاشیلینچ",
+  "class-of-service-fixed-date": "بېلگیلنگن سنه",
+  "class-of-service-intangible": "نامادی",
+  "class-of-service-standard": "استاندارت",
+  "moscow-could": "بۉلیشی ممکن",
+  "moscow-must": "بۉلیشی شرط",
+  "moscow-should": "بۉلیشی کېرک",
+  "moscow-wont": "بۉلمیدی"
 }

@@ -2226,5 +2226,13 @@
   "retro-start": "Ahurhi s-faţ",
   "retro-stop": "Astãmãtsea s-faţ",
   "retro-continue": "Ducheaţ-u ninti",
-  "features": "Functsii"
+  "features": "Functsii",
+  "class-of-service-expedite": "Agonjisitã",
+  "class-of-service-fixed-date": "Datã fixatã",
+  "class-of-service-intangible": "Ninpipãitã",
+  "class-of-service-standard": "Obișnuitã",
+  "moscow-could": "Ar putea s-aibã",
+  "moscow-must": "Lipseaști s-aibã",
+  "moscow-should": "Ar trã s-aibã",
+  "moscow-wont": "Nu va s-aibã"
 }

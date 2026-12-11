@@ -2226,5 +2226,13 @@
   "retro-start": "Anza kufanya",
   "retro-stop": "Acha kufanya",
   "retro-continue": "Endelea kufanya",
-  "features": "Vipengele"
+  "features": "Vipengele",
+  "class-of-service-expedite": "Haraka",
+  "class-of-service-fixed-date": "Tarehe maalum",
+  "class-of-service-intangible": "Isiyoshikika",
+  "class-of-service-standard": "Kawaida",
+  "moscow-could": "Inaweza kuwa nayo",
+  "moscow-must": "Lazima iwe nayo",
+  "moscow-should": "Inapaswa kuwa nayo",
+  "moscow-wont": "Haitakuwa nayo"
 }

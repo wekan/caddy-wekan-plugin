@@ -2226,5 +2226,13 @@
   "retro-start": "Tanga kuita",
   "retro-stop": "Rega kuita",
   "retro-continue": "Ramba uchiita",
-  "features": "Zvinogoneka"
+  "features": "Zvinogoneka",
+  "class-of-service-expedite": "Kukurumidza",
+  "class-of-service-fixed-date": "Zuva rakatarwa",
+  "class-of-service-intangible": "Zvisingabatike",
+  "class-of-service-standard": "Zvakajairika",
+  "moscow-could": "Zvinogona kuvapo",
+  "moscow-must": "Zvinofanira kuvapo",
+  "moscow-should": "Zvingafanira kuvapo",
+  "moscow-wont": "Hazvizovepo"
 }

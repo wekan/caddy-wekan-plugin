@@ -2179,5 +2179,13 @@
   "zoom-out": "జూమ్ అవుట్ చేయండి",
   "editCustomFieldPopup-title": "ఫీల్డ్‌ని సవరించండి",
   "next-page": "తదుపరి పేజీ",
-  "previous-page": "మునుపటి పేజీ"
+  "previous-page": "మునుపటి పేజీ",
+  "class-of-service-expedite": "అత్యవసరం",
+  "class-of-service-fixed-date": "నిర్ణీత తేదీ",
+  "class-of-service-intangible": "అమూర్తం",
+  "class-of-service-standard": "ప్రామాణికం",
+  "moscow-could": "ఉండవచ్చు",
+  "moscow-must": "తప్పనిసరిగా ఉండాలి",
+  "moscow-should": "ఉండాలి",
+  "moscow-wont": "ఉండదు"
 }

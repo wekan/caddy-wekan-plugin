@@ -2226,5 +2226,13 @@
   "retro-start": "Daminɛ ka kɛ",
   "retro-stop": "Dabila ka kɛ",
   "retro-continue": "Taa a fɛ ka kɛ",
-  "features": "Kɛcogow"
+  "features": "Kɛcogow",
+  "class-of-service-expedite": "Teliya",
+  "class-of-service-fixed-date": "Don sigilen",
+  "class-of-service-intangible": "Min tɛ se ka maga",
+  "class-of-service-standard": "Gansan",
+  "moscow-could": "A bɛ se ka sɔrɔ",
+  "moscow-must": "A ka kan ka sɔrɔ",
+  "moscow-should": "A ka ɲi ka sɔrɔ",
+  "moscow-wont": "A tɛna sɔrɔ"
 }

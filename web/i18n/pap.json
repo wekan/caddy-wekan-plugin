@@ -2226,5 +2226,13 @@
   "retro-start": "Kuminsá hasi",
   "retro-stop": "Stop di hasi",
   "retro-continue": "Sigui hasi",
-  "features": "Funshonnan"
+  "features": "Funshonnan",
+  "class-of-service-expedite": "Urgente",
+  "class-of-service-fixed-date": "Fecha fiho",
+  "class-of-service-intangible": "Intangibel",
+  "class-of-service-standard": "Estándar",
+  "moscow-could": "Por tin",
+  "moscow-must": "Mester tin",
+  "moscow-should": "Mester por tin",
+  "moscow-wont": "Lo no tin"
 }

@@ -2226,5 +2226,13 @@
   "retro-start": "Atombohy atao",
   "retro-stop": "Atsaharo atao",
   "retro-continue": "Tohizo atao",
-  "features": "Fiasa"
+  "features": "Fiasa",
+  "class-of-service-expedite": "Maika",
+  "class-of-service-fixed-date": "Daty voafaritra",
+  "class-of-service-intangible": "Tsy azo tsapain-tanana",
+  "class-of-service-standard": "Mahazatra",
+  "moscow-could": "Mety hisy",
+  "moscow-must": "Tsy maintsy misy",
+  "moscow-should": "Tokony hisy",
+  "moscow-wont": "Tsy hisy"
 }

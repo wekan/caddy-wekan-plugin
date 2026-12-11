@@ -2226,5 +2226,13 @@
   "retro-start": "Dest bi kirinê bike",
   "retro-stop": "Kirinê rawestîne",
   "retro-continue": "Kirinê bidomîne",
-  "features": "Taybetmendî"
+  "features": "Taybetmendî",
+  "class-of-service-expedite": "Lezgîn",
+  "class-of-service-fixed-date": "Dîroka sabît",
+  "class-of-service-intangible": "Ne berbiçav",
+  "class-of-service-standard": "Asayî",
+  "moscow-could": "Dikare hebe",
+  "moscow-must": "Divê hebe",
+  "moscow-should": "Baş e ku hebe",
+  "moscow-wont": "Wê nebe"
 }

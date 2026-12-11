@@ -2226,5 +2226,13 @@
   "retro-start": "စတင်လုပ်ရန်",
   "retro-stop": "ရပ်တန့်ရန်",
   "retro-continue": "ဆက်လုပ်ရန်",
-  "features": "လုပ်ဆောင်နိုင်မှုများ"
+  "features": "လုပ်ဆောင်နိုင်မှုများ",
+  "class-of-service-expedite": "အရေးပေါ်",
+  "class-of-service-fixed-date": "သတ်မှတ်ရက်",
+  "class-of-service-intangible": "မမြင်သာသော",
+  "class-of-service-standard": "စံ",
+  "moscow-could": "ရှိနိုင်သည်",
+  "moscow-must": "မဖြစ်မနေ ရှိရမည်",
+  "moscow-should": "ရှိသင့်သည်",
+  "moscow-wont": "ရှိမည်မဟုတ်"
 }

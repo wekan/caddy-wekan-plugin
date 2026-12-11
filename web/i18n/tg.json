@@ -2226,5 +2226,13 @@
   "retro-start": "Оғоз кардан",
   "retro-stop": "Бас кардан",
   "retro-continue": "Идома додан",
-  "features": "Имконот"
+  "features": "Имконот",
+  "class-of-service-expedite": "Фаврӣ",
+  "class-of-service-fixed-date": "Санаи муайян",
+  "class-of-service-intangible": "Ғайримоддӣ",
+  "class-of-service-standard": "Стандартӣ",
+  "moscow-could": "Метавонад бошад",
+  "moscow-must": "Ҳатман бояд бошад",
+  "moscow-should": "Бояд бошад",
+  "moscow-wont": "Нахоҳад буд"
 }

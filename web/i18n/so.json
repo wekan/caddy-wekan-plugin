@@ -2226,5 +2226,13 @@
   "retro-start": "Bilow samaynta",
   "retro-stop": "Jooji samaynta",
   "retro-continue": "Sii wad samaynta",
-  "features": "Astaamo"
+  "features": "Astaamo",
+  "class-of-service-expedite": "Degdeg",
+  "class-of-service-fixed-date": "Taariikh go'an",
+  "class-of-service-intangible": "Aan la taaban karin",
+  "class-of-service-standard": "Caadi",
+  "moscow-could": "Wuu jiri karaa",
+  "moscow-must": "Waa inuu jiraa",
+  "moscow-should": "Waa inuu jiro",
+  "moscow-wont": "Ma jiri doono"
 }

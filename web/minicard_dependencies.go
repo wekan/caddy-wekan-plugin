@@ -136,7 +136,7 @@ func minicardBoardPeople(board *Board, value any) []string {
 type minicardSourceSettings struct {
 	dependencies, number, creator, attachments, attachmentCount, spentTime, assignedBy, requestedBy, commentCount, swimlaneName bool
 	linkedCard, labels, labelsAbove, labelText, customFields, vote, poker, stickers, subtasks                                   bool
-	blocked                                                                                                                     bool
+	blocked, classOfService, moscow, wsjf                                                                                       bool
 	dateFormat, parentMode                                                                                                      string
 }
 
@@ -216,10 +216,25 @@ func (s *Server) annotateMinicardSources(ctx context.Context, board *Board, view
 				card.MinicardLinkIcon = "fa-folder"
 			}
 		}
+		fields := asM(flow)
 		if show.blocked {
-			fields := asM(flow)
 			card.MinicardBlocked, _ = fields["blocked"].(bool)
 			card.MinicardBlockedReason, _ = fields["blockedReason"].(string)
+		}
+		if show.classOfService {
+			switch value := docString(fields, "classOfService"); value {
+			case "standard", "fixed-date", "expedite", "intangible":
+				card.MinicardClass = value
+			}
+		}
+		if show.moscow {
+			switch value := docString(fields, "moscow"); value {
+			case "must", "should", "could", "wont":
+				card.MinicardMoscow = value
+			}
+		}
+		if show.wsjf {
+			card.MinicardWSJF = minicardWSJF(asM(fields["wsjf"]))
 		}
 		if show.spentTime {
 			card.MinicardSpent = minicardSpentDuration(hours)
@@ -442,4 +457,23 @@ func (s *Server) minicardParentPath(ctx context.Context, viewer *User, boards ma
 	}
 	slices.Reverse(titles)
 	return strings.Join(titles, " > ")
+}
+
+func minicardWSJF(fields bson.M) string {
+	points := [4]int{}
+	for i, key := range []string{"businessValue", "timeCriticality", "riskReduction", "jobSize"} {
+		value, ok := jsToNumber(fields[key])
+		if !ok {
+			value = historyNumber(fields[key])
+		}
+		switch value {
+		case 1, 2, 3, 5, 8, 13, 20:
+			points[i] = int(value)
+		default:
+			return ""
+		}
+	}
+	sum, size := points[0]+points[1]+points[2], points[3]
+	tenths := (20*sum + size) / (2 * size)
+	return formatFieldNumber(float64(tenths) / 10)
 }

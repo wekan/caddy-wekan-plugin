@@ -2226,5 +2226,13 @@
   "retro-start": "Ruwayta qallariy",
   "retro-stop": "Ruwayta saqiy",
   "retro-continue": "Ruwaspa kachkay",
-  "features": "Llamk'aykuna"
+  "features": "Llamk'aykuna",
+  "class-of-service-expedite": "Utqhay",
+  "class-of-service-fixed-date": "Takyasqa p'unchaw",
+  "class-of-service-intangible": "Mana llamiy atina",
+  "class-of-service-standard": "Sapsi",
+  "moscow-could": "Kanman",
+  "moscow-must": "Kananpuni",
+  "moscow-should": "Kanan tiyan",
+  "moscow-wont": "Manam kanqachu"
 }

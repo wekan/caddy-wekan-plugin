@@ -2226,5 +2226,13 @@
   "retro-start": "Wiwiti nindakake",
   "retro-stop": "Mandheg nindakake",
   "retro-continue": "Terusake nindakake",
-  "features": "Fitur"
+  "features": "Fitur",
+  "class-of-service-expedite": "Kesusu",
+  "class-of-service-fixed-date": "Tanggal tetep",
+  "class-of-service-intangible": "Ora kasat mata",
+  "class-of-service-standard": "Standar",
+  "moscow-could": "Bisa ana",
+  "moscow-must": "Kudu ana",
+  "moscow-should": "Sakbecike ana",
+  "moscow-wont": "Ora bakal ana"
 }

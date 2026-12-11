@@ -2226,5 +2226,13 @@
   "retro-start": "بدا دير",
   "retro-stop": "وقف ما تديرش",
   "retro-continue": "كمّل دير",
-  "features": "الميزات"
+  "features": "الميزات",
+  "class-of-service-expedite": "مزروبة",
+  "class-of-service-fixed-date": "تاريخ محدد",
+  "class-of-service-intangible": "ماشي ملموسة",
+  "class-of-service-standard": "عادية",
+  "moscow-could": "يقدر يكون",
+  "moscow-must": "لازم يكون",
+  "moscow-should": "حسن يكون",
+  "moscow-wont": "ماغاديش يكون"
 }

@@ -2226,5 +2226,13 @@
   "retro-start": "شروع به انجام",
   "retro-stop": "توقف انجام",
   "retro-continue": "ادامه انجام",
-  "features": "ویژگی‌ها"
+  "features": "ویژگی‌ها",
+  "class-of-service-expedite": "فوری",
+  "class-of-service-fixed-date": "تاریخ ثابت",
+  "class-of-service-intangible": "نامحسوس",
+  "class-of-service-standard": "استاندارد",
+  "moscow-could": "می‌تواند داشته باشد",
+  "moscow-must": "باید داشته باشد",
+  "moscow-should": "بهتر است داشته باشد",
+  "moscow-wont": "نخواهد داشت"
 }

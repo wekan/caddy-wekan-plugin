@@ -2226,5 +2226,13 @@
   "retro-start": "Kòmanse fè",
   "retro-stop": "Sispann fè",
   "retro-continue": "Kontinye fè",
-  "features": "Fonksyonalite"
+  "features": "Fonksyonalite",
+  "class-of-service-expedite": "Ijan",
+  "class-of-service-fixed-date": "Dat fiks",
+  "class-of-service-intangible": "Entanjib",
+  "class-of-service-standard": "Estanda",
+  "moscow-could": "Ta ka genyen",
+  "moscow-must": "Fòk genyen",
+  "moscow-should": "Ta dwe genyen",
+  "moscow-wont": "Pap genyen"
 }

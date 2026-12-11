@@ -2226,5 +2226,13 @@
   "retro-start": "ಮಾಡಲು ಪ್ರಾರಂಭಿಸಿ",
   "retro-stop": "ಮಾಡುವುದನ್ನು ನಿಲ್ಲಿಸಿ",
   "retro-continue": "ಮಾಡುತ್ತಲೇ ಇರಿ",
-  "features": "ವೈಶಿಷ್ಟ್ಯಗಳು"
+  "features": "ವೈಶಿಷ್ಟ್ಯಗಳು",
+  "class-of-service-expedite": "ತುರ್ತು",
+  "class-of-service-fixed-date": "ನಿಗದಿತ ದಿನಾಂಕ",
+  "class-of-service-intangible": "ಅಮೂರ್ತ",
+  "class-of-service-standard": "ಪ್ರಮಾಣಿತ",
+  "moscow-could": "ಇರಬಹುದು",
+  "moscow-must": "ಇರಲೇಬೇಕು",
+  "moscow-should": "ಇರಬೇಕು",
+  "moscow-wont": "ಇರುವುದಿಲ್ಲ"
 }

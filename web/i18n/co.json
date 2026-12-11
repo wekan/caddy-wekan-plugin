@@ -2226,5 +2226,13 @@
   "retro-start": "Principià à fà",
   "retro-stop": "Piantà di fà",
   "retro-continue": "Cuntinuà à fà",
-  "features": "Funzionalità"
+  "features": "Funzionalità",
+  "class-of-service-expedite": "Urgente",
+  "class-of-service-fixed-date": "Data fissa",
+  "class-of-service-intangible": "Intangibile",
+  "class-of-service-standard": "Nurmale",
+  "moscow-could": "Puderia avè",
+  "moscow-must": "Deve avè",
+  "moscow-should": "Duveria avè",
+  "moscow-wont": "Ùn averà micca"
 }

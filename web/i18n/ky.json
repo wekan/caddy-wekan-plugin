@@ -2226,5 +2226,13 @@
   "retro-start": "Баштоо керек",
   "retro-stop": "Токтотуу керек",
   "retro-continue": "Улантуу керек",
-  "features": "Мүмкүнчүлүктөр"
+  "features": "Мүмкүнчүлүктөр",
+  "class-of-service-expedite": "Шашылыш",
+  "class-of-service-fixed-date": "Белгиленген күн",
+  "class-of-service-intangible": "Материалдык эмес",
+  "class-of-service-standard": "Стандарттык",
+  "moscow-could": "Болушу мүмкүн",
+  "moscow-must": "Милдеттүү",
+  "moscow-should": "Керек",
+  "moscow-wont": "Болбойт"
 }

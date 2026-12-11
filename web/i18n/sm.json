@@ -2226,5 +2226,13 @@
   "retro-start": "Amata ona fai",
   "retro-stop": "Taofi ona fai",
   "retro-continue": "Faʻaauau ona fai",
-  "features": "Tomai"
+  "features": "Tomai",
+  "class-of-service-expedite": "Faanatinati",
+  "class-of-service-fixed-date": "Aso mautu",
+  "class-of-service-intangible": "Le mafai ona paʻi atu",
+  "class-of-service-standard": "Masani",
+  "moscow-could": "E mafai ona i ai",
+  "moscow-must": "E tatau ona i ai",
+  "moscow-should": "E lelei ona i ai",
+  "moscow-wont": "E le i ai"
 }

@@ -2226,5 +2226,13 @@
   "retro-start": "Accummencia a fà",
   "retro-stop": "Fernisce 'e fà",
   "retro-continue": "Cuntinua a fà",
-  "features": "Funzionalità"
+  "features": "Funzionalità",
+  "class-of-service-expedite": "Urgente",
+  "class-of-service-fixed-date": "Data fissa",
+  "class-of-service-intangible": "Intangibile",
+  "class-of-service-standard": "Normale",
+  "moscow-could": "Putess' esserce",
+  "moscow-must": "Ha da esserce",
+  "moscow-should": "Avess' 'a esserce",
+  "moscow-wont": "Nun ce starrà"
 }

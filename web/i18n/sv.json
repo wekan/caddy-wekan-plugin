@@ -2226,5 +2226,13 @@
   "retro-start": "Börja göra",
   "retro-stop": "Sluta göra",
   "retro-continue": "Fortsätt göra",
-  "features": "Funktioner"
+  "features": "Funktioner",
+  "class-of-service-expedite": "Brådskande",
+  "class-of-service-fixed-date": "Fast datum",
+  "class-of-service-intangible": "Immateriell",
+  "class-of-service-standard": "Normal",
+  "moscow-could": "Kan ha",
+  "moscow-must": "Måste ha",
+  "moscow-should": "Bör ha",
+  "moscow-wont": "Kommer inte att ha"
 }

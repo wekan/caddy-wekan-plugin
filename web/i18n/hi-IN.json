@@ -2226,5 +2226,13 @@
   "retro-start": "करना शुरू करें",
   "retro-stop": "करना बंद करें",
   "retro-continue": "करते रहें",
-  "features": "विशेषताएं"
+  "features": "विशेषताएं",
+  "class-of-service-expedite": "त्वरित",
+  "class-of-service-fixed-date": "निश्चित तिथि",
+  "class-of-service-intangible": "अमूर्त",
+  "class-of-service-standard": "मानक",
+  "moscow-could": "हो सकता है",
+  "moscow-must": "होना ही चाहिए",
+  "moscow-should": "होना चाहिए",
+  "moscow-wont": "नहीं होगा"
 }

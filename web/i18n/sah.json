@@ -2226,5 +2226,13 @@
   "retro-start": "Оҥорон саҕалаа",
   "retro-stop": "Оҥоруоҥ тохтоо",
   "retro-continue": "Оҥоро тур",
-  "features": "Функциялар"
+  "features": "Функциялар",
+  "class-of-service-expedite": "Ыксаллаах",
+  "class-of-service-fixed-date": "Чопчу күн",
+  "class-of-service-intangible": "Сатаан тутуллубат",
+  "class-of-service-standard": "Сүрүн",
+  "moscow-could": "Баар буолуон сөп",
+  "moscow-must": "Хайаан да баар буолуохтаах",
+  "moscow-should": "Баар буолуохтаах",
+  "moscow-wont": "Суох буолуо"
 }

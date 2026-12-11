@@ -2226,5 +2226,13 @@
   "retro-start": "Zavodi tehta",
   "retro-stop": "Lopi tehta",
   "retro-continue": "Jatka tehta",
-  "features": "Ominazused"
+  "features": "Ominazused",
+  "class-of-service-expedite": "Kiruhine",
+  "class-of-service-fixed-date": "Kindaz päivmär",
+  "class-of-service-intangible": "Abstraktine",
+  "class-of-service-standard": "Standartine",
+  "moscow-could": "Voib olda",
+  "moscow-must": "Pidab olda",
+  "moscow-should": "Kaičeb olda",
+  "moscow-wont": "Ei olda"
 }

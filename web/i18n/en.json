@@ -2234,5 +2234,13 @@
   "retro-start": "Start doing",
   "retro-stop": "Stop doing",
   "retro-continue": "Keep doing",
-  "features": "Features"
+  "features": "Features",
+  "class-of-service-expedite": "Expedite",
+  "class-of-service-fixed-date": "Fixed date",
+  "class-of-service-intangible": "Intangible",
+  "class-of-service-standard": "Standard",
+  "moscow-could": "Could have",
+  "moscow-must": "Must have",
+  "moscow-should": "Should have",
+  "moscow-wont": "Won't have"
 }

@@ -2226,5 +2226,13 @@
   "retro-start": "Tīmata ki te mahi",
   "retro-stop": "Kāti te mahi",
   "retro-continue": "Haere tonu te mahi",
-  "features": "Ngā Āheinga"
+  "features": "Ngā Āheinga",
+  "class-of-service-expedite": "Kōhukihuki",
+  "class-of-service-fixed-date": "Rā pūmau",
+  "class-of-service-intangible": "Kāore e taea te pā",
+  "class-of-service-standard": "Paerewa",
+  "moscow-could": "Ka taea te whai",
+  "moscow-must": "Me whai",
+  "moscow-should": "Me whai pea",
+  "moscow-wont": "Kāore e whai"
 }

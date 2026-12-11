@@ -2226,5 +2226,13 @@
   "retro-start": "Álgge dahkat",
   "retro-stop": "Heaittit dahkamis",
   "retro-continue": "Joatkke dahkat",
-  "features": "Doaimmat"
+  "features": "Doaimmat",
+  "class-of-service-expedite": "Hoahppu",
+  "class-of-service-fixed-date": "Mearriduvvon beaivi",
+  "class-of-service-intangible": "Ii guoskkahahtti",
+  "class-of-service-standard": "Dábálaš",
+  "moscow-could": "Sáhtášii leat",
+  "moscow-must": "Ferte leat",
+  "moscow-should": "Galggašii leat",
+  "moscow-wont": "Ii šatta"
 }

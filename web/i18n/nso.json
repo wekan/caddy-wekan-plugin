@@ -2226,5 +2226,13 @@
   "retro-start": "Thoma go dira",
   "retro-stop": "Emiša go dira",
   "retro-continue": "Tšwela pele go dira",
-  "features": "Dikarolo"
+  "features": "Dikarolo",
+  "class-of-service-expedite": "Potlako",
+  "class-of-service-fixed-date": "Letšatši le le beilwego",
+  "class-of-service-intangible": "Seo se sa kgwathegego",
+  "class-of-service-standard": "Tlwaelegilego",
+  "moscow-could": "Go ka ba gona",
+  "moscow-must": "Go swanetše go ba gona",
+  "moscow-should": "Go ka swanela go ba gona",
+  "moscow-wont": "Go ka se be gona"
 }

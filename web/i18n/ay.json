@@ -2226,5 +2226,13 @@
   "retro-start": "Lurañ qallta",
   "retro-stop": "Lurañ jaytma",
   "retro-continue": "Lurañ sarantma",
-  "features": "Apnaqañanaka"
+  "features": "Apnaqañanaka",
+  "class-of-service-expedite": "Jank'aki",
+  "class-of-service-fixed-date": "Uru chiqanchata",
+  "class-of-service-intangible": "Jan llamkt'kaña",
+  "class-of-service-standard": "Sapakuti",
+  "moscow-could": "Utjaspaw",
+  "moscow-must": "Utjañapapuniw",
+  "moscow-should": "Utjañapaw",
+  "moscow-wont": "Janiw utjkaniti"
 }

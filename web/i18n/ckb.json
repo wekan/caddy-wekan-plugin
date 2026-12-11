@@ -2226,5 +2226,13 @@
   "retro-start": "دەست بکە بە کردن",
   "retro-stop": "واز لە کردن بهێنە",
   "retro-continue": "بەردەوام بە لە کردن",
-  "features": "تایبەتمەندییەکان"
+  "features": "تایبەتمەندییەکان",
+  "class-of-service-expedite": "بەپەلە",
+  "class-of-service-fixed-date": "بەرواری دیاریکراو",
+  "class-of-service-intangible": "نابەرجەستە",
+  "class-of-service-standard": "ستاندارد",
+  "moscow-could": "دەکرێت هەبێت",
+  "moscow-must": "دەبێت هەبێت",
+  "moscow-should": "باشە هەبێت",
+  "moscow-wont": "نابێت"
 }

@@ -2226,5 +2226,13 @@
   "retro-start": "ዐማል ጀምር",
   "retro-stop": "ዐማል ዐርፍ",
   "retro-continue": "ዐማል ቀጽል",
-  "features": "ክትምዬት"
+  "features": "ክትምዬት",
+  "class-of-service-expedite": "ጽዱፍ",
+  "class-of-service-fixed-date": "ዝተወሰነ ተመር",
+  "class-of-service-intangible": "ኢልትሐዘ",
+  "class-of-service-standard": "ልሙድ",
+  "moscow-could": "ለሀሌ ቀድር",
+  "moscow-must": "ለሀሌ ልብሉ",
+  "moscow-should": "ለሀሌ ልትበሀግ",
+  "moscow-wont": "ኢሀሌ"
 }

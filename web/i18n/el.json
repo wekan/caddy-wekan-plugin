@@ -2226,5 +2226,13 @@
   "retro-start": "Ξεκινήστε να κάνετε",
   "retro-stop": "Σταματήστε να κάνετε",
   "retro-continue": "Συνεχίστε να κάνετε",
-  "features": "Λειτουργίες"
+  "features": "Λειτουργίες",
+  "class-of-service-expedite": "Επείγουσα",
+  "class-of-service-fixed-date": "Σταθερή ημερομηνία",
+  "class-of-service-intangible": "Άυλη",
+  "class-of-service-standard": "Τυπική",
+  "moscow-could": "Θα μπορούσε να υπάρχει",
+  "moscow-must": "Πρέπει να υπάρχει",
+  "moscow-should": "Θα έπρεπε να υπάρχει",
+  "moscow-wont": "Δεν θα υπάρχει"
 }

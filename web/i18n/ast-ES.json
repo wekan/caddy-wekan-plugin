@@ -2226,5 +2226,13 @@
   "retro-start": "Empezar a facer",
   "retro-stop": "Dexar de facer",
   "retro-continue": "Siguir faciendo",
-  "features": "Carauterístiques"
+  "features": "Carauterístiques",
+  "class-of-service-expedite": "Urxente",
+  "class-of-service-fixed-date": "Data fixa",
+  "class-of-service-intangible": "Intanxible",
+  "class-of-service-standard": "Estándar",
+  "moscow-could": "Podría tener",
+  "moscow-must": "Tien que tener",
+  "moscow-should": "Debería tener",
+  "moscow-wont": "Nun va tener"
 }

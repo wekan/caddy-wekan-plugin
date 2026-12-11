@@ -2226,5 +2226,13 @@
   "retro-start": "Fi ase yɛ",
   "retro-stop": "Gyae yɛ",
   "retro-continue": "Kɔ so yɛ",
-  "features": "Nea wubetumi ayɛ"
+  "features": "Nea wubetumi ayɛ",
+  "class-of-service-expedite": "Ntɛmntɛm",
+  "class-of-service-fixed-date": "Da a ɛsi pi",
+  "class-of-service-intangible": "Deɛ wɔntumi nsɔ mu",
+  "class-of-service-standard": "Daa deɛ",
+  "moscow-could": "Yɛbɛtumi anya",
+  "moscow-must": "Ɛsɛ sɛ yɛnya",
+  "moscow-should": "Ɛfata sɛ yɛnya",
+  "moscow-wont": "Yɛrennya"
 }

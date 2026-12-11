@@ -2226,5 +2226,13 @@
   "retro-start": "Tosaigh ag déanamh",
   "retro-stop": "Stop ag déanamh",
   "retro-continue": "Lean ort ag déanamh",
-  "features": "Gnéithe"
+  "features": "Gnéithe",
+  "class-of-service-expedite": "Práinneach",
+  "class-of-service-fixed-date": "Dáta seasta",
+  "class-of-service-intangible": "Doláimhsithe",
+  "class-of-service-standard": "Caighdeánach",
+  "moscow-could": "D'fhéadfadh a bheith ann",
+  "moscow-must": "Riachtanach",
+  "moscow-should": "Ba chóir a bheith ann",
+  "moscow-wont": "Ní bheidh sé ann"
 }

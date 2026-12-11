@@ -2231,5 +2231,13 @@
   "retro-start": "Kezdjük el",
   "retro-stop": "Hagyjuk abba",
   "retro-continue": "Folytassuk",
-  "features": "Funkciók"
+  "features": "Funkciók",
+  "class-of-service-expedite": "Sürgős",
+  "class-of-service-fixed-date": "Rögzített dátum",
+  "class-of-service-intangible": "Nem kézzelfogható",
+  "class-of-service-standard": "Normál",
+  "moscow-could": "Lehetséges",
+  "moscow-must": "Kötelező",
+  "moscow-should": "Fontos",
+  "moscow-wont": "Most nem"
 }

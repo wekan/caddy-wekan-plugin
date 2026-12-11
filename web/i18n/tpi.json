@@ -2226,5 +2226,13 @@
   "retro-start": "Kirap mekim",
   "retro-stop": "Lusim mekim",
   "retro-continue": "Wok yet long mekim",
-  "features": "Ol samting we sistem i save mekem"
+  "features": "Ol samting we sistem i save mekem",
+  "class-of-service-expedite": "Hariap",
+  "class-of-service-fixed-date": "De i stap pas",
+  "class-of-service-intangible": "I no gat bodi",
+  "class-of-service-standard": "Nomol",
+  "moscow-could": "Inap i gat",
+  "moscow-must": "Mas i gat",
+  "moscow-should": "I gutpela i gat",
+  "moscow-wont": "Bai i no gat"
 }

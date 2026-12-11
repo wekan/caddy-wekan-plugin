@@ -2206,5 +2206,13 @@
   "flow-add-interruption": "ବାଧା ଯୋଗ କରନ୍ତୁ",
   "pomodoro-start": "ପୋମୋଡୋରୋ ଆରମ୍ଭ କରନ୍ତୁ",
   "pomodoro-work": "କାର୍ଯ୍ୟ",
-  "pomodoro-break": "ବିରତି"
+  "pomodoro-break": "ବିରତି",
+  "class-of-service-expedite": "ଜରୁରୀ",
+  "class-of-service-fixed-date": "ନିର୍ଦ୍ଦିଷ୍ଟ ତାରିଖ",
+  "class-of-service-intangible": "ଅମୂର୍ତ୍ତ",
+  "class-of-service-standard": "ମାନକ",
+  "moscow-could": "ହୋଇପାରେ",
+  "moscow-must": "ନିଶ୍ଚିତ ଭାବେ ଆବଶ୍ୟକ",
+  "moscow-should": "ଆବଶ୍ୟକ",
+  "moscow-wont": "ରହିବ ନାହିଁ"
 }

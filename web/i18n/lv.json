@@ -2226,5 +2226,13 @@
   "retro-start": "Sākt darīt",
   "retro-stop": "Pārstāt darīt",
   "retro-continue": "Turpināt darīt",
-  "features": "Funkcijas"
+  "features": "Funkcijas",
+  "class-of-service-expedite": "Steidzama",
+  "class-of-service-fixed-date": "Fiksēts datums",
+  "class-of-service-intangible": "Nemateriāla",
+  "class-of-service-standard": "Standarta",
+  "moscow-could": "Varētu būt",
+  "moscow-must": "Obligāti jābūt",
+  "moscow-should": "Vajadzētu būt",
+  "moscow-wont": "Nebūs"
 }

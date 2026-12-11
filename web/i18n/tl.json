@@ -2226,5 +2226,13 @@
   "retro-start": "Simulang gawin",
   "retro-stop": "Itigil ang paggawa",
   "retro-continue": "Ipagpatuloy ang paggawa",
-  "features": "Mga tampok"
+  "features": "Mga tampok",
+  "class-of-service-expedite": "Madalian",
+  "class-of-service-fixed-date": "Takdang petsa",
+  "class-of-service-intangible": "Di-nahahawakan",
+  "class-of-service-standard": "Karaniwan",
+  "moscow-could": "Maaaring mayroon",
+  "moscow-must": "Dapat mayroon",
+  "moscow-should": "Nararapat mayroon",
+  "moscow-wont": "Hindi magkakaroon"
 }

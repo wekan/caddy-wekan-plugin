@@ -2226,5 +2226,13 @@
   "retro-start": "ابدأ بفعله",
   "retro-stop": "توقف عن فعله",
   "retro-continue": "استمر في فعله",
-  "features": "الميزات"
+  "features": "الميزات",
+  "class-of-service-expedite": "عاجلة",
+  "class-of-service-fixed-date": "تاريخ محدد",
+  "class-of-service-intangible": "غير ملموسة",
+  "class-of-service-standard": "قياسية",
+  "moscow-could": "يمكن توفره",
+  "moscow-must": "يجب توفره",
+  "moscow-should": "ينبغي توفره",
+  "moscow-wont": "لن يتوفر"
 }

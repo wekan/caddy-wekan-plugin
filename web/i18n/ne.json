@@ -2226,5 +2226,13 @@
   "retro-start": "गर्न सुरु गर्नुहोस्",
   "retro-stop": "गर्न छोड्नुहोस्",
   "retro-continue": "गरिरहनुहोस्",
-  "features": "सुविधाहरू"
+  "features": "सुविधाहरू",
+  "class-of-service-expedite": "अत्यावश्यक",
+  "class-of-service-fixed-date": "निश्चित मिति",
+  "class-of-service-intangible": "अमूर्त",
+  "class-of-service-standard": "मानक",
+  "moscow-could": "हुन सक्ने",
+  "moscow-must": "हुनैपर्छ",
+  "moscow-should": "हुनुपर्ने",
+  "moscow-wont": "हुने छैन"
 }

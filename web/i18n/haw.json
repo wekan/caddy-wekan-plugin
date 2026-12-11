@@ -2226,5 +2226,13 @@
   "retro-start": "E hoʻomaka e hana",
   "retro-stop": "E hoʻōki i ka hana",
   "retro-continue": "E hoʻomau i ka hana",
-  "features": "Nā hana"
+  "features": "Nā hana",
+  "class-of-service-expedite": "Wikiwiki",
+  "class-of-service-fixed-date": "Lā paʻa",
+  "class-of-service-intangible": "Hiki ʻole ke hoʻopā ʻia",
+  "class-of-service-standard": "Maʻamau",
+  "moscow-could": "Hiki ke loaʻa",
+  "moscow-must": "Pono e loaʻa",
+  "moscow-should": "Maikaʻi ke loaʻa",
+  "moscow-wont": "ʻAʻole e loaʻa"
 }

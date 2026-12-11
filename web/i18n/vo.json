@@ -2226,5 +2226,13 @@
   "retro-start": "Primön dunön",
   "retro-stop": "Stopön dunön",
   "retro-continue": "Fovön dunön",
-  "features": "Särvots"
+  "features": "Särvots",
+  "class-of-service-expedite": "Vifik",
+  "class-of-service-fixed-date": "Dät fümik",
+  "class-of-service-intangible": "Nenmaterik",
+  "class-of-service-standard": "Kösömik",
+  "moscow-could": "Kanos labön",
+  "moscow-must": "Mutos labön",
+  "moscow-should": "Sötos labön",
+  "moscow-wont": "No olabos"
 }

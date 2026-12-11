@@ -2226,5 +2226,13 @@
   "retro-start": "කිරීම අරඹන්න",
   "retro-stop": "කිරීම නවත්වන්න",
   "retro-continue": "දිගටම කරන්න",
-  "features": "විශේෂාංග"
+  "features": "විශේෂාංග",
+  "class-of-service-expedite": "හදිසි",
+  "class-of-service-fixed-date": "ස්ථාවර දිනය",
+  "class-of-service-intangible": "අස්පෘශ්‍ය",
+  "class-of-service-standard": "සම්මත",
+  "moscow-could": "තිබිය හැකි",
+  "moscow-must": "අනිවාර්යයෙන් තිබිය යුතු",
+  "moscow-should": "තිබිය යුතු",
+  "moscow-wont": "නොතිබෙනු ඇත"
 }

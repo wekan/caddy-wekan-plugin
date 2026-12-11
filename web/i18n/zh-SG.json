@@ -2206,5 +2206,13 @@
   "flow-add-interruption": "添加中断",
   "pomodoro-start": "开始番茄钟",
   "pomodoro-work": "工作",
-  "pomodoro-break": "休息"
+  "pomodoro-break": "休息",
+  "class-of-service-expedite": "加急",
+  "class-of-service-fixed-date": "固定日期",
+  "class-of-service-intangible": "无形",
+  "class-of-service-standard": "标准",
+  "moscow-could": "可以有",
+  "moscow-must": "必须有",
+  "moscow-should": "应该有",
+  "moscow-wont": "不会有"
 }

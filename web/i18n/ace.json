@@ -2226,5 +2226,13 @@
   "retro-start": "Mulai peubuet",
   "retro-stop": "Piyôh peubuet",
   "retro-continue": "Teuruh peubuet",
-  "features": "Fitur"
+  "features": "Fitur",
+  "class-of-service-expedite": "Peucepat",
+  "class-of-service-fixed-date": "Tanggai teutap",
+  "class-of-service-intangible": "Hana meuwujud",
+  "class-of-service-standard": "Biasa",
+  "moscow-could": "Jeuet na",
+  "moscow-must": "Wajéb na",
+  "moscow-should": "Pathôt na",
+  "moscow-wont": "Hana na"
 }

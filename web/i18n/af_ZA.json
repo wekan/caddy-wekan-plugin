@@ -2226,5 +2226,13 @@
   "retro-start": "Begin doen",
   "retro-stop": "Hou op doen",
   "retro-continue": "Hou aan doen",
-  "features": "Kenmerke"
+  "features": "Kenmerke",
+  "class-of-service-expedite": "Dringend",
+  "class-of-service-fixed-date": "Vaste datum",
+  "class-of-service-intangible": "Ontasbaar",
+  "class-of-service-standard": "Standaard",
+  "moscow-could": "Kan hê",
+  "moscow-must": "Moet hê",
+  "moscow-should": "Behoort te hê",
+  "moscow-wont": "Sal nie hê nie"
 }

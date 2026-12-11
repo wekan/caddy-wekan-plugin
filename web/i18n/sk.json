@@ -2226,5 +2226,13 @@
   "retro-start": "Začať robiť",
   "retro-stop": "Prestať robiť",
   "retro-continue": "Pokračovať",
-  "features": "Funkcie"
+  "features": "Funkcie",
+  "class-of-service-expedite": "Urgentná",
+  "class-of-service-fixed-date": "Pevný dátum",
+  "class-of-service-intangible": "Nehmotná",
+  "class-of-service-standard": "Štandardná",
+  "moscow-could": "Mohla by mať",
+  "moscow-must": "Musí mať",
+  "moscow-should": "Mala by mať",
+  "moscow-wont": "Nebude mať"
 }

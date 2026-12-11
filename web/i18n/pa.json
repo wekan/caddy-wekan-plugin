@@ -2226,5 +2226,13 @@
   "retro-start": "ਕਰਨਾ ਸ਼ੁਰੂ ਕਰੋ",
   "retro-stop": "ਕਰਨਾ ਬੰਦ ਕਰੋ",
   "retro-continue": "ਕਰਦੇ ਰਹੋ",
-  "features": "ਵਿਸ਼ੇਸ਼ਤਾਵਾਂ"
+  "features": "ਵਿਸ਼ੇਸ਼ਤਾਵਾਂ",
+  "class-of-service-expedite": "ਤੁਰੰਤ",
+  "class-of-service-fixed-date": "ਨਿਸ਼ਚਿਤ ਤਾਰੀਖ",
+  "class-of-service-intangible": "ਅਮੂਰਤ",
+  "class-of-service-standard": "ਮਿਆਰੀ",
+  "moscow-could": "ਹੋ ਸਕਦਾ",
+  "moscow-must": "ਲਾਜ਼ਮੀ ਹੋਵੇ",
+  "moscow-should": "ਹੋਣਾ ਚਾਹੀਦਾ",
+  "moscow-wont": "ਨਹੀਂ ਹੋਵੇਗਾ"
 }

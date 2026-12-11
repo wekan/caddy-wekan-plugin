@@ -2226,5 +2226,13 @@
   "retro-start": "Scominsia a far",
   "retro-stop": "Smeti de far",
   "retro-continue": "Continua a far",
-  "features": "Funsionalità"
+  "features": "Funsionalità",
+  "class-of-service-expedite": "Urgente",
+  "class-of-service-fixed-date": "Data fissa",
+  "class-of-service-intangible": "Intangibile",
+  "class-of-service-standard": "Ordinario",
+  "moscow-could": "Podarìa èsarghe",
+  "moscow-must": "Ga da èsarghe",
+  "moscow-should": "Garìa da èsarghe",
+  "moscow-wont": "No ghe sarà"
 }

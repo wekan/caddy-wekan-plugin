@@ -2226,5 +2226,13 @@
   "retro-start": "ចាប់ផ្តើមធ្វើ",
   "retro-stop": "ឈប់ធ្វើ",
   "retro-continue": "បន្តធ្វើ",
-  "features": "លក្ខណៈពិសេស"
+  "features": "លក្ខណៈពិសេស",
+  "class-of-service-expedite": "បន្ទាន់",
+  "class-of-service-fixed-date": "កាលបរិច្ឆេទថេរ",
+  "class-of-service-intangible": "អរូបី",
+  "class-of-service-standard": "ស្តង់ដារ",
+  "moscow-could": "អាចមាន",
+  "moscow-must": "ត្រូវតែមាន",
+  "moscow-should": "គួរតែមាន",
+  "moscow-wont": "នឹងមិនមាន"
 }

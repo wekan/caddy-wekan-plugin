@@ -2226,5 +2226,13 @@
   "retro-start": "Gochuu jalqabi",
   "retro-stop": "Gochuu dhiisi",
   "retro-continue": "Gochuu itti fufi",
-  "features": "Dandeettiiwwan"
+  "features": "Dandeettiiwwan",
+  "class-of-service-expedite": "Ariifachiisaa",
+  "class-of-service-fixed-date": "Guyyaa murtaa'e",
+  "class-of-service-intangible": "Kan hin tuqamne",
+  "class-of-service-standard": "Idilee",
+  "moscow-could": "Jiraachuu danda'a",
+  "moscow-must": "Dirqama jiraachuu qaba",
+  "moscow-should": "Jiraachuu qaba",
+  "moscow-wont": "Hin jiraatu"
 }

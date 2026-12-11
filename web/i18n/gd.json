@@ -2226,5 +2226,13 @@
   "retro-start": "Tòisich air a dhèanamh",
   "retro-stop": "Sguir dheth",
   "retro-continue": "Cùm a' dol leis",
-  "features": "Feartan"
+  "features": "Feartan",
+  "class-of-service-expedite": "Èiginneach",
+  "class-of-service-fixed-date": "Ceann-latha suidhichte",
+  "class-of-service-intangible": "Do-bheantainn",
+  "class-of-service-standard": "Àbhaisteach",
+  "moscow-could": "Dh'fhaodadh a bhith ann",
+  "moscow-must": "Feumaidh a bhith ann",
+  "moscow-should": "Bu chòir a bhith ann",
+  "moscow-wont": "Cha bhi e ann"
 }

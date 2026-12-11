@@ -2226,5 +2226,13 @@
   "retro-start": "Пачаць рабіць",
   "retro-stop": "Перастаць рабіць",
   "retro-continue": "Працягваць рабіць",
-  "features": "Функцыі"
+  "features": "Функцыі",
+  "class-of-service-expedite": "Тэрміновы",
+  "class-of-service-fixed-date": "Фіксаваная дата",
+  "class-of-service-intangible": "Нематэрыяльны",
+  "class-of-service-standard": "Стандартны",
+  "moscow-could": "Магчыма",
+  "moscow-must": "Абавязкова",
+  "moscow-should": "Пажадана",
+  "moscow-wont": "Не будзе"
 }

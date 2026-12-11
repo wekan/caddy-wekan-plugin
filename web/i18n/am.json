@@ -2226,5 +2226,13 @@
   "retro-start": "ማድረግ ጀምር",
   "retro-stop": "ማድረግ አቁም",
   "retro-continue": "ማድረግ ቀጥል",
-  "features": "ባህሪያት"
+  "features": "ባህሪያት",
+  "class-of-service-expedite": "አስቸኳይ",
+  "class-of-service-fixed-date": "የተወሰነ ቀን",
+  "class-of-service-intangible": "የማይዳሰስ",
+  "class-of-service-standard": "መደበኛ",
+  "moscow-could": "ሊኖር ይችላል",
+  "moscow-must": "የግድ ያስፈልጋል",
+  "moscow-should": "ሊኖር ይገባል",
+  "moscow-wont": "አይኖርም"
 }

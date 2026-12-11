@@ -2226,5 +2226,13 @@
   "retro-start": "Empecipiar a fer",
   "retro-stop": "Deixar de fer",
   "retro-continue": "Continar fendo",
-  "features": "Funciones"
+  "features": "Funciones",
+  "class-of-service-expedite": "Urchent",
+  "class-of-service-fixed-date": "Calendata fixa",
+  "class-of-service-intangible": "Intanchible",
+  "class-of-service-standard": "Estandar",
+  "moscow-could": "Podría tener",
+  "moscow-must": "Ha de tener",
+  "moscow-should": "Habría de tener",
+  "moscow-wont": "No tendrá"
 }

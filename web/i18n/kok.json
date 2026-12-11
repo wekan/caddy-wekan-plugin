@@ -2226,5 +2226,13 @@
   "retro-start": "करपाक सुरवात करात",
   "retro-stop": "करप बंद करात",
   "retro-continue": "करीत रावात",
-  "features": "सुविधा"
+  "features": "सुविधा",
+  "class-of-service-expedite": "तातडीचें",
+  "class-of-service-fixed-date": "थारायिल्ली तारीख",
+  "class-of-service-intangible": "अमूर्त",
+  "class-of-service-standard": "प्रमाणीत",
+  "moscow-could": "आसूं येता",
+  "moscow-must": "आसूंकच जाय",
+  "moscow-should": "आसूंक जाय",
+  "moscow-wont": "आसचें ना"
 }

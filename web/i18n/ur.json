@@ -2226,5 +2226,13 @@
   "retro-start": "کرنا شروع کریں",
   "retro-stop": "کرنا بند کریں",
   "retro-continue": "کرتے رہیں",
-  "features": "خصوصیات"
+  "features": "خصوصیات",
+  "class-of-service-expedite": "فوری",
+  "class-of-service-fixed-date": "مقررہ تاریخ",
+  "class-of-service-intangible": "غیر مادی",
+  "class-of-service-standard": "معیاری",
+  "moscow-could": "ہو سکتا ہے",
+  "moscow-must": "لازمی ہونا چاہیے",
+  "moscow-should": "ہونا چاہیے",
+  "moscow-wont": "نہیں ہوگا"
 }

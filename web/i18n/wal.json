@@ -2226,5 +2226,13 @@
   "retro-start": "Oosuwaa doomma",
   "retro-stop": "Oosuwaa aggi",
   "retro-continue": "Oosuwaa minththa",
-  "features": "Oosota"
+  "features": "Oosota",
+  "class-of-service-expedite": "Eeson",
+  "class-of-service-fixed-date": "Wottida gallassaa",
+  "class-of-service-intangible": "Bessenna",
+  "class-of-service-standard": "Ubbatuwa",
+  "moscow-could": "Deˈana danddayees",
+  "moscow-must": "Deˈanaw koshshees",
+  "moscow-should": "Deˈiyoogaa koyettees",
+  "moscow-wont": "Deˈenna"
 }
