@@ -195,7 +195,7 @@ var (
 	linearPriorities = []string{"Urgent", "High", "Medium", "Low"}
 	linearRead       = map[string]bool{"ID": true, "Id": true, "Team": true, "Title": true, "Description": true, "Status": true,
 		"Estimate": true, "Priority": true, "Project ID": true, "Project": true, "Creator": true, "Assignee": true, "Labels": true,
-		"Cycle Number": true, "Cycle Name": true, "Created": true, "Started": true, "Completed": true, "Canceled": true,
+		"Cycle Number": true, "Cycle Name": true, "Created": true, "Started": true, "Triaged": true, "Completed": true, "Canceled": true,
 		"Archived": true, "Due Date": true, "Parent issue": true, "Cycle Start": true, "Cycle End": true,
 		"Project Milestone ID": true, "Project Milestone": true}
 	linearDay      = regexp.MustCompile(`^\d{4}-\d{2}-\d{2}$`)
@@ -319,6 +319,9 @@ func parseLinearCsv(text string) (jsObject, error) {
 		}
 		if cycle != "" {
 			custom.set("Cycle", cycle)
+		}
+		if triaged := date("Triaged"); triaged != "" {
+			custom.set("Triaged", triaged)
 		}
 		canceled := date("Canceled")
 		ended := date("Completed")
