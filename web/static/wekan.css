@@ -1712,3 +1712,5 @@ body.desktop-mode .minicard .badges { clear: both; }
 .minicard .minicard-flow-moscow.flow-moscow-wont {
   color: #7f8c8d;
 }
+
+.swimlane-header-name { white-space: pre-wrap; }

@@ -638,7 +638,12 @@ func (s *Server) swimlaneTitlePage(w http.ResponseWriter, r *http.Request, u *Us
 		http.Error(w, "Forbidden", http.StatusForbidden)
 		return
 	}
-	id, title := r.PostFormValue("lane"), strings.TrimSpace(r.PostFormValue("title"))
+	id := r.PostFormValue("lane")
+	titles := creationTitles(r.PostFormValue("title"), false)
+	title := ""
+	if len(titles) != 0 {
+		title = titles[0]
+	}
 	if !validID(id) {
 		http.NotFound(w, r)
 		return
