@@ -151,7 +151,7 @@ func customFieldSettingsObject(r *http.Request, value any) (map[string]any, bool
 		return nil, false
 	}
 	text, ok := value.(string)
-	if !ok {
+	if !ok || len(r.PostForm["settings"]) != 1 {
 		return nil, false
 	}
 	var settings map[string]any

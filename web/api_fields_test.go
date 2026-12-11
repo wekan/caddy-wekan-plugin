@@ -211,6 +211,17 @@ func TestRESTCustomFieldEditAndDropdownItems(t *testing.T) {
 		settings["stringtemplateSeparator"] != " / " {
 		t.Fatalf("form settings were not stored: %v", settings)
 	}
+	repeated := url.Values{"name": {"Repeated settings"}, "type": {"currency"},
+		"settings": {formSettings, `{"currencyCode":"USD"}`}}
+	if code := postForm("POST", base, repeated); code != 400 {
+		t.Fatalf("repeated settings on creation: %d", code)
+	}
+	if code := postForm("PUT", field, repeated); code != 400 {
+		t.Fatalf("repeated settings on update: %d", code)
+	}
+	if settings := docMap(get()["settings"].(bson.D)); settings["currencyCode"] != "CHF" {
+		t.Fatalf("ambiguous request changed stored settings: %v", settings)
+	}
 	if code := postForm("PUT", field, url.Values{"settings": {"null"}}); code != 400 {
 		t.Fatalf("null form settings: %d", code)
 	}
