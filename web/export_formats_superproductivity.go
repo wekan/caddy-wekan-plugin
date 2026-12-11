@@ -271,6 +271,12 @@ func formatSuperProductivity(d extBoard, now int64) string {
 				notes = append(notes, s)
 			}
 		}
+		for _, field := range i.CustomFields {
+			if field.Key == "Priority" || field.Key == "Time estimate (hours)" {
+				continue
+			}
+			notes = append(notes, field.Key+": "+cdString(field.Value))
+		}
 		created, ok := focalboardMillis(i.CreatedAt)
 		if !ok || created == 0 {
 			created = now
