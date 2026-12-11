@@ -338,9 +338,7 @@ func parseLinearCsv(text string) (jsObject, error) {
 			custom.set("Canceled", true)
 		}
 		archived := get(cells, "Archived")
-		if archived != "" {
-			date("Archived")
-		}
+		archivedAt := date("Archived")
 		t := jsObject{}
 		t.set("title", title)
 		t.set("description", get(cells, "Description"))
@@ -362,6 +360,9 @@ func parseLinearCsv(text string) (jsObject, error) {
 		}
 		if archived != "" {
 			t.set("archived", true)
+		}
+		if archivedAt != "" {
+			t.set("date_archived", archivedAt)
 		}
 		if len(custom) > 0 {
 			t.set("custom_fields", custom)

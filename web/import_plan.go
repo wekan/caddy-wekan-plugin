@@ -355,7 +355,7 @@ func planImportedTask(task any, members map[string]string, allowed []string, boa
 		card.set("assignedBy", jsStr(v))
 	}
 	hasDue := false
-	for _, f := range [][2]string{{"dueAt", "date_due"}, {"startAt", "date_started"}, {"endAt", "date_end"}, {"createdAt", "date_creation"}, {"modifiedAt", "date_modified"}} {
+	for _, f := range [][2]string{{"dueAt", "date_due"}, {"startAt", "date_started"}, {"endAt", "date_end"}, {"createdAt", "date_creation"}, {"modifiedAt", "date_modified"}, {"archivedAt", "date_archived"}} {
 		if t, ok := importedDate(jsGet(task, f[1])); ok {
 			card.set(f[0], jsDate(t))
 			hasDue = hasDue || f[0] == "dueAt"

@@ -376,7 +376,7 @@ func (g *generalImport) cards(b *Board, tasks []any, columns []string, doc any) 
 		if card["swimlaneId"] == "" && len(g.laneIDs) > 0 {
 			card["swimlaneId"] = g.laneIDs[0]
 		}
-		if card["archived"] == true {
+		if card["archived"] == true && card["archivedAt"] == nil {
 			card["archivedAt"] = g.now
 		}
 		tags, _ := jsGet(task, "tags").([]any)
