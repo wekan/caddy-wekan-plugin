@@ -3159,6 +3159,7 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     var form = document.querySelector('.js-pop-over form.edit-date');
     if (!form) return;
     var pop = form.closest('.js-pop-over');
+    pop.dateOwner = el.closest('.js-card-details');
     if (el.getAttribute('data-title')) {
       pop.setAttribute('aria-label', el.getAttribute('data-title'));
       var ht = pop.querySelector('.header-title');
@@ -3195,6 +3196,30 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
       pop.style.top = Math.max(gap, Math.min(rect.top, innerHeight - height - gap)) + 'px';
     }
   }
+  var openingDueCard = null;
+  up.on('up:link:follow', function (event) {
+    var card = event.target.closest('.board-wrapper[data-keyboard-shortcuts="true"] .js-minicard[data-card]');
+    openingDueCard = card ? { id: card.dataset.card, expires: Date.now() + 15000, edit: false } : null;
+  });
+  function clickDueDate(panel) {
+    var due = panel.querySelector('.js-due-date[data-url], .due-date.js-edit-date[data-url], .due-date .js-edit-date[data-url]');
+    if (due && due.getClientRects().length) due.click();
+  }
+  up.compiler('.board-wrapper > .js-card-details', function (panel) {
+    var pending = openingDueCard;
+    if (pending && pending.id === panel.dataset.card) {
+      openingDueCard = null;
+      if (pending.edit && pending.expires >= Date.now()) {
+        setTimeout(function () {
+          if (panel.isConnected && !document.querySelector('.js-pop-over')) clickDueDate(panel);
+        }, 0);
+      }
+    }
+    return function () {
+      var pop = document.querySelector('.js-pop-over');
+      if (pop && pop.dateOwner === panel) closePopOvers();
+    };
+  });
   document.addEventListener('keydown', function (event) {
     if (event.defaultPrevented || event.isComposing || event.repeat ||
         event.altKey || event.ctrlKey || event.metaKey || event.key.toLowerCase() !== 'd') return;
@@ -3204,12 +3229,15 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     if (document.querySelector('.js-pop-over')) return;
     var board = document.querySelector('.board-wrapper[data-keyboard-shortcuts="true"]');
     if (!board) return;
+    if (openingDueCard && openingDueCard.expires >= Date.now()) {
+      event.preventDefault();
+      openingDueCard.edit = true;
+      return;
+    }
     var panel = board.querySelector(':scope > .js-card-details');
     if (panel) {
-      var due = panel.querySelector('.js-due-date[data-url], .due-date.js-edit-date[data-url], .due-date .js-edit-date[data-url]');
-      if (!due || !due.getClientRects().length) return;
       event.preventDefault();
-      due.click();
+      clickDueDate(panel);
       return;
     }
     var card = board.querySelector('.board-canvas .js-minicard:hover');
