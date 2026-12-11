@@ -5,6 +5,7 @@ import (
 	"bytes"
 	"context"
 	"image"
+	"image/color"
 	"io"
 	"net/http"
 	"os"
@@ -183,7 +184,8 @@ func TestExcelExportThumbnailAttachments(t *testing.T) {
 	if err := os.MkdirAll(w.s.attachmentsDir(), 0o755); err != nil {
 		t.Fatal(err)
 	}
-	cursor := bitmapIcon(32, nil, []byte{0, 0, 255, 128, 255, 0, 0, 0}, nil)
+	cursor := bitmapIcon(32, nil, []byte{0, 0, 255, 128, 255, 0, 0, 255}, nil)
+	wrongCursor := bytes.Clone(cursor)
 	cursor[2] = 2
 	for i, fixture := range []struct {
 		name, mediaType, scope string
@@ -199,6 +201,8 @@ func TestExcelExportThumbnailAttachments(t *testing.T) {
 		{"sample.QOI", "application/octet-stream", board.ID, qoiFixture(1, 0xff, 100, 200, 40, 128)},
 		{"sample.PPM", "application/octet-stream", board.ID, []byte("P6\n2 1\n255\n\xff\x00\x00\x00\x00\xff")},
 		{"sample.CUR", "application/octet-stream", board.ID, cursor},
+		{"truncated.cur", "application/octet-stream", board.ID, cursor[:len(cursor)-1]},
+		{"mislabeled.cur", "application/octet-stream", board.ID, wrongCursor},
 		{"broken.ras", "image/x-sun-raster", board.ID, sunRasterFixture(1, 1, 8, 2, nil, []byte{128, 2, 1})},
 		{"broken.pam", "application/octet-stream", board.ID, []byte("P7\nWIDTH 2\n")},
 		{"foreign.pam", "image/x-portable-arbitrarymap", "foreign", []byte(pamSample)},
@@ -239,15 +243,28 @@ func TestExcelExportThumbnailAttachments(t *testing.T) {
 			t.Fatal(err)
 		}
 		formats := map[string]int{}
+		cursorPreviews := 0
 		for _, file := range workbook.File {
 			if !strings.HasPrefix(file.Name, "xl/media/") {
 				continue
 			}
-			cfg, format, err := image.DecodeConfig(bytes.NewReader(mustUnzip(t, data, file.Name)))
-			if err != nil || (cfg.Width != 1 && cfg.Width != 2) || cfg.Height != 1 {
-				t.Fatalf("preview %s: %v %v", file.Name, cfg, err)
+			preview, format, err := image.Decode(bytes.NewReader(mustUnzip(t, data, file.Name)))
+			if err != nil {
+				t.Fatalf("preview %s: %v", file.Name, err)
+			}
+			size := preview.Bounds().Size()
+			if (size.X != 1 && size.X != 2) || size.Y != 1 {
+				t.Fatalf("preview %s: unexpected size %v", file.Name, size)
+			}
+			if format == "png" && size.X == 2 &&
+				color.NRGBAModel.Convert(preview.At(0, 0)) == (color.NRGBA{R: 255, A: 128}) &&
+				color.NRGBAModel.Convert(preview.At(1, 0)) == (color.NRGBA{B: 255, A: 255}) {
+				cursorPreviews++
 			}
 			formats[format]++
+		}
+		if cursorPreviews != 1 {
+			t.Fatalf("%s: want one exact cursor preview, got %d", path, cursorPreviews)
 		}
 		if len(formats) != 2 || formats["png"] != 5 || formats["jpeg"] != 5 {
 			t.Fatalf("%s: want 5 PNG and 5 JPEG previews, got %v", path, formats)
