@@ -599,8 +599,24 @@ func (s *Server) apiEditCard(w http.ResponseWriter, r *http.Request, u *User) {
 	if b == nil {
 		return
 	}
-	c := s.cardOf(w, r, b)
-	if c == nil {
+	ctx := r.Context()
+	cardID, listID := r.PathValue("card"), r.PathValue("list")
+	notFound := func() {
+		writeJSON(w, http.StatusNotFound, map[string]string{"error": "Card not found"})
+	}
+	if !validID(cardID) || !validID(listID) {
+		notFound()
+		return
+	}
+	scope := bson.M{"_id": eq(cardID), "boardId": b.ID, "listId": eq(listID),
+		"archived": bson.M{"$ne": true}, "deletedAt": nil}
+	c := new(Card)
+	if err := s.db.Collection("cards").FindOne(ctx, scope).Decode(c); err != nil {
+		if errors.Is(err, mongo.ErrNoDocuments) {
+			notFound()
+		} else {
+			apiError(w, http.StatusInternalServerError, err.Error())
+		}
 		return
 	}
 	// A list that refuses the caller's role refuses the API too.
@@ -613,6 +629,13 @@ func (s *Server) apiEditCard(w http.ResponseWriter, r *http.Request, u *User) {
 		apiError(w, http.StatusBadRequest, err.Error())
 		return
 	}
+	if value, present := req["title"]; present {
+		title, ok := value.(string)
+		if !ok || strings.ContainsRune(title, 0) || len(strings.TrimSpace(title)) > 1000 {
+			writeJSON(w, http.StatusBadRequest, map[string]string{"error": "Invalid title"})
+			return
+		}
+	}
 	set, unset, err := cardFields(req)
 	if err == nil {
 		err = s.setParent(r, u, req, set)
@@ -620,6 +643,18 @@ func (s *Server) apiEditCard(w http.ResponseWriter, r *http.Request, u *User) {
 	if err != nil {
 		apiError(w, parentStatus(err), err.Error())
 		return
+	}
+	if value, present := req["sort"]; present {
+		number, ok := value.(float64)
+		if text, isString := value.(string); isString {
+			number, err = strconv.ParseFloat(strings.TrimSpace(text), 64)
+			ok = err == nil
+		}
+		if !ok || math.IsNaN(number) || math.IsInf(number, 0) {
+			writeJSON(w, http.StatusBadRequest, map[string]string{"error": "Invalid sort"})
+			return
+		}
+		set["sort"] = number
 	}
 	if input, exists := req["color"]; exists {
 		color, ok := input.(string)
@@ -759,7 +794,7 @@ func (s *Server) apiEditCard(w http.ResponseWriter, r *http.Request, u *User) {
 		apiError(w, http.StatusBadRequest, "Invalid move reason")
 		return
 	}
-	listID, hasList := req["listId"].(string)
+	destinationList, hasList := req["listId"].(string)
 	swimlaneID, hasSwimlane := req["swimlaneId"].(string)
 	if moveTo != nil {
 		hasList, hasSwimlane = false, false
@@ -767,10 +802,13 @@ func (s *Server) apiEditCard(w http.ResponseWriter, r *http.Request, u *User) {
 	if hasList || hasSwimlane {
 		m := Move{CardID: c.ID, ListID: c.ListID, SwimlaneID: c.SwimlaneID, Sort: c.Sort, reason: &reason}
 		if hasList {
-			m.ListID = listID
+			m.ListID = destinationList
 		}
 		if hasSwimlane {
 			m.SwimlaneID = swimlaneID
+		}
+		if sort, ok := set["sort"].(float64); ok {
+			m.Sort = sort
 		}
 		if err := s.MoveCards(r.Context(), b, u, []Move{m}); err != nil {
 			code := http.StatusBadRequest
@@ -780,6 +818,7 @@ func (s *Server) apiEditCard(w http.ResponseWriter, r *http.Request, u *User) {
 			apiError(w, code, err.Error())
 			return
 		}
+		scope["listId"] = eq(m.ListID)
 	}
 	var beforeDates bson.M
 	for _, kind := range cardDateKinds {
@@ -792,8 +831,13 @@ func (s *Server) apiEditCard(w http.ResponseWriter, r *http.Request, u *User) {
 	if len(unset) > 0 {
 		update["$unset"] = unset
 	}
-	if _, err := s.cardsUpdateOne(r.Context(), u.ID, bson.M{"_id": c.ID}, update); err != nil {
+	result, err := s.cardsUpdateOne(ctx, u.ID, scope, update)
+	if err != nil {
 		apiError(w, http.StatusInternalServerError, err.Error())
+		return
+	}
+	if result.MatchedCount == 0 {
+		notFound()
 		return
 	}
 	if beforeDates != nil {
