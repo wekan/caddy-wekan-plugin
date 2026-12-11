@@ -455,7 +455,7 @@ body.desktop-mode .card-details.card-details-collapsed { inset-block-end: auto; 
 }
 .pop-over .export-board-pane .pop-over-list.export-scope-select a { display: flex; align-items: flex-start; gap: 6px; }
 .export-scope-select .materialCheckBox, .import-members-mode .materialCheckBox, .js-import-split-toggle .materialCheckBox { position: relative; width: 13px; height: 13px; z-index: 0; border: 2px solid #5a5a5a; border-radius: 1px; transition: 0.2s; margin: 3px 0 0 0; cursor: pointer; flex: none; }
-.export-scope-select .materialCheckBox.is-checked, .import-members-mode .materialCheckBox.is-checked, .js-import-split-toggle .materialCheckBox.is-checked { top: -4px; left: -3px; width: 7px; height: 15px; margin-right: 6px; border-top: 2px solid transparent; border-left: 2px solid transparent; border-bottom: 2px solid #3cb500; border-right: 2px solid #3cb500; transform: rotate(40deg); backface-visibility: hidden; transform-origin: 100% 100%; }
+.export-scope-select .materialCheckBox.is-checked, .import-members-mode .materialCheckBox.is-checked, .js-import-split-toggle .materialCheckBox.is-checked { top: -4px; inset-inline-start: -3px; width: 7px; height: 15px; margin-inline-end: 6px; border-top: 2px solid transparent; border-left: 2px solid transparent; border-bottom: 2px solid #3cb500; border-right: 2px solid #3cb500; transform: rotate(40deg); backface-visibility: hidden; transform-origin: 100% 100%; }
 .js-import-members-mode, .js-import-split-toggle { display: flex; align-items: flex-start; gap: 6px; }
 
 /* WeKan's checklists (checklists.css): the progress bar and the items. */
