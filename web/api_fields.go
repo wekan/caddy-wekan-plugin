@@ -30,7 +30,7 @@ func (s *Server) fieldOf(w http.ResponseWriter, r *http.Request, b *Board) bson.
 	id := r.PathValue("field")
 	var f bson.M
 	if !validID(id) || s.db.Collection("customFields").FindOne(r.Context(), bson.M{"_id": eq(id), "boardIds": b.ID}).Decode(&f) != nil {
-		apiError(w, http.StatusNotFound, "Custom field not found")
+		writeJSON(w, http.StatusNotFound, map[string]string{"error": "Custom field not found"})
 		return nil
 	}
 	return f
@@ -189,7 +189,7 @@ func (s *Server) apiEditCustomField(w http.ResponseWriter, r *http.Request, u *U
 	if v, ok := req["type"]; ok {
 		typ, _ := v.(string)
 		if !customFieldTypes[typ] {
-			apiError(w, http.StatusBadRequest, "one of WeKan's custom field types")
+			apiError(w, http.StatusInternalServerError, "Could not update custom field")
 			return
 		}
 		set["type"] = typ
@@ -197,7 +197,7 @@ func (s *Server) apiEditCustomField(w http.ResponseWriter, r *http.Request, u *U
 	if v, ok := req["settings"]; ok {
 		settings, isMap := customFieldSettingsObject(r, v)
 		if !isMap {
-			apiError(w, http.StatusBadRequest, "settings is an object")
+			apiError(w, http.StatusInternalServerError, "Could not update custom field")
 			return
 		}
 		if !validCustomFieldImportSettings(settings) {
@@ -212,7 +212,7 @@ func (s *Server) apiEditCustomField(w http.ResponseWriter, r *http.Request, u *U
 		}
 	}
 	if len(set) > 0 {
-		if _, err := s.db.Collection("customFields").UpdateOne(r.Context(), bson.M{"_id": f["_id"]}, bson.M{"$set": set}); err != nil {
+		if _, err := s.db.Collection("customFields").UpdateOne(r.Context(), bson.M{"_id": f["_id"], "boardIds": b.ID}, bson.M{"$set": set}); err != nil {
 			apiError(w, http.StatusInternalServerError, err.Error())
 			return
 		}

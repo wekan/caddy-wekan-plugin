@@ -309,7 +309,7 @@ func (s *Server) customFieldOf(w http.ResponseWriter, r *http.Request, b *Board)
 	id := r.PathValue("id")
 	var doc bson.M
 	if !validID(id) || s.db.Collection("customFields").FindOne(r.Context(), bson.M{"_id": eq(id), "boardIds": b.ID}).Decode(&doc) != nil {
-		apiError(w, http.StatusNotFound, "no such custom field on this board")
+		writeJSON(w, http.StatusNotFound, map[string]string{"error": "Custom field not found"})
 		return nil
 	}
 	return doc
@@ -338,7 +338,7 @@ func (s *Server) apiDeleteCustomField(w http.ResponseWriter, r *http.Request, u 
 		return
 	}
 	if result.DeletedCount == 0 {
-		apiError(w, http.StatusNotFound, "no such custom field on this board")
+		writeJSON(w, http.StatusNotFound, map[string]string{"error": "Custom field not found"})
 		return
 	}
 	boards := bson.A{b.ID}
