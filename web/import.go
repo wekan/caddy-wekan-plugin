@@ -180,10 +180,12 @@ func (s *Server) importBoardWith(r *http.Request, u *User, export map[string]any
 	}
 	mapped := func(v any) bson.A {
 		out := bson.A{}
+		seen := map[string]bool{}
 		arr, _ := v.(bson.A)
 		for _, e := range arr {
 			if id, ok := e.(string); ok {
-				if n, ok := users[id]; ok {
+				if n, ok := users[id]; ok && !seen[n] {
+					seen[n] = true
 					out = append(out, n)
 				}
 			}
