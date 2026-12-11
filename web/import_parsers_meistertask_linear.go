@@ -310,6 +310,9 @@ func parseLinearCsv(text string) (jsObject, error) {
 		if p := get(cells, "Project"); p != "" {
 			custom.set("Project", p)
 		}
+		if id := get(cells, "Project ID"); id != "" {
+			custom.set("Project ID", id)
+		}
 		cycle := get(cells, "Cycle Name")
 		if cycle == "" && get(cells, "Cycle Number") != "" {
 			cycle = "Cycle " + get(cells, "Cycle Number")
