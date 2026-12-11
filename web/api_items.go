@@ -466,6 +466,9 @@ func (s *Server) apiSetCardField(w http.ResponseWriter, r *http.Request, u *User
 		apiError(w, http.StatusForbidden, "Custom-field write forbidden")
 		return
 	}
+	if !checkRESTRevision(w, r, raw) {
+		return
+	}
 	var req map[string]any
 	if err := decodeJSON(r, &req); err != nil {
 		apiError(w, http.StatusBadRequest, err.Error())
@@ -493,30 +496,22 @@ func (s *Server) apiSetCardField(w http.ResponseWriter, r *http.Request, u *User
 		apiError(w, http.StatusConflict, "Custom field is not attached to this card")
 		return
 	}
-	scope := bson.M{"_id": raw["_id"], "boardId": b.ID, "listId": eq(list), "archived": false, "deletedAt": nil}
-	filter := bson.M{}
-	for key, val := range scope {
-		filter[key] = val
+	set := bson.M{"customFields": fields}
+	update := bson.M{"$set": set}
+	var saved bson.M
+	ctx := r.Context()
+	err := s.db.Collection("cards").FindOneAndUpdate(ctx, restRevisionScope(raw, set), update,
+		options.FindOneAndUpdate().SetReturnDocument(options.After)).Decode(&saved)
+	if errors.Is(err, mongo.ErrNoDocuments) {
+		apiError(w, http.StatusPreconditionFailed, "Revision no longer matches")
+		return
 	}
-	filter["customFields"] = arr
-	result, err := s.cardsUpdateOne(r.Context(), u.ID, filter, bson.M{"$set": bson.M{"customFields": fields}})
 	if err != nil {
 		apiError(w, http.StatusInternalServerError, err.Error())
 		return
 	}
-	if result.MatchedCount == 0 {
-		if err := s.db.Collection("cards").FindOne(r.Context(), scope).Err(); err != nil {
-			if errors.Is(err, mongo.ErrNoDocuments) {
-				apiError(w, http.StatusNotFound, "Card not found")
-			} else {
-				apiError(w, http.StatusInternalServerError, err.Error())
-			}
-			return
-		}
-		apiError(w, http.StatusConflict, "Card custom fields changed")
-		return
-	}
-	if changed && result.ModifiedCount > 0 {
+	if changed {
+		s.recordEntityUpdate(ctx, u.ID, "card", raw, saved, update)
 		kind := "setCustomField"
 		if value == nil {
 			kind = "unsetCustomField"

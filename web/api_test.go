@@ -17,8 +17,12 @@ func call(t *testing.T, method, u, token, reqBody string, out any) int {
 	if token != "" {
 		req.Header.Set("Authorization", "Bearer "+token)
 	}
-	if method == http.MethodPut && (strings.HasSuffix(u, "/title") || strings.HasSuffix(u, "/boardViewSettings") || strings.Contains(u, "/lists/") || strings.Contains(u, "/swimlanes/")) {
+	fieldWrite := method == http.MethodPost && strings.Contains(u, "/cards/") && strings.Contains(u, "/customFields/")
+	if fieldWrite || method == http.MethodPut && (strings.HasSuffix(u, "/title") || strings.HasSuffix(u, "/boardViewSettings") || strings.Contains(u, "/lists/") || strings.Contains(u, "/swimlanes/")) {
 		readURL := strings.TrimSuffix(u, "/title")
+		if fieldWrite {
+			readURL, _, _ = strings.Cut(u, "/customFields/")
+		}
 		read, _ := http.NewRequest(http.MethodGet, readURL, nil)
 		read.Header.Set("Authorization", "Bearer "+token)
 		snapshot, err := testClient.Do(read)
