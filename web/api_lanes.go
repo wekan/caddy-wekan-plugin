@@ -2,6 +2,7 @@ package web
 
 import (
 	"context"
+	"encoding/json"
 	"errors"
 	"math"
 	"net/http"
@@ -436,14 +437,41 @@ type laneRequest struct {
 
 // laneSource decodes the body, and finds the source board and the destination.
 func (s *Server) laneSource(w http.ResponseWriter, r *http.Request, u *User) (*Board, *Board, *laneRequest) {
+	return s.parseLaneSource(w, r, u, false)
+}
+
+func (s *Server) parseLaneSource(w http.ResponseWriter, r *http.Request, u *User, listMove bool) (*Board, *Board, *laneRequest) {
 	b := s.apiBoardFor(w, r, u, true)
 	if b == nil {
 		return nil, nil, nil
 	}
-	var req laneRequest
-	if err := decodeJSON(r, &req); err != nil && r.ContentLength > 0 {
+	var body struct {
+		laneRequest
+		Position json.RawMessage `json:"position"`
+	}
+	if err := decodeJSON(r, &body); err != nil && r.ContentLength > 0 {
 		apiError(w, http.StatusBadRequest, err.Error())
 		return nil, nil, nil
+	}
+	req := body.laneRequest
+	if len(body.Position) != 0 && string(body.Position) != "null" {
+		var position float64
+		if err := json.Unmarshal(body.Position, &position); err != nil {
+			if !listMove || req.ToBoardID == "" || req.ToBoardID == b.ID {
+				apiError(w, http.StatusBadRequest, "Position must be a number")
+				return nil, nil, nil
+			}
+			position = math.Inf(1)
+			var value string
+			if json.Unmarshal(body.Position, &value) == nil {
+				if strings.TrimSpace(value) == "" {
+					position = 0
+				} else if number, err := strconv.ParseFloat(strings.TrimSpace(value), 64); err == nil && !math.IsNaN(number) && !math.IsInf(number, 0) {
+					position = number
+				}
+			}
+		}
+		req.Position = &position
 	}
 	to := b
 	if req.ToBoardID != "" && req.ToBoardID != b.ID {
@@ -544,12 +572,16 @@ func (s *Server) firstSwimlane(ctx context.Context, boardID string) string {
 // apiMoveList is WeKan's: on the same board a reposition (and a swimlane); to
 // another board into its list of the same title or a new one, every card with it.
 func (s *Server) apiMoveList(w http.ResponseWriter, r *http.Request, u *User) {
-	b, to, req := s.laneSource(w, r, u)
+	b, to, req := s.listMoveSource(w, r, u)
 	if b == nil {
 		return
 	}
 	l := s.listOf(w, r, b)
 	if l == nil {
+		return
+	}
+	if s.refuseInList(r.Context(), b, docString(l, "_id"), u, "write", "rest:list-move") {
+		apiError(w, http.StatusForbidden, "Forbidden")
 		return
 	}
 	if err := s.moveListTo(r.Context(), u, b, to, l, req); err != nil {
@@ -558,6 +590,11 @@ func (s *Server) apiMoveList(w http.ResponseWriter, r *http.Request, u *User) {
 	}
 	id, _ := l["_id"].(string)
 	writeJSON(w, http.StatusOK, map[string]string{"_id": id})
+}
+
+// Cross-board list moves accept numeric strings and append for other positions.
+func (s *Server) listMoveSource(w http.ResponseWriter, r *http.Request, u *User) (*Board, *Board, *laneRequest) {
+	return s.parseLaneSource(w, r, u, true)
 }
 
 // laneError is a list move's failure, with the HTTP status that answers it.
@@ -593,7 +630,7 @@ func (s *Server) moveListTo(ctx context.Context, u *User, b, to *Board, l bson.M
 	}
 	listID := ""
 	var existing List
-	if s.db.Collection("lists").FindOne(ctx, bson.M{"boardId": to.ID, "title": eq(title), "archived": false}).Decode(&existing) == nil {
+	if s.db.Collection("lists").FindOne(ctx, bson.M{"boardId": to.ID, "title": eq(title), "archived": false, "deletedAt": nil}).Decode(&existing) == nil {
 		listID = existing.ID
 	} else {
 		if strings.TrimSpace(title) == "" {
@@ -623,10 +660,57 @@ func (s *Server) moveListTo(ctx context.Context, u *User, b, to *Board, l bson.M
 	if listID != id { // the list itself moved: what is left of it on the old board goes
 		_, _ = s.db.Collection("lists").DeleteOne(ctx, bson.M{"_id": eq(id), "boardId": b.ID})
 	}
-	s.reposition(ctx, "lists", listID, to.ID, req.Position)
+	if req.Position != nil {
+		if err := s.positionMovedList(ctx, to.ID, listID, *req.Position); err != nil {
+			return &laneError{http.StatusInternalServerError, err.Error()}
+		}
+	}
 	s.hub.publish(b.ID, "board-changed")
 	s.hub.publish(to.ID, "board-changed")
 	return nil
+}
+
+func (s *Server) positionMovedList(ctx context.Context, boardID, id string, position float64) error {
+	lists := s.db.Collection("lists")
+	scope := bson.M{"boardId": boardID, "archived": false, "deletedAt": nil, "_id": bson.M{"$ne": id}}
+	cur, err := lists.Find(ctx, scope, options.Find().SetSort(bson.D{{Key: "sort", Value: 1}, {Key: "_id", Value: 1}}))
+	if err != nil {
+		return err
+	}
+	var siblings []struct {
+		ID   string   `bson:"_id"`
+		Sort *float64 `bson:"sort"`
+	}
+	if err := cur.All(ctx, &siblings); err != nil {
+		return err
+	}
+	index := int(math.Max(0, math.Min(float64(len(siblings)), math.Floor(position))))
+	sorts := make([]float64, 0, len(siblings))
+	valid := true
+	for _, sibling := range siblings {
+		if sibling.Sort == nil || math.IsNaN(*sibling.Sort) || math.IsInf(*sibling.Sort, 0) {
+			valid = false
+			break
+		}
+		sorts = append(sorts, *sibling.Sort)
+	}
+	sort := computeSortForIndex(sorts, index)
+	if !valid || math.IsInf(sort, 0) || (index > 0 && sort <= sorts[index-1]) || (index < len(sorts) && sort >= sorts[index]) {
+		sort = float64(index)
+		for i, sibling := range siblings {
+			rank := i
+			if i >= index {
+				rank++
+			}
+			if _, err := lists.UpdateOne(ctx, bson.M{"_id": sibling.ID, "boardId": boardID, "archived": false,
+				"deletedAt": nil, "sort": sibling.Sort}, bson.M{"$set": bson.M{"sort": rank}}); err != nil {
+				return err
+			}
+		}
+	}
+	_, err = lists.UpdateOne(ctx, bson.M{"_id": id, "boardId": boardID, "archived": false, "deletedAt": nil},
+		bson.M{"$set": bson.M{"sort": sort}})
+	return err
 }
 
 func (s *Server) swimlaneTitlePage(w http.ResponseWriter, r *http.Request, u *User) {
