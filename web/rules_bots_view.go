@@ -166,12 +166,6 @@ func (s *Server) botsViewData(ctx context.Context, b *Board, selected, lang stri
 		if _, ok := newest[docString(r, "cardId")]; !ok {
 			newest[docString(r, "cardId")] = r
 		}
-		switch docString(r, "status") {
-		case "running":
-			running++
-		case "awaiting_input":
-			waiting++
-		}
 	}
 	// Columns: the board's lists and their cards.
 	var lists []struct {
@@ -227,10 +221,21 @@ func (s *Server) botsViewData(ctx context.Context, b *Board, selected, lang stri
 	}
 	var acts []stamped
 	for i, r := range runs {
+		cardID := docString(r, "cardId")
+		title, visible := titleOf[cardID]
+		if !visible {
+			continue
+		}
 		status := docString(r, "status")
 		events, _ := plain(r["events"]).([]any)
 		if slices.Contains(botActive, status) {
-			lv := botLiveView{CardID: docString(r, "cardId"), CardTitle: titleOf[docString(r, "cardId")], Status: status, StatusKey: "bots-status-" + status}
+			switch status {
+			case "running":
+				running++
+			case "awaiting_input":
+				waiting++
+			}
+			lv := botLiveView{CardID: cardID, CardTitle: title, Status: status, StatusKey: "bots-status-" + status}
 			if len(events) > 0 {
 				m, _ := events[len(events)-1].(map[string]any)
 				lv.Ticker = eventText(bson.M(m))
@@ -256,7 +261,7 @@ func (s *Server) botsViewData(ctx context.Context, b *Board, selected, lang stri
 	data["BotSummary"] = strings.Replace(strings.Replace(tr(lang, "bots-summary"), "%s", fmt.Sprint(running), 1), "%s", fmt.Sprint(waiting), 1)
 	// The drawer of the selected card of this board.
 	var c Card
-	if !validID(selected) || s.db.Collection("cards").FindOne(ctx, bson.M{"_id": eq(selected), "boardId": b.ID}).Decode(&c) != nil {
+	if _, visible := titleOf[selected]; !visible || s.db.Collection("cards").FindOne(ctx, bson.M{"_id": eq(selected), "boardId": b.ID}).Decode(&c) != nil {
 		return
 	}
 	d := botDrawerView{ID: c.ID, Title: c.Title, Run: botRunOf(newest[c.ID])}
