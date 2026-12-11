@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "Erääntyy tänään",
+  "filter-due-tomorrow": "Erääntyy huomenna",
+  "filter-due-this-week": "Erääntyy tällä viikolla",
+  "filter-due-next-week": "Erääntyy ensi viikolla",
   "filter-no-due-date": "Ei eräpäivää",
   "filter-overdue": "Myöhässä",
   "keyboard-shortcuts": "Pikanäppäimet",

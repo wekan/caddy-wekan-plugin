@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "Tlamiz axcan",
+  "filter-due-tomorrow": "Tlamiz moztla",
+  "filter-due-this-week": "Tlamiz inin chicomeilhuitl",
+  "filter-due-next-week": "Tlamiz niman chicomeilhuitl",
   "filter-no-due-date": "Amo tlamiliztonalli",
   "filter-overdue": "Oquipanoc tlamiliztonalli",
   "keyboard-shortcuts": "Tepostlahcuilolli ahci ohtin",

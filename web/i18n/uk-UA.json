@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "Термін сьогодні",
+  "filter-due-tomorrow": "Термін завтра",
+  "filter-due-this-week": "Термін цього тижня",
+  "filter-due-next-week": "Зробити наступного тижня",
   "filter-no-due-date": "Без терміну",
   "filter-overdue": "Прострочено",
   "keyboard-shortcuts": "Комбінації клавіш",

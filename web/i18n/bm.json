@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "A laban bi",
+  "filter-due-tomorrow": "A laban sini",
+  "filter-due-this-week": "A laban dɔgɔkun in na",
+  "filter-due-next-week": "A laban dɔgɔkun nata la",
   "filter-no-due-date": "Laban don tɛ",
   "filter-overdue": "A waati tɛmɛna",
   "keyboard-shortcuts": "Klavye surunyaw",

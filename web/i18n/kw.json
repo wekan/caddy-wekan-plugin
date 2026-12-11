@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "Termyn hedhyw",
+  "filter-due-tomorrow": "Termyn avorow",
+  "filter-due-this-week": "Termyn an seythen ma",
+  "filter-due-next-week": "Termyn seythen nessa",
   "filter-no-due-date": "Dedhyas termyn vyth",
   "filter-overdue": "Dre'n termyn",
   "keyboard-shortcuts": "Berrfordhow bysowek",

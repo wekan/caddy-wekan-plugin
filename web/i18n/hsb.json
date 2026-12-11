@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "Termin dospěća dźensa",
+  "filter-due-tomorrow": "Termin dospěća jutře",
+  "filter-due-this-week": "Termin dospěća tutón tydźeń",
+  "filter-due-next-week": "Termin dospěća přichodny tydźeń",
   "filter-no-due-date": "Žadyn termin dospěća",
   "filter-overdue": "Zapozdźene",
   "keyboard-shortcuts": "Tastowe skrótšenki",

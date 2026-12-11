@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "Бөгөн үтәлергә тейеш",
+  "filter-due-tomorrow": "Иртәгә үтәлергә тейеш",
+  "filter-due-this-week": "Ошо аҙнала үтәлергә тейеш",
+  "filter-due-next-week": "Киләһе аҙнала үтәлергә тейеш",
   "filter-no-due-date": "Үтәү датаһы юҡ",
   "filter-overdue": "Ваҡыты үткән",
   "keyboard-shortcuts": "Клавиатура ҡыҫҡартыуҙары",

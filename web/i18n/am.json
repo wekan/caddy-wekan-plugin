@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "ዛሬ የሚያበቃ",
+  "filter-due-tomorrow": "ነገ የሚያበቃ",
+  "filter-due-this-week": "በዚህ ሳምንት የሚያበቃ",
+  "filter-due-next-week": "በሚቀጥለው ሳምንት የሚያበቃ",
   "filter-no-due-date": "የማለቂያ ቀን የለም",
   "filter-overdue": "ጊዜው ያለፈ",
   "keyboard-shortcuts": "የቁልፍ ሰሌዳ አቋራጮች",

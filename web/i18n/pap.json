@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "Bense hoy",
+  "filter-due-tomorrow": "Bense mañana",
+  "filter-due-this-week": "Bense e semana",
+  "filter-due-next-week": "Bense e próxima semana",
   "filter-no-due-date": "Sin fecha final",
   "filter-overdue": "Atrasado",
   "keyboard-shortcuts": "Atahos di teclado",

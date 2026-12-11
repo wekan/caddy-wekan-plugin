@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "DaHjaj qaSnIS",
+  "filter-due-tomorrow": "wa'leS qaSnIS",
+  "filter-due-this-week": "Hoghvam qaSnIS",
+  "filter-due-next-week": "Hogh veb qaSnIS",
   "filter-no-due-date": "qaSmeH jaj Hutlh",
   "filter-overdue": "qaSmeH poH juSlu'pu'",
   "keyboard-shortcuts": "Qu' nom ta'meH nItlh 'echlet ra'mey",

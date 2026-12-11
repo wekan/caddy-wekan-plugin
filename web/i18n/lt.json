@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "Terminas šiandien",
+  "filter-due-tomorrow": "Terminas rytoj",
+  "filter-due-this-week": "Terminas šią savaitę",
+  "filter-due-next-week": "Terminas kitą savaitę",
   "filter-no-due-date": "Nėra termino",
   "filter-overdue": "Pavėluota",
   "keyboard-shortcuts": "Spartieji klavišai",

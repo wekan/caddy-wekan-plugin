@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "Λήγουν σήμερα",
+  "filter-due-tomorrow": "Λήγουν αύριο",
+  "filter-due-this-week": "Λήγουν αυτή την εβδομάδα",
+  "filter-due-next-week": "Λήγουν την επόμενη εβδομάδα",
   "filter-no-due-date": "Χωρίς προθεσμία",
   "filter-overdue": "Εκπρόθεσμα",
   "keyboard-shortcuts": "Συντομεύσεις πληκτρολογίου",

@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "Где рок истиче данас",
+  "filter-due-tomorrow": "С краен срок утре",
+  "filter-due-this-week": "С краен срок тази седмица",
+  "filter-due-next-week": "С краен срок следващата седмица",
   "filter-no-due-date": "Без краен срок",
   "filter-overdue": "Просрочени",
   "keyboard-shortcuts": "Преки пътища с клавиатурата",

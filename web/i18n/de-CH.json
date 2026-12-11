@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "heute fällig",
+  "filter-due-tomorrow": "morgen fällig",
+  "filter-due-this-week": "diese Woche fällig",
+  "filter-due-next-week": "nächste Woche fällig",
   "filter-no-due-date": "ohne Fälligkeitsdatum",
   "filter-overdue": "überfällig",
   "keyboard-shortcuts": "Tastaturkürzel",

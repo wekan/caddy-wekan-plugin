@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "Zwi tea u fhela ṋamusi",
+  "filter-due-tomorrow": "Zwi tea u fhela matshelo",
+  "filter-due-this-week": "Zwi tea u fhela vhege ino",
+  "filter-due-next-week": "Zwi tea u fhela vhege i ḓaho",
   "filter-no-due-date": "A hu na ḓuvha ḽa u fhedza",
   "filter-overdue": "Zwo fhira tshifhinga",
   "keyboard-shortcuts": "Nḓila pfufhi dza khibodo",

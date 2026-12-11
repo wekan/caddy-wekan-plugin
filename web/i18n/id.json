@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "Jatuh tempo hari ini",
+  "filter-due-tomorrow": "Jatuh tempo besok",
+  "filter-due-this-week": "Jatuh tempo minggu ini",
+  "filter-due-next-week": "Jatuh tempo minggu depan",
   "filter-no-due-date": "Tidak ada tanggal jatuh tempo",
   "filter-overdue": "Lewat",
   "keyboard-shortcuts": "Pintasan kibor",

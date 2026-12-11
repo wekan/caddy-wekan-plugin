@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "Ma jár le",
+  "filter-due-tomorrow": "Holnap jár le",
+  "filter-due-this-week": "Ezen a héten jár le",
+  "filter-due-next-week": "Jövő héten esedékes",
   "filter-no-due-date": "Nincs lejártati idő",
   "filter-overdue": "Lejárt",
   "keyboard-shortcuts": "Gyorsbillentyűk",

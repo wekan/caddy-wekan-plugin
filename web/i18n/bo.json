@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "དེ་རིང་དུས་ཚོད་ཚང་།",
+  "filter-due-tomorrow": "སང་ཉིན་དུས་ཚོད་ཚང་།",
+  "filter-due-this-week": "གཟའ་འཁོར་འདིར་དུས་ཚོད་ཚང་།",
+  "filter-due-next-week": "རྗེས་མའི་གཟའ་འཁོར་དུ་དུས་ཚོད་ཚང་།",
   "filter-no-due-date": "དུས་ཚོད་ཚང་ཚེས་མེད།",
   "filter-overdue": "དུས་ཚོད་ཡོལ།",
   "keyboard-shortcuts": "མཐེབ་གཞོང་མགྱོགས་ཐབས།",

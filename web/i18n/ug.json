@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "بۈگۈن",
+  "filter-due-tomorrow": "ئەتە",
+  "filter-due-this-week": "بۇ ھەپتە",
+  "filter-due-next-week": "كېلەر ھەپتە",
   "filter-no-due-date": "ۋاقتى توشمىغان",
   "filter-overdue": "ۋاقتى ئۆتۈپ كەتتى",
   "keyboard-shortcuts": "كۇنۇپكا تاختىسى تېزلەتمىسى",

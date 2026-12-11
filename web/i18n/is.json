@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "Skil í dag",
+  "filter-due-tomorrow": "Skil á morgun",
+  "filter-due-this-week": "Skil í þessari viku",
+  "filter-due-next-week": "Skil í næstu viku",
   "filter-no-due-date": "Enginn skiladagur",
   "filter-overdue": "Komið fram yfir skiladag",
   "keyboard-shortcuts": "Flýtilyklar",

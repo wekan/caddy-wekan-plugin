@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "Limita easti adzã",
+  "filter-due-tomorrow": "Limita easti mãni",
+  "filter-due-this-week": "Scadi aestã sãptãmãnã",
+  "filter-due-next-week": "Termen tu sãptãmãna tsi yini",
   "filter-no-due-date": "Fãrã datã di scadentsã",
   "filter-overdue": "Tricutã di limitã",
   "keyboard-shortcuts": "Scurtãturi di tastaturã",

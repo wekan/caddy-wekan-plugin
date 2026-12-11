@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "E lokela ho phethwa kajeno",
+  "filter-due-tomorrow": "E lokela ho phethwa hosane",
+  "filter-due-this-week": "E lokela ho phethwa bekeng ena",
+  "filter-due-next-week": "E lokela ho phethwa bekeng e tlang",
   "filter-no-due-date": "Ha ho letsatsi la ho qetela",
   "filter-overdue": "E fetilwe ke nako",
   "keyboard-shortcuts": "Dikgaoletso tsa keyboard",

@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "Ára paha ko árape",
+  "filter-due-tomorrow": "Ára paha ko'ẽrõ",
+  "filter-due-this-week": "Ára paha ko arapokõindýpe",
+  "filter-due-next-week": "Ára paha arapokõindy oúvape",
   "filter-no-due-date": "Ára paha'ỹre",
   "filter-overdue": "Hasáma ára",
   "keyboard-shortcuts": "Teclado mbopya'e",

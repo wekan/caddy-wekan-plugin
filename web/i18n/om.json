@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "Har'a xumurama",
+  "filter-due-tomorrow": "Boru xumurama",
+  "filter-due-this-week": "Torban kana xumurama",
+  "filter-due-next-week": "Torban dhufu xumurama",
   "filter-no-due-date": "Guyyaa xumuraa hin qabu",
   "filter-overdue": "Yeroon isaa darbe",
   "keyboard-shortcuts": "Karaa gabaabaa gabatee cuqaasaa",

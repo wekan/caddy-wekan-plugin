@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "Echeyance ouy",
+  "filter-due-tomorrow": "Echeyance dmwin",
+  "filter-due-this-week": "Echeyance cisse samwinne ci",
+  "filter-due-next-week": "Echeyance li samwinne ki vént",
   "filter-no-due-date": "Nole date d' echeyance",
   "filter-overdue": "E rtård",
   "keyboard-shortcuts": "Rascourtis di taprece",

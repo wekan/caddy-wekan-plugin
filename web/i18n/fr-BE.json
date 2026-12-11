@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "Arrive à échéance aujourd'hui",
+  "filter-due-tomorrow": "Arrive à échéance demain",
+  "filter-due-this-week": "Arrive à échéance cette semaine",
+  "filter-due-next-week": "Arrive à échéance semaine prochaine",
   "filter-no-due-date": "Pas de date d'échéance",
   "filter-overdue": "Échue",
   "keyboard-shortcuts": "Raccourcis clavier",

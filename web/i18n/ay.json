@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "tukuyañ today",
+  "filter-due-tomorrow": "tukuyañ tomorrow",
+  "filter-due-this-week": "tukuyañ aka week",
+  "filter-due-next-week": "tukuyañ jutiri week",
   "filter-no-due-date": "janiwa tukuyañ uru",
   "filter-overdue": "Pachapat pasata",
   "keyboard-shortcuts": "Teclado jisk'a thakhinaka",

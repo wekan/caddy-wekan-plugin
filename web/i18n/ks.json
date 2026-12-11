@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "از چھِ آخری تٲریخ",
+  "filter-due-tomorrow": "پگہٕ چھِ آخری تٲریخ",
+  "filter-due-this-week": "یَتھ ہفتس چھِ آخری تٲریخ",
+  "filter-due-next-week": "اگلس ہفتس چھِ آخری تٲریخ",
   "filter-no-due-date": "کانٛہہ آخری تٲریخ نہٕ",
   "filter-overdue": "وقت کھۄتہٕ پتہٕ",
   "keyboard-shortcuts": "کی بورڈ شارٹ کٹ",

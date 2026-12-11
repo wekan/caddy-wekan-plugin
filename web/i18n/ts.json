@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "fanele namuntlha",
+  "filter-due-tomorrow": "fanele mundzuku",
+  "filter-due-this-week": "fanele mhaka vhiki",
+  "filter-due-next-week": "fanele vhiki leri taka",
   "filter-no-due-date": "e-e fanele siku",
   "filter-overdue": "Hundzile nkarhi",
   "keyboard-shortcuts": "Tindlela to koma ta khibodi",

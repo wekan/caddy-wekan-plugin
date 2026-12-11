@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "Termín dnes",
+  "filter-due-tomorrow": "Termín zajtra",
+  "filter-due-this-week": "Termín tento týždeň",
+  "filter-due-next-week": "Termín budúci týždeň",
   "filter-no-due-date": "Bez termínu",
   "filter-overdue": "po termíne",
   "keyboard-shortcuts": "Klávesové skratky",

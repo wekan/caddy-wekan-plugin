@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "Deadline yana nga adlaw",
+  "filter-due-tomorrow": "Deadline buwas",
+  "filter-due-this-week": "Deadline hini nga semana",
+  "filter-due-next-week": "Deadline sunod nga semana",
   "filter-no-due-date": "Waray due date",
   "filter-overdue": "Lapas na ha deadline",
   "keyboard-shortcuts": "Mga keyboard shortcut",

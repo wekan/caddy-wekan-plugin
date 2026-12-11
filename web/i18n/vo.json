@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "Tüp adelo",
+  "filter-due-tomorrow": "Tüp morga",
+  "filter-due-this-week": "Tüp in vig at",
+  "filter-due-next-week": "Tüp in vig sököl",
   "filter-no-due-date": "Termadat nonik",
   "filter-overdue": "Tu lätik",
   "keyboard-shortcuts": "Klavabüds",

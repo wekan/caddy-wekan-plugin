@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "ఈరోజు గడువు",
+  "filter-due-tomorrow": "రేపు గడువు",
+  "filter-due-this-week": "ఈ వారం గడువు",
+  "filter-due-next-week": "వచ్చే వారం గడువు",
   "filter-no-due-date": "గడువు తేదీ లేదు",
   "filter-overdue": "గడువు దాటిపోయింది",
   "keyboard-shortcuts": "కీబోర్డ్ సత్వరమార్గాలు",

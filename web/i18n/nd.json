@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "Kuphela lamuhla",
+  "filter-due-tomorrow": "Kuphela kusasa",
+  "filter-due-this-week": "Kuphela kuleli viki",
+  "filter-due-next-week": "Kuphela ngeviki elizayo",
   "filter-no-due-date": "Akula suku lokuphela",
   "filter-overdue": "Sekudlule isikhathi",
   "keyboard-shortcuts": "Izinqamuleli zekhibhodi",

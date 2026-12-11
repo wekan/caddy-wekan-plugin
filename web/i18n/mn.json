@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "Өнөөдөр дуусна",
+  "filter-due-tomorrow": "Маргааш дуусна",
+  "filter-due-this-week": "Энэ долоо хоногт дуусна",
+  "filter-due-next-week": "Дараа долоо хоногт дуусна",
   "filter-no-due-date": "Дуусах хугацаагүй",
   "filter-overdue": "Хугацаа хэтэрсэн",
   "keyboard-shortcuts": "Гарын товчлолууд",

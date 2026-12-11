@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "Đến hạn hôm nay",
+  "filter-due-tomorrow": "Đến hạn vào ngày mai",
+  "filter-due-this-week": "Đến hạn trong tuần này",
+  "filter-due-next-week": "Đến hạn vào tuần tới",
   "filter-no-due-date": "Không có ngày đến hạn",
   "filter-overdue": "Quá hạn",
   "keyboard-shortcuts": "Các phím tắt",

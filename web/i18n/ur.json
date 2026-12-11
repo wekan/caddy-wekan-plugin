@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "آج مقررہ",
+  "filter-due-tomorrow": "کل مقررہ",
+  "filter-due-this-week": "اس ہفتے مقررہ",
+  "filter-due-next-week": "اگلے ہفتے مقررہ",
   "filter-no-due-date": "کوئی مقررہ تاریخ نہیں",
   "filter-overdue": "مقررہ تاریخ گزر چکی",
   "keyboard-shortcuts": "کی بورڈ شارٹ کٹس",

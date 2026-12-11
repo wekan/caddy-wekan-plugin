@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "مقتضی امروز",
+  "filter-due-tomorrow": "مقتضی فردا",
+  "filter-due-this-week": "مقتضی این هفته",
+  "filter-due-next-week": "مقتضی هفته بعد",
   "filter-no-due-date": "بدون تاریخ مقرر",
   "filter-overdue": "منقضی شده",
   "keyboard-shortcuts": "میانبر کلیدها",

@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "Foar hjoed",
+  "filter-due-tomorrow": "Moarn foarby",
+  "filter-due-this-week": "Foar dizze wike",
+  "filter-due-next-week": "Takom wike",
   "filter-no-due-date": "Gjin ferfaldatum",
   "filter-overdue": "Efterstallich",
   "keyboard-shortcuts": "Toetseboerd fluchtoetsen",

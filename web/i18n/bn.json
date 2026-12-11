@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "আজ নির্ধারিত",
+  "filter-due-tomorrow": "আগামীকাল নির্ধারিত",
+  "filter-due-this-week": "এই সপ্তাহে নির্ধারিত",
+  "filter-due-next-week": "পরের সপ্তাহে নির্ধারিত",
   "filter-no-due-date": "নির্ধারিত তারিখ নেই",
   "filter-overdue": "সময় পেরিয়ে গেছে",
   "keyboard-shortcuts": "কীবোর্ড শর্টকাট",

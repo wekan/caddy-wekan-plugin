@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "Ifuneka namhlanje",
+  "filter-due-tomorrow": "Ifuneka ngomso",
+  "filter-due-this-week": "Ngenxa yale veki",
+  "filter-due-next-week": "Kufuneka kwiveki ezayo",
   "filter-no-due-date": "Akukho mhla wokugqibela",
   "filter-overdue": "Lidlulelwe lixesha",
   "keyboard-shortcuts": "Iindlela ezimfutshane zekhibhodi",

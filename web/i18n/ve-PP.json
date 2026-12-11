@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "Märaig tämbei",
+  "filter-due-tomorrow": "Märaig homen",
+  "filter-due-this-week": "Märaig täl nedalil",
+  "filter-due-next-week": "Märaig tulijal nedalil",
   "filter-no-due-date": "Ei ole märaigan päivmärad",
   "filter-overdue": "Märaig om männu",
   "keyboard-shortcuts": "Klaviaturan käskud",

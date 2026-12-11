@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "Vencen hoxe",
+  "filter-due-tomorrow": "Vencen mañá",
+  "filter-due-this-week": "Vencen esta semana",
+  "filter-due-next-week": "Vencen a próxima semana",
   "filter-no-due-date": "Sen data límite",
   "filter-overdue": "Vencidas",
   "keyboard-shortcuts": "Atallos de teclado",

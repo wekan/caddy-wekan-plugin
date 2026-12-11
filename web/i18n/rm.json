@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "Scada oz",
+  "filter-due-tomorrow": "Scada damaun",
+  "filter-due-this-week": "Scada quest'emna",
+  "filter-due-next-week": "Scada la proxima emna",
   "filter-no-due-date": "Nagina data da scadenza",
   "filter-overdue": "Scadì",
   "keyboard-shortcuts": "Scursanidas da la tastatura",

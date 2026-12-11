@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "Dîroka dawî îro",
+  "filter-due-tomorrow": "Dîroka dawî sibê",
+  "filter-due-this-week": "Dîroka dawî vê hefteyê",
+  "filter-due-next-week": "Dîroka dawî hefteya pêş",
   "filter-no-due-date": "Dîroka dawî tune",
   "filter-overdue": "Dema wê derbasbûyî",
   "keyboard-shortcuts": "Kurteriyên klavyeyê",

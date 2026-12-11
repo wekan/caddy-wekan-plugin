@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "Le bheith críochnaithe inniu",
+  "filter-due-tomorrow": "Le bheith críochnaithe amárach",
+  "filter-due-this-week": "Le bheith críochnaithe an tseachtain seo",
+  "filter-due-next-week": "Le bheith críochnaithe an tseachtain seo chugainn",
   "filter-no-due-date": "Gan spriocdháta",
   "filter-overdue": "Thar téarma",
   "keyboard-shortcuts": "Aicearraí méarchláir",

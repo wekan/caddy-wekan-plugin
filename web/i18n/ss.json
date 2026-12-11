@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "Kuphela lamuhla",
+  "filter-due-tomorrow": "Kuphela kusasa",
+  "filter-due-this-week": "Kuphela kuleliviki",
+  "filter-due-next-week": "Kuphela ngeliviki lelitako",
   "filter-no-due-date": "Kute lusuku lwekuphela",
   "filter-overdue": "Sekwephutile",
   "keyboard-shortcuts": "Tindlela letifishane telibhodi lekubhala",

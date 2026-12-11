@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "Şu gün",
+  "filter-due-tomorrow": "Ertir",
+  "filter-due-this-week": "Şu hepde",
+  "filter-due-next-week": "Geljek hepde",
   "filter-no-due-date": "Bellenen senesi ýok",
   "filter-overdue": "Wagtyň geçmegi",
   "keyboard-shortcuts": "Klawiatura salgylanmalary",

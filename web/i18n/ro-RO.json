@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "Scadent azi",
+  "filter-due-tomorrow": "Scadent mâine",
+  "filter-due-this-week": "Scadent săptămâna aceasta",
+  "filter-due-next-week": "Cu termen săptămâna viitoare",
   "filter-no-due-date": "Fără termen",
   "filter-overdue": "Depășit",
   "keyboard-shortcuts": "Comenzi rapide de la tastatură",

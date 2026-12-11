@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "Degut avui",
+  "filter-due-tomorrow": "Demà",
+  "filter-due-this-week": "Per aquesta setmana",
+  "filter-due-next-week": "Venç la setmana vinent",
   "filter-no-due-date": "Sense data de venciment",
   "filter-overdue": "Endarrerit",
   "keyboard-shortcuts": "Dreceres de teclat",

@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "Freist í dag",
+  "filter-due-tomorrow": "Freist í morgin",
+  "filter-due-this-week": "Freist hesa vikuna",
+  "filter-due-next-week": "Freist næstu viku",
   "filter-no-due-date": "Eingin freist",
   "filter-overdue": "Freistin farin",
   "keyboard-shortcuts": "Knappaborðssnarvegir",

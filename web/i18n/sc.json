@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "Iscadit oe",
+  "filter-due-tomorrow": "Iscadit cras",
+  "filter-due-this-week": "Iscadit custa chida",
+  "filter-due-next-week": "Iscadit sa chida chi benit",
   "filter-no-due-date": "Sena data de iscadèntzia",
   "filter-overdue": "Iscadida",
   "keyboard-shortcuts": "Incurtzaduras de tecladu",

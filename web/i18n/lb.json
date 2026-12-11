@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "Haut fällig",
+  "filter-due-tomorrow": "Muer fälleg",
+  "filter-due-this-week": "Dës Woche fällig",
+  "filter-due-next-week": "Déi nächst Woch fälleg",
   "filter-no-due-date": "Kee Verfallsdatum",
   "filter-overdue": "Iwwerfälleg",
   "keyboard-shortcuts": "Tastaturofkierzungen",

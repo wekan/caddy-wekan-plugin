@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "Inopera nhasi",
+  "filter-due-tomorrow": "Inopera mangwana",
+  "filter-due-this-week": "Inopera vhiki ino",
+  "filter-due-next-week": "Inopera vhiki inotevera",
   "filter-no-due-date": "kwete zuva rekupedzisira",
   "filter-overdue": "Zvapfuura nguva yekupedza",
   "keyboard-shortcuts": "Makiyi ekudimbudzira",

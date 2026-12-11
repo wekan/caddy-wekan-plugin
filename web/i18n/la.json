@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "Debitum hodie",
+  "filter-due-tomorrow": "Debitum cras",
+  "filter-due-this-week": "Debitum hac hebdomade",
+  "filter-due-next-week": "Debitum hebdomade proxima",
   "filter-no-due-date": "Sine die debito",
   "filter-overdue": "Dies debitus praeteriit",
   "keyboard-shortcuts": "Compendia claviaturae",

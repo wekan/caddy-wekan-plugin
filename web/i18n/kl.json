@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "Ullumikkut killigititaq",
+  "filter-due-tomorrow": "Aqagu killigititaq",
+  "filter-due-this-week": "Sapaatip akunnerani matumani killigititaq",
+  "filter-due-next-week": "Sapaatip akunnerani tullermi killigititaq",
   "filter-no-due-date": "Killigititaqanngilaq",
   "filter-overdue": "Killigititaq qaangiuppoq",
   "keyboard-shortcuts": "Naqitassanik aqqutissat",

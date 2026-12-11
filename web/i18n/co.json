@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "Scade oghje",
+  "filter-due-tomorrow": "Scade dumane",
+  "filter-due-this-week": "Scade sta settimana",
+  "filter-due-next-week": "Scadenza a settimana prossima",
   "filter-no-due-date": "Senza data scadenza",
   "filter-overdue": "Scaduta",
   "keyboard-shortcuts": "Accurtatoghji di tastiera",

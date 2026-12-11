@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "Me vakaoti nikua",
+  "filter-due-tomorrow": "Me vakaoti ni mataka",
+  "filter-due-this-week": "Me vakaoti ena macawa oqo",
+  "filter-due-next-week": "Me vakaoti ena macawa tarava",
   "filter-no-due-date": "Sega na siga me vakaoti kina",
   "filter-overdue": "Sa sivi na gauna",
   "keyboard-shortcuts": "Sala lekaleka ni papa ni taipa",

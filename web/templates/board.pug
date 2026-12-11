@@ -284,11 +284,35 @@
               input.js-due-preset.js-toggle-overdue-filter(type="radio", name="filter-due", value="past")
             span {{t $.L "filter-overdue"}}
           label.filter-native-choice
+            if eq .DuePreset "today"
+              input.js-due-preset.js-toggle-due-today-filter(type="radio", name="filter-due", value="today", checked)
+            else
+              input.js-due-preset.js-toggle-due-today-filter(type="radio", name="filter-due", value="today")
+            span {{t $.L "filter-due-today"}}
+          label.filter-native-choice
+            if eq .DuePreset "tomorrow"
+              input.js-due-preset.js-toggle-due-tomorrow-filter(type="radio", name="filter-due", value="tomorrow", checked)
+            else
+              input.js-due-preset.js-toggle-due-tomorrow-filter(type="radio", name="filter-due", value="tomorrow")
+            span {{t $.L "filter-due-tomorrow"}}
+          label.filter-native-choice
             if eq .DuePreset "previousweek"
               input.js-due-preset.js-toggle-due-previous-week-filter(type="radio", name="filter-due", value="previousweek", checked)
             else
               input.js-due-preset.js-toggle-due-previous-week-filter(type="radio", name="filter-due", value="previousweek")
             span {{t $.L "filter-due-previous-week"}}
+          label.filter-native-choice
+            if eq .DuePreset "thisweek"
+              input.js-due-preset.js-toggle-due-this-week-filter(type="radio", name="filter-due", value="thisweek", checked)
+            else
+              input.js-due-preset.js-toggle-due-this-week-filter(type="radio", name="filter-due", value="thisweek")
+            span {{t $.L "filter-due-this-week"}}
+          label.filter-native-choice
+            if eq .DuePreset "nextweek"
+              input.js-due-preset.js-toggle-due-next-week-filter(type="radio", name="filter-due", value="nextweek", checked)
+            else
+              input.js-due-preset.js-toggle-due-next-week-filter(type="radio", name="filter-due", value="nextweek")
+            span {{t $.L "filter-due-next-week"}}
           label.filter-native-choice
             if eq .DuePreset "nextmonth"
               input.js-due-preset.js-toggle-due-next-month-filter(type="radio", name="filter-due", value="nextmonth", checked)

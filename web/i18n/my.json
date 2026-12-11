@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "ယနေ့ သတ်မှတ်ရက်",
+  "filter-due-tomorrow": "မနက်ဖြန် သတ်မှတ်ရက်",
+  "filter-due-this-week": "ဤအပတ် သတ်မှတ်ရက်",
+  "filter-due-next-week": "နောက်အပတ် သတ်မှတ်ရက်",
   "filter-no-due-date": "သတ်မှတ်ရက်မရှိ",
   "filter-overdue": "ရက်ကျော်",
   "keyboard-shortcuts": "ကီးဘုတ်ဖြတ်လမ်းများ",

@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "Me afat sot",
+  "filter-due-tomorrow": "Me afat nesër",
+  "filter-due-this-week": "Me afat këtë javë",
+  "filter-due-next-week": "Me afat javën tjetër",
   "filter-no-due-date": "Pa afat",
   "filter-overdue": "Me afat të kaluar",
   "keyboard-shortcuts": "Shkurtoret e tastierës",

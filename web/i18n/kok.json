@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "आयज निमाणें",
+  "filter-due-tomorrow": "फाल्यां निमाणें",
+  "filter-due-this-week": "ह्या सप्तकांत निमाणें",
+  "filter-due-next-week": "फुडल्या सप्तकांत निमाणें",
   "filter-no-due-date": "निमाणी तारीख ना",
   "filter-overdue": "वेळ सरली",
   "keyboard-shortcuts": "कळफलक लघुमार्ग",

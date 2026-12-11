@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "Мөөнөтү бүгүн",
+  "filter-due-tomorrow": "Мөөнөтү эртең",
+  "filter-due-this-week": "Мөөнөтү ушул аптада",
+  "filter-due-next-week": "Мөөнөтү кийинки аптада",
   "filter-no-due-date": "Бүтүрүү күнү жок",
   "filter-overdue": "Мөөнөтү өткөн",
   "keyboard-shortcuts": "Баскычтоп жарлыктары",

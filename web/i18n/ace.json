@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "Bataih watèë uroe nyoe",
+  "filter-due-tomorrow": "Tempo singoh",
+  "filter-due-this-week": "Tempo minggu nyoe",
+  "filter-due-next-week": "Tempo minggu keu",
   "filter-no-due-date": "hana tanggai tempo",
   "filter-overdue": "Ka leupah tempo",
   "keyboard-shortcuts": "Pinteuh keyboard",

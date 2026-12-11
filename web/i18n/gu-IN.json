@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "આજે બાકી છે",
+  "filter-due-tomorrow": "આવતીકાલે બાકી છે",
+  "filter-due-this-week": "આ અઠવાડિયે નિયત છે",
+  "filter-due-next-week": "આવતા અઠવાડિયે બાકી છે",
   "filter-no-due-date": "કોઈ નિયત તારીખ નથી",
   "filter-overdue": "મુદતવીતી",
   "keyboard-shortcuts": "કીબોર્ડ શોર્ટકટ્સ",

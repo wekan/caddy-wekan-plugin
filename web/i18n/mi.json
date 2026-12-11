@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "Ka tika ā tēnei rā",
+  "filter-due-tomorrow": "Ka tika āpōpō",
+  "filter-due-this-week": "Ka tika ā tēnei wiki",
+  "filter-due-next-week": "Ka tika ā tērā wiki",
   "filter-no-due-date": "Kāore he rā tika",
   "filter-overdue": "Kua hipa te wā",
   "keyboard-shortcuts": "Ngā pokatata papapātuhi",

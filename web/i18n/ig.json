@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "Ekwesịrị taa",
+  "filter-due-tomorrow": "Ekwesịrị echi",
+  "filter-due-this-week": "N'ihi izu a",
+  "filter-due-next-week": "N'izu na-abịa",
   "filter-no-due-date": "Enweghị ụbọchị nkwụsị",
   "filter-overdue": "Agafeela",
   "keyboard-shortcuts": "Ụzọ mkpirisi ahụigodo",

@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "ครบกำหนดวันนี้",
+  "filter-due-tomorrow": "ครบกำหนดพรุ่งนี้",
+  "filter-due-this-week": "ครบกำหนดสัปดาห์นี้",
+  "filter-due-next-week": "ครบกำหนดสัปดาห์หน้า",
   "filter-no-due-date": "ไม่มีวันครบกำหนด",
   "filter-overdue": "เกินกำหนด",
   "keyboard-shortcuts": "แป้นพิมพ์ลัด",

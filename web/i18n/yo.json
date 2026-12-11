@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "Idi loni",
+  "filter-due-tomorrow": "Idi ni ọla",
+  "filter-due-this-week": "Nitori ose yi",
+  "filter-due-next-week": "Nitori ọsẹ to nbo",
   "filter-no-due-date": "Ko si ọjọ ipari",
   "filter-overdue": "Ti pẹ",
   "keyboard-shortcuts": "Awọn ọna abuja keyboard",

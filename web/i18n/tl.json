@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "Takda ngayon",
+  "filter-due-tomorrow": "Takda bukas",
+  "filter-due-this-week": "Takda ito linggo",
+  "filter-due-next-week": "Takda susunod linggo",
   "filter-no-due-date": "Hindi takdang petsa",
   "filter-overdue": "Lampas sa takda",
   "keyboard-shortcuts": "Keypisara shortcuts",

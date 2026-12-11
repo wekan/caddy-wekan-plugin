@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "Di swanetše lehono",
+  "filter-due-tomorrow": "Di swanetše gosasa",
+  "filter-due-this-week": "Di swanetše bekeng ye",
+  "filter-due-next-week": "Di swanetše bekeng ye e tlago",
   "filter-no-due-date": "Ga go letšatšikgwedi la mafelelo",
   "filter-overdue": "Di šetše di fetilwe ke nako",
   "keyboard-shortcuts": "Dikgaoletšo tša khiiboto",

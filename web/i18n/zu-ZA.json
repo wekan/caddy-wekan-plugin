@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "Ifuneka namuhla",
+  "filter-due-tomorrow": "Ifuneka kusasa",
+  "filter-due-this-week": "Ifuneka kuleli sonto",
+  "filter-due-next-week": "Ifuneka ngesonto elizayo",
   "filter-no-due-date": "Ayikho idethi yamanqamu",
   "filter-overdue": "Sekwephuzile",
   "keyboard-shortcuts": "Izinqamuleli zekhibhodi",

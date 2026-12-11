@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "Voatondro anio",
+  "filter-due-tomorrow": "Voatondro rahampitso",
+  "filter-due-this-week": "Voatondro amin'ity herinandro ity",
+  "filter-due-next-week": "Voatondro amin'ny herinandro manaraka",
   "filter-no-due-date": "Tsy misy daty voatondro",
   "filter-overdue": "Tara",
   "keyboard-shortcuts": "Hitsin-dàlana fitendry",

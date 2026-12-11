@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "Ya ƙare yau",
+  "filter-due-tomorrow": "Ya ƙare gobe",
+  "filter-due-this-week": "Ya ƙare wannan makon",
+  "filter-due-next-week": "Ya ƙare mako mai zuwa",
   "filter-no-due-date": "Babu ranar ƙarshe",
   "filter-overdue": "Ya wuce lokaci",
   "keyboard-shortcuts": "Gajerun hanyoyin madannai",

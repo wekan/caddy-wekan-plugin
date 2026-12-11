@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "Рокот е денес",
+  "filter-due-tomorrow": "Рокот е утре",
+  "filter-due-this-week": "Со рок оваа недела",
+  "filter-due-next-week": "Со рок следната недела",
   "filter-no-due-date": "Без рок",
   "filter-overdue": "Со поминат рок",
   "keyboard-shortcuts": "Кратенки на тастатурата",

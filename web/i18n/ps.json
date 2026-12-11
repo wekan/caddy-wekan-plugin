@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "نن يې وروستۍ نېټه ده",
+  "filter-due-tomorrow": "سبا يې وروستۍ نېټه ده",
+  "filter-due-this-week": "دا اونۍ يې وروستۍ نېټه ده",
+  "filter-due-next-week": "راتلونکې اونۍ يې وروستۍ نېټه ده",
   "filter-no-due-date": "وروستۍ نېټه نشته",
   "filter-overdue": "له وخته تېر",
   "keyboard-shortcuts": "د کيبورډ لنډلارې",

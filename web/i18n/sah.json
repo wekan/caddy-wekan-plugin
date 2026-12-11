@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "Болдьоҕо бүгүн",
+  "filter-due-tomorrow": "Болдьоҕо сарсын",
+  "filter-due-this-week": "Болдьоҕо бу нэдиэлэҕэ",
+  "filter-due-next-week": "Болдьоҕо аныгыскы нэдиэлэҕэ",
   "filter-no-due-date": "Бүтэрэр болдьоҕо суох",
   "filter-overdue": "Болдьоҕо ааспыт",
   "keyboard-shortcuts": "Кылабыатура кылгас баттаныылара",

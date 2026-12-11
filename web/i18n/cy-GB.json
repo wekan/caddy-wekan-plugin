@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "Yn ddyledus heddiw",
+  "filter-due-tomorrow": "Yn ddyledus yfory",
+  "filter-due-this-week": "Yn ddyledus yr wythnos hon",
+  "filter-due-next-week": "Yn ddyledus yr wythnos nesaf",
   "filter-no-due-date": "Dim dyddiad dyledus",
   "filter-overdue": "Hwyr",
   "keyboard-shortcuts": "Llwybrau byr bysellfwrdd",

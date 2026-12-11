@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "Limdato hodiaŭ",
+  "filter-due-tomorrow": "Limdato morgaŭ",
+  "filter-due-this-week": "Limdato ĉi-semajne",
+  "filter-due-next-week": "Limdato venontsemajne",
   "filter-no-due-date": "Sen limdato",
   "filter-overdue": "Malfrua",
   "keyboard-shortcuts": "Klavaraj fulmoklavoj",

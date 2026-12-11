@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "Tamat Hari ini",
+  "filter-due-tomorrow": "Tamat eso",
+  "filter-due-this-week": "Tamat minggu ini",
+  "filter-due-next-week": "Tamat minggu depan",
   "filter-no-due-date": "tiada tarikh tamat",
   "filter-overdue": "Lewat",
   "keyboard-shortcuts": "Pintasan papan kekunci",

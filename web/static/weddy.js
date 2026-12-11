@@ -4115,11 +4115,16 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
   });
   up.on('change', '.js-due-preset', function (event, input) {
     var from, until, now = new Date();
-    if (input.value === 'previousweek') {
+    if (input.value === 'today' || input.value === 'tomorrow') {
+      from = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      until = new Date(now.getFullYear(), now.getMonth(), now.getDate() + (input.value === 'today' ? 1 : 2));
+    } else if (['previousweek', 'thisweek', 'nextweek'].includes(input.value)) {
       var weekStart = Number(document.documentElement.dataset.startDay || 1);
       if (!Number.isInteger(weekStart) || weekStart < 0 || weekStart > 6) weekStart = 1;
-      until = new Date(now.getFullYear(), now.getMonth(), now.getDate() - (now.getDay() - weekStart + 7) % 7);
-      from = new Date(until.getFullYear(), until.getMonth(), until.getDate() - 7);
+      var offset = { previousweek: -7, thisweek: 0, nextweek: 7 }[input.value];
+      var first = now.getDate() - (now.getDay() - weekStart + 7) % 7 + offset;
+      from = new Date(now.getFullYear(), now.getMonth(), first);
+      until = new Date(now.getFullYear(), now.getMonth(), first + 7);
     } else if (input.value === 'nextmonth') {
       from = new Date(now.getFullYear(), now.getMonth() + 1, 1);
       until = new Date(now.getFullYear(), now.getMonth() + 2, 1);

@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "Где рок истиче данас",
+  "filter-due-tomorrow": "Где рок истиче сутрадан",
+  "filter-due-this-week": "Где рок истиче ове недеље",
+  "filter-due-next-week": "Где рок истиче следеће недеље",
   "filter-no-due-date": "Где није постављен рок",
   "filter-overdue": "Где је пробијен рок",
   "keyboard-shortcuts": "Пречице на тастатури",

@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "Termiņš šodien",
+  "filter-due-tomorrow": "Termiņš rīt",
+  "filter-due-this-week": "Termiņš šonedēļ",
+  "filter-due-next-week": "Termiņš nākamnedēļ",
   "filter-no-due-date": "Bez termiņa",
   "filter-overdue": "Nokavēts",
   "keyboard-shortcuts": "Karstie taustiņi",

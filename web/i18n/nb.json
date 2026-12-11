@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "Forfall i dag",
+  "filter-due-tomorrow": "Forfall i morgen",
+  "filter-due-this-week": "Forfall denne uke",
+  "filter-due-next-week": "Forfaller neste uke",
   "filter-no-due-date": "Ingen forfallsdato",
   "filter-overdue": "Forfalt",
   "keyboard-shortcuts": "Hurtigtaster",

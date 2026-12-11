@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "Мүнөөдэр дүүргэхэ",
+  "filter-due-tomorrow": "Үглөөдэр дүүргэхэ",
+  "filter-due-this-week": "Энэ долоон хоногто дүүргэхэ",
+  "filter-due-next-week": "Дараагай долоон хоногто дүүргэхэ",
   "filter-no-due-date": "Дүүргэхэ үдэргүй",
   "filter-overdue": "Хугацаа үнгэрһэн",
   "keyboard-shortcuts": "Гарһаа түргэн тушаалнууд",

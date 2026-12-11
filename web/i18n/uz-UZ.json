@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "Muddati bugun",
+  "filter-due-tomorrow": "Ertaga",
+  "filter-due-this-week": "Bu hafta to'lanadi",
+  "filter-due-next-week": "Kelgusi hafta",
   "filter-no-due-date": "Muddati yo'q",
   "filter-overdue": "Muddati o'tgan",
   "keyboard-shortcuts": "Klaviatura yorliqlari",

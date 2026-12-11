@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "Timmugol hande",
+  "filter-due-tomorrow": "Timmugol janngo",
+  "filter-due-this-week": "Timmugol yontere ndee",
+  "filter-due-next-week": "Timmugol yontere aroore",
   "filter-no-due-date": "Alaa ñalngu timmugol",
   "filter-overdue": "Timmugol ɓennii",
   "keyboard-shortcuts": "Laabi raɓɓinaaɗi tappirde",

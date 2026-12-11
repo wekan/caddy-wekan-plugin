@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "Bitegekanijwe uno musi",
+  "filter-due-tomorrow": "Bitegekanijwe ejo",
+  "filter-due-this-week": "Bitegekanijwe muri ino ndwi",
+  "filter-due-next-week": "Bitegekanijwe mu ndwi iza",
   "filter-no-due-date": "Nta tariki ntarengwa",
   "filter-overdue": "Vyararengeje igihe",
   "keyboard-shortcuts": "Inzira ngufi za klavye",

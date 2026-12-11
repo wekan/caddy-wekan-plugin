@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "Termen hiziv",
+  "filter-due-tomorrow": "Termen warc’hoazh",
+  "filter-due-this-week": "Termen ar sizhun-mañ",
+  "filter-due-next-week": "Termen ar sizhun a zeu",
   "filter-no-due-date": "Deiziad termen ebet",
   "filter-overdue": "Termen tremenet",
   "keyboard-shortcuts": "Boulevroù klavet",

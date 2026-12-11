@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "کۆتایی ئەمڕۆ",
+  "filter-due-tomorrow": "کۆتایی سبەی",
+  "filter-due-this-week": "کۆتایی ئەم هەفتەیە",
+  "filter-due-next-week": "کۆتایی هەفتەی داهاتوو",
   "filter-no-due-date": "بێ بەرواری کۆتایی",
   "filter-overdue": "کاتی تێپەڕیوە",
   "keyboard-shortcuts": "قەدبڕەکانی تەختەکلیل",

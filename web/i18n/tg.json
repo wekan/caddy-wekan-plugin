@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "Муҳлат имрӯз",
+  "filter-due-tomorrow": "Муҳлат пагоҳ",
+  "filter-due-this-week": "Муҳлат ин ҳафта",
+  "filter-due-next-week": "Муҳлат ҳафтаи оянда",
   "filter-no-due-date": "Бе муҳлати анҷом",
   "filter-overdue": "Муҳлат гузаштааст",
   "keyboard-shortcuts": "Миёнбурҳои клавиатура",

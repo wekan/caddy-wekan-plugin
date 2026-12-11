@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "ვადა დღეს",
+  "filter-due-tomorrow": "ვადა ხვალ",
+  "filter-due-this-week": "ვადა ამ კვირაში",
+  "filter-due-next-week": "ვადა შემდეგ კვირაში",
   "filter-no-due-date": "ვადის თარიღის გარეშე",
   "filter-overdue": "ვადაგადაცილებული",
   "keyboard-shortcuts": "კლავიატურის კომბინაციები",

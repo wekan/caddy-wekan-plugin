@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "今天到期",
+  "filter-due-tomorrow": "明天到期",
+  "filter-due-this-week": "本週到期",
+  "filter-due-next-week": "下週到期",
   "filter-no-due-date": "沒有到期日",
   "filter-overdue": "逾期",
   "keyboard-shortcuts": "鍵盤快捷鍵",

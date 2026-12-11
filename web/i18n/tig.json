@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "ሎሚ ዝውዳእ",
+  "filter-due-tomorrow": "ጽባሕ ዝውዳእ",
+  "filter-due-this-week": "እዚ ሰሙን ዝውዳእ",
+  "filter-due-next-week": "ዝቕጽል ሰሙን ዝውዳእ",
   "filter-no-due-date": "መወዳእታ ዕለት የለን",
   "filter-overdue": "ግዜኡ ዝሓለፈ",
   "keyboard-shortcuts": "ኣሕጽሮተ መፍትሕ ሰሌዳ",

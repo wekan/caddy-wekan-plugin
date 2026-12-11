@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "רעכט הייַנט",
+  "filter-due-tomorrow": "פעליק מארגן",
+  "filter-due-this-week": "פעליק דעם וואָך",
+  "filter-due-next-week": "פעליק ווייַטער וואָך",
   "filter-no-due-date": "קיין רעכט דאַטע",
   "filter-overdue": "איבערגעבליבענע",
   "keyboard-shortcuts": "קלאַוויאַטור דורכוועג",

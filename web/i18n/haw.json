@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "kue i kēia lā",
+  "filter-due-tomorrow": "kue ʻapōpō",
+  "filter-due-this-week": "kue kēia pule",
+  "filter-due-next-week": "kue aʻe pule",
   "filter-no-due-date": "ʻaʻole laā palena",
   "filter-overdue": "olelakue",
   "keyboard-shortcuts": "kewapoalaka kolakakukaka",

@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "E tatau i le aso",
+  "filter-due-tomorrow": "E tatau taeao",
+  "filter-due-this-week": "E tatau i lenei vaiaso",
+  "filter-due-next-week": "E tatau i le vaiaso a sau",
   "filter-no-due-date": "Leai se aso e tatau ai",
   "filter-overdue": "Ua tuai",
   "keyboard-shortcuts": "Auala pupuu o le piano",

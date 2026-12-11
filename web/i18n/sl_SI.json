@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "Rok danes",
+  "filter-due-tomorrow": "Rok jutri",
+  "filter-due-this-week": "Rok ta teden",
+  "filter-due-next-week": "Rok naslednji teden",
   "filter-no-due-date": "Brez roka",
   "filter-overdue": "Zapadlo",
   "keyboard-shortcuts": "Bližnjice",

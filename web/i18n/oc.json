@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "Escasença uèi",
+  "filter-due-tomorrow": "Per acabar demà",
+  "filter-due-this-week": "Escasença aquesta setmana",
+  "filter-due-next-week": "Escasença la setmana que ven",
   "filter-no-due-date": "Pas de data de termin",
   "filter-overdue": "En retard",
   "keyboard-shortcuts": "Drecs de clavièr",

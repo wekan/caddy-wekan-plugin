@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "Inadaiwa leo",
+  "filter-due-tomorrow": "Italipwa kesho",
+  "filter-due-this-week": "Kutokana na wiki hii",
+  "filter-due-next-week": "Inafaa wiki ijayo",
   "filter-no-due-date": "Hakuna tarehe ya kukamilisha",
   "filter-overdue": "Imepitwa na wakati",
   "keyboard-shortcuts": "Njia za mkato za kibodi",

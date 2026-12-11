@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "Tenggat dina iki",
+  "filter-due-tomorrow": "Tenggat sesuk",
+  "filter-due-this-week": "Tenggat minggu iki",
+  "filter-due-next-week": "Tenggat minggu ngarep",
   "filter-no-due-date": "Ora ana tanggal tenggat",
   "filter-overdue": "Wis liwat tenggat",
   "keyboard-shortcuts": "Trabasan keyboard",

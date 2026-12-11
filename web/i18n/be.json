@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "Тэрмін сёння",
+  "filter-due-tomorrow": "Тэрмін заўтра",
+  "filter-due-this-week": "Тэрмін на гэтым тыдні",
+  "filter-due-next-week": "Тэрмін на наступным тыдні",
   "filter-no-due-date": "Без тэрміну выканання",
   "filter-overdue": "Пратэрмінавана",
   "keyboard-shortcuts": "Клавіятурныя скароты",

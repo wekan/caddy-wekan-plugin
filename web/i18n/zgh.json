@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "ⴰⵙⴰⴽⵓⴷ ⴰⵎⴳⴳⴰⵔⵓ: ⴰⵙⵙⴰ",
+  "filter-due-tomorrow": "ⴰⵙⴰⴽⵓⴷ ⴰⵎⴳⴳⴰⵔⵓ: ⴰⵙⴽⴽⴰ",
+  "filter-due-this-week": "ⴰⵙⴰⴽⵓⴷ ⴰⵎⴳⴳⴰⵔⵓ: ⵉⵎⴰⵍⴰⵙⵙ ⴰⴷ",
+  "filter-due-next-week": "ⴰⵙⴰⴽⵓⴷ ⴰⵎⴳⴳⴰⵔⵓ: ⵉⵎⴰⵍⴰⵙⵙ ⵉⵏⴹⴼⵔ",
   "filter-no-due-date": "ⵓⵔ ⵉⵍⵍⵉ ⵓⵙⴰⴽⵓⴷ ⴰⵎⴳⴳⴰⵔⵓ",
   "filter-overdue": "ⵢⴻⵄⴷⴷⴰ",
   "keyboard-shortcuts": "ⵉⵙⵓⵏⴰⴼ ⵏ ⵜⵏⴰⵙⵜ",

@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "오늘까지",
+  "filter-due-tomorrow": "내일까지",
+  "filter-due-this-week": "이번 주까지",
+  "filter-due-next-week": "다음 주 마감",
   "filter-no-due-date": "마감일 없음",
   "filter-overdue": "기한초과",
   "keyboard-shortcuts": "키보드 단축키",

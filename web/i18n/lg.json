@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "Due leero",
+  "filter-due-tomorrow": "Due enkya",
+  "filter-due-this-week": "Due kino wiiki",
+  "filter-due-next-week": "Due next wiiki",
   "filter-no-due-date": "Nedda ennaku ey'ekkomo",
   "filter-overdue": "Ebiyise olunaku",
   "keyboard-shortcuts": "Amakubo amampi ag'oku kiwandiiko",

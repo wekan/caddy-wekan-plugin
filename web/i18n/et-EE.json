@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "Saabub täna",
+  "filter-due-tomorrow": "Tähtaeg on homme",
+  "filter-due-this-week": "Selle nädala jooksul",
+  "filter-due-next-week": "Tähtaeg järgmisel nädalal",
   "filter-no-due-date": "Ei ole kahte kuupäeva",
   "filter-overdue": "Hilinenud",
   "keyboard-shortcuts": "Klaviatuuri otseteed",

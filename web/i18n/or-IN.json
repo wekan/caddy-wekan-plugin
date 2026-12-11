@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "ଆଜି",
+  "filter-due-tomorrow": "ଆସନ୍ତାକାଲି",
+  "filter-due-this-week": "ଏହି ସପ୍ତାହ ହେତୁ",
+  "filter-due-next-week": "ଆସନ୍ତା ସପ୍ତାହରେ",
   "filter-no-due-date": "କୌଣସି ଧାର୍ଯ୍ୟ ତାରିଖ ନାହିଁ",
   "filter-overdue": "ସମୟସୀମା",
   "keyboard-shortcuts": "କୀବୋର୍ଡ୍ ସର୍ଟକଟ୍",

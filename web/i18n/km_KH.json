@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "ដល់កំណត់ថ្ងៃនេះ",
+  "filter-due-tomorrow": "ដល់​ថ្ងៃ​ស្អែក",
+  "filter-due-this-week": "ដល់សប្តាហ៍នេះ។",
+  "filter-due-next-week": "ដល់សប្តាហ៍ក្រោយ",
   "filter-no-due-date": "គ្មានកាលបរិច្ឆេទកំណត់",
   "filter-overdue": "ហួសកំណត់",
   "keyboard-shortcuts": "ផ្លូវកាត់ក្តារចុច",

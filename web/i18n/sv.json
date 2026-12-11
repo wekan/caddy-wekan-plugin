@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "Förfaller idag",
+  "filter-due-tomorrow": "Förfaller imorgon",
+  "filter-due-this-week": "Förfaller denna vecka",
+  "filter-due-next-week": "Förfaller nästa vecka",
   "filter-no-due-date": "Inget förfallodatum",
   "filter-overdue": "Försenad",
   "keyboard-shortcuts": "Tangentbordsgenvägar",

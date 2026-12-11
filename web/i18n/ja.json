@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "本日期限",
+  "filter-due-tomorrow": "明日期限",
+  "filter-due-this-week": "今週期限",
+  "filter-due-next-week": "来週期限",
   "filter-no-due-date": "期限なし",
   "filter-overdue": "期限切れ",
   "keyboard-shortcuts": "キーボード・ショートカット",

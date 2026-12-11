@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "مدتی بوگون",
+  "filter-due-tomorrow": "ایرته‌گه",
+  "filter-due-this-week": "بو هفته تۉلنه‌دی",
+  "filter-due-next-week": "کیلگوسی هفته",
   "filter-no-due-date": "مدتی یۉق",
   "filter-overdue": "مدتی اۉتگن",
   "keyboard-shortcuts": "کلاویاتوره یارلیقلری",

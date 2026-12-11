@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "Scadi oi",
+  "filter-due-tomorrow": "Scadi dumani",
+  "filter-due-this-week": "Scade chista settimana",
+  "filter-due-next-week": "Scadi la simana appressu",
   "filter-no-due-date": "Senza data dâ scadenza",
   "filter-overdue": "Scaduta",
   "keyboard-shortcuts": "Scurciatoi dâ tastiera",

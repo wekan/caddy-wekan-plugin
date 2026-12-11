@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "Scade oggi",
+  "filter-due-tomorrow": "Scade domani",
+  "filter-due-this-week": "Scade questa settimana",
+  "filter-due-next-week": "Scadenza prossima settimana",
   "filter-no-due-date": "Senza data scadenza",
   "filter-overdue": "Scaduta",
   "keyboard-shortcuts": "Scorciatoie da tastiera",

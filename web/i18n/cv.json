@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "Паян вӗҫленет",
+  "filter-due-tomorrow": "Ыран вӗҫленет",
+  "filter-due-this-week": "Ҫак эрнере вӗҫленет",
+  "filter-due-next-week": "Килес эрнере вӗҫленет",
   "filter-no-due-date": "Вӗҫленӳ кунӗ ҫук",
   "filter-overdue": "Вӑхӑт иртнӗ",
   "keyboard-shortcuts": "Клавиатура кӗске ҫулӗсем",

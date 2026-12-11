@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "Igihe ntarengwa ni uyu munsi",
+  "filter-due-tomorrow": "Igihe ntarengwa ni ejo",
+  "filter-due-this-week": "Igihe ntarengwa ni iki cyumweru",
+  "filter-due-next-week": "Igihe ntarengwa ni icyumweru gitaha",
   "filter-no-due-date": "Nta tariki ntarengwa",
   "filter-overdue": "Byarengeje igihe",
   "keyboard-shortcuts": "Inzira ngufi za mwandikisho",

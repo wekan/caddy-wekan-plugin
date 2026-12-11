@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "Fakaʻosi he ʻahó ni",
+  "filter-due-tomorrow": "Fakaʻosi ʻapongipongi",
+  "filter-due-this-week": "Fakaʻosi he uike ko ʻení",
+  "filter-due-next-week": "Fakaʻosi he uike kahaʻu",
   "filter-no-due-date": "ʻIkai ha ʻaho fakaʻosi",
   "filter-overdue": "Kuo tōmui",
   "keyboard-shortcuts": "Ngaahi kī nounou",

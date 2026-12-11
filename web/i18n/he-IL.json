@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "מועד הסיום הוא היום",
+  "filter-due-tomorrow": "מועד הסיום הוא מחר",
+  "filter-due-this-week": "מועד הסיום הוא השבוע",
+  "filter-due-next-week": "יסתיים בשבוע הבא",
   "filter-no-due-date": "אין מועד סיום",
   "filter-overdue": "מועד הסיום עבר",
   "keyboard-shortcuts": "קיצורי מקלדת",

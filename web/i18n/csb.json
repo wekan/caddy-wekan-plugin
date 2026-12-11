@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "Termin dzysô",
+  "filter-due-tomorrow": "Termin witro",
+  "filter-due-this-week": "Termin w tim tidzéniu",
+  "filter-due-next-week": "Termin w nôslédnym tidzéniu",
   "filter-no-due-date": "Bez terminu",
   "filter-overdue": "Pò terminie",
   "keyboard-shortcuts": "Skròty klawiaturowé",

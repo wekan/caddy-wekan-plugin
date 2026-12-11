@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "اڄ مقرر",
+  "filter-due-tomorrow": "سڀاڻي مقرر",
+  "filter-due-this-week": "هن هفتي مقرر",
+  "filter-due-next-week": "اڳين هفتي مقرر",
   "filter-no-due-date": "مقرر تاريخ ناهي",
   "filter-overdue": "مدت گذريل",
   "keyboard-shortcuts": "ڪي بورڊ شارٽ ڪٽ",

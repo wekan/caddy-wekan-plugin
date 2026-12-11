@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "Dedlaen i tede",
+  "filter-due-tomorrow": "Dedlaen i tumoro",
+  "filter-due-this-week": "Dedlaen long wik ia",
+  "filter-due-next-week": "Dedlaen long nekis wik",
   "filter-no-due-date": "I no gat dedlaen",
   "filter-overdue": "Taem i pas finis",
   "keyboard-shortcuts": "Ol sotkat blong kibod",

@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "Son tarihi bügün",
+  "filter-due-tomorrow": "Son tarihi yarın",
+  "filter-due-this-week": "Son tarihi bu hafta",
+  "filter-due-next-week": "Gelecek hafta biten",
   "filter-no-due-date": "Son tarih yok",
   "filter-overdue": "Son tarihi geçmiş",
   "keyboard-shortcuts": "Klavye kısayolları",

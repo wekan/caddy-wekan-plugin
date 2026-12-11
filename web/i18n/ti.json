@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "ሎሚ ገደቡ ዝኣክል",
+  "filter-due-tomorrow": "ጽባሕ ገደቡ ዝኣክል",
+  "filter-due-this-week": "ኣብዚ ሰሙን ገደቡ ዝኣክል",
+  "filter-due-next-week": "ኣብ ዝመጽእ ሰሙን ገደቡ ዝኣክል",
   "filter-no-due-date": "ዕለት ገደብ የለን",
   "filter-overdue": "ገደቡ ዝሓለፈ",
   "keyboard-shortcuts": "ኣቋራጭ መፋትሕ",

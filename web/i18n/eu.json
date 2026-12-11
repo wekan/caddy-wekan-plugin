@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "Gaurko",
+  "filter-due-tomorrow": "Biharko",
+  "filter-due-this-week": "Aste honetarako",
+  "filter-due-next-week": "Datorren astean egitekoa",
   "filter-no-due-date": "Epemugarik ez",
   "filter-overdue": "Atzeratuta",
   "keyboard-shortcuts": "Teklatu laster-bideak",

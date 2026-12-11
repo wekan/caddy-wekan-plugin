@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "Мерзімі бүгін",
+  "filter-due-tomorrow": "Мерзімі ертең",
+  "filter-due-this-week": "Мерзімі осы аптада",
+  "filter-due-next-week": "Мерзімі келесі аптада",
   "filter-no-due-date": "Мерзімі жоқ",
   "filter-overdue": "Мерзімі өткен",
   "keyboard-shortcuts": "Пернетақта төте жолдары",

@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "Pou jodi a",
+  "filter-due-tomorrow": "Pou demen",
+  "filter-due-this-week": "Pou semèn sa a",
+  "filter-due-next-week": "Pou semèn pwochèn",
   "filter-no-due-date": "San dat limit",
   "filter-overdue": "Anreta",
   "keyboard-shortcuts": "Rakousi klavye",

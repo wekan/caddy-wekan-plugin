@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "आज अन्तिम मिति",
+  "filter-due-tomorrow": "भोलि अन्तिम मिति",
+  "filter-due-this-week": "यो हप्ता अन्तिम मिति",
+  "filter-due-next-week": "अर्को हप्ता अन्तिम मिति",
   "filter-no-due-date": "अन्तिम मिति छैन",
   "filter-overdue": "म्याद नाघेको",
   "keyboard-shortcuts": "किबोर्ड सर्टकटहरू",

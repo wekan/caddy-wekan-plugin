@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "Үтәү вакыты бүген",
+  "filter-due-tomorrow": "Үтәү вакыты иртәгә",
+  "filter-due-this-week": "Үтәү вакыты бу атнада",
+  "filter-due-next-week": "Үтәү вакыты киләсе атнада",
   "filter-no-due-date": "Үтәү вакыты юк",
   "filter-overdue": "Үтәү вакыты узган",
   "keyboard-shortcuts": "Клавиатура кыска юллары",

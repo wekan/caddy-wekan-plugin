@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "Data limite hoje",
+  "filter-due-tomorrow": "Data limite amanhã",
+  "filter-due-this-week": "Data limite esta semana",
+  "filter-due-next-week": "Para a próxima semana",
   "filter-no-due-date": "Sem data limite",
   "filter-overdue": "Data limite ultrapassada",
   "keyboard-shortcuts": "Atalhos do teclado",

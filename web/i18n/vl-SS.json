@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "Vervalt vandaag",
+  "filter-due-tomorrow": "Vervalt morgen",
+  "filter-due-this-week": "Vervalt deze week",
+  "filter-due-next-week": "Vervalt volgende week",
   "filter-no-due-date": "Geen vervaldatum",
   "filter-overdue": "verlopen",
   "keyboard-shortcuts": "Toetsenbord snelkoppelingen",

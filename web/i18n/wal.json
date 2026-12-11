@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "Hachchi wurssettees",
+  "filter-due-tomorrow": "Wonttetta wurssettees",
+  "filter-due-this-week": "Ha saaminttan wurssettees",
+  "filter-due-next-week": "Kaalliya saaminttan wurssettees",
   "filter-no-due-date": "Wurssetta gallassay baawa",
   "filter-overdue": "Wodey aadhdhiis",
   "keyboard-shortcuts": "Qulfiyaa qaxxiyo ogeta",

@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "مستحق اليوم",
+  "filter-due-tomorrow": "مستحقة غدًا",
+  "filter-due-this-week": "مستحقة هذا الأسبوع",
+  "filter-due-next-week": "المقرر الاسبوع المقبل",
   "filter-no-due-date": "بلا تاريخ استحقاق",
   "filter-overdue": "متأخرة عن الموعد",
   "keyboard-shortcuts": "اختصار لوحة المفاتيح",

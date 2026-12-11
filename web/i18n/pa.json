@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "ਅੱਜ ਬਕਾਇਆ ਹੈ",
+  "filter-due-tomorrow": "ਭਲਕੇ ਨਿਯਤ",
+  "filter-due-this-week": "ਇਸ ਹਫ਼ਤੇ ਬਕਾਇਆ ਹੈ",
+  "filter-due-next-week": "ਅਗਲੇ ਹਫ਼ਤੇ ਬਕਾਇਆ ਹੈ",
   "filter-no-due-date": "ਕੋਈ ਨਿਯਤ ਮਿਤੀ ਨਹੀਂ",
   "filter-overdue": "ਬਕਾਇਆ",
   "keyboard-shortcuts": "ਕੀਬੋਰਡ ਸ਼ਾਰਟਕੱਟ",

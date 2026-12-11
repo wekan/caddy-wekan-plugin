@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "ಇಂದು ಕೊನೆಯ ದಿನ",
+  "filter-due-tomorrow": "ನಾಳೆ ಕೊನೆಯ ದಿನ",
+  "filter-due-this-week": "ಈ ವಾರ ಕೊನೆಯ ದಿನ",
+  "filter-due-next-week": "ಮುಂದಿನ ವಾರ ಕೊನೆಯ ದಿನ",
   "filter-no-due-date": "ಕೊನೆಯ ದಿನಾಂಕವಿಲ್ಲ",
   "filter-overdue": "ಅವಧಿ ಮೀರಿದೆ",
   "keyboard-shortcuts": "ಕೀಲಿಮಣೆ ಶಾರ್ಟ್‌ಕಟ್‌ಗಳು",

@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "Termin przypada dzisiej",
+  "filter-due-tomorrow": "Termin przypada jutro",
+  "filter-due-this-week": "Termin przypada we tym tygodniu",
+  "filter-due-next-week": "Na przyszły tydzień",
   "filter-no-due-date": "Brak terminu",
   "filter-overdue": "Termin minął",
   "keyboard-shortcuts": "Skróty klawiaturowe",

@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "Wok i mas pinis tude",
+  "filter-due-tomorrow": "Wok i mas pinis tumora",
+  "filter-due-this-week": "Wok i mas pinis long dispela wik",
+  "filter-due-next-week": "Wok i mas pinis long wik i kam",
   "filter-no-due-date": "Nogat det bilong pinis",
   "filter-overdue": "Taim bilong pinis i lus pinis",
   "keyboard-shortcuts": "Ol sotkat bilong kibot",

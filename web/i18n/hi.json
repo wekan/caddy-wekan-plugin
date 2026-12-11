@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "आज नियत",
+  "filter-due-tomorrow": "कल नियत",
+  "filter-due-this-week": "इस सप्ताह नियत",
+  "filter-due-next-week": "अगले सप्ताह तक देय",
   "filter-no-due-date": "कोई नियत तिथि नहीं",
   "filter-overdue": "अतिदेय",
   "keyboard-shortcuts": "Keyबोर्ड shortcuts",

@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "Ժամկետը այսօր",
+  "filter-due-tomorrow": "Ժամկետը վաղը",
+  "filter-due-this-week": "Ժամկետը՝ այս շաբաթ",
+  "filter-due-next-week": "Ժամկետը՝ հաջորդ շաբաթ",
   "filter-no-due-date": "Ժամկետ չկա",
   "filter-overdue": "Ժամկետանց",
   "keyboard-shortcuts": "Ստեղնաշարի դյուրանցումներ",

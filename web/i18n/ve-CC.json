@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "Scade ancuo",
+  "filter-due-tomorrow": "Scade doman",
+  "filter-due-this-week": "Scade sta setimana",
+  "filter-due-next-week": "Scadensa ła setimana che vien",
   "filter-no-due-date": "Sensa data de scadensa",
   "filter-overdue": "Scadùa",
   "keyboard-shortcuts": "Scurtatoie de tastiera",

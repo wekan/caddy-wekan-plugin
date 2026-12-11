@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "Mearreáigi odne",
+  "filter-due-tomorrow": "Mearreáigi ihttin",
+  "filter-due-this-week": "Mearreáigi dán vahkus",
+  "filter-due-next-week": "Mearreáigi boahtte vahkus",
   "filter-no-due-date": "Ii mearreáigi",
   "filter-overdue": "Mearreáigi lea mannan",
   "keyboard-shortcuts": "Boallobeavde-oanehisgeainnut",

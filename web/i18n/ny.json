@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "Zomalizira lero",
+  "filter-due-tomorrow": "Zomalizira mawa",
+  "filter-due-this-week": "Zomalizira sabata ino",
+  "filter-due-next-week": "Zomalizira sabata yamawa",
   "filter-no-due-date": "Palibe deti lomalizira",
   "filter-overdue": "Zadutsa nthawi",
   "keyboard-shortcuts": "Njira zazifupi za kiyibodi",

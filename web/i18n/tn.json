@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "E tshwanetse go wediwa gompieno",
+  "filter-due-tomorrow": "E tshwanetse go wediwa kamoso",
+  "filter-due-this-week": "E tshwanetse go wediwa mo bekeng eno",
+  "filter-due-next-week": "E tshwanetse go wediwa mo bekeng e e tlang",
   "filter-no-due-date": "Ga go na letlha la bofelo",
   "filter-overdue": "E fetilwe ke nako",
   "keyboard-shortcuts": "Ditsela tse dikhutshwane tsa khiboto",

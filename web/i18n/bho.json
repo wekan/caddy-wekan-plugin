@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "आज नियत बा",
+  "filter-due-tomorrow": "काल्हु नियत बा",
+  "filter-due-this-week": "एही हफ्ता नियत बा",
+  "filter-due-next-week": "अगिला हफ्ता नियत बा",
   "filter-no-due-date": "कवनो नियत तारीख नइखे",
   "filter-overdue": "नियत समय बीत गइल",
   "keyboard-shortcuts": "कुंजीपटल छोट रास्ता",

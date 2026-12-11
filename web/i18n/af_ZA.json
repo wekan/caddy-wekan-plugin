@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "Vandag betaalbaar",
+  "filter-due-tomorrow": "Verskaf môre",
+  "filter-due-this-week": "Verval hierdie week",
+  "filter-due-next-week": "Volgende week",
   "filter-no-due-date": "Geen sperdatum nie",
   "filter-overdue": "Agterstallig",
   "keyboard-shortcuts": "Sleutelbordkortpaaie",

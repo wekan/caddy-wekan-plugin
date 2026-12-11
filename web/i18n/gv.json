@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "Cooie jiu",
+  "filter-due-tomorrow": "Cooie mairagh",
+  "filter-due-this-week": "Cooie yn çhiaghtin shoh",
+  "filter-due-next-week": "Cooie yn çhiaghtin er-gerrey",
   "filter-no-due-date": "Gyn date cooie",
   "filter-overdue": "Er ny lurgaghey",
   "keyboard-shortcuts": "Giareyderyn mair-chlaare",

@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "Крайний срок - сегодня",
+  "filter-due-tomorrow": "Крайний срок - завтра",
+  "filter-due-this-week": "Крайний срок - эта неделя",
+  "filter-due-next-week": "Крайний срок - следующая неделя",
   "filter-no-due-date": "Без срока выполнения",
   "filter-overdue": "Просрочено",
   "keyboard-shortcuts": "Сочетания клавиш",

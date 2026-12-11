@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "Eƒe ŋkeke mamlɛ nye egbe",
+  "filter-due-tomorrow": "Eƒe ŋkeke mamlɛ nye etsɔ",
+  "filter-due-this-week": "Eƒe ŋkeke mamlɛ le kwasiɖa sia me",
+  "filter-due-next-week": "Eƒe ŋkeke mamlɛ le kwasiɖa si gbɔna me",
   "filter-no-due-date": "Ŋkeke mamlɛ meli o",
   "filter-overdue": "Eƒe ɣeyiɣi va yi",
   "keyboard-shortcuts": "Asiwui ƒe mɔ kpuiwo",

@@ -102,7 +102,7 @@ func parseBoardFilter(q url.Values, b *Board) boardFilter {
 	case "past":
 		f.DuePreset = preset
 		f.DueSelector = bson.M{"dueAt": bson.M{"$type": 9, "$lte": time.Now().UTC()}}
-	case "previousweek", "nextmonth":
+	case "today", "tomorrow", "previousweek", "thisweek", "nextweek", "nextmonth":
 		start, startErr := time.Parse(time.RFC3339, q.Get("dueFrom"))
 		end, endErr := time.Parse(time.RFC3339, q.Get("dueUntil"))
 		if startErr == nil && endErr == nil && start.Before(end) {

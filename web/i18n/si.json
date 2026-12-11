@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "අද නියමිතයි",
+  "filter-due-tomorrow": "හෙට නියමිතයි",
+  "filter-due-this-week": "මෙම සතියේ නියමිතයි",
+  "filter-due-next-week": "ඊළඟ සතියේ නියමිතයි",
   "filter-no-due-date": "නියමිත දිනයක් නැත",
   "filter-overdue": "කල් ඉකුත් වී ඇත",
   "keyboard-shortcuts": "යතුරුපුවරු කෙටිමං",

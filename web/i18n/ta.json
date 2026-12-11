@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "இன்று கெடு",
+  "filter-due-tomorrow": "நாளை கெடு",
+  "filter-due-this-week": "இந்த வாரம் கெடு",
+  "filter-due-next-week": "அடுத்த வாரம் கெடு",
   "filter-no-due-date": "கெடு தேதி இல்லை",
   "filter-overdue": "கெடு முடிந்தவை",
   "keyboard-shortcuts": "விசைப்பலகை குறுக்குவழிகள்",

@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "Scadënza ncuei",
+  "filter-due-tomorrow": "Scadënza doman",
+  "filter-due-this-week": "Scadënza chësta edema",
+  "filter-due-next-week": "Scadënza tl’edema che vën",
   "filter-no-due-date": "Zënza data de scadënza",
   "filter-overdue": "Passà la scadënza",
   "keyboard-shortcuts": "Scurtades de tastatura",

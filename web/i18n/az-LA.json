@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "Bu günə qədər",
+  "filter-due-tomorrow": "Sabahdır",
+  "filter-due-this-week": "Bu həftə ödəniləcək",
+  "filter-due-next-week": "Gələn həftə bitəcək",
   "filter-no-due-date": "Son tarix yoxdur",
   "filter-overdue": "Vaxtı keçmiş",
   "keyboard-shortcuts": "Klaviatura qısa yolları",

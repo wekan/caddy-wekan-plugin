@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "Maanta kama dambays ah",
+  "filter-due-tomorrow": "Berri kama dambays ah",
+  "filter-due-this-week": "Toddobaadkan kama dambays ah",
+  "filter-due-next-week": "Toddobaadka dambe kama dambays ah",
   "filter-no-due-date": "Taariikh kama dambays ah ma jiro",
   "filter-overdue": "Waqtigu dhaafay",
   "keyboard-shortcuts": "Gaabiyeyaasha kiiboodhka",

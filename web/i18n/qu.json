@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "Kunan p'unchaw tukukun",
+  "filter-due-tomorrow": "Paqarin tukukun",
+  "filter-due-this-week": "Kay semanapi tukukun",
+  "filter-due-next-week": "Hamuq semanapi tukukun",
   "filter-no-due-date": "Mana tukuy pachayuq",
   "filter-overdue": "Pacha yallisqa",
   "keyboard-shortcuts": "Llaqllana ñit'ina pisi ñankuna",

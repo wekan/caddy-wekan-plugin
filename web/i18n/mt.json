@@ -1,4 +1,8 @@
 {
+  "filter-due-today": "Jiskadu llum",
+  "filter-due-tomorrow": "Jiskadu għada",
+  "filter-due-this-week": "Jiskadu din il-ġimgħa",
+  "filter-due-next-week": "Għeluq il-ġimgħa d-dieħla",
   "filter-no-due-date": "L-ebda data ta’ skadenza",
   "filter-overdue": "Skaduti",
   "keyboard-shortcuts": "Taqsiriet tat-tastiera",
