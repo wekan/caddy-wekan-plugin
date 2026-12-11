@@ -20,6 +20,7 @@ import (
 // REST API as tests/playwright/specs/17-rest-api.e2e.js runs it.
 func (s *Server) apiMemberRoutes(m *http.ServeMux) {
 	m.HandleFunc("PUT /api/boards/{board}/labels", s.api(s.apiAddLabel))
+	m.HandleFunc("DELETE /api/boards/{board}/labels/{label}", s.api(s.apiDeleteLabel))
 	m.HandleFunc("POST /api/boards/{board}/cards/labels", s.api(s.apiBulkLabels))
 	m.HandleFunc("POST /b/{board}/selection/labels", s.page(s.apiBulkLabels))
 	m.HandleFunc("POST /b/{board}/selection/members", s.page(s.bulkCardMembers))

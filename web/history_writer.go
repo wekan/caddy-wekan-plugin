@@ -571,7 +571,8 @@ type historyChange struct {
 	IsCheckpoint                              bool
 	// ID, when given, is the row's own id (a Scrum restore row's is fixed
 	// by its operation, scrum_journal.go); else a new one.
-	ID string
+	ID     string
+	Source string
 }
 
 // recordHistory is ChangeHistory.record: one row after the board's chain's
@@ -601,6 +602,9 @@ func (s *Server) recordHistory(ctx context.Context, c historyChange) string {
 		{Key: "userId", Value: c.UserID}, {Key: "undone", Value: false}, {Key: "undoneAt", Value: nil}, {Key: "isCheckpoint", Value: c.IsCheckpoint},
 		{Key: "batchId", Value: c.BatchID}, {Key: "restoredFromId", Value: c.RestoredFromID}, {Key: "restoredByUserId", Value: c.RestoredByUserID},
 		{Key: "createdAt", Value: time.Now().UTC().Truncate(time.Millisecond)}, {Key: "superseded", Value: false}}
+	if c.Source != "" {
+		row = append(row, bson.E{Key: "source", Value: c.Source})
+	}
 	clearRedo := func() {
 		if c.ChangeType != "restored" && !c.IsCheckpoint {
 			_, _ = s.db.Collection("changeHistory").UpdateMany(ctx, bson.M{"userId": eq(c.UserID), "boardId": eq(c.BoardID), "undone": true},

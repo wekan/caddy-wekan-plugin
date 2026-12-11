@@ -26,6 +26,9 @@ func protectedHistory(row map[string]any) map[string]any {
 			out[k] = jsUndefined{}
 		}
 	}
+	if source, ok := row["source"]; ok {
+		out["source"] = source
+	}
 	return out
 }
 
