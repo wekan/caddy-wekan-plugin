@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "Sálda eftir limi",
+  "filter-assignee-label": "Sálda eftir ábyrgdara",
+  "filter-creator-label": "Sálda eftir Stovnari",
+  "filter-no-member": "Eingin limur",
+  "filter-no-assignee": "Eingin ábyrgdari",
   "filter-due-today": "Freist í dag",
   "filter-due-tomorrow": "Freist í morgin",
   "filter-due-this-week": "Freist hesa vikuna",

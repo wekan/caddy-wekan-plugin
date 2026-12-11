@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "Filtra secondo 'o membro",
+  "filter-assignee-label": "Filtra pe assegnatario",
+  "filter-creator-label": "Filtra secondo Creatore",
+  "filter-no-member": "Nisciun membro",
+  "filter-no-assignee": "Nisciun assegnatario",
   "filter-due-today": "Scade oje",
   "filter-due-tomorrow": "Scade dimane",
   "filter-due-this-week": "Scade chesta semmana",

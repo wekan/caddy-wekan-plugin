@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "Silañ dre ezel",
+  "filter-assignee-label": "Silañ dre zen karget",
+  "filter-creator-label": "Silañ dre grouer",
+  "filter-no-member": "Ezel ebet",
+  "filter-no-assignee": "Den ebet deverket",
   "filter-due-today": "Termen hiziv",
   "filter-due-tomorrow": "Termen warc’hoazh",
   "filter-due-this-week": "Termen ar sizhun-mañ",

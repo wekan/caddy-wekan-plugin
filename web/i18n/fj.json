@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "Vakatautaka ena lewe ni soqosoqo",
+  "filter-assignee-label": "Vakatautaka ena tamata lesi",
+  "filter-creator-label": "Vakatautaka ena tamata Dauveibuli",
+  "filter-no-member": "Sega na lewe ni soqosoqo",
+  "filter-no-assignee": "Sega na tamata lesi",
   "filter-due-today": "Me vakaoti nikua",
   "filter-due-tomorrow": "Me vakaoti ni mataka",
   "filter-due-this-week": "Me vakaoti ena macawa oqo",

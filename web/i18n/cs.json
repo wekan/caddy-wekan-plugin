@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "Filtrovat podle člena",
+  "filter-assignee-label": "Filtrovat podle řešitele",
+  "filter-creator-label": "Filtrovat podle Tvůrce",
+  "filter-no-member": "Žádný člen",
+  "filter-no-assignee": "Bez řešitele",
   "filter-due-today": "Termín dnes",
   "filter-due-tomorrow": "Termín zítra",
   "filter-due-this-week": "Termín tento týden",

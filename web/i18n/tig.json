@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "እብ አባል ኣጻሪ",
+  "filter-assignee-label": "ብሓላፍነት ዝተዋህቦ ኣጻሪ",
+  "filter-creator-label": "ብሓላፍነት ዝተዋህቦ ፈጣሪ",
+  "filter-no-member": "አባል አለቡ",
+  "filter-no-assignee": "ሓላፍነት ዝተዋህቦ የለን",
   "filter-due-today": "ሎሚ ዝውዳእ",
   "filter-due-tomorrow": "ጽባሕ ዝውዳእ",
   "filter-due-this-week": "እዚ ሰሙን ዝውዳእ",

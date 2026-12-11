@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "Filtruj wg brëkòwnika",
+  "filter-assignee-label": "Filtrëjë wedle przëpisóny òsobë",
+  "filter-creator-label": "Filtruj wg osoby przypisanej — pò Twòrca",
+  "filter-no-member": "Bez nôleżnika",
+  "filter-no-assignee": "Bez przëpisóny òsobë",
   "filter-due-today": "Termin dzysô",
   "filter-due-tomorrow": "Termin witro",
   "filter-due-this-week": "Termin w tim tidzéniu",

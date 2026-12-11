@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "Sille lahtu mielde",
+  "filter-assignee-label": "Sille ovddasvástideaddji mielde",
+  "filter-creator-label": "Sille ovddasvástideaddji Ráhkadeaddji",
+  "filter-no-member": "Ii lahttu",
+  "filter-no-assignee": "Ii ovddasvástideaddji",
   "filter-due-today": "Mearreáigi odne",
   "filter-due-tomorrow": "Mearreáigi ihttin",
   "filter-due-this-week": "Mearreáigi dán vahkus",

@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "กรองตามสมาชิก",
+  "filter-assignee-label": "กรองตามผู้รับผิดชอบ",
+  "filter-creator-label": "กรองตามผู้รับผิดชอบ (ผู้สร้าง)",
+  "filter-no-member": "ไม่มีสมาชิก",
+  "filter-no-assignee": "ไม่มีผู้รับผิดชอบ",
   "filter-due-today": "ครบกำหนดวันนี้",
   "filter-due-tomorrow": "ครบกำหนดพรุ่งนี้",
   "filter-due-this-week": "ครบกำหนดสัปดาห์นี้",

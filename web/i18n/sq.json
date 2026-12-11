@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "Filtro sipas anëtarit",
+  "filter-assignee-label": "Filtro sipas të caktuarit",
+  "filter-creator-label": "Filtro sipas të Krijuesi",
+  "filter-no-member": "Pa anëtar",
+  "filter-no-assignee": "Pa të caktuar",
   "filter-due-today": "Me afat sot",
   "filter-due-tomorrow": "Me afat nesër",
   "filter-due-this-week": "Me afat këtë javë",

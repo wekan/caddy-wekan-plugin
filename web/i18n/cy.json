@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "Hidlo yn ôl aelod",
+  "filter-assignee-label": "Hidlo yn ôl aseinai",
+  "filter-creator-label": "Hidlo yn ôl Creawdwr",
+  "filter-no-member": "Dim aelod",
+  "filter-no-assignee": "Dim aseinai",
   "filter-due-today": "Yn ddyledus heddiw",
   "filter-due-tomorrow": "Yn ddyledus yfory",
   "filter-due-this-week": "Yn ddyledus yr wythnos hon",

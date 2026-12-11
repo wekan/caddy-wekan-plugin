@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "구성원으로 필터",
+  "filter-assignee-label": "확인자로 필터",
+  "filter-creator-label": "확인자로 생성자",
+  "filter-no-member": "멤버 없음",
+  "filter-no-assignee": "확인자 없음",
   "filter-due-today": "오늘까지",
   "filter-due-tomorrow": "내일까지",
   "filter-due-this-week": "이번 주까지",

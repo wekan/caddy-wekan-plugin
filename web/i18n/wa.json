@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "Passer pa mimbe",
+  "filter-assignee-label": "Passer pa responsåve",
+  "filter-creator-label": "Passer pa askepieu",
+  "filter-no-member": "Nou mimbe",
+  "filter-no-assignee": "Nou responsåve",
   "filter-due-today": "Echeyance ouy",
   "filter-due-tomorrow": "Echeyance dmwin",
   "filter-due-this-week": "Echeyance cisse samwinne ci",

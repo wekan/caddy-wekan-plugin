@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "Филтриране по член",
+  "filter-assignee-label": "Филтриране по отговорник",
+  "filter-creator-label": "Филтриране по създател",
+  "filter-no-member": "без член",
+  "filter-no-assignee": "Не е зададен изпълнител",
   "filter-due-today": "Где рок истиче данас",
   "filter-due-tomorrow": "С краен срок утре",
   "filter-due-this-week": "С краен срок тази седмица",

@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "Filtre pa manm",
+  "filter-assignee-label": "Filtre pa moun ki asiyen",
+  "filter-creator-label": "Filtre pa kreyatè",
+  "filter-no-member": "San manm",
+  "filter-no-assignee": "Pa gen moun ki asiyen",
   "filter-due-today": "Pou jodi a",
   "filter-due-tomorrow": "Pou demen",
   "filter-due-this-week": "Pou semèn sa a",

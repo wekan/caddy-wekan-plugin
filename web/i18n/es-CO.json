@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "Filtrar por miembro",
+  "filter-assignee-label": "Filtrar por asignado",
+  "filter-creator-label": "Filtrar por Creador",
+  "filter-no-member": "Sin miembro",
+  "filter-no-assignee": "No asignado",
   "filter-due-today": "Vence hoy",
   "filter-due-tomorrow": "Vence mañana",
   "filter-due-this-week": "Vence esta semana",

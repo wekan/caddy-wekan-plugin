@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "Filtreeri liikme järgi",
+  "filter-assignee-label": "Filtreeri saaja järgi",
+  "filter-creator-label": "Filtreeri saaja Looja",
+  "filter-no-member": "Ei ole liige",
+  "filter-no-assignee": "Volitatud isik puudub",
   "filter-due-today": "Saabub täna",
   "filter-due-tomorrow": "Tähtaeg on homme",
   "filter-due-this-week": "Selle nädala jooksul",

@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "Филтрирај по член",
+  "filter-assignee-label": "Филтрирај според задолженото лице",
+  "filter-creator-label": "Филтрирај според создавачот",
+  "filter-no-member": "без член",
+  "filter-no-assignee": "Без задолжено лице",
   "filter-due-today": "Рокот е денес",
   "filter-due-tomorrow": "Рокот е утре",
   "filter-due-this-week": "Со рок оваа недела",

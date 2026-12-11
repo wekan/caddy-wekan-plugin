@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "Sefa ka setho",
+  "filter-assignee-label": "Sefa ka ya abetsweng",
+  "filter-creator-label": "Sefa ka ya Moqapi",
+  "filter-no-member": "Ha ho setho",
+  "filter-no-assignee": "Ha ho ya abetsweng",
   "filter-due-today": "E lokela ho phethwa kajeno",
   "filter-due-tomorrow": "E lokela ho phethwa hosane",
   "filter-due-this-week": "E lokela ho phethwa bekeng ena",

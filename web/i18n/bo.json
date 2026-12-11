@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "ཚོགས་མིས་འཚག",
+  "filter-assignee-label": "ལས་བགོས་མིས་འཚག",
+  "filter-creator-label": "ལས་བགོས་མིས་འཚག (གསར་བཟོ་པ།)",
+  "filter-no-member": "ཚོགས་མི་མེད།",
+  "filter-no-assignee": "ལས་བགོས་མི་མེད།",
   "filter-due-today": "དེ་རིང་དུས་ཚོད་ཚང་།",
   "filter-due-tomorrow": "སང་ཉིན་དུས་ཚོད་ཚང་།",
   "filter-due-this-week": "གཟའ་འཁོར་འདིར་དུས་ཚོད་ཚང་།",

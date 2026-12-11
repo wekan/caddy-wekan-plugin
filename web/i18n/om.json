@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "Miseensaan calali",
+  "filter-assignee-label": "Ramadamaadhaan calali",
+  "filter-creator-label": "Ramadamaadhaan Uumaa",
+  "filter-no-member": "Miseensa hin qabu",
+  "filter-no-assignee": "Ramadamaan hin jiru",
   "filter-due-today": "Har'a xumurama",
   "filter-due-tomorrow": "Boru xumurama",
   "filter-due-this-week": "Torban kana xumurama",

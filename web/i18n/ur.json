@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "رکن کے لحاظ سے فلٹر کریں",
+  "filter-assignee-label": "مقرر کردہ کے لحاظ سے فلٹر کریں",
+  "filter-creator-label": "بنانے والے کے لحاظ سے فلٹر کریں",
+  "filter-no-member": "کوئی رکن نہیں",
+  "filter-no-assignee": "کوئی مقرر کردہ نہیں",
   "filter-due-today": "آج مقررہ",
   "filter-due-tomorrow": "کل مقررہ",
   "filter-due-this-week": "اس ہفتے مقررہ",

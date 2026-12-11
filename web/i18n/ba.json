@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "Ағза буйынса фильтрларға",
+  "filter-assignee-label": "Яуаплы буйынса фильтрларға",
+  "filter-creator-label": "Яуаплы буйынса Булдырыусы",
+  "filter-no-member": "Ағза юҡ",
+  "filter-no-assignee": "Яуаплы юҡ",
   "filter-due-today": "Бөгөн үтәлергә тейеш",
   "filter-due-tomorrow": "Иртәгә үтәлергә тейеш",
   "filter-due-this-week": "Ошо аҙнала үтәлергә тейеш",

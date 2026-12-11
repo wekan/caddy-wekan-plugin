@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "Hluza ngelilunga",
+  "filter-assignee-label": "Hluza ngalabelwe",
+  "filter-creator-label": "Hluza Umdali",
+  "filter-no-member": "Kute lilunga",
+  "filter-no-assignee": "Kute labelwe",
   "filter-due-today": "Kuphela lamuhla",
   "filter-due-tomorrow": "Kuphela kusasa",
   "filter-due-this-week": "Kuphela kuleliviki",

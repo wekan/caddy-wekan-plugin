@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "सदस्य अनुसार छाँटू",
+  "filter-assignee-label": "नियुक्त व्यक्ति अनुसार छाँटू",
+  "filter-creator-label": "नियुक्त व्यक्ति अनुसार निर्माता",
+  "filter-no-member": "कोनो सदस्य नहि",
+  "filter-no-assignee": "कोनो नियुक्त व्यक्ति नहि",
   "filter-due-today": "आइ नियत",
   "filter-due-tomorrow": "काल्हि नियत",
   "filter-due-this-week": "एहि सप्ताह नियत",

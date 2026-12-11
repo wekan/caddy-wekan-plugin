@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "按成員篩選",
+  "filter-assignee-label": "按承辦人篩選",
+  "filter-creator-label": "按建立者篩選",
+  "filter-no-member": "沒有成員",
+  "filter-no-assignee": "沒有承辦人",
   "filter-due-today": "今天到期",
   "filter-due-tomorrow": "明天到期",
   "filter-due-this-week": "本週到期",

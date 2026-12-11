@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "Criathraich a rèir ball",
+  "filter-assignee-label": "Criathraich a rèir neach-sònraichte",
+  "filter-creator-label": "Criathraich a rèir Cruthaiche",
+  "filter-no-member": "Gun bhall",
+  "filter-no-assignee": "Gun neach-sònraichte",
   "filter-due-today": "Ri phàigheadh an-diugh",
   "filter-due-tomorrow": "Ri phàigheadh a-màireach",
   "filter-due-this-week": "Ri phàigheadh an t-seachdain seo",

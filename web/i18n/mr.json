@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "सदस्यानुसार फिल्टर करा",
+  "filter-assignee-label": "नियुक्त सदस्यानुसार फिल्टर करा",
+  "filter-creator-label": "नियुक्त सदस्यानुसार फिल्टर निर्माता",
+  "filter-no-member": "सदस्य नाही",
+  "filter-no-assignee": "नियुक्त सदस्य नाही",
   "filter-due-today": "आज देय",
   "filter-due-tomorrow": "उद्या देय",
   "filter-due-this-week": "या आठवड्यात देय",

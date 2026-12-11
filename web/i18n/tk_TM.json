@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "Agza boýunça süzgüç",
+  "filter-assignee-label": "Bellenen tarapyndan süzgüç",
+  "filter-creator-label": "Bellenen tarapyndan Creatoraradyjy",
+  "filter-no-member": "Agza ýok",
+  "filter-no-assignee": "Bellenen ýok",
   "filter-due-today": "Şu gün",
   "filter-due-tomorrow": "Ertir",
   "filter-due-this-week": "Şu hepde",

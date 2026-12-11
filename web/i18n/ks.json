@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "ممبرس سٕتۍ چھٲنیو",
+  "filter-assignee-label": "ذمہ دارس سٕتۍ چھٲنیو",
+  "filter-creator-label": "ذمہ دارس سٕتۍ خالق",
+  "filter-no-member": "کانٛہہ ممبر نہٕ",
+  "filter-no-assignee": "کانٛہہ ذمہ دار نہٕ",
   "filter-due-today": "از چھِ آخری تٲریخ",
   "filter-due-tomorrow": "پگہٕ چھِ آخری تٲریخ",
   "filter-due-this-week": "یَتھ ہفتس چھِ آخری تٲریخ",

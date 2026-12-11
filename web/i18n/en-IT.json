@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "Filter by member",
+  "filter-assignee-label": "Filter by assignee",
+  "filter-creator-label": "Filter by creator",
+  "filter-no-member": "No member",
+  "filter-no-assignee": "No assignee",
   "filter-due-today": "Due today",
   "filter-due-tomorrow": "Due tomorrow",
   "filter-due-this-week": "Due this week",

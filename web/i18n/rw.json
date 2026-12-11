@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "Shungura ukurikije umunyamuryango",
+  "filter-assignee-label": "Shungura ukurikije uwashinzwe",
+  "filter-creator-label": "Shungura ukurikije Uwaremye",
+  "filter-no-member": "Nta munyamuryango",
+  "filter-no-assignee": "Nta washizweho",
   "filter-due-today": "Igihe ntarengwa ni uyu munsi",
   "filter-due-tomorrow": "Igihe ntarengwa ni ejo",
   "filter-due-this-week": "Igihe ntarengwa ni iki cyumweru",

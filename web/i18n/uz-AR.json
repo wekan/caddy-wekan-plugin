@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "اعضا بۉییچه فیلترلش",
+  "filter-assignee-label": "بیلگیلنگن شخص بۉییچه فیلترلش",
+  "filter-creator-label": "بیلگیلنگن شخص بۉییچه یرتووچی",
+  "filter-no-member": "اعضا یۉق",
+  "filter-no-assignee": "وکیل یۉق",
   "filter-due-today": "مدتی بوگون",
   "filter-due-tomorrow": "ایرته‌گه",
   "filter-due-this-week": "بو هفته تۉلنه‌دی",

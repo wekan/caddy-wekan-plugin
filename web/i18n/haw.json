@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "kānana na lālā",
+  "filter-assignee-label": "kānana na akakikanee",
+  "filter-creator-label": "kānana na kaleakola",
+  "filter-no-member": "ʻaʻole lālā",
+  "filter-no-assignee": "ʻaʻole akakikanee",
   "filter-due-today": "kue i kēia lā",
   "filter-due-tomorrow": "kue ʻapōpō",
   "filter-due-this-week": "kue kēia pule",

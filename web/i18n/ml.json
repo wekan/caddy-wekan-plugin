@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "അംഗം അനുസരിച്ച് ഫിൽട്ടർ ചെയ്യുക",
+  "filter-assignee-label": "ചുമതലപ്പെടുത്തിയ വ്യക്തി പ്രകാരം ഫിൽട്ടർ ചെയ്യുക",
+  "filter-creator-label": "ചുമതലപ്പെടുത്തിയ വ്യക്തി പ്രകാരം ഫിൽട്ടർ സ്രഷ്ടാവ്",
+  "filter-no-member": "അംഗമില്ല",
+  "filter-no-assignee": "ചുമതലപ്പെടുത്തിയ വ്യക്തിയില്ല",
   "filter-due-today": "ഇന്ന് അവസാനിക്കുന്നു",
   "filter-due-tomorrow": "നാളെ അവസാനിക്കുന്നു",
   "filter-due-this-week": "ഈ ആഴ്ച അവസാനിക്കുന്നു",

@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "lo'wI'mo' De' wIv",
+  "filter-assignee-label": "Qu' Hevbogh lo'wI'mo' De' wIv",
+  "filter-creator-label": "chenmoHwI'mo' De' wIv",
+  "filter-no-member": "lo'wI' Hutlh",
+  "filter-no-assignee": "Qu' Hevbogh lo'wI' Hutlh",
   "filter-due-today": "DaHjaj qaSnIS",
   "filter-due-tomorrow": "wa'leS qaSnIS",
   "filter-due-this-week": "Hoghvam qaSnIS",

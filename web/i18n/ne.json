@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "सदस्यद्वारा फिल्टर गर्नुहोस्",
+  "filter-assignee-label": "जिम्मेवार व्यक्तिद्वारा फिल्टर गर्नुहोस्",
+  "filter-creator-label": "जिम्मेवार व्यक्तिद्वारा फिल्टर सिर्जनाकर्ता",
+  "filter-no-member": "सदस्य छैन",
+  "filter-no-assignee": "जिम्मेवार व्यक्ति छैन",
   "filter-due-today": "आज अन्तिम मिति",
   "filter-due-tomorrow": "भोलि अन्तिम मिति",
   "filter-due-this-week": "यो हप्ता अन्तिम मिति",

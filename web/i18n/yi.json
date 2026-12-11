@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "פילטער לויט מיטגליד",
+  "filter-assignee-label": "פילטער לויט די אָנגעשטעלטער",
+  "filter-creator-label": "פילטער לויט די באשעפער",
+  "filter-no-member": "קיין מיטגליד",
+  "filter-no-assignee": "ניט קיין אָנגעשטעלטער",
   "filter-due-today": "רעכט הייַנט",
   "filter-due-tomorrow": "פעליק מארגן",
   "filter-due-this-week": "פעליק דעם וואָך",

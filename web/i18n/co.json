@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "Filtrà secondu u membru",
+  "filter-assignee-label": "Filtrà secondu u risponsabile",
+  "filter-creator-label": "Filtrà secondu u creatore",
+  "filter-no-member": "Nisun membru",
+  "filter-no-assignee": "Nisuna persona assignata",
   "filter-due-today": "Scade oghje",
   "filter-due-tomorrow": "Scade dumane",
   "filter-due-this-week": "Scade sta settimana",

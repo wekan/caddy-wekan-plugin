@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "ميمبر موجب ڇاڻي ڏسو",
+  "filter-assignee-label": "مقرر ٿيل ماڻهو موجب ڇاڻي ڏسو",
+  "filter-creator-label": "مقرر ٿيل ماڻهو موجب ڇاڻي ٺاهيندڙ",
+  "filter-no-member": "ڪو ميمبر ناهي",
+  "filter-no-assignee": "ڪو مقرر ٿيل ماڻهو ناهي",
   "filter-due-today": "اڄ مقرر",
   "filter-due-tomorrow": "سڀاڻي مقرر",
   "filter-due-this-week": "هن هفتي مقرر",

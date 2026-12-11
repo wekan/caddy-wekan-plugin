@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "Chuja kulingana na mwanachama",
+  "filter-assignee-label": "Chuja kulingana na mkabidhiwa",
+  "filter-creator-label": "Chuja kulingana na Muumba",
+  "filter-no-member": "Hakuna mwanachama",
+  "filter-no-assignee": "Hakuna mkabidhiwa",
   "filter-due-today": "Inadaiwa leo",
   "filter-due-tomorrow": "Italipwa kesho",
   "filter-due-this-week": "Kutokana na wiki hii",

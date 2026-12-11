@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "Filtra secondo il membro",
+  "filter-assignee-label": "Filtra secondo l'assegnatario",
+  "filter-creator-label": "Filtra secondo Creatore",
+  "filter-no-member": "Nessun membro",
+  "filter-no-assignee": "Nessun assegnatario",
   "filter-due-today": "Scade oggi",
   "filter-due-tomorrow": "Scade domani",
   "filter-due-this-week": "Scade questa settimana",

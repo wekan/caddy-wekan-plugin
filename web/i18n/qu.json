@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "Ayllumasiwan suysuy",
+  "filter-assignee-label": "Churasqawan suysuy",
+  "filter-creator-label": "Ruwaqwan suysuy",
+  "filter-no-member": "Mana ayllumasiyuq",
+  "filter-no-assignee": "Mana churasqayuq",
   "filter-due-today": "Kunan p'unchaw tukukun",
   "filter-due-tomorrow": "Paqarin tukukun",
   "filter-due-this-week": "Kay semanapi tukukun",

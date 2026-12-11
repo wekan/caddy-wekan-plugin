@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "Nach Nutzer filtern",
+  "filter-assignee-label": "Nach Zuordnung filtern",
+  "filter-creator-label": "Nach Zuordnung Ersteller",
+  "filter-no-member": "Kein Mitglied",
+  "filter-no-assignee": "Nicht zugewiesen",
   "filter-due-today": "Heute fällig",
   "filter-due-tomorrow": "Morgen fällig",
   "filter-due-this-week": "Diese Woche fällig",

@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "Filtreadzã dupã membru",
+  "filter-assignee-label": "Filtreadzã dupã persoana atribuitã",
+  "filter-creator-label": "Filtreadzã dupã creator",
+  "filter-no-member": "Fãrã membru",
+  "filter-no-assignee": "Fãrã responsabil",
   "filter-due-today": "Limita easti adzã",
   "filter-due-tomorrow": "Limita easti mãni",
   "filter-due-this-week": "Scadi aestã sãptãmãnã",

@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "Издвој по надлежном сараднику",
+  "filter-assignee-label": "Издвој по пуномоћнику",
+  "filter-creator-label": "Издвој по Оснивач",
+  "filter-no-member": "Нико није надлежан",
+  "filter-no-assignee": "Где никоме није дата пуномоћ",
   "filter-due-today": "Где рок истиче данас",
   "filter-due-tomorrow": "Где рок истиче сутрадан",
   "filter-due-this-week": "Где рок истиче ове недеље",

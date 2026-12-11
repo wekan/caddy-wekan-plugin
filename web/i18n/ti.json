@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "ብኣባል ኣጻሪ",
+  "filter-assignee-label": "ብተመዳቢ ኣጻሪ",
+  "filter-creator-label": "ብተመዳቢ ፈጣሪ",
+  "filter-no-member": "ኣባል የለን",
+  "filter-no-assignee": "ተመዳቢ የለን",
   "filter-due-today": "ሎሚ ገደቡ ዝኣክል",
   "filter-due-tomorrow": "ጽባሕ ገደቡ ዝኣክል",
   "filter-due-this-week": "ኣብዚ ሰሙን ገደቡ ዝኣክል",

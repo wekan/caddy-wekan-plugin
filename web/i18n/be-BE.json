@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "Фільтраваць па ўдзельніку",
+  "filter-assignee-label": "Фільтраваць па прызначаным",
+  "filter-creator-label": "Фільтраваць па Стваральнік",
+  "filter-no-member": "Без удзельніка",
+  "filter-no-assignee": "Без прызначанага",
   "filter-due-today": "Тэрмін сёння",
   "filter-due-tomorrow": "Тэрмін заўтра",
   "filter-due-this-week": "Тэрмін на гэтым тыдні",

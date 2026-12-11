@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "Tapis mengikut ahli",
+  "filter-assignee-label": "Tapis mengikut penerima tugasan",
+  "filter-creator-label": "Tapis mengikut penerima Pencipta",
+  "filter-no-member": "tiada ahli",
+  "filter-no-assignee": "tiada penerima tugas",
   "filter-due-today": "Tamat Hari ini",
   "filter-due-tomorrow": "Tamat eso",
   "filter-due-this-week": "Tamat minggu ini",

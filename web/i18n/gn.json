@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "Embogua rehegua rupive",
+  "filter-assignee-label": "Embogua oñeme'ẽva rupive",
+  "filter-creator-label": "Embogua oñeme'ẽva Apohára",
+  "filter-no-member": "Rehegua'ỹre",
+  "filter-no-assignee": "Oñeme'ẽva'ỹre",
   "filter-due-today": "Ára paha ko árape",
   "filter-due-tomorrow": "Ára paha ko'ẽrõ",
   "filter-due-this-week": "Ára paha ko arapokõindýpe",

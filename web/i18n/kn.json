@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "ಸದಸ್ಯರ ಪ್ರಕಾರ ಶೋಧಿಸಿ",
+  "filter-assignee-label": "ನಿಯೋಜಿತರ ಪ್ರಕಾರ ಶೋಧಿಸಿ",
+  "filter-creator-label": "ನಿಯೋಜಿತರ ಪ್ರಕಾರ ರಚಿಸಿದವರು",
+  "filter-no-member": "ಸದಸ್ಯರಿಲ್ಲ",
+  "filter-no-assignee": "ನಿಯೋಜಿತರಿಲ್ಲ",
   "filter-due-today": "ಇಂದು ಕೊನೆಯ ದಿನ",
   "filter-due-tomorrow": "ನಾಳೆ ಕೊನೆಯ ದಿನ",
   "filter-due-this-week": "ಈ ವಾರ ಕೊನೆಯ ದಿನ",

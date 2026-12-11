@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "Yaraan piltterissa",
+  "filter-assignee-label": "Oosoy imettidoogaan piltterissa",
+  "filter-creator-label": "Medhidaagaan piltterissa",
+  "filter-no-member": "Yaraay baawa",
+  "filter-no-assignee": "Oosoy imettidoogee baawa",
   "filter-due-today": "Hachchi wurssettees",
   "filter-due-tomorrow": "Wonttetta wurssettees",
   "filter-due-this-week": "Ha saaminttan wurssettees",

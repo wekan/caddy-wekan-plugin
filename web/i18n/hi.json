@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "सदस्य द्वारा फ़िल्टर करें",
+  "filter-assignee-label": "संपत्ति-भागी द्वारा फ़िल्टर करें",
+  "filter-creator-label": "संपत्ति-भागी द्वारा फ़िल्टर निर्माता",
+  "filter-no-member": "No सदस्य",
+  "filter-no-assignee": "कोई अभिहस्तांकिती नहीं",
   "filter-due-today": "आज नियत",
   "filter-due-tomorrow": "कल नियत",
   "filter-due-this-week": "इस सप्ताह नियत",

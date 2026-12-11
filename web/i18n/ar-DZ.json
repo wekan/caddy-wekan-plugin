@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "التصفية حسب العضو",
+  "filter-assignee-label": "تصفية حسب المكلّف",
+  "filter-creator-label": "التصفية حسب المنشئ",
+  "filter-no-member": "ليس هناك أي عضو",
+  "filter-no-assignee": "لا يوجد مُكلَّف",
   "filter-due-today": "مستحق اليوم",
   "filter-due-tomorrow": "مستحقة غدًا",
   "filter-due-this-week": "مستحقة هذا الأسبوع",

@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "Sivanina araka ny mpikambana",
+  "filter-assignee-label": "Sivanina araka ny voatendry",
+  "filter-creator-label": "Sivanina araka ny Mpamorona",
+  "filter-no-member": "Tsy misy mpikambana",
+  "filter-no-assignee": "Tsy misy voatendry",
   "filter-due-today": "Voatondro anio",
   "filter-due-tomorrow": "Voatondro rahampitso",
   "filter-due-this-week": "Voatondro amin'ity herinandro ity",

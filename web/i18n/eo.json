@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "Filtri laŭ membro",
+  "filter-assignee-label": "Filtri laŭ atribuito",
+  "filter-creator-label": "Filtri laŭ kreinto",
+  "filter-no-member": "Nenia membro",
+  "filter-no-assignee": "Neniu atribuito",
   "filter-due-today": "Limdato hodiaŭ",
   "filter-due-tomorrow": "Limdato morgaŭ",
   "filter-due-this-week": "Limdato ĉi-semajne",

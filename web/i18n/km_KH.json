@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "ត្រងតាមសមាជិក",
+  "filter-assignee-label": "ត្រងតាមអ្នកទទួល",
+  "filter-creator-label": "ត្រងតាមអ្នកទទួល (អ្នកបង្កើត)",
+  "filter-no-member": "គ្មានសមាជិក",
+  "filter-no-assignee": "គ្មានអ្នកចាត់តាំងទេ។",
   "filter-due-today": "ដល់កំណត់ថ្ងៃនេះ",
   "filter-due-tomorrow": "ដល់​ថ្ងៃ​ស្អែក",
   "filter-due-this-week": "ដល់សប្តាហ៍នេះ។",

@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "वांगडी प्रमाणें गाळात",
+  "filter-assignee-label": "नेमिल्ल्या व्यक्ती प्रमाणें गाळात",
+  "filter-creator-label": "नेमिल्ल्या व्यक्ती प्रमाणें निर्मातो",
+  "filter-no-member": "वांगडी ना",
+  "filter-no-assignee": "नेमिल्लो कोणूच ना",
   "filter-due-today": "आयज निमाणें",
   "filter-due-tomorrow": "फाल्यां निमाणें",
   "filter-due-this-week": "ह्या सप्तकांत निमाणें",

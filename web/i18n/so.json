@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "Ku shaandhee xubinta",
+  "filter-assignee-label": "Ku shaandhee qofka loo xilsaaray",
+  "filter-creator-label": "Ku shaandhee qofka loo Abuure",
+  "filter-no-member": "Xubin ma jiro",
+  "filter-no-assignee": "Qof loo xilsaaray ma jiro",
   "filter-due-today": "Maanta kama dambays ah",
   "filter-due-tomorrow": "Berri kama dambays ah",
   "filter-due-this-week": "Toddobaadkan kama dambays ah",

@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "Siiwtu e tergal",
+  "filter-assignee-label": "Siiwtu e halfinaaɗo",
+  "filter-creator-label": "Siiwtu e Cosɗo",
+  "filter-no-member": "Alaa tergal",
+  "filter-no-assignee": "Alaa halfinaaɗo",
   "filter-due-today": "Timmugol hande",
   "filter-due-tomorrow": "Timmugol janngo",
   "filter-due-this-week": "Timmugol yontere ndee",

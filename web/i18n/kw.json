@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "Hidla dre esel",
+  "filter-assignee-label": "Hidla dre berson arghadowys",
+  "filter-creator-label": "Hidla dre berson Gwruthyler",
+  "filter-no-member": "Esel vyth",
+  "filter-no-assignee": "Person arghadowys vyth",
   "filter-due-today": "Termyn hedhyw",
   "filter-due-tomorrow": "Termyn avorow",
   "filter-due-this-week": "Termyn an seythen ma",

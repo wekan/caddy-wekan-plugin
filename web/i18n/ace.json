@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "Saréng meunurôt anggota",
+  "filter-assignee-label": "Saring meunurot nyang geubri tugas",
+  "filter-creator-label": "Saring meunurot nyang peugot",
+  "filter-no-member": "Hana anggota",
+  "filter-no-assignee": "Hana nyang geubri buët",
   "filter-due-today": "Bataih watèë uroe nyoe",
   "filter-due-tomorrow": "Tempo singoh",
   "filter-due-this-week": "Tempo minggu nyoe",

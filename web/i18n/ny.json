@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "Sefani potengera membala",
+  "filter-assignee-label": "Sefani potengera wopatsidwa ntchito",
+  "filter-creator-label": "Sefani potengera wopatsidwa Wopanga",
+  "filter-no-member": "Palibe membala",
+  "filter-no-assignee": "Palibe wopatsidwa ntchito",
   "filter-due-today": "Zomalizira lero",
   "filter-due-tomorrow": "Zomalizira mawa",
   "filter-due-this-week": "Zomalizira sabata ino",

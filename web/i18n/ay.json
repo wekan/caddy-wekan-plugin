@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "susuña by miembro",
+  "filter-assignee-label": "susuña by assignee",
+  "filter-creator-label": "susuña by Aymar aruna: Creator",
+  "filter-no-member": "janiwa miembro",
+  "filter-no-assignee": "janiwa assignee",
   "filter-due-today": "tukuyañ today",
   "filter-due-tomorrow": "tukuyañ tomorrow",
   "filter-due-this-week": "tukuyañ aka week",

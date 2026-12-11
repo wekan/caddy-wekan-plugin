@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "Üyeye göre filtrele",
+  "filter-assignee-label": "Atanana göre filtrele",
+  "filter-creator-label": "Atanana göre Oluşturan",
+  "filter-no-member": "Üyesi olmayan",
+  "filter-no-assignee": "Atanmayan",
   "filter-due-today": "Son tarihi bügün",
   "filter-due-tomorrow": "Son tarihi yarın",
   "filter-due-this-week": "Son tarihi bu hafta",

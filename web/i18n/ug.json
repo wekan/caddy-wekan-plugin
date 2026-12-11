@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "ئەزا تەرىپىدىن سۈزۈڭ",
+  "filter-assignee-label": "تاپشۇرۇۋالغۇچى تەرىپىدىن سۈزۈڭ",
+  "filter-creator-label": "تاپشۇرۇۋالغۇچى تەرىپىدىن ياراتقۇچى",
+  "filter-no-member": "ئەزا يوق",
+  "filter-no-assignee": "تاپشۇرۇۋالغۇچى يوق",
   "filter-due-today": "بۈگۈن",
   "filter-due-tomorrow": "ئەتە",
   "filter-due-this-week": "بۇ ھەپتە",

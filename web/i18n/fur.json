@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "Filtra secondo il membris",
+  "filter-assignee-label": "Filtre par assegnât",
+  "filter-creator-label": "Filtra secondo Creetoris",
+  "filter-no-member": "Nessun membris",
+  "filter-no-assignee": "Nissun assegnât",
   "filter-due-today": "Scade vuê",
   "filter-due-tomorrow": "Scade doman",
   "filter-due-this-week": "Scade cheste setemane",

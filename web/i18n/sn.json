@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "sefa na nhengo",
+  "filter-assignee-label": "Sefa newapihwa basa",
+  "filter-creator-label": "Sefa nemugadziri",
+  "filter-no-member": "kwete nhengo",
+  "filter-no-assignee": "Hapana wapihwa basa",
   "filter-due-today": "Inopera nhasi",
   "filter-due-tomorrow": "Inopera mangwana",
   "filter-due-this-week": "Inopera vhiki ino",

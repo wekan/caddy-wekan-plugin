@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "Muyungurura ukoresheje umunywanyi",
+  "filter-assignee-label": "Muyungurura ukoresheje uwashinzwe",
+  "filter-creator-label": "Muyungurura ukoresheje Uwabiremye",
+  "filter-no-member": "Nta munywanyi",
+  "filter-no-assignee": "Nta washizweho",
   "filter-due-today": "Bitegekanijwe uno musi",
   "filter-due-tomorrow": "Bitegekanijwe ejo",
   "filter-due-this-week": "Bitegekanijwe muri ino ndwi",

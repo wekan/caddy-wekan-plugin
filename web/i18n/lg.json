@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "Sengeka nga memba",
+  "filter-assignee-label": "Sengeka nga assignee",
+  "filter-creator-label": "Sengeka nga Omutonzi",
+  "filter-no-member": "Nedda memba",
+  "filter-no-assignee": "Nedda assignee",
   "filter-due-today": "Due leero",
   "filter-due-tomorrow": "Due enkya",
   "filter-due-this-week": "Due kino wiiki",

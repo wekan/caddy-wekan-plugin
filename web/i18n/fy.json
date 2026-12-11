@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "Filterje op lid",
+  "filter-assignee-label": "Filterje op oannimmer",
+  "filter-creator-label": "Filterje op Skepper",
+  "filter-no-member": "Gjin lid",
+  "filter-no-assignee": "Gjin assignee",
   "filter-due-today": "Foar hjoed",
   "filter-due-tomorrow": "Moarn foarby",
   "filter-due-this-week": "Foar dizze wike",

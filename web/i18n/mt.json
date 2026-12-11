@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "Iffiltra skont il-membru",
+  "filter-assignee-label": "Iffiltra skont il-persuna assenjata",
+  "filter-creator-label": "Iffiltra skont il-kreatur",
+  "filter-no-member": "Le membru",
+  "filter-no-assignee": "Le assignee",
   "filter-due-today": "Jiskadu llum",
   "filter-due-tomorrow": "Jiskadu għada",
   "filter-due-this-week": "Jiskadu din il-ġimgħa",

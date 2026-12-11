@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "Tace ta memba",
+  "filter-assignee-label": "Tace ta wanda aka ba",
+  "filter-creator-label": "Tace ta wanda aka Mai ƙirƙira",
+  "filter-no-member": "Babu memba",
+  "filter-no-assignee": "Babu wanda aka ba",
   "filter-due-today": "Ya ƙare yau",
   "filter-due-tomorrow": "Ya ƙare gobe",
   "filter-due-this-week": "Ya ƙare wannan makon",

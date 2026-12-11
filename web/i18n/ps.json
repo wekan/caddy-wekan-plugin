@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "د غړي له مخې چاڼ کړئ",
+  "filter-assignee-label": "د ټاکل شوي کس له مخې چاڼ کړئ",
+  "filter-creator-label": "د ټاکل شوي کس له مخې چاڼ جوړوونکی",
+  "filter-no-member": "غړی نشته",
+  "filter-no-assignee": "ټاکل شوی کس نشته",
   "filter-due-today": "نن يې وروستۍ نېټه ده",
   "filter-due-tomorrow": "سبا يې وروستۍ نېټه ده",
   "filter-due-this-week": "دا اونۍ يې وروستۍ نېټه ده",

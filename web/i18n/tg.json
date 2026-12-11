@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "Полоиш аз рӯи аъзо",
+  "filter-assignee-label": "Полоиш аз рӯи иҷрокунанда",
+  "filter-creator-label": "Полоиш аз рӯи Созанда",
+  "filter-no-member": "Бе аъзо",
+  "filter-no-assignee": "Бе иҷрокунанда",
   "filter-due-today": "Муҳлат имрӯз",
   "filter-due-tomorrow": "Муҳлат пагоҳ",
   "filter-due-this-week": "Муҳлат ин ҳафта",

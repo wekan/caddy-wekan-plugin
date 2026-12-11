@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "Sefa ka leloko",
+  "filter-assignee-label": "Sefa ka moabelwa",
+  "filter-creator-label": "Sefa ka Modiri",
+  "filter-no-member": "Ga go na leloko",
+  "filter-no-assignee": "Ga go na moabelwa",
   "filter-due-today": "E tshwanetse go wediwa gompieno",
   "filter-due-tomorrow": "E tshwanetse go wediwa kamoso",
   "filter-due-this-week": "E tshwanetse go wediwa mo bekeng eno",

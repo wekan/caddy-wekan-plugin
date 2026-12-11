@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "Suodata jäsen",
+  "filter-assignee-label": "Suodata käsittelijä",
+  "filter-creator-label": "Suodata Luoja",
+  "filter-no-member": "Ei jäseniä",
+  "filter-no-assignee": "Ei käsittelijää",
   "filter-due-today": "Erääntyy tänään",
   "filter-due-tomorrow": "Erääntyy huomenna",
   "filter-due-this-week": "Erääntyy tällä viikolla",

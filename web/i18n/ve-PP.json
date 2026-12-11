@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "Puhtasta ühtnikan mödhe",
+  "filter-assignee-label": "Puhtasta märitud kävutajan mödhe",
+  "filter-creator-label": "Puhtasta tegijan mödhe",
+  "filter-no-member": "Ei ole ühtnikad",
+  "filter-no-assignee": "Ei ole märitud kävutajad",
   "filter-due-today": "Märaig tämbei",
   "filter-due-tomorrow": "Märaig homen",
   "filter-due-this-week": "Märaig täl nedalil",

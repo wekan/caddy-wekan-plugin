@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "အဖွဲ့ဝင်ဖြင့် စစ်ထုတ်ရန်",
+  "filter-assignee-label": "တာဝန်ပေးခံရသူဖြင့် စစ်ထုတ်ရန်",
+  "filter-creator-label": "တာဝန်ပေးခံရသူဖြင့် ဖန်တီးသူ",
+  "filter-no-member": "အဖွဲ့ဝင်မရှိ",
+  "filter-no-assignee": "တာဝန်ပေးခံရသူမရှိ",
   "filter-due-today": "ယနေ့ သတ်မှတ်ရက်",
   "filter-due-tomorrow": "မနက်ဖြန် သတ်မှတ်ရက်",
   "filter-due-this-week": "ဤအပတ် သတ်မှတ်ရက်",

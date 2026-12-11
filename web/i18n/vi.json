@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "Lọc theo thành viên",
+  "filter-assignee-label": "Lọc theo người được giao",
+  "filter-creator-label": "Lọc theo người được Người tạo",
+  "filter-no-member": "Không có thành viên",
+  "filter-no-assignee": "Không có người được giao",
   "filter-due-today": "Đến hạn hôm nay",
   "filter-due-tomorrow": "Đến hạn vào ngày mai",
   "filter-due-this-week": "Đến hạn trong tuần này",

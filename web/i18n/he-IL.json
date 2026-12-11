@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "סינון לפי חבר",
+  "filter-assignee-label": "סינון לפי הקצאה",
+  "filter-creator-label": "סינון לפי יוצר",
+  "filter-no-member": "אין חבר כזה",
+  "filter-no-assignee": "אין אחראי",
   "filter-due-today": "מועד הסיום הוא היום",
   "filter-due-tomorrow": "מועד הסיום הוא מחר",
   "filter-due-this-week": "מועד הסיום הוא השבוע",

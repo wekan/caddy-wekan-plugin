@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "Filtriraj prema članu",
+  "filter-assignee-label": "Filtriraj prema zaduženoj osobi",
+  "filter-creator-label": "Filtriraj prema autoru",
+  "filter-no-member": "Bez korisnika",
+  "filter-no-assignee": "Bez zadužene osobe",
   "filter-due-today": "Rok danas",
   "filter-due-tomorrow": "Rok sutra",
   "filter-due-this-week": "Rok ovaj tjedan",

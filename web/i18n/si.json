@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "සාමාජිකයා අනුව පෙරහන් කරන්න",
+  "filter-assignee-label": "පැවරුම්ලාභියා අනුව පෙරහන් කරන්න",
+  "filter-creator-label": "පැවරුම්ලාභියා අනුව පෙරහන් නිර්මාතෘ",
+  "filter-no-member": "සාමාජිකයෙකු නැත",
+  "filter-no-assignee": "පැවරුම්ලාභියෙකු නැත",
   "filter-due-today": "අද නියමිතයි",
   "filter-due-tomorrow": "හෙට නියමිතයි",
   "filter-due-this-week": "මෙම සතියේ නියමිතයි",

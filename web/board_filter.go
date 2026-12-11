@@ -34,7 +34,18 @@ var boardDateFields = []boardDateField{
 	{"startAt", "card-start"}, {"dueAt", "card-due"}, {"endAt", "card-end"}, {"listEnteredAt", "filter-date-range-list-entry"},
 }
 
+type peopleFilterGroup struct {
+	Key, Label, Empty string
+}
+
+var peopleFilterGroups = []peopleFilterGroup{
+	{"member", "filter-member-label", "filter-no-member"},
+	{"assignee", "filter-assignee-label", "filter-no-assignee"},
+	{"creator", "filter-creator-label", ""},
+}
+
 type boardFilter struct {
+	People                          map[string][]string
 	DateField, DateFrom, DateTo     string
 	DateMissing                     bool
 	DateSelector, DueSelector       bson.M
@@ -131,11 +142,21 @@ func parseBoardFilter(q url.Values, b *Board) boardFilter {
 	}
 	f.Labels = ids(q.Get("labels"), true)
 	f.Excluded = ids(q.Get("xlabels"), false)
+	f.People = make(map[string][]string)
+	for _, group := range peopleFilterGroups {
+		for _, id := range strings.Split(q.Get(group.Key), ",") {
+			member := b.member(id)
+			if ((id == noLabel && group.Empty != "") || (member != nil && member.IsActive)) &&
+				!contains(f.People[group.Key], id) {
+				f.People[group.Key] = append(f.People[group.Key], id)
+			}
+		}
+	}
 	return f
 }
 
 func (f boardFilter) active() bool {
-	return f.DueSelector != nil || f.DateSelector != nil || f.CreatedRecency != "" || f.ModifiedRecency != "" || f.Text != "" || len(f.Labels) > 0 || f.NoLabel || len(f.Excluded) > 0
+	return len(f.People) > 0 || f.DueSelector != nil || f.DateSelector != nil || f.CreatedRecency != "" || f.ModifiedRecency != "" || f.Text != "" || len(f.Labels) > 0 || f.NoLabel || len(f.Excluded) > 0
 }
 
 // labelSelector is WeKan's: the chosen labels - any of them, or all of them in
@@ -170,6 +191,19 @@ func (f boardFilter) labelSelector() bson.M {
 // boardFilterSelector matches a board's cards by labels and searchable text.
 func (s *Server) boardFilterSelector(ctx context.Context, boardID string, f boardFilter) bson.M {
 	sel := bson.A{bson.M{"boardId": eq(boardID)}, f.labelSelector()}
+	for key, field := range map[string]string{"member": "members", "assignee": "assignees", "creator": "userId"} {
+		var choices bson.A
+		for _, id := range f.People[key] {
+			if id == noLabel {
+				choices = append(choices, bson.M{field: nil}, bson.M{field: bson.M{"$size": 0}})
+			} else {
+				choices = append(choices, bson.M{field: eq(id)})
+			}
+		}
+		if len(choices) > 0 {
+			sel = append(sel, bson.M{"$or": choices})
+		}
+	}
 	if f.DueSelector != nil {
 		sel = append(sel, f.DueSelector)
 	}

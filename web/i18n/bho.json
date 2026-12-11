@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "सदस्य से छाँटीं",
+  "filter-assignee-label": "सौंपल व्यक्ति से छाँटीं",
+  "filter-creator-label": "सौंपल व्यक्ति से बनावे वाला",
+  "filter-no-member": "कवनो सदस्य नइखे",
+  "filter-no-assignee": "केहू के ना सौंपल",
   "filter-due-today": "आज नियत बा",
   "filter-due-tomorrow": "काल्हु नियत बा",
   "filter-due-this-week": "एही हफ्ता नियत बा",

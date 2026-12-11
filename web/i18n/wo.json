@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "Fëltar ci bokkkat",
+  "filter-assignee-label": "Fëltar ci ki ñu sas",
+  "filter-creator-label": "Fëltar ci ki sos",
+  "filter-no-member": "Amul yoon ci bokkkat yi",
+  "filter-no-assignee": "Pas de personne assignée",
   "filter-due-today": "War na jeex tey",
   "filter-due-tomorrow": "Suru ñu tollu",
   "filter-due-this-week": "War na jeex ci ayu-bés bii",

@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "Әгъза буенча фильтрлау",
+  "filter-assignee-label": "Җаваплы кеше буенча фильтрлау",
+  "filter-creator-label": "Төзүче буенча фильтрлау",
+  "filter-no-member": "Әгъза юк",
+  "filter-no-assignee": "Җаваплы кеше юк",
   "filter-due-today": "Үтәү вакыты бүген",
   "filter-due-tomorrow": "Үтәү вакыты иртәгә",
   "filter-due-this-week": "Үтәү вакыты бу атнада",

@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "Wepụta site na onye otu",
+  "filter-assignee-label": "Wepụta site n'aka onye ọrụ",
+  "filter-creator-label": "Wepụta site n'aka onye Onye Okike",
+  "filter-no-member": "Enweghị onye otu",
+  "filter-no-assignee": "Enweghị onye ọrụ",
   "filter-due-today": "Ekwesịrị taa",
   "filter-due-tomorrow": "Ekwesịrị echi",
   "filter-due-this-week": "N'ihi izu a",

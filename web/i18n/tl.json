@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "Salain ni miyembro",
+  "filter-assignee-label": "Salain ni itinalaga",
+  "filter-creator-label": "Salain ni Lumikha",
+  "filter-no-member": "Hindi miyembro",
+  "filter-no-assignee": "Hindi itinalaga",
   "filter-due-today": "Takda ngayon",
   "filter-due-tomorrow": "Takda bukas",
   "filter-due-this-week": "Takda ito linggo",

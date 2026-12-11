@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "ⵣⵉⵣⴷⵉⴳ ⵙ ⵓⴳⵎⴰⵎ",
+  "filter-assignee-label": "ⵣⵉⵣⴷⵉⴳ ⵙ ⵓⴼⴳⴰⵏ ⵉ ⵎⵉ ⵜⵜⵓⴼⴽⴰ ⵜⴰⴽⴰⵕⴹⴰ",
+  "filter-creator-label": "ⵣⵉⵣⴷⵉⴳ ⵙ ⵓⵎⵙⵏⴼⵍⵓⵍ",
+  "filter-no-member": "ⵓⵔ ⵉⵍⵍⵉ ⵓⴳⵎⴰⵎ",
+  "filter-no-assignee": "ⵓⵔ ⵉⵍⵍⵉ ⵓⴼⴳⴰⵏ ⵉ ⵎⵉ ⵜⵜⵓⴼⴽⴰ ⵜⴰⴽⴰⵕⴹⴰ",
   "filter-due-today": "ⴰⵙⴰⴽⵓⴷ ⴰⵎⴳⴳⴰⵔⵓ: ⴰⵙⵙⴰ",
   "filter-due-tomorrow": "ⴰⵙⴰⴽⵓⴷ ⴰⵎⴳⴳⴰⵔⵓ: ⴰⵙⴽⴽⴰ",
   "filter-due-this-week": "ⴰⵙⴰⴽⵓⴷ ⴰⵎⴳⴳⴰⵔⵓ: ⵉⵎⴰⵍⴰⵙⵙ ⴰⴷ",

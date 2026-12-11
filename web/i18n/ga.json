@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "Scag de réir baill",
+  "filter-assignee-label": "Scag de réir sannaitheora",
+  "filter-creator-label": "Scag de réir Cruthaitheoir",
+  "filter-no-member": "Gan ball",
+  "filter-no-assignee": "Gan sannaitheoir",
   "filter-due-today": "Le bheith críochnaithe inniu",
   "filter-due-tomorrow": "Le bheith críochnaithe amárach",
   "filter-due-this-week": "Le bheith críochnaithe an tseachtain seo",

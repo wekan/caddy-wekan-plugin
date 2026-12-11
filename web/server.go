@@ -200,7 +200,8 @@ var funcs = template.FuncMap{
 	// subject ends with its demonstrative, so the name comes first.
 	"nameBeforeSubject": func(lang string) bool { return regexp.MustCompile(`(?i)^eu(?:[-_]|$)`).MatchString(lang) },
 	// watching is whether the user is one of the watchers.
-	"watching": func(u *User, watchers []string) bool { return u != nil && slices.Contains(watchers, u.ID) },
+	"filterHasPerson": slices.Contains[[]string, string],
+	"watching":        func(u *User, watchers []string) bool { return u != nil && slices.Contains(watchers, u.ID) },
 	// starred is whether the board is one of the user's favorites.
 	"starred": func(u *User, id string) bool { return u != nil && slices.Contains(u.Profile.StarredBoards, id) },
 }
@@ -1079,6 +1080,8 @@ func (s *Server) boardPage(w http.ResponseWriter, r *http.Request, u *User) {
 	// What to include: every section, as WeKan's selection starts.
 	data["ExportFields"], data["ExportFieldsAll"] = exportFieldRows(lang), strings.Join(exportFieldKeys, ",")
 	data["WatchLevel"] = s.watchLevel(r.Context(), b.ID, u.ID)
+	data["PeopleFilterGroups"] = peopleFilterGroups
+	data["PeopleFilterValues"] = cardFilter.People
 	data["SidebarMembers"] = s.sidebarMembers(r, b, u)
 	data["Archived"] = s.archivedItems(r, b, lang)
 	// A restore its list refused: that card's popup, opened on load.

@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "Üzvə görə süzün",
+  "filter-assignee-label": "Təyin edilmiş şəxsə görə süzün",
+  "filter-creator-label": "Təyin edilmiş şəxsə görə Yaradan",
+  "filter-no-member": "Üzv yoxdur",
+  "filter-no-assignee": "Təyinatlı yoxdur",
   "filter-due-today": "Bu günə qədər",
   "filter-due-tomorrow": "Sabahdır",
   "filter-due-this-week": "Bu həftə ödəniləcək",

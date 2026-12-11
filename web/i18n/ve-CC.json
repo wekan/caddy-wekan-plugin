@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "Filtra par membro",
+  "filter-assignee-label": "Filtra par asegnatario",
+  "filter-creator-label": "Filtra par creador",
+  "filter-no-member": "Gnissun membro",
+  "filter-no-assignee": "Gnissun asegnatario",
   "filter-due-today": "Scade ancuo",
   "filter-due-tomorrow": "Scade doman",
   "filter-due-this-week": "Scade sta setimana",

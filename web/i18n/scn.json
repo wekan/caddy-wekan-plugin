@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "Filtra secondo lu membro",
+  "filter-assignee-label": "Filtra pi assignatu",
+  "filter-creator-label": "Filtra pi Criaturi",
+  "filter-no-member": "Nessnu membro",
+  "filter-no-assignee": "Nessnu assegnatario",
   "filter-due-today": "Scadi oi",
   "filter-due-tomorrow": "Scadi dumani",
   "filter-due-this-week": "Scade chista settimana",

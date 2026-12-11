@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "በአባል አጣራ",
+  "filter-assignee-label": "በተመዳቢ አጣራ",
+  "filter-creator-label": "በተመዳቢ ፈጣሪ",
+  "filter-no-member": "አባል የለም",
+  "filter-no-assignee": "ተመዳቢ የለም",
   "filter-due-today": "ዛሬ የሚያበቃ",
   "filter-due-tomorrow": "ነገ የሚያበቃ",
   "filter-due-this-week": "በዚህ ሳምንት የሚያበቃ",

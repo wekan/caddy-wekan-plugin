@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "メンバーによるフィルタ",
+  "filter-assignee-label": "担当書によるフィルタ",
+  "filter-creator-label": "担当書によるフィルタ (作成者)",
+  "filter-no-member": "メンバーなし",
+  "filter-no-assignee": "担当者なし",
   "filter-due-today": "本日期限",
   "filter-due-tomorrow": "明日期限",
   "filter-due-this-week": "今週期限",

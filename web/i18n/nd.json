@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "Hlunga ngelunga",
+  "filter-assignee-label": "Hlunga ngowabelweyo",
+  "filter-creator-label": "Hlunga Umdali",
+  "filter-no-member": "Akula lunga",
+  "filter-no-assignee": "Akula owabelweyo",
   "filter-due-today": "Kuphela lamuhla",
   "filter-due-tomorrow": "Kuphela kusasa",
   "filter-due-this-week": "Kuphela kuleli viki",

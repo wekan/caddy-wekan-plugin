@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "Filtrar tenor commember",
+  "filter-assignee-label": "Filtrar tenor la persuna responsabla",
+  "filter-creator-label": "Filtrar tenor creatur",
+  "filter-no-member": "Nagin commember",
+  "filter-no-assignee": "Nagina persuna responsabla",
   "filter-due-today": "Scada oz",
   "filter-due-tomorrow": "Scada damaun",
   "filter-due-this-week": "Scada quest'emna",

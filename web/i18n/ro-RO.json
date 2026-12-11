@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "Filtrează după membru",
+  "filter-assignee-label": "Filtrează după responsabil",
+  "filter-creator-label": "Filtrează după creator",
+  "filter-no-member": "Fără membru",
+  "filter-no-assignee": "Fără responsabil",
   "filter-due-today": "Scadent azi",
   "filter-due-tomorrow": "Scadent mâine",
   "filter-due-this-week": "Scadent săptămâna aceasta",

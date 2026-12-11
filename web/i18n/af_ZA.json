@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "Filter volgens lid",
+  "filter-assignee-label": "Filtreer volgens gevolmagtigde",
+  "filter-creator-label": "Filtreer volgens Skepper",
+  "filter-no-member": "Geen lid nie",
+  "filter-no-assignee": "Geen gevolmagtigde nie",
   "filter-due-today": "Vandag betaalbaar",
   "filter-due-tomorrow": "Verskaf môre",
   "filter-due-this-week": "Verval hierdie week",

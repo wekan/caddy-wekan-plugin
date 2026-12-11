@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "Filtruoti pagal narį",
+  "filter-assignee-label": "Filtruoti pagal perėmėją",
+  "filter-creator-label": "Filtruoti pagal Kūrėjas",
+  "filter-no-member": "Nėra nario",
+  "filter-no-assignee": "Nėra perėmėjo",
   "filter-due-today": "Terminas šiandien",
   "filter-due-tomorrow": "Terminas rytoj",
   "filter-due-this-week": "Terminas šią savaitę",

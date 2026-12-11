@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "Ilaasortaq naapertorlugu immikkoortiteruk",
+  "filter-assignee-label": "Akisussaasoq naapertorlugu immikkoortiteruk",
+  "filter-creator-label": "Akisussaasoq naapertorlugu Pilersitsisoq",
+  "filter-no-member": "Ilaasortaqanngilaq",
+  "filter-no-assignee": "Akisussaasoqanngilaq",
   "filter-due-today": "Ullumikkut killigititaq",
   "filter-due-tomorrow": "Aqagu killigititaq",
   "filter-due-this-week": "Sapaatip akunnerani matumani killigititaq",

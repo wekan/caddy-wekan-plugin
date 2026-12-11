@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "ფილტრი წევრით",
+  "filter-assignee-label": "ფილტრი პასუხისმგებლით",
+  "filter-creator-label": "ფილტრი შემქმნელი",
+  "filter-no-member": "არ არის წევრები",
+  "filter-no-assignee": "პასუხისმგებლის გარეშე",
   "filter-due-today": "ვადა დღეს",
   "filter-due-tomorrow": "ვადა ხვალ",
   "filter-due-this-week": "ვადა ამ კვირაში",

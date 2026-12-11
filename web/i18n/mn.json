@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "Гишүүнээр шүүх",
+  "filter-assignee-label": "Хариуцагчаар шүүх",
+  "filter-creator-label": "Хариуцагчаар Автор",
+  "filter-no-member": "Гишүүнгүй",
+  "filter-no-assignee": "Хариуцагчгүй",
   "filter-due-today": "Өнөөдөр дуусна",
   "filter-due-tomorrow": "Маргааш дуусна",
   "filter-due-this-week": "Энэ долоо хоногт дуусна",

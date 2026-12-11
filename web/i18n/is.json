@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "Sía eftir meðlim",
+  "filter-assignee-label": "Sía eftir ábyrgðaraðila",
+  "filter-creator-label": "Sía eftir Höfundur",
+  "filter-no-member": "Enginn meðlimur",
+  "filter-no-assignee": "Enginn ábyrgðaraðili",
   "filter-due-today": "Skil í dag",
   "filter-due-tomorrow": "Skil á morgun",
   "filter-due-this-week": "Skil í þessari viku",

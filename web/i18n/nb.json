@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "Filtrer etter Medlem",
+  "filter-assignee-label": "Filtrer etter tildelt",
+  "filter-creator-label": "Filtrer etter Oppretter",
+  "filter-no-member": "Ingen Medlem",
+  "filter-no-assignee": "Ingen tildelt",
   "filter-due-today": "Forfall i dag",
   "filter-due-tomorrow": "Forfall i morgen",
   "filter-due-this-week": "Forfall denne uke",

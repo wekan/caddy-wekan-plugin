@@ -4032,7 +4032,7 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     if (!pendingFilter) {
       var q = new URL(window.location.href).searchParams;
       pendingFilter = {};
-      ['advanced', 'last', 'text', 'labels', 'xlabels', 'labelMode', 'sort', 'createdRecency', 'modifiedRecency', 'dateField', 'dateFrom', 'dateTo', 'dateMissing', 'duePreset', 'dueFrom', 'dueUntil'].forEach(function (k) { pendingFilter[k] = q.get(k) || ''; });
+      ['advanced', 'last', 'text', 'labels', 'xlabels', 'labelMode', 'sort', 'createdRecency', 'modifiedRecency', 'dateField', 'dateFrom', 'dateTo', 'dateMissing', 'member', 'assignee', 'creator', 'duePreset', 'dueFrom', 'dueUntil'].forEach(function (k) { pendingFilter[k] = q.get(k) || ''; });
     }
     return pendingFilter;
   }
@@ -4064,10 +4064,19 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     if (next === 'in') chosen.push(id); else if (next === 'out') excluded.push(id);
     setBoardFilterParams({ labels: chosen.join(','), xlabels: excluded.join(',') });
   });
+  up.on('change', '.js-people-filter input', function (event, input) {
+    var choice = input.closest('.js-people-filter');
+    var key = choice.dataset.kind, id = choice.dataset.filterId;
+    var selected = (boardFilterState()[key] || '').split(',').filter(function (value) {
+      return value && value !== id;
+    });
+    if (input.checked) selected.push(id);
+    setBoardFilterParams({ [key]: selected.join(',') });
+  });
   up.compiler('.js-label-filters input[data-indeterminate="true"]', function (input) { input.indeterminate = true; });
   up.on('click', '.js-filter-reset, .js-filter-view .js-clear-all', function (event) {
     event.preventDefault();
-    setBoardFilterParams({ advanced: '', last: '', text: '', labels: '', xlabels: '', labelMode: '', createdRecency: '', modifiedRecency: '', dateField: '', dateFrom: '', dateTo: '', dateMissing: '', duePreset: '', dueFrom: '', dueUntil: '' });
+    setBoardFilterParams({ advanced: '', last: '', text: '', labels: '', xlabels: '', labelMode: '', member: '', assignee: '', creator: '', createdRecency: '', modifiedRecency: '', dateField: '', dateFrom: '', dateTo: '', dateMissing: '', duePreset: '', dueFrom: '', dueUntil: '' });
   });
   // WeKan's Sort Cards (cardsSortPopup): the board drawn in the order chosen,
   // kept in the URL beside the filter, and off again by its reset.

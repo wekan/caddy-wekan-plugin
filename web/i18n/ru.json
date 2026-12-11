@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "Фильтр по участнику",
+  "filter-assignee-label": "Фильтр по исполнителю",
+  "filter-creator-label": "Фильтр по Автор",
+  "filter-no-member": "Нет участников",
+  "filter-no-assignee": "Не применимо",
   "filter-due-today": "Крайний срок - сегодня",
   "filter-due-tomorrow": "Крайний срок - завтра",
   "filter-due-this-week": "Крайний срок - эта неделя",

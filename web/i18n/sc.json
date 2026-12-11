@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "Filtra pro sòtziu",
+  "filter-assignee-label": "Filtra pro assignadu",
+  "filter-creator-label": "Filtra pro creadore",
+  "filter-no-member": "Perunu sòtziu",
+  "filter-no-assignee": "Perunu assignadu",
   "filter-due-today": "Iscadit oe",
   "filter-due-tomorrow": "Iscadit cras",
   "filter-due-this-week": "Iscadit custa chida",

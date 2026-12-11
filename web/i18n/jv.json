@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "Saring miturut anggota",
+  "filter-assignee-label": "Saring miturut wong sing ditugasake",
+  "filter-creator-label": "Saring miturut wong sing Panggawe",
+  "filter-no-member": "Tanpa anggota",
+  "filter-no-assignee": "Ora ana wong sing ditugasake",
   "filter-due-today": "Tenggat dina iki",
   "filter-due-tomorrow": "Tenggat sesuk",
   "filter-due-this-week": "Tenggat minggu iki",

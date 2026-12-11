@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "Yi mu denam ɔmannifo",
+  "filter-assignee-label": "Yi mu denam assignee",
+  "filter-creator-label": "Yi mu gyina nea ɔyɛe so",
+  "filter-no-member": "Daabi ɔmannifo",
+  "filter-no-assignee": "Daabi assignee",
   "filter-due-today": "Ɛsɛ sɛ ewie nnɛ",
   "filter-due-tomorrow": "Ɛsɛ sɛ ewie ɔkyena",
   "filter-due-this-week": "Ɛsɛ sɛ ewie dapɛn yi",

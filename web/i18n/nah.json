@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "Xicchipahua ica tlacatl",
+  "filter-assignee-label": "Xicchipahua ica tlanahuatilli",
+  "filter-creator-label": "Xicchipahua ica Chihqui",
+  "filter-no-member": "Amo tlacatl",
+  "filter-no-assignee": "Amo tlanahuatilli",
   "filter-due-today": "Tlamiz axcan",
   "filter-due-tomorrow": "Tlamiz moztla",
   "filter-due-this-week": "Tlamiz inin chicomeilhuitl",

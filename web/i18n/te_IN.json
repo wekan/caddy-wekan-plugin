@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "సభ్యుల వారీగా ఫిల్టర్ చేయండి",
+  "filter-assignee-label": "అసైనీ ద్వారా ఫిల్టర్ చేయండి",
+  "filter-creator-label": "అసైనీ ద్వారా ఫిల్టర్ సృష్టికర్త",
+  "filter-no-member": "సభ్యుడు లేరు",
+  "filter-no-assignee": "అసైనీ లేదు",
   "filter-due-today": "ఈరోజు గడువు",
   "filter-due-tomorrow": "రేపు గడువు",
   "filter-due-this-week": "ఈ వారం గడువు",

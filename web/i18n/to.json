@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "Sivi ʻaki ʻa e mēmipa",
+  "filter-assignee-label": "Sivi ʻaki ʻa e tokotaha kuo vaheʻi",
+  "filter-creator-label": "Sivi ʻaki ʻa e tokotaha faʻu",
+  "filter-no-member": "ʻIkai ha mēmipa",
+  "filter-no-assignee": "ʻIkai ha tokotaha kuo vaheʻi",
   "filter-due-today": "Fakaʻosi he ʻahó ni",
   "filter-due-tomorrow": "Fakaʻosi ʻapongipongi",
   "filter-due-this-week": "Fakaʻosi he uike ko ʻení",

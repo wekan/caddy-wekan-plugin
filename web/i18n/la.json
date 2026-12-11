@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "Filtra secundum membrum",
+  "filter-assignee-label": "Filtra secundum eum cui assignatum est",
+  "filter-creator-label": "Filtra secundum creatorem",
+  "filter-no-member": "Sine membro",
+  "filter-no-assignee": "Sine eo cui assignatum est",
   "filter-due-today": "Debitum hodie",
   "filter-due-tomorrow": "Debitum cras",
   "filter-due-this-week": "Debitum hac hebdomade",

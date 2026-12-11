@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "Filtrēt pēc dalībniekiem",
+  "filter-assignee-label": "Filtrēt pēc īpašnieka",
+  "filter-creator-label": "Filtrēt pēc izveidotāja",
+  "filter-no-member": "Nav dalībnieku",
+  "filter-no-assignee": "Nav atbildīgā",
   "filter-due-today": "Termiņš šodien",
   "filter-due-tomorrow": "Termiņš rīt",
   "filter-due-this-week": "Termiņš šonedēļ",

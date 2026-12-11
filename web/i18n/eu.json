@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "Iragazi kidearen arabera",
+  "filter-assignee-label": "Iragazi esleipenaren arabera",
+  "filter-creator-label": "Iragazi esleipenaren Creador",
+  "filter-no-member": "Kiderik ez",
+  "filter-no-assignee": "Esleitu gabe",
   "filter-due-today": "Gaurko",
   "filter-due-tomorrow": "Biharko",
   "filter-due-this-week": "Aste honetarako",

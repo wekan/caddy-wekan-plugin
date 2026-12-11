@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "ସଦସ୍ୟଙ୍କ ଦ୍ୱାରା ଫିଲ୍ଟର୍",
+  "filter-assignee-label": "ନ୍ୟସ୍ତକାରୀଙ୍କ ଦ୍ୱାରା ଫିଲ୍ଟର୍",
+  "filter-creator-label": "ନ୍ୟସ୍ତକାରୀଙ୍କ ଦ୍ୱାରା ଫିଲ୍ଟର୍ ସୃଷ୍ଟିକର୍ତ୍ତା",
+  "filter-no-member": "କୌଣସି ସଦସ୍ୟ ନାହିଁ",
+  "filter-no-assignee": "କୌଣସି ନ୍ୟସ୍ତକାରୀ ନାହିଁ",
   "filter-due-today": "ଆଜି",
   "filter-due-tomorrow": "ଆସନ୍ତାକାଲି",
   "filter-due-this-week": "ଏହି ସପ୍ତାହ ହେତୁ",

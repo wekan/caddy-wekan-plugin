@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "Sɛgɛsɛgɛ mɔgɔ fɛ",
+  "filter-assignee-label": "Sɛgɛsɛgɛ baarakɛla fɛ",
+  "filter-creator-label": "Sɛgɛsɛgɛ baarakɛla Dabɔla",
+  "filter-no-member": "Mɔgɔ tɛ",
+  "filter-no-assignee": "Baarakɛla tɛ",
   "filter-due-today": "A laban bi",
   "filter-due-tomorrow": "A laban sini",
   "filter-due-this-week": "A laban dɔgɔkun in na",

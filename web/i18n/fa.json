@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "فیلتر کردن با عضو",
+  "filter-assignee-label": "فیلتر کردن با مسئول",
+  "filter-creator-label": "فیلتر کردن با سازنده",
+  "filter-no-member": "بدون عضو",
+  "filter-no-assignee": "منتصب‌نشده",
   "filter-due-today": "مقتضی امروز",
   "filter-due-tomorrow": "مقتضی فردا",
   "filter-due-this-week": "مقتضی این هفته",

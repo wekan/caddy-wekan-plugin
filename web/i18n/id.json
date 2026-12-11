@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "Saring berdasarkan anggota",
+  "filter-assignee-label": "Saring berdasarkan penerima tugas",
+  "filter-creator-label": "Saring berdasarkan pembuat",
+  "filter-no-member": "Tidak ada anggota",
+  "filter-no-assignee": "Tidak ada penerima tugas",
   "filter-due-today": "Jatuh tempo hari ini",
   "filter-due-tomorrow": "Jatuh tempo besok",
   "filter-due-this-week": "Jatuh tempo minggu ini",

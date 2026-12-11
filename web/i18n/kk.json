@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "Мүше бойынша сүзу",
+  "filter-assignee-label": "Орындаушы бойынша сүзу",
+  "filter-creator-label": "Орындаушы бойынша Жасаушы",
+  "filter-no-member": "Мүше жоқ",
+  "filter-no-assignee": "Орындаушы жоқ",
   "filter-due-today": "Мерзімі бүгін",
   "filter-due-tomorrow": "Мерзімі ертең",
   "filter-due-this-week": "Мерзімі осы аптада",

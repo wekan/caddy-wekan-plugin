@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "صفّي بالعضو",
+  "filter-assignee-label": "تصفية حسب المكلّف",
+  "filter-creator-label": "صفّي باللي صايبها",
+  "filter-no-member": "ليس هناك أي عضو",
+  "filter-no-assignee": "ماكاينش لي تعطات ليه",
   "filter-due-today": "خاصو اليوم",
   "filter-due-tomorrow": "الأجل غدا",
   "filter-due-this-week": "مستحقة هذا الأسبوع",

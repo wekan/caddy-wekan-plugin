@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "সদস্য দিয়ে ছাঁকুন",
+  "filter-assignee-label": "দায়িত্বপ্রাপ্ত ব্যক্তি দিয়ে ছাঁকুন",
+  "filter-creator-label": "দায়িত্বপ্রাপ্ত ব্যক্তি দিয়ে স্রষ্টা",
+  "filter-no-member": "সদস্য নেই",
+  "filter-no-assignee": "দায়িত্বপ্রাপ্ত কেউ নেই",
   "filter-due-today": "আজ নির্ধারিত",
   "filter-due-tomorrow": "আগামীকাল নির্ধারিত",
   "filter-due-this-week": "এই সপ্তাহে নির্ধারিত",

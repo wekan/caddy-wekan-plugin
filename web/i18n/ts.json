@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "sefa hi xirho",
+  "filter-assignee-label": "sefa hi mhaka",
+  "filter-creator-label": "Hluta hi la endleke",
+  "filter-no-member": "e-e xirho",
+  "filter-no-assignee": "e-e mhaka",
   "filter-due-today": "fanele namuntlha",
   "filter-due-tomorrow": "fanele mundzuku",
   "filter-due-this-week": "fanele mhaka vhiki",

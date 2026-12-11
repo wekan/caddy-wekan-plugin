@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "Φίλτρο βάσει μέλους",
+  "filter-assignee-label": "Φίλτρο βάσει ανάθεσης μέλους",
+  "filter-creator-label": "Φίλτρο βάσει ανάθεσης Δημιουργός",
+  "filter-no-member": "Κανένα μέλος",
+  "filter-no-assignee": "Κανένας ανατεθείς",
   "filter-due-today": "Λήγουν σήμερα",
   "filter-due-tomorrow": "Λήγουν αύριο",
   "filter-due-this-week": "Λήγουν αυτή την εβδομάδα",

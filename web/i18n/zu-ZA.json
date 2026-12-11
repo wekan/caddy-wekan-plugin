@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "Hlunga ngelungu",
+  "filter-assignee-label": "Hlunga ngowabelwe",
+  "filter-creator-label": "Hlunga Mdali",
+  "filter-no-member": "Alikho ilungu",
+  "filter-no-assignee": "Akekho owabelwe",
   "filter-due-today": "Ifuneka namuhla",
   "filter-due-tomorrow": "Ifuneka kusasa",
   "filter-due-this-week": "Ifuneka kuleli sonto",

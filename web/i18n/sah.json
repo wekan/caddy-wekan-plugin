@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "Кыттыылааҕынан сүүрдэн көр",
+  "filter-assignee-label": "Анаммыт киһинэн сүүрдэн көр",
+  "filter-creator-label": "Анаммыт киһинэн сүүрдэн Оҥорбут киһи",
+  "filter-no-member": "Кыттыылааҕа суох",
+  "filter-no-assignee": "Анаммыт киһитэ суох",
   "filter-due-today": "Болдьоҕо бүгүн",
   "filter-due-tomorrow": "Болдьоҕо сарсын",
   "filter-due-this-week": "Болдьоҕо бу нэдиэлэҕэ",

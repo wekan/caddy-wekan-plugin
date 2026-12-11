@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "No Member filteren",
+  "filter-assignee-label": "No Zoustännegem filteren",
+  "filter-creator-label": "No Ersteller filteren",
+  "filter-no-member": "Kee Member",
+  "filter-no-assignee": "Net zugewiesen",
   "filter-due-today": "Haut fällig",
   "filter-due-tomorrow": "Muer fälleg",
   "filter-due-this-week": "Dës Woche fällig",

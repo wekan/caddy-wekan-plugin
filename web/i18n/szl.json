@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "Filtruj wg używŏcza",
+  "filter-assignee-label": "Filtruj podug przipisanyj ôsoby",
+  "filter-creator-label": "Filtruj wg osoby Twórca",
+  "filter-no-member": "Brak używŏczōw",
+  "filter-no-assignee": "Nieprzypisane",
   "filter-due-today": "Termin przypada dzisiej",
   "filter-due-tomorrow": "Termin przypada jutro",
   "filter-due-this-week": "Termin przypada we tym tygodniu",

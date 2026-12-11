@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "Filtré do mëmber",
+  "filter-assignee-label": "Filtré do la persona enciariada",
+  "filter-creator-label": "Filtré do criadëur",
+  "filter-no-member": "Deguns mëmbri",
+  "filter-no-assignee": "Deguns respunsabli",
   "filter-due-today": "Scadënza ncuei",
   "filter-due-tomorrow": "Scadënza doman",
   "filter-due-this-week": "Scadënza chësta edema",

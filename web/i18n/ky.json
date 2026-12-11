@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "Мүчө боюнча чыпкалоо",
+  "filter-assignee-label": "Аткаруучу боюнча чыпкалоо",
+  "filter-creator-label": "Аткаруучу боюнча Түзүүчү",
+  "filter-no-member": "Мүчө жок",
+  "filter-no-assignee": "Аткаруучу жок",
   "filter-due-today": "Мөөнөтү бүгүн",
   "filter-due-tomorrow": "Мөөнөтү эртең",
   "filter-due-this-week": "Мөөнөтү ушул аптада",

@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "Po čłonje filtrować",
+  "filter-assignee-label": "Po zamołwitym filtrować",
+  "filter-creator-label": "Po wutworićelu filtrować",
+  "filter-no-member": "Žadyn čłon",
+  "filter-no-assignee": "Žadyn zamołwity",
   "filter-due-today": "Termin dospěća dźensa",
   "filter-due-tomorrow": "Termin dospěća jutře",
   "filter-due-this-week": "Termin dospěća tutón tydźeń",

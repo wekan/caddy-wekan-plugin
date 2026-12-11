@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "Ṱalula nga muraḓo",
+  "filter-assignee-label": "Ṱalula nga o avhelwaho",
+  "filter-creator-label": "Ṱalula nga musiki",
+  "filter-no-member": "A hu na muraḓo",
+  "filter-no-assignee": "A hu na o avhelwaho",
   "filter-due-today": "Zwi tea u fhela ṋamusi",
   "filter-due-tomorrow": "Zwi tea u fhela matshelo",
   "filter-due-this-week": "Zwi tea u fhela vhege ino",

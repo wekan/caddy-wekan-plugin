@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "Hluza ngelungu",
+  "filter-assignee-label": "Hluza ngokomsebenzi",
+  "filter-creator-label": "Hluza Mdali",
+  "filter-no-member": "Akukho lungu",
+  "filter-no-assignee": "Akukho mntu wabelweyo",
   "filter-due-today": "Ifuneka namhlanje",
   "filter-due-tomorrow": "Ifuneka ngomso",
   "filter-due-this-week": "Ngenxa yale veki",

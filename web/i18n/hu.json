@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "Tagok szerinti szűrés",
+  "filter-assignee-label": "Hozzárendelt Tag szerinti szűrés",
+  "filter-creator-label": "Hozzárendelt Tag szerinti Létrehozó",
+  "filter-no-member": "Nincs tag",
+  "filter-no-assignee": "Nincs hozzárendelt",
   "filter-due-today": "Ma jár le",
   "filter-due-tomorrow": "Holnap jár le",
   "filter-due-this-week": "Ezen a héten jár le",

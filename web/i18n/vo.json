@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "Sulön ma liman",
+  "filter-assignee-label": "Sulön ma geban pejonidüköl",
+  "filter-creator-label": "Sulön ma jafan",
+  "filter-no-member": "Liman nonik",
+  "filter-no-assignee": "No geban pejonidüköl",
   "filter-due-today": "Tüp adelo",
   "filter-due-tomorrow": "Tüp morga",
   "filter-due-this-week": "Tüp in vig at",

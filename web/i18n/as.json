@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "সদস্য অনুসৰি ফিল্টাৰ কৰক",
+  "filter-assignee-label": "নিযুক্ত ব্যক্তি অনুসৰি ফিল্টাৰ কৰক",
+  "filter-creator-label": "নিযুক্ত ব্যক্তি অনুসৰি ফিল্টাৰ সৃষ্টিকৰ্তা",
+  "filter-no-member": "সদস্য নাই",
+  "filter-no-assignee": "নিযুক্ত ব্যক্তি নাই",
   "filter-due-today": "আজি নিৰ্ধাৰিত",
   "filter-due-tomorrow": "কাইলৈ নিৰ্ধাৰিত",
   "filter-due-this-week": "এই সপ্তাহত নিৰ্ধাৰিত",

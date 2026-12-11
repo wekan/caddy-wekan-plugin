@@ -263,6 +263,24 @@
             else
               input.js-card-date-recency(type="radio", name="filter-recency-modifiedAt", data-field="modifiedAt", value="older")
             span {{t $.L "filter-recency-older"}}
+        | {{range $group := .PeopleFilterGroups}}
+        fieldset.filter-native-group
+          legend {{t $.L .Label}}
+          if .Empty
+            label.filter-native-choice.js-people-filter(class="js-toggle-{{.Key}}-filter", data-kind="{{.Key}}", data-filter-id="__none__")
+              if filterHasPerson (index $.PeopleFilterValues .Key) "__none__"
+                input(type="checkbox", checked)
+              else
+                input(type="checkbox")
+              span {{t $.L .Empty}}
+          each member in $.SidebarMembers
+            label.filter-native-choice.js-people-filter(class="js-toggle-{{$group.Key}}-filter", data-kind="{{$group.Key}}", data-filter-id="{{.ID}}")
+              if filterHasPerson (index $.PeopleFilterValues $group.Key) .ID
+                input(type="checkbox", checked)
+              else
+                input(type="checkbox")
+              span {{if .Fullname}}{{.Fullname}} ({{.Username}}){{else}}{{.Username}}{{end}}
+        | {{end}}
         fieldset.filter-native-group
           legend {{t $.L "due-date"}}
           label.filter-native-choice

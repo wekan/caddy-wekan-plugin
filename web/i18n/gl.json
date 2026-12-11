@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "Filtrar por membro",
+  "filter-assignee-label": "Filtrar por responsable",
+  "filter-creator-label": "Filtrar por creador",
+  "filter-no-member": "Non hai membros",
+  "filter-no-assignee": "Sen responsable",
   "filter-due-today": "Vencen hoxe",
   "filter-due-tomorrow": "Vencen mañá",
   "filter-due-this-week": "Vencen esta semana",

@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "Àlẹmọ nipa omo egbe",
+  "filter-assignee-label": "Àlẹmọ nipa assigner",
+  "filter-creator-label": "Àlẹmọ nipa Eleda",
+  "filter-no-member": "Ko si omo egbe",
+  "filter-no-assignee": "Ko si asoju",
   "filter-due-today": "Idi loni",
   "filter-due-tomorrow": "Idi ni ọla",
   "filter-due-this-week": "Nitori ose yi",

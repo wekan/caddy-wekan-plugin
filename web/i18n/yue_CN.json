@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "按成員過濾",
+  "filter-assignee-label": "按受讓人過濾",
+  "filter-creator-label": "按受讓人過濾 (創作者)",
+  "filter-no-member": "沒有會員",
+  "filter-no-assignee": "無受讓人",
   "filter-due-today": "今天到期",
   "filter-due-tomorrow": "明天到期",
   "filter-due-this-week": "本週到期",

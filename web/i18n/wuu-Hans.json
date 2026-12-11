@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "按成员过滤",
+  "filter-assignee-label": "按负责人筛选",
+  "filter-creator-label": "按创建者筛选",
+  "filter-no-member": "呒没成员",
+  "filter-no-assignee": "呒没负责人",
   "filter-due-today": "今天到期",
   "filter-due-tomorrow": "明天到期",
   "filter-due-this-week": "搿个礼拜到期",

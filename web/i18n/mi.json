@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "Tātari mā te mema",
+  "filter-assignee-label": "Tātari mā te kaiwhiwhi",
+  "filter-creator-label": "Tātari mā te Kaiwaihanga",
+  "filter-no-member": "Kāore he mema",
+  "filter-no-assignee": "Kāore he kaiwhiwhi",
   "filter-due-today": "Ka tika ā tēnei rā",
   "filter-due-tomorrow": "Ka tika āpōpō",
   "filter-due-this-week": "Ka tika ā tēnei wiki",

@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "پاڵاوتن بە ئەندام",
+  "filter-assignee-label": "پاڵاوتن بە دیاریکراو",
+  "filter-creator-label": "پاڵاوتن بە دروستکەر",
+  "filter-no-member": "بێ ئەندام",
+  "filter-no-assignee": "بێ دیاریکراو",
   "filter-due-today": "کۆتایی ئەمڕۆ",
   "filter-due-tomorrow": "کۆتایی سبەی",
   "filter-due-this-week": "کۆتایی ئەم هەفتەیە",

@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "Bi endamî parzûn bike",
+  "filter-assignee-label": "Bi berpirsî parzûn bike",
+  "filter-creator-label": "Bi berpirsî parzûn Afirîner",
+  "filter-no-member": "Endam tune",
+  "filter-no-assignee": "Berpirs tune",
   "filter-due-today": "Dîroka dawî îro",
   "filter-due-tomorrow": "Dîroka dawî sibê",
   "filter-due-this-week": "Dîroka dawî vê hefteyê",

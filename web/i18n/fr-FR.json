@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "Filtrer par participant",
+  "filter-assignee-label": "Filtrer par personne assignée",
+  "filter-creator-label": "Filtrer par personne Créateur",
+  "filter-no-member": "Aucun participant",
+  "filter-no-assignee": "Pas de personne assignée",
   "filter-due-today": "Arrive à échéance aujourd'hui",
   "filter-due-tomorrow": "Arrive à échéance demain",
   "filter-due-this-week": "Arrive à échéance cette semaine",

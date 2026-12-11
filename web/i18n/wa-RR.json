@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "I-filter pinaagi han membro",
+  "filter-assignee-label": "I-filter pinaagi han gin-asignaran",
+  "filter-creator-label": "I-filter pinaagi han Naghimo",
+  "filter-no-member": "Waray membro",
+  "filter-no-assignee": "Waray gin-asignaran",
   "filter-due-today": "Deadline yana nga adlaw",
   "filter-due-tomorrow": "Deadline buwas",
   "filter-due-this-week": "Deadline hini nga semana",

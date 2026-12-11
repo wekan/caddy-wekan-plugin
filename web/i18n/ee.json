@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "Mɔ to dzola dzi",
+  "filter-assignee-label": "Mɔ to dɔŋlɔla dzi",
+  "filter-creator-label": "Mɔ to dɔŋlɔla Ewɔla",
+  "filter-no-member": "Dzola meli o",
+  "filter-no-assignee": "Dɔŋlɔla meli o",
   "filter-due-today": "Eƒe ŋkeke mamlɛ nye egbe",
   "filter-due-tomorrow": "Eƒe ŋkeke mamlɛ nye etsɔ",
   "filter-due-this-week": "Eƒe ŋkeke mamlɛ le kwasiɖa sia me",

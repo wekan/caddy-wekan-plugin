@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "Զտել ըստ անդամի",
+  "filter-assignee-label": "Զտել ըստ նշանակված անձի",
+  "filter-creator-label": "Զտել ըստ նշանակված Ստեղծող",
+  "filter-no-member": "Անդամ չկա",
+  "filter-no-assignee": "Ոչ մի հանձնարարական",
   "filter-due-today": "Ժամկետը այսօր",
   "filter-due-tomorrow": "Ժամկետը վաղը",
   "filter-due-this-week": "Ժամկետը՝ այս շաբաթ",

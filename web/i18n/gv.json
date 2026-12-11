@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "Screeu liorish oltey",
+  "filter-assignee-label": "Screeu liorish peiagh lesh obbyr",
+  "filter-creator-label": "Screeu liorish peiagh lesh Croodeyr",
+  "filter-no-member": "Gyn oltey",
+  "filter-no-assignee": "Gyn peiagh lesh obbyr",
   "filter-due-today": "Cooie jiu",
   "filter-due-tomorrow": "Cooie mairagh",
   "filter-due-this-week": "Cooie yn çhiaghtin shoh",

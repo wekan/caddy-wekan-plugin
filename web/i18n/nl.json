@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "Filter op lid",
+  "filter-assignee-label": "Filter op toegewezen persoon",
+  "filter-creator-label": "Filter op toegewezen Gemaakt door",
+  "filter-no-member": "Geen lid",
+  "filter-no-assignee": "Niemand toegewezen",
   "filter-due-today": "Vervalt vandaag",
   "filter-due-tomorrow": "Vervalt morgen",
   "filter-due-this-week": "Vervalt deze week",

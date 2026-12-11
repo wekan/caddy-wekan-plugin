@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "Faamama i le sui",
+  "filter-assignee-label": "Faamama i le tagata tofia",
+  "filter-creator-label": "Faamama i le tagata Lē na Faia",
+  "filter-no-member": "Leai se sui",
+  "filter-no-assignee": "Leai se tagata tofia",
   "filter-due-today": "E tatau i le aso",
   "filter-due-tomorrow": "E tatau taeao",
   "filter-due-this-week": "E tatau i lenei vaiaso",

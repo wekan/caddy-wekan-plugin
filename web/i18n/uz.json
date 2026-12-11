@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "A'zo bo'yicha filtrlash",
+  "filter-assignee-label": "Belgilangan shaxs bo'yicha filtrlash",
+  "filter-creator-label": "Belgilangan shaxs bo'yicha Yaratuvchi",
+  "filter-no-member": "Aʼzo yoʻq",
+  "filter-no-assignee": "Vakil yo'q",
   "filter-due-today": "Muddati bugun",
   "filter-due-tomorrow": "Ertaga",
   "filter-due-this-week": "Bu hafta to'lanadi",

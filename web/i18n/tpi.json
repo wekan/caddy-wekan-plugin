@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "Sivim long memba",
+  "filter-assignee-label": "Sivim long manmeri i kisim wok",
+  "filter-creator-label": "Sivim long man i bin mekim",
+  "filter-no-member": "Nogat memba",
+  "filter-no-assignee": "I no gat manmeri i kisim wok",
   "filter-due-today": "Wok i mas pinis tude",
   "filter-due-tomorrow": "Wok i mas pinis tumora",
   "filter-due-this-week": "Wok i mas pinis long dispela wik",

@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "Filtrar per membre",
+  "filter-assignee-label": "Filtrar per assignat",
+  "filter-creator-label": "Filtrar per creator",
+  "filter-no-member": "Pas cap de participant",
+  "filter-no-assignee": "Pas d'assignat",
   "filter-due-today": "Escasença uèi",
   "filter-due-tomorrow": "Per acabar demà",
   "filter-due-this-week": "Escasença aquesta setmana",

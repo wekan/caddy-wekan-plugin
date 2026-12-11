@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "Filtra per membre",
+  "filter-assignee-label": "Filtra per cessionari",
+  "filter-creator-label": "Filtra per Creador",
+  "filter-no-member": "Membres del sentit",
+  "filter-no-assignee": "Cap cessionari",
   "filter-due-today": "Degut avui",
   "filter-due-tomorrow": "Demà",
   "filter-due-this-week": "Per aquesta setmana",

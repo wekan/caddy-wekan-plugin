@@ -1,4 +1,9 @@
 {
+  "filter-member-label": "Filtarem folem memba",
+  "filter-assignee-label": "Filtarem folem man we oli givim wok long hem",
+  "filter-creator-label": "Filtarem folem man we i mekem",
+  "filter-no-member": "Nogat memba",
+  "filter-no-assignee": "I no gat man we oli givim wok long hem",
   "filter-due-today": "Dedlaen i tede",
   "filter-due-tomorrow": "Dedlaen i tumoro",
   "filter-due-this-week": "Dedlaen long wik ia",
