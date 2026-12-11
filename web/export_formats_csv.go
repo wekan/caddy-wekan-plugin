@@ -387,6 +387,12 @@ func formatTickTickCsv(d extBoard, now time.Time) string {
 		if i.Description != "" {
 			content = append(content, i.Description)
 		}
+		for _, field := range i.CustomFields {
+			if field.Key == "Folder" || field.Key == "Priority" {
+				continue
+			}
+			content = append(content, field.Key+": "+cdString(field.Value))
+		}
 		for _, x := range entries {
 			mark := "▫"
 			if x.Done {
