@@ -7,6 +7,7 @@ import (
 	"hash/crc32"
 	"image"
 	"image/color"
+	"image/gif"
 	"image/jpeg"
 	"image/png"
 	"net/http"
@@ -18,6 +19,8 @@ import (
 	"time"
 
 	"go.mongodb.org/mongo-driver/v2/bson"
+
+	"golang.org/x/image/tiff"
 )
 
 func TestJPEGThumbnailOrientation(t *testing.T) {
@@ -569,6 +572,15 @@ func TestAttachmentThumbnails(t *testing.T) {
 	icon := bytes.Clone(cursor)
 	icon[2] = 1
 	file("thWrongCursor", "wrong.cur", "application/octet-stream", icon)
+	var gifData, tiffData bytes.Buffer
+	if err := gif.Encode(&gifData, img(3, 2, false), nil); err != nil {
+		t.Fatal(err)
+	}
+	if err := tiff.Encode(&tiffData, img(4, 3, true), nil); err != nil {
+		t.Fatal(err)
+	}
+	file("thGIFBinary", "sample.GIF", "application/octet-stream", gifData.Bytes())
+	file("thTIFFBinary", "sample.TIFF", "application/octet-stream", tiffData.Bytes())
 	file("thQOI", "sample.qoi", "application/octet-stream", qoiFixture(1, 0xff, 100, 200, 40, 128))
 	file("thPPM", "sample.ppm", "application/octet-stream", []byte("P6\n2 1\n255\n\xff\x00\x00\x00\x00\xff"))
 	file("thFarbfeld", "sample.ff", "image/x-farbfeld", []byte(farbfeldSample))
@@ -603,7 +615,7 @@ func TestAttachmentThumbnails(t *testing.T) {
 	for id, want := range map[string]struct {
 		typ  string
 		w, h int
-	}{"thCursor": {"image/png", 32, 16}, "thXBM": {"image/jpeg", 2, 1}, "thSunRaster": {"image/jpeg", 1, 2}, "thAlpha": {"image/png", 512, 256}, "thPhoto": {"image/jpeg", 512, 384}, "thSmall": {"image/jpeg", 100, 100}, "thIcon": {"image/png", 32, 16}, "thQOI": {"image/png", 1, 1}, "thPPM": {"image/jpeg", 2, 1}, "thFarbfeld": {"image/png", 1, 1}, "thFarbfeldSuffix": {"image/png", 1, 1}, "thFarbfeldBinary": {"image/png", 1, 1}, "thWBMP": {"image/jpeg", 2, 1}, "thWBMPSuffix": {"image/jpeg", 2, 1}, "thPAM": {"image/png", 2, 1}, "thPAMSuffix": {"image/png", 2, 1}, "thTarga": {"image/png", 1, 1}, "thTGASuffix": {"image/jpeg", 2, 1}, "thPCX": {"image/jpeg", 2, 1}, "thPCXSuffix": {"image/jpeg", 2, 1}, "thBitmapIcon": {"image/png", 2, 1}} {
+	}{"thGIFBinary": {"image/jpeg", 3, 2}, "thTIFFBinary": {"image/png", 4, 3}, "thCursor": {"image/png", 32, 16}, "thXBM": {"image/jpeg", 2, 1}, "thSunRaster": {"image/jpeg", 1, 2}, "thAlpha": {"image/png", 512, 256}, "thPhoto": {"image/jpeg", 512, 384}, "thSmall": {"image/jpeg", 100, 100}, "thIcon": {"image/png", 32, 16}, "thQOI": {"image/png", 1, 1}, "thPPM": {"image/jpeg", 2, 1}, "thFarbfeld": {"image/png", 1, 1}, "thFarbfeldSuffix": {"image/png", 1, 1}, "thFarbfeldBinary": {"image/png", 1, 1}, "thWBMP": {"image/jpeg", 2, 1}, "thWBMPSuffix": {"image/jpeg", 2, 1}, "thPAM": {"image/png", 2, 1}, "thPAMSuffix": {"image/png", 2, 1}, "thTarga": {"image/png", 1, 1}, "thTGASuffix": {"image/jpeg", 2, 1}, "thPCX": {"image/jpeg", 2, 1}, "thPCXSuffix": {"image/jpeg", 2, 1}, "thBitmapIcon": {"image/png", 2, 1}} {
 		res, data := get(cl, id)
 		if res.StatusCode != 200 || res.Header.Get("Content-Type") != want.typ {
 			t.Errorf("%s: %d %s", id, res.StatusCode, res.Header.Get("Content-Type"))
