@@ -137,6 +137,23 @@ func historySummary(lang string, row, content map[string]any) string {
 			return oldName + " → " + name
 		}
 	}
+	if field == "color" && (entity == "card" || entity == "list" || entity == "swimlane") {
+		before, _ := row["previousContent"].(map[string]any)
+		oldColor, color := docString(before, "value"), docString(content, "value")
+		if (docString(before, "field") == field || (before == nil && docString(row, "changeType") == "added")) && oldColor != color {
+			label := func(value string) string {
+				if value == "" {
+					return "—"
+				}
+				key := "color-" + value
+				if translated := tr(lang, key); translated != key {
+					return translated
+				}
+				return value
+			}
+			return label(oldColor) + " → " + label(color)
+		}
+	}
 	// A Scrum row: each record's name (or id), state and Scrum metadata.
 	if docString(row, "entityType") == "scrum" {
 		var parts []string
