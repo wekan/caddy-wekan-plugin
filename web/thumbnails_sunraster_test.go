@@ -23,6 +23,29 @@ func sunRasterFixture(width, height, depth, format uint32, palette, payload []by
 
 func TestSunRasterThumbnail(t *testing.T) {
 	palette := []byte{0, 255, 0, 0, 0, 0}
+	for _, tc := range []struct {
+		name string
+		data []byte
+		want [2]color.NRGBA
+	}{
+		{"monochrome", sunRasterFixture(2, 1, 1, 0, nil, []byte{0x40, 0}),
+			[2]color.NRGBA{{255, 255, 255, 255}, {0, 0, 0, 255}}},
+		{"grayscale with escaped 0x80", sunRasterFixture(2, 1, 8, 2, nil, []byte{0x80, 0, 42}),
+			[2]color.NRGBA{{128, 128, 128, 255}, {42, 42, 42, 255}}},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			img, err := decodeThumbnailSunRaster(tc.data)
+			if err != nil {
+				t.Fatal(err)
+			}
+			for x, want := range tc.want {
+				if got := img.At(x, 0); got != want {
+					t.Errorf("pixel %d: got %v, want %v", x, got, want)
+				}
+			}
+		})
+	}
+
 	for _, data := range [][]byte{
 		sunRasterFixture(1, 1, 24, 1, nil, []byte{0, 0, 255, 0}),
 		sunRasterFixture(1, 1, 32, 3, nil, []byte{0, 255, 0, 0}),
