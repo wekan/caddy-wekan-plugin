@@ -1466,6 +1466,8 @@
     template.js-pop-over-template(data-pop="list-menu", data-title="{{t $.L `listActionPopup-title`}}")
       ul.pop-over-list
         li
+          a.js-add-list(href="#") {{t $.L "add-list"}}
+        li
           a.js-open-list-history(href="/b/{{.Board.ID}}/history", data-close="{{t $.L `close`}}")
             i.fa.fa-history
             |  {{t $.L "history"}}

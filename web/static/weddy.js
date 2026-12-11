@@ -500,9 +500,23 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     list.after(node);
     node.querySelector('textarea').focus();
   });
+  up.on('click', '.js-pop-over .js-add-list', function (event) {
+    event.preventDefault();
+    var template = document.querySelector('template.js-add-list-inline-template');
+    var popup = this.closest('.js-pop-over');
+    if (!template || !menuList || !menuList.isConnected) return;
+    var node = template.content.firstElementChild.cloneNode(true);
+    node.dataset.after = menuList.dataset.list;
+    node.dataset.swimlane = menuList.dataset.swimlane || '';
+    var form = node.querySelector('form');
+    form.classList.add('js-add-list-form');
+    popup.querySelector('.pop-over-list').replaceWith(node);
+    form.querySelector('textarea').focus();
+  });
   up.on('click', '.js-close-add-list-inline', function (event) {
     event.preventDefault();
-    closeAddListInline();
+    if (this.closest('.js-pop-over')) closePopOvers();
+    else closeAddListInline();
   });
   document.addEventListener('submit', function (event) {
     var form = event.target;
@@ -529,7 +543,9 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     };
     next().then(function () {
       staleUnderForm = false;
-      var keepOpen = node.isConnected;
+      var inMenu = node.closest('.js-pop-over');
+      if (inMenu) closePopOvers();
+      var keepOpen = !inMenu && node.isConnected;
       if (keepOpen) node.dataset.after = after;
       up.reload('.board-wrapper').then(function () {
         if (!keepOpen || node.dataset.closed || document.querySelector('.js-add-list-inline')) return;
