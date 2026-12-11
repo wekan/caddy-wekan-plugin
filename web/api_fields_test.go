@@ -1,8 +1,10 @@
 package web
 
 import (
+	"bytes"
 	"context"
 	"fmt"
+	"mime/multipart"
 	"net/http"
 	"net/url"
 	"os"
@@ -210,6 +212,36 @@ func TestRESTCustomFieldEditAndDropdownItems(t *testing.T) {
 	if settings := docMap(get()["settings"].(bson.D)); settings["currencyCode"] != "CHF" ||
 		settings["stringtemplateSeparator"] != " / " {
 		t.Fatalf("form settings were not stored: %v", settings)
+	}
+	for _, target := range []struct{ method, path string }{{"POST", base}, {"PUT", field}} {
+		var body bytes.Buffer
+		writer := multipart.NewWriter(&body)
+		fields := map[string]string{"settings": formSettings}
+		if target.method == "POST" {
+			fields["name"], fields["type"] = "Multipart field", "currency"
+		}
+		for key, value := range fields {
+			if err := writer.WriteField(key, value); err != nil {
+				t.Fatal(err)
+			}
+		}
+		if err := writer.Close(); err != nil {
+			t.Fatal(err)
+		}
+		req, err := http.NewRequest(target.method, target.path, &body)
+		if err != nil {
+			t.Fatal(err)
+		}
+		req.Header.Set("Content-Type", writer.FormDataContentType())
+		req.Header.Set("Authorization", "Bearer "+a)
+		res, err := testClient.Do(req)
+		if err != nil {
+			t.Fatal(err)
+		}
+		res.Body.Close()
+		if res.StatusCode != 200 {
+			t.Fatalf("multipart %s: %d", target.method, res.StatusCode)
+		}
 	}
 	repeated := url.Values{"name": {"Repeated settings"}, "type": {"currency"},
 		"settings": {formSettings, `{"currencyCode":"USD"}`}}
