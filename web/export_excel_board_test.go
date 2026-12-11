@@ -7,6 +7,8 @@ import (
 	"image"
 	"image/color"
 	"image/gif"
+	"image/jpeg"
+	"image/png"
 	"io"
 	"net/http"
 	"os"
@@ -16,6 +18,7 @@ import (
 	"time"
 
 	"go.mongodb.org/mongo-driver/v2/bson"
+	"golang.org/x/image/bmp"
 	"golang.org/x/image/tiff"
 )
 
@@ -200,6 +203,16 @@ func TestExcelExportThumbnailAttachments(t *testing.T) {
 	if err := tiff.Encode(&tiffData, translucent, nil); err != nil {
 		t.Fatal(err)
 	}
+	var pngData, jpegData, bmpData bytes.Buffer
+	if err := png.Encode(&pngData, translucent); err != nil {
+		t.Fatal(err)
+	}
+	if err := jpeg.Encode(&jpegData, opaque, nil); err != nil {
+		t.Fatal(err)
+	}
+	if err := bmp.Encode(&bmpData, opaque); err != nil {
+		t.Fatal(err)
+	}
 	for i, fixture := range []struct {
 		name, mediaType, scope string
 		data                   []byte
@@ -216,6 +229,11 @@ func TestExcelExportThumbnailAttachments(t *testing.T) {
 		{"sample.CUR", "application/octet-stream", board.ID, cursor},
 		{"sample.GIF", "application/octet-stream", board.ID, gifData.Bytes()},
 		{"sample.TIFF", "application/octet-stream", board.ID, tiffData.Bytes()},
+		{"sample.PNG", "application/octet-stream", board.ID, pngData.Bytes()},
+		{"sample.JPEG", "application/octet-stream", board.ID, jpegData.Bytes()},
+		{"sample.BMP", "application/octet-stream", board.ID, bmpData.Bytes()},
+		{"sample.ICO", "application/octet-stream", board.ID, pngIcon(t, translucent)},
+		{"broken.png", "application/octet-stream", board.ID, pngData.Bytes()[:8]},
 		{"sample.WEBP", "application/octet-stream", board.ID, []byte(losslessWebPSample)},
 		{"broken.webp", "application/octet-stream", board.ID, []byte(losslessWebPSample[:26])},
 		{"broken.gif", "application/octet-stream", board.ID, []byte("GIF89a")},
@@ -285,8 +303,8 @@ func TestExcelExportThumbnailAttachments(t *testing.T) {
 		if cursorPreviews != 1 {
 			t.Fatalf("%s: want one exact cursor preview, got %d", path, cursorPreviews)
 		}
-		if len(formats) != 2 || formats["png"] != 6 || formats["jpeg"] != 7 {
-			t.Fatalf("%s: want 6 PNG and 7 JPEG previews, got %v", path, formats)
+		if len(formats) != 2 || formats["png"] != 8 || formats["jpeg"] != 9 {
+			t.Fatalf("%s: want 8 PNG and 9 JPEG previews, got %v", path, formats)
 		}
 	}
 }
