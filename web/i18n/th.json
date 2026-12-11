@@ -1,4 +1,5 @@
 {
+  "filter-movement-range": "ย้ายในช่วง (ประวัติที่บันทึกไว้)",
   "filter-member-label": "กรองตามสมาชิก",
   "filter-assignee-label": "กรองตามผู้รับผิดชอบ",
   "filter-creator-label": "กรองตามผู้รับผิดชอบ (ผู้สร้าง)",

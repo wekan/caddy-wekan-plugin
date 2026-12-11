@@ -1,4 +1,5 @@
 {
+  "filter-movement-range": "In diesem Zeitraum verschoben (aufgezeichneter Verlauf)",
   "filter-member-label": "Nach Nutzer filtern",
   "filter-assignee-label": "Nach Zuordnung filtern",
   "filter-creator-label": "Nach Zuordnung Ersteller",

@@ -1,4 +1,5 @@
 {
+  "filter-movement-range": "Şu dönemde taşınanlar (kayıtlı geçmiş)",
   "filter-member-label": "Üyeye göre filtrele",
   "filter-assignee-label": "Atanana göre filtrele",
   "filter-creator-label": "Atanana göre Oluşturan",

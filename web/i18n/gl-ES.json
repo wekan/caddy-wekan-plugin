@@ -1,4 +1,5 @@
 {
+  "filter-movement-range": "Movidas durante o período (historial rexistrado)",
   "filter-member-label": "Filtrar por membro",
   "filter-assignee-label": "Filtrar por responsable",
   "filter-creator-label": "Filtrar por creador",

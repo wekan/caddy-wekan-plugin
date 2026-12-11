@@ -1,4 +1,5 @@
 {
+  "filter-movement-range": "გადატანის პერიოდი (ჩაწერილი ისტორია)",
   "filter-member-label": "ფილტრი წევრით",
   "filter-assignee-label": "ფილტრი პასუხისმგებლით",
   "filter-creator-label": "ფილტრი შემქმნელი",

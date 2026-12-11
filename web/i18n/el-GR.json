@@ -1,4 +1,5 @@
 {
+  "filter-movement-range": "Μετακινήθηκε κατά το διάστημα (καταγεγραμμένο ιστορικό)",
   "filter-member-label": "Φίλτρο βάσει μέλους",
   "filter-assignee-label": "Φίλτρο βάσει ανάθεσης μέλους",
   "filter-creator-label": "Φίλτρο βάσει ανάθεσης Δημιουργός",

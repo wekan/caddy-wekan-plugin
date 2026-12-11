@@ -1,4 +1,5 @@
 {
+  "filter-movement-range": "Áthelyezve ebben az időszakban (rögzített előzmények)",
   "filter-member-label": "Tagok szerinti szűrés",
   "filter-assignee-label": "Hozzárendelt Tag szerinti szűrés",
   "filter-creator-label": "Hozzárendelt Tag szerinti Létrehozó",

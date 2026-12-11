@@ -1,4 +1,5 @@
 {
+  "filter-movement-range": "Spostate nel periodo (cronologia registrata)",
   "filter-member-label": "Filtra secondo il membro",
   "filter-assignee-label": "Filtra secondo l'assegnatario",
   "filter-creator-label": "Filtra secondo Creatore",

@@ -45,6 +45,8 @@ var peopleFilterGroups = []peopleFilterGroup{
 }
 
 type boardFilter struct {
+	MovementFrom, MovementTo        string
+	MovementBounds                  bson.M
 	People                          map[string][]string
 	DateField, DateFrom, DateTo     string
 	DateMissing                     bool
@@ -106,6 +108,20 @@ func parseBoardFilter(q url.Values, b *Board) boardFilter {
 			}
 		}
 	}
+	from, to := q.Get("movementFrom"), q.Get("movementTo")
+	start, startErr := time.Parse(time.DateOnly, from)
+	end, endErr := time.Parse(time.DateOnly, to)
+	if (from != "" || to != "") && (from == "" || startErr == nil) &&
+		(to == "" || endErr == nil) && (from == "" || to == "" || !start.After(end)) {
+		bounds := bson.M{"$type": 9}
+		if from != "" {
+			bounds["$gte"] = start
+		}
+		if to != "" {
+			bounds["$lt"] = end.AddDate(0, 0, 1)
+		}
+		f.MovementFrom, f.MovementTo, f.MovementBounds = from, to, bounds
+	}
 	switch preset := q.Get("duePreset"); preset {
 	case "noDate":
 		f.DuePreset = preset
@@ -156,7 +172,7 @@ func parseBoardFilter(q url.Values, b *Board) boardFilter {
 }
 
 func (f boardFilter) active() bool {
-	return len(f.People) > 0 || f.DueSelector != nil || f.DateSelector != nil || f.CreatedRecency != "" || f.ModifiedRecency != "" || f.Text != "" || len(f.Labels) > 0 || f.NoLabel || len(f.Excluded) > 0
+	return f.MovementBounds != nil || len(f.People) > 0 || f.DueSelector != nil || f.DateSelector != nil || f.CreatedRecency != "" || f.ModifiedRecency != "" || f.Text != "" || len(f.Labels) > 0 || f.NoLabel || len(f.Excluded) > 0
 }
 
 // labelSelector is WeKan's: the chosen labels - any of them, or all of them in
@@ -203,6 +219,16 @@ func (s *Server) boardFilterSelector(ctx context.Context, boardID string, f boar
 		if len(choices) > 0 {
 			sel = append(sel, bson.M{"$or": choices})
 		}
+	}
+	if f.MovementBounds != nil {
+		ids := bson.A{}
+		if err := s.db.Collection("activities").Distinct(ctx, "cardId", bson.M{
+			"boardId": eq(boardID), "activityType": bson.M{"$in": []string{"moveCard", "moveCardBoard"}},
+			"createdAt": f.MovementBounds,
+		}).Decode(&ids); err != nil {
+			ids = bson.A{}
+		}
+		sel = append(sel, bson.M{"_id": dbIn(ids)})
 	}
 	if f.DueSelector != nil {
 		sel = append(sel, f.DueSelector)

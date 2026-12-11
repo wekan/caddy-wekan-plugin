@@ -1,4 +1,5 @@
 {
+  "filter-movement-range": "Dipindahkan selama (riwayat tercatat)",
   "filter-member-label": "Saring berdasarkan anggota",
   "filter-assignee-label": "Saring berdasarkan penerima tugas",
   "filter-creator-label": "Saring berdasarkan pembuat",

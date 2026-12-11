@@ -1,4 +1,5 @@
 {
+  "filter-movement-range": "在此期间移动（已记录的历史）",
   "filter-member-label": "按成员过滤",
   "filter-assignee-label": "按指定人过滤",
   "filter-creator-label": "按指定人过滤 (创建者)",

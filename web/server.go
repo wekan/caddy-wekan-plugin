@@ -1080,6 +1080,7 @@ func (s *Server) boardPage(w http.ResponseWriter, r *http.Request, u *User) {
 	// What to include: every section, as WeKan's selection starts.
 	data["ExportFields"], data["ExportFieldsAll"] = exportFieldRows(lang), strings.Join(exportFieldKeys, ",")
 	data["WatchLevel"] = s.watchLevel(r.Context(), b.ID, u.ID)
+	data["MovementFrom"], data["MovementTo"] = cardFilter.MovementFrom, cardFilter.MovementTo
 	data["PeopleFilterGroups"] = peopleFilterGroups
 	data["PeopleFilterValues"] = cardFilter.People
 	data["SidebarMembers"] = s.sidebarMembers(r, b, u)

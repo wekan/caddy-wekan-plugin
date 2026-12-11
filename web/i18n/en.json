@@ -1,4 +1,5 @@
 {
+  "filter-movement-range": "Moved during (recorded history)",
   "filter-member-label": "Filter by member",
   "filter-assignee-label": "Filter by assignee",
   "filter-creator-label": "Filter by creator",

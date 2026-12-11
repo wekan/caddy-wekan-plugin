@@ -1,4 +1,5 @@
 {
+  "filter-movement-range": "Đã di chuyển trong khoảng (theo lịch sử đã ghi)",
   "filter-member-label": "Lọc theo thành viên",
   "filter-assignee-label": "Lọc theo người được giao",
   "filter-creator-label": "Lọc theo người được Người tạo",

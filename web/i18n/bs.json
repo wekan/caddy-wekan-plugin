@@ -1,4 +1,5 @@
 {
+  "filter-movement-range": "Premješteno tokom (zabilježena historija)",
   "filter-member-label": "Filtriraj po članu",
   "filter-assignee-label": "Filtriraj po zaduženom",
   "filter-creator-label": "Filtriraj po kreatoru",

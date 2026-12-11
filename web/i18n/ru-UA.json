@@ -1,4 +1,5 @@
 {
+  "filter-movement-range": "Перемещено за период (записанная история)",
   "filter-member-label": "Фильтр по участнику",
   "filter-assignee-label": "Фильтр по исполнителю",
   "filter-creator-label": "Фильтр по Автор",

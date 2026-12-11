@@ -1,4 +1,5 @@
 {
+  "filter-movement-range": "Mutat în intervalul (istoric înregistrat)",
   "filter-member-label": "Filtrează după membru",
   "filter-assignee-label": "Filtrează după responsabil",
   "filter-creator-label": "Filtrează după creator",

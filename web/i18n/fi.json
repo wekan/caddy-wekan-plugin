@@ -1,4 +1,5 @@
 {
+  "filter-movement-range": "Siirretty ajanjaksolla (tallennettu historia)",
   "filter-member-label": "Suodata jäsen",
   "filter-assignee-label": "Suodata käsittelijä",
   "filter-creator-label": "Suodata Luoja",

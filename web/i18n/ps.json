@@ -1,4 +1,5 @@
 {
+  "filter-movement-range": "په دې موده کې لېږدول شوي (ثبت شوی تاريخ)",
   "filter-member-label": "د غړي له مخې چاڼ کړئ",
   "filter-assignee-label": "د ټاکل شوي کس له مخې چاڼ کړئ",
   "filter-creator-label": "د ټاکل شوي کس له مخې چاڼ جوړوونکی",

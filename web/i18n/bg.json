@@ -1,4 +1,5 @@
 {
+  "filter-movement-range": "Преместени през периода (записана история)",
   "filter-member-label": "Филтриране по член",
   "filter-assignee-label": "Филтриране по отговорник",
   "filter-creator-label": "Филтриране по създател",

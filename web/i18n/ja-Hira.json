@@ -1,4 +1,5 @@
 {
+  "filter-movement-range": "この期間に移動（記録された履歴）",
   "filter-member-label": "メンバーによるフィルタ",
   "filter-assignee-label": "担当書によるフィルタ",
   "filter-creator-label": "担当書によるフィルタ (作成者)",

@@ -1,4 +1,5 @@
 {
+  "filter-movement-range": "Flyttet i perioden (registrert historikk)",
   "filter-member-label": "Filtrer etter Medlem",
   "filter-assignee-label": "Filtrer etter tildelt",
   "filter-creator-label": "Filtrer etter Oppretter",

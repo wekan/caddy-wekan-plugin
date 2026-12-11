@@ -1,4 +1,5 @@
 {
+  "filter-movement-range": "Déplacées pendant la période (historique enregistré)",
   "filter-member-label": "Filtrer par participant",
   "filter-assignee-label": "Filtrer par intervenant",
   "filter-creator-label": "Filtrer par Créateur",

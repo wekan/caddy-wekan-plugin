@@ -1,4 +1,5 @@
 {
+  "filter-movement-range": "Verplaatst in de periode (vastgelegde geschiedenis)",
   "filter-member-label": "Filter op lid",
   "filter-assignee-label": "Filter op toegewezen persoon",
   "filter-creator-label": "Filter op toegewezen Aangemaakt door",

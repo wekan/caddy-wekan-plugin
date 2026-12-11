@@ -360,6 +360,17 @@
             span {{t $.L "filter-date-range-missing"}}
           button(type="submit") {{t $.L "apply"}}
           button.js-clear-date-range(type="button") {{t $.L "filter-clear"}}
+        form.js-card-movement-range(data-invalid="{{t $.L `filter-date-range-invalid`}}")
+          fieldset.filter-native-group
+            legend {{t $.L "filter-movement-range"}}
+            label
+              span {{t $.L "filter-date-range-from"}}
+              input.js-card-movement-from(type="date", value="{{.MovementFrom}}")
+            label
+              span {{t $.L "filter-date-range-to"}}
+              input.js-card-movement-to(type="date", value="{{.MovementTo}}")
+            button.primary(type="submit") {{t $.L "apply"}}
+            button.js-clear-movement-range(type="button") {{t $.L "filter-clear"}}
         button.js-clear-all(type="button") {{t $.L "filter-clear"}}
         h3 {{t $.L "advanced-filter-label"}}
         input.js-field-advanced-filter(type="text", value="{{.AdvancedFilter}}")

@@ -1,4 +1,5 @@
 {
+  "filter-movement-range": "이 기간에 이동됨 (기록된 이력)",
   "filter-member-label": "구성원으로 필터",
   "filter-assignee-label": "확인자로 필터",
   "filter-creator-label": "확인자로 생성자",

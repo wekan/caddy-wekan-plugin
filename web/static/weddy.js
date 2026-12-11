@@ -4032,7 +4032,7 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     if (!pendingFilter) {
       var q = new URL(window.location.href).searchParams;
       pendingFilter = {};
-      ['advanced', 'last', 'text', 'labels', 'xlabels', 'labelMode', 'sort', 'createdRecency', 'modifiedRecency', 'dateField', 'dateFrom', 'dateTo', 'dateMissing', 'member', 'assignee', 'creator', 'duePreset', 'dueFrom', 'dueUntil'].forEach(function (k) { pendingFilter[k] = q.get(k) || ''; });
+      ['advanced', 'last', 'text', 'labels', 'xlabels', 'labelMode', 'sort', 'createdRecency', 'modifiedRecency', 'dateField', 'dateFrom', 'dateTo', 'dateMissing', 'movementFrom', 'movementTo', 'member', 'assignee', 'creator', 'duePreset', 'dueFrom', 'dueUntil'].forEach(function (k) { pendingFilter[k] = q.get(k) || ''; });
     }
     return pendingFilter;
   }
@@ -4083,7 +4083,7 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
   up.compiler('.js-label-filters input[data-indeterminate="true"]', function (input) { input.indeterminate = true; });
   up.on('click', '.js-filter-reset, .js-filter-view .js-clear-all', function (event) {
     event.preventDefault();
-    setBoardFilterParams({ advanced: '', last: '', text: '', labels: '', xlabels: '', labelMode: '', member: '', assignee: '', creator: '', createdRecency: '', modifiedRecency: '', dateField: '', dateFrom: '', dateTo: '', dateMissing: '', duePreset: '', dueFrom: '', dueUntil: '' });
+    setBoardFilterParams({ advanced: '', last: '', text: '', labels: '', xlabels: '', labelMode: '', member: '', assignee: '', creator: '', createdRecency: '', modifiedRecency: '', dateField: '', dateFrom: '', dateTo: '', dateMissing: '', movementFrom: '', movementTo: '', duePreset: '', dueFrom: '', dueUntil: '' });
   });
   // WeKan's Sort Cards (cardsSortPopup): the board drawn in the order chosen,
   // kept in the URL beside the filter, and off again by its reset.
@@ -4101,13 +4101,14 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     setBoardFilterParams({ sort: '' });
   });
   function dateRangeError(form, message) {
-    var to = form.querySelector('.js-card-date-to');
+    var to = form.querySelector('.js-card-date-to, .js-card-movement-to');
     to.setCustomValidity(message);
     var error = form.querySelector('.js-card-date-range-error');
     if (error) error.remove();
     if (!message) return;
     error = document.createElement('p');
     error.className = 'warning js-card-date-range-error';
+    if (form.matches('.js-card-movement-range')) error.classList.add('js-card-movement-range-error');
     error.setAttribute('role', 'alert');
     error.textContent = message;
     form.appendChild(error);
@@ -4128,6 +4129,21 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
   up.on('click', '.js-clear-date-range', function (event, button) {
     dateRangeError(button.form, '');
     setBoardFilterParams({ dateField: '', dateFrom: '', dateTo: '', dateMissing: '' });
+  });
+  up.on('input', '.js-card-movement-range input[type=date]', function (event, input) {
+    dateRangeError(input.form, '');
+  });
+  up.on('submit', '.js-card-movement-range', function (event, form) {
+    event.preventDefault();
+    var from = form.querySelector('.js-card-movement-from').value;
+    var to = form.querySelector('.js-card-movement-to').value;
+    var message = from && to && from > to ? form.dataset.invalid : '';
+    dateRangeError(form, message);
+    if (!message) setBoardFilterParams({ movementFrom: from, movementTo: to });
+  });
+  up.on('click', '.js-clear-movement-range', function (event, button) {
+    dateRangeError(button.form, '');
+    setBoardFilterParams({ movementFrom: '', movementTo: '' });
   });
   up.on('change', '.js-due-preset', function (event, input) {
     var from, until, now = new Date();
