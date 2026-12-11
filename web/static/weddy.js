@@ -901,6 +901,30 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
   // between (an undo right after a rule's change, rules-history). It is
   // closed only when no page of that board is drawn any more.
   var live = null; // { board, es, closing }
+  var cardOpeningAnchor;
+  document.addEventListener('click', function (event) {
+    var link = event.target.closest('.js-minicard[data-card]');
+    if (!link || event.target.closest('button, input, select, textarea, .js-open-card-menu') || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    cardOpeningAnchor = { card: link.dataset.card, rect: link.getBoundingClientRect(),
+      rtl: document.documentElement.dir === 'rtl' };
+  }, true);
+  up.compiler('.board-wrapper > .js-card-details', function (panel) {
+    var anchor = cardOpeningAnchor;
+    if (!anchor || anchor.card !== panel.dataset.card ||
+        !document.body.classList.contains('desktop-mode') ||
+        panel.classList.contains('card-details-maximized')) return;
+    var box = panel.getBoundingClientRect();
+    var before = anchor.rect.left - box.width - 8;
+    var after = anchor.rect.right + 8;
+    var roomBefore = before >= 0;
+    var roomAfter = after + box.width <= document.documentElement.clientWidth;
+    var left = anchor.rtl ? (roomBefore ? before : after) : (roomAfter ? after : before);
+    left = Math.max(0, Math.min(left, document.documentElement.clientWidth - box.width));
+    panel.style.setProperty('--card-window-left', left + 'px');
+    panel.style.setProperty('--card-window-top', box.top + 'px');
+    panel.classList.add('card-details-positioned');
+  });
+
   up.compiler('.board-wrapper[data-live]', function (el) {
     if (typeof EventSource === 'undefined') return;
     var board = el.getAttribute('data-board');
