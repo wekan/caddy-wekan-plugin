@@ -46,10 +46,24 @@ var openProjectOptionPatterns = map[string]*regexp.Regexp{
 	"openProjectWeight":     regexp.MustCompile(`^[+-]?[0-9]{1,40}(\.[0-9]{1,40})?([eE][+-]?[0-9]{1,4})?$`),
 }
 
-func validOpenProjectDropdownMetadata(value any) bool {
-	items, _ := value.([]any)
+func validCustomFieldDropdownItems(value any) bool {
+	items, ok := value.([]any)
+	if !ok {
+		return false
+	}
+	seen := make(map[string]bool, len(items))
 	for _, raw := range items {
-		option, _ := raw.(map[string]any)
+		option, ok := raw.(map[string]any)
+		if !ok {
+			return false
+		}
+		id, _ := option["_id"].(string)
+		name, _ := option["name"].(string)
+		if id == "" || strings.TrimSpace(name) == "" || strings.ContainsRune(id, 0) ||
+			strings.ContainsRune(name, 0) || seen[id] {
+			return false
+		}
+		seen[id] = true
 		for key, pattern := range openProjectOptionPatterns {
 			if value, present := option[key]; present {
 				text, ok := value.(string)
@@ -112,7 +126,10 @@ func validCustomFieldImportSettings(settings map[string]any) bool {
 			return false
 		}
 	}
-	return validOpenProjectDropdownMetadata(settings["dropdownItems"])
+	if items, present := settings["dropdownItems"]; present {
+		return validCustomFieldDropdownItems(items)
+	}
+	return true
 }
 
 func (s *Server) apiEditCustomField(w http.ResponseWriter, r *http.Request, u *User) {

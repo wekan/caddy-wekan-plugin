@@ -109,6 +109,18 @@ func TestRESTCustomFieldEditAndDropdownItems(t *testing.T) {
 			t.Fatalf("invalid metadata left a board: count=%d, err=%v", count, err)
 		}
 	}
+	for _, items := range []string{
+		`null`, `{}`, `[null]`, `[{"_id":1,"name":"X"}]`,
+		`[{"_id":"x","name":" "}]`, `[{"_id":"x","name":"X"},{"_id":"x","name":"Duplicate"}]`,
+	} {
+		settings := `{"dropdownItems":` + items + `}`
+		if code := call(t, "PUT", field, a, `{"settings":`+settings+`}`, nil); code != 400 {
+			t.Fatalf("invalid dropdown array on update %s: %d", items, code)
+		}
+		if code := call(t, "POST", base, a, `{"name":"Rejected options","type":"dropdown","settings":`+settings+`}`, nil); code != 400 {
+			t.Fatalf("invalid dropdown array on create %s: %d", items, code)
+		}
+	}
 	const metadata = `{"settings":{"dropdownItems":[{"_id":"mapped","name":"Mapped","openProjectHref":"/api/v3/users/9","openProjectLabel":"Imported","openProjectWeight":"1.25","openProjectUnweighted":false}]}}`
 	if code := call(t, "PUT", field, a, metadata, nil); code != 200 {
 		t.Fatalf("replace dropdown metadata: %d", code)
