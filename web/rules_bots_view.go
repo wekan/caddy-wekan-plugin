@@ -129,7 +129,7 @@ func botRunOf(run bson.M) *botRunView {
 		v.Options = append(v.Options, map[string]string{"value": strOf(m["value"]), "label": strOf(m["label"]), "runId": v.ID})
 	}
 	var cost []string
-	if n, ok := plain(run["tokens"]).(float64); ok && n > 0 {
+	if n := numberOf(run["tokens"]); n > 0 {
 		cost = append(cost, fmt.Sprintf("%d tokens", int64(n)))
 	}
 	if n, ok := plain(run["costUsd"]).(float64); ok {
