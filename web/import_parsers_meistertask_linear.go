@@ -197,7 +197,7 @@ var (
 		"Estimate": true, "Priority": true, "Project ID": true, "Project": true, "Creator": true, "Assignee": true, "Labels": true,
 		"Cycle Number": true, "Cycle Name": true, "Created": true, "Started": true, "Triaged": true, "Completed": true, "Canceled": true,
 		"Archived": true, "Due Date": true, "Parent issue": true, "Cycle Start": true, "Cycle End": true,
-		"Project Milestone ID": true, "Project Milestone": true}
+		"Project Milestone ID": true, "Project Milestone": true, "Initiatives": true}
 	linearDay      = regexp.MustCompile(`^\d{4}-\d{2}-\d{2}$`)
 	linearDateTime = regexp.MustCompile(`^\d{4}-\d{2}-\d{2}T`)
 )
@@ -312,6 +312,9 @@ func parseLinearCsv(text string) (jsObject, error) {
 		}
 		if id := get(cells, "Project ID"); id != "" {
 			custom.set("Project ID", id)
+		}
+		if initiatives := get(cells, "Initiatives"); initiatives != "" {
+			custom.set("Initiatives", initiatives)
 		}
 		cycle := get(cells, "Cycle Name")
 		if cycle == "" && get(cells, "Cycle Number") != "" {

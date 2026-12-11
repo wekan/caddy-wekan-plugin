@@ -120,10 +120,6 @@
       "reason": "Linear column \"Updated\" has no WeKan place and is not imported"
     },
     {
-      "path": "/columns/Initiatives",
-      "reason": "Linear column \"Initiatives\" has no WeKan place and is not imported"
-    },
-    {
       "path": "/columns/SLA Status",
       "reason": "Linear column \"SLA Status\" has no WeKan place and is not imported"
     }
