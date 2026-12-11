@@ -6,6 +6,7 @@ import (
 	"context"
 	"image"
 	"image/color"
+	"image/gif"
 	"io"
 	"net/http"
 	"os"
@@ -15,6 +16,7 @@ import (
 	"time"
 
 	"go.mongodb.org/mongo-driver/v2/bson"
+	"golang.org/x/image/tiff"
 )
 
 // A board's Excel export with Card details, WeKan's default
@@ -187,6 +189,17 @@ func TestExcelExportThumbnailAttachments(t *testing.T) {
 	cursor := bitmapIcon(32, nil, []byte{0, 0, 255, 128, 255, 0, 0, 255}, nil)
 	wrongCursor := bytes.Clone(cursor)
 	cursor[2] = 2
+	var gifData, tiffData bytes.Buffer
+	opaque := image.NewNRGBA(image.Rect(0, 0, 1, 1))
+	opaque.SetNRGBA(0, 0, color.NRGBA{G: 200, A: 255})
+	if err := gif.Encode(&gifData, opaque, nil); err != nil {
+		t.Fatal(err)
+	}
+	translucent := image.NewNRGBA(image.Rect(0, 0, 1, 1))
+	translucent.SetNRGBA(0, 0, color.NRGBA{G: 200, A: 128})
+	if err := tiff.Encode(&tiffData, translucent, nil); err != nil {
+		t.Fatal(err)
+	}
 	for i, fixture := range []struct {
 		name, mediaType, scope string
 		data                   []byte
@@ -201,6 +214,10 @@ func TestExcelExportThumbnailAttachments(t *testing.T) {
 		{"sample.QOI", "application/octet-stream", board.ID, qoiFixture(1, 0xff, 100, 200, 40, 128)},
 		{"sample.PPM", "application/octet-stream", board.ID, []byte("P6\n2 1\n255\n\xff\x00\x00\x00\x00\xff")},
 		{"sample.CUR", "application/octet-stream", board.ID, cursor},
+		{"sample.GIF", "application/octet-stream", board.ID, gifData.Bytes()},
+		{"sample.TIFF", "application/octet-stream", board.ID, tiffData.Bytes()},
+		{"broken.gif", "application/octet-stream", board.ID, []byte("GIF89a")},
+		{"broken.tiff", "application/octet-stream", board.ID, []byte("II*\x00")},
 		{"truncated.cur", "application/octet-stream", board.ID, cursor[:len(cursor)-1]},
 		{"mislabeled.cur", "application/octet-stream", board.ID, wrongCursor},
 		{"broken.ras", "image/x-sun-raster", board.ID, sunRasterFixture(1, 1, 8, 2, nil, []byte{128, 2, 1})},
@@ -266,8 +283,8 @@ func TestExcelExportThumbnailAttachments(t *testing.T) {
 		if cursorPreviews != 1 {
 			t.Fatalf("%s: want one exact cursor preview, got %d", path, cursorPreviews)
 		}
-		if len(formats) != 2 || formats["png"] != 5 || formats["jpeg"] != 5 {
-			t.Fatalf("%s: want 5 PNG and 5 JPEG previews, got %v", path, formats)
+		if len(formats) != 2 || formats["png"] != 6 || formats["jpeg"] != 6 {
+			t.Fatalf("%s: want 6 PNG and 6 JPEG previews, got %v", path, formats)
 		}
 	}
 }

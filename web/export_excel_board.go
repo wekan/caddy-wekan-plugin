@@ -187,7 +187,9 @@ var excelEmbeddable = map[string]string{"image/jpeg": "jpeg", "image/jpg": "jpeg
 // excelAttachmentImage keeps directly embeddable images in their original
 // format and uses the thumbnail renderer for other supported rasters.
 func (s *Server) excelAttachmentImage(a *Attachment) ([]byte, string) {
-	ext := excelEmbeddable[thumbnailMIME(a)]
+	// Only a declared image type can use the original bytes. A filename
+	// fallback must go through the decoder before entering the workbook.
+	ext := excelEmbeddable[strings.ToLower(strings.TrimSpace(strings.SplitN(a.Type, ";", 2)[0]))]
 	if ext == "" && !canThumbnail(a) {
 		return nil, ""
 	}
