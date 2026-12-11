@@ -147,7 +147,10 @@ func (s *Server) setParent(r *http.Request, u *User, req map[string]any, set bso
 		return nil
 	}
 	id, isString := v.(string)
-	if !isString || !validID(id) {
+	if !isString {
+		return &parentError{"Invalid parentId", http.StatusBadRequest}
+	}
+	if !validID(id) {
 		return &parentError{"NotFound", http.StatusNotFound}
 	}
 	var parent Card
@@ -274,6 +277,9 @@ func (s *Server) addCardFrom(r *http.Request, b *Board, u *User, listID, swimlan
 		return "", err
 	}
 	delete(set, "title")
+	if _, ok := set["parentId"]; !ok {
+		set["parentId"] = ""
+	}
 	if len(set) > 0 {
 		if _, err := s.db.Collection("cards").UpdateOne(r.Context(), bson.M{"_id": c.ID}, bson.M{"$set": set}); err != nil {
 			return "", err

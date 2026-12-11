@@ -500,7 +500,12 @@ func (s *Server) apiAddCard(w http.ResponseWriter, r *http.Request, u *User) {
 	}
 	id, err := s.addCardFrom(r, b, u, r.PathValue("list"), swimlane, req)
 	if err != nil {
-		apiError(w, parentStatus(err), err.Error())
+		var parent *parentError
+		if errors.As(err, &parent) && parent.status == http.StatusBadRequest {
+			writeJSON(w, parent.status, map[string]string{"error": parent.code})
+		} else {
+			apiError(w, parentStatus(err), err.Error())
+		}
 		return
 	}
 	if linked != nil {
