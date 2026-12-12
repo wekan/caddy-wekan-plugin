@@ -176,6 +176,9 @@ func (si *scopedImporter) checkPlacement(ctx context.Context) error {
 			}()
 			return errImportPlacement{c.key}
 		}
+		if c.doc["archived"] == true || c.doc["deletedAt"] != nil {
+			return errors.New("import destination " + c.key + " is archived or deleted")
+		}
 	}
 	si.card = card
 	return nil

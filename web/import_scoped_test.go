@@ -151,6 +151,19 @@ func TestImportScoped(t *testing.T) {
 		t.Fatalf("missing placement error: %d %s", response.StatusCode, raw)
 	}
 
+	explicit, _ := json.Marshal([]any{map[string]any{"boardId": empty.ID, "listId": empty.List},
+		map[string]any{"cards": []any{map[string]any{"_id": "archived-target", "title": "Archived destination card"}}}, nil})
+	response, err = c.Post(w.srv.URL+"/_methods/importScoped", "application/json", strings.NewReader(string(explicit)))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if raw := body(t, response); !strings.Contains(raw, "import destination listId is archived or deleted") {
+		t.Fatalf("archived destination error: %d %s", response.StatusCode, raw)
+	}
+	if card := w.s.findDoc(ctx, "cards", bson.M{"boardId": empty.ID, "title": "Archived destination card"}); card != nil {
+		t.Fatalf("archived destination import wrote a card: %v", card)
+	}
+
 	call := func(target map[string]any, fields any) map[string]any {
 		raw, _ := json.Marshal([]any{target, doc, fields})
 		req, _ := http.NewRequest("POST", w.srv.URL+"/_methods/importScoped", strings.NewReader(string(raw)))
