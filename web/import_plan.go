@@ -349,6 +349,9 @@ func planImportedTask(task any, members map[string]string, allowed []string, boa
 		title = "Imported task"
 	}
 	card.set("title", title)
+	if jsGet(task, "splitDone") == true {
+		card.set("splitDone", true)
+	}
 	switch kind := strOf(jsGet(task, "card_kind")); kind {
 	case "story", "task":
 		card.set("cardKind", kind)

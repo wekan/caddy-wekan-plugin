@@ -1264,6 +1264,7 @@ func TestOpenProjectExportDateSelection(t *testing.T) {
 		WekanRecurrence  string
 		WekanReminderAt  string
 		WekanCardKind    string
+		WekanSplitDone   *bool
 	}
 	fetch := func(selection string) workPackage {
 		t.Helper()
@@ -1280,11 +1281,15 @@ func TestOpenProjectExportDateSelection(t *testing.T) {
 	}
 	reminder := time.Date(2026, 12, 2, 8, 0, 0, 0, time.UTC)
 	for _, completed := range []bool{false, true} {
-		if _, err := w.db.Collection("cards").UpdateOne(ctx, bson.M{"_id": board.Card}, bson.M{"$set": bson.M{"dueComplete": completed, "recurrenceInterval": "weekly", "reminderAt": reminder, "cardKind": "story"}}); err != nil {
+		if _, err := w.db.Collection("cards").UpdateOne(ctx, bson.M{"_id": board.Card}, bson.M{"$set": bson.M{"dueComplete": completed, "recurrenceInterval": "weekly", "reminderAt": reminder, "cardKind": "story", "splitDone": completed}}); err != nil {
 			t.Fatal(err)
 		}
-		if got := fetch("dates"); got.WekanDueComplete == nil || *got.WekanDueComplete != completed || got.WekanRecurrence != "weekly" || got.WekanReminderAt != "2026-12-02T08:00:00.000Z" || got.WekanCardKind != "story" {
+		got := fetch("dates")
+		if got.WekanDueComplete == nil || *got.WekanDueComplete != completed || got.WekanRecurrence != "weekly" || got.WekanReminderAt != "2026-12-02T08:00:00.000Z" || got.WekanCardKind != "story" {
 			t.Fatalf("selected dates should include reminder and completion %t, got %+v", completed, got)
+		}
+		if (completed && (got.WekanSplitDone == nil || !*got.WekanSplitDone)) || (!completed && got.WekanSplitDone != nil) {
+			t.Fatalf("split completion %t exported as %+v", completed, got)
 		}
 		if got := fetch("description"); got.WekanDueComplete != nil || got.WekanRecurrence != "" || got.WekanReminderAt != "" {
 			t.Fatalf("unselected dates present: %+v", got)

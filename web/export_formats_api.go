@@ -412,6 +412,9 @@ func formatOpenProject(d extBoard) any {
 		entry.set("wekanReminderAt", jsOptional(item.ReminderAt))
 		entry.set("wekanCardColor", jsOptional(item.Color))
 		entry.set("wekanCardKind", jsOptional(item.OpenProjectCardKind))
+		if item.OpenProjectSplitDone {
+			entry.set("wekanSplitDone", true)
+		}
 		if item.Blocked {
 			entry.set("wekanBlocked", true)
 			entry.set("wekanBlockedReason", jsOptional(item.BlockedReason))

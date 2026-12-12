@@ -121,6 +121,7 @@ type extItem struct {
 	StartAt                string          `json:"startAt,omitempty"`
 	ReceivedAt             string          `json:"-"`
 	ReminderAt             string          `json:"-"`
+	OpenProjectSplitDone   bool            `json:"-"`
 	OpenProjectCardKind    string          `json:"-"`
 	EndAt                  string          `json:"endAt,omitempty"`
 	CreatedAt              string          `json:"createdAt,omitempty"`
@@ -489,6 +490,7 @@ func (s *Server) collectExternal(ctx context.Context, b *Board, u *User, format 
 		}
 		it.DueComplete = it.DueAt != "" && c["dueComplete"] == true
 		if format == "openproject" {
+			it.OpenProjectSplitDone = c["splitDone"] == true
 			switch kind := strOf(c["cardKind"]); kind {
 			case "story", "task":
 				it.OpenProjectCardKind = kind

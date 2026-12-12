@@ -348,6 +348,9 @@ func parseOpenProject(data any) (jsObject, error) {
 		case "story", "task":
 			t.set("card_kind", kind)
 		}
+		if jsGet(wp, "wekanSplitDone") == true {
+			t.set("splitDone", true)
+		}
 		if jsGet(wp, "wekanBlocked") == true {
 			t.set("blocked", true)
 			if reason, ok := jsGet(wp, "wekanBlockedReason").(string); ok {
