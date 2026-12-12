@@ -221,6 +221,9 @@ func parseOpenProject(data any) (jsObject, error) {
 		if t, ok := halTitle(jsGet(links, "type")); ok {
 			tags = append(tags, t)
 		}
+		if phase, ok := halTitle(jsGet(links, "projectPhase")); ok {
+			tags = append(tags, "OpenProject phase: "+phase)
+		}
 		if t, ok := halTitle(jsGet(links, "priority")); ok && jsTruthy(jsGet(links, "priority")) {
 			tags = append(tags, "priority:"+t)
 		}
