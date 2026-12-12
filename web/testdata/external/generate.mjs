@@ -34,6 +34,11 @@ fs.writeFileSync(path.join(here, 'jira.golden'), JSON.stringify(formatters.jira(
 for (const format of ['markdown', 'opml', 'todotxt', 'taskwarrior', 'zenkit', 'nullboard', 'obsidian', 'orgmode', 'kanri',
   'deck', 'kanboard', 'openproject', 'github', 'gitea', 'forgejo', 'gitlab', 'trello', 'asana',
   'leo', 'meistertask', 'todoist', 'linear', 'clickup', 'pivotal', 'quire', 'redmine', 'notion', 'wrikeworkflow', 'wrike', 'azuredevops', 'mslists', 'teamwork', 'monday', 'businessmap']) {
-  const out = formatters[format](structuredClone(collected));
+  const input = structuredClone(collected);
+  if (format === 'openproject') {
+    input.projectDescription = input.board.description;
+    input.openProjectBoardLabels = input.board.labels.map(({ name, color }) => ({ name, color }));
+  }
+  const out = formatters[format](input);
   fs.writeFileSync(path.join(here, `${format}.golden`), typeof out === 'string' ? out : JSON.stringify(out));
 }

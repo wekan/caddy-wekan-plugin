@@ -83,6 +83,15 @@ func TestExternalFormatsAreWeKans(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
+		if format == "openproject" {
+			// JSON property order is immaterial to OpenProject's reader.
+			var actual, expected any
+			if json.Unmarshal([]byte(got), &actual) != nil || json.Unmarshal(want, &expected) != nil ||
+				!reflect.DeepEqual(actual, expected) {
+				t.Errorf("%s:\n%s\nWeKan's:\n%s", format, got, want)
+			}
+			continue
+		}
 		if got != string(want) {
 			t.Errorf("%s:\n%s\nWeKan's:\n%s", format, got, want)
 		}
