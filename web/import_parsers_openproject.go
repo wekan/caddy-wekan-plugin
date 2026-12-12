@@ -227,12 +227,12 @@ func parseOpenProject(data any) (jsObject, error) {
 		if t, ok := halTitle(jsGet(links, "priority")); ok && jsTruthy(jsGet(links, "priority")) {
 			tags = append(tags, "priority:"+t)
 		}
-		addCategory := func(link any) {
+		addLabel := func(link any, prefix string) {
 			title := jsTrim(strOf(jsGet(link, "title")))
 			if title == "" {
 				return
 			}
-			label := "OpenProject category: " + title
+			label := prefix + title
 			for _, tag := range tags {
 				if strOf(tag) == label || strOf(jsGet(tag, "name")) == label {
 					return
@@ -240,14 +240,19 @@ func parseOpenProject(data any) (jsObject, error) {
 			}
 			tags = append(tags, label)
 		}
+		if labels, ok := jsGet(links, "labels").([]any); ok {
+			for _, row := range labels {
+				addLabel(row, "OpenProject label: ")
+			}
+		}
 		if categories, exists := jsLookup(links, "categories"); exists {
 			if rows, ok := categories.([]any); ok {
 				for _, row := range rows {
-					addCategory(row)
+					addLabel(row, "OpenProject category: ")
 				}
 			}
 		} else {
-			addCategory(jsGet(links, "category"))
+			addLabel(jsGet(links, "category"), "OpenProject category: ")
 		}
 		if t, ok := halTitle(jsGet(links, "version")); ok && jsTruthy(jsGet(links, "version")) {
 			tags = append(tags, "version:"+t)
