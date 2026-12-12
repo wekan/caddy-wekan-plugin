@@ -1233,6 +1233,14 @@ func TestKanboardExportNativeTaskFields(t *testing.T) {
 	}
 }
 
+func TestOpenProjectSpentTimePrecision(t *testing.T) {
+	d := extBoard{Items: []extItem{{CardID: "card", SpentTime: 1.12506}}}
+	raw := jsJSON(formatOpenProject(d), "")
+	if !bytes.Contains(raw, []byte(`"spentTime":"PT1.1251H"`)) {
+		t.Fatalf("want OpenProject elapsed time rounded to four places: %s", raw)
+	}
+}
+
 func TestOpenProjectExportPlanningAndFields(t *testing.T) {
 	rank := 3.0
 	d := extBoard{

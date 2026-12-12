@@ -421,8 +421,8 @@ func formatOpenProject(d extBoard) any {
 		if position := positions[item.CardID]; position != 0 {
 			entry.set("position", position)
 		}
-		if item.SpentTime > 0 && item.SpentTime <= math.MaxFloat64/100 {
-			entry.set("spentTime", "PT"+jsNumber(jsRound(item.SpentTime*100)/100)+"H")
+		if item.SpentTime > 0 && item.SpentTime <= math.MaxFloat64/10000 {
+			entry.set("spentTime", "PT"+jsNumber(jsRound(item.SpentTime*10000)/10000)+"H")
 		}
 		if hours, ok := toFloat(jsGet(item.CustomFields, "Estimated time (hours)")); ok && hours >= 0 && hours <= math.MaxFloat64/100 {
 			entry.set("estimatedTime", "PT"+strconv.FormatFloat(jsRound(hours*100)/100, 'f', -1, 64)+"H")
