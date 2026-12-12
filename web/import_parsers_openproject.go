@@ -241,6 +241,7 @@ func parseOpenProject(data any) (jsObject, error) {
 			t.set("column_name", jsOr(jsGet(wp, "status"), "Imported"))
 		}
 		t.set("swimlane_name", "Default")
+		t.set("color", jsGet(wp, "wekanCardColor"))
 		v, def := jsOrDefined(wp, "dueDate", "due_date", "date")
 		t.setDefined("date_due", v, def)
 		v, def = jsLookup(wp, "startDate")
