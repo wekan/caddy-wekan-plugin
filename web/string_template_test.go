@@ -193,6 +193,10 @@ func TestTemplateRegexWideMultilineAlternatives(t *testing.T) {
 	if !ok || got != "header\n:right\n"+left {
 		t.Fatalf("multiline alternatives: output length %d, ok = %v", len(got), ok)
 	}
+	got, ok = templateRegexReplace(value, pattern, "gm", "$1:$2")
+	if !ok || got != "header\n:right\nleft:" {
+		t.Fatalf("global multiline alternatives: output length %d, ok = %v", len(got), ok)
+	}
 }
 
 func TestTemplateRegexWideRepeatAlternatives(t *testing.T) {
