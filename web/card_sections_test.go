@@ -106,7 +106,7 @@ func TestOpenedCardFollowsTheCardPane(t *testing.T) {
 	if len(got) < 5 || got[0] != "labels" {
 		t.Fatalf("a default board: Labels first: %v", got)
 	}
-	if !strings.Contains(html, `js-toggle-card-section" data-section="date" role="button" tabindex="0"><i class="fa fa-calendar"`) {
+	if !strings.Contains(html, `js-toggle-card-section" data-section="date"><button class="card-details-section-toggle" type="button" aria-expanded="true"><i class="fa fa-calendar" aria-hidden="true"`) {
 		t.Fatal("each section headed with its icon")
 	}
 	if _, out := methodCall(t, w, ac, "/boards/update", `[{"_id":"`+rb.ID+`"},{"$set":{"cardSettingsSectionOrder":["description","labels"],"cardFieldOrder":["dueDate","receivedDate"]}}]`); out["error"] != nil {
