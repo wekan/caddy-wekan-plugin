@@ -118,7 +118,7 @@ const templateRepeatAtom = `[\p{L}\p{N}]|\.|\\[.*+?()\[\]{}^$|\\dDsSwWatnfrv]|` 
 	`|\[\^?(?:\[:\^?[a-z]+:\]|[\p{L}\p{N}-]|\\[dDsSwWatnfrv.\[\]\\-]|` + templateRepeatProperty + `|` + templateRepeatNumeric + `)+\]`
 
 // Capture only the final iteration while keeping its name.
-var nestedExactLiteral = regexp.MustCompile(`^\((\?:|\?<[A-Za-z_][A-Za-z0-9_]*>)?(` + templateRepeatAtom + `)\{([0-9]{1,5})\}\)\{([0-9]{1,5})(,([0-9]{0,5}))?\}(\?)?$`)
+var nestedExactLiteral = regexp.MustCompile(`^([A-Za-z0-9_]*)\((\?:|\?<[A-Za-z_][A-Za-z0-9_]*>)?(` + templateRepeatAtom + `)\{([0-9]{1,5})\}\)\{([0-9]{1,5})(,([0-9]{0,5}))?\}(\?)?([A-Za-z0-9_]*)$`)
 
 var wideLiteralRepeat = regexp.MustCompile(`^([A-Za-z0-9_]*?)(\((?:\?:|\?<[A-Za-z_][A-Za-z0-9_]*>)?)?(` + templateRepeatAtom + `)(\{[0-9]{1,5}(?:,[0-9]{0,5})?\}\??)(\))?([A-Za-z0-9_]*)$`)
 
@@ -164,26 +164,26 @@ func flattenTemplateExactLiteralBody(pattern string) (string, bool) {
 	if match == nil {
 		return "", false
 	}
-	inner, _ := strconv.Atoi(match[3])
-	minimum, _ := strconv.Atoi(match[4])
+	inner, _ := strconv.Atoi(match[4])
+	minimum, _ := strconv.Atoi(match[5])
 	maximum := minimum
-	open := match[5] != "" && match[6] == ""
-	if match[6] != "" {
-		maximum, _ = strconv.Atoi(match[6])
+	open := match[6] != "" && match[7] == ""
+	if match[7] != "" {
+		maximum, _ = strconv.Atoi(match[7])
 	}
 	if inner < 1 || inner > maxTemplateValue || minimum > maximum || inner*max(1, maximum) > maxTemplateValue {
 		return "", false
 	}
-	block := strings.Repeat(match[2], inner)
+	block := strings.Repeat(match[3], inner)
 
 	quantifier := func(minimum, maximum int) string {
 		if open {
-			return "{" + strconv.Itoa(minimum) + ",}" + match[7]
+			return "{" + strconv.Itoa(minimum) + ",}" + match[8]
 		}
 		if minimum == maximum {
 			return "{" + strconv.Itoa(minimum) + "}"
 		}
-		return "{" + strconv.Itoa(minimum) + "," + strconv.Itoa(maximum) + "}" + match[7]
+		return "{" + strconv.Itoa(minimum) + "," + strconv.Itoa(maximum) + "}" + match[8]
 	}
 	repeated := func(minimum, maximum int) string {
 		if maximum <= 1000 {
@@ -191,25 +191,25 @@ func flattenTemplateExactLiteralBody(pattern string) (string, bool) {
 		}
 		prefix := strings.Repeat(block, minimum)
 		if open {
-			return prefix + "(?:" + block + ")*" + match[7]
+			return prefix + "(?:" + block + ")*" + match[8]
 		}
 		for remaining := maximum - minimum; remaining > 0; remaining -= min(remaining, 1000) {
 			prefix += "(?:" + block + ")" + quantifier(0, min(remaining, 1000))
 		}
 		return prefix
 	}
-	if match[1] == "?:" {
-		return repeated(minimum, maximum), true
+	if match[2] == "?:" {
+		return match[1] + repeated(minimum, maximum) + match[9], true
 	}
 	if maximum == 0 && !open {
-		return "(" + match[1] + block + "){0}", true
+		return match[1] + "(" + match[2] + block + "){0}" + match[9], true
 	}
 	required := max(1, minimum)
-	body := repeated(required-1, maximum-1) + "(" + match[1] + block + ")"
+	body := repeated(required-1, maximum-1) + "(" + match[2] + block + ")"
 	if minimum == 0 {
-		body = "(?:" + body + ")?" + match[7]
+		body = "(?:" + body + ")?" + match[8]
 	}
-	return body, true
+	return match[1] + body + match[9], true
 }
 
 var boundedTemplateGroup = regexp.MustCompile(`^\((\?:|\?<[A-Za-z_][A-Za-z0-9_]*>)?(.*)\)\{([0-9]{1,5})(,([0-9]{0,5}))?\}(\?)?$`)
