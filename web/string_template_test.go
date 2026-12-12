@@ -775,3 +775,11 @@ func TestTemplateNullableLineEndAlternatives(t *testing.T) {
 		t.Fatalf("got %q, ok=%t", got, ok)
 	}
 }
+
+func TestTemplateWideGroupedAlternatives(t *testing.T) {
+	value := strings.Repeat("b", 1300)
+	got, ok := templateRegexReplace("pre"+value+"end", `^pre(?<part>a{1200}|b{1300})end$`, "", "[$<part>]")
+	if !ok || got != "["+value+"]" {
+		t.Fatalf("got %q, ok=%t", got, ok)
+	}
+}

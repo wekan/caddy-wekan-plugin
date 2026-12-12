@@ -129,9 +129,25 @@ var templateRepeatSequenceToken = regexp.MustCompile(`^(?:` +
 	`(?:` + templateRepeatAtom + `)\{[0-9]{1,5}(?:,[0-9]{0,5})?\}\??|` +
 	`\\[Az]|\((?:\?:|\?<[A-Za-z_][A-Za-z0-9_]*>)?(?:[\p{L}\p{M}\p{N}_]|\\[.*+?()\[\]{}^$|\\])+\)|[\p{L}\p{M}\p{N}_!,:;^$|-])`)
 
+// A group of fixed literal alternatives can keep its original capture while
+// each branch is rewritten independently to fit RE2's repeat limit.
+var templateWideAlternativeGroup = regexp.MustCompile(
+	`^(\((?:\?:|\?<[A-Za-z_][A-Za-z0-9_]*>)?)([\p{L}\p{N}_{},?|]+)\)`)
+
 func flattenTemplateRepeatSequence(pattern string) (string, bool) {
 	var rewritten strings.Builder
 	for pattern != "" {
+		if group := templateWideAlternativeGroup.FindStringSubmatch(pattern); group != nil && strings.Contains(group[2], "|") {
+			body, ok := flattenTemplateRepeatSequence(group[2])
+			if !ok || rewritten.Len()+len(group[1])+len(body)+1 > maxTemplateValue*16 {
+				return "", false
+			}
+			rewritten.WriteString(group[1])
+			rewritten.WriteString(body)
+			rewritten.WriteByte(')')
+			pattern = pattern[len(group[0]):]
+			continue
+		}
 		token := templateRepeatSequenceToken.FindString(pattern)
 		if token == "" {
 			return "", false
