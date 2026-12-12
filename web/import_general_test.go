@@ -579,6 +579,14 @@ func TestJiraImportCommentPageOffset(t *testing.T) {
 	}
 }
 
+func TestOpenProjectDurationRange(t *testing.T) {
+	for _, raw := range []string{"P1DT", "PT" + strings.Repeat("9", 310) + "H", "P1" + strings.Repeat("0", 305) + "D"} {
+		if _, ok := isoDurationHours(raw, 10000); ok {
+			t.Errorf("accepted invalid OpenProject duration %q", raw)
+		}
+	}
+}
+
 func TestImportOpenProjectPlanning(t *testing.T) {
 	w := newTestWeKan(t)
 	ctx := context.Background()

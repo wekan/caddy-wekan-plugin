@@ -3,6 +3,7 @@ package web
 import (
 	"cmp"
 	"fmt"
+	"math"
 	"regexp"
 	"slices"
 	"strconv"
@@ -33,14 +34,24 @@ func isoDurationHours(v any, scale float64) (float64, bool) {
 	if m == nil {
 		return 0, false
 	}
-	num := func(x string) float64 {
-		if x == "" {
-			return 0
-		}
-		f, _ := strconv.ParseFloat(x, 64)
-		return f
+	if strings.HasSuffix(s, "T") {
+		return 0, false
 	}
-	return jsRound((num(m[1])*24+num(m[2])+num(m[3])/60+num(m[4])/3600)*scale) / scale, true
+	var total float64
+	for i, factor := range []float64{24, 1, 1.0 / 60, 1.0 / 3600} {
+		if m[i+1] == "" {
+			continue
+		}
+		value, err := strconv.ParseFloat(m[i+1], 64)
+		if err != nil {
+			return 0, false
+		}
+		total += value * factor
+	}
+	if total > math.MaxFloat64/scale {
+		return 0, false
+	}
+	return jsRound(total*scale) / scale, true
 }
 
 // halTitle is WeKan's: a link's title, or a list's titles joined.
