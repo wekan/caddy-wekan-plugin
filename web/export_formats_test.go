@@ -1372,11 +1372,15 @@ func TestOpenProjectExportLocalParentMarker(t *testing.T) {
 	}
 }
 
-func TestOpenProjectExportCategoryLinks(t *testing.T) {
+func TestOpenProjectExportLabelCollections(t *testing.T) {
 	d := extBoard{Items: []extItem{{CardID: "card", Labels: []string{
 		"OpenProject category: Platform", "OpenProject category: Platform",
+		"OpenProject label: Release", "OpenProject label: Release",
 	}}}}
 	raw := jsJSON(formatOpenProject(d), "")
+	if !bytes.Contains(raw, []byte(`"labels":[{"title":"Release"}]`)) {
+		t.Fatalf("want one work package label link: %s", raw)
+	}
 	if !bytes.Contains(raw, []byte(`"categories":[{"title":"Platform"}],"category":{"title":"Platform"}`)) {
 		t.Fatalf("want one category and its legacy link: %s", raw)
 	}

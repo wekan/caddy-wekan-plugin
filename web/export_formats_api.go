@@ -471,20 +471,25 @@ func formatOpenProject(d extBoard) any {
 				}
 			}
 		}
-		var categories []jsObject
-		seenCategories := map[string]bool{}
-		for _, label := range item.Labels {
-			title, ok := strings.CutPrefix(label, "OpenProject category: ")
-			title = jsTrim(title)
-			if ok && title != "" && !seenCategories[title] {
-				seenCategories[title] = true
-				categories = append(categories, jsObject{{"title", title}})
+		for _, field := range []struct{ key, prefix, legacy string }{
+			{"labels", "OpenProject label: ", ""},
+			{"categories", "OpenProject category: ", "category"},
+		} {
+			var rows []jsObject
+			seen := map[string]bool{}
+			for _, label := range item.Labels {
+				title, ok := strings.CutPrefix(label, field.prefix)
+				title = jsTrim(title)
+				if ok && title != "" && !seen[title] {
+					seen[title] = true
+					rows = append(rows, jsObject{{"title", title}})
+				}
 			}
-		}
-		if len(categories) > 0 {
-			links.set("categories", categories)
-			if len(categories) == 1 {
-				links.set("category", categories[0])
+			if len(rows) > 0 {
+				links.set(field.key, rows)
+				if len(rows) == 1 && field.legacy != "" {
+					links.set(field.legacy, rows[0])
+				}
 			}
 		}
 		if link := versionLinks[item.ReleaseID]; link != nil {
