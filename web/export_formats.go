@@ -69,9 +69,10 @@ var externalFormats = map[string][2]string{
 }
 
 type extChecklistItem struct {
-	Due   string `json:"due,omitempty"`
-	Title string `json:"title"`
-	Done  bool   `json:"done"`
+	Assignee string `json:"assignee,omitempty"`
+	Due      string `json:"due,omitempty"`
+	Title    string `json:"title"`
+	Done     bool   `json:"done"`
 }
 
 type extChecklist struct {
@@ -353,6 +354,11 @@ func (s *Server) collectExternal(ctx context.Context, b *Board, u *User, format 
 			}
 		}
 	}
+	if format == "openproject" && want.has("people") {
+		for _, item := range items {
+			addUser(item["assigneeId"])
+		}
+	}
 	for _, cm := range comments {
 		addUser(cm["userId"])
 	}
@@ -528,7 +534,11 @@ func (s *Server) collectExternal(ctx context.Context, b *Board, u *User, format 
 					if format == "openproject" && want.has("dates") {
 						due = isoDate(i["dueAt"])
 					}
-					x.Items = append(x.Items, extChecklistItem{Title: strOf(i["title"]), Done: i["isFinished"] == true, Due: due})
+					assignee := ""
+					if format == "openproject" && want.has("people") {
+						assignee = username[strOf(i["assigneeId"])]
+					}
+					x.Items = append(x.Items, extChecklistItem{Title: strOf(i["title"]), Done: i["isFinished"] == true, Due: due, Assignee: assignee})
 				}
 			}
 			it.Checklists = append(it.Checklists, x)

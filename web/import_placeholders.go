@@ -67,6 +67,11 @@ func importPeople(tasks []any) []importPerson {
 				add(k, nil)
 			}
 		}
+		for _, checklist := range importedChecklists(jsGet(t, "checklists")) {
+			for _, item := range checklist.Items {
+				add(item.Assignee, nil)
+			}
+		}
 		comments, _ := jsGet(t, "comments").([]any)
 		for _, c := range comments {
 			if jsTruthy(c) {

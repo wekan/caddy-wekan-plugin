@@ -323,6 +323,11 @@ func importedPeople(tasks []any) []string {
 				add(importKey(k))
 			}
 		}
+		for _, checklist := range importedChecklists(jsGet(t, "checklists")) {
+			for _, item := range checklist.Items {
+				add(item.Assignee, item.Assignee != "")
+			}
+		}
 		comments, _ := jsGet(t, "comments").([]any)
 		for _, c := range comments {
 			k := jsTrim(importText(jsGet(c, "author")))
@@ -569,6 +574,9 @@ func (g *generalImport) cards(b *Board, tasks []any, columns []string, doc any) 
 					"checklistId": clID, "title": it.Title, "sort": float64(it.Sort), "isFinished": it.IsFinished}
 				if !it.DueAt.IsZero() {
 					row["dueAt"] = it.DueAt
+				}
+				if id := g.members[it.Assignee]; g.source == "openproject" && id != "" {
+					row["assigneeId"] = id
 				}
 				_, _ = s.db.Collection("checklistItems").InsertOne(ctx, row)
 			}

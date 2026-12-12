@@ -258,6 +258,7 @@ type importComment struct {
 }
 
 type importChecklistItem struct {
+	Assignee   string    `json:"-"`
 	DueAt      time.Time `json:"-"`
 	Title      string    `json:"title"`
 	IsFinished bool      `json:"isFinished"`
@@ -306,7 +307,7 @@ func importedChecklists(v any) []importChecklist {
 		for _, it := range src {
 			if t := jsTrim(importText(jsGet(it, "title"))); t != "" {
 				due, _ := importedDate(jsGet(it, "due"))
-				items = append(items, importChecklistItem{Title: t, IsFinished: jsTruthy(jsGet(it, "done")), Sort: len(items), DueAt: due})
+				items = append(items, importChecklistItem{Title: t, IsFinished: jsTruthy(jsGet(it, "done")), Sort: len(items), DueAt: due, Assignee: jsTrim(strOf(jsGet(it, "assignee")))})
 			}
 		}
 		if len(items) > 0 {
