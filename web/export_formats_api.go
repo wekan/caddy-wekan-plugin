@@ -409,6 +409,7 @@ func formatOpenProject(d extBoard) any {
 		entry.set("wekanEndAt", jsOptional(item.EndAt))
 		entry.set("wekanRecurrence", jsOptional(item.Recurrence))
 		entry.set("wekanReceivedAt", jsOptional(item.ReceivedAt))
+		entry.set("wekanReminderAt", jsOptional(item.ReminderAt))
 		entry.set("wekanCardColor", jsOptional(item.Color))
 		entry.set("wekanSwimlane", jsOptional(item.SwimlaneTitle))
 		if item.OpenProjectDueComplete != nil {

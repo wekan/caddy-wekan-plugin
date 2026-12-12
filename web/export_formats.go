@@ -120,6 +120,7 @@ type extItem struct {
 	Labels                 []string        `json:"labels"`
 	StartAt                string          `json:"startAt,omitempty"`
 	ReceivedAt             string          `json:"-"`
+	ReminderAt             string          `json:"-"`
 	EndAt                  string          `json:"endAt,omitempty"`
 	CreatedAt              string          `json:"createdAt,omitempty"`
 	Recurrence             string          `json:"recurrence,omitempty"`
@@ -487,6 +488,7 @@ func (s *Server) collectExternal(ctx context.Context, b *Board, u *User, format 
 		}
 		it.DueComplete = it.DueAt != "" && c["dueComplete"] == true
 		if format == "openproject" && want.has("dates") {
+			it.ReminderAt = isoDate(c["reminderAt"])
 			if completed, ok := c["dueComplete"].(bool); ok {
 				it.OpenProjectDueComplete = &completed
 			}

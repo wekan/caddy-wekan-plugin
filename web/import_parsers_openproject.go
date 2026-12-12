@@ -278,6 +278,9 @@ func parseOpenProject(data any) (jsObject, error) {
 		if received, err := time.Parse(time.RFC3339Nano, strOf(jsGet(wp, "wekanReceivedAt"))); err == nil {
 			t.set("date_received", jsDate(received))
 		}
+		if reminder, err := time.Parse(time.RFC3339Nano, strOf(jsGet(wp, "wekanReminderAt"))); err == nil {
+			t.set("date_reminder", jsDate(reminder))
+		}
 		if end, err := time.Parse(time.RFC3339Nano, strOf(jsGet(wp, "wekanEndAt"))); err == nil {
 			t.set("date_end", jsDate(end))
 		}
