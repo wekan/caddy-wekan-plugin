@@ -546,10 +546,10 @@ func (g *generalImport) cards(b *Board, tasks []any, columns []string, doc any) 
 				card["scrum"] = bson.M{"releaseId": id}
 			}
 		}
+		if (g.source == "taiga" || g.source == "openproject") && jsGet(task, "blocked") == true {
+			card["flow"] = bson.M{"blocked": true, "blockedReason": importText(jsGet(task, "blocked_reason"))}
+		}
 		if g.source == "taiga" {
-			if jsGet(task, "blocked") == true {
-				card["flow"] = bson.M{"blocked": true, "blockedReason": importText(jsGet(task, "blocked_reason"))}
-			}
 			scrum := bson.M{}
 			if name, _ := jsGet(task, "taiga_milestone").(string); g.sprints[name] != "" {
 				scrum["sprintId"] = g.sprints[name]

@@ -344,6 +344,12 @@ func parseOpenProject(data any) (jsObject, error) {
 		if end, err := time.Parse(time.RFC3339Nano, strOf(jsGet(wp, "wekanEndAt"))); err == nil {
 			t.set("date_end", jsDate(end))
 		}
+		if jsGet(wp, "wekanBlocked") == true {
+			t.set("blocked", true)
+			if reason, ok := jsGet(wp, "wekanBlockedReason").(string); ok {
+				t.set("blocked_reason", reason)
+			}
+		}
 		if complete, ok := jsGet(wp, "wekanDueComplete").(bool); ok {
 			t.set("due_complete", complete)
 		}
