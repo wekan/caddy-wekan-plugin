@@ -308,7 +308,7 @@ func importDate(v any) (time.Time, bool) {
 		if x == "" {
 			return time.Time{}, false
 		}
-		return jsDateTime(x)
+		return jsParseDate(x)
 	case float64:
 		return time.UnixMilli(int64(x)).UTC(), true
 	case time.Time:

@@ -56,7 +56,7 @@ func TestImportScoped(t *testing.T) {
 		"swimlanes": []any{map[string]any{"_id": "laneX", "title": "Imported lane"}},
 		"lists":     []any{map[string]any{"_id": "listX", "title": "L"}, map[string]any{"_id": "listY", "title": "New list"}},
 		"cards": []any{map[string]any{"_id": "cardX", "title": "planted", "color": "#245789", "cardKind": "story", "splitDone": true, "flow": map[string]any{"blocked": true, "blockedReason": "Waiting for review"}, "listId": "listX", "swimlaneId": "laneX", "description": "D",
-			"dueAt": "2026-10-10T00:00:00.000Z", "dueComplete": true, "reminderAt": "2026-10-09T09:00:00+01:00", "recurrenceInterval": "weekly", "watchers": []any{ann.ID, ann.ID, bob.ID}, "customFields": []any{map[string]any{"_id": "fieldFromFile1", "value": "XL"}}}},
+			"dueAt": "2026-10-10", "dueComplete": true, "reminderAt": "2026-10-09T09:00:00+01:00", "recurrenceInterval": "weekly", "watchers": []any{ann.ID, ann.ID, bob.ID}, "customFields": []any{map[string]any{"_id": "fieldFromFile1", "value": "XL"}}}},
 		"customFields": []any{map[string]any{"_id": "fieldFromFile1", "name": "Size"}},
 		"comments":     []any{map[string]any{"_id": "cm1", "cardId": "cardX", "text": "a comment", "userId": bob.ID}},
 		"checklists":   []any{map[string]any{"_id": "cl1", "cardId": "cardX", "title": "Steps", "hideCheckedChecklistItems": true, "hideAllChecklistItems": false, "showChecklistAtMinicard": true, "dueAt": "2026-10-10", "finishedAt": "2026-10-09"}},
@@ -176,7 +176,7 @@ func TestImportScoped(t *testing.T) {
 		t.Fatalf("want each outside assignee omitted: %d, %v", outsideItems, err)
 	}
 	count, err := w.db.Collection("cards").CountDocuments(ctx, bson.M{
-		"boardId": b.ID, "title": "planted", "recurrenceInterval": "weekly", "dueComplete": true,
+		"boardId": b.ID, "title": "planted", "recurrenceInterval": "weekly", "dueComplete": true, "dueAt": time.Date(2026, 10, 10, 0, 0, 0, 0, time.UTC),
 	})
 	if err != nil || count != 2 {
 		t.Fatalf("want two imports with Dates preserving recurrence: %d, %v", count, err)
