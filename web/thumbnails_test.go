@@ -602,6 +602,7 @@ func TestAttachmentThumbnails(t *testing.T) {
 	file("thFarbfeldBinary", "sample.farbfeld", "application/octet-stream", []byte(farbfeldSample))
 	file("thWBMP", "sample.wbmp", "image/vnd.wap.wbmp", []byte{0, 0, 2, 1, 128})
 	file("thWBMPSuffix", "sample.WBMP", "application/octet-stream", []byte{0, 0, 2, 1, 128})
+	file("thPFM", "sample.PFM", "application/octet-stream", []byte(pfmSample))
 	file("thPAM", "sample.pam", "image/x-portable-arbitrarymap", []byte(pamSample))
 	file("thPAMSuffix", "sample.PAM", "application/octet-stream", []byte(pamSample))
 	file("thTarga", "sample.tga", "image/x-tga", targaFixture(2, 32, 8, 1, 1, 0, 0, 255, 128))
@@ -625,7 +626,7 @@ func TestAttachmentThumbnails(t *testing.T) {
 	for id, want := range map[string]struct {
 		typ  string
 		w, h int
-	}{"thBMPBinary": {"image/webp", 3, 2}, "thWebPBinary": {"image/webp", 1, 1}, "thGIFBinary": {"image/webp", 3, 2}, "thTIFFBinary": {"image/webp", 4, 3}, "thCursor": {"image/webp", 32, 16}, "thXBM": {"image/webp", 2, 1}, "thSunRaster": {"image/webp", 1, 2}, "thAlpha": {"image/webp", 512, 256}, "thPhoto": {"image/webp", 512, 384}, "thSmall": {"image/webp", 100, 100}, "thIcon": {"image/webp", 32, 16}, "thQOI": {"image/webp", 1, 1}, "thPPM": {"image/webp", 2, 1}, "thFarbfeld": {"image/webp", 1, 1}, "thFarbfeldSuffix": {"image/webp", 1, 1}, "thFarbfeldBinary": {"image/webp", 1, 1}, "thWBMP": {"image/webp", 2, 1}, "thWBMPSuffix": {"image/webp", 2, 1}, "thPAM": {"image/webp", 2, 1}, "thPAMSuffix": {"image/webp", 2, 1}, "thTarga": {"image/webp", 1, 1}, "thTGASuffix": {"image/webp", 2, 1}, "thPCX": {"image/webp", 2, 1}, "thPCXSuffix": {"image/webp", 2, 1}, "thBitmapIcon": {"image/webp", 2, 1}} {
+	}{"thBMPBinary": {"image/webp", 3, 2}, "thWebPBinary": {"image/webp", 1, 1}, "thGIFBinary": {"image/webp", 3, 2}, "thTIFFBinary": {"image/webp", 4, 3}, "thCursor": {"image/webp", 32, 16}, "thXBM": {"image/webp", 2, 1}, "thSunRaster": {"image/webp", 1, 2}, "thAlpha": {"image/webp", 512, 256}, "thPhoto": {"image/webp", 512, 384}, "thSmall": {"image/webp", 100, 100}, "thIcon": {"image/webp", 32, 16}, "thQOI": {"image/webp", 1, 1}, "thPPM": {"image/webp", 2, 1}, "thFarbfeld": {"image/webp", 1, 1}, "thFarbfeldSuffix": {"image/webp", 1, 1}, "thFarbfeldBinary": {"image/webp", 1, 1}, "thWBMP": {"image/webp", 2, 1}, "thWBMPSuffix": {"image/webp", 2, 1}, "thPFM": {"image/webp", 1, 2}, "thPAM": {"image/webp", 2, 1}, "thPAMSuffix": {"image/webp", 2, 1}, "thTarga": {"image/webp", 1, 1}, "thTGASuffix": {"image/webp", 2, 1}, "thPCX": {"image/webp", 2, 1}, "thPCXSuffix": {"image/webp", 2, 1}, "thBitmapIcon": {"image/webp", 2, 1}} {
 		res, data := get(cl, id)
 		if res.StatusCode != 200 || res.Header.Get("Content-Type") != want.typ {
 			t.Errorf("%s: %d %s", id, res.StatusCode, res.Header.Get("Content-Type"))
