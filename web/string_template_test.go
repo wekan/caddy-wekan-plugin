@@ -158,6 +158,14 @@ func TestTemplateRegexWideUnicodeAtom(t *testing.T) {
 	}
 }
 
+func TestTemplateRegexWideControlEscapes(t *testing.T) {
+	value := strings.Repeat("\t", 1198) + "\n\t!"
+	got, ok := templateRegexReplace(value, `^(?<last>[\n\t]{2}){600}!$`, "", "[$<last>]")
+	if !ok || got != "[\n\t]" {
+		t.Fatalf("control escapes: output length %d, ok = %v", len(got), ok)
+	}
+}
+
 func TestTemplateRegexWideWildcard(t *testing.T) {
 	value := strings.Repeat("a", 1198) + "b\n!"
 	pattern := `^(?<last>.{2}){600}!$`
