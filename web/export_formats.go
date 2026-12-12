@@ -235,7 +235,7 @@ func (s *Server) collectExternal(ctx context.Context, b *Board, u *User, format 
 	linearArchive := format == "linear" && len(includeArchived) > 0 && includeArchived[0]
 	var out extBoard
 	out.Board.ID, out.Board.Title, out.Board.Labels = b.ID, b.Title, b.Labels
-	if format == "openproject" && !want.has("labels") {
+	if (format == "openproject" || format == "jira") && !want.has("labels") {
 		out.Board.Labels = nil
 	}
 	if (format == "pivotal" || format == "linear" || format == "openproject" || format == "gitlab" || format == "taiga" || format == "jira") && want.has("scrum") {

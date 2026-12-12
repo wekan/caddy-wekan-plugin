@@ -1743,6 +1743,30 @@ func TestJiraClosedSprintExportRoundTrip(t *testing.T) {
 	}
 }
 
+func TestJiraExportLabelColorsFollowLabelsSelection(t *testing.T) {
+	w := newTestWeKan(t)
+	w.seedUser(t, "ann", "pw")
+	token := login(t, w, "ann")
+	board := newRESTBoard(t, w, token, "Jira labels")
+	if _, err := w.db.Collection("boards").UpdateOne(context.Background(), bson.M{"_id": board.ID},
+		bson.M{"$set": bson.M{"labels": []Label{{ID: "unused", Name: "Unused", Color: "#012345"}}}}); err != nil {
+		t.Fatal(err)
+	}
+	for _, selection := range []string{"labels", "description"} {
+		var exported struct {
+			LabelColors []Label `json:"wekanLabelColors"`
+		}
+		call(t, "GET", w.srv.URL+"/api/boards/"+board.ID+"/export/jira?fields="+selection, token, "", &exported)
+		if selection == "labels" {
+			if len(exported.LabelColors) != 1 || exported.LabelColors[0].Name != "Unused" || exported.LabelColors[0].Color != "#012345" {
+				t.Fatalf("selected label colors: %+v", exported.LabelColors)
+			}
+		} else if exported.LabelColors != nil {
+			t.Fatalf("unselected label colors: %+v", exported.LabelColors)
+		}
+	}
+}
+
 func TestJiraExportWatchersFollowPeopleSelection(t *testing.T) {
 	w := newTestWeKan(t)
 	w.seedUser(t, "ann", "pw")
