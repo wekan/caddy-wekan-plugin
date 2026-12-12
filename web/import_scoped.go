@@ -9,7 +9,9 @@ import (
 	"io"
 	"math"
 	"net/http"
+	"slices"
 	"sort"
+
 	"time"
 
 	"go.mongodb.org/mongo-driver/v2/bson"
@@ -123,6 +125,7 @@ func (si *scopedImporter) docs(ctx context.Context, coll string, filter bson.M, 
 	opts := options.Find()
 	if sorted {
 		opts.SetSort(bson.D{{Key: "sort", Value: 1}})
+
 	}
 	var out []bson.M
 	if cur, err := si.s.db.Collection(coll).Find(ctx, filter, opts); err == nil {
@@ -133,6 +136,7 @@ func (si *scopedImporter) docs(ctx context.Context, coll string, filter bson.M, 
 
 func sortOf(d bson.M) (float64, bool) {
 	f, ok := toFloat(plain(d["sort"]))
+
 	return f, ok
 }
 
@@ -219,6 +223,7 @@ func (si *scopedImporter) importSwimlanes(ctx context.Context) error {
 			title = "Swimlane"
 		}
 		doc := bson.M{"_id": id, "archived": false, "boardId": si.board.ID, "createdAt": now, "updatedAt": now, "title": title, "sort": sorts[i], "type": "swimlane"} // inserted, not a filter
+
 		if c := rowStr(l, "color"); c != "" {
 			doc["color"] = c
 		}
@@ -275,6 +280,7 @@ func (si *scopedImporter) importLists(ctx context.Context) error {
 		}
 		id := randomID()
 		doc := bson.M{"_id": id, "archived": false, "boardId": si.board.ID, "createdAt": now, "updatedAt": now, "title": title, "sort": sorts[created], // inserted, not a filter
+
 			"type": "list", "swimlaneId": ""}
 		if c := rowStr(l, "color"); c != "" {
 			doc["color"] = c
@@ -381,6 +387,7 @@ func (si *scopedImporter) importCards(ctx context.Context) error {
 		id := randomID()
 		doc := bson.M{"_id": id, "archived": false, "boardId": b.ID, "listId": listID, "swimlaneId": laneID, "title": rowStr(c, "title"), // inserted, not a filter
 			"sort": sorts[i], "createdAt": now, "dateLastActivity": now, "userId": si.u.ID, "labelIds": bson.A{}, "members": bson.A{},
+
 			"assignees": bson.A{}, "type": "cardType-card", "cardNumber": number}
 		if si.want.has("description") && rowStr(c, "description") != "" {
 			doc["description"] = rowStr(c, "description")
@@ -393,6 +400,15 @@ func (si *scopedImporter) importCards(ctx context.Context) error {
 				doc["assignedBy"] = v
 			}
 			doc["requesters"], doc["assigners"] = onBoard(c["requesters"]), onBoard(c["assigners"])
+			var watchers bson.A
+			for _, id := range onBoard(c["watchers"]) {
+				if !slices.Contains(watchers, id) {
+					watchers = append(watchers, id)
+				}
+			}
+			if len(watchers) > 0 {
+				doc["watchers"] = watchers
+			}
 		}
 		if si.want.has("dates") {
 			for _, k := range []string{"receivedAt", "startAt", "dueAt", "endAt"} {
@@ -495,7 +511,9 @@ func (si *scopedImporter) importChecklists(ctx context.Context) error {
 			title = "Checklist"
 		}
 		s, _ := cl["sort"].(float64)
+
 		doc := bson.M{"_id": id, "cardId": cardID, "title": title, "sort": s, "createdAt": now} // inserted, not a filter
+
 		if h, ok := cl["hideCheckedItems"].(bool); ok {
 			doc["hideCheckedItems"] = h
 		}
@@ -511,9 +529,11 @@ func (si *scopedImporter) importChecklists(ctx context.Context) error {
 			continue
 		}
 		s, _ := it["sort"].(float64)
+
 		fin, _ := it["isFinished"].(bool)
 		if _, err := si.s.db.Collection("checklistItems").InsertOne(ctx, bson.M{"_id": randomID(), "cardId": cardID, "checklistId": clID, // inserted, not a filter
 			"title": rowStr(it, "title"), "isFinished": fin, "sort": s, "createdAt": now}); err != nil {
+
 			return err
 		}
 	}
