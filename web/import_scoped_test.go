@@ -70,7 +70,7 @@ func TestImportScoped(t *testing.T) {
 		map[string]any{"boardId": b.ID, "cardId": b.Card},
 		map[string]any{
 			"cards": []any{
-				map[string]any{"_id": "owner", "title": "Checklist owner", "parentId": "other", "cardDependencies": []any{map[string]any{"cardId": "other", "type": "blocks"}, map[string]any{"cardId": b.Card}}},
+				map[string]any{"_id": "owner", "title": "Checklist owner", "parentId": "other", "cardDependencies": []any{map[string]any{"cardId": "other", "type": "blocks", "color": "#245789", "icon": "flag"}, map[string]any{"cardId": b.Card}}},
 				map[string]any{"_id": "other", "title": "Other imported card"},
 			},
 			"checklists": []any{map[string]any{"_id": "list", "cardId": "owner", "title": "Mismatch fixture"}},
@@ -105,7 +105,8 @@ func TestImportScoped(t *testing.T) {
 
 	owner := w.s.findDoc(ctx, "cards", bson.M{"boardId": b.ID, "title": "Checklist owner"})
 	deps, _ := owner["cardDependencies"].([]any)
-	if owner["parentId"] != linked["_id"] || len(deps) != 1 || asM(deps[0])["cardId"] != linked["_id"] || asM(deps[0])["type"] != "blocks" {
+	if owner["parentId"] != linked["_id"] || len(deps) != 1 || asM(deps[0])["cardId"] != linked["_id"] || asM(deps[0])["type"] != "blocks" ||
+		asM(deps[0])["color"] != "#245789" || asM(deps[0])["icon"] != "flag" {
 		t.Fatalf("scoped card relations: %v", owner)
 	}
 

@@ -475,6 +475,7 @@ func (si *scopedImporter) importCards(ctx context.Context) error {
 	}
 	tasks := make([]any, 0, len(cards))
 	importedIDs := make([]string, 0, len(cards))
+	styles := map[[2]string]dependency{}
 	for _, card := range cards {
 		ref := rowStr(card, "_id")
 		id := si.cardIDs[ref]
@@ -489,7 +490,19 @@ func (si *scopedImporter) importCards(ctx context.Context) error {
 			var deps []any
 			for _, row := range rows {
 				if dep, ok := row.(map[string]any); ok {
-					deps = append(deps, jsObject{{"ref", rowStr(dep, "cardId")}, {"type", rowStr(dep, "type")}})
+					target := rowStr(dep, "cardId")
+					deps = append(deps, jsObject{{"ref", target}, {"type", rowStr(dep, "type")}})
+					key := [2]string{id, si.cardIDs[target]}
+					if _, exists := styles[key]; !exists {
+						color, icon := rowStr(dep, "color"), rowStr(dep, "icon")
+						if !dependencyColor.MatchString(color) {
+							color = defaultDependencyColor
+						}
+						if !dependencyIcon.MatchString(icon) {
+							icon = defaultDependencyIcon
+						}
+						styles[key] = dependency{Color: color, Icon: icon}
+					}
 				}
 			}
 			task.set("dependencies", deps)
@@ -507,7 +520,10 @@ func (si *scopedImporter) importCards(ctx context.Context) error {
 	for _, link := range links.Dependencies {
 		deps := make(bson.A, 0, len(link.Deps))
 		for _, dep := range link.Deps {
-			deps = append(deps, dependency{CardID: importedIDs[dep.Target], Type: dep.Type, Color: defaultDependencyColor, Icon: defaultDependencyIcon})
+			target := importedIDs[dep.Target]
+			style := styles[[2]string{importedIDs[link.Index], target}]
+			style.CardID, style.Type = target, dep.Type
+			deps = append(deps, style.normalized())
 		}
 		if _, err := si.s.db.Collection("cards").UpdateOne(ctx, bson.M{"_id": eq(importedIDs[link.Index])},
 			bson.M{"$set": bson.M{"cardDependencies": deps}}); err != nil {
