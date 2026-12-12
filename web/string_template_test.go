@@ -115,6 +115,23 @@ func TestTemplateRegexCapsWideNullableRangeToSubject(t *testing.T) {
 	}
 }
 
+func TestTemplateRegexWideCharacterClass(t *testing.T) {
+	value := strings.Repeat("12", 599) + "89!"
+	for _, pattern := range []string{
+		`^(?<last>[0-9]{2}){600}!$`,
+		`^(?<last>\d{2}){600}!$`,
+	} {
+		got, ok := templateRegexReplace(value, pattern, "", "[$<last>]")
+		if !ok || got != "[89]" {
+			t.Fatalf("%s: output length %d, ok = %v", pattern, len(got), ok)
+		}
+	}
+	got, ok := templateRegexReplace(value, `^(?<run>[0-9]{1001,1200})!$`, "", "[$<run>]")
+	if !ok || got != "["+value[:1200]+"]" {
+		t.Fatalf("wide class range: output length %d, ok = %v", len(got), ok)
+	}
+}
+
 func TestTemplateRegexWideEscapedLiteral(t *testing.T) {
 	value := strings.Repeat(".", 1200) + "!"
 	got, ok := templateRegexReplace(value, `^(?<last>\.{2}){600}!$`, "", "[$<last>]")
