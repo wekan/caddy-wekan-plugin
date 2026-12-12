@@ -1236,7 +1236,7 @@ func TestJiraImportMapsWorklogOnlyAuthor(t *testing.T) {
 	user := w.seedUser(t, "ann", "pw")
 	client := w.client(t)
 	body(t, w.signIn(t, client, "ann", "pw"))
-	const payload = `{"issues":[{"key":"LOG-1","fields":{"summary":"Mapped",
+	const payload = `{"issues":[{"key":"LOG-1","wekanChecklists":[{"title":"Review","items":[{"title":"Approve","due":"2026-12-10T12:00:00Z","assignee":"checklist-author"}]}],"fields":{"summary":"Mapped",
 		"worklog":{"worklogs":[{"timeSpentSeconds":3600,
 		"author":{"accountId":" jira-author ","displayName":"Remote Author"},"comment":"note"}]}}}]}`
 	res, err := client.PostForm(w.srv.URL+"/import/jira", url.Values{"text": {payload}, "membersMode": {"me"}})
@@ -1246,6 +1246,13 @@ func TestJiraImportMapsWorklogOnlyAuthor(t *testing.T) {
 	defer res.Body.Close()
 	if res.StatusCode != http.StatusSeeOther {
 		t.Fatalf("import status = %d", res.StatusCode)
+	}
+	var item bson.M
+	if err := w.db.Collection("checklistItems").FindOne(ctx, bson.M{"title": "Approve"}).Decode(&item); err != nil {
+		t.Fatal(err)
+	}
+	if item["assigneeId"] != user.ID || isoDate(item["dueAt"]) != "2026-12-10T12:00:00.000Z" {
+		t.Fatalf("checklist item mapping = %v", item)
 	}
 	var entry bson.M
 	if err := w.db.Collection("timeEntries").FindOne(ctx, bson.M{"source": "manual"}).Decode(&entry); err != nil {
@@ -1263,7 +1270,9 @@ func TestJiraImportMapsWorklogOnlyAuthor(t *testing.T) {
 		t.Fatal(err)
 	}
 	people := importPeople(importTasks(doc))
-	if len(people) != 1 || people[0].key != "jira-author" || people[0].name != "Remote Author" {
+	if len(people) != 2 || !slices.ContainsFunc(people, func(person importPerson) bool {
+		return person.key == "jira-author" && person.name == "Remote Author"
+	}) {
 		t.Fatalf("mapping candidates = %v", people)
 	}
 }
