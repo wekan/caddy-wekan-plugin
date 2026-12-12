@@ -143,6 +143,7 @@ type extItem struct {
 }
 
 type extWipLimit struct {
+	Soft    bool    `json:"-"`
 	Enabled bool    `json:"enabled"`
 	Value   float64 `json:"value"`
 }
@@ -268,7 +269,7 @@ func (s *Server) collectExternal(ctx context.Context, b *Board, u *User, format 
 					if n, ok := plain(w["value"]).(int64); ok {
 						v = float64(n)
 					}
-					x.WipLimit = &extWipLimit{Enabled: w["enabled"] == true, Value: v}
+					x.WipLimit = &extWipLimit{Enabled: w["enabled"] == true, Soft: w["soft"] == true, Value: v}
 				}
 				*dst = append(*dst, x)
 			}

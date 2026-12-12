@@ -483,9 +483,13 @@ func formatOpenProject(d extBoard) any {
 	out := jsObject{{"_embedded", embedded}}
 	lists := []string{}
 	listColors := []jsObject{}
+	listLimits := []jsObject{}
 	for _, list := range d.Lists {
 		if !list.Archived && list.Title != "" {
 			lists = append(lists, list.Title)
+			if limit := list.WipLimit; limit != nil && limit.Value > 0 && limit.Value <= 9007199254740991 && math.Trunc(limit.Value) == limit.Value {
+				listLimits = append(listLimits, jsObject{{"title", list.Title}, {"value", limit.Value}, {"enabled", limit.Enabled}, {"soft", limit.Soft}})
+			}
 			if list.Color != "" {
 				listColors = append(listColors, jsObject{{"title", list.Title}, {"color", list.Color}})
 			}
@@ -496,6 +500,9 @@ func formatOpenProject(d extBoard) any {
 	}
 	if len(listColors) > 0 {
 		out.set("wekanListColors", listColors)
+	}
+	if len(listLimits) > 0 {
+		out.set("wekanListLimits", listLimits)
 	}
 	lanes := []string{}
 	laneColors := []jsObject{}

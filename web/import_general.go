@@ -242,6 +242,16 @@ func (s *Server) importGeneral(ctx context.Context, u *User, doc any, source str
 		}
 	}
 	listColors := containerColors("openproject_list_colors")
+	listLimits := map[string]bson.M{}
+	if rows, ok := jsGet(doc, "openproject_list_limits").([]any); source == "openproject" && ok {
+		for _, row := range rows {
+			title := strOf(jsGet(row, "title"))
+			value, ok := jsGet(row, "value").(float64)
+			if title != "" && ok && value > 0 && value <= 9007199254740991 && math.Trunc(value) == value {
+				listLimits[title] = bson.M{"value": value, "enabled": jsGet(row, "enabled") == true, "soft": jsGet(row, "soft") == true}
+			}
+		}
+	}
 	for n, name := range columns {
 		id := randomID()
 		list := bson.M{"_id": id, "archived": false, "boardId": b.ID, "createdAt": g.now, "title": name, "sort": float64(n), // inserted, not a filter
@@ -249,7 +259,9 @@ func (s *Server) importGeneral(ctx context.Context, u *User, doc any, source str
 		if color := listColors[name]; color != "" {
 			list["color"] = color
 		}
-		if limit := columnLimit(doc, name); limit > 0 {
+		if limit := listLimits[name]; limit != nil {
+			list["wipLimit"] = limit
+		} else if limit := columnLimit(doc, name); limit > 0 {
 			list["wipLimit"] = bson.M{"value": limit, "enabled": true, "soft": false}
 		}
 		if category := jiraCategories[name]; category != "" {
