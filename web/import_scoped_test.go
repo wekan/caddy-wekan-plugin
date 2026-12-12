@@ -71,7 +71,7 @@ func TestImportScoped(t *testing.T) {
 		map[string]any{
 			"cards": []any{
 				map[string]any{"_id": "owner", "title": "Checklist owner", "parentId": "other", "cardDependencies": []any{map[string]any{"cardId": "other", "type": "blocks", "color": "#245789", "icon": "flag"}, map[string]any{"cardId": b.Card}}},
-				map[string]any{"_id": "other", "title": "Other imported card"},
+				map[string]any{"_id": "other", "title": "Other imported card", "cardDependencies": []any{"owner"}},
 			},
 			"checklists": []any{map[string]any{"_id": "list", "cardId": "owner", "title": "Mismatch fixture"}},
 			"checklistItems": []any{
@@ -108,6 +108,11 @@ func TestImportScoped(t *testing.T) {
 	if owner["parentId"] != linked["_id"] || len(deps) != 1 || asM(deps[0])["cardId"] != linked["_id"] || asM(deps[0])["type"] != "blocks" ||
 		asM(deps[0])["color"] != "#245789" || asM(deps[0])["icon"] != "flag" {
 		t.Fatalf("scoped card relations: %v", owner)
+	}
+
+	legacy, _ := linked["cardDependencies"].([]any)
+	if len(legacy) != 1 || asM(legacy[0])["cardId"] != owner["_id"] || asM(legacy[0])["type"] != "related-to" {
+		t.Fatalf("legacy scoped dependency: %v", linked)
 	}
 
 	call := func(target map[string]any, fields any) map[string]any {

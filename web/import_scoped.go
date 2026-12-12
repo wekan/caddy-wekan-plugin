@@ -489,21 +489,28 @@ func (si *scopedImporter) importCards(ctx context.Context) error {
 		if rows, ok := card["cardDependencies"].([]any); si.want.has("dependencies") && ok {
 			var deps []any
 			for _, row := range rows {
-				if dep, ok := row.(map[string]any); ok {
-					target := rowStr(dep, "cardId")
-					deps = append(deps, jsObject{{"ref", target}, {"type", rowStr(dep, "type")}})
-					key := [2]string{id, si.cardIDs[target]}
-					if _, exists := styles[key]; !exists {
-						color, icon := rowStr(dep, "color"), rowStr(dep, "icon")
-						if !dependencyColor.MatchString(color) {
-							color = defaultDependencyColor
-						}
-						if !dependencyIcon.MatchString(icon) {
-							icon = defaultDependencyIcon
-						}
-						styles[key] = dependency{Color: color, Icon: icon}
-					}
+				var target, kind, color, icon string
+				switch dep := row.(type) {
+				case string:
+					target = dep
+				case map[string]any:
+					target, kind = rowStr(dep, "cardId"), rowStr(dep, "type")
+					color, icon = rowStr(dep, "color"), rowStr(dep, "icon")
+				default:
+					continue
 				}
+				deps = append(deps, jsObject{{"ref", target}, {"type", kind}})
+				key := [2]string{id, si.cardIDs[target]}
+				if _, exists := styles[key]; exists {
+					continue
+				}
+				if !dependencyColor.MatchString(color) {
+					color = defaultDependencyColor
+				}
+				if !dependencyIcon.MatchString(icon) {
+					icon = defaultDependencyIcon
+				}
+				styles[key] = dependency{Color: color, Icon: icon}
 			}
 			task.set("dependencies", deps)
 		}
