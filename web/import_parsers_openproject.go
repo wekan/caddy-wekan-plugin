@@ -7,6 +7,7 @@ import (
 	"slices"
 	"strconv"
 	"strings"
+	"time"
 )
 
 // OpenProject's work-packages collection (GET /api/v3/work_packages), as
@@ -246,6 +247,9 @@ func parseOpenProject(data any) (jsObject, error) {
 		t.setDefined("date_started", v, def)
 		v, def = jsLookup(wp, "createdAt")
 		t.setDefined("date_creation", v, def)
+		if updated, err := time.Parse(time.RFC3339Nano, strOf(jsGet(wp, "updatedAt"))); err == nil {
+			t.set("date_modified", jsDate(updated))
+		}
 		if h, ok := isoDurationHours(jsGet(wp, "spentTime")); ok {
 			t.set("spent_hours", h)
 		}
