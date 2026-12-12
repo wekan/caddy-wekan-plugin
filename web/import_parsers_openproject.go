@@ -240,14 +240,35 @@ func parseOpenProject(data any) (jsObject, error) {
 			}
 			tags = append(tags, label)
 		}
-		for _, field := range []struct{ key, prefix string }{
-			{"observedInVersions", "observed-in:"},
-			{"labels", "OpenProject label: "},
-		} {
-			if rows, ok := jsGet(links, field.key).([]any); ok {
-				for _, row := range rows {
-					addLabel(row, field.prefix)
+		if observed, ok := jsGet(links, "observedInVersions").([]any); ok {
+			for _, row := range observed {
+				if jsTrim(strOf(jsGet(row, "title"))) == "" {
+					id, ok := halID(row)
+					if !ok {
+						continue
+					}
+					for _, catalog := range [][]any{
+						embeddedElements(wp, "observedInVersions"),
+						embeddedElements(wp, "targetVersions"),
+						embeddedElements(data, "versions"),
+					} {
+						for _, version := range catalog {
+							if jsStr(jsGet(version, "id")) == id && jsTrim(strOf(jsGet(version, "name"))) != "" {
+								row = jsObject{{"title", jsGet(version, "name")}}
+								break
+							}
+						}
+						if jsTrim(strOf(jsGet(row, "title"))) != "" {
+							break
+						}
+					}
 				}
+				addLabel(row, "observed-in:")
+			}
+		}
+		if labels, ok := jsGet(links, "labels").([]any); ok {
+			for _, row := range labels {
+				addLabel(row, "OpenProject label: ")
 			}
 		}
 		if categories, exists := jsLookup(links, "categories"); exists {
