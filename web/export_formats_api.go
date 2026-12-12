@@ -393,6 +393,7 @@ func formatOpenProject(d extBoard) any {
 		entry.set("dueDate", jsOptional(item.DueAt))
 		entry.set("startDate", jsOptional(item.StartAt))
 		entry.set("createdAt", jsOptional(item.CreatedAt))
+		entry.set("updatedAt", jsOptional(item.ModifiedAt))
 		if position := positions[item.CardID]; position != 0 {
 			entry.set("position", position)
 		}
