@@ -193,6 +193,14 @@ func TestTemplateRegexWideGlobalCapturedAlternatives(t *testing.T) {
 	}
 }
 
+func TestTemplateRegexWideGlobalCapturedLiteralPipes(t *testing.T) {
+	value := strings.Repeat("b", 1300) + "|right / " + strings.Repeat("a", 1200) + "left|"
+	got, ok := templateRegexReplace(value, `a{1200}(left\|)|b{1300}(\|right)`, "g", "[$1:$2]")
+	if !ok || got != "[:|right] / [left|:]" {
+		t.Fatalf("global captured literal pipes: output length %d, ok = %v", len(got), ok)
+	}
+}
+
 func TestTemplateRegexWideGlobalLiteralAlternatives(t *testing.T) {
 	value := "pre " + strings.Repeat("b", 1300) + " / " + strings.Repeat("a", 1200) + " end"
 	got, ok := templateRegexReplace(value, `a{1200}|b{1300}`, "g", "X")
