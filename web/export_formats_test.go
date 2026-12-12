@@ -1245,7 +1245,7 @@ func TestOpenProjectExportPlanningAndFields(t *testing.T) {
 		Releases: []map[string]any{{"_id": "release", "state": "released", "name": "1.0"},
 			{"_id": "next", "state": "planned", "name": "2.0", "provenance": map[string]any{"system": "openproject", "openProjectVersionLocked": true, "openProjectVersionSharing": "tree"}}},
 		Items: []extItem{
-			{CardID: "a", ModifiedAt: "2026-12-01T10:00:00.000Z", EndAt: "2026-12-02T10:00:00.000Z", DueComplete: true, Color: "#245789", SwimlaneTitle: "Delivery", SprintID: "sprint", ReleaseID: "release", BacklogRank: &rank,
+			{CardID: "a", ModifiedAt: "2026-12-01T10:00:00.000Z", EndAt: "2026-12-02T10:00:00.000Z", ReceivedAt: "2026-12-01T10:00:00.000Z", DueComplete: true, Color: "#245789", SwimlaneTitle: "Delivery", SprintID: "sprint", ReleaseID: "release", BacklogRank: &rank,
 				OpenProjectReleaseIDs: []string{"release", "missing", "next"},
 				CustomFields:          jsObject{{"Ready", false}, {"Points", 0}},
 				Dependencies:          []extDependency{{CardID: "b", Type: "is-blocked-by"}}},
@@ -1258,7 +1258,7 @@ func TestOpenProjectExportPlanningAndFields(t *testing.T) {
 		`"versions":[{"_type":"Version","id":1,"name":"1.0","status":"closed"}`,
 		`"sprints":[{"_type":"Sprint","id":1,"name":"Delivery","description":{"raw":"Ship"}`,
 		`"position":1,"customField1":false,"customField2":0`,
-		`"updatedAt":"2026-12-01T10:00:00.000Z","wekanEndAt":"2026-12-02T10:00:00.000Z","wekanCardColor":"#245789","wekanSwimlane":"Delivery","wekanDueComplete":true`,
+		`"updatedAt":"2026-12-01T10:00:00.000Z","wekanEndAt":"2026-12-02T10:00:00.000Z","wekanReceivedAt":"2026-12-01T10:00:00.000Z","wekanCardColor":"#245789","wekanSwimlane":"Delivery","wekanDueComplete":true`,
 		`"name":"2.0","status":"locked","sharing":"tree"`,
 		`"wekanSwimlanes":["Delivery","Empty lane"]`,
 		`"wekanLists":["Empty list","Review"]`,

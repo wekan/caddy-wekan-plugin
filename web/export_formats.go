@@ -116,6 +116,7 @@ type extItem struct {
 	LabelIDs      []string        `json:"labelIds"`
 	Labels        []string        `json:"labels"`
 	StartAt       string          `json:"startAt,omitempty"`
+	ReceivedAt    string          `json:"-"`
 	EndAt         string          `json:"endAt,omitempty"`
 	CreatedAt     string          `json:"createdAt,omitempty"`
 	Recurrence    string          `json:"recurrence,omitempty"`
@@ -433,7 +434,7 @@ func (s *Server) collectExternal(ctx context.Context, b *Board, u *User, format 
 		it := extItem{Archived: c["archived"] == true, ArchivedAt: isoDate(c["archivedAt"]), ModifiedAt: isoDate(c["modifiedAt"]), CardID: id, ListID: strOf(c["listId"]), Title: strOf(c["title"]), Description: strOf(c["description"]),
 			ListTitle: listTitle[strOf(c["listId"])], SwimlaneTitle: laneTitle[strOf(c["swimlaneId"])],
 			DueAt: isoDate(c["dueAt"]), Color: strOf(c["color"]), LabelIDs: []string{}, Labels: []string{},
-			StartAt: isoDate(c["startAt"]), EndAt: isoDate(c["endAt"]), CreatedAt: isoDate(c["createdAt"]),
+			StartAt: isoDate(c["startAt"]), ReceivedAt: isoDate(c["receivedAt"]), EndAt: isoDate(c["endAt"]), CreatedAt: isoDate(c["createdAt"]),
 			Creator: username[strOf(c["userId"])], RequestedBy: strOf(c["requestedBy"]), ParentCardID: strOf(c["parentId"])}
 		if (format == "pivotal" || format == "linear" || format == "openproject" || format == "gitlab" || format == "taiga" || format == "jira") && want.has("scrum") {
 			scrum := asM(c["scrum"])
@@ -561,6 +562,7 @@ func (s *Server) collectExternal(ctx context.Context, b *Board, u *User, format 
 		// due date before gateItem drops that.
 		if !want.has("dates") {
 			it.ArchivedAt = ""
+			it.ReceivedAt = ""
 			it.StartAt, it.EndAt, it.CreatedAt, it.ModifiedAt, it.SpentTime, it.DueAt = "", "", "", "", 0, ""
 			if format == "trello" || format == "trellozip" {
 				it.DueComplete = false

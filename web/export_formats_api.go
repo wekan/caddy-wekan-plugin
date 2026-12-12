@@ -395,6 +395,7 @@ func formatOpenProject(d extBoard) any {
 		entry.set("createdAt", jsOptional(item.CreatedAt))
 		entry.set("updatedAt", jsOptional(item.ModifiedAt))
 		entry.set("wekanEndAt", jsOptional(item.EndAt))
+		entry.set("wekanReceivedAt", jsOptional(item.ReceivedAt))
 		entry.set("wekanCardColor", jsOptional(item.Color))
 		entry.set("wekanSwimlane", jsOptional(item.SwimlaneTitle))
 		entry.set("wekanDueComplete", item.DueComplete)
