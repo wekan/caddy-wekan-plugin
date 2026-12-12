@@ -399,6 +399,9 @@ func formatOpenProject(d extBoard) any {
 		entry.set("wekanCardColor", jsOptional(item.Color))
 		entry.set("wekanSwimlane", jsOptional(item.SwimlaneTitle))
 		entry.set("wekanDueComplete", item.DueComplete)
+		if len(item.Checklists) > 0 {
+			entry.set("wekanChecklists", item.Checklists)
+		}
 		if position := positions[item.CardID]; position != 0 {
 			entry.set("position", position)
 		}
