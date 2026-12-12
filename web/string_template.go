@@ -112,6 +112,8 @@ func jsReplacement(repl, value string, m []int, names []string, hasNames bool, l
 // groups. Capture only the final iteration while keeping its name.
 var nestedExactLiteral = regexp.MustCompile(`^\((\?:|\?<[A-Za-z_][A-Za-z0-9_]*>)?([A-Za-z0-9])\{([0-9]{1,5})\}\)\{([0-9]{1,5})(,([0-9]{0,5}))?\}(\?)?$`)
 
+var wideExactLiteral = regexp.MustCompile(`^(\((?:\?:|\?<[A-Za-z_][A-Za-z0-9_]*>)?)?([A-Za-z0-9])\{([0-9]{1,5})\}(\))?$`)
+
 func flattenTemplateExactLiteral(pattern string, subjectLength int) (string, []string, bool) {
 	start, end := "", ""
 	for _, anchor := range []string{`\A`, "^"} {
@@ -135,6 +137,12 @@ func flattenTemplateExactLiteral(pattern string, subjectLength int) (string, []s
 		}
 		end = pattern[last:] + end
 		pattern = pattern[:last]
+	}
+	if match := wideExactLiteral.FindStringSubmatch(pattern); match != nil && (match[1] == "") == (match[4] == "") {
+		count, _ := strconv.Atoi(match[3])
+		if count > 1000 && count <= maxTemplateValue {
+			return start + match[1] + strings.Repeat(match[2], count) + match[4] + end, nil, true
+		}
 	}
 	body, ok := flattenTemplateExactLiteralBody(pattern)
 	if ok {

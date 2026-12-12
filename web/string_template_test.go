@@ -120,6 +120,7 @@ func TestTemplateRegexFixedWidthSubjectLimit(t *testing.T) {
 	for _, test := range []struct{ pattern, want string }{
 		{"^(?<last>a{1}){10000}$", "[A]"},
 		{"^(?<last>a{10000}){1}$", "[" + value + "]"},
+		{"^(?<last>a{10000})$", "[" + value + "]"},
 	} {
 		got, ok := templateRegexReplace(value, test.pattern, "i", "[$<last>]")
 		if !ok || got != test.want {
