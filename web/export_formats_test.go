@@ -1248,28 +1248,32 @@ func TestOpenProjectExportCompletionSelection(t *testing.T) {
 	token := login(t, w, "ann")
 	board := newRESTBoard(t, w, token, "Project")
 	ctx := context.Background()
-	fetch := func(selection string) *bool {
+	type workPackage struct {
+		WekanDueComplete *bool
+		WekanRecurrence  string
+	}
+	fetch := func(selection string) workPackage {
 		t.Helper()
 		var result struct {
 			Embedded struct {
-				Elements []struct{ WekanDueComplete *bool }
+				Elements []workPackage
 			} `json:"_embedded"`
 		}
 		call(t, "GET", w.srv.URL+"/api/boards/"+board.ID+"/export/openproject?fields="+selection, token, "", &result)
 		if len(result.Embedded.Elements) != 1 {
 			t.Fatalf("expected one work package: %+v", result)
 		}
-		return result.Embedded.Elements[0].WekanDueComplete
+		return result.Embedded.Elements[0]
 	}
 	for _, completed := range []bool{false, true} {
-		if _, err := w.db.Collection("cards").UpdateOne(ctx, bson.M{"_id": board.Card}, bson.M{"$set": bson.M{"dueComplete": completed}}); err != nil {
+		if _, err := w.db.Collection("cards").UpdateOne(ctx, bson.M{"_id": board.Card}, bson.M{"$set": bson.M{"dueComplete": completed, "recurrenceInterval": "weekly"}}); err != nil {
 			t.Fatal(err)
 		}
-		if got := fetch("dates"); got == nil || *got != completed {
+		if got := fetch("dates"); got.WekanDueComplete == nil || *got.WekanDueComplete != completed || got.WekanRecurrence != "weekly" {
 			t.Fatalf("selected completion should be %t, got %v", completed, got)
 		}
-		if got := fetch("description"); got != nil {
-			t.Fatalf("unselected completion present: %t", *got)
+		if got := fetch("description"); got.WekanDueComplete != nil || got.WekanRecurrence != "" {
+			t.Fatalf("unselected dates present: %+v", got)
 		}
 	}
 }
