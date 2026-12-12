@@ -240,7 +240,11 @@ func parseOpenProject(data any) (jsObject, error) {
 		} else {
 			t.set("column_name", jsOr(jsGet(wp, "status"), "Imported"))
 		}
-		t.set("swimlane_name", "Default")
+		lane := strOf(jsGet(wp, "wekanSwimlane"))
+		if strings.TrimSpace(lane) == "" {
+			lane = "Default"
+		}
+		t.set("swimlane_name", lane)
 		t.set("color", jsGet(wp, "wekanCardColor"))
 		v, def := jsOrDefined(wp, "dueDate", "due_date", "date")
 		t.setDefined("date_due", v, def)
@@ -306,6 +310,8 @@ func parseOpenProject(data any) (jsObject, error) {
 		name = "Imported OpenProject"
 	}
 	doc := importDoc(name, uniqColumns(tasks), tasks, []any{}, []any{})
+	doc.set("swimlanes", nil) // Derive lanes from the imported work packages.
+
 	openProjectImportPlanning(&doc, elements, tasks, data)
 	if hasStoryPoints {
 		doc.set("openproject_story_points", true)
