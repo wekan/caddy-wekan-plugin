@@ -7,6 +7,7 @@ import (
 	"encoding/json"
 	"io"
 	"net/http"
+	"net/url"
 	"os"
 	"reflect"
 	"regexp"
@@ -1780,7 +1781,12 @@ func TestJiraExportArchivedCardsAreOptIn(t *testing.T) {
 	w.seedUser(t, "ann", "pw")
 	token := login(t, w, "ann")
 	board := newRESTBoard(t, w, token, "Jira archive")
-	if _, err := w.db.Collection("cards").UpdateOne(context.Background(), bson.M{"_id": board.Card},
+	ctx := context.Background()
+	if _, err := w.db.Collection("lists").UpdateOne(ctx, bson.M{"_id": board.List},
+		bson.M{"$set": bson.M{"archived": true}}); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := w.db.Collection("cards").UpdateOne(ctx, bson.M{"_id": board.Card},
 		bson.M{"$set": bson.M{"archived": true}}); err != nil {
 		t.Fatal(err)
 	}
@@ -1796,6 +1802,38 @@ func TestJiraExportArchivedCardsAreOptIn(t *testing.T) {
 			t.Fatalf("Jira archive selection %q: %+v", tc.query, result.Issues)
 		}
 	}
+	req, err := http.NewRequest("GET", w.srv.URL+"/api/boards/"+board.ID+"/export/jira?archived=true", nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	req.Header.Set("Authorization", "Bearer "+token)
+	res, err := testClient.Do(req)
+	if err != nil {
+		t.Fatal(err)
+	}
+	raw := body(t, res)
+	if res.StatusCode != http.StatusOK {
+		t.Fatalf("Jira export status %d: %s", res.StatusCode, raw)
+	}
+	client := w.client(t)
+	body(t, w.signIn(t, client, "ann", "pw"))
+	res, err = client.PostForm(w.srv.URL+"/import/jira", url.Values{"text": {raw}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer res.Body.Close()
+	if res.StatusCode != http.StatusSeeOther {
+		t.Fatalf("Jira import status %d", res.StatusCode)
+	}
+	var imported bson.M
+	if err := w.db.Collection("cards").FindOne(ctx, bson.M{"boardId": bson.M{"$ne": board.ID}, "title": "C"}).Decode(&imported); err != nil {
+		t.Fatal(err)
+	}
+	list := w.s.findDoc(ctx, "lists", bson.M{"_id": imported["listId"], "boardId": imported["boardId"]})
+	if imported["archived"] != true || list["title"] != "L" {
+		t.Fatalf("Jira archive round trip: card %v, list %v", imported, list)
+	}
+
 }
 
 func TestJiraExportLabelColorsFollowLabelsSelection(t *testing.T) {
