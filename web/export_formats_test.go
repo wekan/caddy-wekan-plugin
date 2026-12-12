@@ -1242,6 +1242,17 @@ func TestKanboardExportNativeTaskFields(t *testing.T) {
 	}
 }
 
+func TestOpenProjectExportBlockedWithoutReason(t *testing.T) {
+	d := extBoard{Items: []extItem{
+		{CardID: "blocked", Blocked: true},
+		{CardID: "clear", BlockedReason: "stale reason"},
+	}}
+	raw := jsJSON(formatOpenProject(d), "")
+	if bytes.Count(raw, []byte(`"wekanBlocked":true`)) != 1 || bytes.Contains(raw, []byte(`"wekanBlockedReason"`)) {
+		t.Fatalf("want one blocked card with no reason: %s", raw)
+	}
+}
+
 func TestOpenProjectExportDateSelection(t *testing.T) {
 	w := newTestWeKan(t)
 	w.seedUser(t, "ann", "pw")
