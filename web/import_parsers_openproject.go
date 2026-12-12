@@ -353,7 +353,29 @@ func openProjectImportPlanning(doc *jsObject, elements, tasks []any, data any) {
 					continue
 				}
 				if _, hasHref := jsLookup(link, "href"); !hasHref {
-					id = byTitle[strings.ToLower(strings.TrimSpace(title))]
+					key := strings.ToLower(strings.TrimSpace(title))
+					local := map[string]bool{}
+					if key != "" {
+						embedded := []any{jsGet(jsGet(item, "_embedded"), kind)}
+						if kind == "version" {
+							embedded = append(embedded, embeddedElements(item, "targetVersions")...)
+						}
+						for _, candidate := range embedded {
+							if strings.ToLower(strings.TrimSpace(strOf(jsGet(candidate, "name")))) == key {
+								if candidateID := jsGet(candidate, "id"); candidateID != nil {
+									local[jsStr(candidateID)] = true
+								}
+							}
+						}
+					}
+					switch len(local) {
+					case 0:
+						id = byTitle[key]
+					case 1:
+						for candidateID := range local {
+							id = candidateID
+						}
+					}
 				}
 				resource := resources[id]
 				name, _ := truncText(jsTrim(importText(jsOr(jsGet(resource, "name"), title))), 200)

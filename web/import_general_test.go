@@ -583,7 +583,7 @@ func TestImportOpenProjectPlanning(t *testing.T) {
 	c := w.client(t)
 	body(t, w.signIn(t, c, "ann", "pw"))
 	const payload = `{"_links":{"self":{"title":"OpenProject planning"}},"_embedded":{
-	  "versions":[{"id":3,"name":"Release","status":"closed","endDate":"2026-11-20"}],
+	  "versions":[{"id":3,"name":"Release","status":"closed","endDate":"2026-11-20"},{"id":5,"name":"Next","status":"closed"}],
 	  "sprints":{"elements":[{"id":2,"name":"Current","description":{"raw":"Goal"},"_links":{"status":{"href":"urn:openproject-org:api:v3:sprints:status:active"}}}]},
 	  "elements":[{"id":1,"subject":"Later","position":5,"_links":{"version":{"href":"/api/v3/versions/3"},"targetVersions":[]}},{"id":2,"subject":"Earlier","_embedded":{"targetVersions":{"elements":[{"id":4,"name":"Next","status":"open"}]}},"position":2,"spentTime":"PT1H30M","storyPoints":0,
 	    "_links":{"version":{"href":"/api/v3/versions/4"},"targetVersions":[{"href":"/api/v3/versions/3"},{"title":"Next"},{"href":"/api/v3/versions/3"}],"sprint":{"href":"/api/v3/sprints/2"}}}]}}`
@@ -619,7 +619,7 @@ func TestImportOpenProjectPlanning(t *testing.T) {
 	if err := w.db.Collection("scrumReleases").FindOne(ctx, bson.M{"name": "Next"}).Decode(&next); err != nil {
 		t.Fatal(err)
 	}
-	if ids := cardReleaseIds(planning); len(ids) != 2 || ids[0] != release["_id"] || ids[1] != next["_id"] {
+	if ids := cardReleaseIds(planning); len(ids) != 2 || ids[0] != release["_id"] || ids[1] != next["_id"] || next["state"] != "planned" {
 		t.Fatalf("ordered target versions: %v", ids)
 	}
 	if err := w.db.Collection("cards").FindOne(ctx, bson.M{"title": "Later"}).Decode(&later); err != nil {
