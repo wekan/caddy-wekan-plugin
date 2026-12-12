@@ -325,6 +325,15 @@ func openProjectImportPlanning(doc *jsObject, elements, tasks []any, data any) {
 				}
 			}
 		}
+		byTitle := map[string]string{}
+		for id, resource := range resources {
+			title := strings.ToLower(strings.TrimSpace(strOf(jsGet(resource, "name"))))
+			if _, duplicate := byTitle[title]; duplicate {
+				byTitle[title] = ""
+			} else if title != "" {
+				byTitle[title] = id
+			}
+		}
 		var records []any
 		seen := map[string]bool{}
 		skipped := map[string]bool{}
@@ -342,6 +351,9 @@ func openProjectImportPlanning(doc *jsObject, elements, tasks []any, data any) {
 				title, _ := halTitle(link)
 				if id == "" && title == "" && !jsTruthy(jsGet(link, "href")) {
 					continue
+				}
+				if _, hasHref := jsLookup(link, "href"); !hasHref {
+					id = byTitle[strings.ToLower(strings.TrimSpace(title))]
 				}
 				resource := resources[id]
 				name, _ := truncText(jsTrim(importText(jsOr(jsGet(resource, "name"), title))), 200)
