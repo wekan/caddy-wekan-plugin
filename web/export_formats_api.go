@@ -429,6 +429,8 @@ func formatOpenProject(d extBoard) any {
 		if position := positions[item.CardID]; position != 0 {
 			entry.set("position", position)
 		}
+		hasLocalParent := item.ParentCardID != "" && ids[item.ParentCardID] != 0
+		entry.setDefined("wekanSourceParent", nil, hasLocalParent)
 		if item.SpentTime > 0 && item.SpentTime <= math.MaxFloat64/10000 {
 			entry.set("spentTime", "PT"+jsNumber(jsRound(item.SpentTime*10000)/10000)+"H")
 		}
@@ -482,7 +484,7 @@ func formatOpenProject(d extBoard) any {
 		if item.Creator != "" {
 			links.set("author", jsObject{{"title", item.Creator}})
 		}
-		if ids[item.ParentCardID] != 0 && item.ParentCardID != "" {
+		if hasLocalParent {
 			links.set("parent", href(item.ParentCardID))
 		}
 		entry.set("_links", links)

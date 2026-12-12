@@ -1233,6 +1233,33 @@ func TestKanboardExportNativeTaskFields(t *testing.T) {
 	}
 }
 
+func TestOpenProjectExportLocalParentMarker(t *testing.T) {
+	d := extBoard{Items: []extItem{
+		{CardID: "parent"},
+		{CardID: "child", ParentCardID: "parent"},
+		{CardID: "orphan", ParentCardID: "unexported"},
+	}}
+	raw := jsJSON(formatOpenProject(d), "")
+	var exported struct {
+		Embedded struct {
+			Elements []map[string]json.RawMessage
+		} `json:"_embedded"`
+	}
+	if err := json.Unmarshal(raw, &exported); err != nil {
+		t.Fatal(err)
+	}
+	for i, entry := range exported.Embedded.Elements {
+		marker, exists := entry["wekanSourceParent"]
+		if i == 1 {
+			if string(marker) != "null" || !bytes.Contains(entry["_links"], []byte(`"parent":{"href":"/api/v3/work_packages/1"}`)) {
+				t.Fatalf("local parent must carry its link and a null source marker: %s", raw)
+			}
+		} else if exists || bytes.Contains(entry["_links"], []byte(`"parent":`)) {
+			t.Fatalf("card without an exported parent has parent metadata: %s", raw)
+		}
+	}
+}
+
 func TestOpenProjectExportPriorityLink(t *testing.T) {
 	for _, tc := range []struct {
 		labels []string
