@@ -197,7 +197,7 @@ func flattenTemplateExactLiteralBody(pattern string) (string, bool) {
 	return body, true
 }
 
-var boundedTemplateGroup = regexp.MustCompile(`^\((\?:|\?<[A-Za-z_][A-Za-z0-9_]*>)?(.*)\)\{([0-9]{1,4})(,([0-9]{0,4}))?\}(\?)?$`)
+var boundedTemplateGroup = regexp.MustCompile(`^\((\?:|\?<[A-Za-z_][A-Za-z0-9_]*>)?(.*)\)\{([0-9]{1,5})(,([0-9]{0,5}))?\}(\?)?$`)
 
 // Expand a bounded group. Variable-count captures are collapsed to the last
 // participating iteration when substituting the match.
@@ -213,7 +213,7 @@ func expandTemplateBoundedGroup(pattern string, subjectLength int) (string, []st
 		maximum, _ = strconv.Atoi(match[5])
 	}
 	group := "(?:" + match[2] + ")"
-	if maximum < 1 || maximum < minimum || maximum > 1000 {
+	if maximum < 1 || maximum < minimum || maximum > maxTemplateValue {
 		return "", nil, false
 	}
 	parsed, err := syntax.Parse("("+match[2]+")", syntax.Perl)
