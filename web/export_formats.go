@@ -379,6 +379,13 @@ func (s *Server) collectExternal(ctx context.Context, b *Board, u *User, format 
 	// Admin Panel -> Anonymize export users: the names and what the cards
 	// and comments say about people.
 	anon := s.exportAnonymizer(ctx, b, users)
+	if format == "openproject" {
+		if want.has("description") {
+			out.Board.Description = anon.text(out.Board.Description)
+		} else {
+			out.Board.Description = ""
+		}
+	}
 	anon.cards(cards)
 	anon.comments(comments)
 	username, displayName := map[string]string{}, map[string]string{}

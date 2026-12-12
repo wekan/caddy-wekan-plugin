@@ -544,6 +544,9 @@ func formatOpenProject(d extBoard) any {
 	if d.Board.Title != "" {
 		out.set("_links", jsObject{{"self", jsObject{{"title", d.Board.Title}}}})
 	}
+	if d.Board.Description != "" {
+		out.set("description", jsObject{{"raw", d.Board.Description}})
+	}
 	out.set("_embedded", embedded)
 	labels := []jsObject{}
 	for _, label := range d.Board.Labels {
