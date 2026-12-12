@@ -1266,6 +1266,38 @@ func TestOpenProjectExportBlockedWithoutReason(t *testing.T) {
 	}
 }
 
+func TestOpenProjectChecklistDueDatesFollowDatesSelection(t *testing.T) {
+	w := newTestWeKan(t)
+	w.seedUser(t, "ann", "pw")
+	token := login(t, w, "ann")
+	board := newRESTBoard(t, w, token, "Project")
+	ctx := context.Background()
+	if _, err := w.db.Collection("checklists").InsertOne(ctx, bson.M{"_id": "cl", "cardId": board.Card, "title": "Review"}); err != nil {
+		t.Fatal(err)
+	}
+	due := time.Date(2026, 12, 10, 12, 0, 0, 0, time.UTC)
+	if _, err := w.db.Collection("checklistItems").InsertOne(ctx, bson.M{"_id": "item", "checklistId": "cl", "title": "Approve", "dueAt": due}); err != nil {
+		t.Fatal(err)
+	}
+	for _, tc := range []struct{ fields, due string }{
+		{"checklists,dates", "2026-12-10T12:00:00.000Z"}, {"checklists", ""},
+	} {
+		var result struct {
+			Embedded struct {
+				Elements []struct{ WekanChecklists []extChecklist }
+			} `json:"_embedded"`
+		}
+		call(t, "GET", w.srv.URL+"/api/boards/"+board.ID+"/export/openproject?fields="+tc.fields, token, "", &result)
+		if len(result.Embedded.Elements) != 1 {
+			t.Fatalf("fields %q: work packages = %+v", tc.fields, result.Embedded.Elements)
+		}
+		checks := result.Embedded.Elements[0].WekanChecklists
+		if len(checks) != 1 || len(checks[0].Items) != 1 || checks[0].Items[0].Due != tc.due {
+			t.Fatalf("fields %q: checklists = %+v", tc.fields, checks)
+		}
+	}
+}
+
 func TestOpenProjectExportDateSelection(t *testing.T) {
 	w := newTestWeKan(t)
 	w.seedUser(t, "ann", "pw")
