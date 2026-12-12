@@ -65,6 +65,36 @@ func TestImportScoped(t *testing.T) {
 			map[string]any{"_id": "ci2", "checklistId": "cl1", "cardId": "cardX", "title": "Outside assignee", "assigneeId": bob.ID, "dueAt": "2026-10-11"},
 		},
 	}
+	// Both card references exist, but the checklist belongs to only one.
+	mismatch, _ := json.Marshal([]any{
+		map[string]any{"boardId": b.ID, "cardId": b.Card},
+		map[string]any{
+			"cards": []any{
+				map[string]any{"_id": "owner", "title": "Checklist owner"},
+				map[string]any{"_id": "other", "title": "Other imported card"},
+			},
+			"checklists": []any{map[string]any{"_id": "list", "cardId": "owner", "title": "Mismatch fixture"}},
+			"checklistItems": []any{
+				map[string]any{"_id": "valid", "checklistId": "list", "cardId": "owner", "title": "Matching item"},
+				map[string]any{"_id": "invalid", "checklistId": "list", "cardId": "other", "title": "Mismatched item"},
+			},
+		},
+		[]string{"checklists"},
+	})
+	response, err := c.Post(w.srv.URL+"/_methods/importScoped", "application/json", strings.NewReader(string(mismatch)))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if raw := body(t, response); response.StatusCode != http.StatusOK || !strings.Contains(raw, `"result"`) {
+		t.Fatalf("checklist import: %d %s", response.StatusCode, raw)
+	}
+	for title, want := range map[string]int64{"Matching item": 1, "Mismatched item": 0} {
+		got, err := w.db.Collection("checklistItems").CountDocuments(ctx, bson.M{"boardId": b.ID, "title": title})
+		if err != nil || got != want {
+			t.Fatalf("%s: got %d, want %d, error %v", title, got, want, err)
+		}
+	}
+
 	call := func(target map[string]any, fields any) map[string]any {
 		raw, _ := json.Marshal([]any{target, doc, fields})
 		req, _ := http.NewRequest("POST", w.srv.URL+"/_methods/importScoped", strings.NewReader(string(raw)))
