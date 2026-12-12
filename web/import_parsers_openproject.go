@@ -227,8 +227,27 @@ func parseOpenProject(data any) (jsObject, error) {
 		if t, ok := halTitle(jsGet(links, "priority")); ok && jsTruthy(jsGet(links, "priority")) {
 			tags = append(tags, "priority:"+t)
 		}
-		if t, ok := halTitle(jsGet(links, "category")); ok {
-			tags = append(tags, t)
+		addCategory := func(link any) {
+			title := jsTrim(strOf(jsGet(link, "title")))
+			if title == "" {
+				return
+			}
+			label := "OpenProject category: " + title
+			for _, tag := range tags {
+				if strOf(tag) == label || strOf(jsGet(tag, "name")) == label {
+					return
+				}
+			}
+			tags = append(tags, label)
+		}
+		if categories, exists := jsLookup(links, "categories"); exists {
+			if rows, ok := categories.([]any); ok {
+				for _, row := range rows {
+					addCategory(row)
+				}
+			}
+		} else {
+			addCategory(jsGet(links, "category"))
 		}
 		if t, ok := halTitle(jsGet(links, "version")); ok && jsTruthy(jsGet(links, "version")) {
 			tags = append(tags, "version:"+t)
