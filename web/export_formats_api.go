@@ -410,7 +410,11 @@ func formatOpenProject(d extBoard) any {
 		entry.set("wekanReceivedAt", jsOptional(item.ReceivedAt))
 		entry.set("wekanCardColor", jsOptional(item.Color))
 		entry.set("wekanSwimlane", jsOptional(item.SwimlaneTitle))
-		entry.set("wekanDueComplete", item.DueComplete)
+		if item.OpenProjectDueComplete != nil {
+			entry.set("wekanDueComplete", *item.OpenProjectDueComplete)
+		} else if item.DueComplete {
+			entry.set("wekanDueComplete", true)
+		}
 		if len(item.Labels) > 0 {
 			entry.set("wekanLabels", item.Labels)
 		}

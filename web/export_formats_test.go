@@ -1233,6 +1233,38 @@ func TestKanboardExportNativeTaskFields(t *testing.T) {
 	}
 }
 
+func TestOpenProjectExportCompletionSelection(t *testing.T) {
+	w := newTestWeKan(t)
+	w.seedUser(t, "ann", "pw")
+	token := login(t, w, "ann")
+	board := newRESTBoard(t, w, token, "Project")
+	ctx := context.Background()
+	fetch := func(selection string) *bool {
+		t.Helper()
+		var result struct {
+			Embedded struct {
+				Elements []struct{ WekanDueComplete *bool }
+			} `json:"_embedded"`
+		}
+		call(t, "GET", w.srv.URL+"/api/boards/"+board.ID+"/export/openproject?fields="+selection, token, "", &result)
+		if len(result.Embedded.Elements) != 1 {
+			t.Fatalf("expected one work package: %+v", result)
+		}
+		return result.Embedded.Elements[0].WekanDueComplete
+	}
+	for _, completed := range []bool{false, true} {
+		if _, err := w.db.Collection("cards").UpdateOne(ctx, bson.M{"_id": board.Card}, bson.M{"$set": bson.M{"dueComplete": completed}}); err != nil {
+			t.Fatal(err)
+		}
+		if got := fetch("dates"); got == nil || *got != completed {
+			t.Fatalf("selected completion should be %t, got %v", completed, got)
+		}
+		if got := fetch("description"); got != nil {
+			t.Fatalf("unselected completion present: %t", *got)
+		}
+	}
+}
+
 func TestOpenProjectExportDescriptionSelection(t *testing.T) {
 	w := newTestWeKan(t)
 	w.seedUser(t, "ann", "pw")

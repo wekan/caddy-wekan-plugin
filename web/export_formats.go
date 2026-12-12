@@ -99,38 +99,39 @@ type extComment struct {
 // includes is here, but custom fields (WeKan lets them out only after its
 // admin-only check) and Scrum fields (Weddy has no sprints yet).
 type extItem struct {
-	BacklogRank   *float64        `json:"-"`
-	Blocked       bool            `json:"-"`
-	BlockedReason string          `json:"-"`
-	ArchivedAt    string          `json:"archivedAt,omitempty"`
-	Archived      bool            `json:"archived,omitempty"`
-	ModifiedAt    string          `json:"modifiedAt,omitempty"`
-	CustomFields  jsObject        `json:"-"`
-	CardID        string          `json:"cardId"`
-	ListID        string          `json:"listId"`
-	Title         string          `json:"title"`
-	Description   string          `json:"description"`
-	ListTitle     string          `json:"listTitle"`
-	SwimlaneTitle string          `json:"swimlaneTitle"`
-	DueAt         string          `json:"dueAt,omitempty"`
-	DueComplete   bool            `json:"dueComplete,omitempty"`
-	Color         string          `json:"color,omitempty"`
-	LabelIDs      []string        `json:"labelIds"`
-	Labels        []string        `json:"labels"`
-	StartAt       string          `json:"startAt,omitempty"`
-	ReceivedAt    string          `json:"-"`
-	EndAt         string          `json:"endAt,omitempty"`
-	CreatedAt     string          `json:"createdAt,omitempty"`
-	Recurrence    string          `json:"recurrence,omitempty"`
-	Owner         string          `json:"owner,omitempty"`
-	Assignees     []string        `json:"assignees,omitempty"`
-	Creator       string          `json:"creator,omitempty"`
-	RequestedBy   string          `json:"requestedBy,omitempty"`
-	ParentCardID  string          `json:"parentCardId,omitempty"`
-	Dependencies  []extDependency `json:"dependencies,omitempty"`
-	SpentTime     float64         `json:"spentTime,omitempty"`
-	Comments      []extComment    `json:"comments,omitempty"`
-	Checklists    []extChecklist  `json:"checklists,omitempty"`
+	BacklogRank            *float64        `json:"-"`
+	Blocked                bool            `json:"-"`
+	BlockedReason          string          `json:"-"`
+	ArchivedAt             string          `json:"archivedAt,omitempty"`
+	Archived               bool            `json:"archived,omitempty"`
+	ModifiedAt             string          `json:"modifiedAt,omitempty"`
+	CustomFields           jsObject        `json:"-"`
+	CardID                 string          `json:"cardId"`
+	ListID                 string          `json:"listId"`
+	Title                  string          `json:"title"`
+	Description            string          `json:"description"`
+	ListTitle              string          `json:"listTitle"`
+	SwimlaneTitle          string          `json:"swimlaneTitle"`
+	DueAt                  string          `json:"dueAt,omitempty"`
+	OpenProjectDueComplete *bool           `json:"-"`
+	DueComplete            bool            `json:"dueComplete,omitempty"`
+	Color                  string          `json:"color,omitempty"`
+	LabelIDs               []string        `json:"labelIds"`
+	Labels                 []string        `json:"labels"`
+	StartAt                string          `json:"startAt,omitempty"`
+	ReceivedAt             string          `json:"-"`
+	EndAt                  string          `json:"endAt,omitempty"`
+	CreatedAt              string          `json:"createdAt,omitempty"`
+	Recurrence             string          `json:"recurrence,omitempty"`
+	Owner                  string          `json:"owner,omitempty"`
+	Assignees              []string        `json:"assignees,omitempty"`
+	Creator                string          `json:"creator,omitempty"`
+	RequestedBy            string          `json:"requestedBy,omitempty"`
+	ParentCardID           string          `json:"parentCardId,omitempty"`
+	Dependencies           []extDependency `json:"dependencies,omitempty"`
+	SpentTime              float64         `json:"spentTime,omitempty"`
+	Comments               []extComment    `json:"comments,omitempty"`
+	Checklists             []extChecklist  `json:"checklists,omitempty"`
 	// Timetracking is what WeKan's collect() gives the Jira export: the time
 	// spent in seconds (models/lib/jiraTimeTracking.js).
 	Timetracking                      jsObject   `json:"timetracking,omitempty"`
@@ -485,6 +486,11 @@ func (s *Server) collectExternal(ctx context.Context, b *Board, u *User, format 
 			it.SwimlaneTitle = "Default"
 		}
 		it.DueComplete = it.DueAt != "" && c["dueComplete"] == true
+		if format == "openproject" && want.has("dates") {
+			if completed, ok := c["dueComplete"].(bool); ok {
+				it.OpenProjectDueComplete = &completed
+			}
+		}
 		if n, ok := plain(c["spentTime"]).(float64); ok && n > 0 {
 			it.SpentTime = n
 		}
