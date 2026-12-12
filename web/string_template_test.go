@@ -99,6 +99,19 @@ func TestTemplateRegexNestedExactLiteral(t *testing.T) {
 	}
 }
 
+func TestTemplateRegexManyFixedWidthIterations(t *testing.T) {
+	value := strings.Repeat("aa", 1199) + "AA!"
+	for _, test := range []struct{ pattern, replacement, want string }{
+		{"^(?:a{2}){1200}!$", "matched", "matched"},
+		{"^(?<last>a{2}){1200}!$", "[$<last>]", "[AA]"},
+	} {
+		got, ok := templateRegexReplace(value, test.pattern, "i", test.replacement)
+		if !ok || got != test.want {
+			t.Fatalf("%s: output length %d, ok = %v", test.pattern, len(got), ok)
+		}
+	}
+}
+
 func TestTemplateRegexWideFixedWidthCapture(t *testing.T) {
 	lower, upper := strings.Repeat("a", 1200), strings.Repeat("A", 1200)
 	got, ok := templateRegexReplace(lower+upper+"!", "^(?<last>a{1200}){2}!$", "i", "[$<last>]")
