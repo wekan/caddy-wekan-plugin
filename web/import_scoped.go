@@ -402,6 +402,10 @@ func (si *scopedImporter) importCards(ctx context.Context) error {
 					}
 				}
 			}
+			switch v := c["recurrenceInterval"]; v {
+			case "daily", "weekly", "monthly":
+				doc["recurrenceInterval"] = v
+			}
 			if v, ok := c["spentTime"].(float64); ok {
 				doc["spentTime"] = v
 			}
