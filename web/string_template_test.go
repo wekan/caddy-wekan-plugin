@@ -184,6 +184,17 @@ func TestTemplateRegexWideNamedAlternatives(t *testing.T) {
 	}
 }
 
+func TestTemplateRegexWideMultilineAlternatives(t *testing.T) {
+	left := strings.Repeat("a", 1200) + "left"
+	right := strings.Repeat("b", 1300) + "right"
+	value := "header\n" + right + "\n" + left
+	pattern := `^a{1200}(left)$|^b{1300}(right)$`
+	got, ok := templateRegexReplace(value, pattern, "m", "$1:$2")
+	if !ok || got != "header\n:right\n"+left {
+		t.Fatalf("multiline alternatives: output length %d, ok = %v", len(got), ok)
+	}
+}
+
 func TestTemplateRegexWideRepeatAlternatives(t *testing.T) {
 	for _, test := range []struct{ value, want string }{
 		{strings.Repeat("a", 1200) + "left", "left:"},
