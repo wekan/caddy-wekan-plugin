@@ -296,6 +296,12 @@ func (si *scopedImporter) importLists(ctx context.Context) error {
 				doc["wipLimit"] = bson.M{"value": value, "enabled": limit["enabled"] == true, "soft": limit["soft"] == true}
 			}
 		}
+		if scrum, ok := l["scrum"].(map[string]any); si.want.has("scrum") && ok {
+			switch category := rowStr(scrum, "category"); category {
+			case "todo", "doing", "done":
+				doc["scrum"] = bson.M{"category": category}
+			}
+		}
 		if _, err := si.s.db.Collection("lists").InsertOne(ctx, doc); err != nil {
 			return err
 		}
