@@ -636,6 +636,12 @@ func parseJira(data any) (jsObject, error) {
 		if jsGet(issue, "wekanSplitDone") == true {
 			task.set("splitDone", true)
 		}
+		if jsGet(issue, "wekanBlocked") == true {
+			task.set("blocked", true)
+			if reason, ok := jsGet(issue, "wekanBlockedReason").(string); ok {
+				task.set("blocked_reason", reason)
+			}
+		}
 		tasks = append(tasks, task)
 	}
 	sort.SliceStable(ranked, func(i, j int) bool { return ranked[i].rank < ranked[j].rank })

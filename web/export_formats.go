@@ -573,7 +573,7 @@ func (s *Server) collectExternal(ctx context.Context, b *Board, u *User, format 
 		if want.has("dates") {
 			it.Recurrence = strOf(c["recurrenceInterval"])
 		}
-		if format == "taiga" || format == "openproject" {
+		if format == "taiga" || format == "openproject" || format == "jira" {
 			flow := asM(c["flow"])
 			it.Blocked = flow["blocked"] == true
 			if it.Blocked {

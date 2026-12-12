@@ -455,6 +455,10 @@ func formatJira(d extBoard) any {
 		if i.SplitDone {
 			issue.set("wekanSplitDone", true)
 		}
+		if i.Blocked {
+			issue.set("wekanBlocked", true)
+			issue.set("wekanBlockedReason", jsOptional(i.BlockedReason))
+		}
 		issue.set("fields", f)
 		issues = append(issues, issue)
 	}

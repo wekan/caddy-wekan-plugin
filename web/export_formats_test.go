@@ -1769,7 +1769,7 @@ func TestJiraExportWatchersFollowPeopleSelection(t *testing.T) {
 
 func TestJiraVotesAndAffectedVersionsRoundTrip(t *testing.T) {
 	d := extBoard{Items: []extItem{
-		{CardID: "a", CardKind: "story", SplitDone: true, Labels: []string{"affects:1.0", "Bug"}, CustomFields: jsObject{{"Jira votes", int32(3)}}},
+		{CardID: "a", CardKind: "story", SplitDone: true, Blocked: true, BlockedReason: "Waiting for review", Labels: []string{"affects:1.0", "Bug"}, CustomFields: jsObject{{"Jira votes", int32(3)}}},
 		{CardID: "b", CustomFields: jsObject{{"Jira votes", "not a count"}}},
 	}}
 	raw := jsJSON(formatJira(d), "")
@@ -1788,6 +1788,9 @@ func TestJiraVotesAndAffectedVersionsRoundTrip(t *testing.T) {
 	tasks := importTasks(parsed)
 	if jsGet(tasks[0], "card_kind") != "story" || jsGet(tasks[0], "splitDone") != true {
 		t.Fatalf("reimported card kind or split completion: %v", tasks[0])
+	}
+	if jsGet(tasks[0], "blocked") != true || jsGet(tasks[0], "blocked_reason") != "Waiting for review" || jsGet(tasks[1], "blocked") != nil {
+		t.Fatalf("reimported blocked state: %v", tasks)
 	}
 	if jsGet(jsGet(tasks[0], "custom_fields"), "Jira votes") != 3.0 ||
 		!reflect.DeepEqual(jsGet(tasks[0], "tags"), []any{"Bug", "affects:1.0"}) ||
