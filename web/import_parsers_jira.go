@@ -68,7 +68,7 @@ func jiraWatcherKeys(issue, fields any) []any {
 	}
 	var keys []any
 	for _, watcher := range watchers {
-		if key, ok := importKey(jsOr(jsGet(watcher, "accountId"), jsGet(watcher, "name"), jsGet(watcher, "emailAddress"))); ok {
+		if key, ok := importKey(jsOr(jsGet(watcher, "accountId"), jsGet(watcher, "name"), jsGet(watcher, "key"), jsGet(watcher, "emailAddress"), jsGet(watcher, "displayName"))); ok {
 			keys = append(keys, key)
 		}
 	}
@@ -660,23 +660,6 @@ func parseJira(data any) (jsObject, error) {
 			if reason, ok := jsGet(issue, "wekanBlockedReason").(string); ok {
 				task.set("blocked_reason", reason)
 			}
-		}
-		watcherList := jsGet(issue, "watchers")
-		watchers, ok := watcherList.([]any)
-		if !ok {
-			watchers, ok = jsGet(watcherList, "watchers").([]any)
-		}
-		if !ok {
-			watchers, _ = jsGet(jsGet(fields, "watches"), "watchers").([]any)
-		}
-		var names []any
-		for _, watcher := range watchers {
-			if name, _ := jsOrDefined(watcher, "accountId", "name", "key", "emailAddress", "displayName"); strOf(name) != "" && !containsAny(names, name) {
-				names = append(names, name)
-			}
-		}
-		if len(names) > 0 {
-			task.set("watchers", names)
 		}
 		tasks = append(tasks, task)
 	}

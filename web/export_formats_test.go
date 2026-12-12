@@ -1772,6 +1772,22 @@ func TestJiraExportWatchersFollowPeopleSelection(t *testing.T) {
 	}
 }
 
+func TestJiraWatcherSources(t *testing.T) {
+	for _, raw := range []string{
+		`{"watchers":[{"key":"reviewer"},{"key":"reviewer"}]}`,
+		`{"watchers":{"watchers":[{"displayName":"reviewer"}]}}`,
+		`{"fields":{"watches":{"watchers":[{"name":"reviewer"}]}}}`,
+	} {
+		issue, err := decodeJS([]byte(raw))
+		if err != nil {
+			t.Fatal(err)
+		}
+		if got := jiraWatcherKeys(issue, jsGet(issue, "fields")); !reflect.DeepEqual(got, []any{"reviewer"}) {
+			t.Errorf("%s: watchers = %v", raw, got)
+		}
+	}
+}
+
 func TestJiraVotesAndAffectedVersionsRoundTrip(t *testing.T) {
 	incomplete := false
 	d := extBoard{Items: []extItem{

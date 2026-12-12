@@ -473,13 +473,6 @@ func formatJira(d extBoard) any {
 		if i.PortableDueComplete != nil {
 			issue.set("wekanDueComplete", *i.PortableDueComplete)
 		}
-		if len(i.Watchers) > 0 {
-			watchers := make([]jsObject, 0, len(i.Watchers))
-			for _, name := range i.Watchers {
-				watchers = append(watchers, jsObject{{"name", name}})
-			}
-			issue.set("watchers", jsObject{{"watchers", watchers}})
-		}
 		issue.set("fields", f)
 		issues = append(issues, issue)
 	}
