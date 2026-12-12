@@ -104,9 +104,14 @@ func TestTemplateRegexNestedExactLiteral(t *testing.T) {
 
 func TestTemplateRegexCapsWideNullableRangeToSubject(t *testing.T) {
 	value := strings.Repeat("a", 600) + "!"
-	got, ok := templateRegexReplace(value, "^(?:(?<inner>a{600})?){1,10000}!$", "", "[$<inner>]")
-	if !ok || got != "["+value[:600]+"]" {
-		t.Fatalf("wide nullable range: output length %d, ok = %v", len(got), ok)
+	for _, pattern := range []string{
+		"^(?:(?<inner>a{600})?){1,10000}!$",
+		"^(?:(?<inner>a{600})??){1,10000}?!$",
+	} {
+		got, ok := templateRegexReplace(value, pattern, "", "[$<inner>]")
+		if !ok || got != "["+value[:600]+"]" {
+			t.Fatalf("%s: output length %d, ok = %v", pattern, len(got), ok)
+		}
 	}
 }
 

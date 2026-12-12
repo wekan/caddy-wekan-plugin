@@ -221,7 +221,7 @@ func expandTemplateBoundedGroup(pattern string, subjectLength int) (string, []st
 		return "", nil, false
 	}
 	body := parsed.Sub[0]
-	if body.Op == syntax.OpQuest && body.Flags&syntax.NonGreedy == 0 {
+	if body.Op == syntax.OpQuest && (body.Flags&syntax.NonGreedy == 0 || (!open && match[1] == "?:")) {
 		if width := templateRegexMinimumWidth(body.Sub[0]); width > 0 {
 			bound := max(minimum, subjectLength/width+1)
 			if open {
