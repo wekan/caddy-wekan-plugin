@@ -1248,7 +1248,7 @@ func TestOpenProjectExportPlanningAndFields(t *testing.T) {
 			{CardID: "a", ModifiedAt: "2026-12-01T10:00:00.000Z", EndAt: "2026-12-02T10:00:00.000Z", ReceivedAt: "2026-12-01T10:00:00.000Z", DueComplete: true, Color: "#245789", SwimlaneTitle: "Delivery", SprintID: "sprint", ReleaseID: "release", BacklogRank: &rank,
 				OpenProjectReleaseIDs: []string{"release", "missing", "next"},
 				CustomFields:          jsObject{{"Ready", false}, {"Points", 0}},
-				Checklists:            []extChecklist{{Title: "Review", Items: []extChecklistItem{{Title: "Done", Done: true}}}},
+				Checklists:            []extChecklist{{Title: "Review", Items: []extChecklistItem{{Title: "Done", Done: true, Due: "2026-12-10T12:00:00.000Z"}}}},
 
 				Dependencies: []extDependency{{CardID: "b", Type: "is-blocked-by"}}},
 			{CardID: "b", SprintID: "cancelled"},
@@ -1264,7 +1264,7 @@ func TestOpenProjectExportPlanningAndFields(t *testing.T) {
 		`"name":"2.0","status":"locked","sharing":"tree"`,
 		`"wekanSwimlanes":["Delivery","Empty lane"]`,
 		`"wekanLists":["Empty list","Review"]`,
-		`"wekanChecklists":[{"title":"Review","items":[{"title":"Done","done":true}]}]`,
+		`"wekanChecklists":[{"title":"Review","items":[{"due":"2026-12-10T12:00:00.000Z","title":"Done","done":true}]}]`,
 		`"wekanListLimits":[{"title":"Empty list","value":7,"enabled":false,"soft":true}]`,
 		`"wekanListColors":[{"title":"Empty list","color":"#994466"}]`,
 		`"wekanSwimlaneColors":[{"title":"Empty lane","color":"#245789"}]`,

@@ -565,8 +565,12 @@ func (g *generalImport) cards(b *Board, tasks []any, columns []string, doc any) 
 			_, _ = s.db.Collection("checklists").InsertOne(ctx, bson.M{"_id": clID, "boardId": b.ID, "cardId": cardID, "title": cl.Title, // inserted, not a filter
 				"sort": float64(cl.Sort), "createdAt": g.now})
 			for _, it := range cl.Items {
-				_, _ = s.db.Collection("checklistItems").InsertOne(ctx, bson.M{"_id": randomID(), "boardId": b.ID, "cardId": cardID, // inserted, not a filter
-					"checklistId": clID, "title": it.Title, "sort": float64(it.Sort), "isFinished": it.IsFinished})
+				row := bson.M{"_id": randomID(), "boardId": b.ID, "cardId": cardID, // inserted, not a filter
+					"checklistId": clID, "title": it.Title, "sort": float64(it.Sort), "isFinished": it.IsFinished}
+				if !it.DueAt.IsZero() {
+					row["dueAt"] = it.DueAt
+				}
+				_, _ = s.db.Collection("checklistItems").InsertOne(ctx, row)
 			}
 		}
 		for _, c := range plan.Comments {
