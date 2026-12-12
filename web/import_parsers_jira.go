@@ -460,6 +460,16 @@ func parseJira(data any) (jsObject, error) {
 			value, defined := jsLookup(fields, date[0])
 			task.setDefined(date[1], jiraImportDate(value), defined)
 		}
+		portableDates := jsGet(issue, "wekanCardDates")
+		for _, date := range [][2]string{{"startAt", "date_started"}, {"receivedAt", "date_received"}, {"endAt", "date_end"}, {"reminderAt", "date_reminder"}} {
+			if value, ok := importedDate(jiraImportDate(jsGet(portableDates, date[0]))); ok {
+				task.set(date[1], jsDate(value))
+			}
+		}
+		switch recurrence := jsGet(portableDates, "recurrence"); recurrence {
+		case "daily", "weekly", "monthly":
+			task.set("recurrence_interval", recurrence)
+		}
 		if complete, ok := jsGet(issue, "wekanDueComplete").(bool); ok {
 			task.set("due_complete", complete)
 		} else if category == "done" {

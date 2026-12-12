@@ -496,10 +496,8 @@ func (s *Server) collectExternal(ctx context.Context, b *Board, u *User, format 
 				it.CardKind = kind
 			}
 		}
-		if format == "openproject" && want.has("dates") {
-			it.ReminderAt = isoDate(c["reminderAt"])
-		}
 		if (format == "openproject" || format == "jira") && want.has("dates") {
+			it.ReminderAt = isoDate(c["reminderAt"])
 			if completed, ok := c["dueComplete"].(bool); ok {
 				it.PortableDueComplete = &completed
 			}

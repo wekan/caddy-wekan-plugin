@@ -461,6 +461,15 @@ func formatJira(d extBoard) any {
 			issue.set("wekanBlocked", true)
 			issue.set("wekanBlockedReason", jsOptional(i.BlockedReason))
 		}
+		if i.StartAt != "" || i.ReceivedAt != "" || i.EndAt != "" || i.ReminderAt != "" || i.Recurrence != "" {
+			dates := jsObject{}
+			dates.set("startAt", jsOptional(i.StartAt))
+			dates.set("receivedAt", jsOptional(i.ReceivedAt))
+			dates.set("endAt", jsOptional(i.EndAt))
+			dates.set("reminderAt", jsOptional(i.ReminderAt))
+			dates.set("recurrence", jsOptional(i.Recurrence))
+			issue.set("wekanCardDates", dates)
+		}
 		if i.PortableDueComplete != nil {
 			issue.set("wekanDueComplete", *i.PortableDueComplete)
 		}
