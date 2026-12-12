@@ -357,6 +357,11 @@ func parseOpenProject(data any) (jsObject, error) {
 		}
 	}
 	doc := importDoc(name, columns, tasks, []any{}, []any{})
+	if description, ok := jsGet(jsGet(data, "description"), "raw").(string); ok {
+		board := jsGet(doc, "board").(jsObject)
+		board.set("description", description)
+		doc.set("board", board)
+	}
 	var laneNames []string
 	if names, ok := jsGet(data, "wekanSwimlanes").([]any); ok {
 		for _, name := range names {

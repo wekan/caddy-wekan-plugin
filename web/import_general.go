@@ -208,7 +208,11 @@ func (s *Server) importGeneral(ctx context.Context, u *User, doc any, source str
 	if b.Labels == nil {
 		b.Labels = []Label{}
 	}
-	if _, err := s.db.Collection("boards").UpdateOne(ctx, bson.M{"_id": b.ID}, bson.M{"$set": bson.M{"labels": b.Labels}}); err != nil {
+	boardFields := bson.M{"labels": b.Labels}
+	if description, ok := jsGet(jsGet(doc, "board"), "description").(string); source == "openproject" && ok {
+		boardFields["description"] = description
+	}
+	if _, err := s.db.Collection("boards").UpdateOne(ctx, bson.M{"_id": b.ID}, bson.M{"$set": boardFields}); err != nil {
 		return nil, err
 	}
 	_, _ = s.db.Collection("activities").InsertOne(ctx, bson.M{"_id": randomID(), "activityType": "importBoard", "boardId": b.ID, // inserted, not a filter
