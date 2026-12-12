@@ -1820,6 +1820,28 @@ func TestJiraInvalidPortableChecklistFallsBackToSubtasks(t *testing.T) {
 	}
 }
 
+func TestJiraPortableListName(t *testing.T) {
+	for _, tc := range []struct{ format, want string }{
+		{"markdown", "Original list"}, {"", "Status name"},
+	} {
+		source, err := decodeJS([]byte(`{"wekanTextFormat":"` + tc.format + `","issues":[{"key":"DEMO-1",
+			"wekanListName":"Original list","fields":{"summary":"Plan","status":{"name":"Status name",
+			"statusCategory":{"key":"done"}}}}]}`))
+		if err != nil {
+			t.Fatal(err)
+		}
+		doc, err := parseJira(source)
+		if err != nil {
+			t.Fatal(err)
+		}
+		columns := jsGet(doc, "columns").([]any)
+		if len(columns) != 1 || jsGet(columns[0], "title") != tc.want ||
+			jsGet(columns[0], "jira_category") != "done" || jsGet(importTasks(doc)[0], "column_name") != tc.want {
+			t.Fatalf("format %q: imported columns or placement = %v", tc.format, doc)
+		}
+	}
+}
+
 func TestJiraWatcherSources(t *testing.T) {
 	for _, raw := range []string{
 		`{"watchers":[{"key":"reviewer"},{"key":"reviewer"}]}`,

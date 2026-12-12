@@ -336,6 +336,9 @@ func parseJira(data any) (jsObject, error) {
 			title = strings.TrimSpace("[" + key + "] " + title)
 		}
 		column := jsOr(strOf(jsGet(jsGet(fields, "status"), "name")), "Imported").(string)
+		if name, ok := jsGet(issue, "wekanListName").(string); markdown && ok && strings.TrimSpace(name) != "" {
+			column = name
+		}
 		if !seen[column] {
 			seen[column] = true
 			columns = append(columns, jsObject{{"title", column}})
