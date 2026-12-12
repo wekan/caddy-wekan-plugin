@@ -240,9 +240,14 @@ func parseOpenProject(data any) (jsObject, error) {
 			}
 			tags = append(tags, label)
 		}
-		if labels, ok := jsGet(links, "labels").([]any); ok {
-			for _, row := range labels {
-				addLabel(row, "OpenProject label: ")
+		for _, field := range []struct{ key, prefix string }{
+			{"observedInVersions", "observed-in:"},
+			{"labels", "OpenProject label: "},
+		} {
+			if rows, ok := jsGet(links, field.key).([]any); ok {
+				for _, row := range rows {
+					addLabel(row, field.prefix)
+				}
 			}
 		}
 		if categories, exists := jsLookup(links, "categories"); exists {
