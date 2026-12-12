@@ -570,7 +570,7 @@ func (si *scopedImporter) importChecklists(ctx context.Context) error {
 		doc := bson.M{"_id": randomID(), "cardId": cardID, "checklistId": clID,
 			"title": rowStr(it, "title"), "isFinished": fin, "sort": s, "createdAt": now} // inserted, not a filter
 		if si.want.has("dates") {
-			if due, ok := importDate(it["dueAt"]); ok {
+			if due, ok := importedDate(it["dueAt"]); ok {
 				doc["dueAt"] = due
 			}
 		}

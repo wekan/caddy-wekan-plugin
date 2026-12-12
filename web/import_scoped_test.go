@@ -62,7 +62,7 @@ func TestImportScoped(t *testing.T) {
 		"checklists":   []any{map[string]any{"_id": "cl1", "cardId": "cardX", "title": "Steps", "hideCheckedChecklistItems": true, "hideAllChecklistItems": false, "showChecklistAtMinicard": true, "dueAt": "2026-10-10", "finishedAt": "2026-10-09"}},
 		"checklistItems": []any{
 			map[string]any{"_id": "ci1", "checklistId": "cl1", "cardId": "cardX", "title": "One", "assigneeId": ann.ID, "isFinished": true, "dueAt": "2026-10-10T09:00:00+01:00"},
-			map[string]any{"_id": "ci2", "checklistId": "cl1", "cardId": "cardX", "title": "Outside assignee", "assigneeId": bob.ID},
+			map[string]any{"_id": "ci2", "checklistId": "cl1", "cardId": "cardX", "title": "Outside assignee", "assigneeId": bob.ID, "dueAt": "2026-10-11"},
 		},
 	}
 	call := func(target map[string]any, fields any) map[string]any {
@@ -162,6 +162,12 @@ func TestImportScoped(t *testing.T) {
 	})
 	if err != nil || dueItems != 2 {
 		t.Fatalf("want two checklist imports with Dates: %d, %v", dueItems, err)
+	}
+	dateOnlyItems, err := w.db.Collection("checklistItems").CountDocuments(ctx, bson.M{
+		"title": "Outside assignee", "dueAt": time.Date(2026, 10, 11, 0, 0, 0, 0, time.UTC),
+	})
+	if err != nil || dateOnlyItems != 2 {
+		t.Fatalf("want two checklist items with date-only due dates: %d, %v", dateOnlyItems, err)
 	}
 	outsideItems, err := w.db.Collection("checklistItems").CountDocuments(ctx, bson.M{
 		"title": "Outside assignee", "assigneeId": bson.M{"$exists": false},
