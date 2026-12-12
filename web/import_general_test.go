@@ -583,10 +583,10 @@ func TestImportOpenProjectPlanning(t *testing.T) {
 	c := w.client(t)
 	body(t, w.signIn(t, c, "ann", "pw"))
 	const payload = `{"_links":{"self":{"title":"OpenProject planning"}},"_embedded":{
-	  "versions":[{"id":3,"name":"Release","status":"closed","endDate":"2026-11-20"}],
+	  "versions":[{"id":3,"name":"Release","status":"closed","endDate":"2026-11-20"},{"id":4,"name":"Next","status":"open"}],
 	  "sprints":{"elements":[{"id":2,"name":"Current","description":{"raw":"Goal"},"_links":{"status":{"href":"urn:openproject-org:api:v3:sprints:status:active"}}}]},
-	  "elements":[{"id":1,"subject":"Later","position":5},{"id":2,"subject":"Earlier","position":2,"spentTime":"PT1H30M","storyPoints":0,
-	    "_links":{"version":{"href":"/api/v3/versions/3"},"sprint":{"href":"/api/v3/sprints/2"}}}]}}`
+	  "elements":[{"id":1,"subject":"Later","position":5,"_links":{"version":{"href":"/api/v3/versions/3"},"targetVersions":[]}},{"id":2,"subject":"Earlier","position":2,"spentTime":"PT1H30M","storyPoints":0,
+	    "_links":{"version":{"href":"/api/v3/versions/4"},"targetVersions":[{"href":"/api/v3/versions/3"},{"href":"/api/v3/versions/4"},{"href":"/api/v3/versions/3"}],"sprint":{"href":"/api/v3/sprints/2"}}}]}}`
 	res, err := c.PostForm(w.srv.URL+"/import/openproject", url.Values{"text": {payload}})
 	if err != nil {
 		t.Fatal(err)
@@ -614,6 +614,19 @@ func TestImportOpenProjectPlanning(t *testing.T) {
 	rank, _ := toFloat(planning["backlogRank"])
 	if planning["sprintId"] != sprint["_id"] || planning["releaseId"] != release["_id"] || rank != 1 || card["spentTime"] != 1.5 {
 		t.Fatalf("card planning/time: %v / %v", planning, card["spentTime"])
+	}
+	var next, later bson.M
+	if err := w.db.Collection("scrumReleases").FindOne(ctx, bson.M{"name": "Next"}).Decode(&next); err != nil {
+		t.Fatal(err)
+	}
+	if ids := cardReleaseIds(planning); len(ids) != 2 || ids[0] != release["_id"] || ids[1] != next["_id"] {
+		t.Fatalf("ordered target versions: %v", ids)
+	}
+	if err := w.db.Collection("cards").FindOne(ctx, bson.M{"title": "Later"}).Decode(&later); err != nil {
+		t.Fatal(err)
+	}
+	if ids := cardReleaseIds(later["scrum"]); len(ids) != 0 {
+		t.Fatalf("explicit empty target versions: %v", ids)
 	}
 	if sprint["state"] != "planned" || sprint["goal"] != "Goal" || release["state"] != "released" ||
 		release["releasedAt"] != nil || release["plannedEnd"] == nil || asM(board["scrum"])["enabled"] != true {

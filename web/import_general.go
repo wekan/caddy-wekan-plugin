@@ -461,6 +461,20 @@ func (g *generalImport) cards(b *Board, tasks []any, columns []string, doc any) 
 			if id := g.releases[strOf(jsGet(task, releaseKey))]; id != "" {
 				scrum["releaseId"] = id
 			}
+			if sourceIDs, ok := jsGet(task, "openproject_versions").([]string); ok {
+				var ids []string
+				for _, sourceID := range sourceIDs {
+					if id := g.releases[sourceID]; id != "" {
+						ids = append(ids, id)
+					}
+				}
+				if len(ids) > 0 {
+					scrum["releaseId"] = ids[0]
+				}
+				if len(ids) > 1 {
+					scrum["releaseIds"] = ids
+				}
+			}
 			if rank, ok := jsGet(task, "openproject_rank").(int); ok {
 				scrum["backlogRank"] = rank
 			}
