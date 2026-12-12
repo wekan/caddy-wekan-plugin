@@ -235,7 +235,9 @@ func parseOpenProject(data any) (jsObject, error) {
 			}
 		}
 		t.set("description", desc)
-		if s, ok := halTitle(jsGet(links, "status")); ok {
+		if name := strOf(jsGet(wp, "wekanListName")); strings.TrimSpace(name) != "" {
+			t.set("column_name", name)
+		} else if s, ok := halTitle(jsGet(links, "status")); ok {
 			t.set("column_name", s)
 		} else {
 			t.set("column_name", jsOr(jsGet(wp, "status"), "Imported"))
@@ -309,7 +311,23 @@ func parseOpenProject(data any) (jsObject, error) {
 	if !jsTruthy(name) {
 		name = "Imported OpenProject"
 	}
-	doc := importDoc(name, uniqColumns(tasks), tasks, []any{}, []any{})
+	columns := []any{}
+	var columnNames []string
+	if names, ok := jsGet(data, "wekanLists").([]any); ok {
+		for _, raw := range names {
+			title := strOf(raw)
+			if strings.TrimSpace(title) != "" && !slices.Contains(columnNames, title) {
+				columnNames = append(columnNames, title)
+				columns = append(columns, jsObject{{"title", title}})
+			}
+		}
+	}
+	for _, column := range uniqColumns(tasks) {
+		if !slices.Contains(columnNames, strOf(jsGet(column, "title"))) {
+			columns = append(columns, column)
+		}
+	}
+	doc := importDoc(name, columns, tasks, []any{}, []any{})
 	var laneNames []string
 	if names, ok := jsGet(data, "wekanSwimlanes").([]any); ok {
 		for _, name := range names {

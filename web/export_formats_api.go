@@ -481,6 +481,15 @@ func formatOpenProject(d extBoard) any {
 	}
 	embedded.set("elements", elements)
 	out := jsObject{{"_embedded", embedded}}
+	lists := []string{}
+	for _, list := range d.Lists {
+		if !list.Archived && list.Title != "" {
+			lists = append(lists, list.Title)
+		}
+	}
+	if len(lists) > 0 {
+		out.set("wekanLists", lists)
+	}
 	lanes := []string{}
 	laneColors := []jsObject{}
 	for _, lane := range d.Swimlanes {

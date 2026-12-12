@@ -1236,6 +1236,7 @@ func TestKanboardExportNativeTaskFields(t *testing.T) {
 func TestOpenProjectExportPlanningAndFields(t *testing.T) {
 	rank := 3.0
 	d := extBoard{
+		Lists:     []extNamed{{Title: "Empty list"}, {Title: "Review"}, {Title: "Archived", Archived: true}},
 		Swimlanes: []extNamed{{Title: "Delivery"}, {Title: "Empty lane", Color: "#245789"}, {Title: "Archived", Archived: true}},
 		Sprints: []map[string]any{
 			{"_id": "cancelled", "state": "cancelled"},
@@ -1260,6 +1261,7 @@ func TestOpenProjectExportPlanningAndFields(t *testing.T) {
 		`"updatedAt":"2026-12-01T10:00:00.000Z","wekanEndAt":"2026-12-02T10:00:00.000Z","wekanCardColor":"#245789","wekanSwimlane":"Delivery","wekanDueComplete":true`,
 		`"name":"2.0","status":"locked","sharing":"tree"`,
 		`"wekanSwimlanes":["Delivery","Empty lane"]`,
+		`"wekanLists":["Empty list","Review"]`,
 		`"wekanSwimlaneColors":[{"title":"Empty lane","color":"#245789"}]`,
 		`"version":{"href":"/api/v3/versions/1","title":"1.0"}`,
 		`"targetVersions":[{"href":"/api/v3/versions/1","title":"1.0"},{"href":"/api/v3/versions/2","title":"2.0"}]`,
