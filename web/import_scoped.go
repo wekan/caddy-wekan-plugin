@@ -411,7 +411,7 @@ func (si *scopedImporter) importCards(ctx context.Context) error {
 			}
 		}
 		if si.want.has("dates") {
-			for _, k := range []string{"receivedAt", "startAt", "dueAt", "endAt"} {
+			for _, k := range []string{"receivedAt", "startAt", "dueAt", "endAt", "reminderAt"} {
 				if cdTruthy(c[k]) {
 					if t, ok := importDate(c[k]); ok {
 						doc[k] = t
