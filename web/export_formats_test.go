@@ -1372,6 +1372,22 @@ func TestOpenProjectExportLocalParentMarker(t *testing.T) {
 	}
 }
 
+func TestOpenProjectExportCategoryLinks(t *testing.T) {
+	d := extBoard{Items: []extItem{{CardID: "card", Labels: []string{
+		"OpenProject category: Platform", "OpenProject category: Platform",
+	}}}}
+	raw := jsJSON(formatOpenProject(d), "")
+	if !bytes.Contains(raw, []byte(`"categories":[{"title":"Platform"}],"category":{"title":"Platform"}`)) {
+		t.Fatalf("want one category and its legacy link: %s", raw)
+	}
+	d.Items[0].Labels = append(d.Items[0].Labels, "OpenProject category: Delivery")
+	raw = jsJSON(formatOpenProject(d), "")
+	if !bytes.Contains(raw, []byte(`"categories":[{"title":"Platform"},{"title":"Delivery"}]`)) ||
+		bytes.Contains(raw, []byte(`"category":`)) {
+		t.Fatalf("want both categories in order: %s", raw)
+	}
+}
+
 func TestOpenProjectExportSingleLabelLinks(t *testing.T) {
 	for _, tc := range []struct {
 		labels []string
