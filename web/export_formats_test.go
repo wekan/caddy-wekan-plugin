@@ -1233,6 +1233,36 @@ func TestKanboardExportNativeTaskFields(t *testing.T) {
 	}
 }
 
+func TestOpenProjectExportDescriptionSelection(t *testing.T) {
+	w := newTestWeKan(t)
+	w.seedUser(t, "ann", "pw")
+	token := login(t, w, "ann")
+	board := newRESTBoard(t, w, token, "Project")
+	ctx := context.Background()
+	const description = "Plan with @ann"
+	if _, err := w.db.Collection("boards").UpdateOne(ctx, bson.M{"_id": board.ID}, bson.M{"$set": bson.M{"description": description}}); err != nil {
+		t.Fatal(err)
+	}
+	fetch := func(selection string) map[string]string {
+		t.Helper()
+		var result struct{ Description map[string]string }
+		call(t, "GET", w.srv.URL+"/api/boards/"+board.ID+"/export/openproject"+selection, token, "", &result)
+		return result.Description
+	}
+	if got := fetch("?fields=description")["raw"]; got != description {
+		t.Fatalf("selected description = %q", got)
+	}
+	if got := fetch("?fields=board-header"); got != nil {
+		t.Fatalf("unselected description present: %v", got)
+	}
+	if _, err := w.db.Collection("settings").UpdateOne(ctx, bson.M{}, bson.M{"$set": bson.M{"anonymizeExportUsers": true}}, options.UpdateOne().SetUpsert(true)); err != nil {
+		t.Fatal(err)
+	}
+	if got := fetch("")["raw"]; !strings.HasPrefix(got, "Plan with @user") {
+		t.Fatalf("description mention was not anonymized: %q", got)
+	}
+}
+
 func TestOpenProjectExportBoardTitle(t *testing.T) {
 	var d extBoard
 	d.Board.Title = "Project & planning"
