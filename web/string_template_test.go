@@ -158,6 +158,14 @@ func TestTemplateRegexWideUnicodeAtom(t *testing.T) {
 	}
 }
 
+func TestTemplateRegexWideRepeatWithLiteralSuffix(t *testing.T) {
+	value := strings.Repeat(".", 1200) + "END"
+	got, ok := templateRegexReplace(value, `^(?<run>\.{1001,1200}?)END$`, "", "[$<run>]")
+	if !ok || got != "["+value[:1200]+"]" {
+		t.Fatalf("escaped repeat before literal suffix: output length %d, ok = %v", len(got), ok)
+	}
+}
+
 func TestTemplateRegexWideControlEscapes(t *testing.T) {
 	value := strings.Repeat("\t", 1198) + "\n\t!"
 	got, ok := templateRegexReplace(value, `^(?<last>[\n\t]{2}){600}!$`, "", "[$<last>]")

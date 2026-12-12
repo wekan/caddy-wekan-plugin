@@ -120,7 +120,7 @@ const templateRepeatAtom = `[\p{L}\p{N}]|\.|\\[.*+?()\[\]{}^$|\\dDsSwWatnfrv]|` 
 // Capture only the final iteration while keeping its name.
 var nestedExactLiteral = regexp.MustCompile(`^\((\?:|\?<[A-Za-z_][A-Za-z0-9_]*>)?(` + templateRepeatAtom + `)\{([0-9]{1,5})\}\)\{([0-9]{1,5})(,([0-9]{0,5}))?\}(\?)?$`)
 
-var wideLiteralRepeat = regexp.MustCompile(`^(\((?:\?:|\?<[A-Za-z_][A-Za-z0-9_]*>)?)?(` + templateRepeatAtom + `)(\{[0-9]{1,5}(?:,[0-9]{0,5})?\}\??)(\))?$`)
+var wideLiteralRepeat = regexp.MustCompile(`^(\((?:\?:|\?<[A-Za-z_][A-Za-z0-9_]*>)?)?(` + templateRepeatAtom + `)(\{[0-9]{1,5}(?:,[0-9]{0,5})?\}\??)(\))?([A-Za-z0-9_]*)$`)
 
 func flattenTemplateExactLiteral(pattern string, subjectLength int) (string, []string, bool) {
 	start, end := "", ""
@@ -148,7 +148,7 @@ func flattenTemplateExactLiteral(pattern string, subjectLength int) (string, []s
 	}
 	if match := wideLiteralRepeat.FindStringSubmatch(pattern); match != nil && (match[1] == "") == (match[4] == "") {
 		if body, ok := flattenTemplateExactLiteralBody("(?:" + match[2] + "{1})" + match[3]); ok {
-			return start + match[1] + body + match[4] + end, nil, true
+			return start + match[1] + body + match[4] + match[5] + end, nil, true
 		}
 	}
 	body, ok := flattenTemplateExactLiteralBody(pattern)
