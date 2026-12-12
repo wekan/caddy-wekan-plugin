@@ -219,6 +219,8 @@ func TestExcelExportThumbnailAttachments(t *testing.T) {
 	}{
 		{"alpha.pam", "application/octet-stream", board.ID, []byte(pamSample)},
 		{"sample.WBMP", "application/octet-stream", board.ID, []byte{0, 0, 2, 1, 128}},
+		{"sample.PFM", "application/octet-stream", board.ID, []byte(pfmSample)},
+		{"broken.pfm", "image/x-portable-floatmap", board.ID, []byte(pfmSample[:len(pfmSample)-1])},
 		{"sample.ff", "image/farbfeld", board.ID, []byte(farbfeldSample)},
 		{"sample.xbm", "application/octet-stream", board.ID, []byte(xbmSample)},
 		{"sample.im24", "application/octet-stream", board.ID, sunRasterFixture(1, 1, 24, 1, nil, []byte{0, 0, 255, 0})},
@@ -280,7 +282,7 @@ func TestExcelExportThumbnailAttachments(t *testing.T) {
 			t.Fatal(err)
 		}
 		formats := map[string]int{}
-		cursorPreviews := 0
+		cursorPreviews, pfmPreviews := 0, 0
 		for _, file := range workbook.File {
 			if !strings.HasPrefix(file.Name, "xl/media/") {
 				continue
@@ -290,7 +292,9 @@ func TestExcelExportThumbnailAttachments(t *testing.T) {
 				t.Fatalf("preview %s: %v", file.Name, err)
 			}
 			size := preview.Bounds().Size()
-			if (size.X != 1 && size.X != 2) || size.Y != 1 {
+			if format == "jpeg" && size == image.Pt(1, 2) {
+				pfmPreviews++
+			} else if (size.X != 1 && size.X != 2) || size.Y != 1 {
 				t.Fatalf("preview %s: unexpected size %v", file.Name, size)
 			}
 			if format == "png" && size.X == 2 &&
@@ -303,8 +307,11 @@ func TestExcelExportThumbnailAttachments(t *testing.T) {
 		if cursorPreviews != 1 {
 			t.Fatalf("%s: want one exact cursor preview, got %d", path, cursorPreviews)
 		}
-		if len(formats) != 2 || formats["png"] != 8 || formats["jpeg"] != 9 {
-			t.Fatalf("%s: want 8 PNG and 9 JPEG previews, got %v", path, formats)
+		if pfmPreviews != 1 {
+			t.Fatalf("%s: want one PFM preview, got %d", path, pfmPreviews)
+		}
+		if len(formats) != 2 || formats["png"] != 8 || formats["jpeg"] != 10 {
+			t.Fatalf("%s: want 8 PNG and 10 JPEG previews, got %v", path, formats)
 		}
 	}
 }
