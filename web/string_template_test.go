@@ -1,9 +1,12 @@
 package web
 
 import (
+	"context"
 	"strings"
 	"testing"
 	"time"
+
+	"go.mongodb.org/mongo-driver/v2/bson"
 )
 
 // WeKan's tests/customFieldStringTemplate.test.cjs, case for case, and its
@@ -473,6 +476,39 @@ func TestTemplateRegexMaximumOptionalRepeatBeforeSuffix(t *testing.T) {
 		got, ok := templateRegexReplace(test.value, "^((?:a{1000}b{1000})?){1,1000}!$", "", "[$1]")
 		if !ok || got != test.want {
 			t.Errorf("subject length %d: success %v, output length %d, want %d", len(test.value), ok, len(got), len(test.want))
+		}
+	}
+}
+
+func TestWideStringTemplateCardHTML(t *testing.T) {
+	w := newTestWeKan(t)
+	ctx := context.Background()
+	w.seedUser(t, "ann", "pw")
+	b := newRESTBoard(t, w, login(t, w, "ann"), "Wide templates")
+	client := w.client(t)
+	body(t, w.signIn(t, client, "ann", "pw"))
+	_, err := w.db.Collection("boards").UpdateOne(ctx, bson.M{"_id": b.ID}, bson.M{"$set": bson.M{"allowsCustomFieldsOnMinicard": true}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, fixture := range []struct{ id, format, value, want string }{
+		{"wide-fixed", `${"regex":"^(?<last>a{2}){1200}!$","flags":"i","replace":"Wide fixed [$<last>]"}`, strings.Repeat("a", 2398) + "AA!", "Wide fixed [AA]"},
+		{"wide-nullable", `${"regex":"^(?:(?<inner>a{600})?){1,10000}!$","replace":"Wide nullable [$<inner>]"}`, strings.Repeat("a", 600) + "!", "Wide nullable [" + strings.Repeat("a", 600) + "]"},
+	} {
+		_, err := w.db.Collection("customFields").InsertOne(ctx, bson.M{"_id": fixture.id, "boardIds": bson.A{b.ID}, "name": fixture.id, "type": "stringtemplate",
+			"showOnCard": true, "showLabelOnMiniCard": true, "settings": bson.M{"stringtemplateFormat": fixture.format}})
+		if err != nil {
+			t.Fatal(err)
+		}
+		_, err = w.db.Collection("cards").UpdateOne(ctx, bson.M{"_id": b.Card}, bson.M{"$set": bson.M{"customFields": bson.A{bson.M{"_id": fixture.id, "value": bson.A{fixture.value}}}}})
+		if err != nil {
+			t.Fatal(err)
+		}
+		for _, suffix := range []string{"", "/" + b.Card} {
+			resp, html := get(t, client, w.srv.URL+"/b/"+b.ID+"/wide-templates"+suffix)
+			if resp.StatusCode != 200 || !strings.Contains(html, fixture.want) {
+				t.Fatalf("%s (%s): expected rendered template, HTTP %d", fixture.id, suffix, resp.StatusCode)
+			}
 		}
 	}
 }
