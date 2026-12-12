@@ -1377,8 +1377,12 @@ func TestOpenProjectExportLabelCollections(t *testing.T) {
 		"OpenProject category: Platform", "OpenProject category: Platform",
 		"OpenProject label: Release", "OpenProject label: Release",
 		"observed-in:2.0", "observed-in:2.0",
+		"version:Target", "version:Target",
 	}}}}
 	raw := jsJSON(formatOpenProject(d), "")
+	if !bytes.Contains(raw, []byte(`"targetVersions":[{"title":"Target"}]`)) {
+		t.Fatalf("want one target version: %s", raw)
+	}
 	if !bytes.Contains(raw, []byte(`"observedInVersions":[{"title":"2.0"}]`)) {
 		t.Fatalf("want one observed version: %s", raw)
 	}

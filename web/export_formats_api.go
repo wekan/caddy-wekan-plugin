@@ -472,6 +472,7 @@ func formatOpenProject(d extBoard) any {
 			}
 		}
 		for _, field := range []struct{ key, prefix, legacy string }{
+			{"targetVersions", "version:", ""},
 			{"observedInVersions", "observed-in:", ""},
 			{"labels", "OpenProject label: ", ""},
 			{"categories", "OpenProject category: ", "category"},
