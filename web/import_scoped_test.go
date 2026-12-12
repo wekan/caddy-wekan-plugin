@@ -75,8 +75,8 @@ func TestImportScoped(t *testing.T) {
 			},
 			"checklists": []any{map[string]any{"_id": "list", "cardId": "owner", "title": "Mismatch fixture"}},
 			"checklistItems": []any{
-				map[string]any{"_id": "valid", "checklistId": "list", "cardId": "owner", "title": "Matching item"},
-				map[string]any{"_id": "implicit", "checklistId": "list", "title": "Checklist-only item"},
+				map[string]any{"_id": "valid", "checklistId": "list", "cardId": "owner", "title": "Matching item", "linkedCardId": "other"},
+				map[string]any{"_id": "implicit", "checklistId": "list", "title": "Checklist-only item", "linkedCardId": b.Card},
 				map[string]any{"_id": "invalid", "checklistId": "list", "cardId": "other", "title": "Mismatched item"},
 			},
 		},
@@ -94,6 +94,13 @@ func TestImportScoped(t *testing.T) {
 		if err != nil || got != want {
 			t.Fatalf("%s: got %d, want %d, error %v", title, got, want, err)
 		}
+	}
+
+	linked := w.s.findDoc(ctx, "cards", bson.M{"boardId": b.ID, "title": "Other imported card"})
+	matching := w.s.findDoc(ctx, "checklistItems", bson.M{"boardId": b.ID, "title": "Matching item"})
+	checklistOnly := w.s.findDoc(ctx, "checklistItems", bson.M{"boardId": b.ID, "title": "Checklist-only item"})
+	if linked["_id"] == nil || matching["linkedCardId"] != linked["_id"] || checklistOnly["linkedCardId"] != nil {
+		t.Fatalf("checklist links: linked card %v, matching item %v, checklist-only item %v", linked, matching, checklistOnly)
 	}
 
 	call := func(target map[string]any, fields any) map[string]any {

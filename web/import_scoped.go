@@ -582,6 +582,9 @@ func (si *scopedImporter) importChecklists(ctx context.Context) error {
 		if assignee := rowStr(it, "assigneeId"); activeMembers[assignee] {
 			doc["assigneeId"] = assignee
 		}
+		if linked := si.cardIDs[rowStr(it, "linkedCardId")]; linked != "" {
+			doc["linkedCardId"] = linked
+		}
 		if _, err := si.s.db.Collection("checklistItems").InsertOne(ctx, doc); err != nil {
 			return err
 		}
