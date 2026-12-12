@@ -156,7 +156,7 @@ func flattenTemplateExactLiteralBody(pattern string) (string, bool) {
 	if match[6] != "" {
 		maximum, _ = strconv.Atoi(match[6])
 	}
-	if inner < 1 || inner > 1000 || minimum > maximum || maximum > 1000 || inner*maximum > maxTemplateValue {
+	if inner < 1 || inner > maxTemplateValue || minimum > maximum || maximum > 1000 || inner*max(1, maximum) > maxTemplateValue {
 		return "", false
 	}
 	block := strings.Repeat(match[2], inner)
