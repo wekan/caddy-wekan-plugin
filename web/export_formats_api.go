@@ -386,6 +386,10 @@ func formatOpenProject(d extBoard) any {
 	href := func(id string) jsObject {
 		return jsObject{{"href", "/api/v3/work_packages/" + strconv.Itoa(ids[id])}}
 	}
+	labelByID := map[string]Label{}
+	for _, label := range d.Board.Labels {
+		labelByID[label.ID] = label
+	}
 	elements := []jsObject{}
 	for _, item := range d.Items {
 		entry := jsObject{{"id", ids[item.CardID]}, {"subject", item.Title},
@@ -399,6 +403,18 @@ func formatOpenProject(d extBoard) any {
 		entry.set("wekanCardColor", jsOptional(item.Color))
 		entry.set("wekanSwimlane", jsOptional(item.SwimlaneTitle))
 		entry.set("wekanDueComplete", item.DueComplete)
+		if len(item.Labels) > 0 {
+			entry.set("wekanLabels", item.Labels)
+		}
+		colors := []jsObject{}
+		for _, id := range item.LabelIDs {
+			if label := labelByID[id]; label.Name != "" && label.Color != "" {
+				colors = append(colors, jsObject{{"name", label.Name}, {"color", label.Color}})
+			}
+		}
+		if len(colors) > 0 {
+			entry.set("wekanLabelColors", colors)
+		}
 		if len(item.Checklists) > 0 {
 			entry.set("wekanChecklists", item.Checklists)
 		}

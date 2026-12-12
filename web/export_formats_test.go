@@ -1245,7 +1245,7 @@ func TestOpenProjectExportPlanningAndFields(t *testing.T) {
 		Releases: []map[string]any{{"_id": "release", "state": "released", "name": "1.0"},
 			{"_id": "next", "state": "planned", "name": "2.0", "provenance": map[string]any{"system": "openproject", "openProjectVersionLocked": true, "openProjectVersionSharing": "tree"}}},
 		Items: []extItem{
-			{CardID: "a", ModifiedAt: "2026-12-01T10:00:00.000Z", EndAt: "2026-12-02T10:00:00.000Z", ReceivedAt: "2026-12-01T10:00:00.000Z", DueComplete: true, Color: "#245789", SwimlaneTitle: "Delivery", SprintID: "sprint", ReleaseID: "release", BacklogRank: &rank,
+			{CardID: "a", ModifiedAt: "2026-12-01T10:00:00.000Z", EndAt: "2026-12-02T10:00:00.000Z", ReceivedAt: "2026-12-01T10:00:00.000Z", DueComplete: true, Color: "#245789", SwimlaneTitle: "Delivery", Labels: []string{"Ready"}, LabelIDs: []string{"ready"}, SprintID: "sprint", ReleaseID: "release", BacklogRank: &rank,
 				OpenProjectReleaseIDs: []string{"release", "missing", "next"},
 				CustomFields:          jsObject{{"Ready", false}, {"Points", 0}},
 				Checklists:            []extChecklist{{Title: "Review", Items: []extChecklistItem{{Title: "Done", Done: true, Assignee: "reviewer", Due: "2026-12-10T12:00:00.000Z"}}}},
@@ -1254,6 +1254,7 @@ func TestOpenProjectExportPlanningAndFields(t *testing.T) {
 			{CardID: "b", SprintID: "cancelled"},
 		},
 	}
+	d.Board.Labels = []Label{{ID: "ready", Name: "Ready", Color: "#994466"}}
 	raw := string(jsJSON(formatOpenProject(d), ""))
 	for _, want := range []string{
 		`"schemas":[{"customField1":{"name":"Ready"},"customField2":{"name":"Points"}}]`,
@@ -1264,6 +1265,7 @@ func TestOpenProjectExportPlanningAndFields(t *testing.T) {
 		`"name":"2.0","status":"locked","sharing":"tree"`,
 		`"wekanSwimlanes":["Delivery","Empty lane"]`,
 		`"wekanLists":["Empty list","Review"]`,
+		`"wekanLabels":["Ready"],"wekanLabelColors":[{"name":"Ready","color":"#994466"}]`,
 		`"wekanChecklists":[{"title":"Review","items":[{"assignee":"reviewer","due":"2026-12-10T12:00:00.000Z","title":"Done","done":true}]}]`,
 		`"wekanListLimits":[{"title":"Empty list","value":7,"enabled":false,"soft":true}]`,
 		`"wekanListColors":[{"title":"Empty list","color":"#994466"}]`,

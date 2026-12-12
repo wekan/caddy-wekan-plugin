@@ -200,6 +200,24 @@ func parseOpenProject(data any) (jsObject, error) {
 			files = append(files, o)
 		}
 		var tags []any
+		seenTags := map[string]bool{}
+		if colored, ok := jsGet(wp, "wekanLabelColors").([]any); ok {
+			for _, label := range colored {
+				name := strOf(jsGet(label, "name"))
+				if strings.TrimSpace(name) != "" && !seenTags[name] {
+					tags = append(tags, jsObject{{"name", name}, {"color", jsGet(label, "color")}})
+					seenTags[name] = true
+				}
+			}
+		}
+		if names, ok := jsGet(wp, "wekanLabels").([]any); ok {
+			for _, value := range names {
+				if name := strOf(value); strings.TrimSpace(name) != "" && !seenTags[name] {
+					tags = append(tags, name)
+					seenTags[name] = true
+				}
+			}
+		}
 		if t, ok := halTitle(jsGet(links, "type")); ok {
 			tags = append(tags, t)
 		}
