@@ -1820,6 +1820,24 @@ func TestJiraInvalidPortableChecklistFallsBackToSubtasks(t *testing.T) {
 	}
 }
 
+func TestJiraPortableTitlesKeepIssueReferences(t *testing.T) {
+	source, err := decodeJS([]byte(`{"wekanTextFormat":"markdown","issues":[
+		{"key":"WEKAN-1","fields":{"summary":"Original title"}},
+		{"key":"DEMO-2","fields":{"summary":"External title","parent":{"key":"WEKAN-1"}}}]}`))
+	if err != nil {
+		t.Fatal(err)
+	}
+	doc, err := parseJira(source)
+	if err != nil {
+		t.Fatal(err)
+	}
+	tasks := importTasks(doc)
+	if jsGet(tasks[0], "title") != "Original title" || jsGet(tasks[0], "externalId") != "WEKAN-1" ||
+		jsGet(tasks[1], "title") != "[DEMO-2] External title" {
+		t.Fatalf("Jira titles and issue keys: %v", tasks)
+	}
+}
+
 func TestJiraPortableListName(t *testing.T) {
 	for _, tc := range []struct{ format, want string }{
 		{"markdown", "Original list"}, {"", "Status name"},

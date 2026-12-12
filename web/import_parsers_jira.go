@@ -160,6 +160,7 @@ func jiraIssueID(value any) string {
 }
 
 var jiraSprintSeparator = regexp.MustCompile(`,[a-zA-Z]+=`)
+var jiraPortableIssueKey = regexp.MustCompile(`^WEKAN-[1-9][0-9]*$`)
 var jiraSprintID = regexp.MustCompile(`^[0-9]+$`)
 
 func jiraSprintRecord(raw any) jsObject {
@@ -332,7 +333,7 @@ func parseJira(data any) (jsObject, error) {
 			}
 			byID[id] = ref
 		}
-		if key != "" {
+		if key != "" && !(markdown && jiraPortableIssueKey.MatchString(key)) {
 			title = strings.TrimSpace("[" + key + "] " + title)
 		}
 		column := jsOr(strOf(jsGet(jsGet(fields, "status"), "name")), "Imported").(string)
