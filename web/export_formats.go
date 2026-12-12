@@ -361,7 +361,7 @@ func (s *Server) collectExternal(ctx context.Context, b *Board, u *User, format 
 			}
 		}
 	}
-	if format == "openproject" && want.has("people") {
+	if (format == "openproject" || format == "jira") && want.has("people") {
 		for _, item := range items {
 			addUser(item["assigneeId"])
 		}
@@ -558,11 +558,11 @@ func (s *Server) collectExternal(ctx context.Context, b *Board, u *User, format 
 			for _, i := range items {
 				if strOf(i["checklistId"]) == strOf(cl["_id"]) {
 					due := ""
-					if format == "openproject" && want.has("dates") {
+					if (format == "openproject" || format == "jira") && want.has("dates") {
 						due = isoDate(i["dueAt"])
 					}
 					assignee := ""
-					if format == "openproject" && want.has("people") {
+					if (format == "openproject" || format == "jira") && want.has("people") {
 						assignee = username[strOf(i["assigneeId"])]
 					}
 					x.Items = append(x.Items, extChecklistItem{Title: strOf(i["title"]), Done: i["isFinished"] == true, Due: due, Assignee: assignee})

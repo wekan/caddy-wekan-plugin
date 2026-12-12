@@ -81,7 +81,14 @@ func TestExternalFormatsAreWeKans(t *testing.T) {
 		jd.Items[i].Color = ""
 		jd.Items[i].SwimlaneTitle = ""
 	}
-	formats["jira"] = string(jsJSON(formatJira(jd), ""))
+	jira := formatJira(jd)
+	// The legacy fixture covers flattened subtasks. Named checklists are
+	// exercised by the Jira round-trip test.
+	for _, issue := range jsGet(jira, "issues").([]any) {
+		row := issue.(jsObject)
+		row.set("wekanChecklists", jsOptional(""))
+	}
+	formats["jira"] = string(jsJSON(jira, ""))
 	formats["taiga"] = string(jsJSON(formatTaiga(d, time.Date(2026, 11, 10, 12, 0, 0, 0, time.UTC)), ""))
 	for format, got := range formats {
 		want, err := os.ReadFile("testdata/external/" + format + ".golden")
@@ -1791,7 +1798,7 @@ func TestJiraWatcherSources(t *testing.T) {
 func TestJiraVotesAndAffectedVersionsRoundTrip(t *testing.T) {
 	incomplete := false
 	d := extBoard{Items: []extItem{
-		{CardID: "a", CardKind: "story", SplitDone: true, JiraStatusCategory: "done", PortableDueComplete: &incomplete, StartAt: "2026-12-02T08:00:00.000Z", Recurrence: "weekly", Watchers: []string{"reviewer"}, Color: "#245789", SwimlaneTitle: "Delivery", Blocked: true, BlockedReason: "Waiting for review", Labels: []string{"affects:1.0", "Bug"}, CustomFields: jsObject{{"Jira votes", int32(3)}}},
+		{CardID: "a", CardKind: "story", SplitDone: true, JiraStatusCategory: "done", PortableDueComplete: &incomplete, StartAt: "2026-12-02T08:00:00.000Z", Recurrence: "weekly", Watchers: []string{"reviewer"}, Checklists: []extChecklist{{Title: "Review", Items: []extChecklistItem{{Title: "Done", Done: true}}}, {Title: "Empty", Items: []extChecklistItem{}}}, Color: "#245789", SwimlaneTitle: "Delivery", Blocked: true, BlockedReason: "Waiting for review", Labels: []string{"affects:1.0", "Bug"}, CustomFields: jsObject{{"Jira votes", int32(3)}}},
 		{CardID: "b", CustomFields: jsObject{{"Jira votes", "not a count"}}},
 	}}
 	raw := jsJSON(formatJira(d), "")
@@ -1813,6 +1820,11 @@ func TestJiraVotesAndAffectedVersionsRoundTrip(t *testing.T) {
 	}
 	if date, ok := importedDate(jsGet(tasks[0], "date_started")); !ok || jsDate(date) != jsDate(time.Date(2026, 12, 2, 8, 0, 0, 0, time.UTC)) || jsGet(tasks[0], "recurrence_interval") != "weekly" {
 		t.Fatalf("reimported portable dates: %v", tasks[0])
+	}
+	checklists := importedChecklists(jsGet(tasks[0], "checklists"), jsGet(tasks[0], "keep_empty_checklists") == true)
+	if len(checklists) != 2 || checklists[0].Title != "Review" || len(checklists[0].Items) != 1 || !checklists[0].Items[0].IsFinished ||
+		checklists[1].Title != "Empty" || len(checklists[1].Items) != 0 {
+		t.Fatalf("reimported checklists: %v", checklists)
 	}
 	if !reflect.DeepEqual(jsGet(tasks[0], "watchers"), []any{"reviewer"}) {
 		t.Fatalf("reimported watchers: %v", tasks[0])

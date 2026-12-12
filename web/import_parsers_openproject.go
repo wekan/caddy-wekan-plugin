@@ -400,7 +400,7 @@ func parseOpenProject(data any) (jsObject, error) {
 		t.set("comments", comments)
 		if checklists, ok := jsGet(wp, "wekanChecklists").([]any); ok {
 			t.set("checklists", checklists)
-			t.set("openproject_keep_empty_checklists", true)
+			t.set("keep_empty_checklists", true)
 		}
 		tasks = append(tasks, t)
 	}

@@ -473,6 +473,9 @@ func formatJira(d extBoard) any {
 		if i.PortableDueComplete != nil {
 			issue.set("wekanDueComplete", *i.PortableDueComplete)
 		}
+		if len(i.Checklists) > 0 {
+			issue.set("wekanChecklists", i.Checklists)
+		}
 		issue.set("fields", f)
 		issues = append(issues, issue)
 	}

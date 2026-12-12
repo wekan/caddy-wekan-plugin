@@ -434,7 +434,7 @@ func planImportedTask(task any, members map[string]string, allowed []string, boa
 		}
 	}
 	return importPlan{Card: card, MemberIDs: memberIDs, WatcherIDs: watcherIDs, UnwatchedCount: len(watcherKeys) - watched,
-		Checklists: importedChecklists(jsGet(task, "checklists"), jsGet(task, "openproject_keep_empty_checklists") == true), Comments: comments}
+		Checklists: importedChecklists(jsGet(task, "checklists"), jsGet(task, "keep_empty_checklists") == true), Comments: comments}
 }
 
 // jsToNumber is Number(v) for JSON's values; false when it is NaN.
