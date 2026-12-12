@@ -389,6 +389,13 @@ func (si *scopedImporter) importCards(ctx context.Context) error {
 			"sort": sorts[i], "createdAt": now, "dateLastActivity": now, "userId": si.u.ID, "labelIds": bson.A{}, "members": bson.A{},
 
 			"assignees": bson.A{}, "type": "cardType-card", "cardNumber": number}
+		if color := importedColor(c["color"], allowedColors); color != "" {
+			doc["color"] = color
+		}
+		switch kind := rowStr(c, "cardKind"); kind {
+		case "story", "task":
+			doc["cardKind"] = kind
+		}
 		if si.want.has("description") && rowStr(c, "description") != "" {
 			doc["description"] = rowStr(c, "description")
 		}
