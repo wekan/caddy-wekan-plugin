@@ -672,13 +672,22 @@ func openProjectImportPlanning(doc *jsObject, elements, tasks []any, data any) {
 	}
 	slices.SortStableFunc(ranked, func(a, b rankedTask) int { return cmp.Compare(a.position, b.position) })
 	for rank, entry := range ranked {
-		value := float64(rank + 1)
-		if source, ok := toFloat(jsGet(elements[entry.index], "wekanSourceBacklogPosition")); ok && source >= 0 && source <= 1e12 {
-			value = source
-		}
 		task := tasks[entry.index].(jsObject)
-		task.set("openproject_rank", value)
+		task.set("openproject_rank", float64(rank+1))
 		tasks[entry.index] = task
+	}
+	for index, item := range elements {
+		source, present := jsLookup(item, "wekanSourceBacklogPosition")
+		if !present {
+			continue
+		}
+		task := tasks[index].(jsObject)
+		if rank, ok := toFloat(source); ok && rank >= 0 && rank <= 1e12 {
+			task.set("openproject_rank", rank)
+		} else if source == nil {
+			task.set("openproject_rank", nil)
+		}
+		tasks[index] = task
 	}
 	if len(losses) > 0 {
 		doc.set("unsupported", losses)
