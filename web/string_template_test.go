@@ -184,6 +184,15 @@ func TestTemplateRegexWideNamedAlternatives(t *testing.T) {
 	}
 }
 
+func TestTemplateRegexWideGlobalCapturedAlternatives(t *testing.T) {
+	value := "pre " + strings.Repeat("b", 1300) + "right / " + strings.Repeat("a", 1200) + "left end"
+	pattern := `a{1200}(?<left>left)|b{1300}(?<right>right)`
+	got, ok := templateRegexReplace(value, pattern, "g", "[$<left>:$<right>]")
+	if !ok || got != "pre [:right] / [left:] end" {
+		t.Fatalf("global captured alternatives: output length %d, ok = %v", len(got), ok)
+	}
+}
+
 func TestTemplateRegexWideGlobalLiteralAlternatives(t *testing.T) {
 	value := "pre " + strings.Repeat("b", 1300) + " / " + strings.Repeat("a", 1200) + " end"
 	got, ok := templateRegexReplace(value, `a{1200}|b{1300}`, "g", "X")
