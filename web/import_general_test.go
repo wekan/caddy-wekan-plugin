@@ -587,7 +587,7 @@ func TestImportOpenProjectPlanning(t *testing.T) {
 	const payload = `{"description":{"raw":"Plan & review"},"wekanBoardLabels":[{"name":"Unused","color":"#012345"}],"wekanListLimits":[{"title":"Empty list","value":7,"enabled":false,"soft":true}],"wekanListColors":[{"title":"Empty list","color":"#994466"}],"wekanLists":["Empty list","Review"],"wekanSwimlaneColors":[{"title":"Empty lane","color":"#245789"}],"wekanSwimlanes":["Empty lane","Delivery"],"_links":{"self":{"title":"OpenProject planning"}},"_embedded":{
 	  "versions":[{"id":3,"name":"Release","status":"closed","endDate":"2026-11-20"},{"id":6,"name":"Unassigned version","status":"open","startDate":"2026-12-01","endDate":"2026-12-10"},{"id":5,"name":"Next","status":"closed"}],
 	  "sprints":{"elements":[{"id":2,"name":"Current","startDate":"2026-12-01","finishDate":"2026-12-10","description":{"raw":"Goal"},"_links":{"status":{"href":"urn:openproject-org:api:v3:sprints:status:active"}}},{"id":7,"name":"Unassigned sprint","startDate":"2026-12-01","finishDate":"2026-12-10","_links":{"status":{"href":"urn:openproject-org:api:v3:sprints:status:in_planning"}}}]},
-	  "elements":[{"id":1,"subject":"Later","wekanRecurrence":"yearly","position":5,"_links":{"version":{"href":"/api/v3/versions/3"},"targetVersions":[]}},{"id":2,"subject":"Earlier","wekanListName":"Review","wekanSwimlane":"Delivery","updatedAt":"2026-12-01T11:00:00+01:00","dueDate":"2026-12-10","wekanCardColor":"#245789","wekanLabels":["Ready"],"wekanLabelColors":[{"name":"Ready","color":"#994466"}],"wekanChecklists":[{"title":"Review","items":[{"title":"Done","done":true,"assignee":"Checklist reviewer","due":"2026-12-10T12:00:00Z"},{"title":"Pending","done":false}]},{"title":"Empty checklist","items":[]}],"wekanDueComplete":true,"wekanRecurrence":"weekly","wekanEndAt":"2026-12-02T10:00:00Z","wekanReceivedAt":"2026-12-01T10:00:00Z","wekanReminderAt":"2026-12-02T09:00:00+01:00","_embedded":{"watchers":{"elements":[{"login":"External watcher"},{"name":"External watcher"}]},"targetVersions":{"elements":[{"id":4,"name":"Next","status":"locked","sharing":"tree"}]}},"position":2,"spentTime":"PT1H30M0.36S","storyPoints":0,
+	  "elements":[{"id":1,"subject":"Later","wekanRecurrence":"yearly","position":5,"_links":{"version":{"href":"/api/v3/versions/3"},"targetVersions":[]}},{"id":2,"subject":"Earlier","wekanListName":"Review","wekanSwimlane":"Delivery","updatedAt":"2026-12-01T11:00:00+01:00","dueDate":"2026-12-10","wekanCardColor":"#245789","wekanLabels":["Ready"],"wekanLabelColors":[{"name":"Ready","color":"#994466"}],"wekanChecklists":[{"title":"Review","items":[{"title":"Done","done":true,"assignee":"Checklist reviewer","due":"2026-12-10T12:00:00Z"},{"title":"Pending","done":false}]},{"title":"Empty checklist","items":[]}],"wekanDueComplete":true,"wekanRecurrence":"weekly","wekanEndAt":"2026-12-02T10:00:00Z","wekanReceivedAt":"2026-12-01T10:00:00Z","wekanReminderAt":"2026-12-02T09:00:00+01:00","_embedded":{"relations":[{"type":"duplicates","_links":{"from":{"href":"/api/v3/work_packages/2"},"to":{"href":"/api/v3/work_packages/1"}}}],"watchers":{"elements":[{"login":"External watcher"},{"name":"External watcher"}]},"targetVersions":{"elements":[{"id":4,"name":"Next","status":"locked","sharing":"tree"}]}},"position":2,"spentTime":"PT1H30M0.36S","storyPoints":0,
 	    "_links":{"version":{"href":"/api/v3/versions/4"},"targetVersions":[{"href":"/api/v3/versions/3"},{"title":"Next"},{"href":"/api/v3/versions/3"}],"sprint":{"href":"/api/v3/sprints/2"}}}]}}`
 	res, err := c.PostForm(w.srv.URL+"/import/openproject", url.Values{"text": {payload}, "membersMode": {"me"}})
 	if err != nil {
@@ -717,6 +717,14 @@ func TestImportOpenProjectPlanning(t *testing.T) {
 	}
 	if err := w.db.Collection("cards").FindOne(ctx, bson.M{"title": "Later"}).Decode(&later); err != nil {
 		t.Fatal(err)
+	}
+	dependencies, ok := card["cardDependencies"].(bson.A)
+	if !ok || len(dependencies) != 1 {
+		t.Fatalf("want one duplicate relation: %v", card["cardDependencies"])
+	}
+	dependency := asM(dependencies[0])
+	if dependency["type"] != "duplicates" || dependency["cardId"] != later["_id"] {
+		t.Fatalf("duplicate relation direction: %v", dependency)
 	}
 	provenance := asM(next["provenance"])
 	if provenance["openProjectVersionLocked"] != true || provenance["openProjectVersionSharing"] != "tree" {
