@@ -420,8 +420,8 @@ func formatOpenProject(d extBoard) any {
 			entry.set("wekanBlockedReason", jsOptional(item.BlockedReason))
 		}
 		entry.set("wekanSwimlane", jsOptional(item.SwimlaneTitle))
-		if item.OpenProjectDueComplete != nil {
-			entry.set("wekanDueComplete", *item.OpenProjectDueComplete)
+		if item.PortableDueComplete != nil {
+			entry.set("wekanDueComplete", *item.PortableDueComplete)
 		} else if item.DueComplete {
 			entry.set("wekanDueComplete", true)
 		}

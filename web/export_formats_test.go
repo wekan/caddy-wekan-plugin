@@ -1771,8 +1771,9 @@ func TestJiraExportWatchersFollowPeopleSelection(t *testing.T) {
 }
 
 func TestJiraVotesAndAffectedVersionsRoundTrip(t *testing.T) {
+	incomplete := false
 	d := extBoard{Items: []extItem{
-		{CardID: "a", CardKind: "story", SplitDone: true, Color: "#245789", SwimlaneTitle: "Delivery", Blocked: true, BlockedReason: "Waiting for review", Labels: []string{"affects:1.0", "Bug"}, CustomFields: jsObject{{"Jira votes", int32(3)}}},
+		{CardID: "a", CardKind: "story", SplitDone: true, JiraStatusCategory: "done", PortableDueComplete: &incomplete, Color: "#245789", SwimlaneTitle: "Delivery", Blocked: true, BlockedReason: "Waiting for review", Labels: []string{"affects:1.0", "Bug"}, CustomFields: jsObject{{"Jira votes", int32(3)}}},
 		{CardID: "b", CustomFields: jsObject{{"Jira votes", "not a count"}}},
 	}}
 	raw := jsJSON(formatJira(d), "")
@@ -1791,6 +1792,9 @@ func TestJiraVotesAndAffectedVersionsRoundTrip(t *testing.T) {
 	tasks := importTasks(parsed)
 	if jsGet(tasks[0], "card_kind") != "story" || jsGet(tasks[0], "splitDone") != true || jsGet(tasks[0], "color") != "#245789" || jsGet(tasks[0], "swimlane_name") != "Delivery" {
 		t.Fatalf("reimported card kind, split completion or color: %v", tasks[0])
+	}
+	if jsGet(tasks[0], "due_complete") != false {
+		t.Fatalf("explicit incomplete date should override Jira Done status: %v", tasks[0])
 	}
 	if jsGet(tasks[0], "blocked") != true || jsGet(tasks[0], "blocked_reason") != "Waiting for review" || jsGet(tasks[1], "blocked") != nil {
 		t.Fatalf("reimported blocked state: %v", tasks)

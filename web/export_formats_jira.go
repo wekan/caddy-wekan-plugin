@@ -461,6 +461,9 @@ func formatJira(d extBoard) any {
 			issue.set("wekanBlocked", true)
 			issue.set("wekanBlockedReason", jsOptional(i.BlockedReason))
 		}
+		if i.PortableDueComplete != nil {
+			issue.set("wekanDueComplete", *i.PortableDueComplete)
+		}
 		issue.set("fields", f)
 		issues = append(issues, issue)
 	}

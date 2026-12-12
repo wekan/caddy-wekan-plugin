@@ -460,7 +460,9 @@ func parseJira(data any) (jsObject, error) {
 			value, defined := jsLookup(fields, date[0])
 			task.setDefined(date[1], jiraImportDate(value), defined)
 		}
-		if category == "done" {
+		if complete, ok := jsGet(issue, "wekanDueComplete").(bool); ok {
+			task.set("due_complete", complete)
+		} else if category == "done" {
 			task.set("due_complete", true)
 		}
 		owner, defined := jsOrDefined(jsGet(fields, "assignee"), "accountId", "name", "emailAddress")
