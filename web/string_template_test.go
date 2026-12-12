@@ -144,9 +144,15 @@ func TestTemplateRegexWideUnicodeAtom(t *testing.T) {
 			t.Fatalf("%s: output length %d, ok = %v", pattern, len(got), ok)
 		}
 	}
-	got, ok := templateRegexReplace(strings.Repeat("猫", 1200), `^猫{1200}$`, "", "matched")
-	if !ok || got != "matched" {
-		t.Fatalf("Unicode literal: output length %d, ok = %v", len(got), ok)
+	for _, pattern := range []string{
+		`^猫{1200}$`,
+		`^\x{732B}{1200}$`,
+		`^[\x{732B}a]{1200}$`,
+	} {
+		got, ok := templateRegexReplace(strings.Repeat("猫", 1200), pattern, "", "matched")
+		if !ok || got != "matched" {
+			t.Fatalf("%s: output length %d, ok = %v", pattern, len(got), ok)
+		}
 	}
 }
 

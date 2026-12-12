@@ -112,8 +112,10 @@ func jsReplacement(repl, value string, m []int, names []string, hasNames bool, l
 // members without interpreting its closing bracket as part of the atom.
 const templateRepeatProperty = `\\[pP](?:[A-Za-z]|\{[A-Za-z][A-Za-z0-9_]*\})`
 
-const templateRepeatAtom = `[\p{L}\p{N}]|\\[.*+?()\[\]{}^$|\\dDsSwW]|` + templateRepeatProperty +
-	`|\[\^?(?:[\p{L}\p{N}-]|\\[dDsSwW.\[\]\\-]|` + templateRepeatProperty + `)+\]`
+const templateRepeatHex = `\\x(?:[0-9A-Fa-f]{2}|\{[0-9A-Fa-f]{1,6}\})`
+
+const templateRepeatAtom = `[\p{L}\p{N}]|\\[.*+?()\[\]{}^$|\\dDsSwW]|` + templateRepeatProperty + `|` + templateRepeatHex +
+	`|\[\^?(?:[\p{L}\p{N}-]|\\[dDsSwW.\[\]\\-]|` + templateRepeatProperty + `|` + templateRepeatHex + `)+\]`
 
 // Capture only the final iteration while keeping its name.
 var nestedExactLiteral = regexp.MustCompile(`^\((\?:|\?<[A-Za-z_][A-Za-z0-9_]*>)?(` + templateRepeatAtom + `)\{([0-9]{1,5})\}\)\{([0-9]{1,5})(,([0-9]{0,5}))?\}(\?)?$`)
