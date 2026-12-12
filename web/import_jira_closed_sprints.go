@@ -51,6 +51,19 @@ func jiraIssueChanges(issue any) ([]jiraHistoricalChange, bool) {
 	return changes, ok
 }
 
+func jiraClosedSprintDates(record jsObject) (start, end, close time.Time, valid bool) {
+	start, hasStart := importedDate(jsGet(record, "plannedStart"))
+	end, hasEnd := importedDate(jsGet(record, "plannedEnd"))
+	close, hasClose := importedDate(jsGet(record, "completedAt"))
+	if !hasClose {
+		close, hasClose = end, hasEnd
+	}
+	if !hasEnd || end.Before(start) {
+		end = time.Time{}
+	}
+	return start, end, close, hasStart && hasClose && !close.Before(start)
+}
+
 func jiraClosedSprintPlans(records []jsObject, issues, tasks []any, sprintField string) ([]jiraClosedSprint, []any) {
 	if len(records) == 0 {
 		return nil, nil
@@ -87,21 +100,13 @@ func jiraClosedSprintPlans(records []jsObject, issues, tasks []any, sprintField 
 	var losses []any
 	for _, record := range records {
 		id := strOf(jsGet(record, "recordId"))
-		start, hasStart := importedDate(jsGet(record, "plannedStart"))
-		end, hasEnd := importedDate(jsGet(record, "plannedEnd"))
-		close, hasClose := importedDate(jsGet(record, "completedAt"))
-		if !hasClose {
-			close, hasClose = end, hasEnd
-		}
+		start, end, close, valid := jiraClosedSprintDates(record)
 		path := "/sprints/" + id
-		if !hasStart || !hasClose || close.Before(start) {
+		if !valid {
 			losses = append(losses, importUnsupportedObj(path, "closed Jira sprint was skipped because start and completion dates are unavailable or reversed"))
 			continue
 		}
-		sprint := jiraClosedSprint{id: id, name: strOf(jsGet(record, "name")), goal: strOf(jsGet(record, "goal")), started: start, completed: close}
-		if hasEnd && !end.Before(start) {
-			sprint.plannedEnd = end
-		}
+		sprint := jiraClosedSprint{id: id, name: strOf(jsGet(record, "name")), goal: strOf(jsGet(record, "goal")), started: start, completed: close, plannedEnd: end}
 		for index, row := range rows {
 			if slices.Contains(row.current, id) {
 				sprint.members = append(sprint.members, index)

@@ -509,6 +509,19 @@ func parseJira(data any) (jsObject, error) {
 						}
 					}
 				}
+				if state == "closed" && sprintStates[id] == "closed" {
+					if _, _, _, valid := jiraClosedSprintDates(record); valid {
+						for i, previous := range closedSprints {
+							if jsGet(previous, "recordId") != id {
+								continue
+							}
+							if _, _, _, valid := jiraClosedSprintDates(previous); !valid {
+								closedSprints[i] = record
+							}
+							break
+						}
+					}
+				}
 				if state != "closed" && sprintStates[id] != "closed" {
 					if first == "" {
 						first = id
