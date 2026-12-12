@@ -157,6 +157,16 @@ func TestTemplateRegexWideUnicodeAtom(t *testing.T) {
 	}
 }
 
+func TestTemplateRegexWideOctalEscape(t *testing.T) {
+	value := strings.Repeat("a", 1200)
+	for _, pattern := range []string{`^\141{1200}$`, `^[\141b]{1200}$`} {
+		got, ok := templateRegexReplace(value, pattern, "", "matched")
+		if !ok || got != "matched" {
+			t.Fatalf("%s: output length %d, ok = %v", pattern, len(got), ok)
+		}
+	}
+}
+
 func TestTemplateRegexWideMixedClass(t *testing.T) {
 	value := strings.Repeat("12", 599) + "A]!"
 	got, ok := templateRegexReplace(value, `^(?<last>[\dA-Z\]]{2}){600}!$`, "", "[$<last>]")
