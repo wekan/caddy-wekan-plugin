@@ -147,6 +147,7 @@ func TestTemplateRegexWideUnicodeAtom(t *testing.T) {
 	for _, pattern := range []string{
 		`^猫{1200}$`,
 		`^\x{732B}{1200}$`,
+		`^\x{00000000732B}{1200}$`,
 		`^[\x{732B}a]{1200}$`,
 	} {
 		got, ok := templateRegexReplace(strings.Repeat("猫", 1200), pattern, "", "matched")
