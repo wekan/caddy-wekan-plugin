@@ -77,6 +77,7 @@ func TestExternalFormatsAreWeKans(t *testing.T) {
 	for i := range jd.Items {
 		jd.Items[i].EndAt = ""
 		jd.Items[i].Color = ""
+		jd.Items[i].SwimlaneTitle = ""
 	}
 	formats["jira"] = string(jsJSON(formatJira(jd), ""))
 	formats["taiga"] = string(jsJSON(formatTaiga(d, time.Date(2026, 11, 10, 12, 0, 0, 0, time.UTC)), ""))
@@ -1771,7 +1772,7 @@ func TestJiraExportWatchersFollowPeopleSelection(t *testing.T) {
 
 func TestJiraVotesAndAffectedVersionsRoundTrip(t *testing.T) {
 	d := extBoard{Items: []extItem{
-		{CardID: "a", CardKind: "story", SplitDone: true, Color: "#245789", Blocked: true, BlockedReason: "Waiting for review", Labels: []string{"affects:1.0", "Bug"}, CustomFields: jsObject{{"Jira votes", int32(3)}}},
+		{CardID: "a", CardKind: "story", SplitDone: true, Color: "#245789", SwimlaneTitle: "Delivery", Blocked: true, BlockedReason: "Waiting for review", Labels: []string{"affects:1.0", "Bug"}, CustomFields: jsObject{{"Jira votes", int32(3)}}},
 		{CardID: "b", CustomFields: jsObject{{"Jira votes", "not a count"}}},
 	}}
 	raw := jsJSON(formatJira(d), "")
@@ -1788,7 +1789,7 @@ func TestJiraVotesAndAffectedVersionsRoundTrip(t *testing.T) {
 		t.Fatal(err)
 	}
 	tasks := importTasks(parsed)
-	if jsGet(tasks[0], "card_kind") != "story" || jsGet(tasks[0], "splitDone") != true || jsGet(tasks[0], "color") != "#245789" {
+	if jsGet(tasks[0], "card_kind") != "story" || jsGet(tasks[0], "splitDone") != true || jsGet(tasks[0], "color") != "#245789" || jsGet(tasks[0], "swimlane_name") != "Delivery" {
 		t.Fatalf("reimported card kind, split completion or color: %v", tasks[0])
 	}
 	if jsGet(tasks[0], "blocked") != true || jsGet(tasks[0], "blocked_reason") != "Waiting for review" || jsGet(tasks[1], "blocked") != nil {

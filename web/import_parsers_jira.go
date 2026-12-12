@@ -451,7 +451,11 @@ func parseJira(data any) (jsObject, error) {
 		task.set("title", jsOr(title, "Imported issue"))
 		task.set("description", jiraDescriptionWithLinks(issue, fields, markdown))
 		task.set("column_name", column)
-		task.set("swimlane_name", "Default")
+		lane := strOf(jsGet(issue, "wekanSwimlane"))
+		if strings.TrimSpace(lane) == "" {
+			lane = "Default"
+		}
+		task.set("swimlane_name", lane)
 		for _, date := range [][2]string{{"duedate", "date_due"}, {"created", "date_creation"}, {"updated", "date_modification"}, {"resolutiondate", "date_end"}} {
 			value, defined := jsLookup(fields, date[0])
 			task.setDefined(date[1], jiraImportDate(value), defined)
@@ -776,11 +780,23 @@ func parseJira(data any) (jsObject, error) {
 			columns[i] = column
 		}
 	}
+	var lanes []any
+	seenLanes := map[string]bool{}
+	for _, task := range tasks {
+		lane := strOf(jsGet(task, "swimlane_name"))
+		if !seenLanes[lane] {
+			lanes = append(lanes, jsObject{{"name", lane}})
+			seenLanes[lane] = true
+		}
+	}
+	if len(lanes) == 0 {
+		lanes = []any{jsObject{{"name", "Default"}}}
+	}
 	closed, closedLosses := jiraClosedSprintPlans(closedSprints, issues, tasks, sprintField)
 	losses = append(losses, closedLosses...)
 	out := jsObject{
 		{"board", jsObject{{"name", jsOr(jsGet(jsGet(data, "board"), "name"), "Imported Jira Board")}}},
-		{"columns", columns}, {"swimlanes", []any{jsObject{{"name", "Default"}}}}, {"tasks", tasks}, {"unsupported", losses}, {"jira_releases", releases}, {"jira_sprints", sprints}, {"jira_closed_sprints", closed},
+		{"columns", columns}, {"swimlanes", lanes}, {"tasks", tasks}, {"unsupported", losses}, {"jira_releases", releases}, {"jira_sprints", sprints}, {"jira_closed_sprints", closed},
 	}
 	if estimate != nil {
 		if !estimateSeen && jsGet(jsGet(jsGet(data, "schema"), estimate.key), "type") != "number" {

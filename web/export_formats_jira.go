@@ -453,6 +453,7 @@ func formatJira(d extBoard) any {
 		issue.set("key", keys[i.CardID])
 		issue.set("wekanCardKind", jsOptional(i.CardKind))
 		issue.set("wekanCardColor", jsOptional(i.Color))
+		issue.set("wekanSwimlane", jsOptional(i.SwimlaneTitle))
 		if i.SplitDone {
 			issue.set("wekanSplitDone", true)
 		}
