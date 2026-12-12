@@ -57,10 +57,13 @@ func TestImportScoped(t *testing.T) {
 		"lists":     []any{map[string]any{"_id": "listX", "title": "L"}, map[string]any{"_id": "listY", "title": "New list"}},
 		"cards": []any{map[string]any{"_id": "cardX", "title": "planted", "listId": "listX", "swimlaneId": "laneX", "description": "D",
 			"dueAt": "2026-10-10T00:00:00.000Z", "reminderAt": "2026-10-09T09:00:00+01:00", "recurrenceInterval": "weekly", "watchers": []any{ann.ID, ann.ID, bob.ID}, "customFields": []any{map[string]any{"_id": "fieldFromFile1", "value": "XL"}}}},
-		"customFields":   []any{map[string]any{"_id": "fieldFromFile1", "name": "Size"}},
-		"comments":       []any{map[string]any{"_id": "cm1", "cardId": "cardX", "text": "a comment", "userId": bob.ID}},
-		"checklists":     []any{map[string]any{"_id": "cl1", "cardId": "cardX", "title": "Steps"}},
-		"checklistItems": []any{map[string]any{"_id": "ci1", "checklistId": "cl1", "cardId": "cardX", "title": "One", "assigneeId": ann.ID, "isFinished": true, "dueAt": "2026-10-10T09:00:00+01:00"}},
+		"customFields": []any{map[string]any{"_id": "fieldFromFile1", "name": "Size"}},
+		"comments":     []any{map[string]any{"_id": "cm1", "cardId": "cardX", "text": "a comment", "userId": bob.ID}},
+		"checklists":   []any{map[string]any{"_id": "cl1", "cardId": "cardX", "title": "Steps"}},
+		"checklistItems": []any{
+			map[string]any{"_id": "ci1", "checklistId": "cl1", "cardId": "cardX", "title": "One", "assigneeId": ann.ID, "isFinished": true, "dueAt": "2026-10-10T09:00:00+01:00"},
+			map[string]any{"_id": "ci2", "checklistId": "cl1", "cardId": "cardX", "title": "Outside assignee", "assigneeId": bob.ID},
+		},
 	}
 	call := func(target map[string]any, fields any) map[string]any {
 		raw, _ := json.Marshal([]any{target, doc, fields})
@@ -118,7 +121,7 @@ func TestImportScoped(t *testing.T) {
 		t.Errorf("the custom field by name: %v", got["customFields"])
 	}
 	var checklistItem bson.M
-	if err := w.db.Collection("checklistItems").FindOne(ctx, bson.M{"cardId": got["_id"]}).Decode(&checklistItem); err != nil || checklistItem["dueAt"] != nil || checklistItem["assigneeId"] != nil {
+	if err := w.db.Collection("checklistItems").FindOne(ctx, bson.M{"cardId": got["_id"], "title": "One"}).Decode(&checklistItem); err != nil || checklistItem["dueAt"] != nil || checklistItem["assigneeId"] != nil {
 		t.Fatalf("checklist item without Dates: %v, %v", checklistItem, err)
 	}
 	// A list's import: the document's lists after it, as new lists.
@@ -144,6 +147,12 @@ func TestImportScoped(t *testing.T) {
 	})
 	if err != nil || dueItems != 2 {
 		t.Fatalf("want two checklist imports with Dates: %d, %v", dueItems, err)
+	}
+	outsideItems, err := w.db.Collection("checklistItems").CountDocuments(ctx, bson.M{
+		"title": "Outside assignee", "assigneeId": bson.M{"$exists": false},
+	})
+	if err != nil || outsideItems != 3 {
+		t.Fatalf("want each outside assignee omitted: %d, %v", outsideItems, err)
 	}
 	count, err := w.db.Collection("cards").CountDocuments(ctx, bson.M{
 		"boardId": b.ID, "title": "planted", "recurrenceInterval": "weekly",
