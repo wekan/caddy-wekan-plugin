@@ -370,9 +370,9 @@ func formatJira(d extBoard) any {
 			o.set("displayName", r)
 			f.set("reporter", o)
 		}
-		if len(i.JiraWatchers) > 0 {
-			watchers := make([]jsObject, 0, len(i.JiraWatchers))
-			for _, name := range i.JiraWatchers {
+		if len(i.Watchers) > 0 {
+			watchers := make([]jsObject, 0, len(i.Watchers))
+			for _, name := range i.Watchers {
 				watchers = append(watchers, jsObject{{"name", name}})
 			}
 			f.set("watches", jsObject{{"watchCount", len(watchers)}, {"watchers", watchers}})

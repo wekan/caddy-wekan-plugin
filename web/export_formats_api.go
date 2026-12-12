@@ -494,6 +494,13 @@ func formatOpenProject(d extBoard) any {
 		}
 		entry.set("_links", links)
 		embedded := jsObject{}
+		if len(item.Watchers) > 0 {
+			watchers := make([]jsObject, 0, len(item.Watchers))
+			for _, name := range item.Watchers {
+				watchers = append(watchers, jsObject{{"login", name}})
+			}
+			embedded.set("watchers", jsObject{{"elements", watchers}})
+		}
 		if len(item.Comments) > 0 {
 			activities := make([]jsObject, 0, len(item.Comments))
 			for _, c := range item.Comments {

@@ -137,7 +137,7 @@ type extItem struct {
 	Timetracking                      jsObject   `json:"timetracking,omitempty"`
 	SprintID, ReleaseID               string     `json:"-"`
 	OpenProjectReleaseIDs             []string   `json:"-"`
-	JiraWatchers                      []string   `json:"-"`
+	Watchers                          []string   `json:"-"`
 	JiraWorklogs                      []jsObject `json:"-"`
 	TaigaStoryPoints                  *float64   `json:"-"`
 	JiraEstimate                      jsObject   `json:"-"`
@@ -352,7 +352,7 @@ func (s *Server) collectExternal(ctx context.Context, b *Board, u *User, format 
 				addUser(id)
 			}
 		}
-		if format == "jira" {
+		if format == "jira" || format == "openproject" {
 			for _, id := range stringsOf(c["watchers"]) {
 				addUser(id)
 			}
@@ -475,10 +475,10 @@ func (s *Server) collectExternal(ctx context.Context, b *Board, u *User, format 
 			it.JiraReleaseIDs = cardReleaseIds(c["scrum"])
 			it.JiraPastSprintIDs = stringsOf(asM(c["scrum"])["pastSprintIds"])
 		}
-		if format == "jira" && want.has("people") {
+		if (format == "jira" || format == "openproject") && want.has("people") {
 			for _, watcher := range stringsOf(c["watchers"]) {
-				if name := username[watcher]; name != "" && !slices.Contains(it.JiraWatchers, name) {
-					it.JiraWatchers = append(it.JiraWatchers, name)
+				if name := username[watcher]; name != "" && !slices.Contains(it.Watchers, name) {
+					it.Watchers = append(it.Watchers, name)
 				}
 			}
 		}

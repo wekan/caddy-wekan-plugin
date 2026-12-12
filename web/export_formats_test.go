@@ -1308,6 +1308,28 @@ func TestOpenProjectExportDescriptionSelection(t *testing.T) {
 	}
 }
 
+func TestOpenProjectExportWatchers(t *testing.T) {
+	w := newTestWeKan(t)
+	ann := w.seedUser(t, "ann", "pw")
+	token := login(t, w, "ann")
+	board := newRESTBoard(t, w, token, "Project")
+	ctx := context.Background()
+	if _, err := w.db.Collection("cards").UpdateOne(ctx, bson.M{"_id": board.Card}, bson.M{"$set": bson.M{"watchers": bson.A{ann.ID, ann.ID}}}); err != nil {
+		t.Fatal(err)
+	}
+	for _, fields := range []string{"people", "description"} {
+		var result json.RawMessage
+		call(t, "GET", w.srv.URL+"/api/boards/"+board.ID+"/export/openproject?fields="+fields, token, "", &result)
+		if fields == "people" {
+			if !bytes.Contains(result, []byte(`"watchers":{"elements":[{"login":"ann"}]}`)) {
+				t.Fatalf("expected one watcher: %s", result)
+			}
+		} else if bytes.Contains(result, []byte(`"watchers"`)) {
+			t.Fatalf("unselected watchers present: %s", result)
+		}
+	}
+}
+
 func TestOpenProjectExportBoardTitle(t *testing.T) {
 	var d extBoard
 	d.Board.Title = "Project & planning"
