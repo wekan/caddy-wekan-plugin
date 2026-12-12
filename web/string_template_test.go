@@ -119,6 +119,7 @@ func TestTemplateRegexWideCharacterClass(t *testing.T) {
 	value := strings.Repeat("12", 599) + "89!"
 	for _, pattern := range []string{
 		`^(?<last>[0-9]{2}){600}!$`,
+		`^(?<last>[[:digit:]]{2}){600}!$`,
 		`^(?<last>\d{2}){600}!$`,
 		`^(?<last>[\dA-Z]{2}){600}!$`,
 	} {
