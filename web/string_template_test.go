@@ -158,6 +158,19 @@ func TestTemplateRegexWideUnicodeAtom(t *testing.T) {
 	}
 }
 
+func TestTemplateRegexWideAlternativesWithLiteralPipes(t *testing.T) {
+	pattern := `^\|{1200}(left)$|^[b|]{1300}(right)$`
+	for _, test := range []struct{ value, want string }{
+		{strings.Repeat("|", 1200) + "left", "left:"},
+		{strings.Repeat("b", 1299) + "|right", ":right"},
+	} {
+		got, ok := templateRegexReplace(test.value, pattern, "", "$1:$2")
+		if !ok || got != test.want {
+			t.Fatalf("literal pipe alternative: output length %d, ok = %v", len(got), ok)
+		}
+	}
+}
+
 func TestTemplateRegexWideRepeatAlternatives(t *testing.T) {
 	for _, test := range []struct{ value, want string }{
 		{strings.Repeat("a", 1200) + "left", "left:"},
