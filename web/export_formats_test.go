@@ -1775,7 +1775,7 @@ func TestJiraExportWatchersFollowPeopleSelection(t *testing.T) {
 func TestJiraVotesAndAffectedVersionsRoundTrip(t *testing.T) {
 	incomplete := false
 	d := extBoard{Items: []extItem{
-		{CardID: "a", CardKind: "story", SplitDone: true, JiraStatusCategory: "done", PortableDueComplete: &incomplete, StartAt: "2026-12-02T08:00:00.000Z", Recurrence: "weekly", Color: "#245789", SwimlaneTitle: "Delivery", Blocked: true, BlockedReason: "Waiting for review", Labels: []string{"affects:1.0", "Bug"}, CustomFields: jsObject{{"Jira votes", int32(3)}}},
+		{CardID: "a", CardKind: "story", SplitDone: true, JiraStatusCategory: "done", PortableDueComplete: &incomplete, StartAt: "2026-12-02T08:00:00.000Z", Recurrence: "weekly", Watchers: []string{"reviewer"}, Color: "#245789", SwimlaneTitle: "Delivery", Blocked: true, BlockedReason: "Waiting for review", Labels: []string{"affects:1.0", "Bug"}, CustomFields: jsObject{{"Jira votes", int32(3)}}},
 		{CardID: "b", CustomFields: jsObject{{"Jira votes", "not a count"}}},
 	}}
 	raw := jsJSON(formatJira(d), "")
@@ -1797,6 +1797,9 @@ func TestJiraVotesAndAffectedVersionsRoundTrip(t *testing.T) {
 	}
 	if date, ok := importedDate(jsGet(tasks[0], "date_started")); !ok || jsDate(date) != jsDate(time.Date(2026, 12, 2, 8, 0, 0, 0, time.UTC)) || jsGet(tasks[0], "recurrence_interval") != "weekly" {
 		t.Fatalf("reimported portable dates: %v", tasks[0])
+	}
+	if !reflect.DeepEqual(jsGet(tasks[0], "watchers"), []any{"reviewer"}) {
+		t.Fatalf("reimported watchers: %v", tasks[0])
 	}
 	if jsGet(tasks[0], "due_complete") != false {
 		t.Fatalf("explicit incomplete date should override Jira Done status: %v", tasks[0])

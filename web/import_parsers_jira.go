@@ -661,6 +661,23 @@ func parseJira(data any) (jsObject, error) {
 				task.set("blocked_reason", reason)
 			}
 		}
+		watcherList := jsGet(issue, "watchers")
+		watchers, ok := watcherList.([]any)
+		if !ok {
+			watchers, ok = jsGet(watcherList, "watchers").([]any)
+		}
+		if !ok {
+			watchers, _ = jsGet(jsGet(fields, "watches"), "watchers").([]any)
+		}
+		var names []any
+		for _, watcher := range watchers {
+			if name, _ := jsOrDefined(watcher, "accountId", "name", "key", "emailAddress", "displayName"); strOf(name) != "" && !containsAny(names, name) {
+				names = append(names, name)
+			}
+		}
+		if len(names) > 0 {
+			task.set("watchers", names)
+		}
 		tasks = append(tasks, task)
 	}
 	sort.SliceStable(ranked, func(i, j int) bool { return ranked[i].rank < ranked[j].rank })
