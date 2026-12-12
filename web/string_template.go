@@ -122,10 +122,10 @@ var nestedExactLiteral = regexp.MustCompile(`^([\p{L}\p{M}\p{N}_]*)\((\?:|\?<[A-
 
 var wideLiteralRepeat = regexp.MustCompile(`^([\p{L}\p{M}\p{N}_]*?)(\((?:\?:|\?<[A-Za-z_][A-Za-z0-9_]*>)?)?(` + templateRepeatAtom + `)(\{[0-9]{1,5}(?:,[0-9]{0,5})?\}\??)(\))?([\p{L}\p{M}\p{N}_]*)$`)
 
-// A sequence can contain several wide standalone repeats. Tokenize the
+// A sequence can contain several wide repeats. Tokenize the
 // supported syntax so escapes and character classes stay intact.
 var templateRepeatSequenceToken = regexp.MustCompile(`^(?:` +
-	`\((?:\?:|\?<[A-Za-z_][A-Za-z0-9_]*>)?(?:` + templateRepeatAtom + `)\{[0-9]{1,5}(?:,[0-9]{0,5})?\}\??\)|` +
+	`\((?:\?:|\?<[A-Za-z_][A-Za-z0-9_]*>)?(?:` + templateRepeatAtom + `)\{[0-9]{1,5}(?:,[0-9]{0,5})?\}\??\)(?:\{[0-9]{1,5}(?:,[0-9]{0,5})?\}\??)?|` +
 	`(?:` + templateRepeatAtom + `)\{[0-9]{1,5}(?:,[0-9]{0,5})?\}\??|` +
 	`[\p{L}\p{M}\p{N}_!,:;^$-])`)
 

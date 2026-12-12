@@ -164,6 +164,10 @@ func TestTemplateRegexTwoWideRepeats(t *testing.T) {
 	if !ok || got != "["+right+":"+left+"]" {
 		t.Fatalf("two wide repeats: output length %d, ok = %v", len(got), ok)
 	}
+	got, ok = templateRegexReplace(left+":"+right, `^(?<left>a{2}){600}:(?<right>b{1300})$`, "", "[$<left>:$<right>]")
+	if !ok || got != "[aa:"+right+"]" {
+		t.Fatalf("nested and standalone repeats: output length %d, ok = %v", len(got), ok)
+	}
 }
 
 func TestTemplateRegexWideRepeatWithLiteralSuffix(t *testing.T) {
