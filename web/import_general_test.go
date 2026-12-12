@@ -582,7 +582,7 @@ func TestImportOpenProjectPlanning(t *testing.T) {
 	w.seedUser(t, "ann", "pw")
 	c := w.client(t)
 	body(t, w.signIn(t, c, "ann", "pw"))
-	const payload = `{"wekanListLimits":[{"title":"Empty list","value":7,"enabled":false,"soft":true}],"wekanListColors":[{"title":"Empty list","color":"#994466"}],"wekanLists":["Empty list","Review"],"wekanSwimlaneColors":[{"title":"Empty lane","color":"#245789"}],"wekanSwimlanes":["Empty lane","Delivery"],"_links":{"self":{"title":"OpenProject planning"}},"_embedded":{
+	const payload = `{"wekanBoardLabels":[{"name":"Unused","color":"#012345"}],"wekanListLimits":[{"title":"Empty list","value":7,"enabled":false,"soft":true}],"wekanListColors":[{"title":"Empty list","color":"#994466"}],"wekanLists":["Empty list","Review"],"wekanSwimlaneColors":[{"title":"Empty lane","color":"#245789"}],"wekanSwimlanes":["Empty lane","Delivery"],"_links":{"self":{"title":"OpenProject planning"}},"_embedded":{
 	  "versions":[{"id":3,"name":"Release","status":"closed","endDate":"2026-11-20"},{"id":6,"name":"Unassigned version","status":"open","startDate":"2026-12-01","endDate":"2026-12-10"},{"id":5,"name":"Next","status":"closed"}],
 	  "sprints":{"elements":[{"id":2,"name":"Current","description":{"raw":"Goal"},"_links":{"status":{"href":"urn:openproject-org:api:v3:sprints:status:active"}}},{"id":7,"name":"Unassigned sprint","startDate":"2026-12-01","finishDate":"2026-12-10","_links":{"status":{"href":"urn:openproject-org:api:v3:sprints:status:in_planning"}}}]},
 	  "elements":[{"id":1,"subject":"Later","position":5,"_links":{"version":{"href":"/api/v3/versions/3"},"targetVersions":[]}},{"id":2,"subject":"Earlier","wekanListName":"Review","wekanSwimlane":"Delivery","updatedAt":"2026-12-01T11:00:00+01:00","dueDate":"2026-12-10","wekanCardColor":"#245789","wekanLabels":["Ready"],"wekanLabelColors":[{"name":"Ready","color":"#994466"}],"wekanChecklists":[{"title":"Review","items":[{"title":"Done","done":true,"assignee":"Checklist reviewer","due":"2026-12-10T12:00:00Z"},{"title":"Pending","done":false}]},{"title":"Empty checklist","items":[]}],"wekanDueComplete":true,"wekanEndAt":"2026-12-02T10:00:00Z","wekanReceivedAt":"2026-12-01T10:00:00Z","_embedded":{"targetVersions":{"elements":[{"id":4,"name":"Next","status":"locked","sharing":"tree"}]}},"position":2,"spentTime":"PT1H30M","storyPoints":0,
@@ -629,10 +629,11 @@ func TestImportOpenProjectPlanning(t *testing.T) {
 		t.Fatalf("empty checklist: %v", err)
 	}
 	labels, _ := board["labels"].(bson.A)
-	if len(labels) != 1 || asM(labels[0])["name"] != "Ready" || asM(labels[0])["color"] != "#994466" {
+	if len(labels) != 2 || asM(labels[0])["name"] != "Unused" || asM(labels[0])["color"] != "#012345" ||
+		asM(labels[1])["name"] != "Ready" || asM(labels[1])["color"] != "#994466" {
 		t.Fatalf("board labels: %v", labels)
 	}
-	if ids := stringsOf(card["labelIds"]); len(ids) != 1 || ids[0] != asM(labels[0])["_id"] {
+	if ids := stringsOf(card["labelIds"]); len(ids) != 1 || ids[0] != asM(labels[1])["_id"] {
 		t.Fatalf("card labels: %v", ids)
 	}
 	var checklist bson.M

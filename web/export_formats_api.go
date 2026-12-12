@@ -501,6 +501,15 @@ func formatOpenProject(d extBoard) any {
 	}
 	embedded.set("elements", elements)
 	out := jsObject{{"_embedded", embedded}}
+	labels := []jsObject{}
+	for _, label := range d.Board.Labels {
+		if label.Name != "" {
+			labels = append(labels, jsObject{{"name", label.Name}, {"color", label.Color}})
+		}
+	}
+	if len(labels) > 0 {
+		out.set("wekanBoardLabels", labels)
+	}
 	lists := []string{}
 	listColors := []jsObject{}
 	listLimits := []jsObject{}

@@ -188,7 +188,17 @@ func (s *Server) importGeneral(ctx context.Context, u *User, doc any, source str
 	// a color - on the tag, or in label_colors.
 	sourceColors, _ := jsGet(doc, "label_colors").(jsObject)
 	b.Labels = nil
-	for _, l := range planImportedLabels(tasks, allowedColors) {
+	labelTasks := tasks
+	if labels, ok := jsGet(doc, "openproject_board_labels").([]any); source == "openproject" && ok {
+		tags := []any{}
+		for _, label := range labels {
+			if name := strOf(jsGet(label, "name")); strings.TrimSpace(name) != "" {
+				tags = append(tags, jsObject{{"name", name}, {"color", jsGet(label, "color")}})
+			}
+		}
+		labelTasks = append([]any{jsObject{{"tags", tags}}}, tasks...)
+	}
+	for _, l := range planImportedLabels(labelTasks, allowedColors) {
 		color := l.Color
 		if named, ok := jsGet(sourceColors, l.Name).(string); ok && color == "black" && contains(allowedColors, named) {
 			color = named

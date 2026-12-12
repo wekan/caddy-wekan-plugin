@@ -1254,7 +1254,7 @@ func TestOpenProjectExportPlanningAndFields(t *testing.T) {
 			{CardID: "b", SprintID: "cancelled"},
 		},
 	}
-	d.Board.Labels = []Label{{ID: "ready", Name: "Ready", Color: "#994466"}}
+	d.Board.Labels = []Label{{ID: "ready", Name: "Ready", Color: "#994466"}, {ID: "unused", Name: "Unused", Color: "#012345"}}
 	raw := string(jsJSON(formatOpenProject(d), ""))
 	for _, want := range []string{
 		`"schemas":[{"customField1":{"name":"Ready"},"customField2":{"name":"Points"}}]`,
@@ -1266,6 +1266,7 @@ func TestOpenProjectExportPlanningAndFields(t *testing.T) {
 		`"wekanSwimlanes":["Delivery","Empty lane"]`,
 		`"wekanLists":["Empty list","Review"]`,
 		`"wekanLabels":["Ready"],"wekanLabelColors":[{"name":"Ready","color":"#994466"}]`,
+		`"wekanBoardLabels":[{"name":"Ready","color":"#994466"},{"name":"Unused","color":"#012345"}]`,
 		`"wekanChecklists":[{"title":"Review","items":[{"assignee":"reviewer","due":"2026-12-10T12:00:00.000Z","title":"Done","done":true}]}]`,
 		`"wekanListLimits":[{"title":"Empty list","value":7,"enabled":false,"soft":true}]`,
 		`"wekanListColors":[{"title":"Empty list","color":"#994466"}]`,

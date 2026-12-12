@@ -231,6 +231,9 @@ func (s *Server) collectExternal(ctx context.Context, b *Board, u *User, format 
 	linearArchive := format == "linear" && len(includeArchived) > 0 && includeArchived[0]
 	var out extBoard
 	out.Board.ID, out.Board.Title, out.Board.Labels = b.ID, b.Title, b.Labels
+	if format == "openproject" && !want.has("labels") {
+		out.Board.Labels = nil
+	}
 	if (format == "pivotal" || format == "linear" || format == "openproject" || format == "gitlab" || format == "taiga" || format == "jira") && want.has("scrum") {
 		filter := bson.M{"boardId": eq(b.ID), "state": bson.M{"$ne": "cancelled"}}
 		out.Sprints = s.findDocs(ctx, "scrumSprints", filter, options.Find().SetSort(bson.D{{Key: "plannedStart", Value: 1}, {Key: "name", Value: 1}, {Key: "_id", Value: 1}}))
