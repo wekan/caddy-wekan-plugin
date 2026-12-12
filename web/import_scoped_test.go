@@ -70,7 +70,7 @@ func TestImportScoped(t *testing.T) {
 		map[string]any{"boardId": b.ID, "cardId": b.Card},
 		map[string]any{
 			"cards": []any{
-				map[string]any{"_id": "owner", "title": "Checklist owner"},
+				map[string]any{"_id": "owner", "title": "Checklist owner", "parentId": "other", "cardDependencies": []any{map[string]any{"cardId": "other", "type": "blocks"}, map[string]any{"cardId": b.Card}}},
 				map[string]any{"_id": "other", "title": "Other imported card"},
 			},
 			"checklists": []any{map[string]any{"_id": "list", "cardId": "owner", "title": "Mismatch fixture"}},
@@ -80,7 +80,7 @@ func TestImportScoped(t *testing.T) {
 				map[string]any{"_id": "invalid", "checklistId": "list", "cardId": "other", "title": "Mismatched item"},
 			},
 		},
-		[]string{"checklists"},
+		[]string{"checklists", "subtasks", "dependencies"},
 	})
 	response, err := c.Post(w.srv.URL+"/_methods/importScoped", "application/json", strings.NewReader(string(mismatch)))
 	if err != nil {
@@ -101,6 +101,12 @@ func TestImportScoped(t *testing.T) {
 	checklistOnly := w.s.findDoc(ctx, "checklistItems", bson.M{"boardId": b.ID, "title": "Checklist-only item"})
 	if linked["_id"] == nil || matching["linkedCardId"] != linked["_id"] || checklistOnly["linkedCardId"] != nil {
 		t.Fatalf("checklist links: linked card %v, matching item %v, checklist-only item %v", linked, matching, checklistOnly)
+	}
+
+	owner := w.s.findDoc(ctx, "cards", bson.M{"boardId": b.ID, "title": "Checklist owner"})
+	deps, _ := owner["cardDependencies"].([]any)
+	if owner["parentId"] != linked["_id"] || len(deps) != 1 || asM(deps[0])["cardId"] != linked["_id"] || asM(deps[0])["type"] != "blocks" {
+		t.Fatalf("scoped card relations: %v", owner)
 	}
 
 	call := func(target map[string]any, fields any) map[string]any {

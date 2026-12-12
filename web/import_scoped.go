@@ -473,6 +473,47 @@ func (si *scopedImporter) importCards(ctx context.Context) error {
 		si.cardAt[id] = [2]string{listID, laneID}
 		si.counts["cards"]++
 	}
+	tasks := make([]any, 0, len(cards))
+	importedIDs := make([]string, 0, len(cards))
+	for _, card := range cards {
+		ref := rowStr(card, "_id")
+		id := si.cardIDs[ref]
+		if id == "" || ref == "" {
+			continue
+		}
+		task := jsObject{{"ref", ref}}
+		if parent := rowStr(card, "parentId"); si.want.has("subtasks") && parent != "" {
+			task.set("parent_ref", parent)
+		}
+		if rows, ok := card["cardDependencies"].([]any); si.want.has("dependencies") && ok {
+			var deps []any
+			for _, row := range rows {
+				if dep, ok := row.(map[string]any); ok {
+					deps = append(deps, jsObject{{"ref", rowStr(dep, "cardId")}, {"type", rowStr(dep, "type")}})
+				}
+			}
+			task.set("dependencies", deps)
+		}
+		tasks = append(tasks, task)
+		importedIDs = append(importedIDs, id)
+	}
+	links := planImportedLinks(tasks)
+	for _, link := range links.Parents {
+		if _, err := si.s.db.Collection("cards").UpdateOne(ctx, bson.M{"_id": eq(importedIDs[link.Index])},
+			bson.M{"$set": bson.M{"parentId": importedIDs[link.Parent]}}); err != nil {
+			return err
+		}
+	}
+	for _, link := range links.Dependencies {
+		deps := make(bson.A, 0, len(link.Deps))
+		for _, dep := range link.Deps {
+			deps = append(deps, dependency{CardID: importedIDs[dep.Target], Type: dep.Type, Color: defaultDependencyColor, Icon: defaultDependencyIcon})
+		}
+		if _, err := si.s.db.Collection("cards").UpdateOne(ctx, bson.M{"_id": eq(importedIDs[link.Index])},
+			bson.M{"$set": bson.M{"cardDependencies": deps}}); err != nil {
+			return err
+		}
+	}
 	if err := si.importChecklists(ctx); err != nil {
 		return err
 	}
