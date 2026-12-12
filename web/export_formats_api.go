@@ -453,17 +453,22 @@ func formatOpenProject(d extBoard) any {
 			entry.set(fields[field.Key], field.Value)
 		}
 		links := jsObject{{"status", jsObject{{"title", item.ListTitle}}}}
-		priorities := map[string]struct{}{}
-		for _, label := range item.Labels {
-			if title, ok := strings.CutPrefix(label, "priority:"); ok {
-				if title = jsTrim(title); title != "" {
-					priorities[title] = struct{}{}
+		for _, field := range []struct{ key, prefix string }{
+			{"projectPhase", "OpenProject phase: "},
+			{"priority", "priority:"},
+		} {
+			titles := map[string]struct{}{}
+			for _, label := range item.Labels {
+				if title, ok := strings.CutPrefix(label, field.prefix); ok {
+					if title = jsTrim(title); title != "" {
+						titles[title] = struct{}{}
+					}
 				}
 			}
-		}
-		if len(priorities) == 1 {
-			for title := range priorities {
-				links.set("priority", jsObject{{"title", title}})
+			if len(titles) == 1 {
+				for title := range titles {
+					links.set(field.key, jsObject{{"title", title}})
+				}
 			}
 		}
 		if link := versionLinks[item.ReleaseID]; link != nil {

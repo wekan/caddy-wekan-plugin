@@ -1372,7 +1372,7 @@ func TestOpenProjectExportLocalParentMarker(t *testing.T) {
 	}
 }
 
-func TestOpenProjectExportPriorityLink(t *testing.T) {
+func TestOpenProjectExportSingleLabelLinks(t *testing.T) {
 	for _, tc := range []struct {
 		labels []string
 		want   bool
@@ -1381,8 +1381,12 @@ func TestOpenProjectExportPriorityLink(t *testing.T) {
 		{[]string{"priority:High", "priority:Low"}, false},
 		{[]string{"Priority:High", "priority: "}, false},
 	} {
-		d := extBoard{Items: []extItem{{CardID: "card", Labels: tc.labels}}}
+		labels := append(tc.labels, "OpenProject phase: Delivery", "OpenProject phase: Delivery")
+		d := extBoard{Items: []extItem{{CardID: "card", Labels: labels}}}
 		raw := jsJSON(formatOpenProject(d), "")
+		if !bytes.Contains(raw, []byte(`"projectPhase":{"title":"Delivery"}`)) {
+			t.Fatalf("missing project phase: %s", raw)
+		}
 		if got := bytes.Contains(raw, []byte(`"priority":{"title":"High"}`)); got != tc.want {
 			t.Errorf("labels %q: priority link present = %t, want %t", tc.labels, got, tc.want)
 		}
