@@ -583,9 +583,9 @@ func TestImportOpenProjectPlanning(t *testing.T) {
 	c := w.client(t)
 	body(t, w.signIn(t, c, "ann", "pw"))
 	const payload = `{"_links":{"self":{"title":"OpenProject planning"}},"_embedded":{
-	  "versions":[{"id":3,"name":"Release","status":"closed","endDate":"2026-11-20"},{"id":4,"name":"Next","status":"open"}],
+	  "versions":[{"id":3,"name":"Release","status":"closed","endDate":"2026-11-20"}],
 	  "sprints":{"elements":[{"id":2,"name":"Current","description":{"raw":"Goal"},"_links":{"status":{"href":"urn:openproject-org:api:v3:sprints:status:active"}}}]},
-	  "elements":[{"id":1,"subject":"Later","position":5,"_links":{"version":{"href":"/api/v3/versions/3"},"targetVersions":[]}},{"id":2,"subject":"Earlier","position":2,"spentTime":"PT1H30M","storyPoints":0,
+	  "elements":[{"id":1,"subject":"Later","position":5,"_links":{"version":{"href":"/api/v3/versions/3"},"targetVersions":[]}},{"id":2,"subject":"Earlier","_embedded":{"targetVersions":{"elements":[{"id":4,"name":"Next","status":"open"}]}},"position":2,"spentTime":"PT1H30M","storyPoints":0,
 	    "_links":{"version":{"href":"/api/v3/versions/4"},"targetVersions":[{"href":"/api/v3/versions/3"},{"href":"/api/v3/versions/4"},{"href":"/api/v3/versions/3"}],"sprint":{"href":"/api/v3/sprints/2"}}}]}}`
 	res, err := c.PostForm(w.srv.URL+"/import/openproject", url.Values{"text": {payload}})
 	if err != nil {

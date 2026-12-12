@@ -319,6 +319,11 @@ func openProjectImportPlanning(doc *jsObject, elements, tasks []any, data any) {
 		}
 		for _, item := range elements {
 			keep(jsGet(jsGet(item, "_embedded"), kind))
+			if kind == "version" {
+				for _, resource := range embeddedElements(item, "targetVersions") {
+					keep(resource)
+				}
+			}
 		}
 		var records []any
 		seen := map[string]bool{}
