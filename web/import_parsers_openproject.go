@@ -221,12 +221,6 @@ func parseOpenProject(data any) (jsObject, error) {
 		if t, ok := halTitle(jsGet(links, "type")); ok {
 			tags = append(tags, t)
 		}
-		if phase, ok := halTitle(jsGet(links, "projectPhase")); ok {
-			tags = append(tags, "OpenProject phase: "+phase)
-		}
-		if t, ok := halTitle(jsGet(links, "priority")); ok && jsTruthy(jsGet(links, "priority")) {
-			tags = append(tags, "priority:"+t)
-		}
 		addLabel := func(link any, prefix string) {
 			title := jsTrim(strOf(jsGet(link, "title")))
 			if title == "" {
@@ -240,6 +234,8 @@ func parseOpenProject(data any) (jsObject, error) {
 			}
 			tags = append(tags, label)
 		}
+		addLabel(jsGet(links, "projectPhase"), "OpenProject phase: ")
+		addLabel(jsGet(links, "priority"), "priority:")
 		if observed, ok := jsGet(links, "observedInVersions").([]any); ok {
 			for _, row := range observed {
 				if jsTrim(strOf(jsGet(row, "title"))) == "" {
