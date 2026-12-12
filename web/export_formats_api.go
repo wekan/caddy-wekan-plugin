@@ -407,6 +407,15 @@ func formatOpenProject(d extBoard) any {
 		if link := versionLinks[item.ReleaseID]; link != nil {
 			links.set("version", link)
 		}
+		if len(item.OpenProjectReleaseIDs) > 0 {
+			targets := []jsObject{}
+			for _, id := range item.OpenProjectReleaseIDs {
+				if link := versionLinks[id]; link != nil {
+					targets = append(targets, link)
+				}
+			}
+			links.set("targetVersions", targets)
+		}
 		if link := sprintLinks[item.SprintID]; link != nil {
 			links.set("sprint", link)
 		}

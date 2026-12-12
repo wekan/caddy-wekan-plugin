@@ -1240,21 +1240,24 @@ func TestOpenProjectExportPlanningAndFields(t *testing.T) {
 			{"_id": "cancelled", "state": "cancelled"},
 			{"_id": "sprint", "state": "active", "name": "Delivery", "goal": "Ship"},
 		},
-		Releases: []map[string]any{{"_id": "release", "state": "released", "name": "1.0"}},
+		Releases: []map[string]any{{"_id": "release", "state": "released", "name": "1.0"},
+			{"_id": "next", "state": "planned", "name": "2.0"}},
 		Items: []extItem{
 			{CardID: "a", SprintID: "sprint", ReleaseID: "release", BacklogRank: &rank,
-				CustomFields: jsObject{{"Ready", false}, {"Points", 0}},
-				Dependencies: []extDependency{{CardID: "b", Type: "is-blocked-by"}}},
+				OpenProjectReleaseIDs: []string{"release", "missing", "next"},
+				CustomFields:          jsObject{{"Ready", false}, {"Points", 0}},
+				Dependencies:          []extDependency{{CardID: "b", Type: "is-blocked-by"}}},
 			{CardID: "b", SprintID: "cancelled"},
 		},
 	}
 	raw := string(jsJSON(formatOpenProject(d), ""))
 	for _, want := range []string{
 		`"schemas":[{"customField1":{"name":"Ready"},"customField2":{"name":"Points"}}]`,
-		`"versions":[{"_type":"Version","id":1,"name":"1.0","status":"closed"}]`,
+		`"versions":[{"_type":"Version","id":1,"name":"1.0","status":"closed"}`,
 		`"sprints":[{"_type":"Sprint","id":1,"name":"Delivery","description":{"raw":"Ship"}`,
 		`"position":1,"customField1":false,"customField2":0`,
 		`"version":{"href":"/api/v3/versions/1","title":"1.0"}`,
+		`"targetVersions":[{"href":"/api/v3/versions/1","title":"1.0"},{"href":"/api/v3/versions/2","title":"2.0"}]`,
 		`"sprint":{"href":"/api/v3/sprints/1","title":"Delivery"}`,
 		`"from":{"href":"/api/v3/work_packages/1"},"to":{"href":"/api/v3/work_packages/2"}`,
 	} {
