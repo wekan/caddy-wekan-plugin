@@ -127,7 +127,7 @@ var wideLiteralRepeat = regexp.MustCompile(`^([\p{L}\p{M}\p{N}_]*?)(\((?:\?:|\?<
 var templateRepeatSequenceToken = regexp.MustCompile(`^(?:` +
 	`\((?:\?:|\?<[A-Za-z_][A-Za-z0-9_]*>)?(?:` + templateRepeatAtom + `)\{[0-9]{1,5}(?:,[0-9]{0,5})?\}\??\)(?:\{[0-9]{1,5}(?:,[0-9]{0,5})?\}\??)?|` +
 	`(?:` + templateRepeatAtom + `)\{[0-9]{1,5}(?:,[0-9]{0,5})?\}\??|` +
-	`\\[Az]|\([\p{L}\p{M}\p{N}_]+\)|[\p{L}\p{M}\p{N}_!,:;^$|-])`)
+	`\\[Az]|\((?:\?:|\?<[A-Za-z_][A-Za-z0-9_]*>)?(?:[\p{L}\p{M}\p{N}_]|\\[.*+?()\[\]{}^$|\\])+\)|[\p{L}\p{M}\p{N}_!,:;^$|-])`)
 
 func flattenTemplateRepeatSequence(pattern string) (string, bool) {
 	var rewritten strings.Builder

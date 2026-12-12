@@ -188,6 +188,14 @@ func TestTemplateRegexWideRepeatAlternatives(t *testing.T) {
 	}
 }
 
+func TestTemplateRegexWideRepeatWithNamedDelimiter(t *testing.T) {
+	value := strings.Repeat("a", 1200) + "."
+	got, ok := templateRegexReplace(value, `^(?<run>a{1200})(?<delimiter>\.)$`, "", "[$<delimiter>]")
+	if !ok || got != "[.]" {
+		t.Fatalf("named delimiter: output length %d, ok = %v", len(got), ok)
+	}
+}
+
 func TestTemplateRegexWideRepeatWithNumberedCaptures(t *testing.T) {
 	value := "start" + strings.Repeat("a", 1200) + "end"
 	got, ok := templateRegexReplace(value, `^(start)(a{1200})(end)$`, "", "$3:$1")
