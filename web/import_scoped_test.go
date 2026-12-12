@@ -59,7 +59,7 @@ func TestImportScoped(t *testing.T) {
 			"dueAt": "2026-10-10T00:00:00.000Z", "dueComplete": true, "reminderAt": "2026-10-09T09:00:00+01:00", "recurrenceInterval": "weekly", "watchers": []any{ann.ID, ann.ID, bob.ID}, "customFields": []any{map[string]any{"_id": "fieldFromFile1", "value": "XL"}}}},
 		"customFields": []any{map[string]any{"_id": "fieldFromFile1", "name": "Size"}},
 		"comments":     []any{map[string]any{"_id": "cm1", "cardId": "cardX", "text": "a comment", "userId": bob.ID}},
-		"checklists":   []any{map[string]any{"_id": "cl1", "cardId": "cardX", "title": "Steps", "hideCheckedChecklistItems": true, "hideAllChecklistItems": false}},
+		"checklists":   []any{map[string]any{"_id": "cl1", "cardId": "cardX", "title": "Steps", "hideCheckedChecklistItems": true, "hideAllChecklistItems": false, "showChecklistAtMinicard": true, "dueAt": "2026-10-10", "finishedAt": "2026-10-09"}},
 		"checklistItems": []any{
 			map[string]any{"_id": "ci1", "checklistId": "cl1", "cardId": "cardX", "title": "One", "assigneeId": ann.ID, "isFinished": true, "dueAt": "2026-10-10T09:00:00+01:00"},
 			map[string]any{"_id": "ci2", "checklistId": "cl1", "cardId": "cardX", "title": "Outside assignee", "assigneeId": bob.ID},
@@ -125,7 +125,7 @@ func TestImportScoped(t *testing.T) {
 	}
 	var checklist bson.M
 	if err := w.db.Collection("checklists").FindOne(ctx, bson.M{"cardId": got["_id"]}).Decode(&checklist); err != nil ||
-		checklist["hideCheckedChecklistItems"] != true || checklist["hideAllChecklistItems"] != false {
+		checklist["hideCheckedChecklistItems"] != true || checklist["hideAllChecklistItems"] != false || checklist["showChecklistAtMinicard"] != true || checklist["dueAt"] != nil || checklist["finishedAt"] != nil {
 		t.Fatalf("checklist visibility: %v, %v", checklist, err)
 	}
 	var checklistItem bson.M
@@ -149,6 +149,13 @@ func TestImportScoped(t *testing.T) {
 	}
 	if n, _ := w.db.Collection("lists").CountDocuments(ctx, bson.M{"boardId": b.ID, "title": "L"}); n != before {
 		t.Errorf("negative: a list of the same title is reused, not made again: %d -> %d", before, n)
+	}
+	datedChecklists, err := w.db.Collection("checklists").CountDocuments(ctx, bson.M{
+		"title": "Steps", "dueAt": time.Date(2026, 10, 10, 0, 0, 0, 0, time.UTC),
+		"finishedAt": time.Date(2026, 10, 9, 0, 0, 0, 0, time.UTC),
+	})
+	if err != nil || datedChecklists != 2 {
+		t.Fatalf("want two dated checklist imports: %d, %v", datedChecklists, err)
 	}
 	dueItems, err := w.db.Collection("checklistItems").CountDocuments(ctx, bson.M{
 		"title": "One", "assigneeId": ann.ID, "dueAt": time.Date(2026, 10, 10, 8, 0, 0, 0, time.UTC),

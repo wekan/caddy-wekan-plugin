@@ -541,9 +541,16 @@ func (si *scopedImporter) importChecklists(ctx context.Context) error {
 		if h, ok := cl["hideCheckedItems"].(bool); ok {
 			doc["hideCheckedItems"] = h
 		}
-		for _, field := range []string{"hideCheckedChecklistItems", "hideAllChecklistItems"} {
+		for _, field := range []string{"hideCheckedChecklistItems", "hideAllChecklistItems", "showChecklistAtMinicard"} {
 			if hidden, ok := cl[field].(bool); ok {
 				doc[field] = hidden
+			}
+		}
+		if si.want.has("dates") {
+			for _, field := range []string{"dueAt", "finishedAt"} {
+				if stamp, ok := importedDate(cl[field]); ok {
+					doc[field] = stamp
+				}
 			}
 		}
 		if _, err := si.s.db.Collection("checklists").InsertOne(ctx, doc); err != nil {
