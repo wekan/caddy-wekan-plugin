@@ -531,9 +531,14 @@ func (si *scopedImporter) importChecklists(ctx context.Context) error {
 		s, _ := it["sort"].(float64)
 
 		fin, _ := it["isFinished"].(bool)
-		if _, err := si.s.db.Collection("checklistItems").InsertOne(ctx, bson.M{"_id": randomID(), "cardId": cardID, "checklistId": clID, // inserted, not a filter
-			"title": rowStr(it, "title"), "isFinished": fin, "sort": s, "createdAt": now}); err != nil {
-
+		doc := bson.M{"_id": randomID(), "cardId": cardID, "checklistId": clID,
+			"title": rowStr(it, "title"), "isFinished": fin, "sort": s, "createdAt": now} // inserted, not a filter
+		if si.want.has("dates") {
+			if due, ok := importDate(it["dueAt"]); ok {
+				doc["dueAt"] = due
+			}
+		}
+		if _, err := si.s.db.Collection("checklistItems").InsertOne(ctx, doc); err != nil {
 			return err
 		}
 	}
