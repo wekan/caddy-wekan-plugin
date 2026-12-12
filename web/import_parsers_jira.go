@@ -629,6 +629,13 @@ func parseJira(data any) (jsObject, error) {
 		if rank := strOf(jsGet(fields, rankField)); rankField != "" && rank != "" {
 			ranked = append(ranked, rankedIssue{index, rank})
 		}
+		switch kind := strOf(jsGet(issue, "wekanCardKind")); kind {
+		case "story", "task":
+			task.set("card_kind", kind)
+		}
+		if jsGet(issue, "wekanSplitDone") == true {
+			task.set("splitDone", true)
+		}
 		tasks = append(tasks, task)
 	}
 	sort.SliceStable(ranked, func(i, j int) bool { return ranked[i].rank < ranked[j].rank })

@@ -121,8 +121,8 @@ type extItem struct {
 	StartAt                string          `json:"startAt,omitempty"`
 	ReceivedAt             string          `json:"-"`
 	ReminderAt             string          `json:"-"`
-	OpenProjectSplitDone   bool            `json:"-"`
-	OpenProjectCardKind    string          `json:"-"`
+	SplitDone              bool            `json:"-"`
+	CardKind               string          `json:"-"`
 	EndAt                  string          `json:"endAt,omitempty"`
 	CreatedAt              string          `json:"createdAt,omitempty"`
 	Recurrence             string          `json:"recurrence,omitempty"`
@@ -489,11 +489,11 @@ func (s *Server) collectExternal(ctx context.Context, b *Board, u *User, format 
 			it.SwimlaneTitle = "Default"
 		}
 		it.DueComplete = it.DueAt != "" && c["dueComplete"] == true
-		if format == "openproject" {
-			it.OpenProjectSplitDone = c["splitDone"] == true
+		if format == "openproject" || format == "jira" {
+			it.SplitDone = c["splitDone"] == true
 			switch kind := strOf(c["cardKind"]); kind {
 			case "story", "task":
-				it.OpenProjectCardKind = kind
+				it.CardKind = kind
 			}
 		}
 		if format == "openproject" && want.has("dates") {
