@@ -339,10 +339,18 @@ func openProjectPlanning(rows []map[string]any, sprint bool) ([]jsObject, map[st
 			entry.set("_links", jsObject{{"self", link}, {"status", jsObject{
 				{"href", "urn:openproject-org:api:v3:sprints:status:" + status}, {"title", title},
 			}}})
-		} else if state == "released" {
-			entry.set("status", "closed")
 		} else {
-			entry.set("status", "open")
+			status := "open"
+			provenance := asM(row["provenance"])
+			if state == "released" {
+				status = "closed"
+			} else if provenance["system"] == "openproject" && provenance["openProjectVersionLocked"] == true {
+				status = "locked"
+			}
+			entry.set("status", status)
+			if sharing := strOf(provenance["openProjectVersionSharing"]); provenance["system"] == "openproject" && sharing != "" {
+				entry.set("sharing", sharing)
+			}
 		}
 		records = append(records, entry)
 		links[strOf(row["_id"])] = link

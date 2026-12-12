@@ -426,6 +426,13 @@ func openProjectImportPlanning(doc *jsObject, elements, tasks []any, data any) {
 						notes, _ := truncText(jsTrim(importText(description)), 10000)
 						record := jsObject{{"recordId", id}, {"id", id}, {"name", name}, {"state", state},
 							{textKey, notes}}
+						if kind == "version" {
+							record.set("openProjectVersionLocked", jsGet(resource, "status") == "locked")
+							sharing := strOf(jsGet(resource, "sharing"))
+							if slices.Contains([]string{"none", "descendants", "hierarchy", "tree", "system"}, sharing) {
+								record.set("openProjectVersionSharing", sharing)
+							}
+						}
 						startRaw, endRaw := jsGet(resource, "startDate"), jsGet(resource, endKey)
 						start, hasStart := importedDate(startRaw)
 						end, hasEnd := importedDate(endRaw)

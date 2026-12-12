@@ -1241,7 +1241,7 @@ func TestOpenProjectExportPlanningAndFields(t *testing.T) {
 			{"_id": "sprint", "state": "active", "name": "Delivery", "goal": "Ship"},
 		},
 		Releases: []map[string]any{{"_id": "release", "state": "released", "name": "1.0"},
-			{"_id": "next", "state": "planned", "name": "2.0"}},
+			{"_id": "next", "state": "planned", "name": "2.0", "provenance": map[string]any{"system": "openproject", "openProjectVersionLocked": true, "openProjectVersionSharing": "tree"}}},
 		Items: []extItem{
 			{CardID: "a", SprintID: "sprint", ReleaseID: "release", BacklogRank: &rank,
 				OpenProjectReleaseIDs: []string{"release", "missing", "next"},
@@ -1256,6 +1256,7 @@ func TestOpenProjectExportPlanningAndFields(t *testing.T) {
 		`"versions":[{"_type":"Version","id":1,"name":"1.0","status":"closed"}`,
 		`"sprints":[{"_type":"Sprint","id":1,"name":"Delivery","description":{"raw":"Ship"}`,
 		`"position":1,"customField1":false,"customField2":0`,
+		`"name":"2.0","status":"locked","sharing":"tree"`,
 		`"version":{"href":"/api/v3/versions/1","title":"1.0"}`,
 		`"targetVersions":[{"href":"/api/v3/versions/1","title":"1.0"},{"href":"/api/v3/versions/2","title":"2.0"}]`,
 		`"sprint":{"href":"/api/v3/sprints/1","title":"Delivery"}`,
