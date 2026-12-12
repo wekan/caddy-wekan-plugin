@@ -147,7 +147,7 @@ func TestJiraImportAttachmentLossAndSubtaskDeduplication(t *testing.T) {
 func TestJiraImportInfersParentFromSubtaskList(t *testing.T) {
 	source, err := decodeJS([]byte(`{"issues":[
 		{"key":"P-1","fields":{"subtasks":[{"id":"20"},{"key":"P-3"},{"key":"P-5"}]}},
-		{"key":"P-2","id":"20","fields":{}},
+		{"key":"P-2","id":20,"fields":{"parent":{}}},
 		{"key":"P-3","fields":{"parent":{"key":"P-4"}}},
 		{"key":"P-4","fields":{"subtasks":[{"key":"P-5"}]}},
 		{"key":"P-5","fields":{}}

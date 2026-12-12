@@ -713,12 +713,13 @@ func parseJira(data any) (jsObject, error) {
 			id := jiraIssueID(jsGet(parent, "id"))
 			target = jsOr(key, id).(string)
 			ref = jsOr(byID[id], byKey[key]).(string)
-		} else if epicField != "" {
+		}
+		if target == "" && epicField != "" {
 			field = epicField
 			target = strOf(jsGet(fields, epicField))
 			ref = byKey[target]
 		}
-		if !direct && target == "" {
+		if target == "" {
 			child := strOf(jsGet(tasks[i], "ref"))
 			if ambiguousParents[child] {
 				losses = append(losses, importUnsupportedObj("/issues/"+strconv.Itoa(i)+"/fields/parent",
