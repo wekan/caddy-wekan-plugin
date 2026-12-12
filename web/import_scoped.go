@@ -411,6 +411,9 @@ func (si *scopedImporter) importCards(ctx context.Context) error {
 			}
 		}
 		if si.want.has("dates") {
+			if complete, ok := c["dueComplete"].(bool); ok {
+				doc["dueComplete"] = complete
+			}
 			for _, k := range []string{"receivedAt", "startAt", "dueAt", "endAt", "reminderAt"} {
 				if cdTruthy(c[k]) {
 					if t, ok := importDate(c[k]); ok {
