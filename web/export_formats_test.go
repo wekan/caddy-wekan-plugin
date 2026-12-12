@@ -1233,6 +1233,19 @@ func TestKanboardExportNativeTaskFields(t *testing.T) {
 	}
 }
 
+func TestOpenProjectExportBoardTitle(t *testing.T) {
+	var d extBoard
+	d.Board.Title = "Project & planning"
+	raw := jsJSON(formatOpenProject(d), "")
+	if !bytes.Contains(raw, []byte(`"_links":{"self":{"title":"Project & planning"}}`)) {
+		t.Fatalf("missing OpenProject project title: %s", raw)
+	}
+	d.Board.Title = ""
+	if raw := jsJSON(formatOpenProject(d), ""); bytes.Contains(raw, []byte(`"_links"`)) {
+		t.Fatalf("untitled export has a self link: %s", raw)
+	}
+}
+
 func TestOpenProjectExportLocalParentMarker(t *testing.T) {
 	d := extBoard{Items: []extItem{
 		{CardID: "parent"},
