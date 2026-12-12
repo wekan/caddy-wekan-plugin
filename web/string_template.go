@@ -110,7 +110,7 @@ func jsReplacement(repl, value string, m []int, names []string, hasNames bool, l
 
 // A repeat of an exact literal can be rewritten using fixed-width
 // groups. Capture only the final iteration while keeping its name.
-var nestedExactLiteral = regexp.MustCompile(`^\((\?:|\?<[A-Za-z_][A-Za-z0-9_]*>)?([A-Za-z0-9])\{([0-9]{1,4})\}\)\{([0-9]{1,4})(,([0-9]{0,4}))?\}(\?)?$`)
+var nestedExactLiteral = regexp.MustCompile(`^\((\?:|\?<[A-Za-z_][A-Za-z0-9_]*>)?([A-Za-z0-9])\{([0-9]{1,5})\}\)\{([0-9]{1,5})(,([0-9]{0,5}))?\}(\?)?$`)
 
 func flattenTemplateExactLiteral(pattern string, subjectLength int) (string, []string, bool) {
 	start, end := "", ""
