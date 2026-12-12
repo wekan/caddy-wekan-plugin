@@ -290,6 +290,12 @@ func (si *scopedImporter) importLists(ctx context.Context) error {
 		if col, ok := l["collapsed"].(bool); ok {
 			doc["collapsed"] = col
 		}
+		if limit, ok := l["wipLimit"].(map[string]any); ok {
+			value, ok := limit["value"].(float64)
+			if ok && value > 0 && value <= 9007199254740991 && math.Trunc(value) == value {
+				doc["wipLimit"] = bson.M{"value": value, "enabled": limit["enabled"] == true, "soft": limit["soft"] == true}
+			}
+		}
 		if _, err := si.s.db.Collection("lists").InsertOne(ctx, doc); err != nil {
 			return err
 		}

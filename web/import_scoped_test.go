@@ -54,7 +54,7 @@ func TestImportScoped(t *testing.T) {
 	_, _ = w.db.Collection("customFields").InsertOne(ctx, bson.M{"_id": "fieldOnBoard001", "boardIds": bson.A{b.ID}, "name": "Size", "type": "text"}) // inserted, not a filter
 	doc := map[string]any{"_format": "wekan-board-1.0.0",
 		"swimlanes": []any{map[string]any{"_id": "laneX", "title": "Imported lane"}},
-		"lists":     []any{map[string]any{"_id": "listX", "title": "L"}, map[string]any{"_id": "listY", "title": "New list"}},
+		"lists":     []any{map[string]any{"_id": "listX", "title": "L"}, map[string]any{"_id": "listY", "title": "New list", "wipLimit": map[string]any{"value": 7, "enabled": false, "soft": true}}},
 		"cards": []any{map[string]any{"_id": "cardX", "title": "planted", "color": "#245789", "cardKind": "story", "splitDone": true, "flow": map[string]any{"blocked": true, "blockedReason": "Waiting for review"}, "listId": "listX", "swimlaneId": "laneX", "description": "D",
 			"dueAt": "2026-10-10", "dueComplete": true, "reminderAt": "2026-10-09T09:00:00+01:00", "recurrenceInterval": "weekly", "watchers": []any{ann.ID, ann.ID, bob.ID}, "members": []any{ann.ID, ann.ID, bob.ID}, "assignees": []any{ann.ID, bob.ID}, "customFields": []any{map[string]any{"_id": "fieldFromFile1", "value": "XL"}}}},
 		"customFields": []any{map[string]any{"_id": "fieldFromFile1", "name": "Size"}},
@@ -190,6 +190,11 @@ func TestImportScoped(t *testing.T) {
 	}
 	if n, _ := w.db.Collection("lists").CountDocuments(ctx, bson.M{"boardId": b.ID}); n != before+2 {
 		t.Errorf("two new lists: %d", n-before)
+	}
+	importedList := w.s.findDoc(ctx, "lists", bson.M{"boardId": b.ID, "title": "New list"})
+	limit := asM(importedList["wipLimit"])
+	if value, _ := toFloat(limit["value"]); value != 7 || limit["enabled"] != false || limit["soft"] != true {
+		t.Fatalf("imported WIP limit: %v", limit)
 	}
 	// The board's import: its swimlanes, and the lists matched by title.
 	before, _ = w.db.Collection("lists").CountDocuments(ctx, bson.M{"boardId": b.ID, "title": "L"})
