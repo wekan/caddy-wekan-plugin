@@ -629,6 +629,9 @@ func parseJira(data any) (jsObject, error) {
 		if rank := strOf(jsGet(fields, rankField)); rankField != "" && rank != "" {
 			ranked = append(ranked, rankedIssue{index, rank})
 		}
+		if color := importedColor(jsGet(issue, "wekanCardColor"), allowedColors); color != "" {
+			task.set("color", color)
+		}
 		switch kind := strOf(jsGet(issue, "wekanCardKind")); kind {
 		case "story", "task":
 			task.set("card_kind", kind)

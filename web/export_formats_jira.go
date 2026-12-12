@@ -452,6 +452,7 @@ func formatJira(d extBoard) any {
 		issue := jsObject{}
 		issue.set("key", keys[i.CardID])
 		issue.set("wekanCardKind", jsOptional(i.CardKind))
+		issue.set("wekanCardColor", jsOptional(i.Color))
 		if i.SplitDone {
 			issue.set("wekanSplitDone", true)
 		}
