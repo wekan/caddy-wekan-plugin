@@ -768,3 +768,10 @@ func TestWideStringTemplateCardHTML(t *testing.T) {
 		}
 	}
 }
+
+func TestTemplateNullableLineEndAlternatives(t *testing.T) {
+	got, ok := templateRegexReplace("x123\ncat", `(?<digits>\d*)$|(cat)$`, "gm", "[$<digits>/$2]")
+	if !ok || got != "x[123/][/]\n[/cat][/]" {
+		t.Fatalf("got %q, ok=%t", got, ok)
+	}
+}

@@ -370,6 +370,46 @@ func templateRegexMinimumWidth(re *syntax.Regexp) int {
 	return 0
 }
 
+// templateEmptyMatches finds the empty matches that FindAll skips immediately
+// after a consuming match. Keep assertions and captures in the original subject.
+func templateEmptyMatches(re *regexp.Regexp, value string, matches [][]int) [][]int {
+	if len(matches) == 0 {
+		return matches
+	}
+	expression, err := syntax.Parse(re.String(), syntax.Perl)
+	if err != nil || templateRegexMinimumWidth(expression) > 0 {
+		return matches
+	}
+	var emptyOnly func(*syntax.Regexp)
+	emptyOnly = func(node *syntax.Regexp) {
+		switch node.Op {
+		case syntax.OpLiteral, syntax.OpCharClass, syntax.OpAnyChar, syntax.OpAnyCharNotNL:
+			node.Op = syntax.OpNoMatch
+		default:
+			for _, child := range node.Sub {
+				emptyOnly(child)
+			}
+		}
+	}
+	emptyOnly(expression)
+	empty, err := regexp.Compile(expression.String())
+	if err != nil || empty.NumSubexp() != re.NumSubexp() {
+		return matches
+	}
+	atEnd := make(map[int][]int)
+	for _, match := range empty.FindAllStringSubmatchIndex(value, -1) {
+		atEnd[match[0]] = match
+	}
+	merged := make([][]int, 0, len(matches))
+	for _, match := range matches {
+		merged = append(merged, match)
+		if end := match[1]; match[0] < end && atEnd[end] != nil {
+			merged = append(merged, atEnd[end])
+		}
+	}
+	return merged
+}
+
 // templateRegexReplace is String.prototype.replace with new RegExp(regex,
 // flags): flag g replaces every match, i, m and s are RE2's own. ok is false
 // for flags or a pattern it cannot run.
@@ -423,7 +463,11 @@ func templateRegexReplace(value, pattern, flags, repl string) (string, bool) {
 		}
 	}
 	last := 0
-	for _, m := range re.FindAllStringSubmatchIndex(value, -1) {
+	matches := re.FindAllStringSubmatchIndex(value, -1)
+	if global {
+		matches = templateEmptyMatches(re, value, matches)
+	}
+	for _, m := range matches {
 		if len(capture) != 0 {
 			logical := make([]int, 2+2*len(capture))
 			logical[0], logical[1] = m[0], m[1]
