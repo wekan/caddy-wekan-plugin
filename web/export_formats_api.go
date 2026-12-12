@@ -382,7 +382,15 @@ func formatOpenProject(d extBoard) any {
 	}
 	versions, versionLinks := openProjectPlanning(d.Releases, false)
 	sprints, sprintLinks := openProjectPlanning(d.Sprints, true)
-	blockers := externalBlockers(d.Items)
+	relationTypes := map[string]string{
+		"blocks": "blocks", "is-blocked-by": "blocked",
+		"duplicates": "duplicates", "is-duplicated-by": "duplicated", "related-to": "relates",
+	}
+	type relationKey struct {
+		kind     string
+		from, to int
+	}
+	seenRelations := map[relationKey]bool{}
 	href := func(id string) jsObject {
 		return jsObject{{"href", "/api/v3/work_packages/" + strconv.Itoa(ids[id])}}
 	}
@@ -489,12 +497,29 @@ func formatOpenProject(d extBoard) any {
 			}
 			embedded.set("activities", activities)
 		}
-		if waitingOn := blockers[item.CardID]; len(waitingOn) > 0 {
-			relations := make([]jsObject, 0, len(waitingOn))
-			for _, on := range waitingOn {
-				relations = append(relations, jsObject{{"_type", "Relation"}, {"type", "blocked"},
-					{"_links", jsObject{{"from", href(item.CardID)}, {"to", href(on)}}}})
+		var relations []jsObject
+		for _, dep := range item.Dependencies {
+			kind, from, to := relationTypes[dep.Type], ids[item.CardID], ids[dep.CardID]
+			if kind == "" || to == 0 || from == to {
+				continue
 			}
+			key := relationKey{kind, from, to}
+			switch kind {
+			case "blocked":
+				key = relationKey{"blocks", to, from}
+			case "duplicated":
+				key = relationKey{"duplicates", to, from}
+			case "relates":
+				key = relationKey{kind, min(from, to), max(from, to)}
+			}
+			if seenRelations[key] {
+				continue
+			}
+			seenRelations[key] = true
+			relations = append(relations, jsObject{{"_type", "Relation"}, {"type", kind},
+				{"_links", jsObject{{"from", href(item.CardID)}, {"to", href(dep.CardID)}}}})
+		}
+		if len(relations) > 0 {
 			embedded.set("relations", relations)
 		}
 		if len(embedded) > 0 {
