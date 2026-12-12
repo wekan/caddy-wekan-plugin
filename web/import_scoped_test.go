@@ -76,6 +76,7 @@ func TestImportScoped(t *testing.T) {
 			"checklists": []any{map[string]any{"_id": "list", "cardId": "owner", "title": "Mismatch fixture"}},
 			"checklistItems": []any{
 				map[string]any{"_id": "valid", "checklistId": "list", "cardId": "owner", "title": "Matching item"},
+				map[string]any{"_id": "implicit", "checklistId": "list", "title": "Checklist-only item"},
 				map[string]any{"_id": "invalid", "checklistId": "list", "cardId": "other", "title": "Mismatched item"},
 			},
 		},
@@ -88,7 +89,7 @@ func TestImportScoped(t *testing.T) {
 	if raw := body(t, response); response.StatusCode != http.StatusOK || !strings.Contains(raw, `"result"`) {
 		t.Fatalf("checklist import: %d %s", response.StatusCode, raw)
 	}
-	for title, want := range map[string]int64{"Matching item": 1, "Mismatched item": 0} {
+	for title, want := range map[string]int64{"Matching item": 1, "Checklist-only item": 1, "Mismatched item": 0} {
 		got, err := w.db.Collection("checklistItems").CountDocuments(ctx, bson.M{"boardId": b.ID, "title": title})
 		if err != nil || got != want {
 			t.Fatalf("%s: got %d, want %d, error %v", title, got, want, err)

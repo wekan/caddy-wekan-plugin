@@ -558,9 +558,16 @@ func (si *scopedImporter) importChecklists(ctx context.Context) error {
 		si.counts["checklists"]++
 	}
 	for _, it := range si.rows("checklistItems") {
-		clID, cardID := ids[rowStr(it, "checklistId")], si.cardIDs[rowStr(it, "cardId")]
-		if clID == "" || cardID == "" || checklistCards[clID] != cardID {
+		clID := ids[rowStr(it, "checklistId")]
+		cardID := checklistCards[clID]
+		if cardID == "" {
 			continue
+		}
+		if sourceCard, present := it["cardId"]; present {
+			ref, ok := sourceCard.(string)
+			if !ok || (ref != "" && si.cardIDs[ref] != cardID) {
+				continue
+			}
 		}
 		s, _ := it["sort"].(float64)
 
