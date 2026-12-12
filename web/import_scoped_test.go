@@ -55,7 +55,7 @@ func TestImportScoped(t *testing.T) {
 		"swimlanes": []any{map[string]any{"_id": "laneX", "title": "Imported lane"}},
 		"lists":     []any{map[string]any{"_id": "listX", "title": "L"}, map[string]any{"_id": "listY", "title": "New list"}},
 		"cards": []any{map[string]any{"_id": "cardX", "title": "planted", "listId": "listX", "swimlaneId": "laneX", "description": "D",
-			"dueAt": "2026-10-10T00:00:00.000Z", "customFields": []any{map[string]any{"_id": "fieldFromFile1", "value": "XL"}}}},
+			"dueAt": "2026-10-10T00:00:00.000Z", "recurrenceInterval": "weekly", "customFields": []any{map[string]any{"_id": "fieldFromFile1", "value": "XL"}}}},
 		"customFields":   []any{map[string]any{"_id": "fieldFromFile1", "name": "Size"}},
 		"comments":       []any{map[string]any{"_id": "cm1", "cardId": "cardX", "text": "a comment", "userId": bob.ID}},
 		"checklists":     []any{map[string]any{"_id": "cl1", "cardId": "cardX", "title": "Steps"}},
@@ -107,7 +107,7 @@ func TestImportScoped(t *testing.T) {
 	var target, got bson.M
 	_ = w.db.Collection("cards").FindOne(ctx, bson.M{"_id": b.Card}).Decode(&target)
 	got = planted()[0]
-	if got["listId"] != target["listId"] || got["swimlaneId"] != target["swimlaneId"] || got["description"] != "D" || got["dueAt"] != nil {
+	if got["listId"] != target["listId"] || got["swimlaneId"] != target["swimlaneId"] || got["description"] != "D" || got["dueAt"] != nil || got["recurrenceInterval"] != nil {
 		t.Errorf("below the card, its list and lane, description but no dates: %v", got)
 	}
 	if ts, _ := toFloat(plain(target["sort"])); func() bool { gs, _ := toFloat(plain(got["sort"])); return gs <= ts }() {
@@ -133,6 +133,12 @@ func TestImportScoped(t *testing.T) {
 	}
 	if n, _ := w.db.Collection("lists").CountDocuments(ctx, bson.M{"boardId": b.ID, "title": "L"}); n != before {
 		t.Errorf("negative: a list of the same title is reused, not made again: %d -> %d", before, n)
+	}
+	count, err := w.db.Collection("cards").CountDocuments(ctx, bson.M{
+		"boardId": b.ID, "title": "planted", "recurrenceInterval": "weekly",
+	})
+	if err != nil || count != 2 {
+		t.Fatalf("want two imports with Dates preserving recurrence: %d, %v", count, err)
 	}
 	var comment bson.M
 	_ = w.db.Collection("card_comments").FindOne(ctx, bson.M{"text": "a comment"}).Decode(&comment)
