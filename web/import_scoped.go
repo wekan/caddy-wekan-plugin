@@ -541,6 +541,11 @@ func (si *scopedImporter) importChecklists(ctx context.Context) error {
 		if h, ok := cl["hideCheckedItems"].(bool); ok {
 			doc["hideCheckedItems"] = h
 		}
+		for _, field := range []string{"hideCheckedChecklistItems", "hideAllChecklistItems"} {
+			if hidden, ok := cl[field].(bool); ok {
+				doc[field] = hidden
+			}
+		}
 		if _, err := si.s.db.Collection("checklists").InsertOne(ctx, doc); err != nil {
 			return err
 		}

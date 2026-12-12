@@ -59,7 +59,7 @@ func TestImportScoped(t *testing.T) {
 			"dueAt": "2026-10-10T00:00:00.000Z", "dueComplete": true, "reminderAt": "2026-10-09T09:00:00+01:00", "recurrenceInterval": "weekly", "watchers": []any{ann.ID, ann.ID, bob.ID}, "customFields": []any{map[string]any{"_id": "fieldFromFile1", "value": "XL"}}}},
 		"customFields": []any{map[string]any{"_id": "fieldFromFile1", "name": "Size"}},
 		"comments":     []any{map[string]any{"_id": "cm1", "cardId": "cardX", "text": "a comment", "userId": bob.ID}},
-		"checklists":   []any{map[string]any{"_id": "cl1", "cardId": "cardX", "title": "Steps"}},
+		"checklists":   []any{map[string]any{"_id": "cl1", "cardId": "cardX", "title": "Steps", "hideCheckedChecklistItems": true, "hideAllChecklistItems": false}},
 		"checklistItems": []any{
 			map[string]any{"_id": "ci1", "checklistId": "cl1", "cardId": "cardX", "title": "One", "assigneeId": ann.ID, "isFinished": true, "dueAt": "2026-10-10T09:00:00+01:00"},
 			map[string]any{"_id": "ci2", "checklistId": "cl1", "cardId": "cardX", "title": "Outside assignee", "assigneeId": bob.ID},
@@ -122,6 +122,11 @@ func TestImportScoped(t *testing.T) {
 	}
 	if cf, _ := got["customFields"].(bson.A); len(cf) != 1 || docMap(cf[0].(bson.D))["_id"] != "fieldOnBoard001" {
 		t.Errorf("the custom field by name: %v", got["customFields"])
+	}
+	var checklist bson.M
+	if err := w.db.Collection("checklists").FindOne(ctx, bson.M{"cardId": got["_id"]}).Decode(&checklist); err != nil ||
+		checklist["hideCheckedChecklistItems"] != true || checklist["hideAllChecklistItems"] != false {
+		t.Fatalf("checklist visibility: %v, %v", checklist, err)
 	}
 	var checklistItem bson.M
 	if err := w.db.Collection("checklistItems").FindOne(ctx, bson.M{"cardId": got["_id"], "title": "One"}).Decode(&checklistItem); err != nil || checklistItem["dueAt"] != nil || checklistItem["assigneeId"] != nil {
