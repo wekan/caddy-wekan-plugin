@@ -120,6 +120,7 @@ func TestTemplateRegexWideCharacterClass(t *testing.T) {
 	for _, pattern := range []string{
 		`^(?<last>[0-9]{2}){600}!$`,
 		`^(?<last>\d{2}){600}!$`,
+		`^(?<last>[\dA-Z]{2}){600}!$`,
 	} {
 		got, ok := templateRegexReplace(value, pattern, "", "[$<last>]")
 		if !ok || got != "[89]" {
@@ -129,6 +130,14 @@ func TestTemplateRegexWideCharacterClass(t *testing.T) {
 	got, ok := templateRegexReplace(value, `^(?<run>[0-9]{1001,1200})!$`, "", "[$<run>]")
 	if !ok || got != "["+value[:1200]+"]" {
 		t.Fatalf("wide class range: output length %d, ok = %v", len(got), ok)
+	}
+}
+
+func TestTemplateRegexWideMixedClass(t *testing.T) {
+	value := strings.Repeat("12", 599) + "A]!"
+	got, ok := templateRegexReplace(value, `^(?<last>[\dA-Z\]]{2}){600}!$`, "", "[$<last>]")
+	if !ok || got != "[A]]" {
+		t.Fatalf("mixed class: output length %d, ok = %v", len(got), ok)
 	}
 }
 

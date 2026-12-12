@@ -108,11 +108,14 @@ func jsReplacement(repl, value string, m []int, names []string, hasNames bool, l
 	return b.String(), b.Len() <= limit
 }
 
-// A repeat of an exact literal can be rewritten using fixed-width
-// groups. Capture only the final iteration while keeping its name.
-var nestedExactLiteral = regexp.MustCompile(`^\((\?:|\?<[A-Za-z_][A-Za-z0-9_]*>)?([A-Za-z0-9]|\\[.*+?()\[\]{}^$|\\]|\\[dDsSwW]|\[\^?[A-Za-z0-9-]+\])\{([0-9]{1,5})\}\)\{([0-9]{1,5})(,([0-9]{0,5}))?\}(\?)?$`)
+// These atoms always consume one character. The class body accepts escaped
+// members without interpreting its closing bracket as part of the atom.
+const templateRepeatAtom = `[A-Za-z0-9]|\\[.*+?()\[\]{}^$|\\dDsSwW]|\[\^?(?:[A-Za-z0-9-]|\\[dDsSwW.\[\]\\-])+\]`
 
-var wideLiteralRepeat = regexp.MustCompile(`^(\((?:\?:|\?<[A-Za-z_][A-Za-z0-9_]*>)?)?([A-Za-z0-9]|\\[.*+?()\[\]{}^$|\\]|\\[dDsSwW]|\[\^?[A-Za-z0-9-]+\])(\{[0-9]{1,5}(?:,[0-9]{0,5})?\}\??)(\))?$`)
+// Capture only the final iteration while keeping its name.
+var nestedExactLiteral = regexp.MustCompile(`^\((\?:|\?<[A-Za-z_][A-Za-z0-9_]*>)?(` + templateRepeatAtom + `)\{([0-9]{1,5})\}\)\{([0-9]{1,5})(,([0-9]{0,5}))?\}(\?)?$`)
+
+var wideLiteralRepeat = regexp.MustCompile(`^(\((?:\?:|\?<[A-Za-z_][A-Za-z0-9_]*>)?)?(` + templateRepeatAtom + `)(\{[0-9]{1,5}(?:,[0-9]{0,5})?\}\??)(\))?$`)
 
 func flattenTemplateExactLiteral(pattern string, subjectLength int) (string, []string, bool) {
 	start, end := "", ""
