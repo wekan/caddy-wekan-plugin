@@ -60,7 +60,7 @@ func TestImportScoped(t *testing.T) {
 		"customFields":   []any{map[string]any{"_id": "fieldFromFile1", "name": "Size"}},
 		"comments":       []any{map[string]any{"_id": "cm1", "cardId": "cardX", "text": "a comment", "userId": bob.ID}},
 		"checklists":     []any{map[string]any{"_id": "cl1", "cardId": "cardX", "title": "Steps"}},
-		"checklistItems": []any{map[string]any{"_id": "ci1", "checklistId": "cl1", "cardId": "cardX", "title": "One", "isFinished": true, "dueAt": "2026-10-10T09:00:00+01:00"}},
+		"checklistItems": []any{map[string]any{"_id": "ci1", "checklistId": "cl1", "cardId": "cardX", "title": "One", "assigneeId": ann.ID, "isFinished": true, "dueAt": "2026-10-10T09:00:00+01:00"}},
 	}
 	call := func(target map[string]any, fields any) map[string]any {
 		raw, _ := json.Marshal([]any{target, doc, fields})
@@ -118,7 +118,7 @@ func TestImportScoped(t *testing.T) {
 		t.Errorf("the custom field by name: %v", got["customFields"])
 	}
 	var checklistItem bson.M
-	if err := w.db.Collection("checklistItems").FindOne(ctx, bson.M{"cardId": got["_id"]}).Decode(&checklistItem); err != nil || checklistItem["dueAt"] != nil {
+	if err := w.db.Collection("checklistItems").FindOne(ctx, bson.M{"cardId": got["_id"]}).Decode(&checklistItem); err != nil || checklistItem["dueAt"] != nil || checklistItem["assigneeId"] != nil {
 		t.Fatalf("checklist item without Dates: %v, %v", checklistItem, err)
 	}
 	// A list's import: the document's lists after it, as new lists.
@@ -140,7 +140,7 @@ func TestImportScoped(t *testing.T) {
 		t.Errorf("negative: a list of the same title is reused, not made again: %d -> %d", before, n)
 	}
 	dueItems, err := w.db.Collection("checklistItems").CountDocuments(ctx, bson.M{
-		"title": "One", "dueAt": time.Date(2026, 10, 10, 8, 0, 0, 0, time.UTC),
+		"title": "One", "assigneeId": ann.ID, "dueAt": time.Date(2026, 10, 10, 8, 0, 0, 0, time.UTC),
 	})
 	if err != nil || dueItems != 2 {
 		t.Fatalf("want two checklist imports with Dates: %d, %v", dueItems, err)

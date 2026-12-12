@@ -498,6 +498,14 @@ func (si *scopedImporter) importChecklists(ctx context.Context) error {
 	if !si.want.has("checklists") {
 		return nil
 	}
+	activeMembers := map[string]bool{}
+	if si.want.has("people") {
+		for _, member := range si.board.Members {
+			if member.IsActive {
+				activeMembers[member.UserID] = true
+			}
+		}
+	}
 	ids := map[string]string{}
 	now := time.Now().UTC()
 	for _, cl := range si.rows("checklists") {
@@ -537,6 +545,9 @@ func (si *scopedImporter) importChecklists(ctx context.Context) error {
 			if due, ok := importDate(it["dueAt"]); ok {
 				doc["dueAt"] = due
 			}
+		}
+		if assignee := rowStr(it, "assigneeId"); activeMembers[assignee] {
+			doc["assigneeId"] = assignee
 		}
 		if _, err := si.s.db.Collection("checklistItems").InsertOne(ctx, doc); err != nil {
 			return err
