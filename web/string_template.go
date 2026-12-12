@@ -110,7 +110,10 @@ func jsReplacement(repl, value string, m []int, names []string, hasNames bool, l
 
 // These atoms always consume one character. The class body accepts escaped
 // members without interpreting its closing bracket as part of the atom.
-const templateRepeatAtom = `[A-Za-z0-9]|\\[.*+?()\[\]{}^$|\\dDsSwW]|\[\^?(?:[A-Za-z0-9-]|\\[dDsSwW.\[\]\\-])+\]`
+const templateRepeatProperty = `\\[pP](?:[A-Za-z]|\{[A-Za-z][A-Za-z0-9_]*\})`
+
+const templateRepeatAtom = `[\p{L}\p{N}]|\\[.*+?()\[\]{}^$|\\dDsSwW]|` + templateRepeatProperty +
+	`|\[\^?(?:[\p{L}\p{N}-]|\\[dDsSwW.\[\]\\-]|` + templateRepeatProperty + `)+\]`
 
 // Capture only the final iteration while keeping its name.
 var nestedExactLiteral = regexp.MustCompile(`^\((\?:|\?<[A-Za-z_][A-Za-z0-9_]*>)?(` + templateRepeatAtom + `)\{([0-9]{1,5})\}\)\{([0-9]{1,5})(,([0-9]{0,5}))?\}(\?)?$`)

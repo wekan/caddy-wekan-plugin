@@ -133,6 +133,23 @@ func TestTemplateRegexWideCharacterClass(t *testing.T) {
 	}
 }
 
+func TestTemplateRegexWideUnicodeAtom(t *testing.T) {
+	value := strings.Repeat("猫", 1198) + "é𐐀!"
+	for _, pattern := range []string{
+		`^(?<last>\p{L}{2}){600}!$`,
+		`^(?<last>[\p{L}0-9]{2}){600}!$`,
+	} {
+		got, ok := templateRegexReplace(value, pattern, "", "[$<last>]")
+		if !ok || got != "[é𐐀]" {
+			t.Fatalf("%s: output length %d, ok = %v", pattern, len(got), ok)
+		}
+	}
+	got, ok := templateRegexReplace(strings.Repeat("猫", 1200), `^猫{1200}$`, "", "matched")
+	if !ok || got != "matched" {
+		t.Fatalf("Unicode literal: output length %d, ok = %v", len(got), ok)
+	}
+}
+
 func TestTemplateRegexWideMixedClass(t *testing.T) {
 	value := strings.Repeat("12", 599) + "A]!"
 	got, ok := templateRegexReplace(value, `^(?<last>[\dA-Z\]]{2}){600}!$`, "", "[$<last>]")
