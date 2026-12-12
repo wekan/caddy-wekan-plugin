@@ -1122,7 +1122,7 @@ func TestJiraImportClosedSprintSnapshots(t *testing.T) {
 		"customfield_10000":[{"id":7,"name":"Historical","state":"closed"}]},
 		"changelog":{"histories":[{"created":"2026-11-05T12:00:00+0200","items":[{"field":"Sprint","from":null}]}]}},
 		{"key":"H-1","fields":{"summary":"Committed","status":{"name":"Done","statusCategory":{"key":"done"}},
-		"customfield_10000":[{"id":7,"name":"Historical","state":"closed","startDate":"2026-11-01T02:00:00+0200","endDate":"2026-11-14","completeDate":"2026-11-15T02:00:00+0200"}]},
+		"customfield_10000":[{"id":7,"name":"Historical","state":"closed","startDate":"2026-11-01T02:00:00+0200","endDate":"2026-11-15T02:00:00+0200","completeDate":"unavailable"}]},
 		"changelog":{"histories":[{"created":"2026-11-10T12:00:00+0200","items":[{"field":"status","fromString":"Doing"}]}]}}
 	]}`
 	res, err := client.PostForm(w.srv.URL+"/import/jira", url.Values{"text": {payload}})
