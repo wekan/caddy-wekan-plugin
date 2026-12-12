@@ -519,6 +519,7 @@ func (si *scopedImporter) importChecklists(ctx context.Context) error {
 		}
 	}
 	ids := map[string]string{}
+	checklistCards := map[string]string{}
 	now := time.Now().UTC()
 	for _, cl := range si.rows("checklists") {
 		cardID := si.cardIDs[rowStr(cl, "cardId")]
@@ -532,7 +533,7 @@ func (si *scopedImporter) importChecklists(ctx context.Context) error {
 		}
 		s, _ := cl["sort"].(float64)
 
-		doc := bson.M{"_id": id, "cardId": cardID, "title": title, "sort": s, "createdAt": now} // inserted, not a filter
+		doc := bson.M{"_id": id, "cardId": cardID, "boardId": si.board.ID, "title": title, "sort": s, "createdAt": now} // inserted, not a filter
 
 		if h, ok := cl["hideCheckedItems"].(bool); ok {
 			doc["hideCheckedItems"] = h
@@ -553,17 +554,18 @@ func (si *scopedImporter) importChecklists(ctx context.Context) error {
 			return err
 		}
 		ids[rowStr(cl, "_id")] = id
+		checklistCards[id] = cardID
 		si.counts["checklists"]++
 	}
 	for _, it := range si.rows("checklistItems") {
 		clID, cardID := ids[rowStr(it, "checklistId")], si.cardIDs[rowStr(it, "cardId")]
-		if clID == "" || cardID == "" {
+		if clID == "" || cardID == "" || checklistCards[clID] != cardID {
 			continue
 		}
 		s, _ := it["sort"].(float64)
 
 		fin, _ := it["isFinished"].(bool)
-		doc := bson.M{"_id": randomID(), "cardId": cardID, "checklistId": clID,
+		doc := bson.M{"_id": randomID(), "cardId": cardID, "boardId": si.board.ID, "checklistId": clID,
 			"title": rowStr(it, "title"), "isFinished": fin, "sort": s, "createdAt": now} // inserted, not a filter
 		if si.want.has("dates") {
 			if due, ok := importedDate(it["dueAt"]); ok {

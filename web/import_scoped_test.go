@@ -125,11 +125,11 @@ func TestImportScoped(t *testing.T) {
 	}
 	var checklist bson.M
 	if err := w.db.Collection("checklists").FindOne(ctx, bson.M{"cardId": got["_id"]}).Decode(&checklist); err != nil ||
-		checklist["hideCheckedChecklistItems"] != true || checklist["hideAllChecklistItems"] != false || checklist["showChecklistAtMinicard"] != true || checklist["dueAt"] != nil || checklist["finishedAt"] != nil {
+		checklist["boardId"] != b.ID || checklist["hideCheckedChecklistItems"] != true || checklist["hideAllChecklistItems"] != false || checklist["showChecklistAtMinicard"] != true || checklist["dueAt"] != nil || checklist["finishedAt"] != nil {
 		t.Fatalf("checklist visibility: %v, %v", checklist, err)
 	}
 	var checklistItem bson.M
-	if err := w.db.Collection("checklistItems").FindOne(ctx, bson.M{"cardId": got["_id"], "title": "One"}).Decode(&checklistItem); err != nil || checklistItem["dueAt"] != nil || checklistItem["assigneeId"] != nil {
+	if err := w.db.Collection("checklistItems").FindOne(ctx, bson.M{"cardId": got["_id"], "title": "One"}).Decode(&checklistItem); err != nil || checklistItem["boardId"] != b.ID || checklistItem["dueAt"] != nil || checklistItem["assigneeId"] != nil {
 		t.Fatalf("checklist item without Dates: %v, %v", checklistItem, err)
 	}
 	// A list's import: the document's lists after it, as new lists.
