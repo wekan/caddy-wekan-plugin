@@ -348,12 +348,12 @@ func (si *scopedImporter) importCards(ctx context.Context) error {
 		fallbackLane = si.target.SwimlaneID
 	}
 	if fallbackList == "" {
-		if l := si.docs(ctx, "lists", bson.M{"boardId": b.ID}, true); len(l) > 0 {
+		if l := si.docs(ctx, "lists", bson.M{"boardId": b.ID, "archived": bson.M{"$ne": true}, "deletedAt": nil}, true); len(l) > 0 {
 			fallbackList = strOf(l[0]["_id"])
 		}
 	}
 	if fallbackLane == "" {
-		if l := si.docs(ctx, "swimlanes", bson.M{"boardId": b.ID}, true); len(l) > 0 {
+		if l := si.docs(ctx, "swimlanes", bson.M{"boardId": b.ID, "archived": bson.M{"$ne": true}, "deletedAt": nil}, true); len(l) > 0 {
 			fallbackLane = strOf(l[0]["_id"])
 		}
 	}

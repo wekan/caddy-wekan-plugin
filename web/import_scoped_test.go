@@ -115,6 +115,27 @@ func TestImportScoped(t *testing.T) {
 		t.Fatalf("legacy scoped dependency: %v", linked)
 	}
 
+	for _, fixture := range []struct{ collection, id string }{{"lists", "archived-list"}, {"swimlanes", "archived-lane"}} {
+		if _, err := w.db.Collection(fixture.collection).InsertOne(ctx, bson.M{
+			"_id": fixture.id, "boardId": b.ID, "title": fixture.id, "archived": true, "sort": -100,
+		}); err != nil {
+			t.Fatal(err)
+		}
+	}
+	fallback, _ := json.Marshal([]any{map[string]any{"boardId": b.ID},
+		map[string]any{"cards": []any{map[string]any{"_id": "fallback", "title": "Fallback placement"}}}, nil})
+	response, err = c.Post(w.srv.URL+"/_methods/importScoped", "application/json", strings.NewReader(string(fallback)))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if raw := body(t, response); response.StatusCode != http.StatusOK || !strings.Contains(raw, `"result"`) {
+		t.Fatalf("fallback import: %d %s", response.StatusCode, raw)
+	}
+	placed := w.s.findDoc(ctx, "cards", bson.M{"boardId": b.ID, "title": "Fallback placement"})
+	if placed["listId"] != b.List || placed["swimlaneId"] != b.Swimlane {
+		t.Fatalf("fallback should select the active list and swimlane: %v", placed)
+	}
+
 	call := func(target map[string]any, fields any) map[string]any {
 		raw, _ := json.Marshal([]any{target, doc, fields})
 		req, _ := http.NewRequest("POST", w.srv.URL+"/_methods/importScoped", strings.NewReader(string(raw)))
