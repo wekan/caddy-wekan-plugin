@@ -55,7 +55,7 @@ func TestImportScoped(t *testing.T) {
 	doc := map[string]any{"_format": "wekan-board-1.0.0",
 		"swimlanes": []any{map[string]any{"_id": "laneX", "title": "Imported lane"}},
 		"lists":     []any{map[string]any{"_id": "listX", "title": "L"}, map[string]any{"_id": "listY", "title": "New list"}},
-		"cards": []any{map[string]any{"_id": "cardX", "title": "planted", "color": "#245789", "cardKind": "story", "listId": "listX", "swimlaneId": "laneX", "description": "D",
+		"cards": []any{map[string]any{"_id": "cardX", "title": "planted", "color": "#245789", "cardKind": "story", "splitDone": true, "listId": "listX", "swimlaneId": "laneX", "description": "D",
 			"dueAt": "2026-10-10T00:00:00.000Z", "dueComplete": true, "reminderAt": "2026-10-09T09:00:00+01:00", "recurrenceInterval": "weekly", "watchers": []any{ann.ID, ann.ID, bob.ID}, "customFields": []any{map[string]any{"_id": "fieldFromFile1", "value": "XL"}}}},
 		"customFields": []any{map[string]any{"_id": "fieldFromFile1", "name": "Size"}},
 		"comments":     []any{map[string]any{"_id": "cm1", "cardId": "cardX", "text": "a comment", "userId": bob.ID}},
@@ -111,7 +111,7 @@ func TestImportScoped(t *testing.T) {
 	var target, got bson.M
 	_ = w.db.Collection("cards").FindOne(ctx, bson.M{"_id": b.Card}).Decode(&target)
 	got = planted()[0]
-	if got["listId"] != target["listId"] || got["swimlaneId"] != target["swimlaneId"] || got["description"] != "D" || got["color"] != "#245789" || got["cardKind"] != "story" || got["dueAt"] != nil || got["dueComplete"] != nil || got["reminderAt"] != nil || got["recurrenceInterval"] != nil || got["watchers"] != nil {
+	if got["listId"] != target["listId"] || got["swimlaneId"] != target["swimlaneId"] || got["description"] != "D" || got["color"] != "#245789" || got["cardKind"] != "story" || got["splitDone"] != true || got["dueAt"] != nil || got["dueComplete"] != nil || got["reminderAt"] != nil || got["recurrenceInterval"] != nil || got["watchers"] != nil {
 		t.Errorf("below the card, its list and lane, description but no dates: %v", got)
 	}
 	if ts, _ := toFloat(plain(target["sort"])); func() bool { gs, _ := toFloat(plain(got["sort"])); return gs <= ts }() {

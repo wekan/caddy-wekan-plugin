@@ -396,6 +396,9 @@ func (si *scopedImporter) importCards(ctx context.Context) error {
 		case "story", "task":
 			doc["cardKind"] = kind
 		}
+		if c["splitDone"] == true {
+			doc["splitDone"] = true
+		}
 		if si.want.has("description") && rowStr(c, "description") != "" {
 			doc["description"] = rowStr(c, "description")
 		}
