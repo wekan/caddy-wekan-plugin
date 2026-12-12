@@ -1865,7 +1865,7 @@ func TestJiraPortableTitlesKeepIssueReferences(t *testing.T) {
 	}
 	tasks := importTasks(doc)
 	if jsGet(tasks[0], "title") != "Original title" || jsGet(tasks[0], "externalId") != "WEKAN-1" ||
-		jsGet(tasks[1], "title") != "[DEMO-2] External title" {
+		jsGet(tasks[1], "title") != "[DEMO-2] External title" || jsGet(tasks[1], "parent_ref") != jsGet(tasks[0], "ref") {
 		t.Fatalf("Jira titles and issue keys: %v", tasks)
 	}
 }
