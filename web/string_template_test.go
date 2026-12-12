@@ -115,6 +115,20 @@ func TestTemplateRegexCapsWideNullableRangeToSubject(t *testing.T) {
 	}
 }
 
+func TestTemplateRegexWideStandaloneRange(t *testing.T) {
+	value := strings.Repeat("a", 1199) + "A!"
+	for _, test := range []struct{ pattern, want string }{
+		{"^(?<run>a{1001,1200})!$", "[" + value[:1200] + "]"},
+		{"^(?<run>a{1001,1200}?)", "[" + value[:1001] + "]" + value[1001:]},
+		{"^(?<run>a{1001,}?)!", "[" + value[:1200] + "]"},
+	} {
+		got, ok := templateRegexReplace(value, test.pattern, "i", "[$<run>]")
+		if !ok || got != test.want {
+			t.Fatalf("%s: output length %d, ok = %v", test.pattern, len(got), ok)
+		}
+	}
+}
+
 func TestTemplateRegexFixedWidthSubjectLimit(t *testing.T) {
 	value := strings.Repeat("a", maxTemplateValue-1) + "A"
 	for _, test := range []struct{ pattern, want string }{
