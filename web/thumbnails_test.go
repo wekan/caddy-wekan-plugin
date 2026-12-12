@@ -603,6 +603,7 @@ func TestAttachmentThumbnails(t *testing.T) {
 	file("thWBMP", "sample.wbmp", "image/vnd.wap.wbmp", []byte{0, 0, 2, 1, 128})
 	file("thWBMPSuffix", "sample.WBMP", "application/octet-stream", []byte{0, 0, 2, 1, 128})
 	file("thPFM", "sample.PFM", "application/octet-stream", []byte(pfmSample))
+	file("thBadPFM", "broken.pfm", "image/x-portable-floatmap", []byte(pfmSample[:len(pfmSample)-1]))
 	file("thPAM", "sample.pam", "image/x-portable-arbitrarymap", []byte(pamSample))
 	file("thPAMSuffix", "sample.PAM", "application/octet-stream", []byte(pamSample))
 	file("thTarga", "sample.tga", "image/x-tga", targaFixture(2, 32, 8, 1, 1, 0, 0, 255, 128))
@@ -659,7 +660,7 @@ func TestAttachmentThumbnails(t *testing.T) {
 	if res, _ := get(&noRedirect, "thBadSunRaster"); res.StatusCode != http.StatusFound || res.Header.Get("Location") != "/cdn/storage/attachments/thBadSunRaster" {
 		t.Errorf("malformed Sun raster fallback: %d %s", res.StatusCode, res.Header.Get("Location"))
 	}
-	for id, original := range map[string][]byte{"thBadCursor": truncatedCursor, "thWrongCursor": icon, "thBadWebP": []byte(losslessWebPSample[:26])} {
+	for id, original := range map[string][]byte{"thBadCursor": truncatedCursor, "thWrongCursor": icon, "thBadWebP": []byte(losslessWebPSample[:26]), "thBadPFM": []byte(pfmSample[:len(pfmSample)-1])} {
 		location := "/cdn/storage/attachments/" + id
 		if res, _ := get(&noRedirect, id); res.StatusCode != http.StatusFound || res.Header.Get("Location") != location {
 			t.Errorf("%s: malformed image fallback: %d %s", id, res.StatusCode, res.Header.Get("Location"))
@@ -671,6 +672,13 @@ func TestAttachmentThumbnails(t *testing.T) {
 		if data := body(t, res); res.StatusCode != http.StatusOK || !bytes.Equal([]byte(data), original) {
 			t.Errorf("%s: original image response changed (status %d)", id, res.StatusCode)
 		}
+	}
+	originalPFM, err := cl.Get(w.srv.URL + "/cdn/storage/attachments/thPFM")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if original := body(t, originalPFM); originalPFM.StatusCode != http.StatusOK || original != pfmSample {
+		t.Errorf("PFM original: status %d, bytes %x", originalPFM.StatusCode, original)
 	}
 	originalResponse, err := cl.Get(w.srv.URL + "/cdn/storage/attachments/thSunRaster")
 	if err != nil {
