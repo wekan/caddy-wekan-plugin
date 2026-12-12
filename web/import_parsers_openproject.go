@@ -310,7 +310,25 @@ func parseOpenProject(data any) (jsObject, error) {
 		name = "Imported OpenProject"
 	}
 	doc := importDoc(name, uniqColumns(tasks), tasks, []any{}, []any{})
-	doc.set("swimlanes", nil) // Derive lanes from the imported work packages.
+	var laneNames []string
+	if names, ok := jsGet(data, "wekanSwimlanes").([]any); ok {
+		for _, name := range names {
+			if title := strOf(name); strings.TrimSpace(title) != "" && !slices.Contains(laneNames, title) {
+				laneNames = append(laneNames, title)
+			}
+		}
+	}
+	for _, task := range tasks {
+		lane := strOf(jsGet(task, "swimlane_name"))
+		if !slices.Contains(laneNames, lane) {
+			laneNames = append(laneNames, lane)
+		}
+	}
+	lanes := []any{}
+	for _, lane := range laneNames {
+		lanes = append(lanes, jsObject{{"name", lane}})
+	}
+	doc.set("swimlanes", lanes)
 
 	openProjectImportPlanning(&doc, elements, tasks, data)
 	if hasStoryPoints {

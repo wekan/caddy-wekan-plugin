@@ -1236,6 +1236,7 @@ func TestKanboardExportNativeTaskFields(t *testing.T) {
 func TestOpenProjectExportPlanningAndFields(t *testing.T) {
 	rank := 3.0
 	d := extBoard{
+		Swimlanes: []extNamed{{Title: "Delivery"}, {Title: "Empty lane"}, {Title: "Archived", Archived: true}},
 		Sprints: []map[string]any{
 			{"_id": "cancelled", "state": "cancelled"},
 			{"_id": "sprint", "state": "active", "name": "Delivery", "goal": "Ship"},
@@ -1258,6 +1259,7 @@ func TestOpenProjectExportPlanningAndFields(t *testing.T) {
 		`"position":1,"customField1":false,"customField2":0`,
 		`"updatedAt":"2026-12-01T10:00:00.000Z","wekanEndAt":"2026-12-02T10:00:00.000Z","wekanCardColor":"#245789","wekanSwimlane":"Delivery","wekanDueComplete":true`,
 		`"name":"2.0","status":"locked","sharing":"tree"`,
+		`"wekanSwimlanes":["Delivery","Empty lane"]`,
 		`"version":{"href":"/api/v3/versions/1","title":"1.0"}`,
 		`"targetVersions":[{"href":"/api/v3/versions/1","title":"1.0"},{"href":"/api/v3/versions/2","title":"2.0"}]`,
 		`"sprint":{"href":"/api/v3/sprints/1","title":"Delivery"}`,

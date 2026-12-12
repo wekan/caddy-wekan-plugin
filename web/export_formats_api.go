@@ -480,7 +480,17 @@ func formatOpenProject(d extBoard) any {
 		embedded.set("sprints", sprints)
 	}
 	embedded.set("elements", elements)
-	return jsObject{{"_embedded", embedded}}
+	out := jsObject{{"_embedded", embedded}}
+	lanes := []string{}
+	for _, lane := range d.Swimlanes {
+		if !lane.Archived && lane.Title != "" {
+			lanes = append(lanes, lane.Title)
+		}
+	}
+	if len(lanes) > 0 {
+		out.set("wekanSwimlanes", lanes)
+	}
+	return out
 }
 
 // --- GitHub, Gitea, Forgejo
