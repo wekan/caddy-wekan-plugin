@@ -394,7 +394,7 @@ func (si *scopedImporter) importCards(ctx context.Context) error {
 			laneID = fallbackLane
 		}
 		if listID == "" || laneID == "" {
-			continue
+			return errors.New("imported cards need an active destination list and swimlane")
 		}
 		number, err := si.s.nextCardNumber(ctx, b.ID)
 		if err != nil {

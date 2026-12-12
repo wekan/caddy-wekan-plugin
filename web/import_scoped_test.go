@@ -136,6 +136,21 @@ func TestImportScoped(t *testing.T) {
 		t.Fatalf("fallback should select the active list and swimlane: %v", placed)
 	}
 
+	empty := newRESTBoard(t, w, a, "No active list")
+	if _, err := w.db.Collection("lists").UpdateOne(ctx, bson.M{"_id": empty.List},
+		bson.M{"$set": bson.M{"archived": true}}); err != nil {
+		t.Fatal(err)
+	}
+	noPlacement, _ := json.Marshal([]any{map[string]any{"boardId": empty.ID},
+		map[string]any{"cards": []any{map[string]any{"_id": "missing", "title": "Unplaced card"}}}, nil})
+	response, err = c.Post(w.srv.URL+"/_methods/importScoped", "application/json", strings.NewReader(string(noPlacement)))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if raw := body(t, response); !strings.Contains(raw, "imported cards need an active destination list and swimlane") {
+		t.Fatalf("missing placement error: %d %s", response.StatusCode, raw)
+	}
+
 	call := func(target map[string]any, fields any) map[string]any {
 		raw, _ := json.Marshal([]any{target, doc, fields})
 		req, _ := http.NewRequest("POST", w.srv.URL+"/_methods/importScoped", strings.NewReader(string(raw)))
