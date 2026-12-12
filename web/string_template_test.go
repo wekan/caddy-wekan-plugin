@@ -629,6 +629,7 @@ func TestWideStringTemplateCardHTML(t *testing.T) {
 	for _, fixture := range []struct{ id, format, value, want string }{
 		{"wide-fixed", `${"regex":"^(?<last>a{2}){1200}!$","flags":"i","replace":"Wide fixed [$<last>]"}`, strings.Repeat("a", 2398) + "AA!", "Wide fixed [AA]"},
 		{"wide-nullable", `${"regex":"^(?:(?<inner>a{600})?){1,10000}!$","replace":"Wide nullable [$<inner>]"}`, strings.Repeat("a", 600) + "!", "Wide nullable [" + strings.Repeat("a", 600) + "]"},
+		{"wide-delimited", `${"regex":"^始(?<run>\\.{2}){600}終$","replace":"Wide delimited [$<run>]"}`, "始" + strings.Repeat(".", 1200) + "終", "Wide delimited [..]"},
 	} {
 		_, err := w.db.Collection("customFields").InsertOne(ctx, bson.M{"_id": fixture.id, "boardIds": bson.A{b.ID}, "name": fixture.id, "type": "stringtemplate",
 			"showOnCard": true, "showLabelOnMiniCard": true, "settings": bson.M{"stringtemplateFormat": fixture.format}})
