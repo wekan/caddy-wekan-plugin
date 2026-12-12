@@ -1804,6 +1804,22 @@ func TestJiraExportWatchersFollowPeopleSelection(t *testing.T) {
 	}
 }
 
+func TestJiraInvalidPortableChecklistFallsBackToSubtasks(t *testing.T) {
+	source, err := decodeJS([]byte(`{"issues":[{"key":"DEMO-1","wekanChecklists":[null,{"title":"Missing items"}],
+		"fields":{"summary":"Plan","subtasks":[{"fields":{"summary":"Review","status":{"statusCategory":{"key":"done"}}}}]}}]}`))
+	if err != nil {
+		t.Fatal(err)
+	}
+	doc, err := parseJira(source)
+	if err != nil {
+		t.Fatal(err)
+	}
+	checklists := importedChecklists(jsGet(importTasks(doc)[0], "checklists"), true)
+	if len(checklists) != 1 || len(checklists[0].Items) != 1 || checklists[0].Items[0].Title != "Review" || !checklists[0].Items[0].IsFinished {
+		t.Fatalf("Jira subtask fallback: %+v", checklists)
+	}
+}
+
 func TestJiraWatcherSources(t *testing.T) {
 	for _, raw := range []string{
 		`{"watchers":[{"key":"reviewer"},{"key":"reviewer"}]}`,

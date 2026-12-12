@@ -616,7 +616,16 @@ func parseJira(data any) (jsObject, error) {
 			category := jsGet(jsGet(jsGet(details, "status"), "statusCategory"), "key")
 			items = append(items, jsObject{{"title", title}, {"done", category == "done"}})
 		}
-		if checklists, ok := jsGet(issue, "wekanChecklists").([]any); ok && len(checklists) > 0 {
+		var checklists []any
+		portableChecks, _ := jsGet(issue, "wekanChecklists").([]any)
+		for _, checklist := range portableChecks {
+			_, titled := jsGet(checklist, "title").(string)
+			_, hasItems := jsGet(checklist, "items").([]any)
+			if titled && hasItems {
+				checklists = append(checklists, checklist)
+			}
+		}
+		if len(checklists) > 0 {
 			task.set("checklists", checklists)
 			task.set("keep_empty_checklists", true)
 		} else if len(items) > 0 {
