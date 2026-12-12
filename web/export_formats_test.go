@@ -1233,6 +1233,23 @@ func TestKanboardExportNativeTaskFields(t *testing.T) {
 	}
 }
 
+func TestOpenProjectExportPriorityLink(t *testing.T) {
+	for _, tc := range []struct {
+		labels []string
+		want   bool
+	}{
+		{[]string{"priority: High", "priority:High", "priority: "}, true},
+		{[]string{"priority:High", "priority:Low"}, false},
+		{[]string{"Priority:High", "priority: "}, false},
+	} {
+		d := extBoard{Items: []extItem{{CardID: "card", Labels: tc.labels}}}
+		raw := jsJSON(formatOpenProject(d), "")
+		if got := bytes.Contains(raw, []byte(`"priority":{"title":"High"}`)); got != tc.want {
+			t.Errorf("labels %q: priority link present = %t, want %t", tc.labels, got, tc.want)
+		}
+	}
+}
+
 func TestOpenProjectSpentTimePrecision(t *testing.T) {
 	d := extBoard{Items: []extItem{{CardID: "card", SpentTime: 1.12506}}}
 	raw := jsJSON(formatOpenProject(d), "")
