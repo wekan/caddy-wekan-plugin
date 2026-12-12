@@ -104,6 +104,12 @@ func TestTemplateRegexManyFixedWidthIterations(t *testing.T) {
 	for _, test := range []struct{ pattern, replacement, want string }{
 		{"^(?:a{2}){1200}!$", "matched", "matched"},
 		{"^(?<last>a{2}){1200}!$", "[$<last>]", "[AA]"},
+		{"^(?<last>a{2}){1,1200}!$", "[$<last>]", "[AA]"},
+		{"^(?<last>a{2}){1,1200}?!$", "[$<last>]", "[AA]"},
+		{"^(?<last>a{2}){1199,}", "[$<last>]", "[AA]!"},
+		{"^(?<last>a{2}){1199,}?", "[$<last>]", "[aa]AA!"},
+		{"^(?<last>a{2}){1,1200}", "[$<last>]", "[AA]!"},
+		{"^(?<last>a{2}){1,1200}?", "[$<last>]", "[aa]" + value[2:]},
 	} {
 		got, ok := templateRegexReplace(value, test.pattern, "i", test.replacement)
 		if !ok || got != test.want {

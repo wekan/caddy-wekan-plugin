@@ -161,16 +161,6 @@ func flattenTemplateExactLiteralBody(pattern string) (string, bool) {
 	}
 	block := strings.Repeat(match[2], inner)
 
-	if maximum > 1000 {
-		if open || minimum != maximum {
-			return "", false
-		}
-		if match[1] == "?:" {
-			return strings.Repeat(block, maximum), true
-		}
-		return strings.Repeat(block, maximum-1) + "(" + match[1] + block + ")", true
-	}
-
 	quantifier := func(minimum, maximum int) string {
 		if open {
 			return "{" + strconv.Itoa(minimum) + ",}" + match[7]
@@ -180,14 +170,27 @@ func flattenTemplateExactLiteralBody(pattern string) (string, bool) {
 		}
 		return "{" + strconv.Itoa(minimum) + "," + strconv.Itoa(maximum) + "}" + match[7]
 	}
+	repeated := func(minimum, maximum int) string {
+		if maximum <= 1000 {
+			return "(?:" + block + ")" + quantifier(minimum, maximum)
+		}
+		prefix := strings.Repeat(block, minimum)
+		if open {
+			return prefix + "(?:" + block + ")*" + match[7]
+		}
+		for remaining := maximum - minimum; remaining > 0; remaining -= min(remaining, 1000) {
+			prefix += "(?:" + block + ")" + quantifier(0, min(remaining, 1000))
+		}
+		return prefix
+	}
 	if match[1] == "?:" {
-		return "(?:" + block + ")" + quantifier(minimum, maximum), true
+		return repeated(minimum, maximum), true
 	}
 	if maximum == 0 && !open {
 		return "(" + match[1] + block + "){0}", true
 	}
 	required := max(1, minimum)
-	body := "(?:" + block + ")" + quantifier(required-1, maximum-1) + "(" + match[1] + block + ")"
+	body := repeated(required-1, maximum-1) + "(" + match[1] + block + ")"
 	if minimum == 0 {
 		body = "(?:" + body + ")?" + match[7]
 	}
