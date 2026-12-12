@@ -9,7 +9,6 @@ import (
 	"io"
 	"math"
 	"net/http"
-	"slices"
 	"sort"
 
 	"time"
@@ -354,14 +353,16 @@ func (si *scopedImporter) importCards(ctx context.Context) error {
 	fieldMap := si.customFieldMap(ctx)
 	members := map[string]bool{}
 	for _, m := range b.Members {
-		members[m.UserID] = true
+		members[m.UserID] = m.IsActive
 	}
 	onBoard := func(v any) bson.A {
 		out := bson.A{}
+		seen := map[string]bool{}
 		if arr, ok := v.([]any); ok {
 			for _, x := range arr {
-				if id, ok := x.(string); ok && members[id] {
+				if id, ok := x.(string); ok && members[id] && !seen[id] {
 					out = append(out, id)
+					seen[id] = true
 				}
 			}
 		}
@@ -413,13 +414,8 @@ func (si *scopedImporter) importCards(ctx context.Context) error {
 				doc["assignedBy"] = v
 			}
 			doc["requesters"], doc["assigners"] = onBoard(c["requesters"]), onBoard(c["assigners"])
-			var watchers bson.A
-			for _, id := range onBoard(c["watchers"]) {
-				if !slices.Contains(watchers, id) {
-					watchers = append(watchers, id)
-				}
-			}
-			if len(watchers) > 0 {
+			doc["members"], doc["assignees"] = onBoard(c["members"]), onBoard(c["assignees"])
+			if watchers := onBoard(c["watchers"]); len(watchers) > 0 {
 				doc["watchers"] = watchers
 			}
 		}
