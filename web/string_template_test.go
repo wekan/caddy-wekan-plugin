@@ -158,6 +158,20 @@ func TestTemplateRegexWideUnicodeAtom(t *testing.T) {
 	}
 }
 
+func TestTemplateRegexWideWildcard(t *testing.T) {
+	value := strings.Repeat("a", 1198) + "b\n!"
+	pattern := `^(?<last>.{2}){600}!$`
+	for _, test := range []struct{ flags, want string }{
+		{"", value},
+		{"s", "[b\n]"},
+	} {
+		got, ok := templateRegexReplace(value, pattern, test.flags, "[$<last>]")
+		if !ok || got != test.want {
+			t.Fatalf("flags %q: output length %d, ok = %v", test.flags, len(got), ok)
+		}
+	}
+}
+
 func TestTemplateRegexWideOctalEscape(t *testing.T) {
 	value := strings.Repeat("a", 1200)
 	for _, pattern := range []string{`^\141{1200}$`, `^[\141b]{1200}$`} {
