@@ -2,6 +2,8 @@ package web
 
 import (
 	"context"
+	"encoding/csv"
+	"encoding/json"
 	"net/http"
 	"net/url"
 	"os"
@@ -720,6 +722,60 @@ func TestImportOpenProjectPlanning(t *testing.T) {
 	values, _ := card["customFields"].(bson.A)
 	if len(values) != 1 || asM(values[0])["_id"] != estimate["_id"] || asM(values[0])["value"] != float64(0) {
 		t.Fatalf("zero story points: %v", values)
+	}
+
+	exportURL := w.srv.URL + "/api/boards/" + strOf(board["_id"]) + "/export/"
+	resp, raw := get(t, c, exportURL+"gitlab?fields=scrum")
+	if resp.StatusCode != http.StatusOK {
+		t.Fatalf("GitLab export status %d: %s", resp.StatusCode, raw)
+	}
+	var issues []map[string]any
+	if err := json.Unmarshal([]byte(raw), &issues); err != nil {
+		t.Fatal(err)
+	}
+	found := false
+	for _, issue := range issues {
+		if issue["title"] != "Earlier" {
+			continue
+		}
+		found = true
+		if asM(issue["iteration"])["title"] != "Current" || asM(issue["milestone"])["title"] != "Release" {
+			t.Fatalf("GitLab planning assignment: %v", issue)
+		}
+	}
+	if !found {
+		t.Fatal("GitLab export omitted the assigned card")
+	}
+
+	resp, raw = get(t, c, exportURL+"linear?fields=scrum")
+	if resp.StatusCode != http.StatusOK {
+		t.Fatalf("Linear export status %d: %s", resp.StatusCode, raw)
+	}
+	rows, err := csv.NewReader(strings.NewReader(strings.TrimPrefix(raw, "\ufeff"))).ReadAll()
+	if err != nil || len(rows) < 2 {
+		t.Fatalf("Linear export: %v / %v", rows, err)
+	}
+	headers := map[string]int{}
+	for i, field := range rows[0] {
+		headers[field] = i
+	}
+	for _, field := range []string{"Title", "Cycle Name", "Project Milestone"} {
+		if _, ok := headers[field]; !ok {
+			t.Fatalf("Linear export missing %q in %v", field, rows[0])
+		}
+	}
+	found = false
+	for _, row := range rows[1:] {
+		if row[headers["Title"]] != "Earlier" {
+			continue
+		}
+		found = true
+		if row[headers["Cycle Name"]] != "Current" || row[headers["Project Milestone"]] != "Release" {
+			t.Fatalf("Linear planning assignment: %v", row)
+		}
+	}
+	if !found {
+		t.Fatal("Linear export omitted the assigned card")
 	}
 
 }
