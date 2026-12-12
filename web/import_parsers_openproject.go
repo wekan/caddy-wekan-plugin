@@ -250,6 +250,12 @@ func parseOpenProject(data any) (jsObject, error) {
 		if updated, err := time.Parse(time.RFC3339Nano, strOf(jsGet(wp, "updatedAt"))); err == nil {
 			t.set("date_modified", jsDate(updated))
 		}
+		if end, err := time.Parse(time.RFC3339Nano, strOf(jsGet(wp, "wekanEndAt"))); err == nil {
+			t.set("date_end", jsDate(end))
+		}
+		if complete, ok := jsGet(wp, "wekanDueComplete").(bool); ok {
+			t.set("due_complete", complete)
+		}
 		if h, ok := isoDurationHours(jsGet(wp, "spentTime")); ok {
 			t.set("spent_hours", h)
 		}

@@ -438,11 +438,6 @@ func (g *generalImport) cards(b *Board, tasks []any, columns []string, doc any) 
 				card["scrum"] = scrum
 			}
 		}
-		if g.source == "openproject" {
-			if modified, ok := importedDate(jsGet(task, "date_modified")); ok {
-				card["modifiedAt"] = modified
-			}
-		}
 		if g.source == "jira" {
 			if modified, ok := importedDate(jsGet(task, "date_modification")); ok {
 				card["modifiedAt"] = modified
