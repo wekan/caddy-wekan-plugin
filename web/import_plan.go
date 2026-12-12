@@ -349,6 +349,10 @@ func planImportedTask(task any, members map[string]string, allowed []string, boa
 		title = "Imported task"
 	}
 	card.set("title", title)
+	switch kind := strOf(jsGet(task, "card_kind")); kind {
+	case "story", "task":
+		card.set("cardKind", kind)
+	}
 	card.set("description", importText(jsGet(task, "description")))
 	card.set("archived", jsGet(task, "archived") == true)
 	if v := jsGet(task, "requested_by"); jsTruthy(v) {

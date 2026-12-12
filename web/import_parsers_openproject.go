@@ -344,6 +344,10 @@ func parseOpenProject(data any) (jsObject, error) {
 		if end, err := time.Parse(time.RFC3339Nano, strOf(jsGet(wp, "wekanEndAt"))); err == nil {
 			t.set("date_end", jsDate(end))
 		}
+		switch kind := strOf(jsGet(wp, "wekanCardKind")); kind {
+		case "story", "task":
+			t.set("card_kind", kind)
+		}
 		if jsGet(wp, "wekanBlocked") == true {
 			t.set("blocked", true)
 			if reason, ok := jsGet(wp, "wekanBlockedReason").(string); ok {
