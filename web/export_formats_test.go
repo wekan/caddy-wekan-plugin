@@ -1817,6 +1817,10 @@ func TestJiraExportArchivedCardsAreOptIn(t *testing.T) {
 	}
 	client := w.client(t)
 	body(t, w.signIn(t, client, "ann", "pw"))
+	_, page := get(t, client, w.srv.URL+"/b/"+board.ID+"/jira-archive")
+	if !strings.Contains(page, "/export/jira?archived=true") {
+		t.Fatal("board export menu is missing the Jira archive option")
+	}
 	res, err = client.PostForm(w.srv.URL+"/import/jira", url.Values{"text": {raw}})
 	if err != nil {
 		t.Fatal(err)

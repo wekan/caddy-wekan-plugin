@@ -1793,9 +1793,9 @@
                   a.js-export-tool.js-export-fields(href="/api/boards/{{$.Board.ID}}/export/{{.Key}}?fields={{$.ExportFieldsAll}}", data-format="{{.Key}}", download)
                     i.fa(class="{{.Icon}}")
                     |  {{.Label}}
-                if eq .Key "linear"
+                if or (eq .Key "linear") (eq .Key "jira")
                   li
-                    a.js-export-fields(href="/api/boards/{{$.Board.ID}}/export/linear?archived=true&fields={{$.ExportFieldsAll}}", download)
+                    a.js-export-fields(href="/api/boards/{{$.Board.ID}}/export/{{.Key}}?archived=true&fields={{$.ExportFieldsAll}}", download)
                       i.fa(class="{{.Icon}}")
                       |  {{.Label}} + {{t $.L "archived-items"}}
             hr
