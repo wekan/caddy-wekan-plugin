@@ -370,6 +370,10 @@ func planImportedTask(task any, members map[string]string, allowed []string, boa
 	if jsGet(task, "due_complete") == true && hasDue {
 		card.set("dueComplete", true)
 	}
+	switch recurrence := jsGet(task, "recurrence_interval"); recurrence {
+	case "daily", "weekly", "monthly":
+		card.set("recurrenceInterval", recurrence)
+	}
 	if v := jsGet(task, "spent_hours"); v != nil {
 		if n, ok := jsToNumber(v); ok && n > 0 && !math.IsInf(n, 0) {
 			card.set("spentTime", n)

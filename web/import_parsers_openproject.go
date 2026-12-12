@@ -284,6 +284,10 @@ func parseOpenProject(data any) (jsObject, error) {
 		if complete, ok := jsGet(wp, "wekanDueComplete").(bool); ok {
 			t.set("due_complete", complete)
 		}
+		switch recurrence := jsGet(wp, "wekanRecurrence"); recurrence {
+		case "daily", "weekly", "monthly":
+			t.set("recurrence_interval", recurrence)
+		}
 		if h, ok := isoDurationHours(jsGet(wp, "spentTime")); ok {
 			t.set("spent_hours", h)
 		}
