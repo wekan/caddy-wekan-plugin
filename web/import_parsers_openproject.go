@@ -23,8 +23,8 @@ var (
 	openProjectRelate = map[string]string{"blocks": "blocks", "blocked": "is-blocked-by", "duplicates": "duplicates", "duplicated": "is-duplicated-by"}
 )
 
-// isoDurationHours is WeKan's: PT1H30M and P2D as hours, to two decimals.
-func isoDurationHours(v any) (float64, bool) {
+// isoDurationHours is WeKan's: PT1H30M and P2D as hours. The caller selects the rounding precision.
+func isoDurationHours(v any, scale float64) (float64, bool) {
 	s, ok := v.(string)
 	if !ok || s == "P" || s == "PT" {
 		return 0, false
@@ -40,7 +40,7 @@ func isoDurationHours(v any) (float64, bool) {
 		f, _ := strconv.ParseFloat(x, 64)
 		return f
 	}
-	return jsRound((num(m[1])*24+num(m[2])+num(m[3])/60+num(m[4])/3600)*100) / 100, true
+	return jsRound((num(m[1])*24+num(m[2])+num(m[3])/60+num(m[4])/3600)*scale) / scale, true
 }
 
 // halTitle is WeKan's: a link's title, or a list's titles joined.
@@ -145,7 +145,7 @@ func parseOpenProject(data any) (jsObject, error) {
 				addField(kv.Key, t, ok)
 			}
 		}
-		if e, ok := isoDurationHours(jsGet(wp, "estimatedTime")); ok {
+		if e, ok := isoDurationHours(jsGet(wp, "estimatedTime"), 100); ok {
 			custom.set("Estimated time (hours)", e)
 		}
 		if p, ok := jsGet(wp, "percentageDone").(float64); ok {
@@ -288,7 +288,7 @@ func parseOpenProject(data any) (jsObject, error) {
 		case "daily", "weekly", "monthly":
 			t.set("recurrence_interval", recurrence)
 		}
-		if h, ok := isoDurationHours(jsGet(wp, "spentTime")); ok {
+		if h, ok := isoDurationHours(jsGet(wp, "spentTime"), 10000); ok {
 			t.set("spent_hours", h)
 		}
 		if a, ok := halTitle(jsGet(links, "assignee")); ok {
