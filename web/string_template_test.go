@@ -163,9 +163,14 @@ func TestTemplateRegexWideRepeatAlternatives(t *testing.T) {
 		{strings.Repeat("a", 1200) + "left", "left:"},
 		{strings.Repeat("b", 1300) + "right", ":right"},
 	} {
-		got, ok := templateRegexReplace(test.value, `^a{1200}(left)$|^b{1300}(right)$`, "", "$1:$2")
-		if !ok || got != test.want {
-			t.Fatalf("wide alternative: output length %d, ok = %v", len(got), ok)
+		for _, pattern := range []string{
+			`^a{1200}(left)$|^b{1300}(right)$`,
+			`\Aa{1200}(left)\z|\Ab{1300}(right)\z`,
+		} {
+			got, ok := templateRegexReplace(test.value, pattern, "", "$1:$2")
+			if !ok || got != test.want {
+				t.Fatalf("%s: output length %d, ok = %v", pattern, len(got), ok)
+			}
 		}
 	}
 }
