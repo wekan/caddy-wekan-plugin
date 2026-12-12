@@ -1775,6 +1775,29 @@ func TestJiraClosedSprintExportRoundTrip(t *testing.T) {
 	}
 }
 
+func TestJiraExportArchivedCardsAreOptIn(t *testing.T) {
+	w := newTestWeKan(t)
+	w.seedUser(t, "ann", "pw")
+	token := login(t, w, "ann")
+	board := newRESTBoard(t, w, token, "Jira archive")
+	if _, err := w.db.Collection("cards").UpdateOne(context.Background(), bson.M{"_id": board.Card},
+		bson.M{"$set": bson.M{"archived": true}}); err != nil {
+		t.Fatal(err)
+	}
+	for _, tc := range []struct {
+		query string
+		count int
+	}{{"", 0}, {"?archived=true", 1}} {
+		var result struct {
+			Issues []struct{ WekanArchived bool }
+		}
+		call(t, "GET", w.srv.URL+"/api/boards/"+board.ID+"/export/jira"+tc.query, token, "", &result)
+		if len(result.Issues) != tc.count || (tc.count == 1 && !result.Issues[0].WekanArchived) {
+			t.Fatalf("Jira archive selection %q: %+v", tc.query, result.Issues)
+		}
+	}
+}
+
 func TestJiraExportLabelColorsFollowLabelsSelection(t *testing.T) {
 	w := newTestWeKan(t)
 	w.seedUser(t, "ann", "pw")

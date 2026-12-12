@@ -455,6 +455,9 @@ func parseJira(data any) (jsObject, error) {
 		task.set("title", jsOr(title, "Imported issue"))
 		task.set("description", jiraDescriptionWithLinks(issue, fields, markdown))
 		task.set("column_name", column)
+		if markdown && jsGet(issue, "wekanArchived") == true {
+			task.set("archived", true)
+		}
 		lane := strOf(jsGet(issue, "wekanSwimlane"))
 		if strings.TrimSpace(lane) == "" {
 			lane = "Default"

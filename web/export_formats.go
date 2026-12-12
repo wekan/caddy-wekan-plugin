@@ -232,7 +232,7 @@ func parseISO(s string) time.Time {
 // want is the export's ?fields= selection (exportWanted): a section left out
 // is not read, and gateItem's description, labels and due date are emptied.
 func (s *Server) collectExternal(ctx context.Context, b *Board, u *User, format string, want exportWant, includeArchived ...bool) extBoard {
-	linearArchive := format == "linear" && len(includeArchived) > 0 && includeArchived[0]
+	includeArchivedCards := (format == "linear" || format == "jira") && len(includeArchived) > 0 && includeArchived[0]
 	var out extBoard
 	out.Board.ID, out.Board.Title, out.Board.Labels = b.ID, b.Title, b.Labels
 	if (format == "openproject" || format == "jira") && !want.has("labels") {
@@ -259,7 +259,7 @@ func (s *Server) collectExternal(ctx context.Context, b *Board, u *User, format 
 	listCategories := map[string]string{}
 	for coll, dst := range map[string]*[]extNamed{"lists": &out.Lists, "swimlanes": &out.Swimlanes} {
 		filter := bson.M{"boardId": b.ID, "archived": false}
-		if linearArchive || ((format == "trello" || format == "trellozip") && coll == "lists") {
+		if includeArchivedCards || ((format == "trello" || format == "trellozip") && coll == "lists") {
 			delete(filter, "archived")
 			filter["deletedAt"] = nil
 		}
@@ -297,7 +297,7 @@ func (s *Server) collectExternal(ctx context.Context, b *Board, u *User, format 
 	}
 	var cards []bson.M
 	cardFilter := bson.M{"boardId": b.ID, "archived": false}
-	if linearArchive || format == "trello" || format == "trellozip" {
+	if includeArchivedCards || format == "trello" || format == "trellozip" {
 		delete(cardFilter, "archived")
 		cardFilter["deletedAt"] = nil
 	}
