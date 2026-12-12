@@ -337,6 +337,75 @@ func openProjectImportPlanning(doc *jsObject, elements, tasks []any, data any) {
 		var records []any
 		seen := map[string]bool{}
 		skipped := map[string]bool{}
+		recordPlanning := func(id, name string, resource any) {
+			path := "/" + kind + "s/" + id
+			if seen[id] {
+				return
+			}
+			seen[id] = true
+			state := "planned"
+			if resource == nil {
+				lost(path, "only the title was exported; imported as planned")
+			} else if kind == "sprint" {
+				status := strOf(jsGet(jsGet(jsGet(resource, "_links"), "status"), "href"))
+				switch strings.TrimPrefix(status, "urn:openproject-org:api:v3:sprints:status:") {
+				case "completed":
+					lost(path, "completed sprint was skipped because the export lacks commitment and close snapshots")
+					skipped[id] = true
+				case "active":
+					lost(path, "active sprint imported as planned because the export lacks a commitment snapshot")
+				case "in_planning":
+				default:
+					lost(path, "unknown sprint status; imported as planned")
+				}
+			} else {
+				switch jsGet(resource, "status") {
+				case "closed":
+					state = "released"
+					lost(path, "closed version imported as released without a release date")
+				case "open", "locked":
+				default:
+					lost(path, "unknown version status; imported as planned")
+				}
+			}
+			if !skipped[id] {
+				description := jsGet(resource, "description")
+				if raw, ok := jsLookup(description, "raw"); ok {
+					description = raw
+				}
+				endKey, textKey := "endDate", "notes"
+				if kind == "sprint" {
+					endKey, textKey = "finishDate", "goal"
+				}
+				notes, _ := truncText(jsTrim(importText(description)), 10000)
+				record := jsObject{{"recordId", id}, {"id", id}, {"name", name}, {"state", state},
+					{textKey, notes}}
+				if kind == "version" {
+					record.set("openProjectVersionLocked", jsGet(resource, "status") == "locked")
+					sharing := strOf(jsGet(resource, "sharing"))
+					if slices.Contains([]string{"none", "descendants", "hierarchy", "tree", "system"}, sharing) {
+						record.set("openProjectVersionSharing", sharing)
+					}
+				}
+				startRaw, endRaw := jsGet(resource, "startDate"), jsGet(resource, endKey)
+				start, hasStart := importedDate(startRaw)
+				end, hasEnd := importedDate(endRaw)
+				switch {
+				case (startRaw != nil && !hasStart) || (endRaw != nil && !hasEnd):
+					lost(path, "invalid planned dates were omitted")
+				case hasStart && hasEnd && end.Before(start):
+					lost(path, "reversed planned dates were omitted")
+				default:
+					if hasStart {
+						record.set("plannedStart", jsDate(start))
+					}
+					if hasEnd {
+						record.set("plannedEnd", jsDate(end))
+					}
+				}
+				records = append(records, record)
+			}
+		}
 		for index, item := range elements {
 			links := jsGet(item, "_links")
 			assignments := []any{jsGet(links, kind)}
@@ -386,72 +455,7 @@ func openProjectImportPlanning(doc *jsObject, elements, tasks []any, data any) {
 				if id == "" {
 					id = "title:" + name
 				}
-				path := "/" + kind + "s/" + id
-				if !seen[id] {
-					seen[id] = true
-					state := "planned"
-					if resource == nil {
-						lost(path, "only the title was exported; imported as planned")
-					} else if kind == "sprint" {
-						status := strOf(jsGet(jsGet(jsGet(resource, "_links"), "status"), "href"))
-						switch strings.TrimPrefix(status, "urn:openproject-org:api:v3:sprints:status:") {
-						case "completed":
-							lost(path, "completed sprint was skipped because the export lacks commitment and close snapshots")
-							skipped[id] = true
-						case "active":
-							lost(path, "active sprint imported as planned because the export lacks a commitment snapshot")
-						case "in_planning":
-						default:
-							lost(path, "unknown sprint status; imported as planned")
-						}
-					} else {
-						switch jsGet(resource, "status") {
-						case "closed":
-							state = "released"
-							lost(path, "closed version imported as released without a release date")
-						case "open", "locked":
-						default:
-							lost(path, "unknown version status; imported as planned")
-						}
-					}
-					if !skipped[id] {
-						description := jsGet(resource, "description")
-						if raw, ok := jsLookup(description, "raw"); ok {
-							description = raw
-						}
-						endKey, textKey := "endDate", "notes"
-						if kind == "sprint" {
-							endKey, textKey = "finishDate", "goal"
-						}
-						notes, _ := truncText(jsTrim(importText(description)), 10000)
-						record := jsObject{{"recordId", id}, {"id", id}, {"name", name}, {"state", state},
-							{textKey, notes}}
-						if kind == "version" {
-							record.set("openProjectVersionLocked", jsGet(resource, "status") == "locked")
-							sharing := strOf(jsGet(resource, "sharing"))
-							if slices.Contains([]string{"none", "descendants", "hierarchy", "tree", "system"}, sharing) {
-								record.set("openProjectVersionSharing", sharing)
-							}
-						}
-						startRaw, endRaw := jsGet(resource, "startDate"), jsGet(resource, endKey)
-						start, hasStart := importedDate(startRaw)
-						end, hasEnd := importedDate(endRaw)
-						switch {
-						case (startRaw != nil && !hasStart) || (endRaw != nil && !hasEnd):
-							lost(path, "invalid planned dates were omitted")
-						case hasStart && hasEnd && end.Before(start):
-							lost(path, "reversed planned dates were omitted")
-						default:
-							if hasStart {
-								record.set("plannedStart", jsDate(start))
-							}
-							if hasEnd {
-								record.set("plannedEnd", jsDate(end))
-							}
-						}
-						records = append(records, record)
-					}
-				}
+				recordPlanning(id, name, resource)
 				if skipped[id] || slices.Contains(assigned, id) {
 					continue
 				}
@@ -468,6 +472,17 @@ func openProjectImportPlanning(doc *jsObject, elements, tasks []any, data any) {
 					task.set("openproject_versions", assigned)
 				}
 				tasks[index] = task
+			}
+		}
+		for _, resource := range embeddedElements(data, kind+"s") {
+			sourceID := jsGet(resource, "id")
+			if sourceID == nil {
+				continue
+			}
+			id := jsStr(sourceID)
+			name, _ := truncText(jsTrim(importText(jsGet(resource, "name"))), 200)
+			if id != "" && name != "" {
+				recordPlanning(id, name, resource)
 			}
 		}
 		if len(records) > 0 {

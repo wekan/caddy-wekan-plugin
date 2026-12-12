@@ -583,8 +583,8 @@ func TestImportOpenProjectPlanning(t *testing.T) {
 	c := w.client(t)
 	body(t, w.signIn(t, c, "ann", "pw"))
 	const payload = `{"_links":{"self":{"title":"OpenProject planning"}},"_embedded":{
-	  "versions":[{"id":3,"name":"Release","status":"closed","endDate":"2026-11-20"},{"id":5,"name":"Next","status":"closed"}],
-	  "sprints":{"elements":[{"id":2,"name":"Current","description":{"raw":"Goal"},"_links":{"status":{"href":"urn:openproject-org:api:v3:sprints:status:active"}}}]},
+	  "versions":[{"id":3,"name":"Release","status":"closed","endDate":"2026-11-20"},{"id":6,"name":"Unassigned version","status":"open"},{"id":5,"name":"Next","status":"closed"}],
+	  "sprints":{"elements":[{"id":2,"name":"Current","description":{"raw":"Goal"},"_links":{"status":{"href":"urn:openproject-org:api:v3:sprints:status:active"}}},{"id":7,"name":"Unassigned sprint","_links":{"status":{"href":"urn:openproject-org:api:v3:sprints:status:in_planning"}}}]},
 	  "elements":[{"id":1,"subject":"Later","position":5,"_links":{"version":{"href":"/api/v3/versions/3"},"targetVersions":[]}},{"id":2,"subject":"Earlier","_embedded":{"targetVersions":{"elements":[{"id":4,"name":"Next","status":"locked","sharing":"tree"}]}},"position":2,"spentTime":"PT1H30M","storyPoints":0,
 	    "_links":{"version":{"href":"/api/v3/versions/4"},"targetVersions":[{"href":"/api/v3/versions/3"},{"title":"Next"},{"href":"/api/v3/versions/3"}],"sprint":{"href":"/api/v3/sprints/2"}}}]}}`
 	res, err := c.PostForm(w.srv.URL+"/import/openproject", url.Values{"text": {payload}})
@@ -614,6 +614,12 @@ func TestImportOpenProjectPlanning(t *testing.T) {
 	rank, _ := toFloat(planning["backlogRank"])
 	if planning["sprintId"] != sprint["_id"] || planning["releaseId"] != release["_id"] || rank != 1 || card["spentTime"] != 1.5 {
 		t.Fatalf("card planning/time: %v / %v", planning, card["spentTime"])
+	}
+	for collection, name := range map[string]string{"scrumSprints": "Unassigned sprint", "scrumReleases": "Unassigned version"} {
+		var record bson.M
+		if err := w.db.Collection(collection).FindOne(ctx, bson.M{"boardId": board["_id"], "name": name}).Decode(&record); err != nil {
+			t.Fatalf("standalone %s: %v", collection, err)
+		}
 	}
 	var next, later bson.M
 	if err := w.db.Collection("scrumReleases").FindOne(ctx, bson.M{"name": "Next"}).Decode(&next); err != nil {
