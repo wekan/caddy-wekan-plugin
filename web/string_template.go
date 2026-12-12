@@ -118,9 +118,9 @@ const templateRepeatAtom = `[\p{L}\p{N}]|\.|\\[.*+?()\[\]{}^$|\\dDsSwWatnfrv]|` 
 	`|\[\^?(?:\[:\^?[a-z]+:\]|[\p{L}\p{N}-]|\\[dDsSwWatnfrv.\[\]\\-]|` + templateRepeatProperty + `|` + templateRepeatNumeric + `)+\]`
 
 // Capture only the final iteration while keeping its name.
-var nestedExactLiteral = regexp.MustCompile(`^([A-Za-z0-9_]*)\((\?:|\?<[A-Za-z_][A-Za-z0-9_]*>)?(` + templateRepeatAtom + `)\{([0-9]{1,5})\}\)\{([0-9]{1,5})(,([0-9]{0,5}))?\}(\?)?([A-Za-z0-9_]*)$`)
+var nestedExactLiteral = regexp.MustCompile(`^([\p{L}\p{M}\p{N}_]*)\((\?:|\?<[A-Za-z_][A-Za-z0-9_]*>)?(` + templateRepeatAtom + `)\{([0-9]{1,5})\}\)\{([0-9]{1,5})(,([0-9]{0,5}))?\}(\?)?([\p{L}\p{M}\p{N}_]*)$`)
 
-var wideLiteralRepeat = regexp.MustCompile(`^([A-Za-z0-9_]*?)(\((?:\?:|\?<[A-Za-z_][A-Za-z0-9_]*>)?)?(` + templateRepeatAtom + `)(\{[0-9]{1,5}(?:,[0-9]{0,5})?\}\??)(\))?([A-Za-z0-9_]*)$`)
+var wideLiteralRepeat = regexp.MustCompile(`^([\p{L}\p{M}\p{N}_]*?)(\((?:\?:|\?<[A-Za-z_][A-Za-z0-9_]*>)?)?(` + templateRepeatAtom + `)(\{[0-9]{1,5}(?:,[0-9]{0,5})?\}\??)(\))?([\p{L}\p{M}\p{N}_]*)$`)
 
 func flattenTemplateExactLiteral(pattern string, subjectLength int) (string, []string, bool) {
 	start, end := "", ""

@@ -172,6 +172,10 @@ func TestTemplateRegexWideRepeatWithLiteralSuffix(t *testing.T) {
 	if !ok || got != "[..]" {
 		t.Fatalf("nested repeat between delimiters: output length %d, ok = %v", len(got), ok)
 	}
+	got, ok = templateRegexReplace("始"+strings.Repeat(".", 1200)+"終", `^始(?<run>\.{2}){600}終$`, "", "[$<run>]")
+	if !ok || got != "[..]" {
+		t.Fatalf("nested repeat between Unicode delimiters: output length %d, ok = %v", len(got), ok)
+	}
 }
 
 func TestTemplateRegexWideControlEscapes(t *testing.T) {
