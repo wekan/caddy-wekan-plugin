@@ -203,10 +203,25 @@ func (s *Server) importGeneral(ctx context.Context, u *User, doc any, source str
 	}
 	_, _ = s.db.Collection("activities").InsertOne(ctx, bson.M{"_id": randomID(), "activityType": "importBoard", "boardId": b.ID, // inserted, not a filter
 		"createdAt": g.now, "source": bson.M{"id": b.ID, "system": "Kanboard"}, "userId": u.ID})
+	laneColors := map[string]string{}
+	if source == "openproject" {
+		if rows, ok := jsGet(doc, "openproject_swimlane_colors").([]any); ok {
+			for _, row := range rows {
+				title := strOf(jsGet(row, "title"))
+				if color := importedColor(jsGet(row, "color"), allowedColors); title != "" && color != "" {
+					laneColors[title] = color
+				}
+			}
+		}
+	}
 	for n, name := range importNames(doc, "swimlanes", []string{"name", "title"}, []string{"swimlane_name", "swimlane"}, "Default") {
 		id := randomID()
-		if _, err := s.db.Collection("swimlanes").InsertOne(ctx, bson.M{"_id": id, "archived": false, "boardId": b.ID, // inserted, not a filter
-			"createdAt": g.now, "title": name, "sort": float64(n), "type": "swimlane"}); err != nil {
+		lane := bson.M{"_id": id, "archived": false, "boardId": b.ID, // inserted, not a filter
+			"createdAt": g.now, "title": name, "sort": float64(n), "type": "swimlane"}
+		if color := laneColors[name]; color != "" {
+			lane["color"] = color
+		}
+		if _, err := s.db.Collection("swimlanes").InsertOne(ctx, lane); err != nil {
 			return nil, err
 		}
 		if _, dup := g.lanes[name]; !dup {
