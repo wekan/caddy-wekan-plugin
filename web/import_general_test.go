@@ -1120,10 +1120,10 @@ func TestJiraImportClosedSprintSnapshots(t *testing.T) {
 	const payload = `{"names":{"customfield_10000":"Sprint"},"issues":[
 		{"key":"H-2","fields":{"summary":"Added later","status":{"name":"Doing","statusCategory":{"key":"indeterminate"}},
 		"customfield_10000":[{"id":7,"name":"Historical","state":"closed"}]},
-		"changelog":{"histories":[{"created":"2026-11-05T10:00:00Z","items":[{"field":"Sprint","from":null}]}]}},
+		"changelog":{"histories":[{"created":"2026-11-05T12:00:00+0200","items":[{"field":"Sprint","from":null}]}]}},
 		{"key":"H-1","fields":{"summary":"Committed","status":{"name":"Done","statusCategory":{"key":"done"}},
-		"customfield_10000":[{"id":7,"name":"Historical","state":"closed","startDate":"2026-11-01","endDate":"2026-11-14","completeDate":"2026-11-15"}]},
-		"changelog":{"histories":[{"created":"2026-11-10T10:00:00Z","items":[{"field":"status","fromString":"Doing"}]}]}}
+		"customfield_10000":[{"id":7,"name":"Historical","state":"closed","startDate":"2026-11-01T02:00:00+0200","endDate":"2026-11-14","completeDate":"2026-11-15T02:00:00+0200"}]},
+		"changelog":{"histories":[{"created":"2026-11-10T12:00:00+0200","items":[{"field":"status","fromString":"Doing"}]}]}}
 	]}`
 	res, err := client.PostForm(w.srv.URL+"/import/jira", url.Values{"text": {payload}})
 	if err != nil {
@@ -1134,7 +1134,8 @@ func TestJiraImportClosedSprintSnapshots(t *testing.T) {
 		t.Fatalf("import status = %d, location = %q", res.StatusCode, res.Header.Get("Location"))
 	}
 	sprint := w.s.findDoc(ctx, "scrumSprints", bson.M{"name": "Historical"})
-	if sprint["state"] != "closed" || isoDate(sprint["completedAt"]) != "2026-11-15T00:00:00.000Z" {
+	if sprint["state"] != "closed" || isoDate(sprint["startedAt"]) != "2026-11-01T00:00:00.000Z" ||
+		isoDate(sprint["completedAt"]) != "2026-11-15T00:00:00.000Z" {
 		t.Fatalf("closed sprint = %v", sprint)
 	}
 	start, err := w.s.scrumSnapshotRows(ctx, sprint, "startSnapshot")
