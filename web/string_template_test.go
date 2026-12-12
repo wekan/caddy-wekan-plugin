@@ -158,6 +158,14 @@ func TestTemplateRegexWideUnicodeAtom(t *testing.T) {
 	}
 }
 
+func TestTemplateRegexTwoWideRepeats(t *testing.T) {
+	left, right := strings.Repeat("a", 1200), strings.Repeat("b", 1300)
+	got, ok := templateRegexReplace(left+":"+right, `^(?<left>a{1200}):(?<right>b{1300})$`, "", "[$<right>:$<left>]")
+	if !ok || got != "["+right+":"+left+"]" {
+		t.Fatalf("two wide repeats: output length %d, ok = %v", len(got), ok)
+	}
+}
+
 func TestTemplateRegexWideRepeatWithLiteralSuffix(t *testing.T) {
 	value := strings.Repeat(".", 1200) + "END"
 	got, ok := templateRegexReplace(value, `^(?<run>\.{1001,1200}?)END$`, "", "[$<run>]")

@@ -122,6 +122,36 @@ var nestedExactLiteral = regexp.MustCompile(`^([\p{L}\p{M}\p{N}_]*)\((\?:|\?<[A-
 
 var wideLiteralRepeat = regexp.MustCompile(`^([\p{L}\p{M}\p{N}_]*?)(\((?:\?:|\?<[A-Za-z_][A-Za-z0-9_]*>)?)?(` + templateRepeatAtom + `)(\{[0-9]{1,5}(?:,[0-9]{0,5})?\}\??)(\))?([\p{L}\p{M}\p{N}_]*)$`)
 
+// A sequence can contain several wide standalone repeats. Tokenize the
+// supported syntax so escapes and character classes stay intact.
+var templateRepeatSequenceToken = regexp.MustCompile(`^(?:` +
+	`\((?:\?:|\?<[A-Za-z_][A-Za-z0-9_]*>)?(?:` + templateRepeatAtom + `)\{[0-9]{1,5}(?:,[0-9]{0,5})?\}\??\)|` +
+	`(?:` + templateRepeatAtom + `)\{[0-9]{1,5}(?:,[0-9]{0,5})?\}\??|` +
+	`[\p{L}\p{M}\p{N}_!,:;^$-])`)
+
+func flattenTemplateRepeatSequence(pattern string) (string, bool) {
+	var rewritten strings.Builder
+	for pattern != "" {
+		token := templateRepeatSequenceToken.FindString(pattern)
+		if token == "" {
+			return "", false
+		}
+		pattern = pattern[len(token):]
+		if len(token) > 4 {
+			part, _, ok := flattenTemplateExactLiteral(token, 0)
+			if !ok {
+				return "", false
+			}
+			token = part
+		}
+		if rewritten.Len()+len(token) > maxTemplateValue*16 {
+			return "", false
+		}
+		rewritten.WriteString(token)
+	}
+	return rewritten.String(), true
+}
+
 func flattenTemplateExactLiteral(pattern string, subjectLength int) (string, []string, bool) {
 	start, end := "", ""
 	for _, anchor := range []string{`\A`, "^"} {
@@ -373,7 +403,12 @@ func templateRegexReplace(value, pattern, flags, repl string) (string, bool) {
 		}
 	}
 	if err != nil {
-		return "", false
+		if sequence, ok := flattenTemplateRepeatSequence(pattern); ok {
+			re, err = regexp.Compile(prefix + sequence)
+		}
+		if err != nil {
+			return "", false
+		}
 	}
 	var b strings.Builder
 	names := re.SubexpNames()
