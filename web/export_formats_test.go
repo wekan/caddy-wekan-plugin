@@ -1290,10 +1290,29 @@ func TestOpenProjectExportDescriptionSelection(t *testing.T) {
 	if _, err := w.db.Collection("boards").UpdateOne(ctx, bson.M{"_id": board.ID}, bson.M{"$set": bson.M{"description": description}}); err != nil {
 		t.Fatal(err)
 	}
+	if _, err := w.db.Collection("cards").UpdateOne(ctx, bson.M{"_id": board.Card}, bson.M{"$set": bson.M{
+		"flow": bson.M{"blocked": true, "blockedReason": "Waiting for @ann"},
+	}}); err != nil {
+		t.Fatal(err)
+	}
 	fetch := func(selection string) map[string]string {
 		t.Helper()
-		var result struct{ Description map[string]string }
+		var result struct {
+			Description map[string]string
+			Embedded    struct {
+				Elements []struct {
+					WekanBlocked       bool
+					WekanBlockedReason string
+				}
+			} `json:"_embedded"`
+		}
 		call(t, "GET", w.srv.URL+"/api/boards/"+board.ID+"/export/openproject"+selection, token, "", &result)
+		if len(result.Embedded.Elements) != 1 || !result.Embedded.Elements[0].WekanBlocked {
+			t.Fatalf("missing blocked work package: %+v", result)
+		}
+		if result.Description != nil {
+			result.Description["blockedReason"] = result.Embedded.Elements[0].WekanBlockedReason
+		}
 		return result.Description
 	}
 	if got := fetch("?fields=description")["raw"]; got != description {
@@ -1305,8 +1324,8 @@ func TestOpenProjectExportDescriptionSelection(t *testing.T) {
 	if _, err := w.db.Collection("settings").UpdateOne(ctx, bson.M{}, bson.M{"$set": bson.M{"anonymizeExportUsers": true}}, options.UpdateOne().SetUpsert(true)); err != nil {
 		t.Fatal(err)
 	}
-	if got := fetch("")["raw"]; !strings.HasPrefix(got, "Plan with @user") {
-		t.Fatalf("description mention was not anonymized: %q", got)
+	if got := fetch(""); !strings.HasPrefix(got["raw"], "Plan with @user") || !strings.HasPrefix(got["blockedReason"], "Waiting for @user") {
+		t.Fatalf("project or blocked reason mention was not anonymized: %v", got)
 	}
 }
 

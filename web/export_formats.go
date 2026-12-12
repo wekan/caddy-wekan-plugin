@@ -564,11 +564,11 @@ func (s *Server) collectExternal(ctx context.Context, b *Board, u *User, format 
 		if want.has("dates") {
 			it.Recurrence = strOf(c["recurrenceInterval"])
 		}
-		if format == "taiga" {
+		if format == "taiga" || format == "openproject" {
 			flow := asM(c["flow"])
 			it.Blocked = flow["blocked"] == true
 			if it.Blocked {
-				it.BlockedReason = strOf(flow["blockedReason"])
+				it.BlockedReason = anon.text(strOf(flow["blockedReason"]))
 			}
 		}
 		if exportFields != nil {
