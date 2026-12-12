@@ -294,7 +294,7 @@ func importedComment(c any, members map[string]string) *importComment {
 	return out
 }
 
-func importedChecklists(v any) []importChecklist {
+func importedChecklists(v any, keepEmpty bool) []importChecklist {
 	list, _ := v.([]any)
 	out := []importChecklist{}
 	for n, c := range list {
@@ -310,7 +310,7 @@ func importedChecklists(v any) []importChecklist {
 				items = append(items, importChecklistItem{Title: t, IsFinished: jsTruthy(jsGet(it, "done")), Sort: len(items), DueAt: due, Assignee: jsTrim(strOf(jsGet(it, "assignee")))})
 			}
 		}
-		if len(items) > 0 {
+		if len(items) > 0 || (keepEmpty && src != nil) {
 			out = append(out, importChecklist{Title: title, Sort: n, Items: items})
 		}
 	}
@@ -423,7 +423,7 @@ func planImportedTask(task any, members map[string]string, allowed []string, boa
 		}
 	}
 	return importPlan{Card: card, MemberIDs: memberIDs, WatcherIDs: watcherIDs, UnwatchedCount: len(watcherKeys) - watched,
-		Checklists: importedChecklists(jsGet(task, "checklists")), Comments: comments}
+		Checklists: importedChecklists(jsGet(task, "checklists"), jsGet(task, "openproject_keep_empty_checklists") == true), Comments: comments}
 }
 
 // jsToNumber is Number(v) for JSON's values; false when it is NaN.

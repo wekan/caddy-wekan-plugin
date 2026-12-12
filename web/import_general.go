@@ -323,7 +323,7 @@ func importedPeople(tasks []any) []string {
 				add(importKey(k))
 			}
 		}
-		for _, checklist := range importedChecklists(jsGet(t, "checklists")) {
+		for _, checklist := range importedChecklists(jsGet(t, "checklists"), false) {
 			for _, item := range checklist.Items {
 				add(item.Assignee, item.Assignee != "")
 			}

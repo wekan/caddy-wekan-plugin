@@ -67,7 +67,7 @@ func importPeople(tasks []any) []importPerson {
 				add(k, nil)
 			}
 		}
-		for _, checklist := range importedChecklists(jsGet(t, "checklists")) {
+		for _, checklist := range importedChecklists(jsGet(t, "checklists"), false) {
 			for _, item := range checklist.Items {
 				add(item.Assignee, nil)
 			}
