@@ -672,8 +672,12 @@ func openProjectImportPlanning(doc *jsObject, elements, tasks []any, data any) {
 	}
 	slices.SortStableFunc(ranked, func(a, b rankedTask) int { return cmp.Compare(a.position, b.position) })
 	for rank, entry := range ranked {
+		value := float64(rank + 1)
+		if source, ok := toFloat(jsGet(elements[entry.index], "wekanSourceBacklogPosition")); ok && source >= 0 && source <= 1e12 {
+			value = source
+		}
 		task := tasks[entry.index].(jsObject)
-		task.set("openproject_rank", rank+1)
+		task.set("openproject_rank", value)
 		tasks[entry.index] = task
 	}
 	if len(losses) > 0 {

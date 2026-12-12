@@ -529,7 +529,7 @@ func (g *generalImport) cards(b *Board, tasks []any, columns []string, doc any) 
 					scrum["releaseIds"] = ids
 				}
 			}
-			if rank, ok := jsGet(task, "openproject_rank").(int); ok {
+			if rank, ok := jsGet(task, "openproject_rank").(float64); ok {
 				scrum["backlogRank"] = rank
 			}
 			if len(scrum) > 0 {

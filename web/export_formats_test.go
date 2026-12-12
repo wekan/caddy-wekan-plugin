@@ -1492,7 +1492,7 @@ func TestOpenProjectExportPlanningAndFields(t *testing.T) {
 		`"schemas":[{"customField1":{"name":"Ready"},"customField2":{"name":"Points"}}]`,
 		`"versions":[{"_type":"Version","id":1,"name":"1.0","status":"closed"}`,
 		`"sprints":[{"_type":"Sprint","id":1,"name":"Delivery","description":{"raw":"Ship"}`,
-		`"position":1,"customField1":false,"customField2":0`,
+		`"position":1,"wekanSourceBacklogPosition":3,"customField1":false,"customField2":0`,
 		`"updatedAt":"2026-12-01T10:00:00.000Z","wekanEndAt":"2026-12-02T10:00:00.000Z","wekanReceivedAt":"2026-12-01T10:00:00.000Z","wekanCardColor":"#245789","wekanSwimlane":"Delivery","wekanDueComplete":true`,
 		`"name":"2.0","status":"locked","sharing":"tree"`,
 		`"wekanSwimlanes":["Delivery","Empty lane"]`,

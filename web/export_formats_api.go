@@ -442,6 +442,9 @@ func formatOpenProject(d extBoard) any {
 		}
 		if position := positions[item.CardID]; position != 0 {
 			entry.set("position", position)
+			if *item.BacklogRank != float64(position) {
+				entry.set("wekanSourceBacklogPosition", *item.BacklogRank)
+			}
 		}
 		hasLocalParent := item.ParentCardID != "" && ids[item.ParentCardID] != 0
 		entry.setDefined("wekanSourceParent", nil, hasLocalParent)
