@@ -582,7 +582,7 @@ func TestImportOpenProjectPlanning(t *testing.T) {
 	w.seedUser(t, "ann", "pw")
 	c := w.client(t)
 	body(t, w.signIn(t, c, "ann", "pw"))
-	const payload = `{"wekanLists":["Empty list","Review"],"wekanSwimlaneColors":[{"title":"Empty lane","color":"#245789"}],"wekanSwimlanes":["Empty lane","Delivery"],"_links":{"self":{"title":"OpenProject planning"}},"_embedded":{
+	const payload = `{"wekanListColors":[{"title":"Empty list","color":"#994466"}],"wekanLists":["Empty list","Review"],"wekanSwimlaneColors":[{"title":"Empty lane","color":"#245789"}],"wekanSwimlanes":["Empty lane","Delivery"],"_links":{"self":{"title":"OpenProject planning"}},"_embedded":{
 	  "versions":[{"id":3,"name":"Release","status":"closed","endDate":"2026-11-20"},{"id":6,"name":"Unassigned version","status":"open","startDate":"2026-12-01","endDate":"2026-12-10"},{"id":5,"name":"Next","status":"closed"}],
 	  "sprints":{"elements":[{"id":2,"name":"Current","description":{"raw":"Goal"},"_links":{"status":{"href":"urn:openproject-org:api:v3:sprints:status:active"}}},{"id":7,"name":"Unassigned sprint","startDate":"2026-12-01","finishDate":"2026-12-10","_links":{"status":{"href":"urn:openproject-org:api:v3:sprints:status:in_planning"}}}]},
 	  "elements":[{"id":1,"subject":"Later","position":5,"_links":{"version":{"href":"/api/v3/versions/3"},"targetVersions":[]}},{"id":2,"subject":"Earlier","wekanListName":"Review","wekanSwimlane":"Delivery","updatedAt":"2026-12-01T11:00:00+01:00","dueDate":"2026-12-10","wekanCardColor":"#245789","wekanDueComplete":true,"wekanEndAt":"2026-12-02T10:00:00Z","_embedded":{"targetVersions":{"elements":[{"id":4,"name":"Next","status":"locked","sharing":"tree"}]}},"position":2,"spentTime":"PT1H30M","storyPoints":0,
@@ -622,7 +622,7 @@ func TestImportOpenProjectPlanning(t *testing.T) {
 	if err := w.db.Collection("swimlanes").FindOne(ctx, bson.M{"boardId": board["_id"], "title": "Empty lane", "color": "#245789"}).Err(); err != nil {
 		t.Fatalf("standalone swimlane: %v", err)
 	}
-	if err := w.db.Collection("lists").FindOne(ctx, bson.M{"boardId": board["_id"], "title": "Empty list"}).Err(); err != nil {
+	if err := w.db.Collection("lists").FindOne(ctx, bson.M{"boardId": board["_id"], "title": "Empty list", "color": "#994466"}).Err(); err != nil {
 		t.Fatalf("standalone list: %v", err)
 	}
 	if err := w.db.Collection("lists").FindOne(ctx, bson.M{"_id": card["listId"], "title": "Review"}).Err(); err != nil {

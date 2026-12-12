@@ -203,17 +203,21 @@ func (s *Server) importGeneral(ctx context.Context, u *User, doc any, source str
 	}
 	_, _ = s.db.Collection("activities").InsertOne(ctx, bson.M{"_id": randomID(), "activityType": "importBoard", "boardId": b.ID, // inserted, not a filter
 		"createdAt": g.now, "source": bson.M{"id": b.ID, "system": "Kanboard"}, "userId": u.ID})
-	laneColors := map[string]string{}
-	if source == "openproject" {
-		if rows, ok := jsGet(doc, "openproject_swimlane_colors").([]any); ok {
-			for _, row := range rows {
-				title := strOf(jsGet(row, "title"))
-				if color := importedColor(jsGet(row, "color"), allowedColors); title != "" && color != "" {
-					laneColors[title] = color
+	containerColors := func(key string) map[string]string {
+		colors := map[string]string{}
+		if source == "openproject" {
+			if rows, ok := jsGet(doc, key).([]any); ok {
+				for _, row := range rows {
+					title := strOf(jsGet(row, "title"))
+					if color := importedColor(jsGet(row, "color"), allowedColors); title != "" && color != "" {
+						colors[title] = color
+					}
 				}
 			}
 		}
+		return colors
 	}
+	laneColors := containerColors("openproject_swimlane_colors")
 	for n, name := range importNames(doc, "swimlanes", []string{"name", "title"}, []string{"swimlane_name", "swimlane"}, "Default") {
 		id := randomID()
 		lane := bson.M{"_id": id, "archived": false, "boardId": b.ID, // inserted, not a filter
@@ -237,10 +241,14 @@ func (s *Server) importGeneral(ctx context.Context, u *User, doc any, source str
 			jiraCategories[strOf(jsGet(column, "title"))] = strOf(jsGet(column, "jira_category"))
 		}
 	}
+	listColors := containerColors("openproject_list_colors")
 	for n, name := range columns {
 		id := randomID()
 		list := bson.M{"_id": id, "archived": false, "boardId": b.ID, "createdAt": g.now, "title": name, "sort": float64(n), // inserted, not a filter
 			"type": "list", "swimlaneId": ""}
+		if color := listColors[name]; color != "" {
+			list["color"] = color
+		}
 		if limit := columnLimit(doc, name); limit > 0 {
 			list["wipLimit"] = bson.M{"value": limit, "enabled": true, "soft": false}
 		}

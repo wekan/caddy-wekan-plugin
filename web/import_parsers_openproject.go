@@ -348,6 +348,7 @@ func parseOpenProject(data any) (jsObject, error) {
 	}
 	doc.set("swimlanes", lanes)
 	doc.set("openproject_swimlane_colors", jsGet(data, "wekanSwimlaneColors"))
+	doc.set("openproject_list_colors", jsGet(data, "wekanListColors"))
 
 	openProjectImportPlanning(&doc, elements, tasks, data)
 	if hasStoryPoints {
