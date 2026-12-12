@@ -243,6 +243,9 @@ func (si *scopedImporter) importLists(ctx context.Context) error {
 	existing := si.docs(ctx, "lists", bson.M{"boardId": si.board.ID}, false)
 	byTitle := map[string]string{}
 	for _, d := range existing {
+		if d["archived"] == true || d["deletedAt"] != nil {
+			continue
+		}
 		if _, ok := byTitle[strOf(d["title"])]; !ok {
 			byTitle[strOf(d["title"])] = strOf(d["_id"])
 		}

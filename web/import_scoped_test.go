@@ -200,11 +200,20 @@ func TestImportScoped(t *testing.T) {
 		t.Fatalf("imported Scrum category: %v", importedList)
 	}
 
+	importedListID := importedList["_id"]
+	if _, err := w.db.Collection("lists").UpdateOne(ctx, bson.M{"_id": importedListID},
+		bson.M{"$set": bson.M{"archived": true}}); err != nil {
+		t.Fatal(err)
+	}
 	// The board's import: its swimlanes, and the lists matched by title.
 	before, _ = w.db.Collection("lists").CountDocuments(ctx, bson.M{"boardId": b.ID, "title": "L"})
 	out = call(map[string]any{"boardId": b.ID}, nil)
 	if res, _ := out["result"].(map[string]any); res["swimlanes"] != float64(1) || res["cards"] != float64(1) || res["comments"] != float64(1) {
 		t.Errorf("the board's import: %v", out)
+	}
+	activeList := w.s.findDoc(ctx, "lists", bson.M{"boardId": b.ID, "title": "New list", "archived": false})
+	if activeList["_id"] == nil || activeList["_id"] == importedListID {
+		t.Fatalf("want a new active list when only an archived title matches: %v", activeList)
 	}
 	if n, _ := w.db.Collection("lists").CountDocuments(ctx, bson.M{"boardId": b.ID, "title": "L"}); n != before {
 		t.Errorf("negative: a list of the same title is reused, not made again: %d -> %d", before, n)
