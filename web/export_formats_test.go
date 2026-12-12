@@ -81,6 +81,7 @@ func TestExternalFormatsAreWeKans(t *testing.T) {
 		jd.Items[i].Color = ""
 		jd.Items[i].SwimlaneTitle = ""
 	}
+	jd.Board.Labels = nil
 	jira := formatJira(jd)
 	// The legacy fixture covers flattened subtasks. Named checklists are
 	// exercised by the Jira round-trip test.
@@ -1801,6 +1802,7 @@ func TestJiraVotesAndAffectedVersionsRoundTrip(t *testing.T) {
 		{CardID: "a", CardKind: "story", SplitDone: true, JiraStatusCategory: "done", PortableDueComplete: &incomplete, StartAt: "2026-12-02T08:00:00.000Z", Recurrence: "weekly", Watchers: []string{"reviewer"}, Checklists: []extChecklist{{Title: "Review", Items: []extChecklistItem{{Title: "Done", Done: true}}}, {Title: "Empty", Items: []extChecklistItem{}}}, Color: "#245789", SwimlaneTitle: "Delivery", Blocked: true, BlockedReason: "Waiting for review", Labels: []string{"affects:1.0", "Bug"}, CustomFields: jsObject{{"Jira votes", int32(3)}}},
 		{CardID: "b", CustomFields: jsObject{{"Jira votes", "not a count"}}},
 	}}
+	d.Board.Labels = []Label{{Name: "Bug", Color: "#994466"}}
 	raw := jsJSON(formatJira(d), "")
 	if !bytes.Contains(raw, []byte(`"votes":{"votes":3}`)) ||
 		!bytes.Contains(raw, []byte(`"labels":["Bug"],"versions":[{"name":"1.0"}]`)) {
@@ -1813,6 +1815,10 @@ func TestJiraVotesAndAffectedVersionsRoundTrip(t *testing.T) {
 	parsed, err := parseJira(source)
 	if err != nil {
 		t.Fatal(err)
+	}
+	labels, _ := jsGet(parsed, "jira_board_labels").([]any)
+	if len(labels) != 1 || jsGet(labels[0], "name") != "Bug" || jsGet(labels[0], "color") != "#994466" {
+		t.Fatalf("reimported label colors: %v", labels)
 	}
 	tasks := importTasks(parsed)
 	if jsGet(tasks[0], "card_kind") != "story" || jsGet(tasks[0], "splitDone") != true || jsGet(tasks[0], "color") != "#245789" || jsGet(tasks[0], "swimlane_name") != "Delivery" {

@@ -484,6 +484,15 @@ func formatJira(d extBoard) any {
 	out := jsObject{}
 	out.set("board", board)
 	out.set("wekanTextFormat", "markdown")
+	var labelColors []jsObject
+	for _, label := range d.Board.Labels {
+		if label.Name != "" && label.Color != "" {
+			labelColors = append(labelColors, jsObject{{"name", label.Name}, {"color", label.Color}})
+		}
+	}
+	if len(labelColors) > 0 {
+		out.set("wekanLabelColors", labelColors)
+	}
 	if mapping := d.JiraEstimate; mapping != nil {
 		if mapping.name != "" {
 			names.set(mapping.key, mapping.name)

@@ -189,7 +189,7 @@ func (s *Server) importGeneral(ctx context.Context, u *User, doc any, source str
 	sourceColors, _ := jsGet(doc, "label_colors").(jsObject)
 	b.Labels = nil
 	labelTasks := tasks
-	if labels, ok := jsGet(doc, "openproject_board_labels").([]any); source == "openproject" && ok {
+	if labels, ok := jsGet(doc, source+"_board_labels").([]any); (source == "openproject" || source == "jira") && ok {
 		tags := []any{}
 		for _, label := range labels {
 			if name := strOf(jsGet(label, "name")); strings.TrimSpace(name) != "" {

@@ -813,6 +813,9 @@ func parseJira(data any) (jsObject, error) {
 		{"board", jsObject{{"name", jsOr(jsGet(jsGet(data, "board"), "name"), "Imported Jira Board")}}},
 		{"columns", columns}, {"swimlanes", lanes}, {"tasks", tasks}, {"unsupported", losses}, {"jira_releases", releases}, {"jira_sprints", sprints}, {"jira_closed_sprints", closed},
 	}
+	if labels, ok := jsGet(data, "wekanLabelColors").([]any); ok {
+		out.set("jira_board_labels", labels)
+	}
 	if estimate != nil {
 		if !estimateSeen && jsGet(jsGet(jsGet(data, "schema"), estimate.key), "type") != "number" {
 			return nil, errors.New("Jira estimate field is absent from the imported issues")
