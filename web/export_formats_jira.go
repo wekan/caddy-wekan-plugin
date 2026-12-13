@@ -698,6 +698,14 @@ func formatJira(d extBoard) any {
 			components = append(components, row)
 		}
 	}
+	if len(components) > 0 && d.JiraPlanningCatalog {
+		names := make([]string, 0, len(d.Board.Labels))
+		for _, label := range d.Board.Labels {
+			names = append(names, label.Name)
+		}
+		board.set("labels", names)
+		out.set("board", board)
+	}
 	if len(components) > 0 {
 		out.set("jiraProjectComponents", components)
 	}

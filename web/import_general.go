@@ -200,12 +200,34 @@ func (s *Server) importGeneral(ctx context.Context, u *User, doc any, source str
 		}
 		labelTasks = append([]any{jsObject{{"tags", tags}}}, tasks...)
 	}
+	components := map[string]any{}
+	if records, ok := jsGet(doc, "jira_components").([]any); source == "jira" && ok {
+		tags := []any{}
+		for _, record := range records {
+			name := strings.TrimSpace(strOf(jsGet(record, "name")))
+			if _, seen := components[name]; name != "" && !seen {
+				components[name] = record
+				tags = append(tags, name)
+			}
+		}
+		labelTasks = append(labelTasks, jsObject{{"tags", tags}})
+	}
+	componentUsers := s.validImportMapping(ctx, people.Mapping)
+	if importMembersMode(people.Mode) == "me" {
+		if records, ok := jsGet(doc, "jira_components").([]any); ok {
+			for _, person := range jiraComponentPeople(records) {
+				componentUsers[strOf(jsGet(person, "key"))] = u.ID
+			}
+		}
+	}
 	for _, l := range planImportedLabels(labelTasks, allowedColors) {
 		color := l.Color
 		if named, ok := jsGet(sourceColors, l.Name).(string); ok && color == "black" && contains(allowedColors, named) {
 			color = named
 		}
-		b.Labels = append(b.Labels, Label{ID: randomString(idAlphabet, 6), Color: color, Name: l.Name})
+		component := readJiraComponent(components[l.Name])
+		component.mapPeople(components[l.Name], false, componentUsers)
+		b.Labels = append(b.Labels, Label{ID: randomString(idAlphabet, 6), Color: color, Name: l.Name, JiraComponent: component})
 	}
 	if b.Labels == nil {
 		b.Labels = []Label{}

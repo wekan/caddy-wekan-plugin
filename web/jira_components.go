@@ -80,3 +80,24 @@ func readJiraComponent(record any) *jiraComponentMetadata {
 	}
 	return &result
 }
+
+func (label Label) Tooltip() string {
+	if label.JiraComponent != nil && label.JiraComponent.Description != "" {
+		return label.Name + " — " + label.JiraComponent.Description
+	}
+	return label.Name
+}
+
+func (meta *jiraComponentMetadata) mapPeople(record any, native bool, users map[string]string) {
+	if meta == nil {
+		return
+	}
+	for role, destination := range map[string]*string{"lead": &meta.LeadUserID, "assignee": &meta.AssigneeUserID, "realAssignee": &meta.RealAssigneeUserID} {
+		key := strOf(jiraComponentValue(record, role+"UserId"))
+		if !native {
+			identity := jiraComponentValue(record, role)
+			key = strOf(jsOr(jiraComponentValue(identity, "accountId"), jiraComponentValue(identity, "name")))
+		}
+		*destination = users[key]
+	}
+}

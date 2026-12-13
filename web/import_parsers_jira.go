@@ -817,6 +817,9 @@ func parseJira(data any) (jsObject, error) {
 		for _, component := range components {
 			if name := strOf(jsGet(component, "name")); name != "" {
 				tags = append(tags, name)
+				if jsGet(data, "jiraProjectComponents") != nil {
+					tags = append(tags, "component:"+name)
+				}
 			}
 		}
 		if sprintField != "" {
@@ -1227,6 +1230,15 @@ func parseJira(data any) (jsObject, error) {
 		{"board", jsObject{{"name", jsOr(jsGet(jsGet(data, "board"), "name"), "Imported Jira Board")}}},
 		{"columns", columns}, {"swimlanes", lanes}, {"tasks", tasks}, {"unsupported", losses}, {"jira_releases", releases}, {"jira_sprints", sprints}, {"jira_closed_sprints", closed},
 	}
+	if rows, ok := jsGet(jsGet(data, "board"), "labels").([]any); ok {
+		labels, _ := jsGet(out, "jira_board_labels").([]any)
+		for _, row := range rows {
+			if name := strings.TrimSpace(strOf(row)); name != "" {
+				labels = append(labels, jsObject{{"name", name}})
+			}
+		}
+		out.set("jira_board_labels", labels)
+	}
 	if components, ok := jsGet(data, "jiraProjectComponents").([]any); ok {
 		out.set("jira_components", components)
 	}
@@ -1261,6 +1273,22 @@ func pruneJiraTasks(doc *jsObject, fields []string) {
 	want := func(group string) bool { return slices.Contains(fields, group) }
 	if !want("labels") {
 		doc.del("jira_board_labels")
+		doc.del("jira_components")
+	}
+	if !want("people") {
+		if rows, ok := jsGet(*doc, "jira_components").([]any); ok {
+			for i, raw := range rows {
+				if row, ok := raw.(jsObject); ok {
+					for _, role := range []string{"lead", "assignee", "realAssignee"} {
+						if name := strOf(jsGet(jsGet(row, role), "displayName")); name != "" {
+							row.set(role+"DisplayName", name)
+						}
+						row.del(role)
+					}
+					rows[i] = row
+				}
+			}
+		}
 	}
 	if !want("custom-fields") {
 		doc.del("jiraDropdownDefinitions")

@@ -4,6 +4,6 @@
   h3.card-details-item-title {{t $.L "labels"}}
   each lb in .CardLabels
     if .Selected
-      span.card-label(class="card-label-{{.Color}}") {{.Name}}
+      span.card-label(class="card-label-{{.Color}}", title="{{.Tooltip}}") {{.Name}}
   if $.CanEdit
     a.card-details-item-add-button.js-add-labels(href="#", title="{{t $.L `cardLabelsPopup-title`}}", aria-label="{{t $.L `cardLabelsPopup-title`}}") +

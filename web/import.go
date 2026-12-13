@@ -304,7 +304,10 @@ func (s *Server) importBoardWith(r *http.Request, u *User, export map[string]any
 			id = randomString(idAlphabet, 6)
 		}
 		labelIDs[old] = id
-		labels = append(labels, Label{ID: id, Name: name, Color: color, JiraComponent: readJiraComponent(l["jiraComponent"])})
+		rawComponent := plain(l["jiraComponent"])
+		component := readJiraComponent(rawComponent)
+		component.mapPeople(rawComponent, true, users)
+		labels = append(labels, Label{ID: id, Name: name, Color: color, JiraComponent: component})
 	}
 	board["labels"] = labels
 	members := bson.A{bson.M{"userId": u.ID, "isAdmin": true, "isActive": true}}
