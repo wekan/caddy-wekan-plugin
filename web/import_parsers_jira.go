@@ -253,7 +253,9 @@ func jiraImportEstimate(data any) (*jiraEstimateMapping, error) {
 	} else {
 		for _, field := range schema {
 			if !jiraEstimateKey.MatchString(field.Key) || jsGet(field.Value, "type") != "number" ||
-				jsGet(field.Value, "custom") != "com.pyxis.greenhopper.jira:jsw-story-points" {
+				(jsGet(field.Value, "custom") != "com.pyxis.greenhopper.jira:jsw-story-points" &&
+					!(jsGet(field.Value, "custom") == "com.atlassian.jira.plugin.system.customfieldtypes:float" &&
+						strings.EqualFold(strings.TrimSpace(strOf(jsGet(jsGet(data, "names"), field.Key))), "story points"))) {
 				continue
 			}
 			if mapping.key != "" {
@@ -456,6 +458,23 @@ func parseJira(data any) (jsObject, error) {
 			}
 		}
 	}
+	var closedSprints []jsObject
+	for _, issue := range issues {
+		if jsGet(jsGet(issue, "fields"), "security") != nil || jsGet(issue, "jiraHistoryUnavailable") == true {
+			continue
+		}
+		changes, _ := jiraIssueChanges(issue)
+		for _, change := range changes {
+			if change.field != "sprint" {
+				continue
+			}
+			for _, id := range strings.Split(change.from+","+change.to, ",") {
+				if id = strings.TrimSpace(id); jiraSprintID.MatchString(id) {
+					assigned[id] = true
+				}
+			}
+		}
+	}
 	if catalog, ok := jsGet(data, "jiraProjectSprints").([]any); ok {
 		for _, raw := range catalog {
 			record := jiraSprintRecord(raw)
@@ -486,6 +505,13 @@ func parseJira(data any) (jsObject, error) {
 				} else {
 					record.set("startedAt", jsGet(record, "plannedStart"))
 				}
+			} else if state == "closed" {
+				if _, _, _, valid := jiraClosedSprintDates(record); !valid {
+					continue
+				}
+				sprintStates[id] = state
+				closedSprints = append(closedSprints, record)
+				continue
 			} else if state == "active" && markdown && !activeBoundaries[id].IsZero() {
 				start := jsGet(record, "startedAt")
 				if start == nil {
@@ -509,7 +535,6 @@ func parseJira(data any) (jsObject, error) {
 		}
 	}
 
-	var closedSprints []jsObject
 	seenReleases := map[string]bool{}
 	addRelease := func(version any) string {
 		id := jiraIssueID(jsGet(version, "id"))
@@ -1122,7 +1147,7 @@ func parseJira(data any) (jsObject, error) {
 		lanes = []any{jsObject{{"name", "Default"}}}
 	}
 	statusCatalog, _ := jsGet(data, "jiraProjectStatuses").([]any)
-	closed, closedLosses := jiraClosedSprintPlans(closedSprints, issues, tasks, sprintField, statusCatalog)
+	closed, closedLosses := jiraClosedSprintPlans(closedSprints, issues, tasks, sprintField, statusCatalog, data, estimate)
 	lake := jsGet(data, "jiraDataLakeSprintHistory")
 	lakeSprints, _ := jsGet(lake, "sprints").([]any)
 	for _, raw := range sprints {

@@ -268,19 +268,17 @@ func (s *Server) collectExternal(ctx context.Context, b *Board, u *User, format 
 	}
 	if format == "jira" && want.has("scrum") {
 		out.JiraPlanningCatalog = !scope.scoped()
-		if out.JiraPlanningCatalog {
-			out.JiraHistoricalLists = map[string]string{}
-			for _, row := range s.findDocs(ctx, "lists", bson.M{"boardId": eq(b.ID), "deletedAt": nil}, nil) {
-				out.JiraHistoricalLists[strOf(row["_id"])] = strOf(row["title"])
-			}
-			for _, sprint := range out.Sprints {
-				for _, field := range []string{"startSnapshot", "closeSnapshot"} {
-					if sprint[field] == nil {
-						continue
-					}
-					if rows, err := s.scrumSnapshotRows(ctx, sprint, field); err == nil {
-						sprint[field+"Rows"] = rows
-					}
+		out.JiraHistoricalLists = map[string]string{}
+		for _, row := range s.findDocs(ctx, "lists", bson.M{"boardId": eq(b.ID), "deletedAt": nil}, nil) {
+			out.JiraHistoricalLists[strOf(row["_id"])] = strOf(row["title"])
+		}
+		for _, sprint := range out.Sprints {
+			for _, field := range []string{"startSnapshot", "closeSnapshot"} {
+				if sprint[field] == nil {
+					continue
+				}
+				if rows, err := s.scrumSnapshotRows(ctx, sprint, field); err == nil {
+					sprint[field+"Rows"] = rows
 				}
 			}
 		}

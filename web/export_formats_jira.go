@@ -326,6 +326,7 @@ func formatJira(d extBoard) any {
 				seenSprints[id] = true
 			}
 		}
+		pastSprints := append([]jsObject(nil), issueSprints...)
 		if sprint := sprints[i.SprintID]; sprint != nil && !seenSprints[i.SprintID] {
 			issueSprints = append(issueSprints, sprint)
 		}
@@ -494,6 +495,9 @@ func formatJira(d extBoard) any {
 			f.set(estimate.Key, estimate.Value)
 		}
 		issue := jsObject{}
+		if len(pastSprints) > 0 {
+			issue.set("wekanPastSprints", pastSprints)
+		}
 		issue.set("key", keys[i.CardID])
 		issue.set("wekanListName", jsOptional(i.ListTitle))
 		if len(i.Watchers) > 0 {
@@ -540,7 +544,14 @@ func formatJira(d extBoard) any {
 	if d.JiraPlanningCatalog && d.JiraProjectStatuses != nil {
 		out.set("jiraProjectStatuses", d.JiraProjectStatuses)
 	}
-	if d.JiraPlanningCatalog {
+	if d.JiraPlanningCatalog || len(d.JiraHistoricalLists) > 0 {
+		referenced := map[string]bool{}
+		for _, item := range d.Items {
+			referenced[item.SprintID] = true
+			for _, id := range item.JiraPastSprintIDs {
+				referenced[id] = true
+			}
+		}
 		var catalog, snapshots, localSprints []jsObject
 		historical := map[string]bool{}
 		activeLists := map[string]bool{}
@@ -552,6 +563,9 @@ func formatJira(d extBoard) any {
 			activeLists[list.Title] = true
 		}
 		for _, sprint := range d.Sprints {
+			if !d.JiraPlanningCatalog && !referenced[strOf(sprint["_id"])] {
+				continue
+			}
 			row := append(jsObject{}, sprints[strOf(sprint["_id"])]...)
 			row.set("goal", strOf(sprint["goal"]))
 			if id := strOf(jsGet(row, "id")); id != "" {

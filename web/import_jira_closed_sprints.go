@@ -3,6 +3,7 @@ package web
 import (
 	"cmp"
 	"slices"
+	"strconv"
 	"strings"
 	"time"
 
@@ -86,14 +87,15 @@ func jiraCategoryCompletion(fields any) time.Time {
 	return at
 }
 
-func jiraClosedSprintPlans(records []jsObject, issues, tasks []any, sprintField string, statusCatalog []any) ([]jiraClosedSprint, []any) {
+func jiraClosedSprintPlans(records []jsObject, issues, tasks []any, sprintField string, statusCatalog []any, document any, mapping *jiraEstimateMapping) ([]jiraClosedSprint, []any) {
 	if len(records) == 0 {
 		return nil, nil
 	}
 	type issuePlanning struct {
 		current                          []string
 		changes                          []jiraHistoricalChange
-		hasHistory                       bool
+		hasHistory, hasCurrent           bool
+		created                          time.Time
 		resolved, unchangedSince         time.Time
 		historyUnavailable, observedDone bool
 		issueTypeID, issueTypeName       string
@@ -110,7 +112,9 @@ func jiraClosedSprintPlans(records []jsObject, issues, tasks []any, sprintField 
 		issueType := jsGet(fields, "issuetype")
 		rows[i].issueTypeID = jiraIssueID(jsGet(issueType, "id"))
 		rows[i].issueTypeName = strOf(jsGet(issueType, "name"))
-		raw := jsGet(fields, sprintField)
+		raw, hasCurrent := jsLookup(fields, sprintField)
+		rows[i].hasCurrent = hasCurrent
+		rows[i].created, _ = importedDate(jiraImportDate(jsGet(fields, "created")))
 		entries, ok := raw.([]any)
 		if !ok && raw != nil {
 			entries = []any{raw}
@@ -120,7 +124,9 @@ func jiraClosedSprintPlans(records []jsObject, issues, tasks []any, sprintField 
 				rows[i].current = append(rows[i].current, strOf(jsGet(sprint, "recordId")))
 			}
 		}
-		rows[i].changes, rows[i].hasHistory = jiraIssueChanges(issue)
+		if jsGet(fields, "security") == nil && jsGet(issue, "jiraHistoryUnavailable") != true {
+			rows[i].changes, rows[i].hasHistory = jiraIssueChanges(issue)
+		}
 		if jsGet(issue, "jiraHistoryUnavailable") == true {
 			rows[i].historyUnavailable = true
 			if jsGet(fields, "security") == nil {
@@ -150,7 +156,16 @@ func jiraClosedSprintPlans(records []jsObject, issues, tasks []any, sprintField 
 		plannedStart, _ := importedDate(jsGet(record, "plannedStart"))
 		sprint := jiraClosedSprint{plannedStart: plannedStart, id: id, name: strOf(jsGet(record, "name")), goal: strOf(jsGet(record, "goal")), started: start, completed: close, plannedEnd: end}
 		for index, row := range rows {
-			if slices.Contains(row.current, id) {
+			belongs := func(value string) bool {
+				return slices.ContainsFunc(strings.Split(value, ","), func(value string) bool {
+					return strings.TrimSpace(value) == id
+				})
+			}
+			past := slices.Contains(row.current, id)
+			for _, change := range row.changes {
+				past = past || (change.field == "sprint" && (belongs(change.from) || belongs(change.to)))
+			}
+			if past {
 				sprint.members = append(sprint.members, index)
 			}
 			for _, snapshot := range []struct {
@@ -158,7 +173,7 @@ func jiraClosedSprintPlans(records []jsObject, issues, tasks []any, sprintField 
 				rows *[]jiraSprintSnapshotRow
 			}{{start, &sprint.start}, {close, &sprint.close}} {
 				unchanged := !row.unchangedSince.IsZero() && !row.unchangedSince.After(snapshot.at)
-				if row.historyUnavailable && !unchanged {
+				if row.created.After(snapshot.at) || (row.historyUnavailable && !unchanged) {
 					continue
 				}
 				current := strings.Join(row.current, ",")
@@ -168,7 +183,11 @@ func jiraClosedSprintPlans(records []jsObject, issues, tasks []any, sprintField 
 				typeID, typeName := row.issueTypeID, row.issueTypeName
 				for _, change := range row.changes {
 					if !change.at.After(snapshot.at) {
-						break
+						if !row.hasCurrent && change.field == "sprint" {
+							current = change.to
+							break
+						}
+						continue
 					}
 					switch change.field {
 					case "sprint":
@@ -179,7 +198,7 @@ func jiraClosedSprintPlans(records []jsObject, issues, tasks []any, sprintField 
 						typeID, typeName = change.from, change.fromName
 					}
 				}
-				if !slices.ContainsFunc(strings.Split(current, ","), func(value string) bool { return strings.TrimSpace(value) == id }) {
+				if !belongs(current) {
 					continue
 				}
 				category := ""
@@ -192,10 +211,11 @@ func jiraClosedSprintPlans(records []jsObject, issues, tasks []any, sprintField 
 						if (id != "" || name != "") && (id == "" || id != typeID) && (name == "" || name != typeName) {
 							continue
 						}
+						category = strOf(jsGet(entry, "category"))
 						if title := jsTrim(strOf(jsGet(entry, "name"))); title != "" {
-							status, category = title, strOf(jsGet(entry, "category"))
-							break
+							status = title
 						}
+						break
 					}
 				}
 				done, known := statuses[status]
@@ -212,13 +232,63 @@ func jiraClosedSprintPlans(records []jsObject, issues, tasks []any, sprintField 
 					done = row.observedDone
 					list = strOf(jsGet(tasks[index], "column_name"))
 				}
-				*snapshot.rows = append(*snapshot.rows, jiraSprintSnapshotRow{index, list, jsGet(tasks[index], "jira_estimate"), done})
+				*snapshot.rows = append(*snapshot.rows, jiraSprintSnapshotRow{index, list, jiraClosedEstimateAt(document, issues[index], mapping, snapshot.at, jsGet(tasks[index], "jira_estimate")), done})
 			}
 		}
 		sprints = append(sprints, sprint)
 		losses = append(losses, importUnsupportedObj(path, "closed Jira sprint snapshots were reconstructed from the exported issues and are partial"))
 	}
 	return sprints, losses
+}
+
+func jiraClosedEstimateAt(document, issue any, mapping *jiraEstimateMapping, at time.Time, current any) any {
+	if mapping == nil || jsGet(jsGet(issue, "fields"), "security") != nil || jsGet(issue, "jiraHistoryUnavailable") == true {
+		return current
+	}
+	name := strings.TrimSpace(strOf(jsGet(jsGet(document, "names"), mapping.key)))
+	names, _ := jsGet(document, "names").(jsObject)
+	matches := 0
+	for _, entry := range names {
+		if strings.EqualFold(strings.TrimSpace(strOf(entry.Value)), name) {
+			matches++
+		}
+	}
+	histories, _ := jsGet(jsGet(issue, "changelog"), "histories").([]any)
+	var before, after time.Time
+	var earlier, later any
+	for _, history := range histories {
+		when, ok := importedDate(jiraImportDate(jsGet(history, "created")))
+		if !ok {
+			continue
+		}
+		items, _ := jsGet(history, "items").([]any)
+		for _, item := range items {
+			id := strOf(jsGet(item, "fieldId"))
+			if id != mapping.key && !(id == "" && matches == 1 && jsGet(item, "fieldtype") == "custom" &&
+				strings.EqualFold(strings.TrimSpace(strOf(jsGet(item, "field"))), name)) {
+				continue
+			}
+			value := func(key string) any {
+				number, err := strconv.ParseFloat(jiraIssueID(jsOr(jsGet(item, key), jsGet(item, key+"String"))), 64)
+				if err == nil && number >= 0 && number <= 1e12 {
+					return number
+				}
+				return nil
+			}
+			if when.After(at) && (after.IsZero() || when.Before(after)) {
+				after, later = when, value("from")
+			} else if !when.After(at) && (before.IsZero() || when.After(before)) {
+				before, earlier = when, value("to")
+			}
+		}
+	}
+	if !before.IsZero() {
+		return earlier
+	}
+	if !after.IsZero() {
+		return later
+	}
+	return current
 }
 
 func (g *generalImport) storeJiraClosedSprints(boardID string, cards []string, sprints []jiraClosedSprint) error {
