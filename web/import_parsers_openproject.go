@@ -326,6 +326,9 @@ func parseOpenProject(data any) (jsObject, error) {
 		}
 		t.set("swimlane_name", lane)
 		t.set("color", jsGet(wp, "wekanCardColor"))
+		if _, milestone := jsLookup(wp, "date"); milestone {
+			custom.set("OpenProject milestone", true)
+		}
 		v, def := jsOrDefined(wp, "dueDate", "due_date", "date")
 		t.setDefined("date_due", v, def)
 		v, def = jsLookup(wp, "startDate")
@@ -357,7 +360,11 @@ func parseOpenProject(data any) (jsObject, error) {
 				t.set("blocked_reason", reason)
 			}
 		}
-		if complete, ok := jsGet(wp, "wekanDueComplete").(bool); ok {
+		complete, ok := jsGet(wp, "wekanDueComplete").(bool)
+		if !ok {
+			complete, ok = jsGet(wp, "openProjectStatusClosed").(bool)
+		}
+		if ok {
 			t.set("due_complete", complete)
 		}
 		switch recurrence := jsGet(wp, "wekanRecurrence"); recurrence {

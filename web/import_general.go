@@ -414,6 +414,11 @@ func (g *generalImport) cards(b *Board, tasks []any, columns []string, doc any) 
 				card[kv.Key] = kv.Value
 			}
 		}
+		if g.source == "openproject" {
+			if complete, ok := jsGet(task, "due_complete").(bool); ok {
+				card["dueComplete"] = complete
+			}
+		}
 		if _, ok := card["createdAt"]; !ok {
 			card["createdAt"] = g.now
 		}

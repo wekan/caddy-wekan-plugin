@@ -411,7 +411,15 @@ func formatOpenProject(d extBoard) any {
 	for _, item := range d.Items {
 		entry := jsObject{{"id", ids[item.CardID]}, {"subject", item.Title},
 			{"description", jsObject{{"raw", item.Description}}}}
-		entry.set("dueDate", jsOptional(item.DueAt))
+		if jsGet(item.CustomFields, "OpenProject milestone") == true {
+			if item.DueAt == "" {
+				entry.set("date", nil)
+			} else if stamp := parseISO(item.DueAt); !stamp.IsZero() {
+				entry.set("date", stamp.Format("2006-01-02"))
+			}
+		} else {
+			entry.set("dueDate", jsOptional(item.DueAt))
+		}
 		entry.set("startDate", jsOptional(item.StartAt))
 		entry.set("createdAt", jsOptional(item.CreatedAt))
 		entry.set("updatedAt", jsOptional(item.ModifiedAt))
@@ -470,6 +478,9 @@ func formatOpenProject(d extBoard) any {
 			entry.set("storyPoints", points)
 		}
 		for _, field := range item.CustomFields {
+			if field.Key == "OpenProject milestone" && field.Value == true {
+				continue
+			}
 			entry.set(fields[field.Key], field.Value)
 		}
 		links := jsObject{{"status", jsObject{{"title", item.ListTitle}}}}
