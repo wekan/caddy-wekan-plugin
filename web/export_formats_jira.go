@@ -572,6 +572,28 @@ func formatJira(d extBoard) any {
 	if len(laneColors) > 0 {
 		out.set("wekanSwimlaneColors", laneColors)
 	}
+	var dropdowns []jsObject
+	seenDropdowns := map[string]bool{}
+	for _, item := range d.Items {
+		for _, field := range item.JiraDropdowns {
+			name := strOf(jsGet(field, "name"))
+			key := fieldKeys[name]
+			if key == "" || seenDropdowns[name] {
+				continue
+			}
+			seenDropdowns[name] = true
+			dropdowns = append(dropdowns, field)
+			if jsGet(field, "type") == "dropdownMultiSelect" {
+				schema.set(key, jsObject{{"type", "array"}, {"items", "option"}})
+			} else {
+				schema.set(key, jsObject{{"type", "option"}})
+			}
+		}
+	}
+	if len(dropdowns) > 0 {
+		out.set("wekanDropdownCatalogs", dropdowns)
+		out.set("schema", schema)
+	}
 	out.set("issues", issues)
 	return out
 }

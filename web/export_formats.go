@@ -105,6 +105,7 @@ type extComment struct {
 // includes is here, but custom fields (WeKan lets them out only after its
 // admin-only check) and Scrum fields (Weddy has no sprints yet).
 type extItem struct {
+	JiraDropdowns            []jsObject                `json:"-"`
 	BacklogRank              *float64                  `json:"-"`
 	Blocked                  bool                      `json:"-"`
 	BlockedReason            string                    `json:"-"`
@@ -698,7 +699,26 @@ func (s *Server) collectExternal(ctx context.Context, b *Board, u *User, format 
 					}
 				}
 			}
-			it.CustomFields = exportFields.externalFieldValues(c, excluded, format == "zenkit")
+			if format == "jira" {
+				for _, field := range fieldValues(c) {
+					id := docString(field, "_id")
+					definition := exportFields.defs[id]
+					kind := docString(definition, "type")
+					if !exportFields.mayRead(id) || definition["adminOnly"] == true || (kind != "dropdown" && kind != "dropdownMultiSelect") {
+						continue
+					}
+					var names []string
+					for _, option := range cdList(cdGet(plain(definition["settings"]), "dropdownItems")) {
+						if name := strOf(cdGet(option, "name")); name != "" {
+							names = append(names, name)
+						}
+					}
+					if len(names) != 0 {
+						it.JiraDropdowns = append(it.JiraDropdowns, jsObject{{"name", docString(definition, "name")}, {"type", kind}, {"options", names}})
+					}
+				}
+			}
+			it.CustomFields = exportFields.externalFieldValues(c, excluded, format == "zenkit" || format == "jira")
 			if format == "openproject" {
 				it.OpenProjectScalarTypes = map[string]string{}
 				for _, field := range fieldValues(c) {

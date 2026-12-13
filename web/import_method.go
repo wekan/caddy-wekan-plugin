@@ -109,6 +109,9 @@ func (s *Server) importInput(r *http.Request, u *User, source string, input any,
 		parsed.del("gitlab_planning_losses")
 	}
 	if source == "jira" && (people.OmitJiraDates || people.OmitJiraCustomFields) {
+		if people.OmitJiraCustomFields {
+			parsed.del("jiraDropdownDefinitions")
+		}
 		tasks := importTasks(parsed)
 		for index, raw := range tasks {
 			task, ok := raw.(jsObject)

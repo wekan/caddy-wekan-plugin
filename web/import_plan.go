@@ -656,6 +656,8 @@ func (f *importField) addOpenProjectOption(link any, resource string) string {
 func importedFieldDefinitions(tasks []any, doc any) importFieldsPlan {
 	plan := planImportedCustomFields(tasks)
 	catalogs, _ := jsGet(doc, "openProjectChoiceDefinitions").([]importField)
+	jiraCatalogs, _ := jsGet(doc, "jiraDropdownDefinitions").([]importField)
+	catalogs = append(catalogs, jiraCatalogs...)
 	for _, catalog := range catalogs {
 		index := len(plan.Fields)
 		for i, field := range plan.Fields {
@@ -832,7 +834,7 @@ func importedCustomFieldValues(task any, fields []importField) []importFieldValu
 	for _, kv := range src {
 		f, ok := byName[fieldName(kv.Key)]
 		value := customFieldValue(kv.Value)
-		if f.OpenProjectScalar != "" || f.OpenProjectBinding != "" {
+		if f.OpenProjectScalar != "" || f.OpenProjectBinding != "" || len(f.OpenProjectOptions) > 0 {
 			value = kv.Value
 		}
 		if !ok || (value == nil && !(kv.Value == nil && (openProjectEffortName(f.Name) || f.OpenProjectScalar != ""))) {

@@ -4,6 +4,7 @@ import (
 	"errors"
 	"math"
 	"regexp"
+	"slices"
 	"sort"
 	"strconv"
 	"strings"
@@ -278,6 +279,61 @@ func jiraPortableContainerNames(document any, key string) []string {
 	return names
 }
 
+func jiraDropdownCatalogs(data any) map[string]importField {
+	rows, _ := jsGet(data, "wekanDropdownCatalogs").([]any)
+	fields := map[string]importField{}
+	for _, row := range rows {
+		name, kind := fieldName(strOf(jsGet(row, "name"))), strOf(jsGet(row, "type"))
+		values, ok := jsGet(row, "options").([]any)
+		if !ok || name == "" || (kind != "dropdown" && kind != "dropdownMultiSelect") {
+			continue
+		}
+		field := importField{Name: name, Type: kind}
+		seen := map[string]bool{}
+		for _, raw := range values {
+			title := strOf(raw)
+			if jsTrim(title) == "" || strings.ContainsRune(title, 0) || seen[title] {
+				continue
+			}
+			seen[title] = true
+			field.OpenProjectOptions = append(field.OpenProjectOptions, openProjectChoiceOption{ID: strconv.Itoa(len(field.OpenProjectOptions) + 1), Name: title})
+		}
+		if len(field.OpenProjectOptions) > 0 {
+			fields[name] = field
+		}
+	}
+	return fields
+}
+
+func jiraDropdownSelection(field importField, raw any) any {
+	optionID := func(value any) string {
+		if object, ok := value.(jsObject); ok {
+			value = jsGet(object, "value")
+		}
+		title := strOf(value)
+		for _, option := range field.OpenProjectOptions {
+			if option.Name == title {
+				return option.ID
+			}
+		}
+		return ""
+	}
+	if field.Type == "dropdown" {
+		if id := optionID(raw); id != "" {
+			return id
+		}
+	} else if values, ok := raw.([]any); ok {
+		ids := []any{}
+		for _, value := range values {
+			if id := optionID(value); id != "" && !slices.Contains(ids, any(id)) {
+				ids = append(ids, id)
+			}
+		}
+		return ids
+	}
+	return nil
+}
+
 func parseJira(data any) (jsObject, error) {
 	issues, ok := data.([]any)
 	if !ok {
@@ -287,6 +343,9 @@ func parseJira(data any) (jsObject, error) {
 		return nil, errors.New("invalid Jira issue export")
 	}
 	markdown := jsGet(data, "wekanTextFormat") == "markdown"
+	catalogs := jiraDropdownCatalogs(data)
+	var dropdownDefinitions []importField
+	seenDropdowns := map[string]bool{}
 	estimate, err := jiraImportEstimate(data)
 	if err != nil {
 		return nil, err
@@ -447,11 +506,6 @@ func parseJira(data any) (jsObject, error) {
 			if object, ok := value.(jsObject); ok {
 				value = jsGet(object, "value")
 			}
-			switch value.(type) {
-			case string, bool, float64:
-			default:
-				continue
-			}
 			name := fieldNames[id]
 			if name == "" {
 				name = fieldName(strOf(jsGet(names, id)))
@@ -464,6 +518,22 @@ func parseJira(data any) (jsObject, error) {
 					name = jsSlice16(base, maxCustomFieldNameRunes-len(suffix)) + suffix
 				}
 				fieldNames[id], usedNames[name] = name, true
+			}
+			if catalog, ok := catalogs[fieldName(strOf(jsGet(names, id)))]; ok && markdown {
+				catalog.Name = name
+				if !seenDropdowns[name] {
+					dropdownDefinitions = append(dropdownDefinitions, catalog)
+					seenDropdowns[name] = true
+				}
+				if selection := jiraDropdownSelection(catalog, field.Value); selection != nil {
+					customFields.set(name, selection)
+				}
+				continue
+			}
+			switch value.(type) {
+			case string, bool, float64:
+			default:
+				continue
 			}
 			customFields.set(name, value)
 		}
@@ -865,6 +935,7 @@ func parseJira(data any) (jsObject, error) {
 		{"columns", columns}, {"swimlanes", lanes}, {"tasks", tasks}, {"unsupported", losses}, {"jira_releases", releases}, {"jira_sprints", sprints}, {"jira_closed_sprints", closed},
 	}
 	if markdown {
+		out.set("jiraDropdownDefinitions", dropdownDefinitions)
 		out.set("openproject_list_colors", jsGet(data, "wekanListColors"))
 		out.set("openproject_swimlane_colors", jsGet(data, "wekanSwimlaneColors"))
 		out.set("openproject_list_limits", jsGet(data, "wekanListLimits"))
