@@ -167,10 +167,8 @@ func jiraExportSprints(records []map[string]any) map[string]jsObject {
 				row.set(field.target, date)
 			}
 		}
-		if state == "closed" {
-			if started := isoDate(sprint["startedAt"]); started != "" {
-				row.set("startDate", started)
-			}
+		if started := isoDate(sprint["startedAt"]); started != "" && started != isoDate(sprint["plannedStart"]) {
+			row.set("activatedDate", started)
 		}
 		if goal := strOf(sprint["goal"]); goal != "" {
 			row.set("goal", goal)

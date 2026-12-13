@@ -202,7 +202,7 @@ func jiraSprintRecord(raw any) jsObject {
 		goal = ""
 	}
 	return jsObject{{"recordId", id}, {"name", jsSlice16(name, 200)}, {"state", state}, {"goal", goal},
-		{"plannedStart", jiraImportDate(jsGet(raw, "startDate"))}, {"plannedEnd", jiraImportDate(jsGet(raw, "endDate"))}, {"completedAt", jiraImportDate(jsGet(raw, "completeDate"))}}
+		{"plannedStart", jiraImportDate(jsGet(raw, "startDate"))}, {"startedAt", jiraImportDate(jsGet(raw, "activatedDate"))}, {"plannedEnd", jiraImportDate(jsGet(raw, "endDate"))}, {"completedAt", jiraImportDate(jsGet(raw, "completeDate"))}}
 }
 
 var jiraImportTimeEstimates = [...]struct{ kind, name, nested, flat string }{

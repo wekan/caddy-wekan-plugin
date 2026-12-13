@@ -22,10 +22,10 @@ type jiraSprintSnapshotRow struct {
 }
 
 type jiraClosedSprint struct {
-	id, name, goal                 string
-	started, completed, plannedEnd time.Time
-	start, close                   []jiraSprintSnapshotRow
-	members                        []int
+	id, name, goal                               string
+	started, completed, plannedStart, plannedEnd time.Time
+	start, close                                 []jiraSprintSnapshotRow
+	members                                      []int
 }
 
 func jiraIssueChanges(issue any) ([]jiraHistoricalChange, bool) {
@@ -52,7 +52,10 @@ func jiraIssueChanges(issue any) ([]jiraHistoricalChange, bool) {
 }
 
 func jiraClosedSprintDates(record jsObject) (start, end, close time.Time, valid bool) {
-	start, hasStart := importedDate(jsGet(record, "plannedStart"))
+	start, hasStart := importedDate(jsGet(record, "startedAt"))
+	if !hasStart {
+		start, hasStart = importedDate(jsGet(record, "plannedStart"))
+	}
 	end, hasEnd := importedDate(jsGet(record, "plannedEnd"))
 	close, hasClose := importedDate(jsGet(record, "completedAt"))
 	if !hasClose {
@@ -106,7 +109,8 @@ func jiraClosedSprintPlans(records []jsObject, issues, tasks []any, sprintField 
 			losses = append(losses, importUnsupportedObj(path, "closed Jira sprint was skipped because start and completion dates are unavailable or reversed"))
 			continue
 		}
-		sprint := jiraClosedSprint{id: id, name: strOf(jsGet(record, "name")), goal: strOf(jsGet(record, "goal")), started: start, completed: close, plannedEnd: end}
+		plannedStart, _ := importedDate(jsGet(record, "plannedStart"))
+		sprint := jiraClosedSprint{plannedStart: plannedStart, id: id, name: strOf(jsGet(record, "name")), goal: strOf(jsGet(record, "goal")), started: start, completed: close, plannedEnd: end}
 		for index, row := range rows {
 			if slices.Contains(row.current, id) {
 				sprint.members = append(sprint.members, index)
@@ -183,10 +187,13 @@ func (g *generalImport) storeJiraClosedSprints(boardID string, cards []string, s
 			return err
 		}
 		row := bson.M{"_id": id, "boardId": boardID, "name": sprint.name, "goal": sprint.goal, "state": "closed", // document, not a filter
-			"startedAt": sprint.started, "completedAt": sprint.completed, "plannedStart": sprint.started,
+			"startedAt": sprint.started, "completedAt": sprint.completed,
 			"startSnapshot": start, "closeSnapshot": close, "revision": int32(1), "incarnation": randomID(),
 			"createdBy": g.u.ID, "updatedBy": g.u.ID, "createdAt": g.now, "updatedAt": g.now,
 			"provenance": bson.M{"system": "jira", "recordId": sprint.id}}
+		if !sprint.plannedStart.IsZero() {
+			row["plannedStart"] = sprint.plannedStart
+		}
 		if !sprint.plannedEnd.IsZero() {
 			row["plannedEnd"] = sprint.plannedEnd
 		}
