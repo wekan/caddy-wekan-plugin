@@ -378,6 +378,9 @@ func formatOpenProject(d extBoard) any {
 			ranked = append(ranked, item)
 		}
 		for _, field := range item.CustomFields {
+			if path, ok := field.Value.(string); field.Key == openProjectSourceParentField && ok && openProjectSourceParentPath.MatchString(path) {
+				continue
+			}
 			if fields[field.Key] == "" {
 				key := "customField" + strconv.Itoa(len(fields)+1)
 				fields[field.Key] = key
@@ -464,7 +467,11 @@ func formatOpenProject(d extBoard) any {
 			}
 		}
 		hasLocalParent := item.ParentCardID != "" && ids[item.ParentCardID] != 0
-		entry.setDefined("wekanSourceParent", nil, hasLocalParent)
+		if path, ok := jsGet(item.CustomFields, openProjectSourceParentField).(string); ok && openProjectSourceParentPath.MatchString(path) {
+			entry.set("wekanSourceParent", path)
+		} else {
+			entry.setDefined("wekanSourceParent", nil, hasLocalParent)
+		}
 		if item.SpentTime > 0 && item.SpentTime <= math.MaxFloat64/10000 {
 			entry.set("spentTime", "PT"+jsNumber(jsRound(item.SpentTime*10000)/10000)+"H")
 		}
@@ -481,7 +488,9 @@ func formatOpenProject(d extBoard) any {
 			if field.Key == "OpenProject milestone" && field.Value == true {
 				continue
 			}
-			entry.set(fields[field.Key], field.Value)
+			if key := fields[field.Key]; key != "" {
+				entry.set(key, field.Value)
+			}
 		}
 		links := jsObject{{"status", jsObject{{"title", item.ListTitle}}}}
 		for _, field := range []struct{ key, prefix string }{

@@ -15,6 +15,10 @@ import (
 // Node.js WeKan's externalParsers.js parseOpenProject reads it - checked
 // against WeKan's own parser.
 
+const openProjectSourceParentField = "OpenProject source parent path"
+
+var openProjectSourceParentPath = regexp.MustCompile(`^/api/v3/work_packages/[1-9][0-9]{0,15}$`)
+
 func init() { importParsers["openproject"] = parseOpenProject }
 
 var (
@@ -300,6 +304,13 @@ func parseOpenProject(data any) (jsObject, error) {
 		if hasID {
 			t.set("externalId", id)
 			t.set("ref", id)
+		}
+		sourceParent, saved := jsLookup(wp, "wekanSourceParent")
+		if !saved {
+			sourceParent = jsGet(jsGet(links, "parent"), "href")
+		}
+		if path, ok := sourceParent.(string); ok && openProjectSourceParentPath.MatchString(path) {
+			custom.set(openProjectSourceParentField, path)
 		}
 		if p, ok := halID(jsGet(links, "parent")); ok {
 			t.set("parent_ref", p)
