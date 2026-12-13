@@ -1110,16 +1110,28 @@ func parseJira(data any) (jsObject, error) {
 	}
 	statusCatalog, _ := jsGet(data, "jiraProjectStatuses").([]any)
 	closed, closedLosses := jiraClosedSprintPlans(closedSprints, issues, tasks, sprintField, statusCatalog)
+	lake := jsGet(data, "jiraDataLakeSprintHistory")
+	lakeSprints, _ := jsGet(lake, "sprints").([]any)
 	for _, raw := range sprints {
 		if jsGet(raw, "state") != "active" || jsGet(raw, "catalogSnapshot") == true {
 			continue
 		}
 		start, valid := importedDate(jsGet(raw, "startedAt"))
 		if !valid {
+			for _, row := range lakeSprints {
+				if jiraIssueID(jsGet(row, "sprintId")) == jsGet(raw, "recordId") {
+					start, valid = importedDate(jiraImportDate(jsGet(row, "activatedAt")))
+					if valid {
+						break
+					}
+				}
+			}
+		}
+		if !valid {
 			continue
 		}
 		record := raw.(jsObject)
-		rows := reconstructJiraActiveStart(record, issues, tasks, sprintField, start)
+		rows := reconstructJiraActiveStart(record, issues, tasks, sprintField, start, lake, jsGet(data, "jiraSprintBoardColumns"))
 		if len(rows) == 0 {
 			continue
 		}

@@ -10,8 +10,8 @@ import (
 )
 
 type jiraHistoricalChange struct {
-	at                    time.Time
-	field, from, fromName string
+	at                        time.Time
+	field, from, fromName, to string
 }
 
 type jiraSprintSnapshotRow struct {
@@ -43,14 +43,14 @@ func jiraIssueChanges(issue any) ([]jiraHistoricalChange, bool) {
 		for _, item := range items {
 			field := strings.ToLower(strOf(jsGet(item, "field")))
 			if jsGet(item, "fieldId") == "issuetype" || field == "issue type" || field == "issuetype" {
-				changes = append(changes, jiraHistoricalChange{at, "issuetype", jiraIssueID(jsGet(item, "from")), strOf(jsGet(item, "fromString"))})
+				changes = append(changes, jiraHistoricalChange{at, "issuetype", jiraIssueID(jsGet(item, "from")), strOf(jsGet(item, "fromString")), ""})
 				continue
 			}
 			switch field {
 			case "sprint":
-				changes = append(changes, jiraHistoricalChange{at, field, jiraIssueID(jsGet(item, "from")), ""})
+				changes = append(changes, jiraHistoricalChange{at, field, jiraIssueID(jsGet(item, "from")), "", jiraIssueID(jsGet(item, "to"))})
 			case "status":
-				changes = append(changes, jiraHistoricalChange{at, field, jiraIssueID(jsGet(item, "from")), strOf(jsGet(item, "fromString"))})
+				changes = append(changes, jiraHistoricalChange{at, field, jiraIssueID(jsGet(item, "from")), strOf(jsGet(item, "fromString")), ""})
 			}
 		}
 	}
@@ -312,11 +312,21 @@ func (g *generalImport) storeJiraClosedSprints(boardID string, cards []string, s
 	return err
 }
 
-func reconstructJiraActiveStart(record jsObject, issues, tasks []any, sprintField string, at time.Time) []jiraSprintSnapshotRow {
+func reconstructJiraActiveStart(record jsObject, issues, tasks []any, sprintField string, at time.Time, lake, columns any) []jiraSprintSnapshotRow {
 	id := strOf(jsGet(record, "recordId"))
 	var rows []jiraSprintSnapshotRow
 	for index, issue := range issues {
 		fields := jsGet(issue, "fields")
+		if jsGet(fields, "security") != nil {
+			continue
+		}
+		if lakeRow, known := jiraLakeActiveRow(lake, columns, id, strOf(jsGet(issue, "key")), at); known {
+			if lakeRow.list != "" {
+				lakeRow.index = index
+				rows = append(rows, lakeRow)
+			}
+			continue
+		}
 		changes, hasHistory := jiraIssueChanges(issue)
 		if !hasHistory || jsGet(fields, "security") != nil || jsGet(issue, "jiraHistoryUnavailable") == true {
 			continue
@@ -332,12 +342,14 @@ func reconstructJiraActiveStart(record jsObject, issues, tasks []any, sprintFiel
 		}
 		list := strOf(jsGet(tasks[index], "column_name"))
 		done := jsGet(jsGet(jsGet(fields, "status"), "statusCategory"), "key") == "done"
+		rewound := false
 		for _, change := range changes {
 			if !change.at.After(at) {
 				break
 			}
 			switch change.field {
 			case "sprint":
+				rewound = true
 				current = strings.Split(change.from, ",")
 			case "status":
 				if change.fromName != "" {
@@ -346,11 +358,93 @@ func reconstructJiraActiveStart(record jsObject, issues, tasks []any, sprintFiel
 				done = false
 			}
 		}
+		for _, change := range changes {
+			if rewound || change.field != "sprint" || change.at.After(at) {
+				continue
+			}
+			if change.to != "" {
+				current = strings.Split(change.to, ",")
+			}
+			break
+		}
 		if slices.ContainsFunc(current, func(value string) bool { return strings.TrimSpace(value) == id }) {
 			rows = append(rows, jiraSprintSnapshotRow{index, list, jsGet(tasks[index], "jira_estimate"), done})
 		}
 	}
 	return rows
+}
+
+func jiraLakeActiveRow(lake, columns any, sprintID, issueKey string, at time.Time) (jiraSprintSnapshotRow, bool) {
+	events, _ := jsGet(lake, "membership").([]any)
+	member := false
+	var latest time.Time
+	for _, event := range events {
+		if jiraIssueID(jsGet(event, "sprintId")) != sprintID || jsGet(event, "issueKey") != issueKey {
+			continue
+		}
+		changed, ok := importedDate(jiraImportDate(jsGet(event, "at")))
+		if !ok || changed.After(at) || changed.Before(latest) {
+			continue
+		}
+		switch jsGet(event, "action") {
+		case "added", "removed":
+			latest = changed
+			member = jsGet(event, "action") == "added"
+		}
+	}
+	if latest.IsZero() || !member {
+		return jiraSprintSnapshotRow{}, !latest.IsZero()
+	}
+	statuses, _ := jsGet(lake, "statuses").([]any)
+	var result jiraSprintSnapshotRow
+	var statusStart time.Time
+	for _, row := range statuses {
+		if jsGet(row, "issueKey") != issueKey {
+			continue
+		}
+		start, ok := importedDate(jiraImportDate(jsGet(row, "start")))
+		end, hasEnd := importedDate(jiraImportDate(jsGet(row, "end")))
+		if !ok || start.After(at) || start.Before(statusStart) || (hasEnd && !at.Before(end)) {
+			continue
+		}
+		name := jsTrim(strOf(jsGet(row, "name")))
+		if name == "" || strings.ContainsRune(name, 0) {
+			continue
+		}
+		statusStart = start
+		result.list = name
+		result.done = strings.EqualFold(strOf(jsGet(row, "category")), "done")
+		if done, known := jiraLakeBoardDone(columns, sprintID, jiraIssueID(jsGet(row, "statusId")), at); known {
+			result.done = done
+		}
+	}
+	return result, result.list != ""
+}
+
+func jiraLakeBoardDone(columns any, sprintID, statusID string, at time.Time) (bool, bool) {
+	if statusID == "" {
+		return false, false
+	}
+	boards, _ := columns.([]any)
+	for _, board := range boards {
+		boundary, ok := importedDate(jiraImportDate(jsGet(board, "at")))
+		if jiraIssueID(jsGet(board, "sprintId")) != sprintID || !ok || !boundary.Equal(at) {
+			continue
+		}
+		places, _ := jsGet(board, "columns").([]any)
+		last := -1
+		for i, raw := range places {
+			if ids, ok := raw.([]any); ok && len(ids) > 0 {
+				last = i
+			}
+		}
+		for i, raw := range places {
+			if ids, ok := raw.([]any); ok && slices.ContainsFunc(ids, func(id any) bool { return jiraIssueID(id) == statusID }) {
+				return i == last, true
+			}
+		}
+	}
+	return false, false
 }
 
 func restoreJiraSnapshotRows(data any, issues, tasks []any, sprints []jiraClosedSprint) {
