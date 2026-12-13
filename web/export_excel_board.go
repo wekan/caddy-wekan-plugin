@@ -2,6 +2,7 @@ package web
 
 import (
 	"context"
+	"io"
 	"os"
 	"strconv"
 	"strings"
@@ -186,29 +187,25 @@ var excelEmbeddable = map[string]string{"image/jpeg": "jpeg", "image/jpg": "jpeg
 
 // excelAttachmentImage keeps directly embeddable images in their original
 // format and uses the thumbnail renderer for other supported rasters.
-func (s *Server) excelAttachmentImage(a *Attachment) ([]byte, string) {
+func (s *Server) excelAttachmentImage(ctx context.Context, a *Attachment) ([]byte, string) {
 	// Only a declared image type can use the original bytes. A filename
 	// fallback must go through the decoder before entering the workbook.
 	ext := excelEmbeddable[strings.ToLower(strings.TrimSpace(strings.SplitN(a.Type, ";", 2)[0]))]
 	if ext == "" && !canThumbnail(a) {
 		return nil, ""
 	}
-	path, err := s.attachmentFile(a)
-	if err != nil {
-		return nil, ""
-	}
-	if ext != "" {
-		data, err := os.ReadFile(path)
-		if err != nil {
-			return nil, ""
-		}
-		return data, ext
-	}
-	f, err := os.Open(path)
+	f, err := s.openAttachment(ctx, a)
 	if err != nil {
 		return nil, ""
 	}
 	defer f.Close()
+	if ext != "" {
+		data, err := io.ReadAll(io.LimitReader(f, MaxAttachmentBytes+1))
+		if err != nil || len(data) > MaxAttachmentBytes {
+			return nil, ""
+		}
+		return data, ext
+	}
 	data, mediaType, err := makeThumbnail(f, thumbnailFormatHint(a))
 	if err != nil {
 		return nil, ""
@@ -516,7 +513,7 @@ func (s *Server) excelBoardWorkbook(ctx context.Context, b *Board, o excelCardOp
 				if att.DeletedAt != nil || att.Meta.CardID != id || (att.Meta.BoardID != "" && att.Meta.BoardID != b.ID) {
 					continue
 				}
-				data, ext := s.excelAttachmentImage(&att)
+				data, ext := s.excelAttachmentImage(ctx, &att)
 				if len(data) == 0 || ext == "" {
 					continue
 				}

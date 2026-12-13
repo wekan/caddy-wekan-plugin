@@ -2,7 +2,6 @@ package web
 
 import (
 	"context"
-	"os"
 	"strconv"
 	"strings"
 	"time"
@@ -329,9 +328,7 @@ func (s *Server) pdfExport(ctx context.Context, b *Board, o excelCardOptions, on
 			var att Attachment
 			var data []byte
 			if s.db.Collection("attachments").FindOne(ctx, bson.M{"_id": eq(cdString(cdGet(a, "_id")))}).Decode(&att) == nil {
-				if p, err := s.attachmentFile(&att); err == nil {
-					data, _ = os.ReadFile(p)
-				}
+				data, _ = s.readAttachmentBytes(ctx, &att)
 			}
 			images = append(images, cdImage{Name: name, Size: formatExportFileSize(cdGet(a, "size")), Ext: typ, Data: data})
 		}

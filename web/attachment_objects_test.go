@@ -56,6 +56,11 @@ func TestReadObjectAttachment(t *testing.T) {
 		t.Fatal(err)
 	}
 	defer handle.Close()
+	a.Type = "image/png"
+	image, extension := (&Server{}).excelAttachmentImage(context.Background(), &a)
+	if extension != "png" || string(image) != "remote bytes" {
+		t.Fatalf("Excel image from remote: %q, %q", image, extension)
+	}
 	staged := handle.Name()
 	got, err := io.ReadAll(handle)
 	if err != nil || string(got) != "remote bytes" {
