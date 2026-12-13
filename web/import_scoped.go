@@ -10,6 +10,7 @@ import (
 	"math"
 	"net/http"
 	"sort"
+	"strconv"
 
 	"time"
 
@@ -795,6 +796,90 @@ func (s *Server) importScopedInto(r *http.Request, u *User, b *Board, t scopedTa
 	return counts, err
 }
 
+func scopedOpenProjectDocument(parsed jsObject) map[string]any {
+	tasks := importTasks(parsed)
+	fields := planImportedCustomFields(tasks).Fields
+	definitions := make([]any, 0, len(fields))
+	for _, field := range fields {
+		row := map[string]any{"_id": field.Name, "name": field.Name, "type": field.Type}
+		definitions = append(definitions, row)
+	}
+	cards := make([]any, 0, len(tasks))
+	labels, lists, lanes := []any{}, []any{}, []any{}
+	checklists, items, comments := []any{}, []any{}, []any{}
+	seenLabels, seenLists, seenLanes := map[string]bool{}, map[string]bool{}, map[string]bool{}
+	appendNamed := func(rows *[]any, seen map[string]bool, id, key string) {
+		if id != "" && !seen[id] {
+			seen[id] = true
+			*rows = append(*rows, map[string]any{"_id": id, key: id})
+		}
+	}
+	for i, task := range tasks {
+		plan := planImportedTask(task, nil, allowedColors, nil)
+		card := map[string]any{}
+		for _, field := range plan.Card {
+			value := field.Value
+			if date, ok := value.(jsDate); ok {
+				value = time.Time(date).UTC().Format(time.RFC3339Nano)
+			}
+			card[field.Key] = value
+		}
+		card["_id"] = strOf(jsGet(task, "ref"))
+		if card["_id"] == "" {
+			card["_id"] = strconv.Itoa(i + 1)
+		}
+		list := strOf(jsGet(task, "column_name"))
+		lane := strOf(jsGet(task, "swimlane_name"))
+		appendNamed(&lists, seenLists, list, "title")
+		appendNamed(&lanes, seenLanes, lane, "title")
+		card["listId"], card["swimlaneId"] = list, lane
+		if parent := strOf(jsGet(task, "parent_ref")); parent != "" {
+			card["parentId"] = parent
+		}
+		if complete, ok := jsGet(task, "due_complete").(bool); ok {
+			card["dueComplete"] = complete
+		}
+		tags := []any{}
+		if names, ok := jsGet(task, "tags").([]any); ok {
+			for _, name := range names {
+				label, ok := name.(string)
+				if !ok || label == "" {
+					continue
+				}
+				appendNamed(&labels, seenLabels, label, "name")
+				tags = append(tags, label)
+			}
+		}
+		card["labelIds"] = tags
+		values := []any{}
+		for _, value := range importedCustomFieldValues(task, fields) {
+			raw := value.Value
+			if date, ok := raw.(jsDate); ok {
+				raw = time.Time(date).UTC().Format(time.RFC3339Nano)
+			}
+			values = append(values, map[string]any{"_id": value.Name, "value": raw})
+		}
+		card["customFields"] = values
+		cards = append(cards, card)
+		for _, check := range plan.Checklists {
+			checkID := strconv.Itoa(len(checklists) + 1)
+			checklists = append(checklists, map[string]any{"_id": checkID, "cardId": card["_id"], "title": check.Title, "sort": float64(check.Sort)})
+			for _, item := range check.Items {
+				row := map[string]any{"_id": strconv.Itoa(len(items) + 1), "cardId": card["_id"], "checklistId": checkID,
+					"title": item.Title, "sort": float64(item.Sort), "isFinished": item.IsFinished}
+				if !item.DueAt.IsZero() {
+					row["dueAt"] = item.DueAt.UTC().Format(time.RFC3339Nano)
+				}
+				items = append(items, row)
+			}
+		}
+		for _, comment := range plan.Comments {
+			comments = append(comments, map[string]any{"cardId": card["_id"], "text": comment.Text})
+		}
+	}
+	return map[string]any{"cards": cards, "lists": lists, "swimlanes": lanes, "labels": labels, "customFields": definitions, "checklists": checklists, "checklistItems": items, "comments": comments}
+}
+
 // methodImportScoped is the importScoped method: (target, doc, fields).
 func (s *Server) methodImportScoped(r *http.Request, u *User, raw []json.RawMessage) (any, error) {
 	if len(raw) < 2 {
@@ -853,10 +938,29 @@ func (s *Server) methodImportScoped(r *http.Request, u *User, raw []json.RawMess
 	if !b.Can(u.ID, "write") {
 		return nil, &methodError{"error-notAuthorized", "Not authorized"}
 	}
+	source := "wekan-scoped"
+	if _, wrapped := doc["scopedApiSource"]; wrapped || doc["_embedded"] != nil || doc["elements"] != nil {
+		input, err := decodeJS(raw[1])
+		if err != nil {
+			return nil, &methodError{"invalid-import-format", "Invalid scoped import document"}
+		}
+		if wrapped {
+			if jsGet(input, "scopedApiSource") != "openproject" {
+				return nil, &methodError{"invalid-import-format", "Invalid scoped API source"}
+			}
+			input = jsGet(input, "scopedApiDocument")
+		}
+		parsed, err := s.importParse(r, u, "openproject", input)
+		if err != nil {
+			return nil, err
+		}
+		doc = scopedOpenProjectDocument(parsed)
+		source = "openproject-scoped"
+	}
 	if f, has := doc["_format"]; has && f != nil && f != "wekan-board-1.0.0" {
 		return nil, &methodError{"invalid-format", "Unknown export format: " + cdString(f)}
 	}
-	clean, err := s.secureImport(r, u, "wekan-scoped", doc)
+	clean, err := s.secureImport(r, u, source, doc)
 	if err != nil {
 		return nil, &methodError{"import-too-large", "Import/export limit exceeded"}
 	}
