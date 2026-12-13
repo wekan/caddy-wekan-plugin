@@ -1637,8 +1637,13 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
   // its WeKan name: the Weddy pop-over whose template has that data-popup.
   if (!window.Popup) {
     window.Popup = {
-      open: function (name) {
+      open: function (name, options) {
         return function () {
+          var card = options && options.dataContext;
+          if (name === 'exportCard' && card && card._id && card.listId) {
+            openScope('export', 'card', { cardId: card._id, listId: card.listId });
+            return;
+          }
           var t = document.querySelector('template.js-pop-over-template[data-popup="' + name + 'Popup"]');
           if (t) openPopOver(t.dataset.pop);
         };
