@@ -350,3 +350,50 @@ func TestImportScoped(t *testing.T) {
 		t.Error("negative: a comment is the importer's, not its exported author's")
 	}
 }
+
+func TestScopedJiraLabels(t *testing.T) {
+	w := newTestWeKan(t)
+	ctx := context.Background()
+	w.seedUser(t, "ann", "pw")
+	b := newRESTBoard(t, w, login(t, w, "ann"), "Into")
+	c := w.client(t)
+	body(t, w.signIn(t, c, "ann", "pw"))
+	_, err := w.db.Collection("boards").UpdateOne(ctx, bson.M{"_id": b.ID}, bson.M{"$push": bson.M{"labels": Label{ID: "existing", Name: "Review", Color: "blue"}}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, title := range []string{"First", "Second"} {
+		input := `{"issues":[{"key":"J-1","fields":{"summary":"` + title + `","labels":["Review","New"]}}],"wekanLabelColors":[{"name":"New","color":"red"}]}`
+		raw, err := json.Marshal([]any{map[string]string{"boardId": b.ID, "cardId": b.Card}, json.RawMessage(input), []string{"labels"}})
+		if err != nil {
+			t.Fatal(err)
+		}
+		resp, err := c.Post(w.srv.URL+"/_methods/importScoped", "application/json", strings.NewReader(string(raw)))
+		if err != nil {
+			t.Fatal(err)
+		}
+		if result := body(t, resp); resp.StatusCode != http.StatusOK || !strings.Contains(result, `"result"`) {
+			t.Fatalf("scoped import: %d %s", resp.StatusCode, result)
+		}
+	}
+	var board Board
+	if err := w.db.Collection("boards").FindOne(ctx, bson.M{"_id": b.ID}).Decode(&board); err != nil {
+		t.Fatal(err)
+	}
+	var id string
+	for _, label := range board.Labels {
+		if label.Name == "New" {
+			if id != "" || label.Color != "red" {
+				t.Fatalf("unexpected imported label: %+v", label)
+			}
+			id = label.ID
+		}
+	}
+	for _, title := range []string{"[J-1] First", "[J-1] Second"} {
+		card := w.s.findDoc(ctx, "cards", bson.M{"boardId": b.ID, "title": title})
+		ids := cdList(plain(card["labelIds"]))
+		if id == "" || len(ids) != 2 || ids[0] != "existing" || ids[1] != id {
+			t.Fatalf("%s labels: %v", title, ids)
+		}
+	}
+}

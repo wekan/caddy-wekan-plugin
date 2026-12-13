@@ -9,8 +9,10 @@ import (
 	"io"
 	"math"
 	"net/http"
+	"slices"
 	"sort"
 	"strconv"
+	"strings"
 
 	"time"
 
@@ -350,6 +352,65 @@ func importDate(v any) (time.Time, bool) {
 	return time.Time{}, false
 }
 
+func (si *scopedImporter) scopedLabelMap(ctx context.Context, cards []map[string]any) (map[string]string, error) {
+	mapped := map[string]string{}
+	if !si.want.has("labels") {
+		return mapped, nil
+	}
+	used := map[string]bool{}
+	for _, card := range cards {
+		for _, id := range cdList(card["labelIds"]) {
+			used[strOf(id)] = true
+		}
+	}
+	labels := append([]Label{}, si.board.Labels...)
+	for _, row := range si.rows("labels") {
+		id, name := rowStr(row, "_id"), strings.TrimSpace(rowStr(row, "name"))
+		if id == "" || !used[id] || name == "" {
+			continue
+		}
+		color := importedColor(row["color"], allowedColors)
+		for _, existing := range labels {
+			if strings.TrimSpace(existing.Name) == name && (color == "" || color == existing.Color) {
+				mapped[id] = existing.ID
+				break
+			}
+		}
+		if mapped[id] != "" {
+			continue
+		}
+		if color == "" {
+			color = "black"
+		}
+		label := Label{ID: randomString(idAlphabet, 6), Name: name, Color: color}
+		res, err := si.s.db.Collection("boards").UpdateOne(ctx,
+			bson.M{"_id": eq(si.board.ID), "labels": bson.M{"$not": bson.M{"$elemMatch": bson.M{"name": eq(name), "color": eq(color)}}}},
+			bson.M{"$push": bson.M{"labels": label}})
+		if err != nil {
+			return nil, err
+		}
+		if res.MatchedCount == 0 {
+			var current Board
+			if err := si.s.db.Collection("boards").FindOne(ctx, bson.M{"_id": eq(si.board.ID)}).Decode(&current); err != nil {
+				return nil, err
+			}
+			label = Label{}
+			for _, existing := range current.Labels {
+				if existing.Name == name && existing.Color == color {
+					label = existing
+					break
+				}
+			}
+			if label.ID == "" {
+				return nil, errors.New("scoped label changed during import")
+			}
+		}
+		labels = append(labels, label)
+		mapped[id] = label.ID
+	}
+	return mapped, nil
+}
+
 func (si *scopedImporter) importCards(ctx context.Context) error {
 	cards := si.rows("cards")
 	if len(cards) == 0 {
@@ -392,6 +453,10 @@ func (si *scopedImporter) importCards(ctx context.Context) error {
 	if err != nil {
 		return err
 	}
+	labelMap, err := si.scopedLabelMap(ctx, cards)
+	if err != nil {
+		return err
+	}
 	members := map[string]bool{}
 	for _, m := range b.Members {
 		members[m.UserID] = m.IsActive
@@ -431,6 +496,13 @@ func (si *scopedImporter) importCards(ctx context.Context) error {
 			"sort": sorts[i], "createdAt": now, "dateLastActivity": now, "userId": si.u.ID, "labelIds": bson.A{}, "members": bson.A{},
 
 			"assignees": bson.A{}, "type": "cardType-card", "cardNumber": number}
+		labelIDs := bson.A{}
+		for _, raw := range cdList(c["labelIds"]) {
+			if id := labelMap[strOf(raw)]; id != "" && !slices.Contains(labelIDs, any(id)) {
+				labelIDs = append(labelIDs, id)
+			}
+		}
+		doc["labelIds"] = labelIDs
 		if color := importedColor(c["color"], allowedColors); color != "" {
 			doc["color"] = color
 		}
@@ -929,6 +1001,14 @@ func scopedExternalTaskDocument(parsed jsObject, want exportWant) map[string]any
 			}
 		}
 	}
+	labelColors := map[string]string{}
+	for _, source := range []string{"jira_board_labels", "openproject_board_labels"} {
+		if rows, ok := jsGet(parsed, source).([]any); ok {
+			for _, row := range rows {
+				labelColors[strOf(jsGet(row, "name"))] = importedColor(jsGet(row, "color"), allowedColors)
+			}
+		}
+	}
 	for i, task := range tasks {
 		plan := planImportedTask(task, nil, allowedColors, nil)
 		card := map[string]any{}
@@ -967,11 +1047,21 @@ func scopedExternalTaskDocument(parsed jsObject, want exportWant) map[string]any
 		tags := []any{}
 		if names, ok := jsGet(task, "tags").([]any); ok {
 			for _, name := range names {
-				label, ok := name.(string)
-				if !ok || label == "" {
+				label := strOf(name)
+				if label == "" {
+					label = strOf(jsGet(name, "name"))
+				}
+				if label == "" {
 					continue
 				}
-				appendNamed(&labels, seenLabels, label, "name")
+				if !seenLabels[label] {
+					color := importedColor(jsGet(name, "color"), allowedColors)
+					if color == "" {
+						color = labelColors[label]
+					}
+					labels = append(labels, map[string]any{"_id": label, "name": label, "color": color})
+					seenLabels[label] = true
+				}
 				tags = append(tags, label)
 			}
 		}
