@@ -815,7 +815,7 @@ func (h *attachmentFileHandle) Close() error {
 func (s *Server) openAttachment(ctx context.Context, a *Attachment) (*attachmentFileHandle, error) {
 	o := a.Versions.Original
 	if isObjectStorage(o.Storage) {
-		return openObjectAttachment(ctx, a)
+		return s.openObjectAttachment(ctx, a)
 	}
 	if a.storageBackend() == "gridfs" {
 		return s.openGridFS(ctx, "attachments", o.Meta.GridFsFileID)

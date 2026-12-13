@@ -55,19 +55,19 @@ as it is, and back:
 ### Read existing cloud attachments
 
 To read cloud attachments recorded by WeKan, put `rclone` on Weddy's PATH
-and set `WEDDY_ATTACHMENT_OBJECT_REMOTES` to a JSON object mapping storage
-types to administrator-configured rclone remotes. For example:
+and save the storage-to-remote mapping in `files/attachment-object-remotes.json`
+under that site's data directory. For example:
 
 ```json
 {"s3":"wekan-read:attachment-bucket/project"}
 ```
 
 The supported storage types are `s3`, `azure`, `gcs`, and `webdav`.
-Use read-only remotes that point to the existing objects. This environment
-setting applies to the whole process. Configure it only where its sites
-share the same WeKan attachment store. Weddy stages each download in a
-temporary file, up to 100 MiB, and serves it through the existing attachment
-access checks.
+Use read-only remotes that point to the existing objects. Each customer domain
+reads its own mapping under `<data>/domains/<domain>/files/`. Standalone and
+primary sites can also use `WEDDY_ATTACHMENT_OBJECT_REMOTES` with the same JSON
+when their mapping file is absent. Weddy stages each download in a temporary
+file, up to 100 MiB, and serves it through the existing attachment access checks.
 
 ## What it serves
 

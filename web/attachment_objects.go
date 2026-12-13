@@ -7,6 +7,7 @@ import (
 	"io"
 	"os"
 	"os/exec"
+	"path/filepath"
 	"regexp"
 	"strings"
 	"time"
@@ -75,8 +76,27 @@ func objectAttachmentSource(a *Attachment, config string) string {
 	return name + ":" + key
 }
 
-func openObjectAttachment(ctx context.Context, a *Attachment) (*attachmentFileHandle, error) {
-	source := objectAttachmentSource(a, os.Getenv("WEDDY_ATTACHMENT_OBJECT_REMOTES"))
+// A site's remotes are selected from its server's data directory, independent
+// of the request host and of which entry point opened the attachment.
+func (s *Server) attachmentObjectRemotes() string {
+	if s.FilesDir != "" {
+		path := filepath.Join(s.FilesDir, "attachment-object-remotes.json")
+		config, err := os.ReadFile(path)
+		if err == nil {
+			return string(config)
+		}
+		if !errors.Is(err, os.ErrNotExist) {
+			return ""
+		}
+	}
+	if s.Tenant {
+		return ""
+	}
+	return os.Getenv("WEDDY_ATTACHMENT_OBJECT_REMOTES")
+}
+
+func (s *Server) openObjectAttachment(ctx context.Context, a *Attachment) (*attachmentFileHandle, error) {
+	source := objectAttachmentSource(a, s.attachmentObjectRemotes())
 	if source == "" {
 		return nil, os.ErrNotExist
 	}

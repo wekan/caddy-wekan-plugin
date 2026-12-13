@@ -69,3 +69,30 @@ func TestReadObjectAttachment(t *testing.T) {
 		t.Fatal("downloaded missing object")
 	}
 }
+
+func TestAttachmentObjectSiteRemotes(t *testing.T) {
+	t.Setenv("WEDDY_ATTACHMENT_OBJECT_REMOTES", `{"s3":"shared:bucket"}`)
+	var a Attachment
+	a.Versions.Original.Storage = "s3"
+	a.Versions.Original.Path = "file.txt"
+	first := &Server{FilesDir: t.TempDir(), Tenant: true}
+	second := &Server{FilesDir: t.TempDir(), Tenant: true}
+	for site, remote := range map[*Server]string{first: "east:bucket/team", second: "west:bucket/team"} {
+		path := filepath.Join(site.FilesDir, "attachment-object-remotes.json")
+		if err := os.WriteFile(path, []byte(`{"s3":"`+remote+`"}`), 0600); err != nil {
+			t.Fatal(err)
+		}
+		if got := objectAttachmentSource(&a, site.attachmentObjectRemotes()); got != remote+"/file.txt" {
+			t.Errorf("site source: got %q, want %q", got, remote+"/file.txt")
+		}
+	}
+	if err := os.Remove(filepath.Join(second.FilesDir, "attachment-object-remotes.json")); err != nil {
+		t.Fatal(err)
+	}
+	if got := objectAttachmentSource(&a, second.attachmentObjectRemotes()); got != "" {
+		t.Errorf("unconfigured tenant source: %q", got)
+	}
+	if got := objectAttachmentSource(&a, (&Server{}).attachmentObjectRemotes()); got != "shared:bucket/file.txt" {
+		t.Errorf("standalone source: %q", got)
+	}
+}
