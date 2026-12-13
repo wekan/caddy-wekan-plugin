@@ -312,6 +312,47 @@ func (g *generalImport) storeJiraClosedSprints(boardID string, cards []string, s
 	return err
 }
 
+func reconstructJiraActiveStart(record jsObject, issues, tasks []any, sprintField string, at time.Time) []jiraSprintSnapshotRow {
+	id := strOf(jsGet(record, "recordId"))
+	var rows []jiraSprintSnapshotRow
+	for index, issue := range issues {
+		fields := jsGet(issue, "fields")
+		changes, hasHistory := jiraIssueChanges(issue)
+		if !hasHistory || jsGet(fields, "security") != nil || jsGet(issue, "jiraHistoryUnavailable") == true {
+			continue
+		}
+		raw := jsGet(fields, sprintField)
+		memberships, ok := raw.([]any)
+		if !ok {
+			memberships = []any{raw}
+		}
+		current := []string{}
+		for _, raw := range memberships {
+			current = append(current, strOf(jsGet(jiraSprintRecord(raw), "recordId")))
+		}
+		list := strOf(jsGet(tasks[index], "column_name"))
+		done := jsGet(jsGet(jsGet(fields, "status"), "statusCategory"), "key") == "done"
+		for _, change := range changes {
+			if !change.at.After(at) {
+				break
+			}
+			switch change.field {
+			case "sprint":
+				current = strings.Split(change.from, ",")
+			case "status":
+				if change.fromName != "" {
+					list = change.fromName
+				}
+				done = false
+			}
+		}
+		if slices.ContainsFunc(current, func(value string) bool { return strings.TrimSpace(value) == id }) {
+			rows = append(rows, jiraSprintSnapshotRow{index, list, jsGet(tasks[index], "jira_estimate"), done})
+		}
+	}
+	return rows
+}
+
 func restoreJiraSnapshotRows(data any, issues, tasks []any, sprints []jiraClosedSprint) {
 	byKey := map[string]int{}
 	lists := map[string]bool{}

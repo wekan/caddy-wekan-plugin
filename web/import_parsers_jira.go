@@ -484,6 +484,10 @@ func parseJira(data any) (jsObject, error) {
 				}
 				record.set("startedAt", jsDate(at))
 				record.set("catalogSnapshot", true)
+			} else if state == "active" {
+				if !hasActivation {
+					continue
+				}
 			} else if state != "future" {
 				continue
 			}
@@ -1106,6 +1110,24 @@ func parseJira(data any) (jsObject, error) {
 	}
 	statusCatalog, _ := jsGet(data, "jiraProjectStatuses").([]any)
 	closed, closedLosses := jiraClosedSprintPlans(closedSprints, issues, tasks, sprintField, statusCatalog)
+	for _, raw := range sprints {
+		if jsGet(raw, "state") != "active" || jsGet(raw, "catalogSnapshot") == true {
+			continue
+		}
+		start, valid := importedDate(jsGet(raw, "startedAt"))
+		if !valid {
+			continue
+		}
+		record := raw.(jsObject)
+		rows := reconstructJiraActiveStart(record, issues, tasks, sprintField, start)
+		if len(rows) == 0 {
+			continue
+		}
+		planned, _ := importedDate(jsGet(raw, "plannedStart"))
+		end, _ := importedDate(jsGet(raw, "plannedEnd"))
+		closed = append(closed, jiraClosedSprint{active: true, id: strOf(jsGet(raw, "recordId")), name: strOf(jsGet(raw, "name")),
+			goal: strOf(jsGet(raw, "goal")), started: start, plannedStart: planned, plannedEnd: end, start: rows})
+	}
 	if markdown || jsGet(data, "wekanSprintSnapshotLists") != nil {
 		pending := sprints[:0]
 		for _, record := range sprints {
