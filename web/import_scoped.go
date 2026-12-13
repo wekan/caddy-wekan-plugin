@@ -951,6 +951,16 @@ func scopedExternalTaskDocument(parsed jsObject, want exportWant) map[string]any
 		if parent := strOf(jsGet(task, "parent_ref")); parent != "" {
 			card["parentId"] = parent
 		}
+		if dependencies, ok := jsGet(task, "dependencies").([]any); ok {
+			rows := make([]any, 0, len(dependencies))
+			for _, dependency := range dependencies {
+				rows = append(rows, map[string]any{
+					"cardId": strOf(jsGet(dependency, "ref")),
+					"type":   strOf(jsGet(dependency, "type")),
+				})
+			}
+			card["cardDependencies"] = rows
+		}
 		if complete, ok := jsGet(task, "due_complete").(bool); ok {
 			card["dueComplete"] = complete
 		}
