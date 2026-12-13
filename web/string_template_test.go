@@ -675,6 +675,14 @@ func TestTemplateRegexOpenOptionalSequenceCapture(t *testing.T) {
 	}
 }
 
+func TestTemplateRegexOpenOptionalSequenceEmptyRequiredCapture(t *testing.T) {
+	value := strings.Repeat("a", 601) + "b!"
+	got, ok := templateRegexReplace(value, "((?<inner>a{600,601}b)?){2,}", "", "[$1:$<inner>]")
+	if !ok || got != "[:]!" {
+		t.Fatalf("empty required iteration: success %v, output %q", ok, got)
+	}
+}
+
 func TestTemplateRegexOpenOptionalSequenceSingleRequiredCapture(t *testing.T) {
 	first := strings.Repeat("a", 600) + "b"
 	second := strings.Repeat("a", 601) + "b"
