@@ -1,6 +1,7 @@
 package web
 
 import (
+	"context"
 	"strconv"
 	"strings"
 
@@ -46,7 +47,7 @@ func roundJiraHours(hours float64) float64 {
 	return jsRound(hours*10000) / 10000
 }
 
-func (g *generalImport) storeJiraWorklogs(boardID, cardID string, logs []jiraWorklog, total float64) error {
+func (s *Server) storeJiraWorklogs(ctx context.Context, boardID, cardID string, logs []jiraWorklog, total float64, members map[string]string) error {
 	if len(logs) == 0 {
 		return nil
 	}
@@ -60,7 +61,7 @@ func (g *generalImport) storeJiraWorklogs(boardID, cardID string, logs []jiraWor
 			row["date"] = log.day
 		}
 		note := log.note
-		if id := g.members[log.author]; id != "" {
+		if id := members[log.author]; id != "" {
 			row["userId"] = id
 		} else if who := strOf(jsOr(log.name, log.author)); who != "" {
 			note = who + ": " + note
@@ -73,7 +74,7 @@ func (g *generalImport) storeJiraWorklogs(boardID, cardID string, logs []jiraWor
 	if rest := roundJiraHours(total - sum); rest > 0.0001 {
 		entries = append(entries, bson.M{"_id": randomID(), "boardId": boardID, "cardId": cardID, "hours": rest, "date": nil, "source": "legacy"}) // document, not a filter
 	}
-	_, err := g.s.db.Collection("timeEntries").InsertMany(g.ctx, entries)
+	_, err := s.db.Collection("timeEntries").InsertMany(ctx, entries)
 	return err
 }
 

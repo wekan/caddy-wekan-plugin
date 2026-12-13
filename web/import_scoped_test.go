@@ -397,3 +397,50 @@ func TestScopedJiraLabels(t *testing.T) {
 		}
 	}
 }
+
+func TestScopedJiraWorklogs(t *testing.T) {
+	w := newTestWeKan(t)
+	ctx := context.Background()
+	w.seedUser(t, "ann", "pw")
+	b := newRESTBoard(t, w, login(t, w, "ann"), "Into")
+	c := w.client(t)
+	body(t, w.signIn(t, c, "ann", "pw"))
+	input := json.RawMessage(`{"issues":[{"key":"TIME-1","fields":{"summary":"Review","timespent":7200,"worklog":{"worklogs":[{"timeSpentSeconds":3600,"started":"2028-04-04T23:30:00-03:00","author":{"displayName":"Taylor"},"comment":"Worked on review"}]}}}]}`)
+	for _, fields := range [][]string{{"description"}, {"dates"}, {"dates", "people", "comments"}} {
+		raw, err := json.Marshal([]any{map[string]string{"boardId": b.ID, "cardId": b.Card}, input, fields})
+		if err != nil {
+			t.Fatal(err)
+		}
+		resp, err := c.Post(w.srv.URL+"/_methods/importScoped", "application/json", strings.NewReader(string(raw)))
+		if err != nil {
+			t.Fatal(err)
+		}
+		if result := body(t, resp); resp.StatusCode != http.StatusOK || !strings.Contains(result, `"result"`) {
+			t.Fatalf("scoped import: %d %s", resp.StatusCode, result)
+		}
+	}
+	logs := w.s.findDocs(ctx, "timeEntries", bson.M{"boardId": b.ID}, nil)
+	if len(logs) != 4 {
+		t.Fatalf("want two manual and two legacy entries, got %v", logs)
+	}
+	withNotes, manual := 0, 0
+	for _, row := range logs {
+		if numberOf(row["hours"]) != 1 {
+			t.Fatalf("unexpected hours: %v", row)
+		}
+		if row["source"] == "manual" {
+			manual++
+			if row["date"] != "2028-04-04" {
+				t.Fatalf("unexpected calendar date: %v", row)
+			}
+			if row["note"] == "Taylor: Worked on review" {
+				withNotes++
+			} else if row["note"] != nil {
+				t.Fatalf("unexpected note: %v", row)
+			}
+		}
+	}
+	if manual != 2 || withNotes != 1 {
+		t.Fatalf("unexpected worklogs: %v", logs)
+	}
+}

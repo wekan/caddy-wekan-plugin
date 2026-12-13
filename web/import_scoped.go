@@ -616,6 +616,20 @@ func (si *scopedImporter) importCards(ctx context.Context) error {
 		if _, err := si.s.db.Collection("cards").InsertOne(ctx, doc); err != nil {
 			return err
 		}
+		if si.source == "jira-scoped" && si.want.has("dates") {
+			var logs []jiraWorklog
+			for _, row := range cdList(c["jiraWorklogs"]) {
+				hours := numberOf(cdGet(row, "hours"))
+				if hours > 0 && hours <= 1000 {
+					logs = append(logs, jiraWorklog{hours: hours, day: strOf(cdGet(row, "day")),
+						name: strOf(cdGet(row, "name")), note: strOf(cdGet(row, "note"))})
+				}
+			}
+			total, _ := toFloat(doc["spentTime"])
+			if err := si.s.storeJiraWorklogs(ctx, b.ID, id, logs, total, nil); err != nil {
+				return err
+			}
+		}
 		si.cardIDs[rowStr(c, "_id")] = id
 		si.cardAt[id] = [2]string{listID, laneID}
 		si.counts["cards"]++
@@ -1085,6 +1099,23 @@ func scopedExternalTaskDocument(parsed jsObject, want exportWant) map[string]any
 				value = time.Time(date).UTC().Format("2006-01-02T15:04:05.000Z")
 			}
 			card[field.Key] = value
+		}
+		if spent, ok := jsGet(task, "spentTime").(float64); ok && want.has("dates") {
+			card["spentTime"] = spent
+		}
+		if logs, ok := jsGet(task, "jira_worklogs").([]jiraWorklog); ok && want.has("dates") {
+			rows := make([]any, 0, len(logs))
+			for _, log := range logs {
+				row := map[string]any{"hours": log.hours, "day": log.day}
+				if want.has("people") {
+					row["name"] = strOf(jsOr(log.name, log.author))
+				}
+				if want.has("comments") {
+					row["note"] = log.note
+				}
+				rows = append(rows, row)
+			}
+			card["jiraWorklogs"] = rows
 		}
 		card["_id"] = strOf(jsGet(task, "ref"))
 		if card["_id"] == "" {

@@ -699,7 +699,7 @@ func (g *generalImport) cards(b *Board, tasks []any, columns []string, doc any) 
 		cardIDs[n] = cardID
 		if logs, ok := jsGet(task, "jira_worklogs").([]jiraWorklog); g.source == "jira" && !g.omitScrum && ok {
 			total, _ := toFloat(card["spentTime"])
-			if err := g.storeJiraWorklogs(b.ID, cardID, logs, total); err != nil {
+			if err := g.s.storeJiraWorklogs(ctx, b.ID, cardID, logs, total, g.members); err != nil {
 				return err
 			}
 		}
