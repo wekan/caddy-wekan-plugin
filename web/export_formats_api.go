@@ -615,7 +615,7 @@ func formatOpenProject(d extBoard) any {
 	for _, list := range d.Lists {
 		if !list.Archived && list.Title != "" {
 			lists = append(lists, list.Title)
-			if limit := list.WipLimit; limit != nil && limit.Value > 0 && limit.Value <= 9007199254740991 && math.Trunc(limit.Value) == limit.Value {
+			if limit := list.WipLimit; limit != nil && limit.Value >= 1 && limit.Value <= 9007199254740991 {
 				listLimits = append(listLimits, jsObject{{"title", list.Title}, {"value", limit.Value}, {"enabled", limit.Enabled}, {"soft", limit.Soft}})
 			}
 			if list.Color != "" {

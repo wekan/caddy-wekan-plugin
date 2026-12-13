@@ -593,7 +593,7 @@ func TestImportOpenProjectPlanning(t *testing.T) {
 	ann := w.seedUser(t, "ann", "pw")
 	c := w.client(t)
 	body(t, w.signIn(t, c, "ann", "pw"))
-	const payload = `{"description":{"raw":"Plan & review"},"wekanBoardLabels":[{"name":"Unused","color":"#012345"}],"wekanListLimits":[{"title":"Empty list","value":7,"enabled":false,"soft":true}],"wekanListColors":[{"title":"Empty list","color":"#994466"}],"wekanLists":["Empty list","Review"],"wekanSwimlaneColors":[{"title":"Empty lane","color":"#245789"}],"wekanSwimlanes":["Empty lane","Delivery"],"_links":{"self":{"title":"OpenProject planning"}},"_embedded":{
+	const payload = `{"description":{"raw":"Plan & review"},"wekanBoardLabels":[{"name":"Unused","color":"#012345"}],"wekanListLimits":[{"title":"Empty list","value":7.5,"enabled":false,"soft":true},{"title":"Review","value":1e20,"enabled":true,"soft":true}],"wekanListColors":[{"title":"Empty list","color":"#994466"}],"wekanLists":["Empty list","Review"],"wekanSwimlaneColors":[{"title":"Empty lane","color":"#245789"}],"wekanSwimlanes":["Empty lane","Delivery"],"_links":{"self":{"title":"OpenProject planning"}},"_embedded":{
 	  "versions":[{"id":3,"name":"Release","status":"closed","endDate":"2026-11-20"},{"id":6,"name":"Unassigned version","status":"open","startDate":"2026-12-01","endDate":"2026-12-10"},{"id":5,"name":"Next","status":"closed"}],
 	  "sprints":{"elements":[{"id":2,"name":"Current","startDate":"2026-12-01","finishDate":"2026-12-10","description":{"raw":"Goal"},"_links":{"status":{"href":"urn:openproject-org:api:v3:sprints:status:active"}}},{"id":7,"name":"Unassigned sprint","startDate":"2026-12-01","finishDate":"2026-12-10","_links":{"status":{"href":"urn:openproject-org:api:v3:sprints:status:in_planning"}}}]},
 	  "elements":[{"id":1,"subject":"Later","wekanRecurrence":"yearly","position":5,"wekanSourceBacklogPosition":null,"wekanSourceParent":null,"_links":{"parent":{"href":"/api/v3/work_packages/2"},"version":{"href":"/api/v3/versions/3"},"targetVersions":[]}},{"id":2,"subject":"Earlier","wekanListName":"Review","wekanSwimlane":"Delivery","updatedAt":"2026-12-01T11:00:00+01:00","dueDate":"2026-12-10","wekanCardColor":"#245789","wekanLabels":["Ready","OpenProject phase: Delivery","priority:High"],"wekanLabelColors":[{"name":"Ready","color":"#994466"}],"wekanChecklists":[{"title":"Review","items":[{"title":"Done","done":true,"assignee":"Checklist reviewer","due":"2026-12-10T12:00:00Z"},{"title":"Pending","done":false}]},{"title":"Empty checklist","items":[]}],"wekanCardKind":"story","wekanSplitDone":true,"wekanBlocked":true,"wekanBlockedReason":"Waiting for review","wekanDueComplete":true,"wekanRecurrence":"weekly","wekanEndAt":"2026-12-02T10:00:00Z","wekanReceivedAt":"2026-12-01T10:00:00Z","wekanReminderAt":"2026-12-02T09:00:00+01:00","_embedded":{"relations":[{"type":"duplicates","_links":{"from":{"href":"/api/v3/work_packages/2"},"to":{"href":"/api/v3/work_packages/1"}}}],"watchers":{"elements":[{"login":"External watcher"},{"name":"External watcher"}]},"targetVersions":{"elements":[{"id":4,"name":"Next","status":"locked","sharing":"tree"}]}},"wekanSourceBacklogPosition":0.5,"spentTime":"PT1H30M0.36S","storyPoints":0,
@@ -715,11 +715,15 @@ func TestImportOpenProjectPlanning(t *testing.T) {
 		t.Fatalf("standalone list: %v", err)
 	}
 	limit := asM(emptyList["wipLimit"])
-	if limit["value"] != float64(7) || limit["enabled"] != false || limit["soft"] != true {
+	if limit["value"] != float64(7.5) || limit["enabled"] != false || limit["soft"] != true {
 		t.Fatalf("standalone list limit: %v", limit)
 	}
-	if err := w.db.Collection("lists").FindOne(ctx, bson.M{"_id": card["listId"], "title": "Review"}).Err(); err != nil {
+	var reviewList bson.M
+	if err := w.db.Collection("lists").FindOne(ctx, bson.M{"_id": card["listId"], "title": "Review"}).Decode(&reviewList); err != nil {
 		t.Fatalf("card list: %v", err)
+	}
+	if reviewList["wipLimit"] != nil {
+		t.Fatalf("out-of-range WIP limit was imported: %v", reviewList["wipLimit"])
 	}
 	var lane bson.M
 	if err := w.db.Collection("swimlanes").FindOne(ctx, bson.M{"_id": card["swimlaneId"], "boardId": board["_id"]}).Decode(&lane); err != nil || lane["title"] != "Delivery" {

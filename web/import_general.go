@@ -261,7 +261,7 @@ func (s *Server) importGeneral(ctx context.Context, u *User, doc any, source str
 		for _, row := range rows {
 			title := strOf(jsGet(row, "title"))
 			value, ok := jsGet(row, "value").(float64)
-			if title != "" && ok && value > 0 && value <= 9007199254740991 && math.Trunc(value) == value {
+			if title != "" && ok && value >= 1 && value <= 9007199254740991 {
 				listLimits[title] = bson.M{"value": value, "enabled": jsGet(row, "enabled") == true, "soft": jsGet(row, "soft") == true}
 			}
 		}

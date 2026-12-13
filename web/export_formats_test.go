@@ -1514,7 +1514,11 @@ func TestOpenProjectSpentTimePrecision(t *testing.T) {
 func TestOpenProjectExportPlanningAndFields(t *testing.T) {
 	rank := 3.0
 	d := extBoard{
-		Lists:     []extNamed{{Title: "Empty list", Color: "#994466", WipLimit: &extWipLimit{Value: 7, Soft: true}}, {Title: "Review"}, {Title: "Archived", Archived: true}},
+		Lists: []extNamed{
+			{Title: "Empty list", Color: "#994466", WipLimit: &extWipLimit{Value: 7.5, Soft: true}},
+			{Title: "Review", WipLimit: &extWipLimit{Value: 1e20, Enabled: true}},
+			{Title: "Archived", Archived: true},
+		},
 		Swimlanes: []extNamed{{Title: "Delivery"}, {Title: "Empty lane", Color: "#245789"}, {Title: "Archived", Archived: true}},
 		Sprints: []map[string]any{
 			{"_id": "cancelled", "state": "cancelled"},
@@ -1546,7 +1550,7 @@ func TestOpenProjectExportPlanningAndFields(t *testing.T) {
 		`"wekanLabels":["Ready"],"wekanLabelColors":[{"name":"Ready","color":"#994466"}]`,
 		`"wekanBoardLabels":[{"name":"Ready","color":"#994466"},{"name":"Unused","color":"#012345"}]`,
 		`"wekanChecklists":[{"title":"Review","items":[{"assignee":"reviewer","due":"2026-12-10T12:00:00.000Z","title":"Done","done":true}]}]`,
-		`"wekanListLimits":[{"title":"Empty list","value":7,"enabled":false,"soft":true}]`,
+		`"wekanListLimits":[{"title":"Empty list","value":7.5,"enabled":false,"soft":true}]`,
 		`"wekanListColors":[{"title":"Empty list","color":"#994466"}]`,
 		`"wekanSwimlaneColors":[{"title":"Empty lane","color":"#245789"}]`,
 		`"version":{"href":"/api/v3/versions/1","title":"1.0"}`,
