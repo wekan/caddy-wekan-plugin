@@ -192,6 +192,7 @@ type extBoard struct {
 	Lists             []extNamed           `json:"lists"`
 	Swimlanes         []extNamed           `json:"swimlanes"`
 	Items             []extItem            `json:"items"`
+	JiraBoardSettings jsObject             `json:"-"`
 	JiraEstimate      *jiraEstimateMapping `json:"-"`
 	Sprints, Releases []map[string]any     `json:"-"`
 }
@@ -272,6 +273,9 @@ func (s *Server) collectExternal(ctx context.Context, b *Board, u *User, format 
 	}
 	out.Lists, out.Swimlanes = []extNamed{}, []extNamed{}
 	sorted := options.Find().SetSort(bson.D{{Key: "sort", Value: 1}})
+	if format == "jira" && !scope.scoped() {
+		out.JiraBoardSettings = jiraPortableBoardSettings(bdoc, want.has("description"))
+	}
 	listTitle, laneTitle := map[string]string{}, map[string]string{}
 	listCategories := map[string]string{}
 	for coll, dst := range map[string]*[]extNamed{"lists": &out.Lists, "swimlanes": &out.Swimlanes} {

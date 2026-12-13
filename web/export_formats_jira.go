@@ -619,6 +619,29 @@ func formatJira(d extBoard) any {
 		out.set("wekanDropdownCatalogs", dropdowns)
 		out.set("schema", schema)
 	}
+	if id := strOf(jsGet(d.JiraBoardSettings, "commitmentListId")); id != "" {
+		var name string
+		for _, list := range d.Lists {
+			if list.ID == id && !list.Archived {
+				name = list.Title
+				break
+			}
+		}
+		count := 0
+		for _, candidate := range lists {
+			if candidate == name {
+				count++
+			}
+		}
+		if name != "" && count == 1 {
+			out.set("wekanCommitmentList", name)
+		}
+	}
+	for _, field := range d.JiraBoardSettings {
+		if field.Key != "commitmentListId" {
+			out.set(field.Key, field.Value)
+		}
+	}
 	out.set("issues", issues)
 	return out
 }

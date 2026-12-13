@@ -210,6 +210,13 @@ func (s *Server) importGeneral(ctx context.Context, u *User, doc any, source str
 		b.Labels = []Label{}
 	}
 	boardFields := bson.M{"labels": b.Labels}
+	if settings, ok := jsGet(doc, "jira_board_settings").(jsObject); source == "jira" && ok {
+		for _, field := range settings {
+			if field.Key != "commitmentList" {
+				boardFields[field.Key] = field.Value
+			}
+		}
+	}
 	if description, ok := jsGet(jsGet(doc, "board"), "description").(string); source == "openproject" && ok {
 		boardFields["description"] = description
 	}
@@ -323,6 +330,14 @@ func (s *Server) importGeneral(ctx context.Context, u *User, doc any, source str
 	if !people.OmitScrum && (source == "taiga" || source == "jira" || source == "openproject" || source == "gitlab" || source == "pivotal" || source == "linear") {
 		if err := g.importExternalSprints(b.ID, doc); err != nil {
 			return nil, err
+		}
+	}
+	if source == "jira" {
+		title := strOf(jsGet(jsGet(doc, "jira_board_settings"), "commitmentList"))
+		if id := g.lists[title]; title != "" && id != "" {
+			if _, err := s.db.Collection("boards").UpdateOne(ctx, bson.M{"_id": b.ID}, bson.M{"$set": bson.M{"commitmentListId": id}}); err != nil {
+				return nil, err
+			}
 		}
 	}
 	if !people.OmitScrum && (source == "jira") {
