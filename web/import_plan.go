@@ -586,6 +586,10 @@ type importFieldsPlan struct {
 	Unsupported []importUnsupported `json:"unsupported"`
 }
 
+func openProjectEffortName(name string) bool {
+	return name == "Estimated time (hours)" || name == "Remaining time (hours)" || name == "Progress (%)"
+}
+
 func fieldName(raw string) string { return jsSlice16(jsTrim(raw), maxCustomFieldNameRunes) }
 
 // planImportedCustomFields is WeKan's: a custom field per source field name,
@@ -603,7 +607,7 @@ func planImportedCustomFields(tasks []any) importFieldsPlan {
 		for _, kv := range fields {
 			name := fieldName(kv.Key)
 			value := customFieldValue(kv.Value)
-			if name == "" || value == nil {
+			if name == "" || (value == nil && !(kv.Value == nil && openProjectEffortName(name))) {
 				continue
 			}
 			if _, ok := values[name]; !ok {
@@ -624,6 +628,9 @@ func planImportedCustomFields(tasks []any) importFieldsPlan {
 	for _, n := range names {
 		allNum, allBool := true, true
 		for _, v := range values[n] {
+			if v == nil {
+				continue
+			}
 			_, isNum := v.(float64)
 			_, isBool := v.(bool)
 			allNum, allBool = allNum && isNum, allBool && isBool
@@ -659,10 +666,10 @@ func importedCustomFieldValues(task any, fields []importField) []importFieldValu
 	for _, kv := range src {
 		f, ok := byName[fieldName(kv.Key)]
 		value := customFieldValue(kv.Value)
-		if !ok || value == nil {
+		if !ok || (value == nil && !(kv.Value == nil && openProjectEffortName(f.Name))) {
 			continue
 		}
-		if f.Type == "text" {
+		if value != nil && f.Type == "text" {
 			value = jsStr(value)
 		}
 		out = append(out, importFieldValue{Name: f.Name, Value: value})

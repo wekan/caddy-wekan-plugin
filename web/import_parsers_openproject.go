@@ -160,11 +160,19 @@ func parseOpenProject(data any) (jsObject, error) {
 				addField(kv.Key, t, ok)
 			}
 		}
-		if e, ok := isoDurationHours(jsGet(wp, "estimatedTime"), 100); ok {
-			custom.set("Estimated time (hours)", e)
-		}
-		if p, ok := jsGet(wp, "percentageDone").(float64); ok {
-			custom.set("Progress (%)", p)
+		for _, effort := range []struct{ remote, local string }{
+			{"estimatedTime", "Estimated time (hours)"}, {"remainingTime", "Remaining time (hours)"}, {"percentageDone", "Progress (%)"},
+		} {
+			value, present := jsLookup(wp, effort.remote)
+			if present && value == nil {
+				custom.setDefined(effort.local, nil, true)
+			} else if effort.remote == "percentageDone" {
+				if percentage, ok := value.(float64); ok {
+					custom.set(effort.local, percentage)
+				}
+			} else if hours, ok := isoDurationHours(value, 100); ok {
+				custom.set(effort.local, hours)
+			}
 		}
 		if sp, ok := jsGet(wp, "storyPoints").(float64); ok && !isInf(sp) && sp >= 0 {
 			custom.set(importStoryPointsField, sp)

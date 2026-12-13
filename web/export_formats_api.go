@@ -481,6 +481,16 @@ func formatOpenProject(d extBoard) any {
 		if progress, ok := toFloat(jsGet(item.CustomFields, "Progress (%)")); ok && progress >= 0 && progress <= 100 {
 			entry.set("percentageDone", progress)
 		}
+		if hours, ok := toFloat(jsGet(item.CustomFields, "Remaining time (hours)")); ok && hours >= 0 && hours <= math.MaxFloat64/100 {
+			entry.set("remainingTime", "PT"+strconv.FormatFloat(jsRound(hours*100)/100, 'f', -1, 64)+"H")
+		}
+		for _, effort := range []struct{ remote, local string }{
+			{"estimatedTime", "Estimated time (hours)"}, {"remainingTime", "Remaining time (hours)"}, {"percentageDone", "Progress (%)"},
+		} {
+			if value, present := jsLookup(item.CustomFields, effort.local); present && value == nil {
+				entry.setDefined(effort.remote, nil, true)
+			}
+		}
 		if points, ok := toFloat(jsGet(item.CustomFields, importStoryPointsField)); ok && points >= 0 && !isInf(points) {
 			entry.set("storyPoints", points)
 		}

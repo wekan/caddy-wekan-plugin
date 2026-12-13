@@ -622,6 +622,15 @@ func (s *Server) collectExternal(ctx context.Context, b *Board, u *User, format 
 		}
 		if exportFields != nil {
 			it.CustomFields = exportFields.externalFieldValues(c, nativeJiraFields, format == "zenkit")
+			if format == "openproject" {
+				for _, field := range fieldValues(c) {
+					id := docString(field, "_id")
+					name := docString(exportFields.defs[id], "name")
+					if value, present := field["value"]; present && value == nil && exportFields.mayRead(id) && openProjectEffortName(name) {
+						it.CustomFields.setDefined(name, nil, true)
+					}
+				}
+			}
 			if taigaPointsField != "" {
 				for _, field := range fieldValues(c) {
 					if strOf(field["_id"]) == taigaPointsField {
