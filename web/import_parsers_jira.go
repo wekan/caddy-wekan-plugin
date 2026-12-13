@@ -232,22 +232,22 @@ func jiraImportEstimate(data any) (*jiraEstimateMapping, error) {
 	if raw, present := jsLookup(data, "wekanScrumMapping"); present {
 		config, ok := raw.(jsObject)
 		if !ok {
-			return nil, errors.New("invalid Jira estimate mapping")
+			return nil, &methodError{"invalid-jira-estimate", "invalid Jira estimate mapping"}
 		}
 		for _, field := range config {
 			if field.Key != "estimateFieldId" && field.Key != "estimateUnit" {
-				return nil, errors.New("invalid Jira estimate mapping")
+				return nil, &methodError{"invalid-jira-estimate", "invalid Jira estimate mapping"}
 			}
 		}
 		mapping.key = strOf(jsGet(config, "estimateFieldId"))
 		if !jiraEstimateKey.MatchString(mapping.key) {
-			return nil, errors.New("invalid Jira estimate field ID")
+			return nil, &methodError{"invalid-jira-estimate", "invalid Jira estimate field ID"}
 		}
 		if value, present := jsLookup(config, "estimateUnit"); present {
 			unit, ok := value.(string)
 			mapping.unit = strings.TrimSpace(unit)
 			if !ok || mapping.unit == "" || utf16Len(unit) > 80 || strings.ContainsRune(unit, 0) {
-				return nil, errors.New("invalid Jira estimate unit")
+				return nil, &methodError{"invalid-jira-estimate", "invalid Jira estimate unit"}
 			}
 		}
 	} else {
@@ -641,7 +641,7 @@ func parseJira(data any) (jsObject, error) {
 				if value != nil {
 					number, ok := value.(float64)
 					if !ok || !(number >= 0 && number <= 1e12) {
-						return nil, errors.New("invalid Jira estimate value")
+						return nil, &methodError{"invalid-jira-estimate", "invalid Jira estimate value"}
 					}
 				}
 				task.set("jira_estimate", value)

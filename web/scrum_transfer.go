@@ -1084,7 +1084,7 @@ func (g *generalImport) importJiraEstimate(boardID string, mapping any) error {
 	}
 	id := randomID()
 	unit := strOf(jsGet(mapping, "unit"))
-	field := bson.M{"_id": id, "boardIds": bson.A{boardID}, "name": jsGet(mapping, "name"), "type": "number", // document, not a filter
+	field := bson.M{"_id": id, "boardIds": bson.A{boardID}, "name": jsGet(mapping, "name"), "type": "number", "showOnCard": false, // document, not a filter
 		"settings": bson.M{"jiraEstimateFieldId": key, "jiraEstimateUnit": unit}, "createdAt": g.now}
 	if _, err := g.s.db.Collection("customFields").InsertOne(g.ctx, field); err != nil {
 		return err

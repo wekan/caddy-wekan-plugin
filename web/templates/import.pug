@@ -134,6 +134,10 @@
           label(for="import-attachment-token") {{t $.L "import-attachment-auth-token"}}
           input.js-import-attachment-token(id="import-attachment-token", name="attachmentToken", type="password", autocomplete="new-password", maxlength="2048")
       if eq .Source "jira"
+        label(for="jira-estimate-field") Jira: {{t $.L "scrum-estimate"}} / {{t $.L "custom-fields"}}
+        input.js-jira-estimate-field(id="jira-estimate-field", name="jiraEstimateField", type="text", placeholder="customfield_10016", maxlength="32")
+        label(for="jira-estimate-unit") {{t $.L "scrum-estimate-unit"}}
+        input.js-jira-estimate-unit(id="jira-estimate-unit", name="jiraEstimateUnit", type="text", maxlength="80")
         input(type="hidden", name="jiraTimingSelection", value="1")
         label.js-import-part-toggle(data-field="dates")
           input(type="checkbox", name="includeJiraDates", value="1", checked)

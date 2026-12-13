@@ -591,7 +591,7 @@ func (g *generalImport) cards(b *Board, tasks []any, columns []string, doc any) 
 			values = append(values, bson.M{"_id": sourceUpdatedID, "value": updated})
 		}
 		if g.jiraEstimateField != "" {
-			if value, present := jsLookup(task, "jira_estimate"); present {
+			if value := jsGet(task, "jira_estimate"); value != nil {
 				values = append(values, bson.M{"_id": g.jiraEstimateField, "value": value}) // document, not a filter
 			}
 		}
@@ -844,6 +844,20 @@ func (s *Server) importGeneralPage(w http.ResponseWriter, r *http.Request, u *Us
 	if err != nil {
 		fail(err.Error())
 		return
+	}
+	if doc, ok := input.(jsObject); ok && source == "jira" {
+		if field := strings.TrimSpace(r.FormValue("jiraEstimateField")); field != "" {
+			doc.set("wekanScrumMapping", jsObject{
+				{"estimateFieldId", field},
+				{"estimateUnit", strings.TrimSpace(r.FormValue("jiraEstimateUnit"))},
+			})
+			input = doc
+			raw, err = doc.MarshalJSON()
+			if err != nil {
+				fail("error-json-malformed")
+				return
+			}
+		}
 	}
 	omitScrum := (source == "gitlab" || source == "jira") && r.FormValue("scrumSelection") == "1" && r.FormValue("includeScrum") != "1"
 	mode := importMembersMode(r.FormValue("membersMode"))
