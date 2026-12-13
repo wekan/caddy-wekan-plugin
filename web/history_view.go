@@ -122,7 +122,12 @@ func historySummary(lang string, row, content map[string]any) string {
 			if deleted || (row["newContent"] == nil && docString(row, "changeType") == "removed") {
 				key = "history-change-removed"
 			}
-			if name := docString(content, "name"); name != "" {
+			name := docString(content, "name")
+			if name == "" {
+				document, _ := content["document"].(map[string]any)
+				name = docString(document, "name")
+			}
+			if name != "" {
 				return name + " — " + tr(lang, key)
 			}
 			return tr(lang, key)
@@ -248,6 +253,9 @@ func historySummary(lang string, row, content map[string]any) string {
 		case "receivedAt", "startAt", "dueAt", "endAt":
 			before, _ := row["previousContent"].(map[string]any)
 			after, _ := row["newContent"].(map[string]any)
+			if before == nil && after == nil {
+				break
+			}
 			dateText := func(snapshot map[string]any) string {
 				if value, ok := historyValue(snapshot); ok {
 					if date, ok := value.(time.Time); ok {

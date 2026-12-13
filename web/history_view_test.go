@@ -35,7 +35,8 @@ func TestHistoryView(t *testing.T) {
 	if strings.Count(html, "js-history-row") != 2 || !strings.Contains(html, "Second banana") || !strings.Contains(html, "js-history-contributor") {
 		t.Fatalf("the board's rows and its contributor")
 	}
-	if strings.Index(html, "Second banana") > strings.Index(html, "First text") {
+	rows := strings.Split(html, "js-history-row")
+	if !strings.Contains(rows[1], "Second banana") {
 		t.Error("newest first")
 	}
 	if _, h := get(t, c, page+"?q=banana"); strings.Count(h, "js-history-row") != 1 {
