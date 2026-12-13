@@ -170,12 +170,14 @@ type extWipLimit struct {
 }
 
 type extNamed struct {
-	CardsUseListColor *bool        `json:"-"`
-	Archived          bool         `json:"archived,omitempty"`
-	ID                string       `json:"_id"`
-	Title             string       `json:"title"`
-	WipLimit          *extWipLimit `json:"wipLimit,omitempty"`
-	Color             string       `json:"color,omitempty"`
+	JiraCategory, Policy string       `json:"-"`
+	Split                *bool        `json:"-"`
+	CardsUseListColor    *bool        `json:"-"`
+	Archived             bool         `json:"archived,omitempty"`
+	ID                   string       `json:"_id"`
+	Title                string       `json:"title"`
+	WipLimit             *extWipLimit `json:"wipLimit,omitempty"`
+	Color                string       `json:"color,omitempty"`
 }
 
 type extBoard struct {
@@ -287,7 +289,14 @@ func (s *Server) collectExternal(ctx context.Context, b *Board, u *User, format 
 					x.CardsUseListColor = &inherit
 				}
 				if coll == "lists" && format == "jira" && want.has("scrum") {
-					listCategories[x.ID] = strOf(asM(d["scrum"])["category"])
+					x.JiraCategory = strOf(asM(d["scrum"])["category"])
+					listCategories[x.ID] = x.JiraCategory
+				}
+				if coll == "lists" && format == "jira" {
+					x.Policy = strOf(d["policy"])
+					if split, ok := d["split"].(bool); ok {
+						x.Split = &split
+					}
 				}
 				if w := asM(d["wipLimit"]); len(w) > 0 { // stored: decoded as bson.D
 					v, _ := plain(w["value"]).(float64)

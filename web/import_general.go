@@ -220,7 +220,7 @@ func (s *Server) importGeneral(ctx context.Context, u *User, doc any, source str
 		"createdAt": g.now, "source": bson.M{"id": b.ID, "system": "Kanboard"}, "userId": u.ID})
 	containerColors := func(key string) map[string]string {
 		colors := map[string]string{}
-		if source == "openproject" {
+		if source == "openproject" || source == "jira" {
 			if rows, ok := jsGet(doc, key).([]any); ok {
 				for _, row := range rows {
 					title := strOf(jsGet(row, "title"))
@@ -275,6 +275,19 @@ func (s *Server) importGeneral(ctx context.Context, u *User, doc any, source str
 			}
 		}
 	}
+	listFlow := map[string]bson.M{}
+	if rows, ok := jsGet(doc, "jira_list_flow").([]any); source == "jira" && ok {
+		for _, row := range rows {
+			settings := bson.M{}
+			if policy := jsTrim(strOf(jsGet(row, "policy"))); policy != "" && len(policy) <= 10000 && !strings.ContainsRune(policy, 0) {
+				settings["policy"] = policy
+			}
+			if split, ok := jsGet(row, "split").(bool); ok {
+				settings["split"] = split
+			}
+			listFlow[strOf(jsGet(row, "title"))] = settings
+		}
+	}
 	for n, name := range columns {
 		id := randomID()
 		list := bson.M{"_id": id, "archived": false, "boardId": b.ID, "createdAt": g.now, "title": name, "sort": float64(n), // inserted, not a filter
@@ -289,6 +302,9 @@ func (s *Server) importGeneral(ctx context.Context, u *User, doc any, source str
 			list["wipLimit"] = limit
 		} else if limit := columnLimit(doc, name); limit > 0 {
 			list["wipLimit"] = bson.M{"value": limit, "enabled": true, "soft": false}
+		}
+		for key, value := range listFlow[name] {
+			list[key] = value
 		}
 		if category := jiraCategories[name]; category != "" {
 			list["scrum"] = bson.M{"category": category}
@@ -643,6 +659,11 @@ func (g *generalImport) cards(b *Board, tasks []any, columns []string, doc any) 
 		}
 		if (g.source == "taiga" || g.source == "openproject" || g.source == "jira") && jsGet(task, "blocked") == true {
 			card["flow"] = bson.M{"blocked": true, "blockedReason": importText(jsGet(task, "blocked_reason"))}
+		}
+		if g.source == "jira" && card["splitDone"] == true {
+			flow := asM(card["flow"])
+			flow["splitDoneListId"] = card["listId"]
+			card["flow"] = flow
 		}
 		if g.source == "taiga" {
 			scrum := bson.M{}

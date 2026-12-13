@@ -537,12 +537,25 @@ func formatJira(d extBoard) any {
 		out.set("names", names)
 	}
 	var lists, lanes []string
-	var colors, limits, laneColors []jsObject
+	var colors, limits, laneColors, listCategories, listFlow []jsObject
 	for _, list := range d.Lists {
 		if list.Archived || list.Title == "" {
 			continue
 		}
 		lists = append(lists, list.Title)
+		if list.JiraCategory != "" {
+			listCategories = append(listCategories, jsObject{{"title", list.Title}, {"category", list.JiraCategory}})
+		}
+		if list.Policy != "" || list.Split != nil {
+			row := jsObject{{"title", list.Title}}
+			if list.Policy != "" {
+				row.set("policy", list.Policy)
+			}
+			if list.Split != nil {
+				row.set("split", *list.Split)
+			}
+			listFlow = append(listFlow, row)
+		}
 		if list.Color != "" {
 			row := jsObject{{"title", list.Title}, {"color", list.Color}}
 			if list.CardsUseListColor != nil {
@@ -562,6 +575,12 @@ func formatJira(d extBoard) any {
 		if lane.Color != "" {
 			laneColors = append(laneColors, jsObject{{"title", lane.Title}, {"color", lane.Color}})
 		}
+	}
+	if len(listCategories) > 0 {
+		out.set("wekanListCategories", listCategories)
+	}
+	if len(listFlow) > 0 {
+		out.set("wekanListFlow", listFlow)
 	}
 	if len(lists) > 0 {
 		out.set("wekanLists", lists)

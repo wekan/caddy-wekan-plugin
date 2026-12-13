@@ -946,6 +946,7 @@ func parseJira(data any) (jsObject, error) {
 	}
 	if markdown {
 		out.set("jiraDropdownDefinitions", dropdownDefinitions)
+		out.set("jira_list_flow", jsGet(data, "wekanListFlow"))
 		out.set("openproject_list_colors", jsGet(data, "wekanListColors"))
 		out.set("openproject_swimlane_colors", jsGet(data, "wekanSwimlaneColors"))
 		out.set("openproject_list_limits", jsGet(data, "wekanListLimits"))
