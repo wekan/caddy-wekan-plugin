@@ -405,7 +405,7 @@ func TestScopedJiraWorklogs(t *testing.T) {
 	b := newRESTBoard(t, w, login(t, w, "ann"), "Into")
 	c := w.client(t)
 	body(t, w.signIn(t, c, "ann", "pw"))
-	input := json.RawMessage(`{"issues":[{"key":"TIME-1","fields":{"summary":"Review","timespent":7200,"worklog":{"worklogs":[{"timeSpentSeconds":3600,"started":"2028-04-04T23:30:00-03:00","author":{"displayName":"Taylor"},"comment":"Worked on review"}]}}}]}`)
+	input := json.RawMessage(`{"wekanTextFormat":"markdown","issues":[{"key":"TIME-1","wekanListName":"Local review","fields":{"summary":"Review","status":{"name":"External review"},"priority":{"id":"3","name":"Medium"},"timespent":7200,"worklog":{"worklogs":[{"timeSpentSeconds":3600,"started":"2028-04-04T23:30:00-03:00","author":{"displayName":"Taylor"},"comment":"Worked on review"}]}}}]}`)
 	for _, fields := range [][]string{{"description"}, {"dates"}, {"dates", "people", "comments"}} {
 		raw, err := json.Marshal([]any{map[string]string{"boardId": b.ID, "cardId": b.Card}, input, fields})
 		if err != nil {
@@ -417,6 +417,16 @@ func TestScopedJiraWorklogs(t *testing.T) {
 		}
 		if result := body(t, resp); resp.StatusCode != http.StatusOK || !strings.Contains(result, `"result"`) {
 			t.Fatalf("scoped import: %d %s", resp.StatusCode, result)
+		}
+	}
+	cards := w.s.findDocs(ctx, "cards", bson.M{"boardId": b.ID, "title": "[TIME-1] Review"}, nil)
+	if len(cards) != 3 {
+		t.Fatalf("want three imported Jira cards, got %v", cards)
+	}
+	for _, card := range cards {
+		priority := asM(card["jiraSourcePriority"])
+		if card["jiraSourceStatus"] != "External review" || priority["id"] != "3" || priority["name"] != "Medium" {
+			t.Fatalf("missing source status or priority: %v", card)
 		}
 	}
 	logs := w.s.findDocs(ctx, "timeEntries", bson.M{"boardId": b.ID}, nil)

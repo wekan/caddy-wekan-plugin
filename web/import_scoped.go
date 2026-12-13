@@ -497,6 +497,13 @@ func (si *scopedImporter) importCards(ctx context.Context) error {
 			"sort": sorts[i], "createdAt": now, "dateLastActivity": now, "userId": si.u.ID, "labelIds": bson.A{}, "members": bson.A{},
 
 			"assignees": bson.A{}, "type": "cardType-card", "cardNumber": number}
+		if si.source == "jira-scoped" {
+			for _, key := range []string{"jiraSourceStatus", "jiraSourcePriority"} {
+				if value := c[key]; value != nil {
+					doc[key] = value
+				}
+			}
+		}
 		labelIDs := bson.A{}
 		for _, raw := range cdList(c["labelIds"]) {
 			if id := labelMap[strOf(raw)]; id != "" && !slices.Contains(labelIDs, any(id)) {
@@ -1099,6 +1106,11 @@ func scopedExternalTaskDocument(parsed jsObject, want exportWant) map[string]any
 				value = time.Time(date).UTC().Format("2006-01-02T15:04:05.000Z")
 			}
 			card[field.Key] = value
+		}
+		for _, key := range []string{"jiraSourceStatus", "jiraSourcePriority"} {
+			if value := jsGet(task, key); value != nil {
+				card[key] = value
+			}
 		}
 		if spent, ok := jsGet(task, "spentTime").(float64); ok && want.has("dates") {
 			card["spentTime"] = spent
