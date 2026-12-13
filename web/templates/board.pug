@@ -91,8 +91,29 @@
     .sidebar-content.js-board-sidebar-content
       if .Board.JiraProjectTitle
         p.jira-project-identity Jira · {{.Board.JiraProjectTitle}}
-      if .Board.JiraProjectIdentity.leadDisplayName
-        p.jira-project-lead {{.Board.JiraProjectIdentity.leadDisplayName}}
+      if .Board.JiraProjectDisplay.leadDisplayName
+        p.jira-project-lead {{.Board.JiraProjectDisplay.leadDisplayName}}
+      if .Board.JiraProjectDisplay.url
+        a.jira-project-homepage(href="{{.Board.JiraProjectDisplay.url}}") {{.Board.JiraProjectDisplay.url}}
+      if .Board.JiraProjectDisplay.insight
+        if ne .Board.JiraProjectDisplay.insight.totalIssueCount nil
+          p.jira-project-issue-count {{t $.L "vcs-issues"}} · {{.Board.JiraProjectDisplay.insight.totalIssueCount}}
+        if .Board.JiraProjectDisplay.insight.lastIssueUpdateTime
+          p.jira-project-last-issue-update
+            | {{t $.L "last-modified"}} ·
+            time(datetime="{{.Board.JiraProjectDisplay.insight.lastIssueUpdateTime}}") {{.Board.JiraProjectDisplay.insight.lastIssueUpdateTime}}
+      if .Board.JiraProjectDisplay.priorities
+        details.jira-project-priorities
+          summary {{if .Board.JiraProjectDisplay.priorityCatalogName}}{{.Board.JiraProjectDisplay.priorityCatalogName}}{{else}}Jira{{end}}
+          ul
+            each priority in .Board.JiraProjectDisplay.priorities
+              li(title="{{.description}}") {{if .name}}{{.name}}{{else}}{{.id}}{{end}}{{if .isDefault}} ({{t $.L "default"}}){{end}}
+      if .Board.JiraProjectDisplay.roles
+        details.jira-project-roles
+          summary {{t $.L "roles"}}
+          ul
+            each role in .Board.JiraProjectDisplay.roles
+              li(title="{{.description}}") {{.name}}
       if .Board.JiraProjectCategory.name
         p.jira-project-category(title="{{.Board.JiraProjectCategory.description}}") Jira · {{.Board.JiraProjectCategory.name}}
       if .Invited

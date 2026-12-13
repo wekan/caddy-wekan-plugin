@@ -2279,5 +2279,8 @@
   "filter-date-range-to": "Till och med",
   "filter-date-range-missing": "Inkludera kort utan detta datum",
   "filter-date-range-list-entry": "Flyttat till nuvarande lista",
-  "filter-date-range-invalid": "Välj giltiga datum där slutdatumet är samma som eller senare än startdatumet."
+  "filter-date-range-invalid": "Välj giltiga datum där slutdatumet är samma som eller senare än startdatumet.",
+  "last-modified": "Senast ändrad",
+  "roles": "Roller",
+  "vcs-issues": "Ärenden"
 }

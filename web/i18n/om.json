@@ -2279,5 +2279,8 @@
   "filter-date-range-to": "Hanga (guyyaa sanas dabalatee)",
   "filter-date-range-missing": "Kaardiiwwan guyyaa kana hin qabnes dabali",
   "filter-date-range-list-entry": "Yeroo gara tarree ammaa seene",
-  "filter-date-range-invalid": "Guyyoota sirrii filadhu; guyyaan xumuraa guyyaa jalqabaa wajjin tokko yookaan isa booda ta'uu qaba."
+  "filter-date-range-invalid": "Guyyoota sirrii filadhu; guyyaan xumuraa guyyaa jalqabaa wajjin tokko yookaan isa booda ta'uu qaba.",
+  "last-modified": "Dhuma Kan Jijjiirame",
+  "roles": "Gaheewwan",
+  "vcs-issues": "Rakkoolee"
 }

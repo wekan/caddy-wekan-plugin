@@ -2279,5 +2279,8 @@
   "filter-date-range-to": "Kuze kube (kugoqela lelolanga)",
   "filter-date-range-missing": "Goqela amakhadi angelalo leli langa",
   "filter-date-range-list-entry": "Isikhathi sokungena kuluhlu lwakhathesi",
-  "filter-date-range-invalid": "Khetha amalanga afaneleyo; ilanga lokucina kumele lifane lelokuqala kumbe libe ngemva kwalo."
+  "filter-date-range-invalid": "Khetha amalanga afaneleyo; ilanga lokucina kumele lifane lelokuqala kumbe libe ngemva kwalo.",
+  "last-modified": "Kugcine ukulungiswa",
+  "roles": "Izindima",
+  "vcs-issues": "Izindaba"
 }

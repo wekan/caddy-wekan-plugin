@@ -2279,5 +2279,8 @@
   "filter-date-range-to": "Va se ɖe (ŋkeke sia hã le eme)",
   "filter-date-range-missing": "Tsɔ agbalẽvi siwo si ŋkeke sia mele o hã kpe ɖe eŋu",
   "filter-date-range-list-entry": "Ge ɖe xexlẽdzesi si le afisia fifia me",
-  "filter-date-range-invalid": "Tia ŋkeke siwo sɔ, ne nuwuwu le ŋkeke si wòdze egɔme dzi alo le emegbe."
+  "filter-date-range-invalid": "Tia ŋkeke siwo sɔ, ne nuwuwu le ŋkeke si wòdze egɔme dzi alo le emegbe.",
+  "last-modified": "Tɔtrɔ mamlɛtɔ",
+  "roles": "Dɔdeasiwo",
+  "vcs-issues": "Nyawo"
 }

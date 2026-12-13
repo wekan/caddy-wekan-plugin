@@ -2279,5 +2279,8 @@
   "filter-date-range-to": "Me yacova (wili kina na siga oya)",
   "filter-date-range-missing": "Okata tale ga na kadi e sega ni tiko kina na tikinisiga oqo",
   "filter-date-range-list-entry": "Gauna e curu kina ena lisi e tiko kina oqo",
-  "filter-date-range-invalid": "Digitaka na tikinisiga dodonu; na tikinisiga ni oti e dodonu me tautauvata kei na tikinisiga ni tekivu se me muri mai."
+  "filter-date-range-invalid": "Digitaka na tikinisiga dodonu; na tikinisiga ni oti e dodonu me tautauvata kei na tikinisiga ni tekivu se me muri mai.",
+  "last-modified": "iOtioti ni Veisau",
+  "roles": "iTavi",
+  "vcs-issues": "Leqa"
 }

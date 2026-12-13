@@ -2279,5 +2279,8 @@
   "filter-date-range-to": "Nfino a (cumpreso)",
   "filter-date-range-missing": "Miette pure 'e carte senza sta data",
   "filter-date-range-list-entry": "Trasuta dint'â lista attuale",
-  "filter-date-range-invalid": "Sceglie date valide, cu 'a fine uguale o doppo 'o principio."
+  "filter-date-range-invalid": "Sceglie date valide, cu 'a fine uguale o doppo 'o principio.",
+  "last-modified": "Urdema cagna",
+  "roles": "Ruole",
+  "vcs-issues": "Prubleme"
 }

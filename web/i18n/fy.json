@@ -2279,5 +2279,8 @@
   "filter-date-range-to": "Oant en mei",
   "filter-date-range-missing": "Nim kaarten sûnder dizze datum mei",
   "filter-date-range-list-entry": "Yn de hjoeddeistige oersjochslist kaam",
-  "filter-date-range-invalid": "Kies jildige datums, mei de eindatum op of nei de begjindatum."
+  "filter-date-range-invalid": "Kies jildige datums, mei de eindatum op of nei de begjindatum.",
+  "last-modified": "Lêst wizige",
+  "roles": "Rollen",
+  "vcs-issues": "Issues"
 }

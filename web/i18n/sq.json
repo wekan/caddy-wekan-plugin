@@ -2279,5 +2279,8 @@
   "filter-date-range-to": "Deri më (përfshirë)",
   "filter-date-range-missing": "Përfshi kartat pa këtë datë",
   "filter-date-range-list-entry": "Hyri në listën aktuale",
-  "filter-date-range-invalid": "Zgjidh data të vlefshme, ku data e mbarimit është e njëjtë me ose pas datës së fillimit."
+  "filter-date-range-invalid": "Zgjidh data të vlefshme, ku data e mbarimit është e njëjtë me ose pas datës së fillimit.",
+  "last-modified": "Ndryshuar së fundi",
+  "roles": "Rolet",
+  "vcs-issues": "Çështje"
 }

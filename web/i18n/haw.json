@@ -2279,5 +2279,8 @@
   "filter-date-range-to": "A hiki i (me ia lā pū)",
   "filter-date-range-missing": "E hoʻokomo pū i nā kāleka me ka ʻole o kēia lā",
   "filter-date-range-list-entry": "Ka manawa i komo ai i ka papa inoa o kēia manawa",
-  "filter-date-range-invalid": "E koho i nā lā kūpono; pono ka lā pau ma ka lā hoʻomaka a i ʻole ma hope o ia lā."
+  "filter-date-range-invalid": "E koho i nā lā kūpono; pono ka lā pau ma ka lā hoʻomaka a i ʻole ma hope o ia lā.",
+  "last-modified": "hope mokipieka",
+  "roles": "loleka",
+  "vcs-issues": "Nā pilikia"
 }

@@ -2279,5 +2279,8 @@
   "filter-date-range-to": "Sa (inkluż)",
   "filter-date-range-missing": "Inkludi karti mingħajr din id-data",
   "filter-date-range-list-entry": "Daħlet fil-lista attwali",
-  "filter-date-range-invalid": "Agħżel dati validi, bit-tmiem fl-istess data tal-bidu jew warajha."
+  "filter-date-range-invalid": "Agħżel dati validi, bit-tmiem fl-istess data tal-bidu jew warajha.",
+  "last-modified": "L-aħħar modifika",
+  "roles": "Rwoli",
+  "vcs-issues": "Kwistjonijiet"
 }

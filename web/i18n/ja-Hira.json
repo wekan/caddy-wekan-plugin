@@ -2235,5 +2235,8 @@
   "flow-add-interruption": "中断を追加",
   "pomodoro-start": "ポモドーロを開始",
   "pomodoro-work": "作業",
-  "pomodoro-break": "休憩"
+  "pomodoro-break": "休憩",
+  "last-modified": "Last Modified",
+  "roles": "Roles",
+  "vcs-issues": "Issues"
 }

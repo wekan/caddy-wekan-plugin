@@ -2279,5 +2279,8 @@
   "filter-date-range-to": "Peve (ko ára avei)",
   "filter-date-range-missing": "Emoinge avei kuatia'i ko ára'ỹre",
   "filter-date-range-list-entry": "Oike ysaja ko'ag̃aguápe",
-  "filter-date-range-invalid": "Eiporavo ára hekopete: ára paha ha ára ñepyrũ peteĩcha térã ára paha upe rire va'erã."
+  "filter-date-range-invalid": "Eiporavo ára hekopete: ára paha ha ára ñepyrũ peteĩcha térã ára paha upe rire va'erã.",
+  "last-modified": "Oñemoambue paha",
+  "roles": "Tembiaporã",
+  "vcs-issues": "Apañuãikuéra"
 }

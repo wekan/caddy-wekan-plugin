@@ -2279,5 +2279,8 @@
   "filter-date-range-to": "Kusvika (kusanganisira zuva iri)",
   "filter-date-range-missing": "Batanidza makadhi asina zuva iri",
   "filter-date-range-list-entry": "Akapinda murondedzero yazvino",
-  "filter-date-range-invalid": "Sarudza mazuva akarurama, zuva rekuguma riri rimwe chete nerekutanga kana kuti richitevera rekutanga."
+  "filter-date-range-invalid": "Sarudza mazuva akarurama, zuva rekuguma riri rimwe chete nerekutanga kana kuti richitevera rekutanga.",
+  "last-modified": "Yakapedzisira kuchinjwa",
+  "roles": "Mabasa evashandisi",
+  "vcs-issues": "Nyaya"
 }

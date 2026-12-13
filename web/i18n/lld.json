@@ -2279,5 +2279,8 @@
   "filter-date-range-to": "Fin a (cumpres)",
   "filter-date-range-missing": "Tò ite la ciartes zënza chësta data",
   "filter-date-range-list-entry": "Ruà tla lista atuala",
-  "filter-date-range-invalid": "Sieljëi dates valides, cun la fin al medemo di dl scumenciamënt o do."
+  "filter-date-range-invalid": "Sieljëi dates valides, cun la fin al medemo di dl scumenciamënt o do.",
+  "last-modified": "Ultima mudazion",
+  "roles": "Roi",
+  "vcs-issues": "Problems"
 }

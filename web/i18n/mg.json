@@ -2279,5 +2279,8 @@
   "filter-date-range-to": "Hatramin'ny (tafiditra)",
   "filter-date-range-missing": "Ampidiro ny karatra tsy manana ity daty ity",
   "filter-date-range-list-entry": "Niditra tao amin'ny lisitra ankehitriny",
-  "filter-date-range-invalid": "Misafidiana daty manan-kery, ka ny farany dia mitovy na aorian'ny fiandohana."
+  "filter-date-range-invalid": "Misafidiana daty manan-kery, ka ny farany dia mitovy na aorian'ny fiandohana.",
+  "last-modified": "Fanovana farany",
+  "roles": "Andraikitra",
+  "vcs-issues": "Olana"
 }

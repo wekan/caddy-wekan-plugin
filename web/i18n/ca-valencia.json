@@ -2235,5 +2235,8 @@
   "flow-add-interruption": "Afegeix Interrupció",
   "pomodoro-start": "Inicia Pomodoro",
   "pomodoro-work": "Treball",
-  "pomodoro-break": "Pausa"
+  "pomodoro-break": "Pausa",
+  "last-modified": "Last Modified",
+  "roles": "Roles",
+  "vcs-issues": "Issues"
 }

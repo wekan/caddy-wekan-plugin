@@ -2279,5 +2279,8 @@
   "filter-date-range-to": "Go fihla ka (go akaretša letšatši leo)",
   "filter-date-range-missing": "Akaretša dikarata tše di se nago letšatšikgwedi le",
   "filter-date-range-list-entry": "Nako ya go tsena lelokelelong la bjale",
-  "filter-date-range-invalid": "Kgetha matšatšikgwedi a a nepagetšego; la mafelelo le swanetše go swana le la mathomo goba le tle ka morago ga lona."
+  "filter-date-range-invalid": "Kgetha matšatšikgwedi a a nepagetšego; la mafelelo le swanetše go swana le la mathomo goba le tle ka morago ga lona.",
+  "last-modified": "E Fetotšwe la Mafelelo",
+  "roles": "Dikarolo",
+  "vcs-issues": "Mathata"
 }

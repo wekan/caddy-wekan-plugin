@@ -2279,5 +2279,8 @@
   "filter-date-range-to": "Ka se (don nin fana b’a la)",
   "filter-date-range-missing": "Karti minnu la don nin tɛ yen, olu fana fara a kan",
   "filter-date-range-list-entry": "A donna sisan sɛbɛn na",
-  "filter-date-range-invalid": "Don ɲumanw sugandi; laban don ka kan ka kɛ daminɛ don ye walima k’a kɔ."
+  "filter-date-range-invalid": "Don ɲumanw sugandi; laban don ka kan ka kɛ daminɛ don ye walima k’a kɔ.",
+  "last-modified": "Yɛlɛmali laban",
+  "roles": "Baara hakɛw",
+  "vcs-issues": "Gɛlɛyaw"
 }

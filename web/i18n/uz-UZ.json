@@ -2279,5 +2279,8 @@
   "filter-date-range-to": "Tugash sanasi (shu jumladan)",
   "filter-date-range-missing": "Bu sanasi yoʻq kartalarni ham kiritish",
   "filter-date-range-list-entry": "Joriy roʻyxatga kirgan",
-  "filter-date-range-invalid": "Yaroqli sanalarni tanlang: tugash sanasi boshlanish sanasiga teng yoki undan keyin boʻlsin."
+  "filter-date-range-invalid": "Yaroqli sanalarni tanlang: tugash sanasi boshlanish sanasiga teng yoki undan keyin boʻlsin.",
+  "last-modified": "Oxirgi tahrirlangan",
+  "roles": "Rollar",
+  "vcs-issues": "Muammolar"
 }

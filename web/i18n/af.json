@@ -2279,5 +2279,8 @@
   "filter-date-range-to": "Tot en met (ingesluit)",
   "filter-date-range-missing": "Sluit kaarte sonder hierdie datum in",
   "filter-date-range-list-entry": "By huidige lys gevoeg",
-  "filter-date-range-invalid": "Kies geldige datums met die einde op of ná die begin."
+  "filter-date-range-invalid": "Kies geldige datums met die einde op of ná die begin.",
+  "last-modified": "Laas gewysig",
+  "roles": "Rolle",
+  "vcs-issues": "Kwessies"
 }

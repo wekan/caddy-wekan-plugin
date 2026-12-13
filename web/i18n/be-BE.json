@@ -2235,5 +2235,8 @@
   "flow-add-interruption": "Дадаць перапынак",
   "pomodoro-start": "Пачаць Помодоро",
   "pomodoro-work": "Праца",
-  "pomodoro-break": "Перапынак"
+  "pomodoro-break": "Перапынак",
+  "last-modified": "Last Modified",
+  "roles": "Roles",
+  "vcs-issues": "Issues"
 }

@@ -2279,5 +2279,8 @@
   "filter-date-range-to": "到搿天为止（搿天也算）",
   "filter-date-range-missing": "呒没搿个日期个卡片也算进去",
   "filter-date-range-list-entry": "进到眼前搿个列表个辰光",
-  "filter-date-range-invalid": "选有效个日期；结束日期要搭开始日期一样，或者比伊晚。"
+  "filter-date-range-invalid": "选有效个日期；结束日期要搭开始日期一样，或者比伊晚。",
+  "last-modified": "最后修改时间",
+  "roles": "角色",
+  "vcs-issues": "问题"
 }

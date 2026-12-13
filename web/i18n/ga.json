@@ -2279,5 +2279,8 @@
   "filter-date-range-to": "Go dtí (san áireamh)",
   "filter-date-range-missing": "Cuir cártaí gan an dáta seo san áireamh",
   "filter-date-range-list-entry": "Curtha sa liosta reatha",
-  "filter-date-range-invalid": "Roghnaigh dátaí bailí, agus an deireadh ar an tús nó ina dhiaidh."
+  "filter-date-range-invalid": "Roghnaigh dátaí bailí, agus an deireadh ar an tús nó ina dhiaidh.",
+  "last-modified": "Athraithe go Deireanach",
+  "roles": "Róil",
+  "vcs-issues": "Saincheisteanna"
 }

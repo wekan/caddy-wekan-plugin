@@ -2279,5 +2279,8 @@
   "filter-date-range-to": "እስክ (ለእሊ ዮም ምስሉ)",
   "filter-date-range-missing": "ለእሊ ተመር ለአልበን ካርዳት እንዴ ወስክ",
   "filter-date-range-list-entry": "እት ዝርዝር ናይ ህሌ አተ",
-  "filter-date-range-invalid": "ሰኒ ተመር ሕረ፤ ተመር ናይ ተማም ምስል ተመር ናይ ብዳየት ሐቴ አው ሐቆሁ ልግበእ።"
+  "filter-date-range-invalid": "ሰኒ ተመር ሕረ፤ ተመር ናይ ተማም ምስል ተመር ናይ ብዳየት ሐቴ አው ሐቆሁ ልግበእ።",
+  "last-modified": "መወዳእታ ዝተቐየረ",
+  "roles": "ተረታት",
+  "vcs-issues": "ጉዳያት"
 }

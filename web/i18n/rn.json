@@ -2279,5 +2279,8 @@
   "filter-date-range-to": "Gushika (harimwo uwo musi)",
   "filter-date-range-missing": "Shiramwo amakarata adafise iyi tariki",
   "filter-date-range-list-entry": "Igihe yinjiye mu rutonde rw'ubu",
-  "filter-date-range-invalid": "Hitamwo amatariki abereye; itariki ya nyuma itegerezwa kuba imwe n'iyo gutangura canke ikaza inyuma yayo."
+  "filter-date-range-invalid": "Hitamwo amatariki abereye; itariki ya nyuma itegerezwa kuba imwe n'iyo gutangura canke ikaza inyuma yayo.",
+  "last-modified": "Igihe Biheruka Guhindurwa",
+  "roles": "Inshingano",
+  "vcs-issues": "Ingorane"
 }

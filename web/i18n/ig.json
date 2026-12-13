@@ -2279,5 +2279,8 @@
   "filter-date-range-to": "Ruo (gụnyere ụbọchị a)",
   "filter-date-range-missing": "Gụnye kaadị ndị na-enweghị ụbọchị a",
   "filter-date-range-list-entry": "Batara na ndepụta dị ugbu a",
-  "filter-date-range-invalid": "Họrọ ụbọchị ziri ezi, ka njedebe dị nʼụbọchị mmalite ma ọ bụ mgbe ọ gachara."
+  "filter-date-range-invalid": "Họrọ ụbọchị ziri ezi, ka njedebe dị nʼụbọchị mmalite ma ọ bụ mgbe ọ gachara.",
+  "last-modified": "Emezigharịrị ikpeazụ",
+  "roles": "Ọrụ",
+  "vcs-issues": "Okwu"
 }

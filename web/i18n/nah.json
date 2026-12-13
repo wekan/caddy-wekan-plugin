@@ -2279,5 +2279,8 @@
   "filter-date-range-to": "Itlamiyan (noihqui inin tonalli)",
   "filter-date-range-missing": "Noihqui xiquintlalili amatlapaltin tlen amo quipiah inin tonalli",
   "filter-date-range-list-entry": "Ocalac ipan axcan tocatlahtolli",
-  "filter-date-range-invalid": "Xicpehpena melahuac tonaltin; tlamiliztonalli ma yeto san se ica pehualiztonalli o zatepan."
+  "filter-date-range-invalid": "Xicpehpena melahuac tonaltin; tlamiliztonalli ma yeto san se ica pehualiztonalli o zatepan.",
+  "last-modified": "Tlamian omopatlah",
+  "roles": "Tequiuhtin",
+  "vcs-issues": "Tlaohuiliztin"
 }

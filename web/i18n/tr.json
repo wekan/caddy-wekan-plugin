@@ -2279,5 +2279,8 @@
   "filter-date-range-to": "Bitiş (dahil)",
   "filter-date-range-missing": "Bu tarihi olmayan kartları dahil et",
   "filter-date-range-list-entry": "Geçerli listeye giriş",
-  "filter-date-range-invalid": "Bitişi başlangıcına eşit veya daha sonra olan geçerli tarihler seçin."
+  "filter-date-range-invalid": "Bitişi başlangıcına eşit veya daha sonra olan geçerli tarihler seçin.",
+  "last-modified": "Son Değiştirilme",
+  "roles": "Roller",
+  "vcs-issues": "Sorunlar"
 }

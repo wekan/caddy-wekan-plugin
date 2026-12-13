@@ -2279,5 +2279,8 @@
   "filter-date-range-to": "Sampoe (ngön uroe nyan cit)",
   "filter-date-range-missing": "Peutamong cit kad nyang hana tanggai nyoe",
   "filter-date-range-list-entry": "Tamong bak dapeuta jinoe",
-  "filter-date-range-invalid": "Piléh tanggai nyang beutôi; tanggai akhé harôh saban ngön tanggai phon atawa lheuehnyan."
+  "filter-date-range-invalid": "Piléh tanggai nyang beutôi; tanggai akhé harôh saban ngön tanggai phon atawa lheuehnyan.",
+  "last-modified": "Ubah Akhé",
+  "roles": "Peran",
+  "vcs-issues": "Isu"
 }

@@ -2279,5 +2279,8 @@
   "filter-date-range-to": "Fina a (con sto dì compreso)",
   "filter-date-range-missing": "Includi łe schede sensa sta data",
   "filter-date-range-list-entry": "Entrà inte ła lista corente",
-  "filter-date-range-invalid": "Sieli date valide, co ła fine el stesso dì de l’inisio o dopo."
+  "filter-date-range-invalid": "Sieli date valide, co ła fine el stesso dì de l’inisio o dopo.",
+  "last-modified": "Ultima modifica",
+  "roles": "Ruoli",
+  "vcs-issues": "Problemi"
 }

@@ -2279,5 +2279,8 @@
   "filter-date-range-to": "Fins a (inclús)",
   "filter-date-range-missing": "Inclure las cartas sens aquesta data",
   "filter-date-range-list-entry": "Entrada dins la lista actuala",
-  "filter-date-range-invalid": "Causissètz de datas validas, amb la fin egala o posteriora al començament."
+  "filter-date-range-invalid": "Causissètz de datas validas, amb la fin egala o posteriora al començament.",
+  "last-modified": "Darrièra modificacion",
+  "roles": "Ròtles",
+  "vcs-issues": "Tiquets"
 }

@@ -2279,5 +2279,8 @@
   "filter-date-range-to": "Seʻia oo i (e aofia ai lea aso)",
   "filter-date-range-missing": "Faaopoopo pepa e leai lenei aso",
   "filter-date-range-list-entry": "Taimi na ulufale ai i le lisi o loo iai nei",
-  "filter-date-range-invalid": "Filifili aso saʻo; e tatau ona tutusa le aso faaiʻu ma le aso amata pe mulimuli mai ai."
+  "filter-date-range-invalid": "Filifili aso saʻo; e tatau ona tutusa le aso faaiʻu ma le aso amata pe mulimuli mai ai.",
+  "last-modified": "Mulimuli na Suia",
+  "roles": "Matafaioi",
+  "vcs-issues": "Fa'afitauli"
 }

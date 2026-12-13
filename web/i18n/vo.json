@@ -2279,5 +2279,8 @@
   "filter-date-range-to": "Jü (del at ko)",
   "filter-date-range-missing": "Koletön kadis nen dät at",
   "filter-date-range-list-entry": "Enükömöl lü lised anuik",
-  "filter-date-range-invalid": "Välön dätis verätik; dät fina binon ot ka dät primäda u pos on."
+  "filter-date-range-invalid": "Välön dätis verätik; dät fina binon ot ka dät primäda u pos on.",
+  "last-modified": "Fal lätik",
+  "roles": "Rols",
+  "vcs-issues": "Säks"
 }

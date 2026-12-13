@@ -2279,5 +2279,8 @@
   "filter-date-range-to": "Do (włącznie)",
   "filter-date-range-missing": "Uwzględnij karty bez tej daty",
   "filter-date-range-list-entry": "Dodanie do bieżącej listy",
-  "filter-date-range-invalid": "Wybierz prawidłowe daty. Data końcowa nie może być wcześniejsza niż początkowa."
+  "filter-date-range-invalid": "Wybierz prawidłowe daty. Data końcowa nie może być wcześniejsza niż początkowa.",
+  "last-modified": "Ostatnia modyfikacja",
+  "roles": "Role",
+  "vcs-issues": "Zgłoszenia"
 }

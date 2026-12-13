@@ -2279,5 +2279,8 @@
   "filter-date-range-to": "Haa (ñaande ndee ina jeyaa)",
   "filter-date-range-missing": "Jey karte ɗe alaa ñalnde ndee",
   "filter-date-range-list-entry": "Naatno e doggol gonngol jooni",
-  "filter-date-range-invalid": "Suɓo ñalɗe moƴƴe: ñalnde joofirde foti wonde ñalnde fuɗɗoode walla caggal mum."
+  "filter-date-range-invalid": "Suɓo ñalɗe moƴƴe: ñalnde joofirde foti wonde ñalnde fuɗɗoode walla caggal mum.",
+  "last-modified": "Waylaa sakket",
+  "roles": "Darɗe",
+  "vcs-issues": "Caɗeele"
 }

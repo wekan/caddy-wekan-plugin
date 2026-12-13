@@ -2282,5 +2282,8 @@
   "filter-date-range-to": "rIn (jajvam je yIchel)",
   "filter-date-range-missing": "jajvam Hutlhbogh 'echletHommey je yIchel",
   "filter-date-range-list-entry": "DaH tetlh 'elpu'",
-  "filter-date-range-invalid": "jajmey lugh tIwIv. taghmeH jaj rap rInmeH jaj, pagh taghmeH jaj tlha' rInmeH jaj."
+  "filter-date-range-invalid": "jajmey lugh tIwIv. taghmeH jaj rap rInmeH jaj, pagh taghmeH jaj tlha' rInmeH jaj.",
+  "last-modified": "Qav choHmeH poH",
+  "roles": "patlhmey",
+  "vcs-issues": "Qaghmey"
 }

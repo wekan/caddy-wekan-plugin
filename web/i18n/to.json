@@ -2279,5 +2279,8 @@
   "filter-date-range-to": "ʻO aʻu ki (kau ai ʻa e ʻaho ko ia)",
   "filter-date-range-missing": "Fakakau ʻa e ngaahi kaati ʻoku ʻikai ha ʻaho ko ʻeni",
   "filter-date-range-list-entry": "Taimi naʻe hū ai ki he lisi lolotonga",
-  "filter-date-range-invalid": "Fili ha ngaahi ʻaho totonu; kuo pau ke tatau ʻa e ʻaho fakaʻosi mo e ʻaho kamata pe kimui ange ai."
+  "filter-date-range-invalid": "Fili ha ngaahi ʻaho totonu; kuo pau ke tatau ʻa e ʻaho fakaʻosi mo e ʻaho kamata pe kimui ange ai.",
+  "last-modified": "Liliu fakaʻosi",
+  "roles": "Ngaahi Fatongia",
+  "vcs-issues": "Ngaahi palopalema"
 }

@@ -2279,5 +2279,8 @@
   "filter-date-range-to": "ᎠᎵᏍᏆᏗ (ᎯᎠ ᎢᎦ ᎠᎴ)",
   "filter-date-range-missing": "ᎪᏪᎵ ᎢᎦ ᏂᎨᏒᎾ ᎠᎴ ᎯᏴᏍᏓ",
   "filter-date-range-list-entry": "ᎪᎯ ᎠᏎᏊᎢ ᎠᏴᏍᏓᏅ",
-  "filter-date-range-invalid": "ᏚᏳᎪᏛ ᎢᎦ ᎯᏑᏰᏍᏓ; ᎠᎵᏍᏆᏗ ᎢᎦ ᎾᏍᎩᏯ ᎠᎴᏅᏗ ᎢᎦ ᎨᏎᏍᏗ ᎠᎴ ᏱᎩ ᎣᏂ."
+  "filter-date-range-invalid": "ᏚᏳᎪᏛ ᎢᎦ ᎯᏑᏰᏍᏓ; ᎠᎵᏍᏆᏗ ᎢᎦ ᎾᏍᎩᏯ ᎠᎴᏅᏗ ᎢᎦ ᎨᏎᏍᏗ ᎠᎴ ᏱᎩ ᎣᏂ.",
+  "last-modified": "ᎤᎵᏍᏆᏗ ᎦᏁᏟᏴᏍᏔᏅ",
+  "roles": "ᎢᏯᏛᏁᏗ",
+  "vcs-issues": "ᏗᏛᏛᏅ"
 }

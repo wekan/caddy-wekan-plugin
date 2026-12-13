@@ -2280,5 +2280,8 @@
   "filter-date-range-to": "До (включно)",
   "filter-date-range-missing": "Включати картки без цієї дати",
   "filter-date-range-list-entry": "Додавання до поточного списку",
-  "filter-date-range-invalid": "Виберіть дійсні дати. Кінцева дата не може передувати початковій."
+  "filter-date-range-invalid": "Виберіть дійсні дати. Кінцева дата не може передувати початковій.",
+  "last-modified": "Востаннє змінено",
+  "roles": "Ролі",
+  "vcs-issues": "Задачі"
 }

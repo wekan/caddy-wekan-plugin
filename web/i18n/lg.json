@@ -2279,5 +2279,8 @@
   "filter-date-range-to": "Okutuuka (n’olunaku luno lulimu)",
   "filter-date-range-missing": "Yongerako kaadi ezitalina lunaku luno",
   "filter-date-range-list-entry": "Yayingira mu lukalala oluliko kati",
-  "filter-date-range-invalid": "Londa ennaku entuufu; olunaku lw’enkomerero lube lwe lumu n’olw’entandikwa oba lube luvannyuma lwalwo."
+  "filter-date-range-invalid": "Londa ennaku entuufu; olunaku lw’enkomerero lube lwe lumu n’olw’entandikwa oba lube luvannyuma lwalwo.",
+  "last-modified": "kyasemba okukyusibwa",
+  "roles": "Emirimu gy'abantu",
+  "vcs-issues": "Ensonga"
 }

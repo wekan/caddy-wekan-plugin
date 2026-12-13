@@ -2279,5 +2279,8 @@
   "filter-date-range-to": "Dica (incluyiu)",
   "filter-date-range-missing": "Incluir tarchetas sin ista data",
   "filter-date-range-list-entry": "Dentrada en a lista actual",
-  "filter-date-range-invalid": "Triga datas validas, con a fin igual u posterior a l'inicio."
+  "filter-date-range-invalid": "Triga datas validas, con a fin igual u posterior a l'inicio.",
+  "last-modified": "Última modificación",
+  "roles": "Funciones",
+  "vcs-issues": "Incidencias"
 }

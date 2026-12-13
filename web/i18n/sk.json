@@ -2279,5 +2279,8 @@
   "filter-date-range-to": "Do (vrátane)",
   "filter-date-range-missing": "Zahrnúť karty bez tohto dátumu",
   "filter-date-range-list-entry": "Zaradenie do aktuálneho zoznamu",
-  "filter-date-range-invalid": "Vyberte platné dátumy. Koncový dátum nesmie predchádzať počiatočnému."
+  "filter-date-range-invalid": "Vyberte platné dátumy. Koncový dátum nesmie predchádzať počiatočnému.",
+  "last-modified": "Naposledy upravené",
+  "roles": "Roly",
+  "vcs-issues": "Hlásenia"
 }

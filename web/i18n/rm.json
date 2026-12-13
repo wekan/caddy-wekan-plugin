@@ -2279,5 +2279,8 @@
   "filter-date-range-to": "Fin a (inclusiv)",
   "filter-date-range-missing": "Includer cartas senza questa data",
   "filter-date-range-list-entry": "Entrada en la glista actuala",
-  "filter-date-range-invalid": "Tscherner datas validas, cun la fin il medem di sco il cumenzament u suenter."
+  "filter-date-range-invalid": "Tscherner datas validas, cun la fin il medem di sco il cumenzament u suenter.",
+  "last-modified": "Ultima midada",
+  "roles": "Rollas",
+  "vcs-issues": "Problems"
 }

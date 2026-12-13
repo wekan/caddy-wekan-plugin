@@ -2279,5 +2279,8 @@
   "filter-date-range-to": "Loahppabeaivi (mielde)",
   "filter-date-range-missing": "Váldde mielde goarttaid main dát beaivemearri váilu",
   "filter-date-range-list-entry": "Lasihuvvon dálá listui",
-  "filter-date-range-invalid": "Vállje dohkálaš beaivemeriid; loahppabeaivi galgá leat seamma beaivi go álgubeaivi dahje dan maŋŋá."
+  "filter-date-range-invalid": "Vállje dohkálaš beaivemeriid; loahppabeaivi galgá leat seamma beaivi go álgubeaivi dahje dan maŋŋá.",
+  "last-modified": "Maŋimus rievdaduvvon",
+  "roles": "Rollat",
+  "vcs-issues": "Áššit"
 }

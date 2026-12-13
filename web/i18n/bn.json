@@ -2279,5 +2279,8 @@
   "filter-date-range-to": "পর্যন্ত (এই দিনসহ)",
   "filter-date-range-missing": "এই তারিখ ছাড়া কার্ডও অন্তর্ভুক্ত করুন",
   "filter-date-range-list-entry": "বর্তমান তালিকায় প্রবেশ",
-  "filter-date-range-invalid": "বৈধ তারিখ বাছুন; শেষের তারিখ শুরুর তারিখের সমান বা পরের হতে হবে।"
+  "filter-date-range-invalid": "বৈধ তারিখ বাছুন; শেষের তারিখ শুরুর তারিখের সমান বা পরের হতে হবে।",
+  "last-modified": "সর্বশেষ পরিবর্তন",
+  "roles": "ভূমিকা",
+  "vcs-issues": "ইস্যুসমূহ"
 }

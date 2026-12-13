@@ -2279,5 +2279,8 @@
   "filter-date-range-to": "Hingga (termasuk tarikh ini)",
   "filter-date-range-missing": "Sertakan kad tanpa tarikh ini",
   "filter-date-range-list-entry": "Memasuki senarai semasa",
-  "filter-date-range-invalid": "Pilih tarikh yang sah, dengan tarikh akhir pada atau selepas tarikh mula."
+  "filter-date-range-invalid": "Pilih tarikh yang sah, dengan tarikh akhir pada atau selepas tarikh mula.",
+  "last-modified": "Terakhir Diubah Suai",
+  "roles": "Peranan",
+  "vcs-issues": "Isu"
 }

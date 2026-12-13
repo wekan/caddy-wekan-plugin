@@ -2279,5 +2279,8 @@
   "filter-date-range-to": "Kutob (upod ini nga petsa)",
   "filter-date-range-missing": "Iupod an mga kard nga waray hini nga petsa",
   "filter-date-range-list-entry": "Nasulod ha yana nga lista",
-  "filter-date-range-invalid": "Pagpili hin husto nga mga petsa; an kataposan kinahanglan amo gihapon han tinikangan o mas urhi hini."
+  "filter-date-range-invalid": "Pagpili hin husto nga mga petsa; an kataposan kinahanglan amo gihapon han tinikangan o mas urhi hini.",
+  "last-modified": "Ultimo nga Ginbag-o",
+  "roles": "Mga Papel",
+  "vcs-issues": "Mga Isyu"
 }

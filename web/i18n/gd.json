@@ -2279,5 +2279,8 @@
   "filter-date-range-to": "Gu (an latha sin nam measg)",
   "filter-date-range-missing": "Gabh a-steach cairtean às aonais a' chinn-latha seo",
   "filter-date-range-list-entry": "Air a chur san liosta làithreach",
-  "filter-date-range-invalid": "Tagh cinn-latha dhligheach, leis a' cheann mu dheireadh air no às dèidh a' chiad latha."
+  "filter-date-range-invalid": "Tagh cinn-latha dhligheach, leis a' cheann mu dheireadh air no às dèidh a' chiad latha.",
+  "last-modified": "Air atharrachadh mu dheireadh",
+  "roles": "Dreuchdan",
+  "vcs-issues": "Cùisean"
 }

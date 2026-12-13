@@ -2279,5 +2279,8 @@
   "filter-date-range-to": "Heta (ev roj jî tê de ye)",
   "filter-date-range-missing": "Kartên bê vê dîrokê jî têxe nav",
   "filter-date-range-list-entry": "Dema ketina lîsteya niha",
-  "filter-date-range-invalid": "Dîrokên derbasdar hilbijêre; dîroka dawiyê divê heman roja destpêkê an piştî wê be."
+  "filter-date-range-invalid": "Dîrokên derbasdar hilbijêre; dîroka dawiyê divê heman roja destpêkê an piştî wê be.",
+  "last-modified": "Guhertina dawî",
+  "roles": "Rol",
+  "vcs-issues": "Pirsgirêk"
 }

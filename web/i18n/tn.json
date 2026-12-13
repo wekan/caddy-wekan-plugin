@@ -2279,5 +2279,8 @@
   "filter-date-range-to": "Go fitlha ka (go akaretsa letsatsi leo)",
   "filter-date-range-missing": "Akaretsa dikarata tse di se nang letlha leno",
   "filter-date-range-list-entry": "Nako ya go tsena mo lenaaneng la jaanong",
-  "filter-date-range-invalid": "Tlhopha matlha a a siameng; letlha la bofelo le tshwanetse go tshwana le la tshimologo kgotsa le tle morago ga lone."
+  "filter-date-range-invalid": "Tlhopha matlha a a siameng; letlha la bofelo le tshwanetse go tshwana le la tshimologo kgotsa le tle morago ga lone.",
+  "last-modified": "Bofelo E fetotswe",
+  "roles": "Maikarabelo",
+  "vcs-issues": "Mathata"
 }

@@ -2279,5 +2279,8 @@
   "filter-date-range-to": "Đến ngày (bao gồm ngày này)",
   "filter-date-range-missing": "Bao gồm thẻ chưa có ngày này",
   "filter-date-range-list-entry": "Đã vào danh sách hiện tại",
-  "filter-date-range-invalid": "Chọn ngày hợp lệ, với ngày kết thúc bằng hoặc sau ngày bắt đầu."
+  "filter-date-range-invalid": "Chọn ngày hợp lệ, với ngày kết thúc bằng hoặc sau ngày bắt đầu.",
+  "last-modified": "Sửa đổi lần cuối",
+  "roles": "Vai trò",
+  "vcs-issues": "Vấn đề"
 }

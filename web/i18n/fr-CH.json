@@ -2280,5 +2280,8 @@
   "filter-date-range-to": "Au (inclus)",
   "filter-date-range-missing": "Inclure les cartes sans cette date",
   "filter-date-range-list-entry": "Entrée dans la liste actuelle",
-  "filter-date-range-invalid": "Choisissez des dates valides, avec une fin égale ou postérieure au début."
+  "filter-date-range-invalid": "Choisissez des dates valides, avec une fin égale ou postérieure au début.",
+  "last-modified": "Dernière modification",
+  "roles": "Rôles",
+  "vcs-issues": "Tickets"
 }

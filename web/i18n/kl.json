@@ -2279,5 +2279,8 @@
   "filter-date-range-to": "Tikillugu (ulloq ilanngullugu)",
   "filter-date-range-missing": "Kortit ullormik matuminnga peqanngitsut ilanngukkit",
   "filter-date-range-list-entry": "Maannakkut allattorsimaffimmut ilanngunneqartoq",
-  "filter-date-range-invalid": "Ullut atuuttut toqqakkit; ulloq naggataarutaasoq aallartiffiup ulluanit siusinnerusinnaanngilaq."
+  "filter-date-range-invalid": "Ullut atuuttut toqqakkit; ulloq naggataarutaasoq aallartiffiup ulluanit siusinnerusinnaanngilaq.",
+  "last-modified": "Kingullermik allanngortitaq",
+  "roles": "Inissisimaffiit",
+  "vcs-issues": "Ajornartorsiutit"
 }

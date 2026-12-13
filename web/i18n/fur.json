@@ -2279,5 +2279,8 @@
   "filter-date-range-to": "Fin a (includût)",
   "filter-date-range-missing": "Inclût lis cjartis cence cheste date",
   "filter-date-range-list-entry": "Jentrade te liste atuâl",
-  "filter-date-range-invalid": "Sielç datis validis, cu la fin te stesse date dal inizi o dopo."
+  "filter-date-range-invalid": "Sielç datis validis, cu la fin te stesse date dal inizi o dopo.",
+  "last-modified": "Ultima modifiche",
+  "roles": "Rûi",
+  "vcs-issues": "Problemis"
 }

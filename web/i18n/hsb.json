@@ -2279,5 +2279,8 @@
   "filter-date-range-to": "Hač do (inkluziwnje)",
   "filter-date-range-missing": "Tež karty bjez tutoho datuma zapřijeć",
   "filter-date-range-list-entry": "Do aktualneje lisćiny přidate",
-  "filter-date-range-invalid": "Wubjerće płaćiwe datumy; kónčny datum dyrbi na spočatnym datumje abo po nim być."
+  "filter-date-range-invalid": "Wubjerće płaćiwe datumy; kónčny datum dyrbi na spočatnym datumje abo po nim być.",
+  "last-modified": "Posledni raz změnjene",
+  "roles": "Róle",
+  "vcs-issues": "Problemy"
 }

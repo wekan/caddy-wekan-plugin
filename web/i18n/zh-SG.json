@@ -2259,5 +2259,8 @@
   "filter-date-range-to": "结束日期（含）",
   "filter-date-range-missing": "包含没有此日期的卡片",
   "filter-date-range-list-entry": "进入当前列表的日期",
-  "filter-date-range-invalid": "请选择有效日期，结束日期须等于或晚于开始日期。"
+  "filter-date-range-invalid": "请选择有效日期，结束日期须等于或晚于开始日期。",
+  "last-modified": "Last Modified",
+  "roles": "Roles",
+  "vcs-issues": "Issues"
 }

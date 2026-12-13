@@ -2279,5 +2279,8 @@
   "filter-date-range-to": "Kosi (da no nso ka ho)",
   "filter-date-range-missing": "Fa kaad a enni saa da yi nso ka ho",
   "filter-date-range-list-entry": "Ɛbaa mprempren din a wɔahyehyɛ no mu",
-  "filter-date-range-invalid": "Paw nna a ɛfata; awiei da no nyɛ mfiase da no ara anaa da a ɛwɔ ɛno akyi."
+  "filter-date-range-invalid": "Paw nna a ɛfata; awiei da no nyɛ mfiase da no ara anaa da a ɛwɔ ɛno akyi.",
+  "last-modified": "Nsakrae a etwa to",
+  "roles": "Dwumadi ahorow",
+  "vcs-issues": "Nsɛm"
 }

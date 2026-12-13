@@ -2279,5 +2279,8 @@
   "filter-date-range-to": "Hyd at (yn gynwysedig)",
   "filter-date-range-missing": "Cynnwys cardiau heb y dyddiad hwn",
   "filter-date-range-list-entry": "Ymunodd â'r rhestr gyfredol",
-  "filter-date-range-invalid": "Dewiswch ddyddiadau dilys, gyda'r diwedd ar y dechrau neu ar ei ôl."
+  "filter-date-range-invalid": "Dewiswch ddyddiadau dilys, gyda'r diwedd ar y dechrau neu ar ei ôl.",
+  "last-modified": "Wedi'i Addasu Diwethaf",
+  "roles": "Rolau",
+  "vcs-issues": "Materion"
 }

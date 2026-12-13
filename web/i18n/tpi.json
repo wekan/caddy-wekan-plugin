@@ -2279,5 +2279,8 @@
   "filter-date-range-to": "I go inap long (dispela de tu)",
   "filter-date-range-missing": "Soim tu ol kat i no gat dispela de",
   "filter-date-range-list-entry": "Taim kat i kam insait long dispela lis",
-  "filter-date-range-invalid": "Makim ol de i stret; de bilong pinis i mas wankain olsem de bilong stat o bihain long en."
+  "filter-date-range-invalid": "Makim ol de i stret; de bilong pinis i mas wankain olsem de bilong stat o bihain long en.",
+  "last-modified": "Las taim i senis",
+  "roles": "Ol wok na rait",
+  "vcs-issues": "Ol hevi"
 }

@@ -2259,5 +2259,8 @@
   "filter-date-range-to": "ଏହି ତାରିଖ ପର୍ଯ୍ୟନ୍ତ (ଏହି ଦିନ ସମେତ)",
   "filter-date-range-missing": "ଏହି ତାରିଖ ନ ଥିବା କାର୍ଡଗୁଡ଼ିକୁ ମଧ୍ୟ ସାମିଲ କରନ୍ତୁ",
   "filter-date-range-list-entry": "ବର୍ତ୍ତମାନର ତାଲିକାରେ ପ୍ରବେଶ କରିଥିବା ସମୟ",
-  "filter-date-range-invalid": "ବୈଧ ତାରିଖ ବାଛନ୍ତୁ; ଶେଷ ତାରିଖ ଆରମ୍ଭ ତାରିଖ ସହ ସମାନ କିମ୍ବା ତାହା ପରେ ହେବା ଆବଶ୍ୟକ।"
+  "filter-date-range-invalid": "ବୈଧ ତାରିଖ ବାଛନ୍ତୁ; ଶେଷ ତାରିଖ ଆରମ୍ଭ ତାରିଖ ସହ ସମାନ କିମ୍ବା ତାହା ପରେ ହେବା ଆବଶ୍ୟକ।",
+  "last-modified": "Last Modified",
+  "roles": "Roles",
+  "vcs-issues": "Issues"
 }

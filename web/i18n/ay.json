@@ -2279,5 +2279,8 @@
   "filter-date-range-to": "Akkama (aka urumpi)",
   "filter-date-range-missing": "Jan aka uruni kartanakampi",
   "filter-date-range-list-entry": "Jichha sutinakaru mantata",
-  "filter-date-range-invalid": "Wakiskiri urunaka ajllima; tukuyañ uruxa qalltañ urumpi chikaki jan ukaxa qhipapankañapawa."
+  "filter-date-range-invalid": "Wakiskiri urunaka ajllima; tukuyañ uruxa qalltañ urumpi chikaki jan ukaxa qhipapankañapawa.",
+  "last-modified": "Qhipa mayjt'ayata",
+  "roles": "Lurawinaka",
+  "vcs-issues": "Jan walt'äwinaka"
 }

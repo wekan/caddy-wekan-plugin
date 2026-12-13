@@ -2264,5 +2264,8 @@
   "filter-date-range-to": "Bis (einschließlich)",
   "filter-date-range-missing": "Karten ohne dieses Datum einschließen",
   "filter-date-range-list-entry": "Eintritt in die aktuelle Liste",
-  "filter-date-range-invalid": "Gültige Daten wählen. Das Enddatum darf nicht vor dem Anfangsdatum liegen."
+  "filter-date-range-invalid": "Gültige Daten wählen. Das Enddatum darf nicht vor dem Anfangsdatum liegen.",
+  "last-modified": "Last Modified",
+  "roles": "Roles",
+  "vcs-issues": "Issues"
 }

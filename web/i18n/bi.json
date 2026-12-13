@@ -2279,5 +2279,8 @@
   "filter-date-range-to": "Kasem (wetem dei ia tu)",
   "filter-date-range-missing": "Soemaot ol kad we oli no gat deit ia tu",
   "filter-date-range-list-entry": "Taem we kad i kam insaed long lis blong naoia",
-  "filter-date-range-invalid": "Jusum ol deit we oli stret; deit blong finis i mas sem dei olsem deit blong stat o afta long hem."
+  "filter-date-range-invalid": "Jusum ol deit we oli stret; deit blong finis i mas sem dei olsem deit blong stat o afta long hem.",
+  "last-modified": "Las taem we oli jenisim",
+  "roles": "Ol rol",
+  "vcs-issues": "Ol problem"
 }

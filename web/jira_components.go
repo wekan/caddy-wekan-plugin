@@ -1,6 +1,8 @@
 package web
 
 import (
+	"math"
+	"net/url"
 	"regexp"
 	"strings"
 )
@@ -140,7 +142,98 @@ func jiraProjectIdentity(record any) jsObject {
 		}
 		identity.set("previousKeys", previous)
 	}
+	homepage := strOf(jiraComponentValue(record, "url"))
+	if parsed, err := url.Parse(homepage); err == nil && len(homepage) <= 2048 && parsed.Hostname() != "" &&
+		(parsed.Scheme == "http" || parsed.Scheme == "https") && parsed.User == nil &&
+		!strings.ContainsAny(homepage, " \t\r\n\\") {
+		identity.set("url", homepage)
+	}
+	source := jiraComponentValue(record, "insight")
+	insight := map[string]any{}
+	if count, ok := toFloat(jiraComponentValue(source, "totalIssueCount")); ok && count >= 0 && count <= 9007199254740991 && math.Trunc(count) == count {
+		insight["totalIssueCount"] = count
+	}
+	if stamp := strOf(jiraComponentValue(source, "lastIssueUpdateTime")); jiraProjectTimestamp.MatchString(stamp) {
+		if _, ok := importedDate(jiraImportDate(stamp)); ok {
+			insight["lastIssueUpdateTime"] = stamp
+		}
+	}
+	if len(insight) > 0 {
+		identity.set("insight", insight)
+	}
+	if id := strOf(jiraComponentValue(record, "prioritySchemeId")); jiraComponentID.MatchString(id) {
+		identity.set("prioritySchemeId", id)
+	}
+	if name := jiraProjectDisplayText(record, "priorityCatalogName", 256); name != "" {
+		identity.set("priorityCatalogName", name)
+	}
+	for _, key := range []string{"priorities", "roles"} {
+		if catalog := jiraProjectCatalog(jiraComponentValue(record, key), key); catalog != nil {
+			identity.set(key, catalog)
+		}
+	}
 	return identity
+}
+
+var jiraProjectTimestamp = regexp.MustCompile(`^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\.[0-9]{1,9})?(Z|[+-][0-9]{2}:?[0-9]{2})$`)
+var jiraProjectColor = regexp.MustCompile(`^#[0-9a-fA-F]{6}$`)
+var jiraProjectRoleType = regexp.MustCompile(`^[A-Z][A-Z0-9_]{0,31}$`)
+
+func jiraProjectDisplayText(row any, field string, limit int) string {
+	value := strings.TrimSpace(strOf(jiraComponentValue(row, field)))
+	if utf16Len(value) > limit || strings.ContainsAny(value, "\x00\r\n") {
+		return ""
+	}
+	return value
+}
+
+func jiraProjectCatalog(source any, key string) []any {
+	rows, ok := source.([]any)
+	if !ok || len(rows) > 1000 {
+		return nil
+	}
+	catalog := make([]any, 0, len(rows))
+	seen := map[string]bool{}
+	for _, row := range rows {
+		id := jiraIssueID(jiraComponentValue(row, "id"))
+		name := jiraProjectDisplayText(row, "name", 256)
+		if !jiraComponentID.MatchString(id) || seen[id] || (key == "roles" && name == "") {
+			if key == "priorities" {
+				return nil
+			}
+			continue
+		}
+		seen[id] = true
+		entry := map[string]any{"id": id}
+		if name != "" {
+			entry["name"] = name
+		}
+		if description := strOf(jiraComponentValue(row, "description")); description != "" && utf16Len(description) <= 4000 && !strings.ContainsRune(description, 0) {
+			entry["description"] = description
+		}
+		if key == "priorities" {
+			if color := strOf(jiraComponentValue(row, "statusColor")); jiraProjectColor.MatchString(color) {
+				entry["statusColor"] = color
+			}
+			if value, ok := jiraComponentValue(row, "isDefault").(bool); ok {
+				entry["isDefault"] = value
+			}
+		} else {
+			if name := jiraProjectDisplayText(row, "translatedName", 256); name != "" {
+				entry["translatedName"] = name
+			}
+			if kind := strOf(jiraComponentValue(row, "type")); jiraProjectRoleType.MatchString(kind) {
+				entry["type"] = kind
+			}
+			for _, flag := range []string{"admin", "default", "roleConfigurable"} {
+				if value, ok := jiraComponentValue(row, flag).(bool); ok {
+					entry[flag] = value
+				}
+			}
+		}
+		catalog = append(catalog, entry)
+	}
+	return catalog
 }
 
 func (label Label) Tooltip() string {
@@ -181,4 +274,9 @@ func (b *Board) JiraProjectTitle() string {
 		key += " (" + strings.Join(previous, ", ") + ")"
 	}
 	return key
+}
+
+func (b *Board) JiraProjectDisplay() map[string]any {
+	value, _ := plain(b.JiraProjectIdentity).(map[string]any)
+	return value
 }

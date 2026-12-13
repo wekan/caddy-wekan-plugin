@@ -2279,5 +2279,8 @@
   "filter-date-range-to": "Kugeza (uwo munsi urimo)",
   "filter-date-range-missing": "Shyiramo amakarita adafite iyi tariki",
   "filter-date-range-list-entry": "Igihe yinjiye mu rutonde rw'ubu",
-  "filter-date-range-invalid": "Hitamo amatariki nyayo; itariki ya nyuma igomba kuba imwe n'iyo gutangira cyangwa ikaza nyuma yayo."
+  "filter-date-range-invalid": "Hitamo amatariki nyayo; itariki ya nyuma igomba kuba imwe n'iyo gutangira cyangwa ikaza nyuma yayo.",
+  "last-modified": "Byaherukaga guhindurwa",
+  "roles": "Inshingano",
+  "vcs-issues": "Ibibazo"
 }

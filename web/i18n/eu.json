@@ -2279,5 +2279,8 @@
   "filter-date-range-to": "Noiz arte (barne)",
   "filter-date-range-missing": "Sartu data hori ez duten txartelak",
   "filter-date-range-list-entry": "Uneko zerrendan sartu zen",
-  "filter-date-range-invalid": "Aukeratu baliozko datak; amaierak hasieraren egun berean edo geroago izan behar du."
+  "filter-date-range-invalid": "Aukeratu baliozko datak; amaierak hasieraren egun berean edo geroago izan behar du.",
+  "last-modified": "Azken aldaketa",
+  "roles": "Rolak",
+  "vcs-issues": "Arazoak"
 }

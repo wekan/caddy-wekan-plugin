@@ -2279,5 +2279,8 @@
   "filter-date-range-to": "Até (inclusive)",
   "filter-date-range-missing": "Incluir cartões sem esta data",
   "filter-date-range-list-entry": "Entrada na lista atual",
-  "filter-date-range-invalid": "Escolha datas válidas, com a data final igual ou posterior à inicial."
+  "filter-date-range-invalid": "Escolha datas válidas, com a data final igual ou posterior à inicial.",
+  "last-modified": "Última modificação",
+  "roles": "Papéis",
+  "vcs-issues": "Problemas"
 }

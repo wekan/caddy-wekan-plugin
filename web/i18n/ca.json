@@ -2279,5 +2279,8 @@
   "filter-date-range-to": "Fins a (inclòs)",
   "filter-date-range-missing": "Inclou les fitxes sense aquesta data",
   "filter-date-range-list-entry": "Entrada a la llista actual",
-  "filter-date-range-invalid": "Trieu dates vàlides, amb la final igual o posterior a la inicial."
+  "filter-date-range-invalid": "Trieu dates vàlides, amb la final igual o posterior a la inicial.",
+  "last-modified": "Última modificació",
+  "roles": "Rols",
+  "vcs-issues": "Incidències"
 }

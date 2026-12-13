@@ -2279,5 +2279,8 @@
   "filter-date-range-to": "終了日（含む）",
   "filter-date-range-missing": "この日付がないカードを含める",
   "filter-date-range-list-entry": "現在のリストに入った日",
-  "filter-date-range-invalid": "終了日が開始日以降になる有効な日付を選択してください。"
+  "filter-date-range-invalid": "終了日が開始日以降になる有効な日付を選択してください。",
+  "last-modified": "最終更新",
+  "roles": "権限",
+  "vcs-issues": "イシュー"
 }

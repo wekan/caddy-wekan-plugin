@@ -2279,5 +2279,8 @@
   "filter-date-range-to": "শেষলৈ (অন্তৰ্ভুক্ত)",
   "filter-date-range-missing": "এই তাৰিখ নথকা কাৰ্ড অন্তৰ্ভুক্ত কৰক",
   "filter-date-range-list-entry": "বৰ্তমানৰ তালিকাত প্ৰৱেশ",
-  "filter-date-range-invalid": "বৈধ তাৰিখ বাছক; শেষৰ তাৰিখ আৰম্ভণিৰ তাৰিখৰ সমান বা পিছৰ হ’ব লাগিব।"
+  "filter-date-range-invalid": "বৈধ তাৰিখ বাছক; শেষৰ তাৰিখ আৰম্ভণিৰ তাৰিখৰ সমান বা পিছৰ হ’ব লাগিব।",
+  "last-modified": "সৰ্বশেষ সলনি",
+  "roles": "ভূমিকাসমূহ",
+  "vcs-issues": "সমস্যাসমূহ"
 }

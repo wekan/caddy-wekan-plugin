@@ -2279,5 +2279,8 @@
   "filter-date-range-to": "Ho fihlela (ho kenyeletswa letsatsi leo)",
   "filter-date-range-missing": "Kenyeletsa dikarete tse se nang letsatsi lena",
   "filter-date-range-list-entry": "Nako ya ho kena lenaneng la jwale",
-  "filter-date-range-invalid": "Kgetha matsatsi a nepahetseng; letsatsi la ho qetela le lokela ho tshwana le la ho qala kapa le tle ka mora lona."
+  "filter-date-range-invalid": "Kgetha matsatsi a nepahetseng; letsatsi la ho qetela le lokela ho tshwana le la ho qala kapa le tle ka mora lona.",
+  "last-modified": "E fetotswe la ho qetela",
+  "roles": "Dikarolo",
+  "vcs-issues": "Mathata"
 }

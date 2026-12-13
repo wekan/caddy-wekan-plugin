@@ -2279,5 +2279,8 @@
   "filter-date-range-to": "Zuwa (har da wannan ranar)",
   "filter-date-range-missing": "Haɗa katunan da ba su da wannan kwanan wata",
   "filter-date-range-list-entry": "Ya shiga jerin na yanzu",
-  "filter-date-range-invalid": "Zaɓi kwanakin da suka dace, tare da ƙarshen a ranar farawa ko bayanta."
+  "filter-date-range-invalid": "Zaɓi kwanakin da suka dace, tare da ƙarshen a ranar farawa ko bayanta.",
+  "last-modified": "Gyara na ƙarshe",
+  "roles": "Matsayi",
+  "vcs-issues": "Batutuwa"
 }

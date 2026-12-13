@@ -2279,5 +2279,8 @@
   "filter-date-range-to": "Te ku (inkluyendo e dia ei)",
   "filter-date-range-missing": "Inkluí karchinan sin e fecha aki",
   "filter-date-range-list-entry": "Momento di entrada den e lista aktual",
-  "filter-date-range-invalid": "Skohe fechanan válido; e fecha final mester ta riba e mesun dia ku e fecha di kuminsamentu òf despues di dje."
+  "filter-date-range-invalid": "Skohe fechanan válido; e fecha final mester ta riba e mesun dia ku e fecha di kuminsamentu òf despues di dje.",
+  "last-modified": "Última modificashon",
+  "roles": "Funshonnan",
+  "vcs-issues": "Problemanan"
 }

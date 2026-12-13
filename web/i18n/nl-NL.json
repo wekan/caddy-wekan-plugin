@@ -2279,5 +2279,8 @@
   "filter-date-range-to": "Tot en met",
   "filter-date-range-missing": "Kaarten zonder deze datum opnemen",
   "filter-date-range-list-entry": "Toegevoegd aan huidige lijst",
-  "filter-date-range-invalid": "Kies geldige datums, met de einddatum op of na de begindatum."
+  "filter-date-range-invalid": "Kies geldige datums, met de einddatum op of na de begindatum.",
+  "last-modified": "Laatst Gewijzigd",
+  "roles": "Rollen",
+  "vcs-issues": "Issues"
 }

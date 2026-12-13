@@ -2279,5 +2279,8 @@
   "filter-date-range-to": "تا تاریخ (شامل خود آن روز)",
   "filter-date-range-missing": "شامل کارت‌های بدون این تاریخ",
   "filter-date-range-list-entry": "ورود به فهرست فعلی",
-  "filter-date-range-invalid": "تاریخ‌های معتبر انتخاب کنید؛ پایان باید هم‌زمان با شروع یا پس از آن باشد."
+  "filter-date-range-invalid": "تاریخ‌های معتبر انتخاب کنید؛ پایان باید هم‌زمان با شروع یا پس از آن باشد.",
+  "last-modified": "آخرین تغییر",
+  "roles": "نقش‌ها",
+  "vcs-issues": "مسائل"
 }

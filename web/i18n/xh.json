@@ -2279,5 +2279,8 @@
   "filter-date-range-to": "Ukuya kutsho (kuquka olo suku)",
   "filter-date-range-missing": "Bandakanya amakhadi angenalo olu suku",
   "filter-date-range-list-entry": "Ixesha lokungena kuluhlu lwangoku",
-  "filter-date-range-invalid": "Khetha imihla efanelekileyo; umhla wokuphela kufuneka ube lusuku olunye nomhla wokuqala okanye ube semva kwawo."
+  "filter-date-range-invalid": "Khetha imihla efanelekileyo; umhla wokuphela kufuneka ube lusuku olunye nomhla wokuqala okanye ube semva kwawo.",
+  "last-modified": "Igqityelwe ukulungiswa",
+  "roles": "Iindima",
+  "vcs-issues": "Iingxaki"
 }

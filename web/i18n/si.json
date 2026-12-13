@@ -2279,5 +2279,8 @@
   "filter-date-range-to": "දක්වා (එම දිනය ඇතුළුව)",
   "filter-date-range-missing": "මෙම දිනය නොමැති කාඩ්පත් ඇතුළත් කරන්න",
   "filter-date-range-list-entry": "වත්මන් ලැයිස්තුවට ඇතුළු වූ දිනය",
-  "filter-date-range-invalid": "වලංගු දින තෝරන්න. අවසන් දිනය ආරම්භක දිනය හෝ ඊට පසු දිනයක් විය යුතුය."
+  "filter-date-range-invalid": "වලංගු දින තෝරන්න. අවසන් දිනය ආරම්භක දිනය හෝ ඊට පසු දිනයක් විය යුතුය.",
+  "last-modified": "අවසන් වරට වෙනස් කළේ",
+  "roles": "භූමිකා",
+  "vcs-issues": "ගැටලු"
 }

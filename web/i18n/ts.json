@@ -2279,5 +2279,8 @@
   "filter-date-range-to": "Ku fika (ku katsa siku rero)",
   "filter-date-range-missing": "Katsa makhadi lama nga riki na siku leri",
   "filter-date-range-list-entry": "Nkarhi wo nghena eka nxaxamelo wa sweswi",
-  "filter-date-range-invalid": "Hlawula masiku lama faneleke; siku ro hetelela ri fanele ku fana ni ro sungula kumbe ri va endzhaku ka rona."
+  "filter-date-range-invalid": "Hlawula masiku lama faneleke; siku ro hetelela ri fanele ku fana ni ro sungula kumbe ri va endzhaku ka rona.",
+  "last-modified": "wo hetelela mhaka",
+  "roles": "Mintirho ya xiyimo",
+  "vcs-issues": "Mintlhontlho"
 }

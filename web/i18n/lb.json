@@ -2279,5 +2279,8 @@
   "filter-date-range-to": "Bis (abegraff)",
   "filter-date-range-missing": "Kaarten ouni dësen Datum abannen",
   "filter-date-range-list-entry": "An déi aktuell Lëscht komm",
-  "filter-date-range-invalid": "Wielt gülteg Datumer, mam Enn um oder nom Ufank."
+  "filter-date-range-invalid": "Wielt gülteg Datumer, mam Enn um oder nom Ufank.",
+  "last-modified": "Zuletzt geännert",
+  "roles": "Rollen",
+  "vcs-issues": "Problemer"
 }

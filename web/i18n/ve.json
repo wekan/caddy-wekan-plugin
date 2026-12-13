@@ -2279,5 +2279,8 @@
   "filter-date-range-to": "U swika (na ḓuvha iḽi)",
   "filter-date-range-missing": "Katela garaṱa dzi si na datumu iyi",
   "filter-date-range-list-entry": "Yo dzheniswa kha mutevhe wa zwino",
-  "filter-date-range-invalid": "Nangani datumu dzo teaho, magumo a vhe nga ḓuvha ḽa mathomo kana nga murahu haḽo."
+  "filter-date-range-invalid": "Nangani datumu dzo teaho, magumo a vhe nga ḓuvha ḽa mathomo kana nga murahu haḽo.",
+  "last-modified": "Yo shandulwa nga u fhedza",
+  "roles": "Mishumo",
+  "vcs-issues": "Thaidzo"
 }

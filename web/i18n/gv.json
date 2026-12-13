@@ -2279,5 +2279,8 @@
   "filter-date-range-to": "Gys (goaill stiagh yn laa shen)",
   "filter-date-range-missing": "Gow stiagh kaartyn gyn yn dait shoh",
   "filter-date-range-list-entry": "Haink stiagh 'sy rolley t'ayn nish",
-  "filter-date-range-invalid": "Reih daityn kiart: shegin da'n dait jerrinagh ve er yn dait toshee ny ny s'anmey."
+  "filter-date-range-invalid": "Reih daityn kiart: shegin da'n dait jerrinagh ve er yn dait toshee ny ny s'anmey.",
+  "last-modified": "Caghlaa s'jerree",
+  "roles": "Ayrnyn",
+  "vcs-issues": "Doilleeidyn"
 }

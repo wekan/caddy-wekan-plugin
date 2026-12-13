@@ -2279,5 +2279,8 @@
   "filter-date-range-to": "Usque ad (incluso)",
   "filter-date-range-missing": "Chartas sine hoc die include",
   "filter-date-range-list-entry": "Ingressus in indicem praesentem",
-  "filter-date-range-invalid": "Dies validos elige; finis initio aequalis aut posterior sit."
+  "filter-date-range-invalid": "Dies validos elige; finis initio aequalis aut posterior sit.",
+  "last-modified": "Ultima mutatio",
+  "roles": "Partes",
+  "vcs-issues": "Quaestiones"
 }

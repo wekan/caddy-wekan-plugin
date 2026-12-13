@@ -2279,5 +2279,8 @@
   "filter-date-range-to": "ክሳዕ (ነዚ ዕለት ሓዊሱ)",
   "filter-date-range-missing": "እዚ ዕለት ዘይብሎም ካርዳት ሓውስ",
   "filter-date-range-list-entry": "ናብ ህሉው ዝርዝር ዝኣተዉ",
-  "filter-date-range-invalid": "ቅኑዕ ዕለታት ምረጽ፤ መወዳእታ ምስ መጀመርታ ማዕረ ወይ ድሕሪኡ ክኸውን ኣለዎ።"
+  "filter-date-range-invalid": "ቅኑዕ ዕለታት ምረጽ፤ መወዳእታ ምስ መጀመርታ ማዕረ ወይ ድሕሪኡ ክኸውን ኣለዎ።",
+  "last-modified": "መወዳእታ ዝተቐየረ",
+  "roles": "ተራታት",
+  "vcs-issues": "ጉዳያት"
 }

@@ -2279,5 +2279,8 @@
   "filter-date-range-to": "Betek (enlakaet)",
   "filter-date-range-missing": "Enlakaat ar c'hartennoù hep an deiziad-mañ",
   "filter-date-range-list-entry": "Enanket er roll bremañ",
-  "filter-date-range-invalid": "Dibabit deiziadoù reizh, gant an dibenn d'an deroù pe war e lerc'h."
+  "filter-date-range-invalid": "Dibabit deiziadoù reizh, gant an dibenn d'an deroù pe war e lerc'h.",
+  "last-modified": "Kemm diwezhañ",
+  "roles": "Rolloù",
+  "vcs-issues": "Kudennoù"
 }

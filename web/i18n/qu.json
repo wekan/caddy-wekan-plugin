@@ -2279,5 +2279,8 @@
   "filter-date-range-to": "Kaykama (kay p'unchawtapas churaspa)",
   "filter-date-range-missing": "Kay p'unchaw mana kaq kartakunatapas churay",
   "filter-date-range-list-entry": "Kunan sutisuyuman yaykusqa",
-  "filter-date-range-invalid": "Allin p'unchawkunata akllay; tukukuynin qallariyninwan kuska utaq qhipanpi kanan."
+  "filter-date-range-invalid": "Allin p'unchawkunata akllay; tukukuynin qallariyninwan kuska utaq qhipanpi kanan.",
+  "last-modified": "Qhipa kutita tikrasqa",
+  "roles": "Ruraykuna (rolkuna)",
+  "vcs-issues": "Sasachakuykuna"
 }

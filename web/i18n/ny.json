@@ -2279,5 +2279,8 @@
   "filter-date-range-to": "Kufikira (kuphatikiza tsikulo)",
   "filter-date-range-missing": "Phatikizani makhadi opanda detili",
   "filter-date-range-list-entry": "Nthawi yolowa m'ndandanda wapano",
-  "filter-date-range-invalid": "Sankhani madeti oyenera; deti lomaliza liyenera kukhala lofanana ndi loyambira kapena likhale pambuyo pake."
+  "filter-date-range-invalid": "Sankhani madeti oyenera; deti lomaliza liyenera kukhala lofanana ndi loyambira kapena likhale pambuyo pake.",
+  "last-modified": "Kusinthidwa komaliza",
+  "roles": "Maudindo",
+  "vcs-issues": "Mavuto"
 }

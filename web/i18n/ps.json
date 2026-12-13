@@ -2279,5 +2279,8 @@
   "filter-date-range-to": "تر (د دې نېټې په ګډون)",
   "filter-date-range-missing": "هغه کارتونه هم شامل کړئ چې دا نېټه نه لري",
   "filter-date-range-list-entry": "اوسني لړليک ته ننوتل",
-  "filter-date-range-invalid": "سمې نېټې وټاکئ، چې د پای نېټه د پيل له نېټې سره برابره يا تر هغې وروسته وي."
+  "filter-date-range-invalid": "سمې نېټې وټاکئ، چې د پای نېټه د پيل له نېټې سره برابره يا تر هغې وروسته وي.",
+  "last-modified": "وروستی بدلون",
+  "roles": "دندې",
+  "vcs-issues": "ستونزې"
 }

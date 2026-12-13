@@ -2279,5 +2279,8 @@
   "filter-date-range-to": "Lopuni (nece päiv ühtes)",
   "filter-date-range-missing": "Otta ühtes kartad necida päivmärata",
   "filter-date-range-list-entry": "Tuli nügüd'žehe lugetižehe",
-  "filter-date-range-invalid": "Valiče oiktad päivmärad: lopun päiv olgu algusen päiväl vai jäl'ges sidä."
+  "filter-date-range-invalid": "Valiče oiktad päivmärad: lopun päiv olgu algusen päiväl vai jäl'ges sidä.",
+  "last-modified": "Jäl’gmäižikš vajehtadud",
+  "roles": "Rol'ad",
+  "vcs-issues": "Problemad"
 }

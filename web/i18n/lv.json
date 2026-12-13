@@ -2279,5 +2279,8 @@
   "filter-date-range-to": "Līdz (ieskaitot)",
   "filter-date-range-missing": "Iekļaut kartiņas bez šī datuma",
   "filter-date-range-list-entry": "Ievietots pašreizējā sarakstā",
-  "filter-date-range-invalid": "Izvēlieties derīgus datumus; beigām jāsakrīt ar sākumu vai jābūt vēlāk."
+  "filter-date-range-invalid": "Izvēlieties derīgus datumus; beigām jāsakrīt ar sākumu vai jābūt vēlāk.",
+  "last-modified": "Pēdējās izmaiņas",
+  "roles": "Lomas",
+  "vcs-issues": "Problēmas"
 }

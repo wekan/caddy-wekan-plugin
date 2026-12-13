@@ -2279,5 +2279,8 @@
   "filter-date-range-to": "Hasta (incluyíu)",
   "filter-date-range-missing": "Incluyir tarxetes ensin esta fecha",
   "filter-date-range-list-entry": "Entrada na lista actual",
-  "filter-date-range-invalid": "Escueyi feches válides, cola fin igual o posterior al entamu."
+  "filter-date-range-invalid": "Escueyi feches válides, cola fin igual o posterior al entamu.",
+  "last-modified": "Última modificación",
+  "roles": "Funciones",
+  "vcs-issues": "Incidencies"
 }

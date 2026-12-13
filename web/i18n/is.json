@@ -2279,5 +2279,8 @@
   "filter-date-range-to": "Til (að meðtöldum deginum)",
   "filter-date-range-missing": "Taka með spjöld án þessarar dagsetningar",
   "filter-date-range-list-entry": "Kom á núverandi lista",
-  "filter-date-range-invalid": "Veldu gildar dagsetningar þar sem lokadagur er á eða eftir upphafsdegi."
+  "filter-date-range-invalid": "Veldu gildar dagsetningar þar sem lokadagur er á eða eftir upphafsdegi.",
+  "last-modified": "Síðast breytt",
+  "roles": "Hlutverk",
+  "vcs-issues": "Verkbeiðnir"
 }

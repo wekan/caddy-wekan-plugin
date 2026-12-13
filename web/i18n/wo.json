@@ -2279,5 +2279,8 @@
   "filter-date-range-to": "Ba ci (bés bii bokk na)",
   "filter-date-range-missing": "Booletal karta yi amul bés bii",
   "filter-date-range-list-entry": "Dugg ci limu bi nekk fi léegi",
-  "filter-date-range-invalid": "Tànnal bés yu baax, te bés bu mujj bi nekk ci bés bu jëkk bi walla gannaawam."
+  "filter-date-range-invalid": "Tànnal bés yu baax, te bés bu mujj bi nekk ci bés bu jëkk bi walla gannaawam.",
+  "last-modified": "Besu soppali mi",
+  "roles": "Role yi",
+  "vcs-issues": "Jafe-jafe yi"
 }

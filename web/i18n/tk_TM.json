@@ -2279,5 +2279,8 @@
   "filter-date-range-to": "Ahyrky sene (şol gün hem girýär)",
   "filter-date-range-missing": "Bu senesi bolmadyk kartlary hem goşuň",
   "filter-date-range-list-entry": "Häzirki sanawa giren wagty",
-  "filter-date-range-invalid": "Dogry seneleri saýlaň: ahyrky sene başlangyç senä deň ýa-da ondan soň bolmaly."
+  "filter-date-range-invalid": "Dogry seneleri saýlaň: ahyrky sene başlangyç senä deň ýa-da ondan soň bolmaly.",
+  "last-modified": "Soňky üýtgedilen",
+  "roles": "Rollar",
+  "vcs-issues": "Meseleler"
 }

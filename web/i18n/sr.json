@@ -2279,5 +2279,8 @@
   "filter-date-range-to": "До (укључујући)",
   "filter-date-range-missing": "Укључи картице без овог датума",
   "filter-date-range-list-entry": "Улазак на тренутну листу",
-  "filter-date-range-invalid": "Изаберите важеће датуме; крај мора бити на датум почетка или после њега."
+  "filter-date-range-invalid": "Изаберите важеће датуме; крај мора бити на датум почетка или после њега.",
+  "last-modified": "Последња измена",
+  "roles": "Улоге",
+  "vcs-issues": "Проблеми"
 }

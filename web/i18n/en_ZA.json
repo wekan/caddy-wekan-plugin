@@ -2279,5 +2279,8 @@
   "filter-date-range-to": "Through (inclusive)",
   "filter-date-range-missing": "Include cards without this date",
   "filter-date-range-list-entry": "Entered current list",
-  "filter-date-range-invalid": "Choose valid dates, with the end on or after the start."
+  "filter-date-range-invalid": "Choose valid dates, with the end on or after the start.",
+  "last-modified": "Last Modified",
+  "roles": "Roles",
+  "vcs-issues": "Issues"
 }

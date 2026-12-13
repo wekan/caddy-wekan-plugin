@@ -2279,5 +2279,8 @@
   "filter-date-range-to": "Jiska (dat sa a ladan tou)",
   "filter-date-range-missing": "Mete kat ki pa gen dat sa a ladan tou",
   "filter-date-range-list-entry": "Antre nan lis aktyèl la",
-  "filter-date-range-invalid": "Chwazi dat ki valab; dat fen an dwe menm jou ak dat kòmansman an oswa apre li."
+  "filter-date-range-invalid": "Chwazi dat ki valab; dat fen an dwe menm jou ak dat kòmansman an oswa apre li.",
+  "last-modified": "Dènye modifikasyon",
+  "roles": "Wòl",
+  "vcs-issues": "Pwoblèm yo"
 }

@@ -2279,5 +2279,8 @@
   "filter-date-range-to": "ถึง (รวมวันนี้)",
   "filter-date-range-missing": "รวมการ์ดที่ไม่มีวันที่นี้",
   "filter-date-range-list-entry": "เข้าสู่รายการปัจจุบัน",
-  "filter-date-range-invalid": "เลือกวันที่ที่ถูกต้อง โดยวันสิ้นสุดต้องตรงกับหรืออยู่หลังวันเริ่มต้น"
+  "filter-date-range-invalid": "เลือกวันที่ที่ถูกต้อง โดยวันสิ้นสุดต้องตรงกับหรืออยู่หลังวันเริ่มต้น",
+  "last-modified": "แก้ไขล่าสุด",
+  "roles": "บทบาท",
+  "vcs-issues": "ปัญหา"
 }

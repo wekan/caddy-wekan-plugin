@@ -2279,5 +2279,8 @@
   "filter-date-range-to": "Hanggang (kasama ang petsang ito)",
   "filter-date-range-missing": "Isama ang mga kard na walang petsang ito",
   "filter-date-range-list-entry": "Pumasok sa kasalukuyang listahan",
-  "filter-date-range-invalid": "Pumili ng wastong mga petsa; ang pagtatapos ay dapat kapareho o mas huli kaysa sa simula."
+  "filter-date-range-invalid": "Pumili ng wastong mga petsa; ang pagtatapos ay dapat kapareho o mas huli kaysa sa simula.",
+  "last-modified": "Huli Binago",
+  "roles": "Mga tungkulin",
+  "vcs-issues": "Mga isyu"
 }

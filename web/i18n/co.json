@@ -2279,5 +2279,8 @@
   "filter-date-range-to": "Finu à (inclusu)",
   "filter-date-range-missing": "Include e carte senza sta data",
   "filter-date-range-list-entry": "Entrata in a lista attuale",
-  "filter-date-range-invalid": "Sceglie date valide, cù a fine à a data d'iniziu o dopu."
+  "filter-date-range-invalid": "Sceglie date valide, cù a fine à a data d'iniziu o dopu.",
+  "last-modified": "Ultima mudificazione",
+  "roles": "Roli",
+  "vcs-issues": "Prublemi"
 }

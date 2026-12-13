@@ -2279,5 +2279,8 @@
   "filter-date-range-to": "Títí dé (pẹ̀lú ọjọ́ náà)",
   "filter-date-range-missing": "Fi àwọn káàdì tí kò ní ọjọ́ yìí kún un",
   "filter-date-range-list-entry": "Wọ inú àkọjọ lọ́wọ́lọ́wọ́",
-  "filter-date-range-invalid": "Yan àwọn ọjọ́ tó tọ́, kí ọjọ́ ìparí jẹ́ ọjọ́ ìbẹ̀rẹ̀ tàbí lẹ́yìn rẹ̀."
+  "filter-date-range-invalid": "Yan àwọn ọjọ́ tó tọ́, kí ọjọ́ ìparí jẹ́ ọjọ́ ìbẹ̀rẹ̀ tàbí lẹ́yìn rẹ̀.",
+  "last-modified": "Atunse to kẹhin",
+  "roles": "Awọn ipa",
+  "vcs-issues": "Awọn ọrọ"
 }

@@ -2279,5 +2279,8 @@
   "filter-date-range-to": "Wurssettuu gakkanaas (ha gallassaakka gujjidi)",
   "filter-date-range-missing": "Ha gallassai baynna kaardetakka gujja",
   "filter-date-range-list-entry": "Ha’i mazgabaa gelida",
-  "filter-date-range-invalid": "Tumu gallassata doorra; wurssettaa gallassai doomettaa gallassaara issuwa gidana woykko aappe guyyiyan de’ana bessees."
+  "filter-date-range-invalid": "Tumu gallassata doorra; wurssettaa gallassai doomettaa gallassaara issuwa gidana woykko aappe guyyiyan de’ana bessees.",
+  "last-modified": "Wurssettan laammettidaagaa",
+  "roles": "Oosuwaa gaaddota",
+  "vcs-issues": "Metuwaa"
 }

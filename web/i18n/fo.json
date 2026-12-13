@@ -2279,5 +2279,8 @@
   "filter-date-range-to": "Til (viðroknað)",
   "filter-date-range-missing": "Tak kort uttan hesa dagfesting við",
   "filter-date-range-list-entry": "Kom á verandi lista",
-  "filter-date-range-invalid": "Vel gildugar dagfestingar, har endin er sama dag sum byrjanin ella seinni."
+  "filter-date-range-invalid": "Vel gildugar dagfestingar, har endin er sama dag sum byrjanin ella seinni.",
+  "last-modified": "Seinast broytt",
+  "roles": "Leiklutir",
+  "vcs-issues": "Mál"
 }

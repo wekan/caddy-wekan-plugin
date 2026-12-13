@@ -2284,5 +2284,8 @@
   "filter-date-range-to": "Eddig (beleértve)",
   "filter-date-range-missing": "Az e dátum nélküli kártyák belefoglalása",
   "filter-date-range-list-entry": "Az aktuális listába kerülés",
-  "filter-date-range-invalid": "Válasszon érvényes dátumokat. A záródátum nem lehet korábbi a kezdődátumnál."
+  "filter-date-range-invalid": "Válasszon érvényes dátumokat. A záródátum nem lehet korábbi a kezdődátumnál.",
+  "last-modified": "Utoljára módosítva",
+  "roles": "Szerepkörök",
+  "vcs-issues": "Jegyek"
 }

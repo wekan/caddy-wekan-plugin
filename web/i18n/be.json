@@ -2279,5 +2279,8 @@
   "filter-date-range-to": "Да (уключна)",
   "filter-date-range-missing": "Уключыць карткі без гэтай даты",
   "filter-date-range-list-entry": "Траплянне ў бягучы спіс",
-  "filter-date-range-invalid": "Выберыце правільныя даты; канец павінен быць у дзень пачатку або пазней."
+  "filter-date-range-invalid": "Выберыце правільныя даты; канец павінен быць у дзень пачатку або пазней.",
+  "last-modified": "Апошняя змена",
+  "roles": "Ролі",
+  "vcs-issues": "Задачы"
 }

@@ -2279,5 +2279,8 @@
   "filter-date-range-to": "Ata (incluído)",
   "filter-date-range-missing": "Incluír tarxetas sen esta data",
   "filter-date-range-list-entry": "Entrada na lista actual",
-  "filter-date-range-invalid": "Escolle datas válidas, coa data final igual ou posterior á inicial."
+  "filter-date-range-invalid": "Escolle datas válidas, coa data final igual ou posterior á inicial.",
+  "last-modified": "Última modificación",
+  "roles": "Papeis",
+  "vcs-issues": "Incidencias"
 }

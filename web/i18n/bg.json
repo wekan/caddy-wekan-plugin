@@ -2279,5 +2279,8 @@
   "filter-date-range-to": "До (включително)",
   "filter-date-range-missing": "Включване на карти без тази дата",
   "filter-date-range-list-entry": "Влизане в текущия списък",
-  "filter-date-range-invalid": "Изберете валидни дати, като крайната е на или след началната."
+  "filter-date-range-invalid": "Изберете валидни дати, като крайната е на или след началната.",
+  "last-modified": "Последна промяна",
+  "roles": "Роли",
+  "vcs-issues": "Проблеми"
 }

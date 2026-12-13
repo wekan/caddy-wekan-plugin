@@ -2279,5 +2279,8 @@
   "filter-date-range-to": "Til og med",
   "filter-date-range-missing": "Ta med kort uten denne datoen",
   "filter-date-range-list-entry": "Kom til gjeldende liste",
-  "filter-date-range-invalid": "Velg gyldige datoer, med sluttdato på eller etter startdatoen."
+  "filter-date-range-invalid": "Velg gyldige datoer, med sluttdato på eller etter startdatoen.",
+  "last-modified": "Sist endret",
+  "roles": "Roller",
+  "vcs-issues": "Saker"
 }

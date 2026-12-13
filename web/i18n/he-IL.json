@@ -2279,5 +2279,8 @@
   "filter-date-range-to": "עד תאריך (כולל)",
   "filter-date-range-missing": "הכללת כרטיסים ללא התאריך הזה",
   "filter-date-range-list-entry": "כניסה לרשימה הנוכחית",
-  "filter-date-range-invalid": "יש לבחור תאריכים תקינים, כשהסיום הוא בתאריך ההתחלה או אחריו."
+  "filter-date-range-invalid": "יש לבחור תאריכים תקינים, כשהסיום הוא בתאריך ההתחלה או אחריו.",
+  "last-modified": "שינוי אחרון",
+  "roles": "תפקידים",
+  "vcs-issues": "בעיות"
 }

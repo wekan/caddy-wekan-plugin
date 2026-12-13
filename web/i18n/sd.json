@@ -2279,5 +2279,8 @@
   "filter-date-range-to": "تائين (هي ڏينهن شامل)",
   "filter-date-range-missing": "هن تاريخ کان سواءِ ڪارڊ به شامل ڪريو",
   "filter-date-range-list-entry": "موجوده فهرست ۾ داخل ٿيو",
-  "filter-date-range-invalid": "صحيح تاريخون چونڊيو؛ آخري تاريخ شروعاتي تاريخ جي برابر يا ان کان پوءِ هجڻ گهرجي."
+  "filter-date-range-invalid": "صحيح تاريخون چونڊيو؛ آخري تاريخ شروعاتي تاريخ جي برابر يا ان کان پوءِ هجڻ گهرجي.",
+  "last-modified": "آخري تبديلي",
+  "roles": "ڪردار",
+  "vcs-issues": "مسئلا"
 }

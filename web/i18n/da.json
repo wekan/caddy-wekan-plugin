@@ -2279,5 +2279,8 @@
   "filter-date-range-to": "Til og med",
   "filter-date-range-missing": "Medtag kort uden denne dato",
   "filter-date-range-list-entry": "Flyttet til den nuværende liste",
-  "filter-date-range-invalid": "Vælg gyldige datoer, hvor slutdatoen er den samme som eller senere end startdatoen."
+  "filter-date-range-invalid": "Vælg gyldige datoer, hvor slutdatoen er den samme som eller senere end startdatoen.",
+  "last-modified": "Senest ændret",
+  "roles": "Roller",
+  "vcs-issues": "Sager"
 }

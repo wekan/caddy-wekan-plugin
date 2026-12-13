@@ -2279,5 +2279,8 @@
   "filter-date-range-to": "Kuni (kaasa arvatud)",
   "filter-date-range-missing": "Kaasa kaardid, millel see kuupäev puudub",
   "filter-date-range-list-entry": "Praegusesse loendisse lisatud",
-  "filter-date-range-invalid": "Vali kehtivad kuupäevad; lõpp peab olema algusega samal päeval või hiljem."
+  "filter-date-range-invalid": "Vali kehtivad kuupäevad; lõpp peab olema algusega samal päeval või hiljem.",
+  "last-modified": "Viimati muudetud",
+  "roles": "Rollid",
+  "vcs-issues": "Teemad"
 }

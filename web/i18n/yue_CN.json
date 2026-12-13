@@ -2279,5 +2279,8 @@
   "filter-date-range-to": "至（包括當日）",
   "filter-date-range-missing": "包括冇呢個日期嘅卡片",
   "filter-date-range-list-entry": "加入目前清單嘅時間",
-  "filter-date-range-invalid": "請揀有效日期，結束日期唔可以早過開始日期。"
+  "filter-date-range-invalid": "請揀有效日期，結束日期唔可以早過開始日期。",
+  "last-modified": "最後修改時間",
+  "roles": "角色",
+  "vcs-issues": "問題"
 }

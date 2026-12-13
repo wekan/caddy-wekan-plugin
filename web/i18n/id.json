@@ -2279,5 +2279,8 @@
   "filter-date-range-to": "Sampai (termasuk)",
   "filter-date-range-missing": "Sertakan kartu tanpa tanggal ini",
   "filter-date-range-list-entry": "Masuk ke daftar saat ini",
-  "filter-date-range-invalid": "Pilih tanggal yang valid, dengan tanggal akhir pada atau setelah tanggal awal."
+  "filter-date-range-invalid": "Pilih tanggal yang valid, dengan tanggal akhir pada atau setelah tanggal awal.",
+  "last-modified": "Terakhir Diubah",
+  "roles": "Peran",
+  "vcs-issues": "Isu"
 }

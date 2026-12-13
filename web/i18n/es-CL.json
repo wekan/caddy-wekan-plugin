@@ -2279,5 +2279,8 @@
   "filter-date-range-to": "Hasta (inclusive)",
   "filter-date-range-missing": "Incluir tarjetas sin esta fecha",
   "filter-date-range-list-entry": "Entrada en la lista actual",
-  "filter-date-range-invalid": "Elige fechas válidas, con la fecha final igual o posterior a la inicial."
+  "filter-date-range-invalid": "Elige fechas válidas, con la fecha final igual o posterior a la inicial.",
+  "last-modified": "Última modificación",
+  "roles": "Funciones",
+  "vcs-issues": "Incidencias"
 }
