@@ -46,6 +46,10 @@ func (s *Server) importMappingStep(w http.ResponseWriter, r *http.Request, u *Us
 	}
 	data["MapMembers"] = map[string]any{"People": list, "Payload": base64.StdEncoding.EncodeToString(raw),
 		"Action": "/import/" + source + "/members", "Split": split, "Auth": auth, "OmitScrum": (source == "gitlab" || source == "jira") && r.FormValue("scrumSelection") == "1" && r.FormValue("includeScrum") != "1"}
+	step := data["MapMembers"].(map[string]any)
+	step["OmitJiraDates"] = r.FormValue("jiraTimingSelection") == "1" && r.FormValue("includeJiraDates") != "1"
+	step["OmitJiraCustomFields"] = r.FormValue("jiraTimingSelection") == "1" && r.FormValue("includeJiraCustomFields") != "1"
+
 	// The sign-in goes on in the step's form: the page is never kept.
 	w.Header().Set("Cache-Control", "no-store")
 	s.render(w, r, "import", http.StatusOK, data)
@@ -94,6 +98,8 @@ func (s *Server) importMembersPage(w http.ResponseWriter, r *http.Request, u *Us
 		return
 	}
 	people := importPeopleOptions{Mode: "map", Mapping: map[string]string{}, Split: r.FormValue("splitBy") == "swimlane", Auth: importAuthOf(r), OmitScrum: (source == "gitlab" || source == "jira") && r.FormValue("omitScrum") == "1"}
+	people.OmitJiraDates = r.FormValue("omitJiraDates") == "1"
+	people.OmitJiraCustomFields = r.FormValue("omitJiraCustomFields") == "1"
 	if r.FormValue("skipMapping") != "" {
 		people.Mode = "placeholder"
 	} else {

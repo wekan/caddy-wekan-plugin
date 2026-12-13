@@ -452,7 +452,7 @@ func (g *generalImport) cards(b *Board, tasks []any, columns []string, doc any) 
 		if len(plan.WatcherIDs) > 0 {
 			card["watchers"] = plan.WatcherIDs
 		}
-		var values bson.A
+		values := bson.A{}
 		for _, v := range importedCustomFieldValues(task, fields.Fields) {
 			values = append(values, bson.M{"_id": fieldIDs[v.Name], "value": v.Value}) // inserted, not a filter
 		}
@@ -461,7 +461,7 @@ func (g *generalImport) cards(b *Board, tasks []any, columns []string, doc any) 
 				values = append(values, bson.M{"_id": g.jiraEstimateField, "value": value}) // document, not a filter
 			}
 		}
-		if len(values) > 0 {
+		if len(values) > 0 || g.source == "jira" {
 			card["customFields"] = values
 		}
 		if g.source == "jira" && !g.omitScrum {
@@ -696,7 +696,9 @@ func (s *Server) importGeneralPage(w http.ResponseWriter, r *http.Request, u *Us
 			}
 		}
 	}
-	s.importFromPage(w, r, u, source, input, importPeopleOptions{Mode: mode, Split: split, Auth: importAuthOf(r), OmitScrum: omitScrum}, fail)
+	s.importFromPage(w, r, u, source, input, importPeopleOptions{Mode: mode, Split: split, Auth: importAuthOf(r), OmitScrum: omitScrum,
+		OmitJiraDates:        r.FormValue("jiraTimingSelection") == "1" && r.FormValue("includeJiraDates") != "1",
+		OmitJiraCustomFields: r.FormValue("jiraTimingSelection") == "1" && r.FormValue("includeJiraCustomFields") != "1"}, fail)
 }
 
 // importFromPage writes the page's document and opens the new board - or,

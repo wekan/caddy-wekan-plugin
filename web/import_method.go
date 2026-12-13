@@ -80,10 +80,12 @@ func validImportShape(source string, v any) bool {
 // Split is WeKan's splitBy "swimlane", "One board per project": each of the
 // document's swimlanes its own board (splitBySwimlane).
 type importPeopleOptions struct {
-	Mode      string
-	Mapping   map[string]string
-	Split     bool
-	OmitScrum bool
+	Mode                 string
+	Mapping              map[string]string
+	Split                bool
+	OmitScrum            bool
+	OmitJiraDates        bool
+	OmitJiraCustomFields bool
 	// Auth is data.attachmentAuth: the sign-in for the files of a Jira,
 	// Deck, OpenProject, Asana or GitLab import.
 	Auth *importAttachmentAuth
@@ -100,6 +102,24 @@ func (s *Server) importInput(r *http.Request, u *User, source string, input any,
 		parsed.del("gitlab_sprints")
 		parsed.del("gitlab_releases")
 		parsed.del("gitlab_planning_losses")
+	}
+	if source == "jira" && (people.OmitJiraDates || people.OmitJiraCustomFields) {
+		tasks := importTasks(parsed)
+		for index, raw := range tasks {
+			task, ok := raw.(jsObject)
+			if !ok {
+				continue
+			}
+			if people.OmitJiraDates {
+				for _, field := range []string{"spentTime", "jira_worklogs", "date_creation", "date_modification", "date_started", "date_due", "date_end", "date_received", "date_reminder", "due_complete", "recurrence_interval"} {
+					task.del(field)
+				}
+			}
+			if people.OmitJiraCustomFields {
+				task.del("custom_fields")
+			}
+			tasks[index] = task
+		}
 	}
 	if !people.Split {
 		return s.importGeneral(r.Context(), u, parsed, source, people)

@@ -7064,6 +7064,13 @@ if (!window.Blaze) {
     }).catch(function () { warning.hidden = false; }).finally(function () { button.disabled = false; });
   });
 
+  document.addEventListener('change', function (event) {
+    var input = event.target;
+    if (input.matches('.js-import-part-toggle input[type="checkbox"]')) {
+      input.parentElement.querySelector('.materialCheckBox').classList.toggle('is-checked', input.checked);
+    }
+  });
+
   document.addEventListener('input', function (event) {
     if (!event.target.matches('.js-import-zip-file, #import-textarea')) return;
     var form = event.target.closest('form[data-trello-mapping]');

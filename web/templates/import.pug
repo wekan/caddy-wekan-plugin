@@ -33,6 +33,10 @@
           input(type="hidden", name="splitBy", value="swimlane")
         if .MapMembers.OmitScrum
           input(type="hidden", name="omitScrum", value="1")
+        if .OmitJiraDates
+          input(type="hidden", name="omitJiraDates", value="1")
+        if .OmitJiraCustomFields
+          input(type="hidden", name="omitJiraCustomFields", value="1")
         if .MapMembers.Auth
           input(type="hidden", name="attachmentUrl", value="{{.MapMembers.Auth.URL}}")
           input(type="hidden", name="attachmentUsername", value="{{.MapMembers.Auth.Username}}")
@@ -129,9 +133,20 @@
             input.js-import-attachment-username(id="import-attachment-username", name="attachmentUsername", type="text", autocomplete="off", maxlength="2048")
           label(for="import-attachment-token") {{t $.L "import-attachment-auth-token"}}
           input.js-import-attachment-token(id="import-attachment-token", name="attachmentToken", type="password", autocomplete="new-password", maxlength="2048")
+      if eq .Source "jira"
+        input(type="hidden", name="jiraTimingSelection", value="1")
+        label.js-import-part-toggle(data-field="dates")
+          input(type="checkbox", name="includeJiraDates", value="1", checked)
+          span.materialCheckBox.is-checked(hidden)
+          |  {{t $.L "export-card-field-dates"}}
+        label.js-import-part-toggle(data-field="custom-fields")
+          input(type="checkbox", name="includeJiraCustomFields", value="1", checked)
+          span.materialCheckBox.is-checked(hidden)
+          |  {{t $.L "custom-fields"}}
       if or (eq .Source "gitlab") (eq .Source "jira")
-        label
-          input.js-import-part-toggle(type="checkbox", data-field="scrum", name="includeScrum", value="1", checked)
+        label.js-import-part-toggle(data-field="scrum")
+          input(type="checkbox", name="includeScrum", value="1", checked)
+          span.materialCheckBox.is-checked(hidden)
           input(type="hidden", name="scrumSelection", value="1")
           |  {{t $.L "scrum-settings"}}
       //- "One board per project" (import_split.go): each swimlane the import
