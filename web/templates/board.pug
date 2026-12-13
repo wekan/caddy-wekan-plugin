@@ -122,14 +122,34 @@
           if .Board.JiraProjectDisplay.workflowScheme.issueTypeMappings
             ul
               each mapping in .Board.JiraProjectDisplay.workflowScheme.issueTypeMappings
-                li {{.issueTypeId}} · {{.workflow}}
+                li {{$.Board.JiraIssueTypeName .issueTypeId}} · {{.workflow}}
       if .Board.JiraProjectDisplay.issueTypeScheme
         details.jira-project-scheme-details
           summary.jira-project-issue-type-scheme(title="{{.Board.JiraProjectDisplay.issueTypeScheme.description}}") {{.Board.JiraProjectDisplay.issueTypeScheme.name}}
           if .Board.JiraProjectDisplay.issueTypeScheme.issueTypeIds
             ul
               each id in .Board.JiraProjectDisplay.issueTypeScheme.issueTypeIds
-                li {{.}}
+                li {{$.Board.JiraIssueTypeName .}}
+      if .Board.JiraProjectDisplay.issueTypes
+        details.jira-project-issue-types
+          summary {{t $.L "type"}}
+          ul
+            each type in .Board.JiraProjectDisplay.issueTypes
+              li(title="{{.description}}")
+                | {{.name}}
+                if .scope
+                  span.jira-project-issue-type-scope  (Project ID · {{.scope.project.id}})
+      if .Board.JiraProjectDisplay.hierarchy
+        details.jira-project-hierarchy
+          summary Jira
+          ul
+            each level in .Board.JiraProjectDisplay.hierarchy
+              li
+                | {{.name}} · {{.level}}
+                if .issueTypes
+                  ul
+                    each type in .issueTypes
+                      li {{.name}}
       if .Board.JiraProjectCategory.name
         p.jira-project-category(title="{{.Board.JiraProjectCategory.description}}") Jira · {{.Board.JiraProjectCategory.name}}
       if .Invited

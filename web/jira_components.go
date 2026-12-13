@@ -179,6 +179,12 @@ func jiraProjectIdentity(record any) jsObject {
 			identity.set(kind, scheme)
 		}
 	}
+	if types := jiraProjectCatalog(jiraComponentValue(record, "issueTypes"), "issueTypes"); types != nil {
+		identity.set("issueTypes", types)
+	}
+	if hierarchy := jiraIssueTypeHierarchy(jiraComponentValue(record, "hierarchy")); hierarchy != nil {
+		identity.set("hierarchy", hierarchy)
+	}
 	return identity
 }
 
@@ -204,7 +210,7 @@ func jiraProjectCatalog(source any, key string) []any {
 	for _, row := range rows {
 		id := jiraIssueID(jiraComponentValue(row, "id"))
 		name := jiraProjectDisplayText(row, "name", 256)
-		if !jiraComponentID.MatchString(id) || seen[id] || (key == "roles" && name == "") {
+		if !jiraComponentID.MatchString(id) || seen[id] || (key != "priorities" && name == "") {
 			if key == "priorities" {
 				return nil
 			}
@@ -225,6 +231,23 @@ func jiraProjectCatalog(source any, key string) []any {
 			if value, ok := jiraComponentValue(row, "isDefault").(bool); ok {
 				entry["isDefault"] = value
 			}
+		} else if key == "issueTypes" {
+			if value, ok := jiraComponentValue(row, "subtask").(bool); ok {
+				entry["subtask"] = value
+			}
+			if id := jiraIssueID(jiraComponentValue(row, "avatarId")); jiraComponentID.MatchString(id) {
+				entry["avatarId"] = id
+			}
+			if entity := strOf(jiraComponentValue(row, "entityId")); jiraIssueTypeEntityID.MatchString(entity) {
+				entry["entityId"] = entity
+			}
+			scope := jiraComponentValue(row, "scope")
+			if id := jiraIssueID(jiraComponentValue(jiraComponentValue(scope, "project"), "id")); jiraComponentValue(scope, "type") == "PROJECT" && jiraComponentID.MatchString(id) {
+				entry["scope"] = map[string]any{"type": "PROJECT", "project": map[string]any{"id": id}}
+			}
+			if level, ok := jiraIssueTypeLevel(jiraComponentValue(row, "hierarchyLevel")); ok {
+				entry["hierarchyLevel"] = level
+			}
 		} else {
 			if name := jiraProjectDisplayText(row, "translatedName", 256); name != "" {
 				entry["translatedName"] = name
@@ -241,6 +264,49 @@ func jiraProjectCatalog(source any, key string) []any {
 		catalog = append(catalog, entry)
 	}
 	return catalog
+}
+
+var jiraIssueTypeEntityID = regexp.MustCompile(`(?i)^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$`)
+
+func jiraIssueTypeLevel(value any) (int64, bool) {
+	level, ok := toFloat(value)
+	return int64(level), ok && level >= -1 && level <= 9007199254740991 && math.Trunc(level) == level
+}
+
+func jiraIssueTypeHierarchy(source any) []any {
+	rows, ok := source.([]any)
+	if !ok || len(rows) == 0 || len(rows) > 1000 {
+		return nil
+	}
+	hierarchy := make([]any, 0, len(rows))
+	levels := map[int64]bool{}
+	ids := map[string]bool{}
+	for _, row := range rows {
+		level, ok := jiraIssueTypeLevel(jiraComponentValue(row, "level"))
+		name := jiraProjectDisplayText(row, "name", 256)
+		raw, hasTypes := jiraComponentValue(row, "issueTypes").([]any)
+		if !ok || levels[level] || name == "" || !hasTypes || len(ids)+len(raw) > 1000 {
+			return nil
+		}
+		catalog := jiraProjectCatalog(raw, "issueTypes")
+		if len(catalog) != len(raw) {
+			return nil
+		}
+		for _, entry := range catalog {
+			row := entry.(map[string]any)
+			id := strOf(row["id"])
+			if ids[id] {
+				return nil
+			}
+			ids[id] = true
+			for _, key := range []string{"description", "subtask", "scope", "hierarchyLevel"} {
+				delete(row, key)
+			}
+		}
+		levels[level] = true
+		hierarchy = append(hierarchy, map[string]any{"level": level, "name": name, "issueTypes": catalog})
+	}
+	return hierarchy
 }
 
 func jiraProjectScheme(source any, kind string) map[string]any {
@@ -356,4 +422,14 @@ func (b *Board) JiraProjectTitle() string {
 func (b *Board) JiraProjectDisplay() map[string]any {
 	value, _ := plain(b.JiraProjectIdentity).(map[string]any)
 	return value
+}
+
+func (b *Board) JiraIssueTypeName(id string) string {
+	rows, _ := plain(b.JiraProjectIdentity["issueTypes"]).([]any)
+	for _, row := range rows {
+		if cdGet(row, "id") == id {
+			return strOf(cdGet(row, "name"))
+		}
+	}
+	return id
 }
