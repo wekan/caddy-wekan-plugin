@@ -426,10 +426,19 @@ func parseJira(data any) (jsObject, error) {
 			if id == "" || sprintStates[id] != "" {
 				continue
 			}
-			if state == "closed" && metadataOnly[id] {
+			_, hasStart := importedDate(jsGet(record, "plannedStart"))
+			_, hasEnd := importedDate(jsGet(record, "plannedEnd"))
+			_, hasCompletion := importedDate(jsGet(record, "completedAt"))
+			activated := jiraImportDate(jsGet(raw, "activatedDate"))
+			_, hasActivation := importedDate(activated)
+			undated := !hasStart && !hasEnd && !hasCompletion && !hasActivation
+			if state == "closed" && (metadataOnly[id] || undated) {
+				if undated && !metadataOnly[id] {
+					losses = append(losses, importUnsupportedObj("/sprints/"+id, "closed Jira sprint is imported without snapshots because its lifecycle dates are unavailable"))
+				}
 				record.set("metadataOnly", true)
-				if _, valid := importedDate(jiraImportDate(jsGet(raw, "activatedDate"))); valid {
-					record.set("startedAt", jiraImportDate(jsGet(raw, "activatedDate")))
+				if hasActivation {
+					record.set("startedAt", activated)
 				} else {
 					record.set("startedAt", jsGet(record, "plannedStart"))
 				}
