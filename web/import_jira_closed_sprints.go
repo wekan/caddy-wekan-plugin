@@ -27,6 +27,7 @@ type jiraClosedSprint struct {
 	start, close                                 []jiraSprintSnapshotRow
 	members                                      []int
 	activeHistory                                map[string]bool
+	wekanRecordID                                string
 }
 
 func jiraIssueChanges(issue any) ([]jiraHistoricalChange, bool) {
@@ -257,6 +258,9 @@ func (g *generalImport) storeJiraClosedSprints(boardID string, cards []string, s
 		row := bson.M{"_id": id, "boardId": boardID, "name": sprint.name, "goal": sprint.goal, "state": "closed",
 			"revision": int32(1), "incarnation": randomID(), "createdBy": g.u.ID, "updatedBy": g.u.ID,
 			"createdAt": g.now, "updatedAt": g.now, "provenance": bson.M{"system": "jira", "recordId": sprint.id}}
+		if sprint.wekanRecordID != "" {
+			row["provenance"] = bson.M{"system": "wekan", "recordId": sprint.wekanRecordID}
+		}
 		for _, boundary := range []struct {
 			kind, field string
 			at          time.Time

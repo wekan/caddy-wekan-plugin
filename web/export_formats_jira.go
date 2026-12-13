@@ -541,7 +541,7 @@ func formatJira(d extBoard) any {
 		out.set("jiraProjectStatuses", d.JiraProjectStatuses)
 	}
 	if d.JiraPlanningCatalog {
-		var catalog, snapshots []jsObject
+		var catalog, snapshots, localSprints []jsObject
 		historical := map[string]bool{}
 		activeLists := map[string]bool{}
 		currentLists := map[string]bool{}
@@ -554,6 +554,17 @@ func formatJira(d extBoard) any {
 		for _, sprint := range d.Sprints {
 			row := append(jsObject{}, sprints[strOf(sprint["_id"])]...)
 			row.set("goal", strOf(sprint["goal"]))
+			if id := strOf(jsGet(row, "id")); id != "" {
+				source := asM(sprint["provenance"])
+				if source["system"] != "jira" {
+					record := strOf(source["recordId"])
+					if record == "" {
+						record = strOf(sprint["_id"])
+					}
+					localSprints = append(localSprints, jsObject{{"id", id}, {"recordId", record}})
+				}
+			}
+
 			switch jsGet(row, "state") {
 			case "future":
 				catalog = append(catalog, row)
@@ -618,6 +629,9 @@ func formatJira(d extBoard) any {
 			if len(archived) > 0 {
 				out.set("wekanArchivedSprintSnapshotLists", archived)
 			}
+		}
+		if len(localSprints) > 0 {
+			out.set("wekanLocalSprintIds", localSprints)
 		}
 		if len(snapshots) > 0 {
 			out.set("wekanSprintSnapshots", snapshots)

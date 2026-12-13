@@ -1105,6 +1105,25 @@ func parseJira(data any) (jsObject, error) {
 		sprints = pending
 		restoreJiraSnapshotRows(data, issues, tasks, closed)
 	}
+	if mappings, ok := jsGet(data, "wekanLocalSprintIds").([]any); markdown && ok {
+		local := map[string]string{}
+		for _, row := range mappings {
+			id, record := jiraIssueID(jsGet(row, "id")), strOf(jsGet(row, "recordId"))
+			if jiraSprintID.MatchString(id) && strings.TrimSpace(record) != "" && len(record) <= 200 && !strings.ContainsRune(record, 0) {
+				local[id] = record
+			}
+		}
+		for i, raw := range sprints {
+			if record := local[strOf(jsGet(raw, "recordId"))]; record != "" {
+				row := raw.(jsObject)
+				row.set("wekanRecordId", record)
+				sprints[i] = row
+			}
+		}
+		for i := range closed {
+			closed[i].wekanRecordID = local[closed[i].id]
+		}
+	}
 	losses = append(losses, closedLosses...)
 	out := jsObject{
 		{"board", jsObject{{"name", jsOr(jsGet(jsGet(data, "board"), "name"), "Imported Jira Board")}}},

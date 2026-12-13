@@ -998,6 +998,9 @@ func (g *generalImport) importExternalSprints(boardID string, doc any) error {
 		if recordID != "" {
 			row["provenance"] = bson.M{"system": g.source, "recordId": recordID}
 		}
+		if record := strOf(jsGet(sprint, "wekanRecordId")); g.source == "jira" && record != "" {
+			row["provenance"] = bson.M{"system": "wekan", "recordId": record}
+		}
 		if g.source != "taiga" {
 			row["goal"] = strOf(jsGet(sprint, "goal"))
 		}
