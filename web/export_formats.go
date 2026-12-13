@@ -353,8 +353,9 @@ func (s *Server) collectExternal(ctx context.Context, b *Board, u *User, format 
 			userIDs = append(userIDs, id)
 		}
 	}
-	activeMembers := make(map[string]bool)
+	activeMembers, boardMembers := make(map[string]bool), make(map[string]bool)
 	for _, member := range b.Members {
+		boardMembers[member.UserID] = true
 		if member.IsActive {
 			activeMembers[member.UserID] = true
 		}
@@ -384,7 +385,7 @@ func (s *Server) collectExternal(ctx context.Context, b *Board, u *User, format 
 				}
 			}
 			for _, id := range publicVoters(c) {
-				if activeMembers[id] {
+				if boardMembers[id] {
 					addUser(id)
 				}
 			}
@@ -422,10 +423,12 @@ func (s *Server) collectExternal(ctx context.Context, b *Board, u *User, format 
 	anon.cards(cards)
 	anon.comments(comments)
 	username, displayName := map[string]string{}, map[string]string{}
+	importedUsers := make(map[string]bool)
 	for _, u := range users {
 		anon.user(u)
 		id := strOf(u["_id"])
 		username[id] = strOf(u["username"])
+		importedUsers[id] = u["authenticationMethod"] == "imported"
 		if format == "jira" && want.has("people") {
 			displayName[id] = strOf(asM(u["profile"])["fullname"])
 		}
@@ -516,7 +519,7 @@ func (s *Server) collectExternal(ctx context.Context, b *Board, u *User, format 
 		}
 		if anon == nil && want.has("people") {
 			for _, id := range publicVoters(c) {
-				if name := username[id]; activeMembers[id] && name != "" && !slices.Contains(it.Voters, name) {
+				if name := username[id]; boardMembers[id] && (activeMembers[id] || importedUsers[id]) && name != "" && !slices.Contains(it.Voters, name) {
 					it.Voters = append(it.Voters, name)
 				}
 			}
