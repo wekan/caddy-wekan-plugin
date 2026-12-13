@@ -1639,9 +1639,18 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     window.Popup = {
       open: function (name, options) {
         return function () {
-          var card = options && options.dataContext;
-          if (name === 'exportCard' && card && card._id && card.listId) {
-            openScope('export', 'card', { cardId: card._id, listId: card.listId });
+          var context = options && options.dataContext;
+          if (name === 'exportCard' && context && context._id && context.listId) {
+            openScope('export', 'card', { cardId: context._id, listId: context.listId });
+            return;
+          }
+          if (name === 'editCustomField' && context && context._id) {
+            var templates = document.querySelectorAll('template.js-pop-over-template');
+            var editor = Array.from(templates).find(function (template) {
+              var form = template.content.querySelector('form.js-edit-custom-field');
+              return form && form.dataset.fieldId === context._id;
+            });
+            if (editor) openPopOverFrom(editor.dataset.pop, 'card-custom-fields');
             return;
           }
           var t = document.querySelector('template.js-pop-over-template[data-popup="' + name + 'Popup"]');

@@ -1302,7 +1302,7 @@
               form.js-edit-custom-field(data-field-id="{{.ID}}")
                 label
                   | {{t $.L "name"}}
-                  input(type="text", name="name", value="{{.Name}}", maxlength="200", required)
+                  input.js-field-name(type="text", name="name", value="{{.Name}}", maxlength="200", required)
                 if .CurrencyChoices
                   label
                     | {{t $.L "custom-field-currency-option"}}
