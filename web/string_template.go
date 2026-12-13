@@ -466,12 +466,12 @@ func templateRegexReplace(value, pattern, flags, repl string) (string, bool) {
 			return "", false
 		}
 	}
-	// Expanded optional empty iterations in a single-minimum open repeat
+	// Expanded optional empty iterations in an open repeat
 	// do not replace the previous consuming captures.
 	preserveConsuming := false
 	if len(capture) != 0 {
 		group := boundedTemplateGroup.FindStringSubmatch(pattern)
-		preserveConsuming = group != nil && group[3] == "1" && group[4] != "" && group[5] == ""
+		preserveConsuming = group != nil && group[4] != "" && group[5] == ""
 	}
 	var b strings.Builder
 	names := re.SubexpNames()

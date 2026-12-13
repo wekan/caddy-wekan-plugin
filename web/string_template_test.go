@@ -622,7 +622,7 @@ func TestTemplateRegexNullableCaptureRange(t *testing.T) {
 func TestTemplateRegexOpenOptionalLiteralCapture(t *testing.T) {
 	block := strings.Repeat("a", 600)
 	for _, test := range []struct{ value, pattern, want string }{
-		{block + block + block, "((?:a{600})?){2,}", "[]"},
+		{block + block + block, "((?:a{600})?){2,}", "[" + block + "]"},
 		{block + block + block, "((?:a{600})?){2,}?", "[" + block + "]" + block},
 		{"!", "((?:a{600})?){2,}", "[]!"},
 	} {
@@ -636,7 +636,7 @@ func TestTemplateRegexOpenOptionalLiteralCapture(t *testing.T) {
 func TestTemplateRegexOpenOptionalInnerCapture(t *testing.T) {
 	block := strings.Repeat("a", 600)
 	for _, test := range []struct{ value, pattern, replacement, want string }{
-		{block + block + block, "((?<inner>a{600})?){2,}", "[$1:$<inner>]", "[:" + block + "]"},
+		{block + block + block, "((?<inner>a{600})?){2,}", "[$1:$<inner>]", "[" + block + ":" + block + "]"},
 		{block + block + block, "((?<inner>a{600})?){2,}?", "[$1:$<inner>]", "[" + block + ":" + block + "]" + block},
 		{block + block + block, "(?:(a{600})?){2,}", "[$1]", "[" + block + "]"},
 		{"!", "((?<inner>a{600})?){2,}", "[$1:$<inner>]", "[:]!"},
@@ -651,7 +651,7 @@ func TestTemplateRegexOpenOptionalInnerCapture(t *testing.T) {
 func TestTemplateRegexOpenOptionalLiteralRangeCapture(t *testing.T) {
 	block := strings.Repeat("a", 600)
 	for _, test := range []struct{ pattern, want string }{
-		{"((?<inner>a{600,601})?){2,}", "[:" + block + "]"},
+		{"((?<inner>a{600,601})?){2,}", "[" + block + ":" + block + "]"},
 		{"((?<inner>a{600,601})?){2,}?", "[" + block + ":" + block + "]"},
 	} {
 		got, ok := templateRegexReplace(block+block+"a", test.pattern, "", "[$1:$<inner>]")
@@ -665,7 +665,7 @@ func TestTemplateRegexOpenOptionalSequenceCapture(t *testing.T) {
 	first := strings.Repeat("a", 600) + "b"
 	second := strings.Repeat("a", 601) + "b"
 	for _, test := range []struct{ pattern, want string }{
-		{"((?<inner>a{600,601}b)?){2,}", "[:" + first + "]"},
+		{"((?<inner>a{600,601}b)?){2,}", "[" + first + ":" + first + "]"},
 		{"((?<inner>a{600,601}b)?){2,}?", "[" + second + ":" + second + "]" + first},
 	} {
 		got, ok := templateRegexReplace(first+second+first, test.pattern, "", "[$1:$<inner>]")
