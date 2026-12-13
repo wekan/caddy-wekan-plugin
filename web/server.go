@@ -1444,6 +1444,13 @@ func (s *Server) boardPage(w http.ResponseWriter, r *http.Request, u *User) {
 			data["CardSections"] = cardSectionsOf(data, rawBoard, lang)
 		}
 	}
+	if data["Card"] == nil && u != nil && b.Writable(u, "write", nil) {
+		var rawBoard bson.M
+		if s.db.Collection("boards").FindOne(r.Context(), bson.M{"_id": eq(b.ID)}).Decode(&rawBoard) == nil &&
+			rawBoardAllows(rawBoard, "allowsCustomFields") {
+			_, data["BoardFields"] = s.cardCustomFields(r.Context(), b, u, nil, dateFormat, true)
+		}
+	}
 	s.render(w, r, "board", http.StatusOK, data)
 }
 

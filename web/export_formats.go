@@ -439,10 +439,11 @@ func (s *Server) collectExternal(ctx context.Context, b *Board, u *User, format 
 		if !ok || seconds <= 0 || seconds > 3600000 {
 			continue
 		}
-		entry := jsObject{{"timeSpentSeconds", seconds}}
-		if date := strOf(log["date"]); linearDay.MatchString(date) {
-			entry.set("started", date+"T00:00:00.000Z")
+		date := strOf(log["date"])
+		if parsed, err := time.Parse("2006-01-02", date); err != nil || parsed.Format("2006-01-02") != date {
+			continue
 		}
+		entry := jsObject{{"started", date + "T00:00:00.000+0000"}, {"timeSpentSeconds", seconds}}
 		if user := username[strOf(log["userId"])]; want.has("people") && user != "" {
 			entry.set("author", jsObject{{"name", user}})
 		}

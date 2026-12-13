@@ -1297,100 +1297,6 @@
               i.fa.fa-plus
               span  {{t $.L "createCustomField"}}
         each bf in .BoardFields
-          if .DefinitionEditable
-            template.js-pop-over-template(data-pop="edit-custom-field-{{.PickerIndex}}", data-title="{{t $.L `edit`}}")
-              form.js-edit-custom-field(data-field-id="{{.ID}}")
-                label
-                  | {{t $.L "name"}}
-                  input.js-field-name(type="text", name="name", value="{{.Name}}", maxlength="200", required)
-                if .CurrencyChoices
-                  label
-                    | {{t $.L "custom-field-currency-option"}}
-                    select.js-field-currency
-                      each currency in .CurrencyChoices
-                        if .Selected
-                          option(value="{{.ID}}", selected) {{.Name}}
-                        else
-                          option(value="{{.ID}}") {{.Name}}
-                if or (eq .Type "dropdown") (eq .Type "dropdownMultiSelect")
-                  fieldset.js-field-dropdown-options
-                    legend {{t $.L "custom-field-dropdown-options"}}
-                    each option in .DefinitionOptions
-                      input.js-field-dropdown-option(type="text", data-option-id="{{.ID}}", value="{{.Name}}", maxlength="1000", aria-label="{{t $.L `custom-field-dropdown-options`}}")
-                    input.js-field-dropdown-option.last(type="text", data-option-id="", maxlength="1000", placeholder="{{t $.L `custom-field-dropdown-options-placeholder`}}", aria-label="{{t $.L `custom-field-dropdown-options`}}")
-                if eq .Type "stringtemplate"
-                  label
-                    | {{t $.L "custom-field-stringtemplate-format"}}
-                    input(type="text", data-template-setting="stringtemplateFormat", value="{{.TemplateFormat}}", maxlength="8192")
-                  p.quiet {{t $.L "custom-field-stringtemplate-context-hint"}}
-                  label
-                    | {{t $.L "custom-field-stringtemplate-separator"}}
-                    input(type="text", data-template-setting="stringtemplateSeparator", value="{{.TemplateSeparator}}", maxlength="8192")
-                label
-                  if .ShowOnMinicard
-                    input(type="checkbox", name="showOnCard", checked)
-                  else
-                    input(type="checkbox", name="showOnCard")
-                  |  {{t $.L "show-field-on-card"}}
-                label
-                  if .AddToNewCards
-                    input(type="checkbox", name="automaticallyOnCard", checked)
-                  else
-                    input(type="checkbox", name="automaticallyOnCard")
-                  |  {{t $.L "automatically-field-on-card"}}
-                label
-                  if .AddToAllCards
-                    input(type="checkbox", name="alwaysOnCard", checked)
-                  else
-                    input(type="checkbox", name="alwaysOnCard")
-                  |  {{t $.L "always-field-on-card"}}
-                label
-                  if .ShowMinicardLabel
-                    input(type="checkbox", name="showLabelOnMiniCard", checked)
-                  else
-                    input(type="checkbox", name="showLabelOnMiniCard")
-                  |  {{t $.L "showLabel-field-on-card"}}
-                p.warning(role="alert", hidden)
-                button.primary.wide(type="submit") {{t $.L "save"}}
-                if or (eq .Type "number") (eq .Type "date")
-                  label
-                    if .ShowListTotal
-                      input(type="checkbox", name="showSumAtTopOfList", checked)
-                    else
-                      input(type="checkbox", name="showSumAtTopOfList")
-                    if eq .Type "date"
-                      |  {{t $.L "date-range-of-fields"}}
-                    else
-                      |  {{t $.L "showSum-field-on-list"}}
-                fieldset
-                  legend {{t $.L "custom-field-card-kinds"}}
-                  label
-                    if .StoryOnly
-                      input(type="checkbox", data-card-kind="story", checked)
-                    else
-                      input(type="checkbox", data-card-kind="story")
-                    |  {{t $.L "card-kind-story"}}
-                  label
-                    if .TaskOnly
-                      input(type="checkbox", data-card-kind="task", checked)
-                    else
-                      input(type="checkbox", data-card-kind="task")
-                    |  {{t $.L "card-kind-task"}}
-                if .AccessEditable
-                  label
-                    if .AdminOnly
-                      input(type="checkbox", name="adminOnly", checked)
-                    else
-                      input(type="checkbox", name="adminOnly")
-                    |  {{t $.L "admin-only-field"}}
-                  label
-                    if .ReadOnly
-                      input(type="checkbox", name="readOnly", checked)
-                    else
-                      input(type="checkbox", name="readOnly")
-                    |  {{t $.L "read-only-field"}}
-                if .DefinitionDeletable
-                  button.negate.wide.js-confirm-delete-custom-field(type="button", data-delete-popup="delete-custom-field-{{.PickerIndex}}", data-edit-popup="edit-custom-field-{{.PickerIndex}}") {{t $.L "delete"}}
           if .DefinitionDeletable
             template.js-pop-over-template(data-pop="delete-custom-field-{{.PickerIndex}}", data-title="{{t $.L `delete`}}")
               form.js-delete-custom-field(method="post", action="/b/{{$.Board.ID}}/cards/{{$.Card.ID}}/custom-fields/{{.ID}}/delete")
@@ -1629,6 +1535,101 @@
         li
           a.js-select-watch(href="/b/{{.Board.ID}}/watch?level=muted", up-method="post", up-target=".board-wrapper", data-level="muted") {{t $.L "muted"}}{{if eq .WatchLevel "muted"}} ✓{{end}}
           span.sub-name {{t $.L "muted-info"}}
+  each bf in .BoardFields
+    if .DefinitionEditable
+      template.js-pop-over-template(data-pop="edit-custom-field-{{.PickerIndex}}", data-title="{{t $.L `edit`}}")
+        form.js-edit-custom-field(data-field-id="{{.ID}}")
+          label
+            | {{t $.L "name"}}
+            input.js-field-name(type="text", name="name", value="{{.Name}}", maxlength="200", required)
+          if .CurrencyChoices
+            label
+              | {{t $.L "custom-field-currency-option"}}
+              select.js-field-currency
+                each currency in .CurrencyChoices
+                  if .Selected
+                    option(value="{{.ID}}", selected) {{.Name}}
+                  else
+                    option(value="{{.ID}}") {{.Name}}
+          if or (eq .Type "dropdown") (eq .Type "dropdownMultiSelect")
+            fieldset.js-field-dropdown-options
+              legend {{t $.L "custom-field-dropdown-options"}}
+              each option in .DefinitionOptions
+                input.js-field-dropdown-option(type="text", data-option-id="{{.ID}}", value="{{.Name}}", maxlength="1000", aria-label="{{t $.L `custom-field-dropdown-options`}}")
+              input.js-field-dropdown-option.last(type="text", data-option-id="", maxlength="1000", placeholder="{{t $.L `custom-field-dropdown-options-placeholder`}}", aria-label="{{t $.L `custom-field-dropdown-options`}}")
+          if eq .Type "stringtemplate"
+            label
+              | {{t $.L "custom-field-stringtemplate-format"}}
+              input(type="text", data-template-setting="stringtemplateFormat", value="{{.TemplateFormat}}", maxlength="8192")
+            p.quiet {{t $.L "custom-field-stringtemplate-context-hint"}}
+            label
+              | {{t $.L "custom-field-stringtemplate-separator"}}
+              input(type="text", data-template-setting="stringtemplateSeparator", value="{{.TemplateSeparator}}", maxlength="8192")
+          label
+            if .ShowOnMinicard
+              input(type="checkbox", name="showOnCard", checked)
+            else
+              input(type="checkbox", name="showOnCard")
+            |  {{t $.L "show-field-on-card"}}
+          label
+            if .AddToNewCards
+              input(type="checkbox", name="automaticallyOnCard", checked)
+            else
+              input(type="checkbox", name="automaticallyOnCard")
+            |  {{t $.L "automatically-field-on-card"}}
+          label
+            if .AddToAllCards
+              input(type="checkbox", name="alwaysOnCard", checked)
+            else
+              input(type="checkbox", name="alwaysOnCard")
+            |  {{t $.L "always-field-on-card"}}
+          label
+            if .ShowMinicardLabel
+              input(type="checkbox", name="showLabelOnMiniCard", checked)
+            else
+              input(type="checkbox", name="showLabelOnMiniCard")
+            |  {{t $.L "showLabel-field-on-card"}}
+          p.warning(role="alert", hidden)
+          button.primary.wide(type="submit") {{t $.L "save"}}
+          if or (eq .Type "number") (eq .Type "date")
+            label
+              if .ShowListTotal
+                input(type="checkbox", name="showSumAtTopOfList", checked)
+              else
+                input(type="checkbox", name="showSumAtTopOfList")
+              if eq .Type "date"
+                |  {{t $.L "date-range-of-fields"}}
+              else
+                |  {{t $.L "showSum-field-on-list"}}
+          fieldset
+            legend {{t $.L "custom-field-card-kinds"}}
+            label
+              if .StoryOnly
+                input(type="checkbox", data-card-kind="story", checked)
+              else
+                input(type="checkbox", data-card-kind="story")
+              |  {{t $.L "card-kind-story"}}
+            label
+              if .TaskOnly
+                input(type="checkbox", data-card-kind="task", checked)
+              else
+                input(type="checkbox", data-card-kind="task")
+              |  {{t $.L "card-kind-task"}}
+          if .AccessEditable
+            label
+              if .AdminOnly
+                input(type="checkbox", name="adminOnly", checked)
+              else
+                input(type="checkbox", name="adminOnly")
+              |  {{t $.L "admin-only-field"}}
+            label
+              if .ReadOnly
+                input(type="checkbox", name="readOnly", checked)
+              else
+                input(type="checkbox", name="readOnly")
+              |  {{t $.L "read-only-field"}}
+          if and $.Card .DefinitionDeletable
+            button.negate.wide.js-confirm-delete-custom-field(type="button", data-delete-popup="delete-custom-field-{{.PickerIndex}}", data-edit-popup="edit-custom-field-{{.PickerIndex}}") {{t $.L "delete"}}
   if .Card
     template.js-pop-over-template(data-pop="card-members", data-title="{{t $.L `cardMembersPopup-title`}}")
       .header

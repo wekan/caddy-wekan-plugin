@@ -213,7 +213,7 @@ func jiraImportTime(fields any, nested, flat string) (hours float64, present boo
 	}
 	seconds, ok := raw.(float64)
 	if !ok || !(seconds >= 0 && seconds <= 9007199254740991) || math.Trunc(seconds) != seconds {
-		return 0, false, errors.New("invalid Jira " + nested)
+		return 0, false, &methodError{"invalid-jira-time", "invalid Jira " + nested}
 	}
 	return seconds / 3600, true, nil
 }

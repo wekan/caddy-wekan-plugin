@@ -355,7 +355,15 @@ func formatJira(d extBoard) any {
 			f.set("timetracking", i.Timetracking)
 		}
 		if len(i.JiraWorklogs) > 0 {
-			f.set("worklog", jsObject{{"total", len(i.JiraWorklogs)}, {"worklogs", i.JiraWorklogs}})
+			total := 0.0
+			for _, row := range i.JiraWorklogs {
+				seconds, _ := toFloat(jsGet(row, "timeSpentSeconds"))
+				total += seconds
+			}
+			spent, _ := toFloat(jsGet(i.Timetracking, "timeSpentSeconds"))
+			if total <= spent {
+				f.set("worklog", jsObject{{"startAt", 0}, {"total", len(i.JiraWorklogs)}, {"maxResults", len(i.JiraWorklogs)}, {"worklogs", i.JiraWorklogs}})
+			}
 		}
 		if i.CreatedAt != "" {
 			f.set("created", i.CreatedAt)
