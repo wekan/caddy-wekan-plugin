@@ -102,45 +102,46 @@ type extComment struct {
 // includes is here, but custom fields (WeKan lets them out only after its
 // admin-only check) and Scrum fields (Weddy has no sprints yet).
 type extItem struct {
-	BacklogRank            *float64                  `json:"-"`
-	Blocked                bool                      `json:"-"`
-	BlockedReason          string                    `json:"-"`
-	ArchivedAt             string                    `json:"archivedAt,omitempty"`
-	Archived               bool                      `json:"archived,omitempty"`
-	ModifiedAt             string                    `json:"modifiedAt,omitempty"`
-	OpenProjectScalarTypes map[string]string         `json:"-"`
-	OpenProjectChoices     []openProjectExportChoice `json:"-"`
-	CustomFields           jsObject                  `json:"-"`
-	CardID                 string                    `json:"cardId"`
-	SwimlaneID             string                    `json:"-"`
-	ListID                 string                    `json:"listId"`
-	Title                  string                    `json:"title"`
-	Description            string                    `json:"description"`
-	ListTitle              string                    `json:"listTitle"`
-	SwimlaneTitle          string                    `json:"swimlaneTitle"`
-	DueAt                  string                    `json:"dueAt,omitempty"`
-	PortableDueComplete    *bool                     `json:"-"`
-	DueComplete            bool                      `json:"dueComplete,omitempty"`
-	Color                  string                    `json:"color,omitempty"`
-	LabelIDs               []string                  `json:"labelIds"`
-	Labels                 []string                  `json:"labels"`
-	StartAt                string                    `json:"startAt,omitempty"`
-	ReceivedAt             string                    `json:"-"`
-	ReminderAt             string                    `json:"-"`
-	SplitDone              bool                      `json:"-"`
-	CardKind               string                    `json:"-"`
-	EndAt                  string                    `json:"endAt,omitempty"`
-	CreatedAt              string                    `json:"createdAt,omitempty"`
-	Recurrence             string                    `json:"recurrence,omitempty"`
-	Owner                  string                    `json:"owner,omitempty"`
-	Assignees              []string                  `json:"assignees,omitempty"`
-	Creator                string                    `json:"creator,omitempty"`
-	RequestedBy            string                    `json:"requestedBy,omitempty"`
-	ParentCardID           string                    `json:"parentCardId,omitempty"`
-	Dependencies           []extDependency           `json:"dependencies,omitempty"`
-	SpentTime              float64                   `json:"spentTime,omitempty"`
-	Comments               []extComment              `json:"comments,omitempty"`
-	Checklists             []extChecklist            `json:"checklists,omitempty"`
+	BacklogRank              *float64                  `json:"-"`
+	Blocked                  bool                      `json:"-"`
+	BlockedReason            string                    `json:"-"`
+	ArchivedAt               string                    `json:"archivedAt,omitempty"`
+	Archived                 bool                      `json:"archived,omitempty"`
+	ModifiedAt               string                    `json:"modifiedAt,omitempty"`
+	OpenProjectSourceUpdated string                    `json:"-"`
+	OpenProjectScalarTypes   map[string]string         `json:"-"`
+	OpenProjectChoices       []openProjectExportChoice `json:"-"`
+	CustomFields             jsObject                  `json:"-"`
+	CardID                   string                    `json:"cardId"`
+	SwimlaneID               string                    `json:"-"`
+	ListID                   string                    `json:"listId"`
+	Title                    string                    `json:"title"`
+	Description              string                    `json:"description"`
+	ListTitle                string                    `json:"listTitle"`
+	SwimlaneTitle            string                    `json:"swimlaneTitle"`
+	DueAt                    string                    `json:"dueAt,omitempty"`
+	PortableDueComplete      *bool                     `json:"-"`
+	DueComplete              bool                      `json:"dueComplete,omitempty"`
+	Color                    string                    `json:"color,omitempty"`
+	LabelIDs                 []string                  `json:"labelIds"`
+	Labels                   []string                  `json:"labels"`
+	StartAt                  string                    `json:"startAt,omitempty"`
+	ReceivedAt               string                    `json:"-"`
+	ReminderAt               string                    `json:"-"`
+	SplitDone                bool                      `json:"-"`
+	CardKind                 string                    `json:"-"`
+	EndAt                    string                    `json:"endAt,omitempty"`
+	CreatedAt                string                    `json:"createdAt,omitempty"`
+	Recurrence               string                    `json:"recurrence,omitempty"`
+	Owner                    string                    `json:"owner,omitempty"`
+	Assignees                []string                  `json:"assignees,omitempty"`
+	Creator                  string                    `json:"creator,omitempty"`
+	RequestedBy              string                    `json:"requestedBy,omitempty"`
+	ParentCardID             string                    `json:"parentCardId,omitempty"`
+	Dependencies             []extDependency           `json:"dependencies,omitempty"`
+	SpentTime                float64                   `json:"spentTime,omitempty"`
+	Comments                 []extComment              `json:"comments,omitempty"`
+	Checklists               []extChecklist            `json:"checklists,omitempty"`
 	// Timetracking is what WeKan's collect() gives the Jira export: the time
 	// spent in seconds (models/lib/jiraTimeTracking.js).
 	Timetracking                      jsObject   `json:"timetracking,omitempty"`
@@ -460,7 +461,7 @@ func (s *Server) collectExternal(ctx context.Context, b *Board, u *User, format 
 	var jiraTimeIds [2]string
 	var taigaPointsField string
 	var nativeJiraFields map[string]bool
-	if (format == "meistertask" || format == "todoist" || format == "deck" || format == "todotxt" || format == "kanri" || format == "nullboard" || format == "markdown" || format == "leo" || format == "opml" || format == "taskwarrior" || format == "github" || format == "gitea" || format == "forgejo" || format == "gitlab" || format == "openproject" || format == "kanboard" || format == "orgmode" || format == "trello" || format == "trellozip" || format == "asana" || format == "zenkit" || format == "linear" || format == "quire" || format == "pivotal" || format == "redmine" || format == "clickup" || format == "ticktick" || format == "notion" || format == "focalboard" || format == "obsidian" || format == "vikunja" || format == "tasksorg" || format == "superproductivity" || format == "planner" || format == "teamwork" || format == "monday" || format == "businessmap" || format == "wrike" || format == "azuredevops" || format == "mslists" || format == "jira" || format == "taiga") && want.has("custom-fields") {
+	if (format == "meistertask" || format == "todoist" || format == "deck" || format == "todotxt" || format == "kanri" || format == "nullboard" || format == "markdown" || format == "leo" || format == "opml" || format == "taskwarrior" || format == "github" || format == "gitea" || format == "forgejo" || format == "gitlab" || format == "openproject" || format == "kanboard" || format == "orgmode" || format == "trello" || format == "trellozip" || format == "asana" || format == "zenkit" || format == "linear" || format == "quire" || format == "pivotal" || format == "redmine" || format == "clickup" || format == "ticktick" || format == "notion" || format == "focalboard" || format == "obsidian" || format == "vikunja" || format == "tasksorg" || format == "superproductivity" || format == "planner" || format == "teamwork" || format == "monday" || format == "businessmap" || format == "wrike" || format == "azuredevops" || format == "mslists" || format == "jira" || format == "taiga") && (want.has("custom-fields") || (format == "openproject" && want.has("dates"))) {
 		exportFields = s.fieldReaderFor(ctx, b, u)
 		if format == "taiga" && want.has("scrum") {
 			settings := asM(bdoc["scrum"])
@@ -623,7 +624,22 @@ func (s *Server) collectExternal(ctx context.Context, b *Board, u *User, format 
 				it.BlockedReason = anon.text(strOf(flow["blockedReason"]))
 			}
 		}
-		if exportFields != nil {
+		if format == "openproject" && want.has("dates") && exportFields != nil {
+			for _, field := range fieldValues(c) {
+				id := docString(field, "_id")
+				definition := exportFields.defs[id]
+				if !exportFields.mayRead(id) || docString(definition, "name") != "OpenProject last updated" ||
+					strOf(asM(definition["settings"])["openProjectScalarType"]) != "" {
+					continue
+				}
+				stamp := strOf(field["value"])
+				if _, err := time.Parse(time.RFC3339Nano, stamp); err == nil {
+					it.OpenProjectSourceUpdated = stamp
+					break
+				}
+			}
+		}
+		if exportFields != nil && want.has("custom-fields") {
 			excluded := nativeJiraFields
 			if format == "openproject" {
 				excluded = map[string]bool{}

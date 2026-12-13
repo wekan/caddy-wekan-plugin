@@ -365,6 +365,21 @@ func (g *generalImport) cards(b *Board, tasks []any, columns []string, doc any) 
 		g.losses = append(g.losses, importUnsupportedObj(u.Path, u.Reason))
 	}
 	fieldIDs := map[string]string{}
+	var sourceUpdatedID string
+	if g.source == "openproject" {
+		for _, task := range tasks {
+			if jsGet(task, "openProjectOriginalUpdated") == nil {
+				continue
+			}
+			sourceUpdatedID = randomID()
+			if _, err := s.db.Collection("customFields").InsertOne(ctx, bson.M{
+				"_id": sourceUpdatedID, "boardIds": bson.A{b.ID}, "name": "OpenProject last updated", "type": "text",
+			}); err != nil {
+				return err
+			}
+			break
+		}
+	}
 	storyPointsID := ""
 	for _, f := range fields.Fields {
 		id := randomID()
@@ -474,6 +489,9 @@ func (g *generalImport) cards(b *Board, tasks []any, columns []string, doc any) 
 				value = time.Time(date)
 			}
 			values = append(values, bson.M{"_id": fieldIDs[v.Name], "value": value}) // inserted, not a filter
+		}
+		if updated, ok := jsGet(task, "openProjectOriginalUpdated").(string); ok && sourceUpdatedID != "" {
+			values = append(values, bson.M{"_id": sourceUpdatedID, "value": updated})
 		}
 		if g.jiraEstimateField != "" {
 			if value, present := jsLookup(task, "jira_estimate"); present {

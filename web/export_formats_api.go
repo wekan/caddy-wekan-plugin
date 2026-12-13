@@ -8,6 +8,7 @@ import (
 	"slices"
 	"strconv"
 	"strings"
+	"time"
 )
 
 // The issue trackers' and boards' JSON - NextCloud Deck, Kanboard,
@@ -401,6 +402,14 @@ func readOpenProjectExportChoice(id string, definition map[string]any, value any
 	return choice, choice.Selected != nil
 }
 
+func openProjectWorkSeconds(value any) (string, bool) {
+	hours, ok := toFloat(value)
+	if !ok || hours < 0 || hours > 1e12 || math.IsNaN(hours) {
+		return "", false
+	}
+	return "PT" + strconv.FormatFloat(math.Round(hours*3600), 'f', 0, 64) + "S", true
+}
+
 func formatOpenProject(d extBoard) any {
 	ids, positions := map[string]int{}, map[string]int{}
 	var ranked []extItem
@@ -492,6 +501,10 @@ func formatOpenProject(d extBoard) any {
 		entry.set("startDate", jsOptional(item.StartAt))
 		entry.set("createdAt", jsOptional(item.CreatedAt))
 		entry.set("updatedAt", jsOptional(item.ModifiedAt))
+		if item.OpenProjectSourceUpdated != "" {
+			entry.set("updatedAt", item.OpenProjectSourceUpdated)
+		}
+		entry.set("wekanListName", jsOptional(item.ListTitle))
 		entry.set("wekanEndAt", jsOptional(item.EndAt))
 		entry.set("wekanRecurrence", jsOptional(item.Recurrence))
 		entry.set("wekanReceivedAt", jsOptional(item.ReceivedAt))
@@ -541,14 +554,48 @@ func formatOpenProject(d extBoard) any {
 		if item.SpentTime > 0 && item.SpentTime <= math.MaxFloat64/10000 {
 			entry.set("spentTime", "PT"+jsNumber(jsRound(item.SpentTime*10000)/10000)+"H")
 		}
-		if hours, ok := toFloat(jsGet(item.CustomFields, "Estimated time (hours)")); ok && hours >= 0 && hours <= math.MaxFloat64/100 {
-			entry.set("estimatedTime", "PT"+strconv.FormatFloat(jsRound(hours*100)/100, 'f', -1, 64)+"H")
+		for _, effort := range []struct{ remote, local string }{
+			{"estimatedTime", "Estimated time (hours)"}, {"remainingTime", "Remaining time (hours)"},
+			{"derivedEstimatedTime", "Total estimated time (hours)"}, {"derivedRemainingTime", "Total remaining time (hours)"},
+		} {
+			value := jsGet(item.CustomFields, effort.local)
+			if duration, ok := openProjectWorkSeconds(value); ok {
+				entry.set(effort.remote, duration)
+			}
 		}
-		if progress, ok := toFloat(jsGet(item.CustomFields, "Progress (%)")); ok && progress >= 0 && progress <= 100 {
-			entry.set("percentageDone", progress)
+		for _, progress := range []struct{ remote, local string }{
+			{"percentageDone", "Progress (%)"}, {"derivedPercentageDone", "Total progress (%)"},
+		} {
+			if value, ok := toFloat(jsGet(item.CustomFields, progress.local)); ok && value >= 0 && value <= 100 {
+				entry.set(progress.remote, value)
+			}
 		}
-		if hours, ok := toFloat(jsGet(item.CustomFields, "Remaining time (hours)")); ok && hours >= 0 && hours <= math.MaxFloat64/100 {
-			entry.set("remainingTime", "PT"+strconv.FormatFloat(jsRound(hours*100)/100, 'f', -1, 64)+"H")
+		for _, field := range []struct{ remote, local string }{
+			{"scheduleManually", "OpenProject manual scheduling"}, {"ignoreNonWorkingDays", "OpenProject allow non-working days"},
+		} {
+			if value, ok := jsGet(item.CustomFields, field.local).(bool); ok {
+				entry.set(field.remote, value)
+			}
+		}
+		for _, field := range []struct{ remote, local string }{
+			{"derivedStartDate", "Derived start date"}, {"derivedDueDate", "Derived due date"},
+		} {
+			if stamp := strOf(jsGet(item.CustomFields, field.local)); len(stamp) >= 10 {
+				if _, err := time.Parse("2006-01-02", stamp[:10]); err == nil {
+					entry.set(field.remote, stamp[:10])
+				}
+			}
+		}
+		if duration := strOf(jsGet(item.CustomFields, "OpenProject scheduled duration")); duration != "" {
+			if _, ok := isoDurationHours(duration, 1); ok {
+				entry.set("duration", duration)
+			}
+		}
+		if position, ok := toFloat(jsGet(item.CustomFields, "OpenProject backlog position")); ok {
+			entry.set("wekanSourceBacklogPosition", position)
+		}
+		if path := strOf(jsGet(item.CustomFields, "OpenProject source workspace path")); openProjectWorkspacePath.MatchString(path) {
+			entry.set("wekanSourceWorkspace", path)
 		}
 		for _, effort := range []struct{ remote, local string }{
 			{"estimatedTime", "Estimated time (hours)"}, {"remainingTime", "Remaining time (hours)"}, {"percentageDone", "Progress (%)"},
@@ -607,6 +654,21 @@ func formatOpenProject(d extBoard) any {
 				links.set(field.key, rows)
 				if len(rows) == 1 && field.legacy != "" {
 					links.set(field.legacy, rows[0])
+				}
+			}
+		}
+		for _, field := range []struct{ key, name string }{
+			{"budget", "OpenProject budget name"}, {"project", "OpenProject workspace name"},
+			{"status", "OpenProject work package status"}, {"type", "OpenProject work package type"},
+			{"category", "OpenProject work package category"},
+		} {
+			if title := strOf(jsGet(item.CustomFields, field.name)); title != "" {
+				links.set(field.key, jsObject{{"title", title}})
+				if field.key == "category" {
+					if categories, ok := jsGet(links, "categories").([]jsObject); ok && len(categories) == 1 &&
+						jsGet(categories[0], "title") == title {
+						links.del("categories")
+					}
 				}
 			}
 		}

@@ -17,6 +17,8 @@ import (
 
 const openProjectSourceParentField = "OpenProject source parent path"
 
+var openProjectWorkspacePath = regexp.MustCompile(`^/api/v3/(projects|workspaces)/[1-9][0-9]{0,15}$`)
+
 var openProjectSourceParentPath = regexp.MustCompile(`^/api/v3/work_packages/[1-9][0-9]{0,15}$`)
 
 func init() { importParsers["openproject"] = parseOpenProject }
@@ -54,6 +56,9 @@ func isoDurationHours(v any, scale float64) (float64, bool) {
 	}
 	if total > math.MaxFloat64/scale {
 		return 0, false
+	}
+	if scale == 1 {
+		return total, true
 	}
 	return jsRound(total*scale) / scale, true
 }
@@ -288,7 +293,7 @@ func parseOpenProject(data any) (jsObject, error) {
 				if percentage, ok := value.(float64); ok {
 					custom.set(effort.local, percentage)
 				}
-			} else if hours, ok := isoDurationHours(value, 100); ok {
+			} else if hours, ok := isoDurationHours(value, 1); ok {
 				custom.set(effort.local, hours)
 			}
 		}
@@ -524,7 +529,7 @@ func parseOpenProject(data any) (jsObject, error) {
 			t.set("requested_by", a)
 		}
 		t.set("tags", tags)
-		addOpenProjectSourceFields(&custom, wp, links)
+		addOpenProjectSourceFields(&custom, &scalarTypes, wp, links)
 		t.set("custom_fields", custom)
 		t.set("openProjectScalarTypes", scalarTypes)
 		t.set("openProjectChoiceOptions", choiceOptions)
@@ -700,11 +705,10 @@ func pruneOpenProjectTasks(doc *jsObject, fields []string) {
 	}
 }
 
-func addOpenProjectSourceFields(custom *jsObject, wp, links any) {
+func addOpenProjectSourceFields(custom, scalarTypes *jsObject, wp, links any) {
 	for _, field := range []struct{ key, name string }{
 		{"displayId", "OpenProject work package identifier"}, {"originSource", "OpenProject origin source"},
-		{"originId", "OpenProject origin identifier"}, {"derivedStartDate", "Derived start date"},
-		{"derivedDueDate", "Derived due date"}, {"parentDisplayId", "OpenProject source parent identifier"},
+		{"originId", "OpenProject origin identifier"}, {"parentDisplayId", "OpenProject source parent identifier"},
 	} {
 		value := strOf(jsGet(wp, field.key))
 		if value == "" && field.key == "parentDisplayId" {
@@ -717,8 +721,14 @@ func addOpenProjectSourceFields(custom *jsObject, wp, links any) {
 	for _, field := range []struct{ key, name string }{
 		{"type", "OpenProject work package type"}, {"budget", "OpenProject budget name"},
 		{"projectPhaseDefinition", "OpenProject phase definition name"}, {"author", openProjectPeopleFields[2]},
+		{"project", "OpenProject workspace name"}, {"status", "OpenProject work package status"},
+		{"category", "OpenProject work package category"},
 	} {
-		if title, ok := halTitle(jsGet(links, field.key)); ok {
+		title, _ := halTitle(jsGet(links, field.key))
+		if title == "" && (field.key == "status" || field.key == "type") {
+			title = strOf(jsGet(wp, field.key))
+		}
+		if jsTrim(title) != "" {
 			custom.set(field.name, title)
 		}
 	}
@@ -728,19 +738,48 @@ func addOpenProjectSourceFields(custom *jsObject, wp, links any) {
 			custom.set(openProjectPeopleFields[index], href)
 		}
 	}
+	path := strOf(jsGet(wp, "wekanSourceWorkspace"))
+	if path == "" {
+		path = strOf(jsGet(jsGet(links, "project"), "href"))
+	}
+	if openProjectWorkspacePath.MatchString(path) {
+		custom.set("OpenProject source workspace path", path)
+	}
+	for _, date := range []struct{ key, name string }{{"derivedStartDate", "Derived start date"}, {"derivedDueDate", "Derived due date"}} {
+		if value, err := time.Parse("2006-01-02", strOf(jsGet(wp, date.key))); err == nil {
+			custom.set(date.name, jsDate(value))
+			scalarTypes.set(date.name, "Date")
+		}
+	}
 	if duration := strOf(jsGet(wp, "duration")); duration != "" {
-		if _, ok := isoDurationHours(duration, 1e12); ok {
+		if _, ok := isoDurationHours(duration, 1); ok {
 			custom.set("OpenProject scheduled duration", duration)
 		}
 	}
-	if hours, ok := isoDurationHours(jsGet(wp, "derivedEstimatedTime"), 1e12); ok {
-		custom.set("Total estimated time (hours)", hours)
+	for _, effort := range []struct{ key, name string }{
+		{"derivedEstimatedTime", "Total estimated time (hours)"}, {"derivedRemainingTime", "Total remaining time (hours)"},
+	} {
+		if hours, ok := isoDurationHours(jsGet(wp, effort.key), 1); ok {
+			custom.set(effort.name, hours)
+		}
 	}
-	if value, ok := jsGet(wp, "readonly").(bool); ok {
-		custom.set("OpenProject read-only status", value)
+	if progress, ok := toFloat(jsGet(wp, "derivedPercentageDone")); ok && progress >= 0 && progress <= 100 {
+		custom.set("Total progress (%)", progress)
 	}
-	if position, ok := toFloat(jsGet(wp, "position")); ok && position >= 0 && position <= 1e12 && math.Trunc(position) == position {
-		custom.set("OpenProject backlog position", position)
+	for _, flag := range []struct{ key, name string }{
+		{"readonly", "OpenProject read-only status"}, {"scheduleManually", "OpenProject manual scheduling"},
+		{"ignoreNonWorkingDays", "OpenProject allow non-working days"},
+	} {
+		if value, ok := jsGet(wp, flag.key).(bool); ok {
+			custom.set(flag.name, value)
+		}
+	}
+	position := jsGet(wp, "wekanSourceBacklogPosition")
+	if position == nil {
+		position = jsGet(wp, "position")
+	}
+	if value, ok := toFloat(position); ok && value >= 0 && value <= 1e12 && math.Trunc(value) == value {
+		custom.set("OpenProject backlog position", value)
 	}
 }
 

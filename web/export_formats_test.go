@@ -1762,7 +1762,7 @@ func TestOpenProjectNativeEstimateRoundTrip(t *testing.T) {
 		{CardID: "second", CustomFields: jsObject{{"Estimated time (hours)", -1}, {"Progress (%)", 101}, {"Story points", "unset"}}},
 	}}
 	raw := jsJSON(formatOpenProject(d), "")
-	if !bytes.Contains(raw, []byte(`"estimatedTime":"PT1.25H","percentageDone":50,"storyPoints":0`)) ||
+	if !bytes.Contains(raw, []byte(`"estimatedTime":"PT4500S","percentageDone":50,"storyPoints":0`)) ||
 		bytes.Count(raw, []byte(`"storyPoints"`)) != 1 || bytes.Count(raw, []byte(`"percentageDone"`)) != 1 ||
 		bytes.Count(raw, []byte(`"estimatedTime"`)) != 1 {
 		t.Fatalf("native estimate fields: %s", raw)

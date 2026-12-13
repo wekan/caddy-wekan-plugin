@@ -797,7 +797,14 @@ func TestImportOpenProjectPlanning(t *testing.T) {
 		t.Fatalf("story points estimate: %v / %v", estimate, settings)
 	}
 	values, _ := card["customFields"].(bson.A)
-	if len(values) != 1 || asM(values[0])["_id"] != estimate["_id"] || asM(values[0])["value"] != float64(0) {
+	foundZero := false
+	for _, value := range values {
+		field := asM(value)
+		if field["_id"] == estimate["_id"] && field["value"] == float64(0) {
+			foundZero = true
+		}
+	}
+	if !foundZero {
 		t.Fatalf("zero story points: %v", values)
 	}
 
