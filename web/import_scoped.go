@@ -384,7 +384,10 @@ func (si *scopedImporter) importCards(ctx context.Context) error {
 		}
 	}
 	sorts := sortsAfter(sortsOfDocs(siblings), target, len(cards))
-	fieldMap := si.customFieldMap(ctx)
+	fieldMap, err := si.customFieldMap(ctx)
+	if err != nil {
+		return err
+	}
 	members := map[string]bool{}
 	for _, m := range b.Members {
 		members[m.UserID] = m.IsActive
@@ -500,6 +503,12 @@ func (si *scopedImporter) importCards(ctx context.Context) error {
 				}
 			}
 		}
+		if si.source == "openproject-scoped" && si.want.has("dates") {
+			if value, ok := c["openProjectOriginalUpdated"].(string); ok && fieldMap["openProjectOriginalUpdated"] != "" {
+				values, _ := doc["customFields"].(bson.A)
+				doc["customFields"] = append(values, bson.M{"_id": fieldMap["openProjectOriginalUpdated"], "value": value})
+			}
+		}
 		if _, err := si.s.db.Collection("cards").InsertOne(ctx, doc); err != nil {
 			return err
 		}
@@ -583,25 +592,50 @@ func (si *scopedImporter) importCards(ctx context.Context) error {
 
 // customFieldMap is _customFieldMap: an imported field is the board's of
 // the same name.
-func (si *scopedImporter) customFieldMap(ctx context.Context) map[string]string {
+func (si *scopedImporter) customFieldMap(ctx context.Context) (map[string]string, error) {
 	out := map[string]string{}
-	if !si.want.has("custom-fields") {
-		return out
+	if !si.want.has("custom-fields") && si.source != "openproject-scoped" {
+		return out, nil
 	}
 	incoming := si.rows("customFields")
 	if len(incoming) == 0 {
-		return out
+		return out, nil
 	}
-	byName := map[string]string{}
-	for _, d := range si.docs(ctx, "customFields", bson.M{"boardIds": si.board.ID}, false) {
-		byName[strOf(d["name"])] = strOf(d["_id"])
-	}
+	existing := si.docs(ctx, "customFields", bson.M{"boardIds": si.board.ID}, false)
 	for _, f := range incoming {
-		if n, ok := byName[rowStr(f, "name")]; ok {
-			out[rowStr(f, "_id")] = n
+		name, kind := rowStr(f, "name"), rowStr(f, "type")
+		id := rowStr(f, "_id")
+		if id == "openProjectOriginalUpdated" && !si.want.has("dates") ||
+			id != "openProjectOriginalUpdated" && !si.want.has("custom-fields") {
+			continue
+		}
+		settings := asM(f["settings"])
+		for _, d := range existing {
+			if strOf(d["name"]) != name {
+				continue
+			}
+			if si.source == "openproject-scoped" {
+				current := asM(d["settings"])
+				if strOf(d["type"]) != kind || current["openProjectDateOnly"] != settings["openProjectDateOnly"] ||
+					current["openProjectScalarType"] != settings["openProjectScalarType"] ||
+					current["openProjectLink"] != settings["openProjectLink"] ||
+					current["openProjectFormattable"] != settings["openProjectFormattable"] {
+					continue
+				}
+			}
+			out[id] = strOf(d["_id"])
+		}
+		if out[id] == "" && si.source == "openproject-scoped" && si.board.AdminOf(si.u.ID) {
+			newID := randomID()
+			_, err := si.s.db.Collection("customFields").InsertOne(ctx, bson.M{"_id": newID, "name": name,
+				"type": kind, "boardIds": bson.A{si.board.ID}, "settings": settings})
+			if err != nil {
+				return nil, err
+			}
+			out[id] = newID
 		}
 	}
-	return out
+	return out, nil
 }
 
 func (si *scopedImporter) importChecklists(ctx context.Context) error {
@@ -796,12 +830,12 @@ func (s *Server) importScopedInto(r *http.Request, u *User, b *Board, t scopedTa
 	return counts, err
 }
 
-func scopedOpenProjectDocument(parsed jsObject) map[string]any {
+func scopedOpenProjectDocument(parsed jsObject, want exportWant) map[string]any {
 	tasks := importTasks(parsed)
 	fields := planImportedCustomFields(tasks).Fields
 	definitions := make([]any, 0, len(fields))
 	for _, field := range fields {
-		row := map[string]any{"_id": field.Name, "name": field.Name, "type": field.Type}
+		row := map[string]any{"_id": field.Name, "name": field.Name, "type": field.Type, "settings": openProjectScalarSettings(field.OpenProjectScalar)}
 		definitions = append(definitions, row)
 	}
 	cards := make([]any, 0, len(tasks))
@@ -814,13 +848,21 @@ func scopedOpenProjectDocument(parsed jsObject) map[string]any {
 			*rows = append(*rows, map[string]any{"_id": id, key: id})
 		}
 	}
+	if want.has("dates") {
+		for _, task := range tasks {
+			if jsGet(task, "openProjectOriginalUpdated") != nil {
+				definitions = append(definitions, map[string]any{"_id": "openProjectOriginalUpdated", "name": "OpenProject last updated", "type": "text"})
+				break
+			}
+		}
+	}
 	for i, task := range tasks {
 		plan := planImportedTask(task, nil, allowedColors, nil)
 		card := map[string]any{}
 		for _, field := range plan.Card {
 			value := field.Value
 			if date, ok := value.(jsDate); ok {
-				value = time.Time(date).UTC().Format(time.RFC3339Nano)
+				value = time.Time(date).UTC().Format("2006-01-02T15:04:05.000Z")
 			}
 			card[field.Key] = value
 		}
@@ -855,9 +897,12 @@ func scopedOpenProjectDocument(parsed jsObject) map[string]any {
 		for _, value := range importedCustomFieldValues(task, fields) {
 			raw := value.Value
 			if date, ok := raw.(jsDate); ok {
-				raw = time.Time(date).UTC().Format(time.RFC3339Nano)
+				raw = time.Time(date).UTC().Format("2006-01-02T15:04:05.000Z")
 			}
 			values = append(values, map[string]any{"_id": value.Name, "value": raw})
+		}
+		if value := jsGet(task, "openProjectOriginalUpdated"); value != nil && want.has("dates") {
+			card["openProjectOriginalUpdated"] = value
 		}
 		card["customFields"] = values
 		cards = append(cards, card)
@@ -954,7 +999,7 @@ func (s *Server) methodImportScoped(r *http.Request, u *User, raw []json.RawMess
 		if err != nil {
 			return nil, err
 		}
-		doc = scopedOpenProjectDocument(parsed)
+		doc = scopedOpenProjectDocument(parsed, want)
 		source = "openproject-scoped"
 	}
 	if f, has := doc["_format"]; has && f != nil && f != "wekan-board-1.0.0" {
@@ -965,7 +1010,11 @@ func (s *Server) methodImportScoped(r *http.Request, u *User, raw []json.RawMess
 		return nil, &methodError{"import-too-large", "Import/export limit exceeded"}
 	}
 	safe, _ := clean.(map[string]any)
-	counts, err := s.importScopedInto(r, u, &b, t, safe, want, "method:importScoped", nil)
+	placementSource := "method:importScoped"
+	if source == "openproject-scoped" {
+		placementSource = source
+	}
+	counts, err := s.importScopedInto(r, u, &b, t, safe, want, placementSource, nil)
 	var pe errImportPlacement
 	if errors.As(err, &pe) {
 		return nil, &methodError{"error-import-placement", pe.Error()}

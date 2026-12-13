@@ -587,6 +587,20 @@ type importFieldsPlan struct {
 	Unsupported []importUnsupported `json:"unsupported"`
 }
 
+func openProjectScalarSettings(typ string) map[string]any {
+	switch typ {
+	case "Date":
+		return map[string]any{"openProjectDateOnly": true}
+	case "Link":
+		return map[string]any{"openProjectLink": true}
+	case "Formattable":
+		return map[string]any{"openProjectFormattable": true}
+	case "Integer", "Float", "Boolean", "String", "DateTime":
+		return map[string]any{"openProjectScalarType": typ}
+	}
+	return map[string]any{}
+}
+
 func openProjectScalarLocalType(typ string) string {
 	switch typ {
 	case "Integer", "Float":

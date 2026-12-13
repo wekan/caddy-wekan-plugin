@@ -372,6 +372,7 @@ func parseOpenProject(data any) (jsObject, error) {
 		t.setDefined("date_creation", v, def)
 		if updated, err := time.Parse(time.RFC3339Nano, strOf(jsGet(wp, "updatedAt"))); err == nil {
 			t.set("date_modified", jsDate(updated))
+			t.set("openProjectOriginalUpdated", jsGet(wp, "updatedAt"))
 		}
 		if received, err := time.Parse(time.RFC3339Nano, strOf(jsGet(wp, "wekanReceivedAt"))); err == nil {
 			t.set("date_received", jsDate(received))

@@ -366,17 +366,7 @@ func (g *generalImport) cards(b *Board, tasks []any, columns []string, doc any) 
 	storyPointsID := ""
 	for _, f := range fields.Fields {
 		id := randomID()
-		settings := bson.M{}
-		switch f.OpenProjectScalar {
-		case "Date":
-			settings["openProjectDateOnly"] = true
-		case "Link":
-			settings["openProjectLink"] = true
-		case "Formattable":
-			settings["openProjectFormattable"] = true
-		case "Integer", "Float", "Boolean", "String", "DateTime":
-			settings["openProjectScalarType"] = f.OpenProjectScalar
-		}
+		settings := openProjectScalarSettings(f.OpenProjectScalar)
 		if g.source == "jira" && f.Type == "number" {
 			for _, estimate := range jiraImportTimeEstimates {
 				if f.Name == estimate.name {
