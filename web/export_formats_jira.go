@@ -540,14 +540,33 @@ func formatJira(d extBoard) any {
 	board.set("name", d.Board.Title)
 	out := jsObject{}
 	if d.JiraPlanningCatalog {
-		var catalog []jsObject
+		var catalog, snapshots []jsObject
 		for _, sprint := range d.Sprints {
-			if row := sprints[strOf(sprint["_id"])]; jsGet(row, "state") == "future" {
+			row := sprints[strOf(sprint["_id"])]
+			switch jsGet(row, "state") {
+			case "future":
 				catalog = append(catalog, row)
+			case "closed":
+				if sprint["startSnapshot"] != nil || sprint["closeSnapshot"] != nil {
+					continue
+				}
+				row = append(jsObject{}, row...)
+				row.del("startDate")
+				if start := isoDate(sprint["plannedStart"]); start != "" {
+					row.set("startDate", start)
+				}
+				if activated := isoDate(sprint["startedAt"]); activated != "" && activated != isoDate(sprint["plannedStart"]) {
+					row.set("activatedDate", activated)
+				}
+				catalog = append(catalog, row)
+				snapshots = append(snapshots, jsObject{{"id", jsGet(row, "id")}, {"metadataOnly", true}})
 			}
 		}
 		if len(catalog) > 0 {
 			out.set("jiraProjectSprints", catalog)
+		}
+		if len(snapshots) > 0 {
+			out.set("wekanSprintSnapshots", snapshots)
 		}
 	}
 	out.set("board", board)

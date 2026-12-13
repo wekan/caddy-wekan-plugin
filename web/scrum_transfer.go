@@ -975,6 +975,14 @@ func (g *generalImport) importExternalSprints(boardID string, doc any) error {
 		row := bson.M{"_id": id, "boardId": boardID, "name": name, "state": "planned", // document, not a filter
 			"revision": int32(1), "incarnation": randomID(), "createdBy": g.u.ID,
 			"updatedBy": g.u.ID, "createdAt": g.now, "updatedAt": g.now}
+		if g.source == "jira" && jsGet(sprint, "metadataOnly") == true {
+			row["state"] = "closed"
+			for _, key := range []string{"startedAt", "completedAt"} {
+				if at, ok := importedDate(jsGet(sprint, key)); ok {
+					row[key] = at
+				}
+			}
+		}
 		if recordID != "" {
 			row["provenance"] = bson.M{"system": g.source, "recordId": recordID}
 		}

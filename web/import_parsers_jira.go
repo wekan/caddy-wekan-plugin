@@ -411,19 +411,36 @@ func parseJira(data any) (jsObject, error) {
 	}
 	releases, sprints := []any{}, []any{}
 	sprintStates := map[string]string{}
-	if catalog, ok := jsGet(data, "jiraProjectSprints").([]any); ok {
-		for _, raw := range catalog {
-			record := jiraSprintRecord(raw)
-			if jsGet(record, "state") != "future" {
-				continue
-			}
-			id := strOf(jsGet(record, "recordId"))
-			if sprintStates[id] == "" {
-				sprintStates[id] = "future"
-				sprints = append(sprints, record)
+	metadataOnly := map[string]bool{}
+	if snapshots, ok := jsGet(data, "wekanSprintSnapshots").([]any); ok {
+		for _, snapshot := range snapshots {
+			if jsGet(snapshot, "metadataOnly") == true {
+				metadataOnly[jiraIssueID(jsGet(snapshot, "id"))] = true
 			}
 		}
 	}
+	if catalog, ok := jsGet(data, "jiraProjectSprints").([]any); ok {
+		for _, raw := range catalog {
+			record := jiraSprintRecord(raw)
+			id, state := strOf(jsGet(record, "recordId")), strOf(jsGet(record, "state"))
+			if id == "" || sprintStates[id] != "" {
+				continue
+			}
+			if state == "closed" && metadataOnly[id] {
+				record.set("metadataOnly", true)
+				if _, valid := importedDate(jiraImportDate(jsGet(raw, "activatedDate"))); valid {
+					record.set("startedAt", jiraImportDate(jsGet(raw, "activatedDate")))
+				} else {
+					record.set("startedAt", jsGet(record, "plannedStart"))
+				}
+			} else if state != "future" {
+				continue
+			}
+			sprintStates[id] = state
+			sprints = append(sprints, record)
+		}
+	}
+
 	var closedSprints []jsObject
 	seenReleases := map[string]bool{}
 	addRelease := func(version any) string {
