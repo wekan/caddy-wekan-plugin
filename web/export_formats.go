@@ -143,6 +143,7 @@ type extItem struct {
 	Timetracking                      jsObject   `json:"timetracking,omitempty"`
 	SprintID, ReleaseID               string     `json:"-"`
 	OpenProjectReleaseIDs             []string   `json:"-"`
+	Voters                            []string   `json:"-"`
 	Watchers                          []string   `json:"-"`
 	JiraWorklogs                      []jsObject `json:"-"`
 	TaigaStoryPoints                  *float64   `json:"-"`
@@ -352,6 +353,19 @@ func (s *Server) collectExternal(ctx context.Context, b *Board, u *User, format 
 			userIDs = append(userIDs, id)
 		}
 	}
+	activeMembers := make(map[string]bool)
+	for _, member := range b.Members {
+		if member.IsActive {
+			activeMembers[member.UserID] = true
+		}
+	}
+	publicVoters := func(card bson.M) []string {
+		vote := asM(card["vote"])
+		if format == "jira" && vote["public"] == true {
+			return stringsOf(vote["positive"])
+		}
+		return nil
+	}
 	for _, c := range cards {
 		if !want.has("people") {
 			break
@@ -365,7 +379,14 @@ func (s *Server) collectExternal(ctx context.Context, b *Board, u *User, format 
 		}
 		if format == "jira" || format == "openproject" {
 			for _, id := range stringsOf(c["watchers"]) {
-				addUser(id)
+				if activeMembers[id] {
+					addUser(id)
+				}
+			}
+			for _, id := range publicVoters(c) {
+				if activeMembers[id] {
+					addUser(id)
+				}
 			}
 		}
 	}
@@ -488,8 +509,15 @@ func (s *Server) collectExternal(ctx context.Context, b *Board, u *User, format 
 		}
 		if (format == "jira" || format == "openproject") && want.has("people") {
 			for _, watcher := range stringsOf(c["watchers"]) {
-				if name := username[watcher]; name != "" && !slices.Contains(it.Watchers, name) {
+				if name := username[watcher]; activeMembers[watcher] && name != "" && !slices.Contains(it.Watchers, name) {
 					it.Watchers = append(it.Watchers, name)
+				}
+			}
+		}
+		if anon == nil && want.has("people") {
+			for _, id := range publicVoters(c) {
+				if name := username[id]; activeMembers[id] && name != "" && !slices.Contains(it.Voters, name) {
+					it.Voters = append(it.Voters, name)
 				}
 			}
 		}

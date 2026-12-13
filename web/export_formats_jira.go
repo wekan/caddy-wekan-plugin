@@ -370,13 +370,6 @@ func formatJira(d extBoard) any {
 			o.set("displayName", r)
 			f.set("reporter", o)
 		}
-		if len(i.Watchers) > 0 {
-			watchers := make([]jsObject, 0, len(i.Watchers))
-			for _, name := range i.Watchers {
-				watchers = append(watchers, jsObject{{"name", name}})
-			}
-			f.set("watches", jsObject{{"watchCount", len(watchers)}, {"watchers", watchers}})
-		}
 		if k, ok := keys[i.ParentCardID]; ok {
 			p := jsObject{}
 			p.set("key", k)
@@ -437,20 +430,39 @@ func formatJira(d extBoard) any {
 			comment.set("comments", cs)
 			f.set("comment", comment)
 		}
+		voteCount := -1.0
 		for _, field := range i.CustomFields {
 			if creator := jiraExportCreator(field.Key, field.Value); creator != "" {
 				f.set("creator", jsObject{{"displayName", creator}})
 			} else if votes, native := jiraExportVoteCount(field.Key, field.Value); native {
-				f.set("votes", jsObject{{"votes", votes}})
+				voteCount = float64(votes)
 			} else {
 				f.set(fieldKeys[field.Key], field.Value)
 			}
+		}
+		if voteCount >= 0 || len(i.Voters) > 0 {
+			vote := jsObject{{"votes", max(voteCount, float64(len(i.Voters)))}}
+			if len(i.Voters) > 0 {
+				voters := make([]jsObject, 0, len(i.Voters))
+				for _, name := range i.Voters {
+					voters = append(voters, jsObject{{"name", name}})
+				}
+				vote.set("voters", voters)
+			}
+			f.set("votes", vote)
 		}
 		for _, estimate := range i.JiraEstimate {
 			f.set(estimate.Key, estimate.Value)
 		}
 		issue := jsObject{}
 		issue.set("key", keys[i.CardID])
+		if len(i.Watchers) > 0 {
+			watchers := make([]jsObject, 0, len(i.Watchers))
+			for _, name := range i.Watchers {
+				watchers = append(watchers, jsObject{{"name", name}})
+			}
+			issue.set("watchers", jsObject{{"watchers", watchers}})
+		}
 		if i.Archived {
 			issue.set("wekanArchived", true)
 		}
