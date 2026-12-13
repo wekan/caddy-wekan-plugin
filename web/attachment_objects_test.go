@@ -3,10 +3,14 @@ package web
 import (
 	"context"
 	"io"
+	"net/http/httptest"
 	"os"
 	"os/exec"
 	"path/filepath"
+	"strings"
 	"testing"
+
+	"go.mongodb.org/mongo-driver/v2/bson"
 )
 
 func TestAttachmentObjectSource(t *testing.T) {
@@ -94,5 +98,54 @@ func TestAttachmentObjectSiteRemotes(t *testing.T) {
 	}
 	if got := objectAttachmentSource(&a, (&Server{}).attachmentObjectRemotes()); got != "shared:bucket/file.txt" {
 		t.Errorf("standalone source: %q", got)
+	}
+}
+
+func TestUploadToObjectStorage(t *testing.T) {
+	remote := os.Getenv("WEDDY_TEST_S3_REMOTE")
+	if remote == "" {
+		t.Skip("WEDDY_TEST_S3_REMOTE must name a writable test bucket")
+	}
+	w := newTestWeKan(t)
+	w.s.FilesDir = t.TempDir()
+	t.Setenv("WEDDY_ATTACHMENT_OBJECT_REMOTES", `{"s3":"`+remote+`"}`)
+	ctx := context.Background()
+	_, err := w.db.Collection("attachmentStorageSettings").InsertOne(ctx, bson.M{
+		"defaultStorage": "s3",
+		"storageConfig":  bson.M{"s3": bson.M{"enabled": true, "write": true, "read": true}},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	user := w.seedUser(t, "object-uploader", "pw")
+	b := &Board{ID: randomID()}
+	req := httptest.NewRequest("POST", "/", nil)
+	const content = "attachment on S3"
+	uploaded, err := w.s.StoreAttachment(req, b, nil, user, "notes.txt", "text/plain", strings.NewReader(content))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if uploaded.storageBackend() != "s3" || uploaded.Versions.Original.Meta.S3FileID == "" {
+		t.Fatalf("upload stayed on filesystem: %+v", uploaded.Versions.Original)
+	}
+	if _, err := os.Stat(filepath.Join(w.s.attachmentsDir(), uploaded.ID)); !os.IsNotExist(err) {
+		t.Fatalf("local copy after upload: %v", err)
+	}
+	data, err := w.s.readAttachmentBytes(ctx, uploaded)
+	if err != nil || string(data) != content {
+		t.Fatalf("downloaded %q: %v", data, err)
+	}
+
+	t.Setenv("WEDDY_ATTACHMENT_OBJECT_REMOTES", `{"s3":"missing-test-remote:bucket"}`)
+	fallback, err := w.s.StoreAttachment(req, b, nil, user, "fallback.txt", "text/plain", strings.NewReader(content))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if fallback.storageBackend() != "fs" {
+		t.Fatalf("failed transfer backend: %q", fallback.storageBackend())
+	}
+	data, err = w.s.readAttachmentBytes(ctx, fallback)
+	if err != nil || string(data) != content {
+		t.Fatalf("filesystem fallback returned %q: %v", data, err)
 	}
 }

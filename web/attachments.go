@@ -546,7 +546,7 @@ func (s *Server) apiUploadAttachment(w http.ResponseWriter, r *http.Request, u *
 		return
 	}
 	writeJSON(w, http.StatusOK, map[string]any{"success": true, "attachmentId": a.ID, "fileName": a.Name,
-		"fileSize": a.Size, "storageBackend": "fs", "message": "Attachment uploaded successfully"})
+		"fileSize": a.Size, "storageBackend": a.storageBackend(), "message": "Attachment uploaded successfully"})
 }
 
 // readableAttachment is the path's attachment, if u may read its board.
@@ -1126,19 +1126,24 @@ func (b Board) BackgroundStyle() string {
 	return "background-image: url(" + b.BackgroundImageURL + "); background-size: cover;"
 }
 
-// moveToDefaultStorage is WeKan's onAfterUpload move (models/lib/
-// fileStoreStrategy.js moveToStorage): an upload is stored on the filesystem
-// first, then - when Admin Panel's default storage is GridFS, enabled and
-// writable - copied into the "attachments" bucket with WeKan's metadata, its
-// version pointed at it, and the disk copy removed. A move that fails leaves
-// the file on the filesystem, where it is read as before. The cloud stores
-// are not written yet: an upload stays on the filesystem for them.
+// moveToDefaultStorage moves an upload to its configured backend. The local
+// copy remains readable until both the destination and its metadata are saved.
 func (s *Server) moveToDefaultStorage(ctx context.Context, doc bson.M, path string) {
-	var set bson.M
-	if s.db.Collection("attachmentStorageSettings").FindOne(ctx, bson.M{}).Decode(&set) != nil || set["defaultStorage"] != "gridfs" {
+	var settings bson.M
+	if s.db.Collection("attachmentStorageSettings").FindOne(ctx, bson.M{}).Decode(&settings) != nil {
 		return
 	}
-	if nestedField(set, "storageConfig", "gridfs", "enabled") == false || nestedField(set, "storageConfig", "gridfs", "write") == false {
+	provider := docString(settings, "defaultStorage")
+	if isObjectStorage(provider) {
+		if nestedField(settings, "storageConfig", provider, "enabled") == true &&
+			nestedField(settings, "storageConfig", provider, "write") == true &&
+			nestedField(settings, "storageConfig", provider, "read") == true {
+			s.moveToObjectStorage(ctx, doc, path, provider)
+		}
+		return
+	}
+	if provider != "gridfs" || nestedField(settings, "storageConfig", "gridfs", "enabled") == false ||
+		nestedField(settings, "storageConfig", "gridfs", "write") == false {
 		return
 	}
 	f, err := os.Open(path)

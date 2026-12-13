@@ -12,6 +12,8 @@ import (
 	"strings"
 	"time"
 	"unicode"
+
+	"go.mongodb.org/mongo-driver/v2/bson"
 )
 
 var attachmentRemoteName = regexp.MustCompile(`^[a-zA-Z0-9_][a-zA-Z0-9_-]*$`)
@@ -135,4 +137,32 @@ func (s *Server) openObjectAttachment(ctx context.Context, a *Attachment) (*atta
 		return nil, err
 	}
 	return handle, nil
+}
+
+func (s *Server) moveToObjectStorage(ctx context.Context, doc bson.M, path, provider string) {
+	id := docString(doc, "_id")
+	var a Attachment
+	a.Versions.Original.Storage = provider
+	a.Versions.Original.Path = id + "-original"
+	destination := objectAttachmentSource(&a, s.attachmentObjectRemotes())
+	if destination == "" {
+		return
+	}
+	ctx, cancel := context.WithTimeout(ctx, 15*time.Minute)
+	defer cancel()
+	if err := exec.CommandContext(ctx, "rclone", "copyto", "--no-traverse", "--retries", "1",
+		"--", path, destination).Run(); err != nil {
+		return
+	}
+	key := a.Versions.Original.Path
+	result, err := s.db.Collection("attachments").UpdateOne(ctx,
+		bson.M{"_id": eq(id), "versions.original.storage": "fs", "versions.original.path": path},
+		bson.M{"$set": bson.M{
+			"versions.original.storage":                     provider,
+			"versions.original.path":                        key,
+			"versions.original.meta." + provider + "FileId": key,
+		}})
+	if err == nil && result.MatchedCount == 1 {
+		_ = os.Remove(path)
+	}
 }

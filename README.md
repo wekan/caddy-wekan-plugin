@@ -69,6 +69,11 @@ primary sites can also use `WEDDY_ATTACHMENT_OBJECT_REMOTES` with the same JSON
 when their mapping file is absent. Weddy stages each download in a temporary
 file, up to 100 MiB, and serves it through the existing attachment access checks.
 
+To store new uploads on a cloud remote, select that provider as the default in
+the attachment storage settings, enable reading and writing, and configure the
+rclone remote with write access. Weddy keeps the filesystem copy if the cloud
+transfer or metadata update fails.
+
 ## What it serves
 
 | | |
