@@ -84,10 +84,11 @@ func jiraClosedSprintPlans(records []jsObject, issues, tasks []any, sprintField 
 		return nil, nil
 	}
 	type issuePlanning struct {
-		current    []string
-		changes    []jiraHistoricalChange
-		hasHistory bool
-		resolved   time.Time
+		current                          []string
+		changes                          []jiraHistoricalChange
+		hasHistory                       bool
+		resolved, unchangedSince         time.Time
+		historyUnavailable, observedDone bool
 	}
 	rows := make([]issuePlanning, len(issues))
 	statuses := map[string]bool{}
@@ -109,6 +110,17 @@ func jiraClosedSprintPlans(records []jsObject, issues, tasks []any, sprintField 
 			}
 		}
 		rows[i].changes, rows[i].hasHistory = jiraIssueChanges(issue)
+		if jsGet(issue, "jiraHistoryUnavailable") == true {
+			rows[i].historyUnavailable = true
+			if jsGet(fields, "security") == nil {
+				updated, updatedOK := importedDate(jiraImportDate(jsGet(fields, "updated")))
+				created, createdOK := importedDate(jiraImportDate(jsGet(fields, "created")))
+				if updatedOK && createdOK && !updated.Before(created) {
+					rows[i].unchangedSince = updated
+					rows[i].observedDone = jsGet(jsGet(status, "statusCategory"), "key") == "done"
+				}
+			}
+		}
 		rows[i].resolved, _ = importedDate(jiraImportDate(jsGet(fields, "resolutiondate")))
 		if rows[i].resolved.IsZero() {
 			rows[i].resolved = jiraCategoryCompletion(fields)
@@ -134,6 +146,10 @@ func jiraClosedSprintPlans(records []jsObject, issues, tasks []any, sprintField 
 				at   time.Time
 				rows *[]jiraSprintSnapshotRow
 			}{{start, &sprint.start}, {close, &sprint.close}} {
+				unchanged := !row.unchangedSince.IsZero() && !row.unchangedSince.After(snapshot.at)
+				if row.historyUnavailable && !unchanged {
+					continue
+				}
 				current := strings.Join(row.current, ",")
 				list := strOf(jsGet(tasks[index], "column_name"))
 				status := list
@@ -157,6 +173,10 @@ func jiraClosedSprintPlans(records []jsObject, issues, tasks []any, sprintField 
 				}
 				if !row.hasHistory {
 					done = !row.resolved.IsZero() && !row.resolved.After(snapshot.at)
+				}
+				if unchanged {
+					done = row.observedDone
+					list = strOf(jsGet(tasks[index], "column_name"))
 				}
 				*snapshot.rows = append(*snapshot.rows, jiraSprintSnapshotRow{index, list, jsGet(tasks[index], "jira_estimate"), done})
 			}
