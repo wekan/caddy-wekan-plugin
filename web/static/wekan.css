@@ -469,6 +469,8 @@ body.desktop-mode .card-details.card-details-collapsed { inset-block-end: auto; 
 .checklist-progress-bar { flex: 1; height: .5em; background: #ddd; border-radius: 3px; overflow: hidden; }
 .checklist-progress { height: 100%; background: #3cb500; }
 .checklist-item { display: flex; align-items: center; gap: .5em; padding: .15em 0; }
+.checklist-item .item-title { flex: 1; min-inline-size: 0; overflow-wrap: anywhere; }
+.checklist-item .item-title .viewer p { display: block; margin-block-end: 2px; overflow-wrap: anywhere; }
 .checklist-item.is-checked .item-title { text-decoration: line-through; color: #888; }
 .fa-trash::before { content: "\1F5D1"; }
 .checklist-item form.check-box-container, .minicard-checklist-item form.check-box-container { margin: 0; display: inline-flex; }
