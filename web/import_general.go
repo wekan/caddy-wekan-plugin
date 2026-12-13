@@ -210,6 +210,9 @@ func (s *Server) importGeneral(ctx context.Context, u *User, doc any, source str
 		b.Labels = []Label{}
 	}
 	boardFields := bson.M{"labels": b.Labels}
+	if statuses, ok := jsGet(doc, "jira_project_statuses").([]any); source == "jira" && !people.OmitScrum && ok {
+		boardFields["jiraProjectStatuses"] = jiraStatusCatalogDocuments(statuses)
+	}
 	if settings, ok := jsGet(doc, "jira_board_settings").(jsObject); source == "jira" && ok {
 		for _, field := range settings {
 			if field.Key != "commitmentList" {
@@ -917,4 +920,20 @@ func (g *generalImport) storeAttachments(b *Board, cardID string, n int, atts []
 			lost("download failed (" + err.Error() + ")")
 		}
 	}
+}
+
+func jiraStatusCatalogDocuments(statuses []any) []bson.M {
+	rows := make([]bson.M, 0, len(statuses))
+	for _, status := range statuses {
+		row := bson.M{}
+		for _, key := range []string{"id", "name", "category", "issueTypeId", "issueTypeName"} {
+			if value := jsGet(status, key); value != nil {
+				row[key] = value
+			}
+		}
+		if len(row) > 0 {
+			rows = append(rows, row)
+		}
+	}
+	return rows
 }

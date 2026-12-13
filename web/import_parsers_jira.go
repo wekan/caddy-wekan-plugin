@@ -1088,12 +1088,18 @@ func parseJira(data any) (jsObject, error) {
 	}
 	statusCatalog, _ := jsGet(data, "jiraProjectStatuses").([]any)
 	closed, closedLosses := jiraClosedSprintPlans(closedSprints, issues, tasks, sprintField, statusCatalog)
+	if markdown {
+		restoreJiraSnapshotRows(data, issues, tasks, closed)
+	}
 	losses = append(losses, closedLosses...)
 	out := jsObject{
 		{"board", jsObject{{"name", jsOr(jsGet(jsGet(data, "board"), "name"), "Imported Jira Board")}}},
 		{"columns", columns}, {"swimlanes", lanes}, {"tasks", tasks}, {"unsupported", losses}, {"jira_releases", releases}, {"jira_sprints", sprints}, {"jira_closed_sprints", closed},
 	}
 	out.set("jiraDropdownDefinitions", dropdownDefinitions)
+	if len(statusCatalog) > 0 {
+		out.set("jira_project_statuses", statusCatalog)
+	}
 	if markdown {
 		out.set("jira_list_flow", jsGet(data, "wekanListFlow"))
 		out.set("jira_board_settings", jiraBoardSettings(data))

@@ -537,8 +537,16 @@ func formatJira(d extBoard) any {
 	board := jsObject{}
 	board.set("name", d.Board.Title)
 	out := jsObject{}
+	if d.JiraPlanningCatalog && d.JiraProjectStatuses != nil {
+		out.set("jiraProjectStatuses", d.JiraProjectStatuses)
+	}
 	if d.JiraPlanningCatalog {
 		var catalog, snapshots []jsObject
+		historical := map[string]bool{}
+		activeLists := map[string]bool{}
+		for _, list := range d.Lists {
+			activeLists[list.Title] = true
+		}
 		for _, sprint := range d.Sprints {
 			row := append(jsObject{}, sprints[strOf(sprint["_id"])]...)
 			row.set("goal", strOf(sprint["goal"]))
@@ -555,10 +563,30 @@ func formatJira(d extBoard) any {
 				}
 				catalog = append(catalog, row)
 				snapshot := jsObject{{"id", jsGet(row, "id")}}
-				if sprint["startSnapshot"] == nil && sprint["closeSnapshot"] == nil {
+				for _, field := range []string{"startSnapshot", "closeSnapshot"} {
+					rows, ok := sprint[field+"Rows"].([]map[string]any)
+					if !ok {
+						continue
+					}
+					meta := asM(sprint[field])
+					boundary := jsObject{{"at", isoDate(meta["at"])}, {"partial", meta["partial"] == true}}
+					cards := []jsObject{}
+					for _, row := range rows {
+						card, list := keys[strOf(row["cardId"])], d.JiraHistoricalLists[strOf(row["listId"])]
+						if card == "" || list == "" {
+							boundary.set("partial", true)
+							continue
+						}
+						if !activeLists[list] {
+							historical[list] = true
+						}
+						cards = append(cards, jsObject{{"cardId", card}, {"listId", list}, {"done", row["done"] == true}, {"estimate", row["estimate"]}})
+					}
+					boundary.set("cards", cards)
+					snapshot.set(field, boundary)
+				}
+				if len(snapshot) == 1 && sprint["startSnapshot"] == nil && sprint["closeSnapshot"] == nil {
 					snapshot.set("metadataOnly", true)
-				} else if sprint["startSnapshot"] != nil && sprint["closeSnapshot"] == nil {
-					snapshot.set("startSnapshot", jsObject{{"partial", true}})
 				}
 				if len(snapshot) > 1 {
 					snapshots = append(snapshots, snapshot)
@@ -570,6 +598,14 @@ func formatJira(d extBoard) any {
 				return strOf(jsGet(catalog[i], "name")) < strOf(jsGet(catalog[j], "name"))
 			})
 			out.set("jiraProjectSprints", catalog)
+		}
+		if len(historical) > 0 {
+			names := make([]string, 0, len(historical))
+			for name := range historical {
+				names = append(names, name)
+			}
+			sort.Strings(names)
+			out.set("wekanArchivedSprintSnapshotLists", names)
 		}
 		if len(snapshots) > 0 {
 			out.set("wekanSprintSnapshots", snapshots)

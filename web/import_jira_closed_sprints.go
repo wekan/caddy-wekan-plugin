@@ -284,3 +284,53 @@ func (g *generalImport) storeJiraClosedSprints(boardID string, cards []string, s
 	_, err := g.s.db.Collection("boards").UpdateOne(g.ctx, bson.M{"_id": eq(boardID)}, bson.M{"$set": bson.M{"scrum.enabled": true}})
 	return err
 }
+
+func restoreJiraSnapshotRows(data any, issues, tasks []any, sprints []jiraClosedSprint) {
+	byKey := map[string]int{}
+	lists := map[string]bool{}
+	for i, task := range tasks {
+		if key := strOf(jsGet(issues[i], "key")); key != "" {
+			byKey[key] = i
+		}
+		lists[strOf(jsGet(task, "column_name"))] = true
+	}
+	for _, name := range jiraPortableContainerNames(data, "wekanArchivedSprintSnapshotLists") {
+		lists[name] = true
+	}
+	snapshots, _ := jsGet(data, "wekanSprintSnapshots").([]any)
+	for _, snapshot := range snapshots {
+		id := jiraIssueID(jsGet(snapshot, "id"))
+		for i := range sprints {
+			sprint := &sprints[i]
+			if sprint.id != id {
+				continue
+			}
+			for _, boundary := range []struct {
+				field string
+				at    time.Time
+				rows  *[]jiraSprintSnapshotRow
+			}{{"startSnapshot", sprint.started, &sprint.start}, {"closeSnapshot", sprint.completed, &sprint.close}} {
+				raw := jsGet(snapshot, boundary.field)
+				at, valid := importedDate(jsGet(raw, "at"))
+				cards, ok := jsGet(raw, "cards").([]any)
+				if !valid || !at.Equal(boundary.at) || !ok {
+					continue
+				}
+				rows := make([]jiraSprintSnapshotRow, 0, len(cards))
+				seen := map[int]bool{}
+				for _, card := range cards {
+					index, exists := byKey[strOf(jsGet(card, "cardId"))]
+					list := strOf(jsGet(card, "listId"))
+					if !exists || !lists[list] || seen[index] {
+						break
+					}
+					seen[index] = true
+					rows = append(rows, jiraSprintSnapshotRow{index, list, jsGet(card, "estimate"), jsGet(card, "done") == true})
+				}
+				if len(rows) == len(cards) {
+					*boundary.rows = rows
+				}
+			}
+		}
+	}
+}

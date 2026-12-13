@@ -192,6 +192,8 @@ type extBoard struct {
 	Lists               []extNamed           `json:"lists"`
 	Swimlanes           []extNamed           `json:"swimlanes"`
 	Items               []extItem            `json:"items"`
+	JiraProjectStatuses any                  `json:"-"`
+	JiraHistoricalLists map[string]string    `json:"-"`
 	JiraPlanningCatalog bool                 `json:"-"`
 	JiraBoardSettings   jsObject             `json:"-"`
 	JiraEstimate        *jiraEstimateMapping `json:"-"`
@@ -266,12 +268,31 @@ func (s *Server) collectExternal(ctx context.Context, b *Board, u *User, format 
 	}
 	if format == "jira" && want.has("scrum") {
 		out.JiraPlanningCatalog = !scope.scoped()
+		if out.JiraPlanningCatalog {
+			out.JiraHistoricalLists = map[string]string{}
+			for _, row := range s.findDocs(ctx, "lists", bson.M{"boardId": eq(b.ID), "deletedAt": nil}, nil) {
+				out.JiraHistoricalLists[strOf(row["_id"])] = strOf(row["title"])
+			}
+			for _, sprint := range out.Sprints {
+				for _, field := range []string{"startSnapshot", "closeSnapshot"} {
+					if sprint[field] == nil {
+						continue
+					}
+					if rows, err := s.scrumSnapshotRows(ctx, sprint, field); err == nil {
+						sprint[field+"Rows"] = rows
+					}
+				}
+			}
+		}
 		out.Releases = s.findDocs(ctx, "scrumReleases", bson.M{"boardId": eq(b.ID)}, nil)
 	}
 	var bdoc bson.M
 	if s.db.Collection("boards").FindOne(ctx, bson.M{"_id": eq(b.ID)}).Decode(&bdoc) == nil {
 		out.Board.CreatedAt, out.Board.ModifiedAt = isoDate(bdoc["createdAt"]), isoDate(bdoc["modifiedAt"])
 		out.Board.Description = strOf(bdoc["description"])
+		if out.JiraPlanningCatalog {
+			out.JiraProjectStatuses = plain(bdoc["jiraProjectStatuses"])
+		}
 	}
 	out.Lists, out.Swimlanes = []extNamed{}, []extNamed{}
 	sorted := options.Find().SetSort(bson.D{{Key: "sort", Value: 1}})
