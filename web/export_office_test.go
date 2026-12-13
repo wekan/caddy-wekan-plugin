@@ -4,8 +4,13 @@ import (
 	"archive/zip"
 	"bytes"
 	"context"
+	"image"
+	"image/png"
 	"io"
 	"net/http"
+	"os"
+	"os/exec"
+	"path/filepath"
 	"strings"
 	"testing"
 	"time"
@@ -181,5 +186,85 @@ func TestCardPDFDetails(t *testing.T) {
 	_, _ = w.db.Collection("settings").UpdateOne(ctx, bson.M{}, bson.M{"$set": bson.M{"anonymizeExportUsers": true}})
 	if got := pdf(); strings.Contains(strings.ToLower(got), "annreal") {
 		t.Error("negative: anonymized, the commenter is not named")
+	}
+}
+
+func TestOfficeExportCloudAttachmentImage(t *testing.T) {
+	if _, err := exec.LookPath("rclone"); err != nil {
+		t.Skip("rclone is required")
+	}
+	var picture bytes.Buffer
+	if err := png.Encode(&picture, image.NewRGBA(image.Rect(0, 0, 2, 3))); err != nil {
+		t.Fatal(err)
+	}
+	root := t.TempDir()
+	if err := os.Mkdir(filepath.Join(root, "nested"), 0700); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(root, "nested", "photo.png"), picture.Bytes(), 0600); err != nil {
+		t.Fatal(err)
+	}
+	t.Setenv("WEDDY_ATTACHMENT_OBJECT_REMOTES", `{"s3":"officefixture:"}`)
+	t.Setenv("RCLONE_CONFIG_OFFICEFIXTURE_TYPE", "alias")
+	t.Setenv("RCLONE_CONFIG_OFFICEFIXTURE_REMOTE", root)
+
+	w := newTestWeKan(t)
+	w.s.FilesDir = t.TempDir()
+	user := w.seedUser(t, "office", "pw")
+	token := login(t, w, "office")
+	board := newRESTBoard(t, w, token, "Cloud pictures")
+	_, err := w.db.Collection("attachments").InsertOne(context.Background(), bson.M{
+		"_id": randomID(), "name": "photo.png", "type": "image/png", "size": picture.Len(), "userId": user.ID,
+		"meta":     bson.M{"boardId": board.ID, "cardId": board.Card},
+		"versions": bson.M{"original": bson.M{"storage": "s3", "path": "nested/photo.png"}},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	export := func(format string) []byte {
+		t.Helper()
+		req, err := http.NewRequest(http.MethodGet, w.srv.URL+"/api/boards/"+board.ID+"/export"+format, nil)
+		if err != nil {
+			t.Fatal(err)
+		}
+		req.Header.Set("Authorization", "Bearer "+token)
+		res, err := testClient.Do(req)
+		if err != nil {
+			t.Fatal(err)
+		}
+		defer res.Body.Close()
+		data, err := io.ReadAll(res.Body)
+		if res.StatusCode != http.StatusOK || err != nil {
+			t.Fatalf("%s export: %d, %v", format, res.StatusCode, err)
+		}
+		return data
+	}
+	workbook := export("Excel")
+	archive, err := zip.NewReader(bytes.NewReader(workbook), int64(len(workbook)))
+	if err != nil {
+		t.Fatal(err)
+	}
+	found := false
+	for _, file := range archive.File {
+		if !strings.HasPrefix(file.Name, "xl/media/") {
+			continue
+		}
+		reader, err := file.Open()
+		if err != nil {
+			t.Fatal(err)
+		}
+		data, err := io.ReadAll(reader)
+		reader.Close()
+		if err != nil {
+			t.Fatal(err)
+		}
+		found = found || bytes.Equal(data, picture.Bytes())
+	}
+	if !found {
+		t.Error("Excel export is missing the original remote image bytes")
+	}
+	pdf := export("PDF")
+	if !bytes.Contains(pdf, []byte("/Subtype /Image")) {
+		t.Error("PDF export is missing the remote image object")
 	}
 }
