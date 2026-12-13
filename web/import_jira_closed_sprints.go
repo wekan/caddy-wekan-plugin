@@ -28,6 +28,7 @@ type jiraClosedSprint struct {
 	members                                      []int
 	activeHistory                                map[string]bool
 	wekanRecordID                                string
+	active                                       bool
 }
 
 func jiraIssueChanges(issue any) ([]jiraHistoricalChange, bool) {
@@ -231,6 +232,12 @@ func (g *generalImport) storeJiraClosedSprints(boardID string, cards []string, s
 	}
 	for _, sprint := range sprints {
 		id := randomID()
+		if sprint.active {
+			id = g.sprints[sprint.id]
+			if id == "" {
+				continue
+			}
+		}
 		snapshot := func(kind string, at time.Time, rows []jiraSprintSnapshotRow) (map[string]any, error) {
 			value := sprintSnapshot(nil, settings, nil, at)
 			data := make([]any, 0, len(rows))
@@ -283,6 +290,14 @@ func (g *generalImport) storeJiraClosedSprints(boardID string, cards []string, s
 		}
 		if !sprint.plannedEnd.IsZero() {
 			row["plannedEnd"] = sprint.plannedEnd
+		}
+		if sprint.active {
+			fields := bson.M{"state": "active", "startedAt": row["startedAt"], "startSnapshot": row["startSnapshot"]}
+			if _, err := g.s.db.Collection("scrumSprints").UpdateOne(g.ctx,
+				bson.M{"_id": eq(id), "boardId": eq(boardID)}, bson.M{"$set": fields}); err != nil {
+				return err
+			}
+			continue
 		}
 		if err := g.s.insertImportedSprint(g.ctx, row); err != nil {
 			return err

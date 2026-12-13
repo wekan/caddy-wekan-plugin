@@ -568,7 +568,7 @@ func formatJira(d extBoard) any {
 			switch jsGet(row, "state") {
 			case "future":
 				catalog = append(catalog, row)
-			case "closed":
+			case "closed", "active":
 				row.del("startDate")
 				if start := isoDate(sprint["plannedStart"]); start != "" {
 					row.set("startDate", start)

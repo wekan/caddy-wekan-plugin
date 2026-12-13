@@ -411,11 +411,18 @@ func parseJira(data any) (jsObject, error) {
 	}
 	releases, sprints := []any{}, []any{}
 	sprintStates := map[string]string{}
+	activeBoundaries := map[string]time.Time{}
 	startOnly := map[string]bool{}
 	metadataOnly := map[string]bool{}
 	if snapshots, ok := jsGet(data, "wekanSprintSnapshots").([]any); ok {
 		for _, snapshot := range snapshots {
 			if jsGet(snapshot, "startSnapshot") != nil && jsGet(snapshot, "closeSnapshot") == nil {
+				boundary := jsGet(snapshot, "startSnapshot")
+				if at, ok := importedDate(jsGet(boundary, "at")); ok {
+					if _, rows := jsGet(boundary, "cards").([]any); rows {
+						activeBoundaries[jiraIssueID(jsGet(snapshot, "id"))] = at
+					}
+				}
 				startOnly[jiraIssueID(jsGet(snapshot, "id"))] = true
 			}
 			if jsGet(snapshot, "metadataOnly") == true {
@@ -466,6 +473,17 @@ func parseJira(data any) (jsObject, error) {
 				} else {
 					record.set("startedAt", jsGet(record, "plannedStart"))
 				}
+			} else if state == "active" && markdown && !activeBoundaries[id].IsZero() {
+				start := jsGet(record, "startedAt")
+				if start == nil {
+					start = jsGet(record, "plannedStart")
+				}
+				at, ok := importedDate(start)
+				if !ok || !at.Equal(activeBoundaries[id]) {
+					continue
+				}
+				record.set("startedAt", jsDate(at))
+				record.set("catalogSnapshot", true)
 			} else if state != "future" {
 				continue
 			}
@@ -1095,11 +1113,14 @@ func parseJira(data any) (jsObject, error) {
 				pending = append(pending, record)
 				continue
 			}
+			if jsGet(record, "state") == "active" {
+				pending = append(pending, record)
+			}
 			start, _ := importedDate(jsGet(record, "startedAt"))
 			end, _ := importedDate(jsGet(record, "plannedEnd"))
 			complete, _ := importedDate(jsGet(record, "completedAt"))
 			planned, _ := importedDate(jsGet(record, "plannedStart"))
-			closed = append(closed, jiraClosedSprint{id: strOf(jsGet(record, "recordId")), name: strOf(jsGet(record, "name")),
+			closed = append(closed, jiraClosedSprint{active: jsGet(record, "state") == "active", id: strOf(jsGet(record, "recordId")), name: strOf(jsGet(record, "name")),
 				goal: strOf(jsGet(record, "goal")), started: start, completed: complete, plannedStart: planned, plannedEnd: end})
 		}
 		sprints = pending
