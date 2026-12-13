@@ -92,21 +92,22 @@ func (e errImportPlacement) Error() string { return e.key + " does not belong to
 
 // scopedImporter is ScopedImporter.
 type scopedImporter struct {
-	s       *Server
-	r       *http.Request
-	u       *User
-	target  scopedTarget
-	doc     map[string]any
-	want    exportWant
-	source  string
-	files   func(a bson.M) io.ReadCloser
-	board   *Board
-	card    bson.M // the card whose menu was used
-	cardIDs map[string]string
-	cardAt  map[string][2]string // new card -> list, swimlane
-	listIDs map[string]string
-	laneIDs map[string]string
-	counts  map[string]int
+	s           *Server
+	r           *http.Request
+	u           *User
+	target      scopedTarget
+	doc         map[string]any
+	want        exportWant
+	source      string
+	files       func(a bson.M) io.ReadCloser
+	board       *Board
+	card        bson.M // the card whose menu was used
+	cardIDs     map[string]string
+	cardAt      map[string][2]string // new card -> list, swimlane
+	listIDs     map[string]string
+	laneIDs     map[string]string
+	counts      map[string]int
+	jiraOptions map[string]map[string]string
 }
 
 func (si *scopedImporter) rows(key string) []map[string]any {
@@ -576,7 +577,28 @@ func (si *scopedImporter) importCards(ctx context.Context) error {
 				for _, x := range arr {
 					if f, ok := x.(map[string]any); ok {
 						if n := fieldMap[rowStr(f, "_id")]; n != "" {
-							mapped = append(mapped, bson.M{"_id": n, "value": f["value"]}) // inserted, not a filter
+							value := f["value"]
+							if options := si.jiraOptions[rowStr(f, "_id")]; options != nil {
+								switch raw := value.(type) {
+								case string:
+									value = options[raw]
+									if value == "" {
+										continue
+									}
+								case []any:
+									ids := []string{}
+									for _, item := range raw {
+										if id := options[strOf(item)]; id != "" && !slices.Contains(ids, id) {
+											ids = append(ids, id)
+										}
+									}
+									if len(ids) != len(raw) {
+										continue
+									}
+									value = ids
+								}
+							}
+							mapped = append(mapped, bson.M{"_id": n, "value": value}) // inserted, not a filter
 						}
 					}
 				}
@@ -696,6 +718,51 @@ func (si *scopedImporter) customFieldMap(ctx context.Context) (map[string]string
 			if strOf(d["name"]) != name {
 				continue
 			}
+			if si.source == "jira-scoped" {
+				if strOf(d["type"]) != kind {
+					continue
+				}
+				if incoming := cdList(plain(settings["dropdownItems"])); len(incoming) > 0 {
+					current := asM(d["settings"])
+					original := cdList(plain(current["dropdownItems"]))
+					merged := append([]any{}, original...)
+					byName := map[string]string{}
+					for _, row := range original {
+						byName[strOf(cdGet(row, "name"))] = strOf(cdGet(row, "_id"))
+					}
+					options := map[string]string{}
+					for _, row := range incoming {
+						title := strOf(cdGet(row, "name"))
+						local := byName[title]
+						if local == "" && si.board.AdminOf(si.u.ID) && len(cdList(plain(d["boardIds"]))) == 1 {
+							local = randomID()
+							merged = append(merged, bson.M{"_id": local, "name": title})
+							byName[title] = local
+						}
+						options[strOf(cdGet(row, "_id"))] = local
+					}
+					if len(merged) > len(original) {
+						filter := bson.M{"_id": eq(strOf(d["_id"])), "boardIds": bson.M{"$eq": bson.A{si.board.ID}}}
+						if current["dropdownItems"] == nil {
+							filter["settings.dropdownItems"] = nil
+						} else {
+							filter["settings.dropdownItems"] = bson.M{"$eq": current["dropdownItems"]}
+						}
+						result, err := si.s.db.Collection("customFields").UpdateOne(ctx, filter,
+							bson.M{"$set": bson.M{"settings.dropdownItems": merged}})
+						if err != nil {
+							return nil, err
+						}
+						if result.MatchedCount != 1 {
+							return nil, errors.New("scoped dropdown catalog changed during import")
+						}
+					}
+					if si.jiraOptions == nil {
+						si.jiraOptions = map[string]map[string]string{}
+					}
+					si.jiraOptions[id] = options
+				}
+			}
 			if si.source == "openproject-scoped" {
 				current := asM(d["settings"])
 				if current["openProjectChoiceBinding"] != settings["openProjectChoiceBinding"] ||
@@ -743,7 +810,7 @@ func (si *scopedImporter) customFieldMap(ctx context.Context) (map[string]string
 			}
 			out[id] = strOf(d["_id"])
 		}
-		if out[id] == "" && si.source == "openproject-scoped" && si.board.AdminOf(si.u.ID) {
+		if out[id] == "" && (si.source == "openproject-scoped" || si.source == "jira-scoped") && si.board.AdminOf(si.u.ID) {
 			newID := randomID()
 			_, err := si.s.db.Collection("customFields").InsertOne(ctx, bson.M{"_id": newID, "name": name,
 				"type": kind, "boardIds": bson.A{si.board.ID}, "settings": settings})
