@@ -72,9 +72,10 @@ var allowedColors = append([]string{"white"}, labelPalette...)
 const importStoryPointsField = "Story points"
 
 type generalImport struct {
-	omitScrum         bool
-	jiraEstimateField string
-	releases          map[string]string
+	scopedSnapshotUnit string
+	omitScrum          bool
+	jiraEstimateField  string
+	releases           map[string]string
 	// losses are the creator's own, beside the parser's: fields, watchers,
 	// attachments and links that did not come over (WeKan's this.losses).
 	losses        []any

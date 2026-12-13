@@ -296,7 +296,13 @@ func (g *generalImport) storeJiraClosedSprints(boardID string, cards []string, s
 		return nil
 	}
 	settings := defaultScrumSettings()
-	if g.jiraEstimateField != "" {
+	if g.scopedSnapshotUnit != "" {
+		settings["estimateUnit"] = g.scopedSnapshotUnit
+		if g.jiraEstimateField != "" {
+			settings["estimateSource"] = "customField"
+			settings["estimateCustomFieldId"] = g.jiraEstimateField
+		}
+	} else if g.jiraEstimateField != "" {
 		board := g.s.findDoc(g.ctx, "boards", bson.M{"_id": eq(boardID)})
 		settings = normalizeScrumSettings(plain(board["scrum"]))
 	}
@@ -377,6 +383,9 @@ func (g *generalImport) storeJiraClosedSprints(boardID string, cards []string, s
 				return err
 			}
 		}
+	}
+	if g.scopedSnapshotUnit != "" {
+		return nil
 	}
 	_, err := g.s.db.Collection("boards").UpdateOne(g.ctx, bson.M{"_id": eq(boardID)}, bson.M{"$set": bson.M{"scrum.enabled": true}})
 	return err

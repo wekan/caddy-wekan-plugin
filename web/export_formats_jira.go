@@ -598,7 +598,20 @@ func formatJira(d extBoard) any {
 						continue
 					}
 					meta := asM(sprint[field])
+					source := strOf(meta["estimateSource"])
+					if source == "customField" && (d.JiraEstimate == nil || d.JiraEstimate.localID != strOf(meta["estimateCustomFieldId"])) {
+						continue
+					}
 					boundary := jsObject{{"at", isoDate(meta["at"])}, {"partial", meta["partial"] == true}}
+					if source == "poker" || source == "customField" {
+						fieldID := any(nil)
+						if source == "customField" {
+							fieldID = "jira-estimate"
+						}
+						boundary.set("estimateSource", source)
+						boundary.set("estimateCustomFieldId", fieldID)
+						boundary.set("unit", meta["unit"])
+					}
 					cards := []jsObject{}
 					total, missing := 0.0, 0
 					for _, row := range rows {

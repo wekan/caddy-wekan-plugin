@@ -1261,7 +1261,9 @@ func pruneJiraTasks(doc *jsObject, fields []string) {
 	}
 	if !want("custom-fields") {
 		doc.del("jiraDropdownDefinitions")
-		doc.del("jira_estimate_mapping")
+		if !want("scrum") {
+			doc.del("jira_estimate_mapping")
+		}
 	}
 	groups := map[string][]string{
 		"description":   {"description"},

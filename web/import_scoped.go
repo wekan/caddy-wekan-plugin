@@ -92,22 +92,25 @@ func (e errImportPlacement) Error() string { return e.key + " does not belong to
 
 // scopedImporter is ScopedImporter.
 type scopedImporter struct {
-	s           *Server
-	r           *http.Request
-	u           *User
-	target      scopedTarget
-	doc         map[string]any
-	want        exportWant
-	source      string
-	files       func(a bson.M) io.ReadCloser
-	board       *Board
-	card        bson.M // the card whose menu was used
-	cardIDs     map[string]string
-	cardAt      map[string][2]string // new card -> list, swimlane
-	listIDs     map[string]string
-	laneIDs     map[string]string
-	counts      map[string]int
-	jiraOptions map[string]map[string]string
+	s            *Server
+	r            *http.Request
+	u            *User
+	target       scopedTarget
+	doc          map[string]any
+	want         exportWant
+	source       string
+	files        func(a bson.M) io.ReadCloser
+	board        *Board
+	card         bson.M // the card whose menu was used
+	cardIDs      map[string]string
+	cardAt       map[string][2]string // new card -> list, swimlane
+	listIDs      map[string]string
+	laneIDs      map[string]string
+	counts       map[string]int
+	jiraOptions  map[string]map[string]string
+	jiraSprints  []jiraClosedSprint
+	jiraEstimate jsObject
+	fieldIDs     map[string]string
 }
 
 func (si *scopedImporter) rows(key string) []map[string]any {
@@ -215,6 +218,30 @@ func (si *scopedImporter) run(ctx context.Context) (map[string]int, error) {
 		err = si.importLists(ctx)
 	default:
 		err = si.importSwimlanes(ctx)
+	}
+	if err == nil && len(si.jiraSprints) > 0 {
+		cards := si.rows("cards")
+		mapped := make([]string, len(cards))
+		for i, card := range cards {
+			mapped[i] = si.cardIDs[rowStr(card, "_id")]
+		}
+		lists := map[string]string{}
+		for _, row := range si.docs(ctx, "lists", bson.M{"boardId": eq(si.board.ID), "deletedAt": nil}, true) {
+			name := strOf(row["title"])
+			if lists[name] == "" || row["archived"] != true {
+				lists[name] = strOf(row["_id"])
+			}
+		}
+		for name, id := range si.listIDs {
+			lists[name] = id
+		}
+		g := generalImport{s: si.s, u: si.u, ctx: ctx, lists: lists, now: time.Now().UTC(),
+			scopedSnapshotUnit: strOf(jsOr(jsGet(si.jiraEstimate, "unit"), "points")),
+			jiraEstimateField:  si.fieldIDs[strOf(jsGet(si.jiraEstimate, "key"))]}
+		err = g.storeJiraClosedSprints(si.board.ID, mapped, si.jiraSprints)
+		if err == nil {
+			si.counts["scrumSprints"] = len(si.jiraSprints)
+		}
 	}
 	return si.counts, err
 }
@@ -454,6 +481,7 @@ func (si *scopedImporter) importCards(ctx context.Context) error {
 	if err != nil {
 		return err
 	}
+	si.fieldIDs = fieldMap
 	labelMap, err := si.scopedLabelMap(ctx, cards)
 	if err != nil {
 		return err
@@ -1052,10 +1080,18 @@ func pruneImportDocument(doc map[string]any, want exportWant) {
 
 // importScopedInto runs the scoped importer for u on the board.
 func (s *Server) importScopedInto(r *http.Request, u *User, b *Board, t scopedTarget, doc map[string]any, want exportWant,
-	source string, files func(a bson.M) io.ReadCloser) (map[string]int, error) {
+	source string, files func(a bson.M) io.ReadCloser, jira ...jsObject) (map[string]int, error) {
 	si := &scopedImporter{s: s, r: r, u: u, target: t, doc: doc, want: want, source: source, files: files, board: b,
 		cardIDs: map[string]string{}, cardAt: map[string][2]string{}, listIDs: map[string]string{}, laneIDs: map[string]string{},
 		counts: map[string]int{"swimlanes": 0, "lists": 0, "cards": 0, "checklists": 0, "comments": 0, "attachments": 0}}
+	if len(jira) != 0 && want.has("scrum") {
+		sprints, _ := jsGet(jira[0], "jira_closed_sprints").([]jiraClosedSprint)
+		si.jiraSprints = slices.DeleteFunc(slices.Clone(sprints), func(sprint jiraClosedSprint) bool { return sprint.active })
+		si.jiraEstimate, _ = jsGet(jira[0], "jira_estimate_mapping").(jsObject)
+		if len(si.jiraSprints) != 0 && !b.AdminOf(u.ID) {
+			return nil, &methodError{"error-notAuthorized", "Importing sprint history requires board administration"}
+		}
+	}
 	counts, err := si.run(r.Context())
 	if err == nil {
 		s.hub.publishFrom(b.ID, "board-changed", r.Header.Get("X-Weddy-Page"))
@@ -1070,6 +1106,16 @@ func scopedExternalTaskDocument(parsed jsObject, want exportWant) map[string]any
 	for _, field := range fields {
 		row := map[string]any{"_id": field.Name, "name": field.Name, "type": field.Type, "settings": field.settings()}
 		definitions = append(definitions, row)
+	}
+	estimateID := ""
+	if want.has("scrum") && want.has("custom-fields") {
+		mapping := jsGet(parsed, "jira_estimate_mapping")
+		estimateID = strOf(jsGet(mapping, "key"))
+		if estimateID != "" {
+			unit := strOf(jsGet(mapping, "unit"))
+			definitions = append(definitions, map[string]any{"_id": estimateID, "name": "Jira estimate (" + unit + ")", "type": "number",
+				"settings": map[string]any{"jiraEstimateFieldId": estimateID, "jiraEstimateUnit": unit}})
+		}
 	}
 	cards := make([]any, 0, len(tasks))
 	labels, lists, lanes := []any{}, []any{}, []any{}
@@ -1187,6 +1233,9 @@ func scopedExternalTaskDocument(parsed jsObject, want exportWant) map[string]any
 		if value := jsGet(task, "openProjectOriginalUpdated"); value != nil && want.has("dates") {
 			card["openProjectOriginalUpdated"] = value
 		}
+		if value := jsGet(task, "jira_estimate"); estimateID != "" && value != nil {
+			values = append(values, map[string]any{"_id": estimateID, "value": value})
+		}
 		card["customFields"] = values
 		cards = append(cards, card)
 		for _, check := range plan.Checklists {
@@ -1268,6 +1317,7 @@ func (s *Server) methodImportScoped(r *http.Request, u *User, raw []json.RawMess
 		return nil, &methodError{"error-notAuthorized", "Not authorized"}
 	}
 	source := "wekan-scoped"
+	var jiraPlanning []jsObject
 	format := ""
 	_, wrapped := doc["scopedApiSource"]
 	if wrapped {
@@ -1296,6 +1346,9 @@ func (s *Server) methodImportScoped(r *http.Request, u *User, raw []json.RawMess
 			return nil, err
 		}
 		doc = scopedExternalTaskDocument(parsed, want)
+		if format == "jira" {
+			jiraPlanning = []jsObject{parsed}
+		}
 		source = format + "-scoped"
 	}
 	if f, has := doc["_format"]; has && f != nil && f != "wekan-board-1.0.0" {
@@ -1310,7 +1363,7 @@ func (s *Server) methodImportScoped(r *http.Request, u *User, raw []json.RawMess
 	if source == "openproject-scoped" || source == "jira-scoped" {
 		placementSource = source
 	}
-	counts, err := s.importScopedInto(r, u, &b, t, safe, want, placementSource, nil)
+	counts, err := s.importScopedInto(r, u, &b, t, safe, want, placementSource, nil, jiraPlanning...)
 	var pe errImportPlacement
 	if errors.As(err, &pe) {
 		return nil, &methodError{"error-import-placement", pe.Error()}
