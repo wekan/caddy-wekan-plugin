@@ -466,6 +466,13 @@ func templateRegexReplace(value, pattern, flags, repl string) (string, bool) {
 			return "", false
 		}
 	}
+	// Expanded optional empty iterations in a single-minimum open repeat
+	// do not replace the previous consuming captures.
+	preserveConsuming := false
+	if len(capture) != 0 {
+		group := boundedTemplateGroup.FindStringSubmatch(pattern)
+		preserveConsuming = group != nil && group[3] == "1" && group[4] != "" && group[5] == ""
+	}
 	var b strings.Builder
 	names := re.SubexpNames()
 	if len(capture) != 0 {
@@ -490,7 +497,7 @@ func templateRegexReplace(value, pattern, flags, repl string) (string, bool) {
 			for group := range capture {
 				start, end := -1, -1
 				for i := 2 + 2*group; i < len(m); i += 2 * len(capture) {
-					if m[i] >= 0 {
+					if m[i] >= 0 && (!preserveConsuming || start < 0 || m[i] != m[i+1]) {
 						start, end = m[i], m[i+1]
 					}
 				}
