@@ -85,6 +85,7 @@ type importPeopleOptions struct {
 	Mapping              map[string]string
 	Split                bool
 	OmitScrum            bool
+	OpenProjectFields    []string
 	OmitJiraDates        bool
 	OmitJiraCustomFields bool
 	// Auth is data.attachmentAuth: the sign-in for the files of a Jira,
@@ -98,6 +99,9 @@ func (s *Server) importInput(r *http.Request, u *User, source string, input any,
 	parsed, err := s.importParse(r, u, source, input)
 	if err != nil {
 		return nil, err
+	}
+	if source == "openproject" && len(people.OpenProjectFields) > 0 {
+		pruneOpenProjectTasks(&parsed, people.OpenProjectFields)
 	}
 	if people.OmitScrum && source == "gitlab" {
 		parsed.del("gitlab_sprints")
@@ -317,7 +321,7 @@ func (s *Server) methodImportBoard(r *http.Request, u *User, args []json.RawMess
 	if !ok {
 		return nil, &methodError{"Match.Error", "Match failed"}
 	}
-	b, err := s.importInput(r, u, source, board, importPeopleOptions{Mode: data.MembersMode, Mapping: mapping, Split: data.SplitBy == "swimlane", Auth: auth, OmitScrum: source == "openproject" && data.ImportFields != nil && !slices.Contains(data.ImportFields, "scrum")})
+	b, err := s.importInput(r, u, source, board, importPeopleOptions{Mode: data.MembersMode, Mapping: mapping, Split: data.SplitBy == "swimlane", Auth: auth, OpenProjectFields: data.ImportFields, OmitScrum: source == "openproject" && len(data.ImportFields) > 0 && !slices.Contains(data.ImportFields, "scrum")})
 	var me *methodError
 	switch {
 	case err == nil:

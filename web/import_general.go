@@ -417,6 +417,11 @@ func (g *generalImport) cards(b *Board, tasks []any, columns []string, doc any) 
 			}
 		}
 		if g.source == "openproject" {
+			for _, key := range []string{"members", "assignees"} {
+				if _, exists := card[key]; !exists {
+					card[key] = bson.A{}
+				}
+			}
 			if complete, ok := jsGet(task, "due_complete").(bool); ok {
 				card["dueComplete"] = complete
 			}
@@ -455,6 +460,9 @@ func (g *generalImport) cards(b *Board, tasks []any, columns []string, doc any) 
 		}
 		if len(plan.MemberIDs) > 0 {
 			card["members"] = plan.MemberIDs
+			if g.source == "openproject" {
+				card["assignees"] = plan.MemberIDs
+			}
 		}
 		if len(plan.WatcherIDs) > 0 {
 			card["watchers"] = plan.WatcherIDs

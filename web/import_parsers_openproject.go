@@ -524,6 +524,7 @@ func parseOpenProject(data any) (jsObject, error) {
 			t.set("requested_by", a)
 		}
 		t.set("tags", tags)
+		addOpenProjectSourceFields(&custom, wp, links)
 		t.set("custom_fields", custom)
 		t.set("openProjectScalarTypes", scalarTypes)
 		t.set("openProjectChoiceOptions", choiceOptions)
@@ -644,6 +645,103 @@ func parseOpenProject(data any) (jsObject, error) {
 		doc.set("openproject_story_points", true)
 	}
 	return doc, nil
+}
+
+var openProjectPeopleFields = []string{
+	"OpenProject assignee reference", "OpenProject responsible reference", "OpenProject author name",
+}
+
+func pruneOpenProjectTasks(doc *jsObject, fields []string) {
+	want := func(group string) bool { return slices.Contains(fields, group) }
+	if !want("description") {
+		if board, ok := jsGet(*doc, "board").(jsObject); ok {
+			board.del("description")
+			doc.set("board", board)
+		}
+	}
+	if !want("custom-fields") {
+		doc.del("openProjectChoiceDefinitions")
+	}
+	groups := map[string][]string{
+		"description":  {"description"},
+		"dates":        {"date_due", "date_started", "date_creation", "date_modified", "openProjectOriginalUpdated", "spent_hours", "due_complete", "recurrence_interval"},
+		"people":       {"owner_username", "assignees", "requested_by", "watchers"},
+		"subtasks":     {"parent_ref"},
+		"dependencies": {"dependencies"},
+		"comments":     {"comments"},
+		"checklists":   {"checklists"},
+		"attachments":  {"attachments"},
+		"labels":       {"tags"},
+	}
+	tasks := importTasks(*doc)
+	for index, raw := range tasks {
+		task := raw.(jsObject)
+		for group, keys := range groups {
+			if !want(group) {
+				for _, key := range keys {
+					task.del(key)
+				}
+			}
+		}
+		if custom, ok := jsGet(task, "custom_fields").(jsObject); ok {
+			values := jsObject{}
+			for _, field := range custom {
+				group := "custom-fields"
+				if slices.Contains(openProjectPeopleFields, field.Key) {
+					group = "people"
+				}
+				if want(group) {
+					values = append(values, field)
+				}
+			}
+			task.set("custom_fields", values)
+		}
+		tasks[index] = task
+	}
+}
+
+func addOpenProjectSourceFields(custom *jsObject, wp, links any) {
+	for _, field := range []struct{ key, name string }{
+		{"displayId", "OpenProject work package identifier"}, {"originSource", "OpenProject origin source"},
+		{"originId", "OpenProject origin identifier"}, {"derivedStartDate", "Derived start date"},
+		{"derivedDueDate", "Derived due date"}, {"parentDisplayId", "OpenProject source parent identifier"},
+	} {
+		value := strOf(jsGet(wp, field.key))
+		if value == "" && field.key == "parentDisplayId" {
+			value = strOf(jsGet(jsGet(links, "parent"), "displayId"))
+		}
+		if jsTrim(value) != "" {
+			custom.set(field.name, value)
+		}
+	}
+	for _, field := range []struct{ key, name string }{
+		{"type", "OpenProject work package type"}, {"budget", "OpenProject budget name"},
+		{"projectPhaseDefinition", "OpenProject phase definition name"}, {"author", openProjectPeopleFields[2]},
+	} {
+		if title, ok := halTitle(jsGet(links, field.key)); ok {
+			custom.set(field.name, title)
+		}
+	}
+	for index, role := range []string{"assignee", "responsible"} {
+		if href := strOf(jsGet(jsGet(links, role), "href")); openProjectOptionPatterns["openProjectHref"].MatchString(href) &&
+			(strings.HasPrefix(href, "/api/v3/users/") || strings.HasPrefix(href, "/api/v3/groups/") || strings.HasPrefix(href, "/api/v3/placeholder_users/")) {
+			custom.set(openProjectPeopleFields[index], href)
+		}
+	}
+	if duration := strOf(jsGet(wp, "duration")); duration != "" {
+		if _, ok := isoDurationHours(duration, 1e12); ok {
+			custom.set("OpenProject scheduled duration", duration)
+		}
+	}
+	if hours, ok := isoDurationHours(jsGet(wp, "derivedEstimatedTime"), 1e12); ok {
+		custom.set("Total estimated time (hours)", hours)
+	}
+	if value, ok := jsGet(wp, "readonly").(bool); ok {
+		custom.set("OpenProject read-only status", value)
+	}
+	if position, ok := toFloat(jsGet(wp, "position")); ok && position >= 0 && position <= 1e12 && math.Trunc(position) == position {
+		custom.set("OpenProject backlog position", position)
+	}
 }
 
 func openProjectImportPlanning(doc *jsObject, elements, tasks []any, data any) {
