@@ -586,6 +586,7 @@ func formatJira(d extBoard) any {
 					meta := asM(sprint[field])
 					boundary := jsObject{{"at", isoDate(meta["at"])}, {"partial", meta["partial"] == true}}
 					cards := []jsObject{}
+					total, missing := 0.0, 0
 					for _, row := range rows {
 						card, list := keys[strOf(row["cardId"])], d.JiraHistoricalLists[strOf(row["listId"])]
 						if card == "" || list == "" {
@@ -595,9 +596,16 @@ func formatJira(d extBoard) any {
 						if !currentLists[list] || !activeLists[list] {
 							historical[list] = !activeLists[list]
 						}
+						if estimate, ok := toFloat(row["estimate"]); ok {
+							total += estimate
+						} else {
+							missing++
+						}
 						cards = append(cards, jsObject{{"cardId", card}, {"listId", list}, {"done", row["done"] == true}, {"estimate", row["estimate"]}, {"archived", row["archived"] == true}})
 					}
 					boundary.set("cards", cards)
+					boundary.set("totalEstimate", total)
+					boundary.set("missingEstimates", missing)
 					snapshot.set(field, boundary)
 				}
 				if len(snapshot) == 1 && sprint["startSnapshot"] == nil && sprint["closeSnapshot"] == nil {

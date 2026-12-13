@@ -228,7 +228,7 @@ func (g *generalImport) storeJiraClosedSprints(boardID string, cards []string, s
 	settings := defaultScrumSettings()
 	if g.jiraEstimateField != "" {
 		board := g.s.findDoc(g.ctx, "boards", bson.M{"_id": eq(boardID)})
-		settings = normalizeScrumSettings(asM(board["scrum"]))
+		settings = normalizeScrumSettings(plain(board["scrum"]))
 	}
 	for _, sprint := range sprints {
 		id := randomID()
@@ -374,7 +374,51 @@ func reconstructJiraActiveStart(record jsObject, issues, tasks []any, sprintFiel
 	return rows
 }
 
-func jiraLakeActiveRow(lake, columns any, sprintID, issueKey string, at time.Time) (jiraSprintSnapshotRow, bool) {
+func jiraLakeEstimateRows(lake any, issues, tasks []any, sprintID, fieldID string, at time.Time) []jiraSprintSnapshotRow {
+	if at.IsZero() {
+		return nil
+	}
+	estimates, _ := jsGet(lake, "estimates").([]any)
+	var rows []jiraSprintSnapshotRow
+	for index, issue := range issues {
+		fields := jsGet(issue, "fields")
+		key := strOf(jsGet(issue, "key"))
+		if key == "" || jsGet(fields, "security") != nil {
+			continue
+		}
+		member, known := jiraLakeMembership(lake, sprintID, key, at)
+		if !known || !member {
+			continue
+		}
+		row := jiraSprintSnapshotRow{index: index, list: strOf(jsGet(tasks[index], "column_name"))}
+		created, hasCreated := importedDate(jiraImportDate(jsGet(fields, "created")))
+		updated, hasUpdated := importedDate(jiraImportDate(jsGet(fields, "updated")))
+		if hasCreated && hasUpdated && !updated.Before(created) && !updated.After(at) {
+			row.estimate = jsGet(tasks[index], "jira_estimate")
+			row.done = jsGet(jsGet(jsGet(fields, "status"), "statusCategory"), "key") == "done"
+		}
+		var latest time.Time
+		for _, estimate := range estimates {
+			if jsGet(estimate, "issueKey") != key || jsGet(estimate, "fieldId") != fieldID {
+				continue
+			}
+			start, ok := importedDate(jiraImportDate(jsGet(estimate, "start")))
+			end, hasEnd := importedDate(jiraImportDate(jsGet(estimate, "end")))
+			if !ok || start.After(at) || start.Before(latest) || (hasEnd && !at.Before(end)) {
+				continue
+			}
+			value := jsGet(estimate, "value")
+			if number, ok := value.(float64); value != nil && (!ok || !(number >= 0 && number <= 1e12)) {
+				continue
+			}
+			latest, row.estimate = start, value
+		}
+		rows = append(rows, row)
+	}
+	return rows
+}
+
+func jiraLakeMembership(lake any, sprintID, issueKey string, at time.Time) (bool, bool) {
 	events, _ := jsGet(lake, "membership").([]any)
 	member := false
 	var latest time.Time
@@ -392,8 +436,13 @@ func jiraLakeActiveRow(lake, columns any, sprintID, issueKey string, at time.Tim
 			member = jsGet(event, "action") == "added"
 		}
 	}
-	if latest.IsZero() || !member {
-		return jiraSprintSnapshotRow{}, !latest.IsZero()
+	return member, !latest.IsZero()
+}
+
+func jiraLakeActiveRow(lake, columns any, sprintID, issueKey string, at time.Time) (jiraSprintSnapshotRow, bool) {
+	member, known := jiraLakeMembership(lake, sprintID, issueKey, at)
+	if !known || !member {
+		return jiraSprintSnapshotRow{}, known
 	}
 	statuses, _ := jsGet(lake, "statuses").([]any)
 	var result jiraSprintSnapshotRow

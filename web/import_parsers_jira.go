@@ -263,6 +263,19 @@ func jiraImportEstimate(data any) (*jiraEstimateMapping, error) {
 		}
 	}
 	if mapping.key == "" {
+		rows, _ := jsGet(jsGet(data, "jiraDataLakeSprintHistory"), "estimates").([]any)
+		for _, row := range rows {
+			id := strOf(jsGet(row, "fieldId"))
+			if !jiraEstimateKey.MatchString(id) || jsGet(jsGet(schema, id), "type") != "number" {
+				continue
+			}
+			if mapping.key != "" && mapping.key != id {
+				return nil, nil
+			}
+			mapping.key = id
+		}
+	}
+	if mapping.key == "" {
 		return nil, nil
 	}
 	if field, present := jsLookup(schema, mapping.key); present && jsGet(field, "type") != "number" {
@@ -1140,7 +1153,7 @@ func parseJira(data any) (jsObject, error) {
 		closed = append(closed, jiraClosedSprint{active: true, id: strOf(jsGet(raw, "recordId")), name: strOf(jsGet(raw, "name")),
 			goal: strOf(jsGet(raw, "goal")), started: start, plannedStart: planned, plannedEnd: end, start: rows})
 	}
-	if markdown || jsGet(data, "wekanSprintSnapshotLists") != nil {
+	if markdown || jsGet(data, "wekanSprintSnapshotLists") != nil || lake != nil {
 		pending := sprints[:0]
 		for _, record := range sprints {
 			if jsGet(record, "catalogSnapshot") != true {
@@ -1154,8 +1167,13 @@ func parseJira(data any) (jsObject, error) {
 			end, _ := importedDate(jsGet(record, "plannedEnd"))
 			complete, _ := importedDate(jsGet(record, "completedAt"))
 			planned, _ := importedDate(jsGet(record, "plannedStart"))
-			closed = append(closed, jiraClosedSprint{active: jsGet(record, "state") == "active", id: strOf(jsGet(record, "recordId")), name: strOf(jsGet(record, "name")),
-				goal: strOf(jsGet(record, "goal")), started: start, completed: complete, plannedStart: planned, plannedEnd: end})
+			sprint := jiraClosedSprint{active: jsGet(record, "state") == "active", id: strOf(jsGet(record, "recordId")), name: strOf(jsGet(record, "name")),
+				goal: strOf(jsGet(record, "goal")), started: start, completed: complete, plannedStart: planned, plannedEnd: end}
+			if lake != nil && estimate != nil && !sprint.active {
+				sprint.start = jiraLakeEstimateRows(lake, issues, tasks, sprint.id, estimate.key, start)
+				sprint.close = jiraLakeEstimateRows(lake, issues, tasks, sprint.id, estimate.key, complete)
+			}
+			closed = append(closed, sprint)
 		}
 		sprints = pending
 		restoreJiraSnapshotRows(data, issues, tasks, closed)
