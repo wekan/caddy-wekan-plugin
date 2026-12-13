@@ -1058,35 +1058,35 @@ func (s *Server) methodImportScoped(r *http.Request, u *User, raw []json.RawMess
 		return nil, &methodError{"error-notAuthorized", "Not authorized"}
 	}
 	source := "wekan-scoped"
-	if _, wrapped := doc["scopedApiSource"]; wrapped || doc["_embedded"] != nil || doc["elements"] != nil {
+	format := ""
+	_, wrapped := doc["scopedApiSource"]
+	if wrapped {
+		format = rowStr(doc, "scopedApiSource")
+		if format != "openproject" && format != "jira" {
+			return nil, &methodError{"invalid-import-format", "Invalid scoped API source"}
+		}
+		if _, ok := doc["scopedApiDocument"].(map[string]any); !ok {
+			return nil, &methodError{"invalid-import-format", "Invalid scoped API document"}
+		}
+	} else if doc["_embedded"] != nil || doc["elements"] != nil {
+		format = "openproject"
+	} else if _, jira := doc["issues"].([]any); jira {
+		format = "jira"
+	}
+	if format != "" {
 		input, err := decodeJS(raw[1])
 		if err != nil {
 			return nil, &methodError{"invalid-import-format", "Invalid scoped import document"}
 		}
 		if wrapped {
-			if jsGet(input, "scopedApiSource") != "openproject" {
-				return nil, &methodError{"invalid-import-format", "Invalid scoped API source"}
-			}
 			input = jsGet(input, "scopedApiDocument")
 		}
-		parsed, err := s.importParse(r, u, "openproject", input)
+		parsed, err := s.importParse(r, u, format, input)
 		if err != nil {
 			return nil, err
 		}
 		doc = scopedExternalTaskDocument(parsed, want)
-		source = "openproject-scoped"
-	}
-	if _, jira := doc["issues"].([]any); source == "wekan-scoped" && jira {
-		input, err := decodeJS(raw[1])
-		if err != nil {
-			return nil, &methodError{"invalid-import-format", "Invalid scoped import document"}
-		}
-		parsed, err := s.importParse(r, u, "jira", input)
-		if err != nil {
-			return nil, err
-		}
-		doc = scopedExternalTaskDocument(parsed, want)
-		source = "jira-scoped"
+		source = format + "-scoped"
 	}
 	if f, has := doc["_format"]; has && f != nil && f != "wekan-board-1.0.0" {
 		return nil, &methodError{"invalid-format", "Unknown export format: " + cdString(f)}
