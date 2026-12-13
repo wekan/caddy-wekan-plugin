@@ -17,7 +17,7 @@ func jiraScreenRecord(source any) map[string]any {
 	return row
 }
 
-func jiraScreenRecords(source any, normalize func(any) map[string]any) []any {
+func jiraScreenRecords(source any, normalize func(any) map[string]any, references map[string]bool) []any {
 	records, ok := source.([]any)
 	if !ok || len(records) > 1000 {
 		return nil
@@ -27,11 +27,20 @@ func jiraScreenRecords(source any, normalize func(any) map[string]any) []any {
 	for _, record := range records {
 		row := normalize(record)
 		id := strOf(row["id"])
-		if row == nil || seen[id] {
+		if row == nil {
+			return nil
+		}
+		if references != nil && !references[id] {
+			continue
+		}
+		if seen[id] {
 			return nil
 		}
 		seen[id] = true
 		result = append(result, row)
+	}
+	if references != nil && len(records) > 0 && len(result) == 0 {
+		return nil
 	}
 	return result
 }
@@ -50,7 +59,7 @@ func jiraIssueTypeScreens(source any) map[string]any {
 		}
 		references[screenScheme] = true
 		return map[string]any{"id": issueType, "issueTypeId": issueType, "screenSchemeId": screenScheme}
-	})
+	}, nil)
 	if mappings == nil {
 		return scheme
 	}
@@ -61,7 +70,7 @@ func jiraIssueTypeScreens(source any) map[string]any {
 	screenIDs := map[string]bool{}
 	screenSchemes := jiraScreenRecords(jiraComponentValue(source, "screenSchemes"), func(source any) map[string]any {
 		row := jiraScreenRecord(source)
-		if !references[strOf(row["id"])] {
+		if row == nil {
 			return nil
 		}
 		operations := jiraComponentValue(source, "screens")
@@ -76,7 +85,7 @@ func jiraIssueTypeScreens(source any) map[string]any {
 		}
 		row["screens"] = screens
 		return row
-	})
+	}, references)
 	if screenSchemes != nil {
 		scheme["screenSchemes"] = screenSchemes
 		for _, row := range screenSchemes {
@@ -87,7 +96,7 @@ func jiraIssueTypeScreens(source any) map[string]any {
 	}
 	screens := jiraScreenRecords(jiraComponentValue(source, "screens"), func(source any) map[string]any {
 		row := jiraScreenRecord(source)
-		if !screenIDs[strOf(row["id"])] {
+		if row == nil {
 			return nil
 		}
 		tabs := jiraScreenRecords(jiraComponentValue(source, "tabs"), func(source any) map[string]any {
@@ -102,17 +111,17 @@ func jiraIssueTypeScreens(source any) map[string]any {
 					return nil
 				}
 				return map[string]any{"id": id, "name": name}
-			})
+			}, nil)
 			if fields != nil {
 				row["fields"] = fields
 			}
 			return row
-		})
+		}, nil)
 		if tabs != nil {
 			row["tabs"] = tabs
 		}
 		return row
-	})
+	}, screenIDs)
 	if screens != nil {
 		scheme["screens"] = screens
 	}
