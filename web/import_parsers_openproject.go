@@ -110,6 +110,7 @@ func parseOpenProject(data any) (jsObject, error) {
 		elements = a
 	}
 	fieldNames := map[string]string{}
+	fieldTypes := map[string]string{}
 	schemas := append([]any{}, embeddedElements(data, "schemas")...)
 	for _, wp := range elements {
 		if s := jsGet(jsGet(wp, "_embedded"), "schema"); jsTruthy(s) {
@@ -122,6 +123,7 @@ func parseOpenProject(data any) (jsObject, error) {
 			if customFieldKey.MatchString(kv.Key) {
 				if n, ok := jsGet(kv.Value, "name").(string); ok && jsTruthy(kv.Value) {
 					fieldNames[kv.Key] = n
+					fieldTypes[kv.Key] = strOf(jsGet(kv.Value, "type"))
 				}
 			}
 		}
@@ -130,17 +132,31 @@ func parseOpenProject(data any) (jsObject, error) {
 	hasStoryPoints := false
 	for _, wp := range elements {
 		links := jsOr(jsGet(wp, "_links"), jsObject{})
-		custom := jsObject{}
-		addField := func(key string, v any, ok bool) {
-			if !ok || v == nil || v == "" {
+		custom, scalarTypes := jsObject{}, jsObject{}
+		addField := func(key string, v any, present bool) {
+			if !present {
 				return
 			}
 			name := key
 			if n, ok := fieldNames[key]; ok {
 				name = n
 			}
-			custom.set(name, v)
+			typ := fieldTypes[key]
+			if openProjectScalarLocalType(typ) != "" {
+				scalarTypes.set(name, typ)
+				if typ == "DateTime" || typ == "Date" {
+					if date, ok := importedDate(v); ok {
+						v = jsDate(date)
+					} else if v != nil {
+						return
+					}
+				}
+			} else if v == nil || v == "" {
+				return
+			}
+			custom.setDefined(name, v, true)
 		}
+
 		obj, _ := wp.(jsObject)
 		for _, kv := range obj {
 			if !customFieldKey.MatchString(kv.Key) {
@@ -406,6 +422,7 @@ func parseOpenProject(data any) (jsObject, error) {
 		}
 		t.set("tags", tags)
 		t.set("custom_fields", custom)
+		t.set("openProjectScalarTypes", scalarTypes)
 		if len(watchers) > 0 {
 			t.set("watchers", watchers)
 		}

@@ -577,13 +577,28 @@ type importUnsupported struct {
 }
 
 type importField struct {
-	Name string `json:"name"`
-	Type string `json:"type"`
+	Name              string `json:"name"`
+	Type              string `json:"type"`
+	OpenProjectScalar string `json:"-"`
 }
 
 type importFieldsPlan struct {
 	Fields      []importField       `json:"fields"`
 	Unsupported []importUnsupported `json:"unsupported"`
+}
+
+func openProjectScalarLocalType(typ string) string {
+	switch typ {
+	case "Integer", "Float":
+		return "number"
+	case "Boolean":
+		return "checkbox"
+	case "Date", "DateTime":
+		return "date"
+	case "String", "Link", "Formattable":
+		return "text"
+	}
+	return ""
 }
 
 func openProjectEffortName(name string) bool {
@@ -598,6 +613,7 @@ func fieldName(raw string) string { return jsSlice16(jsTrim(raw), maxCustomField
 func planImportedCustomFields(tasks []any) importFieldsPlan {
 	var names []string
 	values := map[string][]any{}
+	scalar := map[string]string{}
 	unsupported := []importUnsupported{}
 	for _, t := range tasks {
 		fields, ok := jsGet(t, "custom_fields").(jsObject)
@@ -607,7 +623,12 @@ func planImportedCustomFields(tasks []any) importFieldsPlan {
 		for _, kv := range fields {
 			name := fieldName(kv.Key)
 			value := customFieldValue(kv.Value)
-			if name == "" || (value == nil && !(kv.Value == nil && openProjectEffortName(name))) {
+			typ := strOf(jsGet(jsGet(t, "openProjectScalarTypes"), kv.Key))
+			if openProjectScalarLocalType(typ) != "" {
+				scalar[name] = typ
+				value = kv.Value
+			}
+			if name == "" || (value == nil && !(kv.Value == nil && (openProjectEffortName(name) || scalar[name] != ""))) {
 				continue
 			}
 			if _, ok := values[name]; !ok {
@@ -641,7 +662,10 @@ func planImportedCustomFields(tasks []any) importFieldsPlan {
 		} else if allBool {
 			typ = "checkbox"
 		}
-		out.Fields = append(out.Fields, importField{Name: n, Type: typ})
+		if local := openProjectScalarLocalType(scalar[n]); local != "" {
+			typ = local
+		}
+		out.Fields = append(out.Fields, importField{Name: n, Type: typ, OpenProjectScalar: scalar[n]})
 	}
 	return out
 }
@@ -666,7 +690,10 @@ func importedCustomFieldValues(task any, fields []importField) []importFieldValu
 	for _, kv := range src {
 		f, ok := byName[fieldName(kv.Key)]
 		value := customFieldValue(kv.Value)
-		if !ok || (value == nil && !(kv.Value == nil && openProjectEffortName(f.Name))) {
+		if f.OpenProjectScalar != "" {
+			value = kv.Value
+		}
+		if !ok || (value == nil && !(kv.Value == nil && (openProjectEffortName(f.Name) || f.OpenProjectScalar != ""))) {
 			continue
 		}
 		if value != nil && f.Type == "text" {

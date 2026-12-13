@@ -367,6 +367,16 @@ func (g *generalImport) cards(b *Board, tasks []any, columns []string, doc any) 
 	for _, f := range fields.Fields {
 		id := randomID()
 		settings := bson.M{}
+		switch f.OpenProjectScalar {
+		case "Date":
+			settings["openProjectDateOnly"] = true
+		case "Link":
+			settings["openProjectLink"] = true
+		case "Formattable":
+			settings["openProjectFormattable"] = true
+		case "Integer", "Float", "Boolean", "String", "DateTime":
+			settings["openProjectScalarType"] = f.OpenProjectScalar
+		}
 		if g.source == "jira" && f.Type == "number" {
 			for _, estimate := range jiraImportTimeEstimates {
 				if f.Name == estimate.name {
@@ -459,7 +469,11 @@ func (g *generalImport) cards(b *Board, tasks []any, columns []string, doc any) 
 		}
 		values := bson.A{}
 		for _, v := range importedCustomFieldValues(task, fields.Fields) {
-			values = append(values, bson.M{"_id": fieldIDs[v.Name], "value": v.Value}) // inserted, not a filter
+			value := v.Value
+			if date, ok := value.(jsDate); ok {
+				value = time.Time(date)
+			}
+			values = append(values, bson.M{"_id": fieldIDs[v.Name], "value": value}) // inserted, not a filter
 		}
 		if g.jiraEstimateField != "" {
 			if value, present := jsLookup(task, "jira_estimate"); present {

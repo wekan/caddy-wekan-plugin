@@ -384,7 +384,11 @@ func formatOpenProject(d extBoard) any {
 			if fields[field.Key] == "" {
 				key := "customField" + strconv.Itoa(len(fields)+1)
 				fields[field.Key] = key
-				schema.set(key, jsObject{{"name", field.Key}})
+				spec := jsObject{{"name", field.Key}}
+				if typ := item.OpenProjectScalarTypes[field.Key]; typ != "" {
+					spec.set("type", typ)
+				}
+				schema.set(key, spec)
 			}
 		}
 	}

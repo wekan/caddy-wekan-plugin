@@ -101,43 +101,44 @@ type extComment struct {
 // includes is here, but custom fields (WeKan lets them out only after its
 // admin-only check) and Scrum fields (Weddy has no sprints yet).
 type extItem struct {
-	BacklogRank         *float64        `json:"-"`
-	Blocked             bool            `json:"-"`
-	BlockedReason       string          `json:"-"`
-	ArchivedAt          string          `json:"archivedAt,omitempty"`
-	Archived            bool            `json:"archived,omitempty"`
-	ModifiedAt          string          `json:"modifiedAt,omitempty"`
-	CustomFields        jsObject        `json:"-"`
-	CardID              string          `json:"cardId"`
-	SwimlaneID          string          `json:"-"`
-	ListID              string          `json:"listId"`
-	Title               string          `json:"title"`
-	Description         string          `json:"description"`
-	ListTitle           string          `json:"listTitle"`
-	SwimlaneTitle       string          `json:"swimlaneTitle"`
-	DueAt               string          `json:"dueAt,omitempty"`
-	PortableDueComplete *bool           `json:"-"`
-	DueComplete         bool            `json:"dueComplete,omitempty"`
-	Color               string          `json:"color,omitempty"`
-	LabelIDs            []string        `json:"labelIds"`
-	Labels              []string        `json:"labels"`
-	StartAt             string          `json:"startAt,omitempty"`
-	ReceivedAt          string          `json:"-"`
-	ReminderAt          string          `json:"-"`
-	SplitDone           bool            `json:"-"`
-	CardKind            string          `json:"-"`
-	EndAt               string          `json:"endAt,omitempty"`
-	CreatedAt           string          `json:"createdAt,omitempty"`
-	Recurrence          string          `json:"recurrence,omitempty"`
-	Owner               string          `json:"owner,omitempty"`
-	Assignees           []string        `json:"assignees,omitempty"`
-	Creator             string          `json:"creator,omitempty"`
-	RequestedBy         string          `json:"requestedBy,omitempty"`
-	ParentCardID        string          `json:"parentCardId,omitempty"`
-	Dependencies        []extDependency `json:"dependencies,omitempty"`
-	SpentTime           float64         `json:"spentTime,omitempty"`
-	Comments            []extComment    `json:"comments,omitempty"`
-	Checklists          []extChecklist  `json:"checklists,omitempty"`
+	BacklogRank            *float64          `json:"-"`
+	Blocked                bool              `json:"-"`
+	BlockedReason          string            `json:"-"`
+	ArchivedAt             string            `json:"archivedAt,omitempty"`
+	Archived               bool              `json:"archived,omitempty"`
+	ModifiedAt             string            `json:"modifiedAt,omitempty"`
+	OpenProjectScalarTypes map[string]string `json:"-"`
+	CustomFields           jsObject          `json:"-"`
+	CardID                 string            `json:"cardId"`
+	SwimlaneID             string            `json:"-"`
+	ListID                 string            `json:"listId"`
+	Title                  string            `json:"title"`
+	Description            string            `json:"description"`
+	ListTitle              string            `json:"listTitle"`
+	SwimlaneTitle          string            `json:"swimlaneTitle"`
+	DueAt                  string            `json:"dueAt,omitempty"`
+	PortableDueComplete    *bool             `json:"-"`
+	DueComplete            bool              `json:"dueComplete,omitempty"`
+	Color                  string            `json:"color,omitempty"`
+	LabelIDs               []string          `json:"labelIds"`
+	Labels                 []string          `json:"labels"`
+	StartAt                string            `json:"startAt,omitempty"`
+	ReceivedAt             string            `json:"-"`
+	ReminderAt             string            `json:"-"`
+	SplitDone              bool              `json:"-"`
+	CardKind               string            `json:"-"`
+	EndAt                  string            `json:"endAt,omitempty"`
+	CreatedAt              string            `json:"createdAt,omitempty"`
+	Recurrence             string            `json:"recurrence,omitempty"`
+	Owner                  string            `json:"owner,omitempty"`
+	Assignees              []string          `json:"assignees,omitempty"`
+	Creator                string            `json:"creator,omitempty"`
+	RequestedBy            string            `json:"requestedBy,omitempty"`
+	ParentCardID           string            `json:"parentCardId,omitempty"`
+	Dependencies           []extDependency   `json:"dependencies,omitempty"`
+	SpentTime              float64           `json:"spentTime,omitempty"`
+	Comments               []extComment      `json:"comments,omitempty"`
+	Checklists             []extChecklist    `json:"checklists,omitempty"`
 	// Timetracking is what WeKan's collect() gives the Jira export: the time
 	// spent in seconds (models/lib/jiraTimeTracking.js).
 	Timetracking                      jsObject   `json:"timetracking,omitempty"`
@@ -623,11 +624,34 @@ func (s *Server) collectExternal(ctx context.Context, b *Board, u *User, format 
 		if exportFields != nil {
 			it.CustomFields = exportFields.externalFieldValues(c, nativeJiraFields, format == "zenkit")
 			if format == "openproject" {
+				it.OpenProjectScalarTypes = map[string]string{}
 				for _, field := range fieldValues(c) {
 					id := docString(field, "_id")
-					name := docString(exportFields.defs[id], "name")
-					if value, present := field["value"]; present && value == nil && exportFields.mayRead(id) && openProjectEffortName(name) {
+					if !exportFields.mayRead(id) {
+						continue
+					}
+					def := exportFields.defs[id]
+					name := docString(def, "name")
+					settings := asM(def["settings"])
+					typ := strOf(settings["openProjectScalarType"])
+					switch {
+					case settings["openProjectDateOnly"] == true:
+						typ = "Date"
+					case settings["openProjectLink"] == true:
+						typ = "Link"
+					case settings["openProjectFormattable"] == true:
+						typ = "Formattable"
+					}
+					if openProjectScalarLocalType(typ) != "" {
+						it.OpenProjectScalarTypes[name] = typ
+					}
+					if value, present := field["value"]; present && value == nil && (typ != "" || openProjectEffortName(name)) {
 						it.CustomFields.setDefined(name, nil, true)
+					} else if stamp := isoDate(value); stamp != "" && (typ == "Date" || typ == "DateTime") {
+						if typ == "Date" {
+							stamp = stamp[:10]
+						}
+						it.CustomFields.set(name, stamp)
 					}
 				}
 			}
