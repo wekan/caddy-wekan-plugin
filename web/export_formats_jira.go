@@ -542,15 +542,12 @@ func formatJira(d extBoard) any {
 	if d.JiraPlanningCatalog {
 		var catalog, snapshots []jsObject
 		for _, sprint := range d.Sprints {
-			row := sprints[strOf(sprint["_id"])]
+			row := append(jsObject{}, sprints[strOf(sprint["_id"])]...)
+			row.set("goal", strOf(sprint["goal"]))
 			switch jsGet(row, "state") {
 			case "future":
 				catalog = append(catalog, row)
 			case "closed":
-				if sprint["startSnapshot"] != nil || sprint["closeSnapshot"] != nil {
-					continue
-				}
-				row = append(jsObject{}, row...)
 				row.del("startDate")
 				if start := isoDate(sprint["plannedStart"]); start != "" {
 					row.set("startDate", start)
@@ -559,10 +556,21 @@ func formatJira(d extBoard) any {
 					row.set("activatedDate", activated)
 				}
 				catalog = append(catalog, row)
-				snapshots = append(snapshots, jsObject{{"id", jsGet(row, "id")}, {"metadataOnly", true}})
+				snapshot := jsObject{{"id", jsGet(row, "id")}}
+				if sprint["startSnapshot"] == nil && sprint["closeSnapshot"] == nil {
+					snapshot.set("metadataOnly", true)
+				} else if sprint["startSnapshot"] != nil && sprint["closeSnapshot"] == nil {
+					snapshot.set("startSnapshot", jsObject{{"partial", true}})
+				}
+				if len(snapshot) > 1 {
+					snapshots = append(snapshots, snapshot)
+				}
 			}
 		}
 		if len(catalog) > 0 {
+			sort.SliceStable(catalog, func(i, j int) bool {
+				return strOf(jsGet(catalog[i], "name")) < strOf(jsGet(catalog[j], "name"))
+			})
 			out.set("jiraProjectSprints", catalog)
 		}
 		if len(snapshots) > 0 {

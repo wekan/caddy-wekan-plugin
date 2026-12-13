@@ -975,11 +975,23 @@ func (g *generalImport) importExternalSprints(boardID string, doc any) error {
 		row := bson.M{"_id": id, "boardId": boardID, "name": name, "state": "planned", // document, not a filter
 			"revision": int32(1), "incarnation": randomID(), "createdBy": g.u.ID,
 			"updatedBy": g.u.ID, "createdAt": g.now, "updatedAt": g.now}
-		if g.source == "jira" && jsGet(sprint, "metadataOnly") == true {
+		if g.source == "jira" && jsGet(sprint, "catalogClosed") == true {
 			row["state"] = "closed"
-			for _, key := range []string{"startedAt", "completedAt"} {
-				if at, ok := importedDate(jsGet(sprint, key)); ok {
-					row[key] = at
+			settings := defaultScrumSettings()
+			for _, boundary := range []struct{ field, kind string }{
+				{"startedAt", "start"}, {"completedAt", "close"},
+			} {
+				if at, ok := importedDate(jsGet(sprint, boundary.field)); ok {
+					row[boundary.field] = at
+					if jsGet(sprint, "catalogSnapshot") == true {
+						value := sprintSnapshot(nil, settings, nil, at)
+						value["partial"] = true
+						snapshot, err := g.s.storeScrumSnapshot(g.ctx, boardID, id, boundary.kind, value)
+						if err != nil {
+							return err
+						}
+						row[boundary.kind+"Snapshot"] = snapshot
+					}
 				}
 			}
 		}

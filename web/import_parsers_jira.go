@@ -411,11 +411,28 @@ func parseJira(data any) (jsObject, error) {
 	}
 	releases, sprints := []any{}, []any{}
 	sprintStates := map[string]string{}
+	startOnly := map[string]bool{}
 	metadataOnly := map[string]bool{}
 	if snapshots, ok := jsGet(data, "wekanSprintSnapshots").([]any); ok {
 		for _, snapshot := range snapshots {
+			if jsGet(snapshot, "startSnapshot") != nil && jsGet(snapshot, "closeSnapshot") == nil {
+				startOnly[jiraIssueID(jsGet(snapshot, "id"))] = true
+			}
 			if jsGet(snapshot, "metadataOnly") == true {
 				metadataOnly[jiraIssueID(jsGet(snapshot, "id"))] = true
+			}
+		}
+	}
+	assigned := map[string]bool{}
+	if sprintKey := jiraPlanningField(data, "com.pyxis.greenhopper.jira:gh-sprint", "Sprint"); sprintKey != "" {
+		for _, issue := range issues {
+			value := jsGet(jsGet(issue, "fields"), sprintKey)
+			rows, ok := value.([]any)
+			if !ok {
+				rows = []any{value}
+			}
+			for _, row := range rows {
+				assigned[strOf(jsGet(jiraSprintRecord(row), "recordId"))] = true
 			}
 		}
 	}
@@ -432,11 +449,18 @@ func parseJira(data any) (jsObject, error) {
 			activated := jiraImportDate(jsGet(raw, "activatedDate"))
 			_, hasActivation := importedDate(activated)
 			undated := !hasStart && !hasEnd && !hasCompletion && !hasActivation
-			if state == "closed" && (metadataOnly[id] || undated) {
+			if state == "closed" && (metadataOnly[id] || !assigned[id]) {
 				if undated && !metadataOnly[id] {
 					losses = append(losses, importUnsupportedObj("/sprints/"+id, "closed Jira sprint is imported without snapshots because its lifecycle dates are unavailable"))
 				}
-				record.set("metadataOnly", true)
+				record.set("catalogClosed", true)
+				if !metadataOnly[id] && !undated {
+					record.set("catalogSnapshot", true)
+					if startOnly[id] {
+						record.del("completedAt")
+					}
+					losses = append(losses, importUnsupportedObj("/sprints/"+id, "no imported issues establish its commitment or close"))
+				}
 				if hasActivation {
 					record.set("startedAt", activated)
 				} else {
