@@ -367,11 +367,47 @@ func openProjectPlanning(rows []map[string]any, sprint bool) ([]jsObject, map[st
 	return records, links
 }
 
+type openProjectExportChoice struct {
+	ID, Name, Type string
+	Selected       jsObject
+	Catalog        []jsObject
+}
+
+func readOpenProjectExportChoice(id string, definition map[string]any, value any) (openProjectExportChoice, bool) {
+	choice := openProjectExportChoice{ID: id, Name: docString(definition, "name")}
+	selected, ok := value.(string)
+	if !ok || definition["type"] != "dropdown" {
+		return choice, false
+	}
+	options := cdList(cdGet(plain(definition["settings"]), "dropdownItems"))
+	for _, option := range options {
+		href := cdString(cdGet(option, "openProjectHref"))
+		typ := "CustomOption"
+		if openProjectChoiceID(href, "versions") != "" {
+			typ = "Version"
+		} else if openProjectChoiceID(href, "custom_options") == "" {
+			return choice, false
+		}
+		if choice.Type != "" && choice.Type != typ {
+			return choice, false
+		}
+		choice.Type = typ
+		link := jsObject{{"href", href}, {"title", cdString(cdGet(option, "name"))}}
+		choice.Catalog = append(choice.Catalog, jsObject{{"_links", jsObject{{"self", link}}}})
+		if cdGet(option, "_id") == selected {
+			choice.Selected = link
+		}
+	}
+	return choice, choice.Selected != nil
+}
+
 func formatOpenProject(d extBoard) any {
 	ids, positions := map[string]int{}, map[string]int{}
 	var ranked []extItem
 	fields := map[string]string{}
-	schema := jsObject{}
+	schema, catalogs := jsObject{}, jsObject{}
+	choiceKeys := map[string]string{}
+	reservedNames, assignedNames := map[string]bool{}, map[string]bool{}
 	for index, item := range d.Items {
 		ids[item.CardID] = index + 1
 		if item.BacklogRank != nil {
@@ -382,14 +418,40 @@ func formatOpenProject(d extBoard) any {
 				continue
 			}
 			if fields[field.Key] == "" {
-				key := "customField" + strconv.Itoa(len(fields)+1)
+				key := "customField" + strconv.Itoa(len(schema)+1)
 				fields[field.Key] = key
+				assignedNames[field.Key] = true
 				spec := jsObject{{"name", field.Key}}
 				if typ := item.OpenProjectScalarTypes[field.Key]; typ != "" {
 					spec.set("type", typ)
 				}
 				schema.set(key, spec)
 			}
+		}
+	}
+	for _, item := range d.Items {
+		for _, choice := range item.OpenProjectChoices {
+			reservedNames[choice.Name] = true
+		}
+	}
+	for _, item := range d.Items {
+		for _, choice := range item.OpenProjectChoices {
+			if choiceKeys[choice.ID] != "" {
+				continue
+			}
+			name := choice.Name
+			if assignedNames[name] {
+				for suffix := 2; ; suffix++ {
+					name = choice.Name + " (" + strconv.Itoa(suffix) + ")"
+					if !assignedNames[name] && !reservedNames[name] {
+						break
+					}
+				}
+			}
+			key := "customField" + strconv.Itoa(len(schema)+1)
+			choiceKeys[choice.ID], assignedNames[name] = key, true
+			schema.set(key, jsObject{{"name", name}, {"type", choice.Type}})
+			catalogs.set(key, choice.Catalog)
 		}
 	}
 	slices.SortStableFunc(ranked, func(a, b extItem) int { return cmp.Compare(*a.BacklogRank, *b.BacklogRank) })
@@ -575,6 +637,9 @@ func formatOpenProject(d extBoard) any {
 		if hasLocalParent {
 			links.set("parent", href(item.ParentCardID))
 		}
+		for _, choice := range item.OpenProjectChoices {
+			links.set(choiceKeys[choice.ID], choice.Selected)
+		}
 		entry.set("_links", links)
 		embedded := jsObject{}
 		if len(item.Watchers) > 0 {
@@ -625,6 +690,9 @@ func formatOpenProject(d extBoard) any {
 		elements = append(elements, entry)
 	}
 	embedded := jsObject{}
+	if len(catalogs) > 0 {
+		embedded.set("customFieldCatalogs", catalogs)
+	}
 	if len(schema) > 0 {
 		embedded.set("schemas", []jsObject{schema})
 	}

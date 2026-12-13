@@ -616,7 +616,7 @@ func (si *scopedImporter) customFieldMap(ctx context.Context) (map[string]string
 			}
 			if si.source == "openproject-scoped" {
 				current := asM(d["settings"])
-				if strOf(d["type"]) != kind || current["openProjectDateOnly"] != settings["openProjectDateOnly"] ||
+				if settings["dropdownItems"] != nil || strOf(d["type"]) != kind || current["openProjectDateOnly"] != settings["openProjectDateOnly"] ||
 					current["openProjectScalarType"] != settings["openProjectScalarType"] ||
 					current["openProjectLink"] != settings["openProjectLink"] ||
 					current["openProjectFormattable"] != settings["openProjectFormattable"] {
@@ -835,7 +835,7 @@ func scopedOpenProjectDocument(parsed jsObject, want exportWant) map[string]any 
 	fields := planImportedCustomFields(tasks).Fields
 	definitions := make([]any, 0, len(fields))
 	for _, field := range fields {
-		row := map[string]any{"_id": field.Name, "name": field.Name, "type": field.Type, "settings": openProjectScalarSettings(field.OpenProjectScalar)}
+		row := map[string]any{"_id": field.Name, "name": field.Name, "type": field.Type, "settings": field.settings()}
 		definitions = append(definitions, row)
 	}
 	cards := make([]any, 0, len(tasks))

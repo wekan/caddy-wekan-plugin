@@ -577,9 +577,44 @@ type importUnsupported struct {
 }
 
 type importField struct {
-	Name              string `json:"name"`
-	Type              string `json:"type"`
-	OpenProjectScalar string `json:"-"`
+	Name               string                    `json:"name"`
+	Type               string                    `json:"type"`
+	OpenProjectScalar  string                    `json:"-"`
+	OpenProjectOptions []openProjectChoiceOption `json:"-"`
+}
+
+type openProjectChoiceOption struct {
+	ID, Name, Href string
+}
+
+func openProjectChoiceResource(typ string) string {
+	switch typ {
+	case "CustomOption":
+		return "custom_options"
+	case "Version":
+		return "versions"
+	}
+	return ""
+}
+
+func openProjectChoiceID(href, resource string) string {
+	prefix := "/api/v3/" + resource + "/"
+	if !strings.HasPrefix(href, prefix) || !openProjectOptionPatterns["openProjectHref"].MatchString(href) {
+		return ""
+	}
+	return strings.TrimPrefix(href, prefix)
+}
+
+func (f importField) settings() map[string]any {
+	settings := openProjectScalarSettings(f.OpenProjectScalar)
+	if len(f.OpenProjectOptions) > 0 {
+		options := make([]map[string]any, 0, len(f.OpenProjectOptions))
+		for _, option := range f.OpenProjectOptions {
+			options = append(options, map[string]any{"_id": option.ID, "name": option.Name, "openProjectHref": option.Href})
+		}
+		settings["dropdownItems"] = options
+	}
+	return settings
 }
 
 type importFieldsPlan struct {
@@ -628,6 +663,8 @@ func planImportedCustomFields(tasks []any) importFieldsPlan {
 	var names []string
 	values := map[string][]any{}
 	scalar := map[string]string{}
+	choices := map[string][]openProjectChoiceOption{}
+	seenChoices := map[string]map[string]bool{}
 	unsupported := []importUnsupported{}
 	for _, t := range tasks {
 		fields, ok := jsGet(t, "custom_fields").(jsObject)
@@ -656,6 +693,17 @@ func planImportedCustomFields(tasks []any) importFieldsPlan {
 				names = append(names, name)
 				values[name] = nil
 			}
+			if options, ok := jsGet(jsGet(t, "openProjectChoiceOptions"), kv.Key).([]openProjectChoiceOption); ok {
+				if seenChoices[name] == nil {
+					seenChoices[name] = map[string]bool{}
+				}
+				for _, option := range options {
+					if !seenChoices[name][option.ID] {
+						seenChoices[name][option.ID] = true
+						choices[name] = append(choices[name], option)
+					}
+				}
+			}
 			values[name] = append(values[name], value)
 		}
 	}
@@ -679,7 +727,10 @@ func planImportedCustomFields(tasks []any) importFieldsPlan {
 		if local := openProjectScalarLocalType(scalar[n]); local != "" {
 			typ = local
 		}
-		out.Fields = append(out.Fields, importField{Name: n, Type: typ, OpenProjectScalar: scalar[n]})
+		if len(choices[n]) > 0 {
+			typ = "dropdown"
+		}
+		out.Fields = append(out.Fields, importField{Name: n, Type: typ, OpenProjectScalar: scalar[n], OpenProjectOptions: choices[n]})
 	}
 	return out
 }

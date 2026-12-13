@@ -128,11 +128,44 @@ func parseOpenProject(data any) (jsObject, error) {
 			}
 		}
 	}
+	// Give each choice schema a distinct local name before planning definitions.
+	usedNames := map[string]bool{}
+	claimed := map[string]bool{}
+	for key, name := range fieldNames {
+		name = fieldName(name)
+		usedNames[name] = true
+		if openProjectChoiceResource(fieldTypes[key]) == "" {
+			claimed[name] = true
+		}
+	}
+	choiceNames := map[string]string{}
+	for _, row := range schemas {
+		schema, _ := row.(jsObject)
+		for _, field := range schema {
+			key := field.Key
+			name := fieldName(fieldNames[key])
+			if name == "" || choiceNames[key] != "" || openProjectChoiceResource(fieldTypes[key]) == "" {
+				continue
+			}
+			if claimed[name] {
+				base := name
+				for n := 2; ; n++ {
+					suffix := " (" + strconv.Itoa(n) + ")"
+					name = jsSlice16(base, maxCustomFieldNameRunes-len(suffix)) + suffix
+					if !usedNames[name] {
+						break
+					}
+				}
+			}
+			choiceNames[key], claimed[name], usedNames[name] = name, true, true
+		}
+	}
+	catalogs := jsGet(jsGet(data, "_embedded"), "customFieldCatalogs")
 	tasks := []any{}
 	hasStoryPoints := false
 	for _, wp := range elements {
 		links := jsOr(jsGet(wp, "_links"), jsObject{})
-		custom, scalarTypes := jsObject{}, jsObject{}
+		custom, scalarTypes, choiceOptions := jsObject{}, jsObject{}, jsObject{}
 		addField := func(key string, v any, present bool) {
 			if !present {
 				return
@@ -171,10 +204,37 @@ func parseOpenProject(data any) (jsObject, error) {
 		}
 		lobj, _ := links.(jsObject)
 		for _, kv := range lobj {
-			if customFieldKey.MatchString(kv.Key) {
-				t, ok := halTitle(kv.Value)
-				addField(kv.Key, t, ok)
+			if !customFieldKey.MatchString(kv.Key) {
+				continue
 			}
+			if name := choiceNames[kv.Key]; name != "" {
+				resource := openProjectChoiceResource(fieldTypes[kv.Key])
+				if id := openProjectChoiceID(strOf(jsGet(kv.Value, "href")), resource); id != "" {
+					rows, _ := jsGet(catalogs, kv.Key).([]any)
+					options := []openProjectChoiceOption{}
+					seen := map[string]bool{}
+					addOption := func(link any) {
+						href := strOf(jsGet(link, "href"))
+						optionID := openProjectChoiceID(href, resource)
+						title, ok := halTitle(link)
+						if optionID != "" && ok && !seen[optionID] {
+							seen[optionID] = true
+							options = append(options, openProjectChoiceOption{optionID, title, href})
+						}
+					}
+					for _, row := range rows {
+						addOption(jsGet(jsGet(row, "_links"), "self"))
+					}
+					addOption(kv.Value)
+					if seen[id] {
+						custom.set(name, id)
+						choiceOptions.set(name, options)
+						continue
+					}
+				}
+			}
+			t, ok := halTitle(kv.Value)
+			addField(kv.Key, t, ok)
 		}
 		for _, effort := range []struct{ remote, local string }{
 			{"estimatedTime", "Estimated time (hours)"}, {"remainingTime", "Remaining time (hours)"}, {"percentageDone", "Progress (%)"},
@@ -424,6 +484,7 @@ func parseOpenProject(data any) (jsObject, error) {
 		t.set("tags", tags)
 		t.set("custom_fields", custom)
 		t.set("openProjectScalarTypes", scalarTypes)
+		t.set("openProjectChoiceOptions", choiceOptions)
 		if len(watchers) > 0 {
 			t.set("watchers", watchers)
 		}
