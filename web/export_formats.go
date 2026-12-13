@@ -194,6 +194,7 @@ type extBoard struct {
 	Items               []extItem            `json:"items"`
 	JiraProjectStatuses any                  `json:"-"`
 	JiraHistoricalLists map[string]string    `json:"-"`
+	JiraScoped          bool                 `json:"-"`
 	JiraPlanningCatalog bool                 `json:"-"`
 	JiraBoardSettings   jsObject             `json:"-"`
 	JiraEstimate        *jiraEstimateMapping `json:"-"`
@@ -255,6 +256,7 @@ func parseISO(s string) time.Time {
 func (s *Server) collectExternal(ctx context.Context, b *Board, u *User, format string, want exportWant, scope exportScope, includeArchived ...bool) extBoard {
 	includeArchivedCards := (format == "linear" || format == "jira" || format == "mbox" || format == "enex") && len(includeArchived) > 0 && includeArchived[0]
 	var out extBoard
+	out.JiraScoped = scope.scoped()
 	out.Board.ID, out.Board.Title, out.Board.Labels = b.ID, b.Title, b.Labels
 	if (format == "openproject" || format == "jira") && !want.has("labels") {
 		out.Board.Labels = nil

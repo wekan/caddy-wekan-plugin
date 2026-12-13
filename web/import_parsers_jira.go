@@ -817,7 +817,7 @@ func parseJira(data any) (jsObject, error) {
 		for _, component := range components {
 			if name := strOf(jsGet(component, "name")); name != "" {
 				tags = append(tags, name)
-				if jsGet(data, "jiraProjectComponents") != nil {
+				if markdown || jsGet(data, "jiraProjectComponents") != nil {
 					tags = append(tags, "component:"+name)
 				}
 			}

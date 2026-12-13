@@ -301,6 +301,12 @@ func formatJira(d extBoard) any {
 	schema := jsObject{}
 	categories := map[string]string{"todo": "new", "doing": "indeterminate", "done": "done"}
 	issues := []any{}
+	componentIDs := map[string]string{}
+	for _, label := range d.Board.Labels {
+		if label.JiraComponent != nil {
+			componentIDs[label.Name] = label.JiraComponent.ID
+		}
+	}
 	for _, i := range d.Items {
 		status := jsObject{}
 		status.set("name", i.ListTitle)
@@ -351,7 +357,24 @@ func formatJira(d extBoard) any {
 		labels := []string{}
 		var affected []jsObject
 		var priorities []string
+		represented := map[string]bool{}
+		var issueComponents []jsObject
 		for _, label := range i.Labels {
+			name, component := strings.CutPrefix(label, "component:")
+			if !component || strings.TrimSpace(name) == "" || represented[label] || !slices.Contains(i.Labels, name) {
+				continue
+			}
+			row := jsObject{{"name", name}}
+			if id := componentIDs[name]; id != "" {
+				row.set("id", id)
+			}
+			issueComponents = append(issueComponents, row)
+			represented[label], represented[name] = true, true
+		}
+		for _, label := range i.Labels {
+			if represented[label] {
+				continue
+			}
 			if name, ok := strings.CutPrefix(label, "affects:"); ok && strings.TrimSpace(name) != "" {
 				affected = append(affected, jsObject{{"name", name}})
 			} else {
@@ -367,6 +390,9 @@ func formatJira(d extBoard) any {
 			}
 		}
 		f.set("labels", labels)
+		if len(issueComponents) > 0 {
+			f.set("components", issueComponents)
+		}
 		if len(priorities) == 1 {
 			f.set("priority", jsObject{{"name", priorities[0]}})
 		}
@@ -698,7 +724,7 @@ func formatJira(d extBoard) any {
 			components = append(components, row)
 		}
 	}
-	if len(components) > 0 && d.JiraPlanningCatalog {
+	if len(components) > 0 && !d.JiraScoped {
 		names := make([]string, 0, len(d.Board.Labels))
 		for _, label := range d.Board.Labels {
 			names = append(names, label.Name)
