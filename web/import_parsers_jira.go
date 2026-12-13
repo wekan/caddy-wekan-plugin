@@ -413,6 +413,46 @@ func parseJira(data any) (jsObject, error) {
 	sprintStates := map[string]string{}
 	var closedSprints []jsObject
 	seenReleases := map[string]bool{}
+	addRelease := func(version any) string {
+		id := jiraIssueID(jsGet(version, "id"))
+		name := jsTrim(strOf(jsGet(version, "name")))
+		if id == "" || name == "" || seenReleases[id] {
+			return id
+		}
+		seenReleases[id] = true
+		state := "planned"
+		if jsGet(version, "released") == true {
+			state = "released"
+		}
+		start := jiraImportDate(jsGet(version, "startDate"))
+		end := jiraImportDate(jsGet(version, "releaseDate"))
+		var released any
+		if state == "released" {
+			released = end
+		}
+		system, record := "jira", id
+		if metadata := jsGet(version, "wekanRelease"); markdown && metadata != nil {
+			if candidate := jiraIssueID(jsGet(metadata, "recordId")); candidate != "" {
+				system, record = "wekan", candidate
+				if candidate := strOf(jsGet(metadata, "state")); candidate == "planned" || candidate == "released" || candidate == "cancelled" {
+					state = candidate
+				}
+				start = jiraImportDate(jsGet(metadata, "plannedStart"))
+				end = jiraImportDate(jsGet(metadata, "plannedEnd"))
+				released = jiraImportDate(jsGet(metadata, "releasedAt"))
+			}
+		}
+		releases = append(releases, jsObject{{"id", id}, {"name", jsSlice16(name, 200)}, {"state", state},
+			{"notes", strOf(jsGet(version, "description"))}, {"plannedStart", start}, {"plannedEnd", end},
+			{"releasedAt", released}, {"system", system}, {"recordId", record}})
+		return id
+	}
+	if versions, ok := jsGet(data, "jiraProjectVersions").([]any); ok {
+		for _, version := range versions {
+			addRelease(version)
+		}
+	}
+
 	categories := map[string]string{}
 	byKey, byID := map[string]string{}, map[string]string{}
 	standaloneKeys, standaloneIDs := map[string]bool{}, map[string]bool{}
@@ -727,16 +767,7 @@ func parseJira(data any) (jsObject, error) {
 				tags = append(tags, "version:"+name)
 				continue
 			}
-			if !seenReleases[id] {
-				seenReleases[id] = true
-				state := "planned"
-				if jsGet(version, "released") == true {
-					state = "released"
-				}
-				releases = append(releases, jsObject{{"id", id}, {"name", jsSlice16(name, 200)},
-					{"state", state}, {"notes", strOf(jsGet(version, "description"))},
-					{"date", jiraImportDate(jsGet(version, "releaseDate"))}})
-			}
+			addRelease(version)
 			if !cardReleases[id] {
 				cardReleases[id] = true
 				releaseRefs = append(releaseRefs, id)

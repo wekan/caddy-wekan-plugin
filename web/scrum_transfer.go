@@ -1013,6 +1013,15 @@ func (g *generalImport) importExternalReleases(boardID string, doc any) error {
 			"notes": jsGet(release, "notes"), "revision": int32(1), "incarnation": randomID(),
 			"createdBy": g.u.ID, "updatedBy": g.u.ID, "createdAt": g.now, "updatedAt": g.now,
 			"provenance": bson.M{"system": g.source, "recordId": sourceID}}
+		if g.source == "jira" {
+			provenance := row["provenance"].(bson.M)
+			if jsGet(release, "system") == "wekan" {
+				provenance["system"] = "wekan"
+				provenance["recordId"] = jsGet(release, "recordId")
+			} else if g.auth != nil && g.auth.URL != "" {
+				provenance["projectId"] = strings.TrimRight(g.auth.URL, "/")
+			}
+		}
 		if g.source == "openproject" {
 			provenance := row["provenance"].(bson.M)
 			for _, key := range []string{"openProjectVersionLocked", "openProjectVersionSharing"} {

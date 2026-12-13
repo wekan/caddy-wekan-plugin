@@ -239,6 +239,7 @@ func formatJira(d extBoard) any {
 		}
 	}
 	versions := map[string]jsObject{}
+	var releaseCatalog []jsObject
 	for _, release := range d.Releases {
 		id, name := strOf(release["_id"]), strOf(release["name"])
 		if id == "" || jsTrim(name) == "" {
@@ -262,6 +263,27 @@ func formatJira(d extBoard) any {
 			version.set("description", notes)
 		}
 		versions[id] = version
+		if d.JiraReleaseCatalog {
+			row := append(jsObject{}, version...)
+			if date := isoDate(release["plannedStart"]); date != "" {
+				row.set("startDate", date[:10])
+			}
+			source := asM(release["provenance"])
+			if source["system"] != "jira" {
+				record := strOf(source["recordId"])
+				if record == "" {
+					record = id
+				}
+				metadata := jsObject{{"recordId", record}, {"state", release["state"]}}
+				for _, key := range []string{"plannedStart", "plannedEnd", "releasedAt"} {
+					if date := isoDate(release[key]); date != "" {
+						metadata.set(key, date)
+					}
+				}
+				row.set("wekanRelease", metadata)
+			}
+			releaseCatalog = append(releaseCatalog, row)
+		}
 	}
 	ranked := make([]extItem, 0)
 	for _, item := range d.Items {
@@ -646,6 +668,9 @@ func formatJira(d extBoard) any {
 		if field.Key != "commitmentListId" {
 			out.set(field.Key, field.Value)
 		}
+	}
+	if len(releaseCatalog) > 0 {
+		out.set("jiraProjectVersions", releaseCatalog)
 	}
 	out.set("issues", issues)
 	return out
