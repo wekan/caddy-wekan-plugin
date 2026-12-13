@@ -479,6 +479,16 @@ func parseJira(data any) (jsObject, error) {
 		if present {
 			task.set("spentTime", spent)
 		}
+		if markdown && jsTrim(strOf(jsGet(issue, "wekanListName"))) != "" {
+			if name := jsTrim(strOf(jsGet(jsGet(fields, "status"), "name"))); name != "" {
+				task.set("jiraSourceStatus", name)
+			}
+		}
+		if priority := jsGet(fields, "priority"); priority != nil {
+			if id, name := jiraIssueID(jsGet(priority, "id")), jsTrim(strOf(jsGet(priority, "name"))); id != "" && name != "" {
+				task.set("jiraSourcePriority", map[string]any{"id": id, "name": name})
+			}
+		}
 		customFields := jsObject{}
 		creator, _ := jsGet(jsGet(fields, "creator"), "displayName").(string)
 		if validJiraCreator(creator) {

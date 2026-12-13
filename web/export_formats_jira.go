@@ -283,6 +283,9 @@ func formatJira(d extBoard) any {
 	for _, i := range d.Items {
 		status := jsObject{}
 		status.set("name", i.ListTitle)
+		if i.JiraSourceStatus != "" {
+			status.set("name", i.JiraSourceStatus)
+		}
 		f := jsObject{}
 		f.set("summary", i.Title)
 		f.set("description", i.Description)
@@ -344,6 +347,9 @@ func formatJira(d extBoard) any {
 		f.set("labels", labels)
 		if len(priorities) == 1 {
 			f.set("priority", jsObject{{"name", priorities[0]}})
+		}
+		if id, name := strOf(i.JiraSourcePriority["id"]), strOf(i.JiraSourcePriority["name"]); id != "" && name != "" {
+			f.set("priority", jsObject{{"id", id}, {"name", name}})
 		}
 		if len(affected) > 0 {
 			f.set("versions", affected)

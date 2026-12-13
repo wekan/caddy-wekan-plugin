@@ -489,6 +489,16 @@ func (g *generalImport) cards(b *Board, tasks []any, columns []string, doc any) 
 				card["dueComplete"] = complete
 			}
 		}
+		if g.source == "jira" {
+			if complete, ok := jsGet(task, "due_complete").(bool); ok && complete {
+				card["dueComplete"] = true
+			}
+			for _, key := range []string{"jiraSourceStatus", "jiraSourcePriority"} {
+				if value := jsGet(task, key); value != nil {
+					card[key] = value
+				}
+			}
+		}
 		if _, ok := card["createdAt"]; !ok {
 			card["createdAt"] = g.now
 		}

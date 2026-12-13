@@ -105,6 +105,8 @@ type extComment struct {
 // includes is here, but custom fields (WeKan lets them out only after its
 // admin-only check) and Scrum fields (Weddy has no sprints yet).
 type extItem struct {
+	JiraSourceStatus         string                    `json:"-"`
+	JiraSourcePriority       map[string]any            `json:"-"`
 	JiraDropdowns            []jsObject                `json:"-"`
 	BacklogRank              *float64                  `json:"-"`
 	Blocked                  bool                      `json:"-"`
@@ -533,6 +535,8 @@ func (s *Server) collectExternal(ctx context.Context, b *Board, u *User, format 
 			}
 		}
 		if format == "jira" && want.has("scrum") {
+			it.JiraSourceStatus = strOf(c["jiraSourceStatus"])
+			it.JiraSourcePriority = asM(c["jiraSourcePriority"])
 			it.JiraIssueType = strOf(asM(c["scrum"])["issueType"])
 			it.JiraStatusCategory = listCategories[it.ListID]
 			it.JiraReleaseIDs = cardReleaseIds(c["scrum"])
