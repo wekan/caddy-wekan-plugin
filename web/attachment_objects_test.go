@@ -102,17 +102,24 @@ func TestAttachmentObjectSiteRemotes(t *testing.T) {
 }
 
 func TestUploadToObjectStorage(t *testing.T) {
-	remote := os.Getenv("WEDDY_TEST_S3_REMOTE")
+	for _, provider := range []string{"s3", "azure", "gcs", "webdav"} {
+		t.Run(provider, func(t *testing.T) { testUploadToObjectStorage(t, provider) })
+	}
+}
+
+func testUploadToObjectStorage(t *testing.T, provider string) {
+	env := "WEDDY_TEST_" + strings.ToUpper(provider) + "_REMOTE"
+	remote := os.Getenv(env)
 	if remote == "" {
-		t.Skip("WEDDY_TEST_S3_REMOTE must name a writable test bucket")
+		t.Skipf("%s must name a writable test remote", env)
 	}
 	w := newTestWeKan(t)
 	w.s.FilesDir = t.TempDir()
-	t.Setenv("WEDDY_ATTACHMENT_OBJECT_REMOTES", `{"s3":"`+remote+`"}`)
+	t.Setenv("WEDDY_ATTACHMENT_OBJECT_REMOTES", `{"`+provider+`":"`+remote+`"}`)
 	ctx := context.Background()
 	_, err := w.db.Collection("attachmentStorageSettings").InsertOne(ctx, bson.M{
-		"defaultStorage": "s3",
-		"storageConfig":  bson.M{"s3": bson.M{"enabled": true, "write": true, "read": true}},
+		"defaultStorage": provider,
+		"storageConfig":  bson.M{provider: bson.M{"enabled": true, "write": true, "read": true}},
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -120,12 +127,12 @@ func TestUploadToObjectStorage(t *testing.T) {
 	user := w.seedUser(t, "object-uploader", "pw")
 	b := &Board{ID: randomID()}
 	req := httptest.NewRequest("POST", "/", nil)
-	const content = "attachment on S3"
+	const content = "cloud attachment"
 	uploaded, err := w.s.StoreAttachment(req, b, nil, user, "notes.txt", "text/plain", strings.NewReader(content))
 	if err != nil {
 		t.Fatal(err)
 	}
-	if uploaded.storageBackend() != "s3" || uploaded.Versions.Original.Meta.S3FileID == "" {
+	if uploaded.storageBackend() != provider || uploaded.Versions.Original.Path != uploaded.ID+"-original" {
 		t.Fatalf("upload stayed on filesystem: %+v", uploaded.Versions.Original)
 	}
 	if _, err := os.Stat(filepath.Join(w.s.attachmentsDir(), uploaded.ID)); !os.IsNotExist(err) {
@@ -136,7 +143,7 @@ func TestUploadToObjectStorage(t *testing.T) {
 		t.Fatalf("downloaded %q: %v", data, err)
 	}
 
-	t.Setenv("WEDDY_ATTACHMENT_OBJECT_REMOTES", `{"s3":"missing-test-remote:bucket"}`)
+	t.Setenv("WEDDY_ATTACHMENT_OBJECT_REMOTES", `{"`+provider+`":"missing-test-remote:bucket"}`)
 	fallback, err := w.s.StoreAttachment(req, b, nil, user, "fallback.txt", "text/plain", strings.NewReader(content))
 	if err != nil {
 		t.Fatal(err)
