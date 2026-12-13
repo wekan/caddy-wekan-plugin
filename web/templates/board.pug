@@ -172,6 +172,37 @@
                     ul.jira-project-field-overrides
                       each override in .workTypeParameters
                         li {{$.Board.JiraIssueTypeName .workTypeId}}{{if .isRequired}} *{{end}}{{if .description}} · {{.description}}{{end}}{{if .rendererType}} · {{.rendererType}}{{end}}
+      if .Board.JiraProjectDisplay.issueTypeScreenScheme
+        details.jira-project-screen-scheme
+          summary(title="{{.Board.JiraProjectDisplay.issueTypeScreenScheme.description}}") {{.Board.JiraProjectDisplay.issueTypeScreenScheme.name}}
+          if .Board.JiraProjectDisplay.issueTypeScreenScheme.issueTypeMappings
+            ul
+              each mapping in .Board.JiraProjectDisplay.issueTypeScreenScheme.issueTypeMappings
+                li {{if eq .issueTypeId "default"}}{{t $.L "default"}}{{else}}{{$.Board.JiraIssueTypeName .issueTypeId}}{{end}} · {{$.Board.JiraScreenName "screenSchemes" .screenSchemeId}}
+        if .Board.JiraProjectDisplay.issueTypeScreenScheme.screenSchemes
+          each scheme in .Board.JiraProjectDisplay.issueTypeScreenScheme.screenSchemes
+            details.jira-project-screen-operations
+              summary(title="{{.description}}") {{.name}}
+              ul
+                if .screens.default
+                  li {{t $.L "default"}} · {{$.Board.JiraScreenName "screens" .screens.default}}
+                if .screens.create
+                  li {{t $.L "create"}} · {{$.Board.JiraScreenName "screens" .screens.create}}
+                if .screens.edit
+                  li {{t $.L "edit"}} · {{$.Board.JiraScreenName "screens" .screens.edit}}
+                if .screens.view
+                  li View · {{$.Board.JiraScreenName "screens" .screens.view}}
+        if .Board.JiraProjectDisplay.issueTypeScreenScheme.screens
+          each screen in .Board.JiraProjectDisplay.issueTypeScreenScheme.screens
+            details.jira-project-screen
+              summary(title="{{.description}}") {{.name}}
+              if .tabs
+                each tab in .tabs
+                  p {{.name}}
+                  if .fields
+                    ul
+                      each field in .fields
+                        li {{.name}}
       if .Board.JiraProjectCategory.name
         p.jira-project-category(title="{{.Board.JiraProjectCategory.description}}") Jira · {{.Board.JiraProjectCategory.name}}
       if .Invited

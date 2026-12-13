@@ -188,6 +188,9 @@ func jiraProjectIdentity(record any) jsObject {
 	if scheme := jiraFieldScheme(jiraComponentValue(record, "fieldScheme")); scheme != nil {
 		identity.set("fieldScheme", scheme)
 	}
+	if scheme := jiraIssueTypeScreens(jiraComponentValue(record, "issueTypeScreenScheme")); scheme != nil {
+		identity.set("issueTypeScreenScheme", scheme)
+	}
 	return identity
 }
 
