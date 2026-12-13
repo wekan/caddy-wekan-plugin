@@ -47,6 +47,10 @@ type Attachment struct {
 			Storage string `bson:"storage"`
 			Meta    struct {
 				GridFsFileID string `bson:"gridFsFileId"`
+				S3FileID     string `bson:"s3FileId"`
+				AzureFileID  string `bson:"azureFileId"`
+				GCSFileID    string `bson:"gcsFileId"`
+				WebDAVFileID string `bson:"webdavFileId"`
 			} `bson:"meta"`
 		} `bson:"original"`
 	} `bson:"versions" json:"-"`
@@ -580,7 +584,7 @@ func (s *Server) assignedMayRead(r *http.Request, u *User, b *Board, a *Attachme
 
 func attachmentJSON(a *Attachment) map[string]any {
 	return map[string]any{"attachmentId": a.ID, "fileName": a.Name, "fileSize": a.Size, "fileType": a.Type,
-		"storageBackend": "fs", "boardId": a.Meta.BoardID, "swimlaneId": a.Meta.SwimlaneID, "listId": a.Meta.ListID,
+		"storageBackend": a.storageBackend(), "boardId": a.Meta.BoardID, "swimlaneId": a.Meta.SwimlaneID, "listId": a.Meta.ListID,
 		"cardId": a.Meta.CardID, "createdAt": a.UploadedAt, "isImage": a.IsImage}
 }
 
@@ -810,7 +814,10 @@ func (h *attachmentFileHandle) Close() error {
 // copied to a temporary file, at most MaxAttachmentBytes, removed on Close.
 func (s *Server) openAttachment(ctx context.Context, a *Attachment) (*attachmentFileHandle, error) {
 	o := a.Versions.Original
-	if o.Storage == "gridfs" || o.Meta.GridFsFileID != "" {
+	if isObjectStorage(o.Storage) {
+		return openObjectAttachment(ctx, a)
+	}
+	if a.storageBackend() == "gridfs" {
 		return s.openGridFS(ctx, "attachments", o.Meta.GridFsFileID)
 	}
 	p, err := s.attachmentFile(a)

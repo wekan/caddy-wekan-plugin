@@ -52,6 +52,23 @@ as it is, and back:
 - a document is only ever changed with `$set` / `$push` of the fields this code knows,
   so a field it does not know yet is never lost.
 
+### Read existing cloud attachments
+
+To read cloud attachments recorded by WeKan, put `rclone` on Weddy's PATH
+and set `WEDDY_ATTACHMENT_OBJECT_REMOTES` to a JSON object mapping storage
+types to administrator-configured rclone remotes. For example:
+
+```json
+{"s3":"wekan-read:attachment-bucket/project"}
+```
+
+The supported storage types are `s3`, `azure`, `gcs`, and `webdav`.
+Use read-only remotes that point to the existing objects. This environment
+setting applies to the whole process. Configure it only where its sites
+share the same WeKan attachment store. Weddy stages each download in a
+temporary file, up to 100 MiB, and serves it through the existing attachment
+access checks.
+
 ## What it serves
 
 | | |
