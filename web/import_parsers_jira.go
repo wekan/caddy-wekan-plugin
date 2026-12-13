@@ -1088,7 +1088,21 @@ func parseJira(data any) (jsObject, error) {
 	}
 	statusCatalog, _ := jsGet(data, "jiraProjectStatuses").([]any)
 	closed, closedLosses := jiraClosedSprintPlans(closedSprints, issues, tasks, sprintField, statusCatalog)
-	if markdown {
+	if markdown || jsGet(data, "wekanSprintSnapshotLists") != nil {
+		pending := sprints[:0]
+		for _, record := range sprints {
+			if jsGet(record, "catalogSnapshot") != true {
+				pending = append(pending, record)
+				continue
+			}
+			start, _ := importedDate(jsGet(record, "startedAt"))
+			end, _ := importedDate(jsGet(record, "plannedEnd"))
+			complete, _ := importedDate(jsGet(record, "completedAt"))
+			planned, _ := importedDate(jsGet(record, "plannedStart"))
+			closed = append(closed, jiraClosedSprint{id: strOf(jsGet(record, "recordId")), name: strOf(jsGet(record, "name")),
+				goal: strOf(jsGet(record, "goal")), started: start, completed: complete, plannedStart: planned, plannedEnd: end})
+		}
+		sprints = pending
 		restoreJiraSnapshotRows(data, issues, tasks, closed)
 	}
 	losses = append(losses, closedLosses...)
@@ -1099,6 +1113,9 @@ func parseJira(data any) (jsObject, error) {
 	out.set("jiraDropdownDefinitions", dropdownDefinitions)
 	if len(statusCatalog) > 0 {
 		out.set("jira_project_statuses", statusCatalog)
+	}
+	if markdown {
+		out.set("jira_archived_lists", jiraPortableContainerNames(data, "wekanArchivedSprintSnapshotLists"))
 	}
 	if markdown {
 		out.set("jira_list_flow", jsGet(data, "wekanListFlow"))

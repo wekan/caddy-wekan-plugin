@@ -298,6 +298,7 @@ func (s *Server) importGeneral(ctx context.Context, u *User, doc any, source str
 			listFlow[strOf(jsGet(row, "title"))] = settings
 		}
 	}
+	archivedLists, _ := jsGet(doc, "jira_archived_lists").([]string)
 	for n, name := range columns {
 		id := randomID()
 		list := bson.M{"_id": id, "archived": false, "boardId": b.ID, "createdAt": g.now, "title": name, "sort": float64(n), // inserted, not a filter
@@ -318,6 +319,10 @@ func (s *Server) importGeneral(ctx context.Context, u *User, doc any, source str
 		}
 		if category := jiraCategories[name]; category != "" {
 			list["scrum"] = bson.M{"category": category}
+		}
+		if source == "jira" && slices.Contains(archivedLists, name) {
+			list["archived"] = true
+			list["archivedAt"] = g.now
 		}
 		if _, err := s.db.Collection("lists").InsertOne(ctx, list); err != nil {
 			return nil, err

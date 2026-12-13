@@ -544,6 +544,10 @@ func formatJira(d extBoard) any {
 		var catalog, snapshots []jsObject
 		historical := map[string]bool{}
 		activeLists := map[string]bool{}
+		currentLists := map[string]bool{}
+		for _, item := range d.Items {
+			currentLists[item.ListTitle] = true
+		}
 		for _, list := range d.Lists {
 			activeLists[list.Title] = true
 		}
@@ -577,10 +581,10 @@ func formatJira(d extBoard) any {
 							boundary.set("partial", true)
 							continue
 						}
-						if !activeLists[list] {
-							historical[list] = true
+						if !currentLists[list] || !activeLists[list] {
+							historical[list] = !activeLists[list]
 						}
-						cards = append(cards, jsObject{{"cardId", card}, {"listId", list}, {"done", row["done"] == true}, {"estimate", row["estimate"]}})
+						cards = append(cards, jsObject{{"cardId", card}, {"listId", list}, {"done", row["done"] == true}, {"estimate", row["estimate"]}, {"archived", row["archived"] == true}})
 					}
 					boundary.set("cards", cards)
 					snapshot.set(field, boundary)
@@ -601,11 +605,19 @@ func formatJira(d extBoard) any {
 		}
 		if len(historical) > 0 {
 			names := make([]string, 0, len(historical))
-			for name := range historical {
+			var archived []string
+			for name, isArchived := range historical {
 				names = append(names, name)
+				if isArchived {
+					archived = append(archived, name)
+				}
 			}
 			sort.Strings(names)
-			out.set("wekanArchivedSprintSnapshotLists", names)
+			sort.Strings(archived)
+			out.set("wekanSprintSnapshotLists", names)
+			if len(archived) > 0 {
+				out.set("wekanArchivedSprintSnapshotLists", archived)
+			}
 		}
 		if len(snapshots) > 0 {
 			out.set("wekanSprintSnapshots", snapshots)

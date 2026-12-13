@@ -350,7 +350,33 @@ func (s *Server) collectExternal(ctx context.Context, b *Board, u *User, format 
 		labels[l.ID] = l.Name
 	}
 	var cards []bson.M
+	for id, title := range out.JiraHistoricalLists {
+		if listTitle[id] == "" {
+			listTitle[id] = title
+		}
+	}
 	cardFilter := bson.M{"boardId": b.ID, "archived": false}
+	if out.JiraPlanningCatalog && !includeArchivedCards {
+		var historicalIDs bson.A
+		seen := map[string]bool{}
+		for _, sprint := range out.Sprints {
+			for _, key := range []string{"startSnapshotRows", "closeSnapshotRows"} {
+				rows, _ := sprint[key].([]map[string]any)
+				for _, row := range rows {
+					id := strOf(row["cardId"])
+					if id != "" && !seen[id] {
+						historicalIDs = append(historicalIDs, id)
+						seen[id] = true
+					}
+				}
+			}
+		}
+		if len(historicalIDs) > 0 {
+			delete(cardFilter, "archived")
+			cardFilter["deletedAt"] = nil
+			cardFilter["$or"] = bson.A{bson.M{"archived": false}, bson.M{"_id": dbIn(historicalIDs)}}
+		}
+	}
 	if includeArchivedCards || format == "trello" || format == "trellozip" {
 		delete(cardFilter, "archived")
 		cardFilter["deletedAt"] = nil

@@ -26,6 +26,7 @@ type jiraClosedSprint struct {
 	started, completed, plannedStart, plannedEnd time.Time
 	start, close                                 []jiraSprintSnapshotRow
 	members                                      []int
+	activeHistory                                map[string]bool
 }
 
 func jiraIssueChanges(issue any) ([]jiraHistoricalChange, bool) {
@@ -243,7 +244,7 @@ func (g *generalImport) storeJiraClosedSprints(boardID string, cards []string, s
 				if listID == "" && row.list != "" {
 					listID = randomID()
 					if _, err := g.s.db.Collection("lists").InsertOne(g.ctx, bson.M{"_id": listID, "title": row.list,
-						"boardId": boardID, "archived": true, "archivedAt": g.now, "createdAt": g.now}); err != nil {
+						"boardId": boardID, "archived": !sprint.activeHistory[row.list], "createdAt": g.now}); err != nil {
 						return nil, err
 					}
 					g.lists[row.list] = listID
@@ -253,30 +254,37 @@ func (g *generalImport) storeJiraClosedSprints(boardID string, cards []string, s
 			value["cards"], value["totalEstimate"], value["missingEstimates"], value["partial"] = data, storedNum(total), int32(missing), true
 			return g.s.storeScrumSnapshot(g.ctx, boardID, id, kind, value)
 		}
-		start, err := snapshot("start", sprint.started, sprint.start)
-		if err != nil {
-			return err
+		row := bson.M{"_id": id, "boardId": boardID, "name": sprint.name, "goal": sprint.goal, "state": "closed",
+			"revision": int32(1), "incarnation": randomID(), "createdBy": g.u.ID, "updatedBy": g.u.ID,
+			"createdAt": g.now, "updatedAt": g.now, "provenance": bson.M{"system": "jira", "recordId": sprint.id}}
+		for _, boundary := range []struct {
+			kind, field string
+			at          time.Time
+			rows        []jiraSprintSnapshotRow
+		}{
+			{"start", "startedAt", sprint.started, sprint.start}, {"close", "completedAt", sprint.completed, sprint.close},
+		} {
+			if boundary.at.IsZero() {
+				continue
+			}
+			value, err := snapshot(boundary.kind, boundary.at, boundary.rows)
+			if err != nil {
+				return err
+			}
+			row[boundary.field] = boundary.at
+			row[boundary.kind+"Snapshot"] = value
 		}
-		close, err := snapshot("close", sprint.completed, sprint.close)
-		if err != nil {
-			return err
-		}
-		row := bson.M{"_id": id, "boardId": boardID, "name": sprint.name, "goal": sprint.goal, "state": "closed", // document, not a filter
-			"startedAt": sprint.started, "completedAt": sprint.completed,
-			"startSnapshot": start, "closeSnapshot": close, "revision": int32(1), "incarnation": randomID(),
-			"createdBy": g.u.ID, "updatedBy": g.u.ID, "createdAt": g.now, "updatedAt": g.now,
-			"provenance": bson.M{"system": "jira", "recordId": sprint.id}}
 		if !sprint.plannedStart.IsZero() {
 			row["plannedStart"] = sprint.plannedStart
 		}
 		if !sprint.plannedEnd.IsZero() {
 			row["plannedEnd"] = sprint.plannedEnd
 		}
-		if err = g.s.insertImportedSprint(g.ctx, row); err != nil {
+		if err := g.s.insertImportedSprint(g.ctx, row); err != nil {
 			return err
 		}
 		for _, index := range sprint.members {
-			if _, err = g.s.db.Collection("cards").UpdateOne(g.ctx, bson.M{"_id": eq(cards[index])}, bson.M{"$addToSet": bson.M{"scrum.pastSprintIds": id}}); err != nil {
+			if _, err := g.s.db.Collection("cards").UpdateOne(g.ctx, bson.M{"_id": eq(cards[index])}, bson.M{"$addToSet": bson.M{"scrum.pastSprintIds": id}}); err != nil {
 				return err
 			}
 		}
@@ -297,11 +305,20 @@ func restoreJiraSnapshotRows(data any, issues, tasks []any, sprints []jiraClosed
 	for _, name := range jiraPortableContainerNames(data, "wekanArchivedSprintSnapshotLists") {
 		lists[name] = true
 	}
+	activeHistory := map[string]bool{}
+	for _, name := range jiraPortableContainerNames(data, "wekanSprintSnapshotLists") {
+		lists[name] = true
+		activeHistory[name] = true
+	}
+	for _, name := range jiraPortableContainerNames(data, "wekanArchivedSprintSnapshotLists") {
+		delete(activeHistory, name)
+	}
 	snapshots, _ := jsGet(data, "wekanSprintSnapshots").([]any)
 	for _, snapshot := range snapshots {
 		id := jiraIssueID(jsGet(snapshot, "id"))
 		for i := range sprints {
 			sprint := &sprints[i]
+			sprint.activeHistory = activeHistory
 			if sprint.id != id {
 				continue
 			}
