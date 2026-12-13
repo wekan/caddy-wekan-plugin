@@ -114,6 +114,22 @@
           ul
             each role in .Board.JiraProjectDisplay.roles
               li(title="{{.description}}") {{.name}}
+      if .Board.JiraProjectDisplay.workflowScheme
+        details.jira-project-workflow-scheme
+          summary(title="{{.Board.JiraProjectDisplay.workflowScheme.description}}") {{.Board.JiraProjectDisplay.workflowScheme.name}}
+          if .Board.JiraProjectDisplay.workflowScheme.defaultWorkflow
+            p {{t $.L "default"}} · {{.Board.JiraProjectDisplay.workflowScheme.defaultWorkflow}}
+          if .Board.JiraProjectDisplay.workflowScheme.issueTypeMappings
+            ul
+              each mapping in .Board.JiraProjectDisplay.workflowScheme.issueTypeMappings
+                li {{.issueTypeId}} · {{.workflow}}
+      if .Board.JiraProjectDisplay.issueTypeScheme
+        details.jira-project-scheme-details
+          summary.jira-project-issue-type-scheme(title="{{.Board.JiraProjectDisplay.issueTypeScheme.description}}") {{.Board.JiraProjectDisplay.issueTypeScheme.name}}
+          if .Board.JiraProjectDisplay.issueTypeScheme.issueTypeIds
+            ul
+              each id in .Board.JiraProjectDisplay.issueTypeScheme.issueTypeIds
+                li {{.}}
       if .Board.JiraProjectCategory.name
         p.jira-project-category(title="{{.Board.JiraProjectCategory.description}}") Jira · {{.Board.JiraProjectCategory.name}}
       if .Invited

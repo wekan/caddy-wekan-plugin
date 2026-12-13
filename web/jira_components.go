@@ -1,9 +1,11 @@
 package web
 
 import (
+	"maps"
 	"math"
 	"net/url"
 	"regexp"
+	"slices"
 	"strings"
 )
 
@@ -172,6 +174,11 @@ func jiraProjectIdentity(record any) jsObject {
 			identity.set(key, catalog)
 		}
 	}
+	for _, kind := range []string{"workflowScheme", "issueTypeScheme"} {
+		if scheme := jiraProjectScheme(jiraComponentValue(record, kind), kind); scheme != nil {
+			identity.set(kind, scheme)
+		}
+	}
 	return identity
 }
 
@@ -234,6 +241,76 @@ func jiraProjectCatalog(source any, key string) []any {
 		catalog = append(catalog, entry)
 	}
 	return catalog
+}
+
+func jiraProjectScheme(source any, kind string) map[string]any {
+	name := jiraProjectDisplayText(source, "name", 256)
+	workflow := kind == "workflowScheme"
+	id := jiraIssueID(jiraComponentValue(source, "id"))
+	if name == "" || (workflow && jiraComponentValue(source, "draft") == true) || (!workflow && !jiraComponentID.MatchString(id)) {
+		return nil
+	}
+	scheme := map[string]any{"name": name}
+	if jiraComponentID.MatchString(id) {
+		scheme["id"] = id
+	}
+	if description := strOf(jiraComponentValue(source, "description")); utf16Len(description) <= 4000 && description != "" && !strings.ContainsRune(description, 0) {
+		scheme["description"] = description
+	}
+	if workflow {
+		if name := jiraProjectDisplayText(source, "defaultWorkflow", 256); name != "" {
+			scheme["defaultWorkflow"] = name
+		}
+		raw := jiraComponentValue(source, "issueTypeMappings")
+		pairs, ok := raw.([]any)
+		if !ok {
+			switch rows := raw.(type) {
+			case jsObject:
+				pairs = make([]any, 0, len(rows))
+				for _, row := range rows {
+					pairs = append(pairs, map[string]any{"issueTypeId": row.Key, "workflow": row.Value})
+				}
+			case map[string]any:
+				pairs = make([]any, 0, len(rows))
+				for _, key := range slices.Sorted(maps.Keys(rows)) {
+					pairs = append(pairs, map[string]any{"issueTypeId": key, "workflow": rows[key]})
+				}
+			}
+		}
+		if pairs != nil && len(pairs) <= 1000 {
+			mappings := make([]any, 0, len(pairs))
+			seen := map[string]bool{}
+			for _, pair := range pairs {
+				key := strOf(jiraComponentValue(pair, "issueTypeId"))
+				name := jiraProjectDisplayText(pair, "workflow", 256)
+				if !jiraComponentID.MatchString(key) || name == "" || seen[key] {
+					return scheme
+				}
+				seen[key] = true
+				mappings = append(mappings, map[string]any{"issueTypeId": key, "workflow": name})
+			}
+			scheme["issueTypeMappings"] = mappings
+		}
+		return scheme
+	}
+	if id := strOf(jiraComponentValue(source, "defaultIssueTypeId")); jiraComponentID.MatchString(id) {
+		scheme["defaultIssueTypeId"] = id
+	}
+	if flag, ok := jiraComponentValue(source, "isDefault").(bool); ok {
+		scheme["isDefault"] = flag
+	}
+	if ids, ok := jiraComponentValue(source, "issueTypeIds").([]any); ok && len(ids) <= 1000 {
+		seen := map[string]bool{}
+		for _, raw := range ids {
+			id := strOf(raw)
+			if !jiraComponentID.MatchString(id) || seen[id] {
+				return scheme
+			}
+			seen[id] = true
+		}
+		scheme["issueTypeIds"] = ids
+	}
+	return scheme
 }
 
 func (label Label) Tooltip() string {
