@@ -89,6 +89,12 @@
           span.board-search-arrow(aria-hidden="true") ›
       ul.sidebar-list.js-weddy-search-results.js-minicards(aria-live="polite")
     .sidebar-content.js-board-sidebar-content
+      if .Board.JiraProjectTitle
+        p.jira-project-identity Jira · {{.Board.JiraProjectTitle}}
+      if .Board.JiraProjectIdentity.leadDisplayName
+        p.jira-project-lead {{.Board.JiraProjectIdentity.leadDisplayName}}
+      if .Board.JiraProjectCategory.name
+        p.jira-project-category(title="{{.Board.JiraProjectCategory.description}}") Jira · {{.Board.JiraProjectCategory.name}}
       if .Invited
         //- sidebar.jade: an invitation to this board, to accept or decline.
         .js-board-invitation

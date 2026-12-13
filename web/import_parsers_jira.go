@@ -1230,6 +1230,12 @@ func parseJira(data any) (jsObject, error) {
 		{"board", jsObject{{"name", jsOr(jsGet(jsGet(data, "board"), "name"), "Imported Jira Board")}}},
 		{"columns", columns}, {"swimlanes", lanes}, {"tasks", tasks}, {"unsupported", losses}, {"jira_releases", releases}, {"jira_sprints", sprints}, {"jira_closed_sprints", closed},
 	}
+	if category := jiraProjectCategory(jsGet(jsGet(data, "board"), "projectCategory")); category != nil {
+		out.set("jira_project_category", category)
+	}
+	if identity := jiraProjectIdentity(jsGet(jsGet(data, "board"), "projectIdentity")); identity != nil {
+		out.set("jira_project_identity", identity)
+	}
 	if rows, ok := jsGet(jsGet(data, "board"), "labels").([]any); ok {
 		labels, _ := jsGet(out, "jira_board_labels").([]any)
 		for _, row := range rows {
@@ -1271,6 +1277,10 @@ func parseJira(data any) (jsObject, error) {
 
 func pruneJiraTasks(doc *jsObject, fields []string) {
 	want := func(group string) bool { return slices.Contains(fields, group) }
+	if !want("description") {
+		doc.del("jira_project_category")
+		doc.del("jira_project_identity")
+	}
 	if !want("labels") {
 		doc.del("jira_board_labels")
 		doc.del("jira_components")

@@ -233,6 +233,11 @@ func (s *Server) importGeneral(ctx context.Context, u *User, doc any, source str
 		b.Labels = []Label{}
 	}
 	boardFields := bson.M{"labels": b.Labels}
+	for key, field := range map[string]string{"jiraProjectCategory": "jira_project_category", "jiraProjectIdentity": "jira_project_identity"} {
+		if value, ok := jsGet(doc, field).(jsObject); ok {
+			boardFields[key] = plainJiraProject(value)
+		}
+	}
 	if statuses, ok := jsGet(doc, "jira_project_statuses").([]any); source == "jira" && !people.OmitScrum && ok {
 		boardFields["jiraProjectStatuses"] = jiraStatusCatalogDocuments(statuses)
 	}
@@ -968,9 +973,11 @@ func jiraStatusCatalogDocuments(statuses []any) []bson.M {
 	rows := make([]bson.M, 0, len(statuses))
 	for _, status := range statuses {
 		row := bson.M{}
-		for _, key := range []string{"id", "name", "category", "issueTypeId", "issueTypeName"} {
-			if value := jsGet(status, key); value != nil {
-				row[key] = value
+		for _, key := range []string{"id", "name", "category", "categoryName", "description", "issueTypeId", "issueTypeName"} {
+			if value := jiraComponentValue(status, key); value != nil {
+				if _, missing := value.(undefinedValue); !missing {
+					row[key] = value
+				}
 			}
 		}
 		if len(row) > 0 {

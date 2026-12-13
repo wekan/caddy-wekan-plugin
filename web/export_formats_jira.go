@@ -567,6 +567,12 @@ func formatJira(d extBoard) any {
 	}
 	board := jsObject{}
 	board.set("name", d.Board.Title)
+	if d.JiraProjectCategory != nil {
+		board.set("projectCategory", d.JiraProjectCategory)
+	}
+	if d.JiraProjectIdentity != nil {
+		board.set("projectIdentity", d.JiraProjectIdentity)
+	}
 	out := jsObject{}
 	if d.JiraPlanningCatalog && d.JiraProjectStatuses != nil {
 		out.set("jiraProjectStatuses", d.JiraProjectStatuses)

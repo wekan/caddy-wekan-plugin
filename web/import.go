@@ -275,6 +275,15 @@ func (s *Server) importBoardWith(r *http.Request, u *User, export map[string]any
 			board[k] = b
 		}
 	}
+	if category := jiraProjectCategory(export["jiraProjectCategory"]); category != nil {
+		board["jiraProjectCategory"] = plainJiraProject(category)
+	}
+	if identity := jiraProjectIdentity(export["jiraProjectIdentity"]); identity != nil {
+		board["jiraProjectIdentity"] = plainJiraProject(identity)
+	}
+	if statuses, ok := export["jiraProjectStatuses"].([]any); ok {
+		board["jiraProjectStatuses"] = jiraStatusCatalogDocuments(statuses)
+	}
 	labels := bson.A{}
 	labelIDs := map[string]string{} // the export's label id -> the board's
 	var newLabels []Label

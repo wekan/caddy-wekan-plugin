@@ -192,6 +192,8 @@ type extBoard struct {
 	Lists               []extNamed           `json:"lists"`
 	Swimlanes           []extNamed           `json:"swimlanes"`
 	Items               []extItem            `json:"items"`
+	JiraProjectCategory any                  `json:"-"`
+	JiraProjectIdentity any                  `json:"-"`
 	JiraProjectStatuses any                  `json:"-"`
 	JiraHistoricalLists map[string]string    `json:"-"`
 	JiraScoped          bool                 `json:"-"`
@@ -290,6 +292,10 @@ func (s *Server) collectExternal(ctx context.Context, b *Board, u *User, format 
 	if s.db.Collection("boards").FindOne(ctx, bson.M{"_id": eq(b.ID)}).Decode(&bdoc) == nil {
 		out.Board.CreatedAt, out.Board.ModifiedAt = isoDate(bdoc["createdAt"]), isoDate(bdoc["modifiedAt"])
 		out.Board.Description = strOf(bdoc["description"])
+		if format == "jira" && !scope.scoped() && want.has("description") {
+			out.JiraProjectCategory = plain(bdoc["jiraProjectCategory"])
+			out.JiraProjectIdentity = plain(bdoc["jiraProjectIdentity"])
+		}
 		if out.JiraPlanningCatalog {
 			out.JiraProjectStatuses = plain(bdoc["jiraProjectStatuses"])
 		}
