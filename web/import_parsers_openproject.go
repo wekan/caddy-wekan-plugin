@@ -161,6 +161,28 @@ func parseOpenProject(data any) (jsObject, error) {
 		}
 	}
 	catalogs := jsGet(jsGet(data, "_embedded"), "customFieldCatalogs")
+	choiceDefinitions := make([]importField, 0)
+	choiceByKey := map[string]int{}
+	catalogObject, _ := catalogs.(jsObject)
+	for _, catalog := range catalogObject {
+		key := catalog.Key
+		name := choiceNames[key]
+		rows, ok := catalog.Value.([]any)
+		if name == "" || !ok {
+			continue
+		}
+		typ := fieldTypes[key]
+		kind := "dropdown"
+		if strings.HasPrefix(typ, "[]") {
+			kind = "dropdownMultiSelect"
+		}
+		field := importField{Name: name, Type: kind, OpenProjectBinding: openProjectChoiceBinding(key, typ)}
+		for _, row := range rows {
+			field.addOpenProjectOption(jsGet(jsGet(row, "_links"), "self"), openProjectChoiceResource(typ))
+		}
+		choiceByKey[key] = len(choiceDefinitions)
+		choiceDefinitions = append(choiceDefinitions, field)
+	}
 	tasks := []any{}
 	hasStoryPoints := false
 	for _, wp := range elements {
@@ -205,6 +227,26 @@ func parseOpenProject(data any) (jsObject, error) {
 		lobj, _ := links.(jsObject)
 		for _, kv := range lobj {
 			if !customFieldKey.MatchString(kv.Key) {
+				continue
+			}
+			if index, exists := choiceByKey[kv.Key]; exists {
+				field := &choiceDefinitions[index]
+				resource := openProjectChoiceResource(fieldTypes[kv.Key])
+				if links, ok := kv.Value.([]any); ok && field.Type == "dropdownMultiSelect" {
+					selected := []any{}
+					for _, link := range links {
+						if id := field.addOpenProjectOption(link, resource); id != "" {
+							selected = append(selected, id)
+						}
+					}
+					if len(selected) > 0 {
+						custom.set(field.Name, selected)
+					}
+				} else if field.Type == "dropdown" {
+					if id := field.addOpenProjectOption(kv.Value, resource); id != "" {
+						custom.set(field.Name, id)
+					}
+				}
 				continue
 			}
 			if name := choiceNames[kv.Key]; name != "" {
@@ -538,6 +580,7 @@ func parseOpenProject(data any) (jsObject, error) {
 		}
 	}
 	doc := importDoc(name, columns, tasks, []any{}, []any{})
+	doc.set("openProjectChoiceDefinitions", choiceDefinitions)
 	if description, ok := jsGet(jsGet(data, "description"), "raw").(string); ok {
 		board := jsGet(doc, "board").(jsObject)
 		board.set("description", description)

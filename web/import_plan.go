@@ -2,7 +2,9 @@ package web
 
 import (
 	"bytes"
+	"crypto/sha256"
 	"encoding/json"
+	"fmt"
 	"math"
 	"math/big"
 	"regexp"
@@ -580,6 +582,7 @@ type importField struct {
 	Name               string                    `json:"name"`
 	Type               string                    `json:"type"`
 	OpenProjectScalar  string                    `json:"-"`
+	OpenProjectBinding string                    `json:"-"`
 	OpenProjectOptions []openProjectChoiceOption `json:"-"`
 }
 
@@ -587,8 +590,12 @@ type openProjectChoiceOption struct {
 	ID, Name, Href string
 }
 
+func openProjectChoiceBinding(key, typ string) string {
+	return fmt.Sprintf("%x", sha256.Sum256([]byte("openproject:"+key+":"+typ)))
+}
+
 func openProjectChoiceResource(typ string) string {
-	switch typ {
+	switch strings.TrimPrefix(typ, "[]") {
 	case "CustomOption":
 		return "custom_options"
 	case "Version":
@@ -605,14 +612,58 @@ func openProjectChoiceID(href, resource string) string {
 	return strings.TrimPrefix(href, prefix)
 }
 
+func (f *importField) addOpenProjectOption(link any, resource string) string {
+	href := strOf(jsGet(link, "href"))
+	id := openProjectChoiceID(href, resource)
+	if id == "" {
+		return ""
+	}
+	for _, option := range f.OpenProjectOptions {
+		if option.Href == href {
+			return option.ID
+		}
+	}
+	title, ok := halTitle(link)
+	if !ok {
+		return ""
+	}
+	f.OpenProjectOptions = append(f.OpenProjectOptions, openProjectChoiceOption{id, title, href})
+	return id
+}
+
+func importedFieldDefinitions(tasks []any, doc any) importFieldsPlan {
+	plan := planImportedCustomFields(tasks)
+	catalogs, _ := jsGet(doc, "openProjectChoiceDefinitions").([]importField)
+	for _, catalog := range catalogs {
+		index := len(plan.Fields)
+		for i, field := range plan.Fields {
+			if field.Name == catalog.Name {
+				index = i
+				break
+			}
+		}
+		if index == len(plan.Fields) {
+			if index < maxImportedCustomFields {
+				plan.Fields = append(plan.Fields, catalog)
+			}
+		} else {
+			plan.Fields[index] = catalog
+		}
+	}
+	return plan
+}
+
 func (f importField) settings() map[string]any {
 	settings := openProjectScalarSettings(f.OpenProjectScalar)
-	if len(f.OpenProjectOptions) > 0 {
+	if len(f.OpenProjectOptions) > 0 || f.OpenProjectBinding != "" {
 		options := make([]map[string]any, 0, len(f.OpenProjectOptions))
 		for _, option := range f.OpenProjectOptions {
 			options = append(options, map[string]any{"_id": option.ID, "name": option.Name, "openProjectHref": option.Href})
 		}
 		settings["dropdownItems"] = options
+		if f.OpenProjectBinding != "" {
+			settings["openProjectChoiceBinding"] = f.OpenProjectBinding
+		}
 	}
 	return settings
 }
@@ -755,7 +806,7 @@ func importedCustomFieldValues(task any, fields []importField) []importFieldValu
 	for _, kv := range src {
 		f, ok := byName[fieldName(kv.Key)]
 		value := customFieldValue(kv.Value)
-		if f.OpenProjectScalar != "" {
+		if f.OpenProjectScalar != "" || f.OpenProjectBinding != "" {
 			value = kv.Value
 		}
 		if !ok || (value == nil && !(kv.Value == nil && (openProjectEffortName(f.Name) || f.OpenProjectScalar != ""))) {

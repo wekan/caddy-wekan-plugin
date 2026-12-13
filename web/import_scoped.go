@@ -353,6 +353,10 @@ func importDate(v any) (time.Time, bool) {
 func (si *scopedImporter) importCards(ctx context.Context) error {
 	cards := si.rows("cards")
 	if len(cards) == 0 {
+		if si.source == "openproject-scoped" {
+			_, err := si.customFieldMap(ctx)
+			return err
+		}
 		return nil
 	}
 	b := si.board
@@ -616,11 +620,47 @@ func (si *scopedImporter) customFieldMap(ctx context.Context) (map[string]string
 			}
 			if si.source == "openproject-scoped" {
 				current := asM(d["settings"])
-				if settings["dropdownItems"] != nil || strOf(d["type"]) != kind || current["openProjectDateOnly"] != settings["openProjectDateOnly"] ||
+				if current["openProjectChoiceBinding"] != settings["openProjectChoiceBinding"] ||
+					(settings["dropdownItems"] != nil && settings["openProjectChoiceBinding"] == nil) || strOf(d["type"]) != kind || current["openProjectDateOnly"] != settings["openProjectDateOnly"] ||
 					current["openProjectScalarType"] != settings["openProjectScalarType"] ||
 					current["openProjectLink"] != settings["openProjectLink"] ||
 					current["openProjectFormattable"] != settings["openProjectFormattable"] {
 					continue
+				}
+			}
+			if settings["openProjectChoiceBinding"] != nil && si.board.AdminOf(si.u.ID) {
+				var options []any
+				switch rows := settings["dropdownItems"].(type) {
+				case []map[string]any:
+					for _, row := range rows {
+						options = append(options, row)
+					}
+				default:
+					options = cdList(plain(rows))
+				}
+				current := asM(d["settings"])
+				merged := append([]any{}, cdList(plain(current["dropdownItems"]))...)
+				originalCount := len(merged)
+				knownIDs := map[string]bool{}
+				for _, old := range merged {
+					knownIDs[cdString(cdGet(old, "_id"))] = true
+				}
+				for _, option := range options {
+					if !knownIDs[cdString(cdGet(option, "_id"))] {
+						merged = append(merged, option)
+					}
+				}
+				if len(merged) != originalCount {
+					filter := bson.M{"_id": eq(strOf(d["_id"])), "boardIds": eq(si.board.ID),
+						"settings.dropdownItems": bson.M{"$size": originalCount}}
+					result, err := si.s.db.Collection("customFields").UpdateOne(ctx, filter,
+						bson.M{"$set": bson.M{"settings.dropdownItems": merged}})
+					if err != nil {
+						return nil, err
+					}
+					if result.MatchedCount != 1 {
+						return nil, errors.New("scoped dropdown catalog changed during import")
+					}
 				}
 			}
 			out[id] = strOf(d["_id"])
@@ -832,7 +872,7 @@ func (s *Server) importScopedInto(r *http.Request, u *User, b *Board, t scopedTa
 
 func scopedOpenProjectDocument(parsed jsObject, want exportWant) map[string]any {
 	tasks := importTasks(parsed)
-	fields := planImportedCustomFields(tasks).Fields
+	fields := importedFieldDefinitions(tasks, parsed).Fields
 	definitions := make([]any, 0, len(fields))
 	for _, field := range fields {
 		row := map[string]any{"_id": field.Name, "name": field.Name, "type": field.Type, "settings": field.settings()}

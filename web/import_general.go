@@ -360,7 +360,7 @@ func importedPeople(tasks []any) []string {
 func (g *generalImport) cards(b *Board, tasks []any, columns []string, doc any) error {
 	mapStoryPoints := jsGet(doc, g.source+"_story_points") == true
 	s, ctx := g.s, g.ctx
-	fields := planImportedCustomFields(tasks)
+	fields := importedFieldDefinitions(tasks, doc)
 	for _, u := range fields.Unsupported {
 		g.losses = append(g.losses, importUnsupportedObj(u.Path, u.Reason))
 	}
