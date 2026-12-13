@@ -464,6 +464,7 @@ func formatJira(d extBoard) any {
 		}
 		issue := jsObject{}
 		issue.set("key", keys[i.CardID])
+		issue.set("wekanListName", jsOptional(i.ListTitle))
 		if len(i.Watchers) > 0 {
 			watchers := make([]jsObject, 0, len(i.Watchers))
 			for _, name := range i.Watchers {
@@ -528,6 +529,48 @@ func formatJira(d extBoard) any {
 	}
 	if len(names) > 0 {
 		out.set("names", names)
+	}
+	var lists, lanes []string
+	var colors, limits, laneColors []jsObject
+	for _, list := range d.Lists {
+		if list.Archived || list.Title == "" {
+			continue
+		}
+		lists = append(lists, list.Title)
+		if list.Color != "" {
+			row := jsObject{{"title", list.Title}, {"color", list.Color}}
+			if list.CardsUseListColor != nil {
+				row.set("cardsUseListColor", *list.CardsUseListColor)
+			}
+			colors = append(colors, row)
+		}
+		if limit := list.WipLimit; limit != nil && limit.Value >= 1 && limit.Value <= 9007199254740991 {
+			limits = append(limits, jsObject{{"title", list.Title}, {"value", limit.Value}, {"enabled", limit.Enabled}, {"soft", limit.Soft}})
+		}
+	}
+	for _, lane := range d.Swimlanes {
+		if lane.Archived || lane.Title == "" {
+			continue
+		}
+		lanes = append(lanes, lane.Title)
+		if lane.Color != "" {
+			laneColors = append(laneColors, jsObject{{"title", lane.Title}, {"color", lane.Color}})
+		}
+	}
+	if len(lists) > 0 {
+		out.set("wekanLists", lists)
+	}
+	if len(lanes) > 0 {
+		out.set("wekanSwimlanes", lanes)
+	}
+	if len(colors) > 0 {
+		out.set("wekanListColors", colors)
+	}
+	if len(limits) > 0 {
+		out.set("wekanListLimits", limits)
+	}
+	if len(laneColors) > 0 {
+		out.set("wekanSwimlaneColors", laneColors)
 	}
 	out.set("issues", issues)
 	return out

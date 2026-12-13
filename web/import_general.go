@@ -258,7 +258,7 @@ func (s *Server) importGeneral(ctx context.Context, u *User, doc any, source str
 	}
 	listColors := containerColors("openproject_list_colors")
 	cardListColors := map[string]bool{}
-	if rows, ok := jsGet(doc, "openproject_list_colors").([]any); source == "openproject" && ok {
+	if rows, ok := jsGet(doc, "openproject_list_colors").([]any); (source == "openproject" || source == "jira") && ok {
 		for _, row := range rows {
 			if inherit, present := jsGet(row, "cardsUseListColor").(bool); present {
 				cardListColors[strOf(jsGet(row, "title"))] = inherit
@@ -266,7 +266,7 @@ func (s *Server) importGeneral(ctx context.Context, u *User, doc any, source str
 		}
 	}
 	listLimits := map[string]bson.M{}
-	if rows, ok := jsGet(doc, "openproject_list_limits").([]any); source == "openproject" && ok {
+	if rows, ok := jsGet(doc, "openproject_list_limits").([]any); (source == "openproject" || source == "jira") && ok {
 		for _, row := range rows {
 			title := strOf(jsGet(row, "title"))
 			value, ok := jsGet(row, "value").(float64)

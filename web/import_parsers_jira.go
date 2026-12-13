@@ -264,6 +264,20 @@ func jiraImportEstimate(data any) (*jiraEstimateMapping, error) {
 	return &mapping, nil
 }
 
+func jiraPortableContainerNames(document any, key string) []string {
+	rows, _ := jsGet(document, key).([]any)
+	var names []string
+	seen := map[string]bool{}
+	for _, raw := range rows {
+		name, ok := raw.(string)
+		if ok && strings.TrimSpace(name) != "" && !strings.ContainsRune(name, 0) && !seen[name] {
+			names = append(names, name)
+			seen[name] = true
+		}
+	}
+	return names
+}
+
 func parseJira(data any) (jsObject, error) {
 	issues, ok := data.([]any)
 	if !ok {
@@ -280,6 +294,12 @@ func parseJira(data any) (jsObject, error) {
 	estimateSeen := false
 	tasks, columns, losses := []any{}, []any{}, []any{}
 	seen := map[string]bool{}
+	if markdown {
+		for _, name := range jiraPortableContainerNames(data, "wekanLists") {
+			columns = append(columns, jsObject{{"title", name}})
+			seen[name] = true
+		}
+	}
 	releases, sprints := []any{}, []any{}
 	sprintStates := map[string]string{}
 	var closedSprints []jsObject
@@ -805,6 +825,14 @@ func parseJira(data any) (jsObject, error) {
 			}
 		}
 	}
+	if rows, ok := jsGet(data, "wekanListCategories").([]any); markdown && ok {
+		for _, row := range rows {
+			title, category := strOf(jsGet(row, "title")), strOf(jsGet(row, "category"))
+			if category == "todo" || category == "doing" || category == "done" {
+				categories[title] = category
+			}
+		}
+	}
 	for i, raw := range columns {
 		column := raw.(jsObject)
 		if category := categories[strOf(jsGet(column, "title"))]; category != "" {
@@ -814,6 +842,12 @@ func parseJira(data any) (jsObject, error) {
 	}
 	var lanes []any
 	seenLanes := map[string]bool{}
+	if markdown {
+		for _, name := range jiraPortableContainerNames(data, "wekanSwimlanes") {
+			lanes = append(lanes, jsObject{{"name", name}})
+			seenLanes[name] = true
+		}
+	}
 	for _, task := range tasks {
 		lane := strOf(jsGet(task, "swimlane_name"))
 		if !seenLanes[lane] {
@@ -829,6 +863,11 @@ func parseJira(data any) (jsObject, error) {
 	out := jsObject{
 		{"board", jsObject{{"name", jsOr(jsGet(jsGet(data, "board"), "name"), "Imported Jira Board")}}},
 		{"columns", columns}, {"swimlanes", lanes}, {"tasks", tasks}, {"unsupported", losses}, {"jira_releases", releases}, {"jira_sprints", sprints}, {"jira_closed_sprints", closed},
+	}
+	if markdown {
+		out.set("openproject_list_colors", jsGet(data, "wekanListColors"))
+		out.set("openproject_swimlane_colors", jsGet(data, "wekanSwimlaneColors"))
+		out.set("openproject_list_limits", jsGet(data, "wekanListLimits"))
 	}
 	if labels, ok := jsGet(data, "wekanLabelColors").([]any); ok {
 		out.set("jira_board_labels", labels)

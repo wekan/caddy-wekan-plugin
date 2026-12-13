@@ -22,7 +22,8 @@ import (
 // checklists, comments, custom fields, attachments and rules.
 func (s *Server) importRoutes(m *http.ServeMux) {
 	m.HandleFunc("POST /api/boards/import", s.importable(s.api(s.apiImportBoard)))
-	m.HandleFunc("POST /api/boards/import/openproject", s.importable(s.api(s.apiImportOpenProject)))
+	m.HandleFunc("POST /api/boards/import/openproject", s.importable(s.api(s.apiImportExternalBoard("openproject"))))
+	m.HandleFunc("POST /api/boards/import/jira", s.importable(s.api(s.apiImportExternalBoard("jira"))))
 	m.HandleFunc("DELETE /api/boards/{board}", s.api(s.apiDeleteBoard))
 	m.HandleFunc("POST /api/boards/{board}/copy", s.api(s.apiCopyBoard))
 }
@@ -130,32 +131,34 @@ func (s *Server) apiImportBoard(w http.ResponseWriter, r *http.Request, u *User)
 	writeJSON(w, http.StatusOK, map[string]string{"_id": id})
 }
 
-func (s *Server) apiImportOpenProject(w http.ResponseWriter, r *http.Request, u *User) {
-	r.Body = http.MaxBytesReader(w, r.Body, MaxImportBytes)
-	var req struct {
-		Board          json.RawMessage   `json:"board"`
-		MembersMode    string            `json:"membersMode"`
-		MembersMapping map[string]string `json:"membersMapping"`
-	}
-	if err := json.NewDecoder(r.Body).Decode(&req); err != nil || req.Board == nil {
-		apiError(w, http.StatusBadRequest, "Missing board export object")
-		return
-	}
-	people := importPeopleOptions{Mode: importMembersMode(req.MembersMode),
-		Mapping: s.validImportMapping(r.Context(), req.MembersMapping)}
-	input, err := importInputFromRaw("openproject", req.Board)
-	if err != nil {
-		apiError(w, http.StatusBadRequest, err.Error())
-		return
-	}
-	board, err := s.importInput(r, u, "openproject", input, people)
-	switch {
-	case errors.Is(err, errBoardCreation):
-		apiError(w, http.StatusForbidden, err.Error())
-	case err != nil:
-		apiError(w, http.StatusBadRequest, err.Error())
-	default:
-		writeJSON(w, http.StatusOK, map[string]string{"_id": board.ID})
+func (s *Server) apiImportExternalBoard(source string) apiHandler {
+	return func(w http.ResponseWriter, r *http.Request, u *User) {
+		r.Body = http.MaxBytesReader(w, r.Body, MaxImportBytes)
+		var req struct {
+			Board          json.RawMessage   `json:"board"`
+			MembersMode    string            `json:"membersMode"`
+			MembersMapping map[string]string `json:"membersMapping"`
+		}
+		if err := json.NewDecoder(r.Body).Decode(&req); err != nil || req.Board == nil {
+			apiError(w, http.StatusBadRequest, "Missing board export object")
+			return
+		}
+		people := importPeopleOptions{Mode: importMembersMode(req.MembersMode),
+			Mapping: s.validImportMapping(r.Context(), req.MembersMapping)}
+		input, err := importInputFromRaw(source, req.Board)
+		if err != nil {
+			apiError(w, http.StatusBadRequest, err.Error())
+			return
+		}
+		board, err := s.importInput(r, u, source, input, people)
+		switch {
+		case errors.Is(err, errBoardCreation):
+			apiError(w, http.StatusForbidden, err.Error())
+		case err != nil:
+			apiError(w, http.StatusBadRequest, err.Error())
+		default:
+			writeJSON(w, http.StatusOK, map[string]string{"_id": board.ID})
+		}
 	}
 }
 
