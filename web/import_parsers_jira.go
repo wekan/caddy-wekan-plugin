@@ -1018,3 +1018,38 @@ func parseJira(data any) (jsObject, error) {
 	}
 	return out, nil
 }
+
+func pruneJiraTasks(doc *jsObject, fields []string) {
+	want := func(group string) bool { return slices.Contains(fields, group) }
+	if !want("labels") {
+		doc.del("jira_board_labels")
+	}
+	if !want("custom-fields") {
+		doc.del("jiraDropdownDefinitions")
+		doc.del("jira_estimate_mapping")
+	}
+	groups := map[string][]string{
+		"description":   {"description"},
+		"dates":         {"spentTime", "jira_worklogs", "date_creation", "date_modification", "date_started", "date_due", "date_end", "date_received", "date_reminder", "due_complete", "recurrence_interval"},
+		"people":        {"owner_username", "assignees", "requested_by", "watchers"},
+		"custom-fields": {"custom_fields", "jira_original_estimate", "jira_remaining_estimate", "jira_estimate"},
+		"comments":      {"comments"},
+		"checklists":    {"checklists"},
+		"subtasks":      {"parent_ref"},
+		"dependencies":  {"dependencies"},
+		"attachments":   {"attachments"},
+		"labels":        {"tags"},
+	}
+	tasks := importTasks(*doc)
+	for index, raw := range tasks {
+		task := raw.(jsObject)
+		for group, keys := range groups {
+			if !want(group) {
+				for _, key := range keys {
+					task.del(key)
+				}
+			}
+		}
+		tasks[index] = task
+	}
+}

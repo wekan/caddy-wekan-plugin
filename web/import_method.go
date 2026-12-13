@@ -86,6 +86,7 @@ type importPeopleOptions struct {
 	Split                bool
 	OmitScrum            bool
 	OpenProjectFields    []string
+	JiraFields           []string
 	OmitJiraDates        bool
 	OmitJiraCustomFields bool
 	// Auth is data.attachmentAuth: the sign-in for the files of a Jira,
@@ -108,25 +109,30 @@ func (s *Server) importInput(r *http.Request, u *User, source string, input any,
 		parsed.del("gitlab_releases")
 		parsed.del("gitlab_planning_losses")
 	}
-	if source == "jira" && (people.OmitJiraDates || people.OmitJiraCustomFields) {
-		if people.OmitJiraCustomFields {
-			parsed.del("jiraDropdownDefinitions")
+	if source == "jira" {
+		if len(people.JiraFields) > 0 {
+			pruneJiraTasks(&parsed, people.JiraFields)
 		}
-		tasks := importTasks(parsed)
-		for index, raw := range tasks {
-			task, ok := raw.(jsObject)
-			if !ok {
-				continue
-			}
-			if people.OmitJiraDates {
-				for _, field := range []string{"spentTime", "jira_worklogs", "date_creation", "date_modification", "date_started", "date_due", "date_end", "date_received", "date_reminder", "due_complete", "recurrence_interval"} {
-					task.del(field)
-				}
-			}
+		if people.OmitJiraDates || people.OmitJiraCustomFields {
 			if people.OmitJiraCustomFields {
-				task.del("custom_fields")
+				parsed.del("jiraDropdownDefinitions")
 			}
-			tasks[index] = task
+			tasks := importTasks(parsed)
+			for index, raw := range tasks {
+				task, ok := raw.(jsObject)
+				if !ok {
+					continue
+				}
+				if people.OmitJiraDates {
+					for _, field := range []string{"spentTime", "jira_worklogs", "date_creation", "date_modification", "date_started", "date_due", "date_end", "date_received", "date_reminder", "due_complete", "recurrence_interval"} {
+						task.del(field)
+					}
+				}
+				if people.OmitJiraCustomFields {
+					task.del("custom_fields")
+				}
+				tasks[index] = task
+			}
 		}
 	}
 	if !people.Split {
@@ -324,7 +330,7 @@ func (s *Server) methodImportBoard(r *http.Request, u *User, args []json.RawMess
 	if !ok {
 		return nil, &methodError{"Match.Error", "Match failed"}
 	}
-	b, err := s.importInput(r, u, source, board, importPeopleOptions{Mode: data.MembersMode, Mapping: mapping, Split: data.SplitBy == "swimlane", Auth: auth, OpenProjectFields: data.ImportFields, OmitScrum: source == "openproject" && len(data.ImportFields) > 0 && !slices.Contains(data.ImportFields, "scrum")})
+	b, err := s.importInput(r, u, source, board, importPeopleOptions{Mode: data.MembersMode, Mapping: mapping, Split: data.SplitBy == "swimlane", Auth: auth, OpenProjectFields: data.ImportFields, JiraFields: data.ImportFields, OmitScrum: (source == "openproject" || source == "jira") && len(data.ImportFields) > 0 && !slices.Contains(data.ImportFields, "scrum")})
 	var me *methodError
 	switch {
 	case err == nil:
