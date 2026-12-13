@@ -168,6 +168,28 @@ func TestExportFormatRoutes(t *testing.T) {
 	if code, _, body := get("/api/boards/"+b.ID+"/export/todotxt", a); code != 200 || !strings.Contains(body, "C list:L") {
 		t.Errorf("todo.txt: %d %q", code, body)
 	}
+	ctx := context.Background()
+	_, err := w.db.Collection("lists").InsertOne(ctx, bson.M{
+		"_id": "empty-column", "boardId": b.ID, "title": "Empty column", "archived": false,
+		"wipLimit": bson.M{"value": 3, "enabled": true, "soft": false},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	_, err = w.db.Collection("swimlanes").InsertOne(ctx, bson.M{
+		"_id": "empty-lane", "boardId": b.ID, "title": "Empty lane", "archived": false,
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	for scope, want := range map[string]string{
+		"listId=empty-column":   `"columns":[{"title":"Empty column","task_limit":3}],"swimlanes":[],"tasks":[]`,
+		"swimlaneId=empty-lane": `"columns":[],"swimlanes":[{"name":"Empty lane"}],"tasks":[]`,
+	} {
+		if code, _, body := get("/api/boards/"+b.ID+"/export/kanboard?"+scope, a); code != 200 || !strings.Contains(body, want) {
+			t.Errorf("kanboard %s: %d %q", scope, code, body)
+		}
+	}
 	// Every format Weddy offers answers as its file, and refuses a stranger.
 	for f, ext := range externalFormats {
 		code, typ, body := get("/api/boards/"+b.ID+"/export/"+f, a)

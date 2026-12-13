@@ -223,16 +223,25 @@ type kanboardName struct {
 }
 
 func formatKanboard(d extBoard) any {
+	type column struct {
+		Title     string `json:"title"`
+		TaskLimit int64  `json:"task_limit,omitempty"`
+	}
 	type kanboardBoard struct {
 		Board     kanboardName   `json:"board"`
-		Columns   []deckTitle    `json:"columns"`
+		Columns   []column       `json:"columns"`
 		Swimlanes []kanboardName `json:"swimlanes"`
 		Tasks     []kanboardTask `json:"tasks"`
 	}
 	links := kanboardTaskLinks(d.Items)
-	out := kanboardBoard{Board: kanboardName{Name: d.Board.Title}, Columns: []deckTitle{}, Swimlanes: []kanboardName{}, Tasks: []kanboardTask{}}
+	out := kanboardBoard{Board: kanboardName{Name: d.Board.Title}, Columns: []column{}, Swimlanes: []kanboardName{}, Tasks: []kanboardTask{}}
 	for _, l := range d.Lists {
-		out.Columns = append(out.Columns, deckTitle{Title: l.Title})
+		row := column{Title: l.Title}
+		if w := l.WipLimit; w != nil && w.Enabled && !w.Soft && w.Value >= 1 &&
+			w.Value <= 9007199254740991 && math.Trunc(w.Value) == w.Value {
+			row.TaskLimit = int64(w.Value)
+		}
+		out.Columns = append(out.Columns, row)
 	}
 	for _, sw := range d.Swimlanes {
 		out.Swimlanes = append(out.Swimlanes, kanboardName{Name: sw.Title})

@@ -926,7 +926,7 @@ func formatTodoTxt(d extBoard) string {
 func (s *Server) externalExport(ctx context.Context, b *Board, u *User, format string, want exportWant, scope exportScope, includeArchived ...bool) []byte {
 	d := s.collectExternal(ctx, b, u, format, want, scope, includeArchived...)
 	if scope.scoped() {
-		pruneExternalScope(&d)
+		pruneExternalScope(&d, scope)
 	}
 	switch format {
 	case "mbox":
@@ -1009,7 +1009,7 @@ func (s *Server) externalExport(ctx context.Context, b *Board, u *User, format s
 	return nil
 }
 
-func pruneExternalScope(d *extBoard) {
+func pruneExternalScope(d *extBoard, scope exportScope) {
 	cardIDs, lists, lanes := map[string]bool{}, map[string]bool{}, map[string]bool{}
 	for _, item := range d.Items {
 		cardIDs[item.CardID], lists[item.ListID], lanes[item.SwimlaneID] = true, true, true
@@ -1023,8 +1023,8 @@ func pruneExternalScope(d *extBoard) {
 			return !cardIDs[dep.CardID]
 		})
 	}
-	d.Lists = slices.DeleteFunc(d.Lists, func(row extNamed) bool { return !lists[row.ID] })
-	d.Swimlanes = slices.DeleteFunc(d.Swimlanes, func(row extNamed) bool { return !lanes[row.ID] })
+	d.Lists = slices.DeleteFunc(d.Lists, func(row extNamed) bool { return row.ID != scope.ListID && !lists[row.ID] })
+	d.Swimlanes = slices.DeleteFunc(d.Swimlanes, func(row extNamed) bool { return row.ID != scope.SwimlaneID && !lanes[row.ID] })
 }
 
 func (s *Server) exportFormatRoutes(m *http.ServeMux) {
