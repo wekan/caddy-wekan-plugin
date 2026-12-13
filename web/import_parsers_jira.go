@@ -1086,7 +1086,8 @@ func parseJira(data any) (jsObject, error) {
 	if len(lanes) == 0 {
 		lanes = []any{jsObject{{"name", "Default"}}}
 	}
-	closed, closedLosses := jiraClosedSprintPlans(closedSprints, issues, tasks, sprintField)
+	statusCatalog, _ := jsGet(data, "jiraProjectStatuses").([]any)
+	closed, closedLosses := jiraClosedSprintPlans(closedSprints, issues, tasks, sprintField, statusCatalog)
 	losses = append(losses, closedLosses...)
 	out := jsObject{
 		{"board", jsObject{{"name", jsOr(jsGet(jsGet(data, "board"), "name"), "Imported Jira Board")}}},

@@ -10,8 +10,8 @@ import (
 )
 
 type jiraHistoricalChange struct {
-	at          time.Time
-	field, from string
+	at                    time.Time
+	field, from, fromName string
 }
 
 type jiraSprintSnapshotRow struct {
@@ -39,11 +39,15 @@ func jiraIssueChanges(issue any) ([]jiraHistoricalChange, bool) {
 		items, _ := jsGet(history, "items").([]any)
 		for _, item := range items {
 			field := strings.ToLower(strOf(jsGet(item, "field")))
+			if jsGet(item, "fieldId") == "issuetype" || field == "issue type" || field == "issuetype" {
+				changes = append(changes, jiraHistoricalChange{at, "issuetype", jiraIssueID(jsGet(item, "from")), strOf(jsGet(item, "fromString"))})
+				continue
+			}
 			switch field {
 			case "sprint":
-				changes = append(changes, jiraHistoricalChange{at, field, jiraIssueID(jsGet(item, "from"))})
+				changes = append(changes, jiraHistoricalChange{at, field, jiraIssueID(jsGet(item, "from")), ""})
 			case "status":
-				changes = append(changes, jiraHistoricalChange{at, field, strOf(jsGet(item, "fromString"))})
+				changes = append(changes, jiraHistoricalChange{at, field, jiraIssueID(jsGet(item, "from")), strOf(jsGet(item, "fromString"))})
 			}
 		}
 	}
@@ -79,7 +83,7 @@ func jiraCategoryCompletion(fields any) time.Time {
 	return at
 }
 
-func jiraClosedSprintPlans(records []jsObject, issues, tasks []any, sprintField string) ([]jiraClosedSprint, []any) {
+func jiraClosedSprintPlans(records []jsObject, issues, tasks []any, sprintField string, statusCatalog []any) ([]jiraClosedSprint, []any) {
 	if len(records) == 0 {
 		return nil, nil
 	}
@@ -89,6 +93,7 @@ func jiraClosedSprintPlans(records []jsObject, issues, tasks []any, sprintField 
 		hasHistory                       bool
 		resolved, unchangedSince         time.Time
 		historyUnavailable, observedDone bool
+		issueTypeID, issueTypeName       string
 	}
 	rows := make([]issuePlanning, len(issues))
 	statuses := map[string]bool{}
@@ -99,6 +104,9 @@ func jiraClosedSprintPlans(records []jsObject, issues, tasks []any, sprintField 
 		if name != "" {
 			statuses[name] = jsGet(jsGet(status, "statusCategory"), "key") == "done"
 		}
+		issueType := jsGet(fields, "issuetype")
+		rows[i].issueTypeID = jiraIssueID(jsGet(issueType, "id"))
+		rows[i].issueTypeName = strOf(jsGet(issueType, "name"))
 		raw := jsGet(fields, sprintField)
 		entries, ok := raw.([]any)
 		if !ok && raw != nil {
@@ -153,6 +161,8 @@ func jiraClosedSprintPlans(records []jsObject, issues, tasks []any, sprintField 
 				current := strings.Join(row.current, ",")
 				list := strOf(jsGet(tasks[index], "column_name"))
 				status := list
+				statusID := ""
+				typeID, typeName := row.issueTypeID, row.issueTypeName
 				for _, change := range row.changes {
 					if !change.at.After(snapshot.at) {
 						break
@@ -161,15 +171,36 @@ func jiraClosedSprintPlans(records []jsObject, issues, tasks []any, sprintField 
 					case "sprint":
 						current = change.from
 					case "status":
-						status = change.from
+						statusID, status = change.from, change.fromName
+					case "issuetype":
+						typeID, typeName = change.from, change.fromName
 					}
 				}
 				if !slices.ContainsFunc(strings.Split(current, ","), func(value string) bool { return strings.TrimSpace(value) == id }) {
 					continue
 				}
+				category := ""
+				if statusID != "" {
+					for _, entry := range statusCatalog {
+						if jiraIssueID(jsGet(entry, "id")) != statusID {
+							continue
+						}
+						id, name := jiraIssueID(jsGet(entry, "issueTypeId")), strOf(jsGet(entry, "issueTypeName"))
+						if (id != "" || name != "") && (id == "" || id != typeID) && (name == "" || name != typeName) {
+							continue
+						}
+						if title := jsTrim(strOf(jsGet(entry, "name"))); title != "" {
+							status, category = title, strOf(jsGet(entry, "category"))
+							break
+						}
+					}
+				}
 				done, known := statuses[status]
-				if known {
+				if status != "" && !strings.ContainsRune(status, 0) {
 					list = status
+				}
+				if !known && category != "" {
+					done = category == "done"
 				}
 				if !row.hasHistory {
 					done = !row.resolved.IsZero() && !row.resolved.After(snapshot.at)
@@ -208,7 +239,16 @@ func (g *generalImport) storeJiraClosedSprints(boardID string, cards []string, s
 				} else {
 					missing++
 				}
-				data = append(data, bson.M{"cardId": cards[row.index], "listId": g.lists[row.list], "estimate": row.estimate, "done": row.done, "archived": false}) // document, not a filter
+				listID := g.lists[row.list]
+				if listID == "" && row.list != "" {
+					listID = randomID()
+					if _, err := g.s.db.Collection("lists").InsertOne(g.ctx, bson.M{"_id": listID, "title": row.list,
+						"boardId": boardID, "archived": true, "archivedAt": g.now, "createdAt": g.now}); err != nil {
+						return nil, err
+					}
+					g.lists[row.list] = listID
+				}
+				data = append(data, bson.M{"cardId": cards[row.index], "listId": listID, "estimate": row.estimate, "done": row.done, "archived": false}) // document, not a filter
 			}
 			value["cards"], value["totalEstimate"], value["missingEstimates"], value["partial"] = data, storedNum(total), int32(missing), true
 			return g.s.storeScrumSnapshot(g.ctx, boardID, id, kind, value)
