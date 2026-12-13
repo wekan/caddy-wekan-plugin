@@ -370,34 +370,65 @@ func openProjectPlanning(rows []map[string]any, sprint bool) ([]jsObject, map[st
 
 type openProjectExportChoice struct {
 	ID, Name, Type string
-	Selected       jsObject
+	Selected       any
 	Catalog        []jsObject
+	Portable       []any
 }
 
 func readOpenProjectExportChoice(id string, definition map[string]any, value any) (openProjectExportChoice, bool) {
 	choice := openProjectExportChoice{ID: id, Name: docString(definition, "name")}
-	selected, ok := value.(string)
-	if !ok || definition["type"] != "dropdown" {
+	kind := strOf(definition["type"])
+	if kind != "dropdown" && kind != "dropdownMultiSelect" {
 		return choice, false
 	}
 	options := cdList(cdGet(plain(definition["settings"]), "dropdownItems"))
+	local := false
+	byID := map[string]jsObject{}
 	for _, option := range options {
-		href := cdString(cdGet(option, "openProjectHref"))
-		typ := "CustomOption"
-		if openProjectChoiceID(href, "versions") != "" {
-			typ = "Version"
-		} else if openProjectChoiceID(href, "custom_options") == "" {
-			return choice, false
+		href := strOf(cdGet(option, "openProjectHref"))
+		title := cdString(cdGet(option, "name"))
+		link := jsObject{{"title", title}}
+		if href == "" {
+			local = true
+			choice.Portable = append(choice.Portable, title)
+		} else {
+			typ := "CustomOption"
+			if openProjectChoiceID(href, "versions") != "" {
+				typ = "Version"
+			} else if openProjectChoiceID(href, "custom_options") == "" {
+				return choice, false
+			}
+			if choice.Type != "" && choice.Type != typ {
+				return choice, false
+			}
+			choice.Type = typ
+			link.set("href", href)
+			choice.Portable = append(choice.Portable, link)
+			choice.Catalog = append(choice.Catalog, jsObject{{"_links", jsObject{{"self", link}}}})
 		}
-		if choice.Type != "" && choice.Type != typ {
-			return choice, false
+		byID[cdString(cdGet(option, "_id"))] = link
+	}
+	if local {
+		choice.Catalog = nil
+	} else {
+		choice.Portable = nil
+	}
+	if choice.Type == "" {
+		choice.Type = "CustomOption"
+	}
+	if kind == "dropdownMultiSelect" {
+		choice.Type = "[]" + choice.Type
+		var selected []jsObject
+		for _, raw := range cdList(plain(value)) {
+			if link := byID[strOf(raw)]; link != nil {
+				selected = append(selected, link)
+			}
 		}
-		choice.Type = typ
-		link := jsObject{{"href", href}, {"title", cdString(cdGet(option, "name"))}}
-		choice.Catalog = append(choice.Catalog, jsObject{{"_links", jsObject{{"self", link}}}})
-		if cdGet(option, "_id") == selected {
-			choice.Selected = link
+		if len(selected) > 0 {
+			choice.Selected = selected
 		}
+	} else if link := byID[strOf(value)]; link != nil {
+		choice.Selected = link
 	}
 	return choice, choice.Selected != nil
 }
@@ -415,6 +446,7 @@ func formatOpenProject(d extBoard) any {
 	var ranked []extItem
 	fields := map[string]string{}
 	schema, catalogs := jsObject{}, jsObject{}
+	var portableCatalogs []jsObject
 	choiceKeys := map[string]string{}
 	reservedNames, assignedNames := map[string]bool{}, map[string]bool{}
 	for index, item := range d.Items {
@@ -460,7 +492,15 @@ func formatOpenProject(d extBoard) any {
 			key := "customField" + strconv.Itoa(len(schema)+1)
 			choiceKeys[choice.ID], assignedNames[name] = key, true
 			schema.set(key, jsObject{{"name", name}, {"type", choice.Type}})
-			catalogs.set(key, choice.Catalog)
+			if len(choice.Portable) > 0 {
+				kind := "dropdown"
+				if strings.HasPrefix(choice.Type, "[]") {
+					kind = "dropdownMultiSelect"
+				}
+				portableCatalogs = append(portableCatalogs, jsObject{{"name", name}, {"type", kind}, {"options", choice.Portable}})
+			} else {
+				catalogs.set(key, choice.Catalog)
+			}
 		}
 	}
 	slices.SortStableFunc(ranked, func(a, b extItem) int { return cmp.Compare(*a.BacklogRank, *b.BacklogRank) })
@@ -715,6 +755,11 @@ func formatOpenProject(d extBoard) any {
 			activities := make([]jsObject, 0, len(item.Comments))
 			for _, c := range item.Comments {
 				activity := jsObject{{"_type", "Activity::Comment"}, {"comment", jsObject{{"raw", c.Text}}}}
+				activity.set("wekanCommentId", jsOptional(c.ID))
+				activity.set("wekanParentId", jsOptional(c.ParentID))
+				if len(c.Reactions) > 0 {
+					activity.set("wekanReactions", c.Reactions)
+				}
 				journal := c.OpenProjectJournal
 				raw := strOf(journal["comment"])
 				var detailText []string
@@ -788,6 +833,9 @@ func formatOpenProject(d extBoard) any {
 	}
 	embedded.set("elements", elements)
 	out := jsObject{}
+	if len(portableCatalogs) > 0 {
+		out.set("wekanDropdownCatalogs", portableCatalogs)
+	}
 	if d.Board.Title != "" {
 		out.set("_links", jsObject{{"self", jsObject{{"title", d.Board.Title}}}})
 	}
@@ -814,7 +862,11 @@ func formatOpenProject(d extBoard) any {
 				listLimits = append(listLimits, jsObject{{"title", list.Title}, {"value", limit.Value}, {"enabled", limit.Enabled}, {"soft", limit.Soft}})
 			}
 			if list.Color != "" {
-				listColors = append(listColors, jsObject{{"title", list.Title}, {"color", list.Color}})
+				row := jsObject{{"title", list.Title}, {"color", list.Color}}
+				if list.CardsUseListColor != nil {
+					row.set("cardsUseListColor", *list.CardsUseListColor)
+				}
+				listColors = append(listColors, row)
 			}
 		}
 	}

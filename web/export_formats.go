@@ -5,6 +5,7 @@ import (
 	"net/http"
 	"regexp"
 	"slices"
+	"strconv"
 	"strings"
 	"time"
 
@@ -88,6 +89,8 @@ type extDependency struct {
 }
 
 type extComment struct {
+	ID, ParentID       string         `json:"-"`
+	Reactions          []jsObject     `json:"-"`
 	OpenProjectJournal map[string]any `json:"-"`
 	DisplayName        string         `json:"-"`
 	Text               string         `json:"text"`
@@ -164,11 +167,12 @@ type extWipLimit struct {
 }
 
 type extNamed struct {
-	Archived bool         `json:"archived,omitempty"`
-	ID       string       `json:"_id"`
-	Title    string       `json:"title"`
-	WipLimit *extWipLimit `json:"wipLimit,omitempty"`
-	Color    string       `json:"color,omitempty"`
+	CardsUseListColor *bool        `json:"-"`
+	Archived          bool         `json:"archived,omitempty"`
+	ID                string       `json:"_id"`
+	Title             string       `json:"title"`
+	WipLimit          *extWipLimit `json:"wipLimit,omitempty"`
+	Color             string       `json:"color,omitempty"`
 }
 
 type extBoard struct {
@@ -276,6 +280,9 @@ func (s *Server) collectExternal(ctx context.Context, b *Board, u *User, format 
 			_ = cur.All(ctx, &docs)
 			for _, d := range docs {
 				x := extNamed{Archived: d["archived"] == true, ID: strOf(d["_id"]), Title: strOf(d["title"]), Color: strOf(d["color"])}
+				if inherit, ok := d["cardsUseListColor"].(bool); coll == "lists" && ok {
+					x.CardsUseListColor = &inherit
+				}
 				if coll == "lists" && format == "jira" && want.has("scrum") {
 					listCategories[x.ID] = strOf(asM(d["scrum"])["category"])
 				}
@@ -348,6 +355,12 @@ func (s *Server) collectExternal(ctx context.Context, b *Board, u *User, format 
 			}
 		}
 	}
+	commentsByID := map[string][]bson.M{}
+	if format == "openproject" && want.has("comments") && want.has("people") {
+		for _, row := range s.findDocs(ctx, "card_comment_reactions", bson.M{"boardId": eq(b.ID), "cardId": dbIn(ids)}, nil) {
+			commentsByID[strOf(row["cardCommentId"])] = append(commentsByID[strOf(row["cardCommentId"])], row)
+		}
+	}
 	// The people the cards and comments name, by username.
 	userIDs := bson.A{}
 	seen := map[string]bool{}
@@ -402,6 +415,15 @@ func (s *Server) collectExternal(ctx context.Context, b *Board, u *User, format 
 	}
 	for _, cm := range comments {
 		addUser(cm["userId"])
+	}
+	for _, rows := range commentsByID {
+		for _, row := range rows {
+			for _, reaction := range cdList(plain(row["reactions"])) {
+				for _, id := range cdList(cdGet(reaction, "userIds")) {
+					addUser(id)
+				}
+			}
+		}
 	}
 	if want.has("people") {
 		for _, log := range jiraWorklogs {
@@ -587,9 +609,31 @@ func (s *Server) collectExternal(ctx context.Context, b *Board, u *User, format 
 		for _, cm := range comments {
 			if strOf(cm["cardId"]) == id {
 				id := strOf(cm["userId"])
-				comment := extComment{OpenProjectJournal: asM(plain(cm["openProjectJournal"])), Text: strOf(cm["text"]), Author: username[id], DisplayName: displayName[id], Date: isoDate(cm["createdAt"])}
+				comment := extComment{ID: strOf(cm["_id"]), ParentID: strOf(cm["parentId"]), OpenProjectJournal: asM(plain(cm["openProjectJournal"])), Text: strOf(cm["text"]), Author: username[id], DisplayName: displayName[id], Date: isoDate(cm["createdAt"])}
 				if format == "jira" && !want.has("people") {
 					comment.Author = ""
+				}
+				for _, row := range commentsByID[comment.ID] {
+					for _, reaction := range cdList(plain(row["reactions"])) {
+						code := strOf(cdGet(reaction, "reactionCodepoint"))
+						match := reactionCode.FindStringSubmatch(code)
+						if len(match) != 2 {
+							continue
+						}
+						value, err := strconv.Atoi(match[1])
+						if err != nil || value < 128 || value > 0x10ffff {
+							continue
+						}
+						authors := []string{}
+						for _, raw := range cdList(cdGet(reaction, "userIds")) {
+							if name := username[strOf(raw)]; name != "" {
+								authors = append(authors, name)
+							}
+						}
+						if len(authors) > 0 {
+							comment.Reactions = append(comment.Reactions, jsObject{{"emoji", string(rune(value))}, {"authors", authors}})
+						}
+					}
 				}
 				it.Comments = append(it.Comments, comment)
 			}
@@ -1108,8 +1152,12 @@ func (s *Server) externalExport(ctx context.Context, b *Board, u *User, format s
 
 func pruneExternalScope(d *extBoard, scope exportScope) {
 	cardIDs, lists, lanes := map[string]bool{}, map[string]bool{}, map[string]bool{}
+	labels := map[string]bool{}
 	for _, item := range d.Items {
 		cardIDs[item.CardID], lists[item.ListID], lanes[item.SwimlaneID] = true, true, true
+		for _, id := range item.LabelIDs {
+			labels[id] = true
+		}
 	}
 	for i := range d.Items {
 		item := &d.Items[i]
@@ -1120,6 +1168,7 @@ func pruneExternalScope(d *extBoard, scope exportScope) {
 			return !cardIDs[dep.CardID]
 		})
 	}
+	d.Board.Labels = slices.DeleteFunc(slices.Clone(d.Board.Labels), func(label Label) bool { return !labels[label.ID] })
 	d.Lists = slices.DeleteFunc(d.Lists, func(row extNamed) bool { return row.ID != scope.ListID && !lists[row.ID] })
 	d.Swimlanes = slices.DeleteFunc(d.Swimlanes, func(row extNamed) bool { return row.ID != scope.SwimlaneID && !lanes[row.ID] })
 }

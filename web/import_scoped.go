@@ -769,15 +769,42 @@ func (si *scopedImporter) importComments(ctx context.Context) error {
 		return nil
 	}
 	now := time.Now().UTC()
-	for _, c := range si.rows("comments") {
-		cardID := si.cardIDs[rowStr(c, "cardId")]
+	rows := si.rows("comments")
+	ids := map[[2]string]string{}
+	for _, comment := range rows {
+		if ref := rowStr(comment, "_id"); ref != "" {
+			ids[[2]string{rowStr(comment, "cardId"), ref}] = randomID()
+		}
+	}
+	for _, c := range rows {
+		sourceCard := rowStr(c, "cardId")
+		cardID := si.cardIDs[sourceCard]
 		if cardID == "" {
 			continue
 		}
-		// The importing user, not the original author, as WeKan's.
-		if _, err := si.s.db.Collection("card_comments").InsertOne(ctx, bson.M{"_id": randomID(), "boardId": si.board.ID, "cardId": cardID, // inserted, not a filter
-			"text": rowStr(c, "text"), "userId": si.u.ID, "createdAt": now, "modifiedAt": now}); err != nil {
+		id := ids[[2]string{sourceCard, rowStr(c, "_id")}]
+		if id == "" {
+			id = randomID()
+		}
+		row := bson.M{"_id": id, "boardId": si.board.ID, "cardId": cardID,
+			"text": rowStr(c, "text"), "userId": si.u.ID, "createdAt": now, "modifiedAt": now}
+		if parent := ids[[2]string{sourceCard, rowStr(c, "parentId")}]; parent != "" && parent != id {
+			row["parentId"] = parent
+		}
+		if _, err := si.s.db.Collection("card_comments").InsertOne(ctx, row); err != nil {
 			return err
+		}
+		if si.source == "openproject-scoped" && si.want.has("people") {
+			if reactions, ok := c["openProjectReactions"].([]any); ok {
+				for i, reaction := range reactions {
+					if record, ok := reaction.(map[string]any); ok {
+						reactions[i] = jsObject{{"emoji", record["emoji"]}, {"authors", record["authors"]}}
+					}
+				}
+				if err := si.s.storeOpenProjectReactions(ctx, si.board.ID, cardID, id, reactions, nil, si.u.ID); err != nil {
+					return err
+				}
+			}
 		}
 		si.counts["comments"]++
 	}
@@ -959,7 +986,8 @@ func scopedOpenProjectDocument(parsed jsObject, want exportWant) map[string]any 
 			}
 		}
 		for _, comment := range plan.Comments {
-			comments = append(comments, map[string]any{"cardId": card["_id"], "text": comment.Text})
+			comments = append(comments, map[string]any{"cardId": card["_id"], "text": comment.Text,
+				"_id": comment.Ref, "parentId": comment.Parent, "openProjectReactions": comment.Reactions})
 		}
 	}
 	return map[string]any{"cards": cards, "lists": lists, "swimlanes": lanes, "labels": labels, "customFields": definitions, "checklists": checklists, "checklistItems": items, "comments": comments}

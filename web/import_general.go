@@ -8,6 +8,7 @@ import (
 	"math"
 	"net/http"
 	"net/url"
+	"slices"
 	"strconv"
 	"strings"
 	"time"
@@ -256,6 +257,14 @@ func (s *Server) importGeneral(ctx context.Context, u *User, doc any, source str
 		}
 	}
 	listColors := containerColors("openproject_list_colors")
+	cardListColors := map[string]bool{}
+	if rows, ok := jsGet(doc, "openproject_list_colors").([]any); source == "openproject" && ok {
+		for _, row := range rows {
+			if inherit, present := jsGet(row, "cardsUseListColor").(bool); present {
+				cardListColors[strOf(jsGet(row, "title"))] = inherit
+			}
+		}
+	}
 	listLimits := map[string]bson.M{}
 	if rows, ok := jsGet(doc, "openproject_list_limits").([]any); source == "openproject" && ok {
 		for _, row := range rows {
@@ -272,6 +281,9 @@ func (s *Server) importGeneral(ctx context.Context, u *User, doc any, source str
 			"type": "list", "swimlaneId": ""}
 		if color := listColors[name]; color != "" {
 			list["color"] = color
+			if inherit, present := cardListColors[name]; present {
+				list["cardsUseListColor"] = inherit
+			}
 		}
 		if limit := listLimits[name]; limit != nil {
 			list["wipLimit"] = limit
@@ -355,6 +367,42 @@ func importedPeople(tasks []any) []string {
 		}
 	}
 	return out
+}
+
+func (s *Server) storeOpenProjectReactions(ctx context.Context, boardID, cardID, commentID string, rows []any, members map[string]string, fallback string) error {
+	reactions := bson.A{}
+	seen := map[rune]bool{}
+	for _, row := range rows {
+		emoji := []rune(strOf(jsGet(row, "emoji")))
+		authors, _ := jsGet(row, "authors").([]any)
+		if len(emoji) != 1 || emoji[0] < 128 || len(authors) == 0 || seen[emoji[0]] {
+			continue
+		}
+		ids := []string{}
+		for _, author := range authors {
+			name := strOf(author)
+			if name == "" {
+				continue
+			}
+			id := members[name]
+			if id == "" {
+				id = fallback
+			}
+			if id != "" && !slices.Contains(ids, id) {
+				ids = append(ids, id)
+			}
+		}
+		if len(ids) > 0 {
+			seen[emoji[0]] = true
+			reactions = append(reactions, bson.M{"reactionCodepoint": "&#" + strconv.Itoa(int(emoji[0])) + ";", "userIds": ids})
+		}
+	}
+	if len(reactions) == 0 {
+		return nil
+	}
+	_, err := s.db.Collection("card_comment_reactions").InsertOne(ctx, bson.M{"_id": randomID(),
+		"boardId": boardID, "cardId": cardID, "cardCommentId": commentID, "reactions": reactions})
+	return err
 }
 
 func (g *generalImport) cards(b *Board, tasks []any, columns []string, doc any) error {
@@ -632,6 +680,18 @@ func (g *generalImport) cards(b *Board, tasks []any, columns []string, doc any) 
 				_, _ = s.db.Collection("checklistItems").InsertOne(ctx, row)
 			}
 		}
+		commentIDs := map[string]string{}
+		commentRefs := map[string]int{}
+		for _, comment := range plan.Comments {
+			if comment.Ref != "" {
+				commentRefs[comment.Ref]++
+			}
+		}
+		for ref, count := range commentRefs {
+			if count == 1 {
+				commentIDs[ref] = randomID()
+			}
+		}
 		for _, c := range plan.Comments {
 			at := g.now
 			if c.CreatedAt != nil {
@@ -641,14 +701,25 @@ func (g *generalImport) cards(b *Board, tasks []any, columns []string, doc any) 
 			if c.UserID != nil {
 				by = *c.UserID
 			}
-			commentID := randomID()
+			commentID := commentIDs[c.Ref]
+			if commentID == "" {
+				commentID = randomID()
+			}
 			row := bson.M{"_id": commentID, "boardId": b.ID, "cardId": cardID,
 				"createdAt": at, "modifiedAt": at, "text": c.Text, "userId": by}
+			if parent := commentIDs[c.Parent]; parent != "" && parent != commentID {
+				row["parentId"] = parent
+			}
 			if c.OpenProjectJournal != nil {
 				row["openProjectJournal"] = c.OpenProjectJournal
 				row["openProjectActivityDetailLengths"] = openProjectJournalLengths(c.OpenProjectJournal["details"].([]string))
 			}
 			_, _ = s.db.Collection("card_comments").InsertOne(ctx, row)
+			if g.source == "openproject" {
+				if err := s.storeOpenProjectReactions(ctx, b.ID, cardID, commentID, c.Reactions, g.members, g.u.ID); err != nil {
+					return err
+				}
+			}
 			_, _ = s.db.Collection("activities").InsertOne(ctx, bson.M{"_id": randomID(), "activityType": "addComment", "boardId": b.ID, // inserted, not a filter
 				"cardId": cardID, "commentId": commentID, "createdAt": at, "userId": by})
 		}

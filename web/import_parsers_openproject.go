@@ -188,6 +188,36 @@ func parseOpenProject(data any) (jsObject, error) {
 		choiceByKey[key] = len(choiceDefinitions)
 		choiceDefinitions = append(choiceDefinitions, field)
 	}
+	portable, _ := jsGet(data, "wekanDropdownCatalogs").([]any)
+	for _, catalog := range portable {
+		name, kind := strOf(jsGet(catalog, "name")), strOf(jsGet(catalog, "type"))
+		rows, ok := jsGet(catalog, "options").([]any)
+		if !ok || (kind != "dropdown" && kind != "dropdownMultiSelect") {
+			continue
+		}
+		for key, sourceName := range choiceNames {
+			if sourceName != name || strings.HasPrefix(fieldTypes[key], "[]") != (kind == "dropdownMultiSelect") {
+				continue
+			}
+			if _, exists := choiceByKey[key]; exists {
+				continue
+			}
+			field := importField{Name: name, Type: kind, OpenProjectBinding: openProjectChoiceBinding(key, fieldTypes[key])}
+			for index, row := range rows {
+				if title, ok := row.(string); ok {
+					if jsTrim(title) != "" && !strings.ContainsRune(title, 0) {
+						field.OpenProjectOptions = append(field.OpenProjectOptions, openProjectChoiceOption{ID: "local-" + strconv.Itoa(index+1), Name: title})
+					}
+				} else {
+					field.addOpenProjectOption(row, openProjectChoiceResource(fieldTypes[key]))
+				}
+			}
+			if len(field.OpenProjectOptions) > 0 {
+				choiceByKey[key] = len(choiceDefinitions)
+				choiceDefinitions = append(choiceDefinitions, field)
+			}
+		}
+	}
 	tasks := []any{}
 	hasStoryPoints := false
 	for _, wp := range elements {
@@ -561,6 +591,9 @@ func parseOpenProject(data any) (jsObject, error) {
 				continue
 			}
 			c := jsObject{}
+			c.set("ref", jsGet(a, "wekanCommentId"))
+			c.set("reply_to", jsGet(a, "wekanParentId"))
+			c.set("reactions", jsGet(a, "wekanReactions"))
 			if au, ok := halTitle(jsGet(jsGet(a, "_links"), "user")); ok {
 				c.set("author", au)
 				journal["author"] = au

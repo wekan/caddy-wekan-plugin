@@ -263,6 +263,8 @@ func openProjectJournalText(comment string, details []string) string {
 }
 
 type importComment struct {
+	Ref, Parent        string         `json:"-"`
+	Reactions          []any          `json:"-"`
 	OpenProjectJournal map[string]any `json:"-"`
 	Text               string         `json:"text"`
 	UserID             *string        `json:"userId"`
@@ -301,11 +303,12 @@ func importedComment(c any, members map[string]string) *importComment {
 	if shown == "" {
 		shown = author
 	}
-	out := &importComment{Text: body}
+	out := &importComment{Text: body, Ref: strOf(jsGet(c, "ref")), Parent: strOf(jsGet(c, "reply_to"))}
+	out.Reactions, _ = jsGet(c, "reactions").([]any)
 	out.OpenProjectJournal, _ = jsGet(c, "openProjectJournal").(map[string]any)
 	if id := members[author]; author != "" && id != "" {
 		out.UserID = &id
-	} else if shown != "" {
+	} else if shown != "" && out.Ref == "" {
 		out.Text = shown + ": " + body
 	}
 	if t, ok := importedDate(jsGet(c, "date")); ok {
@@ -634,16 +637,16 @@ func openProjectChoiceID(href, resource string) string {
 func (f *importField) addOpenProjectOption(link any, resource string) string {
 	href := strOf(jsGet(link, "href"))
 	id := openProjectChoiceID(href, resource)
-	if id == "" {
+	title, validTitle := halTitle(link)
+	if id == "" && href != "" {
 		return ""
 	}
 	for _, option := range f.OpenProjectOptions {
-		if option.Href == href {
+		if (href != "" && option.Href == href) || (href == "" && validTitle && option.Href == "" && option.Name == title) {
 			return option.ID
 		}
 	}
-	title, ok := halTitle(link)
-	if !ok {
+	if !validTitle || href == "" {
 		return ""
 	}
 	f.OpenProjectOptions = append(f.OpenProjectOptions, openProjectChoiceOption{id, title, href})
@@ -677,7 +680,11 @@ func (f importField) settings() map[string]any {
 	if len(f.OpenProjectOptions) > 0 || f.OpenProjectBinding != "" {
 		options := make([]map[string]any, 0, len(f.OpenProjectOptions))
 		for _, option := range f.OpenProjectOptions {
-			options = append(options, map[string]any{"_id": option.ID, "name": option.Name, "openProjectHref": option.Href})
+			row := map[string]any{"_id": option.ID, "name": option.Name}
+			if option.Href != "" {
+				row["openProjectHref"] = option.Href
+			}
+			options = append(options, row)
 		}
 		settings["dropdownItems"] = options
 		if f.OpenProjectBinding != "" {
