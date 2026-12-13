@@ -411,6 +411,19 @@ func parseJira(data any) (jsObject, error) {
 	}
 	releases, sprints := []any{}, []any{}
 	sprintStates := map[string]string{}
+	if catalog, ok := jsGet(data, "jiraProjectSprints").([]any); ok {
+		for _, raw := range catalog {
+			record := jiraSprintRecord(raw)
+			if jsGet(record, "state") != "future" {
+				continue
+			}
+			id := strOf(jsGet(record, "recordId"))
+			if sprintStates[id] == "" {
+				sprintStates[id] = "future"
+				sprints = append(sprints, record)
+			}
+		}
+	}
 	var closedSprints []jsObject
 	seenReleases := map[string]bool{}
 	addRelease := func(version any) string {

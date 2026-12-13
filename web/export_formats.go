@@ -189,13 +189,13 @@ type extBoard struct {
 		CreatedAt   string  `json:"createdAt,omitempty"`
 		ModifiedAt  string  `json:"modifiedAt,omitempty"`
 	} `json:"board"`
-	Lists              []extNamed           `json:"lists"`
-	Swimlanes          []extNamed           `json:"swimlanes"`
-	Items              []extItem            `json:"items"`
-	JiraReleaseCatalog bool                 `json:"-"`
-	JiraBoardSettings  jsObject             `json:"-"`
-	JiraEstimate       *jiraEstimateMapping `json:"-"`
-	Sprints, Releases  []map[string]any     `json:"-"`
+	Lists               []extNamed           `json:"lists"`
+	Swimlanes           []extNamed           `json:"swimlanes"`
+	Items               []extItem            `json:"items"`
+	JiraPlanningCatalog bool                 `json:"-"`
+	JiraBoardSettings   jsObject             `json:"-"`
+	JiraEstimate        *jiraEstimateMapping `json:"-"`
+	Sprints, Releases   []map[string]any     `json:"-"`
 }
 
 // formatWrikeWorkflow is WeKan's: the collected lists, and the board's rules
@@ -265,7 +265,7 @@ func (s *Server) collectExternal(ctx context.Context, b *Board, u *User, format 
 		}
 	}
 	if format == "jira" && want.has("scrum") {
-		out.JiraReleaseCatalog = !scope.scoped()
+		out.JiraPlanningCatalog = !scope.scoped()
 		out.Releases = s.findDocs(ctx, "scrumReleases", bson.M{"boardId": eq(b.ID)}, nil)
 	}
 	var bdoc bson.M

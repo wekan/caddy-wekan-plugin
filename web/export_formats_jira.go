@@ -263,7 +263,7 @@ func formatJira(d extBoard) any {
 			version.set("description", notes)
 		}
 		versions[id] = version
-		if d.JiraReleaseCatalog {
+		if d.JiraPlanningCatalog {
 			row := append(jsObject{}, version...)
 			if date := isoDate(release["plannedStart"]); date != "" {
 				row.set("startDate", date[:10])
@@ -539,6 +539,17 @@ func formatJira(d extBoard) any {
 	board := jsObject{}
 	board.set("name", d.Board.Title)
 	out := jsObject{}
+	if d.JiraPlanningCatalog {
+		var catalog []jsObject
+		for _, sprint := range d.Sprints {
+			if row := sprints[strOf(sprint["_id"])]; jsGet(row, "state") == "future" {
+				catalog = append(catalog, row)
+			}
+		}
+		if len(catalog) > 0 {
+			out.set("jiraProjectSprints", catalog)
+		}
+	}
 	out.set("board", board)
 	out.set("wekanTextFormat", "markdown")
 	var labelColors []jsObject
