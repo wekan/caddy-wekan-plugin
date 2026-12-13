@@ -1227,6 +1227,9 @@ func parseJira(data any) (jsObject, error) {
 		{"board", jsObject{{"name", jsOr(jsGet(jsGet(data, "board"), "name"), "Imported Jira Board")}}},
 		{"columns", columns}, {"swimlanes", lanes}, {"tasks", tasks}, {"unsupported", losses}, {"jira_releases", releases}, {"jira_sprints", sprints}, {"jira_closed_sprints", closed},
 	}
+	if components, ok := jsGet(data, "jiraProjectComponents").([]any); ok {
+		out.set("jira_components", components)
+	}
 	out.set("jiraDropdownDefinitions", dropdownDefinitions)
 	if len(statusCatalog) > 0 {
 		out.set("jira_project_statuses", statusCatalog)

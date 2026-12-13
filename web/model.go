@@ -343,9 +343,10 @@ func (b *Board) Can(userID, capability string) bool {
 
 // Label is one of a board's labels.
 type Label struct {
-	ID    string `bson:"_id" json:"_id"`
-	Name  string `bson:"name" json:"name"`
-	Color string `bson:"color" json:"color"`
+	JiraComponent *jiraComponentMetadata `bson:"jiraComponent,omitempty" json:"jiraComponent,omitempty"`
+	ID            string                 `bson:"_id" json:"_id"`
+	Name          string                 `bson:"name" json:"name"`
+	Color         string                 `bson:"color" json:"color"`
 }
 
 // Board is a document of the boards collection.

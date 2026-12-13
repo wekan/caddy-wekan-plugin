@@ -410,7 +410,13 @@ func (si *scopedImporter) scopedLabelMap(ctx context.Context, cards []map[string
 		if color == "" {
 			color = "black"
 		}
-		label := Label{ID: randomString(idAlphabet, 6), Name: name, Color: color}
+		label := Label{ID: randomString(idAlphabet, 6), Name: name, Color: color, JiraComponent: readJiraComponent(row["jiraComponent"])}
+		if si.source == "jira-scoped" && label.JiraComponent != nil {
+			meta := row["jiraComponent"]
+			label.JiraComponent.LeadUserID = strOf(cdGet(meta, "leadUserId"))
+			label.JiraComponent.AssigneeUserID = strOf(cdGet(meta, "assigneeUserId"))
+			label.JiraComponent.RealAssigneeUserID = strOf(cdGet(meta, "realAssigneeUserId"))
+		}
 		res, err := si.s.db.Collection("boards").UpdateOne(ctx,
 			bson.M{"_id": eq(si.board.ID), "labels": bson.M{"$not": bson.M{"$elemMatch": bson.M{"name": eq(name), "color": eq(color)}}}},
 			bson.M{"$push": bson.M{"labels": label}})
@@ -1143,6 +1149,15 @@ func scopedExternalTaskDocument(parsed jsObject, want exportWant) map[string]any
 			}
 		}
 	}
+	components := map[string]any{}
+	if records, ok := jsGet(parsed, "jira_components").([]any); ok {
+		for _, component := range records {
+			name := strings.TrimSpace(strOf(jsGet(component, "name")))
+			if _, exists := components[name]; !exists && name != "" {
+				components[name] = component
+			}
+		}
+	}
 	for i, task := range tasks {
 		plan := planImportedTask(task, nil, allowedColors, nil)
 		card := map[string]any{}
@@ -1215,7 +1230,15 @@ func scopedExternalTaskDocument(parsed jsObject, want exportWant) map[string]any
 					if color == "" {
 						color = labelColors[label]
 					}
-					labels = append(labels, map[string]any{"_id": label, "name": label, "color": color})
+					row := map[string]any{"_id": label, "name": label, "color": color}
+					if meta := readJiraComponent(components[label]); meta != nil {
+						raw, _ := json.Marshal(meta)
+						var safe map[string]any
+						if json.Unmarshal(raw, &safe) == nil {
+							row["jiraComponent"] = safe
+						}
+					}
+					labels = append(labels, row)
 					seenLabels[label] = true
 				}
 				tags = append(tags, label)
@@ -1317,6 +1340,13 @@ func (s *Server) methodImportScoped(r *http.Request, u *User, raw []json.RawMess
 		return nil, &methodError{"error-notAuthorized", "Not authorized"}
 	}
 	source := "wekan-scoped"
+	var componentOptions struct {
+		Preview bool
+		Mapping []struct{ Source, UserID string }
+	}
+	if len(raw) > 4 && json.Unmarshal(raw[4], &componentOptions) != nil {
+		return nil, &methodError{"Match.Error", "Invalid scoped import people options"}
+	}
 	var jiraPlanning []jsObject
 	format := ""
 	_, wrapped := doc["scopedApiSource"]
@@ -1345,7 +1375,32 @@ func (s *Server) methodImportScoped(r *http.Request, u *User, raw []json.RawMess
 		if err != nil {
 			return nil, err
 		}
+		if componentOptions.Preview {
+			records, _ := jsGet(parsed, "jira_components").([]any)
+			if format == "jira" && want.has("labels") && want.has("people") {
+				return jiraComponentPeople(records), nil
+			}
+			return []any{}, nil
+		}
 		doc = scopedExternalTaskDocument(parsed, want)
+		if format == "jira" {
+			for _, row := range cdList(doc["cards"]) {
+				card, ok := row.(map[string]any)
+				if !ok {
+					continue
+				}
+				for _, task := range importTasks(parsed) {
+					if strOf(jsGet(task, "ref")) != rowStr(card, "_id") {
+						continue
+					}
+					key := strOf(jsGet(task, "externalId"))
+					if jiraPortableIssueKey.MatchString(key) {
+						card["title"] = "[" + key + "] " + rowStr(card, "title")
+					}
+					break
+				}
+			}
+		}
 		if format == "jira" {
 			jiraPlanning = []jsObject{parsed}
 		}
@@ -1359,6 +1414,34 @@ func (s *Server) methodImportScoped(r *http.Request, u *User, raw []json.RawMess
 		return nil, &methodError{"import-too-large", "Import/export limit exceeded"}
 	}
 	safe, _ := clean.(map[string]any)
+	if componentOptions.Preview {
+		return []any{}, nil
+	}
+	if source == "jira-scoped" && want.has("people") && want.has("labels") {
+		mapped := map[string]string{}
+		for _, entry := range componentOptions.Mapping {
+			if member := b.member(entry.UserID); member != nil && member.IsActive {
+				mapped[entry.Source] = entry.UserID
+			}
+		}
+		records, _ := jsGet(jiraPlanning[0], "jira_components").([]any)
+		for _, record := range records {
+			for _, label := range cdList(safe["labels"]) {
+				row, ok := label.(map[string]any)
+				if !ok || rowStr(row, "name") != strOf(jsGet(record, "name")) {
+					continue
+				}
+				for _, role := range []string{"lead", "assignee", "realAssignee"} {
+					identity := jsGet(record, role)
+					if id := mapped[strOf(jsOr(jsGet(identity, "accountId"), jsGet(identity, "name")))]; id != "" {
+						if meta, ok := row["jiraComponent"].(map[string]any); ok {
+							meta[role+"UserId"] = id
+						}
+					}
+				}
+			}
+		}
+	}
 	placementSource := "method:importScoped"
 	if source == "openproject-scoped" || source == "jira-scoped" {
 		placementSource = source

@@ -1,6 +1,7 @@
 package web
 
 import (
+	"encoding/json"
 	"fmt"
 	"math"
 	"regexp"
@@ -679,6 +680,26 @@ func formatJira(d extBoard) any {
 		if label.Name != "" && label.Color != "" {
 			labelColors = append(labelColors, jsObject{{"name", label.Name}, {"color", label.Color}})
 		}
+	}
+	var components []any
+	for _, label := range d.Board.Labels {
+		if label.JiraComponent == nil {
+			continue
+		}
+		portable := *label.JiraComponent
+		portable.LeadUserID, portable.AssigneeUserID, portable.RealAssigneeUserID = "", "", ""
+		metadata, err := json.Marshal(portable)
+		if err != nil {
+			continue
+		}
+		component, err := decodeJS(metadata)
+		if row, ok := component.(jsObject); err == nil && ok {
+			row.set("name", label.Name)
+			components = append(components, row)
+		}
+	}
+	if len(components) > 0 {
+		out.set("jiraProjectComponents", components)
 	}
 	if len(labelColors) > 0 {
 		out.set("wekanLabelColors", labelColors)
