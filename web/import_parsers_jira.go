@@ -311,6 +311,49 @@ func jiraDropdownCatalogs(data any) map[string]importField {
 	return fields
 }
 
+func jiraNativeDropdowns(data any, issues []any) map[string]importField {
+	fields := map[string]importField{}
+	schema, _ := jsGet(data, "schema").(jsObject)
+	for _, entry := range schema {
+		kind := ""
+		switch jsGet(entry.Value, "custom") {
+		case "com.atlassian.jira.plugin.system.customfieldtypes:select", "com.atlassian.jira.plugin.system.customfieldtypes:radiobuttons":
+			kind = "dropdown"
+		case "com.atlassian.jira.plugin.system.customfieldtypes:multiselect", "com.atlassian.jira.plugin.system.customfieldtypes:multicheckboxes":
+			kind = "dropdownMultiSelect"
+		}
+		if kind == "" || !jiraEstimateKey.MatchString(entry.Key) {
+			continue
+		}
+		field := importField{Type: kind}
+		seen := map[string]bool{}
+		for _, issue := range issues {
+			value := jsGet(jsGet(issue, "fields"), entry.Key)
+			values := []any{value}
+			if kind == "dropdownMultiSelect" {
+				values, _ = value.([]any)
+			}
+			for _, raw := range values {
+				if object, ok := raw.(jsObject); ok {
+					raw = jsGet(object, "value")
+				}
+				title := strOf(raw)
+				if jsTrim(title) == "" || strings.ContainsRune(title, 0) || seen[title] {
+					continue
+				}
+				seen[title] = true
+				field.OpenProjectOptions = append(field.OpenProjectOptions, openProjectChoiceOption{
+					ID: strconv.Itoa(len(field.OpenProjectOptions) + 1), Name: title,
+				})
+			}
+		}
+		if len(field.OpenProjectOptions) > 0 {
+			fields[entry.Key] = field
+		}
+	}
+	return fields
+}
+
 func jiraDropdownSelection(field importField, raw any) any {
 	optionID := func(value any) string {
 		if object, ok := value.(jsObject); ok {
@@ -350,6 +393,7 @@ func parseJira(data any) (jsObject, error) {
 	}
 	markdown := jsGet(data, "wekanTextFormat") == "markdown"
 	catalogs := jiraDropdownCatalogs(data)
+	nativeCatalogs := jiraNativeDropdowns(data, issues)
 	var dropdownDefinitions []importField
 	seenDropdowns := map[string]bool{}
 	estimate, err := jiraImportEstimate(data)
@@ -535,7 +579,11 @@ func parseJira(data any) (jsObject, error) {
 				}
 				fieldNames[id], usedNames[name] = name, true
 			}
-			if catalog, ok := catalogs[fieldName(strOf(jsGet(names, id)))]; ok && markdown {
+			catalog, ok := catalogs[fieldName(strOf(jsGet(names, id)))]
+			if !markdown || !ok {
+				catalog, ok = nativeCatalogs[id]
+			}
+			if ok {
 				catalog.Name = name
 				if !seenDropdowns[name] {
 					dropdownDefinitions = append(dropdownDefinitions, catalog)
@@ -950,8 +998,8 @@ func parseJira(data any) (jsObject, error) {
 		{"board", jsObject{{"name", jsOr(jsGet(jsGet(data, "board"), "name"), "Imported Jira Board")}}},
 		{"columns", columns}, {"swimlanes", lanes}, {"tasks", tasks}, {"unsupported", losses}, {"jira_releases", releases}, {"jira_sprints", sprints}, {"jira_closed_sprints", closed},
 	}
+	out.set("jiraDropdownDefinitions", dropdownDefinitions)
 	if markdown {
-		out.set("jiraDropdownDefinitions", dropdownDefinitions)
 		out.set("jira_list_flow", jsGet(data, "wekanListFlow"))
 		out.set("jira_board_settings", jiraBoardSettings(data))
 		out.set("openproject_list_colors", jsGet(data, "wekanListColors"))
