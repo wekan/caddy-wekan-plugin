@@ -3780,6 +3780,7 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
   }
   if (!window.Meteor) {
     window.Meteor = {
+      connection: { _lastSessionId: '' },
       // Weddy's pages come drawn by the server: a subscription is ready at
       // once, and there is nothing to stop.
       subscribe: function () {
