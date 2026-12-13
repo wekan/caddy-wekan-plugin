@@ -438,6 +438,11 @@ func formatJira(d extBoard) any {
 				o.set("body", c.Text)
 				o.set("author", author)
 				o.set("created", jsOptional(c.Date))
+				o.set("wekanCommentId", jsOptional(c.ID))
+				o.set("wekanParentId", jsOptional(c.ParentID))
+				if len(c.Reactions) > 0 {
+					o.set("wekanReactions", c.Reactions)
+				}
 				cs = append(cs, o)
 			}
 			comment := jsObject{}

@@ -124,8 +124,14 @@ func jiraImportComments(fields any, markdown bool) ([]any, bool) {
 		}
 		person := jsGet(item, "author")
 		author, _ := jsOrDefined(person, "accountId", "name", "emailAddress", "displayName")
-		comments = append(comments, jsObject{{"text", text}, {"author", author},
-			{"authorName", strOf(jsGet(person, "displayName"))}, {"date", jiraImportDate(jsGet(item, "created"))}})
+		row := jsObject{{"text", text}, {"author", author},
+			{"authorName", strOf(jsGet(person, "displayName"))}, {"date", jiraImportDate(jsGet(item, "created"))}}
+		if markdown {
+			row.set("ref", strOf(jsGet(item, "wekanCommentId")))
+			row.set("reply_to", strOf(jsGet(item, "wekanParentId")))
+			row.set("reactions", jsGet(item, "wekanReactions"))
+		}
+		comments = append(comments, row)
 	}
 	total, _ := jsGet(commentPage, "total").(float64)
 	start, _ := jsGet(commentPage, "startAt").(float64)

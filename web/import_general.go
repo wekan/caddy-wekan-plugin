@@ -400,7 +400,7 @@ func importedPeople(tasks []any) []string {
 	return out
 }
 
-func (s *Server) storeOpenProjectReactions(ctx context.Context, boardID, cardID, commentID string, rows []any, members map[string]string, fallback string) error {
+func (s *Server) storeImportedCommentReactions(ctx context.Context, boardID, cardID, commentID string, rows []any, members map[string]string, fallback string) error {
 	reactions := bson.A{}
 	seen := map[rune]bool{}
 	for _, row := range rows {
@@ -761,8 +761,8 @@ func (g *generalImport) cards(b *Board, tasks []any, columns []string, doc any) 
 				row["openProjectActivityDetailLengths"] = openProjectJournalLengths(c.OpenProjectJournal["details"].([]string))
 			}
 			_, _ = s.db.Collection("card_comments").InsertOne(ctx, row)
-			if g.source == "openproject" {
-				if err := s.storeOpenProjectReactions(ctx, b.ID, cardID, commentID, c.Reactions, g.members, g.u.ID); err != nil {
+			if g.source == "openproject" || g.source == "jira" {
+				if err := s.storeImportedCommentReactions(ctx, b.ID, cardID, commentID, c.Reactions, g.members, g.u.ID); err != nil {
 					return err
 				}
 			}

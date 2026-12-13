@@ -372,7 +372,7 @@ func (s *Server) collectExternal(ctx context.Context, b *Board, u *User, format 
 		}
 	}
 	commentsByID := map[string][]bson.M{}
-	if format == "openproject" && want.has("comments") && want.has("people") {
+	if (format == "openproject" || format == "jira") && want.has("comments") && want.has("people") {
 		for _, row := range s.findDocs(ctx, "card_comment_reactions", bson.M{"boardId": eq(b.ID), "cardId": dbIn(ids)}, nil) {
 			commentsByID[strOf(row["cardCommentId"])] = append(commentsByID[strOf(row["cardCommentId"])], row)
 		}

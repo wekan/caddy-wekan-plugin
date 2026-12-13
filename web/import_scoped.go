@@ -444,6 +444,12 @@ func (si *scopedImporter) importCards(ctx context.Context) error {
 		if flow, ok := c["flow"].(map[string]any); ok && flow["blocked"] == true {
 			doc["flow"] = bson.M{"blocked": true, "blockedReason": rowStr(flow, "blockedReason")}
 		}
+		if si.source == "jira-scoped" && doc["splitDone"] == true {
+			if doc["flow"] == nil {
+				doc["flow"] = bson.M{}
+			}
+			doc["flow"].(bson.M)["splitDoneListId"] = listID
+		}
 		if si.want.has("description") && rowStr(c, "description") != "" {
 			doc["description"] = rowStr(c, "description")
 		}
@@ -794,14 +800,14 @@ func (si *scopedImporter) importComments(ctx context.Context) error {
 		if _, err := si.s.db.Collection("card_comments").InsertOne(ctx, row); err != nil {
 			return err
 		}
-		if si.source == "openproject-scoped" && si.want.has("people") {
-			if reactions, ok := c["openProjectReactions"].([]any); ok {
+		if (si.source == "openproject-scoped" || si.source == "jira-scoped") && si.want.has("people") {
+			if reactions, ok := c["importedCommentReactions"].([]any); ok {
 				for i, reaction := range reactions {
 					if record, ok := reaction.(map[string]any); ok {
 						reactions[i] = jsObject{{"emoji", record["emoji"]}, {"authors", record["authors"]}}
 					}
 				}
-				if err := si.s.storeOpenProjectReactions(ctx, si.board.ID, cardID, id, reactions, nil, si.u.ID); err != nil {
+				if err := si.s.storeImportedCommentReactions(ctx, si.board.ID, cardID, id, reactions, nil, si.u.ID); err != nil {
 					return err
 				}
 			}
@@ -897,7 +903,7 @@ func (s *Server) importScopedInto(r *http.Request, u *User, b *Board, t scopedTa
 	return counts, err
 }
 
-func scopedOpenProjectDocument(parsed jsObject, want exportWant) map[string]any {
+func scopedExternalTaskDocument(parsed jsObject, want exportWant) map[string]any {
 	tasks := importTasks(parsed)
 	fields := importedFieldDefinitions(tasks, parsed).Fields
 	definitions := make([]any, 0, len(fields))
@@ -987,7 +993,7 @@ func scopedOpenProjectDocument(parsed jsObject, want exportWant) map[string]any 
 		}
 		for _, comment := range plan.Comments {
 			comments = append(comments, map[string]any{"cardId": card["_id"], "text": comment.Text,
-				"_id": comment.Ref, "parentId": comment.Parent, "openProjectReactions": comment.Reactions})
+				"_id": comment.Ref, "parentId": comment.Parent, "importedCommentReactions": comment.Reactions})
 		}
 	}
 	return map[string]any{"cards": cards, "lists": lists, "swimlanes": lanes, "labels": labels, "customFields": definitions, "checklists": checklists, "checklistItems": items, "comments": comments}
@@ -1067,8 +1073,20 @@ func (s *Server) methodImportScoped(r *http.Request, u *User, raw []json.RawMess
 		if err != nil {
 			return nil, err
 		}
-		doc = scopedOpenProjectDocument(parsed, want)
+		doc = scopedExternalTaskDocument(parsed, want)
 		source = "openproject-scoped"
+	}
+	if _, jira := doc["issues"].([]any); source == "wekan-scoped" && jira {
+		input, err := decodeJS(raw[1])
+		if err != nil {
+			return nil, &methodError{"invalid-import-format", "Invalid scoped import document"}
+		}
+		parsed, err := s.importParse(r, u, "jira", input)
+		if err != nil {
+			return nil, err
+		}
+		doc = scopedExternalTaskDocument(parsed, want)
+		source = "jira-scoped"
 	}
 	if f, has := doc["_format"]; has && f != nil && f != "wekan-board-1.0.0" {
 		return nil, &methodError{"invalid-format", "Unknown export format: " + cdString(f)}
@@ -1079,7 +1097,7 @@ func (s *Server) methodImportScoped(r *http.Request, u *User, raw []json.RawMess
 	}
 	safe, _ := clean.(map[string]any)
 	placementSource := "method:importScoped"
-	if source == "openproject-scoped" {
+	if source == "openproject-scoped" || source == "jira-scoped" {
 		placementSource = source
 	}
 	counts, err := s.importScopedInto(r, u, &b, t, safe, want, placementSource, nil)
