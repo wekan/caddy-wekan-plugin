@@ -196,7 +196,7 @@ func (s *Server) apiExportAll(w http.ResponseWriter, r *http.Request) {
 			delim := map[string]string{"csv": ",", "scsv": ";", "tsv": "\t"}[format]
 			data = s.boardCSV(ctx, b, delim, want)
 		default:
-			data = s.externalExport(ctx, b, u, format, want)
+			data = s.externalExport(ctx, b, u, format, want, exportScope{})
 		}
 		f, err := zw.Create(names[i])
 		if err != nil {

@@ -1,0 +1,125 @@
+From carol@wekan.invalid Sun Nov  1 08:00:00 2026
+From: carol <carol@wekan.invalid>
+Subject: =?UTF-8?B?V3JpdGUgICBzcGVjwqBub3c=?=
+Date: Sun, 01 Nov 2026 08:00:00 +0000
+Message-ID: <cardA1@wekan.invalid>
+X-Gmail-Labels: priority:H,web dev,project:Plant.Pumps,@home,big deal,p2,a;b,Bug,x y
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+line one
+
+line "two" <b>
+
+From bob@wekan.invalid Mon Nov  2 09:30:00 2026
+From: bob <bob@wekan.invalid>
+Subject: =?UTF-8?B?UmU6IFdyaXRlICAgc3BlY8Kgbm93?=
+Date: Mon, 02 Nov 2026 09:30:00 +0000
+Message-ID: <cardA1.1@wekan.invalid>
+In-Reply-To: <cardA1@wekan.invalid>
+References: <cardA1@wekan.invalid>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Looks <i>good</i>
+
+From bob@wekan.invalid Mon Nov  2 09:31:00 2026
+From: bob <bob@wekan.invalid>
+Subject: =?UTF-8?B?UmU6IFdyaXRlICAgc3BlY8Kgbm93?=
+Date: Mon, 02 Nov 2026 09:31:00 +0000
+Message-ID: <cardA1.2@wekan.invalid>
+In-Reply-To: <cardA1@wekan.invalid>
+References: <cardA1@wekan.invalid>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+   
+
+From wekan@wekan.invalid Sun Nov  1 08:00:00 2026
+From: wekan@wekan.invalid
+Subject: =?UTF-8?B?UmU6IFdyaXRlICAgc3BlY8Kgbm93?=
+Date: Sun, 01 Nov 2026 08:00:00 +0000
+Message-ID: <cardA1.3@wekan.invalid>
+In-Reply-To: <cardA1@wekan.invalid>
+References: <cardA1@wekan.invalid>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+no author
+
+From wekan@wekan.invalid Mon Nov  2 00:00:00 2026
+From: wekan@wekan.invalid
+Subject: -minus first
+Date: Mon, 02 Nov 2026 00:00:00 +0000
+Message-ID: <cardB😀2@wekan.invalid>
+X-Gmail-Labels: priority:B,raw,done,won't do,=SUM(1)
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+first
+second  
+
+
+
+From wekan@wekan.invalid Thu Dec 24 18:30:00 2026
+From: wekan@wekan.invalid
+Subject: =?UTF-8?B?bXVsdGkgICBsaW5lCXRpdGxl?=
+Date: Thu, 24 Dec 2026 18:30:00 +0000
+Message-ID: <cardC3@wekan.invalid>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+
+
+From wekan@wekan.invalid Wed Nov  4 00:00:00 2026
+From: wekan@wekan.invalid
+Subject: =?UTF-8?B?UmU6IG11bHRpICAgbGluZQl0aXRsZQ==?=
+Date: Wed, 04 Nov 2026 00:00:00 +0000
+Message-ID: <cardC3.1@wekan.invalid>
+In-Reply-To: <cardC3@wekan.invalid>
+References: <cardC3@wekan.invalid>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+orphan
+
+From wekan@wekan.invalid Thu Nov 12 00:00:00 2026
+From: wekan@wekan.invalid
+Subject: No list item
+Date: Thu, 12 Nov 2026 00:00:00 +0000
+Message-ID: <cardD4@wekan.invalid>
+X-Gmail-Labels: p1
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+
+
+From wekan@wekan.invalid Thu Jan  1 00:00:00 1970
+From: wekan@wekan.invalid
+Subject: Orphan of an archived list
+Date: Thu, 01 Jan 1970 00:00:00 +0000
+Message-ID: <cardE5@wekan.invalid>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+
+
+From wekan@wekan.invalid Thu Jan  1 00:00:00 1970
+From: wekan@wekan.invalid
+Subject: Backlogged
+Date: Thu, 01 Jan 1970 00:00:00 +0000
+Message-ID: <cardF6@wekan.invalid>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+

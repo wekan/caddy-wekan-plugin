@@ -1712,6 +1712,12 @@
                 a.js-export-fields.js-scope-link(href="#", data-path="export", data-query="attachments=false", download) JSON - {{t $.L "export-board-without-attachments"}}
               li
                 a.js-export-fields.js-scope-link(href="#", data-path="exportZip", download) .zip - {{t $.L "attachments"}}
+            ul.pop-over-list
+              each x in .ScopedExportTools
+                li
+                  a.js-export-fields.js-scope-link(href="#", data-path="export", data-format="{{.Key}}", download)
+                    i.fa(class="{{.Icon}}")
+                    |  {{.Label}}
   if .CanEdit
     //- The Import pop-over of a swimlane, a list or a card: the same
       selection, and a WeKan export (.json or .zip) to bring in beside it.

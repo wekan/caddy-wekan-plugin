@@ -143,7 +143,7 @@ func (s *Server) apiExportTrelloZip(w http.ResponseWriter, r *http.Request) {
 	ctx := r.Context()
 	query := r.URL.Query()
 	want := exportWanted(query.Get("fields"))
-	doc := formatTrello(s.collectExternal(ctx, board, user, "trellozip", want))
+	doc := formatTrello(s.collectExternal(ctx, board, user, "trellozip", want, exportScope{}))
 	cards := jsGet(doc, "cards").([]any)
 	byCard := map[string]int{}
 	for index, value := range cards {

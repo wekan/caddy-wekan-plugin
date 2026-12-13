@@ -26,6 +26,8 @@ var externalFormats = map[string][2]string{
 	"azuredevops":       {"csv", "text/csv"},
 	"mslists":           {"csv", "text/csv"},
 	"markdown":          {"md", "text/markdown"},
+	"mbox":              {"mbox", "application/mbox"},
+	"enex":              {"enex", "application/enex+xml"},
 	"opml":              {"opml", "text/x-opml"},
 	"todotxt":           {"txt", "text/plain"},
 	"taskwarrior":       {"json", "application/json"},
@@ -107,6 +109,7 @@ type extItem struct {
 	ModifiedAt          string          `json:"modifiedAt,omitempty"`
 	CustomFields        jsObject        `json:"-"`
 	CardID              string          `json:"cardId"`
+	SwimlaneID          string          `json:"-"`
 	ListID              string          `json:"listId"`
 	Title               string          `json:"title"`
 	Description         string          `json:"description"`
@@ -231,8 +234,8 @@ func parseISO(s string) time.Time {
 //
 // want is the export's ?fields= selection (exportWanted): a section left out
 // is not read, and gateItem's description, labels and due date are emptied.
-func (s *Server) collectExternal(ctx context.Context, b *Board, u *User, format string, want exportWant, includeArchived ...bool) extBoard {
-	includeArchivedCards := (format == "linear" || format == "jira") && len(includeArchived) > 0 && includeArchived[0]
+func (s *Server) collectExternal(ctx context.Context, b *Board, u *User, format string, want exportWant, scope exportScope, includeArchived ...bool) extBoard {
+	includeArchivedCards := (format == "linear" || format == "jira" || format == "mbox" || format == "enex") && len(includeArchived) > 0 && includeArchived[0]
 	var out extBoard
 	out.Board.ID, out.Board.Title, out.Board.Labels = b.ID, b.Title, b.Labels
 	if (format == "openproject" || format == "jira") && !want.has("labels") {
@@ -300,6 +303,11 @@ func (s *Server) collectExternal(ctx context.Context, b *Board, u *User, format 
 	if includeArchivedCards || format == "trello" || format == "trellozip" {
 		delete(cardFilter, "archived")
 		cardFilter["deletedAt"] = nil
+	}
+	for key, id := range map[string]string{"_id": scope.CardID, "listId": scope.ListID, "swimlaneId": scope.SwimlaneID} {
+		if id != "" {
+			cardFilter[key] = eq(id)
+		}
 	}
 	if cur, err := s.db.Collection("cards").Find(ctx, cardFilter, sorted); err == nil {
 		_ = cur.All(ctx, &cards)
@@ -452,7 +460,7 @@ func (s *Server) collectExternal(ctx context.Context, b *Board, u *User, format 
 	}
 	for _, c := range cards {
 		id := strOf(c["_id"])
-		it := extItem{Archived: c["archived"] == true, ArchivedAt: isoDate(c["archivedAt"]), ModifiedAt: isoDate(c["modifiedAt"]), CardID: id, ListID: strOf(c["listId"]), Title: strOf(c["title"]), Description: strOf(c["description"]),
+		it := extItem{Archived: c["archived"] == true, ArchivedAt: isoDate(c["archivedAt"]), ModifiedAt: isoDate(c["modifiedAt"]), CardID: id, SwimlaneID: strOf(c["swimlaneId"]), ListID: strOf(c["listId"]), Title: strOf(c["title"]), Description: strOf(c["description"]),
 			ListTitle: listTitle[strOf(c["listId"])], SwimlaneTitle: laneTitle[strOf(c["swimlaneId"])],
 			DueAt: isoDate(c["dueAt"]), Color: strOf(c["color"]), LabelIDs: []string{}, Labels: []string{},
 			StartAt: isoDate(c["startAt"]), ReceivedAt: isoDate(c["receivedAt"]), EndAt: isoDate(c["endAt"]), CreatedAt: isoDate(c["createdAt"]),
@@ -915,9 +923,16 @@ func formatTodoTxt(d extBoard) string {
 }
 
 // externalExport is a board in one of the formats.
-func (s *Server) externalExport(ctx context.Context, b *Board, u *User, format string, want exportWant, includeArchived ...bool) []byte {
-	d := s.collectExternal(ctx, b, u, format, want, includeArchived...)
+func (s *Server) externalExport(ctx context.Context, b *Board, u *User, format string, want exportWant, scope exportScope, includeArchived ...bool) []byte {
+	d := s.collectExternal(ctx, b, u, format, want, scope, includeArchived...)
+	if scope.scoped() {
+		pruneExternalScope(&d)
+	}
 	switch format {
+	case "mbox":
+		return []byte(formatMailbox(d))
+	case "enex":
+		return []byte(formatEvernote(d, time.Now()))
 	case "markdown":
 		return []byte(formatMarkdownKanban(d))
 	case "opml":
@@ -994,6 +1009,24 @@ func (s *Server) externalExport(ctx context.Context, b *Board, u *User, format s
 	return nil
 }
 
+func pruneExternalScope(d *extBoard) {
+	cardIDs, lists, lanes := map[string]bool{}, map[string]bool{}, map[string]bool{}
+	for _, item := range d.Items {
+		cardIDs[item.CardID], lists[item.ListID], lanes[item.SwimlaneID] = true, true, true
+	}
+	for i := range d.Items {
+		item := &d.Items[i]
+		if !cardIDs[item.ParentCardID] {
+			item.ParentCardID = ""
+		}
+		item.Dependencies = slices.DeleteFunc(item.Dependencies, func(dep extDependency) bool {
+			return !cardIDs[dep.CardID]
+		})
+	}
+	d.Lists = slices.DeleteFunc(d.Lists, func(row extNamed) bool { return !lists[row.ID] })
+	d.Swimlanes = slices.DeleteFunc(d.Swimlanes, func(row extNamed) bool { return !lanes[row.ID] })
+}
+
 func (s *Server) exportFormatRoutes(m *http.ServeMux) {
 	for f := range externalFormats {
 		handler := s.apiExportFormat(f)
@@ -1012,7 +1045,7 @@ type exportTool struct{ Key, Label, Icon string }
 // Weddy writes (TestExportMenuOffersEveryFormat keeps the two in step).
 var exportTools = func() []exportTool {
 	all := []exportTool{{"kanboard", "Kanboard", "fa-upload"}, {"markdown", "Markdown", "fa-file-text-o"}, {"leo", "Leo", "fa-sitemap"},
-		{"opml", "OPML", "fa-indent"}, {"orgmode", "Org mode", "fa-list-alt"}, {"todotxt", "todo.txt", "fa-list-ul"},
+		{"opml", "OPML", "fa-indent"}, {"mbox", "Mail (mbox)", "fa-envelope-o"}, {"enex", "Evernote (.enex)", "fa-sticky-note"}, {"orgmode", "Org mode", "fa-list-alt"}, {"todotxt", "todo.txt", "fa-list-ul"},
 		{"taskwarrior", "Taskwarrior", "fa-terminal"}, {"focalboard", "Focalboard", "fa-th-large"}, {"todoist", "Todoist", "fa-check-square-o"},
 		{"planner", "Microsoft Planner", "fa-th-list"}, {"meistertask", "MeisterTask", "fa-tasks"}, {"obsidian", "Obsidian Kanban", "fa-diamond"},
 		{"linear", "Linear", "fa-bars"}, {"ticktick", "TickTick", "fa-check-circle-o"}, {"clickup", "ClickUp", "fa-check-square"},
@@ -1035,6 +1068,14 @@ var exportTools = func() []exportTool {
 	return out
 }()
 
+var scopedExportTools = slices.DeleteFunc(slices.Clone(exportTools), func(tool exportTool) bool {
+	return !supportsExternalScope(tool.Key)
+})
+
+func supportsExternalScope(format string) bool {
+	return format != "trello" && format != "trellozip" && format != "wrikeworkflow"
+}
+
 // exportContentType is a format's type: text with its charset, a workbook as it is.
 func exportContentType(ext [2]string) string {
 	if ext[0] == "xlsx" || ext[0] == "zip" {
@@ -1054,10 +1095,18 @@ func (s *Server) apiExportFormat(format string) http.HandlerFunc {
 			apiError(w, http.StatusUnauthorized, "Invalid token")
 			return
 		}
+		query := r.URL.Query()
+		scope := exportScopeOf(query)
+		if query.Has("checklistId") || (query.Has("cardId") && scope.CardID == "") ||
+			(query.Has("listId") && scope.ListID == "") || (query.Has("swimlaneId") && scope.SwimlaneID == "") ||
+			(scope.scoped() && !supportsExternalScope(format)) {
+			apiError(w, http.StatusBadRequest, "Invalid export scope")
+			return
+		}
 		ext := externalFormats[format]
 		w.Header().Set("Content-Type", exportContentType(ext))
 		w.Header().Set("Content-Disposition", `attachment; filename="export-board-`+b.ID+`.`+ext[0]+`"`)
 		w.Header().Set("Cache-Control", "no-store")
-		_, _ = w.Write(s.externalExport(r.Context(), b, u, format, exportWanted(r.URL.Query().Get("fields")), r.URL.Query().Get("archived") == "true"))
+		_, _ = w.Write(s.externalExport(r.Context(), b, u, format, exportWanted(query.Get("fields")), scope, query.Get("archived") == "true"))
 	}
 }

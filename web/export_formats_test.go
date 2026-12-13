@@ -35,6 +35,8 @@ func TestExternalFormatsAreWeKans(t *testing.T) {
 	formats := map[string]string{"markdown": formatMarkdownKanban(d), "opml": formatOpml(d), "todotxt": formatTodoTxt(d),
 		"taskwarrior": formatTaskwarrior(d), "zenkit": string(formatZenkit(d)), "nullboard": formatNullboard(d, time.Now()),
 		"obsidian": formatObsidianKanban(d), "orgmode": formatOrgMode(d), "kanri": string(formatKanri(d, time.Now()))}
+	formats["mbox"] = formatMailbox(d)
+	formats["enex"] = formatEvernote(d, time.Date(2026, 11, 10, 12, 0, 0, 0, time.UTC))
 	formats["leo"], formats["meistertask"], formats["todoist"] = formatLeo(d), formatMeisterTaskCsv(d), formatTodoistCsv(d)
 	formats["linear"], formats["clickup"], formats["pivotal"], formats["quire"] = formatLinearCsv(d), formatClickUpCsv(d), formatPivotalCsv(d), formatQuireCsv(d)
 	formats["ticktick"] = formatTickTickCsv(d, time.Date(2026, 11, 10, 12, 0, 0, 0, time.UTC))
@@ -105,6 +107,10 @@ func TestExternalFormatsAreWeKans(t *testing.T) {
 				t.Errorf("%s:\n%s\nWeKan's:\n%s", format, got, want)
 			}
 			continue
+		}
+		if format == "mbox" {
+			// RFC 5322 message IDs use ASCII. Weddy percent-encodes the legacy fixture's emoji ID.
+			want = []byte(strings.ReplaceAll(string(want), "cardB😀2@wekan.invalid", "cardB%F0%9F%98%802@wekan.invalid"))
 		}
 		if got != string(want) {
 			t.Errorf("%s:\n%s\nWeKan's:\n%s", format, got, want)

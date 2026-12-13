@@ -1082,6 +1082,7 @@ func (s *Server) boardPage(w http.ResponseWriter, r *http.Request, u *User) {
 	data["MenuOn"] = m != nil && !m.IsCommentOnly && !m.IsWorker
 	data["CanExport"] = (m != nil && !m.AssignedOnly()) || (m == nil && b.Permission == "public")
 	data["ExportTools"] = exportTools
+	data["ScopedExportTools"] = scopedExportTools
 	lang := languageOf(r, u).Tag
 	// What to include: every section, as WeKan's selection starts.
 	data["ExportFields"], data["ExportFieldsAll"] = exportFieldRows(lang), strings.Join(exportFieldKeys, ",")

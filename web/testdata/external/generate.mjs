@@ -14,6 +14,10 @@ const collected = JSON.parse(fs.readFileSync(path.join(here, 'collected.json'), 
 const { formatters } = await import(pathToFileURL(path.join(wekan, 'models/lib/externalExportFormatters.js')).href);
 // TickTick's backup is dated: at this fixed time, as the Go test gives it.
 const ticktickNow = new Date('2026-11-10T12:00:00.000Z');
+const { formatMbox } = await import(pathToFileURL(path.join(wekan, 'models/lib/mailFormat.js')).href);
+const { formatEnex } = await import(pathToFileURL(path.join(wekan, 'models/lib/enexFormat.js')).href);
+fs.writeFileSync(path.join(here, 'mbox.golden'), formatMbox(structuredClone(collected)));
+fs.writeFileSync(path.join(here, 'enex.golden'), formatEnex(structuredClone(collected), { now: ticktickNow }));
 const { formatTickTickCsv } = await import(pathToFileURL(path.join(wekan, 'models/lib/ticktickCsvFormat.js')).href);
 fs.writeFileSync(path.join(here, 'ticktick.golden'), formatTickTickCsv(structuredClone(collected), ticktickNow));
 const { formatFocalboard } = await import(pathToFileURL(path.join(wekan, 'models/lib/focalboardFormat.js')).href);
