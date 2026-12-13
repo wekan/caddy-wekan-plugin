@@ -12,6 +12,7 @@ import (
 	"strconv"
 	"strings"
 	"time"
+	"unicode/utf16"
 )
 
 // What an import from another tool writes for one normalized task, as Node.js
@@ -253,10 +254,19 @@ func importText(v any) string {
 	return ""
 }
 
+func openProjectJournalText(comment string, details []string) string {
+	body := "**OpenProject activity**\n\n" + strings.Join(details, "\n\n")
+	if comment != "" {
+		body = comment + "\n\n" + body
+	}
+	return body
+}
+
 type importComment struct {
-	Text      string  `json:"text"`
-	UserID    *string `json:"userId"`
-	CreatedAt *jsDate `json:"createdAt,omitempty"`
+	OpenProjectJournal map[string]any `json:"-"`
+	Text               string         `json:"text"`
+	UserID             *string        `json:"userId"`
+	CreatedAt          *jsDate        `json:"createdAt,omitempty"`
 }
 
 type importChecklistItem struct {
@@ -273,6 +283,14 @@ type importChecklist struct {
 	Items []importChecklistItem `json:"items"`
 }
 
+func openProjectJournalLengths(details []string) []int {
+	lengths := make([]int, 0, len(details))
+	for _, detail := range details {
+		lengths = append(lengths, len(utf16.Encode([]rune(detail))))
+	}
+	return lengths
+}
+
 func importedComment(c any, members map[string]string) *importComment {
 	body := jsTrim(importText(jsGet(c, "text")))
 	if body == "" {
@@ -284,6 +302,7 @@ func importedComment(c any, members map[string]string) *importComment {
 		shown = author
 	}
 	out := &importComment{Text: body}
+	out.OpenProjectJournal, _ = jsGet(c, "openProjectJournal").(map[string]any)
 	if id := members[author]; author != "" && id != "" {
 		out.UserID = &id
 	} else if shown != "" {

@@ -616,8 +616,13 @@ func (g *generalImport) cards(b *Board, tasks []any, columns []string, doc any) 
 				by = *c.UserID
 			}
 			commentID := randomID()
-			_, _ = s.db.Collection("card_comments").InsertOne(ctx, bson.M{"_id": commentID, "boardId": b.ID, "cardId": cardID, // inserted, not a filter
-				"createdAt": at, "modifiedAt": at, "text": c.Text, "userId": by})
+			row := bson.M{"_id": commentID, "boardId": b.ID, "cardId": cardID,
+				"createdAt": at, "modifiedAt": at, "text": c.Text, "userId": by}
+			if c.OpenProjectJournal != nil {
+				row["openProjectJournal"] = c.OpenProjectJournal
+				row["openProjectActivityDetailLengths"] = openProjectJournalLengths(c.OpenProjectJournal["details"].([]string))
+			}
+			_, _ = s.db.Collection("card_comments").InsertOne(ctx, row)
 			_, _ = s.db.Collection("activities").InsertOne(ctx, bson.M{"_id": randomID(), "activityType": "addComment", "boardId": b.ID, // inserted, not a filter
 				"cardId": cardID, "commentId": commentID, "createdAt": at, "userId": by})
 		}

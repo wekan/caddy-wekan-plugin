@@ -170,6 +170,8 @@ func (a *anonMap) comments(comments []bson.M) {
 		return
 	}
 	for _, c := range comments {
+		delete(c, "openProjectJournal")
+		delete(c, "openProjectActivityDetailLengths")
 		if v, ok := c["text"].(string); ok {
 			c["text"] = a.text(v)
 		}

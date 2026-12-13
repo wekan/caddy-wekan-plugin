@@ -88,10 +88,11 @@ type extDependency struct {
 }
 
 type extComment struct {
-	DisplayName string `json:"-"`
-	Text        string `json:"text"`
-	Author      string `json:"author,omitempty"`
-	Date        string `json:"date,omitempty"`
+	OpenProjectJournal map[string]any `json:"-"`
+	DisplayName        string         `json:"-"`
+	Text               string         `json:"text"`
+	Author             string         `json:"author,omitempty"`
+	Date               string         `json:"date,omitempty"`
 }
 
 // extItem is a card as WeKan's collect() gathers it and the formatters read
@@ -585,7 +586,7 @@ func (s *Server) collectExternal(ctx context.Context, b *Board, u *User, format 
 		for _, cm := range comments {
 			if strOf(cm["cardId"]) == id {
 				id := strOf(cm["userId"])
-				comment := extComment{Text: strOf(cm["text"]), Author: username[id], DisplayName: displayName[id], Date: isoDate(cm["createdAt"])}
+				comment := extComment{OpenProjectJournal: asM(plain(cm["openProjectJournal"])), Text: strOf(cm["text"]), Author: username[id], DisplayName: displayName[id], Date: isoDate(cm["createdAt"])}
 				if format == "jira" && !want.has("people") {
 					comment.Author = ""
 				}

@@ -532,13 +532,42 @@ func parseOpenProject(data any) (jsObject, error) {
 		}
 		comments := []any{}
 		for _, a := range embeddedElements(wp, "activities") {
-			if a == nil || jsGet(a, "_type") != "Activity::Comment" || !jsTruthy(jsGet(a, "comment")) || !jsTruthy(jsGet(jsGet(a, "comment"), "raw")) {
+			if internal, present := jsLookup(a, "internal"); a == nil || (present && internal != false) {
+				continue
+			}
+			raw := strOf(jsGet(jsGet(a, "comment"), "raw"))
+			if jsTrim(raw) == "" {
+				raw = ""
+			}
+			var details []string
+			journal := map[string]any{}
+			if raw != "" {
+				journal["comment"] = raw
+			}
+			if rows, ok := jsGet(a, "details").([]any); ok {
+				for _, row := range rows {
+					if detail := jsTrim(strOf(jsGet(row, "raw"))); detail != "" {
+						details = append(details, detail)
+					}
+				}
+			}
+			if raw == "" && len(details) == 0 {
 				continue
 			}
 			c := jsObject{}
-			c.set("text", jsGet(jsGet(a, "comment"), "raw"))
 			if au, ok := halTitle(jsGet(jsGet(a, "_links"), "user")); ok {
 				c.set("author", au)
+				journal["author"] = au
+			}
+			if len(details) > 0 {
+				journal["details"] = details
+				if id, ok := jsGet(a, "id").(float64); ok && id > 0 && id <= 9007199254740991 && math.Trunc(id) == id {
+					journal["id"] = strconv.FormatFloat(id, 'f', 0, 64)
+				}
+				c.set("openProjectJournal", journal)
+				c.set("text", openProjectJournalText(raw, details))
+			} else {
+				c.set("text", raw)
 			}
 			v, def := jsLookup(a, "createdAt")
 			c.setDefined("date", v, def)

@@ -653,6 +653,28 @@ func formatOpenProject(d extBoard) any {
 			activities := make([]jsObject, 0, len(item.Comments))
 			for _, c := range item.Comments {
 				activity := jsObject{{"_type", "Activity::Comment"}, {"comment", jsObject{{"raw", c.Text}}}}
+				journal := c.OpenProjectJournal
+				raw := strOf(journal["comment"])
+				var detailText []string
+				var details []jsObject
+				for _, detail := range cdList(plain(journal["details"])) {
+					if text, ok := detail.(string); ok {
+						detailText = append(detailText, text)
+						details = append(details, jsObject{{"format", "custom"}, {"raw", text}})
+					}
+				}
+				rendered := openProjectJournalText(raw, detailText)
+				author := strOf(journal["author"])
+				if len(details) > 0 && (rendered == c.Text || (author != "" && author+": "+rendered == c.Text)) {
+					if raw == "" {
+						activity.set("_type", "Activity")
+					}
+					activity.set("comment", jsObject{{"raw", raw}})
+					activity.set("details", details)
+					if id, err := strconv.ParseInt(strOf(journal["id"]), 10, 64); err == nil && id > 0 && id <= 9007199254740991 {
+						activity.set("id", id)
+					}
+				}
 				activity.set("createdAt", jsOptional(c.Date))
 				activity.set("_links", jsObject{{"user", jsObject{{"title", jsOptional(c.Author)}}}})
 				activities = append(activities, activity)

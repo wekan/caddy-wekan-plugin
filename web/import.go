@@ -526,6 +526,8 @@ func (s *Server) importBoardWith(r *http.Request, u *User, export map[string]any
 		if !ok {
 			continue
 		}
+		delete(cm, "openProjectSentCommentId")
+		delete(cm, "jiraCommentDeliveryId")
 		cm["_id"], cm["cardId"], cm["boardId"], cm["userId"] = randomID(), card, boardID, author(str(cm, "userId"))
 		out = append(out, cm)
 	}
