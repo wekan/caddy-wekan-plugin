@@ -180,6 +180,21 @@ func (si *scopedImporter) checkPlacement(ctx context.Context) error {
 			return errors.New("import destination " + c.key + " is archived or deleted")
 		}
 	}
+	if card != nil {
+		for _, parent := range []struct{ collection, key, requested string }{
+			{"lists", "listId", t.ListID},
+			{"swimlanes", "swimlaneId", t.SwimlaneID},
+		} {
+			id := strOf(card[parent.key])
+			if parent.requested != "" && parent.requested != id {
+				return errImportPlacement{"cardId"}
+			}
+			doc := found(parent.collection, id)
+			if doc == nil || doc["archived"] == true || doc["deletedAt"] != nil {
+				return errors.New("import destination card needs an active list and swimlane")
+			}
+		}
+	}
 	si.card = card
 	return nil
 }

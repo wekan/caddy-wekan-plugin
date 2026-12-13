@@ -164,6 +164,30 @@ func TestImportScoped(t *testing.T) {
 		t.Fatalf("archived destination import wrote a card: %v", card)
 	}
 
+	for _, parent := range []struct{ collection, id string }{{"lists", b.List}, {"swimlanes", b.Swimlane}} {
+		filter := bson.M{"_id": parent.id}
+		if _, err := w.db.Collection(parent.collection).UpdateOne(ctx, filter,
+			bson.M{"$set": bson.M{"archived": true}}); err != nil {
+			t.Fatal(err)
+		}
+		target, _ := json.Marshal([]any{map[string]any{"boardId": b.ID, "cardId": b.Card},
+			map[string]any{"cards": []any{map[string]any{"_id": "unplaced", "title": "Archived parent import"}}}, nil})
+		response, err := c.Post(w.srv.URL+"/_methods/importScoped", "application/json", strings.NewReader(string(target)))
+		if err != nil {
+			t.Fatal(err)
+		}
+		if raw := body(t, response); !strings.Contains(raw, "import destination card needs an active list and swimlane") {
+			t.Fatalf("archived %s: %d %s", parent.collection, response.StatusCode, raw)
+		}
+		if card := w.s.findDoc(ctx, "cards", bson.M{"boardId": b.ID, "title": "Archived parent import"}); card != nil {
+			t.Fatalf("archived %s import wrote a card: %v", parent.collection, card)
+		}
+		if _, err := w.db.Collection(parent.collection).UpdateOne(ctx, filter,
+			bson.M{"$set": bson.M{"archived": false}}); err != nil {
+			t.Fatal(err)
+		}
+	}
+
 	call := func(target map[string]any, fields any) map[string]any {
 		raw, _ := json.Marshal([]any{target, doc, fields})
 		req, _ := http.NewRequest("POST", w.srv.URL+"/_methods/importScoped", strings.NewReader(string(raw)))
@@ -197,6 +221,16 @@ func TestImportScoped(t *testing.T) {
 		t.Errorf("the refusals are in Admin Panel -> Problems: %d", n)
 	}
 	// Another board altogether: refused as not writable.
+	conflicting := map[string]any{"boardId": b.ID, "cardId": b.Card, "swimlaneId": "active-other-lane"}
+	if _, err := w.db.Collection("swimlanes").InsertOne(ctx, bson.M{
+		"_id": "active-other-lane", "boardId": b.ID, "title": "Another active lane", "archived": false,
+	}); err != nil {
+		t.Fatal(err)
+	}
+	if out := call(conflicting, nil); out["error"] != "error-import-placement" {
+		t.Fatalf("conflicting card and swimlane: %v", out)
+	}
+
 	if out := call(map[string]any{"boardId": other.ID}, nil); out["error"] == nil {
 		t.Errorf("negative: a board ann may not change: %v", out)
 	}
