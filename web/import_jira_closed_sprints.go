@@ -67,6 +67,18 @@ func jiraClosedSprintDates(record jsObject) (start, end, close time.Time, valid 
 	return start, end, close, hasStart && hasClose && !close.Before(start)
 }
 
+func jiraCategoryCompletion(fields any) time.Time {
+	if jsGet(fields, "security") != nil || jsGet(jsGet(jsGet(fields, "status"), "statusCategory"), "key") != "done" {
+		return time.Time{}
+	}
+	at, valid := importedDate(jiraImportDate(jsGet(fields, "statuscategorychangedate")))
+	created, _ := importedDate(jiraImportDate(jsGet(fields, "created")))
+	if !valid || (!created.IsZero() && at.Before(created)) {
+		return time.Time{}
+	}
+	return at
+}
+
 func jiraClosedSprintPlans(records []jsObject, issues, tasks []any, sprintField string) ([]jiraClosedSprint, []any) {
 	if len(records) == 0 {
 		return nil, nil
@@ -98,6 +110,9 @@ func jiraClosedSprintPlans(records []jsObject, issues, tasks []any, sprintField 
 		}
 		rows[i].changes, rows[i].hasHistory = jiraIssueChanges(issue)
 		rows[i].resolved, _ = importedDate(jiraImportDate(jsGet(fields, "resolutiondate")))
+		if rows[i].resolved.IsZero() {
+			rows[i].resolved = jiraCategoryCompletion(fields)
+		}
 	}
 	var sprints []jiraClosedSprint
 	var losses []any
