@@ -185,6 +185,9 @@ func jiraProjectIdentity(record any) jsObject {
 	if hierarchy := jiraIssueTypeHierarchy(jiraComponentValue(record, "hierarchy")); hierarchy != nil {
 		identity.set("hierarchy", hierarchy)
 	}
+	if scheme := jiraFieldScheme(jiraComponentValue(record, "fieldScheme")); scheme != nil {
+		identity.set("fieldScheme", scheme)
+	}
 	return identity
 }
 

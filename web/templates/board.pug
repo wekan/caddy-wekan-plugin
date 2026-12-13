@@ -150,6 +150,28 @@
                   ul
                     each type in .issueTypes
                       li {{.name}}
+      if .Board.JiraProjectDisplay.fieldScheme
+        details.jira-project-field-scheme-details
+          summary.jira-project-field-scheme(title="{{.Board.JiraProjectDisplay.fieldScheme.description}}") {{.Board.JiraProjectDisplay.fieldScheme.name}}
+          if .Board.JiraProjectDisplay.fieldScheme.fields
+            ul
+              each field in .Board.JiraProjectDisplay.fieldScheme.fields
+                li
+                  | {{.id}}
+                  if .restrictedToWorkTypes
+                    ul.jira-project-field-work-types
+                      each id in .restrictedToWorkTypes
+                        li {{$.Board.JiraIssueTypeName .}}
+                  if .allowedOperations
+                    ul.jira-project-field-operations
+                      each operation in .allowedOperations
+                        li {{.}}
+                  if .parameters
+                    p.jira-project-field-parameters {{.parameters.description}}{{if .parameters.isRequired}} *{{end}}{{if .parameters.rendererType}} · {{.parameters.rendererType}}{{end}}
+                  if .workTypeParameters
+                    ul.jira-project-field-overrides
+                      each override in .workTypeParameters
+                        li {{$.Board.JiraIssueTypeName .workTypeId}}{{if .isRequired}} *{{end}}{{if .description}} · {{.description}}{{end}}{{if .rendererType}} · {{.rendererType}}{{end}}
       if .Board.JiraProjectCategory.name
         p.jira-project-category(title="{{.Board.JiraProjectCategory.description}}") Jira · {{.Board.JiraProjectCategory.name}}
       if .Invited
