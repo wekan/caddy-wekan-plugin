@@ -794,7 +794,13 @@ func openProjectImportPlanning(doc *jsObject, elements, tasks []any, data any) {
 		}
 		tasks[index] = task
 	}
+	unavailable, _ := jsGet(data, "planningCatalogUnavailable").([]any)
+	for _, kind := range []string{"sprints", "versions"} {
+		if slices.Contains(unavailable, any(kind)) {
+			lost("/_embedded/"+kind, "OpenProject did not allow reading the project's "+kind+" catalog.")
+		}
+	}
 	if len(losses) > 0 {
-		doc.set("unsupported", losses)
+		doc.set("openproject_planning_losses", losses)
 	}
 }

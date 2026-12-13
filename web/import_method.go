@@ -7,6 +7,7 @@ import (
 	"errors"
 	"net/http"
 	"regexp"
+	"slices"
 	"strings"
 )
 
@@ -277,6 +278,7 @@ func (s *Server) methodImportBoard(r *http.Request, u *User, args []json.RawMess
 		MembersMode    string         `json:"membersMode"`
 		MembersMapping map[string]any `json:"membersMapping"`
 		PreviewPeople  bool           `json:"previewPeople"`
+		ImportFields   []string       `json:"importFields"`
 		SplitBy        any            `json:"splitBy"`
 		AttachmentAuth any            `json:"attachmentAuth"`
 	}
@@ -315,7 +317,7 @@ func (s *Server) methodImportBoard(r *http.Request, u *User, args []json.RawMess
 	if !ok {
 		return nil, &methodError{"Match.Error", "Match failed"}
 	}
-	b, err := s.importInput(r, u, source, board, importPeopleOptions{Mode: data.MembersMode, Mapping: mapping, Split: data.SplitBy == "swimlane", Auth: auth})
+	b, err := s.importInput(r, u, source, board, importPeopleOptions{Mode: data.MembersMode, Mapping: mapping, Split: data.SplitBy == "swimlane", Auth: auth, OmitScrum: source == "openproject" && data.ImportFields != nil && !slices.Contains(data.ImportFields, "scrum")})
 	var me *methodError
 	switch {
 	case err == nil:

@@ -170,6 +170,9 @@
                 each rel in .Releases
                   article
                     h4 {{.Name}} — {{.State}}
+                    | {{if or .OpenProjectLocked .OpenProjectSharing}}
+                    p.scrum-release-openproject(data-release-id="{{.ID}}") OpenProject{{if .OpenProjectLocked}} · {{t $.L "status"}}: locked{{end}}{{if .OpenProjectSharing}} · {{t $.L "visibility"}}: {{.OpenProjectSharing}}{{end}}
+                    | {{end}}
                     p.scrum-release-scope(data-release-id="{{.ID}}") {{t $.L "scrum-release-scope"}}: {{.Scope}}
                     p.scrum-release-done(data-release-id="{{.ID}}") {{t $.L "scrum-completed"}}: {{.Done}}
                     p {{.Goal}}

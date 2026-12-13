@@ -105,6 +105,8 @@ type scrumAccountability struct {
 
 type scrumReleaseView struct {
 	ID, Name, State, Scope, Done, Goal, Start, End, Released, Notes string
+	OpenProjectLocked                                               bool
+	OpenProjectSharing                                              string
 }
 
 type scrumEventView struct {
@@ -504,7 +506,13 @@ func (s *Server) fillScrumPage(ctx context.Context, page, data map[string]any, b
 		if t, ok := plain(rel["releasedAt"]).(time.Time); ok {
 			released = t.UTC().Format("2006-01-02 15:04")
 		}
-		rviews = append(rviews, scrumReleaseView{ID: id, Name: docString(rel, "name"), State: state(docString(rel, "state")),
+		provenance := asM(rel["provenance"])
+		locked, sharing := false, ""
+		if provenance["system"] == "openproject" {
+			locked = provenance["openProjectVersionLocked"] == true
+			sharing = strOf(provenance["openProjectVersionSharing"])
+		}
+		rviews = append(rviews, scrumReleaseView{OpenProjectLocked: locked, OpenProjectSharing: sharing, ID: id, Name: docString(rel, "name"), State: state(docString(rel, "state")),
 			Scope: scrumTotalLabel(lang, scrumTotal(scope)), Done: scrumTotalLabel(lang, scrumTotal(doneRows)), Goal: docString(rel, "goal"),
 			Start: scrumDateValue(rel["plannedStart"]), End: scrumDateValue(rel["plannedEnd"]), Released: released, Notes: docString(rel, "notes")})
 		ropts = append(ropts, scrumOption{Value: id, Label: docString(rel, "name"), Selected: release != nil && id == releaseID})

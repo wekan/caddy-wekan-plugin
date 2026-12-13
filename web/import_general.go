@@ -313,7 +313,9 @@ func (s *Server) importGeneral(ctx context.Context, u *User, doc any, source str
 	unsupported, _ := jsGet(doc, "unsupported").([]any)
 	warnings, _ := jsGet(doc, "warnings").([]any)
 	planningLosses, _ := jsGet(doc, source+"_planning_losses").([]any)
-	g.losses = append(g.losses, planningLosses...)
+	if !people.OmitScrum {
+		g.losses = append(g.losses, planningLosses...)
+	}
 	boardTitle, _ := jsOr(jsGet(jsGet(doc, "board"), "name"), jsGet(jsGet(doc, "board"), "title")).(string)
 	s.recordImportLosses(ctx, source, warnings, append(append([]any{}, unsupported...), g.losses...), b.ID, boardTitle, u.ID)
 	s.hub.publish(b.ID, "board-changed")
