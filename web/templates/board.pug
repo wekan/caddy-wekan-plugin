@@ -2560,7 +2560,8 @@
                         label
                           | {{t $.L "board"}}
                           select.js-select-boards
-                            option(value="{{$.Board.ID}}") {{$.Board.Title}}
+                            each source in $.LinkSourceBoards
+                              option(value="{{.ID}}") {{.Title}}
                         label
                           | {{t $.L "cards"}}
                           select.js-select-cards

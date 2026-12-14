@@ -5008,30 +5008,50 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
   // list from its "+", at the top or the bottom from its menu - and × takes it
   // away (WeKan's inlined form).
   var menuList = null; // the list whose menu is open
+  async function loadLinkSources(form) {
+    var board = form.querySelector('.js-select-boards').value;
+    var cards = form.querySelector('.js-select-cards');
+    var done = form.querySelector('.js-done');
+    var error = form.querySelector('.js-linked-card-error');
+    var load = {};
+    form.linkLoad = load;
+    cards.length = 1;
+    cards.value = '';
+    cards.disabled = true;
+    done.disabled = true;
+    error.hidden = true;
+    try {
+      var response = await fetch('/b/' + encodeURIComponent(board) + '/places?cards=1', { credentials: 'same-origin' });
+      if (!response.ok) throw new Error();
+      var places = await response.json();
+      if (form.linkLoad !== load) return;
+      (places.cards || []).forEach(function (card) {
+        if (card.type && card.type !== 'cardType-card') return;
+        var option = document.createElement('option');
+        option.value = card._id;
+        option.textContent = card.title;
+        cards.appendChild(option);
+      });
+    } catch (failure) {
+      if (form.linkLoad !== load) return;
+      error.textContent = form.dataset.error;
+      error.hidden = false;
+    } finally {
+      if (form.linkLoad === load) {
+        cards.disabled = false;
+        done.disabled = false;
+      }
+    }
+  }
   up.on('click', 'form.js-card-composer .js-link', function (event, button) {
-    var composer = button.form;
     openPopOver(button.dataset.popup);
     var form = document.querySelector('.js-pop-over .js-linked-card-form');
     if (!form) return;
-    form.linkComposer = composer;
-    var cards = form.querySelector('.js-select-cards');
-    fetch('/b/' + encodeURIComponent(form.dataset.board) + '/places?cards=1', { credentials: 'same-origin' })
-      .then(function (response) {
-        if (!response.ok) throw new Error();
-        return response.json();
-      }).then(function (places) {
-        (places.cards || []).forEach(function (card) {
-          if (card.type && card.type !== 'cardType-card') return;
-          var option = document.createElement('option');
-          option.value = card._id;
-          option.textContent = card.title;
-          cards.appendChild(option);
-        });
-      }).catch(function () {
-        var error = form.querySelector('.js-linked-card-error');
-        error.textContent = form.dataset.error;
-        error.hidden = false;
-      });
+    form.linkComposer = button.form;
+    loadLinkSources(form);
+  });
+  up.on('change', '.js-linked-card-form .js-select-boards', function (event, select) {
+    loadLinkSources(select.form);
   });
   up.on('submit', '.js-linked-card-form', async function (event, form) {
     event.preventDefault();

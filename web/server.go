@@ -1352,6 +1352,9 @@ func (s *Server) boardPage(w http.ResponseWriter, r *http.Request, u *User) {
 		_ = s.db.Collection("accessibilitySettings").FindOne(r.Context(), bson.M{}, options.FindOne().SetProjection(bson.M{"enabled": 1})).Decode(&accessibility)
 		data["AccessibilityEnabled"] = accessibility.Enabled
 	}
+	if b.Writable(u, "write", nil) {
+		data["LinkSourceBoards"] = s.targetBoards(r, u, b)
+	}
 	data["MenuOn"] = m != nil && !m.IsCommentOnly && !m.IsWorker
 	data["CanExport"] = (m != nil && !m.AssignedOnly()) || (m == nil && b.Permission == "public")
 	data["ExportTools"] = exportTools
