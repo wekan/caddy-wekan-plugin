@@ -352,6 +352,9 @@ func (s *Server) supportPage(w http.ResponseWriter, r *http.Request, u *User) {
 	switch {
 	case u == nil && !settings.Public:
 		message = tr(lang, "support-info-only-for-logged-in-users")
+		if message == "support-info-only-for-logged-in-users" {
+			message = "Support info is only for logged in users."
+		}
 	case !settings.Enabled:
 		message = empty
 	}
