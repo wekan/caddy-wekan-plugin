@@ -1478,11 +1478,14 @@ func (s *Server) replayVotingField(ctx context.Context, u *User, row map[string]
 	key := votingHistoryKey(row, field)
 	normalize := func(value any) (any, bool) {
 		if key == "question" {
+			if value == nil {
+				return nil, true
+			}
 			if _, ok := value.(bool); field == "poker" && (ok || value == nil) {
 				return value, true
 			}
 			question, ok := value.(string)
-			return question, ok && strings.TrimSpace(question) != ""
+			return question, ok && !strings.ContainsRune(question, 0)
 		}
 		if value == nil {
 			return nil, true

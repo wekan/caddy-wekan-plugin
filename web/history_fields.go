@@ -249,6 +249,12 @@ func diffHistoryFields(entity string, before, after map[string]any, fields []str
 				hb, ha = true, true
 			}
 		}
+		if entity == "card" && f == "vote" {
+			beforeVote, _ := b.(map[string]any)
+			afterVote, _ := a.(map[string]any)
+			b, a = map[string]any{"question": beforeVote["question"]}, map[string]any{"question": afterVote["question"]}
+			hb, ha = true, true
+		}
 		if f == "cardDependencies" {
 			if !hb || b == nil {
 				b, hb = []any{}, true

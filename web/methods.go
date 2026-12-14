@@ -41,6 +41,7 @@ func (s *Server) methods() map[string]methodFunc {
 		"cards.unsetPokerEstimation":        s.methodUnsetPokerEstimation,
 		"cards.setPokerEstimation":          s.methodSetPokerEstimation,
 		"cards.setPokerQuestion":            s.methodSetPokerQuestion,
+		"cards.setVoteQuestion":             s.methodSetVoteQuestion,
 		"cards.pokerVote":                   s.methodPokerVote,
 		"setListCollapsedState":             s.methodSetListCollapsedState,
 		"applyListWidth":                    s.methodApplyListWidth,
@@ -318,7 +319,7 @@ func (s *Server) savePokerEstimation(r *http.Request, u *User, cardID string, es
 	} else {
 		set["poker.estimation"] = *estimate
 	}
-	return s.savePokerSettings(r, u, cardID, update)
+	return s.saveCardVotingSettings(r, u, cardID, update)
 }
 
 func (s *Server) methodSetPokerQuestion(r *http.Request, u *User, args []json.RawMessage) (any, error) {
@@ -329,13 +330,29 @@ func (s *Server) methodSetPokerQuestion(r *http.Request, u *User, args []json.Ra
 		return nil, &methodError{"Match.Error", "Expected a card ID and two booleans"}
 	}
 	now := time.Now().UTC()
-	return s.savePokerSettings(r, u, cardID, bson.M{"$set": bson.M{
+	return s.saveCardVotingSettings(r, u, cardID, bson.M{"$set": bson.M{
 		"poker.question": *enabled, "poker.allowNonBoardMembers": *guests,
 		"modifiedAt": now, "dateLastActivity": now,
 	}})
 }
 
-func (s *Server) savePokerSettings(r *http.Request, u *User, cardID string, update bson.M) (any, error) {
+func (s *Server) methodSetVoteQuestion(r *http.Request, u *User, args []json.RawMessage) (any, error) {
+	cardID, err := stringArg(args, 0)
+	var question *string
+	var public, guests *bool
+	if err != nil || len(args) != 4 || json.Unmarshal(args[1], &question) != nil || question == nil ||
+		strings.ContainsRune(*question, 0) || json.Unmarshal(args[2], &public) != nil || public == nil ||
+		json.Unmarshal(args[3], &guests) != nil || guests == nil {
+		return nil, &methodError{"Match.Error", "Expected a card ID, question and two booleans"}
+	}
+	now := time.Now().UTC()
+	return s.saveCardVotingSettings(r, u, cardID, bson.M{"$set": bson.M{
+		"vote.question": *question, "vote.public": *public, "vote.allowNonBoardMembers": *guests,
+		"modifiedAt": now, "dateLastActivity": now,
+	}})
+}
+
+func (s *Server) saveCardVotingSettings(r *http.Request, u *User, cardID string, update bson.M) (any, error) {
 	ctx := r.Context()
 	var card Card
 	if !validID(cardID) || s.db.Collection("cards").FindOne(ctx, bson.M{"_id": eq(cardID)}).Decode(&card) != nil {
