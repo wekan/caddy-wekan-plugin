@@ -2356,5 +2356,6 @@
   "board-view-group-scrum": "스크럼",
   "board-view-group-flow": "칸반 흐름",
   "board-view-group-overview": "개요",
-  "board-view-group-communication": "커뮤니케이션과 코드"
+  "board-view-group-communication": "커뮤니케이션과 코드",
+  "copy-to-clipboard": "클립보드에 복사"
 }

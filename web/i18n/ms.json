@@ -2356,5 +2356,6 @@
   "board-view-group-scrum": "Scrum",
   "board-view-group-flow": "Aliran Kanban",
   "board-view-group-overview": "Gambaran keseluruhan",
-  "board-view-group-communication": "Komunikasi dan kod"
+  "board-view-group-communication": "Komunikasi dan kod",
+  "copy-to-clipboard": "Salin ke papan keratan"
 }

@@ -2356,5 +2356,6 @@
   "board-view-group-scrum": "Scrum",
   "board-view-group-flow": "Ҷараёни Kanban",
   "board-view-group-overview": "Шарҳи умумӣ",
-  "board-view-group-communication": "Муошират ва код"
+  "board-view-group-communication": "Муошират ва код",
+  "copy-to-clipboard": "Нусхабардорӣ ба буфери мубодила"
 }

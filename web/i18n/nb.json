@@ -2356,5 +2356,6 @@
   "board-view-group-scrum": "Scrum",
   "board-view-group-flow": "Kanban-flyt",
   "board-view-group-overview": "Oversikt",
-  "board-view-group-communication": "Kommunikasjon og kode"
+  "board-view-group-communication": "Kommunikasjon og kode",
+  "copy-to-clipboard": "Kopier til utklippstavle"
 }

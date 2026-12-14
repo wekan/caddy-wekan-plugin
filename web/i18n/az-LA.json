@@ -2356,5 +2356,6 @@
   "board-view-group-scrum": "Scrum",
   "board-view-group-flow": "Kanban axını",
   "board-view-group-overview": "Ümumi baxış",
-  "board-view-group-communication": "Ünsiyyət və kod"
+  "board-view-group-communication": "Ünsiyyət və kod",
+  "copy-to-clipboard": "Mübadilə buferinə kopyala"
 }

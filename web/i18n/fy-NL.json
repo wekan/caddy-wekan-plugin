@@ -2356,5 +2356,6 @@
   "board-view-group-scrum": "Scrum",
   "board-view-group-flow": "Kanban-stream",
   "board-view-group-overview": "Oersjoch",
-  "board-view-group-communication": "Kommunikaasje en koade"
+  "board-view-group-communication": "Kommunikaasje en koade",
+  "copy-to-clipboard": "Kopiearje nei klamboerd"
 }

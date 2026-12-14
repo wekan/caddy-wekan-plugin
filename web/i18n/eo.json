@@ -2356,5 +2356,6 @@
   "board-view-group-scrum": "Scrum",
   "board-view-group-flow": "Kanban-fluo",
   "board-view-group-overview": "Superrigardo",
-  "board-view-group-communication": "Komunikado kaj kodo"
+  "board-view-group-communication": "Komunikado kaj kodo",
+  "copy-to-clipboard": "Kopii al tondujo"
 }

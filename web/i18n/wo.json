@@ -2356,5 +2356,6 @@
   "board-view-group-scrum": "Scrum",
   "board-view-group-flow": "Doxu Kanban",
   "board-view-group-overview": "Xool bu mat",
-  "board-view-group-communication": "Jokkoo ak kood"
+  "board-view-group-communication": "Jokkoo ak kood",
+  "copy-to-clipboard": "Kopye ci clipboard"
 }

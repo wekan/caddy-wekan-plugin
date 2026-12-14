@@ -2356,5 +2356,6 @@
   "board-view-group-scrum": "Scrum",
   "board-view-group-flow": "Tok Kanban",
   "board-view-group-overview": "Přehled",
-  "board-view-group-communication": "Komunikace a kód"
+  "board-view-group-communication": "Komunikace a kód",
+  "copy-to-clipboard": "Kopírovat do schránky"
 }

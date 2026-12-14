@@ -2356,5 +2356,6 @@
   "board-view-group-scrum": "Scrum",
   "board-view-group-flow": "Fikorianan'ny Kanban",
   "board-view-group-overview": "Topimaso ankapobeny",
-  "board-view-group-communication": "Fifandraisana sy kaody"
+  "board-view-group-communication": "Fifandraisana sy kaody",
+  "copy-to-clipboard": "Adikao amin'ny solaitrabe fitadidiana"
 }

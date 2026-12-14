@@ -2356,5 +2356,6 @@
   "board-view-group-scrum": "Scrum",
   "board-view-group-flow": "Flux Kanban",
   "board-view-group-overview": "Prezentare generală",
-  "board-view-group-communication": "Comunicare și cod"
+  "board-view-group-communication": "Comunicare și cod",
+  "copy-to-clipboard": "Copiază în clipboard"
 }

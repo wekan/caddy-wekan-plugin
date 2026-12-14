@@ -2356,5 +2356,6 @@
   "board-view-group-scrum": "Scrum",
   "board-view-group-flow": "Канбан юхӑмӗ",
   "board-view-group-overview": "Пӗтӗмӗшле курӑм",
-  "board-view-group-communication": "Хутшӑну тата код"
+  "board-view-group-communication": "Хутшӑну тата код",
+  "copy-to-clipboard": "Алмаштару буферне копилес"
 }

@@ -2356,5 +2356,6 @@
   "board-view-group-scrum": "Scrum",
   "board-view-group-flow": "የKanban ፍሰት",
   "board-view-group-overview": "አጠቃላይ እይታ",
-  "board-view-group-communication": "ግንኙነት እና ኮድ"
+  "board-view-group-communication": "ግንኙነት እና ኮድ",
+  "copy-to-clipboard": "ወደ ቅንጥብ ሰሌዳ ቅዳ"
 }

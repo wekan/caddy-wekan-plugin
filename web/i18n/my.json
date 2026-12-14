@@ -2356,5 +2356,6 @@
   "board-view-group-scrum": "Scrum",
   "board-view-group-flow": "Kanban စီးဆင်းမှု",
   "board-view-group-overview": "ခြုံငုံသုံးသပ်ချက်",
-  "board-view-group-communication": "ဆက်သွယ်ရေးနှင့် ကုဒ်"
+  "board-view-group-communication": "ဆက်သွယ်ရေးနှင့် ကုဒ်",
+  "copy-to-clipboard": "ကလစ်ဘုတ်သို့ ကူးရန်"
 }

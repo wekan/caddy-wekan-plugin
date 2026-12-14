@@ -2356,5 +2356,6 @@
   "board-view-group-scrum": "Scrum",
   "board-view-group-flow": "Koule Kanban",
   "board-view-group-overview": "Apèsi",
-  "board-view-group-communication": "Kominikasyon ak kòd"
+  "board-view-group-communication": "Kominikasyon ak kòd",
+  "copy-to-clipboard": "Kopye nan papye-presse"
 }

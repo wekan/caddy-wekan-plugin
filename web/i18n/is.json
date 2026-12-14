@@ -2356,5 +2356,6 @@
   "board-view-group-scrum": "Scrum",
   "board-view-group-flow": "Kanban-flæði",
   "board-view-group-overview": "Yfirlit",
-  "board-view-group-communication": "Samskipti og kóði"
+  "board-view-group-communication": "Samskipti og kóði",
+  "copy-to-clipboard": "Afrita á klemmuspjald"
 }

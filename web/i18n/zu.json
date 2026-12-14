@@ -2356,5 +2356,6 @@
   "board-view-group-scrum": "Scrum",
   "board-view-group-flow": "Ukugeleza kweKanban",
   "board-view-group-overview": "Ukubuka konke",
-  "board-view-group-communication": "Ukuxhumana nekhodi"
+  "board-view-group-communication": "Ukuxhumana nekhodi",
+  "copy-to-clipboard": "Kopisha ku-clipboard"
 }

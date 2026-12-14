@@ -2356,5 +2356,6 @@
   "board-view-group-scrum": "Scrum",
   "board-view-group-flow": "Ukugeleza kweKanban",
   "board-view-group-overview": "Umbono jikelele",
-  "board-view-group-communication": "Ukuxhumana lekhodi"
+  "board-view-group-communication": "Ukuxhumana lekhodi",
+  "copy-to-clipboard": "Kopela ebhodini lokukopa"
 }

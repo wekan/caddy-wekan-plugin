@@ -2356,5 +2356,6 @@
   "board-view-group-scrum": "Scrum",
   "board-view-group-flow": "Daloy ng Kanban",
   "board-view-group-overview": "Pangkalahatang-tanaw",
-  "board-view-group-communication": "Komunikasyon at code"
+  "board-view-group-communication": "Komunikasyon at code",
+  "copy-to-clipboard": "Kopyahin sa clippisara"
 }

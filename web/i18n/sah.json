@@ -2356,5 +2356,6 @@
   "board-view-group-scrum": "Scrum",
   "board-view-group-flow": "Kanban агыма",
   "board-view-group-overview": "Уопсай көрүү",
-  "board-view-group-communication": "Кэпсэтии уонна куод"
+  "board-view-group-communication": "Кэпсэтии уонна куод",
+  "copy-to-clipboard": "Көһөрбүтү харайар сиргэ төгүллээ"
 }

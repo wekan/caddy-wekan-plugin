@@ -2356,5 +2356,6 @@
   "board-view-group-scrum": "Scrum",
   "board-view-group-flow": "Kanban ஓட்டம்",
   "board-view-group-overview": "கண்ணோட்டம்",
-  "board-view-group-communication": "தகவல்தொடர்பு மற்றும் குறியீடு"
+  "board-view-group-communication": "தகவல்தொடர்பு மற்றும் குறியீடு",
+  "copy-to-clipboard": "கிளிப்போர்டுக்கு நகலெடு"
 }

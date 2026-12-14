@@ -2356,5 +2356,6 @@
   "board-view-group-scrum": "Scrum",
   "board-view-group-flow": "Sreabhadh Kanban",
   "board-view-group-overview": "Forbhreathnú",
-  "board-view-group-communication": "Cumarsáid agus cód"
+  "board-view-group-communication": "Cumarsáid agus cód",
+  "copy-to-clipboard": "Cóipeáil chuig an ngearrthaisce"
 }

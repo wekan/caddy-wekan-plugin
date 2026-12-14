@@ -2356,5 +2356,6 @@
   "board-view-group-scrum": "Scrum",
   "board-view-group-flow": "Uruzi rwa Kanban",
   "board-view-group-overview": "Incamake",
-  "board-view-group-communication": "Itumanaho na kode"
+  "board-view-group-communication": "Itumanaho na kode",
+  "copy-to-clipboard": "Koporora mu bubiko bw'ivyandukuwe"
 }

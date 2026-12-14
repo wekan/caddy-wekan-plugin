@@ -2356,5 +2356,6 @@
   "board-view-group-scrum": "Scrum",
   "board-view-group-flow": "Kanban ohtli",
   "board-view-group-overview": "Nochi tlachiyaliztli",
-  "board-view-group-communication": "Nenotzaliztli ihuan tlahtolmachiyotl"
+  "board-view-group-communication": "Nenotzaliztli ihuan tlahtolmachiyotl",
+  "copy-to-clipboard": "Xiccopina ipan tlahcuilolpetlacalli"
 }

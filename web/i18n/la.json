@@ -2356,5 +2356,6 @@
   "board-view-group-scrum": "Scrum",
   "board-view-group-flow": "Fluxus Kanban",
   "board-view-group-overview": "Conspectus",
-  "board-view-group-communication": "Communicatio et codex"
+  "board-view-group-communication": "Communicatio et codex",
+  "copy-to-clipboard": "Copia in memoriam temporariam"
 }

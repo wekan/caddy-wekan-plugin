@@ -2356,5 +2356,6 @@
   "board-view-group-scrum": "Scrum",
   "board-view-group-flow": "Kanban ਵਹਾਅ",
   "board-view-group-overview": "ਸੰਖੇਪ ਜਾਣਕਾਰੀ",
-  "board-view-group-communication": "ਸੰਚਾਰ ਅਤੇ ਕੋਡ"
+  "board-view-group-communication": "ਸੰਚਾਰ ਅਤੇ ਕੋਡ",
+  "copy-to-clipboard": "ਕਲਿੱਪਬੋਰਡ 'ਤੇ ਕਾਪੀ ਕਰੋ"
 }

@@ -2356,5 +2356,6 @@
   "board-view-group-scrum": "Scrum",
   "board-view-group-flow": "Phallo ya Kanban",
   "board-view-group-overview": "Kakaretšo",
-  "board-view-group-communication": "Poledišano le khoutu"
+  "board-view-group-communication": "Poledišano le khoutu",
+  "copy-to-clipboard": "Kopolla klipibotong"
 }

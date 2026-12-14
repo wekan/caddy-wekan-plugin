@@ -2361,5 +2361,6 @@
   "board-view-group-scrum": "Scrum",
   "board-view-group-flow": "Kanban folyamat",
   "board-view-group-overview": "Áttekintés",
-  "board-view-group-communication": "Kommunikáció és kód"
+  "board-view-group-communication": "Kommunikáció és kód",
+  "copy-to-clipboard": "Másolás a vágólapra"
 }

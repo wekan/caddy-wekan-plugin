@@ -2356,5 +2356,6 @@
   "board-view-group-scrum": "Scrum",
   "board-view-group-flow": "Qulqulka Kanban",
   "board-view-group-overview": "Ilaalcha waliigalaa",
-  "board-view-group-communication": "Quunnamtii fi koodii"
+  "board-view-group-communication": "Quunnamtii fi koodii",
+  "copy-to-clipboard": "Gara gabatee waraabbiitti waraabi"
 }

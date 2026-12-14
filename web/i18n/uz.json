@@ -2356,5 +2356,6 @@
   "board-view-group-scrum": "Scrum",
   "board-view-group-flow": "Kanban oqimi",
   "board-view-group-overview": "Umumiy ko'rinish",
-  "board-view-group-communication": "Muloqot va kod"
+  "board-view-group-communication": "Muloqot va kod",
+  "copy-to-clipboard": "Vaqtinchalik xotiraga nusxalash"
 }

@@ -2356,5 +2356,6 @@
   "board-view-group-scrum": "スクラム",
   "board-view-group-flow": "カンバンフロー",
   "board-view-group-overview": "概要",
-  "board-view-group-communication": "コミュニケーションとコード"
+  "board-view-group-communication": "コミュニケーションとコード",
+  "copy-to-clipboard": "クリップボードにコピー"
 }

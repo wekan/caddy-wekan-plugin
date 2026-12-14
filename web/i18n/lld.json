@@ -2356,5 +2356,6 @@
   "board-view-group-scrum": "Scrum",
   "board-view-group-flow": "Flus Kanban",
   "board-view-group-overview": "Prospet",
-  "board-view-group-communication": "Comunicazion y codesc"
+  "board-view-group-communication": "Comunicazion y codesc",
+  "copy-to-clipboard": "Copië tla memoria provisoria"
 }

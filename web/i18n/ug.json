@@ -2356,5 +2356,6 @@
   "board-view-group-scrum": "Scrum",
   "board-view-group-flow": "Kanban ئېقىمى",
   "board-view-group-overview": "ئومۇمىي كۆرۈنۈش",
-  "board-view-group-communication": "ئالاقە ۋە كود"
+  "board-view-group-communication": "ئالاقە ۋە كود",
+  "copy-to-clipboard": "چاپلاش تاختىسىغا كۆچۈرۈش"
 }

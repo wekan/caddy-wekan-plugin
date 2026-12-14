@@ -2356,5 +2356,6 @@
   "board-view-group-scrum": "Scrum",
   "board-view-group-flow": "Tafega Kanban",
   "board-view-group-overview": "Aotelega",
-  "board-view-group-communication": "Fesootaiga ma tulafono faapolokalame"
+  "board-view-group-communication": "Fesootaiga ma tulafono faapolokalame",
+  "copy-to-clipboard": "Kopi i le laupapa kopi"
 }

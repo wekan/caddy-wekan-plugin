@@ -2356,5 +2356,6 @@
   "board-view-group-scrum": "Scrum",
   "board-view-group-flow": "Kanban հոսք",
   "board-view-group-overview": "Ընդհանուր տեսք",
-  "board-view-group-communication": "Հաղորդակցություն և կոդ"
+  "board-view-group-communication": "Հաղորդակցություն և կոդ",
+  "copy-to-clipboard": "Պատճենել սեղմատախտակին"
 }

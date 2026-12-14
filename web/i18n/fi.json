@@ -2356,5 +2356,6 @@
   "board-view-group-scrum": "Scrum",
   "board-view-group-flow": "Kanban-virtaus",
   "board-view-group-overview": "Yleiskatsaus",
-  "board-view-group-communication": "Viestintä ja koodi"
+  "board-view-group-communication": "Viestintä ja koodi",
+  "copy-to-clipboard": "Kopioi leikepöydälle"
 }

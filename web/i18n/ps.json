@@ -2356,5 +2356,6 @@
   "board-view-group-scrum": "Scrum",
   "board-view-group-flow": "د Kanban جریان",
   "board-view-group-overview": "عمومي کتنه",
-  "board-view-group-communication": "اړیکې او کوډ"
+  "board-view-group-communication": "اړیکې او کوډ",
+  "copy-to-clipboard": "کليپبورډ ته کاپي کړئ"
 }

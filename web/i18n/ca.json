@@ -2356,5 +2356,6 @@
   "board-view-group-scrum": "Scrum",
   "board-view-group-flow": "Flux Kanban",
   "board-view-group-overview": "Visió general",
-  "board-view-group-communication": "Comunicació i codi"
+  "board-view-group-communication": "Comunicació i codi",
+  "copy-to-clipboard": "Copia al porta-retalls"
 }

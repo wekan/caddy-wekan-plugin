@@ -2356,5 +2356,6 @@
   "board-view-group-scrum": "Scrum",
   "board-view-group-flow": "Luồng Kanban",
   "board-view-group-overview": "Tổng quan",
-  "board-view-group-communication": "Giao tiếp và mã nguồn"
+  "board-view-group-communication": "Giao tiếp và mã nguồn",
+  "copy-to-clipboard": "Sao chép vào bộ nhớ tạm"
 }

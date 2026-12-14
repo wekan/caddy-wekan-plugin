@@ -2356,5 +2356,6 @@
   "board-view-group-scrum": "Scrum",
   "board-view-group-flow": "Kanban རྒྱུན",
   "board-view-group-overview": "སྤྱི་ཁོག",
-  "board-view-group-communication": "འབྲེལ་གཏུག་དང་ཨང་རྟགས"
+  "board-view-group-communication": "འབྲེལ་གཏུག་དང་ཨང་རྟགས",
+  "copy-to-clipboard": "དྲས་སྦྱར་པང་དུ་ངོ་བཤུས།"
 }

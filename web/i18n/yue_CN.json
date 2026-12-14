@@ -2356,5 +2356,6 @@
   "board-view-group-scrum": "Scrum",
   "board-view-group-flow": "Kanban 流程",
   "board-view-group-overview": "概覽",
-  "board-view-group-communication": "溝通同代碼"
+  "board-view-group-communication": "溝通同代碼",
+  "copy-to-clipboard": "复制到剪贴板"
 }

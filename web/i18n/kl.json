@@ -2356,5 +2356,6 @@
   "board-view-group-scrum": "Scrum",
   "board-view-group-flow": "Kanban kuuttoq",
   "board-view-group-overview": "Takussutissaq tamakkiisoq",
-  "board-view-group-communication": "Attaveqarneq kodilu"
+  "board-view-group-communication": "Attaveqarneq kodilu",
+  "copy-to-clipboard": "Kopiiffimmut kopieruk"
 }

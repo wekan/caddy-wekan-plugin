@@ -2356,5 +2356,6 @@
   "board-view-group-scrum": "Scrum",
   "board-view-group-flow": "Qulqulka Kanban",
   "board-view-group-overview": "Dulmar guud",
-  "board-view-group-communication": "Isgaarsiin iyo kood"
+  "board-view-group-communication": "Isgaarsiin iyo kood",
+  "copy-to-clipboard": "Ku koobi sabuuradda nuqulka"
 }

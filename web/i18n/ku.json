@@ -2356,5 +2356,6 @@
   "board-view-group-scrum": "Scrum",
   "board-view-group-flow": "Herikîna Kanban",
   "board-view-group-overview": "Nêrîna giştî",
-  "board-view-group-communication": "Ragihandin û kod"
+  "board-view-group-communication": "Ragihandin û kod",
+  "copy-to-clipboard": "Li panoyê kopî bike"
 }

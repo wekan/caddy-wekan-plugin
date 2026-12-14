@@ -2356,5 +2356,6 @@
   "board-view-group-scrum": "Scrum",
   "board-view-group-flow": "Kanban ნაკადი",
   "board-view-group-overview": "მიმოხილვა",
-  "board-view-group-communication": "კომუნიკაცია და კოდი"
+  "board-view-group-communication": "კომუნიკაცია და კოდი",
+  "copy-to-clipboard": "ბუფერში კოპირება"
 }

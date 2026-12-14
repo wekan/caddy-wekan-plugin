@@ -2356,5 +2356,6 @@
   "board-view-group-scrum": "Scrum",
   "board-view-group-flow": "Kanban tok",
   "board-view-group-overview": "Pregled",
-  "board-view-group-communication": "Komunikacija i kod"
+  "board-view-group-communication": "Komunikacija i kod",
+  "copy-to-clipboard": "Kopiraj u međuspremnik"
 }

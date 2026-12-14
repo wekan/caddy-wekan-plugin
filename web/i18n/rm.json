@@ -2356,5 +2356,6 @@
   "board-view-group-scrum": "Scrum",
   "board-view-group-flow": "Flux Kanban",
   "board-view-group-overview": "Survista",
-  "board-view-group-communication": "Communicaziun e code"
+  "board-view-group-communication": "Communicaziun e code",
+  "copy-to-clipboard": "Copiar en l'archiv provisoric"
 }

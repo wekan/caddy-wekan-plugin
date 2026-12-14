@@ -2356,5 +2356,6 @@
   "board-view-group-scrum": "Scrum",
   "board-view-group-flow": "Iyi Kanban",
   "board-view-group-overview": "Nchịkọta",
-  "board-view-group-communication": "Nkwukọrịta na koodu"
+  "board-view-group-communication": "Nkwukọrịta na koodu",
+  "copy-to-clipboard": "Detuo na clipboard"
 }

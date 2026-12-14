@@ -2356,5 +2356,6 @@
   "board-view-group-scrum": "Scrum",
   "board-view-group-flow": "Okukulukuta kwa Kanban",
   "board-view-group-overview": "Okulaba okw'awamu",
-  "board-view-group-communication": "Empuliziganya ne koodi"
+  "board-view-group-communication": "Empuliziganya ne koodi",
+  "copy-to-clipboard": "Koppa eri clipboard"
 }

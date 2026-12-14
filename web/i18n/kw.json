@@ -2356,5 +2356,6 @@
   "board-view-group-scrum": "Scrum",
   "board-view-group-flow": "Livrans Kanban",
   "board-view-group-overview": "Gwel ollgemmyn",
-  "board-view-group-communication": "Kesklapp ha kod"
+  "board-view-group-communication": "Kesklapp ha kod",
+  "copy-to-clipboard": "Kopia dhe'n astel-gopi"
 }

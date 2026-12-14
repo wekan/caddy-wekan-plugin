@@ -2356,5 +2356,6 @@
   "board-view-group-scrum": "Scrum",
   "board-view-group-flow": "Sruth Kanban",
   "board-view-group-overview": "Foir-shealladh",
-  "board-view-group-communication": "Conaltradh is còd"
+  "board-view-group-communication": "Conaltradh is còd",
+  "copy-to-clipboard": "Dèan lethbhreac dhan bhòrd-gearraidh"
 }

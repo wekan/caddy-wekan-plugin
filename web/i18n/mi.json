@@ -2356,5 +2356,6 @@
   "board-view-group-scrum": "Scrum",
   "board-view-group-flow": "Rerenga Kanban",
   "board-view-group-overview": "Tirohanga whānui",
-  "board-view-group-communication": "Whakawhitiwhiti kōrero me te waehere"
+  "board-view-group-communication": "Whakawhitiwhiti kōrero me te waehere",
+  "copy-to-clipboard": "Tāruatia ki te papatopenga"
 }

@@ -2356,5 +2356,6 @@
   "board-view-group-scrum": "Scrum",
   "board-view-group-flow": "تدفق كانبان",
   "board-view-group-overview": "نظرة عامة",
-  "board-view-group-communication": "التواصل والشيفرة"
+  "board-view-group-communication": "التواصل والشيفرة",
+  "copy-to-clipboard": "نسخ إلى الحافظة"
 }

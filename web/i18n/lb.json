@@ -2356,5 +2356,6 @@
   "board-view-group-scrum": "Scrum",
   "board-view-group-flow": "Kanban-Floss",
   "board-view-group-overview": "Iwwersiicht",
-  "board-view-group-communication": "Kommunikatioun a Code"
+  "board-view-group-communication": "Kommunikatioun a Code",
+  "copy-to-clipboard": "In déi Zwischenablage kopéieren"
 }

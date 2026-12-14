@@ -2356,5 +2356,6 @@
   "board-view-group-scrum": "Scrum",
   "board-view-group-flow": "Mtiririko wa Kanban",
   "board-view-group-overview": "Muhtasari",
-  "board-view-group-communication": "Mawasiliano na msimbo"
+  "board-view-group-communication": "Mawasiliano na msimbo",
+  "copy-to-clipboard": "Nakili kwenye ubao wa kunakili"
 }

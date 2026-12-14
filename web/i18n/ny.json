@@ -2356,5 +2356,6 @@
   "board-view-group-scrum": "Scrum",
   "board-view-group-flow": "Kayendedwe ka Kanban",
   "board-view-group-overview": "Chidule",
-  "board-view-group-communication": "Kulankhulana ndi khodi"
+  "board-view-group-communication": "Kulankhulana ndi khodi",
+  "copy-to-clipboard": "Koperani ku bolodi lokopera"
 }

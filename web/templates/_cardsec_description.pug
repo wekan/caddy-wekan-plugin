@@ -3,7 +3,7 @@
   whoever may change the card but a Worker, the pencil - and the text -
   open descriptionForm, whose fields are on the page only while open.
 if .DescriptionShown
-  .card-details-group.card-details-group-description
+  .card-details-group.card-details-group-description(data-copy-code-label="{{t $.L `copy-to-clipboard`}}")
     if .DescriptionTitle
       h3.card-details-item-title
         i.fa.fa-file-text-o

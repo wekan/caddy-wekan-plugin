@@ -2356,5 +2356,6 @@
   "board-view-group-scrum": "Scrum",
   "board-view-group-flow": "Канбан агымы",
   "board-view-group-overview": "Сереп",
-  "board-view-group-communication": "Байланыш жана код"
+  "board-view-group-communication": "Байланыш жана код",
+  "copy-to-clipboard": "Алмашуу буферине көчүрүү"
 }

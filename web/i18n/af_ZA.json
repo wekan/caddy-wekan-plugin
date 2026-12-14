@@ -2356,5 +2356,6 @@
   "board-view-group-scrum": "Scrum",
   "board-view-group-flow": "Kanban-vloei",
   "board-view-group-overview": "Oorsig",
-  "board-view-group-communication": "Kommunikasie en kode"
+  "board-view-group-communication": "Kommunikasie en kode",
+  "copy-to-clipboard": "Kopieer na knipbord"
 }

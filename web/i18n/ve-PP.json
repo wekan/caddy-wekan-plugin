@@ -2356,5 +2356,6 @@
   "board-view-group-scrum": "Scrum",
   "board-view-group-flow": "Kanban-voda",
   "board-view-group-overview": "Ülevaiduz",
-  "board-view-group-communication": "Ühtenzoitand da kod"
+  "board-view-group-communication": "Ühtenzoitand da kod",
+  "copy-to-clipboard": "Kopirui buferha"
 }

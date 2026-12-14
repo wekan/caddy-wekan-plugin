@@ -2356,5 +2356,6 @@
   "board-view-group-scrum": "Scrum",
   "board-view-group-flow": "Kanban-streymur",
   "board-view-group-overview": "Yvirlit",
-  "board-view-group-communication": "Samskifti og kota"
+  "board-view-group-communication": "Samskifti og kota",
+  "copy-to-clipboard": "Avrita á setiborðið"
 }

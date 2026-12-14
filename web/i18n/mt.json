@@ -2356,5 +2356,6 @@
   "board-view-group-scrum": "Scrum",
   "board-view-group-flow": "Fluss Kanban",
   "board-view-group-overview": "Ħarsa ġenerali",
-  "board-view-group-communication": "Komunikazzjoni u kodiċi"
+  "board-view-group-communication": "Komunikazzjoni u kodiċi",
+  "copy-to-clipboard": "Ikkopja għal clipboard"
 }

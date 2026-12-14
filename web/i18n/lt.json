@@ -2356,5 +2356,6 @@
   "board-view-group-scrum": "Scrum",
   "board-view-group-flow": "Kanban srautas",
   "board-view-group-overview": "Apžvalga",
-  "board-view-group-communication": "Komunikacija ir kodas"
+  "board-view-group-communication": "Komunikacija ir kodas",
+  "copy-to-clipboard": "Kopijuoti į iškarpinę"
 }

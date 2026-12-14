@@ -2356,5 +2356,6 @@
   "board-view-group-scrum": "Scrum",
   "board-view-group-flow": "Канбан урасхал",
   "board-view-group-overview": "Ерэнхы тойм",
-  "board-view-group-communication": "Харилсаа ба код"
+  "board-view-group-communication": "Харилсаа ба код",
+  "copy-to-clipboard": "Самбарта хуулха"
 }

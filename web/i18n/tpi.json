@@ -2356,5 +2356,6 @@
   "board-view-group-scrum": "Scrum",
   "board-view-group-flow": "Wara bilong Kanban",
   "board-view-group-overview": "Lukluk long olgeta",
-  "board-view-group-communication": "Toktok na kod"
+  "board-view-group-communication": "Toktok na kod",
+  "copy-to-clipboard": "Kopim i go long klipbot"
 }

@@ -2356,5 +2356,6 @@
   "board-view-group-scrum": "Scrum",
   "board-view-group-flow": "Llif Kanban",
   "board-view-group-overview": "Trosolwg",
-  "board-view-group-communication": "Cyfathrebu a chod"
+  "board-view-group-communication": "Cyfathrebu a chod",
+  "copy-to-clipboard": "Copïo i'r clipfwrdd"
 }
