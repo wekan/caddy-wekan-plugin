@@ -1009,10 +1009,19 @@ func gitLabPlanning(rows []map[string]any, sprint bool) map[string]jsObject {
 	result := map[string]jsObject{}
 	ids := make(map[string]int64)
 	used := make(map[int64]bool)
+	iids := make(map[string]int64)
+	reservedIIDs := make(map[int64]bool)
 	for _, row := range rows {
 		source := asM(row["provenance"])
+		if strOf(source["system"]) != "gitlab" {
+			continue
+		}
+		if iid, err := strconv.ParseInt(strOf(source["gitlabIID"]), 10, 54); err == nil && iid > 0 {
+			iids[strOf(row["_id"])] = iid
+			reservedIIDs[iid] = true
+		}
 		id, err := strconv.ParseInt(strOf(source["recordId"]), 10, 54)
-		if strOf(source["system"]) == "gitlab" && err == nil && id > 0 && !used[id] {
+		if err == nil && id > 0 && !used[id] {
 			ids[strOf(row["_id"])] = id
 			used[id] = true
 		}
@@ -1028,10 +1037,13 @@ func gitLabPlanning(rows []map[string]any, sprint bool) map[string]jsObject {
 			id = next
 			next++
 		}
-		iid := id
-		source := asM(row["provenance"])
-		if preserved, err := strconv.ParseInt(strOf(source["gitlabIID"]), 10, 54); strOf(source["system"]) == "gitlab" && err == nil && preserved > 0 {
-			iid = preserved
+		iid := iids[strOf(row["_id"])]
+		if iid == 0 {
+			iid = id
+			for reservedIIDs[iid] {
+				iid++
+			}
+			reservedIIDs[iid] = true
 		}
 		fields := jsObject{{"id", id}, {"iid", iid}, {"title", strOf(row["name"])}}
 		if sprint {
