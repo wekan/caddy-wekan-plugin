@@ -1216,7 +1216,7 @@ func (s *Server) boardPage(w http.ResponseWriter, r *http.Request, u *User) {
 	for _, lane := range lanes {
 		for _, list := range lane.Lists {
 			for _, card := range list.Cards {
-				if parentIDs[card.ID] && (!restrictedParentView || slices.Contains(card.Assignees, viewer.ID)) {
+				if (parentIDs[card.ID] || query.Get("parent") == card.ID) && (!restrictedParentView || slices.Contains(card.Assignees, viewer.ID)) {
 					parentChoices = append(parentChoices, card)
 					delete(parentIDs, card.ID)
 					if query.Get("parent") == card.ID {
