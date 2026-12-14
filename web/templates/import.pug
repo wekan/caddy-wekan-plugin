@@ -178,7 +178,8 @@
         button.js-trello-people(type="button") {{t $.L "import-map-members"}}
         .js-trello-mapping-fields(hidden, data-username="{{t $.L `username`}}")
         p.warning.js-trello-mapping-error(hidden, role="alert") {{t $.L "import-scoped-failed"}}
-        button.primary.wide.js-import-without-mapping(type="submit") {{t $.L "import"}}
+        button.primary.wide(type="submit") {{t $.L "import"}}
+        button.primary.wide.js-import-without-mapping.js-trello-skip-mapping(type="submit", name="skipMapping", value="1") {{t $.L "import-without-mapping-members"}}
       else if .General
         input.primary.wide(type="submit", value="{{t $.L `import`}}")
         button.primary.wide.js-import-without-mapping(type="submit", name="skipMapping", value="1") {{t $.L "import-without-mapping-members"}}

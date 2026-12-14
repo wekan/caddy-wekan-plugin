@@ -437,6 +437,9 @@ func (s *Server) importTrelloPage(w http.ResponseWriter, r *http.Request, u *Use
 	if r.FormValue("membersMode") == "" {
 		mode = "map"
 	}
+	if r.FormValue("skipMapping") == "1" {
+		mode, selected = "placeholder", nil
+	}
 	created, status := s.saveTrelloBoards(r, u, boards, mode, selected)
 	if status != http.StatusOK {
 		fail(status)
