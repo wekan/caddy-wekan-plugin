@@ -1318,7 +1318,7 @@
           button.primary.wide.left.js-submit-date(type="submit") {{t $.L "save"}}
           button.js-delete-date.negate.wide.right(type="button") {{t $.L "delete"}}
   if .Card
-    if .CanEdit
+    if .CanEditCardLabels
       //- WeKan's cardLabelsPopup: each label of the board, on the card or off.
       template.js-pop-over-template(data-pop="card-labels", data-title="{{t $.L `cardLabelsPopup-title`}}")
         ul.edit-labels-pop-over
@@ -1326,8 +1326,9 @@
             li.js-card-label-item
               form(method="post", action="/b/{{$.Board.ID}}/cards/{{$.Card.ID}}/labels/{{.ID}}", up-submit, up-target=".board-wrapper")
                 button.card-label.card-label-selectable.js-select-label(type="submit", class="card-label-{{.Color}}{{if .Selected}} active{{end}}") {{.Name}}{{if .Selected}} ✓{{end}}
-        if .IsBoardAdmin
+        if .CanCreateCardLabel
           a.quiet-button.full.js-add-label(href="#") {{t $.L "createLabelPopup-title"}}
+    if .CanEdit
       //- WeKan's createLabelPopup: a name and a color.
       template.js-pop-over-template(data-pop="create-label", data-title="{{t $.L `createLabelPopup-title`}}")
         form.create-label(method="post", action="/b/{{.Board.ID}}/labels", up-submit, up-target=".board-wrapper")

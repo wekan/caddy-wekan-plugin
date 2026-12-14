@@ -1749,7 +1749,18 @@ func (s *Server) boardPage(w http.ResponseWriter, r *http.Request, u *User) {
 			data["Vote"] = vote
 			data["Poker"] = s.cardPoker(r.Context(), b, u, c.ID, lang)
 			data["People"] = s.cardPeople(r.Context(), b, u, &c)
-			data["CardLabels"] = cardLabels(b, &c)
+			if c.Type == "cardType-linkedCard" {
+				if target, _, source := s.flowCardSource(r.Context(), &c, rawCard, viewer); target != nil {
+					data["CardLabels"] = cardLabels(source, target)
+					data["CanEditCardLabels"] = data["CanModifyCard"] == true &&
+						source.WritableIn(r.Context(), s, u, "write", target)
+					data["CanCreateCardLabel"] = source.ID == b.ID && b.AdminOf(u.ID)
+				}
+			} else {
+				data["CardLabels"] = cardLabels(b, &c)
+				data["CanEditCardLabels"] = data["CanEdit"]
+				data["CanCreateCardLabel"] = data["IsBoardAdmin"]
+			}
 			data["TargetBoards"] = s.targetBoards(r, u, b)
 			data["Lists"], data["Swimlanes"] = s.boardPlaces(r, b.ID)
 			data["LabelPalette"] = labelPalette

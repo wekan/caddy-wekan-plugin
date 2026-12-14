@@ -810,15 +810,38 @@ func (s *Server) toggleCardLabelPage(w http.ResponseWriter, r *http.Request, u *
 		return
 	}
 	id, label := r.PathValue("card"), r.PathValue("label")
-	labelIndex := slices.IndexFunc(b.Labels, func(l Label) bool { return l.ID == label })
+	var raw bson.M
 	var c Card
-	if !validID(id) || s.db.Collection("cards").FindOne(r.Context(), bson.M{"_id": eq(id), "boardId": b.ID}).Decode(&c) != nil ||
-		labelIndex < 0 {
+	ctx := r.Context()
+	if !validID(id) || s.db.Collection("cards").FindOne(ctx, bson.M{"_id": eq(id), "boardId": b.ID}).Decode(&raw) != nil {
+		http.Error(w, "not found", http.StatusNotFound)
+		return
+	}
+	encoded, err := bson.Marshal(raw)
+	if err != nil || bson.Unmarshal(encoded, &c) != nil {
 		http.Error(w, "not found", http.StatusNotFound)
 		return
 	}
 	if !b.WritableIn(r.Context(), s, u, "write", &c) {
 		http.Error(w, "your role on this board cannot change it", http.StatusForbidden)
+		return
+	}
+	viewBoard := b
+	if c.Type == "cardType-linkedCard" {
+		target, _, source := s.flowCardSource(ctx, &c, raw, u)
+		if target == nil {
+			http.Error(w, "not found", http.StatusNotFound)
+			return
+		}
+		if !source.WritableIn(ctx, s, u, "write", target) {
+			http.Error(w, "your role on this board cannot change it", http.StatusForbidden)
+			return
+		}
+		c, b = *target, source
+	}
+	labelIndex := slices.IndexFunc(b.Labels, func(l Label) bool { return l.ID == label })
+	if labelIndex < 0 {
+		http.Error(w, "not found", http.StatusNotFound)
 		return
 	}
 	update, kind := bson.M{"$addToSet": bson.M{"labelIds": label}}, "addedLabel"
@@ -835,7 +858,10 @@ func (s *Server) toggleCardLabelPage(w http.ResponseWriter, r *http.Request, u *
 	}
 	s.activity(r.Context(), u.ID, kind, bson.M{"boardId": b.ID, "cardId": c.ID, "labelId": label, "labelName": name, "listId": c.ListID, "swimlaneId": c.SwimlaneID})
 	s.hub.publishFrom(b.ID, "board-changed", r.Header.Get("X-Weddy-Page"))
-	http.Redirect(w, r, "/b/"+b.ID+"/"+b.Slug+"/"+c.ID, http.StatusSeeOther)
+	if viewBoard.ID != b.ID {
+		s.hub.publishFrom(viewBoard.ID, "board-changed", r.Header.Get("X-Weddy-Page"))
+	}
+	http.Redirect(w, r, "/b/"+viewBoard.ID+"/"+viewBoard.Slug+"/"+id, http.StatusSeeOther)
 }
 
 // createLabelPage is WeKan's createLabelPopup: a board admin adds a label
