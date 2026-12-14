@@ -552,6 +552,8 @@ func (g *generalImport) cards(b *Board, tasks []any, columns []string, doc any) 
 					card[key] = bson.A{}
 				}
 			}
+		}
+		if g.source == "openproject" || g.source == "asana" {
 			if complete, ok := jsGet(task, "due_complete").(bool); ok {
 				card["dueComplete"] = complete
 			}

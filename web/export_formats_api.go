@@ -1341,6 +1341,9 @@ func formatAsana(d extBoard) any {
 
 	for _, i := range d.Items {
 		closed := isClosedList(i.ListTitle)
+		if i.PortableDueComplete != nil {
+			closed = *i.PortableDueComplete
+		}
 		a := asanaTask{GID: i.CardID, Name: i.Title, Notes: i.Description, Completed: closed, DueOn: i.DueAt, StartOn: i.StartAt,
 			CreatedAt: i.CreatedAt, Memberships: []asanaSection{{Section: asanaSectionName{Name: i.ListTitle}}}, Tags: []ghLabel{}}
 		for _, id := range blockers[i.CardID] {

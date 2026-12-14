@@ -464,6 +464,9 @@ func parseAsana(data any) (jsObject, error) {
 		if minutes, ok := jsToNumber(jsGet(t, "actual_time_minutes")); ok && minutes > 0 && !isInf(minutes/0.6) {
 			o.set("spent_hours", jsRound(minutes/0.6)/100)
 		}
+		if complete, ok := jsGet(t, "completed").(bool); ok {
+			o.set("due_complete", complete)
+		}
 		if jsTruthy(jsGet(t, "completed")) {
 			v, def = jsLookup(t, "completed_at")
 			o.setDefined("date_end", v, def)
