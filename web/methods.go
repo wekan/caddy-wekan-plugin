@@ -41,7 +41,8 @@ func (s *Server) methods() map[string]methodFunc {
 		"cards.unsetPokerEstimation":        s.methodUnsetPokerEstimation,
 		"cards.setPokerEstimation":          s.methodSetPokerEstimation,
 		"cards.setPokerQuestion":            s.methodSetPokerQuestion,
-		"cards.unsetVote":                   s.methodUnsetVote,
+		"cards.unsetPoker":                  s.methodUnsetVoting("poker"),
+		"cards.unsetVote":                   s.methodUnsetVoting("vote"),
 		"cards.setVoteQuestion":             s.methodSetVoteQuestion,
 		"cards.pokerVote":                   s.methodPokerVote,
 		"setListCollapsedState":             s.methodSetListCollapsedState,
@@ -353,16 +354,18 @@ func (s *Server) methodSetVoteQuestion(r *http.Request, u *User, args []json.Raw
 	}})
 }
 
-func (s *Server) methodUnsetVote(r *http.Request, u *User, args []json.RawMessage) (any, error) {
-	cardID, err := stringArg(args, 0)
-	if err != nil || len(args) != 1 {
-		return nil, &methodError{"Match.Error", "Expected a card ID"}
+func (s *Server) methodUnsetVoting(field string) methodFunc {
+	return func(r *http.Request, u *User, args []json.RawMessage) (any, error) {
+		cardID, err := stringArg(args, 0)
+		if err != nil || len(args) != 1 {
+			return nil, &methodError{"Match.Error", "Expected a card ID"}
+		}
+		now := time.Now().UTC()
+		return s.saveCardVotingSettings(r, u, cardID, bson.M{
+			"$unset": bson.M{field: ""},
+			"$set":   bson.M{"modifiedAt": now, "dateLastActivity": now},
+		})
 	}
-	now := time.Now().UTC()
-	return s.saveCardVotingSettings(r, u, cardID, bson.M{
-		"$unset": bson.M{"vote": ""},
-		"$set":   bson.M{"modifiedAt": now, "dateLastActivity": now},
-	})
 }
 
 func (s *Server) saveCardVotingSettings(r *http.Request, u *User, cardID string, update bson.M) (any, error) {
