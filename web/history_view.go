@@ -59,6 +59,9 @@ func historyViewLabel(lang string, row, content map[string]any) string {
 		}
 	case "deletedAt":
 		if docString(row, "group") == "lifecycle" && (entity == "card" || entity == "list" || entity == "swimlane") {
+			if after, _ := row["newContent"].(map[string]any); docString(after, "field") == "deletedAt" && after["value"] == nil {
+				return tr(lang, "history-change-restored")
+			}
 			return tr(lang, "history-change-removed")
 		}
 	case "archived":
