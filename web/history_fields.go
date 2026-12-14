@@ -443,7 +443,7 @@ func historySelector(filter bson.M) (bson.M, error) {
 	// Build the selector from fixed keys. A caller supplies only the operands.
 	for _, key := range [...]string{
 		"_id", "boardId", "listId", "swimlaneId", "cardId", "checklistId", "deletedAt", "archived",
-		"type", "text", "isFinished", "archiveCascadePending", "parentId", "parentIds.1",
+		"type", "text", "title", "isFinished", "archiveCascadePending", "parentId", "parentIds.1",
 	} {
 		value, exists := filter[key]
 		if !exists {

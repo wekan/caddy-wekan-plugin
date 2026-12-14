@@ -760,13 +760,32 @@ func (s *Server) performAction(ctx context.Context, a bson.M, act bson.M) error 
 		if s.db.Collection("checklists").FindOne(ctx, bson.M{"cardId": c.ID, "title": eq(docString(act, "checklistName"))}).Decode(&cl) != nil {
 			return nil // #5283: no such checklist on the card - nothing to do
 		}
-		filter := bson.M{"checklistId": cl.ID}
+		finished := strings.HasPrefix(kind, "check")
+		filter := bson.M{"checklistId": eq(cl.ID), "cardId": eq(c.ID), "isFinished": bson.M{"$ne": finished}}
+		if !finished {
+			filter["isFinished"] = true
+		}
 		if strings.HasSuffix(kind, "Item") {
 			filter["title"] = eq(docString(act, "checkItemName"))
 		}
-		_, err := s.db.Collection("checklistItems").UpdateMany(ctx, filter, bson.M{"$set": bson.M{"isFinished": strings.HasPrefix(kind, "check")}})
+		items := s.db.Collection("checklistItems")
+		cursor, err := items.Find(ctx, filter)
+		if err != nil {
+			return err
+		}
+		var changed []bson.M
+		if err := cursor.All(ctx, &changed); err != nil {
+			return err
+		}
+		for _, item := range changed {
+			filter["_id"] = eq(docString(item, "_id"))
+			if _, err := s.entityUpdateOne(ctx, docString(a, "userId"), "checklistItem", filter,
+				bson.M{"$set": bson.M{"isFinished": finished}}); err != nil {
+				return err
+			}
+		}
 		s.hub.publish(c.BoardID, "board-changed")
-		return err
+		return nil
 	case "addChecklist", "addChecklistWithItems":
 		id := randomID()
 		title := substituteVars(docString(act, "checklistName"), vars)
