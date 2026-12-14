@@ -540,12 +540,17 @@ func (s *Server) applyHistoryRow(ctx context.Context, row map[string]any, direct
 			content = map[string]any{"field": "wipLimit", "value": nil}
 		}
 	}
-	if docString(row, "entityType") == "checklist" &&
-		docString(row, "group") == "checklists" && docString(row, "changeType") == "removed" {
-		if direction == "redo" {
-			content, _ = row["previousContent"].(map[string]any)
+	if docString(row, "entityType") == "checklist" && docString(row, "group") == "checklists" {
+		switch docString(row, "changeType") {
+		case "added":
+			if direction != "restore" {
+				snapshot, _ := row["newContent"].(map[string]any)
+				return s.replayChecklistLifecycle(ctx, row, snapshot, direction == "undo", true)
+			}
+		case "removed":
+			snapshot, _ := row["previousContent"].(map[string]any)
+			return s.replayChecklistLifecycle(ctx, row, snapshot, direction == "redo", false)
 		}
-		return s.replayRemovedChecklist(ctx, row, content, direction)
 	}
 	if commentLifecycleHistoryRow(row) {
 		added := docString(row, "changeType") == "added"
@@ -1063,7 +1068,7 @@ func (s *Server) replayCommentLifecycle(ctx context.Context, row, content map[st
 	return err == nil
 }
 
-func (s *Server) replayRemovedChecklist(ctx context.Context, row, content map[string]any, direction string) bool {
+func (s *Server) replayChecklistLifecycle(ctx context.Context, row, content map[string]any, remove, added bool) bool {
 	doc, _ := content["document"].(map[string]any)
 	id, boardID, cardID := docString(row, "entityId"), docString(row, "boardId"), docString(row, "cardId")
 	if !validID(id) || !validID(boardID) || !validID(cardID) ||
@@ -1075,8 +1080,8 @@ func (s *Server) replayRemovedChecklist(ctx context.Context, row, content map[st
 	}
 	checklist := checklistRestoreDocument(doc, id, boardID, cardID)
 	savedItems, ok := doc["items"].([]any)
-	if checklist == nil || !ok || s.findDoc(ctx, "cards", bson.M{"_id": eq(cardID), "boardId": eq(boardID), "deletedAt": nil}) == nil ||
-		(direction != "redo" && s.findDoc(ctx, "checklists", bson.M{"_id": eq(id)}) != nil) {
+	if checklist == nil || (!added && !ok) || s.findDoc(ctx, "cards", bson.M{"_id": eq(cardID), "boardId": eq(boardID), "deletedAt": nil}) == nil ||
+		(!remove && s.findDoc(ctx, "checklists", bson.M{"_id": eq(id)}) != nil) {
 		return false
 	}
 	for _, field := range []string{"hideCheckedChecklistItems", "hideAllChecklistItems", "showChecklistAtMinicard"} {
@@ -1103,8 +1108,8 @@ func (s *Server) replayRemovedChecklist(ctx context.Context, row, content map[st
 		}
 		items = append(items, item)
 	}
-	if direction == "redo" {
-		return s.redoRemovedChecklist(ctx, checklist, items)
+	if remove {
+		return s.removeChecklistFromHistory(ctx, checklist, items, added && docString(doc, "boardId") == "")
 	}
 	// Insert the checklist last so readers cannot see a partially restored checklist.
 	coll := s.db.Collection("checklistItems")
@@ -1126,7 +1131,7 @@ func (s *Server) replayRemovedChecklist(ctx context.Context, row, content map[st
 	return complete
 }
 
-func (s *Server) redoRemovedChecklist(ctx context.Context, checklist bson.M, items []bson.M) bool {
+func (s *Server) removeChecklistFromHistory(ctx context.Context, checklist bson.M, items []bson.M, legacyBoard bool) bool {
 	itemsCollection := s.db.Collection("checklistItems")
 	scope := bson.M{"checklistId": eq(docString(checklist, "_id"))}
 	filterFor := func(doc bson.M, optional ...string) bson.M {
@@ -1151,6 +1156,14 @@ func (s *Server) redoRemovedChecklist(ctx context.Context, checklist bson.M, ite
 	}
 	checklists := s.db.Collection("checklists")
 	filter := filterFor(checklist, "createdAt", "dueAt", "finishedAt")
+	if legacyBoard {
+		filter["boardId"] = bson.M{"$in": bson.A{checklist["boardId"], nil}}
+	}
+	for _, field := range []string{"hideCheckedChecklistItems", "hideAllChecklistItems", "showChecklistAtMinicard"} {
+		if checklist[field] == false {
+			filter[field] = bson.M{"$in": bson.A{false, nil}}
+		}
+	}
 	var removed bson.M
 	if err := checklists.FindOneAndDelete(ctx, filter).Decode(&removed); err != nil {
 		return false
