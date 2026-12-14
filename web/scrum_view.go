@@ -299,6 +299,13 @@ func (s *Server) scrumPage(w http.ResponseWriter, r *http.Request, u *User) {
 	s.render(w, r, "scrum", http.StatusOK, page)
 }
 
+func boardViewAudience(b *Board, u *User) string {
+	if b.Permission == "public" && (u == nil || !b.MemberOf(u.ID)) {
+		return "public"
+	}
+	return "private"
+}
+
 // boardViewEntries is the Board View menu: the board's swimlanes and the
 // Scrum views.
 func (s *Server) boardViewEntries(r *http.Request, b *Board, u *User, lang, current string) []map[string]any {
@@ -350,10 +357,7 @@ func (s *Server) boardViewEntries(r *http.Request, b *Board, u *User, lang, curr
 		}
 	}
 	state := boardViewStateOf(s.boardDoc(r, b))
-	side := "private"
-	if b.Permission == "public" && (u == nil || !b.MemberOf(u.ID)) {
-		side = "public"
-	}
+	side := boardViewAudience(b, u)
 	viewKey := func(entry map[string]any) string {
 		slug := strings.TrimSuffix(strings.TrimPrefix(docString(entry, "Class"), "js-open-"), "-view")
 		return "board-view-" + slug

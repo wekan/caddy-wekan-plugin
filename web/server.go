@@ -1469,8 +1469,21 @@ func (s *Server) boardPage(w http.ResponseWriter, r *http.Request, u *User) {
 	// The Calendar view: the same cards, on a calendar (calendar_view.go).
 	current := ""
 	view := r.URL.Query().Get("view")
-	if view == "" {
+	if view == "" && r.PathValue("card") != "" {
 		view = storedCalendarView(u, b.ID)
+	} else if view == "" {
+		state := boardViewStateOf(s.boardDoc(r, b))
+		side := boardViewAudience(b, viewer)
+		key := u.Profile.BoardViews[b.ID]
+		if !isKnownBoardView(key) {
+			key = u.Profile.BoardView
+		}
+		if !isKnownBoardView(key) || !state.shown(key, side) {
+			key = state.defaultView(side)
+		}
+		if state.shown(key, side) {
+			view = boardViewSlug(key)
+		}
 	}
 	switch view {
 	case "time":
