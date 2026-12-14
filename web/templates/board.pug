@@ -960,16 +960,16 @@
             each v in .BoardViewRows
               .board-view-settings-row.js-board-view-row(data-view="{{.View}}")
                 .board-view-settings-column
-                  a.flex.js-board-view-default(href="#", data-visibility="public", title="{{t $.L `default-on-public-board`}}", class="{{if .DefaultPublic}}is-checked{{end}}")
+                  a.flex.js-board-view-default(href="#", data-visibility="public", title="{{t $.L `default-on-public-board`}}", role="button", aria-pressed="{{if .DefaultPublic}}true{{else}}false{{end}}", class="{{if .DefaultPublic}}is-checked{{end}}")
                     i.fa(class="{{if .DefaultPublic}}fa-check{{else}}fa-square-o{{end}}")
                 .board-view-settings-column
-                  a.flex.js-board-view-show(href="#", data-visibility="public", title="{{t $.L `show-on-public-board`}}", class="{{if .ShowPublic}}is-checked{{end}}")
+                  a.flex.js-board-view-show(href="#", data-visibility="public", title="{{t $.L `show-on-public-board`}}", role="button", aria-pressed="{{if .ShowPublic}}true{{else}}false{{end}}", class="{{if .ShowPublic}}is-checked{{end}}")
                     i.fa(class="{{if .ShowPublic}}fa-check{{else}}fa-square-o{{end}}")
                 .board-view-settings-column
-                  a.flex.js-board-view-default(href="#", data-visibility="private", title="{{t $.L `default-on-private-board`}}", class="{{if .DefaultPrivate}}is-checked{{end}}")
+                  a.flex.js-board-view-default(href="#", data-visibility="private", title="{{t $.L `default-on-private-board`}}", role="button", aria-pressed="{{if .DefaultPrivate}}true{{else}}false{{end}}", class="{{if .DefaultPrivate}}is-checked{{end}}")
                     i.fa(class="{{if .DefaultPrivate}}fa-check{{else}}fa-square-o{{end}}")
                 .board-view-settings-column
-                  a.flex.js-board-view-show(href="#", data-visibility="private", title="{{t $.L `show-on-private-board`}}", class="{{if .ShowPrivate}}is-checked{{end}}")
+                  a.flex.js-board-view-show(href="#", data-visibility="private", title="{{t $.L `show-on-private-board`}}", role="button", aria-pressed="{{if .ShowPrivate}}true{{else}}false{{end}}", class="{{if .ShowPrivate}}is-checked{{end}}")
                     i.fa(class="{{if .ShowPrivate}}fa-check{{else}}fa-square-o{{end}}")
                 .board-view-settings-column
                   if .Handles

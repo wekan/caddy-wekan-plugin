@@ -1834,6 +1834,7 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
   up.on('click', '.js-open-board-list-settings', function (event) { event.preventDefault(); openPopOver('board-list-settings'); });
   function settingsBox(el, on) {
     el.classList.toggle('is-checked', on);
+    el.setAttribute('aria-pressed', String(on));
     var i = el.querySelector('.fa');
     if (i) { i.classList.toggle('fa-check', on); i.classList.toggle('fa-square-o', !on); }
   }
