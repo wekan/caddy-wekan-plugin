@@ -619,8 +619,7 @@ func (s *Server) apiDeleteChecklist(w http.ResponseWriter, r *http.Request, u *U
 	if cl == nil {
 		return
 	}
-	_, _ = s.db.Collection("checklistItems").DeleteMany(r.Context(), bson.M{"checklistId": cl["_id"]})
-	result, err := s.deleteOneRecorded(r.Context(), u.ID, "checklist", bson.M{"_id": cl["_id"], "cardId": eq(c.ID)})
+	result, err := s.deleteChecklist(r.Context(), u.ID, c, cl)
 	if err != nil {
 		apiError(w, http.StatusInternalServerError, err.Error())
 		return

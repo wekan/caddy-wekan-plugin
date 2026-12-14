@@ -277,16 +277,15 @@ func TestCardMoveUndo(t *testing.T) {
 // is recorded (entityUpdateOne), and a sub-entity added or removed is
 // recorded (insertRecorded, deleteOneRecorded) - or listed with why.
 var unrecordedEntityWrites = map[string]string{
+	"history_undo.go:replayRemovedChecklistItem:checklistItems":   "replays a removed checklist item as part of History",
+	"card_checklist_writes.go:deleteChecklist:checklists":         "records the checklist and its items together after deletion",
 	"api_lanes.go:archiveTemplateListCards:lists":                 "clears cascade bookkeeping after the recorded archive",
 	"api_lanes.go:apiArchiveList:lists":                           "saves the card selection of an already-recorded pending cascade",
-	"history_undo.go:restoreRemovedComment:card_comments":         "restores a comment as part of the existing History replay",
+	"history_undo.go:replayRemovedComment:card_comments":          "replays a removed comment as part of History",
 	"api_cards.go:copyChecklists:checklists":                      "a copy's checklists, on a card just made",
 	"api_cards.go:copyChecklists:checklistItems":                  "a copy's items, on a card just made",
-	"api_more.go:apiDeleteChecklist:checklistItems":               "a deleted checklist's items, removed with it unrecorded as WeKan's ChecklistItems.direct (#6816)",
-	"card_checklist_writes.go:deleteChecklistPage:checklistItems": "a deleted checklist's items, removed with it unrecorded as WeKan's ChecklistItems.direct (#6816)",
-	"methods.go:methodRemoveChecklist:checklistItems":             "a deleted checklist's items, removed with it unrecorded as WeKan's ChecklistItems.direct (#6816)",
-	"api_lanes.go:moveCardTo:card_comments":                       "a moved card's comments follow it; the move is its position row",
-	"api_lanes.go:moveCardTo:checklists":                          "a moved card's checklists follow it; the move is its position row",
+	"api_lanes.go:finishCrossBoardMove:card_comments":             "a moved card's comments follow it; the move is its position row",
+	"api_lanes.go:finishCrossBoardMove:checklists":                "a moved card's checklists follow it; the move is its position row",
 	"board_objects_move.go:methodMoveBoardObjects:checklistItems": "items following their checklist in a move",
 	"card_checklist_writes.go:moveChecklistPage:checklistItems":   "items following their checklist to another card",
 	"history_undo.go:applyHistoryRow:lists":                       "undo and redo themselves, recorded as their restored row",

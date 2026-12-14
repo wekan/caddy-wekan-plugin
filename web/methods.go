@@ -434,23 +434,17 @@ func (s *Server) methodRemoveChecklist(r *http.Request, u *User, args []json.Raw
 		return nil, &methodError{"403", "Not permitted. Untrusted code may only remove documents by ID."}
 	}
 	ctx := r.Context()
-	var cl struct {
-		ID     string `bson:"_id"`
-		CardID string `bson:"cardId"`
-	}
+	var cl bson.M
 	if s.db.Collection("checklists").FindOne(ctx, bson.M{"_id": eq(sel.ID)}).Decode(&cl) != nil {
 		return 0, nil
 	}
 	var c Card
 	var b Board
-	if s.db.Collection("cards").FindOne(ctx, bson.M{"_id": eq(cl.CardID)}).Decode(&c) != nil ||
+	if s.db.Collection("cards").FindOne(ctx, bson.M{"_id": eq(docString(cl, "cardId"))}).Decode(&c) != nil ||
 		s.db.Collection("boards").FindOne(ctx, bson.M{"_id": eq(c.BoardID)}).Decode(&b) != nil || !b.WritableIn(ctx, s, u, "write", &c) {
 		return nil, &methodError{"403", "Access denied"}
 	}
-	if _, err := s.db.Collection("checklistItems").DeleteMany(ctx, bson.M{"checklistId": cl.ID}); err != nil {
-		return nil, err
-	}
-	res, err := s.deleteOneRecorded(ctx, u.ID, "checklist", bson.M{"_id": cl.ID})
+	res, err := s.deleteChecklist(ctx, u.ID, &c, cl)
 	if err != nil {
 		return nil, err
 	}

@@ -7,6 +7,7 @@ import (
 	"time"
 
 	"go.mongodb.org/mongo-driver/v2/bson"
+	"go.mongodb.org/mongo-driver/v2/mongo"
 	"go.mongodb.org/mongo-driver/v2/mongo/options"
 )
 
@@ -221,12 +222,38 @@ func (s *Server) deleteChecklistPage(w http.ResponseWriter, r *http.Request, u *
 	clID := docString(cl, "_id")
 	s.activity(r.Context(), u.ID, "removeChecklist", bson.M{"cardId": c.ID, "boardId": b.ID, "checklistId": clID,
 		"checklistName": docString(cl, "title"), "listId": c.ListID, "swimlaneId": c.SwimlaneID})
-	if _, err := s.deleteOneRecorded(r.Context(), u.ID, "checklist", bson.M{"_id": eq(clID), "cardId": eq(c.ID)}); err != nil {
+	if _, err := s.deleteChecklist(r.Context(), u.ID, c, cl); err != nil {
 		http.Error(w, err.Error(), http.StatusInternalServerError)
 		return
 	}
-	_, _ = s.db.Collection("checklistItems").DeleteMany(r.Context(), bson.M{"checklistId": eq(clID)})
 	s.backToCard(w, r, b, c)
+}
+
+func (s *Server) deleteChecklist(ctx context.Context, actorID string, card *Card, checklist bson.M) (*mongo.DeleteResult, error) {
+	id := docString(checklist, "_id")
+	itemsScope := bson.M{"checklistId": eq(id), "cardId": eq(card.ID), "boardId": bson.M{"$in": bson.A{card.BoardID, nil}}}
+	itemsCollection := s.db.Collection("checklistItems")
+	cursor, err := itemsCollection.Find(ctx, itemsScope, options.Find().SetSort(bson.D{{Key: "sort", Value: 1}, {Key: "_id", Value: 1}}))
+	if err != nil {
+		return nil, err
+	}
+	items := []bson.M{}
+	if err := cursor.All(ctx, &items); err != nil {
+		return nil, err
+	}
+	result, err := s.db.Collection("checklists").DeleteOne(ctx, bson.M{"_id": eq(id), "cardId": eq(card.ID)})
+	if err != nil || result.DeletedCount == 0 {
+		return result, err
+	}
+	snapshot := plain(checklist).(map[string]any)
+	savedItems := make([]any, 0, len(items))
+	for _, item := range items {
+		savedItems = append(savedItems, plain(item))
+	}
+	snapshot["items"] = savedItems
+	s.recordLifecycle(ctx, actorID, "checklist", snapshot, "removed")
+	_, err = itemsCollection.DeleteMany(ctx, itemsScope)
+	return result, err
 }
 
 // renameChecklistPage is editChecklistForm's checklist.setTitle.
