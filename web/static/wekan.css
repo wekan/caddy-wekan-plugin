@@ -1705,6 +1705,9 @@ body.desktop-mode .minicard .badges { clear: both; }
   padding-inline-start: 20px;
 }
 
+.minicard-location .fa-map-marker::before { content: "\1F4CD\FE0E"; }
+.minicard-last-activity .fa-history::before { content: "\21BA"; }
+.minicard-poker .fa-check-square::before { content: "\2611\FE0E"; }
 .minicard-dependencies .fa-link::before { content: "\1F517\FE0E"; }
 .minicard-dependencies .fa-chain-broken::before { content: "\26D3\FE0E"; }
 .minicard-dependencies .fa-arrow-right::before { content: "\2192"; }
