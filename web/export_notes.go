@@ -69,7 +69,7 @@ func formatMailbox(d extBoard) string {
 		if date == "" {
 			date = item.DueAt
 		}
-		message(item.Title, item.Description, item.Creator, date, id, "", item.Labels)
+		message(item.Title, outlineCardBody(item), item.Creator, date, id, "", item.Labels)
 		for i, comment := range item.Comments {
 			stamp := comment.Date
 			if stamp == "" {
@@ -114,7 +114,7 @@ func formatEvernote(d extBoard, now time.Time) string {
 		tag("title", title)
 		out.WriteString("    <content><![CDATA[<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"no\"?>" +
 			"<!DOCTYPE en-note SYSTEM \"http://xml.evernote.com/pub/enml2.dtd\"><en-note>")
-		for _, line := range strings.Split(noteLineBreaks.Replace(item.Description), "\n") {
+		for _, line := range strings.Split(noteLineBreaks.Replace(outlineCardBody(item)), "\n") {
 			if strings.TrimSpace(line) == "" {
 				out.WriteString("<div><br/></div>")
 			} else {
