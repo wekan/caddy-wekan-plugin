@@ -291,7 +291,7 @@ func (s *Server) replayHistoryRow(ctx context.Context, u *User, row map[string]a
 			side = "previousContent"
 		}
 		content, _ := row[side].(map[string]any)
-		return s.applyCardPosition(ctx, u, row, content)
+		return s.applyCardPosition(ctx, u, row, content, direction)
 	}
 	if docString(row, "entityType") == "board" && docString(row, "group") == "labels" {
 		return s.replayBoardLabelHistory(ctx, u, row, direction)
@@ -1102,7 +1102,7 @@ func (s *Server) historyMethods() map[string]methodFunc {
 // applyCardPosition is applyCardContent's position: the card back on its
 // board, swimlane and list, at its sort; to another board through the move
 // that takes its comments, checklists and attachments along.
-func (s *Server) applyCardPosition(ctx context.Context, u *User, row, content map[string]any) (bool, error) {
+func (s *Server) applyCardPosition(ctx context.Context, u *User, row, content map[string]any, direction string) (bool, error) {
 	var card bson.M
 	if s.db.Collection("cards").FindOne(ctx, bson.M{"_id": eq(docString(row, "entityId"))}).Decode(&card) != nil {
 		return false, nil
@@ -1115,6 +1115,27 @@ func (s *Server) applyCardPosition(ctx context.Context, u *User, row, content ma
 	list, _ := content["listId"].(string)
 	if !validID(boardID) || !validID(list) {
 		return false, nil
+	}
+	conflict := &methodError{"history-conflict", "The card moved after this History entry."}
+	filter := bson.M{"_id": eq(docString(card, "_id")), "deletedAt": nil}
+	for _, field := range []string{"boardId", "swimlaneId", "listId", "sort", "lastMoveReason"} {
+		filter[field] = bson.M{"$eq": card[field]}
+	}
+	if direction != "restore" {
+		side := "previousContent"
+		if direction == "undo" {
+			side = "newContent"
+		}
+		expected, _ := row[side].(map[string]any)
+		for _, field := range []string{"boardId", "swimlaneId", "listId", "lastMoveReason"} {
+			if _, present := expected[field]; present && docString(card, field) != docString(expected, field) {
+				return false, conflict
+			}
+		}
+		if value, present := expected["sort"]; present &&
+			(canonical(plain(card["sort"])) != canonical(plain(value))) {
+			return false, conflict
+		}
 	}
 	set := bson.M{} // the $set below
 	set["swimlaneId"], set["listId"] = lane, list
@@ -1153,17 +1174,24 @@ func (s *Server) applyCardPosition(ctx context.Context, u *User, row, content ma
 			move[field] = value
 		}
 		res, err := s.db.Collection("cards").UpdateOne(ctx,
-			bson.M{"_id": eq(docString(card, "_id")), "boardId": eq(from.ID), "deletedAt": nil}, bson.M{"$set": move})
-		if err != nil || res.ModifiedCount != 1 {
+			filter, bson.M{"$set": move})
+		if err != nil {
 			return false, err
+		}
+		if res.MatchedCount != 1 {
+			return false, conflict
 		}
 		s.finishCrossBoardMove(ctx, u, card, from, to, lane, list, reason)
 		s.hub.publish(from.ID, "board-changed")
 		s.hub.publish(to.ID, "board-changed")
 		return true, nil
 	}
-	if _, err := s.db.Collection("cards").UpdateOne(ctx, bson.M{"_id": eq(docString(card, "_id"))}, bson.M{"$set": set}); err != nil {
-		return false, nil
+	res, err := s.db.Collection("cards").UpdateOne(ctx, filter, bson.M{"$set": set})
+	if err != nil {
+		return false, err
+	}
+	if res.MatchedCount != 1 {
+		return false, conflict
 	}
 	s.hub.publish(boardID, "board-changed")
 	return true, nil
