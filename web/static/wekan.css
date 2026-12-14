@@ -720,6 +720,17 @@ body.is-dragging-checklist-item { user-select: none; -webkit-user-select: none; 
 .card-field-order-toggle { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; }
 .card-field-order-toggle.is-disabled { opacity: 0.5; cursor: default; }
 /* WeKan's minicard work item type badge (minicard.css .minicard-issue-type). */
+/* Work item icons use the same character fallback as the other board icons. */
+.minicard-issue-type .fa-bug::before { content: "\1F41E\FE0E"; }
+.minicard-issue-type .fa-bookmark::before { content: "\1F516\FE0E"; }
+.minicard-issue-type .fa-check-square-o::before { content: "\2611\FE0E"; }
+.minicard-issue-type .fa-level-down::before { content: "\21B3"; }
+.minicard-issue-type .fa-bolt::before { content: "\26A1\FE0E"; }
+.minicard-issue-type .fa-arrow-up::before { content: "\2191"; }
+.minicard-issue-type .fa-plus-square::before { content: "\229E"; }
+.minicard-issue-type .fa-search::before { content: "\1F50D\FE0E"; }
+.minicard-issue-type .fa-flask::before { content: "\2697\FE0E"; }
+.minicard-issue-type .fa-circle-o::before { content: "\25CB"; }
 .minicard-issue-type { display: inline-flex; align-items: center; gap: 0.25rem; font-size: 0.8em; padding: 0 0.3rem; border-radius: 3px; background: #eee; }
 .minicard-issue-type.issue-type-red { color: #b04632; }
 .minicard-issue-type.issue-type-green { color: #3d7a00; }
