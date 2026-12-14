@@ -575,6 +575,7 @@ func (s *Server) apiCopyList(w http.ResponseWriter, r *http.Request, u *User) {
 		delete(doc, "scrum")
 		delete(doc, "scrumRevision")
 		delete(doc, "syncSource")
+		delete(doc, "importSyncStatus")
 		delete(doc, "syncRevision")
 		delete(doc, "syncCredentialGeneration")
 		delete(doc, "syncCredentialFence")
