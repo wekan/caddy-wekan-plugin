@@ -146,6 +146,22 @@ func (s *Server) requireHistoryIntegrity(r *http.Request, u *User, row map[strin
 	return &methodError{"history-integrity-failed", "Change history verification failed; the operation was refused."}
 }
 
+// votingHistoryKey keeps estimate snapshots (including legacy full objects)
+// distinct from snapshots that contain just the Planning Poker question.
+func votingHistoryKey(row map[string]any, field string) string {
+	if field == "poker" {
+		for _, side := range []string{"previousContent", "newContent"} {
+			snapshot, _ := row[side].(map[string]any)
+			value, _ := snapshot["value"].(map[string]any)
+			_, hasEstimate := value["estimation"]
+			if hasEstimate || docString(value, "question") == "" {
+				return "estimation"
+			}
+		}
+	}
+	return "question"
+}
+
 // currentHistoryContent is currentContentOf for what Weddy applies: a
 // list's lifecycle.
 func (s *Server) currentHistoryContent(ctx context.Context, row map[string]any) any {
@@ -153,10 +169,7 @@ func (s *Server) currentHistoryContent(ctx context.Context, row map[string]any) 
 	if docString(row, "entityType") == "card" && (field == "vote" || field == "poker") {
 		card := s.findDoc(ctx, "cards", bson.M{"_id": eq(docString(row, "entityId")), "boardId": eq(docString(row, "boardId"))})
 		settings, _ := card[field].(map[string]any)
-		key := "question"
-		if field == "poker" {
-			key = "estimation"
-		}
+		key := votingHistoryKey(row, field)
 		return historyContent(field, map[string]any{key: settings[key]}, true)
 	}
 	if docString(row, "entityType") == "board" && docString(historyViewContent(row), "field") == "backgroundImageURL" {
@@ -1458,12 +1471,9 @@ func (s *Server) replayVotingField(ctx context.Context, u *User, row map[string]
 	if !board.WritableIn(ctx, s, u, "write", &card) {
 		return false, &methodError{"not-authorized", "You cannot change this vote."}
 	}
-	key := "question"
-	if field == "poker" {
-		key = "estimation"
-	}
+	key := votingHistoryKey(row, field)
 	normalize := func(value any) (any, bool) {
-		if field == "vote" {
+		if key == "question" {
 			question, ok := value.(string)
 			return question, ok && strings.TrimSpace(question) != ""
 		}
