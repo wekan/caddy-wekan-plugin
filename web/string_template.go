@@ -296,7 +296,19 @@ func expandTemplateBoundedGroup(pattern string, subjectLength int) (string, []st
 	// Only consuming optional iterations can help a lazy repeat reach its
 	// suffix. Required iterations may still match the empty string.
 	if match[6] == "?" && templateRegexMinimumWidth(body) == 0 {
-		bound := minimum + subjectLength
+		width := 1
+		if body.Op == syntax.OpConcat {
+			width = maxTemplateValue + 1
+			for _, term := range body.Sub {
+				switch term.Op {
+				case syntax.OpQuest, syntax.OpStar, syntax.OpRepeat:
+					width = min(width, max(1, templateRegexMinimumWidth(term.Sub[0])))
+				default:
+					width = 1
+				}
+			}
+		}
+		bound := minimum + subjectLength/width
 		if open {
 			maximum, open = bound, false
 		} else {
