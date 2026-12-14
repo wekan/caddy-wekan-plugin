@@ -119,7 +119,23 @@ func TestSettingsFieldsMatchWeKan(t *testing.T) {
 	}
 	cardStates := regexp.MustCompile(`(?s)
     cardFieldStates: \{[^}]*type: Object,[^}]*blackbox: true`).MatchString(s)
+	featureRows, err := os.ReadFile(filepath.Join("..", "..", "..", "..", "models", "lib", "instanceFeatures.js"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	featureKeys := map[string]bool{}
+	for _, match := range regexp.MustCompile(`key:\s*['"]([a-z0-9-]+)['"]`).FindAllStringSubmatch(string(featureRows), -1) {
+		featureKeys[match[1]] = true
+	}
+	featureStates := regexp.MustCompile(`(?s)
+    featureStates: \{[^}]*type: Object,[^}]*blackbox: true`).MatchString(s)
 	for name, kind := range settingsScalarFields {
+		if key, nested := strings.CutPrefix(name, "featureStates."); nested {
+			if !featureStates || !featureKeys[key] || !slices.Equal(kind, []string{"bool"}) {
+				t.Errorf("%s is not a boolean feature setting in WeKan", name)
+			}
+			continue
+		}
 		if key, nested := strings.CutPrefix(name, "cardFieldStates."); nested {
 			if !cardStates || !cardKeys[key] || !slices.Equal(kind, []string{"bool"}) {
 				t.Errorf("%s is not a boolean card visibility setting in WeKan", name)
