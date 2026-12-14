@@ -1007,9 +1007,28 @@ type glIssue struct {
 
 func gitLabPlanning(rows []map[string]any, sprint bool) map[string]jsObject {
 	result := map[string]jsObject{}
-	for index, row := range rows {
+	ids := make(map[string]int64)
+	used := make(map[int64]bool)
+	for _, row := range rows {
+		source := asM(row["provenance"])
+		id, err := strconv.ParseInt(strOf(source["recordId"]), 10, 54)
+		if strOf(source["system"]) == "gitlab" && err == nil && id > 0 && !used[id] {
+			ids[strOf(row["_id"])] = id
+			used[id] = true
+		}
+	}
+	var next int64 = 1
+	for _, row := range rows {
 		state := strOf(row["state"])
-		fields := jsObject{{"id", index + 1}, {"iid", index + 1}, {"title", strOf(row["name"])}}
+		id := ids[strOf(row["_id"])]
+		if id == 0 {
+			for used[next] {
+				next++
+			}
+			id = next
+			next++
+		}
+		fields := jsObject{{"id", id}, {"iid", id}, {"title", strOf(row["name"])}}
 		if sprint {
 			code := map[string]int{"active": 2, "closed": 3}[state]
 			if code == 0 {
