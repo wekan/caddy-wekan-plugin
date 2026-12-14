@@ -1669,6 +1669,7 @@
   "allowNonBoardMembers": "Barcha tizimga kirgan foydalanuvchilarga ruxsat bering",
   "editPokerEndDatePopup-title": "Rejalashtirish Poker ovoz berish tugash sanasini o'zgartirish",
   "deletePokerPopup-title": "Rejalashtirilgan poker o'chirilsinmi?",
+  "poker-delete-pop": "Oʻchirish doimiy hisoblanadi. Ushbu rejalashtirish poker bilan bog'liq barcha harakatlarni yo'qotasiz.",
   "poker-finish": "Tugatish",
   "poker-replay": "Takrorlash",
   "poker-eight": "8",

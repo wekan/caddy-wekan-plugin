@@ -1669,6 +1669,7 @@
   "allowNonBoardMembers": "Επίτρεψε όλους τους συνδεδεμένους χρήστες",
   "editPokerEndDatePopup-title": "Αλλαγή ημερομηνίας λήξης ψηφοφορίας Planning Poker",
   "deletePokerPopup-title": "Διαγραφή Planning Poker;",
+  "poker-delete-pop": "Η διαγραφή είναι οριστική. Θα χάσετε όλες τις ενέργειες που σχετίζονται με αυτό το Planning Poker.",
   "poker-finish": "Fine",
   "poker-replay": "Επανάληψη",
   "poker-eight": "8",

@@ -1669,6 +1669,7 @@
   "allowNonBoardMembers": "Permitir todos os utilizadores com sessão iniciada",
   "editPokerEndDatePopup-title": "Mudar data final do Planning Poker",
   "deletePokerPopup-title": "Excluir planning poker?",
+  "poker-delete-pop": "A exclusão é permanente. Você perderá todas as ações associadas a este planning poker.",
   "poker-finish": "Finalizar",
   "poker-eight": "8",
   "poker-five": "5",

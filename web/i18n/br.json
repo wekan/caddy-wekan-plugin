@@ -1669,6 +1669,7 @@
   "allowNonBoardMembers": "Aotren an holl implijerien kennasket",
   "editPokerEndDatePopup-title": "Kemmañ deiziad dibenn vot ar Planning Poker",
   "deletePokerPopup-title": "Dilemel ar poker steuñviñ ?",
+  "poker-delete-pop": "Peurbad eo an dilemel. Koll a reot an holl oberoù stag ouzh ar Planning Poker-mañ.",
   "poker-finish": "Echuiñ",
   "poker-replay": "Adkargaet",
   "poker-eight": "8",

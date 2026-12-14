@@ -1669,6 +1669,7 @@
   "allowNonBoardMembers": "Alasã tuts utilizatorlji intrats",
   "editPokerEndDatePopup-title": "Alãxea data di bitisiri a votlui Planning Poker",
   "deletePokerPopup-title": "S-ashteardzi Planning Poker?",
+  "poker-delete-pop": "Ashtirdzearea easti permanentã. Va s-cheri tuti actsiunli ligati di aestu Planning Poker.",
   "poker-finish": "Bitiseashti",
   "poker-replay": "Diznou",
   "poker-eight": "8",

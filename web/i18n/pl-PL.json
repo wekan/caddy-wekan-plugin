@@ -1669,6 +1669,7 @@
   "allowNonBoardMembers": "Pozwól wszystkim zalogowanym użytkownikom",
   "editPokerEndDatePopup-title": "Zmień datę końcową głosowania w Planning Pokerze",
   "deletePokerPopup-title": "Usunąć planning pokera?",
+  "poker-delete-pop": "Usunięcie jest permanentne. Utracisz wszystkie akcje powiązane z tym planning pokerem.",
   "poker-finish": "Koniec",
   "poker-replay": "Uruchom ponownie",
   "poker-eight": "8",

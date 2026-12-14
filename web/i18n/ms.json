@@ -1669,6 +1669,7 @@
   "allowNonBoardMembers": "Beri kebenaran kepada semua pengguna yang login",
   "editPokerEndDatePopup-title": "Ubah tarikh akhir undian Poker Planning",
   "deletePokerPopup-title": "Hapus Poker Perancangan?",
+  "poker-delete-pop": "Hapus adalah kekal. Anda akan hilang semua tindakan yang berkaitan dengan Poker Perancangan ini.",
   "poker-finish": "Tamat",
   "poker-replay": "Main Semula",
   "poker-eight": "6",

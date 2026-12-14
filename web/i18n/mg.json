@@ -1669,6 +1669,7 @@
   "allowNonBoardMembers": "Avelao ny mpampiasa rehetra tafiditra",
   "editPokerEndDatePopup-title": "Ovay ny daty fiafaran'ny fifidianana Planning Poker",
   "deletePokerPopup-title": "Fafao ny Planning Poker?",
+  "poker-delete-pop": "Maharitra ny famafana. Ho very ny hetsika rehetra mifandray amin'ity Planning Poker ity.",
   "poker-finish": "Vitao",
   "poker-replay": "Avereno",
   "poker-eight": "8",

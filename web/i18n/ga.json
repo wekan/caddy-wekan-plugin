@@ -1669,6 +1669,7 @@
   "allowNonBoardMembers": "Ceadaigh gach úsáideoir atá logáilte isteach",
   "editPokerEndDatePopup-title": "Athraigh dáta deiridh vóta Planning Poker",
   "deletePokerPopup-title": "Scrios Planning Poker?",
+  "poker-delete-pop": "Tá an scriosadh buan. Caillfidh tú gach gníomh a bhaineann leis an Planning Poker seo.",
   "poker-finish": "Críochnaigh",
   "poker-replay": "Imir arís",
   "poker-eight": "8",

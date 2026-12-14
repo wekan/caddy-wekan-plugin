@@ -1669,6 +1669,7 @@
   "allowNonBoardMembers": "Dumella basebedisi bohle ba keneng",
   "editPokerEndDatePopup-title": "Fetola letsatsi la pheletso ya kgetho ya Planning Poker",
   "deletePokerPopup-title": "Hlakola Planning Poker?",
+  "poker-delete-pop": "Ho hlakola ke ha ka ho sa feleng. O tla lahlehelwa ke diketso tsohle tse amanang le Planning Poker ena.",
   "poker-finish": "Qeta",
   "poker-replay": "Bapala hape",
   "poker-eight": "8",

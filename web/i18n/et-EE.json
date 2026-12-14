@@ -1669,6 +1669,7 @@
   "allowNonBoardMembers": "Luba kõigil sisselogitud kasutajatel",
   "editPokerEndDatePopup-title": "Muuda planeerimispokkeri hääletuse lõpptähtaega",
   "deletePokerPopup-title": "Kustutada planeerimise pokker?",
+  "poker-delete-pop": "Kustutamine on püsiv. Te kaotate kõik selle planeerimispokkeriga seotud tegevused.",
   "poker-finish": "Lõpeta",
   "poker-replay": "Kordus",
   "poker-eight": "8",

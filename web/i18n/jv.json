@@ -1669,6 +1669,7 @@
   "allowNonBoardMembers": "Idini kabeh pangguna sing wis mlebu",
   "editPokerEndDatePopup-title": "Owahi tanggal pungkasan swara Planning Poker",
   "deletePokerPopup-title": "Busak planning poker?",
+  "poker-delete-pop": "Pambusakan iku permanen. Sampeyan bakal kelangan kabeh tumindak sing gegandhengan karo planning poker iki.",
   "poker-finish": "Rampungake",
   "poker-replay": "Baleni",
   "poker-eight": "8",

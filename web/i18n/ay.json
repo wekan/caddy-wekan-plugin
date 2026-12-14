@@ -1669,6 +1669,7 @@
   "allowNonBoardMembers": "Allow taqi logged mana apnaqirinaka",
   "editPokerEndDatePopup-title": "mayjtʼayaña Planning Poker vote tukuya uru",
   "deletePokerPopup-title": "chhaqtayaña planning poker?",
+  "poker-delete-pop": "Deleting awa permanent. You will lose taqi actions associated mpi aka planning poker.",
   "poker-finish": "Tukuyaña",
   "poker-replay": "Wasitat anataña",
   "poker-eight": "8",

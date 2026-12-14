@@ -1669,6 +1669,7 @@
   "allowNonBoardMembers": "Caniatáu i bob defnyddiwr sydd wedi mewngofnodi",
   "editPokerEndDatePopup-title": "Newid dyddiad gorffen pleidlais Poker Cynllunio",
   "deletePokerPopup-title": "Dileu pocer cynllunio?",
+  "poker-delete-pop": "Mae dileu yn barhaol. Byddwch yn colli pob cam gweithredu sy'n gysylltiedig â pocer cynllunio hwn.",
   "poker-finish": "Gorffen",
   "poker-replay": "Ailchwarae",
   "poker-eight": "8",

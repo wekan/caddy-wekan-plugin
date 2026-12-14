@@ -1669,6 +1669,7 @@
   "allowNonBoardMembers": "Bütün daxil olmuş istifadəçilərə icazə verin",
   "editPokerEndDatePopup-title": "Planlaşdırma Poker səsverməsinin bitmə tarixini dəyişdirin",
   "deletePokerPopup-title": "Planlaşdırma pokeri silinsin?",
+  "poker-delete-pop": "Silinmə daimidir. Bu planlaşdırma pokeri ilə əlaqəli bütün hərəkətləri itirəcəksiniz.",
   "poker-finish": "Bitir",
   "poker-replay": "Təkrar çalın",
   "poker-eight": "8",

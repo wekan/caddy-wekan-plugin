@@ -1669,6 +1669,7 @@
   "allowNonBoardMembers": "Povolit všechny přihlášené uživatele",
   "editPokerEndDatePopup-title": "Změnit datum konce plánovacího pokeru",
   "deletePokerPopup-title": "Smazat plánovací poker?",
+  "poker-delete-pop": "Smazání je trvalé. Přijdete o všechny akce asociované s tímto plánovacím pokerem.",
   "poker-finish": "Hotovo",
   "poker-replay": "Zopakovat",
   "poker-eight": "8",

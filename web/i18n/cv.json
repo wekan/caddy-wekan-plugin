@@ -1669,6 +1669,7 @@
   "allowNonBoardMembers": "Системӑна кӗнӗ пур усӑҫӑна май парас",
   "editPokerEndDatePopup-title": "Planning Poker сасӑлавӗ вӗҫӗн кунне улӑштарас",
   "deletePokerPopup-title": "Planning Poker кӑларса пӑрахас-и?",
+  "poker-delete-pop": "Кӑларса пӑрахни яланлӑха. Ҫак Planning Pokerпа ҫыхӑннӑ пур ӗҫ те ҫухалать.",
   "poker-finish": "Вӗҫлес",
   "poker-replay": "Тепӗр хут",
   "poker-eight": "8",

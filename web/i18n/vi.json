@@ -1669,6 +1669,7 @@
   "allowNonBoardMembers": "Cho phép tất cả người dùng đã đăng nhập",
   "editPokerEndDatePopup-title": "Đổi ngày kết thúc bỏ phiếu Planning Poker",
   "deletePokerPopup-title": "Xóa Planning Poker?",
+  "poker-delete-pop": "Xóa là vĩnh viễn. Bạn sẽ mất mọi hành động gắn với Planning Poker này.",
   "poker-finish": "Kết thúc",
   "poker-replay": "Chơi lại",
   "poker-eight": "6",

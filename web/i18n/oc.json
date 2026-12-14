@@ -1669,6 +1669,7 @@
   "allowNonBoardMembers": "Autorizar totes los utilizaires connectats",
   "editPokerEndDatePopup-title": "Cambiar la data de fin del vòte del planning poker",
   "deletePokerPopup-title": "Suprimir aqueste planning poker ?",
+  "poker-delete-pop": "La supression es definitiva. Perdretz totas las accions associadas a aqueste planning poker.",
   "poker-finish": "Acabar",
   "poker-replay": "Repetir",
   "poker-eight": "8",

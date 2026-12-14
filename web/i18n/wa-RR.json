@@ -1669,6 +1669,7 @@
   "allowNonBoardMembers": "Tuguti an ngatanan nga naka-login nga tagagamit",
   "editPokerEndDatePopup-title": "Igliwat an petsa han katapusan han boto han Planning Poker",
   "deletePokerPopup-title": "Paraon an planning poker?",
+  "poker-delete-pop": "An pagpara permanente. Mawawara mo an ngatanan nga aksyon nga konektado hini nga planning poker.",
   "poker-finish": "Tapos",
   "poker-replay": "Ulita",
   "poker-eight": "8",

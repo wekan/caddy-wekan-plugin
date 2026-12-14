@@ -1669,6 +1669,7 @@
   "allowNonBoardMembers": "Tillad alle brugere som er logget ind",
   "editPokerEndDatePopup-title": "Ændre rangeringsafstemningens slutdato",
   "deletePokerPopup-title": "Vil du slette rangeringen?",
+  "poker-delete-pop": "Sletningen er permanent. Du vil miste alle handlinger associeret med denne rangering.",
   "poker-finish": "Afslut",
   "poker-replay": "Gentag",
   "poker-eight": "8",

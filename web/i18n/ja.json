@@ -1669,6 +1669,7 @@
   "allowNonBoardMembers": "ログイン中のすべてのユーザーに許可",
   "editPokerEndDatePopup-title": "プランニングポーカーの投票終了日を変更",
   "deletePokerPopup-title": "プランニングポーカーを削除しますか？",
+  "poker-delete-pop": "削除は取り消しできません。このプランニングポーカーに関連するすべてのアクションが失われます。",
   "poker-finish": "終了",
   "poker-replay": "再実行",
   "poker-eight": "8",

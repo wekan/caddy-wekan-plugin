@@ -1669,6 +1669,7 @@
   "allowNonBoardMembers": "Tüm giriş yapanlara aç",
   "editPokerEndDatePopup-title": "Poker Planlamanın son oylama tarihini değiştir",
   "deletePokerPopup-title": "Poker planlamayı sil?",
+  "poker-delete-pop": "Silme işlemi kalıcıdır. Bu poker planlama ile ilgili tüm hareketleri kaybedeceksiniz.",
   "poker-finish": "Bitir",
   "poker-replay": "Tekrar Oynat",
   "poker-eight": "8",

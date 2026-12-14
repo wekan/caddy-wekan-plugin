@@ -1669,6 +1669,7 @@
   "allowNonBoardMembers": "Letla badirisi botlhe ba ba tsenyeng",
   "editPokerEndDatePopup-title": "Fetola letlha la bofelo la tlhopho ya Planning Poker",
   "deletePokerPopup-title": "Phumola Planning Poker?",
+  "poker-delete-pop": "Go phumola ke ga leruri. O tla latlhegelwa ke ditiro tsotlhe tse di amanang le Planning Poker eno.",
   "poker-finish": "Fetsa",
   "poker-replay": "Tshameka gape",
   "poker-eight": "8",

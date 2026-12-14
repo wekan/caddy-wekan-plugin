@@ -1669,6 +1669,7 @@
   "allowNonBoardMembers": "允许所有登录用户",
   "editPokerEndDatePopup-title": "更改计划扑克投票结束日期",
   "deletePokerPopup-title": "删除计划扑克？",
+  "poker-delete-pop": "删除是永久性的。您将失去与此计划扑克相关的所有操作。",
   "poker-finish": "结束",
   "poker-replay": "重播",
   "poker-eight": "8",

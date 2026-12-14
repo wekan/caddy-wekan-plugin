@@ -1669,6 +1669,7 @@
   "allowNonBoardMembers": "Tillat alle innloggede Brukere",
   "editPokerEndDatePopup-title": "Endre sluttdato rangering",
   "deletePokerPopup-title": "Slett rangering",
+  "poker-delete-pop": "Sletting er permanent. Du vil miste alle aksjoner assosiert med rangeringen.",
   "poker-finish": "Ferdig",
   "poker-replay": "Ranger på nytt",
   "poker-eight": "8",

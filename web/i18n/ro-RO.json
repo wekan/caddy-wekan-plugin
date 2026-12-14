@@ -1669,6 +1669,7 @@
   "allowNonBoardMembers": "Permite tuturor utilizatorilor autentificați",
   "editPokerEndDatePopup-title": "Schimbă data de încheiere a votului Planning Poker",
   "deletePokerPopup-title": "Ștergeți Planning Poker?",
+  "poker-delete-pop": "Ștergerea este permanentă. Veți pierde toate acțiunile asociate acestui Planning Poker.",
   "poker-finish": "Încheie",
   "poker-replay": "Reia",
   "poker-eight": "8",

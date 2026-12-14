@@ -1669,6 +1669,7 @@
   "allowNonBoardMembers": "Payagan lahat logged sa mga gumagamit",
   "editPokerEndDatePopup-title": "Baguhin Planning Poker boto petsa ng pagtatapos",
   "deletePokerPopup-title": "Tanggalin planning poker?",
+  "poker-delete-pop": "Pagtanggal ay permanente. Ikaw ay lose lahat mga aksyon associated gamit ito planning poker.",
   "poker-finish": "Tapusin",
   "poker-replay": "Ulitin",
   "poker-eight": "8",

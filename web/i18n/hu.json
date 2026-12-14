@@ -1674,6 +1674,7 @@
   "allowNonBoardMembers": "Minden bejelentkezett felhasználót engedj",
   "editPokerEndDatePopup-title": "Tervezőpóker szavazás záróidejének szerkesztése",
   "deletePokerPopup-title": "Törlöd a Tervezőpókert?",
+  "poker-delete-pop": "A törlési művelet végleges és nem visszavonható. Minden hozzárendelt esemény is elvész egyben ezen Tervezőpóker megsemmisülésekor.",
   "poker-finish": "Vége",
   "poker-replay": "Újrajátszás",
   "poker-eight": "8",

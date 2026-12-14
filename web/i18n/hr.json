@@ -1669,6 +1669,7 @@
   "allowNonBoardMembers": "Dopusti sve prijavljene korisnike",
   "editPokerEndDatePopup-title": "Promijeni datum završetka glasanja u pokeru za planiranje",
   "deletePokerPopup-title": "Izbriši poker za planiranje?",
+  "poker-delete-pop": "Brisanje je trajno. Izgubit ćete sve radnje povezane s ovim pokerom za planiranje.",
   "poker-finish": "Završi",
   "poker-replay": "Ponovi",
   "poker-eight": "8",

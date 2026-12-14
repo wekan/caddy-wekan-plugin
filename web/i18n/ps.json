@@ -1669,6 +1669,7 @@
   "allowNonBoardMembers": "ټولو ننوتلو کاروونکو ته اجازه ورکړئ",
   "editPokerEndDatePopup-title": "د Planning Poker رايه اچونې پای نېټه بدله کړئ",
   "deletePokerPopup-title": "Planning Poker ړنګ کړئ؟",
+  "poker-delete-pop": "ړنګول دايمي دي. له دې Planning Poker سره تړلې ټولې کړنې به له لاسه ورکړئ.",
   "poker-finish": "پای",
   "poker-replay": "بيا پيل",
   "poker-eight": "8",

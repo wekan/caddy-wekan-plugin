@@ -1669,6 +1669,7 @@
   "allowNonBoardMembers": "ኩሎም ዝኣተዉ መትነፍዕያም ፍቐድ",
   "editPokerEndDatePopup-title": "ተመር መከለሲ ሕርያን Planning Poker ተቅዪር",
   "deletePokerPopup-title": "Planning Poker ይደምሰስ?",
+  "poker-delete-pop": "ምድምሳስ ቀዋሚ እዩ። ምስዚ Planning Poker ዝተተሓሓዙ ኩሎም ትግባራት ክጠፍኡ እዮም።",
   "poker-finish": "አትመም",
   "poker-replay": "ዳግም ኣጻውት",
   "poker-eight": "8",

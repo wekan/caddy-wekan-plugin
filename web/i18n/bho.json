@@ -1669,6 +1669,7 @@
   "allowNonBoardMembers": "सभ साइन इन प्रयोगकर्तन के अनुमति दीं",
   "editPokerEndDatePopup-title": "Planning Poker मतदान खत्म होखे के तारीख बदलीं",
   "deletePokerPopup-title": "Planning Poker मेटावल जाव?",
+  "poker-delete-pop": "मेटावल स्थायी बा। एह Planning Poker से जुड़ल सभ कार्रवाई मिट जाई।",
   "poker-finish": "पूरा करीं",
   "poker-replay": "फेर खेलीं",
   "poker-eight": "8",

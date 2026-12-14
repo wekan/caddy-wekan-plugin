@@ -1669,6 +1669,7 @@
   "allowNonBoardMembers": "Dälön gebanes valik penunädöl",
   "editPokerEndDatePopup-title": "Votükön däti fina vögodama ela Planning Poker",
   "deletePokerPopup-title": "Radön eli «planning poker»?",
+  "poker-delete-pop": "Radam binon laidik. Operol dunotis valik peyümöl ko Planning Poker at.",
   "poker-finish": "Fini",
   "poker-replay": "Dönu pledön",
   "poker-eight": "8",

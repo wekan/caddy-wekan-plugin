@@ -51,7 +51,7 @@ if .Poker
           if .Poker.Deadline
             button.js-poker-clear-deadline(type="button", data-card="{{.Card.ID}}") {{t $.L "blockly-FIELD_BITMAP_BUTTON_LABEL_CLEAR"}}
       if or .Poker.CanFinish .Poker.CanReplay
-        button.js-poker-remove(type="button", data-card="{{.Card.ID}}", data-confirm="{{t $.L `deletePokerPopup-title`}}") {{t $.L "delete"}}
+        button.js-poker-remove(type="button", data-card="{{.Card.ID}}", data-confirm="{{t $.L `deletePokerPopup-title`}} {{t $.L `poker-delete-pop`}}") {{t $.L "delete"}}
       if .Poker.CanFinish
         button.js-poker-finish(type="button", data-card="{{.Card.ID}}") {{t $.L "poker-finish"}}
       if .Poker.CanReplay

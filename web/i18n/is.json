@@ -1669,6 +1669,7 @@
   "allowNonBoardMembers": "Leyfa öllum innskráðum notendum",
   "editPokerEndDatePopup-title": "Breyta lokadegi Planning Poker-atkvæðagreiðslu",
   "deletePokerPopup-title": "Eyða Planning Poker?",
+  "poker-delete-pop": "Eyðing er varanleg. Þú missir allar aðgerðir sem tengjast þessu Planning Poker.",
   "poker-finish": "Ljúka",
   "poker-replay": "Spila aftur",
   "poker-eight": "8",

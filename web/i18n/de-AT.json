@@ -1674,6 +1674,7 @@
   "allowNonBoardMembers": "Alle eingeloggte Nutzer erlauben",
   "editPokerEndDatePopup-title": "Enddatum für Planungspoker-Stimme ändern",
   "deletePokerPopup-title": "Planungspoker löschen?",
+  "poker-delete-pop": "Die Löschung ist permanent. Sie werden alles im Zusammenhang mit diesem Planungspoker verlieren.",
   "poker-finish": "Beenden",
   "poker-replay": "Wiederholen",
   "poker-eight": "8",

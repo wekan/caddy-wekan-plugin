@@ -1669,6 +1669,7 @@
   "allowNonBoardMembers": "Leisti visiems prisijungusiems vartotojams",
   "editPokerEndDatePopup-title": "Pakeisti planavimo pokerio balsavimo pabaigos datą",
   "deletePokerPopup-title": "Ištrinti planavimo pokerį?",
+  "poker-delete-pop": "Ištrynimas yra visam laikui. Prarasite visus su šiuo planavimo pokeriu susijusius veiksmus.",
   "poker-finish": "Baigti",
   "poker-replay": "Pakartoti",
   "poker-eight": "8",

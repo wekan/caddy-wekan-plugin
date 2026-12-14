@@ -1669,6 +1669,7 @@
   "allowNonBoardMembers": "All eingeloggte Nutzer erlauben",
   "editPokerEndDatePopup-title": "Enddatum fir Planungspoker-Stimme änneren",
   "deletePokerPopup-title": "Planungspoker läschen?",
+  "poker-delete-pop": "D'Läschen ass definitiv. Dir verléiert all Aktiounen, déi mat dësem Planning Poker verbonne sinn.",
   "poker-finish": "Ofschléissen",
   "poker-replay": "Widderhuelen",
   "poker-eight": "Optioun: 8",

@@ -1669,6 +1669,7 @@
   "allowNonBoardMembers": "Salli kaikki kirjautuneet käyttäjät",
   "editPokerEndDatePopup-title": "Muuta suunnittelupokerin loppumispäivää",
   "deletePokerPopup-title": "Poista suunnittelupokeri?",
+  "poker-delete-pop": "Poistaminen on lopullista. Menetät kaikki tähän suunnittelupokeriin liitetyt toimet.",
   "poker-finish": "Lopeta",
   "poker-replay": "Toista",
   "poker-eight": "8",

@@ -1669,6 +1669,7 @@
   "allowNonBoardMembers": "Permitir totz os usuarios autentificados",
   "editPokerEndDatePopup-title": "Cambiar la calendata final de voto d'o Planning Poker",
   "deletePokerPopup-title": "Borrar o planning poker?",
+  "poker-delete-pop": "El borrado es permanente. Perderás todas as acciones asociadas a iste Planning Poker.",
   "poker-finish": "Finalizado",
   "poker-replay": "Reproducir",
   "poker-eight": "8",

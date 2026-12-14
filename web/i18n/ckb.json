@@ -1669,6 +1669,7 @@
   "allowNonBoardMembers": "ڕێگە بە هەموو بەکارهێنەرە چووەژوورەوەکان بدە",
   "editPokerEndDatePopup-title": "بەرواری کۆتایی دەنگدانی Planning Poker بگۆڕە",
   "deletePokerPopup-title": "Planning Poker بسڕدرێتەوە؟",
+  "poker-delete-pop": "سڕینەوە هەمیشەییە. هەموو کردارە پەیوەندیدارەکانی ئەم Planning Pokerە لەدەست دەدەیت.",
   "poker-finish": "تەواوکردن",
   "poker-replay": "دووبارەکردنەوە",
   "poker-eight": "8",

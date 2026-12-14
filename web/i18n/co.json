@@ -1669,6 +1669,7 @@
   "allowNonBoardMembers": "Permette tutti l’utilizatori cunnessi",
   "editPokerEndDatePopup-title": "Cambià a data di fine di u votu di Planning Poker",
   "deletePokerPopup-title": "Squassà u planning poker?",
+  "poker-delete-pop": "A squassatura hè permanente. Perderete tutte l’azzioni assuciate à stu Planning Poker.",
   "poker-finish": "Compie",
   "poker-replay": "Ghjucà torna",
   "poker-eight": "8",

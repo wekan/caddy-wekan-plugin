@@ -1669,6 +1669,7 @@
   "allowNonBoardMembers": "Иҷозат ба ҳамаи корбарони воридшуда",
   "editPokerEndDatePopup-title": "Тағйир додани санаи анҷоми овоздиҳии Planning Poker",
   "deletePokerPopup-title": "Planning Poker-ро нест кунед?",
+  "poker-delete-pop": "Несткунӣ доимист. Шумо ҳамаи амалҳои марбут ба ин Planning Poker-ро аз даст медиҳед.",
   "poker-finish": "Анҷом додан",
   "poker-replay": "Такрор кардан",
   "poker-eight": "8",

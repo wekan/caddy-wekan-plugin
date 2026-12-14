@@ -1669,6 +1669,7 @@
   "allowNonBoardMembers": "Permesi ĉiujn ensalutintajn uzantojn",
   "editPokerEndDatePopup-title": "Ŝanĝi findaton de la voĉdono de Planning Poker",
   "deletePokerPopup-title": "Ĉu forigi Planning Poker?",
+  "poker-delete-pop": "Forigo estas definitiva. Vi perdos ĉiujn agojn ligitajn al ĉi tiu Planning Poker.",
   "poker-finish": "Fini",
   "poker-replay": "Ripeti",
   "poker-eight": "8",

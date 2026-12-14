@@ -1669,6 +1669,7 @@
   "allowNonBoardMembers": "Allow all logged in users",
   "editPokerEndDatePopup-title": "Change Planning Poker vote end date",
   "deletePokerPopup-title": "Delete planning poker?",
+  "poker-delete-pop": "Deleting is permanent. You will lose all actions associated with this planning poker.",
   "poker-finish": "Finish",
   "poker-replay": "Replay",
   "poker-eight": "8",
