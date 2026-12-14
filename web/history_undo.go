@@ -617,6 +617,26 @@ func (s *Server) applyHistoryRow(ctx context.Context, row map[string]any, direct
 		}
 		filter := bson.M{"_id": eq(docString(row, "entityId"))}
 		update := bson.M{"$set": bson.M{field: value}}
+		if field == "sort" && coll == "checklistItems" {
+			sort, valid := toFloat(value)
+			cardID := docString(row, "cardId")
+			if !valid || math.IsNaN(sort) || math.IsInf(sort, 0) || !validID(cardID) || docString(row, "group") != "checklists" {
+				return false
+			}
+			filter["cardId"] = eq(cardID)
+			if direction != "restore" {
+				side := "previousContent"
+				if direction == "undo" {
+					side = "newContent"
+				}
+				snapshot, _ := row[side].(map[string]any)
+				expected, valid := toFloat(snapshot["value"])
+				if !valid || math.IsNaN(expected) || math.IsInf(expected, 0) || snapshot["field"] != field {
+					return false
+				}
+				filter[field] = expected
+			}
+		}
 		if field == "dueAt" && (coll == "checklists" || coll == "checklistItems") {
 			if docString(row, "group") != "checklists" {
 				return false

@@ -33,7 +33,7 @@ var historyFieldGroups = map[string]map[string]string{
 	"list":          {"title": "title", "color": "title", "wipLimit": "title", "archived": "lifecycle", "deletedAt": "lifecycle"},
 	"swimlane":      {"title": "title", "color": "title", "archived": "lifecycle", "deletedAt": "lifecycle"},
 	"checklist":     {"title": "checklists", "dueAt": "checklists", "hideCheckedChecklistItems": "checklists", "hideAllChecklistItems": "checklists", "showChecklistAtMinicard": "checklists"},
-	"checklistItem": {"title": "checklists", "assigneeId": "checklists", "dueAt": "checklists", "isFinished": "checklists"},
+	"checklistItem": {"title": "checklists", "assigneeId": "checklists", "dueAt": "checklists", "isFinished": "checklists", "sort": "checklists"},
 	"comment":       {"text": "comments"},
 	"attachment":    {"name": "attachments"},
 }
@@ -46,7 +46,7 @@ var historyCollections = map[string]string{"card": "cards", "list": "lists", "sw
 	"checklistItem": "checklistItems", "comment": "card_comments", "attachment": "attachments"}
 
 func historyGroupFor(entity, field string) string {
-	if historyNeverRecord[field] {
+	if historyNeverRecord[field] && !(entity == "checklistItem" && field == "sort") {
 		return ""
 	}
 	return historyFieldGroups[entity][field]
