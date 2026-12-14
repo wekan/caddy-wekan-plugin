@@ -5053,22 +5053,28 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
   up.on('change', '.js-linked-card-form .js-select-boards', function (event, select) {
     loadLinkSources(select.form);
   });
-  up.on('submit', '.js-linked-card-form', async function (event, form) {
+  up.on('submit', '.js-linked-card-form', function (event, form) {
     event.preventDefault();
-    var source = form.querySelector('.js-select-cards').value;
+    submitLink(form, form.querySelector('.js-done'), !form.querySelector('.js-select-cards').value);
+  });
+  up.on('click', '.js-linked-card-form .js-link-board', function (event, button) {
+    submitLink(button.form, button, true);
+  });
+  async function submitLink(form, button, boardLink) {
+    var source = form.querySelector(boardLink ? '.js-select-boards' : '.js-select-cards').value;
     if (!source) { closePopOvers(); return; }
-    var button = form.querySelector('.js-done');
     if (button.disabled) return;
     button.disabled = true;
     try {
       var path = '/b/' + encodeURIComponent(form.dataset.board) + '/lists/' +
-        encodeURIComponent(form.dataset.list) + '/linked-cards';
+        encodeURIComponent(form.dataset.list) + (boardLink ? '/linked-boards' : '/linked-cards');
       var response = await fetch(path, {
         method: 'POST', credentials: 'same-origin',
         headers: { 'Content-Type': 'application/json', 'X-Weddy-Page': pageId },
         body: JSON.stringify({ linkedId: source, swimlaneId: form.dataset.lane })
       });
       if (!response.ok) throw new Error();
+      if (!(await response.json())._id) { closePopOvers(); return; }
       form.linkComposer.remove();
       closePopOvers();
       reloadBoard(true);
@@ -5079,7 +5085,7 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     } finally {
       button.disabled = false;
     }
-  });
+  }
 
   function openComposer(list, position) {
     if (!list) return;

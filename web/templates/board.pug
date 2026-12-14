@@ -2563,6 +2563,7 @@
                           select.js-select-boards
                             each source in $.LinkSourceBoards
                               option(value="{{.ID}}") {{.Title}}
+                          button.js-link-board.primary(type="button") {{t $.L "link"}}
                         label
                           | {{t $.L "cards"}}
                           select.js-select-cards

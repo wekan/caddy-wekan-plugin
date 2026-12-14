@@ -40,6 +40,7 @@ var staticFiles embed.FS
 // Server is the WeKan of one domain.
 type Server struct {
 	listArchiveMu     sync.Mutex
+	boardLinkMu       sync.Mutex
 	classOfServiceMu  sync.Mutex
 	swimlaneArchiveMu sync.Mutex
 	db                *mongo.Database
@@ -483,6 +484,7 @@ func (s *Server) routes() {
 	m.HandleFunc("POST /b/{board}/swimlanes", s.page(s.addSwimlanePage))
 	m.HandleFunc("POST /b/{board}/cards", s.page(s.addCard))
 	m.HandleFunc("POST /b/{board}/lists/{list}/linked-cards", s.page(s.apiAddCard))
+	m.HandleFunc("POST /b/{board}/lists/{list}/linked-boards", s.page(s.addLinkedBoard))
 	m.HandleFunc("POST /b/{board}/cards/{card}/comments", s.page(s.addCommentPage))
 	m.HandleFunc("POST /b/{board}/cards/{card}/comments/{comment}/edit", s.page(s.editCommentPage))
 	m.HandleFunc("POST /b/{board}/cards/{card}/comments/{comment}/delete", s.page(s.deleteCommentPage))
@@ -2273,6 +2275,10 @@ func (s *Server) AddCard(ctx context.Context, b *Board, u *User, listID, swimlan
 // AddCardWith is AddCard with more of the card's fields - a due date, a sort -
 // stored before its createCard activity, so the rules see the card whole.
 func (s *Server) AddCardWith(ctx context.Context, b *Board, u *User, listID, swimlaneID, title string, extra bson.M) (*Card, error) {
+	return s.insertCard(ctx, b, u, listID, swimlaneID, title, "cardType-card", "", extra)
+}
+
+func (s *Server) insertCard(ctx context.Context, b *Board, u *User, listID, swimlaneID, title, cardType, linkedID string, extra bson.M) (*Card, error) {
 	title = strings.TrimSpace(title)
 	if title == "" {
 		return nil, errors.New("a card needs a title")
@@ -2291,7 +2297,7 @@ func (s *Server) AddCardWith(ctx context.Context, b *Board, u *User, listID, swi
 	}
 	c := &Card{ID: randomID(), Title: title, BoardID: b.ID, ListID: listID, SwimlaneID: swimlaneID, UserID: u.ID,
 		Members: []string{}, Assignees: []string{}, LabelIDs: []string{}, CardNumber: number,
-		Type: "cardType-card", CreatedAt: time.Now().UTC(),
+		Type: cardType, LinkedID: linkedID, CreatedAt: time.Now().UTC(),
 		Sort: s.nextSort(ctx, "cards", bson.M{"boardId": b.ID, "listId": eq(listID), "swimlaneId": eq(swimlaneID)})}
 	c.ListEnteredAt = c.CreatedAt
 	if sort, ok := extra["sort"].(float64); ok {

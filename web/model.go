@@ -480,6 +480,7 @@ type Card struct {
 	Locations                                   []cardLocation          `bson:"-" json:"-"`
 	DateLastActivity                            time.Time               `bson:"-" json:"-"`
 	minicardDepsRaw                             []dependency            `bson:"-" json:"-"`
+	LinkedID                                    string                  `bson:"linkedId,omitempty" json:"linkedId,omitempty"`
 	minicardLinkedID                            string                  `bson:"-" json:"-"`
 	minicardCreatorID                           string                  `bson:"-" json:"-"`
 	minicardPeoplePublicBoard                   string                  `bson:"-" json:"-"`

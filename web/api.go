@@ -520,6 +520,54 @@ func (s *Server) apiCardsCount(w http.ResponseWriter, r *http.Request, u *User) 
 	writeJSON(w, http.StatusOK, map[string]int64{key: n})
 }
 
+func (s *Server) addLinkedBoard(w http.ResponseWriter, r *http.Request, u *User) {
+	b := s.apiBoardFor(w, r, u, true)
+	if b == nil {
+		return
+	}
+	ctx, list := r.Context(), r.PathValue("list")
+	if s.refuseInList(ctx, b, list, u, "write", "card-link-board") {
+		apiError(w, http.StatusForbidden, "Forbidden")
+		return
+	}
+	var req struct {
+		LinkedID   string `json:"linkedId"`
+		SwimlaneID string `json:"swimlaneId"`
+	}
+	if err := decodeJSON(r, &req); err != nil {
+		apiError(w, http.StatusBadRequest, err.Error())
+		return
+	}
+	if req.LinkedID == "" || req.LinkedID == b.ID {
+		writeJSON(w, http.StatusOK, bson.M{})
+		return
+	}
+	target, err := s.boardFor(ctx, req.LinkedID, u)
+	if err != nil || target.Archived || assignedOnlyOn(target, u) {
+		apiError(w, http.StatusNotFound, "no such board")
+		return
+	}
+	s.boardLinkMu.Lock()
+	defer s.boardLinkMu.Unlock()
+	n, err := s.db.Collection("cards").CountDocuments(ctx, bson.M{"boardId": b.ID,
+		"type": "cardType-linkedBoard", "linkedId": target.ID, "archived": bson.M{"$ne": true}, "deletedAt": nil})
+	if err != nil {
+		apiError(w, http.StatusInternalServerError, err.Error())
+		return
+	}
+	if n > 0 {
+		writeJSON(w, http.StatusOK, bson.M{})
+		return
+	}
+	card, err := s.insertCard(ctx, b, u, list, req.SwimlaneID, target.Title, "cardType-linkedBoard", target.ID, nil)
+	if err != nil {
+		apiError(w, parentStatus(err), err.Error())
+		return
+	}
+	s.hub.publishFrom(b.ID, "board-changed", r.Header.Get("X-Weddy-Page"))
+	writeJSON(w, http.StatusOK, bson.M{"_id": card.ID})
+}
+
 func (s *Server) apiAddCard(w http.ResponseWriter, r *http.Request, u *User) {
 	b := s.apiBoardFor(w, r, u, true)
 	if b == nil {
