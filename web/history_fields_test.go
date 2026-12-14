@@ -282,7 +282,7 @@ var unrecordedEntityWrites = map[string]string{
 	"card_checklist_writes.go:deleteChecklist:checklists":         "records the checklist and its items together after deletion",
 	"api_lanes.go:archiveTemplateListCards:lists":                 "clears cascade bookkeeping after the recorded archive",
 	"api_lanes.go:apiArchiveList:lists":                           "saves the card selection of an already-recorded pending cascade",
-	"history_undo.go:replayRemovedComment:card_comments":          "replays a removed comment as part of History",
+	"history_undo.go:replayCommentLifecycle:card_comments":        "replays comment creation and removal as part of History",
 	"api_cards.go:copyChecklists:checklists":                      "a copy's checklists, on a card just made",
 	"api_cards.go:copyChecklists:checklistItems":                  "a copy's items, on a card just made",
 	"api_lanes.go:finishCrossBoardMove:card_comments":             "a moved card's comments follow it; the move is its position row",

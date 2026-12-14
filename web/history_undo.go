@@ -230,8 +230,8 @@ func (s *Server) replayHistoryRow(ctx context.Context, u *User, row map[string]a
 	if checklistTextHistoryRow(row) {
 		return s.replayChecklistTextHistory(ctx, u, row, direction)
 	}
-	if (direction == "undo" || direction == "redo") && removedCommentHistoryRow(row) {
-		if err := s.requireRemovedCommentRestoreAccess(ctx, u, row); err != nil {
+	if (direction == "undo" || direction == "redo") && commentLifecycleHistoryRow(row) {
+		if err := s.requireCommentLifecycleAccess(ctx, u, row); err != nil {
 			return false, err
 		}
 		return s.applyHistoryRow(ctx, row, direction), nil
@@ -547,11 +547,20 @@ func (s *Server) applyHistoryRow(ctx context.Context, row map[string]any, direct
 		}
 		return s.replayRemovedChecklist(ctx, row, content, direction)
 	}
-	if removedCommentHistoryRow(row) {
-		if direction == "redo" {
-			content, _ = row["previousContent"].(map[string]any)
+	if commentLifecycleHistoryRow(row) {
+		added := docString(row, "changeType") == "added"
+		if added && direction == "restore" {
+			return false
 		}
-		return s.replayRemovedComment(ctx, row, content, direction)
+		remove := (added && direction == "undo") || (!added && direction == "redo")
+		if remove {
+			side := "previousContent"
+			if added {
+				side = "newContent"
+			}
+			content, _ = row[side].(map[string]any)
+		}
+		return s.replayCommentLifecycle(ctx, row, content, remove, added)
 	}
 	if docString(row, "entityType") == "checklistItem" &&
 		docString(row, "group") == "checklists" && docString(row, "changeType") == "removed" {
@@ -981,13 +990,22 @@ func listWipHistoryRow(row map[string]any) bool {
 // board on the row one they may write. A row's board is the one it was
 // recorded on; a card moved since to a board the caller cannot reach is not
 // written through History.
+func commentLifecycleHistoryRow(row map[string]any) bool {
+	return docString(row, "entityType") == "comment" && docString(row, "group") == "comments" &&
+		(docString(row, "changeType") == "added" || docString(row, "changeType") == "removed")
+}
+
 func removedCommentHistoryRow(row map[string]any) bool {
 	return docString(row, "entityType") == "comment" && docString(row, "group") == "comments" &&
 		docString(row, "changeType") == "removed"
 }
 
-func (s *Server) requireRemovedCommentRestoreAccess(ctx context.Context, u *User, row map[string]any) error {
-	content, _ := row["previousContent"].(map[string]any)
+func (s *Server) requireCommentLifecycleAccess(ctx context.Context, u *User, row map[string]any) error {
+	side := "previousContent"
+	if docString(row, "changeType") == "added" {
+		side = "newContent"
+	}
+	content, _ := row[side].(map[string]any)
 	comment, _ := content["document"].(map[string]any)
 	if docString(comment, "userId") == u.ID {
 		return nil
@@ -996,12 +1014,12 @@ func (s *Server) requireRemovedCommentRestoreAccess(ctx context.Context, u *User
 	board, err := s.boardFor(ctx, boardID, u)
 	raw := s.findDoc(ctx, "boards", bson.M{"_id": eq(boardID)})
 	if err != nil || !board.AdminOf(u.ID) || raw["restrictCommentEditing"] == true {
-		return &methodError{"not-authorized", "You cannot restore this comment."}
+		return &methodError{"not-authorized", "You cannot change this comment."}
 	}
 	return nil
 }
 
-func (s *Server) replayRemovedComment(ctx context.Context, row, content map[string]any, direction string) bool {
+func (s *Server) replayCommentLifecycle(ctx context.Context, row, content map[string]any, remove, added bool) bool {
 	doc, ok := content["document"].(map[string]any)
 	if !ok {
 		return false
@@ -1024,7 +1042,10 @@ func (s *Server) replayRemovedComment(ctx context.Context, row, content map[stri
 			restored[field] = stamp.UTC()
 		}
 	}
-	if direction == "redo" {
+	if remove {
+		if added && s.findDoc(ctx, "card_comments", bson.M{"boardId": eq(boardID), "cardId": eq(cardID), "parentId": eq(id)}) != nil {
+			return false
+		}
 		filter := bson.M{"_id": eq(id), "boardId": eq(boardID), "cardId": eq(cardID),
 			"userId": eq(author), "text": eq(text)}
 		for _, field := range []string{"parentId", "createdAt", "modifiedAt"} {
@@ -1320,7 +1341,7 @@ func (s *Server) methodHistoryRestore(r *http.Request, u *User, args []json.RawM
 			continue
 		}
 		if removedCommentHistoryRow(row) {
-			if err := s.requireRemovedCommentRestoreAccess(ctx, u, row); err != nil {
+			if err := s.requireCommentLifecycleAccess(ctx, u, row); err != nil {
 				return nil, err
 			}
 		}
