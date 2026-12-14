@@ -33,10 +33,10 @@ if .Vote
           button.js-vote-remove(type="button", data-card="{{.Card.ID}}", data-confirm="{{t $.L `deleteVotePopup-title`}} {{t $.L `vote-delete-pop`}}") {{t $.L "delete"}}
       unless .Vote.CanSetup
         .vote-result
-          .card-label.card-label-green {{.Vote.Positive}}
+          .card-label.card-label-green.js-show-positive-votes {{.Vote.Positive}}
           each voter in .Vote.PositiveVoters
             span.vote-positive-voter {{.}}
-          .card-label.card-label-red {{.Vote.Negative}}
+          .card-label.card-label-red.js-show-negative-votes {{.Vote.Negative}}
           each voter in .Vote.NegativeVoters
             span.vote-negative-voter {{.}}
         .viewer {{.Vote.Question}}
