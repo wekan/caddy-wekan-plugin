@@ -269,10 +269,10 @@ func (s *Server) copySubtasksAndComments(r *http.Request, u *User, from, to *Car
 				continue // a subtask the copier could not read is not copied
 			}
 			scrum := copiedScrum(sub, toBoard.ID, s.scrumPlanningPair(ctx, bid, toBoard.ID))
-			for _, k := range []string{"syncExternalId", "syncSourceType", "syncLastSource", "syncSourceKey", "syncLabelIds",
-				"syncIssueState", "scrum", "scrumRevision"} {
+			for _, k := range []string{"syncLabelIds", "syncIssueState", "scrum", "scrumRevision"} {
 				delete(sub, k)
 			}
+			clearCardCopySyncState(sub)
 			for k, v := range scrum {
 				sub[k] = v
 			}

@@ -240,15 +240,35 @@ func (s *Server) finishCrossBoardMove(ctx context.Context, u *User, card bson.M,
 // copyCardTo is WeKan's Card.copy: the whole card, on the list and swimlane of
 // the board, with its checklists, attachments, the subtasks the copier may read
 // and its comments.
+func clearCardCopySyncState(card bson.M) {
+	for _, key := range []string{
+		"syncExternalId", "syncSourceType", "syncSourceKey", "syncLastSource",
+		"jiraLabelBaseline", "plankaLabelBaseline", "msTodoLabelBaseline", "jiraRemoteLinks",
+		"jiraIssueHistory", "jiraSyncedVoterIds", "openProjectTimeEntries", "openProjectTimeEntriesOmitted",
+		"syncDependencyKeys", "notionSyncedMemberIds", "teamworkSyncedMemberIds", "asanaSyncedMemberIds",
+		"clickupSyncedMemberIds", "linearSyncedMemberIds", "plankaSyncedMemberIds", "wrikeSyncedMemberIds",
+		"mondaySyncedMemberIds", "repositorySyncedMemberIds", "taigaSyncedMemberIds", "kanboardSyncedMemberIds",
+		"meistertaskSyncedMemberIds", "businessmapSyncedMemberIds", "plannerSyncedMemberIds", "fizzySyncedMemberIds",
+		"redmineSyncedMemberIds", "basecampSyncedMemberIds", "planeSyncedMemberIds", "deckSyncedMemberIds",
+		"todoistSyncedMemberIds", "kanbanflowSyncedMemberIds", "trelloSyncedMemberIds", "jiraSyncedMemberIds",
+		"openProjectSyncedMemberIds", "openProjectSyncedWatcherIds", "syncParentId", "googleTaskOrderBaseline",
+		"googleTaskParentBaseline", "syncClosedByWeKan", "syncTodoistOccurrence", "syncArchivedFromSourceAt",
+		"syncMsTodoPreviousStatus",
+	} {
+		delete(card, key)
+	}
+}
+
 func (s *Server) copyCardTo(r *http.Request, u *User, card bson.M, from, to *Board, swimlaneID, listID string) (string, error) {
 	ctx := r.Context()
 	doc := bson.M{}
 	for k, v := range card {
 		doc[k] = v
 	}
-	for _, k := range []string{"_id", "scrum", "scrumRevision", "linkedId", "syncExternalId", "syncSourceType", "syncSourceKey", "syncLastSource", "syncClosedByWeKan"} {
+	for _, k := range []string{"_id", "scrum", "scrumRevision", "linkedId"} {
 		delete(doc, k)
 	}
+	clearCardCopySyncState(doc)
 	// AdminFieldBleed: a copy keeps only the custom fields its copier may read,
 	// as WeKan's Card.copy for its actor - a member's copy carried an
 	// admin-only field's value onto a card they could then read it from.
