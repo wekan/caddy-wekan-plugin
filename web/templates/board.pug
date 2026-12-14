@@ -1805,7 +1805,7 @@
                 button.js-select-member(type="submit", class="{{if .Selected}}is-active{{end}}", data-user="{{.ID}}") {{.Username}}{{if .Fullname}} ({{.Fullname}}){{end}}{{if .Selected}} ✓{{end}}
   if .CanExport
     //- #1173: a swimlane's Export and Import (swimlaneHeader.jade).
-    template.js-pop-over-template(data-pop="swimlane-menu", data-title="{{t $.L `swimlaneActionPopup-title`}}")
+    template.js-pop-over-template(data-pop="swimlane-menu", data-popup="swimlaneActionPopup", data-title="{{t $.L `swimlaneActionPopup-title`}}")
       ul.pop-over-list
         li
           a.js-open-swimlane-history(href="/b/{{.Board.ID}}/history", data-close="{{t $.L `close`}}")

@@ -122,14 +122,14 @@ body.desktop-mode .card-details.card-details-collapsed { inset-block-end: auto; 
 .pop-over .content { padding: .5em .8em; }
 /* Wide action menus use columns while their separate forms keep their default width. */
 @media (min-width: 801px) {
-  .pop-over:is([data-popup="boardChangeViewPopup"], [data-popup="listActionPopup"]) {
+  .pop-over:is([data-popup="boardChangeViewPopup"], [data-popup="listActionPopup"], [data-popup="swimlaneActionPopup"]) {
     width: min(42rem, calc(100vw - 2rem));
   }
-  .pop-over:is([data-popup="boardChangeViewPopup"], [data-popup="listActionPopup"]) .pop-over-list {
+  .pop-over:is([data-popup="boardChangeViewPopup"], [data-popup="listActionPopup"], [data-popup="swimlaneActionPopup"]) .pop-over-list {
     column-count: 2;
     column-gap: 1.5rem;
   }
-  .pop-over:is([data-popup="boardChangeViewPopup"], [data-popup="listActionPopup"]) .pop-over-list > li {
+  .pop-over:is([data-popup="boardChangeViewPopup"], [data-popup="listActionPopup"], [data-popup="swimlaneActionPopup"]) .pop-over-list > li {
     break-inside: avoid;
   }
   .pop-over[data-popup="boardChangeViewPopup"] .board-view-group-heading {
