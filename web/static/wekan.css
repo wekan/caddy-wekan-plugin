@@ -1798,3 +1798,12 @@ body.desktop-mode .minicard .badges { clear: both; }
   margin-top: 4px;
   border-top: 1px solid #dfe1e6;
 }
+
+.board-view-settings-row :is(.js-board-view-default, .js-board-view-show),
+.board-view-order-row :is(.js-board-view-default, .js-board-view-show) {
+  display: inline-flex;
+  min-width: 1.5rem;
+  min-height: 1.5rem;
+  align-items: center;
+  justify-content: center;
+}
