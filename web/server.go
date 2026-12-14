@@ -40,6 +40,7 @@ var staticFiles embed.FS
 // Server is the WeKan of one domain.
 type Server struct {
 	listArchiveMu     sync.Mutex
+	classOfServiceMu  sync.Mutex
 	swimlaneArchiveMu sync.Mutex
 	db                *mongo.Database
 	release           func() error
@@ -1642,11 +1643,17 @@ func (s *Server) boardPage(w http.ResponseWriter, r *http.Request, u *User) {
 			showBlocked := boardFlag(rawBoard, "allowsBlockedOnCard", false) && boardFlag(flowFields, "blocked", true)
 			showMoscow := boardFlag(rawBoard, "allowsMoscowOnCard", false) && boardFlag(flowFields, "moscow", true)
 			showWSJF := boardFlag(rawBoard, "allowsWsjfOnCard", false) && boardFlag(flowFields, "wsjf", true)
-			if showBlocked || showMoscow || showWSJF {
+			showClass := boardFlag(rawBoard, "allowsClassOfServiceOnCard", false) && boardFlag(flowFields, "classOfService", true)
+			if showBlocked || showMoscow || showWSJF || showClass {
 				if target, raw, source := s.flowCardSource(r.Context(), &c, rawCard, viewer); target != nil {
 					flow := asM(raw["flow"])
 					data["ShowCardBlocked"] = showBlocked
 					data["ShowCardMoscow"] = showMoscow
+					data["ShowCardClass"] = showClass
+					data["CardClassChoices"] = classOfServiceChoices
+					if value := docString(flow, "classOfService"); slices.Contains(classOfServiceChoices, value) {
+						data["CardClass"] = value
+					}
 					data["ShowCardWSJF"] = showWSJF
 					if showWSJF {
 						fields := asM(flow["wsjf"])

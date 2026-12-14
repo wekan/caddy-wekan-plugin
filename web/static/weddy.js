@@ -3133,8 +3133,24 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
   });
   // The checklists' inlined forms: a "+" opens its own form - the
   // checklist's for an item, the section's for a checklist.
-  up.on('change', '.js-submit-flow-field', function (event, input) {
-    input.form.requestSubmit();
+  var flowWrites = Promise.resolve();
+  var pendingFlowWrites = 0;
+  var flowReload;
+  up.on('change', '.js-card-flow-class, .js-submit-flow-field', function (event, input) {
+    var form = input.form;
+    var data = new URLSearchParams(new FormData(form));
+    clearTimeout(flowReload);
+    pendingFlowWrites++;
+    flowWrites = flowWrites.then(function () {
+      return fetch(form.action, { method: 'POST', credentials: 'same-origin', body: data,
+        headers: { 'X-Weddy-Page': pageId } });
+    }).then(function (response) {
+      if (!response.ok) throw new Error(response.status === 409 ? input.dataset.expediteLimit : input.dataset.error);
+    }).catch(function (error) {
+      window.alert(error.message);
+    }).finally(function () {
+      if (--pendingFlowWrites === 0) flowReload = setTimeout(function () { reloadBoard(true); }, 100);
+    });
   });
 
   up.on('click', '.js-checklists-section .js-open-inlined-form, .card-details-group-description .js-open-inlined-form, .card-details-subtasks .js-open-inlined-form', function (event, el) {

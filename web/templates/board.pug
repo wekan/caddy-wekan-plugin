@@ -2668,6 +2668,21 @@
               span.card-flow-blocked-text {{t $.L "card-blocked"}} {{.CardBlockedReason}}
             if and .CardBlocked .CardBlockedSince
               time.card-flow-blocked-since(datetime="{{.CardBlockedSince}}") {{.CardBlockedSince}}
+        if .ShowCardClass
+          .card-details-item.card-details-item-flow-class
+            h3.card-details-item-title {{t $.L "class-of-service"}}
+            if .CanEditCardFlow
+              form(method="post", action="/b/{{.Board.ID}}/cards/{{.Card.ID}}/flow/class")
+                select.js-card-flow-class(name="class", aria-label="{{t $.L `class-of-service`}}", data-expedite-limit="{{if eq (t $.L `expedite-limit`) `expedite-limit`}}Only one open card of a board can be Expedite at a time.{{else}}{{t $.L `expedite-limit`}}{{end}}", data-error="{{t $.L `error`}}")
+                  option(value="") -
+                  each value in .CardClassChoices
+                    | {{if eq $.CardClass .}}
+                    option(value="{{.}}", selected) {{t $.L (printf "class-of-service-%s" .)}}
+                    | {{else}}
+                    option(value="{{.}}") {{t $.L (printf "class-of-service-%s" .)}}
+                    | {{end}}
+            else if .CardClass
+              span.card-flow-value {{t $.L (printf "class-of-service-%s" .CardClass)}}
         if .ShowCardMoscow
           .card-details-item.card-details-item-flow-moscow
             h3.card-details-item-title {{t $.L "moscow-priority"}}

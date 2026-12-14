@@ -36,6 +36,8 @@ func (s *Server) flowCardSource(ctx context.Context, card *Card, raw bson.M, vie
 	return card, raw, board
 }
 
+var classOfServiceChoices = []string{"standard", "fixed-date", "expedite", "intangible"}
+
 var moscowChoices = []string{"must", "should", "could", "wont"}
 
 var wsjfParts = []struct{ Key, Label string }{
@@ -84,12 +86,14 @@ func (s *Server) cardFlowPage(w http.ResponseWriter, r *http.Request, u *User) {
 	var raw, settings bson.M
 	_ = s.db.Collection("cards").FindOne(ctx, bson.M{"_id": eq(card.ID), "boardId": board.ID}).Decode(&raw)
 	_ = s.db.Collection("boards").FindOne(ctx, bson.M{"_id": eq(board.ID)}).Decode(&settings)
-	target, _, source := s.flowCardSource(ctx, card, raw, u)
+	target, targetRaw, source := s.flowCardSource(ctx, card, raw, u)
 	field, flag := "blocked", "allowsBlockedOnCard"
 	if r.PathValue("part") == "moscow" {
 		field, flag = "moscow", "allowsMoscowOnCard"
 	} else if r.PathValue("part") == "wsjf" {
 		field, flag = "wsjf", "allowsWsjfOnCard"
+	} else if r.PathValue("part") == "class" {
+		field, flag = "classOfService", "allowsClassOfServiceOnCard"
 	}
 	if target == nil || !boardFlag(settings, flag, false) ||
 		!boardFlag(s.siteMinicardFields(ctx), field, true) || !source.WritableIn(ctx, s, u, "write", target) {
@@ -106,6 +110,32 @@ func (s *Server) cardFlowPage(w http.ResponseWriter, r *http.Request, u *User) {
 			update = bson.M{"$set": bson.M{"flow.blocked": true, "flow.blockedAt": time.Now().UTC(), "flow.blockedBy": u.ID}}
 		case "":
 			update = bson.M{"$unset": bson.M{"flow.blocked": "", "flow.blockedAt": "", "flow.blockedBy": "", "flow.blockedReason": ""}}
+		}
+	case "class":
+		value := r.FormValue("class")
+		if value != "" && !slices.Contains(classOfServiceChoices, value) {
+			break
+		}
+		s.classOfServiceMu.Lock()
+		defer s.classOfServiceMu.Unlock()
+		if value == "" {
+			update = bson.M{"$unset": bson.M{"flow.classOfService": ""}}
+		} else {
+			if value == "expedite" && docString(asM(targetRaw["flow"]), "classOfService") != value {
+				other := bson.M{"boardId": eq(source.ID), "_id": bson.M{"$ne": target.ID},
+					"archived": bson.M{"$ne": true}, "dueComplete": bson.M{"$ne": true},
+					"deletedAt": nil, "flow.classOfService": value}
+				count, err := s.db.Collection("cards").CountDocuments(ctx, other)
+				if err != nil {
+					http.Error(w, "could not check Expedite limit", http.StatusInternalServerError)
+					return
+				}
+				if count != 0 {
+					http.Error(w, "expedite-limit", http.StatusConflict)
+					return
+				}
+			}
+			update = bson.M{"$set": bson.M{"flow.classOfService": value}}
 		}
 	case "moscow":
 		value := r.FormValue("moscow")
