@@ -53,11 +53,13 @@ func renderPDFThumbnail(ctx context.Context, input io.Reader) ([]byte, string, e
 	ctx, cancel := context.WithTimeout(ctx, 10*time.Second)
 	defer cancel()
 	var command *exec.Cmd
-	if runtime.GOOS == "darwin" {
+	if executable, err := exec.LookPath("pdftoppm"); err == nil {
+		command = exec.CommandContext(ctx, executable, "-q", "-f", "1", "-l", "1", "-singlefile", "-scale-to", "512", "-png",
+			source, strings.TrimSuffix(output, ".png"))
+	} else if runtime.GOOS == "darwin" {
 		command = exec.CommandContext(ctx, "/usr/bin/sips", "-s", "format", "png", "-Z", "512", source, "--out", output)
 	} else {
-		command = exec.CommandContext(ctx, "pdftoppm", "-q", "-f", "1", "-l", "1", "-singlefile", "-scale-to", "512", "-png",
-			source, strings.TrimSuffix(output, ".png"))
+		return nil, "", err
 	}
 	if err := command.Run(); err != nil {
 		return nil, "", err
