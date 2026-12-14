@@ -1613,7 +1613,7 @@
                 span.sub-name {{if .SiteDate.PublicVisibilityDescription}}{{.SiteDate.PublicVisibilityDescription}}{{else}}{{t $.L "public-desc"}}{{end}}
   //- WeKan's listActionPopup: where a new card goes.
   if .CanEdit
-    template.js-pop-over-template(data-pop="list-menu", data-title="{{t $.L `listActionPopup-title`}}")
+    template.js-pop-over-template(data-pop="list-menu", data-popup="listActionPopup", data-title="{{t $.L `listActionPopup-title`}}")
       ul.pop-over-list
         li
           a.js-add-list(href="#") {{t $.L "add-list"}}

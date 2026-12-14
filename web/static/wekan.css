@@ -120,16 +120,16 @@ body.desktop-mode .card-details.card-details-collapsed { inset-block-end: auto; 
 .pop-over:not(.pop-over--maximized) > .header { cursor: move; touch-action: none; user-select: none; }
 .pop-over .header { display: flex; justify-content: space-between; padding: .5em .8em; border-bottom: 1px solid #ddd; }
 .pop-over .content { padding: .5em .8em; }
-/* Keep the Board View options together without a tall scrolling menu on desktop. */
+/* Wide action menus use columns while their separate forms keep their default width. */
 @media (min-width: 801px) {
-  .pop-over[data-popup="boardChangeViewPopup"] {
+  .pop-over:is([data-popup="boardChangeViewPopup"], [data-popup="listActionPopup"]) {
     width: min(42rem, calc(100vw - 2rem));
   }
-  .pop-over[data-popup="boardChangeViewPopup"] .pop-over-list {
+  .pop-over:is([data-popup="boardChangeViewPopup"], [data-popup="listActionPopup"]) .pop-over-list {
     column-count: 2;
     column-gap: 1.5rem;
   }
-  .pop-over[data-popup="boardChangeViewPopup"] .pop-over-list > li {
+  .pop-over:is([data-popup="boardChangeViewPopup"], [data-popup="listActionPopup"]) .pop-over-list > li {
     break-inside: avoid;
   }
   .pop-over[data-popup="boardChangeViewPopup"] .board-view-group-heading {
