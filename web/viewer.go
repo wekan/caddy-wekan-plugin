@@ -23,6 +23,10 @@ import (
 var markdown = goldmark.New(goldmark.WithExtensions(extension.Strikethrough, extension.Linkify, extension.Table, extension.TaskList),
 	goldmark.WithRendererOptions(gmhtml.WithUnsafe()))
 
+// Comments preserve line breaks from existing plain-text comments.
+var commentMarkdown = goldmark.New(goldmark.WithExtensions(extension.Strikethrough, extension.Linkify, extension.Table, extension.TaskList),
+	goldmark.WithRendererOptions(gmhtml.WithUnsafe(), gmhtml.WithHardWraps()))
+
 // sanitizer is what WeKan's viewer lets through of HTML a user wrote
 // (WeKan sanitizes its Markdown with DOMPurify): text formatting, lists,
 // tables, quotes, code and links to safe addresses - never a script, an
@@ -80,6 +84,14 @@ func emojify(htmlText string) string {
 
 // viewer is a text as WeKan's +viewer shows it, under Admin Panel's policy.
 func viewer(text string, policy ...textPolicy) template.HTML {
+	return renderViewer(markdown, text, policy...)
+}
+
+func commentViewer(text string, policy ...textPolicy) template.HTML {
+	return renderViewer(commentMarkdown, text, policy...)
+}
+
+func renderViewer(renderer goldmark.Markdown, text string, policy ...textPolicy) template.HTML {
 	var p textPolicy
 	if len(policy) > 0 {
 		p = policy[0]
@@ -88,7 +100,7 @@ func viewer(text string, policy ...textPolicy) template.HTML {
 		return template.HTML(`<div class="viewer"><pre>` + html.EscapeString(text) + `</pre></div>`)
 	}
 	var b bytes.Buffer
-	if err := markdown.Convert([]byte(text), &b); err != nil {
+	if err := renderer.Convert([]byte(text), &b); err != nil {
 		return template.HTML(`<span class="viewer">` + html.EscapeString(text) + `</span>`)
 	}
 	out := emojify(strings.TrimSpace(sanitizer.Sanitize(b.String())))

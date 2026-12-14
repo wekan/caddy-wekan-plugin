@@ -14,7 +14,7 @@ h3.card-details-item-title.js-toggle-card-section(data-section="comments")
     .comment(data-id="{{.ID}}")
       span.comment-member {{.User}}
       .comment-text
-        | {{viewer .Text $.TextPolicy}}
+        | {{commentViewer .Text $.TextPolicy}}
       time.activity-time(datetime="{{.ISO}}") {{.Display}}
       if and $.CanModifyCard $.User (eq $.User.ID .UserID)
         details.js-edit-comment

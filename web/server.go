@@ -185,7 +185,8 @@ var funcs = template.FuncMap{
 	// tv is t with WeKan's __name__ placeholders filled: tv lang key name value ...
 	"tv": trVars,
 	// viewer is WeKan's +viewer: a text written in Markdown, shown safely.
-	"viewer": viewer,
+	"viewer":        viewer,
+	"commentViewer": commentViewer,
 	// attachmentURL is getAttachmentUrl, for the attachment menu.
 	"attachmentURL": attachmentURL,
 	// visibilityIcon is WeKan's: the lock, the users, or the globe.
