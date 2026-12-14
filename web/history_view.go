@@ -699,16 +699,28 @@ func (s *Server) renderHistory(w http.ResponseWriter, r *http.Request, u *User, 
 				summary = nameOf(before) + " → " + summary
 			}
 		}
-		if docString(row, "entityType") == "card" && docString(row, "group") == "attachments" &&
-			docString(content, "field") == "coverId" {
+		field := docString(content, "field")
+		entity := docString(row, "entityType")
+		background := entity == "board" && field == "backgroundImageURL"
+		if docString(row, "group") == "attachments" && ((entity == "card" && field == "coverId") || background) {
 			boardID, cardID := docString(row, "boardId"), docString(row, "entityId")
 			nameOf := func(snapshot map[string]any) string {
 				id := docString(snapshot, "value")
-				if !validID(id) || !validID(boardID) || !validID(cardID) {
+				if background {
+					var ok bool
+					id, ok = strings.CutPrefix(id, "/cdn/storage/attachments/")
+					if !ok {
+						return "—"
+					}
+				}
+				if !validID(id) || !validID(boardID) || (!background && !validID(cardID)) {
 					return "—"
 				}
-				file := s.findDoc(r.Context(), "attachments", bson.M{"_id": eq(id),
-					"meta.boardId": eq(boardID), "meta.cardId": eq(cardID)})
+				filter := bson.M{"_id": eq(id), "meta.boardId": eq(boardID)}
+				if !background {
+					filter["meta.cardId"] = eq(cardID)
+				}
+				file := s.findDoc(r.Context(), "attachments", filter)
 				return orDefault(docString(file, "name"), "—")
 			}
 			before, _ := row["previousContent"].(map[string]any)
