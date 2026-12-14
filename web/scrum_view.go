@@ -284,7 +284,7 @@ func (s *Server) scrumPage(w http.ResponseWriter, r *http.Request, u *User) {
 		view, viewKey = "sprints", "board-view-sprints"
 	}
 	title := tr(lang, viewKey)
-	page := map[string]any{"Title": title, "User": u, "Board": b, "View": view, "ViewKey": viewKey, "Views": s.boardViewEntries(b, lang, view)}
+	page := map[string]any{"Title": title, "User": u, "Board": b, "View": view, "ViewKey": viewKey, "Views": s.boardViewEntries(r, b, lang, view)}
 	res, err := s.scrumBoardData(ctx, u, b.ID)
 	if err != nil {
 		page["Error"] = err.Error()
@@ -301,7 +301,7 @@ func (s *Server) scrumPage(w http.ResponseWriter, r *http.Request, u *User) {
 
 // boardViewEntries is the Board View menu: the board's swimlanes and the
 // Scrum views.
-func (s *Server) boardViewEntries(b *Board, lang, current string) []map[string]any {
+func (s *Server) boardViewEntries(r *http.Request, b *Board, lang, current string) []map[string]any {
 	out := []map[string]any{{"Class": "js-open-swimlanes-view", "Icon": "fa-th-large", "Label": tr(lang, "swimlanes"),
 		"URL": "/b/" + b.ID + "/" + b.Slug + "?view=swimlanes", "Current": current == ""},
 		// WeKan's Calendar view (calendar_view.go).
@@ -349,7 +349,25 @@ func (s *Server) boardViewEntries(b *Board, lang, current string) []map[string]a
 			return 3
 		}
 	}
-	sort.SliceStable(out, func(i, j int) bool { return groupIndex(out[i]) < groupIndex(out[j]) })
+	order := normalizeBoardViewOrder(boardViewStateOf(s.boardDoc(r, b)).Order)
+	rank := make(map[string]int, len(order))
+	for i, key := range order {
+		rank[key] = i
+	}
+	viewRank := func(entry map[string]any) int {
+		slug := strings.TrimSuffix(strings.TrimPrefix(docString(entry, "Class"), "js-open-"), "-view")
+		if index, ok := rank["board-view-"+slug]; ok {
+			return index
+		}
+		return len(order)
+	}
+	sort.SliceStable(out, func(i, j int) bool {
+		left, right := groupIndex(out[i]), groupIndex(out[j])
+		if left != right {
+			return left < right
+		}
+		return viewRank(out[i]) < viewRank(out[j])
+	})
 	groups := []string{"board", "calendar", "scrum", "flow", "overview", "communication"}
 	previous := -1
 	for _, entry := range out {

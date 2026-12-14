@@ -117,7 +117,7 @@ func (s *Server) boardShop(w http.ResponseWriter, r *http.Request, b *Board, u *
 		title = b.Title
 	}
 	data := map[string]any{"Title": title, "Board": b, "User": u, "Home": shopLocation(b, "", ""),
-		"Views": s.boardViewEntries(b, lang, "shop"), "Enabled": settings["enabled"] == true}
+		"Views": s.boardViewEntries(r, b, lang, "shop"), "Enabled": settings["enabled"] == true}
 	if u != nil && (u.IsAdmin || b.AdminOf(u.ID)) {
 		data["SettingsURL"] = "/b/" + b.ID + "/" + b.Slug + "/shop/settings"
 	}
