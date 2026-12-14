@@ -417,6 +417,7 @@ func (s *Server) importBoardWith(r *http.Request, u *User, export map[string]any
 		delete(l, "scrum")
 		delete(l, "scrumRevision")
 		delete(l, "syncSource")
+		delete(l, "importSyncStatus")
 		delete(l, "syncRevision")
 		delete(l, "syncCredentialGeneration")
 		delete(l, "syncCredentialFence")
