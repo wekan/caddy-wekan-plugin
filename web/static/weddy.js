@@ -1892,6 +1892,11 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     var i = el.querySelector('.fa');
     if (i) { i.classList.toggle('fa-check', on); i.classList.toggle('fa-square-o', !on); }
   }
+  up.on('keydown', '.js-board-view-default, .js-board-view-show', function (event, control) {
+    if (event.key !== ' ') return;
+    event.preventDefault();
+    if (!event.repeat) control.click();
+  });
   up.on('click', '.js-board-view-default', function (event, el) {
     event.preventDefault();
     var row = el.closest('.js-board-view-row'), side = el.dataset.visibility, set = {};
