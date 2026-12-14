@@ -139,6 +139,15 @@ func (s *Server) adminAppearancePage(w http.ResponseWriter, r *http.Request, u *
 	_ = s.db.Collection("announcements").FindOne(r.Context(), bson.M{}).Decode(&announcement)
 	_ = s.db.Collection("accessibilitySettings").FindOne(r.Context(), bson.M{}).Decode(&accessibility)
 	fields := s.siteMinicardFields(r.Context())
+	flowFields := []struct {
+		Key, Label string
+		Shown      bool
+	}{
+		{"blocked", "card-blocked", boardFlag(fields, "blocked", true)},
+		{"classOfService", "class-of-service", boardFlag(fields, "classOfService", true)},
+		{"moscow", "moscow-priority", boardFlag(fields, "moscow", true)},
+		{"wsjf", "wsjf-score", boardFlag(fields, "wsjf", true)},
+	}
 	s.render(w, r, "adminappearance", http.StatusOK, map[string]any{
 		"Title": tr(lang, "layout"), "User": u, "SettingID": settings.ID,
 		"HeaderPageTitle":        tr(lang, "admin-panel") + " / " + tr(lang, "settings") + " / " + appearance,
@@ -147,6 +156,7 @@ func (s *Server) adminAppearancePage(w http.ResponseWriter, r *http.Request, u *
 		"Accessibility":          accessibility, "Support": settings, "DateEnabled": settings.Date.Enabled, "DateFormats": formats, "SiteDate": settings.Date,
 		"MinicardMenu": boardFlag(fields, "minicardMenu", true), "MinicardCollapse": boardFlag(fields, "collapse", true),
 		"ListTitle": boardFlag(fields, "listTitle", true), "Forecast": boardFlag(fields, "forecast", true),
+		"FlowFields": flowFields,
 	})
 }
 
