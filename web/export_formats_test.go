@@ -738,8 +738,8 @@ func TestJiraExportCustomFieldsAndPlanning(t *testing.T) {
 	for _, selection := range []string{"comments,people", "comments"} {
 		doc := download(admin, selection, 200)
 		comments := doc.Issues[0].Fields["comment"].(map[string]any)["comments"].([]any)
-		author := comments[0].(map[string]any)["author"].(map[string]any)
-		expected := map[string]any{}
+		author := comments[0].(map[string]any)["author"]
+		var expected any
 		if selection == "comments,people" {
 			expected = map[string]any{"name": "ann", "displayName": "Jira Reviewer"}
 		}
