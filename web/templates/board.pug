@@ -1521,7 +1521,7 @@
           form.js-checklist-delete-form(method="post", action="#", up-submit, up-target=".board-wrapper")
             button.js-confirm.negate.full(type="submit") {{t $.L "delete"}}
       //- WeKan's cardDetailsActionsPopup, and its cardArchivePopup.
-      template.js-pop-over-template(data-pop="card-actions", data-title="{{t $.L `cardDetailsActionsPopup-title`}}")
+      template.js-pop-over-template(data-pop="card-actions", data-popup="cardDetailsActionsPopup", data-title="{{t $.L `cardDetailsActionsPopup-title`}}")
         ul.pop-over-list
           li
             a.js-copy-card-link(href="#", data-path="/b/{{.Board.ID}}/{{.Board.Slug}}/{{.Card.ID}}")
