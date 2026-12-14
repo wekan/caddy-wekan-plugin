@@ -2283,5 +2283,7 @@
   "last-modified": "Senast ändrad",
   "roles": "Roller",
   "vcs-issues": "Ärenden",
-  "import-trello-zip-file-hint": "En .zip med en eller flera tavlors .json-filer och deras bilagor i undermappar med tavelnamn (från Trello Card Attachments Downloader). Alla tavlor importeras."
+  "import-trello-zip-file-hint": "En .zip med en eller flera tavlors .json-filer och deras bilagor i undermappar med tavelnamn (från Trello Card Attachments Downloader). Alla tavlor importeras.",
+  "import-board-instruction-trello": "I din Trello-tavla, gå till 'Meny', sedan 'Mera', 'Skriv ut och exportera', 'Exportera JSON' och kopiera den resulterande text.",
+  "import-board-instruction-about-errors": "Om du får ett fel vid import av tavlor kan importen ändå gått bra och tavlan finns på översiktssidan."
 }

@@ -2283,5 +2283,7 @@
   "last-modified": "Акыркы өзгөртүлгөн убактысы",
   "roles": "Ролдор",
   "vcs-issues": "Маселелер",
-  "import-trello-zip-file-hint": "Бир же бир нече тактанын .json файлдарын жана алардын тиркемелерин board-name ички папкаларында камтыган .zip (Trello Card Attachments Downloader аркылуу). Бардык такталар импорттолот."
+  "import-trello-zip-file-hint": "Бир же бир нече тактанын .json файлдарын жана алардын тиркемелерин board-name ички папкаларында камтыган .zip (Trello Card Attachments Downloader аркылуу). Бардык такталар импорттолот.",
+  "import-board-instruction-trello": "Trello тактаңызда 'Menu', андан кийин 'More', 'Print and Export', 'Export JSON' бөлүмүнө өтүп, алынган текстти көчүрүңүз.",
+  "import-board-instruction-about-errors": "Тактаны импорттоодо каталар чыкса да, кээде импорт иштей берет жана такта Бардык такталар барагында болот."
 }

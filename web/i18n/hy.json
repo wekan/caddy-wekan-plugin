@@ -2283,5 +2283,7 @@
   "last-modified": "Վերջին փոփոխությունը",
   "roles": "Դերեր",
   "vcs-issues": "Խնդիրներ",
-  "import-trello-zip-file-hint": "Մեկ կամ ավելի տախտակի .json ֆայլերով և դրանց կցորդներով .zip՝ board-name ենթապանակներում (Trello Card Attachments Downloader-ից): Բոլոր տախտակները ներմուծվում են:"
+  "import-trello-zip-file-hint": "Մեկ կամ ավելի տախտակի .json ֆայլերով և դրանց կցորդներով .zip՝ board-name ենթապանակներում (Trello Card Attachments Downloader-ից): Բոլոր տախտակները ներմուծվում են:",
+  "import-board-instruction-trello": "Ձեր Trello տախտակում անցեք «Մենյու», ապա «Ավելին», «Տպել և արտահանել», «Արտահանել JSON» և պատճենեք ստացված տեքստը:",
+  "import-board-instruction-about-errors": "Եթե ​​տախտակը ներմուծելիս սխալներ եք ստանում, երբեմն ներմուծումը դեռևս աշխատում է, և տախտակը գտնվում է Բոլոր տախտակների էջում:"
 }

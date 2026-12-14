@@ -2283,5 +2283,7 @@
   "last-modified": "Zadnja izmjena",
   "roles": "Uloge",
   "vcs-issues": "Problemi",
-  "import-trello-zip-file-hint": "Datoteka .zip s jednom ili više .json datoteka ploča i njihovim privitcima u podmapama s imenom ploče (iz Trello Card Attachments Downloader). Uvoze se sve ploče."
+  "import-trello-zip-file-hint": "Datoteka .zip s jednom ili više .json datoteka ploča i njihovim privitcima u podmapama s imenom ploče (iz Trello Card Attachments Downloader). Uvoze se sve ploče.",
+  "import-board-instruction-trello": "Na svojoj ploči u Trellu otvorite 'Menu', zatim 'More', 'Print and Export', 'Export JSON' i kopirajte dobiveni tekst.",
+  "import-board-instruction-about-errors": "Ako dobijete pogreške pri uvozu ploče, uvoz ponekad ipak uspije i ploča se nalazi na stranici Sve ploče."
 }

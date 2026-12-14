@@ -2283,5 +2283,7 @@
   "last-modified": "Ubah Akhé",
   "roles": "Peran",
   "vcs-issues": "Isu",
-  "import-trello-zip-file-hint": "Saboh .zip ngön saboh atawa leubèh fail .json papan ngön lampiran jih lam subfolder nan papan (nibak Trello Card Attachments Downloader). Mandum papan geuimpor."
+  "import-trello-zip-file-hint": "Saboh .zip ngön saboh atawa leubèh fail .json papan ngön lampiran jih lam subfolder nan papan (nibak Trello Card Attachments Downloader). Mandum papan geuimpor.",
+  "import-board-instruction-trello": "Bak papan Trello droeneueh, buka 'Menu', lheueh nyan 'More', 'Print and Export', 'Export JSON', ngon salin teks hasil jih.",
+  "import-board-instruction-about-errors": "Meunyoe na salah watèe impor papan, kadang impor mantong jeuet, ngön papan na bak laman Mandum Papan."
 }

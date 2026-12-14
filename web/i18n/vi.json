@@ -2283,5 +2283,7 @@
   "last-modified": "Sửa đổi lần cuối",
   "roles": "Vai trò",
   "vcs-issues": "Vấn đề",
-  "import-trello-zip-file-hint": "Một tệp .zip với một hoặc nhiều tệp .json bảng và các tập tin đính kèm của chúng trong các thư mục con theo tên bảng (từ Trello Card Attachments Downloader). Tất cả các bảng đều được nhập."
+  "import-trello-zip-file-hint": "Một tệp .zip với một hoặc nhiều tệp .json bảng và các tập tin đính kèm của chúng trong các thư mục con theo tên bảng (từ Trello Card Attachments Downloader). Tất cả các bảng đều được nhập.",
+  "import-board-instruction-trello": "Trong bảng Trello của bạn, đi tới 'Trình đơn', sau đó đến 'Khác', 'In và Xuất', 'Xuất JSON' và sao chép văn bản kết quả.",
+  "import-board-instruction-about-errors": "Nếu bạn gặp lỗi khi nhập bảng, đôi khi quá trình nhập vẫn hoạt động và bảng ở trang Tất cả bảng."
 }

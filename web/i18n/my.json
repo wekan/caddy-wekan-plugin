@@ -2283,5 +2283,7 @@
   "last-modified": "နောက်ဆုံး ပြင်ဆင်ချိန်",
   "roles": "အခန်းကဏ္ဍများ",
   "vcs-issues": "ပြဿနာများ",
-  "import-trello-zip-file-hint": "ဘုတ်အမည် ဖိုင်တွဲခွဲများတွင် ဘုတ် .json ဖိုင်တစ်ခု သို့မဟုတ် အများနှင့် ပူးတွဲဖိုင်များပါသော .zip (Trello Card Attachments Downloader မှ)။ ဘုတ်အားလုံးကို တင်သွင်းမည်။"
+  "import-trello-zip-file-hint": "ဘုတ်အမည် ဖိုင်တွဲခွဲများတွင် ဘုတ် .json ဖိုင်တစ်ခု သို့မဟုတ် အများနှင့် ပူးတွဲဖိုင်များပါသော .zip (Trello Card Attachments Downloader မှ)။ ဘုတ်အားလုံးကို တင်သွင်းမည်။",
+  "import-board-instruction-trello": "သင့် Trello ဘုတ်တွင် 'Menu'၊ ထို့နောက် 'More'၊ 'Print and Export'၊ 'Export JSON' သို့သွားပြီး ရလာသောစာသားကို ကူးပါ။",
+  "import-board-instruction-about-errors": "ဘုတ်တင်သွင်းစဉ် အမှားများရသော်လည်း တစ်ခါတစ်ရံ တင်သွင်းမှု အလုပ်လုပ်ပြီး ဘုတ်သည် ဘုတ်အားလုံး စာမျက်နှာတွင် ရှိသည်။"
 }

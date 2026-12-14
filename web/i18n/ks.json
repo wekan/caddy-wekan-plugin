@@ -2283,5 +2283,7 @@
   "last-modified": "پٔتم بدلٲو",
   "roles": "کردار",
   "vcs-issues": "مسلہٕ",
-  "import-trello-zip-file-hint": "اکھ .zip یَتھ منٛز اکھ یا واریاہ بورڈ .json فائلہٕ تہٕ بورڈ ناو ذیلی فولڈرن منٛز تِمن ہُنٛدۍ منسلک آسن (Trello Card Attachments Downloader پؠٹھ)۔ سٲری بورڈ گژھن درآمد۔"
+  "import-trello-zip-file-hint": "اکھ .zip یَتھ منٛز اکھ یا واریاہ بورڈ .json فائلہٕ تہٕ بورڈ ناو ذیلی فولڈرن منٛز تِمن ہُنٛدۍ منسلک آسن (Trello Card Attachments Downloader پؠٹھ)۔ سٲری بورڈ گژھن درآمد۔",
+  "import-board-instruction-trello": "پننِس Trello بورڈس منٛز 'Menu'، پتہٕ 'More'، 'Print and Export'، 'Export JSON' کُن گژھیو تہٕ نتیجہٕ متن نقل کریو۔",
+  "import-board-instruction-about-errors": "اگر بورڈ درآمد کرنس منٛز غلطی یِیہِ، کُنہِ لٹہٕ چھُ درآمد تَمہِ باوجود تہِ چلان تہٕ بورڈ چھُ سٲری بورڈ صفحس پؠٹھ۔"
 }

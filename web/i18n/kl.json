@@ -2283,5 +2283,7 @@
   "last-modified": "Kingullermik allanngortitaq",
   "roles": "Inissisimaffiit",
   "vcs-issues": "Ajornartorsiutit",
-  "import-trello-zip-file-hint": ".zip ilisarnaatip .json-filianik ataatsimik arlalinnilluunniit board-name subfolders-ini ilanngussaannik imalik (Trello Card Attachments Downloader-imit). Ilisarnaatit tamarmik eqqunneqassapput."
+  "import-trello-zip-file-hint": ".zip ilisarnaatip .json-filianik ataatsimik arlalinnilluunniit board-name subfolders-ini ilanngussaannik imalik (Trello Card Attachments Downloader-imit). Ilisarnaatit tamarmik eqqunneqassapput.",
+  "import-board-instruction-trello": "Trello-mi ilisarnaatini 'Menu'-mut, taava 'More'-mut, 'Print and Export'-imut, 'Export JSON'-imut ingerlaarit, allagarlu pilersinneqartoq kopieruk.",
+  "import-board-instruction-about-errors": "Ilisarnaammik eqqussinermi kukkunerit takukkit, eqqussineq ilaannikkut suli iluatsissinnaavoq ilisarnaallu Ilisarnaatit tamarmik qupperneranniilluni."
 }

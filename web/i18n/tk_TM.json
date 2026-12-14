@@ -2283,5 +2283,7 @@
   "last-modified": "Soňky üýtgedilen",
   "roles": "Rollar",
   "vcs-issues": "Meseleler",
-  "import-trello-zip-file-hint": "Bir ýa-da birnäçe tagta .json faýllary we olaryň goşundylary tagta-ady kiçi bukjalarynda bolan .zip (Trello Card Attachments Downloader-den). Ähli tagtalar import edilýär."
+  "import-trello-zip-file-hint": "Bir ýa-da birnäçe tagta .json faýllary we olaryň goşundylary tagta-ady kiçi bukjalarynda bolan .zip (Trello Card Attachments Downloader-den). Ähli tagtalar import edilýär.",
+  "import-board-instruction-trello": "“Trello” tagtasynda “Menýu”, soňra “Has köp”, “Çap et we eksport”, “JSON eksport et” -e gidiň we alnan teksti göçüriň.",
+  "import-board-instruction-about-errors": "Tagtany import edeniňizde ýalňyşlyklar ýüze çyksa, käwagt import etmek henizem işleýär we tagtanyň hemmesi \"Tagtalar\" sahypasynda."
 }

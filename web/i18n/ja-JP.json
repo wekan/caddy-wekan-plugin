@@ -2283,5 +2283,7 @@
   "last-modified": "最終更新",
   "roles": "権限",
   "vcs-issues": "Issue",
-  "import-trello-zip-file-hint": "1 つ以上のボード .json ファイルと、その添付ファイルをボード名のサブフォルダーに含む .zip(Trello Card Attachments Downloader から)。すべてのボードがインポートされます。"
+  "import-trello-zip-file-hint": "1 つ以上のボード .json ファイルと、その添付ファイルをボード名のサブフォルダーに含む .zip(Trello Card Attachments Downloader から)。すべてのボードがインポートされます。",
+  "import-board-instruction-trello": "Trelloボードの、 'Menu' → 'More' → 'Print and Export' → 'Export JSON'を選択し、テキストをコピーしてください。",
+  "import-board-instruction-about-errors": "ボードのインポート中にエラーが発生した場合、インポートがまだ進行中のまま、全てのボードページに表示されている場合があります。"
 }

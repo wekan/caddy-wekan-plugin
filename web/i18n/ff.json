@@ -2283,5 +2283,7 @@
   "last-modified": "Waylaa sakket",
   "roles": "Darɗe",
   "vcs-issues": "Caɗeele",
-  "import-trello-zip-file-hint": ".zip jogiingo fiilde .json alluwal gootal walla keewɗe e ceŋaaɗi mum nder deftirɗe innde-alluwal (iwde e Trello Card Attachments Downloader). Alluuje fof maa naatne."
+  "import-trello-zip-file-hint": ".zip jogiingo fiilde .json alluwal gootal walla keewɗe e ceŋaaɗi mum nder deftirɗe innde-alluwal (iwde e Trello Card Attachments Downloader). Alluuje fof maa naatne.",
+  "import-board-instruction-trello": "E alluwal Trello maa, yahu to 'Menu', rewtu 'More', 'Print and Export', 'Export JSON', kisa natto binndol keɓaangol.",
+  "import-board-instruction-about-errors": "So a heɓii juume nde naatnataa alluwal, sahaaji naatnugol ngol ina golla tawo, tee alluwal ngal woni e hello Alluuje fof."
 }

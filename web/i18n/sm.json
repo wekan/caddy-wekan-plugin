@@ -2283,5 +2283,7 @@
   "last-modified": "Mulimuli na Suia",
   "roles": "Matafaioi",
   "vcs-issues": "Fa'afitauli",
-  "import-trello-zip-file-hint": "Se .zip e iai se tasi pe sili atu faila .json o laupapa ma o latou faapipii i totonu o faila laiti e igoa i laupapa (mai le Trello Card Attachments Downloader). E faaulu uma laupapa."
+  "import-trello-zip-file-hint": "Se .zip e iai se tasi pe sili atu faila .json o laupapa ma o latou faapipii i totonu o faila laiti e igoa i laupapa (mai le Trello Card Attachments Downloader). E faaulu uma laupapa.",
+  "import-board-instruction-trello": "I lau laupapa Trello, alu i le 'Menu', sosoo ai ma le 'More', 'Print and Export', 'Export JSON', ma kopi le tusitusiga e maua.",
+  "import-board-instruction-about-errors": "Afai e maua ni sese a o faaulu le laupapa, o nisi taimi e galue pea le faauluina, ma o loo iai le laupapa i le itulau Laupapa Uma."
 }

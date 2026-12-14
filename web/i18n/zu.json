@@ -2283,5 +2283,7 @@
   "last-modified": "Igcine Ukushintshwa",
   "roles": "Izindima",
   "vcs-issues": "Izinkinga",
-  "import-trello-zip-file-hint": "I-.zip enefayela elilodwa noma amaningi ebhodi e-.json kanye nokunamathiselwe kwawo kuma-subfolder anegama-lebhodi (kusuka ku-Trello Card Attachments Downloader). Wonke amabhodi ayangeniswa."
+  "import-trello-zip-file-hint": "I-.zip enefayela elilodwa noma amaningi ebhodi e-.json kanye nokunamathiselwe kwawo kuma-subfolder anegama-lebhodi (kusuka ku-Trello Card Attachments Downloader). Wonke amabhodi ayangeniswa.",
+  "import-board-instruction-trello": "Ebhodini lakho le-Trello, hamba ku-'Menu', bese uthi 'Okwengeziwe', 'Printa futhi Khipha', 'Khipha i-JSON', bese ukopisha umbhalo owumphumela.",
+  "import-board-instruction-about-errors": "Uma uthola amaphutha lapho ungenisa ibhodi, ngezinye izikhathi ukungenisa kusasebenza, futhi ibhodi isekhasini Wonke Amabhodi."
 }

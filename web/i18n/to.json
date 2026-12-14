@@ -2283,5 +2283,7 @@
   "last-modified": "Liliu fakaʻosi",
   "roles": "Ngaahi Fatongia",
   "vcs-issues": "Ngaahi palopalema",
-  "import-trello-zip-file-hint": "Ko ha .zip ʻoku ʻi ai ha faile .json ʻe taha pe lahi ange ʻo e papa mo honau ngaahi meʻa fakapipiki ʻi he ngaahi kato iiki ʻoku hingoa ʻaki ʻa e papa (mei he Trello Card Attachments Downloader). ʻOku hū mai ʻa e ngaahi papa kotoa."
+  "import-trello-zip-file-hint": "Ko ha .zip ʻoku ʻi ai ha faile .json ʻe taha pe lahi ange ʻo e papa mo honau ngaahi meʻa fakapipiki ʻi he ngaahi kato iiki ʻoku hingoa ʻaki ʻa e papa (mei he Trello Card Attachments Downloader). ʻOku hū mai ʻa e ngaahi papa kotoa.",
+  "import-board-instruction-trello": "ʻI hoʻo papa Trello, ʻalu ki he 'Menu', pea 'More', 'Print and Export', 'Export JSON', pea kopi ʻa e tohi ʻoku maʻu mai.",
+  "import-board-instruction-about-errors": "Kapau ʻoku ke maʻu ha ngaahi fehalaaki ʻi hono hū mai ʻo e papa, ʻi he taimi ʻe niʻihi ʻoku kei lava pē ʻa e hū mai, pea ʻoku ʻi he peesi Ngaahi papa kotoa ʻa e papa."
 }

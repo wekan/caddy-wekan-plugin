@@ -2283,5 +2283,7 @@
   "last-modified": "Ostatnia modyfikacëjô",
   "roles": "Role",
   "vcs-issues": "Problemë",
-  "import-trello-zip-file-hint": "Lopk .zip z jednym abò wiãcy lopkama .json tôflów i jich przëłącznikama w pòdkatalogach z mionama tôflów (z Trello Card Attachments Downloader). Impòrtowóné są wszëtczé tôfle."
+  "import-trello-zip-file-hint": "Lopk .zip z jednym abò wiãcy lopkama .json tôflów i jich przëłącznikama w pòdkatalogach z mionama tôflów (z Trello Card Attachments Downloader). Impòrtowóné są wszëtczé tôfle.",
+  "import-board-instruction-trello": "W twojej tôblëcë na Trello przejdź do 'Menu', następnié 'Więcej', 'Drukuj i eksportuj', 'Eksportuj jako JSON' i skopiuj wynik",
+  "import-board-instruction-about-errors": "Czasami mimo komunikatu o błędzie importowanié tôblëcë przebiega poprawnié i jest ona widoczna na liście tôblëcòw (Wszëtczé tôblëce)."
 }

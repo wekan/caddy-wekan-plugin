@@ -2283,5 +2283,7 @@
   "last-modified": "መወዳእታ ዝተቐየረ",
   "roles": "ተረታት",
   "vcs-issues": "ጉዳያት",
-  "import-trello-zip-file-hint": "ሓደ ወይ ብዙሕ ፋይላት .json ምዱድን ተለጠፍቶምን ኣብ ንኡሳት ማህደር board-name ዝሓዘ .zip (ካብ Trello Card Attachments Downloader)። ኩሎም ምዱዳት ይኣትዉ።"
+  "import-trello-zip-file-hint": "ሓደ ወይ ብዙሕ ፋይላት .json ምዱድን ተለጠፍቶምን ኣብ ንኡሳት ማህደር board-name ዝሓዘ .zip (ካብ Trello Card Attachments Downloader)። ኩሎም ምዱዳት ይኣትዉ።",
+  "import-board-instruction-trello": "ኣብ ምዱድ Trello፣ ናብ 'Menu'፣ ድሕሪኡ 'More'፣ 'Print and Export'፣ 'Export JSON' ኪድ፣ ነቲ ዝተፈጥረ ጽሑፍ ቅዳሕ።",
+  "import-board-instruction-about-errors": "ምዱድ ከተእቱ ከለኻ ጌጋታት እንተረኸብካ፣ ሓደ ሓደ ግዜ ምእታው ክሰርሕ ይኽእል፣ ምዱድ ድማ ኣብ ገጽ ኩሎም ምዱዳት ይርከብ።"
 }

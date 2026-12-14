@@ -2283,5 +2283,7 @@
   "last-modified": "Ùrtima modìfica",
   "roles": "Ròles",
   "vcs-issues": "Problemas",
-  "import-trello-zip-file-hint": "Unu .zip cun unu o prus files .json de tàulas e sos alligados issoro in sutacartellas cun su nùmene de sa tàula (dae Trello Card Attachments Downloader). Totu sas tàulas benint importadas."
+  "import-trello-zip-file-hint": "Unu .zip cun unu o prus files .json de tàulas e sos alligados issoro in sutacartellas cun su nùmene de sa tàula (dae Trello Card Attachments Downloader). Totu sas tàulas benint importadas.",
+  "import-board-instruction-trello": "In sa tàula tua de Trello, bae a 'Menu', a pustis 'More', 'Print and Export', 'Export JSON', e còpia su testu chi essit.",
+  "import-board-instruction-about-errors": "Si retzis errores cando importas una tàula, a bortas s'importatzione funtzionat su matessi, e sa tàula s'agatat in sa pàgina Totu sas tàulas."
 }

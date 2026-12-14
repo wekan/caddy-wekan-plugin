@@ -2283,5 +2283,7 @@
   "last-modified": "E Fetotšwe la Mafelelo",
   "roles": "Dikarolo",
   "vcs-issues": "Mathata",
-  "import-trello-zip-file-hint": ".zip ye e nago le faele e tee goba tše dintši tša boto tša .json le dikgokaganywa tša tšona ka difoldareng tša maina a boto (go tšwa go Trello Card Attachments Downloader). Diboto ka moka di a tlišwa."
+  "import-trello-zip-file-hint": ".zip ye e nago le faele e tee goba tše dintši tša boto tša .json le dikgokaganywa tša tšona ka difoldareng tša maina a boto (go tšwa go Trello Card Attachments Downloader). Diboto ka moka di a tlišwa.",
+  "import-board-instruction-trello": "Botong ya gago ya Trello, eya go 'Menu', ke moka 'More', 'Print and Export', 'Export JSON', gomme o kopolle sengwalwa seo se tšweletšego.",
+  "import-board-instruction-about-errors": "Ge o hwetša diphošo ge o tliša boto, ka dinako tše dingwe go tliša go sa šoma, gomme boto e ba letlakaleng la Diboto ka moka."
 }

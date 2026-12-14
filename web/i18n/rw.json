@@ -2283,5 +2283,7 @@
   "last-modified": "Byaherukaga guhindurwa",
   "roles": "Inshingano",
   "vcs-issues": "Ibibazo",
-  "import-trello-zip-file-hint": ".zip ifite dosiye .json imwe cyangwa nyinshi z'ibibaho n'imigereka yazo mu bubiko buto bwitiriwe ibibaho (bivuye muri Trello Card Attachments Downloader). Ibibaho byose birinjizwa."
+  "import-trello-zip-file-hint": ".zip ifite dosiye .json imwe cyangwa nyinshi z'ibibaho n'imigereka yazo mu bubiko buto bwitiriwe ibibaho (bivuye muri Trello Card Attachments Downloader). Ibibaho byose birinjizwa.",
+  "import-board-instruction-trello": "Ku kibaho cyawe cya Trello, jya kuri 'Menu', hanyuma 'More', 'Print and Export', 'Export JSON', maze ukope inyandiko ivuyemo.",
+  "import-board-instruction-about-errors": "Niba ubonye amakosa mu kwinjiza ikibaho, rimwe na rimwe kwinjiza birakomeza gukora, kandi ikibaho kiba ku rupapuro rw'Ibibaho Byose."
 }

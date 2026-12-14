@@ -2283,5 +2283,7 @@
   "last-modified": "Ultima midada",
   "roles": "Rollas",
   "vcs-issues": "Problems",
-  "import-trello-zip-file-hint": "In .zip cun ina u pliras datotecas .json da tabellas e lur agiuntas en sutordinaturs cun il num da la tabella (da Trello Card Attachments Downloader). Tut las tabellas vegnan importadas."
+  "import-trello-zip-file-hint": "In .zip cun ina u pliras datotecas .json da tabellas e lur agiuntas en sutordinaturs cun il num da la tabella (da Trello Card Attachments Downloader). Tut las tabellas vegnan importadas.",
+  "import-board-instruction-trello": "En tia tabella Trello, ir a 'Menu', lura 'Dapli', 'Stampar ed exportar', 'Exportar JSON', e copiar il text che cumpara.",
+  "import-board-instruction-about-errors": "Sche ti survegnas sbagls durant l’import d’ina tabella, funcziuna l’import mintgatant tuttina e la tabella sa chatta sin la pagina da tut las tabellas."
 }

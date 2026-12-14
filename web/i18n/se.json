@@ -2283,5 +2283,7 @@
   "last-modified": "Maŋimus rievdaduvvon",
   "roles": "Rollat",
   "vcs-issues": "Áššit",
-  "import-trello-zip-file-hint": ".zip mas lea okta dahje eanet távvala .json-fiilla ja daid mildosat távvalnama vuollemáhpas (Trello Card Attachments Downloader:as). Buot távvalat sisafievrriduvvojit."
+  "import-trello-zip-file-hint": ".zip mas lea okta dahje eanet távvala .json-fiilla ja daid mildosat távvalnama vuollemáhpas (Trello Card Attachments Downloader:as). Buot távvalat sisafievrriduvvojit.",
+  "import-board-instruction-trello": "Mana Trello-távvalis 'Menu', de 'More', 'Print and Export', 'Export JSON', ja máŋge boađus teavstta.",
+  "import-board-instruction-about-errors": "Jos távvala sisafievrrideamis bohtet meattáhusat, sisafievrrideapmi sáhttá liikká lihkostuvvat ja távval lea Buot távvalat -siiddus."
 }

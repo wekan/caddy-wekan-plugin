@@ -2283,5 +2283,7 @@
   "last-modified": "ಕೊನೆಯದಾಗಿ ಮಾರ್ಪಡಿಸಲಾಗಿದೆ",
   "roles": "ಪಾತ್ರಗಳು",
   "vcs-issues": "ಸಮಸ್ಯೆಗಳು",
-  "import-trello-zip-file-hint": "ಒಂದು ಅಥವಾ ಹೆಚ್ಚು ಫಲಕ .json ಕಡತಗಳು ಮತ್ತು ಫಲಕ-ಹೆಸರಿನ ಉಪಕೋಶಗಳಲ್ಲಿ ಅವುಗಳ ಲಗತ್ತುಗಳಿರುವ .zip (Trello Card Attachments Downloader ನಿಂದ). ಎಲ್ಲ ಫಲಕಗಳನ್ನು ಆಮದು ಮಾಡಲಾಗುತ್ತದೆ."
+  "import-trello-zip-file-hint": "ಒಂದು ಅಥವಾ ಹೆಚ್ಚು ಫಲಕ .json ಕಡತಗಳು ಮತ್ತು ಫಲಕ-ಹೆಸರಿನ ಉಪಕೋಶಗಳಲ್ಲಿ ಅವುಗಳ ಲಗತ್ತುಗಳಿರುವ .zip (Trello Card Attachments Downloader ನಿಂದ). ಎಲ್ಲ ಫಲಕಗಳನ್ನು ಆಮದು ಮಾಡಲಾಗುತ್ತದೆ.",
+  "import-board-instruction-trello": "ನಿಮ್ಮ Trello ಫಲಕದಲ್ಲಿ 'Menu', ನಂತರ 'More', 'Print and Export', 'Export JSON' ಗೆ ಹೋಗಿ ಫಲಿತಾಂಶದ ಪಠ್ಯವನ್ನು ನಕಲಿಸಿ.",
+  "import-board-instruction-about-errors": "ಫಲಕ ಆಮದು ಮಾಡುವಾಗ ದೋಷಗಳು ಬಂದರೂ ಕೆಲವೊಮ್ಮೆ ಆಮದು ಕೆಲಸ ಮಾಡುತ್ತದೆ ಮತ್ತು ಫಲಕವು ಎಲ್ಲ ಫಲಕಗಳ ಪುಟದಲ್ಲಿರುತ್ತದೆ."
 }

@@ -2283,5 +2283,7 @@
   "last-modified": "Oxirgi tahrirlangan",
   "roles": "Rollar",
   "vcs-issues": "Muammolar",
-  "import-trello-zip-file-hint": "Bir yoki bir nechta taxta .json fayllari va ularning biriktirmalari taxta nomi bilan atalgan pastki papkalarda boʻlgan .zip (Trello Card Attachments Downloader dan). Barcha taxtalar import qilinadi."
+  "import-trello-zip-file-hint": "Bir yoki bir nechta taxta .json fayllari va ularning biriktirmalari taxta nomi bilan atalgan pastki papkalarda boʻlgan .zip (Trello Card Attachments Downloader dan). Barcha taxtalar import qilinadi.",
+  "import-board-instruction-trello": "Trello taxtasida \"Menyu\", so'ng \"Ko'proq\", \"Chop etish va eksport qilish\", \"JSONni eksport qilish\" bo'limlariga o'ting va natijada olingan matndan nusxa oling.",
+  "import-board-instruction-about-errors": "Agar platani import qilishda xatolik yuzaga kelsa, ba'zida import qilish hamon ishlaydi va taxta \"Barcha taxtalar\" sahifasida bo'ladi."
 }

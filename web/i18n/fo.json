@@ -2283,5 +2283,7 @@
   "last-modified": "Seinast broytt",
   "roles": "Leiklutir",
   "vcs-issues": "Mál",
-  "import-trello-zip-file-hint": "Ein .zip við einari ella fleiri .json-talvufílum og viðheftum teirra í undirmappum við talvunavni (úr Trello Card Attachments Downloader). Allar talvur verða innfluttar."
+  "import-trello-zip-file-hint": "Ein .zip við einari ella fleiri .json-talvufílum og viðheftum teirra í undirmappum við talvunavni (úr Trello Card Attachments Downloader). Allar talvur verða innfluttar.",
+  "import-board-instruction-trello": "Far á 'Menu' á Trello-talvuni, síðan á 'More', 'Print and Export', 'Export JSON', og avrita tekstin, ið kemur fram.",
+  "import-board-instruction-about-errors": "Um tú fært villur við innflyting av talvu, virkar innflytingin viðhvørt kortini, og talvan er á síðuni Allar talvur."
 }

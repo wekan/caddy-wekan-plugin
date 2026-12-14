@@ -2283,5 +2283,7 @@
   "last-modified": "Laste modifita",
   "roles": "Roloj",
   "vcs-issues": "Problemoj",
-  "import-trello-zip-file-hint": ".zip kun unu aŭ pluraj tabulaj .json-dosieroj kaj iliaj aldonaĵoj en subdosierujoj laŭ tabulnomo (el la Trello Card Attachments Downloader). Ĉiuj tabuloj estas importataj."
+  "import-trello-zip-file-hint": ".zip kun unu aŭ pluraj tabulaj .json-dosieroj kaj iliaj aldonaĵoj en subdosierujoj laŭ tabulnomo (el la Trello Card Attachments Downloader). Ĉiuj tabuloj estas importataj.",
+  "import-board-instruction-trello": "En via Trello-tabulo, iru al 'Menu', poste 'More', 'Print and Export', 'Export JSON', kaj kopiu la rezultan tekston.",
+  "import-board-instruction-about-errors": "Se vi ricevas erarojn dum importado de tabulo, la importado foje tamen funkcias, kaj la tabulo estas en la paĝo Ĉiuj tabuloj."
 }

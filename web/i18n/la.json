@@ -2283,5 +2283,7 @@
   "last-modified": "Ultima mutatio",
   "roles": "Partes",
   "vcs-issues": "Quaestiones",
-  "import-trello-zip-file-hint": "Fasciculus .zip cum uno vel pluribus fasciculis .json tabularum et adiunctis eorum in subdirectoriis nomine tabulae appellatis (ex Trello Card Attachments Downloader). Omnes tabulae importantur."
+  "import-trello-zip-file-hint": "Fasciculus .zip cum uno vel pluribus fasciculis .json tabularum et adiunctis eorum in subdirectoriis nomine tabulae appellatis (ex Trello Card Attachments Downloader). Omnes tabulae importantur.",
+  "import-board-instruction-trello": "In tabula tua Trello, aperi 'Menu', deinde 'More', 'Print and Export', 'Export JSON', et textum inde productum exscribe.",
+  "import-board-instruction-about-errors": "Si errores in importatione tabulae accipis, interdum importatio tamen succedit et tabula in pagina omnium tabularum est."
 }

@@ -2283,5 +2283,7 @@
   "last-modified": "Posledni raz změnjene",
   "roles": "Róle",
   "vcs-issues": "Problemy",
-  "import-trello-zip-file-hint": "Dataja .zip z jednej abo wjacorymi datajemi .json taflow a jich přiwěškami w podrjadowakach z mjenom tafle (z Trello Card Attachments Downloader). Wšě tafle so importuja."
+  "import-trello-zip-file-hint": "Dataja .zip z jednej abo wjacorymi datajemi .json taflow a jich přiwěškami w podrjadowakach z mjenom tafle (z Trello Card Attachments Downloader). Wšě tafle so importuja.",
+  "import-board-instruction-trello": "Na wašej tafli Trello dźiće do 'Menu', potom 'More', 'Print and Export', 'Export JSON', a kopěrujće wuslědny tekst.",
+  "import-board-instruction-about-errors": "Hdyž při importowanju tafle zmylki dóstanjeće, import druhdy přeco hišće funguje a tafla je na stronje Wšě tafle."
 }

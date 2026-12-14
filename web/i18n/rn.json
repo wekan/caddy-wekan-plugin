@@ -2283,5 +2283,7 @@
   "last-modified": "Igihe Biheruka Guhindurwa",
   "roles": "Inshingano",
   "vcs-issues": "Ingorane",
-  "import-trello-zip-file-hint": ".zip irimwo dosiye imwe canke nyinshi za .json z'ivyapa n'ivyometse muri dosiye ntoya zitiriwe ivyapa (bivuye muri Trello Card Attachments Downloader). Ivyapa vyose birinjizwa."
+  "import-trello-zip-file-hint": ".zip irimwo dosiye imwe canke nyinshi za .json z'ivyapa n'ivyometse muri dosiye ntoya zitiriwe ivyapa (bivuye muri Trello Card Attachments Downloader). Ivyapa vyose birinjizwa.",
+  "import-board-instruction-trello": "Ku capa cawe ca Trello, ja kuri 'Menu', hanyuma 'More', 'Print and Export', 'Export JSON', maze ukoporore inyandiko ivuyemwo.",
+  "import-board-instruction-about-errors": "Iyo habaye amakosa mu kwinjiza icapa, rimwe na rimwe kwinjiza birakora, kandi icapa kiba ku rupapuro rw'Ivyapa vyose."
 }

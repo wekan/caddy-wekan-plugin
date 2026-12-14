@@ -2283,5 +2283,7 @@
   "last-modified": "Кэнники уларытыллыбыт",
   "roles": "Оруоллар",
   "vcs-issues": "Боппуруостар",
-  "import-trello-zip-file-hint": "Биир эбэтэр элбэх дуоска .json билэлэрдээх уонна дуоска аатынан эбии папкаларга холбоһуктаах .zip (Trello Card Attachments Downloader мантан). Бары дуоска киллэриллэр."
+  "import-trello-zip-file-hint": "Биир эбэтэр элбэх дуоска .json билэлэрдээх уонна дуоска аатынан эбии папкаларга холбоһуктаах .zip (Trello Card Attachments Downloader мантан). Бары дуоска киллэриллэр.",
+  "import-board-instruction-trello": "Trello дуоскаҕар 'Menu', онтон 'More', 'Print and Export', 'Export JSON' диэҥҥэ киирэн, тахсыбыт тиэкиһи төгүллээ.",
+  "import-board-instruction-about-errors": "Дуосканы киллэрэргэ алҕас тахсыбытын да иһин, сорохто киллэрии үлэлиир уонна дуоска Бары дуоскалар сирэйигэр баар буолар."
 }

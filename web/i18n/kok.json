@@ -2283,5 +2283,7 @@
   "last-modified": "निमाणें बदलिल्लें",
   "roles": "भूमिक्यो",
   "vcs-issues": "इश्यू",
-  "import-trello-zip-file-hint": "फळो-नांव उपफोल्डरांनीं एक वा चड फळो .json फायली आनी तांच्यो जोडण्यो आशिल्ली .zip (Trello Card Attachments Downloader तल्यान). सगळे फळे आयात जातात."
+  "import-trello-zip-file-hint": "फळो-नांव उपफोल्डरांनीं एक वा चड फळो .json फायली आनी तांच्यो जोडण्यो आशिल्ली .zip (Trello Card Attachments Downloader तल्यान). सगळे फळे आयात जातात.",
+  "import-board-instruction-trello": "तुमच्या Trello फळ्यांत 'Menu', मागीर 'More', 'Print and Export', 'Export JSON' हांगा वचून मेळिल्लो मजकूर नकल करात.",
+  "import-board-instruction-about-errors": "फळो आयात करतना चुक्यो आयल्यो तरी केन्ना केन्नाय आयात चालता आनी फळो सगळे फळे पानार दिसता."
 }

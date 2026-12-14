@@ -2283,5 +2283,7 @@
   "last-modified": "Jäl’gmäižikš vajehtadud",
   "roles": "Rol'ad",
   "vcs-issues": "Problemad",
-  "import-trello-zip-file-hint": "Üks' .zip, kudambas om üks' vai enamb laudan .json-failoid i niiden ličtused laudan-nimen alikanzoiš (Trello Card Attachments Downloader-späi). Kaik laudad todas."
+  "import-trello-zip-file-hint": "Üks' .zip, kudambas om üks' vai enamb laudan .json-failoid i niiden ličtused laudan-nimen alikanzoiš (Trello Card Attachments Downloader-späi). Kaik laudad todas.",
+  "import-board-instruction-trello": "Ičeze Trello-laudal mäne 'Menu', siš 'More', 'Print and Export', 'Export JSON', da kopirui sadud tekst.",
+  "import-board-instruction-about-errors": "Ku laudan tomižen aigan oma vigad, tomine konz-se radab völ, da laud om “Kaik laudad” -lehtpolel."
 }

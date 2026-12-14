@@ -2283,5 +2283,7 @@
   "last-modified": "Igqityelwe ukulungiswa",
   "roles": "Iindima",
   "vcs-issues": "Iingxaki",
-  "import-trello-zip-file-hint": "I-.zip enefayile enye okanye ngaphezulu zebhodi ze-.json kunye neziqhoboshelo zazo kwii-subfolders zamagama ebhodi (evela kwi-Trello Card Attachments Downloader). Zonke iibhodi ziyangeniswa."
+  "import-trello-zip-file-hint": "I-.zip enefayile enye okanye ngaphezulu zebhodi ze-.json kunye neziqhoboshelo zazo kwii-subfolders zamagama ebhodi (evela kwi-Trello Card Attachments Downloader). Zonke iibhodi ziyangeniswa.",
+  "import-board-instruction-trello": "Kwibhodi yakho ye-Trello, yiya ku-'Menu', emva koko 'Ngakumbi', 'Shicilela kwaye uThunyele ngaphandle', 'Thumela ngaphandle i-JSON', kwaye ukhuphele isicatshulwa esinesiphumo.",
+  "import-board-instruction-about-errors": "Ukuba ufumana iimpazamo xa ungenisa ibhodi, ngamanye amaxesha ukungenisa elizweni kusasebenza, kwaye ibhodi ikwiphepha leeBhodi zonke."
 }

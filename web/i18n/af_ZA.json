@@ -2283,5 +2283,7 @@
   "last-modified": "Laas gewysig",
   "roles": "Rolle",
   "vcs-issues": "Kwessies",
-  "import-trello-zip-file-hint": "'n .zip met een of meer bord-.json-lêers en hul aanhangsels in bord-naam-subgidse (van die Trello Card Attachments Downloader). Alle borde word ingevoer."
+  "import-trello-zip-file-hint": "'n .zip met een of meer bord-.json-lêers en hul aanhangsels in bord-naam-subgidse (van die Trello Card Attachments Downloader). Alle borde word ingevoer.",
+  "import-board-instruction-trello": "In jou Trello-bord, gaan na 'Menu', dan 'Meer', 'Druk en uitvoer', 'Uitvoer JSON', en kopieer die gevolglike teks.",
+  "import-board-instruction-about-errors": "As jy foute kry wanneer jy bord invoer, werk die invoer soms steeds, en bord is op Alle Borde-bladsy."
 }

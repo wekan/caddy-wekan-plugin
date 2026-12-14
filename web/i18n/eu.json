@@ -2283,5 +2283,7 @@
   "last-modified": "Azken aldaketa",
   "roles": "Rolak",
   "vcs-issues": "Arazoak",
-  "import-trello-zip-file-hint": ".zip bat, arbel-izenen azpikarpetetan arbel bat edo gehiagoren .json fitxategiekin eta beren eranskinekin (Trello Card Attachments Downloader-etik). Arbel guztiak inportatzen dira."
+  "import-trello-zip-file-hint": ".zip bat, arbel-izenen azpikarpetetan arbel bat edo gehiagoren .json fitxategiekin eta beren eranskinekin (Trello Card Attachments Downloader-etik). Arbel guztiak inportatzen dira.",
+  "import-board-instruction-trello": "Zure Trello arbelean, aukeratu 'Menu\", 'More', 'Print and Export', 'Export JSON', eta kopiatu jasotako testua hemen.",
+  "import-board-instruction-about-errors": "Arbela inportatzerakoan erroreak jasotzen badituzu, batzuetan inportatzeak funtzionatzen du oraindik, eta arbele Arbela guztiak orrialdean dago."
 }

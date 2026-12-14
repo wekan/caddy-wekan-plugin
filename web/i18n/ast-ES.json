@@ -2283,5 +2283,7 @@
   "last-modified": "Última modificación",
   "roles": "Funciones",
   "vcs-issues": "Incidencies",
-  "import-trello-zip-file-hint": "Un .zip con ún o más ficheros .json de tableros y los sos adjuntos en subcarpetes col nome del tablero (del Trello Card Attachments Downloader). Impórtense tolos tableros."
+  "import-trello-zip-file-hint": "Un .zip con ún o más ficheros .json de tableros y los sos adjuntos en subcarpetes col nome del tablero (del Trello Card Attachments Downloader). Impórtense tolos tableros.",
+  "import-board-instruction-trello": "Nel to tableru de Trello, ve a 'Menu', dempués a 'More', 'Print and Export', 'Export JSON', y copia el testu resultante.",
+  "import-board-instruction-about-errors": "Si apaecen errores al importar el tableru, dacuando la importación funciona igualmente y el tableru ta na páxina de tolos tableros."
 }

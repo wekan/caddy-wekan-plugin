@@ -2283,5 +2283,7 @@
   "last-modified": "Última modificación",
   "roles": "Papeis",
   "vcs-issues": "Incidencias",
-  "import-trello-zip-file-hint": "Un .zip cun ou máis ficheiros .json de taboleiros e os seus anexos en subcartafoles co nome do taboleiro (do Trello Card Attachments Downloader). Impórtanse todos os taboleiros."
+  "import-trello-zip-file-hint": "Un .zip cun ou máis ficheiros .json de taboleiros e os seus anexos en subcartafoles co nome do taboleiro (do Trello Card Attachments Downloader). Impórtanse todos os taboleiros.",
+  "import-board-instruction-trello": "No teu taboleiro de Trello, vai a 'Menu', despois a 'More', 'Print and Export', 'Export JSON', e copia o texto resultante.",
+  "import-board-instruction-about-errors": "Se recibes erros ao importar o taboleiro, ás veces a importación funciona igualmente e o taboleiro está na páxina Todos os taboleiros."
 }

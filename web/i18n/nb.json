@@ -2283,5 +2283,7 @@
   "last-modified": "Sist endret",
   "roles": "Roller",
   "vcs-issues": "Saker",
-  "import-trello-zip-file-hint": "En .zip med én eller flere tavle-.json-filer og deres vedlegg i undermapper med tavlenavn (fra Trello Card Attachments Downloader). Alle tavler importeres."
+  "import-trello-zip-file-hint": "En .zip med én eller flere tavle-.json-filer og deres vedlegg i undermapper med tavlenavn (fra Trello Card Attachments Downloader). Alle tavler importeres.",
+  "import-board-instruction-trello": "I din Trello-tavle, gå til 'Menu' -> 'More' -> 'Print og Eksporter' -> 'Eksport JSON' og kopier tekst fra eksport.",
+  "import-board-instruction-about-errors": "Dersom du får feilmelding ved import av Tavle, vil importen noen ganger likevel være intakt og Tavlen finnes på 'Alle Tavler'-siden."
 }

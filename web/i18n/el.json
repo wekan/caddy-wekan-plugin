@@ -2283,5 +2283,7 @@
   "last-modified": "Τελευταία τροποποίηση",
   "roles": "Ρόλοι",
   "vcs-issues": "Ζητήματα",
-  "import-trello-zip-file-hint": "Ένα .zip με ένα ή περισσότερα αρχεία .json πίνακα και τα συνημμένα τους σε υποφακέλους με το όνομα του πίνακα (από το Trello Card Attachments Downloader). Εισάγονται όλοι οι πίνακες."
+  "import-trello-zip-file-hint": "Ένα .zip με ένα ή περισσότερα αρχεία .json πίνακα και τα συνημμένα τους σε υποφακέλους με το όνομα του πίνακα (από το Trello Card Attachments Downloader). Εισάγονται όλοι οι πίνακες.",
+  "import-board-instruction-trello": "Στον πίνακα του Trello, πλοηγηθείτε στο 'Menu', έπειτα 'More', 'Print and Export', 'Export JSON'  και αντιγράψτε το παραχθέν κείμενο.",
+  "import-board-instruction-about-errors": "Αν εμφανιστούν σφάλματα κατά την εισαγωγή πίνακα, μερικές φορές η εισαγωγή πετυχαίνει παρ' όλα αυτά, και ο πίνακας βρίσκεται στη σελίδα Όλοι οι πίνακες."
 }

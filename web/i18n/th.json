@@ -2283,5 +2283,7 @@
   "last-modified": "แก้ไขล่าสุด",
   "roles": "บทบาท",
   "vcs-issues": "ปัญหา",
-  "import-trello-zip-file-hint": "ไฟล์ .zip ที่มีไฟล์ board .json หนึ่งไฟล์หรือมากกว่าและไฟล์แนบในโฟลเดอร์ย่อยชื่อบอร์ด (จาก Trello Card Attachments Downloader) บอร์ดทั้งหมดจะถูกนำเข้า"
+  "import-trello-zip-file-hint": "ไฟล์ .zip ที่มีไฟล์ board .json หนึ่งไฟล์หรือมากกว่าและไฟล์แนบในโฟลเดอร์ย่อยชื่อบอร์ด (จาก Trello Card Attachments Downloader) บอร์ดทั้งหมดจะถูกนำเข้า",
+  "import-board-instruction-trello": "ใน Trello ของคุณให้ไปที่ 'Menu' และไปที่ More -> Print and Export -> Export JSON และคัดลอกข้อความจากนั้น",
+  "import-board-instruction-about-errors": "หากเกิดข้อผิดพลาดขณะนำเข้าบอร์ด บางครั้งการนำเข้าก็ยังสำเร็จ และบอร์ดจะอยู่ที่หน้าบอร์ดทั้งหมด"
 }

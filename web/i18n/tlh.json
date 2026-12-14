@@ -2286,5 +2286,7 @@
   "last-modified": "Qav choHmeH poH",
   "roles": "patlhmey",
   "vcs-issues": "Qaghmey",
-  "import-trello-zip-file-hint": ".zip, wa' law' raS .json ghItlhmey rarDochmeyDaj je ngaSbogh, raS pong ghajbogh qachHommeyDaq (Trello Card Attachments Downloader vo'). Hoch raSmey qemlu'."
+  "import-trello-zip-file-hint": ".zip, wa' law' raS .json ghItlhmey rarDochmeyDaj je ngaSbogh, raS pong ghajbogh qachHommeyDaq (Trello Card Attachments Downloader vo'). Hoch raSmey qemlu'.",
+  "import-board-instruction-trello": "Trello raSDaq 'Menu', 'More', 'Print and Export', 'Export JSON' je yI'uy; ghIq ghItlh velqa' yIchenmoH.",
+  "import-board-instruction-about-errors": "raS De' lI'lu'taHvIS QapHa'chugh je, chaq Qap De' lI'meH mIw; Hoch raSmey navDaq raS tu'lu'."
 }

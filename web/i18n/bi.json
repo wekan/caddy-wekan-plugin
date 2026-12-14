@@ -2283,5 +2283,7 @@
   "last-modified": "Las taem we oli jenisim",
   "roles": "Ol rol",
   "vcs-issues": "Ol problem",
-  "import-trello-zip-file-hint": "Wan .zip wetem wan o moa fael .json blong bod mo ol fael we oli joen long olgeta insaed long ol smol folda we oli gat nem blong bod (we i kam long Trello Card Attachments Downloader). Bae oli karem i kam evri bod."
+  "import-trello-zip-file-hint": "Wan .zip wetem wan o moa fael .json blong bod mo ol fael we oli joen long olgeta insaed long ol smol folda we oli gat nem blong bod (we i kam long Trello Card Attachments Downloader). Bae oli karem i kam evri bod.",
+  "import-board-instruction-trello": "Long bod blong Trello blong yu, go long 'Menu', afta 'More', 'Print and Export', 'Export JSON', mo kopiem teks we i kamaot.",
+  "import-board-instruction-about-errors": "Sapos yu kasem ol eroa taem yu karem i kam bod, samtaem karem i kam i wok yet, mo bod i stap long pej blong Olgeta Bod."
 }

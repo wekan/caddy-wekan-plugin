@@ -2283,5 +2283,7 @@
   "last-modified": "آخري تبديلي",
   "roles": "ڪردار",
   "vcs-issues": "مسئلا",
-  "import-trello-zip-file-hint": "هڪ يا وڌيڪ بورڊ .json فائيلن ۽ بورڊ-نالي ذيلي فولڊرن ۾ سندن منسلڪن وارو .zip (Trello Card Attachments Downloader مان). سڀ بورڊ درآمد ٿيندا."
+  "import-trello-zip-file-hint": "هڪ يا وڌيڪ بورڊ .json فائيلن ۽ بورڊ-نالي ذيلي فولڊرن ۾ سندن منسلڪن وارو .zip (Trello Card Attachments Downloader مان). سڀ بورڊ درآمد ٿيندا.",
+  "import-board-instruction-trello": "پنهنجي Trello بورڊ ۾ 'Menu'، پوءِ 'More'، 'Print and Export'، 'Export JSON' ڏانهن وڃو ۽ نتيجي وارو متن نقل ڪريو.",
+  "import-board-instruction-about-errors": "بورڊ درآمد ڪرڻ وقت غلطيون اچن ته ڪڏهن درآمد پوءِ به ڪم ڪري ٿي ۽ بورڊ سڀ بورڊ صفحي تي هوندو."
 }

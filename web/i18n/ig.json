@@ -2283,5 +2283,7 @@
   "last-modified": "Emezigharịrị ikpeazụ",
   "roles": "Ọrụ",
   "vcs-issues": "Okwu",
-  "import-trello-zip-file-hint": "Faịlụ .zip nwere otu ma ọ bụ ọtụtụ faịlụ bọọdụ .json na ihe ndị agbakwụnyere ha na akụkụ aha bọọdụ (site na Trello Card Attachments Downloader). A na-ebubata bọọdụ niile."
+  "import-trello-zip-file-hint": "Faịlụ .zip nwere otu ma ọ bụ ọtụtụ faịlụ bọọdụ .json na ihe ndị agbakwụnyere ha na akụkụ aha bọọdụ (site na Trello Card Attachments Downloader). A na-ebubata bọọdụ niile.",
+  "import-board-instruction-trello": "N'ime bọọdụ Trello gị, gaa na 'NchNhr', wee 'Ọzọ', 'Bipụta na Mbupụ', 'Bupụ JSON', ma detuo ederede ga-apụta.",
+  "import-board-instruction-about-errors": "Ọ bụrụ na ịnweta mperi mgbe ị na-ebubata bọọdụ, mgbe ụfọdụ mbubata ka na-arụ ọrụ, bọọdụ dị na ibe bọọdụ niile."
 }

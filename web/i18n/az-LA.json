@@ -2283,5 +2283,7 @@
   "last-modified": "Son Dəyişiklik",
   "roles": "Rollar",
   "vcs-issues": "Məsələlər",
-  "import-trello-zip-file-hint": "Bir və ya bir neçə lövhə .json faylı və onların qoşmaları lövhə adı alt qovluqlarında olan .zip (Trello Card Attachments Downloader-dən). Bütün lövhələr idxal edilir."
+  "import-trello-zip-file-hint": "Bir və ya bir neçə lövhə .json faylı və onların qoşmaları lövhə adı alt qovluqlarında olan .zip (Trello Card Attachments Downloader-dən). Bütün lövhələr idxal edilir.",
+  "import-board-instruction-trello": "Trello lövhənizdə 'Menyu', sonra 'Daha çox', 'Çap və İxrac', 'JSON-u ixrac et' seçimlərinə keçin və nəticədə yaranan mətni kopyalayın.",
+  "import-board-instruction-about-errors": "Lövhəni idxal edərkən səhvlər alsanız, bəzən idxal hələ də işləyir və lövhə Bütün Lövhələr səhifəsindədir."
 }

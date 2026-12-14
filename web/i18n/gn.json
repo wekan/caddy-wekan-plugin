@@ -2283,5 +2283,7 @@
   "last-modified": "Oñemoambue paha",
   "roles": "Tembiaporã",
   "vcs-issues": "Apañuãikuéra",
-  "import-trello-zip-file-hint": "Peteĩ .zip orekóva peteĩ térã hetave peteĩcha .json marandurenda ha imbojoapyha peteĩcha-réra ryru'ípe (Trello Card Attachments Downloader-gui). Ojegueru opa peteĩcha."
+  "import-trello-zip-file-hint": "Peteĩ .zip orekóva peteĩ térã hetave peteĩcha .json marandurenda ha imbojoapyha peteĩcha-réra ryru'ípe (Trello Card Attachments Downloader-gui). Ojegueru opa peteĩcha.",
+  "import-board-instruction-trello": "Ne Trello peteĩchápe, tereho 'Menu'-pe, upéi 'More', 'Print and Export', 'Export JSON', ha emonguatia moñe'ẽrã osẽva.",
+  "import-board-instruction-about-errors": "Oĩramo jejavy regueru jave peteĩcha, sapy'ánte jegueru omba'apo gueteri ha peteĩcha oĩ Opa peteĩcha kuatiaroguépe."
 }

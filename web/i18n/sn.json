@@ -2283,5 +2283,7 @@
   "last-modified": "Yakapedzisira kuchinjwa",
   "roles": "Mabasa evashandisi",
   "vcs-issues": "Nyaya",
-  "import-trello-zip-file-hint": "Faira re.zip rine faira rimwe kana akawanda e.json emabhodhi nezvakabatanidzwa zvawo mumafoldha ane mazita emabhodhi (kubva kuTrello Card Attachments Downloader). Mabhodhi ese anopinzwa."
+  "import-trello-zip-file-hint": "Faira re.zip rine faira rimwe kana akawanda e.json emabhodhi nezvakabatanidzwa zvawo mumafoldha ane mazita emabhodhi (kubva kuTrello Card Attachments Downloader). Mabhodhi ese anopinzwa.",
+  "import-board-instruction-trello": "Mubhodhi rako reTrello, enda ku'Menu', wozoti 'More', 'Print and Export', 'Export JSON', wotora mashoko anobuda.",
+  "import-board-instruction-about-errors": "Kana ukawana zvikanganiso pakupinza bhodhi, dzimwe nguva kupinza kunenge kwakabudirira, uye bhodhi riri papeji reMabhodhi ese."
 }

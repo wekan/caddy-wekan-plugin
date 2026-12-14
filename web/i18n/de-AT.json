@@ -2288,5 +2288,7 @@
   "last-modified": "Zuletzt geändert",
   "roles": "Rollen",
   "vcs-issues": "Tickets",
-  "import-trello-zip-file-hint": "Eine .zip mit einer oder mehreren Board-.json-Dateien und deren Anhängen in Unterordnern mit dem Board-Namen (vom Trello Card Attachments Downloader). Alle Boards werden importiert."
+  "import-trello-zip-file-hint": "Eine .zip mit einer oder mehreren Board-.json-Dateien und deren Anhängen in Unterordnern mit dem Board-Namen (vom Trello Card Attachments Downloader). Alle Boards werden importiert.",
+  "import-board-instruction-trello": "Gehen Sie in ihrem Trello-Board auf 'Menü', dann 'Mehr', 'Drucken und Exportieren', 'JSON-Export' und kopieren Sie den dort angezeigten Text",
+  "import-board-instruction-about-errors": "Treten beim importieren eines Board Fehler auf, so kann der Import dennoch erfolgreich abgeschlossen sein und das Board ist auf der Seite \"Alle Boards\" zusehen."
 }

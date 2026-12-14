@@ -2283,5 +2283,7 @@
   "last-modified": "Ultima mudazion",
   "roles": "Roi",
   "vcs-issues": "Problems",
-  "import-trello-zip-file-hint": "N .zip cun un o de plu file .json de tofles y si injuntes te ordinadëures cun l inom dla tofl (da Trello Card Attachments Downloader). Dutes la tofles vën importedes."
+  "import-trello-zip-file-hint": "N .zip cun un o de plu file .json de tofles y si injuntes te ordinadëures cun l inom dla tofl (da Trello Card Attachments Downloader). Dutes la tofles vën importedes.",
+  "import-board-instruction-trello": "Te tua tofl de Trello, va te 'Menu', pona 'More', 'Print and Export', 'Export JSON', y copiea l test che vën ora.",
+  "import-board-instruction-about-errors": "Sce te ies fai tl importé na tofl, iedeparai jëina l import tlo, y la tofl ie tla plata Dutes la tofles."
 }

@@ -2283,5 +2283,7 @@
   "last-modified": "Dhuma Kan Jijjiirame",
   "roles": "Gaheewwan",
   "vcs-issues": "Rakkoolee",
-  "import-trello-zip-file-hint": ".zip faayiloota .json gabatee tokko yookaan isaa ol fi maxxansaalee isaanii galmeewwan xiqqaa board-name keessatti qabu (Trello Card Attachments Downloader irraa). Gabateewwan hundi ni galfamu."
+  "import-trello-zip-file-hint": ".zip faayiloota .json gabatee tokko yookaan isaa ol fi maxxansaalee isaanii galmeewwan xiqqaa board-name keessatti qabu (Trello Card Attachments Downloader irraa). Gabateewwan hundi ni galfamu.",
+  "import-board-instruction-trello": "Gabatee Trello kee keessatti gara 'Menu', achii 'More', 'Print and Export', 'Export JSON' deemii barruu argame waraabi.",
+  "import-board-instruction-about-errors": "Yeroo gabatee galchitu dogoggora yoo argatte, yeroo tokko tokko galchi sun ni hojjeta; gabateenis fuula Gabateewwan Hunda irra jira."
 }

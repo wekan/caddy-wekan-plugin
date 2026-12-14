@@ -2283,5 +2283,7 @@
   "last-modified": "Zuletzt geännert",
   "roles": "Rollen",
   "vcs-issues": "Problemer",
-  "import-trello-zip-file-hint": "En .zip mat engem oder méi Tafel-.json-Fichieren an hiren Unhäng an Ënnerdossieren mam Numm vun der Tafel (vum Trello Card Attachments Downloader). All Tafele ginn importéiert."
+  "import-trello-zip-file-hint": "En .zip mat engem oder méi Tafel-.json-Fichieren an hiren Unhäng an Ënnerdossieren mam Numm vun der Tafel (vum Trello Card Attachments Downloader). All Tafele ginn importéiert.",
+  "import-board-instruction-trello": "Gehen Dir in ihrem Trello-Board op 'Menü', dann 'Mehr', 'Drucken un Exportéieren', 'JSON-Export' un kopéieren Dir den dort angezeigten Text",
+  "import-board-instruction-about-errors": "Wann Dir beim Importéiere vun enger Tafel Feeler kritt, fonctionnéiert den Import heiansdo trotzdeem, an d'Tafel ass op der Säit \"All Tafelen\"."
 }

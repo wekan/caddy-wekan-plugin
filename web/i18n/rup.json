@@ -2283,5 +2283,7 @@
   "last-modified": "Alãxit dit soni",
   "roles": "Roluri",
   "vcs-issues": "Probleme",
-  "import-trello-zip-file-hint": "Un .zip cu unu i ma multi fishieri .json di tabelã shi atashamentili a lor tu dosari cu numa ali tabelã (dit Trello Card Attachments Downloader). Tuti tabelili s-importã."
+  "import-trello-zip-file-hint": "Un .zip cu unu i ma multi fishieri .json di tabelã shi atashamentili a lor tu dosari cu numa ali tabelã (dit Trello Card Attachments Downloader). Tuti tabelili s-importã.",
+  "import-board-instruction-trello": "Tu tabela Trello a ta, du-ti la 'Menu', dupã la 'More', 'Print and Export', 'Export JSON', shi copiadzã textul rezultat.",
+  "import-board-instruction-about-errors": "Dacã ari erori cãndu importi unã tabelã, cãteodatã importarea tot lucreadzã shi tabela easti tu pagina Tuti tabelili."
 }

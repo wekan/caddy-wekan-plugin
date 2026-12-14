@@ -2283,5 +2283,7 @@
   "last-modified": "Chanjys diwettha",
   "roles": "Rannow",
   "vcs-issues": "Kudynnow",
-  "import-trello-zip-file-hint": ".zip gans unn po lies restr .json estyllen hag aga stagellow yn isrestrennow hanow-estyllen (dhyworth Trello Card Attachments Downloader). Pub estyllen yw enperthys."
+  "import-trello-zip-file-hint": ".zip gans unn po lies restr .json estyllen hag aga stagellow yn isrestrennow hanow-estyllen (dhyworth Trello Card Attachments Downloader). Pub estyllen yw enperthys.",
+  "import-board-instruction-trello": "Y'th estyllen Trello, mos dhe 'Menu', ena 'More', 'Print and Export', 'Export JSON', ha kopia an tekst gwrys.",
+  "import-board-instruction-about-errors": "Mar kavydh gwallow owth ynperthi estyllen, treweythyow an enporth a ober hwath, hag yma an estyllen war folen Pub estyllen."
 }

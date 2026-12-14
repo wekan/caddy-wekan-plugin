@@ -2283,5 +2283,7 @@
   "last-modified": "hope mokipieka",
   "roles": "loleka",
   "vcs-issues": "Nā pilikia",
-  "import-trello-zip-file-hint": "he .kipa me one a i ʻole hou aku papa .kakona nā waihona a keila nā mea hoʻopili i poalakaname kupapolakelaka (mai ka kalelalo kāleka nā mea hoʻopili kowanaloakela). naā papa he pau he hoʻokomo ʻia."
+  "import-trello-zip-file-hint": "he .kipa me one a i ʻole hou aku papa .kakona nā waihona a keila nā mea hoʻopili i poalakaname kupapolakelaka (mai ka kalelalo kāleka nā mea hoʻopili kowanaloakela). naā papa he pau he hoʻokomo ʻia.",
+  "import-board-instruction-trello": "i kāu kalelalo papa, ko i 'menu, kena 'mole, 'palinaka a ekapolaka, 'hoʻokuʻu aku JSON', a kope ka lekulakinaka kikokikona.",
+  "import-board-instruction-about-errors": "ipa ʻoe keka nā hewa wahena imapolakinaka papa, komekimeka imapolakinaka kakilala wolakaka, a papa he ma naā papa he pau ʻaoʻao."
 }

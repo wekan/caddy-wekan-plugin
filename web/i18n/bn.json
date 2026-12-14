@@ -2283,5 +2283,7 @@
   "last-modified": "সর্বশেষ পরিবর্তন",
   "roles": "ভূমিকা",
   "vcs-issues": "ইস্যুসমূহ",
-  "import-trello-zip-file-hint": "বোর্ড-নাম উপফোল্ডারে এক বা একাধিক বোর্ড .json ফাইল ও সংযুক্তিসহ একটি .zip (Trello Card Attachments Downloader থেকে)। সব বোর্ড আমদানি হবে।"
+  "import-trello-zip-file-hint": "বোর্ড-নাম উপফোল্ডারে এক বা একাধিক বোর্ড .json ফাইল ও সংযুক্তিসহ একটি .zip (Trello Card Attachments Downloader থেকে)। সব বোর্ড আমদানি হবে।",
+  "import-board-instruction-trello": "আপনার Trello বোর্ডে 'Menu', তারপর 'More', 'Print and Export', 'Export JSON'-এ যান এবং পাওয়া লেখা অনুলিপি করুন।",
+  "import-board-instruction-about-errors": "বোর্ড আমদানিতে ত্রুটি হলেও কখনো আমদানি সফল হয় এবং বোর্ডটি সব বোর্ড পাতায় থাকে।"
 }

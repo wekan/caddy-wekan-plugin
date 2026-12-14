@@ -2283,5 +2283,7 @@
   "last-modified": "Athraithe go Deireanach",
   "roles": "Róil",
   "vcs-issues": "Saincheisteanna",
-  "import-trello-zip-file-hint": ".zip le comhad .json cláir amháin nó níos mó agus a gceangaltáin i bhfillteáin darb ainm an chláir (ó Trello Card Attachments Downloader). Iompórtáiltear gach clár."
+  "import-trello-zip-file-hint": ".zip le comhad .json cláir amháin nó níos mó agus a gceangaltáin i bhfillteáin darb ainm an chláir (ó Trello Card Attachments Downloader). Iompórtáiltear gach clár.",
+  "import-board-instruction-trello": "I do chlár Trello, téigh chuig 'Menu', ansin 'More', 'Print and Export', 'Export JSON', agus cóipeáil an téacs a fhaightear.",
+  "import-board-instruction-about-errors": "Má fhaigheann tú earráidí agus clár á iompórtáil, uaireanta oibríonn an t-iompórtáil fós agus bíonn an clár ar leathanach Gach Clár."
 }

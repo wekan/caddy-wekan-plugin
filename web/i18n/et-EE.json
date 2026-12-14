@@ -2283,5 +2283,7 @@
   "last-modified": "Viimati muudetud",
   "roles": "Rollid",
   "vcs-issues": "Teemad",
-  "import-trello-zip-file-hint": "„.zip“, mis sisaldab ühe või mitme tahvli .json-faile ja nende manuseid tahvli nimega alamkaustades (Trello Card Attachments Downloaderist). Kõik tahvlid imporditakse."
+  "import-trello-zip-file-hint": "„.zip“, mis sisaldab ühe või mitme tahvli .json-faile ja nende manuseid tahvli nimega alamkaustades (Trello Card Attachments Downloaderist). Kõik tahvlid imporditakse.",
+  "import-board-instruction-trello": "Minge oma Trello tahvlil menüüsse \"Menüü\", seejärel \"Rohkem\", \"Trüki ja ekspordi\", \"Ekspordi JSON\" ja kopeerige saadud tekst.",
+  "import-board-instruction-about-errors": "Kui sa saad vigu importimisel pardal, mõnikord importimine ikka töötab, ja pardal on aadressil Kõik lauad lehekülg."
 }

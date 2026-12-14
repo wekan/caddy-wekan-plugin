@@ -2283,5 +2283,7 @@
   "last-modified": "आखिरी बदलाव",
   "roles": "भूमिका",
   "vcs-issues": "मुद्दा",
-  "import-trello-zip-file-hint": "बोर्ड-नाँव उपफोल्डर में एक चाहे अधिक बोर्ड .json फाइल आ ओकर संलग्नक वाला .zip (Trello Card Attachments Downloader से)। सभ बोर्ड आयात होई।"
+  "import-trello-zip-file-hint": "बोर्ड-नाँव उपफोल्डर में एक चाहे अधिक बोर्ड .json फाइल आ ओकर संलग्नक वाला .zip (Trello Card Attachments Downloader से)। सभ बोर्ड आयात होई।",
+  "import-board-instruction-trello": "आपन Trello बोर्ड में 'Menu', फेर 'More', 'Print and Export', 'Export JSON' पर जाईं आ मिलल लिखाई के नकल करीं।",
+  "import-board-instruction-about-errors": "बोर्ड आयात में गलती मिले पर कबो-कबो आयात तबहूँ सफल होला आ बोर्ड All Boards पन्ना पर मिलेला।"
 }

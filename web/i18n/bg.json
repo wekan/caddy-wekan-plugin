@@ -2283,5 +2283,7 @@
   "last-modified": "Последна промяна",
   "roles": "Роли",
   "vcs-issues": "Проблеми",
-  "import-trello-zip-file-hint": "Един .zip с един или повече .json файлове на табла и техните прикачени файлове в подпапки с имена на таблата (от Trello Card Attachments Downloader). Всички табла се импортират."
+  "import-trello-zip-file-hint": "Един .zip с един или повече .json файлове на табла и техните прикачени файлове в подпапки с имена на таблата (от Trello Card Attachments Downloader). Всички табла се импортират.",
+  "import-board-instruction-trello": "В таблото си в Trello отворете „Menu“, след това „More“, „Print and Export“, „Export JSON“ и копирайте получения текст.",
+  "import-board-instruction-about-errors": "Ако получите грешки при импортиране на табло, понякога импортът все пак е успешен и таблото се намира на страницата с всички табла."
 }

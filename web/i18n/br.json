@@ -2283,5 +2283,7 @@
   "last-modified": "Kemm diwezhañ",
   "roles": "Rolloù",
   "vcs-issues": "Kudennoù",
-  "import-trello-zip-file-hint": "Ur .zip gant unan pe meur a restr daolenn .json hag o stagadennoù e isteuliadoù anv-taolenn (eus an Trello Card Attachments Downloader). Enporzhiet eo an holl daolennoù."
+  "import-trello-zip-file-hint": "Ur .zip gant unan pe meur a restr daolenn .json hag o stagadennoù e isteuliadoù anv-taolenn (eus an Trello Card Attachments Downloader). Enporzhiet eo an holl daolennoù.",
+  "import-board-instruction-trello": "En ho taolenn Trello, kit da « Menu », goude da « More », « Print and Export », « Export JSON », hag eilit an destenn a zeu.",
+  "import-board-instruction-about-errors": "Ma c’hoarvez fazioù pa enporzhiit un daolenn, e c’hall an enporzhiañ bezañ deuet a-benn memes tra, hag e c’hall an daolenn bezañ war bajenn an holl daolennoù."
 }

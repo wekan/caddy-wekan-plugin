@@ -2283,5 +2283,7 @@
   "last-modified": "Һуңғы үҙгәртеү",
   "roles": "Ролдәр",
   "vcs-issues": "Мәсьәләләр",
-  "import-trello-zip-file-hint": "Бер йәки бер нисә таҡта .json файлы һәм таҡта исеме аҫҡы папкаларындағы ҡушымталары булған .zip (Trello Card Attachments Downloader-ҙан). Бөтә таҡталар импортлана."
+  "import-trello-zip-file-hint": "Бер йәки бер нисә таҡта .json файлы һәм таҡта исеме аҫҡы папкаларындағы ҡушымталары булған .zip (Trello Card Attachments Downloader-ҙан). Бөтә таҡталар импортлана.",
+  "import-board-instruction-trello": "Trello таҡтағыҙҙа 'Menu', унан 'More', 'Print and Export', 'Export JSON' бүлегенә үтеп, килеп сыҡҡан тексты күсереп алығыҙ.",
+  "import-board-instruction-about-errors": "Таҡта импортлағанда хаталар булһа ла, ҡайһы саҡ импорт эшләй һәм таҡта Бөтә таҡталар битендә була."
 }

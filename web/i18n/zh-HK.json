@@ -2283,5 +2283,7 @@
   "last-modified": "上次修改",
   "roles": "角色",
   "vcs-issues": "議題",
-  "import-trello-zip-file-hint": "一個 .zip 檔案，內含一個或多個看板 .json 檔案及其附件（存放在看板名稱的子資料夾中，由 Trello 卡片附件下載程式產生）。所有看板均已匯入。"
+  "import-trello-zip-file-hint": "一個 .zip 檔案，內含一個或多個看板 .json 檔案及其附件（存放在看板名稱的子資料夾中，由 Trello 卡片附件下載程式產生）。所有看板均已匯入。",
+  "import-board-instruction-trello": "在你的 Trello 看板中，點選「功能表」，然後選擇「更多」，「列印與匯出」，「匯出為 JSON」並複製結果文字。",
+  "import-board-instruction-about-errors": "如果在匯入看板時出現錯誤，匯入工作可能仍然在進行中，並且看板已經出現在全部看板頁。"
 }

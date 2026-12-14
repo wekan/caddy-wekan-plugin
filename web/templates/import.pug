@@ -95,7 +95,13 @@
       button.primary.wide.js-csv-mapping-import(type="submit") {{t $.L "import"}}
   else
     form(method="post", action="/import/{{.Source}}", enctype="multipart/form-data", data-trello-mapping="{{if eq .Source `trello`}}multipart{{end}}")
-      if ne .Source "trello"
+      if eq .Source "trello"
+        p
+          label(for="import-textarea")
+            span {{t $.L "import-board-instruction-trello"}}
+            br
+            span {{t $.L "import-board-instruction-about-errors"}}
+      else
         p: label(for="import-textarea") {{.Instruction}}
       p.import-file-row
         label(for="import-file") {{t $.L "import-file-label"}}

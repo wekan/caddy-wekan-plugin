@@ -2283,5 +2283,7 @@
   "last-modified": "Gyara na ƙarshe",
   "roles": "Matsayi",
   "vcs-issues": "Batutuwa",
-  "import-trello-zip-file-hint": "Fayil .zip mai fayilolin .json na allo ɗaya ko fiye da maƙalolinsu a ƙananan manyan fayiloli masu sunan allo (daga Trello Card Attachments Downloader). Ana shigo da duk allunan."
+  "import-trello-zip-file-hint": "Fayil .zip mai fayilolin .json na allo ɗaya ko fiye da maƙalolinsu a ƙananan manyan fayiloli masu sunan allo (daga Trello Card Attachments Downloader). Ana shigo da duk allunan.",
+  "import-board-instruction-trello": "A allon Trello, je zuwa 'Menu', sannan 'More', 'Print and Export', 'Export JSON', ka kwafi rubutun da aka samar.",
+  "import-board-instruction-about-errors": "Idan ka samu kurakurai yayin shigo da allo, wani lokaci shigowar tana aiki duk da haka, kuma allon yana shafin Duk Alluna."
 }

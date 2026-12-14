@@ -2283,5 +2283,7 @@
   "last-modified": "Terakhir Diubah Suai",
   "roles": "Peranan",
   "vcs-issues": "Isu",
-  "import-trello-zip-file-hint": "Fail .zip dengan satu atau lebih fail .json papan dan lampirannya dalam subfolder nama-papan (daripada Trello Card Attachments Downloader). Semua papan diimport."
+  "import-trello-zip-file-hint": "Fail .zip dengan satu atau lebih fail .json papan dan lampirannya dalam subfolder nama-papan (daripada Trello Card Attachments Downloader). Semua papan diimport.",
+  "import-board-instruction-trello": "Dalam papan Trello anda, pergi ke 'Menu', kemudian 'More', 'Print and Export', 'Export JSON', dan salin teks yang terhasil.",
+  "import-board-instruction-about-errors": "Jika anda mendapat ralat semasa mengimport papan, kadangkala import masih berjaya, dan papan berada di halaman Semua Papan."
 }

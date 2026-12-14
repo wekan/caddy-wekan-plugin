@@ -2283,5 +2283,7 @@
   "last-modified": "Ostatnia modyfikacja",
   "roles": "Role",
   "vcs-issues": "Zgłoszynia",
-  "import-trello-zip-file-hint": "Plik .zip z jednym abo większą liczbą plikōw .json tabul wraz z załącznikami we podfolderach o nazwach tabul (z Trello Card Attachments Downloader). Importowane sōm wszyskie tabule."
+  "import-trello-zip-file-hint": "Plik .zip z jednym abo większą liczbą plikōw .json tabul wraz z załącznikami we podfolderach o nazwach tabul (z Trello Card Attachments Downloader). Importowane sōm wszyskie tabule.",
+  "import-board-instruction-trello": "We twojej tabule na Trello przejdź do 'Menu', następnie 'Wiyncyj', 'Drukuj i eksportuj', 'Eksportuj jako JSON' i skopiyruj wynik",
+  "import-board-instruction-about-errors": "Czasami mimo komunikatu o błędzie importowanie tabule przebiega poprawnie i je ona widoczna na liście tabul (Wszyskie tabule)."
 }

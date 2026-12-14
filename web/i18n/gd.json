@@ -2283,5 +2283,7 @@
   "last-modified": "Air atharrachadh mu dheireadh",
   "roles": "Dreuchdan",
   "vcs-issues": "Cùisean",
-  "import-trello-zip-file-hint": "Faidhle .zip le aon fhaidhle .json bùird no barrachd agus an ceanglachain ann am fo-phasganan ainmichte a rèir bùird (bho Trello Card Attachments Downloader). Thèid gach bòrd iom-phortadh."
+  "import-trello-zip-file-hint": "Faidhle .zip le aon fhaidhle .json bùird no barrachd agus an ceanglachain ann am fo-phasganan ainmichte a rèir bùird (bho Trello Card Attachments Downloader). Thèid gach bòrd iom-phortadh.",
+  "import-board-instruction-trello": "Air a' bhòrd Trello agad, rach gu 'Menu', an uair sin 'More', 'Print and Export', 'Export JSON', agus dèan lethbhreac den teacsa a gheibhear.",
+  "import-board-instruction-about-errors": "Ma gheibh thu mearachdan nuair a dh'iom-phortaicheas tu bòrd, uaireannan obraichidh an t-iom-phortadh fhathast agus bidh am bòrd air duilleag nan Gach Bòrd."
 }

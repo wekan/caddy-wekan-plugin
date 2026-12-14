@@ -2283,5 +2283,7 @@
   "last-modified": "അവസാനം മാറ്റിയത്",
   "roles": "റോളുകൾ",
   "vcs-issues": "ഇഷ്യൂകൾ",
-  "import-trello-zip-file-hint": "ഒന്നോ അതിലധികമോ ബോർഡ് .json ഫയലുകളും board-name ഉപഫോൾഡറുകളിലെ അവയുടെ അറ്റാച്ച്മെന്റുകളും ഉള്ള .zip (Trello Card Attachments Downloader-ൽ നിന്ന്). എല്ലാ ബോർഡുകളും ഇറക്കുമതി ചെയ്യും."
+  "import-trello-zip-file-hint": "ഒന്നോ അതിലധികമോ ബോർഡ് .json ഫയലുകളും board-name ഉപഫോൾഡറുകളിലെ അവയുടെ അറ്റാച്ച്മെന്റുകളും ഉള്ള .zip (Trello Card Attachments Downloader-ൽ നിന്ന്). എല്ലാ ബോർഡുകളും ഇറക്കുമതി ചെയ്യും.",
+  "import-board-instruction-trello": "നിങ്ങളുടെ Trello ബോർഡിൽ 'Menu', തുടർന്ന് 'More', 'Print and Export', 'Export JSON' എന്നിവയിലേക്ക് പോയി ലഭിക്കുന്ന ടെക്സ്റ്റ് പകർത്തുക.",
+  "import-board-instruction-about-errors": "ബോർഡ് ഇറക്കുമതി ചെയ്യുമ്പോൾ പിശകുകൾ ലഭിച്ചാലും ചിലപ്പോൾ ഇറക്കുമതി വിജയിച്ചിട്ടുണ്ടാകും; ബോർഡ് എല്ലാ ബോർഡുകളും പേജിൽ കാണാം."
 }

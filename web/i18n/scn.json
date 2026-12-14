@@ -2283,5 +2283,7 @@
   "last-modified": "Ultima cancia",
   "roles": "Rotuli",
   "vcs-issues": "Prubblemi",
-  "import-trello-zip-file-hint": "Un .zip cu unu o cchiù file .json di tavuli e li so alligati nta suttacartelli cu lu nomu dâ tavula (di Trello Card Attachments Downloader). Tutti li tavuli vennu mpurtati."
+  "import-trello-zip-file-hint": "Un .zip cu unu o cchiù file .json di tavuli e li so alligati nta suttacartelli cu lu nomu dâ tavula (di Trello Card Attachments Downloader). Tutti li tavuli vennu mpurtati.",
+  "import-board-instruction-trello": "Ntâ tua tàvula Trellu vai a 'Menu', poi 'Altro', 'Stampa ed esporta', 'Esporta JSON', e copia lu testo che compare.",
+  "import-board-instruction-about-errors": "Se hai dî errori quannu importi na tàvula, qualche volta l'importazzzioni funziona comunque, e la tàvula si trova ntâ pagina \"Tutte li bacheche\""
 }

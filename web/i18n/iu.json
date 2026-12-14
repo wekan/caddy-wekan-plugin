@@ -2283,5 +2283,7 @@
   "last-modified": "ᑭᖑᓪᓕᖅᐹᒥ ᐊᓯᔾᔨᖅᑕᐅᓂᖓ",
   "roles": "ᐱᓕᕆᐊᑦ",
   "vcs-issues": "ᐊᑲᐅᙱᓕᐅᕈᑏᑦ",
-  "import-trello-zip-file-hint": ".zip ᐊᑕᐅᓯᕐᒥᒃ ᐅᕝᕙᓘᓐᓃᑦ ᐊᒥᓱᓂᒃ ᐊᓪᓚᕕᐅᑉ .json ᑎᑎᖅᑲᖏᓐᓂᒃ ᐊᒻᒪ ᐃᓚᒃᓴᖏᓐᓂᒃ ᐊᓪᓚᕕᐅᑉ-ᐊᑎᖓᓂ ᐴᓂᒃ ᐃᓗᓕᓕᒃ (Trello Card Attachments Downloader-ᒥᑦ). ᐊᓪᓚᕕᓕᒫᑦ ᐃᓯᖅᑎᑕᐅᕗᑦ."
+  "import-trello-zip-file-hint": ".zip ᐊᑕᐅᓯᕐᒥᒃ ᐅᕝᕙᓘᓐᓃᑦ ᐊᒥᓱᓂᒃ ᐊᓪᓚᕕᐅᑉ .json ᑎᑎᖅᑲᖏᓐᓂᒃ ᐊᒻᒪ ᐃᓚᒃᓴᖏᓐᓂᒃ ᐊᓪᓚᕕᐅᑉ-ᐊᑎᖓᓂ ᐴᓂᒃ ᐃᓗᓕᓕᒃ (Trello Card Attachments Downloader-ᒥᑦ). ᐊᓪᓚᕕᓕᒫᑦ ᐃᓯᖅᑎᑕᐅᕗᑦ.",
+  "import-board-instruction-trello": "Trello-ᒥ ᐊᓪᓚᕕᓐᓂ, 'Menu'-ᒧᑦ ᐃᓯᕐᓗᑎᑦ, ᑭᖑᓂᐊᒍᑦ 'More', 'Print and Export', 'Export JSON' ᓂᕈᐊᕐᓗᒋᑦ, ᑎᑎᖅᑲᖅ ᓴᖅᑭᑦᑐᖅ ᐊᔾᔨᓕᐅᕐᓗᒍ.",
+  "import-board-instruction-about-errors": "ᐊᓪᓚᕕᒻᒥᒃ ᐃᓯᖅᑎᑦᓯᓂᕐᒥ ᑕᒻᒪᕈᑎᓂᒃ ᑕᑯᒍᕕᑦ, ᐃᓯᖅᑎᑦᓯᓂᖅ ᐃᓚᓐᓂᒃ ᐱᓕᕆᔪᓐᓇᖅᑐᖅ, ᐊᓪᓚᕕᒃ All Boards ᒪᒃᐱᒐᖓᓃᓪᓗᓂ."
 }

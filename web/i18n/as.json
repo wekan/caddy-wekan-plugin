@@ -2283,5 +2283,7 @@
   "last-modified": "সৰ্বশেষ সলনি",
   "roles": "ভূমিকাসমূহ",
   "vcs-issues": "সমস্যাসমূহ",
-  "import-trello-zip-file-hint": "এটা বা অধিক ব'ৰ্ড .json ফাইল আৰু ব'ৰ্ড-নামৰ উপফ'ল্ডাৰত সংলগ্নক থকা .zip (Trello Card Attachments Downloader ৰ পৰা)। সকলো ব'ৰ্ড আমদানি কৰা হয়।"
+  "import-trello-zip-file-hint": "এটা বা অধিক ব'ৰ্ড .json ফাইল আৰু ব'ৰ্ড-নামৰ উপফ'ল্ডাৰত সংলগ্নক থকা .zip (Trello Card Attachments Downloader ৰ পৰা)। সকলো ব'ৰ্ড আমদানি কৰা হয়।",
+  "import-board-instruction-trello": "আপোনাৰ Trello ব'ৰ্ডত 'Menu', তাৰ পিছত 'More', 'Print and Export', 'Export JSON' লৈ গৈ পোৱা পাঠ প্ৰতিলিপি কৰক।",
+  "import-board-instruction-about-errors": "ব'ৰ্ড আমদানি কৰোঁতে ত্ৰুটি পালেও কেতিয়াবা আমদানি সফল হয় আৰু ব'ৰ্ড সকলো ব'ৰ্ড পৃষ্ঠাত থাকে।"
 }

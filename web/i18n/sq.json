@@ -2283,5 +2283,7 @@
   "last-modified": "Ndryshuar së fundi",
   "roles": "Rolet",
   "vcs-issues": "Çështje",
-  "import-trello-zip-file-hint": "Një .zip me një ose më shumë skedarë .json tabelash dhe bashkëngjitjet e tyre në nëndosje me emrin e tabelës (nga Trello Card Attachments Downloader). Importohen të gjitha tabelat."
+  "import-trello-zip-file-hint": "Një .zip me një ose më shumë skedarë .json tabelash dhe bashkëngjitjet e tyre në nëndosje me emrin e tabelës (nga Trello Card Attachments Downloader). Importohen të gjitha tabelat.",
+  "import-board-instruction-trello": "Në tabelën Trello shko te 'Menu', pastaj 'More', 'Print and Export', 'Export JSON' dhe kopjo tekstin e krijuar.",
+  "import-board-instruction-about-errors": "Nëse merr gabime gjatë importimit të tabelës, importimi ndonjëherë përsëri funksionon dhe tabela gjendet në faqen Të gjitha tabelat."
 }

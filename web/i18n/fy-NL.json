@@ -2283,5 +2283,7 @@
   "last-modified": "Lêst wizige",
   "roles": "Rollen",
   "vcs-issues": "Kwestjes",
-  "import-trello-zip-file-hint": "In .zip mei ien of mear board .json-bestannen en har taheaksels yn submappen mei boardnamme (fan de Trello Card Attachments Downloader). Alle boards wurde ymportearre."
+  "import-trello-zip-file-hint": "In .zip mei ien of mear board .json-bestannen en har taheaksels yn submappen mei boardnamme (fan de Trello Card Attachments Downloader). Alle boards wurde ymportearre.",
+  "import-board-instruction-trello": "Gean yn jo Trello-boerd nei 'Menu', dan 'Mear', 'Print en eksportearje', 'JSON eksportearje', en kopiearje de resultearjende tekst.",
+  "import-board-instruction-about-errors": "As jo ​​krije flaters by it ymportearjen fan board, wurket soms ymportearjen noch, en board is op All Boards side."
 }
