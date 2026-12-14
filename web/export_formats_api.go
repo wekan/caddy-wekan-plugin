@@ -1314,6 +1314,7 @@ type asanaSection struct {
 }
 
 type asanaTask struct {
+	ReleaseOnly  bool           `json:"wekan_release_only,omitempty"`
 	Subtype      string         `json:"resource_subtype,omitempty"`
 	Dependencies []asanaGID     `json:"dependencies,omitempty"`
 	GID          string         `json:"gid"`
@@ -1416,7 +1417,7 @@ func formatAsana(d extBoard) any {
 			gid = "release:" + gid
 		}
 		used[gid] = true
-		out.Data = append(out.Data, asanaTask{GID: gid, Subtype: "milestone",
+		out.Data = append(out.Data, asanaTask{GID: gid, Subtype: "milestone", ReleaseOnly: true,
 			Name: strOf(release["name"]), Notes: strOf(release["notes"]),
 			Completed: release["state"] == "released", CompletedAt: isoDate(release["releasedAt"]),
 			StartOn: isoDate(release["plannedStart"]), DueOn: isoDate(release["plannedEnd"]),

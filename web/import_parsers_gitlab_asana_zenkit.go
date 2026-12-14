@@ -555,8 +555,18 @@ func parseAsana(data any) (jsObject, error) {
 	if !jsTruthy(name) {
 		name = "Imported Asana project"
 	}
-	doc := importDoc(name, uniqColumns(tasks), tasks, []any{}, unsupported)
+	doc := importDoc(name, nil, tasks, []any{}, unsupported)
 	asanaImportPlanning(&doc, items, tasks)
+	cards := []any{}
+	for index, task := range tasks {
+		item := items[index]
+		if jsGet(item, "wekan_release_only") == true && jsGet(item, "resource_subtype") == "milestone" {
+			continue
+		}
+		cards = append(cards, task)
+	}
+	doc.set("tasks", cards)
+	doc.set("columns", uniqColumns(cards))
 	return doc, nil
 }
 
