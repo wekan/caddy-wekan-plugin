@@ -5008,6 +5008,59 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
   // list from its "+", at the top or the bottom from its menu - and × takes it
   // away (WeKan's inlined form).
   var menuList = null; // the list whose menu is open
+  up.on('click', 'form.js-card-composer .js-link', function (event, button) {
+    var composer = button.form;
+    openPopOver(button.dataset.popup);
+    var form = document.querySelector('.js-pop-over .js-linked-card-form');
+    if (!form) return;
+    form.linkComposer = composer;
+    var cards = form.querySelector('.js-select-cards');
+    fetch('/b/' + encodeURIComponent(form.dataset.board) + '/places?cards=1', { credentials: 'same-origin' })
+      .then(function (response) {
+        if (!response.ok) throw new Error();
+        return response.json();
+      }).then(function (places) {
+        (places.cards || []).forEach(function (card) {
+          if (card.type && card.type !== 'cardType-card') return;
+          var option = document.createElement('option');
+          option.value = card._id;
+          option.textContent = card.title;
+          cards.appendChild(option);
+        });
+      }).catch(function () {
+        var error = form.querySelector('.js-linked-card-error');
+        error.textContent = form.dataset.error;
+        error.hidden = false;
+      });
+  });
+  up.on('submit', '.js-linked-card-form', async function (event, form) {
+    event.preventDefault();
+    var source = form.querySelector('.js-select-cards').value;
+    if (!source) { closePopOvers(); return; }
+    var button = form.querySelector('.js-done');
+    if (button.disabled) return;
+    button.disabled = true;
+    try {
+      var path = '/b/' + encodeURIComponent(form.dataset.board) + '/lists/' +
+        encodeURIComponent(form.dataset.list) + '/linked-cards';
+      var response = await fetch(path, {
+        method: 'POST', credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json', 'X-Weddy-Page': pageId },
+        body: JSON.stringify({ linkedId: source, swimlaneId: form.dataset.lane })
+      });
+      if (!response.ok) throw new Error();
+      form.linkComposer.remove();
+      closePopOvers();
+      reloadBoard(true);
+    } catch (failure) {
+      var error = form.querySelector('.js-linked-card-error');
+      error.textContent = form.dataset.error;
+      error.hidden = false;
+    } finally {
+      button.disabled = false;
+    }
+  });
+
   function openComposer(list, position) {
     if (!list) return;
     list.querySelectorAll('form.js-card-composer').forEach(function (f) { f.remove(); });

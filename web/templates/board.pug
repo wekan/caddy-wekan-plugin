@@ -2555,6 +2555,18 @@
                   if .CanAdd
                     //- The card composer is on the page only while it is open, at
                       the top or the bottom of the list (WeKan's inlined form).
+                    template.js-pop-over-template(data-pop="link-card-{{.Lane}}-{{.ID}}", data-title="{{t $.L `link`}}")
+                      form.js-linked-card-form(data-board="{{$.Board.ID}}", data-list="{{.ID}}", data-lane="{{.Lane}}", data-error="{{t $.L `error`}}")
+                        label
+                          | {{t $.L "board"}}
+                          select.js-select-boards
+                            option(value="{{$.Board.ID}}") {{$.Board.Title}}
+                        label
+                          | {{t $.L "cards"}}
+                          select.js-select-cards
+                            option(value="") -
+                        button.js-done.primary(type="submit") {{t $.L "done"}}
+                        p.js-linked-card-error(role="alert", hidden)
                     template.js-card-composer-template
                       form.js-inlined-form.js-card-composer(method="post", action="/b/{{$.Board.ID}}/cards", up-target=".board-wrapper")
                         input(type="hidden", name="listId", value="{{.ID}}")
@@ -2573,6 +2585,7 @@
                             |  {{tv $.L "many-items" "items" (t $.L "cards")}}
                         .add-controls.clearfix
                           button.primary.confirm(type="submit") {{t $.L "add-card"}}
+                          button.js-link(type="button", data-popup="link-card-{{.Lane}}-{{.ID}}") {{t $.L "link"}}
                           a.js-close-inlined-form(href="#", aria-label="{{t $.L `close`}}") ×
                     //- listBody.jade: the closed bottom composer, "+ Add card".
                     a.open-minicard-composer.js-card-composer.js-open-inlined-form(href="#", title="{{t $.L `add-card-to-bottom-of-list`}}")

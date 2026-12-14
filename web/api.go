@@ -540,6 +540,10 @@ func (s *Server) apiAddCard(w http.ResponseWriter, r *http.Request, u *User) {
 	// may change on its own board (WeKan's createLinkedCardFor) - not a
 	// read-only member's, and an assigned-only member's only when it is
 	// assigned to them - as the in-app Link popup allows.
+	if strings.HasSuffix(r.Pattern, "/linked-cards") && docString(req, "linkedId") == "" {
+		writeJSON(w, http.StatusBadRequest, map[string]string{"error": "invalid-linked-card"})
+		return
+	}
 	var linked *Card
 	if v, ok := req["linkedId"]; ok && v != nil && v != "" {
 		id, _ := v.(string)

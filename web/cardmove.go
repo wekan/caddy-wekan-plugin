@@ -91,7 +91,7 @@ func (s *Server) placesPage(w http.ResponseWriter, r *http.Request, u *User) {
 			for i := range cards {
 				if b.WritableIn(r.Context(), s, u, "write", &cards[i]) {
 					c := cards[i]
-					out["cards"] = append(out["cards"], map[string]any{"_id": c.ID, "title": c.Title, "listId": c.ListID, "swimlaneId": c.SwimlaneID})
+					out["cards"] = append(out["cards"], map[string]any{"_id": c.ID, "title": c.Title, "listId": c.ListID, "swimlaneId": c.SwimlaneID, "type": c.Type})
 				}
 			}
 		}

@@ -482,6 +482,7 @@ func (s *Server) routes() {
 	m.HandleFunc("POST /b/{board}/swimlanes/archive", s.page(s.archiveSwimlanePage))
 	m.HandleFunc("POST /b/{board}/swimlanes", s.page(s.addSwimlanePage))
 	m.HandleFunc("POST /b/{board}/cards", s.page(s.addCard))
+	m.HandleFunc("POST /b/{board}/lists/{list}/linked-cards", s.page(s.apiAddCard))
 	m.HandleFunc("POST /b/{board}/cards/{card}/comments", s.page(s.addCommentPage))
 	m.HandleFunc("POST /b/{board}/cards/{card}/comments/{comment}/edit", s.page(s.editCommentPage))
 	m.HandleFunc("POST /b/{board}/cards/{card}/comments/{comment}/delete", s.page(s.deleteCommentPage))
