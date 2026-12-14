@@ -1148,7 +1148,31 @@ func (s *Server) boardPage(w http.ResponseWriter, r *http.Request, u *User) {
 	}
 	// The sidebar's card text and label filters (board_filter.go), with the
 	// Advanced Filter: a card is shown when it matches both.
-	cardFilter := parseBoardFilter(r.URL.Query(), b)
+	query := r.URL.Query()
+	if raw := query.Get("assignee"); raw != "" {
+		var ids []string
+		for _, value := range strings.Split(raw, ",") {
+			if value == noLabel {
+				ids = append(ids, value)
+			} else if member := b.member(value); member != nil && member.IsActive {
+				ids = append(ids, value)
+			} else {
+				var user User
+				if s.db.Collection("users").FindOne(r.Context(), bson.M{"username": value}).Decode(&user) == nil && b.MemberOf(user.ID) {
+					ids = append(ids, user.ID)
+				}
+			}
+		}
+		if len(ids) == 0 {
+			query.Del("assignee")
+			target := *r.URL
+			target.RawQuery = query.Encode()
+			http.Redirect(w, r, target.RequestURI(), http.StatusSeeOther)
+			return
+		}
+		query.Set("assignee", strings.Join(ids, ","))
+	}
+	cardFilter := parseBoardFilter(query, b)
 	var movementHistoryStamp string
 	if cardFilter.MovementBounds != nil {
 		movementHistoryStamp = s.movementHistoryStamp(r.Context(), b.ID)
