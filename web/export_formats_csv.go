@@ -274,6 +274,9 @@ func formatLinearCsv(d extBoard) string {
 		if end != "" {
 			end = end[:10]
 		}
+		if start != "" && end != "" && end < start {
+			start, end = "", ""
+		}
 		cycles[strOf(sprint["_id"])] = cycle{strconv.Itoa(len(cycles) + 1), strOf(sprint["name"]), start, end}
 	}
 	milestones := map[string]string{}
