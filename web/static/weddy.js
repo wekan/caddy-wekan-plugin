@@ -749,6 +749,7 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
         customTopLeftCornerLogoLinkUrl: form.elements.headerLink.value,
         customTopLeftCornerLogoHeight: form.elements.headerHeight.value,
         loginBackgroundColor: form.elements.loginBackground.value,
+        customHelpLinkUrl: form.elements.helpLink.value,
         customTopLeftCornerLogoImageUrl: form.elements.headerLogo.value
       }
     }).then(function () {

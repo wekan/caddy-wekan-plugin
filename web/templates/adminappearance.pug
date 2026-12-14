@@ -60,6 +60,9 @@
     label
       | {{t $.L "login-background-color"}}
       input(name="loginBackground", placeholder="#1b365d", value="{{.SiteDate.LoginBackground}}")
+    label
+      | {{t $.L "custom-help-link-url"}}
+      input(name="helpLink", value="{{.SiteDate.HelpURL}}")
     p.js-admin-login-text-error(hidden, role="alert")
     button(type="submit") {{t $.L "save"}}
   form.js-admin-support(data-setting="{{.SettingID}}")

@@ -24,6 +24,7 @@ var dateFormats = []string{"YYYY-MM-DD", "DD-MM-YYYY", "MM-DD-YYYY",
 	"YYYY-MM-DD-date-only", "DD-MM-YYYY-date-only", "MM-DD-YYYY-date-only"}
 
 type siteDateFormat struct {
+	HelpURL         string `bson:"customHelpLinkUrl"`
 	LoginBackground string `bson:"loginBackgroundColor"`
 	HeaderHeight    string `bson:"customTopLeftCornerLogoHeight"`
 	LoginLink       string `bson:"customLoginLogoLinkUrl"`
@@ -244,7 +245,7 @@ var calendarSystemKeys = map[string]string{
 	"japanese": msg("calendar-system-japanese"), "roc": msg("calendar-system-roc"),
 }
 
-func logoLink(value string) string {
+func externalPageLink(value string) string {
 	value = strings.TrimSpace(value)
 	if strings.HasPrefix(value, "https://") || strings.HasPrefix(value, "http://") {
 		return value
@@ -252,8 +253,8 @@ func logoLink(value string) string {
 	return ""
 }
 
-func (site siteDateFormat) LoginLogoLink() string  { return logoLink(site.LoginLink) }
-func (site siteDateFormat) HeaderLogoLink() string { return logoLink(site.HeaderLink) }
+func (site siteDateFormat) LoginLogoLink() string  { return externalPageLink(site.LoginLink) }
+func (site siteDateFormat) HeaderLogoLink() string { return externalPageLink(site.HeaderLink) }
 
 func (site siteDateFormat) HeaderLogoHeight() int {
 	height, err := strconv.Atoi(strings.TrimSpace(site.HeaderHeight))
@@ -272,3 +273,5 @@ func (site siteDateFormat) LoginBackgroundStyle() template.CSS {
 	}
 	return ""
 }
+
+func (site siteDateFormat) CustomHelpLink() string { return externalPageLink(site.HelpURL) }

@@ -75,6 +75,8 @@ html(lang="{{.L}}", dir="{{if .Lang.RTL}}rtl{{else}}ltr{{end}}", data-browser-la
           a.js-cloud-settings(href="/admin/people/cloud") {{t $.L "admin-panel"}} / {{t $.L "people"}} / {{t $.L "cloud"}}
         if .PanelMenu
           a.js-cloud-panel(href="/cloud") {{t $.L "cloud"}}
+        if .SiteDate.CustomHelpLink
+          a.js-custom-help(href="{{.SiteDate.CustomHelpLink}}", target="_blank", rel="noopener noreferrer") {{t $.L "help"}}
         a.js-shortcuts(href="/shortcuts", title="{{t $.L `keyboard-shortcuts`}}", aria-label="{{t $.L `keyboard-shortcuts`}}") ?
         a(href="/language", title="{{t $.L `changeLanguagePopup-title`}}") {{.Lang.Name}}
         #notifications.notifications
