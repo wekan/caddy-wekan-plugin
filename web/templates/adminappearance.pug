@@ -68,24 +68,26 @@
     label
       | {{t $.L "custom-product-name"}}
       input(name="productName", value="{{.SiteDate.ProductName}}")
-    label
-      if .SiteDate.HideBoardActivities
-        input(type="checkbox", name="hideBoardActivities", checked)
-      else
-        input(type="checkbox", name="hideBoardActivities")
-      |  {{t $.L "hide"}} {{t $.L "board-activities"}}
-    label
-      if .SiteDate.HideCardCounterList
-        input(type="checkbox", name="hideCardCounters", checked)
-      else
-        input(type="checkbox", name="hideCardCounters")
-      |  {{t $.L "hide"}} {{t $.L "card-counter-list"}}
-    label
-      if .SiteDate.HideBoardMemberList
-        input(type="checkbox", name="hideBoardMembers", checked)
-      else
-        input(type="checkbox", name="hideBoardMembers")
-      |  {{t $.L "hide"}} {{t $.L "board-member-list"}}
+    fieldset
+      legend {{t $.L "all-boards-hide"}}
+      label
+        if .SiteDate.HideBoardActivities
+          input(type="checkbox", name="hideBoardActivities", checked)
+        else
+          input(type="checkbox", name="hideBoardActivities")
+        |  {{t $.L "board-activities"}}
+      label
+        if .SiteDate.HideCardCounterList
+          input(type="checkbox", name="hideCardCounters", checked)
+        else
+          input(type="checkbox", name="hideCardCounters")
+        |  {{t $.L "card-counter-list"}}
+      label
+        if .SiteDate.HideBoardMemberList
+          input(type="checkbox", name="hideBoardMembers", checked)
+        else
+          input(type="checkbox", name="hideBoardMembers")
+        |  {{t $.L "board-member-list"}}
     label
       | {{t $.L "custom-private-desc"}}
       textarea(name="customPrivateBoardDesc", rows="2", placeholder="{{t $.L `custom-private-desc-placeholder`}}") {{.SiteDate.PrivateBoardDesc}}
@@ -141,7 +143,7 @@
         input(type="checkbox", name="enabled", checked)
       else
         input(type="checkbox", name="enabled")
-      |  {{t $.L "enabled"}}
+      |  {{t $.L "admin-announcement-active"}}
     label
       | {{t $.L "title"}}
       input(name="title", value="{{.Announcement.Title}}")
