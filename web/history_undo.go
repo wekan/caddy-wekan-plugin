@@ -242,8 +242,9 @@ func (s *Server) replayHistoryRow(ctx context.Context, u *User, row map[string]a
 	if docString(row, "entityType") == "board" && docString(row, "group") == "labels" {
 		return s.replayBoardLabelHistory(ctx, u, row, direction)
 	}
-	if attachmentUploadHistoryRow(row) {
-		return s.replayAttachmentUpload(ctx, u, row, direction)
+	if attachmentUploadHistoryRow(row) || (direction != "restore" && docString(row, "entityType") == "attachment" &&
+		docString(row, "group") == "lifecycle" && docString(row, "changeType") == "removed" && docString(row, "batchId") != "") {
+		return s.replayAttachmentChange(ctx, u, row, direction)
 	}
 	if attachmentNameHistoryRow(row) {
 		return s.replayAttachmentName(ctx, u, row, direction)
@@ -518,12 +519,22 @@ func attachmentUploadHistoryRow(row map[string]any) bool {
 		docString(row, "changeType") == "added"
 }
 
-func (s *Server) replayAttachmentUpload(ctx context.Context, u *User, row map[string]any, direction string) (bool, error) {
+func (s *Server) replayAttachmentChange(ctx context.Context, u *User, row map[string]any, direction string) (bool, error) {
 	snapshot, _ := row["newContent"].(map[string]any)
 	doc, _ := snapshot["document"].(map[string]any)
 	id, cardID, boardID := docString(row, "entityId"), docString(row, "cardId"), docString(row, "boardId")
 	name := docString(doc, "name")
-	if name == "" || docString(doc, "_id") != id || !validID(id) || !validID(cardID) || !validID(boardID) {
+	batch := "history-upload-" + docString(row, "_id")
+	remove := direction == "undo"
+	if !attachmentUploadHistoryRow(row) {
+		before, _ := row["previousContent"].(map[string]any)
+		name = docString(before, "name")
+		batch = docString(row, "batchId")
+		remove = direction == "redo"
+	} else if docString(doc, "_id") != id {
+		return false, nil
+	}
+	if name == "" || !validID(id) || !validID(cardID) || !validID(boardID) {
 		return false, nil
 	}
 	board, err := s.historyBoardWrite(ctx, u, boardID)
@@ -536,11 +547,10 @@ func (s *Server) replayAttachmentUpload(ctx context.Context, u *User, row map[st
 		return false, &methodError{"not-authorized", "You cannot change this attachment."}
 	}
 	filter := bson.M{"_id": eq(id), "meta.cardId": eq(cardID), "meta.boardId": eq(boardID), "name": eq(name)}
-	batch := "history-upload-" + docString(row, "_id")
 	now := time.Now().UTC()
 	var update bson.M
 	kind := "addAttachment"
-	if direction == "undo" {
+	if remove {
 		filter["deletedAt"] = nil
 		update = bson.M{"$set": bson.M{"deletedAt": now, "deletedBy": u.ID, "deleteBatchId": batch}}
 		kind = "deleteAttachment"
@@ -553,7 +563,7 @@ func (s *Server) replayAttachmentUpload(ctx context.Context, u *User, row map[st
 	if err != nil || result.ModifiedCount != 1 {
 		return false, err
 	}
-	if direction == "undo" {
+	if remove {
 		_, _ = s.db.Collection("cards").UpdateOne(ctx, bson.M{"_id": eq(cardID), "coverId": eq(id)},
 			bson.M{"$unset": bson.M{"coverId": ""}})
 	}
