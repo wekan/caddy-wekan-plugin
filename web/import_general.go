@@ -573,7 +573,7 @@ func (g *generalImport) cards(b *Board, tasks []any, columns []string, doc any) 
 				}
 			}
 		}
-		if g.source == "openproject" || g.source == "asana" {
+		if g.source == "openproject" || g.source == "asana" || g.source == "pivotal" {
 			if complete, ok := jsGet(task, "due_complete").(bool); ok {
 				card["dueComplete"] = complete
 			}

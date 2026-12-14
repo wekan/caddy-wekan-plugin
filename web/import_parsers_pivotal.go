@@ -272,6 +272,9 @@ func parsePivotalCsv(text string) (jsObject, error) {
 		t.set("title", title)
 		t.set("description", get(cells, "description"))
 		t.set("column_name", strings.ToUpper(state[:1])+state[1:])
+		if state == "accepted" {
+			t.set("due_complete", true)
+		}
 		t.set("swimlane_name", "Default")
 		t.set("tags", tags)
 		if id := get(cells, "id"); id != "" {
