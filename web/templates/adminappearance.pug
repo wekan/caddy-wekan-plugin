@@ -52,6 +52,9 @@
       | {{t $.L "custom-top-left-corner-logo-link-url"}}
       input(name="headerLink", value="{{.SiteDate.HeaderLink}}")
     label
+      | {{t $.L "custom-top-left-corner-logo-height"}}
+      input(type="number", name="headerHeight", min="1", max="32767", value="{{.SiteDate.HeaderHeight}}")
+    label
       | {{t $.L "text-below-custom-login-logo"}}
       textarea(name="content") {{.SiteDate.LoginText}}
     p.js-admin-login-text-error(hidden, role="alert")

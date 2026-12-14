@@ -23,14 +23,15 @@ var dateFormats = []string{"YYYY-MM-DD", "DD-MM-YYYY", "MM-DD-YYYY",
 	"YYYY-MM-DD-date-only", "DD-MM-YYYY-date-only", "MM-DD-YYYY-date-only"}
 
 type siteDateFormat struct {
-	LoginLink  string `bson:"customLoginLogoLinkUrl"`
-	HeaderLink string `bson:"customTopLeftCornerLogoLinkUrl"`
-	LoginText  string `bson:"textBelowCustomLoginLogo"`
-	LoginLogo  string `bson:"customLoginLogoImageUrl"`
-	HeaderLogo string `bson:"customTopLeftCornerLogoImageUrl"`
-	HideLogo   bool   `bson:"hideLogo"`
-	Format     string `bson:"globalDateFormat"`
-	Enabled    bool   `bson:"hideDateFormat"`
+	HeaderHeight string `bson:"customTopLeftCornerLogoHeight"`
+	LoginLink    string `bson:"customLoginLogoLinkUrl"`
+	HeaderLink   string `bson:"customTopLeftCornerLogoLinkUrl"`
+	LoginText    string `bson:"textBelowCustomLoginLogo"`
+	LoginLogo    string `bson:"customLoginLogoImageUrl"`
+	HeaderLogo   string `bson:"customTopLeftCornerLogoImageUrl"`
+	HideLogo     bool   `bson:"hideLogo"`
+	Format       string `bson:"globalDateFormat"`
+	Enabled      bool   `bson:"hideDateFormat"`
 }
 
 func logoImageURL(value string) template.URL {
@@ -251,3 +252,11 @@ func logoLink(value string) string {
 
 func (site siteDateFormat) LoginLogoLink() string  { return logoLink(site.LoginLink) }
 func (site siteDateFormat) HeaderLogoLink() string { return logoLink(site.HeaderLink) }
+
+func (site siteDateFormat) HeaderLogoHeight() int {
+	height, err := strconv.Atoi(strings.TrimSpace(site.HeaderHeight))
+	if err != nil || height <= 0 || height > 32767 {
+		return 27
+	}
+	return height
+}
