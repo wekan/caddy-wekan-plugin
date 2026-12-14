@@ -449,6 +449,20 @@ func (s *Server) importTrelloPage(w http.ResponseWriter, r *http.Request, u *Use
 		fail(status)
 		return
 	}
+	if len(created) > 1 {
+		results := make([]markdownImportResult, len(created))
+		for i, id := range created {
+			title := str(boards[i].doc, "title")
+			results[i] = markdownImportResult{Name: title, URL: "/b/" + id + "/" + slugify(title)}
+		}
+		if r.Header.Get("X-Requested-With") == "XMLHttpRequest" {
+			writeJSON(w, http.StatusOK, map[string]any{"boards": results})
+		} else {
+			data["ManyResults"] = results
+			s.render(w, r, "import", http.StatusOK, data)
+		}
+		return
+	}
 	http.Redirect(w, r, "/b/"+created[0]+"/"+slugify(str(boards[0].doc, "title")), http.StatusSeeOther)
 }
 

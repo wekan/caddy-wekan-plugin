@@ -187,6 +187,9 @@
         p.warning.js-trello-mapping-error(hidden, role="alert") {{t $.L "import-scoped-failed"}}
         button.primary.wide.js-import-without-mapping(type="submit") {{t $.L "import"}}
         button.primary.wide.js-trello-skip-mapping(type="submit", name="skipMapping", value="1") {{t $.L "import-without-mapping-members"}}
+        .js-import-many-results(hidden)
+          ul
+          a.js-import-many-all-boards(href="/") {{t $.L "all-boards"}}
       else if .General
         input.primary.wide(type="submit", value="{{t $.L `import`}}")
         button.primary.wide.js-import-without-mapping(type="submit", name="skipMapping", value="1") {{t $.L "import-without-mapping-members"}}

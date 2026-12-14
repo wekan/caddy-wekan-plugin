@@ -7045,7 +7045,7 @@ if (!window.Blaze) {
     }
     return fetch(url, { method: 'POST', headers: headers, body: body }).then(function (response) {
       if (!response.ok) throw new Error('Trello import failed');
-      if (preview || raw) return response.json();
+      if (preview || raw || !response.redirected) return response.json();
       if (!response.redirected) throw new Error('Missing Trello board');
       return { url: response.url };
     });
@@ -7127,7 +7127,22 @@ if (!window.Blaze) {
     warning.hidden = true;
     submit.disabled = true;
     trelloMappingRequest(form, false, values, skipMapping).then(function (result) {
-      if (result.url) location.assign(result.url);
+      if (Array.isArray(result.boards) && result.boards.length > 1) {
+        var results = form.parentElement.querySelector('.js-import-many-results') || form.querySelector('.js-import-many-results');
+        var list = results.querySelector('ul');
+        list.replaceChildren();
+        result.boards.forEach(function (board) {
+          var item = document.createElement('li');
+          var link = document.createElement('a');
+          link.href = board.URL;
+          link.textContent = board.Name;
+          item.appendChild(link);
+          list.appendChild(item);
+        });
+        if (form.contains(results)) form.after(results);
+        form.hidden = true;
+        results.hidden = false;
+      } else if (result.url) location.assign(result.url);
       else if (result._id) location.assign('/b/' + encodeURIComponent(result._id) + '/board');
       else throw new Error('Missing Trello board');
     }).catch(function () { warning.hidden = false; }).finally(function () { submit.disabled = false; });
