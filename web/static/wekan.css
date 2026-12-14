@@ -1701,6 +1701,7 @@ body.desktop-mode .minicard .badges { clear: both; }
   padding-inline-start: 20px;
 }
 
+.minicard-at-risk .fa-exclamation-triangle::before { content: "\26A0\FE0E"; }
 .minicard-flow-class .fa-road::before { content: "\1F6E3\FE0E"; }
 .minicard-flow-wsjf .fa-balance-scale::before { content: "\2696\FE0E"; }
 .minicard .minicard-flow-blocked {
