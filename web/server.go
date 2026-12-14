@@ -459,6 +459,7 @@ func (s *Server) routes() {
 	m.HandleFunc("POST /b/{board}/cards/{card}/pomodoro/{action}", s.page(s.cardPomodoroPage))
 	s.cardCustomFieldRoutes(m)
 	s.boardAnnouncementRoutes(m)
+	m.HandleFunc("POST /b/{board}/list-counters", s.page(s.saveBoardListCounters))
 	m.HandleFunc("POST /b/{board}/auto-archive", s.page(s.saveAutoArchiveDays))
 	m.HandleFunc("POST /b/{board}/retrospective", s.page(s.createRetrospective))
 	m.HandleFunc("GET /b/{board}/meeting-features", s.page(s.meetingAvailability))
