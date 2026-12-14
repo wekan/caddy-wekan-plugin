@@ -286,6 +286,20 @@
         custom fields and dates (advanced_filter.go). The board shows only the
         cards it matches; one that does not parse keeps the last that did.
       .filter-sidebar.js-filter-view.is-hidden(data-applied="{{.AppliedFilter}}")
+        form.js-column-age-filter
+          label
+            | {{t $.L "filter-column-age"}}
+            select
+              option(value="") {{t $.L "filter-column-age-disabled"}}
+              each list in .ColumnAgeLists
+                if eq .ID $.ColumnAgeList
+                  option(value="{{.ID}}", selected) {{.Title}}
+                else
+                  option(value="{{.ID}}") {{.Title}}
+          label
+            | {{t $.L "filter-column-age-days"}}
+            input(type="number", min="1", max="365000", value="{{if .ColumnAgeDays}}{{.ColumnAgeDays}}{{else}}7{{end}}", required)
+          button(type="submit") {{t $.L "apply"}}
         if .ParentFilterChoices
           fieldset.filter-native-group
             legend {{t $.L "parent-card"}}

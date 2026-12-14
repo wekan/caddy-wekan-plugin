@@ -1201,6 +1201,14 @@ func (s *Server) boardPage(w http.ResponseWriter, r *http.Request, u *User) {
 		return
 	}
 	cardFilter := parseBoardFilter(query, b)
+	if days := columnAgeDays(query.Get("columnAgeDays")); days > 0 {
+		for _, list := range lists {
+			if list.ID == query.Get("columnAgeList") {
+				cardFilter.ColumnAgeList, cardFilter.ColumnAgeDays = list.ID, days
+				break
+			}
+		}
+	}
 	restrictedParentView := viewer != nil && !viewer.IsAdmin && assignedOnlyOn(b, viewer)
 	parentIDs := map[string]bool{}
 	for _, lane := range lanes {
@@ -1354,6 +1362,9 @@ func (s *Server) boardPage(w http.ResponseWriter, r *http.Request, u *User) {
 	data["PeopleFilterValues"] = cardFilter.People
 	data["ParentFilterChoices"] = parentChoices
 	data["ParentFilter"] = cardFilter.Parents
+	data["ColumnAgeLists"] = lists
+	data["ColumnAgeList"] = cardFilter.ColumnAgeList
+	data["ColumnAgeDays"] = cardFilter.ColumnAgeDays
 	data["SidebarMembers"] = s.sidebarMembers(r, b, u)
 	data["Archived"] = s.archivedItems(r, b, lang)
 	// A restore its list refused: that card's popup, opened on load.

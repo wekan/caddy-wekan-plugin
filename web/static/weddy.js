@@ -4324,7 +4324,7 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     if (!pendingFilter) {
       var q = new URL(window.location.href).searchParams;
       pendingFilter = {};
-      ['parent', 'advanced', 'last', 'text', 'labels', 'xlabels', 'labelMode', 'sort', 'createdRecency', 'modifiedRecency', 'dateField', 'dateFrom', 'dateTo', 'dateMissing', 'movementFrom', 'movementTo', 'movementStartOffset', 'movementEndOffset', 'member', 'assignee', 'creator', 'duePreset', 'dueFrom', 'dueUntil'].forEach(function (k) { pendingFilter[k] = q.get(k) || ''; });
+      ['columnAgeList', 'columnAgeDays', 'parent', 'advanced', 'last', 'text', 'labels', 'xlabels', 'labelMode', 'sort', 'createdRecency', 'modifiedRecency', 'dateField', 'dateFrom', 'dateTo', 'dateMissing', 'movementFrom', 'movementTo', 'movementStartOffset', 'movementEndOffset', 'member', 'assignee', 'creator', 'duePreset', 'dueFrom', 'dueUntil'].forEach(function (k) { pendingFilter[k] = q.get(k) || ''; });
       var sidebar = document.querySelector('.js-filter-view');
       if (sidebar) {
         ['member', 'assignee'].forEach(function (key) {
@@ -4423,10 +4423,16 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
       if (field === 'parentId' && values.includes(null)) return null;
       if (supported) params.set(keys[field], values.map(function (value) { return value === null ? '__none__' : value; }).join(','));
     }
-    if (state.texts.title || state.texts.lists || state.columnAge.listId ||
+    if (state.texts.title || state.texts.lists ||
         Object.keys(state.providers || {}).length) return null;
     if (typeof state.texts.text !== 'string' || typeof state.texts.advanced !== 'string' ||
         !['and', 'or'].includes(state.labelMode)) return null;
+    if (state.columnAge.listId) {
+      if (typeof state.columnAge.listId !== 'string' || !Number.isInteger(state.columnAge.days) ||
+          state.columnAge.days < 1 || state.columnAge.days > 365000) return null;
+      params.set('columnAgeList', state.columnAge.listId);
+      params.set('columnAgeDays', state.columnAge.days);
+    }
     params.set('text', state.texts.text);
     params.set('advanced', state.texts.advanced);
     params.set('labelMode', state.labelMode);
@@ -4521,9 +4527,14 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     else selected.push(id);
     setBoardFilterParams({ parent: selected.join(',') });
   });
+  up.on('submit', '.js-column-age-filter', function (event, form) {
+    event.preventDefault();
+    var list = form.querySelector('select').value;
+    setBoardFilterParams({ columnAgeList: list, columnAgeDays: list ? form.querySelector('input').value : '' });
+  });
   up.on('click', '.js-filter-reset, .js-filter-view .js-clear-all', function (event) {
     event.preventDefault();
-    setBoardFilterParams({ parent: '', advanced: '', last: '', text: '', labels: '', xlabels: '', labelMode: '', member: '', assignee: '', creator: '', createdRecency: '', modifiedRecency: '', dateField: '', dateFrom: '', dateTo: '', dateMissing: '', movementFrom: '', movementTo: '', movementStartOffset: '', movementEndOffset: '', duePreset: '', dueFrom: '', dueUntil: '' });
+    setBoardFilterParams({ columnAgeList: '', columnAgeDays: '', parent: '', advanced: '', last: '', text: '', labels: '', xlabels: '', labelMode: '', member: '', assignee: '', creator: '', createdRecency: '', modifiedRecency: '', dateField: '', dateFrom: '', dateTo: '', dateMissing: '', movementFrom: '', movementTo: '', movementStartOffset: '', movementEndOffset: '', duePreset: '', dueFrom: '', dueUntil: '' });
   });
   // WeKan's Sort Cards (cardsSortPopup): the board drawn in the order chosen,
   // kept in the URL beside the filter, and off again by its reset.

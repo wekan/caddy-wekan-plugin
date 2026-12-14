@@ -101,7 +101,7 @@ func savedCardFilterState(query url.Values) bson.M {
 	return bson.M{
 		"version": 1, "sets": sets, "texts": bson.M{"title": "", "text": text, "lists": "", "advanced": query.Get("advanced")},
 		"labelMode": labelMode, "due": due, "dateRange": dates, "movementDate": movement,
-		"dateRecency": recency, "columnAge": bson.M{"listId": "", "days": 7},
+		"dateRecency": recency, "columnAge": bson.M{"listId": query.Get("columnAgeList"), "days": max(1, columnAgeDays(query.Get("columnAgeDays")))},
 	}
 }
 

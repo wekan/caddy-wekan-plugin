@@ -46,6 +46,8 @@ var peopleFilterGroups = []peopleFilterGroup{
 }
 
 type boardFilter struct {
+	ColumnAgeList                   string
+	ColumnAgeDays                   int
 	Parents                         []string
 	MovementFrom, MovementTo        string
 	MovementBounds                  bson.M
@@ -60,6 +62,14 @@ type boardFilter struct {
 	NoLabel                         bool
 	Excluded                        []string
 	And                             bool
+}
+
+func columnAgeDays(raw string) int {
+	days, err := strconv.Atoi(raw)
+	if err != nil || days < 1 || days > 365000 {
+		return 0
+	}
+	return days
 }
 
 func boardSearchText(raw string) string {
@@ -183,7 +193,7 @@ func parseBoardFilter(q url.Values, b *Board) boardFilter {
 }
 
 func (f boardFilter) active() bool {
-	return len(f.Parents) > 0 || f.MovementBounds != nil || len(f.People) > 0 || f.DueSelector != nil || f.DateSelector != nil || f.CreatedRecency != "" || f.ModifiedRecency != "" || f.Text != "" || len(f.Labels) > 0 || f.NoLabel || len(f.Excluded) > 0
+	return f.ColumnAgeList != "" || len(f.Parents) > 0 || f.MovementBounds != nil || len(f.People) > 0 || f.DueSelector != nil || f.DateSelector != nil || f.CreatedRecency != "" || f.ModifiedRecency != "" || f.Text != "" || len(f.Labels) > 0 || f.NoLabel || len(f.Excluded) > 0
 }
 
 // labelSelector is WeKan's: the chosen labels - any of them, or all of them in
@@ -218,6 +228,14 @@ func (f boardFilter) labelSelector() bson.M {
 // boardFilterSelector matches a board's cards by labels and searchable text.
 func (s *Server) boardFilterSelector(ctx context.Context, boardID string, f boardFilter) bson.M {
 	sel := bson.A{bson.M{"boardId": eq(boardID)}, f.labelSelector()}
+	if f.ColumnAgeList != "" {
+		cutoff := time.Now().UTC().AddDate(0, 0, -f.ColumnAgeDays)
+		sel = append(sel, bson.M{"$or": bson.A{
+			bson.M{"listId": bson.M{"$ne": f.ColumnAgeList}},
+			bson.M{"listEnteredAt": nil},
+			bson.M{"listEnteredAt": bson.M{"$gte": cutoff}},
+		}})
+	}
 	if len(f.Parents) > 0 {
 		choices := bson.M{"$in": f.Parents}
 		sel = append(sel, bson.M{"$or": bson.A{bson.M{"parentId": choices}, bson.M{"parentIds": choices}}})
