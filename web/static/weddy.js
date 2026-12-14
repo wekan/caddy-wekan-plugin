@@ -4496,6 +4496,22 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     setBoardFilterParams({ [key]: selected.join(',') });
   });
   up.compiler('.js-label-filters input[data-indeterminate="true"]', function (input) { input.indeterminate = true; });
+  up.on('click', '.js-open-subtasks-menu', function (event, button) {
+    event.preventDefault();
+    closePopOvers();
+    openPopOverTemplate(button.parentNode.querySelector('template[data-pop="subtasks-menu"]'));
+  });
+  up.on('click', '.js-filter-subtasks', function (event, link) {
+    event.preventDefault();
+    var url = new URL(link.href);
+    var query = new URLSearchParams(location.search);
+    query.delete('searchReveal');
+    query.set('parent', url.searchParams.get('parent'));
+    closePopOvers();
+    sidebarState('open', true);
+    sidebarState('filter', true);
+    up.navigate({ url: url.pathname + '?' + query.toString(), target: '.board-wrapper', history: true, cache: false });
+  });
   up.on('click', '.js-toggle-parent-filter', function (event, link) {
     event.preventDefault();
     var id = link.dataset.parentId;

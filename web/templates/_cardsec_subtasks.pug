@@ -8,6 +8,14 @@
     |  {{t $.L "subtasks"}}
     if .SubtaskCount
       span.card-details-item-count  ({{.SubtaskCount}})
+  button.js-open-subtasks-menu(type="button", aria-label="{{t $.L `subtasks`}}")
+    i.fa.fa-bars(aria-hidden="true")
+  template.js-pop-over-template(data-pop="subtasks-menu", data-title="{{t $.L `subtasks`}}")
+    ul.pop-over-list
+      li
+        a.js-filter-subtasks(href="/b/{{.Board.ID}}/{{.Board.Slug}}?parent={{.Card.ID}}")
+          i.fa.fa-filter
+          |  {{t $.L "filter"}}: {{t $.L "subtasks"}}
   .card-subtasks-items
     each st in .Subtasks
       .js-subtasks.subtask(class="{{if .Archived}}is-completed{{end}}")
