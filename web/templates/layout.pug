@@ -127,6 +127,9 @@ html(lang="{{.L}}", dir="{{if .Lang.RTL}}rtl{{else}}ltr{{end}}", data-browser-la
                 a(href="/", up-follow)
                   i.fa.fa-home
                   |  {{t $.L "all-boards"}}
+              if .SiteDate.CustomHelpLink
+                li
+                  a.js-member-custom-help(href="{{.SiteDate.CustomHelpLink}}", target="_blank", rel="noopener noreferrer") {{t $.L "help"}}
               if .SupportEnabled
                 li
                   a(href="/support") {{t $.L "support"}}
