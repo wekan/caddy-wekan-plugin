@@ -2343,13 +2343,21 @@
                               if $c.MinicardAssignees
                                 .minicard-assignees.js-minicard-assignees
                                   each p in $c.MinicardAssignees
-                                    span.member(title="{{.Name}}") {{.Initials}}
+                                    span.member(title="{{.Name}}")
+                                      if .Avatar
+                                        img.avatar.avatar-image(src="{{.Avatar}}", alt="{{.Name}}")
+                                      else
+                                        | {{.Initials}}
                             else if eq .Key "members"
                               //- WeKan's minicard members: an avatar each.
                               if $c.MinicardMembers
                                 .minicard-members.js-minicard-members
                                   each p in $c.MinicardMembers
-                                    span.member(title="{{.Name}}") {{.Initials}}
+                                    span.member(title="{{.Name}}")
+                                      if .Avatar
+                                        img.avatar.avatar-image(src="{{.Avatar}}", alt="{{.Name}}")
+                                      else
+                                        | {{.Initials}}
                             else if eq .Key "flowtime"
                               if $c.MinicardFlowActive
                                 .badge.minicard-flowtime(title="{{t $.L `flowtime`}}")
