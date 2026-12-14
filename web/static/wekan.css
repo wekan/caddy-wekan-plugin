@@ -1772,6 +1772,8 @@ body.desktop-mode .minicard .badges { clear: both; }
 .minicard-vote .fa-thumbs-down::before { content: "\1F44E\FE0E"; }
 .minicard-poker .fa-check-square::before { content: "\2611\FE0E"; }
 .minicard-dependencies .fa-link::before { content: "\1F517\FE0E"; }
+.js-linked-link .fa-id-card::before { content: "\1F517\FE0E"; }
+.js-linked-link .fa-folder::before { content: "\1F4C1\FE0E"; }
 .minicard-dependencies .fa-chain-broken::before { content: "\26D3\FE0E"; }
 .minicard-dependencies .fa-arrow-right::before { content: "\2192"; }
 .minicard-dependencies .fa-long-arrow-right::before { content: "\27F6"; }
