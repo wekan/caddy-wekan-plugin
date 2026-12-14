@@ -39,7 +39,8 @@
       span {{t $.L "forecast"}}
     p.error.js-admin-minicard-error(role="alert", hidden)
   form.js-admin-support(data-setting="{{.SettingID}}")
-    h2 {{t $.L "support"}}
+    h2
+      a(href="/support") {{t $.L "support"}}
     label
       if .Support.SupportEnabled
         input(type="checkbox", name="enabled", checked)
