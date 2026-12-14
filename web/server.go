@@ -344,17 +344,21 @@ func (s *Server) supportPage(w http.ResponseWriter, r *http.Request, u *User) {
 	}
 	_ = s.db.Collection("settings").FindOne(r.Context(), bson.M{}).Decode(&settings)
 	lang := languageOf(r, u).Tag
+	empty := tr(lang, "support-info-not-added-yet")
+	if empty == "support-info-not-added-yet" {
+		empty = "Support info has not been added yet"
+	}
 	message := ""
 	switch {
 	case u == nil && !settings.Public:
 		message = tr(lang, "support-info-only-for-logged-in-users")
 	case !settings.Enabled:
-		message = tr(lang, "support-info-not-added-yet")
+		message = empty
 	}
 	w.Header().Set("Cache-Control", "private, no-store")
 	data := map[string]any{"Title": tr(lang, "support"), "User": u, "Message": message}
 	if message == "" {
-		data["SupportText"] = settings.Text
+		data["SupportText"] = orDefault(settings.Text, empty)
 		data["Title"] = orDefault(settings.Title, tr(lang, "support"))
 	}
 	s.render(w, r, "support", http.StatusOK, data)
