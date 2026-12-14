@@ -1149,10 +1149,27 @@ func (s *Server) boardPage(w http.ResponseWriter, r *http.Request, u *User) {
 	// The sidebar's card text and label filters (board_filter.go), with the
 	// Advanced Filter: a card is shown when it matches both.
 	query := r.URL.Query()
-	if raw := query.Get("assignee"); raw != "" {
+	clean := r.URL.Query()
+	changed := false
+	for _, key := range []string{"assignee", "member", "label"} {
+		raw := query.Get(key)
+		if raw == "" {
+			continue
+		}
 		var ids []string
 		for _, value := range strings.Split(raw, ",") {
-			if value == noLabel {
+			value = strings.TrimSpace(value)
+			if value == "" {
+				continue
+			}
+			if key == "label" {
+				for _, label := range b.Labels {
+					if strings.EqualFold(value, label.Name) {
+						ids = append(ids, label.ID)
+						break
+					}
+				}
+			} else if value == noLabel {
 				ids = append(ids, value)
 			} else if member := b.member(value); member != nil && member.IsActive {
 				ids = append(ids, value)
@@ -1164,13 +1181,24 @@ func (s *Server) boardPage(w http.ResponseWriter, r *http.Request, u *User) {
 			}
 		}
 		if len(ids) == 0 {
-			query.Del("assignee")
-			target := *r.URL
-			target.RawQuery = query.Encode()
-			http.Redirect(w, r, target.RequestURI(), http.StatusSeeOther)
-			return
+			clean.Del(key)
+			changed = true
+			continue
 		}
-		query.Set("assignee", strings.Join(ids, ","))
+		if key == "label" {
+			if existing := query.Get("labels"); existing != "" {
+				ids = append(ids, existing)
+			}
+			query.Set("labels", strings.Join(ids, ","))
+		} else {
+			query.Set(key, strings.Join(ids, ","))
+		}
+	}
+	if changed {
+		target := *r.URL
+		target.RawQuery = clean.Encode()
+		http.Redirect(w, r, target.RequestURI(), http.StatusSeeOther)
+		return
 	}
 	cardFilter := parseBoardFilter(query, b)
 	var movementHistoryStamp string
