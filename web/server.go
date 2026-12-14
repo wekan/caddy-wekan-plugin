@@ -682,6 +682,53 @@ func (s *Server) starredBoards(ctx context.Context, u *User) ([]Board, error) {
 
 // allBoards is All Boards: the user's boards, and the public boards they
 // starred; /allboards/starred only the starred ones (WeKan's sections).
+type boardListCounter struct {
+	Title string
+	Count int
+}
+
+func (s *Server) boardListCounters(ctx context.Context, b *Board, u *User) []boardListCounter {
+	if !b.AllowsCardCounterList || b.Archived || (b.Type != "" && b.Type != "board") {
+		return nil
+	}
+	lists, err := s.db.Collection("lists").Find(ctx, bson.M{"boardId": b.ID, "archived": false, "deletedAt": nil},
+		options.Find().SetSort(bson.D{{Key: "sort", Value: 1}, {Key: "_id", Value: 1}}))
+	if err != nil {
+		return nil
+	}
+	defer lists.Close(ctx)
+	match := bson.M{"boardId": b.ID, "archived": false, "deletedAt": nil}
+	if assignedOnlyOn(b, u) {
+		match["assignees"] = eq(u.ID)
+	}
+	rows, err := s.db.Collection("cards").Aggregate(ctx, mongo.Pipeline{
+		bson.D{{Key: "$match", Value: match}},
+		bson.D{{Key: "$group", Value: bson.M{"_id": "$listId", "count": bson.M{"$sum": 1}}}},
+	})
+	if err != nil {
+		return nil
+	}
+	var counts []struct {
+		ID    string `bson:"_id"`
+		Count int
+	}
+	if err := rows.All(ctx, &counts); err != nil {
+		return nil
+	}
+	byList := make(map[string]int, len(counts))
+	for _, row := range counts {
+		byList[row.ID] = row.Count
+	}
+	var result []boardListCounter
+	for lists.Next(ctx) {
+		var list List
+		if lists.Decode(&list) == nil {
+			result = append(result, boardListCounter{list.Title, byList[list.ID]})
+		}
+	}
+	return result
+}
+
 func (s *Server) allBoards(w http.ResponseWriter, r *http.Request, u *User) {
 	boards, err := s.boardsOf(r.Context(), u.ID)
 	if err != nil {
@@ -716,7 +763,14 @@ func (s *Server) allBoards(w http.ResponseWriter, r *http.Request, u *User) {
 	sections := []boardSection{{"starred", msg("allboards.starred"), "fa-star", len(starred)},
 		{"templates", msg("allboards.templates"), "fa-clone", len(templates)},
 		{"remaining", msg("allboards.remaining"), "fa-th-large", len(remaining)}}
-	s.render(w, r, "boards", http.StatusOK, map[string]any{"Title": tr(languageOf(r, u).Tag, "all-boards"), "User": u, "Boards": boards,
+	counters := map[string][]boardListCounter{}
+	site := s.siteDateFormat(r.Context())
+	if !site.HideCardCounterList {
+		for _, board := range boards {
+			counters[board.ID] = s.boardListCounters(r.Context(), &board, u)
+		}
+	}
+	s.render(w, r, "boards", http.StatusOK, map[string]any{"Title": tr(languageOf(r, u).Tag, "all-boards"), "User": u, "Boards": boards, "SiteDate": site, "BoardListCounters": counters,
 		"Sections": sections, "Section": section, "MassExportFormats": exportFormatsForMenu, "ExportDisabled": s.exportDisabled(r.Context()),
 		"ImportDisabled": s.importDisabled(r.Context())})
 }

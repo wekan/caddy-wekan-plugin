@@ -36,6 +36,11 @@
         else
           a.board-list-item(href="/b/{{.ID}}/{{.Slug}}", class="board-color-{{.Color}}", up-follow)
             span.board-list-item-name {{.Title}}
+            if index $.BoardListCounters .ID
+              .minicard-lists
+                each count in (index $.BoardListCounters .ID)
+                  .item {{.Title}} ({{.Count}})
+
     li.js-add-board
       form.js-add-board-form(method="post", action="/boards", up-submit)
         input.js-new-board-title(type="text", name="title", aria-label="{{t $.L `title`}}", placeholder="{{t $.L `title`}}", required)
