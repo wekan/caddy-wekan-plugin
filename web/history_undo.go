@@ -230,7 +230,7 @@ func (s *Server) replayHistoryRow(ctx context.Context, u *User, row map[string]a
 	if checklistTextHistoryRow(row) {
 		return s.replayChecklistTextHistory(ctx, u, row, direction)
 	}
-	if direction == "undo" && removedCommentHistoryRow(row) {
+	if (direction == "undo" || direction == "redo") && removedCommentHistoryRow(row) {
 		if err := s.requireRemovedCommentRestoreAccess(ctx, u, row); err != nil {
 			return false, err
 		}
@@ -540,8 +540,11 @@ func (s *Server) applyHistoryRow(ctx context.Context, row map[string]any, direct
 			content = map[string]any{"field": "wipLimit", "value": nil}
 		}
 	}
-	if (direction == "restore" || direction == "undo") && removedCommentHistoryRow(row) {
-		return s.restoreRemovedComment(ctx, row, content)
+	if removedCommentHistoryRow(row) {
+		if direction == "redo" {
+			content, _ = row["previousContent"].(map[string]any)
+		}
+		return s.replayRemovedComment(ctx, row, content, direction)
 	}
 	if docString(row, "entityType") == "checklistItem" &&
 		docString(row, "group") == "checklists" && docString(row, "changeType") == "removed" {
@@ -991,7 +994,7 @@ func (s *Server) requireRemovedCommentRestoreAccess(ctx context.Context, u *User
 	return nil
 }
 
-func (s *Server) restoreRemovedComment(ctx context.Context, row, content map[string]any) bool {
+func (s *Server) replayRemovedComment(ctx context.Context, row, content map[string]any, direction string) bool {
 	doc, ok := content["document"].(map[string]any)
 	if !ok {
 		return false
@@ -1013,6 +1016,15 @@ func (s *Server) restoreRemovedComment(ctx context.Context, row, content map[str
 		if stamp, err := time.Parse(time.RFC3339Nano, docString(doc, field)); err == nil {
 			restored[field] = stamp.UTC()
 		}
+	}
+	if direction == "redo" {
+		filter := bson.M{"_id": eq(id), "boardId": eq(boardID), "cardId": eq(cardID),
+			"userId": eq(author), "text": eq(text)}
+		for _, field := range []string{"parentId", "createdAt", "modifiedAt"} {
+			filter[field] = restored[field]
+		}
+		result, err := s.db.Collection("card_comments").DeleteOne(ctx, filter)
+		return err == nil && result.DeletedCount == 1
 	}
 	_, err := s.db.Collection("card_comments").InsertOne(ctx, restored)
 	return err == nil
