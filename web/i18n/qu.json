@@ -2285,5 +2285,7 @@
   "vcs-issues": "Sasachakuykuna",
   "import-trello-zip-file-hint": "Huk utaq aswan pirqa .json willayqillqakunayuq .zip, watasqankunataq pirqa-suti uchuy q'ipikunapi (Trello Card Attachments Downloader nisqamanta). Llapa pirqakuna apamusqa kanqa.",
   "import-board-instruction-trello": "Trello pirqaykipi, 'Menu' nisqaman riy, chaymanta 'More', 'Print and Export', 'Export JSON', lluqsimuq qillqatataq qillqapay.",
-  "import-board-instruction-about-errors": "Pirqata apamuspa pantaykuna rikhuriptinqa, wakin kutipi apamuyqa llamkallantaq, pirqataq Llapa pirqakuna p'anqapi kachkan."
+  "import-board-instruction-about-errors": "Pirqata apamuspa pantaykuna rikhuriptinqa, wakin kutipi apamuyqa llamkallantaq, pirqataq Llapa pirqakuna p'anqapi kachkan.",
+  "import-trello-json-file": "Trello .json willayqillqa",
+  "import-trello-zip-file": "Trello .zip willayqillqa"
 }

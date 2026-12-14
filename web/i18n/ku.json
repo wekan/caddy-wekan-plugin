@@ -2285,5 +2285,7 @@
   "vcs-issues": "Pirsgirêk",
   "import-trello-zip-file-hint": ".zip-ek bi yek an gelek pelên .json yên depoyan û pêvekên wan di binpeldankên navê-depoyê de (ji Trello Card Attachments Downloader). Hemû depo tên têxistin.",
   "import-board-instruction-trello": "Di depoya xwe ya Trello de, here 'Menu', paşê 'More', 'Print and Export', 'Export JSON', û nivîsa encamê kopî bike.",
-  "import-board-instruction-about-errors": "Heke di têxistina depoyê de çewtî bibînî, carinan têxistin dîsa dixebite û depo li rûpela Hemû Depoyan e."
+  "import-board-instruction-about-errors": "Heke di têxistina depoyê de çewtî bibînî, carinan têxistin dîsa dixebite û depo li rûpela Hemû Depoyan e.",
+  "import-trello-json-file": "Pela .json ya Trello",
+  "import-trello-zip-file": "Pela .zip ya Trello"
 }

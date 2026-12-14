@@ -2285,5 +2285,7 @@
   "vcs-issues": "Problinmes",
   "import-trello-zip-file-hint": "On .zip avou onk ou sacwants fitchîs .json di tåvlea eyet leus pîces djondowes dins des dossîs å no do tåvlea (do Trello Card Attachments Downloader). Tos les tåvleas sont abagués.",
   "import-board-instruction-trello": "Dins vosse tåvlea Trello, alez a 'Menu', poy 'More', 'Print and Export', 'Export JSON', et copyîz l' tecse ki vos rçuvoz.",
-  "import-board-instruction-about-errors": "Si vos avoz des arokes å moumint d' abaguer on tåvlea, l' abagaedje pout tot l' minme aveur reüssi, eyet l' tåvlea esse sol pådje Tos les tåvleas."
+  "import-board-instruction-about-errors": "Si vos avoz des arokes å moumint d' abaguer on tåvlea, l' abagaedje pout tot l' minme aveur reüssi, eyet l' tåvlea esse sol pådje Tos les tåvleas.",
+  "import-trello-json-file": "Fitchî Trello .json",
+  "import-trello-zip-file": "Fitchî Trello .zip"
 }

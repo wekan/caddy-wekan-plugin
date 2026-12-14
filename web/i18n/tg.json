@@ -2285,5 +2285,7 @@
   "vcs-issues": "Масъалаҳо",
   "import-trello-zip-file-hint": "Файли .zip бо як ё чанд файли .json-и тахта ва замимаҳои онҳо дар зерҷузвдонҳои номи тахта (аз Trello Card Attachments Downloader). Ҳамаи тахтаҳо ворид мешаванд.",
   "import-board-instruction-trello": "Дар тахтаи Trello ба 'Menu', сипас 'More', 'Print and Export', 'Export JSON' гузаред ва матни ҳосилшударо нусхабардорӣ кунед.",
-  "import-board-instruction-about-errors": "Агар ҳангоми ворид кардани тахта хато гиред, баъзан воридот ҳамоно кор мекунад ва тахта дар саҳифаи Ҳамаи тахтаҳо ҷойгир аст."
+  "import-board-instruction-about-errors": "Агар ҳангоми ворид кардани тахта хато гиред, баъзан воридот ҳамоно кор мекунад ва тахта дар саҳифаи Ҳамаи тахтаҳо ҷойгир аст.",
+  "import-trello-json-file": "Файли .json-и Trello",
+  "import-trello-zip-file": "Файли .zip-и Trello"
 }

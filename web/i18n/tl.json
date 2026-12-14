@@ -2285,5 +2285,7 @@
   "vcs-issues": "Mga isyu",
   "import-trello-zip-file-hint": "A .zip kasama ang one o higit pa pisara .json mga talaksan at their kalakips sa pisara-pangalan subfolders (mula sa the Trello kard kalakips Downloader). Lahat pisaras ay in-import.",
   "import-board-instruction-trello": "Sa iyong Trello pisara, go sa 'Talaan', then 'Higit pa', 'Print at I-export', 'I-export JSON', at kopyahin the resulting teksto.",
-  "import-board-instruction-about-errors": "Kung ikaw get mga error kapag importing pisara, sometimes importing still works, at pisara ay sa Lahat pisaras pahina."
+  "import-board-instruction-about-errors": "Kung ikaw get mga error kapag importing pisara, sometimes importing still works, at pisara ay sa Lahat pisaras pahina.",
+  "import-trello-json-file": "JSON talaksan ng Trello",
+  "import-trello-zip-file": "ZIP talaksan ng Trello"
 }

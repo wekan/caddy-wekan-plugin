@@ -2286,5 +2286,7 @@
   "vcs-issues": "Billets",
   "import-trello-zip-file-hint": "Un .zip contenant un ou plusieurs fichiers .json de tableau et leurs pièces jointes dans des sous-dossiers portant le nom du tableau (depuis Trello Card Attachments Downloader). Tous les tableaux sont importés.",
   "import-board-instruction-trello": "Dans votre tableau Trello, allez sur 'Menu', puis sur 'Plus', 'Imprimer et exporter', 'Exporter en JSON' et copiez le texte du résultat",
-  "import-board-instruction-about-errors": "Si une erreur survient en important le tableau, il se peut que l'import ait fonctionné, et que le tableau se trouve sur la page \"Tous les tableaux\"."
+  "import-board-instruction-about-errors": "Si une erreur survient en important le tableau, il se peut que l'import ait fonctionné, et que le tableau se trouve sur la page \"Tous les tableaux\".",
+  "import-trello-json-file": "Fichier .json Trello",
+  "import-trello-zip-file": "Fichier .zip Trello"
 }

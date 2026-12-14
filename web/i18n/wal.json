@@ -2285,5 +2285,7 @@
   "vcs-issues": "Metuwaa",
   "import-trello-zip-file-hint": "Issi woykko daro bookkiya .json faayileta qassi eta gattidobata bookkiya-sunttaa guutta maappiyatun oykkiya .zip (Trello Card Attachments Downloader-ppe). Bookkiyati ubbay gelettoosona.",
   "import-board-instruction-trello": "Ne Trello bookkiyan 'Menu', yaappe 'More', 'Print and Export', 'Export JSON' baggaa baada, kessido xaafuwaa dammissa.",
-  "import-board-instruction-about-errors": "Bookkiya gelissiyo wode balay medhettiko, issi issi wode gelissiyoogee oottees, qassi bookkiyay Ubba bookkiyata sinttan de'ees."
+  "import-board-instruction-about-errors": "Bookkiya gelissiyo wode balay medhettiko, issi issi wode gelissiyoogee oottees, qassi bookkiyay Ubba bookkiyata sinttan de'ees.",
+  "import-trello-json-file": "Trello .json faayiliyaa",
+  "import-trello-zip-file": "Trello .zip faayiliyaa"
 }

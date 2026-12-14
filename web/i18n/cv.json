@@ -2285,5 +2285,7 @@
   "vcs-issues": "Ыйтусем",
   "import-trello-zip-file-hint": "Пӗр е нумай хӑма .json файлӗсем тата вӗсен хушӑннисем хӑма ячӗллӗ аял папкӑсенче пур .zip (Trello Card Attachments Downloader программӑран). Пур хӑма та импортланать.",
   "import-board-instruction-trello": "Trello хӑминче 'Menu', унтан 'More', 'Print and Export', 'Export JSON' патне кайса тухнӑ текста копилӗр.",
-  "import-board-instruction-about-errors": "Хӑмана импортланӑ чухне йӑнӑшсем тухсан та импорт хӑш чухне ӗҫлет, тата хӑма Пур хӑма страницинче пулать."
+  "import-board-instruction-about-errors": "Хӑмана импортланӑ чухне йӑнӑшсем тухсан та импорт хӑш чухне ӗҫлет, тата хӑма Пур хӑма страницинче пулать.",
+  "import-trello-json-file": "Trello .json файлӗ",
+  "import-trello-zip-file": "Trello .zip файлӗ"
 }

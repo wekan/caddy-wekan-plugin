@@ -2285,5 +2285,7 @@
   "vcs-issues": "პრობლემები",
   "import-trello-zip-file-hint": ".zip ერთი ან რამდენიმე დაფის .json ფაილით და მათი დანართებით board-name ქვესაქაღალდეებში (Trello Card Attachments Downloader-იდან). ყველა დაფა დაიმპორტდება.",
   "import-board-instruction-trello": "თქვენს Trello დაფაზე, შედით \"მენიუ\"-ში, შემდეგ დააკლიკეთ \"მეტი\", \"ამოპრინტერება და ექსპორტი\",  \"JSON-ის ექსპორტი\" და დააკოპირეთ შედეგი.",
-  "import-board-instruction-about-errors": "თუ დაფის შემოტანისას შეცდომებს იღებთ, ზოგჯერ შემოტანა მაინც მუშაობს და დაფა ყველა დაფის გვერდზეა."
+  "import-board-instruction-about-errors": "თუ დაფის შემოტანისას შეცდომებს იღებთ, ზოგჯერ შემოტანა მაინც მუშაობს და დაფა ყველა დაფის გვერდზეა.",
+  "import-trello-json-file": "Trello .json ფაილი",
+  "import-trello-zip-file": "Trello .zip ფაილი"
 }

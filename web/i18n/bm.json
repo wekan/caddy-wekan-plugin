@@ -2285,5 +2285,7 @@
   "vcs-issues": "Gɛlɛyaw",
   "import-trello-zip-file-hint": ".zip min kɔnɔ tabali .json dosiye kelen walima caman ni u ɲɔgɔnnanw bɛ board-name dugumafɛ dosiyew la (Trello Card Attachments Downloader la). Tabaliw bɛɛ bɛ ladon.",
   "import-board-instruction-trello": "I ka Trello tabali la, taa 'Menu', o kɔ 'More', 'Print and Export', 'Export JSON', ka sɛbɛnni min bɔra, o bɔ kopi.",
-  "import-board-instruction-about-errors": "Ni fili sɔrɔra tabali ladonni la, ladonni bɛ baara tuma dɔw la hali ni o ye, wa tabali bɛ Tabali Bɛɛ ɲɛ kan."
+  "import-board-instruction-about-errors": "Ni fili sɔrɔra tabali ladonni la, ladonni bɛ baara tuma dɔw la hali ni o ye, wa tabali bɛ Tabali Bɛɛ ɲɛ kan.",
+  "import-trello-json-file": "Trello .json dosiye",
+  "import-trello-zip-file": "Trello .zip dosiye"
 }

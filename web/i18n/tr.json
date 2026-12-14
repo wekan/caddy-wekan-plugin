@@ -2285,5 +2285,7 @@
   "vcs-issues": "Sorunlar",
   "import-trello-zip-file-hint": "Bir veya daha fazla pano .json dosyası ve bunların eklentilerini pano-adı alt klasörlerinde içeren bir .zip (Trello Card Attachments Downloader'dan). Tüm panolar içe aktarılır.",
   "import-board-instruction-trello": "Trello panonuzda 'Menü'ye gidip 'Daha fazlası'na tıklayın, ardından 'Yazdır ve Çıktı Al'ı seçip 'JSON biçiminde çıktı al' diyerek çıkan metni buraya kopyalayın.",
-  "import-board-instruction-about-errors": "Panoyu içe aktarırken hata alıyorsanız, içe alma hala devam ediyor olabilir ya da Tüm Panolar sayfasında yer alıyor olabilir."
+  "import-board-instruction-about-errors": "Panoyu içe aktarırken hata alıyorsanız, içe alma hala devam ediyor olabilir ya da Tüm Panolar sayfasında yer alıyor olabilir.",
+  "import-trello-json-file": "Trello .json dosyası",
+  "import-trello-zip-file": "Trello .zip dosyası"
 }

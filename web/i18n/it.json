@@ -2285,5 +2285,7 @@
   "vcs-issues": "Segnalazioni",
   "import-trello-zip-file-hint": "Un .zip con uno o più file .json di bacheche e i loro allegati in sottocartelle con il nome della bacheca (da Trello Card Attachments Downloader). Tutte le bacheche vengono importate.",
   "import-board-instruction-trello": "Nella tua bacheca Trello vai a 'Menu', poi 'Altro', 'Stampa ed esporta', 'Esporta JSON', e copia il testo che compare.",
-  "import-board-instruction-about-errors": "Se hai degli errori quando importi una bacheca, qualche volta l'importazione funziona comunque, e la bacheca si trova nella pagina \"Tutte le bacheche\""
+  "import-board-instruction-about-errors": "Se hai degli errori quando importi una bacheca, qualche volta l'importazione funziona comunque, e la bacheca si trova nella pagina \"Tutte le bacheche\"",
+  "import-trello-json-file": "File .json di Trello",
+  "import-trello-zip-file": "File .zip di Trello"
 }

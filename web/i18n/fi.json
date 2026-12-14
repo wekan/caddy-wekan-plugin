@@ -2285,5 +2285,7 @@
   "vcs-issues": "Tiketit",
   "import-trello-zip-file-hint": ".zip-tiedosto, jossa on yksi tai useampi .json-taulutiedosto ja niiden liitteet taulun nimen alikansioissa (Trello Card Attachments Downloaderista). Kaikki taulut tuodaan.",
   "import-board-instruction-trello": "Mene Trello-taulullasi 'Menu', sitten 'More', 'Print and Export', 'Export JSON', ja kopioi tuloksena saamasi teksti",
-  "import-board-instruction-about-errors": "Jos virheitä tulee taulua tuotaessa, joskus tuonti silti toimii, ja taulu on Kaikki taulut sivulla."
+  "import-board-instruction-about-errors": "Jos virheitä tulee taulua tuotaessa, joskus tuonti silti toimii, ja taulu on Kaikki taulut sivulla.",
+  "import-trello-json-file": "Trellon .json-tiedosto",
+  "import-trello-zip-file": "Trellon .zip-tiedosto"
 }

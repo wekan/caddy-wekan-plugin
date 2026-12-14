@@ -2285,5 +2285,7 @@
   "vcs-issues": "Problemos",
   "import-trello-zip-file-hint": ".zip su vienu ar daugiau lentų .json failų ir jų priedais poaplankiuose pagal lentos pavadinimą (iš Trello Card Attachments Downloader). Importuojamos visos lentos.",
   "import-board-instruction-trello": "„Trello“ lentoje eikite į „Meniu“, tada „Daugiau“, „Spausdinti ir eksportuoti“, „Eksportuoti JSON“ ir nukopijuokite gautą tekstą.",
-  "import-board-instruction-about-errors": "Jei importuojant lentą atsiranda klaidų, kartais importavimas vis tiek veikia, o lenta yra puslapyje Visos lentos."
+  "import-board-instruction-about-errors": "Jei importuojant lentą atsiranda klaidų, kartais importavimas vis tiek veikia, o lenta yra puslapyje Visos lentos.",
+  "import-trello-json-file": "Trello .json failas",
+  "import-trello-zip-file": "Trello .zip failas"
 }

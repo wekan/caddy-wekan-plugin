@@ -2285,5 +2285,7 @@
   "vcs-issues": "ጉዳያት",
   "import-trello-zip-file-hint": "ሓደ ወይ ብዙሓት ናይ ሰሌዳ .json ፋይላትን መተሓሓዚታቶምን ኣብ ንኡሳን ማህደራት ስም-ሰሌዳ ዝሓዘ .zip (ካብ Trello Card Attachments Downloader)። ኩለን ሰሌዳታት ይኣትዋ።",
   "import-board-instruction-trello": "ኣብ ሰሌዳ Trello፣ ናብ 'Menu'፣ ድሕሪኡ 'More'፣ 'Print and Export'፣ 'Export JSON' ኪድ፣ ነቲ ዝተረኽበ ጽሑፍ ድማ ቅዳሕ።",
-  "import-board-instruction-about-errors": "ሰሌዳ ከተእቱ ከለኻ ጌጋታት እንተረኺብካ፣ ሓደ ሓደ ግዜ ምእታው ገና ይሰርሕ፣ እታ ሰሌዳ ድማ ኣብ ገጽ ኩለን ሰሌዳታት ትርከብ።"
+  "import-board-instruction-about-errors": "ሰሌዳ ከተእቱ ከለኻ ጌጋታት እንተረኺብካ፣ ሓደ ሓደ ግዜ ምእታው ገና ይሰርሕ፣ እታ ሰሌዳ ድማ ኣብ ገጽ ኩለን ሰሌዳታት ትርከብ።",
+  "import-trello-json-file": "ፋይል Trello .json",
+  "import-trello-zip-file": "ፋይል Trello .zip"
 }

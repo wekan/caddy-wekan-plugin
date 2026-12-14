@@ -2285,5 +2285,7 @@
   "vcs-issues": "समस्याहरू",
   "import-trello-zip-file-hint": "बोर्ड-नाम उपफोल्डरमा एक वा बढी बोर्ड .json फाइल र तिनका संलग्नक भएको .zip (Trello Card Attachments Downloader बाट)। सबै बोर्ड आयात हुन्छन्।",
   "import-board-instruction-trello": "आफ्नो Trello बोर्डमा 'Menu', त्यसपछि 'More', 'Print and Export', 'Export JSON' मा जानुहोस् र प्राप्त पाठ प्रतिलिपि गर्नुहोस्।",
-  "import-board-instruction-about-errors": "बोर्ड आयात गर्दा त्रुटि आए पनि कहिलेकाहीँ आयात सफल हुन्छ र बोर्ड सबै बोर्ड पृष्ठमा हुन्छ।"
+  "import-board-instruction-about-errors": "बोर्ड आयात गर्दा त्रुटि आए पनि कहिलेकाहीँ आयात सफल हुन्छ र बोर्ड सबै बोर्ड पृष्ठमा हुन्छ।",
+  "import-trello-json-file": "Trello .json फाइल",
+  "import-trello-zip-file": "Trello .zip फाइल"
 }

@@ -2285,5 +2285,7 @@
   "vcs-issues": "Mathata",
   "import-trello-zip-file-hint": ".zip e nang le faele e le nngwe kapa tse ngata tsa boto tsa .json le diphuthelwana tsa tsona difoldareng tse bitswang ka boto (ho tswa ho Trello Card Attachments Downloader). Diboto tsohle di a kenngwa.",
   "import-board-instruction-trello": "Botong ya hao ya Trello, eya ho 'Menu', ebe 'More', 'Print and Export', 'Export JSON', mme o kopitse mongolo o hlahisitsweng.",
-  "import-board-instruction-about-errors": "Ha o fumana diphoso ha o kenya boto, ka dinako tse ding ho kenya ho ntse ho sebetsa mme boto e leqepheng la Diboto tsohle."
+  "import-board-instruction-about-errors": "Ha o fumana diphoso ha o kenya boto, ka dinako tse ding ho kenya ho ntse ho sebetsa mme boto e leqepheng la Diboto tsohle.",
+  "import-trello-json-file": "Faele ya Trello .json",
+  "import-trello-zip-file": "Faele ya Trello .zip"
 }

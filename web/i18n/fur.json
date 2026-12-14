@@ -2285,5 +2285,7 @@
   "vcs-issues": "Problemis",
   "import-trello-zip-file-hint": "Un .zip cun uno o più file .json di taulis e i loro zontis in sottocartelle cun il nome de taule (da Trello Card Attachments Downloader). Dutis le taulis vengono impuartete.",
   "import-board-instruction-trello": "Nella tua taule Trello vai a 'Menu', poi 'Altro', 'Stampa ed espuarte', 'Espuarte JSON', e copie il testo che compare.",
-  "import-board-instruction-about-errors": "Se tu âs degli errori quando importi una taule, qualche volta l'impuartezione funziona comunque, e la taule si trova nella pagina \"Dutis le taulis\""
+  "import-board-instruction-about-errors": "Se tu âs degli errori quando importi una taule, qualche volta l'impuartezione funziona comunque, e la taule si trova nella pagina \"Dutis le taulis\"",
+  "import-trello-json-file": "File .json di Trello",
+  "import-trello-zip-file": "File .zip di Trello"
 }

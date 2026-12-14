@@ -2285,5 +2285,7 @@
   "vcs-issues": "בעיות",
   "import-trello-zip-file-hint": "קובץ ‎.zip עם קובץ ‎.json של לוח אחד או יותר והצרופות שלהם בתתי־תיקיות בשם הלוח (מ־Trello Card Attachments Downloader). כל הלוחות מיובאים.",
   "import-board-instruction-trello": "בלוח הטרלו שלך, עליך ללחוץ על ‚תפריט‘, ואז על ‚עוד‘, ‚הדפסה וייצוא‘, ‚יצוא JSON‘ ולהעתיק את הטקסט שנוצר.",
-  "import-board-instruction-about-errors": "גם אם התקבלו שגיאות בעת יבוא לוח, ייתכן שהייבוא עבד. כדי לבדוק זאת, יש להיכנס ל„כל הלוחות”."
+  "import-board-instruction-about-errors": "גם אם התקבלו שגיאות בעת יבוא לוח, ייתכן שהייבוא עבד. כדי לבדוק זאת, יש להיכנס ל„כל הלוחות”.",
+  "import-trello-json-file": "קובץ ‎.json‏ של Trello",
+  "import-trello-zip-file": "קובץ ‎.zip של Trello"
 }

@@ -2285,5 +2285,7 @@
   "vcs-issues": "Mavuto",
   "import-trello-zip-file-hint": "Fayilo ya .zip yokhala ndi fayilo imodzi kapena zingapo za .json za mabodi ndi zolumikizidwa zake m'mafoda ang'onoang'ono a mayina a mabodi (kuchokera ku Trello Card Attachments Downloader). Mabodi onse amalowetsedwa.",
   "import-board-instruction-trello": "Pa bolodi lanu la Trello, pitani ku 'Menu', kenako 'More', 'Print and Export', 'Export JSON', ndipo koperani mawu omwe atuluka.",
-  "import-board-instruction-about-errors": "Mukalandira zolakwika polowetsa bolodi, nthawi zina kulowetsa kumagwirabe ntchito ndipo bolodi limakhala patsamba la Mabodi Onse."
+  "import-board-instruction-about-errors": "Mukalandira zolakwika polowetsa bolodi, nthawi zina kulowetsa kumagwirabe ntchito ndipo bolodi limakhala patsamba la Mabodi Onse.",
+  "import-trello-json-file": "Fayilo ya Trello ya .json",
+  "import-trello-zip-file": "Fayilo ya Trello ya .zip"
 }

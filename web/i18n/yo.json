@@ -2285,5 +2285,7 @@
   "vcs-issues": "Awọn ọrọ",
   "import-trello-zip-file-hint": "A .zip pẹlu ọkan tabi diẹ sii awọn faili igbimọ .json ati awọn asomọ wọn ninu awọn ipin-folda board-name (lati Trello Card Attachments Downloader). A gbe gbogbo awọn igbimọ wọle.",
   "import-board-instruction-trello": "Ninu igbimọ Trello rẹ, lọ si 'Akojọ aṣyn', lẹhinna 'Die sii', 'Tẹjade ati Si ilẹ okeere', 'Jade okeere', ki o daakọ ọrọ ti o yọrisi.",
-  "import-board-instruction-about-errors": "Ti o ba gba awọn aṣiṣe nigba gbigbe wọle pátákó, ma akowọle si tun ṣiṣẹ, ati awọn pátákó wa ni Gbogbo Boards iwe."
+  "import-board-instruction-about-errors": "Ti o ba gba awọn aṣiṣe nigba gbigbe wọle pátákó, ma akowọle si tun ṣiṣẹ, ati awọn pátákó wa ni Gbogbo Boards iwe.",
+  "import-trello-json-file": "Faili Trello .json",
+  "import-trello-zip-file": "Faili Trello .zip"
 }

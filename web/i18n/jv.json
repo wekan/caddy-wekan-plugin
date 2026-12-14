@@ -2285,5 +2285,7 @@
   "vcs-issues": "Masalah",
   "import-trello-zip-file-hint": "Berkas .zip kanthi siji utawa luwih berkas .json papan lan lampirane ing subfolder jeneng-papan (saka Trello Card Attachments Downloader). Kabeh papan diimpor.",
   "import-board-instruction-trello": "Ing papan Trello, bukak 'Menu', banjur 'More', 'Print and Export', 'Export JSON', lan salin teks asile.",
-  "import-board-instruction-about-errors": "Yen ana kaluputan nalika ngimpor papan, kadhangkala impor tetep kasil lan papan ana ing kaca Kabeh Papan."
+  "import-board-instruction-about-errors": "Yen ana kaluputan nalika ngimpor papan, kadhangkala impor tetep kasil lan papan ana ing kaca Kabeh Papan.",
+  "import-trello-json-file": "Berkas .json Trello",
+  "import-trello-zip-file": "Berkas .zip Trello"
 }

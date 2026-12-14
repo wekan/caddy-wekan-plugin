@@ -2285,5 +2285,7 @@
   "vcs-issues": "Leqa",
   "import-trello-zip-file-hint": "E dua na .zip e tiko kina e dua se sivia na faile .json ni vola kei na kena ka e semati ena kato lalai yacana na vola (mai na Trello Card Attachments Downloader). Ena vakacurumi na vola kece.",
   "import-board-instruction-trello": "Ena nomu vola Trello, lako ki na 'Menu', qai 'More', 'Print and Export', 'Export JSON', ka lavetaka na itukutuku e vakarautaki.",
-  "import-board-instruction-about-errors": "Kevaka o sotava na cala ni vakacuruma na vola, eso na gauna e cakacaka tiko ga na vakacurumi, ka tiko na vola ena tabana ni Vola Kece."
+  "import-board-instruction-about-errors": "Kevaka o sotava na cala ni vakacuruma na vola, eso na gauna e cakacaka tiko ga na vakacurumi, ka tiko na vola ena tabana ni Vola Kece.",
+  "import-trello-json-file": "Faile Trello .json",
+  "import-trello-zip-file": "Faile Trello .zip"
 }

@@ -2285,5 +2285,7 @@
   "vcs-issues": "Mintlhontlho",
   "import-trello-zip-file-hint": "Fayili ya .zip leyi nga na fayili yin'we kumbe ku tlula ya bodo ya .json na swikhomanisiwa swa tona eka tifolidara ta vito ra bodo (ku suka eka Trello Card Attachments Downloader). Tibodo hinkwato ta nghenisiwa.",
   "import-board-instruction-trello": "Eka bodo ya wena ya Trello, yana eka 'Menu', kutani 'More', 'Print and Export', 'Export JSON', kutani u kopa tsalwa leri humaka.",
-  "import-board-instruction-about-errors": "Loko u kuma swihoxo loko u nghenisa bodo, minkarhi yin'wana ku nghenisa ka ha tirha, naswona bodo yi kumeka eka tluka ra Tibodo Hinkwato."
+  "import-board-instruction-about-errors": "Loko u kuma swihoxo loko u nghenisa bodo, minkarhi yin'wana ku nghenisa ka ha tirha, naswona bodo yi kumeka eka tluka ra Tibodo Hinkwato.",
+  "import-trello-json-file": "Fayili ya Trello .json",
+  "import-trello-zip-file": "Fayili ya Trello .zip"
 }

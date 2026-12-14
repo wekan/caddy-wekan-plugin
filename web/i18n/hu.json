@@ -2290,5 +2290,7 @@
   "vcs-issues": "Jegyek",
   "import-trello-zip-file-hint": "Egy .zip egy vagy több tábla .json fájllal és mellékleteikkel a tábla nevű almappákban (a Trello Card Attachments Downloaderből). Minden tábla importálódik.",
   "import-board-instruction-trello": "A Trello táblán a „Menü” >> majd a „Több” >> „Nyomtatás és exportálás” >> „JSON exportálása” menüpontnál másold ki az eredményül kapott szöveget.",
-  "import-board-instruction-about-errors": "Ha hibákat ír Tábla importálásakor, attól még néha működik, csak a \"Minden Tábla\" alá sorolódik."
+  "import-board-instruction-about-errors": "Ha hibákat ír Tábla importálásakor, attól még néha működik, csak a \"Minden Tábla\" alá sorolódik.",
+  "import-trello-json-file": "Trello .json fájl",
+  "import-trello-zip-file": "Trello .zip fájl"
 }

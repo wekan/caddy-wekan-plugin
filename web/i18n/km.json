@@ -2285,5 +2285,7 @@
   "vcs-issues": "បញ្ហា",
   "import-trello-zip-file-hint": "ឯកសារ .zip ដែលមានឯកសារក្តារ .json មួយ ឬច្រើន និងឯកសារភ្ជាប់របស់ពួកវានៅក្នុងថតរង board-name (ពី Trello Card Attachments Downloader)។ ក្តារទាំងអស់ត្រូវបាននាំចូល។",
   "import-board-instruction-trello": "នៅក្នុងបន្ទះ Trello របស់អ្នក សូមចូលទៅកាន់ 'Menu' បន្ទាប់មក 'More', 'Print and Export', 'Export JSON' ហើយចម្លងអត្ថបទលទ្ធផល។",
-  "import-board-instruction-about-errors": "ប្រសិនបើអ្នកទទួលបានកំហុសនៅពេលនាំចូលក្តារ ជួនកាលការនាំចូលនៅតែដំណើរការ ហើយក្តារគឺនៅទំព័រក្រុមប្រឹក្សាទាំងអស់។"
+  "import-board-instruction-about-errors": "ប្រសិនបើអ្នកទទួលបានកំហុសនៅពេលនាំចូលក្តារ ជួនកាលការនាំចូលនៅតែដំណើរការ ហើយក្តារគឺនៅទំព័រក្រុមប្រឹក្សាទាំងអស់។",
+  "import-trello-json-file": "ឯកសារ Trello .json",
+  "import-trello-zip-file": "ឯកសារ Trello .zip"
 }

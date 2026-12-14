@@ -2285,5 +2285,7 @@
   "vcs-issues": "Problemi",
   "import-trello-zip-file-hint": "Un .zip co uno o pì fił .json de bacheche e i so alegati inte cartełe co'l nome de la bacheca (da'l Trello Card Attachments Downloader). Tute le bacheche le vien importà.",
   "import-board-instruction-trello": "Inte el to quadro Trello, va a 'Menu', po a 'More', 'Print and Export', 'Export JSON', e copia el testo che vien fora.",
-  "import-board-instruction-about-errors": "Se te gà erori inportando un quadro, a volte ła inportasion ła funsiona istesso e el quadro el xe inte ła pàjina de tuti i quadri."
+  "import-board-instruction-about-errors": "Se te gà erori inportando un quadro, a volte ła inportasion ła funsiona istesso e el quadro el xe inte ła pàjina de tuti i quadri.",
+  "import-trello-json-file": "Fił .json de Trello",
+  "import-trello-zip-file": "Fił .zip de Trello"
 }

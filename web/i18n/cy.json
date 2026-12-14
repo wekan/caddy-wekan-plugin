@@ -2285,5 +2285,7 @@
   "vcs-issues": "Materion",
   "import-trello-zip-file-hint": "Ffeil .zip gydag un neu fwy o ffeiliau bwrdd .json a'u hymlyniadau mewn is-ffolderau enw-bwrdd (o'r Trello Card Attachments Downloader). Mewnforir pob bwrdd.",
   "import-board-instruction-trello": "Yn eich bwrdd Trello, ewch i 'Dewislen', yna 'Mwy', 'Argraffu ac Allforio', 'Allforio JSON', a chopïwch y testun canlyniadol.",
-  "import-board-instruction-about-errors": "Os cewch wallau wrth fewnforio bwrdd, weithiau mae mewnforio yn dal i weithio, ac mae bwrdd ar dudalen All Boards."
+  "import-board-instruction-about-errors": "Os cewch wallau wrth fewnforio bwrdd, weithiau mae mewnforio yn dal i weithio, ac mae bwrdd ar dudalen All Boards.",
+  "import-trello-json-file": "Ffeil .json Trello",
+  "import-trello-zip-file": "Ffeil .zip Trello"
 }

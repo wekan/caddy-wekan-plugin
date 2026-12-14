@@ -2285,5 +2285,7 @@
   "vcs-issues": "Doilleeidyn",
   "import-trello-zip-file-hint": ".zip lesh un ny ny smoo coadanyn .json boayrd as nyn giangltaghyn ayns fo-sheltanyn lesh ennym y voayrd (veih Trello Card Attachments Downloader). Bee dy chooilley voayrd currit stiagh.",
   "import-board-instruction-trello": "Ayns dty voayrd Trello, gow gys 'Claare', eisht 'Tooilley', 'Prental as Cur Magh', 'Cur JSON Magh', as jean coip jeh'n teks t'ayns shen.",
-  "import-board-instruction-about-errors": "My gheddyn oo marranyn tra t'ou cur boayrd stiagh, keayrtyn ta'n cur stiagh gobbraghey foast, as ta'n boayrd er duillag Dy Chooilley Voayrd."
+  "import-board-instruction-about-errors": "My gheddyn oo marranyn tra t'ou cur boayrd stiagh, keayrtyn ta'n cur stiagh gobbraghey foast, as ta'n boayrd er duillag Dy Chooilley Voayrd.",
+  "import-trello-json-file": "Coadan Trello .json",
+  "import-trello-zip-file": "Coadan Trello .zip"
 }

@@ -2285,5 +2285,7 @@
   "vcs-issues": "Мәселелер",
   "import-trello-zip-file-hint": "Тақта атауы бар ішкі қалталарда бір немесе бірнеше тақтаның .json файлдары мен тіркемелері бар .zip (Trello Card Attachments Downloader құралынан). Барлық тақталар импортталады.",
   "import-board-instruction-trello": "Trello тақтасында 'Menu', одан кейін 'More', 'Print and Export', 'Export JSON' тармақтарына өтіп, алынған мәтінді көшіріңіз.",
-  "import-board-instruction-about-errors": "Тақтаны импорттау кезінде қателер шықса да, кейде импорттау жұмыс істейді және тақта Барлық тақталар бетінде болады."
+  "import-board-instruction-about-errors": "Тақтаны импорттау кезінде қателер шықса да, кейде импорттау жұмыс істейді және тақта Барлық тақталар бетінде болады.",
+  "import-trello-json-file": "Trello .json файлы",
+  "import-trello-zip-file": "Trello .zip файлы"
 }

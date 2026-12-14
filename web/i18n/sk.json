@@ -2285,5 +2285,7 @@
   "vcs-issues": "Hlásenia",
   "import-trello-zip-file-hint": "Súbor .zip s jednou alebo viacerými nástenkami .json a ich prílohami v podpriečinkoch s názvom nástenky (z nástroja Trello Card Attachments Downloader). Importujú sa všetky nástenky.",
   "import-board-instruction-trello": "Na svojej nástenke Trello otvorte «Menu», potom «More», «Print and Export», «Export JSON» a skopírujte výsledný text.",
-  "import-board-instruction-about-errors": "Ak sa pri importe nástenky objavia chyby, import niekedy napriek tomu funguje a nástenka je na stránke Všetky nástenky."
+  "import-board-instruction-about-errors": "Ak sa pri importe nástenky objavia chyby, import niekedy napriek tomu funguje a nástenka je na stránke Všetky nástenky.",
+  "import-trello-json-file": "Súbor Trello .json",
+  "import-trello-zip-file": "Súbor Trello .zip"
 }

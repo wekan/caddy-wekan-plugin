@@ -2285,5 +2285,7 @@
   "vcs-issues": "ᏗᏛᏛᏅ",
   "import-trello-zip-file-hint": ".zip ᎠᏂᏯᎢ ᏌᏊ ᎠᎴ ᎤᏂᏣᏘ ᎦᏍᎩᎸ .json ᏗᎪᏪᎵ ᎠᎴ ᎦᏛᎯᏍᏔᏅ ᎦᏍᎩᎸ-ᎤᏙᎥ ᎤᏍᏗ ᎦᏁᏐᏗ ᎠᏂᏯᎢ (Trello Card Attachments Downloader ᎤᏤᎵ). ᏂᎦᏛ ᏗᎦᏍᎩᎸ ᏗᏴᏍᏗ.",
   "import-board-instruction-trello": "Trello ᎦᏍᎩᎸ ᎠᏂ, 'Menu', ᎣᏂ 'More', 'Print and Export', 'Export JSON' ᏫᎮᎾ, ᎠᎴ ᎤᏄᎪᏨ ᏗᎪᏪᎵ ᎯᏁᏟᏴᏍᏗ.",
-  "import-board-instruction-about-errors": "ᎦᏍᎩᎸ ᎤᏴᏍᏗ ᎤᏍᎦᏅᏨ ᏱᏣᏩᏛᎲ, ᎢᎸᏍᎩ ᎤᏴᏍᏗ ᎠᏏ ᎦᎸᏫᏍᏓᏁᎰ, ᎠᎴ ᎦᏍᎩᎸ ᏂᎦᏛ ᏗᎦᏍᎩᎸ ᎤᎵᏍᏓᏴᏗ ᎠᏂ ᎡᎲ."
+  "import-board-instruction-about-errors": "ᎦᏍᎩᎸ ᎤᏴᏍᏗ ᎤᏍᎦᏅᏨ ᏱᏣᏩᏛᎲ, ᎢᎸᏍᎩ ᎤᏴᏍᏗ ᎠᏏ ᎦᎸᏫᏍᏓᏁᎰ, ᎠᎴ ᎦᏍᎩᎸ ᏂᎦᏛ ᏗᎦᏍᎩᎸ ᎤᎵᏍᏓᏴᏗ ᎠᏂ ᎡᎲ.",
+  "import-trello-json-file": "Trello .json ᎪᏪᎵ",
+  "import-trello-zip-file": "Trello .zip ᎪᏪᎵ"
 }

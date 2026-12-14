@@ -2285,5 +2285,7 @@
   "vcs-issues": "Thaidzo",
   "import-trello-zip-file-hint": "Faela ya .zip i re na faela nthihi kana nnzhi dza bodo dza .json na zwiṱumetshedzwa zwadzo kha dzifoḽidara dza madzina a bodo (u bva kha Trello Card Attachments Downloader). Bodo dzoṱhe dzi a dzheniswa.",
   "import-board-instruction-trello": "Kha bodo yaṋu ya Trello, iyani kha 'Menu', nga murahu 'More', 'Print and Export', 'Export JSON', ni kope maipfi o bviswaho.",
-  "import-board-instruction-about-errors": "Arali ni wana vhukhakhi musi ni tshi dzhenisa bodo ya Kanban, nga zwiṅwe zwifhinga u dzhenisa hu kha ḓi shuma nahone bodo i vha kha siaṱari ḽa Bodo dzoṱhe."
+  "import-board-instruction-about-errors": "Arali ni wana vhukhakhi musi ni tshi dzhenisa bodo ya Kanban, nga zwiṅwe zwifhinga u dzhenisa hu kha ḓi shuma nahone bodo i vha kha siaṱari ḽa Bodo dzoṱhe.",
+  "import-trello-json-file": "Faela ya Trello .json",
+  "import-trello-zip-file": "Faela ya Trello .zip"
 }

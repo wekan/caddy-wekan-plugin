@@ -2285,5 +2285,7 @@
   "vcs-issues": "Arrimaha",
   "import-trello-zip-file-hint": "Fayl .zip ah oo leh hal ama ka badan faylal sabuuradeed .json iyo lifaaqyadooda oo ku jira gal-hoosaadyo magaca-sabuuradda leh (kana yimid Trello Card Attachments Downloader). Dhammaan sabuuradaha waa la soo dejinayaa.",
   "import-board-instruction-trello": "Sabuuraddaada Trello, aad 'Menu', dabadeed 'More', 'Print and Export', 'Export JSON', ka dibna koobi qoraalka soo baxa.",
-  "import-board-instruction-about-errors": "Haddii aad khaladaad hesho markaad sabuurad soo dejinayso, mararka qaar soo dejintu weli way shaqaysaa, sabuuradduna waxay ku taal bogga Dhammaan Sabuuradaha."
+  "import-board-instruction-about-errors": "Haddii aad khaladaad hesho markaad sabuurad soo dejinayso, mararka qaar soo dejintu weli way shaqaysaa, sabuuradduna waxay ku taal bogga Dhammaan Sabuuradaha.",
+  "import-trello-json-file": "Fayl Trello .json ah",
+  "import-trello-zip-file": "Fayl Trello .zip ah"
 }

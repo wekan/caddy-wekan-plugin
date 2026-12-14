@@ -2285,5 +2285,7 @@
   "vcs-issues": "Säks",
   "import-trello-zip-file-hint": "Nüned .zip ko bal u mödikum nüneds .json tabas e fimükots onas in donaragiviärs me nems tabas (de Trello Card Attachments Downloader). Tabs valik panüveigons.",
   "import-board-instruction-trello": "Su tab olik Trello, maifükolös «Menu», täno «More», «Print and Export», «Export JSON», e kopiedolös vödemi pegetöl.",
-  "import-board-instruction-about-errors": "If pöls jenons dü nüveigam taba, nüveigam sotimo nog plöpon, e tab binon su pad: «Tabs valik»."
+  "import-board-instruction-about-errors": "If pöls jenons dü nüveigam taba, nüveigam sotimo nog plöpon, e tab binon su pad: «Tabs valik».",
+  "import-trello-json-file": "Trello .json fil",
+  "import-trello-zip-file": "Nüned .zip Trello"
 }

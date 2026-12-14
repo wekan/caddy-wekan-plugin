@@ -388,7 +388,11 @@ func (s *Server) importTrelloPage(w http.ResponseWriter, r *http.Request, u *Use
 	var doc map[string]any
 	var boards []trelloArchiveBoard
 	var err error
-	if file, header, openErr := r.FormFile("file"); openErr == nil {
+	file, header, openErr := r.FormFile("zipFile")
+	if errors.Is(openErr, http.ErrMissingFile) {
+		file, header, openErr = r.FormFile("file")
+	}
+	if openErr == nil {
 		defer file.Close()
 		var raw []byte
 		raw, err = io.ReadAll(io.LimitReader(file, maxImportForm+1))

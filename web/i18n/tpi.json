@@ -2285,5 +2285,7 @@
   "vcs-issues": "Ol hevi",
   "import-trello-zip-file-hint": "Wanpela .zip i gat wanpela fail .json bilong bot o moa, na ol fail i pas bilong ol insait long ol liklik folda i gat nem bilong bot (i kam long Trello Card Attachments Downloader). Olgeta bot i kam insait.",
   "import-board-instruction-trello": "Long bot Trello bilong yu, go long 'Menu', bihain 'More', 'Print and Export', 'Export JSON', na kisim kopi bilong rait i kamap.",
-  "import-board-instruction-about-errors": "Sapos yu kisim ol rong taim yu kisim bot i kam insait, sampela taim dispela wok i kamap gut yet, na bot i stap long pes bilong olgeta bot."
+  "import-board-instruction-about-errors": "Sapos yu kisim ol rong taim yu kisim bot i kam insait, sampela taim dispela wok i kamap gut yet, na bot i stap long pes bilong olgeta bot.",
+  "import-trello-json-file": "Fail .json bilong Trello",
+  "import-trello-zip-file": "Fail .zip bilong Trello"
 }

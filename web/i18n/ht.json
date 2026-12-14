@@ -2285,5 +2285,7 @@
   "vcs-issues": "Pwoblèm yo",
   "import-trello-zip-file-hint": "Yon .zip ki gen youn oswa plizyè fichye .json tablo ak pyès atache yo nan soudosye ki pote non tablo a (ki soti nan Trello Card Attachments Downloader). Tout tablo yo ap enpòte.",
   "import-board-instruction-trello": "Nan tablo Trello ou a, ale nan 'Menu', apre sa 'More', 'Print and Export', 'Export JSON', epi kopye tèks ki parèt la.",
-  "import-board-instruction-about-errors": "Si ou jwenn erè pandan enpòtasyon tablo a, pafwa enpòtasyon an mache kanmenm epi tablo a sou paj Tout Tablo yo."
+  "import-board-instruction-about-errors": "Si ou jwenn erè pandan enpòtasyon tablo a, pafwa enpòtasyon an mache kanmenm epi tablo a sou paj Tout Tablo yo.",
+  "import-trello-json-file": "Fichye .json Trello",
+  "import-trello-zip-file": "Fichye .zip Trello"
 }

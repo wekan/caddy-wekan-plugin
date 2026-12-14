@@ -2285,5 +2285,7 @@
   "vcs-issues": "Проблеми",
   "import-trello-zip-file-hint": ".zip са једном или више .json датотека табли и њиховим прилозима у подфасциклама с именом табле (из Trello Card Attachments Downloader). Све табле се увозе.",
   "import-board-instruction-trello": "У Вашој Trello табли, идите у 'Menu', затим 'More', 'Print and Export', 'Export JSON', и умножите представљени текст.",
-  "import-board-instruction-about-errors": "Ако се при увозу табле јаве грешке, увоз понекад ипак успе, и табла је на страници „Све табле”."
+  "import-board-instruction-about-errors": "Ако се при увозу табле јаве грешке, увоз понекад ипак успе, и табла је на страници „Све табле”.",
+  "import-trello-json-file": "Trello .json датотека",
+  "import-trello-zip-file": "Trello .zip датотека"
 }

@@ -2285,5 +2285,7 @@
   "vcs-issues": "Асуудалнууд",
   "import-trello-zip-file-hint": "Самбарай нэрэтэй дэд-хабтаһануудта нэгэ гү, али олон самбарай .json файл ба хабсаргалтануудтай .zip (Trello Card Attachments Downloader-һаа). Бүхы самбарнууд оруулагдаха.",
   "import-board-instruction-trello": "Trello самбартаа 'Menu', удаань 'More', 'Print and Export', 'Export JSON' руу орожо, гараһан бэшэг хуулжа абагты.",
-  "import-board-instruction-about-errors": "Самбар оруулхада алдуу гарабашье, заримдаа оруулга ажаллажа, самбар Бүхы самбарнууд хуудаһанда байдаг."
+  "import-board-instruction-about-errors": "Самбар оруулхада алдуу гарабашье, заримдаа оруулга ажаллажа, самбар Бүхы самбарнууд хуудаһанда байдаг.",
+  "import-trello-json-file": "Trello .json файл",
+  "import-trello-zip-file": "Trello .zip файл"
 }

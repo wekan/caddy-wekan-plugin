@@ -2285,5 +2285,7 @@
   "vcs-issues": "Masuala",
   "import-trello-zip-file-hint": "Faili ya .zip yenye faili moja au zaidi za bodi za .json na viambatisho vyake katika vijifolda vya jina la bodi (kutoka Trello Card Attachments Downloader). Bodi zote huingizwa.",
   "import-board-instruction-trello": "Katika ubao wako wa Trello, nenda kwenye 'Menyu', kisha 'Zaidi', 'Chapisha na Hamisha', 'Hamisha JSON', na unakili maandishi yanayotokana.",
-  "import-board-instruction-about-errors": "Ukipata hitilafu wakati wa kuingiza bodi, wakati mwingine kuagiza bado kunafanya kazi, na ubao uko kwenye ukurasa wa Bodi Zote."
+  "import-board-instruction-about-errors": "Ukipata hitilafu wakati wa kuingiza bodi, wakati mwingine kuagiza bado kunafanya kazi, na ubao uko kwenye ukurasa wa Bodi Zote.",
+  "import-trello-json-file": "Faili ya .json ya Trello",
+  "import-trello-zip-file": "Faili ya .zip ya Trello"
 }

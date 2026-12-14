@@ -2285,5 +2285,7 @@
   "vcs-issues": "مەسىلىلەر",
   "import-trello-zip-file-hint": "board-name تارماق قىسقۇچلىرىدا بىر ياكى بىرنەچچە تاختا .json ھۆججىتى ۋە ئۇلارنىڭ قوشۇمچىلىرى بار بىر .zip (Trello Card Attachments Downloader دىن). بارلىق تاختىلار ئەكىرىلىدۇ.",
   "import-board-instruction-trello": "Trello تاختىڭىزدا «تىزىملىك» ، ئاندىن «تېخىمۇ كۆپ» ، «بېسىش ۋە چىقىرىش» ، «JSON نى چىقىرىش» قا كىرىپ ، ھاسىل بولغان تېكىستنى كۆچۈرۈڭ.",
-  "import-board-instruction-about-errors": "ئەگەر تاختا ئەكىرىشتە خاتالىق كۆرۈلسە ، بەزىدە ئىمپورت قىلىش يەنىلا ئىشلەيدۇ ، تاختاي بارلىق تاختاي بېتىدە."
+  "import-board-instruction-about-errors": "ئەگەر تاختا ئەكىرىشتە خاتالىق كۆرۈلسە ، بەزىدە ئىمپورت قىلىش يەنىلا ئىشلەيدۇ ، تاختاي بارلىق تاختاي بېتىدە.",
+  "import-trello-json-file": "Trello .json ھۆججىتى",
+  "import-trello-zip-file": "Trello .zip ھۆججىتى"
 }

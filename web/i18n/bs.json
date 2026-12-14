@@ -2285,5 +2285,7 @@
   "vcs-issues": "Problemi",
   "import-trello-zip-file-hint": "Datoteka .zip s jednom ili više .json datoteka tabli i njihovim privitcima u podmapama s imenom table (iz Trello Card Attachments Downloader). Uvoze se sve table.",
   "import-board-instruction-trello": "Na svojoj Trello tabli otvorite 'Menu', zatim 'More', 'Print and Export', 'Export JSON' i kopirajte dobiveni tekst.",
-  "import-board-instruction-about-errors": "Ako se pojave greške prilikom uvoza table, uvoz ponekad ipak uspije i tabla se nalazi na stranici Sve table."
+  "import-board-instruction-about-errors": "Ako se pojave greške prilikom uvoza table, uvoz ponekad ipak uspije i tabla se nalazi na stranici Sve table.",
+  "import-trello-json-file": "Trello .json datoteka",
+  "import-trello-zip-file": "Trello .zip datoteka"
 }

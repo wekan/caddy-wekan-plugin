@@ -2285,5 +2285,7 @@
   "vcs-issues": "Incidencias",
   "import-trello-zip-file-hint": "Un .zip con uno o más archivos .json de tablero y sus adjuntos en subcarpetas con el nombre del tablero (de Trello Card Attachments Downloader). Se importan todos los tableros.",
   "import-board-instruction-trello": "En tu tablero de Trello, ve a 'Menú', luego a 'Más', 'Imprimir y Exportar', 'Exportar JSON', y copia el texto resultante.",
-  "import-board-instruction-about-errors": "Aunque obtengas errores cuando importes el tablero, a veces la importación funciona igualmente, y el tablero se encontrará en la página de tableros."
+  "import-board-instruction-about-errors": "Aunque obtengas errores cuando importes el tablero, a veces la importación funciona igualmente, y el tablero se encontrará en la página de tableros.",
+  "import-trello-json-file": "Archivo .json de Trello",
+  "import-trello-zip-file": "Archivo .zip de Trello"
 }

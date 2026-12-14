@@ -7017,12 +7017,16 @@ if (!window.Blaze) {
 (function () {
   'use strict';
 
+  function trelloImportFile(form) {
+    return form.querySelector('.js-import-zip-file').files[0] || form.querySelector('.js-trello-json-file').files[0];
+  }
+
   function trelloMappingRequest(form, preview, values, skipMapping) {
     var url = new URL(form.action);
     if (preview) url.searchParams.set('preview', '1');
     var headers = { 'X-Requested-With': 'XMLHttpRequest' };
     var raw = form.dataset.trelloMapping === 'raw';
-    var file = form.querySelector('.js-import-zip-file').files[0];
+    var file = trelloImportFile(form);
     var text = form.querySelector('textarea').value;
     var body;
     if (!raw || values) {
@@ -7051,13 +7055,12 @@ if (!window.Blaze) {
     var form = button.form;
     var fields = form.querySelector('.js-trello-mapping-fields');
     var warning = form.querySelector('.js-trello-mapping-error');
-    var fileInput = form.querySelector('.js-import-zip-file');
     var textInput = form.querySelector('textarea');
-    var source = fileInput.files[0] || textInput.value;
+    var source = trelloImportFile(form) || textInput.value;
     button.disabled = true;
     warning.hidden = true;
     trelloMappingRequest(form, true).then(function (result) {
-      if (source !== (fileInput.files[0] || textInput.value)) return;
+      if (source !== (trelloImportFile(form) || textInput.value)) return;
       fields.replaceChildren();
       result.people.forEach(function (person) {
         var label = document.createElement('label');
@@ -7083,7 +7086,7 @@ if (!window.Blaze) {
   });
 
   document.addEventListener('input', function (event) {
-    if (!event.target.matches('.js-import-zip-file, #import-textarea')) return;
+    if (!event.target.matches('.js-import-zip-file, .js-trello-json-file, #import-textarea')) return;
     var form = event.target.closest('form[data-trello-mapping]');
     if (!form || !form.dataset.trelloMapping) return;
     var fields = form.querySelector('.js-trello-mapping-fields');

@@ -2285,5 +2285,7 @@
   "vcs-issues": "ጉዳዮች",
   "import-trello-zip-file-hint": "በሰሌዳ-ስም ንዑስ አቃፊዎች ውስጥ አንድ ወይም ብዙ የሰሌዳ .json ፋይሎችና አባሪዎቻቸው ያሉበት .zip (ከTrello Card Attachments Downloader)። ሁሉም ሰሌዳዎች ይገባሉ።",
   "import-board-instruction-trello": "በTrello ሰሌዳዎ ውስጥ ወደ 'Menu'፣ ከዚያ 'More'፣ 'Print and Export'፣ 'Export JSON' ይሂዱና የተገኘውን ጽሑፍ ይቅዱ።",
-  "import-board-instruction-about-errors": "ሰሌዳ ሲያስመጡ ስህተቶች ቢያጋጥሙዎትም አንዳንድ ጊዜ ማስመጣቱ ይሰራል፣ ሰሌዳውም በሁሉም ሰሌዳዎች ገጽ ላይ ይገኛል።"
+  "import-board-instruction-about-errors": "ሰሌዳ ሲያስመጡ ስህተቶች ቢያጋጥሙዎትም አንዳንድ ጊዜ ማስመጣቱ ይሰራል፣ ሰሌዳውም በሁሉም ሰሌዳዎች ገጽ ላይ ይገኛል።",
+  "import-trello-json-file": "የTrello .json ፋይል",
+  "import-trello-zip-file": "የTrello .zip ፋይል"
 }

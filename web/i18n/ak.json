@@ -2285,5 +2285,7 @@
   "vcs-issues": "Nsɛm",
   "import-trello-zip-file-hint": ".zip a ɛwɔ bɔɔd .json fael biako anaa nea ɛboro saa ne nneɛma a wɔde abata ho wɔ fael akuw nketewa a ɛwɔ bɔɔd no din (a efi Trello Card Attachments Downloader mu). Wɔde bɔɔd no nyinaa ba mu.",
   "import-board-instruction-trello": "Wɔ wo Trello bɔɔd mu no, kɔ 'Menu', afei 'More', 'Print and Export', 'Export JSON', na kɔpi nsɛm a ebefi mu aba no.",
-  "import-board-instruction-about-errors": "Sɛ mfomso ba bere a wode bɔɔd ba mu a, ɛtɔ da a nsɛm no aba mu ara, na bɔɔd no wɔ Bɔɔd Nyinaa kratafa no so."
+  "import-board-instruction-about-errors": "Sɛ mfomso ba bere a wode bɔɔd ba mu a, ɛtɔ da a nsɛm no aba mu ara, na bɔɔd no wɔ Bɔɔd Nyinaa kratafa no so.",
+  "import-trello-json-file": "Fa nsɛm no bra",
+  "import-trello-zip-file": "Fa nsɛm no bra"
 }

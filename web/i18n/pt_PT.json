@@ -2285,5 +2285,7 @@
   "vcs-issues": "Problemas",
   "import-trello-zip-file-hint": "Um .zip com um ou mais ficheiros .json de quadros e os seus anexos em subpastas com o nome do quadro (do Trello Card Attachments Downloader). Todos os quadros são importados.",
   "import-board-instruction-trello": "No seu quadro do Trello, vá em 'Menu', depois em 'Mais', 'Imprimir e Exportar', 'Exportar JSON', e copie o texto resultante.",
-  "import-board-instruction-about-errors": "Se receber erros ao importar o quadro, às vezes a importação ainda funciona e o quadro está na página Todos os Quadros."
+  "import-board-instruction-about-errors": "Se receber erros ao importar o quadro, às vezes a importação ainda funciona e o quadro está na página Todos os Quadros.",
+  "import-trello-json-file": "Ficheiro .json do Trello",
+  "import-trello-zip-file": "Ficheiro .zip do Trello"
 }

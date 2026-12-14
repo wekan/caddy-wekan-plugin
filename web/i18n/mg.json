@@ -2285,5 +2285,7 @@
   "vcs-issues": "Olana",
   "import-trello-zip-file-hint": ".zip misy rakitra .json solaitra iray na maromaro sy ny rakitra miaraka aminy ao amin'ny zana-lahatahiry mitondra anaran'ny solaitra (avy amin'ny Trello Card Attachments Downloader). Hafaranana ny solaitra rehetra.",
   "import-board-instruction-trello": "Ao amin'ny solaitra Trello, mankanesa amin'ny 'Menu', avy eo 'More', 'Print and Export', 'Export JSON', ary adikao ny soratra azo.",
-  "import-board-instruction-about-errors": "Raha misy hadisoana rehefa manafatra solaitra, indraindray mbola mandeha ny fanafarana ary hita ao amin'ny pejy Solaitra rehetra ny solaitra."
+  "import-board-instruction-about-errors": "Raha misy hadisoana rehefa manafatra solaitra, indraindray mbola mandeha ny fanafarana ary hita ao amin'ny pejy Solaitra rehetra ny solaitra.",
+  "import-trello-json-file": "Rakitra .json Trello",
+  "import-trello-zip-file": "Rakitra .zip Trello"
 }

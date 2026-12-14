@@ -2285,5 +2285,7 @@
   "vcs-issues": "Probleme",
   "import-trello-zip-file-hint": "Un .zip cu unul sau mai multe fișiere .json de panou și atașamentele lor în subfoldere cu numele panoului (din Trello Card Attachments Downloader). Toate panourile sunt importate.",
   "import-board-instruction-trello": "În panoul Trello, accesați «Menu», apoi «More», «Print and Export», «Export JSON» și copiați textul rezultat.",
-  "import-board-instruction-about-errors": "Dacă apar erori la importarea unui panou, uneori importul reușește totuși, iar panoul se află pe pagina «Toate panourile»."
+  "import-board-instruction-about-errors": "Dacă apar erori la importarea unui panou, uneori importul reușește totuși, iar panoul se află pe pagina «Toate panourile».",
+  "import-trello-json-file": "Fișier Trello .json",
+  "import-trello-zip-file": "Fișier Trello .zip"
 }

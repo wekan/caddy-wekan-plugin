@@ -2285,5 +2285,7 @@
   "vcs-issues": "问题",
   "import-trello-zip-file-hint": "一个包含一个或多个看板 .json 文件及其附件（位于以看板名命名的子文件夹中，来自 Trello Card Attachments Downloader）的 .zip。所有看板都会被导入。",
   "import-board-instruction-trello": "在你的 Trello 看板中，依次选择“菜单”（Menu）、“更多”（More）、“打印和导出”（Print and Export）、“导出 JSON”（Export JSON），然后复制生成的文本。",
-  "import-board-instruction-about-errors": "如果导入板卡时出现错误，有时导入仍然有效，并且板卡位于“所有板卡”页面。"
+  "import-board-instruction-about-errors": "如果导入板卡时出现错误，有时导入仍然有效，并且板卡位于“所有板卡”页面。",
+  "import-trello-json-file": "Trello .json 文件",
+  "import-trello-zip-file": "Trello .zip 文件"
 }

@@ -2285,5 +2285,7 @@
   "vcs-issues": "ਮਸਲੇ",
   "import-trello-zip-file-hint": "ਇੱਕ .zip ਜਿਸ ਵਿੱਚ ਇੱਕ ਜਾਂ ਵੱਧ ਬੋਰਡ .json ਫਾਈਲਾਂ ਅਤੇ ਉਹਨਾਂ ਦੇ ਅਟੈਚਮੈਂਟ board-name ਸਬਫੋਲਡਰਾਂ ਵਿੱਚ ਹੋਣ (Trello Card Attachments Downloader ਤੋਂ)। ਸਾਰੇ ਬੋਰਡ ਆਯਾਤ ਕੀਤੇ ਜਾਂਦੇ ਹਨ।",
   "import-board-instruction-trello": "ਆਪਣੇ ਟ੍ਰੇਲੋ ਬੋਰਡ ਵਿੱਚ, 'ਮੇਨੂ' 'ਤੇ ਜਾਓ, ਫਿਰ 'ਹੋਰ', 'ਪ੍ਰਿੰਟ ਅਤੇ ਐਕਸਪੋਰਟ', 'ਜੇਐਸਓਐਨ ਐਕਸਪੋਰਟ ਕਰੋ', ਅਤੇ ਨਤੀਜੇ ਵਾਲੇ ਟੈਕਸਟ ਨੂੰ ਕਾਪੀ ਕਰੋ।",
-  "import-board-instruction-about-errors": "ਜੇਕਰ ਤੁਹਾਨੂੰ ਬੋਰਡ ਆਯਾਤ ਕਰਨ ਵੇਲੇ ਗਲਤੀਆਂ ਮਿਲਦੀਆਂ ਹਨ, ਤਾਂ ਕਈ ਵਾਰ ਆਯਾਤ ਕਰਨਾ ਅਜੇ ਵੀ ਕੰਮ ਕਰਦਾ ਹੈ, ਅਤੇ ਬੋਰਡ ਸਾਰੇ ਬੋਰਡ ਪੰਨੇ 'ਤੇ ਹੈ।"
+  "import-board-instruction-about-errors": "ਜੇਕਰ ਤੁਹਾਨੂੰ ਬੋਰਡ ਆਯਾਤ ਕਰਨ ਵੇਲੇ ਗਲਤੀਆਂ ਮਿਲਦੀਆਂ ਹਨ, ਤਾਂ ਕਈ ਵਾਰ ਆਯਾਤ ਕਰਨਾ ਅਜੇ ਵੀ ਕੰਮ ਕਰਦਾ ਹੈ, ਅਤੇ ਬੋਰਡ ਸਾਰੇ ਬੋਰਡ ਪੰਨੇ 'ਤੇ ਹੈ।",
+  "import-trello-json-file": "Trello .json ਫਾਈਲ",
+  "import-trello-zip-file": "Trello .zip ਫਾਈਲ"
 }

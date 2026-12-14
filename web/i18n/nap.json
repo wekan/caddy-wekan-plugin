@@ -2285,5 +2285,7 @@
   "vcs-issues": "Prubleme",
   "import-trello-zip-file-hint": "Un .zip cu uno o cchiù file .json 'e tavule e 'e loro allegate 'n sottocartelle cu 'o nomme d' 'a tavula (da Trello Card Attachments Downloader). Tutte 'e tavule vengono mportate.",
   "import-board-instruction-trello": "Dint'a toja tavula Trello va' a 'Menu', po' 'Ato', 'Stampa e sporta', 'Sporta JSON', e copia 'o testo che compare.",
-  "import-board-instruction-about-errors": "Se haje d''e errure quanno importi na tavula, qualche vota l'importazione funziona comunque, e 'a tavula si trova int' 'a paggena \"Tutte 'e tavule\""
+  "import-board-instruction-about-errors": "Se haje d''e errure quanno importi na tavula, qualche vota l'importazione funziona comunque, e 'a tavula si trova int' 'a paggena \"Tutte 'e tavule\"",
+  "import-trello-json-file": "File .json 'e Trello",
+  "import-trello-zip-file": "File .zip 'e Trello"
 }

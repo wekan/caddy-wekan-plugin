@@ -2285,5 +2285,7 @@
   "vcs-issues": "المشاكل",
   "import-trello-zip-file-hint": "ملف ‎.zip به ملف ‎.json واحد أو أكثر للوحات ومرفقاتها في مجلدات فرعية بأسماء اللوحات (من Trello Card Attachments Downloader). تُستورد جميع اللوحات.",
   "import-board-instruction-trello": "فالبورد ديالك فـ Trello، سير لـ 'Menu'، ومن بعد 'More'، 'Print and Export'، 'Export JSON'، ونسخ النص اللي خرج.",
-  "import-board-instruction-about-errors": "إلا طلعو ليك أخطاء ملي كتستورد اللوحة، شي مرات الاستيراد كيخدم رغم ذلك، واللوحة كتكون فصفحة كاع اللوحات."
+  "import-board-instruction-about-errors": "إلا طلعو ليك أخطاء ملي كتستورد اللوحة، شي مرات الاستيراد كيخدم رغم ذلك، واللوحة كتكون فصفحة كاع اللوحات.",
+  "import-trello-json-file": "ملف Trello بصيغة ‎.json",
+  "import-trello-zip-file": "ملف Trello بصيغة ‎.zip"
 }

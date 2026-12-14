@@ -103,11 +103,18 @@
             span {{t $.L "import-board-instruction-about-errors"}}
       else
         p: label(for="import-textarea") {{.Instruction}}
-      p.import-file-row
-        label(for="import-file") {{t $.L "import-file-label"}}
-        input.js-import-file(id="import-file", type="file", name="file", accept="{{.Accept}}", class="{{if eq .Source `trello`}}js-import-zip-file{{end}}")
       if eq .Source "trello"
-        p.quiet.js-trello-import-archive-hint {{t $.L "import-trello-zip-file-hint"}}
+        p.import-file-row
+          label(for="import-file") {{t $.L "import-trello-json-file"}}
+          input.js-trello-json-file(id="import-file", type="file", name="file", accept=".json,application/json")
+        p.import-file-row
+          label(for="import-zip-file") {{t $.L "import-trello-zip-file"}}
+          input.js-import-zip-file(id="import-zip-file", type="file", name="zipFile", accept=".zip,application/zip")
+          span.quiet.js-trello-import-archive-hint {{t $.L "import-trello-zip-file-hint"}}
+      else
+        p.import-file-row
+          label(for="import-file") {{t $.L "import-file-label"}}
+          input.js-import-file(id="import-file", type="file", name="file", accept="{{.Accept}}")
       if eq .Source "markdown"
         p.import-file-row
           label(for="markdown-files") {{t $.L "import-board-c"}}

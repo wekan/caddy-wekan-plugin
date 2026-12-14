@@ -2285,5 +2285,7 @@
   "vcs-issues": "Jafe-jafe yi",
   "import-trello-zip-file-hint": "Benn .zip bu am benn walla ay fiise .json yu tablo ak takkaay-am yi ci ay dosye yu tudd tablo (jóge ci Trello Card Attachments Downloader). Tablo yépp ñu leen di dugal.",
   "import-board-instruction-trello": "Ci sa tablo Trello, demal ci «Menu», ba noppi «More», «Print and Export», «Export JSON», te sotti mbind mi mu génne.",
-  "import-board-instruction-about-errors": "Bu nga am ay njuumte bi ngay dugal tablo, yenn saa yi dugal gi dox na ba tey, te tablo bi nekk ci xët «Tablo yi yépp»."
+  "import-board-instruction-about-errors": "Bu nga am ay njuumte bi ngay dugal tablo, yenn saa yi dugal gi dox na ba tey, te tablo bi nekk ci xët «Tablo yi yépp».",
+  "import-trello-json-file": "Fiise .json bu Trello",
+  "import-trello-zip-file": "Fiise .zip bu Trello"
 }

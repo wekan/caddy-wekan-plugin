@@ -2285,5 +2285,7 @@
   "vcs-issues": "Задачы",
   "import-trello-zip-file-hint": "Файл .zip з адным або некалькімі файламі дошак .json і іх укладаннямі ў падпапках з назвамі дошак (з Trello Card Attachments Downloader). Усе дошкі імпартуюцца.",
   "import-board-instruction-trello": "На вашай дошцы Trello перайдзіце ў «Menu», затым «More», «Print and Export», «Export JSON» і скапіруйце атрыманы тэкст.",
-  "import-board-instruction-about-errors": "Калі пры імпарце дошкі ўзнікаюць памылкі, часам імпарт усё роўна працуе, і дошка знаходзіцца на старонцы «Усе дошкі»."
+  "import-board-instruction-about-errors": "Калі пры імпарце дошкі ўзнікаюць памылкі, часам імпарт усё роўна працуе, і дошка знаходзіцца на старонцы «Усе дошкі».",
+  "import-trello-json-file": "Файл Trello .json",
+  "import-trello-zip-file": "Файл Trello .zip"
 }

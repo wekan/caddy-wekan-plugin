@@ -2285,5 +2285,7 @@
   "vcs-issues": "Tlaohuiliztin",
   "import-trello-zip-file-hint": "Ce .zip ica ce noso miyac huapalli .json archivos ihuan intlanamictilhuan ipan huapalli-tocayotl carpetas (itech Trello Card Attachments Downloader). Mochi huapaltin mocalaquiah.",
   "import-board-instruction-trello": "Ipan moTrello huapalli, xiyauh 'Menu', niman 'More', 'Print and Export', 'Export JSON', ihuan xiccopina tlahtolli monextic.",
-  "import-board-instruction-about-errors": "Intla tiquittaz ahcuallotin ihcuac ticcalaquia huapalli, quemman calaquiliztli tequiti ihuan huapalli cah ipan Nochi Huapaltin amatl."
+  "import-board-instruction-about-errors": "Intla tiquittaz ahcuallotin ihcuac ticcalaquia huapalli, quemman calaquiliztli tequiti ihuan huapalli cah ipan Nochi Huapaltin amatl.",
+  "import-trello-json-file": "Trello .json archivo",
+  "import-trello-zip-file": "Trello .zip archivo"
 }

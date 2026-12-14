@@ -2285,5 +2285,7 @@
   "vcs-issues": "Izindaba",
   "import-trello-zip-file-hint": "I-.zip elamafayela ebhodi e-.json elilodwa loba amanengi kanye lokunamathiselweyo kwawo kuzikhombandlela ezingaphansi zamabizo amabhodi (kusuka ku-Trello Card Attachments Downloader). Wonke amabhodi ayangeniswa.",
   "import-board-instruction-trello": "Ebhodini lakho le-Trello, yana ku-'Menu', bese ku-'More', 'Print and Export', 'Export JSON', ukophele umbhalo ophumayo.",
-  "import-board-instruction-about-errors": "Nxa uthola amaphutha ngesikhathi ungenisa ibhodi, kwesinye isikhathi ukungenisa kuyasebenza futhi ibhodi litholakala ekhasini lawo wonke amabhodi."
+  "import-board-instruction-about-errors": "Nxa uthola amaphutha ngesikhathi ungenisa ibhodi, kwesinye isikhathi ukungenisa kuyasebenza futhi ibhodi litholakala ekhasini lawo wonke amabhodi.",
+  "import-trello-json-file": "Ifayela le-Trello .json",
+  "import-trello-zip-file": "Ifayela le-Trello .zip"
 }

@@ -2285,5 +2285,7 @@
   "vcs-issues": "Verkbeiðnir",
   "import-trello-zip-file-hint": ".zip-skrá með einni eða fleiri .json-töfluskrám og viðhengjum þeirra í undirmöppum með heiti töflunnar (frá Trello Card Attachments Downloader). Allar töflur eru fluttar inn.",
   "import-board-instruction-trello": "Á Trello-töflunni skaltu fara í „Menu“, síðan „More“, „Print and Export“, „Export JSON“ og afrita textann sem birtist.",
-  "import-board-instruction-about-errors": "Ef villur koma upp við innflutning töflu getur innflutningurinn stundum samt tekist og taflan verið á síðunni Allar töflur."
+  "import-board-instruction-about-errors": "Ef villur koma upp við innflutning töflu getur innflutningurinn stundum samt tekist og taflan verið á síðunni Allar töflur.",
+  "import-trello-json-file": "Trello .json-skrá",
+  "import-trello-zip-file": "Trello .zip-skrá"
 }

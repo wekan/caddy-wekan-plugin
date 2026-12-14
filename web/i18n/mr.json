@@ -2285,5 +2285,7 @@
   "vcs-issues": "इश्यू",
   "import-trello-zip-file-hint": "एक किंवा अधिक फलक .json फाइल्स आणि board-name उपफोल्डरमधील त्यांची संलग्नके असलेली .zip (Trello Card Attachments Downloader मधून). सर्व फलक आयात केले जातात.",
   "import-board-instruction-trello": "तुमच्या Trello फलकात 'Menu', नंतर 'More', 'Print and Export', 'Export JSON' येथे जा आणि तयार झालेला मजकूर कॉपी करा.",
-  "import-board-instruction-about-errors": "फलक आयात करताना त्रुटी आल्या तरी कधीकधी आयात कार्य करते आणि फलक सर्व फलक पृष्ठावर दिसतो."
+  "import-board-instruction-about-errors": "फलक आयात करताना त्रुटी आल्या तरी कधीकधी आयात कार्य करते आणि फलक सर्व फलक पृष्ठावर दिसतो.",
+  "import-trello-json-file": "Trello .json फाइल",
+  "import-trello-zip-file": "Trello .zip फाइल"
 }

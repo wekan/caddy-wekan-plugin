@@ -2285,5 +2285,7 @@
   "vcs-issues": "Tiquets",
   "import-trello-zip-file-hint": "Un .zip amb un o mai de fichièrs .json de tablèu e lors pèças jonchas dins de sosdorsièrs board-name (del Trello Card Attachments Downloader). Totes los tablèus son importats.",
   "import-board-instruction-trello": "Dins vòstre tablèu Trello, anatz dins « Menut », puèi « Mai », « Imprimir e exportar », « Exportar JSON », e copiatz lo tèxte obtengut.",
-  "import-board-instruction-about-errors": "Se avètz de errors al moment d'importar un tablèu, es possible que l'importacion as fonccionat, lo tablèu es belèu a la pagina \"Totes los tablèus\"."
+  "import-board-instruction-about-errors": "Se avètz de errors al moment d'importar un tablèu, es possible que l'importacion as fonccionat, lo tablèu es belèu a la pagina \"Totes los tablèus\".",
+  "import-trello-json-file": "Fichièr .json Trello",
+  "import-trello-zip-file": "Fichièr .zip Trello"
 }

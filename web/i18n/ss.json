@@ -2285,5 +2285,7 @@
   "vcs-issues": "Tinkinga",
   "import-trello-zip-file-hint": "I-.zip lenelifayela linye noma langetulu le-.json lemabhodi kanye nalokunamatsiselwe kwawo emigodleni lengephansi yemagama emabhodi (kusuka ku-Trello Card Attachments Downloader). Onkhe emabhodi ayangeniswa.",
   "import-board-instruction-trello": "Ebhodini lakho le-Trello, iya ku-'Menu', bese ku-'More', 'Print and Export', 'Export JSON', bese ukopisha umbhalo lovelako.",
-  "import-board-instruction-about-errors": "Uma utfola emaphutsa nawungenisa libhodi, ngaletinye tikhatsi kungenisa kuyasebenta, futsi libhodi lisekhasini Lawo Onkhe Emabhodi."
+  "import-board-instruction-about-errors": "Uma utfola emaphutsa nawungenisa libhodi, ngaletinye tikhatsi kungenisa kuyasebenta, futsi libhodi lisekhasini Lawo Onkhe Emabhodi.",
+  "import-trello-json-file": "Lifayela le-Trello .json",
+  "import-trello-zip-file": "Lifayela le-Trello .zip"
 }

@@ -2285,5 +2285,7 @@
   "vcs-issues": "ایشوز",
   "import-trello-zip-file-hint": "ایک .zip جس میں ایک یا زیادہ بورڈ .json فائلیں اور ان کے منسلکات بورڈ کے نام والے ذیلی فولڈرز میں ہوں (Trello Card Attachments Downloader سے)۔ تمام بورڈز درآمد کیے جاتے ہیں۔",
   "import-board-instruction-trello": "اپنے Trello بورڈ میں 'Menu' پر جائیں، پھر 'More'، 'Print and Export'، 'Export JSON'، اور حاصل ہونے والا متن نقل کریں۔",
-  "import-board-instruction-about-errors": "اگر بورڈ درآمد کرتے وقت خرابیاں آئیں، تو بعض اوقات درآمد پھر بھی کام کر جاتی ہے، اور بورڈ «تمام بورڈز» صفحے پر موجود ہوتا ہے۔"
+  "import-board-instruction-about-errors": "اگر بورڈ درآمد کرتے وقت خرابیاں آئیں، تو بعض اوقات درآمد پھر بھی کام کر جاتی ہے، اور بورڈ «تمام بورڈز» صفحے پر موجود ہوتا ہے۔",
+  "import-trello-json-file": "Trello کی .json فائل",
+  "import-trello-zip-file": "Trello کی .zip فائل"
 }

@@ -2285,5 +2285,7 @@
   "vcs-issues": "Kwistjonijiet",
   "import-trello-zip-file-hint": "Fajl .zip b’fajl .json wieħed jew aktar ta’ bordijiet u l-mehmużin tagħhom f’sottofolders bl-isem tal-bord (mit-Trello Card Attachments Downloader). Il-bordijiet kollha jiġu importati.",
   "import-board-instruction-trello": "Fil-bord tiegħek ta’ Trello, mur fuq 'Menu', imbagħad 'More', 'Print and Export', 'Export JSON', u kkopja t-test li jirriżulta.",
-  "import-board-instruction-about-errors": "Jekk ikollok żbalji waqt l-importazzjoni tal-bord, xi drabi l-importazzjoni xorta taħdem, u l-bord jinsab fil-paġna Il-bordijiet kollha."
+  "import-board-instruction-about-errors": "Jekk ikollok żbalji waqt l-importazzjoni tal-bord, xi drabi l-importazzjoni xorta taħdem, u l-bord jinsab fil-paġna Il-bordijiet kollha.",
+  "import-trello-json-file": "Fajl .json ta’ Trello",
+  "import-trello-zip-file": "Fajl .zip ta’ Trello"
 }

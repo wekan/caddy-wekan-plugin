@@ -2285,5 +2285,7 @@
   "vcs-issues": "ගැටලු",
   "import-trello-zip-file-hint": "පුවරු .json ගොනු එකක් හෝ කිහිපයක් සහ ඒවායේ ඇමුණුම් පුවරු-නාම උපබහලුම්වල අඩංගු .zip ගොනුවක් (Trello Card Attachments Downloader වෙතින්). සියලු පුවරු ආයාත වේ.",
   "import-board-instruction-trello": "ඔබගේ Trello පුවරුවේ 'Menu', ඉන්පසු 'More', 'Print and Export', 'Export JSON' වෙත ගොස් ලැබෙන පෙළ පිටපත් කරන්න.",
-  "import-board-instruction-about-errors": "පුවරුව ආයාත කිරීමේදී දෝෂ ලැබුණත් සමහරවිට ආයාතය ක්‍රියා කරන අතර පුවරුව All Boards පිටුවේ ඇත."
+  "import-board-instruction-about-errors": "පුවරුව ආයාත කිරීමේදී දෝෂ ලැබුණත් සමහරවිට ආයාතය ක්‍රියා කරන අතර පුවරුව All Boards පිටුවේ ඇත.",
+  "import-trello-json-file": "Trello .json ගොනුව",
+  "import-trello-zip-file": "Trello .zip ගොනුව"
 }

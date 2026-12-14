@@ -2285,5 +2285,7 @@
   "vcs-issues": "Prublemi",
   "import-trello-zip-file-hint": "Un .zip cù unu o parechji schedarii .json di tavule è i so appicci in sottucartulari cù u nome di a tavula (da Trello Card Attachments Downloader). Tutte e tavule sò impurtate.",
   "import-board-instruction-trello": "In a vostra tavula Trello, andate à « Menu », po « More », « Print and Export », « Export JSON », è cupiate u testu ottenutu.",
-  "import-board-instruction-about-errors": "S’è vo ricevite errori durante l’impurtazione d’una tavula, qualchì volta l’impurtazione funziona quantunque è a tavula si trova nant’à a pagina Tutte e tavule."
+  "import-board-instruction-about-errors": "S’è vo ricevite errori durante l’impurtazione d’una tavula, qualchì volta l’impurtazione funziona quantunque è a tavula si trova nant’à a pagina Tutte e tavule.",
+  "import-trello-json-file": "Schedariu .json di Trello",
+  "import-trello-zip-file": "Schedariu .zip di Trello"
 }

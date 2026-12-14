@@ -2285,5 +2285,7 @@
   "vcs-issues": "مسائل",
   "import-trello-zip-file-hint": "یک .zip با یک یا چند فایل .json برد و ضمیمه‌های آن‌ها در زیرپوشه‌های به‌نام برد (از Trello Card Attachments Downloader). همه بردها وارد می‌شوند.",
   "import-board-instruction-trello": "در Trello-ی خود  به 'Menu'، 'More'، 'Print'، 'Export to JSON رفته و متن نهایی را دراینجا وارد نمایید.",
-  "import-board-instruction-about-errors": "اگر هنگام بازگردانی با خطا مواجه شدید بعضی اوقات بازگردانی انجام می شود و تمامی برد ها در داخل صفحه All Boards هستند"
+  "import-board-instruction-about-errors": "اگر هنگام بازگردانی با خطا مواجه شدید بعضی اوقات بازگردانی انجام می شود و تمامی برد ها در داخل صفحه All Boards هستند",
+  "import-trello-json-file": "فایل .json از Trello",
+  "import-trello-zip-file": "فایل .zip از Trello"
 }

@@ -2285,5 +2285,7 @@
   "vcs-issues": "Ensonga",
   "import-trello-zip-file-hint": ".zip na one oba ebisingawo lubaawo.json fayiro ne byabwe ebiyungiddwa mu board-name subfolders (okuva Trello Kaadi Ebiyungiddwa Downloader). embaawo zonna biri yaleeta.",
   "import-board-instruction-trello": "Mu kyo Trello lubaawo, go eri 'Menu', olwo 'More', 'Print ne Export', 'Fulumya JSON', ne koppa resulting bigambo.",
-  "import-board-instruction-about-errors": "Singa ggwe get errors nga importing lubaawo, sometimes importing still works, ne lubaawo kiri ku embaawo zonna muko."
+  "import-board-instruction-about-errors": "Singa ggwe get errors nga importing lubaawo, sometimes importing still works, ne lubaawo kiri ku embaawo zonna muko.",
+  "import-trello-json-file": "Trello.json fayiro",
+  "import-trello-zip-file": "Trello.zip fayiro"
 }

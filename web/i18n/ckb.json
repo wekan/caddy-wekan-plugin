@@ -2285,5 +2285,7 @@
   "vcs-issues": "کێشەکان",
   "import-trello-zip-file-hint": ".zipێک بە یەک یان زیاتر فایلی .jsonی تەختە و هاوپێچەکانیان لە بوخچە لاوەکییەکانی ناوی تەختە (لە Trello Card Attachments Downloader). هەموو تەختەکان هاوردە دەکرێن.",
   "import-board-instruction-trello": "لە تەختەی Trello، بچۆ بۆ 'Menu'، پاشان 'More'، 'Print and Export'، 'Export JSON' و دەقە ئەنجامدراوەکە کۆپی بکە.",
-  "import-board-instruction-about-errors": "ئەگەر لە هاوردەکردنی تەختە هەڵەت بینی، هەندێک جار هاوردەکردن هەر کار دەکات و تەختەکە لە پەڕەی هەموو تەختەکانە."
+  "import-board-instruction-about-errors": "ئەگەر لە هاوردەکردنی تەختە هەڵەت بینی، هەندێک جار هاوردەکردن هەر کار دەکات و تەختەکە لە پەڕەی هەموو تەختەکانە.",
+  "import-trello-json-file": "فایلی .jsonی Trello",
+  "import-trello-zip-file": "فایلی .zipی Trello"
 }

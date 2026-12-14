@@ -2285,5 +2285,7 @@
   "vcs-issues": "Nyawo",
   "import-trello-zip-file-hint": ".zip si me kpekpeɖeŋu ƒe .json agbalẽ ɖeka alo geɖe kple woƒe nusiwo wokpe ɖe eŋu le kpekpeɖeŋu-ŋkɔ ƒe agbalẽdzraɖoƒeviwo me (tso Trello Card Attachments Downloader). Woatsɔ kpekpeɖeŋuwo katã ava eme.",
   "import-board-instruction-trello": "Le wò Trello kpekpeɖeŋu me la, yi 'Menu', emegbe 'More', 'Print and Export', 'Export JSON', eye nàkɔ nuŋɔŋlɔ si va la.",
-  "import-board-instruction-about-errors": "Ne vodadawo va le kpekpeɖeŋu tsɔtsɔ vavã me la, zi aɖewo dzi nu tsɔtsɔ vavã megbe dze edzi, eye kpekpeɖeŋu la le Kpekpeɖeŋuwo katã ƒe axa dzi."
+  "import-board-instruction-about-errors": "Ne vodadawo va le kpekpeɖeŋu tsɔtsɔ vavã me la, zi aɖewo dzi nu tsɔtsɔ vavã megbe dze edzi, eye kpekpeɖeŋu la le Kpekpeɖeŋuwo katã ƒe axa dzi.",
+  "import-trello-json-file": "Trello .json agbalẽ",
+  "import-trello-zip-file": "Trello .zip agbalẽ"
 }

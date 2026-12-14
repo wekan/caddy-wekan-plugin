@@ -2285,5 +2285,7 @@
   "vcs-issues": "Асуудлууд",
   "import-trello-zip-file-hint": "Нэг буюу хэд хэдэн самбарын .json файл болон тэдгээрийн хавсралтуудыг самбарын нэртэй дэд хавтсуудад агуулсан .zip (Trello Card Attachments Downloader-оос). Бүх самбар импортлогдоно.",
   "import-board-instruction-trello": "Trello самбартаа «Menu», дараа нь «More», «Print and Export», «Export JSON» руу орж, гарсан текстийг хуулна уу.",
-  "import-board-instruction-about-errors": "Самбар импортлоход алдаа гарсан ч заримдаа импорт амжилттай болж, самбар Бүх самбарын хуудсанд харагдана."
+  "import-board-instruction-about-errors": "Самбар импортлоход алдаа гарсан ч заримдаа импорт амжилттай болж, самбар Бүх самбарын хуудсанд харагдана.",
+  "import-trello-json-file": "Trello .json файл",
+  "import-trello-zip-file": "Trello .zip файл"
 }

@@ -2285,5 +2285,7 @@
   "vcs-issues": "Isu",
   "import-trello-zip-file-hint": "Sebuah .zip dengan satu atau lebih file .json papan dan lampirannya dalam subfolder nama-papan (dari Trello Card Attachments Downloader). Semua papan diimpor.",
   "import-board-instruction-trello": "Di panel Trello anda, ke 'Menu', terus 'More', 'Print and Export','Export JSON', dan salin hasilnya",
-  "import-board-instruction-about-errors": "Jika Anda mendapatkan kesalahan saat mengimpor papan, terkadang impor tetap berhasil, dan papan ada di halaman Semua Papan."
+  "import-board-instruction-about-errors": "Jika Anda mendapatkan kesalahan saat mengimpor papan, terkadang impor tetap berhasil, dan papan ada di halaman Semua Papan.",
+  "import-trello-json-file": "File .json Trello",
+  "import-trello-zip-file": "File .zip Trello"
 }

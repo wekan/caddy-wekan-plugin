@@ -2285,5 +2285,7 @@
   "vcs-issues": "Мәсьәләләр",
   "import-trello-zip-file-hint": "Бер яки берничә тактаның .json файлларын һәм такта исеме белән аталган эчке папкалардагы беркетмәләрен үз эченә алган .zip (Trello Card Attachments Downloader коралыннан). Барлык такталар импортлана.",
   "import-board-instruction-trello": "Trello тактасында 'Menu', аннары 'More', 'Print and Export', 'Export JSON' сайлагыз һәм алынган текстны күчереп алыгыз.",
-  "import-board-instruction-about-errors": "Тактаны импортлаганда хаталар чыкса да, кайчак импорт уңышлы була һәм такта «Барлык такталар» битендә күренә."
+  "import-board-instruction-about-errors": "Тактаны импортлаганда хаталар чыкса да, кайчак импорт уңышлы була һәм такта «Барлык такталар» битендә күренә.",
+  "import-trello-json-file": "Trello .json файлы",
+  "import-trello-zip-file": "Trello .zip файлы"
 }

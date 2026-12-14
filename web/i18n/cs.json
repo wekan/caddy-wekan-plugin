@@ -2285,5 +2285,7 @@
   "vcs-issues": "Úkoly",
   "import-trello-zip-file-hint": "Soubor .zip s jedním nebo více soubory .json tabel a jejich přílohami v podsložkách s názvem tabla (z Trello Card Attachments Downloader). Importují se všechna tabla.",
   "import-board-instruction-trello": "Na svém Trello tablu, otevři 'Menu', pak 'More', 'Print and Export', 'Export JSON', a zkopíruj výsledný text",
-  "import-board-instruction-about-errors": "Někdy import funguje i přestože dostáváte chyby při importování tabla, které se zobrazí na stránce Všechna tabla."
+  "import-board-instruction-about-errors": "Někdy import funguje i přestože dostáváte chyby při importování tabla, které se zobrazí na stránce Všechna tabla.",
+  "import-trello-json-file": "Soubor Trello .json",
+  "import-trello-zip-file": "Soubor Trello .zip"
 }
