@@ -490,7 +490,7 @@ func (s *Server) storeImportedCommentReactions(ctx context.Context, boardID, car
 }
 
 func (g *generalImport) cards(b *Board, tasks []any, columns []string, doc any) error {
-	mapStoryPoints := jsGet(doc, g.source+"_story_points") == true && !(g.source == "pivotal" && g.omitScrum)
+	mapStoryPoints := jsGet(doc, g.source+"_story_points") == true && !((g.source == "pivotal" || g.source == "taiga") && g.omitScrum)
 	s, ctx := g.s, g.ctx
 	fields := importedFieldDefinitions(tasks, doc)
 	for _, u := range fields.Unsupported {
@@ -755,7 +755,7 @@ func (g *generalImport) cards(b *Board, tasks []any, columns []string, doc any) 
 			flow["splitDoneListId"] = card["listId"]
 			card["flow"] = flow
 		}
-		if g.source == "taiga" {
+		if g.source == "taiga" && !g.omitScrum {
 			scrum := bson.M{}
 			if name, _ := jsGet(task, "taiga_milestone").(string); g.sprints[name] != "" {
 				scrum["sprintId"] = g.sprints[name]
@@ -926,7 +926,7 @@ func (s *Server) importGeneralPage(w http.ResponseWriter, r *http.Request, u *Us
 			}
 		}
 	}
-	omitScrum := (source == "gitlab" || source == "jira" || source == "asana" || source == "pivotal" || source == "openproject") && r.FormValue("scrumSelection") == "1" && r.FormValue("includeScrum") != "1"
+	omitScrum := (source == "gitlab" || source == "jira" || source == "asana" || source == "pivotal" || source == "openproject" || source == "taiga") && r.FormValue("scrumSelection") == "1" && r.FormValue("includeScrum") != "1"
 	mode := importMembersMode(r.FormValue("membersMode"))
 	split := r.FormValue("splitBy") == "swimlane"
 	// WeKan's "Import" with "Choose an existing user for each of them": the
