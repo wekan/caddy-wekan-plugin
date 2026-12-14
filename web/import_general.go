@@ -887,7 +887,7 @@ func (s *Server) importGeneralPage(w http.ResponseWriter, r *http.Request, u *Us
 			}
 		}
 	}
-	omitScrum := (source == "gitlab" || source == "jira") && r.FormValue("scrumSelection") == "1" && r.FormValue("includeScrum") != "1"
+	omitScrum := (source == "gitlab" || source == "jira" || source == "asana") && r.FormValue("scrumSelection") == "1" && r.FormValue("includeScrum") != "1"
 	mode := importMembersMode(r.FormValue("membersMode"))
 	split := r.FormValue("splitBy") == "swimlane"
 	// WeKan's "Import" with "Choose an existing user for each of them": the
