@@ -540,6 +540,10 @@ func (s *Server) applyHistoryRow(ctx context.Context, row map[string]any, direct
 			content = map[string]any{"field": "wipLimit", "value": nil}
 		}
 	}
+	if (direction == "restore" || direction == "undo") && docString(row, "entityType") == "checklist" &&
+		docString(row, "group") == "checklists" && docString(row, "changeType") == "removed" {
+		return s.restoreRemovedChecklist(ctx, row, content)
+	}
 	if removedCommentHistoryRow(row) {
 		if direction == "redo" {
 			content, _ = row["previousContent"].(map[string]any)
@@ -1028,6 +1032,81 @@ func (s *Server) replayRemovedComment(ctx context.Context, row, content map[stri
 	}
 	_, err := s.db.Collection("card_comments").InsertOne(ctx, restored)
 	return err == nil
+}
+
+func (s *Server) restoreRemovedChecklist(ctx context.Context, row, content map[string]any) bool {
+	doc, _ := content["document"].(map[string]any)
+	id, boardID, cardID := docString(row, "entityId"), docString(row, "boardId"), docString(row, "cardId")
+	if !validID(id) || !validID(boardID) || !validID(cardID) ||
+		docString(doc, "_id") != id || docString(doc, "cardId") != cardID {
+		return false
+	}
+	if source := docString(doc, "boardId"); source != "" && source != boardID {
+		return false
+	}
+	checklist := checklistRestoreDocument(doc, id, boardID, cardID)
+	savedItems, ok := doc["items"].([]any)
+	if checklist == nil || !ok || s.findDoc(ctx, "cards", bson.M{"_id": eq(cardID), "boardId": eq(boardID), "deletedAt": nil}) == nil ||
+		s.findDoc(ctx, "checklists", bson.M{"_id": eq(id)}) != nil {
+		return false
+	}
+	for _, field := range []string{"hideCheckedChecklistItems", "hideAllChecklistItems", "showChecklistAtMinicard"} {
+		checklist[field] = doc[field] == true
+	}
+	if stamp, err := time.Parse(time.RFC3339Nano, docString(doc, "finishedAt")); err == nil {
+		checklist["finishedAt"] = stamp.UTC()
+	}
+	var board Board
+	_ = s.db.Collection("boards").FindOne(ctx, bson.M{"_id": eq(boardID)}).Decode(&board)
+	items := make([]bson.M, 0, len(savedItems))
+	for _, raw := range savedItems {
+		saved, _ := raw.(map[string]any)
+		itemID := docString(saved, "_id")
+		item := checklistRestoreDocument(saved, itemID, boardID, cardID)
+		source := docString(saved, "boardId")
+		if !validID(itemID) || item == nil || docString(saved, "cardId") != cardID ||
+			docString(saved, "checklistId") != id || (source != "" && source != boardID) {
+			return false
+		}
+		item["checklistId"], item["isFinished"] = id, saved["isFinished"] == true
+		if assignee := docString(saved, "assigneeId"); validID(assignee) && board.MemberOf(assignee) {
+			item["assigneeId"] = assignee
+		}
+		items = append(items, item)
+	}
+	// Insert the checklist last so readers cannot see a partially restored checklist.
+	coll := s.db.Collection("checklistItems")
+	inserted := make([]any, 0, len(items))
+	complete := false
+	defer func() {
+		if !complete && len(inserted) != 0 {
+			_, _ = coll.DeleteMany(context.WithoutCancel(ctx), bson.M{"_id": bson.M{"$in": inserted}, "checklistId": eq(id)})
+		}
+	}()
+	for _, item := range items {
+		if _, err := coll.InsertOne(ctx, item); err != nil {
+			return false
+		}
+		inserted = append(inserted, item["_id"])
+	}
+	_, err := s.db.Collection("checklists").InsertOne(ctx, checklist)
+	complete = err == nil
+	return complete
+}
+
+func checklistRestoreDocument(saved map[string]any, id, boardID, cardID string) bson.M {
+	title := docString(saved, "title")
+	sort, ok := toFloat(saved["sort"])
+	if strings.TrimSpace(title) == "" || !ok || math.IsNaN(sort) || math.IsInf(sort, 0) {
+		return nil
+	}
+	doc := bson.M{"_id": id, "boardId": boardID, "cardId": cardID, "title": title, "sort": sort, "modifiedAt": time.Now().UTC()}
+	for _, field := range []string{"createdAt", "dueAt"} {
+		if stamp, err := time.Parse(time.RFC3339Nano, docString(saved, field)); err == nil {
+			doc[field] = stamp.UTC()
+		}
+	}
+	return doc
 }
 
 func (s *Server) replayRemovedChecklistItem(ctx context.Context, row, content map[string]any, direction string) bool {
