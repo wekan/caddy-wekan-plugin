@@ -378,7 +378,11 @@ func parseOpenProject(data any) (jsObject, error) {
 			for _, label := range colored {
 				name := strOf(jsGet(label, "name"))
 				if strings.TrimSpace(name) != "" && !seenTags[name] {
-					tags = append(tags, jsObject{{"name", name}, {"color", jsGet(label, "color")}})
+					if color := importedColor(jsGet(label, "color"), allowedColors); color != "" {
+						tags = append(tags, jsObject{{"name", name}, {"color", color}})
+					} else {
+						tags = append(tags, name)
+					}
 					seenTags[name] = true
 				}
 			}
@@ -569,7 +573,9 @@ func parseOpenProject(data any) (jsObject, error) {
 		}
 		addOpenProjectSourceFields(&custom, &scalarTypes, wp, links)
 		t.set("custom_fields", custom)
-		t.set("openProjectScalarTypes", scalarTypes)
+		if len(scalarTypes) > 0 {
+			t.set("openProjectScalarTypes", scalarTypes)
+		}
 		if len(watchers) > 0 {
 			t.set("watchers", watchers)
 		}
@@ -598,9 +604,15 @@ func parseOpenProject(data any) (jsObject, error) {
 				continue
 			}
 			c := jsObject{}
-			c.set("ref", jsGet(a, "wekanCommentId"))
-			c.set("reply_to", jsGet(a, "wekanParentId"))
-			c.set("reactions", jsGet(a, "wekanReactions"))
+			if ref, ok := jsGet(a, "wekanCommentId").(string); ok && ref != "" {
+				c.set("ref", ref)
+			}
+			if parent, ok := jsGet(a, "wekanParentId").(string); ok && parent != "" {
+				c.set("reply_to", parent)
+			}
+			if reactions, ok := jsGet(a, "wekanReactions").([]any); ok && len(reactions) > 0 {
+				c.set("reactions", reactions)
+			}
 			if au, ok := halTitle(jsGet(jsGet(a, "_links"), "user")); ok {
 				c.set("author", au)
 				journal["author"] = au
@@ -655,7 +667,9 @@ func parseOpenProject(data any) (jsObject, error) {
 		}
 	}
 	doc := importDoc(name, columns, tasks, []any{}, []any{})
-	doc.set("openProjectChoiceDefinitions", choiceDefinitions)
+	if len(choiceDefinitions) > 0 {
+		doc.set("openProjectChoiceDefinitions", choiceDefinitions)
+	}
 	if description, ok := jsGet(jsGet(data, "description"), "raw").(string); ok {
 		board := jsGet(doc, "board").(jsObject)
 		board.set("description", description)
@@ -680,10 +694,16 @@ func parseOpenProject(data any) (jsObject, error) {
 		lanes = append(lanes, jsObject{{"name", lane}})
 	}
 	doc.set("swimlanes", lanes)
-	doc.set("openproject_swimlane_colors", jsGet(data, "wekanSwimlaneColors"))
-	doc.set("openproject_list_colors", jsGet(data, "wekanListColors"))
-	doc.set("openproject_board_labels", jsGet(data, "wekanBoardLabels"))
-	doc.set("openproject_list_limits", jsGet(data, "wekanListLimits"))
+	for _, field := range []struct{ source, target string }{
+		{"wekanSwimlaneColors", "openproject_swimlane_colors"},
+		{"wekanListColors", "openproject_list_colors"},
+		{"wekanBoardLabels", "openproject_board_labels"},
+		{"wekanListLimits", "openproject_list_limits"},
+	} {
+		if rows, ok := jsGet(data, field.source).([]any); ok && len(rows) > 0 {
+			doc.set(field.target, rows)
+		}
+	}
 
 	openProjectImportPlanning(&doc, elements, tasks, data)
 	if hasStoryPoints {
