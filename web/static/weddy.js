@@ -3706,6 +3706,23 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
       });
   });
 
+  document.addEventListener('submit', function (event) {
+    var form = event.target.closest('.js-poker-estimation');
+    if (!form) return;
+    event.preventDefault();
+    var estimate = form.elements.estimation.valueAsNumber;
+    if (!Number.isFinite(estimate)) return;
+    var button = form.querySelector('button[type="submit"]');
+    if (button.disabled) return;
+    button.disabled = true;
+    callAsync('cards.setPokerEstimation', form.dataset.card, estimate)
+      .then(function () { window.location.reload(); })
+      .catch(function (error) {
+        button.disabled = false;
+        window.alert(error.reason || error.message);
+      });
+  });
+
   function callAsync(name) {
     var args = Array.prototype.slice.call(arguments, 1);
     return fetch('/_methods/' + encodeURIComponent(name), {

@@ -1695,6 +1695,7 @@ type pokerCard struct {
 
 type pokerView struct {
 	Question                      string
+	Estimate                      string
 	CanVote, CanReplay, CanFinish bool
 	Cards                         []pokerCard
 }
@@ -1729,6 +1730,7 @@ func (s *Server) cardPoker(ctx context.Context, b *Board, u *User, cardID, lang 
 		expired = true
 	}
 	p := &pokerView{Question: q, CanReplay: expired && b.AdminOf(u.ID), CanFinish: !expired && b.AdminOf(u.ID), CanVote: (b.MemberOf(u.ID) || c.Poker["allowNonBoardMembers"] == true) && !expired}
+	p.Estimate = formatFieldNumber(c.Poker["estimation"])
 	for _, f := range pokerFields {
 		p.Cards = append(p.Cards, pokerCard{Field: f[0], Class: f[1], Label: tr(lang, f[2]), Voted: slices.Contains(stringsOf(c.Poker[f[0]]), u.ID)})
 	}

@@ -17,3 +17,6 @@ if .Poker
         button.js-poker-finish(type="button", data-card="{{.Card.ID}}") {{t $.L "poker-finish"}}
       if .Poker.CanReplay
         button.js-poker-replay(type="button", data-card="{{.Card.ID}}") {{t $.L "poker-replay"}}
+        form.js-poker-estimation(data-card="{{.Card.ID}}")
+          input(type="number", name="estimation", step="any", required, value="{{.Poker.Estimate}}", aria-label="{{t $.L `set-estimation`}}")
+          button(type="submit") {{t $.L "set-estimation"}}
