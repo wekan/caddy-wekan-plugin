@@ -23,6 +23,7 @@ var dateFormats = []string{"YYYY-MM-DD", "DD-MM-YYYY", "MM-DD-YYYY",
 	"YYYY-MM-DD-date-only", "DD-MM-YYYY-date-only", "MM-DD-YYYY-date-only"}
 
 type siteDateFormat struct {
+	LoginText  string `bson:"textBelowCustomLoginLogo"`
 	LoginLogo  string `bson:"customLoginLogoImageUrl"`
 	HeaderLogo string `bson:"customTopLeftCornerLogoImageUrl"`
 	HideLogo   bool   `bson:"hideLogo"`

@@ -734,6 +734,22 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     ].join('\n');
     body.focus();
   });
+  up.on('submit', 'form.js-admin-login-text', function (event, form) {
+    event.preventDefault();
+    var submit = form.querySelector('button[type="submit"]');
+    var error = form.querySelector('.js-admin-login-text-error');
+    if (submit.disabled) return;
+    submit.disabled = true;
+    error.hidden = true;
+    callAsync('/settings/update', { _id: form.dataset.setting }, {
+      $set: { textBelowCustomLoginLogo: form.elements.content.value }
+    }).then(function () {
+      window.location.reload();
+    }).catch(function (err) {
+      error.textContent = err.reason || err.message;
+      error.hidden = false;
+    }).finally(function () { submit.disabled = false; });
+  });
   up.on('submit', 'form.js-admin-support', function (event, form) {
     event.preventDefault();
     var submit = form.querySelector('button[type="submit"]');

@@ -38,6 +38,12 @@
       span.materialCheckBox(class="{{if .Forecast}}is-checked{{end}}", aria-hidden="true")
       span {{t $.L "forecast"}}
     p.error.js-admin-minicard-error(role="alert", hidden)
+  form.js-admin-login-text(data-setting="{{.SettingID}}")
+    label
+      | {{t $.L "text-below-custom-login-logo"}}
+      textarea(name="content") {{.SiteDate.LoginText}}
+    p.js-admin-login-text-error(hidden, role="alert")
+    button(type="submit") {{t $.L "save"}}
   form.js-admin-support(data-setting="{{.SettingID}}")
     h2
       a(href="/support") {{t $.L "support"}}
