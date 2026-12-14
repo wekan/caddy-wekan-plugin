@@ -299,9 +299,10 @@ func (s *Server) render(w http.ResponseWriter, r *http.Request, page string, sta
 	}
 
 	if u != nil {
-		body, version := s.siteAnnouncement(r)
+		notice, version := s.siteAnnouncement(r)
 		if version != "" && version != u.Profile.DismissedAnnouncementVersion {
-			data["SiteAnnouncement"] = body
+			data["SiteAnnouncement"] = notice.Body
+			data["SiteAnnouncementTitle"] = notice.Title
 			data["SiteAnnouncementVersion"] = version
 		}
 		var support struct {

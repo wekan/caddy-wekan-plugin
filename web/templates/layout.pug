@@ -12,6 +12,8 @@ html(lang="{{.L}}", dir="{{if .Lang.RTL}}rtl{{else}}ltr{{end}}", data-browser-la
   body(style="{{.PageBackground}}", data-popup-close-label="{{t $.L `close`}}", data-desktop-drag-handles="{{if .User}}{{.User.Profile.ShowDesktopDragHandles}}{{end}}", data-checklist-ding-sound="{{if .User}}{{.User.Profile.ChecklistDingSound}}{{end}}", data-submit-on-enter="{{if .User}}{{if .User.Profile.SubmitOnEnter}}true{{end}}{{end}}", data-keep-add-card-form-open="{{if .User}}{{if .User.Profile.KeepAddCardFormOpen}}true{{end}}{{end}}", class="{{if .User}}{{if .User.Profile.HideFocusOutline}}has-hide-focus-outline{{end}}{{end}}")
     if .SiteAnnouncement
       .announcement.site-announcement(role="status")
+        if .SiteAnnouncementTitle
+          b.site-announcement-title {{.SiteAnnouncementTitle}}
         | {{viewer .SiteAnnouncement $.TextPolicy}}
         form(method="post", action="/announcement/dismiss")
           input(type="hidden", name="version", value="{{.SiteAnnouncementVersion}}")

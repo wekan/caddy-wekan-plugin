@@ -119,6 +119,9 @@
         input(type="checkbox", name="enabled")
       |  {{t $.L "enabled"}}
     label
+      | {{t $.L "title"}}
+      input(name="title", value="{{.Announcement.Title}}")
+    label
       | {{t $.L "admin-announcement-title"}}
       textarea(name="body") {{.Announcement.Body}}
     button(type="submit") {{t $.L "save"}}

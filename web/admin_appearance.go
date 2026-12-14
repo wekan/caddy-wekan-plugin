@@ -23,17 +23,17 @@ type siteAnnouncement struct {
 	Body  string
 }
 
-func (s *Server) siteAnnouncement(r *http.Request) (string, string) {
+func (s *Server) siteAnnouncement(r *http.Request) (siteAnnouncement, string) {
 	var notice siteAnnouncement
 	_ = s.db.Collection("announcements").FindOne(r.Context(), bson.M{"enabled": true}).Decode(&notice)
 	if notice.ID == "" || notice.Body == "" {
-		return "", ""
+		return siteAnnouncement{}, ""
 	}
 	var hash uint32 = 5381
 	for _, code := range utf16.Encode([]rune(notice.ID + " " + notice.Title + " " + notice.Body)) {
 		hash = hash*33 + uint32(code)
 	}
-	return notice.Body, notice.ID + ":" + strconv.FormatUint(uint64(hash), 36)
+	return notice, notice.ID + ":" + strconv.FormatUint(uint64(hash), 36)
 }
 
 func (s *Server) dismissSiteAnnouncement(w http.ResponseWriter, r *http.Request, u *User) {
