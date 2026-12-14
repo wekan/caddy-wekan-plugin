@@ -41,6 +41,8 @@ func (s *Server) methods() map[string]methodFunc {
 		"cards.unsetPokerEstimation":        s.methodUnsetPokerEstimation,
 		"cards.setPokerEstimation":          s.methodSetPokerEstimation,
 		"cards.setPokerQuestion":            s.methodSetPokerQuestion,
+		"cards.setPokerEnd":                 s.methodSetVotingEnd("poker.end"),
+		"cards.setVoteEnd":                  s.methodSetVotingEnd("vote.end"),
 		"cards.unsetPokerEnd":               s.methodUnsetVoting("poker.end"),
 		"cards.unsetVoteEnd":                s.methodUnsetVoting("vote.end"),
 		"cards.unsetPoker":                  s.methodUnsetVoting("poker"),
@@ -354,6 +356,40 @@ func (s *Server) methodSetVoteQuestion(r *http.Request, u *User, args []json.Raw
 		"vote.question": *question, "vote.public": *public, "vote.allowNonBoardMembers": *guests,
 		"modifiedAt": now, "dateLastActivity": now,
 	}})
+}
+
+func (s *Server) methodSetVotingEnd(field string) methodFunc {
+	return func(r *http.Request, u *User, args []json.RawMessage) (any, error) {
+		cardID, err := stringArg(args, 0)
+		badDate := &methodError{"Match.Error", "Expected a card ID and date"}
+		if err != nil || len(args) != 2 {
+			return nil, badDate
+		}
+		raw := args[1]
+		var wrapped map[string]json.RawMessage
+		if json.Unmarshal(raw, &wrapped) == nil && len(wrapped) == 1 && wrapped["$date"] != nil {
+			raw = wrapped["$date"]
+		}
+		var stamp string
+		var millis int64
+		var end time.Time
+		if json.Unmarshal(raw, &stamp) == nil && stamp != "" {
+			end, err = time.Parse(time.RFC3339Nano, stamp)
+		} else if len(wrapped) == 1 && wrapped["$date"] != nil && string(raw) != "null" &&
+			json.Unmarshal(raw, &millis) == nil && millis >= -62135596800000 && millis <= 253402300799999 {
+			end = time.UnixMilli(millis)
+		} else {
+			return nil, badDate
+		}
+		end = end.UTC()
+		if err != nil || end.Year() < 1 || end.Year() > 9999 {
+			return nil, badDate
+		}
+		now := time.Now().UTC()
+		return s.saveCardVotingSettings(r, u, cardID, bson.M{"$set": bson.M{
+			field: end, "modifiedAt": now, "dateLastActivity": now,
+		}})
+	}
 }
 
 func (s *Server) methodUnsetVoting(field string) methodFunc {
