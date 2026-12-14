@@ -197,6 +197,7 @@ type extBoard struct {
 	JiraProjectIdentity any                  `json:"-"`
 	JiraProjectStatuses any                  `json:"-"`
 	JiraHistoricalLists map[string]string    `json:"-"`
+	TaigaScoped         bool                 `json:"-"`
 	AsanaScoped         bool                 `json:"-"`
 	JiraScoped          bool                 `json:"-"`
 	JiraPlanningCatalog bool                 `json:"-"`
@@ -261,6 +262,7 @@ func (s *Server) collectExternal(ctx context.Context, b *Board, u *User, format 
 	includeArchivedCards := (format == "linear" || format == "jira" || format == "mbox" || format == "enex") && len(includeArchived) > 0 && includeArchived[0]
 	var out extBoard
 	out.JiraScoped = scope.scoped()
+	out.TaigaScoped = format == "taiga" && scope.scoped()
 	out.AsanaScoped = format == "asana" && scope.scoped()
 	out.Board.ID, out.Board.Title, out.Board.Labels = b.ID, b.Title, b.Labels
 	if (format == "openproject" || format == "jira") && !want.has("labels") {
