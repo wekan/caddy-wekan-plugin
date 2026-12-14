@@ -734,6 +734,36 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     ].join('\n');
     body.focus();
   });
+  up.on('change', 'form.js-admin-login-text .js-site-logo-file', function (event, input) {
+    var file = input.files[0];
+    if (!file) return;
+    var form = input.form;
+    var error = form.querySelector('.js-admin-login-text-error');
+    if (file.size > 2 * 1024 * 1024 || !/^image\/(png|jpeg|gif|webp)$/.test(file.type)) {
+      error.textContent = 'Choose a PNG, JPEG, GIF or WebP image up to 2 MB.';
+      error.hidden = false;
+      input.value = '';
+      return;
+    }
+    var reader = new FileReader();
+    var submit = form.querySelector('button[type="submit"]');
+    error.hidden = true;
+    form.querySelectorAll('.js-site-logo-file').forEach(function (field) { field.disabled = true; });
+    submit.disabled = true;
+    reader.onload = function () {
+      form.elements[input.dataset.field].value = String(reader.result);
+    };
+    reader.onerror = function () {
+      error.textContent = reader.error.message;
+      error.hidden = false;
+    };
+    reader.onloadend = function () {
+      form.querySelectorAll('.js-site-logo-file').forEach(function (field) { field.disabled = false; });
+      submit.disabled = false;
+      input.value = '';
+    };
+    reader.readAsDataURL(file);
+  });
   up.on('submit', 'form.js-admin-login-text', function (event, form) {
     event.preventDefault();
     var submit = form.querySelector('button[type="submit"]');

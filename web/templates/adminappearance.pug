@@ -42,12 +42,14 @@
     label
       | {{t $.L "custom-login-logo-image-url"}}
       input(name="loginLogo", value="{{.SiteDate.LoginLogo}}")
+      input.js-site-logo-file(type="file", data-field="loginLogo", accept="image/png,image/jpeg,image/gif,image/webp", aria-label="{{t $.L `upload`}} login logo")
     label
       | {{t $.L "custom-login-logo-link-url"}}
       input(name="loginLink", value="{{.SiteDate.LoginLink}}")
     label
       | {{t $.L "custom-top-left-corner-logo-image-url"}}
       input(name="headerLogo", value="{{.SiteDate.HeaderLogo}}")
+      input.js-site-logo-file(type="file", data-field="headerLogo", accept="image/png,image/jpeg,image/gif,image/webp", aria-label="{{t $.L `upload`}} header logo")
     label
       | {{t $.L "custom-top-left-corner-logo-link-url"}}
       input(name="headerLink", value="{{.SiteDate.HeaderLink}}")
