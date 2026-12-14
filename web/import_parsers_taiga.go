@@ -446,8 +446,14 @@ func parseTaiga(input any) (jsObject, error) {
 			recordID = name
 		}
 		sprint.set("recordId", recordID)
-		sprint.set("plannedStart", date(jsGetOrUndef(milestone, "estimated_start"), path+"/estimated_start"))
-		sprint.set("plannedEnd", date(jsGetOrUndef(milestone, "estimated_finish"), path+"/estimated_finish"))
+		start := date(jsGetOrUndef(milestone, "estimated_start"), path+"/estimated_start")
+		end := date(jsGetOrUndef(milestone, "estimated_finish"), path+"/estimated_finish")
+		if start != "" && end != "" && end < start {
+			lost(path, "reversed planned dates were omitted")
+			start, end = "", ""
+		}
+		sprint.set("plannedStart", start)
+		sprint.set("plannedEnd", end)
 		sprints = append(sprints, sprint)
 	}
 	cardPlanning := func(item any, out *jsObject, path string) {
