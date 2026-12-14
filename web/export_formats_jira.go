@@ -261,12 +261,12 @@ func formatJira(d extBoard) any {
 		if notes := strOf(release["notes"]); notes != "" {
 			version.set("description", notes)
 		}
+		if date := isoDate(release["plannedStart"]); date != "" {
+			version.set("startDate", date[:10])
+		}
 		versions[id] = version
 		if d.JiraPlanningCatalog {
 			row := append(jsObject{}, version...)
-			if date := isoDate(release["plannedStart"]); date != "" {
-				row.set("startDate", date[:10])
-			}
 			source := asM(release["provenance"])
 			if source["system"] != "jira" {
 				record := strOf(source["recordId"])
