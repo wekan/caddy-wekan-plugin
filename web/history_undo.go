@@ -538,7 +538,7 @@ func (s *Server) applyHistoryRow(ctx context.Context, row map[string]any, direct
 		docString(row, "changeType") == "removed" {
 		return s.restoreRemovedComment(ctx, row, content)
 	}
-	if direction == "restore" && docString(row, "entityType") == "checklistItem" &&
+	if (direction == "restore" || direction == "undo") && docString(row, "entityType") == "checklistItem" &&
 		docString(row, "group") == "checklists" && docString(row, "changeType") == "removed" {
 		return s.restoreRemovedChecklistItem(ctx, row, content)
 	}
