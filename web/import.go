@@ -436,10 +436,20 @@ func (s *Server) importBoardWith(r *http.Request, u *User, export map[string]any
 		}
 		out = append(out, l)
 	}
+	exportCards := docsOf(export, "cards")
+	// A listless export still has a destination for its cards.
+	var fallbackList string
+	if len(out) == 0 && len(exportCards) != 0 {
+		fallbackList = randomID()
+		out = append(out, bson.M{
+			"_id": fallbackList, "boardId": boardID, "swimlaneId": firstSwimlane,
+			"title": "Default", "archived": false, "sort": 0, "createdAt": time.Now().UTC(),
+			"syncCredentialIncarnation": randomID(),
+		})
+	}
 	if err := insert("lists", out); err != nil {
 		return fail(err)
 	}
-	exportCards := docsOf(export, "cards")
 	for _, c := range exportCards { // every card's new id first: parents and dependencies name each other
 		cards.fresh(str(c, "_id"))
 	}
@@ -447,7 +457,10 @@ func (s *Server) importBoardWith(r *http.Request, u *User, export map[string]any
 	for _, c := range exportCards {
 		listID, ok := lists[str(c, "listId")]
 		if !ok {
-			continue
+			if fallbackList == "" {
+				continue
+			}
+			listID = fallbackList
 		}
 		c["_id"], c["boardId"], c["listId"] = cards[str(c, "_id")], boardID, listID
 		delete(c, "scrum")
