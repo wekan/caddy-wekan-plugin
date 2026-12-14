@@ -1005,11 +1005,20 @@ func gitLabPlanning(rows []map[string]any, sprint bool) map[string]jsObject {
 			fields.set("description", strOf(row["notes"]))
 			fields.set("state", map[bool]string{true: "closed", false: "active"}[state == "released"])
 		}
-		if date := isoDate(row["plannedStart"]); date != "" {
-			fields.set("start_date", date[:10])
+		start, end := isoDate(row["plannedStart"]), isoDate(row["plannedEnd"])
+		if start != "" {
+			start = start[:10]
 		}
-		if date := isoDate(row["plannedEnd"]); date != "" {
-			fields.set("due_date", date[:10])
+		if end != "" {
+			end = end[:10]
+		}
+		if start == "" || end == "" || start <= end {
+			if start != "" {
+				fields.set("start_date", start)
+			}
+			if end != "" {
+				fields.set("due_date", end)
+			}
 		}
 		result[strOf(row["_id"])] = fields
 	}
