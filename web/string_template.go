@@ -168,8 +168,7 @@ func flattenTemplateRepeatSequence(pattern string) (string, bool) {
 	return rewritten.String(), true
 }
 
-func flattenTemplateExactLiteral(pattern, subject, flags string) (string, []string, bool) {
-	start, end := "", ""
+func templateRepeatEnvelope(pattern string) (start, body, end string) {
 	for _, anchor := range []string{`\A`, "^"} {
 		if body, ok := strings.CutPrefix(pattern, anchor); ok {
 			start, pattern = anchor, body
@@ -192,6 +191,11 @@ func flattenTemplateExactLiteral(pattern, subject, flags string) (string, []stri
 		end = pattern[last:] + end
 		pattern = pattern[:last]
 	}
+	return start, pattern, end
+}
+
+func flattenTemplateExactLiteral(pattern, subject, flags string) (string, []string, bool) {
+	start, pattern, end := templateRepeatEnvelope(pattern)
 	if match := wideLiteralRepeat.FindStringSubmatch(pattern); match != nil && (match[2] == "") == (match[5] == "") {
 		if body, ok := flattenTemplateExactLiteralBody("(?:" + match[3] + "{1})" + match[4]); ok {
 			return start + match[1] + match[2] + body + match[5] + match[6] + end, nil, true
@@ -621,7 +625,8 @@ func templateRegexReplace(value, pattern, flags, repl string) (string, bool) {
 	preserveConsuming := false
 	requiredNullable := 0
 	if len(capture) != 0 {
-		group := boundedTemplateGroup.FindStringSubmatch(pattern)
+		_, bodyPattern, _ := templateRepeatEnvelope(pattern)
+		group := boundedTemplateGroup.FindStringSubmatch(bodyPattern)
 		preserveConsuming = group != nil && group[4] != "" && group[5] == ""
 		if preserveConsuming && group[1] != "?:" {
 			body, parseErr := syntax.Parse(group[2], syntax.Perl)
