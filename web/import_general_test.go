@@ -580,6 +580,32 @@ func TestJiraImportCommentPageOffset(t *testing.T) {
 	}
 }
 
+func TestOpenProjectImportStatusIDs(t *testing.T) {
+	elements := []any{
+		jsObject{{"_links", jsObject{{"status", jsObject{{"title", "Ready"}, {"href", "/api/v3/statuses/1"}}}}}},
+		jsObject{{"_links", jsObject{{"status", jsObject{{"title", "Ready"}, {"href", "/api/v3/statuses/1/"}}}}}},
+		jsObject{{"_links", jsObject{{"status", jsObject{{"title", "Review"}, {"href", "/api/v3/statuses/2"}}}}}},
+		jsObject{{"_links", jsObject{{"status", jsObject{{"title", "Review"}, {"href", "/api/v3/statuses/3"}}}}}},
+		jsObject{{"_links", jsObject{{"status", jsObject{{"title", "Done"}, {"href", "/api/v3/statuses/2"}}}}}},
+		jsObject{{"_links", jsObject{{"status", jsObject{{"title", "Pending"}, {"href", "/api/v3/statuses/4"}}}}}},
+		jsObject{{"_links", jsObject{{"status", jsObject{{"title", "Pending"}}}}}},
+	}
+	doc, err := parseOpenProject(jsObject{{"elements", elements}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got := jsGet(doc, "importStatusIds"); !reflect.DeepEqual(got, jsObject{{"Ready", "1"}}) {
+		t.Fatalf("status hints = %v, want only Ready", got)
+	}
+	doc, err = parseOpenProject(jsObject{{"elements", elements}, {"wekanLists", []any{"Ready"}}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, exists := jsLookup(doc, "importStatusIds"); exists {
+		t.Fatal("an export with explicit WeKan lists must not infer status hints")
+	}
+}
+
 func TestOpenProjectChoicesWithoutCatalog(t *testing.T) {
 	input, err := decodeJS([]byte(`{"_embedded":{"schemas":[{"customField1":{"name":"Activities","type":"[]CustomOption"},
 		"customField2":{"name":"Stage","type":"CustomOption"}}]},

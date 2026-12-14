@@ -692,6 +692,11 @@ func parseOpenProject(data any) (jsObject, error) {
 		columns[i] = append(entry.(jsObject), settingsByTitle[strOf(jsGet(entry, "title"))]...)
 	}
 	doc := importDoc(name, columns, tasks, []any{}, []any{})
+	if !jsTruthy(jsGet(data, "wekanLists")) {
+		if statuses := openProjectImportStatusIDs(elements, tasks); len(statuses) > 0 {
+			doc.set("importStatusIds", statuses)
+		}
+	}
 	if len(choiceDefinitions) > 0 {
 		doc.set("openProjectChoiceDefinitions", choiceDefinitions)
 	}
@@ -754,6 +759,49 @@ func parseOpenProject(data any) (jsObject, error) {
 		doc.set("openproject_story_points", true)
 	}
 	return doc, nil
+}
+
+// A list can use a status hint only when every task in it agrees on the
+// status and no other imported list uses the same status.
+func openProjectImportStatusIDs(elements, tasks []any) jsObject {
+	idsByTitle := map[string]string{}
+	titleByID := map[string]string{}
+	ambiguousTitle := map[string]bool{}
+	ambiguousID := map[string]bool{}
+	var titles []string
+	for i, item := range elements {
+		if jsTrim(strOf(jsGet(item, "wekanListName"))) != "" {
+			return nil
+		}
+		title := strOf(jsGet(tasks[i], "column_name"))
+		link := jsGet(jsGet(item, "_links"), "status")
+		href := strings.TrimSuffix(strOf(jsGet(link, "href")), "/")
+		_, id, found := strings.Cut(href, "/api/v3/statuses/")
+		if !found || !openProjectSourceResourceID.MatchString(id) {
+			id = ""
+		}
+		if previous, seen := idsByTitle[title]; !seen {
+			titles = append(titles, title)
+			idsByTitle[title] = id
+		} else if previous != id {
+			ambiguousTitle[title] = true
+		}
+		if id != "" {
+			if previous, seen := titleByID[id]; seen && previous != title {
+				ambiguousID[id] = true
+			} else {
+				titleByID[id] = title
+			}
+		}
+	}
+	var statuses jsObject
+	for _, title := range titles {
+		id := idsByTitle[title]
+		if id != "" && !ambiguousTitle[title] && !ambiguousID[id] {
+			statuses.set(title, id)
+		}
+	}
+	return statuses
 }
 
 var openProjectPeopleFields = []string{
