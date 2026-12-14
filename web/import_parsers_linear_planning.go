@@ -24,9 +24,13 @@ func linearImportPlanning(doc *jsObject, tasks []any, rows []linearPlanningRow) 
 					record := jsObject{{"recordId", id}, {"name", name}}
 					start, hasStart := linearCycleDate(row.start)
 					end, hasEnd := linearCycleDate(row.end)
+					if row.start != "" && !hasStart {
+						losses = append(losses, importUnsupportedObj(path+"/Cycle Start", "invalid planned start date was omitted"))
+					}
+					if row.end != "" && !hasEnd {
+						losses = append(losses, importUnsupportedObj(path+"/Cycle End", "invalid planned end date was omitted"))
+					}
 					switch {
-					case (row.start != "" && !hasStart) || (row.end != "" && !hasEnd):
-						losses = append(losses, importUnsupportedObj(path, "invalid planned dates were omitted"))
 					case hasStart && hasEnd && end < start:
 						losses = append(losses, importUnsupportedObj(path, "reversed planned dates were omitted"))
 					default:
