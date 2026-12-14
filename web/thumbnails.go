@@ -55,7 +55,7 @@ var thumbnailExtensions = map[string]bool{"png": true, "jpg": true, "jpeg": true
 func thumbnailMIME(a *Attachment) string {
 	typ := strings.ToLower(strings.TrimSpace(strings.SplitN(a.Type, ";", 2)[0]))
 	switch typ {
-	case "image/jpg":
+	case "image/jpg", "image/x-jpeg":
 		return "image/jpeg"
 	case "image/x-png":
 		return "image/png"
