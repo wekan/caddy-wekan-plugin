@@ -40,7 +40,9 @@ func asanaImportPlanning(doc *jsObject, items, tasks []any) {
 		path := "/milestones/" + id
 		notes, _ := truncText(jsTrim(strOf(jsGet(item, "notes"))), 10000)
 		record := jsObject{{"id", id}, {"name", name}, {"notes", notes}, {"state", "planned"}}
-		if jsGet(item, "completed") == true {
+		if jsGet(item, "wekan_release_only") == true && jsGet(item, "wekan_release_cancelled") == true {
+			record.set("state", "cancelled")
+		} else if jsGet(item, "completed") == true {
 			record.set("state", "released")
 			if at, ok := importedDate(jsGet(item, "completed_at")); ok {
 				record.set("releasedAt", jsDate(at))

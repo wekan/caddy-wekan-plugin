@@ -269,6 +269,9 @@ func (s *Server) collectExternal(ctx context.Context, b *Board, u *User, format 
 		filter := bson.M{"boardId": eq(b.ID), "state": bson.M{"$ne": "cancelled"}}
 		out.Sprints = s.findDocs(ctx, "scrumSprints", filter, options.Find().SetSort(bson.D{{Key: "plannedStart", Value: 1}, {Key: "name", Value: 1}, {Key: "_id", Value: 1}}))
 		if format == "gitlab" || format == "openproject" || format == "linear" || format == "asana" {
+			if format == "asana" {
+				filter = bson.M{"boardId": eq(b.ID)}
+			}
 			out.Releases = s.findDocs(ctx, "scrumReleases", filter, options.Find().SetSort(bson.D{{Key: "plannedEnd", Value: 1}, {Key: "name", Value: 1}, {Key: "_id", Value: 1}}))
 		}
 	}
