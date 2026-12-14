@@ -38,6 +38,7 @@ func (s *Server) methods() map[string]methodFunc {
 		"boardChartData":                    s.methodBoardChartData,
 		"setBoardView":                      s.methodSetBoardView,
 		"setLanguage":                       s.methodSetLanguage,
+		"cards.setPokerEstimation":          s.methodSetPokerEstimation,
 		"cards.pokerVote":                   s.methodPokerVote,
 		"setListCollapsedState":             s.methodSetListCollapsedState,
 		"applyListWidth":                    s.methodApplyListWidth,
@@ -287,6 +288,30 @@ func stringArg(args []json.RawMessage, i int) (string, error) {
 		return "", &methodError{"Match.Error", "Expected string"}
 	}
 	return s, nil
+}
+
+func (s *Server) methodSetPokerEstimation(r *http.Request, u *User, args []json.RawMessage) (any, error) {
+	cardID, err := stringArg(args, 0)
+	var estimate *float64
+	if err != nil || len(args) != 2 || json.Unmarshal(args[1], &estimate) != nil || estimate == nil {
+		return nil, &methodError{"Match.Error", "Expected a card ID and numeric estimate"}
+	}
+	ctx := r.Context()
+	var card Card
+	if !validID(cardID) || s.db.Collection("cards").FindOne(ctx, bson.M{"_id": eq(cardID)}).Decode(&card) != nil {
+		return nil, &methodError{"not-found", "Card not found"}
+	}
+	board, err := s.boardFor(ctx, card.BoardID, u)
+	if err != nil || !board.WritableIn(ctx, s, u, "write", &card) {
+		return nil, &methodError{"not-authorized", "Access denied"}
+	}
+	now := time.Now().UTC()
+	result, err := s.cardsUpdateOne(ctx, u.ID, bson.M{"_id": eq(cardID), "boardId": eq(card.BoardID)},
+		bson.M{"$set": bson.M{"poker.estimation": *estimate, "modifiedAt": now, "dateLastActivity": now}})
+	if err != nil {
+		return nil, err
+	}
+	return result.ModifiedCount, nil
 }
 
 // methodPokerVote is WeKan's cards.pokerVote: a member - or anybody when the
