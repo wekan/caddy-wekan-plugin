@@ -416,6 +416,8 @@ func (s *Server) importBoardWith(r *http.Request, u *User, export map[string]any
 		l["_id"], l["boardId"] = lists.fresh(str(l, "_id")), boardID
 		delete(l, "scrum")
 		delete(l, "scrumRevision")
+		delete(l, "syncSource")
+		delete(l, "syncRevision")
 		// A new list's own List Sync credential lifetime, never the source's.
 		l["syncCredentialIncarnation"] = randomID()
 		if sw := str(l, "swimlaneId"); sw != "" {
