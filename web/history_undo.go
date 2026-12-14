@@ -152,6 +152,13 @@ func (s *Server) currentHistoryContent(ctx context.Context, row map[string]any) 
 	if docString(row, "entityType") == "board" && docString(row, "group") == "labels" {
 		return s.currentBoardLabelHistory(ctx, row)
 	}
+	if docString(row, "entityType") == "card" && docString(historyViewContent(row), "field") == "coverId" {
+		card := s.findDoc(ctx, "cards", bson.M{"_id": eq(docString(row, "entityId")), "boardId": eq(docString(row, "boardId"))})
+		if card != nil {
+			return historyContent("coverId", docString(card, "coverId"), true)
+		}
+		return nil
+	}
 	if docString(row, "entityType") == "checklist" && docString(historyViewContent(row), "field") == "checklistCard" {
 		checklist := s.findDoc(ctx, "checklists", bson.M{"_id": eq(docString(row, "entityId")),
 			"boardId": bson.M{"$in": bson.A{docString(row, "boardId"), nil}}})
@@ -261,6 +268,8 @@ func (s *Server) replayHistoryRow(ctx context.Context, u *User, row map[string]a
 	field := docString(historyViewContent(row), "field")
 	var setting string
 	switch field {
+	case "coverId":
+		return s.replayCardCover(ctx, u, row, direction)
 	case "checklistCard":
 		return s.replayChecklistCard(ctx, u, row, direction)
 	case "checklistPosition":
@@ -1364,6 +1373,55 @@ func (s *Server) replayChecklistItemLifecycle(ctx context.Context, row, content 
 	}
 	_, err := s.db.Collection("checklistItems").InsertOne(ctx, item)
 	return err == nil
+}
+
+func (s *Server) replayCardCover(ctx context.Context, u *User, row map[string]any, direction string) (bool, error) {
+	cardID, boardID := docString(row, "entityId"), docString(row, "boardId")
+	if docString(row, "entityType") != "card" || docString(row, "group") != "attachments" || !validID(cardID) {
+		return false, nil
+	}
+	board, err := s.historyBoardWrite(ctx, u, boardID)
+	if err != nil {
+		return false, err
+	}
+	scope := bson.M{"_id": eq(cardID), "boardId": eq(boardID), "deletedAt": nil, "archived": bson.M{"$ne": true}}
+	var card Card
+	if s.db.Collection("cards").FindOne(ctx, scope).Decode(&card) != nil {
+		return false, nil
+	}
+	if !board.WritableIn(ctx, s, u, "write", &card) {
+		return false, &methodError{"not-authorized", "You cannot change this card cover."}
+	}
+	before, _ := row["previousContent"].(map[string]any)
+	after, _ := row["newContent"].(map[string]any)
+	if direction == "undo" {
+		before, after = after, before
+	}
+	expected, expectedOK := before["value"].(string)
+	cover, coverOK := after["value"].(string)
+	if before["field"] != "coverId" || after["field"] != "coverId" || !expectedOK || !coverOK ||
+		(direction != "restore" && expected != card.CoverID) || cover == card.CoverID {
+		return false, nil
+	}
+	if cover != "" {
+		var image Attachment
+		if !validID(cover) || s.db.Collection("attachments").FindOne(ctx, bson.M{"_id": eq(cover),
+			"meta.cardId": eq(cardID), "meta.boardId": eq(boardID), "deletedAt": nil}).Decode(&image) != nil ||
+			image.PreviewKind() != "image" {
+			return false, nil
+		}
+	}
+	if card.CoverID == "" {
+		scope["coverId"] = bson.M{"$in": bson.A{nil, ""}}
+	} else {
+		scope["coverId"] = eq(card.CoverID)
+	}
+	update := bson.M{"$set": bson.M{"coverId": cover}}
+	if cover == "" {
+		update = bson.M{"$unset": bson.M{"coverId": ""}}
+	}
+	result, err := s.db.Collection("cards").UpdateOne(ctx, scope, update)
+	return err == nil && result.ModifiedCount == 1, err
 }
 
 func (s *Server) replayChecklistCard(ctx context.Context, u *User, row map[string]any, direction string) (bool, error) {

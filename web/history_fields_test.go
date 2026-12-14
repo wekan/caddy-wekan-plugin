@@ -148,6 +148,7 @@ func TestCardEditUndo(t *testing.T) {
 // history, or it is one of these, each with why. A new direct write fails
 // until it goes through cardsUpdateOne or is listed here with its reason.
 var unrecordedCardWrites = map[string]string{
+	"history_undo.go:replayCardCover":                      "replays the recorded card cover change",
 	"history_undo.go:replayAttachmentChange":               "unsets the cover when History hides the attachment",
 	"api_more.go:apiRename":                                "cards follow their list when the list moves to a different swimlane",
 	"import_scoped.go:importCards":                         "links among newly imported cards are set after all imported IDs exist",
