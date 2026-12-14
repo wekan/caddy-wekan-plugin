@@ -31,10 +31,21 @@ func (s *Server) adminMeetingFeaturesPage(w http.ResponseWriter, r *http.Request
 		http.Error(w, "Settings are unavailable", http.StatusInternalServerError)
 		return
 	}
+	fields := s.siteMinicardFields(r.Context())
+	flowFields := []struct {
+		Key, Label string
+		Shown      bool
+	}{
+		{"blocked", "card-blocked", boardFlag(fields, "blocked", true)},
+		{"classOfService", "class-of-service", boardFlag(fields, "classOfService", true)},
+		{"moscow", "moscow-priority", boardFlag(fields, "moscow", true)},
+		{"wsjf", "wsjf-score", boardFlag(fields, "wsjf", true)},
+	}
 	s.render(w, r, "adminmeetingfeatures", http.StatusOK, map[string]any{
 		"Title": tr(languageOf(r, u).Tag, "features"), "User": u, "SettingID": settings.ID,
 		"Standup":       settings.FeatureStates["standup-timer"] != false,
 		"Retrospective": settings.FeatureStates["retrospective-board"] != false,
+		"FlowFields":    flowFields,
 	})
 }
 

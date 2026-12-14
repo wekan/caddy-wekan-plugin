@@ -38,13 +38,6 @@
       span.materialCheckBox(class="{{if .Forecast}}is-checked{{end}}", aria-hidden="true")
       span {{t $.L "forecast"}}
     p.error.js-admin-minicard-error(role="alert", hidden)
-  section.admin-minicard-controls(data-setting="{{.SettingID}}")
-    h2 {{t $.L "card-field-visibility"}}
-    each field in .FlowFields
-      button.js-admin-minicard-control(type="button", role="switch", data-field="{{.Key}}", aria-checked="{{.Shown}}")
-        span.materialCheckBox(class="{{if .Shown}}is-checked{{end}}", aria-hidden="true")
-        span {{t $.L .Label}}
-    p.error.js-admin-minicard-error(role="alert", hidden)
   form.js-admin-login-text(data-setting="{{.SettingID}}")
     label
       | {{t $.L "custom-login-logo-image-url"}}
