@@ -1531,7 +1531,7 @@ func (s *Server) boardPage(w http.ResponseWriter, r *http.Request, u *User) {
 		}
 		break
 	}
-	data["Views"] = s.boardViewEntries(r, b, lang, current)
+	data["Views"] = s.boardViewEntries(r, b, u, lang, current)
 	// A stopped Scrum History operation blocks the board's Scrum writes
 	// (historyRecoveryNotice.jade): who may resolve it, and how.
 	if cp, err := s.inspectCheckpointFor(r.Context(), u, b.ID); err == nil && cp != nil && cp["stuck"] == true {

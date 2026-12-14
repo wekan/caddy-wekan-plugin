@@ -125,7 +125,7 @@ func (s *Server) boardWebsite(w http.ResponseWriter, r *http.Request, b *Board, 
 		selected = menu[0]
 	}
 	data := map[string]any{"Title": b.Title, "Board": b, "User": u, "Home": websiteLocation(b, ""),
-		"Menu": menu, "Posts": posts, "Page": selected, "Views": s.boardViewEntries(r, b, lang, "website")}
+		"Menu": menu, "Posts": posts, "Page": selected, "Views": s.boardViewEntries(r, b, u, lang, "website")}
 	if selected != nil {
 		data["Body"] = viewer(selected.Description, s.textPolicy(ctx))
 		var images, files []map[string]string

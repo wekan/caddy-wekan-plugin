@@ -284,7 +284,7 @@ func (s *Server) scrumPage(w http.ResponseWriter, r *http.Request, u *User) {
 		view, viewKey = "sprints", "board-view-sprints"
 	}
 	title := tr(lang, viewKey)
-	page := map[string]any{"Title": title, "User": u, "Board": b, "View": view, "ViewKey": viewKey, "Views": s.boardViewEntries(r, b, lang, view)}
+	page := map[string]any{"Title": title, "User": u, "Board": b, "View": view, "ViewKey": viewKey, "Views": s.boardViewEntries(r, b, u, lang, view)}
 	res, err := s.scrumBoardData(ctx, u, b.ID)
 	if err != nil {
 		page["Error"] = err.Error()
@@ -301,7 +301,7 @@ func (s *Server) scrumPage(w http.ResponseWriter, r *http.Request, u *User) {
 
 // boardViewEntries is the Board View menu: the board's swimlanes and the
 // Scrum views.
-func (s *Server) boardViewEntries(r *http.Request, b *Board, lang, current string) []map[string]any {
+func (s *Server) boardViewEntries(r *http.Request, b *Board, u *User, lang, current string) []map[string]any {
 	out := []map[string]any{{"Class": "js-open-swimlanes-view", "Icon": "fa-th-large", "Label": tr(lang, "swimlanes"),
 		"URL": "/b/" + b.ID + "/" + b.Slug + "?view=swimlanes", "Current": current == ""},
 		// WeKan's Calendar view (calendar_view.go).
@@ -349,14 +349,25 @@ func (s *Server) boardViewEntries(r *http.Request, b *Board, lang, current strin
 			return 3
 		}
 	}
-	order := normalizeBoardViewOrder(boardViewStateOf(s.boardDoc(r, b)).Order)
+	state := boardViewStateOf(s.boardDoc(r, b))
+	side := "private"
+	if b.Permission == "public" && (u == nil || !b.MemberOf(u.ID)) {
+		side = "public"
+	}
+	viewKey := func(entry map[string]any) string {
+		slug := strings.TrimSuffix(strings.TrimPrefix(docString(entry, "Class"), "js-open-"), "-view")
+		return "board-view-" + slug
+	}
+	out = slices.DeleteFunc(out, func(entry map[string]any) bool {
+		return !state.shown(viewKey(entry), side)
+	})
+	order := normalizeBoardViewOrder(state.Order)
 	rank := make(map[string]int, len(order))
 	for i, key := range order {
 		rank[key] = i
 	}
 	viewRank := func(entry map[string]any) int {
-		slug := strings.TrimSuffix(strings.TrimPrefix(docString(entry, "Class"), "js-open-"), "-view")
-		if index, ok := rank["board-view-"+slug]; ok {
+		if index, ok := rank[viewKey(entry)]; ok {
 			return index
 		}
 		return len(order)
