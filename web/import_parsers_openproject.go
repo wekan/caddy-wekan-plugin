@@ -511,18 +511,18 @@ func parseOpenProject(data any) (jsObject, error) {
 		t.setDefined("date_started", v, def)
 		v, def = jsLookup(wp, "createdAt")
 		t.setDefined("date_creation", v, def)
-		if updated, err := time.Parse(time.RFC3339Nano, strOf(jsGet(wp, "updatedAt"))); err == nil {
-			t.set("date_modified", jsDate(updated))
-			t.set("openProjectOriginalUpdated", jsGet(wp, "updatedAt"))
+		if updated, ok := readOpenProjectSourceTimestamp(jsGet(wp, "updatedAt")); ok {
+			t.set("date_modified", updated)
+			t.set("openProjectOriginalUpdated", updated)
 		}
-		if received, err := time.Parse(time.RFC3339Nano, strOf(jsGet(wp, "wekanReceivedAt"))); err == nil {
-			t.set("date_received", jsDate(received))
-		}
-		if reminder, err := time.Parse(time.RFC3339Nano, strOf(jsGet(wp, "wekanReminderAt"))); err == nil {
-			t.set("date_reminder", jsDate(reminder))
-		}
-		if end, err := time.Parse(time.RFC3339Nano, strOf(jsGet(wp, "wekanEndAt"))); err == nil {
-			t.set("date_end", jsDate(end))
+		for _, field := range []struct{ source, target string }{
+			{"wekanReceivedAt", "date_received"},
+			{"wekanReminderAt", "date_reminder"},
+			{"wekanEndAt", "date_end"},
+		} {
+			if value, ok := readOpenProjectSourceTimestamp(jsGet(wp, field.source)); ok {
+				t.set(field.target, value)
+			}
 		}
 		switch kind := strOf(jsGet(wp, "wekanCardKind")); kind {
 		case "story", "task":
@@ -714,8 +714,12 @@ func pruneOpenProjectTasks(doc *jsObject, fields []string) {
 		doc.del("openProjectChoiceDefinitions")
 	}
 	groups := map[string][]string{
-		"description":  {"description"},
-		"dates":        {"date_due", "date_started", "date_creation", "date_modified", "openProjectOriginalUpdated", "spent_hours", "spentTime", "due_complete", "dueComplete", "recurrence_interval"},
+		"description": {"description"},
+		"dates": {
+			"date_due", "date_started", "date_creation", "date_modified", "openProjectOriginalUpdated",
+			"date_received", "date_reminder", "date_end", "spent_hours", "spentTime",
+			"due_complete", "dueComplete", "recurrence_interval",
+		},
 		"people":       {"owner_username", "assignees", "requested_by", "watchers"},
 		"subtasks":     {"parent_ref"},
 		"dependencies": {"dependencies"},
@@ -749,6 +753,17 @@ func pruneOpenProjectTasks(doc *jsObject, fields []string) {
 		}
 		tasks[index] = task
 	}
+}
+
+func readOpenProjectSourceTimestamp(value any) (string, bool) {
+	text, ok := value.(string)
+	if !ok || !openProjectSourceTimestamp.MatchString(text) {
+		return "", false
+	}
+	if _, err := time.Parse(time.RFC3339Nano, text); err != nil {
+		return "", false
+	}
+	return text, true
 }
 
 func addOpenProjectSourceFields(custom, scalarTypes *jsObject, wp, links any) {
@@ -824,11 +839,8 @@ func addOpenProjectSourceFields(custom, scalarTypes *jsObject, wp, links any) {
 		{"createdAt", "OpenProject source creation time"},
 		{"updatedAt", "OpenProject last updated"},
 	} {
-		value := strOf(jsGet(wp, field.key))
-		if openProjectSourceTimestamp.MatchString(value) {
-			if _, err := time.Parse(time.RFC3339Nano, value); err == nil {
-				custom.set(field.name, value)
-			}
+		if value, ok := readOpenProjectSourceTimestamp(jsGet(wp, field.key)); ok {
+			custom.set(field.name, value)
 		}
 	}
 	for _, date := range []struct{ key, name string }{{"derivedStartDate", "Derived start date"}, {"derivedDueDate", "Derived due date"}} {

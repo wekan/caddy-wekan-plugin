@@ -582,7 +582,8 @@ func TestJiraImportCommentPageOffset(t *testing.T) {
 
 func TestOpenProjectSourceMetadata(t *testing.T) {
 	input, err := decodeJS([]byte(`{"elements":[
-		{"id":7,"createdAt":"2026-12-01T10:00:00+01:00","wekanCardColor":"#0D9488","wekanDueComplete":false,"spentTime":"PT1H30M","_links":{
+		{"id":7,"createdAt":"2026-12-01T10:00:00+01:00","wekanCardColor":"#0D9488","wekanDueComplete":false,"spentTime":"PT1H30M",
+			"wekanEndAt":"2026-12-01T10:00:00+01:00","wekanReminderAt":"2026-12-01T10:00:00,1Z","_links":{
 			"attachments":{"href":"/api/v3/work_packages/7/attachments"},
 			"author":{"href":"/api/v3/users/2"},
 			"priority":{"title":"High","href":"/api/v3/priorities/3"},
@@ -636,6 +637,17 @@ func TestOpenProjectSourceMetadata(t *testing.T) {
 	if got := jsGet(portable, "OpenProject source attachments path"); got != "/api/v3/work_packages/37/attachments" {
 		t.Errorf("portable attachments path = %v", got)
 	}
+	if got := jsGet(tasks[0], "date_end"); got != "2026-12-01T10:00:00+01:00" {
+		t.Errorf("portable end timestamp = %v", got)
+	}
+	if _, exists := jsLookup(tasks[0], "date_reminder"); exists {
+		t.Error("invalid portable reminder timestamp was retained")
+	}
+	pruneOpenProjectTasks(&doc, []string{"description"})
+	if _, exists := jsLookup(importTasks(doc)[0], "date_end"); exists {
+		t.Error("end timestamp was retained when dates were excluded")
+	}
+
 }
 
 func TestOpenProjectDurationRange(t *testing.T) {
