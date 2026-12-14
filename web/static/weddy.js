@@ -6670,8 +6670,14 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     var view = entry.className.match(/\bjs-open-([a-z-]+)-view\b/);
     if (!view) return;
     event.preventDefault();
+    var destination = new URL(entry.href);
+    var query = new URLSearchParams(location.search);
+    ['columnAgeList', 'columnAgeDays', 'parent'].forEach(function (key) {
+      if (query.has(key)) destination.searchParams.set(key, query.get(key));
+    });
+    function openView() { location.href = destination.href; }
     window.Meteor.callAsync('setBoardView', 'board-view-' + view[1], decodeURIComponent(board[1]))
-      .then(function () { location.href = entry.href; }, function () { location.href = entry.href; });
+      .then(openView, openView);
   });
 
   // WeKan's Scrum views (scrumView.js), drawn by the server (scrum_view.go):
