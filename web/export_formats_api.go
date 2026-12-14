@@ -313,6 +313,25 @@ func externalPositiveField(item extItem, name string) float64 {
 
 // --- OpenProject
 
+func setPlanningDates(fields *jsObject, row map[string]any, startKey, endKey string) {
+	start, end := isoDate(row["plannedStart"]), isoDate(row["plannedEnd"])
+	if start != "" {
+		start = start[:10]
+	}
+	if end != "" {
+		end = end[:10]
+	}
+	if start != "" && end != "" && start > end {
+		return
+	}
+	if start != "" {
+		fields.set(startKey, start)
+	}
+	if end != "" {
+		fields.set(endKey, end)
+	}
+}
+
 func openProjectPlanning(rows []map[string]any, sprint bool) ([]jsObject, map[string]jsObject) {
 	var records []jsObject
 	links := map[string]jsObject{}
@@ -331,12 +350,7 @@ func openProjectPlanning(rows []map[string]any, sprint bool) ([]jsObject, map[st
 		if raw := strOf(row[description]); raw != "" {
 			entry.set("description", jsObject{{"raw", raw}})
 		}
-		if date := isoDate(row["plannedStart"]); date != "" {
-			entry.set("startDate", date[:10])
-		}
-		if date := isoDate(row["plannedEnd"]); date != "" {
-			entry.set(endKey, date[:10])
-		}
+		setPlanningDates(&entry, row, "startDate", endKey)
 		link := jsObject{{"href", fmt.Sprintf("/api/v3/%s/%d", collection, number)}, {"title", name}}
 		if sprint {
 			status, title := "in_planning", "In planning"
@@ -1005,21 +1019,7 @@ func gitLabPlanning(rows []map[string]any, sprint bool) map[string]jsObject {
 			fields.set("description", strOf(row["notes"]))
 			fields.set("state", map[bool]string{true: "closed", false: "active"}[state == "released"])
 		}
-		start, end := isoDate(row["plannedStart"]), isoDate(row["plannedEnd"])
-		if start != "" {
-			start = start[:10]
-		}
-		if end != "" {
-			end = end[:10]
-		}
-		if start == "" || end == "" || start <= end {
-			if start != "" {
-				fields.set("start_date", start)
-			}
-			if end != "" {
-				fields.set("due_date", end)
-			}
-		}
+		setPlanningDates(&fields, row, "start_date", "due_date")
 		result[strOf(row["_id"])] = fields
 	}
 	return result
