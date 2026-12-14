@@ -148,6 +148,7 @@ body.desktop-mode .card-details.card-details-collapsed { inset-block-end: auto; 
     break-inside: avoid;
   }
 }
+.js-card-member-status { margin: 0; }
 .card-members-filter { inline-size: 100%; box-sizing: border-box; }
 @media (min-width: 801px) {
   .pop-over[data-popup="cardMembersPopup"]:has(.js-card-member-list > :nth-child(8)) {

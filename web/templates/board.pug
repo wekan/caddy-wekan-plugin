@@ -1799,6 +1799,7 @@
         a.close-btn.js-close-pop-over(href="#", aria-label="{{t $.L `close`}}") ×
       .content
         input.card-members-filter(type="search", aria-label="{{t $.L `search`}}", placeholder="{{t $.L `search`}}")
+        p.js-card-member-status(role="status", data-empty="{{t $.L `no-results`}}")
         ul.pop-over-list.js-card-member-list
           each bm in .BoardMembers
             li

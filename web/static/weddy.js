@@ -3775,11 +3775,22 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     event.preventDefault();
     openPopOver('edit-profile');
   });
-  up.on('input', '.card-members-filter', function (event, input) {
-    var query = input.value.trim().toLocaleLowerCase();
-    input.closest('.content').querySelectorAll('.js-card-member-list > li').forEach(function (row) {
-      row.hidden = !row.textContent.toLocaleLowerCase().includes(query);
-    });
+  up.compiler('.card-members-filter', function (input) {
+    var content = input.closest('.content');
+    var rows = content.querySelectorAll('.js-card-member-list > li');
+    var status = content.querySelector('.js-card-member-status');
+    function filterMembers() {
+      var query = input.value.trim().toLocaleLowerCase();
+      var hasMatches = false;
+      rows.forEach(function (row) {
+        row.hidden = !row.textContent.toLocaleLowerCase().includes(query);
+        if (!row.hidden) hasMatches = true;
+      });
+      status.textContent = hasMatches ? '' : status.dataset.empty;
+    }
+    input.addEventListener('input', filterMembers);
+    filterMembers();
+    return function () { input.removeEventListener('input', filterMembers); };
   });
   up.on('click', '.js-add-members', function (event) {
     event.preventDefault();
