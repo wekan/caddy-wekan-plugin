@@ -787,7 +787,18 @@ func (s *Server) renderHistory(w http.ResponseWriter, r *http.Request, u *User, 
 				}
 			}
 		}
-		rows = append(rows, historyViewRow{ID: id, Type: tr(lang, historyTypeKey(changeType)),
+		typeKey := historyTypeKey(changeType)
+		document, _ := content["document"].(map[string]any)
+		if changeType == "moved" && docString(row, "entityType") == "checklist" &&
+			docString(row, "group") == "checklists" && document != nil {
+			if row["newContent"] == nil {
+				typeKey = "r-moved-from"
+			} else if row["previousContent"] == nil {
+				typeKey = "r-moved-to"
+			}
+			selectable = false
+		}
+		rows = append(rows, historyViewRow{ID: id, Type: tr(lang, typeKey),
 			Group: historyViewLabel(lang, row, content), Summary: summary, When: when, Author: author, Source: source, Selectable: selectable})
 	}
 	pageN, size, total := res["page"].(int64), res["pageSize"].(int64), res["total"].(int64)
