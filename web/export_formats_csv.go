@@ -709,16 +709,38 @@ func formatPivotalCsv(d extBoard) string {
 	}
 	type iteration struct{ number, start, end string }
 	iterations := map[string]iteration{}
+	reserved := map[string]bool{}
 	for _, sprint := range d.Sprints {
-		if strOf(sprint["state"]) != "cancelled" {
-			start, end := isoDate(sprint["plannedStart"]), isoDate(sprint["plannedEnd"])
-			if start != "" && end != "" && start[:10] > end[:10] {
-				start, end = "", ""
-			}
-			iterations[strOf(sprint["_id"])] = iteration{
-				strconv.Itoa(len(iterations) + 1), monthDayYear(start), monthDayYear(end),
-			}
+		if strOf(sprint["state"]) == "cancelled" {
+			continue
 		}
+		source := asM(sprint["provenance"])
+		number := strOf(source["recordId"])
+		n, err := strconv.ParseUint(number, 10, 53)
+		if source["system"] == "pivotal" && err == nil && n > 0 && strconv.FormatUint(n, 10) == number && !reserved[number] {
+			reserved[number] = true
+			iterations[strOf(sprint["_id"])] = iteration{number: number}
+		}
+	}
+	next := 1
+	for _, sprint := range d.Sprints {
+		if strOf(sprint["state"]) == "cancelled" {
+			continue
+		}
+		id := strOf(sprint["_id"])
+		number := iterations[id].number
+		if number == "" {
+			for reserved[strconv.Itoa(next)] {
+				next++
+			}
+			number = strconv.Itoa(next)
+			next++
+		}
+		start, end := isoDate(sprint["plannedStart"]), isoDate(sprint["plannedEnd"])
+		if start != "" && end != "" && start[:10] > end[:10] {
+			start, end = "", ""
+		}
+		iterations[id] = iteration{number, monthDayYear(start), monthDayYear(end)}
 	}
 	hasIterations := false
 	nOwners, nComments, nTasks := 1, 0, 0
