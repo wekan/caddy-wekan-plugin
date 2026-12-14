@@ -725,6 +725,7 @@ body.is-dragging-checklist-item { user-select: none; -webkit-user-select: none; 
 .minicard-issue-type .fa-bug::before { content: "\1F41E\FE0E"; }
 .minicard-issue-type .fa-bookmark::before { content: "\1F516\FE0E"; }
 .card-kind-badge .fa-book::before { content: "\1F4D5\FE0E"; }
+.minicard .badge-icon > .fa-check-square-o::before,
 .card-kind-badge .fa-check-square-o::before,
 .minicard-issue-type .fa-check-square-o::before { content: "\2611\FE0E"; }
 .minicard-issue-type .fa-level-down::before { content: "\21B3"; }
