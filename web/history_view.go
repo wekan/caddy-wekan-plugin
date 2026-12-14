@@ -790,18 +790,23 @@ func (s *Server) renderHistory(w http.ResponseWriter, r *http.Request, u *User, 
 		}
 		if docString(row, "group") == "position" {
 			boardID := docString(row, "boardId")
-			listTitle := func(snapshot map[string]any) string {
-				listID, snapshotBoard := docString(snapshot, "listId"), docString(snapshot, "boardId")
-				if (snapshotBoard == "" || snapshotBoard == boardID) && validID(boardID) && validID(listID) {
-					list := s.findDoc(r.Context(), "lists", bson.M{"_id": eq(listID), "boardId": eq(boardID)})
-					return orDefault(docString(list, "title"), listID)
+			nameOf := func(snapshot map[string]any, field, collection string) string {
+				id, snapshotBoard := docString(snapshot, field), docString(snapshot, "boardId")
+				if (snapshotBoard == "" || snapshotBoard == boardID) && validID(boardID) && validID(id) {
+					container := s.findDoc(r.Context(), collection, bson.M{"_id": eq(id), "boardId": eq(boardID)})
+					return orDefault(docString(container, "title"), id)
 				}
-				return listID
+				return id
 			}
 			before, _ := row["previousContent"].(map[string]any)
-			destination := listTitle(content)
-			if source := listTitle(before); source != "" && destination != "" &&
-				docString(before, "listId") != docString(content, "listId") {
+			destination := nameOf(content, "listId", "lists")
+			if docString(before, "listId") == docString(content, "listId") {
+				oldLane, newLane := docString(before, "swimlaneId"), docString(content, "swimlaneId")
+				if oldLane != "" && newLane != "" && oldLane != newLane {
+					destination = nameOf(before, "swimlaneId", "swimlanes") + " → " +
+						nameOf(content, "swimlaneId", "swimlanes")
+				}
+			} else if source := nameOf(before, "listId", "lists"); source != "" && destination != "" {
 				destination = source + " → " + destination
 			}
 			summary = historyMoveSummary(destination, docString(content, "lastMoveReason"))
