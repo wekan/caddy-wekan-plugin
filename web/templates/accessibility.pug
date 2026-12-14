@@ -1,0 +1,7 @@
+main.accessibility-page
+  h1 {{.Title}}
+  .accessibility-page-content
+    if .Message
+      | {{.Message}}
+    else
+      .viewer {{viewer .Body $.TextPolicy}}

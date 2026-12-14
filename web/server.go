@@ -335,6 +335,28 @@ func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	s.mux.ServeHTTP(w, r)
 }
 
+func (s *Server) accessibilityPage(w http.ResponseWriter, r *http.Request, u *User) {
+	var settings struct {
+		Enabled bool
+		Title   string
+		Body    string
+	}
+	_ = s.db.Collection("accessibilitySettings").FindOne(r.Context(), bson.M{}).Decode(&settings)
+	lang := languageOf(r, u).Tag
+	message := tr(lang, "accessibility-info-not-added-yet")
+	if message == "accessibility-info-not-added-yet" {
+		message = "Accessibility info has not been added yet"
+	}
+	data := map[string]any{"Title": tr(lang, "accessibility"), "User": u, "Message": message}
+	if settings.Enabled {
+		data["Title"] = orDefault(settings.Title, tr(lang, "accessibility"))
+		data["Body"] = orDefault(settings.Body, tr(lang, "accessibility-content"))
+		data["Message"] = ""
+	}
+	w.Header().Set("Cache-Control", "private, no-store")
+	s.render(w, r, "accessibility", http.StatusOK, data)
+}
+
 func (s *Server) supportPage(w http.ResponseWriter, r *http.Request, u *User) {
 	var settings struct {
 		Enabled bool   `bson:"supportPageEnabled"`
@@ -383,6 +405,7 @@ func (s *Server) routes() {
 	static, _ := fs.Sub(staticFiles, "static")
 	m.Handle("GET /static/", http.StripPrefix("/static/", http.FileServerFS(static)))
 	m.HandleFunc("GET /healthz", s.healthProbe)
+	m.HandleFunc("GET /accessibility", s.page(s.accessibilityPage))
 	m.HandleFunc("GET /support", s.pageWithGuest(s.supportPage, true))
 	m.HandleFunc("GET /sign-in", s.signInPage)
 	m.HandleFunc("POST /sign-in", s.signIn)
