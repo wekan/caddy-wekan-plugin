@@ -126,6 +126,10 @@ func renderWordThumbnail(input io.Reader) ([]byte, string, error) {
 	if err != nil {
 		return nil, "", err
 	}
+	return renderOfficeTextThumbnail(text)
+}
+
+func renderOfficeTextThumbnail(text string) ([]byte, string, error) {
 	var rows []string
 	var row []rune
 	field := false
@@ -170,6 +174,6 @@ func renderWordThumbnail(input io.Reader) ([]byte, string, error) {
 		d.DrawString(line)
 	}
 	var output bytes.Buffer
-	err = png.Encode(&output, img)
+	err := png.Encode(&output, img)
 	return output.Bytes(), "image/png", err
 }

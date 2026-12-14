@@ -374,7 +374,8 @@ func (s *Server) serveAttachmentThumbnail(w http.ResponseWriter, r *http.Request
 		return
 	}
 	pdf, dxf, word, excel := isPDFAttachment(a), a.DXFThumbnail(), a.WordThumbnail(), a.ExcelThumbnail()
-	if !pdf && !dxf && !word && !excel && !canThumbnail(a) {
+	powerPoint := a.PowerPointThumbnail()
+	if !pdf && !dxf && !word && !excel && !powerPoint && !canThumbnail(a) {
 		http.Error(w, "No thumbnail for this attachment", http.StatusNotFound)
 		return
 	}
@@ -397,12 +398,14 @@ func (s *Server) serveAttachmentThumbnail(w http.ResponseWriter, r *http.Request
 			data, typ, err = renderWordThumbnail(f)
 		} else if excel {
 			data, typ, err = renderExcelThumbnail(f)
+		} else if powerPoint {
+			data, typ, err = renderPowerPointThumbnail(f)
 		} else {
 			data, typ, err = renderThumbnail(f, thumbnailFormatHint(a), true)
 		}
 		f.Close()
 		if err != nil {
-			if pdf || dxf || word || excel {
+			if pdf || dxf || word || excel || powerPoint {
 				http.NotFound(w, r)
 				return
 			}
