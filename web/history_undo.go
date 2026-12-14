@@ -183,7 +183,7 @@ func (s *Server) currentHistoryContent(ctx context.Context, row map[string]any) 
 					return nil
 				}
 				v, present := plain(d).(map[string]any)[field]
-				return historyContent(field, v, present || (field == "dueAt" && docString(row, "group") == "checklists"))
+				return historyContent(field, v, present || ((field == "dueAt" || field == "assigneeId") && docString(row, "group") == "checklists"))
 			}
 		}
 	}
@@ -232,7 +232,24 @@ func (s *Server) replayHistoryRow(ctx context.Context, u *User, row map[string]a
 	var setting string
 	switch field {
 	case "assigneeId":
-		return false, nil
+		if docString(row, "entityType") != "checklistItem" || docString(row, "group") != "checklists" {
+			return false, nil
+		}
+		side := "newContent"
+		if direction == "undo" {
+			side = "previousContent"
+		}
+		snapshot, _ := row[side].(map[string]any)
+		if id := docString(snapshot, "value"); id != "" {
+			board, err := s.historyBoardWrite(ctx, u, docString(row, "boardId"))
+			if err != nil {
+				return false, err
+			}
+			if !validID(id) || !board.MemberOf(id) {
+				return false, nil
+			}
+		}
+		return s.applyHistoryRow(ctx, row, direction), nil
 	case "cardDependencies":
 		return s.replayDependencyHistory(ctx, u, row, direction)
 	case "requesters":
@@ -579,6 +596,36 @@ func (s *Server) applyHistoryRow(ctx context.Context, row map[string]any, direct
 					return false
 				}
 				filter[field] = expected
+			}
+		}
+		if field == "assigneeId" && coll == "checklistItems" {
+			if docString(row, "group") != "checklists" || !validID(docString(row, "cardId")) {
+				return false
+			}
+			id, stringValue := value.(string)
+			if value != nil && !stringValue {
+				return false
+			}
+			filter["cardId"] = eq(docString(row, "cardId"))
+			if id == "" {
+				update = bson.M{"$unset": bson.M{field: ""}}
+			}
+			if direction != "restore" {
+				side := "previousContent"
+				if direction == "undo" {
+					side = "newContent"
+				}
+				snapshot, _ := row[side].(map[string]any)
+				expected, ok := historyValue(snapshot)
+				expectedID, stringValue := expected.(string)
+				if !ok || snapshot["field"] != field || (expected != nil && !stringValue) {
+					return false
+				}
+				if expectedID == "" {
+					filter[field] = bson.M{"$in": bson.A{nil, ""}}
+				} else {
+					filter[field] = eq(expectedID)
+				}
 			}
 		}
 		if unsetDate {

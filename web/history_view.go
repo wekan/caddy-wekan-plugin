@@ -709,7 +709,7 @@ func (s *Server) renderHistory(w http.ResponseWriter, r *http.Request, u *User, 
 			}
 			summary = historyMoveSummary(destination, docString(content, "lastMoveReason"))
 		}
-		selectable := docString(content, "field") != "assigneeId"
+		selectable := true
 		if listWipHistoryRow(row) {
 			board := boardOf(docString(row, "boardId"))
 			selectable = board != nil && board.AdminOf(u.ID)
