@@ -666,6 +666,31 @@ func parseOpenProject(data any) (jsObject, error) {
 			columns = append(columns, column)
 		}
 	}
+	settingsByTitle := map[string]jsObject{}
+	listColors, _ := jsGet(data, "wekanListColors").([]any)
+	for _, entry := range listColors {
+		title := strOf(jsGet(entry, "title"))
+		settings := settingsByTitle[title]
+		if color := importedColor(jsGet(entry, "color"), allowedColors); color != "" {
+			settings.set("color", color)
+		}
+		if inherit, ok := jsGet(entry, "cardsUseListColor").(bool); ok {
+			settings.set("cardsUseListColor", inherit)
+		}
+		settingsByTitle[title] = settings
+	}
+	listLimits, _ := jsGet(data, "wekanListLimits").([]any)
+	for _, entry := range listLimits {
+		if value, ok := jsGet(entry, "value").(float64); ok && value >= 1 && value <= 9007199254740991 {
+			title := strOf(jsGet(entry, "title"))
+			settings := settingsByTitle[title]
+			settings.set("wipLimit", jsObject{{"value", value}, {"enabled", jsGet(entry, "enabled") == true}, {"soft", jsGet(entry, "soft") == true}})
+			settingsByTitle[title] = settings
+		}
+	}
+	for i, entry := range columns {
+		columns[i] = append(entry.(jsObject), settingsByTitle[strOf(jsGet(entry, "title"))]...)
+	}
 	doc := importDoc(name, columns, tasks, []any{}, []any{})
 	if len(choiceDefinitions) > 0 {
 		doc.set("openProjectChoiceDefinitions", choiceDefinitions)
@@ -690,19 +715,38 @@ func parseOpenProject(data any) (jsObject, error) {
 		}
 	}
 	lanes := []any{}
+	laneColors := map[string]string{}
+	colorEntries, _ := jsGet(data, "wekanSwimlaneColors").([]any)
+	for _, entry := range colorEntries {
+		if color := importedColor(jsGet(entry, "color"), allowedColors); color != "" {
+			laneColors[strOf(jsGet(entry, "title"))] = color
+		}
+	}
 	for _, lane := range laneNames {
-		lanes = append(lanes, jsObject{{"name", lane}})
+		row := jsObject{{"name", lane}}
+		if color := laneColors[lane]; color != "" {
+			row.set("color", color)
+		}
+		lanes = append(lanes, row)
 	}
 	doc.set("swimlanes", lanes)
-	for _, field := range []struct{ source, target string }{
-		{"wekanSwimlaneColors", "openproject_swimlane_colors"},
-		{"wekanListColors", "openproject_list_colors"},
-		{"wekanBoardLabels", "openproject_board_labels"},
-		{"wekanListLimits", "openproject_list_limits"},
-	} {
-		if rows, ok := jsGet(data, field.source).([]any); ok && len(rows) > 0 {
-			doc.set(field.target, rows)
+	labels, _ := jsGet(data, "wekanBoardLabels").([]any)
+	boardLabels := []any{}
+	seenLabels := map[string]bool{}
+	for _, entry := range labels {
+		name, ok := jsGet(entry, "name").(string)
+		if !ok || jsTrim(name) == "" || seenLabels[name] {
+			continue
 		}
+		seenLabels[name] = true
+		color := importedColor(jsGet(entry, "color"), allowedColors)
+		if color == "" {
+			color = "black"
+		}
+		boardLabels = append(boardLabels, jsObject{{"name", name}, {"color", color}})
+	}
+	if len(boardLabels) > 0 {
+		doc.set("boardLabels", boardLabels)
 	}
 
 	openProjectImportPlanning(&doc, elements, tasks, data)

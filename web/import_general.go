@@ -191,7 +191,11 @@ func (s *Server) importGeneral(ctx context.Context, u *User, doc any, source str
 	sourceColors, _ := jsGet(doc, "label_colors").(jsObject)
 	b.Labels = nil
 	labelTasks := tasks
-	if labels, ok := jsGet(doc, source+"_board_labels").([]any); (source == "openproject" || source == "jira") && ok {
+	labelKey := "jira_board_labels"
+	if source == "openproject" {
+		labelKey = "boardLabels"
+	}
+	if labels, ok := jsGet(doc, labelKey).([]any); (source == "openproject" || source == "jira") && ok {
 		tags := []any{}
 		for _, label := range labels {
 			if name := strOf(jsGet(label, "name")); strings.TrimSpace(name) != "" {
@@ -271,6 +275,12 @@ func (s *Server) importGeneral(ctx context.Context, u *User, doc any, source str
 		return colors
 	}
 	laneColors := containerColors("openproject_swimlane_colors")
+	if source == "openproject" {
+		lanes, _ := jsGet(doc, "swimlanes").([]any)
+		for _, lane := range lanes {
+			laneColors[strOf(jsGet(lane, "name"))] = strOf(jsGet(lane, "color"))
+		}
+	}
 	for n, name := range importNames(doc, "swimlanes", []string{"name", "title"}, []string{"swimlane_name", "swimlane"}, "Default") {
 		id := randomID()
 		lane := bson.M{"_id": id, "archived": false, "boardId": b.ID, // inserted, not a filter
@@ -327,6 +337,19 @@ func (s *Server) importGeneral(ctx context.Context, u *User, doc any, source str
 			}
 		}
 	}
+	if source == "openproject" {
+		entries, _ := jsGet(doc, "columns").([]any)
+		for _, entry := range entries {
+			title := strOf(jsGet(entry, "title"))
+			listColors[title] = strOf(jsGet(entry, "color"))
+			if inherit, ok := jsGet(entry, "cardsUseListColor").(bool); ok {
+				cardListColors[title] = inherit
+			}
+			if limit, ok := jsGet(entry, "wipLimit").(jsObject); ok {
+				listLimits[title] = bson.M{"value": jsGet(limit, "value"), "enabled": jsGet(limit, "enabled"), "soft": jsGet(limit, "soft")}
+			}
+		}
+	}
 	listFlow := map[string]bson.M{}
 	if rows, ok := jsGet(doc, "jira_list_flow").([]any); source == "jira" && ok {
 		for _, row := range rows {
@@ -350,9 +373,9 @@ func (s *Server) importGeneral(ctx context.Context, u *User, doc any, source str
 		}
 		if color := listColors[name]; color != "" {
 			list["color"] = color
-			if inherit, present := cardListColors[name]; present {
-				list["cardsUseListColor"] = inherit
-			}
+		}
+		if inherit, present := cardListColors[name]; present && (source == "openproject" || listColors[name] != "") {
+			list["cardsUseListColor"] = inherit
 		}
 		if limit := listLimits[name]; limit != nil {
 			list["wipLimit"] = limit

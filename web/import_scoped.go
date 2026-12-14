@@ -1182,7 +1182,7 @@ func scopedExternalTaskDocument(parsed jsObject, want exportWant) map[string]any
 		}
 	}
 	labelColors := map[string]string{}
-	for _, source := range []string{"jira_board_labels", "openproject_board_labels"} {
+	for _, source := range []string{"jira_board_labels", "boardLabels"} {
 		if rows, ok := jsGet(parsed, source).([]any); ok {
 			for _, row := range rows {
 				labelColors[strOf(jsGet(row, "name"))] = importedColor(jsGet(row, "color"), allowedColors)
