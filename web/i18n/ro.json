@@ -1671,6 +1671,8 @@
   "deletePokerPopup-title": "Ștergeți Planning Poker?",
   "card-edit-voting": "Editează votul",
   "vote-public": "Afișează cine a votat și ce",
+  "deleteVotePopup-title": "Ștergeți votul?",
+  "vote-delete-pop": "Ștergerea este permanentă. Veți pierde toate acțiunile asociate acestui vot.",
   "poker-delete-pop": "Ștergerea este permanentă. Veți pierde toate acțiunile asociate acestui Planning Poker.",
   "poker-finish": "Încheie",
   "poker-replay": "Reia",

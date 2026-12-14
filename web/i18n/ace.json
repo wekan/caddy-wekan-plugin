@@ -1671,6 +1671,8 @@
   "deletePokerPopup-title": "Hapus Planning Poker?",
   "card-edit-voting": "Sunting voting",
   "vote-public": "Peuleumah soe nyang pileh peue",
+  "deleteVotePopup-title": "Hapus voting?",
+  "vote-delete-pop": "Meunyoe geuhapus, hana jeuet geupeuwoe lom. Mandum tindakan nyang na hubongan ngon voting nyoe akan gadeoh.",
   "poker-delete-pop": "Meunyoe geuhapus, hana jeuet geupeuwoe lom. Mandum tindakan nyang na hubongan ngon Planning Poker nyoe akan gadeoh.",
   "poker-finish": "Tamat",
   "poker-replay": "Ulang lom",

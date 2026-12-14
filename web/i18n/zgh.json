@@ -1671,6 +1671,8 @@
   "deletePokerPopup-title": "ⴽⴽⵙ Planning Poker ⴰⴷ?",
   "card-edit-voting": "ⵙⵏⴼⵍ ⴰⵙⵜⴰⵢ",
   "vote-public": "ⵓⵜⵍⵍⴰ ⵍⵍⵉ ⴰⵙⵏⴼⵍ",
+  "deleteVotePopup-title": "ⴽⴽⵙ ⴰⵙⵜⴰⵢ?",
+  "vote-delete-pop": "ⵓⵔ ⵜⵣⵎⵔⴷ ⴰⴷ ⵜⵔⴰⵔⴷ ⴷ ⴰⵢⴰ. ⵔⴰⴷ ⵜⵜⵓⴽⴽⵙⵏⵜ ⵜⵉⴳⴰⵡⵉⵏ ⴰⴽⴽⵯ ⵏ ⵡⴰⵙⵜⴰⵢ ⴰⴷ.",
   "poker-delete-pop": "ⵓⵔ ⵜⵣⵎⵔⴷ ⴰⴷ ⵜⵔⴰⵔⴷ ⴷ ⴰⵢⴰ. ⵔⴰⴷ ⵜⵜⵓⴽⴽⵙⵏⵜ ⵜⵉⴳⴰⵡⵉⵏ ⴰⴽⴽⵯ ⵏ Planning Poker ⴰⴷ.",
   "poker-finish": "ⵙⵎⴷ",
   "poker-replay": "ⴰⵍⵙ",

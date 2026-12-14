@@ -1671,6 +1671,8 @@
   "deletePokerPopup-title": "Cima i-poker yokucwangcisa?",
   "card-edit-voting": "Hlela ukuvota",
   "vote-public": "Bonisa ukuba ngubani ovotele ntoni",
+  "deleteVotePopup-title": "Cima ivoti?",
+  "vote-delete-pop": "Ukucima kusisigxina. Uya kuphulukana nazo zonke izenzo ezinxulumene nale voti.",
   "poker-delete-pop": "Ukucima kusisigxina. Uya kuphulukana nazo zonke izenzo ezinxulumene nale poker yokucwangcisa.",
   "poker-finish": "Gqiba",
   "poker-replay": "Phinda udlale",

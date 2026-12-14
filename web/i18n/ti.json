@@ -1671,6 +1671,8 @@
   "deletePokerPopup-title": "Planning Poker ይሰረዝ?",
   "card-edit-voting": "ድምጺ ምሃብ ቀይር",
   "vote-public": "መን እንታይ ከምዝመረጸ ኣርኢ",
+  "deleteVotePopup-title": "ድምጺ ይሰረዝ?",
+  "vote-delete-pop": "ምስራዝ ቀዋሚ እዩ። ኩሎም ምስዚ ድምጺ ዝተኣሳሰሩ ተግባራት ክትስእን ኢኻ።",
   "poker-delete-pop": "ምስራዝ ቀዋሚ እዩ። ኩሎም ምስዚ Planning Poker ዝተኣሳሰሩ ተግባራት ክትስእን ኢኻ።",
   "poker-finish": "ወድእ",
   "poker-replay": "ደጊምካ ኣጻውት",

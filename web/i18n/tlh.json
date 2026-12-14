@@ -1674,6 +1674,8 @@
   "deletePokerPopup-title": "Qu' nabmeH Poker Qaw''a'?",
   "card-edit-voting": "wIvmeH mIw choH",
   "vote-public": "nuq wIv 'Iv 'e' 'ang",
+  "deleteVotePopup-title": "wIvmeH mIw Qaw''a'?",
+  "vote-delete-pop": "Qaw'lu'DI' ratlhbe'. Hoch wIvvam ta'mey DachIl.",
   "poker-delete-pop": "Qaw'lu'DI' ratlhbe'. Hoch Qu' nabmeH Pokervam ta'mey DachIl.",
   "poker-finish": "rInmoH",
   "poker-replay": "Qujqa'",

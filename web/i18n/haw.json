@@ -1671,6 +1671,8 @@
   "deletePokerPopup-title": "holoi palananinaka pokela?",
   "card-edit-voting": "hoʻoponopono lokinaka",
   "vote-public": "hōʻike waho lokeka wahaka",
+  "deleteVotePopup-title": "holoi loke?",
+  "vote-delete-pop": "kelekinaka he pelamanenaka. ʻoe wilala loke a pau nā hana akakokiakeka me kēia loke.",
   "poker-delete-pop": "kelekinaka he pelamanenaka. ʻoe wilala loke a pau nā hana akakokiakeka me kēia palananinaka pokela.",
   "poker-finish": "pinika",
   "poker-replay": "lepalawa",

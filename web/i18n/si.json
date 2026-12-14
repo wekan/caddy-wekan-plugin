@@ -1671,6 +1671,8 @@
   "deletePokerPopup-title": "Planning Poker මකා දමන්නද?",
   "card-edit-voting": "ඡන්දය සංස්කරණය කරන්න",
   "vote-public": "කවුරුන් කුමකට ඡන්දය දුන්නේද පෙන්වන්න",
+  "deleteVotePopup-title": "ඡන්දය මකා දමන්නද?",
+  "vote-delete-pop": "මකා දැමීම ස්ථිරයි. මෙම ඡන්දයට සම්බන්ධ සියලු ක්‍රියා ඔබට අහිමි වේ.",
   "poker-delete-pop": "මකා දැමීම ස්ථිරයි. මෙම Planning Poker වෙත සම්බන්ධ සියලු ක්‍රියා ඔබට අහිමි වේ.",
   "poker-finish": "අවසන් කරන්න",
   "poker-replay": "නැවත ධාවනය කරන්න",

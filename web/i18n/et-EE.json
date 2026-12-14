@@ -1671,6 +1671,8 @@
   "deletePokerPopup-title": "Kustutada planeerimise pokker?",
   "card-edit-voting": "Hääletuse muutmine",
   "vote-public": "Näita, kes mida hääletas",
+  "deleteVotePopup-title": "Hääletuse kustutamine?",
+  "vote-delete-pop": "Kustutamine on püsiv. Te kaotate kõik selle häälega seotud tegevused.",
   "poker-delete-pop": "Kustutamine on püsiv. Te kaotate kõik selle planeerimispokkeriga seotud tegevused.",
   "poker-finish": "Lõpeta",
   "poker-replay": "Kordus",

@@ -1671,6 +1671,8 @@
   "deletePokerPopup-title": "Planning Poker ይደምሰስ?",
   "card-edit-voting": "ድምጺ ምሃብ አስነ",
   "vote-public": "መን ንምንታይ ድምጺ ከምዝሃበ ኣርኢ",
+  "deleteVotePopup-title": "ድምጺ ይደምሰስ?",
+  "vote-delete-pop": "ምድምሳስ ቀዋሚ እዩ። ምስዚ ድምጺ ዝተተሓሓዙ ኩሎም ትግባራት ክጠፍኡ እዮም።",
   "poker-delete-pop": "ምድምሳስ ቀዋሚ እዩ። ምስዚ Planning Poker ዝተተሓሓዙ ኩሎም ትግባራት ክጠፍኡ እዮም።",
   "poker-finish": "አትመም",
   "poker-replay": "ዳግም ኣጻውት",

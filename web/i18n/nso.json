@@ -1671,6 +1671,8 @@
   "deletePokerPopup-title": "Phumola Planning Poker?",
   "card-edit-voting": "Rulaganya go bouta",
   "vote-public": "Bontšha gore mang o boutetše eng",
+  "deleteVotePopup-title": "Phumola bouto?",
+  "vote-delete-pop": "Go phumola ke ga sa ruri. O tla lahlegelwa ke ditiro ka moka tše di amanago le bouto ye.",
   "poker-delete-pop": "Go phumola ke ga sa ruri. O tla lahlegelwa ke ditiro ka moka tše di amanago le Planning Poker ye.",
   "poker-finish": "Fetša",
   "poker-replay": "Bapala gape",

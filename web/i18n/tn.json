@@ -1671,6 +1671,8 @@
   "deletePokerPopup-title": "Phumola Planning Poker?",
   "card-edit-voting": "Fetola go tlhopha",
   "vote-public": "Bontsha gore mang o tlhophile eng",
+  "deleteVotePopup-title": "Phumola tlhopho?",
+  "vote-delete-pop": "Go phumola ke ga leruri. O tla latlhegelwa ke ditiro tsotlhe tse di amanang le tlhopho eno.",
   "poker-delete-pop": "Go phumola ke ga leruri. O tla latlhegelwa ke ditiro tsotlhe tse di amanang le Planning Poker eno.",
   "poker-finish": "Fetsa",
   "poker-replay": "Tshameka gape",

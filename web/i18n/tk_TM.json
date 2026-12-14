@@ -1671,6 +1671,8 @@
   "deletePokerPopup-title": "Poker meýilleşdirişini pozuň?",
   "card-edit-voting": "Ses berişligi redaktirläň",
   "vote-public": "Kimiň ses berendigini görkeziň",
+  "deleteVotePopup-title": "Ses bermegi pozuň?",
+  "vote-delete-pop": "Öçürmek hemişelikdir. Bu ses bermek bilen baglanyşykly ähli hereketleri ýitirersiňiz.",
   "poker-delete-pop": "Öçürmek hemişelikdir. Bu meýilleşdiriji poker bilen baglanyşykly ähli hereketleri ýitirersiňiz.",
   "poker-finish": "Tamamla",
   "poker-replay": "Gaýtalama",

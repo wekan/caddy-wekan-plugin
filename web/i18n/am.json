@@ -1671,6 +1671,8 @@
   "deletePokerPopup-title": "የእቅድ ፖከሩን መሰረዝ?",
   "card-edit-voting": "ድምፅ መስጠትን አርትዕ",
   "vote-public": "ማን ምን እንደመረጠ አሳይ",
+  "deleteVotePopup-title": "ድምፁን መሰረዝ?",
+  "vote-delete-pop": "መሰረዝ ቋሚ ነው። ከዚህ ድምፅ ጋር የተያያዙ ሁሉንም ድርጊቶች ያጣሉ።",
   "poker-delete-pop": "መሰረዝ ቋሚ ነው። ከዚህ የእቅድ ፖከር ጋር የተያያዙ ሁሉንም ድርጊቶች ያጣሉ።",
   "poker-finish": "ጨርስ",
   "poker-replay": "እንደገና አጫውት",

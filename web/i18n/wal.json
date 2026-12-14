@@ -1671,6 +1671,8 @@
   "deletePokerPopup-title": "Planning poker xayssane?",
   "card-edit-voting": "Doorettaa laamma",
   "vote-public": "Oonee aybaa doorido bessa",
+  "deleteVotePopup-title": "Doorettaa xayssane?",
+  "vote-delete-pop": "Xayssiyoogee merinaassa. Ha doorettaara gaittida oosota ubbaa dhayssana.",
   "poker-delete-pop": "Xayssiyoogee merinaassa. Ha planning poker-aara gaittida oosota ubbaa dhayssana.",
   "poker-finish": "Wurssa",
   "poker-replay": "Zaarada oottissa",

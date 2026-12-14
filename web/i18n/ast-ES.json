@@ -1671,6 +1671,8 @@
   "deletePokerPopup-title": "¿Eliminar el Planning Poker?",
   "card-edit-voting": "Editar votación",
   "vote-public": "Mostrar quien voto que",
+  "deleteVotePopup-title": "¿Borrar voto?",
+  "vote-delete-pop": "La eliminación ye permanente. Vas perder toles aiciones asociaes a esta votación.",
   "poker-delete-pop": "La eliminación ye permanente. Vas perder toles aiciones asociaes a esti Planning Poker.",
   "poker-finish": "Finalizado",
   "poker-replay": "Reproducir",

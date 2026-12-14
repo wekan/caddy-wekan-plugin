@@ -1671,6 +1671,8 @@
   "deletePokerPopup-title": "Tanggalin planning poker?",
   "card-edit-voting": "I-edit pagboto",
   "vote-public": "Ipakita sino voted ano",
+  "deleteVotePopup-title": "Tanggalin boto?",
+  "vote-delete-pop": "Pagtanggal ay permanente. Ikaw ay lose lahat mga aksyon associated gamit ito boto.",
   "poker-delete-pop": "Pagtanggal ay permanente. Ikaw ay lose lahat mga aksyon associated gamit ito planning poker.",
   "poker-finish": "Tapusin",
   "poker-replay": "Ulitin",

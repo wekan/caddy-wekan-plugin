@@ -1671,6 +1671,8 @@
   "deletePokerPopup-title": "Dilemel ar poker steuñviñ ?",
   "card-edit-voting": "Kemmañ ar vot",
   "vote-public": "Diskouez piv en deus votet petra",
+  "deleteVotePopup-title": "Dilemel ar vot ?",
+  "vote-delete-pop": "Peurbad eo an dilemel. Koll a reot an holl oberoù stag ouzh ar vot-mañ.",
   "poker-delete-pop": "Peurbad eo an dilemel. Koll a reot an holl oberoù stag ouzh ar Planning Poker-mañ.",
   "poker-finish": "Echuiñ",
   "poker-replay": "Adkargaet",

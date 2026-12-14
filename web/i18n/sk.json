@@ -1671,6 +1671,8 @@
   "deletePokerPopup-title": "Odstrániť plánovací poker?",
   "card-edit-voting": "Upraviť hlasovanie",
   "vote-public": "Zobraziť, kto ako hlasoval",
+  "deleteVotePopup-title": "Odstrániť hlas?",
+  "vote-delete-pop": "Vymazanie je trvalé. Stratíte všetky akcie spojené s týmto hlasovaním.",
   "poker-delete-pop": "Vymazanie je trvalé. Stratíte všetky akcie spojené s týmto plánovacím pokerom.",
   "poker-finish": "Hotovo",
   "poker-replay": "Zopakovať",

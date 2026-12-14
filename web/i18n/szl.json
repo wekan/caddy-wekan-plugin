@@ -1671,6 +1671,8 @@
   "deletePokerPopup-title": "Usunąć planning pokera?",
   "card-edit-voting": "Edytuj głosowanie",
   "vote-public": "Pokoż, kto głosował na ôbrane opcje",
+  "deleteVotePopup-title": "Usunąć głos?",
+  "vote-delete-pop": "Usunięcie je nieodwracalne. Stracisz wszyskie zdarzenia związane z tym głosowaniem.",
   "poker-delete-pop": "Usunięcie je permanentne. Utracisz wszyskie akcje powiązane z tym planning pokerem.",
   "poker-finish": "Koniec",
   "poker-replay": "Uruchom zaś",

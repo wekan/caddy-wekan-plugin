@@ -1671,6 +1671,8 @@
   "deletePokerPopup-title": "Planning Poker བཏོན་ག?",
   "card-edit-voting": "ཚོགས་རྒྱན་ཞུན་དག་འབད།",
   "vote-public": "ག་གིས་ག་ཅི་ལུ་ཚོགས་རྒྱན་བཙུགས་ཡོདཔ་སྟོན།",
+  "deleteVotePopup-title": "ཚོགས་རྒྱན་བཏོན་ག?",
+  "vote-delete-pop": "བཏོན་པ་ཅིན་རྟག་བརྟན་ཨིན། ཚོགས་རྒྱན་འདི་དང་འབྲེལ་བའི་བྱ་བ་ཆ་མཉམ་བྱང་འོང་།",
   "poker-delete-pop": "བཏོན་པ་ཅིན་རྟག་བརྟན་ཨིན། Planning Poker འདི་དང་འབྲེལ་བའི་བྱ་བ་ཆ་མཉམ་བྱང་འོང་།",
   "poker-finish": "མཇུག་བསྡུ།",
   "poker-replay": "ལོག་རྩེ།",

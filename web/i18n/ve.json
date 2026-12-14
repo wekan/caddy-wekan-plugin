@@ -1671,6 +1671,8 @@
   "deletePokerPopup-title": "Bvisa Planning Poker?",
   "card-edit-voting": "Khwinisa u vouta",
   "vote-public": "Sumbedzani uri ndi nnyi o vouthelaho mini",
+  "deleteVotePopup-title": "Bvisa vouthu?",
+  "vote-delete-pop": "U bvisa ndi ha tshoṱhe. Ni ḓo xelelwa nga nyito dzoṱhe dzi elanaho na iyi vouthu.",
   "poker-delete-pop": "U bvisa ndi ha tshoṱhe. Ni ḓo xelelwa nga nyito dzoṱhe dzi elanaho na Planning Poker iyi.",
   "poker-finish": "Fhedza",
   "poker-replay": "Dovha u tamba",

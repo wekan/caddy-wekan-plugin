@@ -1671,6 +1671,8 @@
   "deletePokerPopup-title": "Sihkutgo Planning Poker?",
   "card-edit-voting": "Rievdat jienasteami",
   "vote-public": "Čájet gii jienastii maid",
+  "deleteVotePopup-title": "Sihkutgo jienasteami?",
+  "vote-delete-pop": "Sihkkun lea bistevaš. Massát buot doaimmaid mat gullot dán jienasteapmái.",
   "poker-delete-pop": "Sihkkun lea bistevaš. Massát buot doaimmaid mat gullot dán Planning Pokerii.",
   "poker-finish": "Loahpat",
   "poker-replay": "Speala ođđasit",

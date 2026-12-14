@@ -1671,6 +1671,8 @@
   "deletePokerPopup-title": "Planning Poker मेटावल जाव?",
   "card-edit-voting": "मतदान बदलीं",
   "vote-public": "के का मत दिहल, देखाईं",
+  "deleteVotePopup-title": "मतदान मेटावल जाव?",
+  "vote-delete-pop": "मेटावल स्थायी बा। एह मतदान से जुड़ल सभ कार्रवाई मिट जाई।",
   "poker-delete-pop": "मेटावल स्थायी बा। एह Planning Poker से जुड़ल सभ कार्रवाई मिट जाई।",
   "poker-finish": "पूरा करीं",
   "poker-replay": "फेर खेलीं",

@@ -1671,6 +1671,8 @@
   "deletePokerPopup-title": "A share Planning Poker?",
   "card-edit-voting": "Gyara jefa ƙuri'a",
   "vote-public": "Nuna wanda ya zaɓi me",
+  "deleteVotePopup-title": "A share ƙuri'a?",
+  "vote-delete-pop": "Sharewa na dindindin ne. Za ka rasa duk ayyukan da ke da alaƙa da wannan ƙuri'a.",
   "poker-delete-pop": "Sharewa na dindindin ne. Za ka rasa duk ayyukan da ke da alaƙa da wannan Planning Poker.",
   "poker-finish": "Kammala",
   "poker-replay": "Sake kunnawa",

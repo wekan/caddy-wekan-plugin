@@ -1671,6 +1671,8 @@
   "deletePokerPopup-title": "Sangula planning poker?",
   "card-edit-voting": "Kyusa voting",
   "vote-public": "Laga who voted ki",
+  "deleteVotePopup-title": "Sangula vote?",
+  "vote-delete-pop": "Deleting kiri permanent. Ggwe kijja lose byonna ebikolwa associated na kino vote.",
   "poker-delete-pop": "Deleting kiri permanent. Ggwe kijja lose byonna ebikolwa associated na kino planning poker.",
   "poker-finish": "Maliriza",
   "poker-replay": "Ddamu okuzannya",

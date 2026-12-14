@@ -1671,6 +1671,8 @@
   "deletePokerPopup-title": "Planning Poker ړنګ کړئ؟",
   "card-edit-voting": "رايه اچونه سمه کړئ",
   "vote-public": "وښيئ چې چا څه ته رايه ورکړې",
+  "deleteVotePopup-title": "رايه اچونه ړنګه کړئ؟",
+  "vote-delete-pop": "ړنګول دايمي دي. له دې رايه اچونې سره تړلې ټولې کړنې به له لاسه ورکړئ.",
   "poker-delete-pop": "ړنګول دايمي دي. له دې Planning Poker سره تړلې ټولې کړنې به له لاسه ورکړئ.",
   "poker-finish": "پای",
   "poker-replay": "بيا پيل",

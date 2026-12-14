@@ -1671,6 +1671,8 @@
   "deletePokerPopup-title": "Muku planning poker?",
   "card-edit-voting": "Whakatika pōti",
   "vote-public": "Whakaatu nā wai i pōti ki te aha",
+  "deleteVotePopup-title": "Muku pōti?",
+  "vote-delete-pop": "He pūmau te muku. Ka ngaro i a koe ngā hohenga katoa e pā ana ki tēnei pōti.",
   "poker-delete-pop": "He pūmau te muku. Ka ngaro i a koe ngā hohenga katoa e pā ana ki tēnei planning poker.",
   "poker-finish": "Whakaoti",
   "poker-replay": "Purei Anō",

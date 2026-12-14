@@ -1671,6 +1671,8 @@
   "deletePokerPopup-title": "Excluir planning poker?",
   "card-edit-voting": "Editar votação",
   "vote-public": "Mostrar quem votou no quê",
+  "deleteVotePopup-title": "Excluir votação?",
+  "vote-delete-pop": "A exclusão é permanente. Você perderá todas as ações associadas a esta votação.",
   "poker-delete-pop": "A exclusão é permanente. Você perderá todas as ações associadas a este planning poker.",
   "poker-finish": "Encerrar",
   "poker-replay": "Reiniciar",

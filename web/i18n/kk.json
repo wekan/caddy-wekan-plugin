@@ -1671,6 +1671,8 @@
   "deletePokerPopup-title": "Planning Poker-ді жою керек пе?",
   "card-edit-voting": "Дауыс беруді өзгерту",
   "vote-public": "Кімнің қалай дауыс бергенін көрсету",
+  "deleteVotePopup-title": "Дауыс беруді жою керек пе?",
+  "vote-delete-pop": "Жою біржола орындалады. Осы дауыс беруге қатысты барлық әрекеттер жоғалады.",
   "poker-delete-pop": "Жою біржола орындалады. Осы Planning Poker-ге қатысты барлық әрекеттер жоғалады.",
   "poker-finish": "Аяқтау",
   "poker-replay": "Қайта ойнау",

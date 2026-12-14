@@ -1671,6 +1671,8 @@
   "deletePokerPopup-title": "Ĉu forigi Planning Poker?",
   "card-edit-voting": "Redakti voĉdonon",
   "vote-public": "Montri, kiu voĉdonis kion",
+  "deleteVotePopup-title": "Ĉu forigi voĉdonon?",
+  "vote-delete-pop": "Forigo estas definitiva. Vi perdos ĉiujn agojn ligitajn al ĉi tiu voĉdono.",
   "poker-delete-pop": "Forigo estas definitiva. Vi perdos ĉiujn agojn ligitajn al ĉi tiu Planning Poker.",
   "poker-finish": "Fini",
   "poker-replay": "Ripeti",

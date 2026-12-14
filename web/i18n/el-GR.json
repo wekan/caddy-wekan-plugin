@@ -1671,6 +1671,8 @@
   "deletePokerPopup-title": "Διαγραφή Planning Poker;",
   "card-edit-voting": "Επεξεργασία ψηφοφορίας",
   "vote-public": "Εμφάνισε ποιός ψήφισε τι",
+  "deleteVotePopup-title": "Διαγραφή ψήφου;",
+  "vote-delete-pop": "Μόνιμη Διαγραφή. Θα χάσετε όλες τις ενέργειες που σχετίζονται με αυτή την ψήφο.",
   "poker-delete-pop": "Η διαγραφή είναι οριστική. Θα χάσετε όλες τις ενέργειες που σχετίζονται με αυτό το Planning Poker.",
   "poker-finish": "Fine",
   "poker-replay": "Επανάληψη",

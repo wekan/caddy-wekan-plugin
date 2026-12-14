@@ -1671,6 +1671,8 @@
   "deletePokerPopup-title": "Cantzellare su Planning Poker?",
   "card-edit-voting": "Modìfica sa votatzione",
   "vote-public": "Ammustra chie at votadu ite",
+  "deleteVotePopup-title": "Cantzellare sa votatzione?",
+  "vote-delete-pop": "Sa cantzelladura est permanente. As a pèrdere totu sas atziones assotziadas a custa votatzione.",
   "poker-delete-pop": "Sa cantzelladura est permanente. As a pèrdere totu sas atziones assotziadas a custu Planning Poker.",
   "poker-finish": "Acaba",
   "poker-replay": "Torra a fàghere",

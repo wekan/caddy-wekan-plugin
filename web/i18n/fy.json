@@ -1671,6 +1671,8 @@
   "deletePokerPopup-title": "Wiskje planning poker ?",
   "card-edit-voting": "stimming bewurkje",
   "vote-public": "Lit sjen wa't wat stimd hat",
+  "deleteVotePopup-title": "Stim wiskje?",
+  "vote-delete-pop": "It wiskjen is permanint. Jo sille alle aksjes dy't ferbûn binne mei dizze stimming ferlieze.",
   "poker-delete-pop": "It wiskjen is permanint. Jo sille ferlieze alle aksjes ferbûn mei dizze planning poker .",
   "poker-finish": "Ein",
   "poker-replay": "Opnij ôfspylje",

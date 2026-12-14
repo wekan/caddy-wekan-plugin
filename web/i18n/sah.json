@@ -1671,6 +1671,8 @@
   "deletePokerPopup-title": "Planning Poker куоллааһынын сотуоххун дуо?",
   "card-edit-voting": "Куоллааһыны уларыт",
   "vote-public": "Ким туохха куоллаабытын көрдөр",
+  "deleteVotePopup-title": "Куоллааһыны сотуоххун дуо?",
+  "vote-delete-pop": "Сотуу быданнаах. Бу куоллааһыҥҥа сыһыаннаах бары дьайыыны сүтэриэҥ.",
   "poker-delete-pop": "Сотуу быданнаах. Бу Planning Poker куоллааһыныгар сыһыаннаах бары дьайыыны сүтэриэҥ.",
   "poker-finish": "Бүтэр",
   "poker-replay": "Хат ойнот",

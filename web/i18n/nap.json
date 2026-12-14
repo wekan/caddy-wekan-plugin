@@ -1671,6 +1671,8 @@
   "deletePokerPopup-title": "Scancellà 'o planning poker?",
   "card-edit-voting": "Cagna votazione",
   "vote-public": "Mostra chi ha vutato che cosa",
+  "deleteVotePopup-title": "Luvà 'o voto?",
+  "vote-delete-pop": "L'eliminazione è permanente. Tutte 'e aziune associate a chesta votazione andranno perse.",
   "poker-delete-pop": "L'eliminazione è permanente. Perderai tutte 'e aziune associate a chisto planning poker.",
   "poker-finish": "Fine",
   "poker-replay": "Repete",

@@ -1671,6 +1671,8 @@
   "deletePokerPopup-title": "Planowanski poker zhašeć?",
   "card-edit-voting": "Wothłosowanje wobdźěłać",
   "vote-public": "Pokazać, štó je kak wothłosował",
+  "deleteVotePopup-title": "Wothłosowanje zhašeć?",
+  "vote-delete-pop": "Zhašenje je trajne. Zhubiće wšě akcije, kotrež z tutym wothłosowanjom zwisuja.",
   "poker-delete-pop": "Zhašenje je trajne. Zhubiće wšě akcije, kotrež z tutym planowanskim pokerom zwisuja.",
   "poker-finish": "Dokónčić",
   "poker-replay": "Wospjetować",

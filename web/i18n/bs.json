@@ -1671,6 +1671,8 @@
   "deletePokerPopup-title": "Izbrisati poker za planiranje?",
   "card-edit-voting": "Uredi glasanje",
   "vote-public": "Prikaži ko je kako glasao",
+  "deleteVotePopup-title": "Obrisati glasovanje?",
+  "vote-delete-pop": "Brisanje je trajno. Izgubit ćete sve radnje povezane s ovim glasanjem.",
   "poker-delete-pop": "Brisanje je trajno. Izgubit ćete sve radnje povezane s ovim pokerom za planiranje.",
   "poker-finish": "Završi",
   "poker-replay": "Ponovi",

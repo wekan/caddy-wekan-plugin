@@ -1671,6 +1671,8 @@
   "deletePokerPopup-title": "chhaqtayaña planning poker?",
   "card-edit-voting": "askichaña voting",
   "vote-public": "uñachtʼayaña who voted what",
+  "deleteVotePopup-title": "chhaqtayaña vote?",
+  "vote-delete-pop": "Deleting awa permanent. You will lose taqi actions associated mpi aka vote.",
   "poker-delete-pop": "Deleting awa permanent. You will lose taqi actions associated mpi aka planning poker.",
   "poker-finish": "Tukuyaña",
   "poker-replay": "Wasitat anataña",

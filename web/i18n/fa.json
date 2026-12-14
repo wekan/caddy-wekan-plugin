@@ -1671,6 +1671,8 @@
   "deletePokerPopup-title": "planning poker حذف شود؟",
   "card-edit-voting": "ویرایش رای‌گیری",
   "vote-public": "نمایش چه کسی به چه رای داده است",
+  "deleteVotePopup-title": "رای‌گیری حذف شود؟",
+  "vote-delete-pop": "حذف کردن به صورت دائمی هست و قابل برگشت نیست. تمام اطلاعات مرتبط با این رای‌گیری حذف خواهدشد.",
   "poker-delete-pop": "حذف دائمی است. همه اقدامات مرتبط با این planning poker را از دست خواهید داد.",
   "poker-finish": "پایان",
   "poker-replay": "پخش مجدد",

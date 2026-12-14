@@ -1671,6 +1671,8 @@
   "deletePokerPopup-title": "Busak planning poker?",
   "card-edit-voting": "Owahi pamungutan swara",
   "vote-public": "Tampilake sapa milih apa",
+  "deleteVotePopup-title": "Busak pamungutan swara?",
+  "vote-delete-pop": "Pambusakan iku permanen. Sampeyan bakal kelangan kabeh tumindak sing gegandhengan karo pamungutan swara iki.",
   "poker-delete-pop": "Pambusakan iku permanen. Sampeyan bakal kelangan kabeh tumindak sing gegandhengan karo planning poker iki.",
   "poker-finish": "Rampungake",
   "poker-replay": "Baleni",

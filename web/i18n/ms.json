@@ -1671,6 +1671,8 @@
   "deletePokerPopup-title": "Hapus Poker Perancangan?",
   "card-edit-voting": "Ubah Undian",
   "vote-public": "Papar siapa undi apa",
+  "deleteVotePopup-title": "Hapus undi?",
+  "vote-delete-pop": "Hapus adalah kekal. Anda akan hilang semua tindakan yang berkaitan dengan undian ini.",
   "poker-delete-pop": "Hapus adalah kekal. Anda akan hilang semua tindakan yang berkaitan dengan Poker Perancangan ini.",
   "poker-finish": "Tamat",
   "poker-replay": "Main Semula",

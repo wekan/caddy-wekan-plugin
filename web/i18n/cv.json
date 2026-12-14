@@ -1671,6 +1671,8 @@
   "deletePokerPopup-title": "Planning Poker кӑларса пӑрахас-и?",
   "card-edit-voting": "Сасӑлава улӑштарас",
   "vote-public": "Кам мӗншӗн сасӑ панине кӑтартас",
+  "deleteVotePopup-title": "Сасӑлава кӑларса пӑрахас-и?",
+  "vote-delete-pop": "Кӑларса пӑрахни яланлӑха. Ҫак сасӑлавпа ҫыхӑннӑ пур ӗҫ те ҫухалать.",
   "poker-delete-pop": "Кӑларса пӑрахни яланлӑха. Ҫак Planning Pokerпа ҫыхӑннӑ пур ӗҫ те ҫухалать.",
   "poker-finish": "Вӗҫлес",
   "poker-replay": "Тепӗр хут",

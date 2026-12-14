@@ -1671,6 +1671,8 @@
   "deletePokerPopup-title": "Rausim planning poker?",
   "card-edit-voting": "Senisim vot",
   "vote-public": "Soim husat i vot long wanem",
+  "deleteVotePopup-title": "Rausim vot?",
+  "vote-delete-pop": "Taim yu rausim, em i lus olgeta. Yu bai lusim olgeta wok i pas long dispela vot.",
   "poker-delete-pop": "Taim yu rausim, em i lus olgeta. Yu bai lusim olgeta wok i pas long dispela planning poker.",
   "poker-finish": "Pinisim",
   "poker-replay": "Mekim gen",

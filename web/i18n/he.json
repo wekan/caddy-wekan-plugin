@@ -1671,6 +1671,8 @@
   "deletePokerPopup-title": "למחוק פוקר תכנון?",
   "card-edit-voting": "שינוי הצבעה",
   "vote-public": "להציג מי הצביע למה",
+  "deleteVotePopup-title": "למחוק הצבעה?",
+  "vote-delete-pop": "מחיקה היא לצמיתות. כל הפעולות המשויכות להצבעה זו תלכנה לאיבוד.",
   "poker-delete-pop": "מחיקה היא לצמיתות. כל הפעולות המשויכות לפוקר התכנון הזה תאבדנה.",
   "poker-finish": "סיום",
   "poker-replay": "ביצוע מחדש",

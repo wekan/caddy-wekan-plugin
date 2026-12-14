@@ -1671,6 +1671,8 @@
   "deletePokerPopup-title": "Ungependa kufuta poker ya kupanga?",
   "card-edit-voting": "Badilisha upigaji kura",
   "vote-public": "Onyesha nani alipiga kura nini",
+  "deleteVotePopup-title": "Ungependa kufuta kura?",
+  "vote-delete-pop": "Ufutaji ni wa kudumu. Utapoteza vitendo vyote vinavyohusishwa na kura hii.",
   "poker-delete-pop": "Ufutaji ni wa kudumu. Utapoteza vitendo vyote vinavyohusiana na poker hii ya kupanga.",
   "poker-finish": "Maliza",
   "poker-replay": "Cheza tena",

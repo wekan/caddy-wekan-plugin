@@ -1671,6 +1671,8 @@
   "deletePokerPopup-title": "Stizzar il poker da planisaziun?",
   "card-edit-voting": "Modifitgar la votaziun",
   "vote-public": "Mussar tgi ha votà tge",
+  "deleteVotePopup-title": "Stizzar la votaziun?",
+  "vote-delete-pop": "Il stizzar è permanent. Ti perdas tut las acziuns colliadas cun questa votaziun.",
   "poker-delete-pop": "Il stizzar è permanent. Ti perdas tut las acziuns colliadas cun quest poker da planisaziun.",
   "poker-finish": "Fine",
   "poker-replay": "Repeter",

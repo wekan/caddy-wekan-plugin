@@ -1671,6 +1671,8 @@
   "deletePokerPopup-title": "刪除計劃撲克？",
   "card-edit-voting": "編輯投票",
   "vote-public": "顯示誰投票了什麼",
+  "deleteVotePopup-title": "刪除投票？",
+  "vote-delete-pop": "刪除是永久性的。您將失去與此投票相關的所有操作。",
   "poker-delete-pop": "刪除是永久性的。您將失去與此計劃撲克相關的所有操作。",
   "poker-finish": "結束",
   "poker-replay": "重播",

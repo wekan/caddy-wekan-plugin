@@ -3692,9 +3692,9 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
   // Meteor.call / Meteor.callAsync: WeKan's methods that Weddy has, through
   // POST /_methods/{name}; a failure is a Meteor.Error-like {error, reason}.
   document.addEventListener('click', function (event) {
-    var button = event.target.closest('.js-poker-enable, .js-poker-finish, .js-poker-replay, .js-poker-clear-estimation, .js-poker-clear-deadline, .js-poker-remove');
+    var button = event.target.closest('.js-poker-enable, .js-poker-finish, .js-poker-replay, .js-poker-clear-estimation, .js-poker-clear-deadline, .js-poker-remove, .js-vote-remove');
     if (!button || button.disabled) return;
-    if (button.matches('.js-poker-remove') && !window.confirm(button.dataset.confirm)) return;
+    if (button.matches('.js-poker-remove, .js-vote-remove') && !window.confirm(button.dataset.confirm)) return;
     button.disabled = true;
     var action;
     if (button.matches('.js-poker-enable')) {
@@ -3707,6 +3707,8 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
           return callAsync('cards.setPokerEnd', button.dataset.card, new Date(deadline));
         });
       }
+    } else if (button.matches('.js-vote-remove')) {
+      action = callAsync('cards.unsetVote', button.dataset.card);
     } else if (button.matches('.js-poker-remove')) {
       action = callAsync('cards.unsetPoker', button.dataset.card);
     } else if (button.matches('.js-poker-finish')) {

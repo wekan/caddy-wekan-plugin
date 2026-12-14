@@ -1671,6 +1671,8 @@
   "deletePokerPopup-title": "Chotsani Planning Poker?",
   "card-edit-voting": "Sinthani kuvota",
   "vote-public": "Onetsani amene anavotera chiyani",
+  "deleteVotePopup-title": "Chotsani voti?",
+  "vote-delete-pop": "Kuchotsa ndi kosatha. Mudzataya zochita zonse zokhudzana ndi votiyi.",
   "poker-delete-pop": "Kuchotsa ndi kosatha. Mudzataya zochita zonse zokhudzana ndi Planning Poker iyi.",
   "poker-finish": "Malizani",
   "poker-replay": "Seweraninso",

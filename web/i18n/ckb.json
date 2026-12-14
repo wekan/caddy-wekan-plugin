@@ -1671,6 +1671,8 @@
   "deletePokerPopup-title": "Planning Poker بسڕدرێتەوە؟",
   "card-edit-voting": "دەستکاری دەنگدان",
   "vote-public": "پیشان بدە کێ بۆ چی دەنگی داوە",
+  "deleteVotePopup-title": "دەنگدان بسڕدرێتەوە؟",
+  "vote-delete-pop": "سڕینەوە هەمیشەییە. هەموو کردارە پەیوەندیدارەکانی ئەم دەنگدانە لەدەست دەدەیت.",
   "poker-delete-pop": "سڕینەوە هەمیشەییە. هەموو کردارە پەیوەندیدارەکانی ئەم Planning Pokerە لەدەست دەدەیت.",
   "poker-finish": "تەواوکردن",
   "poker-replay": "دووبارەکردنەوە",

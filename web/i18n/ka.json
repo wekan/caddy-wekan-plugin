@@ -1671,6 +1671,8 @@
   "deletePokerPopup-title": "წავშალოთ planning poker?",
   "card-edit-voting": "კენჭისყრის რედაქტირება",
   "vote-public": "ვინ როგორ მისცა ხმა",
+  "deleteVotePopup-title": "წავშალოთ კენჭისყრა?",
+  "vote-delete-pop": "წაშლა შეუქცევადია. დაკარგავთ ამ კენჭისყრასთან დაკავშირებულ ყველა მოქმედებას.",
   "poker-delete-pop": "წაშლა შეუქცევადია. დაკარგავთ ამ planning poker-თან დაკავშირებულ ყველა მოქმედებას.",
   "poker-finish": "დასრულება",
   "poker-replay": "თავიდან",

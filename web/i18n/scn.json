@@ -1671,6 +1671,8 @@
   "deletePokerPopup-title": "Cancellare lu planning poker?",
   "card-edit-voting": "Cancia votazzzioni",
   "vote-public": "Ammustrari cu vutau chi cosa",
+  "deleteVotePopup-title": "Cancellare lu voto?",
+  "vote-delete-pop": "L'cancellazzzioni è permanente. Tutte li azzioni associate a chista votazzzioni andranno perse.",
   "poker-delete-pop": "La cancillazzioni è pirmanenti. Pirdirai tutti l'azzioni assuciati a stu planning poker.",
   "poker-finish": "Fini",
   "poker-replay": "Ripeti arrè",

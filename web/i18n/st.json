@@ -1671,6 +1671,8 @@
   "deletePokerPopup-title": "Hlakola Planning Poker?",
   "card-edit-voting": "Hlophisa kgetho",
   "vote-public": "Bontsha hore ke mang ya kgethileng eng",
+  "deleteVotePopup-title": "Hlakola kgetho?",
+  "vote-delete-pop": "Ho hlakola ke ha ka ho sa feleng. O tla lahlehelwa ke diketso tsohle tse amanang le kgetho ena.",
   "poker-delete-pop": "Ho hlakola ke ha ka ho sa feleng. O tla lahlehelwa ke diketso tsohle tse amanang le Planning Poker ena.",
   "poker-finish": "Qeta",
   "poker-replay": "Bapala hape",

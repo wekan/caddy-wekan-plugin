@@ -1671,6 +1671,8 @@
   "deletePokerPopup-title": "ลบ Planning Poker?",
   "card-edit-voting": "แก้ไขการลงคะแนน",
   "vote-public": "แสดงว่าใครลงคะแนนอะไร",
+  "deleteVotePopup-title": "ลบการลงคะแนนหรือไม่",
+  "vote-delete-pop": "การลบเป็นการถาวร คุณจะสูญเสียการกระทำทั้งหมดที่เกี่ยวข้องกับการลงคะแนนนี้",
   "poker-delete-pop": "การลบเป็นการถาวร คุณจะสูญเสียการกระทำทั้งหมดที่เกี่ยวข้องกับ Planning Poker นี้",
   "poker-finish": "เสร็จสิ้น",
   "poker-replay": "เล่นซ้ำ",

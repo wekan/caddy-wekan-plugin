@@ -1672,6 +1672,8 @@
   "deletePokerPopup-title": "Supprimer ce planning poker ?",
   "card-edit-voting": "Éditer le vote",
   "vote-public": "Montrer qui a voté quoi",
+  "deleteVotePopup-title": "Supprimer le vote ?",
+  "vote-delete-pop": "La suppression est définitive. Vous perdrez toutes les actions associées à ce vote.",
   "poker-delete-pop": "La suppression est définitive. Vous perdrez toutes les actions associées à ce planning poker.",
   "poker-finish": "Finir",
   "poker-replay": "Rejouer",

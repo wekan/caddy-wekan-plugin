@@ -1671,6 +1671,8 @@
   "deletePokerPopup-title": "Scrios Planning Poker?",
   "card-edit-voting": "Cuir vótáil in eagar",
   "vote-public": "Taispeáin cé a vótáil ar son céard",
+  "deleteVotePopup-title": "Scrios vóta?",
+  "vote-delete-pop": "Tá an scriosadh buan. Caillfidh tú gach gníomh a bhaineann leis an vóta seo.",
   "poker-delete-pop": "Tá an scriosadh buan. Caillfidh tú gach gníomh a bhaineann leis an Planning Poker seo.",
   "poker-finish": "Críochnaigh",
   "poker-replay": "Imir arís",

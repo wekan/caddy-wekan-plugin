@@ -1676,6 +1676,8 @@
   "deletePokerPopup-title": "Törlöd a Tervezőpókert?",
   "card-edit-voting": "Szavazás szerkesztése",
   "vote-public": "Mutasd, mi szavazott mire",
+  "deleteVotePopup-title": "Törlöd a szavazást?",
+  "vote-delete-pop": "A Törlés végleges. Minden eseményt elvesztesz, ami ehhez kapcsolódik.",
   "poker-delete-pop": "A törlési művelet végleges és nem visszavonható. Minden hozzárendelt esemény is elvész egyben ezen Tervezőpóker megsemmisülésekor.",
   "poker-finish": "Vége",
   "poker-replay": "Újrajátszás",

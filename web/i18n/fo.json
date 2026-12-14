@@ -1671,6 +1671,8 @@
   "deletePokerPopup-title": "Strika Planning Poker?",
   "card-edit-voting": "Broyt atkvøðugreiðslu",
   "vote-public": "Vís hvør atkvøddi hvat",
+  "deleteVotePopup-title": "Strika atkvøðugreiðslu?",
+  "vote-delete-pop": "Striking er varandi. Tú missir allar gerðir, ið hoyra til hesa atkvøðugreiðsluna.",
   "poker-delete-pop": "Striking er varandi. Tú missir allar gerðir, ið hoyra til hetta Planning Poker.",
   "poker-finish": "Enda",
   "poker-replay": "Spæl aftur",

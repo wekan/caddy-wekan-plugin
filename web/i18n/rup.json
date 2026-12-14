@@ -1671,6 +1671,8 @@
   "deletePokerPopup-title": "S-ashteardzi Planning Poker?",
   "card-edit-voting": "Alãxea votarea",
   "vote-public": "Aspuni cari tsi votã",
+  "deleteVotePopup-title": "S-ashteardzi votlu?",
+  "vote-delete-pop": "Ashtirdzearea easti permanentã. Va s-cheri tuti actsiunli ligati di aestu vot.",
   "poker-delete-pop": "Ashtirdzearea easti permanentã. Va s-cheri tuti actsiunli ligati di aestu Planning Poker.",
   "poker-finish": "Bitiseashti",
   "poker-replay": "Diznou",

@@ -1671,6 +1671,8 @@
   "deletePokerPopup-title": "Vil du slette rangeringen?",
   "card-edit-voting": "Redigér stemmeafgivelse",
   "vote-public": "Vis hvem som stemte hvad",
+  "deleteVotePopup-title": "Slet afstemning?",
+  "vote-delete-pop": "Sletning er permanent. Du mister alle handlinger knyttet til denne afstemning.",
   "poker-delete-pop": "Sletningen er permanent. Du vil miste alle handlinger associeret med denne rangering.",
   "poker-finish": "Afslut",
   "poker-replay": "Gentag",

@@ -1671,6 +1671,8 @@
   "deletePokerPopup-title": "Heitä planan poker?",
   "card-edit-voting": "Vajehta änestamine",
   "vote-public": "Ozuta, ken änesti da midä",
+  "deleteVotePopup-title": "Heitä änestamine?",
+  "vote-delete-pop": "Heitämine om igäks. Kaik necen änestamižen tegendad linneba heittud.",
   "poker-delete-pop": "Heitämine om igäks. Kaik necen planan pokeran tegendad linneba heittud.",
   "poker-finish": "Lopta",
   "poker-replay": "Tošta",

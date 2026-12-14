@@ -1671,6 +1671,8 @@
   "deletePokerPopup-title": "要删脱规划扑克伐？",
   "card-edit-voting": "编辑投票",
   "vote-public": "显示啥人投仔啥选项",
+  "deleteVotePopup-title": "要删脱投票伐？",
+  "vote-delete-pop": "删脱就是永久删脱。侬会失去搭搿次投票有关个所有操作记录。",
   "poker-delete-pop": "删脱就是永久删脱。侬会失去搭搿趟规划扑克有关个所有操作记录。",
   "poker-finish": "结束",
   "poker-replay": "重新来一趟",

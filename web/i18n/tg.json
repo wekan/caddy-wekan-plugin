@@ -1671,6 +1671,8 @@
   "deletePokerPopup-title": "Planning Poker-ро нест кунед?",
   "card-edit-voting": "Таҳрири овоздиҳӣ",
   "vote-public": "Нишон додани он ки кӣ ба чӣ овоз дод",
+  "deleteVotePopup-title": "Овоздиҳиро нест кунед?",
+  "vote-delete-pop": "Несткунӣ доимист. Шумо ҳамаи амалҳои марбут ба ин овоздиҳиро аз даст медиҳед.",
   "poker-delete-pop": "Несткунӣ доимист. Шумо ҳамаи амалҳои марбут ба ин Planning Poker-ро аз даст медиҳед.",
   "poker-finish": "Анҷом додан",
   "poker-replay": "Такрор кардан",

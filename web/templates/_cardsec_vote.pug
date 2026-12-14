@@ -18,6 +18,8 @@ if .Vote
             input(type="checkbox", name="guests", data-vote-option="{{.Vote.Guests}}")
             |  {{t $.L "allowNonBoardMembers"}}
           button(type="submit") {{t $.L "card-edit-voting"}}
+        unless .Vote.CanSetup
+          button.js-vote-remove(type="button", data-card="{{.Card.ID}}", data-confirm="{{t $.L `deleteVotePopup-title`}} {{t $.L `vote-delete-pop`}}") {{t $.L "delete"}}
       unless .Vote.CanSetup
         .vote-result
           if .Vote.Public

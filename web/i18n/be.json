@@ -1671,6 +1671,8 @@
   "deletePokerPopup-title": "Выдаліць planning poker?",
   "card-edit-voting": "Рэдагаваць галасаванне",
   "vote-public": "Паказваць, хто як прагаласаваў",
+  "deleteVotePopup-title": "Выдаліць галасаванне?",
+  "vote-delete-pop": "Выдаленне незваротнае. Вы страціце ўсе дзеянні, звязаныя з гэтым галасаваннем.",
   "poker-delete-pop": "Выдаленне незваротнае. Вы страціце ўсе дзеянні, звязаныя з гэтым planning poker.",
   "poker-finish": "Завяршыць",
   "poker-replay": "Паўтарыць",

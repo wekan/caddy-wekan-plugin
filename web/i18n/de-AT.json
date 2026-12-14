@@ -1676,6 +1676,8 @@
   "deletePokerPopup-title": "Planungspoker löschen?",
   "card-edit-voting": "Abstimmung editieren",
   "vote-public": "Zeigen, wer was gewählt hat",
+  "deleteVotePopup-title": "Wahl löschen?",
+  "vote-delete-pop": "Löschen ist unwiderruflich. Alle Aktionen die dieser Karte zugeordnet sind werden ebenfalls gelöscht.",
   "poker-delete-pop": "Die Löschung ist permanent. Sie werden alles im Zusammenhang mit diesem Planungspoker verlieren.",
   "poker-finish": "Beenden",
   "poker-replay": "Wiederholen",

@@ -1671,6 +1671,8 @@
   "deletePokerPopup-title": "Eliminar o planning poker?",
   "card-edit-voting": "Editar a votación",
   "vote-public": "Mostrar quen votou que",
+  "deleteVotePopup-title": "Eliminar a votación?",
+  "vote-delete-pop": "A eliminación é permanente. Perderás todas as accións asociadas a esta votación.",
   "poker-delete-pop": "A eliminación é permanente. Perderás todas as accións asociadas a este planning poker.",
   "poker-finish": "Finalizar",
   "poker-replay": "Repetir",

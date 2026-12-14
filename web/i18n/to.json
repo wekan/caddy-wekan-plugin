@@ -1671,6 +1671,8 @@
   "deletePokerPopup-title": "Tāmateʻi ʻa e poka palani?",
   "card-edit-voting": "Fakatonutonu ʻa e fili",
   "vote-public": "Fakahā ʻa e meʻa naʻe fili ʻe he tokotaha takitaha",
+  "deleteVotePopup-title": "Tāmateʻi ʻa e fili?",
+  "vote-delete-pop": "Ko hono tāmateʻi ʻoku tuʻuloa. ʻE mole ʻa e ngaahi ngāue kotoa ʻoku fekauʻaki mo e fili ko ʻení.",
   "poker-delete-pop": "Ko hono tāmateʻi ʻoku tuʻuloa. ʻE mole ʻa e ngaahi ngāue kotoa ʻoku fekauʻaki mo e poka palani ko ʻení.",
   "poker-finish": "Fakaʻosi",
   "poker-replay": "Toe fai",

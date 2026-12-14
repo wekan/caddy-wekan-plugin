@@ -1671,6 +1671,8 @@
   "deletePokerPopup-title": "Squassà u planning poker?",
   "card-edit-voting": "Mudificà votazione",
   "vote-public": "Affissà quale hà vutatu chì",
+  "deleteVotePopup-title": "Squassà u votu?",
+  "vote-delete-pop": "A squassatura hè permanente. Perderete tutte l’azzioni assuciate à stu votu.",
   "poker-delete-pop": "A squassatura hè permanente. Perderete tutte l’azzioni assuciate à stu Planning Poker.",
   "poker-finish": "Compie",
   "poker-replay": "Ghjucà torna",

@@ -1671,6 +1671,8 @@
   "deletePokerPopup-title": "Susa i-poker yokuhlela?",
   "card-edit-voting": "Hlela ukuvota",
   "vote-public": "Bonisa ukuthi ubani ovotele ini",
+  "deleteVotePopup-title": "Susa ivoti?",
+  "vote-delete-pop": "Ukususa kungunaphakade. Uzolahlekelwa yizo zonke izenzo ezihlobene naleli voti.",
   "poker-delete-pop": "Ukususa kungunaphakade. Uzolahlekelwa yizo zonke izenzo ezihlobene nale poker yokuhlela.",
   "poker-finish": "Qeda",
   "poker-replay": "Dlala kabusha",

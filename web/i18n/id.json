@@ -1671,6 +1671,8 @@
   "deletePokerPopup-title": "Hapus poker perencanaan?",
   "card-edit-voting": "Sunting Pemungutan Suara",
   "vote-public": "Tampilkan siapa memilih apa",
+  "deleteVotePopup-title": "Hapus pemungutan suara?",
+  "vote-delete-pop": "Penghapusan bersifat permanen. Anda akan kehilangan semua tindakan yang terkait dengan pemungutan suara ini.",
   "poker-delete-pop": "Penghapusan bersifat permanen. Anda akan kehilangan semua tindakan yang terkait dengan poker perencanaan ini.",
   "poker-finish": "Selesai",
   "poker-replay": "Mainkan ulang",

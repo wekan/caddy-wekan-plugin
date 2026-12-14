@@ -1671,6 +1671,8 @@
   "deletePokerPopup-title": "Rejalashtirilgan poker o'chirilsinmi?",
   "card-edit-voting": "Ovoz berishni tahrirlash",
   "vote-public": "Kim nimaga ovoz berganini ko'rsating",
+  "deleteVotePopup-title": "Ovoz o‘chirilsinmi?",
+  "vote-delete-pop": "Oʻchirish doimiy hisoblanadi. Bu ovoz berish bilan bogʻliq barcha amallarni yoʻqotasiz.",
   "poker-delete-pop": "Oʻchirish doimiy hisoblanadi. Ushbu rejalashtirish poker bilan bog'liq barcha harakatlarni yo'qotasiz.",
   "poker-finish": "Tugatish",
   "poker-replay": "Takrorlash",

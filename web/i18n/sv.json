@@ -1671,6 +1671,8 @@
   "deletePokerPopup-title": "Radera planeringspoker?",
   "card-edit-voting": "Redigera omröstning",
   "vote-public": "Visa vem som röstade på vad",
+  "deleteVotePopup-title": "Radera omröstning?",
+  "vote-delete-pop": "Radering är permanent. Du kommer förlora alla händelser kopplade till denna röstning.",
   "poker-delete-pop": "Raderingen är permanent. Du vill förlora alla associationer med planneringspokern.",
   "poker-finish": "Klar",
   "poker-replay": "Upprepa",

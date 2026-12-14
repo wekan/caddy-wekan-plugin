@@ -1671,6 +1671,8 @@
   "deletePokerPopup-title": "Poookerii karoorsaa haquu?",
   "card-edit-voting": "Sagalee kennuu gulaali",
   "vote-public": "Eenyu maal irratti sagalee akka kenne agarsiisi",
+  "deleteVotePopup-title": "Sagalee haquu?",
+  "vote-delete-pop": "Haquun dhaabbataadha. Tarkaanfiiwwan sagalee kanaan walqabatan hunda ni dhabda.",
   "poker-delete-pop": "Haquun dhaabbataadha. Tarkaanfiiwwan poookerii karoorsaa kanaan walqabatan hunda ni dhabda.",
   "poker-finish": "Xumuri",
   "poker-replay": "Irra deebi'i",

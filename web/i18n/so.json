@@ -1671,6 +1671,8 @@
   "deletePokerPopup-title": "Tirtir Planning Poker?",
   "card-edit-voting": "Wax ka beddel codbixinta",
   "vote-public": "Muuji qofka waxa uu u codeeyay",
+  "deleteVotePopup-title": "Tirtir codbixinta?",
+  "vote-delete-pop": "Tirtiriddu waa joogto. Waxaad lumin doontaa dhammaan ficillada la xiriira codbixintan.",
   "poker-delete-pop": "Tirtiriddu waa joogto. Waxaad lumin doontaa dhammaan ficillada la xiriira Planning Poker-kan.",
   "poker-finish": "Dhammaystir",
   "poker-replay": "Dib u ciyaar",

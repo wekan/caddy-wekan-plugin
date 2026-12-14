@@ -1671,6 +1671,8 @@
   "deletePokerPopup-title": "Scancelé l planning poker?",
   "card-edit-voting": "Mudé la votazion",
   "vote-public": "Mustre chi à votà ce",
+  "deleteVotePopup-title": "Scancelé la votazion?",
+  "vote-delete-pop": "L scancelamënt ie definitif. Te pierdes dutes la azions liedes a chësta votazion.",
   "poker-delete-pop": "L scancelamënt ie definitif. Te pierdes dutes la azions liedes a chësc planning poker.",
   "poker-finish": "Fine",
   "poker-replay": "Inò",

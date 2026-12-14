@@ -1671,6 +1671,8 @@
   "deletePokerPopup-title": "Fafao ny Planning Poker?",
   "card-edit-voting": "Ovay ny fifidianana",
   "vote-public": "Asehoy hoe iza no nifidy inona",
+  "deleteVotePopup-title": "Fafao ny fifidianana?",
+  "vote-delete-pop": "Maharitra ny famafana. Ho very ny hetsika rehetra mifandray amin'ity fifidianana ity.",
   "poker-delete-pop": "Maharitra ny famafana. Ho very ny hetsika rehetra mifandray amin'ity Planning Poker ity.",
   "poker-finish": "Vitao",
   "poker-replay": "Avereno",

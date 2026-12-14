@@ -1671,6 +1671,8 @@
   "deletePokerPopup-title": "Planning Poker piiarneqassava?",
   "card-edit-voting": "Taasineq allanngortiguk",
   "vote-public": "Kikkut qanoq taasinerat takutiguk",
+  "deleteVotePopup-title": "Taasineq piiarneqassava?",
+  "vote-delete-pop": "Piiaaneq ataavartuuvoq. Taasinermut matumunnga iliuutsit tamarmik annaassavatit.",
   "poker-delete-pop": "Piiaaneq ataavartuuvoq. Planning Poker-imut matumunnga iliuutsit tamarmik annaassavatit.",
   "poker-finish": "Naammassiguk",
   "poker-replay": "Aallarteqqiguk",

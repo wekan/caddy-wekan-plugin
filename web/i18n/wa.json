@@ -1671,6 +1671,8 @@
   "deletePokerPopup-title": "Disfacer li planning poker?",
   "card-edit-voting": "Candjî l' vôtaedje",
   "vote-public": "Mostrer kî a voté kéne",
+  "deleteVotePopup-title": "Disfacer l' vote ?",
+  "vote-delete-pop": "Li disfaçaedje est po todi. Vos pièrdoz totes les accions raloyeyes a ci vôtaedje ci.",
   "poker-delete-pop": "Li disfaçaedje est po todi. Vos pièrdoz totes les accions raloyeyes a ci planning poker ci.",
   "poker-finish": "Fini",
   "poker-replay": "Riddjouwer",

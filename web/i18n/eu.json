@@ -1671,6 +1671,8 @@
   "deletePokerPopup-title": "Ezabatu Planifikazio Pokerra?",
   "card-edit-voting": "Editatu bozketa",
   "vote-public": "Erakutsi zeinek zer bozkatu duen",
+  "deleteVotePopup-title": "Botoa ezabatu?",
+  "vote-delete-pop": "Ezabatzea behin betirako da. Boto honekin lotutako ekintza guztiak galduko dira.",
   "poker-delete-pop": "Ezabatzea betirako da. Planifikazio Poker honekin lotutako ekintza guztiak galduko dituzu.",
   "poker-finish": "Bukatu da",
   "poker-replay": "Erreprodukzioa",
