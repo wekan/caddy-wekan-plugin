@@ -540,9 +540,12 @@ func (s *Server) applyHistoryRow(ctx context.Context, row map[string]any, direct
 			content = map[string]any{"field": "wipLimit", "value": nil}
 		}
 	}
-	if (direction == "restore" || direction == "undo") && docString(row, "entityType") == "checklist" &&
+	if docString(row, "entityType") == "checklist" &&
 		docString(row, "group") == "checklists" && docString(row, "changeType") == "removed" {
-		return s.restoreRemovedChecklist(ctx, row, content)
+		if direction == "redo" {
+			content, _ = row["previousContent"].(map[string]any)
+		}
+		return s.replayRemovedChecklist(ctx, row, content, direction)
 	}
 	if removedCommentHistoryRow(row) {
 		if direction == "redo" {
@@ -1034,7 +1037,7 @@ func (s *Server) replayRemovedComment(ctx context.Context, row, content map[stri
 	return err == nil
 }
 
-func (s *Server) restoreRemovedChecklist(ctx context.Context, row, content map[string]any) bool {
+func (s *Server) replayRemovedChecklist(ctx context.Context, row, content map[string]any, direction string) bool {
 	doc, _ := content["document"].(map[string]any)
 	id, boardID, cardID := docString(row, "entityId"), docString(row, "boardId"), docString(row, "cardId")
 	if !validID(id) || !validID(boardID) || !validID(cardID) ||
@@ -1047,7 +1050,7 @@ func (s *Server) restoreRemovedChecklist(ctx context.Context, row, content map[s
 	checklist := checklistRestoreDocument(doc, id, boardID, cardID)
 	savedItems, ok := doc["items"].([]any)
 	if checklist == nil || !ok || s.findDoc(ctx, "cards", bson.M{"_id": eq(cardID), "boardId": eq(boardID), "deletedAt": nil}) == nil ||
-		s.findDoc(ctx, "checklists", bson.M{"_id": eq(id)}) != nil {
+		(direction != "redo" && s.findDoc(ctx, "checklists", bson.M{"_id": eq(id)}) != nil) {
 		return false
 	}
 	for _, field := range []string{"hideCheckedChecklistItems", "hideAllChecklistItems", "showChecklistAtMinicard"} {
@@ -1074,6 +1077,9 @@ func (s *Server) restoreRemovedChecklist(ctx context.Context, row, content map[s
 		}
 		items = append(items, item)
 	}
+	if direction == "redo" {
+		return s.redoRemovedChecklist(ctx, checklist, items)
+	}
 	// Insert the checklist last so readers cannot see a partially restored checklist.
 	coll := s.db.Collection("checklistItems")
 	inserted := make([]any, 0, len(items))
@@ -1091,6 +1097,61 @@ func (s *Server) restoreRemovedChecklist(ctx context.Context, row, content map[s
 	}
 	_, err := s.db.Collection("checklists").InsertOne(ctx, checklist)
 	complete = err == nil
+	return complete
+}
+
+func (s *Server) redoRemovedChecklist(ctx context.Context, checklist bson.M, items []bson.M) bool {
+	itemsCollection := s.db.Collection("checklistItems")
+	scope := bson.M{"checklistId": eq(docString(checklist, "_id"))}
+	filterFor := func(doc bson.M, optional ...string) bson.M {
+		filter := maps.Clone(doc)
+		delete(filter, "modifiedAt")
+		for _, field := range optional {
+			filter[field] = doc[field]
+		}
+		return filter
+	}
+	count, err := itemsCollection.CountDocuments(ctx, scope)
+	if err != nil || count != int64(len(items)) {
+		return false
+	}
+	filters := make([]bson.M, 0, len(items))
+	for _, item := range items {
+		filter := filterFor(item, "createdAt", "dueAt", "assigneeId")
+		if itemsCollection.FindOne(ctx, filter).Err() != nil {
+			return false
+		}
+		filters = append(filters, filter)
+	}
+	checklists := s.db.Collection("checklists")
+	filter := filterFor(checklist, "createdAt", "dueAt", "finishedAt")
+	var removed bson.M
+	if err := checklists.FindOneAndDelete(ctx, filter).Decode(&removed); err != nil {
+		return false
+	}
+	// The stores used by Weddy do not all support multi-document transactions.
+	// Keep any concurrently changed item and put back the documents already removed.
+	deleted := make([]bson.M, 0, len(filters))
+	complete := false
+	defer func() {
+		if complete {
+			return
+		}
+		recovery := context.WithoutCancel(ctx)
+		for _, prior := range deleted {
+			_, _ = itemsCollection.InsertOne(recovery, prior)
+		}
+		_, _ = checklists.InsertOne(recovery, removed)
+	}()
+	for _, filter := range filters {
+		var item bson.M
+		if err := itemsCollection.FindOneAndDelete(ctx, filter).Decode(&item); err != nil {
+			return false
+		}
+		deleted = append(deleted, item)
+	}
+	count, err = itemsCollection.CountDocuments(ctx, scope)
+	complete = err == nil && count == 0
 	return complete
 }
 
