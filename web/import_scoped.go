@@ -289,6 +289,16 @@ func (si *scopedImporter) importSwimlanes(ctx context.Context) error {
 
 func (si *scopedImporter) importLists(ctx context.Context) error {
 	lists := si.rows("lists")
+	reuseLists := si.target.ListID == "" && si.target.SwimlaneID == ""
+	listLanes := make(map[string]string)
+	for _, card := range si.rows("cards") {
+		if lane := si.laneIDs[rowStr(card, "swimlaneId")]; lane != "" {
+			listID := rowStr(card, "listId")
+			if listLanes[listID] == "" {
+				listLanes[listID] = lane
+			}
+		}
+	}
 	existing := si.docs(ctx, "lists", bson.M{"boardId": si.board.ID}, false)
 	byTitle := map[string]string{}
 	for _, d := range existing {
@@ -311,7 +321,7 @@ func (si *scopedImporter) importLists(ctx context.Context) error {
 	}
 	toCreate := 0
 	for _, l := range lists {
-		if _, ok := byTitle[rowStr(l, "title")]; !ok || si.target.ListID != "" {
+		if _, ok := byTitle[rowStr(l, "title")]; !ok || !reuseLists {
 			toCreate++
 		}
 	}
@@ -323,16 +333,25 @@ func (si *scopedImporter) importLists(ctx context.Context) error {
 		if title == "" {
 			title = "List"
 		}
-		if si.target.ListID == "" {
+		if reuseLists {
 			if id, ok := byTitle[title]; ok {
 				si.listIDs[rowStr(l, "_id")] = id
 				continue
 			}
 		}
 		id := randomID()
+		lane := si.laneIDs[rowStr(l, "swimlaneId")]
+		if lane == "" && si.target.SwimlaneID != "" {
+			lane = listLanes[rowStr(l, "_id")]
+			if lane == "" && len(si.laneIDs) == 1 {
+				for _, importedLane := range si.laneIDs {
+					lane = importedLane
+				}
+			}
+		}
 		doc := bson.M{"_id": id, "archived": false, "boardId": si.board.ID, "createdAt": now, "updatedAt": now, "title": title, "sort": sorts[created], // inserted, not a filter
 
-			"type": "list", "swimlaneId": "", "syncCredentialIncarnation": randomID()}
+			"type": "list", "swimlaneId": lane, "syncCredentialIncarnation": randomID()}
 		if c := rowStr(l, "color"); c != "" {
 			doc["color"] = c
 		}
