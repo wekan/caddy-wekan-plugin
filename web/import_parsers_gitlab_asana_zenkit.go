@@ -366,8 +366,10 @@ func parseAsana(data any) (jsObject, error) {
 	for n, t := range items {
 		at := "/data/" + strconv.Itoa(n)
 		var section any
+		var sectionID string
 		if m, ok := jsGet(t, "memberships").([]any); ok && len(m) > 0 && jsTruthy(m[0]) && jsTruthy(jsGet(m[0], "section")) {
 			section = jsGet(jsGet(m[0], "section"), "name")
+			sectionID, _ = jsRefOf(jsLookup(jsGet(m[0], "section"), "gid"))
 		}
 		if !jsTruthy(section) {
 			section = map[bool]string{true: "Done", false: "In Progress"}[jsTruthy(jsGet(t, "completed"))]
@@ -456,6 +458,11 @@ func parseAsana(data any) (jsObject, error) {
 		}
 		o.set("description", strings.Join(desc, "\n\n"))
 		o.set("column_name", section)
+		key := "section-name:" + strOf(section)
+		if sectionID != "" {
+			key = "section-id:" + sectionID
+		}
+		o.set("asana_section", key)
 		o.set("swimlane_name", "Default")
 		v, def := jsOrDefined(t, "due_at", "due_on")
 		o.setDefined("date_due", v, def)

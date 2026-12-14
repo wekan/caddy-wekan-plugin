@@ -1305,6 +1305,7 @@ type asanaStory struct {
 
 // asanaSectionName is always written, its name "" too.
 type asanaSectionName struct {
+	GID  string `json:"gid,omitempty"`
 	Name string `json:"name"`
 }
 
@@ -1345,7 +1346,7 @@ func formatAsana(d extBoard) any {
 			closed = *i.PortableDueComplete
 		}
 		a := asanaTask{GID: i.CardID, Name: i.Title, Notes: i.Description, Completed: closed, DueOn: i.DueAt, StartOn: i.StartAt,
-			CreatedAt: i.CreatedAt, Memberships: []asanaSection{{Section: asanaSectionName{Name: i.ListTitle}}}, Tags: []ghLabel{}}
+			CreatedAt: i.CreatedAt, Memberships: []asanaSection{{Section: asanaSectionName{GID: i.ListID, Name: i.ListTitle}}}, Tags: []ghLabel{}}
 		for _, id := range blockers[i.CardID] {
 			a.Dependencies = append(a.Dependencies, asanaGID{GID: id})
 		}

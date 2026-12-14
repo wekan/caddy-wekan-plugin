@@ -287,6 +287,20 @@ func (s *Server) importGeneral(ctx context.Context, u *User, doc any, source str
 		g.laneIDs = append(g.laneIDs, id)
 	}
 	columns := importNames(doc, "columns", []string{"title", "name"}, []string{"column_name", "column"}, "Imported")
+	sectionTitles := map[string]string{}
+	if source == "asana" {
+		columns = nil
+		for _, task := range tasks {
+			key := strOf(jsGet(task, "asana_section"))
+			if _, exists := sectionTitles[key]; !exists {
+				columns = append(columns, key)
+				sectionTitles[key] = strOf(jsGet(task, "column_name"))
+			}
+		}
+		if len(columns) == 0 {
+			columns = []string{"Imported"}
+		}
+	}
 	jiraCategories := map[string]string{}
 	if source == "jira" && !people.OmitScrum {
 		sourceColumns, _ := jsGet(doc, "columns").([]any)
@@ -331,6 +345,9 @@ func (s *Server) importGeneral(ctx context.Context, u *User, doc any, source str
 		id := randomID()
 		list := bson.M{"_id": id, "archived": false, "boardId": b.ID, "createdAt": g.now, "title": name, "sort": float64(n), // inserted, not a filter
 			"type": "list", "swimlaneId": ""}
+		if title, ok := sectionTitles[name]; ok {
+			list["title"] = title
+		}
 		if color := listColors[name]; color != "" {
 			list["color"] = color
 			if inherit, present := cardListColors[name]; present {
@@ -528,6 +545,9 @@ func (g *generalImport) cards(b *Board, tasks []any, columns []string, doc any) 
 	cardIDs := make([]string, len(tasks))
 	for n, task := range tasks {
 		column, _ := jsOr(jsGet(task, "column_name"), jsGet(task, "column")).(string)
+		if g.source == "asana" {
+			column = strOf(jsGet(task, "asana_section"))
+		}
 		if column == "" && len(columns) > 0 {
 			column = columns[0]
 		}
