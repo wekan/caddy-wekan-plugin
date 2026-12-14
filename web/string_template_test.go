@@ -794,9 +794,19 @@ func TestTemplateWideGroupedAlternatives(t *testing.T) {
 }
 
 func TestTemplateRegexWideLazyNullableRangeWithRequiredIterations(t *testing.T) {
-	value := strings.Repeat("a", 1199) + "A!"
-	got, ok := templateRegexReplace(value, "^(?:(?<last>a{600})?){2,1200}?!$", "i", "[$<last>]")
-	if want := "[" + value[600:1200] + "]"; !ok || got != want {
-		t.Fatalf("got %q with success %v, want %q", got, ok, want)
+	const pattern = "^(?:(?<last>a{600})?){2,1200}?!$"
+	const capture = "[$<last>]"
+	last := strings.Repeat("a", 599) + "A"
+	for _, test := range []struct{ name, input, want string }{
+		{"required iterations", strings.Repeat("a", 600) + last + "!", "[" + last + "]"},
+		{"optional iteration", strings.Repeat("a", 1200) + last + "!", "[" + last + "]"},
+		{"missing delimiter", strings.Repeat("a", 1200) + last + "?", strings.Repeat("a", 1200) + last + "?"},
+	} {
+		t.Run(test.name, func(t *testing.T) {
+			got, ok := templateRegexReplace(test.input, pattern, "i", capture)
+			if !ok || got != test.want {
+				t.Fatalf("got %q with success %v, want %q", got, ok, test.want)
+			}
+		})
 	}
 }
