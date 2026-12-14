@@ -1,7 +1,9 @@
 package web
 
 import (
+	"bytes"
 	"context"
+	"image"
 	"io"
 	"os"
 	"strconv"
@@ -200,8 +202,16 @@ func (s *Server) excelAttachmentImage(ctx context.Context, a *Attachment) ([]byt
 	}
 	defer f.Close()
 	if ext != "" {
-		data, err := io.ReadAll(io.LimitReader(f, MaxAttachmentBytes+1))
-		if err != nil || len(data) > MaxAttachmentBytes {
+		data, err := io.ReadAll(io.LimitReader(f, thumbnailMaxBytes+1))
+		if err != nil || len(data) > thumbnailMaxBytes {
+			return nil, ""
+		}
+		cfg, format, err := image.DecodeConfig(bytes.NewReader(data))
+		if err != nil || format != ext || cfg.Width <= 0 || cfg.Height <= 0 ||
+			int64(cfg.Width)*int64(cfg.Height) > thumbnailMaxPixels {
+			return nil, ""
+		}
+		if _, _, err := image.Decode(bytes.NewReader(data)); err != nil {
 			return nil, ""
 		}
 		return data, ext
