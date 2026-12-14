@@ -149,6 +149,13 @@ func (s *Server) requireHistoryIntegrity(r *http.Request, u *User, row map[strin
 // currentHistoryContent is currentContentOf for what Weddy applies: a
 // list's lifecycle.
 func (s *Server) currentHistoryContent(ctx context.Context, row map[string]any) any {
+	if docString(row, "entityType") == "board" && docString(historyViewContent(row), "field") == "backgroundImageURL" {
+		board := s.findDoc(ctx, "boards", bson.M{"_id": eq(docString(row, "boardId"))})
+		if board != nil {
+			return historyContent("backgroundImageURL", docString(board, "backgroundImageURL"), true)
+		}
+		return nil
+	}
 	if docString(row, "entityType") == "board" && docString(row, "group") == "labels" {
 		return s.currentBoardLabelHistory(ctx, row)
 	}
@@ -268,6 +275,8 @@ func (s *Server) replayHistoryRow(ctx context.Context, u *User, row map[string]a
 	field := docString(historyViewContent(row), "field")
 	var setting string
 	switch field {
+	case "backgroundImageURL":
+		return s.replayBoardBackground(ctx, u, row, direction)
 	case "coverId":
 		return s.replayCardCover(ctx, u, row, direction)
 	case "checklistCard":
@@ -1373,6 +1382,51 @@ func (s *Server) replayChecklistItemLifecycle(ctx context.Context, row, content 
 	}
 	_, err := s.db.Collection("checklistItems").InsertOne(ctx, item)
 	return err == nil
+}
+
+func (s *Server) replayBoardBackground(ctx context.Context, u *User, row map[string]any, direction string) (bool, error) {
+	boardID := docString(row, "boardId")
+	if docString(row, "entityType") != "board" || docString(row, "group") != "attachments" ||
+		docString(row, "entityId") != boardID {
+		return false, nil
+	}
+	board, err := s.historyBoardWrite(ctx, u, boardID)
+	if err != nil {
+		return false, err
+	}
+	if !board.AdminOf(u.ID) {
+		return false, &methodError{"not-authorized", "Only a board admin can change the background."}
+	}
+	before, _ := row["previousContent"].(map[string]any)
+	after, _ := row["newContent"].(map[string]any)
+	if direction == "undo" {
+		before, after = after, before
+	}
+	expected, expectedOK := before["value"].(string)
+	target, targetOK := after["value"].(string)
+	if before["field"] != "backgroundImageURL" || after["field"] != "backgroundImageURL" || !expectedOK || !targetOK ||
+		(direction != "restore" && expected != board.BackgroundImageURL) || target == board.BackgroundImageURL {
+		return false, nil
+	}
+	id := ""
+	if target != "" {
+		var ok bool
+		id, ok = strings.CutPrefix(target, "/cdn/storage/attachments/")
+		var image Attachment
+		if !ok || !validID(id) || s.db.Collection("attachments").FindOne(ctx, bson.M{"_id": eq(id),
+			"meta.boardId": eq(boardID), "deletedAt": nil}).Decode(&image) != nil || image.PreviewKind() != "image" {
+			return false, nil
+		}
+	}
+	filter := bson.M{"_id": eq(boardID)}
+	if board.BackgroundImageURL == "" {
+		filter["backgroundImageURL"] = bson.M{"$in": bson.A{nil, ""}}
+	} else {
+		filter["backgroundImageURL"] = eq(board.BackgroundImageURL)
+	}
+	result, err := s.db.Collection("boards").UpdateOne(ctx, filter,
+		bson.M{"$set": bson.M{"backgroundImageURL": target, "backgroundImageId": id}})
+	return err == nil && result.ModifiedCount == 1, err
 }
 
 func (s *Server) replayCardCover(ctx context.Context, u *User, row map[string]any, direction string) (bool, error) {

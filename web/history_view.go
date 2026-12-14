@@ -805,6 +805,10 @@ func (s *Server) renderHistory(w http.ResponseWriter, r *http.Request, u *User, 
 		if attachmentUploadHistoryRow(row) {
 			selectable = selectable && row["undone"] == true
 		}
+		if docString(row, "entityType") == "board" && docString(content, "field") == "backgroundImageURL" {
+			board := boardOf(docString(row, "boardId"))
+			selectable = selectable && board != nil && board.AdminOf(u.ID)
+		}
 		typeKey := historyTypeKey(changeType)
 		document, _ := content["document"].(map[string]any)
 		if changeType == "moved" && docString(row, "entityType") == "checklist" &&
