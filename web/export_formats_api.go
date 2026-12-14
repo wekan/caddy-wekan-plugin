@@ -1335,9 +1335,10 @@ type asanaTask struct {
 
 func formatAsana(d extBoard) any {
 	type asanaDoc struct {
-		Data []asanaTask `json:"data"`
+		Project asanaName   `json:"project"`
+		Data    []asanaTask `json:"data"`
 	}
-	out := asanaDoc{Data: []asanaTask{}}
+	out := asanaDoc{Project: asanaName{Name: d.Board.Title}, Data: []asanaTask{}}
 	blockers := externalBlockers(d.Items)
 
 	for _, i := range d.Items {
