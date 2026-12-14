@@ -344,7 +344,15 @@ func historySummary(lang string, row, content map[string]any) string {
 		}
 	case []any:
 		if docString(content, "field") == "checklistItemsAsText" {
-			return checklistTextHistorySummary(lang, x)
+			current := checklistTextHistorySummary(lang, x)
+			before, _ := row["previousContent"].(map[string]any)
+			if entries, ok := before["value"].([]any); ok && docString(before, "field") == field {
+				previous := checklistTextHistorySummary(lang, entries)
+				if previous != current {
+					return orDefault(previous, "—") + " → " + orDefault(current, "—")
+				}
+			}
+			return current
 		}
 		return historyNamedValues(x, func(id string) string { return id })
 	case float64, int32, int64, int:
