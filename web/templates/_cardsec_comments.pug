@@ -4,7 +4,7 @@ h3.card-details-item-title.js-toggle-card-section(data-section="comments")
   button.card-details-section-toggle(type="button", aria-expanded="true")
     i.fa.fa-comment-o(aria-hidden="true")
     |  {{t $.L "comments"}}
-.comments
+.comments(data-copy-code-label="{{t $.L `copy-to-clipboard`}}", data-copy-code-success="{{t $.L `copied`}}", data-copy-code-error="{{t $.L `error`}}")
   if .CanComment
     .new-comment.js-new-comment
       form.js-new-comment-form(method="post", action="/b/{{.Board.ID}}/cards/{{.Card.ID}}/comments", up-submit, up-target=".board-wrapper")
@@ -14,7 +14,7 @@ h3.card-details-item-title.js-toggle-card-section(data-section="comments")
     .comment(data-id="{{.ID}}")
       span.comment-member {{.User}}
       .comment-text
-        .viewer {{.Text}}
+        | {{viewer .Text $.TextPolicy}}
       time.activity-time(datetime="{{.ISO}}") {{.Display}}
       if and $.CanModifyCard $.User (eq $.User.ID .UserID)
         details.js-edit-comment
