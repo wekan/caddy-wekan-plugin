@@ -13,6 +13,11 @@ if .Poker
             .poker-deck
               .poker-card
                 button.inner.js-poker(type="submit", name="state", value="{{.Field}}", class="js-poker-vote-{{.Class}}{{if .Voted}} poker-voted{{end}}") {{.Label}}
+      if .Poker.Ended
+        dl.poker-tally
+          each pc in .Poker.Cards
+            dt {{.Label}}
+            dd(data-choice="{{.Field}}") {{.Count}}
       if .Poker.CanFinish
         button.js-poker-finish(type="button", data-card="{{.Card.ID}}") {{t $.L "poker-finish"}}
       if .Poker.CanReplay
