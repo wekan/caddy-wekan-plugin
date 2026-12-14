@@ -33,6 +33,7 @@ jobs:
       - uses: actions/setup-go@v7
         with:
           go-version-file: caddy-wekan-plugin/go.mod
+          cache-dependency-path: caddy-wekan-plugin/go.sum
       - name: Turn off Go toolchain telemetry
         run: go telemetry off
       - run: go vet ./... && go test -count=1 -skip '^TestScrumLargeClose$' ./...
