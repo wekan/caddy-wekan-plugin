@@ -1,4 +1,8 @@
 {
+  "custom-private-desc": "Pasadyang Pribado paglalarawan",
+  "custom-private-desc-placeholder": "Iwanang blangko upang gamitin ang default Pribado paglalarawan ng board",
+  "custom-public-desc": "Pasadyang Pampubliko paglalarawan",
+  "custom-public-desc-placeholder": "Iwanang blangko upang gamitin ang default Pampubliko paglalarawan ng board",
   "filter-preset-choose": "Pumili ng mga naka-save na salaan",
   "filter-preset-name": "Pangalan ng salaan",
   "filter-preset-save": "I-save ang kasalukuyang mga salaan",

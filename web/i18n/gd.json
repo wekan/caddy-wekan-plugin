@@ -1,4 +1,8 @@
 {
+  "custom-private-desc": "Gnàthaichte Prìobhaideach tuairisgeul",
+  "custom-private-desc-placeholder": "Fàg bàn gus am fear bunaiteach a chleachdadh Prìobhaideach tuairisgeul a' bhùird",
+  "custom-public-desc": "Gnàthaichte Poblach tuairisgeul",
+  "custom-public-desc-placeholder": "Fàg bàn gus am fear bunaiteach a chleachdadh Poblach tuairisgeul a' bhùird",
   "filter-preset-choose": "Tagh criathragan sàbhailte",
   "filter-preset-name": "Ainm na criathraige",
   "filter-preset-save": "Sàbhail na criathragan làithreach",

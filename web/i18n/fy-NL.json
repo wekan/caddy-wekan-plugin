@@ -1,4 +1,8 @@
 {
+  "custom-private-desc": "Oanpaste Privee beskriuwing",
+  "custom-private-desc-placeholder": "Leech litte om de standert te brûken Privee boerdbeskriuwing",
+  "custom-public-desc": "Oanpaste Iepenbier beskriuwing",
+  "custom-public-desc-placeholder": "Leech litte om de standert te brûken Iepenbier boerdbeskriuwing",
   "filter-preset-choose": "Kies opsleine filters",
   "filter-preset-name": "Filternamme",
   "filter-preset-save": "Sla de hjoeddeistige filters op",

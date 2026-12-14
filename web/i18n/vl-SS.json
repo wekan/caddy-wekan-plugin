@@ -1,4 +1,8 @@
 {
+  "custom-private-desc": "Eigen beschrijving voor privé",
+  "custom-private-desc-placeholder": "Laat leeg om de standaardbeschrijving voor privéborden te gebruiken",
+  "custom-public-desc": "Eigen beschrijving voor openbaar",
+  "custom-public-desc-placeholder": "Laat leeg om de standaardbeschrijving voor openbare borden te gebruiken",
   "filter-preset-choose": "Opgeslagen filters kiezen",
   "filter-preset-name": "Filternaam",
   "filter-preset-save": "Huidige filters opslaan",

@@ -1,4 +1,8 @@
 {
+  "custom-private-desc": "Addasedig Preifat disgrifiad",
+  "custom-private-desc-placeholder": "Gadewch yn wag i ddefnyddio'r un rhagosodedig Preifat disgrifiad y bwrdd",
+  "custom-public-desc": "Addasedig Cyhoeddus disgrifiad",
+  "custom-public-desc-placeholder": "Gadewch yn wag i ddefnyddio'r un rhagosodedig Cyhoeddus disgrifiad y bwrdd",
   "filter-preset-choose": "Dewis hidlyddion wedi'u cadw",
   "filter-preset-name": "Enw'r hidlydd",
   "filter-preset-save": "Cadw'r hidlyddion cyfredol",

@@ -1,4 +1,8 @@
 {
+  "custom-private-desc": "Sérsniðin Einka lýsing",
+  "custom-private-desc-placeholder": "Skildu eftir autt til að nota sjálfgefna Einka lýsing á spjaldi",
+  "custom-public-desc": "Sérsniðin Opinbert lýsing",
+  "custom-public-desc-placeholder": "Skildu eftir autt til að nota sjálfgefna Opinbert lýsing á spjaldi",
   "filter-preset-choose": "Velja vistaðar síur",
   "filter-preset-name": "Heiti síu",
   "filter-preset-save": "Vista núverandi síur",

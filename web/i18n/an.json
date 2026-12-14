@@ -1,4 +1,8 @@
 {
+  "custom-private-desc": "Personalizada Privau descripción",
+  "custom-private-desc-placeholder": "Dixar en blanco ta usar la predeterminada Privau descripción d'o tablero",
+  "custom-public-desc": "Personalizada Publico descripción",
+  "custom-public-desc-placeholder": "Dixar en blanco ta usar la predeterminada Publico descripción d'o tablero",
   "filter-preset-choose": "Trigar filtros alzaus",
   "filter-preset-name": "Nombre d'o filtro",
   "filter-preset-save": "Alzar os filtros actuals",

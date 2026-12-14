@@ -1,4 +1,8 @@
 {
+  "custom-private-desc": "Pielāgots Privāts apraksts",
+  "custom-private-desc-placeholder": "Atstājiet tukšu, lai izmantotu noklusējuma Privāts dēļa apraksts",
+  "custom-public-desc": "Pielāgots Publisks apraksts",
+  "custom-public-desc-placeholder": "Atstājiet tukšu, lai izmantotu noklusējuma Publisks dēļa apraksts",
   "filter-preset-choose": "Izvēlēties saglabātos filtrus",
   "filter-preset-name": "Filtra nosaukums",
   "filter-preset-save": "Saglabāt pašreizējos filtrus",

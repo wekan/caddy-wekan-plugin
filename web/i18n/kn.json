@@ -1,4 +1,8 @@
 {
+  "custom-private-desc": "ಕಸ್ಟಮ್ ಖಾಸಗಿ ವಿವರಣೆ",
+  "custom-private-desc-placeholder": "ಡೀಫಾಲ್ಟ್ ಬಳಸಲು ಖಾಲಿ ಬಿಡಿ ಖಾಸಗಿ ಬೋರ್ಡ್ ವಿವರಣೆ",
+  "custom-public-desc": "ಕಸ್ಟಮ್ ಸಾರ್ವಜನಿಕ ವಿವರಣೆ",
+  "custom-public-desc-placeholder": "ಡೀಫಾಲ್ಟ್ ಬಳಸಲು ಖಾಲಿ ಬಿಡಿ ಸಾರ್ವಜನಿಕ ಬೋರ್ಡ್ ವಿವರಣೆ",
   "filter-preset-choose": "ಉಳಿಸಿದ ಸೋಸುಕಗಳನ್ನು ಆಯ್ಕೆಮಾಡಿ",
   "filter-preset-name": "ಸೋಸುಕದ ಹೆಸರು",
   "filter-preset-save": "ಪ್ರಸ್ತುತ ಸೋಸುಕಗಳನ್ನು ಉಳಿಸಿ",

@@ -1,4 +1,8 @@
 {
+  "custom-private-desc": "مخصص خاص وصف",
+  "custom-private-desc-placeholder": "اتركه فارغًا لاستخدام الوصف الافتراضي خاص وصف اللوحة",
+  "custom-public-desc": "مخصص عامّ وصف",
+  "custom-public-desc-placeholder": "اتركه فارغًا لاستخدام الوصف الافتراضي عامّ وصف اللوحة",
   "filter-preset-choose": "اختيار مرشحات محفوظة",
   "filter-preset-name": "اسم المرشح",
   "filter-preset-save": "حفظ المرشحات الحالية",

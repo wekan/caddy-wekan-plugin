@@ -1,4 +1,8 @@
 {
+  "custom-private-desc": "सानुकूल खाजगी वर्णन",
+  "custom-private-desc-placeholder": "डीफॉल्ट वापरण्यासाठी रिक्त सोडा खाजगी बोर्ड वर्णन",
+  "custom-public-desc": "सानुकूल सार्वजनिक वर्णन",
+  "custom-public-desc-placeholder": "डीफॉल्ट वापरण्यासाठी रिक्त सोडा सार्वजनिक बोर्ड वर्णन",
   "filter-preset-choose": "जतन केलेल्या गाळण्या निवडा",
   "filter-preset-name": "गाळणीचे नाव",
   "filter-preset-save": "सध्याच्या गाळण्या जतन करा",

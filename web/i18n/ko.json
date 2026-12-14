@@ -1,4 +1,8 @@
 {
+  "custom-private-desc": "사용자 지정 비공개 설명",
+  "custom-private-desc-placeholder": "기본값을 사용하려면 비워 두세요 비공개 보드 설명",
+  "custom-public-desc": "사용자 지정 공개 설명",
+  "custom-public-desc-placeholder": "기본값을 사용하려면 비워 두세요 공개 보드 설명",
   "filter-preset-choose": "저장된 필터 선택",
   "filter-preset-name": "필터 이름",
   "filter-preset-save": "현재 필터 저장",

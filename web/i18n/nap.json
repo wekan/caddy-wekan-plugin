@@ -1,4 +1,8 @@
 {
+  "custom-private-desc": "Personalizzata Privato descrizione",
+  "custom-private-desc-placeholder": "Lassa vacante pe usà chella predefinita Privato descrizione d''a tavulozza",
+  "custom-public-desc": "Personalizzata Pubbleco descrizione",
+  "custom-public-desc-placeholder": "Lassa vacante pe usà chella predefinita Pubbleco descrizione d''a tavulozza",
   "filter-preset-choose": "Sceglie filtre sarvate",
   "filter-preset-name": "Nomme d''o filtro",
   "filter-preset-save": "Sarva 'e filtre attuale",

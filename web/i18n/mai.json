@@ -1,4 +1,8 @@
 {
+  "custom-private-desc": "कस्टम निजी विवरण",
+  "custom-private-desc-placeholder": "डिफ़ॉल्ट प्रयोग करय लेल खाली छोड़ू निजी बोर्ड विवरण",
+  "custom-public-desc": "कस्टम सार्वजनिक विवरण",
+  "custom-public-desc-placeholder": "डिफ़ॉल्ट प्रयोग करय लेल खाली छोड़ू सार्वजनिक बोर्ड विवरण",
   "filter-preset-choose": "सुरक्षित कएल फिल्टर सभ चुनू",
   "filter-preset-name": "फिल्टरक नाम",
   "filter-preset-save": "वर्तमान फिल्टर सभ सुरक्षित करू",

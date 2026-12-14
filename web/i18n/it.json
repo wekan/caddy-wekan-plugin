@@ -1,4 +1,8 @@
 {
+  "custom-private-desc": "Personalizzata Privata descrizione",
+  "custom-private-desc-placeholder": "Lasciare vuoto per usare quella predefinita Privata descrizione della bacheca",
+  "custom-public-desc": "Personalizzata Pubblica descrizione",
+  "custom-public-desc-placeholder": "Lasciare vuoto per usare quella predefinita Pubblica descrizione della bacheca",
   "filter-preset-choose": "Scegli filtri salvati",
   "filter-preset-name": "Nome del filtro",
   "filter-preset-save": "Salva i filtri attuali",

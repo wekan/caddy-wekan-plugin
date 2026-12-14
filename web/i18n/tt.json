@@ -1,4 +1,8 @@
 {
+  "custom-private-desc": "Үзгә Шәхси тасвирлама",
+  "custom-private-desc-placeholder": "Ябык тактаның килешү буенча тасвирламасын куллану өчен буш калдырыгыз",
+  "custom-public-desc": "Үзгә Ачык тасвирлама",
+  "custom-public-desc-placeholder": "Ачык тактаның килешү буенча тасвирламасын куллану өчен буш калдырыгыз",
   "filter-preset-choose": "Сакланган фильтрларны сайлагыз",
   "filter-preset-name": "Фильтр исеме",
   "filter-preset-save": "Хәзерге фильтрларны саклау",

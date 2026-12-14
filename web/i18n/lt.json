@@ -1,4 +1,8 @@
 {
+  "custom-private-desc": "Pasirinktinis Privatus aprašymas",
+  "custom-private-desc-placeholder": "Palikite tuščią, kad naudotumėte numatytąjį Privatus lentos aprašymas",
+  "custom-public-desc": "Pasirinktinis Viešas aprašymas",
+  "custom-public-desc-placeholder": "Palikite tuščią, kad naudotumėte numatytąjį Viešas lentos aprašymas",
   "filter-preset-choose": "Pasirinkti išsaugotus filtrus",
   "filter-preset-name": "Filtro pavadinimas",
   "filter-preset-save": "Išsaugoti dabartinius filtrus",

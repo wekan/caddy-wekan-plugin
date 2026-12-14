@@ -1,4 +1,8 @@
 {
+  "custom-private-desc": "Descrición personalizada de Privado",
+  "custom-private-desc-placeholder": "Deixar en branco para usar a descrición predeterminada de taboleiro Privado",
+  "custom-public-desc": "Descrición personalizada de Público",
+  "custom-public-desc-placeholder": "Deixar en branco para usar a descrición predeterminada de taboleiro Público",
   "filter-preset-choose": "Escoller filtros gardados",
   "filter-preset-name": "Nome do filtro",
   "filter-preset-save": "Gardar os filtros actuais",

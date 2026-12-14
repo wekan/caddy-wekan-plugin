@@ -1,4 +1,8 @@
 {
+  "custom-private-desc": "自定义 私人的 描述",
+  "custom-private-desc-placeholder": "留空以使用默认 私人的 看板描述",
+  "custom-public-desc": "自定义 民众 描述",
+  "custom-public-desc-placeholder": "留空以使用默认 民众 看板描述",
   "filter-preset-choose": "选择已保存的筛选条件",
   "filter-preset-name": "筛选条件名称",
   "filter-preset-save": "保存当前筛选条件",

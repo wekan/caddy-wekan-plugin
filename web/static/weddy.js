@@ -781,6 +781,8 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
         loginBackgroundColor: form.elements.loginBackground.value,
         customHelpLinkUrl: form.elements.helpLink.value,
         productName: form.elements.productName.value,
+        customPrivateBoardDesc: form.elements.customPrivateBoardDesc.value.trim(),
+        customPublicBoardDesc: form.elements.customPublicBoardDesc.value.trim(),
         hideBoardActivitiesOnAllBoards: form.elements.hideBoardActivities.checked,
         hideCardCounterList: form.elements.hideCardCounters.checked,
         hideBoardMemberList: form.elements.hideBoardMembers.checked,

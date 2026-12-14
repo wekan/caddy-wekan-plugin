@@ -1,4 +1,8 @@
 {
+  "custom-private-desc": "ਕਸਟਮ ਨਿਜੀ ਵੇਰਵਾ",
+  "custom-private-desc-placeholder": "ਡਿਫੌਲਟ ਵਰਤਣ ਲਈ ਖਾਲੀ ਛੱਡੋ ਨਿਜੀ ਬੋਰਡ ਵੇਰਵਾ",
+  "custom-public-desc": "ਕਸਟਮ ਜਨਤਕ ਵੇਰਵਾ",
+  "custom-public-desc-placeholder": "ਡਿਫੌਲਟ ਵਰਤਣ ਲਈ ਖਾਲੀ ਛੱਡੋ ਜਨਤਕ ਬੋਰਡ ਵੇਰਵਾ",
   "filter-preset-choose": "ਸੰਭਾਲੇ ਹੋਏ ਫਿਲਟਰ ਚੁਣੋ",
   "filter-preset-name": "ਫਿਲਟਰ ਦਾ ਨਾਮ",
   "filter-preset-save": "ਮੌਜੂਦਾ ਫਿਲਟਰ ਸੰਭਾਲੋ",

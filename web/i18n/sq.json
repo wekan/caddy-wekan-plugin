@@ -1,4 +1,8 @@
 {
+  "custom-private-desc": "I personalizuar Private përshkrimi",
+  "custom-private-desc-placeholder": "Lëreni bosh për të përdorur atë të parazgjedhur Private përshkrimi i tabelës",
+  "custom-public-desc": "I personalizuar Publike përshkrimi",
+  "custom-public-desc-placeholder": "Lëreni bosh për të përdorur atë të parazgjedhur Publike përshkrimi i tabelës",
   "filter-preset-choose": "Zgjidh filtra të ruajtur",
   "filter-preset-name": "Emri i filtrit",
   "filter-preset-save": "Ruaj filtrat aktualë",

@@ -1,4 +1,8 @@
 {
+  "custom-private-desc": "Pasgemaakte Privaat beskrywing",
+  "custom-private-desc-placeholder": "Laat leeg om die verstek te gebruik Privaat bordbeskrywing",
+  "custom-public-desc": "Pasgemaakte Publiek beskrywing",
+  "custom-public-desc-placeholder": "Laat leeg om die verstek te gebruik Publiek bordbeskrywing",
   "filter-preset-choose": "Kies gestoorde filters",
   "filter-preset-name": "Filternaam",
   "filter-preset-save": "Stoor huidige filters",

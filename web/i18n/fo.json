@@ -1,4 +1,8 @@
 {
+  "custom-private-desc": "Sergreiddur Privat lýsing",
+  "custom-private-desc-placeholder": "Lat vera tómt fyri at brúka sjálvsagda Privat talvulýsing",
+  "custom-public-desc": "Sergreiddur Alment lýsing",
+  "custom-public-desc-placeholder": "Lat vera tómt fyri at brúka sjálvsagda Alment talvulýsing",
   "filter-preset-choose": "Vel goymd sáld",
   "filter-preset-name": "Navn á sáldi",
   "filter-preset-save": "Goym verandi sáld",

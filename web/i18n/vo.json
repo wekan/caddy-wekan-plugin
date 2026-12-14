@@ -1,4 +1,8 @@
 {
+  "custom-private-desc": "Bepenam privatik lönik",
+  "custom-private-desc-placeholder": "Lövolös vagiki ad gebön bepenami stabik tabas privatik",
+  "custom-public-desc": "Bepenam notidik lönik",
+  "custom-public-desc-placeholder": "Lövolös vagiki ad gebön bepenami stabik tabas notidik",
   "filter-preset-choose": "Välolös filütis pedakipöl",
   "filter-preset-name": "Nem filüta",
   "filter-preset-save": "Dakipolös filütis anuik",

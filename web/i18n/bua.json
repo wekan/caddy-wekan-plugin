@@ -1,4 +1,8 @@
 {
+  "custom-private-desc": "Өөрын Хубиин тодорхойлолто",
+  "custom-private-desc-placeholder": "Стандарт хэрэглэхын тула хоосон орхи Хубиин самбарай тодорхойлолто",
+  "custom-public-desc": "Өөрын Нээмэл тодорхойлолто",
+  "custom-public-desc-placeholder": "Стандарт хэрэглэхын тула хоосон орхи Нээмэл самбарай тодорхойлолто",
   "filter-preset-choose": "Хадагалагдаһан шүүлтүүрнүүдые шэлэхэ",
   "filter-preset-name": "Шүүлтүүрэй нэрэ",
   "filter-preset-save": "Мүнөөнэй шүүлтүүрнүүдые хадагалха",

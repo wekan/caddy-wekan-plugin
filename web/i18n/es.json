@@ -1,4 +1,8 @@
 {
+  "custom-private-desc": "Personalizada Privado descripción",
+  "custom-private-desc-placeholder": "Dejar en blanco para usar la predeterminada Privado descripción del tablero",
+  "custom-public-desc": "Personalizada Público descripción",
+  "custom-public-desc-placeholder": "Dejar en blanco para usar la predeterminada Público descripción del tablero",
   "filter-preset-choose": "Elegir filtros guardados",
   "filter-preset-name": "Nombre del filtro",
   "filter-preset-save": "Guardar los filtros actuales",

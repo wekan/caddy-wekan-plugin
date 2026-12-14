@@ -1,4 +1,8 @@
 {
+  "custom-private-desc": "دودیز شخصي تشریح",
+  "custom-private-desc-placeholder": "بلانی کارولو لپاره خالي پریږدئ شخصي د بورډ تشریح",
+  "custom-public-desc": "دودیز عامه تشریح",
+  "custom-public-desc-placeholder": "بلانی کارولو لپاره خالي پریږدئ عامه د بورډ تشریح",
   "filter-preset-choose": "خوندي شوي چاڼونه وټاکئ",
   "filter-preset-name": "د چاڼ نوم",
   "filter-preset-save": "اوسني چاڼونه خوندي کړئ",

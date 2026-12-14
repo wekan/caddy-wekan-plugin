@@ -1,4 +1,8 @@
 {
+  "custom-private-desc": "ئۆزلەشتۈرۈلگەن شەخسىي چۈشەندۈرۈش",
+  "custom-private-desc-placeholder": "سۈكۈتنى ئىشلىتىش ئۈچۈن قۇرۇق قويۇڭ شەخسىي تاختا چۈشەندۈرۈشى",
+  "custom-public-desc": "ئۆزلەشتۈرۈلگەن جامائەت چۈشەندۈرۈش",
+  "custom-public-desc-placeholder": "سۈكۈتنى ئىشلىتىش ئۈچۈن قۇرۇق قويۇڭ جامائەت تاختا چۈشەندۈرۈشى",
   "filter-preset-choose": "ساقلانغان سۈزگۈچلەرنى تاللاڭ",
   "filter-preset-name": "سۈزگۈچ نامى",
   "filter-preset-save": "ھازىرقى سۈزگۈچلەرنى ساقلاڭ",

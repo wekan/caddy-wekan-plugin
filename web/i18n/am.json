@@ -1,4 +1,8 @@
 {
+  "custom-private-desc": "ብጁ የግል መግለጫ",
+  "custom-private-desc-placeholder": "ነባሪውን ለመጠቀም ባዶ ይተውት የግል የሰሌዳ መግለጫ",
+  "custom-public-desc": "ብጁ ይፋዊ መግለጫ",
+  "custom-public-desc-placeholder": "ነባሪውን ለመጠቀም ባዶ ይተውት ይፋዊ የሰሌዳ መግለጫ",
   "filter-preset-choose": "የተቀመጡ ማጣሪያዎችን ምረጥ",
   "filter-preset-name": "የማጣሪያ ስም",
   "filter-preset-save": "የአሁኑን ማጣሪያዎች አስቀምጥ",

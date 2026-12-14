@@ -1,4 +1,8 @@
 {
+  "custom-private-desc": "مخصص خاص وصف",
+  "custom-private-desc-placeholder": "خليه خاوي باش تستعمل الوصف الافتراضي خاص وصف اللوحة",
+  "custom-public-desc": "مخصص عامّ وصف",
+  "custom-public-desc-placeholder": "خليه خاوي باش تستعمل الوصف الافتراضي عامّ وصف اللوحة",
   "filter-preset-choose": "ختار الفيلترات المحفوظة",
   "filter-preset-name": "سمية الفيلتر",
   "filter-preset-save": "حفظ الفيلترات الحالية",

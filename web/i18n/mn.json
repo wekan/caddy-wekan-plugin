@@ -1,4 +1,8 @@
 {
+  "custom-private-desc": "Өөрчилсөн Закрытая тайлбар",
+  "custom-private-desc-placeholder": "Стандартыг ашиглахын тулд хоосон орхино уу Закрытая самбарын тайлбар",
+  "custom-public-desc": "Өөрчилсөн Открытая тайлбар",
+  "custom-public-desc-placeholder": "Стандартыг ашиглахын тулд хоосон орхино уу Открытая самбарын тайлбар",
   "filter-preset-choose": "Хадгалсан шүүлтүүрүүдийг сонгох",
   "filter-preset-name": "Шүүлтүүрийн нэр",
   "filter-preset-save": "Одоогийн шүүлтүүрүүдийг хадгалах",

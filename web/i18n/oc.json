@@ -1,4 +1,8 @@
 {
+  "custom-private-desc": "Personalizada Privat descripcion",
+  "custom-private-desc-placeholder": "Daissar void per utilizar la per defaut Privat descripcion del tablèu",
+  "custom-public-desc": "Personalizada Públic descripcion",
+  "custom-public-desc-placeholder": "Daissar void per utilizar la per defaut Públic descripcion del tablèu",
   "filter-preset-choose": "Causir de filtres salvats",
   "filter-preset-name": "Nom del filtre",
   "filter-preset-save": "Salvar los filtres actuals",

@@ -1,4 +1,8 @@
 {
+  "custom-private-desc": "Kustom Pribadi katrangan",
+  "custom-private-desc-placeholder": "Kosongake kanggo nggunakake standar Pribadi katrangan papan",
+  "custom-public-desc": "Kustom Umum katrangan",
+  "custom-public-desc-placeholder": "Kosongake kanggo nggunakake standar Umum katrangan papan",
   "filter-preset-choose": "Pilih saringan sing disimpen",
   "filter-preset-name": "Jeneng saringan",
   "filter-preset-save": "Simpen saringan saiki",

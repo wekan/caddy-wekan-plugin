@@ -1,4 +1,8 @@
 {
+  "custom-private-desc": "Таңдауыңызша Жабық сипаттама",
+  "custom-private-desc-placeholder": "Әдепкіні пайдалану үшін бос қалдырыңыз Жабық тақта сипаттамасы",
+  "custom-public-desc": "Таңдауыңызша Ашық сипаттама",
+  "custom-public-desc-placeholder": "Әдепкіні пайдалану үшін бос қалдырыңыз Ашық тақта сипаттамасы",
   "filter-preset-choose": "Сақталған сүзгілерді таңдау",
   "filter-preset-name": "Сүзгі атауы",
   "filter-preset-save": "Ағымдағы сүзгілерді сақтау",

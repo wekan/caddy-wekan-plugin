@@ -1,4 +1,8 @@
 {
+  "custom-private-desc": "Personalizada Privado descrição",
+  "custom-private-desc-placeholder": "Deixe em branco para usar a predefinida Privado descrição do quadro",
+  "custom-public-desc": "Personalizada Público descrição",
+  "custom-public-desc-placeholder": "Deixe em branco para usar a predefinida Público descrição do quadro",
   "filter-preset-choose": "Escolher filtros salvos",
   "filter-preset-name": "Nome do filtro",
   "filter-preset-save": "Salvar os filtros atuais",

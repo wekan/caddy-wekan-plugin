@@ -1,4 +1,8 @@
 {
+  "custom-private-desc": "Personalizade Privât descrizion",
+  "custom-private-desc-placeholder": "Lasse vueit par doprâ chê predefinide Privât descrizion de bachece",
+  "custom-public-desc": "Personalizade Pubblica descrizion",
+  "custom-public-desc-placeholder": "Lasse vueit par doprâ chê predefinide Pubblica descrizion de bachece",
   "filter-preset-choose": "Sielç filtris salvâts",
   "filter-preset-name": "Non dal filtri",
   "filter-preset-save": "Salve i filtris atuâi",

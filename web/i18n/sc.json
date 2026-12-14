@@ -1,4 +1,8 @@
 {
+  "custom-private-desc": "Descritzione privada personalizada",
+  "custom-private-desc-placeholder": "Lassa in biancu pro impreare sa descritzione predefinida de sas tàulas privadas",
+  "custom-public-desc": "Descritzione pùblica personalizada",
+  "custom-public-desc-placeholder": "Lassa in biancu pro impreare sa descritzione predefinida de sas tàulas pùblicas",
   "filter-preset-choose": "Sèbera filtros sarvados",
   "filter-preset-name": "Nòmene de su filtru",
   "filter-preset-save": "Sarva is filtros atuales",

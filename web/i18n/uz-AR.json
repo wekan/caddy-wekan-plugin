@@ -1,4 +1,8 @@
 {
+  "custom-private-desc": "مخصوص شخصی توصیف",
+  "custom-private-desc-placeholder": "استاندرتدن فایدلنیش اوچون بۉش قالدیرینگ شخصی تخته توصیفی",
+  "custom-public-desc": "مخصوص عمومی توصیف",
+  "custom-public-desc-placeholder": "استاندرتدن فایدلنیش اوچون بۉش قالدیرینگ عمومی تخته توصیفی",
   "filter-preset-choose": "سقلنگن فیلترلرنی تنلش",
   "filter-preset-name": "فیلتر نامی",
   "filter-preset-save": "جاری فیلترلرنی سقلش",

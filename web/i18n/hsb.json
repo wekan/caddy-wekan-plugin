@@ -1,4 +1,8 @@
 {
+  "custom-private-desc": "Swójske wopisanje za priwatne tafle",
+  "custom-private-desc-placeholder": "Wostajće prózdne, zo byšće standardne wopisanje priwatneje tafle wužiwał",
+  "custom-public-desc": "Swójske wopisanje za zjawne tafle",
+  "custom-public-desc-placeholder": "Wostajće prózdne, zo byšće standardne wopisanje zjawneje tafle wužiwał",
   "filter-preset-choose": "Składowane filtry wubrać",
   "filter-preset-name": "Mjeno filtra",
   "filter-preset-save": "Aktualne filtry składować",

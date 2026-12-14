@@ -1,4 +1,8 @@
 {
+  "custom-private-desc": "Descrizion privata persunalisada",
+  "custom-private-desc-placeholder": "Lascia uet per adurvé la descrizion standard dla tofl privata",
+  "custom-public-desc": "Descrizion publica persunalisada",
+  "custom-public-desc-placeholder": "Lascia uet per adurvé la descrizion standard dla tofl publica",
   "filter-preset-choose": "Cernì filtri salvei",
   "filter-preset-name": "Inom dl filter",
   "filter-preset-save": "Salvé i filtri atuei",

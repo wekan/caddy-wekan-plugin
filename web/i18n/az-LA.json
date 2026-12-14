@@ -1,4 +1,8 @@
 {
+  "custom-private-desc": "Xüsusi Şəxsi təsvir",
+  "custom-private-desc-placeholder": "Defolt təsviri istifadə etmək üçün boş buraxın Şəxsi lövhə təsviri",
+  "custom-public-desc": "Xüsusi İctimai təsvir",
+  "custom-public-desc-placeholder": "Defolt təsviri istifadə etmək üçün boş buraxın İctimai lövhə təsviri",
   "filter-preset-choose": "Saxlanılmış filtrləri seçin",
   "filter-preset-name": "Filtrin adı",
   "filter-preset-save": "Cari filtrləri saxla",

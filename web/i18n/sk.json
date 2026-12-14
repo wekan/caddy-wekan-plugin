@@ -1,4 +1,8 @@
 {
+  "custom-private-desc": "Vlastný popis súkromnej nástenky",
+  "custom-private-desc-placeholder": "Nechajte prázdne pre použitie predvoleného popisu súkromnej nástenky",
+  "custom-public-desc": "Vlastný popis verejnej nástenky",
+  "custom-public-desc-placeholder": "Nechajte prázdne pre použitie predvoleného popisu verejnej nástenky",
   "filter-preset-choose": "Vybrať uložené filtre",
   "filter-preset-name": "Názov filtra",
   "filter-preset-save": "Uložiť aktuálne filtre",

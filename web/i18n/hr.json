@@ -1,4 +1,8 @@
 {
+  "custom-private-desc": "Prilagođeni Privatno opis",
+  "custom-private-desc-placeholder": "Ostavite prazno za korištenje zadanog Privatno opis ploče",
+  "custom-public-desc": "Prilagođeni Javno opis",
+  "custom-public-desc-placeholder": "Ostavite prazno za korištenje zadanog Javno opis ploče",
   "filter-preset-choose": "Odaberite spremljene filtre",
   "filter-preset-name": "Naziv filtra",
   "filter-preset-save": "Spremi trenutačne filtre",

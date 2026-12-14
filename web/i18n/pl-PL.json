@@ -1,4 +1,8 @@
 {
+  "custom-private-desc": "Niestandardowy Prywatna opis",
+  "custom-private-desc-placeholder": "Pozostaw puste, aby użyć domyślnego Prywatna opis tablicy",
+  "custom-public-desc": "Niestandardowy Publiczna opis",
+  "custom-public-desc-placeholder": "Pozostaw puste, aby użyć domyślnego Publiczna opis tablicy",
   "filter-preset-choose": "Wybierz zapisane filtry",
   "filter-preset-name": "Nazwa filtra",
   "filter-preset-save": "Zapisz bieżące filtry",

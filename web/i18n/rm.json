@@ -1,4 +1,8 @@
 {
+  "custom-private-desc": "Descripziun privata persunalisada",
+  "custom-private-desc-placeholder": "Laschar vid per utilisar la descripziun standard d'ina tabella privata",
+  "custom-public-desc": "Descripziun publica persunalisada",
+  "custom-public-desc-placeholder": "Laschar vid per utilisar la descripziun standard d'ina tabella publica",
   "filter-preset-choose": "Tscherner filters memorisads",
   "filter-preset-name": "Num dal filter",
   "filter-preset-save": "Memorisar ils filters actuals",

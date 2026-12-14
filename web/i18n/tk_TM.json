@@ -1,4 +1,8 @@
 {
+  "custom-private-desc": "Ýörite Hususy beýany",
+  "custom-private-desc-placeholder": "Standart ulanmak üçin boş goýuň Hususy tagta beýany",
+  "custom-public-desc": "Ýörite Köpçülik beýany",
+  "custom-public-desc-placeholder": "Standart ulanmak üçin boş goýuň Köpçülik tagta beýany",
   "filter-preset-choose": "Saklanan süzgüçleri saýlaň",
   "filter-preset-name": "Süzgüjiň ady",
   "filter-preset-save": "Häzirki süzgüçleri saklaň",

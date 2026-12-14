@@ -1,4 +1,8 @@
 {
+  "custom-private-desc": "سفارشی خصوصی توضیحات",
+  "custom-private-desc-placeholder": "برای استفاده از پیش‌فرض خالی بگذارید خصوصی توضیحات تخته",
+  "custom-public-desc": "سفارشی عمومی توضیحات",
+  "custom-public-desc-placeholder": "برای استفاده از پیش‌فرض خالی بگذارید عمومی توضیحات تخته",
   "filter-preset-choose": "انتخاب فیلترهای ذخیره‌شده",
   "filter-preset-name": "نام فیلتر",
   "filter-preset-save": "ذخیرهٔ فیلترهای فعلی",

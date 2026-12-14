@@ -1,4 +1,8 @@
 {
+  "custom-private-desc": "Immikkut Nammineq allaaserisaq",
+  "custom-private-desc-placeholder": "Amiiginnarlugu atorumallugu aallaqqaasiuteqartoq Nammineq board-imik allaaserisaq",
+  "custom-public-desc": "Immikkut Tamanut ammasoq allaaserisaq",
+  "custom-public-desc-placeholder": "Amiiginnarlugu atorumallugu aallaqqaasiuteqartoq Tamanut ammasoq board-imik allaaserisaq",
   "filter-preset-choose": "Immikkoortiterutit toqqorneqarsimasut toqqakkit",
   "filter-preset-name": "Immikkoortiterutip aqqa",
   "filter-preset-save": "Maanna immikkoortiterutit toqqukkit",

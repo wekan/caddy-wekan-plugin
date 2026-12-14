@@ -1,4 +1,8 @@
 {
+  "custom-private-desc": "Tùy chỉnh Riêng tư mô tả",
+  "custom-private-desc-placeholder": "Để trống để sử dụng mặc định Riêng tư mô tả bảng",
+  "custom-public-desc": "Tùy chỉnh Công khai mô tả",
+  "custom-public-desc-placeholder": "Để trống để sử dụng mặc định Công khai mô tả bảng",
   "filter-preset-choose": "Chọn bộ lọc đã lưu",
   "filter-preset-name": "Tên bộ lọc",
   "filter-preset-save": "Lưu bộ lọc hiện tại",

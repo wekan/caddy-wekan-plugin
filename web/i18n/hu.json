@@ -1,4 +1,8 @@
 {
+  "custom-private-desc": "Egyéni Személyes leírás",
+  "custom-private-desc-placeholder": "Hagyja üresen az alapértelmezett használatához Személyes tábla leírása",
+  "custom-public-desc": "Egyéni Nyilvános leírás",
+  "custom-public-desc-placeholder": "Hagyja üresen az alapértelmezett használatához Nyilvános tábla leírása",
   "filter-preset-choose": "Mentett szűrők kiválasztása",
   "filter-preset-name": "Szűrő neve",
   "filter-preset-save": "Aktuális szűrők mentése",

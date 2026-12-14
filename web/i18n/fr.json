@@ -1,4 +1,8 @@
 {
+  "custom-private-desc": "Personnalisée Privé description",
+  "custom-private-desc-placeholder": "Laisser vide pour utiliser la description par défaut Privé description du tableau",
+  "custom-public-desc": "Personnalisée Visible par tous description",
+  "custom-public-desc-placeholder": "Laisser vide pour utiliser la description par défaut Visible par tous description du tableau",
   "filter-preset-choose": "Choisir des filtres enregistrés",
   "filter-preset-name": "Nom du filtre",
   "filter-preset-save": "Enregistrer les filtres actuels",

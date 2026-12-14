@@ -1,4 +1,8 @@
 {
+  "custom-private-desc": "Personaliséiert Privat Beschreiwung",
+  "custom-private-desc-placeholder": "Eidel loossen fir déi Standard ze benotzen Privat Board-Beschreiwung",
+  "custom-public-desc": "Personaliséiert Ëffentlech Beschreiwung",
+  "custom-public-desc-placeholder": "Eidel loossen fir déi Standard ze benotzen Ëffentlech Board-Beschreiwung",
   "filter-preset-choose": "Gespäichert Filteren auswielen",
   "filter-preset-name": "Filternumm",
   "filter-preset-save": "Aktuell Filtere späicheren",

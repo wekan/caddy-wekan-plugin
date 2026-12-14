@@ -1,4 +1,8 @@
 {
+  "custom-private-desc": "अनुकूलित निजी विवरण",
+  "custom-private-desc-placeholder": "पूर्वनिर्धारित प्रयोग गर्न खाली छोड्नुहोस् निजी बोर्ड विवरण",
+  "custom-public-desc": "अनुकूलित सार्वजनिक विवरण",
+  "custom-public-desc-placeholder": "पूर्वनिर्धारित प्रयोग गर्न खाली छोड्नुहोस् सार्वजनिक बोर्ड विवरण",
   "filter-preset-choose": "सुरक्षित गरिएका फिल्टरहरू छान्नुहोस्",
   "filter-preset-name": "फिल्टरको नाम",
   "filter-preset-save": "हालका फिल्टरहरू सुरक्षित गर्नुहोस्",

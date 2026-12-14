@@ -1,4 +1,8 @@
 {
+  "custom-private-desc": "Үҙенсә Шәхси тасуирлама",
+  "custom-private-desc-placeholder": "Стандартты ҡулланыр өсөн буш ҡалдырығыҙ Шәхси таҡта тасуирламаһы",
+  "custom-public-desc": "Үҙенсә Асыҡ тасуирлама",
+  "custom-public-desc-placeholder": "Стандартты ҡулланыр өсөн буш ҡалдырығыҙ Асыҡ таҡта тасуирламаһы",
   "filter-preset-choose": "Һаҡланған фильтрҙарҙы һайларға",
   "filter-preset-name": "Фильтр исеме",
   "filter-preset-save": "Хәҙерге фильтрҙарҙы һаҡларға",

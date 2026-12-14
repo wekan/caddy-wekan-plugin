@@ -1,4 +1,8 @@
 {
+  "custom-private-desc": "कस्टम निजी विवरण",
+  "custom-private-desc-placeholder": "डिफ़ॉल्ट का उपयोग करने के लिए खाली छोड़ें निजी बोर्ड विवरण",
+  "custom-public-desc": "कस्टम सार्वजनिक विवरण",
+  "custom-public-desc-placeholder": "डिफ़ॉल्ट का उपयोग करने के लिए खाली छोड़ें सार्वजनिक बोर्ड विवरण",
   "filter-preset-choose": "सहेजे गए फ़िल्टर चुनें",
   "filter-preset-name": "फ़िल्टर का नाम",
   "filter-preset-save": "वर्तमान फ़िल्टर सहेजें",

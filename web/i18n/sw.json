@@ -1,4 +1,8 @@
 {
+  "custom-private-desc": "Maalum Privat maelezo",
+  "custom-private-desc-placeholder": "Acha wazi kutumia chaguo-msingi Privat maelezo ya bodi",
+  "custom-public-desc": "Maalum Hadharani maelezo",
+  "custom-public-desc-placeholder": "Acha wazi kutumia chaguo-msingi Hadharani maelezo ya bodi",
   "filter-preset-choose": "Chagua vichujio vilivyohifadhiwa",
   "filter-preset-name": "Jina la kichujio",
   "filter-preset-save": "Hifadhi vichujio vya sasa",

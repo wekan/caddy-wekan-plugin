@@ -1,4 +1,8 @@
 {
+  "custom-private-desc": "কাস্টম ব্যক্তিগত বিবরণ",
+  "custom-private-desc-placeholder": "ডিফল্ট ব্যবহার করতে খালি রাখুন ব্যক্তিগত বোর্ড বিবরণ",
+  "custom-public-desc": "কাস্টম সর্বজনীন বিবরণ",
+  "custom-public-desc-placeholder": "ডিফল্ট ব্যবহার করতে খালি রাখুন সর্বজনীন বোর্ড বিবরণ",
   "filter-preset-choose": "সংরক্ষিত ফিল্টার বাছুন",
   "filter-preset-name": "ফিল্টারের নাম",
   "filter-preset-save": "বর্তমান ফিল্টার সংরক্ষণ করুন",

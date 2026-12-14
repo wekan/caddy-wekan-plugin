@@ -1,4 +1,8 @@
 {
+  "custom-private-desc": "අභිරුචි පෞද්ගලික විස්තරය",
+  "custom-private-desc-placeholder": "පෙරනිමිය භාවිතා කිරීමට හිස්ව තබන්න පෞද්ගලික පුවරු විස්තරය",
+  "custom-public-desc": "අභිරුචි පොදු විස්තරය",
+  "custom-public-desc-placeholder": "පෙරනිමිය භාවිතා කිරීමට හිස්ව තබන්න පොදු පුවරු විස්තරය",
   "filter-preset-choose": "සුරැකි පෙරහන් තෝරන්න",
   "filter-preset-name": "පෙරහනේ නම",
   "filter-preset-save": "වත්මන් පෙරහන් සුරකින්න",

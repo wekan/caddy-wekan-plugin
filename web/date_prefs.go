@@ -24,6 +24,8 @@ var dateFormats = []string{"YYYY-MM-DD", "DD-MM-YYYY", "MM-DD-YYYY",
 	"YYYY-MM-DD-date-only", "DD-MM-YYYY-date-only", "MM-DD-YYYY-date-only"}
 
 type siteDateFormat struct {
+	PrivateBoardDesc    string `bson:"customPrivateBoardDesc"`
+	PublicBoardDesc     string `bson:"customPublicBoardDesc"`
 	HideBoardMemberList bool   `bson:"hideBoardMemberList"`
 	HideCardCounterList bool   `bson:"hideCardCounterList"`
 	HideBoardActivities bool   `bson:"hideBoardActivitiesOnAllBoards"`
@@ -49,6 +51,13 @@ func logoImageURL(value string) template.URL {
 		}
 	}
 	return ""
+}
+
+func (site siteDateFormat) PrivateVisibilityDescription() string {
+	return strings.TrimSpace(site.PrivateBoardDesc)
+}
+func (site siteDateFormat) PublicVisibilityDescription() string {
+	return strings.TrimSpace(site.PublicBoardDesc)
 }
 
 func (site siteDateFormat) LoginLogoURL() template.URL { return logoImageURL(site.LoginLogo) }

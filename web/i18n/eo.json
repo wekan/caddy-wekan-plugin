@@ -1,4 +1,8 @@
 {
+  "custom-private-desc": "Propra Privata priskribo",
+  "custom-private-desc-placeholder": "Lasu malplena por uzi la defaŭltan Privata priskribo de la tabulo",
+  "custom-public-desc": "Propra Publika priskribo",
+  "custom-public-desc-placeholder": "Lasu malplena por uzi la defaŭltan Publika priskribo de la tabulo",
   "filter-preset-choose": "Elekti konservitajn filtrilojn",
   "filter-preset-name": "Filtrila nomo",
   "filter-preset-save": "Konservi la nunajn filtrilojn",

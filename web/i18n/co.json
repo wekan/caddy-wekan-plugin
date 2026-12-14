@@ -1,4 +1,8 @@
 {
+  "custom-private-desc": "Discrizzione persunalizata per e tavule private",
+  "custom-private-desc-placeholder": "Lascià viotu per aduprà a discrizzione predefinita di e tavule private",
+  "custom-public-desc": "Discrizzione persunalizata per e tavule publiche",
+  "custom-public-desc-placeholder": "Lascià viotu per aduprà a discrizzione predefinita di e tavule publiche",
   "filter-preset-choose": "Sceglie filtri salvati",
   "filter-preset-name": "Nome di u filtru",
   "filter-preset-save": "Salvà i filtri attuali",

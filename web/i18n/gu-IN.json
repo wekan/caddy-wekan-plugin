@@ -1,4 +1,8 @@
 {
+  "custom-private-desc": "કસ્ટમ ખાનગી વર્ણન",
+  "custom-private-desc-placeholder": "મૂળભૂત ઉપયોગ કરવા માટે ખાલી રાખો ખાનગી બોર્ડ વર્ણન",
+  "custom-public-desc": "કસ્ટમ જાહેર વર્ણન",
+  "custom-public-desc-placeholder": "મૂળભૂત ઉપયોગ કરવા માટે ખાલી રાખો જાહેર બોર્ડ વર્ણન",
   "filter-preset-choose": "સાચવેલા ફિલ્ટર પસંદ કરો",
   "filter-preset-name": "ફિલ્ટરનું નામ",
   "filter-preset-save": "હાલના ફિલ્ટર સાચવો",

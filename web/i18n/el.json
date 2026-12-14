@@ -1,4 +1,8 @@
 {
+  "custom-private-desc": "Προσαρμοσμένη Ιδιωτικό περιγραφή",
+  "custom-private-desc-placeholder": "Αφήστε το κενό για χρήση της προεπιλεγμένης Ιδιωτικό περιγραφή πίνακα",
+  "custom-public-desc": "Προσαρμοσμένη Δημόσιο περιγραφή",
+  "custom-public-desc-placeholder": "Αφήστε το κενό για χρήση της προεπιλεγμένης Δημόσιο περιγραφή πίνακα",
   "filter-preset-choose": "Επιλογή αποθηκευμένων φίλτρων",
   "filter-preset-name": "Όνομα φίλτρου",
   "filter-preset-save": "Αποθήκευση τρεχόντων φίλτρων",

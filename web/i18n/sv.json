@@ -1,4 +1,8 @@
 {
+  "custom-private-desc": "Anpassad Privat beskrivning",
+  "custom-private-desc-placeholder": "Lämna tomt för att använda standard Privat tavelbeskrivning",
+  "custom-public-desc": "Anpassad Offentlig beskrivning",
+  "custom-public-desc-placeholder": "Lämna tomt för att använda standard Offentlig tavelbeskrivning",
   "filter-preset-choose": "Välj sparade filter",
   "filter-preset-name": "Filternamn",
   "filter-preset-save": "Spara nuvarande filter",

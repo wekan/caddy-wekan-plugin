@@ -1,4 +1,8 @@
 {
+  "custom-private-desc": "personalizada Privado descripción",
+  "custom-private-desc-placeholder": "Dexar ermu pa usar la predeterminada Privado descripción del tableru",
+  "custom-public-desc": "personalizada Público descripción",
+  "custom-public-desc-placeholder": "Dexar ermu pa usar la predeterminada Público descripción del tableru",
   "filter-preset-choose": "Escoyer filtros guardaos",
   "filter-preset-name": "Nome del filtru",
   "filter-preset-save": "Guardar los filtros actuales",

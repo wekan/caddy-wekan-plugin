@@ -1,4 +1,8 @@
 {
+  "custom-private-desc": "Приспособен Лично опис",
+  "custom-private-desc-placeholder": "Оставете празно за да го користите стандардниот Лично опис на таблата",
+  "custom-public-desc": "Приспособен Јавна опис",
+  "custom-public-desc-placeholder": "Оставете празно за да го користите стандардниот Јавна опис на таблата",
   "filter-preset-choose": "Изберете зачувани филтри",
   "filter-preset-name": "Име на филтерот",
   "filter-preset-save": "Зачувај ги тековните филтри",

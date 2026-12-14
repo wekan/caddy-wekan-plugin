@@ -1,4 +1,8 @@
 {
+  "custom-private-desc": "Kohandatud Eraldi kirjeldus",
+  "custom-private-desc-placeholder": "Jätke tühjaks, et kasutada vaikeväärtust Eraldi tahvli kirjeldus",
+  "custom-public-desc": "Kohandatud Avalik kirjeldus",
+  "custom-public-desc-placeholder": "Jätke tühjaks, et kasutada vaikeväärtust Avalik tahvli kirjeldus",
   "filter-preset-choose": "Vali salvestatud filtrid",
   "filter-preset-name": "Filtri nimi",
   "filter-preset-save": "Salvesta praegused filtrid",

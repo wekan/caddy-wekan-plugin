@@ -1,4 +1,8 @@
 {
+  "custom-private-desc": "Deskripsyon pèsonalize pou tablo prive",
+  "custom-private-desc-placeholder": "Kite vid pou itilize deskripsyon pa defo tablo prive a",
+  "custom-public-desc": "Deskripsyon pèsonalize pou tablo piblik",
+  "custom-public-desc-placeholder": "Kite vid pou itilize deskripsyon pa defo tablo piblik la",
   "filter-preset-choose": "Chwazi filtè anrejistre",
   "filter-preset-name": "Non filtè a",
   "filter-preset-save": "Anrejistre filtè aktyèl yo",

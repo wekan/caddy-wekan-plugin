@@ -1,4 +1,8 @@
 {
+  "custom-private-desc": "Онтум Бэйэ быһаарыы",
+  "custom-private-desc-placeholder": "Сиэп хоно хаалларыҥ дефолту туһаныыга Бэйэ самбар быһаарыыта",
+  "custom-public-desc": "Онтум Аһаҕас быһаарыы",
+  "custom-public-desc-placeholder": "Сиэп хоно хаалларыҥ дефолту туһаныыга Аһаҕас самбар быһаарыыта",
   "filter-preset-choose": "Хаалларыллыбыт фильтрдары тал",
   "filter-preset-name": "Фильтр аата",
   "filter-preset-save": "Билиҥҥи фильтрдары хааллар",

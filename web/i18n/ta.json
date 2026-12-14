@@ -1,4 +1,8 @@
 {
+  "custom-private-desc": "தனிப்பயன் தனியார் விளக்கம்",
+  "custom-private-desc-placeholder": "இயல்புநிலையைப் பயன்படுத்த காலியாக விடவும் தனியார் பலகை விளக்கம்",
+  "custom-public-desc": "தனிப்பயன் பொது விளக்கம்",
+  "custom-public-desc-placeholder": "இயல்புநிலையைப் பயன்படுத்த காலியாக விடவும் பொது பலகை விளக்கம்",
   "filter-preset-choose": "சேமித்த வடிகட்டிகளைத் தேர்ந்தெடுக்கவும்",
   "filter-preset-name": "வடிகட்டியின் பெயர்",
   "filter-preset-save": "தற்போதைய வடிகட்டிகளைச் சேமிக்கவும்",

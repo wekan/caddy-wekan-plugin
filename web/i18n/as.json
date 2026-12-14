@@ -1,4 +1,8 @@
 {
+  "custom-private-desc": "কাষ্টম ব্যক্তিগত বিৱৰণ",
+  "custom-private-desc-placeholder": "ডিফল্ট ব্যৱহাৰ কৰিবলৈ খালী এৰক ব্যক্তিগত ব'ৰ্ডৰ বিৱৰণ",
+  "custom-public-desc": "কাষ্টম ৰাজহুৱা বিৱৰণ",
+  "custom-public-desc-placeholder": "ডিফল্ট ব্যৱহাৰ কৰিবলৈ খালী এৰক ৰাজহুৱা ব'ৰ্ডৰ বিৱৰণ",
   "filter-preset-choose": "সংৰক্ষিত ছাঁকনি বাছক",
   "filter-preset-name": "ছাঁকনিৰ নাম",
   "filter-preset-save": "বৰ্তমানৰ ছাঁকনি সংৰক্ষণ কৰক",

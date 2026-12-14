@@ -1,4 +1,8 @@
 {
+  "custom-private-desc": "စိတ်ကြိုက် သီးသန့် ဖော်ပြချက်",
+  "custom-private-desc-placeholder": "မူလကို သုံးရန် အလွတ်ထားပါ သီးသန့် ဘုတ်ဖော်ပြချက်",
+  "custom-public-desc": "စိတ်ကြိုက် အများပြည်သူ ဖော်ပြချက်",
+  "custom-public-desc-placeholder": "မူလကို သုံးရန် အလွတ်ထားပါ အများပြည်သူ ဘုတ်ဖော်ပြချက်",
   "filter-preset-choose": "သိမ်းထားသော စစ်ထုတ်မှုများ ရွေးရန်",
   "filter-preset-name": "စစ်ထုတ်မှုအမည်",
   "filter-preset-save": "လက်ရှိစစ်ထုတ်မှုများ သိမ်းရန်",

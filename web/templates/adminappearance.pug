@@ -86,6 +86,12 @@
       else
         input(type="checkbox", name="hideBoardMembers")
       |  {{t $.L "hide"}} {{t $.L "board-member-list"}}
+    label
+      | {{t $.L "custom-private-desc"}}
+      textarea(name="customPrivateBoardDesc", rows="2", placeholder="{{t $.L `custom-private-desc-placeholder`}}") {{.SiteDate.PrivateBoardDesc}}
+    label
+      | {{t $.L "custom-public-desc"}}
+      textarea(name="customPublicBoardDesc", rows="2", placeholder="{{t $.L `custom-public-desc-placeholder`}}") {{.SiteDate.PublicBoardDesc}}
     p.js-admin-login-text-error(hidden, role="alert")
     button(type="submit") {{t $.L "save"}}
   form.js-admin-support(data-setting="{{.SettingID}}")

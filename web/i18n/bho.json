@@ -1,4 +1,8 @@
 {
+  "custom-private-desc": "कस्टम निजी विवरण",
+  "custom-private-desc-placeholder": "डिफ़ॉल्ट प्रयोग करे खातिर खाली छोड़ीं निजी बोर्ड विवरण",
+  "custom-public-desc": "कस्टम सार्वजनिक विवरण",
+  "custom-public-desc-placeholder": "डिफ़ॉल्ट प्रयोग करे खातिर खाली छोड़ीं सार्वजनिक बोर्ड विवरण",
   "filter-preset-choose": "सहेजल छन्नी सभ चुनीं",
   "filter-preset-name": "छन्नी के नाम",
   "filter-preset-save": "अभी के छन्नी सभ सहेजीं",

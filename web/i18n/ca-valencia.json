@@ -1,4 +1,8 @@
 {
+  "custom-private-desc": "Personalitzada Privat descripció",
+  "custom-private-desc-placeholder": "Deixeu-ho buit per utilitzar la predeterminada Privat descripció del tauler",
+  "custom-public-desc": "Personalitzada Públic descripció",
+  "custom-public-desc-placeholder": "Deixeu-ho buit per utilitzar la predeterminada Públic descripció del tauler",
   "filter-preset-choose": "Tria filtres desats",
   "filter-preset-name": "Nom del filtre",
   "filter-preset-save": "Desa els filtres actuals",

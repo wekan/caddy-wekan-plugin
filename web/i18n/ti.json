@@ -1,4 +1,8 @@
 {
+  "custom-private-desc": "ብጁ ብሕታዊ መግለጺ",
+  "custom-private-desc-placeholder": "ነባሪ ንምጥቃም ባዶ ግደፎ ብሕታዊ ናይ ሰሌዳ መግለጺ",
+  "custom-public-desc": "ብጁ ህዝባዊ መግለጺ",
+  "custom-public-desc-placeholder": "ነባሪ ንምጥቃም ባዶ ግደፎ ህዝባዊ ናይ ሰሌዳ መግለጺ",
   "filter-preset-choose": "ዝተቐመጡ መጻረዪታት ምረጽ",
   "filter-preset-name": "ስም መጻረዪ",
   "filter-preset-save": "ናይ ሕጂ መጻረዪታት ኣቐምጥ",

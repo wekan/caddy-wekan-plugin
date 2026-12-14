@@ -1,4 +1,8 @@
 {
+  "custom-private-desc": "تایبەت تایبەت وەسف",
+  "custom-private-desc-placeholder": "بەتاڵی بهێڵەوە بۆ بەکارهێنانی بنەڕەتی تایبەت وەسفی تەختە",
+  "custom-public-desc": "تایبەت گشتی وەسف",
+  "custom-public-desc-placeholder": "بەتاڵی بهێڵەوە بۆ بەکارهێنانی بنەڕەتی گشتی وەسفی تەختە",
   "filter-preset-choose": "پاڵێوەرە پاشەکەوتکراوەکان هەڵبژێرە",
   "filter-preset-name": "ناوی پاڵێوەر",
   "filter-preset-save": "پاڵێوەرە ئێستاکان پاشەکەوت بکە",

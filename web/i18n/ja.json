@@ -1,4 +1,8 @@
 {
+  "custom-private-desc": "カスタム プライベート 説明",
+  "custom-private-desc-placeholder": "デフォルトを使用する場合は空のままにしてください プライベート ボードの説明",
+  "custom-public-desc": "カスタム 公開 説明",
+  "custom-public-desc-placeholder": "デフォルトを使用する場合は空のままにしてください 公開 ボードの説明",
   "filter-preset-choose": "保存済みフィルターを選択",
   "filter-preset-name": "フィルター名",
   "filter-preset-save": "現在のフィルターを保存",

@@ -1,4 +1,8 @@
 {
+  "custom-private-desc": "ផ្ទាល់ខ្លួន ឯកជន ការពិពណ៌នា",
+  "custom-private-desc-placeholder": "ទុកឲ្យទទេដើម្បីប្រើលំនាំដើម ឯកជន ការពិពណ៌នាក្តារ",
+  "custom-public-desc": "ផ្ទាល់ខ្លួន សាធារណៈ ការពិពណ៌នា",
+  "custom-public-desc-placeholder": "ទុកឲ្យទទេដើម្បីប្រើលំនាំដើម សាធារណៈ ការពិពណ៌នាក្តារ",
   "filter-preset-choose": "ជ្រើសរើសតម្រងដែលបានរក្សាទុក",
   "filter-preset-name": "ឈ្មោះតម្រង",
   "filter-preset-save": "រក្សាទុកតម្រងបច្ចុប្បន្ន",

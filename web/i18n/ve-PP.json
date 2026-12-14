@@ -1,4 +1,8 @@
 {
+  "custom-private-desc": "Kävutajan märitud personaližen laudan kuvadand",
+  "custom-private-desc-placeholder": "Jäta tühjaks, miše kävutada personaližen laudan kuvadandan sanumata",
+  "custom-public-desc": "Kävutajan märitud üleižen laudan kuvadand",
+  "custom-public-desc-placeholder": "Jäta tühjaks, miše kävutada üleižen laudan kuvadandan sanumata",
   "filter-preset-choose": "Valiče kaičtud puhtastimed",
   "filter-preset-name": "Puhtastimen nimi",
   "filter-preset-save": "Kaiče nügüdläižed puhtastimed",

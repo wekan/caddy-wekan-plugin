@@ -1,4 +1,8 @@
 {
+  "custom-private-desc": "Descriere personalizată pentru panoul privat",
+  "custom-private-desc-placeholder": "Lăsați gol pentru a folosi descrierea implicită a panoului privat",
+  "custom-public-desc": "Descriere personalizată pentru panoul public",
+  "custom-public-desc-placeholder": "Lăsați gol pentru a folosi descrierea implicită a panoului public",
   "filter-preset-choose": "Alege filtre salvate",
   "filter-preset-name": "Numele filtrului",
   "filter-preset-save": "Salvează filtrele curente",

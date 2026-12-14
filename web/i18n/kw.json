@@ -1,4 +1,8 @@
 {
+  "custom-private-desc": "Personek Privedh deskrifans",
+  "custom-private-desc-placeholder": "Gas gwag rag devnydhya an usadow Privedh deskrifans an bord",
+  "custom-public-desc": "Personek Poblek deskrifans",
+  "custom-public-desc-placeholder": "Gas gwag rag devnydhya an usadow Poblek deskrifans an bord",
   "filter-preset-choose": "Dewis hidlow gwithys",
   "filter-preset-name": "Hanow an hidl",
   "filter-preset-save": "Gwitha an hidlow a-lemmyn",

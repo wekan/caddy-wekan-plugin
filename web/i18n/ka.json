@@ -1,4 +1,8 @@
 {
+  "custom-private-desc": "მორგებული კერძო აღწერა",
+  "custom-private-desc-placeholder": "ცარიელი დატოვეთ ნაგულისხმევის გამოსაყენებლად კერძო დაფის აღწერა",
+  "custom-public-desc": "მორგებული საჯარო აღწერა",
+  "custom-public-desc-placeholder": "ცარიელი დატოვეთ ნაგულისხმევის გამოსაყენებლად საჯარო დაფის აღწერა",
   "filter-preset-choose": "აირჩიეთ შენახული ფილტრები",
   "filter-preset-name": "ფილტრის სახელი",
   "filter-preset-save": "მიმდინარე ფილტრების შენახვა",

@@ -1,4 +1,8 @@
 {
+  "custom-private-desc": "སྒེར་གྱི སྒེར་པ། འགྲེལ་བཤད",
+  "custom-private-desc-placeholder": "སྔོན་སྒྲིག་བེད་སྤྱོད་བྱེད་པར་སྟོང་བར་བཞག སྒེར་པ། པང་ལེབ་འགྲེལ་བཤད",
+  "custom-public-desc": "སྒེར་གྱི སྤྱི་པ། འགྲེལ་བཤད",
+  "custom-public-desc-placeholder": "སྔོན་སྒྲིག་བེད་སྤྱོད་བྱེད་པར་སྟོང་བར་བཞག སྤྱི་པ། པང་ལེབ་འགྲེལ་བཤད",
   "filter-preset-choose": "ཉར་ཚགས་བྱས་པའི་འཚག་མ་འདེམས།",
   "filter-preset-name": "འཚག་མའི་མིང་།",
   "filter-preset-save": "ད་ལྟའི་འཚག་མ་ཉར་ཚགས་བྱོས།",

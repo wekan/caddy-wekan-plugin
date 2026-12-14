@@ -1,4 +1,8 @@
 {
+  "custom-private-desc": "Brugerdefineret Privat beskrivelse",
+  "custom-private-desc-placeholder": "Lad stå tomt for at bruge standarden Privat tavlebeskrivelse",
+  "custom-public-desc": "Brugerdefineret Offentlig beskrivelse",
+  "custom-public-desc-placeholder": "Lad stå tomt for at bruge standarden Offentlig tavlebeskrivelse",
   "filter-preset-choose": "Vælg gemte filtre",
   "filter-preset-name": "Filternavn",
   "filter-preset-save": "Gem nuværende filtre",

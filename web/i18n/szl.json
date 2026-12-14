@@ -1,4 +1,8 @@
 {
+  "custom-private-desc": "Włŏsny Prywatne ôpis",
+  "custom-private-desc-placeholder": "Ôstŏw prōzne, coby użyś wychodnego Prywatne ôpis tabule",
+  "custom-public-desc": "Włŏsny Publiczne ôpis",
+  "custom-public-desc-placeholder": "Ôstŏw prōzne, coby użyś wychodnego Publiczne ôpis tabule",
   "filter-preset-choose": "Ôbier zapisane filtry",
   "filter-preset-name": "Miano filtra",
   "filter-preset-save": "Zapisz teroźne filtry",

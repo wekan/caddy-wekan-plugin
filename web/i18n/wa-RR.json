@@ -1,4 +1,8 @@
 {
+  "custom-private-desc": "Pasadya nga pribado nga paghulagway",
+  "custom-private-desc-placeholder": "Bayai nga waray sulod basi gamiton an daan nga paghulagway han pribado nga pisara",
+  "custom-public-desc": "Pasadya nga publiko nga paghulagway",
+  "custom-public-desc-placeholder": "Bayai nga waray sulod basi gamiton an daan nga paghulagway han publiko nga pisara",
   "filter-preset-choose": "Pilia an mga saraan nga gintipigan",
   "filter-preset-name": "Ngaran han saraan",
   "filter-preset-save": "Igtipig an yana nga mga saraan",

@@ -1,4 +1,8 @@
 {
+  "custom-private-desc": "مخصوص ذٲتی تفصیل",
+  "custom-private-desc-placeholder": "پہلٕ استعمال کرنہ خٲطرٕ خالی چھوڑیو ذٲتی بورڈ تفصیل",
+  "custom-public-desc": "مخصوص عام تفصیل",
+  "custom-public-desc-placeholder": "پہلٕ استعمال کرنہ خٲطرٕ خالی چھوڑیو عام بورڈ تفصیل",
   "filter-preset-choose": "محفوظ کَرنہٕ آمٕتۍ فلٹر ژٲریو",
   "filter-preset-name": "فلٹرُک ناو",
   "filter-preset-save": "وَنکینۍ فلٹر محفوظ کٔریو",

@@ -1575,7 +1575,7 @@
             button.js-select-visibility(type="submit")
               i.fa.fa-lock
               |  {{t $.L "private"}}
-              span.sub-name {{t $.L "private-desc"}}
+              span.sub-name {{if .SiteDate.PrivateVisibilityDescription}}{{.SiteDate.PrivateVisibilityDescription}}{{else}}{{t $.L "private-desc"}}{{end}}
         if not .PrivateOnly
           li
             form(method="post", action="/b/{{.Board.ID}}/visibility")
@@ -1590,7 +1590,7 @@
               button.js-select-visibility(type="submit")
                 i.fa.fa-globe
                 |  {{t $.L "public"}}
-                span.sub-name {{t $.L "public-desc"}}
+                span.sub-name {{if .SiteDate.PublicVisibilityDescription}}{{.SiteDate.PublicVisibilityDescription}}{{else}}{{t $.L "public-desc"}}{{end}}
   //- WeKan's listActionPopup: where a new card goes.
   if .CanEdit
     template.js-pop-over-template(data-pop="list-menu", data-title="{{t $.L `listActionPopup-title`}}")

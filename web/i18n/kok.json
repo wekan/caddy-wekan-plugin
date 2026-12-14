@@ -1,4 +1,8 @@
 {
+  "custom-private-desc": "कस्टम खाजगी विवरण",
+  "custom-private-desc-placeholder": "मुळाव्यो वापरपाक रितें दवरात खाजगी फळकाची विवरण",
+  "custom-public-desc": "कस्टम सार्वजनीक विवरण",
+  "custom-public-desc-placeholder": "मुळाव्यो वापरपाक रितें दवरात सार्वजनीक फळकाची विवरण",
   "filter-preset-choose": "जतन केल्ल्यो गाळण्यो वेंचात",
   "filter-preset-name": "गाळणेचें नांव",
   "filter-preset-save": "सद्याच्यो गाळण्यो जतन करात",

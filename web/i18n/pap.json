@@ -1,4 +1,8 @@
 {
+  "custom-private-desc": "Personalisá Privá deskripshon",
+  "custom-private-desc-placeholder": "Laga bashí pa usa e default Privá deskripshon di e tablero",
+  "custom-public-desc": "Personalisá Públiko deskripshon",
+  "custom-public-desc-placeholder": "Laga bashí pa usa e default Públiko deskripshon di e tablero",
   "filter-preset-choose": "Skohe filtronan wardá",
   "filter-preset-name": "Nòmber di filtro",
   "filter-preset-save": "Warda e filtronan aktual",

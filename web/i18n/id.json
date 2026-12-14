@@ -1,4 +1,8 @@
 {
+  "custom-private-desc": "Kustom Terbatas deskripsi",
+  "custom-private-desc-placeholder": "Biarkan kosong untuk menggunakan deskripsi default Terbatas deskripsi papan",
+  "custom-public-desc": "Kustom Umum deskripsi",
+  "custom-public-desc-placeholder": "Biarkan kosong untuk menggunakan deskripsi default Umum deskripsi papan",
   "filter-preset-choose": "Pilih filter tersimpan",
   "filter-preset-name": "Nama filter",
   "filter-preset-save": "Simpan filter saat ini",

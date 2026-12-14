@@ -1,4 +1,8 @@
 {
+  "custom-private-desc": "Mukautettu Yksityinen kuvaus",
+  "custom-private-desc-placeholder": "Jätä tyhjäksi käyttääksesi oletusta Yksityinen taulun kuvaus",
+  "custom-public-desc": "Mukautettu Julkinen kuvaus",
+  "custom-public-desc-placeholder": "Jätä tyhjäksi käyttääksesi oletusta Julkinen taulun kuvaus",
   "filter-preset-choose": "Valitse tallennetut suodattimet",
   "filter-preset-name": "Suodattimen nimi",
   "filter-preset-save": "Tallenna nykyiset suodattimet",

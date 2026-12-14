@@ -1,4 +1,8 @@
 {
+  "custom-private-desc": "Personalizzat Privat deskrizzjoni",
+  "custom-private-desc-placeholder": "Ħalliha vojta biex tuża dik prestabbilita Privat deskrizzjoni tal-bord",
+  "custom-public-desc": "Personalizzat Pubbliku deskrizzjoni",
+  "custom-public-desc-placeholder": "Ħalliha vojta biex tuża dik prestabbilita Pubbliku deskrizzjoni tal-bord",
   "filter-preset-choose": "Agħżel filtri ssejvjati",
   "filter-preset-name": "Isem tal-filtru",
   "filter-preset-save": "Issejvja l-filtri attwali",

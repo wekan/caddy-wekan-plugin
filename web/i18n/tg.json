@@ -1,4 +1,8 @@
 {
+  "custom-private-desc": "Фармоишӣ Хусусӣ тавсиф",
+  "custom-private-desc-placeholder": "Барои истифодаи пешфарз холӣ гузоред Хусусӣ тавсифи тахта",
+  "custom-public-desc": "Фармоишӣ Ҷамъиятӣ тавсиф",
+  "custom-public-desc-placeholder": "Барои истифодаи пешфарз холӣ гузоред Ҷамъиятӣ тавсифи тахта",
   "filter-preset-choose": "Полоишҳои захирашударо интихоб кунед",
   "filter-preset-name": "Номи полоиш",
   "filter-preset-save": "Полоишҳои ҷориро захира кунед",

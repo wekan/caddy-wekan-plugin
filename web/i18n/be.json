@@ -1,4 +1,8 @@
 {
+  "custom-private-desc": "Уласны Прыватная апісанне",
+  "custom-private-desc-placeholder": "Пакіньце пустым, каб выкарыстоўваць прадвызначанае Прыватная апісанне дошкі",
+  "custom-public-desc": "Уласны Публічная апісанне",
+  "custom-public-desc-placeholder": "Пакіньце пустым, каб выкарыстоўваць прадвызначанае Публічная апісанне дошкі",
   "filter-preset-choose": "Выберыце захаваныя фільтры",
   "filter-preset-name": "Назва фільтра",
   "filter-preset-save": "Захаваць бягучыя фільтры",

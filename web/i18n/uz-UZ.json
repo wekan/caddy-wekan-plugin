@@ -1,4 +1,8 @@
 {
+  "custom-private-desc": "Maxsus Shaxsiy tavsif",
+  "custom-private-desc-placeholder": "Standartdan foydalanish uchun bo'sh qoldiring Shaxsiy doska tavsifi",
+  "custom-public-desc": "Maxsus Ommaviy tavsif",
+  "custom-public-desc-placeholder": "Standartdan foydalanish uchun bo'sh qoldiring Ommaviy doska tavsifi",
   "filter-preset-choose": "Saqlangan filtrlarni tanlash",
   "filter-preset-name": "Filtr nomi",
   "filter-preset-save": "Joriy filtrlarni saqlash",

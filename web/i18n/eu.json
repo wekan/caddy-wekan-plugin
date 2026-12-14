@@ -1,4 +1,8 @@
 {
+  "custom-private-desc": "Pertsonalizatua Pribatua deskribapena",
+  "custom-private-desc-placeholder": "Utzi hutsik lehenetsia erabiltzeko Pribatua taularen deskribapena",
+  "custom-public-desc": "Pertsonalizatua Publikoa deskribapena",
+  "custom-public-desc-placeholder": "Utzi hutsik lehenetsia erabiltzeko Publikoa taularen deskribapena",
   "filter-preset-choose": "Aukeratu gordetako iragazkiak",
   "filter-preset-name": "Iragazkiaren izena",
   "filter-preset-save": "Gorde uneko iragazkiak",

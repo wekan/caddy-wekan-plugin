@@ -1,4 +1,8 @@
 {
+  "custom-private-desc": "ብጁ ናይ ውልቂ ዋስፎ",
+  "custom-private-desc-placeholder": "ነባሪ ንምጥቃም ባዶ ግደፎ ናይ ውልቂ ናይ ምዱድ ዋስፎ",
+  "custom-public-desc": "ብጁ ናይ ገቢል ዋስፎ",
+  "custom-public-desc-placeholder": "ነባሪ ንምጥቃም ባዶ ግደፎ ህዝባዊ ናይ ምዱድ ዋስፎ",
   "filter-preset-choose": "ለትዐቀበ መጻረይ ሕረ",
   "filter-preset-name": "ስሜት ናይ መጻረይ",
   "filter-preset-save": "ለህዬ መጻረይ ዕቀብ",

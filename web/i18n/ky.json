@@ -1,4 +1,8 @@
 {
+  "custom-private-desc": "Ыңгайлаштырылган Жабык сүрөттөмө",
+  "custom-private-desc-placeholder": "Демейки колдонуу үчүн бош калтырыңыз Жабык такта сүрөттөмөсү",
+  "custom-public-desc": "Ыңгайлаштырылган Ачык сүрөттөмө",
+  "custom-public-desc-placeholder": "Демейки колдонуу үчүн бош калтырыңыз Ачык такта сүрөттөмөсү",
   "filter-preset-choose": "Сакталган чыпкаларды тандоо",
   "filter-preset-name": "Чыпканын аты",
   "filter-preset-save": "Учурдагы чыпкаларды сактоо",

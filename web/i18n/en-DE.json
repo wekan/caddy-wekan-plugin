@@ -1,4 +1,8 @@
 {
+  "custom-private-desc": "Custom private description",
+  "custom-private-desc-placeholder": "Leave empty to use the default private board description",
+  "custom-public-desc": "Custom public description",
+  "custom-public-desc-placeholder": "Leave empty to use the default public board description",
   "filter-preset-choose": "Choose saved filters",
   "filter-preset-name": "Filter name",
   "filter-preset-save": "Save current filters",

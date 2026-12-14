@@ -1,4 +1,8 @@
 {
+  "custom-private-desc": "مخصوص نجی تفصیل",
+  "custom-private-desc-placeholder": "نجی بورڈ کی طے شدہ تفصیل استعمال کرنے کے لیے خالی چھوڑیں",
+  "custom-public-desc": "مخصوص عوامی تفصیل",
+  "custom-public-desc-placeholder": "عوامی بورڈ کی طے شدہ تفصیل استعمال کرنے کے لیے خالی چھوڑیں",
   "filter-preset-choose": "محفوظ فلٹرز منتخب کریں",
   "filter-preset-name": "فلٹر کا نام",
   "filter-preset-save": "موجودہ فلٹرز محفوظ کریں",

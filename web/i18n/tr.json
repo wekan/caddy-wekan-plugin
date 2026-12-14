@@ -1,4 +1,8 @@
 {
+  "custom-private-desc": "Özel Gizli açıklama",
+  "custom-private-desc-placeholder": "Varsayılanı kullanmak için boş bırakın Gizli pano açıklaması",
+  "custom-public-desc": "Özel Genel açıklama",
+  "custom-public-desc-placeholder": "Varsayılanı kullanmak için boş bırakın Genel pano açıklaması",
   "filter-preset-choose": "Kayıtlı filtreleri seç",
   "filter-preset-name": "Filtre adı",
   "filter-preset-save": "Geçerli filtreleri kaydet",

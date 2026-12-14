@@ -1,4 +1,8 @@
 {
+  "custom-private-desc": "Discriiri privatã personalizatã",
+  "custom-private-desc-placeholder": "Alasã gol ta s-ufiliseshti discriirea predefinitã trã tabelã privatã",
+  "custom-public-desc": "Discriiri publicã personalizatã",
+  "custom-public-desc-placeholder": "Alasã gol ta s-ufiliseshti discriirea predefinitã trã tabelã publicã",
   "filter-preset-choose": "Aleadzi filtri avigljati",
   "filter-preset-name": "Numa a filtrului",
   "filter-preset-save": "Avleadzi filtrili di tora",

@@ -1,4 +1,8 @@
 {
+  "custom-private-desc": "กำหนดเอง ส่วนตัว คำอธิบาย",
+  "custom-private-desc-placeholder": "เว้นว่างไว้เพื่อใช้ค่าเริ่มต้น ส่วนตัว คำอธิบายบอร์ด",
+  "custom-public-desc": "กำหนดเอง สาธารณะ คำอธิบาย",
+  "custom-public-desc-placeholder": "เว้นว่างไว้เพื่อใช้ค่าเริ่มต้น สาธารณะ คำอธิบายบอร์ด",
   "filter-preset-choose": "เลือกตัวกรองที่บันทึกไว้",
   "filter-preset-name": "ชื่อตัวกรอง",
   "filter-preset-save": "บันทึกตัวกรองปัจจุบัน",

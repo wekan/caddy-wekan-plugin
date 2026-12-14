@@ -1,4 +1,8 @@
 {
+  "custom-private-desc": "自訂 私人的 描述",
+  "custom-private-desc-placeholder": "留空以使用預設 私人的 面板描述",
+  "custom-public-desc": "自訂 民眾 描述",
+  "custom-public-desc-placeholder": "留空以使用預設 民眾 面板描述",
   "filter-preset-choose": "選擇已儲存嘅篩選",
   "filter-preset-name": "篩選名稱",
   "filter-preset-save": "儲存目前篩選",

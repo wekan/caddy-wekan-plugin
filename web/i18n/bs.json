@@ -1,4 +1,8 @@
 {
+  "custom-private-desc": "Prilagođeni Privatno opis",
+  "custom-private-desc-placeholder": "Ostavite prazno da koristite podrazumevani Privatno opis table",
+  "custom-public-desc": "Prilagođeni Javno opis",
+  "custom-public-desc-placeholder": "Ostavite prazno da koristite podrazumevani Javno opis table",
   "filter-preset-choose": "Odaberite sačuvane filtere",
   "filter-preset-name": "Naziv filtera",
   "filter-preset-save": "Sačuvaj trenutne filtere",

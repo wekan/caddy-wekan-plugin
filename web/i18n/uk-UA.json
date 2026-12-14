@@ -1,4 +1,8 @@
 {
+  "custom-private-desc": "Користувацький Приватна опис",
+  "custom-private-desc-placeholder": "Залиште порожнім, щоб використати типовий Приватна опис дошки",
+  "custom-public-desc": "Користувацький Публічна опис",
+  "custom-public-desc-placeholder": "Залиште порожнім, щоб використати типовий Публічна опис дошки",
   "filter-preset-choose": "Вибрати збережені фільтри",
   "filter-preset-name": "Назва фільтра",
   "filter-preset-save": "Зберегти поточні фільтри",

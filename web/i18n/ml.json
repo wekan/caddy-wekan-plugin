@@ -1,4 +1,8 @@
 {
+  "custom-private-desc": "കസ്റ്റം സ്വകാര്യം വിവരണം",
+  "custom-private-desc-placeholder": "സ്ഥിരസ്ഥിതി ഉപയോഗിക്കാൻ ശൂന്യമായി വിടുക സ്വകാര്യം ബോർഡ് വിവരണം",
+  "custom-public-desc": "കസ്റ്റം പൊതു വിവരണം",
+  "custom-public-desc-placeholder": "സ്ഥിരസ്ഥിതി ഉപയോഗിക്കാൻ ശൂന്യമായി വിടുക പൊതു ബോർഡ് വിവരണം",
   "filter-preset-choose": "സംരക്ഷിച്ച അരിപ്പകൾ തിരഞ്ഞെടുക്കുക",
   "filter-preset-name": "അരിപ്പയുടെ പേര്",
   "filter-preset-save": "നിലവിലെ അരിപ്പകൾ സംരക്ഷിക്കുക",
