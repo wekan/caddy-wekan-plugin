@@ -370,6 +370,9 @@ func formatLinearCsv(d extBoard) string {
 		if i.Archived {
 			v["Archived"] = i.ArchivedAt
 		}
+		if i.SprintID != "" {
+			v["Cycle Name"] = ""
+		}
 		if cycle, ok := cycles[i.SprintID]; ok {
 			v["Cycle Number"], v["Cycle Name"] = cycle.number, cycle.name
 			v["Cycle Start"], v["Cycle End"] = cycle.start, cycle.end
