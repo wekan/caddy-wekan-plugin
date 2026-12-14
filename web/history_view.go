@@ -85,11 +85,11 @@ func historyViewLabel(lang string, row, content map[string]any) string {
 		}
 	case "vote":
 		if entity == "card" {
-			return tr(lang, "voting")
+			return tr(lang, "vote-question")
 		}
 	case "poker":
 		if entity == "card" {
-			return tr(lang, "poker-question")
+			return tr(lang, "scrum-source-poker")
 		}
 	case "wipLimit":
 		if entity == "list" {

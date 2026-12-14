@@ -545,11 +545,11 @@ func TestHistoryViewVotingSummary(t *testing.T) {
 		field, label, want string
 		value              any
 	}{
-		{"vote", "voting", "Ship this?", map[string]any{"question": "Ship this?", "positive": []any{"voter"}}},
-		{"vote", "voting", "—", map[string]any{"negative": []any{"voter"}}},
-		{"poker", "poker-question", "0", map[string]any{"estimation": int32(0)}},
-		{"poker", "poker-question", "3.5", map[string]any{"estimation": 3.5}},
-		{"poker", "poker-question", "—", map[string]any{"estimation": "3", "three": []any{"voter"}}},
+		{"vote", "vote-question", "Ship this?", map[string]any{"question": "Ship this?", "positive": []any{"voter"}}},
+		{"vote", "vote-question", "—", map[string]any{"negative": []any{"voter"}}},
+		{"poker", "scrum-source-poker", "0", map[string]any{"estimation": int32(0)}},
+		{"poker", "scrum-source-poker", "3.5", map[string]any{"estimation": 3.5}},
+		{"poker", "scrum-source-poker", "—", map[string]any{"estimation": "3", "three": []any{"voter"}}},
 	} {
 		content := map[string]any{"field": tc.field, "value": tc.value}
 		if got := historyViewLabel("en", row, content); got != tr("en", tc.label) {
