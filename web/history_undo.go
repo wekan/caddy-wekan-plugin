@@ -170,6 +170,11 @@ func votingHistoryKey(row map[string]any, field string) string {
 // list's lifecycle.
 func (s *Server) currentHistoryContent(ctx context.Context, row map[string]any) any {
 	field := docString(historyViewContent(row), "field")
+	if docString(row, "entityType") == "card" && (field == "vote.end" || field == "poker.end") {
+		card := s.findDoc(ctx, "cards", bson.M{"_id": eq(docString(row, "entityId")), "boardId": eq(docString(row, "boardId"))})
+		settings, _ := card[strings.TrimSuffix(field, ".end")].(map[string]any)
+		return historyContent(field, settings["end"], true)
+	}
 	if docString(row, "entityType") == "card" && (field == "vote" || field == "poker") {
 		card := s.findDoc(ctx, "cards", bson.M{"_id": eq(docString(row, "entityId")), "boardId": eq(docString(row, "boardId"))})
 		settings, _ := card[field].(map[string]any)
@@ -304,7 +309,7 @@ func (s *Server) replayHistoryRow(ctx context.Context, u *User, row map[string]a
 	switch field {
 	case "backgroundImageURL":
 		return s.replayBoardBackground(ctx, u, row, direction)
-	case "vote", "poker":
+	case "vote", "poker", "vote.end", "poker.end":
 		return s.replayVotingField(ctx, u, row, direction, field)
 	case "coverId":
 		return s.replayCardCover(ctx, u, row, direction)
@@ -1475,6 +1480,7 @@ func (s *Server) replayVotingField(ctx context.Context, u *User, row map[string]
 	if !board.WritableIn(ctx, s, u, "write", &card) {
 		return false, &methodError{"not-authorized", "You cannot change this vote."}
 	}
+	deadline := strings.HasSuffix(field, ".end")
 	key := votingHistoryKey(row, field)
 	normalize := func(value any) (any, bool) {
 		if key == "question" {
@@ -1495,6 +1501,17 @@ func (s *Server) replayVotingField(ctx context.Context, u *User, row map[string]
 	}
 	read := func(side string) (any, bool) {
 		snapshot, _ := row[side].(map[string]any)
+		if deadline {
+			if snapshot["field"] != field {
+				return nil, false
+			}
+			value, ok := historyValue(snapshot)
+			if value == nil && ok {
+				return nil, true
+			}
+			date, ok := value.(time.Time)
+			return date, ok
+		}
 		value, _ := snapshot["value"].(map[string]any)
 		if snapshot["field"] != field || value == nil {
 			return nil, false
@@ -1514,7 +1531,10 @@ func (s *Server) replayVotingField(ctx context.Context, u *User, row map[string]
 	if !beforeOK || !afterOK || before == after {
 		return false, nil
 	}
-	path := field + "." + key
+	path := field
+	if !deadline {
+		path += "." + key
+	}
 	filter[path] = bson.M{"$eq": before}
 	update := bson.M{"$set": bson.M{path: after}}
 	if after == nil {
@@ -1756,6 +1776,9 @@ func (s *Server) methodHistoryRestore(r *http.Request, u *User, args []json.RawM
 		displaced := s.currentHistoryContent(ctx, row)
 		field := docString(historyViewContent(row), "field")
 		voting := field == "vote" || field == "poker"
+		if field == "vote.end" || field == "poker.end" {
+			row["previousContent"] = displaced
+		}
 		if voting {
 			key := votingHistoryKey(row, field)
 			snapshot, _ := row["newContent"].(map[string]any)
