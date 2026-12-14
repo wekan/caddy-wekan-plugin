@@ -2282,5 +2282,6 @@
   "filter-date-range-invalid": "Khetsa tinsuku letifanele; lusuku lwekuphela kufanele lufane nelwekucala nobe lube ngemuva kwalo.",
   "last-modified": "Kuguculwa kwekugcina",
   "roles": "Tindzima",
-  "vcs-issues": "Tinkinga"
+  "vcs-issues": "Tinkinga",
+  "import-trello-zip-file-hint": "I-.zip lenelifayela linye noma langetulu le-.json lemabhodi kanye nalokunamatsiselwe kwawo emigodleni lengephansi yemagama emabhodi (kusuka ku-Trello Card Attachments Downloader). Onkhe emabhodi ayangeniswa."
 }

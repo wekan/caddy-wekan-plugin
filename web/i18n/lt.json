@@ -2282,5 +2282,6 @@
   "filter-date-range-invalid": "Pasirinkite tinkamas datas: pabaiga turi sutapti su pradžia arba būti vėlesnė.",
   "last-modified": "Paskutinį kartą modifikuota",
   "roles": "Rolės",
-  "vcs-issues": "Problemos"
+  "vcs-issues": "Problemos",
+  "import-trello-zip-file-hint": ".zip su vienu ar daugiau lentų .json failų ir jų priedais poaplankiuose pagal lentos pavadinimą (iš Trello Card Attachments Downloader). Importuojamos visos lentos."
 }

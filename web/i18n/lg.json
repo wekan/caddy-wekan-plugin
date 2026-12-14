@@ -2282,5 +2282,6 @@
   "filter-date-range-invalid": "Londa ennaku entuufu; olunaku lw’enkomerero lube lwe lumu n’olw’entandikwa oba lube luvannyuma lwalwo.",
   "last-modified": "kyasemba okukyusibwa",
   "roles": "Emirimu gy'abantu",
-  "vcs-issues": "Ensonga"
+  "vcs-issues": "Ensonga",
+  "import-trello-zip-file-hint": ".zip na one oba ebisingawo lubaawo.json fayiro ne byabwe ebiyungiddwa mu board-name subfolders (okuva Trello Kaadi Ebiyungiddwa Downloader). embaawo zonna biri yaleeta."
 }

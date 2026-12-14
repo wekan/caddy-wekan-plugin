@@ -2282,5 +2282,6 @@
   "filter-date-range-invalid": "বৈধ তারিখ বাছুন; শেষের তারিখ শুরুর তারিখের সমান বা পরের হতে হবে।",
   "last-modified": "সর্বশেষ পরিবর্তন",
   "roles": "ভূমিকা",
-  "vcs-issues": "ইস্যুসমূহ"
+  "vcs-issues": "ইস্যুসমূহ",
+  "import-trello-zip-file-hint": "বোর্ড-নাম উপফোল্ডারে এক বা একাধিক বোর্ড .json ফাইল ও সংযুক্তিসহ একটি .zip (Trello Card Attachments Downloader থেকে)। সব বোর্ড আমদানি হবে।"
 }

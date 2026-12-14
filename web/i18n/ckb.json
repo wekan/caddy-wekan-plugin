@@ -2282,5 +2282,6 @@
   "filter-date-range-invalid": "بەرواری دروست هەڵبژێرە؛ بەرواری کۆتایی دەبێت لە هەمان ڕۆژی دەستپێک یان دوای ئەو بێت.",
   "last-modified": "دوایین دەستکاری",
   "roles": "ڕۆڵەکان",
-  "vcs-issues": "کێشەکان"
+  "vcs-issues": "کێشەکان",
+  "import-trello-zip-file-hint": ".zipێک بە یەک یان زیاتر فایلی .jsonی تەختە و هاوپێچەکانیان لە بوخچە لاوەکییەکانی ناوی تەختە (لە Trello Card Attachments Downloader). هەموو تەختەکان هاوردە دەکرێن."
 }

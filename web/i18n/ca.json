@@ -2282,5 +2282,6 @@
   "filter-date-range-invalid": "Trieu dates vàlides, amb la final igual o posterior a la inicial.",
   "last-modified": "Última modificació",
   "roles": "Rols",
-  "vcs-issues": "Incidències"
+  "vcs-issues": "Incidències",
+  "import-trello-zip-file-hint": "Un .zip amb un o més fitxers .json de tauler i els seus adjunts en subcarpetes amb el nom del tauler (del Trello Card Attachments Downloader). S'importen tots els taulers."
 }

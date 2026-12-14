@@ -2282,5 +2282,6 @@
   "filter-date-range-invalid": "Chagua tarehe halali, tarehe ya mwisho ikiwa sawa na au baada ya tarehe ya mwanzo.",
   "last-modified": "Iliyorekebishwa Mwisho",
   "roles": "Majukumu",
-  "vcs-issues": "Masuala"
+  "vcs-issues": "Masuala",
+  "import-trello-zip-file-hint": "Faili ya .zip yenye faili moja au zaidi za bodi za .json na viambatisho vyake katika vijifolda vya jina la bodi (kutoka Trello Card Attachments Downloader). Bodi zote huingizwa."
 }

@@ -2282,5 +2282,6 @@
   "filter-date-range-invalid": "Izvēlieties derīgus datumus; beigām jāsakrīt ar sākumu vai jābūt vēlāk.",
   "last-modified": "Pēdējās izmaiņas",
   "roles": "Lomas",
-  "vcs-issues": "Problēmas"
+  "vcs-issues": "Problēmas",
+  "import-trello-zip-file-hint": ".zip ar vienu vai vairākiem dēļu .json failiem un to pielikumiem apakšmapēs ar dēļa nosaukumu (no Trello Card Attachments Downloader). Tiek importēti visi dēļi."
 }

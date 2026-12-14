@@ -2282,5 +2282,6 @@
   "filter-date-range-invalid": "Välön dätis verätik; dät fina binon ot ka dät primäda u pos on.",
   "last-modified": "Fal lätik",
   "roles": "Rols",
-  "vcs-issues": "Säks"
+  "vcs-issues": "Säks",
+  "import-trello-zip-file-hint": "Nüned .zip ko bal u mödikum nüneds .json tabas e fimükots onas in donaragiviärs me nems tabas (de Trello Card Attachments Downloader). Tabs valik panüveigons."
 }

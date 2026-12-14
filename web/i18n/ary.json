@@ -2282,5 +2282,6 @@
   "filter-date-range-invalid": "ختار تواريخ صحيحة؛ تاريخ النهاية خاصو يكون نفس نهار البداية ولا من بعدو.",
   "last-modified": "آخر تعديل",
   "roles": "الأدوار",
-  "vcs-issues": "المشاكل"
+  "vcs-issues": "المشاكل",
+  "import-trello-zip-file-hint": "ملف ‎.zip به ملف ‎.json واحد أو أكثر للوحات ومرفقاتها في مجلدات فرعية بأسماء اللوحات (من Trello Card Attachments Downloader). تُستورد جميع اللوحات."
 }

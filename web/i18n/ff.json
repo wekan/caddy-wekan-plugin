@@ -2282,5 +2282,6 @@
   "filter-date-range-invalid": "Suɓo ñalɗe moƴƴe: ñalnde joofirde foti wonde ñalnde fuɗɗoode walla caggal mum.",
   "last-modified": "Waylaa sakket",
   "roles": "Darɗe",
-  "vcs-issues": "Caɗeele"
+  "vcs-issues": "Caɗeele",
+  "import-trello-zip-file-hint": ".zip jogiingo fiilde .json alluwal gootal walla keewɗe e ceŋaaɗi mum nder deftirɗe innde-alluwal (iwde e Trello Card Attachments Downloader). Alluuje fof maa naatne."
 }

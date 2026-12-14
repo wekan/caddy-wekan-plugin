@@ -2282,5 +2282,6 @@
   "filter-date-range-invalid": "Tumu gallassata doorra; wurssettaa gallassai doomettaa gallassaara issuwa gidana woykko aappe guyyiyan de’ana bessees.",
   "last-modified": "Wurssettan laammettidaagaa",
   "roles": "Oosuwaa gaaddota",
-  "vcs-issues": "Metuwaa"
+  "vcs-issues": "Metuwaa",
+  "import-trello-zip-file-hint": "Issi woykko daro bookkiya .json faayileta qassi eta gattidobata bookkiya-sunttaa guutta maappiyatun oykkiya .zip (Trello Card Attachments Downloader-ppe). Bookkiyati ubbay gelettoosona."
 }

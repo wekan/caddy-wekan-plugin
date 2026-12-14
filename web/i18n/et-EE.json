@@ -2282,5 +2282,6 @@
   "filter-date-range-invalid": "Vali kehtivad kuupäevad; lõpp peab olema algusega samal päeval või hiljem.",
   "last-modified": "Viimati muudetud",
   "roles": "Rollid",
-  "vcs-issues": "Teemad"
+  "vcs-issues": "Teemad",
+  "import-trello-zip-file-hint": "„.zip“, mis sisaldab ühe või mitme tahvli .json-faile ja nende manuseid tahvli nimega alamkaustades (Trello Card Attachments Downloaderist). Kõik tahvlid imporditakse."
 }

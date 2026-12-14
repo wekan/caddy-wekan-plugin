@@ -2282,5 +2282,6 @@
   "filter-date-range-invalid": "Hlawula masiku lama faneleke; siku ro hetelela ri fanele ku fana ni ro sungula kumbe ri va endzhaku ka rona.",
   "last-modified": "wo hetelela mhaka",
   "roles": "Mintirho ya xiyimo",
-  "vcs-issues": "Mintlhontlho"
+  "vcs-issues": "Mintlhontlho",
+  "import-trello-zip-file-hint": "Fayili ya .zip leyi nga na fayili yin'we kumbe ku tlula ya bodo ya .json na swikhomanisiwa swa tona eka tifolidara ta vito ra bodo (ku suka eka Trello Card Attachments Downloader). Tibodo hinkwato ta nghenisiwa."
 }

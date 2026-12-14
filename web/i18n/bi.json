@@ -2282,5 +2282,6 @@
   "filter-date-range-invalid": "Jusum ol deit we oli stret; deit blong finis i mas sem dei olsem deit blong stat o afta long hem.",
   "last-modified": "Las taem we oli jenisim",
   "roles": "Ol rol",
-  "vcs-issues": "Ol problem"
+  "vcs-issues": "Ol problem",
+  "import-trello-zip-file-hint": "Wan .zip wetem wan o moa fael .json blong bod mo ol fael we oli joen long olgeta insaed long ol smol folda we oli gat nem blong bod (we i kam long Trello Card Attachments Downloader). Bae oli karem i kam evri bod."
 }

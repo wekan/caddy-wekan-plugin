@@ -2282,5 +2282,6 @@
   "filter-date-range-invalid": "یاراقلی سنه‌لرنی تنلنگ: توگش سنه‌سی باشلنیش سنه‌سیگه تینگ یا اوندن کیین بۉلسین.",
   "last-modified": "آخرگی تحریرلنگن",
   "roles": "راللر",
-  "vcs-issues": "مسئله‌لر"
+  "vcs-issues": "مسئله‌لر",
+  "import-trello-zip-file-hint": "بیر یا بیر نیچه تخته .json فایللری و اولرنینگ بیریکمه‌لری تخته-نامی جیلدلریده بۉلگن .zip (Trello Card Attachments Downloader دن). برچه تخته‌لر ایمپورت قیلینادی."
 }

@@ -2282,5 +2282,6 @@
   "filter-date-range-invalid": "Misafidiana daty manan-kery, ka ny farany dia mitovy na aorian'ny fiandohana.",
   "last-modified": "Fanovana farany",
   "roles": "Andraikitra",
-  "vcs-issues": "Olana"
+  "vcs-issues": "Olana",
+  "import-trello-zip-file-hint": ".zip misy rakitra .json solaitra iray na maromaro sy ny rakitra miaraka aminy ao amin'ny zana-lahatahiry mitondra anaran'ny solaitra (avy amin'ny Trello Card Attachments Downloader). Hafaranana ny solaitra rehetra."
 }

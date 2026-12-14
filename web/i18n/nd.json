@@ -2282,5 +2282,6 @@
   "filter-date-range-invalid": "Khetha amalanga afaneleyo; ilanga lokucina kumele lifane lelokuqala kumbe libe ngemva kwalo.",
   "last-modified": "Kugcine ukulungiswa",
   "roles": "Izindima",
-  "vcs-issues": "Izindaba"
+  "vcs-issues": "Izindaba",
+  "import-trello-zip-file-hint": "I-.zip elamafayela ebhodi e-.json elilodwa loba amanengi kanye lokunamathiselweyo kwawo kuzikhombandlela ezingaphansi zamabizo amabhodi (kusuka ku-Trello Card Attachments Downloader). Wonke amabhodi ayangeniswa."
 }

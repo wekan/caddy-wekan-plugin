@@ -2282,5 +2282,6 @@
   "filter-date-range-invalid": "Dewiswch ddyddiadau dilys, gyda'r diwedd ar y dechrau neu ar ei ôl.",
   "last-modified": "Wedi'i Addasu Diwethaf",
   "roles": "Rolau",
-  "vcs-issues": "Materion"
+  "vcs-issues": "Materion",
+  "import-trello-zip-file-hint": "Ffeil .zip gydag un neu fwy o ffeiliau bwrdd .json a'u hymlyniadau mewn is-ffolderau enw-bwrdd (o'r Trello Card Attachments Downloader). Mewnforir pob bwrdd."
 }

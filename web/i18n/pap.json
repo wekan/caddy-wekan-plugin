@@ -2282,5 +2282,6 @@
   "filter-date-range-invalid": "Skohe fechanan válido; e fecha final mester ta riba e mesun dia ku e fecha di kuminsamentu òf despues di dje.",
   "last-modified": "Última modificashon",
   "roles": "Funshonnan",
-  "vcs-issues": "Problemanan"
+  "vcs-issues": "Problemanan",
+  "import-trello-zip-file-hint": "Un .zip ku uno òf mas archibos .hson di tabla i su adhuntos den subcarpetas ku e nòmber di e tabla (di Treyo Card Attachments Downloader). Se importan tur e tablanan."
 }

@@ -2282,5 +2282,6 @@
   "filter-date-range-invalid": "Choose valid dates, with the end on or after the start.",
   "last-modified": "Last Modified",
   "roles": "Roles",
-  "vcs-issues": "Issues"
+  "vcs-issues": "Issues",
+  "import-trello-zip-file-hint": "A .zip with one or more board .json files and their attachments in board-name subfolders (from the Trello Card Attachments Downloader). All boards are imported."
 }

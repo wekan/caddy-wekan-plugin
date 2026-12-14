@@ -2282,5 +2282,6 @@
   "filter-date-range-invalid": "ሰኒ ተመር ሕረ፤ ተመር ናይ ተማም ምስል ተመር ናይ ብዳየት ሐቴ አው ሐቆሁ ልግበእ።",
   "last-modified": "መወዳእታ ዝተቐየረ",
   "roles": "ተረታት",
-  "vcs-issues": "ጉዳያት"
+  "vcs-issues": "ጉዳያት",
+  "import-trello-zip-file-hint": "ሓደ ወይ ብዙሕ ፋይላት .json ምዱድን ተለጠፍቶምን ኣብ ንኡሳት ማህደር board-name ዝሓዘ .zip (ካብ Trello Card Attachments Downloader)። ኩሎም ምዱዳት ይኣትዉ።"
 }

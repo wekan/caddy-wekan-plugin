@@ -2282,5 +2282,6 @@
   "filter-date-range-invalid": "Chọn ngày hợp lệ, với ngày kết thúc bằng hoặc sau ngày bắt đầu.",
   "last-modified": "Sửa đổi lần cuối",
   "roles": "Vai trò",
-  "vcs-issues": "Vấn đề"
+  "vcs-issues": "Vấn đề",
+  "import-trello-zip-file-hint": "Một tệp .zip với một hoặc nhiều tệp .json bảng và các tập tin đính kèm của chúng trong các thư mục con theo tên bảng (từ Trello Card Attachments Downloader). Tất cả các bảng đều được nhập."
 }

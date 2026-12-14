@@ -2282,5 +2282,6 @@
   "filter-date-range-invalid": "ਵੈਧ ਤਾਰੀਖਾਂ ਚੁਣੋ; ਅੰਤ ਦੀ ਤਾਰੀਖ ਸ਼ੁਰੂਆਤ ਦੀ ਤਾਰੀਖ ਦੇ ਬਰਾਬਰ ਜਾਂ ਉਸ ਤੋਂ ਬਾਅਦ ਹੋਣੀ ਚਾਹੀਦੀ ਹੈ।",
   "last-modified": "ਆਖਰੀ ਵਾਰ ਸੋਧਿਆ ਗਿਆ",
   "roles": "ਭੂਮਿਕਾਵਾਂ",
-  "vcs-issues": "ਮਸਲੇ"
+  "vcs-issues": "ਮਸਲੇ",
+  "import-trello-zip-file-hint": "ਇੱਕ .zip ਜਿਸ ਵਿੱਚ ਇੱਕ ਜਾਂ ਵੱਧ ਬੋਰਡ .json ਫਾਈਲਾਂ ਅਤੇ ਉਹਨਾਂ ਦੇ ਅਟੈਚਮੈਂਟ board-name ਸਬਫੋਲਡਰਾਂ ਵਿੱਚ ਹੋਣ (Trello Card Attachments Downloader ਤੋਂ)। ਸਾਰੇ ਬੋਰਡ ਆਯਾਤ ਕੀਤੇ ਜਾਂਦੇ ਹਨ।"
 }

@@ -2282,5 +2282,6 @@
   "filter-date-range-invalid": "ជ្រើសរើសកាលបរិច្ឆេទត្រឹមត្រូវ ដោយថ្ងៃបញ្ចប់ត្រូវនៅថ្ងៃចាប់ផ្តើម ឬក្រោយថ្ងៃចាប់ផ្តើម។",
   "last-modified": "កែប្រែចុងក្រោយ",
   "roles": "តួនាទី",
-  "vcs-issues": "បញ្ហា"
+  "vcs-issues": "បញ្ហា",
+  "import-trello-zip-file-hint": "ឯកសារ .zip ដែលមានឯកសារក្តារ .json មួយ ឬច្រើន និងឯកសារភ្ជាប់របស់ពួកវានៅក្នុងថតរង board-name (ពី Trello Card Attachments Downloader)។ ក្តារទាំងអស់ត្រូវបាននាំចូល។"
 }

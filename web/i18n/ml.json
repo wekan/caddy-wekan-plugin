@@ -2282,5 +2282,6 @@
   "filter-date-range-invalid": "സാധുവായ തീയതികൾ തിരഞ്ഞെടുക്കുക; അവസാന തീയതി ആരംഭ തീയതിയിലോ അതിനു ശേഷമോ ആയിരിക്കണം.",
   "last-modified": "അവസാനം മാറ്റിയത്",
   "roles": "റോളുകൾ",
-  "vcs-issues": "ഇഷ്യൂകൾ"
+  "vcs-issues": "ഇഷ്യൂകൾ",
+  "import-trello-zip-file-hint": "ഒന്നോ അതിലധികമോ ബോർഡ് .json ഫയലുകളും board-name ഉപഫോൾഡറുകളിലെ അവയുടെ അറ്റാച്ച്മെന്റുകളും ഉള്ള .zip (Trello Card Attachments Downloader-ൽ നിന്ന്). എല്ലാ ബോർഡുകളും ഇറക്കുമതി ചെയ്യും."
 }

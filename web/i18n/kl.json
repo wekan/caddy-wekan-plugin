@@ -2282,5 +2282,6 @@
   "filter-date-range-invalid": "Ullut atuuttut toqqakkit; ulloq naggataarutaasoq aallartiffiup ulluanit siusinnerusinnaanngilaq.",
   "last-modified": "Kingullermik allanngortitaq",
   "roles": "Inissisimaffiit",
-  "vcs-issues": "Ajornartorsiutit"
+  "vcs-issues": "Ajornartorsiutit",
+  "import-trello-zip-file-hint": ".zip ilisarnaatip .json-filianik ataatsimik arlalinnilluunniit board-name subfolders-ini ilanngussaannik imalik (Trello Card Attachments Downloader-imit). Ilisarnaatit tamarmik eqqunneqassapput."
 }

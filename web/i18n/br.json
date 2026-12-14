@@ -2282,5 +2282,6 @@
   "filter-date-range-invalid": "Dibabit deiziadoù reizh, gant an dibenn d'an deroù pe war e lerc'h.",
   "last-modified": "Kemm diwezhañ",
   "roles": "Rolloù",
-  "vcs-issues": "Kudennoù"
+  "vcs-issues": "Kudennoù",
+  "import-trello-zip-file-hint": "Ur .zip gant unan pe meur a restr daolenn .json hag o stagadennoù e isteuliadoù anv-taolenn (eus an Trello Card Attachments Downloader). Enporzhiet eo an holl daolennoù."
 }

@@ -2282,5 +2282,6 @@
   "filter-date-range-invalid": "Tscherner datas validas, cun la fin il medem di sco il cumenzament u suenter.",
   "last-modified": "Ultima midada",
   "roles": "Rollas",
-  "vcs-issues": "Problems"
+  "vcs-issues": "Problems",
+  "import-trello-zip-file-hint": "In .zip cun ina u pliras datotecas .json da tabellas e lur agiuntas en sutordinaturs cun il num da la tabella (da Trello Card Attachments Downloader). Tut las tabellas vegnan importadas."
 }

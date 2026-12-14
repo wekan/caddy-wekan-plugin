@@ -2282,5 +2282,6 @@
   "filter-date-range-invalid": "صحیح تٲریٖخ ژٲریو، یتھ منٛز آخری تٲریٖخ شروعات کس دۄہس پؠٹھ یا تَمہِ پتہٕ آسِ۔",
   "last-modified": "پٔتم بدلٲو",
   "roles": "کردار",
-  "vcs-issues": "مسلہٕ"
+  "vcs-issues": "مسلہٕ",
+  "import-trello-zip-file-hint": "اکھ .zip یَتھ منٛز اکھ یا واریاہ بورڈ .json فائلہٕ تہٕ بورڈ ناو ذیلی فولڈرن منٛز تِمن ہُنٛدۍ منسلک آسن (Trello Card Attachments Downloader پؠٹھ)۔ سٲری بورڈ گژھن درآمد۔"
 }

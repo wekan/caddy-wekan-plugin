@@ -2282,5 +2282,6 @@
   "filter-date-range-invalid": "Тӗрӗс кунсене суйлӑр: вӗҫленӗ кун пуҫланӑ кунпа пӗр е унтан кайран пулмалла.",
   "last-modified": "Юлашки улӑштарнӑ",
   "roles": "Рольсем",
-  "vcs-issues": "Ыйтусем"
+  "vcs-issues": "Ыйтусем",
+  "import-trello-zip-file-hint": "Пӗр е нумай хӑма .json файлӗсем тата вӗсен хушӑннисем хӑма ячӗллӗ аял папкӑсенче пур .zip (Trello Card Attachments Downloader программӑран). Пур хӑма та импортланать."
 }

@@ -2282,5 +2282,6 @@
   "filter-date-range-invalid": "Изаберите важеће датуме; крај мора бити на датум почетка или после њега.",
   "last-modified": "Последња измена",
   "roles": "Улоге",
-  "vcs-issues": "Проблеми"
+  "vcs-issues": "Проблеми",
+  "import-trello-zip-file-hint": ".zip са једном или више .json датотека табли и њиховим прилозима у подфасциклама с именом табле (из Trello Card Attachments Downloader). Све табле се увозе."
 }

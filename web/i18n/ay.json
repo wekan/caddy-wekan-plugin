@@ -2282,5 +2282,6 @@
   "filter-date-range-invalid": "Wakiskiri urunaka ajllima; tukuyañ uruxa qalltañ urumpi chikaki jan ukaxa qhipapankañapawa.",
   "last-modified": "Qhipa mayjt'ayata",
   "roles": "Lurawinaka",
-  "vcs-issues": "Jan walt'äwinaka"
+  "vcs-issues": "Jan walt'äwinaka",
+  "import-trello-zip-file-hint": "A .zip mpi one jan ukax jukʼampi pirqa .json qillqa-wayaqanaka ukat their attachments mana board-name subfolders (ukata the Trello tarjeta Attachments Downloader). taqi pirqanaka apxi apanita."
 }

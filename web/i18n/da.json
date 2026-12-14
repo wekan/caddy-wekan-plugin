@@ -2282,5 +2282,6 @@
   "filter-date-range-invalid": "Vælg gyldige datoer, hvor slutdatoen er den samme som eller senere end startdatoen.",
   "last-modified": "Senest ændret",
   "roles": "Roller",
-  "vcs-issues": "Sager"
+  "vcs-issues": "Sager",
+  "import-trello-zip-file-hint": "En .zip-fil med en eller flere tavle .json-filer og deres vedhæftninger i tavle-navn undermapper (fra Trello Card Attachments Downloader). Alle tavler er importerede."
 }

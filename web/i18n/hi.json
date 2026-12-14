@@ -2282,5 +2282,6 @@
   "filter-date-range-invalid": "मान्य तिथियाँ चुनें; अंत की तिथि आरंभ की तिथि के समान या उसके बाद होनी चाहिए।",
   "last-modified": "अंतिम बार संशोधित",
   "roles": "भूमिकाएं",
-  "vcs-issues": "इश्यू"
+  "vcs-issues": "इश्यू",
+  "import-trello-zip-file-hint": "एक .zip जिसमें एक या अधिक बोर्ड .json फ़ाइलें और उनके संलग्नक board-name उपफ़ोल्डरों में हों (Trello Card Attachments Downloader से)। सभी बोर्ड आयात किए जाते हैं।"
 }

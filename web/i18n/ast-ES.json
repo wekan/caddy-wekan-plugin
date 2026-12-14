@@ -2282,5 +2282,6 @@
   "filter-date-range-invalid": "Escueyi feches válides, cola fin igual o posterior al entamu.",
   "last-modified": "Última modificación",
   "roles": "Funciones",
-  "vcs-issues": "Incidencies"
+  "vcs-issues": "Incidencies",
+  "import-trello-zip-file-hint": "Un .zip con ún o más ficheros .json de tableros y los sos adjuntos en subcarpetes col nome del tablero (del Trello Card Attachments Downloader). Impórtense tolos tableros."
 }

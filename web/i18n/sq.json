@@ -2282,5 +2282,6 @@
   "filter-date-range-invalid": "Zgjidh data të vlefshme, ku data e mbarimit është e njëjtë me ose pas datës së fillimit.",
   "last-modified": "Ndryshuar së fundi",
   "roles": "Rolet",
-  "vcs-issues": "Çështje"
+  "vcs-issues": "Çështje",
+  "import-trello-zip-file-hint": "Një .zip me një ose më shumë skedarë .json tabelash dhe bashkëngjitjet e tyre në nëndosje me emrin e tabelës (nga Trello Card Attachments Downloader). Importohen të gjitha tabelat."
 }

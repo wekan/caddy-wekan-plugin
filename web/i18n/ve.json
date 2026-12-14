@@ -2282,5 +2282,6 @@
   "filter-date-range-invalid": "Nangani datumu dzo teaho, magumo a vhe nga ḓuvha ḽa mathomo kana nga murahu haḽo.",
   "last-modified": "Yo shandulwa nga u fhedza",
   "roles": "Mishumo",
-  "vcs-issues": "Thaidzo"
+  "vcs-issues": "Thaidzo",
+  "import-trello-zip-file-hint": "Faela ya .zip i re na faela nthihi kana nnzhi dza bodo dza .json na zwiṱumetshedzwa zwadzo kha dzifoḽidara dza madzina a bodo (u bva kha Trello Card Attachments Downloader). Bodo dzoṱhe dzi a dzheniswa."
 }

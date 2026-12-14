@@ -2282,5 +2282,6 @@
   "filter-date-range-invalid": "Tànnal bés yu baax, te bés bu mujj bi nekk ci bés bu jëkk bi walla gannaawam.",
   "last-modified": "Besu soppali mi",
   "roles": "Role yi",
-  "vcs-issues": "Jafe-jafe yi"
+  "vcs-issues": "Jafe-jafe yi",
+  "import-trello-zip-file-hint": "Benn .zip bu am benn walla ay fiise .json yu tablo ak takkaay-am yi ci ay dosye yu tudd tablo (jóge ci Trello Card Attachments Downloader). Tablo yépp ñu leen di dugal."
 }

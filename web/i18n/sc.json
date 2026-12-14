@@ -2282,5 +2282,6 @@
   "filter-date-range-invalid": "Sèbera datas vàlidas, cun sa fine in sa data de cumintzu o a pustis.",
   "last-modified": "Ùrtima modìfica",
   "roles": "Ròles",
-  "vcs-issues": "Problemas"
+  "vcs-issues": "Problemas",
+  "import-trello-zip-file-hint": "Unu .zip cun unu o prus files .json de tàulas e sos alligados issoro in sutacartellas cun su nùmene de sa tàula (dae Trello Card Attachments Downloader). Totu sas tàulas benint importadas."
 }

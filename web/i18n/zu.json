@@ -2282,5 +2282,6 @@
   "filter-date-range-invalid": "Khetha izinsuku ezifanele; idethi yokuphela kufanele ibe ngosuku olufanayo nolokuqala noma ngemva kwalo.",
   "last-modified": "Igcine Ukushintshwa",
   "roles": "Izindima",
-  "vcs-issues": "Izinkinga"
+  "vcs-issues": "Izinkinga",
+  "import-trello-zip-file-hint": "I-.zip enefayela elilodwa noma amaningi ebhodi e-.json kanye nokunamathiselwe kwawo kuma-subfolder anegama-lebhodi (kusuka ku-Trello Card Attachments Downloader). Wonke amabhodi ayangeniswa."
 }

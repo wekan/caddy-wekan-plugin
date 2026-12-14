@@ -2282,5 +2282,6 @@
   "filter-date-range-invalid": "选有效个日期；结束日期要搭开始日期一样，或者比伊晚。",
   "last-modified": "最后修改时间",
   "roles": "角色",
-  "vcs-issues": "问题"
+  "vcs-issues": "问题",
+  "import-trello-zip-file-hint": "一只 .zip，里向有一块或者多块看板个 .json 文件搭附件，放勒用看板名字命名个子文件夹里向（来自 Trello Card Attachments Downloader）。所有看板侪会导入。"
 }

@@ -2282,5 +2282,6 @@
   "filter-date-range-invalid": "Dîrokên derbasdar hilbijêre; dîroka dawiyê divê heman roja destpêkê an piştî wê be.",
   "last-modified": "Guhertina dawî",
   "roles": "Rol",
-  "vcs-issues": "Pirsgirêk"
+  "vcs-issues": "Pirsgirêk",
+  "import-trello-zip-file-hint": ".zip-ek bi yek an gelek pelên .json yên depoyan û pêvekên wan di binpeldankên navê-depoyê de (ji Trello Card Attachments Downloader). Hemû depo tên têxistin."
 }

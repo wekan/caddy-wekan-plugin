@@ -2282,5 +2282,6 @@
   "filter-date-range-invalid": "Guyyoota sirrii filadhu; guyyaan xumuraa guyyaa jalqabaa wajjin tokko yookaan isa booda ta'uu qaba.",
   "last-modified": "Dhuma Kan Jijjiirame",
   "roles": "Gaheewwan",
-  "vcs-issues": "Rakkoolee"
+  "vcs-issues": "Rakkoolee",
+  "import-trello-zip-file-hint": ".zip faayiloota .json gabatee tokko yookaan isaa ol fi maxxansaalee isaanii galmeewwan xiqqaa board-name keessatti qabu (Trello Card Attachments Downloader irraa). Gabateewwan hundi ni galfamu."
 }

@@ -2282,5 +2282,6 @@
   "filter-date-range-invalid": "صحيح تاريخون چونڊيو؛ آخري تاريخ شروعاتي تاريخ جي برابر يا ان کان پوءِ هجڻ گهرجي.",
   "last-modified": "آخري تبديلي",
   "roles": "ڪردار",
-  "vcs-issues": "مسئلا"
+  "vcs-issues": "مسئلا",
+  "import-trello-zip-file-hint": "هڪ يا وڌيڪ بورڊ .json فائيلن ۽ بورڊ-نالي ذيلي فولڊرن ۾ سندن منسلڪن وارو .zip (Trello Card Attachments Downloader مان). سڀ بورڊ درآمد ٿيندا."
 }

@@ -2282,5 +2282,6 @@
   "filter-date-range-invalid": "Izberite veljavna datuma; konec mora biti na začetni datum ali pozneje.",
   "last-modified": "Zadnja sprememba",
   "roles": "Vloge",
-  "vcs-issues": "Zadeve"
+  "vcs-issues": "Zadeve",
+  "import-trello-zip-file-hint": "Datoteka .zip z eno ali več datotekami .json tabel in njihovimi priponkami v podmapah z imenom table (iz Trello Card Attachments Downloader). Uvožene so vse table."
 }

@@ -2282,5 +2282,6 @@
   "filter-date-range-invalid": "E koho i nā lā kūpono; pono ka lā pau ma ka lā hoʻomaka a i ʻole ma hope o ia lā.",
   "last-modified": "hope mokipieka",
   "roles": "loleka",
-  "vcs-issues": "Nā pilikia"
+  "vcs-issues": "Nā pilikia",
+  "import-trello-zip-file-hint": "he .kipa me one a i ʻole hou aku papa .kakona nā waihona a keila nā mea hoʻopili i poalakaname kupapolakelaka (mai ka kalelalo kāleka nā mea hoʻopili kowanaloakela). naā papa he pau he hoʻokomo ʻia."
 }

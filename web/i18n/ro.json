@@ -2282,5 +2282,6 @@
   "filter-date-range-invalid": "Alegeți date valide, cu data de sfârșit egală sau ulterioară celei de început.",
   "last-modified": "Ultima modificare",
   "roles": "Roluri",
-  "vcs-issues": "Probleme"
+  "vcs-issues": "Probleme",
+  "import-trello-zip-file-hint": "Un .zip cu unul sau mai multe fișiere .json de panou și atașamentele lor în subfoldere cu numele panoului (din Trello Card Attachments Downloader). Toate panourile sunt importate."
 }

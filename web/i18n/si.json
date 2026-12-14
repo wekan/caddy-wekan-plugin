@@ -2282,5 +2282,6 @@
   "filter-date-range-invalid": "වලංගු දින තෝරන්න. අවසන් දිනය ආරම්භක දිනය හෝ ඊට පසු දිනයක් විය යුතුය.",
   "last-modified": "අවසන් වරට වෙනස් කළේ",
   "roles": "භූමිකා",
-  "vcs-issues": "ගැටලු"
+  "vcs-issues": "ගැටලු",
+  "import-trello-zip-file-hint": "පුවරු .json ගොනු එකක් හෝ කිහිපයක් සහ ඒවායේ ඇමුණුම් පුවරු-නාම උපබහලුම්වල අඩංගු .zip ගොනුවක් (Trello Card Attachments Downloader වෙතින්). සියලු පුවරු ආයාත වේ."
 }

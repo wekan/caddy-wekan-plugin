@@ -2283,5 +2283,6 @@
   "filter-date-range-invalid": "Choisissez des dates valides, avec une fin égale ou postérieure au début.",
   "last-modified": "Dernière modification",
   "roles": "Rôles",
-  "vcs-issues": "Tickets"
+  "vcs-issues": "Tickets",
+  "import-trello-zip-file-hint": "Un .zip contenant un ou plusieurs fichiers .json de tableau et leurs pièces jointes dans des sous-dossiers portant le nom du tableau (depuis Trello Card Attachments Downloader). Tous les tableaux sont importés."
 }

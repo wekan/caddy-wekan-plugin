@@ -100,6 +100,8 @@
       p.import-file-row
         label(for="import-file") {{t $.L "import-file-label"}}
         input.js-import-file(id="import-file", type="file", name="file", accept="{{.Accept}}", class="{{if eq .Source `trello`}}js-import-zip-file{{end}}")
+      if eq .Source "trello"
+        p.quiet.js-trello-import-archive-hint {{t $.L "import-trello-zip-file-hint"}}
       if eq .Source "markdown"
         p.import-file-row
           label(for="markdown-files") {{t $.L "import-board-c"}}

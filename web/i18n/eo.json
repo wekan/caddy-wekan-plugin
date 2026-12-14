@@ -2282,5 +2282,6 @@
   "filter-date-range-invalid": "Elektu validajn datojn, kun la fino je aŭ post la komenco.",
   "last-modified": "Laste modifita",
   "roles": "Roloj",
-  "vcs-issues": "Problemoj"
+  "vcs-issues": "Problemoj",
+  "import-trello-zip-file-hint": ".zip kun unu aŭ pluraj tabulaj .json-dosieroj kaj iliaj aldonaĵoj en subdosierujoj laŭ tabulnomo (el la Trello Card Attachments Downloader). Ĉiuj tabuloj estas importataj."
 }

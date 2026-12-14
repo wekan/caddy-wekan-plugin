@@ -2282,5 +2282,6 @@
   "filter-date-range-invalid": "Khetha imihla efanelekileyo; umhla wokuphela kufuneka ube lusuku olunye nomhla wokuqala okanye ube semva kwawo.",
   "last-modified": "Igqityelwe ukulungiswa",
   "roles": "Iindima",
-  "vcs-issues": "Iingxaki"
+  "vcs-issues": "Iingxaki",
+  "import-trello-zip-file-hint": "I-.zip enefayile enye okanye ngaphezulu zebhodi ze-.json kunye neziqhoboshelo zazo kwii-subfolders zamagama ebhodi (evela kwi-Trello Card Attachments Downloader). Zonke iibhodi ziyangeniswa."
 }

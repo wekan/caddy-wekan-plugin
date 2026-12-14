@@ -2282,5 +2282,6 @@
   "filter-date-range-invalid": "Tlhopha matlha a a siameng; letlha la bofelo le tshwanetse go tshwana le la tshimologo kgotsa le tle morago ga lone.",
   "last-modified": "Bofelo E fetotswe",
   "roles": "Maikarabelo",
-  "vcs-issues": "Mathata"
+  "vcs-issues": "Mathata",
+  "import-trello-zip-file-hint": ".zip e e nang le faele e le nngwe kgotsa go feta ya .json ya boto le tse di tshwaraganeng mo difoldareng tsa maina a diboto (go tswa Trello Card Attachments Downloader). Diboto tsotlhe di a tlisiwa."
 }

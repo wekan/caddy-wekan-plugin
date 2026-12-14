@@ -2282,5 +2282,6 @@
   "filter-date-range-invalid": "Odaberite važeće datume; kraj mora biti na datum početka ili nakon njega.",
   "last-modified": "Zadnja izmjena",
   "roles": "Uloge",
-  "vcs-issues": "Problemi"
+  "vcs-issues": "Problemi",
+  "import-trello-zip-file-hint": "Datoteka .zip s jednom ili više .json datoteka tabli i njihovim privitcima u podmapama s imenom table (iz Trello Card Attachments Downloader). Uvoze se sve table."
 }

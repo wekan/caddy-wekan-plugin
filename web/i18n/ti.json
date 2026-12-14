@@ -2282,5 +2282,6 @@
   "filter-date-range-invalid": "ቅኑዕ ዕለታት ምረጽ፤ መወዳእታ ምስ መጀመርታ ማዕረ ወይ ድሕሪኡ ክኸውን ኣለዎ።",
   "last-modified": "መወዳእታ ዝተቐየረ",
   "roles": "ተራታት",
-  "vcs-issues": "ጉዳያት"
+  "vcs-issues": "ጉዳያት",
+  "import-trello-zip-file-hint": "ሓደ ወይ ብዙሓት ናይ ሰሌዳ .json ፋይላትን መተሓሓዚታቶምን ኣብ ንኡሳን ማህደራት ስም-ሰሌዳ ዝሓዘ .zip (ካብ Trello Card Attachments Downloader)። ኩለን ሰሌዳታት ይኣትዋ።"
 }

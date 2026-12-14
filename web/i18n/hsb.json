@@ -2282,5 +2282,6 @@
   "filter-date-range-invalid": "Wubjerće płaćiwe datumy; kónčny datum dyrbi na spočatnym datumje abo po nim być.",
   "last-modified": "Posledni raz změnjene",
   "roles": "Róle",
-  "vcs-issues": "Problemy"
+  "vcs-issues": "Problemy",
+  "import-trello-zip-file-hint": "Dataja .zip z jednej abo wjacorymi datajemi .json taflow a jich přiwěškami w podrjadowakach z mjenom tafle (z Trello Card Attachments Downloader). Wšě tafle so importuja."
 }

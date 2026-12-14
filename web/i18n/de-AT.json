@@ -2287,5 +2287,6 @@
   "filter-date-range-invalid": "Gültige Daten wählen. Das Enddatum darf nicht vor dem Anfangsdatum liegen.",
   "last-modified": "Zuletzt geändert",
   "roles": "Rollen",
-  "vcs-issues": "Tickets"
+  "vcs-issues": "Tickets",
+  "import-trello-zip-file-hint": "Eine .zip mit einer oder mehreren Board-.json-Dateien und deren Anhängen in Unterordnern mit dem Board-Namen (vom Trello Card Attachments Downloader). Alle Boards werden importiert."
 }

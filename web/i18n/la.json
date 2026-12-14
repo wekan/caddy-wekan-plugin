@@ -2282,5 +2282,6 @@
   "filter-date-range-invalid": "Dies validos elige; finis initio aequalis aut posterior sit.",
   "last-modified": "Ultima mutatio",
   "roles": "Partes",
-  "vcs-issues": "Quaestiones"
+  "vcs-issues": "Quaestiones",
+  "import-trello-zip-file-hint": "Fasciculus .zip cum uno vel pluribus fasciculis .json tabularum et adiunctis eorum in subdirectoriis nomine tabulae appellatis (ex Trello Card Attachments Downloader). Omnes tabulae importantur."
 }

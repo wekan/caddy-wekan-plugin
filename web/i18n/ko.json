@@ -2282,5 +2282,6 @@
   "filter-date-range-invalid": "종료일이 시작일과 같거나 이후인 유효한 날짜를 선택하세요.",
   "last-modified": "마지막 수정",
   "roles": "역할",
-  "vcs-issues": "이슈"
+  "vcs-issues": "이슈",
+  "import-trello-zip-file-hint": "하나 이상의 보드 .json 파일과 그 첨부 파일이 보드 이름 하위 폴더에 담긴 .zip입니다 (Trello Card Attachments Downloader에서). 모든 보드를 가져옵니다."
 }

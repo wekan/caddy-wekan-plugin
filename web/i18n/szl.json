@@ -2282,5 +2282,6 @@
   "filter-date-range-invalid": "Ôbier prawidłowe daty; data kōńcowŏ musi być takŏ samŏ jak poczōntkowŏ abo pōźniyjszŏ.",
   "last-modified": "Ostatnia modyfikacja",
   "roles": "Role",
-  "vcs-issues": "Zgłoszynia"
+  "vcs-issues": "Zgłoszynia",
+  "import-trello-zip-file-hint": "Plik .zip z jednym abo większą liczbą plikōw .json tabul wraz z załącznikami we podfolderach o nazwach tabul (z Trello Card Attachments Downloader). Importowane sōm wszyskie tabule."
 }

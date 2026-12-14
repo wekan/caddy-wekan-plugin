@@ -2282,5 +2282,6 @@
   "filter-date-range-invalid": "Tia ŋkeke siwo sɔ, ne nuwuwu le ŋkeke si wòdze egɔme dzi alo le emegbe.",
   "last-modified": "Tɔtrɔ mamlɛtɔ",
   "roles": "Dɔdeasiwo",
-  "vcs-issues": "Nyawo"
+  "vcs-issues": "Nyawo",
+  "import-trello-zip-file-hint": ".zip si me kpekpeɖeŋu ƒe .json agbalẽ ɖeka alo geɖe kple woƒe nusiwo wokpe ɖe eŋu le kpekpeɖeŋu-ŋkɔ ƒe agbalẽdzraɖoƒeviwo me (tso Trello Card Attachments Downloader). Woatsɔ kpekpeɖeŋuwo katã ava eme."
 }

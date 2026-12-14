@@ -2282,5 +2282,6 @@
   "filter-date-range-invalid": "יש לבחור תאריכים תקינים, כשהסיום הוא בתאריך ההתחלה או אחריו.",
   "last-modified": "שינוי אחרון",
   "roles": "תפקידים",
-  "vcs-issues": "בעיות"
+  "vcs-issues": "בעיות",
+  "import-trello-zip-file-hint": "קובץ ‎.zip עם קובץ ‎.json של לוח אחד או יותר והצרופות שלהם בתתי־תיקיות בשם הלוח (מ־Trello Card Attachments Downloader). כל הלוחות מיובאים."
 }

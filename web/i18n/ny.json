@@ -2282,5 +2282,6 @@
   "filter-date-range-invalid": "Sankhani madeti oyenera; deti lomaliza liyenera kukhala lofanana ndi loyambira kapena likhale pambuyo pake.",
   "last-modified": "Kusinthidwa komaliza",
   "roles": "Maudindo",
-  "vcs-issues": "Mavuto"
+  "vcs-issues": "Mavuto",
+  "import-trello-zip-file-hint": "Fayilo ya .zip yokhala ndi fayilo imodzi kapena zingapo za .json za mabodi ndi zolumikizidwa zake m'mafoda ang'onoang'ono a mayina a mabodi (kuchokera ku Trello Card Attachments Downloader). Mabodi onse amalowetsedwa."
 }

@@ -2282,5 +2282,6 @@
   "filter-date-range-invalid": "Scegghi dati vàlidi, cu la fini a la data d'accuminciata o doppu.",
   "last-modified": "Ultima cancia",
   "roles": "Rotuli",
-  "vcs-issues": "Prubblemi"
+  "vcs-issues": "Prubblemi",
+  "import-trello-zip-file-hint": "Un .zip cu unu o cchiù file .json di tavuli e li so alligati nta suttacartelli cu lu nomu dâ tavula (di Trello Card Attachments Downloader). Tutti li tavuli vennu mpurtati."
 }

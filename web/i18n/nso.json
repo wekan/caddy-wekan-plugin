@@ -2282,5 +2282,6 @@
   "filter-date-range-invalid": "Kgetha matšatšikgwedi a a nepagetšego; la mafelelo le swanetše go swana le la mathomo goba le tle ka morago ga lona.",
   "last-modified": "E Fetotšwe la Mafelelo",
   "roles": "Dikarolo",
-  "vcs-issues": "Mathata"
+  "vcs-issues": "Mathata",
+  "import-trello-zip-file-hint": ".zip ye e nago le faele e tee goba tše dintši tša boto tša .json le dikgokaganywa tša tšona ka difoldareng tša maina a boto (go tšwa go Trello Card Attachments Downloader). Diboto ka moka di a tlišwa."
 }

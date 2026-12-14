@@ -2282,5 +2282,6 @@
   "filter-date-range-invalid": "Wëbierzë pòprawné datë; kùńc mùszi bëc w dniu zaczãcô abò pò nim.",
   "last-modified": "Ostatnia modyfikacëjô",
   "roles": "Role",
-  "vcs-issues": "Problemë"
+  "vcs-issues": "Problemë",
+  "import-trello-zip-file-hint": "Lopk .zip z jednym abò wiãcy lopkama .json tôflów i jich przëłącznikama w pòdkatalogach z mionama tôflów (z Trello Card Attachments Downloader). Impòrtowóné są wszëtczé tôfle."
 }

@@ -2282,5 +2282,6 @@
   "filter-date-range-invalid": "Triga datas validas, con a fin igual u posterior a l'inicio.",
   "last-modified": "Última modificación",
   "roles": "Funciones",
-  "vcs-issues": "Incidencias"
+  "vcs-issues": "Incidencias",
+  "import-trello-zip-file-hint": "Un .zip con uno o mas fichers .json de tablero y sus adjuntos en subcarpetas con el nombre d'o tablero (de Trello Card Attachments Downloader). Se importan totz os tableros."
 }

@@ -2282,5 +2282,6 @@
   "filter-date-range-invalid": "Wielt gülteg Datumer, mam Enn um oder nom Ufank.",
   "last-modified": "Zuletzt geännert",
   "roles": "Rollen",
-  "vcs-issues": "Problemer"
+  "vcs-issues": "Problemer",
+  "import-trello-zip-file-hint": "En .zip mat engem oder méi Tafel-.json-Fichieren an hiren Unhäng an Ënnerdossieren mam Numm vun der Tafel (vum Trello Card Attachments Downloader). All Tafele ginn importéiert."
 }

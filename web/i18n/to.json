@@ -2282,5 +2282,6 @@
   "filter-date-range-invalid": "Fili ha ngaahi ʻaho totonu; kuo pau ke tatau ʻa e ʻaho fakaʻosi mo e ʻaho kamata pe kimui ange ai.",
   "last-modified": "Liliu fakaʻosi",
   "roles": "Ngaahi Fatongia",
-  "vcs-issues": "Ngaahi palopalema"
+  "vcs-issues": "Ngaahi palopalema",
+  "import-trello-zip-file-hint": "Ko ha .zip ʻoku ʻi ai ha faile .json ʻe taha pe lahi ange ʻo e papa mo honau ngaahi meʻa fakapipiki ʻi he ngaahi kato iiki ʻoku hingoa ʻaki ʻa e papa (mei he Trello Card Attachments Downloader). ʻOku hū mai ʻa e ngaahi papa kotoa."
 }

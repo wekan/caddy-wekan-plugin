@@ -2282,5 +2282,6 @@
   "filter-date-range-invalid": "Pumili ng wastong mga petsa; ang pagtatapos ay dapat kapareho o mas huli kaysa sa simula.",
   "last-modified": "Huli Binago",
   "roles": "Mga tungkulin",
-  "vcs-issues": "Mga isyu"
+  "vcs-issues": "Mga isyu",
+  "import-trello-zip-file-hint": "A .zip kasama ang one o higit pa pisara .json mga talaksan at their kalakips sa pisara-pangalan subfolders (mula sa the Trello kard kalakips Downloader). Lahat pisaras ay in-import."
 }

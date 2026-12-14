@@ -2282,5 +2282,6 @@
   "filter-date-range-invalid": "योग्य तारखो वेंचात; निमाणी तारीख सुरवातीच्या तारखे इतली वा तिचे उपरांत आसपाक जाय.",
   "last-modified": "निमाणें बदलिल्लें",
   "roles": "भूमिक्यो",
-  "vcs-issues": "इश्यू"
+  "vcs-issues": "इश्यू",
+  "import-trello-zip-file-hint": "फळो-नांव उपफोल्डरांनीं एक वा चड फळो .json फायली आनी तांच्यो जोडण्यो आशिल्ली .zip (Trello Card Attachments Downloader तल्यान). सगळे फळे आयात जातात."
 }

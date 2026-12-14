@@ -2282,5 +2282,6 @@
   "filter-date-range-invalid": "Họrọ ụbọchị ziri ezi, ka njedebe dị nʼụbọchị mmalite ma ọ bụ mgbe ọ gachara.",
   "last-modified": "Emezigharịrị ikpeazụ",
   "roles": "Ọrụ",
-  "vcs-issues": "Okwu"
+  "vcs-issues": "Okwu",
+  "import-trello-zip-file-hint": "Faịlụ .zip nwere otu ma ọ bụ ọtụtụ faịlụ bọọdụ .json na ihe ndị agbakwụnyere ha na akụkụ aha bọọdụ (site na Trello Card Attachments Downloader). A na-ebubata bọọdụ niile."
 }

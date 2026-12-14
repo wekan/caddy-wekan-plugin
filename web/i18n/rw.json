@@ -2282,5 +2282,6 @@
   "filter-date-range-invalid": "Hitamo amatariki nyayo; itariki ya nyuma igomba kuba imwe n'iyo gutangira cyangwa ikaza nyuma yayo.",
   "last-modified": "Byaherukaga guhindurwa",
   "roles": "Inshingano",
-  "vcs-issues": "Ibibazo"
+  "vcs-issues": "Ibibazo",
+  "import-trello-zip-file-hint": ".zip ifite dosiye .json imwe cyangwa nyinshi z'ibibaho n'imigereka yazo mu bubiko buto bwitiriwe ibibaho (bivuye muri Trello Card Attachments Downloader). Ibibaho byose birinjizwa."
 }

@@ -2282,5 +2282,6 @@
   "filter-date-range-invalid": "Vyberte platná data. Koncové datum nesmí předcházet počátečnímu.",
   "last-modified": "Naposledy změněno",
   "roles": "Role",
-  "vcs-issues": "Úkoly"
+  "vcs-issues": "Úkoly",
+  "import-trello-zip-file-hint": "Soubor .zip s jedním nebo více soubory .json tabel a jejich přílohami v podsložkách s názvem tabla (z Trello Card Attachments Downloader). Importují se všechna tabla."
 }

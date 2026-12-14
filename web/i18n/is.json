@@ -2282,5 +2282,6 @@
   "filter-date-range-invalid": "Veldu gildar dagsetningar þar sem lokadagur er á eða eftir upphafsdegi.",
   "last-modified": "Síðast breytt",
   "roles": "Hlutverk",
-  "vcs-issues": "Verkbeiðnir"
+  "vcs-issues": "Verkbeiðnir",
+  "import-trello-zip-file-hint": ".zip-skrá með einni eða fleiri .json-töfluskrám og viðhengjum þeirra í undirmöppum með heiti töflunnar (frá Trello Card Attachments Downloader). Allar töflur eru fluttar inn."
 }

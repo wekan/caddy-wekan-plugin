@@ -2282,5 +2282,6 @@
   "filter-date-range-invalid": "Ընտրեք վավեր ամսաթվեր, որոնց ավարտը համընկնում է սկզբի հետ կամ հաջորդում է դրան։",
   "last-modified": "Վերջին փոփոխությունը",
   "roles": "Դերեր",
-  "vcs-issues": "Խնդիրներ"
+  "vcs-issues": "Խնդիրներ",
+  "import-trello-zip-file-hint": "Մեկ կամ ավելի տախտակի .json ֆայլերով և դրանց կցորդներով .zip՝ board-name ենթապանակներում (Trello Card Attachments Downloader-ից): Բոլոր տախտակները ներմուծվում են:"
 }

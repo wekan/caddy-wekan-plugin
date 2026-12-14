@@ -2282,5 +2282,6 @@
   "filter-date-range-invalid": "Yan àwọn ọjọ́ tó tọ́, kí ọjọ́ ìparí jẹ́ ọjọ́ ìbẹ̀rẹ̀ tàbí lẹ́yìn rẹ̀.",
   "last-modified": "Atunse to kẹhin",
   "roles": "Awọn ipa",
-  "vcs-issues": "Awọn ọrọ"
+  "vcs-issues": "Awọn ọrọ",
+  "import-trello-zip-file-hint": "A .zip pẹlu ọkan tabi diẹ sii awọn faili igbimọ .json ati awọn asomọ wọn ninu awọn ipin-folda board-name (lati Trello Card Attachments Downloader). A gbe gbogbo awọn igbimọ wọle."
 }

@@ -2282,5 +2282,6 @@
   "filter-date-range-invalid": "Vállje dohkálaš beaivemeriid; loahppabeaivi galgá leat seamma beaivi go álgubeaivi dahje dan maŋŋá.",
   "last-modified": "Maŋimus rievdaduvvon",
   "roles": "Rollat",
-  "vcs-issues": "Áššit"
+  "vcs-issues": "Áššit",
+  "import-trello-zip-file-hint": ".zip mas lea okta dahje eanet távvala .json-fiilla ja daid mildosat távvalnama vuollemáhpas (Trello Card Attachments Downloader:as). Buot távvalat sisafievrriduvvojit."
 }

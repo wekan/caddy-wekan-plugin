@@ -2282,5 +2282,6 @@
   "filter-date-range-invalid": "Zaɓi kwanakin da suka dace, tare da ƙarshen a ranar farawa ko bayanta.",
   "last-modified": "Gyara na ƙarshe",
   "roles": "Matsayi",
-  "vcs-issues": "Batutuwa"
+  "vcs-issues": "Batutuwa",
+  "import-trello-zip-file-hint": "Fayil .zip mai fayilolin .json na allo ɗaya ko fiye da maƙalolinsu a ƙananan manyan fayiloli masu sunan allo (daga Trello Card Attachments Downloader). Ana shigo da duk allunan."
 }

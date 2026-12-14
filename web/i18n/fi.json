@@ -2282,5 +2282,6 @@
   "filter-date-range-invalid": "Valitse kelvolliset päivämäärät. Loppupäivä ei saa olla ennen alkupäivää.",
   "last-modified": "Viimeksi muokattu",
   "roles": "Roolit",
-  "vcs-issues": "Tiketit"
+  "vcs-issues": "Tiketit",
+  "import-trello-zip-file-hint": ".zip-tiedosto, jossa on yksi tai useampi .json-taulutiedosto ja niiden liitteet taulun nimen alikansioissa (Trello Card Attachments Downloaderista). Kaikki taulut tuodaan."
 }

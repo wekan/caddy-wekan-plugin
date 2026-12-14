@@ -2282,5 +2282,6 @@
   "filter-date-range-invalid": "Kies geldige datums met die einde op of ná die begin.",
   "last-modified": "Laas gewysig",
   "roles": "Rolle",
-  "vcs-issues": "Kwessies"
+  "vcs-issues": "Kwessies",
+  "import-trello-zip-file-hint": "'n .zip met een of meer bord-.json-lêers en hul aanhangsels in bord-naam-subgidse (van die Trello Card Attachments Downloader). Alle borde word ingevoer."
 }

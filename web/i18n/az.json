@@ -2282,5 +2282,6 @@
   "filter-date-range-invalid": "Düzgün tarixlər seçin; son tarix başlanğıc tarixi ilə eyni və ya ondan sonra olmalıdır.",
   "last-modified": "Son Dəyişiklik",
   "roles": "Rollar",
-  "vcs-issues": "Problemlər"
+  "vcs-issues": "Problemlər",
+  "import-trello-zip-file-hint": "Bir və ya bir neçə lövhə .json faylı və onların qoşmaları lövhə adı alt qovluqlarında olan .zip (Trello Card Attachments Downloader-dən). Bütün lövhələr idxal edilir."
 }

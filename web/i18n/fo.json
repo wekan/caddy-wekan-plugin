@@ -2282,5 +2282,6 @@
   "filter-date-range-invalid": "Vel gildugar dagfestingar, har endin er sama dag sum byrjanin ella seinni.",
   "last-modified": "Seinast broytt",
   "roles": "Leiklutir",
-  "vcs-issues": "Mál"
+  "vcs-issues": "Mál",
+  "import-trello-zip-file-hint": "Ein .zip við einari ella fleiri .json-talvufílum og viðheftum teirra í undirmappum við talvunavni (úr Trello Card Attachments Downloader). Allar talvur verða innfluttar."
 }

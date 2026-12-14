@@ -2282,5 +2282,6 @@
   "filter-date-range-invalid": "Pilih tarikh yang sah, dengan tarikh akhir pada atau selepas tarikh mula.",
   "last-modified": "Terakhir Diubah Suai",
   "roles": "Peranan",
-  "vcs-issues": "Isu"
+  "vcs-issues": "Isu",
+  "import-trello-zip-file-hint": "Fail .zip dengan satu atau lebih fail .json papan dan lampirannya dalam subfolder nama-papan (daripada Trello Card Attachments Downloader). Semua papan diimport."
 }

@@ -2282,5 +2282,6 @@
   "filter-date-range-invalid": "Paw nna a ɛfata; awiei da no nyɛ mfiase da no ara anaa da a ɛwɔ ɛno akyi.",
   "last-modified": "Nsakrae a etwa to",
   "roles": "Dwumadi ahorow",
-  "vcs-issues": "Nsɛm"
+  "vcs-issues": "Nsɛm",
+  "import-trello-zip-file-hint": ".zip a ɛwɔ bɔɔd .json fael biako anaa nea ɛboro saa ne nneɛma a wɔde abata ho wɔ fael akuw nketewa a ɛwɔ bɔɔd no din (a efi Trello Card Attachments Downloader mu). Wɔde bɔɔd no nyinaa ba mu."
 }

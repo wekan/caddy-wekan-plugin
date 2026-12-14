@@ -2282,5 +2282,6 @@
   "filter-date-range-invalid": "Eiporavo ára hekopete: ára paha ha ára ñepyrũ peteĩcha térã ára paha upe rire va'erã.",
   "last-modified": "Oñemoambue paha",
   "roles": "Tembiaporã",
-  "vcs-issues": "Apañuãikuéra"
+  "vcs-issues": "Apañuãikuéra",
+  "import-trello-zip-file-hint": "Peteĩ .zip orekóva peteĩ térã hetave peteĩcha .json marandurenda ha imbojoapyha peteĩcha-réra ryru'ípe (Trello Card Attachments Downloader-gui). Ojegueru opa peteĩcha."
 }

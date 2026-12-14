@@ -2282,5 +2282,6 @@
   "filter-date-range-invalid": "Makim ol de i stret; de bilong pinis i mas wankain olsem de bilong stat o bihain long en.",
   "last-modified": "Las taim i senis",
   "roles": "Ol wok na rait",
-  "vcs-issues": "Ol hevi"
+  "vcs-issues": "Ol hevi",
+  "import-trello-zip-file-hint": "Wanpela .zip i gat wanpela fail .json bilong bot o moa, na ol fail i pas bilong ol insait long ol liklik folda i gat nem bilong bot (i kam long Trello Card Attachments Downloader). Olgeta bot i kam insait."
 }

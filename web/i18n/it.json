@@ -2282,5 +2282,6 @@
   "filter-date-range-invalid": "Scegli date valide, con la fine uguale o successiva all'inizio.",
   "last-modified": "Ultima modifica",
   "roles": "Ruoli",
-  "vcs-issues": "Segnalazioni"
+  "vcs-issues": "Segnalazioni",
+  "import-trello-zip-file-hint": "Un .zip con uno o più file .json di bacheche e i loro allegati in sottocartelle con il nome della bacheca (da Trello Card Attachments Downloader). Tutte le bacheche vengono importate."
 }

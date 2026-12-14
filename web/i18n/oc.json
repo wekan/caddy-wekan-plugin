@@ -2282,5 +2282,6 @@
   "filter-date-range-invalid": "Causissètz de datas validas, amb la fin egala o posteriora al començament.",
   "last-modified": "Darrièra modificacion",
   "roles": "Ròtles",
-  "vcs-issues": "Tiquets"
+  "vcs-issues": "Tiquets",
+  "import-trello-zip-file-hint": "Un .zip amb un o mai de fichièrs .json de tablèu e lors pèças jonchas dins de sosdorsièrs board-name (del Trello Card Attachments Downloader). Totes los tablèus son importats."
 }

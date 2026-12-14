@@ -2282,5 +2282,6 @@
   "filter-date-range-invalid": "वैध दिनांक निवडा. शेवटचा दिनांक सुरुवातीच्या दिनांकाच्या दिवशी किंवा त्यानंतर असावा.",
   "last-modified": "शेवटचे बदलले",
   "roles": "भूमिका",
-  "vcs-issues": "इश्यू"
+  "vcs-issues": "इश्यू",
+  "import-trello-zip-file-hint": "एक किंवा अधिक फलक .json फाइल्स आणि board-name उपफोल्डरमधील त्यांची संलग्नके असलेली .zip (Trello Card Attachments Downloader मधून). सर्व फलक आयात केले जातात."
 }

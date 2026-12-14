@@ -2282,5 +2282,6 @@
   "filter-date-range-invalid": "Kgetha matsatsi a nepahetseng; letsatsi la ho qetela le lokela ho tshwana le la ho qala kapa le tle ka mora lona.",
   "last-modified": "E fetotswe la ho qetela",
   "roles": "Dikarolo",
-  "vcs-issues": "Mathata"
+  "vcs-issues": "Mathata",
+  "import-trello-zip-file-hint": ".zip e nang le faele e le nngwe kapa tse ngata tsa boto tsa .json le diphuthelwana tsa tsona difoldareng tse bitswang ka boto (ho tswa ho Trello Card Attachments Downloader). Diboto tsohle di a kenngwa."
 }

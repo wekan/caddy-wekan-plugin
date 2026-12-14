@@ -2282,5 +2282,6 @@
   "filter-date-range-invalid": "Aukeratu baliozko datak; amaierak hasieraren egun berean edo geroago izan behar du.",
   "last-modified": "Azken aldaketa",
   "roles": "Rolak",
-  "vcs-issues": "Arazoak"
+  "vcs-issues": "Arazoak",
+  "import-trello-zip-file-hint": ".zip bat, arbel-izenen azpikarpetetan arbel bat edo gehiagoren .json fitxategiekin eta beren eranskinekin (Trello Card Attachments Downloader-etik). Arbel guztiak inportatzen dira."
 }

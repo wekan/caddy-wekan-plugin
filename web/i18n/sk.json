@@ -2282,5 +2282,6 @@
   "filter-date-range-invalid": "Vyberte platné dátumy. Koncový dátum nesmie predchádzať počiatočnému.",
   "last-modified": "Naposledy upravené",
   "roles": "Roly",
-  "vcs-issues": "Hlásenia"
+  "vcs-issues": "Hlásenia",
+  "import-trello-zip-file-hint": "Súbor .zip s jednou alebo viacerými nástenkami .json a ich prílohami v podpriečinkoch s názvom nástenky (z nástroja Trello Card Attachments Downloader). Importujú sa všetky nástenky."
 }

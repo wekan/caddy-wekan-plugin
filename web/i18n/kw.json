@@ -2282,5 +2282,6 @@
   "filter-date-range-invalid": "Dewisewgh dedhyasow ewn, gans an diwedh war an dalleth po war-lergh an dalleth.",
   "last-modified": "Chanjys diwettha",
   "roles": "Rannow",
-  "vcs-issues": "Kudynnow"
+  "vcs-issues": "Kudynnow",
+  "import-trello-zip-file-hint": ".zip gans unn po lies restr .json estyllen hag aga stagellow yn isrestrennow hanow-estyllen (dhyworth Trello Card Attachments Downloader). Pub estyllen yw enperthys."
 }

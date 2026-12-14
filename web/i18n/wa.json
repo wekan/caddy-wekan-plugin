@@ -2282,5 +2282,6 @@
   "filter-date-range-invalid": "Tchoezixhoz des dates valåbes; li date di fén doet esse li minme ki l’ date di cmince ou après.",
   "last-modified": "Dierin candjmint",
   "roles": "Fonccions",
-  "vcs-issues": "Problinmes"
+  "vcs-issues": "Problinmes",
+  "import-trello-zip-file-hint": "On .zip avou onk ou sacwants fitchîs .json di tåvlea eyet leus pîces djondowes dins des dossîs å no do tåvlea (do Trello Card Attachments Downloader). Tos les tåvleas sont abagués."
 }

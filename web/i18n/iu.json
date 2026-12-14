@@ -2282,5 +2282,6 @@
   "filter-date-range-invalid": "ᐅᓪᓗᓂᒃ ᐊᑐᖅᑐᓂᒃ ᓂᕈᐊᕆᑦ; ᐃᓱᓕᕝᕕᒃ ᐱᒋᐊᕐᕕᖓᓂ ᐅᓪᓘᔭᕆᐊᓕᒃ ᐅᕝᕙᓘᓐᓃᑦ ᑭᖑᓂᐊᓂ.",
   "last-modified": "ᑭᖑᓪᓕᖅᐹᒥ ᐊᓯᔾᔨᖅᑕᐅᓂᖓ",
   "roles": "ᐱᓕᕆᐊᑦ",
-  "vcs-issues": "ᐊᑲᐅᙱᓕᐅᕈᑏᑦ"
+  "vcs-issues": "ᐊᑲᐅᙱᓕᐅᕈᑏᑦ",
+  "import-trello-zip-file-hint": ".zip ᐊᑕᐅᓯᕐᒥᒃ ᐅᕝᕙᓘᓐᓃᑦ ᐊᒥᓱᓂᒃ ᐊᓪᓚᕕᐅᑉ .json ᑎᑎᖅᑲᖏᓐᓂᒃ ᐊᒻᒪ ᐃᓚᒃᓴᖏᓐᓂᒃ ᐊᓪᓚᕕᐅᑉ-ᐊᑎᖓᓂ ᐴᓂᒃ ᐃᓗᓕᓕᒃ (Trello Card Attachments Downloader-ᒥᑦ). ᐊᓪᓚᕕᓕᒫᑦ ᐃᓯᖅᑎᑕᐅᕗᑦ."
 }

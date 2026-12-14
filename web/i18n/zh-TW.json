@@ -2282,5 +2282,6 @@
   "filter-date-range-invalid": "請選擇有效日期，結束日期須等於或晚於起始日期。",
   "last-modified": "上次修改",
   "roles": "角色",
-  "vcs-issues": "議題"
+  "vcs-issues": "議題",
+  "import-trello-zip-file-hint": "一個 .zip 檔案，內含一個或多個看板 .json 檔案及其附件（存放在看板名稱的子資料夾中，由 Trello 卡片附件下載程式產生）。所有看板均已匯入。"
 }

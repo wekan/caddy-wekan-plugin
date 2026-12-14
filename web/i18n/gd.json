@@ -2282,5 +2282,6 @@
   "filter-date-range-invalid": "Tagh cinn-latha dhligheach, leis a' cheann mu dheireadh air no às dèidh a' chiad latha.",
   "last-modified": "Air atharrachadh mu dheireadh",
   "roles": "Dreuchdan",
-  "vcs-issues": "Cùisean"
+  "vcs-issues": "Cùisean",
+  "import-trello-zip-file-hint": "Faidhle .zip le aon fhaidhle .json bùird no barrachd agus an ceanglachain ann am fo-phasganan ainmichte a rèir bùird (bho Trello Card Attachments Downloader). Thèid gach bòrd iom-phortadh."
 }

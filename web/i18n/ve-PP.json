@@ -2282,5 +2282,6 @@
   "filter-date-range-invalid": "Valiče oiktad päivmärad: lopun päiv olgu algusen päiväl vai jäl'ges sidä.",
   "last-modified": "Jäl’gmäižikš vajehtadud",
   "roles": "Rol'ad",
-  "vcs-issues": "Problemad"
+  "vcs-issues": "Problemad",
+  "import-trello-zip-file-hint": "Üks' .zip, kudambas om üks' vai enamb laudan .json-failoid i niiden ličtused laudan-nimen alikanzoiš (Trello Card Attachments Downloader-späi). Kaik laudad todas."
 }

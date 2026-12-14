@@ -2282,5 +2282,6 @@
   "filter-date-range-invalid": "აირჩიეთ სწორი თარიღები; დასრულების თარიღი უნდა ემთხვეოდეს დაწყების თარიღს ან იყოს მის შემდეგ.",
   "last-modified": "ბოლო ცვლილება",
   "roles": "როლები",
-  "vcs-issues": "პრობლემები"
+  "vcs-issues": "პრობლემები",
+  "import-trello-zip-file-hint": ".zip ერთი ან რამდენიმე დაფის .json ფაილით და მათი დანართებით board-name ქვესაქაღალდეებში (Trello Card Attachments Downloader-იდან). ყველა დაფა დაიმპორტდება."
 }

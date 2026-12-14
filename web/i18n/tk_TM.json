@@ -2282,5 +2282,6 @@
   "filter-date-range-invalid": "Dogry seneleri saýlaň: ahyrky sene başlangyç senä deň ýa-da ondan soň bolmaly.",
   "last-modified": "Soňky üýtgedilen",
   "roles": "Rollar",
-  "vcs-issues": "Meseleler"
+  "vcs-issues": "Meseleler",
+  "import-trello-zip-file-hint": "Bir ýa-da birnäçe tagta .json faýllary we olaryň goşundylary tagta-ady kiçi bukjalarynda bolan .zip (Trello Card Attachments Downloader-den). Ähli tagtalar import edilýär."
 }

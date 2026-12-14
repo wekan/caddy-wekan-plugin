@@ -2282,5 +2282,6 @@
   "filter-date-range-invalid": "Dooro taariikho sax ah; taariikhda dhammaadku ha la mid noqoto taariikhda bilowga ama ha ka dambayso.",
   "last-modified": "Markii Ugu Dambaysay La Beddelay",
   "roles": "Doorarka",
-  "vcs-issues": "Arrimaha"
+  "vcs-issues": "Arrimaha",
+  "import-trello-zip-file-hint": "Fayl .zip ah oo leh hal ama ka badan faylal sabuuradeed .json iyo lifaaqyadooda oo ku jira gal-hoosaadyo magaca-sabuuradda leh (kana yimid Trello Card Attachments Downloader). Dhammaan sabuuradaha waa la soo dejinayaa."
 }

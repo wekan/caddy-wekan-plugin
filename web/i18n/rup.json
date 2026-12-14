@@ -2282,5 +2282,6 @@
   "filter-date-range-invalid": "Aleadzi dati valabili; data di bitisiri lipseashti s-hibã idghia cu data di ahurhiri icã dupã nãsã.",
   "last-modified": "Alãxit dit soni",
   "roles": "Roluri",
-  "vcs-issues": "Probleme"
+  "vcs-issues": "Probleme",
+  "import-trello-zip-file-hint": "Un .zip cu unu i ma multi fishieri .json di tabelã shi atashamentili a lor tu dosari cu numa ali tabelã (dit Trello Card Attachments Downloader). Tuti tabelili s-importã."
 }

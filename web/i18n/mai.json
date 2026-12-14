@@ -2282,5 +2282,6 @@
   "filter-date-range-invalid": "सही तारीख चुनू; अन्तिम तारीख आरम्भक तारीखक बराबर वा ओकर बाद होयबाक चाही।",
   "last-modified": "अंतिम बेर बदलल",
   "roles": "भूमिका",
-  "vcs-issues": "समस्या सभ"
+  "vcs-issues": "समस्या सभ",
+  "import-trello-zip-file-hint": "बोर्ड-नाम उपफोल्डरमे एक वा अनेक बोर्ड .json फाइल आ ओकर संलग्नकवाला .zip (Trello Card Attachments Downloader सँ)। सभ बोर्ड आयात होएत।"
 }

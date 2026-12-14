@@ -2282,5 +2282,6 @@
   "filter-date-range-invalid": "Sceglie date valide, cu 'a fine uguale o doppo 'o principio.",
   "last-modified": "Urdema cagna",
   "roles": "Ruole",
-  "vcs-issues": "Prubleme"
+  "vcs-issues": "Prubleme",
+  "import-trello-zip-file-hint": "Un .zip cu uno o cchiù file .json 'e tavule e 'e loro allegate 'n sottocartelle cu 'o nomme d' 'a tavula (da Trello Card Attachments Downloader). Tutte 'e tavule vengono mportate."
 }

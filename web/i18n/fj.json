@@ -2282,5 +2282,6 @@
   "filter-date-range-invalid": "Digitaka na tikinisiga dodonu; na tikinisiga ni oti e dodonu me tautauvata kei na tikinisiga ni tekivu se me muri mai.",
   "last-modified": "iOtioti ni Veisau",
   "roles": "iTavi",
-  "vcs-issues": "Leqa"
+  "vcs-issues": "Leqa",
+  "import-trello-zip-file-hint": "E dua na .zip e tiko kina e dua se sivia na faile .json ni vola kei na kena ka e semati ena kato lalai yacana na vola (mai na Trello Card Attachments Downloader). Ena vakacurumi na vola kece."
 }

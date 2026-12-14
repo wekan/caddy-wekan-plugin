@@ -2282,5 +2282,6 @@
   "filter-date-range-invalid": "ئىناۋەتلىك چېسلالارنى تاللاڭ؛ ئاخىرلىشىش چېسلاسى باشلىنىشتىن بۇرۇن بولماسلىقى كېرەك.",
   "last-modified": "ئاخىرقى ئۆزگەرتىلگەن",
   "roles": "روللار",
-  "vcs-issues": "مەسىلىلەر"
+  "vcs-issues": "مەسىلىلەر",
+  "import-trello-zip-file-hint": "board-name تارماق قىسقۇچلىرىدا بىر ياكى بىرنەچچە تاختا .json ھۆججىتى ۋە ئۇلارنىڭ قوشۇمچىلىرى بار بىر .zip (Trello Card Attachments Downloader دىن). بارلىق تاختىلار ئەكىرىلىدۇ."
 }

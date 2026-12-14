@@ -2282,5 +2282,6 @@
   "filter-date-range-invalid": "Bitişi başlangıcına eşit veya daha sonra olan geçerli tarihler seçin.",
   "last-modified": "Son Değiştirilme",
   "roles": "Roller",
-  "vcs-issues": "Sorunlar"
+  "vcs-issues": "Sorunlar",
+  "import-trello-zip-file-hint": "Bir veya daha fazla pano .json dosyası ve bunların eklentilerini pano-adı alt klasörlerinde içeren bir .zip (Trello Card Attachments Downloader'dan). Tüm panolar içe aktarılır."
 }

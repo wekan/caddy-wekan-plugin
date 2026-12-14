@@ -2282,5 +2282,6 @@
   "filter-date-range-invalid": "سمې نېټې وټاکئ، چې د پای نېټه د پيل له نېټې سره برابره يا تر هغې وروسته وي.",
   "last-modified": "وروستی بدلون",
   "roles": "دندې",
-  "vcs-issues": "ستونزې"
+  "vcs-issues": "ستونزې",
+  "import-trello-zip-file-hint": "يو .zip چې د تختې يو يا ډېر .json فايلونه او ضميمې يې د تختې-نوم په فرعي پوښيو کې لري (له Trello Card Attachments Downloader څخه). ټولې تختې واردېږي."
 }

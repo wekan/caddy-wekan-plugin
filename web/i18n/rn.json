@@ -2282,5 +2282,6 @@
   "filter-date-range-invalid": "Hitamwo amatariki abereye; itariki ya nyuma itegerezwa kuba imwe n'iyo gutangura canke ikaza inyuma yayo.",
   "last-modified": "Igihe Biheruka Guhindurwa",
   "roles": "Inshingano",
-  "vcs-issues": "Ingorane"
+  "vcs-issues": "Ingorane",
+  "import-trello-zip-file-hint": ".zip irimwo dosiye imwe canke nyinshi za .json z'ivyapa n'ivyometse muri dosiye ntoya zitiriwe ivyapa (bivuye muri Trello Card Attachments Downloader). Ivyapa vyose birinjizwa."
 }

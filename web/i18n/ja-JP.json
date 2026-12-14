@@ -2282,5 +2282,6 @@
   "filter-date-range-invalid": "終了日が開始日以降になる有効な日付を選択してください。",
   "last-modified": "最終更新",
   "roles": "権限",
-  "vcs-issues": "Issue"
+  "vcs-issues": "Issue",
+  "import-trello-zip-file-hint": "1 つ以上のボード .json ファイルと、その添付ファイルをボード名のサブフォルダーに含む .zip(Trello Card Attachments Downloader から)。すべてのボードがインポートされます。"
 }

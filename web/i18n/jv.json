@@ -2282,5 +2282,6 @@
   "filter-date-range-invalid": "Pilih tanggal sing bener, kanthi tanggal pungkasan padha karo utawa sawise tanggal wiwitan.",
   "last-modified": "Pungkasan Diowahi",
   "roles": "Peran",
-  "vcs-issues": "Masalah"
+  "vcs-issues": "Masalah",
+  "import-trello-zip-file-hint": "Berkas .zip kanthi siji utawa luwih berkas .json papan lan lampirane ing subfolder jeneng-papan (saka Trello Card Attachments Downloader). Kabeh papan diimpor."
 }

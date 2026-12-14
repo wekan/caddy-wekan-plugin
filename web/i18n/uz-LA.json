@@ -2282,5 +2282,6 @@
   "filter-date-range-invalid": "Yaroqli sanalarni tanlang: tugash sanasi boshlanish sanasiga teng yoki undan keyin boʻlsin.",
   "last-modified": "Oxirgi tahrirlangan",
   "roles": "Rollar",
-  "vcs-issues": "Muammolar"
+  "vcs-issues": "Muammolar",
+  "import-trello-zip-file-hint": "Bir yoki bir nechta taxta .json fayllari va ularning biriktirmalari taxta nomi bilan atalgan pastki papkalarda boʻlgan .zip (Trello Card Attachments Downloader dan). Barcha taxtalar import qilinadi."
 }

@@ -2285,5 +2285,6 @@
   "filter-date-range-invalid": "jajmey lugh tIwIv. taghmeH jaj rap rInmeH jaj, pagh taghmeH jaj tlha' rInmeH jaj.",
   "last-modified": "Qav choHmeH poH",
   "roles": "patlhmey",
-  "vcs-issues": "Qaghmey"
+  "vcs-issues": "Qaghmey",
+  "import-trello-zip-file-hint": ".zip, wa' law' raS .json ghItlhmey rarDochmeyDaj je ngaSbogh, raS pong ghajbogh qachHommeyDaq (Trello Card Attachments Downloader vo'). Hoch raSmey qemlu'."
 }

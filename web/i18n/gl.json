@@ -2282,5 +2282,6 @@
   "filter-date-range-invalid": "Escolle datas válidas, coa data final igual ou posterior á inicial.",
   "last-modified": "Última modificación",
   "roles": "Papeis",
-  "vcs-issues": "Incidencias"
+  "vcs-issues": "Incidencias",
+  "import-trello-zip-file-hint": "Un .zip cun ou máis ficheiros .json de taboleiros e os seus anexos en subcartafoles co nome do taboleiro (do Trello Card Attachments Downloader). Impórtanse todos os taboleiros."
 }

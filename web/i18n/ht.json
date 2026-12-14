@@ -2282,5 +2282,6 @@
   "filter-date-range-invalid": "Chwazi dat ki valab; dat fen an dwe menm jou ak dat kòmansman an oswa apre li.",
   "last-modified": "Dènye modifikasyon",
   "roles": "Wòl",
-  "vcs-issues": "Pwoblèm yo"
+  "vcs-issues": "Pwoblèm yo",
+  "import-trello-zip-file-hint": "Yon .zip ki gen youn oswa plizyè fichye .json tablo ak pyès atache yo nan soudosye ki pote non tablo a (ki soti nan Trello Card Attachments Downloader). Tout tablo yo ap enpòte."
 }

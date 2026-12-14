@@ -2282,5 +2282,6 @@
   "filter-date-range-invalid": "Sieljëi dates valides, cun la fin al medemo di dl scumenciamënt o do.",
   "last-modified": "Ultima mudazion",
   "roles": "Roi",
-  "vcs-issues": "Problems"
+  "vcs-issues": "Problems",
+  "import-trello-zip-file-hint": "N .zip cun un o de plu file .json de tofles y si injuntes te ordinadëures cun l inom dla tofl (da Trello Card Attachments Downloader). Dutes la tofles vën importedes."
 }

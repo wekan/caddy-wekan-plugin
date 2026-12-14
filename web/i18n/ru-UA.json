@@ -2282,5 +2282,6 @@
   "filter-date-range-invalid": "Выберите допустимые даты. Конечная дата не может предшествовать начальной.",
   "last-modified": "Последнее изменение",
   "roles": "Роли",
-  "vcs-issues": "Задачи"
+  "vcs-issues": "Задачи",
+  "import-trello-zip-file-hint": "Архив .zip с одним или несколькими файлами .json досок и их вложениями в подпапках с именами досок (из Trello Card Attachments Downloader). Импортируются все доски."
 }

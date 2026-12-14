@@ -2282,5 +2282,6 @@
   "filter-date-range-invalid": "تاریخ‌های معتبر انتخاب کنید؛ پایان باید هم‌زمان با شروع یا پس از آن باشد.",
   "last-modified": "آخرین تغییر",
   "roles": "نقش‌ها",
-  "vcs-issues": "مسائل"
+  "vcs-issues": "مسائل",
+  "import-trello-zip-file-hint": "یک .zip با یک یا چند فایل .json برد و ضمیمه‌های آن‌ها در زیرپوشه‌های به‌نام برد (از Trello Card Attachments Downloader). همه بردها وارد می‌شوند."
 }

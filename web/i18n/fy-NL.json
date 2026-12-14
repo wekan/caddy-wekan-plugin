@@ -2282,5 +2282,6 @@
   "filter-date-range-invalid": "Kies jildige datums, mei de eindatum op of nei de begjindatum.",
   "last-modified": "Lêst wizige",
   "roles": "Rollen",
-  "vcs-issues": "Kwestjes"
+  "vcs-issues": "Kwestjes",
+  "import-trello-zip-file-hint": "In .zip mei ien of mear board .json-bestannen en har taheaksels yn submappen mei boardnamme (fan de Trello Card Attachments Downloader). Alle boards wurde ymportearre."
 }

@@ -2282,5 +2282,6 @@
   "filter-date-range-invalid": "Reih daityn kiart: shegin da'n dait jerrinagh ve er yn dait toshee ny ny s'anmey.",
   "last-modified": "Caghlaa s'jerree",
   "roles": "Ayrnyn",
-  "vcs-issues": "Doilleeidyn"
+  "vcs-issues": "Doilleeidyn",
+  "import-trello-zip-file-hint": ".zip lesh un ny ny smoo coadanyn .json boayrd as nyn giangltaghyn ayns fo-sheltanyn lesh ennym y voayrd (veih Trello Card Attachments Downloader). Bee dy chooilley voayrd currit stiagh."
 }

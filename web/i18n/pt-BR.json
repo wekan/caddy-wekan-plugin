@@ -2282,5 +2282,6 @@
   "filter-date-range-invalid": "Escolha datas válidas, com a data final igual ou posterior à inicial.",
   "last-modified": "Última modificação",
   "roles": "Funções",
-  "vcs-issues": "Issues"
+  "vcs-issues": "Issues",
+  "import-trello-zip-file-hint": "Um arquivo .zip contendo um ou mais arquivos .json de quadros e seus anexos em subpastas com o nome do quadro (obtidos com o Trello Card Attachments Downloader). Todos os quadros são importados."
 }

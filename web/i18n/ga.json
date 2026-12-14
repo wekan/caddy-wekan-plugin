@@ -2282,5 +2282,6 @@
   "filter-date-range-invalid": "Roghnaigh dátaí bailí, agus an deireadh ar an tús nó ina dhiaidh.",
   "last-modified": "Athraithe go Deireanach",
   "roles": "Róil",
-  "vcs-issues": "Saincheisteanna"
+  "vcs-issues": "Saincheisteanna",
+  "import-trello-zip-file-hint": ".zip le comhad .json cláir amháin nó níos mó agus a gceangaltáin i bhfillteáin darb ainm an chláir (ó Trello Card Attachments Downloader). Iompórtáiltear gach clár."
 }

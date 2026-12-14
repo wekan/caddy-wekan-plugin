@@ -2282,5 +2282,6 @@
   "filter-date-range-invalid": "Agħżel dati validi, bit-tmiem fl-istess data tal-bidu jew warajha.",
   "last-modified": "L-aħħar modifika",
   "roles": "Rwoli",
-  "vcs-issues": "Kwistjonijiet"
+  "vcs-issues": "Kwistjonijiet",
+  "import-trello-zip-file-hint": "Fajl .zip b’fajl .json wieħed jew aktar ta’ bordijiet u l-mehmużin tagħhom f’sottofolders bl-isem tal-bord (mit-Trello Card Attachments Downloader). Il-bordijiet kollha jiġu importati."
 }

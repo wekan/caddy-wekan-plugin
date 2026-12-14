@@ -2282,5 +2282,6 @@
   "filter-date-range-invalid": "Sarudza mazuva akarurama, zuva rekuguma riri rimwe chete nerekutanga kana kuti richitevera rekutanga.",
   "last-modified": "Yakapedzisira kuchinjwa",
   "roles": "Mabasa evashandisi",
-  "vcs-issues": "Nyaya"
+  "vcs-issues": "Nyaya",
+  "import-trello-zip-file-hint": "Faira re.zip rine faira rimwe kana akawanda e.json emabhodhi nezvakabatanidzwa zvawo mumafoldha ane mazita emabhodhi (kubva kuTrello Card Attachments Downloader). Mabhodhi ese anopinzwa."
 }

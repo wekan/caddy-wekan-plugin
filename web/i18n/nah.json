@@ -2282,5 +2282,6 @@
   "filter-date-range-invalid": "Xicpehpena melahuac tonaltin; tlamiliztonalli ma yeto san se ica pehualiztonalli o zatepan.",
   "last-modified": "Tlamian omopatlah",
   "roles": "Tequiuhtin",
-  "vcs-issues": "Tlaohuiliztin"
+  "vcs-issues": "Tlaohuiliztin",
+  "import-trello-zip-file-hint": "Ce .zip ica ce noso miyac huapalli .json archivos ihuan intlanamictilhuan ipan huapalli-tocayotl carpetas (itech Trello Card Attachments Downloader). Mochi huapaltin mocalaquiah."
 }

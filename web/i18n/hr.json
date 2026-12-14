@@ -2282,5 +2282,6 @@
   "filter-date-range-invalid": "Odaberite valjane datume; završetak mora biti na datum početka ili nakon njega.",
   "last-modified": "Zadnja izmjena",
   "roles": "Uloge",
-  "vcs-issues": "Problemi"
+  "vcs-issues": "Problemi",
+  "import-trello-zip-file-hint": "Datoteka .zip s jednom ili više .json datoteka ploča i njihovim privitcima u podmapama s imenom ploče (iz Trello Card Attachments Downloader). Uvoze se sve ploče."
 }

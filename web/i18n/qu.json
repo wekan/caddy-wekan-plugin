@@ -2282,5 +2282,6 @@
   "filter-date-range-invalid": "Allin p'unchawkunata akllay; tukukuynin qallariyninwan kuska utaq qhipanpi kanan.",
   "last-modified": "Qhipa kutita tikrasqa",
   "roles": "Ruraykuna (rolkuna)",
-  "vcs-issues": "Sasachakuykuna"
+  "vcs-issues": "Sasachakuykuna",
+  "import-trello-zip-file-hint": "Huk utaq aswan pirqa .json willayqillqakunayuq .zip, watasqankunataq pirqa-suti uchuy q'ipikunapi (Trello Card Attachments Downloader nisqamanta). Llapa pirqakuna apamusqa kanqa."
 }

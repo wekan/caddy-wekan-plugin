@@ -2282,5 +2282,6 @@
   "filter-date-range-invalid": "Sceglie date valide, cù a fine à a data d'iniziu o dopu.",
   "last-modified": "Ultima mudificazione",
   "roles": "Roli",
-  "vcs-issues": "Prublemi"
+  "vcs-issues": "Prublemi",
+  "import-trello-zip-file-hint": "Un .zip cù unu o parechji schedarii .json di tavule è i so appicci in sottucartulari cù u nome di a tavula (da Trello Card Attachments Downloader). Tutte e tavule sò impurtate."
 }

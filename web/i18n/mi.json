@@ -2282,5 +2282,6 @@
   "filter-date-range-invalid": "Kōwhiria ngā rā tika; me ōrite te rā mutunga ki te rā tīmatanga, me whai rānei i muri i te rā tīmatanga.",
   "last-modified": "I Whakarerekētia Whakamutunga",
   "roles": "Ngā Tūnga",
-  "vcs-issues": "Ngā take"
+  "vcs-issues": "Ngā take",
+  "import-trello-zip-file-hint": "He .zip whai kōnae .json papa kotahi, maha rānei me ō rātou āpitihanga i ngā kōpakiroto board-name (mai i Trello Card Attachments Downloader). Ka kawemaihia ngā papa katoa."
 }

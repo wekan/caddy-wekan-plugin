@@ -2282,5 +2282,6 @@
   "filter-date-range-invalid": "বৈধ তাৰিখ বাছক; শেষৰ তাৰিখ আৰম্ভণিৰ তাৰিখৰ সমান বা পিছৰ হ’ব লাগিব।",
   "last-modified": "সৰ্বশেষ সলনি",
   "roles": "ভূমিকাসমূহ",
-  "vcs-issues": "সমস্যাসমূহ"
+  "vcs-issues": "সমস্যাসমূহ",
+  "import-trello-zip-file-hint": "এটা বা অধিক ব'ৰ্ড .json ফাইল আৰু ব'ৰ্ড-নামৰ উপফ'ল্ডাৰত সংলগ্নক থকা .zip (Trello Card Attachments Downloader ৰ পৰা)। সকলো ব'ৰ্ড আমদানি কৰা হয়।"
 }

@@ -2287,5 +2287,6 @@
   "filter-date-range-invalid": "Válasszon érvényes dátumokat. A záródátum nem lehet korábbi a kezdődátumnál.",
   "last-modified": "Utoljára módosítva",
   "roles": "Szerepkörök",
-  "vcs-issues": "Jegyek"
+  "vcs-issues": "Jegyek",
+  "import-trello-zip-file-hint": "Egy .zip egy vagy több tábla .json fájllal és mellékleteikkel a tábla nevű almappákban (a Trello Card Attachments Downloaderből). Minden tábla importálódik."
 }
