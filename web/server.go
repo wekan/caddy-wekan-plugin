@@ -1485,6 +1485,14 @@ func (s *Server) boardPage(w http.ResponseWriter, r *http.Request, u *User) {
 			view = boardViewSlug(key)
 		}
 	}
+	if !guest && r.PathValue("card") == "" && slices.ContainsFunc(scrumViews, func(entry struct{ Slug, Key, Icon string }) bool {
+		return entry.Slug == view
+	}) {
+		query := r.URL.Query()
+		query.Set("view", view)
+		http.Redirect(w, r, "/b/"+b.ID+"/"+b.Slug+"/scrum?"+query.Encode(), http.StatusSeeOther)
+		return
+	}
 	switch view {
 	case "time":
 		current = "time"
