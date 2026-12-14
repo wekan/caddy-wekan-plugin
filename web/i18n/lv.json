@@ -1666,6 +1666,7 @@
   "person": "Persona",
   "set-estimation": "Iestatīt novērtējumu",
   "card-edit-planning-poker": "Rediģēt plānošanas pokeru",
+  "allowNonBoardMembers": "Tikai pierakstītajiem lietotājiem",
   "poker-finish": "Pabeigt",
   "poker-replay": "Atkārtot",
   "poker-eight": "8",

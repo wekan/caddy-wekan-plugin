@@ -1666,6 +1666,7 @@
   "person": "Enkeltperson",
   "set-estimation": "Angiv estimering",
   "card-edit-planning-poker": "Ændre rangering",
+  "allowNonBoardMembers": "Tillad alle brugere som er logget ind",
   "poker-finish": "Afslut",
   "poker-replay": "Gentag",
   "poker-eight": "8",

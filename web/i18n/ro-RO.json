@@ -1666,6 +1666,7 @@
   "person": "Persoană",
   "set-estimation": "Setează estimarea",
   "card-edit-planning-poker": "Editează Planning Poker",
+  "allowNonBoardMembers": "Permite tuturor utilizatorilor autentificați",
   "poker-finish": "Încheie",
   "poker-replay": "Reia",
   "poker-eight": "8",

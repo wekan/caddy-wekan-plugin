@@ -1666,6 +1666,7 @@
   "person": "شخص",
   "set-estimation": "تعيين التقدير",
   "card-edit-planning-poker": "تعديل بوكر التخطيط",
+  "allowNonBoardMembers": "السماح لجميع المستخدمين الذين سجلوا الدخول",
   "poker-finish": "إنهاء",
   "poker-replay": "إعادة",
   "poker-eight": "8",

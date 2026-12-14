@@ -1666,6 +1666,7 @@
   "person": "Хүн",
   "set-estimation": "Үнэлгээ тохируулах",
   "card-edit-planning-poker": "Төлөвлөлтийн покерыг засах",
+  "allowNonBoardMembers": "Нэвтэрсэн бүх хэрэглэгчдэд зөвшөөрөх",
   "poker-finish": "Дуусгах",
   "poker-replay": "Дахин тоглох",
   "poker-eight": "8",

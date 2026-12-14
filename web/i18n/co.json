@@ -1666,6 +1666,7 @@
   "person": "Persona",
   "set-estimation": "Definisce a stima",
   "card-edit-planning-poker": "Mudificà Planning Poker",
+  "allowNonBoardMembers": "Permette tutti l’utilizatori cunnessi",
   "poker-finish": "Compie",
   "poker-replay": "Ghjucà torna",
   "poker-eight": "8",

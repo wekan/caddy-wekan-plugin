@@ -1666,6 +1666,7 @@
   "person": "Enskild person",
   "set-estimation": "Ange uppskattning",
   "card-edit-planning-poker": "Ändra planeringspoker",
+  "allowNonBoardMembers": "Tillåt alla inloggade användare",
   "poker-finish": "Klar",
   "poker-replay": "Upprepa",
   "poker-eight": "8",

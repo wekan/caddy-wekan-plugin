@@ -1666,6 +1666,7 @@
   "person": "Persona",
   "set-estimation": "Fihar estimashon",
   "card-edit-planning-poker": "Editá e Planning Poker",
+  "allowNonBoardMembers": "Permití tur e usuarionan autentificados",
   "poker-finish": "Finalizado",
   "poker-replay": "Reprodusir",
   "poker-eight": "8",

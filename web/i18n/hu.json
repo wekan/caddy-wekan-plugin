@@ -1671,6 +1671,7 @@
   "person": "Személy",
   "set-estimation": "Becslés beállítása",
   "card-edit-planning-poker": "Tervezőpóker szerkesztése",
+  "allowNonBoardMembers": "Minden bejelentkezett felhasználót engedj",
   "poker-finish": "Vége",
   "poker-replay": "Újrajátszás",
   "poker-eight": "8",

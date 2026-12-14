@@ -1666,6 +1666,7 @@
   "person": "Kişi",
   "set-estimation": "Tahmini Değer Ata",
   "card-edit-planning-poker": "Poker Planlamasını Düzenle",
+  "allowNonBoardMembers": "Tüm giriş yapanlara aç",
   "poker-finish": "Bitir",
   "poker-replay": "Tekrar Oynat",
   "poker-eight": "8",

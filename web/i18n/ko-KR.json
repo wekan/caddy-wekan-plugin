@@ -1666,6 +1666,7 @@
   "person": "사람",
   "set-estimation": "예상 시간 설정",
   "card-edit-planning-poker": "플래닝 포커 편집",
+  "allowNonBoardMembers": "로그인 한 모든 사용자 허용",
   "poker-finish": "완료",
   "poker-replay": "다시하기",
   "poker-eight": "8",

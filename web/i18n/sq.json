@@ -1666,6 +1666,7 @@
   "person": "Personi",
   "set-estimation": "Cakto vlerësimin",
   "card-edit-planning-poker": "Redakto Planning Poker",
+  "allowNonBoardMembers": "Lejo të gjithë përdoruesit e identifikuar",
   "poker-finish": "Përfundo",
   "poker-replay": "Luaj përsëri",
   "poker-eight": "8",

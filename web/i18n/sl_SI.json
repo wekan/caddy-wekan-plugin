@@ -1666,6 +1666,7 @@
   "person": "Oseba",
   "set-estimation": "Nastavi oceno",
   "card-edit-planning-poker": "Uredi poker za načrtovanje",
+  "allowNonBoardMembers": "Dovoli vsem prijavljenim uporabnikom",
   "poker-finish": "Končaj",
   "poker-replay": "Ponovi",
   "poker-eight": "8",

@@ -3697,7 +3697,8 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     button.disabled = true;
     var action;
     if (button.matches('.js-poker-enable')) {
-      action = callAsync('cards.setPokerQuestion', button.dataset.card, true, false);
+      var guests = button.closest('.poker-setup').querySelector('.js-poker-allow-guests');
+      action = callAsync('cards.setPokerQuestion', button.dataset.card, true, guests.checked);
     } else if (button.matches('.js-poker-finish')) {
       action = callAsync('cards.setPokerEnd', button.dataset.card, new Date());
     } else if (button.matches('.js-poker-clear-estimation')) {

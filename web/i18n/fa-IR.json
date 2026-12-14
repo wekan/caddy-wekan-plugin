@@ -1666,6 +1666,7 @@
   "person": "فرد",
   "set-estimation": "تنظیم تخمین",
   "card-edit-planning-poker": "ویرایش Planning Poker",
+  "allowNonBoardMembers": "اجازه دادن به همه کاربران وارد شده",
   "poker-finish": "پایان",
   "poker-replay": "پخش مجدد",
   "poker-eight": "8",

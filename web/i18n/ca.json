@@ -1666,6 +1666,7 @@
   "person": "Persona",
   "set-estimation": "Establir estimació",
   "card-edit-planning-poker": "Edita Planning Poker",
+  "allowNonBoardMembers": "Permet a tots els usuaris registrats",
   "poker-finish": "Final",
   "poker-replay": "Repetició",
   "poker-eight": "8",

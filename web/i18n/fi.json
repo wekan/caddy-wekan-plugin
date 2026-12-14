@@ -1666,6 +1666,7 @@
   "person": "Henkilö",
   "set-estimation": "Aseta arvio",
   "card-edit-planning-poker": "Muokkaa suunnittelupokeria",
+  "allowNonBoardMembers": "Salli kaikki kirjautuneet käyttäjät",
   "poker-finish": "Lopeta",
   "poker-replay": "Toista",
   "poker-eight": "8",

@@ -1666,6 +1666,7 @@
   "person": "Persona",
   "set-estimation": "Fijar estimación",
   "card-edit-planning-poker": "Editar el Planning Poker",
+  "allowNonBoardMembers": "Permitir totz os usuarios autentificados",
   "poker-finish": "Finalizado",
   "poker-replay": "Reproducir",
   "poker-eight": "8",

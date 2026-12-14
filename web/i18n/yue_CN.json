@@ -1666,6 +1666,7 @@
   "person": "人",
   "set-estimation": "設定預估",
   "card-edit-planning-poker": "編輯規劃撲克",
+  "allowNonBoardMembers": "允許所有登入用戶",
   "poker-finish": "結束",
   "poker-replay": "重播",
   "poker-eight": "8",

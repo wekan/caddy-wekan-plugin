@@ -1666,6 +1666,7 @@
   "person": "Enkeltperson",
   "set-estimation": "Estimat",
   "card-edit-planning-poker": "Endre rangering oppgave",
+  "allowNonBoardMembers": "Tillat alle innloggede Brukere",
   "poker-finish": "Ferdig",
   "poker-replay": "Ranger på nytt",
   "poker-eight": "8",

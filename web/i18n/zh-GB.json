@@ -1666,6 +1666,7 @@
   "person": "人员",
   "set-estimation": "设置预估时间",
   "card-edit-planning-poker": "编辑计划扑克",
+  "allowNonBoardMembers": "允许所有已登入账户",
   "poker-finish": "完成",
   "poker-replay": "重播",
   "poker-eight": "8",

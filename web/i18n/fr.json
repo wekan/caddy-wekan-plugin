@@ -1667,6 +1667,7 @@
   "person": "Personne",
   "set-estimation": "Estimer",
   "card-edit-planning-poker": "Éditer le planning poker",
+  "allowNonBoardMembers": "Autoriser tous les utilisateurs authentifiés",
   "poker-finish": "Finir",
   "poker-replay": "Rejouer",
   "poker-eight": "8",

@@ -1666,6 +1666,7 @@
   "person": "Представитель",
   "set-estimation": "Задать оценку",
   "card-edit-planning-poker": "Редактировать покер планирования.",
+  "allowNonBoardMembers": "Разрешить всем авторизованным пользователям",
   "poker-finish": "Закончить",
   "poker-replay": "Переиграть",
   "poker-eight": "8",

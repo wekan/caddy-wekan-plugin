@@ -1671,6 +1671,7 @@
   "person": "Einzelperson",
   "set-estimation": "Schätzung vornehmen",
   "card-edit-planning-poker": "Planungspoker ändern",
+  "allowNonBoardMembers": "Alle eingeloggte Nutzer erlauben",
   "poker-finish": "Beenden",
   "poker-replay": "Wiederholen",
   "poker-eight": "8",

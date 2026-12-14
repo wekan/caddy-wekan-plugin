@@ -1666,6 +1666,7 @@
   "person": "Άτομο",
   "set-estimation": "Ορισμός εκτίμησης",
   "card-edit-planning-poker": "Επεξεργασία Planning Poker",
+  "allowNonBoardMembers": "Επίτρεψε όλους τους συνδεδεμένους χρήστες",
   "poker-finish": "Fine",
   "poker-replay": "Επανάληψη",
   "poker-eight": "8",

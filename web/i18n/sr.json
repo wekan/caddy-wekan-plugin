@@ -1666,6 +1666,7 @@
   "person": "Лице",
   "set-estimation": "Постави прогнозу",
   "card-edit-planning-poker": "Такмичење",
+  "allowNonBoardMembers": "Дај право гласа и свим пријављеним корисницима а не само сарадницима на картици",
   "poker-finish": "Затвори",
   "poker-replay": "Понови",
   "poker-eight": "8",
