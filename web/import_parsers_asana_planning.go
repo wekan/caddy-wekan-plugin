@@ -71,11 +71,10 @@ func asanaImportPlanning(doc *jsObject, items, tasks []any) {
 	}
 	assign := func(index int, id string) {
 		task := tasks[index].(jsObject)
-		if prior := strOf(jsGet(task, "asana_release")); prior != "" && prior != id {
-			lost("/data/"+strconv.Itoa(index)+"/dependents", "task belongs to multiple milestones; kept the first release")
-			return
+		ids, _ := jsGet(task, "asana_release_ids").([]any)
+		if !slices.Contains(ids, any(id)) {
+			task.set("asana_release_ids", append(ids, id))
 		}
-		task.set("asana_release", id)
 		tasks[index] = task
 	}
 	for _, milestone := range milestones {

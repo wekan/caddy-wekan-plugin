@@ -726,8 +726,19 @@ func (g *generalImport) cards(b *Board, tasks []any, columns []string, doc any) 
 			}
 		}
 		if g.source == "asana" {
-			if id := g.releases[strOf(jsGet(task, "asana_release"))]; id != "" {
-				card["scrum"] = bson.M{"releaseId": id}
+			sourceIDs, _ := jsGet(task, "asana_release_ids").([]any)
+			ids := bson.A{}
+			for _, sourceID := range sourceIDs {
+				if id := g.releases[strOf(sourceID)]; id != "" {
+					ids = append(ids, id)
+				}
+			}
+			if len(ids) > 0 {
+				scrum := bson.M{"releaseId": ids[0]}
+				if len(ids) > 1 {
+					scrum["releaseIds"] = ids
+				}
+				card["scrum"] = scrum
 			}
 		}
 		if (g.source == "taiga" || g.source == "openproject" || g.source == "jira") && jsGet(task, "blocked") == true {

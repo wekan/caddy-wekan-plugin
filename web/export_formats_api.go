@@ -1395,8 +1395,8 @@ func formatAsana(d extBoard) any {
 	}
 	assignments := map[string][]asanaGID{}
 	for _, item := range d.Items {
-		if item.ReleaseID != "" {
-			assignments[item.ReleaseID] = append(assignments[item.ReleaseID], asanaGID{GID: item.CardID})
+		for _, id := range item.AsanaReleaseIDs {
+			assignments[id] = append(assignments[id], asanaGID{GID: item.CardID})
 		}
 	}
 	used := map[string]bool{}

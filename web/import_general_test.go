@@ -991,7 +991,7 @@ func TestImportAsanaMilestoneRelease(t *testing.T) {
 		t.Fatal(err)
 	}
 	losses, _ := jsGet(doc, "asana_planning_losses").([]any)
-	if len(losses) != 2 {
+	if len(losses) != 1 {
 		t.Fatalf("planning losses = %v", losses)
 	}
 }
