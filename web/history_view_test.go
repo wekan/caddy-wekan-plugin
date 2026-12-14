@@ -25,8 +25,14 @@ func TestHistoryView(t *testing.T) {
 	var board Board
 	_ = w.db.Collection("boards").FindOne(ctx, bson.M{"_id": rb.ID}).Decode(&board)
 	_, _ = w.db.Collection("cards").UpdateOne(ctx, bson.M{"_id": rb.Card}, bson.M{"$set": bson.M{"description": ""}})
-	for _, d := range []string{"First text", "Second banana"} {
-		_ = w.s.updateRecorded(ctx, ann.ID, "card", rb.Card, bson.M{"$set": bson.M{"description": d}})
+	for i, description := range []string{"First text", "Second banana"} {
+		if i > 0 {
+			// BSON records creation times with millisecond precision.
+			time.Sleep(time.Millisecond)
+		}
+		if err := w.s.updateRecorded(ctx, ann.ID, "card", rb.Card, bson.M{"$set": bson.M{"description": description}}); err != nil {
+			t.Fatal(err)
+		}
 	}
 	c := w.client(t)
 	body(t, w.signIn(t, c, "ann", "pw"))
@@ -108,7 +114,7 @@ func TestHistoryView(t *testing.T) {
 		}
 	}
 	_, voting := get(t, c, page+"?card="+rb.Card+"&group=customFields")
-	if !strings.Contains(voting, "Ship &lt;today&gt;?") || !strings.Contains(voting, "Planning Poker") ||
+	if !strings.Contains(voting, "Ship &lt;today&gt;?") || !strings.Contains(voting, tr("en", "scrum-source-poker")) ||
 		!strings.Contains(voting, `class="history-content">0</td>`) || strings.Contains(voting, "hidden-voter") {
 		t.Fatalf("voting and Planning Poker summaries: %s", voting)
 	}
@@ -147,9 +153,9 @@ func TestHistoryView(t *testing.T) {
 	// Restore the older row from the page: its value is the description again.
 	var first bson.M
 	_ = w.db.Collection("changeHistory").FindOne(ctx, bson.M{"boardId": rb.ID, "newContent.value": "First text"}).Decode(&first)
-	res, _ := post(t, c, w.srv.URL+"/b/"+rb.ID+"/history/restore", url.Values{"id": {docString(first, "_id")}, "back": {"/b/" + rb.ID + "/history?list=" + placement.ListID + "&q=First+text&page=2&group=description&ignored=1"}})
+	res, restoredBody := post(t, c, w.srv.URL+"/b/"+rb.ID+"/history/restore", url.Values{"id": {docString(first, "_id")}, "back": {"/b/" + rb.ID + "/history?list=" + placement.ListID + "&q=First+text&page=2&group=description&ignored=1"}})
 	if res.StatusCode != http.StatusSeeOther || res.Header.Get("Location") != "/b/"+rb.ID+"/history?group=description&list="+placement.ListID+"&page=2&q=First+text" {
-		t.Fatalf("restore: %d", res.StatusCode)
+		t.Fatalf("restore: %d %s", res.StatusCode, restoredBody)
 	}
 	var card bson.M
 	_ = w.db.Collection("cards").FindOne(ctx, bson.M{"_id": rb.Card}).Decode(&card)
@@ -435,14 +441,18 @@ func TestHistoryViewLifecycleFilter(t *testing.T) {
 	if err := w.db.Collection("users").FindOne(ctx, bson.M{"username": "ann"}).Decode(&ann); err != nil {
 		t.Fatal(err)
 	}
-	for _, entry := range []struct{ group, field, summary string }{
+	deletedAt := time.Date(2026, 11, 27, 21, 30, 0, 0, time.UTC)
+	for _, entry := range []struct {
+		group, field string
+		value        any
+	}{
 		{"description", "description", "Other history"},
-		{"lifecycle", "deletedAt", "Only lifecycle"},
+		{"lifecycle", "deletedAt", deletedAt},
 	} {
 		if _, err := w.db.Collection("changeHistory").InsertOne(ctx, bson.M{
 			"_id": entry.field, "boardId": board.ID, "userId": ann.ID, "group": entry.group,
 			"entityType": "card", "entityId": board.Card, "cardId": board.Card, "changeType": "edited",
-			"newContent": bson.M{"field": entry.field, "value": entry.summary},
+			"newContent": bson.M{"field": entry.field, "value": entry.value},
 		}); err != nil {
 			t.Fatal(err)
 		}
@@ -450,7 +460,7 @@ func TestHistoryViewLifecycleFilter(t *testing.T) {
 	c := w.client(t)
 	body(t, w.signIn(t, c, "ann", "pw"))
 	_, html := get(t, c, w.srv.URL+"/b/"+board.ID+"/history?group=lifecycle")
-	if strings.Count(html, "js-history-row") != 1 || !strings.Contains(html, "Only lifecycle") || strings.Contains(html, "Other history") ||
+	if strings.Count(html, "js-history-row") != 1 || !strings.Contains(html, "2026-11-27 21:30") || strings.Contains(html, "Other history") ||
 		!strings.Contains(html, `value="lifecycle" selected`) {
 		t.Fatal("expected only the lifecycle row")
 	}
