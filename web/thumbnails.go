@@ -373,7 +373,8 @@ func (s *Server) serveAttachmentThumbnail(w http.ResponseWriter, r *http.Request
 	if a == nil {
 		return
 	}
-	if !canThumbnail(a) {
+	pdf := isPDFAttachment(a)
+	if !pdf && !canThumbnail(a) {
 		http.Error(w, "No thumbnail for this attachment", http.StatusNotFound)
 		return
 	}
@@ -386,9 +387,19 @@ func (s *Server) serveAttachmentThumbnail(w http.ResponseWriter, r *http.Request
 			http.Error(w, "Attachment not found", http.StatusNotFound)
 			return
 		}
-		data, typ, err := renderThumbnail(f, thumbnailFormatHint(a), true)
+		var data []byte
+		var typ string
+		if pdf {
+			data, typ, err = renderPDFThumbnail(r.Context(), f)
+		} else {
+			data, typ, err = renderThumbnail(f, thumbnailFormatHint(a), true)
+		}
 		f.Close()
 		if err != nil {
+			if pdf {
+				http.NotFound(w, r)
+				return
+			}
 			// A damaged image falls back to its original, as WeKan's.
 			http.Redirect(w, r, "/cdn/storage/attachments/"+a.ID, http.StatusFound)
 			return
