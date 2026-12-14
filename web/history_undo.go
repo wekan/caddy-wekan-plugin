@@ -149,6 +149,11 @@ func (s *Server) requireHistoryIntegrity(r *http.Request, u *User, row map[strin
 // currentHistoryContent is currentContentOf for what Weddy applies: a
 // list's lifecycle.
 func (s *Server) currentHistoryContent(ctx context.Context, row map[string]any) any {
+	if docString(row, "entityType") == "card" && docString(historyViewContent(row), "field") == "vote" {
+		card := s.findDoc(ctx, "cards", bson.M{"_id": eq(docString(row, "entityId")), "boardId": eq(docString(row, "boardId"))})
+		vote, _ := card["vote"].(map[string]any)
+		return historyContent("vote", map[string]any{"question": docString(vote, "question")}, true)
+	}
 	if docString(row, "entityType") == "board" && docString(historyViewContent(row), "field") == "backgroundImageURL" {
 		board := s.findDoc(ctx, "boards", bson.M{"_id": eq(docString(row, "boardId"))})
 		if board != nil {
@@ -277,6 +282,8 @@ func (s *Server) replayHistoryRow(ctx context.Context, u *User, row map[string]a
 	switch field {
 	case "backgroundImageURL":
 		return s.replayBoardBackground(ctx, u, row, direction)
+	case "vote":
+		return s.replayVoteQuestion(ctx, u, row, direction)
 	case "coverId":
 		return s.replayCardCover(ctx, u, row, direction)
 	case "checklistCard":
@@ -1429,6 +1436,43 @@ func (s *Server) replayBoardBackground(ctx context.Context, u *User, row map[str
 	return err == nil && result.ModifiedCount == 1, err
 }
 
+func (s *Server) replayVoteQuestion(ctx context.Context, u *User, row map[string]any, direction string) (bool, error) {
+	cardID, boardID := docString(row, "entityId"), docString(row, "boardId")
+	if docString(row, "entityType") != "card" || docString(row, "group") != "customFields" || !validID(cardID) {
+		return false, nil
+	}
+	board, err := s.historyBoardWrite(ctx, u, boardID)
+	if err != nil {
+		return false, err
+	}
+	filter := bson.M{"_id": eq(cardID), "boardId": eq(boardID), "archived": bson.M{"$ne": true}, "deletedAt": nil}
+	var card Card
+	if s.db.Collection("cards").FindOne(ctx, filter).Decode(&card) != nil {
+		return false, nil
+	}
+	if !board.WritableIn(ctx, s, u, "write", &card) {
+		return false, &methodError{"not-authorized", "You cannot change this vote."}
+	}
+	question := func(side string) string {
+		snapshot, _ := row[side].(map[string]any)
+		value, _ := snapshot["value"].(map[string]any)
+		if snapshot["field"] != "vote" {
+			return ""
+		}
+		return docString(value, "question")
+	}
+	before, after := question("previousContent"), question("newContent")
+	if direction == "undo" {
+		before, after = after, before
+	}
+	if strings.TrimSpace(before) == "" || strings.TrimSpace(after) == "" || before == after {
+		return false, nil
+	}
+	filter["vote.question"] = eq(before)
+	result, err := s.db.Collection("cards").UpdateOne(ctx, filter, bson.M{"$set": bson.M{"vote.question": after}})
+	return err == nil && result.ModifiedCount == 1, err
+}
+
 func (s *Server) replayCardCover(ctx context.Context, u *User, row map[string]any, direction string) (bool, error) {
 	cardID, boardID := docString(row, "entityId"), docString(row, "boardId")
 	if docString(row, "entityType") != "card" || docString(row, "group") != "attachments" || !validID(cardID) {
@@ -1682,7 +1726,7 @@ func (s *Server) methodHistoryRestore(r *http.Request, u *User, args []json.RawM
 		if content == nil {
 			content = row["previousContent"]
 		}
-		if attachmentUploadHistoryRow(row) {
+		if attachmentUploadHistoryRow(row) || docString(historyViewContent(row), "field") == "vote" {
 			content = s.currentHistoryContent(ctx, row)
 		}
 		if snapshot, ok := content.(map[string]any); ok && snapshot["archiveCascadeChild"] == true {
