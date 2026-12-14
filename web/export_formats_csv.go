@@ -377,7 +377,7 @@ func formatLinearCsv(d extBoard) string {
 			v["Cycle Number"], v["Cycle Name"] = cycle.number, cycle.name
 			v["Cycle Start"], v["Cycle End"] = cycle.start, cycle.end
 		}
-		releaseIDs := i.LinearReleaseIDs
+		releaseIDs := i.MilestoneReleaseIDs
 		if len(releaseIDs) == 0 {
 			releaseIDs = []string{i.ReleaseID}
 		}

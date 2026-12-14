@@ -1076,6 +1076,14 @@ func formatGitlab(d extBoard) any {
 		closed := isClosedList(i.ListTitle)
 		g := glIssue{Title: i.Title, Description: i.Description, State: map[bool]string{true: "closed", false: "opened"}[closed],
 			Labels: append([]string{}, i.Labels...), DueDate: i.DueAt, CreatedAt: i.CreatedAt, Iteration: sprints[i.SprintID], Milestone: releases[i.ReleaseID]}
+		if len(i.MilestoneReleaseIDs) > 0 {
+			for _, id := range i.MilestoneReleaseIDs {
+				if milestone, ok := releases[id]; ok {
+					g.Milestone = milestone
+					break
+				}
+			}
+		}
 		if weight, ok := toFloat(jsGet(i.CustomFields, "Weight")); ok && weight >= 0 && weight <= 9007199254740991 && math.Trunc(weight) == weight {
 			g.Weight = &weight
 		}
