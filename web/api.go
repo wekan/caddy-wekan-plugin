@@ -544,7 +544,7 @@ func (s *Server) apiAddCard(w http.ResponseWriter, r *http.Request, u *User) {
 	if v, ok := req["linkedId"]; ok && v != nil && v != "" {
 		id, _ := v.(string)
 		var src Card
-		if !validID(id) || s.db.Collection("cards").FindOne(r.Context(), bson.M{"_id": eq(id)}).Decode(&src) != nil {
+		if !validID(id) || s.db.Collection("cards").FindOne(r.Context(), bson.M{"_id": eq(id), "deletedAt": nil}).Decode(&src) != nil {
 			apiError(w, http.StatusNotFound, "no such card to link")
 			return
 		}
@@ -557,6 +557,10 @@ func (s *Server) apiAddCard(w http.ResponseWriter, r *http.Request, u *User) {
 			s.recordSecurity(r, securityEvent{Key: "authz.linked-write", Action: "blocked", Source: "rest:card-link", UserID: u.ID,
 				Detail: "a card link from a board the user may not change: " + sb.ID})
 			apiError(w, http.StatusForbidden, "Forbidden")
+			return
+		}
+		if src.Archived || (src.Type != "" && src.Type != "cardType-card") {
+			writeJSON(w, http.StatusBadRequest, map[string]string{"error": "invalid-linked-card"})
 			return
 		}
 		linked = &src
@@ -575,17 +579,8 @@ func (s *Server) apiAddCard(w http.ResponseWriter, r *http.Request, u *User) {
 		return
 	}
 	if linked != nil {
-		target := linked.ID
-		if linked.Type == "cardType-linkedCard" { // a link of a link shows the original
-			var raw bson.M
-			if s.db.Collection("cards").FindOne(r.Context(), bson.M{"_id": linked.ID}).Decode(&raw) == nil {
-				if l, ok := raw["linkedId"].(string); ok && l != "" {
-					target = l
-				}
-			}
-		}
 		if _, err := s.db.Collection("cards").UpdateOne(r.Context(), bson.M{"_id": eq(id)},
-			bson.M{"$set": bson.M{"type": "cardType-linkedCard", "linkedId": target}}); err != nil {
+			bson.M{"$set": bson.M{"type": "cardType-linkedCard", "linkedId": linked.ID}}); err != nil {
 			apiError(w, http.StatusInternalServerError, err.Error())
 			return
 		}
