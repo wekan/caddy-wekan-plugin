@@ -1692,6 +1692,7 @@ type pokerCard struct {
 	Field, Class, Label string
 	Voted               bool
 	Count               int
+	Voters              []string
 }
 
 type pokerView struct {
@@ -1732,10 +1733,32 @@ func (s *Server) cardPoker(ctx context.Context, b *Board, u *User, cardID, lang 
 	}
 	p := &pokerView{Question: q, Ended: expired, CanReplay: expired && b.AdminOf(u.ID), CanFinish: !expired && b.AdminOf(u.ID), CanVote: (b.MemberOf(u.ID) || c.Poker["allowNonBoardMembers"] == true) && !expired}
 	p.Estimate = formatFieldNumber(c.Poker["estimation"])
+	voters := map[string]string{}
+	if expired && b.MemberOf(u.ID) {
+		ids := bson.A{}
+		for _, choice := range pokerFields {
+			for _, id := range stringsOf(c.Poker[choice[0]]) {
+				ids = append(ids, id)
+			}
+		}
+		if len(ids) != 0 {
+			for _, voter := range s.findDocs(ctx, "users", bson.M{"_id": dbIn(ids)},
+				options.Find().SetProjection(bson.M{"username": 1})) {
+				voters[docString(voter, "_id")] = docString(voter, "username")
+			}
+		}
+	}
 	for _, f := range pokerFields {
 		ballots := stringsOf(c.Poker[f[0]])
-		p.Cards = append(p.Cards, pokerCard{Field: f[0], Class: f[1], Label: tr(lang, f[2]), Voted: slices.Contains(ballots, u.ID), Count: len(ballots)})
+		choice := pokerCard{Field: f[0], Class: f[1], Label: tr(lang, f[2]), Voted: slices.Contains(ballots, u.ID), Count: len(ballots)}
+		for _, id := range ballots {
+			if name := voters[id]; name != "" {
+				choice.Voters = append(choice.Voters, name)
+			}
+		}
+		p.Cards = append(p.Cards, choice)
 	}
+
 	if expired {
 		best := 0
 		for _, choice := range p.Cards {

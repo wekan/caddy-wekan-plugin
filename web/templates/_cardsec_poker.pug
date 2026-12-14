@@ -21,7 +21,10 @@ if .Poker
                 strong {{.Label}}
               else
                 | {{.Label}}
-            dd(data-choice="{{.Field}}", data-winner="{{if eq .Field $.Poker.Winner}}true{{end}}") {{.Count}}
+            dd(data-choice="{{.Field}}", data-winner="{{if eq .Field $.Poker.Winner}}true{{end}}")
+              span.poker-count {{.Count}}
+              each voter in .Voters
+                span.poker-voter {{.}}
       if .Poker.CanFinish
         button.js-poker-finish(type="button", data-card="{{.Card.ID}}") {{t $.L "poker-finish"}}
       if .Poker.CanReplay
