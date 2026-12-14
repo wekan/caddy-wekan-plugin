@@ -120,6 +120,22 @@ body.desktop-mode .card-details.card-details-collapsed { inset-block-end: auto; 
 .pop-over:not(.pop-over--maximized) > .header { cursor: move; touch-action: none; user-select: none; }
 .pop-over .header { display: flex; justify-content: space-between; padding: .5em .8em; border-bottom: 1px solid #ddd; }
 .pop-over .content { padding: .5em .8em; }
+/* Keep the Board View options together without a tall scrolling menu on desktop. */
+@media (min-width: 801px) {
+  .pop-over[data-popup="boardChangeViewPopup"] {
+    width: min(42rem, calc(100vw - 2rem));
+  }
+  .pop-over[data-popup="boardChangeViewPopup"] .pop-over-list {
+    column-count: 2;
+    column-gap: 1.5rem;
+  }
+  .pop-over[data-popup="boardChangeViewPopup"] .pop-over-list > li {
+    break-inside: avoid;
+  }
+  .pop-over[data-popup="boardChangeViewPopup"] .board-view-group-heading {
+    break-after: avoid;
+  }
+}
 .pop-over-list { list-style: none; margin: 0; padding: 0; }
 .pop-over-list a { display: block; padding: .3em .2em; }
 .pop-over-list-subheading { margin: .5em 0 .2em; }
