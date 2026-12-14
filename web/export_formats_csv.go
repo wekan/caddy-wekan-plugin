@@ -711,10 +711,12 @@ func formatPivotalCsv(d extBoard) string {
 	iterations := map[string]iteration{}
 	for _, sprint := range d.Sprints {
 		if strOf(sprint["state"]) != "cancelled" {
+			start, end := isoDate(sprint["plannedStart"]), isoDate(sprint["plannedEnd"])
+			if start != "" && end != "" && start[:10] > end[:10] {
+				start, end = "", ""
+			}
 			iterations[strOf(sprint["_id"])] = iteration{
-				strconv.Itoa(len(iterations) + 1),
-				monthDayYear(isoDate(sprint["plannedStart"])),
-				monthDayYear(isoDate(sprint["plannedEnd"])),
+				strconv.Itoa(len(iterations) + 1), monthDayYear(start), monthDayYear(end),
 			}
 		}
 	}
