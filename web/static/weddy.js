@@ -6820,8 +6820,8 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     if (first) first.focus();
   });
 
-  // Calendar selections are personal to the current board.
-  up.on('click', '.js-board-view-entry.js-open-cal-view, .js-board-view-entry.js-open-calendar-mode-view, .js-board-view-entry.js-open-multiboard-cal-view, .js-board-view-entry.js-open-swimlanes-view', function (event, entry) {
+  // These view selections are personal to the current board.
+  up.on('click', '.js-board-view-entry.js-open-cal-view, .js-board-view-entry.js-open-calendar-mode-view, .js-board-view-entry.js-open-multiboard-cal-view, .js-board-view-entry.js-open-swimlanes-view, .js-board-view-entry.js-open-time-view', function (event, entry) {
     var board = location.pathname.match(/^\/b\/([^/]+)/);
     if (!board || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     var view = entry.className.match(/\bjs-open-([a-z-]+)-view\b/);
