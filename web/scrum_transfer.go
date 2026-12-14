@@ -1108,3 +1108,10 @@ func (s *Server) insertImportedSprint(ctx context.Context, row bson.M) error {
 	_, err := s.db.Collection("scrumSprints").InsertOne(ctx, row)
 	return err
 }
+
+func (s *Server) updateImportedSprintStart(ctx context.Context, boardID, id string, row bson.M) error {
+	fields := bson.M{"state": "active", "startedAt": row["startedAt"], "startSnapshot": row["startSnapshot"]}
+	_, err := s.db.Collection("scrumSprints").UpdateOne(ctx,
+		bson.M{"_id": eq(id), "boardId": eq(boardID)}, bson.M{"$set": fields})
+	return err
+}

@@ -43,9 +43,13 @@ func TestCreateListAfter(t *testing.T) {
 	if l := list(end); l.Sort != 6 || l.Title != "End" {
 		t.Errorf("at the end, trimmed: %+v", l)
 	}
-	other, _ := create(`"title":"Elsewhere","swimlaneId":"` + lane2 + `","afterListId":"` + rb.List + `"`)
-	if l := list(other); l.SwimlaneID != lane2 {
-		t.Errorf("a list shown in every swimlane is in the one the composer opened in: %+v", l)
+	other, _ := create(`"title":"Elsewhere","swimlaneId":"` + lane2 + `","afterListId":"listTwo12345"`)
+	if l := list(other); l.SwimlaneID != lane2 || l.Sort != 5 {
+		t.Errorf("a shared list uses the composer's swimlane: %+v", l)
+	}
+	scoped, _ := create(`"title":"Scoped","swimlaneId":"` + lane2 + `","afterListId":"` + rb.List + `"`)
+	if l := list(scoped); l.SwimlaneID != rb.Swimlane {
+		t.Errorf("a scoped list uses its own swimlane: %+v", l)
 	}
 	if n, _ := w.db.Collection("activities").CountDocuments(ctx, bson.M{"activityType": "createList", "listId": between}); n != 1 {
 		t.Error("a createList activity")

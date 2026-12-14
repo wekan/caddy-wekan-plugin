@@ -143,6 +143,12 @@ func TestMinicardCoverSetting(t *testing.T) {
 		bson.M{"$set": bson.M{"coverId": "testcover"}}); err != nil {
 		t.Fatal(err)
 	}
+	if _, err := w.db.Collection("attachments").InsertOne(ctx, bson.M{
+		"_id": "testcover", "name": "cover.png", "type": "image/png",
+		"meta": bson.M{"boardId": rb.ID, "cardId": rb.Card},
+	}); err != nil {
+		t.Fatal(err)
+	}
 	client := w.client(t)
 	body(t, w.signIn(t, client, "ann", "pw"))
 	url := w.srv.URL + "/b/" + rb.ID + "/mini"

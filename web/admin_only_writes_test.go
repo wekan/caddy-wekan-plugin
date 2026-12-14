@@ -91,9 +91,15 @@ func TestAdminFieldBleedWrites(t *testing.T) {
 			return out["error"] != nil
 		},
 		"rest": func() bool {
-			req, _ := http.NewRequest("PUT", w.srv.URL+"/api/boards/"+f.rb.ID+"/lists/"+f.rb.List+"/cards/"+f.rb.Card,
-				strings.NewReader(`{"customFields":`+forged+`}`))
-			req.Header.Set("Authorization", "Bearer "+login(t, w, "bob"))
+			endpoint := w.srv.URL + "/api/boards/" + f.rb.ID + "/lists/" + f.rb.List + "/cards/" + f.rb.Card
+			token := login(t, w, "bob")
+			var current struct{ Revision string }
+			if code := call(t, "GET", endpoint, token, "", &current); code != http.StatusOK || current.Revision == "" {
+				t.Fatalf("read the card revision: %d", code)
+			}
+			req, _ := http.NewRequest("PUT", endpoint, strings.NewReader(`{"customFields":`+forged+`}`))
+			req.Header.Set("Authorization", "Bearer "+token)
+			req.Header.Set("If-Match", `"`+current.Revision+`"`)
 			req.Header.Set("Content-Type", "application/json")
 			res, err := w.srv.Client().Do(req)
 			if err != nil {

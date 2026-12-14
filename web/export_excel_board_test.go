@@ -49,11 +49,21 @@ func TestExcelExportCardDetails(t *testing.T) {
 			"cardId": b.Card, "title": []string{"First", "Second"}[i], "isFinished": done, "sort": float64(i)})
 	}
 	call(t, "POST", w.srv.URL+"/api/boards/"+b.ID+"/cards/"+b.Card+"/comments", a, `{"comment":"A *remark*"}`, nil)
-	png := []byte("\x89PNG\r\n\x1a\nnot really a picture")
-	_ = os.MkdirAll(w.s.attachmentsDir(), 0o755)
-	_ = os.WriteFile(filepath.Join(w.s.attachmentsDir(), "attachPicture01"), png, 0o644)
+	var picture bytes.Buffer
+	sample := image.NewNRGBA(image.Rect(0, 0, 1, 1))
+	sample.SetNRGBA(0, 0, color.NRGBA{B: 255, A: 255})
+	if err := png.Encode(&picture, sample); err != nil {
+		t.Fatal(err)
+	}
+	embeddedPNG := picture.Bytes()
+	if err := os.MkdirAll(w.s.attachmentsDir(), 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(w.s.attachmentsDir(), "attachPicture01"), embeddedPNG, 0o644); err != nil {
+		t.Fatal(err)
+	}
 	_, _ = w.db.Collection("attachments").InsertOne(ctx, bson.M{"_id": "attachPicture01", "name": "photo.png", "type": "image/png", // inserted, not a filter
-		"size": int64(len(png)), "userId": ann.ID, "meta": bson.M{"boardId": b.ID, "cardId": b.Card}})
+		"size": int64(len(embeddedPNG)), "userId": ann.ID, "meta": bson.M{"boardId": b.ID, "cardId": b.Card}})
 	get := func(query, token string) (int, []byte) {
 		req, _ := http.NewRequest("GET", w.srv.URL+"/api/boards/"+b.ID+"/exportExcel"+query, nil)
 		req.Header.Set("Authorization", "Bearer "+token)
@@ -99,7 +109,7 @@ func TestExcelExportCardDetails(t *testing.T) {
 	if strings.Contains(all, "itemHigh000001") {
 		t.Error("negative: a dropdown is its item's name, not its id")
 	}
-	if string(mustUnzip(t, data, "xl/media/image1.png")) != string(png) {
+	if string(mustUnzip(t, data, "xl/media/image1.png")) != string(embeddedPNG) {
 		t.Error("the picture is embedded")
 	}
 	// Without a zone, UTC and saying so.

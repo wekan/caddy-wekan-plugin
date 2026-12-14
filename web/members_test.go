@@ -323,7 +323,7 @@ func TestCardLabelsPopup(t *testing.T) {
 	if r, _ := ann.PostForm(toggle, nil); r.StatusCode != http.StatusSeeOther {
 		t.Fatalf("on the card: %d", r.StatusCode)
 	}
-	if _, html := get(t, ann, w.srv.URL+"/b/"+b.ID+"/"+b.Slug+"/"+c.ID); !strings.Contains(html, `class="card-label card-label-sky">Seeded`) {
+	if _, html := get(t, ann, w.srv.URL+"/b/"+b.ID+"/"+b.Slug+"/"+c.ID); !strings.Contains(html, `class="card-label card-label-sky" title="Seeded">Seeded</span>`) {
 		t.Fatal("the card shows it")
 	}
 	bc := w.client(t)

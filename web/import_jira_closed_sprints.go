@@ -368,9 +368,7 @@ func (g *generalImport) storeJiraClosedSprints(boardID string, cards []string, s
 			row["plannedEnd"] = sprint.plannedEnd
 		}
 		if sprint.active {
-			fields := bson.M{"state": "active", "startedAt": row["startedAt"], "startSnapshot": row["startSnapshot"]}
-			if _, err := g.s.db.Collection("scrumSprints").UpdateOne(g.ctx,
-				bson.M{"_id": eq(id), "boardId": eq(boardID)}, bson.M{"$set": fields}); err != nil {
+			if err := g.s.updateImportedSprintStart(g.ctx, boardID, id, row); err != nil {
 				return err
 			}
 			continue

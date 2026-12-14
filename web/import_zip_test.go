@@ -82,9 +82,7 @@ func TestImportZip(t *testing.T) {
 		t.Fatalf("its bytes: %q", got)
 	}
 
-	// Into an existing board: WeKan's ScopedImporter - cards added, with no
-	// labels (its cards are created with labelIds: []), the board's own
-	// labels left as they are.
+	// Scoped import reuses the destination board's matching label.
 	into := newRESTBoard(t, w, a, "Into")
 	_, _ = w.db.Collection("boards").UpdateOne(ctx, bson.M{"_id": into.ID}, bson.M{"$set": bson.M{"labels.0.name": "Bug"}})
 	code, out = postZip(t, w.srv.URL+"/api/import/zip?boardId="+into.ID, a, zipped)
@@ -96,8 +94,8 @@ func TestImportZip(t *testing.T) {
 	_ = w.db.Collection("boards").FindOne(ctx, bson.M{"_id": into.ID}).Decode(&target)
 	var added Card
 	_ = w.db.Collection("cards").FindOne(ctx, bson.M{"boardId": into.ID, "_id": bson.M{"$ne": into.Card}}).Decode(&added)
-	if len(target.Labels) != 6 || len(added.LabelIDs) != 0 || added.Title == "" {
-		t.Fatalf("the board's own labels, none on the card: %v %v", target.Labels, added.LabelIDs)
+	if len(target.Labels) != 6 || len(added.LabelIDs) != 1 || added.LabelIDs[0] != target.Labels[0].ID || added.Title == "" {
+		t.Fatalf("the imported card reuses the destination label: %v %v", target.Labels, added.LabelIDs)
 	}
 
 	// Negatives.
