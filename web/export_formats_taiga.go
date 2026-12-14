@@ -44,13 +44,14 @@ func taigaSlug(text string, used map[string]bool) string {
 	base := taigaMarks.ReplaceAllString(norm.NFKD.String(text), "")
 	base = strings.ToLower(base)
 	base = taigaEdgeDashes.ReplaceAllString(taigaNotSlug.ReplaceAllString(base, "-"), "")
-	base = jsSlice16(base, 50)
+	base = strings.TrimRight(jsSlice16(base, 50), "-")
 	if base == "" {
 		base = "item"
 	}
 	slug := base
 	for n := 2; used != nil && used[slug]; n++ {
-		slug = base + "-" + strconv.Itoa(n)
+		suffix := "-" + strconv.Itoa(n)
+		slug = strings.TrimRight(jsSlice16(base, 50-len(suffix)), "-") + suffix
 	}
 	if used != nil {
 		used[slug] = true
