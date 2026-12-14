@@ -3788,9 +3788,20 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
       });
       status.textContent = hasMatches ? '' : status.dataset.empty;
     }
+    function focusFirstMatch(event) {
+      if (event.key !== 'ArrowDown') return;
+      var first = content.querySelector('.js-card-member-list > li:not([hidden]) .js-select-member');
+      if (!first) return;
+      event.preventDefault();
+      first.focus();
+    }
+    input.addEventListener('keydown', focusFirstMatch);
     input.addEventListener('input', filterMembers);
     filterMembers();
-    return function () { input.removeEventListener('input', filterMembers); };
+    return function () {
+      input.removeEventListener('input', filterMembers);
+      input.removeEventListener('keydown', focusFirstMatch);
+    };
   });
   up.on('click', '.js-add-members', function (event) {
     event.preventDefault();
