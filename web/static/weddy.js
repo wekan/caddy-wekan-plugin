@@ -7669,10 +7669,20 @@ up.compiler('.card-details-group-description .viewer pre > code', function (code
   button.className = 'js-copy-code';
   var label = section.dataset.copyCodeLabel;
   button.textContent = label && label !== 'copy-to-clipboard' ? label : 'Copy to clipboard';
-  code.parentElement.before(button);
+  var status = document.createElement('span');
+  status.className = 'js-copy-code-status';
+  status.setAttribute('role', 'status');
+  code.parentElement.before(button, status);
   button.addEventListener('click', function (event) {
     event.stopPropagation();
-    navigator.clipboard.writeText(code.textContent).catch(function () {});
+    status.textContent = '';
+    button.disabled = true;
+    navigator.clipboard.writeText(code.textContent).then(function () {
+      var label = section.dataset.copyCodeSuccess;
+      status.textContent = label && label !== 'copied' ? label : 'Copied!';
+    }, function () {
+      status.textContent = section.dataset.copyCodeError || 'Error';
+    }).finally(function () { button.disabled = false; });
   });
-  return function () { button.remove(); };
+  return function () { button.remove(); status.remove(); };
 });
