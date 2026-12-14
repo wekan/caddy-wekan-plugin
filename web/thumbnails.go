@@ -409,6 +409,15 @@ func (s *Server) serveAttachmentThumbnail(w http.ResponseWriter, r *http.Request
 // Thumbnail tells the card's attachment list to show a's thumbnail.
 func (a Attachment) Thumbnail() bool { return canThumbnail(&a) }
 
+// DocumentThumbnailFallback identifies document tiles that show their extension.
+func (a Attachment) DocumentThumbnailFallback() bool {
+	switch a.Ext() {
+	case "pdf", "dxf", "doc", "xls", "ppt":
+		return true
+	}
+	return false
+}
+
 // Ext is attachmentGallery's extension: the name's, lower-case, without its dot.
 func (a Attachment) Ext() string {
 	e := strings.ToLower(filepath.Ext(a.Name))

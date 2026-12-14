@@ -24,6 +24,8 @@
             img.attachment-thumbnail(src="/cdn/storage/attachments/{{.ID}}/thumbnail", alt="{{.Name}}", title="{{.Name}}", loading="lazy")
           else if eq .Ext "svg"
             img.attachment-thumbnail(src="/cdn/storage/attachments/{{.ID}}", alt="{{.Name}}", title="{{.Name}}", type="image/svg+xml")
+          else if .DocumentThumbnailFallback
+            span.attachment-thumbnail-text.attachment-document-fallback {{.Ext}}
           else
             span.attachment-thumbnail-text {{.Ext}}
         .attachment-details-container
