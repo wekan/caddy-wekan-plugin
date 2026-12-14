@@ -110,3 +110,15 @@
       textarea(name="body") {{.Accessibility.Body}}
     button.js-accessibility-draft(type="button") {{t $.L "legal-privacy-draft"}}
     button(type="submit") {{t $.L "save"}}
+  form.js-admin-announcement(method="post", action="/admin/settings/announcement")
+    h2 {{t $.L "admin-announcement-title"}}
+    label
+      if .Announcement.Enabled
+        input(type="checkbox", name="enabled", checked)
+      else
+        input(type="checkbox", name="enabled")
+      |  {{t $.L "enabled"}}
+    label
+      | {{t $.L "admin-announcement-title"}}
+      textarea(name="body") {{.Announcement.Body}}
+    button(type="submit") {{t $.L "save"}}

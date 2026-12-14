@@ -299,6 +299,9 @@ func (s *Server) render(w http.ResponseWriter, r *http.Request, page string, sta
 	}
 
 	if u != nil {
+		var announcement accessibilitySettings
+		_ = s.db.Collection("announcements").FindOne(r.Context(), bson.M{"enabled": true}).Decode(&announcement)
+		data["SiteAnnouncement"] = announcement.Body
 		var support struct {
 			Enabled bool `bson:"supportPageEnabled"`
 		}
@@ -436,6 +439,7 @@ func (s *Server) routes() {
 	m.HandleFunc("POST /b/{board}/lists/{list}/permissions", s.page(s.saveListPermissions))
 	m.HandleFunc("POST /b/{board}/integrations/{hook}/notifications", s.page(s.saveHookDelivery))
 	m.HandleFunc("GET /admin/settings/security", s.page(s.adminImportSecurityPage))
+	m.HandleFunc("POST /admin/settings/announcement", s.page(s.saveAnnouncementSettings))
 	m.HandleFunc("POST /admin/settings/accessibility", s.page(s.saveAccessibilitySettings))
 	m.HandleFunc("GET /admin/settings/appearance", s.page(s.adminAppearancePage))
 	m.HandleFunc("GET /admin/settings/features", s.page(s.adminMeetingFeaturesPage))
