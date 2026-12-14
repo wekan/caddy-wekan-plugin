@@ -242,6 +242,10 @@ func (s *Server) replayHistoryRow(ctx context.Context, u *User, row map[string]a
 	if docString(row, "entityType") == "board" && docString(row, "group") == "labels" {
 		return s.replayBoardLabelHistory(ctx, u, row, direction)
 	}
+	if docString(row, "entityType") == "attachment" && docString(row, "group") == "attachments" &&
+		docString(row, "changeType") == "added" && direction != "restore" {
+		return s.replayAttachmentUpload(ctx, u, row, direction)
+	}
 	if attachmentNameHistoryRow(row) {
 		return s.replayAttachmentName(ctx, u, row, direction)
 	}
@@ -507,6 +511,50 @@ func (s *Server) replayDependencyHistory(ctx context.Context, u *User, row map[s
 		return false, &methodError{"history-conflict", "Dependencies changed during replay."}
 	}
 	s.hub.publish(board.ID, "board-changed")
+	return true, nil
+}
+
+func (s *Server) replayAttachmentUpload(ctx context.Context, u *User, row map[string]any, direction string) (bool, error) {
+	snapshot, _ := row["newContent"].(map[string]any)
+	doc, _ := snapshot["document"].(map[string]any)
+	id, cardID, boardID := docString(row, "entityId"), docString(row, "cardId"), docString(row, "boardId")
+	name := docString(doc, "name")
+	if name == "" || docString(doc, "_id") != id || !validID(id) || !validID(cardID) || !validID(boardID) {
+		return false, nil
+	}
+	board, err := s.historyBoardWrite(ctx, u, boardID)
+	if err != nil {
+		return false, err
+	}
+	var card Card
+	if s.db.Collection("cards").FindOne(ctx, bson.M{"_id": eq(cardID), "boardId": eq(boardID), "deletedAt": nil,
+		"archived": bson.M{"$ne": true}}).Decode(&card) != nil || !board.WritableIn(ctx, s, u, "write", &card) {
+		return false, &methodError{"not-authorized", "You cannot change this attachment."}
+	}
+	filter := bson.M{"_id": eq(id), "meta.cardId": eq(cardID), "meta.boardId": eq(boardID), "name": eq(name)}
+	batch := "history-upload-" + docString(row, "_id")
+	now := time.Now().UTC()
+	var update bson.M
+	kind := "addAttachment"
+	if direction == "undo" {
+		filter["deletedAt"] = nil
+		update = bson.M{"$set": bson.M{"deletedAt": now, "deletedBy": u.ID, "deleteBatchId": batch}}
+		kind = "deleteAttachment"
+	} else {
+		filter["deleteBatchId"] = eq(batch)
+		filter["deletedAt"] = bson.M{"$ne": nil}
+		update = bson.M{"$unset": bson.M{"deletedAt": "", "deletedBy": "", "deleteBatchId": ""}}
+	}
+	result, err := s.db.Collection("attachments").UpdateOne(ctx, filter, update)
+	if err != nil || result.ModifiedCount != 1 {
+		return false, err
+	}
+	if direction == "undo" {
+		_, _ = s.db.Collection("cards").UpdateOne(ctx, bson.M{"_id": eq(cardID), "coverId": eq(id)},
+			bson.M{"$unset": bson.M{"coverId": ""}})
+	}
+	s.activity(ctx, u.ID, kind, bson.M{"type": "card", "attachmentId": id, "attachmentName": name,
+		"boardId": boardID, "cardId": cardID, "listId": card.ListID, "swimlaneId": card.SwimlaneID})
 	return true, nil
 }
 

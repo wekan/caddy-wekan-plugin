@@ -148,6 +148,9 @@ func TestCardEditUndo(t *testing.T) {
 // history, or it is one of these, each with why. A new direct write fails
 // until it goes through cardsUpdateOne or is listed here with its reason.
 var unrecordedCardWrites = map[string]string{
+	"history_undo.go:replayAttachmentUpload":               "unsets the cover when undo hides the uploaded attachment",
+	"api_more.go:apiRename":                                "cards follow their list when the list moves to a different swimlane",
+	"import_scoped.go:importCards":                         "links among newly imported cards are set after all imported IDs exist",
 	"import_jira_closed_sprints.go:storeJiraClosedSprints": "imported past sprint links on newly imported cards",
 	"api_cards.go:apiCopyCard":                             "the copy's own fields, set on a card just made",
 	"api.go:apiAddCard":                                    "the new card's fields, set as it is made",
@@ -157,7 +160,7 @@ var unrecordedCardWrites = map[string]string{
 	"rules_engine.go:ruleSortList":                         "sort only, never recorded (NEVER_RECORD)",
 	"attachments.go:attachmentCoverPage":                   "coverId, not a recorded field",
 	"attachments.go:copyCardAttachments":                   "a copy's attachments, on a card just made",
-	"attachments.go:softDeleteAttachmentAs":                "the card's cover, unset with its attachment; the delete is the attachment's lifecycle row",
+	"attachments.go:markAttachmentDeleted":                 "the card's cover, unset with its attachment; the delete is the attachment's lifecycle row",
 	"attachments.go:uploadAttachment":                      "the attachment's own added row, a later step",
 	"scrum.go:applyScrumRolloverRow":                       "the card's Scrum metadata, recorded in the close's Scrum History row (op.record)",
 	"scrum_merge.go:importIntoBoard":                       "the card's Scrum metadata, recorded in the import's Scrum History row (op.record)",
