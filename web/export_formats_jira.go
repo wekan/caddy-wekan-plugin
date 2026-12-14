@@ -351,8 +351,10 @@ func formatJira(d extBoard) any {
 				fixVersions = append(fixVersions, version)
 			}
 		}
-		if len(fixVersions) != 0 {
-			f.set("fixVersions", fixVersions)
+		hasAssignedVersions := len(fixVersions) != 0
+		fixVersionNames := map[string]bool{}
+		for _, version := range fixVersions {
+			fixVersionNames[strOf(jsGet(version, "name"))] = true
 		}
 		labels := []string{}
 		var affected []jsObject
@@ -375,6 +377,15 @@ func formatJira(d extBoard) any {
 			if represented[label] {
 				continue
 			}
+			if name, ok := strings.CutPrefix(label, "version:"); ok && jsTrim(name) != "" {
+				if !hasAssignedVersions && !fixVersionNames[name] {
+					fixVersions = append(fixVersions, jsObject{{"name", name}})
+					fixVersionNames[name] = true
+				}
+				if fixVersionNames[name] {
+					continue
+				}
+			}
 			if name, ok := strings.CutPrefix(label, "affects:"); ok && strings.TrimSpace(name) != "" {
 				affected = append(affected, jsObject{{"name", name}})
 			} else {
@@ -388,6 +399,9 @@ func formatJira(d extBoard) any {
 					}
 				}
 			}
+		}
+		if len(fixVersions) != 0 {
+			f.set("fixVersions", fixVersions)
 		}
 		f.set("labels", labels)
 		if len(issueComponents) > 0 {
