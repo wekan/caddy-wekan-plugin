@@ -1704,6 +1704,18 @@ body.desktop-mode .minicard .badges { clear: both; }
 }
 
 .minicard-dependencies .fa-link::before { content: "\1F517\FE0E"; }
+.minicard-dependencies .fa-chain-broken::before { content: "\26D3\FE0E"; }
+.minicard-dependencies .fa-arrow-right::before { content: "\2192"; }
+.minicard-dependencies .fa-long-arrow-right::before { content: "\27F6"; }
+.minicard-dependencies .fa-bug::before { content: "\1F41B\FE0E"; }
+.minicard-dependencies .fa-bolt::before { content: "\26A1\FE0E"; }
+.minicard-dependencies .fa-exclamation-triangle::before { content: "\26A0\FE0E"; }
+.minicard-dependencies .fa-flag::before { content: "\2691"; }
+.minicard-dependencies .fa-random::before { content: "\2928"; }
+.minicard-dependencies .fa-sitemap::before { content: "\22A4"; }
+.minicard-dependencies .fa-share-alt::before { content: "\2B67"; }
+.minicard-dependencies .fa-code-fork::before { content: "\2442"; }
+.minicard-dependencies .fa-tasks::before { content: "\2611\FE0E"; }
 .minicard-forecast .fa-line-chart::before { content: "\1F4C8\FE0E"; }
 .minicard-at-risk .fa-exclamation-triangle::before { content: "\26A0\FE0E"; }
 .minicard-flow-class .fa-road::before { content: "\1F6E3\FE0E"; }
