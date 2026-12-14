@@ -152,6 +152,7 @@ type extItem struct {
 	// spent in seconds (models/lib/jiraTimeTracking.js).
 	Timetracking                      jsObject   `json:"timetracking,omitempty"`
 	SprintID, ReleaseID               string     `json:"-"`
+	LinearReleaseIDs                  []string   `json:"-"`
 	AsanaReleaseIDs                   []string   `json:"-"`
 	OpenProjectReleaseIDs             []string   `json:"-"`
 	Voters                            []string   `json:"-"`
@@ -605,6 +606,9 @@ func (s *Server) collectExternal(ctx context.Context, b *Board, u *User, format 
 			}
 			if ids := cardReleaseIds(c["scrum"]); len(ids) > 0 {
 				it.ReleaseID = ids[0]
+				if format == "linear" {
+					it.LinearReleaseIDs = ids
+				}
 				if format == "asana" {
 					it.AsanaReleaseIDs = ids
 				}

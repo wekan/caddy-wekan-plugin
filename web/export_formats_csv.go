@@ -377,8 +377,15 @@ func formatLinearCsv(d extBoard) string {
 			v["Cycle Number"], v["Cycle Name"] = cycle.number, cycle.name
 			v["Cycle Start"], v["Cycle End"] = cycle.start, cycle.end
 		}
-		if release := milestones[i.ReleaseID]; release.name != "" {
-			v["Project Milestone ID"], v["Project Milestone"] = release.id, release.name
+		releaseIDs := i.LinearReleaseIDs
+		if len(releaseIDs) == 0 {
+			releaseIDs = []string{i.ReleaseID}
+		}
+		for _, id := range releaseIDs {
+			if release := milestones[id]; release.name != "" {
+				v["Project Milestone ID"], v["Project Milestone"] = release.id, release.name
+				break
+			}
 		}
 		cells := make([]string, len(linearColumns))
 		for k, c := range linearColumns {
