@@ -880,6 +880,9 @@ func (s *Server) apiEditCard(w http.ResponseWriter, r *http.Request, u *User) {
 			return
 		}
 		set["listId"], set["swimlaneId"], set["lastMoveReason"] = list, lane, reason
+		if list != c.ListID {
+			set["listEnteredAt"] = time.Now().UTC()
+		}
 	}
 	if moveTo != nil {
 		proposed := maps.Clone(raw)

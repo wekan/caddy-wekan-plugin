@@ -2355,13 +2355,18 @@ func (s *Server) MoveCards(ctx context.Context, b *Board, u *User, moves []Move)
 			old.ListID != m.ListID && s.refuseInList(ctx, b, m.ListID, u, "moveCard", "list-locked:move-into")) {
 			return errForbidden
 		}
-		set := bson.M{"listId": m.ListID, "swimlaneId": m.SwimlaneID, "sort": m.Sort, "modifiedAt": time.Now().UTC()}
+		now := time.Now().UTC()
+		set := bson.M{"listId": m.ListID, "swimlaneId": m.SwimlaneID, "sort": m.Sort, "modifiedAt": now}
+		scope := bson.M{"_id": eq(m.CardID), "boardId": b.ID, "listId": old.ListID}
+		if old.ListID != m.ListID {
+			set["listEnteredAt"] = now
+		}
 		reason := ""
 		if m.reason != nil {
 			reason = *m.reason
 			set["lastMoveReason"] = reason
 		}
-		res, err := s.cardsUpdateOne(ctx, u.ID, bson.M{"_id": eq(m.CardID), "boardId": b.ID}, bson.M{"$set": set})
+		res, err := s.cardsUpdateOne(ctx, u.ID, scope, bson.M{"$set": set})
 		if err != nil {
 			return err
 		}
