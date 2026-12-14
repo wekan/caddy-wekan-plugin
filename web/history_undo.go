@@ -538,9 +538,12 @@ func (s *Server) applyHistoryRow(ctx context.Context, row map[string]any, direct
 		docString(row, "changeType") == "removed" {
 		return s.restoreRemovedComment(ctx, row, content)
 	}
-	if (direction == "restore" || direction == "undo") && docString(row, "entityType") == "checklistItem" &&
+	if docString(row, "entityType") == "checklistItem" &&
 		docString(row, "group") == "checklists" && docString(row, "changeType") == "removed" {
-		return s.restoreRemovedChecklistItem(ctx, row, content)
+		if direction == "redo" {
+			content, _ = row["previousContent"].(map[string]any)
+		}
+		return s.replayRemovedChecklistItem(ctx, row, content, direction)
 	}
 	// Older selected restores recorded only the live state on the new side.
 	if docString(row, "entityType") == "attachment" && docString(row, "group") == "lifecycle" {
@@ -990,7 +993,7 @@ func (s *Server) restoreRemovedComment(ctx context.Context, row, content map[str
 	return err == nil
 }
 
-func (s *Server) restoreRemovedChecklistItem(ctx context.Context, row, content map[string]any) bool {
+func (s *Server) replayRemovedChecklistItem(ctx context.Context, row, content map[string]any, direction string) bool {
 	doc, _ := content["document"].(map[string]any)
 	id, boardID, cardID := docString(row, "entityId"), docString(row, "boardId"), docString(row, "cardId")
 	checklistID, title := docString(doc, "checklistId"), docString(doc, "title")
@@ -1021,6 +1024,20 @@ func (s *Server) restoreRemovedChecklistItem(ctx context.Context, row, content m
 		if s.db.Collection("boards").FindOne(ctx, bson.M{"_id": eq(boardID)}).Decode(&board) == nil && board.MemberOf(assignee) {
 			item["assigneeId"] = assignee
 		}
+	}
+	if direction == "redo" {
+		filter := bson.M{"_id": eq(id), "boardId": eq(boardID), "cardId": eq(cardID), "checklistId": eq(checklistID),
+			"title": eq(title), "sort": sort}
+		if item["isFinished"] == true {
+			filter["isFinished"] = true
+		} else {
+			filter["isFinished"] = bson.M{"$in": bson.A{false, nil}}
+		}
+		for _, field := range []string{"createdAt", "dueAt", "assigneeId"} {
+			filter[field] = item[field]
+		}
+		result, err := s.db.Collection("checklistItems").DeleteOne(ctx, filter)
+		return err == nil && result.DeletedCount == 1
 	}
 	_, err := s.db.Collection("checklistItems").InsertOne(ctx, item)
 	return err == nil
