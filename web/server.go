@@ -1694,9 +1694,9 @@ type pokerCard struct {
 }
 
 type pokerView struct {
-	Question           string
-	CanVote, CanReplay bool
-	Cards              []pokerCard
+	Question                      string
+	CanVote, CanReplay, CanFinish bool
+	Cards                         []pokerCard
 }
 
 // cardPoker is the card's Planning Poker, nil when it has none or the board
@@ -1728,7 +1728,7 @@ func (s *Server) cardPoker(ctx context.Context, b *Board, u *User, cardID, lang 
 	if end, ok := c.Poker["end"].(bson.DateTime); ok && end.Time().Before(time.Now()) {
 		expired = true
 	}
-	p := &pokerView{Question: q, CanReplay: expired && b.AdminOf(u.ID), CanVote: (b.MemberOf(u.ID) || c.Poker["allowNonBoardMembers"] == true) && !expired}
+	p := &pokerView{Question: q, CanReplay: expired && b.AdminOf(u.ID), CanFinish: !expired && b.AdminOf(u.ID), CanVote: (b.MemberOf(u.ID) || c.Poker["allowNonBoardMembers"] == true) && !expired}
 	for _, f := range pokerFields {
 		p.Cards = append(p.Cards, pokerCard{Field: f[0], Class: f[1], Label: tr(lang, f[2]), Voted: slices.Contains(stringsOf(c.Poker[f[0]]), u.ID)})
 	}
