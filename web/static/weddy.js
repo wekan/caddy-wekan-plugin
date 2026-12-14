@@ -6800,6 +6800,24 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
       if (bar) bar.style.width = sr.dataset[metric === 'estimate' ? 'widthEstimate' : 'widthCount'] + '%';
     });
   });
+  up.on('change', '.js-toggle-webhooks-off', async function (event, input) {
+    var pane = input.closest('[data-setting]');
+    var error = pane.querySelector('.js-webhooks-setting-error');
+    var disabled = input.checked;
+    input.disabled = true;
+    error.hidden = true;
+    try {
+      var count = await callAsync('/settings/update', { _id: pane.dataset.setting }, { $set: { webhooksDisabled: disabled } });
+      if (count !== 1) return window.location.reload();
+    } catch (failure) {
+      input.checked = !disabled;
+      error.textContent = failure.reason || failure.message;
+      error.hidden = false;
+    } finally {
+      input.disabled = false;
+    }
+  });
+
   up.on('submit', '.js-admin-meeting-features', async function (event, form) {
     event.preventDefault();
     var submit = form.querySelector('button[type=submit]');

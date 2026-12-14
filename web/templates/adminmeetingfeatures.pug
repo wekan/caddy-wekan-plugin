@@ -16,6 +16,15 @@ main.setting-content
       | {{t $.L "retrospective-board"}}
     button.primary(type="submit") {{t $.L "save"}}
     p.js-meeting-feature-status(role="status")
+  section(data-setting="{{.SettingID}}")
+    label
+      if .WebhooksOff
+        input.js-toggle-webhooks-off#webhooks-off(type="checkbox", name="webhooksOff", checked)
+      else
+        input.js-toggle-webhooks-off#webhooks-off(type="checkbox", name="webhooksOff")
+      | {{if eq (t $.L "webhooks-off") "webhooks-off"}}Turn off all webhooks{{else}}{{t $.L "webhooks-off"}}{{end}}
+    p {{if eq (t $.L "webhooks-off-desc") "webhooks-off-desc"}}Pause all webhooks without deleting them.{{else}}{{t $.L "webhooks-off-desc"}}{{end}}
+    p.js-webhooks-setting-error(role="alert", hidden)
   section.admin-minicard-controls(data-setting="{{.SettingID}}")
     h2 {{t $.L "card-field-visibility"}}
     each field in .FlowFields

@@ -46,6 +46,7 @@ func (s *Server) adminMeetingFeaturesPage(w http.ResponseWriter, r *http.Request
 		"Standup":       settings.FeatureStates["standup-timer"] != false,
 		"Retrospective": settings.FeatureStates["retrospective-board"] != false,
 		"FlowFields":    flowFields,
+		"WebhooksOff":   s.webhooksOff(r.Context()),
 	})
 }
 
