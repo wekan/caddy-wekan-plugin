@@ -1407,6 +1407,11 @@ func formatAsana(d extBoard) any {
 			continue
 		}
 		gid := "release:" + id
+		if source := asM(release["provenance"]); source["system"] == "asana" {
+			if recordID := strOf(source["recordId"]); recordID != "" && !used[recordID] {
+				gid = recordID
+			}
+		}
 		for used[gid] {
 			gid = "release:" + gid
 		}
