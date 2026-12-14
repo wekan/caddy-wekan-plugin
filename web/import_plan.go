@@ -840,6 +840,25 @@ func importedCustomFieldValues(task any, fields []importField) []importFieldValu
 		if !ok || (value == nil && !(kv.Value == nil && (openProjectEffortName(f.Name) || f.OpenProjectScalar != ""))) {
 			continue
 		}
+		if links, present := jsGet(jsGet(task, "custom_field_choice_links"), kv.Key).([]any); present && f.OpenProjectBinding != "" {
+			ids := []any{}
+			for _, link := range links {
+				href := strOf(jsGet(link, "href"))
+				for _, option := range f.OpenProjectOptions {
+					if option.Href == href && (href != "" || option.Name == jsGet(link, "title")) {
+						ids = append(ids, option.ID)
+						break
+					}
+				}
+			}
+			if len(ids) == 0 {
+				continue
+			}
+			value = ids
+			if f.Type == "dropdown" {
+				value = ids[0]
+			}
+		}
 		if value != nil && f.Type == "text" {
 			value = jsStr(value)
 		}

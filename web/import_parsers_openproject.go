@@ -225,6 +225,7 @@ func parseOpenProject(data any) (jsObject, error) {
 	for _, wp := range elements {
 		links := jsOr(jsGet(wp, "_links"), jsObject{})
 		custom, scalarTypes := jsObject{}, jsObject{}
+		choiceLinks, hierarchySelections, choiceFieldTypes := jsObject{}, jsObject{}, jsObject{}
 		addField := func(key string, v any, present bool) {
 			if !present {
 				return
@@ -285,13 +286,30 @@ func parseOpenProject(data any) (jsObject, error) {
 				if exists {
 					field = choiceDefinitions[index]
 				}
-				ids := []any{}
+				names, options, paths := []any{}, []any{}, []any{}
+				seen := map[string]bool{}
+				resource := openProjectChoiceResource(typ)
 				for _, link := range selected {
-					if id := field.addOpenProjectOption(link, openProjectChoiceResource(typ)); id != "" && !slices.Contains(ids, any(id)) {
-						ids = append(ids, id)
+					id := field.addOpenProjectOption(link, resource)
+					if id == "" || seen[id] {
+						continue
+					}
+					seen[id] = true
+					for _, option := range field.OpenProjectOptions {
+						if option.ID != id {
+							continue
+						}
+						names = append(names, option.Name)
+						row := jsObject{{"title", option.Name}}
+						if option.Href != "" {
+							row.set("href", option.Href)
+							paths = append(paths, option.Href)
+						}
+						options = append(options, row)
+						break
 					}
 				}
-				if len(ids) == 0 {
+				if len(names) == 0 {
 					continue
 				}
 				if exists {
@@ -301,9 +319,21 @@ func parseOpenProject(data any) (jsObject, error) {
 					choiceDefinitions = append(choiceDefinitions, field)
 				}
 				if multi {
-					custom.set(name, ids)
+					custom.set(name, names)
 				} else {
-					custom.set(name, ids[0])
+					custom.set(name, names[0])
+				}
+				choiceLinks.set(name, options)
+				allReferenced := len(paths) == len(options)
+				for _, link := range selected {
+					if openProjectChoiceID(strOf(jsGet(link, "href")), resource) == "" {
+						allReferenced = false
+						break
+					}
+				}
+				if allReferenced {
+					hierarchySelections.set(name, paths)
+					choiceFieldTypes.set(name, jsObject{{"key", kv.Key}, {"type", kind}, {"resource", resource}})
 				}
 				continue
 			}
@@ -573,6 +603,13 @@ func parseOpenProject(data any) (jsObject, error) {
 		}
 		addOpenProjectSourceFields(&custom, &scalarTypes, wp, links)
 		t.set("custom_fields", custom)
+		if len(hierarchySelections) > 0 {
+			t.set("openProjectHierarchySelections", hierarchySelections)
+			t.set("openProjectChoiceFieldTypes", choiceFieldTypes)
+		}
+		if len(choiceLinks) > 0 {
+			t.set("custom_field_choice_links", choiceLinks)
+		}
 		if len(scalarTypes) > 0 {
 			t.set("openProjectScalarTypes", scalarTypes)
 		}

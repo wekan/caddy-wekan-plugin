@@ -623,6 +623,14 @@ func TestOpenProjectChoicesWithoutCatalog(t *testing.T) {
 		t.Fatal(err)
 	}
 	tasks := importTasks(doc)
+	values := jsGet(tasks[0], "custom_fields")
+	if !reflect.DeepEqual(jsGet(values, "Activities"), []any{"Review", "Review"}) || jsGet(values, "Stage") != "Ready" {
+		t.Fatalf("displayed choice values: %v", values)
+	}
+	hints := jsGet(tasks[0], "openProjectHierarchySelections")
+	if jsGet(hints, "Activities") != nil || !reflect.DeepEqual(jsGet(hints, "Stage"), []any{"/api/v3/custom_options/8"}) {
+		t.Fatalf("only complete source selections should have a hint: %v", hints)
+	}
 	plan := importedFieldDefinitions(tasks, doc)
 	if len(plan.Fields) != 2 || plan.Fields[0].Type != "dropdownMultiSelect" || plan.Fields[1].Type != "dropdown" {
 		t.Fatalf("planned choices: %+v", plan.Fields)
