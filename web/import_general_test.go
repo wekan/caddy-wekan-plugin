@@ -580,6 +580,38 @@ func TestJiraImportCommentPageOffset(t *testing.T) {
 	}
 }
 
+func TestOpenProjectChoicesWithoutCatalog(t *testing.T) {
+	input, err := decodeJS([]byte(`{"_embedded":{"schemas":[{"customField1":{"name":"Activities","type":"[]CustomOption"},
+		"customField2":{"name":"Stage","type":"CustomOption"}}]},
+		"elements":[{"id":7,"_links":{
+			"customField1":[{"href":"/api/v3/custom_options/1","title":"Review"},
+				{"href":"/api/v3/custom_options/1","title":"Review"},
+				{"href":"/api/v3/custom_options/2","title":"Review"},
+				{"href":"/api/v3/versions/3","title":"Wrong resource"}],
+			"customField2":{"href":"/api/v3/custom_options/8","title":"Ready"}}}]}`))
+	if err != nil {
+		t.Fatal(err)
+	}
+	doc, err := parseOpenProject(input)
+	if err != nil {
+		t.Fatal(err)
+	}
+	tasks := importTasks(doc)
+	plan := importedFieldDefinitions(tasks, doc)
+	if len(plan.Fields) != 2 || plan.Fields[0].Type != "dropdownMultiSelect" || plan.Fields[1].Type != "dropdown" {
+		t.Fatalf("planned choices: %+v", plan.Fields)
+	}
+	options := plan.Fields[0].OpenProjectOptions
+	if len(options) != 2 || options[0].Name != "Review" || options[1].Name != "Review" {
+		t.Fatalf("planned multi-select options: %+v", options)
+	}
+	got := importedCustomFieldValues(tasks[0], plan.Fields)
+	want := []importFieldValue{{"Activities", []any{"1", "2"}}, {"Stage", "8"}}
+	if !reflect.DeepEqual(got, want) {
+		t.Fatalf("selection = %+v, want %+v", got, want)
+	}
+}
+
 func TestOpenProjectSourceMetadata(t *testing.T) {
 	input, err := decodeJS([]byte(`{"elements":[
 		{"id":7,"createdAt":"2026-12-01T10:00:00+01:00","wekanCardColor":"#0D9488","wekanDueComplete":false,"spentTime":"PT1H30M",

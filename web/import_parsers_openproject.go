@@ -224,7 +224,7 @@ func parseOpenProject(data any) (jsObject, error) {
 	hasStoryPoints := false
 	for _, wp := range elements {
 		links := jsOr(jsGet(wp, "_links"), jsObject{})
-		custom, scalarTypes, choiceOptions := jsObject{}, jsObject{}, jsObject{}
+		custom, scalarTypes := jsObject{}, jsObject{}
 		addField := func(key string, v any, present bool) {
 			if !present {
 				return
@@ -266,51 +266,46 @@ func parseOpenProject(data any) (jsObject, error) {
 			if !customFieldKey.MatchString(kv.Key) {
 				continue
 			}
-			if index, exists := choiceByKey[kv.Key]; exists {
-				field := &choiceDefinitions[index]
-				resource := openProjectChoiceResource(fieldTypes[kv.Key])
-				if links, ok := kv.Value.([]any); ok && field.Type == "dropdownMultiSelect" {
-					selected := []any{}
-					for _, link := range links {
-						if id := field.addOpenProjectOption(link, resource); id != "" {
-							selected = append(selected, id)
-						}
+			if name := choiceNames[kv.Key]; name != "" {
+				typ := fieldTypes[kv.Key]
+				multi := strings.HasPrefix(typ, "[]")
+				selected, array := kv.Value.([]any)
+				if array != multi {
+					continue
+				}
+				if !multi {
+					selected = []any{kv.Value}
+				}
+				kind := "dropdown"
+				if multi {
+					kind = "dropdownMultiSelect"
+				}
+				index, exists := choiceByKey[kv.Key]
+				field := importField{Name: name, Type: kind, OpenProjectBinding: openProjectChoiceBinding(kv.Key, typ)}
+				if exists {
+					field = choiceDefinitions[index]
+				}
+				ids := []any{}
+				for _, link := range selected {
+					if id := field.addOpenProjectOption(link, openProjectChoiceResource(typ)); id != "" && !slices.Contains(ids, any(id)) {
+						ids = append(ids, id)
 					}
-					if len(selected) > 0 {
-						custom.set(field.Name, selected)
-					}
-				} else if field.Type == "dropdown" {
-					if id := field.addOpenProjectOption(kv.Value, resource); id != "" {
-						custom.set(field.Name, id)
-					}
+				}
+				if len(ids) == 0 {
+					continue
+				}
+				if exists {
+					choiceDefinitions[index] = field
+				} else {
+					choiceByKey[kv.Key] = len(choiceDefinitions)
+					choiceDefinitions = append(choiceDefinitions, field)
+				}
+				if multi {
+					custom.set(name, ids)
+				} else {
+					custom.set(name, ids[0])
 				}
 				continue
-			}
-			if name := choiceNames[kv.Key]; name != "" {
-				resource := openProjectChoiceResource(fieldTypes[kv.Key])
-				if id := openProjectChoiceID(strOf(jsGet(kv.Value, "href")), resource); id != "" {
-					rows, _ := jsGet(catalogs, kv.Key).([]any)
-					options := []openProjectChoiceOption{}
-					seen := map[string]bool{}
-					addOption := func(link any) {
-						href := strOf(jsGet(link, "href"))
-						optionID := openProjectChoiceID(href, resource)
-						title, ok := halTitle(link)
-						if optionID != "" && ok && !seen[optionID] {
-							seen[optionID] = true
-							options = append(options, openProjectChoiceOption{optionID, title, href})
-						}
-					}
-					for _, row := range rows {
-						addOption(jsGet(jsGet(row, "_links"), "self"))
-					}
-					addOption(kv.Value)
-					if seen[id] {
-						custom.set(name, id)
-						choiceOptions.set(name, options)
-						continue
-					}
-				}
 			}
 			t, ok := halTitle(kv.Value)
 			addField(kv.Key, t, ok)
@@ -575,7 +570,6 @@ func parseOpenProject(data any) (jsObject, error) {
 		addOpenProjectSourceFields(&custom, &scalarTypes, wp, links)
 		t.set("custom_fields", custom)
 		t.set("openProjectScalarTypes", scalarTypes)
-		t.set("openProjectChoiceOptions", choiceOptions)
 		if len(watchers) > 0 {
 			t.set("watchers", watchers)
 		}
