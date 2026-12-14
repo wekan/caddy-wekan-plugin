@@ -208,6 +208,9 @@ html(lang="{{.L}}", dir="{{if .Lang.RTL}}rtl{{else}}ltr{{end}}", data-browser-la
                   i.fa.fa-check(aria-hidden="true")
             //- Weddy applies each setting as it is clicked; Apply closes, as
               WeKan's js-apply-user-settings does after saving.
+            label(for="show-cards-count-at") {{t $.L "show-cards-minimum-count"}}
+            input#show-cards-count-at(type="number", min="-1", step="1", value="{{with .User.Profile.ShowCardsCountAt}}{{.}}{{else}}-1{{end}}")
+            p.js-list-count-error(hidden, role="alert")
             button.primary.js-apply-user-settings(type="button") {{t $.L "apply"}}
         //- WeKan's memberDateSettingsPopup (dateFormatSettings.jade): the
           member's date format, first day of the week and calendar (#4335).

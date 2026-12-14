@@ -120,6 +120,14 @@ func (u *User) startDayOfWeek() int {
 	return *u.Profile.StartDayOfWeek
 }
 
+func (s *Server) methodChangeListCountLimit(r *http.Request, u *User, args []json.RawMessage) (any, error) {
+	limit, err := numberArg(args, 0)
+	if err != nil {
+		return nil, err
+	}
+	return true, s.setProfileFields(r, u, bson.M{"profile.showCardsCountAt": limit})
+}
+
 func (s *Server) setProfileFields(r *http.Request, u *User, set bson.M) error {
 	_, err := s.db.Collection("users").UpdateOne(r.Context(), bson.M{"_id": eq(u.ID)}, bson.M{"$set": set})
 	return err

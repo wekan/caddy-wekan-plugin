@@ -1023,8 +1023,10 @@ type lane struct {
 }
 
 type laneList struct {
-	WipGroups   []wipGroupBadge
-	WipExceeded bool
+	VisibleCardCount bool
+	CardCount        int
+	WipGroups        []wipGroupBadge
+	WipExceeded      bool
 	List
 	Lane                                 string // the swimlane this list is shown in
 	NumericFieldTotal, NumericFieldStats string
@@ -1168,8 +1170,8 @@ func (s *Server) boardPage(w http.ResponseWriter, r *http.Request, u *User) {
 	// temporarily unfold its lane and list without changing saved folds.
 	revealID := r.URL.Query().Get("searchReveal")
 	revealLane, revealList := "", ""
+	restricted := viewer != nil && !viewer.IsAdmin && assignedOnlyOn(b, viewer)
 	if validID(revealID) {
-		restricted := viewer != nil && !viewer.IsAdmin && assignedOnlyOn(b, viewer)
 	findReveal:
 		for _, lane := range lanes {
 			for _, list := range lane.Lists {
@@ -1184,6 +1186,26 @@ func (s *Server) boardPage(w http.ResponseWriter, r *http.Request, u *User) {
 	}
 	if revealList == "" {
 		revealID = ""
+	}
+	if viewer != nil && viewer.Profile.ShowCardsCountAt != nil && *viewer.Profile.ShowCardsCountAt >= 0 {
+		total := map[string]int{}
+		for i := range lanes {
+			for j := range lanes[i].Lists {
+				list := &lanes[i].Lists[j]
+				for _, card := range list.Cards {
+					if !restricted || slices.Contains(card.Assignees, viewer.ID) {
+						list.CardCount++
+					}
+				}
+				total[list.ID] += list.CardCount
+			}
+		}
+		for i := range lanes {
+			for j := range lanes[i].Lists {
+				list := &lanes[i].Lists[j]
+				list.VisibleCardCount = float64(total[list.ID]) > *viewer.Profile.ShowCardsCountAt
+			}
+		}
 	}
 	if shown != nil {
 		for i := range lanes {

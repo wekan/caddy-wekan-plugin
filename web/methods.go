@@ -60,6 +60,7 @@ func (s *Server) methods() map[string]methodFunc {
 		"changeDateFormat":                  s.methodChangeDateFormat,
 		"dismissBoardAnnouncement":          s.methodDismissBoardAnnouncement,
 		"changeStartDayOfWeek":              s.methodChangeStartDayOfWeek,
+		"changeLimitToShowCardsCount":       s.methodChangeListCountLimit,
 		"changeCalendarSystem":              s.methodChangeCalendarSystem,
 		"setPersonalAutoWidth":              s.methodSetPersonalAutoWidth,
 		"setFixedListWidth":                 s.methodSetFixedListWidth,

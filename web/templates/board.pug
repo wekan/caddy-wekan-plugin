@@ -2121,6 +2121,8 @@
                 a.mini-list.js-select-list.mobile-view(href="#", data-list="{{.ID}}", data-swimlane="{{.Lane}}")
                   span.list-header
                     span.list-header-name(class="{{if .WipExceeded}}highlight wip-group-exceeded{{end}}") {{.Title}}
+                    if .VisibleCardCount
+                      span.cardCount {{.CardCount}} {{if eq .CardCount 1}}{{t $.L "cards-count-one"}}{{else}}{{t $.L "cards-count"}}{{end}}
                     each badge in .WipGroups
                       span.wip-group-count(class="{{if .Exceeded}}is-exceeded{{end}}", title="{{if .Name}}{{.Name}}{{else}}{{t $.L `wip-limit-groups`}}{{end}}") {{.Count}}/{{.Limit}}
                 .list.js-list(id="js-list-{{.ID}}", data-list="{{.ID}}", data-swimlane="{{.Lane}}", data-watching="{{if watching $.User .Watchers}}1{{end}}", class="{{if .Collapsed}}list-collapsed{{end}} {{if $.AutoWidthOn}}list-auto-width{{end}}", style="{{if and .Width (not .Collapsed)}}--list-width:{{.Width}}px;{{end}}")
@@ -2152,6 +2154,8 @@
                           button.primary(type="submit") {{t $.L "save"}}
                     else
                       span.list-header-name(class="{{if .WipExceeded}}highlight wip-group-exceeded{{end}}") {{.Title}}
+                    if .VisibleCardCount
+                      span.cardCount {{.CardCount}} {{if eq .CardCount 1}}{{t $.L "cards-count-one"}}{{else}}{{t $.L "cards-count"}}{{end}}
                     each badge in .WipGroups
                       span.wip-group-count(class="{{if .Exceeded}}is-exceeded{{end}}", title="{{if .Name}}{{.Name}}{{else}}{{t $.L `wip-limit-groups`}}{{end}}") {{.Count}}/{{.Limit}}
                     if watching $.User .Watchers

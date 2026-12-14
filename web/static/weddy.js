@@ -893,9 +893,22 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
       }, function (e) { err.textContent = e.reason || e.message; err.hidden = false; })
       .finally(function () { delete form.dataset.saving; });
   });
-  up.on('click', '.js-pop-over .js-apply-user-settings', function (event) {
+  up.on('click', '.js-pop-over .js-apply-user-settings', function (event, button) {
     event.preventDefault();
-    window.Popup.back();
+    var popup = button.closest('.js-pop-over'), input = popup.querySelector('#show-cards-count-at');
+    if (!input.reportValidity()) return;
+    var limit = input.value === '' ? -1 : input.valueAsNumber;
+    if (limit === Number(input.defaultValue)) { window.Popup.back(); return; }
+    var error = popup.querySelector('.js-list-count-error');
+    error.hidden = true;
+    button.disabled = true;
+    callAsync('changeLimitToShowCardsCount', limit).then(function () {
+      window.location.reload();
+    }).catch(function (err) {
+      error.textContent = err.reason || err.message;
+      error.hidden = false;
+      button.disabled = false;
+    });
   });
   // WeKan's board announcement (#1566): dismissed at its version, and the
   // board admin's pop-over - its switch kept in the form until Save.
