@@ -1703,6 +1703,7 @@ body.desktop-mode .minicard .badges { clear: both; }
   padding-inline-start: 20px;
 }
 
+.minicard-dependencies .fa-link::before { content: "\1F517\FE0E"; }
 .minicard-forecast .fa-line-chart::before { content: "\1F4C8\FE0E"; }
 .minicard-at-risk .fa-exclamation-triangle::before { content: "\26A0\FE0E"; }
 .minicard-flow-class .fa-road::before { content: "\1F6E3\FE0E"; }
