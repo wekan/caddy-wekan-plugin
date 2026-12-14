@@ -331,7 +331,11 @@ func expandTemplateBoundedGroup(pattern string, subjectLength int) (string, []st
 			tail := "(?:" + iteration + ")*" + match[6]
 			return strings.Repeat(iteration, minimum) + tail, compiled.SubexpNames()[1:], true
 		}
-		if match[6] == "?" && capturesPerIteration > 1 && templateRegexMinimumWidth(body) == 0 {
+		singleOptionalCapture := minimum == 1 && match[1] == "?:" &&
+			body.Op == syntax.OpQuest && body.Sub[0].Op == syntax.OpCapture &&
+			templateRegexMinimumWidth(body.Sub[0]) > 0
+		if capturesPerIteration > 1 && templateRegexMinimumWidth(body) == 0 &&
+			(match[6] == "?" || singleOptionalCapture) {
 			// A separate capture marks each iteration, even if its inner
 			// captures did not participate. JavaScript resets them together.
 			names := append([]string{"#iteration"}, compiled.SubexpNames()[1:]...)
@@ -492,8 +496,7 @@ func templateRegexReplace(value, pattern, flags, repl string) (string, bool) {
 	re, err := regexp.Compile(prefix + pattern)
 	// Go accepts a single required iteration of a nullable group, but its
 	// unbounded loop can stop before consuming the remaining blocks.
-	if err != nil || strings.Contains(pattern, ",}?") || strings.HasSuffix(pattern, "{1,}") || strings.HasSuffix(pattern, "{1,}\\z") ||
-		strings.HasSuffix(pattern, "{1,}$") {
+	if err != nil || strings.Contains(pattern, ",}?") || strings.Contains(pattern, "{1,}") {
 		if literal, logicalCapture, ok := flattenTemplateExactLiteral(pattern, utf8.RuneCountInString(value)); ok &&
 			(err != nil || len(logicalCapture) != 0) {
 			if fallback, fallbackErr := regexp.Compile(prefix + literal); fallbackErr == nil {

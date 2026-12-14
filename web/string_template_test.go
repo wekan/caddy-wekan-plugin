@@ -810,3 +810,14 @@ func TestTemplateRegexWideLazyNullableRangeWithRequiredIterations(t *testing.T) 
 		})
 	}
 }
+
+func TestTemplateRegexClearsNestedCaptureInFinalNullableIteration(t *testing.T) {
+	a, b := strings.Repeat("a", 600), strings.Repeat("b", 700)
+	for _, repeat := range []string{"{1,10000}", "{1,}"} {
+		pattern := `^(?:(?<inner>(?:a{600}|b{700})(?<mark>x)?)?)` + repeat + `!$`
+		got, ok := templateRegexReplace(a+"x"+b+"!", pattern, "", "[$<mark>]")
+		if !ok || got != "[]" {
+			t.Fatalf("%s: got %q with success %v, want an empty capture", repeat, got, ok)
+		}
+	}
+}
