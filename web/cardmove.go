@@ -83,7 +83,7 @@ func (s *Server) placesPage(w http.ResponseWriter, r *http.Request, u *User) {
 	// and Copy (copyAndMoveChecklist's card select).
 	if r.URL.Query().Get("cards") == "1" {
 		out["cards"] = []map[string]any{}
-		cur, err := s.db.Collection("cards").Find(r.Context(), bson.M{"boardId": eq(b.ID), "archived": false},
+		cur, err := s.db.Collection("cards").Find(r.Context(), bson.M{"boardId": eq(b.ID), "archived": false, "deletedAt": nil},
 			options.Find().SetSort(bson.D{{Key: "sort", Value: 1}}).SetLimit(5000))
 		if err == nil {
 			var cards []Card

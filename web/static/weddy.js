@@ -5008,6 +5008,28 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
   // list from its "+", at the top or the bottom from its menu - and × takes it
   // away (WeKan's inlined form).
   var menuList = null; // the list whose menu is open
+  function linkOptions(select, items) {
+    select.length = 1;
+    select.value = '';
+    items.forEach(function (item) {
+      select.add(new Option(item.title, item._id));
+    });
+  }
+  function filterLinkSources(form, resetLists) {
+    var places = form.linkPlaces;
+    if (!places) return;
+    var lane = form.querySelector('.js-select-swimlanes').value;
+    var lists = form.querySelector('.js-select-lists');
+    if (resetLists) {
+      lists.value = '';
+    }
+    linkOptions(form.querySelector('.js-select-cards'), (places.cards || []).filter(function (card) {
+      return (!card.type || card.type === 'cardType-card') &&
+        (!lane || card.swimlaneId === lane) && (!lists.value || card.listId === lists.value);
+    }).sort(function (a, b) {
+      return (a.title || '').localeCompare(b.title || '', undefined, { sensitivity: 'base', numeric: true });
+    }));
+  }
   async function loadLinkSources(form) {
     var board = form.querySelector('.js-select-boards').value;
     var cards = form.querySelector('.js-select-cards');
@@ -5015,9 +5037,13 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     var error = form.querySelector('.js-linked-card-error');
     var load = {};
     form.linkLoad = load;
-    cards.length = 1;
-    cards.value = '';
-    cards.disabled = true;
+    var lanes = form.querySelector('.js-select-swimlanes');
+    var lists = form.querySelector('.js-select-lists');
+    form.linkPlaces = null;
+    [lanes, lists, cards].forEach(function (select) {
+      linkOptions(select, []);
+      select.disabled = true;
+    });
     done.disabled = true;
     error.hidden = true;
     try {
@@ -5025,20 +5051,17 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
       if (!response.ok) throw new Error();
       var places = await response.json();
       if (form.linkLoad !== load) return;
-      (places.cards || []).forEach(function (card) {
-        if (card.type && card.type !== 'cardType-card') return;
-        var option = document.createElement('option');
-        option.value = card._id;
-        option.textContent = card.title;
-        cards.appendChild(option);
-      });
+      form.linkPlaces = places;
+      linkOptions(lanes, places.swimlanes || []);
+      linkOptions(lists, places.lists || []);
+      filterLinkSources(form, true);
     } catch (failure) {
       if (form.linkLoad !== load) return;
       error.textContent = form.dataset.error;
       error.hidden = false;
     } finally {
       if (form.linkLoad === load) {
-        cards.disabled = false;
+        lanes.disabled = lists.disabled = cards.disabled = false;
         done.disabled = false;
       }
     }
@@ -5052,6 +5075,9 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
   });
   up.on('change', '.js-linked-card-form .js-select-boards', function (event, select) {
     loadLinkSources(select.form);
+  });
+  up.on('change', '.js-linked-card-form .js-select-swimlanes, .js-linked-card-form .js-select-lists', function (event, select) {
+    filterLinkSources(select.form, select.classList.contains('js-select-swimlanes'));
   });
   up.on('submit', '.js-linked-card-form', function (event, form) {
     event.preventDefault();

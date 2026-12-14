@@ -2565,9 +2565,17 @@
                               option(value="{{.ID}}") {{.Title}}
                           button.js-link-board.primary(type="button") {{t $.L "link"}}
                         label
+                          | {{t $.L "swimlanes"}}
+                          select.js-select-swimlanes
+                            option(value="") {{t $.L "custom-field-dropdown-none"}}
+                        label
+                          | {{t $.L "lists"}}
+                          select.js-select-lists
+                            option(value="") {{t $.L "custom-field-dropdown-none"}}
+                        label
                           | {{t $.L "cards"}}
                           select.js-select-cards
-                            option(value="") -
+                            option(value="") {{t $.L "custom-field-dropdown-none"}}
                         button.js-done.primary(type="submit") {{t $.L "done"}}
                         p.js-linked-card-error(role="alert", hidden)
                     template.js-card-composer-template
