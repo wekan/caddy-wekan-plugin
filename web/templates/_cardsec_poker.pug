@@ -38,6 +38,10 @@ if .Poker
           p.poker-estimate
             | {{t $.L "scrum-estimate"}}
             span.poker-estimate-value {{.Poker.Estimate}}
+      if .Poker.CanEditGuests
+        label
+          input.js-poker-edit-guests(type="checkbox", data-card="{{.Card.ID}}", data-poker-guests="{{.Poker.AllowGuests}}")
+          |  {{t $.L "allowNonBoardMembers"}}
       if or .Poker.CanFinish .Poker.CanReplay
         form.js-poker-deadline(data-card="{{.Card.ID}}")
           label

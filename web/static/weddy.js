@@ -3756,8 +3756,27 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     });
   }
 
-  document.addEventListener('DOMContentLoaded', function () { fillPokerDeadlines(document); });
-  document.addEventListener('up:fragment:inserted', function (event) { fillPokerDeadlines(event.target); });
+  function fillPokerSettings(root) {
+    fillPokerDeadlines(root);
+    root.querySelectorAll('input[data-poker-guests]').forEach(function (input) {
+      input.checked = input.dataset.pokerGuests === 'true';
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', function () { fillPokerSettings(document); });
+  document.addEventListener('up:fragment:inserted', function (event) { fillPokerSettings(event.target); });
+  document.addEventListener('change', function (event) {
+    var input = event.target.closest('.js-poker-edit-guests');
+    if (!input || input.disabled) return;
+    input.disabled = true;
+    callAsync('cards.setPokerQuestion', input.dataset.card, true, input.checked)
+      .then(function () { window.location.reload(); })
+      .catch(function (error) {
+        input.checked = input.dataset.pokerGuests === 'true';
+        input.disabled = false;
+        window.alert(error.reason || error.message);
+      });
+  });
   document.addEventListener('submit', function (event) {
     var form = event.target.closest('.js-poker-deadline');
     if (!form) return;
