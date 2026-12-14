@@ -351,10 +351,15 @@ func parseAsana(data any) (jsObject, error) {
 		}
 	}
 	listed := map[string]bool{}
+	planningOnly := map[string]bool{}
 	blockers := map[string][]string{}
 	for _, t := range items {
 		if g := jsGet(t, "gid"); t != nil && jsTruthy(g) {
 			id := jsStr(g)
+			if jsGet(t, "wekan_release_only") == true && jsGet(t, "resource_subtype") == "milestone" {
+				planningOnly[id] = true
+				continue
+			}
 			listed[id] = true
 			for _, dependent := range asanaPlanningIDs(jsGet(t, "dependents")) {
 				blockers[dependent] = append(blockers[dependent], id)
@@ -434,7 +439,7 @@ func parseAsana(data any) (jsObject, error) {
 			o.set("ref", jsStr(g))
 		}
 		if p := jsGet(t, "parent"); jsTruthy(p) {
-			if g, def := jsLookup(p, "gid"); def {
+			if g, def := jsLookup(p, "gid"); def && !planningOnly[jsStr(g)] {
 				o.set("parent_ref", jsStr(g))
 			}
 		}
@@ -442,7 +447,7 @@ func parseAsana(data any) (jsObject, error) {
 		seenBlockers := map[string]bool{}
 		id := strOf(jsGet(o, "ref"))
 		for _, blocker := range append(asanaPlanningIDs(jsGet(t, "dependencies")), blockers[id]...) {
-			if blocker == id || seenBlockers[blocker] {
+			if blocker == id || seenBlockers[blocker] || planningOnly[blocker] {
 				continue
 			}
 			seenBlockers[blocker] = true
