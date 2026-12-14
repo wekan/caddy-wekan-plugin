@@ -425,10 +425,18 @@ func (s *Server) moveChecklistPage(w http.ResponseWriter, r *http.Request, u *Us
 	_, _ = s.db.Collection("activities").UpdateMany(r.Context(), bson.M{"checklistId": eq(clID)}, bson.M{"$set": bson.M{"cardId": tc.ID}})
 	_, _ = s.db.Collection("checklistItems").UpdateMany(r.Context(), bson.M{"checklistId": eq(clID)},
 		bson.M{"$set": bson.M{"cardId": tc.ID, "boardId": tb.ID, "modifiedAt": now}})
-	if _, err := s.entityUpdateOne(r.Context(), u.ID, "checklist", bson.M{"_id": eq(clID), "cardId": eq(c.ID)},
-		bson.M{"$set": bson.M{"cardId": tc.ID, "boardId": tb.ID, "modifiedAt": now}}); err != nil {
+	result, err := s.entityUpdateOne(r.Context(), u.ID, "checklist", bson.M{"_id": eq(clID), "cardId": eq(c.ID)},
+		bson.M{"$set": bson.M{"cardId": tc.ID, "boardId": tb.ID, "modifiedAt": now}})
+	if err != nil {
 		http.Error(w, err.Error(), http.StatusInternalServerError)
 		return
+	}
+	if result.MatchedCount == 1 && tb.ID == b.ID && tc.ID != c.ID {
+		row := s.historyLocate(r.Context(), "checklist", map[string]any{"cardId": tc.ID})
+		row.EntityType, row.EntityID, row.Group, row.ChangeType, row.UserID = "checklist", clID, "checklists", "moved", u.ID
+		row.PreviousContent = historyContent("checklistCard", c.ID, true)
+		row.NewContent = historyContent("checklistCard", tc.ID, true)
+		s.recordHistory(r.Context(), row)
 	}
 	if tb.ID != b.ID {
 		s.hub.publishFrom(tb.ID, "board-changed", r.Header.Get("X-Weddy-Page"))
