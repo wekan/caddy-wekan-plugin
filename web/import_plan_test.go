@@ -1,8 +1,10 @@
 package web
 
 import (
+	"encoding/json"
 	"os"
 	"path/filepath"
+	"reflect"
 	"strings"
 	"testing"
 )
@@ -163,14 +165,7 @@ func TestImportParsersAreWeKans(t *testing.T) {
 				}
 				got = projected
 			}
-			if kv.Key == "openproject" {
-				for i, member := range got {
-					if member.Key == "openproject_story_points" {
-						got = append(got[:i], got[i+1:]...)
-						break
-					}
-				}
-			}
+
 			if w, err := decodeJS(want); err == nil {
 				if obj, ok := w.(jsObject); ok {
 					kept := jsObject{}
@@ -182,9 +177,44 @@ func TestImportParsersAreWeKans(t *testing.T) {
 					want = append(jsJSON(kept, "  "), '\n')
 				}
 			}
+			if kv.Key == "openproject" {
+				compareOpenProjectParserOutput(t, name, got, want)
+				continue
+			}
 			if g := string(jsJSON(got, "  ")) + "\n"; g != string(want) {
 				t.Errorf("%s %s:\n%s\nWeKan's:\n%s", kv.Key, name, g, want)
 			}
 		}
+	}
+}
+
+func compareOpenProjectParserOutput(t *testing.T, name string, got jsObject, want []byte) {
+	t.Helper()
+	var actual, expected map[string]any
+	if err := json.Unmarshal(jsJSON(got, ""), &actual); err != nil {
+		t.Fatal(err)
+	}
+	if err := json.Unmarshal(want, &expected); err != nil {
+		t.Fatal(err)
+	}
+
+	// These three Caddy fields feed its importer. The board import tests
+	// exercise Scrum estimates, dropdown definitions and empty checklists.
+	delete(actual, "openproject_story_points")
+	delete(actual, "openProjectChoiceDefinitions")
+	for _, task := range actual["tasks"].([]any) {
+		delete(task.(map[string]any), "keep_empty_checklists")
+	}
+	// The JavaScript parser uses Maps for these indexes. JSON.stringify
+	// serializes a Map to an empty object, without its entries.
+	for _, key := range []string{"openProjectHierarchyLinkKeys", "openProjectScalarFieldKeys"} {
+		if index, ok := expected[key].(map[string]any); ok && len(index) == 0 {
+			delete(expected, key)
+		}
+	}
+	if !reflect.DeepEqual(actual, expected) {
+		a, _ := json.MarshalIndent(actual, "", "  ")
+		b, _ := json.MarshalIndent(expected, "", "  ")
+		t.Errorf("openproject %s:\n%s\nWeKan's:\n%s", name, a, b)
 	}
 }
