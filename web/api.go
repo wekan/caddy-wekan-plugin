@@ -739,7 +739,7 @@ func (s *Server) apiEditCard(w http.ResponseWriter, r *http.Request, u *User) {
 		for _, field := range bulk {
 			index := -1
 			for i, entry := range merged {
-				if docString(entry.(bson.M), "_id") == field.ID {
+				if docString(asM(entry), "_id") == field.ID {
 					index = i
 					break
 				}
@@ -748,7 +748,7 @@ func (s *Server) apiEditCard(w http.ResponseWriter, r *http.Request, u *User) {
 				apiError(w, http.StatusConflict, "Custom field is not attached to this card")
 				return
 			}
-			next := maps.Clone(merged[index].(bson.M))
+			next := maps.Clone(asM(merged[index]))
 			next["value"] = field.Value
 			merged[index] = next
 		}

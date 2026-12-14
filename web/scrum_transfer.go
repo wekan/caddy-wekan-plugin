@@ -996,10 +996,11 @@ func (g *generalImport) importExternalSprints(boardID string, doc any) error {
 			}
 		}
 		if recordID != "" {
-			row["provenance"] = bson.M{"system": g.source, "recordId": recordID}
-		}
-		if iid := strOf(jsGet(sprint, "gitlabIID")); g.source == "gitlab" && iid != "" && recordID != "" {
-			row["provenance"].(bson.M)["gitlabIID"] = iid
+			provenance := bson.M{"system": g.source, "recordId": recordID}
+			if iid := strOf(jsGet(sprint, "gitlabIID")); g.source == "gitlab" && iid != "" {
+				provenance["gitlabIID"] = iid
+			}
+			row["provenance"] = provenance
 		}
 		if record := strOf(jsGet(sprint, "wekanRecordId")); g.source == "jira" && record != "" {
 			row["provenance"] = bson.M{"system": "wekan", "recordId": record}
@@ -1035,15 +1036,15 @@ func (g *generalImport) importExternalReleases(boardID string, doc any) error {
 		sourceID := strOf(jsGet(release, "id"))
 		id := randomID()
 		state := strOf(jsGet(release, "state"))
+		provenance := bson.M{"system": g.source, "recordId": sourceID}
 		row := bson.M{"_id": id, "boardId": boardID, "name": jsGet(release, "name"), "state": state, // document, not a filter
 			"notes": jsGet(release, "notes"), "revision": int32(1), "incarnation": randomID(),
 			"createdBy": g.u.ID, "updatedBy": g.u.ID, "createdAt": g.now, "updatedAt": g.now,
-			"provenance": bson.M{"system": g.source, "recordId": sourceID}}
+			"provenance": provenance}
 		if iid := strOf(jsGet(release, "gitlabIID")); g.source == "gitlab" && iid != "" {
-			row["provenance"].(bson.M)["gitlabIID"] = iid
+			provenance["gitlabIID"] = iid
 		}
 		if g.source == "jira" {
-			provenance := row["provenance"].(bson.M)
 			if jsGet(release, "system") == "wekan" {
 				provenance["system"] = "wekan"
 				provenance["recordId"] = jsGet(release, "recordId")
@@ -1052,7 +1053,6 @@ func (g *generalImport) importExternalReleases(boardID string, doc any) error {
 			}
 		}
 		if g.source == "openproject" {
-			provenance := row["provenance"].(bson.M)
 			for _, key := range []string{"openProjectVersionLocked", "openProjectVersionSharing"} {
 				if value, ok := jsLookup(release, key); ok {
 					provenance[key] = value

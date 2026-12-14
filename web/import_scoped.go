@@ -602,7 +602,7 @@ func (si *scopedImporter) importCards(ctx context.Context) error {
 			if doc["flow"] == nil {
 				doc["flow"] = bson.M{}
 			}
-			doc["flow"].(bson.M)["splitDoneListId"] = listID
+			asM(doc["flow"])["splitDoneListId"] = listID
 		}
 		if si.want.has("description") && rowStr(c, "description") != "" {
 			doc["description"] = rowStr(c, "description")
