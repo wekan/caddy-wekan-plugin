@@ -148,6 +148,17 @@ body.desktop-mode .card-details.card-details-collapsed { inset-block-end: auto; 
     break-inside: avoid;
   }
 }
+.card-members-filter { inline-size: 100%; box-sizing: border-box; }
+@media (min-width: 801px) {
+  .pop-over[data-popup="cardMembersPopup"]:has(.js-card-member-list > :nth-child(8)) {
+    width: min(42rem, calc(100vw - 2rem));
+  }
+  .js-card-member-list:has(> :nth-child(8)) {
+    column-count: 2;
+    column-gap: 1.5rem;
+  }
+  .js-card-member-list > li { break-inside: avoid; }
+}
 .pop-over-list { list-style: none; margin: 0; padding: 0; }
 .pop-over-list a { display: block; padding: .3em .2em; }
 .pop-over-list-subheading { margin: .5em 0 .2em; }

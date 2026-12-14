@@ -3775,6 +3775,12 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     event.preventDefault();
     openPopOver('edit-profile');
   });
+  up.on('input', '.card-members-filter', function (event, input) {
+    var query = input.value.trim().toLocaleLowerCase();
+    input.closest('.content').querySelectorAll('.js-card-member-list > li').forEach(function (row) {
+      row.hidden = !row.textContent.toLocaleLowerCase().includes(query);
+    });
+  });
   up.on('click', '.js-add-members', function (event) {
     event.preventDefault();
     openPopOver('card-members');

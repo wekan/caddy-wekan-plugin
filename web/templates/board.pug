@@ -1793,11 +1793,12 @@
           if and $.Card .DefinitionDeletable
             button.negate.wide.js-confirm-delete-custom-field(type="button", data-delete-popup="delete-custom-field-{{.PickerIndex}}", data-edit-popup="edit-custom-field-{{.PickerIndex}}") {{t $.L "delete"}}
   if .Card
-    template.js-pop-over-template(data-pop="card-members", data-title="{{t $.L `cardMembersPopup-title`}}")
+    template.js-pop-over-template(data-pop="card-members", data-popup="cardMembersPopup", data-title="{{t $.L `cardMembersPopup-title`}}")
       .header
         span.header-title {{t $.L "cardMembersPopup-title"}}
         a.close-btn.js-close-pop-over(href="#", aria-label="{{t $.L `close`}}") ×
       .content
+        input.card-members-filter(type="search", aria-label="{{t $.L `search`}}", placeholder="{{t $.L `search`}}")
         ul.pop-over-list.js-card-member-list
           each bm in .BoardMembers
             li
