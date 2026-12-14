@@ -279,11 +279,19 @@ func formatLinearCsv(d extBoard) string {
 		}
 		cycles[strOf(sprint["_id"])] = cycle{strconv.Itoa(len(cycles) + 1), strOf(sprint["name"]), start, end}
 	}
-	milestones := map[string]string{}
+	type milestone struct{ id, name string }
+	milestones := map[string]milestone{}
 	for _, release := range d.Releases {
-		if strOf(release["state"]) != "cancelled" {
-			milestones[strOf(release["_id"])] = strOf(release["name"])
+		if strOf(release["state"]) == "cancelled" {
+			continue
 		}
+		id := strOf(release["_id"])
+		exportID := id
+		source := asM(release["provenance"])
+		if record := strOf(source["recordId"]); strOf(source["system"]) == "linear" && record != "" {
+			exportID = record
+		}
+		milestones[id] = milestone{exportID, strOf(release["name"])}
 	}
 	for _, i := range d.Items {
 		title := jsTrim(i.Title)
@@ -342,8 +350,8 @@ func formatLinearCsv(d extBoard) string {
 			v["Cycle Number"], v["Cycle Name"] = cycle.number, cycle.name
 			v["Cycle Start"], v["Cycle End"] = cycle.start, cycle.end
 		}
-		if name := milestones[i.ReleaseID]; name != "" {
-			v["Project Milestone ID"], v["Project Milestone"] = i.ReleaseID, name
+		if release := milestones[i.ReleaseID]; release.name != "" {
+			v["Project Milestone ID"], v["Project Milestone"] = release.id, release.name
 		}
 		cells := make([]string, len(linearColumns))
 		for k, c := range linearColumns {
