@@ -24,7 +24,7 @@ func savedCardFilterState(query url.Values) bson.M {
 	fields := map[string]string{
 		"labelIds": "labels", "excludedLabelIds": "xlabels",
 		"members": "member", "assignees": "assignee", "userId": "creator",
-		"parentId": "", "archive": "", "hideEmpty": "", "customFields": "", "cardDependencies": "",
+		"parentId": "parent", "archive": "", "hideEmpty": "", "customFields": "", "cardDependencies": "",
 	}
 	for field, param := range fields {
 		values := bson.A{}

@@ -4412,7 +4412,7 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     if (!state || ![1, 2].includes(state.version) || !state.sets || !state.texts ||
         !state.dateRange || !state.movementDate || !state.dateRecency || !state.columnAge) return null;
     // Refuse presets with active filters the board cannot restore.
-    var keys = { labelIds: 'labels', excludedLabelIds: 'xlabels', members: 'member', assignees: 'assignee', userId: 'creator' };
+    var keys = { labelIds: 'labels', excludedLabelIds: 'xlabels', members: 'member', assignees: 'assignee', userId: 'creator', parentId: 'parent' };
     var params = new URLSearchParams();
     for (var field of Object.keys(state.sets)) {
       var values = state.sets[field];
@@ -4420,6 +4420,7 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
       if (!Array.isArray(values) || values.some(function (value) {
         return value !== null && (typeof value !== 'string' || value.includes(','));
       }) || (!supported && values.length)) return null;
+      if (field === 'parentId' && (values.length > 1 || values.includes(null))) return null;
       if (supported) params.set(keys[field], values.map(function (value) { return value === null ? '__none__' : value; }).join(','));
     }
     if (state.texts.title || state.texts.lists || state.columnAge.listId ||
