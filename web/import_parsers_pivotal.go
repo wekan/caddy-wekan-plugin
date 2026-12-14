@@ -322,10 +322,23 @@ func parsePivotalCsv(text string) (jsObject, error) {
 	}
 	doc := importDoc("Imported Pivotal Tracker", csvColumns(columns), tasks, []any{}, unsupported)
 	unfinished := map[string]bool{}
+	type plannedDates struct{ start, end string }
+	datesByID := map[string]plannedDates{}
 	for _, iteration := range iterations {
+		if iteration.id == "" {
+			continue
+		}
 		if !iteration.accepted {
 			unfinished[iteration.id] = true
 		}
+		dates := datesByID[iteration.id]
+		if dates.start == "" {
+			dates.start = iteration.start
+		}
+		if dates.end == "" {
+			dates.end = iteration.end
+		}
+		datesByID[iteration.id] = dates
 	}
 	seen := map[string]bool{}
 	var sprints, losses []any
@@ -340,11 +353,12 @@ func parsePivotalCsv(text string) (jsObject, error) {
 			if unfinished[id] {
 				name, _ := truncText("Iteration "+id, 200)
 				record := jsObject{{"recordId", id}, {"name", name}}
-				if iteration.start != "" && iteration.end != "" && iteration.end < iteration.start {
+				dates := datesByID[id]
+				if dates.start != "" && dates.end != "" && dates.end < dates.start {
 					losses = append(losses, importUnsupportedObj(path, "reversed planned dates were omitted"))
 				} else {
-					record.set("plannedStart", jsOptional(iteration.start))
-					record.set("plannedEnd", jsOptional(iteration.end))
+					record.set("plannedStart", jsOptional(dates.start))
+					record.set("plannedEnd", jsOptional(dates.end))
 				}
 				sprints = append(sprints, record)
 				losses = append(losses, importUnsupportedObj(path, "iteration has no state in the export and was imported as planned"))
