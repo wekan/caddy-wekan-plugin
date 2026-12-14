@@ -1462,23 +1462,27 @@ func (s *Server) replayVotingField(ctx context.Context, u *User, row map[string]
 	if field == "poker" {
 		key = "estimation"
 	}
+	normalize := func(value any) (any, bool) {
+		if field == "vote" {
+			question, ok := value.(string)
+			return question, ok && strings.TrimSpace(question) != ""
+		}
+		estimate := historyNumber(value)
+		return estimate, !math.IsNaN(estimate) && !math.IsInf(estimate, 0)
+	}
 	read := func(side string) (any, bool) {
 		snapshot, _ := row[side].(map[string]any)
 		value, _ := snapshot["value"].(map[string]any)
 		if snapshot["field"] != field {
 			return nil, false
 		}
-		if field == "vote" {
-			question := docString(value, key)
-			return question, strings.TrimSpace(question) != ""
-		}
-		estimate := historyNumber(value[key])
-		return estimate, !math.IsNaN(estimate) && !math.IsInf(estimate, 0)
+		return normalize(value[key])
 	}
 	before, beforeOK := read("previousContent")
 	after, afterOK := read("newContent")
 	if direction == "undo" {
 		before, after = after, before
+		beforeOK, afterOK = afterOK, beforeOK
 	}
 	if !beforeOK || !afterOK || before == after {
 		return false, nil
@@ -1719,6 +1723,11 @@ func (s *Server) methodHistoryRestore(r *http.Request, u *User, args []json.RawM
 			}
 		}
 		displaced := s.currentHistoryContent(ctx, row)
+		field := docString(historyViewContent(row), "field")
+		voting := field == "vote" || field == "poker"
+		if voting {
+			row["previousContent"] = displaced
+		}
 		applied := false
 		if docString(row, "entityType") == "rule" {
 			ok, rerr := s.applyRuleHistory(ctx, u, row, "restore")
@@ -1742,7 +1751,7 @@ func (s *Server) methodHistoryRestore(r *http.Request, u *User, args []json.RawM
 		if content == nil {
 			content = row["previousContent"]
 		}
-		if attachmentUploadHistoryRow(row) || docString(historyViewContent(row), "field") == "vote" || docString(historyViewContent(row), "field") == "poker" {
+		if voting || attachmentUploadHistoryRow(row) {
 			content = s.currentHistoryContent(ctx, row)
 		}
 		if snapshot, ok := content.(map[string]any); ok && snapshot["archiveCascadeChild"] == true {
