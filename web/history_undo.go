@@ -183,7 +183,7 @@ func (s *Server) currentHistoryContent(ctx context.Context, row map[string]any) 
 					return nil
 				}
 				v, present := plain(d).(map[string]any)[field]
-				return historyContent(field, v, present)
+				return historyContent(field, v, present || (field == "dueAt" && docString(row, "group") == "checklists"))
 			}
 		}
 	}
@@ -555,6 +555,30 @@ func (s *Server) applyHistoryRow(ctx context.Context, row map[string]any, direct
 		}
 		filter := bson.M{"_id": eq(docString(row, "entityId"))}
 		update := bson.M{"$set": bson.M{field: value}}
+		if field == "dueAt" && (coll == "checklists" || coll == "checklistItems") {
+			if docString(row, "group") != "checklists" {
+				return false
+			}
+			if _, date := value.(time.Time); value != nil && !date {
+				return false
+			}
+			filter["cardId"] = eq(docString(row, "cardId"))
+			if direction != "restore" {
+				side := "previousContent"
+				if direction == "undo" {
+					side = "newContent"
+				}
+				snapshot, _ := row[side].(map[string]any)
+				expected, ok := historyValue(snapshot)
+				if !ok || snapshot["field"] != field {
+					return false
+				}
+				if _, date := expected.(time.Time); expected != nil && !date {
+					return false
+				}
+				filter[field] = expected
+			}
+		}
 		if unsetDate {
 			update = bson.M{"$unset": bson.M{field: ""}}
 		}
