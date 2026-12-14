@@ -106,6 +106,28 @@ func asanaImportPlanning(doc *jsObject, items, tasks []any) {
 			}
 		}
 	}
+	for index, item := range items {
+		order, _ := jsGet(item, "wekan_release_order").([]any)
+		task := tasks[index].(jsObject)
+		ids, _ := jsGet(task, "asana_release_ids").([]any)
+		if len(order) == 0 || len(ids) < 2 {
+			continue
+		}
+		sorted := make([]any, 0, len(ids))
+		for _, entry := range order {
+			if id, ok := entry.(string); ok && slices.Contains(ids, any(id)) && !slices.Contains(sorted, any(id)) {
+				sorted = append(sorted, id)
+			}
+		}
+		for _, id := range ids {
+			if !slices.Contains(sorted, id) {
+				sorted = append(sorted, id)
+			}
+		}
+		task.set("asana_release_ids", sorted)
+		tasks[index] = task
+	}
+
 	if len(releases) > 0 {
 		doc.set("asana_releases", releases)
 	}

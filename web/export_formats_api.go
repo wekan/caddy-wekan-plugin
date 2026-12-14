@@ -1315,6 +1315,7 @@ type asanaSection struct {
 }
 
 type asanaTask struct {
+	ReleaseOrder []string       `json:"wekan_release_order,omitempty"`
 	Cancelled    bool           `json:"wekan_release_cancelled,omitempty"`
 	ReleaseOnly  bool           `json:"wekan_release_only,omitempty"`
 	Subtype      string         `json:"resource_subtype,omitempty"`
@@ -1400,6 +1401,7 @@ func formatAsana(d extBoard) any {
 			assignments[id] = append(assignments[id], asanaGID{GID: item.CardID, PrimaryRelease: id == item.ReleaseID})
 		}
 	}
+	releaseGIDs := map[string]string{}
 	used := map[string]bool{}
 	for _, task := range out.Data {
 		used[task.GID] = true
@@ -1419,6 +1421,7 @@ func formatAsana(d extBoard) any {
 			gid = "release:" + gid
 		}
 		used[gid] = true
+		releaseGIDs[id] = gid
 		out.Data = append(out.Data, asanaTask{GID: gid, Subtype: "milestone", ReleaseOnly: true, Cancelled: release["state"] == "cancelled",
 			Name: strOf(release["name"]), Notes: strOf(release["notes"]),
 			Completed: release["state"] == "released", CompletedAt: isoDate(release["releasedAt"]),
@@ -1426,6 +1429,13 @@ func formatAsana(d extBoard) any {
 			Dependencies: assignments[id], Memberships: []asanaSection{}, Tags: []ghLabel{}})
 	}
 
+	for index, item := range d.Items {
+		for _, id := range item.AsanaReleaseIDs {
+			if gid := releaseGIDs[id]; gid != "" {
+				out.Data[index].ReleaseOrder = append(out.Data[index].ReleaseOrder, gid)
+			}
+		}
+	}
 	return out
 }
 
