@@ -68,6 +68,12 @@
     label
       | {{t $.L "custom-product-name"}}
       input(name="productName", value="{{.SiteDate.ProductName}}")
+    label
+      if .SiteDate.HideBoardActivities
+        input(type="checkbox", name="hideBoardActivities", checked)
+      else
+        input(type="checkbox", name="hideBoardActivities")
+      |  {{t $.L "hide"}} {{t $.L "board-activities"}}
     p.js-admin-login-text-error(hidden, role="alert")
     button(type="submit") {{t $.L "save"}}
   form.js-admin-support(data-setting="{{.SettingID}}")

@@ -579,7 +579,7 @@
       if .MenuOn
         h3
           a.board-header-btn.js-open-board-menu.js-board-info-on-my-boards(href="#", title="{{t $.L `boardMenuPopup-title`}}") {{t $.L "boardMenuPopup-title"}}
-      if .IsBoardAdmin
+      if and .IsBoardAdmin (not .SiteDate.HideBoardActivities)
         hr
         h3.activity-title.js-toggle-show-activities(role="button", tabindex="0", title="{{t $.L `activities`}}")
           i.fa.fa-caret-right
