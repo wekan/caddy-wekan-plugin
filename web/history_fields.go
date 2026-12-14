@@ -29,7 +29,7 @@ var historyFieldGroups = map[string]map[string]string{
 	"card": {"title": "title", "description": "description", "labelIds": "labels", "members": "members", "assignees": "assignees",
 		"requesters": "members", "assigners": "assignees", "receivedAt": "dates", "startAt": "dates", "dueAt": "dates", "endAt": "dates",
 		"dueComplete": "dates", "spentTime": "dates", "isOvertime": "dates", "customFields": "customFields", "cardDependencies": "dependencies",
-		"color": "title", "vote": "customFields", "poker": "customFields", "archived": "lifecycle", "deletedAt": "lifecycle"},
+		"color": "title", "showListOnMinicard": "title", "vote": "customFields", "poker": "customFields", "archived": "lifecycle", "deletedAt": "lifecycle"},
 	"list":          {"title": "title", "color": "title", "wipLimit": "title", "archived": "lifecycle", "deletedAt": "lifecycle"},
 	"swimlane":      {"title": "title", "color": "title", "archived": "lifecycle", "deletedAt": "lifecycle"},
 	"checklist":     {"title": "checklists", "dueAt": "checklists", "hideCheckedChecklistItems": "checklists", "hideAllChecklistItems": "checklists", "showChecklistAtMinicard": "checklists"},

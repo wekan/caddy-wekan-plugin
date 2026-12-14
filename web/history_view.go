@@ -108,6 +108,8 @@ func historyViewLabel(lang string, row, content map[string]any) string {
 		if entity == "card" {
 			return tr(lang, "spent-time-hours")
 		}
+	case "showListOnMinicard":
+		return tr(lang, "show-list-on-minicard")
 	case "isOvertime":
 		if entity == "card" {
 			return tr(lang, "overtime")
@@ -354,7 +356,7 @@ func historySummary(lang, dateFormat string, row, content map[string]any) string
 		return x
 	case bool:
 		switch docString(content, "field") {
-		case "dueComplete", "isOvertime", "isFinished", "hideCheckedChecklistItems", "hideAllChecklistItems", "showChecklistAtMinicard", "archived":
+		case "dueComplete", "isOvertime", "showListOnMinicard", "isFinished", "hideCheckedChecklistItems", "hideAllChecklistItems", "showChecklistAtMinicard", "archived":
 			label := func(value bool) string {
 				if value {
 					return tr(lang, "yes")
