@@ -1531,6 +1531,7 @@ type voteView struct {
 	Public, CanVote, CanSetup, CanEdit, Guests bool
 	Positive, Negative                         int
 	For, Against                               bool
+	PositiveVoters, NegativeVoters             []string
 }
 
 // cardVote is the card's vote, nil when it has none. WeKan's showVotingButtons:
@@ -1555,9 +1556,35 @@ func (s *Server) cardVote(ctx context.Context, b *Board, u *User, cardID string)
 	if v.End != nil {
 		deadline = v.End.UTC().Format(time.RFC3339Nano)
 	}
-	return &voteView{Deadline: deadline, Question: v.Question, Public: v.Public, Guests: v.AllowNonBoardMembers, Positive: len(v.Positive), Negative: len(v.Negative),
+	result := &voteView{Deadline: deadline, Question: v.Question, Public: v.Public, Guests: v.AllowNonBoardMembers, Positive: len(v.Positive), Negative: len(v.Negative),
 		For: slices.Contains(v.Positive, u.ID), Against: slices.Contains(v.Negative, u.ID),
 		CanVote: (b.MemberOf(u.ID) || v.AllowNonBoardMembers) && !expired}
+	if v.Public && b.MemberOf(u.ID) {
+		ids := bson.A{}
+		for _, group := range [][]string{v.Positive, v.Negative} {
+			for _, id := range group {
+				ids = append(ids, id)
+			}
+		}
+		names := map[string]string{}
+		if len(ids) != 0 {
+			for _, voter := range s.findDocs(ctx, "users", bson.M{"_id": dbIn(ids)},
+				options.Find().SetProjection(bson.M{"username": 1})) {
+				names[docString(voter, "_id")] = docString(voter, "username")
+			}
+		}
+		for _, id := range v.Positive {
+			if name := names[id]; name != "" {
+				result.PositiveVoters = append(result.PositiveVoters, name)
+			}
+		}
+		for _, id := range v.Negative {
+			if name := names[id]; name != "" {
+				result.NegativeVoters = append(result.NegativeVoters, name)
+			}
+		}
+	}
+	return result
 }
 
 // votePage is WeKan's cards.vote from a click: the other side, or no vote yet,
