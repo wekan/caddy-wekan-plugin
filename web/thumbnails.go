@@ -59,7 +59,7 @@ func thumbnailMIME(a *Attachment) string {
 		return "image/jpeg"
 	case "image/x-png":
 		return "image/png"
-	case "image/x-ms-bmp":
+	case "image/x-ms-bmp", "image/x-bmp":
 		return "image/bmp"
 	case "image/x-tiff":
 		return "image/tiff"
