@@ -576,6 +576,8 @@ func (s *Server) apiCopyList(w http.ResponseWriter, r *http.Request, u *User) {
 		delete(doc, "scrumRevision")
 		delete(doc, "syncSource")
 		delete(doc, "syncRevision")
+		delete(doc, "syncCredentialGeneration")
+		delete(doc, "syncCredentialFence")
 		doc["syncCredentialIncarnation"] = randomID()
 		listID = randomID()
 		doc["_id"], doc["boardId"], doc["swimlaneId"], doc["createdAt"] = listID, to.ID, req.ToSwimlaneID, time.Now().UTC()
