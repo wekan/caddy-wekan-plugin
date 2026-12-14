@@ -127,7 +127,7 @@ func TestRESTListsSwimlanesAndBoardMoves(t *testing.T) {
 
 	// The destination already has a list "L" (a copy would go into it, as
 	// WeKan's planListCopy): this one is renamed so the copy makes a new list.
-	_, _ = w.db.Collection("lists").UpdateOne(ctx, bson.M{"_id": src.List}, bson.M{"$set": bson.M{"title": "Source list"}})
+	_, _ = w.db.Collection("lists").UpdateOne(ctx, bson.M{"_id": src.List}, bson.M{"$set": bson.M{"title": "Source list", "syncCredentialIncarnation": "source-incarnation"}})
 	// Copy the list to the other board: a new list there, the card copied with
 	// its label (created by the board's admin), checklist and comment.
 	var cp struct {
@@ -135,6 +135,13 @@ func TestRESTListsSwimlanesAndBoardMoves(t *testing.T) {
 	}
 	if code := call(t, "POST", list+"/copy", a, `{"toBoardId":"`+dest.ID+`","toSwimlaneId":"`+dest.Swimlane+`","position":0}`, &cp); code != 200 || cp.ID == "" || cp.ID == dest.List {
 		t.Fatalf("copy list: %d", code)
+	}
+	var copiedList bson.M
+	if err := w.db.Collection("lists").FindOne(ctx, bson.M{"_id": cp.ID}).Decode(&copiedList); err != nil {
+		t.Fatal(err)
+	}
+	if id := str(copiedList, "syncCredentialIncarnation"); id == "" || id == "source-incarnation" {
+		t.Fatalf("copied list credential incarnation: %q", id)
 	}
 	var copied bson.M
 	_ = w.db.Collection("cards").FindOne(ctx, bson.M{"boardId": dest.ID, "listId": cp.ID}).Decode(&copied)
@@ -218,6 +225,9 @@ func TestRESTListsSwimlanesAndBoardMoves(t *testing.T) {
 	}
 	if code := call(t, "POST", sw+"/copy", a, `{"title":"Second"}`, &sc); code != 200 || count("swimlanes", bson.M{"_id": sc.ID, "title": "Second", "boardId": src.ID}) != 1 {
 		t.Fatalf("copy swimlane: %d", code)
+	}
+	if count("lists", bson.M{"swimlaneId": sc.ID, "syncCredentialIncarnation": bson.M{"$type": "string", "$nin": bson.A{"", "source-incarnation"}}}) == 0 {
+		t.Fatal("swimlane copy created no list with a fresh credential incarnation")
 	}
 	if code := call(t, "POST", sw+"/move", a, `{"toBoardId":"`+dest.ID+`"}`, nil); code != 200 || count("swimlanes", bson.M{"_id": src.Swimlane, "boardId": dest.ID}) != 1 {
 		t.Fatalf("move swimlane: %d", code)

@@ -571,6 +571,7 @@ func (s *Server) apiCopyList(w http.ResponseWriter, r *http.Request, u *User) {
 		}
 		delete(doc, "scrum")
 		delete(doc, "scrumRevision")
+		doc["syncCredentialIncarnation"] = randomID()
 		listID = randomID()
 		doc["_id"], doc["boardId"], doc["swimlaneId"], doc["createdAt"] = listID, to.ID, req.ToSwimlaneID, time.Now().UTC()
 		if _, err := s.db.Collection("lists").InsertOne(ctx, doc); err != nil {
@@ -891,7 +892,7 @@ func (s *Server) apiCopySwimlane(w http.ResponseWriter, r *http.Request, u *User
 		listID := randomID()
 		if _, err := s.db.Collection("lists").InsertOne(ctx, bson.M{"_id": listID, "title": l["title"], "boardId": to.ID, "sort": l["sort"],
 			"type": orDefault(str(l, "type"), "list"), "archived": false, "wipLimit": l["wipLimit"], "swimlaneId": id,
-			"color": l["color"], "width": l["width"], "createdAt": time.Now().UTC()}); err != nil {
+			"color": l["color"], "width": l["width"], "createdAt": time.Now().UTC(), "syncCredentialIncarnation": randomID()}); err != nil {
 			apiError(w, http.StatusInternalServerError, err.Error())
 			return
 		}
