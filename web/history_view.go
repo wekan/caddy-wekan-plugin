@@ -57,6 +57,10 @@ func historyViewLabel(lang string, row, content map[string]any) string {
 			field := docString(content, "field")
 			return tr(lang, "card-"+strings.TrimSuffix(field, "At"))
 		}
+	case "deletedAt":
+		if docString(row, "group") == "lifecycle" && (entity == "card" || entity == "list" || entity == "swimlane") {
+			return tr(lang, "history-change-removed")
+		}
 	case "archived":
 		if docString(row, "group") == "lifecycle" {
 			return tr(lang, "archived")
