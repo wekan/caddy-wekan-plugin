@@ -753,7 +753,10 @@ func planImportedCustomFields(tasks []any) importFieldsPlan {
 		for _, kv := range fields {
 			name := fieldName(kv.Key)
 			value := customFieldValue(kv.Value)
-			typ := strOf(jsGet(jsGet(t, "openProjectScalarTypes"), kv.Key))
+			typ := strOf(jsGet(jsGet(t, "custom_field_types"), kv.Key))
+			if typ == "" {
+				typ = strOf(jsGet(jsGet(t, "openProjectScalarTypes"), kv.Key))
+			}
 			if openProjectScalarLocalType(typ) != "" {
 				scalar[name] = typ
 				value = kv.Value
@@ -858,6 +861,13 @@ func importedCustomFieldValues(task any, fields []importField) []importFieldValu
 			if f.Type == "dropdown" {
 				value = ids[0]
 			}
+		}
+		if value != nil && (f.OpenProjectScalar == "Date" || f.OpenProjectScalar == "DateTime") {
+			date, ok := importedDate(value)
+			if !ok {
+				continue
+			}
+			value = jsDate(date)
 		}
 		if value != nil && f.Type == "text" {
 			value = jsStr(value)

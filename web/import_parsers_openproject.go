@@ -4,11 +4,13 @@ import (
 	"cmp"
 	"fmt"
 	"math"
+	"net/url"
 	"regexp"
 	"slices"
 	"strconv"
 	"strings"
 	"time"
+	"unicode"
 )
 
 // OpenProject's work-packages collection (GET /api/v3/work_packages), as
@@ -220,11 +222,11 @@ func parseOpenProject(data any) (jsObject, error) {
 			}
 		}
 	}
-	tasks := []any{}
+	tasks, unsupported := []any{}, []any{}
 	hasStoryPoints := false
-	for _, wp := range elements {
+	for index, wp := range elements {
 		links := jsOr(jsGet(wp, "_links"), jsObject{})
-		custom, scalarTypes := jsObject{}, jsObject{}
+		custom, scalarTypes, scalarSelections := jsObject{}, jsObject{}, jsObject{}
 		choiceLinks, hierarchySelections, choiceFieldTypes := jsObject{}, jsObject{}, jsObject{}
 		addField := func(key string, v any, present bool) {
 			if !present {
@@ -235,15 +237,16 @@ func parseOpenProject(data any) (jsObject, error) {
 				name = n
 			}
 			typ := fieldTypes[key]
-			if openProjectScalarLocalType(typ) != "" {
-				scalarTypes.set(name, typ)
-				if typ == "DateTime" || typ == "Date" {
-					if date, ok := importedDate(v); ok {
-						v = jsDate(date)
-					} else if v != nil {
-						return
-					}
+			if localType := openProjectScalarLocalType(typ); localType != "" {
+				var valid bool
+				v, valid = readOpenProjectScalar(typ, v)
+				if !valid {
+					unsupported = append(unsupported, importUnsupportedObj(
+						"/elements/"+strconv.Itoa(index)+"/"+key, "Value does not match the OpenProject scalar field type."))
+					return
 				}
+				scalarTypes.set(name, typ)
+				scalarSelections.set(name, jsObject{{"type", typ}, {"localType", localType}, {"value", v}, {"key", key}})
 			} else if v == nil || v == "" {
 				return
 			}
@@ -255,7 +258,7 @@ func parseOpenProject(data any) (jsObject, error) {
 			if !customFieldKey.MatchString(kv.Key) {
 				continue
 			}
-			if o, isObj := kv.Value.(jsObject); isObj {
+			if o, isObj := kv.Value.(jsObject); isObj && openProjectScalarLocalType(fieldTypes[kv.Key]) == "" {
 				v, def := jsLookup(o, "raw")
 				addField(kv.Key, v, def)
 			} else {
@@ -324,6 +327,7 @@ func parseOpenProject(data any) (jsObject, error) {
 					custom.set(name, names[0])
 				}
 				choiceLinks.set(name, options)
+				scalarTypes.set(name, kind)
 				allReferenced := len(paths) == len(options)
 				for _, link := range selected {
 					if openProjectChoiceID(strOf(jsGet(link, "href")), resource) == "" {
@@ -610,8 +614,11 @@ func parseOpenProject(data any) (jsObject, error) {
 		if len(choiceLinks) > 0 {
 			t.set("custom_field_choice_links", choiceLinks)
 		}
+		if len(scalarSelections) > 0 {
+			t.set("openProjectScalarSelections", scalarSelections)
+		}
 		if len(scalarTypes) > 0 {
-			t.set("openProjectScalarTypes", scalarTypes)
+			t.set("custom_field_types", scalarTypes)
 		}
 		if len(watchers) > 0 {
 			t.set("watchers", watchers)
@@ -728,7 +735,7 @@ func parseOpenProject(data any) (jsObject, error) {
 	for i, entry := range columns {
 		columns[i] = append(entry.(jsObject), settingsByTitle[strOf(jsGet(entry, "title"))]...)
 	}
-	doc := importDoc(name, columns, tasks, []any{}, []any{})
+	doc := importDoc(name, columns, tasks, []any{}, unsupported)
 	if !jsTruthy(jsGet(data, "wekanLists")) {
 		if statuses := openProjectImportStatusIDs(elements, tasks); len(statuses) > 0 {
 			doc.set("importStatusIds", statuses)
@@ -896,6 +903,45 @@ func pruneOpenProjectTasks(doc *jsObject, fields []string) {
 		}
 		tasks[index] = task
 	}
+}
+
+func readOpenProjectScalar(typ string, value any) (any, bool) {
+	if value == nil {
+		return nil, true
+	}
+	switch typ {
+	case "Integer", "Float":
+		n, ok := value.(float64)
+		return value, ok && !math.IsNaN(n) && !math.IsInf(n, 0) &&
+			(typ != "Integer" || (math.Abs(n) <= 9007199254740991 && n == math.Trunc(n)))
+	case "Boolean":
+		_, ok := value.(bool)
+		return value, ok
+	case "Date":
+		text, ok := value.(string)
+		if !ok {
+			return nil, false
+		}
+		_, err := time.Parse("2006-01-02", text)
+		return text, err == nil
+	case "DateTime":
+		return readOpenProjectSourceTimestamp(value)
+	case "Formattable":
+		value = jsGet(value, "raw")
+	case "Link":
+		text, ok := value.(string)
+		if !ok || len(text) > maxCustomFieldTextLength || strings.ContainsAny(text, "<>\"\\") ||
+			strings.ContainsFunc(text, func(r rune) bool { return unicode.IsSpace(r) || unicode.IsControl(r) }) {
+			return nil, false
+		}
+		link, err := url.Parse(text)
+		if err != nil || link.Hostname() == "" || link.User != nil ||
+			(!strings.EqualFold(link.Scheme, "http") && !strings.EqualFold(link.Scheme, "https")) {
+			return nil, false
+		}
+	}
+	text, ok := value.(string)
+	return jsSlice16(text, maxCustomFieldTextLength), ok
 }
 
 func readOpenProjectSourceTimestamp(value any) (string, bool) {

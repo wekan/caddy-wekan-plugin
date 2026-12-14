@@ -580,6 +580,41 @@ func TestJiraImportCommentPageOffset(t *testing.T) {
 	}
 }
 
+func TestOpenProjectScalarImport(t *testing.T) {
+	input, err := decodeJS([]byte(`{"_embedded":{"schemas":[{
+		"customField1":{"name":"Launch","type":"Date"},
+		"customField2":{"name":"Enabled","type":"Boolean"},
+		"customField3":{"name":"Estimate","type":"Integer"},
+		"customField4":{"name":"Documentation","type":"Link"},
+		"customField5":{"name":"Notes","type":"Formattable"}}]},
+		"elements":[{"id":7,"customField1":"2026-12-01","customField2":false,
+			"customField3":1.5,"customField4":"https://name:password@example.invalid",
+			"customField5":{"raw":"Plain notes"}}]}`))
+	if err != nil {
+		t.Fatal(err)
+	}
+	doc, err := parseOpenProject(input)
+	if err != nil {
+		t.Fatal(err)
+	}
+	tasks := importTasks(doc)
+	metadata := jsGet(tasks[0], "openProjectScalarSelections")
+	launch := jsGet(metadata, "Launch")
+	if jsGet(launch, "key") != "customField1" || jsGet(launch, "value") != "2026-12-01" || jsGet(launch, "localType") != "date" {
+		t.Fatalf("date selection metadata: %v", launch)
+	}
+	losses, _ := jsGet(doc, "unsupported").([]any)
+	if len(losses) != 2 || jsGet(losses[0], "path") != "/elements/0/customField3" || jsGet(losses[1], "path") != "/elements/0/customField4" {
+		t.Fatalf("invalid scalar values should be reported: %v", losses)
+	}
+	fields := importedFieldDefinitions(tasks, doc)
+	values := importedCustomFieldValues(tasks[0], fields.Fields)
+	want := []importFieldValue{{"Launch", jsDate(time.Date(2026, 12, 1, 0, 0, 0, 0, time.UTC))}, {"Enabled", false}, {"Notes", "Plain notes"}}
+	if !reflect.DeepEqual(values, want) {
+		t.Fatalf("stored scalar values: %+v, want %+v", values, want)
+	}
+}
+
 func TestOpenProjectImportStatusIDs(t *testing.T) {
 	elements := []any{
 		jsObject{{"_links", jsObject{{"status", jsObject{{"title", "Ready"}, {"href", "/api/v3/statuses/1"}}}}}},
