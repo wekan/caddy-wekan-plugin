@@ -1668,6 +1668,7 @@
   "card-edit-planning-poker": "Редактировать покер планирования.",
   "allowNonBoardMembers": "Разрешить всем авторизованным пользователям",
   "editPokerEndDatePopup-title": "Изменить дату окончания голосования покера планирования.",
+  "deletePokerPopup-title": "Удалить покер планирования?",
   "poker-finish": "Закончить",
   "poker-replay": "Переиграть",
   "poker-eight": "8",

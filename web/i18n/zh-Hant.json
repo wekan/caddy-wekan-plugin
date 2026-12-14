@@ -1668,6 +1668,7 @@
   "card-edit-planning-poker": "編輯規劃撲克",
   "allowNonBoardMembers": "允許所有已登入使用者",
   "editPokerEndDatePopup-title": "改變規劃撲克投票截止日",
+  "deletePokerPopup-title": "刪除規劃撲克?",
   "poker-finish": "完成",
   "poker-replay": "重播",
   "poker-eight": "8",

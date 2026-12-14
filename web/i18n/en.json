@@ -1676,6 +1676,7 @@
   "card-edit-planning-poker": "Edit Planning Poker",
   "allowNonBoardMembers": "Allow all logged in users",
   "editPokerEndDatePopup-title": "Change Planning Poker vote end date",
+  "deletePokerPopup-title": "Delete planning poker?",
   "poker-finish": "Finish",
   "poker-replay": "Replay",
   "poker-eight": "8",

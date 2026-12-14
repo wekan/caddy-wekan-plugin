@@ -1668,6 +1668,7 @@
   "card-edit-planning-poker": "កែសម្រួលផែនការ Poker",
   "allowNonBoardMembers": "អនុញ្ញាតឱ្យអ្នកប្រើប្រាស់ចូលទាំងអស់។",
   "editPokerEndDatePopup-title": "ផ្លាស់ប្តូរកាលបរិច្ឆេទបញ្ចប់ការបោះឆ្នោត Poker ផែនការ",
+  "deletePokerPopup-title": "លុបការលេងល្បែងបៀរ?",
   "poker-finish": "បញ្ចប់",
   "poker-replay": "ចាក់ឡើងវិញ",
   "poker-eight": "៨",

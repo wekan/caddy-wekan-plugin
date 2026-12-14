@@ -1668,6 +1668,7 @@
   "card-edit-planning-poker": "ویرایش Planning Poker",
   "allowNonBoardMembers": "اجازه دادن به همه کاربران وارد شده",
   "editPokerEndDatePopup-title": "تغییر تاریخ پایان رأی‌گیری Planning Poker",
+  "deletePokerPopup-title": "planning poker حذف شود؟",
   "poker-finish": "پایان",
   "poker-replay": "پخش مجدد",
   "poker-eight": "8",

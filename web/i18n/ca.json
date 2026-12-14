@@ -1668,6 +1668,7 @@
   "card-edit-planning-poker": "Edita Planning Poker",
   "allowNonBoardMembers": "Permet a tots els usuaris registrats",
   "editPokerEndDatePopup-title": "Canvia la data de finalització de la votació de Planning Poker",
+  "deletePokerPopup-title": "Vols suprimir el pòquer de planificació?",
   "poker-finish": "Final",
   "poker-replay": "Repetició",
   "poker-eight": "8",

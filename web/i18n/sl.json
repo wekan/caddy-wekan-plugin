@@ -1668,6 +1668,7 @@
   "card-edit-planning-poker": "Uredi poker za načrtovanje",
   "allowNonBoardMembers": "Dovoli vsem prijavljenim uporabnikom",
   "editPokerEndDatePopup-title": "Spremeni datum konca glasovanja pri pokru načrtovanja",
+  "deletePokerPopup-title": "Izbriši poker načrtovanja?",
   "poker-finish": "Končaj",
   "poker-replay": "Ponovi",
   "poker-eight": "8",

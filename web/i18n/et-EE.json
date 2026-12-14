@@ -1668,6 +1668,7 @@
   "card-edit-planning-poker": "Redigeeri planeerimise pokkerit",
   "allowNonBoardMembers": "Luba kõigil sisselogitud kasutajatel",
   "editPokerEndDatePopup-title": "Muuda planeerimispokkeri hääletuse lõpptähtaega",
+  "deletePokerPopup-title": "Kustutada planeerimise pokker?",
   "poker-finish": "Lõpeta",
   "poker-replay": "Kordus",
   "poker-eight": "8",

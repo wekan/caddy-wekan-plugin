@@ -1668,6 +1668,7 @@
   "card-edit-planning-poker": "Editatu Planifikazio Pokerra",
   "allowNonBoardMembers": "Baimendu saioa hasitako erabiltzaile guztiei",
   "editPokerEndDatePopup-title": "Aldatu Planifikazio Pokerraren botoaren amaiera data",
+  "deletePokerPopup-title": "Ezabatu Planifikazio Pokerra?",
   "poker-finish": "Bukatu da",
   "poker-replay": "Erreprodukzioa",
   "poker-eight": "8",

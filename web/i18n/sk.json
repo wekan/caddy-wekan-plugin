@@ -1668,6 +1668,7 @@
   "card-edit-planning-poker": "Upraviť plánovací poker",
   "allowNonBoardMembers": "Povoliť všetkým prihláseným používateľom",
   "editPokerEndDatePopup-title": "Zmeniť dátum ukončenia hlasovania plánovacieho pokeru",
+  "deletePokerPopup-title": "Odstrániť plánovací poker?",
   "poker-finish": "Hotovo",
   "poker-replay": "Zopakovať",
   "poker-eight": "8",

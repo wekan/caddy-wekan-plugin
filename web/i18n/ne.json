@@ -1668,6 +1668,7 @@
   "card-edit-planning-poker": "प्लानिङ पोकर सम्पादन गर्नुहोस्",
   "allowNonBoardMembers": "लगइन भएका सबै प्रयोगकर्तालाई अनुमति दिनुहोस्",
   "editPokerEndDatePopup-title": "प्लानिङ पोकर मतदानको अन्त्य मिति परिवर्तन गर्नुहोस्",
+  "deletePokerPopup-title": "प्लानिङ पोकर मेटाउने?",
   "poker-finish": "समाप्त गर्नुहोस्",
   "poker-replay": "फेरि खेल्नुहोस्",
   "poker-eight": "8",

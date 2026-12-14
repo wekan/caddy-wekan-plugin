@@ -1668,6 +1668,7 @@
   "card-edit-planning-poker": "পরিকল্পনা পোকার সম্পাদনা করুন",
   "allowNonBoardMembers": "প্রবেশ করা সব ব্যবহারকারীকে অনুমতি দিন",
   "editPokerEndDatePopup-title": "পরিকল্পনা পোকার ভোটের শেষ তারিখ পরিবর্তন করুন",
+  "deletePokerPopup-title": "পরিকল্পনা পোকার মুছবেন?",
   "poker-finish": "শেষ করুন",
   "poker-replay": "আবার খেলুন",
   "poker-eight": "8",

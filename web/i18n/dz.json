@@ -1668,6 +1668,7 @@
   "card-edit-planning-poker": "Planning Poker ཞུན་དག་འབད།",
   "allowNonBoardMembers": "ནང་བསྐྱོད་འབད་མི་ཆ་མཉམ་ལུ་གནང་བ་བྱིན།",
   "editPokerEndDatePopup-title": "Planning Poker ཚོགས་རྒྱན་མཇུག་བསྡུའི་ཚེས་གྲངས་བསྒྱུར།",
+  "deletePokerPopup-title": "Planning Poker བཏོན་ག?",
   "poker-finish": "མཇུག་བསྡུ།",
   "poker-replay": "ལོག་རྩེ།",
   "poker-eight": "8",

@@ -1668,6 +1668,7 @@
   "card-edit-planning-poker": "Planning Poker ပြင်ရန်",
   "allowNonBoardMembers": "ဝင်ရောက်ထားသော အသုံးပြုသူအားလုံးကို ခွင့်ပြုရန်",
   "editPokerEndDatePopup-title": "Planning Poker မဲပေးမှုပြီးဆုံးရက် ပြောင်းရန်",
+  "deletePokerPopup-title": "Planning Poker ကို ဖျက်မလား။",
   "poker-finish": "ပြီးဆုံးရန်",
   "poker-replay": "ပြန်ကစားရန်",
   "poker-eight": "8",

@@ -1668,6 +1668,7 @@
   "card-edit-planning-poker": "Planning Poker سم کړئ",
   "allowNonBoardMembers": "ټولو ننوتلو کاروونکو ته اجازه ورکړئ",
   "editPokerEndDatePopup-title": "د Planning Poker رايه اچونې پای نېټه بدله کړئ",
+  "deletePokerPopup-title": "Planning Poker ړنګ کړئ؟",
   "poker-finish": "پای",
   "poker-replay": "بيا پيل",
   "poker-eight": "8",

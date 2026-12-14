@@ -1668,6 +1668,7 @@
   "card-edit-planning-poker": "Ändra planeringspoker",
   "allowNonBoardMembers": "Tillåt alla inloggade användare",
   "editPokerEndDatePopup-title": "Ändra planeringspokerns sista röstdag",
+  "deletePokerPopup-title": "Radera planeringspoker?",
   "poker-finish": "Klar",
   "poker-replay": "Upprepa",
   "poker-eight": "8",

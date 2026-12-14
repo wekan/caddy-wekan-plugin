@@ -1668,6 +1668,7 @@
   "card-edit-planning-poker": "Redaguoti planavimo pokerį",
   "allowNonBoardMembers": "Leisti visiems prisijungusiems vartotojams",
   "editPokerEndDatePopup-title": "Pakeisti planavimo pokerio balsavimo pabaigos datą",
+  "deletePokerPopup-title": "Ištrinti planavimo pokerį?",
   "poker-finish": "Baigti",
   "poker-replay": "Pakartoti",
   "poker-eight": "8",

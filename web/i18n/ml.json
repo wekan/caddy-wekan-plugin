@@ -1668,6 +1668,7 @@
   "card-edit-planning-poker": "Planning Poker തിരുത്തുക",
   "allowNonBoardMembers": "ലോഗിൻ ചെയ്ത എല്ലാ ഉപയോക്താക്കളെയും അനുവദിക്കുക",
   "editPokerEndDatePopup-title": "Planning Poker വോട്ടെടുപ്പ് അവസാനിക്കുന്ന തീയതി മാറ്റുക",
+  "deletePokerPopup-title": "Planning Poker ഇല്ലാതാക്കണോ?",
   "poker-finish": "പൂർത്തിയാക്കുക",
   "poker-replay": "വീണ്ടും കളിക്കുക",
   "poker-eight": "8",

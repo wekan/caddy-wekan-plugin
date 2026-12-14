@@ -1668,6 +1668,7 @@
   "card-edit-planning-poker": "Planning Poker-ის რედაქტირება",
   "allowNonBoardMembers": "ყველა შესული მომხმარებლის დაშვება",
   "editPokerEndDatePopup-title": "Planning Poker-ის ხმის მიცემის დასრულების თარიღის შეცვლა",
+  "deletePokerPopup-title": "წავშალოთ planning poker?",
   "poker-finish": "დასრულება",
   "poker-replay": "თავიდან",
   "poker-eight": "8",

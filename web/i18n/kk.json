@@ -1668,6 +1668,7 @@
   "card-edit-planning-poker": "Planning Poker-ді өзгерту",
   "allowNonBoardMembers": "Жүйеге кірген барлық пайдаланушыларға рұқсат беру",
   "editPokerEndDatePopup-title": "Planning Poker дауыс беруінің аяқталу күнін өзгерту",
+  "deletePokerPopup-title": "Planning Poker-ді жою керек пе?",
   "poker-finish": "Аяқтау",
   "poker-replay": "Қайта ойнау",
   "poker-eight": "8",

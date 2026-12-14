@@ -1668,6 +1668,7 @@
   "card-edit-planning-poker": "Modifica Planning Poker",
   "allowNonBoardMembers": "Consenti tutti gli utenti registrati",
   "editPokerEndDatePopup-title": "Cambia la data di fine votazione del Planning Poker",
+  "deletePokerPopup-title": "Eliminare il planning poker?",
   "poker-finish": "Fine",
   "poker-replay": "Ripeti",
   "poker-eight": "8",

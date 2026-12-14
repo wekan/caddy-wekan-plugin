@@ -1668,6 +1668,7 @@
   "card-edit-planning-poker": "Επεξεργασία Planning Poker",
   "allowNonBoardMembers": "Επίτρεψε όλους τους συνδεδεμένους χρήστες",
   "editPokerEndDatePopup-title": "Αλλαγή ημερομηνίας λήξης ψηφοφορίας Planning Poker",
+  "deletePokerPopup-title": "Διαγραφή Planning Poker;",
   "poker-finish": "Fine",
   "poker-replay": "Επανάληψη",
   "poker-eight": "8",

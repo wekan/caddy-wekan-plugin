@@ -1668,6 +1668,7 @@
   "card-edit-planning-poker": "Төлөвлөлтийн покерыг засах",
   "allowNonBoardMembers": "Нэвтэрсэн бүх хэрэглэгчдэд зөвшөөрөх",
   "editPokerEndDatePopup-title": "Төлөвлөлтийн покерийн санал хураалт дуусах огноог өөрчлөх",
+  "deletePokerPopup-title": "Төлөвлөлтийн покерийг устгах уу?",
   "poker-finish": "Дуусгах",
   "poker-replay": "Дахин тоглох",
   "poker-eight": "8",

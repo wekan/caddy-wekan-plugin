@@ -1668,6 +1668,7 @@
   "card-edit-planning-poker": "Planning Poker সম্পাদনা কৰক",
   "allowNonBoardMembers": "লগইন কৰা সকলো ব্যৱহাৰকাৰীক অনুমতি দিয়ক",
   "editPokerEndDatePopup-title": "Planning Poker ভোটৰ শেষ তাৰিখ সলনি কৰক",
+  "deletePokerPopup-title": "Planning Poker মচিবনে?",
   "poker-finish": "সমাপ্ত কৰক",
   "poker-replay": "পুনৰ খেলক",
   "poker-eight": "8",

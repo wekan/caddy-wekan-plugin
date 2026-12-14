@@ -1668,6 +1668,7 @@
   "card-edit-planning-poker": "دەستکاری Planning Poker",
   "allowNonBoardMembers": "ڕێگە بە هەموو بەکارهێنەرە چووەژوورەوەکان بدە",
   "editPokerEndDatePopup-title": "بەرواری کۆتایی دەنگدانی Planning Poker بگۆڕە",
+  "deletePokerPopup-title": "Planning Poker بسڕدرێتەوە؟",
   "poker-finish": "تەواوکردن",
   "poker-replay": "دووبارەکردنەوە",
   "poker-eight": "8",

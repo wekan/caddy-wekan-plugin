@@ -1668,6 +1668,7 @@
   "card-edit-planning-poker": "Muokkaa suunnittelupokeria",
   "allowNonBoardMembers": "Salli kaikki kirjautuneet käyttäjät",
   "editPokerEndDatePopup-title": "Muuta suunnittelupokerin loppumispäivää",
+  "deletePokerPopup-title": "Poista suunnittelupokeri?",
   "poker-finish": "Lopeta",
   "poker-replay": "Toista",
   "poker-eight": "8",

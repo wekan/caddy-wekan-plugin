@@ -1668,6 +1668,7 @@
   "card-edit-planning-poker": "திட்டமிடல் போக்கரைத் திருத்து",
   "allowNonBoardMembers": "உள்நுழைந்த அனைத்துப் பயனர்களையும் அனுமதி",
   "editPokerEndDatePopup-title": "திட்டமிடல் போக்கர் வாக்கெடுப்பு முடிவுத் தேதியை மாற்று",
+  "deletePokerPopup-title": "திட்டமிடல் போக்கரை நீக்கவா?",
   "poker-finish": "முடி",
   "poker-replay": "மீண்டும் விளையாடு",
   "poker-eight": "8",

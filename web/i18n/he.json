@@ -1668,6 +1668,7 @@
   "card-edit-planning-poker": "עריכת פוקר תכנון",
   "allowNonBoardMembers": "לאפשר לכל המשתמשים הרשומים",
   "editPokerEndDatePopup-title": "החלפת מועד סיום להצבעה לפוקר תכנון",
+  "deletePokerPopup-title": "למחוק פוקר תכנון?",
   "poker-finish": "סיום",
   "poker-replay": "ביצוע מחדש",
   "poker-eight": "8",

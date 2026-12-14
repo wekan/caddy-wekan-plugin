@@ -1668,6 +1668,7 @@
   "card-edit-planning-poker": "Планлаштыру покерын үзгәртү",
   "allowNonBoardMembers": "Кергән барлык кулланучыларга рөхсәт итү",
   "editPokerEndDatePopup-title": "Планлаштыру покерында тавыш бирүнең тәмамлану датасын үзгәртү",
+  "deletePokerPopup-title": "Планлаштыру покерын бетерергәме?",
   "poker-finish": "Тәмамлау",
   "poker-replay": "Кабат уйнау",
   "poker-eight": "8",

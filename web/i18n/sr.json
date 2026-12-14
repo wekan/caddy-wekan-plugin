@@ -1668,6 +1668,7 @@
   "card-edit-planning-poker": "Такмичење",
   "allowNonBoardMembers": "Дај право гласа и свим пријављеним корисницима а не само сарадницима на картици",
   "editPokerEndDatePopup-title": "Промени крајњи датум до кад траје гласање за партију покера",
+  "deletePokerPopup-title": "Уклони договор за партију покера?",
   "poker-finish": "Затвори",
   "poker-replay": "Понови",
   "poker-eight": "8",

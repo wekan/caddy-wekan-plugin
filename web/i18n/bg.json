@@ -1668,6 +1668,7 @@
   "card-edit-planning-poker": "Редактиране на покера за планиране",
   "allowNonBoardMembers": "Разрешаване на всички влезли потребители",
   "editPokerEndDatePopup-title": "Промяна на крайната дата за гласуване в покера за планиране",
+  "deletePokerPopup-title": "Изтриване на покера за планиране?",
   "poker-finish": "Затвори",
   "poker-replay": "Повторение",
   "poker-eight": "8",

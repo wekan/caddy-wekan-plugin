@@ -1668,6 +1668,7 @@
   "card-edit-planning-poker": "플래닝 포커 편집",
   "allowNonBoardMembers": "로그인 한 모든 사용자 허용",
   "editPokerEndDatePopup-title": "플래닝 포커 투표 종료일 변경",
+  "deletePokerPopup-title": "플래닝 포커를 삭제할까요?",
   "poker-finish": "완료",
   "poker-replay": "다시하기",
   "poker-eight": "8",
