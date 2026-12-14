@@ -484,14 +484,14 @@ func (s *Server) bulkCardSelection(w http.ResponseWriter, r *http.Request, u *Us
 			return
 		}
 	}
-	if len(add) > 0 {
-		if _, err := cards.UpdateMany(r.Context(), filter, bson.M{"$addToSet": bson.M{field: bson.M{"$each": add}}}); err != nil {
+	if len(remove) > 0 {
+		if _, err := cards.UpdateMany(r.Context(), filter, bson.M{"$pullAll": bson.M{field: remove}}); err != nil {
 			apiError(w, http.StatusInternalServerError, err.Error())
 			return
 		}
 	}
-	if len(remove) > 0 {
-		if _, err := cards.UpdateMany(r.Context(), filter, bson.M{"$pullAll": bson.M{field: remove}}); err != nil {
+	if len(add) > 0 {
+		if _, err := cards.UpdateMany(r.Context(), filter, bson.M{"$addToSet": bson.M{field: bson.M{"$each": add}}}); err != nil {
 			apiError(w, http.StatusInternalServerError, err.Error())
 			return
 		}
