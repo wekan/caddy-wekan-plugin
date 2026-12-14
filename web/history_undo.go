@@ -1120,6 +1120,9 @@ func (s *Server) applyCardPosition(ctx context.Context, row, content map[string]
 	if r, ok := content["lastMoveReason"].(string); ok {
 		set["lastMoveReason"] = r
 	}
+	if boardID == docString(card, "boardId") && list != docString(card, "listId") {
+		set["listEnteredAt"] = time.Now().UTC()
+	}
 	if boardID != docString(card, "boardId") {
 		var from, to Board
 		if s.db.Collection("boards").FindOne(ctx, bson.M{"_id": eq(docString(card, "boardId"))}).Decode(&from) != nil ||
