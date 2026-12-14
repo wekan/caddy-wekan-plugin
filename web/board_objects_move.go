@@ -259,10 +259,13 @@ func (s *Server) methodMoveBoardObjects(r *http.Request, u *User, args []json.Ra
 			set("cards", docString(card, "_id"), bson.M{"sort": sortWas})
 			return nil
 		}
-		result, err := s.cardsUpdateOne(ctx, u.ID, bson.M{"_id": eq(docString(card, "_id")),
-			"boardId": destBoard.ID, "swimlaneId": card["swimlaneId"], "listId": card["listId"]},
-			bson.M{"$set": bson.M{"swimlaneId": laneID, "listId": listID, "modifiedAt": now}})
 		oldList, oldLane := docString(card, "listId"), docString(card, "swimlaneId")
+		fields := bson.M{"swimlaneId": laneID, "listId": listID, "modifiedAt": now}
+		if oldList != listID {
+			fields["listEnteredAt"] = now
+		}
+		result, err := s.cardsUpdateOne(ctx, u.ID, bson.M{"_id": eq(docString(card, "_id")),
+			"boardId": destBoard.ID, "swimlaneId": card["swimlaneId"], "listId": card["listId"]}, bson.M{"$set": fields})
 		if err == nil && notify && result.ModifiedCount > 0 && (oldList != listID || oldLane != laneID) {
 			s.activity(ctx, u.ID, "moveCard", bson.M{"boardId": destBoard.ID, "cardId": card["_id"], "cardTitle": card["title"],
 				"listId": listID, "swimlaneId": laneID, "oldListId": oldList, "oldSwimlaneId": oldLane})

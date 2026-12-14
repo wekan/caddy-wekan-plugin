@@ -213,6 +213,9 @@ func (s *Server) crossBoardMoveFields(ctx context.Context, u *User, card bson.M,
 		return nil, err
 	}
 	set["boardId"], set["swimlaneId"], set["listId"] = to.ID, swimlaneID, listID
+	if docString(card, "listId") != listID {
+		set["listEnteredAt"] = time.Now().UTC()
+	}
 	set["sort"], set["modifiedAt"] = s.topSort(ctx, to.ID, listID), time.Now().UTC()
 	if reason != nil {
 		set["lastMoveReason"] = *reason
