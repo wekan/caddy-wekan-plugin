@@ -263,6 +263,21 @@ func formatLinearCsv(d extBoard) string {
 		number, name, start, end string
 	}
 	cycles := map[string]cycle{}
+	reserved := map[string]bool{}
+	for _, sprint := range d.Sprints {
+		if strOf(sprint["state"]) == "cancelled" {
+			continue
+		}
+		source := asM(sprint["provenance"])
+		number := strOf(source["recordId"])
+		number = number[strings.LastIndexByte(number, '#')+1:]
+		n, err := strconv.ParseUint(number, 10, 53)
+		if source["system"] == "linear" && err == nil && n > 0 && strconv.FormatUint(n, 10) == number && !reserved[number] {
+			reserved[number] = true
+			cycles[strOf(sprint["_id"])] = cycle{number: number}
+		}
+	}
+	next := 1
 	for _, sprint := range d.Sprints {
 		if strOf(sprint["state"]) == "cancelled" {
 			continue
@@ -277,7 +292,16 @@ func formatLinearCsv(d extBoard) string {
 		if start != "" && end != "" && end < start {
 			start, end = "", ""
 		}
-		cycles[strOf(sprint["_id"])] = cycle{strconv.Itoa(len(cycles) + 1), strOf(sprint["name"]), start, end}
+		id := strOf(sprint["_id"])
+		number := cycles[id].number
+		if number == "" {
+			for reserved[strconv.Itoa(next)] {
+				next++
+			}
+			number = strconv.Itoa(next)
+			next++
+		}
+		cycles[id] = cycle{number, strOf(sprint["name"]), start, end}
 	}
 	type milestone struct{ id, name string }
 	milestones := map[string]milestone{}
