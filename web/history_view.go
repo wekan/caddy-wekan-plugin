@@ -132,7 +132,7 @@ func historyViewLabel(lang string, row, content map[string]any) string {
 }
 
 // historySummary is summarise: the row's content as one line of text.
-func historySummary(lang string, row, content map[string]any) string {
+func historySummary(lang, dateFormat string, row, content map[string]any) string {
 	if content == nil {
 		return ""
 	}
@@ -290,7 +290,7 @@ func historySummary(lang string, row, content map[string]any) string {
 			dateText := func(snapshot map[string]any) string {
 				if value, ok := historyValue(snapshot); ok {
 					if date, ok := value.(time.Time); ok {
-						return date.Format("2006-01-02 15:04")
+						return formatDateByUserPreference(date, dateFormat, true, "")
 					}
 				}
 				return "—"
@@ -338,7 +338,7 @@ func historySummary(lang string, row, content map[string]any) string {
 	case content["isDate"] == true:
 		if value, ok := historyValue(content); ok {
 			if date, ok := value.(time.Time); ok {
-				return date.Format("2006-01-02 15:04")
+				return formatDateByUserPreference(date, dateFormat, true, "")
 			}
 		}
 		return ""
@@ -617,16 +617,21 @@ func (s *Server) renderHistory(w http.ResponseWriter, r *http.Request, u *User, 
 		boards[id] = board
 		return board
 	}
+	dateBoard := b
+	if dateBoard == nil {
+		dateBoard = &Board{}
+	}
+	dateFormat := boardDateFormat(u, dateBoard, s.siteDateFormat(r.Context()))
 	userNames := map[string]string{}
 	dependencyTitles := map[[2]string]string{}
 	for _, row := range res["rows"].([]map[string]any) {
 		id, changeType := docString(row, "_id"), docString(row, "changeType")
 		when := ""
 		if t, ok := row["createdAt"].(time.Time); ok {
-			when = t.UTC().Format("2006-01-02 15:04")
+			when = formatDateByUserPreference(t, dateFormat, true, "")
 		}
 		content := historyViewContent(row)
-		summary := historySummary(lang, row, content)
+		summary := historySummary(lang, dateFormat, row, content)
 		if values, ok := content["value"].([]any); ok && docString(row, "entityType") == "card" {
 			field := docString(content, "field")
 			switch field {

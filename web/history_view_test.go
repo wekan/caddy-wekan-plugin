@@ -283,7 +283,7 @@ func TestHistoryViewCardFields(t *testing.T) {
 			if got := historyViewLabel("fi", row, content); got != tr("fi", tc.label) {
 				t.Errorf("%s %s %v label = %q, want %q", version, tc.field, tc.value, got, tr("fi", tc.label))
 			}
-			if got := historySummary("fi", row, content); got != tc.summary {
+			if got := historySummary("fi", "", row, content); got != tc.summary {
 				t.Errorf("%s %s %v summary = %q, want %q", version, tc.field, tc.value, got, tc.summary)
 			}
 		}
@@ -297,7 +297,7 @@ func TestHistoryViewContainerColors(t *testing.T) {
 		if got, want := historyViewLabel("fi", row, content), tr("fi", entity); got != want {
 			t.Errorf("%s label = %q, want %q", entity, got, want)
 		}
-		if got := historySummary("fi", row, content); got != "punainen" {
+		if got := historySummary("fi", "", row, content); got != "punainen" {
 			t.Errorf("%s color = %q, want punainen", entity, got)
 		}
 	}
@@ -316,7 +316,7 @@ func TestHistoryViewChecklistSettings(t *testing.T) {
 		if got := historyViewLabel("fi", row, content); got != tc.label {
 			t.Errorf("%s label = %q, want %q", tc.field, got, tc.label)
 		}
-		if got := historySummary("fi", row, content); got != "Ei" {
+		if got := historySummary("fi", "", row, content); got != "Ei" {
 			t.Errorf("%s value = %q, want Ei", tc.field, got)
 		}
 	}
@@ -330,7 +330,7 @@ func TestHistoryViewWipLimit(t *testing.T) {
 	if got := historyViewLabel("en", row, content); got != "Edit WIP Limit" {
 		t.Errorf("WIP label = %q", got)
 	}
-	if got := historySummary("en", row, content); got != "3 · Enable WIP Limit: Yes · Soft WIP Limit: No" {
+	if got := historySummary("en", "", row, content); got != "3 · Enable WIP Limit: Yes · Soft WIP Limit: No" {
 		t.Errorf("WIP summary = %q", got)
 	}
 }
@@ -338,11 +338,11 @@ func TestHistoryViewWipLimit(t *testing.T) {
 func TestHistoryViewMoveReason(t *testing.T) {
 	row := map[string]any{"entityType": "card", "group": "position"}
 	content := map[string]any{"listId": "destination", "lastMoveReason": "Ready for review"}
-	if got := historySummary("en", row, content); got != "destination — Ready for review" {
+	if got := historySummary("en", "", row, content); got != "destination — Ready for review" {
 		t.Errorf("move summary = %q", got)
 	}
 	content["lastMoveReason"] = ""
-	if got := historySummary("en", row, content); got != "destination" {
+	if got := historySummary("en", "", row, content); got != "destination" {
 		t.Errorf("move summary without reason = %q", got)
 	}
 }
@@ -358,7 +358,7 @@ func TestHistoryViewCompoundRuleSummary(t *testing.T) {
 	current := map[string]any{"rule": nil}
 	row := map[string]any{"entityType": "rule", "previousContent": previous, "newContent": current}
 	want := "Send updates — Card moved — cardCreated — Add label — sendEmail — " + tr("en", "history-change-removed")
-	if got := historySummary("en", row, current); got != want {
+	if got := historySummary("en", "", row, current); got != want {
 		t.Fatalf("compound rule summary = %q, want %q", got, want)
 	}
 }
@@ -375,7 +375,7 @@ func TestHistoryViewRemovedScrumRecordSummary(t *testing.T) {
 	row := map[string]any{"entityType": "scrum", "previousContent": previous, "newContent": current}
 	removed := tr("en", "history-change-removed")
 	want := "First sprint — " + removed + "; missing — " + removed
-	if got := historySummary("en", row, current); got != want {
+	if got := historySummary("en", "", row, current); got != want {
 		t.Fatalf("removed Scrum records = %q, want %q", got, want)
 	}
 }
@@ -389,7 +389,7 @@ func TestHistoryViewChecklistTextSummary(t *testing.T) {
 	}}
 	row := map[string]any{"entityType": "checklist", "group": "checklists", "newContent": content}
 	want := "[x] Checked, [ ] Unchecked, " + tr("en", "added") + " New, " + tr("en", "history-change-removed") + " Gone"
-	if got := historySummary("en", row, content); got != want {
+	if got := historySummary("en", "", row, content); got != want {
 		t.Fatalf("checklist text summary = %q, want %q", got, want)
 	}
 }
@@ -426,7 +426,7 @@ func TestHistoryViewDocumentSummary(t *testing.T) {
 		{map[string]any{"deleted": true}, tr("en", "history-change-removed")},
 	} {
 		row := map[string]any{"entityType": "card", "previousContent": tc.content}
-		if got := historySummary("en", row, historyViewContent(row)); got != tc.want {
+		if got := historySummary("en", "", row, historyViewContent(row)); got != tc.want {
 			t.Errorf("document summary = %q, want %q", got, tc.want)
 		}
 	}
@@ -496,7 +496,7 @@ func TestHistoryViewLifecycleFilter(t *testing.T) {
 func TestHistoryViewIntegerDate(t *testing.T) {
 	row := map[string]any{"entityType": "card", "group": "dates"}
 	content := map[string]any{"field": "dueAt", "value": int64(1795815000000), "isDate": true}
-	if got := historySummary("en", row, content); got != "2026-11-27 21:30" {
+	if got := historySummary("en", "", row, content); got != "2026-11-27 21:30" {
 		t.Errorf("integer date summary = %q", got)
 	}
 	value, ok := historyValue(content)
@@ -505,7 +505,7 @@ func TestHistoryViewIntegerDate(t *testing.T) {
 	}
 	for _, malformed := range []any{"1795815000000", 1.5, int64(8640000000000001)} {
 		content["value"] = malformed
-		if _, ok := historyValue(content); ok || historySummary("en", row, content) != "" {
+		if _, ok := historyValue(content); ok || historySummary("en", "", row, content) != "" {
 			t.Errorf("invalid date %v should not be used", malformed)
 		}
 	}
@@ -565,7 +565,7 @@ func TestHistoryViewVotingSummary(t *testing.T) {
 		if got := historyViewLabel("en", row, content); got != tr("en", tc.label) {
 			t.Errorf("%s label: %q", tc.field, got)
 		}
-		if got := historySummary("en", row, content); got != tc.want {
+		if got := historySummary("en", "", row, content); got != tc.want {
 			t.Errorf("%s summary: got %q, want %q", tc.field, got, tc.want)
 		}
 	}
