@@ -3803,9 +3803,13 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
       input.removeEventListener('keydown', focusFirstMatch);
     };
   });
-  up.on('click', '.js-add-members', function (event) {
+  up.on('click', '.js-add-members', function (event, opener) {
     event.preventDefault();
     openPopOver('card-members');
+    var popup = document.querySelector('.js-pop-over[data-popup="cardMembersPopup"]');
+    if (!popup) return;
+    popup._focusOpener = opener;
+    popup.querySelector('.card-members-filter').focus();
   });
   // A choice in a pop-over is done when the board has reloaded with it.
   // ... and only a choice made in it: an update the page was already waiting
