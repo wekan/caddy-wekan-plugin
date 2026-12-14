@@ -354,14 +354,18 @@ func expandTemplateBoundedGroup(pattern, subject, flags string) (string, []strin
 			tail := "(?:" + iteration + ")*" + match[6]
 			return strings.Repeat(iteration, minimum) + tail, compiled.SubexpNames()[1:], true
 		}
-		singleOptionalCapture := minimum == 1 && match[1] == "?:" &&
+		singleOptionalCapture := match[1] == "?:" &&
 			body.Op == syntax.OpQuest && body.Sub[0].Op == syntax.OpCapture &&
 			templateRegexMinimumWidth(body.Sub[0]) > 0
 		if capturesPerIteration > 1 && templateRegexMinimumWidth(body) == 0 &&
 			(match[6] == "?" || singleOptionalCapture) {
 			// A separate capture marks each iteration, even if its inner
 			// captures did not participate. JavaScript resets them together.
-			names := append([]string{"#iteration"}, compiled.SubexpNames()[1:]...)
+			required := 1
+			if singleOptionalCapture {
+				required = minimum
+			}
+			names := append([]string{"#iteration:" + strconv.Itoa(required)}, compiled.SubexpNames()[1:]...)
 			return expandTemplateIterations("("+iteration+")", minimum, maximum, match[6]), names, true
 		}
 		return expandTemplateIterations(iteration, minimum, maximum, match[6]), compiled.SubexpNames()[1:], true
@@ -623,7 +627,7 @@ func templateRegexReplace(value, pattern, flags, repl string) (string, bool) {
 	names := re.SubexpNames()
 	if len(capture) != 0 {
 		logicalNames := capture
-		if capture[0] == "#iteration" {
+		if strings.HasPrefix(capture[0], "#iteration:") {
 			logicalNames = capture[1:]
 		}
 		names = append([]string{""}, logicalNames...)
@@ -641,11 +645,12 @@ func templateRegexReplace(value, pattern, flags, repl string) (string, bool) {
 		matches = templateEmptyMatches(re, value, matches)
 	}
 	for _, m := range matches {
-		if len(capture) > 0 && capture[0] == "#iteration" {
+		if len(capture) > 0 && strings.HasPrefix(capture[0], "#iteration:") {
 			logical := append([]int(nil), m[:2]...)
 			stride := 2 * len(capture)
+			minimum, _ := strconv.Atoi(strings.TrimPrefix(capture[0], "#iteration:"))
 			for i := len(m) - stride; i >= 2; i -= stride {
-				if m[i] >= 0 && (m[i] != m[i+1] || i == 2) {
+				if m[i] >= 0 && (m[i] != m[i+1] || (i-2)/stride < minimum) {
 					logical = append(logical, m[i+2:i+stride]...)
 					break
 				}
