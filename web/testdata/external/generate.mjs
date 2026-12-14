@@ -34,7 +34,9 @@ const { formatTaiga } = await import(pathToFileURL(path.join(wekan, 'models/lib/
 fs.writeFileSync(path.join(here, 'taiga.golden'), JSON.stringify(formatTaiga(structuredClone(collected), ticktickNow)));
 // The Jira export: what collect() gives it, the time spent as its time
 // tracking (collected-jira.json).
-fs.writeFileSync(path.join(here, 'jira.golden'), JSON.stringify(formatters.jira(JSON.parse(fs.readFileSync(path.join(here, 'collected-jira.json'), 'utf8')))));
+const jira = JSON.parse(fs.readFileSync(path.join(here, 'collected-jira.json'), 'utf8'));
+jira.jiraLabelColors = jira.board.labels.map(({ name, color }) => ({ name, color }));
+fs.writeFileSync(path.join(here, 'jira.golden'), JSON.stringify(formatters.jira(jira)));
 for (const format of ['markdown', 'opml', 'todotxt', 'taskwarrior', 'zenkit', 'nullboard', 'obsidian', 'orgmode', 'kanri',
   'deck', 'kanboard', 'openproject', 'github', 'gitea', 'forgejo', 'gitlab', 'trello', 'asana',
   'leo', 'meistertask', 'todoist', 'linear', 'clickup', 'pivotal', 'quire', 'redmine', 'notion', 'wrikeworkflow', 'wrike', 'azuredevops', 'mslists', 'teamwork', 'monday', 'businessmap']) {

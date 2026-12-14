@@ -84,23 +84,16 @@ func TestExternalFormatsAreWeKans(t *testing.T) {
 	if err := json.Unmarshal(jiraRaw, &jd); err != nil {
 		t.Fatal(err)
 	}
-	// The legacy fixture predates resolution dates and card colors.
-	// Their export behavior is covered by the focused Jira tests.
-	for i := range jd.Items {
-		jd.Items[i].EndAt = ""
-		jd.Items[i].StartAt = ""
-		jd.Items[i].Recurrence = ""
-		jd.Items[i].Color = ""
-		jd.Items[i].SwimlaneTitle = ""
+	var jiraCollected struct {
+		Items []struct{ DueComplete *bool }
 	}
-	jd.Board.Labels = nil
+	if err := json.Unmarshal(jiraRaw, &jiraCollected); err != nil {
+		t.Fatal(err)
+	}
+	for i, item := range jiraCollected.Items {
+		jd.Items[i].PortableDueComplete = item.DueComplete
+	}
 	jira := formatJira(jd)
-	// The legacy fixture covers flattened subtasks. Named checklists are
-	// exercised by the Jira round-trip test.
-	for _, issue := range jsGet(jira, "issues").([]any) {
-		row := issue.(jsObject)
-		row.set("wekanChecklists", jsOptional(""))
-	}
 	formats["jira"] = string(jsJSON(jira, ""))
 	formats["taiga"] = string(jsJSON(formatTaiga(d, time.Date(2026, 11, 10, 12, 0, 0, 0, time.UTC)), ""))
 	for format, got := range formats {
@@ -108,7 +101,7 @@ func TestExternalFormatsAreWeKans(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
-		if format == "openproject" || format == "asana" {
+		if format == "openproject" || format == "asana" || format == "jira" {
 			// Compare the complete JSON document without depending on property order.
 			var actual, expected any
 			if json.Unmarshal([]byte(got), &actual) != nil || json.Unmarshal(want, &expected) != nil ||
@@ -2073,8 +2066,9 @@ func TestJiraExportStandardPriorityLabels(t *testing.T) {
 		{CardID: "c", Labels: []string{"priority:Custom"}},
 	}}
 	raw := jsJSON(formatJira(d), "")
-	if bytes.Count(raw, []byte(`"priority":`)) != 1 ||
-		!bytes.Contains(raw, []byte(`"labels":["priority:High","Bug"],"priority":{"name":"High"}`)) {
+	if bytes.Count(raw, []byte(`"priority":`)) != 2 ||
+		!bytes.Contains(raw, []byte(`"priority":{"name":"High"},"labels":["Bug"]`)) ||
+		!bytes.Contains(raw, []byte(`"priority":{"name":"Custom"},"labels":[]`)) {
 		t.Fatalf("native Jira priorities: %s", raw)
 	}
 	source, err := decodeJS(raw)

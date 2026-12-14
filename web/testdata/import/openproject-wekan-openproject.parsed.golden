@@ -7,6 +7,9 @@
       "title": "Audit list"
     }
   ],
+  "importStatusIds": {
+    "Audit list": "1"
+  },
   "swimlanes": [
     {
       "name": "Default"
@@ -31,6 +34,7 @@
       "date_started": "2026-09-01",
       "date_creation": "2026-08-01T10:00:00Z",
       "spent_hours": 1.5,
+      "spentTime": 1.5,
       "owner_username": "op-assignee",
       "assignees": [
         "op-responsible"
@@ -40,11 +44,60 @@
         "Task",
         "priority:High"
       ],
+      "openProjectPriorityLabels": [
+        "priority:High"
+      ],
       "custom_fields": {
         "Audit text field": "Audit value",
         "Audit list field": "Option B",
         "Estimated time (hours)": 3,
-        "Progress (%)": 40
+        "Progress (%)": 40,
+        "OpenProject source attachments path": "/api/v3/work_packages/1/attachments",
+        "OpenProject assignee reference": "/api/v3/users/5",
+        "OpenProject responsible reference": "/api/v3/users/6",
+        "OpenProject source creation time": "2026-08-01T10:00:00Z",
+        "OpenProject workspace name": "Audit project",
+        "OpenProject source workspace path": "/api/v3/projects/2",
+        "OpenProject author name": "op-author",
+        "OpenProject source author path": "/api/v3/users/7",
+        "OpenProject work package type": "Task",
+        "OpenProject work package status": "Audit list",
+        "OpenProject work package priority": "High",
+        "OpenProject source type path": "/api/v3/types/1",
+        "OpenProject source status path": "/api/v3/statuses/1",
+        "OpenProject source priority path": "/api/v3/priorities/8"
+      },
+      "openProjectHierarchySelections": {
+        "Audit list field": [
+          "/api/v3/custom_options/9"
+        ]
+      },
+      "openProjectChoiceFieldTypes": {
+        "Audit list field": {
+          "key": "customField4",
+          "type": "dropdown",
+          "resource": "custom_options"
+        }
+      },
+      "openProjectScalarSelections": {
+        "Audit text field": {
+          "type": "String",
+          "localType": "text",
+          "value": "Audit value",
+          "key": "customField3"
+        }
+      },
+      "custom_field_types": {
+        "Audit text field": "String",
+        "Audit list field": "dropdown"
+      },
+      "custom_field_choice_links": {
+        "Audit list field": [
+          {
+            "title": "Option B",
+            "href": "/api/v3/custom_options/9"
+          }
+        ]
       },
       "watchers": [
         "op-assignee"
@@ -58,6 +111,8 @@
       ]
     }
   ],
+  "openProjectHierarchyLinkKeys": {},
+  "openProjectScalarFieldKeys": {},
   "warnings": [],
   "unsupported": []
 }

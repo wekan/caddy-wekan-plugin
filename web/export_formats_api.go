@@ -558,7 +558,6 @@ func formatOpenProject(d extBoard) any {
 		if item.OpenProjectSourceUpdated != "" {
 			entry.set("updatedAt", item.OpenProjectSourceUpdated)
 		}
-		entry.set("wekanListName", jsOptional(item.ListTitle))
 		entry.set("wekanEndAt", jsOptional(item.EndAt))
 		entry.set("wekanRecurrence", jsOptional(item.Recurrence))
 		entry.set("wekanReceivedAt", jsOptional(item.ReceivedAt))
@@ -755,6 +754,9 @@ func formatOpenProject(d extBoard) any {
 		}
 		for _, choice := range item.OpenProjectChoices {
 			links.set(choiceKeys[choice.ID], choice.Selected)
+		}
+		if status := strOf(jsGet(jsGet(links, "status"), "title")); status != "" && item.ListTitle != "" && item.ListTitle != status {
+			entry.set("wekanListName", item.ListTitle)
 		}
 		entry.set("_links", links)
 		embedded := jsObject{}

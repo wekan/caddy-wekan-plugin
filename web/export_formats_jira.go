@@ -9,6 +9,7 @@ import (
 	"sort"
 	"strconv"
 	"strings"
+	"unicode"
 	"unicode/utf16"
 )
 
@@ -357,7 +358,7 @@ func formatJira(d extBoard) any {
 			fixVersionNames[strOf(jsGet(version, "name"))] = true
 		}
 		labels := []string{}
-		var affected []jsObject
+		affected := []jsObject{}
 		var priorities []string
 		represented := map[string]bool{}
 		var issueComponents []jsObject
@@ -391,11 +392,8 @@ func formatJira(d extBoard) any {
 			} else {
 				labels = append(labels, label)
 				if name, ok := strings.CutPrefix(label, "priority:"); ok {
-					switch name {
-					case "Highest", "High", "Medium", "Low", "Lowest", "Blocker", "Critical", "Major", "Minor", "Trivial":
-						if !slices.Contains(priorities, name) {
-							priorities = append(priorities, name)
-						}
+					if name != "" && strings.TrimLeftFunc(name, unicode.IsSpace) == name && !slices.Contains(priorities, name) {
+						priorities = append(priorities, name)
 					}
 				}
 			}
@@ -403,7 +401,6 @@ func formatJira(d extBoard) any {
 		if len(fixVersions) != 0 {
 			f.set("fixVersions", fixVersions)
 		}
-		f.set("labels", labels)
 		if len(issueComponents) > 0 {
 			f.set("components", issueComponents)
 		}
@@ -413,9 +410,11 @@ func formatJira(d extBoard) any {
 		if id, name := strOf(i.JiraSourcePriority["id"]), strOf(i.JiraSourcePriority["name"]); id != "" && name != "" {
 			f.set("priority", jsObject{{"id", id}, {"name", name}})
 		}
-		if len(affected) > 0 {
-			f.set("versions", affected)
+		if name := strOf(jsGet(jsGet(f, "priority"), "name")); name != "" {
+			labels = slices.DeleteFunc(labels, func(label string) bool { return label == "priority:"+name })
 		}
+		f.set("labels", labels)
+		f.set("versions", affected)
 		f.set("duedate", jsOptional(i.DueAt))
 		f.set("resolutiondate", jsOptional(i.EndAt))
 		f.set("updated", jsOptional(i.ModifiedAt))
@@ -498,7 +497,9 @@ func formatJira(d extBoard) any {
 				author.set("displayName", jsOptional(c.DisplayName))
 				o := jsObject{}
 				o.set("body", c.Text)
-				o.set("author", author)
+				if c.Author != "" || c.DisplayName != "" {
+					o.set("author", author)
+				}
 				o.set("created", jsOptional(c.Date))
 				o.set("wekanCommentId", jsOptional(c.ID))
 				o.set("wekanParentId", jsOptional(c.ParentID))
@@ -540,7 +541,9 @@ func formatJira(d extBoard) any {
 			issue.set("wekanPastSprints", pastSprints)
 		}
 		issue.set("key", keys[i.CardID])
-		issue.set("wekanListName", jsOptional(i.ListTitle))
+		if i.ListTitle != "" && i.ListTitle != jsGet(status, "name") {
+			issue.set("wekanListName", i.ListTitle)
+		}
 		if len(i.Watchers) > 0 {
 			watchers := make([]jsObject, 0, len(i.Watchers))
 			for _, name := range i.Watchers {
