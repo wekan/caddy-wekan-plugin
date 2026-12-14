@@ -300,7 +300,7 @@ func (s *Server) scrumPage(w http.ResponseWriter, r *http.Request, u *User) {
 }
 
 func boardViewAudience(b *Board, u *User) string {
-	if b.Permission == "public" && (u == nil || !b.MemberOf(u.ID)) {
+	if b.Permission == "public" && (u == nil || !b.MemberOf(u.ID)) { // not a write: selects the public board view audience
 		return "public"
 	}
 	return "private"

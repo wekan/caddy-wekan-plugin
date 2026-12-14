@@ -96,8 +96,14 @@ func TestEveryCardWriteAsksTheList(t *testing.T) {
 			}
 			// A route that creates cards in a list asks THAT list itself - a
 			// check of some other card (a link's source) is not it.
-			if strings.HasSuffix(pattern, "/cards") || strings.HasSuffix(pattern, "/cards/bulk") || strings.HasSuffix(pattern, "/ics") {
+			if strings.HasSuffix(pattern, "/cards") || (m[1] == "POST" && strings.HasSuffix(pattern, "/cards/bulk")) || strings.HasSuffix(pattern, "/ics") {
 				ok = strings.Contains(b, "refuseInList(")
+			}
+			// Bulk edit delegates each entry to the same guarded single-card writer.
+			if handler == "apiBulkEditCards" {
+				ok = strings.Contains(b, "s.bulkCardEdit(") &&
+					strings.Contains(body("bulkCardEdit"), "s.apiEditCard(") &&
+					strings.Contains(body("apiEditCard"), "refuseInList(")
 			}
 			if !ok {
 				t.Errorf("negative: %s %s (%s, %s) does not ask the card's list", m[1], m[2], handler, f)
@@ -148,6 +154,21 @@ func TestListLock(t *testing.T) {
 		if code := call(t, tc.method, tc.url, bt, tc.body, nil); code != 403 {
 			t.Errorf("negative: %s %s answers %d, not 403", tc.method, strings.TrimPrefix(tc.url, api), code)
 		}
+	}
+	var bulk struct {
+		Results []struct {
+			Status int
+		}
+	}
+	var openCard struct{ Revision string }
+	if code := call(t, "GET", api+"/lists/"+rb.List+"/cards/"+rb.Card, bt, "", &openCard); code != http.StatusOK || openCard.Revision == "" {
+		t.Fatalf("read the open card revision: %d", code)
+	}
+	code := call(t, "PUT", api+"/cards/bulk", bt,
+		`[{"cardId":"`+lc.ID+`","fields":{"title":"Hacked"}},{"cardId":"`+rb.Card+`","revision":"`+openCard.Revision+`","fields":{"title":"Allowed"}}]`, &bulk)
+	if code != http.StatusOK || len(bulk.Results) != 2 ||
+		bulk.Results[0].Status != http.StatusForbidden || bulk.Results[1].Status != http.StatusOK {
+		t.Fatalf("bulk edit should refuse the locked card and update the open card: %d %+v", code, bulk.Results)
 	}
 	var c Card
 	_ = w.db.Collection("cards").FindOne(ctx, bson.M{"_id": lc.ID}).Decode(&c)

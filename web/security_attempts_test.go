@@ -278,6 +278,24 @@ func TestNoUnguardedMapKeyPath(t *testing.T) {
 		"bots.go":                      "bot.<kind>: a webhook event name, not a database path",
 		"import_attachments.go":        "import.<source>.attachment: a Problems source, not a database path",
 	}
+	guarded := map[string]map[string]string{
+		"attachment_objects.go": {
+			`"versions.original.meta." + provider + "FileId"`: `if !isObjectStorage(original.Storage)`,
+		},
+		"attachments.go": {
+			`withoutCard["meta."+field+"Id"]`: `range []string{"swimlane", "list"}`,
+		},
+		"card_flow.go": {
+			`path := "flow.wsjf." + choice.Key`: `range wsjfParts`,
+		},
+		"invitations.go": {
+			`"profile.notifications." + indexText + ".activity"`: `index >= 0 && strconv.Itoa(index) == indexText`,
+		},
+		"methods.go": {
+			`set["poker."+card[0]]`:         `range pokerFields`,
+			`field = "profile.boardViews."`: `s.refuseMapKeys(r, u, "setBoardView", boardID)`,
+		},
+	}
 	files, _ := filepath.Glob("*.go")
 	built := regexp.MustCompile(`"[A-Za-z_]+\.[A-Za-z_.]*"\s*\+\s*[A-Za-z]`)
 	for _, f := range files {
@@ -299,7 +317,14 @@ func TestNoUnguardedMapKeyPath(t *testing.T) {
 				(f == "shop_settings.go" && (strings.Contains(line, `set["shopSettings."+picker.Key]`) || strings.Contains(line, `set["shopSettings."+key]`))) {
 				continue
 			}
-			if _, ok := fixed[f]; !ok {
+			allowed := false
+			for path, guard := range guarded[f] {
+				if strings.Contains(line, path) && strings.Contains(string(b), guard) {
+					allowed = true
+					break
+				}
+			}
+			if _, ok := fixed[f]; !ok && !allowed {
 				t.Errorf("%s builds a database path from a value: %s - guard it with refuseMapKeys, or list why it is fixed", f, strings.TrimSpace(line))
 			}
 		}
