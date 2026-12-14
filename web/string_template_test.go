@@ -792,3 +792,11 @@ func TestTemplateWideGroupedAlternatives(t *testing.T) {
 		t.Fatalf("got %q, ok=%t", got, ok)
 	}
 }
+
+func TestTemplateRegexWideLazyNullableRangeWithRequiredIterations(t *testing.T) {
+	value := strings.Repeat("a", 1199) + "A!"
+	got, ok := templateRegexReplace(value, "^(?:(?<last>a{600})?){2,1200}?!$", "i", "[$<last>]")
+	if want := "[" + value[600:1200] + "]"; !ok || got != want {
+		t.Fatalf("got %q with success %v, want %q", got, ok, want)
+	}
+}
