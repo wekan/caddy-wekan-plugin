@@ -332,7 +332,7 @@ func (si *scopedImporter) importLists(ctx context.Context) error {
 		id := randomID()
 		doc := bson.M{"_id": id, "archived": false, "boardId": si.board.ID, "createdAt": now, "updatedAt": now, "title": title, "sort": sorts[created], // inserted, not a filter
 
-			"type": "list", "swimlaneId": ""}
+			"type": "list", "swimlaneId": "", "syncCredentialIncarnation": randomID()}
 		if c := rowStr(l, "color"); c != "" {
 			doc["color"] = c
 		}
