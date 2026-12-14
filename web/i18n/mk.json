@@ -1667,6 +1667,7 @@
   "set-estimation": "Постави процена",
   "card-edit-planning-poker": "Такмичење",
   "allowNonBoardMembers": "Дозволи ги сите најавени корисници",
+  "editPokerEndDatePopup-title": "Промени го датумот на завршување на гласањето за планирачки покер",
   "poker-finish": "Затвори",
   "poker-replay": "Понови",
   "poker-eight": "8",

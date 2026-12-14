@@ -1667,6 +1667,7 @@
   "set-estimation": "Cakto vlerësimin",
   "card-edit-planning-poker": "Redakto Planning Poker",
   "allowNonBoardMembers": "Lejo të gjithë përdoruesit e identifikuar",
+  "editPokerEndDatePopup-title": "Ndrysho datën e përfundimit të votimit Planning Poker",
   "poker-finish": "Përfundo",
   "poker-replay": "Luaj përsëri",
   "poker-eight": "8",

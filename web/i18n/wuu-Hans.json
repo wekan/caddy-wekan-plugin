@@ -1667,6 +1667,7 @@
   "set-estimation": "设定预估",
   "card-edit-planning-poker": "编辑规划扑克",
   "allowNonBoardMembers": "允许所有登录用户",
+  "editPokerEndDatePopup-title": "修改规划扑克投票结束日期",
   "poker-finish": "结束",
   "poker-replay": "重新来一趟",
   "poker-eight": "8",

@@ -1667,6 +1667,7 @@
   "set-estimation": "ခန့်မှန်းချက် သတ်မှတ်ရန်",
   "card-edit-planning-poker": "Planning Poker ပြင်ရန်",
   "allowNonBoardMembers": "ဝင်ရောက်ထားသော အသုံးပြုသူအားလုံးကို ခွင့်ပြုရန်",
+  "editPokerEndDatePopup-title": "Planning Poker မဲပေးမှုပြီးဆုံးရက် ပြောင်းရန်",
   "poker-finish": "ပြီးဆုံးရန်",
   "poker-replay": "ပြန်ကစားရန်",
   "poker-eight": "8",

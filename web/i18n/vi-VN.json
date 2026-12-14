@@ -1667,6 +1667,7 @@
   "set-estimation": "Đặt ước lượng",
   "card-edit-planning-poker": "Sửa Planning Poker",
   "allowNonBoardMembers": "Cho phép tất cả người dùng đã đăng nhập",
+  "editPokerEndDatePopup-title": "Đổi ngày kết thúc bỏ phiếu Planning Poker",
   "poker-finish": "Kết thúc",
   "poker-replay": "Chơi lại",
   "poker-eight": "8",

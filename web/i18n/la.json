@@ -1667,6 +1667,7 @@
   "set-estimation": "Constitue aestimationem",
   "card-edit-planning-poker": "Muta Planning Poker",
   "allowNonBoardMembers": "Permitte omnibus usoribus qui ingressi sunt",
+  "editPokerEndDatePopup-title": "Muta diem finis suffragii Planning Poker",
   "poker-finish": "Perfice",
   "poker-replay": "Repete",
   "poker-eight": "8",

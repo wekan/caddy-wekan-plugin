@@ -1667,6 +1667,7 @@
   "set-estimation": "Бағалауды орнату",
   "card-edit-planning-poker": "Planning Poker-ді өзгерту",
   "allowNonBoardMembers": "Жүйеге кірген барлық пайдаланушыларға рұқсат беру",
+  "editPokerEndDatePopup-title": "Planning Poker дауыс беруінің аяқталу күнін өзгерту",
   "poker-finish": "Аяқтау",
   "poker-replay": "Қайта ойнау",
   "poker-eight": "8",

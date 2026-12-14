@@ -1667,6 +1667,7 @@
   "set-estimation": "Баалоону коюу",
   "card-edit-planning-poker": "Planning Poker өзгөртүү",
   "allowNonBoardMembers": "Кирген бардык колдонуучуларга уруксат берүү",
+  "editPokerEndDatePopup-title": "Planning Poker добуш берүүсүнүн аяктоо күнүн өзгөртүү",
   "poker-finish": "Аяктоо",
   "poker-replay": "Кайра ойнотуу",
   "poker-eight": "8",

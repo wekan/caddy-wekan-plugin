@@ -1667,6 +1667,7 @@
   "set-estimation": "Fijar estimación",
   "card-edit-planning-poker": "Editar el Planning Poker",
   "allowNonBoardMembers": "Permitir totz os usuarios autentificados",
+  "editPokerEndDatePopup-title": "Cambiar la calendata final de voto d'o Planning Poker",
   "poker-finish": "Finalizado",
   "poker-replay": "Reproducir",
   "poker-eight": "8",

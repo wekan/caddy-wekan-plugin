@@ -1667,6 +1667,7 @@
   "set-estimation": "Бәяләмә кую",
   "card-edit-planning-poker": "Планлаштыру покерын үзгәртү",
   "allowNonBoardMembers": "Кергән барлык кулланучыларга рөхсәт итү",
+  "editPokerEndDatePopup-title": "Планлаштыру покерында тавыш бирүнең тәмамлану датасын үзгәртү",
   "poker-finish": "Тәмамлау",
   "poker-replay": "Кабат уйнау",
   "poker-eight": "8",

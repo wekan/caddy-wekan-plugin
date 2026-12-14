@@ -1667,6 +1667,7 @@
   "set-estimation": "Pane arvoi",
   "card-edit-planning-poker": "Vajehta planan poker",
   "allowNonBoardMembers": "Laske kaik sistemaha tulnuded kävutajile",
+  "editPokerEndDatePopup-title": "Vajehta planan pokeran änestamižen lopun päivmär",
   "poker-finish": "Lopta",
   "poker-replay": "Tošta",
   "poker-eight": "8",

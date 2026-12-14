@@ -1667,6 +1667,7 @@
   "set-estimation": "Stilla mat",
   "card-edit-planning-poker": "Breyta Planning Poker",
   "allowNonBoardMembers": "Leyfa öllum innskráðum notendum",
+  "editPokerEndDatePopup-title": "Breyta lokadegi Planning Poker-atkvæðagreiðslu",
   "poker-finish": "Ljúka",
   "poker-replay": "Spila aftur",
   "poker-eight": "8",

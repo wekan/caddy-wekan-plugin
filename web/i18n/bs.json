@@ -1667,6 +1667,7 @@
   "set-estimation": "Postavi procjenu",
   "card-edit-planning-poker": "Uredi poker za planiranje",
   "allowNonBoardMembers": "Dopusti sve prijavljene korisnike",
+  "editPokerEndDatePopup-title": "Promijeni datum završetka glasanja u pokeru za planiranje",
   "poker-finish": "Završi",
   "poker-replay": "Ponovi",
   "poker-eight": "8",

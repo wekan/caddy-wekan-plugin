@@ -1667,6 +1667,7 @@
   "set-estimation": "تعيين التقدير",
   "card-edit-planning-poker": "تعديل بوكر التخطيط",
   "allowNonBoardMembers": "السماح لجميع المستخدمين الذين سجلوا الدخول",
+  "editPokerEndDatePopup-title": "تغيير تاريخ انتهاء التصويت في بوكر التخطيط",
   "poker-finish": "إنهاء",
   "poker-replay": "إعادة",
   "poker-eight": "8",

@@ -12,6 +12,9 @@ if .Poker
           label
             input.js-poker-allow-guests(type="checkbox")
             |  {{t $.L "allowNonBoardMembers"}}
+          label
+            | {{t $.L "editPokerEndDatePopup-title"}}
+            input.js-poker-setup-end(type="datetime-local")
           button.js-poker-enable(type="button", data-card="{{.Card.ID}}") {{t $.L "card-edit-planning-poker"}}
       if .Poker.CanVote
         form.poker-result(method="post", action="/b/{{.Board.ID}}/cards/{{.Card.ID}}/poker", up-submit, up-target=".board-wrapper")

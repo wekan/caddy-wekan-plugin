@@ -1667,6 +1667,7 @@
   "set-estimation": "অনুমান নির্ধারণ করুন",
   "card-edit-planning-poker": "পরিকল্পনা পোকার সম্পাদনা করুন",
   "allowNonBoardMembers": "প্রবেশ করা সব ব্যবহারকারীকে অনুমতি দিন",
+  "editPokerEndDatePopup-title": "পরিকল্পনা পোকার ভোটের শেষ তারিখ পরিবর্তন করুন",
   "poker-finish": "শেষ করুন",
   "poker-replay": "আবার খেলুন",
   "poker-eight": "8",

@@ -1667,6 +1667,7 @@
   "set-estimation": "Issettja Estimation",
   "card-edit-planning-poker": "Editja Planning Poker",
   "allowNonBoardMembers": "Ħalli lill-utenti kollha li daħlu",
+  "editPokerEndDatePopup-title": "Ibdel id-data tat-tmiem tal-votazzjoni tal-Planning Poker",
   "poker-finish": "Temm",
   "poker-replay": "Erġa’ ilgħab",
   "poker-eight": "8",

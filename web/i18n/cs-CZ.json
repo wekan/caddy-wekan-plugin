@@ -1667,6 +1667,7 @@
   "set-estimation": "Nastavit odhad",
   "card-edit-planning-poker": "Upravit plánovací poker",
   "allowNonBoardMembers": "Povolit všechny přihlášené uživatele",
+  "editPokerEndDatePopup-title": "Změnit datum konce plánovacího pokeru",
   "poker-finish": "Hotovo",
   "poker-replay": "Zopakovat",
   "poker-eight": "8",

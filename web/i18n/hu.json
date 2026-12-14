@@ -1672,6 +1672,7 @@
   "set-estimation": "Becslés beállítása",
   "card-edit-planning-poker": "Tervezőpóker szerkesztése",
   "allowNonBoardMembers": "Minden bejelentkezett felhasználót engedj",
+  "editPokerEndDatePopup-title": "Tervezőpóker szavazás záróidejének szerkesztése",
   "poker-finish": "Vége",
   "poker-replay": "Újrajátszás",
   "poker-eight": "8",

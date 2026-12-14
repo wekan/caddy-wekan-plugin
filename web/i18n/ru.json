@@ -1667,6 +1667,7 @@
   "set-estimation": "Задать оценку",
   "card-edit-planning-poker": "Редактировать покер планирования.",
   "allowNonBoardMembers": "Разрешить всем авторизованным пользователям",
+  "editPokerEndDatePopup-title": "Изменить дату окончания голосования покера планирования.",
   "poker-finish": "Закончить",
   "poker-replay": "Переиграть",
   "poker-eight": "8",

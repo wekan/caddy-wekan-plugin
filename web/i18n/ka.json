@@ -1667,6 +1667,7 @@
   "set-estimation": "შეფასების დაყენება",
   "card-edit-planning-poker": "Planning Poker-ის რედაქტირება",
   "allowNonBoardMembers": "ყველა შესული მომხმარებლის დაშვება",
+  "editPokerEndDatePopup-title": "Planning Poker-ის ხმის მიცემის დასრულების თარიღის შეცვლა",
   "poker-finish": "დასრულება",
   "poker-replay": "თავიდან",
   "poker-eight": "8",

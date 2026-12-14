@@ -1667,6 +1667,7 @@
   "set-estimation": "Ustaw Estymację",
   "card-edit-planning-poker": "Edytuj Planning Pokera",
   "allowNonBoardMembers": "Pozwól wszystkim zalogowanym użytkownikom",
+  "editPokerEndDatePopup-title": "Zmień datę końcową głosowania w Planning Pokerze",
   "poker-finish": "Koniec",
   "poker-replay": "Uruchom ponownie",
   "poker-eight": "8",

@@ -1667,6 +1667,7 @@
   "set-estimation": "ཚོད་རྩིས་སྒྲིག",
   "card-edit-planning-poker": "འཆར་འགོད་པོ་ཀར་རྩོམ་སྒྲིག",
   "allowNonBoardMembers": "ཐོ་འཇུག་བྱས་པའི་སྤྱོད་མཁན་ཚང་མར་ཆོག་མཆན་སྤྲོད།",
+  "editPokerEndDatePopup-title": "འཆར་འགོད་པོ་ཀར་འོས་ཤོག་མཇུག་སྒྲིལ་ཚེས་བསྒྱུར།",
   "poker-finish": "མཇུག་སྒྲིལ།",
   "poker-replay": "སླར་རྩེ།",
   "poker-eight": "8",

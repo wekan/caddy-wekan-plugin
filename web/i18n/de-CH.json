@@ -1672,6 +1672,7 @@
   "set-estimation": "Schätzung vornehmen",
   "card-edit-planning-poker": "Planning Poker bearbeiten",
   "allowNonBoardMembers": "Alle eingeloggte Nutzer erlauben",
+  "editPokerEndDatePopup-title": "Ende-Datum dieses Planning Poker ändern",
   "poker-finish": "Beenden",
   "poker-replay": "Wiederholen",
   "poker-eight": "8",

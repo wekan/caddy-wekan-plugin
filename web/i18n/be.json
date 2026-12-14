@@ -1667,6 +1667,7 @@
   "set-estimation": "Задаць ацэнку",
   "card-edit-planning-poker": "Рэдагаваць Planning Poker",
   "allowNonBoardMembers": "Дазволіць усім карыстальнікам, якія ўвайшлі",
+  "editPokerEndDatePopup-title": "Змяніць дату заканчэння галасавання Planning Poker",
   "poker-finish": "Завяршыць",
   "poker-replay": "Паўтарыць",
   "poker-eight": "8",
