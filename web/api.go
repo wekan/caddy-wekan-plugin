@@ -984,7 +984,7 @@ func (s *Server) apiEditCard(w http.ResponseWriter, r *http.Request, u *User) {
 	}
 	s.recordEntityUpdate(ctx, u.ID, "card", raw, saved, update)
 	if ctx.Value(bulkCardFieldsKey{}) != nil {
-		s.activity(ctx, u.ID, "editCard", bson.M{"boardId": b.ID, "cardId": c.ID, "listId": saved["listId"], "swimlaneId": saved["swimlaneId"]})
+		s.activity(ctx, u.ID, "editCard", bson.M{"boardId": b.ID, "cardId": c.ID, "listId": saved["listId"], "swimlaneId": saved["swimlaneId"]}) // document, not a filter
 	}
 	for _, kind := range cardDateKinds {
 		if value, changed := set[kind.Field]; changed || unset[kind.Field] != nil {

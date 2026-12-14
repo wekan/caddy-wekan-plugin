@@ -712,7 +712,7 @@ func (s *Server) boardListCounters(ctx context.Context, b *Board, u *User) []boa
 	}
 	rows, err := s.db.Collection("cards").Aggregate(ctx, mongo.Pipeline{
 		bson.D{{Key: "$match", Value: match}},
-		bson.D{{Key: "$group", Value: bson.M{"_id": "$listId", "count": bson.M{"$sum": 1}}}},
+		bson.D{{Key: "$group", Value: bson.M{"_id": "$listId", "count": bson.M{"$sum": 1}}}}, // document, not a filter
 	})
 	if err != nil {
 		return nil
@@ -1180,7 +1180,7 @@ func (s *Server) boardPage(w http.ResponseWriter, r *http.Request, u *User) {
 				ids = append(ids, value)
 			} else {
 				var user User
-				if s.db.Collection("users").FindOne(r.Context(), bson.M{"username": value}).Decode(&user) == nil && b.MemberOf(user.ID) {
+				if s.db.Collection("users").FindOne(r.Context(), bson.M{"username": eq(value)}).Decode(&user) == nil && b.MemberOf(user.ID) {
 					ids = append(ids, user.ID)
 				}
 			}

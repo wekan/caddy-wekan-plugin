@@ -133,7 +133,7 @@ func (s *Server) methodWipLimitGroup(action string) methodFunc {
 				if !ok || len(values) < 2 {
 					return nil, badLists
 				}
-				ids := make([]string, 0, len(values))
+				ids := make(bson.A, 0, len(values))
 				seen := map[string]bool{}
 				for _, value := range values {
 					id, ok := value.(string)
@@ -143,7 +143,7 @@ func (s *Server) methodWipLimitGroup(action string) methodFunc {
 					seen[id] = true
 					ids = append(ids, id)
 				}
-				count, err := s.db.Collection("lists").CountDocuments(ctx, bson.M{"_id": bson.M{"$in": ids},
+				count, err := s.db.Collection("lists").CountDocuments(ctx, bson.M{"_id": dbIn(ids),
 					"boardId": eq(boardID), "archived": bson.M{"$ne": true}, "deletedAt": nil})
 				if err != nil {
 					return nil, err

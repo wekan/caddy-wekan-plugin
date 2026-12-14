@@ -338,7 +338,7 @@ func (g *generalImport) storeJiraClosedSprints(boardID string, cards []string, s
 			value["cards"], value["totalEstimate"], value["missingEstimates"], value["partial"] = data, storedNum(total), int32(missing), true
 			return g.s.storeScrumSnapshot(g.ctx, boardID, id, kind, value)
 		}
-		row := bson.M{"_id": id, "boardId": boardID, "name": sprint.name, "goal": sprint.goal, "state": "closed",
+		row := bson.M{"_id": id, "boardId": boardID, "name": sprint.name, "goal": sprint.goal, "state": "closed", // document, not a filter
 			"revision": int32(1), "incarnation": randomID(), "createdBy": g.u.ID, "updatedBy": g.u.ID,
 			"createdAt": g.now, "updatedAt": g.now, "provenance": bson.M{"system": "jira", "recordId": sprint.id}}
 		if sprint.wekanRecordID != "" {

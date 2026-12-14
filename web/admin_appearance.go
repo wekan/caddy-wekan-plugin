@@ -95,7 +95,7 @@ func (s *Server) saveBoardPolicySetting(w http.ResponseWriter, r *http.Request, 
 		return
 	}
 	_, err := s.db.Collection("tableVisibilityModeSettings").UpdateOne(r.Context(),
-		bson.M{"_id": id},
+		bson.M{"_id": eq(id)},
 		bson.M{"$set": bson.M{"booleanValue": r.PostForm.Get(field) == "on", "modifiedAt": time.Now().UTC()}},
 		options.UpdateOne().SetUpsert(true))
 	if err != nil {

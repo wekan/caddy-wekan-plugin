@@ -65,7 +65,7 @@ func (s *Server) softRemoveList(ctx context.Context, u *User, list bson.M) (stri
 		bson.M{"$set": softDeleteSet(u.ID, batch, at)}); err != nil {
 		return batch, true, err
 	}
-	s.activity(ctx, u.ID, "removeList", bson.M{"boardId": boardID, "listId": listID, "title": list["title"]})
+	s.activity(ctx, u.ID, "removeList", bson.M{"boardId": boardID, "listId": listID, "title": list["title"]}) // document, not a filter
 	s.recordHistory(ctx, historyChange{BoardID: boardID, SwimlaneID: list["swimlaneId"], ListID: listID, EntityType: "list", EntityID: listID,
 		Group: "lifecycle", ChangeType: "removed", PreviousContent: map[string]any{"deleted": false, "deleteBatchId": batch},
 		NewContent: map[string]any{"deleted": true, "deletedAt": at, "deleteBatchId": batch}, UserID: u.ID, BatchID: batch})
@@ -104,7 +104,7 @@ func (s *Server) methodListSoftRemove(r *http.Request, u *User, args []json.RawM
 		return nil, err
 	}
 	if !removed {
-		if err := s.db.Collection("lists").FindOne(ctx, bson.M{"_id": eq(listID), "boardId": docString(list, "boardId")}).Decode(&list); err != nil {
+		if err := s.db.Collection("lists").FindOne(ctx, bson.M{"_id": eq(listID), "boardId": eq(docString(list, "boardId"))}).Decode(&list); err != nil {
 			return nil, err
 		}
 		return map[string]any{"deleted": list["deletedAt"] != nil, "batchId": list["deleteBatchId"]}, nil
@@ -200,7 +200,7 @@ func (s *Server) currentHistoryContent(ctx context.Context, row map[string]any) 
 	}
 	if docString(row, "entityType") == "checklist" && docString(historyViewContent(row), "field") == "checklistCard" {
 		checklist := s.findDoc(ctx, "checklists", bson.M{"_id": eq(docString(row, "entityId")),
-			"boardId": bson.M{"$in": bson.A{docString(row, "boardId"), nil}}})
+			"boardId": bson.M{"$in": bson.A{queryText(docString(row, "boardId")), nil}}})
 		if cardID := docString(checklist, "cardId"); cardID != "" {
 			return historyContent("checklistCard", cardID, true)
 		}
@@ -208,7 +208,7 @@ func (s *Server) currentHistoryContent(ctx context.Context, row map[string]any) 
 	}
 	if docString(row, "entityType") == "checklistItem" && docString(historyViewContent(row), "field") == "checklistPosition" {
 		item := s.findDoc(ctx, "checklistItems", bson.M{"_id": eq(docString(row, "entityId")),
-			"boardId": bson.M{"$in": bson.A{docString(row, "boardId"), nil}}})
+			"boardId": bson.M{"$in": bson.A{queryText(docString(row, "boardId")), nil}}})
 		if item != nil {
 			return map[string]any{"field": "checklistPosition", "value": map[string]any{
 				"cardId": item["cardId"], "checklistId": item["checklistId"], "sort": item["sort"],
@@ -1328,11 +1328,11 @@ func (s *Server) replayChecklistLifecycle(ctx context.Context, row, content map[
 	}
 	// Insert the checklist last so readers cannot see a partially restored checklist.
 	coll := s.db.Collection("checklistItems")
-	inserted := make([]any, 0, len(items))
+	inserted := make(bson.A, 0, len(items))
 	complete := false
 	defer func() {
 		if !complete && len(inserted) != 0 {
-			_, _ = coll.DeleteMany(context.WithoutCancel(ctx), bson.M{"_id": bson.M{"$in": inserted}, "checklistId": eq(id)})
+			_, _ = coll.DeleteMany(context.WithoutCancel(ctx), bson.M{"_id": dbIn(inserted), "checklistId": eq(id)})
 		}
 	}()
 	for _, item := range items {
@@ -1415,7 +1415,7 @@ func checklistRestoreDocument(saved map[string]any, id, boardID, cardID string) 
 	if strings.TrimSpace(title) == "" || !ok || math.IsNaN(sort) || math.IsInf(sort, 0) {
 		return nil
 	}
-	doc := bson.M{"_id": id, "boardId": boardID, "cardId": cardID, "title": title, "sort": sort, "modifiedAt": time.Now().UTC()}
+	doc := bson.M{"_id": id, "boardId": boardID, "cardId": cardID, "title": title, "sort": sort, "modifiedAt": time.Now().UTC()} // document, not a filter
 	for _, field := range []string{"createdAt", "dueAt"} {
 		if stamp, err := time.Parse(time.RFC3339Nano, docString(saved, field)); err == nil {
 			doc[field] = stamp.UTC()
@@ -1443,7 +1443,7 @@ func (s *Server) replayChecklistItemLifecycle(ctx context.Context, row, content 
 	if !ok || math.IsNaN(sort) || math.IsInf(sort, 0) {
 		return false
 	}
-	item := bson.M{"_id": id, "boardId": boardID, "cardId": cardID, "checklistId": checklistID,
+	item := bson.M{"_id": id, "boardId": boardID, "cardId": cardID, "checklistId": checklistID, // document, not a filter
 		"title": title, "sort": sort, "isFinished": doc["isFinished"] == true, "modifiedAt": time.Now().UTC()}
 	for _, field := range []string{"createdAt", "dueAt"} {
 		if stamp, err := time.Parse(time.RFC3339Nano, docString(doc, field)); err == nil {

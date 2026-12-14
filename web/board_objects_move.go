@@ -260,7 +260,7 @@ func (s *Server) methodMoveBoardObjects(r *http.Request, u *User, args []json.Ra
 			return nil
 		}
 		oldList, oldLane := docString(card, "listId"), docString(card, "swimlaneId")
-		fields := bson.M{"swimlaneId": laneID, "listId": listID, "modifiedAt": now}
+		fields := bson.M{"swimlaneId": laneID, "listId": listID, "modifiedAt": now} // document, not a filter
 		if oldList != listID {
 			fields["listEnteredAt"] = now
 		}

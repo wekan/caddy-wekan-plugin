@@ -84,10 +84,11 @@ func (s *Server) apiBoardMembers(w http.ResponseWriter, r *http.Request, u *User
 	}
 	ids := make([]string, 0, len(board.Members))
 	for _, m := range board.Members {
-		ids = append(ids, m.UserID)
+		ids = append(ids, queryText(m.UserID))
 	}
 	users := make(map[string]identity, len(ids))
-	cur, err := s.db.Collection("users").Find(ctx, bson.M{"_id": bson.M{"$in": ids}},
+	in := bson.M{"$in": ids}
+	cur, err := s.db.Collection("users").Find(ctx, bson.M{"_id": in},
 		options.Find().SetProjection(bson.M{"username": 1, "profile.fullname": 1, "profile.initials": 1}))
 	if err == nil {
 		var docs []struct {

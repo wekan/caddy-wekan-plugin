@@ -691,7 +691,7 @@ func (si *scopedImporter) importCards(ctx context.Context) error {
 		if si.source == "openproject-scoped" && si.want.has("dates") {
 			if value, ok := c["openProjectOriginalUpdated"].(string); ok && fieldMap["openProjectOriginalUpdated"] != "" {
 				values, _ := doc["customFields"].(bson.A)
-				doc["customFields"] = append(values, bson.M{"_id": fieldMap["openProjectOriginalUpdated"], "value": value})
+				doc["customFields"] = append(values, bson.M{"_id": fieldMap["openProjectOriginalUpdated"], "value": value}) // document, not a filter
 			}
 		}
 		if _, err := si.s.db.Collection("cards").InsertOne(ctx, doc); err != nil {
@@ -831,7 +831,7 @@ func (si *scopedImporter) customFieldMap(ctx context.Context) (map[string]string
 						local := byName[title]
 						if local == "" && si.board.AdminOf(si.u.ID) && len(cdList(plain(d["boardIds"]))) == 1 {
 							local = randomID()
-							merged = append(merged, bson.M{"_id": local, "name": title})
+							merged = append(merged, bson.M{"_id": local, "name": title}) // document, not a filter
 							byName[title] = local
 						}
 						options[strOf(cdGet(row, "_id"))] = local
@@ -1026,7 +1026,7 @@ func (si *scopedImporter) importComments(ctx context.Context) error {
 		if id == "" {
 			id = randomID()
 		}
-		row := bson.M{"_id": id, "boardId": si.board.ID, "cardId": cardID,
+		row := bson.M{"_id": id, "boardId": si.board.ID, "cardId": cardID, // document, not a filter
 			"text": rowStr(c, "text"), "userId": si.u.ID, "createdAt": now, "modifiedAt": now}
 		if parent := ids[[2]string{sourceCard, rowStr(c, "parentId")}]; parent != "" && parent != id {
 			row["parentId"] = parent

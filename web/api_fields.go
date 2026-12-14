@@ -325,7 +325,7 @@ func (s *Server) apiMutateDropdownItem(w http.ResponseWriter, r *http.Request, u
 		}
 		items[index] = renamedDropdownOption(previous[index].(bson.D), name)
 	}
-	saved, err := s.saveDropdownOptions(ctx, field["_id"], b.ID, previous, items)
+	saved, err := s.saveDropdownOptions(ctx, fieldID, b.ID, previous, items)
 	if err != nil {
 		apiError(w, http.StatusInternalServerError, err.Error())
 		return
@@ -349,8 +349,8 @@ func renamedDropdownOption(option bson.D, name string) bson.D {
 	return append(updated, bson.E{Key: "name", Value: name})
 }
 
-func (s *Server) saveDropdownOptions(ctx context.Context, fieldID any, boardID string, previous, items bson.A) (bool, error) {
-	filter := bson.M{"_id": fieldID, "boardIds": boardID,
+func (s *Server) saveDropdownOptions(ctx context.Context, fieldID, boardID string, previous, items bson.A) (bool, error) {
+	filter := bson.M{"_id": eq(fieldID), "boardIds": eq(boardID),
 		"settings.dropdownItems": bson.M{"$eq": previous}}
 	result, err := s.db.Collection("customFields").UpdateOne(ctx, filter,
 		bson.M{"$set": bson.M{"settings.dropdownItems": items}})

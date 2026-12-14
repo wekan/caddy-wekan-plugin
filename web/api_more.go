@@ -117,7 +117,7 @@ func (s *Server) restListLane(ctx context.Context, boardID string, req map[strin
 	}
 	lane, ok := raw.(string)
 	if !ok || !validID(lane) || s.db.Collection("swimlanes").FindOne(ctx,
-		bson.M{"_id": eq(lane), "boardId": boardID, "archived": false}).Err() != nil {
+		bson.M{"_id": eq(lane), "boardId": eq(boardID), "archived": false}).Err() != nil {
 		return "", true, errors.New("swimlaneId must identify an active swimlane on this board")
 	}
 	return lane, true, nil
@@ -242,7 +242,7 @@ func (s *Server) apiRename(coll string) apiHandler {
 		}
 		if lane != "" && lane != docString(doc, "swimlaneId") {
 			if _, err := s.db.Collection("cards").UpdateMany(r.Context(),
-				bson.M{"boardId": b.ID, "listId": doc["_id"], "swimlaneId": bson.M{"$ne": lane}},
+				bson.M{"boardId": b.ID, "listId": doc["_id"], "swimlaneId": bson.M{"$ne": queryText(lane)}},
 				bson.M{"$set": bson.M{"swimlaneId": lane, "modifiedAt": set["modifiedAt"]}}); err != nil {
 				apiError(w, http.StatusInternalServerError, err.Error())
 				return
@@ -322,7 +322,7 @@ func (s *Server) apiDelete(coll string) apiHandler {
 				apiError(w, http.StatusInternalServerError, err.Error())
 				return
 			}
-			s.activity(ctx, u.ID, "removeSwimlane", bson.M{"boardId": b.ID, "swimlaneId": id, "title": doc["title"]})
+			s.activity(ctx, u.ID, "removeSwimlane", bson.M{"boardId": b.ID, "swimlaneId": id, "title": doc["title"]}) // document, not a filter
 			s.hub.publishFrom(b.ID, "board-changed", r.Header.Get("X-Weddy-Page"))
 		}
 		writeJSON(w, http.StatusOK, map[string]string{"_id": id})

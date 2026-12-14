@@ -109,7 +109,7 @@ func savedCardFilterState(query url.Values) bson.M {
 	return bson.M{
 		"version": 1, "sets": sets, "texts": bson.M{"title": "", "text": text, "lists": "", "advanced": query.Get("advanced")},
 		"labelMode": labelMode, "due": due, "dateRange": dates, "movementDate": movement,
-		"dateRecency": recency, "columnAge": bson.M{"listId": columnList, "days": days},
+		"dateRecency": recency, "columnAge": bson.M{"listId": columnList, "days": days}, // document, not a filter
 	}
 }
 

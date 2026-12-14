@@ -638,7 +638,7 @@ func (g *generalImport) cards(b *Board, tasks []any, columns []string, doc any) 
 			values = append(values, bson.M{"_id": fieldIDs[v.Name], "value": value}) // inserted, not a filter
 		}
 		if updated, ok := jsGet(task, "openProjectOriginalUpdated").(string); ok && sourceUpdatedID != "" {
-			values = append(values, bson.M{"_id": sourceUpdatedID, "value": updated})
+			values = append(values, bson.M{"_id": sourceUpdatedID, "value": updated}) // document, not a filter
 		}
 		if g.jiraEstimateField != "" {
 			if value := jsGet(task, "jira_estimate"); value != nil {
@@ -826,7 +826,7 @@ func (g *generalImport) cards(b *Board, tasks []any, columns []string, doc any) 
 			if commentID == "" {
 				commentID = randomID()
 			}
-			row := bson.M{"_id": commentID, "boardId": b.ID, "cardId": cardID,
+			row := bson.M{"_id": commentID, "boardId": b.ID, "cardId": cardID, // document, not a filter
 				"createdAt": at, "modifiedAt": at, "text": c.Text, "userId": by}
 			if parent := commentIDs[c.Parent]; parent != "" && parent != commentID {
 				row["parentId"] = parent

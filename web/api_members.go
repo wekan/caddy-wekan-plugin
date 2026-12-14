@@ -519,7 +519,7 @@ func (s *Server) bulkCardSelection(w http.ResponseWriter, r *http.Request, u *Us
 	}
 	for _, id := range req.CardIDs {
 		if values, ok := byID[id]; ok {
-			updated = append(updated, bson.M{"_id": id, field: values})
+			updated = append(updated, bson.M{"_id": id, field: values}) // document, not a filter
 		} else {
 			notFound = append(notFound, id)
 		}

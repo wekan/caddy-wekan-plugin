@@ -460,9 +460,9 @@ func (s *Server) transferChecklist(ctx context.Context, id, sourceBoard, sourceC
 	if sourceCard == targetCard {
 		return false, nil
 	}
-	scope := bson.M{"_id": eq(id), "cardId": eq(sourceCard), "boardId": bson.M{"$in": bson.A{sourceBoard, nil}}}
+	scope := bson.M{"_id": eq(id), "cardId": eq(sourceCard), "boardId": bson.M{"$in": bson.A{queryText(sourceBoard), nil}}}
 	now := time.Now().UTC()
-	target := bson.M{"cardId": targetCard, "boardId": targetBoard, "modifiedAt": now}
+	target := bson.M{"cardId": targetCard, "boardId": targetBoard, "modifiedAt": now} // document, not a filter
 	result, err := s.db.Collection("checklists").UpdateOne(ctx, scope, bson.M{"$set": target})
 	if err != nil || result.ModifiedCount != 1 {
 		return false, err
@@ -475,7 +475,7 @@ func (s *Server) transferChecklist(ctx context.Context, id, sourceBoard, sourceC
 	}
 	if err != nil {
 		recovery := context.WithoutCancel(ctx)
-		original := bson.M{"cardId": sourceCard, "boardId": sourceBoard, "modifiedAt": now}
+		original := bson.M{"cardId": sourceCard, "boardId": sourceBoard, "modifiedAt": now} // document, not a filter
 		_, _ = s.db.Collection("checklistItems").UpdateMany(recovery, bson.M{"checklistId": eq(id), "cardId": eq(targetCard), "boardId": eq(targetBoard)},
 			bson.M{"$set": original})
 		_, _ = s.db.Collection("checklists").UpdateOne(recovery, bson.M{"_id": eq(id), "cardId": eq(targetCard), "boardId": eq(targetBoard)},

@@ -50,7 +50,7 @@ func (s *Server) replayBoardLabelHistory(ctx context.Context, u *User, row map[s
 	var update bson.M
 	if direction == "redo" {
 		if existing >= 0 {
-			update = bson.M{"$pull": bson.M{"labels": bson.M{"_id": labelID}}}
+			update = bson.M{"$pull": bson.M{"labels": bson.M{"_id": eq(labelID)}}}
 		}
 		selectedCards["labelIds"] = eq(labelID)
 	} else {

@@ -231,7 +231,7 @@ func (s *Server) boardFilterSelector(ctx context.Context, boardID string, f boar
 	if f.ColumnAgeList != "" {
 		cutoff := time.Now().UTC().AddDate(0, 0, -f.ColumnAgeDays)
 		sel = append(sel, bson.M{"$or": bson.A{
-			bson.M{"listId": bson.M{"$ne": f.ColumnAgeList}},
+			bson.M{"listId": bson.M{"$ne": queryText(f.ColumnAgeList)}},
 			bson.M{"listEnteredAt": nil},
 			bson.M{"listEnteredAt": bson.M{"$gte": cutoff}},
 		}})

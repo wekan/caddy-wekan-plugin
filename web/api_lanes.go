@@ -718,7 +718,7 @@ func (s *Server) moveListTo(ctx context.Context, u *User, b, to *Board, l bson.M
 
 func (s *Server) positionMovedList(ctx context.Context, boardID, id string, position float64) error {
 	lists := s.db.Collection("lists")
-	scope := bson.M{"boardId": boardID, "archived": false, "deletedAt": nil, "_id": bson.M{"$ne": id}}
+	scope := bson.M{"boardId": eq(boardID), "archived": false, "deletedAt": nil, "_id": bson.M{"$ne": queryText(id)}}
 	cur, err := lists.Find(ctx, scope, options.Find().SetSort(bson.D{{Key: "sort", Value: 1}, {Key: "_id", Value: 1}}))
 	if err != nil {
 		return err
@@ -748,13 +748,13 @@ func (s *Server) positionMovedList(ctx context.Context, boardID, id string, posi
 			if i >= index {
 				rank++
 			}
-			if _, err := lists.UpdateOne(ctx, bson.M{"_id": sibling.ID, "boardId": boardID, "archived": false,
+			if _, err := lists.UpdateOne(ctx, bson.M{"_id": sibling.ID, "boardId": eq(boardID), "archived": false,
 				"deletedAt": nil, "sort": sibling.Sort}, bson.M{"$set": bson.M{"sort": rank}}); err != nil {
 				return err
 			}
 		}
 	}
-	_, err = lists.UpdateOne(ctx, bson.M{"_id": id, "boardId": boardID, "archived": false, "deletedAt": nil},
+	_, err = lists.UpdateOne(ctx, bson.M{"_id": eq(id), "boardId": eq(boardID), "archived": false, "deletedAt": nil},
 		bson.M{"$set": bson.M{"sort": sort}})
 	return err
 }
@@ -1009,7 +1009,7 @@ func (s *Server) moveSwimlaneTo(r *http.Request, u *User, b, to *Board, sw bson.
 func (s *Server) ensureSwimlaneAfterMove(ctx context.Context, boardID string) error {
 	lanes := s.db.Collection("swimlanes")
 	for index := 0; ; index++ {
-		err := lanes.FindOne(ctx, bson.M{"boardId": boardID, "archived": bson.M{"$ne": true}}).Err()
+		err := lanes.FindOne(ctx, bson.M{"boardId": eq(boardID), "archived": bson.M{"$ne": true}}).Err()
 		if err == nil {
 			return nil
 		}

@@ -56,7 +56,7 @@ func (s *Server) apiDeleteLabel(w http.ResponseWriter, r *http.Request, u *User)
 		cardIDs = append(cardIDs, card.ID)
 	}
 	res, err := s.db.Collection("boards").UpdateOne(ctx, restRevisionScope(doc, bson.M{"labels": nil}),
-		bson.M{"$pull": bson.M{"labels": bson.M{"_id": id}}})
+		bson.M{"$pull": bson.M{"labels": bson.M{"_id": eq(id)}}})
 	if err != nil {
 		apiError(w, http.StatusInternalServerError, "Could not delete label")
 		return
@@ -74,5 +74,5 @@ func (s *Server) apiDeleteLabel(w http.ResponseWriter, r *http.Request, u *User)
 		PreviousContent: bson.M{"label": label, "index": index, "cardIds": cardIDs},
 	})
 	s.hub.publishFrom(b.ID, "board-changed", r.Header.Get("X-Weddy-Page"))
-	writeJSON(w, http.StatusOK, bson.M{"_id": id})
+	writeJSON(w, http.StatusOK, bson.M{"_id": id}) // document, not a filter
 }
