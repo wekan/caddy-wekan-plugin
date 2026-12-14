@@ -330,6 +330,29 @@ func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	s.mux.ServeHTTP(w, r)
 }
 
+func (s *Server) supportPage(w http.ResponseWriter, r *http.Request, u *User) {
+	var settings struct {
+		Enabled bool   `bson:"supportPageEnabled"`
+		Public  bool   `bson:"supportPagePublic"`
+		Text    string `bson:"supportPageText"`
+	}
+	_ = s.db.Collection("settings").FindOne(r.Context(), bson.M{}).Decode(&settings)
+	lang := languageOf(r, u).Tag
+	message := ""
+	switch {
+	case u == nil && !settings.Public:
+		message = tr(lang, "support-info-only-for-logged-in-users")
+	case !settings.Enabled:
+		message = tr(lang, "support-info-not-added-yet")
+	}
+	w.Header().Set("Cache-Control", "private, no-store")
+	data := map[string]any{"Title": tr(lang, "support"), "User": u, "Message": message}
+	if message == "" {
+		data["SupportText"] = settings.Text
+	}
+	s.render(w, r, "support", http.StatusOK, data)
+}
+
 func (s *Server) healthProbe(w http.ResponseWriter, r *http.Request) {
 	ctx, cancel := context.WithTimeout(r.Context(), 2*time.Second)
 	defer cancel()
@@ -346,6 +369,7 @@ func (s *Server) routes() {
 	static, _ := fs.Sub(staticFiles, "static")
 	m.Handle("GET /static/", http.StripPrefix("/static/", http.FileServerFS(static)))
 	m.HandleFunc("GET /healthz", s.healthProbe)
+	m.HandleFunc("GET /support", s.pageWithGuest(s.supportPage, true))
 	m.HandleFunc("GET /sign-in", s.signInPage)
 	m.HandleFunc("POST /sign-in", s.signIn)
 	m.HandleFunc("POST /logout", s.logout)

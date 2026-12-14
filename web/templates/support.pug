@@ -1,0 +1,6 @@
+main.support-page
+  .support-page-content
+    if .Message
+      | {{.Message}}
+    else
+      .viewer {{viewer .SupportText $.TextPolicy}}
