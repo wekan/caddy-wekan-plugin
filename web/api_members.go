@@ -497,7 +497,34 @@ func (s *Server) bulkCardSelection(w http.ResponseWriter, r *http.Request, u *Us
 		}
 	}
 	s.hub.publishFrom(b.ID, "board-changed", r.Header.Get("X-Weddy-Page"))
-	writeJSON(w, http.StatusOK, map[string]any{"cardIds": req.CardIDs})
+	updated := make([]bson.M, 0, len(req.CardIDs))
+	notFound := make([]string, 0)
+	result, err := cards.Find(r.Context(), filter, options.Find().SetProjection(bson.M{field: 1}))
+	if err != nil {
+		apiError(w, http.StatusInternalServerError, "Could not read updated cards")
+		return
+	}
+	var saved []Card
+	if err := result.All(r.Context(), &saved); err != nil {
+		apiError(w, http.StatusInternalServerError, "Could not read updated cards")
+		return
+	}
+	byID := make(map[string][]string, len(saved))
+	for _, card := range saved {
+		values := card.LabelIDs
+		if members {
+			values = card.Members
+		}
+		byID[card.ID] = append([]string{}, values...)
+	}
+	for _, id := range req.CardIDs {
+		if values, ok := byID[id]; ok {
+			updated = append(updated, bson.M{"_id": id, field: values})
+		} else {
+			notFound = append(notFound, id)
+		}
+	}
+	writeJSON(w, http.StatusOK, map[string]any{"cardIds": req.CardIDs, "updated": updated, "notFound": notFound})
 }
 
 // roles are WeKan's board roles and the member flags each sets.
