@@ -460,6 +460,7 @@ func (s *Server) routes() {
 	s.cardCustomFieldRoutes(m)
 	s.boardAnnouncementRoutes(m)
 	m.HandleFunc("POST /b/{board}/list-counters", s.page(s.saveBoardListCounters))
+	m.HandleFunc("POST /b/{board}/tile-members", s.page(s.saveBoardTileMembers))
 	m.HandleFunc("POST /b/{board}/auto-archive", s.page(s.saveAutoArchiveDays))
 	m.HandleFunc("POST /b/{board}/retrospective", s.page(s.createRetrospective))
 	m.HandleFunc("GET /b/{board}/meeting-features", s.page(s.meetingAvailability))
@@ -771,7 +772,15 @@ func (s *Server) allBoards(w http.ResponseWriter, r *http.Request, u *User) {
 			counters[board.ID] = s.boardListCounters(r.Context(), &board, u)
 		}
 	}
-	s.render(w, r, "boards", http.StatusOK, map[string]any{"Title": tr(languageOf(r, u).Tag, "all-boards"), "User": u, "Boards": boards, "SiteDate": site, "BoardListCounters": counters,
+	members := map[string][]sidebarMember{}
+	if !site.HideBoardMemberList && section != "archive" {
+		for _, board := range boards {
+			if board.AllowsBoardMemberList {
+				members[board.ID] = s.sidebarMembers(r, &board, u)
+			}
+		}
+	}
+	s.render(w, r, "boards", http.StatusOK, map[string]any{"Title": tr(languageOf(r, u).Tag, "all-boards"), "User": u, "Boards": boards, "SiteDate": site, "BoardListCounters": counters, "BoardTileMembers": members,
 		"Sections": sections, "Section": section, "MassExportFormats": exportFormatsForMenu, "ExportDisabled": s.exportDisabled(r.Context()),
 		"ImportDisabled": s.importDisabled(r.Context())})
 }

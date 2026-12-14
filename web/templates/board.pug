@@ -701,6 +701,17 @@
                   input(type="checkbox", name="enabled", value="true")
                 |  {{t $.L "show-card-counter-per-list"}}
               button(type="submit") {{t $.L "save"}}
+        if and .IsBoardAdmin (not .SiteDate.HideBoardMemberList)
+          li
+            form.js-board-tile-members(method="post", action="/b/{{.Board.ID}}/tile-members")
+              h3 {{t $.L "show-at-all-boards-page"}}
+              label
+                if .Board.AllowsBoardMemberList
+                  input(type="checkbox", name="enabled", value="true", checked)
+                else
+                  input(type="checkbox", name="enabled", value="true")
+                |  {{t $.L "show-board_members-avatar"}}
+              button(type="submit") {{t $.L "save"}}
         if .MeetingMenu
           li(data-meeting="standup")
             a.js-open-daily-standup(href="#") {{t $.L "daily-standup"}}

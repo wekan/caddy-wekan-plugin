@@ -783,6 +783,7 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
         productName: form.elements.productName.value,
         hideBoardActivitiesOnAllBoards: form.elements.hideBoardActivities.checked,
         hideCardCounterList: form.elements.hideCardCounters.checked,
+        hideBoardMemberList: form.elements.hideBoardMembers.checked,
         customTopLeftCornerLogoImageUrl: form.elements.headerLogo.value
       }
     }).then(function () {

@@ -7,6 +7,14 @@ import (
 )
 
 func (s *Server) saveBoardListCounters(w http.ResponseWriter, r *http.Request, u *User) {
+	s.saveBoardTileOption(w, r, u, "allowsCardCounterList")
+}
+
+func (s *Server) saveBoardTileMembers(w http.ResponseWriter, r *http.Request, u *User) {
+	s.saveBoardTileOption(w, r, u, "allowsBoardMemberList")
+}
+
+func (s *Server) saveBoardTileOption(w http.ResponseWriter, r *http.Request, u *User, field string) {
 	ctx := r.Context()
 	board, err := s.boardFor(ctx, r.PathValue("board"), u)
 	if err != nil || !board.AdminOf(u.ID) {
@@ -16,7 +24,7 @@ func (s *Server) saveBoardListCounters(w http.ResponseWriter, r *http.Request, u
 	filter := bson.M{"_id": eq(board.ID), "archived": false, "members": bson.M{"$elemMatch": bson.M{
 		"userId": u.ID, "isActive": true, "isAdmin": true,
 	}}}
-	update := bson.M{"$set": bson.M{"allowsCardCounterList": r.FormValue("enabled") == "true"}}
+	update := bson.M{"$set": bson.M{field: r.FormValue("enabled") == "true"}}
 	result, err := s.db.Collection("boards").UpdateOne(ctx, filter, update)
 	if err != nil {
 		http.Error(w, "could not save", http.StatusInternalServerError)

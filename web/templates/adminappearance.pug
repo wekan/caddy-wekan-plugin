@@ -80,6 +80,12 @@
       else
         input(type="checkbox", name="hideCardCounters")
       |  {{t $.L "hide"}} {{t $.L "card-counter-list"}}
+    label
+      if .SiteDate.HideBoardMemberList
+        input(type="checkbox", name="hideBoardMembers", checked)
+      else
+        input(type="checkbox", name="hideBoardMembers")
+      |  {{t $.L "hide"}} {{t $.L "board-member-list"}}
     p.js-admin-login-text-error(hidden, role="alert")
     button(type="submit") {{t $.L "save"}}
   form.js-admin-support(data-setting="{{.SettingID}}")

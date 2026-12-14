@@ -36,6 +36,14 @@
         else
           a.board-list-item(href="/b/{{.ID}}/{{.Slug}}", class="board-color-{{.Color}}", up-follow)
             span.board-list-item-name {{.Title}}
+            if index $.BoardTileMembers .ID
+              .minicard-members
+                each member in (index $.BoardTileMembers .ID)
+                  span.member(title="{{.Username}}")
+                    if .Avatar
+                      img.avatar.avatar-image(src="{{.Avatar}}", alt="{{.Username}}")
+                    else
+                      span.member-initials {{.Username}}
             if index $.BoardListCounters .ID
               .minicard-lists
                 each count in (index $.BoardListCounters .ID)

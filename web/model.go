@@ -352,6 +352,7 @@ type Label struct {
 
 // Board is a document of the boards collection.
 type Board struct {
+	AllowsBoardMemberList bool            `bson:"allowsBoardMemberList"`
 	AllowsCardCounterList bool            `bson:"allowsCardCounterList"`
 	JiraProjectIdentity   bson.M          `bson:"jiraProjectIdentity,omitempty" json:"-"`
 	JiraProjectCategory   bson.M          `bson:"jiraProjectCategory,omitempty" json:"-"`

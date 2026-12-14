@@ -24,6 +24,7 @@ var dateFormats = []string{"YYYY-MM-DD", "DD-MM-YYYY", "MM-DD-YYYY",
 	"YYYY-MM-DD-date-only", "DD-MM-YYYY-date-only", "MM-DD-YYYY-date-only"}
 
 type siteDateFormat struct {
+	HideBoardMemberList bool   `bson:"hideBoardMemberList"`
 	HideCardCounterList bool   `bson:"hideCardCounterList"`
 	HideBoardActivities bool   `bson:"hideBoardActivitiesOnAllBoards"`
 	ProductName         string `bson:"productName"`
