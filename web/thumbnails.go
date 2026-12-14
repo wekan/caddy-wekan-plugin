@@ -350,11 +350,11 @@ func renderThumbnail(r io.Reader, formatHint string, preferWebP bool) ([]byte, s
 			w, h = max(1, w*thumbnailEdge/b.Dy()), thumbnailEdge
 		}
 	}
-	dst := image.NewRGBA(image.Rect(0, 0, w, h))
+	dst := image.NewNRGBA(image.Rect(0, 0, w, h))
 	xdraw.CatmullRom.Scale(dst, dst.Bounds(), src, b, draw.Src, nil)
 	var out bytes.Buffer
 	if preferWebP {
-		if err := webpencode.Encode(&out, dst, webpencode.Options{Quality: 80, Method: 3}); err == nil {
+		if err := webpencode.Encode(&out, dst, webpencode.Options{Quality: 80, Method: 3, Lossless: !dst.Opaque()}); err == nil {
 			return out.Bytes(), "image/webp", nil
 		}
 		out.Reset()
