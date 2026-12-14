@@ -47,6 +47,14 @@ func savedCardFilterState(query url.Values) bson.M {
 		}
 		sets[field] = values
 	}
+	columnList := query.Get("columnAgeList")
+	days := 7
+	if columnList != "" {
+		days = columnAgeDays(query.Get("columnAgeDays"))
+		if !validID(columnList) || days == 0 {
+			return nil
+		}
+	}
 	text := query.Get("text")
 	if presetStringLength(text) > 512 {
 		return nil
@@ -101,7 +109,7 @@ func savedCardFilterState(query url.Values) bson.M {
 	return bson.M{
 		"version": 1, "sets": sets, "texts": bson.M{"title": "", "text": text, "lists": "", "advanced": query.Get("advanced")},
 		"labelMode": labelMode, "due": due, "dateRange": dates, "movementDate": movement,
-		"dateRecency": recency, "columnAge": bson.M{"listId": query.Get("columnAgeList"), "days": max(1, columnAgeDays(query.Get("columnAgeDays")))},
+		"dateRecency": recency, "columnAge": bson.M{"listId": columnList, "days": days},
 	}
 }
 
