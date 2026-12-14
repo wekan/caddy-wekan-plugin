@@ -248,9 +248,10 @@ func historySummary(lang string, row, content map[string]any) string {
 		add(tr(lang, key))
 		return strings.Join(bits, " — ")
 	}
-	if entity == "card" && docString(row, "group") == "dates" {
+	if (entity == "card" && docString(row, "group") == "dates") ||
+		(docString(row, "group") == "lifecycle" && field == "deletedAt" && (entity == "card" || entity == "list" || entity == "swimlane")) {
 		switch field {
-		case "receivedAt", "startAt", "dueAt", "endAt":
+		case "receivedAt", "startAt", "dueAt", "endAt", "deletedAt":
 			before, _ := row["previousContent"].(map[string]any)
 			after, _ := row["newContent"].(map[string]any)
 			if before == nil && after == nil {
