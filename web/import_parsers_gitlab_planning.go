@@ -79,6 +79,9 @@ func gitLabImportPlanning(doc *jsObject, issues, tasks []any) {
 				}
 				description, _ := truncText(jsTrim(strOf(jsGet(source, "description"))), 10000)
 				record := jsObject{{"id", id}, {"recordId", id}, {"name", name}, {"state", state}, {textKey, description}}
+				if iid, err := strconv.ParseInt(jsStr(jsGet(source, "iid")), 10, 54); err == nil && iid > 0 {
+					record.set("gitlabIID", strconv.FormatInt(iid, 10))
+				}
 				start, hasStart := importedDate(startRaw)
 				end, hasEnd := importedDate(endRaw)
 				switch {

@@ -998,6 +998,9 @@ func (g *generalImport) importExternalSprints(boardID string, doc any) error {
 		if recordID != "" {
 			row["provenance"] = bson.M{"system": g.source, "recordId": recordID}
 		}
+		if iid := strOf(jsGet(sprint, "gitlabIID")); g.source == "gitlab" && iid != "" && recordID != "" {
+			row["provenance"].(bson.M)["gitlabIID"] = iid
+		}
 		if record := strOf(jsGet(sprint, "wekanRecordId")); g.source == "jira" && record != "" {
 			row["provenance"] = bson.M{"system": "wekan", "recordId": record}
 		}
@@ -1036,6 +1039,9 @@ func (g *generalImport) importExternalReleases(boardID string, doc any) error {
 			"notes": jsGet(release, "notes"), "revision": int32(1), "incarnation": randomID(),
 			"createdBy": g.u.ID, "updatedBy": g.u.ID, "createdAt": g.now, "updatedAt": g.now,
 			"provenance": bson.M{"system": g.source, "recordId": sourceID}}
+		if iid := strOf(jsGet(release, "gitlabIID")); g.source == "gitlab" && iid != "" {
+			row["provenance"].(bson.M)["gitlabIID"] = iid
+		}
 		if g.source == "jira" {
 			provenance := row["provenance"].(bson.M)
 			if jsGet(release, "system") == "wekan" {

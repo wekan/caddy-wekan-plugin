@@ -1028,7 +1028,12 @@ func gitLabPlanning(rows []map[string]any, sprint bool) map[string]jsObject {
 			id = next
 			next++
 		}
-		fields := jsObject{{"id", id}, {"iid", id}, {"title", strOf(row["name"])}}
+		iid := id
+		source := asM(row["provenance"])
+		if preserved, err := strconv.ParseInt(strOf(source["gitlabIID"]), 10, 54); strOf(source["system"]) == "gitlab" && err == nil && preserved > 0 {
+			iid = preserved
+		}
+		fields := jsObject{{"id", id}, {"iid", iid}, {"title", strOf(row["name"])}}
 		if sprint {
 			code := map[string]int{"active": 2, "closed": 3}[state]
 			if code == 0 {
