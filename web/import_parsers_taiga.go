@@ -415,6 +415,7 @@ func parseTaiga(input any) (jsObject, error) {
 	}
 	var sprints []any
 	seenMilestones := map[string]bool{}
+	slugNames := map[string]string{}
 	for i, milestone := range taigaList(jsGet(dump, "milestones")) {
 		name := jsTrim(taigaStr(jsGet(milestone, "name")))
 		path := "/milestones/" + strconv.Itoa(i)
@@ -427,13 +428,20 @@ func parseTaiga(input any) (jsObject, error) {
 			continue
 		}
 		seenMilestones[name] = true
+		recordID := jsTrim(taigaStr(jsGet(milestone, "slug")))
+		if recordID != "" {
+			if _, exists := slugNames[recordID]; exists {
+				slugNames[recordID] = ""
+			} else {
+				slugNames[recordID] = name
+			}
+		}
 		if jsGet(milestone, "closed") == true {
 			lost(path, "closed sprint \""+name+"\" is not imported: the export has no commitment or close snapshot; its items stay in the backlog")
 			continue
 		}
 		sprint := jsObject{}
 		sprint.set("name", name)
-		recordID := jsTrim(taigaStr(jsGet(milestone, "slug")))
 		if recordID == "" {
 			recordID = name
 		}
@@ -450,6 +458,9 @@ func parseTaiga(input any) (jsObject, error) {
 			}
 		}
 		if milestone := jsTrim(taigaStr(jsGet(item, "milestone"))); milestone != "" {
+			if !seenMilestones[milestone] && slugNames[milestone] != "" {
+				milestone = slugNames[milestone]
+			}
 			if !seenMilestones[milestone] {
 				lost(path+"/milestone", "unknown sprint "+strconv.Quote(milestone)+"; the card stays in the backlog")
 			} else {
