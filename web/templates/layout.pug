@@ -121,6 +121,9 @@ html(lang="{{.L}}", dir="{{if .Lang.RTL}}rtl{{else}}ltr{{end}}", data-browser-la
                 a(href="/", up-follow)
                   i.fa.fa-home
                   |  {{t $.L "all-boards"}}
+              if .SupportEnabled
+                li
+                  a(href="/support") {{t $.L "support"}}
               if .User.IsAdmin
                 li
                   a.js-go-setting(href="/admin/people")

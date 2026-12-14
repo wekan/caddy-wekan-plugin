@@ -293,6 +293,11 @@ func (s *Server) render(w http.ResponseWriter, r *http.Request, page string, sta
 		data["SiteDate"] = s.siteDateFormat(r.Context())
 	}
 	if u != nil {
+		var support struct {
+			Enabled bool `bson:"supportPageEnabled"`
+		}
+		_ = s.db.Collection("settings").FindOne(r.Context(), bson.M{}, options.FindOne().SetProjection(bson.M{"supportPageEnabled": 1})).Decode(&support)
+		data["SupportEnabled"] = support.Enabled
 		data["DateSettings"] = dateSettingsOf(u, lang.Tag)
 		data["Unread"] = s.unreadNotifications(r.Context(), u.ID)
 		data["Drawer"] = s.drawerGroups(r.Context(), u, s.drawerItems(r.Context(), u, lang.Tag), lang.Tag)
