@@ -239,6 +239,11 @@ func (s *Server) replayHistoryRow(ctx context.Context, u *User, row map[string]a
 	field := docString(historyViewContent(row), "field")
 	var setting string
 	switch field {
+	case "checklistPosition":
+		if direction == "restore" {
+			return false, nil
+		}
+		return s.replayChecklistItemPosition(ctx, u, row, direction)
 	case "assigneeId":
 		if docString(row, "entityType") != "checklistItem" || docString(row, "group") != "checklists" {
 			return false, nil
@@ -1280,6 +1285,49 @@ func (s *Server) replayChecklistItemLifecycle(ctx context.Context, row, content 
 	}
 	_, err := s.db.Collection("checklistItems").InsertOne(ctx, item)
 	return err == nil
+}
+
+func (s *Server) replayChecklistItemPosition(ctx context.Context, u *User, row map[string]any, direction string) (bool, error) {
+	if docString(row, "entityType") != "checklistItem" || docString(row, "group") != "checklists" ||
+		!validID(docString(row, "entityId")) {
+		return false, nil
+	}
+	boardID := docString(row, "boardId")
+	board, err := s.historyBoardWrite(ctx, u, boardID)
+	if err != nil {
+		return false, err
+	}
+	positions := make([]bson.M, 0, 2)
+	for _, side := range []string{"previousContent", "newContent"} {
+		snapshot, _ := row[side].(map[string]any)
+		location, _ := snapshot["value"].(map[string]any)
+		cardID, checklistID := docString(location, "cardId"), docString(location, "checklistId")
+		sort, ok := toFloat(location["sort"])
+		if snapshot["field"] != "checklistPosition" || !validID(cardID) || !validID(checklistID) ||
+			!ok || math.IsNaN(sort) || math.IsInf(sort, 0) {
+			return false, nil
+		}
+		var card Card
+		if s.db.Collection("cards").FindOne(ctx, bson.M{"_id": eq(cardID), "boardId": eq(boardID), "deletedAt": nil,
+			"archived": bson.M{"$ne": true}}).Decode(&card) != nil || card.Type == "cardType-linkedCard" ||
+			s.findDoc(ctx, "checklists", bson.M{"_id": eq(checklistID), "cardId": eq(cardID),
+				"boardId": bson.M{"$in": bson.A{boardID, nil}}}) == nil {
+			return false, nil
+		}
+		if !board.WritableIn(ctx, s, u, "write", &card) {
+			return false, &methodError{"not-authorized", "You cannot change both checklists."}
+		}
+		positions = append(positions, bson.M{"cardId": cardID, "checklistId": checklistID, "sort": sort})
+	}
+	from, to := positions[0], positions[1]
+	if direction == "undo" {
+		from, to = to, from
+	}
+	filter := bson.M{"_id": eq(docString(row, "entityId")), "boardId": bson.M{"$in": bson.A{boardID, nil}},
+		"cardId": from["cardId"], "checklistId": from["checklistId"], "sort": from["sort"]}
+	to["modifiedAt"] = time.Now().UTC()
+	result, err := s.db.Collection("checklistItems").UpdateOne(ctx, filter, bson.M{"$set": to})
+	return err == nil && result.ModifiedCount == 1, err
 }
 
 func (s *Server) requireHistoryRowAccess(ctx context.Context, u *User, row map[string]any) error {

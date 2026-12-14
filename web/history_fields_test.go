@@ -277,6 +277,7 @@ func TestCardMoveUndo(t *testing.T) {
 // is recorded (entityUpdateOne), and a sub-entity added or removed is
 // recorded (insertRecorded, deleteOneRecorded) - or listed with why.
 var unrecordedEntityWrites = map[string]string{
+	"history_undo.go:replayChecklistItemPosition:checklistItems":        "replays the recorded checklist item move",
 	"card_checklist_writes.go:moveChecklistItemRecorded:checklistItems": "records the moved item location as one History row",
 	"history_undo.go:replayChecklistLifecycle:checklists":               "replays checklist creation and removal as part of History",
 	"history_undo.go:replayChecklistItemLifecycle:checklistItems":       "replays checklist item creation and removal as part of History",
