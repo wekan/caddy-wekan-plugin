@@ -1314,6 +1314,7 @@ type asanaSection struct {
 }
 
 type asanaTask struct {
+	Subtype      string         `json:"resource_subtype,omitempty"`
 	Dependencies []asanaGID     `json:"dependencies,omitempty"`
 	GID          string         `json:"gid"`
 	Name         string         `json:"name"`
@@ -1390,6 +1391,33 @@ func formatAsana(d extBoard) any {
 		}
 		out.Data = append(out.Data, a)
 	}
+	assignments := map[string][]asanaGID{}
+	for _, item := range d.Items {
+		if item.ReleaseID != "" {
+			assignments[item.ReleaseID] = append(assignments[item.ReleaseID], asanaGID{GID: item.CardID})
+		}
+	}
+	used := map[string]bool{}
+	for _, task := range out.Data {
+		used[task.GID] = true
+	}
+	for _, release := range d.Releases {
+		id := strOf(release["_id"])
+		if len(assignments[id]) == 0 {
+			continue
+		}
+		gid := "release:" + id
+		for used[gid] {
+			gid = "release:" + gid
+		}
+		used[gid] = true
+		out.Data = append(out.Data, asanaTask{GID: gid, Subtype: "milestone",
+			Name: strOf(release["name"]), Notes: strOf(release["notes"]),
+			Completed: release["state"] == "released", CompletedAt: isoDate(release["releasedAt"]),
+			StartOn: isoDate(release["plannedStart"]), DueOn: isoDate(release["plannedEnd"]),
+			Dependencies: assignments[id], Memberships: []asanaSection{}, Tags: []ghLabel{}})
+	}
+
 	return out
 }
 
