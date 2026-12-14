@@ -40,6 +40,12 @@
     p.error.js-admin-minicard-error(role="alert", hidden)
   form.js-admin-login-text(data-setting="{{.SettingID}}")
     label
+      | {{t $.L "custom-login-logo-image-url"}}
+      input(name="loginLogo", value="{{.SiteDate.LoginLogo}}")
+    label
+      | {{t $.L "custom-top-left-corner-logo-image-url"}}
+      input(name="headerLogo", value="{{.SiteDate.HeaderLogo}}")
+    label
       | {{t $.L "text-below-custom-login-logo"}}
       textarea(name="content") {{.SiteDate.LoginText}}
     p.js-admin-login-text-error(hidden, role="alert")
