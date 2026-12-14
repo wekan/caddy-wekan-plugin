@@ -25,6 +25,10 @@ if .Poker
               span.poker-count {{.Count}}
               each voter in .Voters
                 span.poker-voter {{.}}
+        if .Poker.Estimate
+          p.poker-estimate
+            | {{t $.L "scrum-estimate"}}
+            span.poker-estimate-value {{.Poker.Estimate}}
       if .Poker.CanFinish
         button.js-poker-finish(type="button", data-card="{{.Card.ID}}") {{t $.L "poker-finish"}}
       if .Poker.CanReplay
