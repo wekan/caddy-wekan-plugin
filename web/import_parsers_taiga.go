@@ -457,12 +457,21 @@ func parseTaiga(input any) (jsObject, error) {
 				out.set("blocked_reason", reason)
 			}
 		}
-		if milestone := jsTrim(taigaStr(jsGet(item, "milestone"))); milestone != "" {
-			if !seenMilestones[milestone] && slugNames[milestone] != "" {
-				milestone = slugNames[milestone]
+		raw := jsGet(item, "milestone")
+		milestone := jsTrim(taigaStr(raw))
+		reference := milestone
+		if taigaIsObject(raw) {
+			milestone = jsTrim(taigaStr(jsGet(raw, "name")))
+			reference = milestone
+			if slug := jsTrim(taigaStr(jsGet(raw, "slug"))); slug != "" {
+				reference, milestone = slug, slugNames[slug]
 			}
+		} else if !seenMilestones[milestone] && slugNames[milestone] != "" {
+			milestone = slugNames[milestone]
+		}
+		if reference != "" {
 			if !seenMilestones[milestone] {
-				lost(path+"/milestone", "unknown sprint "+strconv.Quote(milestone)+"; the card stays in the backlog")
+				lost(path+"/milestone", "unknown sprint "+strconv.Quote(reference)+"; the card stays in the backlog")
 			} else {
 				out.set("taiga_milestone", milestone)
 			}
