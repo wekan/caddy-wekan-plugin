@@ -5119,17 +5119,44 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     }
   }
 
-  function composerDraftKey(list) {
+  var composerDraftRequests = new Map();
+
+  function composerDraftScope(form) {
+    return [form.elements.listId.value, form.elements.swimlaneId.value, form.elements.position.value];
+  }
+
+  function composerDraftKey(form) {
     var user = document.body.dataset.composerUser;
     if (!user) return '';
     return 'wekan-card-title-draft:' + JSON.stringify([
-      user, list.closest('.board-wrapper').dataset.board, list.dataset.swimlane, list.dataset.list
-    ]);
+      user, form.closest('.board-wrapper').dataset.board
+    ].concat(composerDraftScope(form)));
+  }
+
+  function queueComposerDraft(key, scope, values) {
+    var user = document.body.dataset.composerUser;
+    var pending = composerDraftRequests.get(key) || Promise.resolve();
+    var next = pending.catch(function () {}).then(function () {
+      return callAsync.apply(null, ['cardTitleDraft', user].concat(scope, values));
+    });
+    composerDraftRequests.set(key, next);
+    function done() {
+      if (composerDraftRequests.get(key) === next) composerDraftRequests.delete(key);
+    }
+    next.then(done, done);
+    return next;
+  }
+
+  function saveComposerDraft(form, value) {
+    var key = composerDraftKey(form);
+    if (!key) return;
+    storeSet('sessionStorage', key, value);
+    queueComposerDraft(key, composerDraftScope(form), [value]).catch(function () {});
   }
 
   up.on('input', 'form.js-card-composer textarea.js-card-title', function (event, title) {
-    var key = composerDraftKey(title.closest('.js-list'));
-    if (key) storeSet('sessionStorage', key, title.value);
+    title.form.dataset.draftEdited = '1';
+    saveComposerDraft(title.form, title.value);
   });
 
   function openComposer(list, position) {
@@ -5144,8 +5171,15 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     else body.parentNode.insertBefore(form, body.nextSibling);
     up.hello(form);
     var title = form.elements.title;
-    var key = composerDraftKey(list);
-    if (key) title.value = storeGet('sessionStorage', key) || '';
+    var key = composerDraftKey(form);
+    if (key) {
+      title.value = storeGet('sessionStorage', key) || '';
+      queueComposerDraft(key, composerDraftScope(form), []).then(function (value) {
+        if (!form.isConnected || form.dataset.draftEdited || form.dataset.saving) return;
+        title.value = value;
+        storeSet('sessionStorage', key, value);
+      }).catch(function () {});
+    }
     title.focus();
   }
   document.addEventListener('submit', function (event) {
@@ -5160,7 +5194,8 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     var board = wrapper.dataset.board;
     var list = owner.dataset.list, lane = owner.dataset.swimlane;
     var position = form.querySelector('.js-card-position').value;
-    var draftKey = composerDraftKey(owner);
+    var draftKey = composerDraftKey(form);
+    var draftScope = composerDraftScope(form);
     var submittedTitle = form.elements.title.value;
     form.dataset.saving = '1';
     var failedResponse;
@@ -5171,6 +5206,7 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
         if (!loaded.response.ok) failedResponse = loaded.response;
       }
     }).then(function (result) {
+      if (draftKey) queueComposerDraft(draftKey, draftScope, ['', submittedTitle]).catch(function () {});
       if (draftKey && storeGet('sessionStorage', draftKey) === submittedTitle) {
         try { sessionStorage.removeItem(draftKey); } catch (error) { /* storage unavailable */ }
       }
@@ -5191,7 +5227,7 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
           // Match Go's strings.TrimSpace, including the next-line character.
           return line.replace(/^[\p{White_Space}]+|[\p{White_Space}]+$/gu, '');
         }).filter(Boolean).slice(saved).join('\n');
-        if (draftKey) storeSet('sessionStorage', draftKey, title.value);
+        saveComposerDraft(form, title.value);
         title.focus();
       }
       window.alert(response.text.trim());
