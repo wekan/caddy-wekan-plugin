@@ -1696,10 +1696,10 @@ type pokerCard struct {
 }
 
 type pokerView struct {
-	Question                             string
-	Estimate, Winner                     string
-	CanVote, CanReplay, CanFinish, Ended bool
-	Cards                                []pokerCard
+	Question                                        string
+	Estimate, Winner                                string
+	CanVote, CanReplay, CanFinish, CanEnable, Ended bool
+	Cards                                           []pokerCard
 }
 
 // cardPoker is the card's Planning Poker, nil when it has none or the board
@@ -1717,7 +1717,7 @@ func (s *Server) cardPoker(ctx context.Context, b *Board, u *User, cardID, lang 
 	var c struct {
 		Poker bson.M `bson:"poker"`
 	}
-	if s.db.Collection("cards").FindOne(ctx, bson.M{"_id": eq(cardID)}).Decode(&c) != nil || c.Poker == nil {
+	if s.db.Collection("cards").FindOne(ctx, bson.M{"_id": eq(cardID)}).Decode(&c) != nil {
 		return nil
 	}
 	q, _ := c.Poker["question"].(string)
@@ -1725,6 +1725,9 @@ func (s *Server) cardPoker(ctx context.Context, b *Board, u *User, cardID, lang 
 		q = tr(lang, "poker-question")
 	}
 	if q == "" {
+		if b.AdminOf(u.ID) {
+			return &pokerView{Question: tr(lang, "poker-question"), CanEnable: true}
+		}
 		return nil
 	}
 	expired := false

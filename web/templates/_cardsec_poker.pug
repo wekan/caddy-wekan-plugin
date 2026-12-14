@@ -7,6 +7,8 @@ if .Poker
         |  {{t $.L "poker-question"}}
     .card-details-section(data-section="poker")
       .viewer {{.Poker.Question}}
+      if .Poker.CanEnable
+        button.js-poker-enable(type="button", data-card="{{.Card.ID}}") {{t $.L "card-edit-planning-poker"}}
       if .Poker.CanVote
         form.poker-result(method="post", action="/b/{{.Board.ID}}/cards/{{.Card.ID}}/poker", up-submit, up-target=".board-wrapper")
           each pc in .Poker.Cards
