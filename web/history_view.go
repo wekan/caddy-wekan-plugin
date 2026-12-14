@@ -699,6 +699,21 @@ func (s *Server) renderHistory(w http.ResponseWriter, r *http.Request, u *User, 
 				summary = nameOf(before) + " → " + summary
 			}
 		}
+		if docString(row, "entityType") == "card" && docString(row, "group") == "attachments" &&
+			docString(content, "field") == "coverId" {
+			boardID, cardID := docString(row, "boardId"), docString(row, "entityId")
+			nameOf := func(snapshot map[string]any) string {
+				id := docString(snapshot, "value")
+				if !validID(id) || !validID(boardID) || !validID(cardID) {
+					return "—"
+				}
+				file := s.findDoc(r.Context(), "attachments", bson.M{"_id": eq(id),
+					"meta.boardId": eq(boardID), "meta.cardId": eq(cardID)})
+				return orDefault(docString(file, "name"), "—")
+			}
+			before, _ := row["previousContent"].(map[string]any)
+			summary = nameOf(before) + " → " + nameOf(content)
+		}
 		if docString(row, "entityType") == "checklist" && docString(content, "field") == "checklistCard" {
 			boardID := docString(row, "boardId")
 			board := boardOf(boardID)
