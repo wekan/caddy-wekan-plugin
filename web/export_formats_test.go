@@ -2079,7 +2079,7 @@ func TestJiraExportStandardPriorityLabels(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if got := jsGet(importTasks(doc)[0], "tags"); !reflect.DeepEqual(got, []any{"priority:High", "Bug"}) {
+	if got := jsGet(importTasks(doc)[0], "tags"); !reflect.DeepEqual(got, []any{"Bug", "priority:High"}) {
 		t.Fatalf("reimported labels = %v", got)
 	}
 }

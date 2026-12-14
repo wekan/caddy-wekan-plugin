@@ -824,6 +824,10 @@
       "tasks": [
         {
           "ref": "100",
+          "externalId": "100",
+          "dueDate": "2026-11-01T08:00:00.000Z",
+          "startDate": "",
+          "dueComplete": false,
           "dependencies": [],
           "title": "Order valves",
           "description": "Two of them\n\nSource: https://kb.example/task/100",
@@ -836,6 +840,9 @@
           "archived": false,
           "color": "crimson",
           "spent_hours": 1.5,
+          "custom_fields": {
+            "Time estimate (hours)": 3
+          },
           "owner_id": 4,
           "owner_username": "ann",
           "requested_by": "Carl",
@@ -905,10 +912,6 @@
           "reason": "the task has no id, so its child cannot point at it"
         },
         {
-          "path": "/tasks/0/time_estimated",
-          "reason": "WeKan cards have no estimate field; map it to a custom field by hand"
-        },
-        {
           "path": "/tasks/0/files",
           "reason": "1 file(s): the API export carries metadata, not file contents"
         },
@@ -943,6 +946,8 @@
       "tasks": [
         {
           "ref": "101",
+          "externalId": "101",
+          "dueComplete": true,
           "parent_ref": "102",
           "title": "Imported task",
           "description": "",
@@ -959,6 +964,8 @@
         },
         {
           "ref": "102",
+          "externalId": "102",
+          "dueComplete": true,
           "title": "Child",
           "description": "",
           "column_name": "Backlog",
@@ -999,7 +1006,8 @@
       },
       "columns": [
         {
-          "title": "To Do"
+          "title": "To Do",
+          "task_limit": 3
         },
         {
           "title": "Done"
@@ -1022,6 +1030,9 @@
       "tasks": [
         {
           "ref": "1",
+          "externalId": "1",
+          "dueDate": "2026-11-20T10:00:00.000Z",
+          "startDate": "2026-11-10T00:00:00.000Z",
           "dependencies": [
             {
               "ref": "2",
@@ -1084,6 +1095,7 @@
         },
         {
           "ref": "2",
+          "externalId": "2",
           "parent_ref": "1",
           "dependencies": [],
           "title": "-minus first",
@@ -1120,6 +1132,9 @@
         },
         {
           "ref": "4",
+          "externalId": "4",
+          "dueDate": "2026-11-12T00:00:00.000Z",
+          "startDate": "2026-11-11T00:00:00.000Z",
           "parent_ref": "2",
           "title": "No list item",
           "description": "",
@@ -1136,6 +1151,7 @@
         },
         {
           "ref": "5",
+          "externalId": "5",
           "title": "Orphan of an archived list",
           "description": "",
           "swimlane_name": "Default",
@@ -1169,7 +1185,8 @@
       },
       "columns": [
         {
-          "title": "To Do"
+          "title": "To Do",
+          "task_limit": 3
         },
         {
           "title": "Done"
@@ -1192,6 +1209,8 @@
       "tasks": [
         {
           "ref": "3",
+          "externalId": "3",
+          "dueDate": "2026-12-24T18:30:00.000Z",
           "title": "multi\n  line\ttitle",
           "description": "",
           "column_name": "Archived list",
@@ -1209,6 +1228,7 @@
         },
         {
           "ref": "6",
+          "externalId": "6",
           "parent_ref": "3",
           "title": "Backlogged",
           "description": "",
@@ -2405,7 +2425,414 @@
   "nullboard-nullboard.parsed.golden": "whole",
   "obsidian-obsidian-edge.parsed.golden": "whole",
   "obsidian-obsidian.parsed.golden": "whole",
-  "openproject-openproject.parsed.golden": "whole",
+  "openproject-openproject.parsed.golden": [
+    {
+      "board": {
+        "name": "Plan & <Go> \"q\" 🚀",
+        "description": "The plan"
+      },
+      "columns": [
+        {
+          "title": "To Do",
+          "color": "sky",
+          "wipLimit": {
+            "value": 3,
+            "enabled": true,
+            "soft": false
+          }
+        },
+        {
+          "title": "Done",
+          "color": "#123456",
+          "wipLimit": {
+            "value": 5,
+            "enabled": false,
+            "soft": false
+          }
+        },
+        {
+          "title": "Empty"
+        },
+        {
+          "title": "Won't fix"
+        },
+        {
+          "title": "  To Do  "
+        },
+        {
+          "title": "Archived list"
+        },
+        {
+          "title": "Started"
+        },
+        {
+          "title": "Imported"
+        },
+        {
+          "title": "Backlog"
+        }
+      ],
+      "swimlanes": [
+        {
+          "name": "Default"
+        }
+      ],
+      "boardLabels": [
+        {
+          "name": "priority:H",
+          "color": "red"
+        },
+        {
+          "name": "web  dev",
+          "color": "black"
+        },
+        {
+          "name": "project:Plant.Pumps",
+          "color": "black"
+        },
+        {
+          "name": "@home",
+          "color": "navy"
+        },
+        {
+          "name": "big deal",
+          "color": "yellow"
+        },
+        {
+          "name": "priority:B",
+          "color": "#0d9488"
+        },
+        {
+          "name": "raw",
+          "color": "black"
+        },
+        {
+          "name": "done",
+          "color": "lime"
+        }
+      ],
+      "tasks": [
+        {
+          "externalId": "1",
+          "ref": "1",
+          "dependencies": [],
+          "title": "Write   spec now",
+          "description": "line one\n\nline \"two\" <b>",
+          "column_name": "To Do",
+          "swimlane_name": "Default",
+          "date_due": "2026-11-20T10:00:00.000Z",
+          "dueComplete": true,
+          "due_complete": true,
+          "color": "pink",
+          "date_started": "2026-11-10T00:00:00.000Z",
+          "date_creation": "2026-11-01T08:00:00.000Z",
+          "spent_hours": 1.125,
+          "spentTime": 1.125,
+          "owner_username": "alice",
+          "assignees": [
+            "bob"
+          ],
+          "requested_by": "carol",
+          "tags": [
+            {
+              "name": "priority:H",
+              "color": "red"
+            },
+            "web  dev",
+            "project:Plant.Pumps",
+            {
+              "name": "@home",
+              "color": "navy"
+            },
+            {
+              "name": "big deal",
+              "color": "yellow"
+            },
+            "p2",
+            "a;b",
+            "Bug",
+            "x , y"
+          ],
+          "openProjectPriorityLabels": [
+            "priority:H"
+          ],
+          "custom_fields": {
+            "OpenProject source creation time": "2026-11-01T08:00:00.000Z",
+            "OpenProject author name": "carol",
+            "OpenProject work package status": "To Do",
+            "OpenProject work package priority": "H"
+          },
+          "checklists": [
+            {
+              "title": "Steps",
+              "items": [
+                {
+                  "title": "a & b",
+                  "done": true
+                },
+                {
+                  "title": "c",
+                  "done": false
+                }
+              ]
+            }
+          ],
+          "comments": [
+            {
+              "text": "Looks <i>good</i>",
+              "author": "bob",
+              "date": "2026-11-02T09:30:00.000Z"
+            },
+            {
+              "text": "no author"
+            }
+          ]
+        },
+        {
+          "externalId": "2",
+          "ref": "2",
+          "parent_ref": "1",
+          "dependencies": [
+            {
+              "ref": "1",
+              "type": "blocks"
+            }
+          ],
+          "title": "-minus first",
+          "description": "first\r\nsecond  \n\n",
+          "column_name": "Done",
+          "swimlane_name": "Default",
+          "date_end": "2026-11-05T00:00:00.000Z",
+          "color": "#0d9488",
+          "date_creation": "2026-11-02T00:00:00.000Z",
+          "spent_hours": 2.5,
+          "spentTime": 2.5,
+          "assignees": [],
+          "tags": [
+            {
+              "name": "priority:B",
+              "color": "#0d9488"
+            },
+            {
+              "name": "raw",
+              "color": "black"
+            },
+            {
+              "name": "done",
+              "color": "lime"
+            },
+            "won't do",
+            "=SUM(1)"
+          ],
+          "openProjectPriorityLabels": [
+            "priority:B"
+          ],
+          "custom_fields": {
+            "OpenProject source creation time": "2026-11-02T00:00:00.000Z",
+            "OpenProject work package status": "Done",
+            "OpenProject work package priority": "B"
+          },
+          "checklists": [
+            {
+              "title": "",
+              "items": [
+                {
+                  "title": "  one  ",
+                  "done": false
+                },
+                {
+                  "title": "   ",
+                  "done": true
+                }
+              ]
+            },
+            {
+              "title": "Nothing",
+              "items": []
+            }
+          ],
+          "comments": []
+        },
+        {
+          "externalId": "4",
+          "ref": "4",
+          "parent_ref": "2",
+          "dependencies": [],
+          "title": "No list item",
+          "description": "",
+          "column_name": "Started",
+          "swimlane_name": "Default",
+          "date_due": "2026-11-12T00:00:00.000Z",
+          "date_started": "2026-11-11T00:00:00.000Z",
+          "assignees": [],
+          "tags": [
+            "p1"
+          ],
+          "custom_fields": {
+            "OpenProject work package status": "Started"
+          },
+          "comments": []
+        },
+        {
+          "externalId": "5",
+          "ref": "5",
+          "dependencies": [],
+          "title": "Orphan of an archived list",
+          "description": "",
+          "column_name": "Imported",
+          "swimlane_name": "Default",
+          "date_end": "2026-11-06T00:00:00.000Z",
+          "spent_hours": 0.5,
+          "spentTime": 0.5,
+          "assignees": [],
+          "tags": [],
+          "custom_fields": {},
+          "comments": []
+        }
+      ],
+      "warnings": [],
+      "unsupported": []
+    },
+    {
+      "board": {
+        "name": "Ops",
+        "description": "The plan"
+      },
+      "columns": [
+        {
+          "title": "To Do",
+          "color": "sky",
+          "wipLimit": {
+            "value": 3,
+            "enabled": true,
+            "soft": false
+          }
+        },
+        {
+          "title": "Done",
+          "color": "#123456",
+          "wipLimit": {
+            "value": 5,
+            "enabled": false,
+            "soft": false
+          }
+        },
+        {
+          "title": "Empty"
+        },
+        {
+          "title": "Won't fix"
+        },
+        {
+          "title": "  To Do  "
+        },
+        {
+          "title": "Archived list"
+        },
+        {
+          "title": "Started"
+        },
+        {
+          "title": "Imported"
+        },
+        {
+          "title": "Backlog"
+        }
+      ],
+      "swimlanes": [
+        {
+          "name": "Default"
+        }
+      ],
+      "boardLabels": [
+        {
+          "name": "priority:H",
+          "color": "red"
+        },
+        {
+          "name": "web  dev",
+          "color": "black"
+        },
+        {
+          "name": "project:Plant.Pumps",
+          "color": "black"
+        },
+        {
+          "name": "@home",
+          "color": "navy"
+        },
+        {
+          "name": "big deal",
+          "color": "yellow"
+        },
+        {
+          "name": "priority:B",
+          "color": "#0d9488"
+        },
+        {
+          "name": "raw",
+          "color": "black"
+        },
+        {
+          "name": "done",
+          "color": "lime"
+        }
+      ],
+      "tasks": [
+        {
+          "externalId": "3",
+          "ref": "3",
+          "dependencies": [],
+          "title": "multi\n  line\ttitle",
+          "description": "",
+          "column_name": "Archived list",
+          "swimlane_name": "Default",
+          "date_due": "2026-12-24T18:30:00.000Z",
+          "color": "plum",
+          "assignees": [
+            "dave"
+          ],
+          "tags": [],
+          "custom_fields": {
+            "OpenProject work package status": "Archived list"
+          },
+          "comments": [
+            {
+              "text": "orphan",
+              "date": "2026-11-04T00:00:00.000Z"
+            }
+          ]
+        },
+        {
+          "externalId": "6",
+          "ref": "6",
+          "parent_ref": "3",
+          "dependencies": [],
+          "title": "Backlogged",
+          "description": "",
+          "column_name": "Backlog",
+          "swimlane_name": "Default",
+          "assignees": [],
+          "tags": [],
+          "custom_fields": {
+            "OpenProject work package status": "Backlog"
+          },
+          "comments": []
+        }
+      ],
+      "warnings": [],
+      "unsupported": [
+        {
+          "path": "/Ops/3",
+          "reason": "its dependency on \"2\" went to the board \"Default\""
+        },
+        {
+          "path": "/Ops/3",
+          "reason": "its dependency on \"1\" went to the board \"Default\""
+        }
+      ]
+    }
+  ],
   "openproject-wekan-openproject.parsed.golden": "whole",
   "opml-opml-edge.parsed.golden": "whole",
   "opml-opml.parsed.golden": "whole",
