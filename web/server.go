@@ -1216,14 +1216,15 @@ func (s *Server) boardPage(w http.ResponseWriter, r *http.Request, u *User) {
 		}
 	}
 	var parentChoices []Card
+	selectedParents := strings.Split(query.Get("parent"), ",")
 	for _, lane := range lanes {
 		for _, list := range lane.Lists {
 			for _, card := range list.Cards {
-				if (parentIDs[card.ID] || query.Get("parent") == card.ID) && (!restrictedParentView || slices.Contains(card.Assignees, viewer.ID)) {
+				if (parentIDs[card.ID] || slices.Contains(selectedParents, card.ID)) && (!restrictedParentView || slices.Contains(card.Assignees, viewer.ID)) {
 					parentChoices = append(parentChoices, card)
 					delete(parentIDs, card.ID)
-					if query.Get("parent") == card.ID {
-						cardFilter.Parent = card.ID
+					if slices.Contains(selectedParents, card.ID) {
+						cardFilter.Parents = append(cardFilter.Parents, card.ID)
 					}
 				}
 			}
@@ -1352,7 +1353,7 @@ func (s *Server) boardPage(w http.ResponseWriter, r *http.Request, u *User) {
 	data["PeopleFilterGroups"] = peopleFilterGroups
 	data["PeopleFilterValues"] = cardFilter.People
 	data["ParentFilterChoices"] = parentChoices
-	data["ParentFilter"] = cardFilter.Parent
+	data["ParentFilter"] = cardFilter.Parents
 	data["SidebarMembers"] = s.sidebarMembers(r, b, u)
 	data["Archived"] = s.archivedItems(r, b, lang)
 	// A restore its list refused: that card's popup, opened on load.

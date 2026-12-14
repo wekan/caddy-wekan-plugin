@@ -290,7 +290,7 @@
           fieldset.filter-native-group
             legend {{t $.L "parent-card"}}
             each parent in .ParentFilterChoices
-              a.name.js-toggle-parent-filter(href="#", data-parent-id="{{.ID}}", aria-pressed="{{eq $.ParentFilter .ID}}") {{.Title}}
+              a.name.js-toggle-parent-filter(href="#", data-parent-id="{{.ID}}", aria-pressed="{{filterHasPerson $.ParentFilter .ID}}") {{.Title}}
         //- WeKan's card text filter (#3361) and label filter (#2044, #2886):
           board_filter.go draws the board again with the cards they match.
         h3

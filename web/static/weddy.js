@@ -4420,7 +4420,7 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
       if (!Array.isArray(values) || values.some(function (value) {
         return value !== null && (typeof value !== 'string' || value.includes(','));
       }) || (!supported && values.length)) return null;
-      if (field === 'parentId' && (values.length > 1 || values.includes(null))) return null;
+      if (field === 'parentId' && values.includes(null)) return null;
       if (supported) params.set(keys[field], values.map(function (value) { return value === null ? '__none__' : value; }).join(','));
     }
     if (state.texts.title || state.texts.lists || state.columnAge.listId ||
@@ -4516,7 +4516,10 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
   up.on('click', '.js-toggle-parent-filter', function (event, link) {
     event.preventDefault();
     var id = link.dataset.parentId;
-    setBoardFilterParams({ parent: boardFilterState().parent === id ? '' : id });
+    var selected = boardFilterState().parent.split(',').filter(Boolean);
+    if (selected.includes(id)) selected = selected.filter(function (value) { return value !== id; });
+    else selected.push(id);
+    setBoardFilterParams({ parent: selected.join(',') });
   });
   up.on('click', '.js-filter-reset, .js-filter-view .js-clear-all', function (event) {
     event.preventDefault();
