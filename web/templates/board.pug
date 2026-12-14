@@ -2683,6 +2683,32 @@
                     | {{end}}
             else if .CardMoscow
               span.card-flow-value {{t $.L (printf "moscow-%s" .CardMoscow)}}
+        if .ShowCardWSJF
+          .card-details-item.card-details-item-flow-wsjf
+            h3.card-details-item-title
+              | {{t $.L "wsjf-score"}}
+              if .CardWSJFScore
+                span.card-flow-wsjf-score {{.CardWSJFScore}}
+            .card-flow-wsjf-parts
+              each part in .CardWSJFParts
+                | {{$points := index $.CardWSJFPoints .Key}}
+                if $.CanEditCardFlow
+                  form(method="post", action="/b/{{$.Board.ID}}/cards/{{$.Card.ID}}/flow/wsjf", up-submit, up-target=".board-wrapper")
+                    input(type="hidden", name="component", value="{{.Key}}")
+                    label.card-flow-wsjf-part
+                      span {{t $.L .Label}}
+                      select.js-card-flow-wsjf.js-submit-flow-field(name="wsjf", data-part="{{.Key}}")
+                        option(value="") -
+                        each points in $.CardWSJFScale
+                          | {{if eq $points .}}
+                          option(value="{{.}}", selected) {{.}}
+                          | {{else}}
+                          option(value="{{.}}") {{.}}
+                          | {{end}}
+                else
+                  .card-flow-wsjf-part
+                    span {{t $.L .Label}}
+                    span.card-flow-value {{if $points}}{{$points}}{{else}}-{{end}}
         .card-details-items
           each sec in .CardSections
             .card-details-section(data-card-section="{{.ID}}", class="card-details-section-{{.ID}}")

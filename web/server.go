@@ -1641,11 +1641,22 @@ func (s *Server) boardPage(w http.ResponseWriter, r *http.Request, u *User) {
 			flowFields := s.siteMinicardFields(r.Context())
 			showBlocked := boardFlag(rawBoard, "allowsBlockedOnCard", false) && boardFlag(flowFields, "blocked", true)
 			showMoscow := boardFlag(rawBoard, "allowsMoscowOnCard", false) && boardFlag(flowFields, "moscow", true)
-			if showBlocked || showMoscow {
+			showWSJF := boardFlag(rawBoard, "allowsWsjfOnCard", false) && boardFlag(flowFields, "wsjf", true)
+			if showBlocked || showMoscow || showWSJF {
 				if target, raw, source := s.flowCardSource(r.Context(), &c, rawCard, viewer); target != nil {
 					flow := asM(raw["flow"])
 					data["ShowCardBlocked"] = showBlocked
 					data["ShowCardMoscow"] = showMoscow
+					data["ShowCardWSJF"] = showWSJF
+					if showWSJF {
+						fields := asM(flow["wsjf"])
+						points := make(map[string]int, len(wsjfParts))
+						for _, part := range wsjfParts {
+							points[part.Key] = wsjfPoints(fields[part.Key])
+						}
+						data["CardWSJFParts"], data["CardWSJFScale"] = wsjfParts, wsjfScale
+						data["CardWSJFPoints"], data["CardWSJFScore"] = points, minicardWSJF(fields)
+					}
 					data["MoscowChoices"] = moscowChoices
 					if value := docString(flow, "moscow"); slices.Contains(moscowChoices, value) {
 						data["CardMoscow"] = value

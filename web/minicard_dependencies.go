@@ -462,15 +462,9 @@ func (s *Server) minicardParentPath(ctx context.Context, viewer *User, boards ma
 
 func minicardWSJF(fields bson.M) string {
 	points := [4]int{}
-	for i, key := range []string{"businessValue", "timeCriticality", "riskReduction", "jobSize"} {
-		value, ok := jsToNumber(fields[key])
-		if !ok {
-			value = historyNumber(fields[key])
-		}
-		switch value {
-		case 1, 2, 3, 5, 8, 13, 20:
-			points[i] = int(value)
-		default:
+	for i, part := range wsjfParts {
+		points[i] = wsjfPoints(fields[part.Key])
+		if points[i] == 0 {
 			return ""
 		}
 	}

@@ -4,6 +4,7 @@ import (
 	"context"
 	"net/http"
 	"slices"
+	"strconv"
 	"strings"
 	"time"
 	"unicode/utf16"
@@ -37,6 +38,43 @@ func (s *Server) flowCardSource(ctx context.Context, card *Card, raw bson.M, vie
 
 var moscowChoices = []string{"must", "should", "could", "wont"}
 
+var wsjfParts = []struct{ Key, Label string }{
+	{"businessValue", "wsjf-business-value"},
+	{"timeCriticality", "wsjf-time-criticality"},
+	{"riskReduction", "wsjf-risk-reduction"},
+	{"jobSize", "wsjf-job-size"},
+}
+var wsjfScale = []int{1, 2, 3, 5, 8, 13, 20}
+
+func wsjfPoints(raw any) int {
+	value, ok := jsToNumber(raw)
+	if !ok {
+		value = historyNumber(raw)
+	}
+	for _, points := range wsjfScale {
+		if value == float64(points) {
+			return points
+		}
+	}
+	return 0
+}
+
+func wsjfUpdate(part, value string) bson.M {
+	for _, choice := range wsjfParts {
+		if part != choice.Key {
+			continue
+		}
+		path := "flow.wsjf." + choice.Key
+		if value == "" {
+			return bson.M{"$unset": bson.M{path: ""}}
+		}
+		if points, err := strconv.Atoi(value); err == nil && slices.Contains(wsjfScale, points) {
+			return bson.M{"$set": bson.M{path: points}}
+		}
+	}
+	return nil
+}
+
 func (s *Server) cardFlowPage(w http.ResponseWriter, r *http.Request, u *User) {
 	board, card, _, ok := s.checklistTarget(w, r, u, false)
 	if !ok {
@@ -50,6 +88,8 @@ func (s *Server) cardFlowPage(w http.ResponseWriter, r *http.Request, u *User) {
 	field, flag := "blocked", "allowsBlockedOnCard"
 	if r.PathValue("part") == "moscow" {
 		field, flag = "moscow", "allowsMoscowOnCard"
+	} else if r.PathValue("part") == "wsjf" {
+		field, flag = "wsjf", "allowsWsjfOnCard"
 	}
 	if target == nil || !boardFlag(settings, flag, false) ||
 		!boardFlag(s.siteMinicardFields(ctx), field, true) || !source.WritableIn(ctx, s, u, "write", target) {
@@ -74,6 +114,8 @@ func (s *Server) cardFlowPage(w http.ResponseWriter, r *http.Request, u *User) {
 		} else if slices.Contains(moscowChoices, value) {
 			update = bson.M{"$set": bson.M{"flow.moscow": value}}
 		}
+	case "wsjf":
+		update = wsjfUpdate(r.FormValue("component"), r.FormValue("wsjf"))
 	case "reason":
 		reason := r.FormValue("reason")
 		if len(utf16.Encode([]rune(reason))) <= 1000 && !strings.ContainsRune(reason, 0) {
