@@ -1739,3 +1739,7 @@ body.desktop-mode .minicard .badges { clear: both; }
 .history-back-arrow, .board-search-arrow { display: inline-block; }
 .board-search-arrow { direction: ltr; unicode-bidi: isolate; }
 [dir="rtl"] .history-back-arrow, [dir="rtl"] .board-search-arrow { transform: scaleX(-1); }
+
+.textBelowCustomLoginLogo { background-color: var(--login-background, transparent); }
+.textBelowCustomLoginLogo,
+.textBelowCustomLoginLogo a { color: var(--login-foreground, inherit); }
