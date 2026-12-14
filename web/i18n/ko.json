@@ -51,6 +51,8 @@
   "legal-privacy-draft": "WeKan 초안으로 시작",
   "login-background-color": "로그인 페이지 배경색",
   "problems": "문제",
+  "rescue-card-description": "저장하지 않은 카드 설명이 있으면 닫기 전에 확인 창 표시",
+  "rescue-card-description-dialogue": "현재 카드 설명을 변경 내용으로 덮어쓸까요?",
   "shortcut-edit-due-date": "열려 있는 카드의 마감일 수정",
   "shortcut-show-shortcuts": "바로가기 목록을 가져오십시오.",
   "filter-due-any": "모든 마감일 (마감일 없음 포함)",

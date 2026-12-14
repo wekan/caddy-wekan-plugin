@@ -51,6 +51,8 @@
   "legal-privacy-draft": "Започни од нацртот на WeKan",
   "login-background-color": "Боја на позадината на страницата за најава",
   "problems": "Проблеми",
+  "rescue-card-description": "Прикажи дијалог за зачувување на незачуваните описи на карти пред затворање",
+  "rescue-card-description-dialogue": "Да се замени тековниот опис на картата со вашите промени?",
   "shortcut-edit-due-date": "Уреди го рокот на отворената карта",
   "shortcut-show-shortcuts": "Прикажи го овој список со кратенки",
   "filter-due-any": "Кој било рок (вклучувајќи без рок)",

@@ -51,6 +51,8 @@
   "legal-privacy-draft": "WeKan taslağından başla",
   "login-background-color": "Giriş sayfası arka plan rengi",
   "problems": "Sorunlar",
+  "rescue-card-description": "Kaydedilmemiş kart açıklamaları için kapatmadan önce kurtarma iletişim kutusunu göster",
+  "rescue-card-description-dialogue": "Geçerli kart açıklaması değişikliklerinizle üzerine yazılsın mı?",
   "shortcut-edit-due-date": "Açık kartın bitiş tarihini düzenle",
   "shortcut-show-shortcuts": "Kısayollar listesini getir",
   "filter-due-any": "Herhangi bir bitiş tarihi (tarihsizler dahil)",

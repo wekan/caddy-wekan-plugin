@@ -51,6 +51,8 @@
   "legal-privacy-draft": "Začni z WeKanovim osnutkom",
   "login-background-color": "Barva ozadja prijavne strani",
   "problems": "Težave",
+  "rescue-card-description": "Pred zapiranjem prikaži pogovorno okno za reševanje neshranjenih opisov kartic",
+  "rescue-card-description-dialogue": "Prepišem trenutni opis kartice z vašimi spremembami?",
   "shortcut-edit-due-date": "Uredi datum zapadlosti odprte kartice",
   "shortcut-show-shortcuts": "Prikaži seznam bližnjic",
   "filter-due-any": "Kateri koli rok (tudi brez roka)",

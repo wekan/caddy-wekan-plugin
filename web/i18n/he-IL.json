@@ -51,6 +51,8 @@
   "legal-privacy-draft": "להתחיל מהטיוטה של WeKan",
   "login-background-color": "צבע הרקע של דף ההתחברות",
   "problems": "בעיות",
+  "rescue-card-description": "להציג חלונית שחזור בטרם סגירה עבור תיאורי כרטיסים שלא נשמרו",
+  "rescue-card-description-dialogue": "לדרוס את הכרטיס הנוכחי עם השינויים שלך?",
   "shortcut-edit-due-date": "עריכת תאריך היעד של הכרטיס הפתוח",
   "shortcut-show-shortcuts": "העלאת רשימת קיצורים זו",
   "filter-due-any": "כל תאריך יעד (כולל ללא תאריך)",

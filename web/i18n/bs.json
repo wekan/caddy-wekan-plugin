@@ -51,6 +51,8 @@
   "legal-privacy-draft": "Počni od WeKan nacrta",
   "login-background-color": "Boja pozadine stranice za prijavu",
   "problems": "Problemi",
+  "rescue-card-description": "Prikaži dijalog za spašavanje nesačuvanih opisa kartica prije zatvaranja",
+  "rescue-card-description-dialogue": "Prepisati trenutni opis kartice vašim izmjenama?",
   "shortcut-edit-due-date": "Uredi datum dospijeća otvorene kartice",
   "shortcut-show-shortcuts": "Prikaži ovu listu prečica",
   "filter-due-any": "Bilo koji rok (uključujući bez roka)",

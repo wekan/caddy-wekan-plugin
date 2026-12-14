@@ -51,6 +51,8 @@
   "legal-privacy-draft": "Partir du brouillon de WeKan",
   "login-background-color": "Couleur d'arrière-plan de la page de connexion",
   "problems": "Problèmes",
+  "rescue-card-description": "Afficher le dialogue de sauvegarde avant de fermer les descriptions de carte  en cours de modification",
+  "rescue-card-description-dialogue": "Réécrire la description de la carte courante avec vos changements ?",
   "shortcut-edit-due-date": "Modifier la date d’échéance de la carte ouverte",
   "shortcut-show-shortcuts": "Afficher cette liste de raccourcis",
   "filter-due-any": "Toute échéance (y compris aucune)",

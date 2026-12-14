@@ -51,6 +51,8 @@
   "legal-privacy-draft": "Parti dalla bozza di WeKan",
   "login-background-color": "Colore di sfondo della pagina di accesso",
   "problems": "Problemi",
+  "rescue-card-description": "Mostra una finestra di dialogo di salvataggio prima di chiudere per le descrizioni delle schede non salvate",
+  "rescue-card-description-dialogue": "Sovrascrivere la descrizione attuale della scheda con le tue modifiche?",
   "shortcut-edit-due-date": "Modifica la data di scadenza della scheda aperta",
   "shortcut-show-shortcuts": "Apri questa lista di scorciatoie",
   "filter-due-any": "Qualsiasi scadenza (anche nessuna)",

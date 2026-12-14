@@ -51,6 +51,8 @@
   "legal-privacy-draft": "დაიწყეთ WeKan-ის მონახაზიდან",
   "login-background-color": "შესვლის გვერდის ფონის ფერი",
   "problems": "პრობლემები",
+  "rescue-card-description": "ბარათის შენახვამდე დახურვისას შენახვის შეხსენების ჩვენება შეუნახავი აღწერისთვის",
+  "rescue-card-description-dialogue": "გადავაწეროთ ბარათის მიმდინარე აღწერას თქვენი ცვლილებები?",
   "shortcut-edit-due-date": "გახსნილი ბარათის ვადის შეცვლა",
   "shortcut-show-shortcuts": "ამ მალსახმობების სიის გამოტანა",
   "filter-due-any": "ნებისმიერი ვადა (ვადის არმქონეთა ჩათვლით)",

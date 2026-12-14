@@ -51,6 +51,8 @@
   "legal-privacy-draft": "Tandika okuva ku nteekateeka ya WeKan",
   "login-background-color": "Langi y'omugongo gw'olupapula lw'okuyingira",
   "problems": "Bizibu",
+  "rescue-card-description": "Laga rescue dialogue before closing ku lwa unsaved kaadi descriptions",
+  "rescue-card-description-dialogue": "Overwrite ekiriwo kaadi kunnyonnyola na kyo enkyukakyuka?",
   "shortcut-edit-due-date": "Kyusa olunaku olw'ekkomo olw'ekaadi eggule",
   "shortcut-show-shortcuts": "Bring up kino shortcuts lukalala",
   "filter-due-any": "Olunaku lwonna olw’okumaliriza (n’ezitalulina zirimu)",

@@ -51,6 +51,8 @@
   "legal-privacy-draft": "WeKan qaralamasından başla",
   "login-background-color": "Giriş səhifəsinin fon rəngi",
   "problems": "Problemlər",
+  "rescue-card-description": "Yadda saxlanmamış kartın təsvirləri üçün bağlamadan əvvəl xilasetmə dialoqunu göstərin",
+  "rescue-card-description-dialogue": "Dəyişikliklərinizlə cari kartın təsviri üzərinə yazılsın?",
   "shortcut-edit-due-date": "Açıq kartın son tarixini redaktə et",
   "shortcut-show-shortcuts": "Bu qısayollar siyahısını gətirin",
   "filter-due-any": "İstənilən son tarix (tarixsizlər daxil olmaqla)",

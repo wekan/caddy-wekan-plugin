@@ -51,6 +51,8 @@
   "legal-privacy-draft": "Empezar con el borrador de WeKan",
   "login-background-color": "Color de fondo de la página de inicio de sesión",
   "problems": "Problemas",
+  "rescue-card-description": "Mostrar el diálogo de emergencia antes de cerrar las descripciones de las tarjetas no guardada",
+  "rescue-card-description-dialogue": "¿Sobreescribir la descripción actual de la tarjeta con sus cambios?",
   "shortcut-edit-due-date": "Editar la fecha de vencimiento de la tarjeta abierta",
   "shortcut-show-shortcuts": "Mostrar esta lista de atajos",
   "filter-due-any": "Cualquier vencimiento (incluidas las tarjetas sin fecha)",

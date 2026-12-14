@@ -51,6 +51,8 @@
   "legal-privacy-draft": "Entamar dende'l borrador de WeKan",
   "login-background-color": "Color de fondu de la páxina d'aniciu de sesión",
   "problems": "Problemes",
+  "rescue-card-description": "Mostrar un diálogu de recuperación enantes de zarrar si hai descripciones de tarxetes ensin guardar",
+  "rescue-card-description-dialogue": "¿Sobrescribir la descripción actual de la tarxeta colos tos cambios?",
   "shortcut-edit-due-date": "Editar la data de vencimientu de la tarxeta abierta",
   "shortcut-show-shortcuts": "Amosar esta llista d’atayos",
   "filter-due-any": "Cualquier vencimientu (tamién ensin fecha)",

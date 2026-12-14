@@ -51,6 +51,8 @@
   "legal-privacy-draft": "ابدأ من مسودة WeKan",
   "login-background-color": "لون خلفية صفحة تسجيل الدخول",
   "problems": "المشاكل",
+  "rescue-card-description": "عرض مربع حوار الإنقاذ قبل الإغلاق لأوصاف البطاقات غير المحفوظة",
+  "rescue-card-description-dialogue": "هل تريد استبدال وصف البطاقة الحالي بتغييراتك؟",
   "shortcut-edit-due-date": "تعديل تاريخ استحقاق البطاقة المفتوحة",
   "shortcut-show-shortcuts": "عرض قائمة الإختصارات ،تلك",
   "filter-due-any": "أي تاريخ استحقاق (بما في ذلك عدم وجود تاريخ)",

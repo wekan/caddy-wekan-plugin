@@ -51,6 +51,8 @@
   "legal-privacy-draft": "Fillo nga drafti i WeKan",
   "login-background-color": "Ngjyra e sfondit të faqes së hyrjes",
   "problems": "Problemet",
+  "rescue-card-description": "Shfaq dialogun e shpëtimit para mbylljes së përshkrimeve të paruajtura të kartës",
+  "rescue-card-description-dialogue": "Të mbishkruhet përshkrimi aktual i kartës me ndryshimet e tua?",
   "shortcut-edit-due-date": "Ndrysho afatin e kartës së hapur",
   "shortcut-show-shortcuts": "Shfaq këtë listë shkurtoresh",
   "filter-due-any": "Çdo afat (përfshirë kartat pa afat)",

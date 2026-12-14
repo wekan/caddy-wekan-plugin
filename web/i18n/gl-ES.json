@@ -51,6 +51,8 @@
   "legal-privacy-draft": "Comezar desde o borrador de WeKan",
   "login-background-color": "Cor de fondo da páxina de inicio de sesión",
   "problems": "Problemas",
+  "rescue-card-description": "Mostrar un diálogo de rescate antes de pechar cando a descrición da tarxeta non está gardada",
+  "rescue-card-description-dialogue": "Sobrescribir a descrición actual da tarxeta cos teus cambios?",
   "shortcut-edit-due-date": "Editar a data límite da tarxeta aberta",
   "shortcut-show-shortcuts": "Mostrar esta lista de atallos",
   "filter-due-any": "Calquera vencemento (incluído ningún)",

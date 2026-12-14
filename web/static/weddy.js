@@ -893,6 +893,18 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
       }, function (e) { err.textContent = e.reason || e.message; err.hidden = false; })
       .finally(function () { delete form.dataset.saving; });
   });
+  up.on('click', '.js-pop-over .js-rescue-card-description', function (event, button) {
+    var enabled = button.getAttribute('aria-checked') !== 'true';
+    button.disabled = true;
+    callAsync('toggleRescueCardDescription').then(function () {
+      button.setAttribute('aria-checked', String(enabled));
+      document.body.dataset.rescueCardDescription = String(enabled);
+    }).catch(function (err) {
+      var error = button.closest('.js-pop-over').querySelector('.js-list-count-error');
+      error.textContent = err.reason || err.message;
+      error.hidden = false;
+    }).finally(function () { button.disabled = false; });
+  });
   up.on('click', '.js-pop-over .js-apply-user-settings', function (event, button) {
     event.preventDefault();
     var popup = button.closest('.js-pop-over'), input = popup.querySelector('#show-cards-count-at');
@@ -3756,7 +3768,21 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
       // WeKan's EscapeActions: a pop-over first, else an inlined form of the card.
       if (document.querySelector('.js-pop-over')) closePopOvers();
       else if (document.querySelector('.js-add-list-inline')) closeAddListInline();
-      else document.querySelectorAll('.js-card-details .js-checklists-section .js-inlined-form:not(.is-hidden), .js-card-details .card-details-group-description .js-inlined-form:not(.is-hidden), .js-card-details .card-details-item-customfield .js-inlined-form:not(.is-hidden)').forEach(function (f) { closeInlinedForm(f); });
+      else document.querySelectorAll('.js-card-details .js-checklists-section .js-inlined-form:not(.is-hidden), .js-card-details .card-details-group-description .js-inlined-form:not(.is-hidden), .js-card-details .card-details-item-customfield .js-inlined-form:not(.is-hidden)').forEach(function (f) {
+        var input = f.querySelector('.js-new-description-input');
+        if (input && input.value && input.value !== input.defaultValue &&
+            document.body.dataset.rescueCardDescription === 'true' &&
+            window.confirm(document.body.dataset.rescueDescriptionPrompt)) {
+          if (!f.dataset.rescueSaving) {
+            f.dataset.rescueSaving = 'true';
+            Promise.resolve(up.submit(f)).catch(function () {}).finally(function () {
+              delete f.dataset.rescueSaving;
+            });
+          }
+          return;
+        }
+        closeInlinedForm(f);
+      });
       if (staleUnderForm && !openEditorForm()) { staleUnderForm = false; setTimeout(reloadBoard, 0); }
     }
   });

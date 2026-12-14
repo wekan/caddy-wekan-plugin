@@ -51,6 +51,8 @@
   "legal-privacy-draft": "WeKan के मसौदे से शुरू करें",
   "login-background-color": "लॉगिन पृष्ठ का पृष्ठभूमि रंग",
   "problems": "समस्याएँ",
+  "rescue-card-description": "बंद करने से पहले सहेजे न गए कार्ड विवरण के लिए संवाद दिखाएँ",
+  "rescue-card-description-dialogue": "वर्तमान कार्ड विवरण को अपने बदलावों से बदलें?",
   "shortcut-edit-due-date": "खुले कार्ड की नियत तिथि संपादित करें",
   "shortcut-show-shortcuts": "Bring up  यह shortcuts list",
   "filter-due-any": "कोई भी नियत तिथि (बिना तिथि वाले भी)",

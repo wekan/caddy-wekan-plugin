@@ -51,6 +51,8 @@
   "legal-privacy-draft": "Start from WeKan's draft",
   "login-background-color": "Login page background color",
   "problems": "Problems",
+  "rescue-card-description": "Show rescue dialogue before closing for unsaved card descriptions",
+  "rescue-card-description-dialogue": "Overwrite current card description with your changes?",
   "shortcut-edit-due-date": "Edit the due date of the opened card",
   "shortcut-show-shortcuts": "Bring up this shortcuts list",
   "filter-due-any": "Any due date (including none)",

@@ -51,6 +51,8 @@
   "legal-privacy-draft": "从 WeKan 草稿开始",
   "login-background-color": "登入頁面背景顏色",
   "problems": "问题",
+  "rescue-card-description": "在关闭未保存的卡片描述前显示确认对话",
+  "rescue-card-description-dialogue": "用您的更改覆盖当前卡片描述？",
   "shortcut-edit-due-date": "编辑已打开卡片的截止日期",
   "shortcut-show-shortcuts": "显示此快捷键列表",
   "filter-due-any": "任意截止日期（含未设置）",

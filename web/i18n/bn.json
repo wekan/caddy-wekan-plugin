@@ -51,6 +51,8 @@
   "legal-privacy-draft": "WeKan-এর খসড়া থেকে শুরু করুন",
   "login-background-color": "লগইন পৃষ্ঠার পটভূমির রং",
   "problems": "সমস্যা",
+  "rescue-card-description": "অসংরক্ষিত কার্ডের বিবরণ বন্ধ করার আগে উদ্ধার সংলাপ দেখান",
+  "rescue-card-description-dialogue": "বর্তমান কার্ডের বিবরণ আপনার পরিবর্তন দিয়ে প্রতিস্থাপন করবেন?",
   "shortcut-edit-due-date": "খোলা কার্ডের নির্ধারিত তারিখ সম্পাদনা করুন",
   "shortcut-show-shortcuts": "এই শর্টকাট তালিকা দেখান",
   "filter-due-any": "যেকোনো নির্ধারিত তারিখ (তারিখ না থাকলেও)",

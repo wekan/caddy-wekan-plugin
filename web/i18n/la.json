@@ -51,6 +51,8 @@
   "legal-privacy-draft": "Incipe a schemate WeKan",
   "login-background-color": "Color fundi paginae ingressus",
   "problems": "Problemata",
+  "rescue-card-description": "Monstra dialogum recuperationis ante clausuram si descriptiones chartarum non servatae sunt",
+  "rescue-card-description-dialogue": "Reponere descriptionem praesentem chartae mutationibus tuis?",
   "shortcut-edit-due-date": "Muta diem debitum chartae apertae",
   "shortcut-show-shortcuts": "Monstra hunc indicem compendiorum",
   "filter-due-any": "Quilibet dies debitus (etiam nullus)",

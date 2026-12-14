@@ -51,6 +51,8 @@
   "legal-privacy-draft": "เริ่มจากร่างของ WeKan",
   "login-background-color": "สีพื้นหลังของหน้าเข้าสู่ระบบ",
   "problems": "ปัญหา",
+  "rescue-card-description": "แสดงกล่องโต้ตอบกู้ก่อนปิดสำหรับคำอธิบายการ์ดที่ยังไม่ได้บันทึก",
+  "rescue-card-description-dialogue": "เขียนทับคำอธิบายการ์ดปัจจุบันด้วยการเปลี่ยนแปลงของคุณ?",
   "shortcut-edit-due-date": "แก้ไขวันครบกำหนดของการ์ดที่เปิดอยู่",
   "shortcut-show-shortcuts": "นำรายการทางลัดนี้ขึ้น",
   "filter-due-any": "วันครบกำหนดใดก็ได้ (รวมที่ไม่มี)",

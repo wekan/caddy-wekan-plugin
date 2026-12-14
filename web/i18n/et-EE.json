@@ -51,6 +51,8 @@
   "legal-privacy-draft": "Alusta WeKani mustandist",
   "login-background-color": "Sisselogimislehe taustavärv",
   "problems": "Probleemid",
+  "rescue-card-description": "Näita salvestamata kaardi kirjelduste puhul enne sulgemist päästmise dialoogi",
+  "rescue-card-description-dialogue": "Kirjutada praegune kaardi kirjeldus sinu muudatustega üle?",
   "shortcut-edit-due-date": "Muuda avatud kaardi tähtpäeva",
   "shortcut-show-shortcuts": "Tooge üles see otseteede nimekiri",
   "filter-due-any": "Mis tahes tähtaeg (ka puuduv)",

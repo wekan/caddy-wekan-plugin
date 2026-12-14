@@ -51,6 +51,8 @@
   "legal-privacy-draft": "شروع از پیش‌نویس WeKan",
   "login-background-color": "رنگ پس‌زمینه صفحه ورود",
   "problems": "مشکلات",
+  "rescue-card-description": "نمایش گفت‌وگوی بازیابی پیش از بستن، برای توضیحات ذخیره‌نشده کارت",
+  "rescue-card-description-dialogue": "توضیحات فعلی کارت با تغییرات شما بازنویسی شود؟",
   "shortcut-edit-due-date": "ویرایش تاریخ پایان کارت بازشده",
   "shortcut-show-shortcuts": "بالا آوردن میانبر این لیست",
   "filter-due-any": "هر سررسیدی (شامل بدون سررسید)",

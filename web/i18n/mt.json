@@ -51,6 +51,8 @@
   "legal-privacy-draft": "Ibda mill-abbozz ta' WeKan",
   "login-background-color": "Il-kulur tal-isfond tal-paġna tal-login",
   "problems": "Problemi",
+  "rescue-card-description": "Uri djalogu ta’ salvataġġ qabel tagħlaq għal deskrizzjonijiet ta’ karti mhux issejvjati",
+  "rescue-card-description-dialogue": "Tikteb fuq id-deskrizzjoni attwali tal-karta bil-bidliet tiegħek?",
   "shortcut-edit-due-date": "Editja d-data ta’ skadenza tal-karta miftuħa",
   "shortcut-show-shortcuts": "Uri din il-lista ta’ shortcuts",
   "filter-due-any": "Kwalunkwe data ta’ skadenza (inkluż mingħajr data)",

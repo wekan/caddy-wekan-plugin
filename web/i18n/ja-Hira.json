@@ -51,6 +51,8 @@
   "legal-privacy-draft": "WeKanの下書きから始める",
   "login-background-color": "ログインページの背景色",
   "problems": "問題",
+  "rescue-card-description": "未保存のカードの説明を閉じる前に確認ダイアログを表示する",
+  "rescue-card-description-dialogue": "カードの説明を変更内容で上書きしますか?",
   "shortcut-edit-due-date": "開いているカードの期限を編集",
   "shortcut-show-shortcuts": "このショートカットリストを表示する",
   "filter-due-any": "すべての期限（期限なしを含む）",

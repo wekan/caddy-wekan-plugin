@@ -51,6 +51,8 @@
   "legal-privacy-draft": "Beginnen met het concept van WeKan",
   "login-background-color": "Achtergrondkleur aanmeldpagina",
   "problems": "Problemen",
+  "rescue-card-description": "Toon waarschuwingsdialoog voor het sluiten van kaart met niet opgeslagen beschrijvingen.",
+  "rescue-card-description-dialogue": "Huidige kaart beschrijving met jouw wijzigingen overschrijven?",
   "shortcut-edit-due-date": "De vervaldatum van de geopende kaart wijzigen",
   "shortcut-show-shortcuts": "Haal lijst met snelkoppelingen tevoorschijn",
   "filter-due-any": "Elke vervaldatum (ook geen)",

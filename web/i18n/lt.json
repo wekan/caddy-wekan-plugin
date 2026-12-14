@@ -51,6 +51,8 @@
   "legal-privacy-draft": "Pradėti nuo WeKan juodraščio",
   "login-background-color": "Prisijungimo puslapio fono spalva",
   "problems": "Problemos",
+  "rescue-card-description": "Prieš uždarydami, parodykite neišsaugotų kortelių aprašų atkūrimo dialogą",
+  "rescue-card-description-dialogue": "Perrašyti dabartinės kortelės aprašą atlikus pakeitimus?",
   "shortcut-edit-due-date": "Redaguoti atvertos kortelės terminą",
   "shortcut-show-shortcuts": "Iškvieskite šį sparčiųjų klavišų sąrašą",
   "filter-due-any": "Bet koks terminas (įskaitant korteles be termino)",

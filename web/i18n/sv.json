@@ -51,6 +51,8 @@
   "legal-privacy-draft": "Börja från WeKans utkast",
   "login-background-color": "Bakgrundsfärg på inloggningssidan",
   "problems": "Problem",
+  "rescue-card-description": "Visa räddningsdialogruta innan stängning för osparade kortbeskrivningar",
+  "rescue-card-description-dialogue": "Skriv över kortbeskrivningen med dina ändringar?",
   "shortcut-edit-due-date": "Ändra förfallodatum för det öppna kortet",
   "shortcut-show-shortcuts": "Ta fram denna genvägslista",
   "filter-due-any": "Alla förfallodatum (även utan datum)",

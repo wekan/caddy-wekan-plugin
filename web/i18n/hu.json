@@ -51,6 +51,8 @@
   "legal-privacy-draft": "Kezdés a WeKan vázlatából",
   "login-background-color": "A bejelentkezési oldal háttérszíne",
   "problems": "Problémák",
+  "rescue-card-description": "Mentés párbeszédablak megjelenítése bezárás előtt a nem mentett kártyaleírásokhoz",
+  "rescue-card-description-dialogue": "Felülírod az aktuális kártyaleírást a módosításaiddal?",
   "shortcut-edit-due-date": "A megnyitott kártya határidejének szerkesztése",
   "shortcut-show-shortcuts": "A hivatkozási lista előre hozása",
   "filter-due-any": "Bármilyen határidő (a hiányzót is beleértve)",

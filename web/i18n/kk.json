@@ -51,6 +51,8 @@
   "legal-privacy-draft": "WeKan жобасынан бастау",
   "login-background-color": "Кіру бетінің фон түсі",
   "problems": "Мәселелер",
+  "rescue-card-description": "Сақталмаған карточка сипаттамасын жабу алдында қалпына келтіру диалогін көрсету",
+  "rescue-card-description-dialogue": "Ағымдағы карточка сипаттамасын өзгерістеріңізбен қайта жазу керек пе?",
   "shortcut-edit-due-date": "Ашық картаның аяқталу күнін өңдеу",
   "shortcut-show-shortcuts": "Осы төте жолдар тізімін көрсету",
   "filter-due-any": "Кез келген мерзім (мерзімі жоқтарды қоса)",

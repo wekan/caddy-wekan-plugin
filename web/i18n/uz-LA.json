@@ -51,6 +51,8 @@
   "legal-privacy-draft": "WeKan qoralamasidan boshlash",
   "login-background-color": "Kirish sahifasining fon rangi",
   "problems": "Muammolar",
+  "rescue-card-description": "Saqlanmagan karta tavsiflarini yopishdan oldin qutqaruv dialogini ko'rsating",
+  "rescue-card-description-dialogue": "O'zgartirishlaringiz bilan joriy karta tavsifi qayta yozilsinmi?",
   "shortcut-edit-due-date": "Ochiq kartaning tugash sanasini tahrirlash",
   "shortcut-show-shortcuts": "Ushbu yorliqlar ro'yxatini keltiring",
   "filter-due-any": "Istalgan muddat (muddatsizlar ham)",

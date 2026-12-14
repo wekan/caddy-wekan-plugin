@@ -51,6 +51,8 @@
   "legal-privacy-draft": "Empecipiar dende o borrador de WeKan",
   "login-background-color": "Color de fondo d'a pachina d'inicio de sesión",
   "problems": "Problemas",
+  "rescue-card-description": "Amostrar o dialogo de recuperación antes de zarrar descripcions de tarchetas sin alzar",
+  "rescue-card-description-dialogue": "¿Sobreescribir la descripción actual de la tarcheta con sus cambios?",
   "shortcut-edit-due-date": "Cambiar la calendata de vencimiento d’a tarcheta ubierta",
   "shortcut-show-shortcuts": "Mostrar ista lista de atajos",
   "filter-due-any": "Cualsiquier vencimiento (tamién sin data)",

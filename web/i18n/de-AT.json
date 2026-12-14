@@ -51,6 +51,8 @@
   "legal-privacy-draft": "Mit dem Entwurf von WeKan beginnen",
   "login-background-color": "Hintergrundfarbe der Anmeldeseite",
   "problems": "Probleme",
+  "rescue-card-description": "Zeige eine Sicherheitsmeldung, bevor die Kartenbeschreibung ungespeichert geschlossen wird.",
+  "rescue-card-description-dialogue": "Soll die aktuelle Kartenbeschreibung mit deinen Änderungen überschrieben werden?",
   "shortcut-edit-due-date": "Fälligkeitsdatum der geöffneten Karte bearbeiten",
   "shortcut-show-shortcuts": "Liste der Tastaturkürzel anzeigen",
   "filter-due-any": "Beliebiges Fälligkeitsdatum (auch keines)",

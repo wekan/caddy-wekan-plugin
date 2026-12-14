@@ -51,6 +51,8 @@
   "legal-privacy-draft": "Zacznij ôd szkicu WeKan",
   "login-background-color": "Farba tła zajty logowanio",
   "problems": "Problemy",
+  "rescue-card-description": "Pokoż okno ratunkowe przed zamknięciem dlŏ niezapisanych opisów kart",
+  "rescue-card-description-dialogue": "Nadpisać bieżący ôpis karty Twoimi zmianami?",
   "shortcut-edit-due-date": "Zmiyn datã wykōnanio ôtwartej karty",
   "shortcut-show-shortcuts": "Pokŏż tã listã skrōtōw",
   "filter-due-any": "Dowolny termin (tyż bez terminu)",

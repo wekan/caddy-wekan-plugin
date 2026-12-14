@@ -51,6 +51,8 @@
   "legal-privacy-draft": "Comença des de l'esborrany de WeKan",
   "login-background-color": "Color de fons de la pàgina d'inici de sessió",
   "problems": "Problemes",
+  "rescue-card-description": "Mostra el diàleg de rescat abans de tancar les descripcions de fitxes no desades",
+  "rescue-card-description-dialogue": "Vols sobreescriure la descripció actual de la fitxa amb els teus canvis?",
   "shortcut-edit-due-date": "Edita la data de venciment de la fitxa oberta",
   "shortcut-show-shortcuts": "Mostra aquesta llista d'accessoris directes",
   "filter-due-any": "Qualsevol venciment (inclòs sense venciment)",

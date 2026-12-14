@@ -51,6 +51,8 @@
   "legal-privacy-draft": "Bắt đầu từ bản nháp của WeKan",
   "login-background-color": "Màu nền của trang đăng nhập",
   "problems": "Sự cố",
+  "rescue-card-description": "Hiện hộp thoại cứu trước khi đóng mô tả thẻ chưa lưu",
+  "rescue-card-description-dialogue": "Ghi đè mô tả thẻ hiện tại bằng các thay đổi của bạn?",
   "shortcut-edit-due-date": "Chỉnh sửa ngày đến hạn của thẻ đang mở",
   "shortcut-show-shortcuts": "Hiển thị danh sách phím tắt",
   "filter-due-any": "Bất kỳ hạn chót nào (kể cả chưa có)",

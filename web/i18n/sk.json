@@ -51,6 +51,8 @@
   "legal-privacy-draft": "Začať z návrhu WeKanu",
   "login-background-color": "Farba pozadia prihlasovacej stránky",
   "problems": "Problémy",
+  "rescue-card-description": "Zobraziť záchranný dialóg pred zatvorením pri neuložených popisoch kariet",
+  "rescue-card-description-dialogue": "Prepísať aktuálny popis karty vašimi zmenami?",
   "shortcut-edit-due-date": "Upraviť termín dokončenia otvorenej karty",
   "shortcut-show-shortcuts": "Otvoriť tento zoznam klávesových skratiek",
   "filter-due-any": "Ľubovoľný termín (vrátane žiadneho)",

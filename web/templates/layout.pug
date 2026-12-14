@@ -9,7 +9,7 @@ html(lang="{{.L}}", dir="{{if .Lang.RTL}}rtl{{else}}ltr{{end}}", data-browser-la
     script(src="/static/vendor/unpoly.min.js")
     script(src="/static/vendor/interact.min.js")
     script(src="/static/weddy.js")
-  body(style="{{.PageBackground}}", data-popup-close-label="{{t $.L `close`}}", data-desktop-drag-handles="{{if .User}}{{.User.Profile.ShowDesktopDragHandles}}{{end}}", data-checklist-ding-sound="{{if .User}}{{.User.Profile.ChecklistDingSound}}{{end}}", data-submit-on-enter="{{if .User}}{{if .User.Profile.SubmitOnEnter}}true{{end}}{{end}}", data-keep-add-card-form-open="{{if .User}}{{if .User.Profile.KeepAddCardFormOpen}}true{{end}}{{end}}", class="{{if .User}}{{if .User.Profile.HideFocusOutline}}has-hide-focus-outline{{end}}{{end}}")
+  body(style="{{.PageBackground}}", data-popup-close-label="{{t $.L `close`}}", data-desktop-drag-handles="{{if .User}}{{.User.Profile.ShowDesktopDragHandles}}{{end}}", data-rescue-card-description="{{if .User}}{{.User.Profile.RescueCardDescription}}{{end}}", data-rescue-description-prompt="{{t $.L `rescue-card-description-dialogue`}}", data-checklist-ding-sound="{{if .User}}{{.User.Profile.ChecklistDingSound}}{{end}}", data-submit-on-enter="{{if .User}}{{if .User.Profile.SubmitOnEnter}}true{{end}}{{end}}", data-keep-add-card-form-open="{{if .User}}{{if .User.Profile.KeepAddCardFormOpen}}true{{end}}{{end}}", class="{{if .User}}{{if .User.Profile.HideFocusOutline}}has-hide-focus-outline{{end}}{{end}}")
     if .SiteAnnouncement
       .announcement.site-announcement(role="status")
         if .SiteAnnouncementTitle
@@ -208,6 +208,8 @@ html(lang="{{.L}}", dir="{{if .Lang.RTL}}rtl{{else}}ltr{{end}}", data-browser-la
                   i.fa.fa-check(aria-hidden="true")
             //- Weddy applies each setting as it is clicked; Apply closes, as
               WeKan's js-apply-user-settings does after saving.
+            button.js-rescue-card-description(type="button", role="switch", aria-checked="{{.User.Profile.RescueCardDescription}}")
+              | {{t $.L "rescue-card-description"}}
             label(for="show-cards-count-at") {{t $.L "show-cards-minimum-count"}}
             input#show-cards-count-at(type="number", min="-1", step="1", value="{{with .User.Profile.ShowCardsCountAt}}{{.}}{{else}}-1{{end}}")
             p.js-list-count-error(hidden, role="alert")

@@ -51,6 +51,8 @@
   "legal-privacy-draft": "Start fra WeKans utkast",
   "login-background-color": "Bakgrunnsfarge på påloggingssiden",
   "problems": "Problemer",
+  "rescue-card-description": "Vis redningsdialog før lukking ved ulagrede kortbeskrivelser",
+  "rescue-card-description-dialogue": "Vil du overskrive gjeldende kortbeskrivelse med endringene dine?",
   "shortcut-edit-due-date": "Rediger forfallsdatoen for det åpne kortet",
   "shortcut-show-shortcuts": "Ta frem denne snarveilisten",
   "filter-due-any": "Alle forfallsdatoer (også ingen)",

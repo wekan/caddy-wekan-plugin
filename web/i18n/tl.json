@@ -51,6 +51,8 @@
   "legal-privacy-draft": "Magsimula sa draft ng WeKan",
   "login-background-color": "Kulay ng background ng pahina ng pag-login",
   "problems": "Mga problema",
+  "rescue-card-description": "Ipakita rescue dialogue bago closing para sa unsaved kard descriptions",
+  "rescue-card-description-dialogue": "Overwrite kasalukuyan kard paglalarawan kasama ang iyong mga pagbabago?",
   "shortcut-edit-due-date": "Baguhin ang takdang petsa ng nakabukas na kard",
   "shortcut-show-shortcuts": "Bring up ito shortcuts listahan",
   "filter-due-any": "Anumang takdang petsa (kabilang ang wala)",

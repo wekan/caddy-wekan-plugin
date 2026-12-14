@@ -51,6 +51,8 @@
   "legal-privacy-draft": "Começar pelo rascunho do WeKan",
   "login-background-color": "Cor de fundo da página de início de sessão",
   "problems": "Problemas",
+  "rescue-card-description": "Mostrar diálogo de recuperação antes de fechar para descrição de cartão não salva",
+  "rescue-card-description-dialogue": "Sobrescrever atual descrição de cartão com suas alterações?",
   "shortcut-edit-due-date": "Editar a data limite do cartão aberto",
   "shortcut-show-shortcuts": "Mostrar esta lista de atalhos",
   "filter-due-any": "Qualquer prazo (incluindo sem prazo)",
