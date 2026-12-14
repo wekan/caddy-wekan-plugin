@@ -14,7 +14,11 @@ html(lang="{{.L}}", dir="{{if .Lang.RTL}}rtl{{else}}ltr{{end}}", data-browser-la
       header#header.header-bar
         a.header-all-boards.js-all-boards(href="/", up-follow) {{t $.L "all-boards"}}
         if not .SiteDate.HideLogo
-          img.header-logo(src="{{.SiteDate.HeaderLogoURL}}", alt="WeKan", height="27")
+          if .SiteDate.HeaderLogoLink
+            a(href="{{.SiteDate.HeaderLogoLink}}")
+              img.header-logo(src="{{.SiteDate.HeaderLogoURL}}", alt="WeKan", height="27")
+          else
+            img.header-logo(src="{{.SiteDate.HeaderLogoURL}}", alt="WeKan", height="27")
         button.board-header-btn.js-toggle-fullscreen(type="button", hidden, data-enter-label="{{t $.L `maximize-window`}}", data-exit-label="{{t $.L `minimize-window`}}")
           i.fa.fa-expand(aria-hidden="true")
         if .Board

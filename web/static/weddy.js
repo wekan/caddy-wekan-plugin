@@ -745,6 +745,8 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
       $set: {
         textBelowCustomLoginLogo: form.elements.content.value,
         customLoginLogoImageUrl: form.elements.loginLogo.value,
+        customLoginLogoLinkUrl: form.elements.loginLink.value,
+        customTopLeftCornerLogoLinkUrl: form.elements.headerLink.value,
         customTopLeftCornerLogoImageUrl: form.elements.headerLogo.value
       }
     }).then(function () {

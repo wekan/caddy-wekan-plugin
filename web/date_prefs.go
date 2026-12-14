@@ -23,6 +23,8 @@ var dateFormats = []string{"YYYY-MM-DD", "DD-MM-YYYY", "MM-DD-YYYY",
 	"YYYY-MM-DD-date-only", "DD-MM-YYYY-date-only", "MM-DD-YYYY-date-only"}
 
 type siteDateFormat struct {
+	LoginLink  string `bson:"customLoginLogoLinkUrl"`
+	HeaderLink string `bson:"customTopLeftCornerLogoLinkUrl"`
 	LoginText  string `bson:"textBelowCustomLoginLogo"`
 	LoginLogo  string `bson:"customLoginLogoImageUrl"`
 	HeaderLogo string `bson:"customTopLeftCornerLogoImageUrl"`
@@ -238,3 +240,14 @@ var calendarSystemKeys = map[string]string{
 	"islamic-umalqura": msg("calendar-system-islamic-umalqura"), "iso8601": msg("calendar-system-iso8601"),
 	"japanese": msg("calendar-system-japanese"), "roc": msg("calendar-system-roc"),
 }
+
+func logoLink(value string) string {
+	value = strings.TrimSpace(value)
+	if strings.HasPrefix(value, "https://") || strings.HasPrefix(value, "http://") {
+		return value
+	}
+	return ""
+}
+
+func (site siteDateFormat) LoginLogoLink() string  { return logoLink(site.LoginLink) }
+func (site siteDateFormat) HeaderLogoLink() string { return logoLink(site.HeaderLink) }

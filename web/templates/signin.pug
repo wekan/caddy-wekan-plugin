@@ -1,7 +1,11 @@
 .auth-layout
   .auth-dialog.at-form
     if .SiteDate.LoginLogoURL
-      img.auth-logo(src="{{.SiteDate.LoginLogoURL}}", alt="WeKan")
+      if .SiteDate.LoginLogoLink
+        a(href="{{.SiteDate.LoginLogoLink}}")
+          img.auth-logo(src="{{.SiteDate.LoginLogoURL}}", alt="WeKan")
+      else
+        img.auth-logo(src="{{.SiteDate.LoginLogoURL}}", alt="WeKan")
     if .SiteDate.LoginText
       section.textBelowCustomLoginLogo
         .viewer {{viewer .SiteDate.LoginText $.TextPolicy}}
