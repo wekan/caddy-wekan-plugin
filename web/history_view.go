@@ -691,6 +691,29 @@ func (s *Server) renderHistory(w http.ResponseWriter, r *http.Request, u *User, 
 				summary = nameOf(before) + " → " + summary
 			}
 		}
+		if docString(row, "entityType") == "checklistItem" && docString(content, "field") == "checklistPosition" {
+			boardID := docString(row, "boardId")
+			board := boardOf(boardID)
+			nameOf := func(snapshot map[string]any) string {
+				location, _ := snapshot["value"].(map[string]any)
+				cardID, checklistID := docString(location, "cardId"), docString(location, "checklistId")
+				if board == nil || !validID(cardID) || !validID(checklistID) {
+					return "—"
+				}
+				filter := bson.M{"_id": eq(cardID), "boardId": eq(boardID), "deletedAt": nil}
+				if !u.IsAdmin && assignedOnlyOn(board, u) {
+					filter["assignees"] = eq(u.ID)
+				}
+				if s.findDoc(r.Context(), "cards", filter) == nil {
+					return "—"
+				}
+				checklist := s.findDoc(r.Context(), "checklists", bson.M{"_id": eq(checklistID),
+					"cardId": eq(cardID), "boardId": bson.M{"$in": bson.A{boardID, nil}}})
+				return orDefault(docString(checklist, "title"), "—")
+			}
+			before, _ := row["previousContent"].(map[string]any)
+			summary = nameOf(before) + " → " + nameOf(content)
+		}
 		if docString(row, "group") == "position" {
 			boardID := docString(row, "boardId")
 			listTitle := func(snapshot map[string]any) string {
