@@ -17,6 +17,10 @@ if .Vote
           label
             input(type="checkbox", name="guests", data-vote-option="{{.Vote.Guests}}")
             |  {{t $.L "allowNonBoardMembers"}}
+          if .Vote.CanSetup
+            label
+              | {{t $.L "editVoteEndDatePopup-title"}}
+              input(type="datetime-local", name="setupDeadline")
           button(type="submit") {{t $.L "card-edit-voting"}}
         unless .Vote.CanSetup
           form.js-vote-deadline(data-card="{{.Card.ID}}")

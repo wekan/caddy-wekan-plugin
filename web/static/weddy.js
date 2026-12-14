@@ -3811,9 +3811,15 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     var button = form.querySelector('button[type="submit"]');
     if (button.disabled) return;
     button.disabled = true;
-    callAsync('cards.setVoteQuestion', form.dataset.card, form.elements.question.value,
-      form.elements.publicVote.checked, form.elements.guests.checked)
-      .then(function () { window.location.reload(); })
+    var deadline = form.elements.setupDeadline && form.elements.setupDeadline.value;
+    var request = callAsync('cards.setVoteQuestion', form.dataset.card, form.elements.question.value,
+      form.elements.publicVote.checked, form.elements.guests.checked);
+    if (deadline) {
+      request = request.then(function () {
+        return callAsync('cards.setVoteEnd', form.dataset.card, new Date(deadline));
+      });
+    }
+    request      .then(function () { window.location.reload(); })
       .catch(function (error) {
         button.disabled = false;
         window.alert(error.reason || error.message);
