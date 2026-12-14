@@ -693,6 +693,20 @@ func TestTemplateRegexOpenOptionalSequenceSingleRequiredCapture(t *testing.T) {
 	}
 }
 
+func TestTemplateRegexOpenOptionalSequenceCaptureBeforeDelimiter(t *testing.T) {
+	block := strings.Repeat("a", 601) + "b"
+	for _, tc := range []struct{ pattern, prefix, suffix string }{
+		{"^((?<inner>a{600,601}b)?){1,}!$", "", ""},
+		{"((?<inner>a{600,601}b)?){1,}!", "before ", " after"},
+	} {
+		got, ok := templateRegexReplace(tc.prefix+block+"!"+tc.suffix, tc.pattern, "", "[$1:$<inner>]")
+		want := tc.prefix + "[" + block + ":" + block + "]" + tc.suffix
+		if !ok || got != want {
+			t.Errorf("%s: got %q with success %v, want %q", tc.pattern, got, ok, want)
+		}
+	}
+}
+
 func TestTemplateRegexOpenOptionalAlternativesCapture(t *testing.T) {
 	first := strings.Repeat("a", 600) + "b"
 	second := strings.Repeat("c", 601) + "d"
