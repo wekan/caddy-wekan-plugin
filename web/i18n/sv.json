@@ -9,6 +9,7 @@
   "all-boards-hide": "Alla tavlor: dölj",
   "appearance": "Utseende",
   "board-activities": "Tavelaktiviteter",
+  "board-creation-admin-only": "Endast administratörer kan skapa tavlor",
   "board-member-list": "Tavlans medlemslista",
   "card-counter-list": "Korträknare per lista",
   "custom-field-stringtemplate": "Textmall",

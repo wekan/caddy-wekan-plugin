@@ -9,6 +9,7 @@
   "all-boards-hide": "அனைத்து பலகைகள்: மறை",
   "appearance": "தோற்றம்",
   "board-activities": "பலகை செயல்பாடுகள்",
+  "board-creation-admin-only": "நிர்வாகிகள் மட்டுமே பலகைகளை உருவாக்க முடியும்",
   "board-member-list": "பலகை உறுப்பினர் பட்டியல்",
   "card-counter-list": "பட்டியலில் அட்டை எண்ணிக்கை",
   "custom-field-stringtemplate": "சர வார்ப்புரு",

@@ -444,6 +444,7 @@ func (s *Server) routes() {
 	m.HandleFunc("GET /admin/settings/security", s.page(s.adminImportSecurityPage))
 	m.HandleFunc("POST /announcement/dismiss", s.page(s.dismissSiteAnnouncement))
 	m.HandleFunc("POST /admin/settings/announcement", s.page(s.saveAnnouncementSettings))
+	m.HandleFunc("POST /admin/settings/board-creation", s.page(s.saveBoardCreationSetting))
 	m.HandleFunc("POST /admin/settings/accessibility", s.page(s.saveAccessibilitySettings))
 	m.HandleFunc("GET /admin/settings/appearance", s.page(s.adminAppearancePage))
 	m.HandleFunc("GET /admin/settings/features", s.page(s.adminMeetingFeaturesPage))

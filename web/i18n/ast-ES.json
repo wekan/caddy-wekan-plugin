@@ -9,6 +9,7 @@
   "all-boards-hide": "Tolos tableros: anubrir",
   "appearance": "Aspeutu",
   "board-activities": "Actividaes del tableru",
+  "board-creation-admin-only": "Namás los alministradores puen crear tableros",
   "board-member-list": "Llista de miembros del tableru",
   "card-counter-list": "Contador de tarxetes na llista",
   "custom-field-stringtemplate": "Plantilla de cadenas",

@@ -9,6 +9,7 @@
   "all-boards-hide": "ក្តារទាំងអស់៖ លាក់",
   "appearance": "រូបរាង",
   "board-activities": "សកម្មភាពក្តារ",
+  "board-creation-admin-only": "មានតែអ្នកគ្រប់គ្រងប៉ុណ្ណោះទើបអាចបង្កើតក្តារបាន",
   "board-member-list": "បញ្ជីសមាជិកក្តារ",
   "card-counter-list": "ចំនួនកាតក្នុងបញ្ជី",
   "custom-field-stringtemplate": "គំរូខ្សែអក្សរ",

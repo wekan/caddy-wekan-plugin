@@ -9,6 +9,7 @@
   "all-boards-hide": "Evri bod: Haedem",
   "appearance": "Luk",
   "board-activities": "Ol wok blong bod",
+  "board-creation-admin-only": "Ol admin nomo i save mekem niu bod",
   "board-member-list": "Lis blong memba blong bod",
   "card-counter-list": "Lis blong kaontem kad",
   "custom-field-stringtemplate": "Templeit blong teks",

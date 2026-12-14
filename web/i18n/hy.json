@@ -9,6 +9,7 @@
   "all-boards-hide": "Բոլոր տախտակները՝ թաքցնել",
   "appearance": "Արտաքին տեսք",
   "board-activities": "Տախտակի գործողությունները",
+  "board-creation-admin-only": "Միայն ադմինիստրատորները կարող են ստեղծել գրատախտակներ",
   "board-member-list": "Տախտակի անդամների ցանկ",
   "card-counter-list": "Քարտերի հաշվիչը ցանկում",
   "custom-field-stringtemplate": "Լարի ձևանմուշ",

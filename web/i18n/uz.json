@@ -9,6 +9,7 @@
   "all-boards-hide": "Barcha doskalar: yashirish",
   "appearance": "Koʻrinish",
   "board-activities": "Doska faoliyati",
+  "board-creation-admin-only": "Faqat administratorlar yangi doska yarata oladi",
   "board-member-list": "Doska a'zolari ro'yxati",
   "card-counter-list": "Ro'yxatdagi kartalar soni",
   "custom-field-stringtemplate": "String shablon",

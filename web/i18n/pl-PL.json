@@ -9,6 +9,7 @@
   "all-boards-hide": "Wszystkie tablice: ukryj",
   "appearance": "Wygląd",
   "board-activities": "Aktywności tablicy",
+  "board-creation-admin-only": "Tylko administratorzy mogą tworzyć tablice",
   "board-member-list": "Lista członków tablicy",
   "card-counter-list": "Licznik kart na liście",
   "custom-field-stringtemplate": "Wzór ciągu znaków",

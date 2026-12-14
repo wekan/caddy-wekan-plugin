@@ -9,6 +9,7 @@
   "all-boards-hide": "همهٔ تخته‌ها: پنهان‌سازی",
   "appearance": "ظاهر",
   "board-activities": "فعالیت‌های تخته",
+  "board-creation-admin-only": "فقط مدیران می‌توانند تخته ایجاد کنند",
   "board-member-list": "فهرست اعضای تخته",
   "card-counter-list": "شمارندهٔ کارت‌ها در فهرست",
   "custom-field-stringtemplate": "قالب رشته",

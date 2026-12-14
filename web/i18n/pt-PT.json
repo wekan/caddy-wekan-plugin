@@ -9,6 +9,7 @@
   "all-boards-hide": "Todos os quadros: ocultar",
   "appearance": "Aparência",
   "board-activities": "Atividades do quadro",
+  "board-creation-admin-only": "Apenas os administradores podem criar quadros",
   "board-member-list": "Lista de membros do quadro",
   "card-counter-list": "Contador de cartões por lista",
   "custom-field-stringtemplate": "Texto Modelo",

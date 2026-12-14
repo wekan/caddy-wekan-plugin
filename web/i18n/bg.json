@@ -9,6 +9,7 @@
   "all-boards-hide": "Всички табла: скриване",
   "appearance": "Външен вид",
   "board-activities": "Дейности на таблото",
+  "board-creation-admin-only": "Само администраторите могат да създават дъски",
   "board-member-list": "Списък с членове на таблото",
   "card-counter-list": "Брояч на картите в списъка",
   "custom-field-stringtemplate": "Шаблон за текстов низ",

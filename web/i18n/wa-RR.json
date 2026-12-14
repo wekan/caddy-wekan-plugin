@@ -9,6 +9,7 @@
   "all-boards-hide": "Ngatanan nga board: Itago",
   "appearance": "Hitsura",
   "board-activities": "Mga aktibidad han board",
+  "board-creation-admin-only": "Mga admin la an mahimo maghimo hin mga board",
   "board-member-list": "Lista han mga membro han board",
   "card-counter-list": "Lista han ihap han mga kard",
   "custom-field-stringtemplate": "Susbaranan han teksto",

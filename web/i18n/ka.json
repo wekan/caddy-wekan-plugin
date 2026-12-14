@@ -9,6 +9,7 @@
   "all-boards-hide": "ყველა დაფა: დამალვა",
   "appearance": "იერსახე",
   "board-activities": "დაფის აქტივობები",
+  "board-creation-admin-only": "მხოლოდ ადმინისტრატორებს შეუძლიათ დაფების შექმნა",
   "board-member-list": "დაფის წევრების სია",
   "card-counter-list": "ბარათების მთვლელი სიაში",
   "custom-field-stringtemplate": "ტექსტის შაბლონი",

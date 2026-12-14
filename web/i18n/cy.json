@@ -9,6 +9,7 @@
   "all-boards-hide": "Pob bwrdd: cuddio",
   "appearance": "Golwg",
   "board-activities": "Gweithgareddau'r bwrdd",
+  "board-creation-admin-only": "Dim ond gweinyddwyr all greu byrddau",
   "board-member-list": "Rhestr aelodau'r bwrdd",
   "card-counter-list": "Cyfrifydd cardiau yn y rhestr",
   "custom-field-stringtemplate": "Templed Llinynnol",

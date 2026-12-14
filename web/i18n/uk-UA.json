@@ -9,6 +9,7 @@
   "all-boards-hide": "Усі дошки: сховати",
   "appearance": "Зовнішній вигляд",
   "board-activities": "Дії на дошці",
+  "board-creation-admin-only": "Тільки адміністратори можуть створювати дошки",
   "board-member-list": "Список учасників дошки",
   "card-counter-list": "Лічильник карток у списку",
   "custom-field-stringtemplate": "Строковий шаблон",

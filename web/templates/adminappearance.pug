@@ -96,6 +96,14 @@
       textarea(name="customPublicBoardDesc", rows="2", placeholder="{{t $.L `custom-public-desc-placeholder`}}") {{.SiteDate.PublicBoardDesc}}
     p.js-admin-login-text-error(hidden, role="alert")
     button(type="submit") {{t $.L "save"}}
+  form.js-admin-board-creation(method="post", action="/admin/settings/board-creation")
+    label
+      if .BoardCreationAdminOnly
+        input(type="checkbox", name="adminOnly", checked)
+      else
+        input(type="checkbox", name="adminOnly")
+      |  {{t $.L "board-creation-admin-only"}}
+    button(type="submit") {{t $.L "save"}}
   form.js-admin-support(data-setting="{{.SettingID}}")
     h2
       a(href="/support") {{t $.L "support"}}

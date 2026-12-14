@@ -9,6 +9,7 @@
   "all-boards-hide": "सभी बोर्ड: छिपाएँ",
   "appearance": "रूप-रंग",
   "board-activities": "बोर्ड गतिविधियाँ",
+  "board-creation-admin-only": "केवल व्यवस्थापक ही बोर्ड बना सकते हैं",
   "board-member-list": "बोर्ड सदस्य सूची",
   "card-counter-list": "सूची में कार्ड की गिनती",
   "custom-field-stringtemplate": "स्ट्रिंग टेम्पलेट",

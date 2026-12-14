@@ -9,6 +9,7 @@
   "all-boards-hide": "Totu sas tàulas: cua",
   "appearance": "Aspetu",
   "board-activities": "Atividades de sa tàula",
+  "board-creation-admin-only": "Petzi sos amministradores podent creare tàulas",
   "board-member-list": "Lista de sos sòtzios de sa tàula",
   "card-counter-list": "Contadore de sas cartas pro lista",
   "custom-field-stringtemplate": "Modellu de istringa",

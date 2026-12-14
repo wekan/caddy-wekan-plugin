@@ -9,6 +9,7 @@
   "all-boards-hide": "ལས་སྒྲོམ་ཚང་མ། སྦེད།",
   "appearance": "མཐོང་སྣང་།",
   "board-activities": "ལས་སྟེགས་བྱེད་སྒོ།",
+  "board-creation-admin-only": "འགན་འཛིན་གྱིས་ཁོ་ནས་ཊི་སྒྲོམ་གསར་བཟོ་བྱེད་ཐུབ།",
   "board-member-list": "ལས་སྒྲོམ་ཚོགས་མིའི་ཐོ་གཞུང་།",
   "card-counter-list": "བྱང་བུ་གྲངས་ཐོ།",
   "custom-field-stringtemplate": "ཡིག་རྒྱུན་དཔེ་པང་།",

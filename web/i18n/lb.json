@@ -9,6 +9,7 @@
   "all-boards-hide": "All Boards: ausblenden",
   "appearance": "Ausgesinn",
   "board-activities": "Aktivitéite vun der Tafel",
+  "board-creation-admin-only": "Nëmmen Administrateure kënnen Tafelen erstellen",
   "board-member-list": "Lëscht vun de Memberen vun der Tafel",
   "card-counter-list": "Kartenzähler den Lëscht",
   "custom-field-stringtemplate": "String-Schabloun",

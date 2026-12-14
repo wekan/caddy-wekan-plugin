@@ -9,6 +9,7 @@
   "all-boards-hide": "Tutte le bacheche: nascondi",
   "appearance": "Aspetto",
   "board-activities": "Attività della bacheca",
+  "board-creation-admin-only": "Solo gli amministratori possono creare bacheche",
   "board-member-list": "Elenco dei membri della bacheca",
   "card-counter-list": "Contatore delle schede per lista",
   "custom-field-stringtemplate": "Template stringa",

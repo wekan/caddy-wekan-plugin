@@ -9,6 +9,7 @@
   "all-boards-hide": "Kaikki taulut: piilota",
   "appearance": "Ulkoasu",
   "board-activities": "Taulun toimet",
+  "board-creation-admin-only": "Vain ylläpitäjät voivat luoda tauluja",
   "board-member-list": "Taulun jäsenlista",
   "card-counter-list": "Korttien lukumäärä listassa",
   "custom-field-stringtemplate": "Merkkijono malli",

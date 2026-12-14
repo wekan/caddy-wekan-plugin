@@ -9,6 +9,7 @@
   "all-boards-hide": "بارلىق تاختىلار: يوشۇرۇش",
   "appearance": "كۆرۈنۈش",
   "board-activities": "تاختا پائالىيەتلىرى",
+  "board-creation-admin-only": "پەقەت باشقۇرغۇچىلارلا تاختا قۇرالايدۇ",
   "board-member-list": "تاختا ئەزالىرى تىزىمى",
   "card-counter-list": "تىزىمدىكى كارتا سانى",
   "custom-field-stringtemplate": "تېكىست قېلىپى",

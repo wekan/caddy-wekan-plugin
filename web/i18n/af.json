@@ -9,6 +9,7 @@
   "all-boards-hide": "Alle borde: versteek",
   "appearance": "Voorkoms",
   "board-activities": "Bordaktiwiteite",
+  "board-creation-admin-only": "Slegs administrateurs kan borde skep",
   "board-member-list": "Bordledelys",
   "card-counter-list": "Kaarttelling in die lys",
   "custom-field-stringtemplate": "String sjabloon",

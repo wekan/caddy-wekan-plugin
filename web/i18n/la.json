@@ -9,6 +9,7 @@
   "all-boards-hide": "Omnes tabulae: Cela",
   "appearance": "Species",
   "board-activities": "Actiones tabulae",
+  "board-creation-admin-only": "Soli administratores tabulas creare possunt",
   "board-member-list": "Index membrorum tabulae",
   "card-counter-list": "Index cum numero chartarum",
   "custom-field-stringtemplate": "Exemplar catenae textus",

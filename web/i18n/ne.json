@@ -9,6 +9,7 @@
   "all-boards-hide": "सबै बोर्डहरू: लुकाउनुहोस्",
   "appearance": "रूपरङ",
   "board-activities": "बोर्ड गतिविधिहरू",
+  "board-creation-admin-only": "प्रशासकहरूले मात्र बोर्ड सिर्जना गर्न सक्छन्",
   "board-member-list": "बोर्ड सदस्य सूची",
   "card-counter-list": "कार्ड गणक सूची",
   "custom-field-stringtemplate": "स्ट्रिङ टेम्प्लेट",

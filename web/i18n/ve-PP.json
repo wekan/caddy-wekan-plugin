@@ -9,6 +9,7 @@
   "all-boards-hide": "Kaik laudad: Peitä",
   "appearance": "Nägu",
   "board-activities": "Laudan tegendad",
+  "board-creation-admin-only": "Vaiše administratorad voiba tehta laudoid",
   "board-member-list": "Laudan ühtnikoiden lugetiž",
   "card-counter-list": "Kartoiden lugijan lugetiž",
   "custom-field-stringtemplate": "Simvolrivin šablon",

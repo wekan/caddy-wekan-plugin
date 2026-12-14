@@ -9,6 +9,7 @@
   "all-boards-hide": "ဘုတ်အားလုံး: ဖျောက်ရန်",
   "appearance": "အသွင်အပြင်",
   "board-activities": "ဘုတ်လှုပ်ရှားမှုများ",
+  "board-creation-admin-only": "အက်ဒမင်များသာလျှင် ဘုတ်များကို ဖန်တီးနိုင်သည်",
   "board-member-list": "ဘုတ်အဖွဲ့ဝင် စာရင်း",
   "card-counter-list": "ကတ်ရေတွက် စာရင်း",
   "custom-field-stringtemplate": "စာသားပုံစံခွက်",

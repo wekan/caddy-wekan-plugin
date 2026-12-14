@@ -9,6 +9,7 @@
   "all-boards-hide": "Të gjitha tabelat: Fshih",
   "appearance": "Pamja",
   "board-activities": "Aktivitetet e tabelës",
+  "board-creation-admin-only": "Vetëm administratorët mund të krijojnë panele",
   "board-member-list": "Lista e anëtarëve të tabelës",
   "card-counter-list": "Lista e numëruesve të kartave",
   "custom-field-stringtemplate": "Shabllon vargu",

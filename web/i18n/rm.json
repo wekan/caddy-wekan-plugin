@@ -9,6 +9,7 @@
   "all-boards-hide": "Tut las tabellas: zuppentar",
   "appearance": "Aspect",
   "board-activities": "Activitad da la tabella",
+  "board-creation-admin-only": "Mo administraturs pon crear tabellas",
   "board-member-list": "Glista dals commembers da la tabella",
   "card-counter-list": "Dumber da cartas per glista",
   "custom-field-stringtemplate": "Model da text",

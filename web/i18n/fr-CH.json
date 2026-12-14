@@ -9,6 +9,7 @@
   "all-boards-hide": "Tous les tableaux : masquer",
   "appearance": "Apparence",
   "board-activities": "Activités du tableau",
+  "board-creation-admin-only": "Seuls les administrateurs peuvent créer des tableaux",
   "board-member-list": "Liste des membres du tableau",
   "card-counter-list": "Compteur de cartes par liste",
   "custom-field-stringtemplate": "Modèle de chaîne",

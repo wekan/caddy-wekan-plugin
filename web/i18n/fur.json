@@ -9,6 +9,7 @@
   "all-boards-hide": "Dutis le taulis: plate",
   "appearance": "Aspiet",
   "board-activities": "Ativitât de taule",
+  "board-creation-admin-only": "Nome i aministradôrs a puedin creâ scheis",
   "board-member-list": "Liste dai membris de taule",
   "card-counter-list": "Contatoris des cjartis par lista",
   "custom-field-stringtemplate": "Model di stringhe",

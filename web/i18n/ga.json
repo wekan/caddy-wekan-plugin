@@ -9,6 +9,7 @@
   "all-boards-hide": "Gach Clár: Folaigh",
   "appearance": "Cuma",
   "board-activities": "Gníomhaíochtaí cláir",
+  "board-creation-admin-only": "Ní féidir ach le riarthóirí cláir a chruthú",
   "board-member-list": "Liosta bhaill an chláir",
   "card-counter-list": "Liosta áiritheora cártaí",
   "custom-field-stringtemplate": "Teimpléad Teaghráin",

@@ -9,6 +9,7 @@
   "all-boards-hide": "บอร์ดทั้งหมด: ซ่อน",
   "appearance": "รูปลักษณ์",
   "board-activities": "กิจกรรมของบอร์ด",
+  "board-creation-admin-only": "เฉพาะผู้ดูแลระบบเท่านั้นที่สามารถสร้างบอร์ดได้",
   "board-member-list": "รายชื่อสมาชิกบอร์ด",
   "card-counter-list": "ตัวนับการ์ดในรายการ",
   "custom-field-stringtemplate": "เทมเพลตสตริง",

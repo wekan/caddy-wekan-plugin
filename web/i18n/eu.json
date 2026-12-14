@@ -9,6 +9,7 @@
   "all-boards-hide": "Arbel guztiak: ezkutatu",
   "appearance": "Itxura",
   "board-activities": "Arbelaren jarduerak",
+  "board-creation-admin-only": "Administratzaileek soilik sor ditzakete taulak",
   "board-member-list": "Arbeleko kideen zerrenda",
   "card-counter-list": "Txartel-kontagailua zerrendan",
   "custom-field-stringtemplate": "Kate txantiloia",

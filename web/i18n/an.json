@@ -9,6 +9,7 @@
   "all-boards-hide": "Totz os tableros: ocultar",
   "appearance": "Aparencia",
   "board-activities": "Actividatz d'o tablero",
+  "board-creation-admin-only": "Nomás os administradors pueden creyar tableros",
   "board-member-list": "Lista de miembros d'o tablero",
   "card-counter-list": "Contador de tarchetas por lista",
   "custom-field-stringtemplate": "Plantilla de cadenas",

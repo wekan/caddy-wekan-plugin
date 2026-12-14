@@ -9,6 +9,7 @@
   "all-boards-hide": "Бүхы самбарнууд: нюуха",
   "appearance": "Гадаад түхэл",
   "board-activities": "Самбарай үйлэ хэрэгүүд",
+  "board-creation-admin-only": "Зөвхөн администраторнууд шэнэ хуудаhа үүсхэжэ шадаха",
   "board-member-list": "Самбарай гишүүдэй жагсаалта",
   "card-counter-list": "Картын тоолуурай жагсаалта",
   "custom-field-stringtemplate": "Бэшэгэй загбар",

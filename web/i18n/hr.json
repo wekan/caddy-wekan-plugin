@@ -9,6 +9,7 @@
   "all-boards-hide": "Sve ploče: sakrij",
   "appearance": "Izgled",
   "board-activities": "Aktivnosti ploče",
+  "board-creation-admin-only": "Samo administratori mogu stvarati ploče",
   "board-member-list": "Popis članova ploče",
   "card-counter-list": "Brojač kartica na popisu",
   "custom-field-stringtemplate": "Predložak tekstnog niza",

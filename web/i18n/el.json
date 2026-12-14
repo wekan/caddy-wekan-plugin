@@ -9,6 +9,7 @@
   "all-boards-hide": "Όλοι οι πίνακες: απόκρυψη",
   "appearance": "Εμφάνιση",
   "board-activities": "Δραστηριότητες πίνακα",
+  "board-creation-admin-only": "Μόνο οι διαχειριστές μπορούν να δημιουργήσουν πίνακες",
   "board-member-list": "Λίστα μελών πίνακα",
   "card-counter-list": "Μετρητής καρτών ανά λίστα",
   "custom-field-stringtemplate": "Πρότυπο συμβολοσειράς",

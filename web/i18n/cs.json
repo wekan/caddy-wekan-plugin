@@ -9,6 +9,7 @@
   "all-boards-hide": "Všechna tabla: skrýt",
   "appearance": "Vzhled",
   "board-activities": "Aktivity tabla",
+  "board-creation-admin-only": "Pouze administrátoři mohou vytvářet nástěnky",
   "board-member-list": "Seznam členů tabla",
   "card-counter-list": "Počítadlo karet v seznamu",
   "custom-field-stringtemplate": "Šablona řetězce",

@@ -9,6 +9,7 @@
   "all-boards-hide": "Все доски: скрыть",
   "appearance": "Внешний вид",
   "board-activities": "Действия на доске",
+  "board-creation-admin-only": "Только администраторы могут создавать доски",
   "board-member-list": "Список участников доски",
   "card-counter-list": "Счётчик карточек в списке",
   "custom-field-stringtemplate": "Строковый шаблон",

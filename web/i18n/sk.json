@@ -9,6 +9,7 @@
   "all-boards-hide": "Všetky tabule: skryť",
   "appearance": "Vzhľad",
   "board-activities": "Aktivity tabule",
+  "board-creation-admin-only": "Iba administrátori môžu vytvárať nástenky",
   "board-member-list": "Zoznam členov tabule",
   "card-counter-list": "Počítadlo kariet v zozname",
   "custom-field-stringtemplate": "Šablóna reťazca",

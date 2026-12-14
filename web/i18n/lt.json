@@ -9,6 +9,7 @@
   "all-boards-hide": "Visos lentos: slėpti",
   "appearance": "Išvaizda",
   "board-activities": "Lentos veiksmai",
+  "board-creation-admin-only": "Tik administratoriai gali kurti lentas",
   "board-member-list": "Lentos narių sąrašas",
   "card-counter-list": "Kortelių skaitiklis sąraše",
   "custom-field-stringtemplate": "Styginių šablonas",

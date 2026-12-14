@@ -9,6 +9,7 @@
   "all-boards-hide": "Visi dēļi: paslēpt",
   "appearance": "Izskats",
   "board-activities": "Dēļa darbības",
+  "board-creation-admin-only": "Tikai administratori var izveidot dēļus",
   "board-member-list": "Dēļa dalībnieku saraksts",
   "card-counter-list": "Kartīšu skaitītājs sarakstā",
   "custom-field-stringtemplate": "Teksta sagatave",

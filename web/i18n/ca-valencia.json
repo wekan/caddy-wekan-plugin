@@ -9,6 +9,7 @@
   "all-boards-hide": "Tots els taulers: amaga",
   "appearance": "Aparença",
   "board-activities": "Activitats del tauler",
+  "board-creation-admin-only": "Només els administradors poden crear taulers",
   "board-member-list": "Llista de membres del tauler",
   "card-counter-list": "Comptador de targetes per llista",
   "custom-field-stringtemplate": "Plantilla de cadena",

@@ -9,6 +9,7 @@
   "all-boards-hide": "Пур хӑма: пытӑрас",
   "appearance": "Тул курӑну",
   "board-activities": "Хӑма ӗҫӗсем",
+  "board-creation-admin-only": "Тӗп администраторсем ҫеҫ ҫӗнӗ хӑма туса хума пултараҫҫӗ",
   "board-member-list": "Хӑма хутшӑнаканӗсен списокӗ",
   "card-counter-list": "Карточка шутлавӗн списокӗ",
   "custom-field-stringtemplate": "Йӗрке шаблонӗ",

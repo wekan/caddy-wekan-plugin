@@ -9,6 +9,7 @@
   "all-boards-hide": "Diboto tsohle: Pata",
   "appearance": "Ponahalo",
   "board-activities": "Diketso tsa boto",
+  "board-creation-admin-only": "Batsamaisi feela ba ka theha diboto tse ncha",
   "board-member-list": "Lenane la ditho tsa boto",
   "card-counter-list": "Lenane la dipalo tsa dikarete",
   "custom-field-stringtemplate": "Thempleite ya mongolo",

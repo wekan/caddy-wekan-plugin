@@ -9,6 +9,7 @@
   "all-boards-hide": "Todos los tableros: ocultar",
   "appearance": "Apariencia",
   "board-activities": "Actividades del tablero",
+  "board-creation-admin-only": "Solo los administradores pueden crear tableros",
   "board-member-list": "Lista de miembros del tablero",
   "card-counter-list": "Contador de tarjetas por lista",
   "custom-field-stringtemplate": "Plantilla de cadenas",

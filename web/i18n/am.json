@@ -9,6 +9,7 @@
   "all-boards-hide": "ሁሉም ሰሌዳዎች፦ ደብቅ",
   "appearance": "ገጽታ እና መልክ",
   "board-activities": "የሰሌዳ እንቅስቃሴዎች",
+  "board-creation-admin-only": "አስተዳዳሪዎች ብቻ ሰሌዳዎችን መፍጠር ይችላሉ",
   "board-member-list": "የሰሌዳ አባላት ዝርዝር",
   "card-counter-list": "የካርድ ቆጣሪ ዝርዝር",
   "custom-field-stringtemplate": "የሕብረቁምፊ አብነት",

@@ -9,6 +9,7 @@
   "all-boards-hide": "Ilisarnaatit tamarmik: Isertoruk",
   "appearance": "Isikkivik",
   "board-activities": "Ilisarnaatip sulerineri",
+  "board-creation-admin-only": "Naalakkersuisut kisimik allattaassanik pilersitsisinnaapput",
   "board-member-list": "Ilisarnaatip ilaasortai allattorsimaffiat",
   "card-counter-list": "Kortsit kisitsisaata allattorsimaffia",
   "custom-field-stringtemplate": "Allakkap ilaarutaa",

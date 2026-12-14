@@ -9,6 +9,7 @@
   "all-boards-hide": "Bütün lövhələr: gizlət",
   "appearance": "Görünüş",
   "board-activities": "Lövhə fəaliyyətləri",
+  "board-creation-admin-only": "Yalnız adminlər lövhə yarada bilər",
   "board-member-list": "Lövhə üzvlərinin siyahısı",
   "card-counter-list": "Siyahıdakı kart sayğacı",
   "custom-field-stringtemplate": "Simli şablon",

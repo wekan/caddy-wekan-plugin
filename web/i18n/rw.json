@@ -9,6 +9,7 @@
   "all-boards-hide": "Ibibaho Byose: Hisha",
   "appearance": "Isura",
   "board-activities": "Ibikorwa byo ku kibaho",
+  "board-creation-admin-only": "Abayobozi gusa ni bo bashobora gukora ibibaho",
   "board-member-list": "Urutonde rw'abanyamuryango b'ikibaho",
   "card-counter-list": "Urutonde rw'imibare y'amakarita",
   "custom-field-stringtemplate": "Inyandikorugero y'umwandiko",

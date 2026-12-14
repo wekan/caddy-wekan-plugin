@@ -9,6 +9,7 @@
   "all-boards-hide": "Allar töflur: Fela",
   "appearance": "Ásýnd",
   "board-activities": "Virkni töflu",
+  "board-creation-admin-only": "Aðeins stjórnendur geta búið til töflur",
   "board-member-list": "Listi meðlima töflu",
   "card-counter-list": "Listi spjaldateljara",
   "custom-field-stringtemplate": "Strengjasniðmát",

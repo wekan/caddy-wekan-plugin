@@ -9,6 +9,7 @@
   "all-boards-hide": "Alle borden: verbergen",
   "appearance": "Uiterlijk",
   "board-activities": "Bordactiviteiten",
+  "board-creation-admin-only": "Alleen beheerders kunnen borden aanmaken",
   "board-member-list": "Ledenlijst van het bord",
   "card-counter-list": "Kaartenteller per lijst",
   "custom-field-stringtemplate": "Tekstsjabloon",

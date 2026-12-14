@@ -9,6 +9,7 @@
   "all-boards-hide": "هەموو تەختەکان: بشارەوە",
   "appearance": "ڕووخسار",
   "board-activities": "چالاکییەکانی تەختە",
+  "board-creation-admin-only": "تەنها ئەدمینەکان دەتوانن تەختە دروست بکەن",
   "board-member-list": "لیستی ئەندامانی تەختە",
   "card-counter-list": "لیستی ژمێرەری کارت",
   "custom-field-stringtemplate": "قاڵبی زنجیرە",

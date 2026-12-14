@@ -9,6 +9,7 @@
   "all-boards-hide": "Tüm panolar: gizle",
   "appearance": "Görünüm",
   "board-activities": "Pano etkinlikleri",
+  "board-creation-admin-only": "Sadece yöneticiler pano oluşturabilir",
   "board-member-list": "Pano üye listesi",
   "card-counter-list": "Listedeki kart sayacı",
   "custom-field-stringtemplate": "Dize Şablonu",

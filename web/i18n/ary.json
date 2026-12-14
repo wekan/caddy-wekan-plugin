@@ -9,6 +9,7 @@
   "all-boards-hide": "كل اللوحات: إخفاء",
   "appearance": "المظهر",
   "board-activities": "أنشطة اللوحة",
+  "board-creation-admin-only": "غير الإداريين يقدرو يديرو بوردات جداد",
   "board-member-list": "قائمة أعضاء اللوحة",
   "card-counter-list": "عدّاد البطاقات في القائمة",
   "custom-field-stringtemplate": "قالب النص",

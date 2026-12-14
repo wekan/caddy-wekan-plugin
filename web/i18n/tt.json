@@ -9,6 +9,7 @@
   "all-boards-hide": "Барлык такталар: яшерү",
   "appearance": "Тышкы күренеш",
   "board-activities": "Такта гамәлләре",
+  "board-creation-admin-only": "Бары тик администраторлар гына яңа такта булдыра ала",
   "board-member-list": "Такта әгъзалары исемлеге",
   "card-counter-list": "Исемлектәге карточкалар санагы",
   "custom-field-stringtemplate": "Юл шаблоны",

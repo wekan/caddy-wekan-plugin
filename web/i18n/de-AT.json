@@ -9,6 +9,7 @@
   "all-boards-hide": "Alle Boards: ausblenden",
   "appearance": "Erscheinungsbild",
   "board-activities": "Boardaktivitäten",
+  "board-creation-admin-only": "Nur Administratoren können Boards erstellen",
   "board-member-list": "Boardmitgliederliste",
   "card-counter-list": "Kartenzähler der Liste",
   "custom-field-stringtemplate": "String-Vorlage",

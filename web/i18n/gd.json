@@ -9,6 +9,7 @@
   "all-boards-hide": "Gach Bòrd: Falaich",
   "appearance": "Coltas",
   "board-activities": "Gnìomhan a' bhùird",
+  "board-creation-admin-only": "Chan urrainn ach do rianairean bùird a chruthachadh",
   "board-member-list": "Liosta bhuill a' bhùird",
   "card-counter-list": "Liosta cunntair chairtean",
   "custom-field-stringtemplate": "Teamplaid sreinge",

@@ -9,6 +9,7 @@
   "all-boards-hide": "Барлық тақталар: Жасыру",
   "appearance": "Сыртқы түрі",
   "board-activities": "Тақта әрекеттері",
+  "board-creation-admin-only": "Тек әкімшілер ғана тақта жасай алады",
   "board-member-list": "Тақта мүшелерінің тізімі",
   "card-counter-list": "Карточкалар санағышы бар тізім",
   "custom-field-stringtemplate": "Жол үлгісі",

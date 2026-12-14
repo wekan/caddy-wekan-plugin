@@ -9,6 +9,7 @@
   "all-boards-hide": "Zonke iibhodi: fihla",
   "appearance": "Inkangeleko",
   "board-activities": "Imisebenzi yebhodi",
+  "board-creation-admin-only": "Ngoosekelwe kuphela abalawuli abanako ukwenza iibhodi",
   "board-member-list": "Uluhlu lwamalungu ebhodi",
   "card-counter-list": "Isibali samakhadi kuluhlu",
   "custom-field-stringtemplate": "Umtya Template",

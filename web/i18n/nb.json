@@ -9,6 +9,7 @@
   "all-boards-hide": "Alle tavler: skjul",
   "appearance": "Utseende",
   "board-activities": "Tavleaktiviteter",
+  "board-creation-admin-only": "Bare administratorer kan opprette tavler",
   "board-member-list": "Tavlens medlemsliste",
   "card-counter-list": "Kortteller per liste",
   "custom-field-stringtemplate": "Mal Tekststreng",

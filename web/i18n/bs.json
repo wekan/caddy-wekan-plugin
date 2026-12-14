@@ -9,6 +9,7 @@
   "all-boards-hide": "Sve table: sakrij",
   "appearance": "Izgled",
   "board-activities": "Aktivnosti table",
+  "board-creation-admin-only": "Samo administratori mogu kreirati table",
   "board-member-list": "Popis članova table",
   "card-counter-list": "Brojač kartica na popisu",
   "custom-field-stringtemplate": "Šablon teksta",

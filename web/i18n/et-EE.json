@@ -9,6 +9,7 @@
   "all-boards-hide": "Kõik tahvlid: peida",
   "appearance": "Välimus",
   "board-activities": "Tahvli tegevused",
+  "board-creation-admin-only": "Ainult administraatorid saavad tahvleid luua",
   "board-member-list": "Tahvli liikmete loend",
   "card-counter-list": "Kaartide loendur nimekirjas",
   "custom-field-stringtemplate": "String malli",

@@ -9,6 +9,7 @@
   "all-boards-hide": "כל הלוחות: הסתרה",
   "appearance": "מראה",
   "board-activities": "פעילויות הלוח",
+  "board-creation-admin-only": "רק מנהלי מערכת יכולים ליצור לוחות",
   "board-member-list": "רשימת חברי הלוח",
   "card-counter-list": "מונה כרטיסים ברשימה",
   "custom-field-stringtemplate": "תבנית מחרוזת",

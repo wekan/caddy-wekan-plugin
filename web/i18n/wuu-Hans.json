@@ -9,6 +9,7 @@
   "all-boards-hide": "所有看板：隐藏",
   "appearance": "外观",
   "board-activities": "看板动态",
+  "board-creation-admin-only": "只有管理员可以创建看板",
   "board-member-list": "看板成员列表",
   "card-counter-list": "列表卡片计数",
   "custom-field-stringtemplate": "字符串模板",

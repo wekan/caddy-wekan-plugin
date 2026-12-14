@@ -9,6 +9,7 @@
   "all-boards-hide": "Pub estyllen: Kudha",
   "appearance": "Semlans",
   "board-activities": "Gwrythresow estyllen",
+  "board-creation-admin-only": "Yn unnyk gwithysi a yll gwruthyl clorennow",
   "board-member-list": "Rol eseli estyllen",
   "card-counter-list": "Rol amont karten",
   "custom-field-stringtemplate": "Patron gronnenn",

@@ -9,6 +9,7 @@
   "all-boards-hide": "hinkwavo tibodo: fihla",
   "appearance": "Xivumbeko",
   "board-activities": "bodo mhaka",
+  "board-creation-admin-only": "Vafambisi ntsena va nga endla mabhodo lamantsha",
   "board-member-list": "bodo xirho nxaxamelo",
   "card-counter-list": "khadi mhaka nxaxamelo",
   "custom-field-stringtemplate": "mhaka xivumbeko",

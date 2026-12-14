@@ -9,6 +9,7 @@
   "all-boards-hide": "Semua papan: sembunyikan",
   "appearance": "Tampilan",
   "board-activities": "Aktivitas papan",
+  "board-creation-admin-only": "Hanya admin yang dapat membuat papan",
   "board-member-list": "Daftar anggota papan",
   "card-counter-list": "Penghitung kartu per daftar",
   "custom-field-stringtemplate": "Templat rentetan",

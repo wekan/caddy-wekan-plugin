@@ -9,6 +9,7 @@
   "all-boards-hide": "Lahat pisaras: Itago",
   "appearance": "Itsura",
   "board-activities": "pisara activities",
+  "board-creation-admin-only": "Ang mga admin lamang ang maaaring gumawa ng mga board",
   "board-member-list": "pisara miyembro listahan",
   "card-counter-list": "kard counter listahan",
   "custom-field-stringtemplate": "String template",

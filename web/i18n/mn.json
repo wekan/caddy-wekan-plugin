@@ -9,6 +9,7 @@
   "all-boards-hide": "Бүх самбар: нуух",
   "appearance": "Гадаад төрх",
   "board-activities": "Самбарын үйл ажиллагаа",
+  "board-creation-admin-only": "Зөвхөн админууд самбар үүсгэж чадна",
   "board-member-list": "Самбарын гишүүдийн жагсаалт",
   "card-counter-list": "Жагсаалт дахь картын тоолуур",
   "custom-field-stringtemplate": "Текстийн загвар",

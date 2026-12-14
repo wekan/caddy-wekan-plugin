@@ -9,6 +9,7 @@
   "all-boards-hide": "Totes los tablèus : amagar",
   "appearance": "Aparéncia",
   "board-activities": "Activitats del tablèu",
+  "board-creation-admin-only": "Sonque los administrators pòdon crear tablèus",
   "board-member-list": "Lista dels membres del tablèu",
   "card-counter-list": "Comptador de fichas dins la lista",
   "custom-field-stringtemplate": "Modèl de cadena",

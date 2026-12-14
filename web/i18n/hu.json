@@ -9,6 +9,7 @@
   "all-boards-hide": "Összes tábla: elrejtés",
   "appearance": "Megjelenés",
   "board-activities": "Tábla tevékenységei",
+  "board-creation-admin-only": "Csak adminisztrátorok hozhatnak létre táblákat",
   "board-member-list": "Tábla tagjainak listája",
   "card-counter-list": "Kártyaszámláló a listán",
   "custom-field-stringtemplate": "Szöveg Sablon",

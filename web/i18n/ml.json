@@ -9,6 +9,7 @@
   "all-boards-hide": "എല്ലാ ബോർഡുകളും: മറയ്ക്കുക",
   "appearance": "രൂപഭാവം",
   "board-activities": "ബോർഡ് പ്രവർത്തനങ്ങൾ",
+  "board-creation-admin-only": "അഡ്മിനുകൾക്ക് മാത്രമേ ബോർഡുകൾ സൃഷ്ടിക്കാൻ കഴിയൂ",
   "board-member-list": "ബോർഡ് അംഗങ്ങളുടെ പട്ടിക",
   "card-counter-list": "കാർഡ് എണ്ണപ്പട്ടിക",
   "custom-field-stringtemplate": "സ്ട്രിങ് ടെംപ്ലേറ്റ്",

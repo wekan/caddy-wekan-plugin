@@ -9,6 +9,7 @@
   "all-boards-hide": "Todos os taboleiros: agochar",
   "appearance": "Aparencia",
   "board-activities": "Actividades do taboleiro",
+  "board-creation-admin-only": "Só os administradores poden crear taboleiros",
   "board-member-list": "Lista de membros do taboleiro",
   "card-counter-list": "Contador de tarxetas por lista",
   "custom-field-stringtemplate": "Modelo de texto",

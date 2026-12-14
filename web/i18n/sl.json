@@ -9,6 +9,7 @@
   "all-boards-hide": "Vse table: skrij",
   "appearance": "Videz",
   "board-activities": "Dejavnosti table",
+  "board-creation-admin-only": "Samo skrbniki lahko ustvarijo table",
   "board-member-list": "Seznam članov table",
   "card-counter-list": "Števec kartic na seznamu",
   "custom-field-stringtemplate": "Predloga niza",

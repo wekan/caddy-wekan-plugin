@@ -9,6 +9,7 @@
   "all-boards-hide": "Tất cả bảng: ẩn",
   "appearance": "Giao diện",
   "board-activities": "Hoạt động của bảng",
+  "board-creation-admin-only": "Chỉ quản trị viên mới có thể tạo bảng",
   "board-member-list": "Danh sách thành viên bảng",
   "card-counter-list": "Bộ đếm thẻ theo danh sách",
   "custom-field-stringtemplate": "Mẫu chuỗi",

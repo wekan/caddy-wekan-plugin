@@ -9,6 +9,7 @@
   "all-boards-hide": "Toate panourile: ascunde",
   "appearance": "Aspect",
   "board-activities": "Activitățile panoului",
+  "board-creation-admin-only": "Numai administratorii pot crea panouri",
   "board-member-list": "Lista membrilor panoului",
   "card-counter-list": "Contorul de carduri pe listă",
   "custom-field-stringtemplate": "Șablon de text",

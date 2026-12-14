@@ -9,6 +9,7 @@
   "all-boards-hide": "সব বোর্ড: লুকান",
   "appearance": "চেহারা",
   "board-activities": "বোর্ডের কার্যকলাপ",
+  "board-creation-admin-only": "শুধুমাত্র অ্যাডমিনরা বোর্ড তৈরি করতে পারবেন",
   "board-member-list": "বোর্ড সদস্যের তালিকা",
   "card-counter-list": "কার্ড গণনার তালিকা",
   "custom-field-stringtemplate": "স্ট্রিং টেমপ্লেট",

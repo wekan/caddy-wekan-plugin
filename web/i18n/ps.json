@@ -9,6 +9,7 @@
   "all-boards-hide": "ټولې تختې: پټې کړئ",
   "appearance": "بڼه",
   "board-activities": "د تختې فعاليتونه",
+  "board-creation-admin-only": "یوازې مدیران کولی شي بورډونه جوړ کړي",
   "board-member-list": "د تختې د غړو لړليک",
   "card-counter-list": "د کارتونو د شمېر لړليک",
   "custom-field-stringtemplate": "د متن کينډۍ",

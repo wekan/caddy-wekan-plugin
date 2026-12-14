@@ -9,6 +9,7 @@
   "all-boards-hide": "Бардык такталар: Жашыруу",
   "appearance": "Сырткы көрүнүш",
   "board-activities": "Тактанын аракеттери",
+  "board-creation-admin-only": "Бир гана администраторлор доска түзө алат",
   "board-member-list": "Такта мүчөлөрүнүн тизмеси",
   "card-counter-list": "Карточка эсептегич тизмеси",
   "custom-field-stringtemplate": "Сап үлгүсү",

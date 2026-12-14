@@ -9,6 +9,7 @@
   "all-boards-hide": "embaawo zonna: Kweka",
   "appearance": "Endabika",
   "board-activities": "Lubaawo emirimu",
+  "board-creation-admin-only": "Bakulembeza bokka be basobola okutonda embaawo",
   "board-member-list": "Lubaawo memba lukalala",
   "card-counter-list": "Kaadi counter lukalala",
   "custom-field-stringtemplate": "String Kyakulabirako",

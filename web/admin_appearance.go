@@ -76,6 +76,27 @@ func (s *Server) saveAppearanceNotice(w http.ResponseWriter, r *http.Request, u 
 	http.Redirect(w, r, "/admin/settings/appearance", http.StatusSeeOther)
 }
 
+func (s *Server) saveBoardCreationSetting(w http.ResponseWriter, r *http.Request, u *User) {
+	if !u.IsAdmin {
+		http.NotFound(w, r)
+		return
+	}
+	r.Body = http.MaxBytesReader(w, r.Body, 4096)
+	if err := r.ParseForm(); err != nil {
+		http.Error(w, "Invalid form", http.StatusBadRequest)
+		return
+	}
+	_, err := s.db.Collection("tableVisibilityModeSettings").UpdateOne(r.Context(),
+		bson.M{"_id": "tableVisibilityMode-boardCreationAdminOnly"},
+		bson.M{"$set": bson.M{"booleanValue": r.PostForm.Get("adminOnly") == "on", "modifiedAt": time.Now().UTC()}},
+		options.UpdateOne().SetUpsert(true))
+	if err != nil {
+		http.Error(w, "Could not save settings", http.StatusInternalServerError)
+		return
+	}
+	http.Redirect(w, r, "/admin/settings/appearance", http.StatusSeeOther)
+}
+
 func (s *Server) adminAppearancePage(w http.ResponseWriter, r *http.Request, u *User) {
 	if !u.IsAdmin {
 		http.NotFound(w, r)
@@ -112,8 +133,9 @@ func (s *Server) adminAppearancePage(w http.ResponseWriter, r *http.Request, u *
 	fields := s.siteMinicardFields(r.Context())
 	s.render(w, r, "adminappearance", http.StatusOK, map[string]any{
 		"Title": tr(lang, "layout"), "User": u, "SettingID": settings.ID,
-		"HeaderPageTitle": tr(lang, "admin-panel") + " / " + tr(lang, "settings") + " / " + appearance,
-		"Accessibility":   accessibility, "Support": settings, "DateEnabled": settings.Date.Enabled, "DateFormats": formats, "SiteDate": settings.Date,
+		"HeaderPageTitle":        tr(lang, "admin-panel") + " / " + tr(lang, "settings") + " / " + appearance,
+		"BoardCreationAdminOnly": s.tableSetting(r.Context(), "tableVisibilityMode-boardCreationAdminOnly"),
+		"Accessibility":          accessibility, "Support": settings, "DateEnabled": settings.Date.Enabled, "DateFormats": formats, "SiteDate": settings.Date,
 		"MinicardMenu": boardFlag(fields, "minicardMenu", true), "MinicardCollapse": boardFlag(fields, "collapse", true),
 		"ListTitle": boardFlag(fields, "listTitle", true), "Forecast": boardFlag(fields, "forecast", true),
 	})

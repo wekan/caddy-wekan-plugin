@@ -9,6 +9,7 @@
   "all-boards-hide": "সকলো ব'ৰ্ড: লুকুৱাওক",
   "appearance": "ৰূপ",
   "board-activities": "বৰ্ডৰ কাৰ্যকলাপসমূহ",
+  "board-creation-admin-only": "কেৱল প্ৰশাসকসকলে নতুন বৰ্ড সৃষ্টি কৰিব পাৰে",
   "board-member-list": "বৰ্ড সদস্যৰ তালিকা",
   "card-counter-list": "কাৰ্ড গণকৰ তালিকা",
   "custom-field-stringtemplate": "ষ্ট্ৰিং টেমপ্লেট",

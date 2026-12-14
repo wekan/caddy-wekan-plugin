@@ -9,6 +9,7 @@
   "all-boards-hide": "Све табле: сакриј",
   "appearance": "Изглед",
   "board-activities": "Активности табле",
+  "board-creation-admin-only": "Само администратори могу да праве табле",
   "board-member-list": "Списак чланова табле",
   "card-counter-list": "Бројач картица на списку",
   "custom-field-stringtemplate": "Образац за словни низ",
