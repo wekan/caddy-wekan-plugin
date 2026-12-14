@@ -61,7 +61,8 @@
     p.js-admin-support-error(hidden, role="alert")
     button(type="submit") {{t $.L "save"}}
   form.js-admin-accessibility(method="post", action="/admin/settings/accessibility")
-    h2 {{t $.L "accessibility"}}
+    h2
+      a(href="/accessibility") {{t $.L "accessibility"}}
     label
       if .Accessibility.Enabled
         input(type="checkbox", name="enabled", checked)
