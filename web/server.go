@@ -339,6 +339,7 @@ func (s *Server) supportPage(w http.ResponseWriter, r *http.Request, u *User) {
 	var settings struct {
 		Enabled bool   `bson:"supportPageEnabled"`
 		Public  bool   `bson:"supportPagePublic"`
+		Title   string `bson:"supportTitle"`
 		Text    string `bson:"supportPageText"`
 	}
 	_ = s.db.Collection("settings").FindOne(r.Context(), bson.M{}).Decode(&settings)
@@ -354,6 +355,7 @@ func (s *Server) supportPage(w http.ResponseWriter, r *http.Request, u *User) {
 	data := map[string]any{"Title": tr(lang, "support"), "User": u, "Message": message}
 	if message == "" {
 		data["SupportText"] = settings.Text
+		data["Title"] = orDefault(settings.Title, tr(lang, "support"))
 	}
 	s.render(w, r, "support", http.StatusOK, data)
 }

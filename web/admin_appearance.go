@@ -13,8 +13,12 @@ func (s *Server) adminAppearancePage(w http.ResponseWriter, r *http.Request, u *
 		return
 	}
 	var settings struct {
-		ID   string         `bson:"_id"`
-		Date siteDateFormat `bson:",inline"`
+		ID             string         `bson:"_id"`
+		Date           siteDateFormat `bson:",inline"`
+		SupportEnabled bool           `bson:"supportPageEnabled"`
+		SupportPublic  bool           `bson:"supportPagePublic"`
+		SupportTitle   string         `bson:"supportTitle"`
+		SupportText    string         `bson:"supportPageText"`
 	}
 	if err := s.db.Collection("settings").FindOne(r.Context(), bson.M{}).Decode(&settings); err != nil {
 		http.Error(w, "Settings are unavailable", http.StatusInternalServerError)
@@ -37,7 +41,7 @@ func (s *Server) adminAppearancePage(w http.ResponseWriter, r *http.Request, u *
 	s.render(w, r, "adminappearance", http.StatusOK, map[string]any{
 		"Title": tr(lang, "layout"), "User": u, "SettingID": settings.ID,
 		"HeaderPageTitle": tr(lang, "admin-panel") + " / " + tr(lang, "settings") + " / " + appearance,
-		"DateEnabled":     settings.Date.Enabled, "DateFormats": formats, "SiteDate": settings.Date,
+		"Support":         settings, "DateEnabled": settings.Date.Enabled, "DateFormats": formats, "SiteDate": settings.Date,
 		"MinicardMenu": boardFlag(fields, "minicardMenu", true), "MinicardCollapse": boardFlag(fields, "collapse", true),
 		"ListTitle": boardFlag(fields, "listTitle", true), "Forecast": boardFlag(fields, "forecast", true),
 	})

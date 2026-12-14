@@ -715,6 +715,25 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
       error.hidden = false;
     }).finally(function () { submit.disabled = false; });
   });
+  up.on('submit', 'form.js-admin-support', function (event, form) {
+    event.preventDefault();
+    var submit = form.querySelector('button[type="submit"]');
+    var error = form.querySelector('.js-admin-support-error');
+    if (submit.disabled) return;
+    submit.disabled = true;
+    error.hidden = true;
+    callAsync('/settings/update', { _id: form.dataset.setting }, { $set: {
+      supportPageEnabled: form.elements.enabled.checked,
+      supportPagePublic: form.elements.public.checked,
+      supportTitle: form.elements.title.value,
+      supportPageText: form.elements.content.value
+    } }).then(function () {
+      window.location.reload();
+    }).catch(function (err) {
+      error.textContent = err.reason || err.message;
+      error.hidden = false;
+    }).finally(function () { submit.disabled = false; });
+  });
   up.on('click', '.js-open-board-date-settings', function (event) {
     event.preventDefault();
     openPopOverFrom('board-date-settings', 'board-menu');

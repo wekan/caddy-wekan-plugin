@@ -38,3 +38,25 @@
       span.materialCheckBox(class="{{if .Forecast}}is-checked{{end}}", aria-hidden="true")
       span {{t $.L "forecast"}}
     p.error.js-admin-minicard-error(role="alert", hidden)
+  form.js-admin-support(data-setting="{{.SettingID}}")
+    h2 {{t $.L "support"}}
+    label
+      if .Support.SupportEnabled
+        input(type="checkbox", name="enabled", checked)
+      else
+        input(type="checkbox", name="enabled")
+      |  {{t $.L "support-page-enabled"}}
+    label
+      if .Support.SupportPublic
+        input(type="checkbox", name="public", checked)
+      else
+        input(type="checkbox", name="public")
+      |  {{t $.L "public"}}
+    label
+      | {{t $.L "support-title"}}
+      input(type="text", name="title", value="{{.Support.SupportTitle}}")
+    label
+      | {{t $.L "support-content"}}
+      textarea(name="content") {{.Support.SupportText}}
+    p.js-admin-support-error(hidden, role="alert")
+    button(type="submit") {{t $.L "save"}}
