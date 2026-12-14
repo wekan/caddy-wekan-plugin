@@ -4500,7 +4500,11 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
       return value && value !== id;
     });
     if (input.checked) selected.push(id);
-    setBoardFilterParams({ [key]: selected.join(',') });
+    setBoardFilterParams({ [key]: selected.join(',') }, function () {
+      var replacement = document.querySelector('.js-people-filter[data-kind="' + CSS.escape(key) +
+        '"][data-filter-id="' + CSS.escape(id) + '"] input');
+      if (replacement) replacement.focus({ preventScroll: true });
+    });
   });
   up.compiler('.js-label-filters input[data-indeterminate="true"]', function (input) { input.indeterminate = true; });
   up.on('click', '.js-open-subtasks-menu', function (event, button) {
@@ -4626,7 +4630,11 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     return { duePreset: preset, dueFrom: from ? from.toISOString() : '', dueUntil: until ? until.toISOString() : '' };
   }
   up.on('change', '.js-due-preset', function (event, input) {
-    setBoardFilterParams(duePresetParams(input.value));
+    var value = input.value;
+    setBoardFilterParams(duePresetParams(value), function () {
+      var replacement = document.querySelector('.js-due-preset[value="' + CSS.escape(value) + '"]');
+      if (replacement) replacement.focus({ preventScroll: true });
+    });
   });
   up.on('change', '.js-card-date-recency', function (event, input) {
     var change = {};
