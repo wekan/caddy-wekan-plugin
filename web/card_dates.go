@@ -63,6 +63,7 @@ func (s *Server) canSetCardDates(ctx context.Context, b *Board, u *User, c *Card
 func (s *Server) cardDateRoutes(m *http.ServeMux) {
 	m.HandleFunc("POST /b/{board}/cards/{card}/dates/{kind}", s.page(s.cardDatePage))
 	m.HandleFunc("POST /b/{board}/cards/{card}/description", s.page(s.cardDescriptionPage))
+	m.HandleFunc("POST /b/{board}/cards/{card}/flow/{part}", s.page(s.cardBlockedPage))
 }
 
 // rawBoardAllows is a board document's allows* setting: on unless false.

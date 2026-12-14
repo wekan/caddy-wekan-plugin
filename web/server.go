@@ -1638,6 +1638,18 @@ func (s *Server) boardPage(w http.ResponseWriter, r *http.Request, u *User) {
 				}
 				data["MinicardListPreferenceCard"], data["MinicardListPreferenceShown"] = targetID, shown
 			}
+			if boardFlag(rawBoard, "allowsBlockedOnCard", false) && boardFlag(s.siteMinicardFields(r.Context()), "blocked", true) {
+				if target, raw, source := s.blockedCardSource(r.Context(), &c, rawCard, viewer); target != nil {
+					flow := asM(raw["flow"])
+					data["ShowCardBlocked"] = true
+					data["CanBlockCard"] = source.WritableIn(r.Context(), s, u, "write", target)
+					data["CardBlocked"] = flow["blocked"] == true
+					data["CardBlockedReason"] = docString(flow, "blockedReason")
+					if stamp, ok := customFieldSummaryDate(flow["blockedAt"]); ok {
+						data["CardBlockedSince"] = stamp.UTC().Format(time.RFC3339)
+					}
+				}
+			}
 			data["CardKind"] = docString(rawCard, "cardKind")
 			data["CanSetCardKind"] = !c.Archived && c.Type != "cardType-linkedCard" && c.Type != "cardType-linkedBoard" &&
 				b.WritableIn(r.Context(), s, u, "write", &c)

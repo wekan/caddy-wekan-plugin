@@ -2649,6 +2649,25 @@
         .card-details-cover
           img.card-details-cover-image(src="{{.CardCoverURL}}", alt="", width="512", height="180", decoding="async")
       .card-details-left
+        if .ShowCardBlocked
+          .card-details-item.card-details-item-flow-blocked
+            h3.card-details-item-title {{t $.L "card-blocked"}}
+            if .CanBlockCard
+              form(method="post", action="/b/{{.Board.ID}}/cards/{{.Card.ID}}/flow/blocked", up-submit, up-target=".board-wrapper")
+                label
+                  | {{if .CardBlocked}}
+                  input.js-card-flow-blocked.js-submit-blocked-field(type="checkbox", name="blocked", checked)
+                  | {{else}}
+                  input.js-card-flow-blocked.js-submit-blocked-field(type="checkbox", name="blocked")
+                  | {{end}}
+                  |  {{t $.L "card-blocked"}}
+              if .CardBlocked
+                form(method="post", action="/b/{{.Board.ID}}/cards/{{.Card.ID}}/flow/reason", up-submit, up-target=".board-wrapper")
+                  input.js-card-flow-blocked-reason.js-submit-blocked-field(type="text", name="reason", maxlength="1000", value="{{.CardBlockedReason}}", aria-label="{{t $.L `card-blocked-reason`}}")
+            else if .CardBlocked
+              span.card-flow-blocked-text {{t $.L "card-blocked"}} {{.CardBlockedReason}}
+            if and .CardBlocked .CardBlockedSince
+              time.card-flow-blocked-since(datetime="{{.CardBlockedSince}}") {{.CardBlockedSince}}
         .card-details-items
           each sec in .CardSections
             .card-details-section(data-card-section="{{.ID}}", class="card-details-section-{{.ID}}")
