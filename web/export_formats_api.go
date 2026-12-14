@@ -988,20 +988,21 @@ type glNote struct {
 }
 
 type glIssue struct {
-	Title       string   `json:"title"`
-	Description string   `json:"description"`
-	State       string   `json:"state"`
-	Labels      []string `json:"labels"`
-	DueDate     string   `json:"due_date,omitempty"`
-	Weight      *float64 `json:"weight,omitempty"`
-	TimeStats   jsObject `json:"time_stats,omitempty"`
-	Assignees   []glUser `json:"assignees,omitempty"`
-	Author      *glUser  `json:"author,omitempty"`
-	CreatedAt   string   `json:"created_at,omitempty"`
-	ClosedAt    string   `json:"closed_at,omitempty"`
-	Notes       []glNote `json:"notes,omitempty"`
-	Iteration   jsObject `json:"iteration,omitempty"`
-	Milestone   jsObject `json:"milestone,omitempty"`
+	Title          string   `json:"title"`
+	Description    string   `json:"description"`
+	State          string   `json:"state"`
+	Labels         []string `json:"labels"`
+	DueDate        string   `json:"due_date,omitempty"`
+	TaskCompletion jsObject `json:"task_completion_status,omitempty"`
+	Weight         *float64 `json:"weight,omitempty"`
+	TimeStats      jsObject `json:"time_stats,omitempty"`
+	Assignees      []glUser `json:"assignees,omitempty"`
+	Author         *glUser  `json:"author,omitempty"`
+	CreatedAt      string   `json:"created_at,omitempty"`
+	ClosedAt       string   `json:"closed_at,omitempty"`
+	Notes          []glNote `json:"notes,omitempty"`
+	Iteration      jsObject `json:"iteration,omitempty"`
+	Milestone      jsObject `json:"milestone,omitempty"`
 }
 
 func gitLabPlanning(rows []map[string]any, sprint bool) map[string]jsObject {
@@ -1035,6 +1036,13 @@ func formatGitlab(d extBoard) any {
 			Labels: append([]string{}, i.Labels...), DueDate: i.DueAt, CreatedAt: i.CreatedAt, Iteration: sprints[i.SprintID], Milestone: releases[i.ReleaseID]}
 		if weight, ok := toFloat(jsGet(i.CustomFields, "Weight")); ok && weight >= 0 && weight <= 9007199254740991 && math.Trunc(weight) == weight {
 			g.Weight = &weight
+		}
+		if completed, count, ok := strings.Cut(strOf(jsGet(i.CustomFields, "Tasks")), "/"); ok {
+			done, doneErr := strconv.ParseUint(completed, 10, 53)
+			total, totalErr := strconv.ParseUint(count, 10, 53)
+			if doneErr == nil && totalErr == nil && total > 0 && done <= total {
+				g.TaskCompletion = jsObject{{"count", total}, {"completed_count", done}}
+			}
 		}
 		if i.SpentTime > 0 && i.SpentTime <= 9007199254740991.0/3600 {
 			g.TimeStats.set("total_time_spent", jsRound(i.SpentTime*3600))
