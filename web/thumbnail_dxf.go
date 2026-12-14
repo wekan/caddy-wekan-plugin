@@ -142,6 +142,9 @@ func renderDXFThumbnail(r io.Reader) ([]byte, string, error) {
 			ended = true
 			break
 		}
+		if polyline && entity != "VERTEX" && entity != "SEQEND" {
+			return nil, "", invalid
+		}
 		switch entity {
 		case "SECTION":
 			section = fields["2"] == "ENTITIES"
@@ -206,7 +209,7 @@ func renderDXFThumbnail(r io.Reader) ([]byte, string, error) {
 			arc(x, y, ux, uy, -uy*ratio, ux*ratio, start, sweep)
 		}
 	}
-	if !ended || section || !valid || len(paths) == 0 {
+	if !ended || section || polyline || !valid || len(paths) == 0 {
 		return nil, "", invalid
 	}
 	return drawDXFThumbnail(paths)
