@@ -351,9 +351,14 @@ func parseAsana(data any) (jsObject, error) {
 		}
 	}
 	listed := map[string]bool{}
+	blockers := map[string][]string{}
 	for _, t := range items {
 		if g := jsGet(t, "gid"); t != nil && jsTruthy(g) {
-			listed[jsStr(g)] = true
+			id := jsStr(g)
+			listed[id] = true
+			for _, dependent := range asanaPlanningIDs(jsGet(t, "dependents")) {
+				blockers[dependent] = append(blockers[dependent], id)
+			}
 		}
 	}
 	unsupported := []any{}
@@ -432,14 +437,14 @@ func parseAsana(data any) (jsObject, error) {
 			}
 		}
 		deps := []any{}
-		dl, _ := jsGet(t, "dependencies").([]any)
-		for _, d := range dl {
-			if g, def := jsLookup(d, "gid"); d != nil && def {
-				x := jsObject{}
-				x.set("ref", jsStr(g))
-				x.set("type", "is-blocked-by")
-				deps = append(deps, x)
+		seenBlockers := map[string]bool{}
+		id := strOf(jsGet(o, "ref"))
+		for _, blocker := range append(asanaPlanningIDs(jsGet(t, "dependencies")), blockers[id]...) {
+			if blocker == id || seenBlockers[blocker] {
+				continue
 			}
+			seenBlockers[blocker] = true
+			deps = append(deps, jsObject{{"ref", blocker}, {"type", "is-blocked-by"}})
 		}
 		o.set("dependencies", deps)
 		o.set("title", jsOr(jsGet(t, "name"), "Imported task"))
