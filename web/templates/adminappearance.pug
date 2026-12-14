@@ -63,6 +63,9 @@
     label
       | {{t $.L "custom-help-link-url"}}
       input(name="helpLink", value="{{.SiteDate.HelpURL}}")
+    label
+      | {{t $.L "custom-product-name"}}
+      input(name="productName", value="{{.SiteDate.ProductName}}")
     p.js-admin-login-text-error(hidden, role="alert")
     button(type="submit") {{t $.L "save"}}
   form.js-admin-support(data-setting="{{.SettingID}}")

@@ -24,6 +24,7 @@ var dateFormats = []string{"YYYY-MM-DD", "DD-MM-YYYY", "MM-DD-YYYY",
 	"YYYY-MM-DD-date-only", "DD-MM-YYYY-date-only", "MM-DD-YYYY-date-only"}
 
 type siteDateFormat struct {
+	ProductName     string `bson:"productName"`
 	HelpURL         string `bson:"customHelpLinkUrl"`
 	LoginBackground string `bson:"loginBackgroundColor"`
 	HeaderHeight    string `bson:"customTopLeftCornerLogoHeight"`
@@ -275,3 +276,5 @@ func (site siteDateFormat) LoginBackgroundStyle() template.CSS {
 }
 
 func (site siteDateFormat) CustomHelpLink() string { return externalPageLink(site.HelpURL) }
+
+func (site siteDateFormat) DisplayProductName() string { return orDefault(site.ProductName, "WeKan") }

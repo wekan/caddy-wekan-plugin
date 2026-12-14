@@ -3,9 +3,9 @@
     if .SiteDate.LoginLogoURL
       if .SiteDate.LoginLogoLink
         a(href="{{.SiteDate.LoginLogoLink}}")
-          img.auth-logo(src="{{.SiteDate.LoginLogoURL}}", alt="WeKan")
+          img.auth-logo(src="{{.SiteDate.LoginLogoURL}}", alt="{{.SiteDate.DisplayProductName}}")
       else
-        img.auth-logo(src="{{.SiteDate.LoginLogoURL}}", alt="WeKan")
+        img.auth-logo(src="{{.SiteDate.LoginLogoURL}}", alt="{{.SiteDate.DisplayProductName}}")
     if .SiteDate.LoginText
       section.textBelowCustomLoginLogo
         .viewer {{viewer .SiteDate.LoginText $.TextPolicy}}
