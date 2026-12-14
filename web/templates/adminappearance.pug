@@ -57,6 +57,9 @@
     label
       | {{t $.L "text-below-custom-login-logo"}}
       textarea(name="content") {{.SiteDate.LoginText}}
+    label
+      | {{t $.L "login-background-color"}}
+      input(name="loginBackground", placeholder="#1b365d", value="{{.SiteDate.LoginBackground}}")
     p.js-admin-login-text-error(hidden, role="alert")
     button(type="submit") {{t $.L "save"}}
   form.js-admin-support(data-setting="{{.SettingID}}")

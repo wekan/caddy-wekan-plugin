@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"html/template"
 	"net/http"
+	"regexp"
 	"slices"
 	"strconv"
 	"strings"
@@ -23,15 +24,16 @@ var dateFormats = []string{"YYYY-MM-DD", "DD-MM-YYYY", "MM-DD-YYYY",
 	"YYYY-MM-DD-date-only", "DD-MM-YYYY-date-only", "MM-DD-YYYY-date-only"}
 
 type siteDateFormat struct {
-	HeaderHeight string `bson:"customTopLeftCornerLogoHeight"`
-	LoginLink    string `bson:"customLoginLogoLinkUrl"`
-	HeaderLink   string `bson:"customTopLeftCornerLogoLinkUrl"`
-	LoginText    string `bson:"textBelowCustomLoginLogo"`
-	LoginLogo    string `bson:"customLoginLogoImageUrl"`
-	HeaderLogo   string `bson:"customTopLeftCornerLogoImageUrl"`
-	HideLogo     bool   `bson:"hideLogo"`
-	Format       string `bson:"globalDateFormat"`
-	Enabled      bool   `bson:"hideDateFormat"`
+	LoginBackground string `bson:"loginBackgroundColor"`
+	HeaderHeight    string `bson:"customTopLeftCornerLogoHeight"`
+	LoginLink       string `bson:"customLoginLogoLinkUrl"`
+	HeaderLink      string `bson:"customTopLeftCornerLogoLinkUrl"`
+	LoginText       string `bson:"textBelowCustomLoginLogo"`
+	LoginLogo       string `bson:"customLoginLogoImageUrl"`
+	HeaderLogo      string `bson:"customTopLeftCornerLogoImageUrl"`
+	HideLogo        bool   `bson:"hideLogo"`
+	Format          string `bson:"globalDateFormat"`
+	Enabled         bool   `bson:"hideDateFormat"`
 }
 
 func logoImageURL(value string) template.URL {
@@ -259,4 +261,14 @@ func (site siteDateFormat) HeaderLogoHeight() int {
 		return 27
 	}
 	return height
+}
+
+var loginBackgroundHex = regexp.MustCompile(`^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$`)
+
+func (site siteDateFormat) LoginBackgroundStyle() template.CSS {
+	color := strings.TrimSpace(site.LoginBackground)
+	if loginBackgroundHex.MatchString(color) {
+		return template.CSS("background-color:" + color)
+	}
+	return ""
 }
