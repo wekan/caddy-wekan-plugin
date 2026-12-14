@@ -20,6 +20,8 @@ func isPDFAttachment(a *Attachment) bool {
 		((typ == "" || typ == "application/octet-stream") && strings.EqualFold(filepath.Ext(a.Name), ".pdf"))
 }
 
+func (a Attachment) PDFThumbnail() bool { return isPDFAttachment(&a) }
+
 var pdfThumbnailSlots = make(chan struct{}, 2)
 
 func renderPDFThumbnail(ctx context.Context, input io.Reader) ([]byte, string, error) {

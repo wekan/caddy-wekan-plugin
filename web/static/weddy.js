@@ -12,6 +12,16 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
 (function () {
   'use strict';
 
+  up.compiler('.attachment-document-thumbnail', function (image) {
+    function showFallback() {
+      image.hidden = true;
+      image.nextElementSibling.hidden = false;
+    }
+    image.addEventListener('error', showFallback);
+    if (image.complete && !image.naturalWidth) showFallback();
+    return function () { image.removeEventListener('error', showFallback); };
+  });
+
   up.compiler('.js-toggle-fullscreen', function (button) {
     var root = document.documentElement;
     var enter = root.requestFullscreen || root.webkitRequestFullscreen;
