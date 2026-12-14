@@ -7017,6 +7017,8 @@ if (!window.Blaze) {
 (function () {
   'use strict';
 
+  var trelloPreviewRequests = new WeakMap();
+
   function trelloImportFile(form) {
     return form.querySelector('.js-import-zip-file').files[0] || form.querySelector('.js-trello-json-file').files[0];
   }
@@ -7055,12 +7057,12 @@ if (!window.Blaze) {
     var form = button.form;
     var fields = form.querySelector('.js-trello-mapping-fields');
     var warning = form.querySelector('.js-trello-mapping-error');
-    var textInput = form.querySelector('textarea');
-    var source = trelloImportFile(form) || textInput.value;
+    var request = {};
+    trelloPreviewRequests.set(form, request);
     button.disabled = true;
     warning.hidden = true;
     trelloMappingRequest(form, true).then(function (result) {
-      if (source !== (trelloImportFile(form) || textInput.value)) return;
+      if (trelloPreviewRequests.get(form) !== request) return;
       fields.replaceChildren();
       result.people.forEach(function (person) {
         var label = document.createElement('label');
@@ -7075,7 +7077,11 @@ if (!window.Blaze) {
         fields.appendChild(label);
       });
       fields.hidden = false;
-    }).catch(function () { warning.hidden = false; }).finally(function () { button.disabled = false; });
+    }).catch(function () {
+      if (trelloPreviewRequests.get(form) === request) warning.hidden = false;
+    }).finally(function () {
+      if (trelloPreviewRequests.get(form) === request) button.disabled = false;
+    });
   });
 
   document.addEventListener('change', function (event) {
@@ -7089,6 +7095,9 @@ if (!window.Blaze) {
     if (!event.target.matches('.js-import-zip-file, .js-trello-json-file, #import-textarea')) return;
     var form = event.target.closest('form[data-trello-mapping]');
     if (!form || !form.dataset.trelloMapping) return;
+    trelloPreviewRequests.delete(form);
+    form.querySelector('.js-trello-people').disabled = false;
+    form.querySelector('.js-trello-mapping-error').hidden = true;
     if (event.target.value) {
       form.querySelectorAll('.js-import-zip-file, .js-trello-json-file, #import-textarea').forEach(function (source) {
         if (source !== event.target) source.value = '';
