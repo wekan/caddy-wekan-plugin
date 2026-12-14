@@ -1296,13 +1296,14 @@ func (s *Server) boardPage(w http.ResponseWriter, r *http.Request, u *User) {
 			}
 		}
 	}
-	if shown != nil {
+	if shown != nil || restricted {
 		for i := range lanes {
 			for j := range lanes[i].Lists {
 				ll := &lanes[i].Lists[j]
 				kept := ll.Cards[:0]
 				for _, c := range ll.Cards {
-					if shown[c.ID] || c.ID == revealID {
+					if (!restricted || slices.Contains(c.Assignees, viewer.ID)) &&
+						(shown == nil || shown[c.ID] || c.ID == revealID) {
 						kept = append(kept, c)
 					}
 				}
