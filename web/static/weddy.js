@@ -4452,7 +4452,7 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     }
     return params;
   }
-  up.on('click', '.js-apply-filter-preset', function (event, button) {
+  up.on('click', '.js-apply-filter-preset', async function (event, button) {
     var panel = button.closest('.js-board-filter-presets');
     var option = panel.querySelector('.js-filter-preset-select').selectedOptions[0];
     if (!option || !option.value) return;
@@ -4460,6 +4460,19 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     if (option.dataset.wekanState) {
       params = wekanPresetParams(JSON.parse(option.dataset.wekanState));
       if (!params) { presetStatus(panel, 'error'); return; }
+    }
+    if (params.get('advanced')) {
+      var navigation = filterNav;
+      var valid = false;
+      try {
+        var response = await fetch(panel.dataset.url, {
+          method: 'POST',
+          body: new URLSearchParams({ operation: 'validate', query: params.toString() })
+        });
+        valid = response.ok;
+      } catch (_) {}
+      if (!panel.isConnected || filterNav !== navigation || !option.selected) return;
+      if (!valid) { presetStatus(panel, 'error'); return; }
     }
     Object.keys(boardFilterState()).forEach(function (key) {
       if (key !== 'sort' && key !== 'last') change[key] = params.get(key) || '';

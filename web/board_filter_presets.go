@@ -199,6 +199,7 @@ func (s *Server) boardFilterPresets(w http.ResponseWriter, r *http.Request, u *U
 			}
 			return
 		}
+		validateOnly := r.PostFormValue("operation") == "validate"
 		name := strings.TrimSpace(r.PostFormValue("name"))
 		query := r.PostFormValue("query")
 		parsed, err := url.ParseQuery(query)
@@ -207,9 +208,13 @@ func (s *Server) boardFilterPresets(w http.ResponseWriter, r *http.Request, u *U
 		if advanced != "" && len(advanced) <= 2000 {
 			_, advancedErr = s.boardAdvancedFilter(r.Context(), b.ID).selector(advanced)
 		}
-		if name == "" || presetStringLength(name) > 80 || strings.ContainsRune(name, 0) ||
+		if (!validateOnly && (name == "" || presetStringLength(name) > 80 || strings.ContainsRune(name, 0))) ||
 			err != nil || len(query) > 16384 || (advanced != "" && (len(advanced) > 2000 || advancedErr != nil)) {
 			http.Error(w, "Invalid preset", http.StatusBadRequest)
+			return
+		}
+		if validateOnly {
+			w.WriteHeader(http.StatusNoContent)
 			return
 		}
 		state := savedCardFilterState(parsed)
