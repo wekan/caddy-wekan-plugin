@@ -285,6 +285,14 @@ func (s *Server) currentHistoryContent(ctx context.Context, row map[string]any) 
 // replayHistoryRow applies card people changes with the same permissions as
 // the picker. Undo and redo also pin the expected list in the update selector.
 func (s *Server) replayHistoryRow(ctx context.Context, u *User, row map[string]any, direction string) (bool, error) {
+	if docString(row, "entityType") == "card" && docString(row, "group") == "position" {
+		side := "newContent"
+		if direction == "undo" {
+			side = "previousContent"
+		}
+		content, _ := row[side].(map[string]any)
+		return s.applyCardPosition(ctx, u, row, content)
+	}
 	if docString(row, "entityType") == "board" && docString(row, "group") == "labels" {
 		return s.replayBoardLabelHistory(ctx, u, row, direction)
 	}
@@ -739,10 +747,6 @@ func (s *Server) applyHistoryRow(ctx context.Context, row map[string]any, direct
 		s.hub.publish(a.Meta.BoardID, "board-changed")
 		return err == nil
 	}
-	// A card's position: moved back, across boards too (Card.move).
-	if docString(row, "entityType") == "card" && docString(row, "group") == "position" && content != nil {
-		return s.applyCardPosition(ctx, row, content)
-	}
 	// A field's content: the field set back (applyFieldContent), directly -
 	// the reversal's own row is written by the caller, not by this write.
 	if field, ok := content["field"].(string); ok && historyGroupFor(docString(row, "entityType"), field) != "" {
@@ -1098,10 +1102,10 @@ func (s *Server) historyMethods() map[string]methodFunc {
 // applyCardPosition is applyCardContent's position: the card back on its
 // board, swimlane and list, at its sort; to another board through the move
 // that takes its comments, checklists and attachments along.
-func (s *Server) applyCardPosition(ctx context.Context, row, content map[string]any) bool {
+func (s *Server) applyCardPosition(ctx context.Context, u *User, row, content map[string]any) (bool, error) {
 	var card bson.M
 	if s.db.Collection("cards").FindOne(ctx, bson.M{"_id": eq(docString(row, "entityId"))}).Decode(&card) != nil {
-		return false
+		return false, nil
 	}
 	boardID, _ := content["boardId"].(string)
 	if boardID == "" {
@@ -1110,7 +1114,7 @@ func (s *Server) applyCardPosition(ctx context.Context, row, content map[string]
 	lane, _ := content["swimlaneId"].(string)
 	list, _ := content["listId"].(string)
 	if !validID(boardID) || !validID(list) {
-		return false
+		return false, nil
 	}
 	set := bson.M{} // the $set below
 	set["swimlaneId"], set["listId"] = lane, list
@@ -1124,21 +1128,45 @@ func (s *Server) applyCardPosition(ctx context.Context, row, content map[string]
 		set["listEnteredAt"] = time.Now().UTC()
 	}
 	if boardID != docString(card, "boardId") {
-		var from, to Board
-		if s.db.Collection("boards").FindOne(ctx, bson.M{"_id": eq(docString(card, "boardId"))}).Decode(&from) != nil ||
-			s.db.Collection("boards").FindOne(ctx, bson.M{"_id": eq(boardID)}).Decode(&to) != nil {
-			return false
+		from, fromErr := s.boardFor(ctx, docString(card, "boardId"), u)
+		to, toErr := s.boardFor(ctx, boardID, u)
+		if fromErr != nil || toErr != nil || !from.Writable(u, "write", nil) || !to.Writable(u, "write", nil) {
+			return false, &methodError{"not-authorized", "You cannot move this card between these boards."}
 		}
-		if s.moveCardTo(ctx, &User{ID: docString(row, "userId")}, card, &from, &to, lane, list) != nil {
-			return false
+		live := bson.M{"boardId": eq(boardID), "archived": bson.M{"$ne": true}, "deletedAt": nil}
+		for coll, id := range map[string]string{"lists": list, "swimlanes": lane} {
+			live["_id"] = eq(id)
+			if !validID(id) || s.db.Collection(coll).FindOne(ctx, live).Err() != nil {
+				return false, &methodError{"history-conflict", "The saved destination is unavailable."}
+			}
 		}
+		if s.refuseInList(ctx, from, docString(card, "listId"), u, "moveCard", "list-locked:move-out") ||
+			s.refuseInList(ctx, to, list, u, "moveCard", "list-locked:move-into") {
+			return false, &methodError{"not-authorized", "This list does not allow the move."}
+		}
+		reason, _ := content["lastMoveReason"].(string)
+		move, err := s.crossBoardMoveFields(ctx, u, card, from, to, lane, list, &reason)
+		if err != nil {
+			return false, err
+		}
+		for field, value := range set {
+			move[field] = value
+		}
+		res, err := s.db.Collection("cards").UpdateOne(ctx,
+			bson.M{"_id": eq(docString(card, "_id")), "boardId": eq(from.ID), "deletedAt": nil}, bson.M{"$set": move})
+		if err != nil || res.ModifiedCount != 1 {
+			return false, err
+		}
+		s.finishCrossBoardMove(ctx, u, card, from, to, lane, list, reason)
 		s.hub.publish(from.ID, "board-changed")
+		s.hub.publish(to.ID, "board-changed")
+		return true, nil
 	}
 	if _, err := s.db.Collection("cards").UpdateOne(ctx, bson.M{"_id": eq(docString(card, "_id"))}, bson.M{"$set": set}); err != nil {
-		return false
+		return false, nil
 	}
 	s.hub.publish(boardID, "board-changed")
-	return true
+	return true, nil
 }
 
 func listWipHistoryRow(row map[string]any) bool {

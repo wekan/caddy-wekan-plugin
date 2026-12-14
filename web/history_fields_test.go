@@ -158,7 +158,7 @@ var unrecordedCardWrites = map[string]string{
 	"api.go:apiAddCard":                                    "the new card's fields, set as it is made",
 	"api_members.go:addCardFrom":                           "the new card's fields, set as it is made",
 	"cardmove.go:copyCardToPage":                           "the copy's own fields, set on a card just made",
-	"server.go:AddCardWith":                                "the new card's fields, set as it is made",
+	"server.go:insertCard":                                 "the new card's fields, set as it is made",
 	"rules_engine.go:ruleSortList":                         "sort only, never recorded (NEVER_RECORD)",
 	"attachments.go:attachmentCoverPage":                   "records the selected cover after the guarded update",
 	"attachments.go:copyCardAttachments":                   "a copy's attachments, on a card just made",
