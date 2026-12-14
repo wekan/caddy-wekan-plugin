@@ -322,7 +322,7 @@ func formatTaiga(d extBoard, now time.Time) jsObject {
 	usedSprintNames, milestoneSlugs := map[string]bool{}, map[string]bool{}
 	for _, sprint := range d.Sprints {
 		start, end := isoDate(sprint["plannedStart"]), isoDate(sprint["plannedEnd"])
-		if start == "" || end == "" || strOf(sprint["state"]) == "cancelled" {
+		if start == "" || end == "" || end[:10] < start[:10] || strOf(sprint["state"]) == "cancelled" {
 			continue
 		}
 		name := taigaUniqueName(strOf(sprint["name"]), usedSprintNames)
