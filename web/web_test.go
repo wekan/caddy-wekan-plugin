@@ -373,7 +373,7 @@ func TestBoardVisibility(t *testing.T) {
 	if strings.Contains(page, "Secret") {
 		t.Fatal("negative: All Boards lists only the user's own boards")
 	}
-	if res, page := get(t, c, w.srv.URL+"/b/"+b.ID+"/secret"); res.StatusCode != 404 || strings.Contains(page, "js-list") {
+	if res, page := get(t, c, w.srv.URL+"/b/"+b.ID+"/secret"); res.StatusCode != 404 || strings.Contains(page, `id="js-list-`+l.ID+`"`) || strings.Contains(page, "Secret") {
 		t.Fatalf("negative: another's private board is not found: %d", res.StatusCode)
 	}
 	res, _ := c.PostForm(w.srv.URL+"/b/"+b.ID+"/cards", url.Values{"title": {"x"}, "listId": {l.ID}, "swimlaneId": {sw.ID}})
