@@ -231,6 +231,8 @@ func (s *Server) replayHistoryRow(ctx context.Context, u *User, row map[string]a
 	field := docString(historyViewContent(row), "field")
 	var setting string
 	switch field {
+	case "assigneeId":
+		return false, nil
 	case "cardDependencies":
 		return s.replayDependencyHistory(ctx, u, row, direction)
 	case "requesters":

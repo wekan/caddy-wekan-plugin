@@ -75,6 +75,10 @@ func historyViewLabel(lang string, row, content map[string]any) string {
 		if entity == "card" {
 			return tr(lang, "requested-by")
 		}
+	case "assigneeId":
+		if entity == "checklistItem" {
+			return tr(lang, "assignee")
+		}
 	case "assigners":
 		if entity == "card" {
 			return tr(lang, "assigned-by")
@@ -669,6 +673,24 @@ func (s *Server) renderHistory(w http.ResponseWriter, r *http.Request, u *User, 
 				}
 			}
 		}
+		if docString(row, "entityType") == "checklistItem" && docString(content, "field") == "assigneeId" {
+			board := boardOf(docString(row, "boardId"))
+			nameOf := func(snapshot map[string]any) string {
+				id := docString(snapshot, "value")
+				if id == "" {
+					return tr(lang, "checklist-item-assignee-none")
+				}
+				if board != nil && board.MemberOf(id) && validID(id) {
+					return orDefault(docString(s.findDoc(r.Context(), "users", bson.M{"_id": eq(id)}), "username"), id)
+				}
+				return id
+			}
+			before, _ := row["previousContent"].(map[string]any)
+			summary = nameOf(content)
+			if docString(before, "field") == "assigneeId" && docString(before, "value") != docString(content, "value") {
+				summary = nameOf(before) + " → " + summary
+			}
+		}
 		if docString(row, "group") == "position" {
 			boardID := docString(row, "boardId")
 			listTitle := func(snapshot map[string]any) string {
@@ -687,7 +709,7 @@ func (s *Server) renderHistory(w http.ResponseWriter, r *http.Request, u *User, 
 			}
 			summary = historyMoveSummary(destination, docString(content, "lastMoveReason"))
 		}
-		selectable := true
+		selectable := docString(content, "field") != "assigneeId"
 		if listWipHistoryRow(row) {
 			board := boardOf(docString(row, "boardId"))
 			selectable = board != nil && board.AdminOf(u.ID)
