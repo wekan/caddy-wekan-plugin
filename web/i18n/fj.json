@@ -2350,5 +2350,11 @@
   "import-board-instruction-trello": "Ena nomu vola Trello, lako ki na 'Menu', qai 'More', 'Print and Export', 'Export JSON', ka lavetaka na itukutuku e vakarautaki.",
   "import-board-instruction-about-errors": "Kevaka o sotava na cala ni vakacuruma na vola, eso na gauna e cakacaka tiko ga na vakacurumi, ka tiko na vola ena tabana ni Vola Kece.",
   "import-trello-json-file": "Faile Trello .json",
-  "import-trello-zip-file": "Faile Trello .zip"
+  "import-trello-zip-file": "Faile Trello .zip",
+  "board-view-group-board": "Vola",
+  "board-view-group-calendar": "Kaleda kei na gauna",
+  "board-view-group-scrum": "Scrum",
+  "board-view-group-flow": "Dave ni Kanban",
+  "board-view-group-overview": "Raici vakararaba",
+  "board-view-group-communication": "Veiwasaewasei kei na kodi"
 }

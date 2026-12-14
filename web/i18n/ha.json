@@ -2350,5 +2350,11 @@
   "import-board-instruction-trello": "A allon Trello, je zuwa 'Menu', sannan 'More', 'Print and Export', 'Export JSON', ka kwafi rubutun da aka samar.",
   "import-board-instruction-about-errors": "Idan ka samu kurakurai yayin shigo da allo, wani lokaci shigowar tana aiki duk da haka, kuma allon yana shafin Duk Alluna.",
   "import-trello-json-file": "Fayil ɗin .json na Trello",
-  "import-trello-zip-file": "Fayil ɗin .zip na Trello"
+  "import-trello-zip-file": "Fayil ɗin .zip na Trello",
+  "board-view-group-board": "Allo",
+  "board-view-group-calendar": "Kalanda da lokaci",
+  "board-view-group-scrum": "Scrum",
+  "board-view-group-flow": "Kwararar Kanban",
+  "board-view-group-overview": "Bayani gaba ɗaya",
+  "board-view-group-communication": "Sadarwa da lamba"
 }

@@ -2350,5 +2350,11 @@
   "import-board-instruction-trello": "ನಿಮ್ಮ Trello ಫಲಕದಲ್ಲಿ 'Menu', ನಂತರ 'More', 'Print and Export', 'Export JSON' ಗೆ ಹೋಗಿ ಫಲಿತಾಂಶದ ಪಠ್ಯವನ್ನು ನಕಲಿಸಿ.",
   "import-board-instruction-about-errors": "ಫಲಕ ಆಮದು ಮಾಡುವಾಗ ದೋಷಗಳು ಬಂದರೂ ಕೆಲವೊಮ್ಮೆ ಆಮದು ಕೆಲಸ ಮಾಡುತ್ತದೆ ಮತ್ತು ಫಲಕವು ಎಲ್ಲ ಫಲಕಗಳ ಪುಟದಲ್ಲಿರುತ್ತದೆ.",
   "import-trello-json-file": "Trello .json ಕಡತ",
-  "import-trello-zip-file": "Trello .zip ಕಡತ"
+  "import-trello-zip-file": "Trello .zip ಕಡತ",
+  "board-view-group-board": "ಫಲಕ",
+  "board-view-group-calendar": "ಕ್ಯಾಲೆಂಡರ್ ಮತ್ತು ಸಮಯ",
+  "board-view-group-scrum": "Scrum",
+  "board-view-group-flow": "ಕಾನ್ಬನ್ ಹರಿವು",
+  "board-view-group-overview": "ಅವಲೋಕನ",
+  "board-view-group-communication": "ಸಂವಹನ ಮತ್ತು ಕೋಡ್"
 }

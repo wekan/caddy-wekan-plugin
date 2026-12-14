@@ -2350,5 +2350,11 @@
   "import-board-instruction-trello": "Den bo tabla di Treyo, be na 'Menú', luego 'Mas' > 'Imprimir i exportar' > 'Exportar HSON', i copia e teksto resultante.",
   "import-board-instruction-about-errors": "Aunke obtengas erornan cuando importes e tabla, na beses e importashon funsiona igualmente, i e tabla se encontrará den e página di tablanan.",
   "import-trello-json-file": "Archibo .hson di Treyo",
-  "import-trello-zip-file": "Archibo .zip di Treyo"
+  "import-trello-zip-file": "Archibo .zip di Treyo",
+  "board-view-group-board": "Tabla",
+  "board-view-group-calendar": "Calendario i tempu",
+  "board-view-group-scrum": "Scrum",
+  "board-view-group-flow": "Fluho Kanban",
+  "board-view-group-overview": "Bista general",
+  "board-view-group-communication": "Komunikashon i kódigo"
 }

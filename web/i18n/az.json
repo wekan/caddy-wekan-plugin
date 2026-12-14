@@ -2350,5 +2350,11 @@
   "import-board-instruction-trello": "Trello lövhənizdə 'Menyu', sonra 'Daha çox', 'Çap və İxrac', 'JSON-u ixrac et' seçimlərinə keçin və nəticədə yaranan mətni kopyalayın.",
   "import-board-instruction-about-errors": "Lövhəni idxal edərkən səhvlər alsanız, bəzən idxal hələ də işləyir və lövhə Bütün Lövhələr səhifəsindədir.",
   "import-trello-json-file": "Trello .json faylı",
-  "import-trello-zip-file": "Trello .zip faylı"
+  "import-trello-zip-file": "Trello .zip faylı",
+  "board-view-group-board": "Lövhə",
+  "board-view-group-calendar": "Təqvim və vaxt",
+  "board-view-group-scrum": "Scrum",
+  "board-view-group-flow": "Kanban axını",
+  "board-view-group-overview": "Ümumi baxış",
+  "board-view-group-communication": "Ünsiyyət və kod"
 }

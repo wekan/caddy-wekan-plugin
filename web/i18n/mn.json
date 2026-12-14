@@ -2350,5 +2350,11 @@
   "import-board-instruction-trello": "Trello самбартаа «Menu», дараа нь «More», «Print and Export», «Export JSON» руу орж, гарсан текстийг хуулна уу.",
   "import-board-instruction-about-errors": "Самбар импортлоход алдаа гарсан ч заримдаа импорт амжилттай болж, самбар Бүх самбарын хуудсанд харагдана.",
   "import-trello-json-file": "Trello .json файл",
-  "import-trello-zip-file": "Trello .zip файл"
+  "import-trello-zip-file": "Trello .zip файл",
+  "board-view-group-board": "Самбар",
+  "board-view-group-calendar": "Хуанли ба хугацаа",
+  "board-view-group-scrum": "Scrum",
+  "board-view-group-flow": "Канбан урсгал",
+  "board-view-group-overview": "Тойм",
+  "board-view-group-communication": "Харилцаа ба код"
 }

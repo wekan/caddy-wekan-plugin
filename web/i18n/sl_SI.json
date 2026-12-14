@@ -2350,5 +2350,11 @@
   "import-board-instruction-trello": "V vaši Trello tabli pojdite na 'Meni', 'Več', 'Natisni in Izvozi', 'Izvozi JSON', in kopirajte prikazano besedilo.",
   "import-board-instruction-about-errors": "Pri napakah med uvozom table v nekaterih primerih uvažanje še deluje, uvožena tabla pa je na strani Vse Table.",
   "import-trello-json-file": "Datoteka Trello .json",
-  "import-trello-zip-file": "Datoteka Trello .zip"
+  "import-trello-zip-file": "Datoteka Trello .zip",
+  "board-view-group-board": "Tabla",
+  "board-view-group-calendar": "Koledar in čas",
+  "board-view-group-scrum": "Scrum",
+  "board-view-group-flow": "Tok Kanban",
+  "board-view-group-overview": "Pregled",
+  "board-view-group-communication": "Komunikacija in koda"
 }

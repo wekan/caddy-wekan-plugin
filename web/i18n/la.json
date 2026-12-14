@@ -2350,5 +2350,11 @@
   "import-board-instruction-trello": "In tabula tua Trello, aperi 'Menu', deinde 'More', 'Print and Export', 'Export JSON', et textum inde productum exscribe.",
   "import-board-instruction-about-errors": "Si errores in importatione tabulae accipis, interdum importatio tamen succedit et tabula in pagina omnium tabularum est.",
   "import-trello-json-file": "Fasciculus .json Trello",
-  "import-trello-zip-file": "Fasciculus .zip Trello"
+  "import-trello-zip-file": "Fasciculus .zip Trello",
+  "board-view-group-board": "Tabula",
+  "board-view-group-calendar": "Calendarium et tempus",
+  "board-view-group-scrum": "Scrum",
+  "board-view-group-flow": "Fluxus Kanban",
+  "board-view-group-overview": "Conspectus",
+  "board-view-group-communication": "Communicatio et codex"
 }

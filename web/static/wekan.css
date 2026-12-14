@@ -1783,3 +1783,18 @@ body.desktop-mode .minicard .badges { clear: both; }
 .textBelowCustomLoginLogo { background-color: var(--login-background, transparent); }
 .textBelowCustomLoginLogo,
 .textBelowCustomLoginLogo a { color: var(--login-foreground, inherit); }
+
+.pop-over-list .board-view-group-heading {
+  padding: 8px 10px 2px;
+  font-size: 0.8em;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  /* 4.5:1 for small text; #6b778c on white is 4.48:1. */
+  color: #505f79;
+  cursor: default;
+}
+.pop-over-list .board-view-group-heading:not(:first-child) {
+  margin-top: 4px;
+  border-top: 1px solid #dfe1e6;
+}

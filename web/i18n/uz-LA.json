@@ -2350,5 +2350,11 @@
   "import-board-instruction-trello": "Trello taxtasida \"Menyu\", so'ng \"Ko'proq\", \"Chop etish va eksport qilish\", \"JSONni eksport qilish\" bo'limlariga o'ting va natijada olingan matndan nusxa oling.",
   "import-board-instruction-about-errors": "Agar platani import qilishda xatolik yuzaga kelsa, ba'zida import qilish hamon ishlaydi va taxta \"Barcha taxtalar\" sahifasida bo'ladi.",
   "import-trello-json-file": "Trello .json fayli",
-  "import-trello-zip-file": "Trello .zip fayli"
+  "import-trello-zip-file": "Trello .zip fayli",
+  "board-view-group-board": "Taxta",
+  "board-view-group-calendar": "Kalendar va vaqt",
+  "board-view-group-scrum": "Scrum",
+  "board-view-group-flow": "Kanban oqimi",
+  "board-view-group-overview": "Umumiy ko'rinish",
+  "board-view-group-communication": "Muloqot va kod"
 }

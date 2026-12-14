@@ -2350,5 +2350,11 @@
   "import-board-instruction-trello": "בלוח הטרלו שלך, עליך ללחוץ על ‚תפריט‘, ואז על ‚עוד‘, ‚הדפסה וייצוא‘, ‚יצוא JSON‘ ולהעתיק את הטקסט שנוצר.",
   "import-board-instruction-about-errors": "גם אם התקבלו שגיאות בעת יבוא לוח, ייתכן שהייבוא עבד. כדי לבדוק זאת, יש להיכנס ל„כל הלוחות”.",
   "import-trello-json-file": "קובץ ‎.json‏ של Trello",
-  "import-trello-zip-file": "קובץ ‎.zip של Trello"
+  "import-trello-zip-file": "קובץ ‎.zip של Trello",
+  "board-view-group-board": "לוח",
+  "board-view-group-calendar": "לוח שנה וזמן",
+  "board-view-group-scrum": "Scrum",
+  "board-view-group-flow": "זרימת קנבן",
+  "board-view-group-overview": "סקירה כללית",
+  "board-view-group-communication": "תקשורת וקוד"
 }

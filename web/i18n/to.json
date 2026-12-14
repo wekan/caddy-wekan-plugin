@@ -2350,5 +2350,11 @@
   "import-board-instruction-trello": "ʻI hoʻo papa Trello, ʻalu ki he 'Menu', pea 'More', 'Print and Export', 'Export JSON', pea kopi ʻa e tohi ʻoku maʻu mai.",
   "import-board-instruction-about-errors": "Kapau ʻoku ke maʻu ha ngaahi fehalaaki ʻi hono hū mai ʻo e papa, ʻi he taimi ʻe niʻihi ʻoku kei lava pē ʻa e hū mai, pea ʻoku ʻi he peesi Ngaahi papa kotoa ʻa e papa.",
   "import-trello-json-file": "Faile .json ʻo e Trello",
-  "import-trello-zip-file": "Faile .zip ʻo e Trello"
+  "import-trello-zip-file": "Faile .zip ʻo e Trello",
+  "board-view-group-board": "Papa",
+  "board-view-group-calendar": "Tohi māhina mo e taimi",
+  "board-view-group-scrum": "Scrum",
+  "board-view-group-flow": "Tafe Kanban",
+  "board-view-group-overview": "Vakai fakalūkufua",
+  "board-view-group-communication": "Fetuʻutaki mo e kouti"
 }

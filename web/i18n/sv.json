@@ -2350,5 +2350,11 @@
   "import-board-instruction-trello": "I din Trello-tavla, gå till 'Meny', sedan 'Mera', 'Skriv ut och exportera', 'Exportera JSON' och kopiera den resulterande text.",
   "import-board-instruction-about-errors": "Om du får ett fel vid import av tavlor kan importen ändå gått bra och tavlan finns på översiktssidan.",
   "import-trello-json-file": "Trello .json-fil",
-  "import-trello-zip-file": "Trello .zip-fil"
+  "import-trello-zip-file": "Trello .zip-fil",
+  "board-view-group-board": "Tavla",
+  "board-view-group-calendar": "Kalender och tid",
+  "board-view-group-scrum": "Scrum",
+  "board-view-group-flow": "Kanban-flöde",
+  "board-view-group-overview": "Översikt",
+  "board-view-group-communication": "Kommunikation och kod"
 }

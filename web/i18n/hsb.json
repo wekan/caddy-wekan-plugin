@@ -2350,5 +2350,11 @@
   "import-board-instruction-trello": "Na wašej tafli Trello dźiće do 'Menu', potom 'More', 'Print and Export', 'Export JSON', a kopěrujće wuslědny tekst.",
   "import-board-instruction-about-errors": "Hdyž při importowanju tafle zmylki dóstanjeće, import druhdy přeco hišće funguje a tafla je na stronje Wšě tafle.",
   "import-trello-json-file": "Dataja Trello .json",
-  "import-trello-zip-file": "Dataja Trello .zip"
+  "import-trello-zip-file": "Dataja Trello .zip",
+  "board-view-group-board": "Tafla",
+  "board-view-group-calendar": "Protyka a čas",
+  "board-view-group-scrum": "Scrum",
+  "board-view-group-flow": "Kanban-płynk",
+  "board-view-group-overview": "Přehlad",
+  "board-view-group-communication": "Komunikacija a kod"
 }

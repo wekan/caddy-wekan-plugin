@@ -2350,5 +2350,11 @@
   "import-board-instruction-trello": "I tō papa Trello, haere ki 'Menu', kātahi ki 'More', 'Print and Export', 'Export JSON', ā, tāruatia te kuputuhi ka puta.",
   "import-board-instruction-about-errors": "Ki te puta he hapa i te kawemai papa, i ētahi wā ka mahi tonu te kawemai, ā, kei te whārangi Ngā Papa Katoa te papa.",
   "import-trello-json-file": "Kōnae .json Trello",
-  "import-trello-zip-file": "Kōnae .zip Trello"
+  "import-trello-zip-file": "Kōnae .zip Trello",
+  "board-view-group-board": "Papa",
+  "board-view-group-calendar": "Maramataka me te wā",
+  "board-view-group-scrum": "Scrum",
+  "board-view-group-flow": "Rerenga Kanban",
+  "board-view-group-overview": "Tirohanga whānui",
+  "board-view-group-communication": "Whakawhitiwhiti kōrero me te waehere"
 }

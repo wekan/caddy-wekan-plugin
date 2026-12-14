@@ -2350,5 +2350,11 @@
   "import-board-instruction-trello": "We twojej tabule na Trello przejdź do 'Menu', następnie 'Wiyncyj', 'Drukuj i eksportuj', 'Eksportuj jako JSON' i skopiyruj wynik",
   "import-board-instruction-about-errors": "Czasami mimo komunikatu o błędzie importowanie tabule przebiega poprawnie i je ona widoczna na liście tabul (Wszyskie tabule).",
   "import-trello-json-file": "Plik Trello .json",
-  "import-trello-zip-file": "Plik Trello .zip"
+  "import-trello-zip-file": "Plik Trello .zip",
+  "board-view-group-board": "Tabula",
+  "board-view-group-calendar": "Kalyndŏrz i czas",
+  "board-view-group-scrum": "Scrum",
+  "board-view-group-flow": "Przepływ Kanban",
+  "board-view-group-overview": "Przeglōnd",
+  "board-view-group-communication": "Kōmunikacyjŏ i kod"
 }

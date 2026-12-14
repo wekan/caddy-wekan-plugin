@@ -2350,5 +2350,11 @@
   "import-board-instruction-trello": "Di depoya xwe ya Trello de, here 'Menu', paşê 'More', 'Print and Export', 'Export JSON', û nivîsa encamê kopî bike.",
   "import-board-instruction-about-errors": "Heke di têxistina depoyê de çewtî bibînî, carinan têxistin dîsa dixebite û depo li rûpela Hemû Depoyan e.",
   "import-trello-json-file": "Pela .json ya Trello",
-  "import-trello-zip-file": "Pela .zip ya Trello"
+  "import-trello-zip-file": "Pela .zip ya Trello",
+  "board-view-group-board": "Depo",
+  "board-view-group-calendar": "Salname û dem",
+  "board-view-group-scrum": "Scrum",
+  "board-view-group-flow": "Herikîna Kanban",
+  "board-view-group-overview": "Nêrîna giştî",
+  "board-view-group-communication": "Ragihandin û kod"
 }

@@ -2350,5 +2350,11 @@
   "import-board-instruction-trello": "“Trello” tagtasynda “Menýu”, soňra “Has köp”, “Çap et we eksport”, “JSON eksport et” -e gidiň we alnan teksti göçüriň.",
   "import-board-instruction-about-errors": "Tagtany import edeniňizde ýalňyşlyklar ýüze çyksa, käwagt import etmek henizem işleýär we tagtanyň hemmesi \"Tagtalar\" sahypasynda.",
   "import-trello-json-file": "Trello .json faýly",
-  "import-trello-zip-file": "Trello .zip faýly"
+  "import-trello-zip-file": "Trello .zip faýly",
+  "board-view-group-board": "Geňeş",
+  "board-view-group-calendar": "Senenama we wagt",
+  "board-view-group-scrum": "Scrum",
+  "board-view-group-flow": "Kanban akymy",
+  "board-view-group-overview": "Umumy syn",
+  "board-view-group-communication": "Aragatnaşyk we kod"
 }

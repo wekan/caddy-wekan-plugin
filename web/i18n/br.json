@@ -2350,5 +2350,11 @@
   "import-board-instruction-trello": "En ho taolenn Trello, kit da « Menu », goude da « More », « Print and Export », « Export JSON », hag eilit an destenn a zeu.",
   "import-board-instruction-about-errors": "Ma c’hoarvez fazioù pa enporzhiit un daolenn, e c’hall an enporzhiañ bezañ deuet a-benn memes tra, hag e c’hall an daolenn bezañ war bajenn an holl daolennoù.",
   "import-trello-json-file": "Restr .json Trello",
-  "import-trello-zip-file": "Restr .zip Trello"
+  "import-trello-zip-file": "Restr .zip Trello",
+  "board-view-group-board": "Taolenn",
+  "board-view-group-calendar": "Kalendr hag amzer",
+  "board-view-group-scrum": "Scrum",
+  "board-view-group-flow": "Red Kanban",
+  "board-view-group-overview": "Alberz hollek",
+  "board-view-group-communication": "Kehentiñ ha kod"
 }

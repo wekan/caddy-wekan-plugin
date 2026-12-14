@@ -2350,5 +2350,11 @@
   "import-board-instruction-trello": "Kwibhodi yakho ye-Trello, yiya ku-'Menu', emva koko 'Ngakumbi', 'Shicilela kwaye uThunyele ngaphandle', 'Thumela ngaphandle i-JSON', kwaye ukhuphele isicatshulwa esinesiphumo.",
   "import-board-instruction-about-errors": "Ukuba ufumana iimpazamo xa ungenisa ibhodi, ngamanye amaxesha ukungenisa elizweni kusasebenza, kwaye ibhodi ikwiphepha leeBhodi zonke.",
   "import-trello-json-file": "Ifayile ye-Trello .json",
-  "import-trello-zip-file": "Ifayile ye-Trello .zip"
+  "import-trello-zip-file": "Ifayile ye-Trello .zip",
+  "board-view-group-board": "Ibhodi",
+  "board-view-group-calendar": "Ikhalenda nexesha",
+  "board-view-group-scrum": "Scrum",
+  "board-view-group-flow": "Ukuhamba kweKanban",
+  "board-view-group-overview": "Isishwankathelo",
+  "board-view-group-communication": "Unxibelelwano nekhowudi"
 }

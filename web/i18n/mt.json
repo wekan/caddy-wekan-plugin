@@ -2350,5 +2350,11 @@
   "import-board-instruction-trello": "Fil-bord tiegħek ta’ Trello, mur fuq 'Menu', imbagħad 'More', 'Print and Export', 'Export JSON', u kkopja t-test li jirriżulta.",
   "import-board-instruction-about-errors": "Jekk ikollok żbalji waqt l-importazzjoni tal-bord, xi drabi l-importazzjoni xorta taħdem, u l-bord jinsab fil-paġna Il-bordijiet kollha.",
   "import-trello-json-file": "Fajl .json ta’ Trello",
-  "import-trello-zip-file": "Fajl .zip ta’ Trello"
+  "import-trello-zip-file": "Fajl .zip ta’ Trello",
+  "board-view-group-board": "Bord",
+  "board-view-group-calendar": "Kalendarju u ħin",
+  "board-view-group-scrum": "Scrum",
+  "board-view-group-flow": "Fluss Kanban",
+  "board-view-group-overview": "Ħarsa ġenerali",
+  "board-view-group-communication": "Komunikazzjoni u kodiċi"
 }

@@ -2350,5 +2350,11 @@
   "import-board-instruction-trello": "Le wò Trello kpekpeɖeŋu me la, yi 'Menu', emegbe 'More', 'Print and Export', 'Export JSON', eye nàkɔ nuŋɔŋlɔ si va la.",
   "import-board-instruction-about-errors": "Ne vodadawo va le kpekpeɖeŋu tsɔtsɔ vavã me la, zi aɖewo dzi nu tsɔtsɔ vavã megbe dze edzi, eye kpekpeɖeŋu la le Kpekpeɖeŋuwo katã ƒe axa dzi.",
   "import-trello-json-file": "Trello .json agbalẽ",
-  "import-trello-zip-file": "Trello .zip agbalẽ"
+  "import-trello-zip-file": "Trello .zip agbalẽ",
+  "board-view-group-board": "Ŋɔŋlɔkpe",
+  "board-view-group-calendar": "Kalenda kple ɣeyiɣi",
+  "board-view-group-scrum": "Scrum",
+  "board-view-group-flow": "Kanban ƒe sisi",
+  "board-view-group-overview": "Nukpɔkpɔ bliboa",
+  "board-view-group-communication": "Nyadzɔdzɔ kple kɔd"
 }

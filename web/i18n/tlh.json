@@ -2353,5 +2353,11 @@
   "import-board-instruction-trello": "Trello raSDaq 'Menu', 'More', 'Print and Export', 'Export JSON' je yI'uy; ghIq ghItlh velqa' yIchenmoH.",
   "import-board-instruction-about-errors": "raS De' lI'lu'taHvIS QapHa'chugh je, chaq Qap De' lI'meH mIw; Hoch raSmey navDaq raS tu'lu'.",
   "import-trello-json-file": "Trello .json ghItlh",
-  "import-trello-zip-file": "Trello .zip ghItlh"
+  "import-trello-zip-file": "Trello .zip ghItlh",
+  "board-view-group-board": "'echlet",
+  "board-view-group-calendar": "'ISjaH poH je",
+  "board-view-group-scrum": "Scrum",
+  "board-view-group-flow": "Kanban bIQ",
+  "board-view-group-overview": "Hoch nejmeH",
+  "board-view-group-communication": "ja'chuq ngoq je"
 }

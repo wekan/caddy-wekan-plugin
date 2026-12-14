@@ -2350,5 +2350,11 @@
   "import-board-instruction-trello": "Yn eich bwrdd Trello, ewch i 'Dewislen', yna 'Mwy', 'Argraffu ac Allforio', 'Allforio JSON', a chopïwch y testun canlyniadol.",
   "import-board-instruction-about-errors": "Os cewch wallau wrth fewnforio bwrdd, weithiau mae mewnforio yn dal i weithio, ac mae bwrdd ar dudalen All Boards.",
   "import-trello-json-file": "Ffeil .json Trello",
-  "import-trello-zip-file": "Ffeil .zip Trello"
+  "import-trello-zip-file": "Ffeil .zip Trello",
+  "board-view-group-board": "Bwrdd",
+  "board-view-group-calendar": "Calendr ac amser",
+  "board-view-group-scrum": "Scrum",
+  "board-view-group-flow": "Llif Kanban",
+  "board-view-group-overview": "Trosolwg",
+  "board-view-group-communication": "Cyfathrebu a chod"
 }

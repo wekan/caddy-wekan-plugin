@@ -2350,5 +2350,11 @@
   "import-board-instruction-trello": "W twojej tôblëcë na Trello przejdź do 'Menu', następnié 'Więcej', 'Drukuj i eksportuj', 'Eksportuj jako JSON' i skopiuj wynik",
   "import-board-instruction-about-errors": "Czasami mimo komunikatu o błędzie importowanié tôblëcë przebiega poprawnié i jest ona widoczna na liście tôblëcòw (Wszëtczé tôblëce).",
   "import-trello-json-file": "Lopk .json Trello",
-  "import-trello-zip-file": "Lopk .zip Trello"
+  "import-trello-zip-file": "Lopk .zip Trello",
+  "board-view-group-board": "Tôfla",
+  "board-view-group-calendar": "Kalãdôrz ë czas",
+  "board-view-group-scrum": "Scrum",
+  "board-view-group-flow": "Przepływ Kanban",
+  "board-view-group-overview": "Przezérk",
+  "board-view-group-communication": "Kòmunikacëjô ë kòd"
 }

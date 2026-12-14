@@ -2350,5 +2350,11 @@
   "import-board-instruction-trello": "Ne Trello peteĩchápe, tereho 'Menu'-pe, upéi 'More', 'Print and Export', 'Export JSON', ha emonguatia moñe'ẽrã osẽva.",
   "import-board-instruction-about-errors": "Oĩramo jejavy regueru jave peteĩcha, sapy'ánte jegueru omba'apo gueteri ha peteĩcha oĩ Opa peteĩcha kuatiaroguépe.",
   "import-trello-json-file": "Trello .json marandurenda",
-  "import-trello-zip-file": "Trello .zip marandurenda"
+  "import-trello-zip-file": "Trello .zip marandurenda",
+  "board-view-group-board": "Tembiapo renda",
+  "board-view-group-calendar": "Arapapaha ha ára",
+  "board-view-group-scrum": "Scrum",
+  "board-view-group-flow": "Kanban syry",
+  "board-view-group-overview": "Jehechapa",
+  "board-view-group-communication": "Ñomongeta ha kódigo"
 }

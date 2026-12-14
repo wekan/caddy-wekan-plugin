@@ -2350,5 +2350,11 @@
   "import-board-instruction-trello": "Trello дуоскаҕар 'Menu', онтон 'More', 'Print and Export', 'Export JSON' диэҥҥэ киирэн, тахсыбыт тиэкиһи төгүллээ.",
   "import-board-instruction-about-errors": "Дуосканы киллэрэргэ алҕас тахсыбытын да иһин, сорохто киллэрии үлэлиир уонна дуоска Бары дуоскалар сирэйигэр баар буолар.",
   "import-trello-json-file": "Trello .json билэтэ",
-  "import-trello-zip-file": "Trello .zip билэтэ"
+  "import-trello-zip-file": "Trello .zip билэтэ",
+  "board-view-group-board": "Дуоска",
+  "board-view-group-calendar": "Халандаар уонна кэм",
+  "board-view-group-scrum": "Scrum",
+  "board-view-group-flow": "Kanban агыма",
+  "board-view-group-overview": "Уопсай көрүү",
+  "board-view-group-communication": "Кэпсэтии уонна куод"
 }

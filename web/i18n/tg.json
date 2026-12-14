@@ -2350,5 +2350,11 @@
   "import-board-instruction-trello": "Дар тахтаи Trello ба 'Menu', сипас 'More', 'Print and Export', 'Export JSON' гузаред ва матни ҳосилшударо нусхабардорӣ кунед.",
   "import-board-instruction-about-errors": "Агар ҳангоми ворид кардани тахта хато гиред, баъзан воридот ҳамоно кор мекунад ва тахта дар саҳифаи Ҳамаи тахтаҳо ҷойгир аст.",
   "import-trello-json-file": "Файли .json-и Trello",
-  "import-trello-zip-file": "Файли .zip-и Trello"
+  "import-trello-zip-file": "Файли .zip-и Trello",
+  "board-view-group-board": "Тахта",
+  "board-view-group-calendar": "Тақвим ва вақт",
+  "board-view-group-scrum": "Scrum",
+  "board-view-group-flow": "Ҷараёни Kanban",
+  "board-view-group-overview": "Шарҳи умумӣ",
+  "board-view-group-communication": "Муошират ва код"
 }

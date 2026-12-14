@@ -2350,5 +2350,11 @@
   "import-board-instruction-trello": "„Trello“ lentoje eikite į „Meniu“, tada „Daugiau“, „Spausdinti ir eksportuoti“, „Eksportuoti JSON“ ir nukopijuokite gautą tekstą.",
   "import-board-instruction-about-errors": "Jei importuojant lentą atsiranda klaidų, kartais importavimas vis tiek veikia, o lenta yra puslapyje Visos lentos.",
   "import-trello-json-file": "Trello .json failas",
-  "import-trello-zip-file": "Trello .zip failas"
+  "import-trello-zip-file": "Trello .zip failas",
+  "board-view-group-board": "Lenta",
+  "board-view-group-calendar": "Kalendorius ir laikas",
+  "board-view-group-scrum": "Scrum",
+  "board-view-group-flow": "Kanban srautas",
+  "board-view-group-overview": "Apžvalga",
+  "board-view-group-communication": "Komunikacija ir kodas"
 }

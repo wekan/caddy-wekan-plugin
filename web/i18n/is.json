@@ -2350,5 +2350,11 @@
   "import-board-instruction-trello": "Á Trello-töflunni skaltu fara í „Menu“, síðan „More“, „Print and Export“, „Export JSON“ og afrita textann sem birtist.",
   "import-board-instruction-about-errors": "Ef villur koma upp við innflutning töflu getur innflutningurinn stundum samt tekist og taflan verið á síðunni Allar töflur.",
   "import-trello-json-file": "Trello .json-skrá",
-  "import-trello-zip-file": "Trello .zip-skrá"
+  "import-trello-zip-file": "Trello .zip-skrá",
+  "board-view-group-board": "Tafla",
+  "board-view-group-calendar": "Dagatal og tími",
+  "board-view-group-scrum": "Scrum",
+  "board-view-group-flow": "Kanban-flæði",
+  "board-view-group-overview": "Yfirlit",
+  "board-view-group-communication": "Samskipti og kóði"
 }

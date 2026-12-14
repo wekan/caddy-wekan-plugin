@@ -2350,5 +2350,11 @@
   "import-board-instruction-trello": "በTrello ሰሌዳዎ ውስጥ ወደ 'Menu'፣ ከዚያ 'More'፣ 'Print and Export'፣ 'Export JSON' ይሂዱና የተገኘውን ጽሑፍ ይቅዱ።",
   "import-board-instruction-about-errors": "ሰሌዳ ሲያስመጡ ስህተቶች ቢያጋጥሙዎትም አንዳንድ ጊዜ ማስመጣቱ ይሰራል፣ ሰሌዳውም በሁሉም ሰሌዳዎች ገጽ ላይ ይገኛል።",
   "import-trello-json-file": "የTrello .json ፋይል",
-  "import-trello-zip-file": "የTrello .zip ፋይል"
+  "import-trello-zip-file": "የTrello .zip ፋይል",
+  "board-view-group-board": "ሰሌዳ",
+  "board-view-group-calendar": "የቀን መቁጠሪያ እና ጊዜ",
+  "board-view-group-scrum": "Scrum",
+  "board-view-group-flow": "የKanban ፍሰት",
+  "board-view-group-overview": "አጠቃላይ እይታ",
+  "board-view-group-communication": "ግንኙነት እና ኮድ"
 }

@@ -2350,5 +2350,11 @@
   "import-board-instruction-trello": "Te tua tofl de Trello, va te 'Menu', pona 'More', 'Print and Export', 'Export JSON', y copiea l test che vën ora.",
   "import-board-instruction-about-errors": "Sce te ies fai tl importé na tofl, iedeparai jëina l import tlo, y la tofl ie tla plata Dutes la tofles.",
   "import-trello-json-file": "File .json de Trello",
-  "import-trello-zip-file": "File .zip de Trello"
+  "import-trello-zip-file": "File .zip de Trello",
+  "board-view-group-board": "Tofl",
+  "board-view-group-calendar": "Calendar y tëmp",
+  "board-view-group-scrum": "Scrum",
+  "board-view-group-flow": "Flus Kanban",
+  "board-view-group-overview": "Prospet",
+  "board-view-group-communication": "Comunicazion y codesc"
 }

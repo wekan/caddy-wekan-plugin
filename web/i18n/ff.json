@@ -2350,5 +2350,11 @@
   "import-board-instruction-trello": "E alluwal Trello maa, yahu to 'Menu', rewtu 'More', 'Print and Export', 'Export JSON', kisa natto binndol keɓaangol.",
   "import-board-instruction-about-errors": "So a heɓii juume nde naatnataa alluwal, sahaaji naatnugol ngol ina golla tawo, tee alluwal ngal woni e hello Alluuje fof.",
   "import-trello-json-file": "Fiilde Trello .json",
-  "import-trello-zip-file": "Fiilde Trello .zip"
+  "import-trello-zip-file": "Fiilde Trello .zip",
+  "board-view-group-board": "Alluwal",
+  "board-view-group-calendar": "Haatumeere e saanga",
+  "board-view-group-scrum": "Scrum",
+  "board-view-group-flow": "Ilfollo Kanban",
+  "board-view-group-overview": "Yiyannde fof",
+  "board-view-group-communication": "Jokkondiral e kod"
 }

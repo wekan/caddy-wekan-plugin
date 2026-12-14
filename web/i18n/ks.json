@@ -2350,5 +2350,11 @@
   "import-board-instruction-trello": "پننِس Trello بورڈس منٛز 'Menu'، پتہٕ 'More'، 'Print and Export'، 'Export JSON' کُن گژھیو تہٕ نتیجہٕ متن نقل کریو۔",
   "import-board-instruction-about-errors": "اگر بورڈ درآمد کرنس منٛز غلطی یِیہِ، کُنہِ لٹہٕ چھُ درآمد تَمہِ باوجود تہِ چلان تہٕ بورڈ چھُ سٲری بورڈ صفحس پؠٹھ۔",
   "import-trello-json-file": "Trello .json فائل",
-  "import-trello-zip-file": "Trello .zip فائل"
+  "import-trello-zip-file": "Trello .zip فائل",
+  "board-view-group-board": "بورڈ",
+  "board-view-group-calendar": "کیلنڈر تہٕ وقت",
+  "board-view-group-scrum": "Scrum",
+  "board-view-group-flow": "کانبان وہاؤ",
+  "board-view-group-overview": "جائزہ",
+  "board-view-group-communication": "رابطہٕ تہٕ کوڈ"
 }

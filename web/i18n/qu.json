@@ -2350,5 +2350,11 @@
   "import-board-instruction-trello": "Trello pirqaykipi, 'Menu' nisqaman riy, chaymanta 'More', 'Print and Export', 'Export JSON', lluqsimuq qillqatataq qillqapay.",
   "import-board-instruction-about-errors": "Pirqata apamuspa pantaykuna rikhuriptinqa, wakin kutipi apamuyqa llamkallantaq, pirqataq Llapa pirqakuna p'anqapi kachkan.",
   "import-trello-json-file": "Trello .json willayqillqa",
-  "import-trello-zip-file": "Trello .zip willayqillqa"
+  "import-trello-zip-file": "Trello .zip willayqillqa",
+  "board-view-group-board": "Pirqa",
+  "board-view-group-calendar": "Watanqillqa hinallataq pacha",
+  "board-view-group-scrum": "Scrum",
+  "board-view-group-flow": "Kanban puriy",
+  "board-view-group-overview": "Llapan qhaway",
+  "board-view-group-communication": "Willanakuy hinallataq chiqikuna"
 }

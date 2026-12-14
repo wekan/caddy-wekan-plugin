@@ -2350,5 +2350,11 @@
   "import-board-instruction-trello": "Ku capa cawe ca Trello, ja kuri 'Menu', hanyuma 'More', 'Print and Export', 'Export JSON', maze ukoporore inyandiko ivuyemwo.",
   "import-board-instruction-about-errors": "Iyo habaye amakosa mu kwinjiza icapa, rimwe na rimwe kwinjiza birakora, kandi icapa kiba ku rupapuro rw'Ivyapa vyose.",
   "import-trello-json-file": "Dosiye ya Trello .json",
-  "import-trello-zip-file": "Dosiye ya Trello .zip"
+  "import-trello-zip-file": "Dosiye ya Trello .zip",
+  "board-view-group-board": "Icapa",
+  "board-view-group-calendar": "Ikirangamisi n'igihe",
+  "board-view-group-scrum": "Scrum",
+  "board-view-group-flow": "Uruzi rwa Kanban",
+  "board-view-group-overview": "Incamake",
+  "board-view-group-communication": "Itumanaho na kode"
 }

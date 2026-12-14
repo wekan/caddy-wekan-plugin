@@ -2350,5 +2350,11 @@
   "import-board-instruction-trello": "Trello таҡтағыҙҙа 'Menu', унан 'More', 'Print and Export', 'Export JSON' бүлегенә үтеп, килеп сыҡҡан тексты күсереп алығыҙ.",
   "import-board-instruction-about-errors": "Таҡта импортлағанда хаталар булһа ла, ҡайһы саҡ импорт эшләй һәм таҡта Бөтә таҡталар битендә була.",
   "import-trello-json-file": "Trello .json файлы",
-  "import-trello-zip-file": "Trello .zip файлы"
+  "import-trello-zip-file": "Trello .zip файлы",
+  "board-view-group-board": "Такта",
+  "board-view-group-calendar": "Календарь һәм ваҡыт",
+  "board-view-group-scrum": "Scrum",
+  "board-view-group-flow": "Канбан ағымы",
+  "board-view-group-overview": "Дөйөм күҙәтеү",
+  "board-view-group-communication": "Аралашыу һәм код"
 }

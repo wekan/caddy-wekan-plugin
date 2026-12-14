@@ -2350,5 +2350,11 @@
   "import-board-instruction-trello": "Ձեր Trello տախտակում անցեք «Մենյու», ապա «Ավելին», «Տպել և արտահանել», «Արտահանել JSON» և պատճենեք ստացված տեքստը:",
   "import-board-instruction-about-errors": "Եթե ​​տախտակը ներմուծելիս սխալներ եք ստանում, երբեմն ներմուծումը դեռևս աշխատում է, և տախտակը գտնվում է Բոլոր տախտակների էջում:",
   "import-trello-json-file": "Trello .json ֆայլ",
-  "import-trello-zip-file": "Trello .zip ֆայլ"
+  "import-trello-zip-file": "Trello .zip ֆայլ",
+  "board-view-group-board": "Տախտակ",
+  "board-view-group-calendar": "Օրացույց և ժամանակ",
+  "board-view-group-scrum": "Scrum",
+  "board-view-group-flow": "Kanban հոսք",
+  "board-view-group-overview": "Ընդհանուր տեսք",
+  "board-view-group-communication": "Հաղորդակցություն և կոդ"
 }

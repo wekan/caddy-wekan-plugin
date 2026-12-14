@@ -2350,5 +2350,11 @@
   "import-board-instruction-trello": "Gabatee Trello kee keessatti gara 'Menu', achii 'More', 'Print and Export', 'Export JSON' deemii barruu argame waraabi.",
   "import-board-instruction-about-errors": "Yeroo gabatee galchitu dogoggora yoo argatte, yeroo tokko tokko galchi sun ni hojjeta; gabateenis fuula Gabateewwan Hunda irra jira.",
   "import-trello-json-file": "Faayila Trello .json",
-  "import-trello-zip-file": "Faayila Trello .zip"
+  "import-trello-zip-file": "Faayila Trello .zip",
+  "board-view-group-board": "Gabatee",
+  "board-view-group-calendar": "Kaalaandarii fi yeroo",
+  "board-view-group-scrum": "Scrum",
+  "board-view-group-flow": "Qulqulka Kanban",
+  "board-view-group-overview": "Ilaalcha waliigalaa",
+  "board-view-group-communication": "Quunnamtii fi koodii"
 }

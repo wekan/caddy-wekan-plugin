@@ -2350,5 +2350,11 @@
   "import-board-instruction-trello": "Ing papan Trello, bukak 'Menu', banjur 'More', 'Print and Export', 'Export JSON', lan salin teks asile.",
   "import-board-instruction-about-errors": "Yen ana kaluputan nalika ngimpor papan, kadhangkala impor tetep kasil lan papan ana ing kaca Kabeh Papan.",
   "import-trello-json-file": "Berkas .json Trello",
-  "import-trello-zip-file": "Berkas .zip Trello"
+  "import-trello-zip-file": "Berkas .zip Trello",
+  "board-view-group-board": "Papan",
+  "board-view-group-calendar": "Tanggalan lan wektu",
+  "board-view-group-scrum": "Scrum",
+  "board-view-group-flow": "Aliran Kanban",
+  "board-view-group-overview": "Ringkesan",
+  "board-view-group-communication": "Komunikasi lan kode"
 }

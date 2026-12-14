@@ -2350,5 +2350,11 @@
   "import-board-instruction-trello": "En el teu tauler Trello, ves a 'Menú', 'Més'.' Imprimir i Exportar', 'Exportar JSON', i copiar el text resultant.",
   "import-board-instruction-about-errors": "Si obteniu errors en importar el tauler, de vegades la importació encara funciona, i el tauler es troba a la pàgina Tots els taulers.",
   "import-trello-json-file": "Fitxer .json de Trello",
-  "import-trello-zip-file": "Fitxer .zip de Trello"
+  "import-trello-zip-file": "Fitxer .zip de Trello",
+  "board-view-group-board": "Tauler",
+  "board-view-group-calendar": "Calendari i temps",
+  "board-view-group-scrum": "Scrum",
+  "board-view-group-flow": "Flux Kanban",
+  "board-view-group-overview": "Visió general",
+  "board-view-group-communication": "Comunicació i codi"
 }

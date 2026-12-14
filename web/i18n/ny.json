@@ -2350,5 +2350,11 @@
   "import-board-instruction-trello": "Pa bolodi lanu la Trello, pitani ku 'Menu', kenako 'More', 'Print and Export', 'Export JSON', ndipo koperani mawu omwe atuluka.",
   "import-board-instruction-about-errors": "Mukalandira zolakwika polowetsa bolodi, nthawi zina kulowetsa kumagwirabe ntchito ndipo bolodi limakhala patsamba la Mabodi Onse.",
   "import-trello-json-file": "Fayilo ya Trello ya .json",
-  "import-trello-zip-file": "Fayilo ya Trello ya .zip"
+  "import-trello-zip-file": "Fayilo ya Trello ya .zip",
+  "board-view-group-board": "Bolodi",
+  "board-view-group-calendar": "Kalendala ndi nthawi",
+  "board-view-group-scrum": "Scrum",
+  "board-view-group-flow": "Kayendedwe ka Kanban",
+  "board-view-group-overview": "Chidule",
+  "board-view-group-communication": "Kulankhulana ndi khodi"
 }

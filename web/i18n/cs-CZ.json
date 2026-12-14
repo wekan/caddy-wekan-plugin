@@ -2350,5 +2350,11 @@
   "import-board-instruction-trello": "Na svém Trello tablu, otevři 'Menu', pak 'More', 'Print and Export', 'Export JSON', a zkopíruj výsledný text",
   "import-board-instruction-about-errors": "Někdy import funguje i přestože dostáváte chyby při importování tabla, které se zobrazí na stránce Všechna tabla.",
   "import-trello-json-file": "Soubor Trello .json",
-  "import-trello-zip-file": "Soubor Trello .zip"
+  "import-trello-zip-file": "Soubor Trello .zip",
+  "board-view-group-board": "Tablo",
+  "board-view-group-calendar": "Kalendář a čas",
+  "board-view-group-scrum": "Scrum",
+  "board-view-group-flow": "Tok Kanban",
+  "board-view-group-overview": "Přehled",
+  "board-view-group-communication": "Komunikace a kód"
 }

@@ -2350,5 +2350,11 @@
   "import-board-instruction-trello": "În panoul Trello, accesați «Menu», apoi «More», «Print and Export», «Export JSON» și copiați textul rezultat.",
   "import-board-instruction-about-errors": "Dacă apar erori la importarea unui panou, uneori importul reușește totuși, iar panoul se află pe pagina «Toate panourile».",
   "import-trello-json-file": "Fișier Trello .json",
-  "import-trello-zip-file": "Fișier Trello .zip"
+  "import-trello-zip-file": "Fișier Trello .zip",
+  "board-view-group-board": "Panou",
+  "board-view-group-calendar": "Calendar și timp",
+  "board-view-group-scrum": "Scrum",
+  "board-view-group-flow": "Flux Kanban",
+  "board-view-group-overview": "Prezentare generală",
+  "board-view-group-communication": "Comunicare și cod"
 }

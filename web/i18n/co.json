@@ -2350,5 +2350,11 @@
   "import-board-instruction-trello": "In a vostra tavula Trello, andate à « Menu », po « More », « Print and Export », « Export JSON », è cupiate u testu ottenutu.",
   "import-board-instruction-about-errors": "S’è vo ricevite errori durante l’impurtazione d’una tavula, qualchì volta l’impurtazione funziona quantunque è a tavula si trova nant’à a pagina Tutte e tavule.",
   "import-trello-json-file": "Schedariu .json di Trello",
-  "import-trello-zip-file": "Schedariu .zip di Trello"
+  "import-trello-zip-file": "Schedariu .zip di Trello",
+  "board-view-group-board": "Tavula",
+  "board-view-group-calendar": "Calendariu è tempu",
+  "board-view-group-scrum": "Scrum",
+  "board-view-group-flow": "Flussu Kanban",
+  "board-view-group-overview": "Vista generale",
+  "board-view-group-communication": "Cumunicazione è codice"
 }

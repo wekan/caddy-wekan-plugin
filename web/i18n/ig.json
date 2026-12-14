@@ -2350,5 +2350,11 @@
   "import-board-instruction-trello": "N'ime bọọdụ Trello gị, gaa na 'NchNhr', wee 'Ọzọ', 'Bipụta na Mbupụ', 'Bupụ JSON', ma detuo ederede ga-apụta.",
   "import-board-instruction-about-errors": "Ọ bụrụ na ịnweta mperi mgbe ị na-ebubata bọọdụ, mgbe ụfọdụ mbubata ka na-arụ ọrụ, bọọdụ dị na ibe bọọdụ niile.",
   "import-trello-json-file": "Faịlụ Trello .json",
-  "import-trello-zip-file": "Faịlụ Trello .zip"
+  "import-trello-zip-file": "Faịlụ Trello .zip",
+  "board-view-group-board": "Bọọdụ",
+  "board-view-group-calendar": "Kalenda na oge",
+  "board-view-group-scrum": "Scrum",
+  "board-view-group-flow": "Iyi Kanban",
+  "board-view-group-overview": "Nchịkọta",
+  "board-view-group-communication": "Nkwukọrịta na koodu"
 }

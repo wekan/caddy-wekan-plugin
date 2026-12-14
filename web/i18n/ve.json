@@ -2350,5 +2350,11 @@
   "import-board-instruction-trello": "Kha bodo yaṋu ya Trello, iyani kha 'Menu', nga murahu 'More', 'Print and Export', 'Export JSON', ni kope maipfi o bviswaho.",
   "import-board-instruction-about-errors": "Arali ni wana vhukhakhi musi ni tshi dzhenisa bodo ya Kanban, nga zwiṅwe zwifhinga u dzhenisa hu kha ḓi shuma nahone bodo i vha kha siaṱari ḽa Bodo dzoṱhe.",
   "import-trello-json-file": "Faela ya Trello .json",
-  "import-trello-zip-file": "Faela ya Trello .zip"
+  "import-trello-zip-file": "Faela ya Trello .zip",
+  "board-view-group-board": "Bodo",
+  "board-view-group-calendar": "Khalenda na tshifhinga",
+  "board-view-group-scrum": "Scrum",
+  "board-view-group-flow": "Mutshinyalelo wa Kanban",
+  "board-view-group-overview": "Tsedzuluso",
+  "board-view-group-communication": "Vhudavhidzani na khoudu"
 }

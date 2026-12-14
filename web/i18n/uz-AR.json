@@ -2350,5 +2350,11 @@
   "import-board-instruction-trello": "Trello تخته‌سیده \"مینیو\"، سۉنگ \"کۉپراق\"، \"چاپ ایتیش وه اکسپورت قیلیش\"، \"JSON نی اکسپورت قیلیش\" بۉلیملریگه اۉتینگ وه نتیجه‌ده آلینگن متندن نسخه آلینگ.",
   "import-board-instruction-about-errors": "اگر تخته‌نی ایمپورت قیلیشده خطالیک یوزه‌گه کیلسه، بعضیده ایمپورت قیلیش همان ایشلیدی وه تخته \"برچه تخته‌لر\" صحیفه‌سیده بۉله‌دی.",
   "import-trello-json-file": "Trello .json فایلی",
-  "import-trello-zip-file": "Trello .zip فایلی"
+  "import-trello-zip-file": "Trello .zip فایلی",
+  "board-view-group-board": "تخته",
+  "board-view-group-calendar": "کالیندر و وقت",
+  "board-view-group-scrum": "Scrum",
+  "board-view-group-flow": "Kanban آقیمی",
+  "board-view-group-overview": "عمومی کورینیش",
+  "board-view-group-communication": "علاقه و کاد"
 }

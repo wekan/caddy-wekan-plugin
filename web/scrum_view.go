@@ -332,6 +332,33 @@ func (s *Server) boardViewEntries(b *Board, lang, current string) []map[string]a
 		out = append(out, map[string]any{"Class": "js-open-" + v.Slug + "-view", "Icon": v.Icon, "Label": tr(lang, v.Key),
 			"URL": "/b/" + b.ID + "/" + b.Slug + "/scrum?view=" + v.Slug, "Current": current == v.Slug})
 	}
+	groupIndex := func(entry map[string]any) int {
+		switch docString(entry, "Class") {
+		case "js-open-swimlanes-view":
+			return 0
+		case "js-open-cal-view", "js-open-calendar-mode-view", "js-open-multiboard-cal-view", "js-open-time-view":
+			return 1
+		case "js-open-product-backlog-view", "js-open-sprints-view", "js-open-sprint-report-view",
+			"js-open-velocity-view", "js-open-release-burndown-view", "js-open-epic-progress-view":
+			return 2
+		case "js-open-dependency-map-view", "js-open-workload-view", "js-open-activity-heatmap-view", "js-open-distribution-view":
+			return 4
+		case "js-open-website-view", "js-open-shop-view":
+			return 5
+		default:
+			return 3
+		}
+	}
+	sort.SliceStable(out, func(i, j int) bool { return groupIndex(out[i]) < groupIndex(out[j]) })
+	groups := []string{"board", "calendar", "scrum", "flow", "overview", "communication"}
+	previous := -1
+	for _, entry := range out {
+		group := groupIndex(entry)
+		if group != previous {
+			entry["Group"] = tr(lang, "board-view-group-"+groups[group])
+			previous = group
+		}
+	}
 	return out
 }
 

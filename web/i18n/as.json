@@ -2350,5 +2350,11 @@
   "import-board-instruction-trello": "আপোনাৰ Trello ব'ৰ্ডত 'Menu', তাৰ পিছত 'More', 'Print and Export', 'Export JSON' লৈ গৈ পোৱা পাঠ প্ৰতিলিপি কৰক।",
   "import-board-instruction-about-errors": "ব'ৰ্ড আমদানি কৰোঁতে ত্ৰুটি পালেও কেতিয়াবা আমদানি সফল হয় আৰু ব'ৰ্ড সকলো ব'ৰ্ড পৃষ্ঠাত থাকে।",
   "import-trello-json-file": "Trello .json ফাইল",
-  "import-trello-zip-file": "Trello .zip ফাইল"
+  "import-trello-zip-file": "Trello .zip ফাইল",
+  "board-view-group-board": "ফলক",
+  "board-view-group-calendar": "দিনপঞ্জী আৰু সময়",
+  "board-view-group-scrum": "Scrum",
+  "board-view-group-flow": "কানবান প্ৰবাহ",
+  "board-view-group-overview": "অৱলোকন",
+  "board-view-group-communication": "যোগাযোগ আৰু ক'ড"
 }

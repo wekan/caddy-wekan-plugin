@@ -2350,5 +2350,11 @@
   "import-board-instruction-trello": "אין דיין Trello ברעט, גיין צו 'מעניו', דעמאָלט 'מער', 'פּרינט און עקספּאָרט', 'עקספּאָרט דזשסאָן', און נאָכמאַכן די ריזאַלטינג טעקסט.",
   "import-board-instruction-about-errors": "אויב איר באַקומען ערראָרס ווען ימפּאָרטינג ברעט, מאל ימפּאָרטינג נאָך אַרבעט, און די ברעט איז אויף אַלע באָאַרדס בלאַט.",
   "import-trello-json-file": "Trello .json טעקע",
-  "import-trello-zip-file": "Trello .zip טעקע"
+  "import-trello-zip-file": "Trello .zip טעקע",
+  "board-view-group-board": "ברעט",
+  "board-view-group-calendar": "קאַלענדאַר און צייט",
+  "board-view-group-scrum": "Scrum",
+  "board-view-group-flow": "Kanban פֿלוס",
+  "board-view-group-overview": "איבערבליק",
+  "board-view-group-communication": "קאָמוניקאַציע און קאָד"
 }

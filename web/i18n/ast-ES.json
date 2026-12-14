@@ -2350,5 +2350,11 @@
   "import-board-instruction-trello": "Nel to tableru de Trello, ve a 'Menu', dempués a 'More', 'Print and Export', 'Export JSON', y copia el testu resultante.",
   "import-board-instruction-about-errors": "Si apaecen errores al importar el tableru, dacuando la importación funciona igualmente y el tableru ta na páxina de tolos tableros.",
   "import-trello-json-file": "Ficheru .json de Trello",
-  "import-trello-zip-file": "Ficheru .zip de Trello"
+  "import-trello-zip-file": "Ficheru .zip de Trello",
+  "board-view-group-board": "Tableru",
+  "board-view-group-calendar": "Calendario y tiempu",
+  "board-view-group-scrum": "Scrum",
+  "board-view-group-flow": "Fluxu Kanban",
+  "board-view-group-overview": "Vista xeneral",
+  "board-view-group-communication": "Comunicación y códigu"
 }

@@ -2350,5 +2350,11 @@
   "import-board-instruction-trello": "Y'th estyllen Trello, mos dhe 'Menu', ena 'More', 'Print and Export', 'Export JSON', ha kopia an tekst gwrys.",
   "import-board-instruction-about-errors": "Mar kavydh gwallow owth ynperthi estyllen, treweythyow an enporth a ober hwath, hag yma an estyllen war folen Pub estyllen.",
   "import-trello-json-file": "Restr .json Trello",
-  "import-trello-zip-file": "Restr .zip Trello"
+  "import-trello-zip-file": "Restr .zip Trello",
+  "board-view-group-board": "Estyllen",
+  "board-view-group-calendar": "Kalender ha termyn",
+  "board-view-group-scrum": "Scrum",
+  "board-view-group-flow": "Livrans Kanban",
+  "board-view-group-overview": "Gwel ollgemmyn",
+  "board-view-group-communication": "Kesklapp ha kod"
 }

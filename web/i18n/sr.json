@@ -2350,5 +2350,11 @@
   "import-board-instruction-trello": "У Вашој Trello табли, идите у 'Menu', затим 'More', 'Print and Export', 'Export JSON', и умножите представљени текст.",
   "import-board-instruction-about-errors": "Ако се при увозу табле јаве грешке, увоз понекад ипак успе, и табла је на страници „Све табле”.",
   "import-trello-json-file": "Trello .json датотека",
-  "import-trello-zip-file": "Trello .zip датотека"
+  "import-trello-zip-file": "Trello .zip датотека",
+  "board-view-group-board": "Табла",
+  "board-view-group-calendar": "Календар и време",
+  "board-view-group-scrum": "Scrum",
+  "board-view-group-flow": "Kanban ток",
+  "board-view-group-overview": "Преглед",
+  "board-view-group-communication": "Комуникација и код"
 }

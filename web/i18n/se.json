@@ -2350,5 +2350,11 @@
   "import-board-instruction-trello": "Mana Trello-távvalis 'Menu', de 'More', 'Print and Export', 'Export JSON', ja máŋge boađus teavstta.",
   "import-board-instruction-about-errors": "Jos távvala sisafievrrideamis bohtet meattáhusat, sisafievrrideapmi sáhttá liikká lihkostuvvat ja távval lea Buot távvalat -siiddus.",
   "import-trello-json-file": "Trello .json-fiila",
-  "import-trello-zip-file": "Trello .zip-fiila"
+  "import-trello-zip-file": "Trello .zip-fiila",
+  "board-view-group-board": "Távval",
+  "board-view-group-calendar": "Kaleanddar ja áigi",
+  "board-view-group-scrum": "Scrum",
+  "board-view-group-flow": "Kanban-golgan",
+  "board-view-group-overview": "Bajilgovva",
+  "board-view-group-communication": "Gulahallan ja koda"
 }

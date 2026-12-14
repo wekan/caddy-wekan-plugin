@@ -2350,5 +2350,11 @@
   "import-board-instruction-trello": "Tu tabela Trello a ta, du-ti la 'Menu', dupã la 'More', 'Print and Export', 'Export JSON', shi copiadzã textul rezultat.",
   "import-board-instruction-about-errors": "Dacã ari erori cãndu importi unã tabelã, cãteodatã importarea tot lucreadzã shi tabela easti tu pagina Tuti tabelili.",
   "import-trello-json-file": "Fishier Trello .json",
-  "import-trello-zip-file": "Fishier Trello .zip"
+  "import-trello-zip-file": "Fishier Trello .zip",
+  "board-view-group-board": "Tabelã",
+  "board-view-group-calendar": "Calendar shi chiro",
+  "board-view-group-scrum": "Scrum",
+  "board-view-group-flow": "Flux Kanban",
+  "board-view-group-overview": "Videari di ansamblu",
+  "board-view-group-communication": "Zbor shi cod"
 }

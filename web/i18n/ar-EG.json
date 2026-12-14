@@ -2350,5 +2350,11 @@
   "import-board-instruction-trello": "في لوحة Trello، انتقل إلى «Menu»، ثم «More»، ثم «Print and Export»، ثم «Export JSON»، وانسخ النص الناتج.",
   "import-board-instruction-about-errors": "إذا ظهرت أخطاء أثناء استيراد لوحة، فقد ينجح الاستيراد رغم ذلك وتجد اللوحة في صفحة جميع اللوحات.",
   "import-trello-json-file": "ملف Trello بصيغة ‎.json",
-  "import-trello-zip-file": "ملف Trello بصيغة ‎.zip"
+  "import-trello-zip-file": "ملف Trello بصيغة ‎.zip",
+  "board-view-group-board": "لوحة",
+  "board-view-group-calendar": "التقويم والوقت",
+  "board-view-group-scrum": "Scrum",
+  "board-view-group-flow": "تدفق كانبان",
+  "board-view-group-overview": "نظرة عامة",
+  "board-view-group-communication": "التواصل والشيفرة"
 }

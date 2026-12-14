@@ -2350,5 +2350,11 @@
   "import-board-instruction-trello": "Mu kyo Trello lubaawo, go eri 'Menu', olwo 'More', 'Print ne Export', 'Fulumya JSON', ne koppa resulting bigambo.",
   "import-board-instruction-about-errors": "Singa ggwe get errors nga importing lubaawo, sometimes importing still works, ne lubaawo kiri ku embaawo zonna muko.",
   "import-trello-json-file": "Trello.json fayiro",
-  "import-trello-zip-file": "Trello.zip fayiro"
+  "import-trello-zip-file": "Trello.zip fayiro",
+  "board-view-group-board": "Olubaawo",
+  "board-view-group-calendar": "Kalenda n'obudde",
+  "board-view-group-scrum": "Scrum",
+  "board-view-group-flow": "Okukulukuta kwa Kanban",
+  "board-view-group-overview": "Okulaba okw'awamu",
+  "board-view-group-communication": "Empuliziganya ne koodi"
 }

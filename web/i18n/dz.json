@@ -2350,5 +2350,11 @@
   "import-board-instruction-trello": "ཁྱོད་ཀྱི་ Trello བྱང་གཞི་ནང་ 'Menu', 'More', 'Print and Export', 'Export JSON' ལུ་འགྱོ་ཞིནམ་ལས་ཐོབ་པའི་ཚིག་ཡིག་འདྲ་བཤུས་འབད།",
   "import-board-instruction-about-errors": "བྱང་གཞི་ནང་འདྲེན་སྐབས་འཛོལ་བ་ཐོབ་རུང་ རེ་ཚེ་ནང་འདྲེན་ལཱ་འབད་འོང་། བྱང་གཞི་འདི་བྱང་གཞི་ཆ་མཉམ་གྱི་ཤོག་ལེབ་གུ་ཡོད།",
   "import-trello-json-file": "Trello .json ཡིག་སྣོད།",
-  "import-trello-zip-file": "Trello .zip ཡིག་སྣོད།"
+  "import-trello-zip-file": "Trello .zip ཡིག་སྣོད།",
+  "board-view-group-board": "པད་ཤིང་",
+  "board-view-group-calendar": "ལོ་ཐོ་དང་དུས་ཚོད",
+  "board-view-group-scrum": "Scrum",
+  "board-view-group-flow": "Kanban རྒྱུན",
+  "board-view-group-overview": "སྤྱིར་བཏང་མཐོང་སྣང",
+  "board-view-group-communication": "འབྲེལ་བ་དང་ཀོཌ"
 }

@@ -2350,5 +2350,11 @@
   "import-board-instruction-trello": "Ao amin'ny solaitra Trello, mankanesa amin'ny 'Menu', avy eo 'More', 'Print and Export', 'Export JSON', ary adikao ny soratra azo.",
   "import-board-instruction-about-errors": "Raha misy hadisoana rehefa manafatra solaitra, indraindray mbola mandeha ny fanafarana ary hita ao amin'ny pejy Solaitra rehetra ny solaitra.",
   "import-trello-json-file": "Rakitra .json Trello",
-  "import-trello-zip-file": "Rakitra .zip Trello"
+  "import-trello-zip-file": "Rakitra .zip Trello",
+  "board-view-group-board": "Solaitra",
+  "board-view-group-calendar": "Kalandrie sy fotoana",
+  "board-view-group-scrum": "Scrum",
+  "board-view-group-flow": "Fikorianan'ny Kanban",
+  "board-view-group-overview": "Topimaso ankapobeny",
+  "board-view-group-communication": "Fifandraisana sy kaody"
 }

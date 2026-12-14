@@ -2350,5 +2350,11 @@
   "import-board-instruction-trello": "در Trello-ی خود  به 'Menu'، 'More'، 'Print'، 'Export to JSON رفته و متن نهایی را دراینجا وارد نمایید.",
   "import-board-instruction-about-errors": "اگر هنگام بازگردانی با خطا مواجه شدید بعضی اوقات بازگردانی انجام می شود و تمامی برد ها در داخل صفحه All Boards هستند",
   "import-trello-json-file": "فایل .json از Trello",
-  "import-trello-zip-file": "فایل .zip از Trello"
+  "import-trello-zip-file": "فایل .zip از Trello",
+  "board-view-group-board": "برد",
+  "board-view-group-calendar": "تقویم و زمان",
+  "board-view-group-scrum": "Scrum",
+  "board-view-group-flow": "جریان کانبان",
+  "board-view-group-overview": "نمای کلی",
+  "board-view-group-communication": "ارتباطات و کد"
 }

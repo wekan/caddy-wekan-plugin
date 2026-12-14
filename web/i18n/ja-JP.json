@@ -2350,5 +2350,11 @@
   "import-board-instruction-trello": "Trelloボードの、 'Menu' → 'More' → 'Print and Export' → 'Export JSON'を選択し、テキストをコピーしてください。",
   "import-board-instruction-about-errors": "ボードのインポート中にエラーが発生した場合、インポートがまだ進行中のまま、全てのボードページに表示されている場合があります。",
   "import-trello-json-file": "Trello .json ファイル",
-  "import-trello-zip-file": "Trello .zip ファイル"
+  "import-trello-zip-file": "Trello .zip ファイル",
+  "board-view-group-board": "ボード",
+  "board-view-group-calendar": "カレンダーと時間",
+  "board-view-group-scrum": "スクラム",
+  "board-view-group-flow": "カンバンフロー",
+  "board-view-group-overview": "概要",
+  "board-view-group-communication": "コミュニケーションとコード"
 }

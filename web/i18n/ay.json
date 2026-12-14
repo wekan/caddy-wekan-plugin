@@ -2350,5 +2350,11 @@
   "import-board-instruction-trello": "mana your Trello pirqa, go ukaru 'Menu', then 'More', 'Print ukat Export', 'anqäxar apayaña JSON', ukat qillqaqaña the resulting qillqa.",
   "import-board-instruction-about-errors": "If you get errors when importing pirqa, sometimes importing still works, ukat pirqa awa ukana taqi pirqanaka page.",
   "import-trello-json-file": "Trello .json qillqa-wayaqa",
-  "import-trello-zip-file": "Trello .zip qillqa-wayaqa"
+  "import-trello-zip-file": "Trello .zip qillqa-wayaqa",
+  "board-view-group-board": "Pirqa",
+  "board-view-group-calendar": "Pachachimpu ukat pacha",
+  "board-view-group-scrum": "Scrum",
+  "board-view-group-flow": "Kanban saraw",
+  "board-view-group-overview": "Taqpach uñakipaña",
+  "board-view-group-communication": "Aruskipäwi ukat código"
 }

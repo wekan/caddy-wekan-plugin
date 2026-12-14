@@ -2350,5 +2350,11 @@
   "import-board-instruction-trello": "Su tab olik Trello, maifükolös «Menu», täno «More», «Print and Export», «Export JSON», e kopiedolös vödemi pegetöl.",
   "import-board-instruction-about-errors": "If pöls jenons dü nüveigam taba, nüveigam sotimo nog plöpon, e tab binon su pad: «Tabs valik».",
   "import-trello-json-file": "Trello .json fil",
-  "import-trello-zip-file": "Nüned .zip Trello"
+  "import-trello-zip-file": "Nüned .zip Trello",
+  "board-view-group-board": "Tab",
+  "board-view-group-calendar": "Kaled e tim",
+  "board-view-group-scrum": "Scrum",
+  "board-view-group-flow": "Flon Kanban",
+  "board-view-group-overview": "Logot valemik",
+  "board-view-group-communication": "Komunik e kodot"
 }

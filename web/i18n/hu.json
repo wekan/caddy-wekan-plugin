@@ -2355,5 +2355,11 @@
   "import-board-instruction-trello": "A Trello táblán a „Menü” >> majd a „Több” >> „Nyomtatás és exportálás” >> „JSON exportálása” menüpontnál másold ki az eredményül kapott szöveget.",
   "import-board-instruction-about-errors": "Ha hibákat ír Tábla importálásakor, attól még néha működik, csak a \"Minden Tábla\" alá sorolódik.",
   "import-trello-json-file": "Trello .json fájl",
-  "import-trello-zip-file": "Trello .zip fájl"
+  "import-trello-zip-file": "Trello .zip fájl",
+  "board-view-group-board": "Tábla",
+  "board-view-group-calendar": "Naptár és idő",
+  "board-view-group-scrum": "Scrum",
+  "board-view-group-flow": "Kanban folyamat",
+  "board-view-group-overview": "Áttekintés",
+  "board-view-group-communication": "Kommunikáció és kód"
 }

@@ -2350,5 +2350,11 @@
   "import-board-instruction-trello": "Trello тақтасында 'Menu', одан кейін 'More', 'Print and Export', 'Export JSON' тармақтарына өтіп, алынған мәтінді көшіріңіз.",
   "import-board-instruction-about-errors": "Тақтаны импорттау кезінде қателер шықса да, кейде импорттау жұмыс істейді және тақта Барлық тақталар бетінде болады.",
   "import-trello-json-file": "Trello .json файлы",
-  "import-trello-zip-file": "Trello .zip файлы"
+  "import-trello-zip-file": "Trello .zip файлы",
+  "board-view-group-board": "Тақта",
+  "board-view-group-calendar": "Күнтізбе және уақыт",
+  "board-view-group-scrum": "Scrum",
+  "board-view-group-flow": "Kanban ағыны",
+  "board-view-group-overview": "Шолу",
+  "board-view-group-communication": "Байланыс және код"
 }

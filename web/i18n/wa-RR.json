@@ -2350,5 +2350,11 @@
   "import-board-instruction-trello": "Ha imo Trello board, kadto ha 'Menu', tapos 'More', 'Print and Export', 'Export JSON', ngan kopyaha an resulta nga teksto.",
   "import-board-instruction-about-errors": "Kon may makuha ka nga mga error ha pag-import han board, usahay naglalampos gihapon an pag-import, ngan an board aada ha pahina han Ngatanan nga Board.",
   "import-trello-json-file": "Trello .json nga file",
-  "import-trello-zip-file": "Trello .zip nga file"
+  "import-trello-zip-file": "Trello .zip nga file",
+  "board-view-group-board": "Pisara",
+  "board-view-group-calendar": "Kalendaryo ngan oras",
+  "board-view-group-scrum": "Scrum",
+  "board-view-group-flow": "Pag-agos han Kanban",
+  "board-view-group-overview": "Kabug-osan nga panginano",
+  "board-view-group-communication": "Komunikasyon ngan code"
 }

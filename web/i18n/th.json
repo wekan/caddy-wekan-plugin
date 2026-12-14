@@ -2350,5 +2350,11 @@
   "import-board-instruction-trello": "ใน Trello ของคุณให้ไปที่ 'Menu' และไปที่ More -> Print and Export -> Export JSON และคัดลอกข้อความจากนั้น",
   "import-board-instruction-about-errors": "หากเกิดข้อผิดพลาดขณะนำเข้าบอร์ด บางครั้งการนำเข้าก็ยังสำเร็จ และบอร์ดจะอยู่ที่หน้าบอร์ดทั้งหมด",
   "import-trello-json-file": "ไฟล์ Trello .json",
-  "import-trello-zip-file": "ไฟล์ Trello .zip"
+  "import-trello-zip-file": "ไฟล์ Trello .zip",
+  "board-view-group-board": "บอร์ด",
+  "board-view-group-calendar": "ปฏิทินและเวลา",
+  "board-view-group-scrum": "Scrum",
+  "board-view-group-flow": "กระแส Kanban",
+  "board-view-group-overview": "ภาพรวม",
+  "board-view-group-communication": "การสื่อสารและโค้ด"
 }

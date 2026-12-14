@@ -2350,5 +2350,11 @@
   "import-board-instruction-trello": "In sa tàula tua de Trello, bae a 'Menu', a pustis 'More', 'Print and Export', 'Export JSON', e còpia su testu chi essit.",
   "import-board-instruction-about-errors": "Si retzis errores cando importas una tàula, a bortas s'importatzione funtzionat su matessi, e sa tàula s'agatat in sa pàgina Totu sas tàulas.",
   "import-trello-json-file": "File .json de Trello",
-  "import-trello-zip-file": "File .zip de Trello"
+  "import-trello-zip-file": "File .zip de Trello",
+  "board-view-group-board": "Tàula",
+  "board-view-group-calendar": "Calendàriu e tempus",
+  "board-view-group-scrum": "Scrum",
+  "board-view-group-flow": "Flussu Kanban",
+  "board-view-group-overview": "Visione generale",
+  "board-view-group-communication": "Comunicatzione e còdighe"
 }

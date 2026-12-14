@@ -2350,5 +2350,11 @@
   "import-board-instruction-trello": "Air a' bhòrd Trello agad, rach gu 'Menu', an uair sin 'More', 'Print and Export', 'Export JSON', agus dèan lethbhreac den teacsa a gheibhear.",
   "import-board-instruction-about-errors": "Ma gheibh thu mearachdan nuair a dh'iom-phortaicheas tu bòrd, uaireannan obraichidh an t-iom-phortadh fhathast agus bidh am bòrd air duilleag nan Gach Bòrd.",
   "import-trello-json-file": "Faidhle .json Trello",
-  "import-trello-zip-file": "Faidhle .zip Trello"
+  "import-trello-zip-file": "Faidhle .zip Trello",
+  "board-view-group-board": "Bòrd",
+  "board-view-group-calendar": "Mìosachan is ùine",
+  "board-view-group-scrum": "Scrum",
+  "board-view-group-flow": "Sruth Kanban",
+  "board-view-group-overview": "Foir-shealladh",
+  "board-view-group-communication": "Conaltradh is còd"
 }

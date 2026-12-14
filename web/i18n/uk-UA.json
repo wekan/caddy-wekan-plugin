@@ -2351,5 +2351,11 @@
   "import-board-instruction-trello": "На вашій дошці Trello перейдіть до 'Меню', потім 'Більше', 'Друк і експорт', 'Експорт JSON' та скопіюйте отриманий текст.",
   "import-board-instruction-about-errors": "Якщо ви отримаєте помилки під час імпорту дошки, іноді імпорт все ще працює, і дошка з'явиться на сторінці всіх дошок.",
   "import-trello-json-file": "Файл Trello .json",
-  "import-trello-zip-file": "Файл Trello .zip"
+  "import-trello-zip-file": "Файл Trello .zip",
+  "board-view-group-board": "Дошка",
+  "board-view-group-calendar": "Календар і час",
+  "board-view-group-scrum": "Scrum",
+  "board-view-group-flow": "Kanban-потік",
+  "board-view-group-overview": "Огляд",
+  "board-view-group-communication": "Спілкування та код"
 }

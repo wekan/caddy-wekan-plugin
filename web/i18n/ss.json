@@ -2350,5 +2350,11 @@
   "import-board-instruction-trello": "Ebhodini lakho le-Trello, iya ku-'Menu', bese ku-'More', 'Print and Export', 'Export JSON', bese ukopisha umbhalo lovelako.",
   "import-board-instruction-about-errors": "Uma utfola emaphutsa nawungenisa libhodi, ngaletinye tikhatsi kungenisa kuyasebenta, futsi libhodi lisekhasini Lawo Onkhe Emabhodi.",
   "import-trello-json-file": "Lifayela le-Trello .json",
-  "import-trello-zip-file": "Lifayela le-Trello .zip"
+  "import-trello-zip-file": "Lifayela le-Trello .zip",
+  "board-view-group-board": "Libhodi",
+  "board-view-group-calendar": "Likhalenda nesikhatsi",
+  "board-view-group-scrum": "Scrum",
+  "board-view-group-flow": "Kugeleta kweKanban",
+  "board-view-group-overview": "Umbono jikelele",
+  "board-view-group-communication": "Kuchumana nelikhodi"
 }

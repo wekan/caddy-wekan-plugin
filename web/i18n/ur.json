@@ -2350,5 +2350,11 @@
   "import-board-instruction-trello": "اپنے Trello بورڈ میں 'Menu' پر جائیں، پھر 'More'، 'Print and Export'، 'Export JSON'، اور حاصل ہونے والا متن نقل کریں۔",
   "import-board-instruction-about-errors": "اگر بورڈ درآمد کرتے وقت خرابیاں آئیں، تو بعض اوقات درآمد پھر بھی کام کر جاتی ہے، اور بورڈ «تمام بورڈز» صفحے پر موجود ہوتا ہے۔",
   "import-trello-json-file": "Trello کی .json فائل",
-  "import-trello-zip-file": "Trello کی .zip فائل"
+  "import-trello-zip-file": "Trello کی .zip فائل",
+  "board-view-group-board": "بورڈ",
+  "board-view-group-calendar": "کیلنڈر اور وقت",
+  "board-view-group-scrum": "Scrum",
+  "board-view-group-flow": "Kanban بہاؤ",
+  "board-view-group-overview": "جائزہ",
+  "board-view-group-communication": "رابطہ اور کوڈ"
 }

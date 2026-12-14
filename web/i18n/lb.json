@@ -2350,5 +2350,11 @@
   "import-board-instruction-trello": "Gehen Dir in ihrem Trello-Board op 'Menü', dann 'Mehr', 'Drucken un Exportéieren', 'JSON-Export' un kopéieren Dir den dort angezeigten Text",
   "import-board-instruction-about-errors": "Wann Dir beim Importéiere vun enger Tafel Feeler kritt, fonctionnéiert den Import heiansdo trotzdeem, an d'Tafel ass op der Säit \"All Tafelen\".",
   "import-trello-json-file": "Trello-.json-Fichier",
-  "import-trello-zip-file": "Trello-.zip-Fichier"
+  "import-trello-zip-file": "Trello-.zip-Fichier",
+  "board-view-group-board": "Tafel",
+  "board-view-group-calendar": "Kalenner an Zäit",
+  "board-view-group-scrum": "Scrum",
+  "board-view-group-flow": "Kanban-Floss",
+  "board-view-group-overview": "Iwwersiicht",
+  "board-view-group-communication": "Kommunikatioun a Code"
 }

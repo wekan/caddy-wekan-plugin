@@ -2350,5 +2350,11 @@
   "import-board-instruction-trello": "Ebhodini lakho le-Trello, yana ku-'Menu', bese ku-'More', 'Print and Export', 'Export JSON', ukophele umbhalo ophumayo.",
   "import-board-instruction-about-errors": "Nxa uthola amaphutha ngesikhathi ungenisa ibhodi, kwesinye isikhathi ukungenisa kuyasebenza futhi ibhodi litholakala ekhasini lawo wonke amabhodi.",
   "import-trello-json-file": "Ifayela le-Trello .json",
-  "import-trello-zip-file": "Ifayela le-Trello .zip"
+  "import-trello-zip-file": "Ifayela le-Trello .zip",
+  "board-view-group-board": "Ibhodi",
+  "board-view-group-calendar": "Ikhalenda lesikhathi",
+  "board-view-group-scrum": "Scrum",
+  "board-view-group-flow": "Ukugeleza kweKanban",
+  "board-view-group-overview": "Umbono jikelele",
+  "board-view-group-communication": "Ukuxhumana lekhodi"
 }

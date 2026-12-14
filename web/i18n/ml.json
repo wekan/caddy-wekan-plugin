@@ -2350,5 +2350,11 @@
   "import-board-instruction-trello": "നിങ്ങളുടെ Trello ബോർഡിൽ 'Menu', തുടർന്ന് 'More', 'Print and Export', 'Export JSON' എന്നിവയിലേക്ക് പോയി ലഭിക്കുന്ന ടെക്സ്റ്റ് പകർത്തുക.",
   "import-board-instruction-about-errors": "ബോർഡ് ഇറക്കുമതി ചെയ്യുമ്പോൾ പിശകുകൾ ലഭിച്ചാലും ചിലപ്പോൾ ഇറക്കുമതി വിജയിച്ചിട്ടുണ്ടാകും; ബോർഡ് എല്ലാ ബോർഡുകളും പേജിൽ കാണാം.",
   "import-trello-json-file": "Trello .json ഫയൽ",
-  "import-trello-zip-file": "Trello .zip ഫയൽ"
+  "import-trello-zip-file": "Trello .zip ഫയൽ",
+  "board-view-group-board": "ബോർഡ്",
+  "board-view-group-calendar": "കലണ്ടറും സമയവും",
+  "board-view-group-scrum": "Scrum",
+  "board-view-group-flow": "Kanban പ്രവാഹം",
+  "board-view-group-overview": "അവലോകനം",
+  "board-view-group-communication": "ആശയവിനിമയവും കോഡും"
 }

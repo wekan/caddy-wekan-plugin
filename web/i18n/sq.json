@@ -2350,5 +2350,11 @@
   "import-board-instruction-trello": "Në tabelën Trello shko te 'Menu', pastaj 'More', 'Print and Export', 'Export JSON' dhe kopjo tekstin e krijuar.",
   "import-board-instruction-about-errors": "Nëse merr gabime gjatë importimit të tabelës, importimi ndonjëherë përsëri funksionon dhe tabela gjendet në faqen Të gjitha tabelat.",
   "import-trello-json-file": "Skedar .json i Trello",
-  "import-trello-zip-file": "Skedar .zip i Trello"
+  "import-trello-zip-file": "Skedar .zip i Trello",
+  "board-view-group-board": "Tabelë",
+  "board-view-group-calendar": "Kalendari dhe koha",
+  "board-view-group-scrum": "Scrum",
+  "board-view-group-flow": "Rrjedha Kanban",
+  "board-view-group-overview": "Përmbledhje",
+  "board-view-group-communication": "Komunikimi dhe kodi"
 }

@@ -2350,5 +2350,11 @@
   "import-board-instruction-trello": "Minge oma Trello tahvlil menüüsse \"Menüü\", seejärel \"Rohkem\", \"Trüki ja ekspordi\", \"Ekspordi JSON\" ja kopeerige saadud tekst.",
   "import-board-instruction-about-errors": "Kui sa saad vigu importimisel pardal, mõnikord importimine ikka töötab, ja pardal on aadressil Kõik lauad lehekülg.",
   "import-trello-json-file": "Trello .json fail",
-  "import-trello-zip-file": "Trello .zip fail"
+  "import-trello-zip-file": "Trello .zip fail",
+  "board-view-group-board": "Tahvel",
+  "board-view-group-calendar": "Kalender ja aeg",
+  "board-view-group-scrum": "Scrum",
+  "board-view-group-flow": "Kanbani voog",
+  "board-view-group-overview": "Ülevaade",
+  "board-view-group-communication": "Suhtlus ja kood"
 }

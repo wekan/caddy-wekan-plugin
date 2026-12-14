@@ -2350,5 +2350,11 @@
   "import-board-instruction-trello": "Long bot Trello bilong yu, go long 'Menu', bihain 'More', 'Print and Export', 'Export JSON', na kisim kopi bilong rait i kamap.",
   "import-board-instruction-about-errors": "Sapos yu kisim ol rong taim yu kisim bot i kam insait, sampela taim dispela wok i kamap gut yet, na bot i stap long pes bilong olgeta bot.",
   "import-trello-json-file": "Fail .json bilong Trello",
-  "import-trello-zip-file": "Fail .zip bilong Trello"
+  "import-trello-zip-file": "Fail .zip bilong Trello",
+  "board-view-group-board": "Bot",
+  "board-view-group-calendar": "Kalenda na taim",
+  "board-view-group-scrum": "Scrum",
+  "board-view-group-flow": "Wara bilong Kanban",
+  "board-view-group-overview": "Lukluk long olgeta",
+  "board-view-group-communication": "Toktok na kod"
 }

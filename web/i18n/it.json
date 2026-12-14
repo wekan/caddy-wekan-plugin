@@ -2350,5 +2350,11 @@
   "import-board-instruction-trello": "Nella tua bacheca Trello vai a 'Menu', poi 'Altro', 'Stampa ed esporta', 'Esporta JSON', e copia il testo che compare.",
   "import-board-instruction-about-errors": "Se hai degli errori quando importi una bacheca, qualche volta l'importazione funziona comunque, e la bacheca si trova nella pagina \"Tutte le bacheche\"",
   "import-trello-json-file": "File .json di Trello",
-  "import-trello-zip-file": "File .zip di Trello"
+  "import-trello-zip-file": "File .zip di Trello",
+  "board-view-group-board": "Bacheca",
+  "board-view-group-calendar": "Calendario e tempo",
+  "board-view-group-scrum": "Scrum",
+  "board-view-group-flow": "Flusso Kanban",
+  "board-view-group-overview": "Panoramica",
+  "board-view-group-communication": "Comunicazione e codice"
 }

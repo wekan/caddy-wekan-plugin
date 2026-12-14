@@ -2350,5 +2350,11 @@
   "import-board-instruction-trello": "په خپلې Trello تختې کې 'Menu' ته، بيا 'More'، 'Print and Export' او 'Export JSON' ته لاړ شئ او پايله شوی متن کاپي کړئ.",
   "import-board-instruction-about-errors": "که د تختې د واردولو پر مهال تېروتنې ترلاسه کړئ، کله ناکله واردول بيا هم کار کوي او تخته د ټولو تختو په پاڼه کې وي.",
   "import-trello-json-file": "د Trello .json فايل",
-  "import-trello-zip-file": "د Trello .zip فايل"
+  "import-trello-zip-file": "د Trello .zip فايل",
+  "board-view-group-board": "تخته",
+  "board-view-group-calendar": "جنتري او وخت",
+  "board-view-group-scrum": "Scrum",
+  "board-view-group-flow": "د Kanban جریان",
+  "board-view-group-overview": "عمومي کتنه",
+  "board-view-group-communication": "اړیکې او کوډ"
 }

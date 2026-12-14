@@ -2350,5 +2350,11 @@
   "import-board-instruction-trello": "သင့် Trello ဘုတ်တွင် 'Menu'၊ ထို့နောက် 'More'၊ 'Print and Export'၊ 'Export JSON' သို့သွားပြီး ရလာသောစာသားကို ကူးပါ။",
   "import-board-instruction-about-errors": "ဘုတ်တင်သွင်းစဉ် အမှားများရသော်လည်း တစ်ခါတစ်ရံ တင်သွင်းမှု အလုပ်လုပ်ပြီး ဘုတ်သည် ဘုတ်အားလုံး စာမျက်နှာတွင် ရှိသည်။",
   "import-trello-json-file": "Trello .json ဖိုင်",
-  "import-trello-zip-file": "Trello .zip ဖိုင်"
+  "import-trello-zip-file": "Trello .zip ဖိုင်",
+  "board-view-group-board": "ဘုတ်",
+  "board-view-group-calendar": "ပြက္ခဒိန်နှင့် အချိန်",
+  "board-view-group-scrum": "Scrum",
+  "board-view-group-flow": "Kanban စီးဆင်းမှု",
+  "board-view-group-overview": "ခြုံငုံသုံးသပ်ချက်",
+  "board-view-group-communication": "ဆက်သွယ်ရေးနှင့် ကုဒ်"
 }

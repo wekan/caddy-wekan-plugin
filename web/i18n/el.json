@@ -2350,5 +2350,11 @@
   "import-board-instruction-trello": "Στον πίνακα του Trello, πλοηγηθείτε στο 'Menu', έπειτα 'More', 'Print and Export', 'Export JSON'  και αντιγράψτε το παραχθέν κείμενο.",
   "import-board-instruction-about-errors": "Αν εμφανιστούν σφάλματα κατά την εισαγωγή πίνακα, μερικές φορές η εισαγωγή πετυχαίνει παρ' όλα αυτά, και ο πίνακας βρίσκεται στη σελίδα Όλοι οι πίνακες.",
   "import-trello-json-file": "Αρχείο Trello .json",
-  "import-trello-zip-file": "Αρχείο Trello .zip"
+  "import-trello-zip-file": "Αρχείο Trello .zip",
+  "board-view-group-board": "Πίνακας",
+  "board-view-group-calendar": "Ημερολόγιο και χρόνος",
+  "board-view-group-scrum": "Scrum",
+  "board-view-group-flow": "Ροή Kanban",
+  "board-view-group-overview": "Επισκόπηση",
+  "board-view-group-communication": "Επικοινωνία και κώδικας"
 }

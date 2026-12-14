@@ -2350,5 +2350,11 @@
   "import-board-instruction-trello": "Far á 'Menu' á Trello-talvuni, síðan á 'More', 'Print and Export', 'Export JSON', og avrita tekstin, ið kemur fram.",
   "import-board-instruction-about-errors": "Um tú fært villur við innflyting av talvu, virkar innflytingin viðhvørt kortini, og talvan er á síðuni Allar talvur.",
   "import-trello-json-file": "Trello .json-fíla",
-  "import-trello-zip-file": "Trello .zip-fíla"
+  "import-trello-zip-file": "Trello .zip-fíla",
+  "board-view-group-board": "Talva",
+  "board-view-group-calendar": "Kalendari og tíð",
+  "board-view-group-scrum": "Scrum",
+  "board-view-group-flow": "Kanban-streymur",
+  "board-view-group-overview": "Yvirlit",
+  "board-view-group-communication": "Samskifti og kota"
 }

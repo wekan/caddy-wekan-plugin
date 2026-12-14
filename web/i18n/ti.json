@@ -2350,5 +2350,11 @@
   "import-board-instruction-trello": "ኣብ ሰሌዳ Trello፣ ናብ 'Menu'፣ ድሕሪኡ 'More'፣ 'Print and Export'፣ 'Export JSON' ኪድ፣ ነቲ ዝተረኽበ ጽሑፍ ድማ ቅዳሕ።",
   "import-board-instruction-about-errors": "ሰሌዳ ከተእቱ ከለኻ ጌጋታት እንተረኺብካ፣ ሓደ ሓደ ግዜ ምእታው ገና ይሰርሕ፣ እታ ሰሌዳ ድማ ኣብ ገጽ ኩለን ሰሌዳታት ትርከብ።",
   "import-trello-json-file": "ፋይል Trello .json",
-  "import-trello-zip-file": "ፋይል Trello .zip"
+  "import-trello-zip-file": "ፋይል Trello .zip",
+  "board-view-group-board": "ሰሌዳ",
+  "board-view-group-calendar": "ዓውደ ኣዋርሕን ግዜን",
+  "board-view-group-scrum": "Scrum",
+  "board-view-group-flow": "ፍሰት Kanban",
+  "board-view-group-overview": "ሓፈሻዊ ትሕዝቶ",
+  "board-view-group-communication": "ርክብን ኮድን"
 }

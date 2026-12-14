@@ -2350,5 +2350,11 @@
   "import-board-instruction-trello": "Eka bodo ya wena ya Trello, yana eka 'Menu', kutani 'More', 'Print and Export', 'Export JSON', kutani u kopa tsalwa leri humaka.",
   "import-board-instruction-about-errors": "Loko u kuma swihoxo loko u nghenisa bodo, minkarhi yin'wana ku nghenisa ka ha tirha, naswona bodo yi kumeka eka tluka ra Tibodo Hinkwato.",
   "import-trello-json-file": "Fayili ya Trello .json",
-  "import-trello-zip-file": "Fayili ya Trello .zip"
+  "import-trello-zip-file": "Fayili ya Trello .zip",
+  "board-view-group-board": "Bodo",
+  "board-view-group-calendar": "Khalendara na sikhatsi",
+  "board-view-group-scrum": "Scrum",
+  "board-view-group-flow": "Kugeleta ka Kanban",
+  "board-view-group-overview": "Langutelo hinkwaro",
+  "board-view-group-communication": "Vuhlanganisi na khodi"
 }

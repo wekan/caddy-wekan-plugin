@@ -2350,5 +2350,11 @@
   "import-board-instruction-trello": "Botong ya gago ya Trello, eya go 'Menu', ke moka 'More', 'Print and Export', 'Export JSON', gomme o kopolle sengwalwa seo se tšweletšego.",
   "import-board-instruction-about-errors": "Ge o hwetša diphošo ge o tliša boto, ka dinako tše dingwe go tliša go sa šoma, gomme boto e ba letlakaleng la Diboto ka moka.",
   "import-trello-json-file": "Faele ya Trello ya .json",
-  "import-trello-zip-file": "Faele ya Trello ya .zip"
+  "import-trello-zip-file": "Faele ya Trello ya .zip",
+  "board-view-group-board": "Poto",
+  "board-view-group-calendar": "Khalentara le nako",
+  "board-view-group-scrum": "Scrum",
+  "board-view-group-flow": "Phallo ya Kanban",
+  "board-view-group-overview": "Kakaretšo",
+  "board-view-group-communication": "Poledišano le khoutu"
 }

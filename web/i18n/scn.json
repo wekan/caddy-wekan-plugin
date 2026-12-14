@@ -2350,5 +2350,11 @@
   "import-board-instruction-trello": "Ntâ tua tàvula Trellu vai a 'Menu', poi 'Altro', 'Stampa ed esporta', 'Esporta JSON', e copia lu testo che compare.",
   "import-board-instruction-about-errors": "Se hai dî errori quannu importi na tàvula, qualche volta l'importazzzioni funziona comunque, e la tàvula si trova ntâ pagina \"Tutte li bacheche\"",
   "import-trello-json-file": "Fili .json di Trello",
-  "import-trello-zip-file": "Fili .zip di Trello"
+  "import-trello-zip-file": "Fili .zip di Trello",
+  "board-view-group-board": "Tavula",
+  "board-view-group-calendar": "Calendariu e tempu",
+  "board-view-group-scrum": "Scrum",
+  "board-view-group-flow": "Flussu Kanban",
+  "board-view-group-overview": "Panurámica",
+  "board-view-group-communication": "Cumunicazzioni e còdici"
 }

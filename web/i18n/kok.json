@@ -2350,5 +2350,11 @@
   "import-board-instruction-trello": "तुमच्या Trello फळ्यांत 'Menu', मागीर 'More', 'Print and Export', 'Export JSON' हांगा वचून मेळिल्लो मजकूर नकल करात.",
   "import-board-instruction-about-errors": "फळो आयात करतना चुक्यो आयल्यो तरी केन्ना केन्नाय आयात चालता आनी फळो सगळे फळे पानार दिसता.",
   "import-trello-json-file": "Trello .json फायल",
-  "import-trello-zip-file": "Trello .zip फायल"
+  "import-trello-zip-file": "Trello .zip फायल",
+  "board-view-group-board": "फळो",
+  "board-view-group-calendar": "दिनदर्शिका आनी समय",
+  "board-view-group-scrum": "Scrum",
+  "board-view-group-flow": "कानबान प्रवाह",
+  "board-view-group-overview": "सारांश",
+  "board-view-group-communication": "संवाद आनी कोड"
 }

@@ -2350,5 +2350,11 @@
   "import-board-instruction-trello": "আপনার Trello বোর্ডে 'Menu', তারপর 'More', 'Print and Export', 'Export JSON'-এ যান এবং পাওয়া লেখা অনুলিপি করুন।",
   "import-board-instruction-about-errors": "বোর্ড আমদানিতে ত্রুটি হলেও কখনো আমদানি সফল হয় এবং বোর্ডটি সব বোর্ড পাতায় থাকে।",
   "import-trello-json-file": "Trello .json ফাইল",
-  "import-trello-zip-file": "Trello .zip ফাইল"
+  "import-trello-zip-file": "Trello .zip ফাইল",
+  "board-view-group-board": "বোর্ড",
+  "board-view-group-calendar": "পঞ্জিকা ও সময়",
+  "board-view-group-scrum": "Scrum",
+  "board-view-group-flow": "কানবান প্রবাহ",
+  "board-view-group-overview": "সংক্ষিপ্ত বিবরণ",
+  "board-view-group-communication": "যোগাযোগ ও কোড"
 }

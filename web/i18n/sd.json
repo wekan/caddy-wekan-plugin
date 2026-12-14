@@ -2350,5 +2350,11 @@
   "import-board-instruction-trello": "پنهنجي Trello بورڊ ۾ 'Menu'، پوءِ 'More'، 'Print and Export'، 'Export JSON' ڏانهن وڃو ۽ نتيجي وارو متن نقل ڪريو.",
   "import-board-instruction-about-errors": "بورڊ درآمد ڪرڻ وقت غلطيون اچن ته ڪڏهن درآمد پوءِ به ڪم ڪري ٿي ۽ بورڊ سڀ بورڊ صفحي تي هوندو.",
   "import-trello-json-file": "Trello .json فائيل",
-  "import-trello-zip-file": "Trello .zip فائيل"
+  "import-trello-zip-file": "Trello .zip فائيل",
+  "board-view-group-board": "بورڊ",
+  "board-view-group-calendar": "ڪئلينڊر ۽ وقت",
+  "board-view-group-scrum": "Scrum",
+  "board-view-group-flow": "ڪانبان وهڪرو",
+  "board-view-group-overview": "جائزو",
+  "board-view-group-communication": "رابطو ۽ ڪوڊ"
 }

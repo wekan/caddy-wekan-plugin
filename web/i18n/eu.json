@@ -2350,5 +2350,11 @@
   "import-board-instruction-trello": "Zure Trello arbelean, aukeratu 'Menu\", 'More', 'Print and Export', 'Export JSON', eta kopiatu jasotako testua hemen.",
   "import-board-instruction-about-errors": "Arbela inportatzerakoan erroreak jasotzen badituzu, batzuetan inportatzeak funtzionatzen du oraindik, eta arbele Arbela guztiak orrialdean dago.",
   "import-trello-json-file": "Trello .json fitxategia",
-  "import-trello-zip-file": "Trello .zip fitxategia"
+  "import-trello-zip-file": "Trello .zip fitxategia",
+  "board-view-group-board": "Arbela",
+  "board-view-group-calendar": "Egutegia eta denbora",
+  "board-view-group-scrum": "Scrum",
+  "board-view-group-flow": "Kanban fluxua",
+  "board-view-group-overview": "Ikuspegi orokorra",
+  "board-view-group-communication": "Komunikazioa eta kodea"
 }

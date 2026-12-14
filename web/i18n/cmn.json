@@ -2350,5 +2350,11 @@
   "import-board-instruction-trello": "在你的 Trello 看板中，依次选择“菜单”（Menu）、“更多”（More）、“打印和导出”（Print and Export）、“导出 JSON”（Export JSON），然后复制生成的文本。",
   "import-board-instruction-about-errors": "如果导入板卡时出现错误，有时导入仍然有效，并且板卡位于“所有板卡”页面。",
   "import-trello-json-file": "Trello .json 文件",
-  "import-trello-zip-file": "Trello .zip 文件"
+  "import-trello-zip-file": "Trello .zip 文件",
+  "board-view-group-board": "看板",
+  "board-view-group-calendar": "日历和时间",
+  "board-view-group-scrum": "Scrum",
+  "board-view-group-flow": "看板流程",
+  "board-view-group-overview": "概览",
+  "board-view-group-communication": "沟通与代码"
 }

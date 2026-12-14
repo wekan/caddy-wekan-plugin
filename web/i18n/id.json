@@ -2350,5 +2350,11 @@
   "import-board-instruction-trello": "Di panel Trello anda, ke 'Menu', terus 'More', 'Print and Export','Export JSON', dan salin hasilnya",
   "import-board-instruction-about-errors": "Jika Anda mendapatkan kesalahan saat mengimpor papan, terkadang impor tetap berhasil, dan papan ada di halaman Semua Papan.",
   "import-trello-json-file": "File .json Trello",
-  "import-trello-zip-file": "File .zip Trello"
+  "import-trello-zip-file": "File .zip Trello",
+  "board-view-group-board": "Papan",
+  "board-view-group-calendar": "Kalender dan waktu",
+  "board-view-group-scrum": "Scrum",
+  "board-view-group-flow": "Aliran Kanban",
+  "board-view-group-overview": "Ikhtisar",
+  "board-view-group-communication": "Komunikasi dan kode"
 }

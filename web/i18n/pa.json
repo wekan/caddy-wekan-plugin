@@ -2350,5 +2350,11 @@
   "import-board-instruction-trello": "ਆਪਣੇ ਟ੍ਰੇਲੋ ਬੋਰਡ ਵਿੱਚ, 'ਮੇਨੂ' 'ਤੇ ਜਾਓ, ਫਿਰ 'ਹੋਰ', 'ਪ੍ਰਿੰਟ ਅਤੇ ਐਕਸਪੋਰਟ', 'ਜੇਐਸਓਐਨ ਐਕਸਪੋਰਟ ਕਰੋ', ਅਤੇ ਨਤੀਜੇ ਵਾਲੇ ਟੈਕਸਟ ਨੂੰ ਕਾਪੀ ਕਰੋ।",
   "import-board-instruction-about-errors": "ਜੇਕਰ ਤੁਹਾਨੂੰ ਬੋਰਡ ਆਯਾਤ ਕਰਨ ਵੇਲੇ ਗਲਤੀਆਂ ਮਿਲਦੀਆਂ ਹਨ, ਤਾਂ ਕਈ ਵਾਰ ਆਯਾਤ ਕਰਨਾ ਅਜੇ ਵੀ ਕੰਮ ਕਰਦਾ ਹੈ, ਅਤੇ ਬੋਰਡ ਸਾਰੇ ਬੋਰਡ ਪੰਨੇ 'ਤੇ ਹੈ।",
   "import-trello-json-file": "Trello .json ਫਾਈਲ",
-  "import-trello-zip-file": "Trello .zip ਫਾਈਲ"
+  "import-trello-zip-file": "Trello .zip ਫਾਈਲ",
+  "board-view-group-board": "ਬੋਰਡ",
+  "board-view-group-calendar": "ਕੈਲੰਡਰ ਅਤੇ ਸਮਾਂ",
+  "board-view-group-scrum": "Scrum",
+  "board-view-group-flow": "Kanban ਵਹਾਅ",
+  "board-view-group-overview": "ਸੰਖੇਪ ਜਾਣਕਾਰੀ",
+  "board-view-group-communication": "ਸੰਚਾਰ ਅਤੇ ਕੋਡ"
 }

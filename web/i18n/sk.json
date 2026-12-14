@@ -2350,5 +2350,11 @@
   "import-board-instruction-trello": "Na svojej nástenke Trello otvorte «Menu», potom «More», «Print and Export», «Export JSON» a skopírujte výsledný text.",
   "import-board-instruction-about-errors": "Ak sa pri importe nástenky objavia chyby, import niekedy napriek tomu funguje a nástenka je na stránke Všetky nástenky.",
   "import-trello-json-file": "Súbor Trello .json",
-  "import-trello-zip-file": "Súbor Trello .zip"
+  "import-trello-zip-file": "Súbor Trello .zip",
+  "board-view-group-board": "Nástenka",
+  "board-view-group-calendar": "Kalendár a čas",
+  "board-view-group-scrum": "Scrum",
+  "board-view-group-flow": "Tok Kanban",
+  "board-view-group-overview": "Prehľad",
+  "board-view-group-communication": "Komunikácia a kód"
 }

@@ -7,6 +7,8 @@ template.js-pop-over-template(data-pop="board-view", data-title="{{t $.L `board-
   .content
     ul.pop-over-list
       each v in .Views
+        if .Group
+          li.board-view-group-heading {{.Group}}
         li
           a.js-board-view-entry(class="{{.Class}}", href="{{.URL}}")
             i.fa(class="{{.Icon}}")

@@ -2350,5 +2350,11 @@
   "import-board-instruction-trello": "En tia tabella Trello, ir a 'Menu', lura 'Dapli', 'Stampar ed exportar', 'Exportar JSON', e copiar il text che cumpara.",
   "import-board-instruction-about-errors": "Sche ti survegnas sbagls durant l’import d’ina tabella, funcziuna l’import mintgatant tuttina e la tabella sa chatta sin la pagina da tut las tabellas.",
   "import-trello-json-file": "Datoteca .json da Trello",
-  "import-trello-zip-file": "Datoteca .zip da Trello"
+  "import-trello-zip-file": "Datoteca .zip da Trello",
+  "board-view-group-board": "Tabella",
+  "board-view-group-calendar": "Calendari e temp",
+  "board-view-group-scrum": "Scrum",
+  "board-view-group-flow": "Flux Kanban",
+  "board-view-group-overview": "Survista",
+  "board-view-group-communication": "Communicaziun e code"
 }

@@ -2350,5 +2350,11 @@
   "import-board-instruction-trello": "I do chlár Trello, téigh chuig 'Menu', ansin 'More', 'Print and Export', 'Export JSON', agus cóipeáil an téacs a fhaightear.",
   "import-board-instruction-about-errors": "Má fhaigheann tú earráidí agus clár á iompórtáil, uaireanta oibríonn an t-iompórtáil fós agus bíonn an clár ar leathanach Gach Clár.",
   "import-trello-json-file": "Comhad .json Trello",
-  "import-trello-zip-file": "Comhad .zip Trello"
+  "import-trello-zip-file": "Comhad .zip Trello",
+  "board-view-group-board": "Clár",
+  "board-view-group-calendar": "Féilire agus am",
+  "board-view-group-scrum": "Scrum",
+  "board-view-group-flow": "Sreabhadh Kanban",
+  "board-view-group-overview": "Forbhreathnú",
+  "board-view-group-communication": "Cumarsáid agus cód"
 }

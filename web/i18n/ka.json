@@ -2350,5 +2350,11 @@
   "import-board-instruction-trello": "თქვენს Trello დაფაზე, შედით \"მენიუ\"-ში, შემდეგ დააკლიკეთ \"მეტი\", \"ამოპრინტერება და ექსპორტი\",  \"JSON-ის ექსპორტი\" და დააკოპირეთ შედეგი.",
   "import-board-instruction-about-errors": "თუ დაფის შემოტანისას შეცდომებს იღებთ, ზოგჯერ შემოტანა მაინც მუშაობს და დაფა ყველა დაფის გვერდზეა.",
   "import-trello-json-file": "Trello .json ფაილი",
-  "import-trello-zip-file": "Trello .zip ფაილი"
+  "import-trello-zip-file": "Trello .zip ფაილი",
+  "board-view-group-board": "დაფა",
+  "board-view-group-calendar": "კალენდარი და დრო",
+  "board-view-group-scrum": "Scrum",
+  "board-view-group-flow": "Kanban ნაკადი",
+  "board-view-group-overview": "მიმოხილვა",
+  "board-view-group-communication": "კომუნიკაცია და კოდი"
 }

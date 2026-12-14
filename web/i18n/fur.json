@@ -2350,5 +2350,11 @@
   "import-board-instruction-trello": "Nella tua taule Trello vai a 'Menu', poi 'Altro', 'Stampa ed espuarte', 'Espuarte JSON', e copie il testo che compare.",
   "import-board-instruction-about-errors": "Se tu âs degli errori quando importi una taule, qualche volta l'impuartezione funziona comunque, e la taule si trova nella pagina \"Dutis le taulis\"",
   "import-trello-json-file": "File .json di Trello",
-  "import-trello-zip-file": "File .zip di Trello"
+  "import-trello-zip-file": "File .zip di Trello",
+  "board-view-group-board": "Taule",
+  "board-view-group-calendar": "Calendari e timp",
+  "board-view-group-scrum": "Scrum",
+  "board-view-group-flow": "Flus Kanban",
+  "board-view-group-overview": "Panoramiche",
+  "board-view-group-communication": "Comunicazion e codiç"
 }

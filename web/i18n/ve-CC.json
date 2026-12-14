@@ -2350,5 +2350,11 @@
   "import-board-instruction-trello": "Inte el to quadro Trello, va a 'Menu', po a 'More', 'Print and Export', 'Export JSON', e copia el testo che vien fora.",
   "import-board-instruction-about-errors": "Se te gà erori inportando un quadro, a volte ła inportasion ła funsiona istesso e el quadro el xe inte ła pàjina de tuti i quadri.",
   "import-trello-json-file": "Fił .json de Trello",
-  "import-trello-zip-file": "Fił .zip de Trello"
+  "import-trello-zip-file": "Fił .zip de Trello",
+  "board-view-group-board": "Quadro",
+  "board-view-group-calendar": "Calendario e tenpo",
+  "board-view-group-scrum": "Scrum",
+  "board-view-group-flow": "Fluso Kanban",
+  "board-view-group-overview": "Panoràmega",
+  "board-view-group-communication": "Comunicasion e còdexe"
 }

@@ -2350,5 +2350,11 @@
   "import-board-instruction-trello": "Bak papan Trello droeneueh, buka 'Menu', lheueh nyan 'More', 'Print and Export', 'Export JSON', ngon salin teks hasil jih.",
   "import-board-instruction-about-errors": "Meunyoe na salah watèe impor papan, kadang impor mantong jeuet, ngön papan na bak laman Mandum Papan.",
   "import-trello-json-file": "Fail .json Trello",
-  "import-trello-zip-file": "Fail .zip Trello"
+  "import-trello-zip-file": "Fail .zip Trello",
+  "board-view-group-board": "Papan",
+  "board-view-group-calendar": "Almanak ngon watèe",
+  "board-view-group-scrum": "Scrum",
+  "board-view-group-flow": "Aliran Kanban",
+  "board-view-group-overview": "Gambaran umum",
+  "board-view-group-communication": "Meucurito ngon kode"
 }

@@ -2350,5 +2350,11 @@
   "import-board-instruction-trello": "Mubhodhi rako reTrello, enda ku'Menu', wozoti 'More', 'Print and Export', 'Export JSON', wotora mashoko anobuda.",
   "import-board-instruction-about-errors": "Kana ukawana zvikanganiso pakupinza bhodhi, dzimwe nguva kupinza kunenge kwakabudirira, uye bhodhi riri papeji reMabhodhi ese.",
   "import-trello-json-file": "Trello .json faira",
-  "import-trello-zip-file": "Trello .zip faira"
+  "import-trello-zip-file": "Trello .zip faira",
+  "board-view-group-board": "Bhodhi",
+  "board-view-group-calendar": "Karenda nenguva",
+  "board-view-group-scrum": "Scrum",
+  "board-view-group-flow": "Kuyerera kweKanban",
+  "board-view-group-overview": "Pfupiso",
+  "board-view-group-communication": "Kutaurirana nekodhi"
 }

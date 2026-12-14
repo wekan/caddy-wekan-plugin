@@ -2350,5 +2350,11 @@
   "import-board-instruction-trello": "Trello panonuzda 'Menü'ye gidip 'Daha fazlası'na tıklayın, ardından 'Yazdır ve Çıktı Al'ı seçip 'JSON biçiminde çıktı al' diyerek çıkan metni buraya kopyalayın.",
   "import-board-instruction-about-errors": "Panoyu içe aktarırken hata alıyorsanız, içe alma hala devam ediyor olabilir ya da Tüm Panolar sayfasında yer alıyor olabilir.",
   "import-trello-json-file": "Trello .json dosyası",
-  "import-trello-zip-file": "Trello .zip dosyası"
+  "import-trello-zip-file": "Trello .zip dosyası",
+  "board-view-group-board": "Pano",
+  "board-view-group-calendar": "Takvim ve zaman",
+  "board-view-group-scrum": "Scrum",
+  "board-view-group-flow": "Kanban akışı",
+  "board-view-group-overview": "Genel bakış",
+  "board-view-group-communication": "İletişim ve kod"
 }

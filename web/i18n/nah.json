@@ -2350,5 +2350,11 @@
   "import-board-instruction-trello": "Ipan moTrello huapalli, xiyauh 'Menu', niman 'More', 'Print and Export', 'Export JSON', ihuan xiccopina tlahtolli monextic.",
   "import-board-instruction-about-errors": "Intla tiquittaz ahcuallotin ihcuac ticcalaquia huapalli, quemman calaquiliztli tequiti ihuan huapalli cah ipan Nochi Huapaltin amatl.",
   "import-trello-json-file": "Trello .json archivo",
-  "import-trello-zip-file": "Trello .zip archivo"
+  "import-trello-zip-file": "Trello .zip archivo",
+  "board-view-group-board": "Huapalli",
+  "board-view-group-calendar": "Tonalamatl ihuan tonalli",
+  "board-view-group-scrum": "Scrum",
+  "board-view-group-flow": "Kanban ohtli",
+  "board-view-group-overview": "Nochi tlachiyaliztli",
+  "board-view-group-communication": "Nenotzaliztli ihuan tlahtolmachiyotl"
 }

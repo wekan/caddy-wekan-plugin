@@ -2350,5 +2350,11 @@
   "import-board-instruction-trello": "No seu quadro do Trello, vá em 'Menu', depois em 'Mais', 'Imprimir e Exportar', 'Exportar JSON', e copie o texto resultante.",
   "import-board-instruction-about-errors": "Se receber erros ao importar o quadro, às vezes a importação ainda funciona e o quadro está na página Todos os Quadros.",
   "import-trello-json-file": "Ficheiro .json do Trello",
-  "import-trello-zip-file": "Ficheiro .zip do Trello"
+  "import-trello-zip-file": "Ficheiro .zip do Trello",
+  "board-view-group-board": "Quadro",
+  "board-view-group-calendar": "Calendário e tempo",
+  "board-view-group-scrum": "Scrum",
+  "board-view-group-flow": "Fluxo Kanban",
+  "board-view-group-overview": "Visão geral",
+  "board-view-group-communication": "Comunicação e código"
 }

@@ -2350,5 +2350,11 @@
   "import-board-instruction-trello": "Trello تاختىڭىزدا «تىزىملىك» ، ئاندىن «تېخىمۇ كۆپ» ، «بېسىش ۋە چىقىرىش» ، «JSON نى چىقىرىش» قا كىرىپ ، ھاسىل بولغان تېكىستنى كۆچۈرۈڭ.",
   "import-board-instruction-about-errors": "ئەگەر تاختا ئەكىرىشتە خاتالىق كۆرۈلسە ، بەزىدە ئىمپورت قىلىش يەنىلا ئىشلەيدۇ ، تاختاي بارلىق تاختاي بېتىدە.",
   "import-trello-json-file": "Trello .json ھۆججىتى",
-  "import-trello-zip-file": "Trello .zip ھۆججىتى"
+  "import-trello-zip-file": "Trello .zip ھۆججىتى",
+  "board-view-group-board": "تاختا",
+  "board-view-group-calendar": "كالېندار ۋە ۋاقىت",
+  "board-view-group-scrum": "Scrum",
+  "board-view-group-flow": "Kanban ئېقىمى",
+  "board-view-group-overview": "ئومۇمىي كۆرۈنۈش",
+  "board-view-group-communication": "ئالاقە ۋە كود"
 }

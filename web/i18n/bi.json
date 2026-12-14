@@ -2350,5 +2350,11 @@
   "import-board-instruction-trello": "Long bod blong Trello blong yu, go long 'Menu', afta 'More', 'Print and Export', 'Export JSON', mo kopiem teks we i kamaot.",
   "import-board-instruction-about-errors": "Sapos yu kasem ol eroa taem yu karem i kam bod, samtaem karem i kam i wok yet, mo bod i stap long pej blong Olgeta Bod.",
   "import-trello-json-file": "Fael .json blong Trello",
-  "import-trello-zip-file": "Fael .zip blong Trello"
+  "import-trello-zip-file": "Fael .zip blong Trello",
+  "board-view-group-board": "Bod",
+  "board-view-group-calendar": "Kalenda mo taem",
+  "board-view-group-scrum": "Scrum",
+  "board-view-group-flow": "Wota blong Kanban",
+  "board-view-group-overview": "Lukluk long evri samting",
+  "board-view-group-communication": "Toktok mo kod"
 }

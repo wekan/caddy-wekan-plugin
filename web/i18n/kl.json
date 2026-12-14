@@ -2350,5 +2350,11 @@
   "import-board-instruction-trello": "Trello-mi ilisarnaatini 'Menu'-mut, taava 'More'-mut, 'Print and Export'-imut, 'Export JSON'-imut ingerlaarit, allagarlu pilersinneqartoq kopieruk.",
   "import-board-instruction-about-errors": "Ilisarnaammik eqqussinermi kukkunerit takukkit, eqqussineq ilaannikkut suli iluatsissinnaavoq ilisarnaallu Ilisarnaatit tamarmik qupperneranniilluni.",
   "import-trello-json-file": "Trello .json-fil",
-  "import-trello-zip-file": "Trello .zip-fil"
+  "import-trello-zip-file": "Trello .zip-fil",
+  "board-view-group-board": "Ilisarnaat",
+  "board-view-group-calendar": "Ullorsiut piffissarlu",
+  "board-view-group-scrum": "Scrum",
+  "board-view-group-flow": "Kanban kuuttoq",
+  "board-view-group-overview": "Takussutissaq tamakkiisoq",
+  "board-view-group-communication": "Attaveqarneq kodilu"
 }

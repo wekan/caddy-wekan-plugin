@@ -2350,5 +2350,11 @@
   "import-board-instruction-trello": "तुमच्या Trello फलकात 'Menu', नंतर 'More', 'Print and Export', 'Export JSON' येथे जा आणि तयार झालेला मजकूर कॉपी करा.",
   "import-board-instruction-about-errors": "फलक आयात करताना त्रुटी आल्या तरी कधीकधी आयात कार्य करते आणि फलक सर्व फलक पृष्ठावर दिसतो.",
   "import-trello-json-file": "Trello .json फाइल",
-  "import-trello-zip-file": "Trello .zip फाइल"
+  "import-trello-zip-file": "Trello .zip फाइल",
+  "board-view-group-board": "फलक",
+  "board-view-group-calendar": "दिनदर्शिका आणि वेळ",
+  "board-view-group-scrum": "Scrum",
+  "board-view-group-flow": "कानबान प्रवाह",
+  "board-view-group-overview": "आढावा",
+  "board-view-group-communication": "संवाद आणि कोड"
 }

@@ -2350,5 +2350,11 @@
   "import-board-instruction-trello": "Dalam papan Trello anda, pergi ke 'Menu', kemudian 'More', 'Print and Export', 'Export JSON', dan salin teks yang terhasil.",
   "import-board-instruction-about-errors": "Jika anda mendapat ralat semasa mengimport papan, kadangkala import masih berjaya, dan papan berada di halaman Semua Papan.",
   "import-trello-json-file": "Fail .json Trello",
-  "import-trello-zip-file": "Fail .zip Trello"
+  "import-trello-zip-file": "Fail .zip Trello",
+  "board-view-group-board": "Papan",
+  "board-view-group-calendar": "Kalendar dan masa",
+  "board-view-group-scrum": "Scrum",
+  "board-view-group-flow": "Aliran Kanban",
+  "board-view-group-overview": "Gambaran keseluruhan",
+  "board-view-group-communication": "Komunikasi dan kod"
 }

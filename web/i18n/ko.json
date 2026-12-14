@@ -2350,5 +2350,11 @@
   "import-board-instruction-trello": "Trello 게시판에서 'Menu' -> 'More' -> 'Print and Export', 'Export JSON' 선택하여 텍스트 결과값 복사",
   "import-board-instruction-about-errors": "보드를 가져올 때 오류가 나더라도 가져오기가 성공하는 경우가 있으며, 그 보드는 전체 보드 페이지에 있습니다.",
   "import-trello-json-file": "Trello .json 파일",
-  "import-trello-zip-file": "Trello .zip 파일"
+  "import-trello-zip-file": "Trello .zip 파일",
+  "board-view-group-board": "보드",
+  "board-view-group-calendar": "달력과 시간",
+  "board-view-group-scrum": "스크럼",
+  "board-view-group-flow": "칸반 흐름",
+  "board-view-group-overview": "개요",
+  "board-view-group-communication": "커뮤니케이션과 코드"
 }

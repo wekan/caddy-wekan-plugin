@@ -2350,5 +2350,11 @@
   "import-board-instruction-trello": "In your Trello board, go to 'Menu', then 'More', 'Print and Export', 'Export JSON', and copy the resulting text.",
   "import-board-instruction-about-errors": "If you get errors when importing board, sometimes importing still works, and board is at All Boards page.",
   "import-trello-json-file": "Trello .json file",
-  "import-trello-zip-file": "Trello .zip file"
+  "import-trello-zip-file": "Trello .zip file",
+  "board-view-group-board": "Board",
+  "board-view-group-calendar": "Calendar and time",
+  "board-view-group-scrum": "Scrum",
+  "board-view-group-flow": "Kanban flow",
+  "board-view-group-overview": "Overview",
+  "board-view-group-communication": "Communication and code"
 }

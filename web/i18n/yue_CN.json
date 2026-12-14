@@ -2350,5 +2350,11 @@
   "import-board-instruction-trello": "在 Trello 看板中，前往“選單”，然後依序選擇“更多”、“列印和匯出”、“匯出 JSON”，然後複製產生的文字。",
   "import-board-instruction-about-errors": "如果匯入看板時發生錯誤，有時匯入仍然成功，而看板會喺「所有看板」頁面度。",
   "import-trello-json-file": "Trello .json 文件",
-  "import-trello-zip-file": "Trello .zip 文件"
+  "import-trello-zip-file": "Trello .zip 文件",
+  "board-view-group-board": "看板",
+  "board-view-group-calendar": "日曆同時間",
+  "board-view-group-scrum": "Scrum",
+  "board-view-group-flow": "Kanban 流程",
+  "board-view-group-overview": "概覽",
+  "board-view-group-communication": "溝通同代碼"
 }

@@ -2350,5 +2350,11 @@
   "import-board-instruction-trello": "لە تەختەی Trello، بچۆ بۆ 'Menu'، پاشان 'More'، 'Print and Export'، 'Export JSON' و دەقە ئەنجامدراوەکە کۆپی بکە.",
   "import-board-instruction-about-errors": "ئەگەر لە هاوردەکردنی تەختە هەڵەت بینی، هەندێک جار هاوردەکردن هەر کار دەکات و تەختەکە لە پەڕەی هەموو تەختەکانە.",
   "import-trello-json-file": "فایلی .jsonی Trello",
-  "import-trello-zip-file": "فایلی .zipی Trello"
+  "import-trello-zip-file": "فایلی .zipی Trello",
+  "board-view-group-board": "تەختە",
+  "board-view-group-calendar": "ڕۆژژمێر و کات",
+  "board-view-group-scrum": "Scrum",
+  "board-view-group-flow": "لێشاوی کانبان",
+  "board-view-group-overview": "تێڕوانینی گشتی",
+  "board-view-group-communication": "پەیوەندی و کۆد"
 }

@@ -2350,5 +2350,11 @@
   "import-board-instruction-trello": "i kāu kalelalo papa, ko i 'menu, kena 'mole, 'palinaka a ekapolaka, 'hoʻokuʻu aku JSON', a kope ka lekulakinaka kikokikona.",
   "import-board-instruction-about-errors": "ipa ʻoe keka nā hewa wahena imapolakinaka papa, komekimeka imapolakinaka kakilala wolakaka, a papa he ma naā papa he pau ʻaoʻao.",
   "import-trello-json-file": "kalelalo .kakona waihona",
-  "import-trello-zip-file": "kalelalo .kipa waihona"
+  "import-trello-zip-file": "kalelalo .kipa waihona",
+  "board-view-group-board": "Papa",
+  "board-view-group-calendar": "ʻAlemanaka a me ka manawa",
+  "board-view-group-scrum": "Scrum",
+  "board-view-group-flow": "Kahe Kanban",
+  "board-view-group-overview": "Nānā ākea",
+  "board-view-group-communication": "Kamaʻilio a me ke kuhi"
 }

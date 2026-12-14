@@ -2350,5 +2350,11 @@
   "import-board-instruction-trello": "I lau laupapa Trello, alu i le 'Menu', sosoo ai ma le 'More', 'Print and Export', 'Export JSON', ma kopi le tusitusiga e maua.",
   "import-board-instruction-about-errors": "Afai e maua ni sese a o faaulu le laupapa, o nisi taimi e galue pea le faauluina, ma o loo iai le laupapa i le itulau Laupapa Uma.",
   "import-trello-json-file": "Faila Trello .json",
-  "import-trello-zip-file": "Faila Trello .zip"
+  "import-trello-zip-file": "Faila Trello .zip",
+  "board-view-group-board": "Laupapa",
+  "board-view-group-calendar": "Kalena ma taimi",
+  "board-view-group-scrum": "Scrum",
+  "board-view-group-flow": "Tafega Kanban",
+  "board-view-group-overview": "Aotelega",
+  "board-view-group-communication": "Fesootaiga ma tulafono faapolokalame"
 }

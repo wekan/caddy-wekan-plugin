@@ -2350,5 +2350,11 @@
   "import-board-instruction-trello": "Sa iyong Trello pisara, go sa 'Talaan', then 'Higit pa', 'Print at I-export', 'I-export JSON', at kopyahin the resulting teksto.",
   "import-board-instruction-about-errors": "Kung ikaw get mga error kapag importing pisara, sometimes importing still works, at pisara ay sa Lahat pisaras pahina.",
   "import-trello-json-file": "JSON talaksan ng Trello",
-  "import-trello-zip-file": "ZIP talaksan ng Trello"
+  "import-trello-zip-file": "ZIP talaksan ng Trello",
+  "board-view-group-board": "Pisara",
+  "board-view-group-calendar": "Kalendaryo at oras",
+  "board-view-group-scrum": "Scrum",
+  "board-view-group-flow": "Daloy ng Kanban",
+  "board-view-group-overview": "Pangkalahatang-tanaw",
+  "board-view-group-communication": "Komunikasyon at code"
 }

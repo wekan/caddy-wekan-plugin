@@ -2350,5 +2350,11 @@
   "import-board-instruction-trello": "Trello тактаңызда 'Menu', андан кийин 'More', 'Print and Export', 'Export JSON' бөлүмүнө өтүп, алынган текстти көчүрүңүз.",
   "import-board-instruction-about-errors": "Тактаны импорттоодо каталар чыкса да, кээде импорт иштей берет жана такта Бардык такталар барагында болот.",
   "import-trello-json-file": "Trello .json файлы",
-  "import-trello-zip-file": "Trello .zip файлы"
+  "import-trello-zip-file": "Trello .zip файлы",
+  "board-view-group-board": "Такта",
+  "board-view-group-calendar": "Жылнаама жана убакыт",
+  "board-view-group-scrum": "Scrum",
+  "board-view-group-flow": "Канбан агымы",
+  "board-view-group-overview": "Сереп",
+  "board-view-group-communication": "Байланыш жана код"
 }

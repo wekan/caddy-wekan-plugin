@@ -2350,5 +2350,11 @@
   "import-board-instruction-trello": "अपन Trello बोर्डमे 'Menu', फेर 'More', 'Print and Export', 'Export JSON' पर जाउ आ प्राप्त पाठ कॉपी करू।",
   "import-board-instruction-about-errors": "बोर्ड आयातमे त्रुटि एलो पर सेहो कखनो आयात सफल रहैत अछि आ बोर्ड सभ बोर्ड पृष्ठ पर भेटैत अछि।",
   "import-trello-json-file": "Trello .json फाइल",
-  "import-trello-zip-file": "Trello .zip फाइल"
+  "import-trello-zip-file": "Trello .zip फाइल",
+  "board-view-group-board": "पट्ट",
+  "board-view-group-calendar": "कैलेंडर आ समय",
+  "board-view-group-scrum": "Scrum",
+  "board-view-group-flow": "कानबान प्रवाह",
+  "board-view-group-overview": "सिंहावलोकन",
+  "board-view-group-communication": "संवाद आ कोड"
 }

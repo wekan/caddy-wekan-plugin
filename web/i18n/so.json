@@ -2350,5 +2350,11 @@
   "import-board-instruction-trello": "Sabuuraddaada Trello, aad 'Menu', dabadeed 'More', 'Print and Export', 'Export JSON', ka dibna koobi qoraalka soo baxa.",
   "import-board-instruction-about-errors": "Haddii aad khaladaad hesho markaad sabuurad soo dejinayso, mararka qaar soo dejintu weli way shaqaysaa, sabuuradduna waxay ku taal bogga Dhammaan Sabuuradaha.",
   "import-trello-json-file": "Fayl Trello .json ah",
-  "import-trello-zip-file": "Fayl Trello .zip ah"
+  "import-trello-zip-file": "Fayl Trello .zip ah",
+  "board-view-group-board": "Sabuurad",
+  "board-view-group-calendar": "Kalandar iyo waqti",
+  "board-view-group-scrum": "Scrum",
+  "board-view-group-flow": "Qulqulka Kanban",
+  "board-view-group-overview": "Dulmar guud",
+  "board-view-group-communication": "Isgaarsiin iyo kood"
 }
