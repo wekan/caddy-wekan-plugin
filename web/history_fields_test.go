@@ -277,6 +277,7 @@ func TestCardMoveUndo(t *testing.T) {
 // is recorded (entityUpdateOne), and a sub-entity added or removed is
 // recorded (insertRecorded, deleteOneRecorded) - or listed with why.
 var unrecordedEntityWrites = map[string]string{
+	"rules_engine.go:performAction:checklistItems":                "rule completion updates multiple checklist items without individual History rows",
 	"history_undo.go:replayRemovedChecklist:checklists":           "restores a checklist as part of History",
 	"history_undo.go:replayRemovedChecklistItem:checklistItems":   "replays a removed checklist item as part of History",
 	"card_checklist_writes.go:deleteChecklist:checklists":         "records the checklist and its items together after deletion",
@@ -300,7 +301,6 @@ var unrecordedEntityWrites = map[string]string{
 	"board_teams.go:teamLeaveCleanup:lists":                       "a member the teams no longer bring, off the lists' watchers - not a recorded field",
 	"members.go:memberLeavesBoard:lists":                          "a removed member's list watching, not a recorded field",
 	"rule_copy.go:ruleCopyCard:card_comments":                     "a rule's copy, on a card just made",
-	"rules_engine.go:performAction:checklistItems":                "a deleted checklist's items, which go with it - the checklist is the row",
 	"webhooks_out.go:webhookReply:card_comments":                  "a two-way webhook's answer, which has no WeKan user",
 }
 

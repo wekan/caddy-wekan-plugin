@@ -785,12 +785,11 @@ func (s *Server) performAction(ctx context.Context, a bson.M, act bson.M) error 
 		}
 		s.hub.publish(c.BoardID, "board-changed")
 	case "removeChecklist":
-		var cl struct {
-			ID string `bson:"_id"`
-		}
+		var cl bson.M
 		if s.db.Collection("checklists").FindOne(ctx, bson.M{"cardId": c.ID, "title": eq(docString(act, "checklistName"))}).Decode(&cl) == nil {
-			_, _ = s.db.Collection("checklistItems").DeleteMany(ctx, bson.M{"checklistId": cl.ID})
-			_, _ = s.deleteOneRecorded(ctx, docString(a, "userId"), "checklist", bson.M{"_id": cl.ID})
+			if _, err := s.deleteChecklist(ctx, docString(a, "userId"), c, cl); err != nil {
+				return err
+			}
 			s.hub.publish(c.BoardID, "board-changed")
 		}
 	case "addSwimlane":
