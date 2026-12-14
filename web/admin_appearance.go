@@ -4,7 +4,9 @@ import (
 	"go.mongodb.org/mongo-driver/v2/mongo/options"
 	"net/http"
 	"slices"
+	"strconv"
 	"time"
+	"unicode/utf16"
 
 	"go.mongodb.org/mongo-driver/v2/bson"
 )
@@ -13,6 +15,36 @@ type accessibilitySettings struct {
 	Enabled bool
 	Title   string
 	Body    string
+}
+
+type siteAnnouncement struct {
+	ID    string `bson:"_id"`
+	Title string
+	Body  string
+}
+
+func (s *Server) siteAnnouncement(r *http.Request) (string, string) {
+	var notice siteAnnouncement
+	_ = s.db.Collection("announcements").FindOne(r.Context(), bson.M{"enabled": true}).Decode(&notice)
+	if notice.ID == "" || notice.Body == "" {
+		return "", ""
+	}
+	var hash uint32 = 5381
+	for _, code := range utf16.Encode([]rune(notice.ID + " " + notice.Title + " " + notice.Body)) {
+		hash = hash*33 + uint32(code)
+	}
+	return notice.Body, notice.ID + ":" + strconv.FormatUint(uint64(hash), 36)
+}
+
+func (s *Server) dismissSiteAnnouncement(w http.ResponseWriter, r *http.Request, u *User) {
+	_, version := s.siteAnnouncement(r)
+	if version != "" && version == r.FormValue("version") {
+		if err := s.setProfileFields(r, u, bson.M{"profile.dismissedAnnouncementVersion": version}); err != nil {
+			http.Error(w, "Could not dismiss announcement", http.StatusInternalServerError)
+			return
+		}
+	}
+	http.Redirect(w, r, "/", http.StatusSeeOther)
 }
 
 func (s *Server) saveAccessibilitySettings(w http.ResponseWriter, r *http.Request, u *User) {

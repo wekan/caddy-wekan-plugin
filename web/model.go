@@ -147,7 +147,8 @@ type User struct {
 		CalendarSystem string `bson:"calendarSystem,omitempty" json:"calendarSystem,omitempty"`
 		// BoardView and BoardViews are WeKan's profile.boardView - the view
 		// every board shared - and profile.boardViews, a board's own (#4906).
-		BoardView string `bson:"boardView,omitempty" json:"boardView,omitempty"`
+		BoardView                    string `bson:"boardView,omitempty" json:"boardView,omitempty"`
+		DismissedAnnouncementVersion string `bson:"dismissedAnnouncementVersion,omitempty" json:"-"`
 		// DismissedBoardAnnouncements: board id -> the announcement version
 		// the member dismissed (#1566).
 		DismissedBoardAnnouncements map[string]string `bson:"dismissedBoardAnnouncements,omitempty" json:"-"`

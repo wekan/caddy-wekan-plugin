@@ -13,6 +13,9 @@ html(lang="{{.L}}", dir="{{if .Lang.RTL}}rtl{{else}}ltr{{end}}", data-browser-la
     if .SiteAnnouncement
       .announcement.site-announcement(role="status")
         | {{viewer .SiteAnnouncement $.TextPolicy}}
+        form(method="post", action="/announcement/dismiss")
+          input(type="hidden", name="version", value="{{.SiteAnnouncementVersion}}")
+          button.js-dismiss-site-announcement(type="submit") {{t $.L "close"}}
     if .User
       header#header.header-bar
         a.header-all-boards.js-all-boards(href="/", up-follow) {{t $.L "all-boards"}}
