@@ -448,6 +448,7 @@ type Card struct {
 	PomodoroCount                              any      `bson:"pomodoroCount,omitempty" json:"-"`
 	MinicardFlowActive, MinicardPomodoroActive bool     `bson:"-" json:"-"`
 	MinicardFlowCount, MinicardPomodoroCount   int      `bson:"-" json:"-"`
+	ParentIDs                                  []string `bson:"parentIds,omitempty" json:"-"`
 	ParentID                                   string   `bson:"parentId,omitempty" json:"-"`
 	BoardID                                    string   `bson:"boardId" json:"boardId"`
 	ListID                                     string   `bson:"listId" json:"listId"`

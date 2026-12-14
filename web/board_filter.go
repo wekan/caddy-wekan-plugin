@@ -219,7 +219,7 @@ func (f boardFilter) labelSelector() bson.M {
 func (s *Server) boardFilterSelector(ctx context.Context, boardID string, f boardFilter) bson.M {
 	sel := bson.A{bson.M{"boardId": eq(boardID)}, f.labelSelector()}
 	if f.Parent != "" {
-		sel = append(sel, bson.M{"parentId": eq(f.Parent)})
+		sel = append(sel, bson.M{"$or": bson.A{bson.M{"parentId": eq(f.Parent)}, bson.M{"parentIds": eq(f.Parent)}}})
 	}
 	for key, field := range map[string]string{"member": "members", "assignee": "assignees", "creator": "userId"} {
 		var choices bson.A
