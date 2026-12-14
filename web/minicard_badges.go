@@ -80,11 +80,15 @@ func (s *Server) annotateMinicards(ctx context.Context, b *Board, viewer *User, 
 	// No early return when neither shows: the checklists shown on minicards
 	// are their own checklists' choice (showChecklistAtMinicard).
 	cardIDs := bson.A{}
+	coverIDs := bson.A{}
 	people := map[string]bool{}
 	for _, l := range lanes {
 		for _, ll := range l.Lists {
 			for _, c := range ll.Cards {
 				cardIDs = append(cardIDs, c.ID)
+				if showCover && validID(c.CoverID) {
+					coverIDs = append(coverIDs, c.CoverID)
+				}
 				for _, a := range c.Assignees {
 					people[a] = true
 				}
@@ -237,6 +241,22 @@ func (s *Server) annotateMinicards(ctx context.Context, b *Board, viewer *User, 
 			}
 		}
 	}
+	covers := map[string]string{}
+	if len(coverIDs) > 0 {
+		cursor, err := s.db.Collection("attachments").Find(ctx, bson.M{
+			"_id": dbIn(coverIDs), "meta.boardId": eq(b.ID), "deletedAt": nil,
+		})
+		if err == nil {
+			var attachments []Attachment
+			if cursor.All(ctx, &attachments) == nil {
+				for _, attachment := range attachments {
+					if attachment.PreviewKind() == "image" {
+						covers[attachment.ID] = attachment.Meta.CardID
+					}
+				}
+			}
+		}
+	}
 	showChecklistTitle := boardFlag(board, "allowsChecklistTitleOnMinicard", true)
 	checklistDateFormat := ""
 	if boardFlag(board, "allowsChecklistDueDateOnMinicard", false) {
@@ -312,7 +332,7 @@ func (s *Server) annotateMinicards(ctx context.Context, b *Board, viewer *User, 
 				c.MinicardFlowCount = intOf(c.FlowInterruptions)
 				c.MinicardPomodoroCount = intOf(c.PomodoroCount)
 				c.MinicardShowSort = showSort
-				c.MinicardShowCover = showCover
+				c.MinicardShowCover = showCover && covers[c.CoverID] == c.ID
 				c.MinicardCanCollapse = allowCollapse
 				c.MinicardShowRuleButtons = b.AllowsCardButtonsOnMinicard && b.Writable(viewer, "write", c)
 				c.MinicardCanShowMenu = allowMenu && b.Writable(viewer, "write", c)
