@@ -1356,7 +1356,7 @@ func (s *Server) boardPage(w http.ResponseWriter, r *http.Request, u *User) {
 		}
 	}
 	// sidebar.jade: the board's activities, for a board admin.
-	if b.AdminOf(u.ID) {
+	if b.AdminOf(u.ID) && !siteDate.HideBoardActivities {
 		data["BoardActivities"] = s.activityRows(r.Context(), b, bson.M{"boardId": b.ID}, lang, 50)
 	}
 	if id := r.PathValue("card"); validID(id) {
