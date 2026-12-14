@@ -2239,6 +2239,7 @@ func (s *Server) AddCardWith(ctx context.Context, b *Board, u *User, listID, swi
 		Members: []string{}, Assignees: []string{}, LabelIDs: []string{}, CardNumber: number,
 		Type: "cardType-card", CreatedAt: time.Now().UTC(),
 		Sort: s.nextSort(ctx, "cards", bson.M{"boardId": b.ID, "listId": eq(listID), "swimlaneId": eq(swimlaneID)})}
+	c.ListEnteredAt = c.CreatedAt
 	if sort, ok := extra["sort"].(float64); ok {
 		c.Sort = sort
 		extra = maps.Clone(extra)
