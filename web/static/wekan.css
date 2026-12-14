@@ -136,6 +136,18 @@ body.desktop-mode .card-details.card-details-collapsed { inset-block-end: auto; 
     break-after: avoid;
   }
 }
+@media (min-width: 801px) {
+  .pop-over[data-popup="cardLabelsPopup"]:has(.js-card-label-item:nth-child(8)) {
+    width: min(42rem, calc(100vw - 2rem));
+  }
+  .pop-over[data-popup="cardLabelsPopup"] .edit-labels-pop-over:has(> :nth-child(8)) {
+    column-count: 2;
+    column-gap: 1.5rem;
+  }
+  .pop-over[data-popup="cardLabelsPopup"] .js-card-label-item {
+    break-inside: avoid;
+  }
+}
 .pop-over-list { list-style: none; margin: 0; padding: 0; }
 .pop-over-list a { display: block; padding: .3em .2em; }
 .pop-over-list-subheading { margin: .5em 0 .2em; }

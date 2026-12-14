@@ -1320,7 +1320,7 @@
   if .Card
     if .CanEditCardLabels
       //- WeKan's cardLabelsPopup: each label of the board, on the card or off.
-      template.js-pop-over-template(data-pop="card-labels", data-title="{{t $.L `cardLabelsPopup-title`}}")
+      template.js-pop-over-template(data-pop="card-labels", data-popup="cardLabelsPopup", data-title="{{t $.L `cardLabelsPopup-title`}}")
         ul.edit-labels-pop-over
           each lb in .CardLabels
             li.js-card-label-item
