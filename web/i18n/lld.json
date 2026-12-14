@@ -1669,6 +1669,8 @@
   "allowNonBoardMembers": "Lascé duc i utënc che ie jic ite",
   "editPokerEndDatePopup-title": "Mudé la data de fin dla votazion dl Planning Poker",
   "deletePokerPopup-title": "Scancelé l planning poker?",
+  "card-edit-voting": "Mudé la votazion",
+  "vote-public": "Mustre chi à votà ce",
   "poker-delete-pop": "L scancelamënt ie definitif. Te pierdes dutes la azions liedes a chësc planning poker.",
   "poker-finish": "Fine",
   "poker-replay": "Inò",

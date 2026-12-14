@@ -1669,6 +1669,8 @@
   "allowNonBoardMembers": "اجازه دادن به همه کاربران وارد شده",
   "editPokerEndDatePopup-title": "تغییر تاریخ پایان رأی‌گیری Planning Poker",
   "deletePokerPopup-title": "planning poker حذف شود؟",
+  "card-edit-voting": "ویرایش رای‌گیری",
+  "vote-public": "نمایش چه کسی به چه رای داده است",
   "poker-delete-pop": "حذف دائمی است. همه اقدامات مرتبط با این planning poker را از دست خواهید داد.",
   "poker-finish": "پایان",
   "poker-replay": "پخش مجدد",

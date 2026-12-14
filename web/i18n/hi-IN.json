@@ -1669,6 +1669,8 @@
   "allowNonBoardMembers": "सभी लॉग इन उपयोगकर्ताओं को अनुमति दें",
   "editPokerEndDatePopup-title": "प्लानिंग पोकर मतदान की समाप्ति तिथि बदलें",
   "deletePokerPopup-title": "प्लानिंग पोकर हटाएँ?",
+  "card-edit-voting": "मतदान संपादित करें",
+  "vote-public": "दिखाएँ कि किसने क्या मतदान किया",
   "poker-delete-pop": "हटाना स्थायी है। इस प्लानिंग पोकर से जुड़ी सभी क्रियाएँ खो जाएँगी।",
   "poker-finish": "समाप्त",
   "poker-replay": "फिर से",

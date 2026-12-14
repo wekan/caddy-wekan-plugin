@@ -1669,6 +1669,8 @@
   "allowNonBoardMembers": "Permete tos les uzeus elodjîs",
   "editPokerEndDatePopup-title": "Candjî l' date di fén do vôtaedje Planning Poker",
   "deletePokerPopup-title": "Disfacer li planning poker?",
+  "card-edit-voting": "Candjî l' vôtaedje",
+  "vote-public": "Mostrer kî a voté kéne",
   "poker-delete-pop": "Li disfaçaedje est po todi. Vos pièrdoz totes les accions raloyeyes a ci planning poker ci.",
   "poker-finish": "Fini",
   "poker-replay": "Riddjouwer",

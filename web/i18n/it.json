@@ -1669,6 +1669,8 @@
   "allowNonBoardMembers": "Consenti tutti gli utenti registrati",
   "editPokerEndDatePopup-title": "Cambia la data di fine votazione del Planning Poker",
   "deletePokerPopup-title": "Eliminare il planning poker?",
+  "card-edit-voting": "Modifica votazione",
+  "vote-public": "Mostrare chi ha votato cosa",
   "poker-delete-pop": "L'eliminazione è permanente. Perderai tutte le azioni associate a questo planning poker.",
   "poker-finish": "Fine",
   "poker-replay": "Ripeti",

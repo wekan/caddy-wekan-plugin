@@ -1669,6 +1669,8 @@
   "allowNonBoardMembers": "Consenti tutti li utenti registrati",
   "editPokerEndDatePopup-title": "Cancia la data di fini dâ vutazzioni dû Planning Poker",
   "deletePokerPopup-title": "Cancellare lu planning poker?",
+  "card-edit-voting": "Cancia votazzzioni",
+  "vote-public": "Ammustrari cu vutau chi cosa",
   "poker-delete-pop": "La cancillazzioni è pirmanenti. Pirdirai tutti l'azzioni assuciati a stu planning poker.",
   "poker-finish": "Fini",
   "poker-replay": "Ripeti arrè",

@@ -1669,6 +1669,8 @@
   "allowNonBoardMembers": "Ceadaich gach cleachdaiche a tha air logadh a-steach",
   "editPokerEndDatePopup-title": "Atharraich ceann-là crìochnachaidh bhòt Planning Poker",
   "deletePokerPopup-title": "Sguab às Planning Poker?",
+  "card-edit-voting": "Deasaich bhòtadh",
+  "vote-public": "Seall cò a bhòt airson dè",
   "poker-delete-pop": "Tha sguabadh às maireannach. Caillidh tu gach gnìomh co-cheangailte ris an Planning Poker seo.",
   "poker-finish": "Crìochnaich",
   "poker-replay": "Cluich a-rithist",

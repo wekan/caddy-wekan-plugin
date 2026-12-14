@@ -1669,6 +1669,8 @@
   "allowNonBoardMembers": "প্রবেশ করা সব ব্যবহারকারীকে অনুমতি দিন",
   "editPokerEndDatePopup-title": "পরিকল্পনা পোকার ভোটের শেষ তারিখ পরিবর্তন করুন",
   "deletePokerPopup-title": "পরিকল্পনা পোকার মুছবেন?",
+  "card-edit-voting": "ভোট সম্পাদনা করুন",
+  "vote-public": "কে কী ভোট দিয়েছে দেখান",
   "poker-delete-pop": "মোছা স্থায়ী। এই পরিকল্পনা পোকারের সঙ্গে যুক্ত সব কার্যকলাপ হারাবেন।",
   "poker-finish": "শেষ করুন",
   "poker-replay": "আবার খেলুন",

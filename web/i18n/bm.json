@@ -1669,6 +1669,8 @@
   "allowNonBoardMembers": "A yamaruya baarakɛla bɛɛ ma minnu donna",
   "editPokerEndDatePopup-title": "Planning Poker woteli laban don yɛlɛma",
   "deletePokerPopup-title": "Planning Poker bɔ?",
+  "card-edit-voting": "Woteli yɛlɛma",
+  "vote-public": "Jira mɔgɔ min ye mun wote",
   "poker-delete-pop": "Bɔli bɛ to yen tuma bɛɛ. I bɛ kɛwale bɛɛ tunun minnu bɛ Planning Poker in na.",
   "poker-finish": "A laban",
   "poker-replay": "A kɛ kokura",

@@ -1669,6 +1669,8 @@
   "allowNonBoardMembers": "Tikai pierakstītajiem lietotājiem",
   "editPokerEndDatePopup-title": "Mainīt plānošanas pokera balsošanas beigu datumu",
   "deletePokerPopup-title": "Vai dzēst plānošanas pokeru?",
+  "card-edit-voting": "Balsošana",
+  "vote-public": "Rādīt par ko katrs balsoja",
   "poker-delete-pop": "Dzēšana ir neatgriezeniska. Jūs zaudēsiet visas ar šo plānošanas pokeru saistītās darbības.",
   "poker-finish": "Pabeigt",
   "poker-replay": "Atkārtot",

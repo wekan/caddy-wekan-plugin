@@ -1669,6 +1669,8 @@
   "allowNonBoardMembers": "Permet a tots els usuaris registrats",
   "editPokerEndDatePopup-title": "Canvia la data de finalització de la votació de Planning Poker",
   "deletePokerPopup-title": "Vols suprimir el pòquer de planificació?",
+  "card-edit-voting": "Edita votació",
+  "vote-public": "Mostra qui ha votat que",
   "poker-delete-pop": "La supressió és permanent. Perdràs totes les accions associades amb aquest pòquer de planificació.",
   "poker-finish": "Final",
   "poker-replay": "Repetició",

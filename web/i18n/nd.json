@@ -1669,6 +1669,8 @@
   "allowNonBoardMembers": "Vumela bonke abasebenzisi abangenileyo",
   "editPokerEndDatePopup-title": "Tshintsha usuku lokuphela kwevoti ye-Planning Poker",
   "deletePokerPopup-title": "Susa i-Planning Poker?",
+  "card-edit-voting": "Hlela ukuvota",
+  "vote-public": "Bonisa ukuthi ngubani ovotele ini",
   "poker-delete-pop": "Ukususa kungunaphakade. Uzalahlekelwa yizo zonke izenzo ezihlobene lale Planning Poker.",
   "poker-finish": "Qeda",
   "poker-replay": "Phinda udlale",

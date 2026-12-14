@@ -1669,6 +1669,8 @@
   "allowNonBoardMembers": "ყველა შესული მომხმარებლის დაშვება",
   "editPokerEndDatePopup-title": "Planning Poker-ის ხმის მიცემის დასრულების თარიღის შეცვლა",
   "deletePokerPopup-title": "წავშალოთ planning poker?",
+  "card-edit-voting": "კენჭისყრის რედაქტირება",
+  "vote-public": "ვინ როგორ მისცა ხმა",
   "poker-delete-pop": "წაშლა შეუქცევადია. დაკარგავთ ამ planning poker-თან დაკავშირებულ ყველა მოქმედებას.",
   "poker-finish": "დასრულება",
   "poker-replay": "თავიდან",

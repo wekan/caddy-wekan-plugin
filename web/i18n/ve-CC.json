@@ -1669,6 +1669,8 @@
   "allowNonBoardMembers": "Permeti tuti i utenti che i gà fato el acesso",
   "editPokerEndDatePopup-title": "Canbia ła data de fine del voto del Planning Poker",
   "deletePokerPopup-title": "Scancełar el Planning Poker?",
+  "card-edit-voting": "Modìfega ła votasion",
+  "vote-public": "Mostra chi gà votà cossa",
   "poker-delete-pop": "Scancełar el xe definitivo. Te perderè tute łe asion łigà a sto Planning Poker.",
   "poker-finish": "Fine",
   "poker-replay": "Ripeti",

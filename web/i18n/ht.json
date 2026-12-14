@@ -1669,6 +1669,8 @@
   "allowNonBoardMembers": "Pèmèt tout itilizatè ki konekte",
   "editPokerEndDatePopup-title": "Chanje dat fen vòt Planning Poker la",
   "deletePokerPopup-title": "Efase Planning Poker la?",
+  "card-edit-voting": "Modifye vòt",
+  "vote-public": "Montre kiyès ki vote pou kisa",
   "poker-delete-pop": "Efasman pèmanan. Ou pral pèdi tout aksyon ki asosye ak Planning Poker sa a.",
   "poker-finish": "Fini",
   "poker-replay": "Rejwe",

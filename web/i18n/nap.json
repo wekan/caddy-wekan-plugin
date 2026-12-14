@@ -1669,6 +1669,8 @@
   "allowNonBoardMembers": "Permette tutte 'e utiente registrati",
   "editPokerEndDatePopup-title": "Cagna 'a data 'e fine votazione d' 'o Planning Poker",
   "deletePokerPopup-title": "Scancellà 'o planning poker?",
+  "card-edit-voting": "Cagna votazione",
+  "vote-public": "Mostra chi ha vutato che cosa",
   "poker-delete-pop": "L'eliminazione è permanente. Perderai tutte 'e aziune associate a chisto planning poker.",
   "poker-finish": "Fine",
   "poker-replay": "Repete",

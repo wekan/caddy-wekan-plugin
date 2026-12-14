@@ -1669,6 +1669,8 @@
   "allowNonBoardMembers": "লগইন কৰা সকলো ব্যৱহাৰকাৰীক অনুমতি দিয়ক",
   "editPokerEndDatePopup-title": "Planning Poker ভোটৰ শেষ তাৰিখ সলনি কৰক",
   "deletePokerPopup-title": "Planning Poker মচিবনে?",
+  "card-edit-voting": "ভোট সম্পাদনা কৰক",
+  "vote-public": "কোনে কি ভোট দিলে দেখুৱাওক",
   "poker-delete-pop": "মচাটো স্থায়ী। এই Planning Poker ৰ সৈতে জড়িত সকলো কাৰ্য হেৰুৱাব।",
   "poker-finish": "সমাপ্ত কৰক",
   "poker-replay": "পুনৰ খেলক",

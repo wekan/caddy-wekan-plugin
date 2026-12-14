@@ -1669,6 +1669,8 @@
   "allowNonBoardMembers": "السماح لجميع المستخدمين الذين سجلوا الدخول",
   "editPokerEndDatePopup-title": "تغيير تاريخ انتهاء التصويت في بوكر التخطيط",
   "deletePokerPopup-title": "حذف بوكر التخطيط؟",
+  "card-edit-voting": "تعديل التصويت",
+  "vote-public": "عرض خيارات التصويت لكل شخص",
   "poker-delete-pop": "الحذف نهائي. ستفقد جميع الإجراءات المرتبطة ببوكر التخطيط هذا.",
   "poker-finish": "إنهاء",
   "poker-replay": "إعادة",

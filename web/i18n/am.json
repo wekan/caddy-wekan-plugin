@@ -1669,6 +1669,8 @@
   "allowNonBoardMembers": "ሁሉንም የገቡ ተጠቃሚዎች ፍቀድ",
   "editPokerEndDatePopup-title": "የእቅድ ፖከር ድምፅ መስጫ ማብቂያ ቀን ቀይር",
   "deletePokerPopup-title": "የእቅድ ፖከሩን መሰረዝ?",
+  "card-edit-voting": "ድምፅ መስጠትን አርትዕ",
+  "vote-public": "ማን ምን እንደመረጠ አሳይ",
   "poker-delete-pop": "መሰረዝ ቋሚ ነው። ከዚህ የእቅድ ፖከር ጋር የተያያዙ ሁሉንም ድርጊቶች ያጣሉ።",
   "poker-finish": "ጨርስ",
   "poker-replay": "እንደገና አጫውት",

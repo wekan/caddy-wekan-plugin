@@ -1669,6 +1669,8 @@
   "allowNonBoardMembers": "Baimendu saioa hasitako erabiltzaile guztiei",
   "editPokerEndDatePopup-title": "Aldatu Planifikazio Pokerraren botoaren amaiera data",
   "deletePokerPopup-title": "Ezabatu Planifikazio Pokerra?",
+  "card-edit-voting": "Editatu bozketa",
+  "vote-public": "Erakutsi zeinek zer bozkatu duen",
   "poker-delete-pop": "Ezabatzea betirako da. Planifikazio Poker honekin lotutako ekintza guztiak galduko dituzu.",
   "poker-finish": "Bukatu da",
   "poker-replay": "Erreprodukzioa",

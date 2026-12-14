@@ -1669,6 +1669,8 @@
   "allowNonBoardMembers": "Permitir a tolos usuarios con sesión aniciada",
   "editPokerEndDatePopup-title": "Cambiar la data de finalización de la votación del Planning Poker",
   "deletePokerPopup-title": "¿Eliminar el Planning Poker?",
+  "card-edit-voting": "Editar votación",
+  "vote-public": "Mostrar quien voto que",
   "poker-delete-pop": "La eliminación ye permanente. Vas perder toles aiciones asociaes a esti Planning Poker.",
   "poker-finish": "Finalizado",
   "poker-replay": "Reproducir",

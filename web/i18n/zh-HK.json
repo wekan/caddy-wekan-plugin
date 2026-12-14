@@ -1669,6 +1669,8 @@
   "allowNonBoardMembers": "允許所有已登入用戶",
   "editPokerEndDatePopup-title": "改變規劃撲克投票截止日",
   "deletePokerPopup-title": "刪除規劃撲克?",
+  "card-edit-voting": "編輯投票",
+  "vote-public": "記名投票",
   "poker-delete-pop": "刪除操作不可逆。您會失去所有與此規劃撲克相關的所有操作紀錄。",
   "poker-finish": "完成",
   "poker-replay": "重播",

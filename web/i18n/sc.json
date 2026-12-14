@@ -1669,6 +1669,8 @@
   "allowNonBoardMembers": "Permite a totu sos utentes intrados",
   "editPokerEndDatePopup-title": "Càmbia sa data de acabu de sa votatzione de su Planning Poker",
   "deletePokerPopup-title": "Cantzellare su Planning Poker?",
+  "card-edit-voting": "Modìfica sa votatzione",
+  "vote-public": "Ammustra chie at votadu ite",
   "poker-delete-pop": "Sa cantzelladura est permanente. As a pèrdere totu sas atziones assotziadas a custu Planning Poker.",
   "poker-finish": "Acaba",
   "poker-replay": "Torra a fàghere",

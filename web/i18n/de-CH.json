@@ -1674,6 +1674,8 @@
   "allowNonBoardMembers": "Alle eingeloggte Nutzer erlauben",
   "editPokerEndDatePopup-title": "Ende-Datum dieses Planning Poker ändern",
   "deletePokerPopup-title": "Planning Poker löschen ?",
+  "card-edit-voting": "Abstimmung bearbeiten",
+  "vote-public": "Zeigen, wer was gewählt hat",
   "poker-delete-pop": "Die Löschung ist permanent. Sie werden alles im Zusammenhang mit diesem Planning Poker verlieren.",
   "poker-finish": "Beenden",
   "poker-replay": "Wiederholen",

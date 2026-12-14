@@ -1669,6 +1669,8 @@
   "allowNonBoardMembers": "Ħalli lill-utenti kollha li daħlu",
   "editPokerEndDatePopup-title": "Ibdel id-data tat-tmiem tal-votazzjoni tal-Planning Poker",
   "deletePokerPopup-title": "Tħassar il-planning poker?",
+  "card-edit-voting": "Editja l-votazzjoni",
+  "vote-public": "Uri min ivvota għal xiex",
   "poker-delete-pop": "It-tħassir huwa permanenti. Se titlef l-azzjonijiet kollha marbuta ma’ dan il-planning poker.",
   "poker-finish": "Temm",
   "poker-replay": "Erġa’ ilgħab",

@@ -1669,6 +1669,8 @@
   "allowNonBoardMembers": "לאפשר לכל המשתמשים הרשומים",
   "editPokerEndDatePopup-title": "החלפת מועד סיום להצבעה לפוקר תכנון",
   "deletePokerPopup-title": "למחוק פוקר תכנון?",
+  "card-edit-voting": "שינוי הצבעה",
+  "vote-public": "להציג מי הצביע למה",
   "poker-delete-pop": "מחיקה היא לצמיתות. כל הפעולות המשויכות לפוקר התכנון הזה תאבדנה.",
   "poker-finish": "סיום",
   "poker-replay": "ביצוע מחדש",

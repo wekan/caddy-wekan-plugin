@@ -1669,6 +1669,8 @@
   "allowNonBoardMembers": "लॉगिन केलेल्या सर्व वापरकर्त्यांना परवानगी द्या",
   "editPokerEndDatePopup-title": "Planning Poker मतदानाची समाप्ती तारीख बदला",
   "deletePokerPopup-title": "Planning Poker हटवायचे?",
+  "card-edit-voting": "मतदान संपादित करा",
+  "vote-public": "कोणी कशाला मत दिले ते दाखवा",
   "poker-delete-pop": "हटवणे कायमस्वरूपी आहे. या Planning Poker शी संबंधित सर्व क्रिया तुम्ही गमवाल.",
   "poker-finish": "पूर्ण करा",
   "poker-replay": "पुन्हा खेळा",

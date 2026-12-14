@@ -1669,6 +1669,8 @@
   "allowNonBoardMembers": "Lolani onse amene alowa",
   "editPokerEndDatePopup-title": "Sinthani tsiku lotha kuvota la Planning Poker",
   "deletePokerPopup-title": "Chotsani Planning Poker?",
+  "card-edit-voting": "Sinthani kuvota",
+  "vote-public": "Onetsani amene anavotera chiyani",
   "poker-delete-pop": "Kuchotsa ndi kosatha. Mudzataya zochita zonse zokhudzana ndi Planning Poker iyi.",
   "poker-finish": "Malizani",
   "poker-replay": "Seweraninso",

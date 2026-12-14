@@ -1669,6 +1669,8 @@
   "allowNonBoardMembers": "Consenti ducj gli utents registrati",
   "editPokerEndDatePopup-title": "Cambia la date di fin votazione dal Planning Poker",
   "deletePokerPopup-title": "Eliminere il planning poker?",
+  "card-edit-voting": "Modifiche votazione",
+  "vote-public": "Mostrere chi ha votato cosa",
   "poker-delete-pop": "L'eliminezione è permanente. Perderai dutis le azioni associate a chest planning poker.",
   "poker-finish": "Fin",
   "poker-replay": "Torne a fâ",

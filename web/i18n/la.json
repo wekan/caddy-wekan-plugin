@@ -1669,6 +1669,8 @@
   "allowNonBoardMembers": "Permitte omnibus usoribus qui ingressi sunt",
   "editPokerEndDatePopup-title": "Muta diem finis suffragii Planning Poker",
   "deletePokerPopup-title": "Delere Planning Poker?",
+  "card-edit-voting": "Muta suffragium",
+  "vote-public": "Monstra quis quid suffragatus sit",
   "poker-delete-pop": "Deletio perpetua est. Omnes actiones huic Planning Poker conexas amittes.",
   "poker-finish": "Perfice",
   "poker-replay": "Repete",

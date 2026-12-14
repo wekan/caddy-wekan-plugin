@@ -1669,6 +1669,8 @@
   "allowNonBoardMembers": "Дазволіць усім карыстальнікам, якія ўвайшлі",
   "editPokerEndDatePopup-title": "Змяніць дату заканчэння галасавання Planning Poker",
   "deletePokerPopup-title": "Выдаліць planning poker?",
+  "card-edit-voting": "Рэдагаваць галасаванне",
+  "vote-public": "Паказваць, хто як прагаласаваў",
   "poker-delete-pop": "Выдаленне незваротнае. Вы страціце ўсе дзеянні, звязаныя з гэтым planning poker.",
   "poker-finish": "Завяршыць",
   "poker-replay": "Паўтарыць",

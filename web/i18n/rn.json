@@ -1669,6 +1669,8 @@
   "allowNonBoardMembers": "Emerera abakoresha bose binjiye",
   "editPokerEndDatePopup-title": "Hindura itariki yo guheza amatora ya Planning Poker",
   "deletePokerPopup-title": "Futa Planning Poker?",
+  "card-edit-voting": "Hindura amatora",
+  "vote-public": "Erekana uwatoye iki",
   "poker-delete-pop": "Gufuta ni ibihe vyose. Uzotakaza ibikorwa vyose bifitaniye isano n'iyi Planning Poker.",
   "poker-finish": "Heza",
   "poker-replay": "Subiramwo",

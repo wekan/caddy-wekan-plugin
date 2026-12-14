@@ -1669,6 +1669,8 @@
   "allowNonBoardMembers": "Киирбит бары дьоҥҥо көҥүллээ",
   "editPokerEndDatePopup-title": "Planning Poker куоллааһын бүтэр күнүн уларыт",
   "deletePokerPopup-title": "Planning Poker куоллааһынын сотуоххун дуо?",
+  "card-edit-voting": "Куоллааһыны уларыт",
+  "vote-public": "Ким туохха куоллаабытын көрдөр",
   "poker-delete-pop": "Сотуу быданнаах. Бу Planning Poker куоллааһыныгар сыһыаннаах бары дьайыыны сүтэриэҥ.",
   "poker-finish": "Бүтэр",
   "poker-replay": "Хат ойнот",

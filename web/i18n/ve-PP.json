@@ -1669,6 +1669,8 @@
   "allowNonBoardMembers": "Laske kaik sistemaha tulnuded kävutajile",
   "editPokerEndDatePopup-title": "Vajehta planan pokeran änestamižen lopun päivmär",
   "deletePokerPopup-title": "Heitä planan poker?",
+  "card-edit-voting": "Vajehta änestamine",
+  "vote-public": "Ozuta, ken änesti da midä",
   "poker-delete-pop": "Heitämine om igäks. Kaik necen planan pokeran tegendad linneba heittud.",
   "poker-finish": "Lopta",
   "poker-replay": "Tošta",

@@ -1669,6 +1669,8 @@
   "allowNonBoardMembers": "Atuisut isersimasut tamarmik akuerikkit",
   "editPokerEndDatePopup-title": "Planning Poker-imi taasinerup naammassiffissaa allanngortiguk",
   "deletePokerPopup-title": "Planning Poker piiarneqassava?",
+  "card-edit-voting": "Taasineq allanngortiguk",
+  "vote-public": "Kikkut qanoq taasinerat takutiguk",
   "poker-delete-pop": "Piiaaneq ataavartuuvoq. Planning Poker-imut matumunnga iliuutsit tamarmik annaassavatit.",
   "poker-finish": "Naammassiguk",
   "poker-replay": "Aallarteqqiguk",

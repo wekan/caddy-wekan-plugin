@@ -1669,6 +1669,8 @@
   "allowNonBoardMembers": "Gasa pub usyer omgelmys",
   "editPokerEndDatePopup-title": "Chanjya dedhyas diwedh vot Planning Poker",
   "deletePokerPopup-title": "Dilea Planning Poker?",
+  "card-edit-voting": "Chanjya votya",
+  "vote-public": "Diskwedhes pyth a votyas pubonan",
   "poker-delete-pop": "Dilea yw heb korfenn. Ty a wra kelli pub ober kelmys dhe'n Planning Poker ma.",
   "poker-finish": "Gorfenna",
   "poker-replay": "Daswari",

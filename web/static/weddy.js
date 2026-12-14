@@ -3796,6 +3796,22 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     });
   });
 
+  document.addEventListener('submit', function (event) {
+    var form = event.target.closest('.js-vote-setup');
+    if (!form) return;
+    event.preventDefault();
+    var button = form.querySelector('button[type="submit"]');
+    if (button.disabled) return;
+    button.disabled = true;
+    callAsync('cards.setVoteQuestion', form.dataset.card, form.elements.question.value,
+      form.elements.publicVote.checked, form.elements.guests.checked)
+      .then(function () { window.location.reload(); })
+      .catch(function (error) {
+        button.disabled = false;
+        window.alert(error.reason || error.message);
+      });
+  });
+
   function callAsync(name) {
     var args = Array.prototype.slice.call(arguments, 1);
     return fetch('/_methods/' + encodeURIComponent(name), {

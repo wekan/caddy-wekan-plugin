@@ -1669,6 +1669,8 @@
   "allowNonBoardMembers": "Izinkan semua pengguna yang sudah masuk",
   "editPokerEndDatePopup-title": "Ubah tanggal akhir pemungutan suara Poker Perencanaan",
   "deletePokerPopup-title": "Hapus poker perencanaan?",
+  "card-edit-voting": "Sunting Pemungutan Suara",
+  "vote-public": "Tampilkan siapa memilih apa",
   "poker-delete-pop": "Penghapusan bersifat permanen. Anda akan kehilangan semua tindakan yang terkait dengan poker perencanaan ini.",
   "poker-finish": "Selesai",
   "poker-replay": "Mainkan ulang",

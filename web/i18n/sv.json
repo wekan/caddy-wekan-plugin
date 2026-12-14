@@ -1669,6 +1669,8 @@
   "allowNonBoardMembers": "Tillåt alla inloggade användare",
   "editPokerEndDatePopup-title": "Ändra planeringspokerns sista röstdag",
   "deletePokerPopup-title": "Radera planeringspoker?",
+  "card-edit-voting": "Redigera omröstning",
+  "vote-public": "Visa vem som röstade på vad",
   "poker-delete-pop": "Raderingen är permanent. Du vill förlora alla associationer med planneringspokern.",
   "poker-finish": "Klar",
   "poker-replay": "Upprepa",

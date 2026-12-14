@@ -1669,6 +1669,8 @@
   "allowNonBoardMembers": "Tukua ngā kaiwhakamahi kua takiuru katoa",
   "editPokerEndDatePopup-title": "Huri rā mutunga pōti Planning Poker",
   "deletePokerPopup-title": "Muku planning poker?",
+  "card-edit-voting": "Whakatika pōti",
+  "vote-public": "Whakaatu nā wai i pōti ki te aha",
   "poker-delete-pop": "He pūmau te muku. Ka ngaro i a koe ngā hohenga katoa e pā ana ki tēnei planning poker.",
   "poker-finish": "Whakaoti",
   "poker-replay": "Purei Anō",

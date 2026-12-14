@@ -1669,6 +1669,8 @@
   "allowNonBoardMembers": "ንኹሎም ዝኣተዉ ተጠቀምቲ ፍቐድ",
   "editPokerEndDatePopup-title": "ዕለት መወዳእታ ድምጺ Planning Poker ቀይር",
   "deletePokerPopup-title": "Planning Poker ይሰረዝ?",
+  "card-edit-voting": "ድምጺ ምሃብ ቀይር",
+  "vote-public": "መን እንታይ ከምዝመረጸ ኣርኢ",
   "poker-delete-pop": "ምስራዝ ቀዋሚ እዩ። ኩሎም ምስዚ Planning Poker ዝተኣሳሰሩ ተግባራት ክትስእን ኢኻ።",
   "poker-finish": "ወድእ",
   "poker-replay": "ደጊምካ ኣጻውት",

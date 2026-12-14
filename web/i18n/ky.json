@@ -1669,6 +1669,8 @@
   "allowNonBoardMembers": "Кирген бардык колдонуучуларга уруксат берүү",
   "editPokerEndDatePopup-title": "Planning Poker добуш берүүсүнүн аяктоо күнүн өзгөртүү",
   "deletePokerPopup-title": "Planning Poker өчүрөсүзбү?",
+  "card-edit-voting": "Добуш берүүнү өзгөртүү",
+  "vote-public": "Ким эмнеге добуш бергенин көрсөтүү",
   "poker-delete-pop": "Өчүрүү туруктуу болот. Бул Planning Poker менен байланышкан бардык аракеттерди жоготосуз.",
   "poker-finish": "Аяктоо",
   "poker-replay": "Кайра ойнотуу",

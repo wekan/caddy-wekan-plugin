@@ -1669,6 +1669,8 @@
   "allowNonBoardMembers": "Loyv øllum innritaðum brúkarum",
   "editPokerEndDatePopup-title": "Broyt endadagin fyri Planning Poker-atkvøðugreiðsluna",
   "deletePokerPopup-title": "Strika Planning Poker?",
+  "card-edit-voting": "Broyt atkvøðugreiðslu",
+  "vote-public": "Vís hvør atkvøddi hvat",
   "poker-delete-pop": "Striking er varandi. Tú missir allar gerðir, ið hoyra til hetta Planning Poker.",
   "poker-finish": "Enda",
   "poker-replay": "Spæl aftur",

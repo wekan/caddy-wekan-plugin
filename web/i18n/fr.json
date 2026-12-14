@@ -1670,6 +1670,8 @@
   "allowNonBoardMembers": "Autoriser tous les utilisateurs authentifiés",
   "editPokerEndDatePopup-title": "Changer la date de fin de vote du planning poker",
   "deletePokerPopup-title": "Supprimer ce planning poker ?",
+  "card-edit-voting": "Éditer le vote",
+  "vote-public": "Montrer qui a voté quoi",
   "poker-delete-pop": "La suppression est définitive. Vous perdrez toutes les actions associées à ce planning poker.",
   "poker-finish": "Finir",
   "poker-replay": "Rejouer",

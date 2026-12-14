@@ -1669,6 +1669,8 @@
   "allowNonBoardMembers": "ဝင်ရောက်ထားသော အသုံးပြုသူအားလုံးကို ခွင့်ပြုရန်",
   "editPokerEndDatePopup-title": "Planning Poker မဲပေးမှုပြီးဆုံးရက် ပြောင်းရန်",
   "deletePokerPopup-title": "Planning Poker ကို ဖျက်မလား။",
+  "card-edit-voting": "မဲပေးမှု ပြင်ရန်",
+  "vote-public": "မည်သူ မည်သို့ မဲပေးသည်ကို ပြရန်",
   "poker-delete-pop": "ဖျက်ခြင်းသည် အမြဲတမ်းဖြစ်သည်။ ဤ Planning Poker နှင့် သက်ဆိုင်သော လုပ်ဆောင်ချက်အားလုံး ဆုံးရှုံးမည်။",
   "poker-finish": "ပြီးဆုံးရန်",
   "poker-replay": "ပြန်ကစားရန်",

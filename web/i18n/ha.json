@@ -1669,6 +1669,8 @@
   "allowNonBoardMembers": "Ba da izini ga duk masu amfani da suka shiga",
   "editPokerEndDatePopup-title": "Sauya ranar ƙare ƙuri'ar Planning Poker",
   "deletePokerPopup-title": "A share Planning Poker?",
+  "card-edit-voting": "Gyara jefa ƙuri'a",
+  "vote-public": "Nuna wanda ya zaɓi me",
   "poker-delete-pop": "Sharewa na dindindin ne. Za ka rasa duk ayyukan da ke da alaƙa da wannan Planning Poker.",
   "poker-finish": "Kammala",
   "poker-replay": "Sake kunnawa",

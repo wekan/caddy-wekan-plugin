@@ -1669,6 +1669,8 @@
   "allowNonBoardMembers": "Laat alle aangemelde gebruikers toe",
   "editPokerEndDatePopup-title": "Verander Planning Poker stem einddatum",
   "deletePokerPopup-title": "Vee planpoker uit?",
+  "card-edit-voting": "Wysig stemming",
+  "vote-public": "Wys wie wat gestem het",
   "poker-delete-pop": "Die uitvee is permanent. Jy sal alle aksies wat verband hou met hierdie beplanning poker verloor.",
   "poker-finish": "Voltooi",
   "poker-replay": "Herhaal",
