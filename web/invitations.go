@@ -8,6 +8,7 @@ import (
 	"net/http"
 	"net/mail"
 	"slices"
+	"strconv"
 	"strings"
 	"time"
 
@@ -275,6 +276,29 @@ func (s *Server) methodUpdateUser(r *http.Request, u *User, args []json.RawMessa
 	var mod map[string]map[string]any
 	if json.Unmarshal(args[1], &mod) != nil || len(mod) == 0 {
 		return nil, denied
+	}
+	if len(mod) == 1 && len(mod["$set"]) == 1 {
+		for path, value := range mod["$set"] {
+			indexText, hasPrefix := strings.CutPrefix(path, "profile.notifications.")
+			indexText, hasSuffix := strings.CutSuffix(indexText, ".read")
+			index, err := strconv.Atoi(indexText)
+			if hasPrefix && hasSuffix && err == nil && index >= 0 && strconv.Itoa(index) == indexText {
+				var read any
+				valid := value == nil
+				if timestamp, ok := value.(string); ok {
+					if date, err := time.Parse(time.RFC3339Nano, timestamp); err == nil {
+						read, valid = date, true
+					}
+				}
+				if valid {
+					filter := bson.M{"_id": eq(u.ID), "profile.notifications." + indexText + ".activity": bson.M{"$type": "string"}}
+					if result, err := s.db.Collection("users").UpdateOne(r.Context(), filter, bson.M{"$set": bson.M{path: read}}); err == nil && result.MatchedCount == 1 {
+						return 1, nil
+					}
+					return nil, denied
+				}
+			}
+		}
 	}
 	var paths []string
 	for _, fields := range mod {
