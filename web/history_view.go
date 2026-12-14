@@ -7,6 +7,7 @@ package web
 
 import (
 	"encoding/json"
+	"math"
 	"net/http"
 	"net/url"
 	"sort"
@@ -89,6 +90,10 @@ func historyViewLabel(lang string, row, content map[string]any) string {
 		}
 	case "poker":
 		if entity == "card" {
+			settings, _ := content["value"].(map[string]any)
+			if docString(settings, "question") != "" && math.IsNaN(historyNumber(settings["estimation"])) {
+				return tr(lang, "poker-question")
+			}
 			return tr(lang, "scrum-source-poker")
 		}
 	case "wipLimit":
@@ -303,7 +308,7 @@ func historySummary(lang string, row, content map[string]any) string {
 			case float64, int32, int64, int:
 				return jsonNumberOrBool(estimate)
 			}
-			return "—"
+			return orDefault(docString(settings, "question"), "—")
 		}
 		current := display(content)
 		before, _ := row["previousContent"].(map[string]any)
