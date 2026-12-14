@@ -792,8 +792,11 @@ func (s *Server) renderHistory(w http.ResponseWriter, r *http.Request, u *User, 
 			boardID := docString(row, "boardId")
 			nameOf := func(snapshot map[string]any, field, collection string) string {
 				id, snapshotBoard := docString(snapshot, field), docString(snapshot, "boardId")
-				if (snapshotBoard == "" || snapshotBoard == boardID) && validID(boardID) && validID(id) {
-					container := s.findDoc(r.Context(), collection, bson.M{"_id": eq(id), "boardId": eq(boardID)})
+				if snapshotBoard == "" {
+					snapshotBoard = boardID
+				}
+				if validID(id) && boardOf(snapshotBoard) != nil {
+					container := s.findDoc(r.Context(), collection, bson.M{"_id": eq(id), "boardId": eq(snapshotBoard)})
 					return orDefault(docString(container, "title"), id)
 				}
 				return id
@@ -809,6 +812,16 @@ func (s *Server) renderHistory(w http.ResponseWriter, r *http.Request, u *User, 
 					source, destination = fromLane+" / "+source, toLane+" / "+destination
 				} else {
 					source, destination = fromLane, toLane
+				}
+				listChanged = true
+			}
+			fromBoard, toBoard := docString(before, "boardId"), docString(content, "boardId")
+			if fromBoard != "" && toBoard != "" && fromBoard != toBoard {
+				if board := boardOf(fromBoard); board != nil && board.Title != "" && source != "" {
+					source = board.Title + " / " + source
+				}
+				if board := boardOf(toBoard); board != nil && board.Title != "" && destination != "" {
+					destination = board.Title + " / " + destination
 				}
 				listChanged = true
 			}
