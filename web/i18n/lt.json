@@ -1708,6 +1708,7 @@
   "support-info-only-for-logged-in-users": "Pagalbos informacija skirta tik prisijungusiems vartotojams.",
   "support-page-enabled": "Palaikymo puslapis įjungtas",
   "support-title": "Paramos pavadinimas",
+  "tableVisibilityMode-allowPrivateOnly": "Lentų matomumas: leisti tik privačias lentas",
   "text-below-custom-login-logo": "Tekstas po tinkinto prisijungimo logotipu",
   "upload": "Įkelti",
   "vote-public": "Parodykite, kas už ką balsavo",

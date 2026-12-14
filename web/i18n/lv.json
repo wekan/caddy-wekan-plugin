@@ -1708,6 +1708,7 @@
   "support-info-only-for-logged-in-users": "Atbalsta informācija ir pieejama tikai lietotājiem, kuri ir pierakstījušies.",
   "support-page-enabled": "Atbalsta lapa ir iespējota",
   "support-title": "Atbalsta virsraksts",
+  "tableVisibilityMode-allowPrivateOnly": "Tāfeļu redzamība: atļaut tikai privātas tāfeles",
   "text-below-custom-login-logo": "Teksts zem logo pierakstīšanās lapā",
   "upload": "Augšuplādēt",
   "vote-public": "Rādīt par ko katrs balsoja",

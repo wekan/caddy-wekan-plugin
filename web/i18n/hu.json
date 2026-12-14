@@ -1713,6 +1713,7 @@
   "support-info-only-for-logged-in-users": "A támogatási információ csak bejelentkezett felhasználók számára érhető el.",
   "support-page-enabled": "Támogatás oldal engedélyezve",
   "support-title": "Támogatás címe",
+  "tableVisibilityMode-allowPrivateOnly": "Tábla láthatóság: Csak privát táblák engedélyezettek",
   "text-below-custom-login-logo": "Egyedi szöveg-alatti bejelentkezési Logo",
   "upload": "Feltöltés",
   "vote-public": "Mutasd, mi szavazott mire",

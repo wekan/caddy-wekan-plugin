@@ -1708,6 +1708,7 @@
   "support-info-only-for-logged-in-users": "פרטי התמיכה הם למשתמשים שנכנסו למערכת בלבד.",
   "support-page-enabled": "עמוד התמיכה פעיל",
   "support-title": "כותרת תמיכה",
+  "tableVisibilityMode-allowPrivateOnly": "הופעה של לוחות: לאפשר לוחות פרטיים בלבד",
   "text-below-custom-login-logo": "טקסט מתחת לשיטת כניסה מותאמת",
   "upload": "העלאה",
   "vote-public": "להציג מי הצביע למה",

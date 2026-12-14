@@ -1708,6 +1708,7 @@
   "support-info-only-for-logged-in-users": "Қолдау ақпараты тек жүйеге кірген пайдаланушыларға арналған.",
   "support-page-enabled": "Қолдау беті қосылған",
   "support-title": "Қолдау тақырыбы",
+  "tableVisibilityMode-allowPrivateOnly": "Тақталардың көрінуі: тек жеке тақталарға рұқсат беру",
   "text-below-custom-login-logo": "Арнайы кіру логотипінің астындағы мәтін",
   "upload": "Жүктеу",
   "vote-public": "Кімнің қалай дауыс бергенін көрсету",

@@ -1708,6 +1708,7 @@
   "support-info-only-for-logged-in-users": "Колдоо маалыматы кирген колдонуучулар үчүн гана.",
   "support-page-enabled": "Колдоо барагы күйгүзүлгөн",
   "support-title": "Колдоо аталышы",
+  "tableVisibilityMode-allowPrivateOnly": "Такталардын көрүнүшү: жеке такталарга гана уруксат берүү",
   "text-below-custom-login-logo": "Ыңгайлаштырылган кирүү логотиптин астындагы текст",
   "upload": "Жүктөө",
   "vote-public": "Ким эмнеге добуш бергенин көрсөтүү",

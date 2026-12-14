@@ -1708,6 +1708,7 @@
   "support-info-only-for-logged-in-users": "La información de soporte es solo para usuarios que han iniciado sesión.",
   "support-page-enabled": "Página de soporte habilitada",
   "support-title": "Título del soporte",
+  "tableVisibilityMode-allowPrivateOnly": "Visibilidad de los tableros: permitir solo tableros privados",
   "text-below-custom-login-logo": "Texto debajo del logo personalizado de inicio de sesión",
   "upload": "Cargar",
   "vote-public": "Mostrar quien voto que",

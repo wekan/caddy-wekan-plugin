@@ -1708,6 +1708,7 @@
   "support-info-only-for-logged-in-users": "Informacije o podpori so na voljo samo prijavljenim uporabnikom.",
   "support-page-enabled": "Stran za podporo je omogočena",
   "support-title": "Naslov podpore",
+  "tableVisibilityMode-allowPrivateOnly": "Vidnost tabel: Dovoli samo zasebne table",
   "text-below-custom-login-logo": "Besedilo pod logotipom za prijavo po meri",
   "upload": "Naloži",
   "vote-public": "Prikaži, kdo je glasoval za kaj",

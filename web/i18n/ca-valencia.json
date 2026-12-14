@@ -2180,6 +2180,7 @@
   "swimlaneActionPopup-title": "Accions de Carril",
   "swimlaneAddPopup-title": "Afegiu un carril a continuació",
   "swimlanes": "Carrils",
+  "tableVisibilityMode-allowPrivateOnly": "Visibilitat dels taulers: permet només taulers privats",
   "team-propagate-members-to-boards": "Propaga els membres als taulers",
   "team-shared-templates": "Plantilles compartides",
   "team-sync-members-from-auth": "Sincronitza els membres des del proveïdor d'autenticació",

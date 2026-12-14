@@ -1708,6 +1708,7 @@
   "support-info-only-for-logged-in-users": "Informace o podpoře jsou pouze pro přihlášené uživatele.",
   "support-page-enabled": "Stránka podpory povolena",
   "support-title": "Název podpory",
+  "tableVisibilityMode-allowPrivateOnly": "Viditelnost tabel: Povolit pouze soukromé tabla",
   "text-below-custom-login-logo": "Text pod vlastním logem přihlášení",
   "upload": "Nahrát",
   "vote-public": "Ukázat kdo jak hlasoval",

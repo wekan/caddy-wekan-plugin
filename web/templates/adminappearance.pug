@@ -104,6 +104,14 @@
         input(type="checkbox", name="adminOnly")
       |  {{t $.L "board-creation-admin-only"}}
     button(type="submit") {{t $.L "save"}}
+  form.js-admin-private-boards(method="post", action="/admin/settings/private-boards")
+    label
+      if .PrivateBoardsOnly
+        input(type="checkbox", name="privateOnly", checked)
+      else
+        input(type="checkbox", name="privateOnly")
+      |  {{t $.L "tableVisibilityMode-allowPrivateOnly"}}
+    button(type="submit") {{t $.L "save"}}
   form.js-admin-support(data-setting="{{.SettingID}}")
     h2
       a(href="/support") {{t $.L "support"}}

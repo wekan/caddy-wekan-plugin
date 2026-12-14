@@ -1708,6 +1708,7 @@
   "support-info-only-for-logged-in-users": "Tugiteave on ainult sisselogitud kasutajatele.",
   "support-page-enabled": "Tugilehekülg lubatud",
   "support-title": "Tugi pealkiri",
+  "tableVisibilityMode-allowPrivateOnly": "Tahvlite nähtavus: Lubage ainult privaatseid tahvleid",
   "text-below-custom-login-logo": "Tekst allpool kohandatud sisselogimise logo",
   "upload": "Laadige üles",
   "vote-public": "Näita, kes mida hääletas",

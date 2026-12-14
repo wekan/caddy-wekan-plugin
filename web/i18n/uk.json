@@ -1709,6 +1709,7 @@
   "support-info-only-for-logged-in-users": "Інформація про підтримку доступна лише для авторизованих користувачів.",
   "support-page-enabled": "Сторінку підтримки увімкнено",
   "support-title": "Заголовок підтримки",
+  "tableVisibilityMode-allowPrivateOnly": "Видимість дошок: дозволити тільки приватні дошки",
   "text-below-custom-login-logo": "Текст під спеціальним логотипом на сторінці входу",
   "upload": "Завантажити",
   "vote-public": "Показати, хто як голосував",

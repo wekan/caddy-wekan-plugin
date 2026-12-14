@@ -1708,6 +1708,7 @@
   "support-info-only-for-logged-in-users": "معلومات الدعم متاحة للمستخدمين المسجّلين دخولهم فقط.",
   "support-page-enabled": "صفحة الدعم مفعّلة",
   "support-title": "عنوان الدعم",
+  "tableVisibilityMode-allowPrivateOnly": "ظهور اللوحات: السماح باللوحات الخاصة فقط",
   "text-below-custom-login-logo": "النص أسفل شعار تسجيل الدخول المخصص",
   "upload": "رفع",
   "vote-public": "عرض خيارات التصويت لكل شخص",

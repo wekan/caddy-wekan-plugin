@@ -1708,6 +1708,7 @@
   "support-info-only-for-logged-in-users": "მხარდაჭერის ინფო მხოლოდ შესული მომხმარებლებისთვისაა.",
   "support-page-enabled": "მხარდაჭერის გვერდი ჩართულია",
   "support-title": "მხარდაჭერის სათაური",
+  "tableVisibilityMode-allowPrivateOnly": "დაფების ხილვადობა: მხოლოდ პირადი დაფების დაშვება",
   "text-below-custom-login-logo": "ტექსტი შესვლის ლოგოს ქვემოთ",
   "upload": "ატვირთვა",
   "vote-public": "ვინ როგორ მისცა ხმა",

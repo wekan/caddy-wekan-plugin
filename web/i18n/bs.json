@@ -1708,6 +1708,7 @@
   "support-info-only-for-logged-in-users": "Informacije o podršci namijenjene su samo prijavljenim korisnicima.",
   "support-page-enabled": "Stranica podrške omogućena",
   "support-title": "Naslov podrške",
+  "tableVisibilityMode-allowPrivateOnly": "Vidljivost tabli: dopusti samo privatne table",
   "text-below-custom-login-logo": "Tekst ispod prilagođenog logotipa za prijavu",
   "upload": "Otpremi",
   "vote-public": "Prikaži ko je kako glasao",

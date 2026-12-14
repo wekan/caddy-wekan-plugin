@@ -1708,6 +1708,7 @@
   "support-info-only-for-logged-in-users": "Destek bilgisi yalnızca giriş yapmış kullanıcılar içindir.",
   "support-page-enabled": "Destek sayfası etkin",
   "support-title": "Destek başlığı",
+  "tableVisibilityMode-allowPrivateOnly": "Tahta Görünürlüğü: Sadece özel tahtalara izin ver",
   "text-below-custom-login-logo": "Özel Oturum Açma Logosunun altındaki metin",
   "upload": "Yükle",
   "vote-public": "Kimin nasıl oy verdiğini göster",

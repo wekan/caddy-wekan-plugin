@@ -1708,6 +1708,7 @@
   "support-info-only-for-logged-in-users": "Yordam ma'lumotlari faqat tizimga kirgan foydalanuvchilar uchun.",
   "support-page-enabled": "Yordam sahifasi yoqilgan",
   "support-title": "Qo'llab-quvvatlash sarlavhasi",
+  "tableVisibilityMode-allowPrivateOnly": "Taxtalarning ko'rinishi: faqat shaxsiy taxtalarga ruxsat bering",
   "text-below-custom-login-logo": "Maxsus kirish logotipi ostidagi matn",
   "upload": "Yuklash",
   "vote-public": "Kim nimaga ovoz berganini ko'rsating",

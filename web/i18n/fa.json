@@ -1708,6 +1708,7 @@
   "support-info-only-for-logged-in-users": "اطلاعات پشتیبانی فقط برای کاربران واردشده است.",
   "support-page-enabled": "صفحه پشتیبانی فعال شد",
   "support-title": "عنوان پشتیبانی",
+  "tableVisibilityMode-allowPrivateOnly": "قابلیت مشاهده بردها: فقط بردهای خصوصی مجاز",
   "text-below-custom-login-logo": "متن پایین لوگوی سفارشی در فرم لاگین",
   "upload": "آپلود",
   "vote-public": "نمایش چه کسی به چه رای داده است",

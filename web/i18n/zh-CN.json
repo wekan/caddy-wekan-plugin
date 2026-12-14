@@ -1708,6 +1708,7 @@
   "support-info-only-for-logged-in-users": "支持信息仅供已登录用户查看。",
   "support-page-enabled": "已启用支持页面",
   "support-title": "支持标题",
+  "tableVisibilityMode-allowPrivateOnly": "看板可见性：仅显示私人看板",
   "text-below-custom-login-logo": "设置登录图标下方文字",
   "upload": "上传",
   "vote-public": "查看投票结果",

@@ -1708,6 +1708,7 @@
   "support-info-only-for-logged-in-users": "Notitiae de auxilio tantum usoribus qui ingressi sunt praesto sunt.",
   "support-page-enabled": "Pagina auxilii activa est",
   "support-title": "Titulus auxilii",
+  "tableVisibilityMode-allowPrivateOnly": "Visibilitas tabularum: permitte tantum tabulas privatas",
   "text-below-custom-login-logo": "Textus infra insigne proprium paginae ingressus",
   "upload": "Immitte",
   "vote-public": "Monstra quis quid suffragatus sit",

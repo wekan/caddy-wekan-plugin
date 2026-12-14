@@ -445,6 +445,7 @@ func (s *Server) routes() {
 	m.HandleFunc("POST /announcement/dismiss", s.page(s.dismissSiteAnnouncement))
 	m.HandleFunc("POST /admin/settings/announcement", s.page(s.saveAnnouncementSettings))
 	m.HandleFunc("POST /admin/settings/board-creation", s.page(s.saveBoardCreationSetting))
+	m.HandleFunc("POST /admin/settings/private-boards", s.page(s.savePrivateBoardsSetting))
 	m.HandleFunc("POST /admin/settings/accessibility", s.page(s.saveAccessibilitySettings))
 	m.HandleFunc("GET /admin/settings/appearance", s.page(s.adminAppearancePage))
 	m.HandleFunc("GET /admin/settings/features", s.page(s.adminMeetingFeaturesPage))
@@ -1093,6 +1094,10 @@ func (s *Server) boardPage(w http.ResponseWriter, r *http.Request, u *User) {
 	b, err := s.boardFor(r.Context(), r.PathValue("board"), u)
 	if err != nil {
 		s.render(w, r, "notfound", http.StatusNotFound, map[string]any{"Title": tr(languageOf(r, u).Tag, "board-not-found"), "User": u})
+		return
+	}
+	if (b.Permission == "public" || b.Permission == "instance") && s.tableSetting(r.Context(), "tableVisibilityMode-allowPrivateOnly") {
+		http.Error(w, tr(languageOf(r, u).Tag, "tableVisibilityMode-allowPrivateOnly"), http.StatusForbidden)
 		return
 	}
 	viewer := u

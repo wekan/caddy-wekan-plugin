@@ -1708,6 +1708,7 @@
   "support-info-only-for-logged-in-users": "Информацията за поддръжка е само за влезли потребители.",
   "support-page-enabled": "Страницата за поддръжка е включена",
   "support-title": "Заглавие за поддръжката",
+  "tableVisibilityMode-allowPrivateOnly": "Видимост на таблата: разрешаване само на частни табла",
   "text-below-custom-login-logo": "Текст под персонализираното лого при вход",
   "upload": "Качване",
   "vote-public": "Показване кой как е гласувал",

@@ -2185,6 +2185,7 @@
   "swimlaneActionPopup-title": "Swimlaneaktionen",
   "swimlaneAddPopup-title": "Swimlane unterhalb einfügen",
   "swimlanes": "Arbeitsbahnen",
+  "tableVisibilityMode-allowPrivateOnly": "Board-Sichtbarkeit: Erlaube ausschließlich private Boards",
   "team-propagate-members-to-boards": "Mitglieder auf Boards übertragen",
   "team-shared-templates": "Geteilte Vorlagen",
   "team-sync-members-from-auth": "Mitglieder vom Auth-Anbieter synchronisieren",

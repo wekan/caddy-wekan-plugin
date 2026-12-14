@@ -1708,6 +1708,7 @@
   "support-info-only-for-logged-in-users": "Информациите за поддршка се достапни само за најавени корисници.",
   "support-page-enabled": "Страницата за поддршка е овозможена",
   "support-title": "Наслов",
+  "tableVisibilityMode-allowPrivateOnly": "Видливост на табли: Дозволи само приватни табли",
   "text-below-custom-login-logo": "Текст под приспособеното лого за најавување",
   "upload": "Подигни",
   "vote-public": "Прикажи кој за што гласал",

@@ -1708,6 +1708,7 @@
   "support-info-only-for-logged-in-users": "Støtteinformasjon er bare for innloggede brukere.",
   "support-page-enabled": "Støtteside aktivert",
   "support-title": "Støttetittel",
+  "tableVisibilityMode-allowPrivateOnly": "Synlighet Tavle: Tillat kun private tavler",
   "text-below-custom-login-logo": "Tekst under tilpasset logo innlogging",
   "upload": "Last opp",
   "vote-public": "Se hvem som stemte på hva",

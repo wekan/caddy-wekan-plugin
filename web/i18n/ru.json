@@ -1708,6 +1708,7 @@
   "support-info-only-for-logged-in-users": "Информация о поддержке только для вошедших пользователей.",
   "support-page-enabled": "Страница поддержки включена",
   "support-title": "Заголовок поддержки",
+  "tableVisibilityMode-allowPrivateOnly": "Видимость досок: Показывать только частные доски",
   "text-below-custom-login-logo": "Текст под пользовательским изображением при входе",
   "upload": "Загрузить",
   "vote-public": "Показать кто как голосовал",

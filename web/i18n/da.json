@@ -1708,6 +1708,7 @@
   "support-info-only-for-logged-in-users": "Supportinformation er kun for brugere, der er logget ind.",
   "support-page-enabled": "Supportside aktiveret",
   "support-title": "Supporttitel",
+  "tableVisibilityMode-allowPrivateOnly": "Tavlens synlighed: Tillad kun private tavler",
   "text-below-custom-login-logo": "Tekst under brugerdefineret logolink på loginsiden",
   "upload": "Overfør",
   "vote-public": "Vis hvem som stemte hvad",

@@ -1713,6 +1713,7 @@
   "support-info-only-for-logged-in-users": "Supportinfo ist nur für angemeldete Benutzer",
   "support-page-enabled": "Supportseite eingeschaltet",
   "support-title": "Supporttitel",
+  "tableVisibilityMode-allowPrivateOnly": "Board-Sichtbarkeit: Erlaube ausschließlich private Boards",
   "text-below-custom-login-logo": "Text unterhalb benutzerdefiniertem Login Logo",
   "upload": "Hochladen",
   "vote-public": "Zeigen, wer was gewählt hat",

@@ -1708,6 +1708,7 @@
   "support-info-only-for-logged-in-users": "ข้อมูล Support มีไว้สำหรับผู้ใช้ที่เข้าสู่ระบบเท่านั้น",
   "support-page-enabled": "เปิดใช้งานหน้า Support",
   "support-title": "ชื่อ Support",
+  "tableVisibilityMode-allowPrivateOnly": "การมองเห็นบอร์ด: อนุญาตเฉพาะบอร์ดส่วนตัวเท่านั้น",
   "text-below-custom-login-logo": "ข้อความใต้โลโก้หน้าเข้าสู่ระบบที่กำหนดเอง",
   "upload": "อัพโหลด",
   "vote-public": "แสดงว่าใครลงคะแนนอะไร",

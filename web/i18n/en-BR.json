@@ -1708,6 +1708,7 @@
   "support-info-only-for-logged-in-users": "Support info is only for logged in users.",
   "support-page-enabled": "Support page enabled",
   "support-title": "Support title",
+  "tableVisibilityMode-allowPrivateOnly": "Boards visibility: Allow private boards only",
   "text-below-custom-login-logo": "Text below Custom Login Logo",
   "upload": "Upload",
   "vote-public": "Show who voted what",

@@ -1708,6 +1708,7 @@
   "support-info-only-for-logged-in-users": "Tuki tiedot on vain kirjautuneille käyttäjille.",
   "support-page-enabled": "Tuki sivu käytössä",
   "support-title": "Tuki otsikko",
+  "tableVisibilityMode-allowPrivateOnly": "Taulujen näkyvyys: Salli vain yksityiset taulut",
   "text-below-custom-login-logo": "Teksti mukautetun kirjautumis logon alla",
   "upload": "Lähetä",
   "vote-public": "Näytä kuka äänesti mitäkin",

@@ -1708,6 +1708,7 @@
   "support-info-only-for-logged-in-users": "Informațiile de asistență sunt disponibile doar utilizatorilor autentificați.",
   "support-page-enabled": "Pagina de asistență este activată",
   "support-title": "Titlul asistenței",
+  "tableVisibilityMode-allowPrivateOnly": "Vizibilitatea panourilor: permite doar panouri private",
   "text-below-custom-login-logo": "Text sub sigla personalizată pentru autentificare",
   "upload": "Încarcă",
   "vote-public": "Afișează cine a votat și ce",

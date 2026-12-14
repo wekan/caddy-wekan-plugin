@@ -77,6 +77,14 @@ func (s *Server) saveAppearanceNotice(w http.ResponseWriter, r *http.Request, u 
 }
 
 func (s *Server) saveBoardCreationSetting(w http.ResponseWriter, r *http.Request, u *User) {
+	s.saveBoardPolicySetting(w, r, u, "tableVisibilityMode-boardCreationAdminOnly", "adminOnly")
+}
+
+func (s *Server) savePrivateBoardsSetting(w http.ResponseWriter, r *http.Request, u *User) {
+	s.saveBoardPolicySetting(w, r, u, "tableVisibilityMode-allowPrivateOnly", "privateOnly")
+}
+
+func (s *Server) saveBoardPolicySetting(w http.ResponseWriter, r *http.Request, u *User, id, field string) {
 	if !u.IsAdmin {
 		http.NotFound(w, r)
 		return
@@ -87,8 +95,8 @@ func (s *Server) saveBoardCreationSetting(w http.ResponseWriter, r *http.Request
 		return
 	}
 	_, err := s.db.Collection("tableVisibilityModeSettings").UpdateOne(r.Context(),
-		bson.M{"_id": "tableVisibilityMode-boardCreationAdminOnly"},
-		bson.M{"$set": bson.M{"booleanValue": r.PostForm.Get("adminOnly") == "on", "modifiedAt": time.Now().UTC()}},
+		bson.M{"_id": id},
+		bson.M{"$set": bson.M{"booleanValue": r.PostForm.Get(field) == "on", "modifiedAt": time.Now().UTC()}},
 		options.UpdateOne().SetUpsert(true))
 	if err != nil {
 		http.Error(w, "Could not save settings", http.StatusInternalServerError)
@@ -134,6 +142,7 @@ func (s *Server) adminAppearancePage(w http.ResponseWriter, r *http.Request, u *
 	s.render(w, r, "adminappearance", http.StatusOK, map[string]any{
 		"Title": tr(lang, "layout"), "User": u, "SettingID": settings.ID,
 		"HeaderPageTitle":        tr(lang, "admin-panel") + " / " + tr(lang, "settings") + " / " + appearance,
+		"PrivateBoardsOnly":      s.tableSetting(r.Context(), "tableVisibilityMode-allowPrivateOnly"),
 		"BoardCreationAdminOnly": s.tableSetting(r.Context(), "tableVisibilityMode-boardCreationAdminOnly"),
 		"Accessibility":          accessibility, "Support": settings, "DateEnabled": settings.Date.Enabled, "DateFormats": formats, "SiteDate": settings.Date,
 		"MinicardMenu": boardFlag(fields, "minicardMenu", true), "MinicardCollapse": boardFlag(fields, "collapse", true),

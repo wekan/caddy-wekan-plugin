@@ -2180,6 +2180,7 @@
   "swimlaneActionPopup-title": "スイムレーン操作",
   "swimlaneAddPopup-title": "直下にスイムレーンを追加",
   "swimlanes": "スイムレーン",
+  "tableVisibilityMode-allowPrivateOnly": "ボードの公開設定：プライベートのボードのみを許可",
   "team-propagate-members-to-boards": "メンバーをボードに反映",
   "team-shared-templates": "共有テンプレート",
   "team-sync-members-from-auth": "認証プロバイダーからメンバーを同期",

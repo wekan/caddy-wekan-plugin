@@ -1708,6 +1708,7 @@
   "support-info-only-for-logged-in-users": "지원 정보는 로그인한 사용자에게만 제공됩니다.",
   "support-page-enabled": "지원 페이지 활성화됨",
   "support-title": "지원 제목",
+  "tableVisibilityMode-allowPrivateOnly": "보드 공개 범위: 비공개 보드만 허용",
   "text-below-custom-login-logo": "사용자정의 로그인 로고 아래 텍스트",
   "upload": "업로드",
   "vote-public": "누가 무엇에 투표했는지 표시",

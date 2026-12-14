@@ -1708,6 +1708,7 @@
   "support-info-only-for-logged-in-users": "Las informacions d’assisténcia son reservadas als utilizaires connectats.",
   "support-page-enabled": "Pagina d’assisténcia activada",
   "support-title": "Títol del suport",
+  "tableVisibilityMode-allowPrivateOnly": "Visibilitat dels tablèus : autorizar solament de tablèus privats",
   "text-below-custom-login-logo": "Tèxte jos lo lògo de connexion personalizat",
   "upload": "Telecargar",
   "vote-public": "Mostrar qui a votat",

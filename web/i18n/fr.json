@@ -1709,6 +1709,7 @@
   "support-info-only-for-logged-in-users": "Les informations d'assistance sont réservées aux utilisateurs connectés.",
   "support-page-enabled": "Page d'assistance activée",
   "support-title": "Titre de l'assistance",
+  "tableVisibilityMode-allowPrivateOnly": "Visibilité des tableaux: N'autoriser que des tableaux privés",
   "text-below-custom-login-logo": "Texte sous le logo de connexion personnalisé",
   "upload": "Télécharger",
   "vote-public": "Montrer qui a voté quoi",

@@ -1708,6 +1708,7 @@
   "support-info-only-for-logged-in-users": "Тусламжийн мэдээлэл зөвхөн нэвтэрсэн хэрэглэгчдэд зориулагдсан.",
   "support-page-enabled": "Тусламжийн хуудас идэвхжсэн",
   "support-title": "Тусламжийн гарчиг",
+  "tableVisibilityMode-allowPrivateOnly": "Самбарын харагдах байдал: Зөвхөн хувийн самбарыг зөвшөөрөх",
   "text-below-custom-login-logo": "Нэвтрэх хуудасны тусгай логоны доорх текст",
   "upload": "Байршуулах",
   "vote-public": "Хэн юу гэж санал өгснийг харуулах",

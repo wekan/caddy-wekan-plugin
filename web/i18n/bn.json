@@ -1708,6 +1708,7 @@
   "support-info-only-for-logged-in-users": "সহায়তার তথ্য শুধু প্রবেশ করা ব্যবহারকারীদের জন্য।",
   "support-page-enabled": "সহায়তা পাতা চালু আছে",
   "support-title": "সহায়তার শিরোনাম",
+  "tableVisibilityMode-allowPrivateOnly": "বোর্ডের দৃশ্যমানতা: শুধু ব্যক্তিগত বোর্ডের অনুমতি দিন",
   "text-below-custom-login-logo": "কাস্টম প্রবেশ লোগোর নিচের লেখা",
   "upload": "আপলোড করুন",
   "vote-public": "কে কী ভোট দিয়েছে দেখান",

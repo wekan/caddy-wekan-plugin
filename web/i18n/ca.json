@@ -1708,6 +1708,7 @@
   "support-info-only-for-logged-in-users": "La informació de suport és només per a usuaris amb sessió iniciada.",
   "support-page-enabled": "Pàgina de suport activada",
   "support-title": "Títol del suport",
+  "tableVisibilityMode-allowPrivateOnly": "Visibilitat dels taulers: permet només taulers privats",
   "text-below-custom-login-logo": "Text a sota del logotip d'inici de sessió personalitzat",
   "upload": "Puja",
   "vote-public": "Mostra qui ha votat que",

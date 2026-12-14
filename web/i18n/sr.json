@@ -1708,6 +1708,7 @@
   "support-info-only-for-logged-in-users": "Информације о техничкој подршци се дају само пријављеним корисницима.",
   "support-page-enabled": "Неопходна ми је техничка подршка",
   "support-title": "Наслов",
+  "tableVisibilityMode-allowPrivateOnly": "Тајност табли: Дозволи приступ искључиво затвореном кругу сарадника",
   "text-below-custom-login-logo": "Порука испод насловне слике на страни за пријаву",
   "upload": "Подигни",
   "vote-public": "Прикажи резултате јавног гласања",
