@@ -579,6 +579,57 @@ func TestJiraImportCommentPageOffset(t *testing.T) {
 	}
 }
 
+func TestOpenProjectSourceMetadata(t *testing.T) {
+	input, err := decodeJS([]byte(`{"elements":[
+		{"id":7,"createdAt":"2026-12-01T10:00:00+01:00","_links":{
+			"attachments":{"href":"/api/v3/work_packages/7/attachments"},
+			"author":{"href":"/api/v3/users/2"},
+			"priority":{"title":"High","href":"/api/v3/priorities/3"},
+			"status":{"href":"/api/v3/statuses/4"},
+			"type":{"href":"/api/v3/types/5"}}},
+		{"id":8,"createdAt":"2026-02-30T10:00:00Z","_links":{
+			"attachments":{"href":"/api/v3/work_packages/7/attachments"},
+			"author":{"href":"/api/v3/groups/2"}}},
+		{"id":9,"wekanSourceWorkPackage":"/api/v3/work_packages/37",
+			"wekanSourceAttachments":"/api/v3/work_packages/37/attachments"}
+	]}`))
+	if err != nil {
+		t.Fatal(err)
+	}
+	doc, err := parseOpenProject(input)
+	if err != nil {
+		t.Fatal(err)
+	}
+	tasks := importTasks(doc)
+	if len(tasks) != 3 {
+		t.Fatalf("got %d tasks, want 3", len(tasks))
+	}
+	matching := jsGet(tasks[0], "custom_fields")
+	for field, want := range map[string]string{
+		"OpenProject source attachments path": "/api/v3/work_packages/7/attachments",
+		"OpenProject source author path":      "/api/v3/users/2",
+		"OpenProject work package priority":   "High",
+		"OpenProject source priority path":    "/api/v3/priorities/3",
+		"OpenProject source status path":      "/api/v3/statuses/4",
+		"OpenProject source type path":        "/api/v3/types/5",
+		"OpenProject source creation time":    "2026-12-01T10:00:00+01:00",
+	} {
+		if got := jsGet(matching, field); got != want {
+			t.Errorf("%s = %v, want %s", field, got, want)
+		}
+	}
+	invalid := jsGet(tasks[1], "custom_fields")
+	for _, field := range []string{"OpenProject source attachments path", "OpenProject source author path", "OpenProject source creation time"} {
+		if got := jsGet(invalid, field); got != nil {
+			t.Errorf("invalid %s was retained: %v", field, got)
+		}
+	}
+	portable := jsGet(tasks[2], "custom_fields")
+	if got := jsGet(portable, "OpenProject source attachments path"); got != "/api/v3/work_packages/37/attachments" {
+		t.Errorf("portable attachments path = %v", got)
+	}
+}
+
 func TestOpenProjectDurationRange(t *testing.T) {
 	for _, raw := range []string{"P1DT", "PT" + strings.Repeat("9", 310) + "H", "P1" + strings.Repeat("0", 305) + "D"} {
 		if _, ok := isoDurationHours(raw, 10000); ok {

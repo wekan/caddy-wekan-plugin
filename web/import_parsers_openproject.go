@@ -20,6 +20,8 @@ const openProjectSourceParentField = "OpenProject source parent path"
 var openProjectWorkspacePath = regexp.MustCompile(`^/api/v3/(projects|workspaces)/[1-9][0-9]{0,15}$`)
 
 var openProjectSourceParentPath = regexp.MustCompile(`^/api/v3/work_packages/[1-9][0-9]{0,15}$`)
+var openProjectSourceResourceID = regexp.MustCompile(`^[1-9][0-9]{0,15}$`)
+var openProjectSourceTimestamp = regexp.MustCompile(`^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\.[0-9]{1,9})?(Z|[+-][0-9]{2}:[0-9]{2})$`)
 
 func init() { importParsers["openproject"] = parseOpenProject }
 
@@ -755,7 +757,7 @@ func addOpenProjectSourceFields(custom, scalarTypes *jsObject, wp, links any) {
 		{"type", "OpenProject work package type"}, {"budget", "OpenProject budget name"},
 		{"projectPhaseDefinition", "OpenProject phase definition name"}, {"author", openProjectPeopleFields[2]},
 		{"project", "OpenProject workspace name"}, {"status", "OpenProject work package status"},
-		{"category", "OpenProject work package category"},
+		{"category", "OpenProject work package category"}, {"priority", "OpenProject work package priority"},
 	} {
 		title, _ := halTitle(jsGet(links, field.key))
 		if title == "" && (field.key == "status" || field.key == "type") {
@@ -777,6 +779,46 @@ func addOpenProjectSourceFields(custom, scalarTypes *jsObject, wp, links any) {
 	}
 	if openProjectWorkspacePath.MatchString(path) {
 		custom.set("OpenProject source workspace path", path)
+	}
+	for _, field := range []struct{ link, portable, collection, name string }{
+		{"author", "wekanSourceAuthor", "users", "OpenProject source author path"},
+		{"reporter", "wekanSourceReporter", "users", "OpenProject source reporter path"},
+		{"type", "wekanSourceType", "types", "OpenProject source type path"},
+		{"status", "wekanSourceStatus", "statuses", "OpenProject source status path"},
+		{"priority", "wekanSourcePriority", "priorities", "OpenProject source priority path"},
+	} {
+		href := jsGet(jsGet(links, field.link), "href")
+		if href == nil {
+			href = jsGet(wp, field.portable)
+		}
+		if id, ok := strings.CutPrefix(strOf(href), "/api/v3/"+field.collection+"/"); ok && openProjectSourceResourceID.MatchString(id) {
+			custom.set(field.name, href)
+		}
+	}
+	attachmentPath := strOf(jsGet(jsGet(links, "attachments"), "href"))
+	packageID := jsStr(jsGetOrUndef(wp, "id"))
+	if attachmentPath == "" {
+		attachmentPath = strOf(jsGet(wp, "wekanSourceAttachments"))
+		packageID = ""
+		if self := strOf(jsGet(wp, "wekanSourceWorkPackage")); openProjectSourceParentPath.MatchString(self) {
+			packageID = strings.TrimPrefix(self, "/api/v3/work_packages/")
+		}
+	}
+	if parent, ok := strings.CutSuffix(attachmentPath, "/attachments"); ok && openProjectSourceParentPath.MatchString(parent) {
+		if packageID == "" || parent == "/api/v3/work_packages/"+packageID {
+			custom.set("OpenProject source attachments path", attachmentPath)
+		}
+	}
+	for _, field := range []struct{ key, name string }{
+		{"createdAt", "OpenProject source creation time"},
+		{"updatedAt", "OpenProject last updated"},
+	} {
+		value := strOf(jsGet(wp, field.key))
+		if openProjectSourceTimestamp.MatchString(value) {
+			if _, err := time.Parse(time.RFC3339Nano, value); err == nil {
+				custom.set(field.name, value)
+			}
+		}
 	}
 	for _, date := range []struct{ key, name string }{{"derivedStartDate", "Derived start date"}, {"derivedDueDate", "Derived due date"}} {
 		if value, err := time.Parse("2006-01-02", strOf(jsGet(wp, date.key))); err == nil {
