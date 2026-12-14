@@ -13,3 +13,5 @@ if .Poker
             .poker-deck
               .poker-card
                 button.inner.js-poker(type="submit", name="state", value="{{.Field}}", class="js-poker-vote-{{.Class}}{{if .Voted}} poker-voted{{end}}") {{.Label}}
+      if .Poker.CanReplay
+        button.js-poker-replay(type="button", data-card="{{.Card.ID}}") {{t $.L "poker-replay"}}

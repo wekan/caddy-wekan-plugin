@@ -3691,6 +3691,19 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
   var currentUser = null, userRequests = 0;
   // Meteor.call / Meteor.callAsync: WeKan's methods that Weddy has, through
   // POST /_methods/{name}; a failure is a Meteor.Error-like {error, reason}.
+  document.addEventListener('click', function (event) {
+    var button = event.target.closest('.js-poker-replay');
+    if (!button || button.disabled) return;
+    button.disabled = true;
+    callAsync('cards.replayPoker', button.dataset.card)
+      .then(function () { return callAsync('cards.unsetPokerEstimation', button.dataset.card); })
+      .then(function () { window.location.reload(); })
+      .catch(function (error) {
+        button.disabled = false;
+        window.alert(error.reason || error.message);
+      });
+  });
+
   function callAsync(name) {
     var args = Array.prototype.slice.call(arguments, 1);
     return fetch('/_methods/' + encodeURIComponent(name), {
