@@ -1403,7 +1403,7 @@ func formatAsana(d extBoard) any {
 	}
 	for _, release := range d.Releases {
 		id := strOf(release["_id"])
-		if len(assignments[id]) == 0 {
+		if d.AsanaScoped && len(assignments[id]) == 0 {
 			continue
 		}
 		gid := "release:" + id
