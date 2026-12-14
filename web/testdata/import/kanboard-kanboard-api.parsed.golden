@@ -22,6 +22,10 @@
   "tasks": [
     {
       "ref": "100",
+      "externalId": "100",
+      "dueDate": "2026-11-01T08:00:00.000Z",
+      "startDate": "",
+      "dueComplete": false,
       "parent_ref": "102",
       "dependencies": [
         {
@@ -40,6 +44,9 @@
       "archived": false,
       "color": "crimson",
       "spent_hours": 1.5,
+      "custom_fields": {
+        "Time estimate (hours)": 3
+      },
       "owner_id": 4,
       "owner_username": "ann",
       "requested_by": "Carl",
@@ -87,6 +94,8 @@
     },
     {
       "ref": "101",
+      "externalId": "101",
+      "dueComplete": true,
       "parent_ref": "102",
       "title": "Imported task",
       "description": "",
@@ -102,6 +111,8 @@
     },
     {
       "ref": "102",
+      "externalId": "102",
+      "dueComplete": true,
       "parent_ref": "100",
       "title": "Child",
       "description": "",
@@ -148,10 +159,6 @@
     {
       "path": "/tasks/3/links/0",
       "reason": "the task has no id, so its child cannot point at it"
-    },
-    {
-      "path": "/tasks/0/time_estimated",
-      "reason": "WeKan cards have no estimate field; map it to a custom field by hand"
     },
     {
       "path": "/tasks/0/files",

@@ -32,6 +32,15 @@ func TestExternalFormatsAreWeKans(t *testing.T) {
 	if err := json.Unmarshal(raw, &d); err != nil {
 		t.Fatal(err)
 	}
+	var collected struct {
+		Items []struct{ DueComplete *bool }
+	}
+	if err := json.Unmarshal(raw, &collected); err != nil {
+		t.Fatal(err)
+	}
+	for i, item := range collected.Items {
+		d.Items[i].PortableDueComplete = item.DueComplete
+	}
 	formats := map[string]string{"markdown": formatMarkdownKanban(d), "opml": formatOpml(d), "todotxt": formatTodoTxt(d),
 		"taskwarrior": formatTaskwarrior(d), "zenkit": string(formatZenkit(d)), "nullboard": formatNullboard(d, time.Now()),
 		"obsidian": formatObsidianKanban(d), "orgmode": formatOrgMode(d), "kanri": string(formatKanri(d, time.Now()))}
@@ -99,8 +108,8 @@ func TestExternalFormatsAreWeKans(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
-		if format == "openproject" {
-			// JSON property order is immaterial to OpenProject's reader.
+		if format == "openproject" || format == "asana" {
+			// Compare the complete JSON document without depending on property order.
 			var actual, expected any
 			if json.Unmarshal([]byte(got), &actual) != nil || json.Unmarshal(want, &expected) != nil ||
 				!reflect.DeepEqual(actual, expected) {

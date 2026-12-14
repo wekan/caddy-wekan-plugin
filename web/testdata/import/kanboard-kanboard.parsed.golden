@@ -4,7 +4,8 @@
   },
   "columns": [
     {
-      "title": "To Do"
+      "title": "To Do",
+      "task_limit": 3
     },
     {
       "title": "Done"
@@ -30,6 +31,9 @@
   "tasks": [
     {
       "ref": "1",
+      "externalId": "1",
+      "dueDate": "2026-11-20T10:00:00.000Z",
+      "startDate": "2026-11-10T00:00:00.000Z",
       "dependencies": [
         {
           "ref": "2",
@@ -96,6 +100,7 @@
     },
     {
       "ref": "2",
+      "externalId": "2",
       "parent_ref": "1",
       "dependencies": [
         {
@@ -137,6 +142,8 @@
     },
     {
       "ref": "3",
+      "externalId": "3",
+      "dueDate": "2026-12-24T18:30:00.000Z",
       "title": "multi\n  line\ttitle",
       "description": "",
       "column_name": "Archived list",
@@ -154,6 +161,9 @@
     },
     {
       "ref": "4",
+      "externalId": "4",
+      "dueDate": "2026-11-12T00:00:00.000Z",
+      "startDate": "2026-11-11T00:00:00.000Z",
       "parent_ref": "2",
       "title": "No list item",
       "description": "",
@@ -170,6 +180,7 @@
     },
     {
       "ref": "5",
+      "externalId": "5",
       "title": "Orphan of an archived list",
       "description": "",
       "swimlane_name": "Default",
@@ -182,6 +193,7 @@
     },
     {
       "ref": "6",
+      "externalId": "6",
       "parent_ref": "3",
       "title": "Backlogged",
       "description": "",

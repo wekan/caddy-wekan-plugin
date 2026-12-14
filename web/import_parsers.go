@@ -4,6 +4,7 @@ import (
 	"sort"
 	"strconv"
 	"strings"
+	"time"
 )
 
 // Each tool's file as the one "Kanboard shape" document importGeneral
@@ -286,6 +287,35 @@ func kanboardLinks(raw []any, unsupported *[]any) (refs []string, hasRef []bool,
 	return
 }
 
+func kanboardSyncDate(value any) (string, bool) {
+	switch date := value.(type) {
+	case nil:
+		return "", true
+	case string:
+		if date == "" || date == "0" {
+			return "", true
+		}
+		if strings.Trim(date, "0123456789") == "" {
+			seconds, err := strconv.ParseFloat(date, 64)
+			if err == nil {
+				return kanboardSyncDate(seconds)
+			}
+			return "", false
+		}
+		if at, ok := jsParseDate(date); ok {
+			return jsISO(at), true
+		}
+	case float64:
+		if date == 0 {
+			return "", true
+		}
+		if date >= -8640000000000 && date <= 8640000000000 {
+			return jsISO(time.UnixMilli(int64(date * 1000))), true
+		}
+	}
+	return "", false
+}
+
 func parseKanboard(data any) (jsObject, error) {
 	columnNames := byID(jsGet(data, "columns"), "title", "name")
 	swimlaneNames := byID(jsGet(data, "swimlanes"), "name", "title")
@@ -313,9 +343,6 @@ func parseKanboard(data any) (jsObject, error) {
 			tags = append(tags, "priority:"+jsNumber(p))
 		}
 		subtasks, _ := jsGet(task, "subtasks").([]any)
-		if e, ok := jsToNumber(jsGet(task, "time_estimated")); ok && e > 0 && !isInf(e) {
-			unsupported = append(unsupported, importUnsupportedObj(at+"/time_estimated", "WeKan cards have no estimate field; map it to a custom field by hand"))
-		}
 		if files, ok := jsGet(task, "files").([]any); ok && len(files) > 0 {
 			unsupported = append(unsupported, importUnsupportedObj(at+"/files", strconv.Itoa(len(files))+" file(s): the API export carries metadata, not file contents"))
 		}
@@ -329,6 +356,18 @@ func parseKanboard(data any) (jsObject, error) {
 		o := jsObject{}
 		if hasRef[n] {
 			o.set("ref", refs[n])
+			o.set("externalId", refs[n])
+		}
+		for _, field := range [][2]string{{"date_due", "dueDate"}, {"date_started", "startDate"}} {
+			if value, present := jsLookup(task, field[0]); present {
+				if date, ok := kanboardSyncDate(value); ok {
+					o.set(field[1], date)
+				}
+			}
+		}
+		switch active := jsGet(task, "is_active"); active {
+		case true, false, 0.0, 1.0, "0", "1":
+			o.set("dueComplete", active == false || active == 0.0 || active == "0")
 		}
 		if p, ok := parents[n]; ok {
 			o.set("parent_ref", p)
@@ -374,6 +413,19 @@ func parseKanboard(data any) (jsObject, error) {
 		}
 		v, def := jsLookup(task, "time_spent")
 		o.setDefined("spent_hours", v, def)
+		custom := jsObject{}
+		if estimate, ok := jsToNumber(jsGet(task, "time_estimated")); ok && estimate > 0 && !isInf(estimate) {
+			custom.set("Time estimate (hours)", estimate)
+		}
+		if score, ok := jsToNumber(jsGet(task, "score")); ok && score > 0 && !isInf(score) {
+			custom.set("Score", score)
+		}
+		if reference, ok := jsGet(task, "reference").(string); ok && jsTrim(reference) != "" {
+			custom.set("Reference", jsTrim(reference))
+		}
+		if len(custom) != 0 {
+			o.set("custom_fields", custom)
+		}
 		v, def = jsLookup(task, "owner_id")
 		o.setDefined("owner_id", v, def)
 		v, def = jsOrDefined(task, "owner_username", "assignee_username")

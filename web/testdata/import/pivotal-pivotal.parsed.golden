@@ -72,6 +72,7 @@
       "title": "-minus first",
       "description": "first\r\nsecond",
       "column_name": "Accepted",
+      "due_complete": true,
       "swimlane_name": "Default",
       "tags": [
         "feature",
@@ -125,6 +126,7 @@
       "title": "Orphan of an archived list",
       "description": "",
       "column_name": "Accepted",
+      "due_complete": true,
       "swimlane_name": "Default",
       "tags": [
         "feature"

@@ -26,6 +26,7 @@
       "title": "Order valves",
       "description": "Two of them",
       "column_name": "Accepted",
+      "due_complete": true,
       "swimlane_name": "Default",
       "tags": [
         "bug",

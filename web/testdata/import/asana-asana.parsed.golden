@@ -1,6 +1,6 @@
 {
   "board": {
-    "name": "Imported Asana project"
+    "name": "Plan & <Go> \"q\" 🚀"
   },
   "columns": [
     {
@@ -30,6 +30,7 @@
   "tasks": [
     {
       "ref": "cardA1",
+      "externalId": "cardA1",
       "dependencies": [
         {
           "ref": "cardB😀2",
@@ -43,6 +44,7 @@
       "date_due": "2026-11-20T10:00:00.000Z",
       "date_started": "2026-11-10T00:00:00.000Z",
       "spent_hours": 1.13,
+      "due_complete": true,
       "date_creation": "2026-11-01T08:00:00.000Z",
       "owner_username": "alice",
       "tags": [
@@ -90,6 +92,7 @@
     },
     {
       "ref": "cardB😀2",
+      "externalId": "cardB😀2",
       "parent_ref": "cardA1",
       "dependencies": [],
       "title": "-minus first",
@@ -97,6 +100,7 @@
       "column_name": "Done",
       "swimlane_name": "Default",
       "spent_hours": 2.5,
+      "due_complete": true,
       "date_end": "2026-11-05T00:00:00.000Z",
       "date_creation": "2026-11-02T00:00:00.000Z",
       "tags": [
@@ -126,6 +130,7 @@
     },
     {
       "ref": "cardC3",
+      "externalId": "cardC3",
       "dependencies": [
         {
           "ref": "cardB😀2",
@@ -137,6 +142,7 @@
       "column_name": "Archived list",
       "swimlane_name": "Default",
       "date_due": "2026-12-24T18:30:00.000Z",
+      "due_complete": true,
       "tags": [],
       "custom_fields": {},
       "checklists": [],
@@ -149,6 +155,7 @@
     },
     {
       "ref": "cardD4",
+      "externalId": "cardD4",
       "parent_ref": "cardB😀2",
       "dependencies": [],
       "title": "No list item",
@@ -157,6 +164,7 @@
       "swimlane_name": "Default",
       "date_due": "2026-11-12T00:00:00.000Z",
       "date_started": "2026-11-11T00:00:00.000Z",
+      "due_complete": false,
       "tags": [
         "p1"
       ],
@@ -166,12 +174,14 @@
     },
     {
       "ref": "cardE5",
+      "externalId": "cardE5",
       "dependencies": [],
       "title": "Orphan of an archived list",
       "description": "",
       "column_name": "In Progress",
       "swimlane_name": "Default",
       "spent_hours": 0.5,
+      "due_complete": false,
       "tags": [],
       "custom_fields": {},
       "checklists": [],
@@ -179,12 +189,14 @@
     },
     {
       "ref": "cardF6",
+      "externalId": "cardF6",
       "parent_ref": "cardC3",
       "dependencies": [],
       "title": "Backlogged",
       "description": "",
       "column_name": "Backlog",
       "swimlane_name": "Default",
+      "due_complete": false,
       "tags": [],
       "custom_fields": {},
       "checklists": [],

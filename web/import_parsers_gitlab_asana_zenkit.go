@@ -437,6 +437,7 @@ func parseAsana(data any) (jsObject, error) {
 		}
 		if g, def := jsLookup(t, "gid"); def && g != nil {
 			o.set("ref", jsStr(g))
+			o.set("externalId", jsStr(g))
 		}
 		if p := jsGet(t, "parent"); jsTruthy(p) {
 			if g, def := jsLookup(p, "gid"); def && !planningOnly[jsStr(g)] {
