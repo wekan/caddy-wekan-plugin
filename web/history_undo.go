@@ -154,7 +154,7 @@ func votingHistoryKey(row map[string]any, field string) string {
 			snapshot, _ := row[side].(map[string]any)
 			value, _ := snapshot["value"].(map[string]any)
 			_, hasEstimate := value["estimation"]
-			if hasEstimate || docString(value, "question") == "" {
+			if hasEstimate || value["question"] == nil {
 				return "estimation"
 			}
 		}
@@ -1474,6 +1474,9 @@ func (s *Server) replayVotingField(ctx context.Context, u *User, row map[string]
 	key := votingHistoryKey(row, field)
 	normalize := func(value any) (any, bool) {
 		if key == "question" {
+			if enabled, ok := value.(bool); field == "poker" && ok {
+				return enabled, true
+			}
 			question, ok := value.(string)
 			return question, ok && strings.TrimSpace(question) != ""
 		}
