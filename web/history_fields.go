@@ -32,8 +32,8 @@ var historyFieldGroups = map[string]map[string]string{
 		"color": "title", "vote": "customFields", "poker": "customFields", "archived": "lifecycle", "deletedAt": "lifecycle"},
 	"list":          {"title": "title", "color": "title", "wipLimit": "title", "archived": "lifecycle", "deletedAt": "lifecycle"},
 	"swimlane":      {"title": "title", "color": "title", "archived": "lifecycle", "deletedAt": "lifecycle"},
-	"checklist":     {"title": "checklists", "hideCheckedChecklistItems": "checklists", "hideAllChecklistItems": "checklists", "showChecklistAtMinicard": "checklists"},
-	"checklistItem": {"title": "checklists", "isFinished": "checklists"},
+	"checklist":     {"title": "checklists", "dueAt": "checklists", "hideCheckedChecklistItems": "checklists", "hideAllChecklistItems": "checklists", "showChecklistAtMinicard": "checklists"},
+	"checklistItem": {"title": "checklists", "dueAt": "checklists", "isFinished": "checklists"},
 	"comment":       {"text": "comments"},
 	"attachment":    {"name": "attachments"},
 }
@@ -245,6 +245,9 @@ func diffHistoryFields(entity string, before, after map[string]any, fields []str
 			if !ha || a == nil {
 				a, ha = []any{}, true
 			}
+		}
+		if f == "dueAt" && (entity == "checklist" || entity == "checklistItem") {
+			hb, ha = true, true
 		}
 		if entity == "checklist" && (f == "hideCheckedChecklistItems" || f == "hideAllChecklistItems" || f == "showChecklistAtMinicard") {
 			// Older checklists omit flags whose effective value is false.

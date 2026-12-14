@@ -624,13 +624,13 @@ func (s *Server) checklistDuePage(w http.ResponseWriter, r *http.Request, u *Use
 		http.Error(w, "this board does not use checklist due dates", http.StatusForbidden)
 		return
 	}
-	coll, filter := "checklists", bson.M{"_id": eq(docString(cl, "_id")), "cardId": eq(c.ID)}
+	entity, filter := "checklist", bson.M{"_id": eq(docString(cl, "_id")), "cardId": eq(c.ID)}
 	if r.PathValue("item") != "" {
 		it, ok := s.checklistItemOf(w, r, c, cl)
 		if !ok {
 			return
 		}
-		coll, filter = "checklistItems", bson.M{"_id": eq(docString(it, "_id"))}
+		entity, filter = "checklistItem", bson.M{"_id": eq(docString(it, "_id"))}
 	}
 	at, del, why := datePickerValue(r)
 	if why != "" {
@@ -641,7 +641,7 @@ func (s *Server) checklistDuePage(w http.ResponseWriter, r *http.Request, u *Use
 	if !del {
 		update = bson.M{"$set": bson.M{"dueAt": *at}}
 	}
-	if _, err := s.db.Collection(coll).UpdateOne(r.Context(), filter, update); err != nil {
+	if _, err := s.entityUpdateOne(r.Context(), u.ID, entity, filter, update); err != nil {
 		http.Error(w, err.Error(), http.StatusInternalServerError)
 		return
 	}

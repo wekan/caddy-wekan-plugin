@@ -53,6 +53,9 @@ func historyViewLabel(lang string, row, content map[string]any) string {
 			return tr(lang, entity)
 		}
 	case "receivedAt", "startAt", "dueAt", "endAt":
+		if docString(content, "field") == "dueAt" && (entity == "checklist" || entity == "checklistItem") {
+			return tr(lang, "card-due")
+		}
 		if entity == "card" {
 			field := docString(content, "field")
 			return tr(lang, "card-"+strings.TrimSuffix(field, "At"))
@@ -254,6 +257,7 @@ func historySummary(lang string, row, content map[string]any) string {
 		return strings.Join(bits, " — ")
 	}
 	if (entity == "card" && docString(row, "group") == "dates") ||
+		(field == "dueAt" && (entity == "checklist" || entity == "checklistItem")) ||
 		(docString(row, "group") == "lifecycle" && field == "deletedAt" && (entity == "card" || entity == "list" || entity == "swimlane")) {
 		switch field {
 		case "receivedAt", "startAt", "dueAt", "endAt", "deletedAt":
