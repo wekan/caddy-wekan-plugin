@@ -715,6 +715,25 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
       error.hidden = false;
     }).finally(function () { submit.disabled = false; });
   });
+  up.on('click', '.js-accessibility-draft', function (event, button) {
+    var body = button.form.elements.body;
+    if (body.value.trim()) return;
+    body.value = [
+      '# Accessibility statement', '',
+      '[Name the organization and the site this statement covers.]', '',
+      '## Compliance status', '',
+      '[Describe the standard evaluated, the outcome and the scope of the evaluation.]', '',
+      '## Known accessibility barriers', '',
+      '[Describe known barriers and any available workarounds.]', '',
+      '## Feedback and contact', '',
+      '[Provide a contact address or form and explain how reports are handled.]', '',
+      '## Enforcement procedure', '',
+      '[Identify the applicable escalation or enforcement contact.]', '',
+      '## Preparation and review', '',
+      '[Enter the assessment method and the preparation and review dates.]'
+    ].join('\n');
+    body.focus();
+  });
   up.on('submit', 'form.js-admin-support', function (event, form) {
     event.preventDefault();
     var submit = form.querySelector('button[type="submit"]');
