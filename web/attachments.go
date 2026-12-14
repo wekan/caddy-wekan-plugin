@@ -484,6 +484,7 @@ func (s *Server) attachmentRoutes(m *http.ServeMux) {
 	m.HandleFunc("POST /b/{board}/cards/{card}/attachments/{id}/rename", s.page(s.renameAttachmentPage))
 	m.HandleFunc("POST /attachments/{id}/delete", s.page(s.deleteAttachmentPage))
 	m.HandleFunc("POST /attachments/{id}/cover", s.page(s.attachmentCoverPage))
+	m.HandleFunc("POST /b/{board}/cards/{card}/attachments/{id}/cover", s.page(s.attachmentCoverPage))
 	m.HandleFunc("POST /attachments/{id}/background", s.page(s.attachmentBackgroundPage))
 	m.HandleFunc("POST /api/attachment/upload", s.api(s.apiUploadAttachment))
 	m.HandleFunc("GET /api/attachment/download/{id}", s.api(s.apiDownloadAttachment))
@@ -1058,7 +1059,11 @@ func openedCoverImageURL(attachment Attachment) string {
 // may change the card.
 func (s *Server) attachmentCoverPage(w http.ResponseWriter, r *http.Request, u *User) {
 	a, err := s.attachment(r, r.PathValue("id"))
-	if err != nil {
+	if err != nil || a.DeletedAt != nil {
+		http.Error(w, "not found", http.StatusNotFound)
+		return
+	}
+	if boardID := r.PathValue("board"); boardID != "" && (boardID != a.Meta.BoardID || r.PathValue("card") != a.Meta.CardID) {
 		http.Error(w, "not found", http.StatusNotFound)
 		return
 	}
@@ -1071,11 +1076,30 @@ func (s *Server) attachmentCoverPage(w http.ResponseWriter, r *http.Request, u *
 		http.Error(w, "only an image is a cover", http.StatusBadRequest)
 		return
 	}
-	update := bson.M{"$set": bson.M{"coverId": a.ID}}
+	next := a.ID
 	if c.CoverID == a.ID {
+		next = ""
+	}
+	filter := bson.M{"_id": eq(c.ID), "boardId": eq(b.ID), "deletedAt": nil}
+	if c.CoverID == "" {
+		filter["coverId"] = bson.M{"$in": bson.A{nil, ""}}
+	} else {
+		filter["coverId"] = eq(c.CoverID)
+	}
+	update := bson.M{"$set": bson.M{"coverId": next}}
+	if next == "" {
 		update = bson.M{"$unset": bson.M{"coverId": ""}}
 	}
-	_, _ = s.db.Collection("cards").UpdateOne(r.Context(), bson.M{"_id": eq(c.ID), "boardId": eq(b.ID)}, update)
+	result, err := s.db.Collection("cards").UpdateOne(r.Context(), filter, update)
+	if err != nil || result.MatchedCount != 1 {
+		http.Error(w, "could not set the cover", http.StatusConflict)
+		return
+	}
+	row := historyChange{BoardID: b.ID, CardID: c.ID, ListID: c.ListID, SwimlaneID: c.SwimlaneID}
+	row.EntityType, row.EntityID, row.Group, row.ChangeType, row.UserID = "card", c.ID, "attachments", "edited", u.ID
+	row.PreviousContent = historyContent("coverId", c.CoverID, true)
+	row.NewContent = historyContent("coverId", next, true)
+	s.recordHistory(r.Context(), row)
 	s.hub.publishFrom(b.ID, "board-changed", r.Header.Get("X-Weddy-Page"))
 	http.Redirect(w, r, "/b/"+b.ID+"/"+b.Slug+"/"+c.ID, http.StatusSeeOther)
 }
