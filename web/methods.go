@@ -48,6 +48,7 @@ func (s *Server) methods() map[string]methodFunc {
 		"cards.unsetPoker":                  s.methodUnsetVoting("poker"),
 		"cards.unsetVote":                   s.methodUnsetVoting("vote"),
 		"cards.setVoteQuestion":             s.methodSetVoteQuestion,
+		"cards.replayPoker":                 s.methodReplayPoker,
 		"cards.pokerVote":                   s.methodPokerVote,
 		"setListCollapsedState":             s.methodSetListCollapsedState,
 		"applyListWidth":                    s.methodApplyListWidth,
@@ -390,6 +391,21 @@ func (s *Server) methodSetVotingEnd(field string) methodFunc {
 			field: end, "modifiedAt": now, "dateLastActivity": now,
 		}})
 	}
+}
+
+func (s *Server) methodReplayPoker(r *http.Request, u *User, args []json.RawMessage) (any, error) {
+	cardID, err := stringArg(args, 0)
+	if err != nil || len(args) != 1 {
+		return nil, &methodError{"Match.Error", "Expected a card ID"}
+	}
+	now := time.Now().UTC()
+	set := bson.M{"modifiedAt": now, "dateLastActivity": now}
+	for _, card := range pokerFields {
+		set["poker."+card[0]] = bson.A{}
+	}
+	return s.saveCardVotingSettings(r, u, cardID, bson.M{
+		"$set": set, "$unset": bson.M{"poker.end": ""},
+	})
 }
 
 func (s *Server) methodUnsetVoting(field string) methodFunc {
