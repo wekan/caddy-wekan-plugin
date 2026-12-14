@@ -321,6 +321,20 @@ func formatTaiga(d extBoard, now time.Time) jsObject {
 	milestones := []any{}
 	sprintNames := map[string]any{}
 	usedSprintNames, milestoneSlugs := map[string]bool{}, map[string]bool{}
+	milestoneIDs := map[string]string{}
+	for _, sprint := range d.Sprints {
+		start, end := isoDate(sprint["plannedStart"]), isoDate(sprint["plannedEnd"])
+		if start == "" || end == "" || end[:10] < start[:10] || strOf(sprint["state"]) == "cancelled" {
+			continue
+		}
+		source := asM(sprint["provenance"])
+		slug := strOf(source["recordId"])
+		if source["system"] == "taiga" && slug != "" && len(slug) <= 50 &&
+			taigaSlug(slug, nil) == slug && !milestoneSlugs[slug] {
+			milestoneSlugs[slug] = true
+			milestoneIDs[strOf(sprint["_id"])] = slug
+		}
+	}
 	for _, sprint := range d.Sprints {
 		start, end := isoDate(sprint["plannedStart"]), isoDate(sprint["plannedEnd"])
 		if start == "" || end == "" || end[:10] < start[:10] || strOf(sprint["state"]) == "cancelled" {
@@ -328,13 +342,9 @@ func formatTaiga(d extBoard, now time.Time) jsObject {
 		}
 		name := taigaUniqueName(strOf(sprint["name"]), usedSprintNames)
 		sprintNames[strOf(sprint["_id"])] = name
-		provenance := asM(sprint["provenance"])
-		slug := strOf(provenance["recordId"])
-		if strOf(provenance["system"]) != "taiga" || slug == "" || len(slug) > 50 ||
-			taigaSlug(slug, nil) != slug || milestoneSlugs[slug] {
+		slug := milestoneIDs[strOf(sprint["_id"])]
+		if slug == "" {
 			slug = taigaSlug(name, milestoneSlugs)
-		} else {
-			milestoneSlugs[slug] = true
 		}
 		milestones = append(milestones, jsObject{
 			{"name", name}, {"owner", nil}, {"created_date", nowText}, {"modified_date", nowText},
