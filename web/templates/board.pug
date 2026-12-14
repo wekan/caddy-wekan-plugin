@@ -89,6 +89,10 @@
           span.board-search-arrow(aria-hidden="true") ›
       ul.sidebar-list.js-weddy-search-results.js-minicards(aria-live="polite")
     .sidebar-content.js-board-sidebar-content
+      if .AccessibilityEnabled
+        a.sidebar-accessibility(href="/accessibility")
+          i.fa.fa-universal-access(aria-hidden="true")
+          span {{t $.L "accessibility"}}
       if .Board.JiraProjectTitle
         p.jira-project-identity Jira · {{.Board.JiraProjectTitle}}
       if .Board.JiraProjectDisplay.leadDisplayName

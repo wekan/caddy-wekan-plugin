@@ -1152,6 +1152,11 @@ func (s *Server) boardPage(w http.ResponseWriter, r *http.Request, u *User) {
 	// WeKan's sidebar: the board menu for a member who is not comment-only or a
 	// worker; its Export for whoever may export the board (models/lib/exportAccess.js).
 	m := b.member(u.ID)
+	if u.ID != "" {
+		var accessibility struct{ Enabled bool }
+		_ = s.db.Collection("accessibilitySettings").FindOne(r.Context(), bson.M{}, options.FindOne().SetProjection(bson.M{"enabled": 1})).Decode(&accessibility)
+		data["AccessibilityEnabled"] = accessibility.Enabled
+	}
 	data["MenuOn"] = m != nil && !m.IsCommentOnly && !m.IsWorker
 	data["CanExport"] = (m != nil && !m.AssignedOnly()) || (m == nil && b.Permission == "public")
 	data["ExportTools"] = exportTools
