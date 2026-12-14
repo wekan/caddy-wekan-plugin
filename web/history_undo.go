@@ -179,7 +179,7 @@ func (s *Server) currentHistoryContent(ctx context.Context, row map[string]any) 
 	if docString(row, "entityType") == "scrum" {
 		return s.scrumHistorySnapshot(ctx, row)
 	}
-	if docString(row, "entityType") == "attachment" && docString(row, "group") == "lifecycle" {
+	if docString(row, "entityType") == "attachment" && (docString(row, "group") == "lifecycle" || attachmentUploadHistoryRow(row)) {
 		var a Attachment
 		filter := bson.M{"_id": eq(docString(row, "entityId")), "meta.boardId": eq(docString(row, "boardId")), "meta.cardId": eq(docString(row, "cardId"))}
 		if s.db.Collection("attachments").FindOne(ctx, filter).Decode(&a) == nil {
@@ -242,8 +242,7 @@ func (s *Server) replayHistoryRow(ctx context.Context, u *User, row map[string]a
 	if docString(row, "entityType") == "board" && docString(row, "group") == "labels" {
 		return s.replayBoardLabelHistory(ctx, u, row, direction)
 	}
-	if docString(row, "entityType") == "attachment" && docString(row, "group") == "attachments" &&
-		docString(row, "changeType") == "added" && direction != "restore" {
+	if attachmentUploadHistoryRow(row) {
 		return s.replayAttachmentUpload(ctx, u, row, direction)
 	}
 	if attachmentNameHistoryRow(row) {
@@ -512,6 +511,11 @@ func (s *Server) replayDependencyHistory(ctx context.Context, u *User, row map[s
 	}
 	s.hub.publish(board.ID, "board-changed")
 	return true, nil
+}
+
+func attachmentUploadHistoryRow(row map[string]any) bool {
+	return docString(row, "entityType") == "attachment" && docString(row, "group") == "attachments" &&
+		docString(row, "changeType") == "added"
 }
 
 func (s *Server) replayAttachmentUpload(ctx context.Context, u *User, row map[string]any, direction string) (bool, error) {
@@ -1556,6 +1560,9 @@ func (s *Server) methodHistoryRestore(r *http.Request, u *User, args []json.RawM
 		if content == nil {
 			content = row["previousContent"]
 		}
+		if attachmentUploadHistoryRow(row) {
+			content = s.currentHistoryContent(ctx, row)
+		}
 		if snapshot, ok := content.(map[string]any); ok && snapshot["archiveCascadeChild"] == true {
 			copy := maps.Clone(snapshot)
 			delete(copy, "archiveCascadeChild")
@@ -1564,6 +1571,9 @@ func (s *Server) methodHistoryRestore(r *http.Request, u *User, args []json.RawM
 		common := historyChange{BoardID: docString(row, "boardId"), SwimlaneID: row["swimlaneId"], ListID: row["listId"], CardID: row["cardId"],
 			EntityType: docString(row, "entityType"), EntityID: docString(row, "entityId"), Group: docString(row, "group"), ChangeType: "restored", Source: boardLabelHistoryWebSource(row),
 			PreviousContent: displaced, NewContent: content, BatchID: batch, RestoredFromID: docString(row, "_id"), RestoredByUserID: u.ID}
+		if attachmentUploadHistoryRow(row) {
+			common.Group = "lifecycle"
+		}
 		author := common
 		author.UserID = docString(row, "userId")
 		s.recordHistory(ctx, author)
