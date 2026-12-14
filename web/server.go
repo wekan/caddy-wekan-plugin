@@ -1696,7 +1696,7 @@ type pokerCard struct {
 
 type pokerView struct {
 	Question                             string
-	Estimate                             string
+	Estimate, Winner                     string
 	CanVote, CanReplay, CanFinish, Ended bool
 	Cards                                []pokerCard
 }
@@ -1735,6 +1735,14 @@ func (s *Server) cardPoker(ctx context.Context, b *Board, u *User, cardID, lang 
 	for _, f := range pokerFields {
 		ballots := stringsOf(c.Poker[f[0]])
 		p.Cards = append(p.Cards, pokerCard{Field: f[0], Class: f[1], Label: tr(lang, f[2]), Voted: slices.Contains(ballots, u.ID), Count: len(ballots)})
+	}
+	if expired {
+		best := 0
+		for _, choice := range p.Cards {
+			if choice.Count > best || (choice.Count == best && best > 0 && choice.Field != "unsure") {
+				best, p.Winner = choice.Count, choice.Field
+			}
+		}
 	}
 	return p
 }

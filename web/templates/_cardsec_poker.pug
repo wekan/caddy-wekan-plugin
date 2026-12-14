@@ -16,8 +16,12 @@ if .Poker
       if .Poker.Ended
         dl.poker-tally
           each pc in .Poker.Cards
-            dt {{.Label}}
-            dd(data-choice="{{.Field}}") {{.Count}}
+            dt
+              if eq .Field $.Poker.Winner
+                strong {{.Label}}
+              else
+                | {{.Label}}
+            dd(data-choice="{{.Field}}", data-winner="{{if eq .Field $.Poker.Winner}}true{{end}}") {{.Count}}
       if .Poker.CanFinish
         button.js-poker-finish(type="button", data-card="{{.Card.ID}}") {{t $.L "poker-finish"}}
       if .Poker.CanReplay
