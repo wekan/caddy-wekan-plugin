@@ -15,16 +15,17 @@ import (
 
 type minicardPokerBadge struct {
 	Question, Estimate string
-	Voted              bool
+	Voted, Enabled     bool
 }
 
 func minicardPokerOf(raw any, viewerID string, now time.Time) *minicardPokerBadge {
 	data := asM(raw)
 	question := docString(data, "question")
-	if question == "" {
+	enabled := data["question"] == true
+	if question == "" && !enabled {
 		return nil
 	}
-	badge := &minicardPokerBadge{Question: question}
+	badge := &minicardPokerBadge{Question: question, Enabled: enabled}
 	for _, field := range pokerFields {
 		if slices.Contains(stringsOf(data[field[0]]), viewerID) {
 			badge.Voted = true

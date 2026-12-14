@@ -2422,7 +2422,7 @@
                                       i.fa(class="fa-{{.Icon}}{{if .Highlight}} sticker-{{.Highlight}}{{end}}")
                             else if eq .Key "poker"
                               if $c.MinicardPoker
-                                .badge.badge-state-image-only.minicard-poker(title="{{$c.MinicardPoker.Question}}")
+                                .badge.badge-state-image-only.minicard-poker(title="{{if $c.MinicardPoker.Enabled}}{{t $.L `poker-question`}}{{else}}{{$c.MinicardPoker.Question}}{{end}}")
                                   span.badge-icon(class="{{if $c.MinicardPoker.Voted}}text-green{{end}}")
                                     i.fa.fa-check-square
                                   if $c.MinicardPoker.Estimate
