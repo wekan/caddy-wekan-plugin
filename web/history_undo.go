@@ -562,12 +562,17 @@ func (s *Server) applyHistoryRow(ctx context.Context, row map[string]any, direct
 		}
 		return s.replayCommentLifecycle(ctx, row, content, remove, added)
 	}
-	if docString(row, "entityType") == "checklistItem" &&
-		docString(row, "group") == "checklists" && docString(row, "changeType") == "removed" {
-		if direction == "redo" {
-			content, _ = row["previousContent"].(map[string]any)
+	if docString(row, "entityType") == "checklistItem" && docString(row, "group") == "checklists" {
+		switch docString(row, "changeType") {
+		case "added":
+			if direction != "restore" {
+				snapshot, _ := row["newContent"].(map[string]any)
+				return s.replayChecklistItemLifecycle(ctx, row, snapshot, direction == "undo", true)
+			}
+		case "removed":
+			snapshot, _ := row["previousContent"].(map[string]any)
+			return s.replayChecklistItemLifecycle(ctx, row, snapshot, direction == "redo", false)
 		}
-		return s.replayRemovedChecklistItem(ctx, row, content, direction)
 	}
 	// Older selected restores recorded only the live state on the new side.
 	if docString(row, "entityType") == "attachment" && docString(row, "group") == "lifecycle" {
@@ -1191,7 +1196,7 @@ func checklistRestoreDocument(saved map[string]any, id, boardID, cardID string) 
 	return doc
 }
 
-func (s *Server) replayRemovedChecklistItem(ctx context.Context, row, content map[string]any, direction string) bool {
+func (s *Server) replayChecklistItemLifecycle(ctx context.Context, row, content map[string]any, remove, added bool) bool {
 	doc, _ := content["document"].(map[string]any)
 	id, boardID, cardID := docString(row, "entityId"), docString(row, "boardId"), docString(row, "cardId")
 	checklistID, title := docString(doc, "checklistId"), docString(doc, "title")
@@ -1223,9 +1228,12 @@ func (s *Server) replayRemovedChecklistItem(ctx context.Context, row, content ma
 			item["assigneeId"] = assignee
 		}
 	}
-	if direction == "redo" {
+	if remove {
 		filter := bson.M{"_id": eq(id), "boardId": eq(boardID), "cardId": eq(cardID), "checklistId": eq(checklistID),
 			"title": eq(title), "sort": sort}
+		if added && docString(doc, "boardId") == "" {
+			filter["boardId"] = bson.M{"$in": bson.A{boardID, nil}}
+		}
 		if item["isFinished"] == true {
 			filter["isFinished"] = true
 		} else {

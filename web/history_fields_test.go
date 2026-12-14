@@ -278,7 +278,7 @@ func TestCardMoveUndo(t *testing.T) {
 // recorded (insertRecorded, deleteOneRecorded) - or listed with why.
 var unrecordedEntityWrites = map[string]string{
 	"history_undo.go:replayRemovedChecklist:checklists":           "restores a checklist as part of History",
-	"history_undo.go:replayRemovedChecklistItem:checklistItems":   "replays a removed checklist item as part of History",
+	"history_undo.go:replayChecklistItemLifecycle:checklistItems": "replays checklist item creation and removal as part of History",
 	"card_checklist_writes.go:deleteChecklist:checklists":         "records the checklist and its items together after deletion",
 	"api_lanes.go:archiveTemplateListCards:lists":                 "clears cascade bookkeeping after the recorded archive",
 	"api_lanes.go:apiArchiveList:lists":                           "saves the card selection of an already-recorded pending cascade",
