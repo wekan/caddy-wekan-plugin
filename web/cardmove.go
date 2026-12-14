@@ -96,6 +96,29 @@ func (s *Server) placesPage(w http.ResponseWriter, r *http.Request, u *User) {
 			}
 		}
 	}
+	if destination := r.URL.Query().Get("linkDestination"); r.URL.Query().Get("cards") == "1" && destination != "" {
+		if s.writableBoard(r.Context(), destination, u) == nil {
+			http.Error(w, "not found", http.StatusNotFound)
+			return
+		}
+		filter := bson.M{"boardId": eq(destination), "type": "cardType-linkedCard",
+			"archived": bson.M{"$ne": true}, "deletedAt": nil}
+		var mirrored []any
+		err := s.db.Collection("cards").Distinct(r.Context(), "linkedId", filter).Decode(&mirrored)
+		if err != nil {
+			http.Error(w, "could not load links", http.StatusInternalServerError)
+			return
+		}
+		excluded := make(map[string]bool, len(mirrored))
+		for _, id := range mirrored {
+			if value, ok := id.(string); ok {
+				excluded[value] = true
+			}
+		}
+		out["cards"] = slices.DeleteFunc(out["cards"], func(card map[string]any) bool {
+			return excluded[docString(card, "_id")]
+		})
+	}
 	writeJSON(w, http.StatusOK, out)
 }
 

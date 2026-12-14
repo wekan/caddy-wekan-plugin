@@ -5047,7 +5047,7 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     done.disabled = true;
     error.hidden = true;
     try {
-      var response = await fetch('/b/' + encodeURIComponent(board) + '/places?cards=1', { credentials: 'same-origin' });
+      var response = await fetch('/b/' + encodeURIComponent(board) + '/places?cards=1&linkDestination=' + encodeURIComponent(form.dataset.board), { credentials: 'same-origin' });
       if (!response.ok) throw new Error();
       var places = await response.json();
       if (form.linkLoad !== load) return;

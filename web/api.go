@@ -588,7 +588,8 @@ func (s *Server) apiAddCard(w http.ResponseWriter, r *http.Request, u *User) {
 	// may change on its own board (WeKan's createLinkedCardFor) - not a
 	// read-only member's, and an assigned-only member's only when it is
 	// assigned to them - as the in-app Link popup allows.
-	if strings.HasSuffix(r.Pattern, "/linked-cards") && docString(req, "linkedId") == "" {
+	composer := strings.HasSuffix(r.Pattern, "/linked-cards")
+	if composer && docString(req, "linkedId") == "" {
 		writeJSON(w, http.StatusBadRequest, map[string]string{"error": "invalid-linked-card"})
 		return
 	}
@@ -614,6 +615,20 @@ func (s *Server) apiAddCard(w http.ResponseWriter, r *http.Request, u *User) {
 		if src.Archived || (src.Type != "" && src.Type != "cardType-card") {
 			writeJSON(w, http.StatusBadRequest, map[string]string{"error": "invalid-linked-card"})
 			return
+		}
+		if composer {
+			s.boardLinkMu.Lock()
+			defer s.boardLinkMu.Unlock()
+			n, err := s.db.Collection("cards").CountDocuments(r.Context(), bson.M{"boardId": b.ID,
+				"type": "cardType-linkedCard", "linkedId": src.ID, "archived": bson.M{"$ne": true}, "deletedAt": nil})
+			if err != nil {
+				apiError(w, http.StatusInternalServerError, err.Error())
+				return
+			}
+			if n > 0 {
+				writeJSON(w, http.StatusConflict, bson.M{"error": "invalid-linked-card"})
+				return
+			}
 		}
 		linked = &src
 		if t, _ := req["title"].(string); strings.TrimSpace(t) == "" {
