@@ -149,10 +149,15 @@ func (s *Server) requireHistoryIntegrity(r *http.Request, u *User, row map[strin
 // currentHistoryContent is currentContentOf for what Weddy applies: a
 // list's lifecycle.
 func (s *Server) currentHistoryContent(ctx context.Context, row map[string]any) any {
-	if docString(row, "entityType") == "card" && docString(historyViewContent(row), "field") == "vote" {
+	field := docString(historyViewContent(row), "field")
+	if docString(row, "entityType") == "card" && (field == "vote" || field == "poker") {
 		card := s.findDoc(ctx, "cards", bson.M{"_id": eq(docString(row, "entityId")), "boardId": eq(docString(row, "boardId"))})
-		vote, _ := card["vote"].(map[string]any)
-		return historyContent("vote", map[string]any{"question": docString(vote, "question")}, true)
+		settings, _ := card[field].(map[string]any)
+		key := "question"
+		if field == "poker" {
+			key = "estimation"
+		}
+		return historyContent(field, map[string]any{key: settings[key]}, true)
 	}
 	if docString(row, "entityType") == "board" && docString(historyViewContent(row), "field") == "backgroundImageURL" {
 		board := s.findDoc(ctx, "boards", bson.M{"_id": eq(docString(row, "boardId"))})
@@ -282,8 +287,8 @@ func (s *Server) replayHistoryRow(ctx context.Context, u *User, row map[string]a
 	switch field {
 	case "backgroundImageURL":
 		return s.replayBoardBackground(ctx, u, row, direction)
-	case "vote":
-		return s.replayVoteQuestion(ctx, u, row, direction)
+	case "vote", "poker":
+		return s.replayVotingField(ctx, u, row, direction, field)
 	case "coverId":
 		return s.replayCardCover(ctx, u, row, direction)
 	case "checklistCard":
@@ -1436,7 +1441,7 @@ func (s *Server) replayBoardBackground(ctx context.Context, u *User, row map[str
 	return err == nil && result.ModifiedCount == 1, err
 }
 
-func (s *Server) replayVoteQuestion(ctx context.Context, u *User, row map[string]any, direction string) (bool, error) {
+func (s *Server) replayVotingField(ctx context.Context, u *User, row map[string]any, direction, field string) (bool, error) {
 	cardID, boardID := docString(row, "entityId"), docString(row, "boardId")
 	if docString(row, "entityType") != "card" || docString(row, "group") != "customFields" || !validID(cardID) {
 		return false, nil
@@ -1453,23 +1458,34 @@ func (s *Server) replayVoteQuestion(ctx context.Context, u *User, row map[string
 	if !board.WritableIn(ctx, s, u, "write", &card) {
 		return false, &methodError{"not-authorized", "You cannot change this vote."}
 	}
-	question := func(side string) string {
+	key := "question"
+	if field == "poker" {
+		key = "estimation"
+	}
+	read := func(side string) (any, bool) {
 		snapshot, _ := row[side].(map[string]any)
 		value, _ := snapshot["value"].(map[string]any)
-		if snapshot["field"] != "vote" {
-			return ""
+		if snapshot["field"] != field {
+			return nil, false
 		}
-		return docString(value, "question")
+		if field == "vote" {
+			question := docString(value, key)
+			return question, strings.TrimSpace(question) != ""
+		}
+		estimate := historyNumber(value[key])
+		return estimate, !math.IsNaN(estimate) && !math.IsInf(estimate, 0)
 	}
-	before, after := question("previousContent"), question("newContent")
+	before, beforeOK := read("previousContent")
+	after, afterOK := read("newContent")
 	if direction == "undo" {
 		before, after = after, before
 	}
-	if strings.TrimSpace(before) == "" || strings.TrimSpace(after) == "" || before == after {
+	if !beforeOK || !afterOK || before == after {
 		return false, nil
 	}
-	filter["vote.question"] = eq(before)
-	result, err := s.db.Collection("cards").UpdateOne(ctx, filter, bson.M{"$set": bson.M{"vote.question": after}})
+	path := field + "." + key
+	filter[path] = bson.M{"$eq": before}
+	result, err := s.db.Collection("cards").UpdateOne(ctx, filter, bson.M{"$set": bson.M{path: after}})
 	return err == nil && result.ModifiedCount == 1, err
 }
 
@@ -1726,7 +1742,7 @@ func (s *Server) methodHistoryRestore(r *http.Request, u *User, args []json.RawM
 		if content == nil {
 			content = row["previousContent"]
 		}
-		if attachmentUploadHistoryRow(row) || docString(historyViewContent(row), "field") == "vote" {
+		if attachmentUploadHistoryRow(row) || docString(historyViewContent(row), "field") == "vote" || docString(historyViewContent(row), "field") == "poker" {
 			content = s.currentHistoryContent(ctx, row)
 		}
 		if snapshot, ok := content.(map[string]any); ok && snapshot["archiveCascadeChild"] == true {
