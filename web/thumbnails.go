@@ -54,6 +54,9 @@ var thumbnailExtensions = map[string]bool{"png": true, "jpg": true, "jpeg": true
 // no type - here only the formats Weddy reads.
 func thumbnailMIME(a *Attachment) string {
 	typ := strings.ToLower(strings.TrimSpace(strings.SplitN(a.Type, ";", 2)[0]))
+	if typ == "image/x-ms-bmp" {
+		return "image/bmp"
+	}
 	if typ == "application/octet-stream" {
 		switch strings.ToLower(filepath.Ext(a.Name)) {
 		case ".png":
