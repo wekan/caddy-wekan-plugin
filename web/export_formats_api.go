@@ -1041,7 +1041,11 @@ func gitLabPlanning(rows []map[string]any, sprint bool) map[string]jsObject {
 		if iid == 0 {
 			iid = id
 			for reservedIIDs[iid] {
-				iid++
+				if iid == 9007199254740991 {
+					iid = 1
+				} else {
+					iid++
+				}
 			}
 			reservedIIDs[iid] = true
 		}
