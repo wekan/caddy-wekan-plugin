@@ -1288,7 +1288,8 @@ type asanaName struct {
 }
 
 type asanaGID struct {
-	GID string `json:"gid"`
+	GID            string `json:"gid"`
+	PrimaryRelease bool   `json:"wekan_primary_release,omitempty"`
 }
 
 type asanaSubtask struct {
@@ -1396,7 +1397,7 @@ func formatAsana(d extBoard) any {
 	assignments := map[string][]asanaGID{}
 	for _, item := range d.Items {
 		for _, id := range item.AsanaReleaseIDs {
-			assignments[id] = append(assignments[id], asanaGID{GID: item.CardID})
+			assignments[id] = append(assignments[id], asanaGID{GID: item.CardID, PrimaryRelease: id == item.ReleaseID})
 		}
 	}
 	used := map[string]bool{}

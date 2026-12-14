@@ -734,6 +734,12 @@ func (g *generalImport) cards(b *Board, tasks []any, columns []string, doc any) 
 				}
 			}
 			if len(ids) > 0 {
+				if primary := g.releases[strOf(jsGet(task, "asana_primary_release"))]; primary != "" {
+					if index := slices.Index(ids, any(primary)); index > 0 {
+						copy(ids[1:index+1], ids[:index])
+						ids[0] = primary
+					}
+				}
 				scrum := bson.M{"releaseId": ids[0]}
 				if len(ids) > 1 {
 					scrum["releaseIds"] = ids

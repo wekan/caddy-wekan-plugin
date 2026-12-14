@@ -79,6 +79,17 @@ func asanaImportPlanning(doc *jsObject, items, tasks []any) {
 	}
 	for _, milestone := range milestones {
 		assign(milestone.index, milestone.id)
+		if jsGet(items[milestone.index], "wekan_release_only") == true {
+			dependencies, _ := jsGet(items[milestone.index], "dependencies").([]any)
+			for _, dependency := range dependencies {
+				id, _ := jsRefOf(jsLookup(dependency, "gid"))
+				if index, ok := indexByID[id]; ok && jsGet(dependency, "wekan_primary_release") == true {
+					task := tasks[index].(jsObject)
+					task.set("asana_primary_release", milestone.id)
+					tasks[index] = task
+				}
+			}
+		}
 		ids := asanaPlanningIDs(jsGet(items[milestone.index], "dependencies"))
 		ids = append(ids, reverse[milestone.id]...)
 		visited := map[string]bool{}
