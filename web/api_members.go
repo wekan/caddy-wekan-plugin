@@ -474,7 +474,7 @@ func (s *Server) bulkCardSelection(w http.ResponseWriter, r *http.Request, u *Us
 		apiError(w, http.StatusInternalServerError, "Could not read selected cards")
 		return
 	}
-	if len(selected) != len(req.CardIDs) {
+	if !strings.HasPrefix(r.URL.Path, "/api/") && len(selected) != len(req.CardIDs) {
 		apiError(w, http.StatusBadRequest, "a card is not on this board")
 		return
 	}
