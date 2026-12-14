@@ -27,7 +27,7 @@ var (
 	pivotalMonths     = []string{"Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"}
 	pivotalWordsDate  = regexp.MustCompile(`^([A-Za-z]{3})[a-z]*\.? (\d{1,2}), (\d{4})$`)
 	pivotalUSDate     = regexp.MustCompile(`^(\d{1,2})/(\d{1,2})/(\d{4})$`)
-	pivotalCommentRe  = jsRegexp(`^((?s:.)*?)\s*\(([^()]+?) - ([A-Za-z]{3}[a-z]*\.? \d{1,2}, \d{4})\)\s*$`)
+	pivotalCommentRe  = jsRegexp(`^((?s:.)*?)\s*\(([^()]+?) - ([A-Za-z]{3}[a-z]*\.? \d{1,2}, \d{4}|\d{1,2}/\d{1,2}/\d{4})\)\s*$`)
 	pivotalRef        = regexp.MustCompile(`#\d+`)
 )
 
