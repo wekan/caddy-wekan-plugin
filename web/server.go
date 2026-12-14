@@ -1718,6 +1718,9 @@ func (s *Server) cardPoker(ctx context.Context, b *Board, u *User, cardID, lang 
 		return nil
 	}
 	q, _ := c.Poker["question"].(string)
+	if c.Poker["question"] == true {
+		q = tr(lang, "poker-question")
+	}
 	if q == "" {
 		return nil
 	}

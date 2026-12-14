@@ -40,6 +40,7 @@ func (s *Server) methods() map[string]methodFunc {
 		"setLanguage":                       s.methodSetLanguage,
 		"cards.unsetPokerEstimation":        s.methodUnsetPokerEstimation,
 		"cards.setPokerEstimation":          s.methodSetPokerEstimation,
+		"cards.setPokerQuestion":            s.methodSetPokerQuestion,
 		"cards.pokerVote":                   s.methodPokerVote,
 		"setListCollapsedState":             s.methodSetListCollapsedState,
 		"applyListWidth":                    s.methodApplyListWidth,
@@ -309,6 +310,32 @@ func (s *Server) methodUnsetPokerEstimation(r *http.Request, u *User, args []jso
 }
 
 func (s *Server) savePokerEstimation(r *http.Request, u *User, cardID string, estimate *float64) (any, error) {
+	now := time.Now().UTC()
+	set := bson.M{"modifiedAt": now, "dateLastActivity": now}
+	update := bson.M{"$set": set}
+	if estimate == nil {
+		update["$unset"] = bson.M{"poker.estimation": ""}
+	} else {
+		set["poker.estimation"] = *estimate
+	}
+	return s.savePokerSettings(r, u, cardID, update)
+}
+
+func (s *Server) methodSetPokerQuestion(r *http.Request, u *User, args []json.RawMessage) (any, error) {
+	cardID, err := stringArg(args, 0)
+	var enabled, guests *bool
+	if err != nil || len(args) != 3 || json.Unmarshal(args[1], &enabled) != nil || enabled == nil ||
+		json.Unmarshal(args[2], &guests) != nil || guests == nil {
+		return nil, &methodError{"Match.Error", "Expected a card ID and two booleans"}
+	}
+	now := time.Now().UTC()
+	return s.savePokerSettings(r, u, cardID, bson.M{"$set": bson.M{
+		"poker.question": *enabled, "poker.allowNonBoardMembers": *guests,
+		"modifiedAt": now, "dateLastActivity": now,
+	}})
+}
+
+func (s *Server) savePokerSettings(r *http.Request, u *User, cardID string, update bson.M) (any, error) {
 	ctx := r.Context()
 	var card Card
 	if !validID(cardID) || s.db.Collection("cards").FindOne(ctx, bson.M{"_id": eq(cardID)}).Decode(&card) != nil {
@@ -317,14 +344,6 @@ func (s *Server) savePokerEstimation(r *http.Request, u *User, cardID string, es
 	board, err := s.boardFor(ctx, card.BoardID, u)
 	if err != nil || !board.WritableIn(ctx, s, u, "write", &card) {
 		return nil, &methodError{"not-authorized", "Access denied"}
-	}
-	now := time.Now().UTC()
-	set := bson.M{"modifiedAt": now, "dateLastActivity": now}
-	update := bson.M{"$set": set}
-	if estimate == nil {
-		update["$unset"] = bson.M{"poker.estimation": ""}
-	} else {
-		set["poker.estimation"] = *estimate
 	}
 	result, err := s.cardsUpdateOne(ctx, u.ID, bson.M{"_id": eq(cardID), "boardId": eq(card.BoardID), "deletedAt": nil}, update)
 	if err != nil {
