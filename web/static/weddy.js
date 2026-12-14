@@ -7470,6 +7470,18 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     var method = wrapper.getAttribute('data-personal-width') === 'true' ? 'setPersonalAutoWidth' : 'setBoardAutoWidth';
     callAsync(method, boardId, on).then(function () { reloadBoard(); }, function (e) { window.alert(e.reason || e.message); });
   });
+  // The resize handle is positioned inside the horizontal scroll container.
+  up.compiler('.js-swimlane-resize-handle', function (handle) {
+    var lane = handle.closest('.js-swimlane');
+    if (!lane) return;
+    function followScroll() {
+      handle.style.transform = lane.scrollLeft ? 'translateX(' + lane.scrollLeft + 'px)' : '';
+
+    }
+    lane.addEventListener('scroll', followScroll, { passive: true });
+    followScroll();
+    return function () { lane.removeEventListener('scroll', followScroll); };
+  });
   function resizeStart(event) {
     var handle = event.target.closest && event.target.closest('.js-list-resize-handle, .js-swimlane-resize-handle');
     if (!handle || (event.type === 'mousedown' && event.button !== 0)) return;

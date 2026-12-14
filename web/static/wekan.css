@@ -891,6 +891,12 @@ body.is-dragging-checklist-item { user-select: none; -webkit-user-select: none; 
 .js-swimlane[style*="height"] { display: flex; flex-direction: column; overflow: hidden; }
 .js-swimlane[style*="height"] > .list-group { flex: 1 1 auto; min-height: 0; overflow: auto; }
 .swimlane-resize-handle { position: absolute; bottom: 0; inset-inline: 0; height: 8px; cursor: row-resize; z-index: 20; border-radius: 2px; }
+.board-canvas.shared-list-headers .js-swimlane:not([style*="height"]) {
+  padding-bottom: 24px;
+}
+.board-canvas.shared-list-headers .js-swimlane:not([style*="height"]) > .swimlane-resize-handle {
+  bottom: 16px;
+}
 .swimlane:hover .swimlane-resize-handle { background: rgba(0, 0, 0, .1); }
 .swimlane-resize-handle:hover { background: rgba(0, 123, 255, .4); }
 .list.list-resizing, .swimlane.swimlane-resizing { transition: none !important; }
