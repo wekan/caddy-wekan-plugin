@@ -293,6 +293,11 @@ func expandTemplateBoundedGroup(pattern string, subjectLength int) (string, []st
 			open = false
 		}
 	}
+	// Only consuming optional iterations can help a lazy repeat reach its
+	// suffix. Required iterations may still match the empty string.
+	if !open && match[6] == "?" && templateRegexMinimumWidth(body) == 0 {
+		maximum = min(maximum, minimum+subjectLength)
+	}
 	if maximum*len(group) > maxTemplateValue {
 		return "", nil, false
 	}
@@ -301,7 +306,11 @@ func expandTemplateBoundedGroup(pattern string, subjectLength int) (string, []st
 		if open {
 			captureCount++
 		}
-		if captureCount*parsed.MaxCap() > 64 ||
+		capturesPerIteration := parsed.MaxCap()
+		if match[1] == "?:" {
+			capturesPerIteration-- // The parser added a capture around the body.
+		}
+		if captureCount*capturesPerIteration > 64 ||
 			(open && templateRegexMinimumWidth(parsed.Sub[0]) == 0) {
 			return "", nil, false
 		}
