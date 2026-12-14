@@ -1,11 +1,40 @@
 package web
 
 import (
+	"go.mongodb.org/mongo-driver/v2/mongo/options"
 	"net/http"
 	"slices"
+	"time"
 
 	"go.mongodb.org/mongo-driver/v2/bson"
 )
+
+type accessibilitySettings struct {
+	Enabled bool
+	Title   string
+	Body    string
+}
+
+func (s *Server) saveAccessibilitySettings(w http.ResponseWriter, r *http.Request, u *User) {
+	if !u.IsAdmin {
+		http.NotFound(w, r)
+		return
+	}
+	r.Body = http.MaxBytesReader(w, r.Body, 1<<20)
+	if err := r.ParseForm(); err != nil {
+		http.Error(w, "Invalid form", http.StatusBadRequest)
+		return
+	}
+	_, err := s.db.Collection("accessibilitySettings").UpdateOne(r.Context(), bson.M{}, bson.M{
+		"$set":         bson.M{"enabled": r.PostForm.Get("enabled") == "on", "title": r.PostForm.Get("title"), "body": r.PostForm.Get("body"), "modifiedAt": time.Now().UTC()},
+		"$setOnInsert": bson.M{"_id": randomID(), "createdAt": time.Now().UTC()},
+	}, options.UpdateOne().SetUpsert(true))
+	if err != nil {
+		http.Error(w, "Could not save settings", http.StatusInternalServerError)
+		return
+	}
+	http.Redirect(w, r, "/admin/settings/appearance", http.StatusSeeOther)
+}
 
 func (s *Server) adminAppearancePage(w http.ResponseWriter, r *http.Request, u *User) {
 	if !u.IsAdmin {
@@ -37,11 +66,13 @@ func (s *Server) adminAppearancePage(w http.ResponseWriter, r *http.Request, u *
 	if appearance == "appearance" {
 		appearance = "Appearance"
 	}
+	var accessibility accessibilitySettings
+	_ = s.db.Collection("accessibilitySettings").FindOne(r.Context(), bson.M{}).Decode(&accessibility)
 	fields := s.siteMinicardFields(r.Context())
 	s.render(w, r, "adminappearance", http.StatusOK, map[string]any{
 		"Title": tr(lang, "layout"), "User": u, "SettingID": settings.ID,
 		"HeaderPageTitle": tr(lang, "admin-panel") + " / " + tr(lang, "settings") + " / " + appearance,
-		"Support":         settings, "DateEnabled": settings.Date.Enabled, "DateFormats": formats, "SiteDate": settings.Date,
+		"Accessibility":   accessibility, "Support": settings, "DateEnabled": settings.Date.Enabled, "DateFormats": formats, "SiteDate": settings.Date,
 		"MinicardMenu": boardFlag(fields, "minicardMenu", true), "MinicardCollapse": boardFlag(fields, "collapse", true),
 		"ListTitle": boardFlag(fields, "listTitle", true), "Forecast": boardFlag(fields, "forecast", true),
 	})

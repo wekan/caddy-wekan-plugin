@@ -336,11 +336,7 @@ func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 }
 
 func (s *Server) accessibilityPage(w http.ResponseWriter, r *http.Request, u *User) {
-	var settings struct {
-		Enabled bool
-		Title   string
-		Body    string
-	}
+	var settings accessibilitySettings
 	_ = s.db.Collection("accessibilitySettings").FindOne(r.Context(), bson.M{}).Decode(&settings)
 	lang := languageOf(r, u).Tag
 	message := tr(lang, "accessibility-info-not-added-yet")
@@ -434,6 +430,7 @@ func (s *Server) routes() {
 	m.HandleFunc("POST /b/{board}/lists/{list}/permissions", s.page(s.saveListPermissions))
 	m.HandleFunc("POST /b/{board}/integrations/{hook}/notifications", s.page(s.saveHookDelivery))
 	m.HandleFunc("GET /admin/settings/security", s.page(s.adminImportSecurityPage))
+	m.HandleFunc("POST /admin/settings/accessibility", s.page(s.saveAccessibilitySettings))
 	m.HandleFunc("GET /admin/settings/appearance", s.page(s.adminAppearancePage))
 	m.HandleFunc("GET /admin/settings/features", s.page(s.adminMeetingFeaturesPage))
 	m.HandleFunc("GET /admin/notifications", s.page(s.adminNotificationsPage))

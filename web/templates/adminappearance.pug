@@ -60,3 +60,18 @@
       textarea(name="content") {{.Support.SupportText}}
     p.js-admin-support-error(hidden, role="alert")
     button(type="submit") {{t $.L "save"}}
+  form.js-admin-accessibility(method="post", action="/admin/settings/accessibility")
+    h2 {{t $.L "accessibility"}}
+    label
+      if .Accessibility.Enabled
+        input(type="checkbox", name="enabled", checked)
+      else
+        input(type="checkbox", name="enabled")
+      |  {{t $.L "accessibility-page-enabled"}}
+    label
+      | {{t $.L "accessibility-title"}}
+      input(name="title", value="{{.Accessibility.Title}}")
+    label
+      | {{t $.L "accessibility-content"}}
+      textarea(name="body") {{.Accessibility.Body}}
+    button(type="submit") {{t $.L "save"}}
