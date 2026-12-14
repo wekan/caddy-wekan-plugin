@@ -5119,6 +5119,19 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     }
   }
 
+  function composerDraftKey(list) {
+    var user = document.body.dataset.composerUser;
+    if (!user) return '';
+    return 'wekan-card-title-draft:' + JSON.stringify([
+      user, list.closest('.board-wrapper').dataset.board, list.dataset.swimlane, list.dataset.list
+    ]);
+  }
+
+  up.on('input', 'form.js-card-composer textarea.js-card-title', function (event, title) {
+    var key = composerDraftKey(title.closest('.js-list'));
+    if (key) storeSet('sessionStorage', key, title.value);
+  });
+
   function openComposer(list, position) {
     if (!list) return;
     list.querySelectorAll('form.js-card-composer').forEach(function (f) { f.remove(); });
@@ -5130,7 +5143,10 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     if (position === 'top') body.parentNode.insertBefore(form, body);
     else body.parentNode.insertBefore(form, body.nextSibling);
     up.hello(form);
-    form.querySelector('textarea').focus();
+    var title = form.elements.title;
+    var key = composerDraftKey(list);
+    if (key) title.value = storeGet('sessionStorage', key) || '';
+    title.focus();
   }
   document.addEventListener('submit', function (event) {
     var form = event.target;
@@ -5144,6 +5160,8 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     var board = wrapper.dataset.board;
     var list = owner.dataset.list, lane = owner.dataset.swimlane;
     var position = form.querySelector('.js-card-position').value;
+    var draftKey = composerDraftKey(owner);
+    var submittedTitle = form.elements.title.value;
     form.dataset.saving = '1';
     var failedResponse;
     up.submit(form, {
@@ -5153,6 +5171,9 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
         if (!loaded.response.ok) failedResponse = loaded.response;
       }
     }).then(function (result) {
+      if (draftKey && storeGet('sessionStorage', draftKey) === submittedTitle) {
+        try { sessionStorage.removeItem(draftKey); } catch (error) { /* storage unavailable */ }
+      }
       if (!keepOpen) return;
       var next = result.fragment;
       if (!next || next === wrapper || next.dataset.board !== board) return;
@@ -5170,6 +5191,7 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
           // Match Go's strings.TrimSpace, including the next-line character.
           return line.replace(/^[\p{White_Space}]+|[\p{White_Space}]+$/gu, '');
         }).filter(Boolean).slice(saved).join('\n');
+        if (draftKey) storeSet('sessionStorage', draftKey, title.value);
         title.focus();
       }
       window.alert(response.text.trim());
