@@ -12,7 +12,7 @@ if .DescriptionShown
       if .CanEditDescription
         a.js-open-inlined-form(href="#", data-opens="edit-description", title="{{t $.L `edit`}}", aria-label="{{t $.L `edit`}}")
           i.fa.fa-pencil-square-o(aria-hidden="true")
-        a.js-open-inlined-form.card-description-view(href="#", data-opens="edit-description", title="{{t $.L `edit`}}")
+        .js-open-inlined-form.card-description-view(data-opens="edit-description", title="{{t $.L `edit`}}")
           if .Card.Description
             | {{viewer .Card.Description $.TextPolicy}}
         form.card-description.js-card-description.js-inlined-form.is-hidden(method="post", action="/b/{{.Board.ID}}/cards/{{.Card.ID}}/description", up-submit, up-target=".board-wrapper")
