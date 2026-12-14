@@ -3384,6 +3384,10 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     form.querySelector('.js-time-field').value = pad2(+p[0]) + ':' + pad2(+(p[1] || 0));
   }
   function openDatePicker(el, defaultTime, anchor) {
+    var actionPath = el.getAttribute('data-url');
+    // Match the date routes and the server's board, card and child ID format.
+    var dateRoute = /^\/b\/[A-Za-z0-9_-]{1,64}\/cards\/[A-Za-z0-9_-]{1,64}\/(?:dates\/(?:received|start|due|end)|checklists\/[A-Za-z0-9_-]{1,64}(?:\/items\/[A-Za-z0-9_-]{1,64})?\/due|custom-fields\/[A-Za-z0-9_-]{1,64})$/;
+    if (!actionPath || !dateRoute.test(actionPath)) return;
     openPopOver('edit-date');
     var form = document.querySelector('.js-pop-over form.edit-date');
     if (!form) return;
@@ -3397,7 +3401,12 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     // The grip is the popup's own (WeKan's popup.tpl.jade: a child of .pop-over).
     var grip = pop.querySelector('.js-date-popup-resize');
     if (grip && grip.parentNode !== pop) pop.appendChild(grip);
-    form.setAttribute('action', el.getAttribute('data-url'));
+    var action = new URL(actionPath, window.location.origin);
+    if (anchor && !document.querySelector('.board-wrapper > .js-card-details')) {
+      action.search = window.location.search;
+      action.searchParams.set('returnBoard', '1');
+    }
+    form.action = action.href;
     if (el.closest('.card-details-section-date')) form.setAttribute('up-target', '.card-details-section-date');
     var now = new Date();
     if (defaultTime === 'now') defaultTime = pad2(now.getHours()) + ':' + pad2(now.getMinutes());
@@ -3411,11 +3420,6 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     form._focus = null;
     drawCalendar(form);
     if (anchor) {
-      if (!document.querySelector('.board-wrapper > .js-card-details')) {
-        var back = new URLSearchParams(location.search);
-        back.set('returnBoard', '1');
-        form.setAttribute('action', form.getAttribute('action') + '?' + back.toString());
-      }
       var rect = anchor.getBoundingClientRect(), gap = 8;
       var width = pop.offsetWidth, height = pop.offsetHeight;
       var left = rect.right + gap;
