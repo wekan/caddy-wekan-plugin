@@ -551,11 +551,12 @@ func (s *Server) sortChecklistItemsPage(w http.ResponseWriter, r *http.Request, 
 		}
 		sourceCardID = source.ID
 	}
+	var moved bson.M
 	if sourceID != "" || movedID != "" {
 		if !validID(sourceID) || !validID(movedID) || sourceID == clID ||
 			s.db.Collection("checklists").FindOne(r.Context(), bson.M{"_id": eq(sourceID), "cardId": eq(sourceCardID)}).Err() != nil ||
 			s.db.Collection("checklistItems").FindOne(r.Context(),
-				bson.M{"_id": eq(movedID), "checklistId": eq(sourceID), "cardId": eq(sourceCardID)}).Err() != nil {
+				bson.M{"_id": eq(movedID), "checklistId": eq(sourceID), "cardId": eq(sourceCardID)}).Decode(&moved) != nil {
 			http.Error(w, "not this card's checklist item", http.StatusBadRequest)
 			return
 		}
@@ -602,9 +603,7 @@ func (s *Server) sortChecklistItemsPage(w http.ResponseWriter, r *http.Request, 
 		}
 	}
 	if moveIndex >= 0 {
-		result, err := s.entityUpdateOne(r.Context(), u.ID, "checklistItem",
-			bson.M{"_id": eq(movedID), "checklistId": eq(sourceID), "cardId": eq(sourceCardID)},
-			bson.M{"$set": bson.M{"checklistId": clID, "cardId": c.ID, "sort": float64(moveIndex), "modifiedAt": now}})
+		result, err := s.moveChecklistItemRecorded(r.Context(), u.ID, moved, c.ID, clID, moveIndex, now)
 		if err != nil || result.MatchedCount != 1 {
 			http.Error(w, "checklist item changed before the drop", http.StatusConflict)
 			return
@@ -614,6 +613,24 @@ func (s *Server) sortChecklistItemsPage(w http.ResponseWriter, r *http.Request, 
 	// refresh, it does not - a refresh mid-interaction replaced the items.
 	s.hub.publishFrom(b.ID, "board-changed", r.Header.Get("X-Weddy-Page"))
 	w.WriteHeader(http.StatusNoContent)
+}
+
+func (s *Server) moveChecklistItemRecorded(ctx context.Context, userID string, item bson.M, cardID, checklistID string, sort int, now time.Time) (*mongo.UpdateResult, error) {
+	before := map[string]any{"cardId": item["cardId"], "checklistId": item["checklistId"], "sort": item["sort"]}
+	after := map[string]any{"cardId": cardID, "checklistId": checklistID, "sort": sort}
+	filter := bson.M{"_id": eq(docString(item, "_id")), "cardId": eq(docString(item, "cardId")),
+		"checklistId": eq(docString(item, "checklistId")), "sort": item["sort"]}
+	result, err := s.db.Collection("checklistItems").UpdateOne(ctx, filter, bson.M{"$set": bson.M{
+		"cardId": cardID, "checklistId": checklistID, "sort": sort, "modifiedAt": now,
+	}})
+	if err == nil && result.ModifiedCount == 1 {
+		row := s.historyLocate(ctx, "checklistItem", after)
+		row.EntityType, row.EntityID, row.Group, row.ChangeType, row.UserID = "checklistItem", docString(item, "_id"), "checklists", "moved", userID
+		row.PreviousContent = map[string]any{"field": "checklistPosition", "value": before}
+		row.NewContent = map[string]any{"field": "checklistPosition", "value": after}
+		s.recordHistory(ctx, row)
+	}
+	return result, err
 }
 
 // datePickerValue is editDateForm's submit: the time the browser made of the
