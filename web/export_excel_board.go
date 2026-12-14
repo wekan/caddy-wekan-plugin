@@ -183,7 +183,7 @@ func excelSheetNameOf(v string) string {
 func utf16Encode(s string) []rune { return u16(s) }
 
 // excelEmbeddable is EMBEDDABLE_IMAGE_MIME.
-var excelEmbeddable = map[string]string{"image/jpeg": "jpeg", "image/jpg": "jpeg", "image/png": "png", "image/gif": "gif", "image/bmp": "bmp"}
+var excelEmbeddable = map[string]string{"image/jpeg": "jpeg", "image/png": "png", "image/gif": "gif", "image/bmp": "bmp"}
 
 // excelAttachmentImage keeps directly embeddable images in their original
 // format and uses the thumbnail renderer for other supported rasters.
