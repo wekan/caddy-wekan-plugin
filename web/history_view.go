@@ -145,6 +145,14 @@ func historySummary(lang string, row, content map[string]any) string {
 		}
 	}
 	entity, field := docString(row, "entityType"), docString(content, "field")
+	if entity == "checklistItem" && field == "sort" {
+		before, _ := row["previousContent"].(map[string]any)
+		old, oldOK := toFloat(before["value"])
+		current, currentOK := toFloat(content["value"])
+		if docString(before, "field") == field && oldOK && currentOK && old != current {
+			return jsonNumberOrBool(old) + " → " + jsonNumberOrBool(current)
+		}
+	}
 	if (entity == "attachment" && field == "name") || (entity == "card" && field == "description") ||
 		(entity == "comment" && field == "text") ||
 		((entity == "checklist" || entity == "checklistItem" || entity == "list" || entity == "swimlane" || entity == "card") && field == "title") {
