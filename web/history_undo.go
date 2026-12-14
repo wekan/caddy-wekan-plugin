@@ -23,7 +23,9 @@ import (
 	"encoding/json"
 	"fmt"
 	"maps"
+	"math"
 	"net/http"
+	"strings"
 	"time"
 
 	"go.mongodb.org/mongo-driver/v2/bson"
@@ -536,6 +538,10 @@ func (s *Server) applyHistoryRow(ctx context.Context, row map[string]any, direct
 		docString(row, "changeType") == "removed" {
 		return s.restoreRemovedComment(ctx, row, content)
 	}
+	if direction == "restore" && docString(row, "entityType") == "checklistItem" &&
+		docString(row, "group") == "checklists" && docString(row, "changeType") == "removed" {
+		return s.restoreRemovedChecklistItem(ctx, row, content)
+	}
 	// Older selected restores recorded only the live state on the new side.
 	if docString(row, "entityType") == "attachment" && docString(row, "group") == "lifecycle" {
 		deleted, ok := attachmentReplayDeletion(row, direction, content)
@@ -981,6 +987,42 @@ func (s *Server) restoreRemovedComment(ctx context.Context, row, content map[str
 		}
 	}
 	_, err := s.db.Collection("card_comments").InsertOne(ctx, restored)
+	return err == nil
+}
+
+func (s *Server) restoreRemovedChecklistItem(ctx context.Context, row, content map[string]any) bool {
+	doc, _ := content["document"].(map[string]any)
+	id, boardID, cardID := docString(row, "entityId"), docString(row, "boardId"), docString(row, "cardId")
+	checklistID, title := docString(doc, "checklistId"), docString(doc, "title")
+	if !validID(id) || !validID(boardID) || !validID(cardID) || !validID(checklistID) || strings.TrimSpace(title) == "" ||
+		docString(doc, "_id") != id || docString(doc, "cardId") != cardID {
+		return false
+	}
+	if source := docString(doc, "boardId"); source != "" && source != boardID {
+		return false
+	}
+	if s.findDoc(ctx, "cards", bson.M{"_id": eq(cardID), "boardId": eq(boardID), "deletedAt": nil}) == nil ||
+		s.findDoc(ctx, "checklists", bson.M{"_id": eq(checklistID), "cardId": eq(cardID), "boardId": bson.M{"$in": bson.A{boardID, nil}}}) == nil {
+		return false
+	}
+	sort, ok := toFloat(doc["sort"])
+	if !ok || math.IsNaN(sort) || math.IsInf(sort, 0) {
+		return false
+	}
+	item := bson.M{"_id": id, "boardId": boardID, "cardId": cardID, "checklistId": checklistID,
+		"title": title, "sort": sort, "isFinished": doc["isFinished"] == true, "modifiedAt": time.Now().UTC()}
+	for _, field := range []string{"createdAt", "dueAt"} {
+		if stamp, err := time.Parse(time.RFC3339Nano, docString(doc, field)); err == nil {
+			item[field] = stamp.UTC()
+		}
+	}
+	if assignee := docString(doc, "assigneeId"); validID(assignee) {
+		var board Board
+		if s.db.Collection("boards").FindOne(ctx, bson.M{"_id": eq(boardID)}).Decode(&board) == nil && board.MemberOf(assignee) {
+			item["assigneeId"] = assignee
+		}
+	}
+	_, err := s.db.Collection("checklistItems").InsertOne(ctx, item)
 	return err == nil
 }
 
