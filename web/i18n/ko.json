@@ -1673,6 +1673,7 @@
   "vote-public": "누가 무엇에 투표했는지 표시",
   "deleteVotePopup-title": "투표를 삭제합니까?",
   "vote-delete-pop": "이 투표와 관련된 모든 정보를 영구적으로 잃게 됩니다.",
+  "editVoteEndDatePopup-title": "투표 종료 날짜 변경",
   "poker-delete-pop": "이 포커와 관련된 모든 정보를 영구적으로 잃게 됩니다.",
   "poker-finish": "완료",
   "poker-replay": "다시하기",

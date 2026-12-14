@@ -1673,6 +1673,7 @@
   "vote-public": "ⵓⵜⵍⵍⴰ ⵍⵍⵉ ⴰⵙⵏⴼⵍ",
   "deleteVotePopup-title": "ⴽⴽⵙ ⴰⵙⵜⴰⵢ?",
   "vote-delete-pop": "ⵓⵔ ⵜⵣⵎⵔⴷ ⴰⴷ ⵜⵔⴰⵔⴷ ⴷ ⴰⵢⴰ. ⵔⴰⴷ ⵜⵜⵓⴽⴽⵙⵏⵜ ⵜⵉⴳⴰⵡⵉⵏ ⴰⴽⴽⵯ ⵏ ⵡⴰⵙⵜⴰⵢ ⴰⴷ.",
+  "editVoteEndDatePopup-title": "ⵙⵏⴼⵍ ⴰⵙⴰⴽⵓⴷ ⵏ ⵜⵉⴳⵉⵔⴰ ⵏ ⵡⴰⵙⵜⴰⵢ",
   "poker-delete-pop": "ⵓⵔ ⵜⵣⵎⵔⴷ ⴰⴷ ⵜⵔⴰⵔⴷ ⴷ ⴰⵢⴰ. ⵔⴰⴷ ⵜⵜⵓⴽⴽⵙⵏⵜ ⵜⵉⴳⴰⵡⵉⵏ ⴰⴽⴽⵯ ⵏ Planning Poker ⴰⴷ.",
   "poker-finish": "ⵙⵎⴷ",
   "poker-replay": "ⴰⵍⵙ",

@@ -1673,6 +1673,7 @@
   "vote-public": "Sýna hver kaus hvað",
   "deleteVotePopup-title": "Eyða atkvæðagreiðslu?",
   "vote-delete-pop": "Eyðing er varanleg. Þú missir allar aðgerðir sem tengjast þessari atkvæðagreiðslu.",
+  "editVoteEndDatePopup-title": "Breyta lokadegi atkvæðagreiðslu",
   "poker-delete-pop": "Eyðing er varanleg. Þú missir allar aðgerðir sem tengjast þessu Planning Poker.",
   "poker-finish": "Ljúka",
   "poker-replay": "Spila aftur",

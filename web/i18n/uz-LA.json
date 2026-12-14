@@ -1673,6 +1673,7 @@
   "vote-public": "Kim nimaga ovoz berganini ko'rsating",
   "deleteVotePopup-title": "Ovoz o‘chirilsinmi?",
   "vote-delete-pop": "Oʻchirish doimiy hisoblanadi. Bu ovoz berish bilan bogʻliq barcha amallarni yoʻqotasiz.",
+  "editVoteEndDatePopup-title": "Ovoz berish tugash sanasini o'zgartirish",
   "poker-delete-pop": "Oʻchirish doimiy hisoblanadi. Ushbu rejalashtirish poker bilan bog'liq barcha harakatlarni yo'qotasiz.",
   "poker-finish": "Tugatish",
   "poker-replay": "Takrorlash",

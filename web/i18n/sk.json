@@ -1673,6 +1673,7 @@
   "vote-public": "Zobraziť, kto ako hlasoval",
   "deleteVotePopup-title": "Odstrániť hlas?",
   "vote-delete-pop": "Vymazanie je trvalé. Stratíte všetky akcie spojené s týmto hlasovaním.",
+  "editVoteEndDatePopup-title": "Zmeniť dátum ukončenia hlasovania",
   "poker-delete-pop": "Vymazanie je trvalé. Stratíte všetky akcie spojené s týmto plánovacím pokerom.",
   "poker-finish": "Hotovo",
   "poker-replay": "Zopakovať",

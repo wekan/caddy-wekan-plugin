@@ -1673,6 +1673,7 @@
   "vote-public": "誰が何に投票したか表示",
   "deleteVotePopup-title": "投票を削除しますか?",
   "vote-delete-pop": "投票は取り消しできません。この投票に関係するすべてのアクションがなくなります。",
+  "editVoteEndDatePopup-title": "投票終了日の変更",
   "poker-delete-pop": "削除は取り消しできません。このプランニングポーカーに関連するすべてのアクションが失われます。",
   "poker-finish": "終了",
   "poker-replay": "再実行",

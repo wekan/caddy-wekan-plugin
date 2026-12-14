@@ -1673,6 +1673,7 @@
   "vote-public": "Mustra kien boto ku",
   "deleteVotePopup-title": "¿Kita boto?",
   "vote-delete-pop": "E Borrado ta permanente. Perderá tur e akshonnan asosiadas ku e boto.",
+  "editVoteEndDatePopup-title": "Cambie fecha di termino di e boto",
   "poker-delete-pop": "E borrado ta permanente. Perderás tur e akshonnan asosiadas na e Planning Poker.",
   "poker-finish": "Finalizado",
   "poker-replay": "Reprodusir",

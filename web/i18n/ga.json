@@ -1673,6 +1673,7 @@
   "vote-public": "Taispeáin cé a vótáil ar son céard",
   "deleteVotePopup-title": "Scrios vóta?",
   "vote-delete-pop": "Tá an scriosadh buan. Caillfidh tú gach gníomh a bhaineann leis an vóta seo.",
+  "editVoteEndDatePopup-title": "Athraigh dáta deiridh an vóta",
   "poker-delete-pop": "Tá an scriosadh buan. Caillfidh tú gach gníomh a bhaineann leis an Planning Poker seo.",
   "poker-finish": "Críochnaigh",
   "poker-replay": "Imir arís",

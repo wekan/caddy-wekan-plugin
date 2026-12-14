@@ -1673,6 +1673,7 @@
   "vote-public": "Ipakita sino voted ano",
   "deleteVotePopup-title": "Tanggalin boto?",
   "vote-delete-pop": "Pagtanggal ay permanente. Ikaw ay lose lahat mga aksyon associated gamit ito boto.",
+  "editVoteEndDatePopup-title": "Baguhin boto petsa ng pagtatapos",
   "poker-delete-pop": "Pagtanggal ay permanente. Ikaw ay lose lahat mga aksyon associated gamit ito planning poker.",
   "poker-finish": "Tapusin",
   "poker-replay": "Ulitin",

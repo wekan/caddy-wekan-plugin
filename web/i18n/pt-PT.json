@@ -1673,6 +1673,7 @@
   "vote-public": "Mostrar quem votou o quê",
   "deleteVotePopup-title": "Apagar votação?",
   "vote-delete-pop": "Apagar é permanente. Irá perder todas as ações associadas a este voto.",
+  "editVoteEndDatePopup-title": "Alterar data de fim da votação",
   "poker-delete-pop": "A exclusão é permanente. Você perderá todas as ações associadas a este planning poker.",
   "poker-finish": "Finalizar",
   "poker-eight": "8",

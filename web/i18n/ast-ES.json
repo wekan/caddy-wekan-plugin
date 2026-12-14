@@ -1673,6 +1673,7 @@
   "vote-public": "Mostrar quien voto que",
   "deleteVotePopup-title": "¿Borrar voto?",
   "vote-delete-pop": "La eliminación ye permanente. Vas perder toles aiciones asociaes a esta votación.",
+  "editVoteEndDatePopup-title": "Cambiar la data de finalización de la votación",
   "poker-delete-pop": "La eliminación ye permanente. Vas perder toles aiciones asociaes a esti Planning Poker.",
   "poker-finish": "Finalizado",
   "poker-replay": "Reproducir",

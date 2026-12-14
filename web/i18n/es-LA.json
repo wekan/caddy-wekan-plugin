@@ -1673,6 +1673,7 @@
   "vote-public": "Mostrar quien voto que",
   "deleteVotePopup-title": "¿Borrar voto?",
   "vote-delete-pop": "El Borrado es permanente. Perderá todas las acciones asociadas con este voto.",
+  "editVoteEndDatePopup-title": "Cambie fecha de termino del voto",
   "poker-delete-pop": "El borrado es permanente. Perderás todas las acciones asociadas a este Planning Poker.",
   "poker-finish": "Finalizado",
   "poker-replay": "Reproducir",

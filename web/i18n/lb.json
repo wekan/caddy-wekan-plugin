@@ -1673,6 +1673,7 @@
   "vote-public": "Zeigen, wer was gewählt huet",
   "deleteVotePopup-title": "Wahl läschen?",
   "vote-delete-pop": "Läschen ass unwiderruflich. All Aktionen déi dësen Kaart zugeordnet sinn ginn ebenfalls geläscht.",
+  "editVoteEndDatePopup-title": "Enddatum den Abstimmung änneren",
   "poker-delete-pop": "D'Läschen ass definitiv. Dir verléiert all Aktiounen, déi mat dësem Planning Poker verbonne sinn.",
   "poker-finish": "Ofschléissen",
   "poker-replay": "Widderhuelen",

@@ -1673,6 +1673,7 @@
   "vote-public": "कोणी कशाला मत दिले ते दाखवा",
   "deleteVotePopup-title": "मतदान हटवायचे?",
   "vote-delete-pop": "हटवणे कायमस्वरूपी आहे. या मतदानाशी संबंधित सर्व क्रिया तुम्ही गमवाल.",
+  "editVoteEndDatePopup-title": "मतदानाची समाप्ती तारीख बदला",
   "poker-delete-pop": "हटवणे कायमस्वरूपी आहे. या Planning Poker शी संबंधित सर्व क्रिया तुम्ही गमवाल.",
   "poker-finish": "पूर्ण करा",
   "poker-replay": "पुन्हा खेळा",

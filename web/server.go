@@ -1527,7 +1527,7 @@ func (s *Server) toggleCardMemberPage(w http.ResponseWriter, r *http.Request, u 
 
 // voteView is a card's vote as the card details show it.
 type voteView struct {
-	Question                                   string
+	Question, Deadline                         string
 	Public, CanVote, CanSetup, CanEdit, Guests bool
 	Positive, Negative                         int
 	For, Against                               bool
@@ -1551,7 +1551,11 @@ func (s *Server) cardVote(ctx context.Context, b *Board, u *User, cardID string)
 	}
 	v := c.Vote
 	expired := v.End != nil && v.End.Before(time.Now())
-	return &voteView{Question: v.Question, Public: v.Public, Guests: v.AllowNonBoardMembers, Positive: len(v.Positive), Negative: len(v.Negative),
+	deadline := ""
+	if v.End != nil {
+		deadline = v.End.UTC().Format(time.RFC3339Nano)
+	}
+	return &voteView{Deadline: deadline, Question: v.Question, Public: v.Public, Guests: v.AllowNonBoardMembers, Positive: len(v.Positive), Negative: len(v.Negative),
 		For: slices.Contains(v.Positive, u.ID), Against: slices.Contains(v.Negative, u.ID),
 		CanVote: (b.MemberOf(u.ID) || v.AllowNonBoardMembers) && !expired}
 }

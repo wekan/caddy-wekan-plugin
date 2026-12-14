@@ -1681,6 +1681,7 @@
   "vote-public": "Show who voted what",
   "deleteVotePopup-title": "Delete vote?",
   "vote-delete-pop": "Deleting is permanent. You will lose all actions associated with this vote.",
+  "editVoteEndDatePopup-title": "Change vote end date",
   "poker-delete-pop": "Deleting is permanent. You will lose all actions associated with this planning poker.",
   "poker-finish": "Finish",
   "poker-replay": "Replay",

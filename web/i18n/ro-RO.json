@@ -1673,6 +1673,7 @@
   "vote-public": "Afișează cine a votat și ce",
   "deleteVotePopup-title": "Ștergeți votul?",
   "vote-delete-pop": "Ștergerea este permanentă. Veți pierde toate acțiunile asociate acestui vot.",
+  "editVoteEndDatePopup-title": "Schimbă data de încheiere a votului",
   "poker-delete-pop": "Ștergerea este permanentă. Veți pierde toate acțiunile asociate acestui Planning Poker.",
   "poker-finish": "Încheie",
   "poker-replay": "Reia",

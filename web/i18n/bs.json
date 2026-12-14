@@ -1673,6 +1673,7 @@
   "vote-public": "Prikaži ko je kako glasao",
   "deleteVotePopup-title": "Obrisati glasovanje?",
   "vote-delete-pop": "Brisanje je trajno. Izgubit ćete sve radnje povezane s ovim glasanjem.",
+  "editVoteEndDatePopup-title": "Promijeni datum završetka glasanja",
   "poker-delete-pop": "Brisanje je trajno. Izgubit ćete sve radnje povezane s ovim pokerom za planiranje.",
   "poker-finish": "Završi",
   "poker-replay": "Ponovi",

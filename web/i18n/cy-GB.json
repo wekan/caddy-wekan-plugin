@@ -1673,6 +1673,7 @@
   "vote-public": "Dangoswch pwy bleidleisiodd beth",
   "deleteVotePopup-title": "Dileu pleidlais?",
   "vote-delete-pop": "Mae dileu yn barhaol. Byddwch yn colli pob gweithred sy'n gysylltiedig â'r bleidlais hon.",
+  "editVoteEndDatePopup-title": "Newid dyddiad gorffen y bleidlais",
   "poker-delete-pop": "Mae dileu yn barhaol. Byddwch yn colli pob cam gweithredu sy'n gysylltiedig â pocer cynllunio hwn.",
   "poker-finish": "Gorffen",
   "poker-replay": "Ailchwarae",

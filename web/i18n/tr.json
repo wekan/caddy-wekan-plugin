@@ -1673,6 +1673,7 @@
   "vote-public": "Kimin nasıl oy verdiğini göster",
   "deleteVotePopup-title": "Seçim silinsin mi?",
   "vote-delete-pop": "Silme kalıcı bir işlemdir. Bu seçimle ilgili tüm eylemleri yitireceksiniz.",
+  "editVoteEndDatePopup-title": "Seçimin bitiş tarihini değiştir",
   "poker-delete-pop": "Silme işlemi kalıcıdır. Bu poker planlama ile ilgili tüm hareketleri kaybedeceksiniz.",
   "poker-finish": "Bitir",
   "poker-replay": "Tekrar Oynat",

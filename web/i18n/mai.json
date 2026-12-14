@@ -1673,6 +1673,7 @@
   "vote-public": "के कोन मत देलक से देखाउ",
   "deleteVotePopup-title": "मतदान मेटाउ?",
   "vote-delete-pop": "मेटेनाइ स्थायी अछि। एहि मतदान सँ जुड़ल सभ कार्रवाई नष्ट भऽ जाएत।",
+  "editVoteEndDatePopup-title": "मतदान समाप्ति तिथि बदलू",
   "poker-delete-pop": "मेटेनाइ स्थायी अछि। एहि Planning Poker सँ जुड़ल सभ कार्रवाई नष्ट भऽ जाएत।",
   "poker-finish": "समाप्त करू",
   "poker-replay": "फेर खेलू",

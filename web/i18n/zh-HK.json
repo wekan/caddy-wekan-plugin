@@ -1673,6 +1673,7 @@
   "vote-public": "記名投票",
   "deleteVotePopup-title": "刪除投票？",
   "vote-delete-pop": "永久刪除是無法復原的，你將會失去這張卡片的所有相關操作記錄。",
+  "editVoteEndDatePopup-title": "更改投票截止日期",
   "poker-delete-pop": "刪除操作不可逆。您會失去所有與此規劃撲克相關的所有操作紀錄。",
   "poker-finish": "完成",
   "poker-replay": "重播",

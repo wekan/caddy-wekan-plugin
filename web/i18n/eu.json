@@ -1673,6 +1673,7 @@
   "vote-public": "Erakutsi zeinek zer bozkatu duen",
   "deleteVotePopup-title": "Botoa ezabatu?",
   "vote-delete-pop": "Ezabatzea behin betirako da. Boto honekin lotutako ekintza guztiak galduko dira.",
+  "editVoteEndDatePopup-title": "Aldatu bozketa eta data",
   "poker-delete-pop": "Ezabatzea betirako da. Planifikazio Poker honekin lotutako ekintza guztiak galduko dituzu.",
   "poker-finish": "Bukatu da",
   "poker-replay": "Erreprodukzioa",

@@ -1673,6 +1673,7 @@
   "vote-public": "وښيئ چې چا څه ته رايه ورکړې",
   "deleteVotePopup-title": "رايه اچونه ړنګه کړئ؟",
   "vote-delete-pop": "ړنګول دايمي دي. له دې رايه اچونې سره تړلې ټولې کړنې به له لاسه ورکړئ.",
+  "editVoteEndDatePopup-title": "د رايه اچونې پای نېټه بدله کړئ",
   "poker-delete-pop": "ړنګول دايمي دي. له دې Planning Poker سره تړلې ټولې کړنې به له لاسه ورکړئ.",
   "poker-finish": "پای",
   "poker-replay": "بيا پيل",

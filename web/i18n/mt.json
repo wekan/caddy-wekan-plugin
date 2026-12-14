@@ -1673,6 +1673,7 @@
   "vote-public": "Uri min ivvota għal xiex",
   "deleteVotePopup-title": "Tħassar il-vot?",
   "vote-delete-pop": "It-tħassir huwa permanenti. Se titlef l-azzjonijiet kollha marbuta ma’ dan il-vot.",
+  "editVoteEndDatePopup-title": "Ibdel id-data tat-tmiem tal-votazzjoni",
   "poker-delete-pop": "It-tħassir huwa permanenti. Se titlef l-azzjonijiet kollha marbuta ma’ dan il-planning poker.",
   "poker-finish": "Temm",
   "poker-replay": "Erġa’ ilgħab",

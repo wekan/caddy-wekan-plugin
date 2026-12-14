@@ -1673,6 +1673,7 @@
   "vote-public": "Mostrar quem votou no quê",
   "deleteVotePopup-title": "Excluir votação?",
   "vote-delete-pop": "A exclusão é permanente. Você perderá todas as ações associadas a esta votação.",
+  "editVoteEndDatePopup-title": "Mudar votação e data",
   "poker-delete-pop": "A exclusão é permanente. Você perderá todas as ações associadas a este planning poker.",
   "poker-finish": "Encerrar",
   "poker-replay": "Reiniciar",

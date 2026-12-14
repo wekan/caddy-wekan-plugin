@@ -1673,6 +1673,7 @@
   "vote-public": "Shfaq kush votoi dhe çfarë",
   "deleteVotePopup-title": "Të fshihet votimi?",
   "vote-delete-pop": "Fshirja është e përhershme. Do të humbasësh të gjitha veprimet e lidhura me këtë votim.",
+  "editVoteEndDatePopup-title": "Ndrysho datën e përfundimit të votimit",
   "poker-delete-pop": "Fshirja është e përhershme. Do të humbasësh të gjitha veprimet e lidhura me këtë Planning Poker.",
   "poker-finish": "Përfundo",
   "poker-replay": "Luaj përsëri",

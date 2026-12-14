@@ -1673,6 +1673,7 @@
   "vote-public": "Se hvem som stemte på hva",
   "deleteVotePopup-title": "Slett stemme?",
   "vote-delete-pop": "Sletting er permanent. Du vil miste alle aksjoner som har en sammenheng med denne stemmen.",
+  "editVoteEndDatePopup-title": "Endre sluttdato avstemming",
   "poker-delete-pop": "Sletting er permanent. Du vil miste alle aksjoner assosiert med rangeringen.",
   "poker-finish": "Ferdig",
   "poker-replay": "Ranger på nytt",

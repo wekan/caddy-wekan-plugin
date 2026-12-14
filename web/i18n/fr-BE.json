@@ -1674,6 +1674,7 @@
   "vote-public": "Montrer qui a voté quoi",
   "deleteVotePopup-title": "Supprimer le vote ?",
   "vote-delete-pop": "La suppression est définitive. Vous perdrez toutes les actions associées à ce vote.",
+  "editVoteEndDatePopup-title": "Modifier la date de fin de vote",
   "poker-delete-pop": "La suppression est définitive. Vous perdrez toutes les actions associées à ce planning poker.",
   "poker-finish": "Finir",
   "poker-replay": "Rejouer",

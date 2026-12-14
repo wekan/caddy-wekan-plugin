@@ -3692,7 +3692,7 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
   // Meteor.call / Meteor.callAsync: WeKan's methods that Weddy has, through
   // POST /_methods/{name}; a failure is a Meteor.Error-like {error, reason}.
   document.addEventListener('click', function (event) {
-    var button = event.target.closest('.js-poker-enable, .js-poker-finish, .js-poker-replay, .js-poker-clear-estimation, .js-poker-clear-deadline, .js-poker-remove, .js-vote-remove');
+    var button = event.target.closest('.js-poker-enable, .js-poker-finish, .js-poker-replay, .js-poker-clear-estimation, .js-poker-clear-deadline, .js-poker-remove, .js-vote-remove, .js-vote-clear-deadline');
     if (!button || button.disabled) return;
     if (button.matches('.js-poker-remove, .js-vote-remove') && !window.confirm(button.dataset.confirm)) return;
     button.disabled = true;
@@ -3713,6 +3713,8 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
       action = callAsync('cards.unsetPoker', button.dataset.card);
     } else if (button.matches('.js-poker-finish')) {
       action = callAsync('cards.setPokerEnd', button.dataset.card, new Date());
+    } else if (button.matches('.js-vote-clear-deadline')) {
+      action = callAsync('cards.unsetVoteEnd', button.dataset.card);
     } else if (button.matches('.js-poker-clear-deadline')) {
       action = callAsync('cards.unsetPokerEnd', button.dataset.card);
     } else if (button.matches('.js-poker-clear-estimation')) {
@@ -3786,15 +3788,16 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
       });
   });
   document.addEventListener('submit', function (event) {
-    var form = event.target.closest('.js-poker-deadline');
+    var form = event.target.closest('.js-poker-deadline, .js-vote-deadline');
     if (!form) return;
     event.preventDefault();
     var value = form.elements.deadline.value;
     var button = form.querySelector('button[type="submit"]');
     if (button.disabled) return;
     button.disabled = true;
-    var request = value ? callAsync('cards.setPokerEnd', form.dataset.card, new Date(value))
-      : callAsync('cards.unsetPokerEnd', form.dataset.card);
+    var vote = form.matches('.js-vote-deadline');
+    var request = value ? callAsync(vote ? 'cards.setVoteEnd' : 'cards.setPokerEnd', form.dataset.card, new Date(value))
+      : callAsync(vote ? 'cards.unsetVoteEnd' : 'cards.unsetPokerEnd', form.dataset.card);
     request.then(function () { window.location.reload(); }).catch(function (error) {
       button.disabled = false;
       window.alert(error.reason || error.message);

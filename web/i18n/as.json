@@ -1673,6 +1673,7 @@
   "vote-public": "কোনে কি ভোট দিলে দেখুৱাওক",
   "deleteVotePopup-title": "ভোট মচিবনে?",
   "vote-delete-pop": "মচাটো স্থায়ী। এই ভোটৰ সৈতে জড়িত সকলো কাৰ্য হেৰুৱাব।",
+  "editVoteEndDatePopup-title": "ভোটৰ শেষ তাৰিখ সলনি কৰক",
   "poker-delete-pop": "মচাটো স্থায়ী। এই Planning Poker ৰ সৈতে জড়িত সকলো কাৰ্য হেৰুৱাব।",
   "poker-finish": "সমাপ্ত কৰক",
   "poker-replay": "পুনৰ খেলক",

@@ -1673,6 +1673,7 @@
   "vote-public": "Monstra quis quid suffragatus sit",
   "deleteVotePopup-title": "Delere suffragium?",
   "vote-delete-pop": "Deletio perpetua est. Omnes actiones huic suffragio conexas amittes.",
+  "editVoteEndDatePopup-title": "Muta diem finis suffragii",
   "poker-delete-pop": "Deletio perpetua est. Omnes actiones huic Planning Poker conexas amittes.",
   "poker-finish": "Perfice",
   "poker-replay": "Repete",

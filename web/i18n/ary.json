@@ -1673,6 +1673,7 @@
   "vote-public": "عرض خيارات التصويت لكل شخص",
   "deleteVotePopup-title": "حذف التصويت؟",
   "vote-delete-pop": "المسح نهائي. غادي تضيّع كاع الإجراءات المرتبطة بهاد التصويت.",
+  "editVoteEndDatePopup-title": "تغيير تاريخ انتهاء التصويت",
   "poker-delete-pop": "الحذف نهائي. ستفقد جميع الإجراءات المرتبطة ببوكر التخطيط هذا.",
   "poker-finish": "إنهاء",
   "poker-replay": "إعادة",

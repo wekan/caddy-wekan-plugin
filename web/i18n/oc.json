@@ -1673,6 +1673,7 @@
   "vote-public": "Mostrar qui a votat",
   "deleteVotePopup-title": "Suprimir lo vòte ?",
   "vote-delete-pop": "La supression es definitiva. Perdretz totas las accions associadas a aqueste vòte.",
+  "editVoteEndDatePopup-title": "Cambiar la data de fin del vòte",
   "poker-delete-pop": "La supression es definitiva. Perdretz totas las accions associadas a aqueste planning poker.",
   "poker-finish": "Acabar",
   "poker-replay": "Repetir",

@@ -1673,6 +1673,7 @@
   "vote-public": "Diskwedhes pyth a votyas pubonan",
   "deleteVotePopup-title": "Dilea vot?",
   "vote-delete-pop": "Dilea yw heb korfenn. Ty a wra kelli pub ober kelmys dhe'n vot ma.",
+  "editVoteEndDatePopup-title": "Chanjya dedhyas diwedh an vot",
   "poker-delete-pop": "Dilea yw heb korfenn. Ty a wra kelli pub ober kelmys dhe'n Planning Poker ma.",
   "poker-finish": "Gorfenna",
   "poker-replay": "Daswari",

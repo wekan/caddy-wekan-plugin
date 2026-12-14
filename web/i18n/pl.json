@@ -1673,6 +1673,7 @@
   "vote-public": "Pokaż, kto głosował na wybrane opcje",
   "deleteVotePopup-title": "Usunąć głos?",
   "vote-delete-pop": "Usunięcie jest nieodwracalne. Stracisz wszystkie zdarzenia związane z tym głosowaniem.",
+  "editVoteEndDatePopup-title": "Zmień głos oraz datę",
   "poker-delete-pop": "Usunięcie jest permanentne. Utracisz wszystkie akcje powiązane z tym planning pokerem.",
   "poker-finish": "Koniec",
   "poker-replay": "Uruchom ponownie",
