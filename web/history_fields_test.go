@@ -277,6 +277,8 @@ func TestCardMoveUndo(t *testing.T) {
 // is recorded (entityUpdateOne), and a sub-entity added or removed is
 // recorded (insertRecorded, deleteOneRecorded) - or listed with why.
 var unrecordedEntityWrites = map[string]string{
+	"card_checklist_writes.go:transferChecklist:checklists":             "the caller records the checklist move or replays its History row",
+	"card_checklist_writes.go:transferChecklist:checklistItems":         "items follow the checklist during a move or History replay",
 	"history_undo.go:replayChecklistItemPosition:checklistItems":        "replays the recorded checklist item move",
 	"card_checklist_writes.go:moveChecklistItemRecorded:checklistItems": "records the moved item location as one History row",
 	"history_undo.go:replayChecklistLifecycle:checklists":               "replays checklist creation and removal as part of History",
@@ -290,7 +292,6 @@ var unrecordedEntityWrites = map[string]string{
 	"api_lanes.go:finishCrossBoardMove:card_comments":                   "a moved card's comments follow it; the move is its position row",
 	"api_lanes.go:finishCrossBoardMove:checklists":                      "a moved card's checklists follow it; the move is its position row",
 	"board_objects_move.go:methodMoveBoardObjects:checklistItems":       "items following their checklist in a move",
-	"card_checklist_writes.go:moveChecklistPage:checklistItems":         "items following their checklist to another card",
 	"history_undo.go:applyHistoryRow:lists":                             "undo and redo themselves, recorded as their restored row",
 	"history_undo.go:softRemoveList:lists":                              "a list's soft delete, recorded as its lifecycle row",
 	"import_general.go:cards:card_comments":                             "an import, whose author WeKan's hooks do not have either",

@@ -421,17 +421,12 @@ func (s *Server) moveChecklistPage(w http.ResponseWriter, r *http.Request, u *Us
 		return
 	}
 	clID := docString(cl, "_id")
-	now := time.Now().UTC()
-	_, _ = s.db.Collection("activities").UpdateMany(r.Context(), bson.M{"checklistId": eq(clID)}, bson.M{"$set": bson.M{"cardId": tc.ID}})
-	_, _ = s.db.Collection("checklistItems").UpdateMany(r.Context(), bson.M{"checklistId": eq(clID)},
-		bson.M{"$set": bson.M{"cardId": tc.ID, "boardId": tb.ID, "modifiedAt": now}})
-	result, err := s.entityUpdateOne(r.Context(), u.ID, "checklist", bson.M{"_id": eq(clID), "cardId": eq(c.ID)},
-		bson.M{"$set": bson.M{"cardId": tc.ID, "boardId": tb.ID, "modifiedAt": now}})
+	moved, err := s.transferChecklist(r.Context(), clID, b.ID, c.ID, tb.ID, tc.ID)
 	if err != nil {
 		http.Error(w, err.Error(), http.StatusInternalServerError)
 		return
 	}
-	if result.MatchedCount == 1 && tb.ID == b.ID && tc.ID != c.ID {
+	if moved && tb.ID == b.ID {
 		row := s.historyLocate(r.Context(), "checklist", map[string]any{"cardId": tc.ID})
 		row.EntityType, row.EntityID, row.Group, row.ChangeType, row.UserID = "checklist", clID, "checklists", "moved", u.ID
 		row.PreviousContent = historyContent("checklistCard", c.ID, true)
@@ -442,6 +437,35 @@ func (s *Server) moveChecklistPage(w http.ResponseWriter, r *http.Request, u *Us
 		s.hub.publishFrom(tb.ID, "board-changed", r.Header.Get("X-Weddy-Page"))
 	}
 	s.backToCard(w, r, b, c)
+}
+
+func (s *Server) transferChecklist(ctx context.Context, id, sourceBoard, sourceCard, targetBoard, targetCard string) (bool, error) {
+	if sourceCard == targetCard {
+		return false, nil
+	}
+	scope := bson.M{"_id": eq(id), "cardId": eq(sourceCard), "boardId": bson.M{"$in": bson.A{sourceBoard, nil}}}
+	now := time.Now().UTC()
+	target := bson.M{"cardId": targetCard, "boardId": targetBoard, "modifiedAt": now}
+	result, err := s.db.Collection("checklists").UpdateOne(ctx, scope, bson.M{"$set": target})
+	if err != nil || result.ModifiedCount != 1 {
+		return false, err
+	}
+	_, err = s.db.Collection("checklistItems").UpdateMany(ctx, bson.M{"checklistId": eq(id), "cardId": eq(sourceCard),
+		"boardId": bson.M{"$in": bson.A{sourceBoard, nil}}}, bson.M{"$set": target})
+	if err == nil {
+		_, err = s.db.Collection("activities").UpdateMany(ctx, bson.M{"checklistId": eq(id), "cardId": eq(sourceCard)},
+			bson.M{"$set": bson.M{"cardId": targetCard}})
+	}
+	if err != nil {
+		recovery := context.WithoutCancel(ctx)
+		original := bson.M{"cardId": sourceCard, "boardId": sourceBoard, "modifiedAt": now}
+		_, _ = s.db.Collection("checklistItems").UpdateMany(recovery, bson.M{"checklistId": eq(id), "cardId": eq(targetCard), "boardId": eq(targetBoard)},
+			bson.M{"$set": original})
+		_, _ = s.db.Collection("checklists").UpdateOne(recovery, bson.M{"_id": eq(id), "cardId": eq(targetCard), "boardId": eq(targetBoard)},
+			bson.M{"$set": original})
+		return false, err
+	}
+	return true, nil
 }
 
 // copyChecklistPage is checklist.copy: the checklist and its items, as they
