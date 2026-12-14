@@ -3,6 +3,8 @@ package web
 import (
 	"context"
 	"encoding/json"
+	"net/http"
+	"net/url"
 	"regexp"
 	"slices"
 	"strings"
@@ -118,5 +120,42 @@ func TestNotificationIndicator(t *testing.T) {
 	res.Body.Close()
 	if unread["unread"] != 1 {
 		t.Fatalf("unread: %v", unread)
+	}
+}
+
+func TestNotificationTrayRejectsClientReplacement(t *testing.T) {
+	w := newTestWeKan(t)
+	user := w.seedUser(t, "ann", "pw")
+	client := w.client(t)
+	body(t, w.signIn(t, client, "ann", "pw"))
+	ctx := context.Background()
+	users := w.db.Collection("users")
+	selector := bson.M{"_id": user.ID}
+	if _, err := users.UpdateOne(ctx, selector, bson.M{"$set": bson.M{
+		"profile.notifications": bson.A{bson.M{"activity": "act000000000001", "read": nil}},
+	}}); err != nil {
+		t.Fatal(err)
+	}
+	requestBody, err := json.Marshal([]any{selector, bson.M{"$set": bson.M{"profile.notifications": bson.A{}}}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	res, err := client.Post(w.srv.URL+"/_methods/"+url.PathEscape("/users/update"), "application/json", strings.NewReader(string(requestBody)))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer res.Body.Close()
+	var result struct{ Error int }
+	if err := json.NewDecoder(res.Body).Decode(&result); err != nil || res.StatusCode != http.StatusBadRequest || result.Error != http.StatusForbidden {
+		t.Fatalf("tray replacement must be denied: status %d, response %+v, decode error %v", res.StatusCode, result, err)
+	}
+	var stored struct {
+		Profile struct{ Notifications []bson.M }
+	}
+	if err := users.FindOne(ctx, selector).Decode(&stored); err != nil || len(stored.Profile.Notifications) != 1 {
+		t.Fatalf("expected the original notification: %v, %v", stored.Profile.Notifications, err)
+	}
+	if err := w.db.Collection("eventlog").FindOne(ctx, bson.M{"bleed": "TrayBleed", "source": "ddp:user-notifications"}).Err(); err != nil {
+		t.Fatalf("expected a recorded tray denial: %v", err)
 	}
 }

@@ -289,6 +289,10 @@ func (s *Server) methodUpdateUser(r *http.Request, u *User, args []json.RawMessa
 	}
 	for _, path := range paths {
 		if forbidden(path) {
+			if path == "profile.notifications" || strings.HasPrefix(path, "profile.notifications.") {
+				s.recordSecurity(r, securityEvent{Key: "authz.notification-tray", Action: "blocked", Source: "ddp:user-notifications",
+					Detail: "Client write of server-issued notification entries denied."})
+			}
 			if path == "profile" || path == "profile.invitedBoards" || strings.HasPrefix(path, "profile.invitedBoards.") {
 				s.recordSecurity(r, securityEvent{Key: "authz.invitation-profile", Action: "blocked", Source: "ddp:user-profile",
 					Detail: "Client modification of server-issued board invitations denied."})

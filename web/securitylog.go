@@ -49,6 +49,7 @@ var securityCategories = map[string]securityCategory{
 	"authz.comment-card":              {Category: "authz", Bleed: "CommentBoundaryBleed", Severity: "high", CWE: "CWE-639"},
 	"authz.invitation-boards":         {Category: "authz", Bleed: "InvitationBoardBleed", Severity: "high", CWE: "CWE-639"},
 	"brute.invite":                    {Category: "brute-force", Bleed: "InviteBleed", Severity: "high", CWE: "CWE-307"},
+	"authz.notification-tray":         {Category: "authz", Bleed: "TrayBleed", Severity: "high", CWE: "CWE-639"},
 	"authz.invitation-profile":        {Category: "authz", Bleed: "InviteProfileBleed", Severity: "high", CWE: "CWE-863"},
 	"authz.rule-button":               {Category: "authz", Bleed: "RuleButtonBleed", Severity: "high", CWE: "CWE-639"},
 	"authz.canary":                    {Category: "authz", Bleed: "CanaryBleed", Severity: "medium", CWE: "CWE-863"},
