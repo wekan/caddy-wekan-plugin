@@ -238,6 +238,16 @@ func diffHistoryFields(entity string, before, after map[string]any, fields []str
 		}
 		b, hb := before[f]
 		a, ha := after[f]
+		if entity == "card" && (f == "vote" || f == "poker") {
+			beforeSettings, _ := b.(map[string]any)
+			afterSettings, _ := a.(map[string]any)
+			oldEnd, newEnd := beforeSettings["end"], afterSettings["end"]
+			if ha && historyChanged(oldEnd, true, newEnd, true) {
+				out = append(out, historyFieldChange{Group: group, ChangeType: "edited",
+					PreviousContent: historyContent(f+".end", oldEnd, true),
+					NewContent:      historyContent(f+".end", newEnd, true)})
+			}
+		}
 		if entity == "card" && f == "poker" {
 			beforePoker, _ := b.(map[string]any)
 			afterPoker, _ := a.(map[string]any)

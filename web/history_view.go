@@ -53,6 +53,10 @@ func historyViewLabel(lang string, row, content map[string]any) string {
 		case "list", "swimlane":
 			return tr(lang, entity)
 		}
+	case "vote.end":
+		return tr(lang, "editVoteEndDatePopup-title")
+	case "poker.end":
+		return tr(lang, "editPokerEndDatePopup-title")
 	case "receivedAt", "startAt", "dueAt", "endAt":
 		if docString(content, "field") == "dueAt" && (entity == "checklist" || entity == "checklistItem") {
 			return tr(lang, "card-due")
@@ -273,11 +277,11 @@ func historySummary(lang string, row, content map[string]any) string {
 		add(tr(lang, key))
 		return strings.Join(bits, " — ")
 	}
-	if (entity == "card" && docString(row, "group") == "dates") ||
+	if field == "vote.end" || field == "poker.end" || (entity == "card" && docString(row, "group") == "dates") ||
 		(field == "dueAt" && (entity == "checklist" || entity == "checklistItem")) ||
 		(docString(row, "group") == "lifecycle" && field == "deletedAt" && (entity == "card" || entity == "list" || entity == "swimlane")) {
 		switch field {
-		case "receivedAt", "startAt", "dueAt", "endAt", "deletedAt":
+		case "receivedAt", "startAt", "dueAt", "endAt", "deletedAt", "vote.end", "poker.end":
 			before, _ := row["previousContent"].(map[string]any)
 			after, _ := row["newContent"].(map[string]any)
 			if before == nil && after == nil {
