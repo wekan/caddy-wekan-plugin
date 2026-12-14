@@ -78,6 +78,7 @@ func TestTemplateRegexNamedReplacement(t *testing.T) {
 		{"a", "(a)", "$<word>", "$<word>"},
 		{"a", "(?<word>a)", "$<word", "$<word"},
 		{"ab", "(?<v>a)|(?<v>b)", "<$<v>>", "<a><b>"},
+		{"aaab!ccc!", "(?:(?<left>a{3}(?<inner>b)?)?(?<right>c{3})?){2,}?!", "[$<left>/$<inner>/$<right>]", "[aaab/b/][//ccc]"},
 	}
 	for _, test := range tests {
 		got, ok := templateRegexReplace(test.value, test.pattern, "g", test.replacement)
