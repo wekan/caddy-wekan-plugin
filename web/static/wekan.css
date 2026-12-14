@@ -35,6 +35,12 @@ input[type=text], input[type=password], textarea { font: inherit; padding: 6px 8
   overflow-wrap: anywhere;
 }
 .list:not(.list-collapsed) .list-header > a { flex-shrink: 0; }
+.list:not(.list-collapsed) .list-rename .list-name-input {
+  box-sizing: border-box;
+  inline-size: 100%;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
 .list-header .list-sum-badge { margin-inline-end: 4px; font-size: 12px; font-weight: bold; white-space: nowrap; }
 .list-header a { text-decoration: none; color: inherit; font-size: 18px; padding: 0 6px; }
 /* A collapsed list: a narrow column with its caret and name, as WeKan's list.css. */
