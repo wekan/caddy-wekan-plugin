@@ -38,6 +38,7 @@ func (s *Server) methods() map[string]methodFunc {
 		"boardChartData":                    s.methodBoardChartData,
 		"setBoardView":                      s.methodSetBoardView,
 		"setLanguage":                       s.methodSetLanguage,
+		"cards.unsetPokerEstimation":        s.methodUnsetPokerEstimation,
 		"cards.setPokerEstimation":          s.methodSetPokerEstimation,
 		"cards.pokerVote":                   s.methodPokerVote,
 		"setListCollapsedState":             s.methodSetListCollapsedState,
@@ -296,6 +297,18 @@ func (s *Server) methodSetPokerEstimation(r *http.Request, u *User, args []json.
 	if err != nil || len(args) != 2 || json.Unmarshal(args[1], &estimate) != nil || estimate == nil {
 		return nil, &methodError{"Match.Error", "Expected a card ID and numeric estimate"}
 	}
+	return s.savePokerEstimation(r, u, cardID, estimate)
+}
+
+func (s *Server) methodUnsetPokerEstimation(r *http.Request, u *User, args []json.RawMessage) (any, error) {
+	cardID, err := stringArg(args, 0)
+	if err != nil || len(args) != 1 {
+		return nil, &methodError{"Match.Error", "Expected a card ID"}
+	}
+	return s.savePokerEstimation(r, u, cardID, nil)
+}
+
+func (s *Server) savePokerEstimation(r *http.Request, u *User, cardID string, estimate *float64) (any, error) {
 	ctx := r.Context()
 	var card Card
 	if !validID(cardID) || s.db.Collection("cards").FindOne(ctx, bson.M{"_id": eq(cardID)}).Decode(&card) != nil {
@@ -306,8 +319,14 @@ func (s *Server) methodSetPokerEstimation(r *http.Request, u *User, args []json.
 		return nil, &methodError{"not-authorized", "Access denied"}
 	}
 	now := time.Now().UTC()
-	result, err := s.cardsUpdateOne(ctx, u.ID, bson.M{"_id": eq(cardID), "boardId": eq(card.BoardID)},
-		bson.M{"$set": bson.M{"poker.estimation": *estimate, "modifiedAt": now, "dateLastActivity": now}})
+	set := bson.M{"modifiedAt": now, "dateLastActivity": now}
+	update := bson.M{"$set": set}
+	if estimate == nil {
+		update["$unset"] = bson.M{"poker.estimation": ""}
+	} else {
+		set["poker.estimation"] = *estimate
+	}
+	result, err := s.cardsUpdateOne(ctx, u.ID, bson.M{"_id": eq(cardID), "boardId": eq(card.BoardID), "deletedAt": nil}, update)
 	if err != nil {
 		return nil, err
 	}

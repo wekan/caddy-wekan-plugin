@@ -1482,16 +1482,23 @@ func (s *Server) replayVotingField(ctx context.Context, u *User, row map[string]
 			question, ok := value.(string)
 			return question, ok && strings.TrimSpace(question) != ""
 		}
+		if value == nil {
+			return nil, true
+		}
 		estimate := historyNumber(value)
 		return estimate, !math.IsNaN(estimate) && !math.IsInf(estimate, 0)
 	}
 	read := func(side string) (any, bool) {
 		snapshot, _ := row[side].(map[string]any)
 		value, _ := snapshot["value"].(map[string]any)
-		if snapshot["field"] != field {
+		if snapshot["field"] != field || value == nil {
 			return nil, false
 		}
-		return normalize(value[key])
+		property, exists := value[key]
+		if !exists {
+			return nil, false
+		}
+		return normalize(property)
 	}
 	before, beforeOK := read("previousContent")
 	after, afterOK := read("newContent")
@@ -1504,7 +1511,11 @@ func (s *Server) replayVotingField(ctx context.Context, u *User, row map[string]
 	}
 	path := field + "." + key
 	filter[path] = bson.M{"$eq": before}
-	result, err := s.db.Collection("cards").UpdateOne(ctx, filter, bson.M{"$set": bson.M{path: after}})
+	update := bson.M{"$set": bson.M{path: after}}
+	if after == nil {
+		update = bson.M{"$unset": bson.M{path: ""}}
+	}
+	result, err := s.db.Collection("cards").UpdateOne(ctx, filter, update)
 	return err == nil && result.ModifiedCount == 1, err
 }
 
