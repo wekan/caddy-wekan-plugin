@@ -433,6 +433,23 @@ func (s *Server) moveChecklistPage(w http.ResponseWriter, r *http.Request, u *Us
 		row.NewContent = historyContent("checklistCard", tc.ID, true)
 		s.recordHistory(r.Context(), row)
 	}
+	if moved && tb.ID != b.ID {
+		title := docString(cl, "title")
+		for _, endpoint := range []struct {
+			card      *Card
+			departure bool
+		}{{c, true}, {tc, false}} {
+			row := s.historyLocate(r.Context(), "checklist", map[string]any{"cardId": endpoint.card.ID})
+			row.EntityType, row.EntityID, row.Group, row.ChangeType, row.UserID = "checklist", clID, "checklists", "moved", u.ID
+			content := map[string]any{"document": map[string]any{"title": title}}
+			if endpoint.departure {
+				row.PreviousContent = content
+			} else {
+				row.NewContent = content
+			}
+			s.recordHistory(r.Context(), row)
+		}
+	}
 	if tb.ID != b.ID {
 		s.hub.publishFrom(tb.ID, "board-changed", r.Header.Get("X-Weddy-Page"))
 	}
