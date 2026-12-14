@@ -146,20 +146,22 @@ func (s *Server) requireHistoryIntegrity(r *http.Request, u *User, row map[strin
 	return &methodError{"history-integrity-failed", "Change history verification failed; the operation was refused."}
 }
 
-// votingHistoryKey keeps estimate snapshots (including legacy full objects)
-// distinct from snapshots that contain just the Planning Poker question.
+// votingHistoryKey selects the question when both snapshots have it and the
+// estimate did not change. Legacy snapshots can contain both properties.
 func votingHistoryKey(row map[string]any, field string) string {
-	if field == "poker" {
-		for _, side := range []string{"previousContent", "newContent"} {
-			snapshot, _ := row[side].(map[string]any)
-			value, _ := snapshot["value"].(map[string]any)
-			_, hasEstimate := value["estimation"]
-			if hasEstimate || value["question"] == nil {
-				return "estimation"
-			}
-		}
+	if field != "poker" {
+		return "question"
 	}
-	return "question"
+	previous, _ := row["previousContent"].(map[string]any)
+	current, _ := row["newContent"].(map[string]any)
+	before, _ := previous["value"].(map[string]any)
+	after, _ := current["value"].(map[string]any)
+	if before["question"] != nil && after["question"] != nil &&
+		((before["estimation"] == nil && after["estimation"] == nil) ||
+			historyNumber(before["estimation"]) == historyNumber(after["estimation"])) {
+		return "question"
+	}
+	return "estimation"
 }
 
 // currentHistoryContent is currentContentOf for what Weddy applies: a
@@ -1739,6 +1741,10 @@ func (s *Server) methodHistoryRestore(r *http.Request, u *User, args []json.RawM
 		field := docString(historyViewContent(row), "field")
 		voting := field == "vote" || field == "poker"
 		if voting {
+			key := votingHistoryKey(row, field)
+			snapshot, _ := row["newContent"].(map[string]any)
+			value, _ := snapshot["value"].(map[string]any)
+			row["newContent"] = historyContent(field, map[string]any{key: value[key]}, true)
 			row["previousContent"] = displaced
 		}
 		applied := false

@@ -91,7 +91,7 @@ func historyViewLabel(lang string, row, content map[string]any) string {
 	case "poker":
 		if entity == "card" {
 			settings, _ := content["value"].(map[string]any)
-			if settings["question"] != nil && math.IsNaN(historyNumber(settings["estimation"])) {
+			if settings["question"] != nil && (votingHistoryKey(row, "poker") == "question" || math.IsNaN(historyNumber(settings["estimation"]))) {
 				return tr(lang, "poker-question")
 			}
 			return tr(lang, "scrum-source-poker")
@@ -304,9 +304,11 @@ func historySummary(lang string, row, content map[string]any) string {
 			if field == "vote" {
 				return orDefault(docString(settings, "question"), "—")
 			}
-			switch estimate := settings["estimation"].(type) {
-			case float64, int32, int64, int:
-				return jsonNumberOrBool(estimate)
+			if votingHistoryKey(row, field) == "estimation" {
+				switch estimate := settings["estimation"].(type) {
+				case float64, int32, int64, int:
+					return jsonNumberOrBool(estimate)
+				}
 			}
 			if enabled, ok := settings["question"].(bool); ok {
 				if enabled {
