@@ -499,7 +499,9 @@ func parseOpenProject(data any) (jsObject, error) {
 			lane = "Default"
 		}
 		t.set("swimlane_name", lane)
-		t.set("color", jsGet(wp, "wekanCardColor"))
+		if color := importedColor(jsGet(wp, "wekanCardColor"), allowedColors); color != "" {
+			t.set("color", color)
+		}
 		if _, milestone := jsLookup(wp, "date"); milestone {
 			custom.set("OpenProject milestone", true)
 		}
@@ -540,6 +542,7 @@ func parseOpenProject(data any) (jsObject, error) {
 			complete, ok = jsGet(wp, "openProjectStatusClosed").(bool)
 		}
 		if ok {
+			t.set("dueComplete", complete)
 			t.set("due_complete", complete)
 		}
 		switch recurrence := jsGet(wp, "wekanRecurrence"); recurrence {
@@ -548,6 +551,7 @@ func parseOpenProject(data any) (jsObject, error) {
 		}
 		if h, ok := isoDurationHours(jsGet(wp, "spentTime"), 10000); ok {
 			t.set("spent_hours", h)
+			t.set("spentTime", h)
 		}
 		if a, ok := halTitle(jsGet(links, "assignee")); ok {
 			t.set("owner_username", a)
@@ -561,6 +565,13 @@ func parseOpenProject(data any) (jsObject, error) {
 			t.set("requested_by", a)
 		}
 		t.set("tags", tags)
+		if priority, ok := jsLookup(links, "priority"); ok {
+			if title, ok := halTitle(priority); ok {
+				t.set("openProjectPriorityLabels", []any{"priority:" + title})
+			} else if href, present := jsLookup(priority, "href"); priority == nil || (present && href == nil) {
+				t.set("openProjectPriorityLabels", []any{})
+			}
+		}
 		addOpenProjectSourceFields(&custom, &scalarTypes, wp, links)
 		t.set("custom_fields", custom)
 		t.set("openProjectScalarTypes", scalarTypes)
@@ -704,14 +715,14 @@ func pruneOpenProjectTasks(doc *jsObject, fields []string) {
 	}
 	groups := map[string][]string{
 		"description":  {"description"},
-		"dates":        {"date_due", "date_started", "date_creation", "date_modified", "openProjectOriginalUpdated", "spent_hours", "due_complete", "recurrence_interval"},
+		"dates":        {"date_due", "date_started", "date_creation", "date_modified", "openProjectOriginalUpdated", "spent_hours", "spentTime", "due_complete", "dueComplete", "recurrence_interval"},
 		"people":       {"owner_username", "assignees", "requested_by", "watchers"},
 		"subtasks":     {"parent_ref"},
 		"dependencies": {"dependencies"},
 		"comments":     {"comments"},
 		"checklists":   {"checklists"},
 		"attachments":  {"attachments"},
-		"labels":       {"tags"},
+		"labels":       {"tags", "openProjectPriorityLabels"},
 	}
 	tasks := importTasks(*doc)
 	for index, raw := range tasks {

@@ -7,6 +7,7 @@ import (
 	"net/http"
 	"net/url"
 	"os"
+	"reflect"
 	"slices"
 	"strings"
 	"testing"
@@ -581,13 +582,13 @@ func TestJiraImportCommentPageOffset(t *testing.T) {
 
 func TestOpenProjectSourceMetadata(t *testing.T) {
 	input, err := decodeJS([]byte(`{"elements":[
-		{"id":7,"createdAt":"2026-12-01T10:00:00+01:00","_links":{
+		{"id":7,"createdAt":"2026-12-01T10:00:00+01:00","wekanCardColor":"#0D9488","wekanDueComplete":false,"spentTime":"PT1H30M","_links":{
 			"attachments":{"href":"/api/v3/work_packages/7/attachments"},
 			"author":{"href":"/api/v3/users/2"},
 			"priority":{"title":"High","href":"/api/v3/priorities/3"},
 			"status":{"href":"/api/v3/statuses/4"},
 			"type":{"href":"/api/v3/types/5"}}},
-		{"id":8,"createdAt":"2026-02-30T10:00:00Z","_links":{
+		{"id":8,"createdAt":"2026-02-30T10:00:00Z","wekanCardColor":"invalid","_links":{
 			"attachments":{"href":"/api/v3/work_packages/7/attachments"},
 			"author":{"href":"/api/v3/groups/2"}}},
 		{"id":9,"wekanSourceWorkPackage":"/api/v3/work_packages/37",
@@ -603,6 +604,13 @@ func TestOpenProjectSourceMetadata(t *testing.T) {
 	tasks := importTasks(doc)
 	if len(tasks) != 3 {
 		t.Fatalf("got %d tasks, want 3", len(tasks))
+	}
+	if jsGet(tasks[0], "color") != "#0d9488" || jsGet(tasks[0], "dueComplete") != false ||
+		jsGet(tasks[0], "spentTime") != 1.5 || !reflect.DeepEqual(jsGet(tasks[0], "openProjectPriorityLabels"), []any{"priority:High"}) {
+		t.Errorf("parsed card fields: %v", tasks[0])
+	}
+	if _, present := jsLookup(tasks[1], "color"); present {
+		t.Error("invalid card color was retained")
 	}
 	matching := jsGet(tasks[0], "custom_fields")
 	for field, want := range map[string]string{
