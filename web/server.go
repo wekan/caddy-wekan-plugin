@@ -1697,7 +1697,7 @@ type pokerCard struct {
 
 type pokerView struct {
 	Question                                        string
-	Estimate, Winner                                string
+	Estimate, Winner, Deadline                      string
 	CanVote, CanReplay, CanFinish, CanEnable, Ended bool
 	Cards                                           []pokerCard
 }
@@ -1735,6 +1735,9 @@ func (s *Server) cardPoker(ctx context.Context, b *Board, u *User, cardID, lang 
 		expired = true
 	}
 	p := &pokerView{Question: q, Ended: expired, CanReplay: expired && b.AdminOf(u.ID), CanFinish: !expired && b.AdminOf(u.ID), CanVote: (b.MemberOf(u.ID) || c.Poker["allowNonBoardMembers"] == true) && !expired}
+	if end, ok := c.Poker["end"].(bson.DateTime); ok {
+		p.Deadline = end.Time().UTC().Format(time.RFC3339Nano)
+	}
 	p.Estimate = formatFieldNumber(c.Poker["estimation"])
 	voters := map[string]string{}
 	if expired && b.MemberOf(u.ID) {

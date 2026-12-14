@@ -38,6 +38,14 @@ if .Poker
           p.poker-estimate
             | {{t $.L "scrum-estimate"}}
             span.poker-estimate-value {{.Poker.Estimate}}
+      if or .Poker.CanFinish .Poker.CanReplay
+        form.js-poker-deadline(data-card="{{.Card.ID}}")
+          label
+            | {{t $.L "editPokerEndDatePopup-title"}}
+            input(type="datetime-local", name="deadline", data-poker-deadline="{{.Poker.Deadline}}")
+          button(type="submit") {{t $.L "save"}}
+          if .Poker.Deadline
+            button.js-poker-clear-deadline(type="button", data-card="{{.Card.ID}}") {{t $.L "blockly-FIELD_BITMAP_BUTTON_LABEL_CLEAR"}}
       if .Poker.CanFinish
         button.js-poker-finish(type="button", data-card="{{.Card.ID}}") {{t $.L "poker-finish"}}
       if .Poker.CanReplay

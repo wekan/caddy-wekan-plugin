@@ -3692,7 +3692,7 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
   // Meteor.call / Meteor.callAsync: WeKan's methods that Weddy has, through
   // POST /_methods/{name}; a failure is a Meteor.Error-like {error, reason}.
   document.addEventListener('click', function (event) {
-    var button = event.target.closest('.js-poker-enable, .js-poker-finish, .js-poker-replay, .js-poker-clear-estimation');
+    var button = event.target.closest('.js-poker-enable, .js-poker-finish, .js-poker-replay, .js-poker-clear-estimation, .js-poker-clear-deadline');
     if (!button || button.disabled) return;
     button.disabled = true;
     var action;
@@ -3708,6 +3708,8 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
       }
     } else if (button.matches('.js-poker-finish')) {
       action = callAsync('cards.setPokerEnd', button.dataset.card, new Date());
+    } else if (button.matches('.js-poker-clear-deadline')) {
+      action = callAsync('cards.unsetPokerEnd', button.dataset.card);
     } else if (button.matches('.js-poker-clear-estimation')) {
       action = callAsync('cards.unsetPokerEstimation', button.dataset.card);
     } else {
@@ -3736,6 +3738,40 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
         button.disabled = false;
         window.alert(error.reason || error.message);
       });
+  });
+
+  function fillPokerDeadlines(root) {
+    root.querySelectorAll('input[data-poker-deadline]').forEach(function (input) {
+      var raw = input.dataset.pokerDeadline;
+      if (!raw) return;
+      var value = raw;
+      try { value = JSON.parse(raw); } catch (_) { /* ISO timestamp */ }
+      if (value && typeof value === 'object') value = value.$date;
+      if (value && typeof value === 'object') value = Number(value.$numberLong);
+      if (value == null) return;
+      var date = new Date(value);
+      if (!Number.isFinite(date.getTime())) return;
+      date.setMinutes(date.getMinutes() - date.getTimezoneOffset());
+      input.value = date.toISOString().slice(0, 23);
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', function () { fillPokerDeadlines(document); });
+  document.addEventListener('up:fragment:inserted', function (event) { fillPokerDeadlines(event.target); });
+  document.addEventListener('submit', function (event) {
+    var form = event.target.closest('.js-poker-deadline');
+    if (!form) return;
+    event.preventDefault();
+    var value = form.elements.deadline.value;
+    var button = form.querySelector('button[type="submit"]');
+    if (button.disabled) return;
+    button.disabled = true;
+    var request = value ? callAsync('cards.setPokerEnd', form.dataset.card, new Date(value))
+      : callAsync('cards.unsetPokerEnd', form.dataset.card);
+    request.then(function () { window.location.reload(); }).catch(function (error) {
+      button.disabled = false;
+      window.alert(error.reason || error.message);
+    });
   });
 
   function callAsync(name) {
