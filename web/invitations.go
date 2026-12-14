@@ -300,6 +300,17 @@ func (s *Server) methodUpdateUser(r *http.Request, u *User, args []json.RawMessa
 			}
 		}
 	}
+	if len(mod) == 1 && len(mod["$pull"]) == 1 {
+		if selector, ok := mod["$pull"]["profile.notifications"].(map[string]any); ok && len(selector) == 1 {
+			if activity, ok := selector["activity"].(string); ok {
+				update := bson.M{"$pull": bson.M{"profile.notifications": bson.M{"activity": activity}}}
+				if _, err := s.db.Collection("users").UpdateOne(r.Context(), bson.M{"_id": eq(u.ID)}, update); err == nil {
+					return 1, nil
+				}
+				return nil, denied
+			}
+		}
+	}
 	var paths []string
 	for _, fields := range mod {
 		for path := range fields {
