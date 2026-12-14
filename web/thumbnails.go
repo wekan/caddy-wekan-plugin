@@ -58,7 +58,7 @@ func thumbnailMIME(a *Attachment) string {
 		switch strings.ToLower(filepath.Ext(a.Name)) {
 		case ".png":
 			return "image/png"
-		case ".jpg", ".jpeg":
+		case ".jpg", ".jpeg", ".jpe", ".jfif":
 			return "image/jpeg"
 		case ".bmp":
 			return "image/bmp"
