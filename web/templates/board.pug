@@ -1133,7 +1133,7 @@
                           .card-settings-line.card-settings-inline-item.js-card-field-order-row(data-key="{{.Key}}", data-side="{{.Side}}", data-kind="{{.Kind}}", data-field="{{.Field}}", data-scrum="{{.Scrum}}", class="{{if .Positioned}}is-positioned{{end}}")
                             span.card-settings-side(class="card-settings-side-{{.Side}}")
                               if .Writable
-                                button.flex.card-field-order-toggle.js-card-settings-toggle(type="button", class="{{if .Checked}}is-checked{{end}}", role="checkbox", aria-checked="{{if .Checked}}true{{else}}false{{end}}", aria-label="{{.Title}}")
+                                button.flex.card-field-order-toggle.js-card-settings-toggle(type="button", class="{{if .Checked}}is-checked{{end}}{{if and (eq .Side `minicard`) (eq .Field `allowsCreatorOnMinicard`)}} js-field-has-creator-on-minicard{{end}}", role="checkbox", aria-checked="{{if .Checked}}true{{else}}false{{end}}", aria-label="{{.Title}}")
                                   span.materialCheckBox(class="{{if .Checked}}is-checked{{end}}")
                               else
                                 button.flex.card-field-order-toggle.is-disabled(type="button", disabled, role="checkbox", aria-checked="{{if .Checked}}true{{else}}false{{end}}", aria-label="{{.Title}}")
