@@ -1436,6 +1436,7 @@
   "global-webhook": "Webhooks globals",
   "help": "Ajuda",
   "hide-logo": "Amagar logo",
+  "showChecklistAtMinicard": "Afichar la lista de contraròtle sus la minicarta",
   "hideAllChecklistItems": "Amagar totes los elements de la lista de contraròtle",
   "hideCheckedChecklistItems": "Amagar los elements marcats de la lista de contraròtle",
   "history": "Istoric",

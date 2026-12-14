@@ -1436,6 +1436,7 @@
   "global-webhook": "Глобал webhook-ууд",
   "help": "Тусламж",
   "hide-logo": "Логог нуух",
+  "showChecklistAtMinicard": "Миникарт дээр чеклистийг харуулах",
   "hideAllChecklistItems": "Бүх чеклистийн зүйлсийг нуух",
   "hideCheckedChecklistItems": "Тэмдэглэсэн чеклистийн зүйлсийг нуух",
   "history": "Түүх",

@@ -1436,6 +1436,7 @@
   "global-webhook": "Ngā Webhook Ao",
   "help": "Āwhina",
   "hide-logo": "Huna Moko",
+  "showChecklistAtMinicard": "Whakaatu Rārangi Arowhai i te Kāriiti",
   "hideAllChecklistItems": "Huna ngā tūemi rārangi arowhai katoa",
   "hideCheckedChecklistItems": "Huna ngā tūemi rārangi arowhai kua tohua",
   "history": "Hītori",

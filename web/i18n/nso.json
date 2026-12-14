@@ -1436,6 +1436,7 @@
   "global-webhook": "Di-Webhook tša Lefase ka Bophara",
   "help": "Thušo",
   "hide-logo": "Fihla Leswao",
+  "showChecklistAtMinicard": "Bontšha Lenaneo la go Hlahloba Karataneng",
   "hideAllChecklistItems": "Fihla dilo ka moka tša lenaneo la go hlahloba",
   "hideCheckedChecklistItems": "Fihla dilo tša lenaneo la go hlahloba tše di hlahlobilwego",
   "history": "Histori",

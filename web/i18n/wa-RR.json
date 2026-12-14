@@ -1436,6 +1436,7 @@
   "global-webhook": "Global nga mga Webhook",
   "help": "Bulig",
   "hide-logo": "Itago an Logo",
+  "showChecklistAtMinicard": "Ipakita an Checklist ha Minicard",
   "hideAllChecklistItems": "Itago an ngatanan nga item han checklist",
   "hideCheckedChecklistItems": "Itago an mga gin-check nga item han checklist",
   "history": "Kasaysayan",

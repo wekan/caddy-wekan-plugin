@@ -1436,6 +1436,7 @@
   "global-webhook": "ئومۇمىي Webhook لار",
   "help": "ياردەم",
   "hide-logo": "بەلگىنى يوشۇرۇش",
+  "showChecklistAtMinicard": "Minicard دىكى تەكشۈرۈش تىزىملىكىنى كۆرسەت",
   "hideAllChecklistItems": "بارلىق تەكشۈرۈش تۈرلىرىنى يوشۇرۇڭ",
   "hideCheckedChecklistItems": "تەكشۈرۈلگەن تەكشۈرۈش تۈرلىرىنى يوشۇرۇش",
   "history": "تارىخ",

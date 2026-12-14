@@ -1436,6 +1436,7 @@
   "global-webhook": "Altøk webhooks",
   "help": "Hjálp",
   "hide-logo": "Fjal búmerki",
+  "showChecklistAtMinicard": "Vís kanningarlista á smákorti",
   "hideAllChecklistItems": "Fjal øll lið á kanningarlista",
   "hideCheckedChecklistItems": "Fjal avhakað lið á kanningarlista",
   "history": "Søga",

@@ -1436,6 +1436,7 @@
   "global-webhook": "ගෝලීය Webhooks",
   "help": "උදව්",
   "hide-logo": "ලාංඡනය සඟවන්න",
+  "showChecklistAtMinicard": "කුඩා කාඩ්පතේ පිරික්සුම් ලැයිස්තුව පෙන්වන්න",
   "hideAllChecklistItems": "සියලු පිරික්සුම් ලැයිස්තු අයිතම සඟවන්න",
   "hideCheckedChecklistItems": "සලකුණු කළ පිරික්සුම් ලැයිස්තු අයිතම සඟවන්න",
   "history": "ඉතිහාසය",

@@ -1436,6 +1436,7 @@
   "global-webhook": "ዓለማዊ Webhooks",
   "help": "ሓገዝ",
   "hide-logo": "ኣርማ ሕባእ",
+  "showChecklistAtMinicard": "ዝርዝር መረጋገጺ ኣብ ንኡስ ካርድ ኣርኢ",
   "hideAllChecklistItems": "ኩሎም ነገራት ዝርዝር መረጋገጺ ሕባእ",
   "hideCheckedChecklistItems": "ምልክት ዝተገብረሎም ነገራት ዝርዝር መረጋገጺ ሕባእ",
   "history": "ታሪኽ",

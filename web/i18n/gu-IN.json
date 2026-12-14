@@ -1436,6 +1436,7 @@
   "global-webhook": "વૈશ્વિક વેબહુક્સ",
   "help": "મદદ",
   "hide-logo": "લોગો છુપાવો",
+  "showChecklistAtMinicard": "Minicard પર ચેકલિસ્ટ બતાવો",
   "hideAllChecklistItems": "તમામ ચેકલિસ્ટ વસ્તુઓ છુપાવો",
   "hideCheckedChecklistItems": "ચેક કરેલ ચેકલિસ્ટ વસ્તુઓ છુપાવો",
   "history": "ઈતિહાસ",

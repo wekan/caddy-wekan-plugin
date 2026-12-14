@@ -1436,6 +1436,7 @@
   "global-webhook": "Webhookow ollvysel",
   "help": "Gweres",
   "hide-logo": "Kudha logo",
+  "showChecklistAtMinicard": "Diskwedhes rol checkya war garten vyghan",
   "hideAllChecklistItems": "Kudha pub taklen an rol checkya",
   "hideCheckedChecklistItems": "Kudha taklennow checkys an rol checkya",
   "history": "Istori",

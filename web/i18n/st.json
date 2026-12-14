@@ -1436,6 +1436,7 @@
   "global-webhook": "Di-webhook tsa lefatshe",
   "help": "Thuso",
   "hide-logo": "Pata logo",
+  "showChecklistAtMinicard": "Bontsha lenane la tlhahlobo kareteng e nyenyane",
   "hideAllChecklistItems": "Pata dintho tsohle tsa lenane la tlhahlobo",
   "hideCheckedChecklistItems": "Pata dintho tsa lenane la tlhahlobo tse tshwailweng",
   "history": "Nalane",

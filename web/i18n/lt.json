@@ -1436,6 +1436,7 @@
   "global-webhook": "Globalūs žiniatinklio kabliukai (Webhooks)",
   "help": "Pagalba",
   "hide-logo": "Slėpti logotipą",
+  "showChecklistAtMinicard": "Rodyti kontrolinį sąrašą „Minicard“.",
   "hideAllChecklistItems": "Slėpti visus kontrolinio sąrašo elementus",
   "hideCheckedChecklistItems": "Slėpti pažymėtus kontrolinio sąrašo elementus",
   "history": "Istorija",

@@ -1436,6 +1436,7 @@
   "global-webhook": "Webhooks globai",
   "help": "Aiut",
   "hide-logo": "Platé l logo",
+  "showChecklistAtMinicard": "Mustré la lista de control sun la minciarta",
   "hideAllChecklistItems": "Platé duc i elemënc dla lista de control",
   "hideCheckedChecklistItems": "Platé i elemënc marcei dla lista de control",
   "history": "Cronologia",

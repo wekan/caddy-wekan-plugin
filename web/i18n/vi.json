@@ -1436,6 +1436,7 @@
   "global-webhook": "Webhook toàn cầu",
   "help": "Trợ giúp",
   "hide-logo": "Ẩn Logo",
+  "showChecklistAtMinicard": "Hiển thị checklist trên thẻ nhỏ",
   "hideAllChecklistItems": "Ẩn tất cả các mục checklist",
   "hideCheckedChecklistItems": "Ẩn các mục checklist đã đánh dấu",
   "history": "Lịch sử",

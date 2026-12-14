@@ -1436,6 +1436,7 @@
   "global-webhook": "Globaalsed veebikonksud",
   "help": "Abi",
   "hide-logo": "Peida logo",
+  "showChecklistAtMinicard": "Näita kontrollnimekirja minikaardil",
   "hideAllChecklistItems": "Peida kõik kontrollnimekirja objektid",
   "hideCheckedChecklistItems": "Peida märgitud kontrollnimekirja objektid",
   "history": "Ajalugu",

@@ -1436,6 +1436,7 @@
   "global-webhook": "نړيوال وېب‌هوکونه",
   "help": "مرسته",
   "hide-logo": "لوګو پټ کړئ",
+  "showChecklistAtMinicard": "په کوچني کارت کې کتنليک وښيئ",
   "hideAllChecklistItems": "د کتنليک ټول توکي پټ کړئ",
   "hideCheckedChecklistItems": "نښه شوي د کتنليک توکي پټ کړئ",
   "history": "مخينه",

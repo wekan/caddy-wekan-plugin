@@ -1436,6 +1436,7 @@
   "global-webhook": "전역 웹훅",
   "help": "도움말",
   "hide-logo": "로고 숨기기",
+  "showChecklistAtMinicard": "미니카드에 체크리스트 표시",
   "hideAllChecklistItems": "모든 확인목록 항목 숨기기",
   "hideCheckedChecklistItems": "확인된 확인목록 항목 숨기기",
   "history": "이력",

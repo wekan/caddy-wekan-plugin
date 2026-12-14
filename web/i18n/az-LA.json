@@ -1436,6 +1436,7 @@
   "global-webhook": "Qlobal Webhooks",
   "help": "Kömək edin",
   "hide-logo": "Loqotipi gizlədin",
+  "showChecklistAtMinicard": "Minicard-da Yoxlama Siyahısını göstərin",
   "hideAllChecklistItems": "Bütün yoxlama siyahısı elementlərini gizlədin",
   "hideCheckedChecklistItems": "Yoxlanmış yoxlama siyahısı elementlərini gizlədin",
   "history": "Tarix",

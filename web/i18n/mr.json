@@ -1436,6 +1436,7 @@
   "global-webhook": "जागतिक Webhooks",
   "help": "मदत",
   "hide-logo": "लोगो लपवा",
+  "showChecklistAtMinicard": "मिनिकार्डावर तपासणीसूची दाखवा",
   "hideAllChecklistItems": "सर्व तपासणीसूची घटक लपवा",
   "hideCheckedChecklistItems": "निवडलेले तपासणीसूची घटक लपवा",
   "history": "इतिहास",

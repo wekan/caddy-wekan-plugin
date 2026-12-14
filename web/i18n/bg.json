@@ -1436,6 +1436,7 @@
   "global-webhook": "Глобални Webhooks",
   "help": "Помощ",
   "hide-logo": "Скрий логото",
+  "showChecklistAtMinicard": "Показване на чеклиста на миникартата",
   "hideAllChecklistItems": "Скриване на всички елементи от чеклиста",
   "hideCheckedChecklistItems": "Скриване на отметнатите елементи от чеклиста",
   "history": "История",

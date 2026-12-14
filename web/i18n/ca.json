@@ -1436,6 +1436,7 @@
   "global-webhook": "Webhooks globals",
   "help": "Ajuda",
   "hide-logo": "Amaga el logotip",
+  "showChecklistAtMinicard": "Mostra la checklist a la minifitxa",
   "hideAllChecklistItems": "Amaga tots els elements de la checklist",
   "hideCheckedChecklistItems": "Amaga els elements marcats de la checklist",
   "history": "Història",

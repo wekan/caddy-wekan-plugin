@@ -1436,6 +1436,7 @@
   "global-webhook": "Жаһандық вебхуктар",
   "help": "Көмек",
   "hide-logo": "Логотипті жасыру",
+  "showChecklistAtMinicard": "Шағын карточкада тексеру тізімін көрсету",
   "hideAllChecklistItems": "Тексеру тізімінің барлық тармақтарын жасыру",
   "hideCheckedChecklistItems": "Белгіленген тексеру тізімі тармақтарын жасыру",
   "history": "Тарих",

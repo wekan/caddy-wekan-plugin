@@ -1436,6 +1436,7 @@
   "global-webhook": "Global webhooks",
   "help": "Kömek",
   "hide-logo": "Logony gizläň",
+  "showChecklistAtMinicard": "Minikardda gözegçilik sanawyny görkez",
   "hideAllChecklistItems": "Barlag sanawynyň ähli elementlerini gizläň",
   "hideCheckedChecklistItems": "Barlanan gözegçilik sanawyny gizläň",
   "history": "Taryh",

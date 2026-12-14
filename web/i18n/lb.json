@@ -1436,6 +1436,7 @@
   "global-webhook": "Instanzwäit Webhooks",
   "help": "Hëllef",
   "hide-logo": "Logo verstoppen",
+  "showChecklistAtMinicard": "Checklëscht op Minikarte uweisen",
   "hideAllChecklistItems": "Verberge all Checklisteneinträge",
   "hideCheckedChecklistItems": "Ofgehaakt Elementer vun der Checklëscht verstoppen",
   "history": "Verlaf",

@@ -1436,6 +1436,7 @@
   "global-webhook": "Вебҳукҳои умумӣ",
   "help": "Кумак",
   "hide-logo": "Пинҳон кардани нишон",
+  "showChecklistAtMinicard": "Нишон додани рӯйхати санҷиш дар корти хурд",
   "hideAllChecklistItems": "Пинҳон кардани ҳамаи бандҳои рӯйхати санҷиш",
   "hideCheckedChecklistItems": "Пинҳон кардани бандҳои қайдшудаи рӯйхати санҷиш",
   "history": "Таърих",

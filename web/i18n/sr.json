@@ -1436,6 +1436,7 @@
   "global-webhook": "Дојава догађаја",
   "help": "Помоћ",
   "hide-logo": "Сакриј лого",
+  "showChecklistAtMinicard": "Прикажи контролну листу на омоту",
   "hideAllChecklistItems": "Сакриј све ставке контролне листе",
   "hideCheckedChecklistItems": "Сакриј обављене ставке контролне листе",
   "history": "Историја",

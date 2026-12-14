@@ -1436,6 +1436,7 @@
   "global-webhook": "Webhookە گشتییەکان",
   "help": "یارمەتی",
   "hide-logo": "لۆگۆ بشارەوە",
+  "showChecklistAtMinicard": "لیستی پشکنین لە کارتی بچووک پیشان بدە",
   "hideAllChecklistItems": "هەموو بڕگەکانی لیستی پشکنین بشارەوە",
   "hideCheckedChecklistItems": "بڕگە نیشانەکراوەکانی لیستی پشکنین بشارەوە",
   "history": "مێژوو",

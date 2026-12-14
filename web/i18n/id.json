@@ -1436,6 +1436,7 @@
   "global-webhook": "Webhook Global",
   "help": "Bantuan",
   "hide-logo": "Sembunyikan Logo",
+  "showChecklistAtMinicard": "Tampilkan Checklist pada Minikartu",
   "hideAllChecklistItems": "Sembunyikan semua item checklist",
   "hideCheckedChecklistItems": "Sembunyikan item checklist yang tercentang",
   "history": "Sejarah",

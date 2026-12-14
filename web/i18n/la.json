@@ -1436,6 +1436,7 @@
   "global-webhook": "Hami interretiales globales",
   "help": "Auxilium",
   "hide-logo": "Cela insigne",
+  "showChecklistAtMinicard": "Monstra indicem probationis in parva charta",
   "hideAllChecklistItems": "Cela omnes res indicis probationis",
   "hideCheckedChecklistItems": "Cela res signatas indicis probationis",
   "history": "Historia",

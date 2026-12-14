@@ -1436,6 +1436,7 @@
   "global-webhook": "Cangkuk Web Global",
   "help": "Bantuan",
   "hide-logo": "Sembunyikan logo",
+  "showChecklistAtMinicard": "Tunjukkan Senarai Semak pada Minikad",
   "hideAllChecklistItems": "Sembunyikan semua item senarai semak",
   "hideCheckedChecklistItems": "Sembunyikan item senarai semak yang ditanda",
   "history": "Sejarah",

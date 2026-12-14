@@ -1436,6 +1436,7 @@
   "global-webhook": "Webhooks globales",
   "help": "Ajuda",
   "hide-logo": "Ocultar el logo",
+  "showChecklistAtMinicard": "Amosar el checklist na minitarjeta",
   "hideAllChecklistItems": "Anubrir tolos elementos de la llista de comprobación",
   "hideCheckedChecklistItems": "Anubrir los elementos marcaos de la llista de comprobación",
   "history": "Historial",

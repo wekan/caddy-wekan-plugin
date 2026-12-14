@@ -1436,6 +1436,7 @@
   "global-webhook": "Глобаль вебхуклар",
   "help": "Ярдәм",
   "hide-logo": "Логотипны яшерү",
+  "showChecklistAtMinicard": "Миникарточкада тикшерү исемлеген күрсәтү",
   "hideAllChecklistItems": "Тикшерү исемлегенең барлык пунктларын яшерү",
   "hideCheckedChecklistItems": "Билгеләнгән тикшерү исемлеге пунктларын яшерү",
   "history": "Тарих",

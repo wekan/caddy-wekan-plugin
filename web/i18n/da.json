@@ -1436,6 +1436,7 @@
   "global-webhook": "Globale webhooks",
   "help": "Hjælp",
   "hide-logo": "Skjul logo",
+  "showChecklistAtMinicard": "Vis tjekliste på minikort",
   "hideAllChecklistItems": "Skjul alle tjeklisteelementer",
   "hideCheckedChecklistItems": "Skjul afkrydsede tjeklisteelementer",
   "history": "Historik",

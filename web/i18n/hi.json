@@ -1436,6 +1436,7 @@
   "global-webhook": "वैश्विक webhook",
   "help": "सहायता",
   "hide-logo": "लोगो छिपाएँ",
+  "showChecklistAtMinicard": "मिनीकार्ड पर चेकलिस्ट दिखाएँ",
   "hideAllChecklistItems": "सभी चेकलिस्ट आइटम छिपाएं",
   "hideCheckedChecklistItems": "चेक की गई चेकलिस्ट आइटम छिपाएं",
   "history": "इतिहास",

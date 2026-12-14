@@ -1436,6 +1436,7 @@
   "global-webhook": "グローバルWebフック",
   "help": "ヘルプ",
   "hide-logo": "ロゴを隠す",
+  "showChecklistAtMinicard": "ミニカードにチェックリストを表示",
   "hideAllChecklistItems": "すべてのチェックリスト項目を非表示",
   "hideCheckedChecklistItems": "チェック済みチェックリスト項目を非表示",
   "history": "履歴",

@@ -1436,6 +1436,7 @@
   "global-webhook": "Webhooks globals",
   "help": "Agid",
   "hide-logo": "Zuppentar il logo",
+  "showChecklistAtMinicard": "Mussar la glista da controlla sin la minicarta",
   "hideAllChecklistItems": "Zuppentar tut ils elements da la glista da controlla",
   "hideCheckedChecklistItems": "Zuppentar ils elements marcads da la glista da controlla",
   "history": "Cronologia",

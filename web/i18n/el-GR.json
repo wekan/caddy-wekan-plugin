@@ -1436,6 +1436,7 @@
   "global-webhook": "Καθολικά Webhooks",
   "help": "Βοήθεια",
   "hide-logo": "Απόκρυψη λογότυπου",
+  "showChecklistAtMinicard": "Εμφάνιση λίστας ελέγχου στη μίνι κάρτα",
   "hideAllChecklistItems": "Απόκρυψη όλων των στοιχείων λίστας ελέγχου",
   "hideCheckedChecklistItems": "Απόκρυψη επιλεγμένων στοιχείων λίστας ελέγχου",
   "history": "Ιστορικό",

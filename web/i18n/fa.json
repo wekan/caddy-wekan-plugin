@@ -1436,6 +1436,7 @@
   "global-webhook": "وب‌هوک‌های سراسری",
   "help": "راهنما",
   "hide-logo": "مخفی سازی نماد",
+  "showChecklistAtMinicard": "نمایش چک‌لیست روی کارت کوچک",
   "hideAllChecklistItems": "پنهان کردن همه موارد چک لیست",
   "hideCheckedChecklistItems": "پنهان کردن موارد انجام شده چک لیست",
   "history": "تاريخ",

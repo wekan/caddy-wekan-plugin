@@ -1436,6 +1436,7 @@
   "global-webhook": "Global Mga webhook",
   "help": "Tulong",
   "hide-logo": "Itago Logo",
+  "showChecklistAtMinicard": "Ipakita tsek-listahanahan sa Minikard",
   "hideAllChecklistItems": "Itago lahat aytem ng tsek-listahanahans",
   "hideCheckedChecklistItems": "Itago may tsek aytem ng tsek-listahanahans",
   "history": "Kasaysayan",

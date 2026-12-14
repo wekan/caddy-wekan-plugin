@@ -1436,6 +1436,7 @@
   "global-webhook": "Global Bağlantılar",
   "help": "Yardım",
   "hide-logo": "Logoyu Gizle",
+  "showChecklistAtMinicard": "Mini Kartta Checklist'i Göster",
   "hideAllChecklistItems": "Tüm checklist öğelerini gizle",
   "hideCheckedChecklistItems": "İşaretlenen checklist öğelerini gizle",
   "history": "Geçmiş",

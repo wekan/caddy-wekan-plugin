@@ -1436,6 +1436,7 @@
   "global-webhook": "Ama-webhook omhlaba wonke",
   "help": "Usizo",
   "hide-logo": "Fihla uphawu",
+  "showChecklistAtMinicard": "Bonisa uluhlu lokuhlola ekhadini elincane",
   "hideAllChecklistItems": "Fihla zonke izinto zohlu lokuhlola",
   "hideCheckedChecklistItems": "Fihla izinto zohlu lokuhlola ezihloliweyo",
   "history": "Umlando",

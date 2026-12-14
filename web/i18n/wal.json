@@ -1436,6 +1436,7 @@
   "global-webhook": "Ubbaas de'iya Webhookata",
   "help": "Maaduwaa",
   "hide-logo": "Logo qotta",
+  "showChecklistAtMinicard": "Guutha kaardiyan paccissiya mazgabaa bessa",
   "hideAllChecklistItems": "Paccissiya mazgabaa issibata ubbaa qotta",
   "hideCheckedChecklistItems": "Malaatettida paccissiya mazgabaa issibata qotta",
   "history": "Taarikiyaa",

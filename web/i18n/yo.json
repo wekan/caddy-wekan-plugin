@@ -1436,6 +1436,7 @@
   "global-webhook": "Agbaye Webhooks",
   "help": "Egba Mi O",
   "hide-logo": "Tọju Logo",
+  "showChecklistAtMinicard": "Ṣe afihan Akojọ Ayẹwo ni Minicard",
   "hideAllChecklistItems": "Tọju gbogbo awọn nkan akojọ ayẹwo",
   "hideCheckedChecklistItems": "Tọju awọn ohun akojọ ayẹwo",
   "history": "Itan",

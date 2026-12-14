@@ -1436,6 +1436,7 @@
   "global-webhook": "Тӗп webhookсем",
   "help": "Пулӑшу",
   "hide-logo": "Логона пытӑрас",
+  "showChecklistAtMinicard": "Кӗске карточка ҫинче тӗрӗслев списокне кӑтартас",
   "hideAllChecklistItems": "Тӗрӗслев списокӗн пур пунктне пытӑрас",
   "hideCheckedChecklistItems": "Паллӑ тунӑ тӗрӗслев список пунктӗсене пытӑрас",
   "history": "Истори",

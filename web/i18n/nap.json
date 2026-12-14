@@ -1436,6 +1436,7 @@
   "global-webhook": "Webhook globali",
   "help": "Aiuto",
   "hide-logo": "Annascunne 'o logo",
+  "showChecklistAtMinicard": "Mmostra checklist ncopp' 'a minischeda",
   "hideAllChecklistItems": "Annascunne 'e elemente d' 'a lista 'e cuntrollo",
   "hideCheckedChecklistItems": "Annascunne 'e elemente d' 'a lista 'e cuntrollo selezionati",
   "history": "Cronologgia",

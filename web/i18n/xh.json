@@ -1436,6 +1436,7 @@
   "global-webhook": "IiWebhooks zehlabathi",
   "help": "Nceda",
   "hide-logo": "Fihla iLogo",
+  "showChecklistAtMinicard": "Bonisa Uluhlu lokukhangela kwiMinicard",
   "hideAllChecklistItems": "Fihla zonke izinto zoluhlu lokukhangela",
   "hideCheckedChecklistItems": "Fihla izinto zoluhlu olukhangelweyo",
   "history": "Imbali",

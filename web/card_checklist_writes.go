@@ -261,7 +261,7 @@ func (s *Server) checklistVisibilityPage(w http.ResponseWriter, r *http.Request,
 		return
 	}
 	set := bson.M{}
-	for _, field := range []string{"hideCheckedChecklistItems", "hideAllChecklistItems"} {
+	for _, field := range []string{"hideCheckedChecklistItems", "hideAllChecklistItems", "showChecklistAtMinicard"} {
 		switch r.PostFormValue(field) {
 		case "true":
 			set[field] = true

@@ -1436,6 +1436,7 @@
   "global-webhook": "Webhook globales",
   "help": "Agiudu",
   "hide-logo": "Cua su logo",
+  "showChecklistAtMinicard": "Mustra sa lista de controllu in sa minicarta",
   "hideAllChecklistItems": "Cua totu sos elementos de sa lista de controllu",
   "hideCheckedChecklistItems": "Cua sos elementos marcados de sa lista de controllu",
   "history": "Cronologia",

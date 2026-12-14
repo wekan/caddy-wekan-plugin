@@ -1436,6 +1436,7 @@
   "global-webhook": "Ol webhook blong ful sistem",
   "help": "Helpem",
   "hide-logo": "Haedem logo",
+  "showChecklistAtMinicard": "Soemaot Jeklis long Smol Kad",
   "hideAllChecklistItems": "Haedem evri samting long jeklis",
   "hideCheckedChecklistItems": "Haedem ol samting long jeklis we oli tikim",
   "history": "Histori",

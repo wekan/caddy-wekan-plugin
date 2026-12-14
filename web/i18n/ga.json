@@ -1436,6 +1436,7 @@
   "global-webhook": "Webhooks Domhanda",
   "help": "Cabhair",
   "hide-logo": "Folaigh Lógó",
+  "showChecklistAtMinicard": "Taispeáin Seicliosta ar Mhionchárta",
   "hideAllChecklistItems": "Folaigh gach mír seicliosta",
   "hideCheckedChecklistItems": "Folaigh míreanna ticáilte an tseicliosta",
   "history": "Stair",

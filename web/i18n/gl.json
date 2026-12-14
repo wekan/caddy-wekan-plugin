@@ -1436,6 +1436,7 @@
   "global-webhook": "Webhooks globais",
   "help": "Axuda",
   "hide-logo": "Agochar o logotipo",
+  "showChecklistAtMinicard": "Mostrar a lista de verificación na minitarxeta",
   "hideAllChecklistItems": "Agochar todos os elementos da lista de verificación",
   "hideCheckedChecklistItems": "Agochar os elementos marcados da lista de verificación",
   "history": "Historial",

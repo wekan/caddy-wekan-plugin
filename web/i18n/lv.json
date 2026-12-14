@@ -1436,6 +1436,7 @@
   "global-webhook": "Globālie Webhook",
   "help": "Palīdzība",
   "hide-logo": "Paslēt logo",
+  "showChecklistAtMinicard": "Rādīt kontrolsarakstu minikartītē",
   "hideAllChecklistItems": "Paslēpt visus kontrolsaraksta vienumus",
   "hideCheckedChecklistItems": "Paslēpt atzīmētos kontrolsaraksta vienumus",
   "history": "Vēsture",

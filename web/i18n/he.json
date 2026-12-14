@@ -1436,6 +1436,7 @@
   "global-webhook": "התליות גלובליות",
   "help": "עזרה",
   "hide-logo": "הסתרת לוגו",
+  "showChecklistAtMinicard": "הצגת רשימת מטלות על הכרטיסון",
   "hideAllChecklistItems": "הסתרת כל הפריטים ברשימת המטלות",
   "hideCheckedChecklistItems": "הסתרת פריטים שסומנו ברשימת הפריטים",
   "history": "היסטוריה",

@@ -1436,6 +1436,7 @@
   "global-webhook": "Globale Webhooks",
   "help": "Hulp",
   "hide-logo": "Versteek logo",
+  "showChecklistAtMinicard": "Wys kontrolelys by Minicard",
   "hideAllChecklistItems": "Versteek alle kontrolelys-items",
   "hideCheckedChecklistItems": "Versteek gemerkte kontrolelysitems",
   "history": "Geskiedenis",

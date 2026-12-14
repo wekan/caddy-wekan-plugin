@@ -1436,6 +1436,7 @@
   "global-webhook": "Глабальныя вэб-хукі",
   "help": "Даведка",
   "hide-logo": "Схаваць лагатып",
+  "showChecklistAtMinicard": "Паказваць кантрольны спіс на мінікартцы",
   "hideAllChecklistItems": "Схаваць усе пункты кантрольнага спіса",
   "hideCheckedChecklistItems": "Схаваць адзначаныя пункты кантрольнага спіса",
   "history": "Гісторыя",

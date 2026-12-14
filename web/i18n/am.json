@@ -1436,6 +1436,7 @@
   "global-webhook": "ዓለም አቀፍ Webhooks",
   "help": "እገዛ",
   "hide-logo": "አርማን ደብቅ",
+  "showChecklistAtMinicard": "በትንሽ ካርድ ላይ የማረጋገጫ ዝርዝሩን አሳይ",
   "hideAllChecklistItems": "ሁሉንም የማረጋገጫ ዝርዝር ንጥሎች ደብቅ",
   "hideCheckedChecklistItems": "ምልክት የተደረገባቸውን የማረጋገጫ ዝርዝር ንጥሎች ደብቅ",
   "history": "ታሪክ",

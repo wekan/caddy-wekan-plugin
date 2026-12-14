@@ -1436,6 +1436,7 @@
   "global-webhook": "Webhook glubali",
   "help": "Aiutu",
   "hide-logo": "Piattà u logò",
+  "showChecklistAtMinicard": "Mustrà a lista di cuntrollu nant’à a minicarta",
   "hideAllChecklistItems": "Piattà tutti l’elementi di e liste di cuntrollu",
   "hideCheckedChecklistItems": "Piattà l’elementi marcati di e liste di cuntrollu",
   "history": "Cronulugia",

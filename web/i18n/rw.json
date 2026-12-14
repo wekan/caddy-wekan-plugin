@@ -1436,6 +1436,7 @@
   "global-webhook": "Webhooks za Hose",
   "help": "Imfashanyo",
   "hide-logo": "Hisha Ikirango",
+  "showChecklistAtMinicard": "Erekana urutonde rw'igenzura ku ikarita nto",
   "hideAllChecklistItems": "Hisha ibiri ku rutonde rw'igenzura byose",
   "hideCheckedChecklistItems": "Hisha ibyashyizweho akamenyetso ku rutonde rw'igenzura",
   "history": "Amateka",

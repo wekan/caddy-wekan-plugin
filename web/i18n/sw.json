@@ -1436,6 +1436,7 @@
   "global-webhook": "Mtandao wa Kimataifa",
   "help": "Msaada",
   "hide-logo": "Ficha Nembo",
+  "showChecklistAtMinicard": "Onyesha Orodha Hakiki kwenye Minicard",
   "hideAllChecklistItems": "Ficha vitu vyote vya orodha hakiki",
   "hideCheckedChecklistItems": "Ficha vipengee vya orodha tiki",
   "history": "Historia",

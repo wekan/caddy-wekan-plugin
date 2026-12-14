@@ -1444,6 +1444,7 @@
   "global-webhook": "Global Webhooks",
   "help": "Help",
   "hide-logo": "Hide Logo",
+  "showChecklistAtMinicard": "Show Checklist at Minicard",
   "hideAllChecklistItems": "Hide all checklist items",
   "hideCheckedChecklistItems": "Hide checked checklist items",
   "history": "History",

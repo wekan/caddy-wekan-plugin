@@ -1436,6 +1436,7 @@
   "global-webhook": "Webhooks Cruinneil",
   "help": "Cobhair",
   "hide-logo": "Falaich Suaicheantas",
+  "showChecklistAtMinicard": "Seall an liosta-sgrùdaidh air a' chairt-bhig",
   "hideAllChecklistItems": "Falaich gach nì air an liosta-sgrùdaidh",
   "hideCheckedChecklistItems": "Falaich nithean comharraichte na liosta-sgrùdaidh",
   "history": "Eachdraidh",

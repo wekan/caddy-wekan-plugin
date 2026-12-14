@@ -1436,6 +1436,7 @@
   "global-webhook": "Webhooks global",
   "help": "Aidance",
   "hide-logo": "Catchî l' logo",
+  "showChecklistAtMinicard": "Mostrer l' djivêye di verifiaedje sol minicåte",
   "hideAllChecklistItems": "Catchî tos les cayets del djivêye di verifiaedje",
   "hideCheckedChecklistItems": "Catchî les cayets markés del djivêye di verifiaedje",
   "history": "Istwere",

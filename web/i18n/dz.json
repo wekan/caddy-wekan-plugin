@@ -1436,6 +1436,7 @@
   "global-webhook": "སྤྱི་ཡོངས་ Webhook རྣམས།",
   "help": "རོགས་རམ།",
   "hide-logo": "ལས་རྟགས་སྦས།",
+  "showChecklistAtMinicard": "ཤོག་བྱང་ཆུང་བར་ཞིབ་ཐོ་སྟོན།",
   "hideAllChecklistItems": "ཞིབ་ཐོའི་རྣམ་གྲངས་ཚང་མ་སྦས།",
   "hideCheckedChecklistItems": "རྟགས་བཀོད་པའི་ཞིབ་ཐོའི་རྣམ་གྲངས་སྦས།",
   "history": "ལོ་རྒྱུས།",

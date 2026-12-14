@@ -1436,6 +1436,7 @@
   "global-webhook": "Webhook global",
   "help": "Èd",
   "hide-logo": "Kache logo",
+  "showChecklistAtMinicard": "Montre lis verifikasyon sou mini-kat",
   "hideAllChecklistItems": "Kache tout eleman lis verifikasyon",
   "hideCheckedChecklistItems": "Kache eleman lis verifikasyon ki tcheke yo",
   "history": "Istorik",

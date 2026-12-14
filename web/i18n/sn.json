@@ -1436,6 +1436,7 @@
   "global-webhook": "Mawebhook ehurongwa hwese",
   "help": "rubatsiro",
   "hide-logo": "Vanza rogo",
+  "showChecklistAtMinicard": "ratidza rondedzero yekuongorora pa Minicard",
   "hideAllChecklistItems": "Vanza zvinhu zvose zverondedzero yekuongorora",
   "hideCheckedChecklistItems": "Vanza zvinhu zvakamakwa zverondedzero yekuongorora",
   "history": "nhoroondo",

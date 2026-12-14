@@ -1436,6 +1436,7 @@
   "global-webhook": "Webhook-uri globali",
   "help": "Agiutoriu",
   "hide-logo": "Ascundi logolu",
+  "showChecklistAtMinicard": "Aspuni lista di verificari pi carta njicã",
   "hideAllChecklistItems": "Ascundi tuti elementili di lista di control",
   "hideCheckedChecklistItems": "Ascundi elementili bifati di lista di control",
   "history": "Istorii",

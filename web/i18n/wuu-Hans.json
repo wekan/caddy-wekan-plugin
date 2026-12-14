@@ -1436,6 +1436,7 @@
   "global-webhook": "全局 Webhooks",
   "help": "帮助",
   "hide-logo": "隐藏标志",
+  "showChecklistAtMinicard": "勒迷你卡片浪显示清单",
   "hideAllChecklistItems": "隐藏所有清单项目",
   "hideCheckedChecklistItems": "隐藏勾选好个清单项目",
   "history": "历史",

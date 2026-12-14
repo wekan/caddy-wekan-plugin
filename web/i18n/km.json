@@ -1436,6 +1436,7 @@
   "global-webhook": "គេហទំព័រសកល",
   "help": "ជំនួយ",
   "hide-logo": "លាក់និមិត្តសញ្ញា",
+  "showChecklistAtMinicard": "បង្ហាញបញ្ជីត្រួតពិនិត្យនៅ Minicard",
   "hideAllChecklistItems": "លាក់ធាតុបញ្ជីត្រួតពិនិត្យទាំងអស់។",
   "hideCheckedChecklistItems": "លាក់ធាតុបញ្ជីត្រួតពិនិត្យ",
   "history": "ប្រវត្តិសាស្ត្រ",

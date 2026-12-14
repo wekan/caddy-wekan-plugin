@@ -1436,6 +1436,7 @@
   "global-webhook": "Webhook-e globale",
   "help": "Ndihmë",
   "hide-logo": "Fshih logon",
+  "showChecklistAtMinicard": "Shfaq listën e kontrollit në minikartë",
   "hideAllChecklistItems": "Fshih të gjithë elementet e listës së kontrollit",
   "hideCheckedChecklistItems": "Fshih elementet e shënuara të listës së kontrollit",
   "history": "Historiku",

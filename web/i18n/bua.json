@@ -1436,6 +1436,7 @@
   "global-webhook": "Юрэнхы вебхукүүд",
   "help": "Туһаламжа",
   "hide-logo": "Логотип нюуха",
+  "showChecklistAtMinicard": "Бишыхан картада шалгалтын жагсаалта харуулха",
   "hideAllChecklistItems": "Шалгалтын жагсаалтын бүхы зүйлнүүдые нюуха",
   "hideCheckedChecklistItems": "Тэмдэглэгдэһэн шалгалтын жагсаалтын зүйлнүүдые нюуха",
   "history": "Түүхэ",

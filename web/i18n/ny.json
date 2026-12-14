@@ -1436,6 +1436,7 @@
   "global-webhook": "Ma webhook a padziko lonse",
   "help": "Thandizo",
   "hide-logo": "Bisani logo",
+  "showChecklistAtMinicard": "Onetsani mndandanda wowunika pa khadi laling'ono",
   "hideAllChecklistItems": "Bisani zinthu zonse za mndandanda wowunika",
   "hideCheckedChecklistItems": "Bisani zinthu zowunikidwa za mndandanda wowunika",
   "history": "Mbiri",

@@ -1436,6 +1436,7 @@
   "global-webhook": "Webhooks globali",
   "help": "Għajnuna",
   "hide-logo": "Aħbi Logo",
+  "showChecklistAtMinicard": "Uri Lista ta’ kontroll fi Minicard",
   "hideAllChecklistItems": "Aħbi l-oġġetti kollha tal-lista ta’ verifika",
   "hideCheckedChecklistItems": "Aħbi l-oġġetti mmarkati tal-lista ta’ verifika",
   "history": "Storja",

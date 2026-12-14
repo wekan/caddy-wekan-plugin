@@ -1436,6 +1436,7 @@
   "global-webhook": "Webhook Global",
   "help": "Tulông",
   "hide-logo": "Peusöm Logo",
+  "showChecklistAtMinicard": "Peudeuh Checklist bak Minicard",
   "hideAllChecklistItems": "Peusöm mandum item checklist",
   "hideCheckedChecklistItems": "Peusöm item checklist nyang ka geucek",
   "history": "Sejarah",

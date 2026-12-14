@@ -1436,6 +1436,7 @@
   "global-webhook": "Globale Webhooks",
   "help": "Hulpinformatie",
   "hide-logo": "Verberg Logo",
+  "showChecklistAtMinicard": "Toon Checklist op Minikaart",
   "hideAllChecklistItems": "Verberg alle checklist items",
   "hideCheckedChecklistItems": "Verberg aangevinkte checklist items",
   "history": "Historie",

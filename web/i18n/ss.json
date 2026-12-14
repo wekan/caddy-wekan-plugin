@@ -1436,6 +1436,7 @@
   "global-webhook": "Ema-Webhook Omhlaba Wonkhe",
   "help": "Lusito",
   "hide-logo": "Fihla Luphawu",
+  "showChecklistAtMinicard": "Khombisa luhlu lwekuhlola ekhadini lelincane",
   "hideAllChecklistItems": "Fihla tonkhe tintfo teluhlu lwekuhlola",
   "hideCheckedChecklistItems": "Fihla tintfo teluhlu lwekuhlola letihloliwe",
   "history": "Umlandvo",

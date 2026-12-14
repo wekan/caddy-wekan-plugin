@@ -1436,6 +1436,7 @@
   "global-webhook": "عالمی ویب ہُکس",
   "help": "مدد",
   "hide-logo": "لوگو چھپائیں",
+  "showChecklistAtMinicard": "منی کارڈ پر جانچ فہرست دکھائیں",
   "hideAllChecklistItems": "جانچ فہرست کے تمام اجزا چھپائیں",
   "hideCheckedChecklistItems": "جانچ فہرست کے نشان زدہ اجزا چھپائیں",
   "history": "تاریخچہ",

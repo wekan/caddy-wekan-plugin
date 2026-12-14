@@ -1437,6 +1437,7 @@
   "global-webhook": "Глобальні Webhooks",
   "help": "Допомога",
   "hide-logo": "Сховати логотип",
+  "showChecklistAtMinicard": "Показувати контрольний список на міні-картці",
   "hideAllChecklistItems": "Приховати всі пункти чек-листа",
   "hideCheckedChecklistItems": "Приховати відмічені елементи чек-листа",
   "history": "Історія",

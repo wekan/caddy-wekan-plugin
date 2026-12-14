@@ -1436,6 +1436,7 @@
   "global-webhook": "Globála webhookat",
   "help": "Veahkki",
   "hide-logo": "Čiega logo",
+  "showChecklistAtMinicard": "Čájet dárkkistanlisttu smávvagoarttas",
   "hideAllChecklistItems": "Čiega buot dárkkistančuoggáid",
   "hideCheckedChecklistItems": "Čiega merkojuvvon dárkkistančuoggáid",
   "history": "Historjá",

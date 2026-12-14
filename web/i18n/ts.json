@@ -1436,6 +1436,7 @@
   "global-webhook": "Ti-webhook ta sisiteme hinkwayo",
   "help": "Mpfuno",
   "hide-logo": "fihla mhaka",
+  "showChecklistAtMinicard": "Komba Nxaxamelo wo Kambela eka Khadi leritsongo",
   "hideAllChecklistItems": "fihla hinkwavo nxaxamelo wo kambela mhaka",
   "hideCheckedChecklistItems": "Fihla swilo swa nxaxamelo wo kambela leswi kamberiweke",
   "history": "matimu",

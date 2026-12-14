@@ -1436,6 +1436,7 @@
   "global-webhook": "গ্ল'বেল Webhooks",
   "help": "সহায়",
   "hide-logo": "ল'গ' লুকুৱাওক",
+  "showChecklistAtMinicard": "মিনিকাৰ্ডত চেকলিষ্ট দেখুৱাওক",
   "hideAllChecklistItems": "সকলো চেকলিষ্ট বস্তু লুকুৱাওক",
   "hideCheckedChecklistItems": "চিহ্নিত চেকলিষ্ট বস্তুসমূহ লুকুৱাওক",
   "history": "ইতিহাস",

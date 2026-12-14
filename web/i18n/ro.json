@@ -1436,6 +1436,7 @@
   "global-webhook": "Webhookuri globale",
   "help": "Ajutor",
   "hide-logo": "Ascunde sigla",
+  "showChecklistAtMinicard": "Afișează lista de verificare pe minicard",
   "hideAllChecklistItems": "Ascunde toate elementele listelor de verificare",
   "hideCheckedChecklistItems": "Ascunde elementele bifate ale listelor de verificare",
   "history": "Istoric",

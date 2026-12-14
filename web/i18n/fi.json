@@ -1436,6 +1436,7 @@
   "global-webhook": "Kaikenkattavat Webkoukut",
   "help": "Ohje",
   "hide-logo": "Piilota Logo",
+  "showChecklistAtMinicard": "Näytä tarkistuslista minikortilla",
   "hideAllChecklistItems": "Piilota kaikki tarkistuslistan kohdat",
   "hideCheckedChecklistItems": "Piilota ruksatut tarkistuslistan kohdat",
   "history": "Historia",

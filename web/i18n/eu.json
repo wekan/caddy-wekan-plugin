@@ -1436,6 +1436,7 @@
   "global-webhook": "Webhook globalak",
   "help": "Ajuda",
   "hide-logo": "Ezkutatu logoa",
+  "showChecklistAtMinicard": "Erakutsi kontrol-zerrenda minitxartelean",
   "hideAllChecklistItems": "Ezkutatu kontrol-zerrendako elementu guztiak",
   "hideCheckedChecklistItems": "Ezkutatu egiaztatutako zerrendako elementuak",
   "history": "Historia",

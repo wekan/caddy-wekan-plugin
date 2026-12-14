@@ -1441,6 +1441,7 @@
   "global-webhook": "Globális webhurkok",
   "help": "Súgó",
   "hide-logo": "Logo elrejtése",
+  "showChecklistAtMinicard": "Ellenőrzőlista megjelenítése a minikártyán",
   "hideAllChecklistItems": "Az összes ellenőrzőlista-elem elrejtése",
   "hideCheckedChecklistItems": "Kipipált ellenőrzőlista-elemek elrejtése",
   "history": "Történet",

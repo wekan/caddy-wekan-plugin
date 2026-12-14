@@ -1436,6 +1436,7 @@
   "global-webhook": "Глобальные Веб-Хуки",
   "help": "Помощь",
   "hide-logo": "Скрыть логотип",
+  "showChecklistAtMinicard": "Показывать чек-лист на мини-карточке",
   "hideAllChecklistItems": "Скрыть все пункты чек-листа",
   "hideCheckedChecklistItems": "Скрыть отмеченные пункты чек-листа",
   "history": "История",

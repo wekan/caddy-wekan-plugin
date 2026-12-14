@@ -1436,6 +1436,7 @@
   "global-webhook": "Globální webhooks",
   "help": "Nápověda",
   "hide-logo": "Skrýt logo",
+  "showChecklistAtMinicard": "Zobrazit checklist na minikartě",
   "hideAllChecklistItems": "Skrýt všechny položky checklistu",
   "hideCheckedChecklistItems": "Skrýt zaškrtnuté položky checklistu",
   "history": "Historie",

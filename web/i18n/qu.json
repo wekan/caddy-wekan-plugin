@@ -1436,6 +1436,7 @@
   "global-webhook": "Tukuypaq Webhook-kuna",
   "help": "Yanapay",
   "hide-logo": "Unancha siq'ita pakay",
+  "showChecklistAtMinicard": "Huch'uy kartapi qhawana sutisuyuta rikuchiy",
   "hideAllChecklistItems": "Llapa qhawana sutisuyu kaqkunata pakay",
   "hideCheckedChecklistItems": "Chikunasqa qhawana sutisuyu kaqkunata pakay",
   "history": "Ñawpa ruwasqakuna",

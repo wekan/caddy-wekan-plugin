@@ -1436,6 +1436,7 @@
   "global-webhook": "خطافات الويب العامة",
   "help": "مساعدة",
   "hide-logo": "إخفاء الشعار",
+  "showChecklistAtMinicard": "عرض قائمة التحقق على البطاقة المصغرة",
   "hideAllChecklistItems": "إخفاء جميع عناصر قائمة التحقق",
   "hideCheckedChecklistItems": "إخفاء عناصر قائمة التحقق المحددة",
   "history": "تاريخ",

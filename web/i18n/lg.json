@@ -1436,6 +1436,7 @@
   "global-webhook": "Webhooks za wonna",
   "help": "Obuyambi",
   "hide-logo": "Kweka Logo",
+  "showChecklistAtMinicard": "Laga Lukalala-lw'okukebera ku Minicard",
   "hideAllChecklistItems": "Kweka byonna ebintu by'olukalala lw'okukebera",
   "hideCheckedChecklistItems": "Kweka checked ebintu by'olukalala lw'okukebera",
   "history": "Ebyafaayo",

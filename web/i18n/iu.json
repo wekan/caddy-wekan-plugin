@@ -1436,6 +1436,7 @@
   "global-webhook": "ᓄᓇᕐᔪᐊᓕᒫᒧᑦ Webhooks",
   "help": "ᐃᑲᔪᖅᑕᐅᓂᖅ",
   "hide-logo": "ᓇᓗᓇᐃᒃᑯᑕᖅ ᐃᔨᖅᓯᒪᑎᓪᓗᒍ",
+  "showChecklistAtMinicard": "ᓇᓗᓇᐃᖅᓯᕕᒃ ᒥᑭᔪᒥ ᐊᓪᓚᖅᓯᒪᔪᒥ ᓴᖅᑭᑎᓪᓗᒍ",
   "hideAllChecklistItems": "ᓇᓗᓇᐃᖅᓯᕕᐅᑉ ᐃᓗᓕᓕᒫᖏᑦ ᐃᔨᖅᓯᒪᑎᓪᓗᒋᑦ",
   "hideCheckedChecklistItems": "ᓇᓗᓇᐃᖅᑕᐅᓯᒪᔪᑦ ᓇᓗᓇᐃᖅᓯᕕᐅᑉ ᐃᓗᓕᖏᑦ ᐃᔨᖅᓯᒪᑎᓪᓗᒋᑦ",
   "history": "ᐱᕙᓪᓕᐊᓂᖅ",

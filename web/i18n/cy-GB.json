@@ -1436,6 +1436,7 @@
   "global-webhook": "Bachau Gwe Byd-eang",
   "help": "Cymorth",
   "hide-logo": "Cuddio Logo",
+  "showChecklistAtMinicard": "Dangos Rhestr Wirio yn Minicard",
   "hideAllChecklistItems": "Cuddio holl eitemau'r rhestr wirio",
   "hideCheckedChecklistItems": "Cuddio eitemau rhestr wirio wedi'u gwirio",
   "history": "Hanes",

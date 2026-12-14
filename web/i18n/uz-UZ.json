@@ -1436,6 +1436,7 @@
   "global-webhook": "Global Webhooklar",
   "help": "Yordam",
   "hide-logo": "Logotipni yashirish",
+  "showChecklistAtMinicard": "Minikartada nazorat ro'yxatini ko'rsatish",
   "hideAllChecklistItems": "Tekshirish roʻyxatining barcha elementlarini yashirish",
   "hideCheckedChecklistItems": "Belgilangan nazorat roʻyxati elementlarini yashirish",
   "history": "Tarix",

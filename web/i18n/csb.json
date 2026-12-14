@@ -1436,6 +1436,7 @@
   "global-webhook": "Globalné webhooki",
   "help": "Pòmòc",
   "hide-logo": "Skri logò",
+  "showChecklistAtMinicard": "Pòkôżë lëstã kòntrólną na minikôrce",
   "hideAllChecklistItems": "Zatacë wszëtczé elementë lëstë kòntrólny",
   "hideCheckedChecklistItems": "Zatacë zaznaczoné elementë lëstë kòntrólny",
   "history": "Historiô",

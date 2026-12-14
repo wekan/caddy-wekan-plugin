@@ -1436,6 +1436,7 @@
   "global-webhook": "Webhook glubbali",
   "help": "Aiutu",
   "hide-logo": "Ammuccia lu logo",
+  "showChecklistAtMinicard": "Ammustra la lista di cuntrollu supra la minicarta",
   "hideAllChecklistItems": "Ammuccia l'elimenti dâ lista di cuntrollu",
   "hideCheckedChecklistItems": "Ammuccia l'elimenti signati dâ lista di cuntrollu",
   "history": "Cronoluggìa",

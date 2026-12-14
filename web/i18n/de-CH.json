@@ -1441,6 +1441,7 @@
   "global-webhook": "Globale Webhooks",
   "help": "Hilfe",
   "hide-logo": "Verstecke Logo",
+  "showChecklistAtMinicard": "Checkliste auf Minikarte anzeigen",
   "hideAllChecklistItems": "Verberge alle Checklisteneinträge",
   "hideCheckedChecklistItems": "Erledigte Checklisteneinträge ausblenden",
   "history": "Verlauf",

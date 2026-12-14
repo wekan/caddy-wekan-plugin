@@ -1436,6 +1436,7 @@
   "global-webhook": "Webhook zuru ụwa ọnụ",
   "help": "Enyemaka",
   "hide-logo": "Zoo Logo",
+  "showChecklistAtMinicard": "Gosi ndepụta nlele na Minicard",
   "hideAllChecklistItems": "Zoo ihe ndepụta ndetu niile",
   "hideCheckedChecklistItems": "Zoo ihe ndetu elele anya",
   "history": "Akụkọ ihe mere eme",

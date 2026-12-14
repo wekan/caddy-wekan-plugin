@@ -1436,6 +1436,7 @@
   "global-webhook": "Bilong olgeta Webhooks",
   "help": "Helpim",
   "hide-logo": "Haitim Logo",
+  "showChecklistAtMinicard": "Soim lis bilong sekim long liklik kat",
   "hideAllChecklistItems": "Haitim olgeta samting long lis bilong sekim",
   "hideCheckedChecklistItems": "Haitim ol samting i gat mak tik long lis bilong sekim",
   "history": "Ol samting i kamap bipo",

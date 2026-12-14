@@ -1436,6 +1436,7 @@
   "global-webhook": "گلابال Webhooks",
   "help": "یاردم",
   "hide-logo": "لاگاتیپنی یشیریش",
+  "showChecklistAtMinicard": "کیچیک کارتده نظارت رۉیختینی کۉرستیش",
   "hideAllChecklistItems": "تیکشیریش رۉیختینینگ برچه ایلیمینتلرینی یشیریش",
   "hideCheckedChecklistItems": "بیلگیلنگن نظارت رۉیختی ایلیمینتلرینی یشیریش",
   "history": "تاریخ",

@@ -1436,6 +1436,7 @@
   "global-webhook": "Webhookên giştî",
   "help": "Alîkarî",
   "hide-logo": "Logoyê veşêre",
+  "showChecklistAtMinicard": "Lîsteya kontrolê li ser kartê biçûk nîşan bide",
   "hideAllChecklistItems": "Hemû hêmanên lîsteya kontrolê veşêre",
   "hideCheckedChecklistItems": "Hêmanên nîşankirî yên lîsteya kontrolê veşêre",
   "history": "Dîrokçe",

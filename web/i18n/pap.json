@@ -1436,6 +1436,7 @@
   "global-webhook": "Webhooks globales",
   "help": "Ayuda",
   "hide-logo": "Skonde e logo",
+  "showChecklistAtMinicard": "Mustra checklist den e minikarchi",
   "hideAllChecklistItems": "Skonde tur e elementos di e lista di chèk",
   "hideCheckedChecklistItems": "Skonde elementos marcados di e lista di chèk",
   "history": "Historial",

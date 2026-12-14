@@ -1436,6 +1436,7 @@
   "global-webhook": "Altækar vefkrækjur",
   "help": "Hjálp",
   "hide-logo": "Fela merki",
+  "showChecklistAtMinicard": "Sýna gátlista á smáspjaldi",
   "hideAllChecklistItems": "Fela öll gátlistaatriði",
   "hideCheckedChecklistItems": "Fela afgreidd gátlistaatriði",
   "history": "Ferill",

@@ -1436,6 +1436,7 @@
   "global-webhook": "ആഗോള വെബ്‌ഹുക്കുകൾ",
   "help": "സഹായം",
   "hide-logo": "ലോഗോ മറയ്ക്കുക",
+  "showChecklistAtMinicard": "മിനികാർഡിൽ ചെക്ക്‌ലിസ്റ്റ് കാണിക്കുക",
   "hideAllChecklistItems": "എല്ലാ ചെക്ക്‌ലിസ്റ്റ് ഇനങ്ങളും മറയ്ക്കുക",
   "hideCheckedChecklistItems": "അടയാളപ്പെടുത്തിയ ചെക്ക്‌ലിസ്റ്റ് ഇനങ്ങൾ മറയ്ക്കുക",
   "history": "ചരിത്രം",

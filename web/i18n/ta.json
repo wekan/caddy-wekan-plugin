@@ -1436,6 +1436,7 @@
   "global-webhook": "உலகளாவிய Webhook கள்",
   "help": "உதவி",
   "hide-logo": "சின்னத்தை மறை",
+  "showChecklistAtMinicard": "சிற்றட்டையில் சரிபார்ப்புப் பட்டியலைக் காட்டு",
   "hideAllChecklistItems": "அனைத்துச் சரிபார்ப்புப் பட்டியல் உருப்படிகளையும் மறை",
   "hideCheckedChecklistItems": "குறிக்கப்பட்ட சரிபார்ப்புப் பட்டியல் உருப்படிகளை மறை",
   "history": "வரலாறு",

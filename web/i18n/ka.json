@@ -1436,6 +1436,7 @@
   "global-webhook": "გლობალური webhook-ები",
   "help": "დახმარება",
   "hide-logo": "ლოგოს დამალვა",
+  "showChecklistAtMinicard": "საკონტროლო სიის ჩვენება მინიბარათზე",
   "hideAllChecklistItems": "ყველა საკონტროლო სიის ელემენტის დამალვა",
   "hideCheckedChecklistItems": "მონიშნული საკონტროლო სიის ელემენტების დამალვა",
   "history": "ისტორია",

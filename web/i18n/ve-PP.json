@@ -1436,6 +1436,7 @@
   "global-webhook": "Üleižed Webhookad",
   "help": "Abu",
   "hide-logo": "Peitä logo",
+  "showChecklistAtMinicard": "Ozuta kodvindlugetiž minikartal",
   "hideAllChecklistItems": "Peitä kaik kodvindlugetišen kohtad",
   "hideCheckedChecklistItems": "Peitä kaik znamoitud kodvindlugetišen kohtad",
   "history": "Istorii",

@@ -1436,6 +1436,7 @@
   "global-webhook": "Globalne webhooki",
   "help": "Pomoc",
   "hide-logo": "Logo schować",
+  "showChecklistAtMinicard": "Kontrolnu lisćinu na minikarće pokazać",
   "hideAllChecklistItems": "Wšě zapiski kontrolneje lisćiny schować",
   "hideCheckedChecklistItems": "Markěrowane zapiski kontrolneje lisćiny schować",
   "history": "Historija",
