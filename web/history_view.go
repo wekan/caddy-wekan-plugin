@@ -799,14 +799,20 @@ func (s *Server) renderHistory(w http.ResponseWriter, r *http.Request, u *User, 
 				return id
 			}
 			before, _ := row["previousContent"].(map[string]any)
-			destination := nameOf(content, "listId", "lists")
-			if docString(before, "listId") == docString(content, "listId") {
-				oldLane, newLane := docString(before, "swimlaneId"), docString(content, "swimlaneId")
-				if oldLane != "" && newLane != "" && oldLane != newLane {
-					destination = nameOf(before, "swimlaneId", "swimlanes") + " → " +
-						nameOf(content, "swimlaneId", "swimlanes")
+			source, destination := nameOf(before, "listId", "lists"), nameOf(content, "listId", "lists")
+			listChanged := docString(before, "listId") != docString(content, "listId")
+			oldLane, newLane := docString(before, "swimlaneId"), docString(content, "swimlaneId")
+			if oldLane != "" && newLane != "" && oldLane != newLane {
+				fromLane := nameOf(before, "swimlaneId", "swimlanes")
+				toLane := nameOf(content, "swimlaneId", "swimlanes")
+				if listChanged && source != "" && destination != "" {
+					source, destination = fromLane+" / "+source, toLane+" / "+destination
+				} else {
+					source, destination = fromLane, toLane
 				}
-			} else if source := nameOf(before, "listId", "lists"); source != "" && destination != "" {
+				listChanged = true
+			}
+			if listChanged && source != "" && destination != "" {
 				destination = source + " → " + destination
 			}
 			summary = historyMoveSummary(destination, docString(content, "lastMoveReason"))
