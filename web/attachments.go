@@ -486,6 +486,7 @@ func (s *Server) attachmentRoutes(m *http.ServeMux) {
 	m.HandleFunc("POST /attachments/{id}/cover", s.page(s.attachmentCoverPage))
 	m.HandleFunc("POST /b/{board}/cards/{card}/attachments/{id}/cover", s.page(s.attachmentCoverPage))
 	m.HandleFunc("POST /attachments/{id}/background", s.page(s.attachmentBackgroundPage))
+	m.HandleFunc("POST /b/{board}/cards/{card}/attachments/{id}/background", s.page(s.attachmentBackgroundPage))
 	m.HandleFunc("POST /api/attachment/upload", s.api(s.apiUploadAttachment))
 	m.HandleFunc("GET /api/attachment/download/{id}", s.api(s.apiDownloadAttachment))
 	m.HandleFunc("GET /api/attachment/info/{id}", s.api(s.apiAttachmentInfo))
@@ -1110,7 +1111,11 @@ func (s *Server) attachmentCoverPage(w http.ResponseWriter, r *http.Request, u *
 // so the board's style can name nothing else.
 func (s *Server) attachmentBackgroundPage(w http.ResponseWriter, r *http.Request, u *User) {
 	a, err := s.attachment(r, r.PathValue("id"))
-	if err != nil {
+	if err != nil || a.DeletedAt != nil {
+		http.Error(w, "not found", http.StatusNotFound)
+		return
+	}
+	if boardID := r.PathValue("board"); boardID != "" && (boardID != a.Meta.BoardID || r.PathValue("card") != a.Meta.CardID) {
 		http.Error(w, "not found", http.StatusNotFound)
 		return
 	}
@@ -1127,12 +1132,27 @@ func (s *Server) attachmentBackgroundPage(w http.ResponseWriter, r *http.Request
 		http.Error(w, "only an image is a background", http.StatusBadRequest)
 		return
 	}
-	url := attachmentURL(a.ID)
-	update := bson.M{"$set": bson.M{"backgroundImageURL": url}}
-	if b.BackgroundImageURL == url {
-		update = bson.M{"$set": bson.M{"backgroundImageURL": ""}}
+	next := attachmentURL(a.ID)
+	nextID := a.ID
+	if b.BackgroundImageURL == next {
+		next, nextID = "", ""
 	}
-	_, _ = s.db.Collection("boards").UpdateOne(r.Context(), bson.M{"_id": eq(b.ID)}, update)
+	filter := bson.M{"_id": eq(b.ID)}
+	if b.BackgroundImageURL == "" {
+		filter["backgroundImageURL"] = bson.M{"$in": bson.A{nil, ""}}
+	} else {
+		filter["backgroundImageURL"] = eq(b.BackgroundImageURL)
+	}
+	result, err := s.db.Collection("boards").UpdateOne(r.Context(), filter,
+		bson.M{"$set": bson.M{"backgroundImageURL": next, "backgroundImageId": nextID}})
+	if err != nil || result.MatchedCount != 1 {
+		http.Error(w, "could not set the background", http.StatusConflict)
+		return
+	}
+	s.recordHistory(r.Context(), historyChange{BoardID: b.ID, EntityType: "board", EntityID: b.ID,
+		Group: "attachments", ChangeType: "edited", UserID: u.ID,
+		PreviousContent: historyContent("backgroundImageURL", b.BackgroundImageURL, true),
+		NewContent:      historyContent("backgroundImageURL", next, true)})
 	s.hub.publishFrom(b.ID, "board-changed", r.Header.Get("X-Weddy-Page"))
 	to := "/b/" + b.ID + "/" + b.Slug
 	if validID(a.Meta.CardID) {
