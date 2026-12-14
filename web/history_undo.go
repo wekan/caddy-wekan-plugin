@@ -152,6 +152,16 @@ func (s *Server) currentHistoryContent(ctx context.Context, row map[string]any) 
 	if docString(row, "entityType") == "board" && docString(row, "group") == "labels" {
 		return s.currentBoardLabelHistory(ctx, row)
 	}
+	if docString(row, "entityType") == "checklistItem" && docString(historyViewContent(row), "field") == "checklistPosition" {
+		item := s.findDoc(ctx, "checklistItems", bson.M{"_id": eq(docString(row, "entityId")),
+			"boardId": bson.M{"$in": bson.A{docString(row, "boardId"), nil}}})
+		if item != nil {
+			return map[string]any{"field": "checklistPosition", "value": map[string]any{
+				"cardId": item["cardId"], "checklistId": item["checklistId"], "sort": item["sort"],
+			}}
+		}
+		return nil
+	}
 	if checklistTextHistoryRow(row) {
 		return s.currentChecklistTextHistory(ctx, row)
 	}
@@ -240,9 +250,6 @@ func (s *Server) replayHistoryRow(ctx context.Context, u *User, row map[string]a
 	var setting string
 	switch field {
 	case "checklistPosition":
-		if direction == "restore" {
-			return false, nil
-		}
 		return s.replayChecklistItemPosition(ctx, u, row, direction)
 	case "assigneeId":
 		if docString(row, "entityType") != "checklistItem" || docString(row, "group") != "checklists" {
