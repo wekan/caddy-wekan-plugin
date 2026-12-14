@@ -46,6 +46,7 @@ var peopleFilterGroups = []peopleFilterGroup{
 }
 
 type boardFilter struct {
+	Parent                          string
 	MovementFrom, MovementTo        string
 	MovementBounds                  bson.M
 	People                          map[string][]string
@@ -182,7 +183,7 @@ func parseBoardFilter(q url.Values, b *Board) boardFilter {
 }
 
 func (f boardFilter) active() bool {
-	return f.MovementBounds != nil || len(f.People) > 0 || f.DueSelector != nil || f.DateSelector != nil || f.CreatedRecency != "" || f.ModifiedRecency != "" || f.Text != "" || len(f.Labels) > 0 || f.NoLabel || len(f.Excluded) > 0
+	return f.Parent != "" || f.MovementBounds != nil || len(f.People) > 0 || f.DueSelector != nil || f.DateSelector != nil || f.CreatedRecency != "" || f.ModifiedRecency != "" || f.Text != "" || len(f.Labels) > 0 || f.NoLabel || len(f.Excluded) > 0
 }
 
 // labelSelector is WeKan's: the chosen labels - any of them, or all of them in
@@ -217,6 +218,9 @@ func (f boardFilter) labelSelector() bson.M {
 // boardFilterSelector matches a board's cards by labels and searchable text.
 func (s *Server) boardFilterSelector(ctx context.Context, boardID string, f boardFilter) bson.M {
 	sel := bson.A{bson.M{"boardId": eq(boardID)}, f.labelSelector()}
+	if f.Parent != "" {
+		sel = append(sel, bson.M{"parentId": eq(f.Parent)})
+	}
 	for key, field := range map[string]string{"member": "members", "assignee": "assignees", "creator": "userId"} {
 		var choices bson.A
 		for _, id := range f.People[key] {

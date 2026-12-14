@@ -1201,6 +1201,31 @@ func (s *Server) boardPage(w http.ResponseWriter, r *http.Request, u *User) {
 		return
 	}
 	cardFilter := parseBoardFilter(query, b)
+	restrictedParentView := viewer != nil && !viewer.IsAdmin && assignedOnlyOn(b, viewer)
+	parentIDs := map[string]bool{}
+	for _, lane := range lanes {
+		for _, list := range lane.Lists {
+			for _, card := range list.Cards {
+				if card.ParentID != "" && (!restrictedParentView || slices.Contains(card.Assignees, viewer.ID)) {
+					parentIDs[card.ParentID] = true
+				}
+			}
+		}
+	}
+	var parentChoices []Card
+	for _, lane := range lanes {
+		for _, list := range lane.Lists {
+			for _, card := range list.Cards {
+				if parentIDs[card.ID] && (!restrictedParentView || slices.Contains(card.Assignees, viewer.ID)) {
+					parentChoices = append(parentChoices, card)
+					delete(parentIDs, card.ID)
+					if query.Get("parent") == card.ID {
+						cardFilter.Parent = card.ID
+					}
+				}
+			}
+		}
+	}
 	var movementHistoryStamp string
 	if cardFilter.MovementBounds != nil {
 		movementHistoryStamp = s.movementHistoryStamp(r.Context(), b.ID)
@@ -1323,6 +1348,8 @@ func (s *Server) boardPage(w http.ResponseWriter, r *http.Request, u *User) {
 	data["MovementFrom"], data["MovementTo"] = cardFilter.MovementFrom, cardFilter.MovementTo
 	data["PeopleFilterGroups"] = peopleFilterGroups
 	data["PeopleFilterValues"] = cardFilter.People
+	data["ParentFilterChoices"] = parentChoices
+	data["ParentFilter"] = cardFilter.Parent
 	data["SidebarMembers"] = s.sidebarMembers(r, b, u)
 	data["Archived"] = s.archivedItems(r, b, lang)
 	// A restore its list refused: that card's popup, opened on load.

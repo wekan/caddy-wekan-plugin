@@ -286,6 +286,11 @@
         custom fields and dates (advanced_filter.go). The board shows only the
         cards it matches; one that does not parse keeps the last that did.
       .filter-sidebar.js-filter-view.is-hidden(data-applied="{{.AppliedFilter}}")
+        if .ParentFilterChoices
+          fieldset.filter-native-group
+            legend {{t $.L "parent-card"}}
+            each parent in .ParentFilterChoices
+              a.name.js-toggle-parent-filter(href="#", data-parent-id="{{.ID}}", aria-pressed="{{eq $.ParentFilter .ID}}") {{.Title}}
         //- WeKan's card text filter (#3361) and label filter (#2044, #2886):
           board_filter.go draws the board again with the cards they match.
         h3
