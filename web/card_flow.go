@@ -11,7 +11,7 @@ import (
 	"go.mongodb.org/mongo-driver/v2/bson"
 )
 
-func (s *Server) blockedCardSource(ctx context.Context, card *Card, raw bson.M, viewer *User) (*Card, bson.M, *Board) {
+func (s *Server) flowCardSource(ctx context.Context, card *Card, raw bson.M, viewer *User) (*Card, bson.M, *Board) {
 	if card.Type == "cardType-linkedCard" {
 		id := docString(raw, "linkedId")
 		raw = nil
@@ -35,7 +35,9 @@ func (s *Server) blockedCardSource(ctx context.Context, card *Card, raw bson.M, 
 	return card, raw, board
 }
 
-func (s *Server) cardBlockedPage(w http.ResponseWriter, r *http.Request, u *User) {
+var moscowChoices = []string{"must", "should", "could", "wont"}
+
+func (s *Server) cardFlowPage(w http.ResponseWriter, r *http.Request, u *User) {
 	board, card, _, ok := s.checklistTarget(w, r, u, false)
 	if !ok {
 		return
@@ -44,9 +46,13 @@ func (s *Server) cardBlockedPage(w http.ResponseWriter, r *http.Request, u *User
 	var raw, settings bson.M
 	_ = s.db.Collection("cards").FindOne(ctx, bson.M{"_id": eq(card.ID), "boardId": board.ID}).Decode(&raw)
 	_ = s.db.Collection("boards").FindOne(ctx, bson.M{"_id": eq(board.ID)}).Decode(&settings)
-	target, _, source := s.blockedCardSource(ctx, card, raw, u)
-	if target == nil || !boardFlag(settings, "allowsBlockedOnCard", false) ||
-		!boardFlag(s.siteMinicardFields(ctx), "blocked", true) || !source.WritableIn(ctx, s, u, "write", target) {
+	target, _, source := s.flowCardSource(ctx, card, raw, u)
+	field, flag := "blocked", "allowsBlockedOnCard"
+	if r.PathValue("part") == "moscow" {
+		field, flag = "moscow", "allowsMoscowOnCard"
+	}
+	if target == nil || !boardFlag(settings, flag, false) ||
+		!boardFlag(s.siteMinicardFields(ctx), field, true) || !source.WritableIn(ctx, s, u, "write", target) {
 		http.Error(w, "card access forbidden", http.StatusForbidden)
 		return
 	}
@@ -61,6 +67,13 @@ func (s *Server) cardBlockedPage(w http.ResponseWriter, r *http.Request, u *User
 		case "":
 			update = bson.M{"$unset": bson.M{"flow.blocked": "", "flow.blockedAt": "", "flow.blockedBy": "", "flow.blockedReason": ""}}
 		}
+	case "moscow":
+		value := r.FormValue("moscow")
+		if value == "" {
+			update = bson.M{"$unset": bson.M{"flow.moscow": ""}}
+		} else if slices.Contains(moscowChoices, value) {
+			update = bson.M{"$set": bson.M{"flow.moscow": value}}
+		}
 	case "reason":
 		reason := r.FormValue("reason")
 		if len(utf16.Encode([]rune(reason))) <= 1000 && !strings.ContainsRune(reason, 0) {
@@ -69,11 +82,11 @@ func (s *Server) cardBlockedPage(w http.ResponseWriter, r *http.Request, u *User
 		}
 	}
 	if update == nil {
-		http.Error(w, "invalid Blocked field value", http.StatusBadRequest)
+		http.Error(w, "invalid Flow field value", http.StatusBadRequest)
 		return
 	}
 	if _, err := s.cardsUpdateOne(ctx, u.ID, filter, update); err != nil {
-		http.Error(w, "could not save Blocked field", http.StatusInternalServerError)
+		http.Error(w, "could not save Flow field", http.StatusInternalServerError)
 		return
 	}
 	if source.ID != board.ID {

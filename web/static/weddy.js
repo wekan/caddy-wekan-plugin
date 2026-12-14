@@ -3133,7 +3133,7 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
   });
   // The checklists' inlined forms: a "+" opens its own form - the
   // checklist's for an item, the section's for a checklist.
-  up.on('change', '.js-submit-blocked-field', function (event, input) {
+  up.on('change', '.js-submit-flow-field', function (event, input) {
     input.form.requestSubmit();
   });
 

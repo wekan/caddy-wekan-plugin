@@ -1638,11 +1638,19 @@ func (s *Server) boardPage(w http.ResponseWriter, r *http.Request, u *User) {
 				}
 				data["MinicardListPreferenceCard"], data["MinicardListPreferenceShown"] = targetID, shown
 			}
-			if boardFlag(rawBoard, "allowsBlockedOnCard", false) && boardFlag(s.siteMinicardFields(r.Context()), "blocked", true) {
-				if target, raw, source := s.blockedCardSource(r.Context(), &c, rawCard, viewer); target != nil {
+			flowFields := s.siteMinicardFields(r.Context())
+			showBlocked := boardFlag(rawBoard, "allowsBlockedOnCard", false) && boardFlag(flowFields, "blocked", true)
+			showMoscow := boardFlag(rawBoard, "allowsMoscowOnCard", false) && boardFlag(flowFields, "moscow", true)
+			if showBlocked || showMoscow {
+				if target, raw, source := s.flowCardSource(r.Context(), &c, rawCard, viewer); target != nil {
 					flow := asM(raw["flow"])
-					data["ShowCardBlocked"] = true
-					data["CanBlockCard"] = source.WritableIn(r.Context(), s, u, "write", target)
+					data["ShowCardBlocked"] = showBlocked
+					data["ShowCardMoscow"] = showMoscow
+					data["MoscowChoices"] = moscowChoices
+					if value := docString(flow, "moscow"); slices.Contains(moscowChoices, value) {
+						data["CardMoscow"] = value
+					}
+					data["CanEditCardFlow"] = source.WritableIn(r.Context(), s, u, "write", target)
 					data["CardBlocked"] = flow["blocked"] == true
 					data["CardBlockedReason"] = docString(flow, "blockedReason")
 					if stamp, ok := customFieldSummaryDate(flow["blockedAt"]); ok {
