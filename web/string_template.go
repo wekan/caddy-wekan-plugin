@@ -154,7 +154,7 @@ func flattenTemplateRepeatSequence(pattern string) (string, bool) {
 		}
 		pattern = pattern[len(token):]
 		if strings.Contains(token, "{") {
-			part, _, ok := flattenTemplateExactLiteral(token, 0)
+			part, _, ok := flattenTemplateExactLiteral(token, "", "")
 			if !ok {
 				return "", false
 			}
@@ -168,7 +168,7 @@ func flattenTemplateRepeatSequence(pattern string) (string, bool) {
 	return rewritten.String(), true
 }
 
-func flattenTemplateExactLiteral(pattern string, subjectLength int) (string, []string, bool) {
+func flattenTemplateExactLiteral(pattern, subject, flags string) (string, []string, bool) {
 	start, end := "", ""
 	for _, anchor := range []string{`\A`, "^"} {
 		if body, ok := strings.CutPrefix(pattern, anchor); ok {
@@ -201,7 +201,7 @@ func flattenTemplateExactLiteral(pattern string, subjectLength int) (string, []s
 	if ok {
 		return start + body + end, nil, true
 	}
-	body, capture, ok := expandTemplateBoundedGroup(pattern, subjectLength)
+	body, capture, ok := expandTemplateBoundedGroup(pattern, subject, flags)
 	return start + body + end, capture, ok
 }
 
@@ -262,7 +262,8 @@ var boundedTemplateGroup = regexp.MustCompile(`^\((\?:|\?<[A-Za-z_][A-Za-z0-9_]*
 
 // Expand a bounded group. Variable-count captures are collapsed to the last
 // participating iteration when substituting the match.
-func expandTemplateBoundedGroup(pattern string, subjectLength int) (string, []string, bool) {
+func expandTemplateBoundedGroup(pattern, subject, flags string) (string, []string, bool) {
+	subjectLength := utf8.RuneCountInString(subject)
 	match := boundedTemplateGroup.FindStringSubmatch(pattern)
 	if match == nil {
 		return "", nil, false
@@ -309,6 +310,21 @@ func expandTemplateBoundedGroup(pattern string, subjectLength int) (string, []st
 			maximum, open = bound, false
 		} else {
 			maximum = min(maximum, bound)
+		}
+	}
+	// When width alone gives too many copies, bound the repeat by the
+	// number of positions where its nonempty optional body can start.
+	if maximum > 32 && match[1] == "?:" && body.Op == syntax.OpQuest &&
+		templateRegexMinimumWidth(body.Sub[0]) > 0 && len(subject) <= 2048 &&
+		templateRegexIsUnanchored(body.Sub[0]) {
+		if consuming, err := regexp.Compile(flags + `\A(?:` + body.Sub[0].String() + ")"); err == nil {
+			starts := 0
+			for i := range subject {
+				if consuming.MatchString(subject[i:]) {
+					starts++
+				}
+			}
+			maximum = min(maximum, max(minimum, starts+minimum))
 		}
 	}
 	if maximum*len(group) > maxTemplateValue {
@@ -439,6 +455,22 @@ func compileTemplateNestedRepeat(pattern string) (string, *regexp.Regexp) {
 	return pattern, compiled
 }
 
+// Testing subject suffixes preserves the meaning only of expressions whose
+// assertions do not depend on the position or the preceding character.
+func templateRegexIsUnanchored(re *syntax.Regexp) bool {
+	switch re.Op {
+	case syntax.OpBeginLine, syntax.OpEndLine, syntax.OpBeginText, syntax.OpEndText,
+		syntax.OpWordBoundary, syntax.OpNoWordBoundary:
+		return false
+	}
+	for _, child := range re.Sub {
+		if !templateRegexIsUnanchored(child) {
+			return false
+		}
+	}
+	return true
+}
+
 func expandTemplateIterations(group string, minimum, maximum int, lazy string) string {
 	return strings.Repeat(group, minimum) +
 		strings.Repeat("(?:"+group, maximum-minimum) +
@@ -558,7 +590,7 @@ func templateRegexReplace(value, pattern, flags, repl string) (string, bool) {
 	// Go accepts a single required iteration of a nullable group, but its
 	// unbounded loop can stop before consuming the remaining blocks.
 	if err != nil || strings.Contains(pattern, ",}?") || strings.Contains(pattern, "{1,}") {
-		if literal, logicalCapture, ok := flattenTemplateExactLiteral(pattern, utf8.RuneCountInString(value)); ok &&
+		if literal, logicalCapture, ok := flattenTemplateExactLiteral(pattern, value, prefix); ok &&
 			(err != nil || len(logicalCapture) != 0) {
 			if fallback, fallbackErr := regexp.Compile(prefix + literal); fallbackErr == nil {
 				re, err, capture = fallback, nil, logicalCapture
