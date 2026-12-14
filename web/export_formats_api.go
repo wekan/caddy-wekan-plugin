@@ -993,6 +993,7 @@ type glIssue struct {
 	State       string   `json:"state"`
 	Labels      []string `json:"labels"`
 	DueDate     string   `json:"due_date,omitempty"`
+	Weight      *float64 `json:"weight,omitempty"`
 	TimeStats   jsObject `json:"time_stats,omitempty"`
 	Assignees   []glUser `json:"assignees,omitempty"`
 	Author      *glUser  `json:"author,omitempty"`
@@ -1032,6 +1033,9 @@ func formatGitlab(d extBoard) any {
 		closed := isClosedList(i.ListTitle)
 		g := glIssue{Title: i.Title, Description: i.Description, State: map[bool]string{true: "closed", false: "opened"}[closed],
 			Labels: append([]string{}, i.Labels...), DueDate: i.DueAt, CreatedAt: i.CreatedAt, Iteration: sprints[i.SprintID], Milestone: releases[i.ReleaseID]}
+		if weight, ok := toFloat(jsGet(i.CustomFields, "Weight")); ok && weight >= 0 && weight <= 9007199254740991 && math.Trunc(weight) == weight {
+			g.Weight = &weight
+		}
 		if i.SpentTime > 0 && i.SpentTime <= 9007199254740991.0/3600 {
 			g.TimeStats.set("total_time_spent", jsRound(i.SpentTime*3600))
 		}
