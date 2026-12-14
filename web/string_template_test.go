@@ -821,3 +821,12 @@ func TestTemplateRegexClearsNestedCaptureInFinalNullableIteration(t *testing.T) 
 		}
 	}
 }
+
+func TestTemplateRegexWideNestedRepeatCount(t *testing.T) {
+	a, b, c := strings.Repeat("a", 601), strings.Repeat("b", 700), strings.Repeat("c", 701)
+	pattern := `^(?:(?<inner>a{600,602}x|(?:b{700,702}|c{700,702}?){2,3}y{1,2})?){1,10000}!$`
+	got, ok := templateRegexReplace(a+"x"+b+c+"yy!", pattern, "", "[$<inner>]")
+	if !ok || got != "["+b+c+"yy]" {
+		t.Fatalf("got %q with success %v, want the final nested branch", got, ok)
+	}
+}

@@ -278,6 +278,13 @@ func expandTemplateBoundedGroup(pattern string, subjectLength int) (string, []st
 		return "", nil, false
 	}
 	parsed, err := syntax.Parse("("+match[2]+")", syntax.Perl)
+	if err != nil {
+		if rewritten, compiled := compileTemplateNestedRepeat(match[2]); compiled != nil {
+			match[2] = rewritten
+			group = "(?:" + rewritten + ")"
+			parsed, err = syntax.Parse("("+rewritten+")", syntax.Perl)
+		}
+	}
 	if err != nil || parsed.Op != syntax.OpCapture {
 		return "", nil, false
 	}
@@ -376,6 +383,60 @@ func expandTemplateBoundedGroup(pattern string, subjectLength int) (string, []st
 		prefix.WriteString(strings.Repeat(group, minimum))
 	}
 	return prefix.String() + expandTemplateIterations(group, 0, maximum-minimum, match[6]), capture, true
+}
+
+var smallTemplateGroupRepeat = regexp.MustCompile(`^\{([0-8])(?:,([0-8]))?\}(\?)?`)
+
+// RE2 limits the product of nested repeat counts. Expand small outer
+// counts explicitly while leaving the inner runs compact.
+func compileTemplateNestedRepeat(pattern string) (string, *regexp.Regexp) {
+	var groups []int
+	inClass := false
+	for i := 0; i < len(pattern); i++ {
+		switch pattern[i] {
+		case '\\':
+			i++
+		case '[':
+			inClass = true
+		case ']':
+			inClass = false
+		case '(':
+			if !inClass {
+				groups = append(groups, i)
+			}
+		case ')':
+			if inClass || len(groups) == 0 {
+				continue
+			}
+			start := groups[len(groups)-1]
+			groups = groups[:len(groups)-1]
+			if !strings.HasPrefix(pattern[start:], "(?:") {
+				continue
+			}
+			count := smallTemplateGroupRepeat.FindStringSubmatch(pattern[i+1:])
+			if count == nil {
+				continue
+			}
+			minimum, _ := strconv.Atoi(count[1])
+			maximum := minimum
+			if count[2] != "" {
+				maximum, _ = strconv.Atoi(count[2])
+			}
+			body, err := syntax.Parse(pattern[start+3:i], syntax.Perl)
+			if err != nil || body.MaxCap() != 0 || maximum < minimum || maximum < 2 {
+				continue
+			}
+			group := pattern[start : i+1]
+			replacement := expandTemplateIterations(group, minimum, maximum, count[3])
+			if len(pattern)+len(replacement) > maxTemplateValue {
+				return "", nil
+			}
+			pattern = pattern[:start] + replacement + pattern[i+1+len(count[0]):]
+			i = start + len(replacement) - 1
+		}
+	}
+	compiled, _ := regexp.Compile(pattern)
+	return pattern, compiled
 }
 
 func expandTemplateIterations(group string, minimum, maximum int, lazy string) string {
