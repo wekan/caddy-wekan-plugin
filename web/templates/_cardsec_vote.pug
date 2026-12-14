@@ -6,19 +6,19 @@ if .Vote
         i.fa.fa-caret-down
         |  {{t $.L "vote-question"}}
     .card-details-section(data-section="vote")
-      if .Vote.CanSetup
+      if .Vote.CanEdit
         form.js-vote-setup(data-card="{{.Card.ID}}")
           label
             | {{t $.L "vote-question"}}
-            input(type="text", name="question", required)
+            input(type="text", name="question", value="{{.Vote.Question}}", required)
           label
-            input(type="checkbox", name="publicVote")
+            input(type="checkbox", name="publicVote", data-vote-option="{{.Vote.Public}}")
             |  {{t $.L "vote-public"}}
           label
-            input(type="checkbox", name="guests")
+            input(type="checkbox", name="guests", data-vote-option="{{.Vote.Guests}}")
             |  {{t $.L "allowNonBoardMembers"}}
           button(type="submit") {{t $.L "card-edit-voting"}}
-      else
+      unless .Vote.CanSetup
         .vote-result
           if .Vote.Public
             a.card-label.card-label-green.js-show-positive-votes {{.Vote.Positive}}

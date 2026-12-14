@@ -1421,10 +1421,14 @@ func (s *Server) boardPage(w http.ResponseWriter, r *http.Request, u *User) {
 				bm, _ := data["BoardMembers"].([]memberChoice)
 				nameChecklistAssignees(cls, bm)
 			}
-			data["Vote"] = s.cardVote(r.Context(), b, u, c.ID)
-			if data["Vote"] == (*voteView)(nil) && b.AdminOf(u.ID) && boardFlag(rawBoard, "allowsVote", true) {
-				data["Vote"] = &voteView{CanSetup: true}
+			vote := s.cardVote(r.Context(), b, u, c.ID)
+			if b.AdminOf(u.ID) && boardFlag(rawBoard, "allowsVote", true) {
+				if vote == nil {
+					vote = &voteView{CanSetup: true}
+				}
+				vote.CanEdit = true
 			}
+			data["Vote"] = vote
 			data["Poker"] = s.cardPoker(r.Context(), b, u, c.ID, lang)
 			data["People"] = s.cardPeople(r.Context(), b, u, &c)
 			data["CardLabels"] = cardLabels(b, &c)
@@ -1523,10 +1527,10 @@ func (s *Server) toggleCardMemberPage(w http.ResponseWriter, r *http.Request, u 
 
 // voteView is a card's vote as the card details show it.
 type voteView struct {
-	Question                  string
-	Public, CanVote, CanSetup bool
-	Positive, Negative        int
-	For, Against              bool
+	Question                                   string
+	Public, CanVote, CanSetup, CanEdit, Guests bool
+	Positive, Negative                         int
+	For, Against                               bool
 }
 
 // cardVote is the card's vote, nil when it has none. WeKan's showVotingButtons:
@@ -1547,7 +1551,7 @@ func (s *Server) cardVote(ctx context.Context, b *Board, u *User, cardID string)
 	}
 	v := c.Vote
 	expired := v.End != nil && v.End.Before(time.Now())
-	return &voteView{Question: v.Question, Public: v.Public, Positive: len(v.Positive), Negative: len(v.Negative),
+	return &voteView{Question: v.Question, Public: v.Public, Guests: v.AllowNonBoardMembers, Positive: len(v.Positive), Negative: len(v.Negative),
 		For: slices.Contains(v.Positive, u.ID), Against: slices.Contains(v.Negative, u.ID),
 		CanVote: (b.MemberOf(u.ID) || v.AllowNonBoardMembers) && !expired}
 }

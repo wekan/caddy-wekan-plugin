@@ -3761,6 +3761,9 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
 
   function fillPokerSettings(root) {
     fillPokerDeadlines(root);
+    root.querySelectorAll('input[data-vote-option]').forEach(function (input) {
+      input.checked = input.dataset.voteOption === 'true';
+    });
     root.querySelectorAll('input[data-poker-guests]').forEach(function (input) {
       input.checked = input.dataset.pokerGuests === 'true';
     });
