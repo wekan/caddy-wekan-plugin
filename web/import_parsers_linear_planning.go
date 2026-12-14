@@ -7,10 +7,30 @@ type linearPlanningRow struct {
 
 func linearImportPlanning(doc *jsObject, tasks []any, rows []linearPlanningRow) {
 	unfinished, cycles, milestones := map[string]bool{}, map[string]bool{}, map[string]bool{}
+	type cycleDates struct {
+		start, end               string
+		invalidStart, invalidEnd bool
+	}
+	datesByCycle := map[string]cycleDates{}
 	for _, row := range rows {
+		if row.cycleID == "" {
+			continue
+		}
 		if !row.done {
 			unfinished[row.cycleID] = true
 		}
+		dates := datesByCycle[row.cycleID]
+		if start, valid := linearCycleDate(row.start); valid && dates.start == "" {
+			dates.start = start
+		} else if !valid && row.start != "" {
+			dates.invalidStart = true
+		}
+		if end, valid := linearCycleDate(row.end); valid && dates.end == "" {
+			dates.end = end
+		} else if !valid && row.end != "" {
+			dates.invalidEnd = true
+		}
+		datesByCycle[row.cycleID] = dates
 	}
 	var sprints, releases, losses []any
 	for index, row := range rows {
@@ -22,20 +42,18 @@ func linearImportPlanning(doc *jsObject, tasks []any, rows []linearPlanningRow) 
 				if unfinished[id] {
 					name, _ := truncText(row.cycle, 200)
 					record := jsObject{{"recordId", id}, {"name", name}}
-					start, hasStart := linearCycleDate(row.start)
-					end, hasEnd := linearCycleDate(row.end)
-					if row.start != "" && !hasStart {
+					dates := datesByCycle[id]
+					if dates.invalidStart {
 						losses = append(losses, importUnsupportedObj(path+"/Cycle Start", "invalid planned start date was omitted"))
 					}
-					if row.end != "" && !hasEnd {
+					if dates.invalidEnd {
 						losses = append(losses, importUnsupportedObj(path+"/Cycle End", "invalid planned end date was omitted"))
 					}
-					switch {
-					case hasStart && hasEnd && end < start:
+					if dates.start != "" && dates.end != "" && dates.end < dates.start {
 						losses = append(losses, importUnsupportedObj(path, "reversed planned dates were omitted"))
-					default:
-						record.set("plannedStart", jsOptional(start))
-						record.set("plannedEnd", jsOptional(end))
+					} else {
+						record.set("plannedStart", jsOptional(dates.start))
+						record.set("plannedEnd", jsOptional(dates.end))
 					}
 					sprints = append(sprints, record)
 					losses = append(losses, importUnsupportedObj(path, "cycle has no state in the export and was imported as planned"))
