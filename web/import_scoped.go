@@ -484,6 +484,22 @@ func (si *scopedImporter) importCards(ctx context.Context) error {
 	if si.card == nil && si.target.SwimlaneID != "" {
 		fallbackLane = si.target.SwimlaneID
 	}
+	if si.target.SwimlaneID != "" && len(si.listIDs) == 0 && len(si.laneIDs) == 1 {
+		for _, importedLane := range si.laneIDs {
+			fallbackLane = importedLane
+		}
+		fallbackList = randomID()
+		now := time.Now().UTC()
+		doc := bson.M{
+			"_id": fallbackList, "boardId": b.ID, "swimlaneId": fallbackLane,
+			"title": "Default", "type": "list", "archived": false, "sort": 0,
+			"createdAt": now, "updatedAt": now, "syncCredentialIncarnation": randomID(),
+		}
+		if _, err := si.s.db.Collection("lists").InsertOne(ctx, doc); err != nil {
+			return err
+		}
+		si.counts["lists"]++
+	}
 	if fallbackList == "" {
 		if l := si.docs(ctx, "lists", bson.M{"boardId": b.ID, "archived": bson.M{"$ne": true}, "deletedAt": nil}, true); len(l) > 0 {
 			fallbackList = strOf(l[0]["_id"])
