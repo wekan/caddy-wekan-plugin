@@ -41,6 +41,8 @@ func (s *Server) methods() map[string]methodFunc {
 		"cards.unsetPokerEstimation":        s.methodUnsetPokerEstimation,
 		"cards.setPokerEstimation":          s.methodSetPokerEstimation,
 		"cards.setPokerQuestion":            s.methodSetPokerQuestion,
+		"cards.unsetPokerEnd":               s.methodUnsetVoting("poker.end"),
+		"cards.unsetVoteEnd":                s.methodUnsetVoting("vote.end"),
 		"cards.unsetPoker":                  s.methodUnsetVoting("poker"),
 		"cards.unsetVote":                   s.methodUnsetVoting("vote"),
 		"cards.setVoteQuestion":             s.methodSetVoteQuestion,
