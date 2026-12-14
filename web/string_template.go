@@ -296,18 +296,7 @@ func expandTemplateBoundedGroup(pattern string, subjectLength int) (string, []st
 	// Only consuming optional iterations can help a lazy repeat reach its
 	// suffix. Required iterations may still match the empty string.
 	if match[6] == "?" && templateRegexMinimumWidth(body) == 0 {
-		width := 1
-		if body.Op == syntax.OpConcat {
-			width = maxTemplateValue + 1
-			for _, term := range body.Sub {
-				switch term.Op {
-				case syntax.OpQuest, syntax.OpStar, syntax.OpRepeat:
-					width = min(width, max(1, templateRegexMinimumWidth(term.Sub[0])))
-				default:
-					width = 1
-				}
-			}
-		}
+		width := templateRegexMinimumPositiveWidth(body)
 		bound := minimum + subjectLength/width
 		if open {
 			maximum, open = bound, false
@@ -416,6 +405,28 @@ func templateRegexMinimumWidth(re *syntax.Regexp) int {
 		return width
 	}
 	return 0
+}
+
+// templateRegexMinimumPositiveWidth bounds the shortest consuming match.
+func templateRegexMinimumPositiveWidth(re *syntax.Regexp) int {
+	if width := templateRegexMinimumWidth(re); width > 0 {
+		return width
+	}
+	switch re.Op {
+	case syntax.OpCapture, syntax.OpQuest, syntax.OpStar, syntax.OpPlus:
+		return templateRegexMinimumPositiveWidth(re.Sub[0])
+	case syntax.OpRepeat:
+		if re.Max != 0 {
+			return templateRegexMinimumPositiveWidth(re.Sub[0])
+		}
+	case syntax.OpConcat, syntax.OpAlternate:
+		width := maxTemplateValue + 1
+		for _, child := range re.Sub {
+			width = min(width, templateRegexMinimumPositiveWidth(child))
+		}
+		return width
+	}
+	return maxTemplateValue + 1
 }
 
 // templateEmptyMatches finds the empty matches that FindAll skips immediately
