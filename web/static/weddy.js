@@ -4325,6 +4325,21 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
       var q = new URL(window.location.href).searchParams;
       pendingFilter = {};
       ['advanced', 'last', 'text', 'labels', 'xlabels', 'labelMode', 'sort', 'createdRecency', 'modifiedRecency', 'dateField', 'dateFrom', 'dateTo', 'dateMissing', 'movementFrom', 'movementTo', 'movementStartOffset', 'movementEndOffset', 'member', 'assignee', 'creator', 'duePreset', 'dueFrom', 'dueUntil'].forEach(function (k) { pendingFilter[k] = q.get(k) || ''; });
+      var sidebar = document.querySelector('.js-filter-view');
+      if (sidebar) {
+        ['member', 'assignee'].forEach(function (key) {
+          if (!pendingFilter[key]) return;
+          pendingFilter[key] = Array.from(sidebar.querySelectorAll('.js-people-filter[data-kind="' + key + '"] input:checked'), function (input) {
+            return input.closest('.js-people-filter').dataset.filterId;
+          }).join(',');
+        });
+        if (q.has('label')) {
+          pendingFilter.labels = Array.from(sidebar.querySelectorAll('.js-toggle-label-filter[data-state="in"]'), function (choice) {
+            return choice.dataset.filterId;
+          }).join(',');
+          pendingFilter.label = '';
+        }
+      }
     }
     return pendingFilter;
   }
