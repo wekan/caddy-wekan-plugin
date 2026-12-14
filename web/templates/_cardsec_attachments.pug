@@ -20,7 +20,7 @@
       .attachment-item.js-attachment(data-attachment="{{.ID}}")
         button.attachment-thumbnail-container.open-preview(type="button", aria-label="{{t $.L `preview`}}: {{.Name}}", data-attachment-id="{{.ID}}", data-kind="{{.PreviewKind}}", data-name="{{.Name}}", data-src="/cdn/storage/attachments/{{.ID}}/original/{{.Name}}")
           //- WeKan's #3275: the gallery shows an image's thumbnail, not the original.
-          if and .PDFThumbnail $.Board.ShowPDFThumbnails
+          if and (or .PDFThumbnail .DXFThumbnail) $.Board.ShowPDFThumbnails
             img.attachment-thumbnail.attachment-document-thumbnail(src="/cdn/storage/attachments/{{.ID}}/thumbnail", alt="", title="{{.Name}}", loading="lazy")
             span.attachment-thumbnail-text.attachment-document-fallback(hidden) {{.Ext}}
           else if .Thumbnail
