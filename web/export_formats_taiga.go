@@ -4,7 +4,6 @@ import (
 	"fmt"
 	"math"
 	"regexp"
-	"slices"
 	"strconv"
 	"strings"
 	"time"
@@ -322,18 +321,14 @@ func formatTaiga(d extBoard, now time.Time) jsObject {
 	milestones := []any{}
 	sprintNames := map[string]any{}
 	usedSprintNames, milestoneSlugs := map[string]bool{}, map[string]bool{}
-	sprints := d.Sprints
+	referenced := map[string]bool{}
 	if d.TaigaScoped {
-		referenced := map[string]bool{}
 		for _, item := range d.Items {
 			referenced[item.SprintID] = true
 		}
-		sprints = slices.DeleteFunc(slices.Clone(sprints), func(sprint map[string]any) bool {
-			return !referenced[strOf(sprint["_id"])]
-		})
 	}
 	milestoneIDs := map[string]string{}
-	for _, sprint := range sprints {
+	for _, sprint := range d.Sprints {
 		start, end := isoDate(sprint["plannedStart"]), isoDate(sprint["plannedEnd"])
 		if start == "" || end == "" || end[:10] < start[:10] || strOf(sprint["state"]) == "cancelled" {
 			continue
@@ -346,7 +341,7 @@ func formatTaiga(d extBoard, now time.Time) jsObject {
 			milestoneIDs[strOf(sprint["_id"])] = slug
 		}
 	}
-	for _, sprint := range sprints {
+	for _, sprint := range d.Sprints {
 		start, end := isoDate(sprint["plannedStart"]), isoDate(sprint["plannedEnd"])
 		if start == "" || end == "" || end[:10] < start[:10] || strOf(sprint["state"]) == "cancelled" {
 			continue
@@ -356,6 +351,9 @@ func formatTaiga(d extBoard, now time.Time) jsObject {
 		slug := milestoneIDs[strOf(sprint["_id"])]
 		if slug == "" {
 			slug = taigaSlug(name, milestoneSlugs)
+		}
+		if d.TaigaScoped && !referenced[strOf(sprint["_id"])] {
+			continue
 		}
 		milestones = append(milestones, jsObject{
 			{"name", name}, {"owner", nil}, {"created_date", nowText}, {"modified_date", nowText},
