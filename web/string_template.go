@@ -342,6 +342,12 @@ func expandTemplateBoundedGroup(pattern string, subjectLength int) (string, []st
 			tail := "(?:" + iteration + ")*" + match[6]
 			return strings.Repeat(iteration, minimum) + tail, compiled.SubexpNames()[1:], true
 		}
+		if match[6] == "?" && capturesPerIteration > 1 && templateRegexMinimumWidth(body) == 0 {
+			// A separate capture marks each iteration, even if its inner
+			// captures did not participate. JavaScript resets them together.
+			names := append([]string{"#iteration"}, compiled.SubexpNames()[1:]...)
+			return expandTemplateIterations("("+iteration+")", minimum, maximum, match[6]), names, true
+		}
 		return expandTemplateIterations(iteration, minimum, maximum, match[6]), compiled.SubexpNames()[1:], true
 	}
 	if open {
@@ -475,7 +481,7 @@ func templateRegexReplace(value, pattern, flags, repl string) (string, bool) {
 	re, err := regexp.Compile(prefix + pattern)
 	// Go accepts a single required iteration of a nullable group, but its
 	// unbounded loop can stop before consuming the remaining blocks.
-	if err != nil || strings.HasSuffix(pattern, "{1,}") || strings.HasSuffix(pattern, "{1,}\\z") ||
+	if err != nil || strings.Contains(pattern, ",}?") || strings.HasSuffix(pattern, "{1,}") || strings.HasSuffix(pattern, "{1,}\\z") ||
 		strings.HasSuffix(pattern, "{1,}$") {
 		if literal, logicalCapture, ok := flattenTemplateExactLiteral(pattern, utf8.RuneCountInString(value)); ok &&
 			(err != nil || len(logicalCapture) != 0) {
@@ -509,7 +515,11 @@ func templateRegexReplace(value, pattern, flags, repl string) (string, bool) {
 	var b strings.Builder
 	names := re.SubexpNames()
 	if len(capture) != 0 {
-		names = append([]string{""}, capture...)
+		logicalNames := capture
+		if capture[0] == "#iteration" {
+			logicalNames = capture[1:]
+		}
+		names = append([]string{""}, logicalNames...)
 	}
 	hasNames := false
 	for _, name := range names {
@@ -524,7 +534,17 @@ func templateRegexReplace(value, pattern, flags, repl string) (string, bool) {
 		matches = templateEmptyMatches(re, value, matches)
 	}
 	for _, m := range matches {
-		if len(capture) != 0 {
+		if len(capture) > 0 && capture[0] == "#iteration" {
+			logical := append([]int(nil), m[:2]...)
+			stride := 2 * len(capture)
+			for i := len(m) - stride; i >= 2; i -= stride {
+				if m[i] >= 0 && (m[i] != m[i+1] || i == 2) {
+					logical = append(logical, m[i+2:i+stride]...)
+					break
+				}
+			}
+			m = logical
+		} else if len(capture) != 0 {
 			logical := make([]int, 2+2*len(capture))
 			logical[0], logical[1] = m[0], m[1]
 			for group := range capture {
