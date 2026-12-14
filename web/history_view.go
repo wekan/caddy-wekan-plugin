@@ -699,6 +699,23 @@ func (s *Server) renderHistory(w http.ResponseWriter, r *http.Request, u *User, 
 				summary = nameOf(before) + " → " + summary
 			}
 		}
+		if docString(row, "entityType") == "checklist" && docString(content, "field") == "checklistCard" {
+			boardID := docString(row, "boardId")
+			board := boardOf(boardID)
+			nameOf := func(snapshot map[string]any) string {
+				cardID := docString(snapshot, "value")
+				if board == nil || !validID(cardID) {
+					return "—"
+				}
+				filter := bson.M{"_id": eq(cardID), "boardId": eq(boardID), "deletedAt": nil}
+				if !u.IsAdmin && assignedOnlyOn(board, u) {
+					filter["assignees"] = eq(u.ID)
+				}
+				return orDefault(docString(s.findDoc(r.Context(), "cards", filter), "title"), "—")
+			}
+			before, _ := row["previousContent"].(map[string]any)
+			summary = nameOf(before) + " → " + nameOf(content)
+		}
 		if docString(row, "entityType") == "checklistItem" && docString(content, "field") == "checklistPosition" {
 			boardID := docString(row, "boardId")
 			board := boardOf(boardID)
