@@ -21,7 +21,34 @@ import (
 // user's profile.notifications as {activity, read: null}.
 
 // mentionPattern is WeKan's: @name or @"a name".
-var mentionPattern = regexp.MustCompile(`(?:^|[^\w])@(?:"([\w.\s-]*)"|([\w.@-]+))`)
+var mentionPattern = regexp.MustCompile(`@(?:"([\w.\s-]*)"|([\w.@-]+))`)
+
+func commentMentions(comment string) []string {
+	var names []string
+	for offset := 0; offset < len(comment); {
+		match := mentionPattern.FindStringSubmatchIndex(comment[offset:])
+		if match == nil {
+			break
+		}
+		start := offset + match[0]
+		if start > 0 {
+			c := comment[start-1]
+			if c == '_' || c >= '0' && c <= '9' || c >= 'A' && c <= 'Z' || c >= 'a' && c <= 'z' {
+				offset = start + 1
+				continue
+			}
+		}
+		first, last := match[2], match[3]
+		if first < 0 {
+			first, last = match[4], match[5]
+		}
+		if first != last {
+			names = append(names, comment[offset+first:offset+last])
+		}
+		offset += match[1]
+	}
+	return names
+}
 
 func addAll(set []string, ids ...string) []string {
 	for _, id := range ids {
@@ -79,11 +106,7 @@ func (s *Server) notificationRecipients(ctx context.Context, actorID string, a, 
 			Text string `bson:"text"`
 		}
 		_ = s.db.Collection("card_comments").FindOne(ctx, bson.M{"_id": eq(id), "boardId": eq(b.ID), "cardId": eq(str("cardId"))}).Decode(&cm)
-		for _, m := range mentionPattern.FindAllStringSubmatch(cm.Text, -1) {
-			name := m[1]
-			if name == "" {
-				name = m[2]
-			}
+		for _, name := range commentMentions(cm.Text) {
 			switch name {
 			case "board_members":
 				for _, mem := range b.Members {

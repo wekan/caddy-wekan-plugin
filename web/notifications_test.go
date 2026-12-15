@@ -256,6 +256,14 @@ func TestNotificationRecipientsPreferDirectAssignee(t *testing.T) {
 	}
 }
 
+func TestCommentMentions(t *testing.T) {
+	got := commentMentions(`mail@example.invalid @"board_members!" @"one two"@three @""@board_members`)
+	want := []string{"one two", "three", "board_members"}
+	if !slices.Equal(got, want) {
+		t.Fatalf("mentions: %q, want %q", got, want)
+	}
+}
+
 func TestNotificationRecipientsScopeCommentMentions(t *testing.T) {
 	w := newTestWeKan(t)
 	ctx := context.Background()
