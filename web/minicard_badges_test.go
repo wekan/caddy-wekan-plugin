@@ -71,7 +71,7 @@ func TestMinicardAssigneesAndComments(t *testing.T) {
 	if strings.Contains(html, "check-list-sort") {
 		t.Error("the board-wide sorting setting should hide the badge")
 	}
-	if !strings.Contains(html, "minicard-assignees") || !strings.Contains(html, `title="Bob Builder">BB<`) {
+	if !strings.Contains(html, "minicard-assignees") || !strings.Contains(html, `role="img" aria-label="Bob Builder">BB<`) {
 		t.Error("the assignee's avatar, by default")
 	}
 	if !strings.Contains(html, `minicard-comment-count" role="img" aria-label="Comments: 4"`) || !strings.Contains(html, " 4</span>") {

@@ -1,4 +1,6 @@
 {
+  "avatars": "头像",
+  "export-csv": "导出 CSV",
   "accessibility": "无障碍",
   "accessibility-content": "无障碍内容",
   "accessibility-info-not-added-yet": "尚未添加辅助功能信息",

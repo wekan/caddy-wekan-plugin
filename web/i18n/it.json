@@ -1,4 +1,6 @@
 {
+  "avatars": "Avatar",
+  "export-csv": "Esporta CSV",
   "accessibility": "Accessibilità",
   "accessibility-content": "Contenuti di accessibilità",
   "accessibility-info-not-added-yet": "Le informazioni sull'accessibilità non sono ancora state aggiunte ",

@@ -113,7 +113,7 @@ func TestMinicardAtRisk(t *testing.T) {
 		}
 	}
 	update("cards", b.Card, bson.M{"dueAt": time.Now().Add(-time.Hour)})
-	if html := page(); !strings.Contains(html, `js-minicard-at-risk" title="overdue"`) {
+	if html := page(); !strings.Contains(html, `js-minicard-at-risk" role="img" aria-label="At risk: overdue" title="overdue"`) {
 		t.Fatalf("overdue card badge: class=%v tooltip=%v due=%v risk source=%+v order=%v",
 			strings.Contains(html, "js-minicard-at-risk"), strings.Contains(html, "overdue"), strings.Contains(html, "minicard-date-due"),
 			w.s.riskCards(ctx, bson.A{b.Card}), sideFieldOrder(bson.M{}, "minicard"))

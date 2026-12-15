@@ -1,4 +1,6 @@
 {
+  "avatars": "アバター",
+  "export-csv": "CSVをエクスポート",
   "accessibility": "アクセシビリティ",
   "accessibility-content": "アクセシビリティコンテンツ",
   "accessibility-info-not-added-yet": "アクセシビリティ情報はまだ追加されていません",

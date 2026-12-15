@@ -79,6 +79,9 @@ func TestSettingsFieldsMatchWeKan(t *testing.T) {
 	s := string(src)
 	s = s[strings.Index(s, "attachSchema"):]
 	s = s[:strings.Index(s, "\n  }),\n")]
+	// Normalize short scalar definitions to the multiline schema layout.
+	inline := regexp.MustCompile(`(?m)^(    [A-Za-z0-9_]+: \{) (type: (?:Boolean|String), [^{}]+) \},$`)
+	s = inline.ReplaceAllString(s, "$1\n      $2\n    },")
 	field := regexp.MustCompile(`(?s)\n    '?([A-Za-z0-9_.$]+)'?: \{\n\s+type: ([A-Za-z\[\]]+),(.*?)\n    \}`)
 	values := regexp.MustCompile(`(?s)allowedValues: \[([^\]]*)\]`)
 	quoted := regexp.MustCompile(`'([^']*)'`)

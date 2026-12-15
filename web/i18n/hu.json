@@ -1,4 +1,6 @@
 {
+  "avatars": "Avatárok",
+  "export-csv": "CSV exportálása",
   "accessibility": "Akadálymentesség",
   "accessibility-content": "Akadálymentesség tartalma",
   "accessibility-info-not-added-yet": "Az akadálymentességi információ még nem lett hozzáadva",

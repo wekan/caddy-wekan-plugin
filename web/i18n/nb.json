@@ -1,4 +1,6 @@
 {
+  "avatars": "Avatarer",
+  "export-csv": "Eksporter CSV",
   "accessibility": "Tilgjengelighet",
   "accessibility-content": "Tilgjengelighetsinnhold",
   "accessibility-info-not-added-yet": "Tilgjengelighetsinformasjon er ikke lagt til ennå",
