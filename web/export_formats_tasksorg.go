@@ -45,6 +45,7 @@ func tasksorgMillis(iso string, allDayAware bool) int64 {
 }
 
 func formatTasksOrgBackup(d extBoard, now time.Time) any {
+	sprints := exportSprintNames(d)
 	timestamp := now.UnixMilli()
 	boardSrc := d.Board.ID
 	if boardSrc == "" {
@@ -169,8 +170,8 @@ func formatTasksOrgBackup(d extBoard, now time.Time) any {
 			task.set("completionDate", v)
 		}
 		var notes []string
-		if i.Description != "" {
-			notes = append(notes, i.Description)
+		if description := appendExportSprint(i.Description, sprints[i.SprintID]); description != "" {
+			notes = append(notes, description)
 		}
 		for _, field := range i.CustomFields {
 			if field.Key == "Priority" || field.Key == "Estimate (hours)" {

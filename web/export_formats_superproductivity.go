@@ -103,6 +103,7 @@ type spTag struct {
 }
 
 func formatSuperProductivity(d extBoard, now int64) string {
+	sprints := exportSprintNames(d)
 	boardTitle := jsTrim(d.Board.Title)
 	if boardTitle == "" {
 		boardTitle = "WeKan board"
@@ -266,7 +267,7 @@ func formatSuperProductivity(d extBoard, now int64) string {
 		}
 		tagIDs = uniqueNonEmpty(tagIDs)
 		var notes []string
-		for _, s := range []string{jsTrim(i.Description), spChecklistMarkdown(i.Checklists)} {
+		for _, s := range []string{jsTrim(appendExportSprint(i.Description, sprints[i.SprintID])), spChecklistMarkdown(i.Checklists)} {
 			if s != "" {
 				notes = append(notes, s)
 			}
