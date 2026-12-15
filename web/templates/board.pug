@@ -2303,25 +2303,25 @@
                                   span.badge-text {{$c.MinicardDeps.Count}}
                             else if eq .Key "blocked"
                               if $c.MinicardBlocked
-                                .badge.minicard-flow-blocked.js-minicard-flow-blocked(title="{{t $.L `card-blocked`}}{{if $c.MinicardBlockedReason}}: {{$c.MinicardBlockedReason}}{{end}}")
+                                .badge.minicard-flow-blocked.js-minicard-flow-blocked(role="img", aria-label="{{t $.L `card-blocked`}}{{if $c.MinicardBlockedReason}}: {{$c.MinicardBlockedReason}}{{end}}", title="{{t $.L `card-blocked`}}{{if $c.MinicardBlockedReason}}: {{$c.MinicardBlockedReason}}{{end}}")
                                   span.badge-icon
-                                    i.fa.fa-ban
+                                    i.fa.fa-ban(aria-hidden="true")
                                   span.badge-text {{t $.L `card-blocked`}}
                             else if eq .Key "classOfService"
                               if $c.MinicardClass
-                                .badge.minicard-flow-class(class="flow-class-{{$c.MinicardClass}}" title="{{t $.L `class-of-service`}}: {{t $.L (printf `class-of-service-%s` $c.MinicardClass)}}")
+                                .badge.minicard-flow-class(class="flow-class-{{$c.MinicardClass}}" role="img", aria-label="{{t $.L `class-of-service`}}: {{t $.L (printf `class-of-service-%s` $c.MinicardClass)}}", title="{{t $.L `class-of-service`}}: {{t $.L (printf `class-of-service-%s` $c.MinicardClass)}}")
                                   span.badge-icon
-                                    i.fa.fa-road
+                                    i.fa.fa-road(aria-hidden="true")
                                   span.badge-text {{t $.L (printf `class-of-service-%s` $c.MinicardClass)}}
                             else if eq .Key "moscow"
                               if $c.MinicardMoscow
-                                .badge.minicard-flow-moscow(class="flow-moscow-{{$c.MinicardMoscow}}" title="{{t $.L `moscow-priority`}}: {{t $.L (printf `moscow-%s` $c.MinicardMoscow)}}")
+                                .badge.minicard-flow-moscow(class="flow-moscow-{{$c.MinicardMoscow}}" role="img", aria-label="{{t $.L `moscow-priority`}}: {{t $.L (printf `moscow-%s` $c.MinicardMoscow)}}", title="{{t $.L `moscow-priority`}}: {{t $.L (printf `moscow-%s` $c.MinicardMoscow)}}")
                                   span.badge-text {{t $.L (printf `moscow-%s` $c.MinicardMoscow)}}
                             else if eq .Key "wsjf"
                               if $c.MinicardWSJF
-                                .badge.minicard-flow-wsjf(title="{{t $.L `wsjf-score`}}")
+                                .badge.minicard-flow-wsjf(role="img", aria-label="{{t $.L `wsjf-score`}}: {{$c.MinicardWSJF}}", title="{{t $.L `wsjf-score`}}")
                                   span.badge-icon
-                                    i.fa.fa-balance-scale
+                                    i.fa.fa-balance-scale(aria-hidden="true")
                                   span.badge-text {{$c.MinicardWSJF}}
                             else if eq .Key "dates"
                               //- WeKan's minicard dates line: each date the board shows there.
