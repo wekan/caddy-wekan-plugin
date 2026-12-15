@@ -836,6 +836,15 @@ func TestTemplateRegexClearsNestedCaptureInFinalNullableIteration(t *testing.T) 
 	}
 }
 
+func TestTemplateRegexLazyNullableRequiredEmptyCaptures(t *testing.T) {
+	input := strings.Repeat("a", 600) + "x!"
+	pattern := `^(?:(?<inner>(?:a{600}|b{700})(?<mark>x)?)?){1200,10000}?!$`
+	got, ok := templateRegexReplace(input, pattern, "", "[$<inner>/$<mark>]")
+	if !ok || got != "[/]" {
+		t.Fatalf("got %q with success %v, want both captures cleared", got, ok)
+	}
+}
+
 func TestTemplateRegexWideNestedRepeatCount(t *testing.T) {
 	a, b, c := strings.Repeat("a", 601), strings.Repeat("b", 700), strings.Repeat("c", 701)
 	pattern := `^(?:(?<inner>a{600,602}x|(?:b{700,702}|c{700,702}?){2,3}y{1,2})?){1,10000}!$`
