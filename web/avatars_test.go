@@ -199,6 +199,11 @@ func TestMinicardCompleteAndAvatarBlock(t *testing.T) {
 	if code := post(bc, "false"); code != 403 || !done() {
 		t.Errorf("negative: an assigned-only member, not their card: %d", code)
 	}
+	setMember(t, w, b.ID, Member{UserID: bob.ID, IsActive: true, IsReadOnly: true})
+	if _, page := get(t, bc, w.srv.URL+"/b/"+b.ID+"/done"); !strings.Contains(page, `class="badge minicard-complete-status">Completed</span>`) ||
+		strings.Contains(page, "js-toggle-card-complete") {
+		t.Error("a read-only member sees completion without an edit control")
+	}
 	call := func() any {
 		req, _ := http.NewRequest("POST", w.srv.URL+"/_methods/isAvatarUploadBlocked", strings.NewReader(`[]`))
 		req.Header.Set("Content-Type", "application/json")
