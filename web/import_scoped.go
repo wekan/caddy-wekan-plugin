@@ -1384,8 +1384,11 @@ func (s *Server) methodImportScoped(r *http.Request, u *User, raw []json.RawMess
 		Preview bool
 		Mapping []struct{ Source, UserID string }
 	}
-	if len(raw) > 4 && json.Unmarshal(raw[4], &componentOptions) != nil {
-		return nil, &methodError{"Match.Error", "Invalid scoped import people options"}
+	if len(raw) > 4 {
+		// Native imports also accept the legacy current-user boolean.
+		if _, legacy := args[4].(bool); !legacy && json.Unmarshal(raw[4], &componentOptions) != nil {
+			return nil, &methodError{"Match.Error", "Invalid scoped import people options"}
+		}
 	}
 	var jiraPlanning []jsObject
 	format := ""
@@ -1423,24 +1426,6 @@ func (s *Server) methodImportScoped(r *http.Request, u *User, raw []json.RawMess
 			return []any{}, nil
 		}
 		doc = scopedExternalTaskDocument(parsed, want)
-		if format == "jira" {
-			for _, row := range cdList(doc["cards"]) {
-				card, ok := row.(map[string]any)
-				if !ok {
-					continue
-				}
-				for _, task := range importTasks(parsed) {
-					if strOf(jsGet(task, "ref")) != rowStr(card, "_id") {
-						continue
-					}
-					key := strOf(jsGet(task, "externalId"))
-					if jiraPortableIssueKey.MatchString(key) {
-						card["title"] = "[" + key + "] " + rowStr(card, "title")
-					}
-					break
-				}
-			}
-		}
 		if format == "jira" {
 			jiraPlanning = []jsObject{parsed}
 		}
