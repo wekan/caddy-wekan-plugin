@@ -330,6 +330,14 @@ func TestShopBoardView(t *testing.T) {
 			bson.M{"id": "paypal", "enabled": true, "method": bson.M{"type": "paypal", "user": "TestSeller"}},
 		},
 	})
+	update("boards", b.ID, bson.M{"shopSettings.currency": "USD"})
+	res, page = get(t, guest, checkoutURL)
+	if res.StatusCode != http.StatusOK || !strings.Contains(page, "25.00 USD") ||
+		!strings.Contains(page, "Invoice follows by email") || !strings.Contains(page, `name="quote"`) ||
+		strings.Contains(page, "SEPA fixture recipient") || strings.Contains(page, "DE89370400440532013000") {
+		t.Fatalf("non-euro checkout payment options: %d %s", res.StatusCode, page)
+	}
+	update("boards", b.ID, bson.M{"shopSettings.currency": "EUR"})
 	res, page = get(t, guest, checkoutURL)
 	nonce := regexp.MustCompile(`name="id" value="([A-Za-z0-9_-]+)"`).FindStringSubmatch(page)
 	quote := regexp.MustCompile(`name="quote" value="([0-9a-f]+)"`).FindStringSubmatch(page)
