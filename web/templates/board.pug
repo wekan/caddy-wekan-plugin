@@ -2137,13 +2137,13 @@
             if and $.CanEdit (ne .Type "template-container")
               details.swimlane-rename
                 summary(title="{{t $.L `rename`}}")
-                  span.swimlane-header-name.title {{.Title}}
+                  span.swimlane-header-name.title {{if eq .Title `Default`}}{{t $.L `defaultdefault`}}{{else}}{{.Title}}{{end}}
                 form(method="post", action="/b/{{$.Board.ID}}/swimlanes/title", up-submit, up-target=".board-wrapper")
                   input(type="hidden", name="lane", value="{{.ID}}")
                   textarea.swimlane-name-input(name="title", rows="2", dir="auto", required, aria-label="{{t $.L `rename`}}") {{.Title}}
                   button.primary(type="submit") {{t $.L "save"}}
             else
-              span.swimlane-header-name.title {{.Title}}
+              span.swimlane-header-name.title {{if eq .Title `Default`}}{{t $.L `defaultdefault`}}{{else}}{{.Title}}{{end}}
             if or $.CanExport $.CanEdit
               a.js-open-swimlane-menu.swimlane-header-menu-icon(href="#", data-swimlane="{{.ID}}", data-color="{{.ColorHex}}", title="{{t $.L `swimlaneActionPopup-title`}}", aria-label="{{t $.L `swimlaneActionPopup-title`}}")
                 i.fa.fa-bars
