@@ -275,6 +275,23 @@ func TestTemplateRegexNamedMultilineWrapperWithVariableNewlines(t *testing.T) {
 	}
 }
 
+func TestTemplateRegexVariableNewlinesRespectCharacterClasses(t *testing.T) {
+	for _, test := range []struct{ pattern, input string }{
+		{`^[[:alpha:]x]\R$`, "A\n"},
+		{`^[]x]\R$`, "]\r\n"},
+		{`^[^]x]\R$`, "A\n"},
+	} {
+		if got, ok := templateRegexReplace(test.input, test.pattern, "", "matched"); !ok || got != "matched" {
+			t.Errorf("%s: got %q with success %v", test.pattern, got, ok)
+		}
+	}
+	for _, pattern := range []string{`[[:alpha:]\R]`, `[]\R]`, `[^]\R]`} {
+		if _, ok := templateRegexReplace("R", pattern, "", "matched"); ok {
+			t.Errorf("%s: accepted an unsupported atom inside a character class", pattern)
+		}
+	}
+}
+
 func TestTemplateRegexWideRepeatWithVariableNewlines(t *testing.T) {
 	input := "start\r\n" + strings.Repeat("a", 1200) + "\nend"
 	got, ok := templateRegexReplace(input, `^start\R(a{1200})\Rend$`, "", "[$1]")

@@ -592,8 +592,17 @@ func expandTemplateLineBreaks(pattern string) string {
 	}
 	var out strings.Builder
 	inClass, quoted := false, false
+	classFirst := -1
 	for i := 0; i < len(pattern); i++ {
 		c := pattern[i]
+		if inClass && c == '[' && strings.HasPrefix(pattern[i:], "[:") {
+			if end := strings.Index(pattern[i+2:], ":]"); end >= 0 {
+				end += i + 4
+				out.WriteString(pattern[i:end])
+				i = end - 1
+				continue
+			}
+		}
 		if c == '\\' && i+1 < len(pattern) {
 			next := pattern[i+1]
 			if !inClass && !quoted && next == 'R' {
@@ -616,9 +625,17 @@ func expandTemplateLineBreaks(pattern string) string {
 		if !quoted {
 			switch c {
 			case '[':
-				inClass = true
+				if !inClass {
+					inClass = true
+					classFirst = i + 1
+					if classFirst < len(pattern) && pattern[classFirst] == '^' {
+						classFirst++
+					}
+				}
 			case ']':
-				inClass = false
+				if i != classFirst {
+					inClass = false
+				}
 			}
 		}
 		out.WriteByte(c)
