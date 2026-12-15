@@ -1502,11 +1502,60 @@ func (s *Server) boardPage(w http.ResponseWriter, r *http.Request, u *User) {
 			current = "table"
 			data["TableView"] = true
 			type tableRow struct {
-				ID, Title, List, Lane string
-				Start, Due            string
-				StartAt, DueAt        *time.Time
-				LaneIndex             int
-				GroupStart            bool
+				ID, Title, List, Lane      string
+				Start, Due                 string
+				Members, Assignees, Labels string
+				StartAt, DueAt             *time.Time
+				LaneIndex                  int
+				GroupStart                 bool
+			}
+			labelNames := make(map[string]string, len(b.Labels))
+			for _, label := range b.Labels {
+				labelNames[label.ID] = label.Name
+				if label.Name == "" {
+					labelNames[label.ID] = label.Color
+				}
+			}
+			userIDs := make(map[string]bool)
+			for _, lane := range lanes {
+				for _, list := range lane.Lists {
+					for _, card := range list.Cards {
+						for _, ids := range [][]string{card.Members, card.Assignees} {
+							for _, id := range ids {
+								userIDs[id] = true
+							}
+						}
+					}
+				}
+			}
+			userNames := make(map[string]string, len(userIDs))
+			if len(userIDs) > 0 {
+				ids := make(bson.A, 0, len(userIDs))
+				for id := range userIDs {
+					ids = append(ids, id)
+				}
+				if cursor, err := s.db.Collection("users").Find(r.Context(), bson.M{"_id": dbIn(ids)},
+					options.Find().SetProjection(bson.M{"username": 1})); err == nil {
+					var users []User
+					if cursor.All(r.Context(), &users) == nil {
+						for _, user := range users {
+							userNames[user.ID] = user.Username
+							if user.Username == "" {
+								userNames[user.ID] = user.ID
+							}
+						}
+					}
+				}
+			}
+			names := func(ids []string, values map[string]string) string {
+				var names []string
+				for _, id := range ids {
+					if name, ok := values[id]; ok {
+						names = append(names, name)
+					}
+				}
+				sort.Strings(names)
+				return strings.Join(names, ", ")
 			}
 			var rows []tableRow
 			for laneIndex, lane := range lanes {
@@ -1519,6 +1568,9 @@ func (s *Server) boardPage(w http.ResponseWriter, r *http.Request, u *User) {
 						if row.DueAt != nil {
 							row.Due = jsISO(*row.DueAt)
 						}
+						row.Members = names(card.Members, userNames)
+						row.Assignees = names(card.Assignees, userNames)
+						row.Labels = names(card.LabelIDs, labelNames)
 						rows = append(rows, row)
 					}
 				}
@@ -1541,6 +1593,12 @@ func (s *Server) boardPage(w http.ResponseWriter, r *http.Request, u *User) {
 					return row.Title
 				case "1":
 					return row.List
+				case "5":
+					return row.Members
+				case "6":
+					return row.Assignees
+				case "7":
+					return row.Labels
 				default:
 					return row.Lane
 				}
@@ -1557,7 +1615,7 @@ func (s *Server) boardPage(w http.ResponseWriter, r *http.Request, u *User) {
 					return a.Compare(*b)
 				}
 			}
-			keys := []string{"title", "list", "swimlane", "card-start", "card-due"}
+			keys := []string{"title", "list", "swimlane", "card-start", "card-due", "members", "assignees", "labels"}
 			index, err := strconv.Atoi(column)
 			if err == nil && index >= 0 && index < len(keys) && strconv.Itoa(index) == column {
 				sort.SliceStable(rows, func(i, j int) bool {

@@ -2071,7 +2071,7 @@
             each card in .TableRows
               if .GroupStart
                 tr.table-view-swimlane-group
-                  th(scope="rowgroup", colspan="5") {{.Lane}}
+                  th(scope="rowgroup", colspan="8") {{.Lane}}
               tr(data-card-id="{{.ID}}")
                 td.table-view-cell-card-title(title="{{.Title}}")
                   a(href="/b/{{$.Board.ID}}/{{$.Board.Slug}}/{{.ID}}", up-follow, up-target=".board-wrapper") {{.Title}}
@@ -2079,6 +2079,9 @@
                 td {{.Lane}}
                 td {{.Start}}
                 td {{.Due}}
+                td {{.Members}}
+                td {{.Assignees}}
+                td {{.Labels}}
     else if .WeeklyFlow
       section.weekly-flow-view
         h2 {{.WeeklyFlow.Title}}
