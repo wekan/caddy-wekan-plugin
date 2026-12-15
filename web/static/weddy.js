@@ -1506,6 +1506,8 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
         flag.textContent = icons.language;
         var name = document.createElement('bdi');
         name.className = 'language-name';
+        name.lang = entry.dataset.language.replace(/_/g, '-');
+        name.dir = entry.dataset.rtl === 'true' ? 'rtl' : 'ltr';
         name.textContent = parts.languageName;
         main.append(flag, name);
         if (entry.dataset.rtl === 'true') {
