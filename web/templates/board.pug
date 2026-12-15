@@ -2066,7 +2066,7 @@
             tr
               each heading in .TableHeadings
                 th(scope="col", aria-sort="{{.Aria}}")
-                  a(href="{{.URL}}", up-follow, up-target=".board-wrapper") {{.Label}}
+                  a(href="{{.URL}}", up-follow, up-target=".board-wrapper", up-history="true") {{.Label}}
           tbody
             each card in .TableRows
               if .GroupStart
