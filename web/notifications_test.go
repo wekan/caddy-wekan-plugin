@@ -159,6 +159,42 @@ func TestNotificationRecipientsRespectAssignmentOptOut(t *testing.T) {
 	}
 }
 
+func TestNotificationRecipientsScopeCommentMentions(t *testing.T) {
+	w := newTestWeKan(t)
+	ctx := context.Background()
+	actor := w.seedUser(t, "actor", "pw")
+	watcher := w.seedUser(t, "watcher", "pw")
+	board, err := w.s.CreateBoard(ctx, actor, "Mentions")
+	if err != nil {
+		t.Fatal(err)
+	}
+	setMember(t, w, board.ID, Member{UserID: watcher.ID, IsActive: true})
+	_, err = w.db.Collection("boards").UpdateOne(ctx, bson.M{"_id": board.ID}, bson.M{
+		"$set": bson.M{"watchers": bson.A{bson.M{"userId": watcher.ID, "level": "watching"}}},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, cardID := range []string{"target", "other"} {
+		if _, err := w.db.Collection("card_comments").InsertOne(ctx, bson.M{
+			"_id": cardID, "boardId": board.ID, "cardId": cardID, "text": "@actor",
+		}); err != nil {
+			t.Fatal(err)
+		}
+	}
+	// A named mention of the actor suppresses ordinary board-watch delivery
+	// only when that mention belongs to the activity card.
+	for _, commentID := range []string{"target", "other"} {
+		recipients := w.s.notificationRecipients(ctx, actor.ID, bson.M{
+			"boardId": board.ID, "cardId": "target", "commentId": commentID,
+		}, nil)
+		gotWatcher := slices.Contains(recipients, watcher.ID)
+		if gotWatcher != (commentID == "other") {
+			t.Fatalf("comment %s: recipients %v", commentID, recipients)
+		}
+	}
+}
+
 func TestNotificationIndicator(t *testing.T) {
 	w := newTestWeKan(t)
 	ann := w.seedUser(t, "ann", "pw")
