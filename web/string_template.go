@@ -584,6 +584,48 @@ func templateEmptyMatches(re *regexp.Regexp, value string, matches [][]int) [][]
 // templateRegexReplace is String.prototype.replace with new RegExp(regex,
 // flags): flag g replaces every match, i, m and s are RE2's own. ok is false
 // for flags or a pattern it cannot run.
+// expandTemplateLineBreaks translates the PCRE newline atom for Go's matcher.
+// Leave quoted text and character classes to the regular expression parser.
+func expandTemplateLineBreaks(pattern string) string {
+	if !strings.Contains(pattern, `\R`) {
+		return pattern
+	}
+	var out strings.Builder
+	inClass, quoted := false, false
+	for i := 0; i < len(pattern); i++ {
+		c := pattern[i]
+		if c == '\\' && i+1 < len(pattern) {
+			next := pattern[i+1]
+			if !inClass && !quoted && next == 'R' {
+				out.WriteString(`(?:\r\n|[\n\v\f\r\x{85}\x{2028}\x{2029}])`)
+				i++
+				continue
+			}
+			if !inClass && !quoted && next == 'Q' {
+				quoted = true
+			} else if quoted && next == 'E' {
+				quoted = false
+			} else if quoted {
+				out.WriteByte(c)
+				continue
+			}
+			out.WriteString(pattern[i : i+2])
+			i++
+			continue
+		}
+		if !quoted {
+			switch c {
+			case '[':
+				inClass = true
+			case ']':
+				inClass = false
+			}
+		}
+		out.WriteByte(c)
+	}
+	return out.String()
+}
+
 func templateRegexReplace(value, pattern, flags, repl string) (string, bool) {
 	prefix, global := "", false
 	for _, f := range flags {
@@ -601,7 +643,7 @@ func templateRegexReplace(value, pattern, flags, repl string) (string, bool) {
 		prefix = "(?" + prefix + ")"
 	}
 	var capture []string
-	re, err := regexp.Compile(prefix + pattern)
+	re, err := regexp.Compile(prefix + expandTemplateLineBreaks(pattern))
 	// Go accepts a single required iteration of a nullable group, but its
 	// unbounded loop can stop before consuming the remaining blocks.
 	if err != nil || strings.Contains(pattern, ",}?") || strings.Contains(pattern, "{1,}") {

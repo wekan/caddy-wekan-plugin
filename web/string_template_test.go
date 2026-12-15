@@ -261,6 +261,20 @@ func TestTemplateRegexNestedMultilineAlternativesWithCRLF(t *testing.T) {
 	}
 }
 
+func TestTemplateRegexNamedMultilineWrapperWithVariableNewlines(t *testing.T) {
+	input := "start\r\naaa\nend\nstart\nbbbbb\r\nend"
+	pattern := `^start\R(?<outer>(?<left>a{2,4})|(?<right>b{3,5}))\Rend$`
+	got, ok := templateRegexReplace(input, pattern, "gm", "[$<outer>/$<left>/$<right>]")
+	if !ok || got != "[aaa/aaa/]\n[bbbbb//bbbbb]" {
+		t.Fatalf("got %q with success %v", got, ok)
+	}
+	for _, pattern := range []string{`\Q\R\E`, `\\R`} {
+		if got, ok := templateRegexReplace(`\R`, pattern, "", "literal"); !ok || got != "literal" {
+			t.Fatalf("literal %q: got %q with success %v", pattern, got, ok)
+		}
+	}
+}
+
 func TestTemplateRegexNamedMultilineWrapperWithCRLF(t *testing.T) {
 	input := "start\r\naaa\r\nend\nstart\r\nbbbbb\r\nend"
 	pattern := `^start\r\n(?<outer>(?<left>a{2,4})|(?<right>b{3,5}))\r\nend$`
