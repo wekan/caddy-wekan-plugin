@@ -963,6 +963,15 @@ func TestTemplateRegexLazyNullableRequiredEmptyCaptures(t *testing.T) {
 	}
 }
 
+func TestTemplateRegexLazyNullableRequiredSingleCapture(t *testing.T) {
+	input := strings.Repeat("a", 600) + "!"
+	pattern := `^(?:(?<last>a{600})?){1200,10000}?!$`
+	got, ok := templateRegexReplace(input, pattern, "", "[$<last>]")
+	if !ok || got != "[]" {
+		t.Fatalf("got %q with success %v, want the final required iteration to clear the capture", got, ok)
+	}
+}
+
 func TestTemplateRegexWideNestedRepeatCount(t *testing.T) {
 	a, b, c := strings.Repeat("a", 601), strings.Repeat("b", 700), strings.Repeat("c", 701)
 	pattern := `^(?:(?<inner>a{600,602}x|(?:b{700,702}|c{700,702}?){2,3}y{1,2})?){1,10000}!$`

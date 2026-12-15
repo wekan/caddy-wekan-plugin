@@ -368,7 +368,7 @@ func expandTemplateBoundedGroup(pattern, subject, flags string) (string, []strin
 		singleOptionalCapture := match[1] == "?:" &&
 			body.Op == syntax.OpQuest && body.Sub[0].Op == syntax.OpCapture &&
 			templateRegexMinimumWidth(body.Sub[0]) > 0
-		if capturesPerIteration > 1 && templateRegexMinimumWidth(body) == 0 &&
+		if (capturesPerIteration > 1 || singleOptionalCapture && match[6] == "?") && templateRegexMinimumWidth(body) == 0 &&
 			(match[6] == "?" || singleOptionalCapture) {
 			// A separate capture marks each iteration, even if its inner
 			// captures did not participate. JavaScript resets them together.
