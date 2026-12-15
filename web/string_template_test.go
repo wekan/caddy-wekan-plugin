@@ -275,6 +275,14 @@ func TestTemplateRegexNamedMultilineWrapperWithVariableNewlines(t *testing.T) {
 	}
 }
 
+func TestTemplateRegexWideRepeatWithVariableNewlines(t *testing.T) {
+	input := "start\r\n" + strings.Repeat("a", 1200) + "\nend"
+	got, ok := templateRegexReplace(input, `^start\R(a{1200})\Rend$`, "", "[$1]")
+	if !ok || got != "["+strings.Repeat("a", 1200)+"]" {
+		t.Fatalf("got length %d with success %v, want the wide capture", len(got), ok)
+	}
+}
+
 func TestTemplateRegexNamedMultilineWrapperWithCRLF(t *testing.T) {
 	input := "start\r\naaa\r\nend\nstart\r\nbbbbb\r\nend"
 	pattern := `^start\r\n(?<outer>(?<left>a{2,4})|(?<right>b{3,5}))\r\nend$`

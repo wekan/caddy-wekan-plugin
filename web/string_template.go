@@ -127,7 +127,7 @@ var wideLiteralRepeat = regexp.MustCompile(`^([\p{L}\p{M}\p{N}_]*?)(\((?:\?:|\?<
 var templateRepeatSequenceToken = regexp.MustCompile(`^(?:` +
 	`\((?:\?:|\?<[A-Za-z_][A-Za-z0-9_]*>)?(?:` + templateRepeatAtom + `)\{[0-9]{1,5}(?:,[0-9]{0,5})?\}\??\)(?:\{[0-9]{1,5}(?:,[0-9]{0,5})?\}\??)?|` +
 	`(?:` + templateRepeatAtom + `)\{[0-9]{1,5}(?:,[0-9]{0,5})?\}\??|` +
-	`\\[Az]|\((?:\?:|\?<[A-Za-z_][A-Za-z0-9_]*>)?(?:[\p{L}\p{M}\p{N}_]|\\[.*+?()\[\]{}^$|\\])+\)|[\p{L}\p{M}\p{N}_!,:;^$|-])`)
+	`\\[AzR]|\((?:\?:|\?<[A-Za-z_][A-Za-z0-9_]*>)?(?:[\p{L}\p{M}\p{N}_]|\\[.*+?()\[\]{}^$|\\])+\)|[\p{L}\p{M}\p{N}_!,:;^$|-])`)
 
 // A group of fixed literal alternatives can keep its original capture while
 // each branch is rewritten independently to fit RE2's repeat limit.
@@ -649,14 +649,14 @@ func templateRegexReplace(value, pattern, flags, repl string) (string, bool) {
 	if err != nil || strings.Contains(pattern, ",}?") || strings.Contains(pattern, "{1,}") {
 		if literal, logicalCapture, ok := flattenTemplateExactLiteral(pattern, value, prefix); ok &&
 			(err != nil || len(logicalCapture) != 0) {
-			if fallback, fallbackErr := regexp.Compile(prefix + literal); fallbackErr == nil {
+			if fallback, fallbackErr := regexp.Compile(prefix + expandTemplateLineBreaks(literal)); fallbackErr == nil {
 				re, err, capture = fallback, nil, logicalCapture
 			}
 		}
 	}
 	if err != nil {
 		if sequence, ok := flattenTemplateRepeatSequence(pattern); ok {
-			re, err = regexp.Compile(prefix + sequence)
+			re, err = regexp.Compile(prefix + expandTemplateLineBreaks(sequence))
 		}
 		if err != nil {
 			return "", false
