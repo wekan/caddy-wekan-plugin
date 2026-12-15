@@ -2369,5 +2369,8 @@
   "board-view-group-overview": "ภาพรวม",
   "board-view-group-communication": "การสื่อสารและโค้ด",
   "copied": "คัดลอกแล้ว!",
-  "copy-to-clipboard": "คัดลอกไปยังคลิปบอร์ด"
+  "copy-to-clipboard": "คัดลอกไปยังคลิปบอร์ด",
+  "billing-field-name": "ชื่อเจ้าของบัญชี",
+  "billing-field-iban": "เลขบัญชี (IBAN)",
+  "billing-field-bic": "รหัส BIC"
 }

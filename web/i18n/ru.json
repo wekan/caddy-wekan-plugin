@@ -2369,5 +2369,8 @@
   "board-view-group-overview": "Обзор",
   "board-view-group-communication": "Общение и код",
   "copied": "Скопировано!",
-  "copy-to-clipboard": "Копировать в буфер обмена"
+  "copy-to-clipboard": "Копировать в буфер обмена",
+  "billing-field-name": "Владелец счёта",
+  "billing-field-iban": "Счёт IBAN",
+  "billing-field-bic": "Код BIC"
 }

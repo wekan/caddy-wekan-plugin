@@ -2369,5 +2369,8 @@
   "board-view-group-overview": "Kabug-osan nga panginano",
   "board-view-group-communication": "Komunikasyon ngan code",
   "copied": "Nakopya!",
-  "copy-to-clipboard": "Kopyaha ngadto ha clipboard"
+  "copy-to-clipboard": "Kopyaha ngadto ha clipboard",
+  "billing-field-name": "Tag-iya han account",
+  "billing-field-iban": "Account (IBAN)",
+  "billing-field-bic": "Kodigo BIC"
 }

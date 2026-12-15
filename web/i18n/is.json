@@ -2369,5 +2369,8 @@
   "board-view-group-overview": "Yfirlit",
   "board-view-group-communication": "Samskipti og kóði",
   "copied": "Afritað!",
-  "copy-to-clipboard": "Afrita á klemmuspjald"
+  "copy-to-clipboard": "Afrita á klemmuspjald",
+  "billing-field-name": "Reikningseigandi",
+  "billing-field-iban": "IBAN-reikningsnúmer",
+  "billing-field-bic": "BIC-kóði"
 }

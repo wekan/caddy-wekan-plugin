@@ -2369,5 +2369,8 @@
   "board-view-group-overview": "Shilley harrish",
   "board-view-group-communication": "Co-chiarail as coad",
   "copied": "Coipit!",
-  "copy-to-clipboard": "Jean coip gys boayrd croymmagh"
+  "copy-to-clipboard": "Jean coip gys boayrd croymmagh",
+  "billing-field-name": "Fer y choontey",
+  "billing-field-iban": "Earroo IBAN",
+  "billing-field-bic": "Cod BIC"
 }

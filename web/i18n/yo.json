@@ -2369,5 +2369,8 @@
   "board-view-group-overview": "Àkópọ̀",
   "board-view-group-communication": "Ìbánisọ̀rọ̀ àti kóòdù",
   "copied": "Ti daakọ!",
-  "copy-to-clipboard": "Daakọ si agekuru"
+  "copy-to-clipboard": "Daakọ si agekuru",
+  "billing-field-name": "Olùní àkáǹtì",
+  "billing-field-iban": "Àkáǹtì (IBAN)",
+  "billing-field-bic": "Kóòdù BIC"
 }

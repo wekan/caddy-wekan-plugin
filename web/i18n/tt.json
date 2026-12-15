@@ -2369,5 +2369,8 @@
   "board-view-group-overview": "Гомуми күзәтү",
   "board-view-group-communication": "Аралашу һәм код",
   "copied": "Күчереп алынды!",
-  "copy-to-clipboard": "Алмашу буферына күчереп алу"
+  "copy-to-clipboard": "Алмашу буферына күчереп алу",
+  "billing-field-name": "Хисап иясе",
+  "billing-field-iban": "Хисап номеры (IBAN)",
+  "billing-field-bic": "BIC коды"
 }

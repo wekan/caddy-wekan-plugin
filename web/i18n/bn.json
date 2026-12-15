@@ -2369,5 +2369,8 @@
   "board-view-group-overview": "সংক্ষিপ্ত বিবরণ",
   "board-view-group-communication": "যোগাযোগ ও কোড",
   "copied": "অনুলিপি হয়েছে!",
-  "copy-to-clipboard": "ক্লিপবোর্ডে অনুলিপি করুন"
+  "copy-to-clipboard": "ক্লিপবোর্ডে অনুলিপি করুন",
+  "billing-field-name": "অ্যাকাউন্টধারী",
+  "billing-field-iban": "IBAN অ্যাকাউন্ট",
+  "billing-field-bic": "BIC কোড"
 }

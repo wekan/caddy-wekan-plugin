@@ -2369,5 +2369,8 @@
   "board-view-group-overview": "Przezérk",
   "board-view-group-communication": "Kòmunikacëjô ë kòd",
   "copied": "Skòpiérowóné!",
-  "copy-to-clipboard": "Kòpiérëjë do schòwka"
+  "copy-to-clipboard": "Kòpiérëjë do schòwka",
+  "billing-field-name": "Właścëcél kònta",
+  "billing-field-iban": "Numer kònta IBAN",
+  "billing-field-bic": "Kòd BIC"
 }

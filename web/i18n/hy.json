@@ -2369,5 +2369,8 @@
   "board-view-group-overview": "Ընդհանուր տեսք",
   "board-view-group-communication": "Հաղորդակցություն և կոդ",
   "copied": "Պատճենվել է",
-  "copy-to-clipboard": "Պատճենել սեղմատախտակին"
+  "copy-to-clipboard": "Պատճենել սեղմատախտակին",
+  "billing-field-name": "Հաշվի տեր",
+  "billing-field-iban": "IBAN հաշվեհամար",
+  "billing-field-bic": "BIC կոդ"
 }

@@ -2369,5 +2369,8 @@
   "board-view-group-overview": "Pfupiso",
   "board-view-group-communication": "Kutaurirana nekodhi",
   "copied": "Zvakopwa!",
-  "copy-to-clipboard": "Kopa kundangariro yekukopa"
+  "copy-to-clipboard": "Kopa kundangariro yekukopa",
+  "billing-field-name": "Muridzi weakaundi",
+  "billing-field-iban": "Akaundi IBAN",
+  "billing-field-bic": "Kodhi BIC"
 }

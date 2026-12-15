@@ -2369,5 +2369,8 @@
   "board-view-group-overview": "Umumy syn",
   "board-view-group-communication": "Aragatnaşyk we kod",
   "copied": "Göçürildi!",
-  "copy-to-clipboard": "Bufere göçüriň"
+  "copy-to-clipboard": "Bufere göçüriň",
+  "billing-field-name": "Hasabyň eýesi",
+  "billing-field-iban": "Hasap belgisi (IBAN)",
+  "billing-field-bic": "BIC kody"
 }

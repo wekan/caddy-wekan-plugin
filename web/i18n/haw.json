@@ -2369,5 +2369,8 @@
   "board-view-group-overview": "Nānā ākea",
   "board-view-group-communication": "Kamaʻilio a me ke kuhi",
   "copied": "kopieka!",
-  "copy-to-clipboard": "kope i kalipapoalaka"
+  "copy-to-clipboard": "kope i kalipapoalaka",
+  "billing-field-name": "Kahu waihona",
+  "billing-field-iban": "Helu waihona IBAN",
+  "billing-field-bic": "Helu BIC"
 }

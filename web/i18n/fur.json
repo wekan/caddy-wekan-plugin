@@ -2369,5 +2369,8 @@
   "board-view-group-overview": "Panoramiche",
   "board-view-group-communication": "Comunicazion e codiç",
   "copied": "Copieto!",
-  "copy-to-clipboard": "Copie negli appunti"
+  "copy-to-clipboard": "Copie negli appunti",
+  "billing-field-name": "Titolâr dal cont",
+  "billing-field-iban": "Cont IBAN",
+  "billing-field-bic": "Codiç BIC"
 }

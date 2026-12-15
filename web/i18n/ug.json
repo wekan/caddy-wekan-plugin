@@ -2369,5 +2369,8 @@
   "board-view-group-overview": "ئومۇمىي كۆرۈنۈش",
   "board-view-group-communication": "ئالاقە ۋە كود",
   "copied": "كۆچۈرۈلگەن!",
-  "copy-to-clipboard": "چاپلاش تاختىسىغا كۆچۈرۈش"
+  "copy-to-clipboard": "چاپلاش تاختىسىغا كۆچۈرۈش",
+  "billing-field-name": "ھېسابات ئىگىسى",
+  "billing-field-iban": "ھېسابات نومۇرى (IBAN)",
+  "billing-field-bic": "BIC كودى"
 }

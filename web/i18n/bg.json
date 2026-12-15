@@ -2369,5 +2369,8 @@
   "board-view-group-overview": "Общ преглед",
   "board-view-group-communication": "Комуникация и код",
   "copied": "Копирано!",
-  "copy-to-clipboard": "Копирай в клипборда"
+  "copy-to-clipboard": "Копирай в клипборда",
+  "billing-field-name": "Титуляр на сметката",
+  "billing-field-iban": "IBAN сметка",
+  "billing-field-bic": "BIC код"
 }

@@ -124,15 +124,15 @@
             | {{t $.L "active"}}
         p
           label
-            | {{t $.L "name"}}
+            | {{t $.L "billing-field-name"}}
             input(type="text", name="sepaName", maxlength="70", value="{{.SEPAName}}")
         p
           label
-            | IBAN
+            | {{t $.L "billing-field-iban"}}
             input(type="text", name="sepaIBAN", dir="ltr", maxlength="42", value="{{.SEPAIBAN}}")
         p
           label
-            | BIC
+            | {{t $.L "billing-field-bic"}}
             input(type="text", name="sepaBIC", dir="ltr", maxlength="14", value="{{.SEPABIC}}")
       each method in .ManualMethods
         fieldset

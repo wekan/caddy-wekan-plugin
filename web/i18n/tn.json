@@ -2369,5 +2369,8 @@
   "board-view-group-overview": "Kakaretso",
   "board-view-group-communication": "Puisano le khoutu",
   "copied": "E kopilwe!",
-  "copy-to-clipboard": "Kopolola go clipboard"
+  "copy-to-clipboard": "Kopolola go clipboard",
+  "billing-field-name": "Mong wa akhaonto",
+  "billing-field-iban": "Nomoro ya akhaonto (IBAN)",
+  "billing-field-bic": "Khoutu ya BIC"
 }

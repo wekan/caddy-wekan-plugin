@@ -2369,5 +2369,8 @@
   "board-view-group-overview": "അവലോകനം",
   "board-view-group-communication": "ആശയവിനിമയവും കോഡും",
   "copied": "പകർത്തി!",
-  "copy-to-clipboard": "ക്ലിപ്പ്ബോർഡിലേക്ക് പകർത്തുക"
+  "copy-to-clipboard": "ക്ലിപ്പ്ബോർഡിലേക്ക് പകർത്തുക",
+  "billing-field-name": "അക്കൗണ്ട് ഉടമ",
+  "billing-field-iban": "IBAN അക്കൗണ്ട് നമ്പർ",
+  "billing-field-bic": "BIC കോഡ്"
 }

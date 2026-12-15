@@ -2369,5 +2369,8 @@
   "board-view-group-overview": "Lajɛ bɛɛ",
   "board-view-group-communication": "Kumaɲɔgɔnya ani kodi",
   "copied": "A bɔra kopi!",
-  "copy-to-clipboard": "A bɔ kopi klipibɔrɔ la"
+  "copy-to-clipboard": "A bɔ kopi klipibɔrɔ la",
+  "billing-field-name": "Jatebɔ tigi",
+  "billing-field-iban": "IBAN jatebɔ",
+  "billing-field-bic": "BIC kode"
 }

@@ -2369,5 +2369,8 @@
   "board-view-group-overview": "Тойм",
   "board-view-group-communication": "Харилцаа ба код",
   "copied": "Хуулагдлаа!",
-  "copy-to-clipboard": "Түр санах ойд хуулах"
+  "copy-to-clipboard": "Түр санах ойд хуулах",
+  "billing-field-name": "Данс эзэмшигч",
+  "billing-field-iban": "IBAN дансны дугаар",
+  "billing-field-bic": "BIC код"
 }

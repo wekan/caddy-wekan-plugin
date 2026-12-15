@@ -2369,5 +2369,8 @@
   "board-view-group-overview": "عمومي کتنه",
   "board-view-group-communication": "اړیکې او کوډ",
   "copied": "کاپي شو!",
-  "copy-to-clipboard": "کليپبورډ ته کاپي کړئ"
+  "copy-to-clipboard": "کليپبورډ ته کاپي کړئ",
+  "billing-field-name": "د حساب خاوند",
+  "billing-field-iban": "د IBAN حساب شمېره",
+  "billing-field-bic": "د BIC کوډ"
 }

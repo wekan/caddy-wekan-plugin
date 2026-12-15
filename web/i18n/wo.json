@@ -2369,5 +2369,8 @@
   "board-view-group-overview": "Xool bu mat",
   "board-view-group-communication": "Jokkoo ak kood",
   "copied": "Yàkk!",
-  "copy-to-clipboard": "Kopye ci clipboard"
+  "copy-to-clipboard": "Kopye ci clipboard",
+  "billing-field-name": "Boroom kontu bi",
+  "billing-field-iban": "Kontu (IBAN)",
+  "billing-field-bic": "Kodu BIC"
 }

@@ -2369,5 +2369,8 @@
   "board-view-group-overview": "Superrigardo",
   "board-view-group-communication": "Komunikado kaj kodo",
   "copied": "Kopiita!",
-  "copy-to-clipboard": "Kopii al tondujo"
+  "copy-to-clipboard": "Kopii al tondujo",
+  "billing-field-name": "Kontoposedanto",
+  "billing-field-iban": "IBAN-kontonumero",
+  "billing-field-bic": "BIC-kodo"
 }

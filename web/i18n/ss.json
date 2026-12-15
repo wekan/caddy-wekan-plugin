@@ -2369,5 +2369,8 @@
   "board-view-group-overview": "Umbono jikelele",
   "board-view-group-communication": "Kuchumana nelikhodi",
   "copied": "Kukopishiwe!",
-  "copy-to-clipboard": "Kopisha ebhodini lekukopa"
+  "copy-to-clipboard": "Kopisha ebhodini lekukopa",
+  "billing-field-name": "Umnikati we-akhawunti",
+  "billing-field-iban": "I-akhawunti ye-IBAN",
+  "billing-field-bic": "Ikhodi ye-BIC"
 }

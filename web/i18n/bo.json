@@ -2369,5 +2369,8 @@
   "board-view-group-overview": "སྤྱི་ཁོག",
   "board-view-group-communication": "འབྲེལ་གཏུག་དང་ཨང་རྟགས",
   "copied": "ངོ་བཤུས་བྱས།",
-  "copy-to-clipboard": "དྲས་སྦྱར་པང་དུ་ངོ་བཤུས།"
+  "copy-to-clipboard": "དྲས་སྦྱར་པང་དུ་ངོ་བཤུས།",
+  "billing-field-name": "རྩིས་ཐོའི་བདག་པོ།",
+  "billing-field-iban": "IBAN རྩིས་ཐོ།",
+  "billing-field-bic": "BIC ཨང་རྟགས།"
 }

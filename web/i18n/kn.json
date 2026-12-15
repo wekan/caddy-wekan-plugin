@@ -2369,5 +2369,8 @@
   "board-view-group-overview": "ಅವಲೋಕನ",
   "board-view-group-communication": "ಸಂವಹನ ಮತ್ತು ಕೋಡ್",
   "copied": "ನಕಲಿಸಲಾಗಿದೆ!",
-  "copy-to-clipboard": "ಕ್ಲಿಪ್‌ಬೋರ್ಡ್‌ಗೆ ನಕಲಿಸಿ"
+  "copy-to-clipboard": "ಕ್ಲಿಪ್‌ಬೋರ್ಡ್‌ಗೆ ನಕಲಿಸಿ",
+  "billing-field-name": "ಖಾತೆದಾರ",
+  "billing-field-iban": "IBAN ಖಾತೆ ಸಂಖ್ಯೆ",
+  "billing-field-bic": "BIC ಕೋಡ್"
 }

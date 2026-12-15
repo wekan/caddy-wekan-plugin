@@ -2369,5 +2369,8 @@
   "board-view-group-overview": "Alberz hollek",
   "board-view-group-communication": "Kehentiñ ha kod",
   "copied": "Eilet!",
-  "copy-to-clipboard": "Eilañ er golver"
+  "copy-to-clipboard": "Eilañ er golver",
+  "billing-field-name": "Perc'henn ar gont",
+  "billing-field-iban": "Kont IBAN",
+  "billing-field-bic": "Kod BIC"
 }

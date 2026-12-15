@@ -2369,5 +2369,8 @@
   "board-view-group-overview": "Пӗтӗмӗшле курӑм",
   "board-view-group-communication": "Хутшӑну тата код",
   "copied": "Копиленӗ!",
-  "copy-to-clipboard": "Алмаштару буферне копилес"
+  "copy-to-clipboard": "Алмаштару буферне копилес",
+  "billing-field-name": "Счет хуҫи",
+  "billing-field-iban": "IBAN счет номерӗ",
+  "billing-field-bic": "BIC кочӗ"
 }

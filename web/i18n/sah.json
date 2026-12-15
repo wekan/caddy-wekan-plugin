@@ -2369,5 +2369,8 @@
   "board-view-group-overview": "Уопсай көрүү",
   "board-view-group-communication": "Кэпсэтии уонна куод",
   "copied": "Төгүллэммит!",
-  "copy-to-clipboard": "Көһөрбүтү харайар сиргэ төгүллээ"
+  "copy-to-clipboard": "Көһөрбүтү харайар сиргэ төгүллээ",
+  "billing-field-name": "Счуот хаһаайына",
+  "billing-field-iban": "IBAN счуота",
+  "billing-field-bic": "BIC куода"
 }

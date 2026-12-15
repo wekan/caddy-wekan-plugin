@@ -2369,5 +2369,8 @@
   "board-view-group-overview": "Trosolwg",
   "board-view-group-communication": "Cyfathrebu a chod",
   "copied": "Wedi'i gopïo!",
-  "copy-to-clipboard": "Copïo i'r clipfwrdd"
+  "copy-to-clipboard": "Copïo i'r clipfwrdd",
+  "billing-field-name": "Deiliad y cyfrif",
+  "billing-field-iban": "Rhif cyfrif IBAN",
+  "billing-field-bic": "Cod BIC"
 }

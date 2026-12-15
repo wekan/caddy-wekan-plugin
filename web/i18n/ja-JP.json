@@ -2369,5 +2369,8 @@
   "board-view-group-overview": "概要",
   "board-view-group-communication": "コミュニケーションとコード",
   "copied": "コピーされました",
-  "copy-to-clipboard": "クリップボードにコピー"
+  "copy-to-clipboard": "クリップボードにコピー",
+  "billing-field-name": "口座名義人",
+  "billing-field-iban": "IBAN 口座番号",
+  "billing-field-bic": "BIC コード"
 }

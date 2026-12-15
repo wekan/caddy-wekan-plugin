@@ -2369,5 +2369,8 @@
   "board-view-group-overview": "جائزہ",
   "board-view-group-communication": "رابطہٕ تہٕ کوڈ",
   "copied": "نقل کٔر!",
-  "copy-to-clipboard": "کلپ بورڈس منٛز نقل کریو"
+  "copy-to-clipboard": "کلپ بورڈس منٛز نقل کریو",
+  "billing-field-name": "کھاتہٕ دار",
+  "billing-field-iban": "IBAN کھاتہٕ نمبر",
+  "billing-field-bic": "BIC کوڈ"
 }

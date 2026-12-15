@@ -2369,5 +2369,8 @@
   "board-view-group-overview": "Nchịkọta",
   "board-view-group-communication": "Nkwukọrịta na koodu",
   "copied": "Eṅomiri!",
-  "copy-to-clipboard": "Detuo na clipboard"
+  "copy-to-clipboard": "Detuo na clipboard",
+  "billing-field-name": "Onye nwe akaụntụ",
+  "billing-field-iban": "Nọmba akaụntụ IBAN",
+  "billing-field-bic": "Koodu BIC"
 }

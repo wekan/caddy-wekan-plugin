@@ -2369,5 +2369,8 @@
   "board-view-group-overview": "Visione generale",
   "board-view-group-communication": "Comunicatzione e còdighe",
   "copied": "Copiadu!",
-  "copy-to-clipboard": "Còpia in su pinniche"
+  "copy-to-clipboard": "Còpia in su pinniche",
+  "billing-field-name": "Titulare de su contu",
+  "billing-field-iban": "Contu IBAN",
+  "billing-field-bic": "Còdighe BIC"
 }

@@ -2369,5 +2369,8 @@
   "board-view-group-overview": "Prezentare generală",
   "board-view-group-communication": "Comunicare și cod",
   "copied": "Copiat!",
-  "copy-to-clipboard": "Copiază în clipboard"
+  "copy-to-clipboard": "Copiază în clipboard",
+  "billing-field-name": "Titular cont",
+  "billing-field-iban": "Cont IBAN",
+  "billing-field-bic": "Cod BIC"
 }

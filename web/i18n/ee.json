@@ -2369,5 +2369,8 @@
   "board-view-group-overview": "Nukpɔkpɔ bliboa",
   "board-view-group-communication": "Nyadzɔdzɔ kple kɔd",
   "copied": "Wokɔe!",
-  "copy-to-clipboard": "Kɔ ɖe nudzraɖoƒe"
+  "copy-to-clipboard": "Kɔ ɖe nudzraɖoƒe",
+  "billing-field-name": "Akɔnta tɔ",
+  "billing-field-iban": "IBAN akɔnta xexlẽdzesi",
+  "billing-field-bic": "BIC dzesi"
 }

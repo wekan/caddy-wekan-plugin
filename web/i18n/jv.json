@@ -2369,5 +2369,8 @@
   "board-view-group-overview": "Ringkesan",
   "board-view-group-communication": "Komunikasi lan kode",
   "copied": "Wis disalin!",
-  "copy-to-clipboard": "Salin menyang papan klip"
+  "copy-to-clipboard": "Salin menyang papan klip",
+  "billing-field-name": "Sing duwe rekening",
+  "billing-field-iban": "Nomer rekening IBAN",
+  "billing-field-bic": "Kode BIC"
 }

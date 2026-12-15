@@ -2369,5 +2369,8 @@
   "board-view-group-overview": "Panurámica",
   "board-view-group-communication": "Cumunicazzioni e còdici",
   "copied": "Cupiatu!",
-  "copy-to-clipboard": "Copia neli appunti"
+  "copy-to-clipboard": "Copia neli appunti",
+  "billing-field-name": "Titulari dû cuntu",
+  "billing-field-iban": "Cuntu IBAN",
+  "billing-field-bic": "Còdici BIC"
 }

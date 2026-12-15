@@ -2369,5 +2369,8 @@
   "board-view-group-overview": "نظرة عامة",
   "board-view-group-communication": "التواصل والشيفرة",
   "copied": "تم النسخ!",
-  "copy-to-clipboard": "نسخ إلى الحافظة"
+  "copy-to-clipboard": "نسخ إلى الحافظة",
+  "billing-field-name": "صاحب الحساب",
+  "billing-field-iban": "رقم الحساب IBAN",
+  "billing-field-bic": "رمز BIC"
 }

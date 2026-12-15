@@ -2369,5 +2369,8 @@
   "board-view-group-overview": "ઝાંખી",
   "board-view-group-communication": "સંચાર અને કોડ",
   "copied": "નકલ કરી!",
-  "copy-to-clipboard": "ક્લિપબોર્ડ પર કૉપિ કરો"
+  "copy-to-clipboard": "ક્લિપબોર્ડ પર કૉપિ કરો",
+  "billing-field-name": "ખાતાધારક",
+  "billing-field-iban": "IBAN ખાતા નંબર",
+  "billing-field-bic": "BIC કોડ"
 }

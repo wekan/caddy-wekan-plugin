@@ -2369,5 +2369,8 @@
   "board-view-group-overview": "ሓፈሻዊ ትሕዝቶ",
   "board-view-group-communication": "ርክብን ኮድን",
   "copied": "ተቐዲሑ!",
-  "copy-to-clipboard": "ናብ ሰሌዳ ቅዳሕ"
+  "copy-to-clipboard": "ናብ ሰሌዳ ቅዳሕ",
+  "billing-field-name": "ዋና ሕሳብ",
+  "billing-field-iban": "ቁጽሪ ሕሳብ (IBAN)",
+  "billing-field-bic": "ኮድ BIC"
 }

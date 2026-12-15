@@ -2369,5 +2369,8 @@
   "board-view-group-overview": "Pregled",
   "board-view-group-communication": "Komunikacija in koda",
   "copied": "Kopirano!",
-  "copy-to-clipboard": "Kopiraj v odložišče"
+  "copy-to-clipboard": "Kopiraj v odložišče",
+  "billing-field-name": "Imetnik računa",
+  "billing-field-iban": "Račun IBAN",
+  "billing-field-bic": "Koda BIC"
 }

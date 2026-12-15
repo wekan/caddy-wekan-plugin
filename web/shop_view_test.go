@@ -580,7 +580,7 @@ func TestShopSettingsEditor(t *testing.T) {
 		t.Fatalf("member entered the editor: %d", res.StatusCode)
 	}
 	res, page := get(t, annClient, address)
-	if res.StatusCode != http.StatusOK || !strings.Contains(page, "Catalog price") || !strings.Contains(page, `name="enabled"`) {
+	if res.StatusCode != http.StatusOK || !strings.Contains(page, "Catalog price") || !strings.Contains(page, "Account holder") || !strings.Contains(page, `name="enabled"`) {
 		t.Fatalf("shop settings form: %d %s", res.StatusCode, page)
 	}
 	if res, _ := post(t, annClient, address, form); res.StatusCode != http.StatusOK && res.StatusCode != http.StatusSeeOther {

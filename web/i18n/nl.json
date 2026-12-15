@@ -2369,5 +2369,8 @@
   "board-view-group-overview": "Overzicht",
   "board-view-group-communication": "Communicatie en code",
   "copied": "Gekopieerd!",
-  "copy-to-clipboard": "Kopiëren naar klembord"
+  "copy-to-clipboard": "Kopiëren naar klembord",
+  "billing-field-name": "Rekeninghouder",
+  "billing-field-iban": "IBAN-rekeningnummer",
+  "billing-field-bic": "BIC-code"
 }

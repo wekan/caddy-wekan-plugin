@@ -2369,5 +2369,8 @@
   "board-view-group-overview": "Ħarsa ġenerali",
   "board-view-group-communication": "Komunikazzjoni u kodiċi",
   "copied": "Ikkopjat!",
-  "copy-to-clipboard": "Ikkopja għal clipboard"
+  "copy-to-clipboard": "Ikkopja għal clipboard",
+  "billing-field-name": "Detentur tal-kont",
+  "billing-field-iban": "Numru tal-kont IBAN",
+  "billing-field-bic": "Kodiċi BIC"
 }

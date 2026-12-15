@@ -2369,5 +2369,8 @@
   "board-view-group-overview": "Ümumi baxış",
   "board-view-group-communication": "Ünsiyyət və kod",
   "copied": "Kopyalandı!",
-  "copy-to-clipboard": "Mübadilə buferinə kopyala"
+  "copy-to-clipboard": "Mübadilə buferinə kopyala",
+  "billing-field-name": "Hesab sahibi",
+  "billing-field-iban": "IBAN hesabı",
+  "billing-field-bic": "BIC kodu"
 }

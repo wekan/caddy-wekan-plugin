@@ -2369,5 +2369,8 @@
   "board-view-group-overview": "Ерэнхы тойм",
   "board-view-group-communication": "Харилсаа ба код",
   "copied": "Хуулагдаба!",
-  "copy-to-clipboard": "Самбарта хуулха"
+  "copy-to-clipboard": "Самбарта хуулха",
+  "billing-field-name": "Дансын эзэн",
+  "billing-field-iban": "IBAN данса",
+  "billing-field-bic": "BIC код"
 }

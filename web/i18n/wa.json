@@ -2369,5 +2369,8 @@
   "board-view-group-overview": "Vuwe d' ensemble",
   "board-view-group-communication": "Comunicåcion et côde",
   "copied": "Copyî!",
-  "copy-to-clipboard": "Copyî e presse-papî"
+  "copy-to-clipboard": "Copyî e presse-papî",
+  "billing-field-name": "Titulaire do conte",
+  "billing-field-iban": "Conte (IBAN)",
+  "billing-field-bic": "Côde BIC"
 }

@@ -2369,5 +2369,8 @@
   "board-view-group-overview": "Videari di ansamblu",
   "board-view-group-communication": "Zbor shi cod",
   "copied": "Copiat!",
-  "copy-to-clipboard": "Copiadzã tu clipboard"
+  "copy-to-clipboard": "Copiadzã tu clipboard",
+  "billing-field-name": "Stãpãnlu a contului",
+  "billing-field-iban": "Contu IBAN",
+  "billing-field-bic": "Codu BIC"
 }

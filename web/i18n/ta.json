@@ -2369,5 +2369,8 @@
   "board-view-group-overview": "கண்ணோட்டம்",
   "board-view-group-communication": "தகவல்தொடர்பு மற்றும் குறியீடு",
   "copied": "நகலெடுக்கப்பட்டது!",
-  "copy-to-clipboard": "கிளிப்போர்டுக்கு நகலெடு"
+  "copy-to-clipboard": "கிளிப்போர்டுக்கு நகலெடு",
+  "billing-field-name": "கணக்கு உரிமையாளர்",
+  "billing-field-iban": "கணக்கு எண் (IBAN)",
+  "billing-field-bic": "BIC குறியீடு"
 }

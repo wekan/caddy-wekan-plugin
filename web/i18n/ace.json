@@ -2369,5 +2369,8 @@
   "board-view-group-overview": "Gambaran umum",
   "board-view-group-communication": "Meucurito ngon kode",
   "copied": "Ka geusalén!",
-  "copy-to-clipboard": "Salén u clipboard"
+  "copy-to-clipboard": "Salén u clipboard",
+  "billing-field-name": "Po rekening",
+  "billing-field-iban": "Rekening IBAN",
+  "billing-field-bic": "Kode BIC"
 }

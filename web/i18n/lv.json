@@ -2369,5 +2369,8 @@
   "board-view-group-overview": "Pārskats",
   "board-view-group-communication": "Saziņa un kods",
   "copied": "Nokopēts!",
-  "copy-to-clipboard": "Kopēt starpliktuvē"
+  "copy-to-clipboard": "Kopēt starpliktuvē",
+  "billing-field-name": "Konta īpašnieks",
+  "billing-field-iban": "IBAN konta numurs",
+  "billing-field-bic": "BIC kods"
 }

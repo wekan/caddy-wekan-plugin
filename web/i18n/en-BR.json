@@ -2369,5 +2369,8 @@
   "board-view-group-overview": "Overview",
   "board-view-group-communication": "Communication and code",
   "copied": "Copied!",
-  "copy-to-clipboard": "Copy to clipboard"
+  "copy-to-clipboard": "Copy to clipboard",
+  "billing-field-name": "Account holder",
+  "billing-field-iban": "IBAN",
+  "billing-field-bic": "BIC"
 }

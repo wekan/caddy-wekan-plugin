@@ -2369,5 +2369,8 @@
   "board-view-group-overview": "概覽",
   "board-view-group-communication": "溝通與程式碼",
   "copied": "已複製！",
-  "copy-to-clipboard": "複製到剪貼簿"
+  "copy-to-clipboard": "複製到剪貼簿",
+  "billing-field-name": "帳戶持有人",
+  "billing-field-iban": "IBAN 帳號",
+  "billing-field-bic": "BIC 代碼"
 }

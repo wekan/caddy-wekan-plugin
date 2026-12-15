@@ -2369,5 +2369,8 @@
   "board-view-group-overview": "Gwel ollgemmyn",
   "board-view-group-communication": "Kesklapp ha kod",
   "copied": "Kopis!",
-  "copy-to-clipboard": "Kopia dhe'n astel-gopi"
+  "copy-to-clipboard": "Kopia dhe'n astel-gopi",
+  "billing-field-name": "Perghen an akont",
+  "billing-field-iban": "Niver akont IBAN",
+  "billing-field-bic": "Kod BIC"
 }

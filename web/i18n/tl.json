@@ -2369,5 +2369,8 @@
   "board-view-group-overview": "Pangkalahatang-tanaw",
   "board-view-group-communication": "Komunikasyon at code",
   "copied": "Nakopya!",
-  "copy-to-clipboard": "Kopyahin sa clippisara"
+  "copy-to-clipboard": "Kopyahin sa clippisara",
+  "billing-field-name": "May-ari ng account",
+  "billing-field-iban": "Numero ng account (IBAN)",
+  "billing-field-bic": "Kodigo ng BIC"
 }

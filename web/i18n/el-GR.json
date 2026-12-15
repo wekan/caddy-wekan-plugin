@@ -2369,5 +2369,8 @@
   "board-view-group-overview": "Επισκόπηση",
   "board-view-group-communication": "Επικοινωνία και κώδικας",
   "copied": "Αντιγράφηκε!",
-  "copy-to-clipboard": "Αντιγραφή στο πρόχειρο"
+  "copy-to-clipboard": "Αντιγραφή στο πρόχειρο",
+  "billing-field-name": "Δικαιούχος λογαριασμού",
+  "billing-field-iban": "Αριθμός λογαριασμού IBAN",
+  "billing-field-bic": "Κωδικός BIC"
 }

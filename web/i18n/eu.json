@@ -2369,5 +2369,8 @@
   "board-view-group-overview": "Ikuspegi orokorra",
   "board-view-group-communication": "Komunikazioa eta kodea",
   "copied": "Kopiatuta!",
-  "copy-to-clipboard": "Kopiatu arbelera"
+  "copy-to-clipboard": "Kopiatu arbelera",
+  "billing-field-name": "Kontuaren titularra",
+  "billing-field-iban": "IBAN kontua",
+  "billing-field-bic": "BIC kodea"
 }

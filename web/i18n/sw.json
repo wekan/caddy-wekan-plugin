@@ -2369,5 +2369,8 @@
   "board-view-group-overview": "Muhtasari",
   "board-view-group-communication": "Mawasiliano na msimbo",
   "copied": "Imenakiliwa!",
-  "copy-to-clipboard": "Nakili kwenye ubao wa kunakili"
+  "copy-to-clipboard": "Nakili kwenye ubao wa kunakili",
+  "billing-field-name": "Mmiliki wa akaunti",
+  "billing-field-iban": "Nambari ya akaunti (IBAN)",
+  "billing-field-bic": "Msimbo wa BIC"
 }

@@ -2369,5 +2369,8 @@
   "board-view-group-overview": "Okulaba okw'awamu",
   "board-view-group-communication": "Empuliziganya ne koodi",
   "copied": "Kikoppoddwa!",
-  "copy-to-clipboard": "Koppa eri clipboard"
+  "copy-to-clipboard": "Koppa eri clipboard",
+  "billing-field-name": "Nnannyini akawunti",
+  "billing-field-iban": "Ennamba ya IBAN",
+  "billing-field-bic": "Koodi ya BIC"
 }

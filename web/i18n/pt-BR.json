@@ -2369,5 +2369,8 @@
   "board-view-group-overview": "Visão geral",
   "board-view-group-communication": "Comunicação e código",
   "copied": "Copiado!",
-  "copy-to-clipboard": "Copiar para área de transferência"
+  "copy-to-clipboard": "Copiar para área de transferência",
+  "billing-field-name": "Titular da conta",
+  "billing-field-iban": "Conta IBAN",
+  "billing-field-bic": "Código BIC"
 }

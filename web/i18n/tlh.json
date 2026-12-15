@@ -2372,5 +2372,8 @@
   "board-view-group-overview": "Hoch nejmeH",
   "board-view-group-communication": "ja'chuq ngoq je",
   "copied": "velqa' chenmoHlu'pu'!",
-  "copy-to-clipboard": "polmeH De' DaqDaq velqa' chenmoH"
+  "copy-to-clipboard": "polmeH De' DaqDaq velqa' chenmoH",
+  "billing-field-name": "Huch ghajwI'",
+  "billing-field-iban": "Huch qach mI' (IBAN)",
+  "billing-field-bic": "BIC ngoq"
 }

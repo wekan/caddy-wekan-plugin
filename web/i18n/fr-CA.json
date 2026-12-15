@@ -2370,5 +2370,8 @@
   "board-view-group-overview": "Vue d'ensemble",
   "board-view-group-communication": "Communication et code",
   "copied": "Copié !",
-  "copy-to-clipboard": "Copier dans le presse-papiers"
+  "copy-to-clipboard": "Copier dans le presse-papiers",
+  "billing-field-name": "Titulaire du compte",
+  "billing-field-iban": "Numéro IBAN",
+  "billing-field-bic": "Code BIC"
 }

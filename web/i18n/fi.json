@@ -2369,5 +2369,8 @@
   "board-view-group-overview": "Yleiskatsaus",
   "board-view-group-communication": "Viestintä ja koodi",
   "copied": "Kopioitu!",
-  "copy-to-clipboard": "Kopioi leikepöydälle"
+  "copy-to-clipboard": "Kopioi leikepöydälle",
+  "billing-field-name": "Tilin omistaja",
+  "billing-field-iban": "IBAN-tilinumero",
+  "billing-field-bic": "BIC-koodi"
 }

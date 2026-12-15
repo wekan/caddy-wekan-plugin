@@ -2369,5 +2369,8 @@
   "board-view-group-overview": "Oersjoch",
   "board-view-group-communication": "Kommunikaasje en koade",
   "copied": "kopiearre!",
-  "copy-to-clipboard": "Kopiearje nei klamboerd"
+  "copy-to-clipboard": "Kopiearje nei klamboerd",
+  "billing-field-name": "Rekkenhâlder",
+  "billing-field-iban": "IBAN-rekkennûmer",
+  "billing-field-bic": "BIC-koade"
 }

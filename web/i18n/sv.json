@@ -2369,5 +2369,8 @@
   "board-view-group-overview": "Översikt",
   "board-view-group-communication": "Kommunikation och kod",
   "copied": "Kopierad!",
-  "copy-to-clipboard": "Kopiera till urklipp"
+  "copy-to-clipboard": "Kopiera till urklipp",
+  "billing-field-name": "Kontoinnehavare",
+  "billing-field-iban": "Kontonummer (IBAN)",
+  "billing-field-bic": "BIC-kod"
 }

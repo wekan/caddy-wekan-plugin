@@ -2369,5 +2369,8 @@
   "board-view-group-overview": "Apžvalga",
   "board-view-group-communication": "Komunikacija ir kodas",
   "copied": "Nukopijuota!",
-  "copy-to-clipboard": "Kopijuoti į iškarpinę"
+  "copy-to-clipboard": "Kopijuoti į iškarpinę",
+  "billing-field-name": "Sąskaitos savininkas",
+  "billing-field-iban": "IBAN sąskaitos numeris",
+  "billing-field-bic": "BIC kodas"
 }

@@ -2369,5 +2369,8 @@
   "board-view-group-overview": "عمومی کورینیش",
   "board-view-group-communication": "علاقه و کاد",
   "copied": "کۉچیریلدی!",
-  "copy-to-clipboard": "کلیپباردگه نسخه‌لش"
+  "copy-to-clipboard": "کلیپباردگه نسخه‌لش",
+  "billing-field-name": "حساب اېگهسی",
+  "billing-field-iban": "حساب رقمی (IBAN)",
+  "billing-field-bic": "BIC کادی"
 }

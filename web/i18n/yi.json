@@ -2369,5 +2369,8 @@
   "board-view-group-overview": "איבערבליק",
   "board-view-group-communication": "קאָמוניקאַציע און קאָד",
   "copied": "קאַפּיד!",
-  "copy-to-clipboard": "קאָפּי צו קליפּבאָרד"
+  "copy-to-clipboard": "קאָפּי צו קליפּבאָרד",
+  "billing-field-name": "קאָנטע־האַלטער",
+  "billing-field-iban": "קאָנטע (IBAN)",
+  "billing-field-bic": "BIC־קאָד"
 }

@@ -2369,5 +2369,8 @@
   "board-view-group-overview": "Panoramica generale",
   "board-view-group-communication": "Cumunicazzione e codece",
   "copied": "Copiato!",
-  "copy-to-clipboard": "Còpia dint'ê appunti"
+  "copy-to-clipboard": "Còpia dint'ê appunti",
+  "billing-field-name": "Titolare d'o cunto",
+  "billing-field-iban": "Cunto IBAN",
+  "billing-field-bic": "Codece BIC"
 }

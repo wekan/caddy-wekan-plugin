@@ -2369,5 +2369,8 @@
   "board-view-group-overview": "Jehechapa",
   "board-view-group-communication": "Ñomongeta ha kódigo",
   "copied": "Oñemonguatíma!",
-  "copy-to-clipboard": "Emonguatia kuatia japyhyhápe"
+  "copy-to-clipboard": "Emonguatia kuatia japyhyhápe",
+  "billing-field-name": "Viru ryru jára",
+  "billing-field-iban": "IBAN papapy",
+  "billing-field-bic": "Papapy BIC"
 }

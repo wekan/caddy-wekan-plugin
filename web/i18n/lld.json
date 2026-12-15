@@ -2369,5 +2369,8 @@
   "board-view-group-overview": "Prospet",
   "board-view-group-communication": "Comunicazion y codesc",
   "copied": "Copià!",
-  "copy-to-clipboard": "Copië tla memoria provisoria"
+  "copy-to-clipboard": "Copië tla memoria provisoria",
+  "billing-field-name": "Titolar dl cont",
+  "billing-field-iban": "Numer IBAN",
+  "billing-field-bic": "Codesc BIC"
 }

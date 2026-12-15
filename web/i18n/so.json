@@ -2369,5 +2369,8 @@
   "board-view-group-overview": "Dulmar guud",
   "board-view-group-communication": "Isgaarsiin iyo kood",
   "copied": "Waa la koobiyey!",
-  "copy-to-clipboard": "Ku koobi sabuuradda nuqulka"
+  "copy-to-clipboard": "Ku koobi sabuuradda nuqulka",
+  "billing-field-name": "Milkiilaha akoonka",
+  "billing-field-iban": "Akoonka IBAN",
+  "billing-field-bic": "Koodhka BIC"
 }

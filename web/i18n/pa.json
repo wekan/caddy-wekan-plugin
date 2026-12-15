@@ -2369,5 +2369,8 @@
   "board-view-group-overview": "ਸੰਖੇਪ ਜਾਣਕਾਰੀ",
   "board-view-group-communication": "ਸੰਚਾਰ ਅਤੇ ਕੋਡ",
   "copied": "ਕਾਪੀ ਕੀਤਾ!",
-  "copy-to-clipboard": "ਕਲਿੱਪਬੋਰਡ 'ਤੇ ਕਾਪੀ ਕਰੋ"
+  "copy-to-clipboard": "ਕਲਿੱਪਬੋਰਡ 'ਤੇ ਕਾਪੀ ਕਰੋ",
+  "billing-field-name": "ਖਾਤਾਧਾਰਕ",
+  "billing-field-iban": "IBAN ਖਾਤਾ ਨੰਬਰ",
+  "billing-field-bic": "BIC ਕੋਡ"
 }

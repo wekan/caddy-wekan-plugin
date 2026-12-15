@@ -2369,5 +2369,8 @@
   "board-view-group-overview": "Агляд",
   "board-view-group-communication": "Камунікацыя і код",
   "copied": "Скапіравана!",
-  "copy-to-clipboard": "Скапіраваць у буфер абмену"
+  "copy-to-clipboard": "Скапіраваць у буфер абмену",
+  "billing-field-name": "Уладальнік рахунку",
+  "billing-field-iban": "Рахунак IBAN",
+  "billing-field-bic": "Код BIC"
 }

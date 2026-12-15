@@ -2369,5 +2369,8 @@
   "board-view-group-overview": "Сереп",
   "board-view-group-communication": "Байланыш жана код",
   "copied": "Көчүрүлдү!",
-  "copy-to-clipboard": "Алмашуу буферине көчүрүү"
+  "copy-to-clipboard": "Алмашуу буферине көчүрүү",
+  "billing-field-name": "Эсеп ээси",
+  "billing-field-iban": "IBAN эсеп номери",
+  "billing-field-bic": "BIC коду"
 }

@@ -2369,5 +2369,8 @@
   "board-view-group-overview": "Yiyannde fof",
   "board-view-group-communication": "Jokkondiral e kod",
   "copied": "Nattaama!",
-  "copy-to-clipboard": "Natto to alluwal natto"
+  "copy-to-clipboard": "Natto to alluwal natto",
+  "billing-field-name": "Jom konte",
+  "billing-field-iban": "Konte IBAN",
+  "billing-field-bic": "Kod BIC"
 }

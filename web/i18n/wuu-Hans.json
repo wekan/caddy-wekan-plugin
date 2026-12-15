@@ -2369,5 +2369,8 @@
   "board-view-group-overview": "总览",
   "board-view-group-communication": "沟通搭代码",
   "copied": "复制好仔！",
-  "copy-to-clipboard": "复制到剪贴板"
+  "copy-to-clipboard": "复制到剪贴板",
+  "billing-field-name": "账户持有人",
+  "billing-field-iban": "IBAN 账号",
+  "billing-field-bic": "BIC 代码"
 }

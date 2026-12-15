@@ -2369,5 +2369,8 @@
   "board-view-group-overview": "सिंहावलोकन",
   "board-view-group-communication": "बातचीत आ कोड",
   "copied": "नकल हो गइल!",
-  "copy-to-clipboard": "क्लिपबोर्ड पर नकल करीं"
+  "copy-to-clipboard": "क्लिपबोर्ड पर नकल करीं",
+  "billing-field-name": "खाताधारी",
+  "billing-field-iban": "IBAN खाता",
+  "billing-field-bic": "BIC कोड"
 }

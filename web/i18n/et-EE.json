@@ -2369,5 +2369,8 @@
   "board-view-group-overview": "Ülevaade",
   "board-view-group-communication": "Suhtlus ja kood",
   "copied": "Kopeeritud!",
-  "copy-to-clipboard": "Kopeeri lõikelauale"
+  "copy-to-clipboard": "Kopeeri lõikelauale",
+  "billing-field-name": "Konto omanik",
+  "billing-field-iban": "IBAN-kontonumber",
+  "billing-field-bic": "BIC-kood"
 }

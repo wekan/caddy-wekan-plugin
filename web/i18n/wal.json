@@ -2369,5 +2369,8 @@
   "board-view-group-overview": "Ubbaa xeelliya",
   "board-view-group-communication": "Haasayaa nne kodiya",
   "copied": "Dammissettiis!",
-  "copy-to-clipboard": "Dammissiyo sohuwaa dammissa"
+  "copy-to-clipboard": "Dammissiyo sohuwaa dammissa",
+  "billing-field-name": "Akaawuntiyaa godaa",
+  "billing-field-iban": "Akaawuntiyaa (IBAN)",
+  "billing-field-bic": "BIC koodiyaa"
 }

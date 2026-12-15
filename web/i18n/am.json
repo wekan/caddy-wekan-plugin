@@ -2369,5 +2369,8 @@
   "board-view-group-overview": "አጠቃላይ እይታ",
   "board-view-group-communication": "ግንኙነት እና ኮድ",
   "copied": "ቅጂ ተደርጓል!",
-  "copy-to-clipboard": "ወደ ቅንጥብ ሰሌዳ ቅዳ"
+  "copy-to-clipboard": "ወደ ቅንጥብ ሰሌዳ ቅዳ",
+  "billing-field-name": "የሂሳብ ባለቤት",
+  "billing-field-iban": "IBAN ሂሳብ",
+  "billing-field-bic": "BIC ኮድ"
 }

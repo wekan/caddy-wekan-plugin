@@ -2369,5 +2369,8 @@
   "board-view-group-overview": "Přehlad",
   "board-view-group-communication": "Komunikacija a kod",
   "copied": "Kopěrowane!",
-  "copy-to-clipboard": "Do mjezyskłada kopěrować"
+  "copy-to-clipboard": "Do mjezyskłada kopěrować",
+  "billing-field-name": "Wobsedźer konta",
+  "billing-field-iban": "IBAN-kontowe čisło",
+  "billing-field-bic": "BIC-kod"
 }

@@ -2369,5 +2369,8 @@
   "board-view-group-overview": "Přehled",
   "board-view-group-communication": "Komunikace a kód",
   "copied": "Zkopírováno!",
-  "copy-to-clipboard": "Kopírovat do schránky"
+  "copy-to-clipboard": "Kopírovat do schránky",
+  "billing-field-name": "Majitel účtu",
+  "billing-field-iban": "Číslo účtu IBAN",
+  "billing-field-bic": "Kód BIC"
 }

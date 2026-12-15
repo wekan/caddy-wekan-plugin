@@ -2369,5 +2369,8 @@
   "board-view-group-overview": "Survista",
   "board-view-group-communication": "Communicaziun e code",
   "copied": "Copià!",
-  "copy-to-clipboard": "Copiar en l'archiv provisoric"
+  "copy-to-clipboard": "Copiar en l'archiv provisoric",
+  "billing-field-name": "Titular dal conto",
+  "billing-field-iban": "Conto IBAN",
+  "billing-field-bic": "Code BIC"
 }

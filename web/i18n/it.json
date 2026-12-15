@@ -2369,5 +2369,8 @@
   "board-view-group-overview": "Panoramica",
   "board-view-group-communication": "Comunicazione e codice",
   "copied": "Copiato!",
-  "copy-to-clipboard": "Copia negli appunti"
+  "copy-to-clipboard": "Copia negli appunti",
+  "billing-field-name": "Intestatario del conto",
+  "billing-field-iban": "Codice IBAN",
+  "billing-field-bic": "Codice BIC"
 }

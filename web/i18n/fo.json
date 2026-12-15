@@ -2369,5 +2369,8 @@
   "board-view-group-overview": "Yvirlit",
   "board-view-group-communication": "Samskifti og kota",
   "copied": "Avritað!",
-  "copy-to-clipboard": "Avrita á setiborðið"
+  "copy-to-clipboard": "Avrita á setiborðið",
+  "billing-field-name": "Kontoeigari",
+  "billing-field-iban": "IBAN-kontonummar",
+  "billing-field-bic": "BIC-kota"
 }

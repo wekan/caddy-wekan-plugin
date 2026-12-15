@@ -2369,5 +2369,8 @@
   "board-view-group-overview": "Conspectus",
   "board-view-group-communication": "Communicatio et codex",
   "copied": "Exscriptum!",
-  "copy-to-clipboard": "Copia in memoriam temporariam"
+  "copy-to-clipboard": "Copia in memoriam temporariam",
+  "billing-field-name": "Possessor rationis",
+  "billing-field-iban": "Numerus IBAN",
+  "billing-field-bic": "Codex BIC"
 }

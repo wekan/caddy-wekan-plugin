@@ -2369,5 +2369,8 @@
   "board-view-group-overview": "نمای کلی",
   "board-view-group-communication": "ارتباطات و کد",
   "copied": "تم النسخ!",
-  "copy-to-clipboard": "کپی در کلیپ‌بورد"
+  "copy-to-clipboard": "کپی در کلیپ‌بورد",
+  "billing-field-name": "صاحب حساب",
+  "billing-field-iban": "شماره IBAN",
+  "billing-field-bic": "کد BIC"
 }

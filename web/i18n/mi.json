@@ -2369,5 +2369,8 @@
   "board-view-group-overview": "Tirohanga whānui",
   "board-view-group-communication": "Whakawhitiwhiti kōrero me te waehere",
   "copied": "Kua tāruatia!",
-  "copy-to-clipboard": "Tāruatia ki te papatopenga"
+  "copy-to-clipboard": "Tāruatia ki te papatopenga",
+  "billing-field-name": "Kaipupuri pūkete",
+  "billing-field-iban": "Tau pūkete IBAN",
+  "billing-field-bic": "Waehere BIC"
 }

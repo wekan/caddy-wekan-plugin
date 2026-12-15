@@ -2369,5 +2369,8 @@
   "board-view-group-overview": "Bajilgovva",
   "board-view-group-communication": "Gulahallan ja koda",
   "copied": "Máŋgejuvvon!",
-  "copy-to-clipboard": "Máŋge čuohppanbeavdái"
+  "copy-to-clipboard": "Máŋge čuohppanbeavdái",
+  "billing-field-name": "Konto eaiggát",
+  "billing-field-iban": "IBAN-kontonummir",
+  "billing-field-bic": "BIC-kodá"
 }

@@ -2369,5 +2369,8 @@
   "board-view-group-overview": "Visió general",
   "board-view-group-communication": "Comunicació i codi",
   "copied": "Copiat!",
-  "copy-to-clipboard": "Copia al porta-retalls"
+  "copy-to-clipboard": "Copia al porta-retalls",
+  "billing-field-name": "Titular del compte",
+  "billing-field-iban": "Compte IBAN",
+  "billing-field-bic": "Codi BIC"
 }

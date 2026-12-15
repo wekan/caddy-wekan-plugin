@@ -2369,5 +2369,8 @@
   "board-view-group-overview": "Langutelo hinkwaro",
   "board-view-group-communication": "Vuhlanganisi na khodi",
   "copied": "Swi kopiwile!",
-  "copy-to-clipboard": "kopisa eka mhaka"
+  "copy-to-clipboard": "kopisa eka mhaka",
+  "billing-field-name": "N'wini wa akhawunti",
+  "billing-field-iban": "Nomboro ya akhawunti (IBAN)",
+  "billing-field-bic": "Khodi ya BIC"
 }

@@ -2369,5 +2369,8 @@
   "board-view-group-overview": "Vista cheneral",
   "board-view-group-communication": "Comunicación y codigo",
   "copied": "¡Copiado!",
-  "copy-to-clipboard": "Copiar t'o portapapeles"
+  "copy-to-clipboard": "Copiar t'o portapapeles",
+  "billing-field-name": "Titular d'a cuenta",
+  "billing-field-iban": "Cuenta IBAN",
+  "billing-field-bic": "Codigo BIC"
 }

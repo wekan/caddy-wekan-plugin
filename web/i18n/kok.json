@@ -2369,5 +2369,8 @@
   "board-view-group-overview": "सारांश",
   "board-view-group-communication": "संवाद आनी कोड",
   "copied": "नकल केलें!",
-  "copy-to-clipboard": "क्लिपबोर्डार नकल करात"
+  "copy-to-clipboard": "क्लिपबोर्डार नकल करात",
+  "billing-field-name": "खातेदार",
+  "billing-field-iban": "IBAN खातें क्रमांक",
+  "billing-field-bic": "BIC कोड"
 }

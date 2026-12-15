@@ -2369,5 +2369,8 @@
   "board-view-group-overview": "Ukubuka konke",
   "board-view-group-communication": "Ukuxhumana nekhodi",
   "copied": "Kukopishiwe!",
-  "copy-to-clipboard": "Kopisha ku-clipboard"
+  "copy-to-clipboard": "Kopisha ku-clipboard",
+  "billing-field-name": "Umnikazi we-akhawunti",
+  "billing-field-iban": "I-akhawunti (IBAN)",
+  "billing-field-bic": "Ikhodi ye-BIC"
 }

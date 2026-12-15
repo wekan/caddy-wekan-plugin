@@ -2369,5 +2369,8 @@
   "board-view-group-overview": "Iwwersiicht",
   "board-view-group-communication": "Kommunikatioun a Code",
   "copied": "Kopéiert!",
-  "copy-to-clipboard": "In déi Zwischenablage kopéieren"
+  "copy-to-clipboard": "In déi Zwischenablage kopéieren",
+  "billing-field-name": "Kontinhaber",
+  "billing-field-iban": "IBAN-Kontnummer",
+  "billing-field-bic": "BIC-Code"
 }

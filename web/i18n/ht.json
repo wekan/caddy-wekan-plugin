@@ -2369,5 +2369,8 @@
   "board-view-group-overview": "Apèsi",
   "board-view-group-communication": "Kominikasyon ak kòd",
   "copied": "Kopye!",
-  "copy-to-clipboard": "Kopye nan papye-presse"
+  "copy-to-clipboard": "Kopye nan papye-presse",
+  "billing-field-name": "Mèt kont lan",
+  "billing-field-iban": "Nimewo kont IBAN",
+  "billing-field-bic": "Kòd BIC"
 }

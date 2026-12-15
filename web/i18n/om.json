@@ -2369,5 +2369,8 @@
   "board-view-group-overview": "Ilaalcha waliigalaa",
   "board-view-group-communication": "Quunnamtii fi koodii",
   "copied": "Garagalfame!",
-  "copy-to-clipboard": "Gara gabatee waraabbiitti waraabi"
+  "copy-to-clipboard": "Gara gabatee waraabbiitti waraabi",
+  "billing-field-name": "Abbaa herregaa",
+  "billing-field-iban": "Lakkoofsa herregaa IBAN",
+  "billing-field-bic": "Koodii BIC"
 }

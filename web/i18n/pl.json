@@ -2369,5 +2369,8 @@
   "board-view-group-overview": "Przegląd",
   "board-view-group-communication": "Komunikacja i kod",
   "copied": "Skopiowano!",
-  "copy-to-clipboard": "Kopiuj do schowka"
+  "copy-to-clipboard": "Kopiuj do schowka",
+  "billing-field-name": "Właściciel rachunku",
+  "billing-field-iban": "Numer rachunku IBAN",
+  "billing-field-bic": "Kod BIC"
 }

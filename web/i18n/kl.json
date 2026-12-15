@@ -2369,5 +2369,8 @@
   "board-view-group-overview": "Takussutissaq tamakkiisoq",
   "board-view-group-communication": "Attaveqarneq kodilu",
   "copied": "Kopierneqarpoq!",
-  "copy-to-clipboard": "Kopiiffimmut kopieruk"
+  "copy-to-clipboard": "Kopiiffimmut kopieruk",
+  "billing-field-name": "Kontomik pigisaqartoq",
+  "billing-field-iban": "IBAN-kontonormu",
+  "billing-field-bic": "BIC-normu"
 }

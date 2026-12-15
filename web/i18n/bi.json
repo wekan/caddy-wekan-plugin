@@ -2369,5 +2369,8 @@
   "board-view-group-overview": "Lukluk long evri samting",
   "board-view-group-communication": "Toktok mo kod",
   "copied": "Oli kopiem!",
-  "copy-to-clipboard": "Kopiem i go long klipbod"
+  "copy-to-clipboard": "Kopiem i go long klipbod",
+  "billing-field-name": "Man blong akaon",
+  "billing-field-iban": "IBAN akaon",
+  "billing-field-bic": "BIC kod"
 }

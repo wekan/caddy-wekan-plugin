@@ -2369,5 +2369,8 @@
   "board-view-group-overview": "Nochi tlachiyaliztli",
   "board-view-group-communication": "Nenotzaliztli ihuan tlahtolmachiyotl",
   "copied": "Omcopin!",
-  "copy-to-clipboard": "Xiccopina ipan tlahcuilolpetlacalli"
+  "copy-to-clipboard": "Xiccopina ipan tlahcuilolpetlacalli",
+  "billing-field-name": "Iaxcahuh tlapohualli",
+  "billing-field-iban": "Tlapohualli IBAN",
+  "billing-field-bic": "Tlapohualli BIC"
 }

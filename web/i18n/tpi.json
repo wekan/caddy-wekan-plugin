@@ -2369,5 +2369,8 @@
   "board-view-group-overview": "Lukluk long olgeta",
   "board-view-group-communication": "Toktok na kod",
   "copied": "Kisim kopi pinis!",
-  "copy-to-clipboard": "Kopim i go long klipbot"
+  "copy-to-clipboard": "Kopim i go long klipbot",
+  "billing-field-name": "Papa bilong akaun",
+  "billing-field-iban": "Namba bilong akaun (IBAN)",
+  "billing-field-bic": "Kod bilong BIC"
 }

@@ -2369,5 +2369,8 @@
   "board-view-group-overview": "Forbhreathnú",
   "board-view-group-communication": "Cumarsáid agus cód",
   "copied": "Cóipeáilte!",
-  "copy-to-clipboard": "Cóipeáil chuig an ngearrthaisce"
+  "copy-to-clipboard": "Cóipeáil chuig an ngearrthaisce",
+  "billing-field-name": "Sealbhóir an chuntais",
+  "billing-field-iban": "Uimhir IBAN",
+  "billing-field-bic": "Cód BIC"
 }

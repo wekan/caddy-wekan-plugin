@@ -2369,5 +2369,8 @@
   "board-view-group-overview": "Tổng quan",
   "board-view-group-communication": "Giao tiếp và mã nguồn",
   "copied": "Đã sao chép!",
-  "copy-to-clipboard": "Sao chép vào bộ nhớ tạm"
+  "copy-to-clipboard": "Sao chép vào bộ nhớ tạm",
+  "billing-field-name": "Chủ tài khoản",
+  "billing-field-iban": "Số tài khoản (IBAN)",
+  "billing-field-bic": "Mã BIC"
 }

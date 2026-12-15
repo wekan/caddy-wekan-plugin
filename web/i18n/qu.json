@@ -2369,5 +2369,8 @@
   "board-view-group-overview": "Llapan qhaway",
   "board-view-group-communication": "Willanakuy hinallataq chiqikuna",
   "copied": "¡Kikinchasqa!",
-  "copy-to-clipboard": "Ch'awanaman qillqapay"
+  "copy-to-clipboard": "Ch'awanaman qillqapay",
+  "billing-field-name": "Qullqi wasip dueñon",
+  "billing-field-iban": "IBAN yupay",
+  "billing-field-bic": "BIC yupay"
 }

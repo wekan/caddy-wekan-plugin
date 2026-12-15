@@ -2369,5 +2369,8 @@
   "board-view-group-overview": "অৱলোকন",
   "board-view-group-communication": "যোগাযোগ আৰু ক'ড",
   "copied": "কপি কৰা হ'ল!",
-  "copy-to-clipboard": "ক্লিপব'ৰ্ডলৈ প্ৰতিলিপি কৰক"
+  "copy-to-clipboard": "ক্লিপব'ৰ্ডলৈ প্ৰতিলিপি কৰক",
+  "billing-field-name": "একাউণ্টধাৰী",
+  "billing-field-iban": "IBAN একাউণ্ট",
+  "billing-field-bic": "BIC ক'ড"
 }

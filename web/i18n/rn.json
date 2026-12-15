@@ -2369,5 +2369,8 @@
   "board-view-group-overview": "Incamake",
   "board-view-group-communication": "Itumanaho na kode",
   "copied": "Vyakopewe!",
-  "copy-to-clipboard": "Koporora mu bubiko bw'ivyandukuwe"
+  "copy-to-clipboard": "Koporora mu bubiko bw'ivyandukuwe",
+  "billing-field-name": "Nyene konti",
+  "billing-field-iban": "Konti IBAN",
+  "billing-field-bic": "Kode BIC"
 }

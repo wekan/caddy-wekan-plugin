@@ -2369,5 +2369,8 @@
   "board-view-group-overview": "მიმოხილვა",
   "board-view-group-communication": "კომუნიკაცია და კოდი",
   "copied": "დაკოპირდა!",
-  "copy-to-clipboard": "ბუფერში კოპირება"
+  "copy-to-clipboard": "ბუფერში კოპირება",
+  "billing-field-name": "ანგარიშის მფლობელი",
+  "billing-field-iban": "IBAN ანგარიშის ნომერი",
+  "billing-field-bic": "BIC კოდი"
 }

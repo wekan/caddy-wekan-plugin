@@ -2369,5 +2369,8 @@
   "board-view-group-overview": "Bista general",
   "board-view-group-communication": "Komunikashon i kódigo",
   "copied": "¡Copiado!",
-  "copy-to-clipboard": "Kopia na e portapapeles"
+  "copy-to-clipboard": "Kopia na e portapapeles",
+  "billing-field-name": "Doño di kuenta",
+  "billing-field-iban": "Número di kuenta IBAN",
+  "billing-field-bic": "Kódigo BIC"
 }
