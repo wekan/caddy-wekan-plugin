@@ -47,6 +47,10 @@ func TestCardDates(t *testing.T) {
 		}
 	}
 	_ = post(ann, "due", url.Values{"at": {"2099-12-30T17:00:00Z"}})
+	if _, html := get(t, ann, w.srv.URL+"/b/"+b.ID+"/"+b.Slug); !strings.Contains(html, `aria-label="Due: 2099-12-30`) {
+		t.Error("expected the accessible due date on the minicard")
+	}
+
 	var act bson.M
 	if w.db.Collection("activities").FindOne(ctx, bson.M{"cardId": c.ID, "activityType": "a-dueAt", "timeOldValue": bson.M{"$type": "date"}}).Decode(&act) != nil {
 		t.Error("a-dueAt with the date it replaced")
