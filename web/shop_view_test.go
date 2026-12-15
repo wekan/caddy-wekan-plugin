@@ -135,6 +135,12 @@ func TestShopSEPAPayload(t *testing.T) {
 			t.Errorf("invalid amount %s produced payload: %q", amount, got)
 		}
 	}
+	withoutBIC := maps.Clone(method)
+	delete(withoutBIC, "bic")
+	const noBIC = "BCD\n002\n1\nSCT\n\nFixture\nDE89370400440532013000\nEUR25.00\n\n\norder"
+	if got := shopSEPAPayload(withoutBIC, "25.00", "EUR", "order", ""); got != noBIC {
+		t.Fatalf("EPC payload without a BIC: %q", got)
+	}
 	broken := maps.Clone(method)
 	broken["name"] = "Some\tName"
 	if got := shopSEPAPayload(broken, "25.00", "EUR", "order", ""); got != "" {
@@ -735,6 +741,18 @@ func TestShopSettingsEditor(t *testing.T) {
 	clearBilling.Set("sepaName", "Invalid\tRecipient")
 	if res, _ = post(t, annClient, address, clearBilling); res.StatusCode != http.StatusBadRequest {
 		t.Fatalf("accepted SEPA recipient containing a control character: %d", res.StatusCode)
+	}
+	clearBilling.Set("sepaName", "Updated recipient")
+	clearBilling.Set("sepaBIC", "")
+	if res, page = post(t, annClient, address, clearBilling); res.StatusCode != http.StatusOK && res.StatusCode != http.StatusSeeOther {
+		t.Fatalf("save SEPA without a BIC: %d %s", res.StatusCode, page)
+	}
+	if err := w.db.Collection("boards").FindOne(ctx, bson.M{"_id": b.ID}).Decode(&board); err != nil {
+		t.Fatal(err)
+	}
+	_, noBIC := shopMethod(shopPaymentMethods(asM(board["shopSettings"])), "sepa")
+	if noBIC["bic"] != "" || noBIC["iban"] != "DE89370400440532013000" {
+		t.Fatal("clearing the BIC did not preserve the SEPA method")
 	}
 	for _, field := range []string{"sepaName", "sepaIBAN", "sepaBIC"} {
 		clearBilling.Set(field, "")
