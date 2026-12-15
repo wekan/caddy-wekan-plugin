@@ -2060,7 +2060,7 @@
     if .TableView
       section.table-view
         button.js-table-view-toggle-card-title-wrap(type="button", aria-pressed="false") {{t $.L "board-table-card-title-wrap-off"}}
-        a.js-table-view-toggle-swimlane-groups(href="{{.TableGroupURL}}", aria-pressed="{{.TableGrouped}}", up-follow, up-target=".board-wrapper", up-history="true") {{if .TableGrouped}}{{t $.L "board-table-group-by-swimlane-on"}}{{else}}{{t $.L "board-table-group-by-swimlane-off"}}{{end}}
+        a.js-table-view-toggle-swimlane-groups(href="{{.TableGroupURL}}", aria-pressed="{{.TableGrouped}}") {{if .TableGrouped}}{{t $.L "board-table-group-by-swimlane-on"}}{{else}}{{t $.L "board-table-group-by-swimlane-off"}}{{end}}
         table.my-cards-board-table.table-view-table
           thead
             tr
