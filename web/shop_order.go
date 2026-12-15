@@ -385,6 +385,20 @@ func (s *Server) saveShopOrder(w http.ResponseWriter, r *http.Request, shop *Boa
 	_, paypalMethod := shopMethod(shopPaymentMethods(settings), "paypal")
 	paypal := shopPayPalURL(strOf(paypalMethod["user"]), amount, currency)
 	payment := shopPaymentURL(strOf(method["url"]), amount, currency, id, reference)
+	for _, option := range []struct{ label, url string }{
+		{tr(lang, msg("billing-method-link")), payment},
+		{tr(lang, msg("billing-method-paypal")), paypal},
+	} {
+		if option.url != "" {
+			var details strings.Builder
+			details.WriteByte('\n')
+			writeShopOrderText(&details, option.label)
+			details.WriteByte('\n')
+			writeShopOrderText(&details, option.url)
+			details.WriteByte('\n')
+			card.Description += details.String()
+		}
+	}
 	receipt.Reference = reference
 	receipt.Payment, receipt.PaymentLabel = payment, strOf(method["label"])
 	receipt.PayPal, receipt.Instructions = paypal, instructions

@@ -360,7 +360,7 @@ func TestShopBoardView(t *testing.T) {
 		saved.Reference == "" || !strings.Contains(saved.Description, saved.Reference) {
 		t.Fatalf("incorrect saved line or reference: %+v, %q", line, saved.Reference)
 	}
-	for _, text := range []string{"    Invoice follows by email", "    Account fixture", "    Present your voucher", "    Thank you <buyer>", "    Shop Lane\n    Suite <2>", "    VAT-FIXTURE", "    Shop <issuer>", " 20.00 EUR", " 5.00 EUR", " 25.00 EUR", "+358 123", "    1 Delivery Lane\n    Second floor", "    ![literal]"} {
+	for _, text := range []string{"    https://pay.example.test/order?number=", "    https://paypal.me/TestSeller/25.00EUR", "    Invoice follows by email", "    Account fixture", "    Present your voucher", "    Thank you <buyer>", "    Shop Lane\n    Suite <2>", "    VAT-FIXTURE", "    Shop <issuer>", " 20.00 EUR", " 5.00 EUR", " 25.00 EUR", "+358 123", "    1 Delivery Lane\n    Second floor", "    ![literal]"} {
 		if !strings.Contains(saved.Description, text) {
 			t.Fatalf("order card lost %q", text)
 		}
