@@ -404,6 +404,7 @@ func (fr *fieldReader) externalFieldValues(card map[string]any, excluded map[str
 }
 
 func formatOrgMode(d extBoard) string {
+	sprints := exportSprintNames(d)
 	out := []string{"#+TITLE: " + orgOneLine(d.Board.Title), "#+TODO: TODO | DONE", ""}
 	titles := d.listTitles()
 	for _, i := range d.Items {
@@ -499,8 +500,8 @@ func formatOrgMode(d extBoard) string {
 				out = append(out, properties...)
 				out = append(out, "   :END:")
 			}
-			if i.Description != "" {
-				for _, l := range jsLines(i.Description) {
+			if description := appendExportSprint(i.Description, sprints[i.SprintID]); description != "" {
+				for _, l := range jsLines(description) {
 					if l != "" {
 						l = "   " + l
 					}
