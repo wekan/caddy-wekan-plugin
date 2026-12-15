@@ -106,8 +106,13 @@ func TestNotificationRecipientsIgnoreWatchersOnAnotherBoard(t *testing.T) {
 		t.Fatal(err)
 	}
 	setMember(t, w, board.ID, Member{UserID: watcher.ID, IsActive: true})
+	if _, err := w.db.Collection("boards").UpdateOne(ctx, bson.M{"_id": board.ID}, bson.M{
+		"$set": bson.M{"watchers": bson.A{bson.M{"userId": watcher.ID, "level": "tracking"}}},
+	}); err != nil {
+		t.Fatal(err)
+	}
 	for _, source := range []struct{ collection, field string }{
-		{"lists", "oldListId"}, {"cards", "cardId"},
+		{"lists", "oldListId"}, {"cards", "cardId"}, {"swimlanes", "oldSwimlaneId"},
 	} {
 		t.Run(source.field, func(t *testing.T) {
 			for _, boardID := range []string{"foreign", board.ID} {

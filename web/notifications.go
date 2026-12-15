@@ -53,6 +53,12 @@ func (s *Server) notificationRecipients(ctx context.Context, actorID string, a, 
 			scoped, watchers = addAll(scoped, ws...), addAll(watchers, ws...)
 		}
 	}
+	if id := str("oldSwimlaneId"); id != "" {
+		var lane bson.M
+		if s.db.Collection("swimlanes").FindOne(ctx, bson.M{"_id": eq(id), "boardId": eq(b.ID)}).Decode(&lane) == nil {
+			watchers = addAll(watchers, stringsOf(lane["watchers"])...)
+		}
+	}
 	var card bson.M
 	if removedCard != nil {
 		card = removedCard
