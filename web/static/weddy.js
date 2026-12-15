@@ -5881,13 +5881,45 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     }
   });
 
+  var cardDragScroll = new WeakMap();
+  function scrollDuringCardDrag(event) {
+    var card = event.target;
+    var state = cardDragScroll.get(card);
+    if (!state) {
+      state = { frame: null };
+      cardDragScroll.set(card, state);
+    }
+    state.x = event.client.x;
+    state.y = event.client.y;
+    if (state.frame !== null) return;
+
+    function scroll() {
+      state.frame = null;
+      var target = dropTarget(state.x, state.y, [card]);
+      if (!target) return;
+      var body = target.body;
+      while (body && (body.scrollHeight <= body.clientHeight ||
+          !/^(auto|scroll)$/.test(getComputedStyle(body).overflowY))) body = body.parentElement;
+      body = body || document.scrollingElement;
+      var bounds = body.getBoundingClientRect();
+      var top = Math.max(bounds.top, 0);
+      var bottom = Math.min(bounds.bottom, window.innerHeight);
+      var margin = Math.min(32, (bottom - top) / 2);
+      var delta = state.y < top + margin ? -10 : state.y > bottom - margin ? 10 : 0;
+      if (!delta) return;
+      var previous = body.scrollTop;
+      body.scrollTop += delta;
+      if (body.scrollTop !== previous) state.frame = requestAnimationFrame(scroll);
+    }
+    state.frame = requestAnimationFrame(scroll);
+  }
+
   if (window.interact) {
     interact.maxInteractions(Infinity); // MultiDrag: one interaction per pointer
     interact('.board-wrapper:not([data-card-drag="off"]) .js-minicard[data-card]').draggable({
       allowFrom: '.js-minicard:not(.card-handle-mode), .js-card-drag-handle',
       ignoreFrom: 'button, a, input, select, textarea, .minicard-checklist-items[data-sort-url]:not([data-sort-url=""]) .js-checklist-item',
       inertia: false,
-      autoScroll: true,
       listeners: {
         start: function (event) {
           dragging++;
@@ -5900,8 +5932,12 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
           t.style.transform = 'translate(' + x + 'px, ' + y + 'px)';
           t.setAttribute('data-x', x);
           t.setAttribute('data-y', y);
+          scrollDuringCardDrag(event);
         },
         end: function (event) {
+          var scroll = cardDragScroll.get(event.target);
+          if (scroll) cancelAnimationFrame(scroll.frame);
+          cardDragScroll.delete(event.target);
           event.target.setAttribute('data-dragged', '1');
           setTimeout(function () { event.target.removeAttribute('data-dragged'); }, 0);
           drop(event).then(function () {
