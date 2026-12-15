@@ -454,7 +454,8 @@ func (s *Server) activityReport(ctx context.Context, search string, page int64) 
 					p := plain(plan).(map[string]any)
 					body, _ := p["plan"].(map[string]any)
 					v, _ := safeInt(body["version"])
-					if p["compactReceiptVersion"] != nil || strOf(p["checksum"]) != sha256Hex(canonical(body)) || v != 1 ||
+					_, hasRecipients := body["recipients"].([]any)
+					if !hasRecipients || p["compactReceiptVersion"] != nil || strOf(p["checksum"]) != sha256Hex(canonical(body)) || v != 1 ||
 						strOf(body["activityId"]) != activityID || body["activityHash"] != row["activityHash"] || body["dispatchUserId"] != row["dispatchUserId"] {
 						item["status"] = "inconsistent"
 					} else {

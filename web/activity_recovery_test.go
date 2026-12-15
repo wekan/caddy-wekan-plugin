@@ -111,6 +111,20 @@ func TestActivityNotificationRecoveryControls(t *testing.T) {
 	if got := rows(report("reportchecksum1", 1))[0]; got["status"] != "inconsistent" || got["canRetry"] != false {
 		t.Fatalf("report with a checksum mismatch: %v", got)
 	}
+	var storedPlan bson.M
+	planSelector := bson.M{"_id": planIDFor("reportchecksum1")}
+	if err := w.db.Collection("activityNotificationPlans").FindOne(ctx, planSelector).Decode(&storedPlan); err != nil {
+		t.Fatal(err)
+	}
+	planBody := plain(storedPlan).(map[string]any)["plan"].(map[string]any)
+	delete(planBody, "recipients")
+	if _, err := w.db.Collection("activityNotificationPlans").UpdateOne(ctx, planSelector,
+		bson.M{"$set": bson.M{"plan": planBody, "checksum": sha256Hex(canonical(planBody))}}); err != nil {
+		t.Fatal(err)
+	}
+	if got := rows(report("reportchecksum1", 1))[0]; got["status"] != "inconsistent" || got["canRetry"] != false {
+		t.Fatalf("report with a plan missing the recipient list: %v", got)
+	}
 	intentWithChangedSnapshot := seed("reportsnapshot1", now, mail("reportsnapshot1"))
 	if _, err := w.db.Collection("activityNotificationIntents").UpdateOne(ctx,
 		bson.M{"_id": intentWithChangedSnapshot}, bson.M{"$set": bson.M{"activity.activityType": "moveCard"}}); err != nil {
