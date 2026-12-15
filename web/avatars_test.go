@@ -174,7 +174,7 @@ func TestMinicardCompleteAndAvatarBlock(t *testing.T) {
 		t.Error("negative: hidden by default")
 	}
 	_, _ = w.db.Collection("boards").UpdateOne(ctx, bson.M{"_id": b.ID}, bson.M{"$set": bson.M{"allowsDueCompleteOnMinicard": true}})
-	if _, html := get(t, c, w.srv.URL+"/b/"+b.ID+"/done"); !strings.Contains(html, "js-toggle-card-complete") {
+	if _, html := get(t, c, w.srv.URL+"/b/"+b.ID+"/done"); !strings.Contains(html, `aria-label="Mark as complete"`) {
 		t.Error("shown when Card Settings says so")
 	}
 	post := func(client *http.Client, v string) int {
