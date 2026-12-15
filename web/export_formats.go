@@ -947,6 +947,7 @@ var markdownChecklistText = regexp.MustCompile(`^([\s\p{Z}\x{FEFF}]*)([-*+][\s\p
 // formatMarkdownKanban is markdownKanbanFormat.js.
 func formatMarkdownKanban(d extBoard) string {
 	sprints := exportSprintNames(d)
+	oneLine := strings.NewReplacer("\r\n", " ", "\r", " ", "\n", " ")
 	releases := make(map[string]string, len(d.Releases))
 	for _, release := range d.Releases {
 		if id := strOf(release["_id"]); id != "" {
@@ -997,11 +998,11 @@ func formatMarkdownKanban(d extBoard) string {
 				}
 			}
 			if name := sprints[i.SprintID]; name != "" {
-				lines = append(lines, "  Sprint: "+jsCollapse(name, " ")+" <!-- wekan:sprint -->")
+				lines = append(lines, "  Sprint: "+oneLine.Replace(name)+" <!-- wekan:sprint -->")
 			}
 			for _, id := range i.MilestoneReleaseIDs {
 				if name := releases[id]; name != "" {
-					lines = append(lines, "  Release: "+jsCollapse(name, " ")+" <!-- wekan:release -->")
+					lines = append(lines, "  Release: "+oneLine.Replace(name)+" <!-- wekan:release -->")
 				}
 			}
 			for _, checklist := range i.Checklists {
