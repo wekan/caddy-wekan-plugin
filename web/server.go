@@ -1508,9 +1508,12 @@ func (s *Server) boardPage(w http.ResponseWriter, r *http.Request, u *User) {
 				StartAt, DueAt             *time.Time
 				LaneIndex                  int
 				ListID, LaneID             string
+				CanEditDates               bool
 				CanMove                    bool
 				GroupStart                 bool
 			}
+			data["TableStartEditable"] = s.boardAllows(r.Context(), b.ID, "allowsStartDate")
+			data["TableDueEditable"] = data["DueDateEnabled"]
 			query := r.URL.Query()
 			search := strings.TrimSpace(query.Get("tableSearch"))
 			needle := strings.ToLower(search)
@@ -1576,6 +1579,7 @@ func (s *Server) boardPage(w http.ResponseWriter, r *http.Request, u *User) {
 						}
 						row.ListID, row.LaneID = list.ID, lane.ID
 						row.CanMove = b.Writable(u, "write", nil) && b.WritableIn(r.Context(), s, u, "write", &card)
+						row.CanEditDates = u != nil && canSetBoardDates(b, u) && s.canSetCardDates(r.Context(), b, u, &card)
 						row.Members = names(card.Members, userNames)
 						row.Assignees = names(card.Assignees, userNames)
 						row.Labels = names(card.LabelIDs, labelNames)

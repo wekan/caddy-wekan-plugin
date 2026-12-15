@@ -2085,8 +2085,16 @@
                   a(href="/b/{{$.Board.ID}}/{{$.Board.Slug}}/{{.ID}}{{$.TableCardQuery}}", up-follow, up-target=".board-wrapper", up-history="true") {{.Title}}
                 td {{.List}}
                 td {{.Lane}}
-                td.table-view-secondary-column {{.Start}}
-                td.table-view-secondary-column {{.Due}}
+                td.table-view-secondary-column.table-view-date
+                  if and .CanEditDates $.TableStartEditable
+                    button.js-start-date(type="button", aria-label="{{t $.L `editCardStartDatePopup-title`}}", data-title="{{t $.L `editCardStartDatePopup-title`}}", data-url="/b/{{$.Board.ID}}/cards/{{.ID}}/dates/start", data-date="{{.Start}}", data-default-time="now") {{if .Start}}{{.Start}}{{else}}+{{end}}
+                  else
+                    | {{.Start}}
+                td.table-view-secondary-column.table-view-date
+                  if and .CanEditDates $.TableDueEditable
+                    button.js-due-date(type="button", aria-label="{{t $.L `editCardDueDatePopup-title`}}", data-title="{{t $.L `editCardDueDatePopup-title`}}", data-url="/b/{{$.Board.ID}}/cards/{{.ID}}/dates/due", data-date="{{.Due}}", data-default-time="17:00") {{if .Due}}{{.Due}}{{else}}+{{end}}
+                  else
+                    | {{.Due}}
                 td.table-view-secondary-column {{.Members}}
                 td.table-view-secondary-column {{.Assignees}}
                 td.table-view-secondary-column {{.Labels}}

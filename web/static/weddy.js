@@ -3464,7 +3464,7 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     var grip = pop.querySelector('.js-date-popup-resize');
     if (grip && grip.parentNode !== pop) pop.appendChild(grip);
     var action = new URL(actionPath, window.location.origin);
-    if (anchor && !document.querySelector('.board-wrapper > .js-card-details')) {
+    if (anchor && (el.closest('.table-view-date') || !document.querySelector('.board-wrapper > .js-card-details'))) {
       action.search = window.location.search;
       action.searchParams.set('returnBoard', '1');
     }
@@ -3560,7 +3560,7 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
   up.on('click', '.js-card-details .card-details-item .js-edit-date, .js-received-date, .js-start-date, .js-due-date, .js-end-date', function (event, el) {
     event.preventDefault();
     event.stopPropagation();
-    openDatePicker(el, el.getAttribute('data-default-time') || '12:00', el.closest('.js-minicard'));
+    openDatePicker(el, el.getAttribute('data-default-time') || '12:00', el.closest('.js-minicard, .table-view-date'));
   });
   up.on('change', '.js-pop-over form.edit-date .js-calendar-hour, .js-pop-over form.edit-date .js-calendar-minute', function (event, el) {
     var form = el.form;
