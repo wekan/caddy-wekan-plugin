@@ -736,6 +736,22 @@ func TestShopSettingsEditor(t *testing.T) {
 	if res, _ = post(t, annClient, address, clearBilling); res.StatusCode != http.StatusBadRequest {
 		t.Fatalf("accepted SEPA recipient containing a control character: %d", res.StatusCode)
 	}
+	for _, field := range []string{"sepaName", "sepaIBAN", "sepaBIC"} {
+		clearBilling.Set(field, "")
+	}
+	if res, page = post(t, annClient, address, clearBilling); res.StatusCode != http.StatusOK && res.StatusCode != http.StatusSeeOther {
+		t.Fatalf("remove SEPA: %d %s", res.StatusCode, page)
+	}
+	if err := w.db.Collection("boards").FindOne(ctx, bson.M{"_id": b.ID}).Decode(&board); err != nil {
+		t.Fatal(err)
+	}
+	remaining := shopPaymentMethods(asM(board["shopSettings"]))
+	if index, _ := shopEditableMethod(remaining, "sepa"); index >= 0 || len(remaining) != len(methods)-1 {
+		t.Fatal("clearing SEPA fields did not remove only the SEPA method")
+	}
+	if _, link := shopEditableMethod(remaining, "link"); link["url"] != "https://pay.example.test/revised" {
+		t.Fatal("clearing SEPA fields changed the saved payment link")
+	}
 
 }
 
