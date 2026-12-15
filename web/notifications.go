@@ -68,11 +68,11 @@ func (s *Server) notificationRecipients(ctx context.Context, actorID string, a, 
 		scoped, watchers = addAll(scoped, ws...), addAll(watchers, ws...)
 	}
 	mentioned, selfMention := false, false
-	if id := str("commentId"); id != "" {
+	if id := str("commentId"); id != "" && str("cardId") != "" {
 		var cm struct {
 			Text string `bson:"text"`
 		}
-		_ = s.db.Collection("card_comments").FindOne(ctx, bson.M{"_id": eq(id)}).Decode(&cm)
+		_ = s.db.Collection("card_comments").FindOne(ctx, bson.M{"_id": eq(id), "boardId": eq(b.ID), "cardId": eq(str("cardId"))}).Decode(&cm)
 		for _, m := range mentionPattern.FindAllStringSubmatch(cm.Text, -1) {
 			name := m[1]
 			if name == "" {
