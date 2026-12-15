@@ -246,15 +246,21 @@ func TestShopBoardView(t *testing.T) {
 		t.Fatalf("stock policy change created an order: count=%d, error=%v", count, err)
 	}
 	update("boards", b.ID, bson.M{"shopSettings.decrementStock": false})
-	update("boards", b.ID, bson.M{"shopSettings.billingIssuerAddress": "Updated invoicer address"})
-	if res, page = post(t, guest, orderURL, form); res.StatusCode != http.StatusConflict ||
-		!strings.Contains(page, tr("en", msg("shop-price-changed"))) {
-		t.Fatalf("checkout accepted an outdated invoicer address: %d %s", res.StatusCode, page)
+	for _, change := range []struct{ field, original, updated string }{
+		{"billingIssuerAddress", "Shop Lane\nSuite <2>", "Updated invoicer address"},
+		{"billingFooter", "Thank you <buyer>", "Updated receipt footer"},
+	} {
+		key := "shopSettings." + change.field
+		update("boards", b.ID, bson.M{key: change.updated})
+		if res, page = post(t, guest, orderURL, form); res.StatusCode != http.StatusConflict ||
+			!strings.Contains(page, tr("en", msg("shop-price-changed"))) {
+			t.Fatalf("checkout accepted an outdated %s: %d %s", change.field, res.StatusCode, page)
+		}
+		if count, err := w.db.Collection("cards").CountDocuments(ctx, bson.M{"_id": shopOrderID(b.ID, nonce[1])}); err != nil || count != 0 {
+			t.Fatalf("change to %s created an order: count=%d, error=%v", change.field, count, err)
+		}
+		update("boards", b.ID, bson.M{key: change.original})
 	}
-	if count, err := w.db.Collection("cards").CountDocuments(ctx, bson.M{"_id": shopOrderID(b.ID, nonce[1])}); err != nil || count != 0 {
-		t.Fatalf("billing change created an order: count=%d, error=%v", count, err)
-	}
-	update("boards", b.ID, bson.M{"shopSettings.billingIssuerAddress": "Shop Lane\nSuite <2>"})
 	var originalSettings struct {
 		ShopSettings struct {
 			PaymentMethods bson.A `bson:"paymentMethods"`
