@@ -25,6 +25,20 @@ func TestChecklistTextRejectsUnsafeSnapshotKeysBeforeWrite(t *testing.T) {
 	}
 }
 
+func TestChecklistTextRequiresItemIdentityBeforeWrite(t *testing.T) {
+	for _, before := range []bson.M{
+		{"title": "untitled"},
+		{"_id": ""},
+		{"_id": 123},
+	} {
+		for _, after := range []bson.M{nil, {"_id": "item"}} {
+			if err := writeChecklistTextItem(context.Background(), nil, before, after); err == nil {
+				t.Fatalf("accepted a snapshot without an item ID: %v", before)
+			}
+		}
+	}
+}
+
 func TestArchiveRejectsInvalidBatchBeforeFirstWrite(t *testing.T) {
 	var s Server
 	if err := s.archiveTemplateListCards(context.Background(), "user", "board", "list", true, time.Now(), []string{"card", "bad.id"}, "replay"); err == nil {
