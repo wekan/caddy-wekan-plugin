@@ -38,7 +38,7 @@ func TestMinicardDependencyBadge(t *testing.T) {
 	body(t, w.signIn(t, bobClient, "bob", "pw"))
 	url := w.srv.URL + "/b/" + rb.ID + "/mini"
 	_, html := get(t, annClient, url)
-	if strings.Count(html, "minicard-dependencies") != 2 ||
+	if strings.Count(html, `minicard-dependencies" role="img" aria-label="Dependencies: 1"`) != 2 ||
 		strings.Count(html, `style="color:#123456"`) != 2 ||
 		strings.Count(html, `class="badge-text">1</span>`) < 2 ||
 		strings.Count(html, "fa-chain") != 2 {
