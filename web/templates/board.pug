@@ -2400,9 +2400,9 @@
                                   span.badge-text {{$c.MinicardTextNoteCount}}
                             else if eq .Key "attachmentCount"
                               if $c.MinicardAttachmentCount
-                                .badge.minicard-attachment-count(title="{{t $.L `attachment-count`}}")
+                                .badge.minicard-attachment-count(role="img", aria-label="{{t $.L `attachment-count`}}: {{$c.MinicardAttachmentCount}}", title="{{t $.L `attachment-count`}}")
                                   span.badge-icon
-                                    i.fa.fa-paperclip
+                                    i.fa.fa-paperclip(aria-hidden="true")
                                   span.badge-text {{$c.MinicardAttachmentCount}}
                             else if eq .Key "attachments"
                               each name in $c.MinicardAttachmentNames
