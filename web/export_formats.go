@@ -991,18 +991,17 @@ func formatMarkdownKanban(d extBoard) string {
 				}
 			}
 			lines = append(lines, task)
-			notes := appendExportSprint(outlineCardBody(i), sprints[i.SprintID])
-			for _, id := range i.MilestoneReleaseIDs {
-				if name := releases[id]; name != "" {
-					if notes != "" {
-						notes += "\n"
-					}
-					notes += "Release: " + name
-				}
-			}
-			for _, dl := range strings.Split(notes, "\n") {
+			for _, dl := range strings.Split(outlineCardBody(i), "\n") {
 				if dl != "" {
 					lines = append(lines, "  "+markdownChecklistText.ReplaceAllString(dl, `${1}\${2}`))
+				}
+			}
+			if name := sprints[i.SprintID]; name != "" {
+				lines = append(lines, "  Sprint: "+jsCollapse(name, " ")+" <!-- wekan:sprint -->")
+			}
+			for _, id := range i.MilestoneReleaseIDs {
+				if name := releases[id]; name != "" {
+					lines = append(lines, "  Release: "+jsCollapse(name, " ")+" <!-- wekan:release -->")
 				}
 			}
 			for _, checklist := range i.Checklists {

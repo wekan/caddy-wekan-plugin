@@ -119,6 +119,8 @@ func markdownCardLine(text string, done bool) (title string, tags []any, due str
 // indented lines as its description.
 func parseMarkdownKanban(text string) (jsObject, error) {
 	tasks, unsupported := []any{}, []any{}
+	var sprints, releases []any
+	sprintSeen, releaseSeen := map[string]bool{}, map[string]bool{}
 	boardName, sawTitle := "Imported Markdown board", false
 	currentList := "Imported"
 	var current jsObject
@@ -165,6 +167,31 @@ func parseMarkdownKanban(text string) (jsObject, error) {
 		}
 		if current != nil && mdIndent.MatchString(line) {
 			body := jsTrim(line)
+			if raw, ok := strings.CutPrefix(body, "Sprint: "); ok {
+				if name, marked := strings.CutSuffix(raw, " <!-- wekan:sprint -->"); marked && name != "" {
+					current.set("todotxt_sprint", name)
+					tasks[len(tasks)-1] = current
+					if !sprintSeen[name] {
+						sprintSeen[name] = true
+						sprints = append(sprints, jsObject{{"recordId", name}, {"name", name}})
+					}
+					continue
+				}
+			}
+			if raw, ok := strings.CutPrefix(body, "Release: "); ok {
+				if name, marked := strings.CutSuffix(raw, " <!-- wekan:release -->"); marked && name != "" {
+					names, _ := jsGet(current, "todotxt_releases").([]string)
+					if !contains(names, name) {
+						current.set("todotxt_releases", append(names, name))
+						tasks[len(tasks)-1] = current
+					}
+					if !releaseSeen[name] {
+						releaseSeen[name] = true
+						releases = append(releases, jsObject{{"id", name}, {"name", name}, {"state", "planned"}, {"notes", ""}})
+					}
+					continue
+				}
+			}
 			if mdEscapedItem.MatchString(body) {
 				body = body[1:]
 			}
@@ -186,5 +213,12 @@ func parseMarkdownKanban(text string) (jsObject, error) {
 			unsupported = append(unsupported, importUnsupportedObj("/"+strconv.Itoa(n), "line matched no known markdown-kanban construct"))
 		}
 	}
-	return importDoc(boardName, uniqColumns(tasks), tasks, []any{}, unsupported), nil
+	doc := importDoc(boardName, uniqColumns(tasks), tasks, []any{}, unsupported)
+	if len(sprints) > 0 {
+		doc.set("markdown_sprints", sprints)
+	}
+	if len(releases) > 0 {
+		doc.set("markdown_releases", releases)
+	}
+	return doc, nil
 }

@@ -403,7 +403,7 @@ func (s *Server) importGeneral(ctx context.Context, u *User, doc any, source str
 			g.order = append(g.order, id)
 		}
 	}
-	if !people.OmitScrum && (source == "taiga" || source == "jira" || source == "openproject" || source == "gitlab" || source == "pivotal" || source == "linear" || source == "todotxt") {
+	if !people.OmitScrum && (source == "taiga" || source == "jira" || source == "openproject" || source == "gitlab" || source == "pivotal" || source == "linear" || source == "todotxt" || source == "markdown") {
 		if err := g.importExternalSprints(b.ID, doc); err != nil {
 			return nil, err
 		}
@@ -421,7 +421,7 @@ func (s *Server) importGeneral(ctx context.Context, u *User, doc any, source str
 			return nil, err
 		}
 	}
-	if !people.OmitScrum && (source == "jira" || source == "openproject" || source == "gitlab" || source == "asana" || source == "linear" || source == "todotxt") {
+	if !people.OmitScrum && (source == "jira" || source == "openproject" || source == "gitlab" || source == "asana" || source == "linear" || source == "todotxt" || source == "markdown") {
 		if err := g.importExternalReleases(b.ID, doc); err != nil {
 			return nil, err
 		}
@@ -743,7 +743,7 @@ func (g *generalImport) cards(b *Board, tasks []any, columns []string, doc any) 
 				card["scrum"] = scrum
 			}
 		}
-		if g.source == "todotxt" {
+		if g.source == "todotxt" || g.source == "markdown" {
 			scrum := bson.M{}
 			if id := g.sprints[strOf(jsGet(task, "todotxt_sprint"))]; id != "" {
 				scrum["sprintId"] = id
