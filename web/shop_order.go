@@ -355,6 +355,18 @@ func (s *Server) saveShopOrder(w http.ResponseWriter, r *http.Request, shop *Boa
 		writeShopOrderText(&description, receipt.Footer)
 		description.WriteByte('\n')
 	}
+	instructions := shopManualInstructions(settings, lang)
+	for _, instruction := range instructions {
+		description.WriteByte('\n')
+		writeShopOrderText(&description, instruction.Label)
+		description.WriteByte('\n')
+		if instruction.Name != "" {
+			writeShopOrderText(&description, instruction.Name)
+			description.WriteByte('\n')
+		}
+		writeShopOrderText(&description, instruction.Details)
+		description.WriteByte('\n')
+	}
 	number, err := s.nextCardNumber(ctx, boardID)
 	if err != nil {
 		http.Error(w, "Could not save order", http.StatusServiceUnavailable)
@@ -372,7 +384,6 @@ func (s *Server) saveShopOrder(w http.ResponseWriter, r *http.Request, shop *Boa
 	_, method := shopMethod(shopPaymentMethods(settings), "link")
 	_, paypalMethod := shopMethod(shopPaymentMethods(settings), "paypal")
 	paypal := shopPayPalURL(strOf(paypalMethod["user"]), amount, currency)
-	instructions := shopManualInstructions(settings, lang)
 	payment := shopPaymentURL(strOf(method["url"]), amount, currency, id, reference)
 	receipt.Reference = reference
 	receipt.Payment, receipt.PaymentLabel = payment, strOf(method["label"])
