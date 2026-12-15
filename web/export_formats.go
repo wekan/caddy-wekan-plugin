@@ -270,7 +270,7 @@ func (s *Server) collectExternal(ctx context.Context, b *Board, u *User, format 
 		out.Board.Labels = nil
 	}
 	planning := want.has("scrum") && slices.Contains([]string{
-		"pivotal", "linear", "openproject", "gitlab", "taiga", "jira", "asana", "deck", "kanboard", "zenkit",
+		"pivotal", "linear", "openproject", "gitlab", "taiga", "jira", "asana", "deck", "kanboard", "zenkit", "trello",
 	}, format)
 	if planning {
 		filter := bson.M{"boardId": eq(b.ID), "state": bson.M{"$ne": "cancelled"}}
