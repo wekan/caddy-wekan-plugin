@@ -161,7 +161,8 @@ func parseOrgMode(text string) (jsObject, error) {
 		h.title = jsTrim(rest)
 	}
 
-	readBody := func(h *orgNode, at string) (dates map[string]string, checkboxes []any, description string) {
+	scrum := textPlanning{sprintSeen: map[string]bool{}, releaseSeen: map[string]bool{}}
+	readBody := func(h *orgNode, at string, task *jsObject) (dates map[string]string, checkboxes []any, description string) {
 		dates = map[string]string{}
 		var text []string
 		drawer := ""
@@ -181,6 +182,9 @@ func parseOrgMode(text string) (jsObject, error) {
 			}
 			if m := orgDrawer.FindStringSubmatch(trimmed); m != nil {
 				drawer = strings.ToUpper(m[1])
+				continue
+			}
+			if strings.HasPrefix(line, "   ") && scrum.readLine(trimmed, task) {
 				continue
 			}
 			if len(text) == 0 && len(checkboxes) == 0 && orgPlanning.MatchString(trimmed) {
@@ -256,7 +260,8 @@ func parseOrgMode(text string) (jsObject, error) {
 		}
 		for _, c := range list.children {
 			at := "/line/" + strconv.Itoa(c.line)
-			dates, boxes, description := readBody(c, at)
+			t := jsObject{}
+			dates, boxes, description := readBody(c, at, &t)
 			checklists := []any{}
 			items := append([]any{}, boxes...)
 			for _, k := range c.children {
@@ -292,7 +297,6 @@ func parseOrgMode(text string) (jsObject, error) {
 			if c.done {
 				tags = append(tags, "done")
 			}
-			t := jsObject{}
 			t.set("title", jsOr(c.title, "Imported heading"))
 			t.set("description", description)
 			t.set("column_name", name)
@@ -315,5 +319,7 @@ func parseOrgMode(text string) (jsObject, error) {
 		o.set("title", c)
 		cols = append(cols, o)
 	}
-	return importDoc(jsOr(title, "Imported Org outline"), cols, tasks, []any{}, unsupported), nil
+	doc := importDoc(jsOr(title, "Imported Org outline"), cols, tasks, []any{}, unsupported)
+	scrum.addTo(&doc, "orgmode")
+	return doc, nil
 }
