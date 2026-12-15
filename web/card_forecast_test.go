@@ -102,7 +102,7 @@ func TestMinicardForecast(t *testing.T) {
 	if _, err := w.db.Collection("boards").UpdateOne(ctx, bson.M{"_id": b.ID}, bson.M{"$set": bson.M{"allowsForecastOnMinicard": true}}); err != nil {
 		t.Fatal(err)
 	}
-	if html := page(); !strings.Contains(html, `js-minicard-forecast" title="50 % by `) {
+	if html := page(); !strings.Contains(html, `js-minicard-forecast" role="img" aria-label="50 % by `) {
 		t.Fatal("forecast badge or tooltip is missing")
 	}
 	if _, err := cards.DeleteOne(ctx, bson.M{"_id": "forecastSample5"}); err != nil {
