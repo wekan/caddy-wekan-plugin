@@ -207,6 +207,7 @@ func twWords(v any) []any {
 }
 
 func parseTaskwarrior(text string) (jsObject, error) {
+	planning := textPlanning{sprintSeen: map[string]bool{}, releaseSeen: map[string]bool{}}
 	source := jsTrim(text)
 	var tasks []any
 	switch {
@@ -322,7 +323,13 @@ func parseTaskwarrior(text string) (jsObject, error) {
 		if d, ok := jsGet(obj, "wekandescription").(string); ok {
 			desc = d
 		}
-		t.set("description", desc)
+		var kept []string
+		for _, line := range strings.Split(desc, "\n") {
+			if !planning.readLine(strings.TrimSuffix(line, "\r"), &t) {
+				kept = append(kept, line)
+			}
+		}
+		t.set("description", strings.Join(kept, "\n"))
 		t.set("column_name", column)
 		t.set("swimlane_name", "Default")
 		t.set("tags", tags)
@@ -346,5 +353,7 @@ func parseTaskwarrior(text string) (jsObject, error) {
 		}
 		normalized = append(normalized, t)
 	}
-	return importDoc("Imported Taskwarrior", uniqColumns(normalized), normalized, []any{}, unsupported), nil
+	doc := importDoc("Imported Taskwarrior", uniqColumns(normalized), normalized, []any{}, unsupported)
+	planning.addTo(&doc, "taskwarrior")
+	return doc, nil
 }

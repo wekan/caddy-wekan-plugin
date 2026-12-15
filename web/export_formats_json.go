@@ -112,7 +112,7 @@ type twTask struct {
 
 // formatTaskwarrior is taskwarriorFormat.js: `task import` JSON.
 func formatTaskwarrior(d extBoard) string {
-	sprints := exportSprintNames(d)
+	planning := exportTextPlanning(d)
 	tasks := []twTask{}
 	blockers := externalBlockers(d.Items)
 	for _, i := range d.Items {
@@ -172,7 +172,12 @@ func formatTaskwarrior(d extBoard) string {
 			}
 			t.WekanDescription += field.Key + ": " + text
 		}
-		t.WekanDescription = appendExportSprint(t.WekanDescription, sprints[i.SprintID])
+		if lines := planning(i); len(lines) > 0 {
+			if t.WekanDescription != "" {
+				t.WekanDescription += "\n"
+			}
+			t.WekanDescription += strings.Join(lines, "\n")
+		}
 		if done {
 			t.End = compactDate(i.EndAt)
 		}
