@@ -229,6 +229,29 @@ func kanriCardColor(v any) (string, bool) {
 }
 
 func parseKanri(data any) (jsObject, error) {
+	doc, err := parseKanriDocument(data)
+	if err != nil {
+		return nil, err
+	}
+	planning := textPlanning{sprintSeen: map[string]bool{}, releaseSeen: map[string]bool{}}
+	tasks := jsGet(doc, "tasks").([]any)
+	for index, row := range tasks {
+		task := row.(jsObject)
+		description := strOf(jsGet(task, "description"))
+		var kept []string
+		for _, line := range strings.Split(description, "\n") {
+			if !planning.readLine(strings.TrimSuffix(line, "\r"), &task) {
+				kept = append(kept, line)
+			}
+		}
+		task.set("description", strings.Join(kept, "\n"))
+		tasks[index] = task
+	}
+	planning.addTo(&doc, "kanri")
+	return doc, nil
+}
+
+func parseKanriDocument(data any) (jsObject, error) {
 	obj, ok := data.(jsObject)
 	if !ok {
 		return nil, errors.New("Kanri export must be a JSON object")

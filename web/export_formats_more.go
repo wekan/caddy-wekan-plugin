@@ -665,7 +665,7 @@ type kanriBoard struct {
 // formatKanri is WeKan's: a Kanri single-board export, what its Partial
 // import reads. One JSON document.
 func formatKanri(d extBoard, now time.Time) []byte {
-	sprints := exportSprintNames(d)
+	planning := exportTextPlanning(d)
 	labels := map[string]Label{}
 	for _, l := range d.Board.Labels {
 		if jsTrim(l.Name) != "" {
@@ -723,7 +723,14 @@ func formatKanri(d extBoard, now time.Time) []byte {
 		if color == "" {
 			color = "bg-elevation-2"
 		}
-		c := kanriCard{ID: i.CardID, Name: name, Description: appendExportSprint(outlineCardBody(i), sprints[i.SprintID]), Color: color, Tasks: []kanriTask{}, Tags: tags}
+		description := outlineCardBody(i)
+		if lines := planning(i); len(lines) > 0 {
+			if description != "" {
+				description += "\n"
+			}
+			description += strings.Join(lines, "\n")
+		}
+		c := kanriCard{ID: i.CardID, Name: name, Description: description, Color: color, Tasks: []kanriTask{}, Tags: tags}
 		if i.DueAt != "" {
 			due := i.DueAt
 			c.DueDate, c.IsDueDateCompleted = &due, i.DueComplete
