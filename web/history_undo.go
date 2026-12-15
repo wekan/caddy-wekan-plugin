@@ -1709,8 +1709,12 @@ func (s *Server) replayChecklistItemPosition(ctx context.Context, u *User, row m
 	if err != nil {
 		return false, err
 	}
-	positions := make([]bson.M, 0, 2)
-	for _, side := range []string{"previousContent", "newContent"} {
+	type position struct {
+		cardID, checklistID string
+		sort                float64
+	}
+	var positions [2]position
+	for index, side := range [2]string{"previousContent", "newContent"} {
 		snapshot, _ := row[side].(map[string]any)
 		location, _ := snapshot["value"].(map[string]any)
 		cardID, checklistID := docString(location, "cardId"), docString(location, "checklistId")
@@ -1729,16 +1733,16 @@ func (s *Server) replayChecklistItemPosition(ctx context.Context, u *User, row m
 		if !board.WritableIn(ctx, s, u, "write", &card) {
 			return false, &methodError{"not-authorized", "You cannot change both checklists."}
 		}
-		positions = append(positions, bson.M{"cardId": cardID, "checklistId": checklistID, "sort": sort})
+		positions[index] = position{cardID: cardID, checklistID: checklistID, sort: sort}
 	}
 	from, to := positions[0], positions[1]
 	if direction == "undo" {
 		from, to = to, from
 	}
 	filter := bson.M{"_id": eq(docString(row, "entityId")), "boardId": bson.M{"$in": bson.A{queryText(boardID), nil}},
-		"cardId": eq(docString(from, "cardId")), "checklistId": eq(docString(from, "checklistId")), "sort": from["sort"]}
-	to["modifiedAt"] = time.Now().UTC()
-	result, err := s.db.Collection("checklistItems").UpdateOne(ctx, filter, bson.M{"$set": to})
+		"cardId": eq(from.cardID), "checklistId": eq(from.checklistID), "sort": from.sort}
+	update := bson.M{"cardId": to.cardID, "checklistId": to.checklistID, "sort": to.sort, "modifiedAt": time.Now().UTC()}
+	result, err := s.db.Collection("checklistItems").UpdateOne(ctx, filter, bson.M{"$set": update})
 	return err == nil && result.ModifiedCount == 1, err
 }
 
