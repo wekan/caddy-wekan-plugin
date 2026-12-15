@@ -127,6 +127,7 @@ func (s *Server) shopSettingsPage(w http.ResponseWriter, r *http.Request, u *Use
 		return
 	}
 	linkIndex, linkMethod := shopEditableMethod(shopPaymentMethods(settings), "link")
+	linkEnabled := linkIndex < 0 || asM(shopPaymentMethods(settings)[linkIndex])["enabled"] != false
 	var manual []map[string]string
 	for _, option := range shopManualMethods {
 		_, stored := shopEditableMethod(shopPaymentMethods(settings), option.Kind)
@@ -270,6 +271,9 @@ func (s *Server) shopSettingsPage(w http.ResponseWriter, r *http.Request, u *Use
 				http.Error(w, "Invalid Shop payment link", http.StatusBadRequest)
 				return
 			}
+			if r.PostForm.Has("paymentLinkEnabledPresent") {
+				linkEnabled = r.PostForm.Get("paymentLinkEnabled") == "1"
+			}
 			methods := slices.Clone(shopPaymentMethods(settings))
 			if linkIndex >= 0 {
 				if link == "" {
@@ -277,6 +281,7 @@ func (s *Server) shopSettingsPage(w http.ResponseWriter, r *http.Request, u *Use
 				} else {
 					entry := asM(methods[linkIndex])
 					entry["method"] = bson.M{"type": "link", "url": link, "label": label}
+					entry["enabled"] = linkEnabled
 					methods[linkIndex] = entry
 				}
 			} else if link != "" {
@@ -284,7 +289,7 @@ func (s *Server) shopSettingsPage(w http.ResponseWriter, r *http.Request, u *Use
 					http.Error(w, "Too many Shop payment methods", http.StatusBadRequest)
 					return
 				}
-				methods = append(methods, bson.M{"id": randomID(), "enabled": true,
+				methods = append(methods, bson.M{"id": randomID(), "enabled": linkEnabled,
 					"method": bson.M{"type": "link", "url": link, "label": label}})
 			}
 			set["shopSettings.paymentMethods"] = methods
@@ -406,7 +411,7 @@ func (s *Server) shopSettingsPage(w http.ResponseWriter, r *http.Request, u *Use
 		"ManualMethods":     manual,
 		"PayPalUser":        strOf(paypal["user"]),
 		"References":        references, "PaymentLink": strOf(linkMethod["url"]),
-		"PaymentLinkLabel": strOf(linkMethod["label"]),
+		"PaymentLinkLabel": strOf(linkMethod["label"]), "PaymentLinkEnabled": linkEnabled,
 		"DecrementStock":   settings["decrementStock"] != false,
 		"PricesIncludeVAT": settings["pricesIncludeVat"] != false, "VATPercent": float64(shopVATRate(settings)) / 100,
 		"PublicDefault": st.defaultView("public") == "board-view-shop", "Shop": shopLocation(b, "", ""),

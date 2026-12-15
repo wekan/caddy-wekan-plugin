@@ -602,6 +602,25 @@ func TestShopSettingsEditor(t *testing.T) {
 		t.Fatal("disabled payment link was not updated in place")
 	}
 
+	clearBilling.Set("paymentLinkEnabledPresent", "1")
+	for _, enabled := range []bool{true, false} {
+		if enabled {
+			clearBilling.Set("paymentLinkEnabled", "1")
+		} else {
+			clearBilling.Del("paymentLinkEnabled")
+		}
+		if res, page = post(t, annClient, address, clearBilling); res.StatusCode != http.StatusOK && res.StatusCode != http.StatusSeeOther {
+			t.Fatalf("toggle payment link: %d %s", res.StatusCode, page)
+		}
+		if err := w.db.Collection("boards").FindOne(ctx, bson.M{"_id": b.ID}).Decode(&board); err != nil {
+			t.Fatal(err)
+		}
+		index, _ := shopMethod(shopPaymentMethods(asM(board["shopSettings"])), "link")
+		if (index >= 0) != enabled {
+			t.Fatalf("payment link availability did not change to %v", enabled)
+		}
+	}
+
 }
 
 func TestShopDestinationVisibility(t *testing.T) {

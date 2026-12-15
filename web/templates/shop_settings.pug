@@ -102,6 +102,11 @@
           | {{t $.L "billing-field-label"}}
           input(type="text", name="paymentLinkLabel", maxlength="200", value="{{.PaymentLinkLabel}}")
       p
+        input(type="hidden", name="paymentLinkEnabledPresent", value="1")
+        label
+          | <input type="checkbox" name="paymentLinkEnabled" value="1" {{if .PaymentLinkEnabled}}checked{{end}}>
+          | {{t $.L "billing-method-link"}} — {{t $.L "active"}}
+      p
         label
           | {{t $.L "billing-field-paypal-user"}}
           input(type="text", name="paypalUser", maxlength="20", pattern="[A-Za-z0-9]{1,20}", value="{{.PayPalUser}}")
