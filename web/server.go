@@ -1629,6 +1629,7 @@ func (s *Server) boardPage(w http.ResponseWriter, r *http.Request, u *User) {
 				data["CardSpentOvertime"], _ = rawCard["isOvertime"].(bool)
 			}
 			fillCardExtras(&c, rawCard)
+			data["CardColor"] = c.Color
 			dates := s.cardDates(r.Context(), b.ID, rawCard)
 			if !guest && boardFlag(rawBoard, "allowsForecastOnCard", true) && rawCard["deletedAt"] == nil {
 				site := s.findDoc(r.Context(), "settings", bson.M{})

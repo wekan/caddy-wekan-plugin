@@ -1531,7 +1531,7 @@
         form.js-card-color-form(method="post", action="/b/{{.Board.ID}}/cards/{{.Card.ID}}/color", up-submit, up-target=".board-wrapper")
           label
             | {{t $.L "setCardColorPopup-title"}}
-            select(name="color")
+            select(name="color", data-current="{{.CardColor}}")
               option(value="green") {{t $.L "color-green"}}
               option(value="yellow") {{t $.L "color-yellow"}}
               option(value="orange") {{t $.L "color-orange"}}

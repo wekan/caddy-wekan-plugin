@@ -4859,6 +4859,10 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
   up.on('click', '.js-set-card-color', function (event) {
     event.preventDefault();
     openPopOverFrom('card-color', 'card-actions');
+    var picker = document.querySelector('.js-pop-over .js-card-color-form select[name="color"]');
+    if (picker && Array.from(picker.options).some(function (option) { return option.value === picker.dataset.current; })) {
+      picker.value = picker.dataset.current;
+    }
   });
   up.on('submit', '.js-card-color-form', function (event, form) {
     event.preventDefault();
