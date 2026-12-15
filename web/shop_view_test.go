@@ -605,13 +605,17 @@ func TestShopSettingsEditor(t *testing.T) {
 	clearBilling.Set("paymentLinkEnabledPresent", "1")
 	clearBilling.Set("paypalEnabledPresent", "1")
 	clearBilling.Set("paypalUser", "TestSeller")
+	clearBilling.Set("cashDetails", "Pay at pickup")
+	clearBilling.Set("cashDetailsEnabledPresent", "1")
 	for _, enabled := range []bool{true, false} {
 		if enabled {
 			clearBilling.Set("paymentLinkEnabled", "1")
 			clearBilling.Set("paypalEnabled", "1")
+			clearBilling.Set("cashDetailsEnabled", "1")
 		} else {
 			clearBilling.Del("paymentLinkEnabled")
 			clearBilling.Del("paypalEnabled")
+			clearBilling.Del("cashDetailsEnabled")
 		}
 		if res, page = post(t, annClient, address, clearBilling); res.StatusCode != http.StatusOK && res.StatusCode != http.StatusSeeOther {
 			t.Fatalf("toggle payment link: %d %s", res.StatusCode, page)
@@ -628,6 +632,11 @@ func TestShopSettingsEditor(t *testing.T) {
 		_, paypal := shopEditableMethod(methods, "paypal")
 		if (index >= 0) != enabled || paypal["user"] != "TestSeller" {
 			t.Fatalf("PayPal.Me availability or recipient incorrect after setting enabled to %v", enabled)
+		}
+		index, _ = shopMethod(methods, "cash")
+		_, cash := shopEditableMethod(methods, "cash")
+		if (index >= 0) != enabled || cash["details"] != "Pay at pickup" {
+			t.Fatalf("cash availability or instructions incorrect after setting enabled to %v", enabled)
 		}
 
 	}

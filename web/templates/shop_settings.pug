@@ -118,6 +118,11 @@
       each method in .ManualMethods
         fieldset
           legend {{t $.L .Label}}
+          p
+            input(type="hidden", name="{{.Field}}EnabledPresent", value="1")
+            label
+              | <input type="checkbox" name="{{.Field}}Enabled" value="1" {{if .Enabled}}checked{{end}}>
+              | {{t $.L "active"}}
           if eq .Field "bankDetails"
             p
               label

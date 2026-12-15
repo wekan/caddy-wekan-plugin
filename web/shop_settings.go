@@ -128,11 +128,12 @@ func (s *Server) shopSettingsPage(w http.ResponseWriter, r *http.Request, u *Use
 	}
 	linkIndex, linkMethod := shopEditableMethod(shopPaymentMethods(settings), "link")
 	linkEnabled := linkIndex < 0 || asM(shopPaymentMethods(settings)[linkIndex])["enabled"] != false
-	var manual []map[string]string
+	var manual []map[string]any
 	for _, option := range shopManualMethods {
-		_, stored := shopEditableMethod(shopPaymentMethods(settings), option.Kind)
-		manual = append(manual, map[string]string{"Label": option.Label, "Field": option.Field,
-			"Name": strOf(stored["name"]), "OtherLabel": strOf(stored["label"]), "Details": strOf(stored["details"])})
+		index, stored := shopEditableMethod(shopPaymentMethods(settings), option.Kind)
+		manual = append(manual, map[string]any{"Label": option.Label, "Field": option.Field,
+			"Enabled": index < 0 || asM(shopPaymentMethods(settings)[index])["enabled"] != false,
+			"Name":    strOf(stored["name"]), "OtherLabel": strOf(stored["label"]), "Details": strOf(stored["details"])})
 	}
 	paypalIndex, paypal := shopEditableMethod(shopPaymentMethods(settings), "paypal")
 	paypalEnabled := paypalIndex < 0 || asM(shopPaymentMethods(settings)[paypalIndex])["enabled"] != false
@@ -319,6 +320,10 @@ func (s *Server) shopSettingsPage(w http.ResponseWriter, r *http.Request, u *Use
 				methods = slices.Clone(shopPaymentMethods(settings))
 			}
 			index, _ := shopEditableMethod(methods, option.Kind)
+			enabled := index < 0 || asM(methods[index])["enabled"] != false
+			if r.PostForm.Has(option.Field + "EnabledPresent") {
+				enabled = r.PostForm.Get(option.Field+"Enabled") == "1"
+			}
 			method := bson.M{"type": option.Kind, "details": details}
 			if option.Kind == "bank-transfer" {
 				method["name"] = name
@@ -332,13 +337,14 @@ func (s *Server) shopSettingsPage(w http.ResponseWriter, r *http.Request, u *Use
 			case details != "" && index >= 0:
 				entry := asM(methods[index])
 				entry["method"] = method
+				entry["enabled"] = enabled
 				methods[index] = entry
 			case details != "":
 				if len(methods) >= 20 {
 					http.Error(w, "Too many Shop payment methods", http.StatusBadRequest)
 					return
 				}
-				methods = append(methods, bson.M{"id": randomID(), "enabled": true,
+				methods = append(methods, bson.M{"id": randomID(), "enabled": enabled,
 					"method": method})
 			}
 			set["shopSettings.paymentMethods"] = methods
