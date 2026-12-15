@@ -397,6 +397,8 @@ func TestShopBoardView(t *testing.T) {
 		t.Fatalf("checkout reload after payment changes: %d %s", res.StatusCode, page)
 	}
 	form["quote"] = []string{quote[1]}
+	qrSource := regexp.MustCompile(`src="(data:image/png;base64,[^"]+)"`)
+	var originalQR string
 	for attempt := 0; attempt < 2; attempt++ {
 		if res, page = post(t, guest, orderURL, form); res.StatusCode != http.StatusCreated || !strings.Contains(page, "https://pay.example.test/order?number=") ||
 			!strings.Contains(page, "Thank you &lt;buyer&gt;") || !strings.Contains(page, "Suite &lt;2&gt;") || !strings.Contains(page, "VAT-FIXTURE") || !strings.Contains(page, "Shop &lt;issuer&gt;") || !strings.Contains(page, "20.00 EUR") || !strings.Contains(page, " 5.00 EUR") || !strings.Contains(page, "Pay &lt;online&gt;") || !strings.Contains(page, "amount=25.00&amp;currency=EUR&amp;reference=RF") ||
@@ -404,11 +406,19 @@ func TestShopBoardView(t *testing.T) {
 			!strings.Contains(page, "DE89370400440532013000") || !strings.Contains(page, "COBADEFF") || !strings.Contains(page, "Invoice follows by email") || !strings.Contains(page, "Pay at pickup") || !strings.Contains(page, "Store credit") || !strings.Contains(page, "Present your voucher") || !strings.Contains(page, "https://paypal.me/TestSeller/25.00EUR") || !regexp.MustCompile(`(?s)<section class="shop-payment-instructions">\s*<h2>SEPA</h2>[^<]*<p>SEPA fixture recipient</p>\s*<pre>[^<]+</pre>\s*<img[^>]+src="data:image/png;base64,iVBORw0KGgo`).MatchString(page) {
 			t.Fatalf("order submission: %d %s", res.StatusCode, page)
 		}
+		qr := qrSource.FindString(page)
 		if attempt == 0 {
+			originalQR = qr
+			withoutSEPA := slices.DeleteFunc(slices.Clone(originalSettings.ShopSettings.PaymentMethods), func(raw any) bool {
+				return asM(asM(raw)["method"])["type"] == "sepa"
+			})
+			update("boards", b.ID, bson.M{"shopSettings.paymentMethods": withoutSEPA})
 			update("boards", b.ID, bson.M{
 				"shopSettings.billingIssuerName": "Changed issuer", "shopSettings.billingIssuerVATID": "CHANGED-ID",
 				"shopSettings.billingIssuerAddress": "Changed address", "shopSettings.billingFooter": "Changed footer",
 			})
+		} else if qr == "" || qr != originalQR {
+			t.Fatal("replayed receipt changed the original SEPA QR image")
 		} else if strings.Contains(page, "Changed footer") {
 			t.Fatal("order retry rendered the current footer instead of the saved receipt")
 		}
