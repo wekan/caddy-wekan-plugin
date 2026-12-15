@@ -54,6 +54,15 @@ func TestAdminAttachmentSettings(t *testing.T) {
 	if cfg["filesystem"].(map[string]any)["path"] != "custom/attachments" || cfg["gridfs"].(map[string]any)["write"] != false {
 		t.Fatalf("local storage settings were not saved: %v", cfg)
 	}
+	if code := call(t, "PUT", url, at, `{"storageConfig":{}}`, &doc); code != 200 {
+		t.Fatalf("empty storage configuration update: %d", code)
+	}
+	cfg = doc["storageConfig"].(map[string]any)
+	if cfg["filesystem"].(map[string]any)["path"] != "custom/attachments" ||
+		cfg["gridfs"].(map[string]any)["write"] != false ||
+		cfg["s3"].(map[string]any)["secretAccessKeySet"] != true {
+		t.Fatal("empty storage configuration update removed existing settings")
+	}
 	for _, bad := range []string{`{"$where":"1"}`, `{"limitSettings":{"avatarsUploadBlocked":"yes"}}`, `{"defaultStorage":"ftp"}`,
 		`{"storageConfig":{"dropbox":{}}}`, `{"storageConfig":{"gridfs":{"path":"custom"}}}`,
 		`{"storageConfig":{"filesystem":{"bucket":"custom"}}}`, `{"storageConfig":{"filesystem":{"path":false}}}`,

@@ -236,35 +236,18 @@ func (s *Server) apiPutAttachmentSettings(w http.ResponseWriter, r *http.Request
 		apiError(w, http.StatusInternalServerError, err.Error())
 		return
 	}
-	var existing bson.M
-	_ = s.db.Collection("attachmentStorageSettings").FindOne(ctx, bson.M{}).Decode(&existing)
-	prev, _ := plain(existing).(map[string]any)
-	// storageConfig: the providers given, merged over the stored ones; a
-	// cloud secret left blank keeps the stored one.
-	if cfg := asM(clean["storageConfig"]); len(cfg) > 0 {
-		prevCfg, _ := prev["storageConfig"].(map[string]any)
-		merged := bson.M{}
-		for k, v := range prevCfg {
-			merged[k] = v
-		}
-		for provider, v := range cfg {
-			incoming := v.(bson.M)
-			prevP, _ := prevCfg[provider].(map[string]any)
-			p := bson.M{}
-			for k, v := range prevP {
-				p[k] = v
-			}
-			for k, v := range incoming {
-				p[k] = v
-			}
-			for _, f := range storageSecretFields[provider] {
-				if s, _ := incoming[f].(string); s == "" {
-					p[f], _ = prevP[f].(string)
+	// Write each submitted provider field directly so concurrent changes to
+	// other fields survive. An empty secret leaves the stored value alone.
+	if cfg := asM(clean["storageConfig"]); cfg != nil {
+		delete(clean, "storageConfig")
+		for provider, values := range cfg {
+			for field, value := range values.(bson.M) {
+				if value == "" && slices.Contains(storageSecretFields[provider], field) {
+					continue
 				}
+				clean["storageConfig."+provider+"."+field] = value
 			}
-			merged[provider] = p
 		}
-		clean["storageConfig"] = merged
 	}
 	clean["updatedBy"], clean["updatedAt"] = u.ID, time.Now().UTC()
 	if _, err := s.db.Collection("attachmentStorageSettings").UpdateOne(ctx, bson.M{}, bson.M{"$set": clean}, options.UpdateOne().SetUpsert(true)); err != nil {
