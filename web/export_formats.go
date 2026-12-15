@@ -271,7 +271,7 @@ func (s *Server) collectExternal(ctx context.Context, b *Board, u *User, format 
 	}
 	planning := want.has("scrum") && slices.Contains([]string{
 		"pivotal", "linear", "openproject", "gitlab", "taiga", "jira", "asana", "deck", "kanboard", "zenkit", "trello", "trellozip",
-		"github", "gitea", "forgejo",
+		"github", "gitea", "forgejo", "markdown",
 	}, format)
 	if planning {
 		filter := bson.M{"boardId": eq(b.ID), "state": bson.M{"$ne": "cancelled"}}
@@ -945,6 +945,7 @@ var markdownChecklistText = regexp.MustCompile(`^([\s\p{Z}\x{FEFF}]*)([-*+][\s\p
 
 // formatMarkdownKanban is markdownKanbanFormat.js.
 func formatMarkdownKanban(d extBoard) string {
+	sprints := exportSprintNames(d)
 	title := d.Board.Title
 	if title == "" {
 		title = "Imported board"
@@ -983,7 +984,7 @@ func formatMarkdownKanban(d extBoard) string {
 				}
 			}
 			lines = append(lines, task)
-			for _, dl := range strings.Split(outlineCardBody(i), "\n") {
+			for _, dl := range strings.Split(appendExportSprint(outlineCardBody(i), sprints[i.SprintID]), "\n") {
 				if dl != "" {
 					lines = append(lines, "  "+markdownChecklistText.ReplaceAllString(dl, `${1}\${2}`))
 				}
