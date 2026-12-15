@@ -96,6 +96,36 @@ func TestNotificationsAsWeKan(t *testing.T) {
 	}
 }
 
+func TestNotificationRecipientsIgnorePreviousListOnAnotherBoard(t *testing.T) {
+	w := newTestWeKan(t)
+	ctx := context.Background()
+	actor := w.seedUser(t, "actor", "pw")
+	watcher := w.seedUser(t, "watcher", "pw")
+	board, err := w.s.CreateBoard(ctx, actor, "Destination")
+	if err != nil {
+		t.Fatal(err)
+	}
+	setMember(t, w, board.ID, Member{UserID: watcher.ID, IsActive: true})
+	for _, boardID := range []string{"foreign", board.ID} {
+		id := "previous-" + boardID
+		if _, err := w.db.Collection("lists").InsertOne(ctx, bson.M{
+			"_id": id, "boardId": boardID, "watchers": bson.A{watcher.ID},
+		}); err != nil {
+			t.Fatal(err)
+		}
+		recipients := w.s.notificationRecipients(ctx, actor.ID, bson.M{
+			"boardId": board.ID, "oldListId": id, "activityType": "moveCard",
+		}, nil)
+		if boardID == board.ID {
+			if len(recipients) != 1 || recipients[0] != watcher.ID {
+				t.Fatalf("same-board previous-list recipient: %v", recipients)
+			}
+		} else if len(recipients) != 0 {
+			t.Fatalf("foreign previous-list recipients: %v", recipients)
+		}
+	}
+}
+
 func TestNotificationIndicator(t *testing.T) {
 	w := newTestWeKan(t)
 	ann := w.seedUser(t, "ann", "pw")

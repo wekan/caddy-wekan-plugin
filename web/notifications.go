@@ -5,6 +5,7 @@ import (
 	"errors"
 	"html"
 	"net/http"
+	"os"
 	"regexp"
 	"slices"
 	"time"
@@ -47,7 +48,7 @@ func (s *Server) notificationRecipients(ctx context.Context, actorID string, a, 
 	}
 	for _, f := range []string{"listId", "oldListId"} {
 		var l bson.M
-		if id := str(f); id != "" && s.db.Collection("lists").FindOne(ctx, bson.M{"_id": eq(id)}).Decode(&l) == nil {
+		if id := str(f); id != "" && s.db.Collection("lists").FindOne(ctx, bson.M{"_id": eq(id), "boardId": eq(b.ID)}).Decode(&l) == nil {
 			ws := stringsOf(l["watchers"])
 			scoped, watchers = addAll(scoped, ws...), addAll(watchers, ws...)
 		}
@@ -56,7 +57,7 @@ func (s *Server) notificationRecipients(ctx context.Context, actorID string, a, 
 	if removedCard != nil {
 		card = removedCard
 	} else if id := str("cardId"); id != "" {
-		_ = s.db.Collection("cards").FindOne(ctx, bson.M{"_id": eq(id)}).Decode(&card)
+		_ = s.db.Collection("cards").FindOne(ctx, bson.M{"_id": eq(id), "boardId": eq(b.ID)}).Decode(&card)
 	}
 	if card != nil {
 		creator, _ := card["userId"].(string)
@@ -136,7 +137,7 @@ func (s *Server) notificationRecipients(ctx context.Context, actorID string, a, 
 		}
 	}
 	// #5833: the member or assignee just added is told directly.
-	if t := str("activityType"); t == "joinMember" || t == "joinAssignee" {
+	if t := str("activityType"); (t == "joinMember" || t == "joinAssignee") && os.Getenv("NOTIFY_ON_ASSIGN") != "false" {
 		watchers = addAll(watchers, str("assigneeId"), str("memberId"))
 	}
 	// #6658: only active members who watch or track the board, or watch this
