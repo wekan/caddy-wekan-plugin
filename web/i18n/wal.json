@@ -2374,5 +2374,6 @@
   "copy-to-clipboard": "Dammissiyo sohuwaa dammissa",
   "billing-field-name": "Akaawuntiyaa godaa",
   "billing-field-iban": "Akaawuntiyaa (IBAN)",
-  "billing-field-bic": "BIC koodiyaa"
+  "billing-field-bic": "BIC koodiyaa",
+  "dueCardsViewChange-choice-me": "Taani"
 }

@@ -2374,5 +2374,6 @@
   "copy-to-clipboard": "העתקה ללוח הגזירים",
   "billing-field-name": "בעל החשבון",
   "billing-field-iban": "מספר IBAN",
-  "billing-field-bic": "קוד BIC"
+  "billing-field-bic": "קוד BIC",
+  "dueCardsViewChange-choice-me": "אני"
 }

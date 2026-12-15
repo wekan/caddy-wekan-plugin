@@ -2374,5 +2374,6 @@
   "copy-to-clipboard": "Copia in memoriam temporariam",
   "billing-field-name": "Possessor rationis",
   "billing-field-iban": "Numerus IBAN",
-  "billing-field-bic": "Codex BIC"
+  "billing-field-bic": "Codex BIC",
+  "dueCardsViewChange-choice-me": "Ego"
 }

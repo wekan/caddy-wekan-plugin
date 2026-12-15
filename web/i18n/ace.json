@@ -2374,5 +2374,6 @@
   "copy-to-clipboard": "Salén u clipboard",
   "billing-field-name": "Po rekening",
   "billing-field-iban": "Rekening IBAN",
-  "billing-field-bic": "Kode BIC"
+  "billing-field-bic": "Kode BIC",
+  "dueCardsViewChange-choice-me": "Lôn"
 }

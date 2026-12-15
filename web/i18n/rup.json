@@ -2374,5 +2374,6 @@
   "copy-to-clipboard": "Copiadzã tu clipboard",
   "billing-field-name": "Stãpãnlu a contului",
   "billing-field-iban": "Contu IBAN",
-  "billing-field-bic": "Codu BIC"
+  "billing-field-bic": "Codu BIC",
+  "dueCardsViewChange-choice-me": "Mini"
 }

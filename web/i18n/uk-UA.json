@@ -2375,5 +2375,6 @@
   "copy-to-clipboard": "Скопіювати в буфер обміну",
   "billing-field-name": "Власник рахунку",
   "billing-field-iban": "Номер рахунку (IBAN)",
-  "billing-field-bic": "Код BIC"
+  "billing-field-bic": "Код BIC",
+  "dueCardsViewChange-choice-me": "Я"
 }

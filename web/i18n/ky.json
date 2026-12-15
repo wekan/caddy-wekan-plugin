@@ -2374,5 +2374,6 @@
   "copy-to-clipboard": "Алмашуу буферине көчүрүү",
   "billing-field-name": "Эсеп ээси",
   "billing-field-iban": "IBAN эсеп номери",
-  "billing-field-bic": "BIC коду"
+  "billing-field-bic": "BIC коду",
+  "dueCardsViewChange-choice-me": "Мен"
 }

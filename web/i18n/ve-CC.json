@@ -2374,5 +2374,6 @@
   "copy-to-clipboard": "Copia inte i apunti",
   "billing-field-name": "Titołare del conto",
   "billing-field-iban": "Nùmaro de conto (IBAN)",
-  "billing-field-bic": "Còdeze BIC"
+  "billing-field-bic": "Còdeze BIC",
+  "dueCardsViewChange-choice-me": "Mi"
 }

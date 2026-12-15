@@ -2374,5 +2374,6 @@
   "copy-to-clipboard": "Cupià in l’appunti",
   "billing-field-name": "Titulare di u contu",
   "billing-field-iban": "Numeru di contu IBAN",
-  "billing-field-bic": "Codice BIC"
+  "billing-field-bic": "Codice BIC",
+  "dueCardsViewChange-choice-me": "Eiu"
 }

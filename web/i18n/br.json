@@ -2374,5 +2374,6 @@
   "copy-to-clipboard": "Eilañ er golver",
   "billing-field-name": "Perc'henn ar gont",
   "billing-field-iban": "Kont IBAN",
-  "billing-field-bic": "Kod BIC"
+  "billing-field-bic": "Kod BIC",
+  "dueCardsViewChange-choice-me": "Me"
 }

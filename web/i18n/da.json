@@ -2374,5 +2374,6 @@
   "copy-to-clipboard": "Kopier til udklipsholder",
   "billing-field-name": "Kontohaver",
   "billing-field-iban": "IBAN-kontonummer",
-  "billing-field-bic": "BIC-kode"
+  "billing-field-bic": "BIC-kode",
+  "dueCardsViewChange-choice-me": "Jag"
 }

@@ -2374,5 +2374,6 @@
   "copy-to-clipboard": "Kopia dhe'n astel-gopi",
   "billing-field-name": "Perghen an akont",
   "billing-field-iban": "Niver akont IBAN",
-  "billing-field-bic": "Kod BIC"
+  "billing-field-bic": "Kod BIC",
+  "dueCardsViewChange-choice-me": "My"
 }

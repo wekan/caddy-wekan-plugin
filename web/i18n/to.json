@@ -2374,5 +2374,6 @@
   "copy-to-clipboard": "Kopi ki he papa kopi",
   "billing-field-name": "Tokotaha ʻoku ʻaʻana e ʻakauni",
   "billing-field-iban": "Fika ʻakauni (IBAN)",
-  "billing-field-bic": "Kouti BIC"
+  "billing-field-bic": "Kouti BIC",
+  "dueCardsViewChange-choice-me": "Ko au"
 }

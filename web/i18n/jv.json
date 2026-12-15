@@ -2374,5 +2374,6 @@
   "copy-to-clipboard": "Salin menyang papan klip",
   "billing-field-name": "Sing duwe rekening",
   "billing-field-iban": "Nomer rekening IBAN",
-  "billing-field-bic": "Kode BIC"
+  "billing-field-bic": "Kode BIC",
+  "dueCardsViewChange-choice-me": "Aku"
 }

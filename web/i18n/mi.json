@@ -2374,5 +2374,6 @@
   "copy-to-clipboard": "Tāruatia ki te papatopenga",
   "billing-field-name": "Kaipupuri pūkete",
   "billing-field-iban": "Tau pūkete IBAN",
-  "billing-field-bic": "Waehere BIC"
+  "billing-field-bic": "Waehere BIC",
+  "dueCardsViewChange-choice-me": "Ko au"
 }

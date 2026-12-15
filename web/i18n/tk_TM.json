@@ -2374,5 +2374,6 @@
   "copy-to-clipboard": "Bufere göçüriň",
   "billing-field-name": "Hasabyň eýesi",
   "billing-field-iban": "Hasap belgisi (IBAN)",
-  "billing-field-bic": "BIC kody"
+  "billing-field-bic": "BIC kody",
+  "dueCardsViewChange-choice-me": "Men"
 }

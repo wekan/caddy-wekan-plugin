@@ -2374,5 +2374,6 @@
   "copy-to-clipboard": "קאָפּי צו קליפּבאָרד",
   "billing-field-name": "קאָנטע־האַלטער",
   "billing-field-iban": "קאָנטע (IBAN)",
-  "billing-field-bic": "BIC־קאָד"
+  "billing-field-bic": "BIC־קאָד",
+  "dueCardsViewChange-choice-me": "מיר"
 }

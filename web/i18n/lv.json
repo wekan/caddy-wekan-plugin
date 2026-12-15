@@ -2374,5 +2374,6 @@
   "copy-to-clipboard": "Kopēt starpliktuvē",
   "billing-field-name": "Konta īpašnieks",
   "billing-field-iban": "IBAN konta numurs",
-  "billing-field-bic": "BIC kods"
+  "billing-field-bic": "BIC kods",
+  "dueCardsViewChange-choice-me": "Es"
 }

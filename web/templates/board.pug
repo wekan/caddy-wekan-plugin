@@ -2513,7 +2513,7 @@
                                     span.badge-text {{$c.MinicardPoker.Estimate}}
                             else if eq .Key "vote"
                               if $c.MinicardVote
-                                .badge.badge-state-image-only.minicard-vote(role="img", aria-label="{{$c.MinicardVote.Question}}: {{$c.MinicardVote.Positive}} {{t $.L `vote-for-it`}}, {{$c.MinicardVote.Negative}} {{t $.L `vote-against`}}", title="{{$c.MinicardVote.Question}}")
+                                .badge.badge-state-image-only.minicard-vote(role="img", aria-label="{{$c.MinicardVote.Question}}: {{$c.MinicardVote.Positive}} {{t $.L `vote-for-it`}}{{if $c.MinicardVote.For}} ({{t $.L `dueCardsViewChange-choice-me`}}){{end}}, {{$c.MinicardVote.Negative}} {{t $.L `vote-against`}}{{if $c.MinicardVote.Against}} ({{t $.L `dueCardsViewChange-choice-me`}}){{end}}", title="{{$c.MinicardVote.Question}}")
                                   span.badge-icon(class="{{if $c.MinicardVote.For}}text-green{{end}}")
                                     i.fa.fa-thumbs-up(aria-hidden="true")
                                   span.badge-text {{$c.MinicardVote.Positive}}

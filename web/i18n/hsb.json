@@ -2374,5 +2374,6 @@
   "copy-to-clipboard": "Do mjezyskłada kopěrować",
   "billing-field-name": "Wobsedźer konta",
   "billing-field-iban": "IBAN-kontowe čisło",
-  "billing-field-bic": "BIC-kod"
+  "billing-field-bic": "BIC-kod",
+  "dueCardsViewChange-choice-me": "Ja"
 }

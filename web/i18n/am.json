@@ -2374,5 +2374,6 @@
   "copy-to-clipboard": "ወደ ቅንጥብ ሰሌዳ ቅዳ",
   "billing-field-name": "የሂሳብ ባለቤት",
   "billing-field-iban": "IBAN ሂሳብ",
-  "billing-field-bic": "BIC ኮድ"
+  "billing-field-bic": "BIC ኮድ",
+  "dueCardsViewChange-choice-me": "እኔ"
 }

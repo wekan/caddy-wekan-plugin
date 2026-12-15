@@ -2374,5 +2374,6 @@
   "copy-to-clipboard": "Kopi i le laupapa kopi",
   "billing-field-name": "Pule o le teugatupe",
   "billing-field-iban": "Teugatupe IBAN",
-  "billing-field-bic": "Numera BIC"
+  "billing-field-bic": "Numera BIC",
+  "dueCardsViewChange-choice-me": "O aʻu"
 }

@@ -2374,5 +2374,6 @@
   "copy-to-clipboard": "Kopitsa ho clipboard",
   "billing-field-name": "Mong wa akhaonte",
   "billing-field-iban": "Akhaonte ya IBAN",
-  "billing-field-bic": "Khoutu ya BIC"
+  "billing-field-bic": "Khoutu ya BIC",
+  "dueCardsViewChange-choice-me": "Nna"
 }

@@ -2374,5 +2374,6 @@
   "copy-to-clipboard": "Avrita á setiborðið",
   "billing-field-name": "Kontoeigari",
   "billing-field-iban": "IBAN-kontonummar",
-  "billing-field-bic": "BIC-kota"
+  "billing-field-bic": "BIC-kota",
+  "dueCardsViewChange-choice-me": "Eg"
 }

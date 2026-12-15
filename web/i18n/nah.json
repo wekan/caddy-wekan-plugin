@@ -2374,5 +2374,6 @@
   "copy-to-clipboard": "Xiccopina ipan tlahcuilolpetlacalli",
   "billing-field-name": "Iaxcahuh tlapohualli",
   "billing-field-iban": "Tlapohualli IBAN",
-  "billing-field-bic": "Tlapohualli BIC"
+  "billing-field-bic": "Tlapohualli BIC",
+  "dueCardsViewChange-choice-me": "Nehhuatl"
 }

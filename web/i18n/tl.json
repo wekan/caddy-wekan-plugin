@@ -2374,5 +2374,6 @@
   "copy-to-clipboard": "Kopyahin sa clippisara",
   "billing-field-name": "May-ari ng account",
   "billing-field-iban": "Numero ng account (IBAN)",
-  "billing-field-bic": "Kodigo ng BIC"
+  "billing-field-bic": "Kodigo ng BIC",
+  "dueCardsViewChange-choice-me": "Ako"
 }

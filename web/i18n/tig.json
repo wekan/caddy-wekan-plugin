@@ -2374,5 +2374,6 @@
   "copy-to-clipboard": "ናብ ሰሌዳ ቅዳሕ ቅዳሕ",
   "billing-field-name": "በዐል ሕሳብ",
   "billing-field-iban": "ቁጽር ሕሳብ (IBAN)",
-  "billing-field-bic": "ኮድ BIC"
+  "billing-field-bic": "ኮድ BIC",
+  "dueCardsViewChange-choice-me": "ኣነ"
 }

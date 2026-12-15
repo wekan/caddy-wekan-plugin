@@ -2374,5 +2374,6 @@
   "copy-to-clipboard": "Gara gabatee waraabbiitti waraabi",
   "billing-field-name": "Abbaa herregaa",
   "billing-field-iban": "Lakkoofsa herregaa IBAN",
-  "billing-field-bic": "Koodii BIC"
+  "billing-field-bic": "Koodii BIC",
+  "dueCardsViewChange-choice-me": "Ana"
 }

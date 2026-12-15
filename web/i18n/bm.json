@@ -2374,5 +2374,6 @@
   "copy-to-clipboard": "A bɔ kopi klipibɔrɔ la",
   "billing-field-name": "Jatebɔ tigi",
   "billing-field-iban": "IBAN jatebɔ",
-  "billing-field-bic": "BIC kode"
+  "billing-field-bic": "BIC kode",
+  "dueCardsViewChange-choice-me": "Ne"
 }

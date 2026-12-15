@@ -2374,5 +2374,6 @@
   "copy-to-clipboard": "Kopioi leikepöydälle",
   "billing-field-name": "Tilin omistaja",
   "billing-field-iban": "IBAN-tilinumero",
-  "billing-field-bic": "BIC-koodi"
+  "billing-field-bic": "BIC-koodi",
+  "dueCardsViewChange-choice-me": "Minä"
 }

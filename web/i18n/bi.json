@@ -2374,5 +2374,6 @@
   "copy-to-clipboard": "Kopiem i go long klipbod",
   "billing-field-name": "Man blong akaon",
   "billing-field-iban": "IBAN akaon",
-  "billing-field-bic": "BIC kod"
+  "billing-field-bic": "BIC kod",
+  "dueCardsViewChange-choice-me": "Mi"
 }

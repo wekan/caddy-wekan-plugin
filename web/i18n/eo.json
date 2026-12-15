@@ -2374,5 +2374,6 @@
   "copy-to-clipboard": "Kopii al tondujo",
   "billing-field-name": "Kontoposedanto",
   "billing-field-iban": "IBAN-kontonumero",
-  "billing-field-bic": "BIC-kodo"
+  "billing-field-bic": "BIC-kodo",
+  "dueCardsViewChange-choice-me": "Yo"
 }

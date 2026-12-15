@@ -2374,5 +2374,6 @@
   "copy-to-clipboard": "ڪلپ بورڊ تي نقل ڪريو",
   "billing-field-name": "کاتي جو مالڪ",
   "billing-field-iban": "IBAN کاتو",
-  "billing-field-bic": "BIC ڪوڊ"
+  "billing-field-bic": "BIC ڪوڊ",
+  "dueCardsViewChange-choice-me": "مان"
 }

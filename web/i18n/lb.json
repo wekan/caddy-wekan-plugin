@@ -2374,5 +2374,6 @@
   "copy-to-clipboard": "In déi Zwischenablage kopéieren",
   "billing-field-name": "Kontinhaber",
   "billing-field-iban": "IBAN-Kontnummer",
-  "billing-field-bic": "BIC-Code"
+  "billing-field-bic": "BIC-Code",
+  "dueCardsViewChange-choice-me": "Ech"
 }

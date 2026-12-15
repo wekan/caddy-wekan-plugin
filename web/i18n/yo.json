@@ -2374,5 +2374,6 @@
   "copy-to-clipboard": "Daakọ si agekuru",
   "billing-field-name": "Olùní àkáǹtì",
   "billing-field-iban": "Àkáǹtì (IBAN)",
-  "billing-field-bic": "Kóòdù BIC"
+  "billing-field-bic": "Kóòdù BIC",
+  "dueCardsViewChange-choice-me": "Emi"
 }

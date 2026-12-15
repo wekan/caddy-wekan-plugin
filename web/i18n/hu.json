@@ -2379,5 +2379,6 @@
   "copy-to-clipboard": "Másolás a vágólapra",
   "billing-field-name": "Számlatulajdonos",
   "billing-field-iban": "IBAN-számlaszám",
-  "billing-field-bic": "BIC-kód"
+  "billing-field-bic": "BIC-kód",
+  "dueCardsViewChange-choice-me": "Én"
 }

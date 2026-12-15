@@ -2374,5 +2374,6 @@
   "copy-to-clipboard": "Copië tla memoria provisoria",
   "billing-field-name": "Titolar dl cont",
   "billing-field-iban": "Numer IBAN",
-  "billing-field-bic": "Codesc BIC"
+  "billing-field-bic": "Codesc BIC",
+  "dueCardsViewChange-choice-me": "Ie"
 }

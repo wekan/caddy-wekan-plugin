@@ -2374,5 +2374,6 @@
   "copy-to-clipboard": "Kɔ ɖe nudzraɖoƒe",
   "billing-field-name": "Akɔnta tɔ",
   "billing-field-iban": "IBAN akɔnta xexlẽdzesi",
-  "billing-field-bic": "BIC dzesi"
+  "billing-field-bic": "BIC dzesi",
+  "dueCardsViewChange-choice-me": "Nye"
 }

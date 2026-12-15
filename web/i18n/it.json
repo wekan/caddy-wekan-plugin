@@ -2374,5 +2374,6 @@
   "copy-to-clipboard": "Copia negli appunti",
   "billing-field-name": "Intestatario del conto",
   "billing-field-iban": "Codice IBAN",
-  "billing-field-bic": "Codice BIC"
+  "billing-field-bic": "Codice BIC",
+  "dueCardsViewChange-choice-me": "Io"
 }

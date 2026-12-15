@@ -2374,5 +2374,6 @@
   "copy-to-clipboard": "Kopeeri lõikelauale",
   "billing-field-name": "Konto omanik",
   "billing-field-iban": "IBAN-kontonumber",
-  "billing-field-bic": "BIC-kood"
+  "billing-field-bic": "BIC-kood",
+  "dueCardsViewChange-choice-me": "Mina"
 }

@@ -2374,5 +2374,6 @@
   "copy-to-clipboard": "Kòpiérëjë do schòwka",
   "billing-field-name": "Właścëcél kònta",
   "billing-field-iban": "Numer kònta IBAN",
-  "billing-field-bic": "Kòd BIC"
+  "billing-field-bic": "Kòd BIC",
+  "dueCardsViewChange-choice-me": "Jô"
 }

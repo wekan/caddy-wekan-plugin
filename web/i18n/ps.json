@@ -2374,5 +2374,6 @@
   "copy-to-clipboard": "کليپبورډ ته کاپي کړئ",
   "billing-field-name": "د حساب خاوند",
   "billing-field-iban": "د IBAN حساب شمېره",
-  "billing-field-bic": "د BIC کوډ"
+  "billing-field-bic": "د BIC کوډ",
+  "dueCardsViewChange-choice-me": "زه"
 }

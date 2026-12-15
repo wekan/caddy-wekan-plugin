@@ -2374,5 +2374,6 @@
   "copy-to-clipboard": "Kopírovat do schránky",
   "billing-field-name": "Majitel účtu",
   "billing-field-iban": "Číslo účtu IBAN",
-  "billing-field-bic": "Kód BIC"
+  "billing-field-bic": "Kód BIC",
+  "dueCardsViewChange-choice-me": "Moje"
 }

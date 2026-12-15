@@ -2374,5 +2374,6 @@
   "copy-to-clipboard": "Afrita á klemmuspjald",
   "billing-field-name": "Reikningseigandi",
   "billing-field-iban": "IBAN-reikningsnúmer",
-  "billing-field-bic": "BIC-kóði"
+  "billing-field-bic": "BIC-kóði",
+  "dueCardsViewChange-choice-me": "Ég"
 }

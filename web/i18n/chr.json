@@ -2374,5 +2374,6 @@
   "copy-to-clipboard": "ᎪᏪᎵ ᎦᏂᏴᏙᏗ ᎢᏗᏢ ᎦᏁᏟᏴᏍᏗ",
   "billing-field-name": "ᎠᏕᎳ ᎤᏤᎵ",
   "billing-field-iban": "IBAN ᏗᏎᏍᏗ",
-  "billing-field-bic": "BIC ᏗᏎᏍᏗ"
+  "billing-field-bic": "BIC ᏗᏎᏍᏗ",
+  "dueCardsViewChange-choice-me": "ᎠᏴ"
 }

@@ -2374,5 +2374,6 @@
   "copy-to-clipboard": "คัดลอกไปยังคลิปบอร์ด",
   "billing-field-name": "ชื่อเจ้าของบัญชี",
   "billing-field-iban": "เลขบัญชี (IBAN)",
-  "billing-field-bic": "รหัส BIC"
+  "billing-field-bic": "รหัส BIC",
+  "dueCardsViewChange-choice-me": "ฉัน"
 }

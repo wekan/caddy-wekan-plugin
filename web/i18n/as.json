@@ -2374,5 +2374,6 @@
   "copy-to-clipboard": "ক্লিপব'ৰ্ডলৈ প্ৰতিলিপি কৰক",
   "billing-field-name": "একাউণ্টধাৰী",
   "billing-field-iban": "IBAN একাউণ্ট",
-  "billing-field-bic": "BIC ক'ড"
+  "billing-field-bic": "BIC ক'ড",
+  "dueCardsViewChange-choice-me": "মই"
 }

@@ -2374,5 +2374,6 @@
   "copy-to-clipboard": "Kopijuoti į iškarpinę",
   "billing-field-name": "Sąskaitos savininkas",
   "billing-field-iban": "IBAN sąskaitos numeris",
-  "billing-field-bic": "BIC kodas"
+  "billing-field-bic": "BIC kodas",
+  "dueCardsViewChange-choice-me": "Aš"
 }

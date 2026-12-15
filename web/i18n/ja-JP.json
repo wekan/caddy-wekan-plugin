@@ -2374,5 +2374,6 @@
   "copy-to-clipboard": "クリップボードにコピー",
   "billing-field-name": "口座名義人",
   "billing-field-iban": "IBAN 口座番号",
-  "billing-field-bic": "BIC コード"
+  "billing-field-bic": "BIC コード",
+  "dueCardsViewChange-choice-me": "自分"
 }

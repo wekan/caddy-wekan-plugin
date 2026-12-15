@@ -2374,5 +2374,6 @@
   "copy-to-clipboard": "Koperani ku bolodi lokopera",
   "billing-field-name": "Mwini akaunti",
   "billing-field-iban": "Nambala ya akaunti ya IBAN",
-  "billing-field-bic": "Khodi ya BIC"
+  "billing-field-bic": "Khodi ya BIC",
+  "dueCardsViewChange-choice-me": "Ine"
 }

@@ -2374,5 +2374,6 @@
   "copy-to-clipboard": "Алмаштару буферне копилес",
   "billing-field-name": "Счет хуҫи",
   "billing-field-iban": "IBAN счет номерӗ",
-  "billing-field-bic": "BIC кочӗ"
+  "billing-field-bic": "BIC кочӗ",
+  "dueCardsViewChange-choice-me": "Эпӗ"
 }

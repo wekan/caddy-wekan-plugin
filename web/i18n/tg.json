@@ -2374,5 +2374,6 @@
   "copy-to-clipboard": "Нусхабардорӣ ба буфери мубодила",
   "billing-field-name": "Соҳиби суратҳисоб",
   "billing-field-iban": "Рақами суратҳисоб (IBAN)",
-  "billing-field-bic": "Рамзи BIC"
+  "billing-field-bic": "Рамзи BIC",
+  "dueCardsViewChange-choice-me": "Ман"
 }

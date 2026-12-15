@@ -2374,5 +2374,6 @@
   "copy-to-clipboard": "Còpia dint'ê appunti",
   "billing-field-name": "Titolare d'o cunto",
   "billing-field-iban": "Cunto IBAN",
-  "billing-field-bic": "Codece BIC"
+  "billing-field-bic": "Codece BIC",
+  "dueCardsViewChange-choice-me": "Io"
 }

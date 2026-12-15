@@ -2374,5 +2374,6 @@
   "copy-to-clipboard": "Fa bi kɔ clipbɔɔd",
   "billing-field-name": "Akawnt wura",
   "billing-field-iban": "IBAN akawnt",
-  "billing-field-bic": "BIC kood"
+  "billing-field-bic": "BIC kood",
+  "dueCardsViewChange-choice-me": "Me ara"
 }

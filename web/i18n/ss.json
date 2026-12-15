@@ -2374,5 +2374,6 @@
   "copy-to-clipboard": "Kopisha ebhodini lekukopa",
   "billing-field-name": "Umnikati we-akhawunti",
   "billing-field-iban": "I-akhawunti ye-IBAN",
-  "billing-field-bic": "Ikhodi ye-BIC"
+  "billing-field-bic": "Ikhodi ye-BIC",
+  "dueCardsViewChange-choice-me": "Mine"
 }

@@ -2374,5 +2374,6 @@
   "copy-to-clipboard": "Алмашыу буферына күсерергә",
   "billing-field-name": "Иҫәп хужаһы",
   "billing-field-iban": "IBAN иҫәбе",
-  "billing-field-bic": "BIC коды"
+  "billing-field-bic": "BIC коды",
+  "dueCardsViewChange-choice-me": "Мин"
 }

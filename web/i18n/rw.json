@@ -2374,5 +2374,6 @@
   "copy-to-clipboard": "Kopera mu bubiko bw'ibyakopewe",
   "billing-field-name": "Nyene konti",
   "billing-field-iban": "Konti IBAN",
-  "billing-field-bic": "Kode BIC"
+  "billing-field-bic": "Kode BIC",
+  "dueCardsViewChange-choice-me": "Njye"
 }

@@ -2374,5 +2374,6 @@
   "copy-to-clipboard": "Kopiiffimmut kopieruk",
   "billing-field-name": "Kontomik pigisaqartoq",
   "billing-field-iban": "IBAN-kontonormu",
-  "billing-field-bic": "BIC-normu"
+  "billing-field-bic": "BIC-normu",
+  "dueCardsViewChange-choice-me": "Uanga"
 }

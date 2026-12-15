@@ -2374,5 +2374,6 @@
   "copy-to-clipboard": "Kopia na e portapapeles",
   "billing-field-name": "Doño di kuenta",
   "billing-field-iban": "Número di kuenta IBAN",
-  "billing-field-bic": "Kódigo BIC"
+  "billing-field-bic": "Kódigo BIC",
+  "dueCardsViewChange-choice-me": "Yo"
 }

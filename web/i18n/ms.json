@@ -2374,5 +2374,6 @@
   "copy-to-clipboard": "Salin ke papan keratan",
   "billing-field-name": "Pemegang akaun",
   "billing-field-iban": "Nombor akaun IBAN",
-  "billing-field-bic": "Kod BIC"
+  "billing-field-bic": "Kod BIC",
+  "dueCardsViewChange-choice-me": "Saya"
 }

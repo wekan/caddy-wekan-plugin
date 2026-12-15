@@ -2374,5 +2374,6 @@
   "copy-to-clipboard": "Самбарта хуулха",
   "billing-field-name": "Дансын эзэн",
   "billing-field-iban": "IBAN данса",
-  "billing-field-bic": "BIC код"
+  "billing-field-bic": "BIC код",
+  "dueCardsViewChange-choice-me": "Би"
 }

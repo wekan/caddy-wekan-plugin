@@ -2374,5 +2374,6 @@
   "copy-to-clipboard": "Kopa kundangariro yekukopa",
   "billing-field-name": "Muridzi weakaundi",
   "billing-field-iban": "Akaundi IBAN",
-  "billing-field-bic": "Kodhi BIC"
+  "billing-field-bic": "Kodhi BIC",
+  "dueCardsViewChange-choice-me": "Ini"
 }

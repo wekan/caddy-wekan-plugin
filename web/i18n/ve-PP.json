@@ -2374,5 +2374,6 @@
   "copy-to-clipboard": "Kopirui buferha",
   "billing-field-name": "Tilin pidai",
   "billing-field-iban": "Tilin nomer (IBAN)",
-  "billing-field-bic": "BIC-kod"
+  "billing-field-bic": "BIC-kod",
+  "dueCardsViewChange-choice-me": "Minä"
 }

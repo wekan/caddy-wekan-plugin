@@ -2374,5 +2374,6 @@
   "copy-to-clipboard": "Kopiëren naar klembord",
   "billing-field-name": "Rekeninghouder",
   "billing-field-iban": "IBAN-rekeningnummer",
-  "billing-field-bic": "BIC-code"
+  "billing-field-bic": "BIC-code",
+  "dueCardsViewChange-choice-me": "Mij"
 }

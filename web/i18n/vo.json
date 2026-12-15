@@ -2374,5 +2374,6 @@
   "copy-to-clipboard": "Kopiedön lü mem nelaidüpik pro kopieds",
   "billing-field-name": "Label kala",
   "billing-field-iban": "Kal (IBAN)",
-  "billing-field-bic": "Kod: BIC"
+  "billing-field-bic": "Kod: BIC",
+  "dueCardsViewChange-choice-me": "Ob"
 }

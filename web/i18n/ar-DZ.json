@@ -2374,5 +2374,6 @@
   "copy-to-clipboard": "نسخ إلى الحافظة",
   "billing-field-name": "صاحب الحساب",
   "billing-field-iban": "رقم الحساب IBAN",
-  "billing-field-bic": "رمز BIC"
+  "billing-field-bic": "رمز BIC",
+  "dueCardsViewChange-choice-me": "انا"
 }

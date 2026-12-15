@@ -2374,5 +2374,6 @@
   "copy-to-clipboard": "Kopyaha ngadto ha clipboard",
   "billing-field-name": "Tag-iya han account",
   "billing-field-iban": "Account (IBAN)",
-  "billing-field-bic": "Kodigo BIC"
+  "billing-field-bic": "Kodigo BIC",
+  "dueCardsViewChange-choice-me": "Ako"
 }

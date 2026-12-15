@@ -2374,5 +2374,6 @@
   "copy-to-clipboard": "Li panoyê kopî bike",
   "billing-field-name": "Xwediyê hesabê",
   "billing-field-iban": "Hejmara hesabê IBAN",
-  "billing-field-bic": "Koda BIC"
+  "billing-field-bic": "Koda BIC",
+  "dueCardsViewChange-choice-me": "Ez"
 }

@@ -2374,5 +2374,6 @@
   "copy-to-clipboard": "Adikao amin'ny solaitrabe fitadidiana",
   "billing-field-name": "Tompon'ny kaonty",
   "billing-field-iban": "Laharan'ny kaonty IBAN",
-  "billing-field-bic": "Kaody BIC"
+  "billing-field-bic": "Kaody BIC",
+  "dueCardsViewChange-choice-me": "Izaho"
 }

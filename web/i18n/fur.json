@@ -2374,5 +2374,6 @@
   "copy-to-clipboard": "Copie negli appunti",
   "billing-field-name": "Titolâr dal cont",
   "billing-field-iban": "Cont IBAN",
-  "billing-field-bic": "Codiç BIC"
+  "billing-field-bic": "Codiç BIC",
+  "dueCardsViewChange-choice-me": "Io"
 }

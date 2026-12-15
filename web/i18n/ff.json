@@ -2374,5 +2374,6 @@
   "copy-to-clipboard": "Natto to alluwal natto",
   "billing-field-name": "Jom konte",
   "billing-field-iban": "Konte IBAN",
-  "billing-field-bic": "Kod BIC"
+  "billing-field-bic": "Kod BIC",
+  "dueCardsViewChange-choice-me": "Kam"
 }

@@ -2374,5 +2374,6 @@
   "copy-to-clipboard": "Kopiuj do schowka",
   "billing-field-name": "Właściciel rachunku",
   "billing-field-iban": "Numer rachunku IBAN",
-  "billing-field-bic": "Kod BIC"
+  "billing-field-bic": "Kod BIC",
+  "dueCardsViewChange-choice-me": "Moje"
 }

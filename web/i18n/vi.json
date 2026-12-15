@@ -2374,5 +2374,6 @@
   "copy-to-clipboard": "Sao chép vào bộ nhớ tạm",
   "billing-field-name": "Chủ tài khoản",
   "billing-field-iban": "Số tài khoản IBAN",
-  "billing-field-bic": "Mã BIC"
+  "billing-field-bic": "Mã BIC",
+  "dueCardsViewChange-choice-me": "Tôi"
 }

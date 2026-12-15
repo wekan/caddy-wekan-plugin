@@ -2374,5 +2374,6 @@
   "copy-to-clipboard": "Jean coip gys boayrd croymmagh",
   "billing-field-name": "Fer y choontey",
   "billing-field-iban": "Earroo IBAN",
-  "billing-field-bic": "Cod BIC"
+  "billing-field-bic": "Cod BIC",
+  "dueCardsViewChange-choice-me": "Mish"
 }

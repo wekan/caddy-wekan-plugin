@@ -2374,5 +2374,6 @@
   "copy-to-clipboard": "ਕਲਿੱਪਬੋਰਡ 'ਤੇ ਕਾਪੀ ਕਰੋ",
   "billing-field-name": "ਖਾਤਾਧਾਰਕ",
   "billing-field-iban": "IBAN ਖਾਤਾ ਨੰਬਰ",
-  "billing-field-bic": "BIC ਕੋਡ"
+  "billing-field-bic": "BIC ਕੋਡ",
+  "dueCardsViewChange-choice-me": "ਮੈਨੂੰ"
 }

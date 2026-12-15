@@ -2374,5 +2374,6 @@
   "copy-to-clipboard": "کلیپباردگه نسخه‌لش",
   "billing-field-name": "حساب اېگهسی",
   "billing-field-iban": "حساب رقمی (IBAN)",
-  "billing-field-bic": "BIC کادی"
+  "billing-field-bic": "BIC کادی",
+  "dueCardsViewChange-choice-me": "مین"
 }

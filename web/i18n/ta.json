@@ -2374,5 +2374,6 @@
   "copy-to-clipboard": "கிளிப்போர்டுக்கு நகலெடு",
   "billing-field-name": "கணக்கு உரிமையாளர்",
   "billing-field-iban": "கணக்கு எண் (IBAN)",
-  "billing-field-bic": "BIC குறியீடு"
+  "billing-field-bic": "BIC குறியீடு",
+  "dueCardsViewChange-choice-me": "நான்"
 }

@@ -2374,5 +2374,6 @@
   "copy-to-clipboard": "Lavetaka ki na papa ni lavetaki",
   "billing-field-name": "Taukei ni akaude",
   "billing-field-iban": "Naba ni akaude IBAN",
-  "billing-field-bic": "Kodi BIC"
+  "billing-field-bic": "Kodi BIC",
+  "dueCardsViewChange-choice-me": "Au"
 }

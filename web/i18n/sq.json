@@ -2374,5 +2374,6 @@
   "copy-to-clipboard": "Kopjo në kujtesën e përkohshme",
   "billing-field-name": "Mbajtësi i llogarisë",
   "billing-field-iban": "Llogaria IBAN",
-  "billing-field-bic": "Kodi BIC"
+  "billing-field-bic": "Kodi BIC",
+  "dueCardsViewChange-choice-me": "Unë"
 }

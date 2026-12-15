@@ -2374,5 +2374,6 @@
   "copy-to-clipboard": "Ku koobi sabuuradda nuqulka",
   "billing-field-name": "Milkiilaha akoonka",
   "billing-field-iban": "Akoonka IBAN",
-  "billing-field-bic": "Koodhka BIC"
+  "billing-field-bic": "Koodhka BIC",
+  "dueCardsViewChange-choice-me": "Aniga"
 }

@@ -2374,5 +2374,6 @@
   "copy-to-clipboard": "Көһөрбүтү харайар сиргэ төгүллээ",
   "billing-field-name": "Счуот хаһаайына",
   "billing-field-iban": "IBAN счуота",
-  "billing-field-bic": "BIC куода"
+  "billing-field-bic": "BIC куода",
+  "dueCardsViewChange-choice-me": "Мин"
 }

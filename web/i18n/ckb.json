@@ -2374,5 +2374,6 @@
   "copy-to-clipboard": "کۆپی بۆ تەختەی لەبەرگرتنەوە",
   "billing-field-name": "خاوەنی هەژمار",
   "billing-field-iban": "ژمارەی هەژماری IBAN",
-  "billing-field-bic": "کۆدی BIC"
+  "billing-field-bic": "کۆدی BIC",
+  "dueCardsViewChange-choice-me": "من"
 }

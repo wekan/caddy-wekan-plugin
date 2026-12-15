@@ -2374,5 +2374,6 @@
   "copy-to-clipboard": "Kopiraj v odložišče",
   "billing-field-name": "Imetnik računa",
   "billing-field-iban": "Račun IBAN",
-  "billing-field-bic": "Koda BIC"
+  "billing-field-bic": "Koda BIC",
+  "dueCardsViewChange-choice-me": "Jaz"
 }

@@ -2374,5 +2374,6 @@
   "copy-to-clipboard": "Copy to clipboard",
   "billing-field-name": "Account holder",
   "billing-field-iban": "IBAN",
-  "billing-field-bic": "BIC"
+  "billing-field-bic": "BIC",
+  "dueCardsViewChange-choice-me": "Me"
 }

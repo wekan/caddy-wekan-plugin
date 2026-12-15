@@ -2374,5 +2374,6 @@
   "copy-to-clipboard": "Kopiatu arbelera",
   "billing-field-name": "Kontuaren titularra",
   "billing-field-iban": "IBAN kontua",
-  "billing-field-bic": "BIC kodea"
+  "billing-field-bic": "BIC kodea",
+  "dueCardsViewChange-choice-me": "Yo"
 }

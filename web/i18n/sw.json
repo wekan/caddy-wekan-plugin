@@ -2374,5 +2374,6 @@
   "copy-to-clipboard": "Nakili kwenye ubao wa kunakili",
   "billing-field-name": "Mmiliki wa akaunti",
   "billing-field-iban": "Nambari ya akaunti (IBAN)",
-  "billing-field-bic": "Msimbo wa BIC"
+  "billing-field-bic": "Msimbo wa BIC",
+  "dueCardsViewChange-choice-me": "Mimi"
 }

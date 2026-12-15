@@ -2374,5 +2374,6 @@
   "copy-to-clipboard": "Koppa eri clipboard",
   "billing-field-name": "Nnannyini akawunti",
   "billing-field-iban": "Ennamba ya IBAN",
-  "billing-field-bic": "Koodi ya BIC"
+  "billing-field-bic": "Koodi ya BIC",
+  "dueCardsViewChange-choice-me": "Nze"
 }

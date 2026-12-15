@@ -2374,5 +2374,6 @@
   "copy-to-clipboard": "Copiar t'o portapapeles",
   "billing-field-name": "Titular d'a cuenta",
   "billing-field-iban": "Cuenta IBAN",
-  "billing-field-bic": "Codigo BIC"
+  "billing-field-bic": "Codigo BIC",
+  "dueCardsViewChange-choice-me": "Yo"
 }

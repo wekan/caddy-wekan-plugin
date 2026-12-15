@@ -2374,5 +2374,6 @@
   "copy-to-clipboard": "Khuphela kwibhodi eqhotyoshwayo",
   "billing-field-name": "Umnini we-akhawunti",
   "billing-field-iban": "I-akhawunti (IBAN)",
-  "billing-field-bic": "Ikhowudi ye-BIC"
+  "billing-field-bic": "Ikhowudi ye-BIC",
+  "dueCardsViewChange-choice-me": "Mna"
 }

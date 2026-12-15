@@ -2374,5 +2374,6 @@
   "copy-to-clipboard": "چاپلاش تاختىسىغا كۆچۈرۈش",
   "billing-field-name": "ھېسابات ئىگىسى",
   "billing-field-iban": "ھېسابات نومۇرى (IBAN)",
-  "billing-field-bic": "BIC كودى"
+  "billing-field-bic": "BIC كودى",
+  "dueCardsViewChange-choice-me": "مەن"
 }

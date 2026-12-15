@@ -2374,5 +2374,6 @@
   "copy-to-clipboard": "ကလစ်ဘုတ်သို့ ကူးရန်",
   "billing-field-name": "အကောင့်ပိုင်ရှင်",
   "billing-field-iban": "IBAN အကောင့်နံပါတ်",
-  "billing-field-bic": "BIC ကုဒ်"
+  "billing-field-bic": "BIC ကုဒ်",
+  "dueCardsViewChange-choice-me": "ကျွန်ုပ်"
 }

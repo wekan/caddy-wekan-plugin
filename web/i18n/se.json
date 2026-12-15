@@ -2374,5 +2374,6 @@
   "copy-to-clipboard": "Máŋge čuohppanbeavdái",
   "billing-field-name": "Konto eaiggát",
   "billing-field-iban": "IBAN-kontonummir",
-  "billing-field-bic": "BIC-kodá"
+  "billing-field-bic": "BIC-kodá",
+  "dueCardsViewChange-choice-me": "Mun"
 }

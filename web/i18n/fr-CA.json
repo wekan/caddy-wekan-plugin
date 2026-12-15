@@ -2375,5 +2375,6 @@
   "copy-to-clipboard": "Copier dans le presse-papiers",
   "billing-field-name": "Titulaire du compte",
   "billing-field-iban": "Numéro IBAN",
-  "billing-field-bic": "Code BIC"
+  "billing-field-bic": "Code BIC",
+  "dueCardsViewChange-choice-me": "Moi"
 }

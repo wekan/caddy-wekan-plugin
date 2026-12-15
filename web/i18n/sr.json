@@ -2374,5 +2374,6 @@
   "copy-to-clipboard": "Копирај у клипборд",
   "billing-field-name": "Власник рачуна",
   "billing-field-iban": "IBAN рачун",
-  "billing-field-bic": "BIC код"
+  "billing-field-bic": "BIC код",
+  "dueCardsViewChange-choice-me": "где имам надлежност"
 }

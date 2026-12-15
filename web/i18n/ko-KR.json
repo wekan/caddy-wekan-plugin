@@ -2374,5 +2374,6 @@
   "copy-to-clipboard": "클립보드에 복사",
   "billing-field-name": "예금주",
   "billing-field-iban": "IBAN 계좌 번호",
-  "billing-field-bic": "BIC 코드"
+  "billing-field-bic": "BIC 코드",
+  "dueCardsViewChange-choice-me": "나"
 }

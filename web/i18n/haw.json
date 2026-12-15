@@ -2374,5 +2374,6 @@
   "copy-to-clipboard": "kope i kalipapoalaka",
   "billing-field-name": "Kahu waihona",
   "billing-field-iban": "Helu waihona IBAN",
-  "billing-field-bic": "Helu BIC"
+  "billing-field-bic": "Helu BIC",
+  "dueCardsViewChange-choice-me": "me"
 }

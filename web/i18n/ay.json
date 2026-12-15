@@ -2374,5 +2374,6 @@
   "copy-to-clipboard": "qillqaqaña ukaru clipboard",
   "billing-field-name": "Cuenta katuyiri",
   "billing-field-iban": "IBAN cuenta",
-  "billing-field-bic": "BIC chimpu"
+  "billing-field-bic": "BIC chimpu",
+  "dueCardsViewChange-choice-me": "Naya"
 }

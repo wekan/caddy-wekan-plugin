@@ -2374,5 +2374,6 @@
   "copy-to-clipboard": "Dèan lethbhreac dhan bhòrd-gearraidh",
   "billing-field-name": "Neach a' chunntais",
   "billing-field-iban": "Àireamh IBAN",
-  "billing-field-bic": "Còd BIC"
+  "billing-field-bic": "Còd BIC",
+  "dueCardsViewChange-choice-me": "Mise"
 }

@@ -2374,5 +2374,6 @@
   "copy-to-clipboard": "Kopiraj u međuspremnik",
   "billing-field-name": "Vlasnik računa",
   "billing-field-iban": "IBAN broj računa",
-  "billing-field-bic": "BIC kod"
+  "billing-field-bic": "BIC kod",
+  "dueCardsViewChange-choice-me": "Ja"
 }

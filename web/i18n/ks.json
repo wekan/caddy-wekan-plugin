@@ -2374,5 +2374,6 @@
   "copy-to-clipboard": "کلپ بورڈس منٛز نقل کریو",
   "billing-field-name": "کھاتہٕ دار",
   "billing-field-iban": "IBAN کھاتہٕ نمبر",
-  "billing-field-bic": "BIC کوڈ"
+  "billing-field-bic": "BIC کوڈ",
+  "dueCardsViewChange-choice-me": "بہٕ"
 }

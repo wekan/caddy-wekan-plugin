@@ -2374,5 +2374,6 @@
   "copy-to-clipboard": "Cóipeáil chuig an ngearrthaisce",
   "billing-field-name": "Sealbhóir an chuntais",
   "billing-field-iban": "Uimhir IBAN",
-  "billing-field-bic": "Cód BIC"
+  "billing-field-bic": "Cód BIC",
+  "dueCardsViewChange-choice-me": "Mise"
 }

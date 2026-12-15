@@ -2374,5 +2374,6 @@
   "copy-to-clipboard": "ចម្លងទៅក្តារតម្បៀតខ្ទាស់",
   "billing-field-name": "ម្ចាស់គណនី",
   "billing-field-iban": "លេខគណនី IBAN",
-  "billing-field-bic": "លេខកូដ BIC"
+  "billing-field-bic": "លេខកូដ BIC",
+  "dueCardsViewChange-choice-me": "ខ្ញុំ"
 }

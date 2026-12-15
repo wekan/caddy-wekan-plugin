@@ -2374,5 +2374,6 @@
   "copy-to-clipboard": "क्लिपबोर्ड पर कॉपी करें",
   "billing-field-name": "खाताधारक",
   "billing-field-iban": "IBAN खाता संख्या",
-  "billing-field-bic": "BIC कोड"
+  "billing-field-bic": "BIC कोड",
+  "dueCardsViewChange-choice-me": "मैं"
 }

@@ -2374,5 +2374,6 @@
   "copy-to-clipboard": "Kopiearje nei klamboerd",
   "billing-field-name": "Rekkenhâlder",
   "billing-field-iban": "IBAN-rekkennûmer",
-  "billing-field-bic": "BIC-koade"
+  "billing-field-bic": "BIC-koade",
+  "dueCardsViewChange-choice-me": "My"
 }

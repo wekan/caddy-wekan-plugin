@@ -2374,5 +2374,6 @@
   "copy-to-clipboard": "Còpia in su pinniche",
   "billing-field-name": "Titulare de su contu",
   "billing-field-iban": "Contu IBAN",
-  "billing-field-bic": "Còdighe BIC"
+  "billing-field-bic": "Còdighe BIC",
+  "dueCardsViewChange-choice-me": "Deo"
 }

@@ -2374,5 +2374,6 @@
   "copy-to-clipboard": "Copia neli appunti",
   "billing-field-name": "Titulari dû cuntu",
   "billing-field-iban": "Cuntu IBAN",
-  "billing-field-bic": "Còdici BIC"
+  "billing-field-bic": "Còdici BIC",
+  "dueCardsViewChange-choice-me": "Iu"
 }

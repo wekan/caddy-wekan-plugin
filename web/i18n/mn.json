@@ -2374,5 +2374,6 @@
   "copy-to-clipboard": "Түр санах ойд хуулах",
   "billing-field-name": "Данс эзэмшигч",
   "billing-field-iban": "IBAN дансны дугаар",
-  "billing-field-bic": "BIC код"
+  "billing-field-bic": "BIC код",
+  "dueCardsViewChange-choice-me": "Би"
 }
