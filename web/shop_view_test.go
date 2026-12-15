@@ -431,6 +431,12 @@ func TestShopBoardView(t *testing.T) {
 			t.Errorf("confirmation email lost invoicer detail %q", detail)
 		}
 	}
+	styleResponse, stylesheet := get(t, guest, w.srv.URL+"/static/wekan.css")
+	if styleResponse.StatusCode != http.StatusOK ||
+		!regexp.MustCompile(`(?s)\.shop-payment-qr\s*\{[^}]*max-width:\s*100%`).MatchString(stylesheet) ||
+		!regexp.MustCompile(`(?s)@media print\s*\{\s*\.shop-payment-instructions\s*\{[^}]*break-inside:\s*avoid`).MatchString(stylesheet) {
+		t.Fatal("the served stylesheet is missing the receipt QR sizing or print rule")
+	}
 	var saved struct {
 		Card      `bson:",inline"`
 		Order     shopOrderRecord `bson:"shopOrder"`
