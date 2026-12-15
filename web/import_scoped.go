@@ -1147,6 +1147,17 @@ func (s *Server) importScopedInto(r *http.Request, u *User, b *Board, t scopedTa
 
 func scopedExternalTaskDocument(parsed jsObject, want exportWant) map[string]any {
 	tasks := importTasks(parsed)
+	// Scoped OpenProject updates use the Dates field below, including the
+	// original timestamp's precision and offset.
+	for _, raw := range tasks {
+		if task, ok := raw.(jsObject); ok && jsGet(task, "openProjectOriginalUpdated") != nil {
+			if custom, ok := jsGet(task, "custom_fields").(jsObject); ok {
+				custom = slices.Clone(custom)
+				custom.del("OpenProject last updated")
+				task.set("custom_fields", custom)
+			}
+		}
+	}
 	fields := importedFieldDefinitions(tasks, parsed).Fields
 	definitions := make([]any, 0, len(fields))
 	for _, field := range fields {

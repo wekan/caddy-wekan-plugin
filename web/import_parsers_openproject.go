@@ -895,6 +895,12 @@ func pruneOpenProjectTasks(doc *jsObject, fields []string) {
 				if slices.Contains(openProjectPeopleFields, field.Key) {
 					group = "people"
 				}
+				switch field.Key {
+				case "OpenProject source author path", "OpenProject source reporter path":
+					if !want("people") {
+						continue
+					}
+				}
 				if want(group) {
 					values = append(values, field)
 				}
