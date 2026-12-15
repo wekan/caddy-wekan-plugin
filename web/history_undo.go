@@ -684,7 +684,8 @@ func (s *Server) applyHistoryRow(ctx context.Context, row map[string]any, direct
 			content = map[string]any{"field": "wipLimit", "value": nil}
 		}
 	}
-	if docString(row, "entityType") == "checklist" && docString(row, "group") == "checklists" {
+	if docString(row, "entityType") == "checklist" && docString(row, "group") == "checklists" &&
+		docString(historyViewContent(row), "field") == "" {
 		switch docString(row, "changeType") {
 		case "added":
 			if direction != "restore" {
@@ -711,7 +712,8 @@ func (s *Server) applyHistoryRow(ctx context.Context, row map[string]any, direct
 		}
 		return s.replayCommentLifecycle(ctx, row, content, remove, added)
 	}
-	if docString(row, "entityType") == "checklistItem" && docString(row, "group") == "checklists" {
+	if docString(row, "entityType") == "checklistItem" && docString(row, "group") == "checklists" &&
+		docString(historyViewContent(row), "field") == "" {
 		switch docString(row, "changeType") {
 		case "added":
 			if direction != "restore" {
