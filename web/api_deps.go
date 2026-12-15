@@ -168,19 +168,31 @@ func (s *Server) apiCardDependencies(w http.ResponseWriter, r *http.Request, u *
 	writeJSON(w, http.StatusOK, deps)
 }
 
+func dependencyBadRequest(w http.ResponseWriter, message string) {
+	writeJSON(w, http.StatusBadRequest, map[string]string{"error": message})
+}
+
 // depBody is a dependency's type, color and icon from a request, checked.
 func depBody(w http.ResponseWriter, req map[string]any) (dependency, bool) {
 	var d dependency
+	for _, key := range []string{"type", "color", "icon"} {
+		if value, present := req[key]; present {
+			if _, valid := value.(string); !valid {
+				dependencyBadRequest(w, "Invalid dependency field")
+				return d, false
+			}
+		}
+	}
 	d.Type, _ = req["type"].(string)
 	d.Color, _ = req["color"].(string)
 	d.Icon, _ = req["icon"].(string)
 	switch {
 	case d.Type != "" && !slices.Contains(dependencyTypes, d.Type):
-		apiError(w, http.StatusBadRequest, "type must be one of: related-to, blocks, is-blocked-by, fixes, is-fixed-by, duplicates, is-duplicated-by")
+		dependencyBadRequest(w, "type must be one of: related-to, blocks, is-blocked-by, fixes, is-fixed-by, duplicates, is-duplicated-by")
 	case d.Color != "" && !dependencyColor.MatchString(d.Color):
-		apiError(w, http.StatusBadRequest, "color is #rgb, #rrggbb or a color name")
+		dependencyBadRequest(w, "color is #rgb, #rrggbb or a color name")
 	case d.Icon != "" && !dependencyIcon.MatchString(d.Icon):
-		apiError(w, http.StatusBadRequest, "icon is a Font Awesome icon name")
+		dependencyBadRequest(w, "icon is a Font Awesome icon name")
 	default:
 		return d, true
 	}
@@ -205,8 +217,8 @@ func (s *Server) apiAddDependency(w http.ResponseWriter, r *http.Request, u *Use
 		return
 	}
 	var req map[string]any
-	if err := decodeJSON(r, &req); err != nil {
-		apiError(w, http.StatusBadRequest, err.Error())
+	if err := decodeJSON(r, &req); err != nil && r.ContentLength != 0 {
+		dependencyBadRequest(w, err.Error())
 		return
 	}
 	c, deps := s.depCard(r, b, r.PathValue("card"))
@@ -219,7 +231,7 @@ func (s *Server) apiAddDependency(w http.ResponseWriter, r *http.Request, u *Use
 		target, _ = req["dependsOn"].(string)
 	}
 	if target == "" || target == c.ID {
-		apiError(w, http.StatusBadRequest, "A valid target cardId is required")
+		dependencyBadRequest(w, "A valid target cardId is required")
 		return
 	}
 	d, ok := depBody(w, req)
@@ -228,7 +240,7 @@ func (s *Server) apiAddDependency(w http.ResponseWriter, r *http.Request, u *Use
 	}
 	t, _ := s.depCard(r, b, target)
 	if t == nil {
-		apiError(w, http.StatusBadRequest, "Target card is not on this board")
+		dependencyBadRequest(w, "Target card is not on this board")
 		return
 	}
 	if !mayEditDependency(b, u, c, t) {
@@ -267,8 +279,8 @@ func (s *Server) apiEditDependency(w http.ResponseWriter, r *http.Request, u *Us
 		return
 	}
 	var req map[string]any
-	if err := decodeJSON(r, &req); err != nil {
-		apiError(w, http.StatusBadRequest, err.Error())
+	if err := decodeJSON(r, &req); err != nil && r.ContentLength != 0 {
+		dependencyBadRequest(w, err.Error())
 		return
 	}
 	c, deps := s.depCard(r, b, r.PathValue("card"))
@@ -284,8 +296,11 @@ func (s *Server) apiEditDependency(w http.ResponseWriter, r *http.Request, u *Us
 	if !ok {
 		return
 	}
-	if d.Type == "" && d.Color == "" && d.Icon == "" {
-		apiError(w, http.StatusBadRequest, "Provide at least one of type, color, icon")
+	_, hasType := req["type"]
+	_, hasColor := req["color"]
+	_, hasIcon := req["icon"]
+	if !hasType && !hasColor && !hasIcon {
+		dependencyBadRequest(w, "Provide at least one of type, color, icon")
 		return
 	}
 	target := r.PathValue("target")
@@ -295,15 +310,16 @@ func (s *Server) apiEditDependency(w http.ResponseWriter, r *http.Request, u *Us
 	}
 	for i := range deps {
 		if deps[i].CardID == target {
-			if d.Type != "" {
+			if hasType {
 				deps[i].Type = d.Type
 			}
-			if d.Color != "" {
+			if hasColor {
 				deps[i].Color = d.Color
 			}
-			if d.Icon != "" {
+			if hasIcon {
 				deps[i].Icon = d.Icon
 			}
+			deps[i] = deps[i].normalized()
 		}
 	}
 	if _, err := s.cardsUpdateOne(r.Context(), u.ID, bson.M{"_id": c.ID}, bson.M{"$set": bson.M{"cardDependencies": deps}}); err != nil {

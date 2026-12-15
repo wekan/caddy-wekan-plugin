@@ -1882,3 +1882,7 @@ body.desktop-mode .minicard .badges { clear: both; }
     break-inside: avoid;
   }
 }
+
+label[for="auto-archive-days"] {
+  display: block;
+}
