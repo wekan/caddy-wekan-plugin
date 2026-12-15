@@ -12,6 +12,8 @@ import (
 	"github.com/boombuler/barcode"
 	"github.com/boombuler/barcode/qr"
 	"html/template"
+	"image"
+	"image/draw"
 	"image/png"
 	"net/http"
 	"net/mail"
@@ -222,14 +224,20 @@ func shopSEPAImage(payload string) template.URL {
 	if err != nil {
 		return ""
 	}
-	// Four white modules on each edge provide the QR quiet zone.
-	size := (code.Bounds().Dx() + 8) * 4
-	image, err := barcode.Scale(code, size, size)
+	// Render at a fixed scale so the quiet zone is always four white modules.
+	const scale, margin = 4, 4
+	symbolSize := code.Bounds().Dx() * scale
+	symbol, err := barcode.Scale(code, symbolSize, symbolSize)
 	if err != nil {
 		return ""
 	}
+	padding := margin * scale
+	size := symbolSize + 2*padding
+	canvas := image.NewGray(image.Rect(0, 0, size, size))
+	draw.Draw(canvas, canvas.Bounds(), image.White, image.Point{}, draw.Src)
+	draw.Draw(canvas, symbol.Bounds().Add(image.Pt(padding, padding)), symbol, image.Point{}, draw.Src)
 	var out bytes.Buffer
-	if png.Encode(&out, image) != nil {
+	if png.Encode(&out, canvas) != nil {
 		return ""
 	}
 	// The scheme and media type are constants, and the rest is encoded PNG.

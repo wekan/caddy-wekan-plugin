@@ -2,6 +2,8 @@ package web
 
 import (
 	"context"
+	"encoding/base64"
+	"image/png"
 	"io"
 	"maps"
 	"net/http"
@@ -148,6 +150,35 @@ func TestShopSEPAPayload(t *testing.T) {
 	}
 	if got := shopSEPAPayload(method, "25.00", "USD", "order", ""); got != "" {
 		t.Fatalf("non-EUR payload: %q", got)
+	}
+}
+
+func TestShopSEPAImageQuietZone(t *testing.T) {
+	payload := shopSEPAPayload(bson.M{"name": "A", "iban": "NO9386011117947"}, "1.00", "EUR", "o", "")
+	data, ok := strings.CutPrefix(string(shopSEPAImage(payload)), "data:image/png;base64,")
+	if !ok {
+		t.Fatal("missing SEPA PNG")
+	}
+	img, err := png.Decode(base64.NewDecoder(base64.StdEncoding, strings.NewReader(data)))
+	if err != nil {
+		t.Fatal(err)
+	}
+	bounds := img.Bounds()
+	const quiet = 16
+	for y := 0; y < bounds.Dy(); y++ {
+		for x := 0; x < bounds.Dx(); x++ {
+			if x >= quiet && x < bounds.Dx()-quiet && y >= quiet && y < bounds.Dy()-quiet {
+				continue
+			}
+			r, g, b, a := img.At(x, y).RGBA()
+			if r != 65535 || g != 65535 || b != 65535 || a != 65535 {
+				t.Fatalf("quiet zone pixel (%d,%d) is not opaque white", x, y)
+			}
+		}
+	}
+	r, _, _, _ := img.At(quiet, quiet).RGBA()
+	if r != 0 {
+		t.Fatal("top left finder pattern does not start after the quiet zone")
 	}
 }
 
