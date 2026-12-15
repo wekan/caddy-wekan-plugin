@@ -138,7 +138,11 @@ func (s *Server) notificationRecipients(ctx context.Context, actorID string, a, 
 	}
 	// #5833: the member or assignee just added is told directly.
 	if t := str("activityType"); (t == "joinMember" || t == "joinAssignee") && os.Getenv("NOTIFY_ON_ASSIGN") != "false" {
-		watchers = addAll(watchers, str("assigneeId"), str("memberId"))
+		assigned := str("assigneeId")
+		if assigned == "" {
+			assigned = str("memberId")
+		}
+		watchers = addAll(watchers, assigned)
 	}
 	// #6658: only active members who watch or track the board, or watch this
 	// list or card; a muted member is never opted back in by an assignment.

@@ -177,6 +177,46 @@ func TestNotificationRecipientsRespectAssignmentOptOut(t *testing.T) {
 	}
 }
 
+func TestNotificationRecipientsPreferDirectAssignee(t *testing.T) {
+	w := newTestWeKan(t)
+	ctx := context.Background()
+	t.Setenv("NOTIFY_ON_ASSIGN", "true")
+	actor := w.seedUser(t, "actor", "pw")
+	member := w.seedUser(t, "member", "pw")
+	assignee := w.seedUser(t, "assignee", "pw")
+	board, err := w.s.CreateBoard(ctx, actor, "Assignments")
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, userID := range []string{member.ID, assignee.ID} {
+		setMember(t, w, board.ID, Member{UserID: userID, IsActive: true})
+	}
+	if _, err := w.db.Collection("boards").UpdateOne(ctx, bson.M{"_id": board.ID}, bson.M{
+		"$set": bson.M{"watchers": bson.A{
+			bson.M{"userId": member.ID, "level": "tracking"},
+			bson.M{"userId": assignee.ID, "level": "tracking"},
+		}},
+	}); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := w.db.Collection("card_comments").InsertOne(ctx, bson.M{
+		"_id": "mention", "boardId": board.ID, "cardId": "target", "text": "@card_assignees",
+	}); err != nil {
+		t.Fatal(err)
+	}
+	activity := bson.M{
+		"boardId": board.ID, "cardId": "target", "activityType": "joinAssignee",
+		"memberId": member.ID, "assigneeId": assignee.ID,
+	}
+	if recipients := w.s.notificationRecipients(ctx, actor.ID, activity, nil); !slices.Equal(recipients, []string{member.ID, assignee.ID}) {
+		t.Fatalf("ordinary tracking and direct assignment: %v", recipients)
+	}
+	activity["commentId"] = "mention"
+	if recipients := w.s.notificationRecipients(ctx, actor.ID, activity, nil); !slices.Equal(recipients, []string{assignee.ID}) {
+		t.Fatalf("direct assignment with a mention: %v", recipients)
+	}
+}
+
 func TestNotificationRecipientsScopeCommentMentions(t *testing.T) {
 	w := newTestWeKan(t)
 	ctx := context.Background()
