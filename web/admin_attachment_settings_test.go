@@ -47,8 +47,17 @@ func TestAdminAttachmentSettings(t *testing.T) {
 	if ss3 := sd["storageConfig"].(map[string]any)["s3"].(map[string]any); ss3["secretAccessKey"] != "new-secret" || ss3["region"] != "eu" {
 		t.Errorf("a blank secret keeps the stored one: %v", ss3)
 	}
+	if code := call(t, "PUT", url, at, `{"storageConfig":{"filesystem":{"path":"custom/attachments"},"gridfs":{"write":false}}}`, &doc); code != 200 {
+		t.Fatalf("local storage settings: %d", code)
+	}
+	cfg := doc["storageConfig"].(map[string]any)
+	if cfg["filesystem"].(map[string]any)["path"] != "custom/attachments" || cfg["gridfs"].(map[string]any)["write"] != false {
+		t.Fatalf("local storage settings were not saved: %v", cfg)
+	}
 	for _, bad := range []string{`{"$where":"1"}`, `{"limitSettings":{"avatarsUploadBlocked":"yes"}}`, `{"defaultStorage":"ftp"}`,
-		`{"storageConfig":{"dropbox":{}}}`, `{"limitSettings":{"apiUploadMaxBytes":-1}}`, `{"storageConfig":{"s3":{"a.b":"x"}}}`} {
+		`{"storageConfig":{"dropbox":{}}}`, `{"storageConfig":{"gridfs":{"path":"custom"}}}`,
+		`{"storageConfig":{"filesystem":{"bucket":"custom"}}}`, `{"storageConfig":{"filesystem":{"path":false}}}`,
+		`{"storageConfig":{"gridfs":{"forcePathStyle":true}}}`, `{"limitSettings":{"apiUploadMaxBytes":-1}}`, `{"storageConfig":{"s3":{"a.b":"x"}}}`} {
 		if code := call(t, "PUT", url, at, bad, nil); code != 400 {
 			t.Errorf("negative: %s answers %d", bad, code)
 		}

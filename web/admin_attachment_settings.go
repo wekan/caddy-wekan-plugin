@@ -150,16 +150,23 @@ func cleanAttachmentSettings(in map[string]any) (bson.M, error) {
 				}
 				cp := bson.M{}
 				for f, fv := range p {
+					valid := false
 					switch {
-					case f == "enabled" || f == "read" || f == "write" || f == "forcePathStyle":
-						if !boolOK(fv) {
-							return nil, errors.New("storageConfig." + provider + "." + f + " is true or false")
-						}
+					case f == "enabled" || f == "read" || f == "write":
+						valid = boolOK(fv)
+					case provider == "filesystem":
+						valid = f == "path" && textOK(fv)
+					case provider == "gridfs":
+						// GridFS has no additional settings.
+					case f == "forcePathStyle":
+						valid = boolOK(fv)
 					case strings.HasSuffix(f, "Set"):
 						continue // the client's marker, never stored
-					case ruleFieldName.MatchString(f) && textOK(fv):
 					default:
-						return nil, errors.New("storageConfig." + provider + "." + f + " is not a setting")
+						valid = ruleFieldName.MatchString(f) && textOK(fv)
+					}
+					if !valid {
+						return nil, errors.New("storageConfig." + provider + "." + f + " is not a setting of that kind")
 					}
 					cp[f] = fv
 				}
