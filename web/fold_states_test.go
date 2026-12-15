@@ -34,7 +34,7 @@ func TestFoldStates(t *testing.T) {
 		t.Fatal("the board setting should hide the minicard menu")
 	}
 
-	for _, want := range []string{`id="swimlane-` + rb.Swimlane + `"`, "js-collapse-swimlane", "js-collapse-minicard", "js-collapse-checklist", "Hidden item"} {
+	for _, want := range []string{`id="swimlane-` + rb.Swimlane + `"`, "js-collapse-swimlane", `aria-expanded="true" aria-label="Collapse" title="Collapse"`, "js-collapse-checklist", "Hidden item"} {
 		if !strings.Contains(html, want) {
 			t.Fatalf("unfolded, the page has %s", want)
 		}
@@ -48,7 +48,7 @@ func TestFoldStates(t *testing.T) {
 		}
 	}
 	html = page()
-	if !strings.Contains(html, "minicard-collapsed") || strings.Contains(html, "Hidden item") {
+	if !strings.Contains(html, "minicard-collapsed") || !strings.Contains(html, `aria-expanded="false" aria-label="Uncollapse" title="Uncollapse"`) || strings.Contains(html, "Hidden item") {
 		t.Error("the minicard and its checklist are folded")
 	}
 	for _, enabled := range []bool{false, true} {
