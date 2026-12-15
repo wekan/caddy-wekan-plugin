@@ -2494,8 +2494,8 @@
                               if $c.MinicardStickers
                                 .badge.badge-state-image-only.minicard-stickers
                                   each sticker in $c.MinicardStickers
-                                    span.badge-icon.minicard-sticker(title="{{.Name}}")
-                                      i.fa(class="fa-{{.Icon}}{{if .Highlight}} sticker-{{.Highlight}}{{end}}")
+                                    span.badge-icon.minicard-sticker(role="img", aria-label="{{.Name}}", title="{{.Name}}")
+                                      i.fa(class="fa-{{.Icon}}{{if .Highlight}} sticker-{{.Highlight}}{{end}}", aria-hidden="true")
                             else if eq .Key "poker"
                               if $c.MinicardPoker
                                 .badge.badge-state-image-only.minicard-poker(title="{{if $c.MinicardPoker.Enabled}}{{t $.L `poker-question`}}{{else}}{{$c.MinicardPoker.Question}}{{end}}")

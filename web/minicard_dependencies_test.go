@@ -96,7 +96,7 @@ func TestMinicardNumberUsesReadableSource(t *testing.T) {
 	if !strings.Contains(html, `class="js-linked-link" href="/b/`+source.ID+`/source/`+source.Card+`"`) {
 		t.Fatal("the linked minicard should link to the readable source")
 	}
-	if !strings.Contains(html, `minicard-sticker" title="&lt;Review&gt;"`) ||
+	if !strings.Contains(html, `minicard-sticker" role="img" aria-label="&lt;Review&gt;" title="&lt;Review&gt;"`) ||
 		!strings.Contains(html, "fa-star sticker-green") || strings.Contains(html, "Invalid sticker") {
 		t.Fatal("expected only the valid sticker from the readable source")
 	}
