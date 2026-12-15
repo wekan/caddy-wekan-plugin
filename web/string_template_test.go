@@ -292,6 +292,21 @@ func TestTemplateRegexVariableNewlinesRespectCharacterClasses(t *testing.T) {
 	}
 }
 
+func TestTemplateRegexExplicitLF(t *testing.T) {
+	for _, test := range []struct{ pattern, flags, want string }{
+		{`(*LF)^.+$`, "gm", "X\nX"},
+		{`(*LF)(*BSR_ANYCRLF)\R`, "", "aXb"},
+		{`(*LF)(*UTF)^.+$`, "gm", "X\nX"},
+	} {
+		if got, ok := templateRegexReplace("a\r\nb", test.pattern, test.flags, "X"); !ok || got != test.want {
+			t.Errorf("%s: got %q with success %v, want %q", test.pattern, got, ok, test.want)
+		}
+	}
+	if _, ok := templateRegexReplace("a", `a(*LF)`, "", "X"); ok {
+		t.Error("accepted an LF directive after pattern text")
+	}
+}
+
 func TestTemplateRegexExplicitUTF(t *testing.T) {
 	for _, test := range []struct{ input, pattern, want string }{
 		{"😀", `(*UTF)^.$`, "X"},

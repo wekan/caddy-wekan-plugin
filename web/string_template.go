@@ -664,6 +664,9 @@ func templateRegexReplace(value, pattern, flags, repl string) (string, bool) {
 		if rest, ok := strings.CutPrefix(pattern, "(*UTF)"); ok {
 			// Go already matches Unicode code points.
 			pattern = rest
+		} else if rest, ok := strings.CutPrefix(pattern, "(*LF)"); ok {
+			// Go uses LF for dots and multiline anchors.
+			pattern = rest
 		} else if rest, ok := strings.CutPrefix(pattern, "(*BSR_ANYCRLF)"); ok {
 			pattern, lineBreak = rest, `(?:\r\n|[\r\n])`
 		} else if rest, ok := strings.CutPrefix(pattern, "(*BSR_UNICODE)"); ok {
