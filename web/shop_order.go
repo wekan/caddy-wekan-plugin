@@ -133,6 +133,7 @@ var shopManualMethods = []struct{ Kind, Label, Field string }{
 	{"bank-transfer", msg("billing-method-bank-transfer"), "bankDetails"},
 	{"cash", msg("billing-method-cash"), "cashDetails"},
 	{"cheque", msg("billing-method-cheque"), "chequeDetails"},
+	{"invoice", msg("billing-invoice"), "invoiceDetails"},
 	{"other", msg("billing-method-other"), "otherDetails"},
 }
 

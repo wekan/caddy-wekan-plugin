@@ -188,6 +188,7 @@ func TestShopBoardView(t *testing.T) {
 				"method": bson.M{"type": "link", "label": "Pay <online>", "url": "https://pay.example.test/order?number={number}&amount={amount}&currency={currency}&reference={reference}"}},
 			bson.M{"id": "bank", "enabled": true,
 				"method": bson.M{"type": "bank-transfer", "name": "Shop test recipient", "details": "Account fixture"}},
+			bson.M{"id": "invoice", "enabled": true, "method": bson.M{"type": "invoice", "details": "Invoice follows by email"}},
 			bson.M{"id": "cash", "enabled": true, "method": bson.M{"type": "cash", "details": "Pay at pickup"}},
 			bson.M{"id": "other", "enabled": true, "method": bson.M{"type": "other", "label": "Store credit", "details": "Present your voucher"}},
 			bson.M{"id": "paypal", "enabled": true, "method": bson.M{"type": "paypal", "user": "TestSeller"}},
@@ -242,7 +243,7 @@ func TestShopBoardView(t *testing.T) {
 	for attempt := 0; attempt < 2; attempt++ {
 		if res, page = post(t, guest, orderURL, form); res.StatusCode != http.StatusCreated || !strings.Contains(page, "https://pay.example.test/order?number=") ||
 			!strings.Contains(page, "Thank you &lt;buyer&gt;") || !strings.Contains(page, "Suite &lt;2&gt;") || !strings.Contains(page, "VAT-FIXTURE") || !strings.Contains(page, "Shop &lt;issuer&gt;") || !strings.Contains(page, "20.00 EUR") || !strings.Contains(page, " 5.00 EUR") || !strings.Contains(page, "Pay &lt;online&gt;") || !strings.Contains(page, "amount=25.00&amp;currency=EUR&amp;reference=RF") ||
-			!strings.Contains(page, "Shop test recipient") || !strings.Contains(page, "Account fixture") || !strings.Contains(page, "Pay at pickup") || !strings.Contains(page, "Store credit") || !strings.Contains(page, "Present your voucher") || !strings.Contains(page, "https://paypal.me/TestSeller/25.00EUR") {
+			!strings.Contains(page, "Shop test recipient") || !strings.Contains(page, "Account fixture") || !strings.Contains(page, "Invoice follows by email") || !strings.Contains(page, "Pay at pickup") || !strings.Contains(page, "Store credit") || !strings.Contains(page, "Present your voucher") || !strings.Contains(page, "https://paypal.me/TestSeller/25.00EUR") {
 			t.Fatalf("order submission: %d %s", res.StatusCode, page)
 		}
 		if attempt == 0 {
@@ -261,7 +262,7 @@ func TestShopBoardView(t *testing.T) {
 	}
 	messages := sink.messages()
 	if len(messages) != 1 || !strings.Contains(messages[0], "test@example.test") ||
-		!strings.Contains(messages[0], "Pay <online>") || !strings.Contains(messages[0], "Account fixture") || !strings.Contains(messages[0], "Pay at pickup") || !strings.Contains(messages[0], "Present your voucher") || !strings.Contains(messages[0], "https://paypal.me/TestSeller/25.00EUR") || !strings.Contains(messages[0], "20.00 EUR") || !strings.Contains(messages[0], " 5.00 EUR") || !strings.Contains(messages[0], "25.00 EUR") || strings.Contains(messages[0], "Delivery Lane") {
+		!strings.Contains(messages[0], "Pay <online>") || !strings.Contains(messages[0], "Account fixture") || !strings.Contains(messages[0], "Invoice follows by email") || !strings.Contains(messages[0], "Pay at pickup") || !strings.Contains(messages[0], "Present your voucher") || !strings.Contains(messages[0], "https://paypal.me/TestSeller/25.00EUR") || !strings.Contains(messages[0], "20.00 EUR") || !strings.Contains(messages[0], " 5.00 EUR") || !strings.Contains(messages[0], "25.00 EUR") || strings.Contains(messages[0], "Delivery Lane") {
 		t.Fatalf("expected one order receipt containing the total, without the address: %d messages", len(messages))
 	}
 	for _, detail := range []string{"Shop <issuer>", "VAT-FIXTURE", "Shop Lane", "Suite <2>", "Thank you <buyer>"} {
@@ -382,6 +383,7 @@ func TestShopSettingsEditor(t *testing.T) {
 	form.Set("billingIssuerAddress", " Shop Lane\r\nSuite <2> ")
 	form.Set("bankName", "Shop test recipient")
 	form.Set("bankDetails", "Account fixture")
+	form.Set("invoiceDetails", "Invoice follows by email")
 	form.Set("cashDetails", "Pay at pickup")
 	form.Set("otherLabel", "Store credit")
 	form.Set("otherDetails", "Present your voucher")
@@ -400,7 +402,7 @@ func TestShopSettingsEditor(t *testing.T) {
 		t.Fatalf("shop settings save: %d", res.StatusCode)
 	}
 	res, page = get(t, annClient, address)
-	if res.StatusCode != http.StatusOK || !strings.Contains(page, "Suite &lt;2&gt;") || !strings.Contains(page, "VAT-FIXTURE") || !strings.Contains(page, "Shop &lt;issuer&gt;") || !strings.Contains(page, "Online checkout") || !strings.Contains(page, "New catalog") || !strings.Contains(page, "Store credit") || !strings.Contains(page, "Present your voucher") ||
+	if res.StatusCode != http.StatusOK || !strings.Contains(page, "Suite &lt;2&gt;") || !strings.Contains(page, "VAT-FIXTURE") || !strings.Contains(page, "Shop &lt;issuer&gt;") || !strings.Contains(page, "Invoice follows by email") || !strings.Contains(page, "Online checkout") || !strings.Contains(page, "New catalog") || !strings.Contains(page, "Store credit") || !strings.Contains(page, "Present your voucher") ||
 		!strings.Contains(page, `value="1" checked`) || !strings.Contains(page, `value="`+price+`" selected`) {
 		t.Fatalf("shop settings reload: %d %s", res.StatusCode, page)
 	}
