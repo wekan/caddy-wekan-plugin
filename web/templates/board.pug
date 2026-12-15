@@ -2536,9 +2536,9 @@
                                   span.badge-text.check-list-text {{$c.MinicardSubtaskProgress}}
                             else if eq .Key "checklistCount"
                               if $c.MinicardChecklistCount
-                                .badge(class="{{if and $c.MinicardChecklistCount.Total (eq $c.MinicardChecklistCount.Finished $c.MinicardChecklistCount.Total)}}is-finished{{end}}", title="{{t $.L `checklists`}}")
+                                .badge(class="{{if and $c.MinicardChecklistCount.Total (eq $c.MinicardChecklistCount.Finished $c.MinicardChecklistCount.Total)}}is-finished{{end}}", role="img", aria-label="{{t $.L `checklists`}}: {{$c.MinicardChecklistCount.Finished}}/{{$c.MinicardChecklistCount.Total}}", title="{{t $.L `checklists`}}")
                                   span.badge-icon
-                                    i.fa.fa-check-square-o
+                                    i.fa.fa-check-square-o(aria-hidden="true")
                                   span.badge-text.check-list-text {{$c.MinicardChecklistCount.Finished}}/{{$c.MinicardChecklistCount.Total}}
                             else if eq .Key "checklists"
                               //- WeKan's minicardChecklist: a checklist its card shows on the

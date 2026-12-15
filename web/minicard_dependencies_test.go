@@ -251,7 +251,7 @@ func TestMinicardChecklistCountIncludesHiddenItems(t *testing.T) {
 		t.Fatal(err)
 	}
 	_, html = get(t, client, url)
-	if !strings.Contains(html, `check-list-text">2/2</span>`) || !strings.Contains(html, `class="badge is-finished"`) {
+	if !strings.Contains(html, `check-list-text">2/2</span>`) || !strings.Contains(html, `class="badge is-finished" role="img" aria-label="Checklists: 2/2"`) {
 		t.Fatal("expected the completed count badge")
 	}
 }
