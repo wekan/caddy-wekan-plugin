@@ -163,6 +163,16 @@ func TestActivityNotificationRecoveryControls(t *testing.T) {
 	if len(rows(report("manualretry00001", 1))) != 0 {
 		t.Error("completed work leaves the report")
 	}
+	// Bulk retry shares the same delivery path and leaves completed work alone.
+	for _, id := range []string{"bulkmanualretry1", "bulkmanualretry2"} {
+		seed(id, now, mail(id))
+	}
+	for attempt := 0; attempt < 2; attempt++ {
+		out := asBoss("retryAllActivityNotifications", `[]`)
+		if out["result"] == nil || jobs("bulkmanualretry1") != 1 || jobs("bulkmanualretry2") != 1 || jobs("manualretry00001") != 1 {
+			t.Fatalf("bulk retry attempt %d: %v", attempt+1, out)
+		}
+	}
 
 	// Cancellation: nothing more delivered, never resumed, the content gone.
 	_, _ = w.db.Collection("users").UpdateOne(ctx, bson.M{"_id": bob.ID}, bson.M{"$set": bson.M{"loginDisabled": true}})
@@ -271,7 +281,7 @@ func TestRecoveryPage(t *testing.T) {
 	body(t, w.signIn(t, c, "boss", "pw"))
 	res, page := get(t, c, w.srv.URL+"/admin/problems/recovery")
 	if res.StatusCode != 200 || !strings.Contains(page, "activity-notification-recovery-reports") || !strings.Contains(page, "Pending activity notifications") ||
-		!strings.Contains(page, `data-k="activity-recovery-status-missing"`) {
+		!strings.Contains(page, `data-k="activity-recovery-status-missing"`) || !strings.Contains(page, `data-action="retry-all-activity-notifications"`) {
 		t.Fatalf("page: %d", res.StatusCode)
 	}
 	e := w.client(t)
