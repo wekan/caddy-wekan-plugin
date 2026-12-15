@@ -297,7 +297,7 @@ func (s *Server) render(w http.ResponseWriter, r *http.Request, page string, sta
 	}
 	if page == "signin" {
 		if site, ok := data["SiteDate"].(siteDateFormat); ok {
-			data["PageBackground"] = site.LoginBackgroundStyle()
+			data["PageBackground"], data["PageForeground"] = site.LoginColors()
 		}
 	}
 

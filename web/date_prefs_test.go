@@ -10,6 +10,32 @@ import (
 	"go.mongodb.org/mongo-driver/v2/bson"
 )
 
+func TestLoginBackgroundColors(t *testing.T) {
+	w := newTestWeKan(t)
+	ctx := context.Background()
+	for _, color := range []string{"#abc", "#112233", "red; invalid"} {
+		if _, err := w.db.Collection("settings").DeleteMany(ctx, bson.M{}); err != nil {
+			t.Fatal(err)
+		}
+		if _, err := w.db.Collection("settings").InsertOne(ctx, bson.M{"loginBackgroundColor": color}); err != nil {
+			t.Fatal(err)
+		}
+		response, err := w.client(t).Get(w.srv.URL + "/sign-in")
+		if err != nil {
+			t.Fatal(err)
+		}
+		page := body(t, response)
+		if strings.HasPrefix(color, "#") {
+			want := "background-color:" + color + ";--login-background:" + color + ";--login-foreground:#"
+			if !strings.Contains(page, want) {
+				t.Errorf("sign-in page missing configured colors for %q", color)
+			}
+		} else if strings.Contains(page, color) || strings.Contains(page, "--login-background:") {
+			t.Errorf("sign-in page rendered an invalid background color")
+		}
+	}
+}
+
 // The member's date settings, as WeKan's Member Settings / Date (#4335):
 // changeDateFormat, changeStartDayOfWeek and changeCalendarSystem, each
 // refusing what WeKan's schema and catalog refuse, and the page drawing dates

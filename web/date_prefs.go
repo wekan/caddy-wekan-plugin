@@ -287,16 +287,16 @@ func (site siteDateFormat) HeaderLogoHeight() int {
 
 var loginBackgroundHex = regexp.MustCompile(`^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6})$`)
 
-func (site siteDateFormat) LoginBackgroundStyle() template.CSS {
+func (site siteDateFormat) LoginColors() (background, foreground string) {
 	color := strings.TrimSpace(site.LoginBackground)
-	if loginBackgroundHex.MatchString(color) {
-		hex := color[1:]
-		if len(hex) == 3 {
-			hex = strings.Repeat(hex[0:1], 2) + strings.Repeat(hex[1:2], 2) + strings.Repeat(hex[2:3], 2)
-		}
-		return template.CSS("background-color:" + color + ";--login-background:" + color + ";--login-foreground:#" + xTextColor("FF" + hex)[2:])
+	if !loginBackgroundHex.MatchString(color) {
+		return "", ""
 	}
-	return ""
+	hex := color[1:]
+	if len(hex) == 3 {
+		hex = strings.Repeat(hex[0:1], 2) + strings.Repeat(hex[1:2], 2) + strings.Repeat(hex[2:3], 2)
+	}
+	return color, "#" + xTextColor("FF" + hex)[2:]
 }
 
 func (site siteDateFormat) CustomHelpLink() string { return externalPageLink(site.HelpURL) }
