@@ -271,7 +271,7 @@ func (s *Server) collectExternal(ctx context.Context, b *Board, u *User, format 
 	}
 	planning := want.has("scrum") && slices.Contains([]string{
 		"pivotal", "linear", "openproject", "gitlab", "taiga", "jira", "asana", "deck", "kanboard", "zenkit", "trello", "trellozip",
-		"github", "gitea", "forgejo", "markdown",
+		"github", "gitea", "forgejo", "markdown", "opml", "leo",
 	}, format)
 	if planning {
 		filter := bson.M{"boardId": eq(b.ID), "state": bson.M{"$ne": "cancelled"}}
@@ -1025,6 +1025,7 @@ func outlineCardBody(item extItem) string {
 // formatOpml is opmlOutlineFormat.js: the lists, their cards with their
 // descriptions as notes, and checklists below them.
 func formatOpml(d extBoard) string {
+	sprints := exportSprintNames(d)
 	var outline func(text, note string, done bool, created, category string, kids []func(string) string, indent string) string
 	outline = func(text, note string, done bool, created, category string, kids []func(string) string, indent string) string {
 		attrs := `text="` + opmlAttr.Replace(text) + `"`
@@ -1087,7 +1088,7 @@ func formatOpml(d extBoard) string {
 						categories = append(categories, category)
 					}
 				}
-				return outline(i.Title, outlineCardBody(i), isClosedList(i.ListTitle), created, strings.Join(categories, ","), cks, ind)
+				return outline(i.Title, appendExportSprint(outlineCardBody(i), sprints[i.SprintID]), isClosedList(i.ListTitle), created, strings.Join(categories, ","), cks, ind)
 			})
 		}
 		body = append(body, outline(t, "", false, "", "", kids, "    "))

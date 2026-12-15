@@ -40,6 +40,7 @@ var leoEscape = strings.NewReplacer("&", "&amp;", "<", "&lt;", ">", "&gt;", `"`,
 // formatLeo is WeKan's: lists, cards and checklists as nested nodes, each
 // numbered as it is made - a node before its children.
 func formatLeo(d extBoard) string {
+	sprints := exportSprintNames(d)
 	next := 0
 	var bodies []string
 	type kid func(indent string) string
@@ -94,7 +95,7 @@ func formatLeo(d extBoard) string {
 				if created := parseISO(i.CreatedAt); !created.IsZero() {
 					stamp = created.Format("20060102150405")
 				}
-				return node(i.Title, outlineCardBody(i), stamp, isClosedList(i.ListTitle), cls, indent)
+				return node(i.Title, appendExportSprint(outlineCardBody(i), sprints[i.SprintID]), stamp, isClosedList(i.ListTitle), cls, indent)
 			})
 		}
 		vnodes = append(vnodes, node(l.Title, "", "1", false, cards, ""))
