@@ -25,6 +25,8 @@
         if .Name
           p {{.Name}}
         pre {{.Details}}
+    if .SEPAImage
+      img(src="{{.SEPAImage}}", alt="SEPA")
     if .Footer
       pre {{.Footer}}
     a(href="{{.Shop}}") {{t $.L "shop-continue"}}

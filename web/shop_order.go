@@ -1,12 +1,18 @@
 package web
 
 import (
+	"bytes"
 	"context"
 	"crypto/sha256"
+	"encoding/base64"
 	"encoding/hex"
 	"encoding/json"
 	"errors"
 	"fmt"
+	"github.com/boombuler/barcode"
+	"github.com/boombuler/barcode/qr"
+	"html/template"
+	"image/png"
 	"net/http"
 	"net/mail"
 	"net/url"
@@ -178,6 +184,51 @@ func validShopIBAN(iban string) bool {
 	return remainder == 1
 }
 
+func shopSEPAPayload(method bson.M, amount, currency, number, reference string) string {
+	name, iban, bic := strOf(method["name"]), strOf(method["iban"]), strOf(method["bic"])
+	if currency != "EUR" || !shopDecimal.MatchString(amount) || len(amount) > 12 || amount == "0.00" ||
+		name == "" || utf16Len(name) > 70 || strings.ContainsAny(name, "\r\n") ||
+		!validShopIBAN(iban) || (bic != "" && !shopBIC.MatchString(bic)) {
+		return ""
+	}
+	fields := []string{"BCD", "002", "1", "SCT", bic, name, iban, "EUR" + amount, ""}
+	switch {
+	case strings.HasPrefix(reference, "RF"):
+		fields = append(fields, reference)
+	case strings.HasPrefix(reference, "+++"):
+		fields = append(fields, "", reference)
+	default:
+		fields = append(fields, "", number)
+	}
+	payload := strings.Join(fields, "\n")
+	if len(payload) > 331 {
+		return ""
+	}
+	return payload
+}
+
+func shopSEPAImage(payload string) template.URL {
+	if payload == "" {
+		return ""
+	}
+	code, err := qr.Encode(payload, qr.M, qr.Unicode)
+	if err != nil {
+		return ""
+	}
+	// Four white modules on each edge provide the QR quiet zone.
+	size := (code.Bounds().Dx() + 8) * 4
+	image, err := barcode.Scale(code, size, size)
+	if err != nil {
+		return ""
+	}
+	var out bytes.Buffer
+	if png.Encode(&out, image) != nil {
+		return ""
+	}
+	// The scheme and media type are constants, and the rest is encoded PNG.
+	return template.URL("data:image/png;base64," + base64.StdEncoding.EncodeToString(out.Bytes()))
+}
+
 type shopInstructions struct{ Label, Name, Details string }
 
 func shopManualInstructions(settings bson.M, lang string) []shopInstructions {
@@ -233,6 +284,7 @@ type shopOrderRecord struct {
 }
 
 type shopReceipt struct {
+	SEPAImage                                                template.URL
 	Total, Reference, Payment, PayPal                        string
 	PaymentLabel, Issuer, IssuerVATID, IssuerAddress, Footer string
 	Net, VAT                                                 string
@@ -272,7 +324,7 @@ func (s *Server) showShopReceipt(w http.ResponseWriter, r *http.Request, shop *B
 		s.render(w, r, "shop_order", http.StatusCreated, map[string]any{
 			"Title": shop.Title, "User": u, "Total": receipt.Total, "Payment": receipt.Payment, "PaymentLabel": receipt.PaymentLabel, "TaxNet": receipt.Net, "TaxVAT": receipt.VAT,
 			"Issuer": receipt.Issuer, "IssuerVATID": receipt.IssuerVATID, "IssuerAddress": receipt.IssuerAddress, "Footer": receipt.Footer, "Reference": receipt.Reference, "Instructions": receipt.Instructions, "PayPal": receipt.PayPal,
-			"Message": message, "Shop": shopLocation(shop, "", ""),
+			"SEPAImage": receipt.SEPAImage, "Message": message, "Shop": shopLocation(shop, "", ""),
 		})
 		return
 	}
@@ -456,6 +508,8 @@ func (s *Server) saveShopOrder(w http.ResponseWriter, r *http.Request, shop *Boa
 			card.Description += details.String()
 		}
 	}
+	_, sepa := shopMethod(shopPaymentMethods(settings), "sepa")
+	receipt.SEPAImage = shopSEPAImage(shopSEPAPayload(sepa, amount, currency, id, reference))
 	receipt.Reference = reference
 	receipt.Payment, receipt.PaymentLabel = payment, strOf(method["label"])
 	receipt.PayPal, receipt.Instructions = paypal, instructions

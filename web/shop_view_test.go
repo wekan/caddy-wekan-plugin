@@ -110,6 +110,17 @@ func TestShopOrderRecordReadsLegacyOrder(t *testing.T) {
 	}
 }
 
+func TestShopSEPAPayload(t *testing.T) {
+	method := bson.M{"name": "Fixture", "iban": "DE89370400440532013000", "bic": "COBADEFF"}
+	const want = "BCD\n002\n1\nSCT\nCOBADEFF\nFixture\nDE89370400440532013000\nEUR25.00\n\nRF032026000024"
+	if got := shopSEPAPayload(method, "25.00", "EUR", "order", "RF032026000024"); got != want {
+		t.Fatalf("EPC payload: %q", got)
+	}
+	if got := shopSEPAPayload(method, "25.00", "USD", "order", ""); got != "" {
+		t.Fatalf("non-EUR payload: %q", got)
+	}
+}
+
 func TestShopReference(t *testing.T) {
 	// These values match WeKan's paymentReference(2026, 42, kind).
 	for kind, want := range map[string]string{
@@ -360,7 +371,7 @@ func TestShopBoardView(t *testing.T) {
 		if res, page = post(t, guest, orderURL, form); res.StatusCode != http.StatusCreated || !strings.Contains(page, "https://pay.example.test/order?number=") ||
 			!strings.Contains(page, "Thank you &lt;buyer&gt;") || !strings.Contains(page, "Suite &lt;2&gt;") || !strings.Contains(page, "VAT-FIXTURE") || !strings.Contains(page, "Shop &lt;issuer&gt;") || !strings.Contains(page, "20.00 EUR") || !strings.Contains(page, " 5.00 EUR") || !strings.Contains(page, "Pay &lt;online&gt;") || !strings.Contains(page, "amount=25.00&amp;currency=EUR&amp;reference=RF") ||
 			!strings.Contains(page, "Shop test recipient") || !strings.Contains(page, "Account fixture") ||
-			!strings.Contains(page, "DE89370400440532013000") || !strings.Contains(page, "COBADEFF") || !strings.Contains(page, "Invoice follows by email") || !strings.Contains(page, "Pay at pickup") || !strings.Contains(page, "Store credit") || !strings.Contains(page, "Present your voucher") || !strings.Contains(page, "https://paypal.me/TestSeller/25.00EUR") {
+			!strings.Contains(page, "DE89370400440532013000") || !strings.Contains(page, "COBADEFF") || !strings.Contains(page, "Invoice follows by email") || !strings.Contains(page, "Pay at pickup") || !strings.Contains(page, "Store credit") || !strings.Contains(page, "Present your voucher") || !strings.Contains(page, "https://paypal.me/TestSeller/25.00EUR") || !strings.Contains(page, `src="data:image/png;base64,iVBORw0KGgo`) {
 			t.Fatalf("order submission: %d %s", res.StatusCode, page)
 		}
 		if attempt == 0 {
