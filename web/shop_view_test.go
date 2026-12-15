@@ -70,6 +70,22 @@ func TestShopQuoteTracksStockPolicy(t *testing.T) {
 	}
 }
 
+func TestShopQuoteTracksOnlinePaymentSettings(t *testing.T) {
+	settings := bson.M{"paymentMethods": bson.A{
+		bson.M{"method": bson.M{"type": "link", "url": "https://example.test/first"}},
+		bson.M{"method": bson.M{"type": "paypal", "user": "FirstSeller"}},
+	}}
+	original := shopOrderQuote("board", nil, 100, "EUR", settings)
+	_, link := shopMethod(shopPaymentMethods(settings), "link")
+	link["url"] = "https://example.test/second"
+	changedLink := shopOrderQuote("board", nil, 100, "EUR", settings)
+	_, paypal := shopMethod(shopPaymentMethods(settings), "paypal")
+	paypal["user"] = "SecondSeller"
+	if original == changedLink || changedLink == shopOrderQuote("board", nil, 100, "EUR", settings) {
+		t.Fatal("changing the online payment destination should invalidate the quote")
+	}
+}
+
 func TestShopReference(t *testing.T) {
 	// These values match WeKan's paymentReference(2026, 42, kind).
 	for kind, want := range map[string]string{
