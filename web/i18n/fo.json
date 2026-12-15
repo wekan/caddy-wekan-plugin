@@ -2375,5 +2375,6 @@
   "billing-field-name": "Kontoeigari",
   "billing-field-iban": "IBAN-kontonummar",
   "billing-field-bic": "BIC-kota",
-  "dueCardsViewChange-choice-me": "Eg"
+  "dueCardsViewChange-choice-me": "Eg",
+  "poker-result-votes": "Atkvøður"
 }

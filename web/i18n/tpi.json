@@ -2375,5 +2375,6 @@
   "billing-field-name": "Papa bilong akaun",
   "billing-field-iban": "Namba bilong akaun (IBAN)",
   "billing-field-bic": "Kod bilong BIC",
-  "dueCardsViewChange-choice-me": "Mi"
+  "dueCardsViewChange-choice-me": "Mi",
+  "poker-result-votes": "Ol vot"
 }

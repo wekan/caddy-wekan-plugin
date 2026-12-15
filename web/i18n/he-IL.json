@@ -2375,5 +2375,6 @@
   "billing-field-name": "בעל החשבון",
   "billing-field-iban": "מספר IBAN",
   "billing-field-bic": "קוד BIC",
-  "dueCardsViewChange-choice-me": "אני"
+  "dueCardsViewChange-choice-me": "אני",
+  "poker-result-votes": "הצבעות"
 }

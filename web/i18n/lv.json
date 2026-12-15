@@ -2375,5 +2375,6 @@
   "billing-field-name": "Konta īpašnieks",
   "billing-field-iban": "IBAN konta numurs",
   "billing-field-bic": "BIC kods",
-  "dueCardsViewChange-choice-me": "Es"
+  "dueCardsViewChange-choice-me": "Es",
+  "poker-result-votes": "Balsis"
 }

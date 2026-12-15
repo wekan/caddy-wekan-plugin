@@ -2375,5 +2375,6 @@
   "billing-field-name": "Pemegang akaun",
   "billing-field-iban": "Nombor akaun IBAN",
   "billing-field-bic": "Kod BIC",
-  "dueCardsViewChange-choice-me": "Saya"
+  "dueCardsViewChange-choice-me": "Saya",
+  "poker-result-votes": "Undian"
 }

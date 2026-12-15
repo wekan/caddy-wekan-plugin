@@ -2375,5 +2375,6 @@
   "billing-field-name": "Kahu waihona",
   "billing-field-iban": "Helu waihona IBAN",
   "billing-field-bic": "Helu BIC",
-  "dueCardsViewChange-choice-me": "me"
+  "dueCardsViewChange-choice-me": "me",
+  "poker-result-votes": "lokeka"
 }

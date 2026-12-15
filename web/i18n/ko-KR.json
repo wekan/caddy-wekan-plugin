@@ -2375,5 +2375,6 @@
   "billing-field-name": "예금주",
   "billing-field-iban": "IBAN 계좌 번호",
   "billing-field-bic": "BIC 코드",
-  "dueCardsViewChange-choice-me": "나"
+  "dueCardsViewChange-choice-me": "나",
+  "poker-result-votes": "투표"
 }

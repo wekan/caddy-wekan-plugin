@@ -2375,5 +2375,6 @@
   "billing-field-name": "Данс эзэмшигч",
   "billing-field-iban": "IBAN дансны дугаар",
   "billing-field-bic": "BIC код",
-  "dueCardsViewChange-choice-me": "Би"
+  "dueCardsViewChange-choice-me": "Би",
+  "poker-result-votes": "Саналууд"
 }

@@ -2375,5 +2375,6 @@
   "billing-field-name": "የሂሳብ ባለቤት",
   "billing-field-iban": "IBAN ሂሳብ",
   "billing-field-bic": "BIC ኮድ",
-  "dueCardsViewChange-choice-me": "እኔ"
+  "dueCardsViewChange-choice-me": "እኔ",
+  "poker-result-votes": "ድምፆች"
 }

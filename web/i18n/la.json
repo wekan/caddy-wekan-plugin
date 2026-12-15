@@ -2375,5 +2375,6 @@
   "billing-field-name": "Possessor rationis",
   "billing-field-iban": "Numerus IBAN",
   "billing-field-bic": "Codex BIC",
-  "dueCardsViewChange-choice-me": "Ego"
+  "dueCardsViewChange-choice-me": "Ego",
+  "poker-result-votes": "Suffragia"
 }

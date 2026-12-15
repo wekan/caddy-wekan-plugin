@@ -2375,5 +2375,6 @@
   "billing-field-name": "Kontoposedanto",
   "billing-field-iban": "IBAN-kontonumero",
   "billing-field-bic": "BIC-kodo",
-  "dueCardsViewChange-choice-me": "Yo"
+  "dueCardsViewChange-choice-me": "Yo",
+  "poker-result-votes": "Voĉoj"
 }

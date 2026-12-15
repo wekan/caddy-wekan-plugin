@@ -2375,5 +2375,6 @@
   "billing-field-name": "Titular de la cuenta",
   "billing-field-iban": "Número de cuenta IBAN",
   "billing-field-bic": "Código BIC",
-  "dueCardsViewChange-choice-me": "Yo"
+  "dueCardsViewChange-choice-me": "Yo",
+  "poker-result-votes": "Votos"
 }

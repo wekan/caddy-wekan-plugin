@@ -2375,5 +2375,6 @@
   "billing-field-name": "Rekeninghouder",
   "billing-field-iban": "IBAN-rekeningnummer",
   "billing-field-bic": "BIC-code",
-  "dueCardsViewChange-choice-me": "Mij"
+  "dueCardsViewChange-choice-me": "Mij",
+  "poker-result-votes": "Inschattingen"
 }

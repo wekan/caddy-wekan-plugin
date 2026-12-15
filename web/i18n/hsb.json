@@ -2375,5 +2375,6 @@
   "billing-field-name": "Wobsedźer konta",
   "billing-field-iban": "IBAN-kontowe čisło",
   "billing-field-bic": "BIC-kod",
-  "dueCardsViewChange-choice-me": "Ja"
+  "dueCardsViewChange-choice-me": "Ja",
+  "poker-result-votes": "Hłosy"
 }

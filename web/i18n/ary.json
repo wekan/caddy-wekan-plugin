@@ -2375,5 +2375,6 @@
   "billing-field-name": "مول الحساب",
   "billing-field-iban": "رقم الحساب IBAN",
   "billing-field-bic": "كود BIC",
-  "dueCardsViewChange-choice-me": "انا"
+  "dueCardsViewChange-choice-me": "انا",
+  "poker-result-votes": "الأصوات"
 }

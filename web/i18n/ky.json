@@ -2375,5 +2375,6 @@
   "billing-field-name": "Эсеп ээси",
   "billing-field-iban": "IBAN эсеп номери",
   "billing-field-bic": "BIC коду",
-  "dueCardsViewChange-choice-me": "Мен"
+  "dueCardsViewChange-choice-me": "Мен",
+  "poker-result-votes": "Добуштар"
 }

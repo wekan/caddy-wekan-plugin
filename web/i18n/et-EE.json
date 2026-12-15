@@ -2375,5 +2375,6 @@
   "billing-field-name": "Konto omanik",
   "billing-field-iban": "IBAN-kontonumber",
   "billing-field-bic": "BIC-kood",
-  "dueCardsViewChange-choice-me": "Mina"
+  "dueCardsViewChange-choice-me": "Mina",
+  "poker-result-votes": "Hääled"
 }

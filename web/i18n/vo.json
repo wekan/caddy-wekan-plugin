@@ -2375,5 +2375,6 @@
   "billing-field-name": "Label kala",
   "billing-field-iban": "Kal (IBAN)",
   "billing-field-bic": "Kod: BIC",
-  "dueCardsViewChange-choice-me": "Ob"
+  "dueCardsViewChange-choice-me": "Ob",
+  "poker-result-votes": "Vöts"
 }

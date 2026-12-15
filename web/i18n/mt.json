@@ -2375,5 +2375,6 @@
   "billing-field-name": "Detentur tal-kont",
   "billing-field-iban": "Numru tal-kont IBAN",
   "billing-field-bic": "Kodiċi BIC",
-  "dueCardsViewChange-choice-me": "Jien"
+  "dueCardsViewChange-choice-me": "Jien",
+  "poker-result-votes": "Voti"
 }

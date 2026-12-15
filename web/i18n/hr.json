@@ -2375,5 +2375,6 @@
   "billing-field-name": "Vlasnik računa",
   "billing-field-iban": "IBAN broj računa",
   "billing-field-bic": "BIC kod",
-  "dueCardsViewChange-choice-me": "Ja"
+  "dueCardsViewChange-choice-me": "Ja",
+  "poker-result-votes": "Glasovi"
 }

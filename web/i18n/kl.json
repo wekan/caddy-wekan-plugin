@@ -2375,5 +2375,6 @@
   "billing-field-name": "Kontomik pigisaqartoq",
   "billing-field-iban": "IBAN-kontonormu",
   "billing-field-bic": "BIC-normu",
-  "dueCardsViewChange-choice-me": "Uanga"
+  "dueCardsViewChange-choice-me": "Uanga",
+  "poker-result-votes": "Taasinerit"
 }

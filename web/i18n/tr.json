@@ -2375,5 +2375,6 @@
   "billing-field-name": "Hesap sahibi",
   "billing-field-iban": "Hesap numarası (IBAN)",
   "billing-field-bic": "BIC kodu",
-  "dueCardsViewChange-choice-me": "Ben mi"
+  "dueCardsViewChange-choice-me": "Ben mi",
+  "poker-result-votes": "Oylar"
 }

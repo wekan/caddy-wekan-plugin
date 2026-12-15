@@ -2375,5 +2375,6 @@
   "billing-field-name": "Хисап иясе",
   "billing-field-iban": "Хисап номеры (IBAN)",
   "billing-field-bic": "BIC коды",
-  "dueCardsViewChange-choice-me": "Мин"
+  "dueCardsViewChange-choice-me": "Мин",
+  "poker-result-votes": "Тавышлар"
 }

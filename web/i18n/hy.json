@@ -2375,5 +2375,6 @@
   "billing-field-name": "Հաշվի տեր",
   "billing-field-iban": "IBAN հաշվեհամար",
   "billing-field-bic": "BIC կոդ",
-  "dueCardsViewChange-choice-me": "Ես"
+  "dueCardsViewChange-choice-me": "Ես",
+  "poker-result-votes": "Ձայներ"
 }

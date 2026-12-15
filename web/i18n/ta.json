@@ -2375,5 +2375,6 @@
   "billing-field-name": "கணக்கு உரிமையாளர்",
   "billing-field-iban": "கணக்கு எண் (IBAN)",
   "billing-field-bic": "BIC குறியீடு",
-  "dueCardsViewChange-choice-me": "நான்"
+  "dueCardsViewChange-choice-me": "நான்",
+  "poker-result-votes": "வாக்குகள்"
 }

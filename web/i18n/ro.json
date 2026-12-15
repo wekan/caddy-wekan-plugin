@@ -2375,5 +2375,6 @@
   "billing-field-name": "Titular cont",
   "billing-field-iban": "Cont IBAN",
   "billing-field-bic": "Cod BIC",
-  "dueCardsViewChange-choice-me": "Eu"
+  "dueCardsViewChange-choice-me": "Eu",
+  "poker-result-votes": "Voturi"
 }

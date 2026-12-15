@@ -2375,5 +2375,6 @@
   "billing-field-name": "Titular dal conto",
   "billing-field-iban": "Conto IBAN",
   "billing-field-bic": "Code BIC",
-  "dueCardsViewChange-choice-me": "Jau"
+  "dueCardsViewChange-choice-me": "Jau",
+  "poker-result-votes": "Voti"
 }

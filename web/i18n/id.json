@@ -2375,5 +2375,6 @@
   "billing-field-name": "Pemilik rekening",
   "billing-field-iban": "Nomor rekening IBAN",
   "billing-field-bic": "Kode BIC",
-  "dueCardsViewChange-choice-me": "Saya"
+  "dueCardsViewChange-choice-me": "Saya",
+  "poker-result-votes": "Suara"
 }

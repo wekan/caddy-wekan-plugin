@@ -2375,5 +2375,6 @@
   "billing-field-name": "Δικαιούχος λογαριασμού",
   "billing-field-iban": "Αριθμός λογαριασμού IBAN",
   "billing-field-bic": "Κωδικός BIC",
-  "dueCardsViewChange-choice-me": "Moi"
+  "dueCardsViewChange-choice-me": "Moi",
+  "poker-result-votes": "Voti"
 }

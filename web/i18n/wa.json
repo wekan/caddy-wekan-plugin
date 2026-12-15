@@ -2375,5 +2375,6 @@
   "billing-field-name": "Titulaire do conte",
   "billing-field-iban": "Conte (IBAN)",
   "billing-field-bic": "Côde BIC",
-  "dueCardsViewChange-choice-me": "Mi"
+  "dueCardsViewChange-choice-me": "Mi",
+  "poker-result-votes": "Vôtes"
 }

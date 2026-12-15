@@ -2375,5 +2375,6 @@
   "billing-field-name": "Kontuaren titularra",
   "billing-field-iban": "IBAN kontua",
   "billing-field-bic": "BIC kodea",
-  "dueCardsViewChange-choice-me": "Yo"
+  "dueCardsViewChange-choice-me": "Yo",
+  "poker-result-votes": "Botoak"
 }

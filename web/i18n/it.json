@@ -2375,5 +2375,6 @@
   "billing-field-name": "Intestatario del conto",
   "billing-field-iban": "Codice IBAN",
   "billing-field-bic": "Codice BIC",
-  "dueCardsViewChange-choice-me": "Io"
+  "dueCardsViewChange-choice-me": "Io",
+  "poker-result-votes": "Voti"
 }

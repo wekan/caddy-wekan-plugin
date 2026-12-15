@@ -2375,5 +2375,6 @@
   "billing-field-name": "Tompon'ny kaonty",
   "billing-field-iban": "Laharan'ny kaonty IBAN",
   "billing-field-bic": "Kaody BIC",
-  "dueCardsViewChange-choice-me": "Izaho"
+  "dueCardsViewChange-choice-me": "Izaho",
+  "poker-result-votes": "Vato"
 }

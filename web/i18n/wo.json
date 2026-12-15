@@ -2375,5 +2375,6 @@
   "billing-field-name": "Boroom kontu bi",
   "billing-field-iban": "Kontu (IBAN)",
   "billing-field-bic": "Kodu BIC",
-  "dueCardsViewChange-choice-me": "Man"
+  "dueCardsViewChange-choice-me": "Man",
+  "poker-result-votes": "Vote yi"
 }

@@ -2375,5 +2375,6 @@
   "billing-field-name": "खातेधारक",
   "billing-field-iban": "IBAN खाते क्रमांक",
   "billing-field-bic": "BIC कोड",
-  "dueCardsViewChange-choice-me": "मी"
+  "dueCardsViewChange-choice-me": "मी",
+  "poker-result-votes": "मते"
 }

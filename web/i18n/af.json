@@ -2375,5 +2375,6 @@
   "billing-field-name": "Rekeninghouer",
   "billing-field-iban": "IBAN-rekeningnommer",
   "billing-field-bic": "BIC-kode",
-  "dueCardsViewChange-choice-me": "Ek"
+  "dueCardsViewChange-choice-me": "Ek",
+  "poker-result-votes": "Stemme"
 }

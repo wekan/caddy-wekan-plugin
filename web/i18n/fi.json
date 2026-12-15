@@ -2375,5 +2375,6 @@
   "billing-field-name": "Tilin omistaja",
   "billing-field-iban": "IBAN-tilinumero",
   "billing-field-bic": "BIC-koodi",
-  "dueCardsViewChange-choice-me": "Minä"
+  "dueCardsViewChange-choice-me": "Minä",
+  "poker-result-votes": "Äänet"
 }

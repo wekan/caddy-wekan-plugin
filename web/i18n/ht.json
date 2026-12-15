@@ -2375,5 +2375,6 @@
   "billing-field-name": "Mèt kont lan",
   "billing-field-iban": "Nimewo kont IBAN",
   "billing-field-bic": "Kòd BIC",
-  "dueCardsViewChange-choice-me": "Mwen"
+  "dueCardsViewChange-choice-me": "Mwen",
+  "poker-result-votes": "Vòt"
 }

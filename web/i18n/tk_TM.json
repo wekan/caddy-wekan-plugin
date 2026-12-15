@@ -2375,5 +2375,6 @@
   "billing-field-name": "Hasabyň eýesi",
   "billing-field-iban": "Hasap belgisi (IBAN)",
   "billing-field-bic": "BIC kody",
-  "dueCardsViewChange-choice-me": "Men"
+  "dueCardsViewChange-choice-me": "Men",
+  "poker-result-votes": "Sesler"
 }

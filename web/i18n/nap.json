@@ -2375,5 +2375,6 @@
   "billing-field-name": "Titolare d'o cunto",
   "billing-field-iban": "Cunto IBAN",
   "billing-field-bic": "Codece BIC",
-  "dueCardsViewChange-choice-me": "Io"
+  "dueCardsViewChange-choice-me": "Io",
+  "poker-result-votes": "Vote"
 }

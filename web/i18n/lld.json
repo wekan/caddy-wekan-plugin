@@ -2375,5 +2375,6 @@
   "billing-field-name": "Titolar dl cont",
   "billing-field-iban": "Numer IBAN",
   "billing-field-bic": "Codesc BIC",
-  "dueCardsViewChange-choice-me": "Ie"
+  "dueCardsViewChange-choice-me": "Ie",
+  "poker-result-votes": "Voti"
 }

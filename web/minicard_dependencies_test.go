@@ -113,7 +113,7 @@ func TestMinicardNumberUsesReadableSource(t *testing.T) {
 	set("swimlanes", inbox.Swimlane, bson.M{"title": "Local lane"})
 	set("lists", inbox.List, bson.M{"title": "Queue & review"})
 	set("cards", source.Card, bson.M{"flow": bson.M{"blocked": true, "blockedReason": "Await review", "classOfService": "expedite", "moscow": "must",
-		"wsjf": bson.M{"businessValue": 5, "timeCriticality": 3, "riskReduction": 2, "jobSize": 2}}, "title": "Source <card>", "poker": bson.M{"question": "Source sizing", "end": time.Now().Add(-time.Hour), "estimation": 13}, "stickers": bson.A{bson.M{"icon": "star", "name": "<Review>", "highlight": "green"}, bson.M{"icon": "bad icon", "name": "Invalid sticker"}}, "vote": bson.M{"question": "Source vote", "positive": bson.A{ann.ID}, "negative": bson.A{bob.ID}}, "requestedBy": "Source requester", "requesters": bson.A{ann.ID, bob.ID, ann.ID}, "assignedBy": "Source assigner", "assigners": bson.A{ann.ID, bob.ID, ann.ID}, "cardNumber": 8, "userId": bob.ID, "spentTime": 25.5, "isOvertime": true})
+		"wsjf": bson.M{"businessValue": 5, "timeCriticality": 3, "riskReduction": 2, "jobSize": 2}}, "title": "Source <card>", "poker": bson.M{"question": "Source sizing", "end": time.Now().Add(-time.Hour), "estimation": 13, "five": bson.A{ann.ID}}, "stickers": bson.A{bson.M{"icon": "star", "name": "<Review>", "highlight": "green"}, bson.M{"icon": "bad icon", "name": "Invalid sticker"}}, "vote": bson.M{"question": "Source vote", "positive": bson.A{ann.ID}, "negative": bson.A{bob.ID}}, "requestedBy": "Source requester", "requesters": bson.A{ann.ID, bob.ID, ann.ID}, "assignedBy": "Source assigner", "assigners": bson.A{ann.ID, bob.ID, ann.ID}, "cardNumber": 8, "userId": bob.ID, "spentTime": 25.5, "isOvertime": true})
 	set("cards", inbox.Card, bson.M{"requestedBy": "<Local requester>", "assignedBy": "<Local assigner>", "cardNumber": 21, "userId": ann.ID, "spentTime": 0.5})
 	set("users", bob.ID, bson.M{"profile.avatarUrl": "/cdn/storage/avatars/test.png"})
 	linked := randomID()
@@ -141,7 +141,7 @@ func TestMinicardNumberUsesReadableSource(t *testing.T) {
 			t.Errorf("missing accessible label %q", label)
 		}
 	}
-	if !strings.Contains(html, `minicard-poker" role="img" aria-label="Planning Poker: Source sizing: 13"`) {
+	if !strings.Contains(html, `minicard-poker" role="img" aria-label="Planning Poker: Source sizing: 13 (Votes: Me)"`) {
 		t.Fatal("expected the accessible Planning Poker estimate from the readable source")
 	}
 	if !strings.Contains(html, `minicard-vote" role="img" aria-label="Source vote: 1 for it (Me), 1 against" title="Source vote"`) ||

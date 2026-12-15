@@ -2375,5 +2375,6 @@
   "billing-field-name": "Jom konte",
   "billing-field-iban": "Konte IBAN",
   "billing-field-bic": "Kod BIC",
-  "dueCardsViewChange-choice-me": "Kam"
+  "dueCardsViewChange-choice-me": "Kam",
+  "poker-result-votes": "Woote"
 }

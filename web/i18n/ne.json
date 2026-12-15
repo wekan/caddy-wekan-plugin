@@ -2375,5 +2375,6 @@
   "billing-field-name": "खातावाला",
   "billing-field-iban": "IBAN खाता नम्बर",
   "billing-field-bic": "BIC कोड",
-  "dueCardsViewChange-choice-me": "म"
+  "dueCardsViewChange-choice-me": "म",
+  "poker-result-votes": "मतहरू"
 }

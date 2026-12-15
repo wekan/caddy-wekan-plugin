@@ -2375,5 +2375,6 @@
   "billing-field-name": "Titulare di u contu",
   "billing-field-iban": "Numeru di contu IBAN",
   "billing-field-bic": "Codice BIC",
-  "dueCardsViewChange-choice-me": "Eiu"
+  "dueCardsViewChange-choice-me": "Eiu",
+  "poker-result-votes": "Voti"
 }

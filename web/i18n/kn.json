@@ -2375,5 +2375,6 @@
   "billing-field-name": "ಖಾತೆದಾರ",
   "billing-field-iban": "IBAN ಖಾತೆ ಸಂಖ್ಯೆ",
   "billing-field-bic": "BIC ಕೋಡ್",
-  "dueCardsViewChange-choice-me": "ನಾನು"
+  "dueCardsViewChange-choice-me": "ನಾನು",
+  "poker-result-votes": "ಮತಗಳು"
 }

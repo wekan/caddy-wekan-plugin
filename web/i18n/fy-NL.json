@@ -2375,5 +2375,6 @@
   "billing-field-name": "Rekkenhâlder",
   "billing-field-iban": "IBAN-rekkennûmer",
   "billing-field-bic": "BIC-koade",
-  "dueCardsViewChange-choice-me": "My"
+  "dueCardsViewChange-choice-me": "My",
+  "poker-result-votes": "Stimmen"
 }

@@ -2375,5 +2375,6 @@
   "billing-field-name": "Hesab sahibi",
   "billing-field-iban": "IBAN hesabı",
   "billing-field-bic": "BIC kodu",
-  "dueCardsViewChange-choice-me": "Mən"
+  "dueCardsViewChange-choice-me": "Mən",
+  "poker-result-votes": "Səslər"
 }

@@ -2375,5 +2375,6 @@
   "billing-field-name": "账户持有人",
   "billing-field-iban": "IBAN 账号",
   "billing-field-bic": "BIC 代码",
-  "dueCardsViewChange-choice-me": "我"
+  "dueCardsViewChange-choice-me": "我",
+  "poker-result-votes": "投票"
 }

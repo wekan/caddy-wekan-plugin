@@ -2375,5 +2375,6 @@
   "billing-field-name": "N'wini wa akhawunti",
   "billing-field-iban": "Nomboro ya akhawunti (IBAN)",
   "billing-field-bic": "Khodi ya BIC",
-  "dueCardsViewChange-choice-me": "Mina"
+  "dueCardsViewChange-choice-me": "Mina",
+  "poker-result-votes": "Tivhoti"
 }

@@ -2375,5 +2375,6 @@
   "billing-field-name": "ዋና ሕሳብ",
   "billing-field-iban": "ቁጽሪ ሕሳብ (IBAN)",
   "billing-field-bic": "ኮድ BIC",
-  "dueCardsViewChange-choice-me": "ኣነ"
+  "dueCardsViewChange-choice-me": "ኣነ",
+  "poker-result-votes": "ድምጽታት"
 }

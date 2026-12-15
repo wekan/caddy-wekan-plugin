@@ -2375,5 +2375,6 @@
   "billing-field-name": "Chủ tài khoản",
   "billing-field-iban": "Số tài khoản IBAN",
   "billing-field-bic": "Mã BIC",
-  "dueCardsViewChange-choice-me": "Tôi"
+  "dueCardsViewChange-choice-me": "Tôi",
+  "poker-result-votes": "Phiếu bầu"
 }

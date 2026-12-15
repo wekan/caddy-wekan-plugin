@@ -2375,5 +2375,6 @@
   "billing-field-name": "Sealbhóir an chuntais",
   "billing-field-iban": "Uimhir IBAN",
   "billing-field-bic": "Cód BIC",
-  "dueCardsViewChange-choice-me": "Mise"
+  "dueCardsViewChange-choice-me": "Mise",
+  "poker-result-votes": "Vótaí"
 }

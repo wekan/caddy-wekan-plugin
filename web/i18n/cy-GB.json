@@ -2375,5 +2375,6 @@
   "billing-field-name": "Deiliad y cyfrif",
   "billing-field-iban": "Rhif cyfrif IBAN",
   "billing-field-bic": "Cod BIC",
-  "dueCardsViewChange-choice-me": "Fi"
+  "dueCardsViewChange-choice-me": "Fi",
+  "poker-result-votes": "Pleidleisiau"
 }

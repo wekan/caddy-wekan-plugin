@@ -2375,5 +2375,6 @@
   "billing-field-name": "Титуляр на сметката",
   "billing-field-iban": "IBAN сметка",
   "billing-field-bic": "BIC код",
-  "dueCardsViewChange-choice-me": "Аз"
+  "dueCardsViewChange-choice-me": "Аз",
+  "poker-result-votes": "Гласове"
 }

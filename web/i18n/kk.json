@@ -2375,5 +2375,6 @@
   "billing-field-name": "Шот иесі",
   "billing-field-iban": "IBAN шот нөмірі",
   "billing-field-bic": "BIC коды",
-  "dueCardsViewChange-choice-me": "Мен"
+  "dueCardsViewChange-choice-me": "Мен",
+  "poker-result-votes": "Дауыстар"
 }

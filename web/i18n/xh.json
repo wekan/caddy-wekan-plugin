@@ -2375,5 +2375,6 @@
   "billing-field-name": "Umnini we-akhawunti",
   "billing-field-iban": "I-akhawunti (IBAN)",
   "billing-field-bic": "Ikhowudi ye-BIC",
-  "dueCardsViewChange-choice-me": "Mna"
+  "dueCardsViewChange-choice-me": "Mna",
+  "poker-result-votes": "Iivoti"
 }

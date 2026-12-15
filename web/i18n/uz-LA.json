@@ -2375,5 +2375,6 @@
   "billing-field-name": "Hisob egasi",
   "billing-field-iban": "Hisob raqami (IBAN)",
   "billing-field-bic": "BIC kodi",
-  "dueCardsViewChange-choice-me": "Men"
+  "dueCardsViewChange-choice-me": "Men",
+  "poker-result-votes": "Ovozlar"
 }

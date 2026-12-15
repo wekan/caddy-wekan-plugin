@@ -2375,5 +2375,6 @@
   "billing-field-name": "Reikningseigandi",
   "billing-field-iban": "IBAN-reikningsnúmer",
   "billing-field-bic": "BIC-kóði",
-  "dueCardsViewChange-choice-me": "Ég"
+  "dueCardsViewChange-choice-me": "Ég",
+  "poker-result-votes": "Atkvæði"
 }

@@ -2375,5 +2375,6 @@
   "billing-field-name": "Majiteľ účtu",
   "billing-field-iban": "Účet IBAN",
   "billing-field-bic": "Kód BIC",
-  "dueCardsViewChange-choice-me": "Moje"
+  "dueCardsViewChange-choice-me": "Moje",
+  "poker-result-votes": "Hlasy"
 }

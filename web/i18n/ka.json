@@ -2375,5 +2375,6 @@
   "billing-field-name": "ანგარიშის მფლობელი",
   "billing-field-iban": "IBAN ანგარიშის ნომერი",
   "billing-field-bic": "BIC კოდი",
-  "dueCardsViewChange-choice-me": "მე"
+  "dueCardsViewChange-choice-me": "მე",
+  "poker-result-votes": "ხმები"
 }

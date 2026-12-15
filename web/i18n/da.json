@@ -2375,5 +2375,6 @@
   "billing-field-name": "Kontohaver",
   "billing-field-iban": "IBAN-kontonummer",
   "billing-field-bic": "BIC-kode",
-  "dueCardsViewChange-choice-me": "Jag"
+  "dueCardsViewChange-choice-me": "Jag",
+  "poker-result-votes": "Stemmer"
 }

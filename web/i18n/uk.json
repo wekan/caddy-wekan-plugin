@@ -2376,5 +2376,6 @@
   "billing-field-name": "Власник рахунку",
   "billing-field-iban": "Номер рахунку (IBAN)",
   "billing-field-bic": "Код BIC",
-  "dueCardsViewChange-choice-me": "Я"
+  "dueCardsViewChange-choice-me": "Я",
+  "poker-result-votes": "Голоси"
 }
