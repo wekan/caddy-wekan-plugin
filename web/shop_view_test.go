@@ -571,6 +571,37 @@ func TestShopSettingsEditor(t *testing.T) {
 		!strings.Contains(page, "Online checkout") {
 		t.Fatalf("editor after clearing invoicer details: %d %s", res.StatusCode, page)
 	}
+	methods := shopPaymentMethods(settings)
+	linkIndex, _ := shopMethod(methods, "link")
+	entry := asM(methods[linkIndex])
+	entry["enabled"] = false
+	methods[linkIndex] = entry
+	originalID := entry["id"]
+	if _, err := w.db.Collection("boards").UpdateOne(ctx, bson.M{"_id": b.ID}, bson.M{
+		"$set": bson.M{"shopSettings.paymentMethods": methods},
+	}); err != nil {
+		t.Fatal(err)
+	}
+	res, page = get(t, annClient, address)
+	if res.StatusCode != http.StatusOK || !strings.Contains(page, "Online checkout") {
+		t.Fatalf("disabled link missing from editor: %d", res.StatusCode)
+	}
+	clearBilling.Set("paymentLink", "https://pay.example.test/revised")
+	clearBilling.Set("paymentLinkLabel", "Revised online checkout")
+	if res, page = post(t, annClient, address, clearBilling); res.StatusCode != http.StatusOK && res.StatusCode != http.StatusSeeOther {
+		t.Fatalf("edit disabled link: %d %s", res.StatusCode, page)
+	}
+	if err := w.db.Collection("boards").FindOne(ctx, bson.M{"_id": b.ID}).Decode(&board); err != nil {
+		t.Fatal(err)
+	}
+	saved := shopPaymentMethods(asM(board["shopSettings"]))
+	index, revised := shopEditableMethod(saved, "link")
+	if len(saved) != len(methods) || index < 0 || revised["label"] != "Revised online checkout" ||
+		revised["url"] != "https://pay.example.test/revised" || asM(saved[index])["id"] != originalID ||
+		asM(saved[index])["enabled"] != false {
+		t.Fatal("disabled payment link was not updated in place")
+	}
+
 }
 
 func TestShopDestinationVisibility(t *testing.T) {
