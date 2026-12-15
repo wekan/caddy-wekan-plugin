@@ -1786,6 +1786,10 @@ func (s *Server) boardPage(w http.ResponseWriter, r *http.Request, u *User) {
 					if boardFlag(rawBoard, "allowsStickers", true) {
 						data["CardStickers"] = minicardStickersOf(sourceRaw["stickers"])
 					}
+					if boardFlag(rawBoard, "allowsLocation", true) {
+						fillCardExtras(target, sourceRaw)
+						data["CardLocations"] = target.Locations
+					}
 					data["CardLabels"] = cardLabels(source, target)
 					data["CanEditCardLabels"] = data["CanModifyCard"] == true &&
 						source.WritableIn(r.Context(), s, u, "write", target)

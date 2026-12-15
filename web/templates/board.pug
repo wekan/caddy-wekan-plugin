@@ -2687,6 +2687,11 @@
             each sticker in .CardStickers
               span.card-sticker(role="img", aria-label="{{.Name}}", title="{{.Name}}")
                 i.fa(class="fa-{{.Icon}}{{if .Highlight}} sticker-{{.Highlight}}{{end}}", aria-hidden="true")
+        if .CardLocations
+          .card-locations(aria-label="{{t $.L `location`}}")
+            each place in .CardLocations
+              if or .Name .Address
+                span.card-location {{if .Name}}{{.Name}}{{else}}{{.Address}}{{end}}
         if .CardSides.DescriptionBadge
           i.fa.fa-file-text-o.card-details-description-badge(title="{{t $.L `description`}}")
         if .CanEdit
