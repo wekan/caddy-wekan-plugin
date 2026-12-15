@@ -195,7 +195,9 @@ func TestShopBoardView(t *testing.T) {
 	res, page = get(t, guest, checkoutURL)
 	nonce := regexp.MustCompile(`name="id" value="([A-Za-z0-9_-]+)"`).FindStringSubmatch(page)
 	quote := regexp.MustCompile(`name="quote" value="([0-9a-f]+)"`).FindStringSubmatch(page)
-	if res.StatusCode != http.StatusOK || len(nonce) != 2 || len(quote) != 2 {
+	if res.StatusCode != http.StatusOK || len(nonce) != 2 || len(quote) != 2 ||
+		!strings.Contains(page, "Shop &lt;issuer&gt;") || !strings.Contains(page, "VAT-FIXTURE") ||
+		!strings.Contains(page, "Suite &lt;2&gt;") {
 		t.Fatalf("order form: %d %s", res.StatusCode, page)
 	}
 	var cookie *http.Cookie
@@ -222,6 +224,15 @@ func TestShopBoardView(t *testing.T) {
 		t.Fatalf("stock policy change created an order: count=%d, error=%v", count, err)
 	}
 	update("boards", b.ID, bson.M{"shopSettings.decrementStock": false})
+	update("boards", b.ID, bson.M{"shopSettings.billingIssuerAddress": "Updated invoicer address"})
+	if res, page = post(t, guest, orderURL, form); res.StatusCode != http.StatusConflict ||
+		!strings.Contains(page, tr("en", msg("shop-price-changed"))) {
+		t.Fatalf("checkout accepted an outdated invoicer address: %d %s", res.StatusCode, page)
+	}
+	if count, err := w.db.Collection("cards").CountDocuments(ctx, bson.M{"_id": shopOrderID(b.ID, nonce[1])}); err != nil || count != 0 {
+		t.Fatalf("billing change created an order: count=%d, error=%v", count, err)
+	}
+	update("boards", b.ID, bson.M{"shopSettings.billingIssuerAddress": "Shop Lane\nSuite <2>"})
 	form["quote"] = []string{"stale"}
 	if res, _ = post(t, guest, orderURL, form); res.StatusCode != http.StatusConflict {
 		t.Fatalf("accepted a stale quote: %d", res.StatusCode)

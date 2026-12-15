@@ -21,6 +21,12 @@
         p
           a(href="{{.CartURL}}") {{t $.L "shop-cart"}}
         if .CheckoutReview
+          if .Issuer
+            p {{t $.L "billing-issuer"}} {{.Issuer}}
+          if .IssuerVATID
+            p {{t $.L "billing-vat-id"}} {{.IssuerVATID}}
+          if .IssuerAddress
+            pre {{.IssuerAddress}}
           section.shop-checkout-review
             h2 {{t $.L "shop-checkout"}}
             ul

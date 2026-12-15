@@ -208,6 +208,9 @@ func (s *Server) boardShop(w http.ResponseWriter, r *http.Request, b *Board, u *
 		rate := shopVATRate(settings)
 		net, vat, total := shopTaxTotals(sum, rate, settings["pricesIncludeVat"] != false)
 		receipt := shopReceipt{Total: shopMoney(total, digits, currency)}
+		receipt.Issuer, _ = shopContactField(strOf(settings["billingIssuerName"]), 200, false)
+		receipt.IssuerVATID, _ = shopContactField(strOf(settings["billingIssuerVATID"]), 100, false)
+		receipt.IssuerAddress, _ = shopContactField(strOf(settings["billingIssuerAddress"]), 500, true)
 		data["CartLines"], data["CartTotal"] = lines, receipt.Total
 		if rate > 0 {
 			receipt.Net, receipt.VAT = shopMoney(net, digits, currency), shopMoney(vat, digits, currency)
@@ -238,6 +241,7 @@ func (s *Server) boardShop(w http.ResponseWriter, r *http.Request, b *Board, u *
 				data["CheckoutURL"] = shopLocation(b, "", "") + "&checkout=1"
 				if checkout {
 					data["CheckoutReview"] = true
+					data["Issuer"], data["IssuerVATID"], data["IssuerAddress"] = receipt.Issuer, receipt.IssuerVATID, receipt.IssuerAddress
 					if mayOrder {
 						data["OrderAction"] = "/b/" + b.ID + "/" + b.Slug + "/shop/order"
 						data["OrderID"], data["Quote"] = randomID(), quote

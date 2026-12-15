@@ -328,9 +328,6 @@ func (s *Server) saveShopOrder(w http.ResponseWriter, r *http.Request, shop *Boa
 	if u != nil {
 		userID = u.ID
 	}
-	receipt.Issuer, _ = shopContactField(strOf(settings["billingIssuerName"]), 200, false)
-	receipt.IssuerVATID, _ = shopContactField(strOf(settings["billingIssuerVATID"]), 100, false)
-	receipt.IssuerAddress, _ = shopContactField(strOf(settings["billingIssuerAddress"]), 500, true)
 	var description strings.Builder
 	for _, entry := range []struct{ label, value string }{
 		{msg("billing-issuer"), receipt.Issuer}, {msg("billing-vat-id"), receipt.IssuerVATID},
