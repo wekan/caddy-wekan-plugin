@@ -277,7 +277,7 @@ func (s *Server) collectExternal(ctx context.Context, b *Board, u *User, format 
 	if planning {
 		filter := bson.M{"boardId": eq(b.ID), "state": bson.M{"$ne": "cancelled"}}
 		out.Sprints = s.findDocs(ctx, "scrumSprints", filter, options.Find().SetSort(bson.D{{Key: "plannedStart", Value: 1}, {Key: "name", Value: 1}, {Key: "_id", Value: 1}}))
-		if format == "gitlab" || format == "openproject" || format == "linear" || format == "asana" || format == "todotxt" || format == "markdown" {
+		if format == "gitlab" || format == "openproject" || format == "linear" || format == "asana" || format == "todotxt" || format == "markdown" || format == "obsidian" {
 			if format == "asana" {
 				filter = bson.M{"boardId": eq(b.ID)}
 			}
@@ -611,7 +611,7 @@ func (s *Server) collectExternal(ctx context.Context, b *Board, u *User, format 
 			}
 			if ids := cardReleaseIds(c["scrum"]); len(ids) > 0 {
 				it.ReleaseID = ids[0]
-				if format == "linear" || format == "gitlab" || format == "todotxt" || format == "markdown" {
+				if format == "linear" || format == "gitlab" || format == "todotxt" || format == "markdown" || format == "obsidian" {
 					it.MilestoneReleaseIDs = ids
 				}
 				if format == "asana" {
@@ -944,8 +944,7 @@ var markdownTagSeparators = regexp.MustCompile(`[\s\p{Z}\x{FEFF}#]+`)
 var markdownTagStart = regexp.MustCompile(`^[A-Za-z]`)
 var markdownChecklistText = regexp.MustCompile(`^([\s\p{Z}\x{FEFF}]*)([-*+][\s\p{Z}\x{FEFF}]+\[)`)
 
-// formatMarkdownKanban is markdownKanbanFormat.js.
-func formatMarkdownKanban(d extBoard) string {
+func exportTextPlanning(d extBoard) func(extItem) []string {
 	sprints := exportSprintNames(d)
 	oneLine := strings.NewReplacer("\r\n", " ", "\r", " ", "\n", " ")
 	releases := make(map[string]string, len(d.Releases))
@@ -954,6 +953,23 @@ func formatMarkdownKanban(d extBoard) string {
 			releases[id] = strOf(release["name"])
 		}
 	}
+	return func(i extItem) []string {
+		var lines []string
+		if name := sprints[i.SprintID]; name != "" {
+			lines = append(lines, "Sprint: "+oneLine.Replace(name)+" <!-- wekan:sprint -->")
+		}
+		for _, id := range i.MilestoneReleaseIDs {
+			if name := releases[id]; name != "" {
+				lines = append(lines, "Release: "+oneLine.Replace(name)+" <!-- wekan:release -->")
+			}
+		}
+		return lines
+	}
+}
+
+// formatMarkdownKanban is markdownKanbanFormat.js.
+func formatMarkdownKanban(d extBoard) string {
+	planning := exportTextPlanning(d)
 	title := d.Board.Title
 	if title == "" {
 		title = "Imported board"
@@ -997,13 +1013,8 @@ func formatMarkdownKanban(d extBoard) string {
 					lines = append(lines, "  "+markdownChecklistText.ReplaceAllString(dl, `${1}\${2}`))
 				}
 			}
-			if name := sprints[i.SprintID]; name != "" {
-				lines = append(lines, "  Sprint: "+oneLine.Replace(name)+" <!-- wekan:sprint -->")
-			}
-			for _, id := range i.MilestoneReleaseIDs {
-				if name := releases[id]; name != "" {
-					lines = append(lines, "  Release: "+oneLine.Replace(name)+" <!-- wekan:release -->")
-				}
+			for _, line := range planning(i) {
+				lines = append(lines, "  "+line)
 			}
 			for _, checklist := range i.Checklists {
 				for _, entry := range checklist.Items {

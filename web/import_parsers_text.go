@@ -117,10 +117,52 @@ func markdownCardLine(text string, done bool) (title string, tags []any, due str
 
 // parseMarkdownKanban is WeKan's: "# Board", "## List", "- [ ] card" with
 // indented lines as its description.
+type textPlanning struct {
+	sprints, releases       []any
+	sprintSeen, releaseSeen map[string]bool
+}
+
+func (planning *textPlanning) readLine(body string, task *jsObject) bool {
+	if raw, ok := strings.CutPrefix(body, "Sprint: "); ok {
+		if name, marked := strings.CutSuffix(raw, " <!-- wekan:sprint -->"); marked && name != "" {
+			task.set("todotxt_sprint", name)
+
+			if !planning.sprintSeen[name] {
+				planning.sprintSeen[name] = true
+				planning.sprints = append(planning.sprints, jsObject{{"recordId", name}, {"name", name}})
+			}
+			return true
+		}
+	}
+	if raw, ok := strings.CutPrefix(body, "Release: "); ok {
+		if name, marked := strings.CutSuffix(raw, " <!-- wekan:release -->"); marked && name != "" {
+			names, _ := jsGet(*task, "todotxt_releases").([]string)
+			if !contains(names, name) {
+				task.set("todotxt_releases", append(names, name))
+
+			}
+			if !planning.releaseSeen[name] {
+				planning.releaseSeen[name] = true
+				planning.releases = append(planning.releases, jsObject{{"id", name}, {"name", name}, {"state", "planned"}, {"notes", ""}})
+			}
+			return true
+		}
+	}
+	return false
+}
+
+func (planning *textPlanning) addTo(doc *jsObject, source string) {
+	if len(planning.sprints) > 0 {
+		doc.set(source+"_sprints", planning.sprints)
+	}
+	if len(planning.releases) > 0 {
+		doc.set(source+"_releases", planning.releases)
+	}
+}
+
 func parseMarkdownKanban(text string) (jsObject, error) {
 	tasks, unsupported := []any{}, []any{}
-	var sprints, releases []any
-	sprintSeen, releaseSeen := map[string]bool{}, map[string]bool{}
+	planning := textPlanning{sprintSeen: map[string]bool{}, releaseSeen: map[string]bool{}}
 	boardName, sawTitle := "Imported Markdown board", false
 	currentList := "Imported"
 	var current jsObject
@@ -167,30 +209,9 @@ func parseMarkdownKanban(text string) (jsObject, error) {
 		}
 		if current != nil && mdIndent.MatchString(line) {
 			body := jsTrim(line)
-			if raw, ok := strings.CutPrefix(body, "Sprint: "); ok {
-				if name, marked := strings.CutSuffix(raw, " <!-- wekan:sprint -->"); marked && name != "" {
-					current.set("todotxt_sprint", name)
-					tasks[len(tasks)-1] = current
-					if !sprintSeen[name] {
-						sprintSeen[name] = true
-						sprints = append(sprints, jsObject{{"recordId", name}, {"name", name}})
-					}
-					continue
-				}
-			}
-			if raw, ok := strings.CutPrefix(body, "Release: "); ok {
-				if name, marked := strings.CutSuffix(raw, " <!-- wekan:release -->"); marked && name != "" {
-					names, _ := jsGet(current, "todotxt_releases").([]string)
-					if !contains(names, name) {
-						current.set("todotxt_releases", append(names, name))
-						tasks[len(tasks)-1] = current
-					}
-					if !releaseSeen[name] {
-						releaseSeen[name] = true
-						releases = append(releases, jsObject{{"id", name}, {"name", name}, {"state", "planned"}, {"notes", ""}})
-					}
-					continue
-				}
+			if planning.readLine(body, &current) {
+				tasks[len(tasks)-1] = current
+				continue
 			}
 			if mdEscapedItem.MatchString(body) {
 				body = body[1:]
@@ -214,11 +235,6 @@ func parseMarkdownKanban(text string) (jsObject, error) {
 		}
 	}
 	doc := importDoc(boardName, uniqColumns(tasks), tasks, []any{}, unsupported)
-	if len(sprints) > 0 {
-		doc.set("markdown_sprints", sprints)
-	}
-	if len(releases) > 0 {
-		doc.set("markdown_releases", releases)
-	}
+	planning.addTo(&doc, "markdown")
 	return doc, nil
 }

@@ -128,7 +128,7 @@ func (o *jsObject) del(k string) {
 	}
 }
 
-func obsidianParseCard(first string, body []string, opt obsidianOptions, at string, unsupported *[]any) (jsObject, error) {
+func obsidianParseCard(first string, body []string, opt obsidianOptions, at string, unsupported *[]any, planning *textPlanning) (jsObject, error) {
 	custom, card := jsObject{}, jsObject{}
 	tags := []any{}
 	parts := obsidianBr.Split(first, -1)
@@ -235,9 +235,17 @@ func obsidianParseCard(first string, body []string, opt obsidianOptions, at stri
 	}
 	b.WriteString(text[last:])
 	text = b.String()
-	description := strings.Join(append(append([]string{}, titleRest...), body...), "\n")
+
 	var kept []string
 	items := []any{}
+	for _, line := range body {
+		if planning.readLine(jsTrim(line), &card) {
+			continue
+		}
+		kept = append(kept, line)
+	}
+	description := strings.Join(append(append([]string{}, titleRest...), kept...), "\n")
+	kept = nil
 	for _, line := range strings.Split(description, "\n") {
 		if m := obsidianField.FindStringSubmatch(line); m != nil {
 			custom.set(jsTrim(m[1]), m[2])
@@ -278,6 +286,7 @@ func obsidianParseCard(first string, body []string, opt obsidianOptions, at stri
 func parseObsidianKanban(text string) (jsObject, error) {
 	lines := jsLines(strings.TrimPrefix(text, "\ufeff"))
 	unsupported := []any{}
+	planning := textPlanning{sprintSeen: map[string]bool{}, releaseSeen: map[string]bool{}}
 	// The frontmatter.
 	if jsTrim(lines[0]) != "---" {
 		return nil, errors.New("An Obsidian Kanban board starts with its --- frontmatter")
@@ -354,7 +363,7 @@ func parseObsidianKanban(text string) (jsObject, error) {
 		if card == nil {
 			return nil
 		}
-		task, err := obsidianParseCard(card.first, body, opt, card.at, &unsupported)
+		task, err := obsidianParseCard(card.first, body, opt, card.at, &unsupported, &planning)
 		if err != nil {
 			return err
 		}
@@ -464,5 +473,7 @@ func parseObsidianKanban(text string) (jsObject, error) {
 	if err := flush(); err != nil {
 		return nil, err
 	}
-	return importDoc("Imported Obsidian Kanban board", columns, tasks, []any{}, unsupported), nil
+	doc := importDoc("Imported Obsidian Kanban board", columns, tasks, []any{}, unsupported)
+	planning.addTo(&doc, "obsidian")
+	return doc, nil
 }
