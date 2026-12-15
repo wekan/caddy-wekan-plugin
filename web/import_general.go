@@ -421,7 +421,7 @@ func (s *Server) importGeneral(ctx context.Context, u *User, doc any, source str
 			return nil, err
 		}
 	}
-	if !people.OmitScrum && (source == "jira" || source == "openproject" || source == "gitlab" || source == "asana" || source == "linear") {
+	if !people.OmitScrum && (source == "jira" || source == "openproject" || source == "gitlab" || source == "asana" || source == "linear" || source == "todotxt") {
 		if err := g.importExternalReleases(b.ID, doc); err != nil {
 			return nil, err
 		}
@@ -744,8 +744,15 @@ func (g *generalImport) cards(b *Board, tasks []any, columns []string, doc any) 
 			}
 		}
 		if g.source == "todotxt" {
+			scrum := bson.M{}
 			if id := g.sprints[strOf(jsGet(task, "todotxt_sprint"))]; id != "" {
-				card["scrum"] = bson.M{"sprintId": id}
+				scrum["sprintId"] = id
+			}
+			if id := g.releases[strOf(jsGet(task, "todotxt_release"))]; id != "" {
+				scrum["releaseId"] = id
+			}
+			if len(scrum) > 0 {
+				card["scrum"] = scrum
 			}
 		}
 		if g.source == "pivotal" {

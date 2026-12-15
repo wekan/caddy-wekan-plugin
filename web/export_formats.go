@@ -277,7 +277,7 @@ func (s *Server) collectExternal(ctx context.Context, b *Board, u *User, format 
 	if planning {
 		filter := bson.M{"boardId": eq(b.ID), "state": bson.M{"$ne": "cancelled"}}
 		out.Sprints = s.findDocs(ctx, "scrumSprints", filter, options.Find().SetSort(bson.D{{Key: "plannedStart", Value: 1}, {Key: "name", Value: 1}, {Key: "_id", Value: 1}}))
-		if format == "gitlab" || format == "openproject" || format == "linear" || format == "asana" {
+		if format == "gitlab" || format == "openproject" || format == "linear" || format == "asana" || format == "todotxt" {
 			if format == "asana" {
 				filter = bson.M{"boardId": eq(b.ID)}
 			}
@@ -1112,6 +1112,12 @@ var priorityLabel = regexp.MustCompile(`^priority:([A-Z])$`)
 // formatTodoTxt is todoTxtFormat.js: a card a line.
 func formatTodoTxt(d extBoard) string {
 	sprints := exportSprintNames(d)
+	releases := make(map[string]string, len(d.Releases))
+	for _, release := range d.Releases {
+		if id := strOf(release["_id"]); id != "" {
+			releases[id] = strOf(release["name"])
+		}
+	}
 	day := func(v string) string {
 		if t := parseISO(v); !t.IsZero() {
 			return t.Format("2006-01-02")
@@ -1174,6 +1180,9 @@ func formatTodoTxt(d extBoard) string {
 		}
 		if sprint := respace(todoSprintEscape.Replace(sprints[i.SprintID])); sprint != "" {
 			tail = append(tail, "sprint:"+sprint)
+		}
+		if release := respace(todoSprintEscape.Replace(releases[i.ReleaseID])); release != "" {
+			tail = append(tail, "release:"+release)
 		}
 		lines = append(lines, strings.Join(append(append(head, title), tail...), " "))
 	}

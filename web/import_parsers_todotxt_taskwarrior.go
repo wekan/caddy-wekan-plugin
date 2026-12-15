@@ -24,7 +24,7 @@ var (
 	todoPair           = jsRegexp(`^([^:\s]+):([^:\s]+)$`)
 	todoSprintEscape   = strings.NewReplacer("%", "%25", "_", "%5F", ":", "%3A")
 	todoSprintUnescape = strings.NewReplacer("%25", "%", "%5F", "_", "%3A", ":")
-	todoKnown          = []string{"due", "t", "list", "pri", "sprint"}
+	todoKnown          = []string{"due", "t", "list", "pri", "sprint", "release"}
 	jsSpaces           = jsRegexp(`\s+`)
 )
 
@@ -125,22 +125,32 @@ func parseTodoTxt(text string) (jsObject, error) {
 		if done && completed != "" {
 			t.set("date_end", completed)
 		}
-		if name, _ := truncText(jsTrim(todoSprintUnescape.Replace(unspace(meta["sprint"]))), 200); name != "" {
-			t.set("todotxt_sprint", name)
+		for _, field := range []string{"sprint", "release"} {
+			if name, _ := truncText(jsTrim(todoSprintUnescape.Replace(unspace(meta[field]))), 200); name != "" {
+				t.set("todotxt_"+field, name)
+			}
 		}
 		tasks = append(tasks, t)
 	}
 	doc := importDoc("Imported todo.txt", uniqColumns(tasks), tasks, []any{}, unsupported)
-	var sprints []any
-	seen := map[string]bool{}
-	for _, task := range tasks {
-		if name := strOf(jsGet(task, "todotxt_sprint")); name != "" && !seen[name] {
-			seen[name] = true
-			sprints = append(sprints, jsObject{{"recordId", name}, {"name", name}})
+	for _, field := range []string{"sprint", "release"} {
+		var records []any
+		seen := map[string]bool{}
+		for _, task := range tasks {
+			if name := strOf(jsGet(task, "todotxt_"+field)); name != "" && !seen[name] {
+				seen[name] = true
+				record := jsObject{{"recordId", name}, {"name", name}}
+				if field == "release" {
+					record.set("id", name)
+					record.set("state", "planned")
+					record.set("notes", "")
+				}
+				records = append(records, record)
+			}
 		}
-	}
-	if len(sprints) > 0 {
-		doc.set("todotxt_sprints", sprints)
+		if len(records) > 0 {
+			doc.set("todotxt_"+field+"s", records)
+		}
 	}
 	return doc, nil
 }
