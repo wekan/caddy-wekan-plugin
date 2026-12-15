@@ -272,7 +272,7 @@ func (s *Server) collectExternal(ctx context.Context, b *Board, u *User, format 
 	workbook := slices.Contains([]string{"monday", "teamwork", "businessmap", "planner", "wrike"}, format)
 	planning := want.has("scrum") && (workbook || slices.Contains([]string{
 		"pivotal", "linear", "openproject", "gitlab", "taiga", "jira", "asana", "deck", "kanboard", "zenkit", "trello", "trellozip",
-		"github", "gitea", "forgejo", "markdown", "opml", "leo", "todoist", "meistertask", "kanri", "nullboard", "mbox", "enex", "ticktick", "taskwarrior", "orgmode", "focalboard", "clickup", "quire", "redmine", "mslists", "azuredevops", "obsidian", "tasksorg", "superproductivity", "vikunja", "notion",
+		"github", "gitea", "forgejo", "markdown", "opml", "leo", "todoist", "meistertask", "kanri", "nullboard", "mbox", "enex", "ticktick", "taskwarrior", "orgmode", "focalboard", "clickup", "quire", "redmine", "mslists", "azuredevops", "obsidian", "tasksorg", "superproductivity", "vikunja", "notion", "todotxt",
 	}, format))
 	if planning {
 		filter := bson.M{"boardId": eq(b.ID), "state": bson.M{"$ne": "cancelled"}}
@@ -1111,6 +1111,7 @@ var priorityLabel = regexp.MustCompile(`^priority:([A-Z])$`)
 
 // formatTodoTxt is todoTxtFormat.js: a card a line.
 func formatTodoTxt(d extBoard) string {
+	sprints := exportSprintNames(d)
 	day := func(v string) string {
 		if t := parseISO(v); !t.IsZero() {
 			return t.Format("2006-01-02")
@@ -1170,6 +1171,9 @@ func formatTodoTxt(d extBoard) string {
 		}
 		if i.ListTitle != "" {
 			tail = append(tail, "list:"+respace(i.ListTitle))
+		}
+		if sprint := respace(sprints[i.SprintID]); sprint != "" {
+			tail = append(tail, "sprint:"+sprint)
 		}
 		lines = append(lines, strings.Join(append(append(head, title), tail...), " "))
 	}
