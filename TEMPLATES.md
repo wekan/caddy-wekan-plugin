@@ -7,8 +7,8 @@ progress; update it with the template.
 
 | Status | Count |
 |---|---|
-| started - the first part of the page | 30 |
-| not yet | 144 |
+| started - the first part of the page | 31 |
+| not yet | 143 |
 
 | WeKan template | Go Pug | Status |
 |---|---|---|
@@ -158,7 +158,7 @@ progress; update it with the template.
 | `components/settings/invitationCode.jade` | | not yet |
 | `components/settings/leftMenu.jade` | | not yet |
 | `components/settings/migrationProgress.jade` | | not yet |
-| `components/settings/notificationDeliverySettings.jade` | | not yet |
+| `components/settings/notificationDeliverySettings.jade` | _delivery.pug: notification channel defaults and overrides, used by Admin Notifications, Board Notifications and Member Settings | started |
 | `components/settings/notificationSettingsPopup.jade` | | not yet |
 | `components/settings/passwordLengthReport.jade` | passwordlength.pug: the minimum, its enforcement and who signs in with a shorter password | started |
 | `components/settings/peopleBody.jade` | people.pug: users, admin and active, registration; cloudsettings.pug: People / Cloud | started |
