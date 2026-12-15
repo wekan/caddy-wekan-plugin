@@ -171,7 +171,7 @@ func TestMinicardNumberUsesReadableSource(t *testing.T) {
 	}
 	if strings.Count(html, `minicard-attachment-count" role="img" aria-label="Count of attachments: 6"`) != 1 || !strings.Contains(html, `class="badge-text">6</span>`) ||
 		strings.Count(html, "minicard-attachment-name") != 5 ||
-		!strings.Contains(html, "&lt;source-file&gt;.txt") || !strings.Contains(html, "fifth.txt") ||
+		!strings.Contains(html, `aria-label="Attachments: &lt;source-file&gt;.txt"`) || !strings.Contains(html, "fifth.txt") ||
 		strings.Contains(html, "oldest.txt") || strings.Contains(html, "removed.txt") || strings.Contains(html, "wrong-board.txt") {
 		t.Fatal("the link should show the newest five live source attachment names as escaped text")
 	}
