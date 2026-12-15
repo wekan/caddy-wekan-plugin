@@ -7,8 +7,8 @@ progress; update it with the template.
 
 | Status | Count |
 |---|---|
-| started - the first part of the page | 28 |
-| not yet | 146 |
+| started - the first part of the page | 30 |
+| not yet | 144 |
 
 | WeKan template | Go Pug | Status |
 |---|---|---|
@@ -34,7 +34,7 @@ progress; update it with the template.
 | `components/boards/groupByAssigneeView.jade` | | not yet |
 | `components/boards/mapView.jade` | | not yet |
 | `components/boards/miniboard.jade` | | not yet |
-| `components/boards/multiboardCalendarView.jade` | | not yet |
+| `components/boards/multiboardCalendarView.jade` | board.pug: read-only calendar with events from readable boards and the active board filters | started |
 | `components/boards/publicBoards.jade` | | not yet |
 | `components/boards/roadmapView.jade` | | not yet |
 | `components/boards/scrum/scrumDailyHistory.jade` | | not yet |
@@ -44,7 +44,7 @@ progress; update it with the template.
 | `components/boards/statsView.jade` | | not yet |
 | `components/boards/tableView.jade` | board.pug: search, pagination, sorting, swimlane grouping, title wrap, card navigation, creation and move forms, and inline date controls. Rows can be dragged before another card. | started |
 | `components/boards/timelineView.jade` | | not yet |
-| `components/boards/timeView.jade` | | not yet |
+| `components/boards/timeView.jade` | board.pug: spent and remaining time, assignee and card totals, corrections grouped by author, and export | started |
 | `components/boards/versionControlView.jade` | | not yet |
 | `components/cards/attachments.jade` | board.pug: the card's attachment list, upload and delete | started |
 | `components/cards/cardCustomFields.jade` | _cardsec_customFields.pug: card custom field values and editors | started |
