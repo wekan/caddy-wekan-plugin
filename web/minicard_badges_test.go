@@ -278,3 +278,24 @@ func TestMinicardTimerAccessibleLabels(t *testing.T) {
 		}
 	}
 }
+
+func TestMinicardTextNotesAccessibleCount(t *testing.T) {
+	w := newTestWeKan(t)
+	ctx := context.Background()
+	w.seedUser(t, "ann", "pw")
+	board := newRESTBoard(t, w, login(t, w, "ann"), "Notes")
+	if _, err := w.db.Collection("boards").UpdateOne(ctx, bson.M{"_id": board.ID},
+		bson.M{"$set": bson.M{"allowsTextNotesOnMinicard": true}}); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := w.db.Collection("card_text_notes").InsertOne(ctx,
+		bson.M{"_id": randomID(), "boardId": board.ID, "cardId": board.Card}); err != nil {
+		t.Fatal(err)
+	}
+	client := w.client(t)
+	body(t, w.signIn(t, client, "ann", "pw"))
+	_, html := get(t, client, w.srv.URL+"/b/"+board.ID+"/notes")
+	if !strings.Contains(html, `minicard-text-notes" role="img" aria-label="Text Notes: 1"`) {
+		t.Fatal("expected the accessible text note count")
+	}
+}

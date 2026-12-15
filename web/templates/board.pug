@@ -2394,9 +2394,9 @@
                                     |  {{$c.MinicardSpent}}
                             else if eq .Key "textNotes"
                               if $c.MinicardTextNoteCount
-                                .badge.minicard-text-notes(title="{{t $.L `text-notes`}}")
+                                .badge.minicard-text-notes(role="img", aria-label="{{t $.L `text-notes`}}: {{$c.MinicardTextNoteCount}}", title="{{t $.L `text-notes`}}")
                                   span.badge-icon
-                                    i.fa.fa-file-text-o
+                                    i.fa.fa-file-text-o(aria-hidden="true")
                                   span.badge-text {{$c.MinicardTextNoteCount}}
                             else if eq .Key "attachmentCount"
                               if $c.MinicardAttachmentCount
