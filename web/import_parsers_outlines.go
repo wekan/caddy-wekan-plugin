@@ -331,6 +331,7 @@ func parseOpml(text string) (jsObject, error) {
 			unsupported = append(unsupported, importUnsupportedObj(node.path+"/@"+name, fmt.Sprintf("OPML %s of \"%s\" has no WeKan field", name, node.text)))
 		}
 	}
+	planning := textPlanning{sprintSeen: map[string]bool{}, releaseSeen: map[string]bool{}}
 	addFields := func(task *jsObject, card *outlineNode) {
 		for _, item := range outlineDescendants(card) {
 			reportRest(item, "text", "title", "_complete", "complete")
@@ -338,7 +339,15 @@ func parseOpml(text string) (jsObject, error) {
 		attrs := card.xml.attrs
 		description := []string{}
 		if card.note != "" {
-			description = append(description, card.note)
+			var kept []string
+			for _, line := range jsLines(card.note) {
+				if !planning.readLine(line, task) {
+					kept = append(kept, line)
+				}
+			}
+			if note := strings.Join(kept, "\n"); note != "" {
+				description = append(description, note)
+			}
 		}
 		for _, field := range links {
 			if link := jsTrim(attrs[field]); link != "" && !strings.Contains(card.note, link) {
@@ -395,7 +404,9 @@ func parseOpml(text string) (jsObject, error) {
 			name = t
 		}
 	}
-	return importDoc(name, outlineColumns(roots), tasks, []any{}, unsupported), nil
+	result := importDoc(name, outlineColumns(roots), tasks, []any{}, unsupported)
+	planning.addTo(&result, "opml")
+	return result, nil
 }
 
 func parseOpmlDate(value string) (time.Time, bool) {

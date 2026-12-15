@@ -403,7 +403,7 @@ func (s *Server) importGeneral(ctx context.Context, u *User, doc any, source str
 			g.order = append(g.order, id)
 		}
 	}
-	if !people.OmitScrum && (source == "taiga" || source == "jira" || source == "openproject" || source == "gitlab" || source == "pivotal" || source == "linear" || source == "todotxt" || source == "markdown" || source == "obsidian" || source == "orgmode") {
+	if !people.OmitScrum && (source == "taiga" || source == "jira" || source == "openproject" || source == "gitlab" || source == "pivotal" || source == "linear" || source == "todotxt" || source == "markdown" || source == "obsidian" || source == "orgmode" || source == "opml") {
 		if err := g.importExternalSprints(b.ID, doc); err != nil {
 			return nil, err
 		}
@@ -421,7 +421,7 @@ func (s *Server) importGeneral(ctx context.Context, u *User, doc any, source str
 			return nil, err
 		}
 	}
-	if !people.OmitScrum && (source == "jira" || source == "openproject" || source == "gitlab" || source == "asana" || source == "linear" || source == "todotxt" || source == "markdown" || source == "obsidian" || source == "orgmode") {
+	if !people.OmitScrum && (source == "jira" || source == "openproject" || source == "gitlab" || source == "asana" || source == "linear" || source == "todotxt" || source == "markdown" || source == "obsidian" || source == "orgmode" || source == "opml") {
 		if err := g.importExternalReleases(b.ID, doc); err != nil {
 			return nil, err
 		}
@@ -743,12 +743,22 @@ func (g *generalImport) cards(b *Board, tasks []any, columns []string, doc any) 
 				card["scrum"] = scrum
 			}
 		}
-		if g.source == "todotxt" || g.source == "markdown" || g.source == "obsidian" || g.source == "orgmode" {
+		if g.source == "todotxt" || g.source == "markdown" || g.source == "obsidian" || g.source == "orgmode" || g.source == "opml" {
 			scrum := bson.M{}
 			if id := g.sprints[strOf(jsGet(task, "todotxt_sprint"))]; id != "" {
 				scrum["sprintId"] = id
 			}
-			names, _ := jsGet(task, "todotxt_releases").([]string)
+			var names []string
+			switch values := jsGet(task, "todotxt_releases").(type) {
+			case []string:
+				names = values
+			case []any:
+				for _, value := range values {
+					if name, ok := value.(string); ok {
+						names = append(names, name)
+					}
+				}
+			}
 			var ids []string
 			for _, name := range names {
 				if id := g.releases[name]; id != "" {
@@ -971,7 +981,7 @@ func (s *Server) importGeneralPage(w http.ResponseWriter, r *http.Request, u *Us
 			}
 		}
 	}
-	omitScrum := (source == "gitlab" || source == "jira" || source == "asana" || source == "pivotal" || source == "openproject" || source == "taiga" || source == "linear" || source == "todotxt" || source == "markdown" || source == "obsidian" || source == "orgmode") && r.FormValue("scrumSelection") == "1" && r.FormValue("includeScrum") != "1"
+	omitScrum := (source == "gitlab" || source == "jira" || source == "asana" || source == "pivotal" || source == "openproject" || source == "taiga" || source == "linear" || source == "todotxt" || source == "markdown" || source == "obsidian" || source == "orgmode" || source == "opml") && r.FormValue("scrumSelection") == "1" && r.FormValue("includeScrum") != "1"
 	mode := importMembersMode(r.FormValue("membersMode"))
 	split := r.FormValue("splitBy") == "swimlane"
 	// WeKan's "Import" with "Choose an existing user for each of them": the

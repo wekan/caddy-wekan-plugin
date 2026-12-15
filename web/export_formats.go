@@ -277,7 +277,7 @@ func (s *Server) collectExternal(ctx context.Context, b *Board, u *User, format 
 	if planning {
 		filter := bson.M{"boardId": eq(b.ID), "state": bson.M{"$ne": "cancelled"}}
 		out.Sprints = s.findDocs(ctx, "scrumSprints", filter, options.Find().SetSort(bson.D{{Key: "plannedStart", Value: 1}, {Key: "name", Value: 1}, {Key: "_id", Value: 1}}))
-		if format == "gitlab" || format == "openproject" || format == "linear" || format == "asana" || format == "todotxt" || format == "markdown" || format == "obsidian" || format == "orgmode" {
+		if format == "gitlab" || format == "openproject" || format == "linear" || format == "asana" || format == "todotxt" || format == "markdown" || format == "obsidian" || format == "orgmode" || format == "opml" {
 			if format == "asana" {
 				filter = bson.M{"boardId": eq(b.ID)}
 			}
@@ -611,7 +611,7 @@ func (s *Server) collectExternal(ctx context.Context, b *Board, u *User, format 
 			}
 			if ids := cardReleaseIds(c["scrum"]); len(ids) > 0 {
 				it.ReleaseID = ids[0]
-				if format == "linear" || format == "gitlab" || format == "todotxt" || format == "markdown" || format == "obsidian" || format == "orgmode" {
+				if format == "linear" || format == "gitlab" || format == "todotxt" || format == "markdown" || format == "obsidian" || format == "orgmode" || format == "opml" {
 					it.MilestoneReleaseIDs = ids
 				}
 				if format == "asana" {
@@ -1052,7 +1052,7 @@ func outlineCardBody(item extItem) string {
 // formatOpml is opmlOutlineFormat.js: the lists, their cards with their
 // descriptions as notes, and checklists below them.
 func formatOpml(d extBoard) string {
-	sprints := exportSprintNames(d)
+	planning := exportTextPlanning(d)
 	var outline func(text, note string, done bool, created, category string, kids []func(string) string, indent string) string
 	outline = func(text, note string, done bool, created, category string, kids []func(string) string, indent string) string {
 		attrs := `text="` + opmlAttr.Replace(text) + `"`
@@ -1115,7 +1115,14 @@ func formatOpml(d extBoard) string {
 						categories = append(categories, category)
 					}
 				}
-				return outline(i.Title, appendExportSprint(outlineCardBody(i), sprints[i.SprintID]), isClosedList(i.ListTitle), created, strings.Join(categories, ","), cks, ind)
+				note := outlineCardBody(i)
+				if lines := planning(i); len(lines) > 0 {
+					if note != "" {
+						note += "\n"
+					}
+					note += strings.Join(lines, "\n")
+				}
+				return outline(i.Title, note, isClosedList(i.ListTitle), created, strings.Join(categories, ","), cks, ind)
 			})
 		}
 		body = append(body, outline(t, "", false, "", "", kids, "    "))
