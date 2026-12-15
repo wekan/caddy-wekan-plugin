@@ -104,7 +104,7 @@ func TestMinicardNumberUsesReadableSource(t *testing.T) {
 	if !strings.Contains(html, `minicard-poker" role="img" aria-label="Planning Poker: 13"`) {
 		t.Fatal("expected the accessible Planning Poker estimate from the readable source")
 	}
-	if !strings.Contains(html, `minicard-vote" title="Source vote"`) ||
+	if !strings.Contains(html, `minicard-vote" role="img" aria-label="Source vote: 1 for it, 1 against" title="Source vote"`) ||
 		!strings.Contains(html, `badge-icon text-green"><i class="fa fa-thumbs-up"`) {
 		t.Fatal("expected the readable source vote and the viewer's selection")
 	}
