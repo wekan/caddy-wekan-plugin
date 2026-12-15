@@ -233,6 +233,12 @@ func TestShopBoardView(t *testing.T) {
 			!strings.Contains(page, "Shop test recipient") || !strings.Contains(page, "Account fixture") || !strings.Contains(page, "Pay at pickup") || !strings.Contains(page, "Store credit") || !strings.Contains(page, "Present your voucher") || !strings.Contains(page, "https://paypal.me/TestSeller/25.00EUR") {
 			t.Fatalf("order submission: %d %s", res.StatusCode, page)
 		}
+		if attempt == 0 {
+			update("boards", b.ID, bson.M{
+				"shopSettings.billingIssuerName": "Changed issuer", "shopSettings.billingIssuerVATID": "CHANGED-ID",
+				"shopSettings.billingIssuerAddress": "Changed address",
+			})
+		}
 	}
 	form["note"] = []string{"mismatched retry"}
 	if res, _ = post(t, guest, orderURL, form); res.StatusCode != http.StatusConflict {
@@ -245,6 +251,11 @@ func TestShopBoardView(t *testing.T) {
 	if len(messages) != 1 || !strings.Contains(messages[0], "test@example.test") ||
 		!strings.Contains(messages[0], "Pay <online>") || !strings.Contains(messages[0], "Account fixture") || !strings.Contains(messages[0], "Pay at pickup") || !strings.Contains(messages[0], "Present your voucher") || !strings.Contains(messages[0], "https://paypal.me/TestSeller/25.00EUR") || !strings.Contains(messages[0], "20.00 EUR") || !strings.Contains(messages[0], " 5.00 EUR") || !strings.Contains(messages[0], "25.00 EUR") || strings.Contains(messages[0], "Delivery Lane") {
 		t.Fatalf("expected one order receipt containing the total, without the address: %d messages", len(messages))
+	}
+	for _, detail := range []string{"Shop <issuer>", "VAT-FIXTURE", "Shop Lane", "Suite <2>"} {
+		if !strings.Contains(messages[0], detail) {
+			t.Errorf("confirmation email lost invoicer detail %q", detail)
+		}
 	}
 	var saved struct {
 		Card      `bson:",inline"`
