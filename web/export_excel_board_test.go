@@ -13,6 +13,7 @@ import (
 	"net/http"
 	"os"
 	"path/filepath"
+	"strconv"
 	"strings"
 	"testing"
 	"time"
@@ -256,7 +257,7 @@ func TestExcelExportThumbnailAttachments(t *testing.T) {
 		{"broken.pam", "application/octet-stream", board.ID, []byte("P7\nWIDTH 2\n")},
 		{"foreign.pam", "image/x-portable-arbitrarymap", "foreign", []byte(pamSample)},
 	} {
-		id := "previewAttach" + string(rune('0'+i))
+		id := "previewAttach" + strconv.Itoa(i)
 		if err := os.WriteFile(filepath.Join(w.s.attachmentsDir(), id), fixture.data, 0o600); err != nil {
 			t.Fatal(err)
 		}
