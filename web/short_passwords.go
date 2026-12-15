@@ -22,6 +22,7 @@ package web
 
 import (
 	"context"
+	"encoding/csv"
 	"encoding/json"
 	"net/http"
 	"net/url"
@@ -180,6 +181,83 @@ type passwordLengthRow struct {
 	Count                                    int64
 }
 
+// passwordLengthCSV exports aggregate counts and timestamps only.
+func (s *Server) passwordLengthCSV(w http.ResponseWriter, r *http.Request) {
+	u := s.currentUser(r)
+	if token := r.URL.Query().Get("authToken"); token != "" {
+		u = nil
+		if len(token) <= 10000 {
+			u, _ = s.userByToken(r.Context(), token)
+		}
+	}
+	if u == nil {
+		apiError(w, http.StatusUnauthorized, "Unauthorized")
+		return
+	}
+	if !u.IsAdmin {
+		apiError(w, http.StatusForbidden, "Forbidden")
+		return
+	}
+	ctx := r.Context()
+	cur, err := s.db.Collection("shortPasswordLogins").Find(ctx,
+		bson.M{"$or": bson.A{bson.M{"fixedAt": nil}, bson.M{"fixedAt": bson.M{"$type": "date"}}}},
+		options.Find().SetProjection(bson.M{"_id": 0, "fixedAt": 1, "count": 1, "firstAt": 1, "at": 1}))
+	if err != nil {
+		http.Error(w, "Could not read the report", http.StatusInternalServerError)
+		return
+	}
+	defer cur.Close(ctx)
+	type summary struct {
+		accounts, logins int64
+		first, last      time.Time
+	}
+	rows := map[string]summary{}
+	for cur.Next(ctx) {
+		var d bson.M
+		if err := cur.Decode(&d); err != nil {
+			http.Error(w, "Could not read the report", http.StatusInternalServerError)
+			return
+		}
+		status := "short"
+		if _, fixed := d["fixedAt"].(bson.DateTime); fixed {
+			status = "fixed"
+		}
+		row := rows[status]
+		row.accounts++
+		n, _ := safeInt(d["count"])
+		row.logins += n
+		if stamp, ok := d["firstAt"].(bson.DateTime); ok && (row.first.IsZero() || stamp.Time().Before(row.first)) {
+			row.first = stamp.Time()
+		}
+		if stamp, ok := d["at"].(bson.DateTime); ok && (row.last.IsZero() || stamp.Time().After(row.last)) {
+			row.last = stamp.Time()
+		}
+		rows[status] = row
+	}
+	if cur.Err() != nil {
+		http.Error(w, "Could not read the report", http.StatusInternalServerError)
+		return
+	}
+	w.Header().Set("Content-Type", "text/csv; charset=utf-8")
+	w.Header().Set("Content-Disposition", `attachment; filename="wekan-password-length.csv"`)
+	w.Header().Set("Cache-Control", "no-store")
+	out := csv.NewWriter(w)
+	out.UseCRLF = true
+	_ = out.Write([]string{"status", "accounts", "logins", "first observed at", "last observed at"})
+	format := func(stamp time.Time) string {
+		if stamp.IsZero() {
+			return ""
+		}
+		return stamp.UTC().Format("2006-01-02T15:04:05.000Z")
+	}
+	for _, status := range []string{"fixed", "short"} {
+		if row, ok := rows[status]; ok {
+			_ = out.Write([]string{status, strconv.FormatInt(row.accounts, 10), strconv.FormatInt(row.logins, 10), format(row.first), format(row.last)})
+		}
+	}
+	out.Flush()
+}
+
 // passwordLengthPage is Admin Panel / Problems / Password length.
 func (s *Server) passwordLengthPage(w http.ResponseWriter, r *http.Request, u *User) {
 	lang := languageOf(r, u).Tag
@@ -238,6 +316,7 @@ func (s *Server) passwordLengthPage(w http.ResponseWriter, r *http.Request, u *U
 		"HeaderPageTitle": problemsPageTitle(lang, "password-length-report-title"),
 		"MinLength":       policy.MinLength, "Enforce": policy.Enforce, "Saved": q.Get("saved") != "",
 		"FromEnvironment": (!storedMin && os.Getenv("PASSWORD_MIN_LENGTH") != "") || (!storedEnforce && os.Getenv("PASSWORD_MIN_LENGTH_ENFORCE") != ""),
+		"ExportDisabled":  s.exportDisabled(ctx),
 		"Filter":          filter, "Search": q.Get("q"), "Rows": rows, "Total": total, "Page": page, "Pages": pages,
 		"Filters": []map[string]string{{"Value": "short", "Label": tr(lang, "password-length-filter-short")},
 			{"Value": "fixed", "Label": tr(lang, "password-length-filter-fixed")}, {"Value": "all", "Label": tr(lang, "password-length-filter-all")}}}
