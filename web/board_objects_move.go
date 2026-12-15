@@ -24,6 +24,7 @@ import (
 	"time"
 
 	"go.mongodb.org/mongo-driver/v2/bson"
+	"go.mongodb.org/mongo-driver/v2/mongo"
 	"go.mongodb.org/mongo-driver/v2/mongo/options"
 )
 
@@ -246,6 +247,7 @@ func (s *Server) methodMoveBoardObjects(r *http.Request, u *User, args []json.Ra
 		fields["modifiedAt"] = now
 		_, _ = s.db.Collection(coll).UpdateOne(ctx, bson.M{"_id": eq(id)}, bson.M{"$set": fields})
 	}
+	var sameBoardRootPositions []bson.M
 	moveCard := func(card bson.M, laneID, listID string, notify bool) error {
 		if docString(card, "boardId") != destBoard.ID {
 			var from Board
@@ -264,8 +266,19 @@ func (s *Server) methodMoveBoardObjects(r *http.Request, u *User, args []json.Ra
 		if oldList != listID {
 			fields["listEnteredAt"] = now
 		}
-		result, err := s.cardsUpdateOne(ctx, u.ID, bson.M{"_id": eq(docString(card, "_id")),
-			"boardId": destBoard.ID, "swimlaneId": card["swimlaneId"], "listId": card["listId"]}, bson.M{"$set": fields})
+		filter := bson.M{"_id": eq(docString(card, "_id")),
+			"boardId": destBoard.ID, "swimlaneId": card["swimlaneId"], "listId": card["listId"]}
+		update := bson.M{"$set": fields}
+		var result *mongo.UpdateResult
+		var err error
+		if notify {
+			result, err = s.db.Collection("cards").UpdateOne(ctx, filter, update)
+			if err == nil && result.MatchedCount > 0 {
+				sameBoardRootPositions = append(sameBoardRootPositions, card)
+			}
+		} else {
+			result, err = s.cardsUpdateOne(ctx, u.ID, filter, update)
+		}
 		if err == nil && notify && result.ModifiedCount > 0 && (oldList != listID || oldLane != laneID) {
 			s.activity(ctx, u.ID, "moveCard", bson.M{"boardId": destBoard.ID, "cardId": card["_id"], "cardTitle": card["title"],
 				"listId": listID, "swimlaneId": laneID, "oldListId": oldList, "oldSwimlaneId": oldLane})
@@ -381,6 +394,13 @@ func (s *Server) methodMoveBoardObjects(r *http.Request, u *User, args []json.Ra
 		}
 		if err := s.positionGroup(ctx, structuralCollections[kind], ids, selectors[kind], anchors[kind], target.Position != "before"); err != nil {
 			return nil, err
+		}
+	}
+	for _, before := range sameBoardRootPositions {
+		var after bson.M
+		if s.db.Collection("cards").FindOne(ctx, bson.M{"_id": eq(docString(before, "_id")), "boardId": destBoard.ID}).Decode(&after) == nil {
+			s.recordFieldChanges(ctx, u.ID, "card", plain(before).(map[string]any), plain(after).(map[string]any),
+				[]string{"boardId", "listId", "swimlaneId", "sort"})
 		}
 	}
 	s.hub.publishFrom(src.ID, "board-changed", r.Header.Get("X-Weddy-Page"))
