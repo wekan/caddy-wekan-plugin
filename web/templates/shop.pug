@@ -45,6 +45,8 @@
               if .Name
                 p {{.Name}}
               pre {{.Details}}
+            if .Footer
+              pre {{.Footer}}
             if .TermsURL
               p
                 a(href="{{.TermsURL}}", rel="noopener noreferrer") {{t $.L "shop-terms-url"}}

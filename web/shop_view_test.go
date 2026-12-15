@@ -215,7 +215,7 @@ func TestShopBoardView(t *testing.T) {
 	quote := regexp.MustCompile(`name="quote" value="([0-9a-f]+)"`).FindStringSubmatch(page)
 	if res.StatusCode != http.StatusOK || len(nonce) != 2 || len(quote) != 2 ||
 		!strings.Contains(page, "Shop &lt;issuer&gt;") || !strings.Contains(page, "VAT-FIXTURE") ||
-		!strings.Contains(page, "Suite &lt;2&gt;") || !strings.Contains(page, "Invoice follows by email") ||
+		!strings.Contains(page, "Thank you &lt;buyer&gt;") || !strings.Contains(page, "Suite &lt;2&gt;") || !strings.Contains(page, "Invoice follows by email") ||
 		!strings.Contains(page, "Account fixture") || !strings.Contains(page, "Pay at pickup") ||
 		!strings.Contains(page, "Present your voucher") || !strings.Contains(page, "Pay &lt;online&gt;") ||
 		!strings.Contains(page, tr("en", msg("billing-method-paypal"))) ||

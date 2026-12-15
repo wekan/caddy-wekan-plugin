@@ -244,6 +244,7 @@ func (s *Server) boardShop(w http.ResponseWriter, r *http.Request, b *Board, u *
 					data["CheckoutReview"] = true
 					data["Issuer"], data["IssuerVATID"], data["IssuerAddress"] = receipt.Issuer, receipt.IssuerVATID, receipt.IssuerAddress
 					data["Instructions"] = shopManualInstructions(settings, lang)
+					data["Footer"] = receipt.Footer
 					amount, paymentCurrency, _ := strings.Cut(receipt.Total, " ")
 					methods := shopPaymentMethods(settings)
 					_, link := shopMethod(methods, "link")
