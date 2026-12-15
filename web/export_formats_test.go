@@ -114,6 +114,10 @@ func TestExternalFormatsAreWeKans(t *testing.T) {
 			// RFC 5322 message IDs use ASCII. Weddy percent-encodes the legacy fixture's emoji ID.
 			want = []byte(strings.ReplaceAll(string(want), "cardB😀2@wekan.invalid", "cardB%F0%9F%98%802@wekan.invalid"))
 		}
+		if format == "leo" {
+			// XML character references preserve body line endings through browser form submission.
+			got = strings.NewReplacer("&#13;", "\r", "&#10;", "\n").Replace(got)
+		}
 		if got != string(want) {
 			t.Errorf("%s:\n%s\nWeKan's:\n%s", format, got, want)
 		}

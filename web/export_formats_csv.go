@@ -36,11 +36,12 @@ func writeCSVRows(rows [][]string, field func(string) string, eol string) string
 // --- Leo
 
 var leoEscape = strings.NewReplacer("&", "&amp;", "<", "&lt;", ">", "&gt;", `"`, "&quot;")
+var leoBodyLineBreaks = strings.NewReplacer("\r", "&#13;", "\n", "&#10;")
 
 // formatLeo is WeKan's: lists, cards and checklists as nested nodes, each
 // numbered as it is made - a node before its children.
 func formatLeo(d extBoard) string {
-	sprints := exportSprintNames(d)
+	planning := exportTextPlanning(d)
 	next := 0
 	var bodies []string
 	type kid func(indent string) string
@@ -49,7 +50,7 @@ func formatLeo(d extBoard) string {
 		next++
 		gnx := "wekan." + stamp + "." + strconv.Itoa(next)
 		if body != "" {
-			bodies = append(bodies, `<t tx="`+gnx+`">`+leoEscape.Replace(body)+"</t>")
+			bodies = append(bodies, `<t tx="`+gnx+`">`+leoBodyLineBreaks.Replace(leoEscape.Replace(body))+"</t>")
 		}
 		mark := ""
 		if marked {
@@ -95,7 +96,14 @@ func formatLeo(d extBoard) string {
 				if created := parseISO(i.CreatedAt); !created.IsZero() {
 					stamp = created.Format("20060102150405")
 				}
-				return node(i.Title, appendExportSprint(outlineCardBody(i), sprints[i.SprintID]), stamp, isClosedList(i.ListTitle), cls, indent)
+				body := outlineCardBody(i)
+				if lines := planning(i); len(lines) > 0 {
+					if body != "" {
+						body += "\n"
+					}
+					body += strings.Join(lines, "\n")
+				}
+				return node(i.Title, body, stamp, isClosedList(i.ListTitle), cls, indent)
 			})
 		}
 		vnodes = append(vnodes, node(l.Title, "", "1", false, cards, ""))

@@ -511,7 +511,15 @@ func parseLeo(text string) (jsObject, error) {
 			unsupported = append(unsupported, importUnsupportedObj(r.text, "list body text has no WeKan field"))
 		}
 	}
+	planning := textPlanning{sprintSeen: map[string]bool{}, releaseSeen: map[string]bool{}}
 	tasks := outlineTasks(roots, "Imported node", func(c *outlineNode) string { return c.text }, func(task *jsObject, card *outlineNode) {
+		var kept []string
+		for _, line := range strings.Split(card.note, "\n") {
+			if !planning.readLine(strings.TrimSuffix(line, "\r"), task) {
+				kept = append(kept, line)
+			}
+		}
+		task.set("description", strings.Join(kept, "\n"))
 		if parts := leoTimestamp.FindStringSubmatch(card.xml.attrs["t"]); parts != nil {
 			if timestamp, err := time.Parse("20060102150405", parts[1]); err == nil {
 				task.set("date_creation", timestamp.Format("2006-01-02T15:04:05.000Z"))
@@ -522,5 +530,7 @@ func parseLeo(text string) (jsObject, error) {
 	if h := leo.child("leo_header"); h != nil && h.attrs["wekan_board"] != "" {
 		name = h.attrs["wekan_board"]
 	}
-	return importDoc(name, outlineColumns(roots), tasks, []any{}, unsupported), nil
+	result := importDoc(name, outlineColumns(roots), tasks, []any{}, unsupported)
+	planning.addTo(&result, "leo")
+	return result, nil
 }

@@ -162,7 +162,7 @@
           input(type="checkbox", name="includeJiraCustomFields", value="1", checked)
           span.materialCheckBox.is-checked(hidden)
           |  {{t $.L "custom-fields"}}
-      if or (eq .Source "gitlab") (eq .Source "jira") (eq .Source "asana") (eq .Source "pivotal") (eq .Source "openproject") (eq .Source "taiga") (eq .Source "linear") (eq .Source "todotxt") (eq .Source "markdown") (eq .Source "obsidian") (eq .Source "orgmode") (eq .Source "opml")
+      if or (eq .Source "gitlab") (eq .Source "jira") (eq .Source "asana") (eq .Source "pivotal") (eq .Source "openproject") (eq .Source "taiga") (eq .Source "linear") (eq .Source "todotxt") (eq .Source "markdown") (eq .Source "obsidian") (eq .Source "orgmode") (eq .Source "opml") (eq .Source "leo")
         label.js-import-part-toggle(data-field="scrum")
           input(type="checkbox", name="includeScrum", value="1", checked)
           span.materialCheckBox.is-checked(hidden)

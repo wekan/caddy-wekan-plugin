@@ -277,7 +277,7 @@ func (s *Server) collectExternal(ctx context.Context, b *Board, u *User, format 
 	if planning {
 		filter := bson.M{"boardId": eq(b.ID), "state": bson.M{"$ne": "cancelled"}}
 		out.Sprints = s.findDocs(ctx, "scrumSprints", filter, options.Find().SetSort(bson.D{{Key: "plannedStart", Value: 1}, {Key: "name", Value: 1}, {Key: "_id", Value: 1}}))
-		if format == "gitlab" || format == "openproject" || format == "linear" || format == "asana" || format == "todotxt" || format == "markdown" || format == "obsidian" || format == "orgmode" || format == "opml" {
+		if format == "gitlab" || format == "openproject" || format == "linear" || format == "asana" || format == "todotxt" || format == "markdown" || format == "obsidian" || format == "orgmode" || format == "opml" || format == "leo" {
 			if format == "asana" {
 				filter = bson.M{"boardId": eq(b.ID)}
 			}
@@ -611,7 +611,7 @@ func (s *Server) collectExternal(ctx context.Context, b *Board, u *User, format 
 			}
 			if ids := cardReleaseIds(c["scrum"]); len(ids) > 0 {
 				it.ReleaseID = ids[0]
-				if format == "linear" || format == "gitlab" || format == "todotxt" || format == "markdown" || format == "obsidian" || format == "orgmode" || format == "opml" {
+				if format == "linear" || format == "gitlab" || format == "todotxt" || format == "markdown" || format == "obsidian" || format == "orgmode" || format == "opml" || format == "leo" {
 					it.MilestoneReleaseIDs = ids
 				}
 				if format == "asana" {
