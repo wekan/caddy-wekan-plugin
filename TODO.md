@@ -5,5 +5,6 @@ file.
 
 ## For the maintainer: needs a person, not code
 
-- Verify that a hosted CodeQL scan of the history selector hardening closes
-  both findings.
+- Verify hosted CodeQL status for the history selectors, thumbnail decoder,
+  webhook formatter and templates. CodeQL 2.27.7 locally reports 11 history
+  selector findings to compare with the hosted scan.
