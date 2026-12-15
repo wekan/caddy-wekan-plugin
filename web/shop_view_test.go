@@ -182,6 +182,7 @@ func TestShopBoardView(t *testing.T) {
 	update("boards", b.ID, bson.M{
 		"shopSettings.vatPercent": 25, "shopSettings.billingIssuerName": "Shop <issuer>", "shopSettings.billingIssuerVATID": "VAT-FIXTURE",
 		"shopSettings.billingIssuerAddress": "Shop Lane\nSuite <2>",
+		"shopSettings.billingFooter":        "Thank you <buyer>",
 		"shopSettings.paymentMethods": bson.A{
 			bson.M{"id": "link", "enabled": true,
 				"method": bson.M{"type": "link", "label": "Pay <online>", "url": "https://pay.example.test/order?number={number}&amount={amount}&currency={currency}&reference={reference}"}},
@@ -240,7 +241,7 @@ func TestShopBoardView(t *testing.T) {
 	form["quote"] = []string{quote[1]}
 	for attempt := 0; attempt < 2; attempt++ {
 		if res, page = post(t, guest, orderURL, form); res.StatusCode != http.StatusCreated || !strings.Contains(page, "https://pay.example.test/order?number=") ||
-			!strings.Contains(page, "Suite &lt;2&gt;") || !strings.Contains(page, "VAT-FIXTURE") || !strings.Contains(page, "Shop &lt;issuer&gt;") || !strings.Contains(page, "20.00 EUR") || !strings.Contains(page, " 5.00 EUR") || !strings.Contains(page, "Pay &lt;online&gt;") || !strings.Contains(page, "amount=25.00&amp;currency=EUR&amp;reference=RF") ||
+			!strings.Contains(page, "Thank you &lt;buyer&gt;") || !strings.Contains(page, "Suite &lt;2&gt;") || !strings.Contains(page, "VAT-FIXTURE") || !strings.Contains(page, "Shop &lt;issuer&gt;") || !strings.Contains(page, "20.00 EUR") || !strings.Contains(page, " 5.00 EUR") || !strings.Contains(page, "Pay &lt;online&gt;") || !strings.Contains(page, "amount=25.00&amp;currency=EUR&amp;reference=RF") ||
 			!strings.Contains(page, "Shop test recipient") || !strings.Contains(page, "Account fixture") || !strings.Contains(page, "Pay at pickup") || !strings.Contains(page, "Store credit") || !strings.Contains(page, "Present your voucher") || !strings.Contains(page, "https://paypal.me/TestSeller/25.00EUR") {
 			t.Fatalf("order submission: %d %s", res.StatusCode, page)
 		}
@@ -263,7 +264,7 @@ func TestShopBoardView(t *testing.T) {
 		!strings.Contains(messages[0], "Pay <online>") || !strings.Contains(messages[0], "Account fixture") || !strings.Contains(messages[0], "Pay at pickup") || !strings.Contains(messages[0], "Present your voucher") || !strings.Contains(messages[0], "https://paypal.me/TestSeller/25.00EUR") || !strings.Contains(messages[0], "20.00 EUR") || !strings.Contains(messages[0], " 5.00 EUR") || !strings.Contains(messages[0], "25.00 EUR") || strings.Contains(messages[0], "Delivery Lane") {
 		t.Fatalf("expected one order receipt containing the total, without the address: %d messages", len(messages))
 	}
-	for _, detail := range []string{"Shop <issuer>", "VAT-FIXTURE", "Shop Lane", "Suite <2>"} {
+	for _, detail := range []string{"Shop <issuer>", "VAT-FIXTURE", "Shop Lane", "Suite <2>", "Thank you <buyer>"} {
 		if !strings.Contains(messages[0], detail) {
 			t.Errorf("confirmation email lost invoicer detail %q", detail)
 		}
@@ -286,7 +287,7 @@ func TestShopBoardView(t *testing.T) {
 		saved.Reference == "" || !strings.Contains(saved.Description, saved.Reference) {
 		t.Fatalf("incorrect saved line or reference: %+v, %q", line, saved.Reference)
 	}
-	for _, text := range []string{"    Shop Lane\n    Suite <2>", "    VAT-FIXTURE", "    Shop <issuer>", " 20.00 EUR", " 5.00 EUR", " 25.00 EUR", "+358 123", "    1 Delivery Lane\n    Second floor", "    ![literal]"} {
+	for _, text := range []string{"    Thank you <buyer>", "    Shop Lane\n    Suite <2>", "    VAT-FIXTURE", "    Shop <issuer>", " 20.00 EUR", " 5.00 EUR", " 25.00 EUR", "+358 123", "    1 Delivery Lane\n    Second floor", "    ![literal]"} {
 		if !strings.Contains(saved.Description, text) {
 			t.Fatalf("order card lost %q", text)
 		}
@@ -377,6 +378,7 @@ func TestShopSettingsEditor(t *testing.T) {
 		"ordersListId": {orders.List}, "guestCheckout": {"1"}, "decrementStock": {"1"}, "termsUrl": {"https://example.test/terms"}}
 	form.Set("billingIssuerName", "  Shop <issuer>  ")
 	form.Set("billingIssuerVATID", " VAT-FIXTURE ")
+	form.Set("billingFooter", "Thank you <buyer>")
 	form.Set("billingIssuerAddress", " Shop Lane\r\nSuite <2> ")
 	form.Set("bankName", "Shop test recipient")
 	form.Set("bankDetails", "Account fixture")

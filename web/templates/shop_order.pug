@@ -25,4 +25,6 @@
         if .Name
           p {{.Name}}
         pre {{.Details}}
+    if .Footer
+      pre {{.Footer}}
     a(href="{{.Shop}}") {{t $.L "shop-continue"}}

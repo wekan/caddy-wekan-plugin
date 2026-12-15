@@ -85,6 +85,10 @@
           textarea(name="billingIssuerAddress", maxlength="500", rows="3") {{.Settings.billingIssuerAddress}}
       p
         label
+          | {{t $.L "billing-footer"}}
+          textarea(name="billingFooter", maxlength="1000", rows="3") {{.Settings.billingFooter}}
+      p
+        label
           | {{t $.L "billing-reference"}}
           select(name="referenceType")
             each option in .References

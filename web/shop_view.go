@@ -211,6 +211,7 @@ func (s *Server) boardShop(w http.ResponseWriter, r *http.Request, b *Board, u *
 		receipt.Issuer, _ = shopContactField(strOf(settings["billingIssuerName"]), 200, false)
 		receipt.IssuerVATID, _ = shopContactField(strOf(settings["billingIssuerVATID"]), 100, false)
 		receipt.IssuerAddress, _ = shopContactField(strOf(settings["billingIssuerAddress"]), 500, true)
+		receipt.Footer, _ = shopContactField(strOf(settings["billingFooter"]), 1000, true)
 		data["CartLines"], data["CartTotal"] = lines, receipt.Total
 		if rate > 0 {
 			receipt.Net, receipt.VAT = shopMoney(net, digits, currency), shopMoney(vat, digits, currency)

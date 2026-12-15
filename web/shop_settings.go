@@ -238,6 +238,14 @@ func (s *Server) shopSettingsPage(w http.ResponseWriter, r *http.Request, u *Use
 			}
 			set["shopSettings.billingIssuerAddress"] = address
 		}
+		if r.PostForm.Has("billingFooter") {
+			footer, valid := shopContactField(r.PostForm.Get("billingFooter"), 1000, true)
+			if !valid {
+				http.Error(w, "Invalid Shop receipt footer", http.StatusBadRequest)
+				return
+			}
+			set["shopSettings.billingFooter"] = footer
+		}
 		if r.PostForm.Has("vatPercent") {
 			rate, ok := shopNumber(r.PostForm.Get("vatPercent"))
 			if !ok || rate < 0 || rate > 100 {

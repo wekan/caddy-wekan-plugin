@@ -171,10 +171,10 @@ type shopOrderRecord struct {
 }
 
 type shopReceipt struct {
-	Total, Reference, Payment, PayPal                string
-	PaymentLabel, Issuer, IssuerVATID, IssuerAddress string
-	Net, VAT                                         string
-	Instructions                                     []shopInstructions
+	Total, Reference, Payment, PayPal                        string
+	PaymentLabel, Issuer, IssuerVATID, IssuerAddress, Footer string
+	Net, VAT                                                 string
+	Instructions                                             []shopInstructions
 }
 
 func (receipt shopReceipt) writeTotals(out *strings.Builder, lang string) {
@@ -206,10 +206,10 @@ func shopSubmissionDigest(r *http.Request, u *User) string {
 func (s *Server) showShopReceipt(w http.ResponseWriter, r *http.Request, shop *Board, u *User, id string, receipt shopReceipt) {
 	lang := languageOf(r, u).Tag
 	message := strings.ReplaceAll(tr(lang, msg("shop-order-placed")), "__number__", id)
-	if receipt.IssuerAddress != "" || receipt.IssuerVATID != "" || receipt.Issuer != "" || receipt.Net != "" || receipt.Payment != "" || receipt.PayPal != "" || receipt.Reference != "" || len(receipt.Instructions) > 0 {
+	if receipt.Footer != "" || receipt.IssuerAddress != "" || receipt.IssuerVATID != "" || receipt.Issuer != "" || receipt.Net != "" || receipt.Payment != "" || receipt.PayPal != "" || receipt.Reference != "" || len(receipt.Instructions) > 0 {
 		s.render(w, r, "shop_order", http.StatusCreated, map[string]any{
 			"Title": shop.Title, "User": u, "Total": receipt.Total, "Payment": receipt.Payment, "PaymentLabel": receipt.PaymentLabel, "TaxNet": receipt.Net, "TaxVAT": receipt.VAT,
-			"Issuer": receipt.Issuer, "IssuerVATID": receipt.IssuerVATID, "IssuerAddress": receipt.IssuerAddress, "Reference": receipt.Reference, "Instructions": receipt.Instructions, "PayPal": receipt.PayPal,
+			"Issuer": receipt.Issuer, "IssuerVATID": receipt.IssuerVATID, "IssuerAddress": receipt.IssuerAddress, "Footer": receipt.Footer, "Reference": receipt.Reference, "Instructions": receipt.Instructions, "PayPal": receipt.PayPal,
 			"Message": message, "Shop": shopLocation(shop, "", ""),
 		})
 		return
@@ -345,6 +345,11 @@ func (s *Server) saveShopOrder(w http.ResponseWriter, r *http.Request, shop *Boa
 	}
 	description.WriteByte('\n')
 	receipt.writeTotals(&description, lang)
+	if receipt.Footer != "" {
+		description.WriteByte('\n')
+		writeShopOrderText(&description, receipt.Footer)
+		description.WriteByte('\n')
+	}
 	number, err := s.nextCardNumber(ctx, boardID)
 	if err != nil {
 		http.Error(w, "Could not save order", http.StatusServiceUnavailable)
@@ -436,6 +441,10 @@ func (s *Server) saveShopOrder(w http.ResponseWriter, r *http.Request, shop *Boa
 		}
 		if paypal != "" {
 			fmt.Fprintln(&message, tr(lang, msg("billing-method-paypal")), paypal)
+		}
+		if receipt.Footer != "" {
+			fmt.Fprintln(&message)
+			fmt.Fprintln(&message, receipt.Footer)
 		}
 		if err := s.sendMail(ctx, r.Host, mailMessage{To: []string{email}, Subject: subject, Text: message.String()}); err != nil && !errors.Is(err, errNoMail) {
 			s.log.Warn("Shop confirmation delivery failed", "order", id)
