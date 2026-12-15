@@ -22,7 +22,7 @@ var (
 	todoProject  = jsRegexp(`^\+(\S+)$`)
 	todoContext  = jsRegexp(`^@(\S+)$`)
 	todoPair     = jsRegexp(`^([^:\s]+):([^:\s]+)$`)
-	todoKnown    = []string{"due", "t", "list", "pri"}
+	todoKnown    = []string{"due", "t", "list", "pri", "sprint"}
 	jsSpaces     = jsRegexp(`\s+`)
 )
 
@@ -123,9 +123,24 @@ func parseTodoTxt(text string) (jsObject, error) {
 		if done && completed != "" {
 			t.set("date_end", completed)
 		}
+		if name, _ := truncText(jsTrim(unspace(meta["sprint"])), 200); name != "" {
+			t.set("todotxt_sprint", name)
+		}
 		tasks = append(tasks, t)
 	}
-	return importDoc("Imported todo.txt", uniqColumns(tasks), tasks, []any{}, unsupported), nil
+	doc := importDoc("Imported todo.txt", uniqColumns(tasks), tasks, []any{}, unsupported)
+	var sprints []any
+	seen := map[string]bool{}
+	for _, task := range tasks {
+		if name := strOf(jsGet(task, "todotxt_sprint")); name != "" && !seen[name] {
+			seen[name] = true
+			sprints = append(sprints, jsObject{{"recordId", name}, {"name", name}})
+		}
+	}
+	if len(sprints) > 0 {
+		doc.set("todotxt_sprints", sprints)
+	}
+	return doc, nil
 }
 
 var (

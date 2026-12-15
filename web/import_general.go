@@ -403,7 +403,7 @@ func (s *Server) importGeneral(ctx context.Context, u *User, doc any, source str
 			g.order = append(g.order, id)
 		}
 	}
-	if !people.OmitScrum && (source == "taiga" || source == "jira" || source == "openproject" || source == "gitlab" || source == "pivotal" || source == "linear") {
+	if !people.OmitScrum && (source == "taiga" || source == "jira" || source == "openproject" || source == "gitlab" || source == "pivotal" || source == "linear" || source == "todotxt") {
 		if err := g.importExternalSprints(b.ID, doc); err != nil {
 			return nil, err
 		}
@@ -741,6 +741,11 @@ func (g *generalImport) cards(b *Board, tasks []any, columns []string, doc any) 
 			}
 			if len(scrum) > 0 {
 				card["scrum"] = scrum
+			}
+		}
+		if g.source == "todotxt" {
+			if id := g.sprints[strOf(jsGet(task, "todotxt_sprint"))]; id != "" {
+				card["scrum"] = bson.M{"sprintId": id}
 			}
 		}
 		if g.source == "pivotal" {
