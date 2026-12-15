@@ -2330,7 +2330,7 @@
                                   each d in $c.MinicardDates
                                     //- WeKan's minicard date opens its date picker, for whoever may change the card.
                                     if .Risk
-                                      .badge.badge-state-image-only.minicard-at-risk.js-minicard-at-risk(title="{{riskText $.L .Risk}}")
+                                      .badge.badge-state-image-only.minicard-at-risk.js-minicard-at-risk(role="img", aria-label="{{t $.L `at-risk`}}: {{riskText $.L .Risk}}", title="{{riskText $.L .Risk}}")
                                         span.badge-icon
                                           i.fa.fa-exclamation-triangle(aria-hidden="true")
                                     else if .ForecastP50

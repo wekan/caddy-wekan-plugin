@@ -1,9 +1,13 @@
 package web
 
 import (
+	"context"
 	"slices"
+	"strings"
 	"testing"
 	"time"
+
+	"go.mongodb.org/mongo-driver/v2/bson"
 )
 
 func TestMinicardRisk(t *testing.T) {
@@ -30,5 +34,21 @@ func TestMinicardRisk(t *testing.T) {
 				t.Fatalf("reasons = %#v, want %#v", got, test.want)
 			}
 		})
+	}
+}
+
+func TestMinicardRiskAccessibleLabel(t *testing.T) {
+	w := newTestWeKan(t)
+	w.seedUser(t, "ann", "pw")
+	board := newRESTBoard(t, w, login(t, w, "ann"), "Risk")
+	if _, err := w.db.Collection("cards").UpdateOne(context.Background(), bson.M{"_id": board.Card},
+		bson.M{"$set": bson.M{"dueAt": time.Now().Add(-time.Hour)}}); err != nil {
+		t.Fatal(err)
+	}
+	client := w.client(t)
+	body(t, w.signIn(t, client, "ann", "pw"))
+	_, html := get(t, client, w.srv.URL+"/b/"+board.ID+"/risk")
+	if !strings.Contains(html, `js-minicard-at-risk" role="img" aria-label="At risk: overdue" title="overdue"`) {
+		t.Fatal("expected the accessible overdue badge")
 	}
 }
