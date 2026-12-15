@@ -670,6 +670,25 @@ func TestShopSettingsEditor(t *testing.T) {
 
 	}
 
+	clearBilling.Set("sepaName", "Updated recipient")
+	clearBilling.Set("sepaIBAN", "DE89 3704 0044 0532 0130 00")
+	clearBilling.Set("sepaBIC", "COBADEFF")
+	if res, page = post(t, annClient, address, clearBilling); res.StatusCode != http.StatusOK && res.StatusCode != http.StatusSeeOther {
+		t.Fatalf("edit SEPA: %d %s", res.StatusCode, page)
+	}
+	if err := w.db.Collection("boards").FindOne(ctx, bson.M{"_id": b.ID}).Decode(&board); err != nil {
+		t.Fatal(err)
+	}
+	methods = shopPaymentMethods(asM(board["shopSettings"]))
+	index, sepa = shopMethod(methods, "sepa")
+	if index < 0 || sepa["name"] != "Updated recipient" || sepa["iban"] != "DE89370400440532013000" ||
+		asM(methods[index])["id"] != "sepa-fixture" {
+		t.Fatal("SEPA update did not preserve the payment ID or normalize the IBAN")
+	}
+	clearBilling.Set("sepaIBAN", "DE89370400440532013002")
+	if res, _ = post(t, annClient, address, clearBilling); res.StatusCode != http.StatusBadRequest {
+		t.Fatalf("accepted invalid IBAN checksum: %d", res.StatusCode)
+	}
 }
 
 func TestShopDestinationVisibility(t *testing.T) {

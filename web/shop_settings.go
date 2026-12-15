@@ -135,6 +135,8 @@ func (s *Server) shopSettingsPage(w http.ResponseWriter, r *http.Request, u *Use
 			"Enabled": index < 0 || asM(shopPaymentMethods(settings)[index])["enabled"] != false,
 			"Name":    strOf(stored["name"]), "OtherLabel": strOf(stored["label"]), "Details": strOf(stored["details"])})
 	}
+	sepaIndex, sepa := shopEditableMethod(shopPaymentMethods(settings), "sepa")
+	sepaEnabled := sepaIndex < 0 || asM(shopPaymentMethods(settings)[sepaIndex])["enabled"] != false
 	paypalIndex, paypal := shopEditableMethod(shopPaymentMethods(settings), "paypal")
 	paypalEnabled := paypalIndex < 0 || asM(shopPaymentMethods(settings)[paypalIndex])["enabled"] != false
 	reference := strOf(settings["referenceType"])
@@ -381,6 +383,40 @@ func (s *Server) shopSettingsPage(w http.ResponseWriter, r *http.Request, u *Use
 			}
 			set["shopSettings.paymentMethods"] = methods
 		}
+		if r.PostForm.Has("sepaIBAN") {
+			name, valid := shopContactField(r.PostForm.Get("sepaName"), 70, false)
+			iban := strings.ToUpper(strings.Join(strings.Fields(r.PostForm.Get("sepaIBAN")), ""))
+			bic := strings.ToUpper(strings.Join(strings.Fields(r.PostForm.Get("sepaBIC")), ""))
+			remove := name == "" && iban == "" && bic == ""
+			if !valid || (!remove && (name == "" || !validShopIBAN(iban) || (bic != "" && !shopBIC.MatchString(bic)))) {
+				http.Error(w, "Invalid SEPA payment details", http.StatusBadRequest)
+				return
+			}
+			methods, updated := set["shopSettings.paymentMethods"].(bson.A)
+			if !updated {
+				methods = slices.Clone(shopPaymentMethods(settings))
+			}
+			index, _ := shopEditableMethod(methods, "sepa")
+			if r.PostForm.Has("sepaEnabledPresent") {
+				sepaEnabled = r.PostForm.Get("sepaEnabled") == "1"
+			}
+			method := bson.M{"type": "sepa", "name": name, "iban": iban, "bic": bic}
+			switch {
+			case remove && index >= 0:
+				methods = slices.Delete(methods, index, index+1)
+			case !remove && index >= 0:
+				entry := asM(methods[index])
+				entry["method"], entry["enabled"] = method, sepaEnabled
+				methods[index] = entry
+			case !remove:
+				if len(methods) >= 20 {
+					http.Error(w, "Too many Shop payment methods", http.StatusBadRequest)
+					return
+				}
+				methods = append(methods, bson.M{"id": randomID(), "enabled": sepaEnabled, "method": method})
+			}
+			set["shopSettings.paymentMethods"] = methods
+		}
 		if r.PostForm.Has("referenceType") {
 			id := r.PostForm.Get("referenceType")
 			if !valid(references, id) {
@@ -420,7 +456,8 @@ func (s *Server) shopSettingsPage(w http.ResponseWriter, r *http.Request, u *Use
 		"Pickers": pickers, "Lists": listOptions, "Labels": labelOptions, "OrderLists": orderLists,
 		"ConfirmationEmail": settings["confirmationEmail"] != false,
 		"ManualMethods":     manual,
-		"PayPalUser":        strOf(paypal["user"]), "PayPalEnabled": paypalEnabled,
+		"SEPAName":          strOf(sepa["name"]), "SEPAIBAN": strOf(sepa["iban"]), "SEPABIC": strOf(sepa["bic"]), "SEPAEnabled": sepaEnabled,
+		"PayPalUser": strOf(paypal["user"]), "PayPalEnabled": paypalEnabled,
 		"References": references, "PaymentLink": strOf(linkMethod["url"]),
 		"PaymentLinkLabel": strOf(linkMethod["label"]), "PaymentLinkEnabled": linkEnabled,
 		"DecrementStock":   settings["decrementStock"] != false,

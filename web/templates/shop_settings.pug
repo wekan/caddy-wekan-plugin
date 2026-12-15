@@ -115,6 +115,25 @@
         label
           | <input type="checkbox" name="paypalEnabled" value="1" {{if .PayPalEnabled}}checked{{end}}>
           | {{t $.L "billing-method-paypal"}} — {{t $.L "active"}}
+      fieldset
+        legend SEPA
+        p
+          input(type="hidden", name="sepaEnabledPresent", value="1")
+          label
+            | <input type="checkbox" name="sepaEnabled" value="1" {{if .SEPAEnabled}}checked{{end}}>
+            | {{t $.L "active"}}
+        p
+          label
+            | {{t $.L "name"}}
+            input(type="text", name="sepaName", maxlength="70", value="{{.SEPAName}}")
+        p
+          label
+            | IBAN
+            input(type="text", name="sepaIBAN", dir="ltr", maxlength="42", value="{{.SEPAIBAN}}")
+        p
+          label
+            | BIC
+            input(type="text", name="sepaBIC", dir="ltr", maxlength="14", value="{{.SEPABIC}}")
       each method in .ManualMethods
         fieldset
           legend {{t $.L .Label}}

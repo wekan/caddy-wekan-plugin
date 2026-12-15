@@ -160,6 +160,24 @@ var shopManualMethods = []struct{ Kind, Label, Field string }{
 	{"other", msg("billing-method-other"), "otherDetails"},
 }
 
+var shopIBAN = regexp.MustCompile(`^[A-Z]{2}[0-9]{2}[A-Z0-9]{10,30}$`)
+var shopBIC = regexp.MustCompile(`^[A-Z]{6}[A-Z0-9]{2}([A-Z0-9]{3})?$`)
+
+func validShopIBAN(iban string) bool {
+	if !shopIBAN.MatchString(iban) {
+		return false
+	}
+	remainder := 0
+	for _, c := range iban[4:] + iban[:4] {
+		if c >= 'A' {
+			remainder = (remainder*100 + int(c-'A') + 10) % 97
+		} else {
+			remainder = (remainder*10 + int(c-'0')) % 97
+		}
+	}
+	return remainder == 1
+}
+
 type shopInstructions struct{ Label, Name, Details string }
 
 func shopManualInstructions(settings bson.M, lang string) []shopInstructions {
@@ -173,6 +191,14 @@ func shopManualInstructions(settings bson.M, lang string) []shopInstructions {
 			}
 			instructions = append(instructions, shopInstructions{tr(lang, option.Label), name, details})
 		}
+	}
+	_, sepa := shopMethod(shopPaymentMethods(settings), "sepa")
+	if iban := strOf(sepa["iban"]); validShopIBAN(iban) {
+		details := iban
+		if bic := strOf(sepa["bic"]); bic != "" {
+			details += "\n" + bic
+		}
+		instructions = append(instructions, shopInstructions{"SEPA", strOf(sepa["name"]), details})
 	}
 	return instructions
 }
