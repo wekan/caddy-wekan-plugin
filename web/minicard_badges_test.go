@@ -53,7 +53,7 @@ func TestMinicardAssigneesAndComments(t *testing.T) {
 			t.Fatal(err)
 		}
 		_, html = get(t, ann, boardURL)
-		if strings.Contains(html, "minicard-members") != settings.shown {
+		if strings.Contains(html, `minicard-members js-minicard-members" role="group" aria-label="Members"`) != settings.shown {
 			t.Fatalf("minicard member visibility for %v", settings.fields)
 		}
 	}
@@ -71,7 +71,7 @@ func TestMinicardAssigneesAndComments(t *testing.T) {
 	if strings.Contains(html, "check-list-sort") {
 		t.Error("the board-wide sorting setting should hide the badge")
 	}
-	if !strings.Contains(html, "minicard-assignees") || !strings.Contains(html, `role="img" aria-label="Bob Builder">BB<`) {
+	if !strings.Contains(html, `minicard-assignees js-minicard-assignees" role="group" aria-label="Assignees"`) || !strings.Contains(html, `role="img" aria-label="Bob Builder">BB<`) {
 		t.Error("the assignee's avatar, by default")
 	}
 	if !strings.Contains(html, `minicard-comment-count" role="img" aria-label="Comments: 4"`) || !strings.Contains(html, " 4</span>") {

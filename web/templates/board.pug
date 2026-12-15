@@ -2358,7 +2358,7 @@
                             else if eq .Key "assignee"
                               //- WeKan's minicard assignees: an avatar each.
                               if $c.MinicardAssignees
-                                .minicard-assignees.js-minicard-assignees
+                                .minicard-assignees.js-minicard-assignees(role="group", aria-label="{{t $.L `assignees`}}")
                                   each p in $c.MinicardAssignees
                                     span.member(title="{{.Name}}")
                                       if .Avatar
@@ -2368,7 +2368,7 @@
                             else if eq .Key "members"
                               //- WeKan's minicard members: an avatar each.
                               if $c.MinicardMembers
-                                .minicard-members.js-minicard-members
+                                .minicard-members.js-minicard-members(role="group", aria-label="{{t $.L `members`}}")
                                   each p in $c.MinicardMembers
                                     span.member(title="{{.Name}}")
                                       if .Avatar
