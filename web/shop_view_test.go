@@ -583,6 +583,21 @@ func TestShopSettingsEditor(t *testing.T) {
 	if res.StatusCode != http.StatusOK || !strings.Contains(page, "Catalog price") || !strings.Contains(page, "Account holder") || !strings.Contains(page, `name="enabled"`) {
 		t.Fatalf("shop settings form: %d %s", res.StatusCode, page)
 	}
+	request, err := http.NewRequest(http.MethodGet, address, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	request.Header.Set("Accept-Language", "fi")
+	localized, err := annClient.Do(request)
+	if err != nil {
+		t.Fatal(err)
+	}
+	finnish, err := io.ReadAll(localized.Body)
+	localized.Body.Close()
+	if err != nil || localized.StatusCode != http.StatusOK ||
+		!regexp.MustCompile(`Tilin omistaja\s*<input[^>]+name="sepaName"`).Match(finnish) {
+		t.Fatalf("Finnish SEPA account holder label: status %d, error %v", localized.StatusCode, err)
+	}
 	if res, _ := post(t, annClient, address, form); res.StatusCode != http.StatusOK && res.StatusCode != http.StatusSeeOther {
 		t.Fatalf("shop settings save: %d", res.StatusCode)
 	}
