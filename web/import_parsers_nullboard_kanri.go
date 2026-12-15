@@ -77,6 +77,7 @@ func parseNullboard(text string) (jsObject, error) {
 	}
 	var columns []string
 	tasks := []any{}
+	planning := textPlanning{sprintSeen: map[string]bool{}, releaseSeen: map[string]bool{}}
 	collapsed := 0
 	for li, list := range jsGet(board, "lists").([]any) {
 		at := "/lists/" + strconv.Itoa(li)
@@ -114,7 +115,13 @@ func parseNullboard(text string) (jsObject, error) {
 			}
 			t := jsObject{}
 			t.set("title", cardTitle)
-			t.set("description", desc)
+			var kept []string
+			for _, line := range jsLines(desc) {
+				if !planning.readLine(line, &t) {
+					kept = append(kept, line)
+				}
+			}
+			t.set("description", jsTrimEnd(strings.Join(kept, "\n")))
 			t.set("column_name", title)
 			t.set("swimlane_name", "Default")
 			tags := []any{}
@@ -139,7 +146,9 @@ func parseNullboard(text string) (jsObject, error) {
 		o.set("title", c)
 		cols = append(cols, o)
 	}
-	return importDoc(name, cols, tasks, []any{}, unsupported), nil
+	doc := importDoc(name, cols, tasks, []any{}, unsupported)
+	planning.addTo(&doc, "nullboard")
+	return doc, nil
 }
 
 // --- Kanri

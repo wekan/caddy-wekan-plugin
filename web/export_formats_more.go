@@ -74,14 +74,21 @@ type nbBoard struct {
 
 // nullboardNote is noteText: the title line, then the description and each
 // checklist as blocks.
-func nullboardNote(i extItem, sprint string) string {
+func nullboardNote(i extItem, planning []string) string {
 	title := jsTrim(foldLineBreaks(i.Title))
 	if title == "" {
 		title = "Untitled"
 	}
 	var blocks []string
-	if d := jsTrimEnd(appendExportSprint(outlineCardBody(i), sprint)); d != "" {
+	if d := jsTrimEnd(outlineCardBody(i)); d != "" {
 		blocks = append(blocks, d)
+	}
+	if len(planning) > 0 {
+		if len(blocks) == 0 {
+			blocks = append(blocks, strings.Join(planning, "\n"))
+		} else {
+			blocks[0] += "\n" + strings.Join(planning, "\n")
+		}
 	}
 	for _, c := range i.Checklists {
 		if len(c.Items) == 0 {
@@ -110,7 +117,7 @@ func nullboardNote(i extItem, sprint string) string {
 // formatNullboard is WeKan's: one board Nullboard's importer accepts, its id
 // the board's creation time in epoch milliseconds.
 func formatNullboard(d extBoard, now time.Time) string {
-	sprints := exportSprintNames(d)
+	planning := exportTextPlanning(d)
 	id := now.UnixMilli()
 	if t := parseISO(d.Board.CreatedAt); !t.IsZero() && t.UnixMilli() > 0 {
 		id = t.UnixMilli()
@@ -125,7 +132,7 @@ func formatNullboard(d extBoard, now time.Time) string {
 		ns := []nbNote{}
 		for _, k := range idx {
 			used[k] = true
-			ns = append(ns, nbNote{Text: nullboardNote(d.Items[k], sprints[d.Items[k].SprintID]), Raw: contains(d.Items[k].Labels, "raw")})
+			ns = append(ns, nbNote{Text: nullboardNote(d.Items[k], planning(d.Items[k])), Raw: contains(d.Items[k].Labels, "raw")})
 		}
 		return ns
 	}
