@@ -145,7 +145,11 @@ func TestShopBoardView(t *testing.T) {
 		t.Fatal("checkout accepted a tracked product before stock updates were available")
 	}
 	update("customFields", skuID, bson.M{"adminOnly": false})
-	update("cards", b.Card, bson.M{"customFields": bson.A{bson.M{"_id": priceID, "value": "12,50"}, bson.M{"_id": skuID, "value": "TEST-SKU"}}})
+	update("cards", b.Card, bson.M{"customFields": bson.A{
+		bson.M{"_id": priceID, "value": "12,50"}, bson.M{"_id": skuID, "value": "TEST-SKU"},
+		bson.M{"_id": stockID, "value": 3},
+	}})
+	update("boards", b.ID, bson.M{"shopSettings.decrementStock": false})
 	update("boards", b.ID, bson.M{
 		"shopSettings.vatPercent": 25,
 		"shopSettings.paymentMethods": bson.A{
@@ -228,6 +232,20 @@ func TestShopBoardView(t *testing.T) {
 	}
 	if strings.Contains(string(viewer(saved.Description)), "<img") {
 		t.Fatal("buyer text rendered a remote image")
+	}
+	product := w.s.findDoc(ctx, "cards", bson.M{"_id": b.Card})
+	foundStock := false
+	for _, field := range fieldValues(product) {
+		if docString(field, "_id") == stockID {
+			if stock, ok := shopNumber(field["value"]); !ok || stock != 3 {
+				t.Fatalf("checkout with stock decrement disabled changed stock: %v", field["value"])
+			}
+			foundStock = true
+			break
+		}
+	}
+	if !foundStock {
+		t.Fatal("checkout lost the stock field")
 	}
 	guest.Jar.SetCookies(res.Request.URL, []*http.Cookie{cookie})
 
