@@ -7,8 +7,8 @@ progress; update it with the template.
 
 | Status | Count |
 |---|---|
-| started - the first part of the page | 27 |
-| not yet | 147 |
+| started - the first part of the page | 28 |
+| not yet | 146 |
 
 | WeKan template | Go Pug | Status |
 |---|---|---|
@@ -42,7 +42,7 @@ progress; update it with the template.
 | `components/boards/scrum/scrumScopeHistory.jade` | | not yet |
 | `components/boards/scrum/scrumView.jade` | | not yet |
 | `components/boards/statsView.jade` | | not yet |
-| `components/boards/tableView.jade` | | not yet |
+| `components/boards/tableView.jade` | board.pug: search, pagination, sorting, swimlane grouping, title wrap, card navigation, creation and move forms. Row drag-and-drop, inline date controls, and responsive columns remain open. | started |
 | `components/boards/timelineView.jade` | | not yet |
 | `components/boards/timeView.jade` | | not yet |
 | `components/boards/versionControlView.jade` | | not yet |
