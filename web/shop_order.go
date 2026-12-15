@@ -40,6 +40,7 @@ func shopOrderQuote(board string, lines []shopCartLine, total int64, currency st
 		board, values, total, currency,
 		settings["ordersBoardId"], settings["ordersListId"], settings["termsUrl"],
 		settings["vatPercent"], settings["pricesIncludeVat"], settings["decrementStock"] != false,
+		strOf(settings["stockFieldId"]),
 		settings["billingIssuerName"], settings["billingIssuerVATID"], settings["billingIssuerAddress"], settings["billingFooter"],
 		settings["referenceType"], instructions, strOf(link["url"]), strOf(link["label"]), strOf(paypal["user"]),
 	})

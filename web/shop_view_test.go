@@ -73,6 +73,12 @@ func TestShopQuoteTracksStockPolicy(t *testing.T) {
 	if got := shopOrderQuote("board", lines, 100, "EUR", settings); got != decrement {
 		t.Fatal("the default and explicitly enabled decrement policy should give the same quote")
 	}
+	settings["stockFieldId"] = "stock-a"
+	originalField := shopOrderQuote("board", lines, 100, "EUR", settings)
+	settings["stockFieldId"] = "stock-b"
+	if shopOrderQuote("board", lines, 100, "EUR", settings) == originalField {
+		t.Fatal("changing the stock field should invalidate the quote")
+	}
 }
 
 func TestShopQuoteTracksOnlinePaymentSettings(t *testing.T) {
