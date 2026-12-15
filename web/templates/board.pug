@@ -2563,7 +2563,7 @@
                                       span.minicard-checklist-due(role="img", aria-label="{{t $.L `card-due`}}: {{.Due}}", title="{{t $.L `card-due`}}")
                                         i.fa.fa-clock-o(aria-hidden="true")
                                         |  {{.Due}}
-                                  if .Percent
+                                  if .ItemCount
                                     .checklist-progress-bar-container
                                       .checklist-progress-text {{.Percent}}%
                                       .checklist-progress-bar(role="progressbar", aria-valuemin="0", aria-valuemax="100", aria-valuenow="{{.Percent}}", aria-label="{{.Title}}")

@@ -34,7 +34,7 @@ func TestFoldStates(t *testing.T) {
 		t.Fatal("the board setting should hide the minicard menu")
 	}
 
-	for _, want := range []string{`id="swimlane-` + rb.Swimlane + `"`, "js-collapse-swimlane", `aria-expanded="true" aria-label="Collapse" title="Collapse"`, `aria-label="Collapse checklist: Foldable"`, "Hidden item"} {
+	for _, want := range []string{`id="swimlane-` + rb.Swimlane + `"`, "js-collapse-swimlane", `aria-expanded="true" aria-label="Collapse" title="Collapse"`, `aria-label="Collapse checklist: Foldable"`, `aria-valuenow="0" aria-label="Foldable"`, "Hidden item"} {
 		if !strings.Contains(html, want) {
 			t.Fatalf("unfolded, the page has %s", want)
 		}

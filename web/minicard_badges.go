@@ -384,11 +384,11 @@ func minicardPickedPeople(names map[string]minicardPerson, ids []string, boardID
 // minicardChecklist is one checklist on its card's minicard (WeKan's
 // minicardChecklist): its title and its items, done or not.
 type minicardChecklist struct {
-	ID, Title, Due string
-	Percent        int
-	Sortable       bool
-	CanCheck       bool
-	Items          []minicardChecklistItem
+	ID, Title, Due     string
+	Percent, ItemCount int
+	Sortable           bool
+	CanCheck           bool
+	Items              []minicardChecklistItem
 	// Collapsed: folded by the user, on the minicard and the card alike (#1591).
 	Collapsed bool
 }
@@ -488,8 +488,9 @@ func (s *Server) minicardChecklists(ctx context.Context, cardIDs bson.A, count b
 			tally := progress[l.ID]
 			item := minicardChecklist{
 				ID: l.ID, Title: l.Title, Items: byList[l.ID],
-				Percent:  checklistPercent(tally.Finished, tally.Total),
-				Sortable: !l.HideAll && !l.HideChecked,
+				Percent:   checklistPercent(tally.Finished, tally.Total),
+				ItemCount: tally.Total,
+				Sortable:  !l.HideAll && !l.HideChecked,
 			}
 			if due := dueDateOf(l.DueAt).At; dueFormat != "" && due != nil {
 				item.Due = formatDateByUserPreference(*due, dueFormat, true, "")
