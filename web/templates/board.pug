@@ -2067,6 +2067,7 @@
           button(type="submit") {{t $.L "search"}}
         button.js-table-view-toggle-card-title-wrap(type="button", aria-pressed="false") {{t $.L "board-table-card-title-wrap-off"}}
         a.js-table-view-toggle-swimlane-groups(href="{{.TableGroupURL}}", aria-pressed="{{.TableGrouped}}") {{if .TableGrouped}}{{t $.L "board-table-group-by-swimlane-on"}}{{else}}{{t $.L "board-table-group-by-swimlane-off"}}{{end}}
+        p.js-table-view-move-error(role="alert", hidden)
         table.my-cards-board-table.table-view-table
           thead
             tr
@@ -2080,7 +2081,7 @@
               if .GroupStart
                 tr.table-view-swimlane-group
                   th(scope="rowgroup", colspan="{{$.TableColumnCount}}") {{.Lane}}
-              tr(data-card-id="{{.ID}}")
+              tr.js-table-view-row(data-card-id="{{.ID}}", data-list-id="{{.ListID}}", data-swimlane-id="{{.LaneID}}", draggable="{{.CanMove}}")
                 td.table-view-cell-card-title(title="{{.Title}}")
                   a(href="/b/{{$.Board.ID}}/{{$.Board.Slug}}/{{.ID}}{{$.TableCardQuery}}", up-follow, up-target=".board-wrapper", up-history="true") {{.Title}}
                 td {{.List}}

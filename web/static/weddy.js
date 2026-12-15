@@ -7063,6 +7063,43 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
   up.on('change', '.table-view select[name="swimlaneId"]', function (event, select) {
     updateTableDestination(select.form);
   });
+  var tableRowDrag = null;
+  up.on('dragstart', '.js-table-view-row[draggable="true"]', function (event, row) {
+    if (!event.dataTransfer || event.target !== row) return;
+    tableRowDrag = row;
+    event.dataTransfer.setData('text/plain', row.dataset.cardId);
+    event.dataTransfer.effectAllowed = 'move';
+  });
+  up.on('dragend', '.js-table-view-row', function () {
+    tableRowDrag = null;
+  });
+  function tableRowDropAllowed(row) {
+    return tableRowDrag && tableRowDrag !== row &&
+      tableRowDrag.closest('.table-view') === row.closest('.table-view');
+  }
+  up.on('dragover', '.js-table-view-row', function (event, row) {
+    if (!tableRowDropAllowed(row)) return;
+    event.preventDefault();
+    event.dataTransfer.dropEffect = 'move';
+  });
+  up.on('drop', '.js-table-view-row', function (event, row) {
+    if (!tableRowDropAllowed(row)) return;
+    event.preventDefault();
+    var cardId = tableRowDrag.dataset.cardId;
+    tableRowDrag = null;
+    var board = row.closest('.board-wrapper').dataset.board;
+    var error = row.closest('.table-view').querySelector('.js-table-view-move-error');
+    error.hidden = true;
+    callAsync('moveBoardObjects', board, [{ kind: 'card', id: cardId }], {
+      boardId: board, cardId: row.dataset.cardId, listId: row.dataset.listId,
+      swimlaneId: row.dataset.swimlaneId, position: 'before'
+    }, { drag: true }).then(function () {
+      return up.reload('.board-wrapper');
+    }).catch(function (failure) {
+      error.textContent = failure.reason || failure.message;
+      error.hidden = false;
+    });
+  });
   function applyTableTitleWrap(section, wrap) {
     section.classList.toggle('table-view-wrap-card-titles', wrap);
     section.querySelector('.js-table-view-toggle-card-title-wrap').setAttribute('aria-pressed', String(wrap));

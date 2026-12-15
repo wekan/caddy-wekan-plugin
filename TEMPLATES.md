@@ -42,7 +42,7 @@ progress; update it with the template.
 | `components/boards/scrum/scrumScopeHistory.jade` | | not yet |
 | `components/boards/scrum/scrumView.jade` | | not yet |
 | `components/boards/statsView.jade` | | not yet |
-| `components/boards/tableView.jade` | board.pug: search, pagination, sorting, swimlane grouping, title wrap, card navigation, creation and move forms, and inline date controls. Row drag-and-drop remains open. | started |
+| `components/boards/tableView.jade` | board.pug: search, pagination, sorting, swimlane grouping, title wrap, card navigation, creation and move forms, and inline date controls. Rows can be dragged before another card. | started |
 | `components/boards/timelineView.jade` | | not yet |
 | `components/boards/timeView.jade` | | not yet |
 | `components/boards/versionControlView.jade` | | not yet |
