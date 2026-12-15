@@ -227,6 +227,7 @@ func TestShopBoardView(t *testing.T) {
 		}
 	}
 	priceID, stockID, skuID, categoryID := randomID(), randomID(), randomID(), randomID()
+	alternateStockID := randomID()
 	settings := bson.M{"enabled": true, "title": "Storefront", "priceFieldId": priceID, "stockFieldId": stockID,
 		"skuFieldId": skuID, "currency": "EUR"}
 	update("boards", b.ID, bson.M{"permission": "public", "defaultPublicBoardView": "board-view-shop",
@@ -234,6 +235,7 @@ func TestShopBoardView(t *testing.T) {
 	for _, field := range []bson.M{
 		{"_id": priceID, "type": "number"},
 		{"_id": stockID, "type": "number"},
+		{"_id": alternateStockID, "type": "number"},
 		{"_id": skuID, "type": "text", "adminOnly": true},
 	} {
 		field["boardIds"] = bson.A{b.ID}
@@ -307,6 +309,7 @@ func TestShopBoardView(t *testing.T) {
 	update("cards", b.Card, bson.M{"customFields": bson.A{
 		bson.M{"_id": priceID, "value": "12,50"}, bson.M{"_id": skuID, "value": "TEST-SKU"},
 		bson.M{"_id": stockID, "value": 3},
+		bson.M{"_id": alternateStockID, "value": 3},
 	}})
 	update("boards", b.ID, bson.M{"shopSettings.decrementStock": false})
 	update("boards", b.ID, bson.M{
@@ -387,6 +390,7 @@ func TestShopBoardView(t *testing.T) {
 		{"billingIssuerAddress", "Shop Lane\nSuite <2>", "Updated invoicer address"},
 		{"billingFooter", "Thank you <buyer>", "Updated receipt footer"},
 		{"referenceType", "rf", "fi"},
+		{"stockFieldId", stockID, alternateStockID},
 	} {
 		key := "shopSettings." + change.field
 		update("boards", b.ID, bson.M{key: change.updated})
