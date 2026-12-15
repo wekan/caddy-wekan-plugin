@@ -1868,3 +1868,15 @@ body.desktop-mode .minicard .badges { clear: both; }
   align-items: center;
   justify-content: center;
 }
+
+.shop-payment-qr {
+  max-width: 100%;
+  height: auto;
+}
+
+@media print {
+  .shop-payment-instructions {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+}

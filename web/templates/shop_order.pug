@@ -20,13 +20,13 @@
       p
         a(href="{{.PayPal}}", rel="noopener noreferrer") {{t $.L "billing-method-paypal"}}
     each method in .Instructions
-      section
+      section.shop-payment-instructions
         h2 {{.Label}}
         if .Name
           p {{.Name}}
         pre {{.Details}}
-    if .SEPAImage
-      img(src="{{.SEPAImage}}", alt="SEPA")
+        if and $.SEPAImage (eq .Label "SEPA")
+          img.shop-payment-qr(src="{{$.SEPAImage}}", alt="SEPA")
     if .Footer
       pre {{.Footer}}
     a(href="{{.Shop}}") {{t $.L "shop-continue"}}
