@@ -237,9 +237,33 @@ func TestShopBoardView(t *testing.T) {
 		t.Fatalf("billing change created an order: count=%d, error=%v", count, err)
 	}
 	update("boards", b.ID, bson.M{"shopSettings.billingIssuerAddress": "Shop Lane\nSuite <2>"})
+	var originalSettings struct {
+		ShopSettings struct {
+			PaymentMethods bson.A `bson:"paymentMethods"`
+		} `bson:"shopSettings"`
+	}
+	if err := w.db.Collection("boards").FindOne(ctx, bson.M{"_id": b.ID}).Decode(&originalSettings); err != nil {
+		t.Fatal(err)
+	}
+	update("boards", b.ID, bson.M{"shopSettings.paymentMethods": bson.A{
+		bson.M{"id": "cash", "enabled": true, "method": bson.M{"type": "cash", "details": "Updated pickup instructions"}},
+	}})
+	if res, page = post(t, guest, orderURL, form); res.StatusCode != http.StatusConflict ||
+		!strings.Contains(page, tr("en", msg("shop-price-changed"))) {
+		t.Fatalf("checkout accepted outdated payment instructions: %d %s", res.StatusCode, page)
+	}
+	if count, err := w.db.Collection("cards").CountDocuments(ctx, bson.M{"_id": shopOrderID(b.ID, nonce[1])}); err != nil || count != 0 {
+		t.Fatalf("payment instructions change created an order: count=%d, error=%v", count, err)
+	}
+	update("boards", b.ID, bson.M{"shopSettings.paymentMethods": originalSettings.ShopSettings.PaymentMethods})
 	form["quote"] = []string{"stale"}
 	if res, _ = post(t, guest, orderURL, form); res.StatusCode != http.StatusConflict {
 		t.Fatalf("accepted a stale quote: %d", res.StatusCode)
+	}
+	res, page = get(t, guest, checkoutURL)
+	quote = regexp.MustCompile(`name="quote" value="([0-9a-f]+)"`).FindStringSubmatch(page)
+	if res.StatusCode != http.StatusOK || len(quote) != 2 {
+		t.Fatalf("checkout reload after payment changes: %d %s", res.StatusCode, page)
 	}
 	form["quote"] = []string{quote[1]}
 	for attempt := 0; attempt < 2; attempt++ {
