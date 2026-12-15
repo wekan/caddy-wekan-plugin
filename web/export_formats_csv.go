@@ -1195,6 +1195,7 @@ func formatNotionCsv(d extBoard) string {
 }
 
 func formatAzureDevOpsCSV(d extBoard) string {
+	sprints := exportSprintNames(d)
 	types := []string{"Epic", "Feature", "User Story", "Product Backlog Item", "Requirement", "Bug", "Task",
 		"Issue", "Impediment", "Test Case", "Change Request", "Review", "Risk"}
 	states := []string{"New", "Active", "Resolved", "Closed", "Removed", "To Do", "Doing", "Done",
@@ -1244,8 +1245,8 @@ func formatAzureDevOpsCSV(d extBoard) string {
 			title = "Untitled"
 		}
 		description := ""
-		if jsTrim(item.Description) != "" {
-			description = vikunjaHTML(item.Description, item.Checklists)
+		if content := appendExportSprint(item.Description, sprints[item.SprintID]); jsTrim(content) != "" {
+			description = vikunjaHTML(content, item.Checklists)
 		}
 		row := []string{"", kind, title, jsTrim(item.Owner), state, strings.Join(uniqueNonEmpty(tags), "; "), description}
 		for _, field := range extra {
@@ -1262,6 +1263,7 @@ func formatAzureDevOpsCSV(d extBoard) string {
 }
 
 func formatMicrosoftListsCSV(d extBoard) string {
+	sprints := exportSprintNames(d)
 	header := []string{"Title", "Status", "Assigned to", "Start date", "Due date", "Tags", "Description"}
 	reserved := strings.Split("status,progress,stage,state,bucket,board column,title,name,item,task,description,notes,details,comments,assigned to,owner,assignee,assigned,created by,start date,start,due date,date due,end date,target date,due,created,completed date,date completed,completed on,tags,category,categories,labels,id", ",")
 	var sources, names []string
@@ -1298,7 +1300,7 @@ func formatMicrosoftListsCSV(d extBoard) string {
 			}
 		}
 		row := []string{title, jsTrim(item.ListTitle), strings.Join(assignees, "; "), obsidianDay(item.StartAt),
-			obsidianDay(item.DueAt), strings.Join(tags, "; "), item.Description}
+			obsidianDay(item.DueAt), strings.Join(tags, "; "), appendExportSprint(item.Description, sprints[item.SprintID])}
 		for _, field := range sources {
 			var text string
 			switch value := jsGet(item.CustomFields, field).(type) {
