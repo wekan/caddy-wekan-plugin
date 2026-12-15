@@ -23,9 +23,9 @@ import (
 func shopOrderQuote(board string, lines []shopCartLine, total int64, currency string, settings bson.M) string {
 	values := make([][]any, 0, len(lines))
 	for _, line := range lines {
-		values = append(values, []any{line.ID, line.Title, line.SKU, line.Quantity, line.Unit})
+		values = append(values, []any{line.ID, line.Title, line.SKU, line.Quantity, line.Unit, line.StockTracked})
 	}
-	encoded, _ := json.Marshal([]any{board, values, total, currency, settings["ordersBoardId"], settings["ordersListId"], settings["termsUrl"], settings["vatPercent"], settings["pricesIncludeVat"]})
+	encoded, _ := json.Marshal([]any{board, values, total, currency, settings["ordersBoardId"], settings["ordersListId"], settings["termsUrl"], settings["vatPercent"], settings["pricesIncludeVat"], settings["decrementStock"] != false})
 	return fmt.Sprintf("%x", sha256.Sum256(encoded))
 }
 

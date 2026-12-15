@@ -53,6 +53,23 @@ func TestShopPaymentURL(t *testing.T) {
 	}
 }
 
+func TestShopQuoteTracksStockPolicy(t *testing.T) {
+	lines := []shopCartLine{{Quantity: 1}}
+	settings := bson.M{"decrementStock": false}
+	untracked := shopOrderQuote("board", lines, 100, "EUR", settings)
+	lines[0].StockTracked = true
+	tracked := shopOrderQuote("board", lines, 100, "EUR", settings)
+	delete(settings, "decrementStock")
+	decrement := shopOrderQuote("board", lines, 100, "EUR", settings)
+	if tracked == untracked || tracked == decrement {
+		t.Fatal("checkout quote did not distinguish stock tracking and decrement policy")
+	}
+	settings["decrementStock"] = true
+	if got := shopOrderQuote("board", lines, 100, "EUR", settings); got != decrement {
+		t.Fatal("the default and explicitly enabled decrement policy should give the same quote")
+	}
+}
+
 func TestShopReference(t *testing.T) {
 	// These values match WeKan's paymentReference(2026, 42, kind).
 	for kind, want := range map[string]string{
