@@ -112,9 +112,18 @@ func TestShopOrderRecordReadsLegacyOrder(t *testing.T) {
 
 func TestShopSEPAPayload(t *testing.T) {
 	method := bson.M{"name": "Fixture", "iban": "DE89370400440532013000", "bic": "COBADEFF"}
-	const want = "BCD\n002\n1\nSCT\nCOBADEFF\nFixture\nDE89370400440532013000\nEUR25.00\n\nRF032026000024"
-	if got := shopSEPAPayload(method, "25.00", "EUR", "order", "RF032026000024"); got != want {
-		t.Fatalf("EPC payload: %q", got)
+	const base = "BCD\n002\n1\nSCT\nCOBADEFF\nFixture\nDE89370400440532013000\nEUR25.00\n\n"
+	for _, tc := range []struct{ name, reference, suffix string }{
+		{"RF", "RF032026000024", "RF032026000024"},
+		{"Belgian", "+++020/2600/04222+++", "\n+++020/2600/04222+++"},
+		{"Finnish", "2026000422", "\norder"},
+		{"no reference", "", "\norder"},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			if got := shopSEPAPayload(method, "25.00", "EUR", "order", tc.reference); got != base+tc.suffix {
+				t.Fatalf("EPC payload: %q", got)
+			}
+		})
 	}
 	if got := shopSEPAPayload(method, "25.00", "USD", "order", ""); got != "" {
 		t.Fatalf("non-EUR payload: %q", got)
