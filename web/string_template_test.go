@@ -243,6 +243,15 @@ func TestTemplateRegexNestedMultilineAlternatives(t *testing.T) {
 	}
 }
 
+func TestTemplateRegexNestedMultilineAlternativesWithPrefix(t *testing.T) {
+	input := "header\nstart\naaa\nstart\nbbbbb\nfooter"
+	pattern := `^start\n(?:(?<left>a{2,4})|(?<right>b{3,5}))$`
+	got, ok := templateRegexReplace(input, pattern, "gm", "[$<left>/$<right>]")
+	if !ok || got != "header\n[aaa/]\n[/bbbbb]\nfooter" {
+		t.Fatalf("got %q with success %v", got, ok)
+	}
+}
+
 func TestTemplateRegexWideRepeatAlternatives(t *testing.T) {
 	for _, test := range []struct{ value, want string }{
 		{strings.Repeat("a", 1200) + "left", "left:"},
