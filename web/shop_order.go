@@ -138,6 +138,20 @@ func shopMethod(methods bson.A, kind string) (int, bson.M) {
 	return -1, nil
 }
 
+// The editor can update an existing disabled method without adding an enabled copy.
+func shopEditableMethod(methods bson.A, kind string) (int, bson.M) {
+	if index, method := shopMethod(methods, kind); index >= 0 {
+		return index, method
+	}
+	for i, raw := range methods {
+		method := asM(asM(raw)["method"])
+		if method["type"] == kind {
+			return i, method
+		}
+	}
+	return -1, nil
+}
+
 var shopManualMethods = []struct{ Kind, Label, Field string }{
 	{"bank-transfer", msg("billing-method-bank-transfer"), "bankDetails"},
 	{"cash", msg("billing-method-cash"), "cashDetails"},

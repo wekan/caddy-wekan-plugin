@@ -613,3 +613,17 @@ func TestShopDestinationVisibility(t *testing.T) {
 		t.Fatalf("previous order destination became visible after its shop closed: %d", res.StatusCode)
 	}
 }
+
+func TestShopEditableMethodIncludesDisabledMethods(t *testing.T) {
+	disabled := bson.M{"enabled": false, "method": bson.M{"type": "link", "label": "Disabled"}}
+	enabled := bson.M{"enabled": true, "method": bson.M{"type": "link", "label": "Enabled"}}
+	if index, method := shopEditableMethod(bson.A{disabled}, "link"); index != 0 || method["label"] != "Disabled" {
+		t.Fatal("editor did not find the disabled payment method")
+	}
+	if index, _ := shopMethod(bson.A{disabled}, "link"); index != -1 {
+		t.Fatal("checkout offered the disabled payment method")
+	}
+	if index, _ := shopEditableMethod(bson.A{disabled, enabled}, "link"); index != 1 {
+		t.Fatal("editor did not prefer the active payment method")
+	}
+}

@@ -126,14 +126,14 @@ func (s *Server) shopSettingsPage(w http.ResponseWriter, r *http.Request, u *Use
 		http.Error(w, "Could not load private order lists", http.StatusInternalServerError)
 		return
 	}
-	linkIndex, linkMethod := shopMethod(shopPaymentMethods(settings), "link")
+	linkIndex, linkMethod := shopEditableMethod(shopPaymentMethods(settings), "link")
 	var manual []map[string]string
 	for _, option := range shopManualMethods {
-		_, stored := shopMethod(shopPaymentMethods(settings), option.Kind)
+		_, stored := shopEditableMethod(shopPaymentMethods(settings), option.Kind)
 		manual = append(manual, map[string]string{"Label": option.Label, "Field": option.Field,
 			"Name": strOf(stored["name"]), "OtherLabel": strOf(stored["label"]), "Details": strOf(stored["details"])})
 	}
-	_, paypal := shopMethod(shopPaymentMethods(settings), "paypal")
+	_, paypal := shopEditableMethod(shopPaymentMethods(settings), "paypal")
 	reference := strOf(settings["referenceType"])
 	if reference == "" {
 		reference = "rf"
@@ -312,7 +312,7 @@ func (s *Server) shopSettingsPage(w http.ResponseWriter, r *http.Request, u *Use
 			if !updated {
 				methods = slices.Clone(shopPaymentMethods(settings))
 			}
-			index, _ := shopMethod(methods, option.Kind)
+			index, _ := shopEditableMethod(methods, option.Kind)
 			method := bson.M{"type": option.Kind, "details": details}
 			if option.Kind == "bank-transfer" {
 				method["name"] = name
@@ -347,7 +347,7 @@ func (s *Server) shopSettingsPage(w http.ResponseWriter, r *http.Request, u *Use
 			if !updated {
 				methods = slices.Clone(shopPaymentMethods(settings))
 			}
-			index, _ := shopMethod(methods, "paypal")
+			index, _ := shopEditableMethod(methods, "paypal")
 			switch {
 			case name == "" && index >= 0:
 				methods = slices.Delete(methods, index, index+1)
