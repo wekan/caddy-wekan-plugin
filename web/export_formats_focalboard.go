@@ -120,6 +120,7 @@ type fbProperty struct {
 }
 
 func formatFocalboard(d extBoard, now int64) string {
+	sprints := exportSprintNames(d)
 	src := d.Board.ID
 	if src == "" {
 		src = d.Board.Title
@@ -269,9 +270,9 @@ func formatFocalboard(d extBoard, now int64) string {
 		}
 		var content []string
 		var order []string
-		if i.Description != "" {
+		if description := appendExportSprint(i.Description, sprints[i.SprintID]); description != "" {
 			id := focalboardBlockID("a", cardID+":description")
-			content = append(content, line("block", base(id, cardID, "text", i.Description, jsObject{}, created)))
+			content = append(content, line("block", base(id, cardID, "text", description, jsObject{}, created)))
 			order = append(order, id)
 		}
 		for c, cl := range i.Checklists {
