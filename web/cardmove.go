@@ -173,6 +173,16 @@ func (s *Server) moveCardToPage(w http.ResponseWriter, r *http.Request, u *User)
 		return
 	}
 	ctx := r.Context()
+	returnTable := r.PostForm.Get("returnTable") == "1"
+	if returnTable {
+		var list List
+		if to.ID != b.ID ||
+			s.db.Collection("lists").FindOne(ctx, bson.M{"_id": eq(listID), "boardId": b.ID, "archived": false, "deletedAt": nil}).Decode(&list) != nil ||
+			(!b.SharedListHeaders && list.SwimlaneID != "" && list.SwimlaneID != swimlaneID) {
+			http.Error(w, "choose an active list in the selected swimlane", http.StatusBadRequest)
+			return
+		}
+	}
 	if to.ID == b.ID {
 		if err := s.MoveCards(ctx, b, u, []Move{{CardID: c.ID, ListID: listID, SwimlaneID: swimlaneID, Sort: s.topSort(ctx, b.ID, listID), reason: &reason}}); err != nil {
 			http.Error(w, err.Error(), http.StatusBadRequest)
@@ -187,6 +197,10 @@ func (s *Server) moveCardToPage(w http.ResponseWriter, r *http.Request, u *User)
 	}
 	s.hub.publishFrom(b.ID, "board-changed", r.Header.Get("X-Weddy-Page"))
 	s.hub.publishFrom(to.ID, "board-changed", r.Header.Get("X-Weddy-Page"))
+	if returnTable {
+		http.Redirect(w, r, tableReturnURL(b, r.PostForm.Get("tableQuery")), http.StatusSeeOther)
+		return
+	}
 	if r.PostForm.Get("returnSearch") == "1" {
 		page, _ := strconv.ParseInt(r.PostForm.Get("page"), 10, 32)
 		query := url.Values{"q": {boardSearchText(r.PostForm.Get("q"))}, "page": {strconv.FormatInt(max(1, page), 10)}}

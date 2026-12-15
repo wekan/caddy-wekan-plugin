@@ -1507,6 +1507,8 @@ func (s *Server) boardPage(w http.ResponseWriter, r *http.Request, u *User) {
 				Members, Assignees, Labels string
 				StartAt, DueAt             *time.Time
 				LaneIndex                  int
+				ListID, LaneID             string
+				CanMove                    bool
 				GroupStart                 bool
 			}
 			query := r.URL.Query()
@@ -1572,6 +1574,8 @@ func (s *Server) boardPage(w http.ResponseWriter, r *http.Request, u *User) {
 						if row.DueAt != nil {
 							row.Due = jsISO(*row.DueAt)
 						}
+						row.ListID, row.LaneID = list.ID, lane.ID
+						row.CanMove = b.Writable(u, "write", nil) && b.WritableIn(r.Context(), s, u, "write", &card)
 						row.Members = names(card.Members, userNames)
 						row.Assignees = names(card.Assignees, userNames)
 						row.Labels = names(card.LabelIDs, labelNames)
@@ -1694,9 +1698,22 @@ func (s *Server) boardPage(w http.ResponseWriter, r *http.Request, u *User) {
 			}
 			if len(lanes) > 0 && len(writableLists) > 0 {
 				data["TableAddLists"] = writableLists
-				data["TableAddQuery"] = strings.TrimPrefix(cardQuery, "?")
+
 			}
 			data["TableCardQuery"] = cardQuery
+			data["TableFormQuery"] = strings.TrimPrefix(cardQuery, "?")
+			if b.Writable(u, "write", nil) && len(lists) > 0 && len(lanes) > 0 {
+				moveLists := slices.Clone(lists)
+				if b.SharedListHeaders {
+					for i := range moveLists {
+						moveLists[i].SwimlaneID = ""
+					}
+				}
+				data["TableMoveLists"] = moveLists
+				data["TableColumnCount"] = 9
+			} else {
+				data["TableColumnCount"] = 8
+			}
 			data["TableReturnURL"] = "/b/" + b.ID + "/" + b.Slug + cardQuery
 			query.Del("tablePage")
 			data["TablePageInfo"] = fmt.Sprintf("%d / %d", page, totalPages)
@@ -2594,6 +2611,18 @@ func (s *Server) insertCard(ctx context.Context, b *Board, u *User, listID, swim
 	return c, nil
 }
 
+func tableReturnURL(b *Board, raw string) string {
+	submitted, _ := url.ParseQuery(raw)
+	query := url.Values{"view": {"table"}}
+	for _, key := range []string{"text", "labels", "xlabels", "labelMode", "advanced", "last", "sort",
+		"tableSearch", "tableSort", "tableDirection", "tablePage", "tableGroup"} {
+		if values := submitted[key]; len(values) > 0 {
+			query[key] = values
+		}
+	}
+	return "/b/" + b.ID + "/" + b.Slug + "?" + query.Encode()
+}
+
 func (s *Server) addCard(w http.ResponseWriter, r *http.Request, u *User) {
 	ctx := r.Context()
 	b, err := s.boardFor(ctx, r.PathValue("board"), u)
@@ -2623,15 +2652,7 @@ func (s *Server) addCard(w http.ResponseWriter, r *http.Request, u *User) {
 			http.Error(w, "choose an active list in the selected swimlane", http.StatusBadRequest)
 			return
 		}
-		submitted, _ := url.ParseQuery(r.FormValue("tableQuery"))
-		query := url.Values{"view": {"table"}}
-		for _, key := range []string{"text", "labels", "xlabels", "labelMode", "advanced", "last", "sort",
-			"tableSearch", "tableSort", "tableDirection", "tablePage", "tableGroup"} {
-			if values := submitted[key]; len(values) > 0 {
-				query[key] = values
-			}
-		}
-		back += "?" + query.Encode()
+		back = tableReturnURL(b, r.FormValue("tableQuery"))
 	}
 	titles := creationTitles(r.FormValue("title"), r.FormValue("titleMode") == "separate")
 	if len(titles) == 0 {

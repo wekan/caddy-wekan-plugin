@@ -2073,11 +2073,13 @@
               each heading in .TableHeadings
                 th(scope="col", aria-sort="{{.Aria}}")
                   a(href="{{.URL}}", up-follow, up-target=".board-wrapper", up-history="true") {{.Label}}
+              if .TableMoveLists
+                th(scope="col") {{t $.L "moveCardPopup-title"}}
           tbody
             each card in .TableRows
               if .GroupStart
                 tr.table-view-swimlane-group
-                  th(scope="rowgroup", colspan="8") {{.Lane}}
+                  th(scope="rowgroup", colspan="{{$.TableColumnCount}}") {{.Lane}}
               tr(data-card-id="{{.ID}}")
                 td.table-view-cell-card-title(title="{{.Title}}")
                   a(href="/b/{{$.Board.ID}}/{{$.Board.Slug}}/{{.ID}}{{$.TableCardQuery}}", up-follow, up-target=".board-wrapper", up-history="true") {{.Title}}
@@ -2088,6 +2090,31 @@
                 td {{.Members}}
                 td {{.Assignees}}
                 td {{.Labels}}
+                if $.TableMoveLists
+                  td
+                    if .CanMove
+                      | {{$card := .}}
+                      details
+                        summary {{t $.L "moveCardPopup-title"}}
+                        form.js-table-view-move-card(method="post", action="/b/{{$.Board.ID}}/cards/{{.ID}}/move-to")
+                          input(type="hidden", name="returnTable", value="1")
+                          input(type="hidden", name="tableQuery", value="{{$.TableFormQuery}}")
+                          input(type="hidden", name="boardId", value="{{$.Board.ID}}")
+                          label {{t $.L "list"}}
+                            select(name="listId", required)
+                              each list in $.TableMoveLists
+                                if eq .ID $card.ListID
+                                  option(value="{{.ID}}", data-swimlane="{{.SwimlaneID}}", selected) {{.Title}}
+                                else
+                                  option(value="{{.ID}}", data-swimlane="{{.SwimlaneID}}") {{.Title}}
+                          label {{t $.L "swimlane"}}
+                            select(name="swimlaneId", required)
+                              each lane in $.Lanes
+                                if eq .ID $card.LaneID
+                                  option(value="{{.ID}}", selected) {{.Title}}
+                                else
+                                  option(value="{{.ID}}") {{.Title}}
+                          button(type="submit") {{t $.L "moveCardPopup-title"}}
         if .TableRows
           nav.table-view-pagination(aria-label="{{.TablePageLabel}}")
             if .TablePrevious
@@ -2100,7 +2127,7 @@
         if .TableAddLists
           form.table-view-add-card.js-table-view-add-card(method="post", action="/b/{{.Board.ID}}/cards")
             input(type="hidden", name="returnTable", value="1")
-            input(type="hidden", name="tableQuery", value="{{.TableAddQuery}}")
+            input(type="hidden", name="tableQuery", value="{{.TableFormQuery}}")
             label {{t $.L "title"}}
               input(name="title", required)
             label {{t $.L "list"}}
