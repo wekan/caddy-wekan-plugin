@@ -2443,13 +2443,13 @@
                                     span {{$c.MinicardRequestedBy}}
                             else if eq .Key "showLists"
                               if $c.MinicardListName
-                                .minicard-list-name
-                                  i.fa.fa-list
+                                .minicard-list-name(role="img", aria-label="{{t $.L `list`}}: {{$c.MinicardListName}}")
+                                  i.fa.fa-list(aria-hidden="true")
                                   |  {{$c.MinicardListName}}
                             else if eq .Key "swimlaneName"
                               if $c.MinicardSwimlaneName
-                                .minicard-swimlane-name
-                                  i.fa.fa-list-alt
+                                .minicard-swimlane-name(role="img", aria-label="{{t $.L `swimlane`}}: {{$c.MinicardSwimlaneName}}")
+                                  i.fa.fa-list-alt(aria-hidden="true")
                                   |  {{$c.MinicardSwimlaneName}}
                             else if eq .Key "customFields"
                               if $c.MinicardFields

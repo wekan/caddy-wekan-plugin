@@ -80,6 +80,7 @@ func TestMinicardNumberUsesReadableSource(t *testing.T) {
 	set("boards", source.ID, bson.M{"key": "SRC"})
 	set("swimlanes", source.Swimlane, bson.M{"title": "Source lane"})
 	set("swimlanes", inbox.Swimlane, bson.M{"title": "Local lane"})
+	set("lists", inbox.List, bson.M{"title": "Queue & review"})
 	set("cards", source.Card, bson.M{"flow": bson.M{"blocked": true, "blockedReason": "Await review", "classOfService": "expedite", "moscow": "must",
 		"wsjf": bson.M{"businessValue": 5, "timeCriticality": 3, "riskReduction": 2, "jobSize": 2}}, "poker": bson.M{"question": "Source sizing", "end": time.Now().Add(-time.Hour), "estimation": 13}, "stickers": bson.A{bson.M{"icon": "star", "name": "<Review>", "highlight": "green"}, bson.M{"icon": "bad icon", "name": "Invalid sticker"}}, "vote": bson.M{"question": "Source vote", "positive": bson.A{ann.ID}, "negative": bson.A{bob.ID}}, "requestedBy": "Source requester", "requesters": bson.A{ann.ID, bob.ID, ann.ID}, "assignedBy": "Source assigner", "assigners": bson.A{ann.ID, bob.ID, ann.ID}, "cardNumber": 8, "userId": bob.ID, "spentTime": 25.5, "isOvertime": true})
 	set("cards", inbox.Card, bson.M{"requestedBy": "<Local requester>", "assignedBy": "<Local assigner>", "cardNumber": 21, "userId": ann.ID, "spentTime": 0.5})
@@ -152,10 +153,11 @@ func TestMinicardNumberUsesReadableSource(t *testing.T) {
 	if strings.Contains(html, "minicard-attachment-name") || strings.Contains(html, "minicard-attachment-count") {
 		t.Fatal("attachment names should be hidden by default")
 	}
-	set("boards", inbox.ID, bson.M{"allowsCreatorOnMinicard": true, "allowsAttachmentListOnMinicard": true, "allowsBadgeAttachmentOnMinicard": true, "allowsSwimlaneNameOnMinicard": true})
+	set("boards", inbox.ID, bson.M{"allowsCreatorOnMinicard": true, "allowsAttachmentListOnMinicard": true, "allowsBadgeAttachmentOnMinicard": true, "allowsSwimlaneNameOnMinicard": true, "allowsShowListsOnMinicard": true})
 	_, html = get(t, annClient, url)
-	if strings.Count(html, "minicard-swimlane-name") != 2 || !strings.Contains(html, "Source lane</div>") {
-		t.Fatal("expected both local and source swimlane badges")
+	if strings.Count(html, "minicard-swimlane-name") != 2 || !strings.Contains(html, `aria-label="Swimlane: Source lane"`) ||
+		!strings.Contains(html, `aria-label="List: Queue &amp; review"`) {
+		t.Fatal("expected both swimlane badges and the accessible swimlane and list labels")
 	}
 	if strings.Count(html, "minicard-creator") != 2 ||
 		!strings.Contains(html, `creator-avatar" title="ANN"`) ||
