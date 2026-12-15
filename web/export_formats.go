@@ -277,7 +277,7 @@ func (s *Server) collectExternal(ctx context.Context, b *Board, u *User, format 
 	if planning {
 		filter := bson.M{"boardId": eq(b.ID), "state": bson.M{"$ne": "cancelled"}}
 		out.Sprints = s.findDocs(ctx, "scrumSprints", filter, options.Find().SetSort(bson.D{{Key: "plannedStart", Value: 1}, {Key: "name", Value: 1}, {Key: "_id", Value: 1}}))
-		if format == "gitlab" || format == "openproject" || format == "linear" || format == "asana" || format == "todotxt" {
+		if format == "gitlab" || format == "openproject" || format == "linear" || format == "asana" || format == "todotxt" || format == "markdown" {
 			if format == "asana" {
 				filter = bson.M{"boardId": eq(b.ID)}
 			}
@@ -611,7 +611,7 @@ func (s *Server) collectExternal(ctx context.Context, b *Board, u *User, format 
 			}
 			if ids := cardReleaseIds(c["scrum"]); len(ids) > 0 {
 				it.ReleaseID = ids[0]
-				if format == "linear" || format == "gitlab" || format == "todotxt" {
+				if format == "linear" || format == "gitlab" || format == "todotxt" || format == "markdown" {
 					it.MilestoneReleaseIDs = ids
 				}
 				if format == "asana" {
@@ -947,6 +947,12 @@ var markdownChecklistText = regexp.MustCompile(`^([\s\p{Z}\x{FEFF}]*)([-*+][\s\p
 // formatMarkdownKanban is markdownKanbanFormat.js.
 func formatMarkdownKanban(d extBoard) string {
 	sprints := exportSprintNames(d)
+	releases := make(map[string]string, len(d.Releases))
+	for _, release := range d.Releases {
+		if id := strOf(release["_id"]); id != "" {
+			releases[id] = strOf(release["name"])
+		}
+	}
 	title := d.Board.Title
 	if title == "" {
 		title = "Imported board"
@@ -985,7 +991,16 @@ func formatMarkdownKanban(d extBoard) string {
 				}
 			}
 			lines = append(lines, task)
-			for _, dl := range strings.Split(appendExportSprint(outlineCardBody(i), sprints[i.SprintID]), "\n") {
+			notes := appendExportSprint(outlineCardBody(i), sprints[i.SprintID])
+			for _, id := range i.MilestoneReleaseIDs {
+				if name := releases[id]; name != "" {
+					if notes != "" {
+						notes += "\n"
+					}
+					notes += "Release: " + name
+				}
+			}
+			for _, dl := range strings.Split(notes, "\n") {
 				if dl != "" {
 					lines = append(lines, "  "+markdownChecklistText.ReplaceAllString(dl, `${1}\${2}`))
 				}
