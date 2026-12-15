@@ -144,7 +144,8 @@ func (s *Server) sendReset(r *http.Request, email, lang string) {
 	if err := s.sendMail(ctx, r.Host, mailMessage{To: []string{email},
 		Subject: fillParams(tr(lang, "email-resetPassword-subject"), params),
 		Text:    fillParams(tr(lang, "email-resetPassword-text"), params)}); err != nil {
-		s.log.Warn("reset password mail", "error", err)
+		// Delivery errors can include the request's host or recipient address.
+		s.log.Warn("reset password mail delivery failed")
 	}
 }
 
@@ -253,6 +254,6 @@ func (s *Server) sendVerification(r *http.Request, userID, username, email, lang
 	if err := s.sendMail(ctx, r.Host, mailMessage{To: []string{email},
 		Subject: fillParams(tr(lang, "email-verifyEmail-subject"), params),
 		Text:    fillParams(tr(lang, "email-verifyEmail-text"), params)}); err != nil {
-		s.log.Warn("verification mail", "error", err)
+		s.log.Warn("verification mail delivery failed")
 	}
 }

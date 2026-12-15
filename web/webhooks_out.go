@@ -197,7 +197,7 @@ func (s *Server) webhookBody(ctx context.Context, hook bson.M, description strin
 			textParams[names] = someone
 		}
 	}
-	replacements := make([]string, 0, len(textParams)*2)
+	var replacements []string
 	for k, v := range textParams {
 		text, ok := v.(string)
 		if !ok {
