@@ -172,12 +172,20 @@ type shopOrderLine struct {
 	LineMinor int64  `bson:"lineMinor"`
 }
 
+type shopOrderBilling struct {
+	IssuerName string `bson:"issuerName,omitempty"`
+	VATID      string `bson:"vatId,omitempty"`
+	Address    string `bson:"address,omitempty"`
+	Footer     string `bson:"footer,omitempty"`
+}
+
 type shopOrderRecord struct {
-	Currency   string          `bson:"currency"`
-	NetMinor   int64           `bson:"netMinor"`
-	VATMinor   int64           `bson:"vatMinor"`
-	TotalMinor int64           `bson:"totalMinor"`
-	Lines      []shopOrderLine `bson:"lines"`
+	Billing    shopOrderBilling `bson:"billing,omitempty"`
+	Currency   string           `bson:"currency"`
+	NetMinor   int64            `bson:"netMinor"`
+	VATMinor   int64            `bson:"vatMinor"`
+	TotalMinor int64            `bson:"totalMinor"`
+	Lines      []shopOrderLine  `bson:"lines"`
 }
 
 type shopReceipt struct {
@@ -407,6 +415,10 @@ func (s *Server) saveShopOrder(w http.ResponseWriter, r *http.Request, shop *Boa
 	receipt.Reference = reference
 	receipt.Payment, receipt.PaymentLabel = payment, strOf(method["label"])
 	receipt.PayPal, receipt.Instructions = paypal, instructions
+	record.Billing = shopOrderBilling{
+		IssuerName: receipt.Issuer, VATID: receipt.IssuerVATID,
+		Address: receipt.IssuerAddress, Footer: receipt.Footer,
+	}
 	record.Lines = make([]shopOrderLine, 0, len(lines))
 	for _, line := range lines {
 		record.Lines = append(record.Lines, shopOrderLine{
