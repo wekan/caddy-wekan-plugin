@@ -2,6 +2,7 @@ package web
 
 import (
 	"context"
+	"io"
 	"net/http"
 	"net/url"
 	"regexp"
@@ -221,6 +222,25 @@ func TestShopBoardView(t *testing.T) {
 		!strings.Contains(page, tr("en", msg("billing-method-paypal"))) ||
 		strings.Contains(page, "https://pay.example.test/order") || strings.Contains(page, "https://paypal.me/TestSeller") {
 		t.Fatalf("order form: %d %s", res.StatusCode, page)
+	}
+	request, err := http.NewRequest(http.MethodGet, checkoutURL, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	request.Header.Set("Accept-Language", "fi")
+	localized, err := guest.Do(request)
+	if err != nil {
+		t.Fatal(err)
+	}
+	finnish, err := io.ReadAll(localized.Body)
+	localized.Body.Close()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if localized.StatusCode != http.StatusOK || !strings.Contains(string(finnish), "Laskuttaja Shop &lt;issuer&gt;") ||
+		!strings.Contains(string(finnish), "ALV-numero VAT-FIXTURE") ||
+		!strings.Contains(string(finnish), `name="quote" value="`+quote[1]+`"`) {
+		t.Fatal("Finnish checkout did not render billing labels with the same quote")
 	}
 	var cookie *http.Cookie
 	for _, candidate := range guest.Jar.Cookies(res.Request.URL) {
