@@ -2081,7 +2081,7 @@
               if .GroupStart
                 tr.table-view-swimlane-group
                   th(scope="rowgroup", colspan="{{$.TableColumnCount}}") {{.Lane}}
-              tr.js-table-view-row(data-card-id="{{.ID}}", data-list-id="{{.ListID}}", data-swimlane-id="{{.LaneID}}", draggable="{{.CanMove}}")
+              tr.js-table-view-row(data-card-id="{{.ID}}", data-list-id="{{.ListID}}", data-swimlane-id="{{.LaneID}}", draggable="{{and .CanMove $.TableAllowsDrag}}")
                 td.table-view-cell-card-title(title="{{.Title}}")
                   a(href="/b/{{$.Board.ID}}/{{$.Board.Slug}}/{{.ID}}{{$.TableCardQuery}}", up-follow, up-target=".board-wrapper", up-history="true") {{.Title}}
                 td {{.List}}

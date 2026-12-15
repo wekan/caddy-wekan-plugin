@@ -1662,6 +1662,7 @@ func (s *Server) boardPage(w http.ResponseWriter, r *http.Request, u *User) {
 			}
 			keys := []string{"title", "list", "swimlane", "card-start", "card-due", "members", "assignees", "labels", "card-received", "card-end"}
 			boardSettings := s.boardDoc(r, b)
+			data["TableAllowsDrag"] = boardFlag(boardSettings, "allowsCardDragging", true)
 			visible := map[int]bool{
 				3: data["TableStartEditable"] == true || boardFlag(boardSettings, "allowsStartDateOnMinicard", false),
 				4: data["TableDueEditable"] == true || boardFlag(boardSettings, "allowsDueDateOnMinicard", false),
