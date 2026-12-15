@@ -311,6 +311,8 @@ func boardViewAudience(b *Board, u *User) string {
 func (s *Server) boardViewEntries(r *http.Request, b *Board, u *User, lang, current string) []map[string]any {
 	out := []map[string]any{{"Class": "js-open-swimlanes-view", "Icon": "fa-th-large", "Label": tr(lang, "swimlanes"),
 		"URL": "/b/" + b.ID + "/" + b.Slug + "?view=swimlanes", "Current": current == ""},
+		{"Class": "js-open-table-view", "Icon": "fa-table", "Label": tr(lang, "board-view-table"),
+			"URL": "/b/" + b.ID + "/" + b.Slug + "?view=table", "Current": current == "table"},
 		// WeKan's Calendar view (calendar_view.go).
 		{"Class": "js-open-cal-view", "Icon": "fa-calendar", "Label": tr(lang, "board-view-cal"),
 			"URL": "/b/" + b.ID + "/" + b.Slug + "?view=cal", "Current": current == "cal"},
@@ -341,7 +343,7 @@ func (s *Server) boardViewEntries(r *http.Request, b *Board, u *User, lang, curr
 	}
 	groupIndex := func(entry map[string]any) int {
 		switch docString(entry, "Class") {
-		case "js-open-swimlanes-view":
+		case "js-open-swimlanes-view", "js-open-table-view":
 			return 0
 		case "js-open-cal-view", "js-open-calendar-mode-view", "js-open-multiboard-cal-view", "js-open-time-view":
 			return 1

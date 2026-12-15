@@ -1496,6 +1496,12 @@ func (s *Server) boardPage(w http.ResponseWriter, r *http.Request, u *User) {
 		return
 	}
 	switch view {
+	case "table":
+		state := boardViewStateOf(s.boardDoc(r, b))
+		if state.shown("board-view-table", boardViewAudience(b, viewer)) {
+			current = "table"
+			data["TableView"] = true
+		}
 	case "time":
 		current = "time"
 		cards, err := s.chartCards(r.Context(), b)
