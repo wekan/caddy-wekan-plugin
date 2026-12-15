@@ -1682,6 +1682,9 @@ func (s *Server) boardPage(w http.ResponseWriter, r *http.Request, u *User) {
 			if page < totalPages {
 				data["TableNext"] = pageURL(page + 1)
 			}
+			cardQuery := pageURL(page)
+			data["TableCardQuery"] = cardQuery
+			data["TableReturnURL"] = "/b/" + b.ID + "/" + b.Slug + cardQuery
 			query.Del("tablePage")
 			data["TablePageInfo"] = fmt.Sprintf("%d / %d", page, totalPages)
 			rows = rows[(page-1)*pageSize : min(page*pageSize, len(rows))]

@@ -2080,7 +2080,7 @@
                   th(scope="rowgroup", colspan="8") {{.Lane}}
               tr(data-card-id="{{.ID}}")
                 td.table-view-cell-card-title(title="{{.Title}}")
-                  a(href="/b/{{$.Board.ID}}/{{$.Board.Slug}}/{{.ID}}", up-follow, up-target=".board-wrapper") {{.Title}}
+                  a(href="/b/{{$.Board.ID}}/{{$.Board.Slug}}/{{.ID}}{{$.TableCardQuery}}", up-follow, up-target=".board-wrapper", up-history="true") {{.Title}}
                 td {{.List}}
                 td {{.Lane}}
                 td {{.Start}}
@@ -2793,7 +2793,7 @@
           a.js-maximize-card-details(href="#", title="{{t $.L `maximize-card`}}", aria-label="{{t $.L `maximize-card`}}") 🗖
         if .CanEdit
           a.card-details-menu.js-open-card-details-menu(href="#", title="{{t $.L `cardDetailsActionsPopup-title`}}", aria-label="{{t $.L `cardDetailsActionsPopup-title`}}") ☰
-        a.js-close-card-details(href="/b/{{.Board.ID}}/{{.Board.Slug}}", aria-label="{{t $.L `close`}}", up-follow, up-target=".board-wrapper") ×
+        a.js-close-card-details(href="{{if .TableReturnURL}}{{.TableReturnURL}}{{else}}/b/{{.Board.ID}}/{{.Board.Slug}}{{end}}", aria-label="{{t $.L `close`}}", up-follow, up-target=".board-wrapper") ×
       if .User
         a.js-toggle-watch-card(href="/b/{{.Board.ID}}/cards/{{.Card.ID}}/watch", up-method="post", up-target=".board-wrapper", class="{{if .WatchingCard}}is-checked{{end}}") {{if .WatchingCard}}{{t $.L "watching"}} ✓{{else}}{{t $.L "watch"}}{{end}}
       //- WeKan's one section model (cardDetails.jade): Card Settings' sections
