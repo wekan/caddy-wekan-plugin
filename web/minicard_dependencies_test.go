@@ -219,7 +219,7 @@ func TestMinicardNumberUsesReadableSource(t *testing.T) {
 	}
 	set("boards", inbox.ID, bson.M{"allowsLinkedCardOnMinicard": true})
 	_, html = get(t, annClient, url)
-	if !strings.Contains(html, `class="js-linked-link" href="/b/`+source.ID+`/source"`) || !strings.Contains(html, `class="fa fa-folder" aria-hidden="true"`) {
+	if !strings.Contains(html, `class="js-linked-link" href="/b/`+source.ID+`/source" title="Board: Source" aria-label="Board: Source"`) || !strings.Contains(html, `class="fa fa-folder" aria-hidden="true"`) {
 		t.Fatal("the linked board minicard should link to the readable board")
 	}
 	_, html = get(t, bobClient, url)

@@ -215,6 +215,7 @@ func (s *Server) annotateMinicardSources(ctx context.Context, board *Board, view
 			if target := boards[id]; target != nil && !target.Archived {
 				card.MinicardLinkURL = "/b/" + url.PathEscape(target.ID) + "/" + url.PathEscape(target.Slug)
 				card.MinicardLinkIcon = "fa-folder"
+				card.MinicardLinkBoardTitle = target.Title
 			}
 		}
 		fields := asM(flow)
