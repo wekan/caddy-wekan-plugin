@@ -2520,7 +2520,7 @@
                                   span.badge-text {{$c.MinicardVote.Negative}}
                             else if eq .Key "commentCount"
                               if $c.MinicardCommentCount
-                                .badge.minicard-comment-count(role="img", aria-label="{{t $.L `comments`}}: {{$c.MinicardCommentCount}}", title="{{$c.MinicardCommentTitle $.L}}")
+                                .badge.minicard-comment-count(role="img", aria-label="{{t $.L `comments`}}: {{$c.MinicardCommentCount}}", title="{{$c.MinicardCommentTitle $.L}}", aria-description="{{if eq $c.MinicardCommentCount 1}}{{$c.MinicardCommentTitle $.L}}{{end}}")
                                   span.badge-icon.badge-comment.badge-text
                                     i.fa.fa-comment-o(aria-hidden="true")
                                     |  {{$c.MinicardCommentCount}}

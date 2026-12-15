@@ -77,6 +77,19 @@ func TestMinicardAssigneesAndComments(t *testing.T) {
 	if !strings.Contains(html, `minicard-comment-count" role="img" aria-label="Comments: 4"`) || !strings.Contains(html, " 4</span>") {
 		t.Error("the default count includes all four local comments")
 	}
+	if _, err := w.db.Collection("card_comments").DeleteMany(ctx, bson.M{"boardId": b.ID,
+		"_id": bson.M{"$ne": "cma0000001"}}); err != nil {
+		t.Fatal(err)
+	}
+	if _, page := get(t, ann, boardURL); !strings.Contains(page, `aria-label="Comments: 1" title="oldest" aria-description="oldest"`) {
+		t.Error("the single comment preview should be an accessible description")
+	}
+	for i, text := range []string{"second", "third", long} {
+		if _, err := w.db.Collection("card_comments").InsertOne(ctx, bson.M{"_id": "cm" + string(rune('b'+i)) + "0000001", "boardId": b.ID, "cardId": c.ID,
+			"userId": u.ID, "text": text, "createdAt": time.Now().Add(time.Duration(i+1) * time.Minute)}); err != nil {
+			t.Fatal(err)
+		}
+	}
 	if strings.Contains(html, "minicard-comment-text") {
 		t.Error("negative: no comments until the board allows them on minicards")
 	}
