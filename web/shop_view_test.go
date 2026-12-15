@@ -365,7 +365,13 @@ func TestShopBoardView(t *testing.T) {
 		IssuerName: "Shop <issuer>", VATID: "VAT-FIXTURE",
 		Address: "Shop Lane\nSuite <2>", Footer: "Thank you <buyer>",
 	}
-	if saved.Order.Billing != wantBilling {
+	billing := saved.Order.Billing
+	if billing.Reference != saved.Reference || !strings.Contains(billing.PaymentLink, "https://pay.example.test/order?number=") ||
+		billing.PayPalLink != "https://paypal.me/TestSeller/25.00EUR" || len(billing.Instructions) != 4 {
+		t.Errorf("saved payment details: %+v", billing)
+	}
+	if billing.IssuerName != wantBilling.IssuerName || billing.VATID != wantBilling.VATID ||
+		billing.Address != wantBilling.Address || billing.Footer != wantBilling.Footer {
 		t.Errorf("saved billing details changed after checkout: %+v", saved.Order.Billing)
 	}
 	for _, text := range []string{"    https://pay.example.test/order?number=", "    https://paypal.me/TestSeller/25.00EUR", "    Invoice follows by email", "    Account fixture", "    Present your voucher", "    Thank you <buyer>", "    Shop Lane\n    Suite <2>", "    VAT-FIXTURE", "    Shop <issuer>", " 20.00 EUR", " 5.00 EUR", " 25.00 EUR", "+358 123", "    1 Delivery Lane\n    Second floor", "    ![literal]"} {

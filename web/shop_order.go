@@ -173,10 +173,14 @@ type shopOrderLine struct {
 }
 
 type shopOrderBilling struct {
-	IssuerName string `bson:"issuerName,omitempty"`
-	VATID      string `bson:"vatId,omitempty"`
-	Address    string `bson:"address,omitempty"`
-	Footer     string `bson:"footer,omitempty"`
+	IssuerName   string             `bson:"issuerName,omitempty"`
+	VATID        string             `bson:"vatId,omitempty"`
+	Address      string             `bson:"address,omitempty"`
+	Footer       string             `bson:"footer,omitempty"`
+	Reference    string             `bson:"reference,omitempty"`
+	PaymentLink  string             `bson:"paymentLink,omitempty"`
+	PayPalLink   string             `bson:"paypalLink,omitempty"`
+	Instructions []shopInstructions `bson:"instructions,omitempty"`
 }
 
 type shopOrderRecord struct {
@@ -418,6 +422,7 @@ func (s *Server) saveShopOrder(w http.ResponseWriter, r *http.Request, shop *Boa
 	record.Billing = shopOrderBilling{
 		IssuerName: receipt.Issuer, VATID: receipt.IssuerVATID,
 		Address: receipt.IssuerAddress, Footer: receipt.Footer,
+		Reference: reference, PaymentLink: payment, PayPalLink: paypal, Instructions: instructions,
 	}
 	record.Lines = make([]shopOrderLine, 0, len(lines))
 	for _, line := range lines {
