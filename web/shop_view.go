@@ -244,6 +244,18 @@ func (s *Server) boardShop(w http.ResponseWriter, r *http.Request, b *Board, u *
 					data["CheckoutReview"] = true
 					data["Issuer"], data["IssuerVATID"], data["IssuerAddress"] = receipt.Issuer, receipt.IssuerVATID, receipt.IssuerAddress
 					data["Instructions"] = shopManualInstructions(settings, lang)
+					amount, paymentCurrency, _ := strings.Cut(receipt.Total, " ")
+					methods := shopPaymentMethods(settings)
+					_, link := shopMethod(methods, "link")
+					if shopPaymentURL(strOf(link["url"]), amount, paymentCurrency, "preview", "preview") != "" {
+						label := strOf(link["label"])
+						if label == "" {
+							label = tr(lang, msg("billing-method-link"))
+						}
+						data["OnlinePaymentLabel"] = label
+					}
+					_, paypal := shopMethod(methods, "paypal")
+					data["OffersPayPal"] = shopPayPalURL(strOf(paypal["user"]), amount, paymentCurrency) != ""
 					if mayOrder {
 						data["OrderAction"] = "/b/" + b.ID + "/" + b.Slug + "/shop/order"
 						data["OrderID"], data["Quote"] = randomID(), quote

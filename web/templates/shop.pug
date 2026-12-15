@@ -36,6 +36,10 @@
               p {{t $.L "billing-amount"}} {{.TaxNet}}
               p {{t $.L "billing-vat"}} {{.TaxVAT}}
             p.shop-price {{t $.L "billing-total"}} {{.CartTotal}}
+            if .OnlinePaymentLabel
+              p {{.OnlinePaymentLabel}}
+            if .OffersPayPal
+              p {{t $.L "billing-method-paypal"}}
             each method in .Instructions
               h3 {{.Label}}
               if .Name

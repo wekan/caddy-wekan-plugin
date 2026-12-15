@@ -217,7 +217,9 @@ func TestShopBoardView(t *testing.T) {
 		!strings.Contains(page, "Shop &lt;issuer&gt;") || !strings.Contains(page, "VAT-FIXTURE") ||
 		!strings.Contains(page, "Suite &lt;2&gt;") || !strings.Contains(page, "Invoice follows by email") ||
 		!strings.Contains(page, "Account fixture") || !strings.Contains(page, "Pay at pickup") ||
-		!strings.Contains(page, "Present your voucher") {
+		!strings.Contains(page, "Present your voucher") || !strings.Contains(page, "Pay &lt;online&gt;") ||
+		!strings.Contains(page, tr("en", msg("billing-method-paypal"))) ||
+		strings.Contains(page, "https://pay.example.test/order") || strings.Contains(page, "https://paypal.me/TestSeller") {
 		t.Fatalf("order form: %d %s", res.StatusCode, page)
 	}
 	var cookie *http.Cookie
