@@ -1502,18 +1502,20 @@ func (s *Server) boardPage(w http.ResponseWriter, r *http.Request, u *User) {
 			current = "table"
 			data["TableView"] = true
 			type tableRow struct {
-				ID, Title, List, Lane      string
-				Start, Due                 string
-				Members, Assignees, Labels string
-				StartAt, DueAt             *time.Time
-				LaneIndex                  int
-				ListID, LaneID             string
-				CanEditDates               bool
-				CanMove                    bool
-				GroupStart                 bool
+				ID, Title, List, Lane             string
+				Start, Due, Received, End         string
+				Members, Assignees, Labels        string
+				StartAt, DueAt, ReceivedAt, EndAt *time.Time
+				LaneIndex                         int
+				ListID, LaneID                    string
+				CanEditDates                      bool
+				CanMove                           bool
+				GroupStart                        bool
 			}
 			data["TableStartEditable"] = s.boardAllows(r.Context(), b.ID, "allowsStartDate")
 			data["TableDueEditable"] = data["DueDateEnabled"]
+			data["TableReceivedEditable"] = s.boardAllows(r.Context(), b.ID, "allowsReceivedDate")
+			data["TableEndEditable"] = s.boardAllows(r.Context(), b.ID, "allowsEndDate")
 			query := r.URL.Query()
 			search := strings.TrimSpace(query.Get("tableSearch"))
 			needle := strings.ToLower(search)
@@ -1570,12 +1572,18 @@ func (s *Server) boardPage(w http.ResponseWriter, r *http.Request, u *User) {
 			for laneIndex, lane := range lanes {
 				for _, list := range lane.Lists {
 					for _, card := range list.Cards {
-						row := tableRow{ID: card.ID, Title: card.Title, List: list.Title, Lane: lane.Title, LaneIndex: laneIndex, StartAt: card.StartAt, DueAt: card.DueAt}
+						row := tableRow{ID: card.ID, Title: card.Title, List: list.Title, Lane: lane.Title, LaneIndex: laneIndex, StartAt: card.StartAt, DueAt: card.DueAt, ReceivedAt: card.ReceivedAt, EndAt: card.EndAt}
 						if row.StartAt != nil {
 							row.Start = jsISO(*row.StartAt)
 						}
 						if row.DueAt != nil {
 							row.Due = jsISO(*row.DueAt)
+						}
+						if row.ReceivedAt != nil {
+							row.Received = jsISO(*row.ReceivedAt)
+						}
+						if row.EndAt != nil {
+							row.End = jsISO(*row.EndAt)
 						}
 						row.ListID, row.LaneID = list.ID, lane.ID
 						row.CanMove = b.Writable(u, "write", nil) && b.WritableIn(r.Context(), s, u, "write", &card)
@@ -1652,7 +1660,7 @@ func (s *Server) boardPage(w http.ResponseWriter, r *http.Request, u *User) {
 					return a.Compare(*b)
 				}
 			}
-			keys := []string{"title", "list", "swimlane", "card-start", "card-due", "members", "assignees", "labels"}
+			keys := []string{"title", "list", "swimlane", "card-start", "card-due", "members", "assignees", "labels", "card-received", "card-end"}
 			index, err := strconv.Atoi(column)
 			if err == nil && index >= 0 && index < len(keys) && strconv.Itoa(index) == column {
 				sort.SliceStable(rows, func(i, j int) bool {
@@ -1665,6 +1673,10 @@ func (s *Server) boardPage(w http.ResponseWriter, r *http.Request, u *User) {
 						order = compareDates(rows[i].StartAt, rows[j].StartAt)
 					case "4":
 						order = compareDates(rows[i].DueAt, rows[j].DueAt)
+					case "8":
+						order = compareDates(rows[i].ReceivedAt, rows[j].ReceivedAt)
+					case "9":
+						order = compareDates(rows[i].EndAt, rows[j].EndAt)
 					}
 					if order == 0 {
 						return rows[i].ID < rows[j].ID
@@ -1714,9 +1726,9 @@ func (s *Server) boardPage(w http.ResponseWriter, r *http.Request, u *User) {
 					}
 				}
 				data["TableMoveLists"] = moveLists
-				data["TableColumnCount"] = 9
+				data["TableColumnCount"] = len(keys) + 1
 			} else {
-				data["TableColumnCount"] = 8
+				data["TableColumnCount"] = len(keys)
 			}
 			data["TableReturnURL"] = "/b/" + b.ID + "/" + b.Slug + cardQuery
 			query.Del("tablePage")
