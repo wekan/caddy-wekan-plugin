@@ -110,6 +110,11 @@
         label
           | {{t $.L "billing-field-paypal-user"}}
           input(type="text", name="paypalUser", maxlength="20", pattern="[A-Za-z0-9]{1,20}", value="{{.PayPalUser}}")
+      p
+        input(type="hidden", name="paypalEnabledPresent", value="1")
+        label
+          | <input type="checkbox" name="paypalEnabled" value="1" {{if .PayPalEnabled}}checked{{end}}>
+          | {{t $.L "billing-method-paypal"}} — {{t $.L "active"}}
       each method in .ManualMethods
         fieldset
           legend {{t $.L .Label}}

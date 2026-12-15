@@ -134,7 +134,8 @@ func (s *Server) shopSettingsPage(w http.ResponseWriter, r *http.Request, u *Use
 		manual = append(manual, map[string]string{"Label": option.Label, "Field": option.Field,
 			"Name": strOf(stored["name"]), "OtherLabel": strOf(stored["label"]), "Details": strOf(stored["details"])})
 	}
-	_, paypal := shopEditableMethod(shopPaymentMethods(settings), "paypal")
+	paypalIndex, paypal := shopEditableMethod(shopPaymentMethods(settings), "paypal")
+	paypalEnabled := paypalIndex < 0 || asM(shopPaymentMethods(settings)[paypalIndex])["enabled"] != false
 	reference := strOf(settings["referenceType"])
 	if reference == "" {
 		reference = "rf"
@@ -353,19 +354,23 @@ func (s *Server) shopSettingsPage(w http.ResponseWriter, r *http.Request, u *Use
 				methods = slices.Clone(shopPaymentMethods(settings))
 			}
 			index, _ := shopEditableMethod(methods, "paypal")
+			if r.PostForm.Has("paypalEnabledPresent") {
+				paypalEnabled = r.PostForm.Get("paypalEnabled") == "1"
+			}
 			switch {
 			case name == "" && index >= 0:
 				methods = slices.Delete(methods, index, index+1)
 			case name != "" && index >= 0:
 				entry := asM(methods[index])
 				entry["method"] = bson.M{"type": "paypal", "user": name}
+				entry["enabled"] = paypalEnabled
 				methods[index] = entry
 			case name != "":
 				if len(methods) >= 20 {
 					http.Error(w, "Too many Shop payment methods", http.StatusBadRequest)
 					return
 				}
-				methods = append(methods, bson.M{"id": randomID(), "enabled": true,
+				methods = append(methods, bson.M{"id": randomID(), "enabled": paypalEnabled,
 					"method": bson.M{"type": "paypal", "user": name}})
 			}
 			set["shopSettings.paymentMethods"] = methods
@@ -409,8 +414,8 @@ func (s *Server) shopSettingsPage(w http.ResponseWriter, r *http.Request, u *Use
 		"Pickers": pickers, "Lists": listOptions, "Labels": labelOptions, "OrderLists": orderLists,
 		"ConfirmationEmail": settings["confirmationEmail"] != false,
 		"ManualMethods":     manual,
-		"PayPalUser":        strOf(paypal["user"]),
-		"References":        references, "PaymentLink": strOf(linkMethod["url"]),
+		"PayPalUser":        strOf(paypal["user"]), "PayPalEnabled": paypalEnabled,
+		"References": references, "PaymentLink": strOf(linkMethod["url"]),
 		"PaymentLinkLabel": strOf(linkMethod["label"]), "PaymentLinkEnabled": linkEnabled,
 		"DecrementStock":   settings["decrementStock"] != false,
 		"PricesIncludeVAT": settings["pricesIncludeVat"] != false, "VATPercent": float64(shopVATRate(settings)) / 100,

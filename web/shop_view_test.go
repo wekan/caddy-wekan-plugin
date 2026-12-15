@@ -603,11 +603,15 @@ func TestShopSettingsEditor(t *testing.T) {
 	}
 
 	clearBilling.Set("paymentLinkEnabledPresent", "1")
+	clearBilling.Set("paypalEnabledPresent", "1")
+	clearBilling.Set("paypalUser", "TestSeller")
 	for _, enabled := range []bool{true, false} {
 		if enabled {
 			clearBilling.Set("paymentLinkEnabled", "1")
+			clearBilling.Set("paypalEnabled", "1")
 		} else {
 			clearBilling.Del("paymentLinkEnabled")
+			clearBilling.Del("paypalEnabled")
 		}
 		if res, page = post(t, annClient, address, clearBilling); res.StatusCode != http.StatusOK && res.StatusCode != http.StatusSeeOther {
 			t.Fatalf("toggle payment link: %d %s", res.StatusCode, page)
@@ -619,6 +623,13 @@ func TestShopSettingsEditor(t *testing.T) {
 		if (index >= 0) != enabled {
 			t.Fatalf("payment link availability did not change to %v", enabled)
 		}
+		methods := shopPaymentMethods(asM(board["shopSettings"]))
+		index, _ = shopMethod(methods, "paypal")
+		_, paypal := shopEditableMethod(methods, "paypal")
+		if (index >= 0) != enabled || paypal["user"] != "TestSeller" {
+			t.Fatalf("PayPal.Me availability or recipient incorrect after setting enabled to %v", enabled)
+		}
+
 	}
 
 }
