@@ -776,6 +776,25 @@ func TestShopSettingsEditor(t *testing.T) {
 	if _, link := shopEditableMethod(remaining, "link"); link["url"] != "https://pay.example.test/revised" {
 		t.Fatal("clearing SEPA fields changed the saved payment link")
 	}
+	clearBilling.Set("sepaName", "New recipient")
+	clearBilling.Set("sepaIBAN", "de89 3704 0044 0532 0130 00")
+	clearBilling.Set("sepaEnabledPresent", "1")
+	clearBilling.Set("sepaEnabled", "1")
+	if res, page = post(t, annClient, address, clearBilling); res.StatusCode != http.StatusOK && res.StatusCode != http.StatusSeeOther {
+		t.Fatalf("add new SEPA method: %d %s", res.StatusCode, page)
+	}
+	if err := w.db.Collection("boards").FindOne(ctx, bson.M{"_id": b.ID}).Decode(&board); err != nil {
+		t.Fatal(err)
+	}
+	added := shopPaymentMethods(asM(board["shopSettings"]))
+	index, newSEPA := shopMethod(added, "sepa")
+	if index < 0 || len(added) != len(remaining)+1 || newSEPA["name"] != "New recipient" ||
+		newSEPA["iban"] != "DE89370400440532013000" || newSEPA["bic"] != "" {
+		t.Fatal("new SEPA method did not become available to checkout")
+	}
+	if id := strOf(asM(added[index])["id"]); id == "" || id == "sepa-fixture" {
+		t.Fatal("new SEPA method did not receive a fresh payment ID")
+	}
 
 }
 
