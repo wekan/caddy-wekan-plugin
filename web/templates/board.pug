@@ -2247,11 +2247,11 @@
                           each part in .MinicardParts
                             if eq .Key "cardKind"
                               if eq $c.Kind "story"
-                                .badge.card-kind-badge(title="{{t $.L `card-kind-story`}}")
+                                .badge.card-kind-badge(title="{{t $.L `card-kind-story`}}", role="img", aria-label="{{t $.L `card-kind-story`}}")
                                   span.badge-icon
                                     i.fa.fa-book(aria-hidden="true")
                               else if eq $c.Kind "task"
-                                .badge.card-kind-badge(title="{{t $.L `card-kind-task`}}")
+                                .badge.card-kind-badge(title="{{t $.L `card-kind-task`}}", role="img", aria-label="{{t $.L `card-kind-task`}}")
                                   span.badge-icon
                                     i.fa.fa-check-square-o(aria-hidden="true")
                             else if and (eq .Key "cardButtons") $c.MinicardShowRuleButtons $.MinicardRuleButtons
