@@ -87,6 +87,27 @@ func TestShopQuoteTracksOnlinePaymentSettings(t *testing.T) {
 	}
 }
 
+func TestShopOrderRecordReadsLegacyOrder(t *testing.T) {
+	raw, err := bson.Marshal(bson.M{
+		"currency": "EUR", "totalMinor": int64(1250),
+		"lines": bson.A{bson.M{"cardId": "product", "quantity": 1}},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	var order shopOrderRecord
+	if err := bson.Unmarshal(raw, &order); err != nil {
+		t.Fatal(err)
+	}
+	if order.Currency != "EUR" || order.TotalMinor != 1250 || len(order.Lines) != 1 ||
+		order.Lines[0].CardID != "product" || order.Lines[0].Quantity != 1 {
+		t.Fatalf("legacy order did not retain its totals and lines: %+v", order)
+	}
+	if billing := order.Billing; billing.IssuerName != "" || billing.Reference != "" || len(billing.Instructions) != 0 {
+		t.Fatalf("legacy order unexpectedly has billing details: %+v", billing)
+	}
+}
+
 func TestShopReference(t *testing.T) {
 	// These values match WeKan's paymentReference(2026, 42, kind).
 	for kind, want := range map[string]string{
