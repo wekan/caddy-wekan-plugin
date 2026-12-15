@@ -212,6 +212,15 @@ func TestShopBoardView(t *testing.T) {
 	form["address"] = []string{"1 Delivery Lane\r\nSecond floor"}
 	form["note"] = []string{"![literal](https://example.test/image.png)"}
 	orderURL := url + "/shop/order"
+	update("boards", b.ID, bson.M{"shopSettings.decrementStock": true})
+	if res, page = post(t, guest, orderURL, form); res.StatusCode != http.StatusConflict ||
+		!strings.Contains(page, "Order unavailable") {
+		t.Fatalf("checkout accepted a quote after stock decrements were enabled: %d %s", res.StatusCode, page)
+	}
+	if count, err := w.db.Collection("cards").CountDocuments(ctx, bson.M{"_id": shopOrderID(b.ID, nonce[1])}); err != nil || count != 0 {
+		t.Fatalf("stock policy change created an order: count=%d, error=%v", count, err)
+	}
+	update("boards", b.ID, bson.M{"shopSettings.decrementStock": false})
 	form["quote"] = []string{"stale"}
 	if res, _ = post(t, guest, orderURL, form); res.StatusCode != http.StatusConflict {
 		t.Fatalf("accepted a stale quote: %d", res.StatusCode)
