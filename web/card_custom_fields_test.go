@@ -104,6 +104,19 @@ func TestCardDetailsCustomFields(t *testing.T) {
 	if n, _ := w.db.Collection("activities").CountDocuments(ctx, bson.M{"cardId": c.ID, "activityType": "setCustomField"}); n < 6 {
 		t.Errorf("setCustomField for each change: %d", n)
 	}
+	if _, err := w.db.Collection("boards").UpdateOne(ctx, bson.M{"_id": b.ID}, bson.M{"$set": bson.M{"allowsCustomFieldsOnMinicard": true}}); err != nil {
+		t.Fatal(err)
+	}
+	boardURL := w.srv.URL + "/b/" + b.ID + "/" + b.Slug
+	for _, state := range []struct{ value, label string }{{"true", "Yes"}, {"false", "No"}} {
+		if code := post(ann, "fbox", url.Values{"value": {state.value}}); code != http.StatusSeeOther {
+			t.Fatalf("update checkbox: %d", code)
+		}
+		_, page := get(t, ann, boardURL)
+		if !strings.Contains(page, `role="img" aria-label="Approved: `+state.label+`"`) {
+			t.Fatalf("missing accessible checkbox state %s", state.label)
+		}
+	}
 	_, html := get(t, ann, cardURL)
 	points, notes := strings.Index(html, ">Points<"), strings.Index(html, ">Notes<")
 	if !strings.Contains(html, "card-details-group-custom-fields") || points < 0 || notes < points {
