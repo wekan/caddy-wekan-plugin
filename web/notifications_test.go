@@ -126,6 +126,33 @@ func TestNotificationRecipientsIgnorePreviousListOnAnotherBoard(t *testing.T) {
 	}
 }
 
+func TestNotificationRecipientsRespectAssignmentOptOut(t *testing.T) {
+	w := newTestWeKan(t)
+	ctx := context.Background()
+	actor := w.seedUser(t, "actor", "pw")
+	assignee := w.seedUser(t, "assignee", "pw")
+	board, err := w.s.CreateBoard(ctx, actor, "Assignments")
+	if err != nil {
+		t.Fatal(err)
+	}
+	setMember(t, w, board.ID, Member{UserID: assignee.ID, IsActive: true})
+	_, err = w.db.Collection("boards").UpdateOne(ctx, bson.M{"_id": board.ID}, bson.M{
+		"$set": bson.M{"watchers": bson.A{bson.M{"userId": assignee.ID, "level": "tracking"}}},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	activity := bson.M{"boardId": board.ID, "activityType": "joinAssignee", "assigneeId": assignee.ID}
+	t.Setenv("NOTIFY_ON_ASSIGN", "true")
+	if recipients := w.s.notificationRecipients(ctx, actor.ID, activity, nil); len(recipients) != 1 || recipients[0] != assignee.ID {
+		t.Fatalf("assignment notification recipients: %v", recipients)
+	}
+	t.Setenv("NOTIFY_ON_ASSIGN", "false")
+	if recipients := w.s.notificationRecipients(ctx, actor.ID, activity, nil); len(recipients) != 0 {
+		t.Fatalf("assignment opted out but returned recipients: %v", recipients)
+	}
+}
+
 func TestNotificationIndicator(t *testing.T) {
 	w := newTestWeKan(t)
 	ann := w.seedUser(t, "ann", "pw")
