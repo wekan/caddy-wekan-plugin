@@ -180,7 +180,7 @@ func TestShopBoardView(t *testing.T) {
 	}})
 	update("boards", b.ID, bson.M{"shopSettings.decrementStock": false})
 	update("boards", b.ID, bson.M{
-		"shopSettings.vatPercent": 25,
+		"shopSettings.vatPercent": 25, "shopSettings.billingIssuerName": "Shop <issuer>",
 		"shopSettings.paymentMethods": bson.A{
 			bson.M{"id": "link", "enabled": true,
 				"method": bson.M{"type": "link", "label": "Pay <online>", "url": "https://pay.example.test/order?number={number}&amount={amount}&currency={currency}&reference={reference}"}},
@@ -228,7 +228,7 @@ func TestShopBoardView(t *testing.T) {
 	form["quote"] = []string{quote[1]}
 	for attempt := 0; attempt < 2; attempt++ {
 		if res, page = post(t, guest, orderURL, form); res.StatusCode != http.StatusCreated || !strings.Contains(page, "https://pay.example.test/order?number=") ||
-			!strings.Contains(page, "20.00 EUR") || !strings.Contains(page, " 5.00 EUR") || !strings.Contains(page, "Pay &lt;online&gt;") || !strings.Contains(page, "amount=25.00&amp;currency=EUR&amp;reference=RF") ||
+			!strings.Contains(page, "Shop &lt;issuer&gt;") || !strings.Contains(page, "20.00 EUR") || !strings.Contains(page, " 5.00 EUR") || !strings.Contains(page, "Pay &lt;online&gt;") || !strings.Contains(page, "amount=25.00&amp;currency=EUR&amp;reference=RF") ||
 			!strings.Contains(page, "Shop test recipient") || !strings.Contains(page, "Account fixture") || !strings.Contains(page, "Pay at pickup") || !strings.Contains(page, "Store credit") || !strings.Contains(page, "Present your voucher") || !strings.Contains(page, "https://paypal.me/TestSeller/25.00EUR") {
 			t.Fatalf("order submission: %d %s", res.StatusCode, page)
 		}
@@ -263,7 +263,7 @@ func TestShopBoardView(t *testing.T) {
 		saved.Reference == "" || !strings.Contains(saved.Description, saved.Reference) {
 		t.Fatalf("incorrect saved line or reference: %+v, %q", line, saved.Reference)
 	}
-	for _, text := range []string{" 20.00 EUR", " 5.00 EUR", " 25.00 EUR", "+358 123", "    1 Delivery Lane\n    Second floor", "    ![literal]"} {
+	for _, text := range []string{"    Shop <issuer>", " 20.00 EUR", " 5.00 EUR", " 25.00 EUR", "+358 123", "    1 Delivery Lane\n    Second floor", "    ![literal]"} {
 		if !strings.Contains(saved.Description, text) {
 			t.Fatalf("order card lost %q", text)
 		}
@@ -352,6 +352,7 @@ func TestShopSettingsEditor(t *testing.T) {
 	form := url.Values{"title": {"New catalog"}, "currency": {"kwd"}, "priceFieldId": {price},
 		"enabled": {"1"}, "publicDefault": {"1"}, "saleListIds": {b.List},
 		"ordersListId": {orders.List}, "guestCheckout": {"1"}, "decrementStock": {"1"}, "termsUrl": {"https://example.test/terms"}}
+	form.Set("billingIssuerName", "  Shop <issuer>  ")
 	form.Set("bankName", "Shop test recipient")
 	form.Set("bankDetails", "Account fixture")
 	form.Set("cashDetails", "Pay at pickup")
@@ -372,10 +373,15 @@ func TestShopSettingsEditor(t *testing.T) {
 		t.Fatalf("shop settings save: %d", res.StatusCode)
 	}
 	res, page = get(t, annClient, address)
-	if res.StatusCode != http.StatusOK || !strings.Contains(page, "Online checkout") || !strings.Contains(page, "New catalog") || !strings.Contains(page, "Store credit") || !strings.Contains(page, "Present your voucher") ||
+	if res.StatusCode != http.StatusOK || !strings.Contains(page, "Shop &lt;issuer&gt;") || !strings.Contains(page, "Online checkout") || !strings.Contains(page, "New catalog") || !strings.Contains(page, "Store credit") || !strings.Contains(page, "Present your voucher") ||
 		!strings.Contains(page, `value="1" checked`) || !strings.Contains(page, `value="`+price+`" selected`) {
 		t.Fatalf("shop settings reload: %d %s", res.StatusCode, page)
 	}
+	form.Set("billingIssuerName", "Invalid\nissuer")
+	if res, _ := post(t, annClient, address, form); res.StatusCode != http.StatusBadRequest {
+		t.Fatalf("accepted a multiline invoicer name: %d", res.StatusCode)
+	}
+	form.Del("billingIssuerName")
 	form.Set("ordersListId", public.List)
 	if res, _ := post(t, annClient, address, form); res.StatusCode != http.StatusBadRequest {
 		t.Fatalf("accepted a public order destination: %d", res.StatusCode)
@@ -412,7 +418,7 @@ func TestShopSettingsEditor(t *testing.T) {
 	}
 	if settings["guestCheckout"] != true || settings["priceFieldId"] != price || settings["currency"] != "KWD" ||
 		settings["ordersListId"] != orders.List || settings["ordersBoardId"] != orders.ID || settings["decrementStock"] != true ||
-		settings["termsUrl"] != "https://example.test/terms" ||
+		settings["termsUrl"] != "https://example.test/terms" || settings["billingIssuerName"] != "Shop <issuer>" ||
 		boardViewStateOf(board).defaultView("public") != "board-view-shop" {
 		t.Fatalf("shop settings persistence: %v", board)
 	}

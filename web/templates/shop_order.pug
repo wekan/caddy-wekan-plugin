@@ -1,6 +1,8 @@
 .wrapper
   main.website-view
     h1 {{.Message}}
+    if .Issuer
+      p {{t $.L "billing-issuer"}} {{.Issuer}}
     if .TaxNet
       p {{t $.L "billing-net"}} {{.TaxNet}}
       p {{t $.L "billing-vat"}} {{.TaxVAT}}

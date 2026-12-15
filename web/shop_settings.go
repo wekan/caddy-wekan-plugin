@@ -214,6 +214,14 @@ func (s *Server) shopSettingsPage(w http.ResponseWriter, r *http.Request, u *Use
 			set["shopSettings.decrementStock"] = r.PostForm.Get("decrementStock") == "1"
 			set["shopSettings.confirmationEmail"] = r.PostForm.Get("confirmationEmail") == "1"
 		}
+		if r.PostForm.Has("billingIssuerName") {
+			name, valid := shopContactField(r.PostForm.Get("billingIssuerName"), 200, false)
+			if !valid {
+				http.Error(w, "Invalid Shop invoicer name", http.StatusBadRequest)
+				return
+			}
+			set["shopSettings.billingIssuerName"] = name
+		}
 		if r.PostForm.Has("vatPercent") {
 			rate, ok := shopNumber(r.PostForm.Get("vatPercent"))
 			if !ok || rate < 0 || rate > 100 {

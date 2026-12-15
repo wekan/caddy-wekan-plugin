@@ -73,6 +73,10 @@
 
       p
         label
+          | {{t $.L "billing-issuer-name"}}
+          input(type="text", name="billingIssuerName", maxlength="200", value="{{.Settings.billingIssuerName}}")
+      p
+        label
           | {{t $.L "billing-reference"}}
           select(name="referenceType")
             each option in .References
