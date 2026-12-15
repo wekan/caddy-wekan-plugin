@@ -447,6 +447,19 @@ func TestShopSettingsEditor(t *testing.T) {
 		boardViewStateOf(board).defaultView("public") != "board-view-shop" {
 		t.Fatalf("shop settings persistence: %v", board)
 	}
+	clearBilling := url.Values{
+		"title": {"New catalog"}, "currency": {"KWD"}, "priceFieldId": {price},
+		"billingIssuerName": {""}, "billingIssuerVATID": {""}, "billingIssuerAddress": {""},
+	}
+	if res, page = post(t, annClient, address, clearBilling); res.StatusCode != http.StatusOK && res.StatusCode != http.StatusSeeOther {
+		t.Fatalf("clear invoicer details: %d %s", res.StatusCode, page)
+	}
+	res, page = get(t, annClient, address)
+	if res.StatusCode != http.StatusOK || strings.Contains(page, "Shop &lt;issuer&gt;") ||
+		strings.Contains(page, "VAT-FIXTURE") || strings.Contains(page, "Suite &lt;2&gt;") ||
+		!strings.Contains(page, "Online checkout") {
+		t.Fatalf("editor after clearing invoicer details: %d %s", res.StatusCode, page)
+	}
 }
 
 func TestShopDestinationVisibility(t *testing.T) {
