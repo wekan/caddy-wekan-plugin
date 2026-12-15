@@ -17,13 +17,15 @@ func init() {
 }
 
 var (
-	todoDate     = regexp.MustCompile(`^\d{4}-\d{2}-\d{2}$`)
-	todoPriority = regexp.MustCompile(`^\(([A-Z])\)$`)
-	todoProject  = jsRegexp(`^\+(\S+)$`)
-	todoContext  = jsRegexp(`^@(\S+)$`)
-	todoPair     = jsRegexp(`^([^:\s]+):([^:\s]+)$`)
-	todoKnown    = []string{"due", "t", "list", "pri", "sprint"}
-	jsSpaces     = jsRegexp(`\s+`)
+	todoDate           = regexp.MustCompile(`^\d{4}-\d{2}-\d{2}$`)
+	todoPriority       = regexp.MustCompile(`^\(([A-Z])\)$`)
+	todoProject        = jsRegexp(`^\+(\S+)$`)
+	todoContext        = jsRegexp(`^@(\S+)$`)
+	todoPair           = jsRegexp(`^([^:\s]+):([^:\s]+)$`)
+	todoSprintEscape   = strings.NewReplacer("%", "%25", "_", "%5F", ":", "%3A")
+	todoSprintUnescape = strings.NewReplacer("%25", "%", "%5F", "_", "%3A", ":")
+	todoKnown          = []string{"due", "t", "list", "pri", "sprint"}
+	jsSpaces           = jsRegexp(`\s+`)
 )
 
 // jsSplitWords is s.trim().split(/\s+/).filter(Boolean).
@@ -123,7 +125,7 @@ func parseTodoTxt(text string) (jsObject, error) {
 		if done && completed != "" {
 			t.set("date_end", completed)
 		}
-		if name, _ := truncText(jsTrim(unspace(meta["sprint"])), 200); name != "" {
+		if name, _ := truncText(jsTrim(todoSprintUnescape.Replace(unspace(meta["sprint"]))), 200); name != "" {
 			t.set("todotxt_sprint", name)
 		}
 		tasks = append(tasks, t)

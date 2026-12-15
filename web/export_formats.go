@@ -1172,7 +1172,7 @@ func formatTodoTxt(d extBoard) string {
 		if i.ListTitle != "" {
 			tail = append(tail, "list:"+respace(i.ListTitle))
 		}
-		if sprint := respace(sprints[i.SprintID]); sprint != "" {
+		if sprint := respace(todoSprintEscape.Replace(sprints[i.SprintID])); sprint != "" {
 			tail = append(tail, "sprint:"+sprint)
 		}
 		lines = append(lines, strings.Join(append(append(head, title), tail...), " "))
