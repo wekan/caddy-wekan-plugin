@@ -269,10 +269,11 @@ func (s *Server) collectExternal(ctx context.Context, b *Board, u *User, format 
 	if (format == "openproject" || format == "jira") && !want.has("labels") {
 		out.Board.Labels = nil
 	}
-	planning := want.has("scrum") && slices.Contains([]string{
+	workbook := slices.Contains([]string{"monday", "teamwork", "businessmap", "planner", "wrike"}, format)
+	planning := want.has("scrum") && (workbook || slices.Contains([]string{
 		"pivotal", "linear", "openproject", "gitlab", "taiga", "jira", "asana", "deck", "kanboard", "zenkit", "trello", "trellozip",
 		"github", "gitea", "forgejo", "markdown", "opml", "leo", "todoist", "meistertask", "kanri", "nullboard", "mbox", "enex", "ticktick", "taskwarrior", "orgmode", "focalboard", "clickup", "quire", "redmine", "mslists", "azuredevops", "obsidian", "tasksorg", "superproductivity",
-	}, format)
+	}, format))
 	if planning {
 		filter := bson.M{"boardId": eq(b.ID), "state": bson.M{"$ne": "cancelled"}}
 		out.Sprints = s.findDocs(ctx, "scrumSprints", filter, options.Find().SetSort(bson.D{{Key: "plannedStart", Value: 1}, {Key: "name", Value: 1}, {Key: "_id", Value: 1}}))
@@ -1181,6 +1182,13 @@ func formatTodoTxt(d extBoard) string {
 // externalExport is a board in one of the formats.
 func (s *Server) externalExport(ctx context.Context, b *Board, u *User, format string, want exportWant, scope exportScope, includeArchived ...bool) []byte {
 	d := s.collectExternal(ctx, b, u, format, want, scope, includeArchived...)
+	if want.has("scrum") && slices.Contains([]string{"monday", "teamwork", "businessmap", "planner", "wrike"}, format) {
+		sprints := exportSprintNames(d)
+		for index := range d.Items {
+			item := &d.Items[index]
+			item.Description = appendExportSprint(item.Description, sprints[item.SprintID])
+		}
+	}
 	if scope.scoped() {
 		pruneExternalScope(&d, scope)
 	}
