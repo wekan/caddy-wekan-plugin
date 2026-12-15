@@ -611,7 +611,7 @@ func (s *Server) collectExternal(ctx context.Context, b *Board, u *User, format 
 			}
 			if ids := cardReleaseIds(c["scrum"]); len(ids) > 0 {
 				it.ReleaseID = ids[0]
-				if format == "linear" || format == "gitlab" {
+				if format == "linear" || format == "gitlab" || format == "todotxt" {
 					it.MilestoneReleaseIDs = ids
 				}
 				if format == "asana" {
@@ -1181,8 +1181,10 @@ func formatTodoTxt(d extBoard) string {
 		if sprint := respace(todoSprintEscape.Replace(sprints[i.SprintID])); sprint != "" {
 			tail = append(tail, "sprint:"+sprint)
 		}
-		if release := respace(todoSprintEscape.Replace(releases[i.ReleaseID])); release != "" {
-			tail = append(tail, "release:"+release)
+		for _, id := range i.MilestoneReleaseIDs {
+			if release := respace(todoSprintEscape.Replace(releases[id])); release != "" {
+				tail = append(tail, "release:"+release)
+			}
 		}
 		lines = append(lines, strings.Join(append(append(head, title), tail...), " "))
 	}

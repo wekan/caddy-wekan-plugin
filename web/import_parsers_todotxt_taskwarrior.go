@@ -24,7 +24,7 @@ var (
 	todoPair           = jsRegexp(`^([^:\s]+):([^:\s]+)$`)
 	todoSprintEscape   = strings.NewReplacer("%", "%25", "_", "%5F", ":", "%3A")
 	todoSprintUnescape = strings.NewReplacer("%25", "%", "%5F", "_", "%3A", ":")
-	todoKnown          = []string{"due", "t", "list", "pri", "sprint", "release"}
+	todoKnown          = []string{"due", "t", "list", "pri", "sprint"}
 	jsSpaces           = jsRegexp(`\s+`)
 )
 
@@ -47,6 +47,8 @@ func parseTodoTxt(text string) (jsObject, error) {
 		return nil, errors.New("todo.txt has more than 10000 lines")
 	}
 	tasks, unsupported := []any{}, []any{}
+	var releases []any
+	seenReleases := map[string]bool{}
 	for n, line := range lines {
 		words := jsSplitWords(line)
 		if len(words) == 0 {
@@ -75,12 +77,22 @@ func parseTodoTxt(text string) (jsObject, error) {
 		}
 		tags := []any{}
 		meta := map[string]string{}
+		var releaseNames []string
 		var title []string
 		for _, w := range words {
 			if m := todoProject.FindStringSubmatch(w); m != nil {
 				tags = append(tags, unspace(m[1]))
 			} else if m := todoContext.FindStringSubmatch(w); m != nil {
 				tags = append(tags, "@"+unspace(m[1]))
+			} else if m := todoPair.FindStringSubmatch(w); m != nil && m[1] == "release" {
+				name, _ := truncText(jsTrim(todoSprintUnescape.Replace(unspace(m[2]))), 200)
+				if name != "" && !contains(releaseNames, name) {
+					releaseNames = append(releaseNames, name)
+					if !seenReleases[name] {
+						seenReleases[name] = true
+						releases = append(releases, jsObject{{"id", name}, {"name", name}, {"state", "planned"}, {"notes", ""}})
+					}
+				}
 			} else if m := todoPair.FindStringSubmatch(w); m != nil && contains(todoKnown, m[1]) && func() bool { _, has := meta[m[1]]; return !has }() {
 				meta[m[1]] = m[2]
 			} else {
@@ -125,32 +137,28 @@ func parseTodoTxt(text string) (jsObject, error) {
 		if done && completed != "" {
 			t.set("date_end", completed)
 		}
-		for _, field := range []string{"sprint", "release"} {
-			if name, _ := truncText(jsTrim(todoSprintUnescape.Replace(unspace(meta[field]))), 200); name != "" {
-				t.set("todotxt_"+field, name)
-			}
+		if name, _ := truncText(jsTrim(todoSprintUnescape.Replace(unspace(meta["sprint"]))), 200); name != "" {
+			t.set("todotxt_sprint", name)
+		}
+		if len(releaseNames) > 0 {
+			t.set("todotxt_releases", releaseNames)
 		}
 		tasks = append(tasks, t)
 	}
 	doc := importDoc("Imported todo.txt", uniqColumns(tasks), tasks, []any{}, unsupported)
-	for _, field := range []string{"sprint", "release"} {
-		var records []any
-		seen := map[string]bool{}
-		for _, task := range tasks {
-			if name := strOf(jsGet(task, "todotxt_"+field)); name != "" && !seen[name] {
-				seen[name] = true
-				record := jsObject{{"recordId", name}, {"name", name}}
-				if field == "release" {
-					record.set("id", name)
-					record.set("state", "planned")
-					record.set("notes", "")
-				}
-				records = append(records, record)
-			}
+	var sprints []any
+	seen := map[string]bool{}
+	for _, task := range tasks {
+		if name := strOf(jsGet(task, "todotxt_sprint")); name != "" && !seen[name] {
+			seen[name] = true
+			sprints = append(sprints, jsObject{{"recordId", name}, {"name", name}})
 		}
-		if len(records) > 0 {
-			doc.set("todotxt_"+field+"s", records)
-		}
+	}
+	if len(sprints) > 0 {
+		doc.set("todotxt_sprints", sprints)
+	}
+	if len(releases) > 0 {
+		doc.set("todotxt_releases", releases)
 	}
 	return doc, nil
 }

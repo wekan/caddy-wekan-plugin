@@ -748,8 +748,18 @@ func (g *generalImport) cards(b *Board, tasks []any, columns []string, doc any) 
 			if id := g.sprints[strOf(jsGet(task, "todotxt_sprint"))]; id != "" {
 				scrum["sprintId"] = id
 			}
-			if id := g.releases[strOf(jsGet(task, "todotxt_release"))]; id != "" {
-				scrum["releaseId"] = id
+			names, _ := jsGet(task, "todotxt_releases").([]string)
+			var ids []string
+			for _, name := range names {
+				if id := g.releases[name]; id != "" {
+					ids = append(ids, id)
+				}
+			}
+			if len(ids) > 0 {
+				scrum["releaseId"] = ids[0]
+			}
+			if len(ids) > 1 {
+				scrum["releaseIds"] = ids
 			}
 			if len(scrum) > 0 {
 				card["scrum"] = scrum
