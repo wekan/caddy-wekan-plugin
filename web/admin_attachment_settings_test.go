@@ -63,6 +63,30 @@ func TestAdminAttachmentSettings(t *testing.T) {
 		cfg["s3"].(map[string]any)["secretAccessKeySet"] != true {
 		t.Fatal("empty storage configuration update removed existing settings")
 	}
+	t.Run("concurrent provider edits", func(t *testing.T) {
+		for _, edit := range []struct {
+			name, body string
+		}{
+			{"bucket", `{"storageConfig":{"s3":{"bucket":"concurrent-bucket","secretAccessKey":""}}}`},
+			{"region", `{"storageConfig":{"s3":{"region":"concurrent-region"}}}`},
+			{"secret", `{"storageConfig":{"s3":{"secretAccessKey":"rotated-secret"}}}`},
+		} {
+			t.Run(edit.name, func(t *testing.T) {
+				t.Parallel()
+				if code := call(t, "PUT", url, at, edit.body, nil); code != 200 {
+					t.Errorf("provider edit: %d", code)
+				}
+			})
+		}
+	})
+	if err := w.db.Collection("attachmentStorageSettings").FindOne(ctx, bson.M{}).Decode(&stored); err != nil {
+		t.Fatal(err)
+	}
+	sd, _ = plain(stored).(map[string]any)
+	ss3 = sd["storageConfig"].(map[string]any)["s3"].(map[string]any)
+	if ss3["bucket"] != "concurrent-bucket" || ss3["region"] != "concurrent-region" || ss3["secretAccessKey"] != "rotated-secret" {
+		t.Fatal("a concurrent provider edit was lost")
+	}
 	for _, bad := range []string{`{"$where":"1"}`, `{"limitSettings":{"avatarsUploadBlocked":"yes"}}`, `{"defaultStorage":"ftp"}`,
 		`{"storageConfig":{"dropbox":{}}}`, `{"storageConfig":{"gridfs":{"path":"custom"}}}`,
 		`{"storageConfig":{"filesystem":{"bucket":"custom"}}}`, `{"storageConfig":{"filesystem":{"path":false}}}`,
