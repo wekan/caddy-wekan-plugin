@@ -69,3 +69,26 @@ func TestArchiveRejectsInvalidBatchBeforeFirstWrite(t *testing.T) {
 		t.Fatal("accepted invalid batch")
 	}
 }
+
+func TestHistoryWIPOperands(t *testing.T) {
+	for key, value := range map[string]any{"enabled": true, "soft": false, "value": 3.0} {
+		if got, ok := historyWIPOperand(key, value); !ok || got != value {
+			t.Fatalf("rejected %s = %v", key, value)
+		}
+		for _, invalid := range []any{bson.M{"$ne": nil}, "3", nil} {
+			if _, ok := historyWIPOperand(key, invalid); ok {
+				t.Fatalf("accepted %s = %v", key, invalid)
+			}
+		}
+	}
+}
+
+func TestChecklistReplayFilterUsesFixedFields(t *testing.T) {
+	doc := bson.M{"_id": "item", "title": "$title", "sort": 2.0, "modifiedAt": time.Now(), "$or": bson.A{}}
+	filter := checklistReplayFilter(doc)
+	want := bson.M{"_id": eq("item"), "title": eq("$title"), "sort": historyLiteral(2.0),
+		"boardId": eq(""), "cardId": eq(""), "createdAt": historyLiteral(nil), "dueAt": historyLiteral(nil)}
+	if !reflect.DeepEqual(filter, want) {
+		t.Fatalf("unexpected checklist filter: %#v", filter)
+	}
+}

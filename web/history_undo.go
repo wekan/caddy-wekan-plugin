@@ -776,7 +776,7 @@ func (s *Server) applyHistoryRow(ctx context.Context, row map[string]any, direct
 				if !valid || math.IsNaN(expected) || math.IsInf(expected, 0) || snapshot["field"] != field {
 					return false
 				}
-				filter[field] = expected
+				filter["sort"] = expected
 			}
 		}
 		if field == "dueAt" && (coll == "checklists" || coll == "checklistItems") {
@@ -800,7 +800,7 @@ func (s *Server) applyHistoryRow(ctx context.Context, row map[string]any, direct
 				if _, date := expected.(time.Time); expected != nil && !date {
 					return false
 				}
-				filter[field] = expected
+				filter["dueAt"] = expected
 			}
 		}
 		if field == "assigneeId" && coll == "checklistItems" {
@@ -827,9 +827,9 @@ func (s *Server) applyHistoryRow(ctx context.Context, row map[string]any, direct
 					return false
 				}
 				if expectedID == "" {
-					filter[field] = bson.M{"$in": bson.A{nil, ""}}
+					filter["assigneeId"] = bson.M{"$in": bson.A{nil, ""}}
 				} else {
-					filter[field] = eq(expectedID)
+					filter["assigneeId"] = eq(expectedID)
 				}
 			}
 		}
@@ -911,13 +911,21 @@ func (s *Server) applyHistoryRow(ctx context.Context, row map[string]any, direct
 				path := "wipLimit." + key
 				if direction != "restore" {
 					if item, exists := expected[key]; exists {
-						filter[path] = bson.M{"$eq": item, "$exists": true}
+						operand, valid := historyWIPOperand(key, item)
+						if !valid {
+							return false
+						}
+						filter[path] = bson.M{"$eq": operand, "$exists": true}
 					} else {
 						filter[path] = bson.M{"$exists": false}
 					}
 				}
 				if item, exists := snapshot[key]; exists {
-					set[path] = item
+					operand, valid := historyWIPOperand(key, item)
+					if !valid {
+						return false
+					}
+					set[path] = operand
 				} else {
 					unset[path] = ""
 				}
@@ -1199,6 +1207,20 @@ func (s *Server) applyCardPosition(ctx context.Context, u *User, row, content ma
 	return true, nil
 }
 
+// A WIP limit has a numeric value and two boolean flags. Check both
+// snapshots before building the comparison or the replacement.
+func historyWIPOperand(key string, value any) (any, bool) {
+	switch key {
+	case "enabled", "soft":
+		flag, ok := value.(bool)
+		return flag, ok
+	case "value":
+		n, ok := toFloat(value)
+		return n, ok && !math.IsNaN(n) && !math.IsInf(n, 0)
+	}
+	return nil, false
+}
+
 func listWipHistoryRow(row map[string]any) bool {
 	if docString(row, "entityType") != "list" {
 		return false
@@ -1356,39 +1378,43 @@ func historyLiteral(value any) bson.M {
 	return bson.M{"$eq": value}
 }
 
+// Match only the fields reconstructed by checklistRestoreDocument.
+// modifiedAt is regenerated on restore and cannot identify the original.
+func checklistReplayFilter(doc bson.M) bson.M {
+	return bson.M{
+		"_id": eq(docString(doc, "_id")), "boardId": eq(docString(doc, "boardId")),
+		"cardId": eq(docString(doc, "cardId")), "title": eq(docString(doc, "title")),
+		"sort": historyLiteral(doc["sort"]), "createdAt": historyLiteral(doc["createdAt"]),
+		"dueAt": historyLiteral(doc["dueAt"]),
+	}
+}
+
 func (s *Server) removeChecklistFromHistory(ctx context.Context, checklist bson.M, items []bson.M, legacyBoard bool) bool {
 	itemsCollection := s.db.Collection("checklistItems")
 	scope := bson.M{"checklistId": eq(docString(checklist, "_id"))}
-	filterFor := func(doc bson.M, optional ...string) bson.M {
-		filter := make(bson.M, len(doc))
-		for field, value := range doc {
-			if field != "modifiedAt" {
-				filter[field] = historyLiteral(value)
-			}
-		}
-		for _, field := range optional {
-			filter[field] = historyLiteral(doc[field])
-		}
-		return filter
-	}
 	count, err := itemsCollection.CountDocuments(ctx, scope)
 	if err != nil || count != int64(len(items)) {
 		return false
 	}
 	filters := make([]bson.M, 0, len(items))
 	for _, item := range items {
-		filter := filterFor(item, "createdAt", "dueAt", "assigneeId")
+		filter := checklistReplayFilter(item)
+		filter["checklistId"] = eq(docString(item, "checklistId"))
+		filter["isFinished"] = historyLiteral(item["isFinished"])
+		filter["assigneeId"] = historyLiteral(item["assigneeId"])
 		if itemsCollection.FindOne(ctx, filter).Err() != nil {
 			return false
 		}
 		filters = append(filters, filter)
 	}
 	checklists := s.db.Collection("checklists")
-	filter := filterFor(checklist, "createdAt", "dueAt", "finishedAt")
+	filter := checklistReplayFilter(checklist)
+	filter["finishedAt"] = historyLiteral(checklist["finishedAt"])
 	if legacyBoard {
 		filter["boardId"] = bson.M{"$in": bson.A{queryText(docString(checklist, "boardId")), nil}}
 	}
 	for _, field := range []string{"hideCheckedChecklistItems", "hideAllChecklistItems", "showChecklistAtMinicard"} {
+		filter[field] = historyLiteral(checklist[field])
 		if checklist[field] == false {
 			filter[field] = bson.M{"$in": bson.A{false, nil}}
 		}
@@ -1604,9 +1630,21 @@ func (s *Server) replayVotingField(ctx context.Context, u *User, row map[string]
 	if !beforeOK || !afterOK || before == after {
 		return false, nil
 	}
-	path := field
-	if !deadline {
-		path += "." + key
+	var path string
+	switch field {
+	case "vote.end":
+		path = "vote.end"
+	case "poker.end":
+		path = "poker.end"
+	case "vote":
+		path = "vote.question"
+	case "poker":
+		path = "poker.question"
+		if key == "estimation" {
+			path = "poker.estimation"
+		}
+	default:
+		return false, nil
 	}
 	filter[path] = historyLiteral(before)
 	update := bson.M{"$set": bson.M{path: after}}
