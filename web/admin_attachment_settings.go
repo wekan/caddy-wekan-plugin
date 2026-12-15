@@ -124,6 +124,9 @@ func cleanAttachmentSettings(in map[string]any) (bson.M, error) {
 	out := bson.M{}
 	boolOK := func(v any) bool { _, ok := v.(bool); return ok }
 	countOK := func(v any) bool { n, ok := v.(float64); return ok && n >= 0 && n == float64(int64(n)) && n < 1e15 }
+	within := func(v any, min, max float64) bool {
+		return countOK(v) && v.(float64) >= min && v.(float64) <= max
+	}
 	textOK := func(v any) bool { s, ok := v.(string); return ok && len(s) <= 4096 }
 	for k, v := range in {
 		switch k {
@@ -173,9 +176,14 @@ func cleanAttachmentSettings(in map[string]any) (bson.M, error) {
 				valid := false
 				switch k + "." + f {
 				case "uploadSettings.maxFileSize", "limitSettings.attachmentsUploadMaxBytes", "limitSettings.attachmentsDownloadMaxBytes",
-					"limitSettings.apiUploadMaxBytes", "limitSettings.apiDownloadMaxBytes",
-					"migrationSettings.batchSize", "migrationSettings.delayMs", "migrationSettings.cpuThreshold":
+					"limitSettings.apiUploadMaxBytes", "limitSettings.apiDownloadMaxBytes":
 					valid = countOK(fv)
+				case "migrationSettings.batchSize":
+					valid = within(fv, 1, 100)
+				case "migrationSettings.delayMs":
+					valid = within(fv, 100, 10000)
+				case "migrationSettings.cpuThreshold":
+					valid = within(fv, 10, 90)
 				case "limitSettings.attachmentsUploadBlocked", "limitSettings.avatarsUploadBlocked", "limitSettings.attachmentsDownloadBlocked",
 					"limitSettings.apiUploadBlocked", "limitSettings.apiDownloadBlocked", "migrationSettings.autoMigrate":
 					valid = boolOK(fv)

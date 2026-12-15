@@ -53,6 +53,23 @@ func TestAdminAttachmentSettings(t *testing.T) {
 			t.Errorf("negative: %s answers %d", bad, code)
 		}
 	}
+	for _, settings := range []string{
+		`{"batchSize":1,"delayMs":100,"cpuThreshold":10}`,
+		`{"batchSize":100,"delayMs":10000,"cpuThreshold":90}`,
+	} {
+		if code := call(t, "PUT", url, at, `{"migrationSettings":`+settings+`}`, &doc); code != 200 {
+			t.Fatalf("migration settings %s: %d", settings, code)
+		}
+	}
+	for _, settings := range []string{
+		`{"batchSize":0}`, `{"batchSize":101}`,
+		`{"delayMs":99}`, `{"delayMs":10001}`,
+		`{"cpuThreshold":9}`, `{"cpuThreshold":91}`,
+	} {
+		if code := call(t, "PUT", url, at, `{"migrationSettings":`+settings+`}`, nil); code != 400 {
+			t.Errorf("invalid migration settings %s: %d", settings, code)
+		}
+	}
 	if code := call(t, "GET", url, bt, "", nil); code != 403 {
 		t.Errorf("negative: a member reads nothing: %d", code)
 	}
