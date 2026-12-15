@@ -3,9 +3,11 @@ package web
 import (
 	"context"
 	"io"
+	"maps"
 	"net/http"
 	"net/url"
 	"regexp"
+	"slices"
 	"strings"
 	"testing"
 
@@ -320,6 +322,24 @@ func TestShopBoardView(t *testing.T) {
 	}
 	if count, err := w.db.Collection("cards").CountDocuments(ctx, bson.M{"_id": shopOrderID(b.ID, nonce[1])}); err != nil || count != 0 {
 		t.Fatalf("payment instructions change created an order: count=%d, error=%v", count, err)
+	}
+	for _, kind := range []string{"link", "paypal", "bank-transfer"} {
+		methods := slices.Clone(originalSettings.ShopSettings.PaymentMethods)
+		index, _ := shopMethod(methods, kind)
+		if index < 0 {
+			t.Fatalf("checkout fixture lacks active %s", kind)
+		}
+		entry := maps.Clone(asM(methods[index]))
+		entry["enabled"] = false
+		methods[index] = entry
+		update("boards", b.ID, bson.M{"shopSettings.paymentMethods": methods})
+		if res, page = post(t, guest, orderURL, form); res.StatusCode != http.StatusConflict ||
+			!strings.Contains(page, tr("en", msg("shop-price-changed"))) {
+			t.Fatalf("checkout accepted an outdated quote with %s disabled: %d %s", kind, res.StatusCode, page)
+		}
+		if count, err := w.db.Collection("cards").CountDocuments(ctx, bson.M{"_id": shopOrderID(b.ID, nonce[1])}); err != nil || count != 0 {
+			t.Fatalf("disabling %s accepted an order: count=%d, error=%v", kind, count, err)
+		}
 	}
 	update("boards", b.ID, bson.M{"shopSettings.paymentMethods": originalSettings.ShopSettings.PaymentMethods})
 	form["quote"] = []string{"stale"}
