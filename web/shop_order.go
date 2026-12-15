@@ -278,6 +278,7 @@ type shopOrderBilling struct {
 	Reference    string             `bson:"reference,omitempty"`
 	PaymentLink  string             `bson:"paymentLink,omitempty"`
 	PayPalLink   string             `bson:"paypalLink,omitempty"`
+	SEPAPayload  string             `bson:"sepaPayload,omitempty"`
 	Instructions []shopInstructions `bson:"instructions,omitempty"`
 }
 
@@ -516,14 +517,15 @@ func (s *Server) saveShopOrder(w http.ResponseWriter, r *http.Request, shop *Boa
 		}
 	}
 	_, sepa := shopMethod(shopPaymentMethods(settings), "sepa")
-	receipt.SEPAImage = shopSEPAImage(shopSEPAPayload(sepa, amount, currency, id, reference))
+	sepaPayload := shopSEPAPayload(sepa, amount, currency, id, reference)
+	receipt.SEPAImage = shopSEPAImage(sepaPayload)
 	receipt.Reference = reference
 	receipt.Payment, receipt.PaymentLabel = payment, strOf(method["label"])
 	receipt.PayPal, receipt.Instructions = paypal, instructions
 	record.Billing = shopOrderBilling{
 		IssuerName: receipt.Issuer, VATID: receipt.IssuerVATID,
 		Address: receipt.IssuerAddress, Footer: receipt.Footer,
-		Reference: reference, PaymentLink: payment, PayPalLink: paypal, Instructions: instructions,
+		Reference: reference, PaymentLink: payment, PayPalLink: paypal, SEPAPayload: sepaPayload, Instructions: instructions,
 	}
 	record.Lines = make([]shopOrderLine, 0, len(lines))
 	for _, line := range lines {

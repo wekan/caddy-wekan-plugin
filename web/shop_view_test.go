@@ -470,6 +470,10 @@ func TestShopBoardView(t *testing.T) {
 		Address: "Shop Lane\nSuite <2>", Footer: "Thank you <buyer>",
 	}
 	billing := saved.Order.Billing
+	wantSEPA := "BCD\n002\n1\nSCT\nCOBADEFF\nSEPA fixture recipient\nDE89370400440532013000\nEUR25.00\n\n" + saved.Reference
+	if billing.SEPAPayload != wantSEPA {
+		t.Errorf("saved SEPA payload: %q, want %q", billing.SEPAPayload, wantSEPA)
+	}
 	if billing.Reference != saved.Reference || !strings.Contains(billing.PaymentLink, "https://pay.example.test/order?number=") ||
 		billing.PayPalLink != "https://paypal.me/TestSeller/25.00EUR" || len(billing.Instructions) != 5 ||
 		billing.Instructions[4] != (shopInstructions{"SEPA", "SEPA fixture recipient", "DE89370400440532013000\nCOBADEFF"}) {
