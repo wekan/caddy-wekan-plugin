@@ -112,6 +112,7 @@ func formatLeo(d extBoard) string {
 // --- MeisterTask
 
 func formatMeisterTaskCsv(d extBoard) string {
+	sprints := exportSprintNames(d)
 	project := d.Board.Title
 	if project == "" {
 		project = "WeKan board"
@@ -140,7 +141,7 @@ func formatMeisterTaskCsv(d extBoard) string {
 				tags = append(tags, t)
 			}
 		}
-		rows = append(rows, []string{project, section, name, outlineCardBody(i), due, status, strings.Join(tags, "; ")})
+		rows = append(rows, []string{project, section, name, appendExportSprint(outlineCardBody(i), sprints[i.SprintID]), due, status, strings.Join(tags, "; ")})
 	}
 	return writeCSVRows(rows, csvField, "\r\n")
 }
@@ -164,6 +165,7 @@ func todoistDate(iso string) string {
 }
 
 func formatTodoistCsv(d extBoard) string {
+	sprints := exportSprintNames(d)
 	row := func(values map[string]string) []string {
 		out := make([]string, len(todoistColumns))
 		for k, c := range todoistColumns {
@@ -210,7 +212,7 @@ func formatTodoistCsv(d extBoard) string {
 			if title == "" {
 				title = "Untitled"
 			}
-			v := map[string]string{"TYPE": "task", "CONTENT": strings.Join(append([]string{title}, tags...), " "), "DESCRIPTION": outlineCardBody(i),
+			v := map[string]string{"TYPE": "task", "CONTENT": strings.Join(append([]string{title}, tags...), " "), "DESCRIPTION": appendExportSprint(outlineCardBody(i), sprints[i.SprintID]),
 				"PRIORITY": priority, "INDENT": "1", "RESPONSIBLE": i.Owner}
 			start, due := todoistDate(i.StartAt), todoistDate(i.DueAt)
 			switch {
