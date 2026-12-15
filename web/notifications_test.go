@@ -96,7 +96,7 @@ func TestNotificationsAsWeKan(t *testing.T) {
 	}
 }
 
-func TestNotificationRecipientsIgnorePreviousListOnAnotherBoard(t *testing.T) {
+func TestNotificationRecipientsIgnoreWatchersOnAnotherBoard(t *testing.T) {
 	w := newTestWeKan(t)
 	ctx := context.Background()
 	actor := w.seedUser(t, "actor", "pw")
@@ -106,23 +106,29 @@ func TestNotificationRecipientsIgnorePreviousListOnAnotherBoard(t *testing.T) {
 		t.Fatal(err)
 	}
 	setMember(t, w, board.ID, Member{UserID: watcher.ID, IsActive: true})
-	for _, boardID := range []string{"foreign", board.ID} {
-		id := "previous-" + boardID
-		if _, err := w.db.Collection("lists").InsertOne(ctx, bson.M{
-			"_id": id, "boardId": boardID, "watchers": bson.A{watcher.ID},
-		}); err != nil {
-			t.Fatal(err)
-		}
-		recipients := w.s.notificationRecipients(ctx, actor.ID, bson.M{
-			"boardId": board.ID, "oldListId": id, "activityType": "moveCard",
-		}, nil)
-		if boardID == board.ID {
-			if len(recipients) != 1 || recipients[0] != watcher.ID {
-				t.Fatalf("same-board previous-list recipient: %v", recipients)
+	for _, source := range []struct{ collection, field string }{
+		{"lists", "oldListId"}, {"cards", "cardId"},
+	} {
+		t.Run(source.field, func(t *testing.T) {
+			for _, boardID := range []string{"foreign", board.ID} {
+				id := "watched-" + boardID
+				if _, err := w.db.Collection(source.collection).InsertOne(ctx, bson.M{
+					"_id": id, "boardId": boardID, "watchers": bson.A{watcher.ID},
+				}); err != nil {
+					t.Fatal(err)
+				}
+				recipients := w.s.notificationRecipients(ctx, actor.ID, bson.M{
+					"boardId": board.ID, source.field: id, "activityType": "moveCard",
+				}, nil)
+				if boardID == board.ID {
+					if len(recipients) != 1 || recipients[0] != watcher.ID {
+						t.Fatalf("same-board recipients: %v", recipients)
+					}
+				} else if len(recipients) != 0 {
+					t.Fatalf("foreign-board recipients: %v", recipients)
+				}
 			}
-		} else if len(recipients) != 0 {
-			t.Fatalf("foreign previous-list recipients: %v", recipients)
-		}
+		})
 	}
 }
 
