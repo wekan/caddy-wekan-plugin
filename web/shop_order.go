@@ -25,7 +25,7 @@ func shopOrderQuote(board string, lines []shopCartLine, total int64, currency st
 	for _, line := range lines {
 		values = append(values, []any{line.ID, line.Title, line.SKU, line.Quantity, line.Unit, line.StockTracked})
 	}
-	encoded, _ := json.Marshal([]any{board, values, total, currency, settings["ordersBoardId"], settings["ordersListId"], settings["termsUrl"], settings["vatPercent"], settings["pricesIncludeVat"], settings["decrementStock"] != false, settings["billingIssuerName"]})
+	encoded, _ := json.Marshal([]any{board, values, total, currency, settings["ordersBoardId"], settings["ordersListId"], settings["termsUrl"], settings["vatPercent"], settings["pricesIncludeVat"], settings["decrementStock"] != false, settings["billingIssuerName"], settings["billingIssuerVATID"]})
 	return fmt.Sprintf("%x", sha256.Sum256(encoded))
 }
 
@@ -172,7 +172,7 @@ type shopOrderRecord struct {
 
 type shopReceipt struct {
 	Total, Reference, Payment, PayPal string
-	PaymentLabel, Issuer              string
+	PaymentLabel, Issuer, IssuerVATID string
 	Net, VAT                          string
 	Instructions                      []shopInstructions
 }
@@ -206,10 +206,10 @@ func shopSubmissionDigest(r *http.Request, u *User) string {
 func (s *Server) showShopReceipt(w http.ResponseWriter, r *http.Request, shop *Board, u *User, id string, receipt shopReceipt) {
 	lang := languageOf(r, u).Tag
 	message := strings.ReplaceAll(tr(lang, msg("shop-order-placed")), "__number__", id)
-	if receipt.Issuer != "" || receipt.Net != "" || receipt.Payment != "" || receipt.PayPal != "" || receipt.Reference != "" || len(receipt.Instructions) > 0 {
+	if receipt.IssuerVATID != "" || receipt.Issuer != "" || receipt.Net != "" || receipt.Payment != "" || receipt.PayPal != "" || receipt.Reference != "" || len(receipt.Instructions) > 0 {
 		s.render(w, r, "shop_order", http.StatusCreated, map[string]any{
 			"Title": shop.Title, "User": u, "Total": receipt.Total, "Payment": receipt.Payment, "PaymentLabel": receipt.PaymentLabel, "TaxNet": receipt.Net, "TaxVAT": receipt.VAT,
-			"Issuer": receipt.Issuer, "Reference": receipt.Reference, "Instructions": receipt.Instructions, "PayPal": receipt.PayPal,
+			"Issuer": receipt.Issuer, "IssuerVATID": receipt.IssuerVATID, "Reference": receipt.Reference, "Instructions": receipt.Instructions, "PayPal": receipt.PayPal,
 			"Message": message, "Shop": shopLocation(shop, "", ""),
 		})
 		return
@@ -329,9 +329,10 @@ func (s *Server) saveShopOrder(w http.ResponseWriter, r *http.Request, shop *Boa
 		userID = u.ID
 	}
 	receipt.Issuer, _ = shopContactField(strOf(settings["billingIssuerName"]), 200, false)
+	receipt.IssuerVATID, _ = shopContactField(strOf(settings["billingIssuerVATID"]), 100, false)
 	var description strings.Builder
 	for _, entry := range []struct{ label, value string }{
-		{msg("billing-issuer"), receipt.Issuer}, {msg("name"), name}, {msg("email"), email}, {msg("billing-phone"), phone},
+		{msg("billing-issuer"), receipt.Issuer}, {msg("billing-vat-id"), receipt.IssuerVATID}, {msg("name"), name}, {msg("email"), email}, {msg("billing-phone"), phone},
 		{msg("billing-address"), delivery}, {msg("shop-note"), note},
 	} {
 		if entry.value != "" {
@@ -408,6 +409,9 @@ func (s *Server) saveShopOrder(w http.ResponseWriter, r *http.Request, shop *Boa
 		}
 		if receipt.Issuer != "" {
 			fmt.Fprintln(&message, tr(lang, msg("billing-issuer"))+":", receipt.Issuer)
+		}
+		if receipt.IssuerVATID != "" {
+			fmt.Fprintln(&message, tr(lang, msg("billing-vat-id"))+":", receipt.IssuerVATID)
 		}
 		receipt.writeTotals(&message, lang)
 		if reference != "" {

@@ -222,6 +222,14 @@ func (s *Server) shopSettingsPage(w http.ResponseWriter, r *http.Request, u *Use
 			}
 			set["shopSettings.billingIssuerName"] = name
 		}
+		if r.PostForm.Has("billingIssuerVATID") {
+			id, valid := shopContactField(r.PostForm.Get("billingIssuerVATID"), 100, false)
+			if !valid {
+				http.Error(w, "Invalid Shop invoicer VAT ID", http.StatusBadRequest)
+				return
+			}
+			set["shopSettings.billingIssuerVATID"] = id
+		}
 		if r.PostForm.Has("vatPercent") {
 			rate, ok := shopNumber(r.PostForm.Get("vatPercent"))
 			if !ok || rate < 0 || rate > 100 {
