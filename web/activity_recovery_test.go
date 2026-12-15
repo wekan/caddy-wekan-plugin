@@ -99,6 +99,18 @@ func TestActivityNotificationRecoveryControls(t *testing.T) {
 	if n, _ := w.db.Collection("activities").CountDocuments(ctx, bson.M{"_id": bson.M{"$regex": "^orphanreport"}}); n != 0 {
 		t.Error("negative: a report never recreates an activity")
 	}
+	// A correctly shaped but incorrect checksum must not make a plan retriable.
+	seed("reportchecksum1", now, mail("reportchecksum1"))
+	if got := rows(report("reportchecksum1", 1))[0]; got["status"] != "pending" || got["canRetry"] != true {
+		t.Fatalf("report with a valid plan: %v", got)
+	}
+	if _, err := w.db.Collection("activityNotificationPlans").UpdateOne(ctx,
+		bson.M{"_id": planIDFor("reportchecksum1")}, bson.M{"$set": bson.M{"checksum": strings.Repeat("0", 64)}}); err != nil {
+		t.Fatal(err)
+	}
+	if got := rows(report("reportchecksum1", 1))[0]; got["status"] != "inconsistent" || got["canRetry"] != false {
+		t.Fatalf("report with a checksum mismatch: %v", got)
+	}
 	// Negative: nobody but an administrator, for every method.
 	any0 := intentIDFor("orphanreport0")
 	for method, args := range map[string]string{

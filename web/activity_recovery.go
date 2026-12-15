@@ -453,7 +453,7 @@ func (s *Server) activityReport(ctx context.Context, search string, page int64) 
 					p := plain(plan).(map[string]any)
 					body, _ := p["plan"].(map[string]any)
 					v, _ := safeInt(body["version"])
-					if p["compactReceiptVersion"] != nil || !hashPattern.MatchString(strOf(p["checksum"])) || v != 1 ||
+					if p["compactReceiptVersion"] != nil || strOf(p["checksum"]) != sha256Hex(canonical(body)) || v != 1 ||
 						strOf(body["activityId"]) != activityID || body["activityHash"] != row["activityHash"] || body["dispatchUserId"] != row["dispatchUserId"] {
 						item["status"] = "inconsistent"
 					} else {
