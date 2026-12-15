@@ -1503,14 +1503,23 @@ func (s *Server) boardPage(w http.ResponseWriter, r *http.Request, u *User) {
 			data["TableView"] = true
 			type tableRow struct {
 				ID, Title, List, Lane string
-				LaneIndex int
-				GroupStart bool
+				Start, Due            string
+				StartAt, DueAt        *time.Time
+				LaneIndex             int
+				GroupStart            bool
 			}
 			var rows []tableRow
 			for laneIndex, lane := range lanes {
 				for _, list := range lane.Lists {
 					for _, card := range list.Cards {
-						rows = append(rows, tableRow{ID: card.ID, Title: card.Title, List: list.Title, Lane: lane.Title, LaneIndex: laneIndex})
+						row := tableRow{ID: card.ID, Title: card.Title, List: list.Title, Lane: lane.Title, LaneIndex: laneIndex, StartAt: card.StartAt, DueAt: card.DueAt}
+						if row.StartAt != nil {
+							row.Start = jsISO(*row.StartAt)
+						}
+						if row.DueAt != nil {
+							row.Due = jsISO(*row.DueAt)
+						}
+						rows = append(rows, row)
 					}
 				}
 			}
@@ -1522,7 +1531,7 @@ func (s *Server) boardPage(w http.ResponseWriter, r *http.Request, u *User) {
 			} else {
 				query.Set("tableGroup", "1")
 			}
-			data["TableGroupURL"], data["TableGrouped"] = "?" + query.Encode(), grouped
+			data["TableGroupURL"], data["TableGrouped"] = "?"+query.Encode(), grouped
 			query = r.URL.Query()
 			column := query.Get("tableSort")
 			descending := query.Get("tableDirection") == "desc"
@@ -1536,12 +1545,32 @@ func (s *Server) boardPage(w http.ResponseWriter, r *http.Request, u *User) {
 					return row.Lane
 				}
 			}
-			if column == "0" || column == "1" || column == "2" {
+			compareDates := func(a, b *time.Time) int {
+				switch {
+				case a == nil && b == nil:
+					return 0
+				case a == nil:
+					return -1
+				case b == nil:
+					return 1
+				default:
+					return a.Compare(*b)
+				}
+			}
+			keys := []string{"title", "list", "swimlane", "card-start", "card-due"}
+			index, err := strconv.Atoi(column)
+			if err == nil && index >= 0 && index < len(keys) && strconv.Itoa(index) == column {
 				sort.SliceStable(rows, func(i, j int) bool {
 					if grouped && rows[i].LaneIndex != rows[j].LaneIndex {
 						return rows[i].LaneIndex < rows[j].LaneIndex
 					}
 					order := strings.Compare(strings.ToLower(value(rows[i])), strings.ToLower(value(rows[j])))
+					switch column {
+					case "3":
+						order = compareDates(rows[i].StartAt, rows[j].StartAt)
+					case "4":
+						order = compareDates(rows[i].DueAt, rows[j].DueAt)
+					}
 					if order == 0 {
 						return rows[i].ID < rows[j].ID
 					}
@@ -1557,7 +1586,7 @@ func (s *Server) boardPage(w http.ResponseWriter, r *http.Request, u *User) {
 				}
 			}
 			var headings []map[string]string
-			for index, key := range []string{"title", "list", "swimlane"} {
+			for index, key := range keys {
 				nextColumn := strconv.Itoa(index)
 				direction, aria := "asc", "none"
 				if nextColumn == column {
