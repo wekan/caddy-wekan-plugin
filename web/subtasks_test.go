@@ -157,6 +157,9 @@ func TestSetSubtaskDone(t *testing.T) {
 	if !strings.Contains(html, "(1/2)") || !strings.Contains(html, "js-toggle-subtask-done") {
 		t.Errorf("the count and the checkbox")
 	}
+	if _, html := get(t, ac, w.srv.URL+"/b/"+rb.ID+"/x"); !strings.Contains(html, `minicard-subtask-progress" role="img" aria-label="Subtasks: 1/2"`) {
+		t.Fatal("expected the accessible subtask progress badge")
+	}
 	if out := tick(ac, ids[0], false); out["result"] != false {
 		t.Errorf("unticked: %v", out)
 	}

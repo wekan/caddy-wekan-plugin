@@ -2530,9 +2530,9 @@
                                       span.minicard-comment-text {{.}}
                             else if eq .Key "subtasks"
                               if $c.MinicardSubtaskProgress
-                                .badge.minicard-subtask-progress(title="{{t $.L `subtasks`}}")
+                                .badge.minicard-subtask-progress(role="img", aria-label="{{t $.L `subtasks`}}: {{$c.MinicardSubtaskProgress}}", title="{{t $.L `subtasks`}}")
                                   span.badge-icon
-                                    i.fa.fa-globe
+                                    i.fa.fa-globe(aria-hidden="true")
                                   span.badge-text.check-list-text {{$c.MinicardSubtaskProgress}}
                             else if eq .Key "checklistCount"
                               if $c.MinicardChecklistCount
