@@ -3,7 +3,10 @@ if .CardMembersEnabled
   .card-details-item.card-details-item-members
     h3.card-details-item-title {{t $.L "members"}}
     each mem in .CardMembers
-      span.card-member.js-member(data-user="{{.ID}}") {{.Username}}
+      span.card-member.js-member(data-user="{{.ID}}")
+        if .Avatar
+          img.avatar.avatar-image(src="{{.Avatar}}", alt="")
+        | {{.Username}}
       if and $.CardAvatarNames .Fullname
         span.card-avatar-full-name {{.Fullname}}
     if $.CanEdit

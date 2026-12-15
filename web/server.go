@@ -1817,8 +1817,8 @@ func (s *Server) boardPage(w http.ResponseWriter, r *http.Request, u *User) {
 
 // memberChoice is a board member in the card's members pop-over.
 type memberChoice struct {
-	ID, Username, Fullname  string
-	Selected, LoginDisabled bool
+	ID, Username, Fullname, Avatar string
+	Selected, LoginDisabled        bool
 }
 
 // cardMemberChoices are the card's members, and every active board member with
@@ -1834,6 +1834,10 @@ func (s *Server) cardMemberChoices(ctx context.Context, b *Board, c *Card) ([]me
 			continue
 		}
 		ch := memberChoice{ID: u.ID, Username: u.Username, Fullname: u.Profile.Fullname, Selected: slices.Contains(c.Members, u.ID), LoginDisabled: u.LoginDisabled}
+		avatar := avatarDisplayURL(u.Profile.AvatarURL)
+		if strings.HasPrefix(avatar, "/cdn/storage/avatars/") || strings.HasPrefix(avatar, "/cfs/files/avatars/") {
+			ch.Avatar = avatar
+		}
 		board = append(board, ch)
 		if ch.Selected {
 			card = append(card, ch)
