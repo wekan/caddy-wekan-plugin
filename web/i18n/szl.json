@@ -1,4 +1,5 @@
 {
+  "archive-list": "Przeniyś listę do Archiwum",
   "avatars": "Awatary",
   "defaultdefault": "Domyślny",
   "export-csv": "Eksportuj CSV",
@@ -59,6 +60,8 @@
   "keyboard-shortcuts": "Skróty klawiaturowe",
   "legal-privacy-draft": "Zacznij ôd szkicu WeKan",
   "link": "Podłącz",
+  "list-archive-pop": "Lista niy bydzie widoczna na tabule po zarchiwizowaniu.",
+  "listArchivePopup-title": "Zarchiwizować listę?",
   "login-background-color": "Farba tła zajty logowanio",
   "problems": "Problemy",
   "rescue-card-description": "Pokoż okno ratunkowe przed zamknięciem dlŏ niezapisanych opisów kart",

@@ -1,4 +1,5 @@
 {
+  "archive-list": "वळेरी संग्रहांत धाडात",
   "avatars": "अवतार",
   "defaultdefault": "मुळावें",
   "export-csv": "CSV निर्यात करची",
@@ -59,6 +60,8 @@
   "keyboard-shortcuts": "कळफलक लघुमार्ग",
   "legal-privacy-draft": "WeKan च्या मसुद्यासावन सुरू करात",
   "link": "जोड",
+  "list-archive-pop": "वळेरी संग्रहांत धाडल्या उपरांत फळ्याचेर दिसची ना.",
+  "listArchivePopup-title": "वळेरी संग्रहांत धाडची?",
   "login-background-color": "लॉगिन पानाचो फाटीभूंय रंग",
   "problems": "समस्या",
   "rescue-card-description": "सांबाळूंक नाशिल्लें कार्ड वर्णन बंद करचे पयलीं वाचोवप संवाद दाखयात",

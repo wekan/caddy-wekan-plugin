@@ -1,4 +1,5 @@
 {
+  "archive-list": "Tsɔ xexlẽdzesi yi nudzraɖoƒe",
   "avatars": "Nɔnɔmetatawo",
   "defaultdefault": "Gɔmedzedze",
   "export-csv": "Ɖe CSV ɖe go",
@@ -59,6 +60,8 @@
   "keyboard-shortcuts": "Asiwui ƒe mɔ kpuiwo",
   "legal-privacy-draft": "Dze egɔme tso WeKan ƒe ŋɔŋlɔ gbãtɔ",
   "link": "Kadodo",
+  "list-archive-pop": "Xexlẽdzesi la magadze le kpekpeɖeŋu dzi o le esi woatsɔe ayi nudzraɖoƒe megbe.",
+  "listArchivePopup-title": "Tsɔ xexlẽdzesi yi nudzraɖoƒea?",
   "login-background-color": "Ŋɔŋlɔdzesi ƒe axa ƒe megbedzi ƒe amadede",
   "problems": "Kuxiwo",
   "rescue-card-description": "Fia ɖeɖeƒe ƒe nyaƒoƒo hafi nàtu kaɖi ƒe numeɖeɖe si womadzra ɖo o",

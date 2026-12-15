@@ -1,4 +1,5 @@
 {
+  "archive-list": "Pindhah Dhaptar menyang Arsip",
   "avatars": "Gambar Profil",
   "defaultdefault": "Setelan gawan",
   "export-csv": "Ekspor CSV",
@@ -59,6 +60,8 @@
   "keyboard-shortcuts": "Trabasan keyboard",
   "legal-privacy-draft": "Wiwiti saka rancangan WeKan",
   "link": "Pranala",
+  "list-archive-pop": "Dhaptar ora bakal katon ing papan sawise diarsipake.",
+  "listArchivePopup-title": "Arsipake Dhaptar?",
   "login-background-color": "Warna latar kaca mlebu",
   "problems": "Masalah",
   "rescue-card-description": "Tampilake dialog nylametake sadurunge nutup katrangan kertu sing durung disimpen",

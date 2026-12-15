@@ -1,4 +1,5 @@
 {
+  "archive-list": "Isa lenaane kwa polokelong",
   "avatars": "Ditshwantsho tsa batho",
   "defaultdefault": "Ya tlwaelo",
   "export-csv": "Ntsha CSV",
@@ -59,6 +60,8 @@
   "keyboard-shortcuts": "Ditsela tse dikhutshwane tsa khiboto",
   "legal-privacy-draft": "Simolola ka thulaganyo ya WeKan",
   "link": "Kgolagano",
+  "list-archive-pop": "Lenaane ga le kitla le bonala mo botong morago ga go le isa kwa polokelong.",
+  "listArchivePopup-title": "Isa lenaane kwa polokelong?",
   "login-background-color": "Mmala wa morago wa tsebe ya go tsena",
   "problems": "Mathata",
   "rescue-card-description": "Bontsha rescue dialogue pele closing go unsaved karata ditlhaloso",

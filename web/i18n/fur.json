@@ -1,4 +1,5 @@
 {
+  "archive-list": "Sposte lista nell'archivi",
   "avatars": "Avatars",
   "defaultdefault": "Predefinît",
   "export-csv": "Espuarte CSV",
@@ -59,6 +60,8 @@
   "keyboard-shortcuts": "Scurtis di tastiere",
   "legal-privacy-draft": "Scomence de bozze di WeKan",
   "link": "Colegament",
+  "list-archive-pop": "La lista no sarà più visibile nella taule dopo l'archiviazione.",
+  "listArchivePopup-title": "Archiviâ la liste?",
   "login-background-color": "Colôr dal fondâl de pagjine di acès",
   "problems": "Problemis",
   "rescue-card-description": "Mostre una finstra di dialogo di salvetaggio prima di chiudere par le descrizioni des cjartis no salvete",

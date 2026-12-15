@@ -1,4 +1,5 @@
 {
+  "archive-list": "Pindahkan Daftar ke Arsip",
   "avatars": "Avatar",
   "defaultdefault": "Standar",
   "export-csv": "Ekspor CSV",
@@ -59,6 +60,8 @@
   "keyboard-shortcuts": "Pintasan kibor",
   "legal-privacy-draft": "Mulai dari draf WeKan",
   "link": "Tautan",
+  "list-archive-pop": "Daftar tidak akan terlihat di papan setelah diarsipkan.",
+  "listArchivePopup-title": "Arsipkan Daftar?",
   "login-background-color": "Warna latar halaman masuk",
   "problems": "Masalah",
   "rescue-card-description": "Tampilkan dialog penyelamatan sebelum menutup deskripsi kartu yang belum disimpan",

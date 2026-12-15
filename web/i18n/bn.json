@@ -1,4 +1,5 @@
 {
+  "archive-list": "তালিকা সংরক্ষণাগারে নিন",
   "avatars": "অবতার",
   "defaultdefault": "পূর্বনির্ধারিত",
   "export-csv": "CSV রপ্তানি",
@@ -59,6 +60,8 @@
   "keyboard-shortcuts": "কীবোর্ড শর্টকাট",
   "legal-privacy-draft": "WeKan-এর খসড়া থেকে শুরু করুন",
   "link": "লিঙ্ক",
+  "list-archive-pop": "সংরক্ষণাগারে নেওয়ার পরে তালিকাটি বোর্ডে দেখা যাবে না।",
+  "listArchivePopup-title": "তালিকা সংরক্ষণাগারে নেবেন?",
   "login-background-color": "লগইন পৃষ্ঠার পটভূমির রং",
   "problems": "সমস্যা",
   "rescue-card-description": "অসংরক্ষিত কার্ডের বিবরণ বন্ধ করার আগে উদ্ধার সংলাপ দেখান",

@@ -1,4 +1,5 @@
 {
+  "archive-list": "Fa din a wɔahyehyɛ no kɔ adekorabea",
   "avatars": "Wɔn a wɔde di dwuma no mfonini",
   "defaultdefault": "Nea wɔahyɛ dedaw",
   "export-csv": "Yi CSV adi",
@@ -59,6 +60,8 @@
   "keyboard-shortcuts": "Keyboard akwan tiaa",
   "legal-privacy-draft": "Fi ase fi WeKan nsɛmmɔho",
   "link": "Nkitahodie",
+  "list-archive-pop": "Sɛ wode din a wɔahyehyɛ no kɔ adekorabea a, ɛrenna adi wɔ bɔɔd no so bio.",
+  "listArchivePopup-title": "Fa din a wɔahyehyɛ no kɔ adekorabea?",
   "login-background-color": "Login kratafa no akyi ahosu",
   "problems": "Ɔhaw",
   "rescue-card-description": "Kyerɛ mfɛnsere a wobɛfa so agye kaad nkyerɛkyerɛmu a wɔnsiee no ansa na woato mu",

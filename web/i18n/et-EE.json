@@ -1,4 +1,5 @@
 {
+  "archive-list": "Liiguta nimekiri arhiivi",
   "avatars": "Avatarid",
   "defaultdefault": "Vaikimisi",
   "export-csv": "Ekspordi CSV",
@@ -59,6 +60,8 @@
   "keyboard-shortcuts": "Klaviatuuri otseteed",
   "legal-privacy-draft": "Alusta WeKani mustandist",
   "link": "Viide",
+  "list-archive-pop": "Nimekiri ei ole pärast arhiveerimist tahvlil nähtav.",
+  "listArchivePopup-title": "Arhiveerida nimekiri?",
   "login-background-color": "Sisselogimislehe taustavärv",
   "problems": "Probleemid",
   "rescue-card-description": "Näita salvestamata kaardi kirjelduste puhul enne sulgemist päästmise dialoogi",

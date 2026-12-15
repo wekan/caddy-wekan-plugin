@@ -1,4 +1,5 @@
 {
+  "archive-list": "Flyt liste til arkiv",
   "avatars": "Avatarer",
   "defaultdefault": "Standard",
   "export-csv": "Eksportér CSV",
@@ -59,6 +60,8 @@
   "keyboard-shortcuts": "Genvejstaster",
   "legal-privacy-draft": "Start fra WeKans udkast",
   "link": "Henvisning",
+  "list-archive-pop": "Listen vil ikke være synligt på denne liste efter arkivering.",
+  "listArchivePopup-title": "Arkiver liste?",
   "login-background-color": "Baggrundsfarve på loginsiden",
   "problems": "Problemer",
   "rescue-card-description": "Vis redningsdialog inden lukning af ikke-gemte kort beskrivelser ",

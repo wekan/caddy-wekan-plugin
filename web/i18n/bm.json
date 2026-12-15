@@ -1,4 +1,5 @@
 {
+  "archive-list": "Lisiti bila marayɔrɔ la",
   "avatars": "Avatarw",
   "defaultdefault": "Dantigɛlen",
   "export-csv": "CSV labɔ",
@@ -59,6 +60,8 @@
   "keyboard-shortcuts": "Klavye surunyaw",
   "legal-privacy-draft": "A daminɛ WeKan bozɛ la",
   "link": "Jɛɲɔgɔnya",
+  "list-archive-pop": "Lisiti tɛna ye tabali kan ni a bilala marayɔrɔ la.",
+  "listArchivePopup-title": "Lisiti bila marayɔrɔ la?",
   "login-background-color": "Kuntilenni gafe jukɔrɔ kulɛri",
   "problems": "Gɛlɛyaw",
   "rescue-card-description": "Lakisi kumaɲɔgɔnya jira sani ka datugu ni karata ɲɛfɔli ma mara",

@@ -1,4 +1,5 @@
 {
+  "archive-list": "انتقال لیست به آرشیو",
   "avatars": "آواتارها",
   "defaultdefault": "پیش‌فرض",
   "export-csv": "برون‌بری CSV",
@@ -59,6 +60,8 @@
   "keyboard-shortcuts": "میانبر کلیدها",
   "legal-privacy-draft": "شروع از پیش‌نویس WeKan",
   "link": "ارتباط",
+  "list-archive-pop": "پس از آرشیو کردن، لیست در برد دیده نمی‌شود.",
+  "listArchivePopup-title": "لیست آرشیو شود؟",
   "login-background-color": "رنگ پس‌زمینه صفحه ورود",
   "problems": "مشکلات",
   "rescue-card-description": "نمایش گفت‌وگوی بازیابی پیش از بستن، برای توضیحات ذخیره‌نشده کارت",

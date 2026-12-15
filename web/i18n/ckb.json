@@ -1,4 +1,5 @@
 {
+  "archive-list": "لیست بگوازەوە بۆ ئەرشیف",
   "avatars": "وێنۆچکەکان",
   "defaultdefault": "بنەڕەت",
   "export-csv": "هەناردەکردنی CSV",
@@ -59,6 +60,8 @@
   "keyboard-shortcuts": "قەدبڕەکانی تەختەکلیل",
   "legal-privacy-draft": "لە ڕەشنووسی WeKan دەست پێبکە",
   "link": "بەستەر",
+  "list-archive-pop": "دوای ئەرشیفکردن لیستەکە لە تەختەکەدا دیار نابێت.",
+  "listArchivePopup-title": "لیست ئەرشیف بکرێت؟",
   "login-background-color": "ڕەنگی پاشخانی پەڕەی چوونەژوورەوە",
   "problems": "کێشەکان",
   "rescue-card-description": "پێش داخستن بۆ وەسفی پاشەکەوتنەکراوی کارت پەنجەرەی ڕزگارکردن پیشان بدە",

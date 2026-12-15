@@ -1,4 +1,5 @@
 {
+  "archive-list": "Ferpleats List nei Argyf",
   "avatars": "Ofbyldings fan profilen",
   "defaultdefault": "Standert",
   "export-csv": "CSV eksportearje",
@@ -59,6 +60,8 @@
   "keyboard-shortcuts": "Toetseboerd fluchtoetsen",
   "legal-privacy-draft": "Begjinne mei it konsept fan WeKan",
   "link": "Keppeling",
+  "list-archive-pop": "List sil net sichtber wêze op it boerd nei it argivearjen.",
+  "listArchivePopup-title": "Argyf List?",
   "login-background-color": "Eftergrûnkleur fan de oanmeldside",
   "problems": "Problemen",
   "rescue-card-description": "Toan rêdingsdialooch foar it sluten foar net-opsleine kaartbeskriuwings",

@@ -1,4 +1,5 @@
 {
+  "archive-list": "Archibá e lista",
   "avatars": "Abatares",
   "defaultdefault": "Pa defecto",
   "export-csv": "Eksportá CSV",
@@ -59,6 +60,8 @@
   "keyboard-shortcuts": "Atahos di teclado",
   "legal-privacy-draft": "Kuminsá for di e kònsept di WeKan",
   "link": "Enlace",
+  "list-archive-pop": "E lista no lo ta bisible den e tabla después di archibála.",
+  "listArchivePopup-title": "¿Archibá lista?",
   "login-background-color": "Koló di fondo di página di login",
   "problems": "Problemas",
   "rescue-card-description": "Mustra e diálogo di emergensia antes di sera e descripshonnan di e karchinan no guardada",

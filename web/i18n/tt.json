@@ -1,4 +1,5 @@
 {
+  "archive-list": "Исемлекне архивка күчерү",
   "avatars": "Аватарлар",
   "defaultdefault": "Килешү буенча",
   "export-csv": "CSV экспортлау",
@@ -59,6 +60,8 @@
   "keyboard-shortcuts": "Клавиатура кыска юллары",
   "legal-privacy-draft": "WeKan карамасыннан башлау",
   "link": "Сылтама",
+  "list-archive-pop": "Архивланганнан соң исемлек тактада күренмәячәк.",
+  "listArchivePopup-title": "Исемлекне архивларгамы?",
   "login-background-color": "Керү битенең фон төсе",
   "problems": "Проблемалар",
   "rescue-card-description": "Сакланмаган карточка тасвирламалары өчен ябар алдыннан торгызу тәрәзәсен күрсәтү",

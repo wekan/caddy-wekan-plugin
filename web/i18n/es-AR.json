@@ -1,4 +1,5 @@
 {
+  "archive-list": "Mover Lista al Archivo",
   "avatars": "Avatares",
   "defaultdefault": "Por defecto",
   "export-csv": "Exportar CSV",
@@ -59,6 +60,8 @@
   "keyboard-shortcuts": "Atajos de teclado",
   "legal-privacy-draft": "Empezar con el borrador de WeKan",
   "link": "Enlace",
+  "list-archive-pop": "La lista no será visible en el tablero después de archivarla.",
+  "listArchivePopup-title": "¿Archivar lista?",
   "login-background-color": "Color de fondo de la página de inicio de sesión",
   "problems": "Problemas",
   "rescue-card-description": "Mostrar el diálogo de emergencia antes de cerrar las descripciones de las tarjetas no guardada",

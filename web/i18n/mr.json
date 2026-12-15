@@ -1,4 +1,5 @@
 {
+  "archive-list": "यादी संग्रहात हलवा",
   "avatars": "अवतार",
   "defaultdefault": "डीफॉल्ट",
   "export-csv": "CSV निर्यात करा",
@@ -59,6 +60,8 @@
   "keyboard-shortcuts": "कीबोर्ड शॉर्टकट",
   "legal-privacy-draft": "WeKan च्या मसुद्यापासून सुरू करा",
   "link": "दुवा",
+  "list-archive-pop": "संग्रहित केल्यानंतर यादी फलकावर दिसणार नाही.",
+  "listArchivePopup-title": "यादी संग्रहित करायची?",
   "login-background-color": "लॉगिन पृष्ठाचा पार्श्वभूमी रंग",
   "problems": "समस्या",
   "rescue-card-description": "जतन न केलेल्या कार्ड वर्णनासाठी बंद करण्यापूर्वी बचाव संवाद दाखवा",

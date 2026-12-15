@@ -1,4 +1,5 @@
 {
+  "archive-list": "Bog Liosta chuig an gCartlann",
   "avatars": "Abhatáir",
   "defaultdefault": "Réamhshocrú",
   "export-csv": "Easpórtáil CSV",
@@ -59,6 +60,8 @@
   "keyboard-shortcuts": "Aicearraí méarchláir",
   "legal-privacy-draft": "Tosaigh ó dhréacht WeKan",
   "link": "Nasc",
+  "list-archive-pop": "Ní bheidh an liosta le feiceáil ar an gclár tar éis é a chur sa chartlann.",
+  "listArchivePopup-title": "Cuir Liosta sa Chartlann?",
   "login-background-color": "Dath cúlra an leathanaigh logála isteach",
   "problems": "Fadhbanna",
   "rescue-card-description": "Taispeáin dialóg tarrthála sula ndúnfar cur síos cárta nár sábháladh",

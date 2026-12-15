@@ -1,4 +1,5 @@
 {
+  "archive-list": "Matsar da jeri zuwa Taska",
   "avatars": "Hotunan fuska",
   "defaultdefault": "Na asali",
   "export-csv": "Fitar da CSV",
@@ -59,6 +60,8 @@
   "keyboard-shortcuts": "Gajerun hanyoyin madannai",
   "legal-privacy-draft": "Fara daga daftarin WeKan",
   "link": "Mahaɗi",
+  "list-archive-pop": "Jerin ba zai bayyana a allo ba bayan matsar da shi zuwa Taska.",
+  "listArchivePopup-title": "A matsar da jeri zuwa Taska?",
   "login-background-color": "Launin bangon shafin shiga",
   "problems": "Matsaloli",
   "rescue-card-description": "Nuna tagar ceto kafin rufewa ga bayanin kati da ba a adana ba",

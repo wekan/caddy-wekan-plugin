@@ -1,4 +1,5 @@
 {
+  "archive-list": "Mută lista în arhivă",
   "avatars": "Avataruri",
   "defaultdefault": "Implicit",
   "export-csv": "Exportă CSV",
@@ -59,6 +60,8 @@
   "keyboard-shortcuts": "Comenzi rapide de la tastatură",
   "legal-privacy-draft": "Pornește de la ciorna WeKan",
   "link": "Legătură",
+  "list-archive-pop": "Lista nu va mai fi vizibilă pe panou după arhivare.",
+  "listArchivePopup-title": "Arhivați lista?",
   "login-background-color": "Culoarea de fundal a paginii de autentificare",
   "problems": "Probleme",
   "rescue-card-description": "Afișează dialogul de salvare înainte de închidere pentru descrierile de card nesalvate",

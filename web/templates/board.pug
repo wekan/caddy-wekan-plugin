@@ -1624,6 +1624,8 @@
         li
           a.js-add-list(href="#") {{t $.L "add-list"}}
         li
+          a.js-close-list(href="#") {{t $.L "archive-list"}}
+        li
           a.js-open-list-history(href="/b/{{.Board.ID}}/history", data-close="{{t $.L `close`}}")
             i.fa.fa-history
             |  {{t $.L "history"}}
@@ -1657,6 +1659,12 @@
             a.js-list-permissions(href="#", data-base="/b/{{.Board.ID}}/{{.Board.Slug}}")
               i.fa.fa-lock
               |  {{t $.L "listPermissionsPopup-title"}}
+  if .CanEdit
+    template.js-pop-over-template(data-pop="list-archive", data-popup="listArchivePopup", data-title="{{t $.L `listArchivePopup-title`}}")
+      form.js-list-archive-form(method="post", data-list-base="/api/boards/{{.Board.ID}}/lists/")
+        p {{t $.L "list-archive-pop"}}
+        button.js-confirm(type="submit") {{t $.L "archive"}}
+        p.js-list-archive-error(role="alert", hidden) {{t $.L "error"}}
   //- WeKan's setListWidthPopup: the list's width, and the viewer's own same
     width for all lists; weddy.js fills it from the list whose menu is open.
   if .CanEdit

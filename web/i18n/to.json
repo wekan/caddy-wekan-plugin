@@ -1,4 +1,5 @@
 {
+  "archive-list": "Hiki ʻa e lisi ki he tukuʻanga",
   "avatars": "Ngaahi ʻata fakafofonga",
   "defaultdefault": "Tuʻunga angamaheni",
   "export-csv": "ʻAve ʻa e CSV",
@@ -59,6 +60,8 @@
   "keyboard-shortcuts": "Ngaahi kī nounou",
   "legal-privacy-draft": "Kamata mei he fakatātā ʻa WeKan",
   "link": "Fehokotakiʻanga",
+  "list-archive-pop": "ʻE ʻikai hā ʻa e lisi ʻi he papa hili hono hiki ki he tukuʻanga.",
+  "listArchivePopup-title": "Hiki ʻa e lisi ki he tukuʻanga?",
   "login-background-color": "Lanu ʻo e tupuʻanga ʻo e peesi hū",
   "problems": "Ngaahi palopalema",
   "rescue-card-description": "Fakahā ha puha talanoa fakahaofi kimuʻa pea tāpuni ki he ngaahi fakamatala fakaikiiki ʻo e kaati kuo teʻeki tauhi",

@@ -1,4 +1,5 @@
 {
+  "archive-list": "ਸੂਚੀ ਨੂੰ ਪੁਰਾਲੇਖ ਵਿੱਚ ਭੇਜੋ",
   "avatars": "ਅਵਤਾਰ",
   "defaultdefault": "ਡਿਫਾਲਟ",
   "export-csv": "CSV ਨਿਰਯਾਤ ਕਰੋ",
@@ -59,6 +60,8 @@
   "keyboard-shortcuts": "ਕੀਬੋਰਡ ਸ਼ਾਰਟਕੱਟ",
   "legal-privacy-draft": "WeKan ਦੇ ਖਰੜੇ ਤੋਂ ਸ਼ੁਰੂ ਕਰੋ",
   "link": "ਲਿੰਕ",
+  "list-archive-pop": "ਆਰਕਾਈਵ ਕਰਨ ਤੋਂ ਬਾਅਦ ਸੂਚੀ ਬੋਰਡ 'ਤੇ ਦਿਖਾਈ ਨਹੀਂ ਦੇਵੇਗੀ।",
+  "listArchivePopup-title": "ਪੁਰਾਲੇਖ ਸੂਚੀ?",
   "login-background-color": "ਲਾਗਇਨ ਪੰਨੇ ਦਾ ਪਿਛੋਕੜ ਰੰਗ",
   "problems": "ਸਮੱਸਿਆਵਾਂ",
   "rescue-card-description": "ਅਣਰੱਖਿਅਤ ਕਾਰਡ ਵਰਣਨ ਲਈ ਬੰਦ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਬਚਾਅ ਸੰਵਾਦ ਦਿਖਾਓ",

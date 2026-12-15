@@ -1,4 +1,5 @@
 {
+  "archive-list": "فہرست محفوظ خانس منٛز نِیو",
   "avatars": "اوتار",
   "defaultdefault": "بنیٲدی",
   "export-csv": "CSV برآمد کریو",
@@ -59,6 +60,8 @@
   "keyboard-shortcuts": "کی بورڈ شارٹ کٹ",
   "legal-privacy-draft": "WeKanکہِ مسودٕ سٟتۍ شروع کٔریو",
   "link": "لنک",
+  "list-archive-pop": "محفوظ خانس منٛز ننس پتہٕ آسِہ نہٕ فہرست بورڈس پؠٹھ نظر۔",
+  "listArchivePopup-title": "فہرست محفوظ خانس منٛز نِیو؟",
   "login-background-color": "لاگ اِن صفحہ کٲ پسِ منظر رنگ",
   "problems": "مسئلہٕ",
   "rescue-card-description": "محفوظ نہٕ کرنہٕ آمتؠن کارڈ تفصیلن خٲطرٕ بند کرنہٕ برونٛہہ بچاو مکالمہٕ ہٲویو",

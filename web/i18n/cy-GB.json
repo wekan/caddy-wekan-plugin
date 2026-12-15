@@ -1,4 +1,5 @@
 {
+  "archive-list": "Symud y Rhestr i'r Archif",
   "avatars": "Afatarau",
   "defaultdefault": "Diofyn",
   "export-csv": "Allforio CSV",
@@ -59,6 +60,8 @@
   "keyboard-shortcuts": "Llwybrau byr bysellfwrdd",
   "legal-privacy-draft": "Dechrau o ddrafft WeKan",
   "link": "Cyswllt",
+  "list-archive-pop": "Ni fydd y rhestr yn weladwy ar y bwrdd ar ôl ei harchifo.",
+  "listArchivePopup-title": "Rhestr Archif?",
   "login-background-color": "Lliw cefndir y dudalen mewngofnodi",
   "problems": "Problemau",
   "rescue-card-description": "Dangos deialog achub cyn cau ar gyfer disgrifiadau cerdyn heb eu cadw",

@@ -1,4 +1,5 @@
 {
+  "archive-list": "Move List to Archive",
   "avatars": "Avatars",
   "defaultdefault": "Default",
   "export-csv": "Export CSV",
@@ -59,6 +60,8 @@
   "keyboard-shortcuts": "Keyboard shortcuts",
   "legal-privacy-draft": "Start from WeKan's draft",
   "link": "Link",
+  "list-archive-pop": "List will not be visible on the board after archiving.",
+  "listArchivePopup-title": "Archive List?",
   "login-background-color": "Login page background color",
   "problems": "Problems",
   "rescue-card-description": "Show rescue dialogue before closing for unsaved card descriptions",

@@ -1,4 +1,5 @@
 {
+  "archive-list": "Preseli listu u arhivu",
   "avatars": "Avatari",
   "defaultdefault": "Zadano",
   "export-csv": "Izvezi CSV",
@@ -59,6 +60,8 @@
   "keyboard-shortcuts": "Tipkovnički prečaci",
   "legal-privacy-draft": "Kreni od WeKanova nacrta",
   "link": "Poveznica",
+  "list-archive-pop": "Lista neće biti vidljiva na ploči nakon arhiviranja.",
+  "listArchivePopup-title": "Arhivirati listu?",
   "login-background-color": "Boja pozadine stranice za prijavu",
   "problems": "Problemi",
   "rescue-card-description": "Prikaži dijalog za spremanje nespremljenih opisa kartica prije zatvaranja",

@@ -1,4 +1,5 @@
 {
+  "archive-list": "Flyt lista í goymslu",
   "avatars": "Vangamyndir",
   "defaultdefault": "Sjálvsett",
   "export-csv": "Útflyt CSV",
@@ -59,6 +60,8 @@
   "keyboard-shortcuts": "Knappaborðssnarvegir",
   "legal-privacy-draft": "Byrja við uppskoti WeKan",
   "link": "Leinkja",
+  "list-archive-pop": "Listin verður ikki sjónligur á talvuni, eftir at hann er fluttur í goymslu.",
+  "listArchivePopup-title": "Flyt lista í goymslu?",
   "login-background-color": "Bakgrundslitur á innritanarsíðuni",
   "problems": "Trupulleikar",
   "rescue-card-description": "Vís bjargingarglugga áðrenn afturlating, tá kortlýsingin ikki er goymd",

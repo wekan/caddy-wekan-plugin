@@ -1,4 +1,5 @@
 {
+  "archive-list": "Przeniesë lëstã do Archiwum",
   "avatars": "Awatarë",
   "defaultdefault": "Domëslné",
   "export-csv": "Ekspòrtowac CSV",
@@ -59,6 +60,8 @@
   "keyboard-shortcuts": "Skròty klawiaturowé",
   "legal-privacy-draft": "Zacznij òd szkicu WeKan",
   "link": "Lënk",
+  "list-archive-pop": "Lësta nié będzie widoczna na tôblëcë po zarchiwizowaniu.",
+  "listArchivePopup-title": "Zarchiwizowôć lëstã?",
   "login-background-color": "Farwa tła starnë logòwaniô",
   "problems": "Problemë",
   "rescue-card-description": "Pòkôżë òkno ratënkù przed zamkniãcym niezapisónëch òpisënków kôrtów",

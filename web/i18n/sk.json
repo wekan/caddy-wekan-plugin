@@ -1,4 +1,5 @@
 {
+  "archive-list": "Presunúť zoznam do archívu",
   "avatars": "Avatary",
   "defaultdefault": "Predvolené",
   "export-csv": "Exportovať CSV",
@@ -59,6 +60,8 @@
   "keyboard-shortcuts": "Klávesové skratky",
   "legal-privacy-draft": "Začať z návrhu WeKanu",
   "link": "Pripojiť",
+  "list-archive-pop": "Zoznam nebude po archivácii viditeľný na nástenke.",
+  "listArchivePopup-title": "Archivovať zoznam?",
   "login-background-color": "Farba pozadia prihlasovacej stránky",
   "problems": "Problémy",
   "rescue-card-description": "Zobraziť záchranný dialóg pred zatvorením pri neuložených popisoch kariet",

@@ -1,4 +1,5 @@
 {
+  "archive-list": "სიის არქივში გადატანა",
   "avatars": "ავატარები",
   "defaultdefault": "ნაგულისხმევი",
   "export-csv": "CSV-ის ექსპორტი",
@@ -59,6 +60,8 @@
   "keyboard-shortcuts": "კლავიატურის კომბინაციები",
   "legal-privacy-draft": "დაიწყეთ WeKan-ის მონახაზიდან",
   "link": "ბმული",
+  "list-archive-pop": "სია დაარქივების შემდეგ აღარ გამოჩნდება დაფაზე.",
+  "listArchivePopup-title": "დაარქივდეს სია?",
   "login-background-color": "შესვლის გვერდის ფონის ფერი",
   "problems": "პრობლემები",
   "rescue-card-description": "ბარათის შენახვამდე დახურვისას შენახვის შეხსენების ჩვენება შეუნახავი აღწერისთვის",

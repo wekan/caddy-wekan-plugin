@@ -1,4 +1,5 @@
 {
+  "archive-list": "ତାଲିକାକୁ ଅଭିଲେଖାଗାରକୁ ଘୁଞ୍ଚାନ୍ତୁ",
   "avatars": "ଅବତାର",
   "defaultdefault": "ଡିଫଲ୍ଟ",
   "export-csv": "CSV ରପ୍ତାନି କରନ୍ତୁ",
@@ -59,6 +60,8 @@
   "keyboard-shortcuts": "କୀବୋର୍ଡ୍ ସର୍ଟକଟ୍",
   "legal-privacy-draft": "WeKanର ଡ୍ରାଫ୍ଟରୁ ଆରମ୍ଭ କରନ୍ତୁ",
   "link": "ଲିଙ୍କ୍",
+  "list-archive-pop": "ଅଭିଲେଖାଗାର ପରେ ବୋର୍ଡରେ ତାଲିକା ଦୃଶ୍ୟମାନ ହେବ ନାହିଁ।",
+  "listArchivePopup-title": "ଅଭିଲେଖାଗାର ତାଲିକା?",
   "login-background-color": "ଲଗଇନ୍ ପୃଷ୍ଠାର ପୃଷ୍ଠଭୂମି ରଙ୍ଗ",
   "problems": "ସମସ୍ୟାଗୁଡ଼ିକ",
   "rescue-card-description": "ସଞ୍ଚିତ କାର୍ଡ ବର୍ଣ୍ଣନା ପାଇଁ ବନ୍ଦ ହେବା ପୂର୍ବରୁ ଉଦ୍ଧାର ସଂଳାପ ଦେଖାନ୍ତୁ",

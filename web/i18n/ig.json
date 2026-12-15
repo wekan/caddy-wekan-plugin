@@ -1,4 +1,5 @@
 {
+  "archive-list": "Bugharịa Ndepụta gaa na ebe nchekwa",
   "avatars": "Foto ndị profaịlụ",
   "defaultdefault": "Ọdabara",
   "export-csv": "Bupụ CSV",
@@ -59,6 +60,8 @@
   "keyboard-shortcuts": "Ụzọ mkpirisi ahụigodo",
   "legal-privacy-draft": "Malite na ndepụta WeKan",
   "link": "Njikọ",
+  "list-archive-pop": "Agaghị ahụ ndepụta n'elu bọọdụ ahụ ka edochara akwụkwọ.",
+  "listArchivePopup-title": "Ndepụta ebe nchekwa?",
   "login-background-color": "Agba ọdịnaya ibe nbanye",
   "problems": "Nsogbu",
   "rescue-card-description": "Gosi mkparịta ụka nnapụta tupu imechi maka nkọwa kaadị echekwara",

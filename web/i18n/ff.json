@@ -1,4 +1,5 @@
 {
+  "archive-list": "Eggin doggol e mooftirde",
   "avatars": "Nate kuutorooɓe",
   "defaultdefault": "Goowangol",
   "export-csv": "Yaltin CSV",
@@ -59,6 +60,8 @@
   "keyboard-shortcuts": "Laabi raɓɓinaaɗi tappirde",
   "legal-privacy-draft": "Fuɗɗo e daɗi WeKan",
   "link": "Ceŋorgal",
+  "list-archive-pop": "Doggol ngol yiytataako e alluwal ngal caggal egginde ngol e mooftirde.",
+  "listArchivePopup-title": "Eggin doggol e mooftirde?",
   "login-background-color": "Nate banndiiru hello jokkugol",
   "problems": "Caɗeele",
   "rescue-card-description": "Hollu yeewtere hisnugol hade uddude cifagol kartal ngal mooftaaka",

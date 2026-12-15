@@ -1,4 +1,5 @@
 {
+  "archive-list": "Isa lenane Polokelong",
   "avatars": "Diavatar",
   "defaultdefault": "Ya kamehla",
   "export-csv": "Ntsha CSV",
@@ -59,6 +60,8 @@
   "keyboard-shortcuts": "Dikgaoletso tsa keyboard",
   "legal-privacy-draft": "Qala ka moralo wa WeKan",
   "link": "Sehokelo",
+  "list-archive-pop": "Lenane le ke ke la bonahala botong kamora ho le isa polokelong.",
+  "listArchivePopup-title": "Isa lenane polokelong?",
   "login-background-color": "Mmala wa morao wa leqephe la ho kena",
   "problems": "Mathata",
   "rescue-card-description": "Bontsha puisano ya pholoso pele ho kwalwa ditlhaloso tsa karete tse sa bolokwang",

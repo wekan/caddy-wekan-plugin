@@ -1,4 +1,5 @@
 {
+  "archive-list": "העברת הרשימה לארכיון",
   "avatars": "תמונות ייצוגיות",
   "defaultdefault": "בררת מחדל",
   "export-csv": "ייצוא CSV",
@@ -59,6 +60,8 @@
   "keyboard-shortcuts": "קיצורי מקלדת",
   "legal-privacy-draft": "להתחיל מהטיוטה של WeKan",
   "link": "קישור",
+  "list-archive-pop": "הרשימה לא תופיע בלוח לאחר ההעברה לארכיון.",
+  "listArchivePopup-title": "להעביר את הרשימה לארכיון?",
   "login-background-color": "צבע הרקע של דף ההתחברות",
   "problems": "בעיות",
   "rescue-card-description": "להציג חלונית שחזור בטרם סגירה עבור תיאורי כרטיסים שלא נשמרו",

@@ -1,4 +1,5 @@
 {
+  "archive-list": "Sposta ła lista inte el archivio",
   "avatars": "Avatar",
   "defaultdefault": "Predefinìo",
   "export-csv": "Esporta CSV",
@@ -59,6 +60,8 @@
   "keyboard-shortcuts": "Scurtatoie de tastiera",
   "legal-privacy-draft": "Taca da ła bozza de WeKan",
   "link": "Cołegamento",
+  "list-archive-pop": "Ła lista no ła sarà pì vixibiłe sul quadro dopo che ła xe stà archivià.",
+  "listArchivePopup-title": "Archiviar ła lista?",
   "login-background-color": "Cołor de fondo de ła pàxena de acesso",
   "problems": "Problemi",
   "rescue-card-description": "Mostra ła fenestra de emergensa prima de sarar łe descrision de łe schede no salvà",

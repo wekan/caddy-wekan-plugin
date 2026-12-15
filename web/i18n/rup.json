@@ -1,4 +1,5 @@
 {
+  "archive-list": "Mutã lista tu arhivã",
   "avatars": "Avatari",
   "defaultdefault": "Predefinit",
   "export-csv": "Exportã CSV",
@@ -59,6 +60,8 @@
   "keyboard-shortcuts": "Scurtãturi di tastaturã",
   "legal-privacy-draft": "Ahiurhea di la ciorna a WeKan",
   "link": "Ligãturã",
+  "list-archive-pop": "Lista nu va s-veadã tu tabelã dupã arhivari.",
+  "listArchivePopup-title": "S-arhiveadzã lista?",
   "login-background-color": "Culoarea di fundal a peljii di intrari",
   "problems": "Probleme",
   "rescue-card-description": "Aspuni dialoglu di aveari nãinti di ncljideari trã discriirli di cartã tsi nu suntu avigljati",

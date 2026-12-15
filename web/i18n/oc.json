@@ -1,4 +1,5 @@
 {
+  "archive-list": "Archivar la tièra",
   "avatars": "Imatges dels perfils",
   "defaultdefault": "Per defaut",
   "export-csv": "Exportar en CSV",
@@ -59,6 +60,8 @@
   "keyboard-shortcuts": "Drecs de clavièr",
   "legal-privacy-draft": "Començar a partir del borrolhon de WeKan",
   "link": "Ligar",
+  "list-archive-pop": "La lista serà pas visibla sul tablèu après l’archivatge.",
+  "listArchivePopup-title": "Archivar la lista?",
   "login-background-color": "Color de fons de la pagina de connexion",
   "problems": "Problèmas",
   "rescue-card-description": "Mostrar lo dialòg de recuperacion abans de tampar las descripcions de carta pas enregistradas",

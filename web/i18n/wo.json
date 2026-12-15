@@ -1,4 +1,5 @@
 {
+  "archive-list": "Yóbbu Limu bi ci Àrsiw bi",
   "avatars": "Avatar yi",
   "defaultdefault": "Ñakk ndigal",
   "export-csv": "Génne CSV",
@@ -59,6 +60,8 @@
   "keyboard-shortcuts": "Yooni gaaw yu klawiye",
   "legal-privacy-draft": "Tàmbalee ci bindu WeKan",
   "link": "Lëkkalekaay",
+  "list-archive-pop": "Limu bi du feeñ ci tablo bi gannaaw bi ñu ko yóbboo ci àrsiw bi.",
+  "listArchivePopup-title": "Yóbbu limu bi ci àrsiw bi?",
   "login-background-color": "Melokaanu gannaaw xëtu duggu",
   "problems": "Jafe-jafe yi",
   "rescue-card-description": "Wone palanteeru wallu bala tëj bu leeralu karta bi dencuwul",

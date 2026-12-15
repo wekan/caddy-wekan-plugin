@@ -1,4 +1,5 @@
 {
+  "archive-list": "Færa lista í safn",
   "avatars": "Notandamyndir",
   "defaultdefault": "Sjálfgefið",
   "export-csv": "Flytja út CSV",
@@ -59,6 +60,8 @@
   "keyboard-shortcuts": "Flýtilyklar",
   "legal-privacy-draft": "Byrja á drögum WeKan",
   "link": "Tengill",
+  "list-archive-pop": "Listinn verður ekki sýnilegur á töflunni eftir að hann er færður í safn.",
+  "listArchivePopup-title": "Færa lista í safn?",
   "login-background-color": "Bakgrunnslitur innskráningarsíðu",
   "problems": "Vandamál",
   "rescue-card-description": "Sýna björgunarglugga áður en óvistuðum spjaldslýsingum er lokað",

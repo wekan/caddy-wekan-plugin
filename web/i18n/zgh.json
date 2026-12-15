@@ -1,4 +1,5 @@
 {
+  "archive-list": "ⵙⵎⵓⵜⵜⵉ ⵜⴰⵍⴳⴰⵎⵜ ⵖⵔ ⴰⵔⵛⵉⴼ",
   "avatars": "ⵜⵉⵎⴻⵔⵖⵉⵡⵉⵏ",
   "defaultdefault": "ⵙ ⵓⵡⵏⵓⵍ",
   "export-csv": "ⵙⵙⵓⴼⵖ CSV",
@@ -59,6 +60,8 @@
   "keyboard-shortcuts": "ⵉⵙⵓⵏⴰⴼ ⵏ ⵜⵏⴰⵙⵜ",
   "legal-privacy-draft": "ⵙⵙⵏⵜⵉ ⵙⴳ ⵓⵙⴰⴳⵎ ⵏ WeKan",
   "link": "ⴰⵙⵖⵏ",
+  "list-archive-pop": "ⵜⴰⵍⴳⴰⵎⵜ ⵓⵔ ⵔⴰ ⵜⵜⵓⵙⴽⴰⵏ ⴳ ⵜⴰⴼⵍⵡⵉⵜ ⴷⴼⴼⵉⵔ ⵏ ⵓⵙⵎⵓⵜⵜⵉ ⵖⵔ ⴰⵔⵛⵉⴼ.",
+  "listArchivePopup-title": "ⵙⵎⵓⵜⵜⵉ ⵜⴰⵍⴳⴰⵎⵜ ⵖⵔ ⴰⵔⵛⵉⴼ?",
   "login-background-color": "ⴰⵍⵓⵏ ⵏ ⵓⵙⵏⵓⴱⴳ ⵏ ⵜⴰⵙⵏⴰ ⵏ ⵓⴽⵛⵎ",
   "problems": "ⵉⵎⵓⴽⵔⵉⵙⵏ",
   "rescue-card-description": "ⵙⵙⴽⵏ ⴰⵎⵙⴰⵡⴰⵍ ⵏ ⵓⵙⵙⵓⴽⵏ ⴷⴰⵜ ⴰⴷ ⵜⵔⴳⵍⴷ ⴰⴳⵍⴰⵎ ⵏ ⵜⴽⴰⵕⴹⴰ ⵓⵔⵜⴰ ⵉⵜⵜⵡⴰⵃⴹⴰ",

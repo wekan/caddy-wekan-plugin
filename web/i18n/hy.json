@@ -1,4 +1,5 @@
 {
+  "archive-list": "Ցուցակը տեղափոխել արխիվ",
   "avatars": "Ավատարներ",
   "defaultdefault": "Կանխադրված",
   "export-csv": "Արտահանել CSV",
@@ -59,6 +60,8 @@
   "keyboard-shortcuts": "Ստեղնաշարի դյուրանցումներ",
   "legal-privacy-draft": "Սկսել WeKan-ի սևագրից",
   "link": "Հղում",
+  "list-archive-pop": "Արխիվացումից հետո ցուցակը տեսանելի չի լինի գրատախտակին:",
+  "listArchivePopup-title": "Արխիվացնե՞լ ցանկը",
   "login-background-color": "Մուտքի էջի ֆոնի գույնը",
   "problems": "Խնդիրներ",
   "rescue-card-description": "Ցույց տալ փրկարարական երկխոսությունը փակելուց առաջ՝ չպահված քարտերի նկարագրությունների համար",

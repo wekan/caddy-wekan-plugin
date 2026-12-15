@@ -1,4 +1,5 @@
 {
+  "archive-list": "सूची केँ संग्रहमे पठाउ",
   "avatars": "अवतार",
   "defaultdefault": "पूर्वनिर्धारित",
   "export-csv": "CSV निर्यात करू",
@@ -59,6 +60,8 @@
   "keyboard-shortcuts": "कुंजीपटल शॉर्टकट",
   "legal-privacy-draft": "WeKanक मसौदासँ शुरू करू",
   "link": "लिंक",
+  "list-archive-pop": "सूची संग्रहित कएला बाद बोर्ड पर नहि देखाएत।",
+  "listArchivePopup-title": "सूची संग्रहित करू?",
   "login-background-color": "लॉगिन पृष्ठक पृष्ठभूमि रंग",
   "problems": "समस्या",
   "rescue-card-description": "नहि सहेजल कार्ड विवरण बन्द करबाक पहिने बचाव संवाद देखाउ",

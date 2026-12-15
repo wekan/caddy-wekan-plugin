@@ -1,4 +1,5 @@
 {
+  "archive-list": "Списока архива куҫарас",
   "avatars": "Аватарсем",
   "defaultdefault": "Тӗп",
   "export-csv": "CSV экспортлас",
@@ -59,6 +60,8 @@
   "keyboard-shortcuts": "Клавиатура кӗске ҫулӗсем",
   "legal-privacy-draft": "WeKan черновикĕнчен пуçламалла",
   "link": "Ҫыхӑну",
+  "list-archive-pop": "Списока архива куҫарнӑ хыҫҫӑн вӑл хӑмара курӑнмасть.",
+  "listArchivePopup-title": "Списока архива куҫарас-и?",
   "login-background-color": "Кĕрес страницăн фон тĕсĕ",
   "problems": "Проблемӑсем",
   "rescue-card-description": "Упраман карточка ӑнлантарӑвӗпе хупас умӗн ҫӑлас диалога кӑтартас",

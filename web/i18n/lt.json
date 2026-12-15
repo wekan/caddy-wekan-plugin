@@ -1,4 +1,5 @@
 {
+  "archive-list": "Perkelti sąrašą į archyvą",
   "avatars": "Avatarai",
   "defaultdefault": "Numatytoji",
   "export-csv": "Eksportuoti CSV",
@@ -59,6 +60,8 @@
   "keyboard-shortcuts": "Spartieji klavišai",
   "legal-privacy-draft": "Pradėti nuo WeKan juodraščio",
   "link": "Nuoroda",
+  "list-archive-pop": "Po archyvavimo sąrašas nebus matomas lentoje.",
+  "listArchivePopup-title": "Archyvų sąrašas?",
   "login-background-color": "Prisijungimo puslapio fono spalva",
   "problems": "Problemos",
   "rescue-card-description": "Prieš uždarydami, parodykite neišsaugotų kortelių aprašų atkūrimo dialogą",

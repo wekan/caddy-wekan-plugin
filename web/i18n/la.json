@@ -1,4 +1,5 @@
 {
+  "archive-list": "Transfer indicem in archivum",
   "avatars": "Imagines usorum",
   "defaultdefault": "Praedefinitum",
   "export-csv": "Exporta CSV",
@@ -59,6 +60,8 @@
   "keyboard-shortcuts": "Compendia claviaturae",
   "legal-privacy-draft": "Incipe a schemate WeKan",
   "link": "Nexus",
+  "list-archive-pop": "Index in tabula non apparebit postquam in archivum translatus est.",
+  "listArchivePopup-title": "Transferre indicem in archivum?",
   "login-background-color": "Color fundi paginae ingressus",
   "problems": "Problemata",
   "rescue-card-description": "Monstra dialogum recuperationis ante clausuram si descriptiones chartarum non servatae sunt",

@@ -1,4 +1,5 @@
 {
+  "archive-list": "Archiver la liste",
   "avatars": "Images des profils",
   "defaultdefault": "Défaut",
   "export-csv": "Exporter en CSV",
@@ -59,6 +60,8 @@
   "keyboard-shortcuts": "Raccourcis clavier",
   "legal-privacy-draft": "Partir du brouillon de WeKan",
   "link": "Lien",
+  "list-archive-pop": "La liste ne sera pas visible sur le tableau après archivage.",
+  "listArchivePopup-title": "Archiver la liste ?",
   "login-background-color": "Couleur d'arrière-plan de la page de connexion",
   "problems": "Problèmes",
   "rescue-card-description": "Afficher le dialogue de sauvegarde avant de fermer les descriptions de carte  en cours de modification",

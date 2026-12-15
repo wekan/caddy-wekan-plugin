@@ -1,4 +1,5 @@
 {
+  "archive-list": "تىزىملىكنى ئارخىپقا يۆتكەڭ",
   "avatars": "ئاۋاتارلار",
   "defaultdefault": "سۈكۈتتىكى",
   "export-csv": "CSV ئېكسپورت قىلىش",
@@ -59,6 +60,8 @@
   "keyboard-shortcuts": "كۇنۇپكا تاختىسى تېزلەتمىسى",
   "legal-privacy-draft": "WeKan لايىھەسىدىن باشلاش",
   "link": "ئۇلىنىش",
+  "list-archive-pop": "ئارخىپ تۇرغۇزۇلغاندىن كېيىن تاختايدا تىزىملىك ​​كۆرۈنمەيدۇ.",
+  "listArchivePopup-title": "ئارخىپ تىزىملىكى؟",
   "login-background-color": "كىرىش بېتىنىڭ تەگلىك رەڭگى",
   "problems": "مەسىلىلەر",
   "rescue-card-description": "ساقلانمىغان كارتا چۈشەندۈرۈشىنى تاقاشتىن بۇرۇن قۇتقۇزۇش دىئالوگىنى كۆرسىتىڭ",

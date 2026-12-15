@@ -1,4 +1,5 @@
 {
+  "archive-list": "Исемлекте архивҡа күсерергә",
   "avatars": "Аватарҙар",
   "defaultdefault": "Килешелгән",
   "export-csv": "CSV экспортлау",
@@ -59,6 +60,8 @@
   "keyboard-shortcuts": "Клавиатура ҡыҫҡартыуҙары",
   "legal-privacy-draft": "WeKan ҡараламаһынан башларға",
   "link": "Һылтанма",
+  "list-archive-pop": "Архивҡа күсергәндән һуң исемлек таҡтала күренмәйәсәк.",
+  "listArchivePopup-title": "Исемлекте архивҡа күсерергәме?",
   "login-background-color": "Керү битенең фон төсө",
   "problems": "Мәсьәләләр",
   "rescue-card-description": "Һаҡланмаған карточка тасуирламаһын ябыр алдынан ҡотҡарыу диалогын күрһәтергә",

@@ -1,4 +1,5 @@
 {
+  "archive-list": "將清單封存",
   "avatars": "大頭照",
   "defaultdefault": "預設值",
   "export-csv": "匯出 CSV",
@@ -59,6 +60,8 @@
   "keyboard-shortcuts": "鍵盤快捷鍵",
   "legal-privacy-draft": "從 WeKan 草稿開始",
   "link": "連結",
+  "list-archive-pop": "封存後，將不會在看板上看到清單。",
+  "listArchivePopup-title": "封存清單？",
   "login-background-color": "登入頁面背景顏色",
   "problems": "問題",
   "rescue-card-description": "在關閉之前顯示救援對話方塊以取得未儲存的卡片描述",

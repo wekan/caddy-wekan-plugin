@@ -1,4 +1,5 @@
 {
+  "archive-list": "Archivar esta lista",
   "avatars": "Avatares",
   "defaultdefault": "Por defecto",
   "export-csv": "Esportar CSV",
@@ -59,6 +60,8 @@
   "keyboard-shortcuts": "Atajos de teclado",
   "legal-privacy-draft": "Entamar dende'l borrador de WeKan",
   "link": "Enlace",
+  "list-archive-pop": "La lista nun va vese nel tablero dempués d'archivala.",
+  "listArchivePopup-title": "¿Archivar la lista?",
   "login-background-color": "Color de fondu de la páxina d'aniciu de sesión",
   "problems": "Problemes",
   "rescue-card-description": "Mostrar un diálogu de recuperación enantes de zarrar si hai descripciones de tarxetes ensin guardar",

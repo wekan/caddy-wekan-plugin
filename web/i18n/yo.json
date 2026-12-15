@@ -1,4 +1,5 @@
 {
+  "archive-list": "Gbe Akojọ si Ibi ipamọ",
   "avatars": "Awọn afata",
   "defaultdefault": "Aiyipada",
   "export-csv": "Okeere CSV",
@@ -59,6 +60,8 @@
   "keyboard-shortcuts": "Awọn ọna abuja keyboard",
   "legal-privacy-draft": "Bẹ̀rẹ̀ láti inú àkọ̀sílẹ̀ WeKan",
   "link": "Ọna asopọ",
+  "list-archive-pop": "Akojọ kii yoo han lori igbimọ lẹhin fifipamọ.",
+  "listArchivePopup-title": "Akojọ Ile ifipamọ?",
   "login-background-color": "Àwọ̀ ẹ̀yìn ojú-ìwé ìwọlé",
   "problems": "Àwọn ìṣòro",
   "rescue-card-description": "Ṣafihan ijiroro igbala ṣaaju pipade fun awọn apejuwe kaadi ti ko fipamọ",

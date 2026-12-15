@@ -1,4 +1,5 @@
 {
+  "archive-list": "Jana urutonde mu bubiko",
   "avatars": "Amashusho y'abakoresha",
   "defaultdefault": "Ibisanzwe",
   "export-csv": "Sohora CSV",
@@ -59,6 +60,8 @@
   "keyboard-shortcuts": "Inzira ngufi za klavye",
   "legal-privacy-draft": "Tangura n'igishushanyo ca WeKan",
   "link": "Ihuza",
+  "list-archive-pop": "Urutonde ntiruzoboneka ku capa rumaze kujanywa mu bubiko.",
+  "listArchivePopup-title": "Jana urutonde mu bubiko?",
   "login-background-color": "Ibara ry'inyuma y'urupapuro rwo kwinjira",
   "problems": "Ingorane",
   "rescue-card-description": "Erekana ikiganiro co gutabara imbere yo kwugara insiguro z'ikarata zitabitswe",

@@ -5743,6 +5743,30 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     var w = document.querySelector('.js-pop-over .js-toggle-watch-list');
     if (w) w.textContent = menuList.dataset.watching ? w.dataset.unwatch : w.dataset.watch;
   });
+  up.on('click', '.js-pop-over .js-close-list', function (event) {
+    event.preventDefault();
+    if (!menuList) return;
+    var listId = menuList.dataset.list;
+    openPopOver('list-archive');
+    var form = document.querySelector('.js-pop-over .js-list-archive-form');
+    if (form) form.action = form.dataset.listBase + encodeURIComponent(listId) + '/archive';
+  });
+  up.on('submit', '.js-list-archive-form', function (event, form) {
+    event.preventDefault();
+    var button = form.querySelector('button');
+    var error = form.querySelector('[role=alert]');
+    button.disabled = true;
+    error.hidden = true;
+    fetch(form.action, { method: 'POST', credentials: 'same-origin', body: new URLSearchParams(new FormData(form)) })
+      .then(function (response) {
+        if (!response.ok) throw new Error('List archive failed');
+        closePopOvers();
+        return up.reload('.board-wrapper');
+      }).catch(function () {
+        button.disabled = false;
+        error.hidden = false;
+      });
+  });
   // listBody.jade's "+ Add card" under the list: the composer at the bottom.
   up.on('click', '.js-list a.open-minicard-composer', function (event, el) {
     event.preventDefault();

@@ -1,4 +1,5 @@
 {
+  "archive-list": "Emongu'e ysaja Ñongatupyre-pe",
   "avatars": "Ava ra'anga kuéra",
   "defaultdefault": "Ypykue",
   "export-csv": "Emosẽ CSV",
@@ -59,6 +60,8 @@
   "keyboard-shortcuts": "Teclado mbopya'e",
   "legal-privacy-draft": "Eñepyrũ WeKan borrador guive",
   "link": "Juajuha",
+  "list-archive-pop": "Ysaja ndojehechamo'ãi peteĩchápe oñeñongatu rire.",
+  "listArchivePopup-title": "Emongu'épa ysaja Ñongatupyre-pe?",
   "login-background-color": "Tetãguáva rapykuere kuatiarogue ñemoñe'ẽ",
   "problems": "Apañuãi kuéra",
   "rescue-card-description": "Ehechauka ñepytyvõ ñomongeta emboty mboyve kuatia'i ñemyesakã oñeñongatu'ỹva",

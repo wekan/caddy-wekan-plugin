@@ -1,4 +1,5 @@
 {
+  "archive-list": "Tosoya na Lisi ki na iVola ni Maroroi",
   "avatars": "iYaloyalo ni vakayagataka",
   "defaultdefault": "Kena tudei",
   "export-csv": "Vakau yani na CSV",
@@ -59,6 +60,8 @@
   "keyboard-shortcuts": "Sala lekaleka ni papa ni taipa",
   "legal-privacy-draft": "Tekivu mai na ivakatagedegede ni WeKan",
   "link": "Isema",
+  "list-archive-pop": "Ena sega ni laurai na lisi ena vola ni oti na maroroi.",
+  "listArchivePopup-title": "Maroroya na Lisi?",
   "login-background-color": "Roka ni muri ni peji ni curu",
   "problems": "Leqa",
   "rescue-card-description": "Vakaraitaka na veivosaki ni veivakabulai ni bera ni sogo na ivakamacala ni kadi sega ni maroroi",

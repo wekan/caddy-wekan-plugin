@@ -1,4 +1,5 @@
 {
+  "archive-list": "ලැයිස්තුව සංරක්ෂිතයට ගෙන යන්න",
   "avatars": "අවතාර",
   "defaultdefault": "පෙරනිමි",
   "export-csv": "CSV නිර්යාත කරන්න",
@@ -59,6 +60,8 @@
   "keyboard-shortcuts": "යතුරුපුවරු කෙටිමං",
   "legal-privacy-draft": "WeKan කෙටුම්පතෙන් අරඹන්න",
   "link": "සබැඳිය",
+  "list-archive-pop": "සංරක්ෂණය කළ පසු ලැයිස්තුව පුවරුවේ නොපෙනේ.",
+  "listArchivePopup-title": "ලැයිස්තුව සංරක්ෂණය කරන්නද?",
   "login-background-color": "පිවිසුම් පිටුවේ පසුබිම් වර්ණය",
   "problems": "ගැටලු",
   "rescue-card-description": "සුරැකී නැති කාඩ්පත් විස්තරයක් වසා දැමීමට පෙර ගලවා ගැනීමේ සංවාදය පෙන්වන්න",

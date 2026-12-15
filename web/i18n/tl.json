@@ -1,4 +1,5 @@
 {
+  "archive-list": "Ilipat listahan sa Arkibo",
   "avatars": "Mga avatar",
   "defaultdefault": "Paunang-takda",
   "export-csv": "I-export ang CSV",
@@ -59,6 +60,8 @@
   "keyboard-shortcuts": "Keypisara shortcuts",
   "legal-privacy-draft": "Magsimula sa draft ng WeKan",
   "link": "Ugnay",
+  "list-archive-pop": "listahan ay hindi maging nakikita sa the pisara pagkatapos archiving.",
+  "listArchivePopup-title": "Arkibo listahan?",
   "login-background-color": "Kulay ng background ng pahina ng pag-login",
   "problems": "Mga problema",
   "rescue-card-description": "Ipakita rescue dialogue bago closing para sa unsaved kard descriptions",

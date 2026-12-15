@@ -1,4 +1,5 @@
 {
+  "archive-list": "सूचीलाई अभिलेखमा सार्नुहोस्",
   "avatars": "अवतारहरू",
   "defaultdefault": "पूर्वनिर्धारित",
   "export-csv": "CSV निर्यात गर्नुहोस्",
@@ -59,6 +60,8 @@
   "keyboard-shortcuts": "किबोर्ड सर्टकटहरू",
   "legal-privacy-draft": "WeKan को मस्यौदाबाट सुरु गर्नुहोस्",
   "link": "लिङ्क",
+  "list-archive-pop": "अभिलेखमा सारेपछि सूची बोर्डमा देखिनेछैन।",
+  "listArchivePopup-title": "सूची अभिलेखमा सार्ने?",
   "login-background-color": "लगइन पृष्ठको पृष्ठभूमि रङ",
   "problems": "समस्याहरू",
   "rescue-card-description": "सुरक्षित नभएको कार्ड विवरण बन्द गर्नुअघि उद्धार संवाद देखाउनुहोस्",

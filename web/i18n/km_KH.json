@@ -1,4 +1,5 @@
 {
+  "archive-list": "ផ្លាស់ទីបញ្ជីទៅប័ណ្ណសារ",
   "avatars": "រូបតំណាង",
   "defaultdefault": "លំនាំដើម",
   "export-csv": "នាំចេញ CSV",
@@ -59,6 +60,8 @@
   "keyboard-shortcuts": "ផ្លូវកាត់ក្តារចុច",
   "legal-privacy-draft": "ចាប់ផ្ដើមពីសេចក្ដីព្រាងរបស់ WeKan",
   "link": "តំណភ្ជាប់",
+  "list-archive-pop": "បញ្ជីនឹងមិនអាចមើលឃើញនៅលើក្តារបន្ទាប់ពីទុកក្នុងប័ណ្ណសារ។",
+  "listArchivePopup-title": "បញ្ជីប័ណ្ណសារ?",
   "login-background-color": "ពណ៌ផ្ទៃខាងក្រោយនៃទំព័រចូល",
   "problems": "បញ្ហា",
   "rescue-card-description": "បង្ហាញការសន្ទនាសង្គ្រោះ មុនពេលបិទសម្រាប់ការពិពណ៌នាកាតដែលមិនបានរក្សាទុក",

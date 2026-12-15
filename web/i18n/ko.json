@@ -1,4 +1,5 @@
 {
+  "archive-list": "목록을 저장소로 이동",
   "avatars": "아바타",
   "defaultdefault": "기본",
   "export-csv": "CSV 내보내기",
@@ -59,6 +60,8 @@
   "keyboard-shortcuts": "키보드 단축키",
   "legal-privacy-draft": "WeKan 초안으로 시작",
   "link": "링크",
+  "list-archive-pop": "목록을 보관하면 보드에 표시되지 않습니다.",
+  "listArchivePopup-title": "목록을 보관하시겠습니까?",
   "login-background-color": "로그인 페이지 배경색",
   "problems": "문제",
   "rescue-card-description": "저장하지 않은 카드 설명이 있으면 닫기 전에 확인 창 표시",

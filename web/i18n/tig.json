@@ -1,4 +1,5 @@
 {
+  "archive-list": "ዝርዝር ናብ መዕቀቢ ውሰድ",
   "avatars": "ተምሳላት መንነት",
   "defaultdefault": "ነባሪ",
   "export-csv": "CSV አግዕዞ",
@@ -59,6 +60,8 @@
   "keyboard-shortcuts": "ኣሕጽሮተ መፍትሕ ሰሌዳ",
   "legal-privacy-draft": "እብ ንድፍ WeKan አብዲ",
   "link": "መራኸቢ",
+  "list-archive-pop": "ዝርዝር ናብ መዕቀቢ ድሕሪ ምውሳዱ ኣብ ምዱድ ኣይርአን።",
+  "listArchivePopup-title": "ዝርዝር ናብ መዕቀቢ ይውሰድ?",
   "login-background-color": "ሕብር ለሀላ ገጽ ምእታው",
   "problems": "መሻክል",
   "rescue-card-description": "ዘይተዓቀበ ዋስፎ ወረቀት ካርድ ቅድሚ ምዕጻው መድሓኒ መዛረቢ ኣርኢ",

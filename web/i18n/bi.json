@@ -1,4 +1,5 @@
 {
+  "archive-list": "Movem Lis long Akaev",
   "avatars": "Ol pikja blong profael",
   "defaultdefault": "Stamba",
   "export-csv": "Ekspotem CSV",
@@ -59,6 +60,8 @@
   "keyboard-shortcuts": "Ol sotkat blong kibod",
   "legal-privacy-draft": "Statem long draf blong WeKan",
   "link": "Link blong joenem",
+  "list-archive-pop": "Bae yu no save luk lis long bod afta yu akaevem.",
+  "listArchivePopup-title": "Akaev Lis?",
   "login-background-color": "Kala blong baksaed blong pej blong login",
   "problems": "Ol problem",
   "rescue-card-description": "Soemaot daelog blong sevem bifo yu klosem ol diskripsen blong kad we yu no sevem yet",

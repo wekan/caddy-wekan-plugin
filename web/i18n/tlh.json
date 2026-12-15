@@ -1,4 +1,5 @@
 {
+  "archive-list": "tetlh polmeH DaqDaq vIHmoH",
   "avatars": "nechmey",
   "defaultdefault": "motlh",
   "export-csv": "CSV yIngeH",
@@ -59,6 +60,8 @@
   "keyboard-shortcuts": "Qu' nom ta'meH nItlh 'echlet ra'mey",
   "legal-privacy-draft": "WeKan nab wa'DIch yItaghmoH",
   "link": "rarwI'",
+  "list-archive-pop": "polmeH DaqDaq vIHmoHlu'DI', raSDaq tetlh 'anglu'be'.",
+  "listArchivePopup-title": "tetlh polmeH DaqDaq vIHmoH'a'?",
   "login-background-color": "ghoS ngaSbogh Dochmey beQ tlhej",
   "problems": "Qaghmey",
   "rescue-card-description": "'echletHom DelmeH De' polbe'lu'chugh, SoQmoHpa' polmeH QIn yI'ang",

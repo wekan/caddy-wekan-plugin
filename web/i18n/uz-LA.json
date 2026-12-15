@@ -1,4 +1,5 @@
 {
+  "archive-list": "Roʻyxatni arxivga oʻtkazish",
   "avatars": "Avatarlar",
   "defaultdefault": "Standart",
   "export-csv": "CSV eksport qilish",
@@ -59,6 +60,8 @@
   "keyboard-shortcuts": "Klaviatura yorliqlari",
   "legal-privacy-draft": "WeKan qoralamasidan boshlash",
   "link": "Havola",
+  "list-archive-pop": "Arxivlangandan so'ng ro'yxat doskada ko'rinmaydi.",
+  "listArchivePopup-title": "Arxiv roʻyxati?",
   "login-background-color": "Kirish sahifasining fon rangi",
   "problems": "Muammolar",
   "rescue-card-description": "Saqlanmagan karta tavsiflarini yopishdan oldin qutqaruv dialogini ko'rsating",

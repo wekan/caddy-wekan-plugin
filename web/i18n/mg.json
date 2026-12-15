@@ -1,4 +1,5 @@
 {
+  "archive-list": "Alefaso any amin'ny arisiva ny lisitra",
   "avatars": "Sarin'ny mpampiasa",
   "defaultdefault": "Takalotra",
   "export-csv": "Hamoaka CSV",
@@ -59,6 +60,8 @@
   "keyboard-shortcuts": "Hitsin-dàlana fitendry",
   "legal-privacy-draft": "Atombohy amin'ny drafitry ny WeKan",
   "link": "Rohy",
+  "list-archive-pop": "Tsy ho hita eo amin'ny solaitra ny lisitra rehefa alefa any amin'ny arisiva.",
+  "listArchivePopup-title": "Alefa any amin'ny arisiva ny lisitra?",
   "login-background-color": "Loko aoriana ny pejy fidirana",
   "problems": "Olana",
   "rescue-card-description": "Asehoy ny dinika famonjena alohan'ny hanakatonana famaritana karatra tsy voatahiry",

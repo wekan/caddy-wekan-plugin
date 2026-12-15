@@ -1,4 +1,5 @@
 {
+  "archive-list": "将列表移至存档",
   "avatars": "头像",
   "defaultdefault": "默认",
   "export-csv": "导出 CSV",
@@ -59,6 +60,8 @@
   "keyboard-shortcuts": "键盘快捷键",
   "legal-privacy-draft": "从 WeKan 草稿开始",
   "link": "关联",
+  "list-archive-pop": "存档后，列表在板上将不可见。",
+  "listArchivePopup-title": "存档列表？",
   "login-background-color": "登录页面背景颜色",
   "problems": "问题",
   "rescue-card-description": "关闭前，为未保存的卡片描述显示挽救对话框",

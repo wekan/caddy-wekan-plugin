@@ -1,4 +1,5 @@
 {
+  "archive-list": "Hamisha Orodha kwenye Kumbukumbu",
   "avatars": "Avatar",
   "defaultdefault": "Chaguomsingi",
   "export-csv": "Hamisha CSV",
@@ -59,6 +60,8 @@
   "keyboard-shortcuts": "Njia za mkato za kibodi",
   "legal-privacy-draft": "Anza na rasimu ya WeKan",
   "link": "Kiungo",
+  "list-archive-pop": "Orodha haitaonekana kwenye ubao baada ya kuhifadhi kwenye kumbukumbu.",
+  "listArchivePopup-title": "Ungependa kuhifadhi Orodha?",
   "login-background-color": "Rangi ya mandharinyuma ya ukurasa wa kuingia",
   "problems": "Matatizo",
   "rescue-card-description": "Onyesha mazungumzo ya uokoaji kabla ya kufunga kwa maelezo ya kadi ambayo hayajahifadhiwa",

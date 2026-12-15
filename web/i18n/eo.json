@@ -1,4 +1,5 @@
 {
+  "archive-list": "Movi liston al Arkivo",
   "avatars": "Avataroj",
   "defaultdefault": "Defaŭlto",
   "export-csv": "Eksporti CSV",
@@ -59,6 +60,8 @@
   "keyboard-shortcuts": "Klavaraj fulmoklavoj",
   "legal-privacy-draft": "Komenci de la malneto de WeKan",
   "link": "Ligilo",
+  "list-archive-pop": "La listo ne estos videbla en la tabulo post arkivado.",
+  "listArchivePopup-title": "Ĉu arkivi liston?",
   "login-background-color": "Fonkoloro de la ensaluta paĝo",
   "problems": "Problemoj",
   "rescue-card-description": "Montri savdialogon antaŭ fermo por nekonservitaj kartaj priskriboj",

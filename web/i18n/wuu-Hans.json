@@ -1,4 +1,5 @@
 {
+  "archive-list": "拿列表移到归档里向",
   "avatars": "头像",
   "defaultdefault": "默认",
   "export-csv": "导出 CSV",
@@ -59,6 +60,8 @@
   "keyboard-shortcuts": "键盘快捷键",
   "legal-privacy-draft": "从 WeKan 草稿开始",
   "link": "关联",
+  "list-archive-pop": "列表归档以后，勒看板浪就看勿见伊仔。",
+  "listArchivePopup-title": "要拿列表归档伐？",
   "login-background-color": "登录页面背景颜色",
   "problems": "问题",
   "rescue-card-description": "卡片描述还朆保存个辰光，关闭以前显示挽回修改个对话框",

@@ -1,4 +1,5 @@
 {
+  "archive-list": "מאַך רשימה צו אַרטשיווע",
   "avatars": "אַוואַטאַרס",
   "defaultdefault": "פעליקייַט",
   "export-csv": "עקספּאָרטירן CSV",
@@ -59,6 +60,8 @@
   "keyboard-shortcuts": "קלאַוויאַטור דורכוועג",
   "legal-privacy-draft": "אָנהייבן פֿון WeKan־ס אָנוואַרף",
   "link": "לינק",
+  "list-archive-pop": "רשימה וועט ניט זיין קענטיק אויף די ברעט נאָך אַרקייווינג.",
+  "listArchivePopup-title": "ארכיוו ליסטע?",
   "login-background-color": "הינטערגרונט קאָליר פון אַרייַנלאָגירן בלאַט",
   "problems": "פּראָבלעמען",
   "rescue-card-description": "ווייַז ראַטעווען דיאַלאָג איידער קלאָוזינג פֿאַר אַנסאַוועד קאָרט דיסקריפּשאַנז",

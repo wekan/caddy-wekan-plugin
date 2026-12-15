@@ -1,4 +1,5 @@
 {
+  "archive-list": "Hambisa uLuhlu kwindawo yokugcina",
   "avatars": "Ii-avatars",
   "defaultdefault": "Ukuhlala kukho",
   "export-csv": "Thumela i-CSV ngaphandle",
@@ -59,6 +60,8 @@
   "keyboard-shortcuts": "Iindlela ezimfutshane zekhibhodi",
   "legal-privacy-draft": "Qala ngoyilo lwe-WeKan",
   "link": "Ikhonkco",
+  "list-archive-pop": "Uluhlu aluyi kubonakala ebhodini emva kogcino.",
+  "listArchivePopup-title": "Uluhlu olugciniweyo?",
   "login-background-color": "Umbala wangasemva wephepha lokungena",
   "problems": "Iingxaki",
   "rescue-card-description": "Bonisa incoko yokuhlangula phambi kokuba uvale iinkcazelo zekhadi ezingagcinwanga",

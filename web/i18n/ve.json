@@ -1,4 +1,5 @@
 {
+  "archive-list": "Isa mutevhe fhethu ha u vhulunga",
   "avatars": "Avatar",
   "defaultdefault": "Ya u thoma",
   "export-csv": "Bvisela CSV nnḓa",
@@ -59,6 +60,8 @@
   "keyboard-shortcuts": "Nḓila pfufhi dza khibodo",
   "legal-privacy-draft": "Thoma nga tshivhumbeo tsha WeKan",
   "link": "Vhuṱumani",
+  "list-archive-pop": "Mutevhe a u tsha ḓo vhonala kha bodo ya Kanban musi wo vhulungwa.",
+  "listArchivePopup-title": "Isa mutevhe fhethu ha u vhulunga?",
   "login-background-color": "Muvhala wa murahu wa siaṱari ḽa u dzhena",
   "problems": "Vhuleme",
   "rescue-card-description": "Sumbedza fasiṱere ya u tshidza ṱhaluso dza makhadi dzi sa athu vhulungwa phanḓa ha u vala",

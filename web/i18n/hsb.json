@@ -1,4 +1,5 @@
 {
+  "archive-list": "Lisćinu do archiwa přesunyć",
   "avatars": "Awatary",
   "defaultdefault": "Standard",
   "export-csv": "CSV eksportować",
@@ -59,6 +60,8 @@
   "keyboard-shortcuts": "Tastowe skrótšenki",
   "legal-privacy-draft": "Z naćiska WeKan započeć",
   "link": "Wotkaz",
+  "list-archive-pop": "Po archiwowanju njebudźe lisćina na tafli widźomna.",
+  "listArchivePopup-title": "Lisćinu archiwować?",
   "login-background-color": "Pozadkowa barba přizjewjenskeje strony",
   "problems": "Problemy",
   "rescue-card-description": "Před začinjenjom wuchowanski dialog za njeskładowane wopisanja kartow pokazać",

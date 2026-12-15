@@ -1,4 +1,5 @@
 {
+  "archive-list": "Verplaats Lijst naar Archief",
   "avatars": "Afbeeldingen van profielen",
   "defaultdefault": "Standaard",
   "export-csv": "CSV exporteren",
@@ -59,6 +60,8 @@
   "keyboard-shortcuts": "Toetsenbord snelkoppelingen",
   "legal-privacy-draft": "Beginnen met het concept van WeKan",
   "link": "Koppeling",
+  "list-archive-pop": "Lijst is na archivering niet meer zichtbaar op het bord.",
+  "listArchivePopup-title": "Lijst Archiveren?",
   "login-background-color": "Achtergrondkleur aanmeldpagina",
   "problems": "Problemen",
   "rescue-card-description": "Toon waarschuwingsdialoog voor het sluiten van kaart met niet opgeslagen beschrijvingen.",

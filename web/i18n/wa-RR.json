@@ -1,4 +1,5 @@
 {
+  "archive-list": "Ibalhin an Lista ngadto ha Arkibo",
   "avatars": "Mga Avatar",
   "defaultdefault": "Daan nga takda",
   "export-csv": "I-eksport an CSV",
@@ -59,6 +60,8 @@
   "keyboard-shortcuts": "Mga keyboard shortcut",
   "legal-privacy-draft": "Magtikang ha borador han WeKan",
   "link": "Dugtong",
+  "list-archive-pop": "An lista diri makikita ha board pagkatapos i-arkibo.",
+  "listArchivePopup-title": "I-arkibo an Lista?",
   "login-background-color": "Kolor han background han pahina han pag-login",
   "problems": "Mga problema",
   "rescue-card-description": "Ipakita an rescue dialogue antes magsira para ha diri natipigan nga deskripsyon han card",
