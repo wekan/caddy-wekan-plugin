@@ -80,16 +80,33 @@ type deckStack struct {
 	Cards []deckCard `json:"cards"`
 }
 
+func exportSprintNames(d extBoard) map[string]string {
+	names := make(map[string]string, len(d.Sprints))
+	for _, sprint := range d.Sprints {
+		if id := strOf(sprint["_id"]); id != "" {
+			names[id] = strOf(sprint["name"])
+		}
+	}
+	return names
+}
+
+func appendExportSprint(description, name string) string {
+	if name == "" {
+		return description
+	}
+	if description != "" {
+		description += "\n"
+	}
+	return description + "Sprint: " + name
+}
+
 func formatDeck(d extBoard) any {
 	type deckBoard struct {
 		Title  string      `json:"title"`
 		Stacks []deckStack `json:"stacks"`
 	}
 	out := deckBoard{Title: d.Board.Title, Stacks: []deckStack{}}
-	sprints := make(map[string]string, len(d.Sprints))
-	for _, sprint := range d.Sprints {
-		sprints[strOf(sprint["_id"])] = strOf(sprint["name"])
-	}
+	sprints := exportSprintNames(d)
 	for _, l := range d.Lists {
 		st := deckStack{Title: l.Title, Cards: []deckCard{}}
 		for _, i := range d.Items {
@@ -102,12 +119,7 @@ func formatDeck(d extBoard) any {
 			}
 			c := deckCard{Title: i.Title, Description: outlineCardBody(i), Duedate: i.DueAt,
 				Timetracking: i.Timetracking, Labels: []deckTitle{}, CreatedAt: i.CreatedAt}
-			if name := sprints[i.SprintID]; name != "" && i.SprintID != "" {
-				if c.Description != "" {
-					c.Description += "\n"
-				}
-				c.Description += "Sprint: " + name
-			}
+			c.Description = appendExportSprint(c.Description, sprints[i.SprintID])
 			if i.EndAt != "" {
 				c.Done = i.EndAt
 			} else if i.DueComplete {
@@ -245,6 +257,7 @@ func formatKanboard(d extBoard) any {
 		Tasks     []kanboardTask `json:"tasks"`
 	}
 	links := kanboardTaskLinks(d.Items)
+	sprints := exportSprintNames(d)
 	out := kanboardBoard{Board: kanboardName{Name: d.Board.Title}, Columns: []column{}, Swimlanes: []kanboardName{}, Tasks: []kanboardTask{}}
 	for _, l := range d.Lists {
 		row := column{Title: l.Title}
@@ -302,6 +315,7 @@ func formatKanboard(d extBoard) any {
 			}
 			t.Description += field.Key + ": " + cdString(field.Value)
 		}
+		t.Description = appendExportSprint(t.Description, sprints[i.SprintID])
 		out.Tasks = append(out.Tasks, t)
 	}
 	return out
