@@ -2514,9 +2514,9 @@
                                   span.badge-text {{$c.MinicardVote.Negative}}
                             else if eq .Key "commentCount"
                               if $c.MinicardCommentCount
-                                .badge.minicard-comment-count(title="{{$c.MinicardCommentTitle $.L}}")
+                                .badge.minicard-comment-count(role="img", aria-label="{{t $.L `comments`}}: {{$c.MinicardCommentCount}}", title="{{$c.MinicardCommentTitle $.L}}")
                                   span.badge-icon.badge-comment.badge-text
-                                    i.fa.fa-comment-o
+                                    i.fa.fa-comment-o(aria-hidden="true")
                                     |  {{$c.MinicardCommentCount}}
                             else if eq .Key "comments"
                               //- Its newest comments, each on a line of its own (minicard.css, the

@@ -74,7 +74,7 @@ func TestMinicardAssigneesAndComments(t *testing.T) {
 	if !strings.Contains(html, "minicard-assignees") || !strings.Contains(html, `title="Bob Builder">BB<`) {
 		t.Error("the assignee's avatar, by default")
 	}
-	if !strings.Contains(html, "minicard-comment-count") || !strings.Contains(html, " 4</span>") {
+	if !strings.Contains(html, `minicard-comment-count" role="img" aria-label="Comments: 4"`) || !strings.Contains(html, " 4</span>") {
 		t.Error("the default count includes all four local comments")
 	}
 	if strings.Contains(html, "minicard-comment-text") {
