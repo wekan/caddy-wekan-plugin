@@ -599,6 +599,7 @@ func clickupMillis(iso string) string {
 }
 
 func formatClickUpCsv(d extBoard) string {
+	sprints := exportSprintNames(d)
 	ids := map[string]bool{}
 	for _, i := range d.Items {
 		ids[i.CardID] = true
@@ -661,7 +662,7 @@ func formatClickUpCsv(d extBoard) string {
 			priority = ""
 		}
 		estimate, _ := jsToNumber(jsGet(fields, "Time Estimate (hours)"))
-		v := map[string]string{"Task ID": i.CardID, "Task Type": jsOrString(jsOr(jsGet(fields, "Task Type"), "Task")), "Task Custom ID": jsOrString(jsGet(fields, "Custom ID")), "Task Name": name, "Task Content": i.Description, "Status": status,
+		v := map[string]string{"Task ID": i.CardID, "Task Type": jsOrString(jsOr(jsGet(fields, "Task Type"), "Task")), "Task Custom ID": jsOrString(jsGet(fields, "Custom ID")), "Task Name": name, "Task Content": appendExportSprint(i.Description, sprints[i.SprintID]), "Status": status,
 			"Date created": clickupMillis(i.CreatedAt), "Date created Text": isoDate(parseISO(i.CreatedAt)),
 			"Due date": clickupMillis(i.DueAt), "Due date Text": isoDate(parseISO(i.DueAt)),
 			"Start date": clickupMillis(i.StartAt), "Start date Text": isoDate(parseISO(i.StartAt)),
