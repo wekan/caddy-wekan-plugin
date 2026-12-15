@@ -1501,16 +1501,29 @@ func (s *Server) boardPage(w http.ResponseWriter, r *http.Request, u *User) {
 		if state.shown("board-view-table", boardViewAudience(b, viewer)) {
 			current = "table"
 			data["TableView"] = true
-			type tableRow struct{ ID, Title, List, Lane string }
+			type tableRow struct {
+				ID, Title, List, Lane string
+				LaneIndex int
+				GroupStart bool
+			}
 			var rows []tableRow
-			for _, lane := range lanes {
+			for laneIndex, lane := range lanes {
 				for _, list := range lane.Lists {
 					for _, card := range list.Cards {
-						rows = append(rows, tableRow{card.ID, card.Title, list.Title, lane.Title})
+						rows = append(rows, tableRow{ID: card.ID, Title: card.Title, List: list.Title, Lane: lane.Title, LaneIndex: laneIndex})
 					}
 				}
 			}
 			query := r.URL.Query()
+			grouped := query.Get("tableGroup") == "1"
+			query.Set("view", "table")
+			if grouped {
+				query.Set("tableGroup", "0")
+			} else {
+				query.Set("tableGroup", "1")
+			}
+			data["TableGroupURL"], data["TableGrouped"] = "?" + query.Encode(), grouped
+			query = r.URL.Query()
 			column := query.Get("tableSort")
 			descending := query.Get("tableDirection") == "desc"
 			value := func(row tableRow) string {
@@ -1525,6 +1538,9 @@ func (s *Server) boardPage(w http.ResponseWriter, r *http.Request, u *User) {
 			}
 			if column == "0" || column == "1" || column == "2" {
 				sort.SliceStable(rows, func(i, j int) bool {
+					if grouped && rows[i].LaneIndex != rows[j].LaneIndex {
+						return rows[i].LaneIndex < rows[j].LaneIndex
+					}
 					order := strings.Compare(strings.ToLower(value(rows[i])), strings.ToLower(value(rows[j])))
 					if order == 0 {
 						return rows[i].ID < rows[j].ID
@@ -1534,6 +1550,11 @@ func (s *Server) boardPage(w http.ResponseWriter, r *http.Request, u *User) {
 					}
 					return order < 0
 				})
+			}
+			if grouped {
+				for i := range rows {
+					rows[i].GroupStart = i == 0 || rows[i].LaneIndex != rows[i-1].LaneIndex
+				}
 			}
 			var headings []map[string]string
 			for index, key := range []string{"title", "list", "swimlane"} {
