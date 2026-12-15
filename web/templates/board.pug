@@ -2656,7 +2656,7 @@
         //- WeKan's caret folding the card's details, the user's own, unless
           the board turned it off (allowsCardCollapse).
         if .CardSides.Collapse
-          a.card-collapse-toggle.js-card-collapse-toggle(href="#", data-collapsed="{{if .CardSides.Collapsed}}true{{end}}", title="{{t $.L `collapse`}}", aria-label="{{t $.L `collapse`}}")
+          a.card-collapse-toggle.js-card-collapse-toggle(href="#", draggable="false", data-collapsed="{{if .CardSides.Collapsed}}true{{end}}", title="{{t $.L `collapse`}}", aria-label="{{t $.L `collapse`}}")
             i.fa(class="{{if .CardSides.Collapsed}}fa-caret-right{{else}}fa-caret-down{{end}}")
         if .CardSides.CardKey
           span.card-number {{.CardSides.CardKey}}
