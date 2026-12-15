@@ -1532,6 +1532,7 @@
           label
             | {{t $.L "setCardColorPopup-title"}}
             select(name="color", data-current="{{.CardColor}}")
+              option(value="") {{t $.L "unset-color"}}
               option(value="green") {{t $.L "color-green"}}
               option(value="yellow") {{t $.L "color-yellow"}}
               option(value="orange") {{t $.L "color-orange"}}

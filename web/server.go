@@ -3193,7 +3193,7 @@ func (s *Server) cardColorPage(w http.ResponseWriter, r *http.Request, u *User) 
 	color := r.FormValue("color")
 	if r.FormValue("clear") == "1" {
 		color = ""
-	} else if !cardColors[color] {
+	} else if !r.PostForm.Has("color") || (color != "" && !cardColors[color]) {
 		http.Error(w, "invalid card color", http.StatusBadRequest)
 		return
 	}

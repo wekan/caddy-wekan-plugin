@@ -1735,6 +1735,7 @@
   "support-title": "ชื่อ Support",
   "tableVisibilityMode-allowPrivateOnly": "การมองเห็นบอร์ด: อนุญาตเฉพาะบอร์ดส่วนตัวเท่านั้น",
   "text-below-custom-login-logo": "ข้อความใต้โลโก้หน้าเข้าสู่ระบบที่กำหนดเอง",
+  "unset-color": "ยกเลิกการตั้งค่า",
   "upload": "อัพโหลด",
   "vote-public": "แสดงว่าใครลงคะแนนอะไร",
   "deleteVotePopup-title": "ลบการลงคะแนนหรือไม่",
