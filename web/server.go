@@ -1782,7 +1782,10 @@ func (s *Server) boardPage(w http.ResponseWriter, r *http.Request, u *User) {
 			data["Poker"] = s.cardPoker(r.Context(), b, u, c.ID, lang)
 			data["People"] = s.cardPeople(r.Context(), b, u, &c)
 			if c.Type == "cardType-linkedCard" {
-				if target, _, source := s.flowCardSource(r.Context(), &c, rawCard, viewer); target != nil {
+				if target, sourceRaw, source := s.flowCardSource(r.Context(), &c, rawCard, viewer); target != nil {
+					if boardFlag(rawBoard, "allowsStickers", true) {
+						data["CardStickers"] = minicardStickersOf(sourceRaw["stickers"])
+					}
 					data["CardLabels"] = cardLabels(source, target)
 					data["CanEditCardLabels"] = data["CanModifyCard"] == true &&
 						source.WritableIn(r.Context(), s, u, "write", target)

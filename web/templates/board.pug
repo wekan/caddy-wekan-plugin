@@ -2682,6 +2682,11 @@
             span.card-details-title-edit-zone.js-open-inlined-form {{viewer .Card.Title $.TextPolicy}}
           else
             | {{viewer .Card.Title $.TextPolicy}}
+        if .CardStickers
+          .card-stickers
+            each sticker in .CardStickers
+              span.card-sticker(role="img", aria-label="{{.Name}}", title="{{.Name}}")
+                i.fa(class="fa-{{.Icon}}{{if .Highlight}} sticker-{{.Highlight}}{{end}}", aria-hidden="true")
         if .CardSides.DescriptionBadge
           i.fa.fa-file-text-o.card-details-description-badge(title="{{t $.L `description`}}")
         if .CanEdit
