@@ -76,7 +76,7 @@ func TestMinicardNumberUsesReadableSource(t *testing.T) {
 	}
 	set("boards", inbox.ID, bson.M{"allowsCardNumber": true, "allowsDependenciesOnMinicard": false,
 		"allowsBlockedOnMinicard": true, "allowsClassOfServiceOnMinicard": true,
-		"allowsMoscowOnMinicard": true, "allowsWsjfOnMinicard": true})
+		"allowsMoscowOnMinicard": true, "allowsWsjfOnMinicard": true, "allowsCardSortingByNumberOnMinicard": true})
 	set("boards", source.ID, bson.M{"key": "SRC"})
 	set("swimlanes", source.Swimlane, bson.M{"title": "Source lane"})
 	set("swimlanes", inbox.Swimlane, bson.M{"title": "Local lane"})
@@ -117,8 +117,12 @@ func TestMinicardNumberUsesReadableSource(t *testing.T) {
 		!strings.Contains(html, `badge-icon text-green"><i class="fa fa-thumbs-up"`) {
 		t.Fatal("expected the readable source vote and the viewer's selection")
 	}
-	if !strings.Contains(html, `class="card-number">SRC-8`) || !strings.Contains(html, `class="card-number">#21`) {
+	if !strings.Contains(html, `class="card-number" role="img" aria-label="Card number: SRC-8">SRC-8`) || !strings.Contains(html, `class="card-number" role="img" aria-label="Card number: #21">#21`) {
 		t.Fatal("the legacy flag should show the source key and the local number")
+	}
+	if !strings.Contains(html, `role="img" aria-label="Card sorting by number: `) ||
+		!strings.Contains(html, `class="fa fa-sort-numeric-asc" aria-hidden="true"`) {
+		t.Fatal("expected an accessible sorting number badge")
 	}
 	if !strings.Contains(html, `card-time card-label-red" role="img" aria-label="Overtime: 1d1h30m"`) ||
 		!strings.Contains(html, "card-time card-label-green") || !strings.Contains(html, "30m") {
@@ -199,7 +203,7 @@ func TestMinicardNumberUsesReadableSource(t *testing.T) {
 	if strings.Count(html, "minicard-creator") != 1 || strings.Contains(html, `alt="BOB"`) {
 		t.Fatal("a private linked source should not reveal its creator")
 	}
-	if !strings.Contains(html, `class="card-number">#21`) || strings.Contains(html, "SRC-8") || strings.Contains(html, "#99") {
+	if !strings.Contains(html, `class="card-number" role="img" aria-label="Card number: #21">#21`) || strings.Contains(html, "SRC-8") || strings.Contains(html, "#99") {
 		t.Fatal("a private source and the linked card's local number should stay hidden")
 	}
 	set("boards", inbox.ID, bson.M{"allowsLinkedCardOnMinicard": false, "allowsVoteOnMinicard": false, "allowsStickersOnMinicard": false, "allowsCardNumberOnMinicard": false, "allowsSpentTimeOnMinicard": false, "allowsAssignedByOnMinicard": false, "allowsRequestedByOnMinicard": false})

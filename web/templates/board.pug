@@ -2249,7 +2249,7 @@
                                   i.fa(class="{{.MinicardLinkIcon}}", aria-hidden="true")
                             span.minicard-title-text
                               if .MinicardKey
-                                span.card-number {{.MinicardKey}} &nbsp;
+                                span.card-number(role="img", aria-label="{{t $.L `card-number`}}: {{.MinicardKey}}") {{.MinicardKey}} &nbsp;
                               | {{viewer .Title $.TextPolicy}}
                           //- WeKan's minicard cover: the card's cover image.
                           if and .MinicardShowCover .CoverID
@@ -2291,9 +2291,9 @@
                                       span {{.Value}}
                             else if eq .Key "cardSortingByNumber"
                               if $c.MinicardShowSort
-                                .badge
+                                .badge(role="img", aria-label="{{t $.L `card-sorting-by-number`}}: {{$c.Sort}}")
                                   span.badge-icon
-                                    i.fa.fa-sort-numeric-asc
+                                    i.fa.fa-sort-numeric-asc(aria-hidden="true")
                                   span.badge-text.check-list-sort {{$c.Sort}}
                             else if eq .Key "dependencies"
                               if $c.MinicardDeps.Count
