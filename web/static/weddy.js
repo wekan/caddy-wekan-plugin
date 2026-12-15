@@ -2879,6 +2879,11 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     var pdfSlot = overlay && overlay.querySelector('#pdf-viewer-slot');
     if (pdfSlot) pdfSlot.replaceChildren();
     if (!overlay || kind === 'none') { window.open(src, '_blank', 'noopener'); return; }
+    overlay.previewTile = el;
+    var hasAdjacentPreview = el.closest('.card-attachmentGallery')
+      .querySelectorAll('.open-preview:not([data-kind="none"])').length > 1;
+    overlay.querySelector('#prev-attachment').hidden = !hasAdjacentPreview;
+    overlay.querySelector('#next-attachment').hidden = !hasAdjacentPreview;
     ['image-viewer', 'video-viewer', 'audio-viewer', 'pdf-viewer-slot', 'txt-viewer', 'office-viewer', 'zip-viewer'].forEach(function (id) {
       var v = document.getElementById(id);
       if (v) v.classList.add('hidden');
@@ -2931,7 +2936,7 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
       var pdf = document.createElement('object');
       pdf.id = 'pdf-viewer';
       pdf.type = 'application/pdf';
-      pdf.data = src;
+      pdf.data = '/cdn/storage/attachments/' + encodeURIComponent(el.dataset.attachmentId);
       var fallback = document.createElement('span');
       fallback.className = 'pdf-preview-error';
       fallback.textContent = pdfSlot.dataset.fallback;
@@ -2946,10 +2951,21 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     document.getElementById('attachment-name').textContent = el.getAttribute('data-name') || '';
     overlay.classList.remove('hidden');
   });
+  up.on('click', '#prev-attachment, #next-attachment', function (event, button) {
+    var current = button.closest('#viewer-overlay').previewTile;
+    var gallery = current && current.closest('.card-attachmentGallery');
+    if (!gallery) return;
+    var tiles = Array.from(gallery.querySelectorAll('.open-preview:not([data-kind="none"])'));
+    var index = tiles.indexOf(current);
+    if (index < 0 || tiles.length < 2) return;
+    var step = button.id === 'next-attachment' ? 1 : -1;
+    tiles[(index + step + tiles.length) % tiles.length].click();
+  });
   up.on('click', '#viewer-close', function () {
     var overlay = document.getElementById('viewer-overlay');
     if (!overlay) return;
     closeOfficePreview();
+    overlay.previewTile = null;
     overlay.querySelector('#pdf-viewer-slot')?.replaceChildren();
     overlay.classList.add('hidden');
     overlay.querySelectorAll('video, audio').forEach(function (m) { m.pause(); });

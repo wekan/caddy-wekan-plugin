@@ -2853,6 +2853,7 @@
           button#viewer-close(type="button", aria-label="{{t $.L `close`}}")
             i.fa.fa-times-thin
         #viewer-container
+          button.fa.fa-caret-left#prev-attachment(type="button", aria-label="{{t $.L `previous`}}")
           #viewer-content
             img#image-viewer.hidden(alt="{{t $.L `preview`}}")
             video#video-viewer.hidden(controls)
@@ -2862,3 +2863,4 @@
             #office-viewer.hidden
             //- WeKan's ZIP preview: the archive's entry names, as text.
             #zip-viewer.hidden(aria-live="polite", data-loading="{{t $.L `loading`}}", data-empty="{{t $.L `no-results`}}", data-error="{{t $.L `error`}}")
+          button.fa.fa-caret-right#next-attachment(type="button", aria-label="{{t $.L `next`}}")
