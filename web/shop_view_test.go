@@ -125,6 +125,16 @@ func TestShopSEPAPayload(t *testing.T) {
 			}
 		})
 	}
+	for _, amount := range []string{"0.01", "999999999.99"} {
+		if got := shopSEPAPayload(method, amount, "EUR", "order", ""); !strings.Contains(got, "\nEUR"+amount+"\n") {
+			t.Errorf("valid amount %s missing from payload: %q", amount, got)
+		}
+	}
+	for _, amount := range []string{"0.00", "1000000000.00", "25,00", "25.001", "025.00"} {
+		if got := shopSEPAPayload(method, amount, "EUR", "order", ""); got != "" {
+			t.Errorf("invalid amount %s produced payload: %q", amount, got)
+		}
+	}
 	if got := shopSEPAPayload(method, "25.00", "USD", "order", ""); got != "" {
 		t.Fatalf("non-EUR payload: %q", got)
 	}

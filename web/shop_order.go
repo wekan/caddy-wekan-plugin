@@ -184,9 +184,11 @@ func validShopIBAN(iban string) bool {
 	return remainder == 1
 }
 
+var shopSEPAAmount = regexp.MustCompile(`^(0|[1-9][0-9]{0,8})[.][0-9]{2}$`)
+
 func shopSEPAPayload(method bson.M, amount, currency, number, reference string) string {
 	name, iban, bic := strOf(method["name"]), strOf(method["iban"]), strOf(method["bic"])
-	if currency != "EUR" || !shopDecimal.MatchString(amount) || len(amount) > 12 || amount == "0.00" ||
+	if currency != "EUR" || !shopSEPAAmount.MatchString(amount) || amount == "0.00" ||
 		name == "" || utf16Len(name) > 70 || strings.ContainsAny(name, "\r\n") ||
 		!validShopIBAN(iban) || (bic != "" && !shopBIC.MatchString(bic)) {
 		return ""
