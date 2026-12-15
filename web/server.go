@@ -1509,6 +1509,10 @@ func (s *Server) boardPage(w http.ResponseWriter, r *http.Request, u *User) {
 				LaneIndex                  int
 				GroupStart                 bool
 			}
+			query := r.URL.Query()
+			search := strings.TrimSpace(query.Get("tableSearch"))
+			needle := strings.ToLower(search)
+			data["TableSearch"] = search
 			labelNames := make(map[string]string, len(b.Labels))
 			for _, label := range b.Labels {
 				labelNames[label.ID] = label.Name
@@ -1571,13 +1575,38 @@ func (s *Server) boardPage(w http.ResponseWriter, r *http.Request, u *User) {
 						row.Members = names(card.Members, userNames)
 						row.Assignees = names(card.Assignees, userNames)
 						row.Labels = names(card.LabelIDs, labelNames)
+						if needle != "" &&
+							!strings.Contains(strings.ToLower(row.Title), needle) &&
+							!strings.Contains(strings.ToLower(row.List), needle) &&
+							!strings.Contains(strings.ToLower(row.Lane), needle) &&
+							!slices.ContainsFunc(card.LabelIDs, func(id string) bool {
+								return strings.Contains(strings.ToLower(labelNames[id]), needle)
+							}) {
+							continue
+						}
 						rows = append(rows, row)
 					}
 				}
 			}
-			query := r.URL.Query()
 			grouped := query.Get("tableGroup") == "1"
 			query.Set("view", "table")
+			query.Del("tablePage")
+			query.Del("tableSearch")
+			fields := r.URL.Query()
+			fields.Set("view", "table")
+			fields.Del("tablePage")
+			fields.Del("tableSearch")
+			var hidden []struct{ Name, Value string }
+			for name, values := range fields {
+				for _, value := range values {
+					hidden = append(hidden, struct{ Name, Value string }{name, value})
+				}
+			}
+			data["TableSearchFields"] = hidden
+			data["TablePageLabel"] = tr(lang, "page")
+			if search != "" {
+				query.Set("tableSearch", search)
+			}
 			if grouped {
 				query.Set("tableGroup", "0")
 			} else {
@@ -1638,6 +1667,24 @@ func (s *Server) boardPage(w http.ResponseWriter, r *http.Request, u *User) {
 					return order < 0
 				})
 			}
+			const pageSize = 25
+			totalPages := max(1, (len(rows)+pageSize-1)/pageSize)
+			page, _ := strconv.Atoi(query.Get("tablePage"))
+			page = max(1, min(page, totalPages))
+			pageURL := func(number int) string {
+				query.Set("view", "table")
+				query.Set("tablePage", strconv.Itoa(number))
+				return "?" + query.Encode()
+			}
+			if page > 1 {
+				data["TablePrevious"] = pageURL(page - 1)
+			}
+			if page < totalPages {
+				data["TableNext"] = pageURL(page + 1)
+			}
+			query.Del("tablePage")
+			data["TablePageInfo"] = fmt.Sprintf("%d / %d", page, totalPages)
+			rows = rows[(page-1)*pageSize : min(page*pageSize, len(rows))]
 			if grouped {
 				for i := range rows {
 					rows[i].GroupStart = i == 0 || rows[i].LaneIndex != rows[i-1].LaneIndex
