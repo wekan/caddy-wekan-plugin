@@ -128,6 +128,13 @@ func (s *Server) notificationRecipients(ctx context.Context, actorID string, a, 
 			}
 		}
 	}
+	if pattern := os.Getenv("BIGEVENTS_PATTERN"); pattern != "" {
+		if matched, _ := regexp.MatchString(pattern, str("activityType")); matched {
+			for _, member := range b.Members {
+				watchers = addAll(watchers, member.UserID)
+			}
+		}
+	}
 	if !mentioned {
 		watchers = addAll(watchers, watching...)
 		for _, p := range participants {

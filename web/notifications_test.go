@@ -177,6 +177,40 @@ func TestNotificationRecipientsRespectAssignmentOptOut(t *testing.T) {
 	}
 }
 
+func TestNotificationRecipientsBigEventPattern(t *testing.T) {
+	w := newTestWeKan(t)
+	ctx := context.Background()
+	actor := w.seedUser(t, "actor", "pw")
+	tracking := w.seedUser(t, "tracking", "pw")
+	muted := w.seedUser(t, "muted", "pw")
+	board, err := w.s.CreateBoard(ctx, actor, "Events")
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, userID := range []string{tracking.ID, muted.ID} {
+		setMember(t, w, board.ID, Member{UserID: userID, IsActive: true})
+	}
+	if _, err := w.db.Collection("boards").UpdateOne(ctx, bson.M{"_id": board.ID}, bson.M{
+		"$set": bson.M{"watchers": bson.A{
+			bson.M{"userId": tracking.ID, "level": "tracking"},
+			bson.M{"userId": muted.ID, "level": "muted"},
+		}},
+	}); err != nil {
+		t.Fatal(err)
+	}
+	activity := bson.M{"boardId": board.ID, "activityType": "moveCard"}
+	for _, pattern := range []string{"^moveCard$", "^move$", "[", ""} {
+		t.Setenv("BIGEVENTS_PATTERN", pattern)
+		var want []string
+		if pattern == "^moveCard$" {
+			want = []string{tracking.ID}
+		}
+		if recipients := w.s.notificationRecipients(ctx, actor.ID, activity, nil); !slices.Equal(recipients, want) {
+			t.Fatalf("pattern %q: recipients %v, want %v", pattern, recipients, want)
+		}
+	}
+}
+
 func TestNotificationRecipientsPreferDirectAssignee(t *testing.T) {
 	w := newTestWeKan(t)
 	ctx := context.Background()
