@@ -157,6 +157,24 @@ func TestNotificationRecipientsRespectAssignmentOptOut(t *testing.T) {
 	if recipients := w.s.notificationRecipients(ctx, actor.ID, activity, nil); len(recipients) != 0 {
 		t.Fatalf("assignment opted out but returned recipients: %v", recipients)
 	}
+	t.Setenv("NOTIFY_ON_ASSIGN", "true")
+	if _, err := w.db.Collection("boards").UpdateOne(ctx, bson.M{"_id": board.ID}, bson.M{
+		"$set": bson.M{"watchers": bson.A{bson.M{"userId": assignee.ID, "level": "muted"}}},
+	}); err != nil {
+		t.Fatal(err)
+	}
+	if recipients := w.s.notificationRecipients(ctx, actor.ID, activity, nil); len(recipients) != 0 {
+		t.Fatalf("muted assignment returned recipients: %v", recipients)
+	}
+	if _, err := w.db.Collection("cards").InsertOne(ctx, bson.M{
+		"_id": "watched", "boardId": board.ID, "watchers": bson.A{assignee.ID},
+	}); err != nil {
+		t.Fatal(err)
+	}
+	activity["cardId"] = "watched"
+	if recipients := w.s.notificationRecipients(ctx, actor.ID, activity, nil); len(recipients) != 1 || recipients[0] != assignee.ID {
+		t.Fatalf("explicit card watcher recipients: %v", recipients)
+	}
 }
 
 func TestNotificationRecipientsScopeCommentMentions(t *testing.T) {
