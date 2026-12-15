@@ -80,6 +80,8 @@
         else
           p.quiet.table-page-empty {{t $.L "recovery-no-events"}}
       section.email-recovery-reports
+        if not $.ExportDisabled
+          a(href="/api/admin/export/email-recovery.csv", data-dataset="email-recovery", download) {{t $.L "export-csv"}}
         h2 {{t $.L "email-recovery-heading"}}
         p.quiet {{t $.L "email-recovery-description"}}
         p.error.js-recovery-error(role="alert", hidden)
@@ -134,6 +136,8 @@
           span(data-k="email-failure-delivery-failed") {{t $.L "email-failure-delivery-failed"}}
           span(data-k="email-failure-retry-limit") {{t $.L "email-failure-retry-limit"}}
       section.activity-notification-recovery-reports
+        if not $.ExportDisabled
+          a(href="/api/admin/export/activity-notification-recovery.csv", data-dataset="activity-notification-recovery", download) {{t $.L "export-csv"}}
         h2 {{t $.L "activity-recovery-heading"}}
         p.quiet {{t $.L "activity-recovery-description"}}
         p.error.js-recovery-error(role="alert", hidden)

@@ -722,7 +722,7 @@ func (s *Server) recoveryPage(w http.ResponseWriter, r *http.Request, u *User) {
 		return
 	}
 	data := map[string]any{"Title": tr(lang, "recoveryReportTitle"), "User": u,
-		"HeaderPageTitle": problemsPageTitle(lang, "recoveryReportTitle")}
+		"HeaderPageTitle": problemsPageTitle(lang, "recoveryReportTitle"), "ExportDisabled": s.exportDisabled(r.Context())}
 	for k, v := range s.recoveryEventsPage(r) {
 		data[k] = v
 	}
@@ -734,6 +734,8 @@ func (s *Server) problemsRoutes(m *http.ServeMux) {
 	m.HandleFunc("GET /admin/problems/security-report", s.page(s.securityReportPage))
 	m.HandleFunc("GET /admin/problems/password-length", s.page(s.passwordLengthPage))
 	m.HandleFunc("GET /api/admin/export/password-length.csv", s.exportable(s.passwordLengthCSV))
+	m.HandleFunc("GET /api/admin/export/activity-notification-recovery.csv", s.exportable(s.recoveryCSV))
+	m.HandleFunc("GET /api/admin/export/email-recovery.csv", s.exportable(s.recoveryCSV))
 	m.HandleFunc("GET /admin/problems/webhooks", s.page(s.webhooksReport))
 	m.HandleFunc("POST /admin/problems/password-length", s.page(s.savePasswordLength))
 }
