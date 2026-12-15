@@ -2361,7 +2361,7 @@
                                       if .Avatar
                                         img.avatar.avatar-image(src="{{.Avatar}}", alt="{{.Name}}")
                                       else
-                                        | {{.Initials}}
+                                        span(role="img", aria-label="{{.Name}}") {{.Initials}}
                             else if eq .Key "members"
                               //- WeKan's minicard members: an avatar each.
                               if $c.MinicardMembers
@@ -2371,7 +2371,7 @@
                                       if .Avatar
                                         img.avatar.avatar-image(src="{{.Avatar}}", alt="{{.Name}}")
                                       else
-                                        | {{.Initials}}
+                                        span(role="img", aria-label="{{.Name}}") {{.Initials}}
                                     if .Fullname
                                       span.card-avatar-full-name {{.Fullname}}
                             else if eq .Key "flowtime"
@@ -2416,29 +2416,29 @@
                                     if $c.MinicardCreator.Avatar
                                       img.avatar.avatar-image(src="{{$c.MinicardCreator.Avatar}}", alt="{{$c.MinicardCreator.Name}}")
                                     else
-                                      | {{$c.MinicardCreator.Initials}}
+                                      span(role="img", aria-label="{{$c.MinicardCreator.Name}}") {{$c.MinicardCreator.Initials}}
                             else if eq .Key "assignedBy"
                               if or $c.MinicardAssignedBy $c.MinicardAssigners
-                                .minicard-assigned-by(title="{{t $.L `assigned-by`}}")
-                                  i.fa.fa-user-plus
+                                .minicard-assigned-by(role="group", aria-label="{{t $.L `assigned-by`}}", title="{{t $.L `assigned-by`}}")
+                                  i.fa.fa-user-plus(aria-hidden="true")
                                   each person in $c.MinicardAssigners
                                     span.member.minicard-assigner(title="{{.Name}}")
                                       if .Avatar
                                         img.avatar.avatar-image(src="{{.Avatar}}", alt="{{.Name}}")
                                       else
-                                        | {{.Initials}}
+                                        span(role="img", aria-label="{{.Name}}") {{.Initials}}
                                   if $c.MinicardAssignedBy
                                     span {{$c.MinicardAssignedBy}}
                             else if eq .Key "requestedBy"
                               if or $c.MinicardRequestedBy $c.MinicardRequesters
-                                .minicard-requested-by(title="{{t $.L `requested-by`}}")
-                                  i.fa.fa-shopping-cart
+                                .minicard-requested-by(role="group", aria-label="{{t $.L `requested-by`}}", title="{{t $.L `requested-by`}}")
+                                  i.fa.fa-shopping-cart(aria-hidden="true")
                                   each person in $c.MinicardRequesters
                                     span.member.minicard-requester(title="{{.Name}}")
                                       if .Avatar
                                         img.avatar.avatar-image(src="{{.Avatar}}", alt="{{.Name}}")
                                       else
-                                        | {{.Initials}}
+                                        span(role="img", aria-label="{{.Name}}") {{.Initials}}
                                   if $c.MinicardRequestedBy
                                     span {{$c.MinicardRequestedBy}}
                             else if eq .Key "showLists"

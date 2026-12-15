@@ -124,12 +124,13 @@ func TestMinicardNumberUsesReadableSource(t *testing.T) {
 		!strings.Contains(html, "card-time card-label-green") || !strings.Contains(html, "30m") {
 		t.Fatal("expected the local and source durations with their overtime colors")
 	}
-	if strings.Count(html, "minicard-assigned-by") != 2 ||
+	if strings.Count(html, `minicard-assigned-by" role="group" aria-label="Assigned By"`) != 2 ||
+		!strings.Contains(html, `role="img" aria-label="ANN"`) ||
 		strings.Count(html, "minicard-assigner") != 1 ||
 		!strings.Contains(html, "Source assigner") || !strings.Contains(html, "&lt;Local assigner&gt;") {
 		t.Fatal("expected both text values and only the active source board assigner once")
 	}
-	if strings.Count(html, "minicard-requested-by") != 2 || strings.Count(html, "minicard-requester") != 1 ||
+	if strings.Count(html, `minicard-requested-by" role="group" aria-label="Requested By"`) != 2 || strings.Count(html, "minicard-requester") != 1 ||
 		!strings.Contains(html, "Source requester") || !strings.Contains(html, "&lt;Local requester&gt;") {
 		t.Fatal("expected both requester values and only the active source board requester once")
 	}
