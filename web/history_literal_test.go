@@ -39,6 +39,30 @@ func TestChecklistTextRequiresItemIdentityBeforeWrite(t *testing.T) {
 	}
 }
 
+func TestChecklistTextReplayKeepsOtherItemsAndConcurrentEdits(t *testing.T) {
+	w := newTestWeKan(t)
+	ctx := context.Background()
+	items := w.db.Collection("checklistItems")
+	current := bson.M{"_id": "item", "title": "Current title", "sort": 1.0, "isFinished": false}
+	neighbor := bson.M{"_id": "other", "title": "Current title", "sort": 1.0, "isFinished": false}
+	if _, err := items.InsertMany(ctx, []bson.M{current, neighbor}); err != nil {
+		t.Fatal(err)
+	}
+	stale := bson.M{"_id": "item", "title": "Previous title", "sort": 1.0, "isFinished": false}
+	if err := writeChecklistTextItem(ctx, items, stale, nil); err == nil {
+		t.Fatal("stale replay deleted an item edited after the snapshot")
+	}
+	if err := writeChecklistTextItem(ctx, items, current, nil); err != nil {
+		t.Fatalf("replay of the unchanged item failed: %v", err)
+	}
+	if n, err := items.CountDocuments(ctx, bson.M{"_id": eq("item")}); err != nil || n != 0 {
+		t.Fatalf("target item remains after replay: count %d, error %v", n, err)
+	}
+	if n, err := items.CountDocuments(ctx, bson.M{"_id": eq("other")}); err != nil || n != 1 {
+		t.Fatalf("replay changed the matching neighbor: count %d, error %v", n, err)
+	}
+}
+
 func TestArchiveRejectsInvalidBatchBeforeFirstWrite(t *testing.T) {
 	var s Server
 	if err := s.archiveTemplateListCards(context.Background(), "user", "board", "list", true, time.Now(), []string{"card", "bad.id"}, "replay"); err == nil {
