@@ -1501,6 +1501,57 @@ func (s *Server) boardPage(w http.ResponseWriter, r *http.Request, u *User) {
 		if state.shown("board-view-table", boardViewAudience(b, viewer)) {
 			current = "table"
 			data["TableView"] = true
+			type tableRow struct{ ID, Title, List, Lane string }
+			var rows []tableRow
+			for _, lane := range lanes {
+				for _, list := range lane.Lists {
+					for _, card := range list.Cards {
+						rows = append(rows, tableRow{card.ID, card.Title, list.Title, lane.Title})
+					}
+				}
+			}
+			query := r.URL.Query()
+			column := query.Get("tableSort")
+			descending := query.Get("tableDirection") == "desc"
+			value := func(row tableRow) string {
+				switch column {
+				case "0":
+					return row.Title
+				case "1":
+					return row.List
+				default:
+					return row.Lane
+				}
+			}
+			if column == "0" || column == "1" || column == "2" {
+				sort.SliceStable(rows, func(i, j int) bool {
+					order := strings.Compare(strings.ToLower(value(rows[i])), strings.ToLower(value(rows[j])))
+					if order == 0 {
+						return rows[i].ID < rows[j].ID
+					}
+					if descending {
+						return order > 0
+					}
+					return order < 0
+				})
+			}
+			var headings []map[string]string
+			for index, key := range []string{"title", "list", "swimlane"} {
+				nextColumn := strconv.Itoa(index)
+				direction, aria := "asc", "none"
+				if nextColumn == column {
+					if descending {
+						aria = "descending"
+					} else {
+						aria, direction = "ascending", "desc"
+					}
+				}
+				query.Set("tableSort", nextColumn)
+				query.Set("tableDirection", direction)
+				query.Set("view", "table")
+				headings = append(headings, map[string]string{"Label": tr(lang, key), "Aria": aria, "URL": "?" + query.Encode()})
+			}
+			data["TableHeadings"], data["TableRows"] = headings, rows
 		}
 	case "time":
 		current = "time"
