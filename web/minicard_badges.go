@@ -19,8 +19,8 @@ import (
 // comments, each cut at 140 characters, on lines of their own below them.
 
 type minicardPerson struct {
-	ID, Name, Initials, Avatar string
-	Disabled                   bool
+	ID, Name, Fullname, Initials, Avatar string
+	Disabled                             bool
 }
 
 const (
@@ -63,6 +63,7 @@ func initialsOf(name string) string {
 func (s *Server) annotateMinicards(ctx context.Context, b *Board, viewer *User, lanes []lane, dateFormat string) {
 	var board bson.M
 	_ = s.db.Collection("boards").FindOne(ctx, bson.M{"_id": eq(b.ID)}).Decode(&board)
+	showNames := boardFlag(board, "showMinicardAvatarFullNames", s.siteDateFormat(ctx).MinicardAvatarNames)
 	showAssignees := minicardFlag(board, "allowsAssigneeOnMinicard", "allowsAssignee", true)
 	showComments := board["allowsCommentsOnMinicard"] == true
 	showIssueType := board["allowsIssueTypeOnMinicard"] != false
@@ -174,7 +175,7 @@ func (s *Server) annotateMinicards(ctx context.Context, b *Board, viewer *User, 
 				if ini == "" {
 					ini = initialsOf(name)
 				}
-				names[u.ID] = minicardPerson{ID: u.ID, Name: name, Initials: ini, Avatar: avatarDisplayURL(u.Profile.AvatarURL), Disabled: u.LoginDisabled}
+				names[u.ID] = minicardPerson{ID: u.ID, Name: name, Fullname: strings.TrimSpace(u.Profile.Fullname), Initials: ini, Avatar: avatarDisplayURL(u.Profile.AvatarURL), Disabled: u.LoginDisabled}
 			}
 		}
 	}
@@ -341,6 +342,9 @@ func (s *Server) annotateMinicards(ctx context.Context, b *Board, viewer *User, 
 				if showMembers {
 					for _, m := range c.Members {
 						if p, ok := names[m]; ok {
+							if !showNames {
+								p.Fullname = ""
+							}
 							c.MinicardMembers = append(c.MinicardMembers, p)
 						}
 					}

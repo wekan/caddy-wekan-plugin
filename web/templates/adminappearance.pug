@@ -6,6 +6,21 @@
     a.security(href="/admin/settings/security") {{t $.L "disable-all-import"}}
     a.features(href="/admin/settings/features") {{t $.L "features"}}
   h1 {{t $.L "layout"}}
+  section.admin-avatar-names(data-setting="{{.SettingID}}")
+    h2 {{t $.L "avatars"}} — {{t $.L "fullname"}}
+    label
+      if .Support.MinicardAvatarNames
+        input.js-admin-avatar-full-names(type="checkbox", data-side="minicard", checked)
+      else
+        input.js-admin-avatar-full-names(type="checkbox", data-side="minicard")
+      |  {{t $.L "show-on-minicard"}}
+    label
+      if .Support.CardAvatarNames
+        input.js-admin-avatar-full-names(type="checkbox", data-side="card", checked)
+      else
+        input.js-admin-avatar-full-names(type="checkbox", data-side="card")
+      |  {{t $.L "show-on-card"}}
+    p.js-admin-avatar-names-error(role="alert", hidden)
   form.js-admin-date-format(data-setting="{{.SettingID}}")
     button.js-toggle-hide-logo(type="button", role="switch", aria-checked="{{.SiteDate.HideLogo}}")
       span#hide-logo(class="materialCheckBox {{if .SiteDate.HideLogo}}is-checked{{end}}", aria-hidden="true")

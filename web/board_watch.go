@@ -48,6 +48,12 @@ func (s *Server) boardStampWithDateFormat(ctx context.Context, id string, date s
 		}
 	}
 	// A site-level format change can redraw the cards of any open board.
+	if date.CardAvatarNames {
+		h.Write([]byte("showCardAvatarFullNames"))
+	}
+	if date.MinicardAvatarNames {
+		h.Write([]byte("showMinicardAvatarFullNames"))
+	}
 	if date.Enabled {
 		h.Write([]byte(date.Format))
 	}

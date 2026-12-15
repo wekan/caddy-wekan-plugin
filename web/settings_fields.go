@@ -15,6 +15,8 @@ import (
 // Generated from the schema; its object and array fields (the mail server,
 // OAuth providers, feature states ...) are written by their own methods.
 var settingsScalarFields = map[string][]string{
+	"showCardAvatarFullNames":           {"bool"},
+	"showMinicardAvatarFullNames":       {"bool"},
 	"accessibilityPageEnabled":          {"bool"},
 	"activityPubEnabled":                {"bool"},
 	"alwaysShowCodeAsText":              {"bool"},

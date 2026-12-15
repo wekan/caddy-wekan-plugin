@@ -111,12 +111,14 @@ func (s *Server) adminAppearancePage(w http.ResponseWriter, r *http.Request, u *
 		return
 	}
 	var settings struct {
-		ID             string         `bson:"_id"`
-		Date           siteDateFormat `bson:",inline"`
-		SupportEnabled bool           `bson:"supportPageEnabled"`
-		SupportPublic  bool           `bson:"supportPagePublic"`
-		SupportTitle   string         `bson:"supportTitle"`
-		SupportText    string         `bson:"supportPageText"`
+		ID                  string         `bson:"_id"`
+		Date                siteDateFormat `bson:",inline"`
+		CardAvatarNames     bool           `bson:"showCardAvatarFullNames"`
+		MinicardAvatarNames bool           `bson:"showMinicardAvatarFullNames"`
+		SupportEnabled      bool           `bson:"supportPageEnabled"`
+		SupportPublic       bool           `bson:"supportPagePublic"`
+		SupportTitle        string         `bson:"supportTitle"`
+		SupportText         string         `bson:"supportPageText"`
 	}
 	if err := s.db.Collection("settings").FindOne(r.Context(), bson.M{}).Decode(&settings); err != nil {
 		http.Error(w, "Settings are unavailable", http.StatusInternalServerError)

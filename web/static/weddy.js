@@ -1018,6 +1018,23 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     if (!event.repeat) toggle.click();
   });
 
+  up.on('change', '.js-admin-avatar-full-names', function (event, box) {
+    var pane = box.closest('.admin-avatar-names');
+    var error = pane.querySelector('.js-admin-avatar-names-error');
+    var field = box.dataset.side === 'minicard' ? 'showMinicardAvatarFullNames' : 'showCardAvatarFullNames';
+    var fields = {};
+    fields[field] = box.checked;
+    box.disabled = true;
+    error.hidden = true;
+    callAsync('/settings/update', { _id: pane.dataset.setting }, { $set: fields }).then(function (count) {
+      if (count !== 1) window.location.reload();
+    }).catch(function (err) {
+      box.checked = !fields[field];
+      error.textContent = err.reason || err.message;
+      error.hidden = false;
+    }).finally(function () { box.disabled = false; });
+  });
+
   up.on('click', '.js-admin-minicard-control', function (event, button) {
     if (button.disabled) return;
     button.disabled = true;
@@ -2302,6 +2319,18 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
   }, true);
   // The panels' own controls: each a board setting, written as WeKan's
   // Boards.update writes it (a board admin's, through /boards/update).
+  up.on('change', '.js-board-avatar-full-names', function (event, box) {
+    var pane = box.closest('.js-card-settings-pane');
+    var field = pane.dataset.side === 'minicard' ? 'showMinicardAvatarFullNames' : 'showCardAvatarFullNames';
+    var fields = {};
+    fields[field] = box.checked;
+    window.Meteor.callAsync('/boards/update', { _id: pane.dataset.board }, { $set: fields }).then(function () {
+      reloadBoard(true);
+    }).catch(function (err) {
+      box.checked = !fields[field];
+      window.alert(err.reason || err.message);
+    });
+  });
   function csPanelSet(el, set) {
     var pane = el.closest('.js-pop-over').querySelector('.js-card-settings-pane');
     return window.Meteor.callAsync('/boards/update', { _id: pane.dataset.board }, { $set: set }).then(function () {

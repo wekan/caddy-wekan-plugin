@@ -1758,6 +1758,7 @@ func (s *Server) boardPage(w http.ResponseWriter, r *http.Request, u *User) {
 			}
 			data["CardActivities"] = s.activityRows(r.Context(), b, bson.M{"boardId": b.ID, "cardId": c.ID}, lang, 100)
 			data["CardMembersEnabled"] = boardFlag(rawBoard, "allowsMembers", true)
+			data["CardAvatarNames"] = boardFlag(rawBoard, "showCardAvatarFullNames", siteDate.CardAvatarNames)
 			data["CardMembers"], data["BoardMembers"] = s.cardMemberChoices(r.Context(), b, &c)
 			if cls, ok := data["Checklists"].([]cardChecklist); ok {
 				bm, _ := data["BoardMembers"].([]memberChoice)

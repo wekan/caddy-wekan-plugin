@@ -73,7 +73,7 @@ var cardSettings struct {
 }
 
 // cardSettingsBoardFields are the board fields the rows' checkboxes write.
-var cardSettingsBoardFields = map[string]bool{}
+var cardSettingsBoardFields = map[string]bool{"showCardAvatarFullNames": true, "showMinicardAvatarFullNames": true}
 
 // cardSettingsHiddenField is where a side keeps its hidden sections
 // (cardSettingsSections.js HIDDEN_SECTIONS_FIELD).
@@ -266,6 +266,7 @@ type cardSettingsField struct {
 
 type cardSettingsPane struct {
 	Side, Title string
+	AvatarNames bool
 	// ScrumRevision is the board's, for the Scrum rows' scrum.configure.
 	ScrumRevision int
 	Sections      []cardSettingsPaneSection
@@ -276,6 +277,7 @@ type cardSettingsPane struct {
 func (s *Server) cardSettingsPanes(ctx context.Context, b *Board, u *User, lang string) []cardSettingsPane {
 	var board bson.M
 	_ = s.db.Collection("boards").FindOne(ctx, bson.M{"_id": eq(b.ID)}).Decode(&board)
+	site := s.siteDateFormat(ctx)
 	var visibility map[string]any
 	if sc, ok := plain(board["scrum"]).(map[string]any); ok {
 		visibility, _ = sc["visibility"].(map[string]any)
@@ -299,6 +301,12 @@ func (s *Server) cardSettingsPanes(ctx context.Context, b *Board, u *User, lang 
 	titles := map[string]string{"minicard": tr(lang, "show-on-minicard"), "card": tr(lang, "show-on-card")}
 	for _, side := range []string{"minicard", "card"} {
 		pane := cardSettingsPane{Side: side, Title: titles[side], ScrumRevision: int(revisionOf(board["scrumRevision"]))}
+		switch side {
+		case "minicard":
+			pane.AvatarNames = boardFlag(board, "showMinicardAvatarFullNames", site.MinicardAvatarNames)
+		case "card":
+			pane.AvatarNames = boardFlag(board, "showCardAvatarFullNames", site.CardAvatarNames)
+		}
 		hidden, _ := plain(board[cardSettingsHiddenField[side]]).([]any)
 		rows := rowsForSide(side, sideFieldOrder(board, side))
 		for _, id := range sectionOrderOf(board[cardSettingsOrderField[side]], side) {

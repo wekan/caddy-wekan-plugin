@@ -1087,6 +1087,12 @@
                 i.fa.fa-caret-down(aria-hidden="true")
               h3.card-settings-pane-title {{.Title}}
             .card-settings-pane-body.js-card-settings-pane-body
+              label
+                if .AvatarNames
+                  input.js-board-avatar-full-names(type="checkbox", checked)
+                else
+                  input.js-board-avatar-full-names(type="checkbox")
+                |  {{t $.L "fullname"}}
               .card-settings-inline-sections.js-card-settings-sections-sortable(data-side="{{.Side}}")
                 each sec in .Sections
                   .card-settings-inline-section.js-card-settings-section(data-section="{{.ID}}", class="{{if not .Shown}}is-section-hidden{{end}} {{if .Single}}is-single{{end}} {{if .Collapsed}}is-collapsed{{end}}")
@@ -2366,6 +2372,8 @@
                                         img.avatar.avatar-image(src="{{.Avatar}}", alt="{{.Name}}")
                                       else
                                         | {{.Initials}}
+                                    if .Fullname
+                                      span.card-avatar-full-name {{.Fullname}}
                             else if eq .Key "flowtime"
                               if $c.MinicardFlowActive
                                 .badge.minicard-flowtime(title="{{t $.L `flowtime`}}")
