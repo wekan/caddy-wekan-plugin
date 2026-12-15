@@ -25,7 +25,7 @@ func shopOrderQuote(board string, lines []shopCartLine, total int64, currency st
 	for _, line := range lines {
 		values = append(values, []any{line.ID, line.Title, line.SKU, line.Quantity, line.Unit, line.StockTracked})
 	}
-	encoded, _ := json.Marshal([]any{board, values, total, currency, settings["ordersBoardId"], settings["ordersListId"], settings["termsUrl"], settings["vatPercent"], settings["pricesIncludeVat"], settings["decrementStock"] != false, settings["billingIssuerName"], settings["billingIssuerVATID"]})
+	encoded, _ := json.Marshal([]any{board, values, total, currency, settings["ordersBoardId"], settings["ordersListId"], settings["termsUrl"], settings["vatPercent"], settings["pricesIncludeVat"], settings["decrementStock"] != false, settings["billingIssuerName"], settings["billingIssuerVATID"], settings["billingIssuerAddress"]})
 	return fmt.Sprintf("%x", sha256.Sum256(encoded))
 }
 
@@ -171,10 +171,10 @@ type shopOrderRecord struct {
 }
 
 type shopReceipt struct {
-	Total, Reference, Payment, PayPal string
-	PaymentLabel, Issuer, IssuerVATID string
-	Net, VAT                          string
-	Instructions                      []shopInstructions
+	Total, Reference, Payment, PayPal                string
+	PaymentLabel, Issuer, IssuerVATID, IssuerAddress string
+	Net, VAT                                         string
+	Instructions                                     []shopInstructions
 }
 
 func (receipt shopReceipt) writeTotals(out *strings.Builder, lang string) {
@@ -206,10 +206,10 @@ func shopSubmissionDigest(r *http.Request, u *User) string {
 func (s *Server) showShopReceipt(w http.ResponseWriter, r *http.Request, shop *Board, u *User, id string, receipt shopReceipt) {
 	lang := languageOf(r, u).Tag
 	message := strings.ReplaceAll(tr(lang, msg("shop-order-placed")), "__number__", id)
-	if receipt.IssuerVATID != "" || receipt.Issuer != "" || receipt.Net != "" || receipt.Payment != "" || receipt.PayPal != "" || receipt.Reference != "" || len(receipt.Instructions) > 0 {
+	if receipt.IssuerAddress != "" || receipt.IssuerVATID != "" || receipt.Issuer != "" || receipt.Net != "" || receipt.Payment != "" || receipt.PayPal != "" || receipt.Reference != "" || len(receipt.Instructions) > 0 {
 		s.render(w, r, "shop_order", http.StatusCreated, map[string]any{
 			"Title": shop.Title, "User": u, "Total": receipt.Total, "Payment": receipt.Payment, "PaymentLabel": receipt.PaymentLabel, "TaxNet": receipt.Net, "TaxVAT": receipt.VAT,
-			"Issuer": receipt.Issuer, "IssuerVATID": receipt.IssuerVATID, "Reference": receipt.Reference, "Instructions": receipt.Instructions, "PayPal": receipt.PayPal,
+			"Issuer": receipt.Issuer, "IssuerVATID": receipt.IssuerVATID, "IssuerAddress": receipt.IssuerAddress, "Reference": receipt.Reference, "Instructions": receipt.Instructions, "PayPal": receipt.PayPal,
 			"Message": message, "Shop": shopLocation(shop, "", ""),
 		})
 		return
@@ -330,9 +330,11 @@ func (s *Server) saveShopOrder(w http.ResponseWriter, r *http.Request, shop *Boa
 	}
 	receipt.Issuer, _ = shopContactField(strOf(settings["billingIssuerName"]), 200, false)
 	receipt.IssuerVATID, _ = shopContactField(strOf(settings["billingIssuerVATID"]), 100, false)
+	receipt.IssuerAddress, _ = shopContactField(strOf(settings["billingIssuerAddress"]), 500, true)
 	var description strings.Builder
 	for _, entry := range []struct{ label, value string }{
-		{msg("billing-issuer"), receipt.Issuer}, {msg("billing-vat-id"), receipt.IssuerVATID}, {msg("name"), name}, {msg("email"), email}, {msg("billing-phone"), phone},
+		{msg("billing-issuer"), receipt.Issuer}, {msg("billing-vat-id"), receipt.IssuerVATID},
+		{msg("billing-address"), receipt.IssuerAddress}, {msg("name"), name}, {msg("email"), email}, {msg("billing-phone"), phone},
 		{msg("billing-address"), delivery}, {msg("shop-note"), note},
 	} {
 		if entry.value != "" {
@@ -412,6 +414,10 @@ func (s *Server) saveShopOrder(w http.ResponseWriter, r *http.Request, shop *Boa
 		}
 		if receipt.IssuerVATID != "" {
 			fmt.Fprintln(&message, tr(lang, msg("billing-vat-id"))+":", receipt.IssuerVATID)
+		}
+		if receipt.IssuerAddress != "" {
+			fmt.Fprintln(&message, tr(lang, msg("billing-address"))+":")
+			fmt.Fprintln(&message, receipt.IssuerAddress)
 		}
 		receipt.writeTotals(&message, lang)
 		if reference != "" {

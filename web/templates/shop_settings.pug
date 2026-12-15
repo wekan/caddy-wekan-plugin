@@ -81,6 +81,10 @@
           input(type="text", name="billingIssuerVATID", maxlength="100", value="{{.Settings.billingIssuerVATID}}")
       p
         label
+          | {{t $.L "billing-issuer"}} · {{t $.L "billing-address"}}
+          textarea(name="billingIssuerAddress", maxlength="500", rows="3") {{.Settings.billingIssuerAddress}}
+      p
+        label
           | {{t $.L "billing-reference"}}
           select(name="referenceType")
             each option in .References

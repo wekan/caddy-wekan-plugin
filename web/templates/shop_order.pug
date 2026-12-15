@@ -5,6 +5,8 @@
       p {{t $.L "billing-issuer"}} {{.Issuer}}
     if .IssuerVATID
       p {{t $.L "billing-vat-id"}} {{.IssuerVATID}}
+    if .IssuerAddress
+      pre {{.IssuerAddress}}
     if .TaxNet
       p {{t $.L "billing-net"}} {{.TaxNet}}
       p {{t $.L "billing-vat"}} {{.TaxVAT}}

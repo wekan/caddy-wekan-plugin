@@ -230,6 +230,14 @@ func (s *Server) shopSettingsPage(w http.ResponseWriter, r *http.Request, u *Use
 			}
 			set["shopSettings.billingIssuerVATID"] = id
 		}
+		if r.PostForm.Has("billingIssuerAddress") {
+			address, valid := shopContactField(r.PostForm.Get("billingIssuerAddress"), 500, true)
+			if !valid {
+				http.Error(w, "Invalid Shop invoicer address", http.StatusBadRequest)
+				return
+			}
+			set["shopSettings.billingIssuerAddress"] = address
+		}
 		if r.PostForm.Has("vatPercent") {
 			rate, ok := shopNumber(r.PostForm.Get("vatPercent"))
 			if !ok || rate < 0 || rate > 100 {
