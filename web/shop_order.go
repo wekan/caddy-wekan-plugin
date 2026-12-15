@@ -204,7 +204,7 @@ func shopSEPAPayload(method bson.M, amount, currency, number, reference string) 
 	switch {
 	case strings.HasPrefix(reference, "RF"):
 		fields = append(fields, reference)
-	case strings.HasPrefix(reference, "+++"):
+	case reference != "":
 		fields = append(fields, "", reference)
 	default:
 		fields = append(fields, "", number)

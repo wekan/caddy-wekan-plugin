@@ -118,7 +118,7 @@ func TestShopSEPAPayload(t *testing.T) {
 	for _, tc := range []struct{ name, reference, suffix string }{
 		{"RF", "RF032026000024", "RF032026000024"},
 		{"Belgian", "+++020/2600/04222+++", "\n+++020/2600/04222+++"},
-		{"Finnish", "2026000422", "\norder"},
+		{"Finnish", "2026000422", "\n2026000422"},
 		{"no reference", "", "\norder"},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
