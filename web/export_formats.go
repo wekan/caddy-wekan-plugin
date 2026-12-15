@@ -272,7 +272,7 @@ func (s *Server) collectExternal(ctx context.Context, b *Board, u *User, format 
 	workbook := slices.Contains([]string{"monday", "teamwork", "businessmap", "planner", "wrike"}, format)
 	planning := want.has("scrum") && (workbook || slices.Contains([]string{
 		"pivotal", "linear", "openproject", "gitlab", "taiga", "jira", "asana", "deck", "kanboard", "zenkit", "trello", "trellozip",
-		"github", "gitea", "forgejo", "markdown", "opml", "leo", "todoist", "meistertask", "kanri", "nullboard", "mbox", "enex", "ticktick", "taskwarrior", "orgmode", "focalboard", "clickup", "quire", "redmine", "mslists", "azuredevops", "obsidian", "tasksorg", "superproductivity", "vikunja",
+		"github", "gitea", "forgejo", "markdown", "opml", "leo", "todoist", "meistertask", "kanri", "nullboard", "mbox", "enex", "ticktick", "taskwarrior", "orgmode", "focalboard", "clickup", "quire", "redmine", "mslists", "azuredevops", "obsidian", "tasksorg", "superproductivity", "vikunja", "notion",
 	}, format))
 	if planning {
 		filter := bson.M{"boardId": eq(b.ID), "state": bson.M{"$ne": "cancelled"}}
