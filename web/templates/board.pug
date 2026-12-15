@@ -2470,13 +2470,13 @@
                                     span.card-label(class="card-label-{{.Color}}", title="{{.Name}}") {{if $c.MinicardLabelText}}{{.Name}}{{end}}
                             else if eq .Key "location"
                               each loc in $c.MinicardSides.Locations
-                                .minicard-location
-                                  i.fa.fa-map-marker
+                                .minicard-location(role="img", aria-label="{{t $.L `location`}}: {{.}}")
+                                  i.fa.fa-map-marker(aria-hidden="true")
                                   | {{.}}
                             else if eq .Key "activities"
                               if $c.MinicardSides.LastActivity
-                                .minicard-last-activity(title="{{t $.L `activities`}}")
-                                  i.fa.fa-history
+                                .minicard-last-activity(role="img", aria-label="{{t $.L `last-activity`}}: {{$c.MinicardSides.LastActivity}}", title="{{t $.L `activities`}}")
+                                  i.fa.fa-history(aria-hidden="true")
                                   | {{$c.MinicardSides.LastActivity}}
                             else if eq .Key "descriptionBadge"
                               if $c.MinicardSides.DescriptionText

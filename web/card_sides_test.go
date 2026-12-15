@@ -140,7 +140,7 @@ func TestMinicardDescriptionText(t *testing.T) {
 	w.seedUser(t, "ann", "pw")
 	rb := newRESTBoard(t, w, login(t, w, "ann"), "Mini")
 	if _, err := w.db.Collection("cards").UpdateOne(ctx, bson.M{"_id": rb.Card},
-		bson.M{"$set": bson.M{"description": "**Description preview**"}}); err != nil {
+		bson.M{"$set": bson.M{"description": "**Description preview**", "locations": bson.A{bson.M{"name": "Office & lab"}}, "dateLastActivity": time.Date(2026, 3, 21, 12, 0, 0, 0, time.UTC)}}); err != nil {
 		t.Fatal(err)
 	}
 	client := w.client(t)
@@ -160,6 +160,11 @@ func TestMinicardDescriptionText(t *testing.T) {
 	if html := read(); strings.Contains(html, `class="minicard-description"`) ||
 		!strings.Contains(html, `role="img" aria-label="Description" title="**Description preview**"`) {
 		t.Fatal("the default should show the compact description badge")
+	}
+	configure(bson.M{"allowsLocationOnMinicard": true, "allowsActivitiesOnMinicard": true})
+	if html := read(); !strings.Contains(html, `aria-label="Location: Office &amp; lab"`) ||
+		!strings.Contains(html, `aria-label="Last activity: 2026-03-21`) {
+		t.Fatal("expected accessible location and activity labels")
 	}
 	configure(bson.M{"allowsDescriptionTextOnMinicard": true})
 	if html := read(); !strings.Contains(html, `class="minicard-description-title"`) ||
