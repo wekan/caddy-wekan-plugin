@@ -195,7 +195,7 @@ func TestMinicardNumberUsesReadableSource(t *testing.T) {
 		!strings.Contains(html, `aria-label="List: Queue &amp; review"`) {
 		t.Fatal("expected both swimlane badges and the accessible swimlane and list labels")
 	}
-	if strings.Count(html, "minicard-creator") != 2 ||
+	if strings.Count(html, `minicard-creator" role="group" aria-label="Creator"`) != 2 ||
 		!strings.Contains(html, `creator-avatar" title="ANN"`) ||
 		!strings.Contains(html, `src="/cdn/storage/avatars/test.png" alt="BOB"`) {
 		t.Fatal("the local and linked minicards should show their creators' initials or image")

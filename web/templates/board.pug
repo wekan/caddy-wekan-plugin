@@ -2414,7 +2414,7 @@
                                   |  {{.}}
                             else if eq .Key "creator"
                               if $c.MinicardCreator
-                                .minicard-creator
+                                .minicard-creator(role="group", aria-label="{{t $.L `creator`}}")
                                   span.member.creator-avatar(title="{{$c.MinicardCreator.Name}}")
                                     if $c.MinicardCreator.Avatar
                                       img.avatar.avatar-image(src="{{$c.MinicardCreator.Avatar}}", alt="{{$c.MinicardCreator.Name}}")
