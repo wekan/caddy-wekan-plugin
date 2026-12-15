@@ -36,9 +36,11 @@
               p {{t $.L "billing-amount"}} {{.TaxNet}}
               p {{t $.L "billing-vat"}} {{.TaxVAT}}
             p.shop-price {{t $.L "billing-total"}} {{.CartTotal}}
-            if .InvoiceDetails
-              h3 {{t $.L "billing-invoice"}}
-              pre {{.InvoiceDetails}}
+            each method in .Instructions
+              h3 {{.Label}}
+              if .Name
+                p {{.Name}}
+              pre {{.Details}}
             if .TermsURL
               p
                 a(href="{{.TermsURL}}", rel="noopener noreferrer") {{t $.L "shop-terms-url"}}

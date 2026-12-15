@@ -243,8 +243,7 @@ func (s *Server) boardShop(w http.ResponseWriter, r *http.Request, b *Board, u *
 				if checkout {
 					data["CheckoutReview"] = true
 					data["Issuer"], data["IssuerVATID"], data["IssuerAddress"] = receipt.Issuer, receipt.IssuerVATID, receipt.IssuerAddress
-					_, invoice := shopMethod(shopPaymentMethods(settings), "invoice")
-					data["InvoiceDetails"] = strOf(invoice["details"])
+					data["Instructions"] = shopManualInstructions(settings, lang)
 					if mayOrder {
 						data["OrderAction"] = "/b/" + b.ID + "/" + b.Slug + "/shop/order"
 						data["OrderID"], data["Quote"] = randomID(), quote
