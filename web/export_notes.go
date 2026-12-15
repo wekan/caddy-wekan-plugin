@@ -29,6 +29,7 @@ func mailboxHeader(value string) string {
 }
 
 func formatMailbox(d extBoard) string {
+	sprints := exportSprintNames(d)
 	var out strings.Builder
 	message := func(subject, text, author, date, id, parent string, labels []string) {
 		stamp := parseISO(date)
@@ -69,7 +70,7 @@ func formatMailbox(d extBoard) string {
 		if date == "" {
 			date = item.DueAt
 		}
-		message(item.Title, outlineCardBody(item), item.Creator, date, id, "", item.Labels)
+		message(item.Title, appendExportSprint(outlineCardBody(item), sprints[item.SprintID]), item.Creator, date, id, "", item.Labels)
 		for i, comment := range item.Comments {
 			stamp := comment.Date
 			if stamp == "" {
@@ -94,6 +95,7 @@ func escapeNoteXML(value string) string {
 }
 
 func formatEvernote(d extBoard, now time.Time) string {
+	sprints := exportSprintNames(d)
 	const stampFormat = "20060102T150405Z"
 	var out strings.Builder
 	out.WriteString("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n" +
@@ -114,7 +116,7 @@ func formatEvernote(d extBoard, now time.Time) string {
 		tag("title", title)
 		out.WriteString("    <content><![CDATA[<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"no\"?>" +
 			"<!DOCTYPE en-note SYSTEM \"http://xml.evernote.com/pub/enml2.dtd\"><en-note>")
-		for _, line := range strings.Split(noteLineBreaks.Replace(outlineCardBody(item)), "\n") {
+		for _, line := range strings.Split(noteLineBreaks.Replace(appendExportSprint(outlineCardBody(item), sprints[item.SprintID])), "\n") {
 			if strings.TrimSpace(line) == "" {
 				out.WriteString("<div><br/></div>")
 			} else {
