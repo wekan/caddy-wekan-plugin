@@ -54,6 +54,6 @@ section.global-search-page
       form(method="get", action="/global-search")
         input(type="hidden", name="q", value="{{.Query}}")
         if .Previous
-          button.js-prev-page(type="submit", name="page", value="{{.Previous}}") {{t $.L "previous-page"}}
+          button.js-prev-page.js-previous-page(type="submit", name="page", value="{{.Previous}}") {{t $.L "previous-page"}}
         if .Next
           button.js-next-page(type="submit", name="page", value="{{.Next}}") {{t $.L "next-page"}}
