@@ -788,7 +788,7 @@ body.is-dragging-checklist-item { user-select: none; -webkit-user-select: none; 
 .minicard-issue-type .fa-arrow-up::before { content: "\2191"; }
 .list-header-add-list .fa-plus-square-o::before,
 .minicard-issue-type .fa-plus-square::before { content: "\229E"; }
-.minicard-issue-type .fa-search::before { content: "\1F50D\FE0E"; }
+.js-global-search .fa-search::before, .minicard-issue-type .fa-search::before { content: "\1F50D\FE0E"; }
 .minicard-issue-type .fa-flask::before { content: "\2697\FE0E"; }
 .minicard-issue-type .fa-circle-o::before { content: "\25CB"; }
 .minicard-issue-type { display: inline-flex; align-items: center; gap: 0.25rem; font-size: 0.8em; padding: 0 0.3rem; border-radius: 3px; background: #eee; }
