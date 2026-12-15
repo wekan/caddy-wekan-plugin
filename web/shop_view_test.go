@@ -493,7 +493,11 @@ func TestShopSettingsEditor(t *testing.T) {
 		t.Fatal(err)
 	}
 	if _, err := w.db.Collection("boards").UpdateOne(ctx, bson.M{"_id": b.ID}, bson.M{
-		"$set": bson.M{"shopSettings.guestCheckout": true},
+		"$set": bson.M{"shopSettings.guestCheckout": true, "shopSettings.paymentMethods": bson.A{
+			bson.M{"id": "sepa-fixture", "enabled": true, "method": bson.M{
+				"type": "sepa", "name": "Fixture recipient", "iban": "fixture-iban", "bic": "fixture-bic",
+			}},
+		}},
 	}); err != nil {
 		t.Fatal(err)
 	}
@@ -557,6 +561,11 @@ func TestShopSettingsEditor(t *testing.T) {
 		t.Fatal(err)
 	}
 	settings := asM(board["shopSettings"])
+	index, sepa := shopMethod(shopPaymentMethods(settings), "sepa")
+	if index < 0 || sepa["name"] != "Fixture recipient" || sepa["iban"] != "fixture-iban" ||
+		sepa["bic"] != "fixture-bic" || asM(shopPaymentMethods(settings)[index])["id"] != "sepa-fixture" {
+		t.Fatal("saving the Shop settings changed the existing SEPA method")
+	}
 	_, other := shopMethod(shopPaymentMethods(settings), "other")
 	if other["label"] != "Store credit" || other["details"] != "Present your voucher" {
 		t.Fatalf("other payment instructions were lost: %v", other)
