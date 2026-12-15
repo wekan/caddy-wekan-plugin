@@ -182,6 +182,18 @@ func TestShopSEPAImageQuietZone(t *testing.T) {
 	}
 }
 
+func TestShopInstructionsOfferSEPAOnlyInEUR(t *testing.T) {
+	settings := bson.M{"paymentMethods": bson.A{
+		bson.M{"method": bson.M{"type": "sepa", "name": "Recipient", "iban": "DE89370400440532013000"}},
+		bson.M{"method": bson.M{"type": "invoice", "details": "Invoice follows"}},
+	}}
+	euros := shopManualInstructions(settings, "en", "EUR")
+	dollars := shopManualInstructions(settings, "en", "USD")
+	if len(euros) != 2 || euros[1].Label != "SEPA" || len(dollars) != 1 || dollars[0] != euros[0] {
+		t.Fatalf("unexpected payment instructions: EUR %v, USD %v", euros, dollars)
+	}
+}
+
 func TestShopReference(t *testing.T) {
 	// These values match WeKan's paymentReference(2026, 42, kind).
 	for kind, want := range map[string]string{

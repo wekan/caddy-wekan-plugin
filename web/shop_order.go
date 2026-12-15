@@ -33,7 +33,7 @@ func shopOrderQuote(board string, lines []shopCartLine, total int64, currency st
 	for _, line := range lines {
 		values = append(values, []any{line.ID, line.Title, line.SKU, line.Quantity, line.Unit, line.StockTracked})
 	}
-	instructions := shopManualInstructions(settings, "en")
+	instructions := shopManualInstructions(settings, "en", currency)
 	_, link := shopMethod(shopPaymentMethods(settings), "link")
 	_, paypal := shopMethod(shopPaymentMethods(settings), "paypal")
 	encoded, _ := json.Marshal([]any{
@@ -246,7 +246,7 @@ func shopSEPAImage(payload string) template.URL {
 
 type shopInstructions struct{ Label, Name, Details string }
 
-func shopManualInstructions(settings bson.M, lang string) []shopInstructions {
+func shopManualInstructions(settings bson.M, lang, currency string) []shopInstructions {
 	var instructions []shopInstructions
 	for _, option := range shopManualMethods {
 		_, method := shopMethod(shopPaymentMethods(settings), option.Kind)
@@ -259,7 +259,7 @@ func shopManualInstructions(settings bson.M, lang string) []shopInstructions {
 		}
 	}
 	_, sepa := shopMethod(shopPaymentMethods(settings), "sepa")
-	if iban := normalizeShopBankCode(strOf(sepa["iban"])); validShopIBAN(iban) {
+	if iban := normalizeShopBankCode(strOf(sepa["iban"])); currency == "EUR" && validShopIBAN(iban) {
 		details := iban
 		if bic := normalizeShopBankCode(strOf(sepa["bic"])); bic != "" {
 			details += "\n" + bic
@@ -480,7 +480,7 @@ func (s *Server) saveShopOrder(w http.ResponseWriter, r *http.Request, shop *Boa
 		writeShopOrderText(&description, receipt.Footer)
 		description.WriteByte('\n')
 	}
-	instructions := shopManualInstructions(settings, lang)
+	instructions := shopManualInstructions(settings, lang, record.Currency)
 	for _, instruction := range instructions {
 		description.WriteByte('\n')
 		writeShopOrderText(&description, instruction.Label)
