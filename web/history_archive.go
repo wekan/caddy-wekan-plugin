@@ -21,10 +21,14 @@ func (s *Server) replayTemplateListArchive(ctx context.Context, row, target map[
 	ids := make([]string, 0, len(values))
 	for _, value := range values {
 		id, ok := value.(string)
-		if !ok || !validID(id) {
+		if !ok {
 			return false
 		}
 		ids = append(ids, id)
+	}
+	in, ok := inIDs(ids)
+	if !ok {
+		return false
 	}
 	s.listArchiveMu.Lock()
 	defer s.listArchiveMu.Unlock()
@@ -53,7 +57,7 @@ func (s *Server) replayTemplateListArchive(ctx context.Context, row, target map[
 			return false
 		}
 		if len(ids) != 0 {
-			matching, err := s.db.Collection("cards").CountDocuments(ctx, bson.M{"_id": bson.M{"$in": ids},
+			matching, err := s.db.Collection("cards").CountDocuments(ctx, bson.M{"_id": in,
 				"boardId": eq(boardID), "listId": eq(listID), "archived": !archive, "deletedAt": nil})
 			if err != nil || matching != int64(len(ids)) {
 				return false

@@ -392,7 +392,7 @@ func (s *Server) replayHistoryRow(ctx context.Context, u *User, row map[string]a
 			if !ok || !validID(id) {
 				return nil, false
 			}
-			ids = append(ids, id)
+			ids = append(ids, queryText(id))
 		}
 		return ids, true
 	}
@@ -1276,7 +1276,7 @@ func (s *Server) replayCommentLifecycle(ctx context.Context, row, content map[st
 		filter := bson.M{"_id": eq(id), "boardId": eq(boardID), "cardId": eq(cardID),
 			"userId": eq(author), "text": eq(text)}
 		for _, field := range []string{"parentId", "createdAt", "modifiedAt"} {
-			filter[field] = restored[field]
+			filter[field] = historyLiteral(restored[field])
 		}
 		result, err := s.db.Collection("card_comments").DeleteOne(ctx, filter)
 		return err == nil && result.DeletedCount == 1
@@ -1348,14 +1348,26 @@ func (s *Server) replayChecklistLifecycle(ctx context.Context, row, content map[
 	return complete
 }
 
+// Keep snapshot values literal, including null for absent optional fields.
+func historyLiteral(value any) bson.M {
+	if text, ok := value.(string); ok {
+		return eq(text)
+	}
+	return bson.M{"$eq": value}
+}
+
 func (s *Server) removeChecklistFromHistory(ctx context.Context, checklist bson.M, items []bson.M, legacyBoard bool) bool {
 	itemsCollection := s.db.Collection("checklistItems")
 	scope := bson.M{"checklistId": eq(docString(checklist, "_id"))}
 	filterFor := func(doc bson.M, optional ...string) bson.M {
-		filter := maps.Clone(doc)
-		delete(filter, "modifiedAt")
+		filter := make(bson.M, len(doc))
+		for field, value := range doc {
+			if field != "modifiedAt" {
+				filter[field] = historyLiteral(value)
+			}
+		}
 		for _, field := range optional {
-			filter[field] = doc[field]
+			filter[field] = historyLiteral(doc[field])
 		}
 		return filter
 	}
@@ -1374,7 +1386,7 @@ func (s *Server) removeChecklistFromHistory(ctx context.Context, checklist bson.
 	checklists := s.db.Collection("checklists")
 	filter := filterFor(checklist, "createdAt", "dueAt", "finishedAt")
 	if legacyBoard {
-		filter["boardId"] = bson.M{"$in": bson.A{checklist["boardId"], nil}}
+		filter["boardId"] = bson.M{"$in": bson.A{queryText(docString(checklist, "boardId")), nil}}
 	}
 	for _, field := range []string{"hideCheckedChecklistItems", "hideAllChecklistItems", "showChecklistAtMinicard"} {
 		if checklist[field] == false {
@@ -1438,7 +1450,7 @@ func (s *Server) replayChecklistItemLifecycle(ctx context.Context, row, content 
 		return false
 	}
 	if s.findDoc(ctx, "cards", bson.M{"_id": eq(cardID), "boardId": eq(boardID), "deletedAt": nil}) == nil ||
-		s.findDoc(ctx, "checklists", bson.M{"_id": eq(checklistID), "cardId": eq(cardID), "boardId": bson.M{"$in": bson.A{boardID, nil}}}) == nil {
+		s.findDoc(ctx, "checklists", bson.M{"_id": eq(checklistID), "cardId": eq(cardID), "boardId": bson.M{"$in": bson.A{queryText(boardID), nil}}}) == nil {
 		return false
 	}
 	sort, ok := toFloat(doc["sort"])
@@ -1462,7 +1474,7 @@ func (s *Server) replayChecklistItemLifecycle(ctx context.Context, row, content 
 		filter := bson.M{"_id": eq(id), "boardId": eq(boardID), "cardId": eq(cardID), "checklistId": eq(checklistID),
 			"title": eq(title), "sort": sort}
 		if added && docString(doc, "boardId") == "" {
-			filter["boardId"] = bson.M{"$in": bson.A{boardID, nil}}
+			filter["boardId"] = bson.M{"$in": bson.A{queryText(boardID), nil}}
 		}
 		if item["isFinished"] == true {
 			filter["isFinished"] = true
@@ -1470,7 +1482,7 @@ func (s *Server) replayChecklistItemLifecycle(ctx context.Context, row, content 
 			filter["isFinished"] = bson.M{"$in": bson.A{false, nil}}
 		}
 		for _, field := range []string{"createdAt", "dueAt", "assigneeId"} {
-			filter[field] = item[field]
+			filter[field] = historyLiteral(item[field])
 		}
 		result, err := s.db.Collection("checklistItems").DeleteOne(ctx, filter)
 		return err == nil && result.DeletedCount == 1
@@ -1596,7 +1608,7 @@ func (s *Server) replayVotingField(ctx context.Context, u *User, row map[string]
 	if !deadline {
 		path += "." + key
 	}
-	filter[path] = bson.M{"$eq": before}
+	filter[path] = historyLiteral(before)
 	update := bson.M{"$set": bson.M{path: after}}
 	if after == nil {
 		update = bson.M{"$unset": bson.M{path: ""}}
@@ -1711,7 +1723,7 @@ func (s *Server) replayChecklistItemPosition(ctx context.Context, u *User, row m
 		if s.db.Collection("cards").FindOne(ctx, bson.M{"_id": eq(cardID), "boardId": eq(boardID), "deletedAt": nil,
 			"archived": bson.M{"$ne": true}}).Decode(&card) != nil || card.Type == "cardType-linkedCard" ||
 			s.findDoc(ctx, "checklists", bson.M{"_id": eq(checklistID), "cardId": eq(cardID),
-				"boardId": bson.M{"$in": bson.A{boardID, nil}}}) == nil {
+				"boardId": bson.M{"$in": bson.A{queryText(boardID), nil}}}) == nil {
 			return false, nil
 		}
 		if !board.WritableIn(ctx, s, u, "write", &card) {
@@ -1723,8 +1735,8 @@ func (s *Server) replayChecklistItemPosition(ctx context.Context, u *User, row m
 	if direction == "undo" {
 		from, to = to, from
 	}
-	filter := bson.M{"_id": eq(docString(row, "entityId")), "boardId": bson.M{"$in": bson.A{boardID, nil}},
-		"cardId": from["cardId"], "checklistId": from["checklistId"], "sort": from["sort"]}
+	filter := bson.M{"_id": eq(docString(row, "entityId")), "boardId": bson.M{"$in": bson.A{queryText(boardID), nil}},
+		"cardId": eq(docString(from, "cardId")), "checklistId": eq(docString(from, "checklistId")), "sort": from["sort"]}
 	to["modifiedAt"] = time.Now().UTC()
 	result, err := s.db.Collection("checklistItems").UpdateOne(ctx, filter, bson.M{"$set": to})
 	return err == nil && result.ModifiedCount == 1, err

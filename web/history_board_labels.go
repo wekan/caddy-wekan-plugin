@@ -58,7 +58,7 @@ func (s *Server) replayBoardLabelHistory(ctx context.Context, u *User, row map[s
 			position := int(min(index, float64(len(labels))))
 			update = bson.M{"$push": bson.M{"labels": bson.M{"$each": bson.A{label}, "$position": position}}}
 		}
-		selectedCards["_id"] = bson.M{"$in": cardIDs}
+		selectedCards["_id"] = dbIn(cardIDs)
 	}
 	if update != nil {
 		result, err := boards.UpdateOne(ctx, restRevisionScope(doc, bson.M{"labels": nil}), update)

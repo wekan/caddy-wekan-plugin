@@ -350,6 +350,10 @@ type archiveCascadeChildKey struct{}
 
 // Resume only the cards selected when the template-list operation was claimed.
 func (s *Server) archiveTemplateListCards(ctx context.Context, userID, boardID, listID string, archive bool, now time.Time, ids []string, replay string) error {
+	in, ok := inIDs(ids)
+	if !ok {
+		return errors.New("invalid archive batch card ID")
+	}
 	scope := bson.M{"boardId": eq(boardID), "listId": eq(listID), "archived": !archive, "deletedAt": nil}
 	update := archiveStateUpdate(archive, now)
 	for _, id := range ids {
@@ -361,9 +365,9 @@ func (s *Server) archiveTemplateListCards(ctx context.Context, userID, boardID, 
 	finish := bson.M{"_id": eq(listID), "boardId": eq(boardID), "archived": archive, "archiveCascadePending": archive,
 		"archiveCascadeReplay": nil}
 	if replay != "" {
-		finish["archiveCascadeReplay"] = replay
+		finish["archiveCascadeReplay"] = eq(replay)
 		if len(ids) != 0 {
-			n, err := s.db.Collection("cards").CountDocuments(ctx, bson.M{"_id": bson.M{"$in": ids},
+			n, err := s.db.Collection("cards").CountDocuments(ctx, bson.M{"_id": in,
 				"boardId": eq(boardID), "listId": eq(listID), "archived": archive, "deletedAt": nil})
 			if err != nil {
 				return err

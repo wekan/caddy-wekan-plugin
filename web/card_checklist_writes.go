@@ -468,7 +468,7 @@ func (s *Server) transferChecklist(ctx context.Context, id, sourceBoard, sourceC
 		return false, err
 	}
 	_, err = s.db.Collection("checklistItems").UpdateMany(ctx, bson.M{"checklistId": eq(id), "cardId": eq(sourceCard),
-		"boardId": bson.M{"$in": bson.A{sourceBoard, nil}}}, bson.M{"$set": target})
+		"boardId": bson.M{"$in": bson.A{queryText(sourceBoard), nil}}}, bson.M{"$set": target})
 	if err == nil {
 		_, err = s.db.Collection("activities").UpdateMany(ctx, bson.M{"checklistId": eq(id), "cardId": eq(sourceCard)},
 			bson.M{"$set": bson.M{"cardId": targetCard}})

@@ -51,8 +51,7 @@ func TestEveryQueryValueIsEqOrAnID(t *testing.T) {
 				// doc["_id"], or dbIn(...) - ids read from documents, only the
 				// ones that are ids.
 				if strings.HasPrefix(v, "eq(") || strings.HasPrefix(v, "queryText(") || strings.HasPrefix(v, `bson.M{"$ne": queryText(`) || strings.HasPrefix(v, `bson.M{"$in": bson.A{queryText(`) || strings.HasPrefix(v, "exactFold(") || strings.HasPrefix(v, "containsFold(") || (strings.Contains(v, ".") && strings.HasSuffix(v, "ID")) || strings.HasSuffix(v, `["_id"]`) || v == "randomID()" || v == "in" || strings.HasPrefix(v, "dbIn(") || strings.HasPrefix(v, "storedHash(") || constantsOnly(v) || numberConstant.MatchString(v) || strings.HasPrefix(v, "hashToken(") ||
-					v == `"*"` || (v == `bson.M{"$eq": nil` && m[1] == "swimlaneId") ||
-					(v == `bson.M{"$in": ids` && m[1] == "_id" && (f == "api_lanes.go" || f == "history_archive.go")) {
+					v == `"*"` || (v == `bson.M{"$eq": nil` && m[1] == "swimlaneId") {
 					continue
 				}
 				offenders = append(offenders, fmt.Sprintf("%s:%d %s: %s", f, i+1, m[1], v))

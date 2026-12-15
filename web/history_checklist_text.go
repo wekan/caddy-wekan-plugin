@@ -274,7 +274,12 @@ func writeChecklistTextItem(ctx context.Context, coll *mongo.Collection, before,
 	}
 	filter := bson.M{"modifiedAt": bson.M{"$exists": false}}
 	for field, value := range before {
-		filter[field] = bson.M{"$eq": value, "$exists": true}
+		if field == "" || unsafeMapKey(field) {
+			return checklistTextConflict()
+		}
+		comparison := historyLiteral(value)
+		comparison["$exists"] = true
+		filter[field] = comparison
 	}
 	if after == nil {
 		deleted, err := coll.DeleteOne(ctx, filter)

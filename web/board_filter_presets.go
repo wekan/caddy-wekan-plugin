@@ -188,7 +188,7 @@ func (s *Server) boardFilterPresets(w http.ResponseWriter, r *http.Request, u *U
 				coll = s.db.Collection("savedCardFilters")
 				id = imported
 			}
-			scope["_id"] = id
+			scope["_id"] = eq(id)
 			result, err := coll.DeleteOne(r.Context(), scope)
 			if err != nil {
 				http.Error(w, "Could not delete filter", http.StatusInternalServerError)
