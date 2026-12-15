@@ -1889,6 +1889,11 @@ label[for="auto-archive-days"] {
 
 .table-view { width: 100%; }
 .table-view-table { width: 100%; table-layout: fixed; }
+@media (max-width: 800px) {
+  .table-view-table .table-view-secondary-column { display: none; }
+  .table-view-table td { overflow-wrap: anywhere; }
+  .table-view-table select { max-width: 100%; }
+}
 .table-view-cell-card-title a {
   display: block;
   overflow: hidden;

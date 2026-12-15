@@ -2071,7 +2071,7 @@
           thead
             tr
               each heading in .TableHeadings
-                th(scope="col", aria-sort="{{.Aria}}")
+                th(scope="col", aria-sort="{{.Aria}}", class="{{if .Secondary}}table-view-secondary-column{{end}}")
                   a(href="{{.URL}}", up-follow, up-target=".board-wrapper", up-history="true") {{.Label}}
               if .TableMoveLists
                 th(scope="col") {{t $.L "moveCardPopup-title"}}
@@ -2085,11 +2085,11 @@
                   a(href="/b/{{$.Board.ID}}/{{$.Board.Slug}}/{{.ID}}{{$.TableCardQuery}}", up-follow, up-target=".board-wrapper", up-history="true") {{.Title}}
                 td {{.List}}
                 td {{.Lane}}
-                td {{.Start}}
-                td {{.Due}}
-                td {{.Members}}
-                td {{.Assignees}}
-                td {{.Labels}}
+                td.table-view-secondary-column {{.Start}}
+                td.table-view-secondary-column {{.Due}}
+                td.table-view-secondary-column {{.Members}}
+                td.table-view-secondary-column {{.Assignees}}
+                td.table-view-secondary-column {{.Labels}}
                 if $.TableMoveLists
                   td
                     if .CanMove

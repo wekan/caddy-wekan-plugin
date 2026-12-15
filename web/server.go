@@ -1723,7 +1723,7 @@ func (s *Server) boardPage(w http.ResponseWriter, r *http.Request, u *User) {
 					rows[i].GroupStart = i == 0 || rows[i].LaneIndex != rows[i-1].LaneIndex
 				}
 			}
-			var headings []map[string]string
+			var headings []map[string]any
 			for index, key := range keys {
 				nextColumn := strconv.Itoa(index)
 				direction, aria := "asc", "none"
@@ -1737,7 +1737,7 @@ func (s *Server) boardPage(w http.ResponseWriter, r *http.Request, u *User) {
 				query.Set("tableSort", nextColumn)
 				query.Set("tableDirection", direction)
 				query.Set("view", "table")
-				headings = append(headings, map[string]string{"Label": tr(lang, key), "Aria": aria, "URL": "?" + query.Encode()})
+				headings = append(headings, map[string]any{"Label": tr(lang, key), "Aria": aria, "URL": "?" + query.Encode(), "Secondary": index >= 3})
 			}
 			data["TableHeadings"], data["TableRows"] = headings, rows
 		}
