@@ -299,8 +299,10 @@ func TestShopBoardView(t *testing.T) {
 		if attempt == 0 {
 			update("boards", b.ID, bson.M{
 				"shopSettings.billingIssuerName": "Changed issuer", "shopSettings.billingIssuerVATID": "CHANGED-ID",
-				"shopSettings.billingIssuerAddress": "Changed address",
+				"shopSettings.billingIssuerAddress": "Changed address", "shopSettings.billingFooter": "Changed footer",
 			})
+		} else if strings.Contains(page, "Changed footer") {
+			t.Fatal("order retry rendered the current footer instead of the saved receipt")
 		}
 	}
 	form["note"] = []string{"mismatched retry"}
