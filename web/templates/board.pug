@@ -2560,8 +2560,8 @@
                                     if $c.MinicardChecklistTitle
                                       h4.checklist-title {{.Title}}
                                     if .Due
-                                      span.minicard-checklist-due(title="{{t $.L `card-due`}}")
-                                        i.fa.fa-clock-o
+                                      span.minicard-checklist-due(role="img", aria-label="{{t $.L `card-due`}}: {{.Due}}", title="{{t $.L `card-due`}}")
+                                        i.fa.fa-clock-o(aria-hidden="true")
                                         |  {{.Due}}
                                   if .Percent
                                     .checklist-progress-bar-container

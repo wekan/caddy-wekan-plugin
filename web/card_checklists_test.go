@@ -533,6 +533,15 @@ func TestChecklistDueDates(t *testing.T) {
 	if !strings.Contains(html, `<time datetime="2026-11-20T15:00:00Z">`) || !strings.Contains(html, "checklist-item-due-date") {
 		t.Error("both badges, with their <time>")
 	}
+	if _, err := w.db.Collection("boards").UpdateOne(ctx, bson.M{"_id": b.ID}, bson.M{"$set": bson.M{"allowsChecklistDueDateOnMinicard": true}}); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := w.db.Collection("checklists").UpdateOne(ctx, bson.M{"_id": "cl"}, bson.M{"$set": bson.M{"showChecklistAtMinicard": true}}); err != nil {
+		t.Fatal(err)
+	}
+	if _, html := get(t, ann, w.srv.URL+"/b/"+b.ID+"/"+b.Slug); !strings.Contains(html, `minicard-checklist-due" role="img" aria-label="Due: 2026-11-20`) {
+		t.Error("the minicard checklist exposes the due date to assistive technology")
+	}
 	for _, bad := range []string{"", "tomorrow", "0026-11-20T15:00:00Z", "12026-11-20T15:00:00Z"} {
 		if code := post(ann, "/due", url.Values{"at": {bad}}); code != http.StatusBadRequest {
 			t.Errorf("negative: %q refused: %d", bad, code)
