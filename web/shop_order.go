@@ -271,12 +271,13 @@ func shopManualInstructions(settings bson.M, lang, currency string) []shopInstru
 }
 
 type shopOrderLine struct {
-	CardID    string `bson:"cardId"`
-	Title     string `bson:"title"`
-	SKU       string `bson:"sku"`
-	Quantity  int    `bson:"quantity"`
-	UnitMinor int64  `bson:"unitMinor"`
-	LineMinor int64  `bson:"lineMinor"`
+	CardID       string `bson:"cardId"`
+	Title        string `bson:"title"`
+	SKU          string `bson:"sku"`
+	Quantity     int    `bson:"quantity"`
+	UnitMinor    int64  `bson:"unitMinor"`
+	LineMinor    int64  `bson:"lineMinor"`
+	StockFieldID string `bson:"stockFieldId,omitempty"`
 }
 
 type shopOrderBilling struct {
@@ -538,10 +539,14 @@ func (s *Server) saveShopOrder(w http.ResponseWriter, r *http.Request, shop *Boa
 	}
 	record.Lines = make([]shopOrderLine, 0, len(lines))
 	for _, line := range lines {
-		record.Lines = append(record.Lines, shopOrderLine{
+		savedLine := shopOrderLine{
 			CardID: line.ID, Title: line.Title, SKU: line.SKU, Quantity: line.Quantity,
 			UnitMinor: line.UnitMinor, LineMinor: line.LineMinor,
-		})
+		}
+		if line.StockTracked {
+			savedLine.StockFieldID = strOf(settings["stockFieldId"])
+		}
+		record.Lines = append(record.Lines, savedLine)
 	}
 	order := struct {
 		Card      `bson:",inline"`

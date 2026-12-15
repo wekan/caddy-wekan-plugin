@@ -522,6 +522,9 @@ func TestShopBoardView(t *testing.T) {
 		t.Fatalf("incorrect saved amounts: %+v", saved.Order)
 	}
 	line := saved.Order.Lines[0]
+	if line.StockFieldID != stockID {
+		t.Fatalf("order stock field: got %q, want %q", line.StockFieldID, stockID)
+	}
 	if line.CardID != b.Card || line.Title != "Listed product" || line.SKU != "TEST-SKU" || line.Quantity != 2 || line.UnitMinor != 1250 || line.LineMinor != 2500 ||
 		saved.Reference == "" || !strings.Contains(saved.Description, saved.Reference) {
 		t.Fatalf("incorrect saved line or reference: %+v, %q", line, saved.Reference)
