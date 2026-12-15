@@ -300,14 +300,19 @@ func TestNotificationRecipientsScopeCommentMentions(t *testing.T) {
 			t.Fatalf("comment %s: dispatch user in recipients %v", commentID, recipients)
 		}
 	}
+	if _, err := w.db.Collection("card_comments").InsertOne(ctx, bson.M{
+		"_id": "foreign", "boardId": "foreign-board", "cardId": "target", "text": "@actor",
+	}); err != nil {
+		t.Fatal(err)
+	}
 	// A named mention of the actor suppresses ordinary board-watch delivery
-	// only when that mention belongs to the activity card.
-	for _, commentID := range []string{"target", "other"} {
+	// only when that mention belongs to the activity board and card.
+	for _, commentID := range []string{"target", "other", "foreign"} {
 		recipients := w.s.notificationRecipients(ctx, actor.ID, bson.M{
 			"boardId": board.ID, "cardId": "target", "commentId": commentID,
 		}, nil)
 		gotWatcher := slices.Contains(recipients, watcher.ID)
-		if gotWatcher != (commentID == "other") {
+		if gotWatcher != (commentID != "target") {
 			t.Fatalf("comment %s: recipients %v", commentID, recipients)
 		}
 	}
