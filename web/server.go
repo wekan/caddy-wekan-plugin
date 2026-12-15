@@ -3186,6 +3186,29 @@ func (s *Server) cardTitlePage(w http.ResponseWriter, r *http.Request, u *User) 
 		http.Error(w, "invalid card title", http.StatusBadRequest)
 		return
 	}
+	if c.Type == "cardType-linkedCard" {
+		ctx := r.Context()
+		var raw bson.M
+		if err := s.db.Collection("cards").FindOne(ctx, bson.M{"_id": eq(c.ID), "boardId": b.ID}).Decode(&raw); err != nil {
+			http.NotFound(w, r)
+			return
+		}
+		source, _, sourceBoard := s.flowCardSource(ctx, &c, raw, u)
+		if source == nil || !sourceBoard.WritableIn(ctx, s, u, "write", source) {
+			http.Error(w, "source card cannot be changed", http.StatusForbidden)
+			return
+		}
+		if source.Title != title {
+			filter := bson.M{"_id": eq(source.ID), "boardId": sourceBoard.ID, "deletedAt": nil, "archived": bson.M{"$ne": true}}
+			result, err := s.cardsUpdateOne(ctx, u.ID, filter, bson.M{"$set": bson.M{"title": title, "modifiedAt": time.Now().UTC()}})
+			if err != nil || result.MatchedCount != 1 {
+				http.Error(w, "could not rename source card", http.StatusConflict)
+				return
+			}
+			s.cardTextActivities(ctx, u, source, bson.M{"title": title})
+			s.hub.publishFrom(sourceBoard.ID, "board-changed", r.Header.Get("X-Weddy-Page"))
+		}
+	}
 	if title != c.Title {
 		if _, err := s.cardsUpdateOne(r.Context(), u.ID, bson.M{"_id": c.ID}, bson.M{"$set": bson.M{"title": title, "modifiedAt": time.Now().UTC()}}); err != nil {
 			http.Error(w, err.Error(), http.StatusInternalServerError)
