@@ -201,6 +201,13 @@ func TestSendInvitation(t *testing.T) {
 	if row.Count != 1 {
 		t.Fatalf("the attempt is recorded: %d", row.Count)
 	}
+	beforeMixedGrant := len(sink.messages())
+	if code, out := call(bobc, `[["mixed@example.invalid"],["`+mine.ID+`","`+victim.ID+`"]]`); code != 400 || out["error"] != "not-allowed" {
+		t.Fatalf("negative: a mixed grant must be rejected in full: %d %v", code, out)
+	}
+	if n, err := w.db.Collection("invitation_codes").CountDocuments(ctx, bson.M{"email": "mixed@example.invalid"}); err != nil || n != 0 || len(sink.messages()) != beforeMixedGrant {
+		t.Fatalf("mixed grant created a code or delivered email: codes=%d error=%v", n, err)
+	}
 	if code, out := call(bobc, `[["member@example.invalid"],["`+mine.ID+`"]]`); code != 200 {
 		t.Fatalf("a domain-approved member invites to their own board: %d %v", code, out)
 	}
