@@ -1661,8 +1661,27 @@ func (s *Server) boardPage(w http.ResponseWriter, r *http.Request, u *User) {
 				}
 			}
 			keys := []string{"title", "list", "swimlane", "card-start", "card-due", "members", "assignees", "labels", "card-received", "card-end"}
+			boardSettings := s.boardDoc(r, b)
+			visible := map[int]bool{
+				3: data["TableStartEditable"] == true || boardFlag(boardSettings, "allowsStartDateOnMinicard", false),
+				4: data["TableDueEditable"] == true || boardFlag(boardSettings, "allowsDueDateOnMinicard", false),
+				8: data["TableReceivedEditable"] == true || boardFlag(boardSettings, "allowsReceivedDateOnMinicard", false),
+				9: data["TableEndEditable"] == true || boardFlag(boardSettings, "allowsEndDateOnMinicard", false),
+			}
+			data["TableStartVisible"], data["TableDueVisible"] = visible[3], visible[4]
+			data["TableReceivedVisible"], data["TableEndVisible"] = visible[8], visible[9]
+			isVisible := func(index int) bool {
+				enabled, isDate := visible[index]
+				return !isDate || enabled
+			}
+			columnCount := len(keys)
+			for _, enabled := range visible {
+				if !enabled {
+					columnCount--
+				}
+			}
 			index, err := strconv.Atoi(column)
-			if err == nil && index >= 0 && index < len(keys) && strconv.Itoa(index) == column {
+			if err == nil && index >= 0 && index < len(keys) && isVisible(index) && strconv.Itoa(index) == column {
 				sort.SliceStable(rows, func(i, j int) bool {
 					if grouped && rows[i].LaneIndex != rows[j].LaneIndex {
 						return rows[i].LaneIndex < rows[j].LaneIndex
@@ -1726,9 +1745,9 @@ func (s *Server) boardPage(w http.ResponseWriter, r *http.Request, u *User) {
 					}
 				}
 				data["TableMoveLists"] = moveLists
-				data["TableColumnCount"] = len(keys) + 1
+				data["TableColumnCount"] = columnCount + 1
 			} else {
-				data["TableColumnCount"] = len(keys)
+				data["TableColumnCount"] = columnCount
 			}
 			data["TableReturnURL"] = "/b/" + b.ID + "/" + b.Slug + cardQuery
 			query.Del("tablePage")
@@ -1741,6 +1760,9 @@ func (s *Server) boardPage(w http.ResponseWriter, r *http.Request, u *User) {
 			}
 			var headings []map[string]any
 			for index, key := range keys {
+				if !isVisible(index) {
+					continue
+				}
 				nextColumn := strconv.Itoa(index)
 				direction, aria := "asc", "none"
 				if nextColumn == column {
