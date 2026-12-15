@@ -385,8 +385,8 @@ func (s *Server) shopSettingsPage(w http.ResponseWriter, r *http.Request, u *Use
 		}
 		if r.PostForm.Has("sepaIBAN") {
 			name, valid := shopContactField(r.PostForm.Get("sepaName"), 70, false)
-			iban := strings.ToUpper(strings.Join(strings.Fields(r.PostForm.Get("sepaIBAN")), ""))
-			bic := strings.ToUpper(strings.Join(strings.Fields(r.PostForm.Get("sepaBIC")), ""))
+			iban := normalizeShopBankCode(r.PostForm.Get("sepaIBAN"))
+			bic := normalizeShopBankCode(r.PostForm.Get("sepaBIC"))
 			remove := name == "" && iban == "" && bic == ""
 			method := bson.M{"type": "sepa", "name": name, "iban": iban, "bic": bic}
 			// Reserve room for the maximum amount and the full checkout order ID.

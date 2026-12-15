@@ -264,7 +264,7 @@ func TestShopBoardView(t *testing.T) {
 			bson.M{"id": "bank", "enabled": true,
 				"method": bson.M{"type": "bank-transfer", "name": "Shop test recipient", "details": "Account fixture"}},
 			bson.M{"id": "sepa", "enabled": true, "method": bson.M{
-				"type": "sepa", "name": "SEPA fixture recipient", "iban": "DE89370400440532013000", "bic": "COBADEFF",
+				"type": "sepa", "name": "SEPA fixture recipient", "iban": "de89 3704 0044 0532 0130 00", "bic": "cobadeff",
 			}},
 			bson.M{"id": "invoice", "enabled": true, "method": bson.M{"type": "invoice", "details": "Invoice follows by email"}},
 			bson.M{"id": "cash", "enabled": true, "method": bson.M{"type": "cash", "details": "Pay at pickup"}},

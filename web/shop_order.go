@@ -169,6 +169,10 @@ var shopManualMethods = []struct{ Kind, Label, Field string }{
 var shopIBAN = regexp.MustCompile(`^[A-Z]{2}[0-9]{2}[A-Z0-9]{10,30}$`)
 var shopBIC = regexp.MustCompile(`^[A-Z]{6}[A-Z0-9]{2}([A-Z0-9]{3})?$`)
 
+func normalizeShopBankCode(code string) string {
+	return strings.ToUpper(strings.Join(strings.Fields(code), ""))
+}
+
 func validShopIBAN(iban string) bool {
 	if !shopIBAN.MatchString(iban) {
 		return false
@@ -188,7 +192,7 @@ var shopSEPAAmount = regexp.MustCompile(`^(0|[1-9][0-9]{0,8})[.][0-9]{2}$`)
 
 func shopSEPAPayload(method bson.M, amount, currency, number, reference string) string {
 	name, validName := shopContactField(strOf(method["name"]), 70, false)
-	iban, bic := strOf(method["iban"]), strOf(method["bic"])
+	iban, bic := normalizeShopBankCode(strOf(method["iban"])), normalizeShopBankCode(strOf(method["bic"]))
 	if currency != "EUR" || !shopSEPAAmount.MatchString(amount) || amount == "0.00" ||
 		!validName || name == "" ||
 		!validShopIBAN(iban) || (bic != "" && !shopBIC.MatchString(bic)) {
@@ -247,9 +251,9 @@ func shopManualInstructions(settings bson.M, lang string) []shopInstructions {
 		}
 	}
 	_, sepa := shopMethod(shopPaymentMethods(settings), "sepa")
-	if iban := strOf(sepa["iban"]); validShopIBAN(iban) {
+	if iban := normalizeShopBankCode(strOf(sepa["iban"])); validShopIBAN(iban) {
 		details := iban
-		if bic := strOf(sepa["bic"]); bic != "" {
+		if bic := normalizeShopBankCode(strOf(sepa["bic"])); bic != "" {
 			details += "\n" + bic
 		}
 		instructions = append(instructions, shopInstructions{"SEPA", strOf(sepa["name"]), details})
