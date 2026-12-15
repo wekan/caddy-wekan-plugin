@@ -656,31 +656,37 @@ func (s *Server) apiAddCard(w http.ResponseWriter, r *http.Request, u *User) {
 	writeJSON(w, http.StatusOK, map[string]string{"_id": id})
 }
 
-func (s *Server) cardOf(w http.ResponseWriter, r *http.Request, b *Board) *Card {
+func (s *Server) readScopedCard(w http.ResponseWriter, r *http.Request, b *Board, result any) bool {
 	card, list := r.PathValue("card"), r.PathValue("list")
 	if !validID(card) || !validID(list) {
 		apiError(w, http.StatusNotFound, "no such card")
-		return nil
+		return false
 	}
-	var c Card
-	err := s.db.Collection("cards").FindOne(r.Context(), bson.M{"_id": eq(card), "boardId": b.ID, "listId": eq(list), "deletedAt": nil}).Decode(&c)
+	err := s.db.Collection("cards").FindOne(r.Context(), bson.M{"_id": eq(card), "boardId": eq(b.ID), "listId": eq(list), "deletedAt": nil}).Decode(result)
 	if err != nil {
 		if errors.Is(err, mongo.ErrNoDocuments) {
 			apiError(w, http.StatusNotFound, "no such card")
 		} else {
 			apiError(w, http.StatusInternalServerError, err.Error())
 		}
+		return false
+	}
+	return true
+}
+
+func (s *Server) cardOf(w http.ResponseWriter, r *http.Request, b *Board) *Card {
+	var card Card
+	if !s.readScopedCard(w, r, b, &card) {
 		return nil
 	}
-	return &c
+	return &card
 }
 
 // apiCard is WeKan's: the whole card, with its checklists and their items.
 func (s *Server) apiCard(w http.ResponseWriter, r *http.Request, u *User) {
 	if b := s.apiBoardFor(w, r, u, false); b != nil {
-		if c := s.cardOf(w, r, b); c != nil {
-			var raw bson.M
-			_ = s.db.Collection("cards").FindOne(r.Context(), bson.M{"_id": c.ID}).Decode(&raw)
+		var raw bson.M
+		if s.readScopedCard(w, r, b, &raw) {
 			writeRESTRevision(w, raw, s.cardWithChecklists(r, b, u, maps.Clone(raw)))
 		}
 	}
