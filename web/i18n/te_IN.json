@@ -54,6 +54,8 @@
   "link": "లింక్",
   "login-background-color": "లాగిన్ పేజీ నేపథ్య రంగు",
   "problems": "సమస్యలు",
+  "remove-btn": "తొలగించు",
+  "setCardColorPopup-title": "రంగును సెట్ చేయండి",
   "shortcut-edit-due-date": "తెరిచి ఉన్న కార్డు గడువు తేదీని సవరించండి",
   "shortcut-show-shortcuts": "ఈ సత్వరమార్గాల జాబితాను తీసుకురండి",
   "filter-due-any": "ఏ గడువు తేదీ అయినా (గడువు లేనివాటితో సహా)",

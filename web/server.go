@@ -458,6 +458,7 @@ func (s *Server) routes() {
 	m.HandleFunc("POST /b/{board}/cards/{card}/people", s.page(s.cardPeoplePage))
 	m.HandleFunc("POST /b/{board}/cards/{card}/archive", s.page(s.archiveCardPage))
 	m.HandleFunc("POST /b/{board}/cards/{card}/title", s.page(s.cardTitlePage))
+	m.HandleFunc("POST /b/{board}/cards/{card}/color", s.page(s.cardColorPage))
 	s.registerChecklistWrites(m)
 	s.cardDateRoutes(m)
 	m.HandleFunc("POST /b/{board}/cards/{card}/flowtime/{action}", s.page(s.cardFlowtimePage))
@@ -3162,6 +3163,47 @@ func (s *Server) restoreAllArchivedCardsPage(w http.ResponseWriter, r *http.Requ
 		to += "?restoreSkipped=" + strconv.Itoa(skipped)
 	}
 	http.Redirect(w, r, to, http.StatusSeeOther)
+}
+
+func (s *Server) cardColorPage(w http.ResponseWriter, r *http.Request, u *User) {
+	ctx := r.Context()
+	b, err := s.boardFor(ctx, r.PathValue("board"), u)
+	if err != nil {
+		http.NotFound(w, r)
+		return
+	}
+	id := r.PathValue("card")
+	scope := bson.M{"_id": eq(id), "boardId": b.ID, "deletedAt": nil}
+	var card Card
+	var raw bson.M
+	if !validID(id) || s.db.Collection("cards").FindOne(ctx, scope).Decode(&raw) != nil {
+		http.NotFound(w, r)
+		return
+	}
+	encoded, err := bson.Marshal(raw)
+	if err != nil || bson.Unmarshal(encoded, &card) != nil {
+		http.NotFound(w, r)
+		return
+	}
+	if !b.WritableIn(ctx, s, u, "write", &card) {
+		http.Error(w, "your role on this board cannot change it", http.StatusForbidden)
+		return
+	}
+	color := r.FormValue("color")
+	if r.FormValue("clear") == "1" {
+		color = ""
+	} else if !cardColors[color] {
+		http.Error(w, "invalid card color", http.StatusBadRequest)
+		return
+	}
+	if color != docString(raw, "color") {
+		if _, err := s.cardsUpdateOne(ctx, u.ID, scope, bson.M{"$set": bson.M{"color": color, "modifiedAt": time.Now().UTC()}}); err != nil {
+			http.Error(w, "could not save card color", http.StatusInternalServerError)
+			return
+		}
+		s.hub.publishFrom(b.ID, "board-changed", r.Header.Get("X-Weddy-Page"))
+	}
+	http.Redirect(w, r, "/b/"+b.ID+"/"+b.Slug+"/"+id, http.StatusSeeOther)
 }
 
 // cardTitlePage saves the card's title, for whoever may change the card.

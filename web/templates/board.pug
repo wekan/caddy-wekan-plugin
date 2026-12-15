@@ -1527,6 +1527,24 @@
           form.js-checklist-delete-form(method="post", action="#", up-submit, up-target=".board-wrapper")
             button.js-confirm.negate.full(type="submit") {{t $.L "delete"}}
       //- WeKan's cardDetailsActionsPopup, and its cardArchivePopup.
+      template.js-pop-over-template(data-pop="card-color", data-popup="setCardColorPopup", data-title="{{t $.L `setCardColorPopup-title`}}")
+        form.js-card-color-form(method="post", action="/b/{{.Board.ID}}/cards/{{.Card.ID}}/color", up-submit, up-target=".board-wrapper")
+          label
+            | {{t $.L "setCardColorPopup-title"}}
+            select(name="color")
+              option(value="green") {{t $.L "green"}}
+              option(value="yellow") {{t $.L "yellow"}}
+              option(value="orange") {{t $.L "orange"}}
+              option(value="red") {{t $.L "red"}}
+              option(value="purple") {{t $.L "purple"}}
+              option(value="blue") {{t $.L "blue"}}
+              option(value="sky") {{t $.L "sky"}}
+              option(value="lime") {{t $.L "lime"}}
+              option(value="pink") {{t $.L "pink"}}
+              option(value="black") {{t $.L "black"}}
+              option(value="white") {{t $.L "white"}}
+          button(type="submit") {{t $.L "save"}}
+          button.js-remove-color(type="submit", name="clear", value="1") {{t $.L "remove-btn"}}
       template.js-pop-over-template(data-pop="card-actions", data-popup="cardDetailsActionsPopup", data-title="{{t $.L `cardDetailsActionsPopup-title`}}")
         ul.pop-over-list
           li
@@ -1541,6 +1559,8 @@
           if .CanSetCardKind
             li
               button.js-open-card-kind(type="button") {{t $.L "cardKindPopup-title"}}
+          li
+            a.js-set-card-color(href="#") {{t $.L "setCardColorPopup-title"}}
           li
             a.js-move-card(href="#")
               i.fa.fa-arrow-right
