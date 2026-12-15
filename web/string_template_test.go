@@ -292,6 +292,21 @@ func TestTemplateRegexVariableNewlinesRespectCharacterClasses(t *testing.T) {
 	}
 }
 
+func TestTemplateRegexExplicitUTF(t *testing.T) {
+	for _, test := range []struct{ input, pattern, want string }{
+		{"😀", `(*UTF)^.$`, "X"},
+		{"猫", `(*UTF)\A猫\z`, "X"},
+		{"猫\r\n😀", `(*UTF)(*BSR_ANYCRLF)^猫\R😀$`, "X"},
+	} {
+		if got, ok := templateRegexReplace(test.input, test.pattern, "", "X"); !ok || got != test.want {
+			t.Errorf("%s: got %q with success %v, want %q", test.pattern, got, ok, test.want)
+		}
+	}
+	if _, ok := templateRegexReplace("a", `a(*UTF)`, "", "X"); ok {
+		t.Error("accepted a UTF directive after consuming pattern text")
+	}
+}
+
 func TestTemplateRegexVariableNewlineDirectives(t *testing.T) {
 	input := "\r\n\u2028\v\r\n"
 	for _, test := range []struct{ pattern, want string }{

@@ -661,7 +661,10 @@ func templateRegexReplace(value, pattern, flags, repl string) (string, bool) {
 	}
 	lineBreak := `(?:\r\n|[\n\v\f\r\x{85}\x{2028}\x{2029}])`
 	for {
-		if rest, ok := strings.CutPrefix(pattern, "(*BSR_ANYCRLF)"); ok {
+		if rest, ok := strings.CutPrefix(pattern, "(*UTF)"); ok {
+			// Go already matches Unicode code points.
+			pattern = rest
+		} else if rest, ok := strings.CutPrefix(pattern, "(*BSR_ANYCRLF)"); ok {
 			pattern, lineBreak = rest, `(?:\r\n|[\r\n])`
 		} else if rest, ok := strings.CutPrefix(pattern, "(*BSR_UNICODE)"); ok {
 			pattern, lineBreak = rest, `(?:\r\n|[\n\v\f\r\x{85}\x{2028}\x{2029}])`
