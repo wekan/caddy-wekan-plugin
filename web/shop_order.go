@@ -28,8 +28,13 @@ func shopOrderQuote(board string, lines []shopCartLine, total int64, currency st
 	instructions := shopManualInstructions(settings, "en")
 	_, link := shopMethod(shopPaymentMethods(settings), "link")
 	_, paypal := shopMethod(shopPaymentMethods(settings), "paypal")
-	encoded, _ := json.Marshal([]any{board, values, total, currency, settings["ordersBoardId"], settings["ordersListId"], settings["termsUrl"], settings["vatPercent"], settings["pricesIncludeVat"], settings["decrementStock"] != false, settings["billingIssuerName"], settings["billingIssuerVATID"], settings["billingIssuerAddress"], instructions,
-		strOf(link["url"]), strOf(link["label"]), strOf(paypal["user"]), settings["billingFooter"]})
+	encoded, _ := json.Marshal([]any{
+		board, values, total, currency,
+		settings["ordersBoardId"], settings["ordersListId"], settings["termsUrl"],
+		settings["vatPercent"], settings["pricesIncludeVat"], settings["decrementStock"] != false,
+		settings["billingIssuerName"], settings["billingIssuerVATID"], settings["billingIssuerAddress"], settings["billingFooter"],
+		settings["referenceType"], instructions, strOf(link["url"]), strOf(link["label"]), strOf(paypal["user"]),
+	})
 	return fmt.Sprintf("%x", sha256.Sum256(encoded))
 }
 

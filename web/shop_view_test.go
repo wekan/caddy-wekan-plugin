@@ -269,6 +269,7 @@ func TestShopBoardView(t *testing.T) {
 	for _, change := range []struct{ field, original, updated string }{
 		{"billingIssuerAddress", "Shop Lane\nSuite <2>", "Updated invoicer address"},
 		{"billingFooter", "Thank you <buyer>", "Updated receipt footer"},
+		{"referenceType", "rf", "fi"},
 	} {
 		key := "shopSettings." + change.field
 		update("boards", b.ID, bson.M{key: change.updated})
