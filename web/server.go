@@ -1760,6 +1760,13 @@ func (s *Server) boardPage(w http.ResponseWriter, r *http.Request, u *User) {
 			data["CardMembersEnabled"] = boardFlag(rawBoard, "allowsMembers", true)
 			data["CardAvatarNames"] = boardFlag(rawBoard, "showCardAvatarFullNames", siteDate.CardAvatarNames)
 			data["CardMembers"], data["BoardMembers"] = s.cardMemberChoices(r.Context(), b, &c)
+			data["CanEditCardMembers"] = data["CanEdit"]
+			if c.Type == "cardType-linkedCard" {
+				if target, _, source := s.flowCardSource(r.Context(), &c, rawCard, viewer); target != nil {
+					data["CardMembers"], _ = s.cardMemberChoices(r.Context(), source, target)
+					data["CanEditCardMembers"] = false
+				}
+			}
 			if cls, ok := data["Checklists"].([]cardChecklist); ok {
 				bm, _ := data["BoardMembers"].([]memberChoice)
 				nameChecklistAssignees(cls, bm)

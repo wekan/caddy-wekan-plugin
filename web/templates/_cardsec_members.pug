@@ -9,7 +9,7 @@ if .CardMembersEnabled
         | {{.Username}}
       if and $.CardAvatarNames .Fullname
         span.card-avatar-full-name {{.Fullname}}
-    if $.CanEdit
+    if $.CanEditCardMembers
       a.card-details-item-add-button.js-add-members(href="#", title="{{t $.L `add-members`}}", aria-label="{{t $.L `add-members`}}") +
 //- WeKan's Requested By and Assigned By: free text, Edit or Add.
 each p in .People
