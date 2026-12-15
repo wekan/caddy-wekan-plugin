@@ -2247,7 +2247,7 @@
                                 a.minicard-complete-toggle.js-toggle-card-complete(href="#", data-card="{{.ID}}", data-complete="{{if .DueComplete}}false{{else}}true{{end}}", title="{{if .DueComplete}}{{t $.L `card-mark-incomplete`}}{{else}}{{t $.L `card-mark-complete`}}{{end}}", aria-label="{{if .DueComplete}}{{t $.L `card-mark-incomplete`}}{{else}}{{t $.L `card-mark-complete`}}{{end}}")
                                   .materialCheckBox(class="{{if .DueComplete}}is-checked{{end}}", aria-hidden="true")
                             if .MinicardLinkURL
-                              a.js-linked-link(href="{{.MinicardLinkURL}}", title="{{if eq .MinicardLinkIcon `fa-folder`}}{{t $.L `board`}}{{if .MinicardLinkBoardTitle}}: {{.MinicardLinkBoardTitle}}{{end}}{{else}}{{t $.L `card-settings-linked-card`}}{{end}}", aria-label="{{if eq .MinicardLinkIcon `fa-folder`}}{{t $.L `board`}}{{if .MinicardLinkBoardTitle}}: {{.MinicardLinkBoardTitle}}{{end}}{{else}}{{t $.L `card-settings-linked-card`}}{{end}}")
+                              a.js-linked-link(href="{{.MinicardLinkURL}}", title="{{if eq .MinicardLinkIcon `fa-folder`}}{{t $.L `board`}}{{else}}{{t $.L `card-settings-linked-card`}}{{end}}{{if .MinicardLinkTitle}}: {{.MinicardLinkTitle}}{{end}}", aria-label="{{if eq .MinicardLinkIcon `fa-folder`}}{{t $.L `board`}}{{else}}{{t $.L `card-settings-linked-card`}}{{end}}{{if .MinicardLinkTitle}}: {{.MinicardLinkTitle}}{{end}}")
                                 span.linked-icon
                                   i.fa(class="{{.MinicardLinkIcon}}", aria-hidden="true")
                             span.minicard-title-text

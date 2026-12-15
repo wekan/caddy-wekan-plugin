@@ -82,7 +82,7 @@ func TestMinicardNumberUsesReadableSource(t *testing.T) {
 	set("swimlanes", inbox.Swimlane, bson.M{"title": "Local lane"})
 	set("lists", inbox.List, bson.M{"title": "Queue & review"})
 	set("cards", source.Card, bson.M{"flow": bson.M{"blocked": true, "blockedReason": "Await review", "classOfService": "expedite", "moscow": "must",
-		"wsjf": bson.M{"businessValue": 5, "timeCriticality": 3, "riskReduction": 2, "jobSize": 2}}, "poker": bson.M{"question": "Source sizing", "end": time.Now().Add(-time.Hour), "estimation": 13}, "stickers": bson.A{bson.M{"icon": "star", "name": "<Review>", "highlight": "green"}, bson.M{"icon": "bad icon", "name": "Invalid sticker"}}, "vote": bson.M{"question": "Source vote", "positive": bson.A{ann.ID}, "negative": bson.A{bob.ID}}, "requestedBy": "Source requester", "requesters": bson.A{ann.ID, bob.ID, ann.ID}, "assignedBy": "Source assigner", "assigners": bson.A{ann.ID, bob.ID, ann.ID}, "cardNumber": 8, "userId": bob.ID, "spentTime": 25.5, "isOvertime": true})
+		"wsjf": bson.M{"businessValue": 5, "timeCriticality": 3, "riskReduction": 2, "jobSize": 2}}, "title": "Source <card>", "poker": bson.M{"question": "Source sizing", "end": time.Now().Add(-time.Hour), "estimation": 13}, "stickers": bson.A{bson.M{"icon": "star", "name": "<Review>", "highlight": "green"}, bson.M{"icon": "bad icon", "name": "Invalid sticker"}}, "vote": bson.M{"question": "Source vote", "positive": bson.A{ann.ID}, "negative": bson.A{bob.ID}}, "requestedBy": "Source requester", "requesters": bson.A{ann.ID, bob.ID, ann.ID}, "assignedBy": "Source assigner", "assigners": bson.A{ann.ID, bob.ID, ann.ID}, "cardNumber": 8, "userId": bob.ID, "spentTime": 25.5, "isOvertime": true})
 	set("cards", inbox.Card, bson.M{"requestedBy": "<Local requester>", "assignedBy": "<Local assigner>", "cardNumber": 21, "userId": ann.ID, "spentTime": 0.5})
 	set("users", bob.ID, bson.M{"profile.avatarUrl": "/cdn/storage/avatars/test.png"})
 	linked := randomID()
@@ -98,7 +98,7 @@ func TestMinicardNumberUsesReadableSource(t *testing.T) {
 	body(t, w.signIn(t, bobClient, "bob", "pw"))
 	url := w.srv.URL + "/b/" + inbox.ID + "/inbox"
 	_, html := get(t, annClient, url)
-	if !strings.Contains(html, `class="js-linked-link" href="/b/`+source.ID+`/source/`+source.Card+`"`) {
+	if !strings.Contains(html, `class="js-linked-link" href="/b/`+source.ID+`/source/`+source.Card+`" title="Linked card: Source &lt;card&gt;" aria-label="Linked card: Source &lt;card&gt;"`) {
 		t.Fatal("the linked minicard should link to the readable source")
 	}
 	if !strings.Contains(html, `minicard-sticker" role="img" aria-label="&lt;Review&gt;" title="&lt;Review&gt;"`) ||

@@ -45,6 +45,7 @@ type minicardDependencyBadge struct {
 
 type minicardDependencyCard struct {
 	ID           string   `bson:"_id"`
+	Title        string   `bson:"title"`
 	LabelIDs     []string `bson:"labelIds"`
 	ShowList     bool     `bson:"showListOnMinicard"`
 	SwimlaneID   string   `bson:"swimlaneId"`
@@ -96,7 +97,7 @@ func (s *Server) minicardDependencyCards(ctx context.Context, ids bson.A) map[st
 		return cards
 	}
 	cur, err := s.db.Collection("cards").Find(ctx, bson.M{"_id": dbIn(ids), "archived": bson.M{"$ne": true}, "deletedAt": nil},
-		options.Find().SetProjection(bson.M{"boardId": 1, "swimlaneId": 1, "showListOnMinicard": 1, "labelIds": 1, "assignees": 1, "cardNumber": 1, "userId": 1, "requestedBy": 1, "requesters": 1, "assignedBy": 1, "assigners": 1, "spentTime": 1, "isOvertime": 1, "vote": 1, "poker": 1, "stickers": 1, "cardDependencies": 1, "flow": 1}))
+		options.Find().SetProjection(bson.M{"title": 1, "boardId": 1, "swimlaneId": 1, "showListOnMinicard": 1, "labelIds": 1, "assignees": 1, "cardNumber": 1, "userId": 1, "requestedBy": 1, "requesters": 1, "assignedBy": 1, "assigners": 1, "spentTime": 1, "isOvertime": 1, "vote": 1, "poker": 1, "stickers": 1, "cardDependencies": 1, "flow": 1}))
 	if err != nil {
 		return cards
 	}
@@ -191,6 +192,7 @@ func (s *Server) annotateMinicardSources(ctx context.Context, board *Board, view
 			if show.linkedCard {
 				card.MinicardLinkURL = "/b/" + url.PathEscape(sourceBoard.ID) + "/" + url.PathEscape(sourceBoard.Slug) + "/" + url.PathEscape(source.ID)
 				card.MinicardLinkIcon = "fa-id-card"
+				card.MinicardLinkTitle = source.Title
 			}
 			input = cardDeps{sourceBoard, normalizeDependencies(source.Dependencies)}
 			flow = source.Flow
@@ -215,7 +217,7 @@ func (s *Server) annotateMinicardSources(ctx context.Context, board *Board, view
 			if target := boards[id]; target != nil && !target.Archived {
 				card.MinicardLinkURL = "/b/" + url.PathEscape(target.ID) + "/" + url.PathEscape(target.Slug)
 				card.MinicardLinkIcon = "fa-folder"
-				card.MinicardLinkBoardTitle = target.Title
+				card.MinicardLinkTitle = target.Title
 			}
 		}
 		fields := asM(flow)
