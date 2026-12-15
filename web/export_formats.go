@@ -277,7 +277,7 @@ func (s *Server) collectExternal(ctx context.Context, b *Board, u *User, format 
 	if planning {
 		filter := bson.M{"boardId": eq(b.ID), "state": bson.M{"$ne": "cancelled"}}
 		out.Sprints = s.findDocs(ctx, "scrumSprints", filter, options.Find().SetSort(bson.D{{Key: "plannedStart", Value: 1}, {Key: "name", Value: 1}, {Key: "_id", Value: 1}}))
-		if format == "gitlab" || format == "openproject" || format == "linear" || format == "asana" || format == "todotxt" || format == "markdown" || format == "obsidian" || format == "orgmode" || format == "opml" || format == "leo" || format == "nullboard" || format == "kanri" || format == "taskwarrior" {
+		if workbook || format == "gitlab" || format == "openproject" || format == "linear" || format == "asana" || format == "todotxt" || format == "markdown" || format == "obsidian" || format == "orgmode" || format == "opml" || format == "leo" || format == "nullboard" || format == "kanri" || format == "taskwarrior" {
 			if format == "asana" {
 				filter = bson.M{"boardId": eq(b.ID)}
 			}
@@ -611,7 +611,7 @@ func (s *Server) collectExternal(ctx context.Context, b *Board, u *User, format 
 			}
 			if ids := cardReleaseIds(c["scrum"]); len(ids) > 0 {
 				it.ReleaseID = ids[0]
-				if format == "linear" || format == "gitlab" || format == "todotxt" || format == "markdown" || format == "obsidian" || format == "orgmode" || format == "opml" || format == "leo" || format == "nullboard" || format == "kanri" || format == "taskwarrior" {
+				if workbook || format == "linear" || format == "gitlab" || format == "todotxt" || format == "markdown" || format == "obsidian" || format == "orgmode" || format == "opml" || format == "leo" || format == "nullboard" || format == "kanri" || format == "taskwarrior" {
 					it.MilestoneReleaseIDs = ids
 				}
 				if format == "asana" {
@@ -1231,10 +1231,15 @@ func formatTodoTxt(d extBoard) string {
 func (s *Server) externalExport(ctx context.Context, b *Board, u *User, format string, want exportWant, scope exportScope, includeArchived ...bool) []byte {
 	d := s.collectExternal(ctx, b, u, format, want, scope, includeArchived...)
 	if want.has("scrum") && slices.Contains([]string{"monday", "teamwork", "businessmap", "planner", "wrike"}, format) {
-		sprints := exportSprintNames(d)
+		planning := exportTextPlanning(d)
 		for index := range d.Items {
 			item := &d.Items[index]
-			item.Description = appendExportSprint(item.Description, sprints[item.SprintID])
+			for _, line := range planning(*item) {
+				if item.Description != "" {
+					item.Description += "\n"
+				}
+				item.Description += line
+			}
 		}
 	}
 	if scope.scoped() {
