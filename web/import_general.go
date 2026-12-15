@@ -149,6 +149,29 @@ func columnLimit(doc any, name string) int {
 
 // importGeneral is KanboardCreator.create for one parsed document.
 func (s *Server) importGeneral(ctx context.Context, u *User, doc any, source string, people importPeopleOptions) (*Board, error) {
+	if importWorkbookSources[source] {
+		if workbook, ok := doc.(jsObject); ok {
+			planning := textPlanning{sprintSeen: map[string]bool{}, releaseSeen: map[string]bool{}}
+			tasks := importTasks(workbook)
+			for index, raw := range tasks {
+				task, ok := raw.(jsObject)
+				if !ok {
+					continue
+				}
+				description := strOf(jsGet(task, "description"))
+				var kept []string
+				for _, line := range strings.Split(description, "\n") {
+					if !planning.readLine(strings.TrimSuffix(line, "\r"), &task) {
+						kept = append(kept, line)
+					}
+				}
+				task.set("description", strings.Join(kept, "\n"))
+				tasks[index] = task
+			}
+			planning.addTo(&workbook, source)
+			doc = workbook
+		}
+	}
 	if _, ok := doc.(jsObject); !ok {
 		if _, isArr := doc.([]any); !isArr {
 			return nil, errors.New("error-json-schema")
@@ -403,7 +426,7 @@ func (s *Server) importGeneral(ctx context.Context, u *User, doc any, source str
 			g.order = append(g.order, id)
 		}
 	}
-	if !people.OmitScrum && (source == "taiga" || source == "jira" || source == "openproject" || source == "gitlab" || source == "pivotal" || source == "linear" || source == "todotxt" || source == "markdown" || source == "obsidian" || source == "orgmode" || source == "opml" || source == "leo" || source == "nullboard" || source == "kanri" || source == "taskwarrior") {
+	if !people.OmitScrum && (source == "taiga" || source == "jira" || source == "openproject" || source == "gitlab" || source == "pivotal" || source == "linear" || source == "todotxt" || source == "markdown" || source == "obsidian" || source == "orgmode" || source == "opml" || source == "leo" || source == "nullboard" || source == "kanri" || source == "taskwarrior" || importWorkbookSources[source]) {
 		if err := g.importExternalSprints(b.ID, doc); err != nil {
 			return nil, err
 		}
@@ -421,7 +444,7 @@ func (s *Server) importGeneral(ctx context.Context, u *User, doc any, source str
 			return nil, err
 		}
 	}
-	if !people.OmitScrum && (source == "jira" || source == "openproject" || source == "gitlab" || source == "asana" || source == "linear" || source == "todotxt" || source == "markdown" || source == "obsidian" || source == "orgmode" || source == "opml" || source == "leo" || source == "nullboard" || source == "kanri" || source == "taskwarrior") {
+	if !people.OmitScrum && (source == "jira" || source == "openproject" || source == "gitlab" || source == "asana" || source == "linear" || source == "todotxt" || source == "markdown" || source == "obsidian" || source == "orgmode" || source == "opml" || source == "leo" || source == "nullboard" || source == "kanri" || source == "taskwarrior" || importWorkbookSources[source]) {
 		if err := g.importExternalReleases(b.ID, doc); err != nil {
 			return nil, err
 		}
@@ -743,7 +766,7 @@ func (g *generalImport) cards(b *Board, tasks []any, columns []string, doc any) 
 				card["scrum"] = scrum
 			}
 		}
-		if g.source == "todotxt" || g.source == "markdown" || g.source == "obsidian" || g.source == "orgmode" || g.source == "opml" || g.source == "leo" || g.source == "nullboard" || g.source == "kanri" || g.source == "taskwarrior" {
+		if g.source == "todotxt" || g.source == "markdown" || g.source == "obsidian" || g.source == "orgmode" || g.source == "opml" || g.source == "leo" || g.source == "nullboard" || g.source == "kanri" || g.source == "taskwarrior" || importWorkbookSources[g.source] {
 			scrum := bson.M{}
 			if id := g.sprints[strOf(jsGet(task, "todotxt_sprint"))]; id != "" {
 				scrum["sprintId"] = id
@@ -981,7 +1004,7 @@ func (s *Server) importGeneralPage(w http.ResponseWriter, r *http.Request, u *Us
 			}
 		}
 	}
-	omitScrum := (source == "gitlab" || source == "jira" || source == "asana" || source == "pivotal" || source == "openproject" || source == "taiga" || source == "linear" || source == "todotxt" || source == "markdown" || source == "obsidian" || source == "orgmode" || source == "opml" || source == "leo" || source == "nullboard" || source == "kanri" || source == "taskwarrior") && r.FormValue("scrumSelection") == "1" && r.FormValue("includeScrum") != "1"
+	omitScrum := (source == "gitlab" || source == "jira" || source == "asana" || source == "pivotal" || source == "openproject" || source == "taiga" || source == "linear" || source == "todotxt" || source == "markdown" || source == "obsidian" || source == "orgmode" || source == "opml" || source == "leo" || source == "nullboard" || source == "kanri" || source == "taskwarrior" || importWorkbookSources[source]) && r.FormValue("scrumSelection") == "1" && r.FormValue("includeScrum") != "1"
 	mode := importMembersMode(r.FormValue("membersMode"))
 	split := r.FormValue("splitBy") == "swimlane"
 	// WeKan's "Import" with "Choose an existing user for each of them": the
