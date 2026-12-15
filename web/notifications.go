@@ -73,7 +73,7 @@ func (s *Server) notificationRecipients(ctx context.Context, actorID string, a, 
 		ws := stringsOf(card["watchers"])
 		scoped, watchers = addAll(scoped, ws...), addAll(watchers, ws...)
 	}
-	mentioned, selfMention := false, false
+	mentioned := false
 	if id := str("commentId"); id != "" && str("cardId") != "" {
 		var cm struct {
 			Text string `bson:"text"`
@@ -115,7 +115,6 @@ func (s *Server) notificationRecipients(ctx context.Context, actorID string, a, 
 					continue
 				}
 				watchers = addAll(watchers, u.ID)
-				selfMention = selfMention || u.ID == actorID
 			}
 			mentioned = true
 		}
@@ -162,7 +161,7 @@ func (s *Server) notificationRecipients(ctx context.Context, actorID string, a, 
 	notifying := append(append(append([]string{}, watching...), tracking...), scoped...)
 	var out []string
 	for _, id := range watchers {
-		if b.MemberOf(id) && slices.Contains(notifying, id) && (id != actorID || selfMention) {
+		if b.MemberOf(id) && slices.Contains(notifying, id) && (id != actorID || mentioned) {
 			out = append(out, id)
 		}
 	}
