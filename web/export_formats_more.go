@@ -74,13 +74,13 @@ type nbBoard struct {
 
 // nullboardNote is noteText: the title line, then the description and each
 // checklist as blocks.
-func nullboardNote(i extItem) string {
+func nullboardNote(i extItem, sprint string) string {
 	title := jsTrim(foldLineBreaks(i.Title))
 	if title == "" {
 		title = "Untitled"
 	}
 	var blocks []string
-	if d := jsTrimEnd(outlineCardBody(i)); d != "" {
+	if d := jsTrimEnd(appendExportSprint(outlineCardBody(i), sprint)); d != "" {
 		blocks = append(blocks, d)
 	}
 	for _, c := range i.Checklists {
@@ -110,6 +110,7 @@ func nullboardNote(i extItem) string {
 // formatNullboard is WeKan's: one board Nullboard's importer accepts, its id
 // the board's creation time in epoch milliseconds.
 func formatNullboard(d extBoard, now time.Time) string {
+	sprints := exportSprintNames(d)
 	id := now.UnixMilli()
 	if t := parseISO(d.Board.CreatedAt); !t.IsZero() && t.UnixMilli() > 0 {
 		id = t.UnixMilli()
@@ -124,7 +125,7 @@ func formatNullboard(d extBoard, now time.Time) string {
 		ns := []nbNote{}
 		for _, k := range idx {
 			used[k] = true
-			ns = append(ns, nbNote{Text: nullboardNote(d.Items[k]), Raw: contains(d.Items[k].Labels, "raw")})
+			ns = append(ns, nbNote{Text: nullboardNote(d.Items[k], sprints[d.Items[k].SprintID]), Raw: contains(d.Items[k].Labels, "raw")})
 		}
 		return ns
 	}
@@ -651,6 +652,7 @@ type kanriBoard struct {
 // formatKanri is WeKan's: a Kanri single-board export, what its Partial
 // import reads. One JSON document.
 func formatKanri(d extBoard, now time.Time) []byte {
+	sprints := exportSprintNames(d)
 	labels := map[string]Label{}
 	for _, l := range d.Board.Labels {
 		if jsTrim(l.Name) != "" {
@@ -708,7 +710,7 @@ func formatKanri(d extBoard, now time.Time) []byte {
 		if color == "" {
 			color = "bg-elevation-2"
 		}
-		c := kanriCard{ID: i.CardID, Name: name, Description: outlineCardBody(i), Color: color, Tasks: []kanriTask{}, Tags: tags}
+		c := kanriCard{ID: i.CardID, Name: name, Description: appendExportSprint(outlineCardBody(i), sprints[i.SprintID]), Color: color, Tasks: []kanriTask{}, Tags: tags}
 		if i.DueAt != "" {
 			due := i.DueAt
 			c.DueDate, c.IsDueDateCompleted = &due, i.DueComplete
