@@ -119,7 +119,7 @@ func TestMinicardNumberUsesReadableSource(t *testing.T) {
 	if !strings.Contains(html, `class="card-number">SRC-8`) || !strings.Contains(html, `class="card-number">#21`) {
 		t.Fatal("the legacy flag should show the source key and the local number")
 	}
-	if !strings.Contains(html, "card-time card-label-red") || !strings.Contains(html, "1d1h30m") ||
+	if !strings.Contains(html, `card-time card-label-red" role="img" aria-label="Overtime: 1d1h30m"`) ||
 		!strings.Contains(html, "card-time card-label-green") || !strings.Contains(html, "30m") {
 		t.Fatal("expected the local and source durations with their overtime colors")
 	}
