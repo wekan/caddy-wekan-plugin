@@ -2845,22 +2845,22 @@
                 span.activity-member {{.User}}
                 |  {{.Text}}
               time.activity-time(datetime="{{.ISO}}") {{.Display}}
-      //- WeKan's attachmentViewer: hidden until a tile is opened; an Office
-        file is never framed here (opened in its own tab instead).
-      #viewer-overlay.hidden(role="dialog", aria-modal="true", aria-labelledby="attachment-name")
-        #viewer-top-bar
-          span#attachment-name
-          button#viewer-close(type="button", aria-label="{{t $.L `close`}}")
-            i.fa.fa-times-thin
-        #viewer-container
-          button.fa.fa-caret-left#prev-attachment(type="button", aria-label="{{t $.L `previous`}}")
-          #viewer-content
-            img#image-viewer.hidden(alt="{{t $.L `preview`}}")
-            video#video-viewer.hidden(controls)
-            audio#audio-viewer.hidden(controls)
-            #pdf-viewer-slot.hidden(data-fallback="{{t $.L `preview-pdf-not-supported`}}")
-            object#txt-viewer.hidden(type="text/plain")
-            #office-viewer.hidden
-            //- WeKan's ZIP preview: the archive's entry names, as text.
-            #zip-viewer.hidden(aria-live="polite", data-loading="{{t $.L `loading`}}", data-empty="{{t $.L `no-results`}}", data-error="{{t $.L `error`}}")
-          button.fa.fa-caret-right#next-attachment(type="button", aria-label="{{t $.L `next`}}")
+  //- WeKan's attachmentViewer: hidden until a tile is opened; an Office
+    file is never framed here (opened in its own tab instead).
+  #viewer-overlay.hidden(role="dialog", aria-modal="true", aria-labelledby="attachment-name")
+    #viewer-top-bar
+      span#attachment-name
+      button#viewer-close(type="button", aria-label="{{t $.L `close`}}")
+        i.fa.fa-times-thin
+    #viewer-container
+      button.fa.fa-caret-left#prev-attachment(type="button", aria-label="{{t $.L `previous`}}")
+      #viewer-content
+        img#image-viewer.hidden(alt="{{t $.L `preview`}}")
+        video#video-viewer.hidden(controls)
+        audio#audio-viewer.hidden(controls)
+        #pdf-viewer-slot.hidden(data-fallback="{{t $.L `preview-pdf-not-supported`}}")
+        object#txt-viewer.hidden(type="text/plain")
+        #office-viewer.hidden
+        //- WeKan's ZIP preview: the archive's entry names, as text.
+        #zip-viewer.hidden(aria-live="polite", data-loading="{{t $.L `loading`}}", data-empty="{{t $.L `no-results`}}", data-error="{{t $.L `error`}}")
+      button.fa.fa-caret-right#next-attachment(type="button", aria-label="{{t $.L `next`}}")
