@@ -302,6 +302,20 @@ func TestShopBoardView(t *testing.T) {
 		!strings.Contains(page, "Order unavailable") {
 		t.Fatalf("checkout with stock decrement enabled: %d %s", res.StatusCode, page)
 	}
+	assertStock := func(fieldID string) {
+		t.Helper()
+		product := w.s.findDoc(ctx, "cards", bson.M{"_id": b.Card})
+		for _, field := range fieldValues(product) {
+			if docString(field, "_id") == fieldID {
+				if stock, ok := shopNumber(field["value"]); !ok || stock != 3 {
+					t.Fatalf("checkout changed stock for %s: %v", fieldID, field["value"])
+				}
+				return
+			}
+		}
+		t.Fatalf("checkout removed stock field %s", fieldID)
+	}
+	assertStock(stockID)
 	if count, err := w.db.Collection("cards").CountDocuments(ctx, bson.M{"_id": shopOrderID(b.ID, blockedNonce)}); err != nil || count != 0 {
 		t.Fatalf("blocked checkout created an order: count=%d, error=%v", count, err)
 	}
@@ -409,6 +423,8 @@ func TestShopBoardView(t *testing.T) {
 		if count, err := w.db.Collection("cards").CountDocuments(ctx, bson.M{"_id": shopOrderID(b.ID, nonce[1])}); err != nil || count != 0 {
 			t.Fatalf("change to %s created an order: count=%d, error=%v", change.field, count, err)
 		}
+		assertStock(stockID)
+		assertStock(alternateStockID)
 		update("boards", b.ID, bson.M{key: change.original})
 	}
 	var originalSettings struct {
@@ -555,20 +571,8 @@ func TestShopBoardView(t *testing.T) {
 	if strings.Contains(string(viewer(saved.Description)), "<img") {
 		t.Fatal("buyer text rendered a remote image")
 	}
-	product := w.s.findDoc(ctx, "cards", bson.M{"_id": b.Card})
-	foundStock := false
-	for _, field := range fieldValues(product) {
-		if docString(field, "_id") == stockID {
-			if stock, ok := shopNumber(field["value"]); !ok || stock != 3 {
-				t.Fatalf("checkout with stock decrement disabled changed stock: %v", field["value"])
-			}
-			foundStock = true
-			break
-		}
-	}
-	if !foundStock {
-		t.Fatal("checkout lost the stock field")
-	}
+	assertStock(stockID)
+	assertStock(alternateStockID)
 	guest.Jar.SetCookies(res.Request.URL, []*http.Cookie{cookie})
 
 	update("boards", orders.ID, bson.M{"permission": "public"})
