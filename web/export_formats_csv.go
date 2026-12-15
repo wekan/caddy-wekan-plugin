@@ -906,6 +906,7 @@ func formatPivotalCsv(d extBoard) string {
 // --- Quire
 
 func formatQuireCsv(d extBoard) string {
+	sprints := exportSprintNames(d)
 	numbers := map[string]string{}
 	for k, i := range d.Items {
 		numbers[i.CardID] = "#" + strconv.Itoa(k+1) // a Map's set: the last card of an id wins
@@ -963,7 +964,7 @@ func formatQuireCsv(d extBoard) string {
 		if by == "" {
 			by = i.Creator
 		}
-		row = append(row, monthDayYear(i.CreatedAt), by, i.Description)
+		row = append(row, monthDayYear(i.CreatedAt), by, appendExportSprint(i.Description, sprints[i.SprintID]))
 		rows = append(rows, row)
 	}
 	quire := func(v string) string {
