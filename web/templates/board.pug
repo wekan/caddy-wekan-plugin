@@ -2229,7 +2229,10 @@
                             .minicard-labels
                               | {{$showLabelText := .MinicardLabelText}}
                               each label in .MinicardLabels
-                                span.card-label(class="card-label-{{.Color}}", title="{{.Name}}") {{if $showLabelText}}{{.Name}}{{end}}
+                                if and (not $showLabelText) .Name
+                                  span.card-label(class="card-label-{{.Color}}", title="{{.Name}}", role="img", aria-label="{{.Name}}")
+                                else
+                                  span.card-label(class="card-label-{{.Color}}", title="{{.Name}}") {{if $showLabelText}}{{.Name}}{{end}}
                           .minicard-title
                             if and .MinicardParentPrefix .MinicardParentPath
                               .parent-prefix {{.MinicardParentPath}}
@@ -2467,7 +2470,10 @@
                               if and $c.MinicardLabels (not $c.MinicardLabelsAbove)
                                 .minicard-labels
                                   each label in $c.MinicardLabels
-                                    span.card-label(class="card-label-{{.Color}}", title="{{.Name}}") {{if $c.MinicardLabelText}}{{.Name}}{{end}}
+                                    if and (not $c.MinicardLabelText) .Name
+                                      span.card-label(class="card-label-{{.Color}}", title="{{.Name}}", role="img", aria-label="{{.Name}}")
+                                    else
+                                      span.card-label(class="card-label-{{.Color}}", title="{{.Name}}") {{if $c.MinicardLabelText}}{{.Name}}{{end}}
                             else if eq .Key "location"
                               each loc in $c.MinicardSides.Locations
                                 .minicard-location(role="img", aria-label="{{t $.L `location`}}: {{.}}")

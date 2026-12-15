@@ -124,7 +124,7 @@ func TestMinicardLabels(t *testing.T) {
 	set("boards", rb.ID, bson.M{"labelsAboveTitleOnMinicard": true})
 	set("users", ann.ID, bson.M{"profile.showLabelTextOverride": false})
 	_, html = get(t, client, url)
-	if label(html) < 0 || label(html) >= title(html) || !strings.Contains(html, `title="Needs review"></span>`) {
+	if label(html) < 0 || label(html) >= title(html) || !strings.Contains(html, `title="Needs review" role="img" aria-label="Needs review"></span>`) {
 		t.Fatal("minicard settings should put labels above the title and honor the personal text override")
 	}
 	set("boards", rb.ID, bson.M{"allowsLabelsOnMinicard": false})
