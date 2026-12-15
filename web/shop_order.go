@@ -25,7 +25,8 @@ func shopOrderQuote(board string, lines []shopCartLine, total int64, currency st
 	for _, line := range lines {
 		values = append(values, []any{line.ID, line.Title, line.SKU, line.Quantity, line.Unit, line.StockTracked})
 	}
-	encoded, _ := json.Marshal([]any{board, values, total, currency, settings["ordersBoardId"], settings["ordersListId"], settings["termsUrl"], settings["vatPercent"], settings["pricesIncludeVat"], settings["decrementStock"] != false, settings["billingIssuerName"], settings["billingIssuerVATID"], settings["billingIssuerAddress"]})
+	_, invoice := shopMethod(shopPaymentMethods(settings), "invoice")
+	encoded, _ := json.Marshal([]any{board, values, total, currency, settings["ordersBoardId"], settings["ordersListId"], settings["termsUrl"], settings["vatPercent"], settings["pricesIncludeVat"], settings["decrementStock"] != false, settings["billingIssuerName"], settings["billingIssuerVATID"], settings["billingIssuerAddress"], strOf(invoice["details"])})
 	return fmt.Sprintf("%x", sha256.Sum256(encoded))
 }
 

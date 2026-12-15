@@ -199,7 +199,7 @@ func TestShopBoardView(t *testing.T) {
 	quote := regexp.MustCompile(`name="quote" value="([0-9a-f]+)"`).FindStringSubmatch(page)
 	if res.StatusCode != http.StatusOK || len(nonce) != 2 || len(quote) != 2 ||
 		!strings.Contains(page, "Shop &lt;issuer&gt;") || !strings.Contains(page, "VAT-FIXTURE") ||
-		!strings.Contains(page, "Suite &lt;2&gt;") {
+		!strings.Contains(page, "Suite &lt;2&gt;") || !strings.Contains(page, "Invoice follows by email") {
 		t.Fatalf("order form: %d %s", res.StatusCode, page)
 	}
 	var cookie *http.Cookie
