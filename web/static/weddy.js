@@ -7044,6 +7044,25 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
   window.weddyMultiDrag = { sorts: sorts }; // for the tests
 
   // WeKan's Board View button (boardChangeViewPopup): the views this board has.
+  function updateTableDestination(form) {
+    var lane = form.elements.swimlaneId.value;
+    var list = form.elements.listId;
+    var selected = list.value;
+    var available = Array.from(list.options).filter(function (option) {
+      option.disabled = option.dataset.swimlane !== '' && option.dataset.swimlane !== lane;
+      option.hidden = option.disabled;
+      return !option.disabled;
+    });
+    if (!available.some(function (option) { return option.value === selected; })) {
+      list.value = available.length ? available[0].value : '';
+    }
+    form.querySelector('[type="submit"]').disabled = !available.length;
+  }
+  var tableDestinationForms = '.js-table-view-add-card, .js-table-view-move-card';
+  up.compiler(tableDestinationForms, updateTableDestination);
+  up.on('change', '.table-view select[name="swimlaneId"]', function (event, select) {
+    updateTableDestination(select.form);
+  });
   function applyTableTitleWrap(section, wrap) {
     section.classList.toggle('table-view-wrap-card-titles', wrap);
     section.querySelector('.js-table-view-toggle-card-title-wrap').setAttribute('aria-pressed', String(wrap));

@@ -1683,6 +1683,19 @@ func (s *Server) boardPage(w http.ResponseWriter, r *http.Request, u *User) {
 				data["TableNext"] = pageURL(page + 1)
 			}
 			cardQuery := pageURL(page)
+			var writableLists []List
+			for _, list := range lists {
+				if s.canAddCardIn(r.Context(), b, list.ID, u) {
+					if b.SharedListHeaders {
+						list.SwimlaneID = ""
+					}
+					writableLists = append(writableLists, list)
+				}
+			}
+			if len(lanes) > 0 && len(writableLists) > 0 {
+				data["TableAddLists"] = writableLists
+				data["TableAddQuery"] = strings.TrimPrefix(cardQuery, "?")
+			}
 			data["TableCardQuery"] = cardQuery
 			data["TableReturnURL"] = "/b/" + b.ID + "/" + b.Slug + cardQuery
 			query.Del("tablePage")
@@ -2599,6 +2612,27 @@ func (s *Server) addCard(w http.ResponseWriter, r *http.Request, u *User) {
 		return
 	}
 	listID, laneID := r.FormValue("listId"), r.FormValue("swimlaneId")
+	back := "/b/" + b.ID + "/" + b.Slug
+	if r.FormValue("returnTable") == "1" {
+		listFilter := bson.M{"_id": eq(listID), "boardId": b.ID, "archived": false, "deletedAt": nil}
+		laneFilter := bson.M{"_id": eq(laneID), "boardId": b.ID, "archived": false, "deletedAt": nil}
+		var list List
+		listErr := s.db.Collection("lists").FindOne(ctx, listFilter).Decode(&list)
+		laneErr := s.db.Collection("swimlanes").FindOne(ctx, laneFilter).Err()
+		if listErr != nil || laneErr != nil || (!b.SharedListHeaders && list.SwimlaneID != "" && list.SwimlaneID != laneID) {
+			http.Error(w, "choose an active list in the selected swimlane", http.StatusBadRequest)
+			return
+		}
+		submitted, _ := url.ParseQuery(r.FormValue("tableQuery"))
+		query := url.Values{"view": {"table"}}
+		for _, key := range []string{"text", "labels", "xlabels", "labelMode", "advanced", "last", "sort",
+			"tableSearch", "tableSort", "tableDirection", "tablePage", "tableGroup"} {
+			if values := submitted[key]; len(values) > 0 {
+				query[key] = values
+			}
+		}
+		back += "?" + query.Encode()
+	}
 	titles := creationTitles(r.FormValue("title"), r.FormValue("titleMode") == "separate")
 	if len(titles) == 0 {
 		http.Error(w, "a card needs a title", http.StatusBadRequest)
@@ -2637,7 +2671,7 @@ func (s *Server) addCard(w http.ResponseWriter, r *http.Request, u *User) {
 		}
 	}
 	s.hub.publishFrom(b.ID, "board-changed", r.Header.Get("X-Weddy-Page"))
-	http.Redirect(w, r, "/b/"+b.ID+"/"+b.Slug, http.StatusSeeOther)
+	http.Redirect(w, r, back, http.StatusSeeOther)
 }
 
 // Move is one card's new place.

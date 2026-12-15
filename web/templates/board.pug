@@ -2097,6 +2097,21 @@
               a(href="{{.TableNext}}", up-follow, up-target=".board-wrapper", up-history="true") {{t $.L "next"}}
         else
           p {{t $.L "no-cards-found"}}
+        if .TableAddLists
+          form.table-view-add-card.js-table-view-add-card(method="post", action="/b/{{.Board.ID}}/cards")
+            input(type="hidden", name="returnTable", value="1")
+            input(type="hidden", name="tableQuery", value="{{.TableAddQuery}}")
+            label {{t $.L "title"}}
+              input(name="title", required)
+            label {{t $.L "list"}}
+              select(name="listId", required)
+                each list in .TableAddLists
+                  option(value="{{.ID}}", data-swimlane="{{.SwimlaneID}}") {{.Title}}
+            label {{t $.L "swimlane"}}
+              select(name="swimlaneId", required)
+                each lane in .Lanes
+                  option(value="{{.ID}}") {{.Title}}
+            button.primary(type="submit") {{t $.L "add-card"}}
     else if .WeeklyFlow
       section.weekly-flow-view
         h2 {{.WeeklyFlow.Title}}
