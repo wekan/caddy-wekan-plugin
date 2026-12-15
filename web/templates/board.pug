@@ -2487,9 +2487,9 @@
                                 .minicard-description {{viewer $c.Description $.TextPolicy}}
                               else if $c.MinicardSides.DescriptionBadge
                                 .badges
-                                  .badge.badge-state-image-only(title="{{$c.Description}}")
+                                  .badge.badge-state-image-only(role="img", aria-label="{{t $.L `description`}}", title="{{$c.Description}}")
                                     span.badge-icon
-                                      i.fa.fa-file-text-o
+                                      i.fa.fa-file-text-o(aria-hidden="true")
                             else if eq .Key "stickers"
                               if $c.MinicardStickers
                                 .badge.badge-state-image-only.minicard-stickers

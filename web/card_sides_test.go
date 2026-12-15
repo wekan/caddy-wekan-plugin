@@ -158,7 +158,7 @@ func TestMinicardDescriptionText(t *testing.T) {
 		}
 	}
 	if html := read(); strings.Contains(html, `class="minicard-description"`) ||
-		!strings.Contains(html, `title="**Description preview**"`) {
+		!strings.Contains(html, `role="img" aria-label="Description" title="**Description preview**"`) {
 		t.Fatal("the default should show the compact description badge")
 	}
 	configure(bson.M{"allowsDescriptionTextOnMinicard": true})
