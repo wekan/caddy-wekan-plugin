@@ -2630,6 +2630,7 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
       var url = '/api/boards/' + encodeURIComponent(board) + '/' + encodeURIComponent(path);
       var format = a.getAttribute('data-format');
       if (format && path === 'export') url += '/' + encodeURIComponent(format);
+      if (format === 'csv') a.parentElement.hidden = kind === 'checklist';
       var q = new URLSearchParams(a.getAttribute('data-query') || '');
       // A card's PDF and Excel are the card's own (exportScope.js routeFor).
       if (kind === 'card' && (path === 'exportPDF' || path === 'exportExcel')) {

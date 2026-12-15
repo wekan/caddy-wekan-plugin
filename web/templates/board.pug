@@ -1869,6 +1869,14 @@
                   i.fa.fa-file-excel-o
                   |  Excel
             hr
+            h4.pop-over-list-subheading CSV
+            ul.pop-over-list
+              li
+                a.js-export-fields.js-scope-link(href="#", data-path="export", data-format="csv", data-query="delimiter=%2C", download) (,)
+              li
+                a.js-export-fields.js-scope-link(href="#", data-path="export", data-format="csv", data-query="delimiter=%3B", download) (;)
+              li
+                a.js-export-fields.js-scope-link(href="#", data-path="export", data-format="csv", data-query="delimiter=%09", download) TSV
             h4.pop-over-list-subheading JSON
             ul.pop-over-list
               li

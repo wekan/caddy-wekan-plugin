@@ -224,6 +224,14 @@ func (s *Server) apiExportCSV(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, errFieldExport, http.StatusForbidden)
 		return
 	}
+	query := r.URL.Query()
+	scope := exportScopeOf(query)
+	if (query.Has("swimlaneId") && scope.SwimlaneID == "") ||
+		(query.Has("listId") && scope.ListID == "") ||
+		(query.Has("cardId") && scope.CardID == "") || query.Has("checklistId") {
+		http.Error(w, "Invalid export scope", http.StatusBadRequest)
+		return
+	}
 	// Papa Parse's delimiter: one character, never a quote or a line break.
 	delim := r.URL.Query().Get("delimiter")
 	if utf8.RuneCountInString(delim) != 1 || strings.ContainsAny(delim, "\r\n\"\uFEFF") {
@@ -239,7 +247,7 @@ func (s *Server) apiExportCSV(w http.ResponseWriter, r *http.Request) {
 	if delim != "\t" {
 		_, _ = w.Write([]byte{0xEF, 0xBB, 0xBF}) // a BOM, so a spreadsheet reads UTF-8
 	}
-	_, _ = w.Write(s.boardCSV(r.Context(), &b, delim, exportWanted(r.URL.Query().Get("fields"))))
+	_, _ = w.Write(s.boardCSV(r.Context(), &b, delim, exportWanted(query.Get("fields")), scope))
 }
 
 // csvColumnKeys are the untranslated keys of the CSV header, in its order.
@@ -273,10 +281,14 @@ func csvColumnMask(columns int, want exportWant) []bool {
 
 // boardCSV is the board's rows - the header, then a card a row - with
 // delim, the columns of the sections want leaves out dropped.
-func (s *Server) boardCSV(ctx context.Context, b *Board, delim string, want exportWant) []byte {
+func (s *Server) boardCSV(ctx context.Context, b *Board, delim string, want exportWant, scopes ...exportScope) []byte {
 	var out strings.Builder
 	var mask []bool
-	for n, cells := range s.boardRows(ctx, b) {
+	scope := exportScope{}
+	if len(scopes) > 0 {
+		scope = scopes[0]
+	}
+	for n, cells := range s.scopedBoardRows(ctx, b, scope) {
 		if n == 0 {
 			mask = csvColumnMask(len(cells), want)
 		}
@@ -294,6 +306,14 @@ func (s *Server) boardCSV(ctx context.Context, b *Board, delim string, want expo
 // boardRows are the board's export rows - WeKan's header, then a card a row -
 // for CSV and Excel alike.
 func (s *Server) boardRows(ctx context.Context, b *Board, only ...string) [][]any {
+	scope := exportScope{}
+	if len(only) == 1 {
+		scope.CardID = only[0]
+	}
+	return s.scopedBoardRows(ctx, b, scope)
+}
+
+func (s *Server) scopedBoardRows(ctx context.Context, b *Board, scope exportScope) [][]any {
 	all := func(coll string, filter bson.M) []bson.M {
 		cur, err := s.db.Collection(coll).Find(ctx, filter, options.Find().SetSort(bson.D{{Key: "sort", Value: 1}}))
 		docs := []bson.M{}
@@ -305,8 +325,10 @@ func (s *Server) boardRows(ctx context.Context, b *Board, only ...string) [][]an
 	lists, swimlanes := all("lists", bson.M{"boardId": b.ID}), all("swimlanes", bson.M{"boardId": b.ID})
 	fields := all("customFields", bson.M{"boardIds": b.ID})
 	filter := bson.M{"boardId": b.ID, "linkedId": bson.M{"$in": bson.A{"", nil}}}
-	if len(only) == 1 {
-		filter["_id"] = eq(only[0])
+	for key, id := range map[string]string{"_id": scope.CardID, "listId": scope.ListID, "swimlaneId": scope.SwimlaneID} {
+		if id != "" {
+			filter[key] = eq(id)
+		}
 	}
 	cards := all("cards", filter)
 	var raw bson.M
