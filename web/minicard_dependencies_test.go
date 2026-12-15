@@ -4,6 +4,7 @@ import (
 	"context"
 	"strings"
 	"testing"
+	"time"
 
 	"go.mongodb.org/mongo-driver/v2/bson"
 )
@@ -77,7 +78,7 @@ func TestMinicardNumberUsesReadableSource(t *testing.T) {
 	set("boards", source.ID, bson.M{"key": "SRC"})
 	set("swimlanes", source.Swimlane, bson.M{"title": "Source lane"})
 	set("swimlanes", inbox.Swimlane, bson.M{"title": "Local lane"})
-	set("cards", source.Card, bson.M{"stickers": bson.A{bson.M{"icon": "star", "name": "<Review>", "highlight": "green"}, bson.M{"icon": "bad icon", "name": "Invalid sticker"}}, "vote": bson.M{"question": "Source vote", "positive": bson.A{ann.ID}, "negative": bson.A{bob.ID}}, "requestedBy": "Source requester", "requesters": bson.A{ann.ID, bob.ID, ann.ID}, "assignedBy": "Source assigner", "assigners": bson.A{ann.ID, bob.ID, ann.ID}, "cardNumber": 8, "userId": bob.ID, "spentTime": 25.5, "isOvertime": true})
+	set("cards", source.Card, bson.M{"poker": bson.M{"question": "Source sizing", "end": time.Now().Add(-time.Hour), "estimation": 13}, "stickers": bson.A{bson.M{"icon": "star", "name": "<Review>", "highlight": "green"}, bson.M{"icon": "bad icon", "name": "Invalid sticker"}}, "vote": bson.M{"question": "Source vote", "positive": bson.A{ann.ID}, "negative": bson.A{bob.ID}}, "requestedBy": "Source requester", "requesters": bson.A{ann.ID, bob.ID, ann.ID}, "assignedBy": "Source assigner", "assigners": bson.A{ann.ID, bob.ID, ann.ID}, "cardNumber": 8, "userId": bob.ID, "spentTime": 25.5, "isOvertime": true})
 	set("cards", inbox.Card, bson.M{"requestedBy": "<Local requester>", "assignedBy": "<Local assigner>", "cardNumber": 21, "userId": ann.ID, "spentTime": 0.5})
 	set("users", bob.ID, bson.M{"profile.avatarUrl": "/cdn/storage/avatars/test.png"})
 	linked := randomID()
@@ -99,6 +100,9 @@ func TestMinicardNumberUsesReadableSource(t *testing.T) {
 	if !strings.Contains(html, `minicard-sticker" role="img" aria-label="&lt;Review&gt;" title="&lt;Review&gt;"`) ||
 		!strings.Contains(html, "fa-star sticker-green") || strings.Contains(html, "Invalid sticker") {
 		t.Fatal("expected only the valid sticker from the readable source")
+	}
+	if !strings.Contains(html, `minicard-poker" role="img" aria-label="Planning Poker: 13"`) {
+		t.Fatal("expected the accessible Planning Poker estimate from the readable source")
 	}
 	if !strings.Contains(html, `minicard-vote" title="Source vote"`) ||
 		!strings.Contains(html, `badge-icon text-green"><i class="fa fa-thumbs-up"`) {
