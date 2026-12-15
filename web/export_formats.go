@@ -269,7 +269,7 @@ func (s *Server) collectExternal(ctx context.Context, b *Board, u *User, format 
 	if (format == "openproject" || format == "jira") && !want.has("labels") {
 		out.Board.Labels = nil
 	}
-	if (format == "pivotal" || format == "linear" || format == "openproject" || format == "gitlab" || format == "taiga" || format == "jira" || format == "asana") && want.has("scrum") {
+	if (format == "pivotal" || format == "linear" || format == "openproject" || format == "gitlab" || format == "taiga" || format == "jira" || format == "asana" || format == "deck") && want.has("scrum") {
 		filter := bson.M{"boardId": eq(b.ID), "state": bson.M{"$ne": "cancelled"}}
 		out.Sprints = s.findDocs(ctx, "scrumSprints", filter, options.Find().SetSort(bson.D{{Key: "plannedStart", Value: 1}, {Key: "name", Value: 1}, {Key: "_id", Value: 1}}))
 		if format == "gitlab" || format == "openproject" || format == "linear" || format == "asana" {
@@ -596,7 +596,7 @@ func (s *Server) collectExternal(ctx context.Context, b *Board, u *User, format 
 			DueAt: isoDate(c["dueAt"]), Color: strOf(c["color"]), LabelIDs: []string{}, Labels: []string{},
 			StartAt: isoDate(c["startAt"]), ReceivedAt: isoDate(c["receivedAt"]), EndAt: isoDate(c["endAt"]), CreatedAt: isoDate(c["createdAt"]),
 			Creator: username[strOf(c["userId"])], RequestedBy: strOf(c["requestedBy"]), ParentCardID: strOf(c["parentId"])}
-		if (format == "pivotal" || format == "linear" || format == "openproject" || format == "gitlab" || format == "taiga" || format == "jira" || format == "asana") && want.has("scrum") {
+		if (format == "pivotal" || format == "linear" || format == "openproject" || format == "gitlab" || format == "taiga" || format == "jira" || format == "asana" || format == "deck") && want.has("scrum") {
 			scrum := asM(c["scrum"])
 			it.SprintID = strOf(scrum["sprintId"])
 			if format == "openproject" || format == "taiga" || format == "jira" {
