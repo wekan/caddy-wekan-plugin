@@ -30,7 +30,12 @@ func TestPFMThumbnail(t *testing.T) {
 		t.Errorf("scaled grayscale pixel: %v", got)
 	}
 	nonfinite := binary.BigEndian.AppendUint32([]byte("Pf\n1 1\n1\n"), 0x7f800000)
-	for _, data := range [][]byte{[]byte(pfmSample[:len(pfmSample)-1]), nonfinite} {
+	for _, data := range [][]byte{
+		[]byte(pfmSample[:len(pfmSample)-1]), nonfinite,
+		[]byte("Pf\n-1 1\n1\n"), []byte("Pf\n0 1\n1\n"),
+		[]byte("Pf\n2147483647 2147483647\n1\n"),
+		[]byte("Pf\n9223372036854775807 2\n1\n"),
+	} {
 		if _, err := decodeThumbnailPFM(data); err == nil {
 			t.Errorf("accepted malformed PFM: %x", data)
 		}

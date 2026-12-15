@@ -47,13 +47,12 @@ func decodeThumbnailPFM(data []byte) (image.Image, error) {
 		pos++
 		return token
 	}
-	width, widthErr := strconv.ParseUint(nextToken(), 10, 32)
-	height, heightErr := strconv.ParseUint(nextToken(), 10, 32)
+	width, widthErr := strconv.Atoi(nextToken())
+	height, heightErr := strconv.Atoi(nextToken())
 	scale, scaleErr := strconv.ParseFloat(nextToken(), 64)
-	pixels := width * height
 	if widthErr != nil || heightErr != nil || scaleErr != nil ||
-		pixels == 0 || pixels > thumbnailMaxPixels ||
-		pixels*uint64(channels*4) != uint64(len(data)-pos) ||
+		width <= 0 || height <= 0 || width > thumbnailMaxPixels/height ||
+		width*height*channels*4 != len(data)-pos ||
 		scale == 0 || math.IsNaN(scale) || math.IsInf(scale, 0) {
 		return nil, invalid
 	}
@@ -63,9 +62,9 @@ func decodeThumbnailPFM(data []byte) (image.Image, error) {
 		scale = -scale
 	}
 
-	img := image.NewRGBA64(image.Rect(0, 0, int(width), int(height)))
-	for y := int(height) - 1; y >= 0; y-- {
-		for x := 0; x < int(width); x++ {
+	img := image.NewRGBA64(image.Rect(0, 0, width, height))
+	for y := height - 1; y >= 0; y-- {
+		for x := 0; x < width; x++ {
 			var samples [3]uint16
 			for c := 0; c < channels; c++ {
 				value := float64(math.Float32frombits(order.Uint32(data[pos:])))
