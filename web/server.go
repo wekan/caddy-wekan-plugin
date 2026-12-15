@@ -1740,15 +1740,11 @@ func (s *Server) boardPage(w http.ResponseWriter, r *http.Request, u *User) {
 							var doc bson.M
 							_ = s.db.Collection("cards").FindOne(ctx, bson.M{"_id": eq(id), "boardId": eq(source.BoardID), "archived": bson.M{"$ne": true}, "deletedAt": nil}).Decode(&doc)
 							fields, _ := s.cardCustomFields(ctx, sourceBoard, u, doc, dateFormat, false)
-							var templates []cardFieldRow
-							for _, field := range fields {
-								if field.Type == "stringtemplate" {
-									field.Editable = false
-									templates = append(templates, field)
-								}
+							for i := range fields {
+								fields[i].Editable = false
 							}
-							data["CardFieldsShown"], data["CardFields"] = len(templates) > 0, templates
-							data["LinkedTemplateFields"] = true
+							data["CardFieldsShown"], data["CardFields"] = len(fields) > 0, fields
+							data["LinkedReadOnlyFields"] = true
 						}
 					}
 				}
