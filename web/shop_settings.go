@@ -388,7 +388,9 @@ func (s *Server) shopSettingsPage(w http.ResponseWriter, r *http.Request, u *Use
 			iban := strings.ToUpper(strings.Join(strings.Fields(r.PostForm.Get("sepaIBAN")), ""))
 			bic := strings.ToUpper(strings.Join(strings.Fields(r.PostForm.Get("sepaBIC")), ""))
 			remove := name == "" && iban == "" && bic == ""
-			if !valid || (!remove && (name == "" || !validShopIBAN(iban) || (bic != "" && !shopBIC.MatchString(bic)))) {
+			method := bson.M{"type": "sepa", "name": name, "iban": iban, "bic": bic}
+			// Reserve room for the maximum amount and the full checkout order ID.
+			if !valid || (!remove && shopSEPAPayload(method, "999999999.99", "EUR", strings.Repeat("0", 32), "") == "") {
 				http.Error(w, "Invalid SEPA payment details", http.StatusBadRequest)
 				return
 			}
@@ -400,7 +402,6 @@ func (s *Server) shopSettingsPage(w http.ResponseWriter, r *http.Request, u *Use
 			if r.PostForm.Has("sepaEnabledPresent") {
 				sepaEnabled = r.PostForm.Get("sepaEnabled") == "1"
 			}
-			method := bson.M{"type": "sepa", "name": name, "iban": iban, "bic": bic}
 			switch {
 			case remove && index >= 0:
 				methods = slices.Delete(methods, index, index+1)

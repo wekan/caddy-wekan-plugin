@@ -135,6 +135,11 @@ func TestShopSEPAPayload(t *testing.T) {
 			t.Errorf("invalid amount %s produced payload: %q", amount, got)
 		}
 	}
+	broken := maps.Clone(method)
+	broken["name"] = "Some\tName"
+	if got := shopSEPAPayload(broken, "25.00", "EUR", "order", ""); got != "" {
+		t.Fatalf("recipient with control characters produced a payload: %q", got)
+	}
 	if got := shopSEPAPayload(method, "25.00", "USD", "order", ""); got != "" {
 		t.Fatalf("non-EUR payload: %q", got)
 	}
@@ -726,6 +731,12 @@ func TestShopSettingsEditor(t *testing.T) {
 	if res, _ = post(t, annClient, address, clearBilling); res.StatusCode != http.StatusBadRequest {
 		t.Fatalf("accepted invalid IBAN checksum: %d", res.StatusCode)
 	}
+	clearBilling.Set("sepaIBAN", "DE89370400440532013000")
+	clearBilling.Set("sepaName", "Invalid\tRecipient")
+	if res, _ = post(t, annClient, address, clearBilling); res.StatusCode != http.StatusBadRequest {
+		t.Fatalf("accepted SEPA recipient containing a control character: %d", res.StatusCode)
+	}
+
 }
 
 func TestShopDestinationVisibility(t *testing.T) {
