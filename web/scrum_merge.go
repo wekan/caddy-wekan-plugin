@@ -705,6 +705,9 @@ func (s *Server) methodScrumImportIntoBoard(r *http.Request, u *User, args []jso
 			dryRun = b
 		}
 	}
+	if s.importDisabled(r.Context()) {
+		return nil, &methodError{"import-disabled", "Import is disabled by the administrator."}
+	}
 	return s.scrumCall(r, u, boardID, func(op *scrumOp) (any, error) {
 		ctx := op.ctx
 		b, board, err := s.scrumBoard(ctx, u, boardID, true)
