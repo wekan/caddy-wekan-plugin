@@ -11,6 +11,7 @@ import (
 	"net/url"
 	"os"
 	"regexp"
+	"strconv"
 	"strings"
 	"sync"
 	"time"
@@ -196,16 +197,18 @@ func (s *Server) webhookBody(ctx context.Context, hook bson.M, description strin
 			textParams[names] = someone
 		}
 	}
+	replacements := make([]string, 0, len(textParams)*2)
 	for k, v := range textParams {
 		text, ok := v.(string)
 		if !ok {
 			continue
 		}
 		if webhookQuoted[k] {
-			text = `"` + text + `"`
+			text = strconv.Quote(text)
 		}
-		sentence = strings.ReplaceAll(sentence, "__"+k+"__", text)
+		replacements = append(replacements, "__"+k+"__", text)
 	}
+	sentence = strings.NewReplacer(replacements...).Replace(sentence)
 	user, _ := textParams["user"].(string)
 	link, _ := p["url"].(string)
 	var body map[string]any

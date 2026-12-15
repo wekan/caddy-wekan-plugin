@@ -86,7 +86,8 @@ func TestOutgoingWebhooks(t *testing.T) {
 	l, _ := w.s.AddList(ctx, b, "Todo")
 	var sw Swimlane
 	_ = w.db.Collection("swimlanes").FindOne(ctx, bson.M{"boardId": b.ID}).Decode(&sw)
-	c, _ := w.s.AddCard(ctx, b, ann, l.ID, sw.ID, "Hello")
+	title := `Hello "world" __list__`
+	c, _ := w.s.AddCard(ctx, b, ann, l.ID, sw.ID, title)
 	var got map[string]any
 	deadline := time.Now().Add(5 * time.Second)
 	for time.Now().Before(deadline) {
@@ -104,13 +105,13 @@ func TestOutgoingWebhooks(t *testing.T) {
 		t.Fatalf("the board's webhook got the new card: %v", sink.bodies("/all"))
 	}
 	text, _ := got["text"].(string)
-	for k, want := range map[string]any{"card": "Hello", "cardId": c.ID, "boardId": b.ID, "board": "Hooks", "list": "Todo", "username": "ann",
+	for k, want := range map[string]any{"card": title, "cardId": c.ID, "boardId": b.ID, "board": "Hooks", "list": "Todo", "username": "ann",
 		"url": "https://wekan.example/b/" + b.ID + "/" + b.Slug + "/" + c.ID} {
 		if got[k] != want {
 			t.Errorf("%s: %v, want %v", k, got[k], want)
 		}
 	}
-	if !strings.Contains(text, `"Hello"`) || !strings.HasSuffix(text, "\nhttps://wekan.example/b/"+b.ID+"/"+b.Slug+"/"+c.ID) {
+	if !strings.Contains(text, `"Hello \"world\" __list__"`) || !strings.HasSuffix(text, "\nhttps://wekan.example/b/"+b.ID+"/"+b.Slug+"/"+c.ID) {
 		t.Errorf("the sentence names the card and ends with its link: %q", text)
 	}
 	sink.mu.Lock()
