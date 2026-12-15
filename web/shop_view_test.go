@@ -144,6 +144,18 @@ func TestShopBoardView(t *testing.T) {
 	if strings.Contains(page, `name="quote"`) {
 		t.Fatal("checkout accepted a tracked product before stock updates were available")
 	}
+	blockedOrder := url + "/shop/order"
+	blockedNonce := randomID()
+	blockedForm := map[string][]string{
+		"id": {blockedNonce}, "name": {"Test customer"}, "email": {"test@example.test"}, "acceptTerms": {"1"},
+	}
+	if res, page = post(t, guest, blockedOrder, blockedForm); res.StatusCode != http.StatusConflict ||
+		!strings.Contains(page, "Order unavailable") {
+		t.Fatalf("checkout with stock decrement enabled: %d %s", res.StatusCode, page)
+	}
+	if count, err := w.db.Collection("cards").CountDocuments(ctx, bson.M{"_id": shopOrderID(b.ID, blockedNonce)}); err != nil || count != 0 {
+		t.Fatalf("blocked checkout created an order: count=%d, error=%v", count, err)
+	}
 	update("customFields", skuID, bson.M{"adminOnly": false})
 	update("cards", b.Card, bson.M{"customFields": bson.A{
 		bson.M{"_id": priceID, "value": "12,50"}, bson.M{"_id": skuID, "value": "TEST-SKU"},
