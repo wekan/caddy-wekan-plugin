@@ -110,7 +110,7 @@ func TestMinicardNumberUsesReadableSource(t *testing.T) {
 			t.Errorf("missing accessible label %q", label)
 		}
 	}
-	if !strings.Contains(html, `minicard-poker" role="img" aria-label="Planning Poker: 13"`) {
+	if !strings.Contains(html, `minicard-poker" role="img" aria-label="Planning Poker: Source sizing: 13"`) {
 		t.Fatal("expected the accessible Planning Poker estimate from the readable source")
 	}
 	if !strings.Contains(html, `minicard-vote" role="img" aria-label="Source vote: 1 for it, 1 against" title="Source vote"`) ||
