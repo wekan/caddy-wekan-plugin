@@ -228,6 +228,9 @@ func TestShopBoardView(t *testing.T) {
 				"method": bson.M{"type": "link", "label": "Pay <online>", "url": "https://pay.example.test/order?number={number}&amount={amount}&currency={currency}&reference={reference}"}},
 			bson.M{"id": "bank", "enabled": true,
 				"method": bson.M{"type": "bank-transfer", "name": "Shop test recipient", "details": "Account fixture"}},
+			bson.M{"id": "sepa", "enabled": true, "method": bson.M{
+				"type": "sepa", "name": "SEPA fixture recipient", "iban": "DE89370400440532013000", "bic": "COBADEFF",
+			}},
 			bson.M{"id": "invoice", "enabled": true, "method": bson.M{"type": "invoice", "details": "Invoice follows by email"}},
 			bson.M{"id": "cash", "enabled": true, "method": bson.M{"type": "cash", "details": "Pay at pickup"}},
 			bson.M{"id": "other", "enabled": true, "method": bson.M{"type": "other", "label": "Store credit", "details": "Present your voucher"}},
@@ -240,7 +243,8 @@ func TestShopBoardView(t *testing.T) {
 	if res.StatusCode != http.StatusOK || len(nonce) != 2 || len(quote) != 2 ||
 		!strings.Contains(page, "Shop &lt;issuer&gt;") || !strings.Contains(page, "VAT-FIXTURE") ||
 		!strings.Contains(page, "Thank you &lt;buyer&gt;") || !strings.Contains(page, "Suite &lt;2&gt;") || !strings.Contains(page, "Invoice follows by email") ||
-		!strings.Contains(page, "Account fixture") || !strings.Contains(page, "Pay at pickup") ||
+		!strings.Contains(page, "Account fixture") ||
+		!strings.Contains(page, "DE89370400440532013000") || !strings.Contains(page, "COBADEFF") || !strings.Contains(page, "Pay at pickup") ||
 		!strings.Contains(page, "Present your voucher") || !strings.Contains(page, "Pay &lt;online&gt;") ||
 		!strings.Contains(page, tr("en", msg("billing-method-paypal"))) ||
 		strings.Contains(page, "https://pay.example.test/order") || strings.Contains(page, "https://paypal.me/TestSeller") {
@@ -323,7 +327,7 @@ func TestShopBoardView(t *testing.T) {
 	if count, err := w.db.Collection("cards").CountDocuments(ctx, bson.M{"_id": shopOrderID(b.ID, nonce[1])}); err != nil || count != 0 {
 		t.Fatalf("payment instructions change created an order: count=%d, error=%v", count, err)
 	}
-	for _, kind := range []string{"link", "paypal", "bank-transfer"} {
+	for _, kind := range []string{"link", "paypal", "bank-transfer", "sepa"} {
 		methods := slices.Clone(originalSettings.ShopSettings.PaymentMethods)
 		index, _ := shopMethod(methods, kind)
 		if index < 0 {
@@ -355,7 +359,8 @@ func TestShopBoardView(t *testing.T) {
 	for attempt := 0; attempt < 2; attempt++ {
 		if res, page = post(t, guest, orderURL, form); res.StatusCode != http.StatusCreated || !strings.Contains(page, "https://pay.example.test/order?number=") ||
 			!strings.Contains(page, "Thank you &lt;buyer&gt;") || !strings.Contains(page, "Suite &lt;2&gt;") || !strings.Contains(page, "VAT-FIXTURE") || !strings.Contains(page, "Shop &lt;issuer&gt;") || !strings.Contains(page, "20.00 EUR") || !strings.Contains(page, " 5.00 EUR") || !strings.Contains(page, "Pay &lt;online&gt;") || !strings.Contains(page, "amount=25.00&amp;currency=EUR&amp;reference=RF") ||
-			!strings.Contains(page, "Shop test recipient") || !strings.Contains(page, "Account fixture") || !strings.Contains(page, "Invoice follows by email") || !strings.Contains(page, "Pay at pickup") || !strings.Contains(page, "Store credit") || !strings.Contains(page, "Present your voucher") || !strings.Contains(page, "https://paypal.me/TestSeller/25.00EUR") {
+			!strings.Contains(page, "Shop test recipient") || !strings.Contains(page, "Account fixture") ||
+			!strings.Contains(page, "DE89370400440532013000") || !strings.Contains(page, "COBADEFF") || !strings.Contains(page, "Invoice follows by email") || !strings.Contains(page, "Pay at pickup") || !strings.Contains(page, "Store credit") || !strings.Contains(page, "Present your voucher") || !strings.Contains(page, "https://paypal.me/TestSeller/25.00EUR") {
 			t.Fatalf("order submission: %d %s", res.StatusCode, page)
 		}
 		if attempt == 0 {
@@ -376,7 +381,8 @@ func TestShopBoardView(t *testing.T) {
 	}
 	messages := sink.messages()
 	if len(messages) != 1 || !strings.Contains(messages[0], "test@example.test") ||
-		!strings.Contains(messages[0], "Pay <online>") || !strings.Contains(messages[0], "Account fixture") || !strings.Contains(messages[0], "Invoice follows by email") || !strings.Contains(messages[0], "Pay at pickup") || !strings.Contains(messages[0], "Present your voucher") || !strings.Contains(messages[0], "https://paypal.me/TestSeller/25.00EUR") || !strings.Contains(messages[0], "20.00 EUR") || !strings.Contains(messages[0], " 5.00 EUR") || !strings.Contains(messages[0], "25.00 EUR") || strings.Contains(messages[0], "Delivery Lane") {
+		!strings.Contains(messages[0], "Pay <online>") || !strings.Contains(messages[0], "Account fixture") ||
+		!strings.Contains(messages[0], "DE89370400440532013000") || !strings.Contains(messages[0], "COBADEFF") || !strings.Contains(messages[0], "Invoice follows by email") || !strings.Contains(messages[0], "Pay at pickup") || !strings.Contains(messages[0], "Present your voucher") || !strings.Contains(messages[0], "https://paypal.me/TestSeller/25.00EUR") || !strings.Contains(messages[0], "20.00 EUR") || !strings.Contains(messages[0], " 5.00 EUR") || !strings.Contains(messages[0], "25.00 EUR") || strings.Contains(messages[0], "Delivery Lane") {
 		t.Fatalf("expected one order receipt containing the total, without the address: %d messages", len(messages))
 	}
 	for _, detail := range []string{"Shop <issuer>", "VAT-FIXTURE", "Shop Lane", "Suite <2>", "Thank you <buyer>"} {
@@ -408,14 +414,15 @@ func TestShopBoardView(t *testing.T) {
 	}
 	billing := saved.Order.Billing
 	if billing.Reference != saved.Reference || !strings.Contains(billing.PaymentLink, "https://pay.example.test/order?number=") ||
-		billing.PayPalLink != "https://paypal.me/TestSeller/25.00EUR" || len(billing.Instructions) != 4 {
+		billing.PayPalLink != "https://paypal.me/TestSeller/25.00EUR" || len(billing.Instructions) != 5 ||
+		billing.Instructions[4] != (shopInstructions{"SEPA", "SEPA fixture recipient", "DE89370400440532013000\nCOBADEFF"}) {
 		t.Errorf("saved payment details: %+v", billing)
 	}
 	if billing.IssuerName != wantBilling.IssuerName || billing.VATID != wantBilling.VATID ||
 		billing.Address != wantBilling.Address || billing.Footer != wantBilling.Footer {
 		t.Errorf("saved billing details changed after checkout: %+v", saved.Order.Billing)
 	}
-	for _, text := range []string{"    https://pay.example.test/order?number=", "    https://paypal.me/TestSeller/25.00EUR", "    Invoice follows by email", "    Account fixture", "    Present your voucher", "    Thank you <buyer>", "    Shop Lane\n    Suite <2>", "    VAT-FIXTURE", "    Shop <issuer>", " 20.00 EUR", " 5.00 EUR", " 25.00 EUR", "+358 123", "    1 Delivery Lane\n    Second floor", "    ![literal]"} {
+	for _, text := range []string{"    https://pay.example.test/order?number=", "    https://paypal.me/TestSeller/25.00EUR", "    Invoice follows by email", "    Account fixture", "    DE89370400440532013000", "    COBADEFF", "    Present your voucher", "    Thank you <buyer>", "    Shop Lane\n    Suite <2>", "    VAT-FIXTURE", "    Shop <issuer>", " 20.00 EUR", " 5.00 EUR", " 25.00 EUR", "+358 123", "    1 Delivery Lane\n    Second floor", "    ![literal]"} {
 		if !strings.Contains(saved.Description, text) {
 			t.Fatalf("order card lost %q", text)
 		}
