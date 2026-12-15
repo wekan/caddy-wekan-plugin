@@ -2277,9 +2277,9 @@
                             else if eq .Key "issueType"
                               //- WeKan's work item type badge, unless Card Settings turned it off.
                               if $c.MinicardIssueType
-                                .badge.minicard-issue-type(class="issue-type-{{$c.MinicardIssueType.Tone}}", title="{{$c.MinicardIssueType.Name}}")
+                                .badge.minicard-issue-type(class="issue-type-{{$c.MinicardIssueType.Tone}}", role="img", aria-label="{{t $.L `scrum-issue-type`}}: {{$c.MinicardIssueType.Name}}", title="{{$c.MinicardIssueType.Name}}")
                                   span.badge-icon
-                                    i.fa(class="{{$c.MinicardIssueType.Icon}}")
+                                    i.fa(class="{{$c.MinicardIssueType.Icon}}", aria-hidden="true")
                                   span.badge-text {{$c.MinicardIssueType.Name}}
                             else if eq .Key "scrum"
                               //- WeKan's scrumMetadata, compact: the Scrum fields Card Settings shows.

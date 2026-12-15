@@ -84,7 +84,7 @@ func TestCardSettingsPopover(t *testing.T) {
 	for _, want := range []string{`data-popup="boardCardSettingsPopup"`, `js-card-settings-pane card-settings-pane-minicard" data-side="minicard"`,
 		`data-section="scrum"`, `data-key="scrumBacklogRank" data-side="minicard" data-kind="scrum"`, "Backlog rank",
 		`data-key="scrumIssueType" data-side="minicard" data-kind="board" data-field="allowsIssueTypeOnMinicard"`,
-		`class="badge minicard-issue-type issue-type-green"`, "js-open-board-card-settings"} {
+		`class="badge minicard-issue-type issue-type-green" role="img" aria-label="Work item type: Story"`, "js-open-board-card-settings"} {
 		if !strings.Contains(html, want) {
 			t.Fatalf("the board page has %s", want)
 		}
