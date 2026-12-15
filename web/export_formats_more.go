@@ -193,6 +193,7 @@ func dropLastEmpty(lines []string) []string {
 
 // formatObsidianKanban is WeKan's: the plugin's own board file.
 func formatObsidianKanban(d extBoard) string {
+	sprints := exportSprintNames(d)
 	titles := []string{}
 	limits := map[string]float64{}
 	for _, l := range d.Lists {
@@ -261,7 +262,7 @@ func formatObsidianKanban(d extBoard) string {
 				box = "x"
 			}
 			out.WriteString("- [" + box + "] " + strings.Join(parts, " ") + "\n")
-			body := dropLastEmpty(jsLines(i.Description))
+			body := dropLastEmpty(jsLines(appendExportSprint(i.Description, sprints[i.SprintID])))
 			for _, field := range i.CustomFields {
 				if field.Key != "Priority" {
 					name := strings.Join(jsLines(field.Key), " ")
