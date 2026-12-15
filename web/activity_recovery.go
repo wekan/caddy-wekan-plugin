@@ -394,7 +394,7 @@ func (s *Server) activityReport(ctx context.Context, search string, page int64) 
 	page = min(page, max(1, (total+9)/10))
 	cur, err := intents.Find(ctx, query, options.Find().SetSort(bson.D{{Key: "_id", Value: 1}}).SetSkip((page-1)*10).SetLimit(10).
 		SetProjection(bson.M{"_id": 1, "version": 1, "state": 1, "activityHash": 1, "writerId": 1, "dispatchUserId": 1, "activityId": 1,
-			"boardId": 1, "cardId": 1, "createdAt": 1, "activity._id": 1, "activity.createdAt": 1, "activity.boardId": 1, "activity.cardId": 1}))
+			"boardId": 1, "cardId": 1, "createdAt": 1, "activity": 1}))
 	if err != nil {
 		return nil, err
 	}
@@ -432,7 +432,8 @@ func (s *Server) activityReport(ctx context.Context, search string, page int64) 
 		_, writerOK := controlText(row["writerId"])
 		_, dispatchOK := controlText(row["dispatchUserId"])
 		valid := intentID != "" && activityID != "" && version == 1 && hashPattern.MatchString(strOf(row["activityHash"])) && writerOK &&
-			(row["dispatchUserId"] == nil || dispatchOK) && intentID == intentIDFor(activityID)
+			(row["dispatchUserId"] == nil || dispatchOK) && intentID == intentIDFor(activityID) &&
+			sha256Hex(canonical(summary)) == strOf(row["activityHash"])
 		if valid {
 			var lease struct {
 				ExpiresAt time.Time `bson:"expiresAt"`

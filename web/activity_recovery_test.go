@@ -111,6 +111,14 @@ func TestActivityNotificationRecoveryControls(t *testing.T) {
 	if got := rows(report("reportchecksum1", 1))[0]; got["status"] != "inconsistent" || got["canRetry"] != false {
 		t.Fatalf("report with a checksum mismatch: %v", got)
 	}
+	intentWithChangedSnapshot := seed("reportsnapshot1", now, mail("reportsnapshot1"))
+	if _, err := w.db.Collection("activityNotificationIntents").UpdateOne(ctx,
+		bson.M{"_id": intentWithChangedSnapshot}, bson.M{"$set": bson.M{"activity.activityType": "moveCard"}}); err != nil {
+		t.Fatal(err)
+	}
+	if got := rows(report("reportsnapshot1", 1))[0]; got["status"] != "invalid" || got["canRetry"] != false {
+		t.Fatalf("report with a changed activity snapshot: %v", got)
+	}
 	// Negative: nobody but an administrator, for every method.
 	any0 := intentIDFor("orphanreport0")
 	for method, args := range map[string]string{
