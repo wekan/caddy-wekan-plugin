@@ -7051,7 +7051,18 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
   up.compiler('.table-view', function (section) {
     try {
       applyTableTitleWrap(section, localStorage.getItem('tableViewWrapCardTitles') === 'true');
+      var url = new URL(window.location.href);
+      if (!url.searchParams.has('tableGroup') && localStorage.getItem('tableViewGroupBySwimlane') === 'true') {
+        url.searchParams.set('view', 'table');
+        url.searchParams.set('tableGroup', '1');
+        window.location.replace(url.href);
+      }
     } catch (error) { /* Browser storage can be disabled. */ }
+  });
+  up.on('click', '.js-table-view-toggle-swimlane-groups', function (event, link) {
+    try {
+      localStorage.setItem('tableViewGroupBySwimlane', String(new URL(link.href).searchParams.get('tableGroup') === '1'));
+    } catch (error) { /* The link works without browser storage. */ }
   });
   up.on('click', '.js-table-view-toggle-card-title-wrap', function (event, button) {
     var wrap = button.getAttribute('aria-pressed') !== 'true';
