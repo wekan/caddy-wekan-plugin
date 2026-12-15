@@ -292,6 +292,19 @@ func TestTemplateRegexVariableNewlinesRespectCharacterClasses(t *testing.T) {
 	}
 }
 
+func TestTemplateRegexVariableNewlineDirectives(t *testing.T) {
+	input := "\r\n\u2028\v\r\n"
+	for _, test := range []struct{ pattern, want string }{
+		{`(*BSR_ANYCRLF)\R+`, "X\u2028\vX"},
+		{`(*BSR_ANYCRLF)(*BSR_UNICODE)\R+`, "X"},
+		{`(*BSR_UNICODE)(*BSR_ANYCRLF)\R+`, "X\u2028\vX"},
+	} {
+		if got, ok := templateRegexReplace(input, test.pattern, "g", "X"); !ok || got != test.want {
+			t.Errorf("%s: got %q with success %v, want %q", test.pattern, got, ok, test.want)
+		}
+	}
+}
+
 func TestTemplateRegexWideRepeatWithVariableNewlines(t *testing.T) {
 	input := "start\r\n" + strings.Repeat("a", 1200) + "\nend"
 	got, ok := templateRegexReplace(input, `^start\R(a{1200})\Rend$`, "", "[$1]")

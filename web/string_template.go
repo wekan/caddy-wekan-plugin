@@ -586,7 +586,7 @@ func templateEmptyMatches(re *regexp.Regexp, value string, matches [][]int) [][]
 // for flags or a pattern it cannot run.
 // expandTemplateLineBreaks translates the PCRE newline atom for Go's matcher.
 // Leave quoted text and character classes to the regular expression parser.
-func expandTemplateLineBreaks(pattern string) string {
+func expandTemplateLineBreaks(pattern, lineBreak string) string {
 	if !strings.Contains(pattern, `\R`) {
 		return pattern
 	}
@@ -606,7 +606,7 @@ func expandTemplateLineBreaks(pattern string) string {
 		if c == '\\' && i+1 < len(pattern) {
 			next := pattern[i+1]
 			if !inClass && !quoted && next == 'R' {
-				out.WriteString(`(?:\r\n|[\n\v\f\r\x{85}\x{2028}\x{2029}])`)
+				out.WriteString(lineBreak)
 				i++
 				continue
 			}
@@ -659,21 +659,31 @@ func templateRegexReplace(value, pattern, flags, repl string) (string, bool) {
 	if prefix != "" {
 		prefix = "(?" + prefix + ")"
 	}
+	lineBreak := `(?:\r\n|[\n\v\f\r\x{85}\x{2028}\x{2029}])`
+	for {
+		if rest, ok := strings.CutPrefix(pattern, "(*BSR_ANYCRLF)"); ok {
+			pattern, lineBreak = rest, `(?:\r\n|[\r\n])`
+		} else if rest, ok := strings.CutPrefix(pattern, "(*BSR_UNICODE)"); ok {
+			pattern, lineBreak = rest, `(?:\r\n|[\n\v\f\r\x{85}\x{2028}\x{2029}])`
+		} else {
+			break
+		}
+	}
 	var capture []string
-	re, err := regexp.Compile(prefix + expandTemplateLineBreaks(pattern))
+	re, err := regexp.Compile(prefix + expandTemplateLineBreaks(pattern, lineBreak))
 	// Go accepts a single required iteration of a nullable group, but its
 	// unbounded loop can stop before consuming the remaining blocks.
 	if err != nil || strings.Contains(pattern, ",}?") || strings.Contains(pattern, "{1,}") {
 		if literal, logicalCapture, ok := flattenTemplateExactLiteral(pattern, value, prefix); ok &&
 			(err != nil || len(logicalCapture) != 0) {
-			if fallback, fallbackErr := regexp.Compile(prefix + expandTemplateLineBreaks(literal)); fallbackErr == nil {
+			if fallback, fallbackErr := regexp.Compile(prefix + expandTemplateLineBreaks(literal, lineBreak)); fallbackErr == nil {
 				re, err, capture = fallback, nil, logicalCapture
 			}
 		}
 	}
 	if err != nil {
 		if sequence, ok := flattenTemplateRepeatSequence(pattern); ok {
-			re, err = regexp.Compile(prefix + expandTemplateLineBreaks(sequence))
+			re, err = regexp.Compile(prefix + expandTemplateLineBreaks(sequence, lineBreak))
 		}
 		if err != nil {
 			return "", false
