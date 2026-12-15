@@ -7044,6 +7044,21 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
   window.weddyMultiDrag = { sorts: sorts }; // for the tests
 
   // WeKan's Board View button (boardChangeViewPopup): the views this board has.
+  function applyTableTitleWrap(section, wrap) {
+    section.classList.toggle('table-view-wrap-card-titles', wrap);
+    section.querySelector('.js-table-view-toggle-card-title-wrap').setAttribute('aria-pressed', String(wrap));
+  }
+  up.compiler('.table-view', function (section) {
+    try {
+      applyTableTitleWrap(section, localStorage.getItem('tableViewWrapCardTitles') === 'true');
+    } catch (error) { /* Browser storage can be disabled. */ }
+  });
+  up.on('click', '.js-table-view-toggle-card-title-wrap', function (event, button) {
+    var wrap = button.getAttribute('aria-pressed') !== 'true';
+    applyTableTitleWrap(button.closest('.table-view'), wrap);
+    try { localStorage.setItem('tableViewWrapCardTitles', String(wrap)); }
+    catch (error) { /* Keep the current view usable without browser storage. */ }
+  });
   up.on('click', '.js-toggle-board-view', function (event, opener) {
     event.preventDefault();
     openPopOver('board-view');

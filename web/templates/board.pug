@@ -2058,23 +2058,25 @@
     //- WeKan's calendarView: the board's cards on a calendar - the same cards
       the board shows, the Filter's too (calendar_view.go, weddy.js).
     if .TableView
-      a.js-table-view-toggle-swimlane-groups(href="{{.TableGroupURL}}", aria-pressed="{{.TableGrouped}}", up-follow, up-target=".board-wrapper", up-history="true") {{if .TableGrouped}}{{t $.L "board-table-group-by-swimlane-on"}}{{else}}{{t $.L "board-table-group-by-swimlane-off"}}{{end}}
-      table.my-cards-board-table.table-view-table
-        thead
-          tr
-            each heading in .TableHeadings
-              th(scope="col", aria-sort="{{.Aria}}")
-                a(href="{{.URL}}", up-follow, up-target=".board-wrapper") {{.Label}}
-        tbody
-          each card in .TableRows
-            if .GroupStart
-              tr.table-view-swimlane-group
-                th(scope="rowgroup", colspan="3") {{.Lane}}
-            tr(data-card-id="{{.ID}}")
-              td
-                a(href="/b/{{$.Board.ID}}/{{$.Board.Slug}}/{{.ID}}", up-follow, up-target=".board-wrapper") {{.Title}}
-              td {{.List}}
-              td {{.Lane}}
+      section.table-view
+        button.js-table-view-toggle-card-title-wrap(type="button", aria-pressed="false") {{t $.L "board-table-card-title-wrap-off"}}
+        a.js-table-view-toggle-swimlane-groups(href="{{.TableGroupURL}}", aria-pressed="{{.TableGrouped}}", up-follow, up-target=".board-wrapper", up-history="true") {{if .TableGrouped}}{{t $.L "board-table-group-by-swimlane-on"}}{{else}}{{t $.L "board-table-group-by-swimlane-off"}}{{end}}
+        table.my-cards-board-table.table-view-table
+          thead
+            tr
+              each heading in .TableHeadings
+                th(scope="col", aria-sort="{{.Aria}}")
+                  a(href="{{.URL}}", up-follow, up-target=".board-wrapper") {{.Label}}
+          tbody
+            each card in .TableRows
+              if .GroupStart
+                tr.table-view-swimlane-group
+                  th(scope="rowgroup", colspan="3") {{.Lane}}
+              tr(data-card-id="{{.ID}}")
+                td.table-view-cell-card-title(title="{{.Title}}")
+                  a(href="/b/{{$.Board.ID}}/{{$.Board.Slug}}/{{.ID}}", up-follow, up-target=".board-wrapper") {{.Title}}
+                td {{.List}}
+                td {{.Lane}}
     else if .WeeklyFlow
       section.weekly-flow-view
         h2 {{.WeeklyFlow.Title}}

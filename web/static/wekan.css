@@ -1886,3 +1886,16 @@ body.desktop-mode .minicard .badges { clear: both; }
 label[for="auto-archive-days"] {
   display: block;
 }
+
+.table-view { width: 100%; }
+.table-view-table { width: 100%; table-layout: fixed; }
+.table-view-cell-card-title a {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.table-view-wrap-card-titles .table-view-cell-card-title a {
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
