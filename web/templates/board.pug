@@ -2235,7 +2235,7 @@
                                   span.card-label(class="card-label-{{.Color}}", title="{{.Name}}") {{if $showLabelText}}{{.Name}}{{end}}
                           .minicard-title
                             if and .MinicardParentPrefix .MinicardParentPath
-                              .parent-prefix {{.MinicardParentPath}}
+                              .parent-prefix(role="img", aria-label="{{t $.L `parent-card`}}: {{.MinicardParentPath}}") {{.MinicardParentPath}}
                             //- WeKan's minicard caret: folds the minicard to its title, for this user.
                             if and $.User .MinicardCanCollapse
                               a.minicard-collapse-toggle.js-collapse-minicard(href="#", role="button", tabindex="0", data-card="{{.ID}}", data-collapsed="{{if .MinicardCollapsed}}true{{end}}", aria-expanded="{{if .MinicardCollapsed}}false{{else}}true{{end}}", aria-label="{{if .MinicardCollapsed}}{{t $.L `uncollapse`}}{{else}}{{t $.L `collapse`}}{{end}}", title="{{if .MinicardCollapsed}}{{t $.L `uncollapse`}}{{else}}{{t $.L `collapse`}}{{end}}")
@@ -2584,7 +2584,7 @@
                                             span.fa.fa-arrows.checklistitem-handle(title="{{t $.L `move-scope`}}")
                                           span.item-title {{.Title}}
                           if and .MinicardParentPath (not .MinicardParentPrefix)
-                            .parent-subtext {{.MinicardParentPath}}
+                            .parent-subtext(role="img", aria-label="{{t $.L `parent-card`}}: {{.MinicardParentPath}}") {{.MinicardParentPath}}
                   if .CanAdd
                     //- The card composer is on the page only while it is open, at
                       the top or the bottom of the list (WeKan's inlined form).

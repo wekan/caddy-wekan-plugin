@@ -59,6 +59,37 @@ func TestMinicardDependencyBadge(t *testing.T) {
 	}
 }
 
+func TestMinicardParentAccessibleName(t *testing.T) {
+	w := newTestWeKan(t)
+	ctx := context.Background()
+	w.seedUser(t, "ann", "pw")
+	rb := newRESTBoard(t, w, login(t, w, "ann"), "Parents")
+	parent := newRESTBoard(t, w, login(t, w, "ann"), "Parent")
+	for _, update := range []struct {
+		collection, id string
+		fields         bson.M
+	}{
+		{"cards", parent.Card, bson.M{"title": "Plan <review>"}},
+		{"cards", rb.Card, bson.M{"parentId": parent.Card}},
+	} {
+		if _, err := w.db.Collection(update.collection).UpdateOne(ctx, bson.M{"_id": update.id}, bson.M{"$set": update.fields}); err != nil {
+			t.Fatal(err)
+		}
+	}
+	client := w.client(t)
+	body(t, w.signIn(t, client, "ann", "pw"))
+	for _, mode := range []string{"prefix", "subtext"} {
+		if _, err := w.db.Collection("boards").UpdateOne(ctx, bson.M{"_id": rb.ID},
+			bson.M{"$set": bson.M{"presentParentTask": mode + "-with-parent"}}); err != nil {
+			t.Fatal(err)
+		}
+		_, page := get(t, client, w.srv.URL+"/b/"+rb.ID+"/parents")
+		if !strings.Contains(page, `class="parent-`+mode+`" role="img" aria-label="Parent card: Plan &lt;review&gt;"`) {
+			t.Fatalf("missing accessible parent name for %s", mode)
+		}
+	}
+}
+
 func TestMinicardNumberUsesReadableSource(t *testing.T) {
 	w := newTestWeKan(t)
 	ctx := context.Background()
