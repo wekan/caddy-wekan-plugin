@@ -750,7 +750,7 @@ body.is-dragging-checklist-item { user-select: none; -webkit-user-select: none; 
 .card-settings-pane-card { flex: 1 1 0; }
 .card-settings-pane-head { display: flex; align-items: center; gap: 0.3rem; flex: none; }
 .card-settings-pane-collapse { color: inherit; width: 1rem; text-align: center; }
-.card-settings-pane-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; }
+.card-settings-pane-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; scrollbar-gutter: stable; }
 .card-settings-splitter { flex: 0 0 8px; cursor: col-resize; background: linear-gradient(to right, transparent 3px, #ccc 3px, #ccc 5px, transparent 5px); touch-action: none; }
 .card-settings-splitter:focus-visible { outline: 2px solid #0079bf; }
 /* A folded pane is its title; the other takes the width, with no splitter. */
