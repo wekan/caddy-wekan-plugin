@@ -2876,8 +2876,10 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     var kind = el.getAttribute('data-kind'), src = el.getAttribute('data-src');
     var overlay = document.getElementById('viewer-overlay');
     closeOfficePreview();
+    var pdfSlot = overlay && overlay.querySelector('#pdf-viewer-slot');
+    if (pdfSlot) pdfSlot.replaceChildren();
     if (!overlay || kind === 'none') { window.open(src, '_blank', 'noopener'); return; }
-    ['image-viewer', 'video-viewer', 'audio-viewer', 'pdf-viewer', 'txt-viewer', 'office-viewer', 'zip-viewer'].forEach(function (id) {
+    ['image-viewer', 'video-viewer', 'audio-viewer', 'pdf-viewer-slot', 'txt-viewer', 'office-viewer', 'zip-viewer'].forEach(function (id) {
       var v = document.getElementById(id);
       if (v) v.classList.add('hidden');
     });
@@ -2925,10 +2927,21 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
       overlay.classList.remove('hidden');
       return;
     }
-    var view = document.getElementById({ image: 'image-viewer', video: 'video-viewer', audio: 'audio-viewer', pdf: 'pdf-viewer', text: 'txt-viewer' }[kind]);
+    if (kind === 'pdf' && pdfSlot) {
+      var pdf = document.createElement('object');
+      pdf.id = 'pdf-viewer';
+      pdf.type = 'application/pdf';
+      pdf.data = src;
+      var fallback = document.createElement('span');
+      fallback.className = 'pdf-preview-error';
+      fallback.textContent = pdfSlot.dataset.fallback;
+      pdf.appendChild(fallback);
+      pdfSlot.appendChild(pdf);
+    }
+    var view = document.getElementById({ image: 'image-viewer', video: 'video-viewer', audio: 'audio-viewer', pdf: 'pdf-viewer-slot', text: 'txt-viewer' }[kind]);
     if (!view) return;
     if (view.tagName === 'OBJECT') view.setAttribute('data', src);
-    else view.setAttribute('src', src);
+    else if (kind !== 'pdf') view.setAttribute('src', src);
     view.classList.remove('hidden');
     document.getElementById('attachment-name').textContent = el.getAttribute('data-name') || '';
     overlay.classList.remove('hidden');
@@ -2937,6 +2950,7 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     var overlay = document.getElementById('viewer-overlay');
     if (!overlay) return;
     closeOfficePreview();
+    overlay.querySelector('#pdf-viewer-slot')?.replaceChildren();
     overlay.classList.add('hidden');
     overlay.querySelectorAll('video, audio').forEach(function (m) { m.pause(); });
   });

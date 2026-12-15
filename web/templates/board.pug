@@ -2857,8 +2857,7 @@
             img#image-viewer.hidden(alt="{{t $.L `preview`}}")
             video#video-viewer.hidden(controls)
             audio#audio-viewer.hidden(controls)
-            object#pdf-viewer.hidden(type="application/pdf")
-              span.pdf-preview-error {{t $.L "preview-pdf-not-supported"}}
+            #pdf-viewer-slot.hidden(data-fallback="{{t $.L `preview-pdf-not-supported`}}")
             object#txt-viewer.hidden(type="text/plain")
             #office-viewer.hidden
             //- WeKan's ZIP preview: the archive's entry names, as text.
