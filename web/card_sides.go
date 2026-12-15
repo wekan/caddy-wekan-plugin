@@ -82,7 +82,7 @@ func (s *Server) fillCardsExtras(ctx context.Context, cards []*Card) {
 // minicardSides are the minicard's: its colour, who requested it, where,
 // when it last changed, and the description's badge.
 type minicardSides struct {
-	ColorClass, LastActivity                            string
+	ColorClass, ColorHex, LastActivity                  string
 	Locations                                           []string
 	DescriptionBadge, DescriptionText, DescriptionTitle bool
 }
@@ -97,8 +97,12 @@ func boardFlag(board bson.M, field string, def bool) bool {
 
 func sidesOfMinicard(board bson.M, c *Card, dateFormat string) minicardSides {
 	var out minicardSides
-	if c.Color != "" && boardFlag(board, "allowsCardColorOnMinicard", true) {
-		out.ColorClass = "minicard-" + c.Color
+	if boardFlag(board, "allowsCardColorOnMinicard", true) {
+		if hexColor.MatchString(c.Color) {
+			out.ColorHex = c.Color
+		} else if cardColors[c.Color] {
+			out.ColorClass = "minicard-" + c.Color
+		}
 	}
 	if boardFlag(board, "allowsLocationOnMinicard", false) {
 		for _, l := range c.Locations {
@@ -126,16 +130,20 @@ func sidesOfMinicard(board bson.M, c *Card, dateFormat string) minicardSides {
 // caret and whether the user folded the card, the swimlane's name, and the
 // description's badge.
 type openedCardSides struct {
-	ColorClass, SwimlaneName, CardKey     string
-	Collapse, Collapsed, DescriptionBadge bool
+	ColorClass, ColorHex, SwimlaneName, CardKey string
+	Collapse, Collapsed, DescriptionBadge       bool
 }
 
 func (s *Server) sidesOfOpenedCard(ctx context.Context, b *Board, c *Card, u *User) openedCardSides {
 	var board bson.M
 	_ = s.db.Collection("boards").FindOne(ctx, bson.M{"_id": eq(b.ID)}).Decode(&board)
 	var out openedCardSides
-	if c.Color != "" && boardFlag(board, "allowsCardColorOnCard", true) {
-		out.ColorClass = "card-details-" + c.Color
+	if boardFlag(board, "allowsCardColorOnCard", true) {
+		if hexColor.MatchString(c.Color) {
+			out.ColorHex = c.Color
+		} else if cardColors[c.Color] {
+			out.ColorClass = "card-details-" + c.Color
+		}
 	}
 	// A board that turned the caret off has no collapsed cards.
 	out.Collapse = boardFlag(board, "allowsCardCollapse", true)

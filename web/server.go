@@ -1630,6 +1630,10 @@ func (s *Server) boardPage(w http.ResponseWriter, r *http.Request, u *User) {
 			}
 			fillCardExtras(&c, rawCard)
 			data["CardColor"] = c.Color
+			data["CustomCardColor"] = "#ffffff"
+			if hexColor.MatchString(c.Color) {
+				data["CustomCardColor"] = c.Color
+			}
 			dates := s.cardDates(r.Context(), b.ID, rawCard)
 			if !guest && boardFlag(rawBoard, "allowsForecastOnCard", true) && rawCard["deletedAt"] == nil {
 				site := s.findDoc(r.Context(), "settings", bson.M{})
@@ -3193,6 +3197,12 @@ func (s *Server) cardColorPage(w http.ResponseWriter, r *http.Request, u *User) 
 	color := r.FormValue("color")
 	if r.FormValue("clear") == "1" {
 		color = ""
+	} else if r.FormValue("useCustom") == "1" {
+		color = strings.ToLower(r.FormValue("customColor"))
+		if !hexColor.MatchString(color) {
+			http.Error(w, "invalid card color", http.StatusBadRequest)
+			return
+		}
 	} else if !r.PostForm.Has("color") || (color != "" && !cardColors[color]) {
 		http.Error(w, "invalid card color", http.StatusBadRequest)
 		return

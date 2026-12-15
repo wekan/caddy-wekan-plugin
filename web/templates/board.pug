@@ -1558,6 +1558,10 @@
               option(value="paleturquoise") {{t $.L "color-paleturquoise"}}
               option(value="mistyrose") {{t $.L "color-mistyrose"}}
               option(value="indigo") {{t $.L "color-indigo"}}
+          label
+            | {{t $.L "custom-color"}}
+            input(type="color", name="customColor", value="{{.CustomCardColor}}")
+          button(type="submit", name="useCustom", value="1") {{t $.L "custom-color"}}
           button(type="submit") {{t $.L "save"}}
           button.js-remove-color(type="submit", name="clear", value="1") {{t $.L "remove-btn"}}
       template.js-pop-over-template(data-pop="card-actions", data-popup="cardDetailsActionsPopup", data-title="{{t $.L `cardDetailsActionsPopup-title`}}")
@@ -2256,7 +2260,7 @@
                           own select checkbox.
                         if $.CanEdit
                           .materialCheckBox.multi-selection-checkbox.js-toggle-multi-selection.is-hidden(role="checkbox", aria-checked="false", tabindex="0", data-card="{{.ID}}")
-                        .minicard(class="{{if not .MinicardCanShowMenu}}minicard-no-menu{{end}} {{if .MinicardCollapsed}}minicard-collapsed{{end}} {{.MinicardSides.ColorClass}}")
+                        .minicard(class="{{if not .MinicardCanShowMenu}}minicard-no-menu{{end}} {{if .MinicardCollapsed}}minicard-collapsed{{end}} {{.MinicardSides.ColorClass}}", style="{{if .MinicardSides.ColorHex}}background-color:{{.MinicardSides.ColorHex}}{{end}}")
                           if .MinicardCanMove
                             .minicard-move-buttons
                               button.js-card-move-up(type="button") {{t $.L "move-card-up"}}
@@ -2708,7 +2712,7 @@
   if .Card
     .card-details.js-card-details(data-card="{{.Card.ID}}", class="{{if .CardMaximized}}card-details-maximized{{end}} {{if .CardSides.Collapsed}}card-details-collapsed{{end}}")
       //- Card colour, Show on Card: the header's colour.
-      .card-details-header(class="{{.CardSides.ColorClass}} {{if and .CanEdit .User.Profile.ShowDesktopDragHandles (not .CardMaximized)}}card-window-handle-mode{{end}}")
+      .card-details-header(class="{{.CardSides.ColorClass}} {{if and .CanEdit .User.Profile.ShowDesktopDragHandles (not .CardMaximized)}}card-window-handle-mode{{end}}", style="{{if .CardSides.ColorHex}}background-color:{{.CardSides.ColorHex}}{{end}}")
         if and .CanEdit .User.Profile.ShowDesktopDragHandles (not .CardMaximized)
           span.card-window-drag-handle.js-card-drag-handle(aria-hidden="true")
             i.fa.fa-arrows
