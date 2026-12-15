@@ -153,7 +153,7 @@ func (s *Server) apiExportAll(w http.ResponseWriter, r *http.Request) {
 		sheets := make([]xlsxSpec, 0, len(ok2))
 		names := massSheetNames(titles)
 		for i := range ok2 {
-			sheet := s.excelTableSheets(ctx, &ok2[i], exportLang(ctx), exportScope{}, false)[0]
+			sheet := s.excelTableSheets(ctx, &ok2[i], exportLang(ctx), exportScope{}, false, false)[0]
 			sheet.Name = names[i]
 			sheets = append(sheets, sheet)
 		}

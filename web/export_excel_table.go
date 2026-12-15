@@ -61,11 +61,11 @@ func excelSheetTitle(title string) string {
 // excelTableWorkbook is ExporterExcel.build for one board.
 //
 // A swimlane's or a list's export is its cards (ExporterExcel cardSelector).
-func (s *Server) excelTableWorkbook(ctx context.Context, b *Board, lang string, scope exportScope) ([]byte, error) {
-	return xlsxBook(s.excelTableSheets(ctx, b, lang, scope, true))
+func (s *Server) excelTableWorkbook(ctx context.Context, b *Board, lang string, scope exportScope, customFields bool) ([]byte, error) {
+	return xlsxBook(s.excelTableSheets(ctx, b, lang, scope, true, customFields))
 }
 
-func (s *Server) excelTableSheets(ctx context.Context, b *Board, lang string, scope exportScope, includeActivity bool) []xlsxSpec {
+func (s *Server) excelTableSheets(ctx context.Context, b *Board, lang string, scope exportScope, includeActivity, customFields bool) []xlsxSpec {
 	find := func(coll string, filter bson.M) []bson.M {
 		docs := []bson.M{}
 		if cur, err := s.db.Collection(coll).Find(ctx, filter); err == nil {
@@ -177,6 +177,12 @@ func (s *Server) excelTableSheets(ctx context.Context, b *Board, lang string, sc
 			t("card-received"), t("card-start"), t("card-due"), t("card-end"), t("list"), t("swimlane"), t("assignee"),
 			t("members"), t("requested-by"), t("assigned-by"), t("labels"), t("overtime-hours"), t("spent-time-hours")},
 	}
+	var fields []bson.M
+	if customFields {
+		fields = find("customFields", bson.M{"boardIds": eq(b.ID)})
+	}
+	headings, positions := exportCustomFieldColumns(fields)
+	rows[6] = append(rows[6], headings...)
 	for n, c := range cards {
 		people := func(field string) string {
 			out := ""
@@ -231,11 +237,12 @@ func (s *Server) excelTableSheets(ctx context.Context, b *Board, lang string, sc
 		if v, ok := c["description"].(string); ok {
 			description = v
 		}
-		rows = append(rows, []any{strconv.Itoa(n + 1), title, description, parent, nameOrNil(strOf(c["userId"])),
+		row := []any{strconv.Itoa(n + 1), title, description, parent, nameOrNil(strOf(c["userId"])),
 			excelTableDate(c["createdAt"]), excelTableDate(c["dateLastActivity"]), excelTableDate(c["receivedAt"]),
 			excelTableDate(c["startAt"]), excelTableDate(c["dueAt"]), excelTableDate(c["endAt"]),
 			jlist[strOf(c["listId"])], jswimlane[strOf(c["swimlaneId"])], people("assignees"), people("members"),
-			by("requesters", "requestedBy"), by("assigners", "assignedBy"), labels, overtime, spent})
+			by("requesters", "requestedBy"), by("assigners", "assignedBy"), labels, overtime, spent}
+		rows = append(rows, append(row, exportCustomFieldValues(c, fields, positions)...))
 	}
 	sheets := []xlsxSpec{{Name: excelSheetTitle(strOf(board["title"])), Rows: rows, BoldRows: []int{5, 7}, Merges: []string{"A1:H1", "B3:H3", "F5:R5"}, DateTime: true}}
 	if !includeActivity {

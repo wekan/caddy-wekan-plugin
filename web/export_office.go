@@ -132,7 +132,7 @@ func (s *Server) apiExportOffice(format string, oneCard bool) http.HandlerFunc {
 			var out []byte
 			var err error
 			if c == nil && want != nil && !want["card-details"] {
-				out, err = s.excelTableWorkbook(ctx, b, lang, o.Scope)
+				out, err = s.excelTableWorkbook(ctx, b, lang, o.Scope, want != nil && want.has("custom-fields"))
 			} else {
 				out, err = s.excelBoardWorkbook(ctx, b, o, c)
 			}

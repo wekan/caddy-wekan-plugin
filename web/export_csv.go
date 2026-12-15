@@ -129,6 +129,10 @@ func csvRow(card bson.M, lists, swimlanes, users, labels, fields []bson.M, posit
 		}
 	}
 	row = append(row, vote, strconv.FormatBool(card["archived"] == true))
+	return append(row, exportCustomFieldValues(card, fields, position)...)
+}
+
+func exportCustomFieldValues(card bson.M, fields []bson.M, position map[string]int) []any {
 	values := make([]any, len(fields))
 	set := make([]bool, len(fields))
 	if arr, ok := card["customFields"].(bson.A); ok {
@@ -175,13 +179,41 @@ func csvRow(card bson.M, lists, swimlanes, users, labels, fields []bson.M, posit
 		}
 	}
 	for i := range values {
-		if set[i] {
-			row = append(row, values[i])
-		} else {
-			row = append(row, " ")
+		if !set[i] {
+			values[i] = " "
 		}
 	}
-	return row
+	return values
+}
+
+func exportCustomFieldColumns(fields []bson.M) ([]any, map[string]int) {
+	headings := make([]any, 0, len(fields))
+	position := map[string]int{}
+	for i, f := range fields {
+		id, _ := f["_id"].(string)
+		position[id] = i
+		name, _ := f["name"].(string)
+		typ, _ := f["type"].(string)
+		switch typ {
+		case "dropdown", "dropdownMultiSelect":
+			opts := []string{}
+			settings, _ := f["settings"].(bson.D)
+			items, _ := docMap(settings)["dropdownItems"].(bson.A)
+			for _, e := range items {
+				d, _ := e.(bson.D)
+				n, _ := docMap(d)["name"].(string)
+				opts = append(opts, n)
+			}
+			headings = append(headings, "CustomField-"+name+"-"+typ+"-"+strings.Join(opts, "/"))
+		case "currency":
+			settings, _ := f["settings"].(bson.D)
+			code, _ := docMap(settings)["currencyCode"].(string)
+			headings = append(headings, "CustomField-"+name+"-"+typ+"-"+code)
+		default:
+			headings = append(headings, "CustomField-"+name+"-"+typ)
+		}
+	}
+	return headings, position
 }
 
 func dropdownItems(field bson.M) map[string]string {
@@ -365,31 +397,8 @@ func (s *Server) scopedBoardRows(ctx context.Context, b *Board, scope exportScop
 		tr(lang, "requested-by"), tr(lang, "assigned-by"), tr(lang, "members"), tr(lang, "assignee"), tr(lang, "labels"),
 		tr(lang, "card-start"), tr(lang, "card-due"), tr(lang, "card-end"), tr(lang, "overtime-hours"), tr(lang, "spent-time-hours"),
 		tr(lang, "createdAt"), tr(lang, "last-modified-at"), tr(lang, "last-activity"), tr(lang, "voting"), tr(lang, "archived")}
-	position := map[string]int{}
-	for i, f := range fields {
-		id, _ := f["_id"].(string)
-		position[id] = i
-		name, _ := f["name"].(string)
-		typ, _ := f["type"].(string)
-		switch typ {
-		case "dropdown", "dropdownMultiSelect":
-			opts := []string{}
-			settings, _ := f["settings"].(bson.D)
-			items, _ := docMap(settings)["dropdownItems"].(bson.A)
-			for _, e := range items {
-				d, _ := e.(bson.D)
-				n, _ := docMap(d)["name"].(string)
-				opts = append(opts, n)
-			}
-			header = append(header, "CustomField-"+name+"-"+typ+"-"+strings.Join(opts, "/"))
-		case "currency":
-			settings, _ := f["settings"].(bson.D)
-			code, _ := docMap(settings)["currencyCode"].(string)
-			header = append(header, "CustomField-"+name+"-"+typ+"-"+code)
-		default:
-			header = append(header, "CustomField-"+name+"-"+typ)
-		}
-	}
+	headings, position := exportCustomFieldColumns(fields)
+	header = append(header, headings...)
 	// Admin Panel -> Anonymize export users: the names in the columns, and
 	// what the cards say about them.
 	if a := s.exportAnonymizer(ctx, b, users); a != nil {
