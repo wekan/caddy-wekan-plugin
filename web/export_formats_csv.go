@@ -120,7 +120,7 @@ func formatLeo(d extBoard) string {
 // --- MeisterTask
 
 func formatMeisterTaskCsv(d extBoard) string {
-	sprints := exportSprintNames(d)
+	planning := exportTextPlanning(d)
 	project := d.Board.Title
 	if project == "" {
 		project = "WeKan board"
@@ -149,7 +149,14 @@ func formatMeisterTaskCsv(d extBoard) string {
 				tags = append(tags, t)
 			}
 		}
-		rows = append(rows, []string{project, section, name, appendExportSprint(outlineCardBody(i), sprints[i.SprintID]), due, status, strings.Join(tags, "; ")})
+		description := outlineCardBody(i)
+		for _, line := range planning(i) {
+			if description != "" {
+				description += "\n"
+			}
+			description += line
+		}
+		rows = append(rows, []string{project, section, name, description, due, status, strings.Join(tags, "; ")})
 	}
 	return writeCSVRows(rows, csvField, "\r\n")
 }
