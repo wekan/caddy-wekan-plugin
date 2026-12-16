@@ -164,9 +164,9 @@ func (s *Server) apiRename(coll string) apiHandler {
 			}
 			set["title"] = title
 		}
-		if raw := req["color"]; coll == "lists" && raw != nil && raw != "" {
+		if raw := req["color"]; coll == "lists" && raw != nil {
 			color, ok := raw.(string)
-			if !ok || (!cardColors[color] && !hexColor.MatchString(color)) {
+			if !ok || (color != "" && !cardColors[color] && !hexColor.MatchString(color)) {
 				apiError(w, http.StatusBadRequest, "Invalid list color")
 				return
 			}
