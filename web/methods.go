@@ -140,6 +140,7 @@ func (s *Server) methods() map[string]methodFunc {
 		"outgoingWebhooks":                  s.methodOutgoingWebhooks,
 		"copyBoard":                         s.methodCopyBoard,
 		"copyCard":                          s.methodCopyCard,
+		"setListSyncSource":                 s.methodSetListSyncSource,
 		"copyList":                          s.methodCopyList,
 		"copySwimlane":                      s.methodCopySwimlane,
 		"moveSwimlane":                      s.methodMoveSwimlane,

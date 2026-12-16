@@ -30,22 +30,64 @@ func (s *Server) stopListSync(w http.ResponseWriter, r *http.Request, u *User) {
 		w.WriteHeader(http.StatusBadRequest)
 		return
 	}
+	if err := s.disconnectListSync(r, b.ID, id, revision); err != nil {
+		if _, ok := err.(*methodError); ok {
+			w.WriteHeader(http.StatusConflict)
+		} else {
+			w.WriteHeader(http.StatusInternalServerError)
+		}
+		return
+	}
+	w.WriteHeader(http.StatusNoContent)
+}
+
+func (s *Server) methodSetListSyncSource(r *http.Request, u *User, args []json.RawMessage) (any, error) {
+	id, err := stringArg(args, 0)
+	if err != nil || id == "" || len(args) != 2 || string(args[1]) != "null" {
+		return nil, &methodError{"Match.Error", "Expected a list ID and null to disconnect"}
+	}
+	var list struct {
+		Board    string `bson:"boardId"`
+		Revision string `bson:"syncRevision"`
+		Source   bson.M `bson:"syncSource"`
+	}
+	err = s.db.Collection("lists").FindOne(r.Context(), bson.M{"_id": eq(id), "archived": bson.M{"$ne": true}}).Decode(&list)
+	if err == mongo.ErrNoDocuments {
+		return nil, &methodError{"list-not-found", "List not found"}
+	}
+	if err != nil {
+		return nil, err
+	}
+	board, err := s.boardFor(r.Context(), list.Board, u)
+	if err != nil || board.Archived || !board.AdminOf(u.ID) || assignedOnlyOn(board, u) {
+		return nil, &methodError{"not-authorized", "Cannot configure list sync"}
+	}
+	if list.Source != nil {
+		if list.Revision == "" {
+			return nil, &methodError{"sync-config-changed", "Missing list sync revision"}
+		}
+		if err := s.disconnectListSync(r, list.Board, id, list.Revision); err != nil {
+			return nil, err
+		}
+	}
+	return map[string]bool{"cleared": true}, nil
+}
+
+func (s *Server) disconnectListSync(r *http.Request, boardID, id, revision string) error {
 	s.githubImportMu.Lock()
 	defer s.githubImportMu.Unlock()
-	filter := bson.M{"_id": eq(id), "boardId": eq(b.ID), "syncRevision": eq(revision),
+	filter := bson.M{"_id": eq(id), "boardId": eq(boardID), "syncRevision": eq(revision),
 		"archived": bson.M{"$ne": true}, "syncSource.type": bson.M{"$exists": true}}
 	change := bson.M{"$unset": bson.M{"syncSource": ""}, "$set": bson.M{"syncRevision": randomID()}}
 	result, err := s.db.Collection("lists").UpdateOne(r.Context(), filter, change)
 	if err != nil {
-		w.WriteHeader(http.StatusInternalServerError)
-		return
+		return err
 	}
 	if result.MatchedCount != 1 {
-		w.WriteHeader(http.StatusConflict)
-		return
+		return &methodError{"sync-config-changed", "List sync configuration changed"}
 	}
-	s.hub.publishFrom(b.ID, "board-changed", r.Header.Get("X-Weddy-Page"))
-	w.WriteHeader(http.StatusNoContent)
+	s.hub.publishFrom(boardID, "board-changed", r.Header.Get("X-Weddy-Page"))
+	return nil
 }
 
 var gitlabSyncTarget = regexp.MustCompile(`^([1-9][0-9]{0,19}|(?:[a-z0-9_][a-z0-9_.-]*/)+[a-z0-9_][a-z0-9_.-]*)(?:@([1-9][0-9]{0,15}))?$`)
