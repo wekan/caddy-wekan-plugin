@@ -300,6 +300,9 @@ func historySummary(lang, dateFormat string, row, content map[string]any) string
 				appendNumber("capacity", "scrum-capacity")
 				appendText("capacityUnit", "scrum-estimate-unit")
 				appendText("cancellationReason", "scrum-cancel-reason")
+				appendDate("startedAt", "scrum-state-active", true)
+				appendDate("completedAt", "scrum-state-closed", true)
+				appendDate("cancelledAt", "scrum-state-cancelled", true)
 			case "scrum-release":
 				appendText("goal", "scrum-product-goal")
 				appendDate("releasedAt", "scrum-released-at", true)
