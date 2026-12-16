@@ -43,8 +43,8 @@ func (s *Server) stopListSync(w http.ResponseWriter, r *http.Request, u *User) {
 
 func (s *Server) methodSetListSyncSource(r *http.Request, u *User, args []json.RawMessage) (any, error) {
 	id, err := stringArg(args, 0)
-	if err != nil || id == "" || len(args) != 2 || string(args[1]) != "null" {
-		return nil, &methodError{"Match.Error", "Expected a list ID and null to disconnect"}
+	if err != nil || id == "" || len(args) != 2 || (string(args[1]) != "null" && args[1][0] != '{') {
+		return nil, &methodError{"Match.Error", "Expected a list ID and configuration or null"}
 	}
 	var list struct {
 		Board    string `bson:"boardId"`
@@ -61,6 +61,84 @@ func (s *Server) methodSetListSyncSource(r *http.Request, u *User, args []json.R
 	board, err := s.boardFor(r.Context(), list.Board, u)
 	if err != nil || board.Archived || !board.AdminOf(u.ID) || assignedOnlyOn(board, u) {
 		return nil, &methodError{"not-authorized", "Cannot configure list sync"}
+	}
+	if string(args[1]) != "null" {
+		var cfg map[string]any
+		invalid := &methodError{"invalid-sync-source", "Unsupported public repository configuration"}
+		if json.Unmarshal(args[1], &cfg) != nil {
+			return nil, invalid
+		}
+		for key, value := range cfg {
+			switch key {
+			case "type", "projectKey", "url", "filterId":
+				if _, ok := value.(string); !ok {
+					return nil, invalid
+				}
+			case "enabled":
+				if _, ok := value.(bool); !ok {
+					return nil, invalid
+				}
+			case "createCards":
+				if value != true {
+					return nil, invalid
+				}
+			case "archiveCards", "issueDetails", "writeBack", "writeBackState":
+				if value != false {
+					return nil, invalid
+				}
+			case "token":
+				if value != nil && value != "" {
+					return nil, invalid
+				}
+			case "username":
+				if value != "" {
+					return nil, invalid
+				}
+			case "fields":
+				if _, ok := value.([]any); !ok {
+					return nil, invalid
+				}
+			default:
+				return nil, invalid
+			}
+		}
+		provider, _ := cfg["type"].(string)
+		_, origin := publicProvider(provider)
+		if provider == "" || origin == "" || (cfg["url"] != nil && cfg["url"] != "" && cfg["url"] != origin) {
+			return nil, invalid
+		}
+		project, _ := cfg["projectKey"].(string)
+		filter, _ := cfg["filterId"].(string)
+		var people, releases, title, description bool
+		if fields, ok := cfg["fields"].([]any); ok {
+			for _, field := range fields {
+				switch field {
+				case "title":
+					title = true
+				case "description":
+					description = true
+				case "releases":
+					releases = true
+				case "repositoryPeople":
+					people = true
+				default:
+					return nil, invalid
+				}
+			}
+			if !title || !description {
+				return nil, invalid
+			}
+		}
+		switch s.savePublicRepository(r, u, board, id, list.Revision, provider, project, filter, strconv.FormatBool(cfg["enabled"] != false), releases, people) {
+		case http.StatusNoContent:
+			return map[string]bool{"ok": true}, nil
+		case http.StatusConflict:
+			return nil, &methodError{"sync-config-changed", "List sync configuration changed"}
+		case http.StatusBadRequest:
+			return nil, invalid
+		default:
+			return nil, fmt.Errorf("could not save public repository")
+		}
 	}
 	if list.Source != nil {
 		if list.Revision == "" {
@@ -93,7 +171,11 @@ func (s *Server) disconnectListSync(r *http.Request, boardID, id, revision strin
 var gitlabSyncTarget = regexp.MustCompile(`^([1-9][0-9]{0,19}|(?:[a-z0-9_][a-z0-9_.-]*/)+[a-z0-9_][a-z0-9_.-]*)(?:@([1-9][0-9]{0,15}))?$`)
 
 func repositoryProvider(r *http.Request) (string, string) {
-	switch r.PostFormValue("provider") {
+	return publicProvider(r.PostFormValue("provider"))
+}
+
+func publicProvider(name string) (string, string) {
+	switch name {
 	case "", "github":
 		return "github", "https://api.github.com"
 	case "forgejo":
@@ -121,24 +203,25 @@ func (s *Server) saveGitHubSync(w http.ResponseWriter, r *http.Request, u *User)
 		w.WriteHeader(http.StatusForbidden)
 		return
 	}
-	id, previous := r.PostFormValue("list"), r.PostFormValue("revision")
-	project := strings.ToLower(strings.TrimSpace(r.PostFormValue("project")))
-	enabled := r.PostFormValue("enabled")
-	provider, origin := repositoryProvider(r)
+	w.WriteHeader(s.savePublicRepository(r, u, b, r.PostFormValue("list"), r.PostFormValue("revision"), r.PostFormValue("provider"), r.PostFormValue("project"), r.PostFormValue("filterId"), r.PostFormValue("enabled"), r.PostFormValue("releases") == "true", r.PostFormValue("people") == "true"))
+}
+
+func (s *Server) savePublicRepository(r *http.Request, u *User, b *Board, id, previous, name, targetProject, filterID, enabled string, releases, people bool) int {
+	ctx := r.Context()
+	project := strings.ToLower(strings.TrimSpace(targetProject))
+	provider, origin := publicProvider(name)
 	if provider == "" || len(project) > 157 {
-		w.WriteHeader(http.StatusBadRequest)
-		return
+		return http.StatusBadRequest
 	}
 	pattern := githubSyncTarget
 	if provider == "gitlab" {
 		pattern = gitlabSyncTarget
 	}
 	target := pattern.FindStringSubmatch(project)
-	milestone := strings.TrimSpace(r.PostFormValue("filterId"))
+	milestone := strings.TrimSpace(filterID)
 	if target == nil || (milestone != "" && (!githubMilestone.MatchString(milestone) ||
 		(target[2] != "" && target[2] != milestone))) {
-		w.WriteHeader(http.StatusBadRequest)
-		return
+		return http.StatusBadRequest
 	}
 	project = target[1]
 	if milestone == "" {
@@ -146,8 +229,7 @@ func (s *Server) saveGitHubSync(w http.ResponseWriter, r *http.Request, u *User)
 	}
 	if id == "" || strings.HasSuffix(project, "/.") ||
 		strings.HasSuffix(project, "/..") || (enabled != "true" && enabled != "false") {
-		w.WriteHeader(http.StatusBadRequest)
-		return
+		return http.StatusBadRequest
 	}
 	s.githubImportMu.Lock()
 	defer s.githubImportMu.Unlock()
@@ -164,13 +246,11 @@ func (s *Server) saveGitHubSync(w http.ResponseWriter, r *http.Request, u *User)
 		Generation *int64 `bson:"syncCredentialGeneration"`
 	}
 	if lists.FindOne(ctx, filter).Decode(&list) != nil {
-		w.WriteHeader(http.StatusConflict)
-		return
+		return http.StatusConflict
 	}
 	if list.Source != nil {
 		if previous == "" || list.Source["type"] != provider || list.Source["publicRepository"] != true {
-			w.WriteHeader(http.StatusConflict)
-			return
+			return http.StatusConflict
 		}
 		filter["syncSource.publicRepository"] = true
 		filter["syncSource.type"] = provider
@@ -194,10 +274,10 @@ func (s *Server) saveGitHubSync(w http.ResponseWriter, r *http.Request, u *User)
 	source := bson.M{"type": provider, "url": origin, "projectKey": project,
 		"enabled": enabled == "true", "publicRepository": true, "createCards": true,
 		"archiveCards": false, "fields": bson.A{"title", "description"}}
-	if r.PostFormValue("releases") == "true" {
+	if releases {
 		source["fields"] = bson.A{"title", "description", "releases"}
 	}
-	if r.PostFormValue("people") == "true" {
+	if people {
 		source["fields"] = append(source["fields"].(bson.A), "repositoryPeople")
 	}
 	if milestone != "" {
@@ -208,23 +288,20 @@ func (s *Server) saveGitHubSync(w http.ResponseWriter, r *http.Request, u *User)
 		"username": "", "sourceKey": repositoryKey(provider, origin, project)}
 	credentials := s.db.Collection("listSyncCredentials")
 	if _, err := credentials.InsertOne(ctx, credential); err != nil {
-		w.WriteHeader(http.StatusInternalServerError)
-		return
+		return http.StatusInternalServerError
 	}
 	result, err := lists.UpdateOne(ctx, filter, bson.M{"$set": bson.M{"syncSource": source,
 		"syncRevision": revision, "syncCredentialIncarnation": list.Lifetime}})
 	if err != nil {
 		// An ambiguous write may have activated this revision.
-		w.WriteHeader(http.StatusInternalServerError)
-		return
+		return http.StatusInternalServerError
 	}
 	if result.MatchedCount != 1 {
 		_, _ = credentials.DeleteOne(ctx, bson.M{"_id": eq(revision)})
-		w.WriteHeader(http.StatusConflict)
-		return
+		return http.StatusConflict
 	}
 	s.hub.publishFrom(b.ID, "board-changed", r.Header.Get("X-Weddy-Page"))
-	w.WriteHeader(http.StatusNoContent)
+	return http.StatusNoContent
 }
 
 var githubIssueNumber = regexp.MustCompile(`^[1-9][0-9]{0,15}$`)
