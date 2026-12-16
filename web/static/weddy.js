@@ -8017,6 +8017,28 @@ document.addEventListener('change', function (event) {
 });
 
 (function () {
+  function applyWidth(panel, value) {
+    panel.dataset.userWidth = value;
+    if (value) panel.style.setProperty('--card-user-width', value + 'px');
+    else panel.style.removeProperty('--card-user-width');
+  }
+  function limitWidth(width) {
+    return Math.round(Math.max(280, Math.min(10000, window.innerWidth - 16, width)));
+  }
+  document.addEventListener('keydown', function (event) {
+    var handle = event.target.closest('.js-card-details-resize');
+    if (!handle || (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight')) return;
+    event.preventDefault();
+    if (handle.dataset.saving) return;
+    var panel = handle.closest('.js-card-details');
+    var direction = document.documentElement.dir === 'rtl' ? 1 : -1;
+    var delta = event.key === 'ArrowRight' ? 16 : -16;
+    var width = limitWidth(panel.getBoundingClientRect().width + direction * delta);
+    handle.dataset.saving = '1';
+    window.Meteor.callAsync('setCardDetailsWidth', width).then(function () {
+      applyWidth(panel, String(width));
+    }).finally(function () { delete handle.dataset.saving; });
+  });
   document.addEventListener('pointerdown', function (event) {
     var handle = event.target.closest('.js-card-details-resize');
     if (!handle || event.button !== 0 || !event.isPrimary) return;
@@ -8026,26 +8048,21 @@ document.addEventListener('change', function (event) {
     var direction = document.documentElement.dir === 'rtl' ? 1 : -1;
     var previous = panel.dataset.userWidth || '';
     var width = Math.round(initial);
-    function apply(value) {
-      panel.dataset.userWidth = value;
-      if (value) panel.style.setProperty('--card-user-width', value + 'px');
-      else panel.style.removeProperty('--card-user-width');
-    }
     function move(next) {
       if (next.pointerId !== event.pointerId) return;
       var delta = direction * (next.clientX - start);
       if (Math.abs(delta) < 3 && width === Math.round(initial)) return;
-      width = Math.round(Math.max(280, Math.min(10000, window.innerWidth - 16, initial + delta)));
-      apply(String(width));
+      width = limitWidth(initial + delta);
+      applyWidth(panel, String(width));
     }
     function finish(next) {
       if (next.pointerId !== event.pointerId) return;
       handle.removeEventListener('pointermove', move);
       handle.removeEventListener('pointerup', finish);
       handle.removeEventListener('pointercancel', finish);
-      if (next.type === 'pointercancel') apply(previous);
+      if (next.type === 'pointercancel') applyWidth(panel, previous);
       else if (width !== Math.round(initial)) {
-        window.Meteor.callAsync('setCardDetailsWidth', width).catch(function () { apply(previous); });
+        window.Meteor.callAsync('setCardDetailsWidth', width).catch(function () { applyWidth(panel, previous); });
       }
     }
     event.preventDefault();
@@ -8059,8 +8076,7 @@ document.addEventListener('change', function (event) {
     if (!reset) return;
     var panel = reset.closest('.js-card-details');
     window.Meteor.callAsync('setCardDetailsWidth', null).then(function () {
-      panel.dataset.userWidth = '';
-      panel.style.removeProperty('--card-user-width');
+      applyWidth(panel, '');
     });
   });
 })();
