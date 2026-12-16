@@ -1216,7 +1216,7 @@ func trelloFieldValue(kind string, value any) jsObject {
 }
 
 func formatTrello(d extBoard) any {
-	sprints := exportSprintNames(d)
+	planning := exportTextPlanning(d)
 	const epoch = "1970-01-01T00:00:00.000Z"
 	firstDate := func(values ...string) string {
 		for _, value := range values {
@@ -1297,7 +1297,14 @@ func formatTrello(d extBoard) any {
 		if item.DueAt != "" {
 			due = item.DueAt
 		}
-		card := jsObject{{"id", item.CardID}, {"name", item.Title}, {"desc", appendExportSprint(item.Description, sprints[item.SprintID])}, {"pos", n + 1},
+		description := item.Description
+		for _, line := range planning(item) {
+			if description != "" {
+				description += "\n"
+			}
+			description += line
+		}
+		card := jsObject{{"id", item.CardID}, {"name", item.Title}, {"desc", description}, {"pos", n + 1},
 			{"dateLastActivity", firstDate(item.ModifiedAt, item.CreatedAt)}, {"idList", item.ListID}, {"due", due}}
 		if item.StartAt != "" {
 			card.set("start", item.StartAt)
