@@ -5835,7 +5835,26 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     apply.type = 'button';
     apply.value = output.dataset.apply;
     apply.disabled = true;
-    var fields = Object.keys(data.conflicts);
+    if (data.duplicates) {
+      var heading = document.createElement('strong');
+      heading.textContent = output.dataset.duplicate + ' #' + pending[0].number;
+      panel.appendChild(heading);
+      data.duplicates.forEach(function (card) {
+        var label = document.createElement('label');
+        var option = document.createElement('input');
+        option.type = 'radio';
+        option.name = 'detach';
+        option.value = card.id;
+        option.addEventListener('change', function () {
+          choices.detach = card.id;
+          apply.disabled = false;
+        });
+        label.append(option, card.title + ' (' + card.id + ')');
+        panel.appendChild(label);
+      });
+      apply.value = output.dataset.detach;
+    }
+    var fields = Object.keys(data.conflicts || {});
     fields.forEach(function (field) {
       var group = document.createElement('fieldset');
       var heading = document.createElement('legend');
@@ -5889,6 +5908,11 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
         });
         if (response.status === 409 && (response.headers.get('content-type') || '').includes('application/json')) {
           conflict = await response.json();
+        }
+        // After detaching one duplicate, retry this issue against the remaining cards.
+        if (response.status === 205 && choices && choices.detach) {
+          choices = null;
+          continue;
         }
         if (response.status !== 204) throw new Error('Import failed');
         choices = null;

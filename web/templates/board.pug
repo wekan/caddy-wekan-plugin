@@ -1686,7 +1686,7 @@
             | {{t $.L "list-sync-enabled"}}
           button.primary(type="submit") {{t $.L "save"}}
           input.js-github-preview(type="button", value="{{t $.L `preview`}}")
-          div.js-github-results(role="status", data-local="{{t $.L `sync-conflict-keep-local`}}", data-source="{{t $.L `sync-conflict-use-source`}}", data-title="{{t $.L `title`}}", data-description="{{t $.L `description`}}", data-apply="{{t $.L `apply`}}", data-import="{{t $.L `import`}}", data-empty="{{t $.L `no-results`}}", data-loading="{{t $.L `loading`}}")
+          div.js-github-results(role="status", data-duplicate="{{t $.L `sync-conflict-duplicate`}}", data-detach="{{t $.L `sync-conflict-detach`}}", data-local="{{t $.L `sync-conflict-keep-local`}}", data-source="{{t $.L `sync-conflict-use-source`}}", data-title="{{t $.L `title`}}", data-description="{{t $.L `description`}}", data-apply="{{t $.L `apply`}}", data-import="{{t $.L `import`}}", data-empty="{{t $.L `no-results`}}", data-loading="{{t $.L `loading`}}")
           p(role="alert", hidden) {{t $.L "error"}}
     template.js-pop-over-template(data-pop="list-menu", data-popup="listActionPopup", data-title="{{t $.L `listActionPopup-title`}}")
       ul.pop-over-list

@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"net/http"
 	"regexp"
+	"sort"
 	"strings"
 	"time"
 
@@ -193,7 +194,59 @@ func (s *Server) importGitHubIssue(w http.ResponseWriter, r *http.Request, u *Us
 	}
 	description := strings.TrimSpace(body + "\n\nSource: #" + number + " https://github.com/" + project + "/issues/" + number)
 	review := r.PostFormValue("review")
-	if count > 1 || (review != "" && count != 1) {
+	detach := r.PostFormValue("detach")
+	if count > 1 {
+		type mapping struct {
+			ID    string `bson:"_id" json:"id"`
+			Title string `bson:"title" json:"title"`
+		}
+		match["syncSourceType"] = "github"
+		match["archived"] = bson.M{"$ne": true}
+		match["deletedAt"] = nil
+		cursor, err := cards.Find(ctx, match)
+		if err != nil {
+			w.WriteHeader(http.StatusInternalServerError)
+			return
+		}
+		var duplicates []mapping
+		if cursor.All(ctx, &duplicates) != nil || int64(len(duplicates)) != count {
+			w.WriteHeader(http.StatusConflict)
+			return
+		}
+		sort.Slice(duplicates, func(i, j int) bool { return duplicates[i].ID < duplicates[j].ID })
+		snapshot, err := json.Marshal(duplicates)
+		if err != nil || (review != "" && review != string(snapshot)) {
+			w.WriteHeader(http.StatusConflict)
+			return
+		}
+		if review == "" && detach == "" {
+			w.Header().Set("Content-Type", "application/json")
+			w.WriteHeader(http.StatusConflict)
+			_ = json.NewEncoder(w).Encode(map[string]any{"review": string(snapshot), "duplicates": duplicates})
+			return
+		}
+		for _, duplicate := range duplicates {
+			if review == "" || detach != duplicate.ID {
+				continue
+			}
+			match["_id"] = eq(detach)
+			match["title"] = eq(duplicate.Title)
+			result, err := cards.UpdateOne(ctx, match, bson.M{"$unset": bson.M{
+				"syncSourceKey": "", "syncExternalId": "", "syncSourceType": "", "syncLastSource": "",
+				"repositorySyncedMemberIds": "", "syncClosedByWeKan": "", "syncArchivedFromSourceAt": ""},
+				"$set": bson.M{"modifiedAt": time.Now().UTC()}})
+			if err != nil || result.MatchedCount != 1 {
+				w.WriteHeader(http.StatusConflict)
+				return
+			}
+			s.hub.publishFrom(b.ID, "board-changed", r.Header.Get("X-Weddy-Page"))
+			w.WriteHeader(http.StatusResetContent)
+			return
+		}
+		w.WriteHeader(http.StatusConflict)
+		return
+	}
+	if detach != "" || (review != "" && count != 1) {
 		w.WriteHeader(http.StatusConflict)
 		return
 	}
