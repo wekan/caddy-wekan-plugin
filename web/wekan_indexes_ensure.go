@@ -25,7 +25,12 @@ type wekanIndex struct {
 // ensureWekanIndexes creates the indexes, and answers how many it could not.
 func (s *Server) ensureWekanIndexes(ctx context.Context) int {
 	failed := 0
-	for _, ix := range wekanIndexes {
+	// The hourly reset worker filters by interval. Keep this explicit because
+	// sync-indexes does not extract the partial-filter options from WeKan.
+	resetIndex := wekanIndex{"checklists", bson.D{{Key: "resetInterval", Value: 1}},
+		options.Index().SetPartialFilterExpression(bson.M{"resetInterval": bson.M{"$exists": true}})}
+	indexes := append([]wekanIndex{resetIndex}, wekanIndexes...)
+	for _, ix := range indexes {
 		model := mongo.IndexModel{Keys: ix.keys}
 		if ix.opts != nil {
 			model.Options = ix.opts
