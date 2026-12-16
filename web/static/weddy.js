@@ -5760,6 +5760,7 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
       editor.hidden = false;
       editor.dataset.list = menuList.dataset.list;
       editor.dataset.revision = settings.revision;
+      editor.elements.filterId.value = settings.filter || '';
       editor.elements.project.value = settings.project || '';
       editor.elements.enabled.checked = settings.enabled !== 'false';
     }
@@ -5781,7 +5782,8 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     fetch(form.action, {
       method: 'POST', credentials: 'same-origin',
       body: new URLSearchParams({ list: form.dataset.list, revision: form.dataset.revision,
-        project: form.elements.project.value, enabled: String(form.elements.enabled.checked) })
+        project: form.elements.project.value, filterId: form.elements.filterId.value,
+        enabled: String(form.elements.enabled.checked) })
     }).then(function (response) {
       if (response.status !== 204) throw new Error('Could not save');
       window.location.reload();

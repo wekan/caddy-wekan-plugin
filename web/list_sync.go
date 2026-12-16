@@ -37,7 +37,8 @@ func (s *Server) stopListSync(w http.ResponseWriter, r *http.Request, u *User) {
 	w.WriteHeader(http.StatusNoContent)
 }
 
-var githubSyncTarget = regexp.MustCompile(`^[a-z0-9][a-z0-9-]{0,38}/[a-z0-9_.-]{1,100}$`)
+var githubSyncTarget = regexp.MustCompile(`^([a-z0-9][a-z0-9-]{0,38}/[a-z0-9_.-]{1,100})(?:/([1-9][0-9]{0,15}))?$`)
+var githubMilestone = regexp.MustCompile(`^[1-9][0-9]{0,15}$`)
 
 func (s *Server) saveGitHubSync(w http.ResponseWriter, r *http.Request, u *User) {
 	ctx := r.Context()
@@ -49,7 +50,18 @@ func (s *Server) saveGitHubSync(w http.ResponseWriter, r *http.Request, u *User)
 	id, previous := r.PostFormValue("list"), r.PostFormValue("revision")
 	project := strings.ToLower(strings.TrimSpace(r.PostFormValue("project")))
 	enabled := r.PostFormValue("enabled")
-	if id == "" || !githubSyncTarget.MatchString(project) || strings.HasSuffix(project, "/.") ||
+	target := githubSyncTarget.FindStringSubmatch(project)
+	milestone := strings.TrimSpace(r.PostFormValue("filterId"))
+	if target == nil || (milestone != "" && (!githubMilestone.MatchString(milestone) ||
+		(target[2] != "" && target[2] != milestone))) {
+		w.WriteHeader(http.StatusBadRequest)
+		return
+	}
+	project = target[1]
+	if milestone == "" {
+		milestone = target[2]
+	}
+	if id == "" || strings.HasSuffix(project, "/.") ||
 		strings.HasSuffix(project, "/..") || (enabled != "true" && enabled != "false") {
 		w.WriteHeader(http.StatusBadRequest)
 		return
@@ -97,6 +109,9 @@ func (s *Server) saveGitHubSync(w http.ResponseWriter, r *http.Request, u *User)
 	source := bson.M{"type": "github", "url": "https://api.github.com", "projectKey": project,
 		"enabled": enabled == "true", "publicRepository": true, "createCards": true,
 		"archiveCards": false, "fields": bson.A{"title", "description"}}
+	if milestone != "" {
+		source["filterId"] = milestone
+	}
 	credential := bson.M{"_id": revision, "configurationId": revision, "listId": id,
 		"generation": generation, "incarnation": list.Lifetime, "runAsUserId": u.ID,
 		"username": "", "sourceKey": `["github","https://api.github.com","` + project + `"]`}

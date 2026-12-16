@@ -426,6 +426,7 @@ type Swimlane struct {
 }
 
 type listSyncSummary struct {
+	FilterID         string `bson:"filterId,omitempty"`
 	PublicRepository bool   `bson:"publicRepository,omitempty"`
 	Type             string `bson:"type"`
 	ProjectKey       string `bson:"projectKey"`
