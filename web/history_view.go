@@ -287,6 +287,13 @@ func historySummary(lang, dateFormat string, row, content map[string]any) string
 					}
 					return scrumNum(value)
 				}
+				eventDate := func(snapshot map[string]any) string {
+					if ms := msOf(plain(snapshot["startsAt"])); finite(ms) {
+						return formatDateByUserPreference(time.UnixMilli(int64(ms)), dateFormat, true, "")
+					}
+					return ""
+				}
+				appendValues("date", eventDate(prev), eventDate(doc))
 				appendValues("scrum-timebox", timebox(prev), timebox(doc))
 			}
 			if sc, ok := doc["scrum"]; ok && sc != nil {
