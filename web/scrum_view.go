@@ -355,7 +355,7 @@ func (s *Server) boardViewEntries(r *http.Request, b *Board, u *User, lang, curr
 		case "js-open-product-backlog-view", "js-open-sprints-view", "js-open-sprint-report-view",
 			"js-open-velocity-view", "js-open-release-burndown-view", "js-open-epic-progress-view":
 			return 2
-		case "js-open-dependency-map-view", "js-open-workload-view", "js-open-activity-heatmap-view", "js-open-distribution-view":
+		case "js-open-dashboard-view", "js-open-dependency-map-view", "js-open-workload-view", "js-open-activity-heatmap-view", "js-open-distribution-view":
 			return 4
 		case "js-open-website-view", "js-open-shop-view":
 			return 5

@@ -251,7 +251,7 @@ func (s *Server) chartRows(ctx context.Context, b *Board, key, lang string) ([]a
 		headers, rows := epicProgressRows(cards, lang)
 		return headers, rows, true
 	}
-	if isWeeklyFlow(key) && key != "burndown" && key != "burnup" {
+	if isWeeklyFlow(key) && key != "burndown" && key != "burnup" && key != "dashboard" {
 		headers, rows := weeklyFlowRows(cards, now, key, lang)
 		return headers, rows, true
 	}
@@ -465,7 +465,10 @@ func (s *Server) dashboardRows(ctx context.Context, b *Board, cards []chartCard,
 		}
 	}
 	// A chart export follows Admin Panel -> Anonymize export users too.
-	a := s.exportAnonymizer(ctx, b, users)
+	var a *anonMap
+	if _, exporting := ctx.Value(exportLangKey{}).(string); exporting {
+		a = s.exportAnonymizer(ctx, b, users)
+	}
 	names := map[string]string{}
 	for _, u := range users {
 		a.user(u)
