@@ -21,6 +21,8 @@ func (s *Server) stopListSync(w http.ResponseWriter, r *http.Request, u *User) {
 		w.WriteHeader(http.StatusBadRequest)
 		return
 	}
+	s.githubImportMu.Lock()
+	defer s.githubImportMu.Unlock()
 	filter := bson.M{"_id": eq(id), "boardId": eq(b.ID), "syncRevision": eq(revision),
 		"archived": bson.M{"$ne": true}, "syncSource.type": bson.M{"$exists": true}}
 	change := bson.M{"$unset": bson.M{"syncSource": ""}, "$set": bson.M{"syncRevision": randomID()}}
@@ -66,6 +68,8 @@ func (s *Server) saveGitHubSync(w http.ResponseWriter, r *http.Request, u *User)
 		w.WriteHeader(http.StatusBadRequest)
 		return
 	}
+	s.githubImportMu.Lock()
+	defer s.githubImportMu.Unlock()
 	filter := bson.M{"_id": eq(id), "boardId": eq(b.ID), "archived": bson.M{"$ne": true}}
 	if previous == "" {
 		filter["syncRevision"] = bson.M{"$exists": false}
@@ -133,5 +137,67 @@ func (s *Server) saveGitHubSync(w http.ResponseWriter, r *http.Request, u *User)
 		return
 	}
 	s.hub.publishFrom(b.ID, "board-changed", r.Header.Get("X-Weddy-Page"))
+	w.WriteHeader(http.StatusNoContent)
+}
+
+var githubIssueNumber = regexp.MustCompile(`^[1-9][0-9]{0,15}$`)
+
+// A board admin imports one reviewed issue from the browser preview. Only
+// the saved configuration supplies the repository and the card identity.
+func (s *Server) importGitHubIssue(w http.ResponseWriter, r *http.Request, u *User) {
+	ctx := r.Context()
+	b, err := s.boardFor(ctx, r.PathValue("board"), u)
+	if err != nil || b.Archived || !b.AdminOf(u.ID) {
+		w.WriteHeader(http.StatusForbidden)
+		return
+	}
+	id, lane := r.PostFormValue("list"), r.PostFormValue("lane")
+	revision, number := r.PostFormValue("revision"), r.PostFormValue("number")
+	title, body := strings.TrimSpace(r.PostFormValue("title")), r.PostFormValue("body")
+	if !validID(id) || !validID(lane) || revision == "" || !githubIssueNumber.MatchString(number) ||
+		title == "" || len(title) > 4096 || len(body) > 262144 || strings.ContainsRune(title+body, 0) {
+		w.WriteHeader(http.StatusBadRequest)
+		return
+	}
+	if !s.canAddCardIn(ctx, b, id, u) {
+		w.WriteHeader(http.StatusForbidden)
+		return
+	}
+	s.githubImportMu.Lock()
+	defer s.githubImportMu.Unlock()
+	if n, err := s.db.Collection("swimlanes").CountDocuments(ctx, bson.M{"_id": eq(lane),
+		"boardId": eq(b.ID), "archived": bson.M{"$ne": true}, "deletedAt": nil}); err != nil || n != 1 {
+		w.WriteHeader(http.StatusConflict)
+		return
+	}
+	var list List
+	if s.db.Collection("lists").FindOne(ctx, bson.M{"_id": eq(id), "boardId": eq(b.ID),
+		"syncRevision": eq(revision), "deletedAt": nil, "archived": bson.M{"$ne": true}}).Decode(&list) != nil ||
+		(list.SwimlaneID != "" && list.SwimlaneID != lane) || list.SyncSource == nil ||
+		!list.SyncSource.PublicRepository || list.SyncSource.Type != "github" ||
+		list.SyncSource.FilterID != r.PostFormValue("filterId") || list.SyncSource.ProjectKey != r.PostFormValue("project") ||
+		(list.SyncSource.Enabled != nil && !*list.SyncSource.Enabled) {
+		w.WriteHeader(http.StatusConflict)
+		return
+	}
+	project := list.SyncSource.ProjectKey
+	key := `["github","https://api.github.com","` + project + `"]`
+	count, err := s.db.Collection("cards").CountDocuments(ctx, bson.M{"boardId": eq(b.ID),
+		"listId": eq(id), "syncSourceKey": key, "syncExternalId": eq(number)})
+	if err != nil {
+		w.WriteHeader(http.StatusInternalServerError)
+		return
+	}
+	if count == 0 {
+		description := strings.TrimSpace(body + "\n\nSource: #" + number + " https://github.com/" + project + "/issues/" + number)
+		_, err = s.AddCardWith(ctx, b, u, id, lane, title, bson.M{"description": description,
+			"syncExternalId": number, "syncSourceType": "github", "syncSourceKey": key,
+			"syncLastSource": bson.M{"title": title, "description": description}})
+		if err != nil {
+			w.WriteHeader(http.StatusInternalServerError)
+			return
+		}
+		s.hub.publishFrom(b.ID, "board-changed", r.Header.Get("X-Weddy-Page"))
+	}
 	w.WriteHeader(http.StatusNoContent)
 }

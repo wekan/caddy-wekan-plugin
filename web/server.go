@@ -40,6 +40,7 @@ var staticFiles embed.FS
 // Server is the WeKan of one domain.
 type Server struct {
 	listArchiveMu     sync.Mutex
+	githubImportMu    sync.Mutex
 	boardLinkMu       sync.Mutex
 	classOfServiceMu  sync.Mutex
 	swimlaneArchiveMu sync.Mutex
@@ -473,6 +474,7 @@ func (s *Server) routes() {
 	s.cardCustomFieldRoutes(m)
 	s.boardAnnouncementRoutes(m)
 	m.HandleFunc("POST /b/{board}/lists/stop-sync", s.page(s.stopListSync))
+	m.HandleFunc("POST /b/{board}/lists/github-issue", s.page(s.importGitHubIssue))
 	m.HandleFunc("POST /b/{board}/lists/github-sync", s.page(s.saveGitHubSync))
 	m.HandleFunc("POST /b/{board}/list-counters", s.page(s.saveBoardListCounters))
 	m.HandleFunc("POST /b/{board}/tile-members", s.page(s.saveBoardTileMembers))

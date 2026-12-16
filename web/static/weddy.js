@@ -5760,6 +5760,10 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
       editor.hidden = false;
       editor.dataset.list = menuList.dataset.list;
       editor.dataset.revision = settings.revision;
+      editor.dataset.lane = menuList.dataset.swimlane;
+      editor.dataset.project = settings.project || '';
+      editor.dataset.filter = settings.filter || '';
+      editor.dataset.enabled = settings.enabled;
       editor.elements.filterId.value = settings.filter || '';
       editor.elements.project.value = settings.project || '';
       editor.elements.enabled.checked = settings.enabled !== 'false';
@@ -5838,6 +5842,31 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
         var row = document.createElement('p');
         row.textContent = '#' + issue.number + ' ' + issue.title;
         output.appendChild(row);
+        if (!form.dataset.revision || form.dataset.enabled !== 'true' || !form.elements.enabled.checked ||
+            form.elements.project.value !== form.dataset.project ||
+            form.elements.filterId.value !== form.dataset.filter || issue.state !== 'open') return;
+        var add = document.createElement('input');
+        add.type = 'button';
+        add.className = 'js-import-github-issue';
+        add.value = output.dataset.import + ' #' + issue.number;
+        add.addEventListener('click', async function () {
+          add.disabled = true;
+          error.hidden = true;
+          try {
+            var response = await fetch(form.action.replace(/github-sync$/, 'github-issue'), {
+              method: 'POST', credentials: 'same-origin',
+              body: new URLSearchParams({ list: form.dataset.list, lane: form.dataset.lane,
+                revision: form.dataset.revision, project: form.dataset.project, filterId: form.dataset.filter,
+                number: issue.number, title: issue.title, body: issue.body || '' })
+            });
+            if (response.status !== 204) throw new Error('Import failed');
+            window.location.reload();
+          } catch (failure) {
+            error.hidden = false;
+            add.disabled = false;
+          }
+        });
+        output.appendChild(add);
       });
     } catch (failure) {
       if (output.textContent) error.hidden = false;
