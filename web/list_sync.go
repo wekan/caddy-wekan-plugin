@@ -463,7 +463,15 @@ func (s *Server) importGitHubIssue(w http.ResponseWriter, r *http.Request, u *Us
 		w.WriteHeader(http.StatusInternalServerError)
 		return
 	}
-	if r.PostFormValue("state") == "closed" {
+	if r.PostFormValue("state") == "missing" {
+		if list.SyncSource.FilterID != "" || r.PostFormValue("reviewedCard") == "" || count != 1 || assignedOnlyOn(b, u) {
+			w.WriteHeader(http.StatusConflict)
+			return
+		}
+		match["_id"] = eq(r.PostFormValue("reviewedCard"))
+		match["title"] = eq(r.PostFormValue("title"))
+	}
+	if r.PostFormValue("state") == "closed" || r.PostFormValue("state") == "missing" {
 		if !list.SyncSource.ArchiveCards || count > 1 {
 			w.WriteHeader(http.StatusConflict)
 			return
@@ -944,4 +952,48 @@ func (s *Server) methodHasListSyncCredential(r *http.Request, u *User, args []js
 	}
 	token, _ := credential["token"].(string)
 	return token != "", nil
+}
+
+func (s *Server) methodRepositoryLinkedCards(r *http.Request, u *User, args []json.RawMessage) (any, error) {
+	id, err := stringArg(args, 0)
+	rev, e := stringArg(args, 1)
+	denied := &methodError{"not-authorized", "Repository comparison unavailable"}
+	if len(args) != 2 || err != nil || e != nil || id == "" || rev == "" {
+		return nil, denied
+	}
+	ctx := r.Context()
+	var list List
+	if s.db.Collection("lists").FindOne(ctx, bson.M{"_id": eq(id), "syncRevision": eq(rev), "archived": bson.M{"$ne": true}, "deletedAt": nil}).Decode(&list) != nil || list.SyncSource == nil {
+		return nil, denied
+	}
+	src := list.SyncSource
+	b, err := s.boardFor(ctx, list.BoardID, u)
+	if err != nil || b.Archived || !b.AdminOf(u.ID) || assignedOnlyOn(b, u) || !s.canAddCardIn(ctx, b, id, u) || !src.ArchiveCards || src.FilterID != "" || (src.Enabled != nil && !*src.Enabled) {
+		return nil, denied
+	}
+	_, origin := publicProvider(src.Type)
+	if src.Type == "" || origin == "" || origin != src.Origin || (!src.PublicRepository && !src.CredentialedRepository) {
+		return nil, denied
+	}
+	key := repositoryKey(src.Type, origin, src.ProjectKey)
+	if src.CredentialedRepository {
+		selector := bson.M{"_id": eq(rev), "configurationId": eq(rev), "listId": eq(id), "incarnation": eq(list.SyncCredentialIncarnation), "runAsUserId": eq(u.ID), "sourceKey": eq(key)}
+		if n, err := s.db.Collection("listSyncCredentials").CountDocuments(ctx, selector); err != nil || n != 1 {
+			return nil, denied
+		}
+	}
+	match := bson.M{"boardId": eq(b.ID), "listId": eq(id), "syncSourceKey": eq(key), "syncSourceType": eq(src.Type), "archived": bson.M{"$ne": true}, "deletedAt": nil}
+	cur, err := s.db.Collection("cards").Find(ctx, match, options.Find().SetProjection(bson.M{"title": 1, "syncExternalId": 1}))
+	if err != nil {
+		return nil, err
+	}
+	rows := []struct {
+		ID     string `bson:"_id" json:"id"`
+		Title  string `bson:"title" json:"title"`
+		Number string `bson:"syncExternalId" json:"number"`
+	}{}
+	if err := cur.All(ctx, &rows); err != nil {
+		return nil, err
+	}
+	return rows, nil
 }

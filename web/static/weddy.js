@@ -5808,7 +5808,7 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
       if (!form || form.dataset.revision !== settings.revision) return;
       var results = form.querySelector('.js-github-results');
       Object.assign(output.dataset, results.dataset);
-      renderRepositoryIssues(form, output, issues);
+      await renderRepositoryIssues(form, output, issues);
     } catch (failure) {
       error.hidden = false;
     } finally {
@@ -5854,11 +5854,16 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
       if (String(forge ? record.id : record.number) !== milestone) throw new Error('Unknown milestone');
     }
     var issues = new Map();
+    var seen = new Set();
+    var complete = true;
     for (var page = 1; page <= 10; page++) {
       var batch = await read(forge ? '/issues?state=all&type=issues&limit=100&page=' + page : gitlab ? '/issues?per_page=100&page=' + page : '/issues?state=all&per_page=100&page=' + page +
         (milestone ? '&milestone=' + milestone : ''));
       if (!Array.isArray(batch) || batch.length > 100) throw new Error('Invalid page');
       batch.forEach(function (issue) {
+        var number = gitlab ? issue.iid : issue.number;
+        if (!Number.isSafeInteger(number) || number < 1 || seen.has(number)) complete = false;
+        seen.add(number);
         if (forge && milestone && (!issue.milestone || String(issue.milestone.id) !== milestone)) return;
         if (!forge && milestone && (!issue.milestone || String(gitlab ? issue.milestone.id : issue.milestone.number) !== milestone)) {
           throw new Error('Wrong milestone');
@@ -5876,7 +5881,19 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
         }
         issues.set(issue.number, issue);
       });
-      if (batch.length < 100) return issues;
+      if (batch.length < 100) {
+        if (!milestone && complete) {
+          issues.seen = seen;
+          issues.confirmEnd = async function () {
+            if (!batch.length) return true;
+            if (++page > 10) return false;
+            var next = await read(forge ? '/issues?state=all&type=issues&limit=100&page=' + page :
+              gitlab ? '/issues?per_page=100&page=' + page : '/issues?state=all&per_page=100&page=' + page);
+            return Array.isArray(next) && next.length === 0;
+          };
+        }
+        return issues;
+      }
     }
     throw new Error('Too many issues to preview');
   }
@@ -6011,7 +6028,7 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
       while (pending.length && form.isConnected) {
         var issue = pending[0];
         trigger.value = (total - pending.length) + ' / ' + total + ' · #' + issue.number;
-        var emails = issue.state !== 'closed' && form.dataset.people === 'true' ? await repositoryAssigneeEmails(issue, profiles, form.elements.provider.value, form.dataset.private === 'true') : '';
+        var emails = issue.state === 'open' && form.dataset.people === 'true' ? await repositoryAssigneeEmails(issue, profiles, form.elements.provider.value, form.dataset.private === 'true') : '';
         if (!form.isConnected) return;
         var response = await fetch(form.action.replace(/github-sync$/, 'github-issue'), {
           method: 'POST', credentials: 'same-origin',
@@ -6025,7 +6042,7 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
                   ? issue.milestone.description.slice(0, 10000) : '',
                 milestoneDue: githubMilestoneDate(issue.milestone && issue.milestone.due_on),
                 milestoneClosed: githubMilestoneDate(issue.milestone && issue.milestone.closed_at),
-                number: issue.number, state: issue.state, title: issue.title, body: issue.body || '' }, choices))
+                number: issue.number, reviewedCard: issue.reviewedCard || '', state: issue.state, title: issue.title, body: issue.body || '' }, choices))
         });
         if (response.status === 409 && (response.headers.get('content-type') || '').includes('application/json')) {
           conflict = await response.json();
@@ -6051,8 +6068,28 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
       error.hidden = false;
     }
   }
-  function renderRepositoryIssues(form, output, issues) {
-    output.textContent = issues.size ? '' : output.dataset.empty;
+  async function renderRepositoryIssues(form, output, issues) {
+    var missing = [];
+    if (issues.confirmEnd && form.dataset.archive === 'true' && form.elements.archiveCards.checked &&
+        form.dataset.enabled === 'true' && form.elements.enabled.checked && form.dataset.revision &&
+        form.elements.project.value === form.dataset.project && !form.dataset.filter && !form.elements.filterId.value) {
+      var response = await fetch('/_methods/repositoryLinkedCards', {
+        method: 'POST', credentials: 'same-origin', redirect: 'error',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify([form.dataset.list, form.dataset.revision])
+      });
+      if (!response.ok) throw new Error('Cannot compare linked cards');
+      var cards = (await response.json()).result;
+      var counts = new Map();
+      cards.forEach(function (card) { counts.set(card.number, (counts.get(card.number) || 0) + 1); });
+      missing = cards.filter(function (card) {
+        return counts.get(card.number) === 1 && /^[1-9][0-9]*$/.test(card.number) &&
+          Number.isSafeInteger(Number(card.number)) && !issues.seen.has(Number(card.number));
+      });
+      if (missing.length && !(await issues.confirmEnd())) missing = [];
+      if (!form.isConnected || (form.previewRequest && form.previewRequest.signal.aborted)) return;
+    }
+    output.textContent = issues.size || missing.length ? '' : output.dataset.empty;
     var pending = [];
     issues.forEach(function (issue) {
       var row = document.createElement('p');
@@ -6085,6 +6122,17 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
       bulk.addEventListener('click', function () { importGitHubIssues(form, pending, bulk); });
       output.prepend(bulk);
     }
+    // A missing item can be a visibility change. Require separate review.
+    missing.forEach(function (card) {
+      var action = document.createElement('input');
+      action.type = 'button';
+      action.className = 'js-archive-missing-issue';
+      action.value = output.dataset.archive + ' #' + card.number + ' · ' + card.title;
+      action.addEventListener('click', function () {
+        importGitHubIssues(form, [{ number: card.number, state: 'missing', title: card.title, reviewedCard: card.id }], action);
+      });
+      output.appendChild(action);
+    });
   }
   up.on('click', '.js-github-preview', async function (event, button) {
     event.preventDefault();
@@ -6100,7 +6148,7 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     try {
       var issues = await publicRepositoryIssues(form.elements.provider.value, form.elements.project.value, form.elements.filterId.value.trim(), request.signal);
       if (request.signal.aborted) return;
-      renderRepositoryIssues(form, output, issues);
+      await renderRepositoryIssues(form, output, issues);
     } catch (failure) {
       if (output.textContent) error.hidden = false;
       output.textContent = '';
