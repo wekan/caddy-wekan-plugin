@@ -13,6 +13,7 @@ type weeklyFlowView struct {
 }
 
 var weeklyFlowViews = []weeklyFlowView{
+	{"monte-carlo", "monteCarlo", "board-view-monte-carlo", "fa-random", -1},
 	{"blocker-analysis", "blockerAnalysis", "board-view-blocker-analysis", "fa-ban", 3},
 	{"size-cycle-time", "sizeCycleTime", "board-view-size-cycle-time", "fa-line-chart", 3},
 	{"process-behavior", "processBehavior", "board-view-process-behavior", "fa-line-chart", 2},

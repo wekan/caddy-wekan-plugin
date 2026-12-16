@@ -2195,15 +2195,15 @@
               tr
                 each cell in .
                   td {{.}}
-        if .WeeklyFlow.Episodes
-          h3 {{t $.L "flow-episodes"}}
+        if .WeeklyFlow.Details
+          h3 {{t $.L .WeeklyFlow.DetailTitle}}
           table.stats-view-table.chart-data-table
             thead
               tr
-                each header in .WeeklyFlow.EpisodeHeaders
+                each header in .WeeklyFlow.DetailHeaders
                   th(scope="col") {{.}}
             tbody
-              each row in .WeeklyFlow.Episodes
+              each row in .WeeklyFlow.Details
                 tr
                   each cell in .
                     td {{.}}
