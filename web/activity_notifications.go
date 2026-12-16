@@ -249,8 +249,12 @@ func (s *Server) deliverIntentStatus(ctx context.Context, intentID string) (stri
 		}
 		snapshot, _ := intent["activity"].(map[string]any)
 		activityID := strOf(snapshot["_id"])
-		if activityID == "" || sha256Hex(canonical(snapshot)) != strOf(intent["activityHash"]) {
+		writerID := strOf(intent["writerId"])
+		if canonical(intent["version"]) != "1" || writerID == "" || len(writerID) > 1024 {
 			return errIntentInvalid
+		}
+		if activityID == "" || intentIDFor(activityID) != intentID || sha256Hex(canonical(snapshot)) != strOf(intent["activityHash"]) {
+			return errOrphanActivity
 		}
 		var stored bson.M
 		err = s.db.Collection("activities").FindOne(ctx, bson.M{"_id": eq(activityID)}).Decode(&stored)
