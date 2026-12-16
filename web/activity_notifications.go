@@ -277,8 +277,7 @@ func (s *Server) deliverIntentStatus(ctx context.Context, intentID string) (stri
 		for _, r := range recipients {
 			rec, _ := r.(map[string]any)
 			uid := strOf(rec["userId"])
-			// Asked again before each delivery: a recipient who lost access,
-			// or changed their mind, since the plan was frozen gets nothing.
+			// Validate the full saved audience before making any deliveries.
 			if rec["tray"] == true {
 				if err := s.assertNotificationAccess(ctx, activity, uid, "Tray"); err != nil {
 					return err
@@ -289,6 +288,10 @@ func (s *Server) deliverIntentStatus(ctx context.Context, intentID string) (stri
 					return err
 				}
 			}
+		}
+		for _, r := range recipients {
+			rec, _ := r.(map[string]any)
+			uid := strOf(rec["userId"])
 			if rec["tray"] == true {
 				_, _ = s.db.Collection("users").UpdateOne(ctx, bson.M{"_id": eq(uid), "profile.notifications.activity": bson.M{"$ne": activityID}},
 					bson.M{"$push": bson.M{"profile.notifications": bson.M{"activity": activityID, "read": nil}}})
