@@ -127,7 +127,11 @@ func (s *Server) notificationRecipients(ctx context.Context, actorID string, a, 
 				}
 			case "card_members", "card_assignees":
 				field := map[string]string{"card_members": "members", "card_assignees": "assignees"}[name]
-				for _, id := range stringsOf(card[field]) {
+				ids := stringsOf(card[field])
+				if len(ids) == 0 {
+					continue
+				}
+				for _, id := range ids {
 					if b.member(id) != nil {
 						watchers = addAll(watchers, id)
 					}

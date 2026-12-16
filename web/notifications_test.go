@@ -251,8 +251,8 @@ func TestNotificationRecipientsPreferDirectAssignee(t *testing.T) {
 		t.Fatalf("ordinary tracking and direct assignment: %v", recipients)
 	}
 	activity["commentId"] = "mention"
-	if recipients := w.s.notificationRecipients(ctx, actor.ID, activity, nil); !slices.Equal(recipients, []string{assignee.ID}) {
-		t.Fatalf("direct assignment with a mention: %v", recipients)
+	if recipients := w.s.notificationRecipients(ctx, actor.ID, activity, nil); !slices.Equal(recipients, []string{member.ID, assignee.ID}) {
+		t.Fatalf("assignment with a mention of an empty card group: %v", recipients)
 	}
 }
 
