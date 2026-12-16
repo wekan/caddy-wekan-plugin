@@ -123,6 +123,7 @@ func New(db *mongo.Database, log *slog.Logger) (*Server, error) {
 	go s.resumeBatchJobs()
 	s.hub.stamp = func(board string) string { return s.boardStamp(context.Background(), board) }
 	go s.runChecklistResets(s.stopMail)
+	go s.runSyncCredentialCleanup(s.stopMail)
 	go s.runBoardWatch(s.stopMail)
 	return s, nil
 }

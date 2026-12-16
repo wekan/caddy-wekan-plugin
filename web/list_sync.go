@@ -285,9 +285,10 @@ func (s *Server) savePublicRepository(r *http.Request, u *User, b *Board, id, pr
 	}
 	lists := s.db.Collection("lists")
 	var list struct {
-		Source     bson.M `bson:"syncSource"`
-		Lifetime   string `bson:"syncCredentialIncarnation"`
-		Generation *int64 `bson:"syncCredentialGeneration"`
+		Source     bson.M  `bson:"syncSource"`
+		Lifetime   string  `bson:"syncCredentialIncarnation"`
+		Generation *int64  `bson:"syncCredentialGeneration"`
+		Fence      *string `bson:"syncCredentialFence"`
 	}
 	if lists.FindOne(ctx, filter).Decode(&list) != nil {
 		return http.StatusConflict
@@ -322,6 +323,11 @@ func (s *Server) savePublicRepository(r *http.Request, u *User, b *Board, id, pr
 		list.Lifetime = randomID()
 	} else {
 		filter["syncCredentialIncarnation"] = eq(list.Lifetime)
+	}
+	if list.Fence == nil {
+		filter["syncCredentialFence"] = bson.M{"$exists": false}
+	} else {
+		filter["syncCredentialFence"] = eq(*list.Fence)
 	}
 	var generation int64
 	if list.Generation == nil {
