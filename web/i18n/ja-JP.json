@@ -1,4 +1,7 @@
 {
+  "map-view-unplaced": "マップに未配置",
+  "map-view-place-hint": "カードをマップにドラッグするか、カードを選択してから配置先をクリックしてください。",
+  "map-view-all-placed": "すべてのカードがマップに配置されています。",
   "archive-list": "リストをアーカイブする",
   "avatars": "アバター",
   "custom-color": "カスタム色",

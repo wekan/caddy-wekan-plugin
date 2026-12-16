@@ -1,4 +1,7 @@
 {
+  "map-view-unplaced": "Non sulla mappa",
+  "map-view-place-hint": "Trascina una scheda sulla mappa oppure selezionala e fai clic nel punto desiderato.",
+  "map-view-all-placed": "Tutte le schede sono sulla mappa.",
   "archive-list": "Sposta lista nell'archivio",
   "avatars": "Avatar",
   "custom-color": "Colore personalizzato",

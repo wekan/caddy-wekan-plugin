@@ -1,4 +1,7 @@
 {
+  "map-view-unplaced": "በካርታው ላይ የለም",
+  "map-view-place-hint": "ካርድን ወደ ካርታው ይጎትቱ፣ ወይም ይምረጡትና መቀመጥ ያለበትን ቦታ ጠቅ ያድርጉ።",
+  "map-view-all-placed": "ሁሉም ካርዶች በካርታው ላይ ናቸው።",
   "archive-list": "ዝርዝሩን ወደ ማህደር አንቀሳቅስ",
   "avatars": "አምሳያዎች",
   "custom-color": "ብጁ ቀለም",

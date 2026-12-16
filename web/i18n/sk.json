@@ -1,4 +1,7 @@
 {
+  "map-view-unplaced": "Nie je na mape",
+  "map-view-place-hint": "Potiahnite kartu na mapu alebo ju vyberte a potom kliknite na miesto, kam patrí.",
+  "map-view-all-placed": "Všetky karty sú na mape.",
   "archive-list": "Presunúť zoznam do archívu",
   "avatars": "Avatary",
   "custom-color": "Vlastná farba",

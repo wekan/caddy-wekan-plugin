@@ -1,4 +1,7 @@
 {
+  "map-view-unplaced": "Pole kaardil",
+  "map-view-place-hint": "Lohista kaart kaardipildile või vali see ja klõpsa seejärel sobival kohal.",
+  "map-view-all-placed": "Kõik kaardid on kaardipildil.",
   "archive-list": "Liiguta nimekiri arhiivi",
   "avatars": "Avatarid",
   "custom-color": "Kohandatud värv",

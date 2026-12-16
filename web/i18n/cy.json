@@ -1,4 +1,7 @@
 {
+  "map-view-unplaced": "Ddim ar y map",
+  "map-view-place-hint": "Llusgwch gerdyn ar y map, neu dewiswch ef ac yna cliciwch lle mae'n perthyn.",
+  "map-view-all-placed": "Mae pob cerdyn ar y map.",
   "archive-list": "Symud y Rhestr i'r Archif",
   "avatars": "Afatarau",
   "custom-color": "Lliw personol",

@@ -1,4 +1,7 @@
 {
+  "map-view-unplaced": "Chưa có trên bản đồ",
+  "map-view-place-hint": "Kéo thẻ lên bản đồ, hoặc chọn thẻ rồi nhấp vào vị trí cần đặt.",
+  "map-view-all-placed": "Mọi thẻ đều đã có trên bản đồ.",
   "archive-list": "Di chuyển Danh sách vào Lưu trữ",
   "avatars": "Ảnh đại diện",
   "custom-color": "Màu tùy chỉnh",

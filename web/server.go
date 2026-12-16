@@ -462,6 +462,7 @@ func (s *Server) routes() {
 	m.HandleFunc("POST /b/{board}/cards/{card}/people", s.page(s.cardPeoplePage))
 	m.HandleFunc("POST /b/{board}/cards/{card}/archive", s.page(s.archiveCardPage))
 	m.HandleFunc("POST /b/{board}/cards/{card}/title", s.page(s.cardTitlePage))
+	m.HandleFunc("POST /b/{board}/cards/{card}/map-position", s.page(s.cardMapPositionPage))
 	m.HandleFunc("POST /b/{board}/cards/{card}/color", s.page(s.cardColorPage))
 	s.registerChecklistWrites(m)
 	s.cardDateRoutes(m)
@@ -1503,7 +1504,7 @@ func (s *Server) boardPage(w http.ResponseWriter, r *http.Request, u *User) {
 	case "map":
 		if boardViewStateOf(rawB).shown("board-view-map", boardViewAudience(b, viewer)) {
 			current = "map"
-			data["MapView"] = boardMapData(rawB, lanes, lang)
+			data["MapView"] = s.boardMapData(r.Context(), b, u, rawB, lanes, lang)
 		}
 	case "table":
 		state := boardViewStateOf(s.boardDoc(r, b))

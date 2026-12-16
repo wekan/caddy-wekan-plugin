@@ -1,4 +1,7 @@
 {
+  "map-view-unplaced": "Ni na zemljevidu",
+  "map-view-place-hint": "Povlecite kartico na zemljevid ali jo izberite in nato kliknite mesto, kamor sodi.",
+  "map-view-all-placed": "Vse kartice so na zemljevidu.",
   "archive-list": "Arhiviraj seznam",
   "avatars": "Avatarji",
   "custom-color": "Barva po meri",

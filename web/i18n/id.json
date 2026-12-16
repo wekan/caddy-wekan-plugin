@@ -1,4 +1,7 @@
 {
+  "map-view-unplaced": "Belum ada di peta",
+  "map-view-place-hint": "Seret kartu ke peta, atau pilih kartu lalu klik lokasi penempatannya.",
+  "map-view-all-placed": "Semua kartu ada di peta.",
   "archive-list": "Pindahkan Daftar ke Arsip",
   "avatars": "Avatar",
   "custom-color": "Warna khusus",

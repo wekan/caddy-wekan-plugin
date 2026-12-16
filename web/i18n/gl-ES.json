@@ -1,4 +1,7 @@
 {
+  "map-view-unplaced": "Fóra do mapa",
+  "map-view-place-hint": "Arrastra unha tarxeta ao mapa ou selecciónaa e logo preme onde corresponda.",
+  "map-view-all-placed": "Todas as tarxetas están no mapa.",
   "archive-list": "Mover a lista ao Arquivo",
   "avatars": "Avatares",
   "custom-color": "Cor personalizada",

@@ -1,4 +1,7 @@
 {
+  "map-view-unplaced": "Hors du plan",
+  "map-view-place-hint": "Faites glisser une carte sur le plan, ou sélectionnez-la puis cliquez à l’endroit souhaité.",
+  "map-view-all-placed": "Toutes les cartes sont sur le plan.",
   "archive-list": "Archiver la liste",
   "avatars": "Images des profils",
   "custom-color": "Couleur personnalisée",

@@ -1,4 +1,7 @@
 {
+  "map-view-unplaced": "Ekki á kortinu",
+  "map-view-place-hint": "Dragðu spjald á kortið eða veldu það og smelltu síðan þar sem það á að vera.",
+  "map-view-all-placed": "Öll spjöld eru á kortinu.",
   "archive-list": "Færa lista í safn",
   "avatars": "Notandamyndir",
   "custom-color": "Sérsniðinn litur",

@@ -1,4 +1,7 @@
 {
+  "map-view-unplaced": "Jo në hartë",
+  "map-view-place-hint": "Tërhiq një kartë mbi hartë, ose zgjidhe dhe pastaj kliko vendin ku duhet të jetë.",
+  "map-view-all-placed": "Çdo kartë është në hartë.",
   "archive-list": "Zhvendos listën në arkiv",
   "avatars": "Avatarët",
   "custom-color": "Ngjyrë e personalizuar",

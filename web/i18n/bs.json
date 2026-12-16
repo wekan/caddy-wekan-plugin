@@ -1,4 +1,7 @@
 {
+  "map-view-unplaced": "Nije na mapi",
+  "map-view-place-hint": "Prevucite karticu na mapu ili je odaberite pa kliknite gdje pripada.",
+  "map-view-all-placed": "Sve kartice su na mapi.",
   "archive-list": "Preseli listu u arhivu",
   "avatars": "Avatari",
   "custom-color": "Prilagođena boja",

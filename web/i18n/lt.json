@@ -1,4 +1,7 @@
 {
+  "map-view-unplaced": "Ne žemėlapyje",
+  "map-view-place-hint": "Nutempkite kortelę į žemėlapį arba pasirinkite ją ir spustelėkite vietą, kurioje ji turi būti.",
+  "map-view-all-placed": "Visos kortelės yra žemėlapyje.",
   "archive-list": "Perkelti sąrašą į archyvą",
   "avatars": "Avatarai",
   "custom-color": "Pasirinktinė spalva",

@@ -1,4 +1,7 @@
 {
+  "map-view-unplaced": "Nu sunt pe hartă",
+  "map-view-place-hint": "Trage un card pe hartă sau selectează-l și apoi fă clic unde trebuie plasat.",
+  "map-view-all-placed": "Toate cardurile sunt pe hartă.",
   "archive-list": "Mută lista în arhivă",
   "avatars": "Avataruri",
   "custom-color": "Culoare personalizată",

@@ -1,4 +1,7 @@
 {
+  "map-view-unplaced": "Fora do mapa",
+  "map-view-place-hint": "Arraste um cartão para o mapa ou selecione-o e clique onde ele deve ficar.",
+  "map-view-all-placed": "Todos os cartões estão no mapa.",
   "archive-list": "Mover Lista para o Arquivo morto",
   "avatars": "Avatares",
   "custom-color": "Cor personalizada",

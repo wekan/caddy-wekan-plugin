@@ -8082,3 +8082,62 @@ document.addEventListener('change', function (event) {
     });
   });
 })();
+
+(function () {
+  var selected;
+  var dragged;
+
+  async function savePosition(canvas, control, event) {
+    var image = canvas.querySelector('.map-view-image');
+    var rect = image.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    var status = canvas.closest('.js-map-view').querySelector('.js-map-status');
+    try {
+      var response = await fetch(control.dataset.mapPosition, {
+        method: 'POST',
+        body: new URLSearchParams({
+          x: (event.clientX - rect.left) * 100 / rect.width,
+          y: (event.clientY - rect.top) * 100 / rect.height
+        })
+      });
+      if (!response.ok) throw new Error(await response.text());
+      window.location.reload();
+    } catch (error) {
+      status.textContent = error.message;
+    }
+  }
+
+  document.addEventListener('click', function (event) {
+    var card = event.target.closest('.js-map-unplaced[data-map-position]');
+    if (card) {
+      if (selected) selected.removeAttribute('aria-pressed');
+      selected = card;
+      selected.setAttribute('aria-pressed', 'true');
+      return;
+    }
+    var canvas = event.target.closest('.js-map-canvas');
+    if (!canvas || !selected || !canvas.closest('.js-map-view').contains(selected) ||
+        event.target.closest('.js-map-marker')) return;
+    event.preventDefault();
+    savePosition(canvas, selected, event);
+  });
+
+  document.addEventListener('dragstart', function (event) {
+    var control = event.target.closest('.js-map-view [draggable="true"][data-map-position]');
+    if (!control) return;
+    dragged = control;
+    event.dataTransfer.setData('text/plain', control.dataset.mapPosition);
+    event.dataTransfer.effectAllowed = 'move';
+  });
+  document.addEventListener('dragover', function (event) {
+    if (dragged && event.target.closest('.js-map-canvas')) event.preventDefault();
+  });
+  document.addEventListener('drop', function (event) {
+    var canvas = event.target.closest('.js-map-canvas');
+    if (!canvas || !dragged || !canvas.closest('.js-map-view').contains(dragged)) return;
+    event.preventDefault();
+    savePosition(canvas, dragged, event);
+    dragged = null;
+  });
+  document.addEventListener('dragend', function () { dragged = null; });
+})();

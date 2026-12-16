@@ -1,4 +1,7 @@
 {
+  "map-view-unplaced": "Haritada değil",
+  "map-view-place-hint": "Bir kartı haritanın üzerine sürükleyin veya kartı seçip ait olduğu yere tıklayın.",
+  "map-view-all-placed": "Tüm kartlar haritada.",
   "archive-list": "Listeyi Arşive Taşı",
   "avatars": "Avatarlar",
   "custom-color": "Özel renk",

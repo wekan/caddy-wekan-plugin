@@ -1,4 +1,7 @@
 {
+  "map-view-unplaced": "ኣብ ካርታ የለዉን",
+  "map-view-place-hint": "ካርድ ናብ ካርታ ስሓብ፣ ወይ ምረጾ እሞ ድሕሪኡ ኣብቲ ክቕመጠሉ ዘለዎ ቦታ ጠውቕ።",
+  "map-view-all-placed": "ኩሎም ካርድታት ኣብ ካርታ ኣለዉ።",
   "archive-list": "ዝርዝር ናብ መዝገብ ኣዛውር",
   "avatars": "ስእልታት መንነት",
   "custom-color": "ብሕታዊ ሕብሪ",

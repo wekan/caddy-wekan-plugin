@@ -1,4 +1,7 @@
 {
+  "map-view-unplaced": "Fuera del mapa",
+  "map-view-place-hint": "Arrastra una tarjeta al mapa, o selecciónala y luego haz clic donde corresponda.",
+  "map-view-all-placed": "Todas las tarjetas están en el mapa.",
   "archive-list": "Archivar esta lista",
   "avatars": "Avatares",
   "custom-color": "Color personalizado",

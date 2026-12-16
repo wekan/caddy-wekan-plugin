@@ -1,4 +1,7 @@
 {
+  "map-view-unplaced": "Ikke på kortet",
+  "map-view-place-hint": "Træk et kort hen på billedet, eller vælg det, og klik derefter, hvor det skal placeres.",
+  "map-view-all-placed": "Alle kort er placeret på kortbilledet.",
   "archive-list": "Flyt liste til arkiv",
   "avatars": "Avatarer",
   "custom-color": "Brugerdefineret farve",

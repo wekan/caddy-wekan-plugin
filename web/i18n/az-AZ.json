@@ -1,4 +1,7 @@
 {
+  "map-view-unplaced": "Xəritədə deyil",
+  "map-view-place-hint": "Kartı xəritənin üzərinə sürükləyin və ya onu seçib yerləşdiriləcəyi yerə klikləyin.",
+  "map-view-all-placed": "Bütün kartlar xəritədədir.",
   "archive-list": "Siyahını Arxivə köçürün",
   "avatars": "Avatarlar",
   "custom-color": "Xüsusi rəng",
