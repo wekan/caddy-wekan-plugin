@@ -1166,7 +1166,7 @@ func formatRedmineCsv(d extBoard) string {
 // --- Notion
 
 func formatNotionCsv(d extBoard) string {
-	sprints := exportSprintNames(d)
+	planning := exportTextPlanning(d)
 	lanes := map[string]bool{}
 	lane := func(i extItem) string {
 		if i.SwimlaneTitle == "" {
@@ -1215,8 +1215,15 @@ func formatNotionCsv(d extBoard) string {
 		if name == "" {
 			name = "Untitled"
 		}
+		description := i.Description
+		for _, line := range planning(i) {
+			if description != "" {
+				description += "\n"
+			}
+			description += line
+		}
 		v := map[string]string{"Name": name, "Status": i.ListTitle, "Assignee": strings.Join(uniqueNonEmpty(who), ", "),
-			"Tags": strings.Join(tags, ", "), "Start": usDate(i.StartAt), "Due": usDate(i.DueAt), "Description": appendExportSprint(i.Description, sprints[i.SprintID]),
+			"Tags": strings.Join(tags, ", "), "Start": usDate(i.StartAt), "Due": usDate(i.DueAt), "Description": description,
 			"Swimlane": lane(i)}
 		for _, name := range columns[firstCustom:] {
 			switch value := jsGet(i.CustomFields, name).(type) {
