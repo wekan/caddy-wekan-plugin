@@ -1707,6 +1707,7 @@
   "notification-settings-tray": "Тава за известия",
   "notifications": "Уведомления",
   "number": "Номер",
+  "closed": "Затворен",
   "open": "Отворен",
   "or": "или",
   "org-propagate-members-to-boards": "Разпространи членовете към таблата",

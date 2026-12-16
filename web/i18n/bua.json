@@ -1707,6 +1707,7 @@
   "notification-settings-tray": "Мэдээсэлэй тавиг",
   "notifications": "Мэдээсэлнүүд",
   "number": "Тоо",
+  "closed": "Хаалтатай",
   "open": "Нээлтэтэй",
   "or": "гү, али",
   "org-propagate-members-to-boards": "Гишүүдые самбарнуудта тарааха",

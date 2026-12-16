@@ -5769,6 +5769,8 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
       editor.dataset.enabled = settings.enabled;
       editor.elements.filterId.value = settings.filter || '';
       editor.elements.project.value = settings.project || '';
+      editor.dataset.status = settings.status || 'false';
+      editor.elements.syncState.checked = editor.dataset.status === 'true';
       editor.dataset.archive = settings.archive || 'false';
       editor.elements.archiveCards.checked = editor.dataset.archive === 'true';
       editor.dataset.create = settings.create || 'true';
@@ -6094,18 +6096,22 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     issues.forEach(function (issue) {
       var row = document.createElement('p');
       row.textContent = '#' + issue.number + ' ' + issue.title;
+      if (form.elements.syncState.checked && (issue.state === 'open' || issue.state === 'closed')) {
+        row.textContent += ' (' + output.dataset[issue.state] + ')';
+      }
       output.appendChild(row);
       if (!form.dataset.revision || form.dataset.enabled !== 'true' || !form.elements.enabled.checked ||
+          String(form.elements.syncState.checked) !== form.dataset.status ||
           String(form.elements.archiveCards.checked) !== form.dataset.archive ||
           String(form.elements.createCards.checked) !== form.dataset.create ||
           String(form.elements.people.checked) !== form.dataset.people ||
           String(form.elements.releases.checked) !== form.dataset.releases || form.elements.project.value !== form.dataset.project ||
           form.elements.filterId.value !== form.dataset.filter ||
-          (issue.state !== 'open' && !(issue.state === 'closed' && form.dataset.archive === 'true'))) return;
+          (issue.state !== 'open' && !(issue.state === 'closed' && (form.dataset.archive === 'true' || form.dataset.status === 'true')))) return;
       var add = document.createElement('input');
       add.type = 'button';
       add.className = 'js-import-github-issue';
-      add.value = (issue.state === 'closed' ? output.dataset.archive : output.dataset.import) + ' #' + issue.number;
+      add.value = (issue.state === 'closed' && form.dataset.archive === 'true' ? output.dataset.archive : output.dataset.import) + ' #' + issue.number;
       pending.push(issue);
       add.addEventListener('click', function () { importGitHubIssues(form, [issue], add); });
       output.appendChild(add);
@@ -6166,7 +6172,7 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     fetch(form.action, {
       method: 'POST', credentials: 'same-origin',
       body: new URLSearchParams({ list: form.dataset.list, revision: form.dataset.revision,
-        provider: form.elements.provider.value, project: form.elements.project.value, archiveCards: String(form.elements.archiveCards.checked), createCards: String(form.elements.createCards.checked), releases: String(form.elements.releases.checked), people: String(form.elements.people.checked), filterId: form.elements.filterId.value,
+        provider: form.elements.provider.value, project: form.elements.project.value, syncState: String(form.elements.syncState.checked), archiveCards: String(form.elements.archiveCards.checked), createCards: String(form.elements.createCards.checked), releases: String(form.elements.releases.checked), people: String(form.elements.people.checked), filterId: form.elements.filterId.value,
         enabled: String(form.elements.enabled.checked) })
     }).then(function (response) {
       if (response.status !== 204) throw new Error('Could not save');

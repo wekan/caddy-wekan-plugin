@@ -1707,6 +1707,7 @@
   "notification-settings-tray": "Notifikationsbakke",
   "notifications": "Notifikationer",
   "number": "Tal",
+  "closed": "Lukket",
   "open": "Åben",
   "or": "eller",
   "org-propagate-members-to-boards": "Propager medlemmer til tavler",

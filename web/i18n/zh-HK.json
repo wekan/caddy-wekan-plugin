@@ -1707,6 +1707,7 @@
   "notification-settings-tray": "通知匣",
   "notifications": "通知",
   "number": "數字",
+  "closed": "已關閉",
   "open": "開啟",
   "or": "或",
   "org-propagate-members-to-boards": "將成員複製到看板",

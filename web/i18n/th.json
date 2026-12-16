@@ -1707,6 +1707,7 @@
   "notification-settings-tray": "ถาดการแจ้งเตือน",
   "notifications": "การแจ้งเตือน",
   "number": "ตัวเลข",
+  "closed": "ปิดแล้ว",
   "open": "เปิด",
   "or": "หรือ",
   "org-propagate-members-to-boards": "กระจายสมาชิกไปยังบอร์ด",

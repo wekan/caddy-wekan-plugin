@@ -1707,6 +1707,7 @@
   "notification-settings-tray": "通知栏",
   "notifications": "通知",
   "number": "數位",
+  "closed": "關閉",
   "open": "打開",
   "or": "或者",
   "org-propagate-members-to-boards": "将成员传播到看板",

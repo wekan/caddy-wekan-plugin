@@ -1707,6 +1707,7 @@
   "notification-settings-tray": "Notification tray",
   "notifications": "Notifications",
   "number": "Number",
+  "closed": "Closed",
   "open": "Open",
   "or": "or",
   "org-propagate-members-to-boards": "Propagate Members To Boards",

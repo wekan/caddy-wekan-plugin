@@ -79,7 +79,7 @@ func (s *Server) methodSetListSyncSource(r *http.Request, u *User, args []json.R
 				if _, ok := value.(bool); !ok {
 					return nil, invalid
 				}
-			case "createCards", "archiveCards":
+			case "createCards", "archiveCards", "syncState":
 				if _, ok := value.(bool); !ok {
 					return nil, invalid
 				}
@@ -135,7 +135,7 @@ func (s *Server) methodSetListSyncSource(r *http.Request, u *User, args []json.R
 		if strings.ContainsAny(token+username, "\x00\r\n") || (token != "" && strings.TrimSpace(token) == "") || (username != "" && token == "") {
 			return nil, invalid
 		}
-		switch s.savePublicRepository(r, u, board, id, list.Revision, provider, project, filter, strconv.FormatBool(cfg["enabled"] != false), releases, people, cfg["createCards"] != false, cfg["archiveCards"] == true, token, username, true) {
+		switch s.savePublicRepository(r, u, board, id, list.Revision, provider, project, filter, strconv.FormatBool(cfg["enabled"] != false), releases, people, cfg["createCards"] != false, cfg["archiveCards"] == true, cfg["syncState"] == true, token, username, true) {
 		case http.StatusNoContent:
 			return map[string]bool{"ok": true}, nil
 		case http.StatusConflict:
@@ -243,10 +243,10 @@ func (s *Server) saveGitHubSync(w http.ResponseWriter, r *http.Request, u *User)
 		w.WriteHeader(http.StatusForbidden)
 		return
 	}
-	w.WriteHeader(s.savePublicRepository(r, u, b, r.PostFormValue("list"), r.PostFormValue("revision"), r.PostFormValue("provider"), r.PostFormValue("project"), r.PostFormValue("filterId"), r.PostFormValue("enabled"), r.PostFormValue("releases") == "true", r.PostFormValue("people") == "true", r.PostFormValue("createCards") != "false", r.PostFormValue("archiveCards") == "true", "", "", false))
+	w.WriteHeader(s.savePublicRepository(r, u, b, r.PostFormValue("list"), r.PostFormValue("revision"), r.PostFormValue("provider"), r.PostFormValue("project"), r.PostFormValue("filterId"), r.PostFormValue("enabled"), r.PostFormValue("releases") == "true", r.PostFormValue("people") == "true", r.PostFormValue("createCards") != "false", r.PostFormValue("archiveCards") == "true", r.PostFormValue("syncState") == "true", "", "", false))
 }
 
-func (s *Server) savePublicRepository(r *http.Request, u *User, b *Board, id, previous, name, targetProject, filterID, enabled string, releases, people, createCards, archiveCards bool, token, username string, method bool) int {
+func (s *Server) savePublicRepository(r *http.Request, u *User, b *Board, id, previous, name, targetProject, filterID, enabled string, releases, people, createCards, archiveCards, syncState bool, token, username string, method bool) int {
 	ctx := r.Context()
 	project := strings.ToLower(strings.TrimSpace(targetProject))
 	provider, origin := publicProvider(name)
@@ -339,7 +339,7 @@ func (s *Server) savePublicRepository(r *http.Request, u *User, b *Board, id, pr
 	revision := randomID()
 	source := bson.M{"type": provider, "url": origin, "projectKey": project,
 		"enabled": enabled == "true", "publicRepository": token == "", "createCards": createCards,
-		"archiveCards": archiveCards, "fields": bson.A{"title", "description"}}
+		"archiveCards": archiveCards, "syncState": syncState, "fields": bson.A{"title", "description"}}
 	if releases {
 		source["fields"] = bson.A{"title", "description", "releases"}
 	}
@@ -471,7 +471,12 @@ func (s *Server) importGitHubIssue(w http.ResponseWriter, r *http.Request, u *Us
 		match["_id"] = eq(r.PostFormValue("reviewedCard"))
 		match["title"] = eq(r.PostFormValue("title"))
 	}
-	if r.PostFormValue("state") == "closed" || r.PostFormValue("state") == "missing" {
+	state := r.PostFormValue("state")
+	if list.SyncSource.SyncState && state != "open" && state != "closed" && state != "missing" {
+		w.WriteHeader(http.StatusBadRequest)
+		return
+	}
+	if state == "closed" && (!list.SyncSource.SyncState || list.SyncSource.ArchiveCards) || state == "missing" {
 		if !list.SyncSource.ArchiveCards || count > 1 {
 			w.WriteHeader(http.StatusConflict)
 			return
@@ -499,7 +504,11 @@ func (s *Server) importGitHubIssue(w http.ResponseWriter, r *http.Request, u *Us
 		match["_id"] = eq(linked.ID)
 		match["archived"] = bson.M{"$ne": true}
 		now := time.Now().UTC()
-		result, err := s.cardsUpdateOne(ctx, u.ID, match, bson.M{"$set": bson.M{"archived": true, "archivedAt": now, "syncArchivedFromSourceAt": now, "modifiedAt": now}})
+		archive := bson.M{"archived": true, "archivedAt": now, "syncArchivedFromSourceAt": now, "modifiedAt": now}
+		if list.SyncSource.SyncState && state == "closed" {
+			archive["syncIssueState"] = state
+		}
+		result, err := s.cardsUpdateOne(ctx, u.ID, match, bson.M{"$set": archive})
 		if err != nil {
 			w.WriteHeader(http.StatusInternalServerError)
 			return
@@ -563,7 +572,7 @@ func (s *Server) importGitHubIssue(w http.ResponseWriter, r *http.Request, u *Us
 			match["title"] = eq(duplicate.Title)
 			result, err := cards.UpdateOne(ctx, match, bson.M{"$unset": bson.M{
 				"syncSourceKey": "", "syncExternalId": "", "syncSourceType": "", "syncLastSource": "",
-				"repositorySyncedMemberIds": "", "syncClosedByWeKan": "", "syncArchivedFromSourceAt": ""},
+				"syncIssueState": "", "repositorySyncedMemberIds": "", "syncClosedByWeKan": "", "syncArchivedFromSourceAt": ""},
 				"$set": bson.M{"modifiedAt": time.Now().UTC()}})
 			if err != nil || result.MatchedCount != 1 {
 				w.WriteHeader(http.StatusConflict)
@@ -586,6 +595,7 @@ func (s *Server) importGitHubIssue(w http.ResponseWriter, r *http.Request, u *Us
 	}
 	if count == 1 {
 		var card struct {
+			IssueState    string    `bson:"syncIssueState"`
 			Archived      bool      `bson:"archived"`
 			ArchivedAt    time.Time `bson:"archivedAt"`
 			SourceArchive time.Time `bson:"syncArchivedFromSourceAt"`
@@ -609,6 +619,9 @@ func (s *Server) importGitHubIssue(w http.ResponseWriter, r *http.Request, u *Us
 		match["_id"] = eq(card.ID)
 		local := map[string]string{"title": card.Title, "description": card.Description}
 		set := bson.M{}
+		if list.SyncSource.SyncState && card.IssueState != state {
+			set["syncIssueState"] = state
+		}
 		match["archived"] = bson.M{"$ne": true}
 		if card.Archived {
 
@@ -717,6 +730,9 @@ func (s *Server) importGitHubIssue(w http.ResponseWriter, r *http.Request, u *Us
 		extra := bson.M{"description": description,
 			"syncExternalId": number, "syncSourceType": provider, "syncSourceKey": key,
 			"syncLastSource": bson.M{"title": title, "description": description}}
+		if list.SyncSource.SyncState {
+			extra["syncIssueState"] = state
+		}
 		if milestone != "" {
 			ids, err := s.githubRelease(r, b.ID, milestone)
 			if err != nil {

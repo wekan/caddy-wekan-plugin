@@ -1708,6 +1708,7 @@
   "notification-settings-tray": "Zone de notifications",
   "notifications": "Avis et alertes",
   "number": "Nombre",
+  "closed": "Fermé",
   "open": "Ouvert",
   "or": "ou",
   "org-propagate-members-to-boards": "Propager les membres aux tableaux",

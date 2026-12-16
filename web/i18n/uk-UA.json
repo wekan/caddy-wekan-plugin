@@ -1708,6 +1708,7 @@
   "notification-settings-tray": "Лоток сповіщень",
   "notifications": "Сповіщення",
   "number": "Номер",
+  "closed": "Закрита",
   "open": "Відкрита",
   "or": "або",
   "org-propagate-members-to-boards": "Поширювати учасників на дошки",

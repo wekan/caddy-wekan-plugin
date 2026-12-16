@@ -1695,6 +1695,7 @@
   "notification-settings-tray": "通知トレイ",
   "notifications": "通知",
   "number": "数値",
+  "closed": "クローズ",
   "open": "オープン",
   "or": "または",
   "org-propagate-members-to-boards": "メンバーをボードに反映",

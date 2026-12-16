@@ -1707,6 +1707,7 @@
   "notification-settings-tray": "Bildirim tepsisi",
   "notifications": "Bildirim",
   "number": "Sayı",
+  "closed": "Kapalı",
   "open": "Açık",
   "or": "veya",
   "org-propagate-members-to-boards": "Üyeleri Panolara Yay",

@@ -1707,6 +1707,7 @@
   "notification-settings-tray": "Мэдэгдлийн тавиур",
   "notifications": "Мэдэгдлүүд",
   "number": "Тоо",
+  "closed": "Хаалттай",
   "open": "Нээлттэй",
   "or": "эсвэл",
   "org-propagate-members-to-boards": "Гишүүдийг самбаруудад тархаах",

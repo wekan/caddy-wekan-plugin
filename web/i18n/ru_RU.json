@@ -1707,6 +1707,7 @@
   "notification-settings-tray": "Лоток уведомлений",
   "notifications": "Уведомления",
   "number": "Номер",
+  "closed": "Закрыт",
   "open": "Открыт",
   "or": "или",
   "org-propagate-members-to-boards": "Распространять участников на доски",

@@ -1707,6 +1707,7 @@
   "notification-settings-tray": "Хабарландырулар науасы",
   "notifications": "Хабарламалар",
   "number": "Нөмір",
+  "closed": "Жабық",
   "open": "Ашық",
   "or": "немесе",
   "org-propagate-members-to-boards": "Мүшелерді тақталарға тарату",

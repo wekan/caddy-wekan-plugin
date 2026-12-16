@@ -1707,6 +1707,7 @@
   "notification-settings-tray": "Ladica obavijesti",
   "notifications": "Obavijesti",
   "number": "Broj",
+  "closed": "Zatvoreno",
   "open": "Otvoreno",
   "or": "ili",
   "org-propagate-members-to-boards": "Proširi članove na ploče",

@@ -1707,6 +1707,7 @@
   "notification-settings-tray": "შეტყობინებების ცხრილი",
   "notifications": "შეტყობინებები",
   "number": "რიცხვი",
+  "closed": "დახურული",
   "open": "ღია",
   "or": "ან",
   "org-propagate-members-to-boards": "წევრების გავრცელება დაფებზე",

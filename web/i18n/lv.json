@@ -1707,6 +1707,7 @@
   "notification-settings-tray": "Paziņojumu paplāte",
   "notifications": "Ziņojumi",
   "number": "Skaits",
+  "closed": "Aizvērts",
   "open": "Atvērt",
   "or": "vai",
   "org-propagate-members-to-boards": "Izplatīt dalībniekus uz dēļiem",

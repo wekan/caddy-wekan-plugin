@@ -1707,6 +1707,7 @@
   "notification-settings-tray": "알림 트레이",
   "notifications": "알림",
   "number": "숫자",
+  "closed": "닫기",
   "open": "열기",
   "or": "또는",
   "org-propagate-members-to-boards": "멤버를 보드에 전파",

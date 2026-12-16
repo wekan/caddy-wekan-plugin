@@ -1707,6 +1707,7 @@
   "notification-settings-tray": "Zasobnik powiadomień",
   "notifications": "Powiadomienia",
   "number": "Numer",
+  "closed": "Zamknięte",
   "open": "Otwarte",
   "or": "lub",
   "org-propagate-members-to-boards": "Propaguj członków na tablice",

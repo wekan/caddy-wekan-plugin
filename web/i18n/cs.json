@@ -1707,6 +1707,7 @@
   "notification-settings-tray": "Zásobník upozornění",
   "notifications": "Upozornění",
   "number": "Číslo",
+  "closed": "Uzavřený",
   "open": "Otevřený",
   "or": "nebo",
   "org-propagate-members-to-boards": "Rozšířit členy na tabla",
