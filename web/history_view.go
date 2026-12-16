@@ -271,12 +271,26 @@ func historySummary(lang, dateFormat string, row, content map[string]any) string
 			appendText := func(field, label string) {
 				appendValues(label, docString(prev, field), docString(doc, field))
 			}
+			appendDate := func(field, label string, withTime bool) {
+				date := func(snapshot map[string]any) string {
+					if ms := msOf(plain(snapshot[field])); finite(ms) {
+						return formatDateByUserPreference(time.UnixMilli(int64(ms)), dateFormat, withTime, "")
+					}
+					return ""
+				}
+				appendValues(label, date(prev), date(doc))
+			}
+			if kind == "scrum-sprint" || kind == "scrum-release" {
+				appendDate("plannedStart", "start", false)
+				appendDate("plannedEnd", "card-end", false)
+			}
 			switch kind {
 			case "scrum-sprint":
 				appendText("goal", "scrum-sprint-goal")
 				appendText("cancellationReason", "scrum-cancel-reason")
 			case "scrum-release":
 				appendText("goal", "scrum-product-goal")
+				appendDate("releasedAt", "scrum-released-at", true)
 				appendText("notes", "scrum-notes")
 			case "scrum-event":
 				appendText("notes", "scrum-notes")
@@ -287,13 +301,7 @@ func historySummary(lang, dateFormat string, row, content map[string]any) string
 					}
 					return scrumNum(value)
 				}
-				eventDate := func(snapshot map[string]any) string {
-					if ms := msOf(plain(snapshot["startsAt"])); finite(ms) {
-						return formatDateByUserPreference(time.UnixMilli(int64(ms)), dateFormat, true, "")
-					}
-					return ""
-				}
-				appendValues("date", eventDate(prev), eventDate(doc))
+				appendDate("startsAt", "date", true)
 				appendValues("scrum-timebox", timebox(prev), timebox(doc))
 			}
 			if sc, ok := doc["scrum"]; ok && sc != nil {
