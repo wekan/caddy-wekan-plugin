@@ -1883,6 +1883,11 @@ func (s *Server) boardPage(w http.ResponseWriter, r *http.Request, u *User) {
 			return
 		}
 		current = report.slug
+		if report.key == "leadTime" || report.key == "cycleTime" {
+			for _, row := range rows {
+				row[1] = row[1].(time.Time).UTC().Format("2006-01-02T15:04:05.000Z")
+			}
+		}
 		var bars []weeklyFlowBar
 		if report.column >= 0 {
 			bars = weeklyFlowBars(rows, report.column, report.key)
