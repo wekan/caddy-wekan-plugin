@@ -199,12 +199,22 @@ func historySummary(lang, dateFormat string, row, content map[string]any) string
 		var parts []string
 		previous, _ := row["previousContent"].(map[string]any)
 		previousRecords, _ := previous["records"].([]any)
+		recordName := func(entry, doc map[string]any) string {
+			name := docString(doc, "name")
+			if name == "" && docString(entry, "type") == "scrum-event" {
+				key := "scrum-event-" + docString(doc, "kind")
+				if scrumLabels[key] {
+					return scrumLabel(lang, key)
+				}
+			}
+			return name
+		}
 		previousNames := make(map[[2]string]string)
 		for _, record := range previousRecords {
 			entry, _ := record.(map[string]any)
 			snapshot, _ := entry["document"].(map[string]any)
 			if id, kind := docString(entry, "id"), docString(entry, "type"); id != "" && kind != "" {
-				previousNames[[2]string{kind, id}] = docString(snapshot, "name")
+				previousNames[[2]string{kind, id}] = recordName(entry, snapshot)
 			}
 		}
 		recs, _ := content["records"].([]any)
@@ -222,12 +232,13 @@ func historySummary(lang, dateFormat string, row, content map[string]any) string
 				continue
 			}
 			var bits []string
-			for _, b := range []string{docString(doc, "name"), docString(doc, "state")} {
+			name := recordName(e, doc)
+			for _, b := range []string{name, docString(doc, "state")} {
 				if b != "" {
 					bits = append(bits, b)
 				}
 			}
-			if len(bits) == 0 || docString(doc, "name") == "" {
+			if name == "" {
 				bits = append([]string{docString(doc, "_id")}, bits...)
 			}
 			if sc, ok := doc["scrum"]; ok && sc != nil {
