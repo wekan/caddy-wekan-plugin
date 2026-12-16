@@ -1878,6 +1878,11 @@ func (s *Server) boardPage(w http.ResponseWriter, r *http.Request, u *User) {
 			return
 		}
 		headers, rows, ok := s.chartRows(r.Context(), b, report.key, lang)
+		if report.key == "agingWip" {
+			var err error
+			headers, rows, err = s.flowAnalyticsRows(r.Context(), b, report.key, nil, time.Now().UTC(), lang)
+			ok = err == nil
+		}
 		if !ok {
 			http.Error(w, "Could not load board report", http.StatusInternalServerError)
 			return

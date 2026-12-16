@@ -251,7 +251,7 @@ func (s *Server) chartRows(ctx context.Context, b *Board, key, lang string) ([]a
 		headers, rows := epicProgressRows(cards, lang)
 		return headers, rows, true
 	}
-	if isWeeklyFlow(key) && key != "burndown" && key != "burnup" && key != "dashboard" && key != "throughputHistogram" && key != "leadTime" && key != "cycleTime" && key != "controlChart" && key != "flowEfficiency" && key != "wipRun" && key != "cumulativeFlow" {
+	if isWeeklyFlow(key) && key != "burndown" && key != "burnup" && key != "dashboard" && key != "throughputHistogram" && key != "leadTime" && key != "cycleTime" && key != "controlChart" && key != "flowEfficiency" && key != "wipRun" && key != "cumulativeFlow" && key != "agingWip" {
 		headers, rows := weeklyFlowRows(cards, now, key, lang)
 		return headers, rows, true
 	}
