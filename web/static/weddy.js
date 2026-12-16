@@ -8029,11 +8029,13 @@ document.addEventListener('change', function (event) {
     var handle = event.target.closest('.js-card-details-resize');
     if (!handle || (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight')) return;
     event.preventDefault();
-    if (handle.dataset.saving) return;
+    if (handle.dataset.saving || window.innerWidth < 296) return;
     var panel = handle.closest('.js-card-details');
     var direction = document.documentElement.dir === 'rtl' ? 1 : -1;
     var delta = event.key === 'ArrowRight' ? 16 : -16;
-    var width = limitWidth(panel.getBoundingClientRect().width + direction * delta);
+    var initial = Math.round(panel.getBoundingClientRect().width);
+    var width = limitWidth(initial + direction * delta);
+    if (width === initial) return;
     handle.dataset.saving = '1';
     window.Meteor.callAsync('setCardDetailsWidth', width).then(function () {
       applyWidth(panel, String(width));
@@ -8041,7 +8043,7 @@ document.addEventListener('change', function (event) {
   });
   document.addEventListener('pointerdown', function (event) {
     var handle = event.target.closest('.js-card-details-resize');
-    if (!handle || event.button !== 0 || !event.isPrimary) return;
+    if (!handle || event.button !== 0 || !event.isPrimary || window.innerWidth < 296) return;
     var panel = handle.closest('.js-card-details');
     var initial = panel.getBoundingClientRect().width;
     var start = event.clientX;
