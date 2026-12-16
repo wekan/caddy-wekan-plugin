@@ -78,7 +78,7 @@ func TestTemplateRegexNamedReplacement(t *testing.T) {
 		{"a", "(a)", "$<word>", "$<word>"},
 		{"a", "(?<word>a)", "$<word", "$<word"},
 		{"ab", "(?<v>a)|(?<v>b)", "<$<v>>", "<a><b>"},
-		{"aaab!ccc!", "(?:(?<left>a{3}(?<inner>b)?)?(?<right>c{3})?){2,}?!", "[$<left>/$<inner>/$<right>]", "[aaab/b/][//ccc]"},
+		{"aaab!ccc!", "(?:(?<left>a{3}(?<inner>b)?)?(?<right>c{3})?){2,}?!", "[$<left>/$<inner>/$<right>]", "[//][//]"},
 	}
 	for _, test := range tests {
 		got, ok := templateRegexReplace(test.value, test.pattern, "g", test.replacement)
@@ -978,5 +978,25 @@ func TestTemplateRegexWideNestedRepeatCount(t *testing.T) {
 	got, ok := templateRegexReplace(a+"x"+b+c+"yy!", pattern, "", "[$<inner>]")
 	if !ok || got != "["+b+c+"yy]" {
 		t.Fatalf("got %q with success %v, want the final nested branch", got, ok)
+	}
+}
+
+func TestTemplateRegexRequiredNullableSequence(t *testing.T) {
+	got, ok := templateRegexReplace(strings.Repeat("a", 28)+"b!", `^(?:(?<last>a{28})?b?){2,}?!$`, "", "[$<last>]")
+	if !ok || got != "[]" {
+		t.Errorf("single capture: got %q (%t)", got, ok)
+	}
+
+	for _, tc := range []struct{ input, repeat, want string }{
+		{"bbbbaaa!", "{1200,10000}", "[/]"},
+		{"aaabbbb!", "{1200,}", "[/]"},
+		{"bbbbaaa?", "{1200,}", "bbbbaaa?"},
+		{"bbbbaaa!", "{2,10000}", "[aaa/]"},
+	} {
+		pattern := `^(?:(?<left>a{3})?(?<right>b{4})?)` + tc.repeat + `?!$`
+		got, ok := templateRegexReplace(tc.input, pattern, "", "[$<left>/$<right>]")
+		if !ok || got != tc.want {
+			t.Errorf("%s %q: got %q (%t), want %q", pattern, tc.input, got, ok, tc.want)
+		}
 	}
 }

@@ -294,6 +294,15 @@ func expandTemplateBoundedGroup(pattern, subject, flags string) (string, []strin
 		return "", nil, false
 	}
 	body := parsed.Sub[0]
+	sequence := match[1] == "?:" && match[6] == "?" && body.Op == syntax.OpConcat
+	if sequence {
+		for _, term := range body.Sub {
+			if term.Op != syntax.OpQuest || term.Flags&syntax.NonGreedy != 0 || templateRegexMinimumWidth(term.Sub[0]) == 0 || !templateRegexIsUnanchored(term.Sub[0]) {
+				sequence = false
+				break
+			}
+		}
+	}
 	if body.Op == syntax.OpQuest && (body.Flags&syntax.NonGreedy == 0 || (!open && match[1] == "?:")) {
 		if width := templateRegexMinimumWidth(body.Sub[0]); width > 0 {
 			// A greedy optional body tries consuming before empty. One
@@ -316,6 +325,12 @@ func expandTemplateBoundedGroup(pattern, subject, flags string) (string, []strin
 	// suffix. Required iterations may still match the empty string.
 	if match[6] == "?" && templateRegexMinimumWidth(body) == 0 {
 		width := templateRegexMinimumPositiveWidth(body)
+		// Greedy optional terms try every consuming choice before empty.
+		// Once all consuming iterations fit, one more required slot clears
+		// the captures. Further empty copies cannot change the suffix.
+		if sequence {
+			minimum = min(minimum, subjectLength/width+1)
+		}
 		bound := minimum + subjectLength/width
 		if open {
 			maximum, open = bound, false
@@ -368,12 +383,12 @@ func expandTemplateBoundedGroup(pattern, subject, flags string) (string, []strin
 		singleOptionalCapture := match[1] == "?:" &&
 			body.Op == syntax.OpQuest && body.Sub[0].Op == syntax.OpCapture &&
 			templateRegexMinimumWidth(body.Sub[0]) > 0
-		if (capturesPerIteration > 1 || singleOptionalCapture && match[6] == "?") && templateRegexMinimumWidth(body) == 0 &&
+		if (sequence || capturesPerIteration > 1 || singleOptionalCapture && match[6] == "?") && templateRegexMinimumWidth(body) == 0 &&
 			(match[6] == "?" || singleOptionalCapture) {
 			// A separate capture marks each iteration, even if its inner
 			// captures did not participate. JavaScript resets them together.
 			required := 1
-			if singleOptionalCapture {
+			if singleOptionalCapture || sequence {
 				required = minimum
 			}
 			names := append([]string{"#iteration:" + strconv.Itoa(required)}, compiled.SubexpNames()[1:]...)
