@@ -1872,8 +1872,8 @@ func (s *Server) boardPage(w http.ResponseWriter, r *http.Request, u *User) {
 		if err := s.db.Collection("cards").FindOne(r.Context(), query).Decode(&c); err == nil {
 			data["Card"] = c
 			data["CardDetailsDefaultWidth"] = s.cardDetailsDefaultWidth(r)
-			if u.Profile.CardDetailsWidth > 0 {
-				data["CardDetailsUserWidth"] = u.Profile.CardDetailsWidth
+			if width := normalizedCardDetailsWidth(u.Profile.CardDetailsWidth); width > 0 {
+				data["CardDetailsUserWidth"] = width
 			}
 			// The card's Scrum fields, and their editor for whoever may change it.
 			if n := s.scrumNamesOf(r.Context(), b.ID); len(n.visibility) > 0 {
