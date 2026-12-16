@@ -1045,7 +1045,7 @@ func jsToFixed2(v float64) string {
 }
 
 func formatRedmineCsv(d extBoard) string {
-	sprints := exportSprintNames(d)
+	planning := exportTextPlanning(d)
 	ids := map[string]bool{}
 	for _, i := range d.Items {
 		if i.CardID != "" {
@@ -1129,8 +1129,15 @@ func formatRedmineCsv(d extBoard) string {
 			}
 			return jsToFixed2(value)
 		}
+		description := i.Description
+		for _, line := range planning(i) {
+			if description != "" {
+				description += "\n"
+			}
+			description += line
+		}
 		v := map[string]string{"Unique ID": i.CardID, "Project": project, "Tracker": tracker, "Status": status, "Subject": subject,
-			"Description": appendExportSprint(i.Description, sprints[i.SprintID]), "Author": author, "Assignee": i.Owner, "Start date": obsidianDay(i.StartAt),
+			"Description": description, "Author": author, "Assignee": i.Owner, "Start date": obsidianDay(i.StartAt),
 			"Due date": obsidianDay(i.DueAt), "Spent time": spent, "Created": minute(i.CreatedAt), "Closed": minute(i.EndAt),
 			"Parent task": parent, "Priority": jsOrString(jsGet(fields, "Priority")), "Category": jsOrString(jsGet(fields, "Category")),
 			"Target version": jsOrString(jsGet(fields, "Target version")), "Estimated time": numeric("Estimated time", false), "% Done": numeric("% Done", true)}
