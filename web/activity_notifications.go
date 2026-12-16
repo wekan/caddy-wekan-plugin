@@ -256,6 +256,17 @@ func (s *Server) deliverIntentStatus(ctx context.Context, intentID string) (stri
 		if canonical(activity) != canonical(snapshot) {
 			return errOrphanActivity
 		}
+		var settings struct {
+			DisableActivities    bool `bson:"disableActivities"`
+			DisableNotifications bool `bson:"disableNotifications"`
+		}
+		err := s.db.Collection("settings").FindOne(ctx, bson.M{}).Decode(&settings)
+		if err != nil && !errors.Is(err, mongo.ErrNoDocuments) {
+			return err
+		}
+		if settings.DisableActivities || settings.DisableNotifications {
+			return errNotificationsOff
+		}
 		dispatch := intent["dispatchUserId"]
 		removedCard, _ := intent["removedCardRecipients"].(map[string]any)
 		plan, err := s.activityPlan(ctx, activity, dispatch, bson.M(removedCard))
