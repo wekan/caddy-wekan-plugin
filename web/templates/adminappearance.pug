@@ -6,6 +6,14 @@
     a.security(href="/admin/settings/security") {{t $.L "disable-all-import"}}
     a.features(href="/admin/settings/features") {{t $.L "features"}}
   h1 {{t $.L "layout"}}
+  form.js-comment-editor-hint-form(method="post", action="/admin/settings/comment-editor-hint")
+    label(for="comment-editor-hint-language") {{t $.L "language"}}
+    select#comment-editor-hint-language(name="language")
+      each option in .CommentHintOptions
+        option(value="{{.Tag}}", data-hint="{{.Hint}}") {{.Name}}
+    label(for="comment-editor-hint") {{t $.L "comment"}} — {{t $.L "help"}} ({{t $.L "optional"}})
+    input#comment-editor-hint(type="text", name="hint", maxlength="300", dir="auto", value="{{.DefaultCommentHint}}")
+    button(type="submit") {{t $.L "save"}}
   section.admin-avatar-names(data-setting="{{.SettingID}}")
     h2 {{t $.L "avatars"}} — {{t $.L "fullname"}}
     label

@@ -5,6 +5,7 @@ import (
 	"net/http"
 	"slices"
 	"strconv"
+	"strings"
 	"time"
 	"unicode/utf16"
 
@@ -105,20 +106,50 @@ func (s *Server) saveBoardPolicySetting(w http.ResponseWriter, r *http.Request, 
 	http.Redirect(w, r, "/admin/settings/appearance", http.StatusSeeOther)
 }
 
+func (s *Server) saveCommentEditorHint(w http.ResponseWriter, r *http.Request, u *User) {
+	if !u.IsAdmin {
+		http.NotFound(w, r)
+		return
+	}
+	r.Body = http.MaxBytesReader(w, r.Body, 4096)
+	if err := r.ParseForm(); err != nil {
+		http.Error(w, "Invalid form", http.StatusBadRequest)
+		return
+	}
+	tag, value := r.PostForm.Get("language"), strings.TrimSpace(r.PostForm.Get("hint"))
+	if (tag != "default" && !slices.ContainsFunc(Languages(), func(lang Language) bool { return lang.Tag == tag })) ||
+		strings.ContainsAny(value, "\r\n\x00") || len(utf16.Encode([]rune(value))) > 300 {
+		http.Error(w, "Invalid comment hint", http.StatusBadRequest)
+		return
+	}
+	field := "commentEditorHints." + tag
+	update := bson.M{"$set": bson.M{field: value}}
+	if value == "" {
+		update = bson.M{"$unset": bson.M{field: ""}}
+	}
+	result, err := s.db.Collection("settings").UpdateOne(r.Context(), bson.M{}, update)
+	if err != nil || result.MatchedCount != 1 {
+		http.Error(w, "Could not save settings", http.StatusInternalServerError)
+		return
+	}
+	http.Redirect(w, r, "/admin/settings/appearance", http.StatusSeeOther)
+}
+
 func (s *Server) adminAppearancePage(w http.ResponseWriter, r *http.Request, u *User) {
 	if !u.IsAdmin {
 		http.NotFound(w, r)
 		return
 	}
 	var settings struct {
-		ID                  string         `bson:"_id"`
-		Date                siteDateFormat `bson:",inline"`
-		CardAvatarNames     bool           `bson:"showCardAvatarFullNames"`
-		MinicardAvatarNames bool           `bson:"showMinicardAvatarFullNames"`
-		SupportEnabled      bool           `bson:"supportPageEnabled"`
-		SupportPublic       bool           `bson:"supportPagePublic"`
-		SupportTitle        string         `bson:"supportTitle"`
-		SupportText         string         `bson:"supportPageText"`
+		ID                  string            `bson:"_id"`
+		Date                siteDateFormat    `bson:",inline"`
+		CardAvatarNames     bool              `bson:"showCardAvatarFullNames"`
+		MinicardAvatarNames bool              `bson:"showMinicardAvatarFullNames"`
+		SupportEnabled      bool              `bson:"supportPageEnabled"`
+		SupportPublic       bool              `bson:"supportPagePublic"`
+		SupportTitle        string            `bson:"supportTitle"`
+		SupportText         string            `bson:"supportPageText"`
+		CommentHints        map[string]string `bson:"commentEditorHints"`
 	}
 	if err := s.db.Collection("settings").FindOne(r.Context(), bson.M{}).Decode(&settings); err != nil {
 		http.Error(w, "Settings are unavailable", http.StatusInternalServerError)
@@ -141,8 +172,13 @@ func (s *Server) adminAppearancePage(w http.ResponseWriter, r *http.Request, u *
 	_ = s.db.Collection("announcements").FindOne(r.Context(), bson.M{}).Decode(&announcement)
 	_ = s.db.Collection("accessibilitySettings").FindOne(r.Context(), bson.M{}).Decode(&accessibility)
 	fields := s.siteMinicardFields(r.Context())
+	type hintOption struct{ Tag, Name, Hint string }
+	hints := []hintOption{{"default", tr(lang, "default"), settings.CommentHints["default"]}}
+	for _, option := range Languages() {
+		hints = append(hints, hintOption{option.Tag, option.Name, settings.CommentHints[option.Tag]})
+	}
 	s.render(w, r, "adminappearance", http.StatusOK, map[string]any{
-		"Title": tr(lang, "layout"), "User": u, "SettingID": settings.ID,
+		"Title": tr(lang, "layout"), "User": u, "SettingID": settings.ID, "CommentHintOptions": hints, "DefaultCommentHint": settings.CommentHints["default"],
 		"HeaderPageTitle":        tr(lang, "admin-panel") + " / " + tr(lang, "settings") + " / " + appearance,
 		"PrivateBoardsOnly":      s.tableSetting(r.Context(), "tableVisibilityMode-allowPrivateOnly"),
 		"BoardCreationAdminOnly": s.tableSetting(r.Context(), "tableVisibilityMode-boardCreationAdminOnly"),

@@ -8008,3 +8008,10 @@ up.compiler('.card-details [data-copy-code-label] .viewer pre > code', function 
   });
   return function () { button.remove(); status.remove(); };
 });
+
+// Load the saved text for the selected comment hint language.
+document.addEventListener('change', function (event) {
+  if (event.target.id !== 'comment-editor-hint-language') return;
+  var select = event.target;
+  select.form.elements.hint.value = select.options[select.selectedIndex].dataset.hint || '';
+});

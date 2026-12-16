@@ -450,6 +450,7 @@ func (s *Server) routes() {
 	m.HandleFunc("POST /admin/settings/board-creation", s.page(s.saveBoardCreationSetting))
 	m.HandleFunc("POST /admin/settings/private-boards", s.page(s.savePrivateBoardsSetting))
 	m.HandleFunc("POST /admin/settings/accessibility", s.page(s.saveAccessibilitySettings))
+	m.HandleFunc("POST /admin/settings/comment-editor-hint", s.page(s.saveCommentEditorHint))
 	m.HandleFunc("GET /admin/settings/appearance", s.page(s.adminAppearancePage))
 	m.HandleFunc("GET /admin/settings/features", s.page(s.adminMeetingFeaturesPage))
 	m.HandleFunc("GET /admin/notifications", s.page(s.adminNotificationsPage))
