@@ -257,7 +257,7 @@ func formatKanboard(d extBoard) any {
 		Tasks     []kanboardTask `json:"tasks"`
 	}
 	links := kanboardTaskLinks(d.Items)
-	sprints := exportSprintNames(d)
+	planning := exportTextPlanning(d)
 	out := kanboardBoard{Board: kanboardName{Name: d.Board.Title}, Columns: []column{}, Swimlanes: []kanboardName{}, Tasks: []kanboardTask{}}
 	for _, l := range d.Lists {
 		row := column{Title: l.Title}
@@ -315,7 +315,12 @@ func formatKanboard(d extBoard) any {
 			}
 			t.Description += field.Key + ": " + cdString(field.Value)
 		}
-		t.Description = appendExportSprint(t.Description, sprints[i.SprintID])
+		for _, line := range planning(i) {
+			if t.Description != "" {
+				t.Description += "\n"
+			}
+			t.Description += line
+		}
 		out.Tasks = append(out.Tasks, t)
 	}
 	return out
