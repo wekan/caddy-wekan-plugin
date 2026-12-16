@@ -109,7 +109,7 @@ func (s *Server) createRetrospective(w http.ResponseWriter, r *http.Request, u *
 	if err == nil {
 		var lists []any
 		for i, key := range []string{"retro-start", "retro-stop", "retro-continue", "action-items"} {
-			lists = append(lists, List{ID: randomID(), BoardID: board.ID, Title: tr(lang, key), Sort: float64(i), Type: "list"})
+			lists = append(lists, List{ID: randomID(), SyncCredentialIncarnation: randomID(), BoardID: board.ID, Title: tr(lang, key), Sort: float64(i), Type: "list"})
 		}
 		_, err = s.db.Collection("lists").InsertMany(ctx, lists)
 	}

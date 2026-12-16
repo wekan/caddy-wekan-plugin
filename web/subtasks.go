@@ -128,7 +128,7 @@ func (s *Server) subtaskLanding(ctx context.Context, lang string, parent, target
 	case hasList(own):
 		listID = own
 	case own == "" || own == "null" || len(lists) == 0:
-		l := &List{ID: randomID(), Title: tr(lang, "queue"), BoardID: target.ID, Type: "list", SwimlaneID: defaultLane,
+		l := &List{ID: randomID(), SyncCredentialIncarnation: randomID(), Title: tr(lang, "queue"), BoardID: target.ID, Type: "list", SwimlaneID: defaultLane,
 			Sort: s.nextSort(ctx, "lists", bson.M{"boardId": target.ID})}
 		if _, err = s.db.Collection("lists").InsertOne(ctx, l); err != nil {
 			return "", "", err

@@ -51,6 +51,14 @@ func TestAddSubtask(t *testing.T) {
 	var subDoc bson.M
 	_ = w.db.Collection("boards").FindOne(ctx, bson.M{"_id": subID}).Decode(&subDoc)
 	queue, _ := subDoc["subtasksDefaultListId"].(string)
+	queueIdentity := func() string {
+		list := w.s.findDoc(ctx, "lists", bson.M{"_id": queue, "boardId": subID})
+		return strOf(list["syncCredentialIncarnation"])
+	}
+	identity := queueIdentity()
+	if identity == "" || identity == queue {
+		t.Fatal("the subtask queue needs its own List Sync identity")
+	}
 	var c1 bson.M
 	_ = w.db.Collection("cards").FindOne(ctx, bson.M{"_id": id1}).Decode(&c1)
 	if c1["parentId"] != rb.Card || c1["boardId"] != subID || c1["listId"] != queue || queue == "" {
@@ -62,6 +70,9 @@ func TestAddSubtask(t *testing.T) {
 	// A field automatically on cards of the subtasks board starts on the next.
 	_, _ = w.db.Collection("customFields").InsertOne(ctx, bson.M{"_id": "autoField01", "boardIds": bson.A{subID}, "name": "Auto", "type": "text", "automaticallyOnCard": true})
 	id2, _ := add(ac, "Second", false)["result"].(string)
+	if queueIdentity() != identity {
+		t.Fatal("creating another subtask changed the queue's List Sync identity")
+	}
 	var c2 bson.M
 	_ = w.db.Collection("cards").FindOne(ctx, bson.M{"_id": id2}).Decode(&c2)
 	if c2["boardId"] != subID || c2["listId"] != queue {
