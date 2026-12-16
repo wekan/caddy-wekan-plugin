@@ -320,7 +320,7 @@ func historySummary(lang, dateFormat string, row, content map[string]any) string
 				}
 				appendValues("scrum-follow-up-cards", followUps(prev), followUps(doc))
 				before, after := stringsOf(prev["followUpCardIds"]), stringsOf(doc["followUpCardIds"])
-				if len(before) > 0 && len(after) > 0 {
+				if prev != nil {
 					added := 0
 					for _, id := range after {
 						if !slices.Contains(before, id) {
@@ -328,9 +328,11 @@ func historySummary(lang, dateFormat string, row, content map[string]any) string
 						}
 					}
 					removed := added + len(before) - len(after)
-					if added > 0 && removed > 0 {
-						bits = append(bits, tr(lang, "added")+": "+strconv.Itoa(added),
-							tr(lang, "history-change-removed")+": "+strconv.Itoa(removed))
+					if added > 0 {
+						bits = append(bits, tr(lang, "added")+": "+strconv.Itoa(added))
+					}
+					if removed > 0 {
+						bits = append(bits, tr(lang, "history-change-removed")+": "+strconv.Itoa(removed))
 					}
 				}
 			}
