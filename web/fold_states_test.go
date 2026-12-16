@@ -2,6 +2,7 @@ package web
 
 import (
 	"context"
+	"regexp"
 	"strings"
 	"testing"
 
@@ -66,7 +67,8 @@ func TestFoldStates(t *testing.T) {
 		t.Fatalf("fold the swimlane: %v", out)
 	}
 	html = page()
-	if strings.Contains(html, `id="swimlane-`+rb.Swimlane+`"`) || strings.Contains(html, `id="js-list-`+rb.List+`"`) || !strings.Contains(html, `class="swimlane-header js-swimlane-header" data-swimlane="`+rb.Swimlane+`"`) {
+	header := regexp.MustCompile(`<div [^>]*class="swimlane-header js-swimlane-header"[^>]* data-swimlane="` + regexp.QuoteMeta(rb.Swimlane) + `"`)
+	if strings.Contains(html, `id="swimlane-`+rb.Swimlane+`"`) || strings.Contains(html, `id="js-list-`+rb.List+`"`) || !header.MatchString(html) {
 		t.Error("a folded swimlane keeps its header and shows no lists")
 	}
 	_, _ = methodCall(t, w, ac, "setSwimlaneCollapsedState", `["`+rb.ID+`","`+rb.Swimlane+`",false]`)

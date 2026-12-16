@@ -283,7 +283,6 @@ func TestCardMoveUndo(t *testing.T) {
 // is recorded (entityUpdateOne), and a sub-entity added or removed is
 // recorded (insertRecorded, deleteOneRecorded) - or listed with why.
 var unrecordedEntityWrites = map[string]string{
-	"card_checklist_writes.go:checklistResetIntervalPage:checklists":    "resetInterval is scheduling metadata outside WeKan's checklist change history fields",
 	"card_checklist_writes.go:transferChecklist:checklists":             "the caller records the checklist move or replays its History row",
 	"card_checklist_writes.go:transferChecklist:checklistItems":         "items follow the checklist during a move or History replay",
 	"history_undo.go:replayChecklistItemPosition:checklistItems":        "replays the recorded checklist item move",
