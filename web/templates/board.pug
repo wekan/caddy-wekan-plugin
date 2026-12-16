@@ -2195,6 +2195,18 @@
               tr
                 each cell in .
                   td {{.}}
+        if .WeeklyFlow.Episodes
+          h3 {{t $.L "flow-episodes"}}
+          table.stats-view-table.chart-data-table
+            thead
+              tr
+                each header in .WeeklyFlow.EpisodeHeaders
+                  th(scope="col") {{.}}
+            tbody
+              each row in .WeeklyFlow.Episodes
+                tr
+                  each cell in .
+                    td {{.}}
     else if .Time
       section.time-view
         h2 {{t $.L "board-view-time"}}

@@ -1878,7 +1878,7 @@ func (s *Server) boardPage(w http.ResponseWriter, r *http.Request, u *User) {
 			return
 		}
 		headers, rows, ok := s.chartRows(r.Context(), b, report.key, lang)
-		if report.key == "agingWip" || report.key == "processBehavior" || report.key == "sizeCycleTime" {
+		if slices.Contains(flowCharts, report.key) {
 			var err error
 			query := r.URL.Query()
 			if report.key == "sizeCycleTime" && query.Get("sizeField") != "" && query.Get("sizeField") != "poker" &&
@@ -1904,6 +1904,24 @@ func (s *Server) boardPage(w http.ResponseWriter, r *http.Request, u *User) {
 				row[4] = row[4].(time.Time).UTC().Format("2006-01-02T15:04:05.000Z")
 			}
 		}
+		var episodeHeaders []any
+		var episodes [][]any
+		if report.key == "blockerAnalysis" {
+			for i, row := range rows {
+				if len(row) == 0 {
+					episodeHeaders, episodes = rows[i+1], rows[i+2:]
+					rows = rows[:i]
+					break
+				}
+			}
+			for _, row := range episodes {
+				for _, column := range []int{3, 4} {
+					if date, ok := row[column].(time.Time); ok {
+						row[column] = date.UTC().Format("2006-01-02T15:04:05.000Z")
+					}
+				}
+			}
+		}
 		var bars []weeklyFlowBar
 		if report.column >= 0 {
 			bars = weeklyFlowBars(rows, report.column, report.key)
@@ -1912,6 +1930,7 @@ func (s *Server) boardPage(w http.ResponseWriter, r *http.Request, u *User) {
 		weeklyFlow := map[string]any{
 			"Title": tr(lang, report.title), "ChartKey": report.key, "Headers": headers, "Rows": rows, "Bars": bars, "Percentage": percentage,
 			"Export": !s.exportDisabled(r.Context()) && s.fieldExportAllowed(r.Context(), b, u),
+			"EpisodeHeaders": episodeHeaders, "Episodes": episodes,
 		}
 		if report.key == "sizeCycleTime" {
 			fields := []map[string]any{{"ID": "poker", "Name": tr(lang, "poker-question")}}
