@@ -1063,7 +1063,7 @@ func (l lane) ColorHex() string {
 
 func (s *Server) boardData(ctx context.Context, b *Board) ([]lane, []List, error) {
 	find := func(coll string, filter bson.M, out any) error {
-		cur, err := s.db.Collection(coll).Find(ctx, filter, options.Find().SetSort(bson.D{{Key: "sort", Value: 1}}))
+		cur, err := s.db.Collection(coll).Find(ctx, filter, options.Find().SetSort(bson.D{{Key: "sort", Value: 1}, {Key: "_id", Value: 1}}))
 		if err != nil {
 			return err
 		}
