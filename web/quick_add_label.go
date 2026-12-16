@@ -26,15 +26,23 @@ func (s *Server) quickAddLabel(ctx context.Context, b *Board, u *User, title str
 	if name == "" || rest == "" {
 		return title, "", nil
 	}
+	id, err := s.ensureBoardLabel(ctx, b, u, name)
+	if err != nil || id == "" {
+		return title, "", err
+	}
+	return rest, id, nil
+}
+
+func (s *Server) ensureBoardLabel(ctx context.Context, b *Board, u *User, name string) (string, error) {
 	used := make(map[string]bool, len(b.Labels))
 	for _, label := range b.Labels {
 		if strings.EqualFold(label.Name, name) {
-			return rest, label.ID, nil
+			return label.ID, nil
 		}
 		used[label.Color] = true
 	}
 	if len(name) > 200 || !b.AdminOf(u.ID) {
-		return title, "", nil
+		return "", nil
 	}
 	color := labelPalette[0]
 	for _, choice := range labelPalette {
@@ -51,21 +59,21 @@ func (s *Server) quickAddLabel(ctx context.Context, b *Board, u *User, title str
 		"members": bson.M{"$elemMatch": bson.M{"userId": u.ID, "isAdmin": true, "isActive": true}},
 	}, bson.M{"$push": bson.M{"labels": label}})
 	if err != nil {
-		return title, "", err
+		return "", err
 	}
 	if result.MatchedCount == 0 {
 		// A simultaneous save can have created the same label already.
 		current, err := s.boardFor(ctx, b.ID, u)
 		if err != nil {
-			return title, "", err
+			return "", err
 		}
 		for _, existing := range current.Labels {
 			if strings.EqualFold(existing.Name, name) {
-				return rest, existing.ID, nil
+				return existing.ID, nil
 			}
 		}
-		return title, "", errors.New("could not add the board label")
+		return "", errors.New("could not add the board label")
 	}
 	b.Labels = append(b.Labels, label)
-	return rest, label.ID, nil
+	return label.ID, nil
 }

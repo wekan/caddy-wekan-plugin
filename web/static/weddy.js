@@ -5769,6 +5769,8 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
       editor.dataset.enabled = settings.enabled;
       editor.elements.filterId.value = settings.filter || '';
       editor.elements.project.value = settings.project || '';
+      editor.dataset.labels = settings.labels || 'false';
+      editor.elements.syncLabels.checked = editor.dataset.labels === 'true';
       editor.dataset.status = settings.status || 'false';
       editor.elements.syncState.checked = editor.dataset.status === 'true';
       editor.dataset.archive = settings.archive || 'false';
@@ -6036,7 +6038,7 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
           method: 'POST', credentials: 'same-origin',
           body: new URLSearchParams(Object.assign({ list: form.dataset.list, lane: form.dataset.lane,
             revision: form.dataset.revision, project: form.dataset.project, filterId: form.dataset.filter,
-            provider: form.elements.provider.value, emails: emails, milestoneId: issue.milestone === null ? 'none' :
+            provider: form.elements.provider.value, emails: emails, issueLabels: issue.reviewedLabels ? JSON.stringify(issue.reviewedLabels) : '', milestoneId: issue.milestone === null ? 'none' :
                   (issue.milestone && Number.isSafeInteger(issue.milestone.id) ? issue.milestone.id : ''),
                 milestoneName: issue.milestone && issue.milestone.title || '',
                 milestoneState: issue.milestone && issue.milestone.state || '',
@@ -6096,11 +6098,20 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     issues.forEach(function (issue) {
       var row = document.createElement('p');
       row.textContent = '#' + issue.number + ' ' + issue.title;
+      delete issue.reviewedLabels;
+      if (form.elements.syncLabels.checked && Array.isArray(issue.labels) && issue.labels.length <= 100) {
+        var names = issue.labels.map(function (label) { return typeof label === 'string' ? label : label && label.name; });
+        if (names.every(function (name) { return typeof name === 'string' && name.trim() && new TextEncoder().encode(name).length <= 200 && !/[\x00-\x1f]/.test(name); })) {
+          issue.reviewedLabels = names;
+          if (names.length) row.textContent += ' [' + names.join(', ') + ']';
+        }
+      }
       if (form.elements.syncState.checked && (issue.state === 'open' || issue.state === 'closed')) {
         row.textContent += ' (' + output.dataset[issue.state] + ')';
       }
       output.appendChild(row);
       if (!form.dataset.revision || form.dataset.enabled !== 'true' || !form.elements.enabled.checked ||
+          String(form.elements.syncLabels.checked) !== form.dataset.labels ||
           String(form.elements.syncState.checked) !== form.dataset.status ||
           String(form.elements.archiveCards.checked) !== form.dataset.archive ||
           String(form.elements.createCards.checked) !== form.dataset.create ||
@@ -6172,7 +6183,7 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     fetch(form.action, {
       method: 'POST', credentials: 'same-origin',
       body: new URLSearchParams({ list: form.dataset.list, revision: form.dataset.revision,
-        provider: form.elements.provider.value, project: form.elements.project.value, syncState: String(form.elements.syncState.checked), archiveCards: String(form.elements.archiveCards.checked), createCards: String(form.elements.createCards.checked), releases: String(form.elements.releases.checked), people: String(form.elements.people.checked), filterId: form.elements.filterId.value,
+        provider: form.elements.provider.value, project: form.elements.project.value, syncLabels: String(form.elements.syncLabels.checked), syncState: String(form.elements.syncState.checked), archiveCards: String(form.elements.archiveCards.checked), createCards: String(form.elements.createCards.checked), releases: String(form.elements.releases.checked), people: String(form.elements.people.checked), filterId: form.elements.filterId.value,
         enabled: String(form.elements.enabled.checked) })
     }).then(function (response) {
       if (response.status !== 204) throw new Error('Could not save');

@@ -79,7 +79,7 @@ func (s *Server) methodSetListSyncSource(r *http.Request, u *User, args []json.R
 				if _, ok := value.(bool); !ok {
 					return nil, invalid
 				}
-			case "createCards", "archiveCards", "syncState":
+			case "createCards", "archiveCards", "syncState", "syncLabels":
 				if _, ok := value.(bool); !ok {
 					return nil, invalid
 				}
@@ -135,7 +135,7 @@ func (s *Server) methodSetListSyncSource(r *http.Request, u *User, args []json.R
 		if strings.ContainsAny(token+username, "\x00\r\n") || (token != "" && strings.TrimSpace(token) == "") || (username != "" && token == "") {
 			return nil, invalid
 		}
-		switch s.savePublicRepository(r, u, board, id, list.Revision, provider, project, filter, strconv.FormatBool(cfg["enabled"] != false), releases, people, cfg["createCards"] != false, cfg["archiveCards"] == true, cfg["syncState"] == true, token, username, true) {
+		switch s.savePublicRepository(r, u, board, id, list.Revision, provider, project, filter, strconv.FormatBool(cfg["enabled"] != false), releases, people, cfg["createCards"] != false, cfg["archiveCards"] == true, cfg["syncState"] == true, cfg["syncLabels"] == true, token, username, true) {
 		case http.StatusNoContent:
 			return map[string]bool{"ok": true}, nil
 		case http.StatusConflict:
@@ -243,10 +243,10 @@ func (s *Server) saveGitHubSync(w http.ResponseWriter, r *http.Request, u *User)
 		w.WriteHeader(http.StatusForbidden)
 		return
 	}
-	w.WriteHeader(s.savePublicRepository(r, u, b, r.PostFormValue("list"), r.PostFormValue("revision"), r.PostFormValue("provider"), r.PostFormValue("project"), r.PostFormValue("filterId"), r.PostFormValue("enabled"), r.PostFormValue("releases") == "true", r.PostFormValue("people") == "true", r.PostFormValue("createCards") != "false", r.PostFormValue("archiveCards") == "true", r.PostFormValue("syncState") == "true", "", "", false))
+	w.WriteHeader(s.savePublicRepository(r, u, b, r.PostFormValue("list"), r.PostFormValue("revision"), r.PostFormValue("provider"), r.PostFormValue("project"), r.PostFormValue("filterId"), r.PostFormValue("enabled"), r.PostFormValue("releases") == "true", r.PostFormValue("people") == "true", r.PostFormValue("createCards") != "false", r.PostFormValue("archiveCards") == "true", r.PostFormValue("syncState") == "true", r.PostFormValue("syncLabels") == "true", "", "", false))
 }
 
-func (s *Server) savePublicRepository(r *http.Request, u *User, b *Board, id, previous, name, targetProject, filterID, enabled string, releases, people, createCards, archiveCards, syncState bool, token, username string, method bool) int {
+func (s *Server) savePublicRepository(r *http.Request, u *User, b *Board, id, previous, name, targetProject, filterID, enabled string, releases, people, createCards, archiveCards, syncState, syncLabels bool, token, username string, method bool) int {
 	ctx := r.Context()
 	project := strings.ToLower(strings.TrimSpace(targetProject))
 	provider, origin := publicProvider(name)
@@ -339,7 +339,7 @@ func (s *Server) savePublicRepository(r *http.Request, u *User, b *Board, id, pr
 	revision := randomID()
 	source := bson.M{"type": provider, "url": origin, "projectKey": project,
 		"enabled": enabled == "true", "publicRepository": token == "", "createCards": createCards,
-		"archiveCards": archiveCards, "syncState": syncState, "fields": bson.A{"title", "description"}}
+		"archiveCards": archiveCards, "syncState": syncState, "syncLabels": syncLabels, "fields": bson.A{"title", "description"}}
 	if releases {
 		source["fields"] = bson.A{"title", "description", "releases"}
 	}
@@ -572,7 +572,7 @@ func (s *Server) importGitHubIssue(w http.ResponseWriter, r *http.Request, u *Us
 			match["title"] = eq(duplicate.Title)
 			result, err := cards.UpdateOne(ctx, match, bson.M{"$unset": bson.M{
 				"syncSourceKey": "", "syncExternalId": "", "syncSourceType": "", "syncLastSource": "",
-				"syncIssueState": "", "repositorySyncedMemberIds": "", "syncClosedByWeKan": "", "syncArchivedFromSourceAt": ""},
+				"syncLabelIds": "", "syncIssueState": "", "repositorySyncedMemberIds": "", "syncClosedByWeKan": "", "syncArchivedFromSourceAt": ""},
 				"$set": bson.M{"modifiedAt": time.Now().UTC()}})
 			if err != nil || result.MatchedCount != 1 {
 				w.WriteHeader(http.StatusConflict)
@@ -593,8 +593,34 @@ func (s *Server) importGitHubIssue(w http.ResponseWriter, r *http.Request, u *Us
 		w.WriteHeader(http.StatusNoContent)
 		return
 	}
+	mergeLabels := func(current, previous []string, set bson.M) (bool, error) {
+		raw := r.PostFormValue("issueLabels")
+		if !list.SyncSource.SyncLabels || raw == "" {
+			return false, nil
+		}
+		var names []string
+		if json.Unmarshal([]byte(raw), &names) != nil || names == nil || len(names) > 100 {
+			return false, fmt.Errorf("invalid labels")
+		}
+		for _, name := range names {
+			if strings.TrimSpace(name) == "" || len(name) > 200 || strings.IndexFunc(name, func(c rune) bool { return c < 32 }) >= 0 {
+				return false, fmt.Errorf("invalid label")
+			}
+		}
+		var wanted []string
+		for _, name := range names {
+			id, err := s.ensureBoardLabel(ctx, b, u, strings.TrimSpace(name))
+			if err != nil || id == "" {
+				return false, fmt.Errorf("cannot create label")
+			}
+			wanted = append(wanted, id)
+		}
+		return mergeRepositoryIDs(current, previous, wanted, true, set, "labelIds", "syncLabelIds"), nil
+	}
 	if count == 1 {
 		var card struct {
+			Labels        []string  `bson:"labelIds"`
+			OwnedLabels   []string  `bson:"syncLabelIds"`
 			IssueState    string    `bson:"syncIssueState"`
 			Archived      bool      `bson:"archived"`
 			ArchivedAt    time.Time `bson:"archivedAt"`
@@ -698,6 +724,13 @@ func (s *Server) importGitHubIssue(w http.ResponseWriter, r *http.Request, u *Us
 				}
 			}
 		}
+		if changed, err := mergeLabels(card.Labels, card.OwnedLabels, set); err != nil {
+			w.WriteHeader(http.StatusConflict)
+			return
+		} else if changed {
+			match["labelIds"] = card.Labels
+			match["syncLabelIds"] = card.OwnedLabels
+		}
 		if people != nil && people.merge(card.Members, card.Owned, set) {
 			match["members"] = card.Members
 			match["repositorySyncedMemberIds"] = card.Owned
@@ -747,6 +780,10 @@ func (s *Server) importGitHubIssue(w http.ResponseWriter, r *http.Request, u *Us
 		}
 		if people != nil {
 			people.merge(nil, nil, extra)
+		}
+		if _, err := mergeLabels(nil, nil, extra); err != nil {
+			w.WriteHeader(http.StatusConflict)
+			return
 		}
 		_, err = s.AddCardWith(ctx, b, u, id, lane, title, extra)
 		if err != nil {
@@ -881,17 +918,20 @@ func (s *Server) githubPeopleFor(r *http.Request, b *Board) (*githubPeople, erro
 
 // Only remove assignments this source added, and only on a complete lookup.
 func (p *githubPeople) merge(current, previous []string, set bson.M) bool {
+	return mergeRepositoryIDs(current, previous, p.wanted, p.complete, set, "members", "repositorySyncedMemberIds")
+}
+func mergeRepositoryIDs(current, previous, wanted []string, complete bool, set bson.M, field, ownedField string) bool {
 	members, owned := []string{}, []string{}
 	for _, id := range current {
 		if slices.Contains(previous, id) {
-			if p.complete && !slices.Contains(p.wanted, id) {
+			if complete && !slices.Contains(wanted, id) {
 				continue
 			}
 			owned = append(owned, id)
 		}
 		members = append(members, id)
 	}
-	for _, id := range p.wanted {
+	for _, id := range wanted {
 		if !slices.Contains(members, id) {
 			members = append(members, id)
 			owned = append(owned, id)
@@ -900,7 +940,7 @@ func (p *githubPeople) merge(current, previous []string, set bson.M) bool {
 	if slices.Equal(current, members) && slices.Equal(previous, owned) {
 		return false
 	}
-	set["members"], set["repositorySyncedMemberIds"] = members, owned
+	set[field], set[ownedField] = members, owned
 	return true
 }
 
