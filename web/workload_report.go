@@ -93,7 +93,10 @@ func workloadRows(cards []chartCard, lists []List, nameOf func(string) string, l
 		rows = append(rows, row)
 	}
 	slices.SortStableFunc(rows, func(a, b []any) int {
-		return cmp.Compare(b[1].(int), a[1].(int))
+		if total := cmp.Compare(b[1].(int), a[1].(int)); total != 0 {
+			return total
+		}
+		return cmp.Compare(a[0].(string), b[0].(string))
 	})
 	return headers, rows
 }
