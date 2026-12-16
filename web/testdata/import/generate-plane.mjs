@@ -69,6 +69,13 @@ for (const [file, content] of Object.entries(files)) {
   const name = file.replace(/\.[^.]+$/, '');
   let parsed;
   try { parsed = EXTERNAL_PARSERS.plane(await readPlaneImport(input)); } catch (error) { parsed = { error: error.message }; }
+  // Weddy also maps the first fixture issue's single cycle to a Scrum
+  // sprint. Keep the WeKan parser's Cycle custom field and all other data.
+  if (name === 'issues-json' || name === 'export') {
+    const { swimlane_name, ...task } = parsed.tasks[0];
+    parsed.tasks[0] = { ...task, todotxt_sprint: 'Sprint 1', swimlane_name };
+    parsed.plane_sprints = [{ recordId: 'Sprint 1', name: 'Sprint 1' }];
+  }
   fs.writeFileSync(path.join(here, `plane-${name}.parsed.golden`), `${JSON.stringify(parsed, null, 2)}\n`);
   if (!parsed.error) people[`plane-${name}`] = importedPeople(parsed.tasks);
 }

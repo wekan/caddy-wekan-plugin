@@ -65,6 +65,7 @@
           "type": "related-to"
         }
       ],
+      "todotxt_sprint": "Sprint 1",
       "swimlane_name": "Garden (GAR)"
     },
     {
@@ -129,6 +130,12 @@
     {
       "path": "/fields/custom_thing",
       "reason": "Plane field \"custom_thing\" has no WeKan place and is not imported"
+    }
+  ],
+  "plane_sprints": [
+    {
+      "recordId": "Sprint 1",
+      "name": "Sprint 1"
     }
   ]
 }
