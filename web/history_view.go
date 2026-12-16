@@ -213,21 +213,28 @@ func historySummary(lang, dateFormat string, row, content map[string]any) string
 			}
 			return name
 		}
-		previousNames := make(map[[2]string]string)
+		previousDocs := make(map[[2]string]map[string]any)
+		stateLabel := func(state string) string {
+			if key := "scrum-state-" + state; scrumLabels[key] {
+				return scrumLabel(lang, key)
+			}
+			return state
+		}
 		for _, record := range previousRecords {
 			entry, _ := record.(map[string]any)
 			snapshot, _ := entry["document"].(map[string]any)
 			if id, kind := docString(entry, "id"), docString(entry, "type"); id != "" && kind != "" {
-				previousNames[[2]string{kind, id}] = recordName(entry, snapshot)
+				previousDocs[[2]string{kind, id}] = snapshot
 			}
 		}
 		recs, _ := content["records"].([]any)
 		for _, x := range recs {
 			e, _ := x.(map[string]any)
 			doc, _ := e["document"].(map[string]any)
+			id, kind := docString(e, "id"), docString(e, "type")
+			prev := previousDocs[[2]string{kind, id}]
 			if doc == nil {
-				id, kind := docString(e, "id"), docString(e, "type")
-				name := orDefault(previousNames[[2]string{kind, id}], id)
+				name := orDefault(recordName(e, prev), id)
 				removed := tr(lang, "history-change-removed")
 				if name != "" {
 					removed = name + " — " + removed
@@ -238,8 +245,10 @@ func historySummary(lang, dateFormat string, row, content map[string]any) string
 			var bits []string
 			name := recordName(e, doc)
 			state := docString(doc, "state")
-			if key := "scrum-state-" + state; scrumLabels[key] {
-				state = scrumLabel(lang, key)
+			if before := docString(prev, "state"); before != "" && state != "" && before != state {
+				state = stateLabel(before) + " → " + stateLabel(state)
+			} else {
+				state = stateLabel(state)
 			}
 			for _, b := range []string{name, state} {
 				if b != "" {
