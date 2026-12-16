@@ -344,7 +344,10 @@ func distributionRows(cards []chartCard, labels []Label, lang string) ([]any, []
 		rows = append(rows, []any{name, group.open, group.done, share})
 	}
 	slices.SortStableFunc(rows, func(a, b []any) int {
-		return cmp.Compare(b[1].(int), a[1].(int))
+		if count := cmp.Compare(b[1].(int), a[1].(int)); count != 0 {
+			return count
+		}
+		return cmp.Compare(a[0].(string), b[0].(string))
 	})
 	return weeklyFlowHeaders(lang, msg("labels"), msg("open"), msg("done"), msg("report-share")), rows
 }
