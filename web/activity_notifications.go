@@ -269,7 +269,7 @@ func (s *Server) deliverIntentStatus(ctx context.Context, intentID string) (stri
 		}
 		dispatch := intent["dispatchUserId"]
 		removedCard, _ := intent["removedCardRecipients"].(map[string]any)
-		plan, err := s.activityPlan(ctx, activity, dispatch, bson.M(removedCard))
+		plan, saved, err := s.activityPlan(ctx, activity, dispatch, bson.M(removedCard))
 		if err != nil {
 			return err
 		}
@@ -279,12 +279,12 @@ func (s *Server) deliverIntentStatus(ctx context.Context, intentID string) (stri
 			uid := strOf(rec["userId"])
 			// Validate the full saved audience before making any deliveries.
 			if rec["tray"] == true {
-				if err := s.assertNotificationAccess(ctx, activity, uid, "Tray"); err != nil {
+				if err := s.assertNotificationAccess(ctx, activity, uid, "Tray", saved); err != nil {
 					return err
 				}
 			}
 			if rec["email"] != nil {
-				if err := s.assertNotificationAccess(ctx, activity, uid, "Email"); err != nil {
+				if err := s.assertNotificationAccess(ctx, activity, uid, "Email", saved); err != nil {
 					return err
 				}
 			}
@@ -358,7 +358,7 @@ func notificationActivityMuted(profile bson.M, activityType string) bool {
 }
 
 // notificationRecipientAccess checks whether the recipient can see an activity.
-func (s *Server) notificationRecipientAccess(ctx context.Context, activity map[string]any, userID string) error {
+func (s *Server) notificationRecipientAccess(ctx context.Context, activity map[string]any, userID string, checkWatch bool) error {
 	if !validID(userID) {
 		return errRecipientDenied
 	}
@@ -378,7 +378,13 @@ func (s *Server) notificationRecipientAccess(ctx context.Context, activity map[s
 	}
 	boardID := strOf(activity["boardId"])
 	if boardID != "" {
-		var b Board
+		var b struct {
+			Board    `bson:",inline"`
+			Watchers []struct {
+				UserID string `bson:"userId"`
+				Level  string `bson:"level"`
+			} `bson:"watchers"`
+		}
 		err = s.db.Collection("boards").FindOne(ctx, bson.M{"_id": eq(boardID)}).Decode(&b)
 		if errors.Is(err, mongo.ErrNoDocuments) || (err == nil && !b.MemberOf(userID)) {
 			return errRecipientDenied
@@ -389,6 +395,7 @@ func (s *Server) notificationRecipientAccess(ctx context.Context, activity map[s
 		var card struct {
 			BoardID   string   `bson:"boardId"`
 			Assignees []string `bson:"assignees"`
+			Watchers  []string `bson:"watchers"`
 			DeletedAt any      `bson:"deletedAt"`
 		}
 		hasCard := false
@@ -402,10 +409,8 @@ func (s *Server) notificationRecipientAccess(ctx context.Context, activity map[s
 				return errRecipientDenied
 			}
 		}
+		var l List
 		if id := strOf(activity["listId"]); id != "" {
-			var l struct {
-				BoardID string `bson:"boardId"`
-			}
 			err = s.db.Collection("lists").FindOne(ctx, bson.M{"_id": eq(id)}).Decode(&l)
 			if err != nil && !errors.Is(err, mongo.ErrNoDocuments) {
 				return err
@@ -413,6 +418,15 @@ func (s *Server) notificationRecipientAccess(ctx context.Context, activity map[s
 			if err == nil && l.BoardID != boardID {
 				return errRecipientDenied
 			}
+		}
+		if checkWatch && !slices.Contains(card.Watchers, userID) && !slices.Contains(l.Watchers, userID) &&
+			!slices.ContainsFunc(b.Watchers, func(w struct {
+				UserID string `bson:"userId"`
+				Level  string `bson:"level"`
+			}) bool {
+				return w.UserID == userID && (w.Level == "watching" || w.Level == "tracking")
+			}) {
+			return errRecipientDenied
 		}
 		if m := b.member(userID); m != nil && m.AssignedOnly() && (!hasCard || card.DeletedAt != nil || !slices.Contains(card.Assignees, userID)) {
 			return errRecipientDenied
@@ -422,8 +436,8 @@ func (s *Server) notificationRecipientAccess(ctx context.Context, activity map[s
 }
 
 // assertNotificationAccess checks the saved plan against current access and preferences.
-func (s *Server) assertNotificationAccess(ctx context.Context, activity map[string]any, userID, service string) error {
-	if err := s.notificationRecipientAccess(ctx, activity, userID); err != nil {
+func (s *Server) assertNotificationAccess(ctx context.Context, activity map[string]any, userID, service string, checkWatch bool) error {
+	if err := s.notificationRecipientAccess(ctx, activity, userID, checkWatch); err != nil {
 		return err
 	}
 	boardID := strOf(activity["boardId"])
@@ -435,7 +449,7 @@ func (s *Server) assertNotificationAccess(ctx context.Context, activity map[stri
 
 // activityPlan is the activity's frozen plan: the stored one, or - built once
 // - who is notified, in the drawer and by e-mail.
-func (s *Server) activityPlan(ctx context.Context, activity map[string]any, dispatch any, removedCard bson.M) (map[string]any, error) {
+func (s *Server) activityPlan(ctx context.Context, activity map[string]any, dispatch any, removedCard bson.M) (map[string]any, bool, error) {
 	activityID := strOf(activity["_id"])
 	pid := planIDFor(activityID)
 	plans := s.db.Collection("activityNotificationPlans")
@@ -455,17 +469,17 @@ func (s *Server) activityPlan(ctx context.Context, activity map[string]any, disp
 		return plan, nil
 	}
 	if plan, err := read(); plan != nil || err != nil {
-		return plan, err
+		return plan, true, err
 	}
 	actor, _ := dispatch.(string)
 	recipients := []any{}
 	for _, uid := range s.notificationRecipients(ctx, actor, bson.M(activity), removedCard) {
-		err := s.notificationRecipientAccess(ctx, activity, uid)
+		err := s.notificationRecipientAccess(ctx, activity, uid, false)
 		if errors.Is(err, errRecipientDenied) || errors.Is(err, errPreferenceChanged) {
 			continue
 		}
 		if err != nil {
-			return nil, err
+			return nil, false, err
 		}
 		var email any
 		if job := s.prepareEmailJob(ctx, uid, bson.M(activity)); job != nil {
@@ -478,7 +492,8 @@ func (s *Server) activityPlan(ctx context.Context, activity map[string]any, disp
 	plan := map[string]any{"version": 1, "activityId": activityID, "activityHash": sha256Hex(canonical(activity)),
 		"dispatchUserId": dispatch, "recipients": recipients}
 	_, _ = plans.InsertOne(ctx, bson.M{"_id": pid, "checksum": sha256Hex(canonical(plan)), "plan": plan}) // inserted, not a filter
-	return read()
+	storedPlan, err := read()
+	return storedPlan, false, err
 }
 
 // emailJobFromPlan is a plan's frozen e-mail job.
