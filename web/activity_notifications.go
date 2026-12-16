@@ -16,6 +16,8 @@ import (
 	"time"
 
 	"go.mongodb.org/mongo-driver/v2/bson"
+	"go.mongodb.org/mongo-driver/v2/mongo"
+
 	"go.mongodb.org/mongo-driver/v2/mongo/options"
 )
 
@@ -372,6 +374,14 @@ func (s *Server) activityPlan(ctx context.Context, activity map[string]any, disp
 	actor, _ := dispatch.(string)
 	recipients := []any{}
 	for _, uid := range s.notificationRecipients(ctx, actor, bson.M(activity), removedCard) {
+		var recipient User
+		err := s.db.Collection("users").FindOne(ctx, bson.M{"_id": eq(uid)}).Decode(&recipient)
+		if errors.Is(err, mongo.ErrNoDocuments) || recipient.LoginDisabled {
+			continue
+		}
+		if err != nil {
+			return nil, err
+		}
 		var email any
 		if job := s.prepareEmailJob(ctx, uid, bson.M(activity)); job != nil {
 			email = job
