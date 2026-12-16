@@ -10,6 +10,7 @@ import (
 	"math"
 	"net/http"
 	"net/url"
+	"slices"
 	"sort"
 	"strconv"
 	"strings"
@@ -318,6 +319,19 @@ func historySummary(lang, dateFormat string, row, content map[string]any) string
 					return strconv.Itoa(len(stringsOf(snapshot["followUpCardIds"])))
 				}
 				appendValues("scrum-follow-up-cards", followUps(prev), followUps(doc))
+				before, after := stringsOf(prev["followUpCardIds"]), stringsOf(doc["followUpCardIds"])
+				if len(before) == len(after) {
+					added := 0
+					for _, id := range after {
+						if !slices.Contains(before, id) {
+							added++
+						}
+					}
+					if added > 0 {
+						bits = append(bits, tr(lang, "added")+": "+strconv.Itoa(added),
+							tr(lang, "history-change-removed")+": "+strconv.Itoa(added))
+					}
+				}
 			}
 			if sc, ok := doc["scrum"]; ok && sc != nil {
 				if raw, err := json.Marshal(plain(sc)); err == nil {
