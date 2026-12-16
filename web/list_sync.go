@@ -87,11 +87,11 @@ func (s *Server) methodSetListSyncSource(r *http.Request, u *User, args []json.R
 					return nil, invalid
 				}
 			case "token":
-				if value != nil && value != "" {
+				if _, ok := value.(string); value != nil && !ok {
 					return nil, invalid
 				}
 			case "username":
-				if value != "" {
+				if _, ok := value.(string); !ok {
 					return nil, invalid
 				}
 			case "fields":
@@ -129,7 +129,12 @@ func (s *Server) methodSetListSyncSource(r *http.Request, u *User, args []json.R
 				return nil, invalid
 			}
 		}
-		switch s.savePublicRepository(r, u, board, id, list.Revision, provider, project, filter, strconv.FormatBool(cfg["enabled"] != false), releases, people, cfg["createCards"] != false, cfg["archiveCards"] == true) {
+		token, _ := cfg["token"].(string)
+		username, _ := cfg["username"].(string)
+		if strings.ContainsAny(token+username, "\x00\r\n") || (token != "" && strings.TrimSpace(token) == "") || (username != "" && token == "") {
+			return nil, invalid
+		}
+		switch s.savePublicRepository(r, u, board, id, list.Revision, provider, project, filter, strconv.FormatBool(cfg["enabled"] != false), releases, people, cfg["createCards"] != false, cfg["archiveCards"] == true, token, username, true) {
 		case http.StatusNoContent:
 			return map[string]bool{"ok": true}, nil
 		case http.StatusConflict:
@@ -204,10 +209,10 @@ func (s *Server) saveGitHubSync(w http.ResponseWriter, r *http.Request, u *User)
 		w.WriteHeader(http.StatusForbidden)
 		return
 	}
-	w.WriteHeader(s.savePublicRepository(r, u, b, r.PostFormValue("list"), r.PostFormValue("revision"), r.PostFormValue("provider"), r.PostFormValue("project"), r.PostFormValue("filterId"), r.PostFormValue("enabled"), r.PostFormValue("releases") == "true", r.PostFormValue("people") == "true", r.PostFormValue("createCards") != "false", r.PostFormValue("archiveCards") == "true"))
+	w.WriteHeader(s.savePublicRepository(r, u, b, r.PostFormValue("list"), r.PostFormValue("revision"), r.PostFormValue("provider"), r.PostFormValue("project"), r.PostFormValue("filterId"), r.PostFormValue("enabled"), r.PostFormValue("releases") == "true", r.PostFormValue("people") == "true", r.PostFormValue("createCards") != "false", r.PostFormValue("archiveCards") == "true", "", "", false))
 }
 
-func (s *Server) savePublicRepository(r *http.Request, u *User, b *Board, id, previous, name, targetProject, filterID, enabled string, releases, people, createCards, archiveCards bool) int {
+func (s *Server) savePublicRepository(r *http.Request, u *User, b *Board, id, previous, name, targetProject, filterID, enabled string, releases, people, createCards, archiveCards bool, token, username string, method bool) int {
 	ctx := r.Context()
 	project := strings.ToLower(strings.TrimSpace(targetProject))
 	provider, origin := publicProvider(name)
@@ -254,10 +259,25 @@ func (s *Server) savePublicRepository(r *http.Request, u *User, b *Board, id, pr
 		return http.StatusConflict
 	}
 	if list.Source != nil {
-		if previous == "" || list.Source["type"] != provider || list.Source["publicRepository"] != true {
+		private := list.Source["credentialedRepository"] == true
+		if previous == "" || list.Source["type"] != provider || (private && !method) || (!private && list.Source["publicRepository"] != true) {
 			return http.StatusConflict
 		}
-		filter["syncSource.publicRepository"] = true
+		if private {
+			filter["syncSource.credentialedRepository"] = true
+			if token == "" && list.Source["projectKey"] == project && list.Source["url"] == origin {
+				var old struct {
+					Token    string `bson:"token"`
+					Username string `bson:"username"`
+				}
+				if list.Lifetime == "" || s.db.Collection("listSyncCredentials").FindOne(ctx, bson.M{"_id": eq(previous), "configurationId": eq(previous), "listId": eq(id), "incarnation": eq(list.Lifetime), "sourceKey": eq(repositoryKey(provider, origin, project))}).Decode(&old) != nil || old.Token == "" {
+					return http.StatusConflict
+				}
+				token, username = old.Token, old.Username
+			}
+		} else {
+			filter["syncSource.publicRepository"] = true
+		}
 		filter["syncSource.type"] = provider
 	} else {
 		filter["syncSource"] = bson.M{"$exists": false}
@@ -277,7 +297,7 @@ func (s *Server) savePublicRepository(r *http.Request, u *User, b *Board, id, pr
 	}
 	revision := randomID()
 	source := bson.M{"type": provider, "url": origin, "projectKey": project,
-		"enabled": enabled == "true", "publicRepository": true, "createCards": createCards,
+		"enabled": enabled == "true", "publicRepository": token == "", "createCards": createCards,
 		"archiveCards": archiveCards, "fields": bson.A{"title", "description"}}
 	if releases {
 		source["fields"] = bson.A{"title", "description", "releases"}
@@ -290,7 +310,11 @@ func (s *Server) savePublicRepository(r *http.Request, u *User, b *Board, id, pr
 	}
 	credential := bson.M{"_id": revision, "configurationId": revision, "listId": id,
 		"generation": generation, "incarnation": list.Lifetime, "runAsUserId": u.ID,
-		"username": "", "sourceKey": repositoryKey(provider, origin, project)}
+		"username": username, "sourceKey": repositoryKey(provider, origin, project)}
+	if token != "" {
+		credential["token"] = token
+		source["credentialedRepository"] = true
+	}
 	credentials := s.db.Collection("listSyncCredentials")
 	if _, err := credentials.InsertOne(ctx, credential); err != nil {
 		return http.StatusInternalServerError
