@@ -790,6 +790,7 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
         customTopLeftCornerLogoHeight: form.elements.headerHeight.value,
         loginBackgroundColor: form.elements.loginBackground.value,
         customHelpLinkUrl: form.elements.helpLink.value,
+        legalNotice: form.elements.legalNotice.value.trim(),
         productName: form.elements.productName.value,
         customPrivateBoardDesc: form.elements.customPrivateBoardDesc.value.trim(),
         customPublicBoardDesc: form.elements.customPublicBoardDesc.value.trim(),

@@ -33,6 +33,7 @@ type siteDateFormat struct {
 	HideBoardActivities bool   `bson:"hideBoardActivitiesOnAllBoards"`
 	ProductName         string `bson:"productName"`
 	HelpURL             string `bson:"customHelpLinkUrl"`
+	LegalNoticeURL      string `bson:"legalNotice"`
 	LoginBackground     string `bson:"loginBackgroundColor"`
 	HeaderHeight        string `bson:"customTopLeftCornerLogoHeight"`
 	LoginLink           string `bson:"customLoginLogoLinkUrl"`
@@ -304,3 +305,5 @@ func (site siteDateFormat) LoginColors() (background, foreground string) {
 func (site siteDateFormat) CustomHelpLink() string { return externalPageLink(site.HelpURL) }
 
 func (site siteDateFormat) DisplayProductName() string { return orDefault(site.ProductName, "WeKan") }
+
+func (site siteDateFormat) LegalNoticeLink() string { return externalPageLink(site.LegalNoticeURL) }

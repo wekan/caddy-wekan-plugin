@@ -108,6 +108,9 @@
       | {{t $.L "custom-help-link-url"}}
       input(name="helpLink", value="{{.SiteDate.HelpURL}}")
     label
+      | {{t $.L "custom-legal-notice-link-url"}}
+      input(name="legalNotice", value="{{.SiteDate.LegalNoticeURL}}")
+    label
       | {{t $.L "custom-product-name"}}
       input(name="productName", value="{{.SiteDate.ProductName}}")
     fieldset
