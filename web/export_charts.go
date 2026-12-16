@@ -529,7 +529,13 @@ func (s *Server) dashboardRows(ctx context.Context, b *Board, cards []chartCard,
 				byKey[k].count++
 			}
 		}
-		sort.SliceStable(order, func(i, j int) bool { return byKey[order[i]].count > byKey[order[j]].count })
+		sort.SliceStable(order, func(i, j int) bool {
+			a, b := byKey[order[i]], byKey[order[j]]
+			if a.count != b.count {
+				return a.count > b.count
+			}
+			return a.label < b.label
+		})
 		total := max(len(cards), 1)
 		rows := [][]any{{title, ""}}
 		for _, k := range order {
