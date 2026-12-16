@@ -251,7 +251,7 @@ func (s *Server) chartRows(ctx context.Context, b *Board, key, lang string) ([]a
 		headers, rows := epicProgressRows(cards, lang)
 		return headers, rows, true
 	}
-	if isWeeklyFlow(key) {
+	if isWeeklyFlow(key) && key != "burndown" && key != "burnup" {
 		headers, rows := weeklyFlowRows(cards, now, key, lang)
 		return headers, rows, true
 	}

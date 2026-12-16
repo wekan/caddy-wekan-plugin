@@ -13,6 +13,8 @@ type weeklyFlowView struct {
 }
 
 var weeklyFlowViews = []weeklyFlowView{
+	{"burndown", "burndown", "board-view-burndown", "fa-line-chart", 1},
+	{"burnup", "burnup", "board-view-burnup", "fa-line-chart", 1},
 	{"dependency-map", "dependencyMap", "board-view-dependency-map", "fa-share-alt", 4},
 	{"workload", "workload", "board-view-workload", "fa-user-circle", 1},
 	{"time-in-list", "timeInList", "board-view-time-in-list", "fa-hourglass-o", 2},
