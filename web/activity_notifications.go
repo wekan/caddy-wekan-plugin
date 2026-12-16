@@ -467,7 +467,9 @@ func (s *Server) activityPlan(ctx context.Context, activity map[string]any, disp
 			return nil, errors.New("activity-notification-plan-compacted")
 		}
 		plan, _ := r["plan"].(map[string]any)
-		if plan == nil || strOf(r["checksum"]) != sha256Hex(canonical(plan)) || strOf(plan["activityId"]) != activityID {
+		if plan == nil || strOf(r["checksum"]) != sha256Hex(canonical(plan)) ||
+			strOf(plan["activityId"]) != activityID || strOf(plan["activityHash"]) != sha256Hex(canonical(activity)) ||
+			canonical(plan["dispatchUserId"]) != canonical(dispatch) {
 			return nil, errors.New("activity-notification-plan-invalid")
 		}
 		return plan, nil
