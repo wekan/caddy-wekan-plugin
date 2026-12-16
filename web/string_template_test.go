@@ -1048,3 +1048,18 @@ func TestTemplateRegexNestedOptionalSequence(t *testing.T) {
 		}
 	}
 }
+
+func TestTemplateRegexLazyAlternative(t *testing.T) {
+	for _, tc := range []struct{ input, pattern, want string }{
+		{"aaa!", "^(?:(?<left>a{3}|(?:b{2}|c{2})x)??){1200,10000}?!$", "[aaa]"},
+		{"bbx!", "^(?:(?<left>a{3}|(?:b{2}|c{2})x)??){1200,}?!$", "[bbx]"},
+		{"aaaccxbbx!", "^(?:(?<left>a{3}|(?:b{2}|c{2})x)??){1200,10000}?!$", "[bbx]"},
+		{"!", "^(?:(?<left>a{3}|(?:b{2}|c{2})x)??){1200,}?!$", "[]"},
+		{"ccc?", "^(?:(?<left>a{3}|(?:b{2}|c{2})x)??){1200,10000}?!$", "ccc?"},
+	} {
+		got, ok := templateRegexReplace(tc.input, tc.pattern, "", "[$<left>]")
+		if !ok || got != tc.want {
+			t.Errorf("%s %q: got %q (%t), want %q", tc.pattern, tc.input, got, ok, tc.want)
+		}
+	}
+}

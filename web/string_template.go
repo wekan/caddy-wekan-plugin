@@ -313,12 +313,11 @@ func expandTemplateBoundedGroup(pattern, subject, flags string) (string, []strin
 			}
 		}
 	}
-	if body.Op == syntax.OpQuest && (body.Flags&syntax.NonGreedy == 0 || (!open && match[1] == "?:")) {
+	if body.Op == syntax.OpQuest && (body.Flags&syntax.NonGreedy == 0 || ((!open || match[6] == "?") && match[1] == "?:")) {
 		if width := templateRegexMinimumWidth(body.Sub[0]); width > 0 {
-			// A greedy optional body tries consuming before empty. One
-			// required slot beyond the consuming bound preserves the
-			// final empty iteration and its cleared captures.
-			if match[6] == "?" && match[1] == "?:" && body.Flags&syntax.NonGreedy == 0 &&
+			// Keep one empty slot beyond the consuming bound. A lazy
+			// optional body can skip it before the final consuming match.
+			if match[6] == "?" && match[1] == "?:" &&
 				templateRegexIsUnanchored(body.Sub[0]) {
 				minimum = min(minimum, subjectLength/width+1)
 			}
