@@ -78,11 +78,11 @@ func (s *Server) methodSetListSyncSource(r *http.Request, u *User, args []json.R
 				if _, ok := value.(bool); !ok {
 					return nil, invalid
 				}
-			case "createCards":
+			case "createCards", "archiveCards":
 				if _, ok := value.(bool); !ok {
 					return nil, invalid
 				}
-			case "archiveCards", "issueDetails", "writeBack", "writeBackState":
+			case "issueDetails", "writeBack", "writeBackState":
 				if value != false {
 					return nil, invalid
 				}
@@ -129,7 +129,7 @@ func (s *Server) methodSetListSyncSource(r *http.Request, u *User, args []json.R
 				return nil, invalid
 			}
 		}
-		switch s.savePublicRepository(r, u, board, id, list.Revision, provider, project, filter, strconv.FormatBool(cfg["enabled"] != false), releases, people, cfg["createCards"] != false) {
+		switch s.savePublicRepository(r, u, board, id, list.Revision, provider, project, filter, strconv.FormatBool(cfg["enabled"] != false), releases, people, cfg["createCards"] != false, cfg["archiveCards"] == true) {
 		case http.StatusNoContent:
 			return map[string]bool{"ok": true}, nil
 		case http.StatusConflict:
@@ -203,10 +203,10 @@ func (s *Server) saveGitHubSync(w http.ResponseWriter, r *http.Request, u *User)
 		w.WriteHeader(http.StatusForbidden)
 		return
 	}
-	w.WriteHeader(s.savePublicRepository(r, u, b, r.PostFormValue("list"), r.PostFormValue("revision"), r.PostFormValue("provider"), r.PostFormValue("project"), r.PostFormValue("filterId"), r.PostFormValue("enabled"), r.PostFormValue("releases") == "true", r.PostFormValue("people") == "true", r.PostFormValue("createCards") != "false"))
+	w.WriteHeader(s.savePublicRepository(r, u, b, r.PostFormValue("list"), r.PostFormValue("revision"), r.PostFormValue("provider"), r.PostFormValue("project"), r.PostFormValue("filterId"), r.PostFormValue("enabled"), r.PostFormValue("releases") == "true", r.PostFormValue("people") == "true", r.PostFormValue("createCards") != "false", r.PostFormValue("archiveCards") == "true"))
 }
 
-func (s *Server) savePublicRepository(r *http.Request, u *User, b *Board, id, previous, name, targetProject, filterID, enabled string, releases, people, createCards bool) int {
+func (s *Server) savePublicRepository(r *http.Request, u *User, b *Board, id, previous, name, targetProject, filterID, enabled string, releases, people, createCards, archiveCards bool) int {
 	ctx := r.Context()
 	project := strings.ToLower(strings.TrimSpace(targetProject))
 	provider, origin := publicProvider(name)
@@ -273,7 +273,7 @@ func (s *Server) savePublicRepository(r *http.Request, u *User, b *Board, id, pr
 	revision := randomID()
 	source := bson.M{"type": provider, "url": origin, "projectKey": project,
 		"enabled": enabled == "true", "publicRepository": true, "createCards": createCards,
-		"archiveCards": false, "fields": bson.A{"title", "description"}}
+		"archiveCards": archiveCards, "fields": bson.A{"title", "description"}}
 	if releases {
 		source["fields"] = bson.A{"title", "description", "releases"}
 	}
@@ -374,6 +374,48 @@ func (s *Server) importGitHubIssue(w http.ResponseWriter, r *http.Request, u *Us
 	count, err := cards.CountDocuments(ctx, match)
 	if err != nil {
 		w.WriteHeader(http.StatusInternalServerError)
+		return
+	}
+	if r.PostFormValue("state") == "closed" {
+		if !list.SyncSource.ArchiveCards || count > 1 {
+			w.WriteHeader(http.StatusConflict)
+			return
+		}
+		if count == 0 {
+			w.WriteHeader(http.StatusNoContent)
+			return
+		}
+		match["syncSourceType"] = provider
+		match["deletedAt"] = nil
+		var linked Card
+		if cards.FindOne(ctx, match).Decode(&linked) != nil {
+			w.WriteHeader(http.StatusConflict)
+			return
+		}
+		if linked.Archived {
+			w.WriteHeader(http.StatusNoContent)
+			return
+		}
+		children, err := cards.CountDocuments(ctx, bson.M{"archived": bson.M{"$ne": true}, "$or": bson.A{bson.M{"parentId": eq(linked.ID)}, bson.M{"parentIds": eq(linked.ID)}}})
+		if err != nil || children != 0 {
+			w.WriteHeader(http.StatusConflict)
+			return
+		}
+		match["_id"] = eq(linked.ID)
+		match["archived"] = bson.M{"$ne": true}
+		now := time.Now().UTC()
+		result, err := s.cardsUpdateOne(ctx, u.ID, match, bson.M{"$set": bson.M{"archived": true, "archivedAt": now, "modifiedAt": now}})
+		if err != nil {
+			w.WriteHeader(http.StatusInternalServerError)
+			return
+		}
+		if result.MatchedCount != 1 {
+			w.WriteHeader(http.StatusConflict)
+			return
+		}
+		s.activity(ctx, u.ID, "archivedCard", bson.M{"boardId": b.ID, "cardId": linked.ID, "listId": id, "swimlaneId": linked.SwimlaneID})
+		s.hub.publishFrom(b.ID, "board-changed", r.Header.Get("X-Weddy-Page"))
+		w.WriteHeader(http.StatusNoContent)
 		return
 	}
 	link := "https://github.com/" + project + "/issues/" + number

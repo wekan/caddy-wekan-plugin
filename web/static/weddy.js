@@ -5768,6 +5768,8 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
       editor.dataset.enabled = settings.enabled;
       editor.elements.filterId.value = settings.filter || '';
       editor.elements.project.value = settings.project || '';
+      editor.dataset.archive = settings.archive || 'false';
+      editor.elements.archiveCards.checked = editor.dataset.archive === 'true';
       editor.dataset.create = settings.create || 'true';
       editor.elements.createCards.checked = editor.dataset.create === 'true';
       editor.dataset.people = settings.people || 'false';
@@ -5828,7 +5830,7 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
           if (issue.confidential !== false) return;
           issue.number = issue.iid;
           issue.body = issue.description;
-          issue.state = issue.state === 'opened' ? 'open' : 'closed';
+          if (issue.state === 'opened') issue.state = 'open';
           if (issue.milestone) issue.milestone.due_on = issue.milestone.due_date;
         }
         if (issue.pull_request) return;
@@ -5963,7 +5965,7 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
       while (pending.length && form.isConnected) {
         var issue = pending[0];
         trigger.value = (total - pending.length) + ' / ' + total + ' · #' + issue.number;
-        var emails = form.dataset.people === 'true' ? await repositoryAssigneeEmails(issue, profiles, form.elements.provider.value) : '';
+        var emails = issue.state !== 'closed' && form.dataset.people === 'true' ? await repositoryAssigneeEmails(issue, profiles, form.elements.provider.value) : '';
         if (!form.isConnected) return;
         var response = await fetch(form.action.replace(/github-sync$/, 'github-issue'), {
           method: 'POST', credentials: 'same-origin',
@@ -5977,7 +5979,7 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
                   ? issue.milestone.description.slice(0, 10000) : '',
                 milestoneDue: githubMilestoneDate(issue.milestone && issue.milestone.due_on),
                 milestoneClosed: githubMilestoneDate(issue.milestone && issue.milestone.closed_at),
-                number: issue.number, title: issue.title, body: issue.body || '' }, choices))
+                number: issue.number, state: issue.state, title: issue.title, body: issue.body || '' }, choices))
         });
         if (response.status === 409 && (response.headers.get('content-type') || '').includes('application/json')) {
           conflict = await response.json();
@@ -6024,14 +6026,16 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
         row.textContent = '#' + issue.number + ' ' + issue.title;
         output.appendChild(row);
         if (!form.dataset.revision || form.dataset.enabled !== 'true' || !form.elements.enabled.checked ||
+            String(form.elements.archiveCards.checked) !== form.dataset.archive ||
             String(form.elements.createCards.checked) !== form.dataset.create ||
             String(form.elements.people.checked) !== form.dataset.people ||
             String(form.elements.releases.checked) !== form.dataset.releases || form.elements.project.value !== form.dataset.project ||
-            form.elements.filterId.value !== form.dataset.filter || issue.state !== 'open') return;
+            form.elements.filterId.value !== form.dataset.filter ||
+            (issue.state !== 'open' && !(issue.state === 'closed' && form.dataset.archive === 'true'))) return;
         var add = document.createElement('input');
         add.type = 'button';
         add.className = 'js-import-github-issue';
-        add.value = output.dataset.import + ' #' + issue.number;
+        add.value = (issue.state === 'closed' ? output.dataset.archive : output.dataset.import) + ' #' + issue.number;
         pending.push(issue);
         add.addEventListener('click', function () { importGitHubIssues(form, [issue], add); });
         output.appendChild(add);
@@ -6040,7 +6044,11 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
         var bulk = document.createElement('input');
         bulk.type = 'button';
         bulk.className = 'js-import-github-all';
-        bulk.value = output.dataset.import + ' (' + pending.length + ')';
+        var closing = pending.filter(function (issue) { return issue.state === 'closed'; }).length;
+        bulk.value = closing ? output.dataset.archive + ' (' + closing + ')' : '';
+        if (closing < pending.length) {
+          bulk.value = output.dataset.import + ' (' + (pending.length - closing) + ')' + (closing ? ' · ' + bulk.value : '');
+        }
         bulk.addEventListener('click', function () { importGitHubIssues(form, pending, bulk); });
         output.prepend(bulk);
       }
@@ -6061,7 +6069,7 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     fetch(form.action, {
       method: 'POST', credentials: 'same-origin',
       body: new URLSearchParams({ list: form.dataset.list, revision: form.dataset.revision,
-        provider: form.elements.provider.value, project: form.elements.project.value, createCards: String(form.elements.createCards.checked), releases: String(form.elements.releases.checked), people: String(form.elements.people.checked), filterId: form.elements.filterId.value,
+        provider: form.elements.provider.value, project: form.elements.project.value, archiveCards: String(form.elements.archiveCards.checked), createCards: String(form.elements.createCards.checked), releases: String(form.elements.releases.checked), people: String(form.elements.people.checked), filterId: form.elements.filterId.value,
         enabled: String(form.elements.enabled.checked) })
     }).then(function (response) {
       if (response.status !== 204) throw new Error('Could not save');

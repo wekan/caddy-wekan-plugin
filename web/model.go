@@ -430,6 +430,7 @@ func (s *listSyncSummary) AllowsCreation() bool {
 }
 
 type listSyncSummary struct {
+	ArchiveCards     bool     `bson:"archiveCards,omitempty"`
 	CreateCards      *bool    `bson:"createCards,omitempty"`
 	Fields           []string `bson:"fields,omitempty"`
 	FilterID         string   `bson:"filterId,omitempty"`
