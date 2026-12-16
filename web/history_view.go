@@ -119,6 +119,10 @@ func historyViewLabel(lang string, row, content map[string]any) string {
 		if entity == "checklistItem" {
 			return tr(lang, "completed")
 		}
+	case "resetInterval":
+		if entity == "checklist" {
+			return tr(lang, "checklist-reset-interval")
+		}
 	case "hideCheckedChecklistItems", "hideAllChecklistItems", "showChecklistAtMinicard":
 		if entity == "checklist" {
 			return tr(lang, docString(content, "field"))
@@ -855,6 +859,11 @@ func (s *Server) renderHistory(w http.ResponseWriter, r *http.Request, u *User, 
 			}
 			before, _ := row["previousContent"].(map[string]any)
 			summary = nameOf(before) + " → " + nameOf(content)
+		}
+		if docString(row, "entityType") == "checklist" && docString(content, "field") == "resetInterval" {
+			before, _ := row["previousContent"].(map[string]any)
+			summary = tr(lang, "checklist-reset-interval-"+docString(before, "value")) + " → " +
+				tr(lang, "checklist-reset-interval-"+docString(content, "value"))
 		}
 		if docString(row, "entityType") == "checklist" && docString(content, "field") == "checklistCard" {
 			boardID := docString(row, "boardId")

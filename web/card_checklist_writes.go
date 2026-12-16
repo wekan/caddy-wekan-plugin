@@ -775,7 +775,7 @@ func (s *Server) checklistResetIntervalPage(w http.ResponseWriter, r *http.Reque
 	}
 	filter := bson.M{"_id": eq(docString(checklist, "_id")), "cardId": eq(card.ID), "resetInterval": bson.M{"$ne": interval}}
 	update := bson.M{"$set": bson.M{"resetInterval": interval, "modifiedAt": time.Now().UTC()}}
-	if _, err := s.db.Collection("checklists").UpdateOne(r.Context(), filter, update); err != nil {
+	if _, err := s.entityUpdateOne(r.Context(), u.ID, "checklist", filter, update); err != nil {
 		http.Error(w, err.Error(), http.StatusInternalServerError)
 		return
 	}

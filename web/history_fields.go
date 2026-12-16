@@ -32,7 +32,7 @@ var historyFieldGroups = map[string]map[string]string{
 		"color": "title", "showListOnMinicard": "title", "vote": "customFields", "poker": "customFields", "archived": "lifecycle", "deletedAt": "lifecycle"},
 	"list":          {"title": "title", "color": "title", "wipLimit": "title", "archived": "lifecycle", "deletedAt": "lifecycle"},
 	"swimlane":      {"title": "title", "color": "title", "archived": "lifecycle", "deletedAt": "lifecycle"},
-	"checklist":     {"title": "checklists", "dueAt": "checklists", "hideCheckedChecklistItems": "checklists", "hideAllChecklistItems": "checklists", "showChecklistAtMinicard": "checklists"},
+	"checklist":     {"resetInterval": "checklists", "title": "checklists", "dueAt": "checklists", "hideCheckedChecklistItems": "checklists", "hideAllChecklistItems": "checklists", "showChecklistAtMinicard": "checklists"},
 	"checklistItem": {"title": "checklists", "assigneeId": "checklists", "dueAt": "checklists", "isFinished": "checklists", "sort": "checklists"},
 	"comment":       {"text": "comments"},
 	"attachment":    {"name": "attachments"},
@@ -285,6 +285,11 @@ func diffHistoryFields(entity string, before, after map[string]any, fields []str
 				a, ha = false, true
 			}
 		}
+		if entity == "checklist" && f == "resetInterval" {
+			if interval, _ := b.(string); !validChecklistResetInterval(interval) {
+				b, hb = "none", true
+			}
+		}
 		b, a = plain(b), plain(a)
 		if !historyChanged(b, hb, a, ha) {
 			continue
@@ -461,7 +466,7 @@ func historySelector(filter bson.M) (bson.M, error) {
 	// Build the selector from fixed keys. A caller supplies only the operands.
 	for _, key := range [...]string{
 		"_id", "boardId", "listId", "swimlaneId", "cardId", "checklistId", "deletedAt", "archived",
-		"type", "text", "title", "isFinished", "archiveCascadePending", "parentId", "parentIds.1", "flow.blocked",
+		"type", "text", "title", "isFinished", "archiveCascadePending", "parentId", "parentIds.1", "flow.blocked", "resetInterval",
 	} {
 		value, exists := filter[key]
 		if !exists {
