@@ -1878,7 +1878,7 @@ func (s *Server) boardPage(w http.ResponseWriter, r *http.Request, u *User) {
 			return
 		}
 		headers, rows, ok := s.chartRows(r.Context(), b, report.key, lang)
-		if report.key == "agingWip" {
+		if report.key == "agingWip" || report.key == "processBehavior" {
 			var err error
 			headers, rows, err = s.flowAnalyticsRows(r.Context(), b, report.key, nil, time.Now().UTC(), lang)
 			ok = err == nil
@@ -1888,7 +1888,7 @@ func (s *Server) boardPage(w http.ResponseWriter, r *http.Request, u *User) {
 			return
 		}
 		current = report.slug
-		if report.key == "leadTime" || report.key == "cycleTime" || report.key == "controlChart" {
+		if report.key == "leadTime" || report.key == "cycleTime" || report.key == "controlChart" || report.key == "processBehavior" {
 			for _, row := range rows {
 				row[1] = row[1].(time.Time).UTC().Format("2006-01-02T15:04:05.000Z")
 			}
