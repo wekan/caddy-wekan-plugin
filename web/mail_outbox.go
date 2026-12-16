@@ -126,6 +126,7 @@ func (s *Server) drainEmail(ctx context.Context) {
 	if _, err := s.mailSettings(ctx, "localhost"); err != nil {
 		return // no mail server: the jobs wait for one
 	}
+	s.drainRuleMail(ctx)
 	s.migrateEmailBuffers(ctx)
 	cur, err := s.db.Collection("notificationEmailJobs").Find(ctx, bson.M{"state": "pending", "nextAttemptAt": bson.M{"$lte": time.Now().UTC()}},
 		options.Find().SetProjection(bson.M{"userId": 1}).SetSort(bson.D{{Key: "nextAttemptAt", Value: 1}, {Key: "_id", Value: 1}}).SetLimit(1000))

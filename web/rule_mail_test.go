@@ -601,3 +601,29 @@ func TestRuleSendEmailLinkedBoard(t *testing.T) {
 		t.Errorf("negative: not a card its user may not read: %q", m)
 	}
 }
+
+func TestQueuedRuleMail(t *testing.T) {
+	sink := newSMTPSink(t)
+	t.Setenv("MAIL_URL", "smtp://"+sink.ln.Addr().String())
+	w := newTestWeKan(t)
+	ctx := context.Background()
+	jobs := w.db.Collection("ruleEmailJobs")
+	_, err := jobs.InsertOne(ctx, bson.M{"_id": "test-rule-mail", "to": "external@example.invalid",
+		"subject": "Queued rule mail", "text": "Rule body", "state": "pending", "attempts": 0,
+		"nextAttemptAt": time.Now().UTC().Add(-time.Minute)})
+	if err != nil {
+		t.Fatal(err)
+	}
+	w.s.drainRuleMail(ctx)
+	w.s.drainRuleMail(ctx)
+	if messages := sink.messages(); len(messages) != 1 || !strings.Contains(messages[0], "Rule body") {
+		t.Fatalf("expected one queued rule email, got %v", messages)
+	}
+	var job bson.M
+	if err := jobs.FindOne(ctx, bson.M{"_id": "test-rule-mail"}).Decode(&job); err != nil {
+		t.Fatal(err)
+	}
+	if job["state"] != "sent" || job["text"] != nil || job["to"] != nil {
+		t.Fatalf("expected a sent receipt without delivery payload, got %v", job)
+	}
+}
