@@ -340,11 +340,22 @@ func historySummary(lang, dateFormat string, row, content map[string]any) string
 					}
 				}
 			}
-			if kind == "card" {
+			if kind == "card" || kind == "list" || kind == "swimlane" {
 				// Read both snapshots so later board edits cannot change the summary.
 				value := func(snapshot map[string]any, field string) string {
 					meta, _ := snapshot["scrum"].(map[string]any)
 					switch field {
+					case "category":
+						switch docString(meta, field) {
+						case "backlog":
+							return tr(lang, "scrum-category-backlog")
+						case "todo":
+							return tr(lang, "scrum-category-todo")
+						case "doing":
+							return tr(lang, "scrum-category-doing")
+						case "done":
+							return tr(lang, "scrum-category-done")
+						}
 					case "releaseIds":
 						return strings.Join(cardReleaseIds(meta), ", ")
 					case "pastSprintIds":
@@ -357,8 +368,20 @@ func historySummary(lang, dateFormat string, row, content map[string]any) string
 					}
 					return docString(meta, field)
 				}
-				for _, def := range scrumFieldDefs["card"] {
-					appendValues(def[2], value(prev, def[1]), value(doc, def[1]))
+				appendMetadata := func(field, label string) {
+					appendValues(label, value(prev, field), value(doc, field))
+				}
+				switch kind {
+				case "list":
+					appendMetadata("category", msg("scrum-list-category"))
+				case "swimlane":
+					appendMetadata("purpose", msg("scrum-swimlane-purpose"))
+					appendMetadata("sprintId", msg("scrum-sprint"))
+					appendMetadata("releaseId", msg("scrum-release"))
+				case "card":
+					for _, def := range scrumFieldDefs["card"] {
+						appendMetadata(def[1], def[2])
+					}
 				}
 			} else if sc, ok := doc["scrum"]; ok && sc != nil {
 				if raw, err := json.Marshal(plain(sc)); err == nil {
