@@ -1015,3 +1015,19 @@ func TestTemplateRegexLazyOptionalSequence(t *testing.T) {
 		}
 	}
 }
+
+func TestTemplateRegexAssertionSequence(t *testing.T) {
+	for _, tc := range []struct{ input, pattern, want string }{
+		{"aaabbbb!", "^(?:^(?<left>a{3})?(?<right>b{4})?){1200,10000}?!$", "[aaa/bbbb]"},
+		{"bbbbaaa!", "^(?:^(?<left>a{3})?(?<right>b{4})?){1200,}?!$", "bbbbaaa!"},
+		{"aaabbbb!", "^(?:\\b(?<left>a{3})??(?<right>b{4})?){1200,10000}?!$", "[aaa/bbbb]"},
+		{"aaa!", "^(?:(?<left>a{3})?\\b(?<right>b{4})?){1200,}?!$", "[/]"},
+		{"aaabbbb!", "^(?:(?<left>a{3})?(?<right>\\Bb{4})??){1200,10000}?!$", "[/bbbb]"},
+		{"aaabbbb?", "^(?:(?<left>^a{3})?(?<right>b{4})?){1200,}?!$", "aaabbbb?"},
+	} {
+		got, ok := templateRegexReplace(tc.input, tc.pattern, "", "[$<left>/$<right>]")
+		if !ok || got != tc.want {
+			t.Errorf("%s %q: got %q (%t), want %q", tc.pattern, tc.input, got, ok, tc.want)
+		}
+	}
+}

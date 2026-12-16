@@ -297,7 +297,14 @@ func expandTemplateBoundedGroup(pattern, subject, flags string) (string, []strin
 	sequence := match[1] == "?:" && match[6] == "?" && body.Op == syntax.OpConcat
 	if sequence {
 		for _, term := range body.Sub {
-			if term.Op != syntax.OpQuest || templateRegexMinimumWidth(term.Sub[0]) == 0 || !templateRegexIsUnanchored(term.Sub[0]) {
+			// A zero-width assertion has the same result at every copy
+			// of an empty iteration. Leave it in the expanded pattern.
+			switch term.Op {
+			case syntax.OpBeginLine, syntax.OpEndLine, syntax.OpBeginText, syntax.OpEndText,
+				syntax.OpWordBoundary, syntax.OpNoWordBoundary:
+				continue
+			}
+			if term.Op != syntax.OpQuest || templateRegexMinimumWidth(term.Sub[0]) == 0 {
 				sequence = false
 				break
 			}
