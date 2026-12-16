@@ -1,6 +1,7 @@
 package web
 
 import (
+	"context"
 	"crypto/sha256"
 	"encoding/json"
 	"fmt"
@@ -162,15 +163,48 @@ func (s *Server) disconnectListSync(r *http.Request, boardID, id, revision strin
 	filter := bson.M{"_id": eq(id), "boardId": eq(boardID), "syncRevision": eq(revision),
 		"archived": bson.M{"$ne": true}, "syncSource.type": bson.M{"$exists": true}}
 	change := bson.M{"$unset": bson.M{"syncSource": ""}, "$set": bson.M{"syncRevision": randomID()}}
-	result, err := s.db.Collection("lists").UpdateOne(r.Context(), filter, change)
+	var before bson.M
+	lists := s.db.Collection("lists")
+	err := lists.FindOne(r.Context(), filter, options.FindOne().SetProjection(bson.M{"syncCredentialIncarnation": 1})).Decode(&before)
+	if err == mongo.ErrNoDocuments {
+		return &methodError{"sync-config-changed", "List sync configuration changed"}
+	}
+	if err != nil {
+		return err
+	}
+	lifetime, exists := before["syncCredentialIncarnation"]
+	value, ok := lifetime.(string)
+	if exists {
+		if !ok || value == "" {
+			return &methodError{"sync-config-changed", "Invalid list lifetime"}
+		}
+		filter["syncCredentialIncarnation"] = eq(value)
+	} else {
+		filter["syncCredentialIncarnation"] = bson.M{"$exists": false}
+	}
+	result, err := lists.UpdateOne(r.Context(), filter, change)
 	if err != nil {
 		return err
 	}
 	if result.MatchedCount != 1 {
 		return &methodError{"sync-config-changed", "List sync configuration changed"}
 	}
+	s.removePreviousCredential(r.Context(), id, revision, value)
 	s.hub.publishFrom(boardID, "board-changed", r.Header.Get("X-Weddy-Page"))
 	return nil
+}
+
+// Never delete by list ID alone. Another writer may already have staged
+// the next version. A failed cleanup must not undo an acknowledged save.
+func (s *Server) removePreviousCredential(ctx context.Context, id, revision, lifetime string) {
+	if revision == "" {
+		return
+	}
+	selector := bson.M{"_id": eq(revision), "configurationId": eq(revision), "listId": eq(id), "incarnation": bson.M{"$exists": false}}
+	if lifetime != "" {
+		selector["incarnation"] = eq(lifetime)
+	}
+	_, _ = s.db.Collection("listSyncCredentials").DeleteOne(ctx, selector)
 }
 
 var gitlabSyncTarget = regexp.MustCompile(`^([1-9][0-9]{0,19}|(?:[a-z0-9_][a-z0-9_.-]*/)+[a-z0-9_][a-z0-9_.-]*)(?:@([1-9][0-9]{0,15}))?$`)
@@ -282,6 +316,7 @@ func (s *Server) savePublicRepository(r *http.Request, u *User, b *Board, id, pr
 	} else {
 		filter["syncSource"] = bson.M{"$exists": false}
 	}
+	oldLifetime := list.Lifetime
 	if list.Lifetime == "" {
 		filter["syncCredentialIncarnation"] = bson.M{"$exists": false}
 		list.Lifetime = randomID()
@@ -326,8 +361,11 @@ func (s *Server) savePublicRepository(r *http.Request, u *User, b *Board, id, pr
 		return http.StatusInternalServerError
 	}
 	if result.MatchedCount != 1 {
-		_, _ = credentials.DeleteOne(ctx, bson.M{"_id": eq(revision)})
+		s.removePreviousCredential(ctx, id, revision, list.Lifetime)
 		return http.StatusConflict
+	}
+	if list.Source != nil {
+		s.removePreviousCredential(ctx, id, previous, oldLifetime)
 	}
 	s.hub.publishFrom(b.ID, "board-changed", r.Header.Get("X-Weddy-Page"))
 	return http.StatusNoContent
