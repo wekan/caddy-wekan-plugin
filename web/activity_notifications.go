@@ -447,6 +447,35 @@ func (s *Server) assertNotificationAccess(ctx context.Context, activity map[stri
 	return nil
 }
 
+// validSavedPlanRecipients accepts version-one rows, including older tray rows
+// that omit the email field.
+func validSavedPlanRecipients(value any) bool {
+	recipients, ok := value.([]any)
+	if !ok || len(recipients) > 10000 {
+		return false
+	}
+	seen := make(map[string]bool, len(recipients))
+	for _, value := range recipients {
+		row, ok := value.(map[string]any)
+		if !ok {
+			return false
+		}
+		id := strOf(row["userId"])
+		_, tray := row["tray"].(bool)
+		if !validID(id) || seen[id] || !tray {
+			return false
+		}
+		seen[id] = true
+		if row["email"] != nil {
+			job, ok := row["email"].(map[string]any)
+			if !ok || strOf(job["userId"]) != id {
+				return false
+			}
+		}
+	}
+	return true
+}
+
 // activityPlan is the activity's frozen plan: the stored one, or - built once
 // - who is notified, in the drawer and by e-mail.
 func (s *Server) activityPlan(ctx context.Context, activity map[string]any, dispatch any, removedCard bson.M) (map[string]any, bool, error) {
@@ -467,7 +496,8 @@ func (s *Server) activityPlan(ctx context.Context, activity map[string]any, disp
 			return nil, errors.New("activity-notification-plan-compacted")
 		}
 		plan, _ := r["plan"].(map[string]any)
-		if plan == nil || strOf(r["checksum"]) != sha256Hex(canonical(plan)) ||
+		if plan == nil || canonical(plan["version"]) != "1" || !validSavedPlanRecipients(plan["recipients"]) ||
+			strOf(r["checksum"]) != sha256Hex(canonical(plan)) ||
 			strOf(plan["activityId"]) != activityID || strOf(plan["activityHash"]) != sha256Hex(canonical(activity)) ||
 			canonical(plan["dispatchUserId"]) != canonical(dispatch) {
 			return nil, errors.New("activity-notification-plan-invalid")
