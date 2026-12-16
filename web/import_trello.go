@@ -444,7 +444,7 @@ func (s *Server) importTrelloPage(w http.ResponseWriter, r *http.Request, u *Use
 	if r.FormValue("skipMapping") == "1" {
 		mode, selected = "placeholder", nil
 	}
-	created, status := s.saveTrelloBoards(r, u, boards, mode, selected)
+	created, status := s.saveTrelloBoards(r, u, boards, mode, selected, r.FormValue("scrumSelection") == "1" && r.FormValue("includeScrum") != "1")
 	if status != http.StatusOK {
 		fail(status)
 		return
@@ -466,7 +466,7 @@ func (s *Server) importTrelloPage(w http.ResponseWriter, r *http.Request, u *Use
 	http.Redirect(w, r, "/b/"+created[0]+"/"+slugify(str(boards[0].doc, "title")), http.StatusSeeOther)
 }
 
-func (s *Server) saveTrelloBoards(r *http.Request, u *User, boards []trelloArchiveBoard, mode string, selected map[string]string) ([]string, int) {
+func (s *Server) saveTrelloBoards(r *http.Request, u *User, boards []trelloArchiveBoard, mode string, selected map[string]string, omitPlanning bool) ([]string, int) {
 	validated := map[string]bool{}
 	for _, username := range selected {
 		if validated[username] {
@@ -495,7 +495,7 @@ func (s *Server) saveTrelloBoards(r *http.Request, u *User, boards []trelloArchi
 		for _, id := range made {
 			placeholders = append(placeholders, id)
 		}
-		id, err := s.importBoardWith(r, u, board.doc, mapping, importOptions{Files: board.files, InactiveMembers: true, TrelloPlanning: true})
+		id, err := s.importBoardWith(r, u, board.doc, mapping, importOptions{Files: board.files, InactiveMembers: true, TrelloPlanning: true, OmitTrelloPlanning: omitPlanning})
 		if err != nil {
 			for _, previous := range created {
 				s.deleteBoardData(context.WithoutCancel(r.Context()), previous)
@@ -553,7 +553,7 @@ func (s *Server) importTrelloHTTP(w http.ResponseWriter, r *http.Request, u *Use
 	if payload.MembersMode == "" {
 		mode = "map"
 	}
-	ids, status := s.saveTrelloBoards(r, u, boards, mode, payload.MembersMapping)
+	ids, status := s.saveTrelloBoards(r, u, boards, mode, payload.MembersMapping, r.URL.Query().Get("omitScrum") == "1")
 	if status != http.StatusOK {
 		apiError(w, status, errTrelloDocument.Error())
 		return

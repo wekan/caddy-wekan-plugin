@@ -189,11 +189,12 @@ func (s *Server) ImportBoard(r *http.Request, u *User, export map[string]any, ma
 // one; Files, where an attachment's bytes are when the export does not carry
 // them (a .zip import).
 type importOptions struct {
-	Into            *Board
-	Files           func(attachment bson.M) io.ReadCloser
-	Counts          map[string]int // what was imported, by collection, when given
-	InactiveMembers bool
-	TrelloPlanning  bool
+	Into               *Board
+	Files              func(attachment bson.M) io.ReadCloser
+	Counts             map[string]int // what was imported, by collection, when given
+	InactiveMembers    bool
+	TrelloPlanning     bool
+	OmitTrelloPlanning bool
 }
 
 func (s *Server) importBoardWith(r *http.Request, u *User, export map[string]any, mapping map[string]string, opts importOptions) (string, error) {
@@ -450,37 +451,39 @@ func (s *Server) importBoardWith(r *http.Request, u *User, export map[string]any
 			}
 			card["description"] = strings.Join(kept, "\n")
 		}
-		doc := jsObject{}
-		planning.addTo(&doc, "trello")
-		imp := generalImport{s: s, ctx: ctx, u: u, source: "trello", now: time.Now()}
-		if err := imp.importExternalSprints(boardID, doc); err != nil {
-			return fail(err)
-		}
-		if err := imp.importExternalReleases(boardID, doc); err != nil {
-			return fail(err)
-		}
-		for index, card := range exportCards {
-			task := assignments[index]
-			delete(card, "scrum")
-			scrum := bson.M{}
-			if id := imp.sprints[strOf(jsGet(task, "todotxt_sprint"))]; id != "" {
-				scrum["sprintId"] = id
+		if !opts.OmitTrelloPlanning {
+			doc := jsObject{}
+			planning.addTo(&doc, "trello")
+			imp := generalImport{s: s, ctx: ctx, u: u, source: "trello", now: time.Now()}
+			if err := imp.importExternalSprints(boardID, doc); err != nil {
+				return fail(err)
 			}
-			names, _ := jsGet(task, "todotxt_releases").([]string)
-			var ids []string
-			for _, name := range names {
-				if id := imp.releases[name]; id != "" {
-					ids = append(ids, id)
+			if err := imp.importExternalReleases(boardID, doc); err != nil {
+				return fail(err)
+			}
+			for index, card := range exportCards {
+				task := assignments[index]
+				delete(card, "scrum")
+				scrum := bson.M{}
+				if id := imp.sprints[strOf(jsGet(task, "todotxt_sprint"))]; id != "" {
+					scrum["sprintId"] = id
 				}
-			}
-			if len(ids) > 0 {
-				scrum["releaseId"] = ids[0]
-			}
-			if len(ids) > 1 {
-				scrum["releaseIds"] = ids
-			}
-			if len(scrum) > 0 {
-				card["scrum"] = scrum
+				names, _ := jsGet(task, "todotxt_releases").([]string)
+				var ids []string
+				for _, name := range names {
+					if id := imp.releases[name]; id != "" {
+						ids = append(ids, id)
+					}
+				}
+				if len(ids) > 0 {
+					scrum["releaseId"] = ids[0]
+				}
+				if len(ids) > 1 {
+					scrum["releaseIds"] = ids
+				}
+				if len(scrum) > 0 {
+					card["scrum"] = scrum
+				}
 			}
 		}
 	}
@@ -511,7 +514,7 @@ func (s *Server) importBoardWith(r *http.Request, u *User, export map[string]any
 			listID = fallbackList
 		}
 		c["_id"], c["boardId"], c["listId"] = cards[str(c, "_id")], boardID, listID
-		if !opts.TrelloPlanning {
+		if !opts.TrelloPlanning || opts.OmitTrelloPlanning {
 			delete(c, "scrum")
 		}
 		delete(c, "scrumRevision")
