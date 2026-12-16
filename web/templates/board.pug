@@ -1670,6 +1670,9 @@
         label
           input.js-list-sync-enabled(type="checkbox", disabled)
           | {{t $.L "list-sync-enabled"}}
+        if .IsBoardAdmin
+          button.js-list-sync-clear.negate(type="button", data-url="/b/{{.Board.ID}}/lists/stop-sync") {{t $.L "list-sync-clear"}}
+          p.js-list-sync-error(role="alert", hidden) {{t $.L "error"}}
     template.js-pop-over-template(data-pop="list-menu", data-popup="listActionPopup", data-title="{{t $.L `listActionPopup-title`}}")
       ul.pop-over-list
         li
@@ -2439,7 +2442,7 @@
                       a.js-add-list-here.list-header-add-list(href="#", data-list="{{.ID}}", data-swimlane="{{.Lane}}", title="{{t $.L `add-list`}}", aria-label="{{t $.L `add-list`}}")
                         i.fa.fa-plus-square-o
                       if .SyncSource
-                        span.js-sync-source(hidden, data-type="{{.SyncSource.Type}}", data-project="{{.SyncSource.ProjectKey}}", data-enabled="{{if .SyncSource.Enabled}}{{.SyncSource.Enabled}}{{end}}")
+                        span.js-sync-source(hidden, data-revision="{{.SyncRevision}}", data-type="{{.SyncSource.Type}}", data-project="{{.SyncSource.ProjectKey}}", data-enabled="{{if .SyncSource.Enabled}}{{.SyncSource.Enabled}}{{end}}")
                       a.js-open-list-menu(href="#", data-list="{{.ID}}", data-swimlane="{{.Lane}}", title="{{t $.L `listActionPopup-title`}}", aria-label="{{t $.L `listActionPopup-title`}}") ☰
                   .list-body.js-minicards(data-list="{{.ID}}", data-swimlane="{{.Lane}}")
                     each c in .Cards

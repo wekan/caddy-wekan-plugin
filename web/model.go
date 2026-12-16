@@ -434,7 +434,8 @@ type listSyncSummary struct {
 // List is a document of the lists collection. SwimlaneID is set for a list of
 // one swimlane, and empty for a list every swimlane shows.
 type List struct {
-	SyncSource *listSyncSummary `bson:"syncSource,omitempty" json:"-"`
+	SyncRevision string           `bson:"syncRevision,omitempty" json:"-"`
+	SyncSource   *listSyncSummary `bson:"syncSource,omitempty" json:"-"`
 	// Each new list gets its own lifetime for List Sync credentials.
 	SyncCredentialIncarnation string `bson:"syncCredentialIncarnation,omitempty" json:"-"`
 

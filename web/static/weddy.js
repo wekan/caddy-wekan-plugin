@@ -5759,6 +5759,26 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     summary.querySelector('.js-list-sync-type').textContent = settings.type;
     summary.querySelector('.js-list-sync-project-key').textContent = settings.project;
     summary.querySelector('.js-list-sync-enabled').checked = settings.enabled !== 'false';
+    var stop = summary.querySelector('.js-list-sync-clear');
+    if (!stop) return;
+    stop.hidden = !settings.revision;
+    stop.dataset.list = menuList.dataset.list;
+    stop.dataset.revision = settings.revision;
+  });
+  up.on('click', '.js-pop-over .js-list-sync-clear', function (event, button) {
+    event.preventDefault();
+    if (button.disabled || !window.confirm(button.textContent + '?')) return;
+    button.disabled = true;
+    fetch(button.dataset.url, {
+      method: 'POST', credentials: 'same-origin',
+      body: new URLSearchParams({ list: button.dataset.list, revision: button.dataset.revision })
+    }).then(function (response) {
+      if (response.status !== 204) throw new Error('List Sync changed');
+      window.location.reload();
+    }).catch(function () {
+      button.disabled = false;
+      button.parentNode.querySelector('.js-list-sync-error').hidden = false;
+    });
   });
   up.on('click', '.js-open-list-menu', function (event, el) {
     event.preventDefault();
