@@ -2912,6 +2912,7 @@
               "type": "related-to"
             }
           ],
+          "todotxt_sprint": "Sprint 1",
           "swimlane_name": "Default"
         },
         {
@@ -2978,6 +2979,12 @@
           "path": "/fields/custom_thing",
           "reason": "Plane field \"custom_thing\" has no WeKan place and is not imported"
         }
+      ],
+      "plane_sprints": [
+        {
+          "recordId": "Sprint 1",
+          "name": "Sprint 1"
+        }
       ]
     },
     {
@@ -3034,7 +3041,13 @@
         }
       ],
       "warnings": [],
-      "unsupported": []
+      "unsupported": [],
+      "plane_sprints": [
+        {
+          "recordId": "Sprint 1",
+          "name": "Sprint 1"
+        }
+      ]
     },
     {
       "board": {
@@ -3092,7 +3105,13 @@
         }
       ],
       "warnings": [],
-      "unsupported": []
+      "unsupported": [],
+      "plane_sprints": [
+        {
+          "recordId": "Sprint 1",
+          "name": "Sprint 1"
+        }
+      ]
     }
   ],
   "plane-issues-csv.parsed.golden": "whole",
@@ -3161,6 +3180,7 @@
               "type": "related-to"
             }
           ],
+          "todotxt_sprint": "Sprint 1",
           "swimlane_name": "Default"
         },
         {
@@ -3219,6 +3239,12 @@
           "path": "/fields/custom_thing",
           "reason": "Plane field \"custom_thing\" has no WeKan place and is not imported"
         }
+      ],
+      "plane_sprints": [
+        {
+          "recordId": "Sprint 1",
+          "name": "Sprint 1"
+        }
       ]
     },
     {
@@ -3251,7 +3277,13 @@
         }
       ],
       "warnings": [],
-      "unsupported": []
+      "unsupported": [],
+      "plane_sprints": [
+        {
+          "recordId": "Sprint 1",
+          "name": "Sprint 1"
+        }
+      ]
     }
   ],
   "plane-not-a-list.parsed.golden": "whole",
