@@ -126,7 +126,7 @@ func (s *Server) methodSetListSyncSource(r *http.Request, u *User, args []json.R
 					return nil, invalid
 				}
 			}
-			if !title || !description {
+			if !title {
 				return nil, invalid
 			}
 		}
@@ -135,7 +135,7 @@ func (s *Server) methodSetListSyncSource(r *http.Request, u *User, args []json.R
 		if strings.ContainsAny(token+username, "\x00\r\n") || (token != "" && strings.TrimSpace(token) == "") || (username != "" && token == "") {
 			return nil, invalid
 		}
-		switch s.savePublicRepository(r, u, board, id, list.Revision, provider, project, filter, strconv.FormatBool(cfg["enabled"] != false), releases, people, cfg["createCards"] != false, cfg["archiveCards"] == true, cfg["syncState"] == true, cfg["syncLabels"] == true, cfg["syncComments"] == true, token, username, true) {
+		switch s.savePublicRepository(r, u, board, id, list.Revision, provider, project, filter, strconv.FormatBool(cfg["enabled"] != false), releases, people, cfg["createCards"] != false, cfg["archiveCards"] == true, cfg["syncState"] == true, cfg["syncLabels"] == true, cfg["syncComments"] == true, cfg["fields"] == nil || description, token, username, true) {
 		case http.StatusNoContent:
 			return map[string]bool{"ok": true}, nil
 		case http.StatusConflict:
@@ -243,10 +243,10 @@ func (s *Server) saveGitHubSync(w http.ResponseWriter, r *http.Request, u *User)
 		w.WriteHeader(http.StatusForbidden)
 		return
 	}
-	w.WriteHeader(s.savePublicRepository(r, u, b, r.PostFormValue("list"), r.PostFormValue("revision"), r.PostFormValue("provider"), r.PostFormValue("project"), r.PostFormValue("filterId"), r.PostFormValue("enabled"), r.PostFormValue("releases") == "true", r.PostFormValue("people") == "true", r.PostFormValue("createCards") != "false", r.PostFormValue("archiveCards") == "true", r.PostFormValue("syncState") == "true", r.PostFormValue("syncLabels") == "true", r.PostFormValue("syncComments") == "true", "", "", false))
+	w.WriteHeader(s.savePublicRepository(r, u, b, r.PostFormValue("list"), r.PostFormValue("revision"), r.PostFormValue("provider"), r.PostFormValue("project"), r.PostFormValue("filterId"), r.PostFormValue("enabled"), r.PostFormValue("releases") == "true", r.PostFormValue("people") == "true", r.PostFormValue("createCards") != "false", r.PostFormValue("archiveCards") == "true", r.PostFormValue("syncState") == "true", r.PostFormValue("syncLabels") == "true", r.PostFormValue("syncComments") == "true", r.PostFormValue("syncDescription") != "false", "", "", false))
 }
 
-func (s *Server) savePublicRepository(r *http.Request, u *User, b *Board, id, previous, name, targetProject, filterID, enabled string, releases, people, createCards, archiveCards, syncState, syncLabels, syncComments bool, token, username string, method bool) int {
+func (s *Server) savePublicRepository(r *http.Request, u *User, b *Board, id, previous, name, targetProject, filterID, enabled string, releases, people, createCards, archiveCards, syncState, syncLabels, syncComments, syncDescription bool, token, username string, method bool) int {
 	ctx := r.Context()
 	project := strings.ToLower(strings.TrimSpace(targetProject))
 	provider, origin := publicProvider(name)
@@ -339,9 +339,12 @@ func (s *Server) savePublicRepository(r *http.Request, u *User, b *Board, id, pr
 	revision := randomID()
 	source := bson.M{"type": provider, "url": origin, "projectKey": project,
 		"enabled": enabled == "true", "publicRepository": token == "", "createCards": createCards,
-		"archiveCards": archiveCards, "syncState": syncState, "syncLabels": syncLabels, "syncComments": syncComments, "fields": bson.A{"title", "description"}}
+		"archiveCards": archiveCards, "syncState": syncState, "syncLabels": syncLabels, "syncComments": syncComments, "fields": bson.A{"title"}}
+	if syncDescription {
+		source["fields"] = append(source["fields"].(bson.A), "description")
+	}
 	if releases {
-		source["fields"] = bson.A{"title", "description", "releases"}
+		source["fields"] = append(source["fields"].(bson.A), "releases")
 	}
 	if people {
 		source["fields"] = append(source["fields"].(bson.A), "repositoryPeople")
@@ -532,6 +535,9 @@ func (s *Server) importGitHubIssue(w http.ResponseWriter, r *http.Request, u *Us
 		}
 	}
 	description := strings.TrimSpace(body + "\n\nSource: #" + number + " " + link)
+	if !list.SyncSource.SyncDescription() {
+		description = ""
+	}
 	review := r.PostFormValue("review")
 	detach := r.PostFormValue("detach")
 	if count > 1 {
@@ -678,6 +684,9 @@ func (s *Server) importGitHubIssue(w http.ResponseWriter, r *http.Request, u *Us
 		snapshot := map[string]string{"id": card.ID, "title": card.Title, "description": card.Description,
 			"incomingTitle": title, "incomingDescription": description}
 		for field, incoming := range map[string]string{"title": title, "description": description} {
+			if field == "description" && !list.SyncSource.SyncDescription() {
+				continue
+			}
 			last, known := card.Last[field].(string)
 			if !known {
 				w.WriteHeader(http.StatusConflict)
@@ -687,7 +696,7 @@ func (s *Server) importGitHubIssue(w http.ResponseWriter, r *http.Request, u *Us
 			if local[field] != last && incoming != last && local[field] != incoming {
 				conflicts[field] = incoming
 			}
-			// Compare both fields again in the write to protect concurrent edits.
+			// Compare selected fields again in the write to protect concurrent edits.
 			match[field] = eq(local[field])
 			match["syncLastSource."+field] = eq(last)
 			if incoming != last {
@@ -852,6 +861,10 @@ func (s *Server) mergeRepositoryComment(ctx context.Context, board, card, user s
 		return fmt.Errorf("comment changed")
 	}
 	return err
+}
+
+func (summary *listSyncSummary) SyncDescription() bool {
+	return summary.Fields == nil || slices.Contains(summary.Fields, "description")
 }
 
 func (summary *listSyncSummary) SyncReleases() bool {
