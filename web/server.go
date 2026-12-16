@@ -1111,16 +1111,20 @@ func flattenBoardLists(lanes []lane, lists []List) []lane {
 		return lanes
 	}
 	flat := lane{Swimlane: lanes[0].Swimlane, First: true}
-	cards := map[string][]Card{}
+	columns := map[string]laneList{}
 	seen := map[string]bool{}
 	for _, group := range lanes {
 		for _, list := range group.Lists {
+			column := columns[list.ID]
+			column.CardCount += list.CardCount
+			column.VisibleCardCount = column.VisibleCardCount || list.VisibleCardCount
 			for _, card := range list.Cards {
 				if !seen[card.ID] {
-					cards[list.ID] = append(cards[list.ID], card)
+					column.Cards = append(column.Cards, card)
 					seen[card.ID] = true
 				}
 			}
+			columns[list.ID] = column
 		}
 	}
 	for _, list := range lists {
@@ -1128,7 +1132,9 @@ func flattenBoardLists(lanes []lane, lists []List) []lane {
 		if destination == "" {
 			destination = flat.ID
 		}
-		flat.Lists = append(flat.Lists, laneList{List: list, Lane: destination, Cards: cards[list.ID]})
+		column := columns[list.ID]
+		column.List, column.Lane = list, destination
+		flat.Lists = append(flat.Lists, column)
 	}
 	return []lane{flat}
 }
