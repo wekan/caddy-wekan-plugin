@@ -495,7 +495,7 @@ func (s *Server) saveTrelloBoards(r *http.Request, u *User, boards []trelloArchi
 		for _, id := range made {
 			placeholders = append(placeholders, id)
 		}
-		id, err := s.importBoardWith(r, u, board.doc, mapping, importOptions{Files: board.files, InactiveMembers: true})
+		id, err := s.importBoardWith(r, u, board.doc, mapping, importOptions{Files: board.files, InactiveMembers: true, TrelloPlanning: true})
 		if err != nil {
 			for _, previous := range created {
 				s.deleteBoardData(context.WithoutCancel(r.Context()), previous)

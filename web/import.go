@@ -193,6 +193,7 @@ type importOptions struct {
 	Files           func(attachment bson.M) io.ReadCloser
 	Counts          map[string]int // what was imported, by collection, when given
 	InactiveMembers bool
+	TrelloPlanning  bool
 }
 
 func (s *Server) importBoardWith(r *http.Request, u *User, export map[string]any, mapping map[string]string, opts importOptions) (string, error) {
@@ -437,6 +438,53 @@ func (s *Server) importBoardWith(r *http.Request, u *User, export map[string]any
 		out = append(out, l)
 	}
 	exportCards := docsOf(export, "cards")
+	if opts.TrelloPlanning && opts.Into == nil {
+		planning := textPlanning{sprintSeen: map[string]bool{}, releaseSeen: map[string]bool{}}
+		assignments := make([]jsObject, len(exportCards))
+		for index, card := range exportCards {
+			var kept []string
+			for _, line := range jsLines(str(card, "description")) {
+				if !planning.readLine(line, &assignments[index]) {
+					kept = append(kept, line)
+				}
+			}
+			card["description"] = strings.Join(kept, "\n")
+		}
+		doc := jsObject{}
+		planning.addTo(&doc, "trello")
+		imp := generalImport{s: s, ctx: ctx, u: u, source: "trello", now: time.Now()}
+		if err := imp.importExternalSprints(boardID, doc); err != nil {
+			return fail(err)
+		}
+		if err := imp.importExternalReleases(boardID, doc); err != nil {
+			return fail(err)
+		}
+		for index, card := range exportCards {
+			task := assignments[index]
+			delete(card, "scrum")
+			scrum := bson.M{}
+			if id := imp.sprints[strOf(jsGet(task, "todotxt_sprint"))]; id != "" {
+				scrum["sprintId"] = id
+			}
+			names, _ := jsGet(task, "todotxt_releases").([]string)
+			var ids []string
+			for _, name := range names {
+				if id := imp.releases[name]; id != "" {
+					ids = append(ids, id)
+				}
+			}
+			if len(ids) > 0 {
+				scrum["releaseId"] = ids[0]
+			}
+			if len(ids) > 1 {
+				scrum["releaseIds"] = ids
+			}
+			if len(scrum) > 0 {
+				card["scrum"] = scrum
+			}
+		}
+	}
+
 	// A listless export still has a destination for its cards.
 	var fallbackList string
 	if len(out) == 0 && len(exportCards) != 0 {
@@ -463,7 +511,9 @@ func (s *Server) importBoardWith(r *http.Request, u *User, export map[string]any
 			listID = fallbackList
 		}
 		c["_id"], c["boardId"], c["listId"] = cards[str(c, "_id")], boardID, listID
-		delete(c, "scrum")
+		if !opts.TrelloPlanning {
+			delete(c, "scrum")
+		}
 		delete(c, "scrumRevision")
 		// The source's List Sync binding stays the source's: two cards never
 		// claim one external issue (Card.copy's document).
