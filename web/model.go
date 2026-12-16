@@ -425,9 +425,16 @@ type Swimlane struct {
 	Color    string  `bson:"color,omitempty" json:"color,omitempty"`
 }
 
+type listSyncSummary struct {
+	Type       string `bson:"type"`
+	ProjectKey string `bson:"projectKey"`
+	Enabled    *bool  `bson:"enabled,omitempty"`
+}
+
 // List is a document of the lists collection. SwimlaneID is set for a list of
 // one swimlane, and empty for a list every swimlane shows.
 type List struct {
+	SyncSource *listSyncSummary `bson:"syncSource,omitempty" json:"-"`
 	// Each new list gets its own lifetime for List Sync credentials.
 	SyncCredentialIncarnation string `bson:"syncCredentialIncarnation,omitempty" json:"-"`
 

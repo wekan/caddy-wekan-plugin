@@ -1658,10 +1658,24 @@
                 span.sub-name {{if .SiteDate.PublicVisibilityDescription}}{{.SiteDate.PublicVisibilityDescription}}{{else}}{{t $.L "public-desc"}}{{end}}
   //- WeKan's listActionPopup: where a new card goes.
   if .CanEdit
+    template.js-pop-over-template(data-pop="list-sync", data-popup="listSyncPopup", data-title="{{t $.L `listSyncPopup-title`}}")
+      p.js-list-sync-none {{t $.L "list-sync-source-none"}}
+      div.js-list-sync-summary
+        p
+          | {{t $.L "list-sync-source-type"}}
+          strong.js-list-sync-type
+        p
+          | {{t $.L "list-sync-project-key"}}
+          span.js-list-sync-project-key
+        label
+          input.js-list-sync-enabled(type="checkbox", disabled)
+          | {{t $.L "list-sync-enabled"}}
     template.js-pop-over-template(data-pop="list-menu", data-popup="listActionPopup", data-title="{{t $.L `listActionPopup-title`}}")
       ul.pop-over-list
         li
           a.js-add-list(href="#") {{t $.L "add-list"}}
+        li
+          a.js-list-sync(href="#") {{t $.L "list-sync-menu"}}
         li
           a.js-close-list(href="#") {{t $.L "archive-list"}}
         li
@@ -2424,6 +2438,8 @@
                         after this list (#6465), in this swimlane.
                       a.js-add-list-here.list-header-add-list(href="#", data-list="{{.ID}}", data-swimlane="{{.Lane}}", title="{{t $.L `add-list`}}", aria-label="{{t $.L `add-list`}}")
                         i.fa.fa-plus-square-o
+                      if .SyncSource
+                        span.js-sync-source(hidden, data-type="{{.SyncSource.Type}}", data-project="{{.SyncSource.ProjectKey}}", data-enabled="{{if .SyncSource.Enabled}}{{.SyncSource.Enabled}}{{end}}")
                       a.js-open-list-menu(href="#", data-list="{{.ID}}", data-swimlane="{{.Lane}}", title="{{t $.L `listActionPopup-title`}}", aria-label="{{t $.L `listActionPopup-title`}}") ☰
                   .list-body.js-minicards(data-list="{{.ID}}", data-swimlane="{{.Lane}}")
                     each c in .Cards

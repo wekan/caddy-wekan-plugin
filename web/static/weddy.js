@@ -5746,6 +5746,20 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     if (!list) return;
     up.navigate({ url: el.dataset.base + '/lists/' + encodeURIComponent(list.dataset.list) + '/permissions' });
   });
+  up.on('click', '.js-pop-over .js-list-sync', function (event) {
+    event.preventDefault();
+    var source = menuList && menuList.querySelector('.js-sync-source');
+    var settings = source && source.dataset;
+    openPopOver('list-sync');
+    var summary = document.querySelector('.js-pop-over .js-list-sync-summary');
+    if (!summary) return;
+    summary.hidden = !settings || !settings.type;
+    document.querySelector('.js-pop-over .js-list-sync-none').hidden = !summary.hidden;
+    if (summary.hidden) return;
+    summary.querySelector('.js-list-sync-type').textContent = settings.type;
+    summary.querySelector('.js-list-sync-project-key').textContent = settings.project;
+    summary.querySelector('.js-list-sync-enabled').checked = settings.enabled !== 'false';
+  });
   up.on('click', '.js-open-list-menu', function (event, el) {
     event.preventDefault();
     menuList = el.closest('.js-list');
