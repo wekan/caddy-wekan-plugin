@@ -330,7 +330,11 @@ func (s *Server) notificationRecipientAccess(ctx context.Context, activity map[s
 		if err != nil {
 			return err
 		}
-		var card Card
+		var card struct {
+			BoardID   string   `bson:"boardId"`
+			Assignees []string `bson:"assignees"`
+			DeletedAt any      `bson:"deletedAt"`
+		}
 		hasCard := false
 		if id := strOf(activity["cardId"]); id != "" {
 			err = s.db.Collection("cards").FindOne(ctx, bson.M{"_id": eq(id)}).Decode(&card)
@@ -354,7 +358,7 @@ func (s *Server) notificationRecipientAccess(ctx context.Context, activity map[s
 				return errRecipientDenied
 			}
 		}
-		if m := b.member(userID); m != nil && m.AssignedOnly() && (!hasCard || !slices.Contains(card.Assignees, userID)) {
+		if m := b.member(userID); m != nil && m.AssignedOnly() && (!hasCard || card.DeletedAt != nil || !slices.Contains(card.Assignees, userID)) {
 			return errRecipientDenied
 		}
 	}
