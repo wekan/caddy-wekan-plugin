@@ -6,6 +6,18 @@
     a.security(href="/admin/settings/security") {{t $.L "disable-all-import"}}
     a.features(href="/admin/settings/features") {{t $.L "features"}}
   h1 {{t $.L "layout"}}
+  noscript
+    style
+      | .js-comment-editor-hint-form label[for="comment-editor-hint-language"], #comment-editor-hint-language { display: none }
+    form.comment-hint-language-picker(method="get", action="/admin/settings/appearance")
+      label(for="comment-hint-language-picker") {{t $.L "language"}}
+      select#comment-hint-language-picker(name="hintLanguage")
+        each option in .CommentHintOptions
+          if .Selected
+            option(value="{{.Tag}}", selected) {{.Name}}
+          else
+            option(value="{{.Tag}}") {{.Name}}
+      button(type="submit") {{t $.L "apply"}}
   form.js-comment-editor-hint-form(method="post", action="/admin/settings/comment-editor-hint")
     label(for="comment-editor-hint-language") {{t $.L "language"}}
     select#comment-editor-hint-language(name="language")
