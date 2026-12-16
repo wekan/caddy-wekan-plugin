@@ -8,6 +8,7 @@ import (
 	"regexp"
 	"slices"
 	"sort"
+	"strconv"
 	"strings"
 	"time"
 
@@ -429,7 +430,27 @@ func (s *Server) githubRelease(r *http.Request, boardID, milestone string) ([]st
 	if r.PostFormValue("milestoneState") == "closed" {
 		state = "released"
 	}
-	_, err := releases.InsertOne(r.Context(), bson.M{"_id": id, "boardId": boardID, "name": name, "state": state, "notes": "",
-		"provenance": bson.M{"system": "github", "projectId": origin, "recordId": milestone}})
+	notes := []rune(r.PostFormValue("milestoneNotes"))
+	if len(notes) > 10000 {
+		notes = notes[:10000]
+	}
+	record := bson.M{"_id": id, "boardId": boardID, "name": name, "state": state, "notes": string(notes),
+		"provenance": bson.M{"system": "github", "projectId": origin, "recordId": milestone}}
+	date := func(field string) (time.Time, bool) {
+		ms, err := strconv.ParseInt(r.PostFormValue(field), 10, 64)
+		return time.UnixMilli(ms).UTC(), err == nil && ms >= 0 && ms < 253402300800000
+	}
+	due, planned := date("milestoneDue")
+	if planned {
+		record["plannedEnd"] = due
+	}
+	if state == "released" {
+		if closed, ok := date("milestoneClosed"); ok {
+			record["releasedAt"] = closed
+		} else if planned {
+			record["releasedAt"] = due
+		}
+	}
+	_, err := releases.InsertOne(r.Context(), record)
 	return []string{id}, err
 }

@@ -5826,6 +5826,13 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     form.querySelector('.js-github-results').textContent = '';
     form.querySelector('[role=alert]').hidden = true;
   });
+  function githubMilestoneDate(value) {
+    if (typeof value !== 'string' || !/^\d{4}-\d\d-\d\d(?:[T ]\d\d:\d\d(?::\d\d(?:\.\d{1,9})?)?(?:Z|[+-]\d\d:?\d\d)?)?$/.test(value)) return '';
+    var calendar = new Date(value.slice(0, 10) + 'T00:00:00Z');
+    if (!Number.isFinite(calendar.getTime()) || calendar.toISOString().slice(0, 10) !== value.slice(0, 10)) return '';
+    var stamp = Date.parse(value);
+    return Number.isFinite(stamp) && stamp >= 0 && stamp < 253402300800000 ? String(stamp) : '';
+  }
   // Each response acknowledges one issue. Keep the unacknowledged suffix
   // for retry, including an issue whose response may have been lost.
   function reviewGitHubIssue(form, pending, trigger, data) {
@@ -5910,6 +5917,10 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
                   (issue.milestone && Number.isSafeInteger(issue.milestone.id) ? issue.milestone.id : ''),
                 milestoneName: issue.milestone && issue.milestone.title || '',
                 milestoneState: issue.milestone && issue.milestone.state || '',
+                milestoneNotes: issue.milestone && typeof issue.milestone.description === 'string'
+                  ? issue.milestone.description.slice(0, 10000) : '',
+                milestoneDue: githubMilestoneDate(issue.milestone && issue.milestone.due_on),
+                milestoneClosed: githubMilestoneDate(issue.milestone && issue.milestone.closed_at),
                 number: issue.number, title: issue.title, body: issue.body || '' }, choices))
         });
         if (response.status === 409 && (response.headers.get('content-type') || '').includes('application/json')) {
