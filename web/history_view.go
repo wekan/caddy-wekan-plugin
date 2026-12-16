@@ -311,6 +311,13 @@ func historySummary(lang, dateFormat string, row, content map[string]any) string
 				appendText("notes", "scrum-notes")
 				appendDate("startsAt", "date", true)
 				appendNumber("timeboxMinutes", "scrum-timebox")
+				followUps := func(snapshot map[string]any) string {
+					if snapshot == nil {
+						return ""
+					}
+					return strconv.Itoa(len(stringsOf(snapshot["followUpCardIds"])))
+				}
+				appendValues("scrum-follow-up-cards", followUps(prev), followUps(doc))
 			}
 			if sc, ok := doc["scrum"]; ok && sc != nil {
 				if raw, err := json.Marshal(plain(sc)); err == nil {
