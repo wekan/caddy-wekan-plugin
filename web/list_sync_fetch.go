@@ -6,6 +6,8 @@ import (
 	"io"
 	"net/http"
 	"net/url"
+	"regexp"
+	"slices"
 	"strconv"
 	"strings"
 	"time"
@@ -27,11 +29,12 @@ func (s *Server) methodRepositoryIssuePage(r *http.Request, u *User, args []json
 		Board    string `bson:"boardId"`
 		Lifetime string `bson:"syncCredentialIncarnation"`
 		Source   struct {
-			Type    string `bson:"type"`
-			Origin  string `bson:"url"`
-			Project string `bson:"projectKey"`
-			Filter  string `bson:"filterId"`
-			Private bool   `bson:"credentialedRepository"`
+			Type    string   `bson:"type"`
+			Origin  string   `bson:"url"`
+			Project string   `bson:"projectKey"`
+			Filter  string   `bson:"filterId"`
+			Fields  []string `bson:"fields"`
+			Private bool     `bson:"credentialedRepository"`
 		} `bson:"syncSource"`
 	}
 	scope := bson.M{"_id": eq(id), "syncRevision": eq(rev), "archived": bson.M{"$ne": true}, "deletedAt": nil}
@@ -56,6 +59,12 @@ func (s *Server) methodRepositoryIssuePage(r *http.Request, u *User, args []json
 	data, err := fetchRepositoryPage(ctx, src.Type, src.Origin, src.Project, src.Filter, page, credential.Token)
 	if err != nil {
 		return nil, &methodError{"sync-fetch-failed", "Repository request failed"}
+	}
+	if slices.Contains(src.Fields, "repositoryPeople") {
+		data, err = repositoryProfiles(ctx, data, src.Type, src.Origin, credential.Token)
+		if err != nil {
+			return nil, denied
+		}
 	}
 	scope["boardId"] = eq(list.Board)
 	scope["syncCredentialIncarnation"] = eq(list.Lifetime)
@@ -105,7 +114,17 @@ func fetchRepositoryPage(ctx context.Context, kind, origin, project, filter stri
 	default:
 		return nil, invalid
 	}
-	req, err := http.NewRequestWithContext(ctx, "GET", origin+path+"&page="+strconv.Itoa(page), nil)
+	body, err := repositoryGet(ctx, origin+path+"&page="+strconv.Itoa(page), header, auth)
+	var rows []json.RawMessage
+	if err != nil || len(body) > 4<<20 || json.Unmarshal(body, &rows) != nil || rows == nil || len(rows) > 100 {
+		return nil, invalid
+	}
+	return body, nil
+}
+
+func repositoryGet(ctx context.Context, target, header, auth string) ([]byte, error) {
+	invalid := &methodError{"sync-fetch-failed", "Invalid repository response"}
+	req, err := http.NewRequestWithContext(ctx, "GET", target, nil)
 	if err != nil {
 		return nil, invalid
 	}
@@ -121,9 +140,82 @@ func fetchRepositoryPage(ctx context.Context, kind, origin, project, filter stri
 		return nil, invalid
 	}
 	body, err := io.ReadAll(io.LimitReader(res.Body, 4<<20+1))
-	var rows []json.RawMessage
-	if err != nil || len(body) > 4<<20 || json.Unmarshal(body, &rows) != nil || rows == nil || len(rows) > 100 {
+	if err != nil || len(body) > 4<<20 {
 		return nil, invalid
 	}
 	return body, nil
+}
+
+var repositoryLogin = regexp.MustCompile(`^[a-zA-Z0-9_][a-zA-Z0-9_.-]{0,99}$`)
+
+// Replace inline profile data with verified addresses only. An unresolved
+// assignment stays in the array so it cannot be mistaken for an unassignment.
+func repositoryProfiles(ctx context.Context, data json.RawMessage, kind, origin, token string) (json.RawMessage, error) {
+	var issues []map[string]any
+	decoder := json.NewDecoder(strings.NewReader(string(data)))
+	decoder.UseNumber()
+	if err := decoder.Decode(&issues); err != nil {
+		return nil, err
+	}
+	ctx, cancel := context.WithTimeout(ctx, 20*time.Second)
+	defer cancel()
+	cache := map[string]string{}
+	for _, issue := range issues {
+		delete(issue, "syncAssigneeEmails")
+		people, ok := issue["assignees"].([]any)
+		if !ok || len(people) > 100 || issue["pull_request"] != nil || issue["state"] == "closed" || (kind == "gitlab" && issue["confidential"] != false) {
+			continue
+		}
+		emails := make([]string, len(people))
+		for i, value := range people {
+			person, _ := value.(map[string]any)
+			id, _ := person["id"].(json.Number)
+			if !githubIssueNumber.MatchString(id.String()) {
+				continue
+			}
+			path, header, auth := "/user/"+id.String(), "Authorization", "token "+token
+			if kind == "gitlab" {
+				path, header, auth = "/api/v4/users/"+id.String(), "PRIVATE-TOKEN", token
+			}
+			if kind == "forgejo" || kind == "gitea" {
+				login, _ := person["login"].(string)
+				if !repositoryLogin.MatchString(login) {
+					continue
+				}
+				path = "/api/v1/users/" + login
+			}
+			key := path + "#" + id.String()
+			if email, found := cache[key]; found {
+				emails[i] = email
+				continue
+			}
+			if len(cache) >= 100 || ctx.Err() != nil {
+				continue
+			}
+			cache[key] = ""
+			body, err := repositoryGet(ctx, origin+path, header, auth)
+			var profile struct {
+				ID      int64  `json:"id"`
+				Email   string `json:"email"`
+				Public  string `json:"public_email"`
+				Type    string `json:"type"`
+				Bot     bool   `json:"bot"`
+				Active  *bool  `json:"active"`
+				Blocked bool   `json:"prohibit_login"`
+			}
+			if err != nil || json.Unmarshal(body, &profile) != nil || strconv.FormatInt(profile.ID, 10) != id.String() || profile.Bot || profile.Type == "Bot" || profile.Blocked || (profile.Active != nil && !*profile.Active) {
+				continue
+			}
+			email := profile.Email
+			if kind == "gitlab" {
+				email = profile.Public
+			}
+			if len(email) <= 320 {
+				cache[key] = email
+				emails[i] = email
+			}
+		}
+		issue["syncAssigneeEmails"] = emails
+	}
+	return json.Marshal(issues)
 }

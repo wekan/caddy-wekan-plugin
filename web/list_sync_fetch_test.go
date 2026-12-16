@@ -49,3 +49,32 @@ func TestRepositoryPageTransport(t *testing.T) {
 		}
 	}
 }
+
+func TestRepositoryProfileMatching(t *testing.T) {
+	old := http.DefaultTransport
+	defer func() { http.DefaultTransport = old }()
+	for _, kind := range []string{"github", "gitlab", "forgejo", "gitea"} {
+		_, origin := publicProvider(kind)
+		calls := 0
+		http.DefaultTransport = repositoryTransport(func(r *http.Request) (*http.Response, error) {
+			calls++
+			if !strings.HasPrefix(r.URL.String(), origin+"/") || strings.Contains(r.URL.Path, "..") {
+				t.Fatal("bad profile URL")
+			}
+			body := `{"id":7,"email":"user@example.org","public_email":"public@example.org"}`
+			if strings.HasSuffix(r.URL.Path, "9") {
+				body = `{"id":9,"bot":true,"email":"bot@example.org"}`
+			}
+			return &http.Response{StatusCode: 200, Body: io.NopCloser(strings.NewReader(body))}, nil
+		})
+		data := []byte(`[{"confidential":false,"assignees":[{"id":7,"login":"a7"},{"id":7,"login":"a7"},{"id":8,"login":"a8"},{"id":9,"login":"a9"}]},{"assignees":[],"confidential":false},{"syncAssigneeEmails":["fake"]}]`)
+		got, err := repositoryProfiles(context.Background(), data, kind, origin, "fixture")
+		email := "user@example.org"
+		if kind == "gitlab" {
+			email = "public@example.org"
+		}
+		if err != nil || calls != 3 || !strings.Contains(string(got), `"syncAssigneeEmails":["`+email+`","`+email+`","",""]`) || !strings.Contains(string(got), `"syncAssigneeEmails":[]`) || strings.Contains(string(got), "fake") {
+			t.Fatal(kind, string(got), err)
+		}
+	}
+}

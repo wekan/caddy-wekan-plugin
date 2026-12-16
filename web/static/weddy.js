@@ -5894,7 +5894,15 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     var stamp = Date.parse(value);
     return Number.isFinite(stamp) && stamp >= 0 && stamp < 253402300800000 ? String(stamp) : '';
   }
-  async function repositoryAssigneeEmails(issue, profiles, provider) {
+  async function repositoryAssigneeEmails(issue, profiles, provider, authenticated) {
+    if (authenticated) {
+      if (!Array.isArray(issue.syncAssigneeEmails) || !Array.isArray(issue.assignees) ||
+          issue.syncAssigneeEmails.length !== issue.assignees.length) return '';
+      return JSON.stringify(issue.syncAssigneeEmails.map(function (email) {
+        var address = typeof email === 'string' ? email.trim().toLowerCase() : '';
+        return /^[^\s@]+@[^\s@]+$/.test(address) ? address : '';
+      }));
+    }
     var gitlab = provider === 'gitlab';
     var forge = forgeOrigin(provider);
     if (!Array.isArray(issue.assignees)) return '';
@@ -6003,7 +6011,7 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
       while (pending.length && form.isConnected) {
         var issue = pending[0];
         trigger.value = (total - pending.length) + ' / ' + total + ' · #' + issue.number;
-        var emails = form.dataset.private !== 'true' && issue.state !== 'closed' && form.dataset.people === 'true' ? await repositoryAssigneeEmails(issue, profiles, form.elements.provider.value) : '';
+        var emails = issue.state !== 'closed' && form.dataset.people === 'true' ? await repositoryAssigneeEmails(issue, profiles, form.elements.provider.value, form.dataset.private === 'true') : '';
         if (!form.isConnected) return;
         var response = await fetch(form.action.replace(/github-sync$/, 'github-issue'), {
           method: 'POST', credentials: 'same-origin',
