@@ -237,7 +237,11 @@ func historySummary(lang, dateFormat string, row, content map[string]any) string
 			}
 			var bits []string
 			name := recordName(e, doc)
-			for _, b := range []string{name, docString(doc, "state")} {
+			state := docString(doc, "state")
+			if key := "scrum-state-" + state; scrumLabels[key] {
+				state = scrumLabel(lang, key)
+			}
+			for _, b := range []string{name, state} {
 				if b != "" {
 					bits = append(bits, b)
 				}
