@@ -1878,9 +1878,15 @@ func (s *Server) boardPage(w http.ResponseWriter, r *http.Request, u *User) {
 			return
 		}
 		headers, rows, ok := s.chartRows(r.Context(), b, report.key, lang)
-		if report.key == "agingWip" || report.key == "processBehavior" {
+		if report.key == "agingWip" || report.key == "processBehavior" || report.key == "sizeCycleTime" {
 			var err error
-			headers, rows, err = s.flowAnalyticsRows(r.Context(), b, report.key, nil, time.Now().UTC(), lang)
+			query := r.URL.Query()
+			if report.key == "sizeCycleTime" && query.Get("sizeField") != "" && query.Get("sizeField") != "poker" &&
+				(viewer == nil || !b.AdminOf(viewer.ID)) && !s.fieldExportAllowed(r.Context(), b, viewer) {
+				http.Error(w, "Invalid sizeField", http.StatusBadRequest)
+				return
+			}
+			headers, rows, err = s.flowAnalyticsRows(r.Context(), b, report.key, query, time.Now().UTC(), lang)
 			ok = err == nil
 		}
 		if !ok {
@@ -1891,6 +1897,11 @@ func (s *Server) boardPage(w http.ResponseWriter, r *http.Request, u *User) {
 		if report.key == "leadTime" || report.key == "cycleTime" || report.key == "controlChart" || report.key == "processBehavior" {
 			for _, row := range rows {
 				row[1] = row[1].(time.Time).UTC().Format("2006-01-02T15:04:05.000Z")
+			}
+		}
+		if report.key == "sizeCycleTime" {
+			for _, row := range rows {
+				row[4] = row[4].(time.Time).UTC().Format("2006-01-02T15:04:05.000Z")
 			}
 		}
 		var bars []weeklyFlowBar
