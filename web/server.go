@@ -1870,7 +1870,7 @@ func (s *Server) boardPage(w http.ResponseWriter, r *http.Request, u *User) {
 		}
 	}
 	for _, report := range weeklyFlowViews {
-		if view != report.slug {
+		if view != report.slug || !boardViewStateOf(rawB).shown(report.title, boardViewAudience(b, viewer)) {
 			continue
 		}
 		if assignedOnlyOn(b, u) {
