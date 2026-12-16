@@ -5756,10 +5756,12 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     summary.hidden = !settings || !settings.type;
     document.querySelector('.js-pop-over .js-list-sync-none').hidden = !summary.hidden;
     var editor = document.querySelector('.js-pop-over .js-github-sync');
-    if (editor && settings && (!settings.type || (settings.type === 'github' && settings.public === 'true'))) {
+    if (editor && settings && (!settings.type || (['github', 'gitlab'].includes(settings.type) && settings.public === 'true'))) {
       editor.hidden = false;
       editor.dataset.list = menuList.dataset.list;
       editor.dataset.revision = settings.revision;
+      editor.elements.provider.value = settings.type || 'github';
+      editor.elements.provider.disabled = !!settings.type;
       editor.dataset.lane = menuList.dataset.swimlane;
       editor.dataset.project = settings.project || '';
       editor.dataset.filter = settings.filter || '';
@@ -5782,15 +5784,19 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     stop.dataset.list = menuList.dataset.list;
     stop.dataset.revision = settings.revision;
   });
-  // Read only public issues. Never send the board session or a referrer to GitHub.
-  async function publicGitHubIssues(project, filter, signal) {
-    var target = /^([a-z0-9][a-z0-9-]{0,38}\/[a-z0-9_.-]{1,100})(?:\/([1-9][0-9]{0,15}))?$/.exec(project.trim().toLowerCase());
+  // Read only public issues. Never send the board session or a referrer to the tracker.
+  async function publicRepositoryIssues(provider, project, filter, signal) {
+    var gitlab = provider === 'gitlab';
+    var target = gitlab
+      ? /^([1-9][0-9]{0,19}|(?:[a-z0-9_][a-z0-9_.-]*\/)+[a-z0-9_][a-z0-9_.-]*)(?:@([1-9][0-9]{0,15}))?$/.exec(project.trim().toLowerCase())
+      : /^([a-z0-9][a-z0-9-]{0,38}\/[a-z0-9_.-]{1,100})(?:\/([1-9][0-9]{0,15}))?$/.exec(project.trim().toLowerCase());
     if (!target || /\/\.{1,2}$/.test(target[1]) || (target[2] && filter && filter !== target[2])) {
       throw new Error('Invalid repository');
     }
     var milestone = filter || target[2];
     if (milestone && !/^[1-9][0-9]{0,15}$/.test(milestone)) throw new Error('Invalid milestone');
-    var base = 'https://api.github.com/repos/' + target[1];
+    var base = gitlab ? 'https://gitlab.com/api/v4/projects/' + encodeURIComponent(target[1]) +
+      (milestone ? '/milestones/' + milestone : '') : 'https://api.github.com/repos/' + target[1];
     async function read(path) {
       var response = await fetch(base + path, {
         credentials: 'omit', referrerPolicy: 'no-referrer', redirect: 'error', signal: signal
@@ -5798,18 +5804,25 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
       if (!response.ok) throw new Error('GitHub request failed');
       return response.json();
     }
-    if (milestone) {
+    if (milestone && !gitlab) {
       var record = await read('/milestones/' + milestone);
       if (String(record.number) !== milestone) throw new Error('Unknown milestone');
     }
     var issues = new Map();
     for (var page = 1; page <= 10; page++) {
-      var batch = await read('/issues?state=all&per_page=100&page=' + page +
+      var batch = await read(gitlab ? '/issues?per_page=100&page=' + page : '/issues?state=all&per_page=100&page=' + page +
         (milestone ? '&milestone=' + milestone : ''));
       if (!Array.isArray(batch) || batch.length > 100) throw new Error('Invalid page');
       batch.forEach(function (issue) {
-        if (milestone && (!issue.milestone || String(issue.milestone.number) !== milestone)) {
+        if (milestone && (!issue.milestone || String(gitlab ? issue.milestone.id : issue.milestone.number) !== milestone)) {
           throw new Error('Wrong milestone');
+        }
+        if (gitlab) {
+          if (issue.confidential !== false) return;
+          issue.number = issue.iid;
+          issue.body = issue.description;
+          issue.state = issue.state === 'opened' ? 'open' : 'closed';
+          if (issue.milestone) issue.milestone.due_on = issue.milestone.due_date;
         }
         if (issue.pull_request) return;
         if (!Number.isSafeInteger(issue.number) || issue.number < 1 || typeof issue.title !== 'string') {
@@ -5821,7 +5834,7 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     }
     throw new Error('Too many issues to preview');
   }
-  up.on('input', '.js-github-sync input', function (event, input) {
+  up.on('input', '.js-github-sync input, .js-github-sync select', function (event, input) {
     var form = input.form;
     if (input.type === 'radio') return;
     if (form.previewRequest) form.previewRequest.abort();
@@ -5835,7 +5848,7 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     var stamp = Date.parse(value);
     return Number.isFinite(stamp) && stamp >= 0 && stamp < 253402300800000 ? String(stamp) : '';
   }
-  async function githubAssigneeEmails(issue, profiles) {
+  async function repositoryAssigneeEmails(issue, profiles, gitlab) {
     if (!Array.isArray(issue.assignees)) return '';
     var emails = [];
     for (var user of issue.assignees) {
@@ -5845,14 +5858,15 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
         continue;
       }
       if (!profiles.has(id)) {
-        var response = await fetch('https://api.github.com/user/' + id, {
+        var response = await fetch((gitlab ? 'https://gitlab.com/api/v4/users/' : 'https://api.github.com/user/') + id, {
           credentials: 'omit', referrerPolicy: 'no-referrer', redirect: 'error'
         });
         if (!response.ok && response.status !== 403 && response.status !== 404) throw new Error('Profile lookup failed');
         var profile = response.ok ? await response.json() : null;
         var valid = profile && profile.id === id && !profile.bot && profile.type !== 'Bot' &&
-          profile.active !== false && !profile.prohibit_login && typeof profile.email === 'string';
-        var address = valid ? profile.email.trim().toLowerCase() : '';
+          profile.active !== false && !profile.prohibit_login;
+        var email = valid && (gitlab ? profile.public_email : profile.email);
+        var address = typeof email === 'string' ? email.trim().toLowerCase() : '';
         profiles.set(id, /^[^\s@]+@[^\s@]+$/.test(address) ? address : '');
       }
       emails.push(profiles.get(id));
@@ -5936,13 +5950,13 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
       while (pending.length && form.isConnected) {
         var issue = pending[0];
         trigger.value = (total - pending.length) + ' / ' + total + ' · #' + issue.number;
-        var emails = form.dataset.people === 'true' ? await githubAssigneeEmails(issue, profiles) : '';
+        var emails = form.dataset.people === 'true' ? await repositoryAssigneeEmails(issue, profiles, form.elements.provider.value === 'gitlab') : '';
         if (!form.isConnected) return;
         var response = await fetch(form.action.replace(/github-sync$/, 'github-issue'), {
           method: 'POST', credentials: 'same-origin',
           body: new URLSearchParams(Object.assign({ list: form.dataset.list, lane: form.dataset.lane,
             revision: form.dataset.revision, project: form.dataset.project, filterId: form.dataset.filter,
-            emails: emails, milestoneId: issue.milestone === null ? 'none' :
+            provider: form.elements.provider.value, emails: emails, milestoneId: issue.milestone === null ? 'none' :
                   (issue.milestone && Number.isSafeInteger(issue.milestone.id) ? issue.milestone.id : ''),
                 milestoneName: issue.milestone && issue.milestone.title || '',
                 milestoneState: issue.milestone && issue.milestone.state || '',
@@ -5988,7 +6002,7 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     error.hidden = true;
     var timer = setTimeout(function () { request.abort(); }, 30000);
     try {
-      var issues = await publicGitHubIssues(form.elements.project.value, form.elements.filterId.value.trim(), request.signal);
+      var issues = await publicRepositoryIssues(form.elements.provider.value, form.elements.project.value, form.elements.filterId.value.trim(), request.signal);
       if (request.signal.aborted) return;
       output.textContent = issues.size ? '' : output.dataset.empty;
       var pending = [];
@@ -6033,7 +6047,7 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     fetch(form.action, {
       method: 'POST', credentials: 'same-origin',
       body: new URLSearchParams({ list: form.dataset.list, revision: form.dataset.revision,
-        project: form.elements.project.value, releases: String(form.elements.releases.checked), people: String(form.elements.people.checked), filterId: form.elements.filterId.value,
+        provider: form.elements.provider.value, project: form.elements.project.value, releases: String(form.elements.releases.checked), people: String(form.elements.people.checked), filterId: form.elements.filterId.value,
         enabled: String(form.elements.enabled.checked) })
     }).then(function (response) {
       if (response.status !== 204) throw new Error('Could not save');

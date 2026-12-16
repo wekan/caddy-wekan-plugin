@@ -48,6 +48,23 @@ func (s *Server) stopListSync(w http.ResponseWriter, r *http.Request, u *User) {
 	w.WriteHeader(http.StatusNoContent)
 }
 
+var gitlabSyncTarget = regexp.MustCompile(`^([1-9][0-9]{0,19}|(?:[a-z0-9_][a-z0-9_.-]*/)+[a-z0-9_][a-z0-9_.-]*)(?:@([1-9][0-9]{0,15}))?$`)
+
+func repositoryProvider(r *http.Request) (string, string) {
+	switch r.PostFormValue("provider") {
+	case "", "github":
+		return "github", "https://api.github.com"
+	case "gitlab":
+		return "gitlab", "https://gitlab.com"
+	}
+	return "", ""
+}
+
+func repositoryKey(provider, origin, project string) string {
+	key, _ := json.Marshal([]string{provider, origin, project})
+	return string(key)
+}
+
 var githubSyncTarget = regexp.MustCompile(`^([a-z0-9][a-z0-9-]{0,38}/[a-z0-9_.-]{1,100})(?:/([1-9][0-9]{0,15}))?$`)
 var githubMilestone = regexp.MustCompile(`^[1-9][0-9]{0,15}$`)
 
@@ -61,7 +78,16 @@ func (s *Server) saveGitHubSync(w http.ResponseWriter, r *http.Request, u *User)
 	id, previous := r.PostFormValue("list"), r.PostFormValue("revision")
 	project := strings.ToLower(strings.TrimSpace(r.PostFormValue("project")))
 	enabled := r.PostFormValue("enabled")
-	target := githubSyncTarget.FindStringSubmatch(project)
+	provider, origin := repositoryProvider(r)
+	if provider == "" || len(project) > 157 {
+		w.WriteHeader(http.StatusBadRequest)
+		return
+	}
+	pattern := githubSyncTarget
+	if provider == "gitlab" {
+		pattern = gitlabSyncTarget
+	}
+	target := pattern.FindStringSubmatch(project)
 	milestone := strings.TrimSpace(r.PostFormValue("filterId"))
 	if target == nil || (milestone != "" && (!githubMilestone.MatchString(milestone) ||
 		(target[2] != "" && target[2] != milestone))) {
@@ -96,12 +122,12 @@ func (s *Server) saveGitHubSync(w http.ResponseWriter, r *http.Request, u *User)
 		return
 	}
 	if list.Source != nil {
-		if previous == "" || list.Source["type"] != "github" || list.Source["publicRepository"] != true {
+		if previous == "" || list.Source["type"] != provider || list.Source["publicRepository"] != true {
 			w.WriteHeader(http.StatusConflict)
 			return
 		}
 		filter["syncSource.publicRepository"] = true
-		filter["syncSource.type"] = "github"
+		filter["syncSource.type"] = provider
 	} else {
 		filter["syncSource"] = bson.M{"$exists": false}
 	}
@@ -119,7 +145,7 @@ func (s *Server) saveGitHubSync(w http.ResponseWriter, r *http.Request, u *User)
 		filter["syncCredentialGeneration"] = generation
 	}
 	revision := randomID()
-	source := bson.M{"type": "github", "url": "https://api.github.com", "projectKey": project,
+	source := bson.M{"type": provider, "url": origin, "projectKey": project,
 		"enabled": enabled == "true", "publicRepository": true, "createCards": true,
 		"archiveCards": false, "fields": bson.A{"title", "description"}}
 	if r.PostFormValue("releases") == "true" {
@@ -133,7 +159,7 @@ func (s *Server) saveGitHubSync(w http.ResponseWriter, r *http.Request, u *User)
 	}
 	credential := bson.M{"_id": revision, "configurationId": revision, "listId": id,
 		"generation": generation, "incarnation": list.Lifetime, "runAsUserId": u.ID,
-		"username": "", "sourceKey": `["github","https://api.github.com","` + project + `"]`}
+		"username": "", "sourceKey": repositoryKey(provider, origin, project)}
 	credentials := s.db.Collection("listSyncCredentials")
 	if _, err := credentials.InsertOne(ctx, credential); err != nil {
 		w.WriteHeader(http.StatusInternalServerError)
@@ -166,6 +192,7 @@ func (s *Server) importGitHubIssue(w http.ResponseWriter, r *http.Request, u *Us
 		w.WriteHeader(http.StatusForbidden)
 		return
 	}
+	provider, origin := repositoryProvider(r)
 	id, lane := r.PostFormValue("list"), r.PostFormValue("lane")
 	revision, number := r.PostFormValue("revision"), r.PostFormValue("number")
 	title, body := strings.TrimSpace(r.PostFormValue("title")), r.PostFormValue("body")
@@ -189,7 +216,7 @@ func (s *Server) importGitHubIssue(w http.ResponseWriter, r *http.Request, u *Us
 	if s.db.Collection("lists").FindOne(ctx, bson.M{"_id": eq(id), "boardId": eq(b.ID),
 		"syncRevision": eq(revision), "deletedAt": nil, "archived": bson.M{"$ne": true}}).Decode(&list) != nil ||
 		(list.SwimlaneID != "" && list.SwimlaneID != lane) || list.SyncSource == nil ||
-		!list.SyncSource.PublicRepository || list.SyncSource.Type != "github" ||
+		!list.SyncSource.PublicRepository || provider == "" || list.SyncSource.Type != provider ||
 		list.SyncSource.FilterID != r.PostFormValue("filterId") || list.SyncSource.ProjectKey != r.PostFormValue("project") ||
 		(list.SyncSource.Enabled != nil && !*list.SyncSource.Enabled) {
 		w.WriteHeader(http.StatusConflict)
@@ -218,7 +245,7 @@ func (s *Server) importGitHubIssue(w http.ResponseWriter, r *http.Request, u *Us
 		}
 	}
 	project := list.SyncSource.ProjectKey
-	key := `["github","https://api.github.com","` + project + `"]`
+	key := repositoryKey(provider, origin, project)
 	cards := s.db.Collection("cards")
 	match := bson.M{"boardId": eq(b.ID), "listId": eq(id), "syncSourceKey": key, "syncExternalId": eq(number)}
 	count, err := cards.CountDocuments(ctx, match)
@@ -226,7 +253,14 @@ func (s *Server) importGitHubIssue(w http.ResponseWriter, r *http.Request, u *Us
 		w.WriteHeader(http.StatusInternalServerError)
 		return
 	}
-	description := strings.TrimSpace(body + "\n\nSource: #" + number + " https://github.com/" + project + "/issues/" + number)
+	link := "https://github.com/" + project + "/issues/" + number
+	if provider == "gitlab" {
+		link = origin + "/" + project + "/-/issues/" + number
+		if !strings.Contains(project, "/") {
+			link = origin + "/api/v4/projects/" + project + "/issues/" + number
+		}
+	}
+	description := strings.TrimSpace(body + "\n\nSource: #" + number + " " + link)
 	review := r.PostFormValue("review")
 	detach := r.PostFormValue("detach")
 	if count > 1 {
@@ -234,7 +268,7 @@ func (s *Server) importGitHubIssue(w http.ResponseWriter, r *http.Request, u *Us
 			ID    string `bson:"_id" json:"id"`
 			Title string `bson:"title" json:"title"`
 		}
-		match["syncSourceType"] = "github"
+		match["syncSourceType"] = provider
 		match["archived"] = bson.M{"$ne": true}
 		match["deletedAt"] = nil
 		cursor, err := cards.Find(ctx, match)
@@ -297,7 +331,7 @@ func (s *Server) importGitHubIssue(w http.ResponseWriter, r *http.Request, u *Us
 		}
 		match["archived"] = bson.M{"$ne": true}
 		match["deletedAt"] = nil
-		match["syncSourceType"] = "github"
+		match["syncSourceType"] = provider
 		if cards.FindOne(ctx, match).Decode(&card) != nil {
 			w.WriteHeader(http.StatusConflict)
 			return
@@ -393,7 +427,7 @@ func (s *Server) importGitHubIssue(w http.ResponseWriter, r *http.Request, u *Us
 		}
 	} else {
 		extra := bson.M{"description": description,
-			"syncExternalId": number, "syncSourceType": "github", "syncSourceKey": key,
+			"syncExternalId": number, "syncSourceType": provider, "syncSourceKey": key,
 			"syncLastSource": bson.M{"title": title, "description": description}}
 		if milestone != "" {
 			ids, err := s.githubRelease(r, b.ID, milestone)
@@ -433,15 +467,15 @@ func (s *Server) githubRelease(r *http.Request, boardID, milestone string) ([]st
 	if !githubIssueNumber.MatchString(milestone) || name == "" || len(name) > 1024 {
 		return nil, fmt.Errorf("invalid milestone")
 	}
-	const origin = "https://api.github.com"
-	raw, _ := json.Marshal([]string{boardID, "release", "github", origin, milestone})
+	provider, origin := repositoryProvider(r)
+	raw, _ := json.Marshal([]string{boardID, "release", provider, origin, milestone})
 	digest := sha256.Sum256(raw)
 	id := fmt.Sprintf("sync-release-%x", digest[:12])
 	releases := s.db.Collection("scrumReleases")
 	var existing struct {
 		ID string `bson:"_id"`
 	}
-	filter := bson.M{"boardId": eq(boardID), "provenance.system": "github", "provenance.projectId": origin, "provenance.recordId": eq(milestone)}
+	filter := bson.M{"boardId": eq(boardID), "provenance.system": provider, "provenance.projectId": origin, "provenance.recordId": eq(milestone)}
 	if err := releases.FindOne(r.Context(), filter).Decode(&existing); err == nil {
 		return []string{existing.ID}, nil
 	} else if err != mongo.ErrNoDocuments {
@@ -456,7 +490,7 @@ func (s *Server) githubRelease(r *http.Request, boardID, milestone string) ([]st
 		notes = notes[:10000]
 	}
 	record := bson.M{"_id": id, "boardId": boardID, "name": name, "state": state, "notes": string(notes),
-		"provenance": bson.M{"system": "github", "projectId": origin, "recordId": milestone}}
+		"provenance": bson.M{"system": provider, "projectId": origin, "recordId": milestone}}
 	date := func(field string) (time.Time, bool) {
 		ms, err := strconv.ParseInt(r.PostFormValue(field), 10, 64)
 		return time.UnixMilli(ms).UTC(), err == nil && ms >= 0 && ms < 253402300800000

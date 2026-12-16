@@ -1676,7 +1676,12 @@
       if .IsBoardAdmin
         form.js-github-sync(method="post", action="/b/{{.Board.ID}}/lists/github-sync", hidden)
           label
-            | GitHub ({{t $.L "public"}})
+            | {{t $.L "list-sync-source-type"}} ({{t $.L "public"}})
+            select.js-repository-provider(name="provider")
+              option(value="github") GitHub
+              option(value="gitlab") GitLab.com
+          label
+            | {{t $.L "list-sync-project-key"}}
             input(name="project", required, maxlength="157", placeholder="{{t $.L `list-sync-project-key-placeholder`}}")
           label
             | {{t $.L "vcs-milestones"}} #
