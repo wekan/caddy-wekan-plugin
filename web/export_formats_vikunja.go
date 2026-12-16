@@ -87,7 +87,7 @@ func vikunjaPriority(value any) int {
 // formatVikunja is WeKan's formatVikunja and vikunjaArchiveFiles together:
 // data.json's text.
 func formatVikunja(d extBoard, now time.Time) string {
-	sprints := exportSprintNames(d)
+	planning := exportTextPlanning(d)
 	stamp := isoDate(now)
 	const step = 65536
 	title := jsTrim(d.Board.Title)
@@ -386,7 +386,13 @@ func formatVikunja(d extBoard, now time.Time) string {
 			}
 			description += field.Key + ": " + cdString(field.Value)
 		}
-		t.set("description", vikunjaHTML(appendExportSprint(description, sprints[i.SprintID]), checklists[taskID]))
+		for _, line := range planning(i) {
+			if description != "" {
+				description += "\n"
+			}
+			description += line
+		}
+		t.set("description", vikunjaHTML(description, checklists[taskID]))
 		p.tasks = append(p.tasks, t)
 		if r, ok := refs[i.CardID]; ok && r.taskID == taskID {
 			r.task = t
