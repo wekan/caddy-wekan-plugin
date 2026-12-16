@@ -710,7 +710,11 @@ func (s *Server) activityRecoveryMethods() map[string]methodFunc {
 					break
 				}
 			}
-			return map[string]any{"visited": t.Visited, "completed": t.Completed, "skipped": t.Skipped, "failed": t.Failed, "busy": t.Busy, "cancelled": t.Cancelled}, nil
+			remaining, err := s.db.Collection("activityNotificationIntents").CountDocuments(r.Context(), bson.M{"state": "pending"})
+			if err != nil {
+				return nil, recoveryError(err, false)
+			}
+			return map[string]any{"visited": t.Visited, "completed": t.Completed, "skipped": t.Skipped, "failed": t.Failed, "busy": t.Busy, "cancelled": t.Cancelled, "remaining": remaining}, nil
 		},
 	}
 }
