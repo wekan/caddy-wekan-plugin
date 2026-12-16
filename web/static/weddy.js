@@ -5756,7 +5756,7 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     summary.hidden = !settings || !settings.type;
     document.querySelector('.js-pop-over .js-list-sync-none').hidden = !summary.hidden;
     var editor = document.querySelector('.js-pop-over .js-github-sync');
-    if (editor && settings && (!settings.type || (['github', 'gitlab'].includes(settings.type) && settings.public === 'true'))) {
+    if (editor && settings && (!settings.type || (['github', 'gitlab', 'gitea', 'forgejo'].includes(settings.type) && settings.public === 'true'))) {
       editor.hidden = false;
       editor.dataset.list = menuList.dataset.list;
       editor.dataset.revision = settings.revision;
@@ -5785,8 +5785,12 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     stop.dataset.revision = settings.revision;
   });
   // Read only public issues. Never send the board session or a referrer to the tracker.
+  function forgeOrigin(provider) {
+    return provider === 'forgejo' ? 'https://codeberg.org' : provider === 'gitea' ? 'https://gitea.com' : '';
+  }
   async function publicRepositoryIssues(provider, project, filter, signal) {
     var gitlab = provider === 'gitlab';
+    var forge = forgeOrigin(provider);
     var target = gitlab
       ? /^([1-9][0-9]{0,19}|(?:[a-z0-9_][a-z0-9_.-]*\/)+[a-z0-9_][a-z0-9_.-]*)(?:@([1-9][0-9]{0,15}))?$/.exec(project.trim().toLowerCase())
       : /^([a-z0-9][a-z0-9-]{0,38}\/[a-z0-9_.-]{1,100})(?:\/([1-9][0-9]{0,15}))?$/.exec(project.trim().toLowerCase());
@@ -5795,7 +5799,7 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     }
     var milestone = filter || target[2];
     if (milestone && !/^[1-9][0-9]{0,15}$/.test(milestone)) throw new Error('Invalid milestone');
-    var base = gitlab ? 'https://gitlab.com/api/v4/projects/' + encodeURIComponent(target[1]) +
+    var base = forge ? forge + '/api/v1/repos/' + target[1] : gitlab ? 'https://gitlab.com/api/v4/projects/' + encodeURIComponent(target[1]) +
       (milestone ? '/milestones/' + milestone : '') : 'https://api.github.com/repos/' + target[1];
     async function read(path) {
       var response = await fetch(base + path, {
@@ -5806,15 +5810,16 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     }
     if (milestone && !gitlab) {
       var record = await read('/milestones/' + milestone);
-      if (String(record.number) !== milestone) throw new Error('Unknown milestone');
+      if (String(forge ? record.id : record.number) !== milestone) throw new Error('Unknown milestone');
     }
     var issues = new Map();
     for (var page = 1; page <= 10; page++) {
-      var batch = await read(gitlab ? '/issues?per_page=100&page=' + page : '/issues?state=all&per_page=100&page=' + page +
+      var batch = await read(forge ? '/issues?state=all&type=issues&limit=100&page=' + page : gitlab ? '/issues?per_page=100&page=' + page : '/issues?state=all&per_page=100&page=' + page +
         (milestone ? '&milestone=' + milestone : ''));
       if (!Array.isArray(batch) || batch.length > 100) throw new Error('Invalid page');
       batch.forEach(function (issue) {
-        if (milestone && (!issue.milestone || String(gitlab ? issue.milestone.id : issue.milestone.number) !== milestone)) {
+        if (forge && milestone && (!issue.milestone || String(issue.milestone.id) !== milestone)) return;
+        if (!forge && milestone && (!issue.milestone || String(gitlab ? issue.milestone.id : issue.milestone.number) !== milestone)) {
           throw new Error('Wrong milestone');
         }
         if (gitlab) {
@@ -5848,7 +5853,9 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     var stamp = Date.parse(value);
     return Number.isFinite(stamp) && stamp >= 0 && stamp < 253402300800000 ? String(stamp) : '';
   }
-  async function repositoryAssigneeEmails(issue, profiles, gitlab) {
+  async function repositoryAssigneeEmails(issue, profiles, provider) {
+    var gitlab = provider === 'gitlab';
+    var forge = forgeOrigin(provider);
     if (!Array.isArray(issue.assignees)) return '';
     var emails = [];
     for (var user of issue.assignees) {
@@ -5858,7 +5865,11 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
         continue;
       }
       if (!profiles.has(id)) {
-        var response = await fetch((gitlab ? 'https://gitlab.com/api/v4/users/' : 'https://api.github.com/user/') + id, {
+        if (forge && (typeof user.login !== 'string' || !/^[a-z0-9_][a-z0-9_.-]*$/i.test(user.login))) {
+          emails.push('');
+          continue;
+        }
+        var response = await fetch(forge ? forge + '/api/v1/users/' + user.login : (gitlab ? 'https://gitlab.com/api/v4/users/' : 'https://api.github.com/user/') + id, {
           credentials: 'omit', referrerPolicy: 'no-referrer', redirect: 'error'
         });
         if (!response.ok && response.status !== 403 && response.status !== 404) throw new Error('Profile lookup failed');
@@ -5950,7 +5961,7 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
       while (pending.length && form.isConnected) {
         var issue = pending[0];
         trigger.value = (total - pending.length) + ' / ' + total + ' · #' + issue.number;
-        var emails = form.dataset.people === 'true' ? await repositoryAssigneeEmails(issue, profiles, form.elements.provider.value === 'gitlab') : '';
+        var emails = form.dataset.people === 'true' ? await repositoryAssigneeEmails(issue, profiles, form.elements.provider.value) : '';
         if (!form.isConnected) return;
         var response = await fetch(form.action.replace(/github-sync$/, 'github-issue'), {
           method: 'POST', credentials: 'same-origin',

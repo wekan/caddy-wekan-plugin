@@ -54,6 +54,10 @@ func repositoryProvider(r *http.Request) (string, string) {
 	switch r.PostFormValue("provider") {
 	case "", "github":
 		return "github", "https://api.github.com"
+	case "forgejo":
+		return "forgejo", "https://codeberg.org"
+	case "gitea":
+		return "gitea", "https://gitea.com"
 	case "gitlab":
 		return "gitlab", "https://gitlab.com"
 	}
@@ -254,7 +258,9 @@ func (s *Server) importGitHubIssue(w http.ResponseWriter, r *http.Request, u *Us
 		return
 	}
 	link := "https://github.com/" + project + "/issues/" + number
-	if provider == "gitlab" {
+	if provider == "forgejo" || provider == "gitea" {
+		link = origin + "/" + project + "/issues/" + number
+	} else if provider == "gitlab" {
 		link = origin + "/" + project + "/-/issues/" + number
 		if !strings.Contains(project, "/") {
 			link = origin + "/api/v4/projects/" + project + "/issues/" + number

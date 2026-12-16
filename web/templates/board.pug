@@ -1680,6 +1680,8 @@
             select.js-repository-provider(name="provider")
               option(value="github") GitHub
               option(value="gitlab") GitLab.com
+              option(value="forgejo") Codeberg
+              option(value="gitea") Gitea.com
           label
             | {{t $.L "list-sync-project-key"}}
             input(name="project", required, maxlength="157", placeholder="{{t $.L `list-sync-project-key-placeholder`}}")
