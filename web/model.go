@@ -426,11 +426,12 @@ type Swimlane struct {
 }
 
 type listSyncSummary struct {
-	FilterID         string `bson:"filterId,omitempty"`
-	PublicRepository bool   `bson:"publicRepository,omitempty"`
-	Type             string `bson:"type"`
-	ProjectKey       string `bson:"projectKey"`
-	Enabled          *bool  `bson:"enabled,omitempty"`
+	Fields           []string `bson:"fields,omitempty"`
+	FilterID         string   `bson:"filterId,omitempty"`
+	PublicRepository bool     `bson:"publicRepository,omitempty"`
+	Type             string   `bson:"type"`
+	ProjectKey       string   `bson:"projectKey"`
+	Enabled          *bool    `bson:"enabled,omitempty"`
 }
 
 // List is a document of the lists collection. SwimlaneID is set for a list of

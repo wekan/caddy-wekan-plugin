@@ -1,14 +1,18 @@
 package web
 
 import (
+	"crypto/sha256"
 	"encoding/json"
+	"fmt"
 	"net/http"
 	"regexp"
+	"slices"
 	"sort"
 	"strings"
 	"time"
 
 	"go.mongodb.org/mongo-driver/v2/bson"
+	"go.mongodb.org/mongo-driver/v2/mongo"
 )
 
 // Invalidate the credential pointer in the same write that removes the source.
@@ -116,6 +120,9 @@ func (s *Server) saveGitHubSync(w http.ResponseWriter, r *http.Request, u *User)
 	source := bson.M{"type": "github", "url": "https://api.github.com", "projectKey": project,
 		"enabled": enabled == "true", "publicRepository": true, "createCards": true,
 		"archiveCards": false, "fields": bson.A{"title", "description"}}
+	if r.PostFormValue("releases") == "true" {
+		source["fields"] = bson.A{"title", "description", "releases"}
+	}
 	if milestone != "" {
 		source["filterId"] = milestone
 	}
@@ -182,6 +189,20 @@ func (s *Server) importGitHubIssue(w http.ResponseWriter, r *http.Request, u *Us
 		(list.SyncSource.Enabled != nil && !*list.SyncSource.Enabled) {
 		w.WriteHeader(http.StatusConflict)
 		return
+	}
+	milestone := r.PostFormValue("milestoneId")
+	if !list.SyncSource.SyncReleases() {
+		milestone = ""
+	}
+	if milestone != "" {
+		enabled, err := s.db.Collection("boards").CountDocuments(ctx, bson.M{"_id": eq(b.ID), "scrum.enabled": true})
+		if err != nil {
+			w.WriteHeader(http.StatusInternalServerError)
+			return
+		}
+		if enabled == 0 {
+			milestone = ""
+		}
 	}
 	project := list.SyncSource.ProjectKey
 	key := `["github","https://api.github.com","` + project + `"]`
@@ -255,6 +276,8 @@ func (s *Server) importGitHubIssue(w http.ResponseWriter, r *http.Request, u *Us
 			ID          string `bson:"_id"`
 			Title       string `bson:"title"`
 			Description string `bson:"description"`
+			Scrum       bson.M `bson:"scrum"`
+			Revision    any    `bson:"scrumRevision"`
 			Last        bson.M `bson:"syncLastSource"`
 		}
 		match["archived"] = bson.M{"$ne": true}
@@ -309,12 +332,38 @@ func (s *Server) importGitHubIssue(w http.ResponseWriter, r *http.Request, u *Us
 				return
 			}
 		}
+		if milestone != "" {
+			ids, err := s.githubRelease(r, b.ID, milestone)
+			if err != nil {
+				w.WriteHeader(http.StatusConflict)
+				return
+			}
+			old := stringsOf(card.Last["releases"])
+			if !slices.Equal(ids, old) {
+				localIDs := cardReleaseIds(card.Scrum)
+				next := slices.DeleteFunc(slices.Clone(localIDs), func(id string) bool { return slices.Contains(old, id) && !slices.Contains(ids, id) })
+				for _, id := range ids {
+					if len(next) < 100 && !slices.Contains(old, id) && !slices.Contains(next, id) {
+						next = append(next, id)
+					}
+				}
+				set["syncLastSource.releases"] = ids
+				match["scrumRevision"] = card.Revision
+				if !slices.Equal(localIDs, next) {
+					set["scrum"] = withCardReleaseIds(card.Scrum, next)
+				}
+			}
+		}
 		if len(set) == 0 {
 			w.WriteHeader(http.StatusNoContent)
 			return
 		}
 		set["modifiedAt"] = time.Now().UTC()
-		result, err := cards.UpdateOne(ctx, match, bson.M{"$set": set})
+		update := bson.M{"$set": set}
+		if _, changed := set["scrum"]; changed {
+			update["$inc"] = bson.M{"scrumRevision": 1}
+		}
+		result, err := cards.UpdateOne(ctx, match, update)
 		if err != nil {
 			w.WriteHeader(http.StatusInternalServerError)
 			return
@@ -324,9 +373,22 @@ func (s *Server) importGitHubIssue(w http.ResponseWriter, r *http.Request, u *Us
 			return
 		}
 	} else {
-		_, err = s.AddCardWith(ctx, b, u, id, lane, title, bson.M{"description": description,
+		extra := bson.M{"description": description,
 			"syncExternalId": number, "syncSourceType": "github", "syncSourceKey": key,
-			"syncLastSource": bson.M{"title": title, "description": description}})
+			"syncLastSource": bson.M{"title": title, "description": description}}
+		if milestone != "" {
+			ids, err := s.githubRelease(r, b.ID, milestone)
+			if err != nil {
+				w.WriteHeader(http.StatusConflict)
+				return
+			}
+			extra["syncLastSource"].(bson.M)["releases"] = ids
+			if len(ids) > 0 {
+				extra["scrum"] = withCardReleaseIds(nil, ids)
+				extra["scrumRevision"] = 1
+			}
+		}
+		_, err = s.AddCardWith(ctx, b, u, id, lane, title, extra)
 		if err != nil {
 			w.WriteHeader(http.StatusInternalServerError)
 			return
@@ -334,4 +396,40 @@ func (s *Server) importGitHubIssue(w http.ResponseWriter, r *http.Request, u *Us
 	}
 	s.hub.publishFrom(b.ID, "board-changed", r.Header.Get("X-Weddy-Page"))
 	w.WriteHeader(http.StatusNoContent)
+}
+
+func (summary *listSyncSummary) SyncReleases() bool {
+	return slices.Contains(summary.Fields, "releases")
+}
+
+// GitHub milestone IDs are global. Use listSyncPlanning.js's board-scoped ID.
+func (s *Server) githubRelease(r *http.Request, boardID, milestone string) ([]string, error) {
+	if milestone == "none" {
+		return []string{}, nil
+	}
+	name := strings.TrimSpace(r.PostFormValue("milestoneName"))
+	if !githubIssueNumber.MatchString(milestone) || name == "" || len(name) > 1024 {
+		return nil, fmt.Errorf("invalid milestone")
+	}
+	const origin = "https://api.github.com"
+	raw, _ := json.Marshal([]string{boardID, "release", "github", origin, milestone})
+	digest := sha256.Sum256(raw)
+	id := fmt.Sprintf("sync-release-%x", digest[:12])
+	releases := s.db.Collection("scrumReleases")
+	var existing struct {
+		ID string `bson:"_id"`
+	}
+	filter := bson.M{"boardId": eq(boardID), "provenance.system": "github", "provenance.projectId": origin, "provenance.recordId": eq(milestone)}
+	if err := releases.FindOne(r.Context(), filter).Decode(&existing); err == nil {
+		return []string{existing.ID}, nil
+	} else if err != mongo.ErrNoDocuments {
+		return nil, err
+	}
+	state := "planned"
+	if r.PostFormValue("milestoneState") == "closed" {
+		state = "released"
+	}
+	_, err := releases.InsertOne(r.Context(), bson.M{"_id": id, "boardId": boardID, "name": name, "state": state, "notes": "",
+		"provenance": bson.M{"system": "github", "projectId": origin, "recordId": milestone}})
+	return []string{id}, err
 }

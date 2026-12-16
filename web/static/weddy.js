@@ -5766,6 +5766,8 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
       editor.dataset.enabled = settings.enabled;
       editor.elements.filterId.value = settings.filter || '';
       editor.elements.project.value = settings.project || '';
+      editor.dataset.releases = settings.releases || 'false';
+      editor.elements.releases.checked = editor.dataset.releases === 'true';
       editor.elements.enabled.checked = settings.enabled !== 'false';
     }
     if (summary.hidden) return;
@@ -5904,7 +5906,11 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
           method: 'POST', credentials: 'same-origin',
           body: new URLSearchParams(Object.assign({ list: form.dataset.list, lane: form.dataset.lane,
             revision: form.dataset.revision, project: form.dataset.project, filterId: form.dataset.filter,
-            number: issue.number, title: issue.title, body: issue.body || '' }, choices))
+            milestoneId: issue.milestone === null ? 'none' :
+                  (issue.milestone && Number.isSafeInteger(issue.milestone.id) ? issue.milestone.id : ''),
+                milestoneName: issue.milestone && issue.milestone.title || '',
+                milestoneState: issue.milestone && issue.milestone.state || '',
+                number: issue.number, title: issue.title, body: issue.body || '' }, choices))
         });
         if (response.status === 409 && (response.headers.get('content-type') || '').includes('application/json')) {
           conflict = await response.json();
@@ -5951,7 +5957,7 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
         row.textContent = '#' + issue.number + ' ' + issue.title;
         output.appendChild(row);
         if (!form.dataset.revision || form.dataset.enabled !== 'true' || !form.elements.enabled.checked ||
-            form.elements.project.value !== form.dataset.project ||
+            String(form.elements.releases.checked) !== form.dataset.releases || form.elements.project.value !== form.dataset.project ||
             form.elements.filterId.value !== form.dataset.filter || issue.state !== 'open') return;
         var add = document.createElement('input');
         add.type = 'button';
@@ -5986,7 +5992,7 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     fetch(form.action, {
       method: 'POST', credentials: 'same-origin',
       body: new URLSearchParams({ list: form.dataset.list, revision: form.dataset.revision,
-        project: form.elements.project.value, filterId: form.elements.filterId.value,
+        project: form.elements.project.value, releases: String(form.elements.releases.checked), filterId: form.elements.filterId.value,
         enabled: String(form.elements.enabled.checked) })
     }).then(function (response) {
       if (response.status !== 204) throw new Error('Could not save');
