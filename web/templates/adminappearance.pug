@@ -157,7 +157,7 @@
         input(type="checkbox", name="privateOnly")
       |  {{t $.L "tableVisibilityMode-allowPrivateOnly"}}
     button(type="submit") {{t $.L "save"}}
-  form.js-admin-support(data-setting="{{.SettingID}}")
+  form.js-admin-support(method="post", action="/admin/settings/support", data-setting="{{.SettingID}}")
     h2
       a(href="/support") {{t $.L "support"}}
     label
