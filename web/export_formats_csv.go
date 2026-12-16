@@ -1204,7 +1204,7 @@ func formatNotionCsv(d extBoard) string {
 }
 
 func formatAzureDevOpsCSV(d extBoard) string {
-	sprints := exportSprintNames(d)
+	planning := exportTextPlanning(d)
 	types := []string{"Epic", "Feature", "User Story", "Product Backlog Item", "Requirement", "Bug", "Task",
 		"Issue", "Impediment", "Test Case", "Change Request", "Review", "Risk"}
 	states := []string{"New", "Active", "Resolved", "Closed", "Removed", "To Do", "Doing", "Done",
@@ -1254,7 +1254,14 @@ func formatAzureDevOpsCSV(d extBoard) string {
 			title = "Untitled"
 		}
 		description := ""
-		if content := appendExportSprint(item.Description, sprints[item.SprintID]); jsTrim(content) != "" {
+		content := item.Description
+		for _, line := range planning(item) {
+			if content != "" {
+				content += "\n"
+			}
+			content += line
+		}
+		if jsTrim(content) != "" {
 			description = vikunjaHTML(content, item.Checklists)
 		}
 		row := []string{"", kind, title, jsTrim(item.Owner), state, strings.Join(uniqueNonEmpty(tags), "; "), description}
