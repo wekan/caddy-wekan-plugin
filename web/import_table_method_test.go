@@ -74,6 +74,11 @@ func TestImportBoardCsvAndExcel(t *testing.T) {
 	_ = w.db.Collection("cards").FindOne(ctx, bson.M{"boardId": id, "title": "B"}).Decode(&seven)
 	var list bson.M
 	_ = w.db.Collection("lists").FindOne(ctx, bson.M{"_id": seven["listId"]}).Decode(&list)
+	doing := w.s.findDoc(ctx, "lists", bson.M{"boardId": id, "title": "Doing"})
+	first, second := strOf(doing["syncCredentialIncarnation"]), strOf(list["syncCredentialIncarnation"])
+	if first == "" || second == "" || first == second {
+		t.Fatal("CSV lists must receive distinct List Sync identities")
+	}
 	if list["title"] != "7" {
 		t.Errorf("a number cell is its text: %v", list["title"])
 	}
