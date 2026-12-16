@@ -415,6 +415,7 @@ func (s *Server) importGeneral(ctx context.Context, u *User, doc any, source str
 			list["archived"] = true
 			list["archivedAt"] = g.now
 		}
+		resetCopiedListSync(list)
 		if _, err := s.db.Collection("lists").InsertOne(ctx, list); err != nil {
 			return nil, err
 		}

@@ -327,7 +327,7 @@ func (g *generalImport) storeJiraClosedSprints(boardID string, cards []string, s
 				listID := g.lists[row.list]
 				if listID == "" && row.list != "" {
 					listID = randomID()
-					if _, err := g.s.db.Collection("lists").InsertOne(g.ctx, bson.M{"_id": listID, "title": row.list,
+					if _, err := g.s.db.Collection("lists").InsertOne(g.ctx, bson.M{"_id": listID, "title": row.list, "syncCredentialIncarnation": randomID(),
 						"boardId": boardID, "archived": !sprint.activeHistory[row.list], "createdAt": g.now}); err != nil {
 						return nil, err
 					}

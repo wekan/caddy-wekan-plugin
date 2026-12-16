@@ -374,7 +374,7 @@ func (s *Server) importTable(ctx context.Context, u *User, title string, rows []
 		}
 		id := randomID()
 		_, _ = s.db.Collection("lists").InsertOne(ctx, bson.M{"_id": id, "title": name, "boardId": b.ID, "sort": float64(len(lists)), // inserted, not a filter
-			"archived": false, "createdAt": now, "type": "list", "swimlaneId": ""}) // inserted, not a filter
+			"archived": false, "createdAt": now, "type": "list", "syncCredentialIncarnation": randomID(), "swimlaneId": ""}) // inserted, not a filter
 		lists[name] = id
 		return id
 	}
