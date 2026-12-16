@@ -354,6 +354,23 @@ func planeNames(v any) []string {
 	return out
 }
 
+func planeCycleNames(v any) []string {
+	var names []string
+	for _, item := range taigaList(v) {
+		name, _ := item.(string)
+		if record, ok := item.(jsObject); ok {
+			name, _ = jsGet(record, "name").(string)
+			if jsTrim(name) == "" {
+				name, _ = jsGet(record, "title").(string)
+			}
+		}
+		if name = jsTrim(name); name != "" {
+			names = append(names, name)
+		}
+	}
+	return names
+}
+
 func parsePlaneExport(input any, files []planeFile) (jsObject, error) {
 	unsupported := []any{}
 	report := func(path, reason string) { unsupported = append(unsupported, importUnsupportedObj(path, reason)) }
@@ -482,7 +499,7 @@ func parsePlaneExport(input any, files []planeFile) (jsObject, error) {
 				custom.set("Estimate", estimate)
 			}
 		}
-		cycles := planeNames(jsGet(obj, "cycles"))
+		cycles := planeCycleNames(jsGet(obj, "cycles"))
 		if len(cycles) > 0 {
 			custom.set("Cycle", strings.Join(cycles, ", "))
 		}
