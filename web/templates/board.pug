@@ -2192,6 +2192,8 @@
             button(type="submit") {{t $.L "apply"}}
         if .WeeklyFlow.ForecastError
           p(role="alert") {{t $.L "error"}}
+        else if and .WeeklyFlow.ForecastOptions (not .WeeklyFlow.Rows)
+          p(role="status") {{t $.L "forecast-not-enough"}}
         if .WeeklyFlow.Export
           button.js-export-chart(type="button", data-chart-key="{{.WeeklyFlow.ChartKey}}", data-board="{{.Board.ID}}") {{t $.L "export"}}
         if .WeeklyFlow.Bars
