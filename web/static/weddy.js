@@ -5823,6 +5823,39 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     form.querySelector('.js-github-results').textContent = '';
     form.querySelector('[role=alert]').hidden = true;
   });
+  // Each response acknowledges one issue. Keep the unacknowledged suffix
+  // for retry, including an issue whose response may have been lost.
+  async function importGitHubIssues(form, pending, trigger) {
+    var error = form.querySelector('[role=alert]');
+    var controls = Array.from(form.querySelectorAll('input:enabled, button:enabled'));
+    var label = trigger.value;
+    var total = pending.length;
+    controls.forEach(function (control) { control.disabled = true; });
+    error.hidden = true;
+    try {
+      while (pending.length && form.isConnected) {
+        var issue = pending[0];
+        trigger.value = (total - pending.length) + ' / ' + total + ' · #' + issue.number;
+        var response = await fetch(form.action.replace(/github-sync$/, 'github-issue'), {
+          method: 'POST', credentials: 'same-origin',
+          body: new URLSearchParams({ list: form.dataset.list, lane: form.dataset.lane,
+            revision: form.dataset.revision, project: form.dataset.project, filterId: form.dataset.filter,
+            number: issue.number, title: issue.title, body: issue.body || '' })
+        });
+        if (response.status !== 204) throw new Error('Import failed');
+        pending.shift();
+      }
+      if (form.isConnected) window.location.reload();
+    } catch (failure) {
+      controls.forEach(function (control) { control.disabled = false; });
+      trigger.value = total === 1 ? label : form.querySelector('.js-github-results').dataset.import +
+        ' (' + pending.length + ')';
+      error.textContent = error.dataset.message || error.textContent;
+      error.dataset.message = error.textContent;
+      error.textContent += ' · #' + pending[0].number;
+      error.hidden = false;
+    }
+  }
   up.on('click', '.js-github-preview', async function (event, button) {
     event.preventDefault();
     var form = button.form;
@@ -5838,6 +5871,7 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
       var issues = await publicGitHubIssues(form.elements.project.value, form.elements.filterId.value.trim(), request.signal);
       if (request.signal.aborted) return;
       output.textContent = issues.size ? '' : output.dataset.empty;
+      var pending = [];
       issues.forEach(function (issue) {
         var row = document.createElement('p');
         row.textContent = '#' + issue.number + ' ' + issue.title;
@@ -5849,25 +5883,18 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
         add.type = 'button';
         add.className = 'js-import-github-issue';
         add.value = output.dataset.import + ' #' + issue.number;
-        add.addEventListener('click', async function () {
-          add.disabled = true;
-          error.hidden = true;
-          try {
-            var response = await fetch(form.action.replace(/github-sync$/, 'github-issue'), {
-              method: 'POST', credentials: 'same-origin',
-              body: new URLSearchParams({ list: form.dataset.list, lane: form.dataset.lane,
-                revision: form.dataset.revision, project: form.dataset.project, filterId: form.dataset.filter,
-                number: issue.number, title: issue.title, body: issue.body || '' })
-            });
-            if (response.status !== 204) throw new Error('Import failed');
-            window.location.reload();
-          } catch (failure) {
-            error.hidden = false;
-            add.disabled = false;
-          }
-        });
+        pending.push(issue);
+        add.addEventListener('click', function () { importGitHubIssues(form, [issue], add); });
         output.appendChild(add);
       });
+      if (pending.length > 1) {
+        var bulk = document.createElement('input');
+        bulk.type = 'button';
+        bulk.className = 'js-import-github-all';
+        bulk.value = output.dataset.import + ' (' + pending.length + ')';
+        bulk.addEventListener('click', function () { importGitHubIssues(form, pending, bulk); });
+        output.prepend(bulk);
+      }
     } catch (failure) {
       if (output.textContent) error.hidden = false;
       output.textContent = '';
