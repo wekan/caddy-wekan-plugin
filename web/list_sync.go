@@ -4,6 +4,7 @@ import (
 	"net/http"
 	"regexp"
 	"strings"
+	"time"
 
 	"go.mongodb.org/mongo-driver/v2/bson"
 )
@@ -182,14 +183,64 @@ func (s *Server) importGitHubIssue(w http.ResponseWriter, r *http.Request, u *Us
 	}
 	project := list.SyncSource.ProjectKey
 	key := `["github","https://api.github.com","` + project + `"]`
-	count, err := s.db.Collection("cards").CountDocuments(ctx, bson.M{"boardId": eq(b.ID),
-		"listId": eq(id), "syncSourceKey": key, "syncExternalId": eq(number)})
+	cards := s.db.Collection("cards")
+	match := bson.M{"boardId": eq(b.ID), "listId": eq(id), "syncSourceKey": key, "syncExternalId": eq(number)}
+	count, err := cards.CountDocuments(ctx, match)
 	if err != nil {
 		w.WriteHeader(http.StatusInternalServerError)
 		return
 	}
-	if count == 0 {
-		description := strings.TrimSpace(body + "\n\nSource: #" + number + " https://github.com/" + project + "/issues/" + number)
+	description := strings.TrimSpace(body + "\n\nSource: #" + number + " https://github.com/" + project + "/issues/" + number)
+	if count > 1 {
+		w.WriteHeader(http.StatusConflict)
+		return
+	}
+	if count == 1 {
+		var card struct {
+			ID          string `bson:"_id"`
+			Title       string `bson:"title"`
+			Description string `bson:"description"`
+			Last        bson.M `bson:"syncLastSource"`
+		}
+		match["archived"] = bson.M{"$ne": true}
+		match["deletedAt"] = nil
+		match["syncSourceType"] = "github"
+		if cards.FindOne(ctx, match).Decode(&card) != nil {
+			w.WriteHeader(http.StatusConflict)
+			return
+		}
+		match["_id"] = eq(card.ID)
+		local := map[string]string{"title": card.Title, "description": card.Description}
+		set := bson.M{}
+		for field, incoming := range map[string]string{"title": title, "description": description} {
+			last, known := card.Last[field].(string)
+			if !known || (local[field] != last && incoming != last && local[field] != incoming) {
+				w.WriteHeader(http.StatusConflict)
+				return
+			}
+			// Compare both fields again in the write to protect concurrent edits.
+			match[field] = eq(local[field])
+			match["syncLastSource."+field] = eq(last)
+			if incoming != last {
+				set[field] = incoming
+				set["syncLastSource."+field] = incoming
+			}
+		}
+		if len(set) == 0 {
+			w.WriteHeader(http.StatusNoContent)
+			return
+		}
+		set["modifiedAt"] = time.Now().UTC()
+		result, err := cards.UpdateOne(ctx, match, bson.M{"$set": set})
+		if err != nil {
+			w.WriteHeader(http.StatusInternalServerError)
+			return
+		}
+		if result.MatchedCount != 1 {
+			w.WriteHeader(http.StatusConflict)
+			return
+		}
+	} else {
 		_, err = s.AddCardWith(ctx, b, u, id, lane, title, bson.M{"description": description,
 			"syncExternalId": number, "syncSourceType": "github", "syncSourceKey": key,
 			"syncLastSource": bson.M{"title": title, "description": description}})
@@ -197,7 +248,7 @@ func (s *Server) importGitHubIssue(w http.ResponseWriter, r *http.Request, u *Us
 			w.WriteHeader(http.StatusInternalServerError)
 			return
 		}
-		s.hub.publishFrom(b.ID, "board-changed", r.Header.Get("X-Weddy-Page"))
 	}
+	s.hub.publishFrom(b.ID, "board-changed", r.Header.Get("X-Weddy-Page"))
 	w.WriteHeader(http.StatusNoContent)
 }
