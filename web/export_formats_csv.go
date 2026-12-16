@@ -173,7 +173,7 @@ func todoistDate(iso string) string {
 }
 
 func formatTodoistCsv(d extBoard) string {
-	sprints := exportSprintNames(d)
+	planning := exportTextPlanning(d)
 	row := func(values map[string]string) []string {
 		out := make([]string, len(todoistColumns))
 		for k, c := range todoistColumns {
@@ -220,7 +220,14 @@ func formatTodoistCsv(d extBoard) string {
 			if title == "" {
 				title = "Untitled"
 			}
-			v := map[string]string{"TYPE": "task", "CONTENT": strings.Join(append([]string{title}, tags...), " "), "DESCRIPTION": appendExportSprint(outlineCardBody(i), sprints[i.SprintID]),
+			description := outlineCardBody(i)
+			for _, line := range planning(i) {
+				if description != "" {
+					description += "\n"
+				}
+				description += line
+			}
+			v := map[string]string{"TYPE": "task", "CONTENT": strings.Join(append([]string{title}, tags...), " "), "DESCRIPTION": description,
 				"PRIORITY": priority, "INDENT": "1", "RESPONSIBLE": i.Owner}
 			start, due := todoistDate(i.StartAt), todoistDate(i.DueAt)
 			switch {
