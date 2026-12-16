@@ -947,6 +947,10 @@ func (si *scopedImporter) importChecklists(ctx context.Context) error {
 
 		doc := bson.M{"_id": id, "cardId": cardID, "boardId": si.board.ID, "title": title, "sort": s, "createdAt": now} // inserted, not a filter
 
+		switch interval := rowStr(cl, "resetInterval"); interval {
+		case "none", "daily", "weekly", "monthly":
+			doc["resetInterval"], doc["lastResetAt"] = interval, now
+		}
 		if h, ok := cl["hideCheckedItems"].(bool); ok {
 			doc["hideCheckedItems"] = h
 		}
