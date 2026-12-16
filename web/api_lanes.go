@@ -552,6 +552,16 @@ func (s *Server) laneCards(ctx context.Context, filter bson.M) []bson.M {
 	return cards
 }
 
+func resetCopiedListSync(doc bson.M) {
+	delete(doc, "syncSource")
+	delete(doc, "importSyncStatus")
+	delete(doc, "syncRevision")
+	delete(doc, "syncCredentialGeneration")
+	delete(doc, "syncCredentialFence")
+	delete(doc, "syncWriteBackError")
+	doc["syncCredentialIncarnation"] = randomID()
+}
+
 // apiCopyList is WeKan's list copy: on another board into its list of the same
 // title when there is one, else a new list; the cards copied with it.
 func (s *Server) apiCopyList(w http.ResponseWriter, r *http.Request, u *User) {
@@ -578,13 +588,7 @@ func (s *Server) apiCopyList(w http.ResponseWriter, r *http.Request, u *User) {
 		}
 		delete(doc, "scrum")
 		delete(doc, "scrumRevision")
-		delete(doc, "syncSource")
-		delete(doc, "importSyncStatus")
-		delete(doc, "syncRevision")
-		delete(doc, "syncCredentialGeneration")
-		delete(doc, "syncCredentialFence")
-		delete(doc, "syncWriteBackError")
-		doc["syncCredentialIncarnation"] = randomID()
+		resetCopiedListSync(doc)
 		listID = randomID()
 		doc["_id"], doc["boardId"], doc["swimlaneId"], doc["createdAt"] = listID, to.ID, req.ToSwimlaneID, time.Now().UTC()
 		if _, err := s.db.Collection("lists").InsertOne(ctx, doc); err != nil {
@@ -687,7 +691,7 @@ func (s *Server) moveListTo(ctx context.Context, u *User, b, to *Board, l bson.M
 			return &laneError{http.StatusBadRequest, "This list has no title, so it cannot be moved to another board. Give it a title first."}
 		}
 		listID = randomID()
-		nl := bson.M{"_id": listID, "title": title, "boardId": to.ID, "type": l["type"], // inserted, not a filter
+		nl := bson.M{"_id": listID, "syncCredentialIncarnation": randomID(), "title": title, "boardId": to.ID, "type": l["type"], // inserted, not a filter
 			"archived": false, "wipLimit": l["wipLimit"], "swimlaneId": req.ToSwimlaneID, "sort": l["sort"], "createdAt": time.Now().UTC()} // inserted, not a filter
 		// The list's Scrum category goes with it; a list of the same title
 		// there keeps its own (scrumCopy.js).
@@ -971,7 +975,7 @@ func (s *Server) moveSwimlaneTo(r *http.Request, u *User, b, to *Board, sw bson.
 				listID = existing.ID
 			} else {
 				listID = randomID()
-				nl := bson.M{"_id": listID, "title": title, "boardId": to.ID, "type": l["type"], // inserted, not a filter
+				nl := bson.M{"_id": listID, "syncCredentialIncarnation": randomID(), "title": title, "boardId": to.ID, "type": l["type"], // inserted, not a filter
 					"archived": false, "wipLimit": l["wipLimit"], "swimlaneId": id, "sort": l["sort"], "createdAt": time.Now().UTC()}
 				for k, v := range copiedScrum(plain(l).(map[string]any), to.ID, nil) {
 					nl[k] = v

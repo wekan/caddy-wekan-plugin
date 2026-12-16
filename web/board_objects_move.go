@@ -314,7 +314,10 @@ func (s *Server) methodMoveBoardObjects(r *http.Request, u *User, args []json.Ra
 					var l bson.M
 					if s.db.Collection("lists").FindOne(ctx, bson.M{"_id": eq(listID)}).Decode(&l) == nil {
 						l["_id"], l["boardId"], l["swimlaneId"] = randomID(), destBoard.ID, lane.ID
-						_, _ = s.db.Collection("lists").InsertOne(ctx, l)
+						resetCopiedListSync(l)
+						if _, err := s.db.Collection("lists").InsertOne(ctx, l); err != nil {
+							return nil, err
+						}
 						mapping[listID] = docString(l, "_id")
 					}
 				}
