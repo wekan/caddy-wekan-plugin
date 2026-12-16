@@ -1878,6 +1878,8 @@ func (s *Server) boardPage(w http.ResponseWriter, r *http.Request, u *User) {
 			return
 		}
 		headers, rows, ok := s.chartRows(r.Context(), b, report.key, lang)
+		now := time.Now().UTC()
+		var forecastError bool
 		if slices.Contains(flowCharts, report.key) {
 			var err error
 			query := r.URL.Query()
@@ -1886,8 +1888,9 @@ func (s *Server) boardPage(w http.ResponseWriter, r *http.Request, u *User) {
 				http.Error(w, "Invalid sizeField", http.StatusBadRequest)
 				return
 			}
-			headers, rows, err = s.flowAnalyticsRows(r.Context(), b, report.key, query, time.Now().UTC(), lang)
-			ok = err == nil
+			headers, rows, err = s.flowAnalyticsRows(r.Context(), b, report.key, query, now, lang)
+			forecastError = report.key == "monteCarlo" && err != nil
+			ok = err == nil || forecastError
 		}
 		if !ok {
 			http.Error(w, "Could not load board report", http.StatusInternalServerError)
@@ -1937,8 +1940,27 @@ func (s *Server) boardPage(w http.ResponseWriter, r *http.Request, u *User) {
 			"DetailTitle": detailTitle, "DetailHeaders": detailHeaders, "Details": details,
 		}
 		if report.key == "monteCarlo" {
-			options, _ := flowOptionsOf(r.URL.Query(), time.Now().UTC())
-			weeklyFlow["ForecastOptions"] = options
+			defaults, _ := flowOptionsOf(nil, now)
+			query := r.URL.Query()
+			values := map[string]string{
+				"TargetCount": strconv.Itoa(defaults.TargetCount),
+				"TargetDate": defaults.TargetDate,
+				"HistoryDays": strconv.Itoa(defaults.HistoryDays),
+				"MinDate": now.Format(time.DateOnly),
+				"MaxDate": now.AddDate(0, 0, 3650).Format(time.DateOnly),
+			}
+			for field, parameter := range map[string]string{
+				"TargetCount": "targetCount", "TargetDate": "targetDate", "HistoryDays": "historyDays",
+			} {
+				if value := query.Get(parameter); value != "" {
+					values[field] = value
+				}
+			}
+			weeklyFlow["ForecastOptions"] = values
+			weeklyFlow["ForecastError"] = forecastError
+			if forecastError {
+				weeklyFlow["Export"] = false
+			}
 		}
 		if report.key == "sizeCycleTime" {
 			fields := []map[string]any{{"ID": "poker", "Name": tr(lang, "poker-question")}}

@@ -2173,7 +2173,7 @@
               input(type="number", name="targetCount", min="1", max="10000", required, value="{{.WeeklyFlow.ForecastOptions.TargetCount}}")
             label
               | {{t $.L "flow-target-date"}}
-              input(type="date", name="targetDate", required, value="{{.WeeklyFlow.ForecastOptions.TargetDate}}")
+              input(type="date", name="targetDate", min="{{.WeeklyFlow.ForecastOptions.MinDate}}", max="{{.WeeklyFlow.ForecastOptions.MaxDate}}", required, value="{{.WeeklyFlow.ForecastOptions.TargetDate}}")
             label
               | {{t $.L "flow-history-days"}}
               input(type="number", name="historyDays", min="7", max="365", required, value="{{.WeeklyFlow.ForecastOptions.HistoryDays}}")
@@ -2190,6 +2190,8 @@
                   else
                     option(value="{{.ID}}") {{.Name}}
             button(type="submit") {{t $.L "apply"}}
+        if .WeeklyFlow.ForecastError
+          p(role="alert") {{t $.L "error"}}
         if .WeeklyFlow.Export
           button.js-export-chart(type="button", data-chart-key="{{.WeeklyFlow.ChartKey}}", data-board="{{.Board.ID}}") {{t $.L "export"}}
         if .WeeklyFlow.Bars
@@ -2198,16 +2200,17 @@
               li
                 span {{.Label}} {{.Value}}{{if $.WeeklyFlow.Percentage}}%{{end}}
                 meter(min="0", max="{{.Max}}", value="{{.Magnitude}}", aria-hidden="true")
-        table.stats-view-table.chart-data-table
-          thead
-            tr
-              each header in .WeeklyFlow.Headers
-                th(scope="col") {{.}}
-          tbody
-            each row in .WeeklyFlow.Rows
+        if .WeeklyFlow.Headers
+          table.stats-view-table.chart-data-table
+            thead
               tr
-                each cell in .
-                  td {{.}}
+                each header in .WeeklyFlow.Headers
+                  th(scope="col") {{.}}
+            tbody
+              each row in .WeeklyFlow.Rows
+                tr
+                  each cell in .
+                    td {{.}}
         if .WeeklyFlow.Details
           h3 {{t $.L .WeeklyFlow.DetailTitle}}
           table.stats-view-table.chart-data-table
