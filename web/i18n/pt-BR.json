@@ -1,4 +1,6 @@
 {
+  "map-view-upload": "Enviar uma imagem de mapa",
+  "map-view-remove-image": "Remover a imagem do mapa",
   "map-view-unplaced": "Fora do mapa",
   "map-view-place-hint": "Arraste um cartão para o mapa ou selecione-o e clique onde ele deve ficar.",
   "map-view-all-placed": "Todos os cartões estão no mapa.",

@@ -1,4 +1,6 @@
 {
+  "map-view-upload": "Įkelti žemėlapio paveikslėlį",
+  "map-view-remove-image": "Pašalinti žemėlapio paveikslėlį",
   "map-view-unplaced": "Ne žemėlapyje",
   "map-view-place-hint": "Nutempkite kortelę į žemėlapį arba pasirinkite ją ir spustelėkite vietą, kurioje ji turi būti.",
   "map-view-all-placed": "Visos kortelės yra žemėlapyje.",

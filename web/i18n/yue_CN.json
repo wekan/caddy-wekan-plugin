@@ -1,4 +1,6 @@
 {
+  "map-view-upload": "上載地圖圖片",
+  "map-view-remove-image": "移除地圖圖片",
   "map-view-unplaced": "未放喺地圖上",
   "map-view-place-hint": "將卡片拖到地圖上，或者先揀卡片，再撳佢應該擺放嘅位置。",
   "map-view-all-placed": "所有卡片都已經放喺地圖上。",

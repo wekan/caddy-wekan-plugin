@@ -1,4 +1,6 @@
 {
+  "map-view-upload": "העלאת תמונת מפה",
+  "map-view-remove-image": "הסרת תמונת המפה",
   "map-view-unplaced": "לא על המפה",
   "map-view-place-hint": "יש לגרור כרטיס אל המפה, או לבחור אותו ואז ללחוץ במקום המתאים לו.",
   "map-view-all-placed": "כל הכרטיסים נמצאים על המפה.",

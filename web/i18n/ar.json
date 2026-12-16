@@ -1,4 +1,6 @@
 {
+  "map-view-upload": "رفع صورة خريطة",
+  "map-view-remove-image": "إزالة صورة الخريطة",
   "map-view-unplaced": "ليست على الخريطة",
   "map-view-place-hint": "اسحب بطاقة إلى الخريطة، أو اخترها ثم انقر على المكان الذي تنتمي إليه.",
   "map-view-all-placed": "كل البطاقات على الخريطة.",

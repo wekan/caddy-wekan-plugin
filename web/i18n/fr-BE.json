@@ -1,4 +1,6 @@
 {
+  "map-view-upload": "Importer une image de plan",
+  "map-view-remove-image": "Retirer l’image du plan",
   "map-view-unplaced": "Hors du plan",
   "map-view-place-hint": "Faites glisser une carte sur le plan, ou sélectionnez-la puis cliquez à l’endroit souhaité.",
   "map-view-all-placed": "Toutes les cartes sont sur le plan.",

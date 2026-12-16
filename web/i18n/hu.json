@@ -1,4 +1,6 @@
 {
+  "map-view-upload": "Térképkép feltöltése",
+  "map-view-remove-image": "Térképkép eltávolítása",
   "map-view-unplaced": "Nincs a térképen",
   "map-view-place-hint": "Húzzon egy kártyát a térképre, vagy jelölje ki, majd kattintson a kívánt helyére.",
   "map-view-all-placed": "Minden kártya a térképen van.",

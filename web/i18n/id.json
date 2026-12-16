@@ -1,4 +1,6 @@
 {
+  "map-view-upload": "Unggah gambar peta",
+  "map-view-remove-image": "Hapus gambar peta",
   "map-view-unplaced": "Belum ada di peta",
   "map-view-place-hint": "Seret kartu ke peta, atau pilih kartu lalu klik lokasi penempatannya.",
   "map-view-all-placed": "Semua kartu ada di peta.",

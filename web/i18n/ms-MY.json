@@ -1,4 +1,6 @@
 {
+  "map-view-upload": "Muat naik imej peta",
+  "map-view-remove-image": "Buang imej peta",
   "map-view-unplaced": "Tidak pada peta",
   "map-view-place-hint": "Seret kad ke atas peta, atau pilih kad itu kemudian klik tempat yang sesuai.",
   "map-view-all-placed": "Semua kad berada pada peta.",

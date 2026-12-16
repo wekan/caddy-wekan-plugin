@@ -1,4 +1,6 @@
 {
+  "map-view-upload": "Tải lên ảnh bản đồ",
+  "map-view-remove-image": "Xóa ảnh bản đồ",
   "map-view-unplaced": "Chưa có trên bản đồ",
   "map-view-place-hint": "Kéo thẻ lên bản đồ, hoặc chọn thẻ rồi nhấp vào vị trí cần đặt.",
   "map-view-all-placed": "Mọi thẻ đều đã có trên bản đồ.",

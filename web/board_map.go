@@ -1,7 +1,9 @@
 package web
 
 import (
+	"bufio"
 	"context"
+	"io"
 	"math"
 	"net/http"
 	"net/url"
@@ -19,6 +21,7 @@ type boardMapMarker struct {
 type boardMapView struct {
 	Image, Alt        string
 	Markers, Unplaced []boardMapMarker
+	Admin             bool
 }
 
 func mapCoordinate(value any) (string, bool) {
@@ -37,7 +40,7 @@ func mapCoordinate(value any) (string, bool) {
 }
 
 func (s *Server) boardMapData(ctx context.Context, b *Board, u *User, board bson.M, lanes []lane, lang string) boardMapView {
-	view := boardMapView{Alt: tr(lang, "board-view-map")}
+	view := boardMapView{Alt: tr(lang, "board-view-map"), Admin: u != nil && b.AdminOf(u.ID) && !b.Archived}
 	imageID := docString(board, "mapImageAttachmentId")
 	if !validID(imageID) {
 		return view
@@ -98,6 +101,66 @@ func (s *Server) cardMapPositionPage(w http.ResponseWriter, r *http.Request, u *
 	}
 	if result.MatchedCount == 0 {
 		http.NotFound(w, r)
+		return
+	}
+	s.hub.publishFrom(b.ID, "board-changed", r.Header.Get("X-Weddy-Page"))
+	w.WriteHeader(http.StatusNoContent)
+}
+
+func (s *Server) boardMapImagePage(w http.ResponseWriter, r *http.Request, u *User) {
+	ctx := r.Context()
+	b, err := s.boardFor(ctx, r.PathValue("board"), u)
+	if err != nil {
+		http.NotFound(w, r)
+		return
+	}
+	if b.Archived || !b.AdminOf(u.ID) {
+		http.Error(w, "Board administration required", http.StatusForbidden)
+		return
+	}
+	filter := bson.M{"_id": eq(b.ID), "archived": bson.M{"$ne": true},
+		"members": bson.M{"$elemMatch": bson.M{"userId": u.ID, "isActive": true, "isAdmin": true}}}
+	update := bson.M{"$unset": bson.M{"mapImageAttachmentId": ""}}
+	if r.URL.Query().Get("remove") != "1" {
+		if s.attachmentUploadBlocked(r) {
+			http.Error(w, "Uploads are turned off", http.StatusForbidden)
+			return
+		}
+		r.Body = http.MaxBytesReader(w, r.Body, MaxAttachmentBytes+1<<20)
+		file, header, err := r.FormFile("file")
+		if err != nil {
+			http.Error(w, "A map image is required", http.StatusBadRequest)
+			return
+		}
+		defer file.Close()
+		defer r.MultipartForm.RemoveAll()
+		input := bufio.NewReader(file)
+		head, err := input.Peek(512)
+		if err != nil && err != io.EOF {
+			http.Error(w, "Could not read map image", http.StatusBadRequest)
+			return
+		}
+		typ := http.DetectContentType(head)
+		switch typ {
+		case "image/png", "image/jpeg", "image/gif", "image/webp":
+		default:
+			http.Error(w, "Unsupported map image", http.StatusBadRequest)
+			return
+		}
+		a, err := s.StoreAttachment(r, b, nil, u, header.Filename, typ, input)
+		if err != nil {
+			http.Error(w, "Could not store map image", http.StatusBadRequest)
+			return
+		}
+		update = bson.M{"$set": bson.M{"mapImageAttachmentId": a.ID}}
+	}
+	result, err := s.db.Collection("boards").UpdateOne(ctx, filter, update)
+	if err != nil {
+		http.Error(w, "Could not save map image", http.StatusInternalServerError)
+		return
+	}
+	if result.MatchedCount == 0 {
+		http.Error(w, "Board administration required", http.StatusForbidden)
 		return
 	}
 	s.hub.publishFrom(b.ID, "board-changed", r.Header.Get("X-Weddy-Page"))

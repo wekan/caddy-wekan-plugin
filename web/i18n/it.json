@@ -1,4 +1,6 @@
 {
+  "map-view-upload": "Carica un’immagine della mappa",
+  "map-view-remove-image": "Rimuovi l’immagine della mappa",
   "map-view-unplaced": "Non sulla mappa",
   "map-view-place-hint": "Trascina una scheda sulla mappa oppure selezionala e fai clic nel punto desiderato.",
   "map-view-all-placed": "Tutte le schede sono sulla mappa.",

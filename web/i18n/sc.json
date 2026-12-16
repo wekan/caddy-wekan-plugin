@@ -1,4 +1,6 @@
 {
+  "map-view-upload": "Càrriga un'imàgine de mapa",
+  "map-view-remove-image": "Boga s'imàgine de mapa",
   "map-view-unplaced": "Non est in sa mapa",
   "map-view-place-hint": "Tràscina una carta in sa mapa, o sèbera-la e a pustis clica in ue depet andare.",
   "map-view-all-placed": "Cada carta est in sa mapa.",

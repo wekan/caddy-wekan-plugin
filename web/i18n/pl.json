@@ -1,4 +1,6 @@
 {
+  "map-view-upload": "Prześlij obraz mapy",
+  "map-view-remove-image": "Usuń obraz mapy",
   "map-view-unplaced": "Poza mapą",
   "map-view-place-hint": "Przeciągnij kartę na mapę albo wybierz ją, a następnie kliknij miejsce, w którym ma się znaleźć.",
   "map-view-all-placed": "Wszystkie karty są na mapie.",

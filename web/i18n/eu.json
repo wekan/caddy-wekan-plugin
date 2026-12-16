@@ -1,4 +1,6 @@
 {
+  "map-view-upload": "Igo maparen irudia",
+  "map-view-remove-image": "Kendu maparen irudia",
   "map-view-unplaced": "Ez dago mapan",
   "map-view-place-hint": "Arrastatu txartel bat mapara, edo hautatu eta egin klik dagokion lekuan.",
   "map-view-all-placed": "Txartel guztiak mapan daude.",

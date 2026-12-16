@@ -1,4 +1,6 @@
 {
+  "map-view-upload": "Imaginem mappae onera",
+  "map-view-remove-image": "Imaginem mappae amove",
   "map-view-unplaced": "Non in mappa",
   "map-view-place-hint": "Chartam in mappam trahe, vel eam elige et deinde locum eius preme.",
   "map-view-all-placed": "Omnis charta in mappa est.",

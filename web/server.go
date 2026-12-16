@@ -463,6 +463,7 @@ func (s *Server) routes() {
 	m.HandleFunc("POST /b/{board}/cards/{card}/archive", s.page(s.archiveCardPage))
 	m.HandleFunc("POST /b/{board}/cards/{card}/title", s.page(s.cardTitlePage))
 	m.HandleFunc("POST /b/{board}/cards/{card}/map-position", s.page(s.cardMapPositionPage))
+	m.HandleFunc("POST /b/{board}/map-image", s.page(s.boardMapImagePage))
 	m.HandleFunc("POST /b/{board}/cards/{card}/color", s.page(s.cardColorPage))
 	s.registerChecklistWrites(m)
 	s.cardDateRoutes(m)

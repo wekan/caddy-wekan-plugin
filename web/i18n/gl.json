@@ -1,4 +1,6 @@
 {
+  "map-view-upload": "Cargar unha imaxe de mapa",
+  "map-view-remove-image": "Retirar a imaxe do mapa",
   "map-view-unplaced": "Fóra do mapa",
   "map-view-place-hint": "Arrastra unha tarxeta ao mapa ou selecciónaa e logo preme onde corresponda.",
   "map-view-all-placed": "Todas as tarxetas están no mapa.",

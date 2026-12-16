@@ -1,4 +1,6 @@
 {
+  "map-view-upload": "Učitaj sliku mape",
+  "map-view-remove-image": "Ukloni sliku mape",
   "map-view-unplaced": "Nije na mapi",
   "map-view-place-hint": "Prevucite karticu na mapu ili je odaberite pa kliknite gdje pripada.",
   "map-view-all-placed": "Sve kartice su na mapi.",

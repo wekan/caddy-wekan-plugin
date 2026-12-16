@@ -1,4 +1,6 @@
 {
+  "map-view-upload": "Augšupielādēt kartes attēlu",
+  "map-view-remove-image": "Noņemt kartes attēlu",
   "map-view-unplaced": "Nav kartē",
   "map-view-place-hint": "Ievelciet kartiņu kartē vai izvēlieties to un noklikšķiniet vietā, kur tai jāatrodas.",
   "map-view-all-placed": "Visas kartiņas ir kartē.",

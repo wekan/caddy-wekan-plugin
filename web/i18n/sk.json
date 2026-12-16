@@ -1,4 +1,6 @@
 {
+  "map-view-upload": "Nahrať obrázok mapy",
+  "map-view-remove-image": "Odstrániť obrázok mapy",
   "map-view-unplaced": "Nie je na mape",
   "map-view-place-hint": "Potiahnite kartu na mapu alebo ju vyberte a potom kliknite na miesto, kam patrí.",
   "map-view-all-placed": "Všetky karty sú na mape.",

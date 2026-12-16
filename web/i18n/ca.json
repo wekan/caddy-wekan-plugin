@@ -1,4 +1,6 @@
 {
+  "map-view-upload": "Puja una imatge de mapa",
+  "map-view-remove-image": "Elimina la imatge de mapa",
   "map-view-unplaced": "Fora del mapa",
   "map-view-place-hint": "Arrossegueu una fitxa al mapa, o trieu-la i després cliqueu on ha d'anar.",
   "map-view-all-placed": "Totes les fitxes són al mapa.",

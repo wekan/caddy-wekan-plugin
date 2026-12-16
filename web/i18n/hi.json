@@ -1,4 +1,6 @@
 {
+  "map-view-upload": "नक्शे की छवि अपलोड करें",
+  "map-view-remove-image": "नक्शे की छवि हटाएँ",
   "map-view-unplaced": "नक्शे पर नहीं",
   "map-view-place-hint": "कार्ड को नक्शे पर खींचें, या उसे चुनकर उस जगह क्लिक करें जहाँ उसे रखना है।",
   "map-view-all-placed": "हर कार्ड नक्शे पर है।",

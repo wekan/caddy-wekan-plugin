@@ -1,4 +1,6 @@
 {
+  "map-view-upload": "Cargar un imatge de mapa",
+  "map-view-remove-image": "Levar l'imatge de la mapa",
   "map-view-unplaced": "Pas sus la mapa",
   "map-view-place-hint": "Fasètz lisar una carta sus la mapa, o causissètz-la e clicatz puèi ont deu èsser.",
   "map-view-all-placed": "Totas las cartas son sus la mapa.",

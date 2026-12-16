@@ -1,4 +1,6 @@
 {
+  "map-view-upload": "Mag-upload ng larawan ng mapa",
+  "map-view-remove-image": "Alisin ang larawan ng mapa",
   "map-view-unplaced": "Wala sa mapa",
   "map-view-place-hint": "I-drag ang isang kard papunta sa mapa, o piliin ito at pagkatapos ay i-click kung saan ito dapat ilagay.",
   "map-view-all-placed": "Nasa mapa ang bawat kard.",

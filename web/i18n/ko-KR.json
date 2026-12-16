@@ -1,4 +1,6 @@
 {
+  "map-view-upload": "지도 이미지 업로드",
+  "map-view-remove-image": "지도 이미지 제거",
   "map-view-unplaced": "지도에 없음",
   "map-view-place-hint": "카드를 지도로 드래그하거나 카드를 선택한 다음 배치할 위치를 클릭하세요.",
   "map-view-all-placed": "모든 카드가 지도에 있습니다.",

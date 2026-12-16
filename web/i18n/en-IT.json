@@ -1,4 +1,6 @@
 {
+  "map-view-upload": "Upload a map image",
+  "map-view-remove-image": "Remove the map image",
   "map-view-unplaced": "Not on the map",
   "map-view-place-hint": "Drag a card onto the map, or choose it and then click where it belongs.",
   "map-view-all-placed": "Every card is on the map.",

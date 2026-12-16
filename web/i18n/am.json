@@ -1,4 +1,6 @@
 {
+  "map-view-upload": "የካርታ ምስል ስቀል",
+  "map-view-remove-image": "የካርታውን ምስል አስወግድ",
   "map-view-unplaced": "በካርታው ላይ የለም",
   "map-view-place-hint": "ካርድን ወደ ካርታው ይጎትቱ፣ ወይም ይምረጡትና መቀመጥ ያለበትን ቦታ ጠቅ ያድርጉ።",
   "map-view-all-placed": "ሁሉም ካርዶች በካርታው ላይ ናቸው።",

@@ -8141,3 +8141,35 @@ document.addEventListener('change', function (event) {
   });
   document.addEventListener('dragend', function () { dragged = null; });
 })();
+
+(function () {
+  async function changeImage(control, body) {
+    var status = control.closest('.js-map-view').querySelector('.js-map-status');
+    control.disabled = true;
+    try {
+      var response = await fetch(control.dataset.mapImage, { method: 'POST', body: body });
+      if (!response.ok) throw new Error(await response.text());
+      window.location.reload();
+    } catch (error) {
+      status.textContent = error.message;
+      control.disabled = false;
+    }
+  }
+
+  document.addEventListener('click', function (event) {
+    var upload = event.target.closest('.js-map-upload-button');
+    if (upload) {
+      upload.closest('.js-map-view').querySelector('.js-map-upload-input').click();
+    }
+    var remove = event.target.closest('.js-map-remove-image[data-map-image]');
+    if (remove) changeImage(remove);
+  });
+  document.addEventListener('change', function (event) {
+    var input = event.target.closest('.js-map-upload-input[data-map-image]');
+    if (!input || !input.files.length) return;
+    var body = new FormData();
+    body.append('file', input.files[0]);
+    input.value = '';
+    changeImage(input, body);
+  });
+})();

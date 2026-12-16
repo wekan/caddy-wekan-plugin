@@ -1,4 +1,6 @@
 {
+  "map-view-upload": "上传地图图片",
+  "map-view-remove-image": "移除地图图片",
   "map-view-unplaced": "尚未放置在地图上",
   "map-view-place-hint": "将卡片拖到地图上，或选择卡片后点击要放置的位置。",
   "map-view-all-placed": "所有卡片都已放置在地图上。",

@@ -1,4 +1,6 @@
 {
+  "map-view-upload": "Harita görseli yükle",
+  "map-view-remove-image": "Harita görselini kaldır",
   "map-view-unplaced": "Haritada değil",
   "map-view-place-hint": "Bir kartı haritanın üzerine sürükleyin veya kartı seçip ait olduğu yere tıklayın.",
   "map-view-all-placed": "Tüm kartlar haritada.",

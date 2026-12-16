@@ -2268,9 +2268,14 @@
                       button.js-map-unplaced(type="button", draggable="true", data-map-position="/b/{{$.Board.ID}}/cards/{{.ID}}/map-position") {{.Title}}
               else
                 p.quiet {{t .L "map-view-all-placed"}}
+          if .MapView.Admin
+            button.js-map-remove-image(type="button", data-map-image="/b/{{.Board.ID}}/map-image?remove=1") {{t .L "map-view-remove-image"}}
         else
           .map-view-empty
             p {{t .L "map-view-empty"}}
+            if .MapView.Admin
+              input.js-map-upload-input(type="file", hidden, accept="image/png,image/jpeg,image/gif,image/webp", data-map-image="/b/{{.Board.ID}}/map-image")
+              button.primary.js-map-upload-button(type="button") {{t .L "map-view-upload"}}
     else if .CalendarMode
       //- WeKan's calendarModeView (#3194): weddy.js draws the month or week.
       .calendar-mode-view.js-calendar-mode-view(data-cards="{{.CalendarMode.Cards}}", data-labels="{{.CalendarMode.Labels}}", data-first-day="1")

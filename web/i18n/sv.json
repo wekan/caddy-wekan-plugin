@@ -1,4 +1,6 @@
 {
+  "map-view-upload": "Ladda upp en kartbild",
+  "map-view-remove-image": "Ta bort kartbilden",
   "map-view-unplaced": "Inte på kartan",
   "map-view-place-hint": "Dra ett kort till kartan eller välj det och klicka sedan där det ska placeras.",
   "map-view-all-placed": "Alla kort finns på kartan.",

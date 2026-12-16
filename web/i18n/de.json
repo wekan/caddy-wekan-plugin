@@ -1,4 +1,6 @@
 {
+  "map-view-upload": "Kartenbild hochladen",
+  "map-view-remove-image": "Kartenbild entfernen",
   "map-view-unplaced": "Nicht auf dem Plan",
   "map-view-place-hint": "Ziehe eine Karte auf den Plan oder wähle sie aus und klicke dann auf die gewünschte Stelle.",
   "map-view-all-placed": "Alle Karten sind auf dem Plan.",

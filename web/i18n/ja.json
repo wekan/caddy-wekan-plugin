@@ -1,4 +1,6 @@
 {
+  "map-view-upload": "マップ画像をアップロード",
+  "map-view-remove-image": "マップ画像を削除",
   "map-view-unplaced": "マップに未配置",
   "map-view-place-hint": "カードをマップにドラッグするか、カードを選択してから配置先をクリックしてください。",
   "map-view-all-placed": "すべてのカードがマップに配置されています。",

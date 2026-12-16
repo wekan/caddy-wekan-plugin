@@ -1,4 +1,6 @@
 {
+  "map-view-upload": "Ngarko një imazh harte",
+  "map-view-remove-image": "Hiq imazhin e hartës",
   "map-view-unplaced": "Jo në hartë",
   "map-view-place-hint": "Tërhiq një kartë mbi hartë, ose zgjidhe dhe pastaj kliko vendin ku duhet të jetë.",
   "map-view-all-placed": "Çdo kartë është në hartë.",

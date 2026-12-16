@@ -1,4 +1,6 @@
 {
+  "map-view-upload": "Încarcă o imagine de hartă",
+  "map-view-remove-image": "Elimină imaginea hărții",
   "map-view-unplaced": "Nu sunt pe hartă",
   "map-view-place-hint": "Trage un card pe hartă sau selectează-l și apoi fă clic unde trebuie plasat.",
   "map-view-all-placed": "Toate cardurile sunt pe hartă.",

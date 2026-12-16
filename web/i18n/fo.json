@@ -1,4 +1,6 @@
 {
+  "map-view-upload": "Legg eina landakortsmynd upp",
+  "map-view-remove-image": "Tak landakortsmyndina burtur",
   "map-view-unplaced": "Ikki á landakortinum",
   "map-view-place-hint": "Drag eitt kort á landakortið, ella vel tað og trýst síðani har, sum tað hoyrir heima.",
   "map-view-all-placed": "Øll kortini eru á landakortinum.",
