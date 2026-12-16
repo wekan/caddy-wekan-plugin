@@ -1114,6 +1114,7 @@
   "board-view-lead-time": "Ùine lìbhrigidh",
   "board-view-lists": "Liostaichean",
   "board-view-map": "Mapa",
+  "map-view-empty": "Chan eil dealbh mapa aig a' bhòrd seo fhathast. Faodaidh rianaire a' bhùird fear a luchdadh suas — plana làir, mapa làraich no dealbh — agus faodar na cairtean a chur air an uair sin.",
   "board-view-monte-carlo": "Ro-mheasaidhean Monte Carlo",
   "board-view-multiboard-cal": "Mìosachan (Na bùird uile)",
   "board-view-net-flow": "Glan-shruth",

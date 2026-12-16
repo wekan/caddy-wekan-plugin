@@ -1114,6 +1114,7 @@
   "board-view-lead-time": "የማድረሻ ጊዜ",
   "board-view-lists": "ዝርዝሮች",
   "board-view-map": "ካርታ",
+  "map-view-empty": "ይህ ሰሌዳ እስካሁን የካርታ ምስል የለውም። የሰሌዳ አስተዳዳሪ የወለል ፕላን፣ የቦታ ካርታ ወይም ስዕል ሊሰቅል ይችላል፤ ከዚያም ካርዶቹ በላዩ ላይ ሊቀመጡ ይችላሉ።",
   "board-view-monte-carlo": "Monte Carlo — የምርታማነት ሂስቶግራም",
   "board-view-multiboard-cal": "የቀን መቁጠሪያ (ሁሉም ሰሌዳዎች)",
   "board-view-net-flow": "የተጣራ ፍሰት",

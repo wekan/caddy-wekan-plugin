@@ -1500,6 +1500,11 @@ func (s *Server) boardPage(w http.ResponseWriter, r *http.Request, u *User) {
 		return
 	}
 	switch view {
+	case "map":
+		if boardViewStateOf(rawB).shown("board-view-map", boardViewAudience(b, viewer)) {
+			current = "map"
+			data["MapView"] = boardMapData(rawB, lanes, lang)
+		}
 	case "table":
 		state := boardViewStateOf(s.boardDoc(r, b))
 		if state.shown("board-view-table", boardViewAudience(b, viewer)) {

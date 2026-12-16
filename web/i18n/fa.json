@@ -1114,6 +1114,7 @@
   "board-view-lead-time": "زمان تحویل",
   "board-view-lists": "لیست‌ها",
   "board-view-map": "نقشه",
+  "map-view-empty": "این تابلو هنوز تصویر نقشه ندارد. مدیر تابلو می‌تواند یک نقشهٔ طبقه، نقشهٔ محوطه یا طرح بارگذاری کند؛ سپس می‌توان کارت‌ها را روی آن قرار داد.",
   "board-view-monte-carlo": "Monte Carlo — هیستوگرام توان عملیاتی",
   "board-view-multiboard-cal": "تقویم (همه بردها)",
   "board-view-net-flow": "جریان خالص",

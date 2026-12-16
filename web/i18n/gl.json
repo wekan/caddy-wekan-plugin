@@ -1114,6 +1114,7 @@
   "board-view-lead-time": "Tempo de entrega",
   "board-view-lists": "Listas",
   "board-view-map": "Mapa",
+  "map-view-empty": "Este taboleiro aínda non ten unha imaxe de mapa. Un administrador do taboleiro pode cargar un plano de planta, un mapa do lugar ou un debuxo, e despois pódense colocar as tarxetas sobre el.",
   "board-view-monte-carlo": "Monte Carlo — Histograma de rendemento",
   "board-view-multiboard-cal": "Calendario (Todos os taboleiros)",
   "board-view-net-flow": "Fluxo neto",

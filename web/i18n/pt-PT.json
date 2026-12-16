@@ -1114,6 +1114,7 @@
   "board-view-lead-time": "Tempo de entrega",
   "board-view-lists": "Listas",
   "board-view-map": "Mapa",
+  "map-view-empty": "Este quadro ainda não tem uma imagem de mapa. Um administrador do quadro pode carregar uma planta, um mapa do local ou um desenho, sobre o qual se podem depois colocar os cartões.",
   "board-view-monte-carlo": "Monte Carlo — Histograma de rendimento",
   "board-view-multiboard-cal": "Calendário (Todos os quadros)",
   "board-view-net-flow": "Fluxo líquido",

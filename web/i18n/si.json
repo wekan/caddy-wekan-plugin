@@ -1114,6 +1114,7 @@
   "board-view-lead-time": "බෙදාහැරීමේ කාලය",
   "board-view-lists": "ලැයිස්තු",
   "board-view-map": "සිතියම",
+  "map-view-empty": "මෙම පුවරුවට තවම සිතියම් රූපයක් නැත. පුවරු පරිපාලකයෙකුට බිම් සැලැස්මක්, ස්ථාන සිතියමක් හෝ ඇඳීමක් උඩුගත කළ හැක. ඉන්පසු කාඩ්පත් ඒ මත තැබිය හැක.",
   "board-view-monte-carlo": "Monte Carlo — ප්‍රතිදාන හිස්ටෝග්‍රෑමය",
   "board-view-multiboard-cal": "දින දර්ශනය (සියලු පුවරු)",
   "board-view-net-flow": "ශුද්ධ ප්‍රවාහය",

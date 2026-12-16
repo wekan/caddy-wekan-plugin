@@ -1114,6 +1114,7 @@
   "board-view-lead-time": "د تحویل وخت",
   "board-view-lists": "لړليکونه",
   "board-view-map": "نقشه",
+  "map-view-empty": "دا تخته لا د نقشې انځور نه لري. د تختې پازوال کولای شي يو انځور پورته کړي — د پوړ طرحه، د ځای نقشه يا رسم — او بيا کارتونه پرې کېښودل شي.",
   "board-view-monte-carlo": "Monte Carlo — د تولید هسټوګرام",
   "board-view-multiboard-cal": "جنتري (ټولې تختې)",
   "board-view-net-flow": "خالص جریان",

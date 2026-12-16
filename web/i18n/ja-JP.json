@@ -1114,6 +1114,7 @@
   "board-view-lead-time": "リードタイム",
   "board-view-lists": "リスト",
   "board-view-map": "マップ",
+  "map-view-empty": "このボードにはまだマップ画像がありません。ボード管理者が間取り図、敷地図、または図面をアップロードすると、その上にカードを配置できます。",
   "board-view-monte-carlo": "Monte Carlo — スループットヒストグラム",
   "board-view-multiboard-cal": "カレンダー (全てのボード)",
   "board-view-net-flow": "純フロー",

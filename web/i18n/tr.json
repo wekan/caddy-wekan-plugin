@@ -1114,6 +1114,7 @@
   "board-view-lead-time": "Teslim Süresi",
   "board-view-lists": "Listeler",
   "board-view-map": "Harita",
+  "map-view-empty": "Bu panoda henüz bir harita görseli yok. Pano yöneticisi bir kat planı, alan haritası veya çizim yükleyebilir; ardından kartlar bunun üzerine yerleştirilebilir.",
   "board-view-monte-carlo": "Monte Carlo — Verimlilik Histogramı",
   "board-view-multiboard-cal": "Takvim (Tüm panolar)",
   "board-view-net-flow": "Net Akış",

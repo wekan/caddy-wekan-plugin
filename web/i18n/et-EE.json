@@ -1114,6 +1114,7 @@
   "board-view-lead-time": "Läbimisaeg",
   "board-view-lists": "Loetelud",
   "board-view-map": "Kaart",
+  "map-view-empty": "Sellel tahvlil pole veel kaardipilti. Tahvli haldur saab üles laadida plaani, asendiskeemi või joonise ning seejärel saab sellele kaarte paigutada.",
   "board-view-monte-carlo": "Monte Carlo — Läbilaskehistogramm",
   "board-view-multiboard-cal": "Kalender (Kõik lauad)",
   "board-view-net-flow": "Netovoog",

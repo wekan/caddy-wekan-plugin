@@ -1114,6 +1114,7 @@
   "board-view-lead-time": "Czas dostawy",
   "board-view-lists": "Listy",
   "board-view-map": "Mapa",
+  "map-view-empty": "Ta tabula niy mŏ jeszcze ôbrŏzka mapy. Administratōr tabule może wgrać ôbrŏzek — plan piyńtra, mapa terenu abo rysōnek — a potym idzie na nim rozmieścić karty.",
   "board-view-monte-carlo": "Monte Carlo — Histogram wydajności",
   "board-view-multiboard-cal": "Kalendarz (Wszyskie tabule)",
   "board-view-net-flow": "Przepływ netto",

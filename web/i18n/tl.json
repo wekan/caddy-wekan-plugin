@@ -1114,6 +1114,7 @@
   "board-view-lead-time": "Oras ng Paghahatid",
   "board-view-lists": "Mga listahan",
   "board-view-map": "Mapa",
+  "map-view-empty": "Wala pang larawan ng mapa ang pisarang ito. Maaaring mag-upload ang tagapangasiwa ng pisara ng isang plano ng palapag, mapa ng lugar o guhit, at pagkatapos ay mailalagay rito ang mga kard.",
   "board-view-monte-carlo": "Monte Carlo — Histogram ng Throughput",
   "board-view-multiboard-cal": "Kalendaryo (Lahat ng pisara)",
   "board-view-net-flow": "Netong Daloy",

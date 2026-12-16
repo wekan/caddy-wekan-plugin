@@ -1114,6 +1114,7 @@
   "board-view-lead-time": "Antandan aig",
   "board-view-lists": "Lugetišed",
   "board-view-map": "Mankart",
+  "map-view-empty": "Täl laudal ei ole völ mankartan kuva. Laudan valičei voib ladida kuvan — kerroksen planan, paikan mankartan vai pirustusen — da jälghe kartad voib panda sen päle.",
   "board-view-monte-carlo": "Monte Carlo — Histogram ya mbuelo",
   "board-view-multiboard-cal": "Äjiden laudoiden kalendar'",
   "board-view-net-flow": "Puhtaz vir",

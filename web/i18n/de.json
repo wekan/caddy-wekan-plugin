@@ -1119,6 +1119,7 @@
   "board-view-lead-time": "Vorlaufzeit",
   "board-view-lists": "Listen",
   "board-view-map": "Karte",
+  "map-view-empty": "Dieses Board hat noch kein Kartenbild. Ein Board-Administrator kann einen Grundriss, einen Lageplan oder eine Zeichnung hochladen, auf dem sich anschließend die Karten platzieren lassen.",
   "board-view-monte-carlo": "Monte Carlo — Durchsatz-Histogramm",
   "board-view-multiboard-cal": "Kalender (Alle Boards)",
   "board-view-net-flow": "Nettofluss",

@@ -1114,6 +1114,7 @@
   "board-view-lead-time": "Liverdaŭro",
   "board-view-lists": "Listoj",
   "board-view-map": "Mapo",
+  "map-view-empty": "Ĉi tiu tabulo ankoraŭ ne havas mapbildon. Tabula administranto povas alŝuti bildon — etaĝoplanon, lokmapon aŭ desegnon — kaj poste la kartoj povas esti metitaj sur ĝin.",
   "board-view-monte-carlo": "Monte Carlo — Trapasa histogramo",
   "board-view-multiboard-cal": "Calendario (Ĉiuj tabuloj)",
   "board-view-net-flow": "Neta fluo",

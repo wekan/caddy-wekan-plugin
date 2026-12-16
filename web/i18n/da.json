@@ -1114,6 +1114,7 @@
   "board-view-lead-time": "Leveringstid",
   "board-view-lists": "Lister",
   "board-view-map": "Kort",
+  "map-view-empty": "Denne tavle har endnu ikke et kortbillede. En tavleadministrator kan uploade en plantegning, et områdekort eller en tegning, hvorefter kortene kan placeres på billedet.",
   "board-view-monte-carlo": "Monte Carlo — Gennemløbshistogram",
   "board-view-multiboard-cal": "Kalender (Alle tavler)",
   "board-view-net-flow": "Nettoflow",

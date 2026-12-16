@@ -1114,6 +1114,7 @@
   "board-view-lead-time": "डिलीवरी समय",
   "board-view-lists": "सूची",
   "board-view-map": "नक्शा",
+  "map-view-empty": "एह बोर्ड पर अबहीं नक्शा के कवनो तस्वीर नइखे। बोर्ड के प्रशासक एगो तस्वीर — मंजिल के प्लान, जगह के नक्शा भा रेखाचित्र — अपलोड कर सकेलें, आ ओकरा बाद कार्ड ओह पर राखल जा सकेलें।",
   "board-view-monte-carlo": "Monte Carlo — थ्रूपुट हिस्टोग्राम",
   "board-view-multiboard-cal": "कैलेंडर (सब बोर्ड)",
   "board-view-net-flow": "शुद्ध प्रवाह",

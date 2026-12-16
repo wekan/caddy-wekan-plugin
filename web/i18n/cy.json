@@ -1114,6 +1114,7 @@
   "board-view-lead-time": "Amser arwain",
   "board-view-lists": "Rhestrau",
   "board-view-map": "Map lleoli",
+  "map-view-empty": "Nid oes delwedd map ar y bwrdd hwn eto. Gall gweinyddwr y bwrdd uwchlwytho un — cynllun llawr, map safle neu lun — ac yna gellir gosod y cardiau arno.",
   "board-view-monte-carlo": "Monte Carlo — Histogram trwybwn",
   "board-view-multiboard-cal": "Calendr (Pob Bwrdd)",
   "board-view-net-flow": "Llif net",

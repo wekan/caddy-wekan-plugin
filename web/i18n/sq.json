@@ -1114,6 +1114,7 @@
   "board-view-lead-time": "Koha e dorëzimit",
   "board-view-lists": "Lista",
   "board-view-map": "Hartë",
+  "map-view-empty": "Kjo tabelë nuk ka ende imazh harte. Një administrator i tabelës mund të ngarkojë një të tillë — plan kati, hartë vendi ose vizatim — dhe më pas kartat mund të vendosen mbi të.",
   "board-view-monte-carlo": "Monte Carlo — Histogrami i kapacitetit",
   "board-view-multiboard-cal": "Kalendari (Të gjitha tabelat)",
   "board-view-net-flow": "Rrjedha neto",

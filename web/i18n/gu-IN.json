@@ -1114,6 +1114,7 @@
   "board-view-lead-time": "વિતરણ સમય",
   "board-view-lists": "યાદીઓ",
   "board-view-map": "નકશો",
+  "map-view-empty": "આ બોર્ડ પર હજી નકશાનું ચિત્ર નથી. બોર્ડના સંચાલક ચિત્ર અપલોડ કરી શકે છે — માળની યોજના, સ્થળનો નકશો અથવા રેખાચિત્ર — અને પછી તેના પર કાર્ડ મૂકી શકાય છે.",
   "board-view-monte-carlo": "Monte Carlo — થ્રુપુટ હિસ્ટોગ્રામ",
   "board-view-multiboard-cal": "કેલેન્ડર (બધા બોર્ડ)",
   "board-view-net-flow": "ચોખ્ખો પ્રવાહ",

@@ -1114,6 +1114,7 @@
   "board-view-lead-time": "Isikhathi sokuletha",
   "board-view-lists": "Izinhlu",
   "board-view-map": "Imephu",
+  "map-view-empty": "Ibhodi le ayikabi lesithombe semephu. Umphathi webhodi angalayisha isithombe — ipulani yesitezi, imephu yendawo kumbe umdwebo — besekufakwa amakhadi phezu kwaso.",
   "board-view-monte-carlo": "Izibikezelo ze-Monte Carlo",
   "board-view-multiboard-cal": "Ikhalenda (Wonke amabhodi)",
   "board-view-net-flow": "Umehluko wokugeleza",

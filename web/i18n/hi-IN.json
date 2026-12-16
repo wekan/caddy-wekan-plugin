@@ -1114,6 +1114,7 @@
   "board-view-lead-time": "डिलीवरी समय",
   "board-view-lists": "सूचियाँ",
   "board-view-map": "नक्शा",
+  "map-view-empty": "इस बोर्ड पर अभी नक्शे की छवि नहीं है। बोर्ड व्यवस्थापक कोई छवि अपलोड कर सकता है — जैसे तल योजना, स्थल का नक्शा या चित्र — और फिर उस पर कार्ड रखे जा सकते हैं।",
   "board-view-monte-carlo": "Monte Carlo — थ्रूपुट हिस्टोग्राम",
   "board-view-multiboard-cal": "तिथि-पत्र (सभी बोर्ड)",
   "board-view-net-flow": "शुद्ध प्रवाह",

@@ -1114,6 +1114,7 @@
   "board-view-lead-time": "交付周期",
   "board-view-lists": "列表",
   "board-view-map": "地图",
+  "map-view-empty": "此看板尚无地图图片。看板管理员可以上传楼层平面图、场地图或绘图，之后即可将卡片放置在图上。",
   "board-view-monte-carlo": "Monte Carlo — 吞吐量直方图",
   "board-view-multiboard-cal": "日历 (全部看板)",
   "board-view-net-flow": "净流量",

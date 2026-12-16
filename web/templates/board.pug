@@ -2249,6 +2249,16 @@
                     td {{.author}}
                     td {{.hours}}
                     td {{.total}}
+    else if .MapView
+      .map-view.js-map-view.nodragscroll
+        if .MapView.Image
+          .map-view-canvas(style="position:relative;width:fit-content;max-width:100%")
+            img.map-view-image(src="{{.MapView.Image}}", alt="{{.MapView.Alt}}", draggable="false", style="display:block;max-width:100%")
+            each marker in .MapView.Markers
+              a.map-view-marker.js-map-marker(href="/b/{{$.Board.ID}}/{{$.Board.Slug}}/{{.ID}}", draggable="false", data-card-id="{{.ID}}", style="position:absolute;left:{{.X}}%;top:{{.Y}}%;transform:translate(-50%,-50%)") {{.Title}}
+        else
+          .map-view-empty
+            p {{t .L "map-view-empty"}}
     else if .CalendarMode
       //- WeKan's calendarModeView (#3194): weddy.js draws the month or week.
       .calendar-mode-view.js-calendar-mode-view(data-cards="{{.CalendarMode.Cards}}", data-labels="{{.CalendarMode.Labels}}", data-first-day="1")

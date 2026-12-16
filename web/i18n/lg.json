@@ -1114,6 +1114,7 @@
   "board-view-lead-time": "Ebiseera by'okutuusa",
   "board-view-lists": "Enkalala",
   "board-view-map": "Maapu",
+  "map-view-empty": "Olubaawo luno terunnaba na kifaananyi kya maapu. Omuddukanya w'olubaawo asobola okutikka ekifaananyi — pulaani eraga ebisenge by'ekizimbe, maapu y'ekifo oba ekifaananyi ekikubiddwa — oluvannyuma kaadi ne ziteekebwa ku kyo.",
   "board-view-monte-carlo": "Okuteebereza kwa Monte Carlo",
   "board-view-multiboard-cal": "Kalenda y'embaawo ennyingi",
   "board-view-net-flow": "Enjawulo y'omukulukuto",

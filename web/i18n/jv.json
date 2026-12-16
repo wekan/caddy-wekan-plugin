@@ -1114,6 +1114,7 @@
   "board-view-lead-time": "Wektu Pengiriman",
   "board-view-lists": "Dhaptar-dhaptar",
   "board-view-map": "Peta",
+  "map-view-empty": "Papan iki durung duwe gambar peta. Admin papan bisa ngunggah gambar — denah lantai, peta papan panggonan utawa gambar liyane — banjur kertu bisa diselehake ing kono.",
   "board-view-monte-carlo": "Monte Carlo — Histogram Throughput",
   "board-view-multiboard-cal": "Tanggalan (Kabeh papan)",
   "board-view-net-flow": "Aliran Resik",

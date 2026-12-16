@@ -1114,6 +1114,7 @@
   "board-view-lead-time": "Relambi de liurason",
   "board-view-lists": "Tièras",
   "board-view-map": "Mapa",
+  "map-view-empty": "Aqueste tablèu a pas encara d'imatge de mapa. Un administrator del tablèu ne pòt cargar un — un plan, una mapa del luòc o un dessenh — e las cartas i pòdon puèi èsser plaçadas.",
   "board-view-monte-carlo": "Monte Carlo — Istograma de debit",
   "board-view-multiboard-cal": "Calendièr (Totes los tablèus)",
   "board-view-net-flow": "Flux net",

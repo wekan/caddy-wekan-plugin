@@ -322,6 +322,9 @@ func (s *Server) boardViewEntries(r *http.Request, b *Board, u *User, lang, curr
 		// WeKan's Multi Board Calendar (#2469): every board of the viewer's.
 		{"Class": "js-open-multiboard-cal-view", "Icon": "fa-calendar-plus-o", "Label": tr(lang, "board-view-multiboard-cal"),
 			"URL": "/b/" + b.ID + "/" + b.Slug + "?view=multiboard-cal", "Current": current == "multiboard-cal"}}
+	out = append(out, map[string]any{"Class": "js-open-map-view", "Icon": "fa-map", "Label": tr(lang, "board-view-map"),
+		"URL": "/b/" + b.ID + "/" + b.Slug + "?view=map", "Current": current == "map"})
+
 	out = append(out, map[string]any{"Class": "js-open-time-view", "Icon": "fa-clock-o", "Label": tr(lang, "board-view-time"),
 		"URL": "/b/" + b.ID + "/" + b.Slug + "?view=time", "Current": current == "time"})
 
@@ -343,7 +346,7 @@ func (s *Server) boardViewEntries(r *http.Request, b *Board, u *User, lang, curr
 	}
 	groupIndex := func(entry map[string]any) int {
 		switch docString(entry, "Class") {
-		case "js-open-swimlanes-view", "js-open-table-view":
+		case "js-open-swimlanes-view", "js-open-table-view", "js-open-map-view":
 			return 0
 		case "js-open-cal-view", "js-open-calendar-mode-view", "js-open-multiboard-cal-view", "js-open-time-view":
 			return 1

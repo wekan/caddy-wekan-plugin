@@ -1114,6 +1114,7 @@
   "board-view-lead-time": "Tempus deliverandi",
   "board-view-lists": "Indices",
   "board-view-map": "Mappa",
+  "map-view-empty": "Haec tabula nondum imaginem mappae habet. Administrator tabulae eam onerare potest — ichnographiam aedificii, mappam loci vel delineationem — et chartae deinde in ea poni possunt.",
   "board-view-monte-carlo": "Monte Carlo — Histogramma effectus",
   "board-view-multiboard-cal": "Calendarium plurium tabularum",
   "board-view-net-flow": "Fluxus netus",

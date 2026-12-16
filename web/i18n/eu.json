@@ -1114,6 +1114,7 @@
   "board-view-lead-time": "Entrega denbora",
   "board-view-lists": "Zerrendak",
   "board-view-map": "Mapa",
+  "map-view-empty": "Arbel honek ez du oraindik maparen irudirik. Arbelaren administratzaile batek bat igo dezake — solairu-planoa, kokapen-mapa edo marrazkia — eta gero txartelak bertan kokatu daitezke.",
   "board-view-monte-carlo": "Monte Carlo — Errendimenduaren histograma",
   "board-view-multiboard-cal": "Egutegia (Arbel guztiak)",
   "board-view-net-flow": "Fluxu garbia",

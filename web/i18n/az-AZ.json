@@ -1114,6 +1114,7 @@
   "board-view-lead-time": "Çatdırılma vaxtı",
   "board-view-lists": "Siyahılar",
   "board-view-map": "Xəritə",
+  "map-view-empty": "Bu lövhənin hələ xəritə şəkli yoxdur. Lövhə administratoru mərtəbə planı, ərazi xəritəsi və ya rəsm yükləyə bilər; sonra kartları onun üzərinə yerləşdirmək olar.",
   "board-view-monte-carlo": "Monte Carlo — Məhsuldarlıq histoqramı",
   "board-view-multiboard-cal": "Təqvim (Bütün lövhələr)",
   "board-view-net-flow": "Xalis axın",

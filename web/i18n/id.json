@@ -1114,6 +1114,7 @@
   "board-view-lead-time": "Waktu Pengiriman",
   "board-view-lists": "Daftar",
   "board-view-map": "Peta",
+  "map-view-empty": "Papan ini belum memiliki gambar peta. Administrator papan dapat mengunggah denah lantai, peta lokasi, atau gambar, lalu kartu dapat ditempatkan di atasnya.",
   "board-view-monte-carlo": "Monte Carlo — Histogram Throughput",
   "board-view-multiboard-cal": "Kalender (Semua Panel)",
   "board-view-net-flow": "Aliran Bersih",

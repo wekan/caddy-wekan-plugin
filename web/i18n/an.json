@@ -1114,6 +1114,7 @@
   "board-view-lead-time": "Tiempo d'entrega",
   "board-view-lists": "Listas",
   "board-view-map": "Mapa",
+  "map-view-empty": "Iste tablero encara no tiene una imachen de mapa. Un administrador d'o tablero en puede puyar una — un plano, un mapa d'o puesto u un dibuixo — y dimpués se podrán colocar as tarchetas sobre ell.",
   "board-view-monte-carlo": "Monte Carlo — Histograma de rendimiento",
   "board-view-multiboard-cal": "Calendario (Toz os tableros)",
   "board-view-net-flow": "Fluxo neto",

@@ -1114,6 +1114,7 @@
   "board-view-lead-time": "Pristatymo laikas",
   "board-view-lists": "Sąrašai",
   "board-view-map": "Žemėlapis",
+  "map-view-empty": "Ši lenta dar neturi žemėlapio paveikslėlio. Lentos administratorius gali įkelti aukšto planą, vietovės žemėlapį arba piešinį, ant kurio bus galima išdėstyti korteles.",
   "board-view-monte-carlo": "Monte Carlo — Pralaidumo histograma",
   "board-view-multiboard-cal": "Kalendorius (Visos lentos)",
   "board-view-net-flow": "Grynasis srautas",

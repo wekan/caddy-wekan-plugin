@@ -1114,6 +1114,7 @@
   "board-view-lead-time": "Levertijd",
   "board-view-lists": "Lijsten",
   "board-view-map": "Plattegrond",
+  "map-view-empty": "Dit bord heeft nog geen afbeelding als plattegrond. Een bordbeheerder kan een bouwtekening, terreinplattegrond of tekening uploaden, waarna de kaarten erop kunnen worden geplaatst.",
   "board-view-monte-carlo": "Monte Carlo — Doorvoerhistogram",
   "board-view-multiboard-cal": "Kalender (Alle borden)",
   "board-view-net-flow": "Nettostroom",

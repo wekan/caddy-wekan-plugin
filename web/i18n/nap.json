@@ -1114,6 +1114,7 @@
   "board-view-lead-time": "Tiempo 'e consegna",
   "board-view-lists": "Liste",
   "board-view-map": "Mappa",
+  "map-view-empty": "Sta tavula nun tene ancora n'immaggine 'e mappa. N'amministratore d'a tavula ne pò caricà una — na pianta, na mappa d''o posto o nu disegno — e doppo 'e carte se ponno mettere ncoppa.",
   "board-view-monte-carlo": "Monte Carlo — Istogramma 'e rendimento",
   "board-view-multiboard-cal": "Calannàrio (Tutt' 'e tavule)",
   "board-view-net-flow": "Flusso netto",

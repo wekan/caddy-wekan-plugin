@@ -1114,6 +1114,7 @@
   "board-view-lead-time": "Masa Penghantaran",
   "board-view-lists": "Senarai",
   "board-view-map": "Peta",
+  "map-view-empty": "Papan ini belum mempunyai imej peta. Pentadbir papan boleh memuat naik pelan lantai, peta tapak atau lukisan, kemudian kad boleh diletakkan padanya.",
   "board-view-monte-carlo": "Monte Carlo — Histogram Truput",
   "board-view-multiboard-cal": "Kalendar (Semua Papan)",
   "board-view-net-flow": "Aliran Bersih",

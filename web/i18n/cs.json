@@ -1114,6 +1114,7 @@
   "board-view-lead-time": "Doba dodání",
   "board-view-lists": "Sloupce",
   "board-view-map": "Mapa",
+  "map-view-empty": "Tato tabule zatím nemá obrázek mapy. Správce tabule může nahrát půdorys, plán areálu nebo kresbu, na které pak lze umístit karty.",
   "board-view-monte-carlo": "Monte Carlo — Histogram průtoku",
   "board-view-multiboard-cal": "Kalendář (Všechna tabla)",
   "board-view-net-flow": "Čistý tok",

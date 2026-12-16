@@ -1122,6 +1122,7 @@
   "board-view-lead-time": "Lead Time",
   "board-view-lists": "Lists",
   "board-view-map": "Map",
+  "map-view-empty": "This board has no map image yet. A board admin can upload one - a floor plan, a site map or a drawing - and the cards can then be placed on it.",
   "board-view-monte-carlo": "Monte Carlo Forecasts",
   "board-view-multiboard-cal": "Multi Board Calendar",
   "board-view-net-flow": "Net Flow",

@@ -1114,6 +1114,7 @@
   "board-view-lead-time": "Yetkazib berish vaqti",
   "board-view-lists": "Roʻyxatlar",
   "board-view-map": "Xarita",
+  "map-view-empty": "Bu taxtada hali xarita rasmi yoʻq. Taxta administratori qavat rejasi, hudud xaritasi yoki chizmani yuklashi mumkin, soʻng kartalarni unga joylashtirish mumkin.",
   "board-view-monte-carlo": "Monte Carlo — O'tkazuvchanlik gistogrammasi",
   "board-view-multiboard-cal": "Bir nechta taxta uchun taqvim",
   "board-view-net-flow": "Sof oqim",

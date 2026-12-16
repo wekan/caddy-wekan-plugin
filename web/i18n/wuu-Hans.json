@@ -1114,6 +1114,7 @@
   "board-view-lead-time": "交付周期",
   "board-view-lists": "列表",
   "board-view-map": "地图视图",
+  "map-view-empty": "搿个看板还呒没地图图片。看板管理员好上传一张——平面图、场地图或者图画——然后就好拿卡片摆上去。",
   "board-view-monte-carlo": "蒙特卡洛预测",
   "board-view-multiboard-cal": "多个看板个日历",
   "board-view-net-flow": "净流量",

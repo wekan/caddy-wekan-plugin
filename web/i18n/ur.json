@@ -1114,6 +1114,7 @@
   "board-view-lead-time": "ترسیل کا وقت",
   "board-view-lists": "فہرستیں",
   "board-view-map": "نقشہ",
+  "map-view-empty": "اس بورڈ پر ابھی نقشے کی تصویر نہیں ہے۔ بورڈ کا منتظم ایک تصویر اپ لوڈ کر سکتا ہے — منزل کا نقشہ، مقام کا نقشہ یا خاکہ — اور پھر اس پر کارڈز رکھے جا سکتے ہیں۔",
   "board-view-monte-carlo": "Monte Carlo پیش گوئیاں",
   "board-view-multiboard-cal": "تقویم (تمام بورڈز)",
   "board-view-net-flow": "خالص بہاؤ",

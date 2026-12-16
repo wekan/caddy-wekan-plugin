@@ -1115,6 +1115,7 @@
   "board-view-lead-time": "Délai de livraison",
   "board-view-lists": "Listes",
   "board-view-map": "Carte",
+  "map-view-empty": "Ce tableau n’a pas encore d’image de plan. Un administrateur du tableau peut importer un plan d’étage, un plan du site ou un dessin, sur lequel les cartes pourront ensuite être placées.",
   "board-view-monte-carlo": "Monte Carlo — Histogramme de débit",
   "board-view-multiboard-cal": "Calendrier (Tous les tableaux)",
   "board-view-net-flow": "Flux net",

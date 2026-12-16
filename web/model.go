@@ -443,6 +443,8 @@ type List struct {
 
 // Card is a document of the cards collection.
 type Card struct {
+	MapX                                       any       `bson:"mapX,omitempty" json:"-"`
+	MapY                                       any       `bson:"mapY,omitempty" json:"-"`
 	ListEnteredAt                              time.Time `bson:"listEnteredAt,omitempty" json:"-"`
 	ID                                         string    `bson:"_id" json:"_id"`
 	Title                                      string    `bson:"title" json:"title"`

@@ -1114,6 +1114,7 @@
   "board-view-lead-time": "Време испоруке",
   "board-view-lists": "Деонице",
   "board-view-map": "Мапа",
+  "map-view-empty": "Ова табла још нема слику мапе. Администратор табле може да отпреми тлоцрт, план локације или цртеж, а затим се на њега могу поставити картице.",
   "board-view-monte-carlo": "Monte Carlo — Хистограм пропусности",
   "board-view-multiboard-cal": "Календар (Све табле)",
   "board-view-net-flow": "Нето ток",

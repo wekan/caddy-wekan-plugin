@@ -1114,6 +1114,7 @@
   "board-view-lead-time": "Czas realizacji",
   "board-view-lists": "Listy",
   "board-view-map": "Mapa",
+  "map-view-empty": "Ta tablica nie ma jeszcze obrazu mapy. Administrator tablicy może przesłać plan piętra, plan terenu lub rysunek, na którym można następnie umieszczać karty.",
   "board-view-monte-carlo": "Monte Carlo — Histogram przepustowości",
   "board-view-multiboard-cal": "Kalendarz (Wszystkie tablice)",
   "board-view-net-flow": "Przepływ netto",

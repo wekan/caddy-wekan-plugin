@@ -1114,6 +1114,7 @@
   "board-view-lead-time": "Dodacia doba",
   "board-view-lists": "Zoznamy",
   "board-view-map": "Mapa",
+  "map-view-empty": "Táto tabuľa zatiaľ nemá obrázok mapy. Správca tabule môže nahrať pôdorys, plán areálu alebo kresbu, na ktoré potom možno umiestniť karty.",
   "board-view-monte-carlo": "Monte Carlo — Histogram priepustnosti",
   "board-view-multiboard-cal": "Kalendár viacerých násteniek",
   "board-view-net-flow": "Čistý tok",

@@ -1114,6 +1114,7 @@
   "board-view-lead-time": "Ledetid",
   "board-view-lists": "Lister",
   "board-view-map": "Kart",
+  "map-view-empty": "Denne tavlen har ikke noe kartbilde ennå. En tavleadministrator kan laste opp en plantegning, et områdekart eller en tegning, og deretter kan kortene plasseres på bildet.",
   "board-view-monte-carlo": "Monte Carlo — Gjennomstrømningshistogram",
   "board-view-multiboard-cal": "Kalender (Alle tavler)",
   "board-view-net-flow": "Nettoflyt",

@@ -1114,6 +1114,7 @@
   "board-view-lead-time": "เวลานำส่ง",
   "board-view-lists": "รายการ",
   "board-view-map": "แผนที่",
+  "map-view-empty": "บอร์ดนี้ยังไม่มีรูปแผนที่ ผู้ดูแลบอร์ดสามารถอัปโหลดรูป เช่น แปลนชั้น แผนผังพื้นที่ หรือภาพวาด แล้วจึงวางการ์ดลงบนรูปได้",
   "board-view-monte-carlo": "Monte Carlo — ฮิสโตแกรมปริมาณงาน",
   "board-view-multiboard-cal": "Lịch (บอร์ดทั้งหมด)",
   "board-view-net-flow": "กระแสสุทธิ",

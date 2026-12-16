@@ -1119,6 +1119,7 @@
   "board-view-lead-time": "Átfutási idő",
   "board-view-lists": "Listák",
   "board-view-map": "Térkép",
+  "map-view-empty": "Ehhez a táblához még nincs térképkép. A tábla adminisztrátora feltölthet egy alaprajzot, helyszínrajzot vagy rajzot, amelyen aztán elhelyezhetők a kártyák.",
   "board-view-monte-carlo": "Monte Carlo — Átbocsátási hisztogram",
   "board-view-multiboard-cal": "Naptár (Összes tábla)",
   "board-view-net-flow": "Nettó áramlás",

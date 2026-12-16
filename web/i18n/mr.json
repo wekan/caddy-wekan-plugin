@@ -1114,6 +1114,7 @@
   "board-view-lead-time": "वितरण वेळ",
   "board-view-lists": "याद्या",
   "board-view-map": "नकाशा",
+  "map-view-empty": "या फलकावर अजून नकाशाची प्रतिमा नाही. फलकाचा प्रशासक मजल्याचा आराखडा, जागेचा नकाशा किंवा रेखाचित्र अपलोड करू शकतो. त्यानंतर त्यावर कार्डे ठेवता येतात.",
   "board-view-monte-carlo": "Monte Carlo — थ्रूपुट हिस्टोग्राम",
   "board-view-multiboard-cal": "दिनदर्शिका (सर्व फलक)",
   "board-view-net-flow": "निव्वळ प्रवाह",

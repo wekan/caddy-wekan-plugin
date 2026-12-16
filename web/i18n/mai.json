@@ -1114,6 +1114,7 @@
   "board-view-lead-time": "डिलीवरी समय",
   "board-view-lists": "सूची",
   "board-view-map": "नक्शा",
+  "map-view-empty": "एहि पट्ट पर एखन नक्शाक कोनो चित्र नहि अछि। पट्टक प्रशासक एकटा चित्र — मंजिलक योजना, स्थानक नक्शा वा रेखाचित्र — अपलोड कऽ सकैत छथि, आ तकर बाद कार्ड सभ ओहि पर राखल जा सकैत अछि।",
   "board-view-monte-carlo": "Monte Carlo — थ्रूपुट हिस्टोग्राम",
   "board-view-multiboard-cal": "कैलेंडर (सभ पट्ट)",
   "board-view-net-flow": "शुद्ध प्रवाह",

@@ -1114,6 +1114,7 @@
   "board-view-lead-time": "বিলিৰ সময়",
   "board-view-lists": "তালিকাসমূহ",
   "board-view-map": "মানচিত্ৰ",
+  "map-view-empty": "এই ফলকত এতিয়াও মানচিত্ৰৰ ছবি নাই। ফলকৰ প্ৰশাসকে এটা ছবি — মজিয়াৰ নক্সা, স্থানৰ মানচিত্ৰ বা অংকন — আপলোড কৰিব পাৰে, আৰু তাৰ পিছত কাৰ্ডবোৰ তাত ৰাখিব পাৰি।",
   "board-view-monte-carlo": "Monte Carlo — থ্ৰুপুট হিষ্টোগ্ৰাম",
   "board-view-multiboard-cal": "দিনপঞ্জী (সকলো ফলক)",
   "board-view-net-flow": "নিকা প্ৰবাহ",

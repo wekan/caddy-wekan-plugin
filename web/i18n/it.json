@@ -1114,6 +1114,7 @@
   "board-view-lead-time": "Tempo di consegna",
   "board-view-lists": "Liste",
   "board-view-map": "Mappa",
+  "map-view-empty": "Questa bacheca non ha ancora un’immagine della mappa. Un amministratore della bacheca può caricare una planimetria, una mappa del luogo o un disegno, su cui sarà poi possibile posizionare le schede.",
   "board-view-monte-carlo": "Monte Carlo — Istogramma di produttività",
   "board-view-multiboard-cal": "Calendario (Tutte le bacheche)",
   "board-view-net-flow": "Flusso netto",

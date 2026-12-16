@@ -1114,6 +1114,7 @@
   "board-view-lead-time": "Toimitusaika",
   "board-view-lists": "Listat",
   "board-view-map": "Kartta",
+  "map-view-empty": "Tällä taululla ei vielä ole karttakuvaa. Taulun ylläpitäjä voi ladata pohjapiirroksen, aluekartan tai piirroksen, jonka päälle kortit voidaan sijoittaa.",
   "board-view-monte-carlo": "Monte Carlo -ennusteet",
   "board-view-multiboard-cal": "Kalenteri (Kaikki taulut)",
   "board-view-net-flow": "Nettovirtaus",

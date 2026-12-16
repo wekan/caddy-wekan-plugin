@@ -1114,6 +1114,7 @@
   "board-view-lead-time": "交付週期",
   "board-view-lists": "清單",
   "board-view-map": "地圖",
+  "map-view-empty": "呢個看板仲未有地圖圖片。看板管理員可以上載一張平面圖、場地圖或者繪圖，之後就可以將卡片放上去。",
   "board-view-monte-carlo": "Monte Carlo — 產出直方圖",
   "board-view-multiboard-cal": "日曆 (所有板)",
   "board-view-net-flow": "淨流量",

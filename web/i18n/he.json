@@ -1114,6 +1114,7 @@
   "board-view-lead-time": "זמן אספקה",
   "board-view-lists": "רשימות",
   "board-view-map": "מפה",
+  "map-view-empty": "עדיין אין תמונת מפה בלוח הזה. מנהל הלוח יכול להעלות תמונה — תוכנית קומה, מפת אתר או שרטוט — ואז אפשר למקם עליה את הכרטיסים.",
   "board-view-monte-carlo": "Monte Carlo — היסטוגרמת תפוקה",
   "board-view-multiboard-cal": "לוח שנה (כל הלוחות)",
   "board-view-net-flow": "זרימה נטו",

@@ -1114,6 +1114,7 @@
   "board-view-lead-time": "Piegādes laiks",
   "board-view-lists": "Saraksti",
   "board-view-map": "Karte",
+  "map-view-empty": "Šim dēlim vēl nav kartes attēla. Dēļa administrators var augšupielādēt stāva plānu, teritorijas karti vai zīmējumu, uz kura pēc tam var izvietot kartiņas.",
   "board-view-monte-carlo": "Monte Carlo — Caurlaidības histogramma",
   "board-view-multiboard-cal": "Kalendārs (Visi dēļi)",
   "board-view-net-flow": "Neto plūsma",

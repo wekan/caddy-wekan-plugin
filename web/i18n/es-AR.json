@@ -1114,6 +1114,7 @@
   "board-view-lead-time": "Tiempo de entrega",
   "board-view-lists": "Listas",
   "board-view-map": "Mapa",
+  "map-view-empty": "Este tablero aún no tiene una imagen de mapa. Un administrador del tablero puede subir un plano de planta, un mapa del lugar o un dibujo, y después se pueden colocar las tarjetas sobre él.",
   "board-view-monte-carlo": "Monte Carlo — Histograma de rendimiento",
   "board-view-multiboard-cal": "Calendario (Todos los tableros)",
   "board-view-net-flow": "Flujo neto",

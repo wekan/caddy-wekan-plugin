@@ -1114,6 +1114,7 @@
   "board-view-lead-time": "Vrijeme isporuke",
   "board-view-lists": "Liste",
   "board-view-map": "Mapa",
+  "map-view-empty": "Ova tabla još nema sliku mape. Administrator table može učitati tlocrt, plan lokacije ili crtež, a zatim se na njega mogu postaviti kartice.",
   "board-view-monte-carlo": "Monte Carlo — Histogram propusnosti",
   "board-view-multiboard-cal": "Kalendar (Sve table)",
   "board-view-net-flow": "Neto tok",

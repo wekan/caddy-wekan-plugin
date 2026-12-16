@@ -1114,6 +1114,7 @@
   "board-view-lead-time": "Thời gian giao hàng",
   "board-view-lists": "Danh sách",
   "board-view-map": "Bản đồ",
+  "map-view-empty": "Bảng này chưa có ảnh bản đồ. Quản trị viên bảng có thể tải lên một ảnh — sơ đồ mặt bằng, bản đồ khu vực hoặc bản vẽ — rồi đặt các thẻ lên đó.",
   "board-view-monte-carlo": "Monte Carlo — Biểu đồ thông lượng",
   "board-view-multiboard-cal": "Lịch (Tất cả các bảng)",
   "board-view-net-flow": "Luồng ròng",

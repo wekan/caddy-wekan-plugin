@@ -1114,6 +1114,7 @@
   "board-view-lead-time": "Afgreiðslutími",
   "board-view-lists": "Listar",
   "board-view-map": "Kort",
+  "map-view-empty": "Þessi tafla hefur enga kortamynd enn. Stjórnandi töflunnar getur hlaðið upp grunnmynd, svæðiskorti eða teikningu og síðan er hægt að staðsetja spjöld á henni.",
   "board-view-monte-carlo": "Monte Carlo — Afkastasúlurit",
   "board-view-multiboard-cal": "Dagatal (Allar töflur)",
   "board-view-net-flow": "Nettóflæði",

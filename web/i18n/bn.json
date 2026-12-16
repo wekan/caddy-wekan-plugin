@@ -1114,6 +1114,7 @@
   "board-view-lead-time": "সরবরাহ সময়",
   "board-view-lists": "তালিকাসমূহ",
   "board-view-map": "মানচিত্র",
+  "map-view-empty": "এই বোর্ডে এখনো মানচিত্রের ছবি নেই। বোর্ডের প্রশাসক একটি ছবি আপলোড করতে পারেন — যেমন তলার নকশা, এলাকার মানচিত্র বা আঁকা ছবি — তারপর তাতে কার্ড রাখা যাবে।",
   "board-view-monte-carlo": "Monte Carlo — থ্রুপুট হিস্টোগ্রাম",
   "board-view-multiboard-cal": "পঞ্জিকা (সব বোর্ড)",
   "board-view-net-flow": "নিট প্রবাহ",

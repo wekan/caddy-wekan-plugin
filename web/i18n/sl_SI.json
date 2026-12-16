@@ -1114,6 +1114,7 @@
   "board-view-lead-time": "Čas izvedbe",
   "board-view-lists": "Seznami",
   "board-view-map": "Zemljevid",
+  "map-view-empty": "Ta tabla še nima slike zemljevida. Skrbnik table lahko naloži tloris, načrt območja ali risbo, nato pa je nanjo mogoče postaviti kartice.",
   "board-view-monte-carlo": "Monte Carlo — Histogram pretočnosti",
   "board-view-multiboard-cal": "Koledar (Vse table)",
   "board-view-net-flow": "Neto tok",

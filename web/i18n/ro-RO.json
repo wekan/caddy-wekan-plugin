@@ -1114,6 +1114,7 @@
   "board-view-lead-time": "Timp de livrare",
   "board-view-lists": "Liste",
   "board-view-map": "Hartă",
+  "map-view-empty": "Acest panou nu are încă o imagine de hartă. Un administrator al panoului poate încărca un plan de etaj, un plan al amplasamentului sau un desen, pe care pot fi apoi plasate cardurile.",
   "board-view-monte-carlo": "Prognoze Monte Carlo",
   "board-view-multiboard-cal": "Calendar pentru mai multe panouri",
   "board-view-net-flow": "Flux net",

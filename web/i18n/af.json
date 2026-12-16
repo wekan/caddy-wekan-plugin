@@ -1114,6 +1114,7 @@
   "board-view-lead-time": "Lewertyd",
   "board-view-lists": "Lyste",
   "board-view-map": "Landkaart",
+  "map-view-empty": "Hierdie bord het nog geen landkaartprent nie. 'n Bordadministrateur kan een oplaai — 'n vloerplan, 'n terreinkaart of 'n tekening — waarna kaarte daarop geplaas kan word.",
   "board-view-monte-carlo": "Monte Carlo — Deurset-histogram",
   "board-view-multiboard-cal": "Kalender (Alle borde)",
   "board-view-net-flow": "Netto vloei",
