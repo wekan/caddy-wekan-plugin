@@ -5768,6 +5768,8 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
       editor.dataset.enabled = settings.enabled;
       editor.elements.filterId.value = settings.filter || '';
       editor.elements.project.value = settings.project || '';
+      editor.dataset.create = settings.create || 'true';
+      editor.elements.createCards.checked = editor.dataset.create === 'true';
       editor.dataset.people = settings.people || 'false';
       editor.elements.people.checked = editor.dataset.people === 'true';
       editor.dataset.releases = settings.releases || 'false';
@@ -6022,6 +6024,7 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
         row.textContent = '#' + issue.number + ' ' + issue.title;
         output.appendChild(row);
         if (!form.dataset.revision || form.dataset.enabled !== 'true' || !form.elements.enabled.checked ||
+            String(form.elements.createCards.checked) !== form.dataset.create ||
             String(form.elements.people.checked) !== form.dataset.people ||
             String(form.elements.releases.checked) !== form.dataset.releases || form.elements.project.value !== form.dataset.project ||
             form.elements.filterId.value !== form.dataset.filter || issue.state !== 'open') return;
@@ -6058,7 +6061,7 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     fetch(form.action, {
       method: 'POST', credentials: 'same-origin',
       body: new URLSearchParams({ list: form.dataset.list, revision: form.dataset.revision,
-        provider: form.elements.provider.value, project: form.elements.project.value, releases: String(form.elements.releases.checked), people: String(form.elements.people.checked), filterId: form.elements.filterId.value,
+        provider: form.elements.provider.value, project: form.elements.project.value, createCards: String(form.elements.createCards.checked), releases: String(form.elements.releases.checked), people: String(form.elements.people.checked), filterId: form.elements.filterId.value,
         enabled: String(form.elements.enabled.checked) })
     }).then(function (response) {
       if (response.status !== 204) throw new Error('Could not save');

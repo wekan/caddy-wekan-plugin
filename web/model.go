@@ -425,7 +425,12 @@ type Swimlane struct {
 	Color    string  `bson:"color,omitempty" json:"color,omitempty"`
 }
 
+func (s *listSyncSummary) AllowsCreation() bool {
+	return s == nil || s.CreateCards == nil || *s.CreateCards
+}
+
 type listSyncSummary struct {
+	CreateCards      *bool    `bson:"createCards,omitempty"`
 	Fields           []string `bson:"fields,omitempty"`
 	FilterID         string   `bson:"filterId,omitempty"`
 	PublicRepository bool     `bson:"publicRepository,omitempty"`

@@ -1689,6 +1689,9 @@
             | {{t $.L "vcs-milestones"}} #
             input.js-list-sync-filter-id(name="filterId", inputmode="numeric", maxlength="16", pattern="[1-9][0-9]{0,15}", placeholder="{{t $.L `predicate-all`}}")
           label
+            input(name="createCards", type="checkbox")
+            | {{t $.L "sync-preview-create"}}
+          label
             input.js-toggle-sync-field(name="people", type="checkbox", data-field="repositoryPeople")
             | {{t $.L "members"}}
           label
@@ -2470,7 +2473,7 @@
                       a.js-add-list-here.list-header-add-list(href="#", data-list="{{.ID}}", data-swimlane="{{.Lane}}", title="{{t $.L `add-list`}}", aria-label="{{t $.L `add-list`}}")
                         i.fa.fa-plus-square-o
                       if .SyncSource
-                        span.js-sync-source(hidden, data-people="{{.SyncSource.SyncPeople}}", data-releases="{{.SyncSource.SyncReleases}}", data-filter="{{.SyncSource.FilterID}}", data-public="{{.SyncSource.PublicRepository}}", data-revision="{{.SyncRevision}}", data-type="{{.SyncSource.Type}}", data-project="{{.SyncSource.ProjectKey}}", data-enabled="{{if .SyncSource.Enabled}}{{.SyncSource.Enabled}}{{end}}")
+                        span.js-sync-source(hidden, data-create="{{.SyncSource.AllowsCreation}}", data-people="{{.SyncSource.SyncPeople}}", data-releases="{{.SyncSource.SyncReleases}}", data-filter="{{.SyncSource.FilterID}}", data-public="{{.SyncSource.PublicRepository}}", data-revision="{{.SyncRevision}}", data-type="{{.SyncSource.Type}}", data-project="{{.SyncSource.ProjectKey}}", data-enabled="{{if .SyncSource.Enabled}}{{.SyncSource.Enabled}}{{end}}")
                       else
                         span.js-sync-source(hidden, data-revision="{{.SyncRevision}}")
                       a.js-open-list-menu(href="#", data-list="{{.ID}}", data-swimlane="{{.Lane}}", title="{{t $.L `listActionPopup-title`}}", aria-label="{{t $.L `listActionPopup-title`}}") ☰

@@ -79,7 +79,7 @@ func (s *Server) methodSetListSyncSource(r *http.Request, u *User, args []json.R
 					return nil, invalid
 				}
 			case "createCards":
-				if value != true {
+				if _, ok := value.(bool); !ok {
 					return nil, invalid
 				}
 			case "archiveCards", "issueDetails", "writeBack", "writeBackState":
@@ -129,7 +129,7 @@ func (s *Server) methodSetListSyncSource(r *http.Request, u *User, args []json.R
 				return nil, invalid
 			}
 		}
-		switch s.savePublicRepository(r, u, board, id, list.Revision, provider, project, filter, strconv.FormatBool(cfg["enabled"] != false), releases, people) {
+		switch s.savePublicRepository(r, u, board, id, list.Revision, provider, project, filter, strconv.FormatBool(cfg["enabled"] != false), releases, people, cfg["createCards"] != false) {
 		case http.StatusNoContent:
 			return map[string]bool{"ok": true}, nil
 		case http.StatusConflict:
@@ -203,10 +203,10 @@ func (s *Server) saveGitHubSync(w http.ResponseWriter, r *http.Request, u *User)
 		w.WriteHeader(http.StatusForbidden)
 		return
 	}
-	w.WriteHeader(s.savePublicRepository(r, u, b, r.PostFormValue("list"), r.PostFormValue("revision"), r.PostFormValue("provider"), r.PostFormValue("project"), r.PostFormValue("filterId"), r.PostFormValue("enabled"), r.PostFormValue("releases") == "true", r.PostFormValue("people") == "true"))
+	w.WriteHeader(s.savePublicRepository(r, u, b, r.PostFormValue("list"), r.PostFormValue("revision"), r.PostFormValue("provider"), r.PostFormValue("project"), r.PostFormValue("filterId"), r.PostFormValue("enabled"), r.PostFormValue("releases") == "true", r.PostFormValue("people") == "true", r.PostFormValue("createCards") != "false"))
 }
 
-func (s *Server) savePublicRepository(r *http.Request, u *User, b *Board, id, previous, name, targetProject, filterID, enabled string, releases, people bool) int {
+func (s *Server) savePublicRepository(r *http.Request, u *User, b *Board, id, previous, name, targetProject, filterID, enabled string, releases, people, createCards bool) int {
 	ctx := r.Context()
 	project := strings.ToLower(strings.TrimSpace(targetProject))
 	provider, origin := publicProvider(name)
@@ -272,7 +272,7 @@ func (s *Server) savePublicRepository(r *http.Request, u *User, b *Board, id, pr
 	}
 	revision := randomID()
 	source := bson.M{"type": provider, "url": origin, "projectKey": project,
-		"enabled": enabled == "true", "publicRepository": true, "createCards": true,
+		"enabled": enabled == "true", "publicRepository": true, "createCards": createCards,
 		"archiveCards": false, "fields": bson.A{"title", "description"}}
 	if releases {
 		source["fields"] = bson.A{"title", "description", "releases"}
@@ -441,6 +441,10 @@ func (s *Server) importGitHubIssue(w http.ResponseWriter, r *http.Request, u *Us
 	}
 	if detach != "" || (review != "" && count != 1) {
 		w.WriteHeader(http.StatusConflict)
+		return
+	}
+	if count == 0 && !list.SyncSource.AllowsCreation() {
+		w.WriteHeader(http.StatusNoContent)
 		return
 	}
 	if count == 1 {
