@@ -13,6 +13,7 @@ type weeklyFlowView struct {
 }
 
 var weeklyFlowViews = []weeklyFlowView{
+	{"wip-run", "wipRun", "board-view-wip-run", "fa-line-chart", 1},
 	{"flow-efficiency", "flowEfficiency", "board-view-flow-efficiency", "fa-line-chart", 1},
 	{"control-chart", "controlChart", "board-view-control-chart", "fa-line-chart", 2},
 	{"lead-time", "leadTime", "board-view-lead-time", "fa-clock-o", 2},

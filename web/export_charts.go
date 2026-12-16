@@ -251,7 +251,7 @@ func (s *Server) chartRows(ctx context.Context, b *Board, key, lang string) ([]a
 		headers, rows := epicProgressRows(cards, lang)
 		return headers, rows, true
 	}
-	if isWeeklyFlow(key) && key != "burndown" && key != "burnup" && key != "dashboard" && key != "throughputHistogram" && key != "leadTime" && key != "cycleTime" && key != "controlChart" && key != "flowEfficiency" {
+	if isWeeklyFlow(key) && key != "burndown" && key != "burnup" && key != "dashboard" && key != "throughputHistogram" && key != "leadTime" && key != "cycleTime" && key != "controlChart" && key != "flowEfficiency" && key != "wipRun" {
 		headers, rows := weeklyFlowRows(cards, now, key, lang)
 		return headers, rows, true
 	}
@@ -566,7 +566,7 @@ func (s *Server) dashboardRows(ctx context.Context, b *Board, cards []chartCard,
 // lists between the first and the last, against their WIP limits' sum.
 func (s *Server) flowRows(ctx context.Context, b *Board, key string, from, now time.Time, lang string) ([]any, [][]any, bool) {
 	var lists []bson.M
-	if cur, err := s.db.Collection("lists").Find(ctx, bson.M{"boardId": b.ID, "archived": false}, options.Find().SetSort(bson.D{{Key: "sort", Value: 1}})); err == nil {
+	if cur, err := s.db.Collection("lists").Find(ctx, bson.M{"boardId": b.ID, "archived": false}, options.Find().SetSort(bson.D{{Key: "sort", Value: 1}, {Key: "_id", Value: 1}})); err == nil {
 		_ = cur.All(ctx, &lists)
 	}
 	var events []struct {
@@ -577,7 +577,7 @@ func (s *Server) flowRows(ctx context.Context, b *Board, key string, from, now t
 	}
 	if cur, err := s.db.Collection("activities").Find(ctx, bson.M{"boardId": b.ID,
 		"activityType": bson.M{"$in": bson.A{"createCard", "moveCard", "archivedCard", "restoredCard"}}},
-		options.Find().SetSort(bson.D{{Key: "createdAt", Value: 1}})); err == nil {
+		options.Find().SetSort(bson.D{{Key: "createdAt", Value: 1}, {Key: "_id", Value: 1}})); err == nil {
 		_ = cur.All(ctx, &events)
 	}
 	ids := make([]string, len(lists))
