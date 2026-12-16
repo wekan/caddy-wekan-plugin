@@ -107,6 +107,46 @@ func (s *Server) saveBoardPolicySetting(w http.ResponseWriter, r *http.Request, 
 	http.Redirect(w, r, "/admin/settings/appearance", http.StatusSeeOther)
 }
 
+func (s *Server) cardDetailsDefaultWidth(r *http.Request) int {
+	var settings struct {
+		Width int `bson:"cardDetailsDefaultWidthPercent"`
+	}
+	_ = s.db.Collection("settings").FindOne(r.Context(), bson.M{}, options.FindOne().
+		SetProjection(bson.M{"cardDetailsDefaultWidthPercent": 1})).Decode(&settings)
+	if settings.Width < 30 || settings.Width > 95 {
+		return 0
+	}
+	return settings.Width
+}
+
+func (s *Server) saveCardDetailsDefaultWidth(w http.ResponseWriter, r *http.Request, u *User) {
+	if !u.IsAdmin {
+		http.NotFound(w, r)
+		return
+	}
+	r.Body = http.MaxBytesReader(w, r.Body, 4096)
+	if r.ParseForm() != nil {
+		http.Error(w, "Invalid form", http.StatusBadRequest)
+		return
+	}
+	field := "cardDetailsDefaultWidthPercent"
+	update := bson.M{"$unset": bson.M{field: ""}}
+	if value := strings.TrimSpace(r.PostForm.Get("width")); value != "" {
+		width, err := strconv.Atoi(value)
+		if err != nil || width < 30 || width > 95 {
+			http.Error(w, "Invalid width", http.StatusBadRequest)
+			return
+		}
+		update = bson.M{"$set": bson.M{field: width}}
+	}
+	result, err := s.db.Collection("settings").UpdateOne(r.Context(), bson.M{}, update)
+	if err != nil || result.MatchedCount != 1 {
+		http.Error(w, "Could not save settings", http.StatusInternalServerError)
+		return
+	}
+	http.Redirect(w, r, "/admin/settings/appearance", http.StatusSeeOther)
+}
+
 func validCommentHintLanguage(tag string) bool {
 	return tag == "default" || slices.ContainsFunc(Languages(), func(lang Language) bool { return lang.Tag == tag })
 }
@@ -190,7 +230,7 @@ func (s *Server) adminAppearancePage(w http.ResponseWriter, r *http.Request, u *
 		hints = append(hints, hintOption{option.Tag, option.Name, settings.CommentHints[option.Tag], selectedHint == option.Tag})
 	}
 	s.render(w, r, "adminappearance", http.StatusOK, map[string]any{
-		"Title": tr(lang, "layout"), "User": u, "SettingID": settings.ID, "CommentHintOptions": hints, "SelectedCommentHint": settings.CommentHints[selectedHint],
+		"Title": tr(lang, "layout"), "User": u, "SettingID": settings.ID, "CommentHintOptions": hints, "SelectedCommentHint": settings.CommentHints[selectedHint], "CardDetailsDefaultWidth": s.cardDetailsDefaultWidth(r),
 		"HeaderPageTitle":        tr(lang, "admin-panel") + " / " + tr(lang, "settings") + " / " + appearance,
 		"PrivateBoardsOnly":      s.tableSetting(r.Context(), "tableVisibilityMode-allowPrivateOnly"),
 		"BoardCreationAdminOnly": s.tableSetting(r.Context(), "tableVisibilityMode-boardCreationAdminOnly"),

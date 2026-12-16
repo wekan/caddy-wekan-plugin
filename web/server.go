@@ -451,6 +451,7 @@ func (s *Server) routes() {
 	m.HandleFunc("POST /admin/settings/private-boards", s.page(s.savePrivateBoardsSetting))
 	m.HandleFunc("POST /admin/settings/accessibility", s.page(s.saveAccessibilitySettings))
 	m.HandleFunc("POST /admin/settings/comment-editor-hint", s.page(s.saveCommentEditorHint))
+	m.HandleFunc("POST /admin/settings/card-details-width", s.page(s.saveCardDetailsDefaultWidth))
 	m.HandleFunc("GET /admin/settings/appearance", s.page(s.adminAppearancePage))
 	m.HandleFunc("GET /admin/settings/features", s.page(s.adminMeetingFeaturesPage))
 	m.HandleFunc("GET /admin/notifications", s.page(s.adminNotificationsPage))
@@ -1870,6 +1871,7 @@ func (s *Server) boardPage(w http.ResponseWriter, r *http.Request, u *User) {
 		}
 		if err := s.db.Collection("cards").FindOne(r.Context(), query).Decode(&c); err == nil {
 			data["Card"] = c
+			data["CardDetailsDefaultWidth"] = s.cardDetailsDefaultWidth(r)
 			// The card's Scrum fields, and their editor for whoever may change it.
 			if n := s.scrumNamesOf(r.Context(), b.ID); len(n.visibility) > 0 {
 				lang := languageOf(r, u).Tag

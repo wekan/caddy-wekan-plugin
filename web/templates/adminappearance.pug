@@ -29,6 +29,10 @@
     label(for="comment-editor-hint") {{t $.L "comment"}} — {{t $.L "help"}} ({{t $.L "optional"}})
     input#comment-editor-hint(type="text", name="hint", maxlength="300", dir="auto", value="{{.SelectedCommentHint}}")
     button(type="submit") {{t $.L "save"}}
+  form.js-card-details-default-width-form(method="post", action="/admin/settings/card-details-width")
+    label(for="card-details-default-width-percent") {{t $.L "card-details-default-width"}}
+    input#card-details-default-width-percent(name="width", type="number", min="30", max="95", step="1", value="{{if .CardDetailsDefaultWidth}}{{.CardDetailsDefaultWidth}}{{end}}")
+    button(type="submit") {{t $.L "save"}}
   section.admin-avatar-names(data-setting="{{.SettingID}}")
     h2 {{t $.L "avatars"}} — {{t $.L "fullname"}}
     label
