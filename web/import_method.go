@@ -330,7 +330,7 @@ func (s *Server) methodImportBoard(r *http.Request, u *User, args []json.RawMess
 	if !ok {
 		return nil, &methodError{"Match.Error", "Match failed"}
 	}
-	b, err := s.importInput(r, u, source, board, importPeopleOptions{Mode: data.MembersMode, Mapping: mapping, Split: data.SplitBy == "swimlane", Auth: auth, OpenProjectFields: data.ImportFields, JiraFields: data.ImportFields, OmitScrum: (source == "openproject" || source == "jira" || source == "asana" || source == "pivotal" || source == "taiga" || source == "linear" || source == "gitlab" || source == "todotxt" || source == "markdown" || source == "obsidian" || source == "orgmode" || source == "opml" || source == "leo" || source == "nullboard" || source == "kanri" || source == "taskwarrior" || importWorkbookSources[source]) && len(data.ImportFields) > 0 && !slices.Contains(data.ImportFields, "scrum")})
+	b, err := s.importInput(r, u, source, board, importPeopleOptions{Mode: data.MembersMode, Mapping: mapping, Split: data.SplitBy == "swimlane", Auth: auth, OpenProjectFields: data.ImportFields, JiraFields: data.ImportFields, OmitScrum: (source == "openproject" || source == "jira" || source == "asana" || source == "pivotal" || source == "taiga" || source == "linear" || source == "gitlab" || source == "todotxt" || source == "markdown" || source == "obsidian" || source == "orgmode" || source == "opml" || source == "leo" || source == "nullboard" || source == "kanri" || source == "taskwarrior" || importWorkbookSources[source] || source == "mslists") && len(data.ImportFields) > 0 && !slices.Contains(data.ImportFields, "scrum")})
 	var me *methodError
 	switch {
 	case err == nil:

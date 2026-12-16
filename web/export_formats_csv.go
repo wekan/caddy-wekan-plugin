@@ -1272,7 +1272,7 @@ func formatAzureDevOpsCSV(d extBoard) string {
 }
 
 func formatMicrosoftListsCSV(d extBoard) string {
-	sprints := exportSprintNames(d)
+	planning := exportTextPlanning(d)
 	header := []string{"Title", "Status", "Assigned to", "Start date", "Due date", "Tags", "Description"}
 	reserved := strings.Split("status,progress,stage,state,bucket,board column,title,name,item,task,description,notes,details,comments,assigned to,owner,assignee,assigned,created by,start date,start,due date,date due,end date,target date,due,created,completed date,date completed,completed on,tags,category,categories,labels,id", ",")
 	var sources, names []string
@@ -1308,8 +1308,15 @@ func formatMicrosoftListsCSV(d extBoard) string {
 				tags = append(tags, name)
 			}
 		}
+		description := item.Description
+		for _, line := range planning(item) {
+			if description != "" {
+				description += "\n"
+			}
+			description += line
+		}
 		row := []string{title, jsTrim(item.ListTitle), strings.Join(assignees, "; "), obsidianDay(item.StartAt),
-			obsidianDay(item.DueAt), strings.Join(tags, "; "), appendExportSprint(item.Description, sprints[item.SprintID])}
+			obsidianDay(item.DueAt), strings.Join(tags, "; "), description}
 		for _, field := range sources {
 			var text string
 			switch value := jsGet(item.CustomFields, field).(type) {
