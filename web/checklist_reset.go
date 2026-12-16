@@ -101,10 +101,15 @@ func (s *Server) runChecklistResets(stop <-chan struct{}) {
 		select {
 		case <-stop:
 			return
-		case now := <-ticker.C:
-			ctx, cancel := context.WithTimeout(context.Background(), 10*time.Minute)
-			s.scanChecklistResets(ctx, now.UTC())
-			cancel()
+		default:
+		}
+		ctx, cancel := context.WithTimeout(context.Background(), 10*time.Minute)
+		s.scanChecklistResets(ctx, time.Now().UTC())
+		cancel()
+		select {
+		case <-stop:
+			return
+		case <-ticker.C:
 		}
 	}
 }

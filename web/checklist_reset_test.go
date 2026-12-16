@@ -2,9 +2,11 @@ package web
 
 import (
 	"context"
+	"log/slog"
 	"testing"
 	"time"
 
+	"github.com/wekan/caddy-ferretdb-plugin/store"
 	"go.mongodb.org/mongo-driver/v2/bson"
 )
 
@@ -121,4 +123,41 @@ func TestScanChecklistResets(t *testing.T) {
 		t.Fatal("a completed item was unchecked before its next scheduled reset")
 	}
 
+}
+
+func TestChecklistResetWorkerStartsWithoutWaitingForTick(t *testing.T) {
+	ctx := context.Background()
+	st, err := store.Open(ctx, t.TempDir(), nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer st.Close()
+	s := &Server{db: st.DB, hub: newHub(), log: slog.New(slog.DiscardHandler)}
+	const id = "startup-checklist"
+	if _, err := st.DB.Collection("checklists").InsertOne(ctx, bson.M{
+		"_id": id, "boardId": "startup-board", "resetInterval": "daily", "createdAt": time.Now().Add(-48 * time.Hour),
+	}); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := st.DB.Collection("checklistItems").InsertOne(ctx, bson.M{
+		"_id": id, "checklistId": id, "isFinished": true,
+	}); err != nil {
+		t.Fatal(err)
+	}
+	events := s.hub.subscribe("startup-board")
+	defer s.hub.unsubscribe("startup-board", events)
+	stop, done := make(chan struct{}), make(chan struct{})
+	go func() {
+		defer close(done)
+		s.runChecklistResets(stop)
+	}()
+	defer func() { close(stop); <-done }()
+	select {
+	case event := <-events:
+		if event != "board-changed" {
+			t.Fatalf("unexpected live event %q", event)
+		}
+	case <-time.After(5 * time.Second):
+		t.Fatal("startup reset did not run")
+	}
 }
