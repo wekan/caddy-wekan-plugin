@@ -1712,6 +1712,9 @@
             input.js-toggle-sync-field(name="people", type="checkbox", data-field="repositoryPeople")
             | {{t $.L "members"}}
           label
+            input.js-toggle-sync-field(name="sprint", type="checkbox", data-field="sprint")
+            | {{t $.L "scrum-sprint"}}
+          label
             input.js-toggle-sync-field(name="releases", type="checkbox", data-field="releases")
             | {{t $.L "scrum-releases"}}
           label
@@ -2490,7 +2493,7 @@
                       a.js-add-list-here.list-header-add-list(href="#", data-list="{{.ID}}", data-swimlane="{{.Lane}}", title="{{t $.L `add-list`}}", aria-label="{{t $.L `add-list`}}")
                         i.fa.fa-plus-square-o
                       if .SyncSource
-                        span.js-sync-source(hidden, data-private="{{.SyncSource.CredentialedRepository}}", data-comments="{{.SyncSource.SyncComments}}", data-labels="{{.SyncSource.SyncLabels}}", data-status="{{.SyncSource.SyncState}}", data-archive="{{.SyncSource.ArchiveCards}}", data-create="{{.SyncSource.AllowsCreation}}", data-people="{{.SyncSource.SyncPeople}}", data-description="{{.SyncSource.SyncDescription}}", data-releases="{{.SyncSource.SyncReleases}}", data-filter="{{.SyncSource.FilterID}}", data-public="{{.SyncSource.PublicRepository}}", data-revision="{{.SyncRevision}}", data-type="{{.SyncSource.Type}}", data-project="{{.SyncSource.ProjectKey}}", data-enabled="{{if .SyncSource.Enabled}}{{.SyncSource.Enabled}}{{end}}")
+                        span.js-sync-source(hidden, data-private="{{.SyncSource.CredentialedRepository}}", data-comments="{{.SyncSource.SyncComments}}", data-labels="{{.SyncSource.SyncLabels}}", data-status="{{.SyncSource.SyncState}}", data-archive="{{.SyncSource.ArchiveCards}}", data-create="{{.SyncSource.AllowsCreation}}", data-people="{{.SyncSource.SyncPeople}}", data-description="{{.SyncSource.SyncDescription}}", data-sprint="{{.SyncSource.SyncSprint}}", data-releases="{{.SyncSource.SyncReleases}}", data-filter="{{.SyncSource.FilterID}}", data-public="{{.SyncSource.PublicRepository}}", data-revision="{{.SyncRevision}}", data-type="{{.SyncSource.Type}}", data-project="{{.SyncSource.ProjectKey}}", data-enabled="{{if .SyncSource.Enabled}}{{.SyncSource.Enabled}}{{end}}")
                       else
                         span.js-sync-source(hidden, data-revision="{{.SyncRevision}}")
                       a.js-open-list-menu(href="#", data-list="{{.ID}}", data-swimlane="{{.Lane}}", title="{{t $.L `listActionPopup-title`}}", aria-label="{{t $.L `listActionPopup-title`}}") ☰

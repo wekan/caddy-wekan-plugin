@@ -110,7 +110,7 @@ func (s *Server) methodSetListSyncSource(r *http.Request, u *User, args []json.R
 		}
 		project, _ := cfg["projectKey"].(string)
 		filter, _ := cfg["filterId"].(string)
-		var people, releases, title, description bool
+		var sprint, people, releases, title, description bool
 		if fields, ok := cfg["fields"].([]any); ok {
 			for _, field := range fields {
 				switch field {
@@ -118,6 +118,8 @@ func (s *Server) methodSetListSyncSource(r *http.Request, u *User, args []json.R
 					title = true
 				case "description":
 					description = true
+				case "sprint":
+					sprint = true
 				case "releases":
 					releases = true
 				case "repositoryPeople":
@@ -135,7 +137,7 @@ func (s *Server) methodSetListSyncSource(r *http.Request, u *User, args []json.R
 		if strings.ContainsAny(token+username, "\x00\r\n") || (token != "" && strings.TrimSpace(token) == "") || (username != "" && token == "") {
 			return nil, invalid
 		}
-		switch s.savePublicRepository(r, u, board, id, list.Revision, provider, project, filter, strconv.FormatBool(cfg["enabled"] != false), releases, people, cfg["createCards"] != false, cfg["archiveCards"] == true, cfg["syncState"] == true, cfg["syncLabels"] == true, cfg["syncComments"] == true, cfg["fields"] == nil || description, token, username, true) {
+		switch s.savePublicRepository(r, u, board, id, list.Revision, provider, project, filter, strconv.FormatBool(cfg["enabled"] != false), releases, people, cfg["createCards"] != false, cfg["archiveCards"] == true, cfg["syncState"] == true, cfg["syncLabels"] == true, cfg["syncComments"] == true, cfg["fields"] == nil || description, sprint, token, username, true) {
 		case http.StatusNoContent:
 			return map[string]bool{"ok": true}, nil
 		case http.StatusConflict:
@@ -243,10 +245,10 @@ func (s *Server) saveGitHubSync(w http.ResponseWriter, r *http.Request, u *User)
 		w.WriteHeader(http.StatusForbidden)
 		return
 	}
-	w.WriteHeader(s.savePublicRepository(r, u, b, r.PostFormValue("list"), r.PostFormValue("revision"), r.PostFormValue("provider"), r.PostFormValue("project"), r.PostFormValue("filterId"), r.PostFormValue("enabled"), r.PostFormValue("releases") == "true", r.PostFormValue("people") == "true", r.PostFormValue("createCards") != "false", r.PostFormValue("archiveCards") == "true", r.PostFormValue("syncState") == "true", r.PostFormValue("syncLabels") == "true", r.PostFormValue("syncComments") == "true", r.PostFormValue("syncDescription") != "false", "", "", false))
+	w.WriteHeader(s.savePublicRepository(r, u, b, r.PostFormValue("list"), r.PostFormValue("revision"), r.PostFormValue("provider"), r.PostFormValue("project"), r.PostFormValue("filterId"), r.PostFormValue("enabled"), r.PostFormValue("releases") == "true", r.PostFormValue("people") == "true", r.PostFormValue("createCards") != "false", r.PostFormValue("archiveCards") == "true", r.PostFormValue("syncState") == "true", r.PostFormValue("syncLabels") == "true", r.PostFormValue("syncComments") == "true", r.PostFormValue("syncDescription") != "false", r.PostFormValue("sprint") == "true", "", "", false))
 }
 
-func (s *Server) savePublicRepository(r *http.Request, u *User, b *Board, id, previous, name, targetProject, filterID, enabled string, releases, people, createCards, archiveCards, syncState, syncLabels, syncComments, syncDescription bool, token, username string, method bool) int {
+func (s *Server) savePublicRepository(r *http.Request, u *User, b *Board, id, previous, name, targetProject, filterID, enabled string, releases, people, createCards, archiveCards, syncState, syncLabels, syncComments, syncDescription, sprint bool, token, username string, method bool) int {
 	ctx := r.Context()
 	project := strings.ToLower(strings.TrimSpace(targetProject))
 	provider, origin := publicProvider(name)
@@ -342,6 +344,12 @@ func (s *Server) savePublicRepository(r *http.Request, u *User, b *Board, id, pr
 		"archiveCards": archiveCards, "syncState": syncState, "syncLabels": syncLabels, "syncComments": syncComments, "fields": bson.A{"title"}}
 	if syncDescription {
 		source["fields"] = append(source["fields"].(bson.A), "description")
+	}
+	if sprint {
+		if provider != "gitlab" {
+			return http.StatusBadRequest
+		}
+		source["fields"] = append(source["fields"].(bson.A), "sprint")
 	}
 	if releases {
 		source["fields"] = append(source["fields"].(bson.A), "releases")
@@ -447,13 +455,18 @@ func (s *Server) importGitHubIssue(w http.ResponseWriter, r *http.Request, u *Us
 	if !list.SyncSource.SyncReleases() {
 		milestone = ""
 	}
-	if milestone != "" {
+	iteration := r.PostFormValue("iterationId")
+	if !list.SyncSource.SyncSprint() || r.PostFormValue("state") != "open" {
+		iteration = ""
+	}
+	if milestone != "" || iteration != "" {
 		enabled, err := s.db.Collection("boards").CountDocuments(ctx, bson.M{"_id": eq(b.ID), "scrum.enabled": true})
 		if err != nil {
 			w.WriteHeader(http.StatusInternalServerError)
 			return
 		}
 		if enabled == 0 {
+			iteration = ""
 			milestone = ""
 		}
 	}
@@ -747,6 +760,38 @@ func (s *Server) importGitHubIssue(w http.ResponseWriter, r *http.Request, u *Us
 				}
 			}
 		}
+		if iteration != "" {
+			sid, apply, err := s.gitlabSprint(r, b.ID, iteration)
+			if err != nil {
+				w.WriteHeader(http.StatusConflict)
+				return
+			}
+			if old, known := card.Last["sprint"].(string); apply && (!known || old != sid) {
+				match["scrumRevision"] = card.Revision
+				match["syncLastSource.sprint"] = card.Last["sprint"]
+				set["syncLastSource.sprint"] = sid
+				local := docString(card.Scrum, "sprintId")
+				if local != sid && (known || sid != "") {
+					sc, ok := set["scrum"].(map[string]any)
+					if !ok {
+						sc = map[string]any{}
+						for k, v := range card.Scrum {
+							sc[k] = v
+						}
+					}
+					past := stringsOf(plain(sc["pastSprintIds"]))
+					if local != "" && !slices.Contains(past, local) {
+						sc["pastSprintIds"] = append(past, local)
+					}
+					if sid == "" {
+						delete(sc, "sprintId")
+					} else {
+						sc["sprintId"] = sid
+					}
+					set["scrum"] = sc
+				}
+			}
+		}
 		if changed, err := mergeLabels(card.Labels, card.OwnedLabels, set); err != nil {
 			w.WriteHeader(http.StatusConflict)
 			return
@@ -802,6 +847,24 @@ func (s *Server) importGitHubIssue(w http.ResponseWriter, r *http.Request, u *Us
 			if len(ids) > 0 {
 				extra["scrum"] = withCardReleaseIds(nil, ids)
 				extra["scrumRevision"] = 1
+			}
+		}
+		if iteration != "" {
+			sid, apply, err := s.gitlabSprint(r, b.ID, iteration)
+			if err != nil {
+				w.WriteHeader(http.StatusConflict)
+				return
+			}
+			if apply {
+				extra["syncLastSource"].(bson.M)["sprint"] = sid
+				if sid != "" {
+					sc, _ := extra["scrum"].(map[string]any)
+					if sc == nil {
+						sc = map[string]any{}
+					}
+					sc["sprintId"] = sid
+					extra["scrum"], extra["scrumRevision"] = sc, 1
+				}
 			}
 		}
 		if people != nil {
@@ -865,6 +928,10 @@ func (s *Server) mergeRepositoryComment(ctx context.Context, board, card, user s
 
 func (summary *listSyncSummary) SyncDescription() bool {
 	return summary.Fields == nil || slices.Contains(summary.Fields, "description")
+}
+
+func (summary *listSyncSummary) SyncSprint() bool {
+	return summary.Type == "gitlab" && slices.Contains(summary.Fields, "sprint")
 }
 
 func (summary *listSyncSummary) SyncReleases() bool {
@@ -1124,4 +1191,39 @@ func (s *Server) methodRepositoryLinkedCards(r *http.Request, u *User, args []js
 		return nil, err
 	}
 	return rows, nil
+}
+
+// A locally closed sprint is never reopened by an issue import.
+func (s *Server) gitlabSprint(r *http.Request, boardID, iteration string) (string, bool, error) {
+	if iteration == "none" {
+		return "", true, nil
+	}
+	name := strings.TrimSpace(r.PostFormValue("iterationName"))
+	if !githubIssueNumber.MatchString(iteration) || name == "" || len(name) > 1024 {
+		return "", false, fmt.Errorf("invalid iteration")
+	}
+	provider, origin := repositoryProvider(r)
+	col := s.db.Collection("scrumSprints")
+	filter := bson.M{"boardId": eq(boardID), "provenance.system": provider, "provenance.projectId": origin, "provenance.recordId": eq(iteration)}
+	var existing struct {
+		ID    string `bson:"_id"`
+		State string `bson:"state"`
+	}
+	if err := col.FindOne(r.Context(), filter).Decode(&existing); err == nil {
+		return existing.ID, existing.State == "planned" || existing.State == "active", nil
+	} else if err != mongo.ErrNoDocuments {
+		return "", false, err
+	}
+	raw, _ := json.Marshal([]string{boardID, "sprint", provider, origin, iteration})
+	digest := sha256.Sum256(raw)
+	id := fmt.Sprintf("sync-sprint-%x", digest[:12])
+	goal := []rune(r.PostFormValue("iterationGoal"))
+	record := bson.M{"_id": id, "boardId": boardID, "name": name, "state": "planned", "goal": string(goal[:min(len(goal), 10000)]), "provenance": bson.M{"system": provider, "projectId": origin, "recordId": iteration}}
+	for key, field := range map[string]string{"iterationStart": "plannedStart", "iterationEnd": "plannedEnd"} {
+		if ms, err := strconv.ParseInt(r.PostFormValue(key), 10, 64); err == nil && ms >= 0 && ms < 253402300800000 {
+			record[field] = time.UnixMilli(ms).UTC()
+		}
+	}
+	_, err := col.InsertOne(r.Context(), record)
+	return id, true, err
 }

@@ -5783,6 +5783,14 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
       editor.elements.people.checked = editor.dataset.people === 'true';
       editor.dataset.description = settings.description || 'true';
       editor.elements.syncDescription.checked = editor.dataset.description === 'true';
+      editor.dataset.sprint = settings.sprint || 'false';
+      editor.elements.sprint.checked = editor.dataset.sprint === 'true';
+      editor.elements.provider.onchange = function () {
+        var gitlab = editor.elements.provider.value === 'gitlab';
+        editor.elements.sprint.closest('label').hidden = !gitlab;
+        if (!gitlab) editor.elements.sprint.checked = false;
+      };
+      editor.elements.provider.onchange();
       editor.dataset.releases = settings.releases || 'false';
       editor.elements.releases.checked = editor.dataset.releases === 'true';
       editor.elements.enabled.checked = settings.enabled !== 'false';
@@ -5912,6 +5920,20 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     form.querySelector('.js-github-results').textContent = '';
     form.querySelector('[role=alert]').hidden = true;
   });
+  function gitlabSprint(iteration) {
+    if (iteration === null) return { iterationId: 'none' };
+    if (!iteration || iteration.state === 3 || iteration.state === 'closed' ||
+        !Number.isSafeInteger(iteration.id) || iteration.id < 1) return {};
+    var start = githubMilestoneDate(iteration.start_date);
+    var end = githubMilestoneDate(iteration.due_date);
+    if (start && end && Number(end) < Number(start)) end = '';
+    var name = typeof iteration.title === 'string' && iteration.title.trim();
+    if (!name && start) name = 'Iteration ' + iteration.start_date.slice(0, 10) +
+      (end ? ' - ' + iteration.due_date.slice(0, 10) : '');
+    if (!name && Number.isSafeInteger(iteration.iid)) name = 'Iteration ' + iteration.iid;
+    return name ? { iterationId: iteration.id, iterationName: name, iterationStart: start, iterationEnd: end,
+      iterationGoal: typeof iteration.description === 'string' ? iteration.description.slice(0, 10000) : '' } : {};
+  }
   function githubMilestoneDate(value) {
     if (typeof value !== 'string' || !/^\d{4}-\d\d-\d\d(?:[T ]\d\d:\d\d(?::\d\d(?:\.\d{1,9})?)?(?:Z|[+-]\d\d:?\d\d)?)?$/.test(value)) return '';
     var calendar = new Date(value.slice(0, 10) + 'T00:00:00Z');
@@ -6093,7 +6115,8 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
                   ? issue.milestone.description.slice(0, 10000) : '',
                 milestoneDue: githubMilestoneDate(issue.milestone && issue.milestone.due_on),
                 milestoneClosed: githubMilestoneDate(issue.milestone && issue.milestone.closed_at),
-                number: issue.number, reviewedCard: issue.reviewedCard || '', state: issue.state, title: issue.title, body: form.dataset.description === 'false' ? '' : issue.body || '' }, choices))
+                number: issue.number, reviewedCard: issue.reviewedCard || '', state: issue.state, title: issue.title, body: form.dataset.description === 'false' ? '' : issue.body || '' },
+            form.dataset.sprint === 'true' ? gitlabSprint(issue.iteration) : {}, choices))
         });
         if (response.status === 409 && (response.headers.get('content-type') || '').includes('application/json')) {
           conflict = await response.json();
@@ -6165,6 +6188,7 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
           String(form.elements.createCards.checked) !== form.dataset.create ||
           String(form.elements.people.checked) !== form.dataset.people ||
           String(form.elements.syncDescription.checked) !== form.dataset.description ||
+          String(form.elements.sprint.checked) !== form.dataset.sprint ||
           String(form.elements.releases.checked) !== form.dataset.releases || form.elements.project.value !== form.dataset.project ||
           form.elements.filterId.value !== form.dataset.filter ||
           (issue.state !== 'open' && !(issue.state === 'closed' && (form.dataset.archive === 'true' || form.dataset.status === 'true')))) return;
@@ -6232,7 +6256,7 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     fetch(form.action, {
       method: 'POST', credentials: 'same-origin',
       body: new URLSearchParams({ list: form.dataset.list, revision: form.dataset.revision,
-        provider: form.elements.provider.value, project: form.elements.project.value, syncComments: String(form.elements.syncComments.checked), syncLabels: String(form.elements.syncLabels.checked), syncState: String(form.elements.syncState.checked), archiveCards: String(form.elements.archiveCards.checked), createCards: String(form.elements.createCards.checked), syncDescription: String(form.elements.syncDescription.checked), releases: String(form.elements.releases.checked), people: String(form.elements.people.checked), filterId: form.elements.filterId.value,
+        provider: form.elements.provider.value, project: form.elements.project.value, syncComments: String(form.elements.syncComments.checked), syncLabels: String(form.elements.syncLabels.checked), syncState: String(form.elements.syncState.checked), archiveCards: String(form.elements.archiveCards.checked), createCards: String(form.elements.createCards.checked), syncDescription: String(form.elements.syncDescription.checked), sprint: String(form.elements.sprint.checked), releases: String(form.elements.releases.checked), people: String(form.elements.people.checked), filterId: form.elements.filterId.value,
         enabled: String(form.elements.enabled.checked) })
     }).then(function (response) {
       if (response.status !== 204) throw new Error('Could not save');
