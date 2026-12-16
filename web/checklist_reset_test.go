@@ -1,0 +1,73 @@
+package web
+
+import (
+	"context"
+	"testing"
+	"time"
+
+	"go.mongodb.org/mongo-driver/v2/bson"
+)
+
+func TestChecklistResetDeadline(t *testing.T) {
+	from := time.Date(2027, time.January, 31, 12, 0, 0, 123000000, time.UTC)
+	for interval, expected := range map[string]time.Time{
+		"daily":   time.Date(2027, time.February, 1, 12, 0, 0, 123000000, time.UTC),
+		"weekly":  time.Date(2027, time.February, 7, 12, 0, 0, 123000000, time.UTC),
+		"monthly": time.Date(2027, time.March, 3, 12, 0, 0, 123000000, time.UTC),
+		"none":    {},
+		"yearly":  {},
+	} {
+		if got := checklistResetDeadline(from, interval); !got.Equal(expected) {
+			t.Errorf("%s deadline = %s, want %s", interval, got, expected)
+		}
+	}
+}
+
+func TestScanChecklistResets(t *testing.T) {
+	w := newTestWeKan(t)
+	ctx := context.Background()
+	now := time.Date(2027, time.March, 3, 12, 0, 0, 0, time.UTC)
+	fixtures := []struct {
+		id, interval string
+		created      time.Time
+		resets       bool
+	}{
+		{"daily", "daily", now.AddDate(0, 0, -1), true},
+		{"weekly", "weekly", now.AddDate(0, 0, -6), false},
+		{"monthly", "monthly", time.Date(2027, time.January, 31, 12, 0, 0, 0, time.UTC), true},
+		{"disabled", "none", now.AddDate(-1, 0, 0), false},
+	}
+	for _, fixture := range fixtures {
+		if _, err := w.db.Collection("checklists").InsertOne(ctx, bson.M{
+			"_id": fixture.id, "resetInterval": fixture.interval, "createdAt": fixture.created,
+		}); err != nil {
+			t.Fatal(err)
+		}
+		if _, err := w.db.Collection("checklistItems").InsertOne(ctx, bson.M{
+			"_id": fixture.id, "checklistId": fixture.id, "isFinished": true,
+		}); err != nil {
+			t.Fatal(err)
+		}
+	}
+	w.s.scanChecklistResets(ctx, now)
+	for _, fixture := range fixtures {
+		var item struct {
+			IsFinished bool `bson:"isFinished"`
+		}
+		if err := w.db.Collection("checklistItems").FindOne(ctx, bson.M{"_id": fixture.id}).Decode(&item); err != nil {
+			t.Fatal(err)
+		}
+		if item.IsFinished == fixture.resets {
+			t.Errorf("%s checked = %v, want %v", fixture.id, item.IsFinished, !fixture.resets)
+		}
+		var checklist struct {
+			LastResetAt time.Time `bson:"lastResetAt"`
+		}
+		if err := w.db.Collection("checklists").FindOne(ctx, bson.M{"_id": fixture.id}).Decode(&checklist); err != nil {
+			t.Fatal(err)
+		}
+		if (fixture.resets && !checklist.LastResetAt.Equal(now)) || (!fixture.resets && !checklist.LastResetAt.IsZero()) {
+			t.Errorf("%s unexpected reset timestamp: %s", fixture.id, checklist.LastResetAt)
+		}
+	}
+}
