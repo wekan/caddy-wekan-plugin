@@ -261,13 +261,15 @@ func historySummary(lang, dateFormat string, row, content map[string]any) string
 			if name == "" {
 				bits = append([]string{docString(doc, "_id")}, bits...)
 			}
-			appendText := func(field, label string) {
-				oldText, value := docString(prev, field), docString(doc, field)
+			appendValues := func(label, oldText, value string) {
 				if prev != nil && oldText != value {
 					bits = append(bits, tr(lang, label)+": "+orDefault(oldText, "—")+" → "+orDefault(value, "—"))
 				} else if value != "" {
 					bits = append(bits, tr(lang, label)+": "+value)
 				}
+			}
+			appendText := func(field, label string) {
+				appendValues(label, docString(prev, field), docString(doc, field))
 			}
 			switch kind {
 			case "scrum-sprint":
@@ -278,6 +280,14 @@ func historySummary(lang, dateFormat string, row, content map[string]any) string
 				appendText("notes", "scrum-notes")
 			case "scrum-event":
 				appendText("notes", "scrum-notes")
+				timebox := func(snapshot map[string]any) string {
+					value := snapshot["timeboxMinutes"]
+					if value == nil {
+						return ""
+					}
+					return scrumNum(value)
+				}
+				appendValues("scrum-timebox", timebox(prev), timebox(doc))
 			}
 			if sc, ok := doc["scrum"]; ok && sc != nil {
 				if raw, err := json.Marshal(plain(sc)); err == nil {
