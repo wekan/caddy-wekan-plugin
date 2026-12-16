@@ -13,6 +13,7 @@ type weeklyFlowView struct {
 }
 
 var weeklyFlowViews = []weeklyFlowView{
+	{"throughput-histogram", "throughputHistogram", "board-view-throughput-histogram", "fa-bar-chart", 1},
 	{"dashboard", "dashboard", "board-view-dashboard", "fa-dashboard", -1},
 	{"burndown", "burndown", "board-view-burndown", "fa-line-chart", 1},
 	{"burnup", "burnup", "board-view-burnup", "fa-line-chart", 1},
