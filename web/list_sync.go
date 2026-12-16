@@ -193,6 +193,7 @@ func repositoryKey(provider, origin, project string) string {
 	return string(key)
 }
 
+var forgeSyncTarget = regexp.MustCompile(`^([a-z0-9_.-]{1,100}/[a-z0-9_.-]{1,100})(?:[@/]([1-9][0-9]{0,15}))?$`)
 var githubSyncTarget = regexp.MustCompile(`^([a-z0-9][a-z0-9-]{0,38}/[a-z0-9_.-]{1,100})(?:/([1-9][0-9]{0,15}))?$`)
 var githubMilestone = regexp.MustCompile(`^[1-9][0-9]{0,15}$`)
 
@@ -210,10 +211,14 @@ func (s *Server) savePublicRepository(r *http.Request, u *User, b *Board, id, pr
 	ctx := r.Context()
 	project := strings.ToLower(strings.TrimSpace(targetProject))
 	provider, origin := publicProvider(name)
-	if provider == "" || len(project) > 157 {
+	forge := provider == "gitea" || provider == "forgejo"
+	if provider == "" || len(project) > 218 || (!forge && len(project) > 157) {
 		return http.StatusBadRequest
 	}
 	pattern := githubSyncTarget
+	if forge {
+		pattern = forgeSyncTarget
+	}
 	if provider == "gitlab" {
 		pattern = gitlabSyncTarget
 	}
@@ -227,7 +232,7 @@ func (s *Server) savePublicRepository(r *http.Request, u *User, b *Board, id, pr
 	if milestone == "" {
 		milestone = target[2]
 	}
-	if id == "" || strings.HasSuffix(project, "/.") ||
+	if id == "" || strings.HasPrefix(project, "./") || strings.HasPrefix(project, "../") || strings.HasSuffix(project, "/.") ||
 		strings.HasSuffix(project, "/..") || (enabled != "true" && enabled != "false") {
 		return http.StatusBadRequest
 	}
@@ -791,4 +796,70 @@ func (p *githubPeople) merge(current, previous []string, set bson.M) bool {
 	}
 	set["members"], set["repositorySyncedMemberIds"] = members, owned
 	return true
+}
+
+// Only report whether this list's current repository has a stored token.
+// A detached revision or an uncommitted replacement cannot satisfy the lookup.
+func (s *Server) methodHasListSyncCredential(r *http.Request, u *User, args []json.RawMessage) (any, error) {
+	id, err := stringArg(args, 0)
+	if err != nil || len(args) != 1 || id == "" {
+		return nil, &methodError{"Match.Error", "Expected list ID"}
+	}
+	ctx := r.Context()
+	var list bson.M
+	err = s.db.Collection("lists").FindOne(ctx, bson.M{"_id": eq(id), "archived": bson.M{"$ne": true}, "deletedAt": nil}).Decode(&list)
+	if err == mongo.ErrNoDocuments {
+		return nil, &methodError{"list-not-found", "List not found"}
+	}
+	if err != nil {
+		return nil, err
+	}
+	boardID, _ := list["boardId"].(string)
+	board, err := s.boardFor(ctx, boardID, u)
+	if err != nil || board.Archived || !board.AdminOf(u.ID) || assignedOnlyOn(board, u) || !s.canAddCardIn(ctx, board, id, u) {
+		return nil, &methodError{"not-authorized", "Cannot inspect list sync"}
+	}
+	src, _ := list["syncSource"].(bson.M)
+	if doc, ok := list["syncSource"].(bson.D); ok {
+		src = docMap(doc)
+	}
+	if plain, ok := list["syncSource"].(map[string]any); ok {
+		src = plain
+	}
+	kind, _ := src["type"].(string)
+	project, _ := src["projectKey"].(string)
+	origin, _ := src["url"].(string)
+	_, expected := publicProvider(kind)
+	if origin == "" && (kind == "github" || kind == "gitlab") {
+		origin = expected
+	}
+	if kind == "" || expected == "" || origin != expected || project == "" {
+		return false, nil
+	}
+	query := bson.M{"listId": eq(id), "sourceKey": eq(repositoryKey(kind, origin, project))}
+	for key, field := range map[string]string{"syncRevision": "configurationId", "syncCredentialIncarnation": "incarnation"} {
+		value, exists := list[key]
+		if !exists {
+			query[field] = bson.M{"$exists": false}
+			continue
+		}
+		text, ok := value.(string)
+		if !ok || text == "" {
+			return false, nil
+		}
+		query[field] = eq(text)
+		if key == "syncRevision" {
+			query["_id"] = eq(text)
+		}
+	}
+	var credential bson.M
+	err = s.db.Collection("listSyncCredentials").FindOne(ctx, query, options.FindOne().SetProjection(bson.M{"token": 1})).Decode(&credential)
+	if err == mongo.ErrNoDocuments {
+		return false, nil
+	}
+	if err != nil {
+		return nil, err
+	}
+	token, _ := credential["token"].(string)
+	return token != "", nil
 }

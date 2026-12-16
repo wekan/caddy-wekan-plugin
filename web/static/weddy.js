@@ -5797,8 +5797,9 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     var forge = forgeOrigin(provider);
     var target = gitlab
       ? /^([1-9][0-9]{0,19}|(?:[a-z0-9_][a-z0-9_.-]*\/)+[a-z0-9_][a-z0-9_.-]*)(?:@([1-9][0-9]{0,15}))?$/.exec(project.trim().toLowerCase())
+      : forge ? /^([a-z0-9_.-]{1,100}\/[a-z0-9_.-]{1,100})(?:[@\/]([1-9][0-9]{0,15}))?$/.exec(project.trim().toLowerCase())
       : /^([a-z0-9][a-z0-9-]{0,38}\/[a-z0-9_.-]{1,100})(?:\/([1-9][0-9]{0,15}))?$/.exec(project.trim().toLowerCase());
-    if (!target || /\/\.{1,2}$/.test(target[1]) || (target[2] && filter && filter !== target[2])) {
+    if (!target || /(^|\/)\.{1,2}(\/|$)/.test(target[1]) || (target[2] && filter && filter !== target[2])) {
       throw new Error('Invalid repository');
     }
     var milestone = filter || target[2];
