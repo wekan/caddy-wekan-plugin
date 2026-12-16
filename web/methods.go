@@ -140,6 +140,7 @@ func (s *Server) methods() map[string]methodFunc {
 		"outgoingWebhooks":                  s.methodOutgoingWebhooks,
 		"copyBoard":                         s.methodCopyBoard,
 		"copyCard":                          s.methodCopyCard,
+		"repositoryIssuePage":               s.methodRepositoryIssuePage,
 		"hasListSyncCredential":             s.methodHasListSyncCredential,
 		"setListSyncSource":                 s.methodSetListSyncSource,
 		"copyList":                          s.methodCopyList,
@@ -271,6 +272,9 @@ func (s *Server) methodRoutes(m *http.ServeMux) {
 		if err := json.NewDecoder(r.Body).Decode(&args); err != nil && r.ContentLength > 0 {
 			writeJSON(w, http.StatusBadRequest, map[string]string{"error": "Match.Error", "reason": "the arguments are a JSON array"})
 			return
+		}
+		if r.PathValue("name") == "repositoryIssuePage" {
+			w.Header().Set("Cache-Control", "private, no-store")
 		}
 		out, err := fn(r, u, args)
 		if err != nil {

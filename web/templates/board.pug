@@ -1671,6 +1671,8 @@
           input.js-list-sync-enabled(type="checkbox", disabled)
           | {{t $.L "list-sync-enabled"}}
         if .IsBoardAdmin
+          button.js-private-preview(type="button", hidden) {{t $.L "preview"}}
+          div.js-private-results(role="status", data-empty="{{t $.L `no-results`}}")
           button.js-list-sync-clear.negate(type="button", data-url="/b/{{.Board.ID}}/lists/stop-sync") {{t $.L "list-sync-clear"}}
           p.js-list-sync-error(role="alert", hidden) {{t $.L "error"}}
       if .IsBoardAdmin
@@ -2476,7 +2478,7 @@
                       a.js-add-list-here.list-header-add-list(href="#", data-list="{{.ID}}", data-swimlane="{{.Lane}}", title="{{t $.L `add-list`}}", aria-label="{{t $.L `add-list`}}")
                         i.fa.fa-plus-square-o
                       if .SyncSource
-                        span.js-sync-source(hidden, data-archive="{{.SyncSource.ArchiveCards}}", data-create="{{.SyncSource.AllowsCreation}}", data-people="{{.SyncSource.SyncPeople}}", data-releases="{{.SyncSource.SyncReleases}}", data-filter="{{.SyncSource.FilterID}}", data-public="{{.SyncSource.PublicRepository}}", data-revision="{{.SyncRevision}}", data-type="{{.SyncSource.Type}}", data-project="{{.SyncSource.ProjectKey}}", data-enabled="{{if .SyncSource.Enabled}}{{.SyncSource.Enabled}}{{end}}")
+                        span.js-sync-source(hidden, data-private="{{.SyncSource.CredentialedRepository}}", data-archive="{{.SyncSource.ArchiveCards}}", data-create="{{.SyncSource.AllowsCreation}}", data-people="{{.SyncSource.SyncPeople}}", data-releases="{{.SyncSource.SyncReleases}}", data-filter="{{.SyncSource.FilterID}}", data-public="{{.SyncSource.PublicRepository}}", data-revision="{{.SyncRevision}}", data-type="{{.SyncSource.Type}}", data-project="{{.SyncSource.ProjectKey}}", data-enabled="{{if .SyncSource.Enabled}}{{.SyncSource.Enabled}}{{end}}")
                       else
                         span.js-sync-source(hidden, data-revision="{{.SyncRevision}}")
                       a.js-open-list-menu(href="#", data-list="{{.ID}}", data-swimlane="{{.Lane}}", title="{{t $.L `listActionPopup-title`}}", aria-label="{{t $.L `listActionPopup-title`}}") ☰

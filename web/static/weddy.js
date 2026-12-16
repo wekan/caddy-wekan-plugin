@@ -5784,15 +5784,42 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     summary.querySelector('.js-list-sync-enabled').checked = settings.enabled !== 'false';
     var stop = summary.querySelector('.js-list-sync-clear');
     if (!stop) return;
+    var preview = summary.querySelector('.js-private-preview');
+    preview.hidden = settings.private !== 'true' || !settings.revision;
+    preview.source = { list: menuList.dataset.list, settings: settings };
     stop.hidden = !settings.revision;
     stop.dataset.list = menuList.dataset.list;
     stop.dataset.revision = settings.revision;
+  });
+  up.on('click', '.js-private-preview', async function (event, button) {
+    event.preventDefault();
+    var summary = button.closest('.js-list-sync-summary');
+    var output = summary.querySelector('.js-private-results');
+    var error = summary.querySelector('.js-list-sync-error');
+    var settings = button.source.settings;
+    button.disabled = true;
+    output.textContent = '';
+    error.hidden = true;
+    try {
+      var issues = await publicRepositoryIssues(settings.type, settings.project, settings.filter, undefined, button.source);
+      if (!button.isConnected) return;
+      output.textContent = issues.size ? '' : output.dataset.empty;
+      issues.forEach(function (issue) {
+        var row = document.createElement('p');
+        row.textContent = '#' + issue.number + ' ' + issue.title;
+        output.appendChild(row);
+      });
+    } catch (failure) {
+      error.hidden = false;
+    } finally {
+      button.disabled = false;
+    }
   });
   // Read only public issues. Never send the board session or a referrer to the tracker.
   function forgeOrigin(provider) {
     return provider === 'forgejo' ? 'https://codeberg.org' : provider === 'gitea' ? 'https://gitea.com' : '';
   }
-  async function publicRepositoryIssues(provider, project, filter, signal) {
+  async function publicRepositoryIssues(provider, project, filter, signal, saved) {
     var gitlab = provider === 'gitlab';
     var forge = forgeOrigin(provider);
     var target = gitlab
@@ -5807,13 +5834,22 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     var base = forge ? forge + '/api/v1/repos/' + target[1] : gitlab ? 'https://gitlab.com/api/v4/projects/' + encodeURIComponent(target[1]) +
       (milestone ? '/milestones/' + milestone : '') : 'https://api.github.com/repos/' + target[1];
     async function read(path) {
+      if (saved) {
+        var result = await fetch('/_methods/repositoryIssuePage', {
+          method: 'POST', credentials: 'same-origin', redirect: 'error',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify([saved.list, saved.settings.revision, page])
+        });
+        if (!result.ok) throw new Error('Repository request failed');
+        return (await result.json()).result;
+      }
       var response = await fetch(base + path, {
         credentials: 'omit', referrerPolicy: 'no-referrer', redirect: 'error', signal: signal
       });
       if (!response.ok) throw new Error('GitHub request failed');
       return response.json();
     }
-    if (milestone && !gitlab) {
+    if (milestone && !gitlab && !saved) {
       var record = await read('/milestones/' + milestone);
       if (String(forge ? record.id : record.number) !== milestone) throw new Error('Unknown milestone');
     }

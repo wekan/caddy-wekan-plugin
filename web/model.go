@@ -430,14 +430,15 @@ func (s *listSyncSummary) AllowsCreation() bool {
 }
 
 type listSyncSummary struct {
-	ArchiveCards     bool     `bson:"archiveCards,omitempty"`
-	CreateCards      *bool    `bson:"createCards,omitempty"`
-	Fields           []string `bson:"fields,omitempty"`
-	FilterID         string   `bson:"filterId,omitempty"`
-	PublicRepository bool     `bson:"publicRepository,omitempty"`
-	Type             string   `bson:"type"`
-	ProjectKey       string   `bson:"projectKey"`
-	Enabled          *bool    `bson:"enabled,omitempty"`
+	CredentialedRepository bool     `bson:"credentialedRepository,omitempty"`
+	ArchiveCards           bool     `bson:"archiveCards,omitempty"`
+	CreateCards            *bool    `bson:"createCards,omitempty"`
+	Fields                 []string `bson:"fields,omitempty"`
+	FilterID               string   `bson:"filterId,omitempty"`
+	PublicRepository       bool     `bson:"publicRepository,omitempty"`
+	Type                   string   `bson:"type"`
+	ProjectKey             string   `bson:"projectKey"`
+	Enabled                *bool    `bson:"enabled,omitempty"`
 }
 
 // List is a document of the lists collection. SwimlaneID is set for a list of
