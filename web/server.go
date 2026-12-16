@@ -1936,6 +1936,10 @@ func (s *Server) boardPage(w http.ResponseWriter, r *http.Request, u *User) {
 			"Export": !s.exportDisabled(r.Context()) && s.fieldExportAllowed(r.Context(), b, u),
 			"DetailTitle": detailTitle, "DetailHeaders": detailHeaders, "Details": details,
 		}
+		if report.key == "monteCarlo" {
+			options, _ := flowOptionsOf(r.URL.Query(), time.Now().UTC())
+			weeklyFlow["ForecastOptions"] = options
+		}
 		if report.key == "sizeCycleTime" {
 			fields := []map[string]any{{"ID": "poker", "Name": tr(lang, "poker-question")}}
 			filter := bson.M{"boardIds": b.ID, "type": "number"}
