@@ -1892,7 +1892,7 @@ func (s *Server) boardPage(w http.ResponseWriter, r *http.Request, u *User) {
 		if report.column >= 0 {
 			bars = weeklyFlowBars(rows, report.column, report.key)
 		}
-		percentage := report.key == "dueDatePerformance" || report.key == "epicProgress"
+		percentage := report.key == "dueDatePerformance" || report.key == "epicProgress" || report.key == "flowEfficiency"
 		data["WeeklyFlow"] = map[string]any{
 			"Title": tr(lang, report.title), "ChartKey": report.key, "Headers": headers, "Rows": rows, "Bars": bars, "Percentage": percentage,
 			"Export": !s.exportDisabled(r.Context()) && s.fieldExportAllowed(r.Context(), b, u),

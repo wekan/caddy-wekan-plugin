@@ -13,6 +13,7 @@ type weeklyFlowView struct {
 }
 
 var weeklyFlowViews = []weeklyFlowView{
+	{"flow-efficiency", "flowEfficiency", "board-view-flow-efficiency", "fa-line-chart", 1},
 	{"control-chart", "controlChart", "board-view-control-chart", "fa-line-chart", 2},
 	{"lead-time", "leadTime", "board-view-lead-time", "fa-clock-o", 2},
 	{"cycle-time", "cycleTime", "board-view-cycle-time", "fa-clock-o", 3},
@@ -176,7 +177,7 @@ type weeklyFlowBar struct {
 func weeklyFlowBars(rows [][]any, column int, key string) []weeklyFlowBar {
 	bars := make([]weeklyFlowBar, 0, min(len(rows), 24))
 	scale := 1.0
-	if key == "dueDatePerformance" || key == "epicProgress" {
+	if key == "dueDatePerformance" || key == "epicProgress" || key == "flowEfficiency" {
 		scale = 100
 	}
 	if key == "dependencyMap" {
