@@ -201,10 +201,14 @@ func historySummary(lang, dateFormat string, row, content map[string]any) string
 		previousRecords, _ := previous["records"].([]any)
 		recordName := func(entry, doc map[string]any) string {
 			name := docString(doc, "name")
-			if name == "" && docString(entry, "type") == "scrum-event" {
+			if docString(entry, "type") == "scrum-event" {
 				key := "scrum-event-" + docString(doc, "kind")
 				if scrumLabels[key] {
-					return scrumLabel(lang, key)
+					label := scrumLabel(lang, key)
+					if name != "" && name != label {
+						return name + " — " + label
+					}
+					return label
 				}
 			}
 			return name
