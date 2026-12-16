@@ -5774,6 +5774,80 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     stop.dataset.list = menuList.dataset.list;
     stop.dataset.revision = settings.revision;
   });
+  // Read only public issues. Never send the board session or a referrer to GitHub.
+  async function publicGitHubIssues(project, filter, signal) {
+    var target = /^([a-z0-9][a-z0-9-]{0,38}\/[a-z0-9_.-]{1,100})(?:\/([1-9][0-9]{0,15}))?$/.exec(project.trim().toLowerCase());
+    if (!target || /\/\.{1,2}$/.test(target[1]) || (target[2] && filter && filter !== target[2])) {
+      throw new Error('Invalid repository');
+    }
+    var milestone = filter || target[2];
+    if (milestone && !/^[1-9][0-9]{0,15}$/.test(milestone)) throw new Error('Invalid milestone');
+    var base = 'https://api.github.com/repos/' + target[1];
+    async function read(path) {
+      var response = await fetch(base + path, {
+        credentials: 'omit', referrerPolicy: 'no-referrer', redirect: 'error', signal: signal
+      });
+      if (!response.ok) throw new Error('GitHub request failed');
+      return response.json();
+    }
+    if (milestone) {
+      var record = await read('/milestones/' + milestone);
+      if (String(record.number) !== milestone) throw new Error('Unknown milestone');
+    }
+    var issues = new Map();
+    for (var page = 1; page <= 10; page++) {
+      var batch = await read('/issues?state=all&per_page=100&page=' + page +
+        (milestone ? '&milestone=' + milestone : ''));
+      if (!Array.isArray(batch) || batch.length > 100) throw new Error('Invalid page');
+      batch.forEach(function (issue) {
+        if (milestone && (!issue.milestone || String(issue.milestone.number) !== milestone)) {
+          throw new Error('Wrong milestone');
+        }
+        if (issue.pull_request) return;
+        if (!Number.isSafeInteger(issue.number) || issue.number < 1 || typeof issue.title !== 'string') {
+          throw new Error('Invalid issue');
+        }
+        issues.set(issue.number, issue);
+      });
+      if (batch.length < 100) return issues;
+    }
+    throw new Error('Too many issues to preview');
+  }
+  up.on('input', '.js-github-sync input', function (event, input) {
+    var form = input.form;
+    if (form.previewRequest) form.previewRequest.abort();
+    form.querySelector('.js-github-results').textContent = '';
+    form.querySelector('[role=alert]').hidden = true;
+  });
+  up.on('click', '.js-github-preview', async function (event, button) {
+    event.preventDefault();
+    var form = button.form;
+    var output = form.querySelector('.js-github-results');
+    var error = form.querySelector('[role=alert]');
+    var request = new AbortController();
+    form.previewRequest = request;
+    button.disabled = true;
+    output.textContent = output.dataset.loading;
+    error.hidden = true;
+    var timer = setTimeout(function () { request.abort(); }, 30000);
+    try {
+      var issues = await publicGitHubIssues(form.elements.project.value, form.elements.filterId.value.trim(), request.signal);
+      if (request.signal.aborted) return;
+      output.textContent = issues.size ? '' : output.dataset.empty;
+      issues.forEach(function (issue) {
+        var row = document.createElement('p');
+        row.textContent = '#' + issue.number + ' ' + issue.title;
+        output.appendChild(row);
+      });
+    } catch (failure) {
+      if (output.textContent) error.hidden = false;
+      output.textContent = '';
+    } finally {
+      clearTimeout(timer);
+      button.disabled = false;
+      form.previewRequest = null;
+    }
+  });
   up.on('submit', '.js-github-sync', function (event, form) {
     event.preventDefault();
     var submit = form.querySelector('button');
