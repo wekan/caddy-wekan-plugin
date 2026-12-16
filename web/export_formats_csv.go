@@ -439,7 +439,7 @@ func ticktickStamp(iso string) string {
 // formatTickTickCsv is WeKan's: a backup TickTick's Import backup reads, the
 // board as one TickTick list and its lists as that list's kanban columns.
 func formatTickTickCsv(d extBoard, now time.Time) string {
-	sprints := exportSprintNames(d)
+	planning := exportTextPlanning(d)
 	listName := d.Board.Title
 	if listName == "" {
 		listName = "WeKan board"
@@ -467,9 +467,7 @@ func formatTickTickCsv(d extBoard, now time.Time) string {
 			}
 			content = append(content, field.Key+": "+cdString(field.Value))
 		}
-		if sprint := sprints[i.SprintID]; sprint != "" {
-			content = append(content, appendExportSprint("", sprint))
-		}
+		content = append(content, planning(i)...)
 		for _, x := range entries {
 			mark := "▫"
 			if x.Done {
