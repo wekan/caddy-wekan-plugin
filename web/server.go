@@ -1105,6 +1105,34 @@ func (s *Server) boardData(ctx context.Context, b *Board) ([]lane, []List, error
 	return out, lists, nil
 }
 
+// flattenBoardLists groups the visible cards by list, across swimlanes.
+func flattenBoardLists(lanes []lane, lists []List) []lane {
+	if len(lanes) == 0 {
+		return lanes
+	}
+	flat := lane{Swimlane: lanes[0].Swimlane, First: true}
+	cards := map[string][]Card{}
+	seen := map[string]bool{}
+	for _, group := range lanes {
+		for _, list := range group.Lists {
+			for _, card := range list.Cards {
+				if !seen[card.ID] {
+					cards[list.ID] = append(cards[list.ID], card)
+					seen[card.ID] = true
+				}
+			}
+		}
+	}
+	for _, list := range lists {
+		destination := list.SwimlaneID
+		if destination == "" {
+			destination = flat.ID
+		}
+		flat.Lists = append(flat.Lists, laneList{List: list, Lane: destination, Cards: cards[list.ID]})
+	}
+	return []lane{flat}
+}
+
 func (s *Server) boardPage(w http.ResponseWriter, r *http.Request, u *User) {
 	b, err := s.boardFor(r.Context(), r.PathValue("board"), u)
 	if err != nil {
@@ -1324,6 +1352,30 @@ func (s *Server) boardPage(w http.ResponseWriter, r *http.Request, u *User) {
 			}
 		}
 	}
+	// The Calendar view: the same cards, on a calendar (calendar_view.go).
+	current := ""
+	view := r.URL.Query().Get("view")
+	if view == "" && r.PathValue("card") != "" {
+		view = storedCalendarView(u, b.ID)
+	} else if view == "" {
+		state := boardViewStateOf(s.boardDoc(r, b))
+		side := boardViewAudience(b, viewer)
+		key := u.Profile.BoardViews[b.ID]
+		if !isKnownBoardView(key) {
+			key = u.Profile.BoardView
+		}
+		if !isKnownBoardView(key) || !state.shown(key, side) {
+			key = state.defaultView(side)
+		}
+		if state.shown(key, side) {
+			view = boardViewSlug(key)
+		}
+	}
+	if view == "lists" && b.Type != "template-board" &&
+		boardViewStateOf(s.boardDoc(r, b)).shown("board-view-lists", boardViewAudience(b, viewer)) {
+		current = "lists"
+		lanes = flattenBoardLists(lanes, lists)
+	}
 	// cardsSortPopup's display order (board_sort.go).
 	cardSort := parseCardSort(r.URL.Query())
 	s.sortLaneCards(r.Context(), b, lanes, cardSort)
@@ -1334,7 +1386,7 @@ func (s *Server) boardPage(w http.ResponseWriter, r *http.Request, u *User) {
 	folded := s.collapsedLists(r.Context(), u.ID, b.ID)
 	folds := s.foldsOf(r.Context(), u.ID, b.ID)
 	for i := range lanes {
-		lanes[i].Collapsed = folds.Swimlanes[lanes[i].ID] && lanes[i].ID != revealLane
+		lanes[i].Collapsed = current != "lists" && folds.Swimlanes[lanes[i].ID] && lanes[i].ID != revealLane
 		for j := range lanes[i].Lists {
 			ll := &lanes[i].Lists[j]
 			for k := range ll.Cards {
@@ -1352,7 +1404,7 @@ func (s *Server) boardPage(w http.ResponseWriter, r *http.Request, u *User) {
 			ll.CanAdd = s.canAddCardIn(r.Context(), b, ll.ID, u)
 		}
 	}
-	data := map[string]any{"Title": b.Title, "User": viewer, "Board": b, "Lanes": lanes, "CanEdit": b.Writable(u, "write", nil), "CanSetBoardDates": canSetBoardDates(b, u), "DueDateEnabled": s.boardAllows(r.Context(), b.ID, "allowsDueDate"), "Starred": starred, "Invited": invited,
+	data := map[string]any{"Title": b.Title, "User": viewer, "Board": b, "Lanes": lanes, "ListsView": current == "lists", "CanEdit": b.Writable(u, "write", nil), "CanSetBoardDates": canSetBoardDates(b, u), "DueDateEnabled": s.boardAllows(r.Context(), b.ID, "allowsDueDate"), "Starred": starred, "Invited": invited,
 		"SearchReveal": revealID, "AdvancedFilter": typed, "AppliedFilter": applied, "FilterActive": applied != "" || cardFilter.active(),
 		"CardSort": cardSort, "CardSorts": cardSorts, "FilterText": cardFilter.Text, "DateFields": boardDateFields, "DateField": cardFilter.DateField, "DateFrom": cardFilter.DateFrom, "DateTo": cardFilter.DateTo, "DateMissing": cardFilter.DateMissing, "DuePreset": cardFilter.DuePreset, "CreatedRecency": cardFilter.CreatedRecency, "ModifiedRecency": cardFilter.ModifiedRecency, "FilterNoLabel": cardFilter.NoLabel, "FilterLabelAnd": cardFilter.And, "FilterLabels": cardFilter.sidebarLabels(b)}
 	// WeKan's sidebar: the board menu for a member who is not comment-only or a
@@ -1475,25 +1527,6 @@ func (s *Server) boardPage(w http.ResponseWriter, r *http.Request, u *User) {
 	data["MovementHistoryStamp"] = movementHistoryStamp
 	data["LinkedContextStamp"] = s.linkedContextStamp(r.Context(), b.ID, u)
 	data["UserStamp"] = s.userStamp(r.Context(), u.ID)
-	// The Calendar view: the same cards, on a calendar (calendar_view.go).
-	current := ""
-	view := r.URL.Query().Get("view")
-	if view == "" && r.PathValue("card") != "" {
-		view = storedCalendarView(u, b.ID)
-	} else if view == "" {
-		state := boardViewStateOf(s.boardDoc(r, b))
-		side := boardViewAudience(b, viewer)
-		key := u.Profile.BoardViews[b.ID]
-		if !isKnownBoardView(key) {
-			key = u.Profile.BoardView
-		}
-		if !isKnownBoardView(key) || !state.shown(key, side) {
-			key = state.defaultView(side)
-		}
-		if state.shown(key, side) {
-			view = boardViewSlug(key)
-		}
-	}
 	if !guest && r.PathValue("card") == "" && slices.ContainsFunc(scrumViews, func(entry struct{ Slug, Key, Icon string }) bool {
 		return entry.Slug == view
 	}) {

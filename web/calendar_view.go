@@ -227,7 +227,7 @@ func storedCalendarView(u *User, boardID string) string {
 
 func boardViewSlug(key string) string {
 	switch key {
-	case "board-view-swimlanes", "board-view-lists":
+	case "board-view-swimlanes":
 		return ""
 	default:
 		return strings.TrimPrefix(key, "board-view-")

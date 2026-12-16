@@ -2297,9 +2297,9 @@
           shows nothing of its lists: it is no .js-swimlane, and has no id.
         .swimlane(id="{{if not .Collapsed}}swimlane-{{.ID}}{{end}}", data-swimlane="{{.ID}}", class="{{if .Collapsed}}swimlane-collapsed{{else}}js-swimlane{{end}}{{if .First}} is-first-swimlane{{end}}", style="{{if and .Height (not .Collapsed)}}--swimlane-height:{{.Height}}px;height:{{.Height}}px;{{end}}")
           //- WeKan's swimlane resize handle: the user's own height of it.
-          if and $.CanResizeLanes (not .Collapsed)
+          if and (not $.ListsView) $.CanResizeLanes (not .Collapsed)
             .swimlane-resize-handle.js-swimlane-resize-handle.nodragscroll
-          .swimlane-header.js-swimlane-header(data-swimlane="{{.ID}}", style="{{if .ColorHex}}border-inline-start: 4px solid {{.ColorHex}}{{end}}")
+          .swimlane-header.js-swimlane-header(style=" {{if $.ListsView}}display:none;{{end}} {{if .ColorHex}}border-inline-start: 4px solid {{.ColorHex}}{{end}}", data-swimlane="{{.ID}}")
             if and $.CanEdit $.User.Profile.ShowDesktopDragHandles (not $.SwimlaneDragOff)
               span.swimlane-header-handle.handle.nodragscroll.js-swimlane-header-handle(title="{{t $.L `moveSwimlanePopup-title`}}")
                 i.fa.fa-arrows(aria-hidden="true")

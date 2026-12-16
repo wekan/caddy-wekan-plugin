@@ -7137,7 +7137,7 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
   });
 
   // These view selections are personal to the current board.
-  up.on('click', '.js-board-view-entry.js-open-map-view, .js-board-view-entry.js-open-cal-view, .js-board-view-entry.js-open-calendar-mode-view, .js-board-view-entry.js-open-multiboard-cal-view, .js-board-view-entry.js-open-swimlanes-view, .js-board-view-entry.js-open-table-view, .js-board-view-entry.js-open-time-view, .js-board-view-entry.js-open-sprints-view, .js-board-view-entry.js-open-product-backlog-view, .js-board-view-entry.js-open-sprint-report-view, .js-board-view-entry.js-open-velocity-view', function (event, entry) {
+  up.on('click', '.js-board-view-entry.js-open-map-view, .js-board-view-entry.js-open-cal-view, .js-board-view-entry.js-open-calendar-mode-view, .js-board-view-entry.js-open-multiboard-cal-view, .js-board-view-entry.js-open-swimlanes-view, .js-board-view-entry.js-open-lists-view, .js-board-view-entry.js-open-table-view, .js-board-view-entry.js-open-time-view, .js-board-view-entry.js-open-sprints-view, .js-board-view-entry.js-open-product-backlog-view, .js-board-view-entry.js-open-sprint-report-view, .js-board-view-entry.js-open-velocity-view', function (event, entry) {
     var board = location.pathname.match(/^\/b\/([^/]+)/);
     if (!board || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     var view = entry.className.match(/\bjs-open-([a-z-]+)-view\b/);
