@@ -107,9 +107,7 @@
     label
       | {{t $.L "custom-help-link-url"}}
       input(name="helpLink", value="{{.SiteDate.HelpURL}}")
-    label
-      | {{t $.L "custom-legal-notice-link-url"}}
-      input(name="legalNotice", value="{{.SiteDate.LegalNoticeURL}}")
+
     label
       | {{t $.L "custom-product-name"}}
       input(name="productName", value="{{.SiteDate.ProductName}}")
@@ -156,6 +154,11 @@
       else
         input(type="checkbox", name="privateOnly")
       |  {{t $.L "tableVisibilityMode-allowPrivateOnly"}}
+    button(type="submit") {{t $.L "save"}}
+  form.admin-legal-notice(method="post", action="/admin/settings/legal-notice")
+    label
+      | {{t $.L "custom-legal-notice-link-url"}}
+      input(name="legalNotice", value="{{.SiteDate.LegalNoticeURL}}")
     button(type="submit") {{t $.L "save"}}
   form.js-admin-support(method="post", action="/admin/settings/support", data-setting="{{.SettingID}}")
     h2

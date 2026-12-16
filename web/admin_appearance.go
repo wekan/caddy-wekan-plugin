@@ -204,6 +204,25 @@ func (s *Server) saveSupportAppearance(w http.ResponseWriter, r *http.Request, u
 	http.Redirect(w, r, "/admin/settings/appearance", http.StatusSeeOther)
 }
 
+func (s *Server) saveLegalNoticeAppearance(w http.ResponseWriter, r *http.Request, u *User) {
+	if !u.IsAdmin {
+		http.NotFound(w, r)
+		return
+	}
+	r.Body = http.MaxBytesReader(w, r.Body, 1<<20)
+	if err := r.ParseForm(); err != nil {
+		http.Error(w, "Invalid form", http.StatusBadRequest)
+		return
+	}
+	value := strings.TrimSpace(r.PostForm.Get("legalNotice"))
+	result, err := s.db.Collection("settings").UpdateOne(r.Context(), bson.M{}, bson.M{"$set": bson.M{"legalNotice": value}})
+	if err != nil || result.MatchedCount != 1 {
+		http.Error(w, "Could not save settings", http.StatusInternalServerError)
+		return
+	}
+	http.Redirect(w, r, "/admin/settings/appearance", http.StatusSeeOther)
+}
+
 func (s *Server) adminAppearancePage(w http.ResponseWriter, r *http.Request, u *User) {
 	if !u.IsAdmin {
 		http.NotFound(w, r)

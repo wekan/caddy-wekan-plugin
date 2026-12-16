@@ -453,6 +453,7 @@ func (s *Server) routes() {
 	m.HandleFunc("POST /admin/settings/comment-editor-hint", s.page(s.saveCommentEditorHint))
 	m.HandleFunc("POST /admin/settings/card-details-width", s.page(s.saveCardDetailsDefaultWidth))
 	m.HandleFunc("POST /admin/settings/support", s.page(s.saveSupportAppearance))
+	m.HandleFunc("POST /admin/settings/legal-notice", s.page(s.saveLegalNoticeAppearance))
 	m.HandleFunc("GET /admin/settings/appearance", s.page(s.adminAppearancePage))
 	m.HandleFunc("GET /admin/settings/features", s.page(s.adminMeetingFeaturesPage))
 	m.HandleFunc("GET /admin/notifications", s.page(s.adminNotificationsPage))
