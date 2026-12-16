@@ -1712,6 +1712,19 @@
             input.js-toggle-sync-field(name="people", type="checkbox", data-field="repositoryPeople")
             | {{t $.L "members"}}
           label
+            | {{t $.L "sync-estimate-source"}}
+            select(name="estimateSourceField")
+              option(value="") —
+              option(value="weight") {{t $.L "sync-estimate-source-weight"}}
+              option(value="time_estimate") {{t $.L "sync-estimate-source-time"}}
+          label
+            | {{t $.L "sync-estimate-field-gitlab"}}
+            select(name="estimateCustomFieldId")
+              option(value="") —
+              each field in .BoardFields
+                if eq .Type "number"
+                  option(value="{{.ID}}") {{.Name}}
+          label
             input.js-toggle-sync-field(name="sprint", type="checkbox", data-field="sprint")
             | {{t $.L "scrum-sprint"}}
           label
@@ -1722,7 +1735,7 @@
             | {{t $.L "list-sync-enabled"}}
           button.primary(type="submit") {{t $.L "save"}}
           input.js-github-preview(type="button", value="{{t $.L `preview`}}")
-          div.js-github-results(role="status", data-open="{{t $.L `open`}}", data-closed="{{t $.L `closed`}}", data-duplicate="{{t $.L `sync-conflict-duplicate`}}", data-detach="{{t $.L `sync-conflict-detach`}}", data-local="{{t $.L `sync-conflict-keep-local`}}", data-source="{{t $.L `sync-conflict-use-source`}}", data-title="{{t $.L `title`}}", data-description="{{t $.L `description`}}", data-apply="{{t $.L `apply`}}", data-archive="{{t $.L `archive`}}", data-import="{{t $.L `import`}}", data-empty="{{t $.L `no-results`}}", data-loading="{{t $.L `loading`}}")
+          div.js-github-results(role="status", data-estimate="{{t $.L `sync-estimate-source`}}", data-open="{{t $.L `open`}}", data-closed="{{t $.L `closed`}}", data-duplicate="{{t $.L `sync-conflict-duplicate`}}", data-detach="{{t $.L `sync-conflict-detach`}}", data-local="{{t $.L `sync-conflict-keep-local`}}", data-source="{{t $.L `sync-conflict-use-source`}}", data-title="{{t $.L `title`}}", data-description="{{t $.L `description`}}", data-apply="{{t $.L `apply`}}", data-archive="{{t $.L `archive`}}", data-import="{{t $.L `import`}}", data-empty="{{t $.L `no-results`}}", data-loading="{{t $.L `loading`}}")
           p(role="alert", hidden) {{t $.L "error"}}
     template.js-pop-over-template(data-pop="list-menu", data-popup="listActionPopup", data-title="{{t $.L `listActionPopup-title`}}")
       ul.pop-over-list
@@ -2493,7 +2506,7 @@
                       a.js-add-list-here.list-header-add-list(href="#", data-list="{{.ID}}", data-swimlane="{{.Lane}}", title="{{t $.L `add-list`}}", aria-label="{{t $.L `add-list`}}")
                         i.fa.fa-plus-square-o
                       if .SyncSource
-                        span.js-sync-source(hidden, data-private="{{.SyncSource.CredentialedRepository}}", data-comments="{{.SyncSource.SyncComments}}", data-labels="{{.SyncSource.SyncLabels}}", data-status="{{.SyncSource.SyncState}}", data-archive="{{.SyncSource.ArchiveCards}}", data-create="{{.SyncSource.AllowsCreation}}", data-people="{{.SyncSource.SyncPeople}}", data-description="{{.SyncSource.SyncDescription}}", data-sprint="{{.SyncSource.SyncSprint}}", data-releases="{{.SyncSource.SyncReleases}}", data-filter="{{.SyncSource.FilterID}}", data-public="{{.SyncSource.PublicRepository}}", data-revision="{{.SyncRevision}}", data-type="{{.SyncSource.Type}}", data-project="{{.SyncSource.ProjectKey}}", data-enabled="{{if .SyncSource.Enabled}}{{.SyncSource.Enabled}}{{end}}")
+                        span.js-sync-source(hidden, data-private="{{.SyncSource.CredentialedRepository}}", data-comments="{{.SyncSource.SyncComments}}", data-labels="{{.SyncSource.SyncLabels}}", data-status="{{.SyncSource.SyncState}}", data-archive="{{.SyncSource.ArchiveCards}}", data-create="{{.SyncSource.AllowsCreation}}", data-people="{{.SyncSource.SyncPeople}}", data-description="{{.SyncSource.SyncDescription}}", data-estimate-source="{{.SyncSource.EstimateSourceField}}", data-estimate-field="{{.SyncSource.EstimateCustomFieldID}}", data-sprint="{{.SyncSource.SyncSprint}}", data-releases="{{.SyncSource.SyncReleases}}", data-filter="{{.SyncSource.FilterID}}", data-public="{{.SyncSource.PublicRepository}}", data-revision="{{.SyncRevision}}", data-type="{{.SyncSource.Type}}", data-project="{{.SyncSource.ProjectKey}}", data-enabled="{{if .SyncSource.Enabled}}{{.SyncSource.Enabled}}{{end}}")
                       else
                         span.js-sync-source(hidden, data-revision="{{.SyncRevision}}")
                       a.js-open-list-menu(href="#", data-list="{{.ID}}", data-swimlane="{{.Lane}}", title="{{t $.L `listActionPopup-title`}}", aria-label="{{t $.L `listActionPopup-title`}}") ☰

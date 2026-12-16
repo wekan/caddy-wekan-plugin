@@ -5783,12 +5783,27 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
       editor.elements.people.checked = editor.dataset.people === 'true';
       editor.dataset.description = settings.description || 'true';
       editor.elements.syncDescription.checked = editor.dataset.description === 'true';
+      editor.dataset.estimateSource = settings.estimateSource || '';
+      editor.dataset.estimateField = settings.estimateField || '';
+      editor.elements.estimateSourceField.value = editor.dataset.estimateSource;
+      editor.elements.estimateCustomFieldId.value = editor.dataset.estimateField;
+      editor.elements.estimateSourceField.onchange = function () {
+        var enabled = !!editor.elements.estimateSourceField.value;
+        editor.elements.estimateCustomFieldId.closest('label').hidden = !enabled;
+        editor.elements.estimateCustomFieldId.required = enabled;
+        if (!enabled) editor.elements.estimateCustomFieldId.value = '';
+      };
       editor.dataset.sprint = settings.sprint || 'false';
       editor.elements.sprint.checked = editor.dataset.sprint === 'true';
       editor.elements.provider.onchange = function () {
         var gitlab = editor.elements.provider.value === 'gitlab';
         editor.elements.sprint.closest('label').hidden = !gitlab;
-        if (!gitlab) editor.elements.sprint.checked = false;
+        editor.elements.estimateSourceField.closest('label').hidden = !gitlab;
+        if (!gitlab) {
+          editor.elements.sprint.checked = false;
+          editor.elements.estimateSourceField.value = '';
+        }
+        editor.elements.estimateSourceField.onchange();
       };
       editor.elements.provider.onchange();
       editor.dataset.releases = settings.releases || 'false';
@@ -5920,6 +5935,16 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     form.querySelector('.js-github-results').textContent = '';
     form.querySelector('[role=alert]').hidden = true;
   });
+  function gitlabEstimate(issue, source) {
+    if (!source) return '';
+    var value = source === 'weight' ? issue.weight : issue.time_stats?.time_estimate;
+    if (value === undefined) return '';
+    if (value === null) return 'null';
+    if (!Number.isFinite(value) || value < 0) throw new Error('Invalid GitLab estimate');
+    if (source === 'time_estimate') value = Math.round(value / 36) / 100;
+    if (value > 1e12) throw new Error('Invalid GitLab estimate');
+    return String(value);
+  }
   function gitlabSprint(iteration) {
     if (iteration === null) return { iterationId: 'none' };
     if (!iteration || iteration.state === 3 || iteration.state === 'closed' ||
@@ -6107,7 +6132,7 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
           method: 'POST', credentials: 'same-origin',
           body: new URLSearchParams(Object.assign({ list: form.dataset.list, lane: form.dataset.lane,
             revision: form.dataset.revision, project: form.dataset.project, filterId: form.dataset.filter,
-            provider: form.elements.provider.value, emails: emails, issueComments: comments, issueLabels: issue.reviewedLabels ? JSON.stringify(issue.reviewedLabels) : '', milestoneId: issue.milestone === null ? 'none' :
+            estimate: gitlabEstimate(issue, form.dataset.estimateSource), provider: form.elements.provider.value, emails: emails, issueComments: comments, issueLabels: issue.reviewedLabels ? JSON.stringify(issue.reviewedLabels) : '', milestoneId: issue.milestone === null ? 'none' :
                   (issue.milestone && Number.isSafeInteger(issue.milestone.id) ? issue.milestone.id : ''),
                 milestoneName: issue.milestone && issue.milestone.title || '',
                 milestoneState: issue.milestone && issue.milestone.state || '',
@@ -6179,6 +6204,9 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
       if (form.elements.syncState.checked && (issue.state === 'open' || issue.state === 'closed')) {
         row.textContent += ' (' + output.dataset[issue.state] + ')';
       }
+      var estimate = gitlabEstimate(issue, form.elements.estimateSourceField.value);
+      if (estimate) row.textContent += ' · ' + form.elements.estimateSourceField.selectedOptions[0].textContent +
+        ': ' + (estimate === 'null' ? '—' : estimate);
       output.appendChild(row);
       if (!form.dataset.revision || form.dataset.enabled !== 'true' || !form.elements.enabled.checked ||
           String(form.elements.syncComments.checked) !== form.dataset.comments ||
@@ -6188,6 +6216,8 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
           String(form.elements.createCards.checked) !== form.dataset.create ||
           String(form.elements.people.checked) !== form.dataset.people ||
           String(form.elements.syncDescription.checked) !== form.dataset.description ||
+          form.elements.estimateSourceField.value !== form.dataset.estimateSource ||
+          form.elements.estimateCustomFieldId.value !== form.dataset.estimateField ||
           String(form.elements.sprint.checked) !== form.dataset.sprint ||
           String(form.elements.releases.checked) !== form.dataset.releases || form.elements.project.value !== form.dataset.project ||
           form.elements.filterId.value !== form.dataset.filter ||
@@ -6256,7 +6286,7 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     fetch(form.action, {
       method: 'POST', credentials: 'same-origin',
       body: new URLSearchParams({ list: form.dataset.list, revision: form.dataset.revision,
-        provider: form.elements.provider.value, project: form.elements.project.value, syncComments: String(form.elements.syncComments.checked), syncLabels: String(form.elements.syncLabels.checked), syncState: String(form.elements.syncState.checked), archiveCards: String(form.elements.archiveCards.checked), createCards: String(form.elements.createCards.checked), syncDescription: String(form.elements.syncDescription.checked), sprint: String(form.elements.sprint.checked), releases: String(form.elements.releases.checked), people: String(form.elements.people.checked), filterId: form.elements.filterId.value,
+        provider: form.elements.provider.value, project: form.elements.project.value, syncComments: String(form.elements.syncComments.checked), syncLabels: String(form.elements.syncLabels.checked), syncState: String(form.elements.syncState.checked), archiveCards: String(form.elements.archiveCards.checked), createCards: String(form.elements.createCards.checked), syncDescription: String(form.elements.syncDescription.checked), estimateSourceField: form.elements.estimateSourceField.value, estimateCustomFieldId: form.elements.estimateCustomFieldId.value, sprint: String(form.elements.sprint.checked), releases: String(form.elements.releases.checked), people: String(form.elements.people.checked), filterId: form.elements.filterId.value,
         enabled: String(form.elements.enabled.checked) })
     }).then(function (response) {
       if (response.status !== 204) throw new Error('Could not save');
