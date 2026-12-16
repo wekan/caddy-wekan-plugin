@@ -323,18 +323,58 @@ func (s *Server) deliverIntentStatus(ctx context.Context, intentID string) (stri
 	return status, err
 }
 
+// notificationActivityGroup mirrors WeKan’s notificationActivityGroups.js.
+func notificationActivityGroup(activityType string) string {
+	switch activityType {
+	case "addedLabel", "removedLabel":
+		return "labels"
+	case "joinMember", "unjoinMember", "addBoardMember", "removeBoardMember":
+		return "members"
+	case "joinAssignee", "unjoinAssignee":
+		return "assignees"
+	case "addComment", "editComment", "deleteComment":
+		return "comments"
+	case "moveCard", "moveCardToOtherBoard", "moveCardBoard":
+		return "moves"
+	case "a-dueAt", "a-endAt", "a-startAt", "a-receivedAt":
+		return "dates"
+	case "addChecklist", "addChecklistItem", "removeChecklist", "removeChecklistItem", "removedChecklistItem", "checkedItem", "uncheckedItem", "completeChecklist", "uncompleteChecklist":
+		return "checklists"
+	case "addAttachment", "deleteAttachment":
+		return "attachments"
+	case "setCustomField":
+		return "customFields"
+	case "archivedCard", "restoredCard", "archivedList", "archivedSwimlane", "deleteCard", "restoredList", "restoredSwimlane":
+		return "archive"
+	case "createCard", "createList", "createSwimlane", "addSubtask", "importCard", "importList":
+		return "created"
+	}
+	return ""
+}
+
+func notificationActivityMuted(profile bson.M, activityType string) bool {
+	group := notificationActivityGroup(activityType)
+	return group != "" && slices.Contains(stringsOf(profile["notifyMutedActivities"]), group)
+}
+
 // notificationRecipientAccess checks whether the recipient can see an activity.
 func (s *Server) notificationRecipientAccess(ctx context.Context, activity map[string]any, userID string) error {
 	if !validID(userID) {
 		return errRecipientDenied
 	}
-	var u User
+	var u struct {
+		LoginDisabled bool   `bson:"loginDisabled"`
+		Profile       bson.M `bson:"profile"`
+	}
 	err := s.db.Collection("users").FindOne(ctx, bson.M{"_id": eq(userID)}).Decode(&u)
 	if errors.Is(err, mongo.ErrNoDocuments) || u.LoginDisabled {
 		return errRecipientDenied
 	}
 	if err != nil {
 		return err
+	}
+	if notificationActivityMuted(u.Profile, strOf(activity["activityType"])) {
+		return errPreferenceChanged
 	}
 	boardID := strOf(activity["boardId"])
 	if boardID != "" {
@@ -421,7 +461,7 @@ func (s *Server) activityPlan(ctx context.Context, activity map[string]any, disp
 	recipients := []any{}
 	for _, uid := range s.notificationRecipients(ctx, actor, bson.M(activity), removedCard) {
 		err := s.notificationRecipientAccess(ctx, activity, uid)
-		if errors.Is(err, errRecipientDenied) {
+		if errors.Is(err, errRecipientDenied) || errors.Is(err, errPreferenceChanged) {
 			continue
 		}
 		if err != nil {
