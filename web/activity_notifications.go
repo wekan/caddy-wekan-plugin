@@ -419,7 +419,14 @@ func (s *Server) notificationRecipientAccess(ctx context.Context, activity map[s
 				return errRecipientDenied
 			}
 		}
-		if checkWatch && !slices.Contains(card.Watchers, userID) && !slices.Contains(l.Watchers, userID) &&
+		var previous List
+		if id := strOf(activity["oldListId"]); checkWatch && id != "" && id != l.ID {
+			err = s.db.Collection("lists").FindOne(ctx, bson.M{"_id": eq(id), "boardId": eq(boardID)}).Decode(&previous)
+			if err != nil && !errors.Is(err, mongo.ErrNoDocuments) {
+				return err
+			}
+		}
+		if checkWatch && !slices.Contains(card.Watchers, userID) && !slices.Contains(l.Watchers, userID) && !slices.Contains(previous.Watchers, userID) &&
 			!slices.ContainsFunc(b.Watchers, func(w struct {
 				UserID string `bson:"userId"`
 				Level  string `bson:"level"`
