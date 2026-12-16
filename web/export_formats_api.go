@@ -958,7 +958,7 @@ type ghLabel struct {
 }
 
 func formatGithubLike(d extBoard) any {
-	sprints := exportSprintNames(d)
+	planning := exportTextPlanning(d)
 	out := []jsObject{}
 	for _, i := range d.Items {
 		closed := isClosedList(i.ListTitle)
@@ -966,7 +966,14 @@ func formatGithubLike(d extBoard) any {
 		for _, name := range i.Labels {
 			labels = append(labels, jsObject{{"name", name}})
 		}
-		issue := jsObject{{"title", i.Title}, {"body", appendExportSprint(i.Description, sprints[i.SprintID])}, {"state", map[bool]string{true: "closed", false: "open"}[closed]}, {"labels", labels}}
+		body := i.Description
+		for _, line := range planning(i) {
+			if body != "" {
+				body += "\n"
+			}
+			body += line
+		}
+		issue := jsObject{{"title", i.Title}, {"body", body}, {"state", map[bool]string{true: "closed", false: "open"}[closed]}, {"labels", labels}}
 		if i.DueAt != "" {
 			issue.set("due_date", i.DueAt)
 		}
