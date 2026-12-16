@@ -465,43 +465,51 @@ func historySummary(lang, dateFormat string, row, content map[string]any) string
 	}
 	// A rule row: its title, trigger, action and whether it is on.
 	if docString(row, "entityType") == "rule" {
-		state := content
-		if content["rule"] == nil {
-			state, _ = row["previousContent"].(map[string]any)
-		}
-		rule, _ := state["rule"].(map[string]any)
-		key := msg("history-change-removed")
-		if content["rule"] != nil {
-			key = msg("r-rule-enabled")
-			if r, _ := content["rule"].(map[string]any); r["enabled"] == false {
+		before, _ := row["previousContent"].(map[string]any)
+		describe := func(state map[string]any, removed bool) string {
+			rule, _ := state["rule"].(map[string]any)
+			key := msg("r-rule-enabled")
+			if removed {
+				key = msg("history-change-removed")
+			} else if rule["enabled"] == false {
 				key = msg("r-rule-disabled")
 			}
+			var bits []string
+			add := func(text string) {
+				if text != "" {
+					bits = append(bits, text)
+				}
+			}
+			addDescription := func(value any, typeKey string) {
+				document, _ := value.(map[string]any)
+				add(orDefault(docString(document, "desc"), docString(document, typeKey)))
+			}
+			add(docString(rule, "title"))
+			addDescription(state["trigger"], "activityType")
+			if extras, ok := state["extraTriggers"].([]any); ok {
+				for _, extra := range extras {
+					addDescription(extra, "activityType")
+				}
+			}
+			addDescription(state["action"], "actionType")
+			if extras, ok := state["extraActions"].([]any); ok {
+				for _, extra := range extras {
+					addDescription(extra, "actionType")
+				}
+			}
+			add(tr(lang, key))
+			return strings.Join(bits, " — ")
 		}
-		var bits []string
-		add := func(text string) {
-			if text != "" {
-				bits = append(bits, text)
+		if content["rule"] == nil {
+			return describe(before, true)
+		}
+		current := describe(content, false)
+		if before["rule"] != nil {
+			if old := describe(before, false); old != current {
+				return old + " → " + current
 			}
 		}
-		addDescription := func(value any, typeKey string) {
-			document, _ := value.(map[string]any)
-			add(orDefault(docString(document, "desc"), docString(document, typeKey)))
-		}
-		add(docString(rule, "title"))
-		addDescription(state["trigger"], "activityType")
-		if extras, ok := state["extraTriggers"].([]any); ok {
-			for _, extra := range extras {
-				addDescription(extra, "activityType")
-			}
-		}
-		addDescription(state["action"], "actionType")
-		if extras, ok := state["extraActions"].([]any); ok {
-			for _, extra := range extras {
-				addDescription(extra, "actionType")
-			}
-		}
-		add(tr(lang, key))
-		return strings.Join(bits, " — ")
+		return current
 	}
 	if field == "vote.end" || field == "poker.end" || (entity == "card" && docString(row, "group") == "dates") ||
 		(field == "dueAt" && (entity == "checklist" || entity == "checklistItem")) ||
