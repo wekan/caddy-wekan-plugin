@@ -2101,6 +2101,18 @@ func (s *Server) boardPage(w http.ResponseWriter, r *http.Request, u *User) {
 				}
 				encoded, _ := json.Marshal(mentions)
 				data["CommentMentions"] = string(encoded)
+				var settings struct {
+					Hints map[string]string `bson:"commentEditorHints"`
+				}
+				if s.db.Collection("settings").FindOne(r.Context(), bson.M{}, options.FindOne().
+					SetProjection(bson.M{"commentEditorHints": 1})).Decode(&settings) == nil {
+					base := strings.FieldsFunc(lang, func(r rune) bool { return r == '-' || r == '_' })
+					hint := settings.Hints[lang]
+					if hint == "" && len(base) > 0 {
+						hint = settings.Hints[base[0]]
+					}
+					data["CommentEditorHint"] = orDefault(hint, settings.Hints["default"])
+				}
 			}
 			data["CardSections"] = cardSectionsOf(data, rawBoard, lang)
 		}
