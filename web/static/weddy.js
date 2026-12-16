@@ -6029,11 +6029,17 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
       forge ? '/comments?limit=100' : '/comments?per_page=100');
     var comments = new Map();
     for (var page = 1; page <= 10; page++) {
-      var response = await fetch(url + '&page=' + page, {
+      var saved = form.dataset.private === 'true';
+      var response = saved ? await fetch('/_methods/repositoryIssuePage', {
+        method: 'POST', credentials: 'same-origin', redirect: 'error',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify([form.dataset.list, form.dataset.revision, page, String(number)])
+      }) : await fetch(url + '&page=' + page, {
         credentials: 'omit', referrerPolicy: 'no-referrer', redirect: 'error'
       });
       if (!response.ok) throw new Error('Cannot read issue comments');
-      var rows = await response.json();
+      var payload = await response.json();
+      var rows = saved ? payload.result : payload;
       if (!Array.isArray(rows) || rows.length > 100) throw new Error('Invalid comments');
       rows.forEach(function (row) {
         if (gitlab && (row.internal || row.confidential || row.system)) return;

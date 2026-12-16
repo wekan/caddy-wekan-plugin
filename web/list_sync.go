@@ -79,7 +79,7 @@ func (s *Server) methodSetListSyncSource(r *http.Request, u *User, args []json.R
 				if _, ok := value.(bool); !ok {
 					return nil, invalid
 				}
-			case "createCards", "archiveCards", "syncState", "syncLabels":
+			case "createCards", "archiveCards", "syncState", "syncLabels", "syncComments":
 				if _, ok := value.(bool); !ok {
 					return nil, invalid
 				}
@@ -135,7 +135,7 @@ func (s *Server) methodSetListSyncSource(r *http.Request, u *User, args []json.R
 		if strings.ContainsAny(token+username, "\x00\r\n") || (token != "" && strings.TrimSpace(token) == "") || (username != "" && token == "") {
 			return nil, invalid
 		}
-		switch s.savePublicRepository(r, u, board, id, list.Revision, provider, project, filter, strconv.FormatBool(cfg["enabled"] != false), releases, people, cfg["createCards"] != false, cfg["archiveCards"] == true, cfg["syncState"] == true, cfg["syncLabels"] == true, false, token, username, true) {
+		switch s.savePublicRepository(r, u, board, id, list.Revision, provider, project, filter, strconv.FormatBool(cfg["enabled"] != false), releases, people, cfg["createCards"] != false, cfg["archiveCards"] == true, cfg["syncState"] == true, cfg["syncLabels"] == true, cfg["syncComments"] == true, token, username, true) {
 		case http.StatusNoContent:
 			return map[string]bool{"ok": true}, nil
 		case http.StatusConflict:

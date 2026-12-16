@@ -15,13 +15,13 @@ import (
 	"go.mongodb.org/mongo-driver/v2/bson"
 )
 
-// The browser supplies a revision and a page number, never a URL or headers.
+// The browser supplies a revision, page and optional issue number, never a URL or headers.
 func (s *Server) methodRepositoryIssuePage(r *http.Request, u *User, args []json.RawMessage) (any, error) {
 	denied := &methodError{"not-authorized", "Repository preview unavailable"}
 	id, err := stringArg(args, 0)
 	rev, e := stringArg(args, 1)
 	var page int
-	if err != nil || e != nil || id == "" || rev == "" || len(args) != 3 || json.Unmarshal(args[2], &page) != nil || page < 1 || page > 10 {
+	if err != nil || e != nil || id == "" || rev == "" || (len(args) != 3 && len(args) != 4) || json.Unmarshal(args[2], &page) != nil || page < 1 || page > 10 {
 		return nil, denied
 	}
 	ctx := r.Context()
@@ -29,12 +29,13 @@ func (s *Server) methodRepositoryIssuePage(r *http.Request, u *User, args []json
 		Board    string `bson:"boardId"`
 		Lifetime string `bson:"syncCredentialIncarnation"`
 		Source   struct {
-			Type    string   `bson:"type"`
-			Origin  string   `bson:"url"`
-			Project string   `bson:"projectKey"`
-			Filter  string   `bson:"filterId"`
-			Fields  []string `bson:"fields"`
-			Private bool     `bson:"credentialedRepository"`
+			Type     string   `bson:"type"`
+			Origin   string   `bson:"url"`
+			Project  string   `bson:"projectKey"`
+			Filter   string   `bson:"filterId"`
+			Fields   []string `bson:"fields"`
+			Comments bool     `bson:"syncComments"`
+			Private  bool     `bson:"credentialedRepository"`
 		} `bson:"syncSource"`
 	}
 	scope := bson.M{"_id": eq(id), "syncRevision": eq(rev), "archived": bson.M{"$ne": true}, "deletedAt": nil}
@@ -49,6 +50,12 @@ func (s *Server) methodRepositoryIssuePage(r *http.Request, u *User, args []json
 		return nil, denied
 	}
 	src := list.Source
+	var issue string
+	if len(args) == 4 {
+		if !src.Comments || json.Unmarshal(args[3], &issue) != nil || !githubIssueNumber.MatchString(issue) {
+			return nil, denied
+		}
+	}
 	var credential struct {
 		Token string `bson:"token"`
 	}
@@ -56,15 +63,19 @@ func (s *Server) methodRepositoryIssuePage(r *http.Request, u *User, args []json
 	if s.db.Collection("listSyncCredentials").FindOne(ctx, selector).Decode(&credential) != nil {
 		return nil, denied
 	}
-	data, err := fetchRepositoryPage(ctx, src.Type, src.Origin, src.Project, src.Filter, page, credential.Token)
+	data, err := fetchRepositoryPage(ctx, src.Type, src.Origin, src.Project, src.Filter, page, credential.Token, issue)
 	if err != nil {
 		return nil, &methodError{"sync-fetch-failed", "Repository request failed"}
 	}
-	if slices.Contains(src.Fields, "repositoryPeople") {
+	if issue == "" && slices.Contains(src.Fields, "repositoryPeople") {
 		data, err = repositoryProfiles(ctx, data, src.Type, src.Origin, credential.Token)
 		if err != nil {
 			return nil, denied
 		}
+	}
+	selector["token"] = eq(credential.Token)
+	if n, err := s.db.Collection("listSyncCredentials").CountDocuments(ctx, selector); err != nil || n != 1 {
+		return nil, denied
 	}
 	scope["boardId"] = eq(list.Board)
 	scope["syncCredentialIncarnation"] = eq(list.Lifetime)
@@ -74,7 +85,7 @@ func (s *Server) methodRepositoryIssuePage(r *http.Request, u *User, args []json
 	return data, nil
 }
 
-func fetchRepositoryPage(ctx context.Context, kind, origin, project, filter string, page int, token string) (json.RawMessage, error) {
+func fetchRepositoryPage(ctx context.Context, kind, origin, project, filter string, page int, token, issue string) (json.RawMessage, error) {
 	invalid := &methodError{"sync-fetch-failed", "Invalid repository response"}
 	_, expected := publicProvider(kind)
 	if origin != expected || token == "" || strings.ContainsAny(token, "\x00\r\n") || (filter != "" && !githubMilestone.MatchString(filter)) {
@@ -114,10 +125,36 @@ func fetchRepositoryPage(ctx context.Context, kind, origin, project, filter stri
 	default:
 		return nil, invalid
 	}
+	if issue != "" {
+		if !githubIssueNumber.MatchString(issue) {
+			return nil, invalid
+		}
+		switch kind {
+		case "github":
+			path = "/repos/" + project + "/issues/" + issue + "/comments?per_page=100"
+		case "gitlab":
+			path = "/api/v4/projects/" + url.PathEscape(project) + "/issues/" + issue + "/notes?sort=asc&per_page=100"
+		default:
+			path = "/api/v1/repos/" + project + "/issues/" + issue + "/comments?limit=100"
+		}
+	}
 	body, err := repositoryGet(ctx, origin+path+"&page="+strconv.Itoa(page), header, auth)
 	var rows []json.RawMessage
 	if err != nil || len(body) > 4<<20 || json.Unmarshal(body, &rows) != nil || rows == nil || len(rows) > 100 {
 		return nil, invalid
+	}
+	if issue != "" && kind == "gitlab" {
+		// Preserve page length while withholding restricted and system notes.
+		for i, row := range rows {
+			var note struct{ Internal, Confidential, System bool }
+			if json.Unmarshal(row, &note) != nil {
+				return nil, invalid
+			}
+			if note.Internal || note.Confidential || note.System {
+				rows[i] = json.RawMessage(`{"internal":true}`)
+			}
+		}
+		return json.Marshal(rows)
 	}
 	return body, nil
 }

@@ -37,7 +37,7 @@ func TestRepositoryPageTransport(t *testing.T) {
 			return &http.Response{StatusCode: status, Header: http.Header{"Location": {"https://example.invalid/"}}, Body: io.NopCloser(strings.NewReader("[]"))}, nil
 		})
 		fetch := func(host string) error {
-			_, err := fetchRepositoryPage(context.Background(), test.kind, host, "org/repo", "4", 2, "fixture")
+			_, err := fetchRepositoryPage(context.Background(), test.kind, host, "org/repo", "4", 2, "fixture", "")
 			return err
 		}
 		if fetch(test.origin) != nil {
@@ -75,6 +75,48 @@ func TestRepositoryProfileMatching(t *testing.T) {
 		}
 		if err != nil || calls != 3 || !strings.Contains(string(got), `"syncAssigneeEmails":["`+email+`","`+email+`","",""]`) || !strings.Contains(string(got), `"syncAssigneeEmails":[]`) || strings.Contains(string(got), "fake") {
 			t.Fatal(kind, string(got), err)
+		}
+	}
+}
+
+func TestRepositoryCommentTransport(t *testing.T) {
+	old := http.DefaultTransport
+	defer func() { http.DefaultTransport = old }()
+	for _, test := range []struct{ kind, path string }{
+		{"github", "/repos/org/repo/issues/41/comments?per_page=100&page=2"},
+		{"gitlab", "/api/v4/projects/org%2Frepo/issues/41/notes?sort=asc&per_page=100&page=2"},
+		{"forgejo", "/api/v1/repos/org/repo/issues/41/comments?limit=100&page=2"},
+		{"gitea", "/api/v1/repos/org/repo/issues/41/comments?limit=100&page=2"},
+	} {
+		_, origin := publicProvider(test.kind)
+		calls := 0
+		http.DefaultTransport = repositoryTransport(func(r *http.Request) (*http.Response, error) {
+			calls++
+			if r.URL.String() != origin+test.path {
+				t.Fatal(r.URL)
+			}
+			if test.kind == "gitlab" {
+				if r.Header.Get("PRIVATE-TOKEN") != "fixture" {
+					t.Fatal("missing gitlab authentication")
+				}
+			} else if r.Header.Get("Authorization") != "token fixture" {
+				t.Fatal("missing authentication")
+			}
+			body := `[{"id":1,"body":"public"},{"internal":true,"body":"hidden"},{"system":true,"body":"hidden"},{"confidential":true,"body":"hidden"}]`
+			return &http.Response{StatusCode: 200, Body: io.NopCloser(strings.NewReader(body))}, nil
+		})
+		fetch := func(issue string) ([]byte, error) {
+			return fetchRepositoryPage(context.Background(), test.kind, origin, "org/repo", "4", 2, "fixture", issue)
+		}
+		if _, err := fetch("../41"); err == nil || calls != 0 {
+			t.Fatal("invalid issue accepted")
+		}
+		data, err := fetch("41")
+		if err != nil || calls != 1 || !strings.Contains(string(data), "public") {
+			t.Fatal(test.kind, err)
+		}
+		if test.kind == "gitlab" && (strings.Contains(string(data), "hidden") || strings.Count(string(data), `"internal":true`) != 3) {
+			t.Fatal("restricted note exposed or pagination shortened")
 		}
 	}
 }
