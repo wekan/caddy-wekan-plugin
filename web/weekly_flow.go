@@ -246,7 +246,10 @@ func epicProgressRows(cards []chartCard, lang string) ([]any, [][]any) {
 		rows = append(rows, []any{titles[parent], total.total, total.done, total.total - total.done, ratio})
 	}
 	slices.SortStableFunc(rows, func(a, b []any) int {
-		return cmp.Compare(a[4].(float64), b[4].(float64))
+		if progress := cmp.Compare(a[4].(float64), b[4].(float64)); progress != 0 {
+			return progress
+		}
+		return cmp.Compare(a[0].(string), b[0].(string))
 	})
 	return weeklyFlowHeaders(lang, msg("card"), msg("subtasks"), msg("done"), msg("open"), msg("progress")), rows
 }
