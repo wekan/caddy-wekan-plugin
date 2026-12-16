@@ -219,3 +219,5 @@ require (
 replace github.com/wekan/caddy-ferretdb-plugin => ../caddy-ferretdb-plugin
 
 replace github.com/FerretDB/FerretDB => ../FerretDB
+
+replace github.com/FerretDB/wire => ../FerretDB/third_party/wire
