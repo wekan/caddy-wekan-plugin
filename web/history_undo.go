@@ -816,10 +816,14 @@ func (s *Server) applyHistoryRow(ctx context.Context, row map[string]any, direct
 				if !ok || snapshot["field"] != field {
 					return false
 				}
-				if _, date := expected.(time.Time); expected != nil && !date {
+				switch date := expected.(type) {
+				case nil:
+					filter["dueAt"] = nil
+				case time.Time:
+					filter["dueAt"] = historyLiteral(date)
+				default:
 					return false
 				}
-				filter["dueAt"] = expected
 			}
 		}
 		if field == "assigneeId" && coll == "checklistItems" {
@@ -1394,12 +1398,31 @@ func (s *Server) replayChecklistLifecycle(ctx context.Context, row, content map[
 	return complete
 }
 
-// Keep snapshot values literal, including null for absent optional fields.
+// Replay compares scalar fields, including null for absent optional fields.
+// Never pass a snapshot document, array or BSON operator through to a query.
+// An unsupported value must match nothing, even on a document missing the field.
 func historyLiteral(value any) bson.M {
-	if text, ok := value.(string); ok {
-		return eq(text)
+	switch v := value.(type) {
+	case time.Time:
+		return bson.M{"$eq": bson.NewDateTimeFromTime(v)}
+	case bson.DateTime:
+		return bson.M{"$eq": v.Time()}
+	case int:
+		return bson.M{"$eq": v}
+	case int32:
+		return bson.M{"$eq": v}
+	case int64:
+		return bson.M{"$eq": v}
+	case float64:
+		if !math.IsNaN(v) && !math.IsInf(v, 0) {
+			return bson.M{"$eq": v}
+		}
+	default:
+		if scalar, ok := historyScalar(value); ok {
+			return bson.M{"$eq": scalar}
+		}
 	}
-	return bson.M{"$eq": value}
+	return bson.M{"$in": bson.A{}}
 }
 
 // Match only the fields reconstructed by checklistRestoreDocument.

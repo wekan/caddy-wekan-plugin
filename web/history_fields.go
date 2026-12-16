@@ -446,8 +446,14 @@ func historyScalar(value any) (any, bool) {
 	switch value := value.(type) {
 	case string:
 		return queryText(value), true
-	case nil, bool, bson.ObjectID:
+	case nil:
+		return nil, true
+	case bool:
 		return value, true
+	case bson.ObjectID:
+		// Legacy identifiers must retain their BSON type when compared.
+		id, err := bson.ObjectIDFromHex(value.Hex())
+		return id, err == nil
 	default:
 		return nil, false
 	}

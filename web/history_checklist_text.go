@@ -5,6 +5,7 @@ import (
 	"errors"
 	"maps"
 	"math"
+	"strings"
 	"time"
 
 	"go.mongodb.org/mongo-driver/v2/bson"
@@ -281,10 +282,13 @@ func writeChecklistTextItem(ctx context.Context, coll *mongo.Collection, before,
 		if field == "_id" {
 			continue
 		}
-		if field == "" || unsafeMapKey(field) {
+		if field == "" || unsafeMapKey(field) || strings.ContainsRune(field, 0) {
 			return checklistTextConflict()
 		}
 		comparison := historyLiteral(value)
+		if _, ok := comparison["$eq"]; !ok {
+			return checklistTextConflict()
+		}
 		comparison["$exists"] = true
 		filter[field] = comparison
 	}

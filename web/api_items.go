@@ -291,7 +291,7 @@ func (s *Server) apiEditComment(w http.ResponseWriter, r *http.Request, u *User)
 }
 
 func (s *Server) saveCommentEdit(r *http.Request, b *Board, u *User, cm bson.M, text string) error {
-	result, err := s.entityUpdateOne(r.Context(), u.ID, "comment", bson.M{"_id": cm["_id"], "boardId": b.ID, "cardId": cm["cardId"], "text": bson.M{"$ne": text}},
+	result, err := s.entityUpdateOne(r.Context(), u.ID, "comment", bson.M{"_id": cm["_id"], "boardId": b.ID, "cardId": cm["cardId"], "text": bson.M{"$ne": queryText(text)}},
 		bson.M{"$set": bson.M{"text": text, "modifiedAt": time.Now().UTC()}})
 	if err != nil {
 		return err

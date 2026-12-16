@@ -2,6 +2,7 @@ package web
 
 import (
 	"context"
+	"math"
 	"reflect"
 	"testing"
 	"time"
@@ -10,15 +11,35 @@ import (
 )
 
 func TestHistoryLiteral(t *testing.T) {
-	for _, v := range []any{nil, false, 1.5, time.Unix(42, 0), "$title", bson.M{"$ne": nil}} {
+	if got := historyLiteral(bson.DateTime(42)); !reflect.DeepEqual(got, bson.M{"$eq": bson.DateTime(42).Time()}) {
+		t.Fatalf("BSON date changed: %#v", got)
+	}
+	stamp := time.Unix(42, 123456789)
+	if got := historyLiteral(stamp); !reflect.DeepEqual(got, bson.M{"$eq": bson.DateTime(42123)}) {
+		t.Fatalf("date comparison lost BSON millisecond precision: %#v", got)
+	}
+	for _, v := range []any{nil, false, 1.5, "$title", int32(7), int64(9), bson.NewObjectID()} {
 		if got := historyLiteral(v); !reflect.DeepEqual(got, bson.M{"$eq": v}) {
 			t.Errorf("snapshot comparison for %v became %v", v, got)
 		}
 	}
 }
 
+func TestHistoryRejectsNonScalarComparisons(t *testing.T) {
+	for _, value := range []any{bson.M{"$ne": nil}, bson.D{{Key: "$gt", Value: 1}}, bson.A{1}, bson.Regex{Pattern: "abc"}, math.NaN(), math.Inf(1)} {
+		if got := historyLiteral(value); !reflect.DeepEqual(got, bson.M{"$in": bson.A{}}) {
+			t.Fatalf("unexpected comparison for %T: %#v", value, got)
+		}
+		for _, after := range []bson.M{nil, {"_id": "item"}} {
+			if err := writeChecklistTextItem(context.Background(), nil, bson.M{"_id": "item", "title": value}, after); err == nil {
+				t.Fatalf("accepted non-scalar %T before write", value)
+			}
+		}
+	}
+}
+
 func TestChecklistTextRejectsUnsafeSnapshotKeysBeforeWrite(t *testing.T) {
-	for _, field := range []string{"", "$or", "title.value"} {
+	for _, field := range []string{"", "$or", "title.value", "title\x00suffix"} {
 		if err := writeChecklistTextItem(context.Background(), nil, bson.M{"_id": "item", field: "value"}, nil); err == nil {
 			t.Errorf("accepted field %q", field)
 		}

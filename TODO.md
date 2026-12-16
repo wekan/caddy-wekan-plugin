@@ -5,6 +5,7 @@ file.
 
 ## For the maintainer: needs a person, not code
 
-- Verify hosted CodeQL status for the history selectors, thumbnail decoder,
-  webhook formatter and templates. CodeQL 2.27.7 locally reports 11 history
-  selector findings to compare with the hosted scan.
+- Verify the hosted CodeQL scan after the history selector changes. The
+  2026-12-16 local run of go/sql-injection with CodeQL 2.27.7 went from
+  11 findings to zero. The same day's hosted report had no remaining
+  findings for the thumbnail decoder, webhook formatter or templates.
