@@ -10,9 +10,12 @@
     label(for="comment-editor-hint-language") {{t $.L "language"}}
     select#comment-editor-hint-language(name="language")
       each option in .CommentHintOptions
-        option(value="{{.Tag}}", data-hint="{{.Hint}}") {{.Name}}
+        if .Selected
+          option(value="{{.Tag}}", data-hint="{{.Hint}}", selected) {{.Name}}
+        else
+          option(value="{{.Tag}}", data-hint="{{.Hint}}") {{.Name}}
     label(for="comment-editor-hint") {{t $.L "comment"}} — {{t $.L "help"}} ({{t $.L "optional"}})
-    input#comment-editor-hint(type="text", name="hint", maxlength="300", dir="auto", value="{{.DefaultCommentHint}}")
+    input#comment-editor-hint(type="text", name="hint", maxlength="300", dir="auto", value="{{.SelectedCommentHint}}")
     button(type="submit") {{t $.L "save"}}
   section.admin-avatar-names(data-setting="{{.SettingID}}")
     h2 {{t $.L "avatars"}} — {{t $.L "fullname"}}

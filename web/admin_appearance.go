@@ -3,6 +3,7 @@ package web
 import (
 	"go.mongodb.org/mongo-driver/v2/mongo/options"
 	"net/http"
+	"net/url"
 	"slices"
 	"strconv"
 	"strings"
@@ -106,6 +107,10 @@ func (s *Server) saveBoardPolicySetting(w http.ResponseWriter, r *http.Request, 
 	http.Redirect(w, r, "/admin/settings/appearance", http.StatusSeeOther)
 }
 
+func validCommentHintLanguage(tag string) bool {
+	return tag == "default" || slices.ContainsFunc(Languages(), func(lang Language) bool { return lang.Tag == tag })
+}
+
 func (s *Server) saveCommentEditorHint(w http.ResponseWriter, r *http.Request, u *User) {
 	if !u.IsAdmin {
 		http.NotFound(w, r)
@@ -117,7 +122,7 @@ func (s *Server) saveCommentEditorHint(w http.ResponseWriter, r *http.Request, u
 		return
 	}
 	tag, value := r.PostForm.Get("language"), strings.TrimSpace(r.PostForm.Get("hint"))
-	if (tag != "default" && !slices.ContainsFunc(Languages(), func(lang Language) bool { return lang.Tag == tag })) ||
+	if !validCommentHintLanguage(tag) ||
 		strings.ContainsAny(value, "\r\n\x00") || len(utf16.Encode([]rune(value))) > 300 {
 		http.Error(w, "Invalid comment hint", http.StatusBadRequest)
 		return
@@ -132,7 +137,7 @@ func (s *Server) saveCommentEditorHint(w http.ResponseWriter, r *http.Request, u
 		http.Error(w, "Could not save settings", http.StatusInternalServerError)
 		return
 	}
-	http.Redirect(w, r, "/admin/settings/appearance", http.StatusSeeOther)
+	http.Redirect(w, r, "/admin/settings/appearance?hintLanguage="+url.QueryEscape(tag), http.StatusSeeOther)
 }
 
 func (s *Server) adminAppearancePage(w http.ResponseWriter, r *http.Request, u *User) {
@@ -172,13 +177,20 @@ func (s *Server) adminAppearancePage(w http.ResponseWriter, r *http.Request, u *
 	_ = s.db.Collection("announcements").FindOne(r.Context(), bson.M{}).Decode(&announcement)
 	_ = s.db.Collection("accessibilitySettings").FindOne(r.Context(), bson.M{}).Decode(&accessibility)
 	fields := s.siteMinicardFields(r.Context())
-	type hintOption struct{ Tag, Name, Hint string }
-	hints := []hintOption{{"default", tr(lang, "default"), settings.CommentHints["default"]}}
+	selectedHint := r.URL.Query().Get("hintLanguage")
+	if !validCommentHintLanguage(selectedHint) {
+		selectedHint = "default"
+	}
+	type hintOption struct {
+		Tag, Name, Hint string
+		Selected        bool
+	}
+	hints := []hintOption{{"default", tr(lang, "default"), settings.CommentHints["default"], selectedHint == "default"}}
 	for _, option := range Languages() {
-		hints = append(hints, hintOption{option.Tag, option.Name, settings.CommentHints[option.Tag]})
+		hints = append(hints, hintOption{option.Tag, option.Name, settings.CommentHints[option.Tag], selectedHint == option.Tag})
 	}
 	s.render(w, r, "adminappearance", http.StatusOK, map[string]any{
-		"Title": tr(lang, "layout"), "User": u, "SettingID": settings.ID, "CommentHintOptions": hints, "DefaultCommentHint": settings.CommentHints["default"],
+		"Title": tr(lang, "layout"), "User": u, "SettingID": settings.ID, "CommentHintOptions": hints, "SelectedCommentHint": settings.CommentHints[selectedHint],
 		"HeaderPageTitle":        tr(lang, "admin-panel") + " / " + tr(lang, "settings") + " / " + appearance,
 		"PrivateBoardsOnly":      s.tableSetting(r.Context(), "tableVisibilityMode-allowPrivateOnly"),
 		"BoardCreationAdminOnly": s.tableSetting(r.Context(), "tableVisibilityMode-boardCreationAdminOnly"),
