@@ -293,8 +293,10 @@ func (s *Server) deliverIntentStatus(ctx context.Context, intentID string) (stri
 			rec, _ := r.(map[string]any)
 			uid := strOf(rec["userId"])
 			if rec["tray"] == true {
-				_, _ = s.db.Collection("users").UpdateOne(ctx, bson.M{"_id": eq(uid), "profile.notifications.activity": bson.M{"$ne": activityID}},
-					bson.M{"$push": bson.M{"profile.notifications": bson.M{"activity": activityID, "read": nil}}})
+				if _, err := s.db.Collection("users").UpdateOne(ctx, bson.M{"_id": eq(uid), "profile.notifications.activity": bson.M{"$ne": activityID}},
+					bson.M{"$push": bson.M{"profile.notifications": bson.M{"activity": activityID, "read": nil}}}); err != nil {
+					return err
+				}
 			}
 			if job, ok := rec["email"].(map[string]any); ok {
 				if err := s.enqueueEmail(ctx, emailJobFromPlan(job)); err != nil {
