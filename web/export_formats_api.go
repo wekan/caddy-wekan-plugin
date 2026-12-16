@@ -106,7 +106,7 @@ func formatDeck(d extBoard) any {
 		Stacks []deckStack `json:"stacks"`
 	}
 	out := deckBoard{Title: d.Board.Title, Stacks: []deckStack{}}
-	sprints := exportSprintNames(d)
+	planning := exportTextPlanning(d)
 	for _, l := range d.Lists {
 		st := deckStack{Title: l.Title, Cards: []deckCard{}}
 		for _, i := range d.Items {
@@ -119,7 +119,12 @@ func formatDeck(d extBoard) any {
 			}
 			c := deckCard{Title: i.Title, Description: outlineCardBody(i), Duedate: i.DueAt,
 				Timetracking: i.Timetracking, Labels: []deckTitle{}, CreatedAt: i.CreatedAt}
-			c.Description = appendExportSprint(c.Description, sprints[i.SprintID])
+			for _, line := range planning(i) {
+				if c.Description != "" {
+					c.Description += "\n"
+				}
+				c.Description += line
+			}
 			if i.EndAt != "" {
 				c.Done = i.EndAt
 			} else if i.DueComplete {
