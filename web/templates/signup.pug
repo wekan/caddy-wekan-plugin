@@ -21,5 +21,6 @@
         label(for="at-field-invitationcode") {{t $.L "invitation-code"}}
         input#at-field-invitationcode.js-registration-closed(type="text", name="invitationcode", autocomplete="off", minlength="6", required)
       button#at-btn.at-btn.submit.primary(type="submit") {{t $.L "create-account"}}
+    | {{template "_auth_legal_notice" .}}
     p
       a(href="/sign-in") {{t $.L "log-in"}}

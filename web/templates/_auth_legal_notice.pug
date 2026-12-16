@@ -1,0 +1,5 @@
+if .SiteDate.LegalNoticeLink
+  p#legalNoticeDiv
+    span#legalNoticeSpan {{t $.L "acceptance_of_our_legalNotice"}}
+    | &nbsp;
+    a#legalNoticeAtLink(href="{{.SiteDate.LegalNoticeLink}}", target="_blank", rel="noopener noreferrer") {{t $.L "legalNotice"}}

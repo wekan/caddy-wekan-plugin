@@ -20,11 +20,7 @@
         input#at-field-password.password-field(type="password", name="password", autocomplete="current-password", required)
         button.password-toggle-btn.primary(type="button", aria-label="{{t $.L `password`}}: {{t $.L `visibility`}}", title="{{t $.L `password`}}: {{t $.L `visibility`}}") 👁
       button#at-btn.at-btn.submit.primary(type="submit") {{t $.L "log-in"}}
-    if .SiteDate.LegalNoticeLink
-      p#legalNoticeDiv
-        span#legalNoticeSpan {{t $.L "acceptance_of_our_legalNotice"}}
-        | &nbsp;
-        a#legalNoticeAtLink(href="{{.SiteDate.LegalNoticeLink}}", target="_blank", rel="noopener noreferrer") {{t $.L "legalNotice"}}
+    | {{template "_auth_legal_notice" .}}
     if .OIDC
       p.at-oauth
         a.button.js-oidc-login(href="/oauth2/login") OpenID Connect
