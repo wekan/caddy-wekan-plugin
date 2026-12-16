@@ -244,6 +244,9 @@ func historySummary(lang, dateFormat string, row, content map[string]any) string
 			}
 			var bits []string
 			name := recordName(e, doc)
+			if before := recordName(e, prev); before != "" && name != "" && before != name {
+				name = before + " → " + name
+			}
 			state := docString(doc, "state")
 			if before := docString(prev, "state"); before != "" && state != "" && before != state {
 				state = stateLabel(before) + " → " + stateLabel(state)
