@@ -2733,7 +2733,7 @@ func (s *Server) AddList(ctx context.Context, b *Board, title string, lane ...st
 	if title == "" {
 		return nil, errors.New("a list needs a title")
 	}
-	l := &List{ID: randomID(), Title: title, BoardID: b.ID, Type: "list",
+	l := &List{ID: randomID(), SyncCredentialIncarnation: randomID(), Title: title, BoardID: b.ID, Type: "list",
 		Sort: s.nextSort(ctx, "lists", bson.M{"boardId": b.ID})}
 	if len(lane) != 0 {
 		l.SwimlaneID = lane[0]

@@ -428,6 +428,9 @@ type Swimlane struct {
 // List is a document of the lists collection. SwimlaneID is set for a list of
 // one swimlane, and empty for a list every swimlane shows.
 type List struct {
+	// Each new list gets its own lifetime for List Sync credentials.
+	SyncCredentialIncarnation string `bson:"syncCredentialIncarnation,omitempty" json:"-"`
+
 	ID         string  `bson:"_id" json:"_id"`
 	Title      string  `bson:"title" json:"title"`
 	BoardID    string  `bson:"boardId" json:"boardId"`

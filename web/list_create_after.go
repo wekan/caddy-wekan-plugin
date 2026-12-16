@@ -132,7 +132,7 @@ func (s *Server) methodCreateListAfter(r *http.Request, u *User, args []json.Raw
 		}
 		sortAt = last + 1
 	}
-	l := &List{ID: randomID(), Title: title, BoardID: b.ID, Type: typ, Sort: sortAt, SwimlaneID: target}
+	l := &List{ID: randomID(), SyncCredentialIncarnation: randomID(), Title: title, BoardID: b.ID, Type: typ, Sort: sortAt, SwimlaneID: target}
 	if _, err := s.db.Collection("lists").InsertOne(ctx, l); err != nil {
 		return nil, err
 	}
