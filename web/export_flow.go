@@ -536,8 +536,8 @@ func blockerEpisodes(cards []map[string]any, history []map[string]any, now float
 		}
 		v := c["value"]
 		if c["isDate"] == true {
-			if t, ok := cellDate(strOf(v)); ok {
-				v = t
+			if decoded, ok := historyValue(c); ok {
+				v = decoded
 			}
 		}
 		st[fieldOf(row)] = v
