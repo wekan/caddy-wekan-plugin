@@ -271,6 +271,16 @@ func historySummary(lang, dateFormat string, row, content map[string]any) string
 			appendText := func(field, label string) {
 				appendValues(label, docString(prev, field), docString(doc, field))
 			}
+			appendNumber := func(field, label string) {
+				number := func(snapshot map[string]any) string {
+					value := snapshot[field]
+					if value == nil {
+						return ""
+					}
+					return scrumNum(value)
+				}
+				appendValues(label, number(prev), number(doc))
+			}
 			appendDate := func(field, label string, withTime bool) {
 				date := func(snapshot map[string]any) string {
 					if ms := msOf(plain(snapshot[field])); finite(ms) {
@@ -287,6 +297,8 @@ func historySummary(lang, dateFormat string, row, content map[string]any) string
 			switch kind {
 			case "scrum-sprint":
 				appendText("goal", "scrum-sprint-goal")
+				appendNumber("capacity", "scrum-capacity")
+				appendText("capacityUnit", "scrum-estimate-unit")
 				appendText("cancellationReason", "scrum-cancel-reason")
 			case "scrum-release":
 				appendText("goal", "scrum-product-goal")
@@ -294,15 +306,8 @@ func historySummary(lang, dateFormat string, row, content map[string]any) string
 				appendText("notes", "scrum-notes")
 			case "scrum-event":
 				appendText("notes", "scrum-notes")
-				timebox := func(snapshot map[string]any) string {
-					value := snapshot["timeboxMinutes"]
-					if value == nil {
-						return ""
-					}
-					return scrumNum(value)
-				}
 				appendDate("startsAt", "date", true)
-				appendValues("scrum-timebox", timebox(prev), timebox(doc))
+				appendNumber("timeboxMinutes", "scrum-timebox")
 			}
 			if sc, ok := doc["scrum"]; ok && sc != nil {
 				if raw, err := json.Marshal(plain(sc)); err == nil {
