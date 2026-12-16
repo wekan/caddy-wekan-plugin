@@ -242,12 +242,19 @@ type zkBoard struct {
 // importer reads. One JSON document, sent as WeKan's sendJsonResult sends it.
 func formatZenkit(d extBoard) []byte {
 	out := zkBoard{Title: d.Board.Title, Stages: []zkStage{}, Items: []zkItem{}}
-	sprints := exportSprintNames(d)
+	planning := exportTextPlanning(d)
 	for _, l := range d.Lists {
 		out.Stages = append(out.Stages, zkStage{Name: l.Title})
 	}
 	for _, i := range d.Items {
-		it := zkItem{ID: i.CardID, Title: i.Title, Description: appendExportSprint(i.Description, sprints[i.SprintID]), StageName: i.ListTitle, Due: i.DueAt,
+		description := i.Description
+		for _, line := range planning(i) {
+			if description != "" {
+				description += "\n"
+			}
+			description += line
+		}
+		it := zkItem{ID: i.CardID, Title: i.Title, Description: description, StageName: i.ListTitle, Due: i.DueAt,
 			Tags: append([]string{}, i.Labels...), Start: i.StartAt, CreatedAt: i.CreatedAt, ParentID: i.ParentCardID, Fields: i.CustomFields}
 		for _, p := range append([]string{i.Owner}, i.Assignees...) {
 			if p != "" {
