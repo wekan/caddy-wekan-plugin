@@ -340,7 +340,27 @@ func historySummary(lang, dateFormat string, row, content map[string]any) string
 					}
 				}
 			}
-			if sc, ok := doc["scrum"]; ok && sc != nil {
+			if kind == "card" {
+				// Read both snapshots so later board edits cannot change the summary.
+				value := func(snapshot map[string]any, field string) string {
+					meta, _ := snapshot["scrum"].(map[string]any)
+					switch field {
+					case "releaseIds":
+						return strings.Join(cardReleaseIds(meta), ", ")
+					case "pastSprintIds":
+						return strings.Join(stringsOf(meta[field]), ", ")
+					case "backlogRank":
+						if meta[field] != nil {
+							return scrumNum(meta[field])
+						}
+						return ""
+					}
+					return docString(meta, field)
+				}
+				for _, def := range scrumFieldDefs["card"] {
+					appendValues(def[2], value(prev, def[1]), value(doc, def[1]))
+				}
+			} else if sc, ok := doc["scrum"]; ok && sc != nil {
 				if raw, err := json.Marshal(plain(sc)); err == nil {
 					bits = append(bits, string(raw))
 				}
