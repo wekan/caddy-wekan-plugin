@@ -1170,7 +1170,6 @@ func (s *Server) boardPage(w http.ResponseWriter, r *http.Request, u *User) {
 	}
 	siteDate := s.siteDateFormat(r.Context())
 	dateFormat := boardDateFormat(u, b, siteDate)
-	s.annotateListFieldTotals(r.Context(), b, u, lanes, dateFormat)
 	// The Filter sidebar's Advanced Filter: the typed one when it parses, else
 	// the last that did (?last=), as WeKan's sidebar keeps its last selector.
 	typed, applied := strings.TrimSpace(r.URL.Query().Get("advanced")), ""
@@ -1323,6 +1322,32 @@ func (s *Server) boardPage(w http.ResponseWriter, r *http.Request, u *User) {
 	if revealList == "" {
 		revealID = ""
 	}
+	// The Calendar view: the same cards, on a calendar (calendar_view.go).
+	current := ""
+	view := r.URL.Query().Get("view")
+	if view == "" && r.PathValue("card") != "" {
+		view = storedCalendarView(u, b.ID)
+	} else if view == "" {
+		state := boardViewStateOf(s.boardDoc(r, b))
+		side := boardViewAudience(b, viewer)
+		key := u.Profile.BoardViews[b.ID]
+		if !isKnownBoardView(key) {
+			key = u.Profile.BoardView
+		}
+		if !isKnownBoardView(key) || !state.shown(key, side) {
+			key = state.defaultView(side)
+		}
+		if state.shown(key, side) {
+			view = boardViewSlug(key)
+		}
+	}
+	if view == "lists" && b.Type != "template-board" &&
+		boardViewStateOf(s.boardDoc(r, b)).shown("board-view-lists", boardViewAudience(b, viewer)) {
+		current = "lists"
+		lanes = flattenBoardLists(lanes, lists)
+	}
+	s.annotateListFieldTotals(r.Context(), b, u, lanes, dateFormat)
+
 	if viewer != nil && viewer.Profile.ShowCardsCountAt != nil && *viewer.Profile.ShowCardsCountAt >= 0 {
 		total := map[string]int{}
 		for i := range lanes {
@@ -1357,30 +1382,6 @@ func (s *Server) boardPage(w http.ResponseWriter, r *http.Request, u *User) {
 				ll.Cards = kept
 			}
 		}
-	}
-	// The Calendar view: the same cards, on a calendar (calendar_view.go).
-	current := ""
-	view := r.URL.Query().Get("view")
-	if view == "" && r.PathValue("card") != "" {
-		view = storedCalendarView(u, b.ID)
-	} else if view == "" {
-		state := boardViewStateOf(s.boardDoc(r, b))
-		side := boardViewAudience(b, viewer)
-		key := u.Profile.BoardViews[b.ID]
-		if !isKnownBoardView(key) {
-			key = u.Profile.BoardView
-		}
-		if !isKnownBoardView(key) || !state.shown(key, side) {
-			key = state.defaultView(side)
-		}
-		if state.shown(key, side) {
-			view = boardViewSlug(key)
-		}
-	}
-	if view == "lists" && b.Type != "template-board" &&
-		boardViewStateOf(s.boardDoc(r, b)).shown("board-view-lists", boardViewAudience(b, viewer)) {
-		current = "lists"
-		lanes = flattenBoardLists(lanes, lists)
 	}
 	// cardsSortPopup's display order (board_sort.go).
 	cardSort := parseCardSort(r.URL.Query())
