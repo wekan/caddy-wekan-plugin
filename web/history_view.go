@@ -272,6 +272,7 @@ func historySummary(lang, dateFormat string, row, content map[string]any) string
 			switch kind {
 			case "scrum-sprint":
 				appendText("goal", "scrum-sprint-goal")
+				appendText("cancellationReason", "scrum-cancel-reason")
 			case "scrum-release":
 				appendText("goal", "scrum-product-goal")
 				appendText("notes", "scrum-notes")
