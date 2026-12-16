@@ -70,4 +70,20 @@ func TestScanChecklistResets(t *testing.T) {
 			t.Errorf("%s unexpected reset timestamp: %s", fixture.id, checklist.LastResetAt)
 		}
 	}
+	// A later completion must survive the next scan before the interval elapses.
+	if _, err := w.db.Collection("checklistItems").UpdateOne(ctx, bson.M{"_id": "daily"},
+		bson.M{"$set": bson.M{"isFinished": true}}); err != nil {
+		t.Fatal(err)
+	}
+	w.s.scanChecklistResets(ctx, now.Add(time.Hour))
+	var completed struct {
+		IsFinished bool `bson:"isFinished"`
+	}
+	if err := w.db.Collection("checklistItems").FindOne(ctx, bson.M{"_id": "daily"}).Decode(&completed); err != nil {
+		t.Fatal(err)
+	}
+	if !completed.IsFinished {
+		t.Fatal("a completed item was unchecked before its next scheduled reset")
+	}
+
 }
