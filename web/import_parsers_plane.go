@@ -420,6 +420,7 @@ func parsePlaneExport(input any, files []planeFile) (jsObject, error) {
 	unknown := map[string]bool{}
 	var columns []string
 	var tasks []jsObject
+	planning := textPlanning{sprintSeen: map[string]bool{}}
 	relations := map[string]bool{}
 	updated := false
 	for index, raw := range issues {
@@ -481,7 +482,8 @@ func parsePlaneExport(input any, files []planeFile) (jsObject, error) {
 				custom.set("Estimate", estimate)
 			}
 		}
-		if cycles := planeNames(jsGet(obj, "cycles")); len(cycles) > 0 {
+		cycles := planeNames(jsGet(obj, "cycles"))
+		if len(cycles) > 0 {
 			custom.set("Cycle", strings.Join(cycles, ", "))
 		}
 		if modules := planeNames(jsGet(obj, "modules")); len(modules) > 0 {
@@ -624,6 +626,12 @@ func parsePlaneExport(input any, files []planeFile) (jsObject, error) {
 		if len(deps) > 0 {
 			t.set("dependencies", deps)
 		}
+		uniqueCycles := uniqStrings(cycles)
+		if len(uniqueCycles) == 1 {
+			planning.readLine("Sprint: "+cycles[0]+" <!-- wekan:sprint -->", &t)
+		} else if len(uniqueCycles) > 1 {
+			report(at+"/cycles", "Multiple Plane cycles are retained in the Cycle field")
+		}
 		tasks = append(tasks, t)
 	}
 	if updated {
@@ -686,6 +694,7 @@ func parsePlaneExport(input any, files []planeFile) (jsObject, error) {
 	}
 	out := importDoc(name, csvColumns(columns), all, []any{}, unsupported)
 	out.set("swimlanes", laneObjs)
+	planning.addTo(&out, "plane")
 	return out, nil
 }
 
