@@ -455,8 +455,12 @@ func (s *Server) activityPlan(ctx context.Context, activity map[string]any, disp
 	plans := s.db.Collection("activityNotificationPlans")
 	read := func() (map[string]any, error) {
 		var row bson.M
-		if plans.FindOne(ctx, bson.M{"_id": eq(pid)}).Decode(&row) != nil {
+		err := plans.FindOne(ctx, bson.M{"_id": eq(pid)}).Decode(&row)
+		if errors.Is(err, mongo.ErrNoDocuments) {
 			return nil, nil
+		}
+		if err != nil {
+			return nil, err
 		}
 		r := plain(row).(map[string]any)
 		if r["compactReceiptVersion"] != nil {
@@ -491,9 +495,18 @@ func (s *Server) activityPlan(ctx context.Context, activity map[string]any, disp
 	}
 	plan := map[string]any{"version": 1, "activityId": activityID, "activityHash": sha256Hex(canonical(activity)),
 		"dispatchUserId": dispatch, "recipients": recipients}
-	_, _ = plans.InsertOne(ctx, bson.M{"_id": pid, "checksum": sha256Hex(canonical(plan)), "plan": plan}) // inserted, not a filter
+	_, err := plans.InsertOne(ctx, bson.M{"_id": pid, "checksum": sha256Hex(canonical(plan)), "plan": plan})
+	if err == nil {
+		return plan, false, nil
+	}
+	if !mongo.IsDuplicateKeyError(err) {
+		return nil, false, err
+	}
 	storedPlan, err := read()
-	return storedPlan, false, err
+	if err == nil && storedPlan == nil {
+		err = mongo.ErrNoDocuments
+	}
+	return storedPlan, true, err
 }
 
 // emailJobFromPlan is a plan's frozen e-mail job.
