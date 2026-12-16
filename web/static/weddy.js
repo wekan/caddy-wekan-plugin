@@ -7400,6 +7400,13 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
           var sizeField = new URLSearchParams(location.search).get('sizeField');
           if (sizeField) q.set('sizeField', sizeField);
         }
+        if (el.dataset.chartKey === 'monteCarlo') {
+          var forecastQuery = new URLSearchParams(location.search);
+          ['targetCount', 'targetDate', 'historyDays'].forEach(function (key) {
+            var value = forecastQuery.get(key);
+            if (value) q.set(key, value);
+          });
+        }
         list += '<li><a href="/api/boards/' + encodeURIComponent(board) + '/charts/' + encodeURIComponent(el.dataset.chartKey) + '/' + f[0] + '?' + q.toString() +
           '" download><i class="fa ' + f[1] + '"></i> ' + f[2] + '</a></li>';
       });
