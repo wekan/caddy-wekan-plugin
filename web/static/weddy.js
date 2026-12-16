@@ -5756,8 +5756,9 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     summary.hidden = !settings || !settings.type;
     document.querySelector('.js-pop-over .js-list-sync-none').hidden = !summary.hidden;
     var editor = document.querySelector('.js-pop-over .js-github-sync');
-    if (editor && settings && (!settings.type || (['github', 'gitlab', 'gitea', 'forgejo'].includes(settings.type) && settings.public === 'true'))) {
-      editor.hidden = false;
+    if (editor && settings && (!settings.type || (['github', 'gitlab', 'gitea', 'forgejo'].includes(settings.type) && (settings.public === 'true' || settings.private === 'true')))) {
+      editor.hidden = settings.private === 'true';
+      editor.dataset.private = settings.private;
       editor.dataset.list = menuList.dataset.list;
       editor.dataset.revision = settings.revision;
       editor.elements.provider.value = settings.type || 'github';
@@ -5803,12 +5804,11 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     try {
       var issues = await publicRepositoryIssues(settings.type, settings.project, settings.filter, undefined, button.source);
       if (!button.isConnected) return;
-      output.textContent = issues.size ? '' : output.dataset.empty;
-      issues.forEach(function (issue) {
-        var row = document.createElement('p');
-        row.textContent = '#' + issue.number + ' ' + issue.title;
-        output.appendChild(row);
-      });
+      var form = document.querySelector('.js-pop-over .js-github-sync');
+      if (!form || form.dataset.revision !== settings.revision) return;
+      var results = form.querySelector('.js-github-results');
+      Object.assign(output.dataset, results.dataset);
+      renderRepositoryIssues(form, output, issues);
     } catch (failure) {
       error.hidden = false;
     } finally {
@@ -5928,7 +5928,7 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
   // Each response acknowledges one issue. Keep the unacknowledged suffix
   // for retry, including an issue whose response may have been lost.
   function reviewGitHubIssue(form, pending, trigger, data) {
-    var output = form.querySelector('.js-github-results');
+    var output = trigger.parentNode;
     var panel = document.createElement('div');
     panel.className = 'js-github-conflict';
     var choices = { review: data.review };
@@ -5988,11 +5988,12 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     output.prepend(panel);
   }
   async function importGitHubIssues(form, pending, trigger, choices) {
-    var old = form.querySelector('.js-github-conflict');
+    var scope = form.dataset.private === 'true' ? trigger.closest('.js-list-sync-summary') : form;
+    var old = scope.querySelector('.js-github-conflict');
     if (old) old.remove();
     var conflict;
-    var error = form.querySelector('[role=alert]');
-    var controls = Array.from(form.querySelectorAll('input:enabled, button:enabled'));
+    var error = scope.querySelector('[role=alert]');
+    var controls = Array.from(scope.querySelectorAll('input:enabled, button:enabled'));
     var label = trigger.value;
     var profiles = new Map();
     var total = pending.length;
@@ -6002,7 +6003,7 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
       while (pending.length && form.isConnected) {
         var issue = pending[0];
         trigger.value = (total - pending.length) + ' / ' + total + ' · #' + issue.number;
-        var emails = issue.state !== 'closed' && form.dataset.people === 'true' ? await repositoryAssigneeEmails(issue, profiles, form.elements.provider.value) : '';
+        var emails = form.dataset.private !== 'true' && issue.state !== 'closed' && form.dataset.people === 'true' ? await repositoryAssigneeEmails(issue, profiles, form.elements.provider.value) : '';
         if (!form.isConnected) return;
         var response = await fetch(form.action.replace(/github-sync$/, 'github-issue'), {
           method: 'POST', credentials: 'same-origin',
@@ -6042,6 +6043,41 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
       error.hidden = false;
     }
   }
+  function renderRepositoryIssues(form, output, issues) {
+    output.textContent = issues.size ? '' : output.dataset.empty;
+    var pending = [];
+    issues.forEach(function (issue) {
+      var row = document.createElement('p');
+      row.textContent = '#' + issue.number + ' ' + issue.title;
+      output.appendChild(row);
+      if (!form.dataset.revision || form.dataset.enabled !== 'true' || !form.elements.enabled.checked ||
+          String(form.elements.archiveCards.checked) !== form.dataset.archive ||
+          String(form.elements.createCards.checked) !== form.dataset.create ||
+          String(form.elements.people.checked) !== form.dataset.people ||
+          String(form.elements.releases.checked) !== form.dataset.releases || form.elements.project.value !== form.dataset.project ||
+          form.elements.filterId.value !== form.dataset.filter ||
+          (issue.state !== 'open' && !(issue.state === 'closed' && form.dataset.archive === 'true'))) return;
+      var add = document.createElement('input');
+      add.type = 'button';
+      add.className = 'js-import-github-issue';
+      add.value = (issue.state === 'closed' ? output.dataset.archive : output.dataset.import) + ' #' + issue.number;
+      pending.push(issue);
+      add.addEventListener('click', function () { importGitHubIssues(form, [issue], add); });
+      output.appendChild(add);
+    });
+    if (pending.length > 1) {
+      var bulk = document.createElement('input');
+      bulk.type = 'button';
+      bulk.className = 'js-import-github-all';
+      var closing = pending.filter(function (issue) { return issue.state === 'closed'; }).length;
+      bulk.value = closing ? output.dataset.archive + ' (' + closing + ')' : '';
+      if (closing < pending.length) {
+        bulk.value = output.dataset.import + ' (' + (pending.length - closing) + ')' + (closing ? ' · ' + bulk.value : '');
+      }
+      bulk.addEventListener('click', function () { importGitHubIssues(form, pending, bulk); });
+      output.prepend(bulk);
+    }
+  }
   up.on('click', '.js-github-preview', async function (event, button) {
     event.preventDefault();
     var form = button.form;
@@ -6056,39 +6092,7 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     try {
       var issues = await publicRepositoryIssues(form.elements.provider.value, form.elements.project.value, form.elements.filterId.value.trim(), request.signal);
       if (request.signal.aborted) return;
-      output.textContent = issues.size ? '' : output.dataset.empty;
-      var pending = [];
-      issues.forEach(function (issue) {
-        var row = document.createElement('p');
-        row.textContent = '#' + issue.number + ' ' + issue.title;
-        output.appendChild(row);
-        if (!form.dataset.revision || form.dataset.enabled !== 'true' || !form.elements.enabled.checked ||
-            String(form.elements.archiveCards.checked) !== form.dataset.archive ||
-            String(form.elements.createCards.checked) !== form.dataset.create ||
-            String(form.elements.people.checked) !== form.dataset.people ||
-            String(form.elements.releases.checked) !== form.dataset.releases || form.elements.project.value !== form.dataset.project ||
-            form.elements.filterId.value !== form.dataset.filter ||
-            (issue.state !== 'open' && !(issue.state === 'closed' && form.dataset.archive === 'true'))) return;
-        var add = document.createElement('input');
-        add.type = 'button';
-        add.className = 'js-import-github-issue';
-        add.value = (issue.state === 'closed' ? output.dataset.archive : output.dataset.import) + ' #' + issue.number;
-        pending.push(issue);
-        add.addEventListener('click', function () { importGitHubIssues(form, [issue], add); });
-        output.appendChild(add);
-      });
-      if (pending.length > 1) {
-        var bulk = document.createElement('input');
-        bulk.type = 'button';
-        bulk.className = 'js-import-github-all';
-        var closing = pending.filter(function (issue) { return issue.state === 'closed'; }).length;
-        bulk.value = closing ? output.dataset.archive + ' (' + closing + ')' : '';
-        if (closing < pending.length) {
-          bulk.value = output.dataset.import + ' (' + (pending.length - closing) + ')' + (closing ? ' · ' + bulk.value : '');
-        }
-        bulk.addEventListener('click', function () { importGitHubIssues(form, pending, bulk); });
-        output.prepend(bulk);
-      }
+      renderRepositoryIssues(form, output, issues);
     } catch (failure) {
       if (output.textContent) error.hidden = false;
       output.textContent = '';

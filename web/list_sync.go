@@ -305,7 +305,7 @@ func (s *Server) savePublicRepository(r *http.Request, u *User, b *Board, id, pr
 					Token    string `bson:"token"`
 					Username string `bson:"username"`
 				}
-				if list.Lifetime == "" || s.db.Collection("listSyncCredentials").FindOne(ctx, bson.M{"_id": eq(previous), "configurationId": eq(previous), "listId": eq(id), "incarnation": eq(list.Lifetime), "sourceKey": eq(repositoryKey(provider, origin, project))}).Decode(&old) != nil || old.Token == "" {
+				if list.Lifetime == "" || s.db.Collection("listSyncCredentials").FindOne(ctx, bson.M{"_id": eq(previous), "configurationId": eq(previous), "listId": eq(id), "runAsUserId": eq(u.ID), "incarnation": eq(list.Lifetime), "sourceKey": eq(repositoryKey(provider, origin, project))}).Decode(&old) != nil || old.Token == "" {
 					return http.StatusConflict
 				}
 				token, username = old.Token, old.Username
@@ -412,11 +412,25 @@ func (s *Server) importGitHubIssue(w http.ResponseWriter, r *http.Request, u *Us
 	if s.db.Collection("lists").FindOne(ctx, bson.M{"_id": eq(id), "boardId": eq(b.ID),
 		"syncRevision": eq(revision), "deletedAt": nil, "archived": bson.M{"$ne": true}}).Decode(&list) != nil ||
 		(list.SwimlaneID != "" && list.SwimlaneID != lane) || list.SyncSource == nil ||
-		!list.SyncSource.PublicRepository || provider == "" || list.SyncSource.Type != provider ||
+		(!list.SyncSource.PublicRepository && !list.SyncSource.CredentialedRepository) || provider == "" || list.SyncSource.Type != provider ||
 		list.SyncSource.FilterID != r.PostFormValue("filterId") || list.SyncSource.ProjectKey != r.PostFormValue("project") ||
 		(list.SyncSource.Enabled != nil && !*list.SyncSource.Enabled) {
 		w.WriteHeader(http.StatusConflict)
 		return
+	}
+	if list.SyncSource.CredentialedRepository {
+		// Only the administrator who obtained the preview can publish it to the board.
+		selector := bson.M{"_id": eq(revision), "configurationId": eq(revision), "listId": eq(id),
+			"incarnation": eq(list.SyncCredentialIncarnation), "runAsUserId": eq(u.ID),
+			"sourceKey": eq(repositoryKey(provider, origin, list.SyncSource.ProjectKey)), "token": bson.M{"$type": "string", "$ne": ""}}
+		if list.SyncCredentialIncarnation == "" || assignedOnlyOn(b, u) || list.SyncSource.Origin != origin {
+			w.WriteHeader(http.StatusForbidden)
+			return
+		}
+		if n, err := s.db.Collection("listSyncCredentials").CountDocuments(ctx, selector); err != nil || n != 1 {
+			w.WriteHeader(http.StatusForbidden)
+			return
+		}
 	}
 	var people *githubPeople
 	if list.SyncSource.SyncPeople() && r.PostFormValue("emails") != "" {
