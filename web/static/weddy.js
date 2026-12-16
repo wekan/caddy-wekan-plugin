@@ -5755,6 +5755,14 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     if (!summary) return;
     summary.hidden = !settings || !settings.type;
     document.querySelector('.js-pop-over .js-list-sync-none').hidden = !summary.hidden;
+    var editor = document.querySelector('.js-pop-over .js-github-sync');
+    if (editor && settings && (!settings.type || (settings.type === 'github' && settings.public === 'true'))) {
+      editor.hidden = false;
+      editor.dataset.list = menuList.dataset.list;
+      editor.dataset.revision = settings.revision;
+      editor.elements.project.value = settings.project || '';
+      editor.elements.enabled.checked = settings.enabled !== 'false';
+    }
     if (summary.hidden) return;
     summary.querySelector('.js-list-sync-type').textContent = settings.type;
     summary.querySelector('.js-list-sync-project-key').textContent = settings.project;
@@ -5764,6 +5772,23 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     stop.hidden = !settings.revision;
     stop.dataset.list = menuList.dataset.list;
     stop.dataset.revision = settings.revision;
+  });
+  up.on('submit', '.js-github-sync', function (event, form) {
+    event.preventDefault();
+    var submit = form.querySelector('button');
+    if (submit.disabled) return;
+    submit.disabled = true;
+    fetch(form.action, {
+      method: 'POST', credentials: 'same-origin',
+      body: new URLSearchParams({ list: form.dataset.list, revision: form.dataset.revision,
+        project: form.elements.project.value, enabled: String(form.elements.enabled.checked) })
+    }).then(function (response) {
+      if (response.status !== 204) throw new Error('Could not save');
+      window.location.reload();
+    }).catch(function () {
+      submit.disabled = false;
+      form.querySelector('[role=alert]').hidden = false;
+    });
   });
   up.on('click', '.js-pop-over .js-list-sync-clear', function (event, button) {
     event.preventDefault();

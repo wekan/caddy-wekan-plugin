@@ -473,6 +473,7 @@ func (s *Server) routes() {
 	s.cardCustomFieldRoutes(m)
 	s.boardAnnouncementRoutes(m)
 	m.HandleFunc("POST /b/{board}/lists/stop-sync", s.page(s.stopListSync))
+	m.HandleFunc("POST /b/{board}/lists/github-sync", s.page(s.saveGitHubSync))
 	m.HandleFunc("POST /b/{board}/list-counters", s.page(s.saveBoardListCounters))
 	m.HandleFunc("POST /b/{board}/tile-members", s.page(s.saveBoardTileMembers))
 	m.HandleFunc("POST /b/{board}/auto-archive", s.page(s.saveAutoArchiveDays))
