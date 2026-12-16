@@ -297,7 +297,7 @@ func expandTemplateBoundedGroup(pattern, subject, flags string) (string, []strin
 	sequence := match[1] == "?:" && match[6] == "?" && body.Op == syntax.OpConcat
 	if sequence {
 		for _, term := range body.Sub {
-			if term.Op != syntax.OpQuest || term.Flags&syntax.NonGreedy != 0 || templateRegexMinimumWidth(term.Sub[0]) == 0 || !templateRegexIsUnanchored(term.Sub[0]) {
+			if term.Op != syntax.OpQuest || templateRegexMinimumWidth(term.Sub[0]) == 0 || !templateRegexIsUnanchored(term.Sub[0]) {
 				sequence = false
 				break
 			}
@@ -325,9 +325,9 @@ func expandTemplateBoundedGroup(pattern, subject, flags string) (string, []strin
 	// suffix. Required iterations may still match the empty string.
 	if match[6] == "?" && templateRegexMinimumWidth(body) == 0 {
 		width := templateRegexMinimumPositiveWidth(body)
-		// Greedy optional terms try every consuming choice before empty.
-		// Once all consuming iterations fit, one more required slot clears
-		// the captures. Further empty copies cannot change the suffix.
+		// Keep space for every consuming iteration plus an empty one.
+		// Identical empty copies cannot advance the match. Preserve the
+		// order of the terms so lazy choices can still consume last.
 		if sequence {
 			minimum = min(minimum, subjectLength/width+1)
 		}
