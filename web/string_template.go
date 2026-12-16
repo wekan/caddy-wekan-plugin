@@ -294,8 +294,11 @@ func expandTemplateBoundedGroup(pattern, subject, flags string) (string, []strin
 		return "", nil, false
 	}
 	body := parsed.Sub[0]
-	sequence := match[1] == "?:" && match[6] == "?" && body.Op == syntax.OpConcat
-	if sequence {
+	// An optional wrapper may contain another nullable sequence.
+	// Its consuming width comes from the nested terms, not the wrapper.
+	sequence := match[1] == "?:" && match[6] == "?" && (body.Op == syntax.OpConcat ||
+		body.Op == syntax.OpQuest && templateRegexMinimumWidth(body.Sub[0]) == 0)
+	if sequence && body.Op == syntax.OpConcat {
 		for _, term := range body.Sub {
 			// A zero-width assertion has the same result at every copy
 			// of an empty iteration. Leave it in the expanded pattern.
@@ -304,7 +307,7 @@ func expandTemplateBoundedGroup(pattern, subject, flags string) (string, []strin
 				syntax.OpWordBoundary, syntax.OpNoWordBoundary:
 				continue
 			}
-			if term.Op != syntax.OpQuest || templateRegexMinimumWidth(term.Sub[0]) == 0 {
+			if term.Op != syntax.OpQuest {
 				sequence = false
 				break
 			}

@@ -1031,3 +1031,20 @@ func TestTemplateRegexAssertionSequence(t *testing.T) {
 		}
 	}
 }
+
+func TestTemplateRegexNestedOptionalSequence(t *testing.T) {
+	for _, tc := range []struct{ input, pattern, want string }{
+		{"aaabbbb!", "^(?:(?:(?<left>a{3})?(?<right>b{4})?)?){1200,10000}?!$", "[/]"},
+		{"bbbbaaa!", "^(?:(?:(?<left>a{3})?(?<right>b{4})?)?){1200,}?!$", "[/]"},
+		{"aaabbbb!", "^(?:(?:(?<left>a{3})?(?<right>b{4})?)??){1200,10000}?!$", "[aaa/bbbb]"},
+		{"aaabbbb!", "^(?:(?:(?<left>a{3})?)?(?<right>b{4})??){1200,}?!$", "[/bbbb]"},
+		{"aaabbbb!", "^(?:(?<left>a{3})??(?:(?<right>b{4})?)?){1200,10000}?!$", "[aaa/bbbb]"},
+		{"aaa!", "^(?:(?<left>(?<right>a{3})?)??){1200,}?!$", "[aaa/aaa]"},
+		{"aaa?", "^(?:(?:(?<left>a{3})?(?<right>b{4})?)?){1200,10000}?!$", "aaa?"},
+	} {
+		got, ok := templateRegexReplace(tc.input, tc.pattern, "", "[$<left>/$<right>]")
+		if !ok || got != tc.want {
+			t.Errorf("%s %q: got %q (%t), want %q", tc.pattern, tc.input, got, ok, tc.want)
+		}
+	}
+}
