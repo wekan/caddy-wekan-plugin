@@ -1909,10 +1909,31 @@ func (s *Server) boardPage(w http.ResponseWriter, r *http.Request, u *User) {
 			bars = weeklyFlowBars(rows, report.column, report.key)
 		}
 		percentage := report.key == "dueDatePerformance" || report.key == "epicProgress" || report.key == "flowEfficiency"
-		data["WeeklyFlow"] = map[string]any{
+		weeklyFlow := map[string]any{
 			"Title": tr(lang, report.title), "ChartKey": report.key, "Headers": headers, "Rows": rows, "Bars": bars, "Percentage": percentage,
 			"Export": !s.exportDisabled(r.Context()) && s.fieldExportAllowed(r.Context(), b, u),
 		}
+		if report.key == "sizeCycleTime" {
+			fields := []map[string]any{{"ID": "poker", "Name": tr(lang, "poker-question")}}
+			filter := bson.M{"boardIds": b.ID, "type": "number"}
+			if viewer == nil || !b.AdminOf(viewer.ID) {
+				filter["adminOnly"] = bson.M{"$ne": true}
+			}
+			if cursor, err := s.db.Collection("customFields").Find(r.Context(), filter,
+				options.Find().SetSort(bson.D{{Key: "name", Value: 1}, {Key: "_id", Value: 1}})); err == nil {
+				var definitions []bson.M
+				if cursor.All(r.Context(), &definitions) == nil {
+					for _, field := range definitions {
+						id := strOf(field["_id"])
+						fields = append(fields, map[string]any{
+							"ID": id, "Name": strOf(field["name"]), "Selected": id == r.URL.Query().Get("sizeField"),
+						})
+					}
+				}
+			}
+			weeklyFlow["SizeFields"] = fields
+		}
+		data["WeeklyFlow"] = weeklyFlow
 		break
 	}
 	data["Views"] = s.boardViewEntries(r, b, u, lang, current)

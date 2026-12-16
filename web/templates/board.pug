@@ -2165,6 +2165,18 @@
     else if .WeeklyFlow
       section.weekly-flow-view
         h2 {{.WeeklyFlow.Title}}
+        if .WeeklyFlow.SizeFields
+          form.js-chart-size-form(method="get")
+            input(type="hidden", name="view", value="size-cycle-time")
+            label
+              | {{t $.L "flow-size-source"}}
+              select.js-chart-size-field(name="sizeField")
+                each field in .WeeklyFlow.SizeFields
+                  if .Selected
+                    option(value="{{.ID}}", selected) {{.Name}}
+                  else
+                    option(value="{{.ID}}") {{.Name}}
+            button(type="submit") {{t $.L "apply"}}
         if .WeeklyFlow.Export
           button.js-export-chart(type="button", data-chart-key="{{.WeeklyFlow.ChartKey}}", data-board="{{.Board.ID}}") {{t $.L "export"}}
         if .WeeklyFlow.Bars
