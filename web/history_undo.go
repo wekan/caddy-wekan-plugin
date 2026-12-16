@@ -1326,8 +1326,13 @@ func (s *Server) replayChecklistLifecycle(ctx context.Context, row, content map[
 	for _, field := range []string{"hideCheckedChecklistItems", "hideAllChecklistItems", "showChecklistAtMinicard"} {
 		checklist[field] = doc[field] == true
 	}
-	if stamp, err := time.Parse(time.RFC3339Nano, docString(doc, "finishedAt")); err == nil {
-		checklist["finishedAt"] = stamp.UTC()
+	if interval := docString(doc, "resetInterval"); interval != "" {
+		checklist["resetInterval"] = interval
+	}
+	for _, field := range []string{"finishedAt", "lastResetAt"} {
+		if stamp, err := time.Parse(time.RFC3339Nano, docString(doc, field)); err == nil {
+			checklist[field] = stamp.UTC()
+		}
 	}
 	var board Board
 	_ = s.db.Collection("boards").FindOne(ctx, bson.M{"_id": eq(boardID)}).Decode(&board)
@@ -1410,6 +1415,8 @@ func (s *Server) removeChecklistFromHistory(ctx context.Context, checklist bson.
 	checklists := s.db.Collection("checklists")
 	filter := checklistReplayFilter(checklist)
 	filter["finishedAt"] = historyLiteral(checklist["finishedAt"])
+	filter["resetInterval"] = historyLiteral(checklist["resetInterval"])
+	filter["lastResetAt"] = historyLiteral(checklist["lastResetAt"])
 	if legacyBoard {
 		filter["boardId"] = bson.M{"$in": bson.A{queryText(docString(checklist, "boardId")), nil}}
 	}
