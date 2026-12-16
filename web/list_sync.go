@@ -404,7 +404,7 @@ func (s *Server) importGitHubIssue(w http.ResponseWriter, r *http.Request, u *Us
 		match["_id"] = eq(linked.ID)
 		match["archived"] = bson.M{"$ne": true}
 		now := time.Now().UTC()
-		result, err := s.cardsUpdateOne(ctx, u.ID, match, bson.M{"$set": bson.M{"archived": true, "archivedAt": now, "modifiedAt": now}})
+		result, err := s.cardsUpdateOne(ctx, u.ID, match, bson.M{"$set": bson.M{"archived": true, "archivedAt": now, "syncArchivedFromSourceAt": now, "modifiedAt": now}})
 		if err != nil {
 			w.WriteHeader(http.StatusInternalServerError)
 			return
@@ -491,16 +491,20 @@ func (s *Server) importGitHubIssue(w http.ResponseWriter, r *http.Request, u *Us
 	}
 	if count == 1 {
 		var card struct {
-			ID          string   `bson:"_id"`
-			Title       string   `bson:"title"`
-			Description string   `bson:"description"`
-			Members     []string `bson:"members"`
-			Owned       []string `bson:"repositorySyncedMemberIds"`
-			Scrum       bson.M   `bson:"scrum"`
-			Revision    any      `bson:"scrumRevision"`
-			Last        bson.M   `bson:"syncLastSource"`
+			Archived      bool      `bson:"archived"`
+			ArchivedAt    time.Time `bson:"archivedAt"`
+			SourceArchive time.Time `bson:"syncArchivedFromSourceAt"`
+			Lane          string    `bson:"swimlaneId"`
+			ID            string    `bson:"_id"`
+			Title         string    `bson:"title"`
+			Description   string    `bson:"description"`
+			Members       []string  `bson:"members"`
+			Owned         []string  `bson:"repositorySyncedMemberIds"`
+			Scrum         bson.M    `bson:"scrum"`
+			Revision      any       `bson:"scrumRevision"`
+			Last          bson.M    `bson:"syncLastSource"`
 		}
-		match["archived"] = bson.M{"$ne": true}
+
 		match["deletedAt"] = nil
 		match["syncSourceType"] = provider
 		if cards.FindOne(ctx, match).Decode(&card) != nil {
@@ -510,6 +514,18 @@ func (s *Server) importGitHubIssue(w http.ResponseWriter, r *http.Request, u *Us
 		match["_id"] = eq(card.ID)
 		local := map[string]string{"title": card.Title, "description": card.Description}
 		set := bson.M{}
+		match["archived"] = bson.M{"$ne": true}
+		if card.Archived {
+
+			if r.PostFormValue("state") != "open" || card.SourceArchive.IsZero() || !card.SourceArchive.Equal(card.ArchivedAt) {
+				w.WriteHeader(http.StatusNoContent)
+				return
+			}
+			match["archived"] = true
+			match["archivedAt"] = card.ArchivedAt
+			match["syncArchivedFromSourceAt"] = card.SourceArchive
+			set["archived"] = false
+		}
 		conflicts := map[string]string{}
 		snapshot := map[string]string{"id": card.ID, "title": card.Title, "description": card.Description,
 			"incomingTitle": title, "incomingDescription": description}
@@ -584,6 +600,9 @@ func (s *Server) importGitHubIssue(w http.ResponseWriter, r *http.Request, u *Us
 		}
 		set["modifiedAt"] = time.Now().UTC()
 		update := bson.M{"$set": set}
+		if card.Archived {
+			update["$unset"] = bson.M{"archivedAt": "", "syncArchivedFromSourceAt": ""}
+		}
 		if _, changed := set["scrum"]; changed {
 			update["$inc"] = bson.M{"scrumRevision": 1}
 		}
@@ -595,6 +614,9 @@ func (s *Server) importGitHubIssue(w http.ResponseWriter, r *http.Request, u *Us
 		if result.MatchedCount != 1 {
 			w.WriteHeader(http.StatusConflict)
 			return
+		}
+		if card.Archived {
+			s.activity(ctx, u.ID, "restoredCard", bson.M{"boardId": b.ID, "cardId": card.ID, "listId": id, "swimlaneId": card.Lane})
 		}
 	} else {
 		extra := bson.M{"description": description,
