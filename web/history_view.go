@@ -261,13 +261,22 @@ func historySummary(lang, dateFormat string, row, content map[string]any) string
 			if name == "" {
 				bits = append([]string{docString(doc, "_id")}, bits...)
 			}
-			if kind == "scrum-release" || kind == "scrum-event" {
-				oldNotes, notes := docString(prev, "notes"), docString(doc, "notes")
-				if prev != nil && oldNotes != notes {
-					bits = append(bits, tr(lang, "scrum-notes")+": "+orDefault(oldNotes, "—")+" → "+orDefault(notes, "—"))
-				} else if notes != "" {
-					bits = append(bits, tr(lang, "scrum-notes")+": "+notes)
+			appendText := func(field, label string) {
+				oldText, value := docString(prev, field), docString(doc, field)
+				if prev != nil && oldText != value {
+					bits = append(bits, tr(lang, label)+": "+orDefault(oldText, "—")+" → "+orDefault(value, "—"))
+				} else if value != "" {
+					bits = append(bits, tr(lang, label)+": "+value)
 				}
+			}
+			switch kind {
+			case "scrum-sprint":
+				appendText("goal", "scrum-sprint-goal")
+			case "scrum-release":
+				appendText("goal", "scrum-product-goal")
+				appendText("notes", "scrum-notes")
+			case "scrum-event":
+				appendText("notes", "scrum-notes")
 			}
 			if sc, ok := doc["scrum"]; ok && sc != nil {
 				if raw, err := json.Marshal(plain(sc)); err == nil {
