@@ -453,9 +453,13 @@ func (s *Server) chartRows(ctx context.Context, b *Board, key, lang string) ([]a
 // list, each group's count and share.
 func (s *Server) dashboardRows(ctx context.Context, b *Board, cards []chartCard, lang string) [][]any {
 	ids := bson.A{}
+	unresolved := map[string]bool{}
 	for _, c := range cards {
 		for _, id := range c.Assignees {
-			ids = append(ids, id)
+			if id != "" && !unresolved[id] {
+				unresolved[id] = true
+				ids = append(ids, id)
+			}
 		}
 	}
 	users := []bson.M{}
@@ -467,6 +471,12 @@ func (s *Server) dashboardRows(ctx context.Context, b *Board, cards []chartCard,
 	// A chart export follows Admin Panel -> Anonymize export users too.
 	var a *anonMap
 	if _, exporting := ctx.Value(exportLangKey{}).(string); exporting {
+		for _, user := range users {
+			delete(unresolved, strOf(user["_id"]))
+		}
+		for id := range unresolved {
+			users = append(users, bson.M{"_id": id})
+		}
 		a = s.exportAnonymizer(ctx, b, users)
 	}
 	names := map[string]string{}
