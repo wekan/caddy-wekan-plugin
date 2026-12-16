@@ -168,7 +168,8 @@ type User struct {
 		// (WeKan's profile.mobileMode); nil when never chosen.
 		MobileMode *bool `bson:"mobileMode,omitempty" json:"mobileMode,omitempty"`
 		// CardMaximized: the user opens a card full-screen (WeKan's profile.cardMaximized).
-		CardMaximized bool `bson:"cardMaximized,omitempty" json:"cardMaximized,omitempty"`
+		CardMaximized    bool    `bson:"cardMaximized,omitempty" json:"cardMaximized,omitempty"`
+		CardDetailsWidth float64 `bson:"cardDetailsWidth,omitempty" json:"cardDetailsWidth,omitempty"`
 		// CardCollapsed: the user folds the opened card's details (WeKan's profile.cardCollapsed).
 		CardCollapsed bool `bson:"cardCollapsed,omitempty" json:"cardCollapsed,omitempty"`
 		// CardSettingsSplit: the Minicard pane's share of Card Settings' width.
@@ -513,7 +514,7 @@ type Card struct {
 	DueAt                             *time.Time          `bson:"-" json:"-"`
 	EndAt                             *time.Time          `bson:"-" json:"-"`
 	MinicardLinkURL, MinicardLinkIcon string              `bson:"-" json:"-"`
-	MinicardLinkTitle            string              `bson:"-" json:"-"`
+	MinicardLinkTitle                 string              `bson:"-" json:"-"`
 	minicardStickersRaw               any                 `bson:"-" json:"-"`
 	MinicardStickers                  []minicardSticker   `bson:"-" json:"-"`
 	minicardPokerRaw                  any                 `bson:"-" json:"-"`

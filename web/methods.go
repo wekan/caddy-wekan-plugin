@@ -112,6 +112,7 @@ func (s *Server) methods() map[string]methodFunc {
 		"toggleChecklistDingSound":          s.methodToggleChecklistDingSound,
 		"toggleHideFocusOutline":            s.methodToggleHideFocusOutline,
 		"toggleDesktopDragHandles":          s.methodToggleDesktopDragHandles,
+		"setCardDetailsWidth":               s.methodSetCardDetailsWidth,
 		"toggleSubmitOnEnter":               s.methodToggleSubmitOnEnter,
 		"toggleCustomFieldsGrid":            s.methodToggleCustomFieldsGrid,
 		"api.attachment.delete":             s.methodAttachmentDelete,

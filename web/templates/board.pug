@@ -2815,7 +2815,10 @@
                     input.list-name-input(type="text", name="title", aria-label="{{t $.L `add-list`}}", placeholder="{{t $.L `add-list`}}", required)
                     button.primary(type="submit") {{t $.L "add-list"}}
   if .Card
-    .card-details.js-card-details(data-default-width="{{.CardDetailsDefaultWidth}}", style="{{if .CardDetailsDefaultWidth}}--card-default-width: {{.CardDetailsDefaultWidth}}vw{{end}}", data-card="{{.Card.ID}}", class="{{if .CardMaximized}}card-details-maximized{{end}} {{if .CardSides.Collapsed}}card-details-collapsed{{end}}")
+    .card-details.js-card-details(data-default-width="{{.CardDetailsDefaultWidth}}", data-user-width="{{.CardDetailsUserWidth}}", style="{{if .CardDetailsDefaultWidth}}--card-default-width: {{.CardDetailsDefaultWidth}}vw;{{end}}{{if .CardDetailsUserWidth}}--card-user-width: {{.CardDetailsUserWidth}}px;{{end}}", data-card="{{.Card.ID}}", class="{{if .CardMaximized}}card-details-maximized{{end}} {{if .CardSides.Collapsed}}card-details-collapsed{{end}}")
+      if $.User
+        button.js-card-details-resize(type="button", aria-label="{{t $.L `resize`}}") ↔
+        button.js-reset-card-details-width(type="button") {{t $.L "card-details-reset-width"}}
       //- Card colour, Show on Card: the header's colour.
       .card-details-header(class="{{.CardSides.ColorClass}} {{if and .CanEdit .User.Profile.ShowDesktopDragHandles (not .CardMaximized)}}card-window-handle-mode{{end}}", style="{{if .CardSides.ColorHex}}background-color:{{.CardSides.ColorHex}}{{end}}")
         if and .CanEdit .User.Profile.ShowDesktopDragHandles (not .CardMaximized)

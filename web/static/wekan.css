@@ -61,6 +61,14 @@ input[type=text], input[type=password], textarea { font: inherit; padding: 6px 8
   box-sizing: border-box;
   width: min(max(520px, var(--card-default-width)), calc(100vw - 16px));
 }
+.card-details[data-user-width]:not([data-user-width=""]):not(.card-details-maximized) {
+  box-sizing: border-box;
+  width: min(var(--card-user-width), calc(100vw - 16px));
+}
+.js-card-details-resize { cursor: ew-resize; touch-action: none; }
+.card-details-maximized > .js-card-details-resize,
+.card-details-maximized > .js-reset-card-details-width { display: none; }
+
 
 .card-details-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
 body.desktop-mode .card-details:not(.card-details-maximized) .card-details-header:not(.card-window-handle-mode) { cursor: move; touch-action: none; user-select: none; }

@@ -151,6 +151,23 @@ func autoWidthOn(personal, board, own bool) bool {
 	return board
 }
 
+func (s *Server) methodSetCardDetailsWidth(r *http.Request, u *User, args []json.RawMessage) (any, error) {
+	if len(args) != 1 {
+		return nil, &methodError{"Match.Error", "Expected one width"}
+	}
+	field := "profile.cardDetailsWidth"
+	update := bson.M{"$unset": bson.M{field: ""}}
+	if string(args[0]) != "null" {
+		width, err := numberArg(args, 0)
+		if err != nil || width <= 0 {
+			return nil, &methodError{"invalid-width", "Expected a positive width"}
+		}
+		update = bson.M{"$set": bson.M{field: int(math.Round(math.Max(280, math.Min(10000, width))))}}
+	}
+	_, err := s.db.Collection("users").UpdateOne(r.Context(), bson.M{"_id": eq(u.ID)}, update)
+	return nil, err
+}
+
 func numberArg(args []json.RawMessage, i int) (float64, error) {
 	var n float64
 	if len(args) <= i || json.Unmarshal(args[i], &n) != nil {

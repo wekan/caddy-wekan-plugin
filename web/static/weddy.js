@@ -8015,3 +8015,52 @@ document.addEventListener('change', function (event) {
   var select = event.target;
   select.form.elements.hint.value = select.options[select.selectedIndex].dataset.hint || '';
 });
+
+(function () {
+  document.addEventListener('pointerdown', function (event) {
+    var handle = event.target.closest('.js-card-details-resize');
+    if (!handle || event.button !== 0 || !event.isPrimary) return;
+    var panel = handle.closest('.js-card-details');
+    var initial = panel.getBoundingClientRect().width;
+    var start = event.clientX;
+    var direction = document.documentElement.dir === 'rtl' ? 1 : -1;
+    var previous = panel.dataset.userWidth || '';
+    var width = Math.round(initial);
+    function apply(value) {
+      panel.dataset.userWidth = value;
+      if (value) panel.style.setProperty('--card-user-width', value + 'px');
+      else panel.style.removeProperty('--card-user-width');
+    }
+    function move(next) {
+      if (next.pointerId !== event.pointerId) return;
+      var delta = direction * (next.clientX - start);
+      if (Math.abs(delta) < 3 && width === Math.round(initial)) return;
+      width = Math.round(Math.max(280, Math.min(10000, window.innerWidth - 16, initial + delta)));
+      apply(String(width));
+    }
+    function finish(next) {
+      if (next.pointerId !== event.pointerId) return;
+      handle.removeEventListener('pointermove', move);
+      handle.removeEventListener('pointerup', finish);
+      handle.removeEventListener('pointercancel', finish);
+      if (next.type === 'pointercancel') apply(previous);
+      else if (width !== Math.round(initial)) {
+        window.Meteor.callAsync('setCardDetailsWidth', width).catch(function () { apply(previous); });
+      }
+    }
+    event.preventDefault();
+    handle.setPointerCapture(event.pointerId);
+    handle.addEventListener('pointermove', move);
+    handle.addEventListener('pointerup', finish);
+    handle.addEventListener('pointercancel', finish);
+  });
+  document.addEventListener('click', function (event) {
+    var reset = event.target.closest('.js-reset-card-details-width');
+    if (!reset) return;
+    var panel = reset.closest('.js-card-details');
+    window.Meteor.callAsync('setCardDetailsWidth', null).then(function () {
+      panel.dataset.userWidth = '';
+      panel.style.removeProperty('--card-user-width');
+    });
+  });
+})();
