@@ -14,6 +14,7 @@ import (
 
 	"go.mongodb.org/mongo-driver/v2/bson"
 	"go.mongodb.org/mongo-driver/v2/mongo"
+	"go.mongodb.org/mongo-driver/v2/mongo/options"
 )
 
 // Invalidate the credential pointer in the same write that removes the source.
@@ -124,6 +125,9 @@ func (s *Server) saveGitHubSync(w http.ResponseWriter, r *http.Request, u *User)
 	if r.PostFormValue("releases") == "true" {
 		source["fields"] = bson.A{"title", "description", "releases"}
 	}
+	if r.PostFormValue("people") == "true" {
+		source["fields"] = append(source["fields"].(bson.A), "repositoryPeople")
+	}
 	if milestone != "" {
 		source["filterId"] = milestone
 	}
@@ -190,6 +194,14 @@ func (s *Server) importGitHubIssue(w http.ResponseWriter, r *http.Request, u *Us
 		(list.SyncSource.Enabled != nil && !*list.SyncSource.Enabled) {
 		w.WriteHeader(http.StatusConflict)
 		return
+	}
+	var people *githubPeople
+	if list.SyncSource.SyncPeople() && r.PostFormValue("emails") != "" {
+		people, err = s.githubPeopleFor(r, b)
+		if err != nil {
+			w.WriteHeader(http.StatusBadRequest)
+			return
+		}
 	}
 	milestone := r.PostFormValue("milestoneId")
 	if !list.SyncSource.SyncReleases() {
@@ -274,12 +286,14 @@ func (s *Server) importGitHubIssue(w http.ResponseWriter, r *http.Request, u *Us
 	}
 	if count == 1 {
 		var card struct {
-			ID          string `bson:"_id"`
-			Title       string `bson:"title"`
-			Description string `bson:"description"`
-			Scrum       bson.M `bson:"scrum"`
-			Revision    any    `bson:"scrumRevision"`
-			Last        bson.M `bson:"syncLastSource"`
+			ID          string   `bson:"_id"`
+			Title       string   `bson:"title"`
+			Description string   `bson:"description"`
+			Members     []string `bson:"members"`
+			Owned       []string `bson:"repositorySyncedMemberIds"`
+			Scrum       bson.M   `bson:"scrum"`
+			Revision    any      `bson:"scrumRevision"`
+			Last        bson.M   `bson:"syncLastSource"`
 		}
 		match["archived"] = bson.M{"$ne": true}
 		match["deletedAt"] = nil
@@ -355,6 +369,10 @@ func (s *Server) importGitHubIssue(w http.ResponseWriter, r *http.Request, u *Us
 				}
 			}
 		}
+		if people != nil && people.merge(card.Members, card.Owned, set) {
+			match["members"] = card.Members
+			match["repositorySyncedMemberIds"] = card.Owned
+		}
 		if len(set) == 0 {
 			w.WriteHeader(http.StatusNoContent)
 			return
@@ -388,6 +406,9 @@ func (s *Server) importGitHubIssue(w http.ResponseWriter, r *http.Request, u *Us
 				extra["scrum"] = withCardReleaseIds(nil, ids)
 				extra["scrumRevision"] = 1
 			}
+		}
+		if people != nil {
+			people.merge(nil, nil, extra)
 		}
 		_, err = s.AddCardWith(ctx, b, u, id, lane, title, extra)
 		if err != nil {
@@ -453,4 +474,94 @@ func (s *Server) githubRelease(r *http.Request, boardID, milestone string) ([]st
 	}
 	_, err := releases.InsertOne(r.Context(), record)
 	return []string{id}, err
+}
+
+func (summary *listSyncSummary) SyncPeople() bool {
+	return slices.Contains(summary.Fields, "repositoryPeople")
+}
+
+type githubPeople struct {
+	wanted   []string
+	complete bool
+}
+
+func (s *Server) githubPeopleFor(r *http.Request, b *Board) (*githubPeople, error) {
+	var emails []string
+	if json.Unmarshal([]byte(r.PostFormValue("emails")), &emails) != nil || emails == nil || len(emails) > 100 {
+		return nil, fmt.Errorf("invalid assignees")
+	}
+	people := &githubPeople{complete: true}
+	if len(emails) == 0 {
+		return people, nil
+	}
+	ids := []string{}
+	for _, m := range b.Members {
+		if m.IsActive {
+			ids = append(ids, m.UserID)
+		}
+	}
+	ctx := r.Context()
+	cur, err := s.db.Collection("users").Find(ctx, bson.M{"_id": bson.M{"$in": ids}},
+		options.Find().SetProjection(bson.M{"emails": 1}))
+	if err != nil {
+		return nil, err
+	}
+	var users []struct {
+		ID     string  `bson:"_id"`
+		Emails []Email `bson:"emails"`
+	}
+	if err := cur.All(ctx, &users); err != nil {
+		return nil, err
+	}
+	people.complete = len(users) == len(ids)
+	byEmail := map[string]string{}
+	for _, user := range users {
+		for _, email := range user.Emails {
+			if !email.Verified {
+				continue
+			}
+			address := strings.ToLower(strings.TrimSpace(email.Address))
+			if previous, ok := byEmail[address]; ok && previous != user.ID {
+				byEmail[address] = ""
+			} else {
+				byEmail[address] = user.ID
+			}
+		}
+	}
+	for _, email := range emails {
+		id, found := byEmail[email]
+		if email == "" || (found && id == "") {
+			people.complete = false
+			continue
+		}
+		if found && !slices.Contains(people.wanted, id) {
+			people.wanted = append(people.wanted, id)
+		}
+	}
+	return people, nil
+}
+
+// Only remove assignments this source added, and only on a complete lookup.
+func (p *githubPeople) merge(current, previous []string, set bson.M) bool {
+	members, owned := []string{}, []string{}
+	for _, id := range current {
+		if slices.Contains(previous, id) {
+			if p.complete && !slices.Contains(p.wanted, id) {
+				continue
+			}
+			owned = append(owned, id)
+		}
+		members = append(members, id)
+	}
+	for _, id := range p.wanted {
+		if !slices.Contains(members, id) {
+			members = append(members, id)
+			owned = append(owned, id)
+		}
+	}
+	if slices.Equal(current, members) && slices.Equal(previous, owned) {
+		return false
+	}
+	set["members"], set["repositorySyncedMemberIds"] = members, owned
+	return true
 }

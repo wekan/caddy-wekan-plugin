@@ -5766,6 +5766,8 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
       editor.dataset.enabled = settings.enabled;
       editor.elements.filterId.value = settings.filter || '';
       editor.elements.project.value = settings.project || '';
+      editor.dataset.people = settings.people || 'false';
+      editor.elements.people.checked = editor.dataset.people === 'true';
       editor.dataset.releases = settings.releases || 'false';
       editor.elements.releases.checked = editor.dataset.releases === 'true';
       editor.elements.enabled.checked = settings.enabled !== 'false';
@@ -5832,6 +5834,30 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     if (!Number.isFinite(calendar.getTime()) || calendar.toISOString().slice(0, 10) !== value.slice(0, 10)) return '';
     var stamp = Date.parse(value);
     return Number.isFinite(stamp) && stamp >= 0 && stamp < 253402300800000 ? String(stamp) : '';
+  }
+  async function githubAssigneeEmails(issue, profiles) {
+    if (!Array.isArray(issue.assignees)) return '';
+    var emails = [];
+    for (var user of issue.assignees) {
+      var id = user && user.id;
+      if (!Number.isSafeInteger(id) || id < 1) {
+        emails.push('');
+        continue;
+      }
+      if (!profiles.has(id)) {
+        var response = await fetch('https://api.github.com/user/' + id, {
+          credentials: 'omit', referrerPolicy: 'no-referrer', redirect: 'error'
+        });
+        if (!response.ok && response.status !== 403 && response.status !== 404) throw new Error('Profile lookup failed');
+        var profile = response.ok ? await response.json() : null;
+        var valid = profile && profile.id === id && !profile.bot && profile.type !== 'Bot' &&
+          profile.active !== false && !profile.prohibit_login && typeof profile.email === 'string';
+        var address = valid ? profile.email.trim().toLowerCase() : '';
+        profiles.set(id, /^[^\s@]+@[^\s@]+$/.test(address) ? address : '');
+      }
+      emails.push(profiles.get(id));
+    }
+    return JSON.stringify(emails);
   }
   // Each response acknowledges one issue. Keep the unacknowledged suffix
   // for retry, including an issue whose response may have been lost.
@@ -5902,6 +5928,7 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     var error = form.querySelector('[role=alert]');
     var controls = Array.from(form.querySelectorAll('input:enabled, button:enabled'));
     var label = trigger.value;
+    var profiles = new Map();
     var total = pending.length;
     controls.forEach(function (control) { control.disabled = true; });
     error.hidden = true;
@@ -5909,11 +5936,13 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
       while (pending.length && form.isConnected) {
         var issue = pending[0];
         trigger.value = (total - pending.length) + ' / ' + total + ' · #' + issue.number;
+        var emails = form.dataset.people === 'true' ? await githubAssigneeEmails(issue, profiles) : '';
+        if (!form.isConnected) return;
         var response = await fetch(form.action.replace(/github-sync$/, 'github-issue'), {
           method: 'POST', credentials: 'same-origin',
           body: new URLSearchParams(Object.assign({ list: form.dataset.list, lane: form.dataset.lane,
             revision: form.dataset.revision, project: form.dataset.project, filterId: form.dataset.filter,
-            milestoneId: issue.milestone === null ? 'none' :
+            emails: emails, milestoneId: issue.milestone === null ? 'none' :
                   (issue.milestone && Number.isSafeInteger(issue.milestone.id) ? issue.milestone.id : ''),
                 milestoneName: issue.milestone && issue.milestone.title || '',
                 milestoneState: issue.milestone && issue.milestone.state || '',
@@ -5968,6 +5997,7 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
         row.textContent = '#' + issue.number + ' ' + issue.title;
         output.appendChild(row);
         if (!form.dataset.revision || form.dataset.enabled !== 'true' || !form.elements.enabled.checked ||
+            String(form.elements.people.checked) !== form.dataset.people ||
             String(form.elements.releases.checked) !== form.dataset.releases || form.elements.project.value !== form.dataset.project ||
             form.elements.filterId.value !== form.dataset.filter || issue.state !== 'open') return;
         var add = document.createElement('input');
@@ -6003,7 +6033,7 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     fetch(form.action, {
       method: 'POST', credentials: 'same-origin',
       body: new URLSearchParams({ list: form.dataset.list, revision: form.dataset.revision,
-        project: form.elements.project.value, releases: String(form.elements.releases.checked), filterId: form.elements.filterId.value,
+        project: form.elements.project.value, releases: String(form.elements.releases.checked), people: String(form.elements.people.checked), filterId: form.elements.filterId.value,
         enabled: String(form.elements.enabled.checked) })
     }).then(function (response) {
       if (response.status !== 204) throw new Error('Could not save');
