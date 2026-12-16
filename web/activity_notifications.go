@@ -307,24 +307,37 @@ func (s *Server) deliverIntentStatus(ctx context.Context, intentID string) (stri
 	return status, err
 }
 
-// assertNotificationAccess is WeKan's assertAccess of a recipient: an active
-// user, still on the activity's board - an assigned-only member only for a
-// card assigned to them - with that kind of notification on.
-func (s *Server) assertNotificationAccess(ctx context.Context, activity map[string]any, userID, service string) error {
-	var u User
-	if !validID(userID) || s.db.Collection("users").FindOne(ctx, bson.M{"_id": eq(userID)}).Decode(&u) != nil || u.LoginDisabled {
+// notificationRecipientAccess checks whether the recipient can see an activity.
+func (s *Server) notificationRecipientAccess(ctx context.Context, activity map[string]any, userID string) error {
+	if !validID(userID) {
 		return errRecipientDenied
+	}
+	var u User
+	err := s.db.Collection("users").FindOne(ctx, bson.M{"_id": eq(userID)}).Decode(&u)
+	if errors.Is(err, mongo.ErrNoDocuments) || u.LoginDisabled {
+		return errRecipientDenied
+	}
+	if err != nil {
+		return err
 	}
 	boardID := strOf(activity["boardId"])
 	if boardID != "" {
 		var b Board
-		if s.db.Collection("boards").FindOne(ctx, bson.M{"_id": eq(boardID)}).Decode(&b) != nil || !b.MemberOf(userID) {
+		err = s.db.Collection("boards").FindOne(ctx, bson.M{"_id": eq(boardID)}).Decode(&b)
+		if errors.Is(err, mongo.ErrNoDocuments) || (err == nil && !b.MemberOf(userID)) {
 			return errRecipientDenied
+		}
+		if err != nil {
+			return err
 		}
 		var card Card
 		hasCard := false
 		if id := strOf(activity["cardId"]); id != "" {
-			hasCard = s.db.Collection("cards").FindOne(ctx, bson.M{"_id": eq(id)}).Decode(&card) == nil
+			err = s.db.Collection("cards").FindOne(ctx, bson.M{"_id": eq(id)}).Decode(&card)
+			if err != nil && !errors.Is(err, mongo.ErrNoDocuments) {
+				return err
+			}
+			hasCard = err == nil
 			if hasCard && card.BoardID != boardID {
 				return errRecipientDenied
 			}
@@ -333,7 +346,11 @@ func (s *Server) assertNotificationAccess(ctx context.Context, activity map[stri
 			var l struct {
 				BoardID string `bson:"boardId"`
 			}
-			if s.db.Collection("lists").FindOne(ctx, bson.M{"_id": eq(id)}).Decode(&l) == nil && l.BoardID != boardID {
+			err = s.db.Collection("lists").FindOne(ctx, bson.M{"_id": eq(id)}).Decode(&l)
+			if err != nil && !errors.Is(err, mongo.ErrNoDocuments) {
+				return err
+			}
+			if err == nil && l.BoardID != boardID {
 				return errRecipientDenied
 			}
 		}
@@ -341,6 +358,15 @@ func (s *Server) assertNotificationAccess(ctx context.Context, activity map[stri
 			return errRecipientDenied
 		}
 	}
+	return nil
+}
+
+// assertNotificationAccess checks the saved plan against current access and preferences.
+func (s *Server) assertNotificationAccess(ctx context.Context, activity map[string]any, userID, service string) error {
+	if err := s.notificationRecipientAccess(ctx, activity, userID); err != nil {
+		return err
+	}
+	boardID := strOf(activity["boardId"])
 	if !s.notificationsOn(ctx, service, userID, boardID) {
 		return errPreferenceChanged
 	}
@@ -374,9 +400,8 @@ func (s *Server) activityPlan(ctx context.Context, activity map[string]any, disp
 	actor, _ := dispatch.(string)
 	recipients := []any{}
 	for _, uid := range s.notificationRecipients(ctx, actor, bson.M(activity), removedCard) {
-		var recipient User
-		err := s.db.Collection("users").FindOne(ctx, bson.M{"_id": eq(uid)}).Decode(&recipient)
-		if errors.Is(err, mongo.ErrNoDocuments) || recipient.LoginDisabled {
+		err := s.notificationRecipientAccess(ctx, activity, uid)
+		if errors.Is(err, errRecipientDenied) {
 			continue
 		}
 		if err != nil {
