@@ -5769,6 +5769,8 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
       editor.dataset.enabled = settings.enabled;
       editor.elements.filterId.value = settings.filter || '';
       editor.elements.project.value = settings.project || '';
+      editor.dataset.comments = settings.comments || 'false';
+      editor.elements.syncComments.checked = editor.dataset.comments === 'true';
       editor.dataset.labels = settings.labels || 'false';
       editor.elements.syncLabels.checked = editor.dataset.labels === 'true';
       editor.dataset.status = settings.status || 'false';
@@ -6016,6 +6018,38 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     panel.appendChild(apply);
     output.prepend(panel);
   }
+  async function repositoryComments(form, number) {
+    var kind = form.elements.provider.value;
+    var project = form.dataset.project;
+    var forge = forgeOrigin(kind);
+    var gitlab = kind === 'gitlab';
+    var root = forge ? forge + '/api/v1/repos/' + project : gitlab ?
+      'https://gitlab.com/api/v4/projects/' + encodeURIComponent(project) : 'https://api.github.com/repos/' + project;
+    var url = root + '/issues/' + number + (gitlab ? '/notes?sort=asc&per_page=100' :
+      forge ? '/comments?limit=100' : '/comments?per_page=100');
+    var comments = new Map();
+    for (var page = 1; page <= 10; page++) {
+      var response = await fetch(url + '&page=' + page, {
+        credentials: 'omit', referrerPolicy: 'no-referrer', redirect: 'error'
+      });
+      if (!response.ok) throw new Error('Cannot read issue comments');
+      var rows = await response.json();
+      if (!Array.isArray(rows) || rows.length > 100) throw new Error('Invalid comments');
+      rows.forEach(function (row) {
+        if (gitlab && (row.internal || row.confidential || row.system)) return;
+        if (!Number.isSafeInteger(row.id) || row.id < 1 || typeof row.body !== 'string') throw new Error('Invalid comment');
+        var author = gitlab ? row.author && row.author.username : row.user && row.user.login;
+        var body = row.body.trim();
+        if (!body) return;
+        var stamp = Date.parse(row.created_at);
+        comments.set(row.id, { id: String(row.id), text: (author ? author + ': ' : '') + body,
+          created: stamp > 0 ? stamp : 0 });
+      });
+      if (!rows.length || (!forge && rows.length < 100)) return JSON.stringify(Array.from(comments.values()));
+    }
+    throw new Error('Incomplete comment history');
+  }
+
   async function importGitHubIssues(form, pending, trigger, choices) {
     var scope = form.dataset.private === 'true' ? trigger.closest('.js-list-sync-summary') : form;
     var old = scope.querySelector('.js-github-conflict');
@@ -6032,13 +6066,18 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
       while (pending.length && form.isConnected) {
         var issue = pending[0];
         trigger.value = (total - pending.length) + ' / ' + total + ' · #' + issue.number;
+        var comments = '';
+        if (form.dataset.comments === 'true' && (issue.state === 'open' ||
+            (issue.state === 'closed' && form.dataset.archive !== 'true'))) {
+          comments = await repositoryComments(form, issue.number);
+        }
         var emails = issue.state === 'open' && form.dataset.people === 'true' ? await repositoryAssigneeEmails(issue, profiles, form.elements.provider.value, form.dataset.private === 'true') : '';
         if (!form.isConnected) return;
         var response = await fetch(form.action.replace(/github-sync$/, 'github-issue'), {
           method: 'POST', credentials: 'same-origin',
           body: new URLSearchParams(Object.assign({ list: form.dataset.list, lane: form.dataset.lane,
             revision: form.dataset.revision, project: form.dataset.project, filterId: form.dataset.filter,
-            provider: form.elements.provider.value, emails: emails, issueLabels: issue.reviewedLabels ? JSON.stringify(issue.reviewedLabels) : '', milestoneId: issue.milestone === null ? 'none' :
+            provider: form.elements.provider.value, emails: emails, issueComments: comments, issueLabels: issue.reviewedLabels ? JSON.stringify(issue.reviewedLabels) : '', milestoneId: issue.milestone === null ? 'none' :
                   (issue.milestone && Number.isSafeInteger(issue.milestone.id) ? issue.milestone.id : ''),
                 milestoneName: issue.milestone && issue.milestone.title || '',
                 milestoneState: issue.milestone && issue.milestone.state || '',
@@ -6111,6 +6150,7 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
       }
       output.appendChild(row);
       if (!form.dataset.revision || form.dataset.enabled !== 'true' || !form.elements.enabled.checked ||
+          String(form.elements.syncComments.checked) !== form.dataset.comments ||
           String(form.elements.syncLabels.checked) !== form.dataset.labels ||
           String(form.elements.syncState.checked) !== form.dataset.status ||
           String(form.elements.archiveCards.checked) !== form.dataset.archive ||
@@ -6183,7 +6223,7 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     fetch(form.action, {
       method: 'POST', credentials: 'same-origin',
       body: new URLSearchParams({ list: form.dataset.list, revision: form.dataset.revision,
-        provider: form.elements.provider.value, project: form.elements.project.value, syncLabels: String(form.elements.syncLabels.checked), syncState: String(form.elements.syncState.checked), archiveCards: String(form.elements.archiveCards.checked), createCards: String(form.elements.createCards.checked), releases: String(form.elements.releases.checked), people: String(form.elements.people.checked), filterId: form.elements.filterId.value,
+        provider: form.elements.provider.value, project: form.elements.project.value, syncComments: String(form.elements.syncComments.checked), syncLabels: String(form.elements.syncLabels.checked), syncState: String(form.elements.syncState.checked), archiveCards: String(form.elements.archiveCards.checked), createCards: String(form.elements.createCards.checked), releases: String(form.elements.releases.checked), people: String(form.elements.people.checked), filterId: form.elements.filterId.value,
         enabled: String(form.elements.enabled.checked) })
     }).then(function (response) {
       if (response.status !== 204) throw new Error('Could not save');

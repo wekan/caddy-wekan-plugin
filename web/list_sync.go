@@ -135,7 +135,7 @@ func (s *Server) methodSetListSyncSource(r *http.Request, u *User, args []json.R
 		if strings.ContainsAny(token+username, "\x00\r\n") || (token != "" && strings.TrimSpace(token) == "") || (username != "" && token == "") {
 			return nil, invalid
 		}
-		switch s.savePublicRepository(r, u, board, id, list.Revision, provider, project, filter, strconv.FormatBool(cfg["enabled"] != false), releases, people, cfg["createCards"] != false, cfg["archiveCards"] == true, cfg["syncState"] == true, cfg["syncLabels"] == true, token, username, true) {
+		switch s.savePublicRepository(r, u, board, id, list.Revision, provider, project, filter, strconv.FormatBool(cfg["enabled"] != false), releases, people, cfg["createCards"] != false, cfg["archiveCards"] == true, cfg["syncState"] == true, cfg["syncLabels"] == true, false, token, username, true) {
 		case http.StatusNoContent:
 			return map[string]bool{"ok": true}, nil
 		case http.StatusConflict:
@@ -243,10 +243,10 @@ func (s *Server) saveGitHubSync(w http.ResponseWriter, r *http.Request, u *User)
 		w.WriteHeader(http.StatusForbidden)
 		return
 	}
-	w.WriteHeader(s.savePublicRepository(r, u, b, r.PostFormValue("list"), r.PostFormValue("revision"), r.PostFormValue("provider"), r.PostFormValue("project"), r.PostFormValue("filterId"), r.PostFormValue("enabled"), r.PostFormValue("releases") == "true", r.PostFormValue("people") == "true", r.PostFormValue("createCards") != "false", r.PostFormValue("archiveCards") == "true", r.PostFormValue("syncState") == "true", r.PostFormValue("syncLabels") == "true", "", "", false))
+	w.WriteHeader(s.savePublicRepository(r, u, b, r.PostFormValue("list"), r.PostFormValue("revision"), r.PostFormValue("provider"), r.PostFormValue("project"), r.PostFormValue("filterId"), r.PostFormValue("enabled"), r.PostFormValue("releases") == "true", r.PostFormValue("people") == "true", r.PostFormValue("createCards") != "false", r.PostFormValue("archiveCards") == "true", r.PostFormValue("syncState") == "true", r.PostFormValue("syncLabels") == "true", r.PostFormValue("syncComments") == "true", "", "", false))
 }
 
-func (s *Server) savePublicRepository(r *http.Request, u *User, b *Board, id, previous, name, targetProject, filterID, enabled string, releases, people, createCards, archiveCards, syncState, syncLabels bool, token, username string, method bool) int {
+func (s *Server) savePublicRepository(r *http.Request, u *User, b *Board, id, previous, name, targetProject, filterID, enabled string, releases, people, createCards, archiveCards, syncState, syncLabels, syncComments bool, token, username string, method bool) int {
 	ctx := r.Context()
 	project := strings.ToLower(strings.TrimSpace(targetProject))
 	provider, origin := publicProvider(name)
@@ -339,7 +339,7 @@ func (s *Server) savePublicRepository(r *http.Request, u *User, b *Board, id, pr
 	revision := randomID()
 	source := bson.M{"type": provider, "url": origin, "projectKey": project,
 		"enabled": enabled == "true", "publicRepository": token == "", "createCards": createCards,
-		"archiveCards": archiveCards, "syncState": syncState, "syncLabels": syncLabels, "fields": bson.A{"title", "description"}}
+		"archiveCards": archiveCards, "syncState": syncState, "syncLabels": syncLabels, "syncComments": syncComments, "fields": bson.A{"title", "description"}}
 	if releases {
 		source["fields"] = bson.A{"title", "description", "releases"}
 	}
@@ -593,6 +593,20 @@ func (s *Server) importGitHubIssue(w http.ResponseWriter, r *http.Request, u *Us
 		w.WriteHeader(http.StatusNoContent)
 		return
 	}
+	var comments []repositoryComment
+	var commentCard string
+	if raw := r.PostFormValue("issueComments"); list.SyncSource.SyncComments && raw != "" {
+		if len(raw) > 1<<20 || json.Unmarshal([]byte(raw), &comments) != nil || len(comments) > 1000 {
+			w.WriteHeader(http.StatusBadRequest)
+			return
+		}
+		for _, c := range comments {
+			if !githubIssueNumber.MatchString(c.ID) || strings.TrimSpace(c.Text) == "" || strings.ContainsRune(c.Text, 0) || c.Created < 0 || c.Created > 253402300799999 {
+				w.WriteHeader(http.StatusBadRequest)
+				return
+			}
+		}
+	}
 	mergeLabels := func(current, previous []string, set bson.M) (bool, error) {
 		raw := r.PostFormValue("issueLabels")
 		if !list.SyncSource.SyncLabels || raw == "" {
@@ -735,29 +749,32 @@ func (s *Server) importGitHubIssue(w http.ResponseWriter, r *http.Request, u *Us
 			match["members"] = card.Members
 			match["repositorySyncedMemberIds"] = card.Owned
 		}
-		if len(set) == 0 {
+		commentCard = card.ID
+		if len(set) == 0 && len(comments) == 0 {
 			w.WriteHeader(http.StatusNoContent)
 			return
 		}
-		set["modifiedAt"] = time.Now().UTC()
-		update := bson.M{"$set": set}
-		if card.Archived {
-			update["$unset"] = bson.M{"archivedAt": "", "syncArchivedFromSourceAt": ""}
-		}
-		if _, changed := set["scrum"]; changed {
-			update["$inc"] = bson.M{"scrumRevision": 1}
-		}
-		result, err := cards.UpdateOne(ctx, match, update)
-		if err != nil {
-			w.WriteHeader(http.StatusInternalServerError)
-			return
-		}
-		if result.MatchedCount != 1 {
-			w.WriteHeader(http.StatusConflict)
-			return
-		}
-		if card.Archived {
-			s.activity(ctx, u.ID, "restoredCard", bson.M{"boardId": b.ID, "cardId": card.ID, "listId": id, "swimlaneId": card.Lane})
+		if len(set) > 0 {
+			set["modifiedAt"] = time.Now().UTC()
+			update := bson.M{"$set": set}
+			if card.Archived {
+				update["$unset"] = bson.M{"archivedAt": "", "syncArchivedFromSourceAt": ""}
+			}
+			if _, changed := set["scrum"]; changed {
+				update["$inc"] = bson.M{"scrumRevision": 1}
+			}
+			result, err := cards.UpdateOne(ctx, match, update)
+			if err != nil {
+				w.WriteHeader(http.StatusInternalServerError)
+				return
+			}
+			if result.MatchedCount != 1 {
+				w.WriteHeader(http.StatusConflict)
+				return
+			}
+			if card.Archived {
+				s.activity(ctx, u.ID, "restoredCard", bson.M{"boardId": b.ID, "cardId": card.ID, "listId": id, "swimlaneId": card.Lane})
+			}
 		}
 	} else {
 		extra := bson.M{"description": description,
@@ -785,14 +802,56 @@ func (s *Server) importGitHubIssue(w http.ResponseWriter, r *http.Request, u *Us
 			w.WriteHeader(http.StatusConflict)
 			return
 		}
-		_, err = s.AddCardWith(ctx, b, u, id, lane, title, extra)
+		created, err := s.AddCardWith(ctx, b, u, id, lane, title, extra)
 		if err != nil {
+			w.WriteHeader(http.StatusInternalServerError)
+			return
+		}
+		commentCard = created.ID
+	}
+	for _, c := range comments {
+		if err := s.mergeRepositoryComment(ctx, b.ID, commentCard, u.ID, c); err != nil {
 			w.WriteHeader(http.StatusInternalServerError)
 			return
 		}
 	}
 	s.hub.publishFrom(b.ID, "board-changed", r.Header.Get("X-Weddy-Page"))
 	w.WriteHeader(http.StatusNoContent)
+}
+
+type repositoryComment struct {
+	ID      string `json:"id"`
+	Text    string `json:"text"`
+	Created int64  `json:"created"`
+}
+
+func (s *Server) mergeRepositoryComment(ctx context.Context, board, card, user string, c repositoryComment) error {
+	col := s.db.Collection("card_comments")
+	match := bson.M{"boardId": eq(board), "cardId": eq(card), "syncCommentId": eq(c.ID)}
+	var previous struct {
+		ID   string `bson:"_id"`
+		Text string `bson:"text"`
+	}
+	err := col.FindOne(ctx, match).Decode(&previous)
+	if err == mongo.ErrNoDocuments {
+		created := time.Now().UTC()
+		if c.Created > 0 {
+			created = time.UnixMilli(c.Created).UTC()
+		}
+		hash := sha256.Sum256([]byte(card + "\x00" + c.ID))
+		_, err = col.InsertOne(ctx, bson.M{"_id": fmt.Sprintf("%x", hash[:12]), "boardId": board, "cardId": card, "userId": user, "syncCommentId": c.ID, "text": c.Text, "createdAt": created})
+		return err
+	}
+	if err != nil || previous.Text == c.Text {
+		return err
+	}
+	match["_id"] = eq(previous.ID)
+	match["text"] = eq(previous.Text)
+	result, err := col.UpdateOne(ctx, match, bson.M{"$set": bson.M{"text": c.Text, "modifiedAt": time.Now().UTC()}})
+	if err == nil && result.MatchedCount != 1 {
+		return fmt.Errorf("comment changed")
+	}
+	return err
 }
 
 func (summary *listSyncSummary) SyncReleases() bool {
