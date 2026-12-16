@@ -1,6 +1,7 @@
 package web
 
 import (
+	"encoding/json"
 	"net/http"
 	"regexp"
 	"strings"
@@ -191,7 +192,8 @@ func (s *Server) importGitHubIssue(w http.ResponseWriter, r *http.Request, u *Us
 		return
 	}
 	description := strings.TrimSpace(body + "\n\nSource: #" + number + " https://github.com/" + project + "/issues/" + number)
-	if count > 1 {
+	review := r.PostFormValue("review")
+	if count > 1 || (review != "" && count != 1) {
 		w.WriteHeader(http.StatusConflict)
 		return
 	}
@@ -212,11 +214,18 @@ func (s *Server) importGitHubIssue(w http.ResponseWriter, r *http.Request, u *Us
 		match["_id"] = eq(card.ID)
 		local := map[string]string{"title": card.Title, "description": card.Description}
 		set := bson.M{}
+		conflicts := map[string]string{}
+		snapshot := map[string]string{"id": card.ID, "title": card.Title, "description": card.Description,
+			"incomingTitle": title, "incomingDescription": description}
 		for field, incoming := range map[string]string{"title": title, "description": description} {
 			last, known := card.Last[field].(string)
-			if !known || (local[field] != last && incoming != last && local[field] != incoming) {
+			if !known {
 				w.WriteHeader(http.StatusConflict)
 				return
+			}
+			snapshot["last"+field] = last
+			if local[field] != last && incoming != last && local[field] != incoming {
+				conflicts[field] = incoming
 			}
 			// Compare both fields again in the write to protect concurrent edits.
 			match[field] = eq(local[field])
@@ -224,6 +233,27 @@ func (s *Server) importGitHubIssue(w http.ResponseWriter, r *http.Request, u *Us
 			if incoming != last {
 				set[field] = incoming
 				set["syncLastSource."+field] = incoming
+			}
+		}
+		encoded, err := json.Marshal(snapshot)
+		if err != nil || (review != "" && review != string(encoded)) {
+			w.WriteHeader(http.StatusConflict)
+			return
+		}
+		if len(conflicts) > 0 && review == "" {
+			w.Header().Set("Content-Type", "application/json")
+			w.WriteHeader(http.StatusConflict)
+			_ = json.NewEncoder(w).Encode(map[string]any{"review": string(encoded), "local": local, "conflicts": conflicts})
+			return
+		}
+		for field := range conflicts {
+			switch r.PostFormValue(field + "Choice") {
+			case "local":
+				delete(set, field)
+			case "source":
+			default:
+				w.WriteHeader(http.StatusConflict)
+				return
 			}
 		}
 		if len(set) == 0 {

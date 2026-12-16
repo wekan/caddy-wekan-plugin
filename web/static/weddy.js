@@ -5819,13 +5819,58 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
   }
   up.on('input', '.js-github-sync input', function (event, input) {
     var form = input.form;
+    if (input.type === 'radio') return;
     if (form.previewRequest) form.previewRequest.abort();
     form.querySelector('.js-github-results').textContent = '';
     form.querySelector('[role=alert]').hidden = true;
   });
   // Each response acknowledges one issue. Keep the unacknowledged suffix
   // for retry, including an issue whose response may have been lost.
-  async function importGitHubIssues(form, pending, trigger) {
+  function reviewGitHubIssue(form, pending, trigger, data) {
+    var output = form.querySelector('.js-github-results');
+    var panel = document.createElement('div');
+    panel.className = 'js-github-conflict';
+    var choices = { review: data.review };
+    var apply = document.createElement('input');
+    apply.type = 'button';
+    apply.value = output.dataset.apply;
+    apply.disabled = true;
+    var fields = Object.keys(data.conflicts);
+    fields.forEach(function (field) {
+      var group = document.createElement('fieldset');
+      var heading = document.createElement('legend');
+      heading.textContent = output.dataset[field] + ' #' + pending[0].number;
+      group.appendChild(heading);
+      ['local', 'source'].forEach(function (side) {
+        var label = document.createElement('label');
+        var option = document.createElement('input');
+        option.type = 'radio';
+        option.name = field + 'Choice';
+        option.value = side;
+        option.addEventListener('change', function () {
+          choices[option.name] = side;
+          apply.disabled = !fields.every(function (key) { return choices[key + 'Choice']; });
+        });
+        label.append(option, output.dataset[side]);
+        var value = document.createElement('pre');
+        value.style.whiteSpace = 'pre-wrap';
+        value.textContent = side === 'local' ? data.local[field] : data.conflicts[field];
+        label.appendChild(value);
+        group.appendChild(label);
+      });
+      panel.appendChild(group);
+    });
+    apply.addEventListener('click', function () {
+      panel.remove();
+      importGitHubIssues(form, pending, trigger, choices);
+    });
+    panel.appendChild(apply);
+    output.prepend(panel);
+  }
+  async function importGitHubIssues(form, pending, trigger, choices) {
+    var old = form.querySelector('.js-github-conflict');
+    if (old) old.remove();
+    var conflict;
     var error = form.querySelector('[role=alert]');
     var controls = Array.from(form.querySelectorAll('input:enabled, button:enabled'));
     var label = trigger.value;
@@ -5838,11 +5883,15 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
         trigger.value = (total - pending.length) + ' / ' + total + ' · #' + issue.number;
         var response = await fetch(form.action.replace(/github-sync$/, 'github-issue'), {
           method: 'POST', credentials: 'same-origin',
-          body: new URLSearchParams({ list: form.dataset.list, lane: form.dataset.lane,
+          body: new URLSearchParams(Object.assign({ list: form.dataset.list, lane: form.dataset.lane,
             revision: form.dataset.revision, project: form.dataset.project, filterId: form.dataset.filter,
-            number: issue.number, title: issue.title, body: issue.body || '' })
+            number: issue.number, title: issue.title, body: issue.body || '' }, choices))
         });
+        if (response.status === 409 && (response.headers.get('content-type') || '').includes('application/json')) {
+          conflict = await response.json();
+        }
         if (response.status !== 204) throw new Error('Import failed');
+        choices = null;
         pending.shift();
       }
       if (form.isConnected) window.location.reload();
@@ -5853,6 +5902,7 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
       error.textContent = error.dataset.message || error.textContent;
       error.dataset.message = error.textContent;
       error.textContent += ' · #' + pending[0].number;
+      if (conflict && conflict.review) reviewGitHubIssue(form, pending, trigger, conflict);
       error.hidden = false;
     }
   }
