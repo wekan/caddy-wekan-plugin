@@ -29,6 +29,7 @@ func (s *Server) registerChecklistWrites(m *http.ServeMux) {
 	m.HandleFunc("POST /b/{board}/cards/{card}/checklists/{checklist}/items", s.page(s.addChecklistItemPage))
 	m.HandleFunc("POST /b/{board}/cards/{card}/checklists/{checklist}/items/{item}/toggle", s.page(s.toggleChecklistItemPage))
 	m.HandleFunc("POST /b/{board}/cards/{card}/checklists/{checklist}/delete", s.page(s.deleteChecklistPage))
+	m.HandleFunc("POST /b/{board}/cards/{card}/checklists/{checklist}/reset-interval", s.page(s.checklistResetIntervalPage))
 	m.HandleFunc("POST /b/{board}/cards/{card}/checklists/{checklist}/visibility", s.page(s.checklistVisibilityPage))
 	m.HandleFunc("POST /b/{board}/cards/{card}/checklists/{checklist}/title", s.page(s.renameChecklistPage))
 	m.HandleFunc("POST /b/{board}/cards/{card}/checklists/{checklist}/items/{item}/title", s.page(s.checklistItemTitlePage))
@@ -748,4 +749,35 @@ func (s *Server) boardAllows(ctx context.Context, boardID, field string) bool {
 		return true
 	}
 	return d[field] != false
+}
+
+func validChecklistResetInterval(interval string) bool {
+	switch interval {
+	case "none", "daily", "weekly", "monthly":
+		return true
+	}
+	return false
+}
+
+func (s *Server) checklistResetIntervalPage(w http.ResponseWriter, r *http.Request, u *User) {
+	board, card, checklist, ok := s.checklistTarget(w, r, u, true)
+	if !ok {
+		return
+	}
+	if !board.WritableIn(r.Context(), s, u, "write", card) {
+		http.Error(w, "your role on this board cannot change it", http.StatusForbidden)
+		return
+	}
+	interval := r.PostFormValue("resetInterval")
+	if !validChecklistResetInterval(interval) {
+		http.Error(w, "invalid checklist reset interval", http.StatusBadRequest)
+		return
+	}
+	filter := bson.M{"_id": eq(docString(checklist, "_id")), "cardId": eq(card.ID), "resetInterval": bson.M{"$ne": interval}}
+	update := bson.M{"$set": bson.M{"resetInterval": interval, "modifiedAt": time.Now().UTC()}}
+	if _, err := s.db.Collection("checklists").UpdateOne(r.Context(), filter, update); err != nil {
+		http.Error(w, err.Error(), http.StatusInternalServerError)
+		return
+	}
+	s.backToCard(w, r, board, card)
 }

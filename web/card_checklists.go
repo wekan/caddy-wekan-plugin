@@ -26,7 +26,7 @@ type cardChecklistItem struct {
 
 type cardChecklist struct {
 	HideChecked, HideAll, ShowAtMinicard bool
-	ID, Title                            string
+	ID, Title, ResetInterval             string
 	Percent, FinishedCount, ItemCount    int
 	Items                                []cardChecklistItem
 	Due                                  dueDate
@@ -83,6 +83,10 @@ func (s *Server) cardChecklists(ctx context.Context, cardID string) []cardCheckl
 	out := make([]cardChecklist, 0, len(lists))
 	for _, cl := range lists {
 		c := cardChecklist{ID: docString(cl, "_id"), Title: docString(cl, "title"), Due: dueDateOf(cl["dueAt"])}
+		c.ResetInterval = docString(cl, "resetInterval")
+		if !validChecklistResetInterval(c.ResetInterval) {
+			c.ResetInterval = "none"
+		}
 		hideChecked, _ := cl["hideCheckedChecklistItems"].(bool)
 		hideAll, _ := cl["hideAllChecklistItems"].(bool)
 		c.HideChecked, c.HideAll = hideChecked, hideAll

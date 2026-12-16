@@ -41,6 +41,11 @@ if or .Checklists .CanModifyCard
               button(type="submit", name="hideCheckedChecklistItems", value="{{not .HideChecked}}", aria-pressed="{{.HideChecked}}") {{t $.L "hideCheckedChecklistItems"}}
               button(type="submit", name="hideAllChecklistItems", value="{{not .HideAll}}", aria-pressed="{{.HideAll}}") {{t $.L "hideAllChecklistItems"}}
               button(type="submit", name="showChecklistAtMinicard", value="{{not .ShowAtMinicard}}", aria-pressed="{{.ShowAtMinicard}}") {{t $.L "showChecklistAtMinicard"}}
+            form.js-checklist-reset-interval(method="post", action="/b/{{$.Board.ID}}/cards/{{$.Card.ID}}/checklists/{{.ID}}/reset-interval", up-submit, up-target=".board-wrapper", aria-label="{{t $.L `checklist-reset-interval`}}")
+              button(type="submit", name="resetInterval", value="none", aria-pressed="{{eq .ResetInterval `none`}}") {{t $.L "checklist-reset-interval-none"}}
+              button(type="submit", name="resetInterval", value="daily", aria-pressed="{{eq .ResetInterval `daily`}}") {{t $.L "checklist-reset-interval-daily"}}
+              button(type="submit", name="resetInterval", value="weekly", aria-pressed="{{eq .ResetInterval `weekly`}}") {{t $.L "checklist-reset-interval-weekly"}}
+              button(type="submit", name="resetInterval", value="monthly", aria-pressed="{{eq .ResetInterval `monthly`}}") {{t $.L "checklist-reset-interval-monthly"}}
             form.js-edit-checklist-title.js-inlined-form.is-hidden(method="post", action="/b/{{$.Board.ID}}/cards/{{$.Card.ID}}/checklists/{{.ID}}/title", up-submit, up-target=".board-wrapper")
               //- Its fields are on the page only while it is open (WeKan's inlinedForm).
               template.js-inlined-form-body

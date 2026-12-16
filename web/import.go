@@ -836,10 +836,9 @@ func (s *Server) apiCopyBoard(w http.ResponseWriter, r *http.Request, u *User) {
 }
 
 func importChecklistReset(doc map[string]any, interval string, now time.Time) {
-	switch interval {
-	case "none", "daily", "weekly", "monthly":
+	if validChecklistResetInterval(interval) {
 		doc["resetInterval"], doc["lastResetAt"] = interval, now
-	default:
+	} else {
 		delete(doc, "resetInterval")
 		delete(doc, "lastResetAt")
 	}
