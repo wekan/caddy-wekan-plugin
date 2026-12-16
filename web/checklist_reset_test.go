@@ -26,6 +26,9 @@ func TestChecklistResetDeadline(t *testing.T) {
 func TestScanChecklistResets(t *testing.T) {
 	w := newTestWeKan(t)
 	ctx := context.Background()
+	const boardID = "scheduled-board"
+	events := w.s.hub.subscribe(boardID)
+	defer w.s.hub.unsubscribe(boardID, events)
 	now := time.Date(2027, time.March, 3, 12, 0, 0, 0, time.UTC)
 	fixtures := []struct {
 		id, interval string
@@ -39,7 +42,7 @@ func TestScanChecklistResets(t *testing.T) {
 	}
 	for _, fixture := range fixtures {
 		if _, err := w.db.Collection("checklists").InsertOne(ctx, bson.M{
-			"_id": fixture.id, "resetInterval": fixture.interval, "createdAt": fixture.created,
+			"_id": fixture.id, "boardId": boardID, "resetInterval": fixture.interval, "createdAt": fixture.created,
 		}); err != nil {
 			t.Fatal(err)
 		}
@@ -50,6 +53,19 @@ func TestScanChecklistResets(t *testing.T) {
 		}
 	}
 	w.s.scanChecklistResets(ctx, now)
+	select {
+	case event := <-events:
+		if event != "board-changed" {
+			t.Fatalf("unexpected live event %q", event)
+		}
+	default:
+		t.Fatal("scheduled checklist reset did not publish a board change")
+	}
+	select {
+	case event := <-events:
+		t.Fatalf("duplicate live event %q", event)
+	default:
+	}
 	for _, fixture := range fixtures {
 		var item struct {
 			IsFinished bool `bson:"isFinished"`

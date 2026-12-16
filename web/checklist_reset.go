@@ -33,8 +33,16 @@ func (s *Server) scanChecklistResets(ctx context.Context, now time.Time) {
 		return
 	}
 	defer cursor.Close(ctx)
+	changedBoards := map[string]bool{}
+	defer func() {
+		for boardID := range changedBoards {
+			s.hub.publish(boardID, "board-changed")
+		}
+	}()
 	for cursor.Next(ctx) {
 		var checklist struct {
+			BoardID     string    `bson:"boardId"`
+			CardID      string    `bson:"cardId"`
 			ID          string    `bson:"_id"`
 			Interval    string    `bson:"resetInterval"`
 			LastResetAt time.Time `bson:"lastResetAt"`
@@ -62,8 +70,18 @@ func (s *Server) scanChecklistResets(ctx context.Context, now time.Time) {
 		}
 		// Unchecking is idempotent. Stamp only after the items are written so a
 		// failed or interrupted pass can retry on the next scan.
-		_, err := items.UpdateMany(ctx, bson.M{"checklistId": eq(checklist.ID), "isFinished": true},
+		updated, err := items.UpdateMany(ctx, bson.M{"checklistId": eq(checklist.ID), "isFinished": true},
 			bson.M{"$set": bson.M{"isFinished": false}})
+		if err == nil && updated.ModifiedCount != 0 {
+			boardID := checklist.BoardID
+			if boardID == "" && checklist.CardID != "" {
+				card := s.findDoc(ctx, "cards", bson.M{"_id": eq(checklist.CardID)})
+				boardID = docString(card, "boardId")
+			}
+			if boardID != "" {
+				changedBoards[boardID] = true
+			}
+		}
 		if err == nil {
 			_, err = lists.UpdateOne(ctx, scope, bson.M{"$set": bson.M{"lastResetAt": now}})
 		}
