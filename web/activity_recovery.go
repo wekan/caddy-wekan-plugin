@@ -13,6 +13,7 @@ import (
 	"time"
 
 	"go.mongodb.org/mongo-driver/v2/bson"
+	"go.mongodb.org/mongo-driver/v2/mongo"
 	"go.mongodb.org/mongo-driver/v2/mongo/options"
 )
 
@@ -86,8 +87,12 @@ func (s *Server) readActivityControl(ctx context.Context, intentID string) (acti
 		return activityControl{}, errControlInvalid
 	}
 	var raw bson.M
-	if err := s.db.Collection("activityNotificationControls").FindOne(ctx, bson.M{"_id": eq(intentID)}).Decode(&raw); err != nil {
+	err := s.db.Collection("activityNotificationControls").FindOne(ctx, bson.M{"_id": eq(intentID)}).Decode(&raw)
+	if errors.Is(err, mongo.ErrNoDocuments) {
 		return activityControl{}, nil
+	}
+	if err != nil {
+		return activityControl{}, err
 	}
 	row := plain(raw).(map[string]any)
 	want := map[string]bool{"_id": true, "actorId": true, "changedAt": true, "paused": true, "requestId": true, "revision": true}

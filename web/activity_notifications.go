@@ -227,8 +227,12 @@ func (s *Server) deliverIntentStatus(ctx context.Context, intentID string) (stri
 	status := "skipped"
 	err := s.withActivityLease(ctx, intentID, func() error {
 		var row bson.M
-		if s.db.Collection("activityNotificationIntents").FindOne(ctx, bson.M{"_id": eq(intentID)}).Decode(&row) != nil {
+		err := s.db.Collection("activityNotificationIntents").FindOne(ctx, bson.M{"_id": eq(intentID)}).Decode(&row)
+		if errors.Is(err, mongo.ErrNoDocuments) {
 			return nil
+		}
+		if err != nil {
+			return err
 		}
 		intent := plain(row).(map[string]any)
 		if intent["state"] == "cancelled" {
@@ -249,8 +253,12 @@ func (s *Server) deliverIntentStatus(ctx context.Context, intentID string) (stri
 			return errIntentInvalid
 		}
 		var stored bson.M
-		if s.db.Collection("activities").FindOne(ctx, bson.M{"_id": eq(activityID)}).Decode(&stored) != nil {
+		err = s.db.Collection("activities").FindOne(ctx, bson.M{"_id": eq(activityID)}).Decode(&stored)
+		if errors.Is(err, mongo.ErrNoDocuments) {
 			return errOrphanActivity // never recreated: it may have been deleted
+		}
+		if err != nil {
+			return err
 		}
 		activity := plain(stored).(map[string]any)
 		if canonical(activity) != canonical(snapshot) {
@@ -260,7 +268,7 @@ func (s *Server) deliverIntentStatus(ctx context.Context, intentID string) (stri
 			DisableActivities    bool `bson:"disableActivities"`
 			DisableNotifications bool `bson:"disableNotifications"`
 		}
-		err := s.db.Collection("settings").FindOne(ctx, bson.M{}).Decode(&settings)
+		err = s.db.Collection("settings").FindOne(ctx, bson.M{}).Decode(&settings)
 		if err != nil && !errors.Is(err, mongo.ErrNoDocuments) {
 			return err
 		}
