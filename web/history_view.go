@@ -340,11 +340,42 @@ func historySummary(lang, dateFormat string, row, content map[string]any) string
 					}
 				}
 			}
-			if kind == "card" || kind == "list" || kind == "swimlane" {
+			if kind == "board" || kind == "card" || kind == "list" || kind == "swimlane" {
 				// Read both snapshots so later board edits cannot change the summary.
 				value := func(snapshot map[string]any, field string) string {
 					meta, _ := snapshot["scrum"].(map[string]any)
+					if key, ok := strings.CutPrefix(field, "visibility."); ok {
+						meta, _ = meta["visibility"].(map[string]any)
+						field = key
+					}
+					if b, ok := meta[field].(bool); ok {
+						if b {
+							return tr(lang, "yes")
+						}
+						return tr(lang, "no")
+					}
 					switch field {
+					case "estimateSource":
+						switch docString(meta, field) {
+						case "poker":
+							return tr(lang, "scrum-source-poker")
+						case "customField":
+							return tr(lang, "scrum-source-customField")
+						}
+					case "completionPolicy":
+						switch docString(meta, field) {
+						case "doneLists":
+							return tr(lang, "scrum-policy-doneLists")
+						case "dueComplete":
+							return tr(lang, "scrum-policy-dueComplete")
+						}
+					case "workingDays":
+						days, _ := meta[field].([]any)
+						var out []string
+						for _, d := range days {
+							out = append(out, scrumNum(d))
+						}
+						return strings.Join(out, ", ")
 					case "category":
 						switch docString(meta, field) {
 						case "backlog":
@@ -358,9 +389,9 @@ func historySummary(lang, dateFormat string, row, content map[string]any) string
 						}
 					case "releaseIds":
 						return strings.Join(cardReleaseIds(meta), ", ")
-					case "pastSprintIds":
+					case "pastSprintIds", "developerIds":
 						return strings.Join(stringsOf(meta[field]), ", ")
-					case "backlogRank":
+					case "backlogRank", "standupMinutes":
 						if meta[field] != nil {
 							return scrumNum(meta[field])
 						}
@@ -372,6 +403,46 @@ func historySummary(lang, dateFormat string, row, content map[string]any) string
 					appendValues(label, value(prev, field), value(doc, field))
 				}
 				switch kind {
+				case "board":
+					boardField := func(field, label string) {
+						old, current := value(prev, field), value(doc, field)
+						if prev != nil && old != current {
+							bits = append(bits, label+": "+orDefault(old, "—")+" → "+orDefault(current, "—"))
+						} else if prev == nil && current != "" {
+							bits = append(bits, label+": "+current)
+						}
+					}
+					boardField("enabled", tr(lang, "scrum-enabled"))
+					boardField("productGoal", tr(lang, "scrum-product-goal"))
+					boardField("definitionOfDone", tr(lang, "scrum-definition-of-done"))
+					boardField("definitionOfReady", tr(lang, "scrum-definition-of-ready"))
+					boardField("estimateSource", tr(lang, "scrum-estimate-source"))
+					boardField("estimateCustomFieldId", tr(lang, "custom-fields"))
+					boardField("estimateUnit", tr(lang, "scrum-estimate-unit"))
+					boardField("completionPolicy", tr(lang, "scrum-completion-policy"))
+					boardField("productOwnerId", tr(lang, "scrum-product-owner"))
+					boardField("scrumMasterId", tr(lang, "scrum-master"))
+					boardField("developerIds", tr(lang, "scrum-developers"))
+					boardField("workingDays", tr(lang, "scrum-working-days"))
+					boardField("standupTimer", tr(lang, "feature-standup-timer"))
+					boardField("standupMinutes", tr(lang, "standup-minutes"))
+					boardField("retrospectiveBoard", tr(lang, "retrospective-board"))
+					boardField("visibility.cardSprint", tr(lang, "visibility")+" / "+tr(lang, "card")+" / "+tr(lang, "scrum-sprint"))
+					boardField("visibility.cardPastSprints", tr(lang, "visibility")+" / "+tr(lang, "card")+" / "+tr(lang, "scrum-past-sprints"))
+					boardField("visibility.cardRelease", tr(lang, "visibility")+" / "+tr(lang, "card")+" / "+tr(lang, "scrum-release"))
+					boardField("visibility.cardIssueType", tr(lang, "visibility")+" / "+tr(lang, "card")+" / "+tr(lang, "scrum-issue-type"))
+					boardField("visibility.cardAcceptanceCriteria", tr(lang, "visibility")+" / "+tr(lang, "card")+" / "+tr(lang, "scrum-acceptance-criteria"))
+					boardField("visibility.cardBacklogRank", tr(lang, "visibility")+" / "+tr(lang, "card")+" / "+tr(lang, "scrum-backlog-rank"))
+					boardField("visibility.listCategory", tr(lang, "visibility")+" / "+tr(lang, "list")+" / "+tr(lang, "scrum-list-category"))
+					boardField("visibility.swimlaneSprint", tr(lang, "visibility")+" / "+tr(lang, "swimlane")+" / "+tr(lang, "scrum-sprint"))
+					boardField("visibility.swimlaneRelease", tr(lang, "visibility")+" / "+tr(lang, "swimlane")+" / "+tr(lang, "scrum-release"))
+					boardField("visibility.swimlanePurpose", tr(lang, "visibility")+" / "+tr(lang, "swimlane")+" / "+tr(lang, "scrum-swimlane-purpose"))
+					boardField("visibility.minicardSprint", tr(lang, "visibility")+" / "+tr(lang, "minicard-settings")+" / "+tr(lang, "scrum-sprint"))
+					boardField("visibility.minicardPastSprints", tr(lang, "visibility")+" / "+tr(lang, "minicard-settings")+" / "+tr(lang, "scrum-past-sprints"))
+					boardField("visibility.minicardRelease", tr(lang, "visibility")+" / "+tr(lang, "minicard-settings")+" / "+tr(lang, "scrum-release"))
+					boardField("visibility.minicardIssueType", tr(lang, "visibility")+" / "+tr(lang, "minicard-settings")+" / "+tr(lang, "scrum-issue-type"))
+					boardField("visibility.minicardAcceptanceCriteria", tr(lang, "visibility")+" / "+tr(lang, "minicard-settings")+" / "+tr(lang, "scrum-acceptance-criteria"))
+					boardField("visibility.minicardBacklogRank", tr(lang, "visibility")+" / "+tr(lang, "minicard-settings")+" / "+tr(lang, "scrum-backlog-rank"))
 				case "list":
 					appendMetadata("category", msg("scrum-list-category"))
 				case "swimlane":
