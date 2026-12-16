@@ -160,8 +160,8 @@ func (s *Server) importGeneral(ctx context.Context, u *User, doc any, source str
 				}
 				description := strOf(jsGet(task, "description"))
 				var kept []string
-				for _, line := range strings.Split(description, "\n") {
-					if !planning.readLine(strings.TrimSuffix(line, "\r"), &task) {
+				for _, line := range jsLines(description) {
+					if !planning.readLine(line, &task) {
 						kept = append(kept, line)
 					}
 				}
