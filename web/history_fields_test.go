@@ -148,6 +148,7 @@ func TestCardEditUndo(t *testing.T) {
 // history, or it is one of these, each with why. A new direct write fails
 // until it goes through cardsUpdateOne or is listed here with its reason.
 var unrecordedCardWrites = map[string]string{
+	"board_objects_move.go:methodMoveBoardObjects":         "records the final position after positioning the whole group with recordFieldChanges",
 	"history_undo.go:replayVotingField":                    "replays only the saved question or estimate",
 	"history_undo.go:replayCardCover":                      "replays the recorded card cover change",
 	"history_undo.go:replayAttachmentChange":               "unsets the cover when History hides the attachment",

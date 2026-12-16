@@ -340,11 +340,13 @@ func TestImportPeopleChooser(t *testing.T) {
 	body(t, w.signIn(t, c, "ann", "pw"))
 	page := getBody(t, c, w.srv.URL+"/import/clickup")
 	for _, mode := range []string{"map", "placeholder", "me"} {
-		if !strings.Contains(page, `data-mode="`+mode+`"`) {
-			t.Errorf("the page offers %s", mode)
+		_, rest, found := strings.Cut(page, `data-mode="`+mode+`"`)
+		option, _, closed := strings.Cut(rest, "</a>")
+		if !found || !closed || strings.Contains(option, "is-checked") != (mode == "map") {
+			t.Errorf("unexpected selection for import mode %s", mode)
 		}
 	}
-	if !strings.Contains(page, `name="membersMode" value="map"`) || strings.Count(page, "is-checked") != 1 {
+	if !strings.Contains(page, `name="membersMode" value="map"`) {
 		t.Error("map is the one chosen, as on WeKan's page")
 	}
 	csv := func(person string) string { return "Task Name,Status,Assignees\nPeople card,to do,[" + person + "]\n" }

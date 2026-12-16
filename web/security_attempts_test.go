@@ -279,6 +279,9 @@ func TestNoUnguardedMapKeyPath(t *testing.T) {
 		"import_attachments.go":        "import.<source>.attachment: a Problems source, not a database path",
 	}
 	guarded := map[string]map[string]string{
+		"admin_appearance.go": {
+			`field := "commentEditorHints." + tag`: `if !validCommentHintLanguage(tag)`,
+		},
 		"attachment_objects.go": {
 			`"versions.original.meta." + provider + "FileId"`: `if !isObjectStorage(original.Storage)`,
 		},
