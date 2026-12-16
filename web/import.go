@@ -578,6 +578,7 @@ func (s *Server) importBoardWith(r *http.Request, u *User, export map[string]any
 			continue
 		}
 		cl["_id"], cl["cardId"] = checklists.fresh(str(cl, "_id")), card
+		importChecklistReset(cl, str(cl, "resetInterval"), now)
 		if _, has := cl["boardId"]; has {
 			cl["boardId"] = boardID
 		}
@@ -832,4 +833,14 @@ func (s *Server) apiCopyBoard(w http.ResponseWriter, r *http.Request, u *User) {
 		return
 	}
 	writeJSON(w, http.StatusOK, id)
+}
+
+func importChecklistReset(doc map[string]any, interval string, now time.Time) {
+	switch interval {
+	case "none", "daily", "weekly", "monthly":
+		doc["resetInterval"], doc["lastResetAt"] = interval, now
+	default:
+		delete(doc, "resetInterval")
+		delete(doc, "lastResetAt")
+	}
 }
