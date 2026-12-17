@@ -17,6 +17,7 @@ func init() {
 }
 
 var (
+	todoLink           = regexp.MustCompile(`^wekan-(id|parent):([1-9][0-9]*)$|^wekan-link:([1-9][0-9]*),([a-z-]+)$`)
 	todoDate           = regexp.MustCompile(`^\d{4}-\d{2}-\d{2}$`)
 	todoPriority       = regexp.MustCompile(`^\(([A-Z])\)$`)
 	todoProject        = jsRegexp(`^\+(\S+)$`)
@@ -80,7 +81,7 @@ func parseTodoTxt(text string) (jsObject, error) {
 		tags := []any{}
 		meta := map[string]string{}
 		var releaseNames, assigned, notes []string
-		var checks, comments []any
+		var checks, comments, links []any
 		var check jsObject
 		itemIndex := -1
 		var title []string
@@ -89,6 +90,12 @@ func parseTodoTxt(text string) (jsObject, error) {
 				tags = append(tags, unspace(m[1]))
 			} else if m := todoContext.FindStringSubmatch(w); m != nil {
 				tags = append(tags, "@"+unspace(m[1]))
+			} else if link := todoLink.FindStringSubmatch(w); link != nil {
+				if link[1] == "" {
+					links = append(links, jsObject{{"ref", link[3]}, {"type", link[4]}})
+				} else {
+					meta["wekan-"+link[1]] = link[2]
+				}
 			} else if m := todoPair.FindStringSubmatch(w); m != nil && (m[1] == "wekan-comment" || (len(comments) > 0 && (m[1] == "wekan-reply" || m[1] == "wekan-author" || m[1] == "wekan-posted"))) {
 				value := jsTrim(todoSprintUnescape.Replace(todoFieldUnescape.Replace(unspace(m[2]))))
 				if m[1] == "wekan-comment" {
@@ -173,6 +180,15 @@ func parseTodoTxt(text string) (jsObject, error) {
 		}
 		t.set("title", name)
 		t.set("description", strings.Join(notes, "\n"))
+		if ref := meta["wekan-id"]; ref != "" {
+			t.set("ref", ref)
+		}
+		if parent := meta["wekan-parent"]; parent != "" {
+			t.set("parent_ref", parent)
+		}
+		if len(links) > 0 {
+			t.set("dependencies", links)
+		}
 		if len(comments) > 0 {
 			t.set("comments", comments)
 		}

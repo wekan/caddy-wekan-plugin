@@ -1198,6 +1198,14 @@ func formatTodoTxt(d extBoard, want exportWant) string {
 	}
 	// JavaScript's trim() and \s, Unicode's spaces with them (jsTrim, jsCollapse).
 	respace := func(v string) string { return jsCollapse(jsTrim(v), "_") }
+	refs := map[string]string{}
+	if want["subtasks"] || want["dependencies"] {
+		for n, item := range d.Items {
+			if item.CardID != "" {
+				refs[item.CardID] = strconv.Itoa(n + 1)
+			}
+		}
+	}
 	var lines []string
 	for _, i := range d.Items {
 		done := isClosedList(i.ListTitle)
@@ -1259,6 +1267,23 @@ func formatTodoTxt(d extBoard, want exportWant) string {
 		}
 		if want["description"] && i.Description != "" {
 			tail = append(tail, "wekan-description:"+noteValue(i.Description))
+		}
+		if ref := refs[i.CardID]; ref != "" {
+			tail = append(tail, "wekan-id:"+ref)
+			if parent := refs[i.ParentCardID]; want["subtasks"] && parent != "" && parent != ref {
+				tail = append(tail, "wekan-parent:"+parent)
+			}
+			if want["dependencies"] {
+				for _, dep := range i.Dependencies {
+					if target := refs[dep.CardID]; target != "" && target != ref {
+						kind := dep.Type
+						if !contains(importDependencyTypes, kind) {
+							kind = "related-to"
+						}
+						tail = append(tail, "wekan-link:"+target+","+kind)
+					}
+				}
+			}
 		}
 		if want["comments"] {
 			// Number comments within each card so replies need no database IDs.
