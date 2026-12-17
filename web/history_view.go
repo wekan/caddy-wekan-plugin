@@ -739,7 +739,34 @@ func historySummaryWithNames(lang, dateFormat string, row, content map[string]an
 			previous = "—"
 		}
 		if previous != "" && previous != current {
-			return previous + " → " + current
+			current = previous + " → " + current
+		}
+		// Full WeKan snapshots can include ballots. Read only the explicit
+		// policy flags shared by both sides, never a voter or a ballot count.
+		if docString(before, "field") == field && row["newContent"] != nil {
+			old, _ := before["value"].(map[string]any)
+			next, _ := content["value"].(map[string]any)
+			appendFlag := func(key, label string) {
+				a, hasA := old[key].(bool)
+				b, hasB := next[key].(bool)
+				if !hasA || !hasB || a == b {
+					return
+				}
+				from, to := tr(lang, "no"), tr(lang, "yes")
+				if a {
+					from, to = to, from
+				}
+				change := tr(lang, label) + " — " + from + " → " + to
+				if current == "—" {
+					current = change
+				} else {
+					current += " · " + change
+				}
+			}
+			if field == "vote" {
+				appendFlag("public", "vote-public")
+			}
+			appendFlag("allowNonBoardMembers", "allowNonBoardMembers")
 		}
 		return current
 	}
