@@ -166,10 +166,10 @@ func historyReferenceSummary(row, content map[string]any, nameOf func(map[string
 
 // historySummary is summarise: the row's content as one line of text.
 func historySummary(lang, dateFormat string, row, content map[string]any) string {
-	return historySummaryWithMembers(lang, dateFormat, row, content, func(id string) string { return id })
+	return historySummaryWithNames(lang, dateFormat, row, content, func(id string) string { return id }, func(_, id string) string { return id })
 }
 
-func historySummaryWithMembers(lang, dateFormat string, row, content map[string]any, memberName func(string) string) string {
+func historySummaryWithNames(lang, dateFormat string, row, content map[string]any, memberName func(string) string, planningName func(string, string) string) string {
 	if content == nil {
 		return ""
 	}
@@ -467,7 +467,15 @@ func historySummaryWithMembers(lang, dateFormat string, row, content map[string]
 							return tr(lang, "scrum-category-done")
 						}
 					case "releaseIds":
-						return strings.Join(cardReleaseIds(meta), ", ")
+						var names []string
+						for _, id := range cardReleaseIds(meta) {
+							names = append(names, planningName("scrumReleases", id))
+						}
+						return strings.Join(names, ", ")
+					case "releaseId":
+						return planningName("scrumReleases", docString(meta, field))
+					case "sprintId":
+						return planningName("scrumSprints", docString(meta, field))
 					case "productOwnerId", "scrumMasterId":
 						return memberName(docString(meta, field))
 					case "developerIds":
@@ -477,7 +485,11 @@ func historySummaryWithMembers(lang, dateFormat string, row, content map[string]
 						}
 						return strings.Join(names, ", ")
 					case "pastSprintIds":
-						return strings.Join(stringsOf(meta[field]), ", ")
+						var names []string
+						for _, id := range stringsOf(meta[field]) {
+							names = append(names, planningName("scrumSprints", id))
+						}
+						return strings.Join(names, ", ")
 					case "backlogRank", "standupMinutes":
 						if meta[field] != nil {
 							return scrumNum(meta[field])
@@ -981,6 +993,7 @@ func (s *Server) renderHistory(w http.ResponseWriter, r *http.Request, u *User, 
 	}
 	dateFormat := boardDateFormat(u, dateBoard, s.siteDateFormat(r.Context()))
 	userNames := map[string]string{}
+	planningNames := map[[3]string]string{}
 	dependencyTitles := map[[2]string]string{}
 	for _, row := range res["rows"].([]map[string]any) {
 		id, changeType := docString(row, "_id"), docString(row, "changeType")
@@ -1009,7 +1022,21 @@ func (s *Server) renderHistory(w http.ResponseWriter, r *http.Request, u *User, 
 			userNames[id] = name
 			return name
 		}
-		summary := historySummaryWithMembers(lang, dateFormat, row, content, memberName)
+		planningName := func(collection, id string) string {
+			boardID := docString(row, "boardId")
+			if id == "" || boardID == "" || boardOf(boardID) == nil {
+				return id
+			}
+			key := [3]string{boardID, collection, id}
+			if name, ok := planningNames[key]; ok {
+				return name
+			}
+			record := s.findDoc(r.Context(), collection, bson.M{"_id": eq(id), "boardId": eq(boardID)})
+			name := orDefault(docString(record, "name"), id)
+			planningNames[key] = name
+			return name
+		}
+		summary := historySummaryWithNames(lang, dateFormat, row, content, memberName, planningName)
 		if docString(row, "entityType") == "card" {
 			field := docString(content, "field")
 			switch field {
