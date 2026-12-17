@@ -2,6 +2,7 @@ package web
 
 import (
 	"context"
+	"encoding/json"
 	"net/http"
 	"regexp"
 	"slices"
@@ -972,8 +973,20 @@ func planningLines(d extBoard, sprintSuffix, releaseSuffix string) func(extItem)
 	}
 }
 
+func markdownPeople(i extItem, include bool) []string {
+	if !include {
+		return nil
+	}
+	names := uniqStrings(people(i))
+	if len(names) == 0 {
+		return nil
+	}
+	data, _ := json.Marshal(names)
+	return []string{"<!-- wekan:assignees " + strings.ReplaceAll(string(data), "-", "\\u002d") + " -->"}
+}
+
 // formatMarkdownKanban is markdownKanbanFormat.js.
-func formatMarkdownKanban(d extBoard) string {
+func formatMarkdownKanban(d extBoard, includePeople bool) string {
 	planning := exportTextPlanning(d)
 	title := d.Board.Title
 	if title == "" {
@@ -1018,7 +1031,7 @@ func formatMarkdownKanban(d extBoard) string {
 					lines = append(lines, "  "+markdownChecklistText.ReplaceAllString(dl, `${1}\${2}`))
 				}
 			}
-			for _, line := range planning(i) {
+			for _, line := range append(markdownPeople(i, includePeople), planning(i)...) {
 				lines = append(lines, "  "+line)
 			}
 			for _, checklist := range i.Checklists {
@@ -1273,7 +1286,7 @@ func (s *Server) externalExport(ctx context.Context, b *Board, u *User, format s
 	case "enex":
 		return []byte(formatEvernote(d, time.Now()))
 	case "markdown":
-		return []byte(formatMarkdownKanban(d))
+		return []byte(formatMarkdownKanban(d, want["people"]))
 	case "opml":
 		return []byte(formatOpml(d, want["people"]))
 	case "todotxt":
@@ -1285,7 +1298,7 @@ func (s *Server) externalExport(ctx context.Context, b *Board, u *User, format s
 	case "nullboard":
 		return []byte(formatNullboard(d, time.Now(), want["people"]))
 	case "obsidian":
-		return []byte(formatObsidianKanban(d))
+		return []byte(formatObsidianKanban(d, want["people"]))
 	case "orgmode":
 		return []byte(formatOrgMode(d, want["people"]))
 	case "kanri":

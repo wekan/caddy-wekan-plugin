@@ -243,7 +243,7 @@ func obsidianParseCard(first string, body []string, opt obsidianOptions, at stri
 	var kept []string
 	items := []any{}
 	for _, line := range body {
-		if planning.readLine(jsTrim(line), &card) {
+		if readMarkdownPeople(jsTrim(line), &card) || planning.readLine(jsTrim(line), &card) {
 			continue
 		}
 		kept = append(kept, line)

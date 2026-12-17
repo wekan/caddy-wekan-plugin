@@ -1,6 +1,7 @@
 package web
 
 import (
+	"encoding/json"
 	"regexp"
 	"strconv"
 	"strings"
@@ -160,6 +161,21 @@ func (planning *textPlanning) addTo(doc *jsObject, source string) {
 	}
 }
 
+func readMarkdownPeople(line string, card *jsObject) bool {
+	const prefix = "<!-- wekan:assignees "
+	_, has := jsLookup(*card, "assignees")
+	if !strings.HasPrefix(line, prefix) || !strings.HasSuffix(line, " -->") || has {
+		return false
+	}
+	var names []any
+	if json.Unmarshal([]byte(strings.TrimSuffix(strings.TrimPrefix(line, prefix), " -->")), &names) != nil {
+		return false
+	}
+	readBoardAssignees(card, jsObject{{"wekanAssignees", names}})
+	_, ok := jsLookup(*card, "assignees")
+	return ok
+}
+
 func parseMarkdownKanban(text string) (jsObject, error) {
 	tasks, unsupported := []any{}, []any{}
 	planning := textPlanning{sprintSeen: map[string]bool{}, releaseSeen: map[string]bool{}}
@@ -209,7 +225,7 @@ func parseMarkdownKanban(text string) (jsObject, error) {
 		}
 		if current != nil && mdIndent.MatchString(line) {
 			body := jsTrim(line)
-			if planning.readLine(body, &current) {
+			if readMarkdownPeople(body, &current) || planning.readLine(body, &current) {
 				tasks[len(tasks)-1] = current
 				continue
 			}

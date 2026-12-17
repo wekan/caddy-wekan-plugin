@@ -41,9 +41,9 @@ func TestExternalFormatsAreWeKans(t *testing.T) {
 	for i, item := range collected.Items {
 		d.Items[i].PortableDueComplete = item.DueComplete
 	}
-	formats := map[string]string{"markdown": formatMarkdownKanban(d), "opml": formatOpml(d, false), "todotxt": formatTodoTxt(d),
+	formats := map[string]string{"markdown": formatMarkdownKanban(d, false), "opml": formatOpml(d, false), "todotxt": formatTodoTxt(d),
 		"taskwarrior": formatTaskwarrior(d, false), "zenkit": string(formatZenkit(d)), "nullboard": formatNullboard(d, time.Now(), false),
-		"obsidian": formatObsidianKanban(d), "orgmode": formatOrgMode(d, false), "kanri": string(formatKanri(d, time.Now(), false))}
+		"obsidian": formatObsidianKanban(d, false), "orgmode": formatOrgMode(d, false), "kanri": string(formatKanri(d, time.Now(), false))}
 	formats["mbox"] = formatMailbox(d)
 	formats["enex"] = formatEvernote(d, time.Date(2026, 11, 10, 12, 0, 0, 0, time.UTC))
 	formats["leo"], formats["meistertask"], formats["todoist"] = formatLeo(d, false), formatMeisterTaskCsv(d), formatTodoistCsv(d)
@@ -1003,7 +1003,7 @@ func TestObsidianExportPriorityAndMultilineField(t *testing.T) {
 		ListTitle: "To do", Title: "Card",
 		CustomFields: jsObject{{"Priority", "High"}, {"Note", "First\r\n## Second"}},
 	}}}
-	raw := formatObsidianKanban(d)
+	raw := formatObsidianKanban(d, false)
 	if !strings.Contains(raw, "- [ ] Card ⏫\n    Note:: First ## Second\n") ||
 		strings.Contains(raw, "Priority::") {
 		t.Fatalf("unexpected priority or field layout: %s", raw)

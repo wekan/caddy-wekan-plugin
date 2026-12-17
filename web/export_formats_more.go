@@ -204,7 +204,7 @@ func dropLastEmpty(lines []string) []string {
 }
 
 // formatObsidianKanban is WeKan's: the plugin's own board file.
-func formatObsidianKanban(d extBoard) string {
+func formatObsidianKanban(d extBoard, includePeople bool) string {
 	planning := exportTextPlanning(d)
 	titles := []string{}
 	limits := map[string]float64{}
@@ -285,6 +285,7 @@ func formatObsidianKanban(d extBoard) string {
 			}
 			out.WriteString("- [" + box + "] " + strings.Join(parts, " ") + "\n")
 			body := dropLastEmpty(jsLines(i.Description))
+			body = append(body, markdownPeople(i, includePeople)...)
 			body = append(body, planning(i)...)
 			for _, field := range i.CustomFields {
 				if field.Key != "Priority" {
