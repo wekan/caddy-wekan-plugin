@@ -996,6 +996,63 @@ func expandTemplateLineBreaks(pattern, lineBreak string) string {
 	return out.String()
 }
 
+func templateAnchoredRun(value, pattern, prefix, repl string) (string, bool) {
+	start, body, end := templateRepeatEnvelope(pattern)
+	group := boundedTemplateGroup.FindStringSubmatch(body)
+	if start != "^" || !strings.HasSuffix(end, "$") || strings.Contains(prefix, "m") || group == nil || group[1] == "?:" || group[4] == "," {
+		return "", false
+	}
+	run, err := syntax.Parse(prefix+group[2], syntax.Perl)
+	if err != nil || run.Op != syntax.OpRepeat || run.Min < 1 || run.Max <= run.Min {
+		return "", false
+	}
+	unit := run.Sub[0]
+	switch unit.Op {
+	case syntax.OpLiteral:
+		if len(unit.Rune) != 1 {
+			return "", false
+		}
+	case syntax.OpCharClass, syntax.OpAnyChar, syntax.OpAnyCharNotNL:
+	default:
+		return "", false
+	}
+	lo, _ := strconv.Atoi(group[3])
+	hi := lo
+	if group[5] != "" {
+		hi, _ = strconv.Atoi(group[5])
+	}
+	if hi < lo {
+		return "", false
+	}
+	subject, ok := strings.CutSuffix(value, strings.TrimSuffix(end, "$"))
+	valid, err := regexp.Compile("^(?:" + unit.String() + ")*$")
+	if err != nil {
+		return "", false
+	}
+	if !ok || !valid.MatchString(subject) {
+		return value, true
+	}
+	n := utf8.RuneCountInString(subject)
+	lo = max(lo, (n+run.Max-1)/run.Max)
+	hi = min(hi, n/run.Min)
+	if lo > hi {
+		return value, true
+	}
+	m := []int{0, len(value), -1, -1}
+	if n > 0 {
+		// Greedy runs fill the earliest slots first. Lazy runs reserve
+		// as many slots as possible and grow the final slot first.
+		width := max(run.Min, n-(lo-1)*run.Max)
+		if run.Flags&syntax.NonGreedy != 0 {
+			width = min(run.Max, n-(hi-1)*run.Min)
+		}
+		m[3] = len(subject)
+		m[2] = len(string([]rune(subject)[:n-width]))
+	}
+	name := strings.TrimSuffix(strings.TrimPrefix(group[1], "?<"), ">")
+	return jsReplacement(repl, value, m, []string{"", name}, name != "", maxTemplateOutput)
+}
+
 // For finite lazy optional repeats, required slots try empty first.
 // Work backwards to find the fewest slots needed at each position, then
 // follow branch order with the remaining budget. Only the final block
@@ -1389,6 +1446,9 @@ func templateRegexReplace(value, pattern, flags, repl string) (string, bool) {
 	var capture []string
 	re, err := regexp.Compile(prefix + expandTemplateLineBreaks(pattern, lineBreak))
 	if err != nil {
+		if result, ok := templateAnchoredRun(value, pattern, prefix, repl); ok {
+			return result, true
+		}
 		if result, ok := templateFiniteBranches(value, pattern, prefix, repl, global); ok {
 			return result, true
 		}
