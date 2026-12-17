@@ -422,7 +422,7 @@ func (fr *fieldReader) externalFieldValues(card map[string]any, excluded map[str
 	return jsOrder(out)
 }
 
-func formatOrgMode(d extBoard) string {
+func formatOrgMode(d extBoard, includePeople bool) string {
 	scrum := exportTextPlanning(d)
 	out := []string{"#+TITLE: " + orgOneLine(d.Board.Title), "#+TODO: TODO | DONE", ""}
 	titles := d.listTitles()
@@ -504,6 +504,15 @@ func formatOrgMode(d extBoard) string {
 				out = append(out, "   "+strings.Join(planning, " "))
 			}
 			var properties []string
+			if includePeople {
+				key := "ASSIGNEE"
+				for _, person := range uniqStrings(people(i)) {
+					if name := orgOneLine(person.(string)); name != "" {
+						properties = append(properties, "   :"+key+": "+name)
+						key = "ASSIGNEE+"
+					}
+				}
+			}
 			if i.CreatedAt != "" {
 				properties = append(properties, "   :CREATED:  "+orgStamp(i.CreatedAt, false))
 			}
@@ -511,6 +520,8 @@ func formatOrgMode(d extBoard) string {
 				name := orgPropertySeparators.ReplaceAllString(jsTrim(field.Key), "_")
 				value := orgOneLine(cdString(field.Value))
 				switch strings.ToUpper(name) {
+				case "ASSIGNEE", "ASSIGNEE+":
+					name = "CUSTOM_" + name
 				case "", "CREATED", "ID", "CUSTOM_ID":
 					continue
 				}

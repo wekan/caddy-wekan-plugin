@@ -1270,7 +1270,7 @@ func (s *Server) externalExport(ctx context.Context, b *Board, u *User, format s
 	case "obsidian":
 		return []byte(formatObsidianKanban(d))
 	case "orgmode":
-		return []byte(formatOrgMode(d))
+		return []byte(formatOrgMode(d, want["people"]))
 	case "kanri":
 		return formatKanri(d, time.Now())
 	case "leo":

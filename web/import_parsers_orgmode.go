@@ -31,6 +31,7 @@ var (
 	orgTitleMeta = jsRegexp(`(?i)^#\+TITLE:\s*(` + jsDotU + `*)$`)
 	orgFirstWord = jsRegexp(`^(\S+)(?:\s+|$)`)
 	orgEnd       = jsRegexp(`(?i)^:END:$`)
+	orgAssignee  = jsRegexp(`(?i)^:ASSIGNEE[+]?:\s*(` + jsDotU + `*)$`)
 	orgCreated   = jsRegexp(`(?i)^:CREATED:\s*(` + jsDotU + `*)$`)
 	orgDrawer    = jsRegexp(`^:([A-Za-z_-]+):$`)
 	orgPlanning  = jsRegexp(`^(SCHEDULED|DEADLINE|CLOSED):`)
@@ -176,7 +177,7 @@ func parseOrgMode(text string) (jsObject, error) {
 	scrum := textPlanning{sprintSeen: map[string]bool{}, releaseSeen: map[string]bool{}}
 	readBody := func(h *orgNode, at string, task *jsObject) (dates map[string]string, checkboxes []any, description string) {
 		dates = map[string]string{}
-		var text []string
+		var text, assignees []string
 		drawer := ""
 		for _, line := range h.body {
 			trimmed := jsTrim(line)
@@ -184,6 +185,11 @@ func parseOrgMode(text string) (jsObject, error) {
 				if orgEnd.MatchString(trimmed) {
 					drawer = ""
 					continue
+				}
+				if drawer == "PROPERTIES" {
+					if p := orgAssignee.FindStringSubmatch(trimmed); p != nil && jsTrim(p[1]) != "" {
+						assignees = append(assignees, jsTrim(p[1]))
+					}
 				}
 				if p := orgCreated.FindStringSubmatch(trimmed); drawer == "PROPERTIES" && p != nil {
 					if iso, _, ok := orgTimestamp(p[1]); ok {
@@ -224,6 +230,9 @@ func parseOrgMode(text string) (jsObject, error) {
 				continue
 			}
 			text = append(text, orgIndent.ReplaceAllString(line, ""))
+		}
+		if len(assignees) > 0 {
+			task.set("assignees", uniqStrings(assignees))
 		}
 		return dates, checkboxes, orgEdgeLines.ReplaceAllString(strings.Join(text, "\n"), "")
 	}
