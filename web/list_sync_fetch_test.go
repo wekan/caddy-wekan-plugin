@@ -4,6 +4,7 @@ import (
 	"context"
 	"io"
 	"net/http"
+	"net/url"
 	"strings"
 	"testing"
 )
@@ -117,6 +118,29 @@ func TestRepositoryCommentTransport(t *testing.T) {
 		}
 		if test.kind == "gitlab" && (strings.Contains(string(data), "hidden") || strings.Count(string(data), `"internal":true`) != 3) {
 			t.Fatal("restricted note exposed or pagination shortened")
+		}
+	}
+}
+
+func TestRepositoryFileRedirects(t *testing.T) {
+	for _, tc := range []struct {
+		kind, raw      string
+		redirect, want bool
+	}{
+		{"github", "https://github.com/user-attachments/files/1/a.txt", false, true},
+		{"github", "https://objects.githubusercontent.com/path?signature=x", true, true},
+		{"github", "https://objects.githubusercontent.com/path?signature=x", false, false},
+		{"github", "https://github.com/login", true, false},
+		{"github", "https://github.com@127.0.0.1/user-attachments/files/a", true, false},
+		{"github", "https://github.com/user-attachments/files/%2e%2e/login", true, false},
+		{"gitlab", "https://gitlab.com/group/name/uploads/hash/a.txt", false, true},
+		{"gitea", "https://gitea.com/attachments/abc", true, true},
+		{"forgejo", "https://codeberg.org/attachments/abc", true, true},
+		{"forgejo", "https://gitea.com/attachments/abc", true, false},
+	} {
+		u, err := url.Parse(tc.raw)
+		if err != nil || repositoryAssetAllowed(tc.kind, u, tc.redirect) != tc.want {
+			t.Errorf("unexpected destination decision for %s", tc.raw)
 		}
 	}
 }

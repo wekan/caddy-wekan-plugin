@@ -214,6 +214,10 @@ func (e errAttachmentBlocked) Error() string { return e.reason }
 // fetchImportedAttachment is fetchImportedAttachment: the file, every hop
 // validated, the headers kept on the same origin only.
 func fetchImportedAttachment(ctx context.Context, raw string, headers map[string]string) ([]byte, string, error) {
+	return fetchAttachmentLimited(ctx, raw, headers, MaxAttachmentBytes, nil)
+}
+
+func fetchAttachmentLimited(ctx context.Context, raw string, headers map[string]string, limit int, allow func(*url.URL) bool) ([]byte, string, error) {
 	cur, err := url.Parse(raw)
 	if err != nil {
 		return nil, "", errAttachmentBlocked{"Invalid URL format"}
@@ -224,7 +228,7 @@ func fetchImportedAttachment(ctx context.Context, raw string, headers map[string
 		// very text that is requested (code scanning #108) - and then, as
 		// every request Weddy makes, by the SSRF guard.
 		target := cur.String()
-		if !outboundHTTPURL.MatchString(target) {
+		if !outboundHTTPURL.MatchString(target) || (allow != nil && !allow(cur)) {
 			return nil, "", errAttachmentBlocked{"Only HTTP and HTTPS protocols are allowed"}
 		}
 		if !webhookAllowLoopbackForTests {
@@ -270,11 +274,11 @@ func fetchImportedAttachment(ctx context.Context, raw string, headers map[string
 		if res.StatusCode < 200 || res.StatusCode >= 300 {
 			return nil, "", errors.New("HTTP " + strconv.Itoa(res.StatusCode))
 		}
-		data, err := io.ReadAll(io.LimitReader(res.Body, MaxAttachmentBytes+1))
+		data, err := io.ReadAll(io.LimitReader(res.Body, int64(limit)+1))
 		if err != nil {
 			return nil, "", err
 		}
-		if len(data) > MaxAttachmentBytes {
+		if len(data) > limit {
 			return nil, "", errors.New("file too large")
 		}
 		typ := strings.TrimSpace(strings.SplitN(res.Header.Get("Content-Type"), ";", 2)[0])

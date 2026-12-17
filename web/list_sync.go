@@ -1,11 +1,13 @@
 package web
 
 import (
+	"bytes"
 	"context"
 	"crypto/sha256"
 	"encoding/json"
 	"fmt"
 	"net/http"
+	"net/url"
 	"regexp"
 	"slices"
 	"sort"
@@ -1362,8 +1364,35 @@ func (e *gitlabIssueEstimate) merge(raw any, last, match, set bson.M, local, con
 	return true
 }
 
-// The browser supplies the bytes. The URL is a deduplication key only.
+// Only public tracker assets, never a repository API or a sign-in page.
+func repositoryAssetAllowed(kind string, target *url.URL, redirect bool) bool {
+	if target.Scheme != "https" || target.User != nil || target.Fragment != "" || (!redirect && target.RawQuery != "") || strings.Contains(target.Path, "..") || strings.ContainsAny(target.Path, "\\\x00") {
+		return false
+	}
+	switch kind {
+	case "github":
+		switch target.Host {
+		case "github.com":
+			return strings.HasPrefix(target.Path, "/user-attachments/assets/") || strings.HasPrefix(target.Path, "/user-attachments/files/")
+		case "user-images.githubusercontent.com", "private-user-images.githubusercontent.com":
+			return true
+		case "objects.githubusercontent.com", "github-production-user-asset-6210df.s3.amazonaws.com", "github-production-user-asset-6210df.s3.us-east-1.amazonaws.com", "github-production-repository-file-5c1aeb.s3.amazonaws.com":
+			return redirect
+		}
+	case "gitlab":
+		return target.Host == "gitlab.com" && strings.Contains(target.Path, "/uploads/")
+	case "gitea", "forgejo":
+		_, origin := publicProvider(kind)
+		return origin == "https://"+target.Host && strings.HasPrefix(target.Path, "/attachments/")
+	}
+	return false
+}
+
 func (s *Server) importRepositoryFile(w http.ResponseWriter, r *http.Request, u *User) {
+	s.repositoryFile(w, r, u, nil, "")
+}
+
+func (s *Server) repositoryFile(w http.ResponseWriter, r *http.Request, u *User, download []byte, expectedCard string) {
 	ctx := r.Context()
 	q := r.URL.Query()
 	id, rev, number, url := q.Get("list"), q.Get("revision"), q.Get("number"), q.Get("url")
@@ -1379,7 +1408,12 @@ func (s *Server) importRepositoryFile(w http.ResponseWriter, r *http.Request, u 
 	var list List
 	var card Card
 	s.githubImportMu.Lock()
-	defer s.githubImportMu.Unlock()
+	locked := true
+	defer func() {
+		if locked {
+			s.githubImportMu.Unlock()
+		}
+	}()
 	if s.db.Collection("lists").FindOne(ctx, bson.M{"_id": eq(id), "boardId": eq(b.ID), "syncRevision": eq(rev), "archived": bson.M{"$ne": true}, "deletedAt": nil}).Decode(&list) != nil || list.SyncSource == nil {
 		w.WriteHeader(409)
 		return
@@ -1410,6 +1444,35 @@ func (s *Server) importRepositoryFile(w http.ResponseWriter, r *http.Request, u 
 		w.WriteHeader(204)
 		return
 	}
+	if name := q.Get("download"); name != "" {
+		if !validAttachmentName(name) {
+			w.WriteHeader(400)
+			return
+		}
+		if expectedCard == "" {
+			// Release the import lock during network I/O. Repeat all checks before storage.
+			locked = false
+			s.githubImportMu.Unlock()
+			data, typ, err := downloadRepositoryAsset(ctx, src.Type, url)
+			if err != nil || strings.EqualFold(typ, "text/html") {
+				w.WriteHeader(502)
+				return
+			}
+
+			s.repositoryFile(w, r, u, data, card.ID)
+			return
+		}
+		if expectedCard != card.ID {
+			w.WriteHeader(409)
+			return
+		}
+		if _, err := s.storeAttachment(r, b, &card, u, name, "application/octet-stream", bytes.NewReader(download), url); err != nil {
+			w.WriteHeader(500)
+			return
+		}
+		w.WriteHeader(204)
+		return
+	}
 	if r.ContentLength == 0 {
 		w.WriteHeader(200)
 		return
@@ -1430,4 +1493,12 @@ func (s *Server) importRepositoryFile(w http.ResponseWriter, r *http.Request, u 
 		return
 	}
 	w.WriteHeader(204)
+}
+
+func downloadRepositoryAsset(ctx context.Context, kind, raw string) ([]byte, string, error) {
+	ctx, cancel := context.WithTimeout(ctx, 30*time.Second)
+	defer cancel()
+	return fetchAttachmentLimited(ctx, raw, nil, 10<<20, func(target *url.URL) bool {
+		return repositoryAssetAllowed(kind, target, target.String() != raw)
+	})
 }

@@ -6124,8 +6124,18 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
       var check = await fetch(target, { method: 'POST', credentials: 'same-origin', redirect: 'error' });
       if (check.status === 204) continue;
       if (check.status !== 200) throw new Error('File check failed');
-      var response = await fetch(url, { credentials: 'omit', referrerPolicy: 'no-referrer', redirect: 'error',
-        signal: AbortSignal.timeout(30000) });
+      var response;
+      try {
+        response = await fetch(url, { credentials: 'omit', referrerPolicy: 'no-referrer', redirect: 'error',
+          signal: AbortSignal.timeout(30000) });
+      } catch (failure) {
+        if (!form.isConnected) throw failure;
+        var fallback = await fetch(target + '&download=' + encodeURIComponent(name), {
+          method: 'POST', credentials: 'same-origin', redirect: 'error'
+        });
+        if (fallback.status !== 204) throw failure;
+        continue;
+      }
       if (!response.ok || !response.body) throw new Error('File download failed');
       var reader = response.body.getReader(), size = 0, parts = [];
       while (true) {
