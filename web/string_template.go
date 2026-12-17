@@ -338,6 +338,9 @@ func expandTemplateBoundedGroup(pattern, subject, flags string) (string, []strin
 		// Identical empty copies cannot advance the match. Preserve the
 		// order of the terms so lazy choices can still consume last.
 		if sequence {
+			if subjectLength/width > 16 {
+				subjectLength = templateLiteralBudget(body, subject, flags)
+			}
 			minimum = min(minimum, subjectLength/width+1)
 		}
 		bound := minimum + subjectLength/width
@@ -496,6 +499,43 @@ func compileTemplateNestedRepeat(pattern string) (string, *regexp.Regexp) {
 
 // Testing subject suffixes preserves the meaning only of expressions whose
 // assertions do not depend on the position or the preceding character.
+// Count only scalars the repeated literals can consume. Unrelated text
+// before or after a match should not force thousands of empty copies.
+func templateLiteralBudget(body *syntax.Regexp, subject, flags string) int {
+	literals := map[rune]bool{}
+	var collect func(*syntax.Regexp) bool
+	collect = func(re *syntax.Regexp) bool {
+		switch re.Op {
+		case syntax.OpLiteral:
+			if re.Flags&syntax.FoldCase != 0 {
+				return false
+			}
+			for _, r := range re.Rune {
+				literals[r] = true
+			}
+		case syntax.OpConcat, syntax.OpCapture, syntax.OpQuest, syntax.OpRepeat, syntax.OpAlternate:
+			for _, child := range re.Sub {
+				if !collect(child) {
+					return false
+				}
+			}
+		default:
+			return false
+		}
+		return true
+	}
+	if strings.Contains(flags, "i") || !collect(body) {
+		return utf8.RuneCountInString(subject)
+	}
+	count := 0
+	for _, r := range subject {
+		if literals[r] {
+			count++
+		}
+	}
+	return count
+}
+
 func templateRegexIsUnanchored(re *syntax.Regexp) bool {
 	switch re.Op {
 	case syntax.OpBeginLine, syntax.OpEndLine, syntax.OpBeginText, syntax.OpEndText,

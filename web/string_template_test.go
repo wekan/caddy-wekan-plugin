@@ -1037,6 +1037,7 @@ func TestTemplateRegexNestedOptionalSequence(t *testing.T) {
 		{"aaabbbb!", "^(?:(?:(?<left>a{3})?(?<right>b{4})?)?){1200,10000}?!$", "[/]"},
 		{"bbbbaaa!", "^(?:(?:(?<left>a{3})?(?<right>b{4})?)?){1200,}?!$", "[/]"},
 		{"aaabbbb!", "^(?:(?:(?<left>a{3})?(?<right>b{4})?)??){1200,10000}?!$", "[aaa/bbbb]"},
+		{strings.Repeat("z", 750) + "aaabbbb!", "(?:(?:(?<left>a{3})?(?<right>b{4})?)??){1200,10000}?!$", strings.Repeat("z", 750) + "[aaa/bbbb]"},
 		{"aaabbbb!", "^(?:(?:(?<left>a{3})?)?(?<right>b{4})??){1200,}?!$", "[/bbbb]"},
 		{"aaabbbb!", "^(?:(?<left>a{3})??(?:(?<right>b{4})?)?){1200,10000}?!$", "[aaa/bbbb]"},
 		{"aaa!", "^(?:(?<left>(?<right>a{3})?)??){1200,}?!$", "[aaa/aaa]"},
