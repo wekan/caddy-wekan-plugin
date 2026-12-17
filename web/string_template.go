@@ -1011,16 +1011,47 @@ func templateFiniteBranches(value, pattern, prefix, repl string, global bool) (s
 	var branches []branch
 	work := 0
 	for _, part := range alternatives.Sub {
-		width := templateRegexMinimumWidth(part)
-		work += width * n
-		if width == 0 || !templateFixedSequence(part) || work > 1000000 {
-			return "", false
+		// Enumerate a bounded run in regex priority order. Each width
+		// has a distinct successor and shares the same suffix table.
+		run := part
+		for run.Op == syntax.OpCapture {
+			run = run.Sub[0]
 		}
-		re, err := regexp.Compile("^(?:" + part.String() + ")$")
-		if err != nil {
-			return "", false
+		first, last, step := 1, 1, 1
+		if run.Op == syntax.OpRepeat && run.Min != run.Max && run.Max >= 0 {
+			first, last = run.Min, run.Max
+			if run.Flags&syntax.NonGreedy == 0 {
+				first, last, step = last, first, -1
+			}
 		}
-		branches = append(branches, branch{width, re})
+		for count := first; ; count += step {
+			fixed := *run
+			if first != last {
+				fixed.Min, fixed.Max = count, count
+			}
+			width := templateRegexMinimumWidth(&fixed)
+			if width == 0 || !templateFixedSequence(&fixed) {
+				return "", false
+			}
+			if width > n {
+				if count == last {
+					break
+				}
+				continue
+			}
+			work += width * n
+			if work > 1000000 {
+				return "", false
+			}
+			re, err := regexp.Compile("^(?:" + fixed.String() + ")$")
+			if err != nil {
+				return "", false
+			}
+			branches = append(branches, branch{width, re})
+			if count == last {
+				break
+			}
+		}
 	}
 	need := make([]int, n+1)
 	for i := n; i >= 0; i-- {
