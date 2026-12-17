@@ -73,6 +73,14 @@ func (s *Server) methodSetListSyncSource(r *http.Request, u *User, args []json.R
 		}
 		for key, value := range cfg {
 			switch key {
+			case "expectedRevision":
+				revision, ok := value.(string)
+				if !ok {
+					return nil, invalid
+				}
+				if revision != list.Revision {
+					return nil, &methodError{"sync-config-changed", "List sync configuration changed"}
+				}
 			case "type", "projectKey", "url", "filterId", "estimateSourceField", "estimateCustomFieldId":
 				if _, ok := value.(string); !ok {
 					return nil, invalid
@@ -1308,6 +1316,16 @@ func (s *Server) githubRelease(r *http.Request, boardID, milestone string) ([]st
 	}
 	_, err := releases.InsertOne(r.Context(), record)
 	return []string{id}, err
+}
+
+func (summary *listSyncSummary) TaskFields() string {
+	var fields []string
+	for _, field := range []string{"description", "startDate", "dueDate", "reminderDate", "dueComplete", "labels", "comments", "subtasks", "asanaPeople", "plannerPeople", "todoistPeople"} {
+		if slices.Contains(summary.Fields, field) || (field == "description" && summary.Fields == nil) {
+			fields = append(fields, field)
+		}
+	}
+	return strings.Join(fields, ",")
 }
 
 func (summary *listSyncSummary) SyncSubtasks() bool {

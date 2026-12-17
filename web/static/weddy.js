@@ -6243,9 +6243,20 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     stop.hidden = !settings.revision;
     stop.dataset.list = menuList.dataset.list;
     stop.dataset.revision = settings.revision;
+    if (editor && !preview.hidden && Object.hasOwn(taskSources, settings.type)) {
+      var edit = document.createElement('button');
+      edit.type = 'button';
+      edit.className = 'js-edit-task-sync';
+      edit.textContent = editor.elements.provider.dataset.edit;
+      edit.onclick = function () {
+        summary.remove();
+        openTaskSetup(editor, settings);
+      };
+      preview.before(edit);
+    }
   }
 
-  function openTaskSetup(editor) {
+  function openTaskSetup(editor, saved) {
     var type = editor.elements.provider.value;
     var source = taskSources[type];
     var listId = editor.dataset.list;
@@ -6273,23 +6284,34 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     var token = control('input', 'js-list-sync-token', labels.apiImportToken);
     token.type = 'password';
     token.autocomplete = 'off';
-    token.required = true;
+    token.required = !saved;
     var find = document.createElement('button');
     find.type = 'button';
     find.className = 'js-list-sync-find';
     find.textContent = labels.search;
-    if (source.lookup) form.append(find);
+    if (source.lookup && !saved) form.append(find);
     var found = document.createElement('select');
     found.className = 'js-list-sync-found';
     found.hidden = true;
-    if (source.lookup) form.append(found);
+    if (source.lookup && !saved) form.append(found);
     var project = control('input', 'js-list-sync-project-key', labels.listSyncProjectKey);
     project.required = true;
+    if (saved) {
+      project.value = saved.project;
+      project.readOnly = true;
+    }
     if (source.example) project.placeholder = source.example;
     if (type === 'googlekeep') {
       project.value = 'all';
       project.readOnly = true;
     }
+    var enabled = control('input', 'js-task-sync-enabled', labels.enabled);
+    enabled.type = 'checkbox';
+    enabled.checked = !saved || saved.enabled !== 'false';
+    var create = control('input', 'js-task-sync-create', labels.create);
+    create.type = 'checkbox';
+    create.checked = !saved || saved.create !== 'false';
+    var selected = saved ? saved.fields.split(',') : ['description'];
     var fields = { title: labels.title, description: labels.description, startDate: labels.cloudStartDate,
       dueDate: labels.dueDate, reminderDate: '🔔 ' + labels.date, labels: labels.labels,
       dueComplete: labels.dueComplete, comments: labels.comments, subtasks: labels.subtasks,
@@ -6298,7 +6320,7 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
       var box = control('input', 'js-toggle-sync-field', fields[field]);
       box.type = 'checkbox';
       box.dataset.field = field;
-      box.checked = field === 'title' || field === 'description';
+      box.checked = field === 'title' || selected.includes(field);
       box.disabled = field === 'title';
     });
     var save = document.createElement('button');
@@ -6337,9 +6359,10 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
       save.disabled = find.disabled = true;
       error.hidden = true;
       try {
-        var chosen = Array.from(form.querySelectorAll('input:checked'), function (box) { return box.dataset.field; });
+        var chosen = Array.from(form.querySelectorAll('.js-toggle-sync-field:checked'), function (box) { return box.dataset.field; });
         await window.Meteor.callAsync('setListSyncSource', listId, {
-          type: type, projectKey: project.value.trim(), token: token.value, fields: chosen,
+          type: type, projectKey: project.value.trim(), token: token.value || null, fields: chosen,
+          expectedRevision: editor.dataset.revision || '', enabled: enabled.checked, createCards: create.checked,
         });
         token.value = '';
         if (form.isConnected) closePopOvers();
