@@ -1195,6 +1195,21 @@ func TestTemplateRegexOverlappingDelimiterCaptures(t *testing.T) {
 	}
 }
 
+func TestTemplateRegexInternalDelimiterCaptures(t *testing.T) {
+	const pattern = "(?:(?:x(?<left>[0-9]+)00|z(?<right>[a-c0-9]+)bb)??){1100,1200}?!"
+	run := strings.Repeat("x1200za3bbb", 600)
+	for _, tc := range []struct{ input, want string }{
+		{run + "!", "[/a3b]"},
+		{run + "!x345600!!", "[/a3b][3456/][/]"},
+		{run + "x1200!", "x1200[12/]"},
+	} {
+		got, ok := templateRegexReplace(tc.input, pattern, "g", "[$<left>/$<right>]")
+		if !ok || got != tc.want {
+			t.Errorf("internal delimiter branch captures length %d: got length %d (%t)", len(tc.input), len(got), ok)
+		}
+	}
+}
+
 func TestTemplateRegexFiniteAlternatives(t *testing.T) {
 	const pattern = "(?:(?<left>[a-c]{3}|(?:[0-9]{2}|[D-F]{2})x)??){1100,1200}?!$"
 	run := strings.Repeat("abc12xDFx", 400)
