@@ -260,6 +260,30 @@ func outlineColumns(roots []*outlineNode) []any {
 
 const maxOutlineDepth, maxOutlineNodes = 64, 100000
 
+// Only card nodes carry people. Leave unrelated OPML attributes as custom fields.
+func readOutlinePeople(task *jsObject, node *xmlNode) map[string]bool {
+	used := map[string]bool{}
+	var names []string
+	for n := 1; n <= len(node.attrs); n++ {
+		key := "_wekanAssignee"
+		if n > 1 {
+			key += strconv.Itoa(n)
+		}
+		value, ok := node.attrs[key]
+		if !ok {
+			break
+		}
+		used[key] = true
+		if name := jsTrim(value); name != "" {
+			names = append(names, name)
+		}
+	}
+	if len(names) > 0 {
+		task.set("assignees", uniqStrings(names))
+	}
+	return used
+}
+
 func parseOpml(text string) (jsObject, error) {
 	if len(text) > 16<<20 {
 		return nil, errors.New("OPML outline is too large")
@@ -337,6 +361,7 @@ func parseOpml(text string) (jsObject, error) {
 			reportRest(item, "text", "title", "_complete", "complete")
 		}
 		attrs := card.xml.attrs
+		assigned := readOutlinePeople(task, card.xml)
 		description := []string{}
 		if card.note != "" {
 			var kept []string
@@ -372,7 +397,7 @@ func parseOpml(text string) (jsObject, error) {
 		}
 		custom := jsObject{}
 		for _, name := range card.xml.attrOrder {
-			if slices.Contains(readFields, name) || slices.Contains(drawing, name) {
+			if assigned[name] || slices.Contains(readFields, name) || slices.Contains(drawing, name) {
 				continue
 			}
 			if value := jsTrim(attrs[name]); value != "" {
@@ -447,6 +472,7 @@ func parseLeo(text string) (jsObject, error) {
 		marked bool
 	}
 	headlines := map[string]headline{}
+	originals := map[string]*xmlNode{}
 	unsupported := []any{}
 	count := 0
 	var read func(v *xmlNode, depth int, ancestors map[string]bool) (*outlineNode, error)
@@ -470,11 +496,13 @@ func parseLeo(text string) (jsObject, error) {
 		}
 		vh := v.child("vh")
 		if _, seen := headlines[gnx]; vh != nil && gnx != "" && !seen {
+			originals[gnx] = v
 			headlines[gnx] = headline{jsTrim(vh.textOf()), leoMarked.MatchString(v.attrs["a"])}
 		}
 		n := &outlineNode{text: jsTrim(vh.textOf()), note: bodies[gnx], xml: v, done: leoMarked.MatchString(v.attrs["a"])}
 		if first, ok := headlines[gnx]; vh == nil && ok {
 			n.text, n.done = first.text, first.marked
+			n.xml = originals[gnx]
 		}
 		if depth >= maxOutlineDepth {
 			if len(kids) > 0 {
@@ -513,6 +541,7 @@ func parseLeo(text string) (jsObject, error) {
 	}
 	planning := textPlanning{sprintSeen: map[string]bool{}, releaseSeen: map[string]bool{}}
 	tasks := outlineTasks(roots, "Imported node", func(c *outlineNode) string { return c.text }, func(task *jsObject, card *outlineNode) {
+		readOutlinePeople(task, card.xml)
 		var kept []string
 		for _, line := range strings.Split(card.note, "\n") {
 			if !planning.readLine(strings.TrimSuffix(line, "\r"), task) {

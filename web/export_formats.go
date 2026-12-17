@@ -1054,13 +1054,30 @@ func outlineCardBody(item extItem) string {
 	return strings.Join(notes, "\n")
 }
 
+func outlinePeopleAttrs(item extItem, include bool) string {
+	if !include {
+		return ""
+	}
+	var attrs strings.Builder
+	for i, person := range uniqStrings(people(item)) {
+		attrs.WriteString(` _wekanAssignee`)
+		if i > 0 {
+			attrs.WriteString(strconv.Itoa(i + 1))
+		}
+		attrs.WriteString(`="`)
+		attrs.WriteString(opmlAttr.Replace(person.(string)))
+		attrs.WriteByte('"')
+	}
+	return attrs.String()
+}
+
 // formatOpml is opmlOutlineFormat.js: the lists, their cards with their
 // descriptions as notes, and checklists below them.
-func formatOpml(d extBoard) string {
+func formatOpml(d extBoard, includePeople bool) string {
 	planning := exportTextPlanning(d)
-	var outline func(text, note string, done bool, created, category string, kids []func(string) string, indent string) string
-	outline = func(text, note string, done bool, created, category string, kids []func(string) string, indent string) string {
-		attrs := `text="` + opmlAttr.Replace(text) + `"`
+	var outline func(text, note string, done bool, created, category string, kids []func(string) string, indent string, extra string) string
+	outline = func(text, note string, done bool, created, category string, kids []func(string) string, indent string, extra string) string {
+		attrs := `text="` + opmlAttr.Replace(text) + `"` + extra
 		if note != "" {
 			attrs += ` _note="` + opmlAttr.Replace(note) + `"`
 		}
@@ -1105,9 +1122,9 @@ func formatOpml(d extBoard) string {
 			for _, c := range i.Checklists {
 				var its []func(string) string
 				for _, x := range c.Items {
-					its = append(its, func(ind string) string { return outline(x.Title, "", x.Done, "", "", nil, ind) })
+					its = append(its, func(ind string) string { return outline(x.Title, "", x.Done, "", "", nil, ind, "") })
 				}
-				cks = append(cks, func(ind string) string { return outline(c.Title, "", false, "", "", its, ind) })
+				cks = append(cks, func(ind string) string { return outline(c.Title, "", false, "", "", its, ind, "") })
 			}
 			kids = append(kids, func(ind string) string {
 				created := ""
@@ -1127,10 +1144,10 @@ func formatOpml(d extBoard) string {
 					}
 					note += strings.Join(lines, "\n")
 				}
-				return outline(i.Title, note, isClosedList(i.ListTitle), created, strings.Join(categories, ","), cks, ind)
+				return outline(i.Title, note, isClosedList(i.ListTitle), created, strings.Join(categories, ","), cks, ind, outlinePeopleAttrs(i, includePeople))
 			})
 		}
-		body = append(body, outline(t, "", false, "", "", kids, "    "))
+		body = append(body, outline(t, "", false, "", "", kids, "    ", ""))
 	}
 	return strings.Join(append(append([]string{`<?xml version="1.0" encoding="UTF-8"?>`, `<opml version="2.0">`, "  <head>",
 		"    <title>" + opmlAttr.Replace(d.Board.Title) + "</title>", "  </head>", "  <body>"}, body...), "  </body>", "</opml>", ""), "\n")
@@ -1258,7 +1275,7 @@ func (s *Server) externalExport(ctx context.Context, b *Board, u *User, format s
 	case "markdown":
 		return []byte(formatMarkdownKanban(d))
 	case "opml":
-		return []byte(formatOpml(d))
+		return []byte(formatOpml(d, want["people"]))
 	case "todotxt":
 		return []byte(formatTodoTxt(d))
 	case "taskwarrior":
@@ -1274,7 +1291,7 @@ func (s *Server) externalExport(ctx context.Context, b *Board, u *User, format s
 	case "kanri":
 		return formatKanri(d, time.Now())
 	case "leo":
-		return []byte(formatLeo(d))
+		return []byte(formatLeo(d, want["people"]))
 	case "meistertask":
 		return []byte(formatMeisterTaskCsv(d))
 	case "todoist":

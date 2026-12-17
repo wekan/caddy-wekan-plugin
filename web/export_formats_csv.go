@@ -40,13 +40,13 @@ var leoBodyLineBreaks = strings.NewReplacer("\r", "&#13;", "\n", "&#10;")
 
 // formatLeo is WeKan's: lists, cards and checklists as nested nodes, each
 // numbered as it is made - a node before its children.
-func formatLeo(d extBoard) string {
+func formatLeo(d extBoard, includePeople bool) string {
 	planning := exportTextPlanning(d)
 	next := 0
 	var bodies []string
 	type kid func(indent string) string
-	var node func(headline, body, stamp string, marked bool, kids []kid, indent string) string
-	node = func(headline, body, stamp string, marked bool, kids []kid, indent string) string {
+	var node func(headline, body, stamp string, marked bool, kids []kid, indent, extra string) string
+	node = func(headline, body, stamp string, marked bool, kids []kid, indent, extra string) string {
 		next++
 		gnx := "wekan." + stamp + "." + strconv.Itoa(next)
 		if body != "" {
@@ -56,7 +56,7 @@ func formatLeo(d extBoard) string {
 		if marked {
 			mark = ` a="M"`
 		}
-		open := indent + `<v t="` + gnx + `"` + mark + "><vh>" + leoEscape.Replace(headline) + "</vh>"
+		open := indent + `<v t="` + gnx + `"` + mark + extra + "><vh>" + leoEscape.Replace(headline) + "</vh>"
 		if len(kids) == 0 {
 			return open + "</v>"
 		}
@@ -87,9 +87,9 @@ func formatLeo(d extBoard) string {
 						var xs []kid
 						for _, x := range c.Items {
 							x := x
-							xs = append(xs, func(in string) string { return node(x.Title, "", "1", x.Done, nil, in) })
+							xs = append(xs, func(in string) string { return node(x.Title, "", "1", x.Done, nil, in, "") })
 						}
-						return node(c.Title, "", "1", false, xs, ind)
+						return node(c.Title, "", "1", false, xs, ind, "")
 					})
 				}
 				stamp := "1"
@@ -103,10 +103,10 @@ func formatLeo(d extBoard) string {
 					}
 					body += strings.Join(lines, "\n")
 				}
-				return node(i.Title, body, stamp, isClosedList(i.ListTitle), cls, indent)
+				return node(i.Title, body, stamp, isClosedList(i.ListTitle), cls, indent, outlinePeopleAttrs(i, includePeople))
 			})
 		}
-		vnodes = append(vnodes, node(l.Title, "", "1", false, cards, ""))
+		vnodes = append(vnodes, node(l.Title, "", "1", false, cards, "", ""))
 	}
 	lines := []string{`<?xml version="1.0" encoding="utf-8"?>`, `<leo_file xmlns:leo="http://leoeditor.com/namespaces/leo-python-editor/1.1">`,
 		`<leo_header file_format="2" wekan_board="` + leoEscape.Replace(d.Board.Title) + `"/>`, "<vnodes>"}

@@ -41,12 +41,12 @@ func TestExternalFormatsAreWeKans(t *testing.T) {
 	for i, item := range collected.Items {
 		d.Items[i].PortableDueComplete = item.DueComplete
 	}
-	formats := map[string]string{"markdown": formatMarkdownKanban(d), "opml": formatOpml(d), "todotxt": formatTodoTxt(d),
+	formats := map[string]string{"markdown": formatMarkdownKanban(d), "opml": formatOpml(d, false), "todotxt": formatTodoTxt(d),
 		"taskwarrior": formatTaskwarrior(d, false), "zenkit": string(formatZenkit(d)), "nullboard": formatNullboard(d, time.Now()),
 		"obsidian": formatObsidianKanban(d), "orgmode": formatOrgMode(d, false), "kanri": string(formatKanri(d, time.Now()))}
 	formats["mbox"] = formatMailbox(d)
 	formats["enex"] = formatEvernote(d, time.Date(2026, 11, 10, 12, 0, 0, 0, time.UTC))
-	formats["leo"], formats["meistertask"], formats["todoist"] = formatLeo(d), formatMeisterTaskCsv(d), formatTodoistCsv(d)
+	formats["leo"], formats["meistertask"], formats["todoist"] = formatLeo(d, false), formatMeisterTaskCsv(d), formatTodoistCsv(d)
 	formats["linear"], formats["clickup"], formats["pivotal"], formats["quire"] = formatLinearCsv(d), formatClickUpCsv(d), formatPivotalCsv(d), formatQuireCsv(d)
 	formats["ticktick"] = formatTickTickCsv(d, time.Date(2026, 11, 10, 12, 0, 0, 0, time.UTC))
 	formats["redmine"], formats["notion"] = formatRedmineCsv(d), formatNotionCsv(d)
