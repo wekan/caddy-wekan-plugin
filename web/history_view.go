@@ -860,13 +860,27 @@ func historyDependencySummary(lang string, entries []any, titleOf func(string) s
 func historyCustomFields(row map[string]any, nameOf func(string, string) string) string {
 	var order []string
 	seen := map[string]bool{}
-	read := func(key string) map[string]any {
+	// An absent entry in a complete array is empty. A missing snapshot
+	// or an entry without a value tells us nothing about that side.
+	type fields struct {
+		complete bool
+		values   map[string]any
+		unknown  map[string]bool
+	}
+	read := func(key, action string) fields {
 		snapshot, _ := row[key].(map[string]any)
-		out := map[string]any{}
-		if docString(snapshot, "field") != "customFields" {
+		out := fields{values: map[string]any{}, unknown: map[string]bool{}}
+		if row[key] == nil {
+			out.complete = row["changeType"] == action
 			return out
 		}
-		for _, raw := range asAnyList(snapshot["value"]) {
+		raw, present := snapshot["value"]
+		entries, ok := raw.([]any)
+		if docString(snapshot, "field") != "customFields" || !present || (!ok && raw != nil) {
+			return out
+		}
+		out.complete = true
+		for _, raw := range entries {
 			entry, _ := raw.(map[string]any)
 			id := docString(entry, "_id")
 			if id == "" {
@@ -876,11 +890,15 @@ func historyCustomFields(row map[string]any, nameOf func(string, string) string)
 				order = append(order, id)
 				seen[id] = true
 			}
-			out[id] = entry["value"]
+			value, has := entry["value"]
+			if _, duplicate := out.values[id]; duplicate || !has {
+				out.unknown[id] = true
+			}
+			out.values[id] = value
 		}
 		return out
 	}
-	before, after := read("previousContent"), read("newContent")
+	before, after := read("previousContent", "added"), read("newContent", "removed")
 	display := func(v any) string {
 		if v == nil {
 			return "—"
@@ -892,10 +910,23 @@ func historyCustomFields(row map[string]any, nameOf func(string, string) string)
 	}
 	var changes []string
 	for _, id := range order {
-		if canonical(before[id]) == canonical(after[id]) {
+		oldKnown, newKnown := before.complete && !before.unknown[id], after.complete && !after.unknown[id]
+		old, current := before.values[id], after.values[id]
+		var summary string
+		switch {
+		case oldKnown && newKnown:
+			if canonical(old) == canonical(current) {
+				continue
+			}
+			summary = display(old) + " → " + display(current)
+		case oldKnown:
+			summary = display(old)
+		case newKnown:
+			summary = display(current)
+		default:
 			continue
 		}
-		changes = append(changes, nameOf("customFields", id)+": "+display(before[id])+" → "+display(after[id]))
+		changes = append(changes, nameOf("customFields", id)+": "+summary)
 	}
 	return strings.Join(changes, "; ")
 }
@@ -1142,9 +1173,7 @@ func (s *Server) renderHistory(w http.ResponseWriter, r *http.Request, u *User, 
 			field := docString(content, "field")
 			switch field {
 			case "customFields":
-				if changes := historyCustomFields(row, planningName); changes != "" {
-					summary = changes
-				}
+				summary = orDefault(historyCustomFields(row, planningName), "—")
 			case "cardDependencies":
 				summary = historyListChange(row, content, func(values []any) string {
 					return historyDependencySummary(lang, values, titleOf)
