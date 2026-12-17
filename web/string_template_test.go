@@ -1321,6 +1321,39 @@ func TestTemplateRegexSharedNullableBranches(t *testing.T) {
 	}
 }
 
+func TestTemplateRegexUnboundedRuns(t *testing.T) {
+	for _, tc := range []struct {
+		n             int
+		pattern, want string
+	}{
+		{4800, "(?:(?:(?<left>a+?)|(?<right>[ab]+))??){1200,}?!", "[a/][/bbb][/]"},
+		{6, "(?:(?:(?<left>a+)|(?<right>[ab]+))??){1199,1200}?!", "[aaaaaa/][/aabbb][/]"},
+		{6, "(?:(?:(?<left>a+?)|(?<right>[ab]+))??){1197,1200}?!", "[aaaa/][/bbb][/]"},
+		{103, "(?:(?:(?<left>a+?)|(?<right>[ab]+))??){1100,1200}?!", "[aaaa/][/bbb][/]"},
+	} {
+		got, ok := templateRegexReplace(strings.Repeat("a", tc.n)+"!aabbb!!", tc.pattern, "g", "[$<left>/$<right>]")
+		if !ok || got != tc.want {
+			t.Errorf("%s length %d: got %.50q (%t)", tc.pattern, tc.n, got, ok)
+		}
+	}
+}
+
+func TestTemplateRegexRunSuffix(t *testing.T) {
+	for _, tc := range []struct {
+		n             int
+		pattern, want string
+	}{
+		{4800, "(?:(?:(?<left>[a!]*)|(?<right>[ab]+))??){1200,}?!", "[/bbb][/]"},
+		{4800, "(?:(?:(?<left>[a!]*?)|(?<right>[ab]+))??){1200,}?!", "[a/][/bbb][/]"},
+		{6, "(?:(?:(?<left>[a!]*)|(?<right>[ab]+))??){1199,1200}?!", "[aaaaaa/][/aabbb][/]"},
+	} {
+		got, ok := templateRegexReplace(strings.Repeat("a", tc.n)+"!aabbb!!", tc.pattern, "g", "[$<left>/$<right>]")
+		if !ok || got != tc.want {
+			t.Errorf("%s length %d: got %.50q (%t)", tc.pattern, tc.n, got, ok)
+		}
+	}
+}
+
 func TestTemplateRegexFiniteBranchSearch(t *testing.T) {
 	for _, tc := range []struct{ input, pattern, want string }{
 		{strings.Repeat("a", 3602) + "!", "(?:(?:(?<left>a{2})|(?<right>a{3}))??){1100,1200}?!$", "aa[/aaa]"},

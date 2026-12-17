@@ -1015,10 +1015,37 @@ func templateFiniteBranches(value, pattern, prefix, repl string, global bool) (s
 	type branch struct {
 		width int
 		re    *regexp.Regexp
+		ends  []int
+		lazy  bool
+		best  int
 	}
 	var branches []branch
 	work := 0
 	for _, part := range alternatives.Sub {
+		run := part
+		for run.Op == syntax.OpCapture {
+			run = run.Sub[0]
+		}
+		if run.Op == syntax.OpPlus || run.Op == syntax.OpStar || run.Op == syntax.OpRepeat && run.Max < 0 {
+			unit := run.Sub[0]
+			if !templateFixedSequence(unit) || templateRegexMinimumWidth(unit) != 1 {
+				return "", false
+			}
+			re, err := regexp.Compile("^(?:" + unit.String() + ")$")
+			if err != nil {
+				return "", false
+			}
+			ends := make([]int, n+1)
+			ends[n] = n
+			for i := n - 1; i >= 0; i-- {
+				ends[i] = i
+				if re.MatchString(value[offsets[i]:offsets[i+1]]) {
+					ends[i] = ends[i+1]
+				}
+			}
+			branches = append(branches, branch{width: max(1, run.Min), ends: ends, lazy: run.Flags&syntax.NonGreedy != 0})
+			continue
+		}
 		// Visit the variable terms left to right. The first term's
 		// preferred width takes priority over all subsequent choices.
 		var terms []*syntax.Regexp
@@ -1073,7 +1100,7 @@ func templateFiniteBranches(value, pattern, prefix, repl string, global bool) (s
 			if err != nil {
 				return false
 			}
-			branches = append(branches, branch{width, re})
+			branches = append(branches, branch{width: width, re: re})
 			return true
 		}
 		if !visit(0) {
@@ -1084,12 +1111,23 @@ func templateFiniteBranches(value, pattern, prefix, repl string, global bool) (s
 	for i := n; i >= 0; i-- {
 		after := offsets[i] + len(suffix)
 		lineEnd := multiline && strings.HasSuffix(end, "$") && after < len(value) && value[after] == '\n'
-		if strings.HasPrefix(value[offsets[i]:], suffix) && (suffix == end || after == len(value) || lineEnd) {
-			continue
-		}
 		need[i] = limit + 1
-		for _, b := range branches {
+		if strings.HasPrefix(value[offsets[i]:], suffix) && (suffix == end || after == len(value) || lineEnd) {
+			need[i] = 0
+		}
+		for k := range branches {
+			b := &branches[k]
 			j := i + b.width
+			if b.ends != nil {
+				// Moving left within a run adds just one possible endpoint.
+				if j > b.ends[i] {
+					b.best = limit + 1
+				} else {
+					b.best = min(b.best, need[j])
+					need[i] = min(need[i], 1+b.best)
+				}
+				continue
+			}
 			if j <= n && need[j]+1 < need[i] && b.re.MatchString(value[offsets[i]:offsets[j]]) {
 				need[i] = need[j] + 1
 			}
@@ -1110,6 +1148,33 @@ func templateFiniteBranches(value, pattern, prefix, repl string, global bool) (s
 			prev = i
 			for _, b := range branches {
 				j := i + b.width
+				if b.ends != nil {
+					lo, hi := j, b.ends[i]
+					for lo <= hi {
+						work++
+						if work > 1000000 {
+							return "", false
+						}
+						j = hi
+						if b.lazy {
+							j = lo
+						}
+						if need[j] < slots {
+							i = j
+							slots--
+							break
+						}
+						if b.lazy {
+							lo++
+						} else {
+							hi--
+						}
+					}
+					if i != prev {
+						break
+					}
+					continue
+				}
 				if j <= n && need[j] < slots && b.re.MatchString(value[offsets[i]:offsets[j]]) {
 					i = j
 					slots--
