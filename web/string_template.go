@@ -1039,6 +1039,33 @@ type compositeTerm struct {
 
 type compositeMatch struct{ last, end, finish int }
 
+// For each term, reserve space for the remaining terms and a feasible
+// number of later blocks. A greedy term leaves the smallest feasible
+// remainder, a lazy one the largest. Only the last block is captured.
+func mixedBlockWidth(n, lo, hi, width, maximum int, terms []compositeTerm) int {
+	for n > 0 {
+		start := n
+		lo = max(0, lo-1)
+		hi--
+		low, high := width, maximum
+		for _, term := range terms {
+			low -= term.low
+			high -= term.high
+			least := max(lo, (n-high-term.high+maximum-1)/maximum)
+			most := min(hi, (n-low-term.low)/width)
+			take := min(term.high, n-low-least*width)
+			if term.lazy {
+				take = max(term.low, n-high-most*maximum)
+			}
+			n -= take
+		}
+		if n == 0 {
+			return start
+		}
+	}
+	return 0
+}
+
 // Work backwards over counts. Each term chooses the first feasible
 // endpoint in quantifier order, carrying the final block to the caller.
 func compositeLayers(value string, terms []compositeTerm, lo, hi int, lazy bool, suffix *regexp.Regexp, work int) (map[int]compositeMatch, bool) {
@@ -1094,14 +1121,14 @@ func compositeLayers(value string, terms []compositeTerm, lo, hi int, lazy bool,
 			return results, true
 		}
 		maximum, variable := 0, false
-		innerLazy, uniform := false, true
+		innerLazy, uniform, mixed := false, true, false
 		for _, term := range terms {
 			maximum += term.high
 			if term.low == term.high {
 				continue
 			}
 			if variable && innerLazy != term.lazy {
-				uniform = false
+				mixed = true
 			}
 			innerLazy, variable = term.lazy, true
 		}
@@ -1131,12 +1158,22 @@ func compositeLayers(value string, terms []compositeTerm, lo, hi int, lazy bool,
 					last := -1
 					if n > 0 {
 						length := max(width, n-(least-1)*maximum)
-						if innerLazy {
+						if mixed {
+							length = mixedBlockWidth(n, lo, hi, width, maximum, terms)
+						} else if innerLazy {
 							length = min(maximum, n-(most-1)*width)
 						}
 						last = offsets[end-length]
 					}
 					results[offsets[i]] = compositeMatch{last, offsets[end], stops[end]}
+					// A unique suffix can only match again at the end,
+					// with zero iterations after a nonempty match.
+					if mixed {
+						if lo == 0 {
+							results[offsets[end]] = compositeMatch{-1, offsets[end], stops[end]}
+						}
+						break
+					}
 				}
 				return results, true
 			}
