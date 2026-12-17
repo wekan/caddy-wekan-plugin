@@ -1028,9 +1028,8 @@ func preferRunLength(a, b, p, q, lo, hi int, lazy, outerLazy bool) bool {
 }
 
 // Keep the suffix separate so its own quantifiers and character classes
-// are matched at each candidate boundary. Capturing suffixes require
-// additional replacement slots and use the general matcher.
-var repeatedRunPrefix = regexp.MustCompile(strings.TrimSuffix(boundedTemplateGroup.String(), "$") + "(.*)$")
+// are matched at each candidate boundary. Resolve captures only at the chosen boundary.
+var repeatedRunPrefix = regexp.MustCompile(strings.Replace(strings.TrimSuffix(boundedTemplateGroup.String(), "$"), "(.*)", "(.*?)", 1) + "(.*)$")
 
 func templateRepeatedRun(value, pattern, prefix, repl string, global bool) (string, bool) {
 	body, anchoredStart := strings.CutPrefix(pattern, "^")
@@ -1039,11 +1038,11 @@ func templateRepeatedRun(value, pattern, prefix, repl string, global bool) (stri
 		return "", false
 	}
 	end := group[7]
-	if strings.ContainsAny(end, `(|^`) || strings.Contains(end, `\A`) || strings.Contains(end, `\b`) || strings.Contains(end, `\B`) {
+	if strings.ContainsAny(end, `|^`) || strings.Contains(end, `\A`) || strings.Contains(end, `\b`) || strings.Contains(end, `\B`) {
 		return "", false
 	}
 	suffix, err := regexp.Compile(prefix + "^(?:" + end + ")")
-	if err != nil || suffix.NumSubexp() != 0 {
+	if err != nil || suffix.NumSubexp() > 98 {
 		return "", false
 	}
 	run, err := syntax.Parse(prefix+group[2], syntax.Perl)
@@ -1102,6 +1101,14 @@ func templateRepeatedRun(value, pattern, prefix, repl string, global bool) (stri
 		}
 	}
 	name := strings.TrimSuffix(strings.TrimPrefix(group[1], "?<"), ">")
+	names := append([]string{"", name}, suffix.SubexpNames()[1:]...)
+	hasNames := false
+	for _, captureName := range names {
+		if captureName != "" {
+			hasNames = true
+			break
+		}
+	}
 	var out strings.Builder
 	cursor := 0
 	for i := 0; i < len(offsets); i++ {
@@ -1173,7 +1180,18 @@ func templateRepeatedRun(value, pattern, prefix, repl string, global bool) (stri
 			m[2], m[3] = offsets[j-width], offsets[j]
 		}
 		out.WriteString(value[cursor:m[0]])
-		text, ok := jsReplacement(repl, value, m, []string{"", name}, name != "", maxTemplateOutput-out.Len())
+		if suffix.NumSubexp() > 0 {
+			// Suffix offsets are relative to the run end. Keep -1 for
+			// optional captures that did not participate in this match.
+			indices := suffix.FindStringSubmatchIndex(value[offsets[j]:])
+			for _, index := range indices[2:] {
+				if index >= 0 {
+					index += offsets[j]
+				}
+				m = append(m, index)
+			}
+		}
+		text, ok := jsReplacement(repl, value, m, names, hasNames, maxTemplateOutput-out.Len())
 		if !ok {
 			return "", false
 		}
