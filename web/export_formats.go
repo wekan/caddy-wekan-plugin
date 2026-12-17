@@ -1262,7 +1262,7 @@ func (s *Server) externalExport(ctx context.Context, b *Board, u *User, format s
 	case "todotxt":
 		return []byte(formatTodoTxt(d))
 	case "taskwarrior":
-		return []byte(formatTaskwarrior(d))
+		return []byte(formatTaskwarrior(d, want["people"]))
 	case "zenkit":
 		return formatZenkit(d)
 	case "nullboard":

@@ -93,6 +93,7 @@ type twAnnotation struct {
 }
 
 type twTask struct {
+	Assigned         []any          `json:"-"`
 	UUID             string         `json:"uuid"`
 	Status           string         `json:"status"`
 	Description      string         `json:"description"`
@@ -110,8 +111,27 @@ type twTask struct {
 	WekanDescription string         `json:"wekandescription,omitempty"`
 }
 
+// Append numbered text attributes without changing the standard task field order.
+func (t twTask) MarshalJSON() ([]byte, error) {
+	type standardTask twTask
+	data := jsJSON(standardTask(t), "")
+	if len(t.Assigned) == 0 {
+		return data, nil
+	}
+	data = data[:len(data)-1]
+	for i, name := range t.Assigned {
+		data = append(data, `,"assigned`...)
+		if i > 0 {
+			data = strconv.AppendInt(data, int64(i+1), 10)
+		}
+		data = append(data, '"', ':')
+		data = append(data, jsJSON(name, "")...)
+	}
+	return append(data, '}'), nil
+}
+
 // formatTaskwarrior is taskwarriorFormat.js: `task import` JSON.
-func formatTaskwarrior(d extBoard) string {
+func formatTaskwarrior(d extBoard, includePeople bool) string {
 	planning := exportTextPlanning(d)
 	tasks := []twTask{}
 	blockers := externalBlockers(d.Items)
@@ -196,6 +216,9 @@ func formatTaskwarrior(d extBoard) string {
 				text = c.Author + ": " + c.Text
 			}
 			t.Annotations = append(t.Annotations, twAnnotation{Entry: compactDate(c.Date), Description: text})
+		}
+		if includePeople {
+			t.Assigned = uniqStrings(people(i))
 		}
 		tasks = append(tasks, t)
 	}

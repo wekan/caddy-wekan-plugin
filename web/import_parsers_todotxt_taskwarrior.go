@@ -257,11 +257,26 @@ func parseTaskwarrior(text string) (jsObject, error) {
 			unsupported = append(unsupported, importUnsupportedObj(at+"/status", "a recurring template is not imported; its instances are"))
 			continue
 		}
+		// Numbered custom attributes preserve punctuation in individual names.
+		var assigned []string
+		attributes := map[string]bool{}
+		for n := 1; n <= len(obj); n++ {
+			key := "assigned"
+			if n > 1 {
+				key += strconv.Itoa(n)
+			}
+			name, ok := jsGet(obj, key).(string)
+			if !ok {
+				break
+			}
+			attributes[key] = true
+			if name = jsTrim(name); name != "" {
+				assigned = append(assigned, name)
+			}
+		}
 		for _, kv := range obj {
-			if kv.Key == "assigned" {
-				if _, ok := kv.Value.(string); ok {
-					continue
-				}
+			if attributes[kv.Key] {
+				continue
 			}
 			if !contains(twMapped, kv.Key) && !contains(twIgnored, kv.Key) {
 				unsupported = append(unsupported, importUnsupportedObj(at+"/"+kv.Key, "Taskwarrior attribute "+kv.Key+" has no WeKan field"))
@@ -325,8 +340,8 @@ func parseTaskwarrior(text string) (jsObject, error) {
 			title = jsTrim(d)
 		}
 		t.set("title", title)
-		if assigned, ok := jsGet(obj, "assigned").(string); ok && jsTrim(assigned) != "" {
-			t.set("assignees", uniqStrings([]string{jsTrim(assigned)}))
+		if len(assigned) > 0 {
+			t.set("assignees", uniqStrings(assigned))
 		}
 		desc := ""
 		if d, ok := jsGet(obj, "wekandescription").(string); ok {
