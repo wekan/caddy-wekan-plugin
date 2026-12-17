@@ -302,6 +302,8 @@ func (s *Server) replayHistoryRow(ctx context.Context, u *User, row map[string]a
 				empty = []any{}
 			case "coverId", "backgroundImageURL":
 				empty = ""
+			case "archived":
+				empty = false
 			}
 			if empty != nil {
 				row = maps.Clone(row)
@@ -1087,6 +1089,9 @@ func (s *Server) applyHistoryRow(ctx context.Context, row map[string]any, direct
 					return false
 				}
 				filter["archived"] = state
+				if !state {
+					filter["archived"] = bson.M{"$in": bson.A{nil, false}}
+				}
 			}
 			now := time.Now().UTC()
 			set := bson.M{"archived": archived, "modifiedAt": now}
