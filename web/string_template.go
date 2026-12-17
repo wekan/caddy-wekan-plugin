@@ -580,6 +580,15 @@ func expandTemplateIterations(group string, minimum, maximum int, lazy string) s
 // Every capture in a fixed block participates on every iteration.
 func templateFixedBlock(re *syntax.Regexp) bool {
 	switch re.Op {
+	case syntax.OpAlternate:
+		width := templateRegexMinimumWidth(re)
+		for _, branch := range re.Sub {
+			// A capture inside only one branch could retain a stale value.
+			if branch.MaxCap() != 0 || !templateFixedBlock(branch) || templateRegexMinimumWidth(branch) != width {
+				return false
+			}
+		}
+		return true
 	case syntax.OpLiteral, syntax.OpCharClass, syntax.OpAnyChar, syntax.OpAnyCharNotNL:
 		return true
 	case syntax.OpCapture, syntax.OpConcat:
