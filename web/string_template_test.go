@@ -1484,6 +1484,21 @@ func TestTemplateRegexLargeVariableRepeats(t *testing.T) {
 	}
 }
 
+func TestTemplateRegexDelimitedRuns(t *testing.T) {
+	for _, tc := range []struct{ input, pattern, want string }{
+		{"xabaaaa!zaaaaa!", "(?<last>a{1,3}){1,99999}!", "xab[a]z[aa]"},
+		{"xaaaaaaa!", "(?<last>a{4,5}){1,99999}!", "xaa[aaaaa]"},
+		{"zaaaaa!qaaaa!", "(?<last>a{2,4}?){1,99999}?!", "z[aaa]q[aa]"},
+		{"zaaaaa", "(?<last>a{1,3}){1,99999}$", "z[aa]"},
+		{"zaaaaa", "(?<last>a{1,3}){1,99999}!", "zaaaaa"},
+	} {
+		got, ok := templateRegexReplace(tc.input, tc.pattern, "g", "[$<last>]")
+		if !ok || got != tc.want {
+			t.Errorf("%s: got %.50q (%t)", tc.pattern, got, ok)
+		}
+	}
+}
+
 func TestTemplateRegexFiniteBranchSearch(t *testing.T) {
 	for _, tc := range []struct{ input, pattern, want string }{
 		{strings.Repeat("a", 3602) + "!", "(?:(?:(?<left>a{2})|(?<right>a{3}))??){1100,1200}?!$", "aa[/aaa]"},

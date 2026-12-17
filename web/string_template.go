@@ -996,10 +996,10 @@ func expandTemplateLineBreaks(pattern, lineBreak string) string {
 	return out.String()
 }
 
-func templateAnchoredRun(value, pattern, prefix, repl string) (string, bool) {
+func templateDelimitedRun(value, pattern, prefix, repl string, global bool) (string, bool) {
 	start, body, end := templateRepeatEnvelope(pattern)
 	group := boundedTemplateGroup.FindStringSubmatch(body)
-	if start != "^" || !strings.HasSuffix(end, "$") || strings.Contains(prefix, "m") || group == nil || group[1] == "?:" || group[4] == "," {
+	if (start != "^" && start != "") || end == "" || strings.HasSuffix(end, `\z`) || strings.Contains(prefix, "m") || group == nil || group[1] == "?:" || group[4] == "," {
 		return "", false
 	}
 	run, err := syntax.Parse(prefix+group[2], syntax.Perl)
@@ -1024,33 +1024,72 @@ func templateAnchoredRun(value, pattern, prefix, repl string) (string, bool) {
 	if hi < lo {
 		return "", false
 	}
-	subject, ok := strings.CutSuffix(value, strings.TrimSuffix(end, "$"))
-	valid, err := regexp.Compile("^(?:" + unit.String() + ")*$")
-	if err != nil {
+	anchored := strings.HasSuffix(end, "$")
+	suffix := strings.TrimSuffix(end, "$")
+	valid, err := regexp.Compile("^(?:" + unit.String() + ")$")
+	if err != nil || (!anchored && valid.MatchString(suffix[:1])) {
 		return "", false
 	}
-	if !ok || !valid.MatchString(subject) {
-		return value, true
+	// A non-overlapping delimiter or end anchor fixes the run length.
+	// Index scalar boundaries once to avoid rescanning failed starts.
+	offsets := make([]int, 0, len(value)+1)
+	for i := range value {
+		offsets = append(offsets, i)
 	}
-	n := utf8.RuneCountInString(subject)
-	lo = max(lo, (n+run.Max-1)/run.Max)
-	hi = min(hi, n/run.Min)
-	if lo > hi {
-		return value, true
-	}
-	m := []int{0, len(value), -1, -1}
-	if n > 0 {
-		// Greedy runs fill the earliest slots first. Lazy runs reserve
-		// as many slots as possible and grow the final slot first.
-		width := max(run.Min, n-(lo-1)*run.Max)
-		if run.Flags&syntax.NonGreedy != 0 {
-			width = min(run.Max, n-(hi-1)*run.Min)
+	offsets = append(offsets, len(value))
+	stops := make([]int, len(offsets))
+	for i := len(offsets) - 1; i >= 0; i-- {
+		stops[i] = i
+		if i+1 < len(offsets) && valid.MatchString(value[offsets[i]:offsets[i+1]]) {
+			stops[i] = stops[i+1]
 		}
-		m[3] = len(subject)
-		m[2] = len(string([]rune(subject)[:n-width]))
 	}
 	name := strings.TrimSuffix(strings.TrimPrefix(group[1], "?<"), ">")
-	return jsReplacement(repl, value, m, []string{"", name}, name != "", maxTemplateOutput)
+	var out strings.Builder
+	cursor := 0
+	for i := 0; i < len(offsets); i++ {
+		if start != "" && i != 0 {
+			break
+		}
+		if offsets[i] < cursor {
+			continue
+		}
+		j := stops[i]
+		if anchored {
+			j = len(offsets) - 1 - len(suffix)
+		}
+		if j < i || j > stops[i] || !strings.HasPrefix(value[offsets[j]:], suffix) {
+			continue
+		}
+		n := j - i
+		least, most := max(lo, (n+run.Max-1)/run.Max), min(hi, n/run.Min)
+		if least > most {
+			continue
+		}
+		m := []int{offsets[i], offsets[j] + len(suffix), -1, -1}
+		if n > 0 {
+			width := max(run.Min, n-(least-1)*run.Max)
+			if run.Flags&syntax.NonGreedy != 0 {
+				width = min(run.Max, n-(most-1)*run.Min)
+			}
+			m[2], m[3] = offsets[j-width], offsets[j]
+		}
+		out.WriteString(value[cursor:m[0]])
+		text, ok := jsReplacement(repl, value, m, []string{"", name}, name != "", maxTemplateOutput-out.Len())
+		if !ok {
+			return "", false
+		}
+		out.WriteString(text)
+		cursor = m[1]
+		if !global {
+			break
+		}
+	}
+	if out.Len()+len(value)-cursor > maxTemplateOutput {
+		return "", false
+	}
+	out.WriteString(value[cursor:])
+	return out.String(), true
 }
 
 // For finite lazy optional repeats, required slots try empty first.
@@ -1446,7 +1485,7 @@ func templateRegexReplace(value, pattern, flags, repl string) (string, bool) {
 	var capture []string
 	re, err := regexp.Compile(prefix + expandTemplateLineBreaks(pattern, lineBreak))
 	if err != nil {
-		if result, ok := templateAnchoredRun(value, pattern, prefix, repl); ok {
+		if result, ok := templateDelimitedRun(value, pattern, prefix, repl, global); ok {
 			return result, true
 		}
 		if result, ok := templateFiniteBranches(value, pattern, prefix, repl, global); ok {
