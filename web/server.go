@@ -425,6 +425,8 @@ func (s *Server) routes() {
 	m.HandleFunc("POST /sign-in", s.signIn)
 	m.HandleFunc("POST /logout", s.logout)
 	m.HandleFunc("GET /{$}", s.page(s.allBoards))
+	m.Handle("GET /templates", http.RedirectHandler("/allboards/templates", http.StatusFound))
+	m.Handle("GET /remaining", http.RedirectHandler("/allboards/remaining", http.StatusFound))
 	m.HandleFunc("GET /allboards/{section...}", s.page(s.allBoards))
 	m.HandleFunc("GET /global-search", s.page(s.globalSearch))
 	m.HandleFunc("GET /public", s.page(s.publicBoards))
@@ -772,7 +774,7 @@ func (s *Server) allBoards(w http.ResponseWriter, r *http.Request, u *User) {
 	}
 	remaining := slices.Clone(boards)
 	for _, b := range starred {
-		if !listed[b.ID] {
+		if !listed[b.ID] && b.Type != "template-container" && b.Type != "template-board" {
 			remaining = append(remaining, b)
 		}
 	}
@@ -844,7 +846,7 @@ func (s *Server) restoreBoardPage(w http.ResponseWriter, r *http.Request, u *Use
 // templateBoardsOf are the user's template boards.
 func (s *Server) templateBoardsOf(ctx context.Context, userID string) ([]Board, error) {
 	cur, err := s.db.Collection("boards").Find(ctx, bson.M{"archived": false, "members": bson.M{"$elemMatch": bson.M{"userId": eq(userID), "isActive": true}},
-		"type": bson.M{"$in": []string{"template-container", "template-board"}}}, options.Find().SetSort(bson.D{{Key: "sort", Value: 1}, {Key: "title", Value: 1}}))
+		"type": "template-container"}, options.Find().SetSort(bson.D{{Key: "sort", Value: 1}, {Key: "title", Value: 1}}))
 	if err != nil {
 		return nil, err
 	}

@@ -148,6 +148,10 @@ html(lang="{{.L}}", dir="{{if .Lang.RTL}}rtl{{else}}ltr{{end}}", data-browser-la
                     |  {{t $.L "admin-panel"}}
               hr
               li
+                a.board-header-btn(href="/allboards/templates")
+                  i.fa.fa-clone
+                  |  {{t $.L "templates"}}
+              li
                 a.board-header-btn.js-open-archived-board(href="/allboards/archive")
                   i.fa.fa-archive
                   |  {{t $.L "archives"}}
