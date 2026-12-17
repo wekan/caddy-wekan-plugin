@@ -75,6 +75,7 @@ html(lang="{{.L}}", dir="{{if .Lang.RTL}}rtl{{else}}ltr{{end}}", data-browser-la
                 label
                   input.js-multiline-title-mode(type="radio", name="titleMode", value="separate")
                   |  {{tv $.L "many-items" "items" (t $.L "boards")}}
+              button.js-board-template(type="button", data-empty="{{t $.L `no-results`}}", data-search="{{t $.L `search`}}") {{t $.L "board-templates-swimlane"}}
               input.primary.wide(type="submit", value="{{t $.L `create`}}")
         if .User.IsAdmin
           a.js-admin-people(href="/admin/people") {{t $.L "admin-panel"}} / {{t $.L "people"}}

@@ -272,3 +272,60 @@ func (s *Server) methodCreateBoardFromCard(r *http.Request, u *User, args []json
 	s.hub.publishFrom(b.ID, "board-changed", r.Header.Get("X-Weddy-Page"))
 	return target.ID, nil
 }
+
+// Resolve the current user's container and lane on every opening of the picker.
+func (s *Server) methodCurrentBoardTemplates(r *http.Request, u *User, args []json.RawMessage) (any, error) {
+	ctx := r.Context()
+	out := []map[string]string{}
+	var current struct {
+		Profile struct {
+			Container string `bson:"templatesBoardId"`
+			Lane      string `bson:"boardTemplatesSwimlaneId"`
+		} `bson:"profile"`
+	}
+	if err := s.db.Collection("users").FindOne(ctx, bson.M{"_id": eq(u.ID)}).Decode(&current); err != nil {
+		return nil, err
+	}
+	p := current.Profile
+	if !validID(p.Container) || !validID(p.Lane) {
+		return out, nil
+	}
+	var container Board
+	err := s.db.Collection("boards").FindOne(ctx, bson.M{"_id": eq(p.Container)}).Decode(&container)
+	if errors.Is(err, mongo.ErrNoDocuments) {
+		return out, nil
+	}
+	if err != nil {
+		return nil, err
+	}
+	if container.Archived || container.Type != "template-container" || !container.AdminOf(u.ID) {
+		return out, nil
+	}
+	filter := bson.M{"boardId": eq(p.Container), "swimlaneId": eq(p.Lane), "archived": bson.M{"$ne": true}, "deletedAt": nil, "type": "cardType-linkedBoard"}
+	cur, err := s.db.Collection("cards").Find(ctx, filter)
+	if err != nil {
+		return nil, err
+	}
+	defer cur.Close(ctx)
+	for cur.Next(ctx) {
+		var card Card
+		if err := cur.Decode(&card); err != nil {
+			return nil, err
+		}
+		if !validID(card.LinkedID) {
+			continue
+		}
+		var b Board
+		err := s.db.Collection("boards").FindOne(ctx, bson.M{"_id": eq(card.LinkedID)}).Decode(&b)
+		if errors.Is(err, mongo.ErrNoDocuments) {
+			continue
+		}
+		if err != nil {
+			return nil, err
+		}
+		if !b.Archived && b.Type == "template-board" && b.AdminOf(u.ID) {
+			out = append(out, map[string]string{"id": b.ID, "title": card.Title})
+		}
+	}
+	return out, cur.Err()
+}

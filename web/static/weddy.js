@@ -1766,6 +1766,59 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     sidebarState('filter', false);
   });
   // WeKan's header Create Board icon: the pop-over, its title to type into.
+  up.on('click', '.js-board-template', async function (event, button) {
+    event.preventDefault();
+    const form = button.form;
+    const title = form.querySelector('.js-new-board-title');
+    title.classList.add('js-element-title');
+    form.querySelectorAll('fieldset, [type=submit]').forEach(el => { el.hidden = true; });
+    const search = document.createElement('input');
+    search.type = 'search';
+    search.name = 'searchTerm';
+    search.placeholder = button.dataset.search;
+    search.setAttribute('aria-label', search.placeholder);
+    const results = document.createElement('div');
+    results.setAttribute('aria-live', 'polite');
+    const empty = document.createElement('p');
+    empty.textContent = button.dataset.empty;
+    empty.hidden = true;
+    button.replaceWith(search, results, empty);
+    title.focus();
+    form.addEventListener('submit', e => e.preventDefault());
+    function filter() {
+      const term = search.value.trim().toLocaleLowerCase();
+      for (const item of results.children) item.hidden = !item.textContent.toLocaleLowerCase().includes(term);
+      empty.hidden = !!results.querySelector('button:not([hidden])');
+    }
+    search.addEventListener('input', filter);
+    try {
+      const templates = await window.Meteor.callAsync('currentBoardTemplates');
+      for (const template of templates) {
+        const item = document.createElement('button');
+        item.type = 'button';
+        item.className = 'js-minicard';
+        item.textContent = template.title;
+        item.addEventListener('click', async () => {
+          if (results.inert) return;
+          results.inert = true;
+          try {
+            const id = await window.Meteor.callAsync('copyBoard', template.id, {
+              title: title.value.trim() || template.title, type: 'board',
+            });
+            location.assign('/b/' + encodeURIComponent(id) + '/board');
+          } catch (error) {
+            results.inert = false;
+            window.alert(error.message);
+          }
+        });
+        results.append(item);
+      }
+      filter();
+    } catch (error) {
+      results.textContent = error.message;
+    }
+  });
+
   up.on('click', '.js-create-board', function (event) {
     event.preventDefault();
     openPopOver('create-board');

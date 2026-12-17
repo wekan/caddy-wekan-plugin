@@ -135,6 +135,7 @@ func (s *Server) methods() map[string]methodFunc {
 		"addBoardDomain":                    s.methodAddBoardDomain,
 		"removeBoardDomain":                 s.methodRemoveBoardDomain,
 		"watch":                             s.methodWatch,
+		"currentBoardTemplates":            s.methodCurrentBoardTemplates,
 		"ensureTemplatesBoard":              s.methodEnsureTemplatesBoard,
 		"createBoardWithInitialSwimlanes":   s.methodCreateBoardWithInitialSwimlanes,
 		"importBoard":                       s.methodImportBoard,
