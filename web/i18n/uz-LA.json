@@ -2112,6 +2112,7 @@
   "scrum-category-backlog": "Vazifalar roʻyxati",
   "scrum-category-doing": "Bajarilmoqda",
   "scrum-category-done": "Bajarilgan",
+  "api-import-token": "Kirish tokeni",
   "list-sync-clear": "Sinxronlashni to'xtatish",
   "list-sync-enabled": "Sinxronlash yoqilgan",
   "list-sync-menu": "Sinxronlash",

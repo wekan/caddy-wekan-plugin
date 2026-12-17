@@ -2112,6 +2112,7 @@
   "scrum-category-backlog": "Resèrva de trabalh",
   "scrum-category-doing": "En cors",
   "scrum-category-done": "Acabat",
+  "api-import-token": "Geton d'accès",
   "list-sync-clear": "Arrestar la sincronizacion",
   "list-sync-enabled": "Sincronizacion activada",
   "list-sync-menu": "Sincronizacion",

@@ -152,6 +152,7 @@ func (s *Server) methods() map[string]methodFunc {
 		"repositoryLinkedCards":             s.methodRepositoryLinkedCards,
 		"repositoryIssuePage":               s.methodRepositoryIssuePage,
 		"hasListSyncCredential":             s.methodHasListSyncCredential,
+		"apiImportList":                     s.methodImportTaskLists,
 		"setListSyncSource":                 s.methodSetListSyncSource,
 		"copyList":                          s.methodCopyList,
 		"copySwimlane":                      s.methodCopySwimlane,

@@ -2112,6 +2112,7 @@
   "scrum-category-backlog": "වැඩ ලැයිස්තුව",
   "scrum-category-doing": "කරමින් පවතින",
   "scrum-category-done": "නිම කළ",
+  "api-import-token": "ප්‍රවේශ ටෝකනය",
   "list-sync-clear": "සමමුහුර්තකරණය නවත්වන්න",
   "list-sync-enabled": "සමමුහුර්තකරණය සක්‍රීයයි",
   "list-sync-menu": "සමමුහුර්තකරණය",

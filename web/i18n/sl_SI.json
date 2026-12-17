@@ -2112,6 +2112,7 @@
   "scrum-category-backlog": "Seznam zahtev",
   "scrum-category-doing": "V teku",
   "scrum-category-done": "Končano",
+  "api-import-token": "Dostopni žeton",
   "list-sync-clear": "Ustavi sinhronizacijo",
   "list-sync-enabled": "Sinhronizacija omogočena",
   "list-sync-menu": "Sinhronizacija",

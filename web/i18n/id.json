@@ -2112,6 +2112,7 @@
   "scrum-category-backlog": "Daftar pekerjaan",
   "scrum-category-doing": "Sedang dikerjakan",
   "scrum-category-done": "Selesai",
+  "api-import-token": "Token akses",
   "list-sync-clear": "Hentikan sinkronisasi",
   "list-sync-enabled": "Sinkronisasi diaktifkan",
   "list-sync-menu": "Sinkronisasi",

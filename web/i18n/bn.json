@@ -2112,6 +2112,7 @@
   "scrum-category-backlog": "অপেক্ষমাণ কাজ",
   "scrum-category-doing": "চলছে",
   "scrum-category-done": "সম্পন্ন",
+  "api-import-token": "অ্যাক্সেস টোকেন",
   "list-sync-clear": "সিঙ্ক বন্ধ করুন",
   "list-sync-enabled": "সিঙ্ক সক্ষম",
   "list-sync-menu": "সিঙ্ক",

@@ -1887,6 +1887,11 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
       open: function (name, options) {
         return function () {
           var context = options && options.dataContext;
+          if (name === 'listSync' && context && context._id) {
+            menuList = document.getElementById('js-list-' + context._id);
+            if (menuList) openListSync();
+            return;
+          }
           if (name === 'exportCard' && context && context._id && context.listId) {
             openScope('export', 'card', { cardId: context._id, listId: context.listId });
             return;
@@ -6129,6 +6134,9 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
   });
   up.on('click', '.js-pop-over .js-list-sync', function (event) {
     event.preventDefault();
+    openListSync();
+  });
+  function openListSync() {
     var source = menuList && menuList.querySelector('.js-sync-source');
     var settings = source && source.dataset;
     openPopOver('list-sync');
@@ -6193,7 +6201,17 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
       };
       editor.dataset.sprint = settings.sprint || 'false';
       editor.elements.sprint.checked = editor.dataset.sprint === 'true';
+      if (!settings.type) {
+        summary.querySelector('.js-list-sync-type').classList.remove('js-list-sync-type');
+        summary.querySelector('.js-list-sync-project-key').classList.remove('js-list-sync-project-key');
+        editor.elements.provider.classList.add('js-list-sync-type');
+        editor.elements.provider.add(new Option('Microsoft To Do', 'mstodo'));
+      }
       editor.elements.provider.onchange = function () {
+        if (editor.elements.provider.value === 'mstodo' && !settings.type) {
+          openMicrosoftSetup(editor);
+          return;
+        }
         var gitlab = editor.elements.provider.value === 'gitlab';
         editor.elements.sprint.closest('label').hidden = !gitlab;
         editor.elements.estimateSourceField.closest('label').hidden = !gitlab;
@@ -6220,7 +6238,98 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     stop.hidden = !settings.revision;
     stop.dataset.list = menuList.dataset.list;
     stop.dataset.revision = settings.revision;
-  });
+  }
+
+  function openMicrosoftSetup(editor) {
+    var listId = editor.dataset.list;
+    var picker = editor.elements.provider;
+    var labels = picker.dataset;
+    var sourceLabel = picker.closest('label');
+    var form = document.createElement('form');
+    form.method = 'post';
+    form.append(sourceLabel);
+    editor.replaceWith(form);
+    picker.onchange = function () {
+      var provider = picker.value;
+      openListSync();
+      var select = document.querySelector('.js-pop-over .js-repository-provider');
+      if (select) { select.value = provider; select.onchange(); }
+    };
+    function control(tag, cls, caption) {
+      var node = document.createElement(tag);
+      node.className = cls;
+      var label = document.createElement('label');
+      label.append(caption, node);
+      form.append(label);
+      return node;
+    }
+    var token = control('input', 'js-list-sync-token', labels.apiImportToken);
+    token.type = 'password';
+    token.autocomplete = 'off';
+    token.required = true;
+    var find = document.createElement('button');
+    find.type = 'button';
+    find.className = 'js-list-sync-find';
+    find.textContent = labels.search;
+    form.append(find);
+    var found = document.createElement('select');
+    found.className = 'js-list-sync-found';
+    found.hidden = true;
+    form.append(found);
+    var project = control('input', 'js-list-sync-project-key', labels.listSyncProjectKey);
+    project.required = true;
+    var fields = { title: labels.title, description: labels.description, startDate: labels.cloudStartDate,
+      dueDate: labels.dueDate, reminderDate: '🔔 ' + labels.date, labels: labels.labels };
+    Object.keys(fields).forEach(function (field) {
+      var box = control('input', 'js-toggle-sync-field', fields[field]);
+      box.type = 'checkbox';
+      box.dataset.field = field;
+      box.checked = field === 'title' || field === 'description';
+      box.disabled = field === 'title';
+    });
+    var save = document.createElement('button');
+    save.type = 'submit';
+    save.className = 'primary js-list-sync-save';
+    save.textContent = labels.save;
+    var error = document.createElement('p');
+    error.setAttribute('role', 'alert');
+    error.textContent = labels.error;
+    error.hidden = true;
+    form.append(save, error);
+    found.onchange = function () { project.value = found.value; };
+    token.oninput = function () { found.replaceChildren(); found.hidden = true; project.value = ''; };
+    find.onclick = async function () {
+      if (!token.reportValidity()) return;
+      var credential = token.value;
+      error.hidden = true;
+      save.disabled = find.disabled = true;
+      try {
+        var lists = await window.Meteor.callAsync('apiImportList', 'mstodo', { token: credential });
+        if (!form.isConnected || credential !== token.value) return;
+        found.replaceChildren();
+        lists.forEach(function (list) { found.add(new Option(list.name, list.id)); });
+        found.hidden = !found.length;
+        found.onchange();
+      } catch (_) { error.hidden = false; }
+      finally { save.disabled = find.disabled = false; }
+    };
+    form.onsubmit = async function (event) {
+      event.preventDefault();
+      if (save.disabled) return;
+      save.disabled = find.disabled = true;
+      error.hidden = true;
+      try {
+        var chosen = Array.from(form.querySelectorAll('input:checked'), function (box) { return box.dataset.field; });
+        await window.Meteor.callAsync('setListSyncSource', listId, {
+          type: 'mstodo', projectKey: project.value.trim(), token: token.value, fields: chosen,
+        });
+        token.value = '';
+        closePopOvers();
+        reloadBoard();
+      } catch (_) { error.hidden = false; }
+      finally { save.disabled = find.disabled = false; }
+    };
+  }
   up.on('click', '.js-private-preview', async function (event, button) {
     event.preventDefault();
     var summary = button.closest('.js-list-sync-summary');

@@ -2112,6 +2112,7 @@
   "scrum-category-backlog": "बैकलॉग",
   "scrum-category-doing": "प्रगति में",
   "scrum-category-done": "पूर्ण",
+  "api-import-token": "एक्सेस टोकन",
   "list-sync-clear": "सिंक बंद करें",
   "list-sync-enabled": "सिंक सक्षम है",
   "list-sync-menu": "सिंक",

@@ -528,3 +528,49 @@ func repositoryProfiles(ctx context.Context, data json.RawMessage, kind, origin,
 	}
 	return json.Marshal(issues)
 }
+
+// Only the signed-in user's supplied Graph token is used for discovery.
+// Never accept a caller's origin or follow an arbitrary continuation URL.
+func (s *Server) methodImportTaskLists(r *http.Request, u *User, args []json.RawMessage) (any, error) {
+	invalid := &methodError{"invalid-sync-source", "Invalid Microsoft To Do request"}
+	var provider string
+	var cfg map[string]string
+	if len(args) != 2 || json.Unmarshal(args[0], &provider) != nil || provider != "mstodo" || json.Unmarshal(args[1], &cfg) != nil || len(cfg) != 1 {
+		return nil, invalid
+	}
+	token := cfg["token"]
+	if strings.TrimSpace(token) == "" || len(token) > 16384 || strings.ContainsAny(token, "\x00\r\n") {
+		return nil, invalid
+	}
+	const endpoint = "https://graph.microsoft.com/v1.0/me/todo/lists"
+	target := endpoint
+	result := []map[string]string{}
+	failed := &methodError{"sync-fetch-failed", "Microsoft To Do list lookup failed"}
+	for page := 0; page < 10; page++ {
+		body, err := repositoryGet(r.Context(), target, "Authorization", "Bearer "+token)
+		var data struct {
+			Lists []struct {
+				ID   string `json:"id"`
+				Name string `json:"displayName"`
+			} `json:"value"`
+			Next string `json:"@odata.nextLink"`
+		}
+		if err != nil || json.Unmarshal(body, &data) != nil || data.Lists == nil || len(data.Lists)+len(result) > 2000 {
+			return nil, failed
+		}
+		for _, list := range data.Lists {
+			if !msTaskID.MatchString(list.ID) || list.ID == "all" {
+				return nil, failed
+			}
+			result = append(result, map[string]string{"id": list.ID, "name": orDefault(list.Name, list.ID)})
+		}
+		if data.Next == "" {
+			return result, nil
+		}
+		if !strings.HasPrefix(data.Next, endpoint+"?") || len(data.Next) > 4096 || strings.ContainsAny(data.Next, "#\r\n") {
+			return nil, failed
+		}
+		target = data.Next
+	}
+	return nil, failed
+}

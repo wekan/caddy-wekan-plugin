@@ -2112,6 +2112,7 @@
   "scrum-category-backlog": "बाँकी कामहरू",
   "scrum-category-doing": "चलिरहेको",
   "scrum-category-done": "सम्पन्न",
+  "api-import-token": "पहुँच टोकन",
   "list-sync-clear": "सिंक्रोनाइज रोक्नुहोस्",
   "list-sync-enabled": "सिंक्रोनाइज सक्षम",
   "list-sync-menu": "सिंक्रोनाइज",

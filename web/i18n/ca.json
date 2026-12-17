@@ -2112,6 +2112,7 @@
   "scrum-category-backlog": "Tasques pendents",
   "scrum-category-doing": "En curs",
   "scrum-category-done": "Fet",
+  "api-import-token": "Testimoni d'accés",
   "list-sync-clear": "Atura la sincronització",
   "list-sync-enabled": "Sincronització activada",
   "list-sync-menu": "Sincronització",

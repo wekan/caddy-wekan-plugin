@@ -107,7 +107,7 @@ func (s *Server) methodSetListSyncSource(r *http.Request, u *User, args []json.R
 		}
 		provider, _ := cfg["type"].(string)
 		_, origin := publicProvider(provider)
-		if provider == "" || origin == "" || (cfg["url"] != nil && cfg["url"] != "" && cfg["url"] != origin) {
+		if provider == "" || origin == "" || (provider != "mstodo" && cfg["url"] != nil && cfg["url"] != "" && cfg["url"] != origin) {
 			return nil, invalid
 		}
 		project, _ := cfg["projectKey"].(string)
@@ -117,6 +117,10 @@ func (s *Server) methodSetListSyncSource(r *http.Request, u *User, args []json.R
 		if fields, ok := cfg["fields"].([]any); ok {
 			for _, field := range fields {
 				switch field {
+				case "spentTime":
+					if provider != "mstodo" {
+						return nil, invalid
+					}
 				case "title":
 					title = true
 				case "description":

@@ -2112,6 +2112,7 @@
   "scrum-category-backlog": "Verkefnalisti",
   "scrum-category-doing": "Í vinnslu",
   "scrum-category-done": "Lokið",
+  "api-import-token": "Aðgangstóki",
   "list-sync-clear": "Stöðva samstillingu",
   "list-sync-enabled": "Samstilling virk",
   "list-sync-menu": "Samstilling",

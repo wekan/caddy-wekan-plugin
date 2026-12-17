@@ -2112,6 +2112,7 @@
   "scrum-category-backlog": "Աշխատանքների ցանկ",
   "scrum-category-doing": "Ընթացքի մեջ",
   "scrum-category-done": "Ավարտված",
+  "api-import-token": "Մուտքի տոկեն",
   "list-sync-clear": "Դադարեցնել համաժամացումը",
   "list-sync-enabled": "Համաժամացումը միացված է",
   "list-sync-menu": "Համաժամացում",

@@ -2112,6 +2112,7 @@
   "scrum-category-backlog": "बाकी काम के सूची",
   "scrum-category-doing": "काम चल रहल बा",
   "scrum-category-done": "पूरा",
+  "api-import-token": "एक्सेस टोकन",
   "list-sync-clear": "सिंक बंद करीं",
   "list-sync-enabled": "सिंक सक्रिय बा",
   "list-sync-menu": "सिंक",

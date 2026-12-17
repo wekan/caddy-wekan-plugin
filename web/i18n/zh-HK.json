@@ -2112,6 +2112,7 @@
   "scrum-category-backlog": "待辦清單",
   "scrum-category-doing": "進行中",
   "scrum-category-done": "已完成",
+  "api-import-token": "存取權杖",
   "list-sync-clear": "停止同步",
   "list-sync-enabled": "已啟用同步",
   "list-sync-menu": "同步",

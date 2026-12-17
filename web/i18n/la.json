@@ -2112,6 +2112,7 @@
   "scrum-category-backlog": "Opera pendentia",
   "scrum-category-doing": "In cursu",
   "scrum-category-done": "Factum",
+  "api-import-token": "Signum accessus",
   "list-sync-clear": "Siste synchronizationem",
   "list-sync-enabled": "Synchronizatio activa",
   "list-sync-menu": "Synchronizatio",

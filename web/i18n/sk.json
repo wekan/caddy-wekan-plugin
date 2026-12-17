@@ -2112,6 +2112,7 @@
   "scrum-category-backlog": "Zásobník práce",
   "scrum-category-doing": "Prebieha",
   "scrum-category-done": "Dokončené",
+  "api-import-token": "Prístupový token",
   "list-sync-clear": "Zastaviť synchronizáciu",
   "list-sync-enabled": "Synchronizácia zapnutá",
   "list-sync-menu": "Synchronizácia",

@@ -2112,6 +2112,7 @@
   "scrum-category-backlog": "バックログ",
   "scrum-category-doing": "進行中",
   "scrum-category-done": "完了",
+  "api-import-token": "アクセストークン",
   "list-sync-clear": "同期を停止",
   "list-sync-enabled": "同期を有効化",
   "list-sync-menu": "同期",

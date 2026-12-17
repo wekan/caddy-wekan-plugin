@@ -2112,6 +2112,7 @@
   "scrum-category-backlog": "Glista da lavurs",
   "scrum-category-doing": "En elavuraziun",
   "scrum-category-done": "Terminà",
+  "api-import-token": "Token d'access",
   "list-sync-clear": "Chalar la sincronisaziun",
   "list-sync-enabled": "Sincronisaziun activada",
   "list-sync-menu": "Sincronisaziun",

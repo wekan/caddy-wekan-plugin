@@ -2,6 +2,7 @@ package web
 
 import (
 	"context"
+	"encoding/json"
 	"io"
 	"net/http"
 	"net/url"
@@ -381,5 +382,42 @@ func TestRepositoryTodoistComments(t *testing.T) {
 	}
 	if read("P1/S1", 6) == nil || read("P1/S1", 5, "comments") == nil || read("P1/S2", 6, "comments") == nil || read("P1/S1", 6, "comments") != nil || calls != 3 {
 		t.Fatal("unexpected comment scope")
+	}
+}
+
+func TestMicrosoftToDoDiscovery(t *testing.T) {
+	old := http.DefaultTransport
+	defer func() { http.DefaultTransport = old }()
+	calls := 0
+	http.DefaultTransport = repositoryTransport(func(r *http.Request) (*http.Response, error) {
+		calls++
+		target := "https://graph.microsoft.com/v1.0/me/todo/lists"
+		data := `{"value":[{"id":"work=","displayName":"Work","private":true}],"@odata.nextLink":"` + target + `?$skip=1"}`
+		if calls == 2 {
+			target += "?$skip=1"
+			data = `{"value":[{"id":"other"}]}`
+		}
+		if calls == 3 {
+			data = `{"value":[],"@odata.nextLink":"https://other.invalid/lists"}`
+		}
+		if r.URL.String() != target || r.Header.Get("Authorization") != "Bearer synthetic" {
+			t.Fatal("unexpected Graph target")
+		}
+		return &http.Response{StatusCode: 200, Body: io.NopCloser(strings.NewReader(data))}, nil
+	})
+	req, _ := http.NewRequest("POST", "/", nil)
+	lookup := func(cfg string) (any, error) {
+		return (&Server{}).methodImportTaskLists(req, &User{}, []json.RawMessage{json.RawMessage(`"mstodo"`), json.RawMessage(cfg)})
+	}
+	if _, err := lookup(`{"token":"synthetic","url":"https://other.invalid"}`); err == nil {
+		t.Fatal("accepted custom origin")
+	}
+	rows, err := lookup(`{"token":"synthetic"}`)
+	raw, _ := json.Marshal(rows)
+	if err != nil || string(raw) != `[{"id":"work=","name":"Work"},{"id":"other","name":"other"}]` {
+		t.Fatal(string(raw), err)
+	}
+	if _, err := lookup(`{"token":"synthetic"}`); err == nil || calls != 3 {
+		t.Fatal("foreign continuation")
 	}
 }

@@ -2112,6 +2112,7 @@
   "scrum-category-backlog": "Kehitysjono",
   "scrum-category-doing": "Työn alla",
   "scrum-category-done": "Valmis",
+  "api-import-token": "Käyttöoikeustunniste",
   "list-sync-clear": "Lopeta synkronointi",
   "list-sync-enabled": "Synkronointi käytössä",
   "list-sync-menu": "Synkronointi",

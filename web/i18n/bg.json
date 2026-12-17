@@ -2112,6 +2112,7 @@
   "scrum-category-backlog": "Списък със задачи",
   "scrum-category-doing": "В процес на изпълнение",
   "scrum-category-done": "Завършено",
+  "api-import-token": "Токен за достъп",
   "list-sync-clear": "Спри синхронизацията",
   "list-sync-enabled": "Синхронизацията е включена",
   "list-sync-menu": "Синхронизация",

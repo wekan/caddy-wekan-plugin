@@ -2112,6 +2112,7 @@
   "scrum-category-backlog": "Листа захтева",
   "scrum-category-doing": "У току",
   "scrum-category-done": "Завршено",
+  "api-import-token": "Приступни токен",
   "list-sync-clear": "Заустави синхронизацију",
   "list-sync-enabled": "Синхронизација укључена",
   "list-sync-menu": "Синхронизација",

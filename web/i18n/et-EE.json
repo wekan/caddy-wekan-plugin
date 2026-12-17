@@ -2112,6 +2112,7 @@
   "scrum-category-backlog": "Tööde loend",
   "scrum-category-doing": "Pooleli",
   "scrum-category-done": "Tehtud",
+  "api-import-token": "Juurdepääsutõend",
   "list-sync-clear": "Peata sünkroonimine",
   "list-sync-enabled": "Sünkroonimine lubatud",
   "list-sync-menu": "Sünkroonimine",

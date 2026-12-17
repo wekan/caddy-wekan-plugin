@@ -2112,6 +2112,7 @@
   "scrum-category-backlog": "Werkagterstand",
   "scrum-category-doing": "Aan die gang",
   "scrum-category-done": "Voltooi",
+  "api-import-token": "Toegangstoken",
   "list-sync-clear": "Stop sinkronisasie",
   "list-sync-enabled": "Sinkronisasie geaktiveer",
   "list-sync-menu": "Sinkronisasie",

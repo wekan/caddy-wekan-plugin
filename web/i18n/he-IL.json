@@ -2112,6 +2112,7 @@
   "scrum-category-backlog": "רשימת עבודות",
   "scrum-category-doing": "בביצוע",
   "scrum-category-done": "הושלם",
+  "api-import-token": "אסימון גישה",
   "list-sync-clear": "עצור סנכרון",
   "list-sync-enabled": "הסנכרון מופעל",
   "list-sync-menu": "סנכרון",

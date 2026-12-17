@@ -2112,6 +2112,7 @@
   "scrum-category-backlog": "Нөөсэ жагсаал",
   "scrum-category-doing": "Хэгдэжэ байна",
   "scrum-category-done": "Дүүргэгдээ",
+  "api-import-token": "Хандалгын токен",
   "list-sync-clear": "Тэгшэлгэ зогсооха",
   "list-sync-enabled": "Тэгшэлгэ хэрэглэгдэнэ",
   "list-sync-menu": "Тэгшэлхэ",

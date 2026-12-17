@@ -2112,6 +2112,7 @@
   "scrum-category-backlog": "Εκκρεμότητες",
   "scrum-category-doing": "Σε εξέλιξη",
   "scrum-category-done": "Ολοκληρωμένα",
+  "api-import-token": "Διακριτικό πρόσβασης",
   "list-sync-clear": "Διακοπή συγχρονισμού",
   "list-sync-enabled": "Ο συγχρονισμός είναι ενεργός",
   "list-sync-menu": "Συγχρονισμός",

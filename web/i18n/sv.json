@@ -2112,6 +2112,7 @@
   "scrum-category-backlog": "Backlogg",
   "scrum-category-doing": "Pågående",
   "scrum-category-done": "Klart",
+  "api-import-token": "Åtkomsttoken",
   "list-sync-clear": "Stoppa synkronisering",
   "list-sync-enabled": "Synkronisering aktiverad",
   "list-sync-menu": "Synkronisering",

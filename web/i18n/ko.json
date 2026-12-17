@@ -2112,6 +2112,7 @@
   "scrum-category-backlog": "백로그",
   "scrum-category-doing": "진행 중",
   "scrum-category-done": "완료",
+  "api-import-token": "액세스 토큰",
   "list-sync-clear": "동기화 중지",
   "list-sync-enabled": "동기화 사용",
   "list-sync-menu": "동기화",

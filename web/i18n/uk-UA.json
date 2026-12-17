@@ -2113,6 +2113,7 @@
   "scrum-category-backlog": "Беклог",
   "scrum-category-doing": "У роботі",
   "scrum-category-done": "Готово",
+  "api-import-token": "Токен доступу",
   "list-sync-clear": "Зупинити синхронізацію",
   "list-sync-enabled": "Синхронізацію увімкнено",
   "list-sync-menu": "Синхронізація",

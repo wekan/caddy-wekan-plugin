@@ -2112,6 +2112,7 @@
   "scrum-category-backlog": "Werkvoorraad",
   "scrum-category-doing": "In uitvoering",
   "scrum-category-done": "Gereed",
+  "api-import-token": "Toegangstoken",
   "list-sync-clear": "Synchronisatie stoppen",
   "list-sync-enabled": "Synchronisatie ingeschakeld",
   "list-sync-menu": "Synchronisatie",

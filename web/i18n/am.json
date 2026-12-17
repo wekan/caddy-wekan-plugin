@@ -2112,6 +2112,7 @@
   "scrum-category-backlog": "ቀሪ ሥራዎች",
   "scrum-category-doing": "በሂደት ላይ",
   "scrum-category-done": "የተጠናቀቀ",
+  "api-import-token": "የመዳረሻ ቶከን",
   "list-sync-clear": "ማመሳሰልን አቁም",
   "list-sync-enabled": "ማመሳሰል ነቅቷል",
   "list-sync-menu": "አመሳስል",

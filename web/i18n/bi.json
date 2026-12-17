@@ -2112,6 +2112,7 @@
   "scrum-category-backlog": "Lis blong wok we i stap wet",
   "scrum-category-doing": "Wok i stap gohed",
   "scrum-category-done": "Finis",
+  "api-import-token": "Akses token",
   "list-sync-clear": "Stopem sinkronaes",
   "list-sync-enabled": "Sinkronaes i wok",
   "list-sync-menu": "Sinkronaes",

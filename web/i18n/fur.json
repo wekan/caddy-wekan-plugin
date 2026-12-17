@@ -2112,6 +2112,7 @@
   "scrum-category-backlog": "Liste des voris",
   "scrum-category-doing": "In cors",
   "scrum-category-done": "Completât",
+  "api-import-token": "Token di acès",
   "list-sync-clear": "Ferme la sincronizazion",
   "list-sync-enabled": "Sincronizazion ativade",
   "list-sync-menu": "Sincronize",

@@ -2112,6 +2112,7 @@
   "scrum-category-backlog": "Lista dei laori",
   "scrum-category-doing": "In corso",
   "scrum-category-done": "Fato",
+  "api-import-token": "Token de aceso",
   "list-sync-clear": "Ferma la sincronisasion",
   "list-sync-enabled": "Sincronisasion ativa",
   "list-sync-menu": "Sincronisa",

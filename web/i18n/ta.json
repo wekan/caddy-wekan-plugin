@@ -2112,6 +2112,7 @@
   "scrum-category-backlog": "நிலுவைப் பணிகள்",
   "scrum-category-doing": "நடந்துகொண்டிருப்பவை",
   "scrum-category-done": "முடிந்தவை",
+  "api-import-token": "அணுகல் டோக்கன்",
   "list-sync-clear": "ஒத்திசைவை நிறுத்து",
   "list-sync-enabled": "ஒத்திசைவு இயக்கப்பட்டது",
   "list-sync-menu": "ஒத்திசைவு",

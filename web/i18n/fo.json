@@ -2112,6 +2112,7 @@
   "scrum-category-backlog": "Uppgávulisti",
   "scrum-category-doing": "Í gongd",
   "scrum-category-done": "Liðugt",
+  "api-import-token": "Atgongdartekin",
   "list-sync-clear": "Steðga samstilling",
   "list-sync-enabled": "Samstilling koyrd í gongd",
   "list-sync-menu": "Samstilling",

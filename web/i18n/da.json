@@ -2112,6 +2112,7 @@
   "scrum-category-backlog": "Opgavereserve",
   "scrum-category-doing": "I gang",
   "scrum-category-done": "Færdig",
+  "api-import-token": "Adgangstoken",
   "list-sync-clear": "Stop synkronisering",
   "list-sync-enabled": "Synkronisering aktiveret",
   "list-sync-menu": "Synkronisering",

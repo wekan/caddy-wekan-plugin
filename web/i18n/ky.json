@@ -2112,6 +2112,7 @@
   "scrum-category-backlog": "Иштер тизмеси",
   "scrum-category-doing": "Аткарылууда",
   "scrum-category-done": "Аткарылды",
+  "api-import-token": "Кирүү токени",
   "list-sync-clear": "Синхрондоштурууну токтотуу",
   "list-sync-enabled": "Синхрондоштуруу күйгүзүлгөн",
   "list-sync-menu": "Синхрондоштуруу",

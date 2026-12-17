@@ -2112,6 +2112,7 @@
   "scrum-category-backlog": "Lista e punëve",
   "scrum-category-doing": "Në vazhdim",
   "scrum-category-done": "Të përfunduara",
+  "api-import-token": "Token aksesi",
   "list-sync-clear": "Ndalo sinkronizimin",
   "list-sync-enabled": "Sinkronizimi i aktivizuar",
   "list-sync-menu": "Sinkronizim",

@@ -2117,6 +2117,7 @@
   "scrum-category-backlog": "Aufgabenvorrat",
   "scrum-category-doing": "In Bearbeitung",
   "scrum-category-done": "Erledigt",
+  "api-import-token": "Zugriffstoken",
   "list-sync-clear": "Synchronisierung beenden",
   "list-sync-enabled": "Synchronisierung aktiviert",
   "list-sync-menu": "Synchronisierung",

@@ -2112,6 +2112,7 @@
   "scrum-category-backlog": "Công việc tồn đọng",
   "scrum-category-doing": "Đang thực hiện",
   "scrum-category-done": "Đã xong",
+  "api-import-token": "Mã truy cập",
   "list-sync-clear": "Dừng đồng bộ",
   "list-sync-enabled": "Đã bật đồng bộ",
   "list-sync-menu": "Đồng bộ",

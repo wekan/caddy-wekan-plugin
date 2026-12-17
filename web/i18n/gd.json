@@ -2112,6 +2112,7 @@
   "scrum-category-backlog": "Liosta obrach ri dhèanamh",
   "scrum-category-doing": "Ga dhèanamh",
   "scrum-category-done": "Deiseil",
+  "api-import-token": "Tòcan inntrigidh",
   "list-sync-clear": "Sguir dhen t-sioncronachadh",
   "list-sync-enabled": "Sioncronachadh an comas",
   "list-sync-menu": "Sioncronachadh",

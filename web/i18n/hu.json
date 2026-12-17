@@ -2117,6 +2117,7 @@
   "scrum-category-backlog": "Feladatlista",
   "scrum-category-doing": "Folyamatban",
   "scrum-category-done": "Kész",
+  "api-import-token": "Hozzáférési token",
   "list-sync-clear": "Szinkronizálás leállítása",
   "list-sync-enabled": "Szinkronizálás engedélyezve",
   "list-sync-menu": "Szinkronizálás",
