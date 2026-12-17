@@ -1077,7 +1077,71 @@ func compositeLayers(value string, terms []compositeTerm, lo, hi int, lazy bool,
 	next, current := make([]compositeMatch, size), make([]compositeMatch, size)
 	ends, row, nearest := make([]int, size), make([]int, size), make([]int, size)
 	positive, positiveRow := make([]int, size), make([]int, size)
-	for n := hi; n >= 0; n-- {
+	// When the upper count cannot bind, every consuming transition
+	// leads to an already solved position. Compute optional iterations
+	// in one backward pass, then evaluate just the required layers.
+	bounded := true
+	for _, term := range terms {
+		if term.high >= maxTemplateValue {
+			bounded = false
+		}
+	}
+	first := hi
+	if bounded && width > 0 && terms[len(terms)-1].low > 0 && hi == (size-1)/width && hi > lo && hi > work/size/len(terms) {
+		if size > work/len(terms) {
+			return nil, false
+		}
+		steps := make([][]int, len(terms)+1)
+		for k := range steps {
+			steps[k] = make([]int, size)
+		}
+		runs := make([]int, len(terms))
+		for i := size - 1; i >= 0; i-- {
+			for k := len(terms) - 1; k >= 0; k-- {
+				t := terms[k]
+				if i+1 < size && t.matcher.MatchString(value[offsets[i]:offsets[i+1]]) {
+					runs[k]++
+				} else {
+					runs[k] = 0
+				}
+				steps[k][i] = -1
+				low, high := i+t.low, i+min(runs[k], t.high)
+				for low <= high {
+					work--
+					if work < 0 {
+						return nil, false
+					}
+					j := high
+					if t.lazy {
+						j = low
+						low++
+					} else {
+						high--
+					}
+					if steps[k+1][j] >= 0 {
+						steps[k][i] = steps[k+1][j]
+						break
+					}
+				}
+			}
+			j := steps[0][i]
+			next[i] = compositeMatch{-1, offsets[i], -1}
+			if stops[i] >= 0 && (j < 0 || lazy) {
+				next[i].finish = stops[i]
+			} else if j >= 0 {
+				next[i] = next[j]
+				if next[i].last < 0 {
+					next[i].last = offsets[i]
+				}
+			}
+			steps[len(terms)][i] = -1
+			if next[i].finish >= 0 {
+				steps[len(terms)][i] = i
+			}
+		}
+		first = lo - 1
+	}
+	for n := first; n >= 0; n-- {
 		for i := range ends {
 			ends[i] = -1
 			positive[i] = -1
