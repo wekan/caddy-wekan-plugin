@@ -2460,5 +2460,8 @@
   "billing-method-swish": "Kukhokha nge-Swish",
   "billing-field-payee": "Inombolo ye-Swish",
   "billing-method-upi": "Kukhokha nge-UPI",
-  "billing-field-vpa": "Likheli le-UPI"
+  "billing-field-vpa": "Likheli le-UPI",
+  "billing-method-pix": "Kukhokha nge-Pix",
+  "billing-field-pix-key": "Sikhiya se-Pix",
+  "billing-field-town": "Lidolobha"
 }

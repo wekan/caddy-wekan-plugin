@@ -2460,5 +2460,8 @@
   "billing-method-swish": "Swish-betalning",
   "billing-field-payee": "Swish-nummer",
   "billing-method-upi": "UPI-betalning",
-  "billing-field-vpa": "UPI-adress"
+  "billing-field-vpa": "UPI-adress",
+  "billing-method-pix": "Pix-betalning",
+  "billing-field-pix-key": "Pix-nyckel",
+  "billing-field-town": "Ort"
 }

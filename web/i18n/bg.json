@@ -2460,5 +2460,8 @@
   "billing-method-swish": "Swish (Швеция)",
   "billing-field-payee": "Swish номер",
   "billing-method-upi": "UPI (Индия)",
-  "billing-field-vpa": "UPI адрес"
+  "billing-field-vpa": "UPI адрес",
+  "billing-method-pix": "Pix (Бразилия)",
+  "billing-field-pix-key": "Pix ключ",
+  "billing-field-town": "Населено място"
 }

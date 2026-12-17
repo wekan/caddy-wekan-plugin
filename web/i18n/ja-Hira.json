@@ -2376,5 +2376,8 @@
   "billing-method-swish": "Swish けっさい",
   "billing-field-payee": "Swish ばんごう",
   "billing-method-upi": "UPI けっさい",
-  "billing-field-vpa": "UPI アドレス"
+  "billing-field-vpa": "UPI アドレス",
+  "billing-method-pix": "Pix けっさい",
+  "billing-field-pix-key": "Pix キー",
+  "billing-field-town": "しくちょうそん"
 }

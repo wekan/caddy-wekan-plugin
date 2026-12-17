@@ -2460,5 +2460,8 @@
   "billing-method-swish": "Swishan qanxxiyoogaa",
   "billing-field-payee": "Swish qoodaa",
   "billing-method-upi": "UPIn qanxxiyoogaa",
-  "billing-field-vpa": "UPI teessuwaa"
+  "billing-field-vpa": "UPI teessuwaa",
+  "billing-method-pix": "Pixan qanxxiyoogaa",
+  "billing-field-pix-key": "Pix qulfiyaa",
+  "billing-field-town": "Kataman"
 }

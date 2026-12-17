@@ -2460,5 +2460,8 @@
   "billing-method-swish": "Swish (paiament svedeis)",
   "billing-field-payee": "Numer Swish",
   "billing-method-upi": "UPI (paiament indian)",
-  "billing-field-vpa": "Adressa UPI"
+  "billing-field-vpa": "Adressa UPI",
+  "billing-method-pix": "Pix (paiament brasilian)",
+  "billing-field-pix-key": "Tlé Pix",
+  "billing-field-town": "Luech"
 }

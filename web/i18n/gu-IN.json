@@ -2460,5 +2460,8 @@
   "billing-method-swish": "સ્વિશ",
   "billing-field-payee": "Swish નંબર",
   "billing-method-upi": "UPI ચુકવણી",
-  "billing-field-vpa": "UPI સરનામું"
+  "billing-field-vpa": "UPI સરનામું",
+  "billing-method-pix": "પિક્સ",
+  "billing-field-pix-key": "Pix કી",
+  "billing-field-town": "શહેર"
 }

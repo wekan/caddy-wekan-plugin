@@ -2460,5 +2460,8 @@
   "billing-method-swish": "Peman Swish",
   "billing-field-payee": "Nimewo Swish",
   "billing-method-upi": "Peman UPI",
-  "billing-field-vpa": "Adrès UPI"
+  "billing-field-vpa": "Adrès UPI",
+  "billing-method-pix": "Peman Pix",
+  "billing-field-pix-key": "Kle Pix",
+  "billing-field-town": "Vil"
 }

@@ -2359,5 +2359,8 @@
   "billing-method-swish": "Swish చెల్లింపు",
   "billing-field-payee": "Swish సంఖ్య",
   "billing-method-upi": "UPI చెల్లింపు",
-  "billing-field-vpa": "UPI చిరునామా"
+  "billing-field-vpa": "UPI చిరునామా",
+  "billing-method-pix": "Pix చెల్లింపు",
+  "billing-field-pix-key": "Pix కీ",
+  "billing-field-town": "పట్టణం"
 }

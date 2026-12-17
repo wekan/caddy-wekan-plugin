@@ -2460,5 +2460,8 @@
   "billing-method-swish": "Swish (السويد)",
   "billing-field-payee": "نمرة Swish",
   "billing-method-upi": "UPI (الهند)",
-  "billing-field-vpa": "عنوان UPI"
+  "billing-field-vpa": "عنوان UPI",
+  "billing-method-pix": "Pix (البرازيل)",
+  "billing-field-pix-key": "مفتاح Pix",
+  "billing-field-town": "المدينة"
 }

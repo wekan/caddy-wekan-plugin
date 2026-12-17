@@ -2460,5 +2460,8 @@
   "billing-method-swish": "Lacag bixin Swish",
   "billing-field-payee": "Lambarka Swish",
   "billing-method-upi": "Lacag bixin UPI",
-  "billing-field-vpa": "Cinwaanka UPI"
+  "billing-field-vpa": "Cinwaanka UPI",
+  "billing-method-pix": "Lacag bixin Pix",
+  "billing-field-pix-key": "Furaha Pix",
+  "billing-field-town": "Magaalo"
 }

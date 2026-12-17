@@ -2460,5 +2460,8 @@
   "billing-method-swish": "Swish bilen töleg",
   "billing-field-payee": "Swish belgisi",
   "billing-method-upi": "UPI bilen töleg",
-  "billing-field-vpa": "UPI salgysy"
+  "billing-field-vpa": "UPI salgysy",
+  "billing-method-pix": "Pix bilen töleg",
+  "billing-field-pix-key": "Pix açary",
+  "billing-field-town": "Şäher"
 }

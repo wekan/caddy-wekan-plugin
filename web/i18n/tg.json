@@ -2460,5 +2460,8 @@
   "billing-method-swish": "Пардохт бо Swish",
   "billing-field-payee": "Рақами Swish",
   "billing-method-upi": "Пардохт бо UPI",
-  "billing-field-vpa": "Суроғаи UPI"
+  "billing-field-vpa": "Суроғаи UPI",
+  "billing-method-pix": "Пардохт бо Pix",
+  "billing-field-pix-key": "Калиди Pix",
+  "billing-field-town": "Шаҳр"
 }

@@ -2460,5 +2460,8 @@
   "billing-method-swish": "Biya da Swish",
   "billing-field-payee": "Lambar Swish",
   "billing-method-upi": "Biya da UPI",
-  "billing-field-vpa": "Adireshin UPI"
+  "billing-field-vpa": "Adireshin UPI",
+  "billing-method-pix": "Biya da Pix",
+  "billing-field-pix-key": "Mabuɗin Pix",
+  "billing-field-town": "Gari"
 }

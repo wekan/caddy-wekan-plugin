@@ -43,6 +43,8 @@
         a(href="{{.UPI}}", rel="noopener noreferrer") {{t $.L "billing-method-upi"}}
       if .UPIImage
         img.shop-payment-qr(src="{{.UPIImage}}", alt="{{t $.L `billing-method-upi`}}")
+    if .PixImage
+      img.shop-payment-qr(src="{{.PixImage}}", alt="{{t $.L `billing-method-pix`}}")
     if .SwishImage
       img.shop-payment-qr(src="{{.SwishImage}}", alt="{{t $.L `billing-method-swish`}}")
     each method in .Instructions

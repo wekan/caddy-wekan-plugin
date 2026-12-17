@@ -2460,5 +2460,8 @@
   "billing-method-swish": "Swish-gjald",
   "billing-field-payee": "Swish-nummar",
   "billing-method-upi": "UPI-gjald",
-  "billing-field-vpa": "UPI-adressa"
+  "billing-field-vpa": "UPI-adressa",
+  "billing-method-pix": "Pix-gjald",
+  "billing-field-pix-key": "Pix-lykil",
+  "billing-field-town": "Bygd ella býur"
 }

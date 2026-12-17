@@ -2460,5 +2460,8 @@
   "billing-method-swish": "Jehepyme'ẽ Swish-pe",
   "billing-field-payee": "Swish papapy",
   "billing-method-upi": "Jehepyme'ẽ UPI-pe",
-  "billing-field-vpa": "UPI rendaguapy"
+  "billing-field-vpa": "UPI rendaguapy",
+  "billing-method-pix": "Jehepyme'ẽ Pix-pe",
+  "billing-field-pix-key": "Pix ñe'ẽñemi",
+  "billing-field-town": "Táva"
 }

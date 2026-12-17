@@ -154,6 +154,8 @@ func (s *Server) shopSettingsPage(w http.ResponseWriter, r *http.Request, u *Use
 			"Enabled": index < 0 || asM(shopPaymentMethods(settings)[index])["enabled"] != false,
 			"Name":    strOf(stored["name"]), "OtherLabel": strOf(stored["label"]), "Details": strOf(stored["details"])})
 	}
+	pixIndex, pix := shopEditableMethod(shopPaymentMethods(settings), "pix")
+	pixEnabled := pixIndex < 0 || asM(shopPaymentMethods(settings)[pixIndex])["enabled"] != false
 	upiIndex, upi := shopEditableMethod(shopPaymentMethods(settings), "upi")
 	upiEnabled := upiIndex < 0 || asM(shopPaymentMethods(settings)[upiIndex])["enabled"] != false
 	sepaIndex, sepa := shopEditableMethod(shopPaymentMethods(settings), "sepa")
@@ -479,6 +481,40 @@ func (s *Server) shopSettingsPage(w http.ResponseWriter, r *http.Request, u *Use
 			}
 			set["shopSettings.paymentMethods"] = methods
 		}
+		if r.PostForm.Has("pixKey") {
+			name, valid := shopContactField(r.PostForm.Get("pixName"), 25, false)
+			city, validCity := shopContactField(r.PostForm.Get("pixCity"), 15, false)
+			key := strings.TrimSpace(r.PostForm.Get("pixKey"))
+			remove := name == "" && city == "" && key == ""
+			method := bson.M{"type": "pix", "name": name, "key": key, "city": city}
+			if !valid || !validCity || (!remove && shopPixPayload(method, "", "") == "") {
+				http.Error(w, "Invalid Pix payment details", http.StatusBadRequest)
+				return
+			}
+			methods, updated := set["shopSettings.paymentMethods"].(bson.A)
+			if !updated {
+				methods = slices.Clone(shopPaymentMethods(settings))
+			}
+			index, _ := shopEditableMethod(methods, "pix")
+			if r.PostForm.Has("pixEnabledPresent") {
+				pixEnabled = r.PostForm.Get("pixEnabled") == "1"
+			}
+			switch {
+			case remove && index >= 0:
+				methods = slices.Delete(methods, index, index+1)
+			case !remove && index >= 0:
+				entry := asM(methods[index])
+				entry["method"], entry["enabled"] = method, pixEnabled
+				methods[index] = entry
+			case !remove:
+				if len(methods) >= 20 {
+					http.Error(w, "Too many Shop payment methods", http.StatusBadRequest)
+					return
+				}
+				methods = append(methods, bson.M{"id": randomID(), "enabled": pixEnabled, "method": method})
+			}
+			set["shopSettings.paymentMethods"] = methods
+		}
 		if r.PostForm.Has("upiVPA") {
 			name, valid := shopContactField(r.PostForm.Get("upiName"), 99, false)
 			vpa := strings.TrimSpace(r.PostForm.Get("upiVPA"))
@@ -587,6 +623,7 @@ func (s *Server) shopSettingsPage(w http.ResponseWriter, r *http.Request, u *Use
 		"ConfirmationEmail": settings["confirmationEmail"] != false,
 		"ManualMethods":     manual,
 		"SEPAName":          strOf(sepa["name"]), "SEPAIBAN": strOf(sepa["iban"]), "SEPABIC": strOf(sepa["bic"]), "SEPAEnabled": sepaEnabled,
+		"PixKey": strOf(pix["key"]), "PixName": strOf(pix["name"]), "PixCity": strOf(pix["city"]), "PixEnabled": pixEnabled,
 		"UPIVPA": strOf(upi["vpa"]), "UPIName": strOf(upi["name"]), "UPIEnabled": upiEnabled,
 		"SwishPayee": strOf(swish["payee"]), "SwishEnabled": swishEnabled,
 		"PayPalUser": strOf(paypal["user"]), "PayPalEnabled": paypalEnabled,

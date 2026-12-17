@@ -2460,5 +2460,8 @@
   "billing-method-swish": "Swish ಪಾವತಿ",
   "billing-field-payee": "Swish ಸಂಖ್ಯೆ",
   "billing-method-upi": "UPI ಪಾವತಿ",
-  "billing-field-vpa": "UPI ವಿಳಾಸ"
+  "billing-field-vpa": "UPI ವಿಳಾಸ",
+  "billing-method-pix": "Pix ಪಾವತಿ",
+  "billing-field-pix-key": "Pix ಕೀ",
+  "billing-field-town": "ಊರು"
 }

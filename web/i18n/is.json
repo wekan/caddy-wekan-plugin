@@ -2460,5 +2460,8 @@
   "billing-method-swish": "Swish-greiðsla",
   "billing-field-payee": "Swish-númer",
   "billing-method-upi": "UPI-greiðsla",
-  "billing-field-vpa": "UPI-heimilisfang"
+  "billing-field-vpa": "UPI-heimilisfang",
+  "billing-method-pix": "Pix-greiðsla",
+  "billing-field-pix-key": "Pix-lykill",
+  "billing-field-town": "Bær"
 }

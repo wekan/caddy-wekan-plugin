@@ -2460,5 +2460,8 @@
   "billing-method-swish": "Swish (Suecia)",
   "billing-field-payee": "Numero Swish",
   "billing-method-upi": "UPI (India)",
-  "billing-field-vpa": "Adreza UPI"
+  "billing-field-vpa": "Adreza UPI",
+  "billing-method-pix": "Pix (Brasil)",
+  "billing-field-pix-key": "Clau Pix",
+  "billing-field-town": "Localidat"
 }

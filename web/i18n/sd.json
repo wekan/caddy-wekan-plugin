@@ -2460,5 +2460,8 @@
   "billing-method-swish": "Swish ادائگي",
   "billing-field-payee": "Swish نمبر",
   "billing-method-upi": "UPI ادائگي",
-  "billing-field-vpa": "UPI پتو"
+  "billing-field-vpa": "UPI پتو",
+  "billing-method-pix": "Pix ادائگي",
+  "billing-field-pix-key": "Pix ڪنجي",
+  "billing-field-town": "شهر"
 }

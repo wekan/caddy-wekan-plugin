@@ -2460,5 +2460,8 @@
   "billing-method-swish": "Swishi makse",
   "billing-field-payee": "Swishi number",
   "billing-method-upi": "UPI makse",
-  "billing-field-vpa": "UPI aadress"
+  "billing-field-vpa": "UPI aadress",
+  "billing-method-pix": "Pixi makse",
+  "billing-field-pix-key": "Pixi võti",
+  "billing-field-town": "Linn"
 }

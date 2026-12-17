@@ -2460,5 +2460,8 @@
   "billing-method-swish": "Swish بیلن تۉلاو",
   "billing-field-payee": "Swish رقمی",
   "billing-method-upi": "UPI بیلن تۉلاو",
-  "billing-field-vpa": "UPI منزیلی"
+  "billing-field-vpa": "UPI منزیلی",
+  "billing-method-pix": "Pix بیلن تۉلاو",
+  "billing-field-pix-key": "Pix کلیتی",
+  "billing-field-town": "شهر"
 }

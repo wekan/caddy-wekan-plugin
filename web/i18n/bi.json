@@ -2460,5 +2460,8 @@
   "billing-method-swish": "Swish (Swiden)",
   "billing-field-payee": "Swish namba",
   "billing-method-upi": "UPI (India)",
-  "billing-field-vpa": "UPI adres"
+  "billing-field-vpa": "UPI adres",
+  "billing-method-pix": "Pix (Brasil)",
+  "billing-field-pix-key": "Pix ki",
+  "billing-field-town": "Taon"
 }

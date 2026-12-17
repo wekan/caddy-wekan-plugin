@@ -2460,5 +2460,8 @@
   "billing-method-swish": "Platba Swish",
   "billing-field-payee": "Číslo Swish",
   "billing-method-upi": "Platba UPI",
-  "billing-field-vpa": "Adresa UPI"
+  "billing-field-vpa": "Adresa UPI",
+  "billing-method-pix": "Platba Pix",
+  "billing-field-pix-key": "Klíč Pix",
+  "billing-field-town": "Obec"
 }

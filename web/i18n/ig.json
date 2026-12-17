@@ -2460,5 +2460,8 @@
   "billing-method-swish": "Ịkwụ ụgwọ Swish",
   "billing-field-payee": "Nọmba Swish",
   "billing-method-upi": "Ịkwụ ụgwọ UPI",
-  "billing-field-vpa": "Adreesị UPI"
+  "billing-field-vpa": "Adreesị UPI",
+  "billing-method-pix": "Ịkwụ ụgwọ Pix",
+  "billing-field-pix-key": "Igodo Pix",
+  "billing-field-town": "Obodo mepere emepe"
 }

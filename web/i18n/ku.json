@@ -2460,5 +2460,8 @@
   "billing-method-swish": "Dayîna Swish",
   "billing-field-payee": "Hejmara Swish",
   "billing-method-upi": "Dayîna UPI",
-  "billing-field-vpa": "Navnîşana UPI"
+  "billing-field-vpa": "Navnîşana UPI",
+  "billing-method-pix": "Dayîna Pix",
+  "billing-field-pix-key": "Mifteya Pix",
+  "billing-field-town": "Bajar"
 }

@@ -2460,5 +2460,8 @@
   "billing-method-swish": "Pagesë me Swish",
   "billing-field-payee": "Numri Swish",
   "billing-method-upi": "Pagesë me UPI",
-  "billing-field-vpa": "Adresa UPI"
+  "billing-field-vpa": "Adresa UPI",
+  "billing-method-pix": "Pagesë me Pix",
+  "billing-field-pix-key": "Çelësi Pix",
+  "billing-field-town": "Qyteti"
 }

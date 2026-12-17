@@ -2460,5 +2460,8 @@
   "billing-method-swish": "Swish тӳлевӗ",
   "billing-field-payee": "Swish номерӗ",
   "billing-method-upi": "UPI тӳлевӗ",
-  "billing-field-vpa": "UPI адресӗ"
+  "billing-field-vpa": "UPI адресӗ",
+  "billing-method-pix": "Pix тӳлевӗ",
+  "billing-field-pix-key": "Pix ҫӑраҫҫи",
+  "billing-field-town": "Хула"
 }

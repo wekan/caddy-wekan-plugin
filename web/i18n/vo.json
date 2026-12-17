@@ -2460,5 +2460,8 @@
   "billing-method-swish": "Pelön me Swish",
   "billing-field-payee": "Num Swish",
   "billing-method-upi": "Pelön me UPI",
-  "billing-field-vpa": "Ladet UPI"
+  "billing-field-vpa": "Ladet UPI",
+  "billing-method-pix": "Pelön me Pix",
+  "billing-field-pix-key": "Kik Pix",
+  "billing-field-town": "Zif"
 }

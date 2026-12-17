@@ -2460,5 +2460,8 @@
   "billing-method-swish": "I-Swish",
   "billing-field-payee": "Inombolo ye-Swish",
   "billing-method-upi": "I-UPI",
-  "billing-field-vpa": "Ikheli le-UPI"
+  "billing-field-vpa": "Ikheli le-UPI",
+  "billing-method-pix": "I-Pix",
+  "billing-field-pix-key": "Ukhiye we-Pix",
+  "billing-field-town": "Idolobho"
 }

@@ -2460,5 +2460,8 @@
   "billing-method-swish": "ชำระด้วย Swish",
   "billing-field-payee": "หมายเลข Swish",
   "billing-method-upi": "ชำระด้วย UPI",
-  "billing-field-vpa": "ที่อยู่ UPI"
+  "billing-field-vpa": "ที่อยู่ UPI",
+  "billing-method-pix": "ชำระด้วย Pix",
+  "billing-field-pix-key": "คีย์ Pix",
+  "billing-field-town": "เมือง"
 }

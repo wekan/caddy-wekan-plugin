@@ -2460,5 +2460,8 @@
   "billing-method-swish": "Plačilo s Swish",
   "billing-field-payee": "Številka Swish",
   "billing-method-upi": "Plačilo z UPI",
-  "billing-field-vpa": "Naslov UPI"
+  "billing-field-vpa": "Naslov UPI",
+  "billing-method-pix": "Plačilo s Pix",
+  "billing-field-pix-key": "Ključ Pix",
+  "billing-field-town": "Kraj"
 }

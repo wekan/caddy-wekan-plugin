@@ -2460,5 +2460,8 @@
   "billing-method-swish": "Swish төлөмү",
   "billing-field-payee": "Swish номери",
   "billing-method-upi": "UPI төлөмү",
-  "billing-field-vpa": "UPI дареги"
+  "billing-field-vpa": "UPI дареги",
+  "billing-method-pix": "Pix төлөмү",
+  "billing-field-pix-key": "Pix ачкычы",
+  "billing-field-town": "Шаар"
 }

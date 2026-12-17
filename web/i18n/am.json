@@ -2460,5 +2460,8 @@
   "billing-method-swish": "Swish (ስዊድን)",
   "billing-field-payee": "የSwish ቁጥር",
   "billing-method-upi": "UPI (ህንድ)",
-  "billing-field-vpa": "የUPI አድራሻ"
+  "billing-field-vpa": "የUPI አድራሻ",
+  "billing-method-pix": "Pix (ብራዚል)",
+  "billing-field-pix-key": "የPix ቁልፍ",
+  "billing-field-town": "ከተማ"
 }

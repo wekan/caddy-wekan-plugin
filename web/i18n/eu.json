@@ -2460,5 +2460,8 @@
   "billing-method-swish": "Swish bidezko ordainketa",
   "billing-field-payee": "Swish zenbakia",
   "billing-method-upi": "UPI bidezko ordainketa",
-  "billing-field-vpa": "UPI helbidea"
+  "billing-field-vpa": "UPI helbidea",
+  "billing-method-pix": "Pix bidezko ordainketa",
+  "billing-field-pix-key": "Pix gakoa",
+  "billing-field-town": "Herria"
 }

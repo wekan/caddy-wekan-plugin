@@ -2460,5 +2460,8 @@
   "billing-method-swish": "Swish (solutio Suecica)",
   "billing-field-payee": "Numerus Swish",
   "billing-method-upi": "UPI (solutio Indica)",
-  "billing-field-vpa": "Inscriptio UPI"
+  "billing-field-vpa": "Inscriptio UPI",
+  "billing-method-pix": "Pix (solutio Brasiliensis)",
+  "billing-field-pix-key": "Clavis Pix",
+  "billing-field-town": "Oppidum"
 }

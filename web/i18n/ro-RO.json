@@ -2460,5 +2460,8 @@
   "billing-method-swish": "Plată Swish",
   "billing-field-payee": "Număr Swish",
   "billing-method-upi": "Plată UPI",
-  "billing-field-vpa": "Adresă UPI"
+  "billing-field-vpa": "Adresă UPI",
+  "billing-method-pix": "Plată Pix",
+  "billing-field-pix-key": "Cheie Pix",
+  "billing-field-town": "Localitate"
 }

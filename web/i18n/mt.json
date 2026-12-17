@@ -2460,5 +2460,8 @@
   "billing-method-swish": "Swish (ħlas Svediż)",
   "billing-field-payee": "Numru Swish",
   "billing-method-upi": "UPI (ħlas Indjan)",
-  "billing-field-vpa": "Indirizz UPI"
+  "billing-field-vpa": "Indirizz UPI",
+  "billing-method-pix": "Pix (ħlas Brażiljan)",
+  "billing-field-pix-key": "Ċavetta Pix",
+  "billing-field-town": "Belt"
 }

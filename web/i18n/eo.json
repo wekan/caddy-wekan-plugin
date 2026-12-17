@@ -2460,5 +2460,8 @@
   "billing-method-swish": "Swish-pago",
   "billing-field-payee": "Swish-numero",
   "billing-method-upi": "UPI-pago",
-  "billing-field-vpa": "UPI-adreso"
+  "billing-field-vpa": "UPI-adreso",
+  "billing-method-pix": "Pix-pago",
+  "billing-field-pix-key": "Pix-ŝlosilo",
+  "billing-field-town": "Urbo"
 }

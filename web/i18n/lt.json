@@ -2460,5 +2460,8 @@
   "billing-method-swish": "Swish (Švedijos mokėjimas)",
   "billing-field-payee": "Swish numeris",
   "billing-method-upi": "UPI (Indijos mokėjimas)",
-  "billing-field-vpa": "UPI adresas"
+  "billing-field-vpa": "UPI adresas",
+  "billing-method-pix": "Pix (Brazilijos mokėjimas)",
+  "billing-field-pix-key": "Pix raktas",
+  "billing-field-town": "Miestas"
 }

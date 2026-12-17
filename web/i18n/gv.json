@@ -2460,5 +2460,8 @@
   "billing-method-swish": "Eeckey Swish",
   "billing-field-payee": "Earroo Swish",
   "billing-method-upi": "Eeckey UPI",
-  "billing-field-vpa": "Enmys UPI"
+  "billing-field-vpa": "Enmys UPI",
+  "billing-method-pix": "Eeckey Pix",
+  "billing-field-pix-key": "Iuchair Pix",
+  "billing-field-town": "Balley"
 }

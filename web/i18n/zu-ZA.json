@@ -2460,5 +2460,8 @@
   "billing-method-swish": "Khokha nge-Swish",
   "billing-field-payee": "Inombolo ye-Swish",
   "billing-method-upi": "Khokha nge-UPI",
-  "billing-field-vpa": "Ikheli le-UPI"
+  "billing-field-vpa": "Ikheli le-UPI",
+  "billing-method-pix": "Khokha nge-Pix",
+  "billing-field-pix-key": "Ukhiye we-Pix",
+  "billing-field-town": "Idolobha"
 }

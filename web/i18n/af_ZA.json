@@ -2460,5 +2460,8 @@
   "billing-method-swish": "Swish-betaling",
   "billing-field-payee": "Swish-nommer",
   "billing-method-upi": "UPI-betaling",
-  "billing-field-vpa": "UPI-adres"
+  "billing-field-vpa": "UPI-adres",
+  "billing-method-pix": "Pix-betaling",
+  "billing-field-pix-key": "Pix-sleutel",
+  "billing-field-town": "Dorp"
 }

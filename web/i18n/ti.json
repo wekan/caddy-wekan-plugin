@@ -2460,5 +2460,8 @@
   "billing-method-swish": "ክፍሊት ብ Swish",
   "billing-field-payee": "ቁጽሪ Swish",
   "billing-method-upi": "ክፍሊት ብ UPI",
-  "billing-field-vpa": "ኣድራሻ UPI"
+  "billing-field-vpa": "ኣድራሻ UPI",
+  "billing-method-pix": "ክፍሊት ብ Pix",
+  "billing-field-pix-key": "መፍትሕ Pix",
+  "billing-field-town": "ከተማ"
 }

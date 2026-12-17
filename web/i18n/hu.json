@@ -2465,5 +2465,8 @@
   "billing-method-swish": "Swish-fizetés",
   "billing-field-payee": "Swish-szám",
   "billing-method-upi": "UPI-fizetés",
-  "billing-field-vpa": "UPI-cím"
+  "billing-field-vpa": "UPI-cím",
+  "billing-method-pix": "Pix-fizetés",
+  "billing-field-pix-key": "Pix-kulcs",
+  "billing-field-town": "Település"
 }

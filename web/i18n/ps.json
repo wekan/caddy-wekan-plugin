@@ -2460,5 +2460,8 @@
   "billing-method-swish": "سویش",
   "billing-field-payee": "د Swish شمېره",
   "billing-method-upi": "یو پي آی",
-  "billing-field-vpa": "د UPI پته"
+  "billing-field-vpa": "د UPI پته",
+  "billing-method-pix": "پېکس",
+  "billing-field-pix-key": "د Pix کیلي",
+  "billing-field-town": "ښار"
 }

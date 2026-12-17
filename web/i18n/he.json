@@ -2460,5 +2460,8 @@
   "billing-method-swish": "תשלום Swish",
   "billing-field-payee": "מספר Swish",
   "billing-method-upi": "תשלום UPI",
-  "billing-field-vpa": "כתובת UPI"
+  "billing-field-vpa": "כתובת UPI",
+  "billing-method-pix": "תשלום Pix",
+  "billing-field-pix-key": "מפתח Pix",
+  "billing-field-town": "עיר"
 }

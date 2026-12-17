@@ -2460,5 +2460,8 @@
   "billing-method-swish": "Swish վճարում",
   "billing-field-payee": "Swish համար",
   "billing-method-upi": "UPI վճարում",
-  "billing-field-vpa": "UPI հասցե"
+  "billing-field-vpa": "UPI հասցե",
+  "billing-method-pix": "Pix վճարում",
+  "billing-field-pix-key": "Pix բանալի",
+  "billing-field-town": "Քաղաք"
 }

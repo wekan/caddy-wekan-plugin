@@ -2460,5 +2460,8 @@
   "billing-method-swish": "Swish-imik akiliineq",
   "billing-field-payee": "Swish-normu",
   "billing-method-upi": "UPI-mik akiliineq",
-  "billing-field-vpa": "UPI-najugaq"
+  "billing-field-vpa": "UPI-najugaq",
+  "billing-method-pix": "Pix-imik akiliineq",
+  "billing-field-pix-key": "Pix-imut tuuttaat",
+  "billing-field-town": "Illoqarfik"
 }

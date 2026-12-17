@@ -2460,5 +2460,8 @@
   "billing-method-swish": "Swish (tefo ya Sweden)",
   "billing-field-payee": "Nomoro ya Swish",
   "billing-method-upi": "UPI (tefo ya India)",
-  "billing-field-vpa": "Aterese ya UPI"
+  "billing-field-vpa": "Aterese ya UPI",
+  "billing-method-pix": "Pix (tefo ya Brazil)",
+  "billing-field-pix-key": "Senotlelo sa Pix",
+  "billing-field-town": "Toropo"
 }

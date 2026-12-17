@@ -2460,5 +2460,8 @@
   "billing-method-swish": "Swish төлөбүр",
   "billing-field-payee": "Swish нүөмэрэ",
   "billing-method-upi": "UPI төлөбүр",
-  "billing-field-vpa": "UPI аадырыһа"
+  "billing-field-vpa": "UPI аадырыһа",
+  "billing-method-pix": "Pix төлөбүр",
+  "billing-field-pix-key": "Pix күлүүһэ",
+  "billing-field-town": "Куорат"
 }

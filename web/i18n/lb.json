@@ -2460,5 +2460,8 @@
   "billing-method-swish": "Swish (schwedesch Bezuelung)",
   "billing-field-payee": "Swish-Nummer",
   "billing-method-upi": "UPI (indesch Bezuelung)",
-  "billing-field-vpa": "UPI-Adress"
+  "billing-field-vpa": "UPI-Adress",
+  "billing-method-pix": "Pix (brasilianesch Bezuelung)",
+  "billing-field-pix-key": "Pix-Schlëssel",
+  "billing-field-town": "Uertschaft"
 }

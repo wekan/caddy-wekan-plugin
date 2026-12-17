@@ -2460,5 +2460,8 @@
   "billing-method-swish": "Plãtiri Swish",
   "billing-field-payee": "Numir Swish",
   "billing-method-upi": "Plãtiri UPI",
-  "billing-field-vpa": "Adresã UPI"
+  "billing-field-vpa": "Adresã UPI",
+  "billing-method-pix": "Plãtiri Pix",
+  "billing-field-pix-key": "Clidã Pix",
+  "billing-field-town": "Hoarã"
 }

@@ -2460,5 +2460,8 @@
   "billing-method-swish": "Swish (ဆွီဒင်ငွေပေးချေမှု)",
   "billing-field-payee": "Swish နံပါတ်",
   "billing-method-upi": "UPI (အိန္ဒိယငွေပေးချေမှု)",
-  "billing-field-vpa": "UPI လိပ်စာ"
+  "billing-field-vpa": "UPI လိပ်စာ",
+  "billing-method-pix": "Pix (ဘရာဇီးငွေပေးချေမှု)",
+  "billing-field-pix-key": "Pix သော့",
+  "billing-field-town": "မြို့"
 }

@@ -2460,5 +2460,8 @@
   "billing-method-swish": "Pàigheadh Swish",
   "billing-field-payee": "Àireamh Swish",
   "billing-method-upi": "Pàigheadh UPI",
-  "billing-field-vpa": "Seòladh UPI"
+  "billing-field-vpa": "Seòladh UPI",
+  "billing-method-pix": "Pàigheadh Pix",
+  "billing-field-pix-key": "Iuchair Pix",
+  "billing-field-town": "Baile"
 }

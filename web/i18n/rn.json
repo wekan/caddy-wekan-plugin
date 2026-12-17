@@ -2460,5 +2460,8 @@
   "billing-method-swish": "Kuriha na Swish",
   "billing-field-payee": "Inomero ya Swish",
   "billing-method-upi": "Kuriha na UPI",
-  "billing-field-vpa": "Aderese ya UPI"
+  "billing-field-vpa": "Aderese ya UPI",
+  "billing-method-pix": "Kuriha na Pix",
+  "billing-field-pix-key": "Urufunguzo rwa Pix",
+  "billing-field-town": "Igisagara"
 }

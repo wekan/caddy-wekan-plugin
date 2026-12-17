@@ -2460,5 +2460,8 @@
   "billing-method-swish": "Swish (ছুইডেন)",
   "billing-field-payee": "Swish নম্বৰ",
   "billing-method-upi": "ইউপিআই",
-  "billing-field-vpa": "UPI ঠিকনা"
+  "billing-field-vpa": "UPI ঠিকনা",
+  "billing-method-pix": "Pix (ব্ৰাজিল)",
+  "billing-field-pix-key": "Pix চাবি",
+  "billing-field-town": "চহৰ"
 }

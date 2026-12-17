@@ -2460,5 +2460,8 @@
   "billing-method-swish": "Swish (malipiro a ku Sweden)",
   "billing-field-payee": "Nambala ya Swish",
   "billing-method-upi": "UPI (malipiro a ku India)",
-  "billing-field-vpa": "Adilesi ya UPI"
+  "billing-field-vpa": "Adilesi ya UPI",
+  "billing-method-pix": "Pix (malipiro a ku Brazil)",
+  "billing-field-pix-key": "Kiyi ya Pix",
+  "billing-field-town": "Tawuni"
 }

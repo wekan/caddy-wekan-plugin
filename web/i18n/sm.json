@@ -2460,5 +2460,8 @@
   "billing-method-swish": "Totogi Swish",
   "billing-field-payee": "Numera Swish",
   "billing-method-upi": "Totogi UPI",
-  "billing-field-vpa": "Tuatusi UPI"
+  "billing-field-vpa": "Tuatusi UPI",
+  "billing-method-pix": "Totogi Pix",
+  "billing-field-pix-key": "Ki Pix",
+  "billing-field-town": "Taulaga"
 }

@@ -2460,5 +2460,8 @@
   "billing-method-swish": "Thanh toán bằng Swish",
   "billing-field-payee": "Số Swish",
   "billing-method-upi": "Thanh toán bằng UPI",
-  "billing-field-vpa": "Địa chỉ UPI"
+  "billing-field-vpa": "Địa chỉ UPI",
+  "billing-method-pix": "Thanh toán bằng Pix",
+  "billing-field-pix-key": "Khóa Pix",
+  "billing-field-town": "Thành phố"
 }

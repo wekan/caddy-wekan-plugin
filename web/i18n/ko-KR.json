@@ -2460,5 +2460,8 @@
   "billing-method-swish": "Swish 결제",
   "billing-field-payee": "Swish 번호",
   "billing-method-upi": "UPI 결제",
-  "billing-field-vpa": "UPI 주소"
+  "billing-field-vpa": "UPI 주소",
+  "billing-method-pix": "Pix 결제",
+  "billing-field-pix-key": "Pix 키",
+  "billing-field-town": "시/군/구"
 }

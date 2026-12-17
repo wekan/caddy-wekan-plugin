@@ -2460,5 +2460,8 @@
   "billing-method-swish": "Swish გადახდა",
   "billing-field-payee": "Swish ნომერი",
   "billing-method-upi": "UPI გადახდა",
-  "billing-field-vpa": "UPI მისამართი"
+  "billing-field-vpa": "UPI მისამართი",
+  "billing-method-pix": "Pix გადახდა",
+  "billing-field-pix-key": "Pix გასაღები",
+  "billing-field-town": "ქალაქი"
 }

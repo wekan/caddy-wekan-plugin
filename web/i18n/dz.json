@@ -2460,5 +2460,8 @@
   "billing-method-swish": "Swish དངུལ་སྤྲོད།",
   "billing-field-payee": "Swish ཨང་།",
   "billing-method-upi": "UPI དངུལ་སྤྲོད།",
-  "billing-field-vpa": "UPI ཁ་བྱང་།"
+  "billing-field-vpa": "UPI ཁ་བྱང་།",
+  "billing-method-pix": "Pix དངུལ་སྤྲོད།",
+  "billing-field-pix-key": "Pix ལྡེ་མིག།",
+  "billing-field-town": "གྲོང་སྡེ།"
 }

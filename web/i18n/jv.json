@@ -2460,5 +2460,8 @@
   "billing-method-swish": "Pambayaran Swish",
   "billing-field-payee": "Nomer Swish",
   "billing-method-upi": "Pambayaran UPI",
-  "billing-field-vpa": "Alamat UPI"
+  "billing-field-vpa": "Alamat UPI",
+  "billing-method-pix": "Pambayaran Pix",
+  "billing-field-pix-key": "Kunci Pix",
+  "billing-field-town": "Kutha"
 }

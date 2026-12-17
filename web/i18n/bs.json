@@ -2460,5 +2460,8 @@
   "billing-method-swish": "Swish (Švedska)",
   "billing-field-payee": "Swish broj",
   "billing-method-upi": "UPI (Indija)",
-  "billing-field-vpa": "UPI adresa"
+  "billing-field-vpa": "UPI adresa",
+  "billing-method-pix": "Pix (Brazil)",
+  "billing-field-pix-key": "Pix ključ",
+  "billing-field-town": "Mjesto"
 }

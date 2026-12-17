@@ -2460,5 +2460,8 @@
   "billing-method-swish": "Swish (kaffaltii Swiidin)",
   "billing-field-payee": "Lakkoofsa Swish",
   "billing-method-upi": "UPI (kaffaltii Hindii)",
-  "billing-field-vpa": "Teessoo UPI"
+  "billing-field-vpa": "Teessoo UPI",
+  "billing-method-pix": "Pix (kaffaltii Biraazil)",
+  "billing-field-pix-key": "Furtuu Pix",
+  "billing-field-town": "Magaalaa"
 }

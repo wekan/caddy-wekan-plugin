@@ -2460,5 +2460,8 @@
   "billing-method-swish": "Swish (fandoavana soedoà)",
   "billing-field-payee": "Laharana Swish",
   "billing-method-upi": "UPI (fandoavana indiana)",
-  "billing-field-vpa": "Adiresy UPI"
+  "billing-field-vpa": "Adiresy UPI",
+  "billing-method-pix": "Pix (fandoavana breziliana)",
+  "billing-field-pix-key": "Fanalahidy Pix",
+  "billing-field-town": "Tanàna"
 }

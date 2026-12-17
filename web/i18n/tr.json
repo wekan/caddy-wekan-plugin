@@ -2460,5 +2460,8 @@
   "billing-method-swish": "Swish ile ödeme",
   "billing-field-payee": "Swish numarası",
   "billing-method-upi": "UPI ile ödeme",
-  "billing-field-vpa": "UPI adresi"
+  "billing-field-vpa": "UPI adresi",
+  "billing-method-pix": "Pix ile ödeme",
+  "billing-field-pix-key": "Pix anahtarı",
+  "billing-field-town": "Şehir"
 }

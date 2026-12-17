@@ -2460,5 +2460,8 @@
   "billing-method-swish": "Swish-betelling",
   "billing-field-payee": "Swish-nûmer",
   "billing-method-upi": "UPI-betelling",
-  "billing-field-vpa": "UPI-adres"
+  "billing-field-vpa": "UPI-adres",
+  "billing-method-pix": "Pix-betelling",
+  "billing-field-pix-key": "Pix-kaai",
+  "billing-field-town": "Plak"
 }

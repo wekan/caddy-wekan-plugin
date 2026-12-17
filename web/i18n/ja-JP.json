@@ -2460,5 +2460,8 @@
   "billing-method-swish": "Swish 決済",
   "billing-field-payee": "Swish 番号",
   "billing-method-upi": "UPI 決済",
-  "billing-field-vpa": "UPI アドレス"
+  "billing-field-vpa": "UPI アドレス",
+  "billing-method-pix": "Pix 決済",
+  "billing-field-pix-key": "Pix キー",
+  "billing-field-town": "市区町村"
 }

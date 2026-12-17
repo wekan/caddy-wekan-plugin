@@ -2460,5 +2460,8 @@
   "billing-method-swish": "Pei long Swish",
   "billing-field-payee": "Namba bilong Swish",
   "billing-method-upi": "Pei long UPI",
-  "billing-field-vpa": "Adres bilong UPI"
+  "billing-field-vpa": "Adres bilong UPI",
+  "billing-method-pix": "Pei long Pix",
+  "billing-field-pix-key": "Ki bilong Pix",
+  "billing-field-town": "Taun"
 }

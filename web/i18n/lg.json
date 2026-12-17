@@ -2460,5 +2460,8 @@
   "billing-method-swish": "Swish (okusasula kwa Sweden)",
   "billing-field-payee": "Ennamba ya Swish",
   "billing-method-upi": "UPI (okusasula kwa Buyindi)",
-  "billing-field-vpa": "Endagiriro ya UPI"
+  "billing-field-vpa": "Endagiriro ya UPI",
+  "billing-method-pix": "Pix (okusasula kwa Brazil)",
+  "billing-field-pix-key": "Ekisumuluzo kya Pix",
+  "billing-field-town": "Ekibuga"
 }

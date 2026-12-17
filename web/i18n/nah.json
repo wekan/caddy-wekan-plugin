@@ -2460,5 +2460,8 @@
   "billing-method-swish": "Swish (tlaxtlahuilli Suecia)",
   "billing-field-payee": "Tlapohualli Swish",
   "billing-method-upi": "UPI (tlaxtlahuilli India)",
-  "billing-field-vpa": "Ohtli UPI"
+  "billing-field-vpa": "Ohtli UPI",
+  "billing-method-pix": "Pix (tlaxtlahuilli Brasil)",
+  "billing-field-pix-key": "Tlatlapolli Pix",
+  "billing-field-town": "Altepetl"
 }

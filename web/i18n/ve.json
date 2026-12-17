@@ -2460,5 +2460,8 @@
   "billing-method-swish": "Mbadelo nga Swish",
   "billing-field-payee": "Nomboro ya Swish",
   "billing-method-upi": "Mbadelo nga UPI",
-  "billing-field-vpa": "Ḓiresi ya UPI"
+  "billing-field-vpa": "Ḓiresi ya UPI",
+  "billing-method-pix": "Mbadelo nga Pix",
+  "billing-field-pix-key": "Khiyi ya Pix",
+  "billing-field-town": "Ḓorobo"
 }

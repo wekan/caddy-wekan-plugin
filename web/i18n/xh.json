@@ -2460,5 +2460,8 @@
   "billing-method-swish": "Hlawula nge-Swish",
   "billing-field-payee": "Inombolo ye-Swish",
   "billing-method-upi": "Hlawula nge-UPI",
-  "billing-field-vpa": "Idilesi ye-UPI"
+  "billing-field-vpa": "Idilesi ye-UPI",
+  "billing-method-pix": "Hlawula nge-Pix",
+  "billing-field-pix-key": "Isitshixo se-Pix",
+  "billing-field-town": "Idolophu"
 }

@@ -2460,5 +2460,8 @@
   "billing-method-swish": "Swish-maksu",
   "billing-field-payee": "Swish-numero",
   "billing-method-upi": "UPI-maksu",
-  "billing-field-vpa": "UPI-osoite"
+  "billing-field-vpa": "UPI-osoite",
+  "billing-method-pix": "Pix-maksu",
+  "billing-field-pix-key": "Pix-avain",
+  "billing-field-town": "Postitoimipaikka"
 }

@@ -2460,5 +2460,8 @@
   "billing-method-swish": "Pagamentu Swish",
   "billing-field-payee": "Nùmmuru Swish",
   "billing-method-upi": "Pagamentu UPI",
-  "billing-field-vpa": "Nnirizzu UPI"
+  "billing-field-vpa": "Nnirizzu UPI",
+  "billing-method-pix": "Pagamentu Pix",
+  "billing-field-pix-key": "Chiavi Pix",
+  "billing-field-town": "Paisi o cità"
 }

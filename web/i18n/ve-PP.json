@@ -2460,5 +2460,8 @@
   "billing-method-swish": "Maks Swishal",
   "billing-field-payee": "Swish-nomer",
   "billing-method-upi": "Maks UPI:l",
-  "billing-field-vpa": "UPI-adres"
+  "billing-field-vpa": "UPI-adres",
+  "billing-method-pix": "Maks Pixal",
+  "billing-field-pix-key": "Pix-avadim",
+  "billing-field-town": "Lidn"
 }

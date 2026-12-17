@@ -2460,5 +2460,8 @@
   "billing-method-swish": "Оплата Swish",
   "billing-field-payee": "Номер Swish",
   "billing-method-upi": "Оплата UPI",
-  "billing-field-vpa": "Адрес UPI"
+  "billing-field-vpa": "Адрес UPI",
+  "billing-method-pix": "Оплата Pix",
+  "billing-field-pix-key": "Ключ Pix",
+  "billing-field-town": "Город"
 }

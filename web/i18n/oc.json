@@ -2460,5 +2460,8 @@
   "billing-method-swish": "Swish (pagament suedés)",
   "billing-field-payee": "Numèro Swish",
   "billing-method-upi": "UPI (pagament indian)",
-  "billing-field-vpa": "Adreça UPI"
+  "billing-field-vpa": "Adreça UPI",
+  "billing-method-pix": "Pix (pagament brasilian)",
+  "billing-field-pix-key": "Clau Pix",
+  "billing-field-town": "Vila"
 }

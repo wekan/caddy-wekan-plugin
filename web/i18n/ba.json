@@ -2460,5 +2460,8 @@
   "billing-method-swish": "Swish (Швеция)",
   "billing-field-payee": "Swish номеры",
   "billing-method-upi": "UPI (Һиндостан)",
-  "billing-field-vpa": "UPI адресы"
+  "billing-field-vpa": "UPI адресы",
+  "billing-method-pix": "Pix (Бразилия)",
+  "billing-field-pix-key": "Pix асҡысы",
+  "billing-field-town": "Ҡала"
 }

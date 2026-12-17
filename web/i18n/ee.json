@@ -2460,5 +2460,8 @@
   "billing-method-swish": "Swish fexexe",
   "billing-field-payee": "Swish xexlẽdzesi",
   "billing-method-upi": "UPI fexexe",
-  "billing-field-vpa": "UPI adrɛs"
+  "billing-field-vpa": "UPI adrɛs",
+  "billing-method-pix": "Pix fexexe",
+  "billing-field-pix-key": "Pix safui",
+  "billing-field-town": "Du"
 }

@@ -2460,5 +2460,8 @@
   "billing-method-swish": "Swish (utu o Huitene)",
   "billing-field-payee": "Tau Swish",
   "billing-method-upi": "UPI (utu o Īnia)",
-  "billing-field-vpa": "Wāhitau UPI"
+  "billing-field-vpa": "Wāhitau UPI",
+  "billing-method-pix": "Pix (utu o Parīhi)",
+  "billing-field-pix-key": "Kī Pix",
+  "billing-field-town": "Tāone"
 }

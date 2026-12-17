@@ -2460,5 +2460,8 @@
   "billing-method-swish": "Πληρωμή με Swish",
   "billing-field-payee": "Αριθμός Swish",
   "billing-method-upi": "Πληρωμή με UPI",
-  "billing-field-vpa": "Διεύθυνση UPI"
+  "billing-field-vpa": "Διεύθυνση UPI",
+  "billing-method-pix": "Πληρωμή με Pix",
+  "billing-field-pix-key": "Κλειδί Pix",
+  "billing-field-town": "Πόλη"
 }

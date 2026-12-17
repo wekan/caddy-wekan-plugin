@@ -2460,5 +2460,8 @@
   "billing-method-swish": "Taliad Swish",
   "billing-field-payee": "Rhif Swish",
   "billing-method-upi": "Taliad UPI",
-  "billing-field-vpa": "Cyfeiriad UPI"
+  "billing-field-vpa": "Cyfeiriad UPI",
+  "billing-method-pix": "Taliad Pix",
+  "billing-field-pix-key": "Allwedd Pix",
+  "billing-field-town": "Tref"
 }

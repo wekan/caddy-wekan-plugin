@@ -2460,5 +2460,8 @@
   "billing-method-swish": "Pajament Swish",
   "billing-field-payee": "Numer Swish",
   "billing-method-upi": "Pajament UPI",
-  "billing-field-vpa": "Adressa UPI"
+  "billing-field-vpa": "Adressa UPI",
+  "billing-method-pix": "Pajament Pix",
+  "billing-field-pix-key": "Clav Pix",
+  "billing-field-town": "Lieu"
 }

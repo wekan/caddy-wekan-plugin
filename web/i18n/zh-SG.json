@@ -2400,5 +2400,8 @@
   "billing-method-swish": "Swish 支付",
   "billing-field-payee": "Swish 号码",
   "billing-method-upi": "UPI 支付",
-  "billing-field-vpa": "UPI 地址"
+  "billing-field-vpa": "UPI 地址",
+  "billing-method-pix": "Pix 支付",
+  "billing-field-pix-key": "Pix 密钥",
+  "billing-field-town": "城市"
 }

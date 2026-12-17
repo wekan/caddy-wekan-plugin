@@ -2460,5 +2460,8 @@
   "billing-method-swish": "Swish 付款",
   "billing-field-payee": "Swish 號碼",
   "billing-method-upi": "UPI 付款",
-  "billing-field-vpa": "UPI 地址"
+  "billing-field-vpa": "UPI 地址",
+  "billing-method-pix": "Pix 付款",
+  "billing-field-pix-key": "Pix 金鑰",
+  "billing-field-town": "城市"
 }

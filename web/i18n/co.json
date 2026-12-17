@@ -2460,5 +2460,8 @@
   "billing-method-swish": "Pagamentu Swish",
   "billing-field-payee": "Numeru Swish",
   "billing-method-upi": "Pagamentu UPI",
-  "billing-field-vpa": "Indirizzu UPI"
+  "billing-field-vpa": "Indirizzu UPI",
+  "billing-method-pix": "Pagamentu Pix",
+  "billing-field-pix-key": "Chjave Pix",
+  "billing-field-town": "Cità"
 }

@@ -2460,5 +2460,8 @@
   "billing-method-swish": "Swish (pago sueko)",
   "billing-field-payee": "Número di Swish",
   "billing-method-upi": "UPI (pago indio)",
-  "billing-field-vpa": "Adrès di UPI"
+  "billing-field-vpa": "Adrès di UPI",
+  "billing-method-pix": "Pix (pago brasileño)",
+  "billing-field-pix-key": "Yabi di Pix",
+  "billing-field-town": "Stat"
 }

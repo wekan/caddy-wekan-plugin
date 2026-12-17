@@ -2460,5 +2460,8 @@
   "billing-method-swish": "Payî avou Swish",
   "billing-field-payee": "Limero Swish",
   "billing-method-upi": "Payî avou UPI",
-  "billing-field-vpa": "Adresse UPI"
+  "billing-field-vpa": "Adresse UPI",
+  "billing-method-pix": "Payî avou Pix",
+  "billing-field-pix-key": "Clé Pix",
+  "billing-field-town": "Veye"
 }

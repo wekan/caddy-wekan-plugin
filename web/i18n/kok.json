@@ -2460,5 +2460,8 @@
   "billing-method-swish": "Swish भरपाय",
   "billing-field-payee": "Swish क्रमांक",
   "billing-method-upi": "UPI भरपाय",
-  "billing-field-vpa": "UPI पत्तो"
+  "billing-field-vpa": "UPI पत्तो",
+  "billing-method-pix": "Pix भरपाय",
+  "billing-field-pix-key": "Pix किल्ली",
+  "billing-field-town": "शार"
 }

@@ -2460,5 +2460,8 @@
   "billing-method-swish": "Swish (Sweden)",
   "billing-field-payee": "Swish nɔma",
   "billing-method-upi": "UPI (India)",
-  "billing-field-vpa": "UPI baabi"
+  "billing-field-vpa": "UPI baabi",
+  "billing-method-pix": "Pix (Brazil)",
+  "billing-field-pix-key": "Pix safe",
+  "billing-field-town": "Kurow"
 }

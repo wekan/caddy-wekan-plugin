@@ -158,6 +158,24 @@
           | <input type="checkbox" name="swishEnabled" value="1" {{if .SwishEnabled}}checked{{end}}>
           | {{t $.L "billing-method-swish"}} — {{t $.L "active"}}
       fieldset
+        legend {{t $.L "billing-method-pix"}}
+        input(type="hidden", name="pixEnabledPresent", value="1")
+        label
+          | <input type="checkbox" name="pixEnabled" value="1" {{if .PixEnabled}}checked{{end}}>
+          | {{t $.L "active"}}
+        p
+          label
+            | {{t $.L "billing-field-pix-key"}}
+            input(type="text", name="pixKey", dir="ltr", maxlength="77", value="{{.PixKey}}")
+        p
+          label
+            | {{t $.L "billing-field-name"}}
+            input(type="text", name="pixName", maxlength="25", value="{{.PixName}}")
+        p
+          label
+            | {{t $.L "billing-field-town"}}
+            input(type="text", name="pixCity", maxlength="15", value="{{.PixCity}}")
+      fieldset
         legend {{t $.L "billing-method-upi"}}
         input(type="hidden", name="upiEnabledPresent", value="1")
         label

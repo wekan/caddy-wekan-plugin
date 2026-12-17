@@ -2460,5 +2460,8 @@
   "billing-method-swish": "Swish pagay",
   "billing-field-payee": "Swish yupay",
   "billing-method-upi": "UPI pagay",
-  "billing-field-vpa": "UPI tiyana"
+  "billing-field-vpa": "UPI tiyana",
+  "billing-method-pix": "Pix pagay",
+  "billing-field-pix-key": "Pix kichana",
+  "billing-field-town": "Llaqta"
 }

@@ -2460,5 +2460,8 @@
   "billing-method-swish": "Swish bilan toʻlov",
   "billing-field-payee": "Swish raqami",
   "billing-method-upi": "UPI bilan toʻlov",
-  "billing-field-vpa": "UPI manzili"
+  "billing-field-vpa": "UPI manzili",
+  "billing-method-pix": "Pix bilan toʻlov",
+  "billing-field-pix-key": "Pix kaliti",
+  "billing-field-town": "Shahar"
 }

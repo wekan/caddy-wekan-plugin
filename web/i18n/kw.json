@@ -2460,5 +2460,8 @@
   "billing-method-swish": "Tyli Swish",
   "billing-field-payee": "Niver Swish",
   "billing-method-upi": "Tyli UPI",
-  "billing-field-vpa": "Trigva UPI"
+  "billing-field-vpa": "Trigva UPI",
+  "billing-method-pix": "Tyli Pix",
+  "billing-field-pix-key": "Alhwedh Pix",
+  "billing-field-town": "Tre"
 }

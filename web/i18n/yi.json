@@ -2460,5 +2460,8 @@
   "billing-method-swish": "באַצאָלן מיט Swish",
   "billing-field-payee": "Swish־נומער",
   "billing-method-upi": "באַצאָלן מיט UPI",
-  "billing-field-vpa": "UPI־אַדרעס"
+  "billing-field-vpa": "UPI־אַדרעס",
+  "billing-method-pix": "באַצאָלן מיט Pix",
+  "billing-field-pix-key": "Pix־שליסל",
+  "billing-field-town": "שטאָט"
 }

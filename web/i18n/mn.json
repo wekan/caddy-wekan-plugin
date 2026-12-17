@@ -2460,5 +2460,8 @@
   "billing-method-swish": "Swish (Шведийн төлбөр)",
   "billing-field-payee": "Swish дугаар",
   "billing-method-upi": "UPI (Энэтхэгийн төлбөр)",
-  "billing-field-vpa": "UPI хаяг"
+  "billing-field-vpa": "UPI хаяг",
+  "billing-method-pix": "Pix (Бразилын төлбөр)",
+  "billing-field-pix-key": "Pix түлхүүр",
+  "billing-field-town": "Хот"
 }

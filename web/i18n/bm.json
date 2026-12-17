@@ -2460,5 +2460,8 @@
   "billing-method-swish": "Swish (Suwedi)",
   "billing-field-payee": "Swish nimɔrɔ",
   "billing-method-upi": "UPI (Ɛndu)",
-  "billing-field-vpa": "UPI sigiyɔrɔ"
+  "billing-field-vpa": "UPI sigiyɔrɔ",
+  "billing-method-pix": "Pix (Berezili)",
+  "billing-field-pix-key": "Pix kile",
+  "billing-field-town": "Dugu"
 }

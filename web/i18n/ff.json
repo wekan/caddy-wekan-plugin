@@ -2460,5 +2460,8 @@
   "billing-method-swish": "Yoɓgol Swish",
   "billing-field-payee": "Limoore Swish",
   "billing-method-upi": "Yoɓgol UPI",
-  "billing-field-vpa": "Ñiiɓirde UPI"
+  "billing-field-vpa": "Ñiiɓirde UPI",
+  "billing-method-pix": "Yoɓgol Pix",
+  "billing-field-pix-key": "Coktirgal Pix",
+  "billing-field-town": "Wuro"
 }

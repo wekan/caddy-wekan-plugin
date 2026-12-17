@@ -2463,5 +2463,8 @@
   "billing-method-swish": "Swish DIl",
   "billing-field-payee": "Swish mI'",
   "billing-method-upi": "UPI DIl",
-  "billing-field-vpa": "UPI Daq"
+  "billing-field-vpa": "UPI Daq",
+  "billing-method-pix": "Pix DIl",
+  "billing-field-pix-key": "Pix ngaQHa'moHwI'",
+  "billing-field-town": "veng"
 }

@@ -2460,5 +2460,8 @@
   "billing-method-swish": "Swish (Швецыя)",
   "billing-field-payee": "Нумар Swish",
   "billing-method-upi": "UPI (Індыя)",
-  "billing-field-vpa": "Адрас UPI"
+  "billing-field-vpa": "Адрас UPI",
+  "billing-method-pix": "Pix (Бразілія)",
+  "billing-field-pix-key": "Ключ Pix",
+  "billing-field-town": "Горад"
 }

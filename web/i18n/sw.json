@@ -2460,5 +2460,8 @@
   "billing-method-swish": "Malipo ya Swish",
   "billing-field-payee": "Nambari ya Swish",
   "billing-method-upi": "Malipo ya UPI",
-  "billing-field-vpa": "Anwani ya UPI"
+  "billing-field-vpa": "Anwani ya UPI",
+  "billing-method-pix": "Malipo ya Pix",
+  "billing-field-pix-key": "Ufunguo wa Pix",
+  "billing-field-town": "Mji"
 }

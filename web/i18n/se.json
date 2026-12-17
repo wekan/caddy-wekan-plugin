@@ -2460,5 +2460,8 @@
   "billing-method-swish": "Swish-máksu",
   "billing-field-payee": "Swish-nummir",
   "billing-method-upi": "UPI-máksu",
-  "billing-field-vpa": "UPI-čujuhus"
+  "billing-field-vpa": "UPI-čujuhus",
+  "billing-method-pix": "Pix-máksu",
+  "billing-field-pix-key": "Pix-čoavdda",
+  "billing-field-town": "Gávpot"
 }

@@ -2460,5 +2460,8 @@
   "billing-method-swish": "Swish (İsveç)",
   "billing-field-payee": "Swish nömrəsi",
   "billing-method-upi": "UPI (Hindistan)",
-  "billing-field-vpa": "UPI ünvanı"
+  "billing-field-vpa": "UPI ünvanı",
+  "billing-method-pix": "Pix (Braziliya)",
+  "billing-field-pix-key": "Pix açarı",
+  "billing-field-town": "Şəhər"
 }

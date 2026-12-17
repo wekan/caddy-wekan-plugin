@@ -2460,5 +2460,8 @@
   "billing-method-swish": "Pagamentu Swish",
   "billing-field-payee": "Nùmeru Swish",
   "billing-method-upi": "Pagamentu UPI",
-  "billing-field-vpa": "Indiritzu UPI"
+  "billing-field-vpa": "Indiritzu UPI",
+  "billing-method-pix": "Pagamentu Pix",
+  "billing-field-pix-key": "Crae Pix",
+  "billing-field-town": "Bidda"
 }

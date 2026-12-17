@@ -2460,5 +2460,8 @@
   "billing-method-swish": "Swish (स्वीडन)",
   "billing-field-payee": "Swish नंबर",
   "billing-method-upi": "यूपीआई",
-  "billing-field-vpa": "UPI पता"
+  "billing-field-vpa": "UPI पता",
+  "billing-method-pix": "Pix (ब्राजील)",
+  "billing-field-pix-key": "Pix कुंजी",
+  "billing-field-town": "शहर"
 }

@@ -2460,5 +2460,8 @@
   "billing-method-swish": "پارەدان بە Swish",
   "billing-field-payee": "ژمارەی Swish",
   "billing-method-upi": "پارەدان بە UPI",
-  "billing-field-vpa": "ناونیشانی UPI"
+  "billing-field-vpa": "ناونیشانی UPI",
+  "billing-method-pix": "پارەدان بە Pix",
+  "billing-field-pix-key": "کلیلی Pix",
+  "billing-field-town": "شار"
 }

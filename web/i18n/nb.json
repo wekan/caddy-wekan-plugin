@@ -2460,5 +2460,8 @@
   "billing-method-swish": "Swish (svensk betaling)",
   "billing-field-payee": "Swish-nummer",
   "billing-method-upi": "UPI (indisk betaling)",
-  "billing-field-vpa": "UPI-adresse"
+  "billing-field-vpa": "UPI-adresse",
+  "billing-method-pix": "Pix (brasiliansk betaling)",
+  "billing-field-pix-key": "Pix-nøkkel",
+  "billing-field-town": "Poststed"
 }

@@ -2460,5 +2460,8 @@
   "billing-method-swish": "Swish-płaćenje",
   "billing-field-payee": "Swish-čisło",
   "billing-method-upi": "UPI-płaćenje",
-  "billing-field-vpa": "UPI-adresa"
+  "billing-field-vpa": "UPI-adresa",
+  "billing-method-pix": "Pix-płaćenje",
+  "billing-field-pix-key": "Pix-kluč",
+  "billing-field-town": "Město"
 }

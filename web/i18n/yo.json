@@ -2460,5 +2460,8 @@
   "billing-method-swish": "Sanwó pẹ̀lú Swish",
   "billing-field-payee": "Nọmba Swish",
   "billing-method-upi": "Sanwó pẹ̀lú UPI",
-  "billing-field-vpa": "Àdírẹ́sì UPI"
+  "billing-field-vpa": "Àdírẹ́sì UPI",
+  "billing-method-pix": "Sanwó pẹ̀lú Pix",
+  "billing-field-pix-key": "Kọ́kọ́rọ́ Pix",
+  "billing-field-town": "Ìlú"
 }

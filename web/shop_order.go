@@ -11,6 +11,7 @@ import (
 	"fmt"
 	"github.com/boombuler/barcode"
 	"github.com/boombuler/barcode/qr"
+	"golang.org/x/text/unicode/norm"
 	"html/template"
 	"image"
 	"image/draw"
@@ -127,6 +128,54 @@ func shopReference(year int, number int64, kind string) string {
 		return finnish
 	}
 	return fmt.Sprintf("RF%02d%s", 98-mod97(finnish+"271500"), finnish)
+}
+
+var shopPixKey = regexp.MustCompile(`^[!-~]{1,77}$`)
+var shopPixIDChars = regexp.MustCompile(`[^a-zA-Z0-9*]`)
+
+func shopPixASCII(value string, limit int) string {
+	var result strings.Builder
+	for _, r := range norm.NFD.String(value) {
+		if r >= 32 && r <= 126 {
+			result.WriteRune(r)
+			if result.Len() == limit {
+				break
+			}
+		}
+	}
+	return result.String()
+}
+
+// Static Pix BR Code, matching WeKan's paymentCodes.js.
+func shopPixPayload(method bson.M, amount, id string) string {
+	key := strings.TrimSpace(strOf(method["key"]))
+	name := shopPixASCII(strOf(method["name"]), 25)
+	city := shopPixASCII(strOf(method["city"]), 15)
+	if !shopPixKey.MatchString(key) || strings.TrimSpace(name) == "" || strings.TrimSpace(city) == "" {
+		return ""
+	}
+	tx := shopPixIDChars.ReplaceAllString(shopPixASCII(id, 25), "")
+	if tx == "" {
+		tx = "***"
+	}
+	field := func(tag, value string) string { return fmt.Sprintf("%s%02d%s", tag, len(value), value) }
+	body := "000201" + field("26", "0014br.gov.bcb.pix"+field("01", key)) + "520400005303986"
+	if amount != "" {
+		body += field("54", amount)
+	}
+	body += "5802BR" + field("59", name) + field("60", city) + field("62", field("05", tx)) + "6304"
+	crc := uint16(0xffff)
+	for _, b := range []byte(body) {
+		crc ^= uint16(b) << 8
+		for i := 0; i < 8; i++ {
+			if crc&0x8000 != 0 {
+				crc = crc<<1 ^ 0x1021
+			} else {
+				crc <<= 1
+			}
+		}
+	}
+	return fmt.Sprintf("%s%04X", body, crc)
 }
 
 var shopUPIAddress = regexp.MustCompile(`^[A-Za-z0-9._-]{2,256}@[A-Za-z][A-Za-z0-9.-]{1,63}$`)
@@ -324,6 +373,12 @@ func shopManualInstructions(settings bson.M, lang, currency string) []shopInstru
 	if vpa, name := shopUPIRecipient(settings, currency); vpa != "" {
 		instructions = append(instructions, shopInstructions{tr(lang, msg("billing-method-upi")), name, vpa})
 	}
+	if currency == "BRL" {
+		_, pix := shopMethod(shopPaymentMethods(settings), "pix")
+		if shopPixPayload(pix, "", "") != "" {
+			instructions = append(instructions, shopInstructions{tr(lang, msg("billing-method-pix")), strOf(pix["name"]), strOf(pix["key"])})
+		}
+	}
 	return instructions
 }
 
@@ -397,7 +452,7 @@ type shopReceipt struct {
 	ReverseCharge                                                              bool
 	Terms                                                                      *shopPaymentTerms
 	IssuerContact                                                              map[string]string
-	SwishImage, SEPAImage                                                      template.URL
+	PixImage, SwishImage, SEPAImage                                            template.URL
 	Total, Reference, Payment, PayPal, UPI                                     string
 	PaymentLabel, Issuer, IssuerBusinessID, IssuerVATID, IssuerAddress, Footer string
 	Net, VAT                                                                   string
@@ -452,7 +507,7 @@ func (s *Server) showShopReceipt(w http.ResponseWriter, r *http.Request, shop *B
 			"PaymentImage": shopPaymentImage(receipt.Payment), "PayPalImage": shopPaymentImage(receipt.PayPal),
 			"Title": shop.Title, "User": u, "Total": receipt.Total, "Payment": receipt.Payment, "PaymentLabel": receipt.PaymentLabel, "ReverseCharge": receipt.ReverseCharge, "TaxNet": receipt.Net, "TaxVAT": receipt.VAT,
 			"Terms": receipt.Terms, "IssuerContact": receipt.IssuerContact, "Issuer": receipt.Issuer, "IssuerBusinessID": receipt.IssuerBusinessID, "IssuerVATID": receipt.IssuerVATID, "IssuerAddress": receipt.IssuerAddress, "Footer": receipt.Footer, "Reference": receipt.Reference, "Instructions": receipt.Instructions, "PayPal": receipt.PayPal,
-			"UPI": upi, "UPIImage": shopPaymentImage(string(upi)), "SwishImage": receipt.SwishImage, "SEPAImage": receipt.SEPAImage, "Message": message, "Shop": shopLocation(shop, "", ""),
+			"UPI": upi, "UPIImage": shopPaymentImage(string(upi)), "PixImage": receipt.PixImage, "SwishImage": receipt.SwishImage, "SEPAImage": receipt.SEPAImage, "Message": message, "Shop": shopLocation(shop, "", ""),
 		})
 		return
 	}
@@ -648,6 +703,10 @@ func (s *Server) saveShopOrder(w http.ResponseWriter, r *http.Request, shop *Boa
 	sepaPayload := shopSEPAPayload(sepa, amount, currency, id, reference)
 	if payee := shopSwishPayee(settings, currency); payee != "" && amount != "0.00" {
 		receipt.SwishImage = shopPaymentImage("C" + payee + ";" + amount + ";" + id + ";0")
+	}
+	if currency == "BRL" && amount != "0.00" {
+		_, pix := shopMethod(shopPaymentMethods(settings), "pix")
+		receipt.PixImage = shopPaymentImage(shopPixPayload(pix, amount, id))
 	}
 	receipt.SEPAImage = shopPaymentImage(sepaPayload)
 	receipt.Reference = reference

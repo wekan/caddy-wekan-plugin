@@ -2460,5 +2460,8 @@
   "billing-method-swish": "Betalen met Swish",
   "billing-field-payee": "Swish-nummer",
   "billing-method-upi": "Betalen met UPI",
-  "billing-field-vpa": "UPI-adres"
+  "billing-field-vpa": "UPI-adres",
+  "billing-method-pix": "Betalen met Pix",
+  "billing-field-pix-key": "Pix-sleutel",
+  "billing-field-town": "Gemeente"
 }

@@ -2460,5 +2460,8 @@
   "billing-method-swish": "Swish (pembayaran Sweden)",
   "billing-field-payee": "Nombor Swish",
   "billing-method-upi": "UPI (pembayaran India)",
-  "billing-field-vpa": "Alamat UPI"
+  "billing-field-vpa": "Alamat UPI",
+  "billing-method-pix": "Pix (pembayaran Brazil)",
+  "billing-field-pix-key": "Kunci Pix",
+  "billing-field-town": "Bandar"
 }

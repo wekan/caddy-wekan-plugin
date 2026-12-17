@@ -2460,5 +2460,8 @@
   "billing-method-swish": "Swish (Zweedse betaling)",
   "billing-field-payee": "Swish-nummer",
   "billing-method-upi": "UPI (Indiase betaling)",
-  "billing-field-vpa": "UPI-adres"
+  "billing-field-vpa": "UPI-adres",
+  "billing-method-pix": "Pix (Braziliaanse betaling)",
+  "billing-field-pix-key": "Pix-sleutel",
+  "billing-field-town": "Plaats"
 }

@@ -2460,5 +2460,8 @@
   "billing-method-swish": "Pagbayad ha Swish",
   "billing-field-payee": "Numero han Swish",
   "billing-method-upi": "Pagbayad ha UPI",
-  "billing-field-vpa": "Adres han UPI"
+  "billing-field-vpa": "Adres han UPI",
+  "billing-method-pix": "Pagbayad ha Pix",
+  "billing-field-pix-key": "Yawi han Pix",
+  "billing-field-town": "Bungto"
 }
