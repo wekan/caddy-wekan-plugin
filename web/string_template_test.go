@@ -1354,6 +1354,32 @@ func TestTemplateRegexRunSuffix(t *testing.T) {
 	}
 }
 
+func TestTemplateRegexMixedRuns(t *testing.T) {
+	for _, tc := range []struct {
+		n             int
+		pattern, want string
+	}{
+		{4801, "(?:(?:(?<left>a{1,3})|(?<right>[ab]+))??){1200,}?!", "[a/][/bbb][/]"},
+		{10, "(?:(?:(?<left>a{1,3})|(?<right>[ab]+))??){1197,1200}?!", "[/aaaa][/bbb][/]"},
+		{10, "(?:(?:(?<left>a{1,3}?)|(?<right>[ab]+))??){1197,1200}?!", "[/aaaaaaaa][/bbb][/]"},
+		{10, "(?:(?:(?<left>a{1,3})|(?<right>[ab]+))??){1199,1200}?!", "[/aaaaaaaaaa][/aabbb][/]"},
+		{2704, "(?:(?:(?<left>a{1,900})|(?<right>[ab]+))??){1196,1200}?!", "[aaaa/][/bbb][/]"},
+	} {
+		got, ok := templateRegexReplace(strings.Repeat("a", tc.n)+"!aabbb!!", tc.pattern, "g", "[$<left>/$<right>]")
+		if !ok || got != tc.want {
+			t.Errorf("%s length %d: got %.50q (%t)", tc.pattern, tc.n, got, ok)
+		}
+	}
+}
+
+func TestTemplateRegexMixedRunOverflow(t *testing.T) {
+	input := strings.Repeat("a", 3601) + "!"
+	got, ok := templateRegexReplace(input, "^(?:(?:(?<left>[ab]{1,3})|(?<right>b+))??){1100,1200}?!$", "", "[$1/$2]")
+	if !ok || got != input {
+		t.Errorf("mixed run exceeded its upper bound: got length %d (%t)", len(got), ok)
+	}
+}
+
 func TestTemplateRegexFiniteBranchSearch(t *testing.T) {
 	for _, tc := range []struct{ input, pattern, want string }{
 		{strings.Repeat("a", 3602) + "!", "(?:(?:(?<left>a{2})|(?<right>a{3}))??){1100,1200}?!$", "aa[/aaa]"},

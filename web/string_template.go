@@ -1013,11 +1013,11 @@ func templateFiniteBranches(value, pattern, prefix, repl string, global bool) (s
 	n := len(offsets)
 	offsets = append(offsets, len(value))
 	type branch struct {
-		width int
-		re    *regexp.Regexp
-		ends  []int
-		lazy  bool
-		best  int
+		width  int
+		re     *regexp.Regexp
+		ends   []int
+		lazy   bool
+		window []int
 	}
 	var branches []branch
 	work := 0
@@ -1026,9 +1026,9 @@ func templateFiniteBranches(value, pattern, prefix, repl string, global bool) (s
 		for run.Op == syntax.OpCapture {
 			run = run.Sub[0]
 		}
-		if run.Op == syntax.OpPlus || run.Op == syntax.OpStar || run.Op == syntax.OpRepeat && run.Max < 0 {
+		if (run.Op == syntax.OpPlus || run.Op == syntax.OpStar || run.Op == syntax.OpRepeat) && templateRegexMinimumWidth(run.Sub[0]) == 1 {
 			unit := run.Sub[0]
-			if !templateFixedSequence(unit) || templateRegexMinimumWidth(unit) != 1 {
+			if !templateFixedSequence(unit) {
 				return "", false
 			}
 			re, err := regexp.Compile("^(?:" + unit.String() + ")$")
@@ -1041,6 +1041,11 @@ func templateFiniteBranches(value, pattern, prefix, repl string, global bool) (s
 				ends[i] = i
 				if re.MatchString(value[offsets[i]:offsets[i+1]]) {
 					ends[i] = ends[i+1]
+				}
+			}
+			if run.Op == syntax.OpRepeat && run.Max >= 0 {
+				for i := range ends {
+					ends[i] = min(ends[i], i+run.Max)
 				}
 			}
 			branches = append(branches, branch{width: max(1, run.Min), ends: ends, lazy: run.Flags&syntax.NonGreedy != 0})
@@ -1119,13 +1124,20 @@ func templateFiniteBranches(value, pattern, prefix, repl string, global bool) (s
 			b := &branches[k]
 			j := i + b.width
 			if b.ends != nil {
-				// Moving left within a run adds just one possible endpoint.
-				if j > b.ends[i] {
-					b.best = limit + 1
-				} else {
-					b.best = min(b.best, need[j])
-					need[i] = min(need[i], 1+b.best)
+				// Endpoints move left. Expire those beyond the run or its
+				// upper limit and keep the cheapest suffix at the front.
+				q := b.window
+				for len(q) > 0 && q[0] > b.ends[i] {
+					q = q[1:]
 				}
+				if j <= b.ends[i] {
+					for len(q) > 0 && need[q[len(q)-1]] >= need[j] {
+						q = q[:len(q)-1]
+					}
+					q = append(q, j)
+					need[i] = min(need[i], 1+need[q[0]])
+				}
+				b.window = q
 				continue
 			}
 			if j <= n && need[j]+1 < need[i] && b.re.MatchString(value[offsets[i]:offsets[j]]) {
