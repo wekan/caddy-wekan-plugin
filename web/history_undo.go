@@ -285,6 +285,21 @@ func (s *Server) currentHistoryContent(ctx context.Context, row map[string]any) 
 // replayHistoryRow applies card people changes with the same permissions as
 // the picker. Undo and redo also pin the expected list in the update selector.
 func (s *Server) replayHistoryRow(ctx context.Context, u *User, row map[string]any, direction string) (bool, error) {
+	// Older deadline rows omit the empty side. Normalize a copy so the
+	// original signed entry stays intact for checkpoints and retries.
+	if direction != "restore" && (row["entityType"] == "checklist" || row["entityType"] == "checklistItem") &&
+		row["group"] == "checklists" && docString(historyViewContent(row), "field") == "dueAt" {
+		side := ""
+		if row["changeType"] == "added" {
+			side = "previousContent"
+		} else if row["changeType"] == "removed" {
+			side = "newContent"
+		}
+		if side != "" && row[side] == nil {
+			row = maps.Clone(row)
+			row[side] = map[string]any{"field": "dueAt", "value": nil}
+		}
+	}
 	if docString(row, "entityType") == "card" && docString(row, "group") == "position" {
 		side := "newContent"
 		if direction == "undo" {
