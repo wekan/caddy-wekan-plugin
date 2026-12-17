@@ -2489,5 +2489,6 @@
   "billing-method-litecoin": "Litecoin (ssente za digito)",
   "billing-field-crypto-address": "Endagiriro ya waleti",
   "billing-title": "Embalirira n'okusasula",
-  "email-domain-allowed-to-invite": "Imeyilo domain allowed eri yita abantu, nga self-registration kiri kiremesezza"
+  "email-domain-allowed-to-invite": "Imeyilo domain allowed eri yita abantu, nga self-registration kiri kiremesezza",
+  "accounts-allowEmailChange": "Allow Imeyilo Kyusa"
 }

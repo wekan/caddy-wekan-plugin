@@ -466,6 +466,7 @@ func (s *Server) routes() {
 	m.HandleFunc("POST /admin/settings/support", s.page(s.saveSupportAppearance))
 	m.HandleFunc("POST /admin/settings/legal-notice", s.page(s.saveLegalNoticeAppearance))
 	m.HandleFunc("GET /admin/settings/appearance", s.page(s.adminAppearancePage))
+	m.HandleFunc("GET /admin/settings/email", s.page(s.adminMeetingFeaturesPage))
 	m.HandleFunc("GET /admin/settings/features", s.page(s.adminMeetingFeaturesPage))
 	m.HandleFunc("GET /admin/notifications", s.page(s.adminNotificationsPage))
 	m.HandleFunc("POST /admin/notifications", s.page(s.saveAdminDelivery))

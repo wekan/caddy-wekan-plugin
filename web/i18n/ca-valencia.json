@@ -2405,5 +2405,6 @@
   "billing-method-litecoin": "Litecoin (criptomoneda)",
   "billing-field-crypto-address": "Adreça del moneder",
   "billing-title": "Pressupost i facturació",
-  "email-domain-allowed-to-invite": "Domini de correu autoritzat a convidar persones, quan l'autoregistre està desactivat"
+  "email-domain-allowed-to-invite": "Domini de correu autoritzat a convidar persones, quan l'autoregistre està desactivat",
+  "accounts-allowEmailChange": "Permet modificar correu electrònic"
 }

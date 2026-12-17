@@ -2489,5 +2489,6 @@
   "billing-method-litecoin": "لایتکۆین",
   "billing-field-crypto-address": "ناونیشانی جزدان",
   "billing-title": "بودجە و پسوولەکردن",
-  "email-domain-allowed-to-invite": "کاتێک خۆتۆمارکردن ناچالاکە، دۆمەینی ئیمەیڵ ڕێگەی پێدراوە خەڵک بانگهێشت بکات"
+  "email-domain-allowed-to-invite": "کاتێک خۆتۆمارکردن ناچالاکە، دۆمەینی ئیمەیڵ ڕێگەی پێدراوە خەڵک بانگهێشت بکات",
+  "accounts-allowEmailChange": "ڕێگە بە گۆڕینی ئیمەیڵ بدە"
 }

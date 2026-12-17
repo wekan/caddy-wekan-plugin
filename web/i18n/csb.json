@@ -2489,5 +2489,6 @@
   "billing-method-litecoin": "Płacënk Litecoin",
   "billing-field-crypto-address": "Adresa pòrtfela",
   "billing-title": "Budżet ë fakturowanié",
-  "email-domain-allowed-to-invite": "Domena e-mail uprawniona do zapraszania osòb, gdy samodzielna rejestracëjô jest wyłączona"
+  "email-domain-allowed-to-invite": "Domena e-mail uprawniona do zapraszania osòb, gdy samodzielna rejestracëjô jest wyłączona",
+  "accounts-allowEmailChange": "Pòzwôlôj na zmianã adresu e-mail"
 }

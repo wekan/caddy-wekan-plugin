@@ -2489,5 +2489,6 @@
   "billing-method-litecoin": "Pambayaran Litecoin",
   "billing-field-crypto-address": "Alamat dompet",
   "billing-title": "Anggaran lan tagihan",
-  "email-domain-allowed-to-invite": "Domain email sing diidini ngundang wong nalika pendaftaran mandiri dipateni"
+  "email-domain-allowed-to-invite": "Domain email sing diidini ngundang wong nalika pendaftaran mandiri dipateni",
+  "accounts-allowEmailChange": "Idini Owah-owahan Email"
 }

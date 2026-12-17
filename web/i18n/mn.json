@@ -2489,5 +2489,6 @@
   "billing-method-litecoin": "Лайткойн",
   "billing-field-crypto-address": "Түрийвчний хаяг",
   "billing-title": "Төсөв ба нэхэмжлэх",
-  "email-domain-allowed-to-invite": "Өөрөө бүртгүүлэх боломж хаалттай үед хүмүүсийг урих зөвшөөрөлтэй имэйл домэйн"
+  "email-domain-allowed-to-invite": "Өөрөө бүртгүүлэх боломж хаалттай үед хүмүүсийг урих зөвшөөрөлтэй имэйл домэйн",
+  "accounts-allowEmailChange": "Имэйл өөрчлөхийг зөвшөөрөх"
 }

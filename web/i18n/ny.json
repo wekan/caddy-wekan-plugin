@@ -2489,5 +2489,6 @@
   "billing-method-litecoin": "Litecoin (ndalama za digito)",
   "billing-field-crypto-address": "Adilesi ya chikwama",
   "billing-title": "Bajeti ndi kulipiritsa",
-  "email-domain-allowed-to-invite": "Domeni ya imelo yololedwa kuitanira anthu pamene kudzilembetsa kwayimitsidwa"
+  "email-domain-allowed-to-invite": "Domeni ya imelo yololedwa kuitanira anthu pamene kudzilembetsa kwayimitsidwa",
+  "accounts-allowEmailChange": "Lolani kusintha imelo"
 }

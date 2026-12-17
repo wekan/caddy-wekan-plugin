@@ -2489,5 +2489,6 @@
   "billing-method-litecoin": "Litecoin (cryptovaluta)",
   "billing-field-crypto-address": "Walletadres",
   "billing-title": "Budget en facturering",
-  "email-domain-allowed-to-invite": "E-maildomein dat mensen mag uitnodigen, wanneer zelfregistratie is uitgeschakeld"
+  "email-domain-allowed-to-invite": "E-maildomein dat mensen mag uitnodigen, wanneer zelfregistratie is uitgeschakeld",
+  "accounts-allowEmailChange": "Sta E-mailadres wijzigingen toe"
 }

@@ -2488,5 +2488,6 @@
   "billing-method-litecoin": "Pagamento em Litecoin",
   "billing-field-crypto-address": "Endereço da carteira",
   "billing-title": "Orçamento e faturação",
-  "email-domain-allowed-to-invite": "Domínio de e-mail autorizado a convidar pessoas, quando o auto-registo está desativado"
+  "email-domain-allowed-to-invite": "Domínio de e-mail autorizado a convidar pessoas, quando o auto-registo está desativado",
+  "accounts-allowEmailChange": "Permitir Alteração do E-mail"
 }

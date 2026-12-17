@@ -2489,5 +2489,6 @@
   "billing-method-litecoin": "Litecoin mane",
   "billing-field-crypto-address": "Adres blong walet",
   "billing-title": "Bajet mo bil",
-  "email-domain-allowed-to-invite": "Domen blong imel we i save singaot ol man, taem rejistarem yu wan i no wok"
+  "email-domain-allowed-to-invite": "Domen blong imel we i save singaot ol man, taem rejistarem yu wan i no wok",
+  "accounts-allowEmailChange": "Letem man i Jenisim Imel"
 }

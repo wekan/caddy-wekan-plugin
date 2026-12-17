@@ -2489,5 +2489,6 @@
   "billing-method-litecoin": "Оплата Litecoin",
   "billing-field-crypto-address": "Адрес кошелька",
   "billing-title": "Бюджет и счета",
-  "email-domain-allowed-to-invite": "Домен электронной почты, которому разрешено приглашать людей, когда самостоятельная регистрация отключена"
+  "email-domain-allowed-to-invite": "Домен электронной почты, которому разрешено приглашать людей, когда самостоятельная регистрация отключена",
+  "accounts-allowEmailChange": "Разрешить изменение электронной почты"
 }

@@ -2489,5 +2489,6 @@
   "billing-method-litecoin": "ላይትኮይን",
   "billing-field-crypto-address": "የዋሌት አድራሻ",
   "billing-title": "በጀት እና ክፍያ መጠየቂያ",
-  "email-domain-allowed-to-invite": "ራስን መመዝገብ ሲዘጋ ሰዎችን ለመጋበዝ የተፈቀደ የኢሜይል ጎራ"
+  "email-domain-allowed-to-invite": "ራስን መመዝገብ ሲዘጋ ሰዎችን ለመጋበዝ የተፈቀደ የኢሜይል ጎራ",
+  "accounts-allowEmailChange": "ኢሜይል መቀየርን ፍቀድ"
 }

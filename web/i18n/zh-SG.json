@@ -2429,5 +2429,6 @@
   "billing-method-litecoin": "莱特币",
   "billing-field-crypto-address": "钱包地址",
   "billing-title": "预算与计费",
-  "email-domain-allowed-to-invite": "在关闭自助注册时，允许邀请他人的电子邮件域名"
+  "email-domain-allowed-to-invite": "在关闭自助注册时，允许邀请他人的电子邮件域名",
+  "accounts-allowEmailChange": "允许邮箱变更"
 }

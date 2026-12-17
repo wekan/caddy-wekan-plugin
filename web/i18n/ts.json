@@ -2489,5 +2489,6 @@
   "billing-method-litecoin": "Ntsengo hi Litecoin",
   "billing-field-crypto-address": "Adirese ya sikhwama",
   "billing-title": "Bajete na ti-inivoyisi",
-  "email-domain-allowed-to-invite": "Domeni ya imeyili leyi pfumeleriweke ku rhamba vanhu, loko ku titsarisa hi wexe ku timiwile"
+  "email-domain-allowed-to-invite": "Domeni ya imeyili leyi pfumeleriweke ku rhamba vanhu, loko ku titsarisa hi wexe ku timiwile",
+  "accounts-allowEmailChange": "pfumelela imeyili cinca"
 }

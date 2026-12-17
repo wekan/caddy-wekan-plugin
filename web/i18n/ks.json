@@ -2489,5 +2489,6 @@
   "billing-method-litecoin": "لائٹ کائن",
   "billing-field-crypto-address": "والٹ پتہٕ",
   "billing-title": "بجٹ تہٕ بِلنگ",
-  "email-domain-allowed-to-invite": "خود رجسٹریشن بند آسنس پؠٹھ لُکھن دعوت دِنچ اجازت وول ای میل ڈومین"
+  "email-domain-allowed-to-invite": "خود رجسٹریشن بند آسنس پؠٹھ لُکھن دعوت دِنچ اجازت وول ای میل ڈومین",
+  "accounts-allowEmailChange": "ای میل تبدیلی ہِنٛز اجازت دِیو"
 }

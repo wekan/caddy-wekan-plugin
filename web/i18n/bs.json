@@ -2489,5 +2489,6 @@
   "billing-method-litecoin": "Litecoin (kriptovaluta)",
   "billing-field-crypto-address": "Adresa novčanika",
   "billing-title": "Budžet i fakturisanje",
-  "email-domain-allowed-to-invite": "Domena e-pošte koja smije pozivati osobe, kada je samostalna registracija isključena"
+  "email-domain-allowed-to-invite": "Domena e-pošte koja smije pozivati osobe, kada je samostalna registracija isključena",
+  "accounts-allowEmailChange": "Dozvoli promjenu Email-a"
 }

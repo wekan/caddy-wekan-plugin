@@ -2489,5 +2489,6 @@
   "billing-method-litecoin": "Litecoin (kryptovaluta)",
   "billing-field-crypto-address": "Lommebokadresse",
   "billing-title": "Budsjett og fakturering",
-  "email-domain-allowed-to-invite": "E-postdomene som får invitere personer, når selvregistrering er slått av"
+  "email-domain-allowed-to-invite": "E-postdomene som får invitere personer, når selvregistrering er slått av",
+  "accounts-allowEmailChange": "Tillat endring e-post"
 }

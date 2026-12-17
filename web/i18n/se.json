@@ -2489,5 +2489,6 @@
   "billing-method-litecoin": "Litecoin-máksu",
   "billing-field-crypto-address": "Seahka čujuhus",
   "billing-title": "Bušeahtta ja fakturen",
-  "email-domain-allowed-to-invite": "E-boasta domena mii oažžu bovdet olbmuid go iešregistreren lea eret alde"
+  "email-domain-allowed-to-invite": "E-boasta domena mii oažžu bovdet olbmuid go iešregistreren lea eret alde",
+  "accounts-allowEmailChange": "Suova e-poastta rievdadeami"
 }

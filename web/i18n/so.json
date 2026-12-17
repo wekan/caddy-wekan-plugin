@@ -2489,5 +2489,6 @@
   "billing-method-litecoin": "Lacag bixin Litecoin",
   "billing-field-crypto-address": "Ciwaanka boorsada",
   "billing-title": "Miisaaniyadda iyo biilasha",
-  "email-domain-allowed-to-invite": "Magaca goobta iimaylka ee loo oggol yahay inuu dadka martiqaado marka isdiiwaangelinta qofku dansan tahay"
+  "email-domain-allowed-to-invite": "Magaca goobta iimaylka ee loo oggol yahay inuu dadka martiqaado marka isdiiwaangelinta qofku dansan tahay",
+  "accounts-allowEmailChange": "Oggolow Beddelka Iimaylka"
 }

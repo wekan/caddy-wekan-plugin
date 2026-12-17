@@ -2489,5 +2489,6 @@
   "billing-method-litecoin": "Saumi ena Litecoin",
   "billing-field-crypto-address": "Itikotiko ni kato ni ilavo",
   "billing-title": "Patiseti kei na kerekere ni ivoli",
-  "email-domain-allowed-to-invite": "Yasana ni imeli e vakatarai me sureti ira na tamata, ni boko na vola-yaca vakataki iko"
+  "email-domain-allowed-to-invite": "Yasana ni imeli e vakatarai me sureti ira na tamata, ni boko na vola-yaca vakataki iko",
+  "accounts-allowEmailChange": "Vakatara na Veisau ni Imeli"
 }

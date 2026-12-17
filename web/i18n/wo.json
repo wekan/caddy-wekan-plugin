@@ -2489,5 +2489,6 @@
   "billing-method-litecoin": "Fey ak Litecoin",
   "billing-field-crypto-address": "Adrees bu portemone",
   "billing-title": "Budse ak faktiir",
-  "email-domain-allowed-to-invite": "Domen imel bu ñu may ngir woo ay nit, bu bindu boppam tëju"
+  "email-domain-allowed-to-invite": "Domen imel bu ñu may ngir woo ay nit, bu bindu boppam tëju",
+  "accounts-allowEmailChange": "May soppi adreesu email"
 }

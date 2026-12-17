@@ -2489,5 +2489,6 @@
   "billing-method-litecoin": "Pagamento in Litecoin",
   "billing-field-crypto-address": "Indiriso del portafojo",
   "billing-title": "Bilanso e fature",
-  "email-domain-allowed-to-invite": "Dominio de email che pol invitar zente, co la registrasion da soli la xe dismessa"
+  "email-domain-allowed-to-invite": "Dominio de email che pol invitar zente, co la registrasion da soli la xe dismessa",
+  "accounts-allowEmailChange": "Permeti de canbiar ła email"
 }

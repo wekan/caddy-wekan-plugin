@@ -2489,5 +2489,6 @@
   "billing-method-litecoin": "Thanh toán bằng Litecoin",
   "billing-field-crypto-address": "Địa chỉ ví",
   "billing-title": "Ngân sách và thanh toán",
-  "email-domain-allowed-to-invite": "Tên miền email được phép mời người dùng, khi tự đăng ký bị tắt"
+  "email-domain-allowed-to-invite": "Tên miền email được phép mời người dùng, khi tự đăng ký bị tắt",
+  "accounts-allowEmailChange": "Cho phép thay đổi email"
 }

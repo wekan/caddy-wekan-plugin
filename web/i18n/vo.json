@@ -2489,5 +2489,6 @@
   "billing-method-litecoin": "Pelön me Litecoin",
   "billing-field-crypto-address": "Ladet monipöka",
   "billing-title": "Budet e kalots",
-  "email-domain-allowed-to-invite": "Ryegädadomän padälon ad kaledön menis, ven regäd itik pestopon"
+  "email-domain-allowed-to-invite": "Ryegädadomän padälon ad kaledön menis, ven regäd itik pestopon",
+  "accounts-allowEmailChange": "Dälön votükami ladeta leäktronik"
 }

@@ -2489,5 +2489,6 @@
   "billing-method-litecoin": "Kwishyura na Litecoin",
   "billing-field-crypto-address": "Aderesi y'agakapu",
   "billing-title": "Ingengo y'imari n'inyemezabuguzi",
-  "email-domain-allowed-to-invite": "Indangarubuga ya imeli yemerewe gutumira abantu igihe kwiyandikisha ubwawe byahagaritswe"
+  "email-domain-allowed-to-invite": "Indangarubuga ya imeli yemerewe gutumira abantu igihe kwiyandikisha ubwawe byahagaritswe",
+  "accounts-allowEmailChange": "Emera Guhindura Imeyili"
 }

@@ -2489,5 +2489,6 @@
   "billing-method-litecoin": "Πληρωμή με Litecoin",
   "billing-field-crypto-address": "Διεύθυνση πορτοφολιού",
   "billing-title": "Προϋπολογισμός και τιμολόγηση",
-  "email-domain-allowed-to-invite": "Τομέας email που επιτρέπεται να προσκαλεί άτομα, όταν η αυτόματη εγγραφή είναι απενεργοποιημένη"
+  "email-domain-allowed-to-invite": "Τομέας email που επιτρέπεται να προσκαλεί άτομα, όταν η αυτόματη εγγραφή είναι απενεργοποιημένη",
+  "accounts-allowEmailChange": "Επίτρεψε Αλλαγή Email"
 }

@@ -2489,5 +2489,6 @@
   "billing-method-litecoin": "Biya da Litecoin",
   "billing-field-crypto-address": "Adireshin walat",
   "billing-title": "Kasafin kuɗi da lissafin biya",
-  "email-domain-allowed-to-invite": "Yankin imel da aka ba izinin gayyatar mutane, idan rajistar kai a kashe take"
+  "email-domain-allowed-to-invite": "Yankin imel da aka ba izinin gayyatar mutane, idan rajistar kai a kashe take",
+  "accounts-allowEmailChange": "Ba da izinin canza imel"
 }

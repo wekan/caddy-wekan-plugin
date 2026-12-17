@@ -2489,5 +2489,6 @@
   "billing-method-litecoin": "ክፍሊት ብ Litecoin",
   "billing-field-crypto-address": "ዐንዋን ቦርሳ",
   "billing-title": "በጀት ወፋቱራ",
-  "email-domain-allowed-to-invite": "ባዕላዊ ምዝገባ ምስ ዝጠፍእ ሰባት ክዕድም ዝፍቀደሉ ዶሜን ኢመይል"
+  "email-domain-allowed-to-invite": "ባዕላዊ ምዝገባ ምስ ዝጠፍእ ሰባት ክዕድም ዝፍቀደሉ ዶሜን ኢመይል",
+  "accounts-allowEmailChange": "ለውጢ ኢመይል ፍቐድ"
 }

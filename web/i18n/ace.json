@@ -2489,5 +2489,6 @@
   "billing-method-litecoin": "Litecoin (peng digital)",
   "billing-field-crypto-address": "Alamat dompet digital",
   "billing-title": "Anggaran ngon tagihan",
-  "email-domain-allowed-to-invite": "Domain email nyang jeuet meu'undang ureueng, watèe daftar keudroe geupeumate"
+  "email-domain-allowed-to-invite": "Domain email nyang jeuet meu'undang ureueng, watèe daftar keudroe geupeumate",
+  "accounts-allowEmailChange": "Idin Ubah Emel"
 }

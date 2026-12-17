@@ -2489,5 +2489,6 @@
   "billing-method-litecoin": "Litecoin pagay",
   "billing-field-crypto-address": "Qullqi wayaqap tiyanan",
   "billing-title": "Qullqi yupay chaninchaywan",
-  "email-domain-allowed-to-invite": "Runakunata invitanapaq saqisqa email suyu, kikin qillqakuy wañusqa kaptin"
+  "email-domain-allowed-to-invite": "Runakunata invitanapaq saqisqa email suyu, kikin qillqakuy wañusqa kaptin",
+  "accounts-allowEmailChange": "Elektroniku chaskita tikrayta saqiy"
 }

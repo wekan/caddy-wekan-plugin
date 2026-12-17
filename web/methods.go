@@ -121,6 +121,7 @@ func (s *Server) methods() map[string]methodFunc {
 		"archiveSelectedCards":              s.methodArchiveSelectedCards,
 		"/cards/update":                     s.methodCardsUpdate,
 		"/boards/update":                    s.methodBoardsUpdate,
+		"setAllowEmailChange":               s.methodAllowEmailChange,
 		"/settings/update":                  s.methodSettingsUpdate,
 		"/checklists/insert":                s.methodInsertChecklist,
 		"_FilesCollectionStart_attachments": s.methodFilesStart,

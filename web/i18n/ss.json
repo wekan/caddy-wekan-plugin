@@ -2489,5 +2489,6 @@
   "billing-method-litecoin": "Kukhokha nge-Litecoin",
   "billing-field-crypto-address": "Likheli lesikhwama",
   "billing-title": "Sabelomali nekukhokhisa",
-  "email-domain-allowed-to-invite": "Indzawo ye-imeyili levunyelwe kumema bantfu uma kutibhalisa kuvaliwe"
+  "email-domain-allowed-to-invite": "Indzawo ye-imeyili levunyelwe kumema bantfu uma kutibhalisa kuvaliwe",
+  "accounts-allowEmailChange": "Vumela Kushintja I-imeyili"
 }

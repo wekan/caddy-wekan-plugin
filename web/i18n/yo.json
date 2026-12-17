@@ -2489,5 +2489,6 @@
   "billing-method-litecoin": "Sanwó pẹ̀lú Litecoin",
   "billing-field-crypto-address": "Àdírẹ́sì àpamọ́wọ́",
   "billing-title": "Ìṣúná àti ìsanwó",
-  "email-domain-allowed-to-invite": "Àgbègbè ímeèlì tí a gbà láàyè láti pe àwọn ènìyàn, nígbà tí ìforúkọsílẹ̀ ara ẹni bá wà ní pipa"
+  "email-domain-allowed-to-invite": "Àgbègbè ímeèlì tí a gbà láàyè láti pe àwọn ènìyàn, nígbà tí ìforúkọsílẹ̀ ara ẹni bá wà ní pipa",
+  "accounts-allowEmailChange": "Gba Imeeli Yipada"
 }

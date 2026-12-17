@@ -1,0 +1,22 @@
+main.setting-content
+  a(href="/admin/settings/appearance") {{t $.L "settings"}}
+  h1 {{t $.L "email"}}
+  form.js-admin-domain-invites(data-setting="{{.SettingID}}", data-error="{{t $.L `server-error`}}")
+    label
+      if .DomainInvites
+        input#allowDomainInvitations(type="checkbox", name="allowDomainInvitations", checked)
+      else
+        input#allowDomainInvitations(type="checkbox", name="allowDomainInvitations")
+      | {{t $.L "email-domain-allowed-to-invite"}}
+    input#mailDomainNamevalue(type="text", name="mailDomainName", value="{{.MailDomain}}", aria-label="{{t $.L `email-domain-allowed-to-invite`}}")
+    button.primary(type="submit") {{t $.L "save"}}
+    p(role="status")
+  form.js-admin-email-change(data-error="{{t $.L `server-error`}}")
+    label
+      if .AllowEmailChange
+        input#accounts-allowEmailChange(type="checkbox", name="allowEmailChange", checked)
+      else
+        input#accounts-allowEmailChange(type="checkbox", name="allowEmailChange")
+      | {{t $.L "accounts-allowEmailChange"}}
+    button.primary(type="submit") {{t $.L "save"}}
+    p(role="status")

@@ -2489,5 +2489,6 @@
   "billing-method-litecoin": "Пардохт бо Litecoin",
   "billing-field-crypto-address": "Суроғаи ҳамён",
   "billing-title": "Буҷа ва ҳисобномаҳо",
-  "email-domain-allowed-to-invite": "Домени почтаи электронӣ, ки ҳангоми хомӯш будани сабти номи мустақил барои даъвати одамон иҷозат дорад"
+  "email-domain-allowed-to-invite": "Домени почтаи электронӣ, ки ҳангоми хомӯш будани сабти номи мустақил барои даъвати одамон иҷозат дорад",
+  "accounts-allowEmailChange": "Иҷозати тағйир додани почтаи электронӣ"
 }

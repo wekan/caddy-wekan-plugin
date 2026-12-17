@@ -2489,5 +2489,6 @@
   "billing-method-litecoin": "لايتكوين",
   "billing-field-crypto-address": "عنوان المحفظة",
   "billing-title": "الميزانية والفوترة",
-  "email-domain-allowed-to-invite": "نطاق البريد الإلكتروني المسموح له بدعوة الأشخاص، عندما يكون التسجيل الذاتي معطلاً"
+  "email-domain-allowed-to-invite": "نطاق البريد الإلكتروني المسموح له بدعوة الأشخاص، عندما يكون التسجيل الذاتي معطلاً",
+  "accounts-allowEmailChange": "السماح بتغيير البريد الإلكتروني"
 }

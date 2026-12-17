@@ -2489,5 +2489,6 @@
   "billing-method-litecoin": "Hlawula nge-Litecoin",
   "billing-field-crypto-address": "Idilesi yesipaji",
   "billing-title": "Uhlahlo-lwabiwo-mali kunye nokuhlawulisa",
-  "email-domain-allowed-to-invite": "Idomeyini ye-imeyile evumelekileyo ukumema abantu, xa ukuzibhalisa kuvaliwe"
+  "email-domain-allowed-to-invite": "Idomeyini ye-imeyile evumelekileyo ukumema abantu, xa ukuzibhalisa kuvaliwe",
+  "accounts-allowEmailChange": "Vumela utshintsho lwe-imeyile"
 }

@@ -2405,5 +2405,6 @@
   "billing-method-litecoin": "ライトコイン",
   "billing-field-crypto-address": "ウォレット アドレス",
   "billing-title": "よさん と せいきゅう",
-  "email-domain-allowed-to-invite": "セルフ登録が無効なときに、招待を許可するメールドメイン"
+  "email-domain-allowed-to-invite": "セルフ登録が無効なときに、招待を許可するメールドメイン",
+  "accounts-allowEmailChange": "メールアドレスの変更を許可"
 }

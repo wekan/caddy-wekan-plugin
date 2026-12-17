@@ -2489,5 +2489,6 @@
   "billing-method-litecoin": "Litecoin bilan toʻlov",
   "billing-field-crypto-address": "Hamyon manzili",
   "billing-title": "Byudjet va hisob-fakturalar",
-  "email-domain-allowed-to-invite": "O'z-o'zini ro'yxatdan o'tkazish o'chirilganda, odamlarni taklif qilishga ruxsat berilgan e-pochta domeni"
+  "email-domain-allowed-to-invite": "O'z-o'zini ro'yxatdan o'tkazish o'chirilganda, odamlarni taklif qilishga ruxsat berilgan e-pochta domeni",
+  "accounts-allowEmailChange": "Elektron pochtani o'zgartirishga ruxsat bering"
 }

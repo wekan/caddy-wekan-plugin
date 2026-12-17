@@ -2489,5 +2489,6 @@
   "billing-method-litecoin": "Litecoin (kriptomoneiz)",
   "billing-field-crypto-address": "Chomlec'h ar yalc'h",
   "billing-title": "Budjed ha fakturiñ",
-  "email-domain-allowed-to-invite": "Domani postel aotreet da bediñ tud, pa vez lazhet an emenskrivañ"
+  "email-domain-allowed-to-invite": "Domani postel aotreet da bediñ tud, pa vez lazhet an emenskrivañ",
+  "accounts-allowEmailChange": "Aotren kemmañ ar chomlec’h postel"
 }

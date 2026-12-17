@@ -2489,5 +2489,6 @@
   "billing-method-litecoin": "Litecoin-betaling",
   "billing-field-crypto-address": "Tegnebogsadresse",
   "billing-title": "Budget og fakturering",
-  "email-domain-allowed-to-invite": "E-maildomæne der må invitere personer, når selvregistrering er slået fra"
+  "email-domain-allowed-to-invite": "E-maildomæne der må invitere personer, når selvregistrering er slået fra",
+  "accounts-allowEmailChange": "Tillad ændring af email"
 }

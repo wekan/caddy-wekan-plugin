@@ -2489,5 +2489,6 @@
   "billing-method-litecoin": "Litecoin (moneda numerica)",
   "billing-field-crypto-address": "Adreça del portafuèlha",
   "billing-title": "Budgèt e facturacion",
-  "email-domain-allowed-to-invite": "Domeni de corrièl autorizat a convidar de gents, quand l'auto-inscripcion es desactivada"
+  "email-domain-allowed-to-invite": "Domeni de corrièl autorizat a convidar de gents, quand l'auto-inscripcion es desactivada",
+  "accounts-allowEmailChange": "Autorizar lo cambiament d’adreça de corrièl"
 }

@@ -2489,5 +2489,6 @@
   "billing-method-litecoin": "Totogi Litecoin",
   "billing-field-crypto-address": "Tuatusi o le atotupe",
   "billing-title": "Paketi ma le pili",
-  "email-domain-allowed-to-invite": "Domeini imeli ua faatagaina e valaaulia tagata pe a tape le lesitala e le tagata lava ia"
+  "email-domain-allowed-to-invite": "Domeini imeli ua faatagaina e valaaulia tagata pe a tape le lesitala e le tagata lava ia",
+  "accounts-allowEmailChange": "Faataga le Suiga o le Imeli"
 }

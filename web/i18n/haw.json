@@ -2489,5 +2489,6 @@
   "billing-method-litecoin": "Uku Litecoin",
   "billing-field-crypto-address": "Wahi noho o ka ʻeke kālā",
   "billing-title": "Moākāki a me ka pila",
-  "email-domain-allowed-to-invite": "leka uila komaina ʻae ʻia i kono peopale, wahena kelapalekikakalakiona he pio"
+  "email-domain-allowed-to-invite": "leka uila komaina ʻae ʻia i kono peopale, wahena kelapalekikakalakiona he pio",
+  "accounts-allowEmailChange": "ʻae leka uila hoʻololi"
 }

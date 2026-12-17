@@ -2434,5 +2434,6 @@
   "billing-method-litecoin": "Litecoin-Zahlung",
   "billing-field-crypto-address": "Wallet-Adresse",
   "billing-title": "Budget und Abrechnung",
-  "email-domain-allowed-to-invite": "E-Mail-Domäne, die Personen einladen darf, wenn die Selbstregistrierung deaktiviert ist"
+  "email-domain-allowed-to-invite": "E-Mail-Domäne, die Personen einladen darf, wenn die Selbstregistrierung deaktiviert ist",
+  "accounts-allowEmailChange": "Ändern der E-Mailadresse erlauben"
 }

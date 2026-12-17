@@ -2489,5 +2489,6 @@
   "billing-method-litecoin": "Litecoin (mata wang kripto)",
   "billing-field-crypto-address": "Alamat dompet",
   "billing-title": "Belanjawan dan pengebilan",
-  "email-domain-allowed-to-invite": "Domain e-mel yang dibenarkan menjemput orang, apabila pendaftaran sendiri dimatikan"
+  "email-domain-allowed-to-invite": "Domain e-mel yang dibenarkan menjemput orang, apabila pendaftaran sendiri dimatikan",
+  "accounts-allowEmailChange": "Benarkan Penukaran e-mel"
 }

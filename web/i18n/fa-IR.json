@@ -2489,5 +2489,6 @@
   "billing-method-litecoin": "پرداخت با لایت‌کوین",
   "billing-field-crypto-address": "نشانی کیف پول",
   "billing-title": "بودجه و صورت‌حساب",
-  "email-domain-allowed-to-invite": "دامنهٔ ایمیلی که هنگام غیرفعال بودن ثبت‌نام خودکار، اجازهٔ دعوت افراد را دارد"
+  "email-domain-allowed-to-invite": "دامنهٔ ایمیلی که هنگام غیرفعال بودن ثبت‌نام خودکار، اجازهٔ دعوت افراد را دارد",
+  "accounts-allowEmailChange": "اجازه تغییر ایمیل"
 }

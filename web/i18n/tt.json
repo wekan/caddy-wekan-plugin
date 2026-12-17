@@ -2489,5 +2489,6 @@
   "billing-method-litecoin": "Litecoin белән түләү",
   "billing-field-crypto-address": "Янчык адресы",
   "billing-title": "Бюджет һәм хисап-фактуралар",
-  "email-domain-allowed-to-invite": "Мөстәкыйль теркәлү сүндерелгәндә кешеләрне чакырырга рөхсәт ителгән электрон почта домены"
+  "email-domain-allowed-to-invite": "Мөстәкыйль теркәлү сүндерелгәндә кешеләрне чакырырга рөхсәт ителгән электрон почта домены",
+  "accounts-allowEmailChange": "Электрон почта адресын үзгәртүне рөхсәт итү"
 }

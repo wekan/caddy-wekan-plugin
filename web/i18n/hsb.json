@@ -2489,5 +2489,6 @@
   "billing-method-litecoin": "Litecoin-płaćenje",
   "billing-field-crypto-address": "Adresa móšnje",
   "billing-title": "Rozpočet a wotličenje",
-  "email-domain-allowed-to-invite": "E-mejlowa domena, kotraž smě ludźi přeprosyć, hdyž je swójska registracija znjemóžnjena"
+  "email-domain-allowed-to-invite": "E-mejlowa domena, kotraž smě ludźi přeprosyć, hdyž je swójska registracija znjemóžnjena",
+  "accounts-allowEmailChange": "Změnu e-mejle dowolić"
 }

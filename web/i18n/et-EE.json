@@ -2489,5 +2489,6 @@
   "billing-method-litecoin": "Litecoini makse",
   "billing-field-crypto-address": "Rahakoti aadress",
   "billing-title": "Eelarve ja arveldus",
-  "email-domain-allowed-to-invite": "E-posti domeen, mis tohib inimesi kutsuda, kui iseregistreerumine on välja lülitatud"
+  "email-domain-allowed-to-invite": "E-posti domeen, mis tohib inimesi kutsuda, kui iseregistreerumine on välja lülitatud",
+  "accounts-allowEmailChange": "Lubage e-posti muutmine"
 }

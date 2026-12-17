@@ -2489,5 +2489,6 @@
   "billing-method-litecoin": "Íocaíocht Litecoin",
   "billing-field-crypto-address": "Seoladh an sparáin",
   "billing-title": "Buiséad agus billeáil",
-  "email-domain-allowed-to-invite": "Fearann ríomhphoist a bhfuil cead aige cuireadh a thabhairt do dhaoine nuair atá féinchlárú díchumasaithe"
+  "email-domain-allowed-to-invite": "Fearann ríomhphoist a bhfuil cead aige cuireadh a thabhairt do dhaoine nuair atá féinchlárú díchumasaithe",
+  "accounts-allowEmailChange": "Ceadaigh Athrú Ríomhphoist"
 }

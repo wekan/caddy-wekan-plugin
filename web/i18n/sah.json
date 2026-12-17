@@ -2489,5 +2489,6 @@
   "billing-method-litecoin": "Litecoin төлөбүр",
   "billing-field-crypto-address": "Кошелёк аадырыһа",
   "billing-title": "Бүддьүөт уонна счуоттар",
-  "email-domain-allowed-to-invite": "Бэйэ бэлиэтэниитэ араарыллыбыт кэмҥэ дьону ыҥырарга көҥүллэммит электроннай почта домена"
+  "email-domain-allowed-to-invite": "Бэйэ бэлиэтэниитэ араарыллыбыт кэмҥэ дьону ыҥырарга көҥүллэммит электроннай почта домена",
+  "accounts-allowEmailChange": "Электроннай почтаны уларытыыны көҥүллээ"
 }

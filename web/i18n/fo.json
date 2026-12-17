@@ -2489,5 +2489,6 @@
   "billing-method-litecoin": "Litecoin-gjald",
   "billing-field-crypto-address": "Adressa á pengapungi",
   "billing-title": "Fíggjarætlan og rokningar",
-  "email-domain-allowed-to-invite": "Teldupostøkisnavn, sum kann bjóða fólki, tá sjálvskráseting er óvirkin"
+  "email-domain-allowed-to-invite": "Teldupostøkisnavn, sum kann bjóða fólki, tá sjálvskráseting er óvirkin",
+  "accounts-allowEmailChange": "Loyv broyting av telduposti"
 }

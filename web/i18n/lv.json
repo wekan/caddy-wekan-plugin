@@ -2489,5 +2489,6 @@
   "billing-method-litecoin": "Litecoin (kriptovalūta)",
   "billing-field-crypto-address": "Maka adrese",
   "billing-title": "Budžets un rēķini",
-  "email-domain-allowed-to-invite": "E-pasta domēns, kas drīkst uzaicināt cilvēkus, kad pašreģistrācija ir izslēgta"
+  "email-domain-allowed-to-invite": "E-pasta domēns, kas drīkst uzaicināt cilvēkus, kad pašreģistrācija ir izslēgta",
+  "accounts-allowEmailChange": "Ļaut e-pasta maiņu"
 }

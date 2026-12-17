@@ -2490,5 +2490,6 @@
   "billing-method-litecoin": "Paiement en Litecoin",
   "billing-field-crypto-address": "Adresse du portefeuille",
   "billing-title": "Budget et facturation",
-  "email-domain-allowed-to-invite": "Domaine de messagerie autorisé à inviter des personnes, lorsque l'auto-inscription est désactivée"
+  "email-domain-allowed-to-invite": "Domaine de messagerie autorisé à inviter des personnes, lorsque l'auto-inscription est désactivée",
+  "accounts-allowEmailChange": "Autoriser le changement d'adresse mail"
 }

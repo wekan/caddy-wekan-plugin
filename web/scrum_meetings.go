@@ -28,6 +28,13 @@ func (s *Server) adminMeetingFeaturesPage(w http.ResponseWriter, r *http.Request
 		http.Error(w, "Settings are unavailable", http.StatusInternalServerError)
 		return
 	}
+	if r.URL.Path == "/admin/settings/email" {
+		s.render(w, r, "adminemail", http.StatusOK, map[string]any{
+			"Title": tr(languageOf(r, u).Tag, "email"), "User": u, "SettingID": settings["_id"],
+			"DomainInvites": settings["allowDomainInvitations"] == true, "MailDomain": strOf(settings["mailDomainName"]),
+		})
+		return
+	}
 	fields := s.siteMinicardFields(r.Context())
 	flowFields := []struct {
 		Key, Label string

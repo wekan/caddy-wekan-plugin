@@ -2489,5 +2489,6 @@
   "billing-method-litecoin": "Litecoin ile ödeme",
   "billing-field-crypto-address": "Cüzdan adresi",
   "billing-title": "Bütçe ve faturalandırma",
-  "email-domain-allowed-to-invite": "Kendi kendine kayıt kapalıyken kişi davet edebilecek e-posta alan adı"
+  "email-domain-allowed-to-invite": "Kendi kendine kayıt kapalıyken kişi davet edebilecek e-posta alan adı",
+  "accounts-allowEmailChange": "E-posta Değiştirmeye İzin Ver"
 }

@@ -2489,5 +2489,6 @@
   "billing-method-litecoin": "Payî e Litecoin",
   "billing-field-crypto-address": "Adresse do poite-manoye",
   "billing-title": "Budjet et facturaedje",
-  "email-domain-allowed-to-invite": "Dominne d' emile ki pout convî des djins, cwand l' si-minme eredjistraedje est dismetou"
+  "email-domain-allowed-to-invite": "Dominne d' emile ki pout convî des djins, cwand l' si-minme eredjistraedje est dismetou",
+  "accounts-allowEmailChange": "Permete li candjmint d' adresse emile"
 }

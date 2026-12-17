@@ -2489,5 +2489,6 @@
   "billing-method-litecoin": "לייטקוין",
   "billing-field-crypto-address": "כתובת ארנק",
   "billing-title": "תקציב וחיוב",
-  "email-domain-allowed-to-invite": "מתחם דוא\"ל שמורשה להזמין אנשים, כאשר ההרשמה העצמית מושבתת"
+  "email-domain-allowed-to-invite": "מתחם דוא\"ל שמורשה להזמין אנשים, כאשר ההרשמה העצמית מושבתת",
+  "accounts-allowEmailChange": "לאפשר שינוי דוא״ל"
 }

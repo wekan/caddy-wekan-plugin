@@ -2489,5 +2489,6 @@
   "billing-method-litecoin": "Litecoin fexexe",
   "billing-field-crypto-address": "Gakotoku ƒe adrɛs",
   "billing-title": "Ga ŋuɖoɖo kple fexegbalẽwo",
-  "email-domain-allowed-to-invite": "Email domenyinyi si womɔ be wòayɔ amewo ne woxe mɔ na ŋutɔ ƒe ŋkɔŋlɔŋlɔ"
+  "email-domain-allowed-to-invite": "Email domenyinyi si womɔ be wòayɔ amewo ne woxe mɔ na ŋutɔ ƒe ŋkɔŋlɔŋlɔ",
+  "accounts-allowEmailChange": "Na mɔ email ƒe tɔtrɔ"
 }

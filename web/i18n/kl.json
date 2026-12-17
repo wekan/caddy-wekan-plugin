@@ -2489,5 +2489,6 @@
   "billing-method-litecoin": "Litecoin-imik akiliineq",
   "billing-field-crypto-address": "Aningaasivimmut adressi",
   "billing-title": "Aningaasaliissutit akiliisitsinerlu",
-  "email-domain-allowed-to-invite": "Nammineq nalunaarsorneq atorunnaarsimappat emailip domænia inunnik qaaqqusisinnaatitaasoq"
+  "email-domain-allowed-to-invite": "Nammineq nalunaarsorneq atorunnaarsimappat emailip domænia inunnik qaaqqusisinnaatitaasoq",
+  "accounts-allowEmailChange": "Emailip allanngortinnera akueriguk"
 }

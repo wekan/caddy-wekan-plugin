@@ -2489,5 +2489,6 @@
   "billing-method-litecoin": "Litecoin بىلەن تۆلەش",
   "billing-field-crypto-address": "ھەميان ئادرېسى",
   "billing-title": "خامچوت ۋە ھېسابات",
-  "email-domain-allowed-to-invite": "ئۆزى تىزىملىتىش تاقالغاندا كىشىلەرنى تەكلىپ قىلىشقا رۇخسەت قىلىنغان ئېلخەت دائىرىسى"
+  "email-domain-allowed-to-invite": "ئۆزى تىزىملىتىش تاقالغاندا كىشىلەرنى تەكلىپ قىلىشقا رۇخسەت قىلىنغان ئېلخەت دائىرىسى",
+  "accounts-allowEmailChange": "ئېلېكترونلۇق خەت ئۆزگەرتىشكە يول قويۇڭ"
 }

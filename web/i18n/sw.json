@@ -2489,5 +2489,6 @@
   "billing-method-litecoin": "Malipo ya Litecoin",
   "billing-field-crypto-address": "Anwani ya pochi",
   "billing-title": "Bajeti na ankara",
-  "email-domain-allowed-to-invite": "Kikoa cha barua pepe kinachoruhusiwa kualika watu, wakati kujisajili kumezimwa"
+  "email-domain-allowed-to-invite": "Kikoa cha barua pepe kinachoruhusiwa kualika watu, wakati kujisajili kumezimwa",
+  "accounts-allowEmailChange": "Ruhusu Mabadiliko ya Barua Pepe"
 }

@@ -2489,5 +2489,6 @@
   "billing-method-litecoin": "લાઇટકોઇન",
   "billing-field-crypto-address": "વૉલેટ સરનામું",
   "billing-title": "બજેટ અને બિલિંગ",
-  "email-domain-allowed-to-invite": "સ્વ-નોંધણી બંધ હોય ત્યારે લોકોને આમંત્રણ આપવા માટે માન્ય ઈમેલ ડોમેન"
+  "email-domain-allowed-to-invite": "સ્વ-નોંધણી બંધ હોય ત્યારે લોકોને આમંત્રણ આપવા માટે માન્ય ઈમેલ ડોમેન",
+  "accounts-allowEmailChange": "ઇમેઇલ બદલવાની મંજૂરી આપો"
 }
