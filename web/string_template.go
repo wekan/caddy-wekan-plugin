@@ -329,6 +329,9 @@ func expandTemplateBoundedGroup(pattern, subject, flags string) (string, []strin
 			// optional body can skip it before the final consuming match.
 			if match[6] == "?" && match[1] == "?:" &&
 				templateRegexIsUnanchored(body.Sub[0]) {
+				if subjectLength/width > 16 {
+					subjectLength = templateScalarBudget(body.Sub[0], subject)
+				}
 				minimum = min(minimum, subjectLength/width+1)
 			}
 			bound := max(minimum, subjectLength/width+1)

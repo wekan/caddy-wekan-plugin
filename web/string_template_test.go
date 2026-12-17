@@ -1092,6 +1092,11 @@ func TestTemplateRegexNestedOptionalSequence(t *testing.T) {
 
 func TestTemplateRegexLazyAlternative(t *testing.T) {
 	for _, tc := range []struct{ input, pattern, want string }{
+		{"abc12xDFx!", `^(?:(?<left>[a-c]{3}|(?:[0-9]{2}|[D-F]{2})x)??){1200,10000}?!$`, "[DFx]"},
+		{"123DFx  x!", `^(?:(?<left>\d{3}|(?:\s{2}|[D-F]{2})x)??){1200,10000}?!$`, "[  x]"},
+		{"123abx!", `^(?:(?<left>[^a-z!]{3}|(?:[a-c]{2}|[d-f]{2})x)??){1200,10000}?!$`, "[abx]"},
+		{"abc12xDFx?", `^(?:(?<left>[a-c]{3}|(?:[0-9]{2}|[D-F]{2})x)??){1200,10000}?!$`, "abc12xDFx?"},
+		{strings.Repeat("z", 750) + "abc12xDFx!", `(?:(?<left>[a-c]{3}|(?:[0-9]{2}|[D-F]{2})x)??){1200,10000}?!$`, strings.Repeat("z", 750) + "[DFx]"},
 		{"aaa!", "^(?:(?<left>a{3}|(?:b{2}|c{2})x)??){1200,10000}?!$", "[aaa]"},
 		{"bbx!", "^(?:(?<left>a{3}|(?:b{2}|c{2})x)??){1200,}?!$", "[bbx]"},
 		{"aaaccxbbx!", "^(?:(?<left>a{3}|(?:b{2}|c{2})x)??){1200,10000}?!$", "[bbx]"},
