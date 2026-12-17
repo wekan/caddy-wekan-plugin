@@ -996,6 +996,37 @@ func expandTemplateLineBreaks(pattern, lineBreak string) string {
 	return out.String()
 }
 
+// Compare two feasible lengths in backtracking order. Each preferred
+// partition has a prefix of full (lazy: minimum) widths, at most one
+// intermediate width, then the opposite extreme. Skip equal prefixes.
+func preferRunLength(a, b, p, q, lo, hi int, lazy, outerLazy bool) bool {
+	count := func(n int) int {
+		if lazy {
+			return min(hi, n/p)
+		}
+		return max(lo, (n+q-1)/q)
+	}
+	x, y := count(a), count(b)
+	for x > 0 && y > 0 {
+		u, v := max(p, a-(x-1)*q), max(p, b-(y-1)*q)
+		if !lazy {
+			u, v = min(q, a-(x-1)*p), min(q, b-(y-1)*p)
+		}
+		if u != v {
+			return (u < v) == lazy
+		}
+		k := 1
+		if u == p {
+			k = min((x*q-a)/(q-p), (y*q-b)/(q-p))
+		}
+		if u == q {
+			k = min((a-x*p)/(q-p), (b-y*p)/(q-p))
+		}
+		a, b, x, y = a-k*u, b-k*v, x-k, y-k
+	}
+	return (x < y) == outerLazy
+}
+
 func templateRepeatedRun(value, pattern, prefix, repl string, global bool) (string, bool) {
 	start, body, end := templateRepeatEnvelope(pattern)
 	group := boundedTemplateGroup.FindStringSubmatch(body)
@@ -1027,16 +1058,28 @@ func templateRepeatedRun(value, pattern, prefix, repl string, global bool) (stri
 	anchored := strings.HasSuffix(end, "$")
 	suffix := strings.TrimSuffix(end, "$")
 	valid, err := regexp.Compile("^(?:" + unit.String() + ")$")
-	if err != nil || (!anchored && suffix != "" && valid.MatchString(suffix[:1])) {
+	if err != nil {
 		return "", false
 	}
-	// A non-overlapping delimiter or end anchor fixes the run length.
+	overlap := !anchored && suffix != "" && valid.MatchString(suffix[:1])
+	var next []int
+	work := 1000000
 	// Index scalar boundaries once to avoid rescanning failed starts.
 	offsets := make([]int, 0, len(value)+1)
 	for i := range value {
 		offsets = append(offsets, i)
 	}
 	offsets = append(offsets, len(value))
+	if overlap {
+		next = make([]int, len(offsets))
+		pos := len(offsets)
+		for i := len(offsets) - 1; i >= 0; i-- {
+			if strings.HasPrefix(value[offsets[i]:], suffix) {
+				pos = i
+			}
+			next[i] = pos
+		}
+	}
 	stops := make([]int, len(offsets))
 	for i := len(offsets) - 1; i >= 0; i-- {
 		stops[i] = i
@@ -1055,6 +1098,29 @@ func templateRepeatedRun(value, pattern, prefix, repl string, global bool) (stri
 			continue
 		}
 		j := stops[i]
+		if overlap {
+			if (j-i)/run.Min < lo {
+				continue
+			}
+			best := -1
+			for k := next[i+lo*run.Min]; k <= j && int64(k-i) <= int64(hi)*int64(run.Max); k = next[k+1] {
+				work--
+				if work < 0 {
+					return "", false
+				}
+				n := k - i
+				if max(lo, (n+run.Max-1)/run.Max) > min(hi, n/run.Min) {
+					continue
+				}
+				if best < 0 || preferRunLength(n, best, run.Min, run.Max, lo, hi, run.Flags&syntax.NonGreedy != 0, group[6] == "?") {
+					best = n
+				}
+			}
+			if best < 0 {
+				continue
+			}
+			j = i + best
+		}
 		if end == "" {
 			// Reserve minimum widths for required iterations. Optional
 			// iterations leave any tail shorter than one unit untouched.

@@ -1516,6 +1516,22 @@ func TestTemplateRegexBareRuns(t *testing.T) {
 	}
 }
 
+func TestTemplateRegexOverlapRuns(t *testing.T) {
+	for _, tc := range []struct{ input, pattern, want string }{
+		{"xaa!a!!aaaa!a!z", "(?<last>[a!]{2,4}){1,99999}!", "x[aa!a]z"},
+		{"xaa!a!!aaaa!a!z", "(?<last>[a!]{2,4}){1,99999}?!", "x[aa!a][a!a]z"},
+		{"xaa!a!!aaaa!a!z", "(?<last>[a!]{2,4}?){1,99999}!", "x[!a]z"},
+		{"xaa!a!!aaaa!a!z", "(?<last>[a!]{2,4}?){1,99999}?!", "x[aa][a!][aa]a!z"},
+		{"aaaa!aa!", "(?<last>[a!]{4,5}){1,99999}!", "[aaaa]aa!"},
+		{"zaaaaa", "(?<last>[a!]{1,3}){1,99999}!", "zaaaaa"},
+	} {
+		got, ok := templateRegexReplace(tc.input, tc.pattern, "g", "[$<last>]")
+		if !ok || got != tc.want {
+			t.Errorf("%s: got %.50q (%t)", tc.pattern, got, ok)
+		}
+	}
+}
+
 func TestTemplateRegexFiniteBranchSearch(t *testing.T) {
 	for _, tc := range []struct{ input, pattern, want string }{
 		{strings.Repeat("a", 3602) + "!", "(?:(?:(?<left>a{2})|(?<right>a{3}))??){1100,1200}?!$", "aa[/aaa]"},
