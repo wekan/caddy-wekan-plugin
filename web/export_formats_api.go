@@ -1378,27 +1378,28 @@ type asanaSection struct {
 }
 
 type asanaTask struct {
-	ReleaseOrder []string       `json:"wekan_release_order,omitempty"`
-	Cancelled    bool           `json:"wekan_release_cancelled,omitempty"`
-	ReleaseOnly  bool           `json:"wekan_release_only,omitempty"`
-	Subtype      string         `json:"resource_subtype,omitempty"`
-	Dependencies []asanaGID     `json:"dependencies,omitempty"`
-	GID          string         `json:"gid"`
-	Name         string         `json:"name"`
-	Notes        string         `json:"notes"`
-	Completed    bool           `json:"completed"`
-	CompletedAt  string         `json:"completed_at,omitempty"`
-	DueOn        string         `json:"due_on,omitempty"`
-	TimeMinutes  float64        `json:"actual_time_minutes,omitempty"`
-	StartOn      string         `json:"start_on,omitempty"`
-	CreatedAt    string         `json:"created_at,omitempty"`
-	Assignee     *asanaName     `json:"assignee,omitempty"`
-	Parent       *asanaGID      `json:"parent,omitempty"`
-	Memberships  []asanaSection `json:"memberships"`
-	Tags         []ghLabel      `json:"tags"`
-	CustomFields []jsObject     `json:"custom_fields,omitempty"`
-	Subtasks     []asanaSubtask `json:"subtasks,omitempty"`
-	Stories      []asanaStory   `json:"stories,omitempty"`
+	Sprint       *asanaSectionName `json:"wekan_sprint,omitempty"`
+	ReleaseOrder []string          `json:"wekan_release_order,omitempty"`
+	Cancelled    bool              `json:"wekan_release_cancelled,omitempty"`
+	ReleaseOnly  bool              `json:"wekan_release_only,omitempty"`
+	Subtype      string            `json:"resource_subtype,omitempty"`
+	Dependencies []asanaGID        `json:"dependencies,omitempty"`
+	GID          string            `json:"gid"`
+	Name         string            `json:"name"`
+	Notes        string            `json:"notes"`
+	Completed    bool              `json:"completed"`
+	CompletedAt  string            `json:"completed_at,omitempty"`
+	DueOn        string            `json:"due_on,omitempty"`
+	TimeMinutes  float64           `json:"actual_time_minutes,omitempty"`
+	StartOn      string            `json:"start_on,omitempty"`
+	CreatedAt    string            `json:"created_at,omitempty"`
+	Assignee     *asanaName        `json:"assignee,omitempty"`
+	Parent       *asanaGID         `json:"parent,omitempty"`
+	Memberships  []asanaSection    `json:"memberships"`
+	Tags         []ghLabel         `json:"tags"`
+	CustomFields []jsObject        `json:"custom_fields,omitempty"`
+	Subtasks     []asanaSubtask    `json:"subtasks,omitempty"`
+	Stories      []asanaStory      `json:"stories,omitempty"`
 }
 
 func formatAsana(d extBoard) any {
@@ -1406,6 +1407,7 @@ func formatAsana(d extBoard) any {
 		Project asanaName   `json:"project"`
 		Data    []asanaTask `json:"data"`
 	}
+	sprints := exportSprintNames(d)
 	out := asanaDoc{Project: asanaName{Name: d.Board.Title}, Data: []asanaTask{}}
 	blockers := externalBlockers(d.Items)
 
@@ -1416,6 +1418,9 @@ func formatAsana(d extBoard) any {
 		}
 		a := asanaTask{GID: i.CardID, Name: i.Title, Notes: i.Description, Completed: closed, DueOn: i.DueAt, StartOn: i.StartAt,
 			CreatedAt: i.CreatedAt, Memberships: []asanaSection{{Section: asanaSectionName{GID: i.ListID, Name: i.ListTitle}}}, Tags: []ghLabel{}}
+		if name := sprints[i.SprintID]; name != "" {
+			a.Sprint = &asanaSectionName{GID: i.SprintID, Name: name}
+		}
 		for _, id := range blockers[i.CardID] {
 			a.Dependencies = append(a.Dependencies, asanaGID{GID: id})
 		}

@@ -427,7 +427,7 @@ func (s *Server) importGeneral(ctx context.Context, u *User, doc any, source str
 			g.order = append(g.order, id)
 		}
 	}
-	if !people.OmitScrum && (source == "taiga" || source == "jira" || source == "openproject" || source == "gitlab" || source == "pivotal" || source == "linear" || source == "todotxt" || source == "markdown" || source == "obsidian" || source == "orgmode" || source == "opml" || source == "leo" || source == "nullboard" || source == "kanri" || source == "taskwarrior" || importWorkbookSources[source] || source == "mslists" || source == "azuredevops" || source == "todoist" || source == "meistertask" || source == "quire" || source == "redmine" || source == "clickup" || source == "ticktick" || source == "notion" || source == "focalboard" || source == "zenkit" || source == "superproductivity" || source == "tasksorg" || source == "kanboard" || source == "deck" || source == "vikunja" || source == "github" || source == "gitea" || source == "forgejo" || source == "plane") {
+	if !people.OmitScrum && (source == "asana" || source == "taiga" || source == "jira" || source == "openproject" || source == "gitlab" || source == "pivotal" || source == "linear" || source == "todotxt" || source == "markdown" || source == "obsidian" || source == "orgmode" || source == "opml" || source == "leo" || source == "nullboard" || source == "kanri" || source == "taskwarrior" || importWorkbookSources[source] || source == "mslists" || source == "azuredevops" || source == "todoist" || source == "meistertask" || source == "quire" || source == "redmine" || source == "clickup" || source == "ticktick" || source == "notion" || source == "focalboard" || source == "zenkit" || source == "superproductivity" || source == "tasksorg" || source == "kanboard" || source == "deck" || source == "vikunja" || source == "github" || source == "gitea" || source == "forgejo" || source == "plane") {
 		if err := g.importExternalSprints(b.ID, doc); err != nil {
 			return nil, err
 		}
@@ -805,6 +805,10 @@ func (g *generalImport) cards(b *Board, tasks []any, columns []string, doc any) 
 			}
 		}
 		if g.source == "asana" {
+			scrum := bson.M{}
+			if sprint := g.sprints[strOf(jsGet(task, "asana_sprint"))]; sprint != "" {
+				scrum["sprintId"] = sprint
+			}
 			sourceIDs, _ := jsGet(task, "asana_release_ids").([]any)
 			ids := bson.A{}
 			for _, sourceID := range sourceIDs {
@@ -819,10 +823,12 @@ func (g *generalImport) cards(b *Board, tasks []any, columns []string, doc any) 
 						ids[0] = primary
 					}
 				}
-				scrum := bson.M{"releaseId": ids[0]}
+				scrum["releaseId"] = ids[0]
 				if len(ids) > 1 {
 					scrum["releaseIds"] = ids
 				}
+			}
+			if len(scrum) > 0 {
 				card["scrum"] = scrum
 			}
 		}

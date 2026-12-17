@@ -11,7 +11,8 @@ func asanaImportPlanning(doc *jsObject, items, tasks []any) {
 		id    string
 	}
 	var milestones []milestone
-	var releases, losses []any
+	var releases, losses, sprints []any
+	sprintIDs := map[string]bool{}
 	indexByID := map[string]int{}
 	reverse := map[string][]string{}
 	seen := map[string]bool{}
@@ -22,6 +23,20 @@ func asanaImportPlanning(doc *jsObject, items, tasks []any) {
 			indexByID[id] = index
 			for _, dependent := range asanaPlanningIDs(jsGet(item, "dependents")) {
 				reverse[dependent] = append(reverse[dependent], id)
+			}
+		}
+		if sprint := jsGet(item, "wekan_sprint"); id != "" && jsGet(item, "wekan_release_only") != true && sprint != nil {
+			ref, _ := jsGet(sprint, "gid").(string)
+			name, _ := jsGet(sprint, "name").(string)
+			name, _ = truncText(jsTrim(name), 200)
+			if ref != "" && len(ref) <= 200 && name != "" {
+				if !sprintIDs[ref] {
+					sprints = append(sprints, jsObject{{"recordId", ref}, {"name", name}})
+					sprintIDs[ref] = true
+				}
+				task := tasks[index].(jsObject)
+				task.set("asana_sprint", ref)
+				tasks[index] = task
 			}
 		}
 		if jsGet(item, "resource_subtype") != "milestone" {
@@ -128,6 +143,9 @@ func asanaImportPlanning(doc *jsObject, items, tasks []any) {
 		tasks[index] = task
 	}
 
+	if len(sprints) > 0 {
+		doc.set("asana_sprints", sprints)
+	}
 	if len(releases) > 0 {
 		doc.set("asana_releases", releases)
 	}
