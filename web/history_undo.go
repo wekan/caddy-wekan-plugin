@@ -680,9 +680,9 @@ func (s *Server) applyHistoryRow(ctx context.Context, row map[string]any, direct
 			content = map[string]any{"field": field, "value": ""}
 		}
 	}
-	// Date clears omit the field from the card and the cleared side of the
+	// Date and spent time clears omit the field from the card and the cleared side of the
 	// History row. Replay that absence for old rows as well as new ones.
-	unsetDate := false
+	unsetCardField := false
 	if content == nil && docString(row, "entityType") == "card" && docString(row, "group") == "dates" {
 		var other map[string]any
 		switch {
@@ -692,9 +692,9 @@ func (s *Server) applyHistoryRow(ctx context.Context, row map[string]any, direct
 			other, _ = row["previousContent"].(map[string]any)
 		}
 		switch field := docString(other, "field"); field {
-		case "receivedAt", "startAt", "dueAt", "endAt":
+		case "receivedAt", "startAt", "dueAt", "endAt", "spentTime":
 			content = map[string]any{"field": field, "value": nil}
-			unsetDate = true
+			unsetCardField = true
 		}
 	}
 	if content == nil && docString(row, "entityType") == "list" && docString(row, "group") == "title" {
@@ -988,7 +988,7 @@ func (s *Server) applyHistoryRow(ctx context.Context, row map[string]any, direct
 				}
 			}
 		}
-		if unsetDate {
+		if unsetCardField {
 			update = bson.M{"$unset": bson.M{field: ""}}
 		}
 		if coll == "swimlanes" && field == "archived" {
