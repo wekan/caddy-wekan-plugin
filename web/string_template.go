@@ -303,6 +303,25 @@ func expandTemplateBoundedGroup(pattern, subject, flags string) (string, []strin
 		if width > 0 && (open || subjectLength/width <= maximum) {
 			return "(?:" + body.Sub[0].String() + ")*?", nil, true
 		}
+		if width > 0 {
+			// Only the last block contributes captures. Split the preceding
+			// lazy range into chunks within RE2's counted-repeat limit.
+			// Each length consumes the same prefix whichever chunk took it.
+			block := body.Sub[0]
+			plain := templateUncapturedBlock(block)
+			if maximum*len(plain) > maxTemplateValue*16 {
+				return "", nil, false
+			}
+			var bounded strings.Builder
+			bounded.WriteString("(?:")
+			for remaining := maximum - 1; remaining > 0; {
+				n := min(remaining, 1000)
+				bounded.WriteString("(?:" + plain + "){0," + strconv.Itoa(n) + "}?")
+				remaining -= n
+			}
+			bounded.WriteString("(?:" + block.String() + "))??")
+			return bounded.String(), nil, true
+		}
 	}
 	// An optional wrapper may contain another nullable sequence.
 	// Its consuming width comes from the nested terms, not the wrapper.
@@ -575,6 +594,27 @@ func expandTemplateIterations(group string, minimum, maximum int, lazy string) s
 	return strings.Repeat(group, minimum) +
 		strings.Repeat("(?:"+group, maximum-minimum) +
 		strings.Repeat(")?"+lazy, maximum-minimum)
+}
+
+// Remove captures and exact counts from a fixed block before wrapping
+// it in a counted repeat. RE2 limits the product of nested counts.
+func templateUncapturedBlock(re *syntax.Regexp) string {
+	switch re.Op {
+	case syntax.OpCapture:
+		return templateUncapturedBlock(re.Sub[0])
+	case syntax.OpRepeat:
+		return strings.Repeat(templateUncapturedBlock(re.Sub[0]), re.Min)
+	case syntax.OpConcat, syntax.OpAlternate:
+		parts := make([]string, len(re.Sub))
+		for i, sub := range re.Sub {
+			parts[i] = templateUncapturedBlock(sub)
+		}
+		if re.Op == syntax.OpAlternate {
+			return "(?:" + strings.Join(parts, "|") + ")"
+		}
+		return strings.Join(parts, "")
+	}
+	return re.String()
 }
 
 // Every capture in a fixed block participates on every iteration.

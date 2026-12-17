@@ -1090,6 +1090,22 @@ func TestTemplateRegexNestedOptionalSequence(t *testing.T) {
 	}
 }
 
+func TestTemplateRegexFiniteAlternatives(t *testing.T) {
+	const pattern = "(?:(?<left>[a-c]{3}|(?:[0-9]{2}|[D-F]{2})x)??){1100,1200}?!$"
+	run := strings.Repeat("abc12xDFx", 400)
+	for _, tc := range []struct{ anchor, input, want string }{
+		{"^", run + "!", "[DFx]"},
+		{"^", run + "abc!", run + "abc!"},
+		{"", run + "abc!", "abc[abc]"},
+		{"", run + "abc!\n" + run + "!", "abc[abc]\n[DFx]"},
+	} {
+		got, ok := templateRegexReplace(tc.input, tc.anchor+pattern, "gm", "[$<left>]")
+		if !ok || got != tc.want {
+			t.Errorf("finite alternatives length %d: got length %d (%t)", len(tc.input), len(got), ok)
+		}
+	}
+}
+
 func TestTemplateRegexDenseAlternatives(t *testing.T) {
 	const pattern = "^(?:(?<left>[a-c]{3}|(?:[0-9]{2}|[D-F]{2})x)??){1200,10000}?!$"
 	prefix := strings.Repeat("abc12xDFx", 400)
