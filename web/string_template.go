@@ -1013,10 +1013,10 @@ func templateFiniteBranches(value, pattern, prefix, repl string, global bool) (s
 	n := len(offsets)
 	offsets = append(offsets, len(value))
 	type term struct {
-		width              int
-		re                 *regexp.Regexp
-		ends, window, cost []int
-		lazy               bool
+		width                         int
+		re                            *regexp.Regexp
+		ends, window, cost, advancing []int
+		lazy                          bool
 	}
 	var branches [][]term
 	work := 0
@@ -1069,9 +1069,9 @@ func templateFiniteBranches(value, pattern, prefix, repl string, global bool) (s
 			sequence = append(sequence, term{width: low, ends: ends, cost: make([]int, n+1), lazy: run.Flags&syntax.NonGreedy != 0})
 			return true
 		}
-		if collectRuns(part) && len(sequence) > 0 && (len(sequence) == 1 || templateRegexMinimumWidth(part) > 0) {
-			if len(sequence) == 1 {
-				sequence[0].width = max(1, sequence[0].width)
+		if collectRuns(part) && len(sequence) > 0 {
+			for k := range sequence {
+				sequence[k].advancing = make([]int, n+1)
 			}
 			branches = append(branches, sequence)
 			continue
@@ -1171,8 +1171,13 @@ func templateFiniteBranches(value, pattern, prefix, repl string, global bool) (s
 					}
 					t.window = q
 				}
-				if t.width == 0 {
+				// Before consuming anything, skipping a term is valid
+				// only if a later term can advance in this same branch.
+				if t.width == 0 && k+1 < len(sequence) {
 					t.cost[i] = min(t.cost[i], next[i])
+				}
+				if t.advancing != nil {
+					t.advancing[i] = t.cost[i]
 				}
 				next = t.cost
 			}
@@ -1200,7 +1205,7 @@ func templateFiniteBranches(value, pattern, prefix, repl string, global bool) (s
 		for need[i] != 0 {
 			prev = i
 			for _, sequence := range branches {
-				if sequence[0].cost[i] >= slots {
+				if sequence[0].cost[i] >= slots || sequence[0].advancing != nil && sequence[0].advancing[i] >= slots {
 					continue
 				}
 				for k, t := range sequence {
@@ -1222,7 +1227,11 @@ func templateFiniteBranches(value, pattern, prefix, repl string, global bool) (s
 						if t.lazy {
 							j = lo
 						}
-						if next[j] < slots {
+						viable := next[j] < slots
+						if j == prev {
+							viable = k+1 < len(sequence) && sequence[k+1].advancing[j] < slots
+						}
+						if viable {
 							i = j
 							break
 						}

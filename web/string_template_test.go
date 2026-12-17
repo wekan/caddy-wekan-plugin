@@ -1416,6 +1416,24 @@ func TestTemplateRegexOptionalTails(t *testing.T) {
 	}
 }
 
+func TestTemplateRegexNullableSequences(t *testing.T) {
+	for _, tc := range []struct {
+		n             int
+		pattern, want string
+	}{
+		{4800, "(?:(?:(?<left>a*?)a*?|(?<right>[ab]*?)b*)??){1200,}?!", "[/][/][/]"},
+		{10, "(?:(?:(?<left>a*)a*?|(?<right>[ab]*?)b*)??){1197,1200}?!", "[aaaaaaaaaa/][/][/]"},
+		{10, "(?:(?:(?<left>a*?)a*?|(?<right>[ab]*?)b*)??){1197,1200}?!", "[/][/][/]"},
+		{10, "(?:(?:(?<left>a*)a*?|(?<right>[ab]*?)b*)??){1199,1200}?!", "[aaaaaaaaaa/][/aa][/]"},
+		{4800, "(?:(?:(?<left>a*?)a*?|(?<right>[ab]*?)b*)??){1100,1200}?!", "[/][/][/]"},
+	} {
+		got, ok := templateRegexReplace(strings.Repeat("a", tc.n)+"!aabbb!!", tc.pattern, "g", "[$<left>/$<right>]")
+		if !ok || got != tc.want {
+			t.Errorf("%s length %d: got %.50q (%t)", tc.pattern, tc.n, got, ok)
+		}
+	}
+}
+
 func TestTemplateRegexFiniteBranchSearch(t *testing.T) {
 	for _, tc := range []struct{ input, pattern, want string }{
 		{strings.Repeat("a", 3602) + "!", "(?:(?:(?<left>a{2})|(?<right>a{3}))??){1100,1200}?!$", "aa[/aaa]"},
