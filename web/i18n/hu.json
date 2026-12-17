@@ -2484,5 +2484,7 @@
   "billing-field-account": "Számlaszám",
   "billing-method-spayd": "QR Platba (Csehország)",
   "billing-method-zbp": "Lengyel banki QR-kód",
-  "billing-field-nip": "Adószám (NIP)"
+  "billing-field-nip": "Adószám (NIP)",
+  "billing-method-mnb": "Magyar azonnali átutalási QR-kód",
+  "billing-method-ips": "IPS QR-kód (Szerbia)"
 }

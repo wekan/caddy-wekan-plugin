@@ -2479,5 +2479,7 @@
   "billing-field-account": "Limoore konte",
   "billing-method-spayd": "QR Platba (Cekiya)",
   "billing-method-zbp": "Kod QR banke Poloñ",
-  "billing-field-nip": "Limoore lempo (NIP)"
+  "billing-field-nip": "Limoore lempo (NIP)",
+  "billing-method-mnb": "Kod QR yolnde law Hongiri",
+  "billing-method-ips": "Kod QR IPS (Serbiya)"
 }

@@ -2479,5 +2479,7 @@
   "billing-field-account": "Нумар рахунку",
   "billing-method-spayd": "QR Platba (Чэхія)",
   "billing-method-zbp": "Польскі банкаўскі QR-код",
-  "billing-field-nip": "Падатковы нумар (NIP)"
+  "billing-field-nip": "Падатковы нумар (NIP)",
+  "billing-method-mnb": "Венгерскі QR-код імгненнага пераказу",
+  "billing-method-ips": "QR-код IPS (Сербія)"
 }

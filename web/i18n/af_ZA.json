@@ -2479,5 +2479,7 @@
   "billing-field-account": "Rekeningnommer",
   "billing-method-spayd": "QR Platba (Tsjeggië)",
   "billing-method-zbp": "Poolse bank-QR-kode",
-  "billing-field-nip": "Belastingnommer (NIP)"
+  "billing-field-nip": "Belastingnommer (NIP)",
+  "billing-method-mnb": "Hongaarse kitsoorplasing-QR-kode",
+  "billing-method-ips": "IPS-QR-kode (Serwië)"
 }

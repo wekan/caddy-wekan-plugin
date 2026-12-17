@@ -2479,5 +2479,7 @@
   "billing-field-account": "Numerus rationis",
   "billing-method-spayd": "QR Platba (Cechia)",
   "billing-method-zbp": "Codex QR argentariae Polonicae",
-  "billing-field-nip": "Numerus vectigalis (NIP)"
+  "billing-field-nip": "Numerus vectigalis (NIP)",
+  "billing-method-mnb": "Codex QR translationis instantaneae Hungaricae",
+  "billing-method-ips": "Codex QR IPS (Serbia)"
 }

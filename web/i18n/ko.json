@@ -2479,5 +2479,7 @@
   "billing-field-account": "계좌 번호",
   "billing-method-spayd": "QR Platba (체코)",
   "billing-method-zbp": "폴란드 은행 QR 코드",
-  "billing-field-nip": "세금 번호 (NIP)"
+  "billing-field-nip": "세금 번호 (NIP)",
+  "billing-method-mnb": "헝가리 즉시 이체 QR 코드",
+  "billing-method-ips": "IPS QR 코드 (세르비아)"
 }

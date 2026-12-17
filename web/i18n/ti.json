@@ -2479,5 +2479,7 @@
   "billing-field-account": "ቁጽሪ ሕሳብ",
   "billing-method-spayd": "QR Platba (ቸክያ)",
   "billing-method-zbp": "ናይ ፖላንድ ባንኪ QR ኮድ",
-  "billing-field-nip": "ቁጽሪ ግብሪ (NIP)"
+  "billing-field-nip": "ቁጽሪ ግብሪ (NIP)",
+  "billing-method-mnb": "ናይ ሃንጋሪ ቅልጡፍ ምትሕልላፍ QR ኮድ",
+  "billing-method-ips": "IPS QR ኮድ (ሰርብያ)"
 }

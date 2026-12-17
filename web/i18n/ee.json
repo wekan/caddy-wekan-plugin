@@ -2479,5 +2479,7 @@
   "billing-field-account": "Akɔnta xexlẽdzesi",
   "billing-method-spayd": "QR Platba (Tsɛk)",
   "billing-method-zbp": "Poland gadzraɖoƒe QR dzesi",
-  "billing-field-nip": "Adzɔ xexlẽdzesi (NIP)"
+  "billing-field-nip": "Adzɔ xexlẽdzesi (NIP)",
+  "billing-method-mnb": "Hungary gadɔdɔ kaba QR dzesi",
+  "billing-method-ips": "IPS QR dzesi (Serbia)"
 }

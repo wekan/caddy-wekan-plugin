@@ -2479,5 +2479,7 @@
   "billing-field-account": "ანგარიშის ნომერი",
   "billing-method-spayd": "QR Platba (ჩეხეთი)",
   "billing-method-zbp": "პოლონური საბანკო QR კოდი",
-  "billing-field-nip": "საგადასახადო ნომერი (NIP)"
+  "billing-field-nip": "საგადასახადო ნომერი (NIP)",
+  "billing-method-mnb": "უნგრული მყისიერი გადარიცხვის QR კოდი",
+  "billing-method-ips": "IPS QR კოდი (სერბეთი)"
 }

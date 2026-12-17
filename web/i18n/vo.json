@@ -2479,5 +2479,7 @@
   "billing-field-account": "Kalanum",
   "billing-method-spayd": "QR Platba (Tsyegän)",
   "billing-method-zbp": "Kod QR banas Polänik",
-  "billing-field-nip": "Tripanum (NIP)"
+  "billing-field-nip": "Tripanum (NIP)",
+  "billing-method-mnb": "Kod QR lovepola sunik Macaränik",
+  "billing-method-ips": "Kod QR IPS (Särbän)"
 }

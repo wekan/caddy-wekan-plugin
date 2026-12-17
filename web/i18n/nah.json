@@ -2479,5 +2479,7 @@
   "billing-field-account": "Itlapohual cuenta",
   "billing-method-spayd": "QR Platba (Chequia)",
   "billing-method-zbp": "QR tomincalli Polonia",
-  "billing-field-nip": "Tlapohualli tlacalaquilli (NIP)"
+  "billing-field-nip": "Tlapohualli tlacalaquilli (NIP)",
+  "billing-method-mnb": "QR niman mopanahuia Hungría",
+  "billing-method-ips": "QR IPS (Serbia)"
 }

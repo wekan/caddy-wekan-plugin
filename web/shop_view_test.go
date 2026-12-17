@@ -228,6 +228,22 @@ func TestShopPlatbaAndZBP(t *testing.T) {
 	}
 }
 
+func TestShopMNBAndIPS(t *testing.T) {
+	const iban = "HU42117730161111101800000000"
+	if got := shopMNB(iban, "GIBAHUHB", "Kft", "12344.50", "20270514", "Order"); got != "HCT\n001\n1\nGIBAHUHB\nKft\nHU42117730161111101800000000\nHUF12345\n20270514235959+1\n\nOrder"+strings.Repeat("\n", 7) {
+		t.Fatal(got)
+	}
+	if shopMNB(iban, "GIBAHUHB", "Kft", "1.00", "", "") != "" {
+		t.Fatal("missing expiry")
+	}
+	if got := shopIPS("845-0000040484987-83", "JP EPS BEOGRAD", "3553.00", "Racun 1", ""); got != "K:PR|V:01|C:1|R:845000004048498783|N:JP EPS BEOGRAD|I:RSD3553,00|SF:289|S:Racun 1" {
+		t.Fatal(got)
+	}
+	if shopIPSAccount("160-5-11") != "160000000000000511" {
+		t.Fatal("short account")
+	}
+}
+
 func TestShopPixPayload(t *testing.T) {
 	method := bson.M{"key": "123e4567-e12b-12d1-a456-426655440000", "name": "Fulano de Tal", "city": "BRASILIA"}
 	const want = "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***63041D3D"

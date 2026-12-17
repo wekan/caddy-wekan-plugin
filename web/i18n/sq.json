@@ -2479,5 +2479,7 @@
   "billing-field-account": "Numri i llogarisë",
   "billing-method-spayd": "QR Platba (Çeki)",
   "billing-method-zbp": "Kod QR bankar polak",
-  "billing-field-nip": "Numër tatimor (NIP)"
+  "billing-field-nip": "Numër tatimor (NIP)",
+  "billing-method-mnb": "Kod QR hungarez për transfertë të menjëhershme",
+  "billing-method-ips": "Kod QR IPS (Serbi)"
 }

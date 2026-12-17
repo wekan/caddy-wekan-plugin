@@ -2479,5 +2479,7 @@
   "billing-field-account": "Hasap belgisi",
   "billing-method-spayd": "QR Platba (Çehiýa)",
   "billing-method-zbp": "Polşa bank QR kody",
-  "billing-field-nip": "Salgyt belgisi (NIP)"
+  "billing-field-nip": "Salgyt belgisi (NIP)",
+  "billing-method-mnb": "Wengriýanyň derrew geçirim QR kody",
+  "billing-method-ips": "IPS QR kody (Serbiýa)"
 }

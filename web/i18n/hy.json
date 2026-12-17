@@ -2479,5 +2479,7 @@
   "billing-field-account": "Հաշվեհամար",
   "billing-method-spayd": "QR Platba (Չեխիա)",
   "billing-method-zbp": "Լեհական բանկային QR կոդ",
-  "billing-field-nip": "Հարկային համար (NIP)"
+  "billing-field-nip": "Հարկային համար (NIP)",
+  "billing-method-mnb": "Հունգարական ակնթարթային փոխանցման QR կոդ",
+  "billing-method-ips": "IPS QR կոդ (Սերբիա)"
 }

@@ -2479,5 +2479,7 @@
   "billing-field-account": "Nambala ya akaunti",
   "billing-method-spayd": "QR Platba (malipiro a ku Czechia)",
   "billing-method-zbp": "Khodi ya QR ya banki ya ku Poland",
-  "billing-field-nip": "Nambala ya msonkho (NIP)"
+  "billing-field-nip": "Nambala ya msonkho (NIP)",
+  "billing-method-mnb": "Khodi ya QR yotumiza mwachangu ya ku Hungary",
+  "billing-method-ips": "Khodi ya QR ya IPS (Serbia)"
 }

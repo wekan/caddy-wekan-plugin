@@ -2479,5 +2479,7 @@
   "billing-field-account": "Niverenn ar gont",
   "billing-method-spayd": "QR Platba (Tchekia)",
   "billing-method-zbp": "Kod QR bank Polonia",
-  "billing-field-nip": "Niverenn dell (NIP)"
+  "billing-field-nip": "Niverenn dell (NIP)",
+  "billing-method-mnb": "Kod QR treuzkas prim Hungaria",
+  "billing-method-ips": "Kod QR IPS (Serbia)"
 }

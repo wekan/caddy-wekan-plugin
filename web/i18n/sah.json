@@ -2479,5 +2479,7 @@
   "billing-field-account": "Счуот нүөмэрэ",
   "billing-method-spayd": "QR Platba (Чехия)",
   "billing-method-zbp": "Польша баанкатын QR-куода",
-  "billing-field-nip": "Нолуок нүөмэрэ (NIP)"
+  "billing-field-nip": "Нолуок нүөмэрэ (NIP)",
+  "billing-method-mnb": "Венгрия түргэн көһөрүү QR-куода",
+  "billing-method-ips": "IPS QR-куода (Сербия)"
 }

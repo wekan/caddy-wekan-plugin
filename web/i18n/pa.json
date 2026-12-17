@@ -2479,5 +2479,7 @@
   "billing-field-account": "ਖਾਤਾ ਨੰਬਰ",
   "billing-method-spayd": "QR Platba (ਚੈਕੀਆ)",
   "billing-method-zbp": "ਪੋਲਿਸ਼ ਬੈਂਕ QR ਕੋਡ",
-  "billing-field-nip": "ਟੈਕਸ ਨੰਬਰ (NIP)"
+  "billing-field-nip": "ਟੈਕਸ ਨੰਬਰ (NIP)",
+  "billing-method-mnb": "ਹੰਗੇਰੀਅਨ ਤੁਰੰਤ ਟ੍ਰਾਂਸਫਰ QR ਕੋਡ",
+  "billing-method-ips": "IPS QR ਕੋਡ (ਸਰਬੀਆ)"
 }

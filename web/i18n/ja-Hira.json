@@ -2395,5 +2395,7 @@
   "billing-field-account": "こうざ ばんごう",
   "billing-method-spayd": "QR Platba（チェコ）",
   "billing-method-zbp": "ポーランドの ぎんこう QR コード",
-  "billing-field-nip": "ぜいきん ばんごう（NIP）"
+  "billing-field-nip": "ぜいきん ばんごう（NIP）",
+  "billing-method-mnb": "ハンガリーの そくじ ふりこみ QR コード",
+  "billing-method-ips": "IPS QR コード（セルビア）"
 }

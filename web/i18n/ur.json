@@ -2479,5 +2479,7 @@
   "billing-field-account": "اکاؤنٹ نمبر",
   "billing-method-spayd": "QR Platba (چیکیا)",
   "billing-method-zbp": "پولینڈ کا بینک QR کوڈ",
-  "billing-field-nip": "ٹیکس نمبر (NIP)"
+  "billing-field-nip": "ٹیکس نمبر (NIP)",
+  "billing-method-mnb": "ہنگری کا فوری منتقلی QR کوڈ",
+  "billing-method-ips": "IPS QR کوڈ (سربیا)"
 }

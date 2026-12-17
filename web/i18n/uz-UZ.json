@@ -2479,5 +2479,7 @@
   "billing-field-account": "Hisob raqami",
   "billing-method-spayd": "QR Platba (Chexiya)",
   "billing-method-zbp": "Polsha bank QR-kodi",
-  "billing-field-nip": "Soliq raqami (NIP)"
+  "billing-field-nip": "Soliq raqami (NIP)",
+  "billing-method-mnb": "Vengriya tezkor oʻtkazma QR-kodi",
+  "billing-method-ips": "IPS QR-kodi (Serbiya)"
 }

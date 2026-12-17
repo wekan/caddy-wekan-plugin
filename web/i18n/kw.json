@@ -2479,5 +2479,7 @@
   "billing-field-account": "Niver akont",
   "billing-method-spayd": "QR Platba (Pow Chek)",
   "billing-method-zbp": "Kod QR arghantti Polonek",
-  "billing-field-nip": "Niver toll (NIP)"
+  "billing-field-nip": "Niver toll (NIP)",
+  "billing-method-mnb": "Kod QR treuslamm desempis Hungarek",
+  "billing-method-ips": "Kod QR IPS (Serbi)"
 }

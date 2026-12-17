@@ -2479,5 +2479,7 @@
   "billing-field-account": "Jatebɔ nimɔrɔ",
   "billing-method-spayd": "QR Platba (Seki)",
   "billing-method-zbp": "Poloɲi banki QR kode",
-  "billing-field-nip": "Nisɔngɔ nimɔrɔ (NIP)"
+  "billing-field-nip": "Nisɔngɔ nimɔrɔ (NIP)",
+  "billing-method-mnb": "Ongiri teliya wari ci QR kode",
+  "billing-method-ips": "IPS QR kode (Sɛrbi)"
 }

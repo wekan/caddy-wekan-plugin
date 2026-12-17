@@ -2479,5 +2479,7 @@
   "billing-field-account": "Rekkennûmer",
   "billing-method-spayd": "QR Platba (Tsjechje)",
   "billing-method-zbp": "Poalske bank-QR-koade",
-  "billing-field-nip": "Belestingnûmer (NIP)"
+  "billing-field-nip": "Belestingnûmer (NIP)",
+  "billing-method-mnb": "Hongaarske QR-koade foar direkte oerskriuwing",
+  "billing-method-ips": "IPS QR-koade (Servje)"
 }

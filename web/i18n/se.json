@@ -2479,5 +2479,7 @@
   "billing-field-account": "Kontonummir",
   "billing-method-spayd": "QR Platba (Čeahkka)",
   "billing-method-zbp": "Polska báŋkku QR-kodá",
-  "billing-field-nip": "Vearronummir (NIP)"
+  "billing-field-nip": "Vearronummir (NIP)",
+  "billing-method-mnb": "Ungára dakkaviđe sirdima QR-kodá",
+  "billing-method-ips": "IPS QR-kodá (Serbia)"
 }

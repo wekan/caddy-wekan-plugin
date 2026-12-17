@@ -2479,5 +2479,7 @@
   "billing-field-account": "Sąskaitos numeris",
   "billing-method-spayd": "QR Platba (Čekija)",
   "billing-method-zbp": "Lenkijos banko QR kodas",
-  "billing-field-nip": "Mokesčių mokėtojo numeris (NIP)"
+  "billing-field-nip": "Mokesčių mokėtojo numeris (NIP)",
+  "billing-method-mnb": "Vengrijos momentinio pervedimo QR kodas",
+  "billing-method-ips": "IPS QR kodas (Serbija)"
 }

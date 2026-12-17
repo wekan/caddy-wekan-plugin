@@ -2479,5 +2479,7 @@
   "billing-field-account": "Эсеп номери",
   "billing-method-spayd": "QR Platba (Чехия)",
   "billing-method-zbp": "Польша банкынын QR коду",
-  "billing-field-nip": "Салык номери (NIP)"
+  "billing-field-nip": "Салык номери (NIP)",
+  "billing-method-mnb": "Венгриянын заматта которуу QR коду",
+  "billing-method-ips": "IPS QR коду (Сербия)"
 }

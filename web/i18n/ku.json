@@ -2479,5 +2479,7 @@
   "billing-field-account": "Hejmara hesabê",
   "billing-method-spayd": "QR Platba (Çekya)",
   "billing-method-zbp": "Koda QR ya banka Polonî",
-  "billing-field-nip": "Hejmara bacê (NIP)"
+  "billing-field-nip": "Hejmara bacê (NIP)",
+  "billing-method-mnb": "Koda QR ya veguhastina tavilê ya Macarî",
+  "billing-method-ips": "Koda QR ya IPS (Sirbistan)"
 }

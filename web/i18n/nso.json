@@ -2479,5 +2479,7 @@
   "billing-field-account": "Nomoro ya akhaonto",
   "billing-method-spayd": "QR Platba (tefo ya Czechia)",
   "billing-method-zbp": "Khoutu ya QR ya panka ya Poland",
-  "billing-field-nip": "Nomoro ya motšhelo (NIP)"
+  "billing-field-nip": "Nomoro ya motšhelo (NIP)",
+  "billing-method-mnb": "Khoutu ya QR ya phetišetšo ya ka pela ya Hungary",
+  "billing-method-ips": "Khoutu ya QR ya IPS (Serbia)"
 }

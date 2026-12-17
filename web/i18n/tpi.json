@@ -2479,5 +2479,7 @@
   "billing-field-account": "Namba bilong akaun",
   "billing-method-spayd": "QR Platba (Sek)",
   "billing-method-zbp": "QR kod bilong benk long Polan",
-  "billing-field-nip": "Namba bilong takis (NIP)"
+  "billing-field-nip": "Namba bilong takis (NIP)",
+  "billing-method-mnb": "QR kod bilong hariap salim mani long Hangari",
+  "billing-method-ips": "QR kod bilong IPS (Serbia)"
 }

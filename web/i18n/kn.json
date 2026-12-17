@@ -2479,5 +2479,7 @@
   "billing-field-account": "ಖಾತೆ ಸಂಖ್ಯೆ",
   "billing-method-spayd": "QR Platba (ಜೆಕಿಯಾ)",
   "billing-method-zbp": "ಪೋಲಿಷ್ ಬ್ಯಾಂಕ್ QR ಕೋಡ್",
-  "billing-field-nip": "ತೆರಿಗೆ ಸಂಖ್ಯೆ (NIP)"
+  "billing-field-nip": "ತೆರಿಗೆ ಸಂಖ್ಯೆ (NIP)",
+  "billing-method-mnb": "ಹಂಗೇರಿಯನ್ ತ್ವರಿತ ವರ್ಗಾವಣೆ QR ಕೋಡ್",
+  "billing-method-ips": "IPS QR ಕೋಡ್ (ಸರ್ಬಿಯಾ)"
 }

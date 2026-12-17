@@ -2419,5 +2419,7 @@
   "billing-field-account": "ଖାତା ସଂଖ୍ୟା",
   "billing-method-spayd": "QR Platba (ଚେକିଆ)",
   "billing-method-zbp": "ପୋଲିସ ବ୍ୟାଙ୍କ QR କୋଡ",
-  "billing-field-nip": "ଟିକସ ସଂଖ୍ୟା (NIP)"
+  "billing-field-nip": "ଟିକସ ସଂଖ୍ୟା (NIP)",
+  "billing-method-mnb": "ହଙ୍ଗେରୀୟ ତତ୍କ୍ଷଣାତ ସ୍ଥାନାନ୍ତର QR କୋଡ",
+  "billing-method-ips": "IPS QR କୋଡ (ସର୍ବିଆ)"
 }

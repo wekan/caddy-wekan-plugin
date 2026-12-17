@@ -2479,5 +2479,7 @@
   "billing-field-account": "অ্যাকাউন্ট নম্বর",
   "billing-method-spayd": "QR Platba (চেকিয়া)",
   "billing-method-zbp": "পোলিশ ব্যাংক QR কোড",
-  "billing-field-nip": "কর নম্বর (NIP)"
+  "billing-field-nip": "কর নম্বর (NIP)",
+  "billing-method-mnb": "হাঙ্গেরিয়ান তাৎক্ষণিক ট্রান্সফার QR কোড",
+  "billing-method-ips": "IPS QR কোড (সার্বিয়া)"
 }

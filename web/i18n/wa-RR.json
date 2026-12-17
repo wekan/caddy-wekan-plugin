@@ -2479,5 +2479,7 @@
   "billing-field-account": "Numero han account",
   "billing-method-spayd": "QR Platba (Tsekya)",
   "billing-method-zbp": "QR code han bangko ha Polonya",
-  "billing-field-nip": "Numero han buhis (NIP)"
+  "billing-field-nip": "Numero han buhis (NIP)",
+  "billing-method-mnb": "QR code han madagmit nga pagbalhin ha Hungary",
+  "billing-method-ips": "QR code han IPS (Serbia)"
 }

@@ -2479,5 +2479,7 @@
   "billing-field-account": "Lakkoofsa herregaa",
   "billing-method-spayd": "QR Platba (Cheekiyaa)",
   "billing-method-zbp": "Koodii QR baankii Poolaand",
-  "billing-field-nip": "Lakkoofsa gibiraa (NIP)"
+  "billing-field-nip": "Lakkoofsa gibiraa (NIP)",
+  "billing-method-mnb": "Koodii QR dabarsa battalaa Hangaarii",
+  "billing-method-ips": "Koodii QR IPS (Serbiyaa)"
 }

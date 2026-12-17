@@ -154,6 +154,10 @@ func (s *Server) shopSettingsPage(w http.ResponseWriter, r *http.Request, u *Use
 			"Enabled": index < 0 || asM(shopPaymentMethods(settings)[index])["enabled"] != false,
 			"Name":    strOf(stored["name"]), "OtherLabel": strOf(stored["label"]), "Details": strOf(stored["details"])})
 	}
+	mnbIndex, mnb := shopEditableMethod(shopPaymentMethods(settings), "mnb")
+	mnbEnabled := mnbIndex < 0 || asM(shopPaymentMethods(settings)[mnbIndex])["enabled"] != false
+	ipsIndex, ips := shopEditableMethod(shopPaymentMethods(settings), "ips")
+	ipsEnabled := ipsIndex < 0 || asM(shopPaymentMethods(settings)[ipsIndex])["enabled"] != false
 	spaydIndex, spayd := shopEditableMethod(shopPaymentMethods(settings), "spayd")
 	spaydEnabled := spaydIndex < 0 || asM(shopPaymentMethods(settings)[spaydIndex])["enabled"] != false
 	zbpIndex, zbp := shopEditableMethod(shopPaymentMethods(settings), "zbp")
@@ -505,6 +509,8 @@ func (s *Server) shopSettingsPage(w http.ResponseWriter, r *http.Request, u *Use
 			enabled          bool
 		}{
 			{"promptpay", "promptpayTarget", "target", promptEnabled},
+			{"mnb", "mnbIBAN", "iban", mnbEnabled},
+			{"ips", "ipsAccount", "account", ipsEnabled},
 			{"spayd", "spaydIBAN", "iban", spaydEnabled},
 			{"zbp", "zbpAccount", "account", zbpEnabled},
 			{"vietqr", "vietqrAccount", "account", vietEnabled},
@@ -516,7 +522,7 @@ func (s *Server) shopSettingsPage(w http.ResponseWriter, r *http.Request, u *Use
 			}
 			enabled := option.enabled
 			limit := 32
-			if option.kind == "spayd" || option.kind == "zbp" {
+			if option.kind == "mnb" || option.kind == "spayd" || option.kind == "zbp" {
 				limit = 42
 			}
 			if option.kind == "fps" {
@@ -526,6 +532,18 @@ func (s *Server) shopSettingsPage(w http.ResponseWriter, r *http.Request, u *Use
 			method := bson.M{"type": option.kind, option.key: value}
 			remove := value == ""
 			switch option.kind {
+			case "mnb":
+				iban := normalizeShopBankCode(value)
+				bic := normalizeShopBankCode(r.PostForm.Get("mnbBIC"))
+				name, ok := shopContactField(r.PostForm.Get("mnbName"), 70, false)
+				method["iban"], method["bic"], method["name"] = iban, bic, name
+				remove = iban == "" && bic == "" && name == ""
+				valid = valid && ok && (remove || shopMNB(iban, bic, name, "1.00", "20000101", "") != "")
+			case "ips":
+				name, ok := shopContactField(r.PostForm.Get("ipsName"), 70, false)
+				method["account"], method["name"] = shopIPSAccount(value), name
+				remove = remove && name == ""
+				valid = valid && ok && (remove || shopIPS(value, name, "1.00", "", "") != "")
 			case "spayd":
 				iban := normalizeShopBankCode(value)
 				bic := normalizeShopBankCode(r.PostForm.Get("spaydBIC"))
@@ -802,6 +820,8 @@ func (s *Server) shopSettingsPage(w http.ResponseWriter, r *http.Request, u *Use
 		"ManualMethods":     manual,
 		"FiBankName":        strOf(fiBank["name"]), "FiBankIBAN": strOf(fiBank["iban"]), "FiBankBIC": strOf(fiBank["bic"]), "FiBankEnabled": fiBankEnabled,
 		"SEPAName": strOf(sepa["name"]), "SEPAIBAN": strOf(sepa["iban"]), "SEPABIC": strOf(sepa["bic"]), "SEPAEnabled": sepaEnabled,
+		"MnbIBAN": strOf(mnb["iban"]), "MnbBIC": strOf(mnb["bic"]), "MnbName": strOf(mnb["name"]), "MnbEnabled": mnbEnabled,
+		"IpsAccount": strOf(ips["account"]), "IpsName": strOf(ips["name"]), "IpsEnabled": ipsEnabled,
 		"SpaydIBAN": strOf(spayd["iban"]), "SpaydBIC": strOf(spayd["bic"]), "SpaydEnabled": spaydEnabled,
 		"ZbpAccount": strOf(zbp["account"]), "ZbpName": strOf(zbp["name"]), "ZbpNIP": strOf(zbp["nip"]), "ZbpEnabled": zbpEnabled,
 		"VietBIN": strOf(viet["bin"]), "VietAccount": strOf(viet["account"]), "VietEnabled": vietEnabled,

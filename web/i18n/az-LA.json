@@ -2479,5 +2479,7 @@
   "billing-field-account": "Hesab nömrəsi",
   "billing-method-spayd": "QR Platba (Çexiya)",
   "billing-method-zbp": "Polşa bank QR kodu",
-  "billing-field-nip": "Vergi nömrəsi (NIP)"
+  "billing-field-nip": "Vergi nömrəsi (NIP)",
+  "billing-method-mnb": "Macarıstan ani köçürmə QR kodu",
+  "billing-method-ips": "IPS QR kodu (Serbiya)"
 }

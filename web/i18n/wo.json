@@ -2479,5 +2479,7 @@
   "billing-field-account": "Nimerou kontu",
   "billing-method-spayd": "QR Platba (Cek)",
   "billing-method-zbp": "Kodu QR bu bànk bu Polon",
-  "billing-field-nip": "Nimerou galam (NIP)"
+  "billing-field-nip": "Nimerou galam (NIP)",
+  "billing-method-mnb": "Kodu QR bu yónnee gaaw bu Ongari",
+  "billing-method-ips": "Kodu QR IPS (Serbi)"
 }

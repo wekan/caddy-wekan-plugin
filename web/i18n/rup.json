@@ -2479,5 +2479,7 @@
   "billing-field-account": "Numir di contu",
   "billing-method-spayd": "QR Platba (Cehia)",
   "billing-method-zbp": "Codu QR bancar polonez",
-  "billing-field-nip": "Numir fiscal (NIP)"
+  "billing-field-nip": "Numir fiscal (NIP)",
+  "billing-method-mnb": "Codu QR ungur trã pitricire di-unãoarã",
+  "billing-method-ips": "Codu QR IPS (Serbia)"
 }

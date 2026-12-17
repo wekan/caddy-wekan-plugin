@@ -2479,5 +2479,7 @@
   "billing-field-account": "Reikningsnúmer",
   "billing-method-spayd": "QR Platba (Tékkland)",
   "billing-method-zbp": "Pólskur QR-kóði banka",
-  "billing-field-nip": "Skattnúmer (NIP)"
+  "billing-field-nip": "Skattnúmer (NIP)",
+  "billing-method-mnb": "Ungverskur QR-kóði fyrir skyndimillifærslu",
+  "billing-method-ips": "IPS QR-kóði (Serbía)"
 }

@@ -2479,5 +2479,7 @@
   "billing-field-account": "Kontonummar",
   "billing-method-spayd": "QR Platba (Kekkia)",
   "billing-method-zbp": "Pólsk banka-QR-kota",
-  "billing-field-nip": "Skattanummar (NIP)"
+  "billing-field-nip": "Skattanummar (NIP)",
+  "billing-method-mnb": "Ungarsk QR-kota til skjótflyting",
+  "billing-method-ips": "IPS QR-kota (Serbia)"
 }

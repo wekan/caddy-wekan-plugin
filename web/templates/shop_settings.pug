@@ -326,6 +326,38 @@
           label
             | {{t $.L "billing-field-nip"}}
             input(type="text", name="zbpNIP", maxlength="16", value="{{.ZbpNIP}}")
+      fieldset
+        legend {{t $.L "billing-method-mnb"}}
+        input(type="hidden", name="mnbEnabledPresent", value="1")
+        label
+          | <input type="checkbox" name="mnbEnabled" value="1" {{if .MnbEnabled}}checked{{end}}>
+          | {{t $.L "active"}}
+        p
+          label
+            | {{t $.L "billing-field-name"}}
+            input(type="text", name="mnbName", maxlength="70", value="{{.MnbName}}")
+        p
+          label
+            | {{t $.L "billing-field-iban"}}
+            input(type="text", name="mnbIBAN", maxlength="42", value="{{.MnbIBAN}}")
+        p
+          label
+            | {{t $.L "billing-field-bic"}}
+            input(type="text", name="mnbBIC", maxlength="14", value="{{.MnbBIC}}")
+      fieldset
+        legend {{t $.L "billing-method-ips"}}
+        input(type="hidden", name="ipsEnabledPresent", value="1")
+        label
+          | <input type="checkbox" name="ipsEnabled" value="1" {{if .IpsEnabled}}checked{{end}}>
+          | {{t $.L "active"}}
+        p
+          label
+            | {{t $.L "billing-field-account"}}
+            input(type="text", name="ipsAccount", maxlength="32", value="{{.IpsAccount}}")
+        p
+          label
+            | {{t $.L "billing-field-name"}}
+            input(type="text", name="ipsName", maxlength="70", value="{{.IpsName}}")
       each method in .ManualMethods
         fieldset
           legend {{t $.L .Label}}

@@ -2479,5 +2479,7 @@
   "billing-field-account": "རྩིས་ཐོའི་ཨང་།",
   "billing-method-spayd": "QR Platba (ཅེག)",
   "billing-method-zbp": "པོ་ལེནཌ་དངུལ་ཁང་གི་ QR ཨང་རྟགས།",
-  "billing-field-nip": "ཁྲལ་ཨང་། (NIP)"
+  "billing-field-nip": "ཁྲལ་ཨང་། (NIP)",
+  "billing-method-mnb": "ཧང་གྷ་རིའི་མྱུར་སྤོ་ QR ཨང་རྟགས།",
+  "billing-method-ips": "IPS QR ཨང་རྟགས། (སེར་བི་ཡ།)"
 }

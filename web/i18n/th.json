@@ -2479,5 +2479,7 @@
   "billing-field-account": "เลขบัญชี",
   "billing-method-spayd": "QR Platba (เช็กเกีย)",
   "billing-method-zbp": "คิวอาร์โค้ดธนาคารโปแลนด์",
-  "billing-field-nip": "เลขประจำตัวผู้เสียภาษี (NIP)"
+  "billing-field-nip": "เลขประจำตัวผู้เสียภาษี (NIP)",
+  "billing-method-mnb": "คิวอาร์โค้ดโอนเงินทันทีฮังการี",
+  "billing-method-ips": "คิวอาร์โค้ด IPS (เซอร์เบีย)"
 }

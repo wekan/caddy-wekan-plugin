@@ -2479,5 +2479,7 @@
   "billing-field-account": "رقم الحساب",
   "billing-method-spayd": "QR Platba (التشيك)",
   "billing-method-zbp": "كود QR البنكي البولوني",
-  "billing-field-nip": "الرقم الضريبي (NIP)"
+  "billing-field-nip": "الرقم الضريبي (NIP)",
+  "billing-method-mnb": "كود QR للتحويل الفوري الهنغاري",
+  "billing-method-ips": "كود QR ديال IPS (صربيا)"
 }

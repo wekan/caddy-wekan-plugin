@@ -2479,5 +2479,7 @@
   "billing-field-account": "帳號",
   "billing-method-spayd": "QR Platba（捷克）",
   "billing-method-zbp": "波蘭銀行 QR 碼",
-  "billing-field-nip": "稅號（NIP）"
+  "billing-field-nip": "稅號（NIP）",
+  "billing-method-mnb": "匈牙利即時轉帳 QR 碼",
+  "billing-method-ips": "IPS QR 碼（塞爾維亞）"
 }

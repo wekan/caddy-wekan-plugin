@@ -2479,5 +2479,7 @@
   "billing-field-account": "Numera o le teugatupe",
   "billing-method-spayd": "QR Platba (Seki)",
   "billing-method-zbp": "Koti QR a faletupe Polani",
-  "billing-field-nip": "Numera lafoga (NIP)"
+  "billing-field-nip": "Numera lafoga (NIP)",
+  "billing-method-mnb": "Koti QR fesiitaiga vave a Hanikeri",
+  "billing-method-ips": "Koti QR IPS (Serepia)"
 }

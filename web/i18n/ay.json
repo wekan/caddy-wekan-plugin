@@ -2479,5 +2479,7 @@
   "billing-field-account": "Cuenta jakhu",
   "billing-method-spayd": "QR Platba (Chequia)",
   "billing-method-zbp": "Polonia banco QR chimpu",
-  "billing-field-nip": "Impuesto jakhu (NIP)"
+  "billing-field-nip": "Impuesto jakhu (NIP)",
+  "billing-method-mnb": "Hungría jank'aki apayaña QR chimpu",
+  "billing-method-ips": "IPS QR chimpu (Serbia)"
 }

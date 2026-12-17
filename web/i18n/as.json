@@ -2479,5 +2479,7 @@
   "billing-field-account": "একাউণ্ট নম্বৰ",
   "billing-method-spayd": "QR Platba (চেকিয়া)",
   "billing-method-zbp": "প'লেণ্ডৰ বেংক QR ক'ড",
-  "billing-field-nip": "কৰ নম্বৰ (NIP)"
+  "billing-field-nip": "কৰ নম্বৰ (NIP)",
+  "billing-method-mnb": "হাংগেৰীৰ তাৎক্ষণিক ট্ৰান্সফাৰ QR ক'ড",
+  "billing-method-ips": "IPS QR ক'ড (ছাৰ্বিয়া)"
 }

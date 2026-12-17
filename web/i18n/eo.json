@@ -2479,5 +2479,7 @@
   "billing-field-account": "Kontonumero",
   "billing-method-spayd": "QR Platba (Ĉeĥio)",
   "billing-method-zbp": "Pola banka QR-kodo",
-  "billing-field-nip": "Imposta numero (NIP)"
+  "billing-field-nip": "Imposta numero (NIP)",
+  "billing-method-mnb": "Hungara QR-kodo por tuja ĝiro",
+  "billing-method-ips": "IPS-QR-kodo (Serbio)"
 }

@@ -2479,5 +2479,7 @@
   "billing-field-account": "கணக்கு எண்",
   "billing-method-spayd": "QR Platba (செக்கியா)",
   "billing-method-zbp": "போலந்து வங்கி QR குறியீடு",
-  "billing-field-nip": "வரி எண் (NIP)"
+  "billing-field-nip": "வரி எண் (NIP)",
+  "billing-method-mnb": "ஹங்கேரி உடனடிப் பரிமாற்ற QR குறியீடு",
+  "billing-method-ips": "IPS QR குறியீடு (செர்பியா)"
 }

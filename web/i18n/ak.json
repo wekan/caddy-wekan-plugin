@@ -2479,5 +2479,7 @@
   "billing-field-account": "Akawnt nɔma",
   "billing-method-spayd": "QR Platba (Czech man)",
   "billing-method-zbp": "Poland sikakorabea QR kood",
-  "billing-field-nip": "Towtua nɔma (NIP)"
+  "billing-field-nip": "Towtua nɔma (NIP)",
+  "billing-method-mnb": "Hungary ntɛmntɛm sika soma QR kood",
+  "billing-method-ips": "IPS QR kood (Serbia)"
 }

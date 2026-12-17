@@ -2479,5 +2479,7 @@
   "billing-field-account": "د حساب شمېره",
   "billing-method-spayd": "QR Platba (چکیا)",
   "billing-method-zbp": "د پولنډ د بانک QR کوډ",
-  "billing-field-nip": "د مالیې شمېره (NIP)"
+  "billing-field-nip": "د مالیې شمېره (NIP)",
+  "billing-method-mnb": "د هنګري د سملاسي لېږد QR کوډ",
+  "billing-method-ips": "د IPS QR کوډ (سربیا)"
 }

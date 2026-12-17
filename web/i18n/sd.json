@@ -2479,5 +2479,7 @@
   "billing-field-account": "کاتي جو نمبر",
   "billing-method-spayd": "QR Platba (چيڪيا)",
   "billing-method-zbp": "پولش بئنڪ QR ڪوڊ",
-  "billing-field-nip": "ٽيڪس نمبر (NIP)"
+  "billing-field-nip": "ٽيڪس نمبر (NIP)",
+  "billing-method-mnb": "هنگري فوري منتقلي QR ڪوڊ",
+  "billing-method-ips": "IPS QR ڪوڊ (سربيا)"
 }

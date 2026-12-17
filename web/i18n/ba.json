@@ -2479,5 +2479,7 @@
   "billing-field-account": "Иҫәп номеры",
   "billing-method-spayd": "QR Platba (Чехия)",
   "billing-method-zbp": "Польша банкы QR-коды",
-  "billing-field-nip": "Һалым номеры (NIP)"
+  "billing-field-nip": "Һалым номеры (NIP)",
+  "billing-method-mnb": "Венгрия шунда уҡ күсереү QR-коды",
+  "billing-method-ips": "IPS QR-коды (Сербия)"
 }

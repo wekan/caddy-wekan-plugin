@@ -2479,5 +2479,7 @@
   "billing-field-account": "Hesap numarası",
   "billing-method-spayd": "QR Platba (Çekya)",
   "billing-method-zbp": "Polonya banka QR kodu",
-  "billing-field-nip": "Vergi numarası (NIP)"
+  "billing-field-nip": "Vergi numarası (NIP)",
+  "billing-method-mnb": "Macaristan anında havale QR kodu",
+  "billing-method-ips": "IPS QR kodu (Sırbistan)"
 }

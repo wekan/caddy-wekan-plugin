@@ -2479,5 +2479,7 @@
   "billing-field-account": "Uimhir chuntais",
   "billing-method-spayd": "QR Platba (an tSeicia)",
   "billing-method-zbp": "Cód QR bainc Polannach",
-  "billing-field-nip": "Uimhir chánach (NIP)"
+  "billing-field-nip": "Uimhir chánach (NIP)",
+  "billing-method-mnb": "Cód QR aistrithe láithrigh Ungárach",
+  "billing-method-ips": "Cód QR IPS (an tSeirbia)"
 }

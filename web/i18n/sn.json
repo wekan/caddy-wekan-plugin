@@ -2479,5 +2479,7 @@
   "billing-field-account": "Nhamba yeakaundi",
   "billing-method-spayd": "Kubhadhara neQR Platba (Czechia)",
   "billing-method-zbp": "Kodhi QR yebhangi rePoland",
-  "billing-field-nip": "Nhamba yemutero (NIP)"
+  "billing-field-nip": "Nhamba yemutero (NIP)",
+  "billing-method-mnb": "Kodhi QR yekutumira pakarepo yeHungary",
+  "billing-method-ips": "Kodhi QR yeIPS (Serbia)"
 }

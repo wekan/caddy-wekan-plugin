@@ -2479,5 +2479,7 @@
   "billing-field-account": "Kontu-zenbakia",
   "billing-method-spayd": "QR Platba (Txekia)",
   "billing-method-zbp": "Poloniako banku-QR kodea",
-  "billing-field-nip": "Zerga-zenbakia (NIP)"
+  "billing-field-nip": "Zerga-zenbakia (NIP)",
+  "billing-method-mnb": "Hungariako berehalako transferentziaren QR kodea",
+  "billing-method-ips": "IPS QR kodea (Serbia)"
 }

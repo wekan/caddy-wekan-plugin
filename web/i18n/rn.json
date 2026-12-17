@@ -2479,5 +2479,7 @@
   "billing-field-account": "Inomero ya konti",
   "billing-method-spayd": "QR Platba (Cekiya)",
   "billing-method-zbp": "Kode QR y'ibanki yo muri Polonye",
-  "billing-field-nip": "Inomero y'ikori (NIP)"
+  "billing-field-nip": "Inomero y'ikori (NIP)",
+  "billing-method-mnb": "Kode QR yo kurungika ako kanya yo muri Hongiriya",
+  "billing-method-ips": "Kode QR ya IPS (Seribiya)"
 }

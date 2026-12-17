@@ -2479,5 +2479,7 @@
   "billing-field-account": "Numer dl cont",
   "billing-method-spayd": "QR Platba (Republica Ceca)",
   "billing-method-zbp": "Codesc QR bancar polach",
-  "billing-field-nip": "Numer fiscal (NIP)"
+  "billing-field-nip": "Numer fiscal (NIP)",
+  "billing-method-mnb": "Codesc QR ungareis per bonifich istantan",
+  "billing-method-ips": "Codesc QR IPS (Serbia)"
 }

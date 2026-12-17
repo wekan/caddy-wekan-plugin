@@ -2479,5 +2479,7 @@
   "billing-field-account": "口座番号",
   "billing-method-spayd": "QR Platba（チェコ）",
   "billing-method-zbp": "ポーランドの銀行 QR コード",
-  "billing-field-nip": "税番号（NIP）"
+  "billing-field-nip": "税番号（NIP）",
+  "billing-method-mnb": "ハンガリーの即時振込 QR コード",
+  "billing-method-ips": "IPS QR コード（セルビア）"
 }

@@ -2479,5 +2479,7 @@
   "billing-field-account": "Рақами суратҳисоб",
   "billing-method-spayd": "QR Platba (Чехия)",
   "billing-method-zbp": "Рамзи QR-и бонкии Лаҳистон",
-  "billing-field-nip": "Рақами андоз (NIP)"
+  "billing-field-nip": "Рақами андоз (NIP)",
+  "billing-method-mnb": "Рамзи QR-и интиқоли фаврии Маҷористон",
+  "billing-method-ips": "Рамзи QR-и IPS (Сербия)"
 }

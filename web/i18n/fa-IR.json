@@ -2479,5 +2479,7 @@
   "billing-field-account": "شماره حساب",
   "billing-method-spayd": "QR Platba (چک)",
   "billing-method-zbp": "کد QR بانکی لهستان",
-  "billing-field-nip": "شماره مالیاتی (NIP)"
+  "billing-field-nip": "شماره مالیاتی (NIP)",
+  "billing-method-mnb": "کد QR انتقال فوری مجارستان",
+  "billing-method-ips": "کد QR IPS (صربستان)"
 }

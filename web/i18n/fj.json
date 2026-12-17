@@ -2479,5 +2479,7 @@
   "billing-field-account": "Naba ni akaude",
   "billing-method-spayd": "QR Platba (Seki)",
   "billing-method-zbp": "Kodi QR ni baqe mai Poladi",
-  "billing-field-nip": "Naba ni vakacavacava (NIP)"
+  "billing-field-nip": "Naba ni vakacavacava (NIP)",
+  "billing-method-mnb": "Kodi QR ni veisau totolo mai Hungary",
+  "billing-method-ips": "Kodi QR IPS (Sebia)"
 }

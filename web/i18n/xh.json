@@ -2479,5 +2479,7 @@
   "billing-field-account": "Inombolo ye-akhawunti",
   "billing-method-spayd": "I-QR Platba (eCzechia)",
   "billing-method-zbp": "Ikhowudi ye-QR yebhanki yasePoland",
-  "billing-field-nip": "Inombolo yerhafu (NIP)"
+  "billing-field-nip": "Inombolo yerhafu (NIP)",
+  "billing-method-mnb": "Ikhowudi ye-QR yokudlulisela ngoko nangoko yaseHungary",
+  "billing-method-ips": "Ikhowudi ye-QR ye-IPS (eSerbia)"
 }

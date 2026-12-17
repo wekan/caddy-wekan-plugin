@@ -2479,5 +2479,7 @@
   "billing-field-account": "Lambar asusu",
   "billing-method-spayd": "QR Platba (Cek)",
   "billing-method-zbp": "Lambar QR ta bankin Poland",
-  "billing-field-nip": "Lambar haraji (NIP)"
+  "billing-field-nip": "Lambar haraji (NIP)",
+  "billing-method-mnb": "Lambar QR ta canja kuɗi nan take ta Hungary",
+  "billing-method-ips": "Lambar QR ta IPS (Serbia)"
 }

@@ -2479,5 +2479,7 @@
   "billing-field-account": "Kontonumber",
   "billing-method-spayd": "QR Platba (Tšehhi)",
   "billing-method-zbp": "Poola panga QR-kood",
-  "billing-field-nip": "Maksunumber (NIP)"
+  "billing-field-nip": "Maksunumber (NIP)",
+  "billing-method-mnb": "Ungari kiirmakse QR-kood",
+  "billing-method-ips": "IPS QR-kood (Serbia)"
 }

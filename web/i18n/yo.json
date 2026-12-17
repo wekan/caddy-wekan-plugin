@@ -2479,5 +2479,7 @@
   "billing-field-account": "Nọmba àkáǹtì",
   "billing-method-spayd": "QR Platba (Ṣẹ́ẹ́kì)",
   "billing-method-zbp": "Kóòdù QR ilé ìfowópamọ́ Pólándì",
-  "billing-field-nip": "Nọmba owó-orí (NIP)"
+  "billing-field-nip": "Nọmba owó-orí (NIP)",
+  "billing-method-mnb": "Kóòdù QR ìfiránṣẹ́ owó lẹ́sẹ̀kẹsẹ̀ Họ́ngárì",
+  "billing-method-ips": "Kóòdù QR IPS (Sẹ́bíà)"
 }

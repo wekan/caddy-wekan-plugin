@@ -2479,5 +2479,7 @@
   "billing-field-account": "Numeru di contu",
   "billing-method-spayd": "QR Platba (Cechia)",
   "billing-method-zbp": "Codice QR bancariu pulaccu",
-  "billing-field-nip": "Numeru fiscale (NIP)"
+  "billing-field-nip": "Numeru fiscale (NIP)",
+  "billing-method-mnb": "Codice QR di bonificu immediatu ungherese",
+  "billing-method-ips": "Codice QR IPS (Serbia)"
 }

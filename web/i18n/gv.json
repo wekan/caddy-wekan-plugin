@@ -2479,5 +2479,7 @@
   "billing-field-account": "Earroo choontey",
   "billing-method-spayd": "QR Platba (yn Teck)",
   "billing-method-zbp": "Cod QR bank Polynnagh",
-  "billing-field-nip": "Earroo keesh (NIP)"
+  "billing-field-nip": "Earroo keesh (NIP)",
+  "billing-method-mnb": "Cod QR aistyrey tappee Ungaarish",
+  "billing-method-ips": "Cod QR IPS (yn Serb)"
 }

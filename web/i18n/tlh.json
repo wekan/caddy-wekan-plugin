@@ -2482,5 +2482,7 @@
   "billing-field-account": "Huch qach mI'",
   "billing-method-spayd": "QR Platba (che'Qa' Sep)",
   "billing-method-zbp": "polSIy Huch pa' QR mIllogh",
-  "billing-field-nip": "DIlmeH mI' (NIP)"
+  "billing-field-nip": "DIlmeH mI' (NIP)",
+  "billing-method-mnb": "maDyar SIbI' Huch lup QR mIllogh",
+  "billing-method-ips": "IPS QR mIllogh (SerbIy Sep)"
 }

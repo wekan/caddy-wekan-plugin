@@ -2479,5 +2479,7 @@
   "billing-field-account": "Kontowe čisło",
   "billing-method-spayd": "QR Platba (Čěska)",
   "billing-method-zbp": "Pólski bankowy QR-kod",
-  "billing-field-nip": "Dawkowe čisło (NIP)"
+  "billing-field-nip": "Dawkowe čisło (NIP)",
+  "billing-method-mnb": "Madźarski QR-kod za hnydomne přepokazanje",
+  "billing-method-ips": "IPS QR-kod (Serbiska)"
 }

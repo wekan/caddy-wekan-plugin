@@ -2479,5 +2479,7 @@
   "billing-field-account": "លេខគណនី",
   "billing-method-spayd": "QR Platba (ឆែក)",
   "billing-method-zbp": "កូដ QR ធនាគារប៉ូឡូញ",
-  "billing-field-nip": "លេខពន្ធ (NIP)"
+  "billing-field-nip": "លេខពន្ធ (NIP)",
+  "billing-method-mnb": "កូដ QR ផ្ទេរប្រាក់ភ្លាមៗហុងគ្រី",
+  "billing-method-ips": "កូដ QR IPS (ស៊ែប៊ី)"
 }

@@ -2479,5 +2479,7 @@
   "billing-field-account": "Број на сметка",
   "billing-method-spayd": "QR Platba (Чешка)",
   "billing-method-zbp": "Полски банкарски QR код",
-  "billing-field-nip": "Даночен број (NIP)"
+  "billing-field-nip": "Даночен број (NIP)",
+  "billing-method-mnb": "Унгарски QR код за инстант трансфер",
+  "billing-method-ips": "IPS QR код (Србија)"
 }

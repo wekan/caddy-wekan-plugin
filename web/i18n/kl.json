@@ -2479,5 +2479,7 @@
   "billing-field-account": "Kontup normua",
   "billing-method-spayd": "QR Platba (Tjekkia)",
   "billing-method-zbp": "Polenimi aningaaseriviup QR-kodia",
-  "billing-field-nip": "Akileraarummut normu (NIP)"
+  "billing-field-nip": "Akileraarummut normu (NIP)",
+  "billing-method-mnb": "Ungarnimi nuussinermut sukkasuumut QR-kode",
+  "billing-method-ips": "IPS QR-kode (Serbia)"
 }

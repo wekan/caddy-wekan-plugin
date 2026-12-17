@@ -2479,5 +2479,7 @@
   "billing-field-account": "Αριθμός λογαριασμού",
   "billing-method-spayd": "QR Platba (Τσεχία)",
   "billing-method-zbp": "Πολωνικός τραπεζικός κωδικός QR",
-  "billing-field-nip": "Αριθμός φορολογικού μητρώου (NIP)"
+  "billing-field-nip": "Αριθμός φορολογικού μητρώου (NIP)",
+  "billing-method-mnb": "Ουγγρικός κωδικός QR άμεσης μεταφοράς",
+  "billing-method-ips": "Κωδικός QR IPS (Σερβία)"
 }

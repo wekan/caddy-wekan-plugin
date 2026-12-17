@@ -2479,5 +2479,7 @@
   "billing-field-account": "Laharan'ny kaonty",
   "billing-method-spayd": "QR Platba (Tseky)",
   "billing-method-zbp": "Kaody QR an'ny banky poloney",
-  "billing-field-nip": "Laharana hetra (NIP)"
+  "billing-field-nip": "Laharana hetra (NIP)",
+  "billing-method-mnb": "Kaody QR famindrana avy hatrany hongroà",
+  "billing-method-ips": "Kaody QR IPS (Serbia)"
 }

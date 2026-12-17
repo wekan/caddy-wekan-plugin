@@ -2479,5 +2479,7 @@
   "billing-field-account": "ખાતા નંબર",
   "billing-method-spayd": "QR Platba (ચેકિયા)",
   "billing-method-zbp": "પોલિશ બેંક QR કોડ",
-  "billing-field-nip": "કર નંબર (NIP)"
+  "billing-field-nip": "કર નંબર (NIP)",
+  "billing-method-mnb": "હંગેરિયન ત્વરિત ટ્રાન્સફર QR કોડ",
+  "billing-method-ips": "IPS QR કોડ (સર્બિયા)"
 }

@@ -2479,5 +2479,7 @@
   "billing-field-account": "Fika ʻakauni",
   "billing-method-spayd": "QR Platba (Seki)",
   "billing-method-zbp": "Kouti QR ʻa e pangikē ʻo Polani",
-  "billing-field-nip": "Fika tukuhau (NIP)"
+  "billing-field-nip": "Fika tukuhau (NIP)",
+  "billing-method-mnb": "Kouti QR ʻo e fetuku vave ʻo Hungalia",
+  "billing-method-ips": "Kouti QR IPS (Sēpia)"
 }

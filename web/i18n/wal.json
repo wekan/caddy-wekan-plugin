@@ -2479,5 +2479,7 @@
   "billing-field-account": "Akaawuntiyaa qoodaa",
   "billing-method-spayd": "QR Platba (Cheekiya)",
   "billing-method-zbp": "Poolaandi baankiyaa QR koodiyaa",
-  "billing-field-nip": "Giiraa qoodaa (NIP)"
+  "billing-field-nip": "Giiraa qoodaa (NIP)",
+  "billing-method-mnb": "Hangaariyaa eesuwan sayssiyoogaa QR koodiyaa",
+  "billing-method-ips": "IPS QR koodiyaa (Serbiya)"
 }

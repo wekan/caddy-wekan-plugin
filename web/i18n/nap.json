@@ -2479,5 +2479,7 @@
   "billing-field-account": "Nummero d'o cunto",
   "billing-method-spayd": "QR Platba (Repubbreca Ceca)",
   "billing-method-zbp": "Codece QR bancario pulacco",
-  "billing-field-nip": "Nummero fiscale (NIP)"
+  "billing-field-nip": "Nummero fiscale (NIP)",
+  "billing-method-mnb": "Codece QR ungherese p'o bonifico istantaneo",
+  "billing-method-ips": "Codece QR IPS (Serbia)"
 }

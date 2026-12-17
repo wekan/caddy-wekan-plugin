@@ -2479,5 +2479,7 @@
   "billing-field-account": "ھېسابات نومۇرى",
   "billing-method-spayd": "QR Platba (چېخ)",
   "billing-method-zbp": "پولشا بانكا QR كودى",
-  "billing-field-nip": "باج نومۇرى (NIP)"
+  "billing-field-nip": "باج نومۇرى (NIP)",
+  "billing-method-mnb": "ۋېنگرىيە دەرھال يۆتكەش QR كودى",
+  "billing-method-ips": "IPS QR كودى (سېربىيە)"
 }

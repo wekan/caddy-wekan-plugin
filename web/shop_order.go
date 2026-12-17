@@ -312,10 +312,69 @@ func shopZBP(account, name, nip, amount, id string) string {
 		string(recipient[:min(len(recipient), 20)]), string(title[:min(len(title), 32)]))
 }
 
-func shopRegionalPayment(settings bson.M, currency, amount, id, reference string) (shopInstructions, string) {
+var shopHUAccount = regexp.MustCompile(`^HU[0-9]{26}$`)
+var shopRSAccount = regexp.MustCompile(`^[0-9]{18}$`)
+var shopRSShort = regexp.MustCompile(`^([0-9]{3})-([0-9]{1,13})-([0-9]{2})$`)
+
+func shopMNB(iban, bic, name, amount, due, id string) string {
+	name, valid := shopContactField(name, 70, false)
+	if !valid || name == "" || !shopHUAccount.MatchString(iban) || !validShopIBAN(iban) || !shopBIC.MatchString(bic) || len(due) != 8 {
+		return ""
+	}
+	cents, err := strconv.ParseInt(strings.ReplaceAll(amount, ".", ""), 10, 64)
+	if err != nil || cents < 50 {
+		return ""
+	}
+	whole := cents / 100
+	if cents%100 >= 50 {
+		whole++
+	}
+	return strings.Join([]string{"HCT", "001", "1", bic, name, iban, "HUF" + strconv.FormatInt(whole, 10), due + "235959+1", "", id, "", "", "", "", "", "", ""}, "\n")
+}
+
+func shopIPSAccount(raw string) string {
+	account := strings.ReplaceAll(raw, " ", "")
+	if parts := shopRSShort.FindStringSubmatch(account); parts != nil {
+		account = parts[1] + fmt.Sprintf("%013s", parts[2]) + parts[3]
+	}
+	if !shopRSAccount.MatchString(account) {
+		return ""
+	}
+	return account
+}
+
+func shopIPS(account, name, amount, id, reference string) string {
+	account = shopIPSAccount(account)
+	name, valid := shopContactField(name, 70, false)
+	if account == "" || !valid || name == "" {
+		return ""
+	}
+	clean := strings.NewReplacer("|", " ", "\\", " ")
+	body := "K:PR|V:01|C:1|R:" + account + "|N:" + clean.Replace(name) + "|I:RSD" + strings.ReplaceAll(amount, ".", ",") + "|SF:289"
+	if id != "" {
+		body += "|S:" + clean.Replace(id[:min(len(id), 35)])
+	}
+	if reference != "" {
+		body += "|RO:" + reference[:min(len(reference), 25)]
+	}
+	return body
+}
+
+func shopRegionalPayment(settings bson.M, currency, amount, id, reference string, created time.Time) (shopInstructions, string) {
 	var info shopInstructions
 	var payload string
 	switch currency {
+	case "HUF":
+		_, method := shopMethod(shopPaymentMethods(settings), "mnb")
+		info = shopInstructions{msg("billing-method-mnb"), strOf(method["name"]), normalizeShopBankCode(strOf(method["iban"]))}
+		if terms, ok := shopTerms(settings["paymentTermsDays"], nil); ok {
+			due := created.UTC().Add(time.Hour).AddDate(0, 0, terms.Days).Format("20060102")
+			payload = shopMNB(info.Details, normalizeShopBankCode(strOf(method["bic"])), info.Name, amount, due, id)
+		}
+	case "RSD":
+		_, method := shopMethod(shopPaymentMethods(settings), "ips")
+		info = shopInstructions{msg("billing-method-ips"), strOf(method["name"]), shopIPSAccount(strOf(method["account"]))}
+		payload = shopIPS(info.Details, info.Name, amount, id, reference)
 	case "CZK":
 		_, method := shopMethod(shopPaymentMethods(settings), "spayd")
 		info = shopInstructions{msg("billing-method-spayd"), normalizeShopBankCode(strOf(method["iban"])), normalizeShopBankCode(strOf(method["bic"]))}
@@ -684,7 +743,7 @@ func shopManualInstructions(settings bson.M, lang, currency string) []shopInstru
 	if shopSwissCreditor(swiss, currency) != nil {
 		instructions = append(instructions, shopInstructions{tr(lang, msg("billing-method-swiss-qr")), strOf(swiss["name"]), normalizeShopBankCode(strOf(swiss["iban"]))})
 	}
-	if info, payload := shopRegionalPayment(settings, currency, "1.00", "", ""); payload != "" {
+	if info, payload := shopRegionalPayment(settings, currency, "1.00", "", "", time.Time{}); payload != "" {
 		info.Label = tr(lang, info.Label)
 		instructions = append(instructions, info)
 	}
@@ -1032,7 +1091,7 @@ func (s *Server) saveShopOrder(w http.ResponseWriter, r *http.Request, shop *Boa
 		receipt.SwissReference = qrr
 		card.Description += "QRR: " + receipt.SwissReference + "\n"
 	}
-	if info, payload := shopRegionalPayment(settings, currency, amount, id, reference); amount != "0.00" && amount != "0" && payload != "" {
+	if info, payload := shopRegionalPayment(settings, currency, amount, id, reference, card.CreatedAt); amount != "0.00" && amount != "0" && payload != "" {
 		receipt.RegionalLabel = tr(lang, info.Label)
 		receipt.RegionalImage = shopPaymentImage(payload)
 	}

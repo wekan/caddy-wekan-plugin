@@ -2479,5 +2479,7 @@
   "billing-field-account": "അക്കൗണ്ട് നമ്പർ",
   "billing-method-spayd": "QR Platba (ചെക്കിയ)",
   "billing-method-zbp": "പോളിഷ് ബാങ്ക് QR കോഡ്",
-  "billing-field-nip": "നികുതി നമ്പർ (NIP)"
+  "billing-field-nip": "നികുതി നമ്പർ (NIP)",
+  "billing-method-mnb": "ഹംഗേറിയൻ തൽക്ഷണ കൈമാറ്റ QR കോഡ്",
+  "billing-method-ips": "IPS QR കോഡ് (സെർബിയ)"
 }

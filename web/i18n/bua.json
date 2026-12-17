@@ -2479,5 +2479,7 @@
   "billing-field-account": "Дансын дугаар",
   "billing-method-spayd": "QR Platba (Чехи)",
   "billing-method-zbp": "Польшын банкын QR код",
-  "billing-field-nip": "Татабариин дугаар (NIP)"
+  "billing-field-nip": "Татабариин дугаар (NIP)",
+  "billing-method-mnb": "Венгриин түргэн шэлжүүлгын QR код",
+  "billing-method-ips": "IPS QR код (Серби)"
 }

@@ -2424,5 +2424,7 @@
   "billing-field-account": "Kontonummer",
   "billing-method-spayd": "QR Platba (Tschechien)",
   "billing-method-zbp": "Polnischer Bank-QR-Code",
-  "billing-field-nip": "Steuernummer (NIP)"
+  "billing-field-nip": "Steuernummer (NIP)",
+  "billing-method-mnb": "Ungarischer QR-Code für Sofortüberweisung",
+  "billing-method-ips": "IPS-QR-Code (Serbien)"
 }

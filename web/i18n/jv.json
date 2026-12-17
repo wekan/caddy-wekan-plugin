@@ -2479,5 +2479,7 @@
   "billing-field-account": "Nomer rekening",
   "billing-method-spayd": "QR Platba (Ceko)",
   "billing-method-zbp": "Kode QR bank Polandia",
-  "billing-field-nip": "Nomer pajek (NIP)"
+  "billing-field-nip": "Nomer pajek (NIP)",
+  "billing-method-mnb": "Kode QR transfer langsung Hongaria",
+  "billing-method-ips": "Kode QR IPS (Serbia)"
 }

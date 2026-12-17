@@ -2479,5 +2479,7 @@
   "billing-field-account": "Tilinumero",
   "billing-method-spayd": "QR Platba (Tšekki)",
   "billing-method-zbp": "Puolalainen pankin QR-koodi",
-  "billing-field-nip": "Verotunniste (NIP)"
+  "billing-field-nip": "Verotunniste (NIP)",
+  "billing-method-mnb": "Unkarilainen pikasiirron QR-koodi",
+  "billing-method-ips": "IPS QR-koodi (Serbia)"
 }

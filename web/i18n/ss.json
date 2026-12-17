@@ -2479,5 +2479,7 @@
   "billing-field-account": "Inombolo ye-akhawunti",
   "billing-method-spayd": "Kukhokha nge-QR Platba (iCzechia)",
   "billing-method-zbp": "Ikhodi ye-QR yelibhange lasePoland",
-  "billing-field-nip": "Inombolo yentfela (NIP)"
+  "billing-field-nip": "Inombolo yentfela (NIP)",
+  "billing-method-mnb": "Ikhodi ye-QR yekutfumela masinyane yaseHungary",
+  "billing-method-ips": "Ikhodi ye-QR ye-IPS (iSerbia)"
 }

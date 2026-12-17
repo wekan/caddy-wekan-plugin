@@ -2479,5 +2479,7 @@
   "billing-field-account": "Tilin nomer",
   "billing-method-spayd": "QR Platba (Čehii)",
   "billing-method-zbp": "Pol'šan pankan QR-kod",
-  "billing-field-nip": "Verononomer (NIP)"
+  "billing-field-nip": "Verononomer (NIP)",
+  "billing-method-mnb": "Vengrijan hätken siirdon QR-kod",
+  "billing-method-ips": "IPS QR-kod (Serbii)"
 }

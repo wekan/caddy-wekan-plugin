@@ -2479,5 +2479,7 @@
   "billing-field-account": "Nimewo kont",
   "billing-method-spayd": "QR Platba (Tchekya)",
   "billing-method-zbp": "Kòd QR bank Polonè",
-  "billing-field-nip": "Nimewo taks (NIP)"
+  "billing-field-nip": "Nimewo taks (NIP)",
+  "billing-method-mnb": "Kòd QR transfè imedya Ongwa",
+  "billing-method-ips": "Kòd QR IPS (Sèbi)"
 }

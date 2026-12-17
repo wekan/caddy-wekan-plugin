@@ -2479,5 +2479,7 @@
   "billing-field-account": "ගිණුම් අංකය",
   "billing-method-spayd": "QR Platba (චෙකියාව)",
   "billing-method-zbp": "පෝලන්ත බැංකු QR කේතය",
-  "billing-field-nip": "බදු අංකය (NIP)"
+  "billing-field-nip": "බදු අංකය (NIP)",
+  "billing-method-mnb": "හංගේරියානු ක්ෂණික මාරු QR කේතය",
+  "billing-method-ips": "IPS QR කේතය (සර්බියාව)"
 }

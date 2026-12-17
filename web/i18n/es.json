@@ -2479,5 +2479,7 @@
   "billing-field-account": "Número de cuenta",
   "billing-method-spayd": "QR Platba (Chequia)",
   "billing-method-zbp": "Código QR bancario polaco",
-  "billing-field-nip": "Número fiscal (NIP)"
+  "billing-field-nip": "Número fiscal (NIP)",
+  "billing-method-mnb": "Código QR de transferencia inmediata húngara",
+  "billing-method-ips": "Código QR IPS (Serbia)"
 }

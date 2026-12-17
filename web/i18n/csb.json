@@ -2479,5 +2479,7 @@
   "billing-field-account": "Numer kònta",
   "billing-method-spayd": "QR Platba (Czeskô)",
   "billing-method-zbp": "Pòlsczi bankòwi kòd QR",
-  "billing-field-nip": "Numer pòdatkòwi (NIP)"
+  "billing-field-nip": "Numer pòdatkòwi (NIP)",
+  "billing-method-mnb": "Wãgersczi kòd QR szëbczégò przelewù",
+  "billing-method-ips": "Kòd QR IPS (Serbiô)"
 }

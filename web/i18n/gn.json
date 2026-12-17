@@ -2479,5 +2479,7 @@
   "billing-field-account": "Viru ryru papapy",
   "billing-method-spayd": "QR Platba (Chekia)",
   "billing-method-zbp": "Polonia banco QR ra'ãnga",
-  "billing-field-nip": "Tributo papapy (NIP)"
+  "billing-field-nip": "Tributo papapy (NIP)",
+  "billing-method-mnb": "Hungría ñemondo pya'e QR ra'ãnga",
+  "billing-method-ips": "IPS QR ra'ãnga (Serbia)"
 }

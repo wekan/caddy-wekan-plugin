@@ -2479,5 +2479,7 @@
   "billing-field-account": "Nọmba akaụntụ",
   "billing-method-spayd": "QR Platba (Chekia)",
   "billing-method-zbp": "Koodu QR ụlọ akụ Poland",
-  "billing-field-nip": "Nọmba ụtụ isi (NIP)"
+  "billing-field-nip": "Nọmba ụtụ isi (NIP)",
+  "billing-method-mnb": "Koodu QR mbufe ego ozugbo Hungary",
+  "billing-method-ips": "Koodu QR IPS (Serbia)"
 }

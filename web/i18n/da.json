@@ -2479,5 +2479,7 @@
   "billing-field-account": "Kontonummer",
   "billing-method-spayd": "QR Platba (Tjekkiet)",
   "billing-method-zbp": "Polsk bank-QR-kode",
-  "billing-field-nip": "Skattenummer (NIP)"
+  "billing-field-nip": "Skattenummer (NIP)",
+  "billing-method-mnb": "Ungarsk QR-kode til straksoverførsel",
+  "billing-method-ips": "IPS-QR-kode (Serbien)"
 }

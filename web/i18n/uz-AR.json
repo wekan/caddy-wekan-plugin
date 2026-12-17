@@ -2479,5 +2479,7 @@
   "billing-field-account": "حساب رقمی",
   "billing-method-spayd": "QR Platba (چېخیه)",
   "billing-method-zbp": "پالشه بانک QR-کادی",
-  "billing-field-nip": "سالیق رقمی (NIP)"
+  "billing-field-nip": "سالیق رقمی (NIP)",
+  "billing-method-mnb": "وېنگریه تېزکار اۉتکزمه QR-کادی",
+  "billing-method-ips": "IPS QR-کادی (سېربیه)"
 }

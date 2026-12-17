@@ -2479,5 +2479,7 @@
   "billing-field-account": "Ennamba ya akawunti",
   "billing-method-spayd": "QR Platba (Cekiya)",
   "billing-method-zbp": "Koodi ya QR ya bbanka za Poland",
-  "billing-field-nip": "Ennamba y'omusolo (NIP)"
+  "billing-field-nip": "Ennamba y'omusolo (NIP)",
+  "billing-method-mnb": "Koodi ya QR ey'okusindika ssente amangu eya Hungary",
+  "billing-method-ips": "Koodi ya QR ya IPS (Serbia)"
 }
