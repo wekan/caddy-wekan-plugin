@@ -44,11 +44,11 @@ const (
 )
 
 var thumbnailTypes = map[string]bool{"image/png": true, "image/jpeg": true, "image/pjpeg": true, "image/gif": true,
-	"image/webp": true, "image/bmp": true, "image/vnd.wap.wbmp": true, "image/tiff": true, "image/x-icon": true, "image/x-win-bitmap": true, "image/vnd.microsoft.icon": true, "image/qoi": true, "image/x-qoi": true, "image/farbfeld": true, "image/x-farbfeld": true, "image/x-sun-raster": true, "image/x-sun-rasterfile": true, "image/x-ora-rasf": true, "image/x-xbitmap": true, "image/x-xbm": true,
+	"image/webp": true, "image/bmp": true, "image/vnd.wap.wbmp": true, "image/tiff": true, "image/x-icon": true, "image/x-win-bitmap": true, "image/vnd.microsoft.icon": true, "image/qoi": true, "image/x-qoi": true, "image/sgi": true, "image/x-sgi": true, "image/rgb": true, "image/farbfeld": true, "image/x-farbfeld": true, "image/x-sun-raster": true, "image/x-sun-rasterfile": true, "image/x-ora-rasf": true, "image/x-xbitmap": true, "image/x-xbm": true,
 	"image/x-portable-floatmap": true, "image/x-portable-anymap": true, "image/x-portable-arbitrarymap": true, "image/x-portable-bitmap": true, "image/x-portable-graymap": true, "image/x-portable-pixmap": true, "image/x-tga": true, "image/x-targa": true, "image/x-pcx": true, "image/pcx": true, "image/vnd.zbrush.pcx": true}
 
 var thumbnailExtensions = map[string]bool{"png": true, "jpg": true, "jpeg": true, "jpe": true, "jfif": true, "gif": true,
-	"webp": true, "bmp": true, "wbmp": true, "tif": true, "tiff": true, "ico": true, "cur": true, "qoi": true, "ff": true, "farbfeld": true, "ras": true, "sun": true, "sunras": true, "im1": true, "im8": true, "im24": true, "xbm": true, "pfm": true, "pnm": true, "pam": true, "pbm": true, "pgm": true, "ppm": true, "tga": true, "pcx": true}
+	"webp": true, "bmp": true, "wbmp": true, "tif": true, "tiff": true, "ico": true, "cur": true, "qoi": true, "sgi": true, "rgb": true, "rgba": true, "bw": true, "ff": true, "farbfeld": true, "ras": true, "sun": true, "sunras": true, "im1": true, "im8": true, "im24": true, "xbm": true, "pfm": true, "pnm": true, "pam": true, "pbm": true, "pgm": true, "ppm": true, "tga": true, "pcx": true}
 
 // canThumbnail is WeKan's: a raster type, or a raster extension when there is
 // no type - here only the formats Weddy reads.
@@ -96,6 +96,8 @@ func thumbnailMIME(a *Attachment) string {
 			return "image/x-portable-arbitrarymap"
 		case ".pbm", ".pgm", ".ppm", ".pnm":
 			return "image/x-portable-anymap"
+		case ".sgi", ".rgb", ".rgba", ".bw":
+			return "image/sgi"
 		case ".ff", ".farbfeld":
 			return "image/farbfeld"
 		case ".xbm":
@@ -305,6 +307,8 @@ func renderThumbnail(r io.Reader, formatHint string, preferWebP bool) ([]byte, s
 		src, err = decodeThumbnailIcon(data)
 	} else if bytes.HasPrefix(data, []byte("qoif")) {
 		src, err = decodeThumbnailQOI(data)
+	} else if len(data) >= 2 && binary.BigEndian.Uint16(data) == 474 {
+		src, err = decodeThumbnailSGI(data)
 	} else if bytes.HasPrefix(data, []byte("farbfeld")) {
 		src, err = decodeThumbnailFarbfeld(data)
 	} else if len(data) >= 4 && binary.BigEndian.Uint32(data) == 0x59a66a95 {
