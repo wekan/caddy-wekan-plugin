@@ -2,6 +2,7 @@ package web
 
 import (
 	"context"
+	"regexp"
 	"strings"
 	"testing"
 	"time"
@@ -1770,6 +1771,64 @@ func TestTemplateRegexMixedCompositeRepeats(t *testing.T) {
 		{strings.Repeat("a", 5500) + "!", "^(?<pair>(?<letter>a{1,3}?)a{1,2}){2,1100}!$", "[aaaaa/aaa]"},
 		{strings.Repeat("a", 3000) + "!", "^(?<pair>(?<letter>a{1,3})a{1,2}?){1500,99999}!$", "[aa/a]"},
 		{strings.Repeat("a", 5501) + "!", "^(?<pair>(?<letter>a{1,3})a{1,2}?){2,1100}!$", strings.Repeat("a", 5501) + "!"},
+	} {
+		got, ok := templateRegexReplace(tc.input, tc.pattern, "", "[$<pair>/$<letter>]")
+		if !ok || got != tc.want {
+			t.Errorf("%s: got %.50q (%t)", tc.pattern, got, ok)
+		}
+	}
+}
+
+func TestTemplateRegexIntervalPriority(t *testing.T) {
+	// Compare the large-count algorithm directly with RE2 on small
+	// patterns for which native counted repetition is available.
+	for _, inner := range []string{"", "?"} {
+		for _, outer := range []string{"", "?"} {
+			terms := []compositeTerm{{regexp.MustCompile("[ab]"), 1, 3, inner == "?"}, {regexp.MustCompile("a"), 1, 1, false}}
+			re := regexp.MustCompile("([ab]{1,3}" + inner + "a){1,3}" + outer + "a")
+			checked := 0
+			for bits := 0; bits < 512; bits++ {
+				buf := []byte("aaaaaaaaa")
+				offsets, stops := make([]int, 10), make([]int, 10)
+				for i := range offsets {
+					offsets[i], stops[i] = i, -1
+					if i < len(buf) {
+						if bits&(1<<i) != 0 {
+							buf[i] = 'b'
+						} else {
+							stops[i] = i + 1
+						}
+					}
+				}
+				value := string(buf)
+				got, ok := compositeIntervals(value, offsets, stops, terms, 1, 3, outer == "?", 10000)
+				if !ok {
+					continue
+				}
+				checked++
+				want := re.FindAllStringSubmatchIndex(value, -1)
+				if len(got) != len(want) {
+					t.Fatalf("%s %s: %v vs %v", re, value, got, want)
+				}
+				for _, m := range want {
+					if got[m[0]] != (compositeMatch{m[2], m[3], m[1]}) {
+						t.Fatalf("%s %s: %v vs %v", re, value, got, want)
+					}
+				}
+			}
+			if checked < 256 {
+				t.Fatalf("only %d interval cases checked", checked)
+			}
+		}
+	}
+}
+
+func TestTemplateRegexIntervalCompositeRepeats(t *testing.T) {
+	for _, tc := range []struct{ input, pattern, want string }{
+		{strings.Repeat("a", 3000) + "ba!", "^(?<pair>(?<letter>[ab]{1,3})a){1400,99999}!$", "[ba/b]"},
+		{strings.Repeat("a", 3000) + "!", "^(?<pair>(?<letter>a{1,3})a){1400,1500}a+!$", "[aa/a]"},
+		{strings.Repeat("a", 4500) + "!", "^(?<pair>(?<letter>a{1,3})a){2,1100}a+!$", "[aaaa/aaa]"},
+		{strings.Repeat("a", 3000) + "b!", "^(?<pair>(?<letter>[ab]{1,3})a){1400,99999}!$", strings.Repeat("a", 3000) + "b!"},
 	} {
 		got, ok := templateRegexReplace(tc.input, tc.pattern, "", "[$<pair>/$<letter>]")
 		if !ok || got != tc.want {

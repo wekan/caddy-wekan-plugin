@@ -1066,6 +1066,111 @@ func mixedBlockWidth(n, lo, hi, width, maximum int, terms []compositeTerm) int {
 	return 0
 }
 
+// Each cell describes the counts that can still reach a suffix from
+// this term and scalar. Only merge touching intervals. A gap requires
+// the general matcher because min/max alone would invent a match.
+func compositeIntervals(value string, offsets, stops []int, terms []compositeTerm, lo, hi int, lazy bool, work int) (map[int]compositeMatch, bool) {
+	type interval struct{ low, high int }
+	size := len(offsets)
+	if size > work/(len(terms)+1) {
+		return nil, false
+	}
+	rows := make([][]interval, len(terms)+1)
+	for k := range rows {
+		rows[k] = make([]interval, size)
+	}
+	runs := make([]int, len(terms))
+	// high == 0 denotes an empty set. Store counts plus one.
+	tail := rows[len(terms)]
+	for i := size - 1; i >= 0; i-- {
+		for k := len(terms) - 1; k >= 0; k-- {
+			t := terms[k]
+			if i+1 < size && t.matcher.MatchString(value[offsets[i]:offsets[i+1]]) {
+				runs[k]++
+			} else {
+				runs[k] = 0
+			}
+			var span interval
+			for j := i + t.low; j <= i+min(t.high, runs[k]); j++ {
+				work--
+				if work < 0 {
+					return nil, false
+				}
+				r := rows[k+1][j]
+				if r.high == 0 {
+					continue
+				}
+				if span.high == 0 {
+					span = r
+					continue
+				}
+				if r.low > span.high+1 || span.low > r.high+1 {
+					return nil, false
+				}
+				span = interval{min(span.low, r.low), max(span.high, r.high)}
+			}
+			rows[k][i] = span
+		}
+		r := rows[0][i]
+		if r.high > 0 {
+			tail[i] = interval{r.low + 1, r.high + 1}
+		}
+		if stops[i] >= 0 {
+			if tail[i].low > 2 {
+				return nil, false
+			}
+			tail[i] = interval{1, max(1, tail[i].high)}
+		}
+	}
+	results := make(map[int]compositeMatch)
+	for start := 0; start < size; start++ {
+		if tail[start].high <= lo || tail[start].low > hi+1 {
+			continue
+		}
+		pos, last := start, -1
+		for n := 0; ; n++ {
+			stop := n >= lo && stops[pos] >= 0
+			r := rows[0][pos]
+			if stop && (lazy || n == hi || r.high == 0 || r.low > hi-n) {
+				break
+			}
+			if n >= hi {
+				return nil, false
+			}
+			last = offsets[pos]
+			for k, t := range terms {
+				chosen := -1
+				for j := pos; j < size && j-pos <= t.high; j++ {
+					work--
+					if work < 0 {
+						return nil, false
+					}
+					if j > pos && !t.matcher.MatchString(value[offsets[j-1]:offsets[j]]) {
+						break
+					}
+					r = rows[k+1][j]
+					if j-pos >= t.low && r.high > 0 && r.high >= lo-n && r.low <= hi-n {
+						chosen = j
+						if t.lazy {
+							break
+						}
+					}
+				}
+				if chosen < 0 {
+					return nil, false
+				}
+				pos = chosen
+			}
+		}
+		results[offsets[start]] = compositeMatch{last, offsets[pos], stops[pos]}
+		// Global search resumes after the whole match.
+		for start+1 < size && offsets[start+1] < stops[pos] {
+			start++
+		}
+	}
+	return results, true
+}
+
 // Work backwards over counts. Each term chooses the first feasible
 // endpoint in quantifier order, carrying the final block to the caller.
 func compositeLayers(value string, terms []compositeTerm, lo, hi int, lazy bool, suffix *regexp.Regexp, work int) (map[int]compositeMatch, bool) {
@@ -1189,6 +1294,11 @@ func compositeLayers(value string, terms []compositeTerm, lo, hi int, lazy bool,
 	for _, term := range terms {
 		if term.high >= maxTemplateValue {
 			bounded = false
+		}
+	}
+	if bounded && width > 0 && terms[len(terms)-1].low > 0 && hi > work/size/len(terms) {
+		if matches, ok := compositeIntervals(value, offsets, stops, terms, lo, hi, lazy, work); ok {
+			return matches, true
 		}
 	}
 	first := hi
