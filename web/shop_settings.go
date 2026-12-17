@@ -816,6 +816,7 @@ func (s *Server) shopSettingsPage(w http.ResponseWriter, r *http.Request, u *Use
 			set["defaultPublicBoardView"] = "board-view-swimlanes"
 			set["boardViewSettings.board-view-swimlanes.showOnPublic"] = true
 		}
+		set["shopSettings.updatedBy"] = u.ID
 		result, err := s.db.Collection("boards").UpdateOne(r.Context(), filter, bson.M{"$set": set})
 		if err != nil {
 			http.Error(w, "Could not save Shop settings", http.StatusInternalServerError)

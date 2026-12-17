@@ -26,6 +26,8 @@
       p {{t $.L "billing-net"}} {{.TaxNet}}
       p {{t $.L "billing-vat"}} {{.TaxVAT}}
     p {{t $.L "billing-total"}} {{.Total}}
+    if .InvoiceNumber
+      p {{t $.L "billing-invoice"}} {{.InvoiceNumber}}
     if .Reference
       p {{t $.L "billing-reference"}} {{.Reference}}
     if .Payment

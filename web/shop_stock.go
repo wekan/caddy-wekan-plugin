@@ -52,13 +52,14 @@ var errShopChanged = errors.New("shop inventory changed")
 // Keep the receipt insertion and every inventory write in one transaction.
 // The driver retries write conflicts with a fresh snapshot. Never reuse
 // stock or field values from a previous attempt.
-func (s *Server) insertShopOrder(ctx context.Context, board string, settings bson.M, lines []shopCartLine, order any) error {
+func (s *Server) insertShopOrder(ctx context.Context, board string, settings bson.M, lines []shopCartLine, order any, invoice bson.M) error {
 	cards := s.db.Collection("cards")
 	tracked := false
 	for _, line := range lines {
 		tracked = tracked || line.StockTracked
 	}
-	if !tracked || settings["decrementStock"] == false {
+	decrement := tracked && settings["decrementStock"] != false
+	if !decrement && invoice == nil {
 		_, err := cards.InsertOne(ctx, order)
 		return err
 	}
@@ -79,6 +80,14 @@ func (s *Server) insertShopOrder(ctx context.Context, board string, settings bso
 		}
 		if !reflect.DeepEqual(asM(current["shopSettings"]), settings) || !shopOrderDestinationAvailable(tx, s, board, settings) {
 			return nil, errShopChanged
+		}
+		if invoice != nil {
+			if _, err := s.db.Collection("billingInvoices").InsertOne(tx, invoice); err != nil {
+				return nil, err
+			}
+		}
+		if !decrement {
+			return cards.InsertOne(tx, order)
 		}
 		stockID := strOf(settings["stockFieldId"])
 		for _, id := range []string{stockID, strOf(settings["priceFieldId"])} {

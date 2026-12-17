@@ -259,6 +259,34 @@ func TestShopDanishLine(t *testing.T) {
 	}
 }
 
+func TestShopBillingEnabled(t *testing.T) {
+	setting := bson.M{"featureApprovalRequired": true}
+	user := bson.M{"teams": bson.A{bson.M{"teamId": "team"}}}
+	if shopBillingEnabled(setting, user) {
+		t.Fatal("unapproved billing")
+	}
+	setting["featureKnownKeys"] = bson.A{"billing"}
+	if !shopBillingEnabled(setting, user) {
+		t.Fatal("known billing")
+	}
+	setting["featureStates"] = bson.M{"billing": false}
+	if shopBillingEnabled(setting, user) {
+		t.Fatal("disabled billing")
+	}
+	user["featurePreview"] = true
+	if !shopBillingEnabled(setting, user) {
+		t.Fatal("pilot")
+	}
+	setting["featureProfiles"] = bson.A{bson.M{"_id": "teamProfile", "teamIds": bson.A{"team"}, "hidden": bson.A{"billing"}}, bson.M{"_id": "own"}}
+	if shopBillingEnabled(setting, user) {
+		t.Fatal("hidden by team profile")
+	}
+	user["featureProfileId"] = "own"
+	if !shopBillingEnabled(setting, user) {
+		t.Fatal("explicit profile must win")
+	}
+}
+
 func TestShopInvoiceLines(t *testing.T) {
 	lines := []shopOrderLine{{Title: "Tea", SKU: "T", Quantity: 2, LineMinor: 4000000000000000}, {Quantity: 1, LineMinor: 4000000000000000}}
 	got := shopInvoiceLines(lines, 7000000000000001)

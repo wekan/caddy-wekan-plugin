@@ -33,7 +33,7 @@ func TestShopTransactions(t *testing.T) {
 		lines = append(lines, shopCartLine{ID: id, listID: "sale", Title: "shirt", Quantity: quantity, StockTracked: true, fields: plain(fields)})
 	}
 	order := func(id string) error {
-		return w.s.insertShopOrder(ctx, board, settings, lines, bson.M{"_id": id, "boardId": board, "listId": list})
+		return w.s.insertShopOrder(ctx, board, settings, lines, bson.M{"_id": id, "boardId": board, "listId": list}, nil)
 	}
 	check := func(count int64) {
 		t.Helper()

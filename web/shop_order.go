@@ -945,17 +945,20 @@ func shopInvoiceLines(lines []shopOrderLine, net int64) []bson.M {
 }
 
 type shopOrderRecord struct {
-	InvoiceLines []bson.M         `bson:"invoiceLines"`
-	VATPercent   float64          `bson:"vatPercent"`
-	Billing      shopOrderBilling `bson:"billing,omitempty"`
-	Currency     string           `bson:"currency"`
-	NetMinor     int64            `bson:"netMinor"`
-	VATMinor     int64            `bson:"vatMinor"`
-	TotalMinor   int64            `bson:"totalMinor"`
-	Lines        []shopOrderLine  `bson:"lines"`
+	InvoiceID     string           `bson:"invoiceId,omitempty"`
+	InvoiceNumber string           `bson:"invoiceNumber,omitempty"`
+	InvoiceLines  []bson.M         `bson:"invoiceLines"`
+	VATPercent    float64          `bson:"vatPercent"`
+	Billing       shopOrderBilling `bson:"billing,omitempty"`
+	Currency      string           `bson:"currency"`
+	NetMinor      int64            `bson:"netMinor"`
+	VATMinor      int64            `bson:"vatMinor"`
+	TotalMinor    int64            `bson:"totalMinor"`
+	Lines         []shopOrderLine  `bson:"lines"`
 }
 
 type shopReceipt struct {
+	InvoiceNumber                                                              string
 	Wallets                                                                    []shopWallet
 	ReverseCharge                                                              bool
 	Terms                                                                      *shopPaymentTerms
@@ -1009,7 +1012,7 @@ func shopSubmissionDigest(r *http.Request, u *User) string {
 func (s *Server) showShopReceipt(w http.ResponseWriter, r *http.Request, shop *Board, u *User, id string, receipt shopReceipt) {
 	lang := languageOf(r, u).Tag
 	message := strings.ReplaceAll(tr(lang, msg("shop-order-placed")), "__number__", id)
-	if receipt.Terms != nil || len(receipt.IssuerContact) > 0 || receipt.Footer != "" || receipt.IssuerAddress != "" || receipt.IssuerBusinessID != "" || receipt.IssuerVATID != "" || receipt.Issuer != "" || receipt.Net != "" || receipt.Payment != "" || receipt.PayPal != "" || receipt.Reference != "" || len(receipt.Instructions) > 0 {
+	if receipt.InvoiceNumber != "" || receipt.Terms != nil || len(receipt.IssuerContact) > 0 || receipt.Footer != "" || receipt.IssuerAddress != "" || receipt.IssuerBusinessID != "" || receipt.IssuerVATID != "" || receipt.Issuer != "" || receipt.Net != "" || receipt.Payment != "" || receipt.PayPal != "" || receipt.Reference != "" || len(receipt.Instructions) > 0 {
 		amount, currency, _ := strings.Cut(receipt.Total, " ")
 		var wallets []map[string]any
 		for _, wallet := range receipt.Wallets {
@@ -1024,7 +1027,7 @@ func (s *Server) showShopReceipt(w http.ResponseWriter, r *http.Request, shop *B
 		s.render(w, r, "shop_order", http.StatusCreated, map[string]any{
 			"PaymentImage": shopPaymentImage(receipt.Payment), "PayPalImage": shopPaymentImage(receipt.PayPal),
 			"Title": shop.Title, "User": u, "Total": receipt.Total, "Payment": receipt.Payment, "PaymentLabel": receipt.PaymentLabel, "ReverseCharge": receipt.ReverseCharge, "TaxNet": receipt.Net, "TaxVAT": receipt.VAT,
-			"Terms": receipt.Terms, "IssuerContact": receipt.IssuerContact, "Issuer": receipt.Issuer, "IssuerBusinessID": receipt.IssuerBusinessID, "IssuerVATID": receipt.IssuerVATID, "IssuerAddress": receipt.IssuerAddress, "Footer": receipt.Footer, "Reference": receipt.Reference, "Instructions": receipt.Instructions, "PayPal": receipt.PayPal,
+			"InvoiceNumber": receipt.InvoiceNumber, "Terms": receipt.Terms, "IssuerContact": receipt.IssuerContact, "Issuer": receipt.Issuer, "IssuerBusinessID": receipt.IssuerBusinessID, "IssuerVATID": receipt.IssuerVATID, "IssuerAddress": receipt.IssuerAddress, "Footer": receipt.Footer, "Reference": receipt.Reference, "Instructions": receipt.Instructions, "PayPal": receipt.PayPal,
 			"Wallets": wallets, "UPI": upi, "UPIImage": shopPaymentImage(string(upi)), "SwissReference": receipt.SwissReference, "SwissImage": receipt.SwissImage, "FinnishCode": receipt.FinnishCode, "FinnishImage": receipt.FinnishImage, "RegionalLabel": receipt.RegionalLabel, "RegionalImage": receipt.RegionalImage, "PixImage": receipt.PixImage, "SwishImage": receipt.SwishImage, "SEPAImage": receipt.SEPAImage, "Message": message, "Shop": shopLocation(shop, "", ""),
 		})
 		return
@@ -1272,6 +1275,17 @@ func (s *Server) saveShopOrder(w http.ResponseWriter, r *http.Request, shop *Boa
 		record.Lines = append(record.Lines, savedLine)
 	}
 	record.InvoiceLines = shopInvoiceLines(record.Lines, record.NetMinor)
+	invoice, err := s.shopInvoice(ctx, shop.ID, boardID, strOf(settings["updatedBy"]), id, name, record)
+	if err != nil {
+		http.Error(w, "Order unavailable", http.StatusConflict)
+		return
+	}
+	if invoice != nil {
+		record.InvoiceID = strOf(invoice["_id"])
+		record.InvoiceNumber = strOf(invoice["number"])
+		receipt.InvoiceNumber = record.InvoiceNumber
+		card.Description += tr(lang, msg("billing-invoice")) + ": " + record.InvoiceNumber + "\n"
+	}
 	order := struct {
 		Card      `bson:",inline"`
 		Reference string          `bson:"shopPaymentReference"`
@@ -1279,7 +1293,7 @@ func (s *Server) saveShopOrder(w http.ResponseWriter, r *http.Request, shop *Boa
 		Digest    string          `bson:"shopSubmissionDigest"`
 		Order     shopOrderRecord `bson:"shopOrder"`
 	}{card, reference, receipt, shopSubmissionDigest(r, u), record}
-	err = s.insertShopOrder(ctx, shop.ID, settings, lines, order)
+	err = s.insertShopOrder(ctx, shop.ID, settings, lines, order, invoice)
 	if errors.Is(err, errShopChanged) || errors.Is(err, mongo.ErrNoDocuments) {
 		http.Error(w, "Order unavailable", http.StatusConflict)
 		return
@@ -1307,6 +1321,9 @@ func (s *Server) saveShopOrder(w http.ResponseWriter, r *http.Request, shop *Boa
 		fmt.Fprintln(&message, strings.ReplaceAll(tr(lang, msg("shop-order-placed")), "__number__", id))
 		for _, line := range lines {
 			fmt.Fprintf(&message, "%s × %d — %s\n", line.Title, line.Quantity, line.Total)
+		}
+		if receipt.InvoiceNumber != "" {
+			fmt.Fprintln(&message, tr(lang, msg("billing-invoice")), receipt.InvoiceNumber)
 		}
 		if receipt.Issuer != "" {
 			fmt.Fprintln(&message, tr(lang, msg("billing-issuer"))+":", receipt.Issuer)
