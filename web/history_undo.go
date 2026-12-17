@@ -285,10 +285,10 @@ func (s *Server) currentHistoryContent(ctx context.Context, row map[string]any) 
 // replayHistoryRow applies card people changes with the same permissions as
 // the picker. Undo and redo also pin the expected list in the update selector.
 func (s *Server) replayHistoryRow(ctx context.Context, u *User, row map[string]any, direction string) (bool, error) {
-	// Older deadline rows omit the empty side. Normalize a copy so the
+	// Older checklist field rows omit the empty side. Normalize a copy so the
 	// original signed entry stays intact for checkpoints and retries.
 	if direction != "restore" && (row["entityType"] == "checklist" || row["entityType"] == "checklistItem") &&
-		row["group"] == "checklists" && docString(historyViewContent(row), "field") == "dueAt" {
+		row["group"] == "checklists" {
 		side := ""
 		if row["changeType"] == "added" {
 			side = "previousContent"
@@ -296,8 +296,23 @@ func (s *Server) replayHistoryRow(ctx context.Context, u *User, row map[string]a
 			side = "newContent"
 		}
 		if side != "" && row[side] == nil {
-			row = maps.Clone(row)
-			row[side] = map[string]any{"field": "dueAt", "value": nil}
+			field := docString(historyViewContent(row), "field")
+			var value any
+			supported := true
+			switch field {
+			case "dueAt", "assigneeId":
+				value = nil
+			case "resetInterval":
+				value = "none"
+			case "isFinished", "hideCheckedChecklistItems", "hideAllChecklistItems", "showChecklistAtMinicard":
+				value = false
+			default:
+				supported = false
+			}
+			if supported && historyGroupFor(docString(row, "entityType"), field) == "checklists" {
+				row = maps.Clone(row)
+				row[side] = map[string]any{"field": field, "value": value}
+			}
 		}
 	}
 	if docString(row, "entityType") == "card" && docString(row, "group") == "position" {
@@ -877,7 +892,11 @@ func (s *Server) applyHistoryRow(ctx context.Context, row map[string]any, direct
 				if snapshot["field"] != field || !validChecklistResetInterval(expected) {
 					return false
 				}
-				filter[field] = eq(expected)
+				if expected == "none" {
+					filter[field] = bson.M{"$in": bson.A{nil, "none"}}
+				} else {
+					filter[field] = eq(expected)
+				}
 			}
 		}
 		if (coll == "checklists" || coll == "checklistItems") &&
