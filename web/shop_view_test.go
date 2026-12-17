@@ -159,6 +159,15 @@ func TestShopSEPAPayload(t *testing.T) {
 	}
 }
 
+func TestShopSwissReference(t *testing.T) {
+	if shopQRRDigit("21000000000313947143000901") != 7 {
+		t.Fatal("Swiss QR reference check digit")
+	}
+	if shopSwissReference("bad") != "" {
+		t.Fatal("invalid order ID")
+	}
+}
+
 func TestShopFinnishCode(t *testing.T) {
 	const iban = "FI7944052020036082"
 	if got := shopFinnishCode(iban, "4883.15", "868516259619897", "fi"); got != "479440520200360820048831500000000868516259619897000000" {

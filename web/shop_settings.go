@@ -533,7 +533,7 @@ func (s *Server) shopSettingsPage(w http.ResponseWriter, r *http.Request, u *Use
 				method[field.Key] = value
 				remove = remove && value == ""
 			}
-			if !remove && shopSwissPayload(method, "CHF", "1.00", "", "") == "" {
+			if !remove && shopSwissCreditor(method, "CHF") == nil {
 				http.Error(w, "Invalid Swiss payment details", http.StatusBadRequest)
 				return
 			}
