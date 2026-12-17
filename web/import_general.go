@@ -898,7 +898,7 @@ func (g *generalImport) cards(b *Board, tasks []any, columns []string, doc any) 
 				if !it.DueAt.IsZero() {
 					row["dueAt"] = it.DueAt
 				}
-				if id := g.members[it.Assignee]; (g.source == "openproject" || g.source == "jira") && id != "" {
+				if id := g.members[it.Assignee]; (g.source == "openproject" || g.source == "jira" || g.source == "todotxt") && id != "" {
 					row["assigneeId"] = id
 				}
 				_, _ = s.db.Collection("checklistItems").InsertOne(ctx, row)

@@ -82,6 +82,7 @@ func parseTodoTxt(text string) (jsObject, error) {
 		var releaseNames, assigned, notes []string
 		var checks []any
 		var check jsObject
+		itemIndex := -1
 		var title []string
 		for _, w := range words {
 			if m := todoProject.FindStringSubmatch(w); m != nil {
@@ -90,13 +91,29 @@ func parseTodoTxt(text string) (jsObject, error) {
 				tags = append(tags, "@"+unspace(m[1]))
 			} else if m := todoPair.FindStringSubmatch(w); m != nil && (m[1] == "wekan-checklist" || (check != nil && (m[1] == "wekan-open" || m[1] == "wekan-done"))) {
 				caption := jsTrim(todoSprintUnescape.Replace(todoFieldUnescape.Replace(unspace(m[2]))))
+				itemIndex = -1
 				if m[1] == "wekan-checklist" {
 					check = jsObject{{"title", caption}, {"items", []any{}}}
 					checks = append(checks, check)
 				} else if caption != "" {
 					items := jsGet(check, "items").([]any)
+					itemIndex = len(items)
 					check.set("items", append(items, jsObject{{"title", caption}, {"done", m[1] == "wekan-done"}}))
 				}
+			} else if m := todoPair.FindStringSubmatch(w); itemIndex >= 0 && m != nil && (m[1] == "wekan-item-due" || m[1] == "wekan-item-assignee") {
+				items := jsGet(check, "items").([]any)
+				item := items[itemIndex].(jsObject)
+				value := jsTrim(todoSprintUnescape.Replace(todoFieldUnescape.Replace(unspace(m[2]))))
+				if m[1] == "wekan-item-due" {
+					if _, valid := importedDate(value); valid {
+						item.set("due", value)
+					} else {
+						unsupported = append(unsupported, importUnsupportedObj("/"+strconv.Itoa(n)+"/wekan-item-due", "Invalid checklist item deadline"))
+					}
+				} else {
+					item.set("assignee", value)
+				}
+				items[itemIndex] = item
 			} else if m := todoPair.FindStringSubmatch(w); m != nil && (m[1] == "wekan-description" || (m[1] == "wekan-field" && strings.Contains(m[2], "%3A"))) {
 				note := todoFieldUnescape.Replace(unspace(m[2]))
 				notes = append(notes, todoSprintUnescape.Replace(note))

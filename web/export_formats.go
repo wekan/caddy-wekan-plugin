@@ -495,7 +495,8 @@ func (s *Server) collectExternal(ctx context.Context, b *Board, u *User, format 
 			}
 		}
 	}
-	if (format == "openproject" || format == "jira") && want.has("people") {
+	itemDetails := format == "openproject" || format == "jira" || format == "todotxt"
+	if itemDetails && want.has("people") {
 		for _, item := range items {
 			addUser(item["assigneeId"])
 		}
@@ -743,11 +744,11 @@ func (s *Server) collectExternal(ctx context.Context, b *Board, u *User, format 
 			for _, i := range items {
 				if strOf(i["checklistId"]) == strOf(cl["_id"]) {
 					due := ""
-					if (format == "openproject" || format == "jira") && want.has("dates") {
+					if itemDetails && want.has("dates") {
 						due = isoDate(i["dueAt"])
 					}
 					assignee := ""
-					if (format == "openproject" || format == "jira") && want.has("people") {
+					if itemDetails && want.has("people") {
 						assignee = username[strOf(i["assigneeId"])]
 					}
 					x.Items = append(x.Items, extChecklistItem{Title: strOf(i["title"]), Done: i["isFinished"] == true, Due: due, Assignee: assignee})
@@ -1268,6 +1269,12 @@ func formatTodoTxt(d extBoard, want exportWant) string {
 						key = "wekan-done:"
 					}
 					tail = append(tail, key+noteValue(item.Title))
+					if want["dates"] && item.Due != "" {
+						tail = append(tail, "wekan-item-due:"+noteValue(item.Due))
+					}
+					if want["people"] && item.Assignee != "" {
+						tail = append(tail, "wekan-item-assignee:"+noteValue(item.Assignee))
+					}
 				}
 			}
 		}
