@@ -80,7 +80,7 @@ func parseTodoTxt(text string) (jsObject, error) {
 		tags := []any{}
 		meta := map[string]string{}
 		var releaseNames, assigned, notes []string
-		var checks []any
+		var checks, comments []any
 		var check jsObject
 		itemIndex := -1
 		var title []string
@@ -89,6 +89,24 @@ func parseTodoTxt(text string) (jsObject, error) {
 				tags = append(tags, unspace(m[1]))
 			} else if m := todoContext.FindStringSubmatch(w); m != nil {
 				tags = append(tags, "@"+unspace(m[1]))
+			} else if m := todoPair.FindStringSubmatch(w); m != nil && (m[1] == "wekan-comment" || (len(comments) > 0 && (m[1] == "wekan-reply" || m[1] == "wekan-author" || m[1] == "wekan-posted"))) {
+				value := jsTrim(todoSprintUnescape.Replace(todoFieldUnescape.Replace(unspace(m[2]))))
+				if m[1] == "wekan-comment" {
+					if value != "" {
+						comments = append(comments, jsObject{{"ref", strconv.Itoa(len(comments) + 1)}, {"text", value}})
+					}
+					continue
+				}
+				comment := comments[len(comments)-1].(jsObject)
+				switch m[1] {
+				case "wekan-reply":
+					comment.set("reply_to", value)
+				case "wekan-author":
+					comment.set("author", value)
+				case "wekan-posted":
+					comment.set("date", value)
+				}
+				comments[len(comments)-1] = comment
 			} else if m := todoPair.FindStringSubmatch(w); m != nil && (m[1] == "wekan-checklist" || (check != nil && (m[1] == "wekan-open" || m[1] == "wekan-done"))) {
 				caption := jsTrim(todoSprintUnescape.Replace(todoFieldUnescape.Replace(unspace(m[2]))))
 				itemIndex = -1
@@ -155,6 +173,9 @@ func parseTodoTxt(text string) (jsObject, error) {
 		}
 		t.set("title", name)
 		t.set("description", strings.Join(notes, "\n"))
+		if len(comments) > 0 {
+			t.set("comments", comments)
+		}
 		if len(checks) > 0 {
 			t.set("checklists", checks)
 			t.set("keep_empty_checklists", true)

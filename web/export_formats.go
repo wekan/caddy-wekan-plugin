@@ -1260,6 +1260,30 @@ func formatTodoTxt(d extBoard, want exportWant) string {
 		if want["description"] && i.Description != "" {
 			tail = append(tail, "wekan-description:"+noteValue(i.Description))
 		}
+		if want["comments"] {
+			// Number comments within each card so replies need no database IDs.
+			refs := map[string]int{}
+			for _, cm := range i.Comments {
+				if jsTrim(cm.Text) != "" && cm.ID != "" {
+					refs[cm.ID] = len(refs) + 1
+				}
+			}
+			for _, cm := range i.Comments {
+				if jsTrim(cm.Text) == "" {
+					continue
+				}
+				tail = append(tail, "wekan-comment:"+noteValue(cm.Text))
+				if parent := refs[cm.ParentID]; parent > 0 && cm.ParentID != cm.ID {
+					tail = append(tail, "wekan-reply:"+strconv.Itoa(parent))
+				}
+				if want["people"] && cm.Author != "" {
+					tail = append(tail, "wekan-author:"+noteValue(cm.Author))
+				}
+				if want["dates"] && cm.Date != "" {
+					tail = append(tail, "wekan-posted:"+noteValue(cm.Date))
+				}
+			}
+		}
 		if want["checklists"] {
 			for _, check := range i.Checklists {
 				tail = append(tail, "wekan-checklist:"+noteValue(check.Title))
