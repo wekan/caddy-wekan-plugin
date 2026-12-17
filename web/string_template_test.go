@@ -1499,6 +1499,23 @@ func TestTemplateRegexDelimitedRuns(t *testing.T) {
 	}
 }
 
+func TestTemplateRegexBareRuns(t *testing.T) {
+	for _, tc := range []struct{ input, pattern, want string }{
+		{"xaaaaazaaaaaa", "(?<last>a{2,4}){1,99999}", "x[aaaa]az[aa]"},
+		{"xaaaaazaaa", "(?<last>a{2,4}){2,99999}", "x[aa]zaaa"},
+		{"zaaaaaaa", "(?<last>a{2,4}){1,99999}?", "z[aaaa][aaa]"},
+		{"zaaaaaaa", "(?<last>a{2,4}?){1,99999}", "z[aa]a"},
+		{"zaaaaaaa", "(?<last>a{2,4}?){1,99999}?", "z[aa][aa][aa]a"},
+		{"zaa", "(?<last>a{2,4}){0,99999}", "[]z[aa][]"},
+		{"zaaaaa", "(?<last>a{2,4}){10001,99999}", "zaaaaa"},
+	} {
+		got, ok := templateRegexReplace(tc.input, tc.pattern, "g", "[$<last>]")
+		if !ok || got != tc.want {
+			t.Errorf("%s: got %.50q (%t)", tc.pattern, got, ok)
+		}
+	}
+}
+
 func TestTemplateRegexFiniteBranchSearch(t *testing.T) {
 	for _, tc := range []struct{ input, pattern, want string }{
 		{strings.Repeat("a", 3602) + "!", "(?:(?:(?<left>a{2})|(?<right>a{3}))??){1100,1200}?!$", "aa[/aaa]"},

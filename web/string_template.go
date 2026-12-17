@@ -996,10 +996,10 @@ func expandTemplateLineBreaks(pattern, lineBreak string) string {
 	return out.String()
 }
 
-func templateDelimitedRun(value, pattern, prefix, repl string, global bool) (string, bool) {
+func templateRepeatedRun(value, pattern, prefix, repl string, global bool) (string, bool) {
 	start, body, end := templateRepeatEnvelope(pattern)
 	group := boundedTemplateGroup.FindStringSubmatch(body)
-	if (start != "^" && start != "") || end == "" || strings.HasSuffix(end, `\z`) || strings.Contains(prefix, "m") || group == nil || group[1] == "?:" || group[4] == "," {
+	if (start != "^" && start != "") || strings.HasSuffix(end, `\z`) || strings.Contains(prefix, "m") || group == nil || group[1] == "?:" || group[4] == "," {
 		return "", false
 	}
 	run, err := syntax.Parse(prefix+group[2], syntax.Perl)
@@ -1027,7 +1027,7 @@ func templateDelimitedRun(value, pattern, prefix, repl string, global bool) (str
 	anchored := strings.HasSuffix(end, "$")
 	suffix := strings.TrimSuffix(end, "$")
 	valid, err := regexp.Compile("^(?:" + unit.String() + ")$")
-	if err != nil || (!anchored && valid.MatchString(suffix[:1])) {
+	if err != nil || (!anchored && suffix != "" && valid.MatchString(suffix[:1])) {
 		return "", false
 	}
 	// A non-overlapping delimiter or end anchor fixes the run length.
@@ -1055,6 +1055,26 @@ func templateDelimitedRun(value, pattern, prefix, repl string, global bool) (str
 			continue
 		}
 		j := stops[i]
+		if end == "" {
+			// Reserve minimum widths for required iterations. Optional
+			// iterations leave any tail shorter than one unit untouched.
+			if (j-i)/run.Min < lo {
+				continue
+			}
+			count := hi
+			if group[6] == "?" {
+				count = lo
+			}
+			if run.Flags&syntax.NonGreedy != 0 {
+				j = i + min(count, (j-i)/run.Min)*run.Min
+			} else {
+				n := int(min(int64(j-i), int64(count)*int64(run.Max)))
+				if n/run.Max >= lo && n%run.Max < run.Min {
+					n -= n % run.Max
+				}
+				j = i + n
+			}
+		}
 		if anchored {
 			j = len(offsets) - 1 - len(suffix)
 		}
@@ -1485,7 +1505,7 @@ func templateRegexReplace(value, pattern, flags, repl string) (string, bool) {
 	var capture []string
 	re, err := regexp.Compile(prefix + expandTemplateLineBreaks(pattern, lineBreak))
 	if err != nil {
-		if result, ok := templateDelimitedRun(value, pattern, prefix, repl, global); ok {
+		if result, ok := templateRepeatedRun(value, pattern, prefix, repl, global); ok {
 			return result, true
 		}
 		if result, ok := templateFiniteBranches(value, pattern, prefix, repl, global); ok {
