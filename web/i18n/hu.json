@@ -2456,5 +2456,7 @@
   "archive-board-confirm": "Biztosan archiválni szeretnéd ezt a táblát?",
   "duplicate-board": "Tábla duplikálása",
   "select-none": "Kijelölés megszüntetése",
-  "billing-business-id": "Cégjegyzékszám"
+  "billing-business-id": "Cégjegyzékszám",
+  "billing-country": "Ország (két betű)",
+  "billing-website": "Weboldal"
 }

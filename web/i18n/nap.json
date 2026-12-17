@@ -2451,5 +2451,7 @@
   "archive-board-confirm": "Sei sicuro 'e vulé spustà chesta tavula dint'a ll'archivio?",
   "duplicate-board": "Duplica tavula",
   "select-none": "Nun selezionà nulla",
-  "billing-business-id": "Codece 'e ll'impresa"
+  "billing-business-id": "Codece 'e ll'impresa",
+  "billing-country": "Paese (doje lettere)",
+  "billing-website": "Sito web"
 }

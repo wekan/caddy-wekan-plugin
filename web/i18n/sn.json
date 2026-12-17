@@ -2451,5 +2451,7 @@
   "archive-board-confirm": "Une chokwadi here kuti unoda kuendesa bhodhi iri kudura?",
   "duplicate-board": "Kopa bhodhi",
   "select-none": "Usasarudza chinhu",
-  "billing-business-id": "Nhamba yebhizinesi"
+  "billing-business-id": "Nhamba yebhizinesi",
+  "billing-country": "Nyika (mavara maviri)",
+  "billing-website": "Webhusaiti"
 }

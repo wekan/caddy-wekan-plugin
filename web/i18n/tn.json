@@ -2451,5 +2451,7 @@
   "archive-board-confirm": "A o netefatsa gore o batla go isa boto eno kwa polokelong?",
   "duplicate-board": "Kopolola Boto",
   "select-none": "Se tlhophe sepe",
-  "billing-business-id": "Nomoro ya kwadiso ya kgwebo"
+  "billing-business-id": "Nomoro ya kwadiso ya kgwebo",
+  "billing-country": "Naga (ditlhaka di le pedi)",
+  "billing-website": "Webosaete"
 }

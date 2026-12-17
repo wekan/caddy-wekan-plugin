@@ -2451,5 +2451,7 @@
   "archive-board-confirm": "Ṣe o da ọ loju pe o fẹ lati ṣafipamọ igbimọ yii bi?",
   "duplicate-board": "Pidánpidán Board",
   "select-none": "Má yan èyíkéyìí",
-  "billing-business-id": "Nọmba ìdánimọ̀ iṣẹ́ òwò"
+  "billing-business-id": "Nọmba ìdánimọ̀ iṣẹ́ òwò",
+  "billing-country": "Orílẹ̀-èdè (lẹ́tà méjì)",
+  "billing-website": "Ojú òpó wẹ́ẹ̀bù"
 }

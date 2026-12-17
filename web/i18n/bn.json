@@ -2451,5 +2451,7 @@
   "archive-board-confirm": "আপনি কি নিশ্চিত যে এই বোর্ড সংরক্ষণাগারে নিতে চান?",
   "duplicate-board": "বোর্ডের অনুলিপি তৈরি করুন",
   "select-none": "কোনোটিই নির্বাচন করবেন না",
-  "billing-business-id": "ব্যবসা নিবন্ধন নম্বর"
+  "billing-business-id": "ব্যবসা নিবন্ধন নম্বর",
+  "billing-country": "দেশ (দুই অক্ষর)",
+  "billing-website": "ওয়েবসাইট"
 }

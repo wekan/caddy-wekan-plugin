@@ -2367,5 +2367,7 @@
   "duplicate-board": "Tauler duplicat",
   "select-none": "No en selecciones cap",
   "board-view-group-scrum": "Scrum",
-  "billing-business-id": "NIF de l'empresa"
+  "billing-business-id": "NIF de l'empresa",
+  "billing-country": "País (dues lletres)",
+  "billing-website": "Lloc web"
 }

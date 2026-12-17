@@ -2451,5 +2451,7 @@
   "archive-board-confirm": "Uremeza ko ushaka kujana iki capa mu bubiko?",
   "duplicate-board": "Gira ikopi y'icapa",
   "select-none": "Ntuhitemwo na kimwe",
-  "billing-business-id": "Inomero y'ishirahamwe"
+  "billing-business-id": "Inomero y'ishirahamwe",
+  "billing-country": "Igihugu (indome zibiri)",
+  "billing-website": "Urubuga"
 }

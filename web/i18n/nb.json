@@ -2451,5 +2451,7 @@
   "archive-board-confirm": "Er du sikker på at du vil arkivere denne tavlen?",
   "duplicate-board": "Dupliser tavle",
   "select-none": "Velg ingen",
-  "billing-business-id": "Organisasjonsnummer"
+  "billing-business-id": "Organisasjonsnummer",
+  "billing-country": "Land (to bokstaver)",
+  "billing-website": "Nettsted"
 }

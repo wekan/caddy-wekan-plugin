@@ -2451,5 +2451,7 @@
   "archive-board-confirm": "Ies sëgur de vulëi sposté chësta tofl tl archif?",
   "duplicate-board": "Dopié la tofl",
   "select-none": "Ne cernì nia",
-  "billing-business-id": "Numer dla firma"
+  "billing-business-id": "Numer dla firma",
+  "billing-country": "Paisc (doi letres)",
+  "billing-website": "Sit web"
 }

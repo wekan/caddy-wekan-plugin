@@ -2451,5 +2451,7 @@
   "archive-board-confirm": "¿Chiqaqtachu kay pirqata waqaychanaman apayta munanki?",
   "duplicate-board": "Pirqata iskaychay",
   "select-none": "Mana imatapas akllay",
-  "billing-business-id": "Llamkana wasip yupaynin"
+  "billing-business-id": "Llamkana wasip yupaynin",
+  "billing-country": "Suyu (iskay qillqa)",
+  "billing-website": "Web k'iti"
 }

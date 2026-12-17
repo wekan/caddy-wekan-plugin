@@ -2451,5 +2451,7 @@
   "archive-board-confirm": "Sei sicuro di voler spostare questa bacheca nell'archivio?",
   "duplicate-board": "Duplica bacheca",
   "select-none": "Non selezionare nulla",
-  "billing-business-id": "Partita IVA / Codice fiscale"
+  "billing-business-id": "Partita IVA / Codice fiscale",
+  "billing-country": "Paese (due lettere)",
+  "billing-website": "Sito web"
 }

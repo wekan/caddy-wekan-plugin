@@ -5,6 +5,14 @@
       p {{t $.L "billing-issuer"}} {{.Issuer}}
     if .IssuerBusinessID
       p {{t $.L "billing-business-id"}} {{.IssuerBusinessID}}
+    if .IssuerContact.billingIssuerCountry
+      p {{t $.L "billing-country"}} {{.IssuerContact.billingIssuerCountry}}
+    if .IssuerContact.billingIssuerEmail
+      p {{t $.L "email"}} {{.IssuerContact.billingIssuerEmail}}
+    if .IssuerContact.billingIssuerPhone
+      p {{t $.L "billing-phone"}} {{.IssuerContact.billingIssuerPhone}}
+    if .IssuerContact.billingIssuerWebsite
+      p {{t $.L "billing-website"}} {{.IssuerContact.billingIssuerWebsite}}
     if .IssuerVATID
       p {{t $.L "billing-vat-id"}} {{.IssuerVATID}}
     if .IssuerAddress

@@ -2451,5 +2451,7 @@
   "archive-board-confirm": "Ar tikrai norite archyvuoti šią lentą?",
   "duplicate-board": "Dubliuoti lentą",
   "select-none": "Nieko nepasirinkti",
-  "billing-business-id": "Įmonės kodas"
+  "billing-business-id": "Įmonės kodas",
+  "billing-country": "Šalis (dvi raidės)",
+  "billing-website": "Svetainė"
 }

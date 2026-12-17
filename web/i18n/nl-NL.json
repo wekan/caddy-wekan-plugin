@@ -2451,5 +2451,7 @@
   "archive-board-confirm": "Weet je zeker dat je dit bord wilt archiveren?",
   "duplicate-board": "Dupliceer Bord",
   "select-none": "Niets selecteren",
-  "billing-business-id": "KvK-nummer"
+  "billing-business-id": "KvK-nummer",
+  "billing-country": "Land (twee letters)",
+  "billing-website": "Websiteadres"
 }

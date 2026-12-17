@@ -2451,5 +2451,7 @@
   "archive-board-confirm": "Сигурни ли сте, че искате да архивирате това табло?",
   "duplicate-board": "Копирай таблото",
   "select-none": "Без избор",
-  "billing-business-id": "ЕИК"
+  "billing-business-id": "ЕИК",
+  "billing-country": "Държава (две букви)",
+  "billing-website": "Уебсайт"
 }

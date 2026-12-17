@@ -2367,5 +2367,7 @@
   "duplicate-board": "ボードの複製",
   "select-none": "すべて選択解除",
   "board-view-group-scrum": "スクラム",
-  "billing-business-id": "ほうじん ばんごう"
+  "billing-business-id": "ほうじん ばんごう",
+  "billing-country": "くに（2もじ）",
+  "billing-website": "ウェブサイト"
 }

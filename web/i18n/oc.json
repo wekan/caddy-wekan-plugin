@@ -2451,5 +2451,7 @@
   "archive-board-confirm": "Volètz vertadièrament archivar aqueste tablèu ?",
   "duplicate-board": "Duplicar tablèu",
   "select-none": "Seleccionar pas res",
-  "billing-business-id": "Numèro d'entrepresa"
+  "billing-business-id": "Numèro d'entrepresa",
+  "billing-country": "País (doas letras)",
+  "billing-website": "Site web"
 }

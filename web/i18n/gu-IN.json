@@ -2451,5 +2451,7 @@
   "archive-board-confirm": "શું તમે ખરેખર આ બોર્ડને આર્કાઇવ કરવા માંગો છો?",
   "duplicate-board": "ડુપ્લિકેટ બોર્ડ",
   "select-none": "કંઈ પસંદ ન કરો",
-  "billing-business-id": "વ્યવસાય ઓળખ નંબર"
+  "billing-business-id": "વ્યવસાય ઓળખ નંબર",
+  "billing-country": "દેશ (બે અક્ષર)",
+  "billing-website": "વેબસાઇટ"
 }

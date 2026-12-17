@@ -2451,5 +2451,7 @@
   "archive-board-confirm": "Anda yakin ingin mengarsipkan papan ini?",
   "duplicate-board": "Duplikat Papan",
   "select-none": "Jangan pilih apa pun",
-  "billing-business-id": "Nomor induk berusaha"
+  "billing-business-id": "Nomor induk berusaha",
+  "billing-country": "Negara (dua huruf)",
+  "billing-website": "Situs web"
 }

@@ -2451,5 +2451,7 @@
   "archive-board-confirm": "Бу дуосканы арһыыпка көһөрөргүн бигэргэтэҕин дуо?",
   "duplicate-board": "Дуосканы хатылаа",
   "select-none": "Тугу да талба",
-  "billing-business-id": "Тэрилтэ нүөмэрэ"
+  "billing-business-id": "Тэрилтэ нүөмэрэ",
+  "billing-country": "Дойду (икки буукуба)",
+  "billing-website": "Саайт"
 }

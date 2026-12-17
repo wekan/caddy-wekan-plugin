@@ -2451,5 +2451,7 @@
   "archive-board-confirm": "Vai tiešām vēlaties arhivēt šo tāfeli?",
   "duplicate-board": "Dublēt dēli",
   "select-none": "Neatlasīt neko",
-  "billing-business-id": "Reģistrācijas numurs"
+  "billing-business-id": "Reģistrācijas numurs",
+  "billing-country": "Valsts (divi burti)",
+  "billing-website": "Tīmekļa vietne"
 }

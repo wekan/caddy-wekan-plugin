@@ -2456,5 +2456,7 @@
   "archive-board-confirm": "Wollen Sie das Board wirklich archivieren?",
   "duplicate-board": "Board duplizieren",
   "select-none": "Keine auswählen",
-  "billing-business-id": "Unternehmens-ID"
+  "billing-business-id": "Unternehmens-ID",
+  "billing-country": "Land (zwei Buchstaben)",
+  "billing-website": "Webseite"
 }

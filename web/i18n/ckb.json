@@ -2451,5 +2451,7 @@
   "archive-board-confirm": "دڵنیایت لە ئەرشیفکردنی ئەم تەختەیە؟",
   "duplicate-board": "تەختە دووبارە بکەوە",
   "select-none": "هیچیان هەڵمەبژێرە",
-  "billing-business-id": "ناسنامەی کۆمپانیا"
+  "billing-business-id": "ناسنامەی کۆمپانیا",
+  "billing-country": "وڵات (دوو پیت)",
+  "billing-website": "ماڵپەڕ"
 }

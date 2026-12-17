@@ -2451,5 +2451,7 @@
   "archive-board-confirm": "ნამდვილად გსურთ ამ დაფის დაარქივება?",
   "duplicate-board": "დაფის დუბლირება",
   "select-none": "არცერთი არ აირჩიოთ",
-  "billing-business-id": "საიდენტიფიკაციო კოდი"
+  "billing-business-id": "საიდენტიფიკაციო კოდი",
+  "billing-country": "ქვეყანა (ორი ასო)",
+  "billing-website": "ვებსაიტი"
 }

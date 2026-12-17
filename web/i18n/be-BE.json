@@ -2367,5 +2367,7 @@
   "duplicate-board": "Дубліраваць дошку",
   "select-none": "Не выбіраць нічога",
   "board-view-group-scrum": "Scrum",
-  "billing-business-id": "УНП"
+  "billing-business-id": "УНП",
+  "billing-country": "Краіна (дзве літары)",
+  "billing-website": "Вэб-сайт"
 }

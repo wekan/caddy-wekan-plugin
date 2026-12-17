@@ -2451,5 +2451,7 @@
   "archive-board-confirm": "Sigurado ka ba nga karuyag mo i-arkibo ini nga board?",
   "duplicate-board": "Duplikaha an Board",
   "select-none": "Ayaw pagpili hin bisan ano",
-  "billing-business-id": "ID han negosyo"
+  "billing-business-id": "ID han negosyo",
+  "billing-country": "Nasud (duha nga letra)",
+  "billing-website": "Websayt"
 }

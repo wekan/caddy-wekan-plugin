@@ -2451,5 +2451,7 @@
   "archive-board-confirm": "Kodi mukutsimikiza kuti mukufuna kusamutsa bolodi ili ku Zosungidwa?",
   "duplicate-board": "Bwerezani bolodi",
   "select-none": "Musasankhe chilichonse",
-  "billing-business-id": "Nambala ya bizinesi"
+  "billing-business-id": "Nambala ya bizinesi",
+  "billing-country": "Dziko (zilembo ziwiri)",
+  "billing-website": "Webusayiti"
 }

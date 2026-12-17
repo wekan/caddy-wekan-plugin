@@ -2451,5 +2451,7 @@
   "archive-board-confirm": "តើ​អ្នក​ប្រាកដ​ជា​ចង់​ទុក​ក្ដារ​នេះ​ក្នុង​ប័ណ្ណសារ​ឬ?",
   "duplicate-board": "បន្ទះស្ទួន",
   "select-none": "មិនជ្រើសរើសអ្វីទាំងអស់",
-  "billing-business-id": "លេខសម្គាល់អាជីវកម្ម"
+  "billing-business-id": "លេខសម្គាល់អាជីវកម្ម",
+  "billing-country": "ប្រទេស (អក្សរពីរ)",
+  "billing-website": "គេហទំព័រ"
 }

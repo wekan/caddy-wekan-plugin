@@ -2451,5 +2451,7 @@
   "archive-board-confirm": "Estoz vs seur di voleur mete ci tåvlea ci ås årtchives?",
   "duplicate-board": "Fé ene copeye do tåvlea",
   "select-none": "Ni tchoezi nouk",
-  "billing-business-id": "Limero d' intrepinse"
+  "billing-business-id": "Limero d' intrepinse",
+  "billing-country": "Payis (deus letes)",
+  "billing-website": "Waibe"
 }

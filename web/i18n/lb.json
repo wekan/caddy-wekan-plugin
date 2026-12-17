@@ -2451,5 +2451,7 @@
   "archive-board-confirm": "Wëllt Dir dës Tafel wierklech archivéieren?",
   "duplicate-board": "Tafel duplizéieren",
   "select-none": "Näischt auswielen",
-  "billing-business-id": "Firmennummer"
+  "billing-business-id": "Firmennummer",
+  "billing-country": "Land (zwee Buschtawen)",
+  "billing-website": "Websäit"
 }

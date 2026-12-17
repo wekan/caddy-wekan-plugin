@@ -2451,5 +2451,7 @@
   "archive-board-confirm": "Tena hamindra ity solaitra ity any amin'ny arisiva ve ianao?",
   "duplicate-board": "Avereno dika ny solaitra",
   "select-none": "Aza mifidy",
-  "billing-business-id": "Laharan'ny orinasa"
+  "billing-business-id": "Laharan'ny orinasa",
+  "billing-country": "Firenena (litera roa)",
+  "billing-website": "Tranonkala"
 }

@@ -2451,5 +2451,7 @@
   "archive-board-confirm": "کیاہ تُہۍ چھواہ یقین یِہ بورڈ محفوظ خانس منٛز نِنہٕ؟",
   "duplicate-board": "بورڈ نقل بناویو",
   "select-none": "کانٛہہ نہٕ ژٲریو",
-  "billing-business-id": "کاروباری شناخت"
+  "billing-business-id": "کاروباری شناخت",
+  "billing-country": "مُلک (زٕ حرف)",
+  "billing-website": "ویب سائٹ"
 }

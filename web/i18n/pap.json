@@ -2451,5 +2451,7 @@
   "archive-board-confirm": "¿Estás seguro ku kieres archibá e tabla?",
   "duplicate-board": "Duplicar tabla",
   "select-none": "No selektá niun",
-  "billing-business-id": "Número di negoshi"
+  "billing-business-id": "Número di negoshi",
+  "billing-country": "Pais (dos lèter)",
+  "billing-website": "Wèpsait"
 }

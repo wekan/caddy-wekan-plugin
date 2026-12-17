@@ -2451,5 +2451,7 @@
   "archive-board-confirm": "Энэ самбарые архивта оруулхаяа үнэхөөрөө хүсэжэ байна гүт?",
   "duplicate-board": "Самбар дабхарлаха",
   "select-none": "Юушье шэлэхэгүй",
-  "billing-business-id": "Эмхи зургаанай дугаар"
+  "billing-business-id": "Эмхи зургаанай дугаар",
+  "billing-country": "Орон (хоёр үзэг)",
+  "billing-website": "Веб сайт"
 }

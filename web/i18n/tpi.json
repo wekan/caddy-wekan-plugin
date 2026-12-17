@@ -2451,5 +2451,7 @@
   "archive-board-confirm": "Yu wanbel tru long putim dispela bot long akaiv?",
   "duplicate-board": "Duplicate bot",
   "select-none": "Makim i no gat",
-  "billing-business-id": "Namba bilong bisnis"
+  "billing-business-id": "Namba bilong bisnis",
+  "billing-country": "Kantri (tupela leta)",
+  "billing-website": "Websait"
 }

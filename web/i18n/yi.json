@@ -2451,5 +2451,7 @@
   "archive-board-confirm": "זענט איר זיכער אַז איר ווילט אַרקייוו דעם ברעט?",
   "duplicate-board": "דופּליקאַט ברעט",
   "select-none": "גאָרנישט אויסקלייבן",
-  "billing-business-id": "געשעפֿט־נומער"
+  "billing-business-id": "געשעפֿט־נומער",
+  "billing-country": "לאַנד (צוויי אותיות)",
+  "billing-website": "וועבזייַטל"
 }

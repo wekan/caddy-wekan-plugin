@@ -2451,5 +2451,7 @@
   "archive-board-confirm": "להעביר את הלוח הזה לארכיון?",
   "duplicate-board": "שכפול לוח",
   "select-none": "ביטול כל הבחירות",
-  "billing-business-id": "מספר עוסק"
+  "billing-business-id": "מספר עוסק",
+  "billing-country": "מדינה (שתי אותיות)",
+  "billing-website": "אתר אינטרנט"
 }

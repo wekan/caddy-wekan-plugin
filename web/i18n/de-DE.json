@@ -2396,5 +2396,7 @@
   "duplicate-board": "Board duplizieren",
   "select-none": "Keine auswählen",
   "board-view-group-scrum": "Scrum",
-  "billing-business-id": "Unternehmens-ID"
+  "billing-business-id": "Unternehmens-ID",
+  "billing-country": "Land (zwei Buchstaben)",
+  "billing-website": "Webseite"
 }

@@ -2451,5 +2451,7 @@
   "archive-board-confirm": "您確定要封存此看板嗎？",
   "duplicate-board": "複製看板",
   "select-none": "全部不選",
-  "billing-business-id": "商業登記號碼"
+  "billing-business-id": "商業登記號碼",
+  "billing-country": "國家（兩個字母）",
+  "billing-website": "網站"
 }

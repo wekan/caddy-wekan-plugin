@@ -2451,5 +2451,7 @@
   "archive-board-confirm": "की अहाँ ई बोर्ड संग्रहित करबाक लेल निश्चित छी?",
   "duplicate-board": "बोर्डक प्रतिलिपि बनाउ",
   "select-none": "किछु नहि चुनू",
-  "billing-business-id": "व्यवसाय पहचान संख्या"
+  "billing-business-id": "व्यवसाय पहचान संख्या",
+  "billing-country": "देश (दू अक्षर)",
+  "billing-website": "वेबसाइट"
 }

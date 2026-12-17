@@ -2451,5 +2451,7 @@
   "archive-board-confirm": "Был таҡтаны архивҡа күсерергә теләүегеҙгә ышанаһығыҙмы?",
   "duplicate-board": "Таҡтаны күсермәләргә",
   "select-none": "Бер нәмәне лә һайламаҫҡа",
-  "billing-business-id": "Ойошма номеры"
+  "billing-business-id": "Ойошма номеры",
+  "billing-country": "Ил (ике хәреф)",
+  "billing-website": "Веб-сайт"
 }

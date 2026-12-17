@@ -2451,5 +2451,7 @@
   "archive-board-confirm": "हा फलक संग्रहित करायचा आहे याची खात्री आहे का?",
   "duplicate-board": "फलकाची प्रत बनवा",
   "select-none": "काहीही निवडू नका",
-  "billing-business-id": "व्यवसाय ओळख क्रमांक"
+  "billing-business-id": "व्यवसाय ओळख क्रमांक",
+  "billing-country": "देश (दोन अक्षरे)",
+  "billing-website": "संकेतस्थळ"
 }

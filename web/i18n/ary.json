@@ -2451,5 +2451,7 @@
   "archive-board-confirm": "هل أنت متأكد أنك تريد أرشفة هذه اللوحة؟",
   "duplicate-board": "نسخ اللوحة",
   "select-none": "إلغاء تحديد الكل",
-  "billing-business-id": "رقم الشركة"
+  "billing-business-id": "رقم الشركة",
+  "billing-country": "البلاد (جوج حروف)",
+  "billing-website": "الموقع"
 }

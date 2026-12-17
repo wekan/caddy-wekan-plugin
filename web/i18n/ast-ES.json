@@ -2451,5 +2451,7 @@
   "archive-board-confirm": "¿Tas seguru de querer archivar esti tableru?",
   "duplicate-board": "Duplicar tablero",
   "select-none": "Nun seleicionar nengún",
-  "billing-business-id": "NIF de la empresa"
+  "billing-business-id": "NIF de la empresa",
+  "billing-country": "País (dos lletres)",
+  "billing-website": "Sitiu web"
 }

@@ -2451,5 +2451,7 @@
   "archive-board-confirm": "Ka tabbata kana son matsar da wannan allo zuwa Taska?",
   "duplicate-board": "Kwafi allo",
   "select-none": "Kada a zaɓi komai",
-  "billing-business-id": "Lambar kasuwanci"
+  "billing-business-id": "Lambar kasuwanci",
+  "billing-country": "Ƙasa (haruffa biyu)",
+  "billing-website": "Shafin yanar gizo"
 }

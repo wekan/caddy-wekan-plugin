@@ -2451,5 +2451,7 @@
   "archive-board-confirm": "คุณแน่ใจหรือไม่ว่าต้องการเก็บบอร์ดนี้เข้าคลัง?",
   "duplicate-board": "ทำสำเนาบอร์ด",
   "select-none": "ไม่เลือกทั้งหมด",
-  "billing-business-id": "เลขทะเบียนนิติบุคคล"
+  "billing-business-id": "เลขทะเบียนนิติบุคคล",
+  "billing-country": "ประเทศ (อักษรสองตัว)",
+  "billing-website": "เว็บไซต์"
 }

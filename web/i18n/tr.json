@@ -2451,5 +2451,7 @@
   "archive-board-confirm": "Bu panoyu arşivlemek istediğinizden emin misiniz?",
   "duplicate-board": "Panoyu Çoğalt",
   "select-none": "Hiçbirini seçme",
-  "billing-business-id": "Vergi numarası"
+  "billing-business-id": "Vergi numarası",
+  "billing-country": "Ülke (iki harf)",
+  "billing-website": "Web sitesi"
 }

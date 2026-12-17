@@ -2451,5 +2451,7 @@
   "archive-board-confirm": "Haqiqatan ham bu taxtani arxivlashni xohlaysizmi?",
   "duplicate-board": "Dublikat taxtasi",
   "select-none": "Hech birini tanlamaslik",
-  "billing-business-id": "Korxona STIRi"
+  "billing-business-id": "Korxona STIRi",
+  "billing-country": "Mamlakat (ikki harf)",
+  "billing-website": "Veb-sayt"
 }

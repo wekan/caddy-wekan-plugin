@@ -2451,5 +2451,7 @@
   "archive-board-confirm": "Vuls ti propi spustar questa tabella en l’archiv?",
   "duplicate-board": "Duplitgar la tabella",
   "select-none": "Deselecziunar tut",
-  "billing-business-id": "Numer d'interpresa (UID)"
+  "billing-business-id": "Numer d'interpresa (UID)",
+  "billing-country": "Pajais (duas letras)",
+  "billing-website": "Pagina d'internet"
 }

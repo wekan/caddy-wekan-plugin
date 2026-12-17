@@ -2451,5 +2451,7 @@
   "archive-board-confirm": "Na gwës chcesz zarchiwizowac nã tôflã?",
   "duplicate-board": "Duplikuj tôblëcã",
   "select-none": "Nie wëbiérôj nick",
-  "billing-business-id": "Numer firmë"
+  "billing-business-id": "Numer firmë",
+  "billing-country": "Krôj (dwie lëterë)",
+  "billing-website": "Starna internetowô"
 }

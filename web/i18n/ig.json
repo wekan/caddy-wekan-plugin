@@ -2451,5 +2451,7 @@
   "archive-board-confirm": "Ị ji n'aka na ịchọrọ idobe bọọdụ a?",
   "duplicate-board": "Mpempe akwụkwọ oyiri",
   "select-none": "Ahọrọla nke ọ bụla",
-  "billing-business-id": "Nọmba azụmahịa"
+  "billing-business-id": "Nọmba azụmahịa",
+  "billing-country": "Obodo (mkpụrụedemede abụọ)",
+  "billing-website": "Weebụsaịtị"
 }

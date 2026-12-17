@@ -2451,5 +2451,7 @@
   "archive-board-confirm": "Neeni ha bookkiya naago sohuwaa efanaw amanettiyye?",
   "duplicate-board": "Bookkiyaa naa77u oottha",
   "select-none": "Aybanne dooroppa",
-  "billing-business-id": "Daddaraa eranttaa"
+  "billing-business-id": "Daddaraa eranttaa",
+  "billing-country": "Biittaa (pidalaa naa'u)",
+  "billing-website": "Websaytiyaa"
 }

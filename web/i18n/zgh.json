@@ -2451,5 +2451,7 @@
   "archive-board-confirm": "ⵉⵙ ⵏⵉⵜ ⵜⵅⵙⴷ ⴰⴷ ⵜⵙⵎⵓⵜⵜⵉⴷ ⵜⴰⴼⵍⵡⵉⵜ ⴰⴷ ⵖⵔ ⴰⵔⵛⵉⴼ?",
   "duplicate-board": "ⵙⵙⵏⵖⵍ ⵜⴰⴼⵍⵡⵉⵜ",
   "select-none": "ⵓⵔ ⵙⵜⵉ ⵓⵍⴰ ⵢⴰⵏ",
-  "billing-business-id": "ⵓⵟⵟⵓⵏ ⵏ ⵜⵙⵏⵓⵔⴰⵢⵜ"
+  "billing-business-id": "ⵓⵟⵟⵓⵏ ⵏ ⵜⵙⵏⵓⵔⴰⵢⵜ",
+  "billing-country": "ⵜⴰⵎⵓⵔⵜ (ⵙⵉⵏ ⵉⵙⴽⴽⵉⵍⵏ)",
+  "billing-website": "ⴰⵙⵉⵜ ⵏ ⵡⵉⴱ"
 }

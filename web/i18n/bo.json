@@ -2451,5 +2451,7 @@
   "archive-board-confirm": "ལས་སྒྲོམ་འདི་ཡིག་མཛོད་དུ་སྤོ་རྒྱུ་ངེས་གཏན་ཡིན་ནམ།",
   "duplicate-board": "ལས་སྟེགས་ངོ་བཤུས།",
   "select-none": "གང་ཡང་མ་འདེམས།",
-  "billing-business-id": "ཚོང་ལས་ཨང་རྟགས།"
+  "billing-business-id": "ཚོང་ལས་ཨང་རྟགས།",
+  "billing-country": "རྒྱལ་ཁབ། (ཡི་གེ་གཉིས།)",
+  "billing-website": "དྲ་ཚིགས།"
 }

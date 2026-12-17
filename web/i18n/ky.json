@@ -2451,5 +2451,7 @@
   "archive-board-confirm": "Бул тактаны чын эле архивге жылдырасызбы?",
   "duplicate-board": "Тактаны кайталоо",
   "select-none": "Эч бирин тандабоо",
-  "billing-business-id": "ИСН"
+  "billing-business-id": "ИСН",
+  "billing-country": "Өлкө (эки тамга)",
+  "billing-website": "Вебсайт"
 }

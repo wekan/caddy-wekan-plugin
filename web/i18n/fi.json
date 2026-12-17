@@ -2451,5 +2451,7 @@
   "archive-board-confirm": "Oletko varma että haluat arkistoida tämän taulun?",
   "duplicate-board": "Tee kaksoiskappale taulusta",
   "select-none": "Poista kaikki valinnat",
-  "billing-business-id": "Y-tunnus"
+  "billing-business-id": "Y-tunnus",
+  "billing-country": "Maa (kaksi kirjainta)",
+  "billing-website": "Verkkosivusto"
 }

@@ -2451,5 +2451,7 @@
   "archive-board-confirm": "Ziur zaude taula hau artxibatu nahi duzula?",
   "duplicate-board": "Bikoiztu arbela",
   "select-none": "Ez hautatu bat ere",
-  "billing-business-id": "Enpresaren IFZ"
+  "billing-business-id": "Enpresaren IFZ",
+  "billing-country": "Herrialdea (bi letra)",
+  "billing-website": "Webgunea"
 }

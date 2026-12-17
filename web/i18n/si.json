@@ -2451,5 +2451,7 @@
   "archive-board-confirm": "මෙම පුවරුව සංරක්ෂිතයට යැවීමට ඔබට විශ්වාසද?",
   "duplicate-board": "පුවරුව අනුපිටපත් කරන්න",
   "select-none": "කිසිවක් තෝරන්න එපා",
-  "billing-business-id": "ව්‍යාපාර ලියාපදිංචි අංකය"
+  "billing-business-id": "ව්‍යාපාර ලියාපදිංචි අංකය",
+  "billing-country": "රට (අකුරු දෙකක්)",
+  "billing-website": "වෙබ් අඩවිය"
 }

@@ -2451,5 +2451,7 @@
   "archive-board-confirm": "Sigurado ka ba ikaw want sa arkibo ito pisara?",
   "duplicate-board": "Duplicate pisara",
   "select-none": "Piliin wala",
-  "billing-business-id": "Numero ng negosyo"
+  "billing-business-id": "Numero ng negosyo",
+  "billing-country": "Bansa (dalawang titik)",
+  "billing-website": "Websayt"
 }

@@ -2451,5 +2451,7 @@
   "archive-board-confirm": "Sigur doriți să arhivați acest panou?",
   "duplicate-board": "Duplică panoul",
   "select-none": "Nu selecta nimic",
-  "billing-business-id": "Cod de identificare fiscală"
+  "billing-business-id": "Cod de identificare fiscală",
+  "billing-country": "Țară (două litere)",
+  "billing-website": "Site web"
 }

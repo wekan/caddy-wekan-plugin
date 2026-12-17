@@ -2451,5 +2451,7 @@
   "archive-board-confirm": "Opravdu chcete archivovat toto tablo?",
   "duplicate-board": "Duplikovat tablo",
   "select-none": "Nevybrat nic",
-  "billing-business-id": "IČO"
+  "billing-business-id": "IČO",
+  "billing-country": "Země (dvě písmena)",
+  "billing-website": "Webové stránky"
 }

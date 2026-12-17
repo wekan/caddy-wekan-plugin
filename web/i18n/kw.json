@@ -2451,5 +2451,7 @@
   "archive-board-confirm": "Os ta sur bos hwans dhis gwaya an estyllen ma dhe'n kovskrifva?",
   "duplicate-board": "Dewblegi estyllen",
   "select-none": "Dewis tra vyth",
-  "billing-business-id": "Niver negys"
+  "billing-business-id": "Niver negys",
+  "billing-country": "Pow (diw lytherenn)",
+  "billing-website": "Gwiasva"
 }

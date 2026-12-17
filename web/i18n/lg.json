@@ -2451,5 +2451,7 @@
   "archive-board-confirm": "okakasa ggwe yagala eri tterekero kino lubaawo?",
   "duplicate-board": "Duplicate Lubaawo",
   "select-none": "Londa tewali",
-  "billing-business-id": "Ennamba ya bizinensi"
+  "billing-business-id": "Ennamba ya bizinensi",
+  "billing-country": "Eggwanga (ennukuta bbiri)",
+  "billing-website": "Omukutu"
 }

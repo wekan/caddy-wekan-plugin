@@ -2451,5 +2451,7 @@
   "archive-board-confirm": "Certusne es te hanc tabulam in archivum transferre velle?",
   "duplicate-board": "Duplica tabulam",
   "select-none": "Nihil elige",
-  "billing-business-id": "Numerus negotii"
+  "billing-business-id": "Numerus negotii",
+  "billing-country": "Terra (duae litterae)",
+  "billing-website": "Situs interretialis"
 }

@@ -2451,5 +2451,7 @@
   "archive-board-confirm": "ڇا توهان پڪ سان هي بورڊ آرڪائيو ڪرڻ چاهيو ٿا؟",
   "duplicate-board": "بورڊ نقل ڪريو",
   "select-none": "ڪوبه نه چونڊيو",
-  "billing-business-id": "ڪاروباري نمبر"
+  "billing-business-id": "ڪاروباري نمبر",
+  "billing-country": "ملڪ (ٻه اکر)",
+  "billing-website": "ويب سائيٽ"
 }

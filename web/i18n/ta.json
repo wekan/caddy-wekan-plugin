@@ -2451,5 +2451,7 @@
   "archive-board-confirm": "இந்தப் பலகையை நிச்சயமாகக் காப்பகப்படுத்த வேண்டுமா?",
   "duplicate-board": "பலகையை நகலெடு",
   "select-none": "எதையும் தேர்ந்தெடுக்க வேண்டாம்",
-  "billing-business-id": "வணிகப் பதிவு எண்"
+  "billing-business-id": "வணிகப் பதிவு எண்",
+  "billing-country": "நாடு (இரண்டு எழுத்துகள்)",
+  "billing-website": "இணையதளம்"
 }

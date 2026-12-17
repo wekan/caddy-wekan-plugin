@@ -2451,5 +2451,7 @@
   "archive-board-confirm": "Бұл тақтаны шынымен мұрағаттағыңыз келе ме?",
   "duplicate-board": "Тақтаны қайталау",
   "select-none": "Ешқайсысын таңдамау",
-  "billing-business-id": "БСН"
+  "billing-business-id": "БСН",
+  "billing-country": "Ел (екі әріп)",
+  "billing-website": "Веб-сайт"
 }

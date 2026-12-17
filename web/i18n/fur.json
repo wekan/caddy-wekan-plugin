@@ -2451,5 +2451,7 @@
   "archive-board-confirm": "Sei sicuro di voler spostere cheste taule nell'archivi?",
   "duplicate-board": "Duplica taule",
   "select-none": "No selezionâ nuie",
-  "billing-business-id": "Codiç de imprese"
+  "billing-business-id": "Codiç de imprese",
+  "billing-country": "Paîs (dôs letaris)",
+  "billing-website": "Sît web"
 }

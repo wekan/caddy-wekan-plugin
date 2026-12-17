@@ -2451,5 +2451,7 @@
   "archive-board-confirm": "Uqinisekile ukuthi ufuna ukuhambisa leli bhodi eNgobweni yomlando?",
   "duplicate-board": "Phinda ibhodi",
   "select-none": "Ungakhethi lutho",
-  "billing-business-id": "Inombolo yebhizinisi"
+  "billing-business-id": "Inombolo yebhizinisi",
+  "billing-country": "Ilizwe (izinhlamvu ezimbili)",
+  "billing-website": "Iwebhusayithi"
 }

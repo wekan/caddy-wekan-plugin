@@ -2451,5 +2451,7 @@
   "archive-board-confirm": "Háliidatgo duođaid sirdit dán távvala vuorkái?",
   "duplicate-board": "Gearddut távvala",
   "select-none": "Ale vállje maidege",
-  "billing-business-id": "Fitnodovddus"
+  "billing-business-id": "Fitnodovddus",
+  "billing-country": "Riika (guokte bustáva)",
+  "billing-website": "Neahttasiidu"
 }

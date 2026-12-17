@@ -2451,5 +2451,7 @@
   "archive-board-confirm": "ነዚ ሰሌዳ ናብ መዝገብ ክትውስዶ ርግጸኛ ዲኻ?",
   "duplicate-board": "ሰሌዳ ደግም",
   "select-none": "ዋላ ሓደ ኣይትምረጽ",
-  "billing-business-id": "መለለዪ ቁጽሪ ንግዲ"
+  "billing-business-id": "መለለዪ ቁጽሪ ንግዲ",
+  "billing-country": "ሃገር (ክልተ ፊደላት)",
+  "billing-website": "መርበብ ሓበሬታ"
 }

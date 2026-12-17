@@ -2451,5 +2451,7 @@
   "archive-board-confirm": "Jeste li sigurni da želite arhivirati ovu tablu?",
   "duplicate-board": "Dupliciraj tablu",
   "select-none": "Ne odaberi ništa",
-  "billing-business-id": "ID broj"
+  "billing-business-id": "ID broj",
+  "billing-country": "Država (dva slova)",
+  "billing-website": "Web stranica"
 }

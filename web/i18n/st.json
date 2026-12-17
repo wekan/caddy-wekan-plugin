@@ -2451,5 +2451,7 @@
   "archive-board-confirm": "Na o netefatsa hore o batla ho isa boto ena polokelong?",
   "duplicate-board": "Pheta boto",
   "select-none": "Se kgethe letho",
-  "billing-business-id": "Nomoro ya kgwebo"
+  "billing-business-id": "Nomoro ya kgwebo",
+  "billing-country": "Naha (ditlhaku tse pedi)",
+  "billing-website": "Webosaete"
 }

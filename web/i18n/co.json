@@ -2451,5 +2451,7 @@
   "archive-board-confirm": "Site sicuru di vulè spustà sta tavula in l’archiviu?",
   "duplicate-board": "Duplicà a tavula",
   "select-none": "Ùn selezziunà nunda",
-  "billing-business-id": "Identificativu di l'impresa"
+  "billing-business-id": "Identificativu di l'impresa",
+  "billing-country": "Paese (duie lettere)",
+  "billing-website": "Situ web"
 }

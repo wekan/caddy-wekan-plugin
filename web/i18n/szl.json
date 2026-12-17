@@ -2451,5 +2451,7 @@
   "archive-board-confirm": "Czy na pewno chcesz zarchiwizować tę tabula?",
   "duplicate-board": "Duplikuj tabula",
   "select-none": "Nic niy ôbiyrej",
-  "billing-business-id": "Numer firmy (NIP)"
+  "billing-business-id": "Numer firmy (NIP)",
+  "billing-country": "Kraj (dwie litery)",
+  "billing-website": "Strōna internetowo"
 }

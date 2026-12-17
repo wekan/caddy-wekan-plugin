@@ -2451,5 +2451,7 @@
   "archive-board-confirm": "Ҫак хӑмана архива куҫарасси ҫинчен шанатӑр-и?",
   "duplicate-board": "Хӑмана иккӗмӗш хут тӑвас",
   "select-none": "Нимӗн те суйламас",
-  "billing-business-id": "Предприяти номерӗ"
+  "billing-business-id": "Предприяти номерӗ",
+  "billing-country": "Ҫӗршыв (икӗ саспалли)",
+  "billing-website": "Сайт"
 }

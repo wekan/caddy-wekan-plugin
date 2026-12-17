@@ -2451,5 +2451,7 @@
   "archive-board-confirm": "بۇ تاختىنى ئارخىپلاشتۇرماقچىمۇ؟",
   "duplicate-board": "تاختىنى كۆپەيتىش",
   "select-none": "ھېچقايسىسىنى تاللىماسلىق",
-  "billing-business-id": "كارخانا نومۇرى"
+  "billing-business-id": "كارخانا نومۇرى",
+  "billing-country": "دۆلەت (ئىككى ھەرپ)",
+  "billing-website": "تور بېكەت"
 }

@@ -2451,5 +2451,7 @@
   "archive-board-confirm": "Żgur li trid tarkivja dan il-bord?",
   "duplicate-board": "Duplika l-bord",
   "select-none": "Tagħżel xejn",
-  "billing-business-id": "Numru tan-negozju"
+  "billing-business-id": "Numru tan-negozju",
+  "billing-country": "Pajjiż (żewġ ittri)",
+  "billing-website": "Sit web"
 }

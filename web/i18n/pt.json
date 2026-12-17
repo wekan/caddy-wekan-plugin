@@ -2451,5 +2451,7 @@
   "archive-board-confirm": "Tem certeza de que deseja excluir este quadro?",
   "duplicate-board": "Duplicar Quadro",
   "select-none": "Não selecionar nenhum",
-  "billing-business-id": "NIF da empresa"
+  "billing-business-id": "NIF da empresa",
+  "billing-country": "País (duas letras)",
+  "billing-website": "Sítio web"
 }

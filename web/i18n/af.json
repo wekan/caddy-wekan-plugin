@@ -2451,5 +2451,7 @@
   "archive-board-confirm": "Is jy seker jy wil hierdie bord argiveer?",
   "duplicate-board": "Duplikaatbord",
   "select-none": "Kies niks",
-  "billing-business-id": "Maatskappy-registrasienommer"
+  "billing-business-id": "Maatskappy-registrasienommer",
+  "billing-country": "Land (twee letters)",
+  "billing-website": "Webwerf"
 }

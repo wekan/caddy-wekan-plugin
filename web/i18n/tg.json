@@ -2451,5 +2451,7 @@
   "archive-board-confirm": "Шумо мутмаин ҳастед, ки ин тахтаро бойгонӣ кардан мехоҳед?",
   "duplicate-board": "Нусхабардории тахта",
   "select-none": "Интихоби ҳеҷ кадом",
-  "billing-business-id": "Рақами мушаххаси корхона"
+  "billing-business-id": "Рақами мушаххаси корхона",
+  "billing-country": "Кишвар (ду ҳарф)",
+  "billing-website": "Вебсайт"
 }

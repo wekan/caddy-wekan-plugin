@@ -2451,5 +2451,7 @@
   "archive-board-confirm": "Ha sur oc’h e fell deoc’h diellañ an daolenn-mañ ?",
   "duplicate-board": "Duplikañ taolenn",
   "select-none": "Na ziuz hini ebet",
-  "billing-business-id": "Niverenn an embregerezh"
+  "billing-business-id": "Niverenn an embregerezh",
+  "billing-country": "Bro (div lizherenn)",
+  "billing-website": "Lec'hienn"
 }

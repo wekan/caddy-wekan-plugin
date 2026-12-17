@@ -2451,5 +2451,7 @@
   "archive-board-confirm": "Kas oled kindel, et soovid selle tahvli arhiveerida?",
   "duplicate-board": "Duplikaat Board",
   "select-none": "Ära vali midagi",
-  "billing-business-id": "Registrikood"
+  "billing-business-id": "Registrikood",
+  "billing-country": "Riik (kaks tähte)",
+  "billing-website": "Veebileht"
 }

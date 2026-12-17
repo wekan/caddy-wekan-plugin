@@ -2451,5 +2451,7 @@
   "archive-board-confirm": "کیا آپ واقعی یہ بورڈ محفوظ خانے میں منتقل کرنا چاہتے ہیں؟",
   "duplicate-board": "بورڈ کی نقل بنائیں",
   "select-none": "کچھ بھی منتخب نہ کریں",
-  "billing-business-id": "کاروباری رجسٹریشن نمبر"
+  "billing-business-id": "کاروباری رجسٹریشن نمبر",
+  "billing-country": "ملک (دو حروف)",
+  "billing-website": "ویب سائٹ"
 }

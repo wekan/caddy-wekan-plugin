@@ -2451,5 +2451,7 @@
   "archive-board-confirm": "O sa vakadeitaka ni o via tosoya na vola oqo ki na ivola ni maroroi?",
   "duplicate-board": "Vakayacora Tale na Vola",
   "select-none": "Kua ni digitaka e dua",
-  "billing-business-id": "Naba ni bisinisi"
+  "billing-business-id": "Naba ni bisinisi",
+  "billing-country": "Vanua (rua na matanivola)",
+  "billing-website": "Mataveilawa"
 }

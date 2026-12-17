@@ -2451,5 +2451,7 @@
   "archive-board-confirm": "Je, una uhakika unataka kuweka ubao huu kwenye kumbukumbu?",
   "duplicate-board": "Ubao wa Nakala",
   "select-none": "Usichague yoyote",
-  "billing-business-id": "Nambari ya usajili wa biashara"
+  "billing-business-id": "Nambari ya usajili wa biashara",
+  "billing-country": "Nchi (herufi mbili)",
+  "billing-website": "Tovuti"
 }

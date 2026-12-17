@@ -2451,5 +2451,7 @@
   "archive-board-confirm": "ʻOku ke fakapapauʻi ke hiki ʻa e papa ko ʻení ki he tukuʻanga?",
   "duplicate-board": "Fakatatau ʻa e Papa",
   "select-none": "ʻOua ʻe fili ha meʻa",
-  "billing-business-id": "Fika ʻo e pisinisi"
+  "billing-business-id": "Fika ʻo e pisinisi",
+  "billing-country": "Fonua (mataʻitohi ʻe ua)",
+  "billing-website": "Uepisaiti"
 }

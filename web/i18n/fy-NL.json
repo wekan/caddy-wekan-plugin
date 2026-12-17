@@ -2451,5 +2451,7 @@
   "archive-board-confirm": "Binne jo wis dat jo dit boerd argivearje wolle?",
   "duplicate-board": "Duplikaat Board",
   "select-none": "Kies neat",
-  "billing-business-id": "KvK-nûmer"
+  "billing-business-id": "KvK-nûmer",
+  "billing-country": "Lân (twa letters)",
+  "billing-website": "Webside"
 }

@@ -2451,5 +2451,7 @@
   "archive-board-confirm": "Yu sua se yu wantem akaevem bod ia?",
   "duplicate-board": "Mekem Seken Bod",
   "select-none": "No jusum wan samting",
-  "billing-business-id": "Namba blong bisnes"
+  "billing-business-id": "Namba blong bisnes",
+  "billing-country": "Kantri (tu leta)",
+  "billing-website": "Websaet"
 }

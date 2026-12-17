@@ -2451,5 +2451,7 @@
   "archive-board-confirm": "এই ব'ৰ্ড সংৰক্ষণাগাৰলৈ নিবলৈ আপুনি নিশ্চিত নে?",
   "duplicate-board": "বৰ্ডৰ প্ৰতিলিপি কৰক",
   "select-none": "এটাও নাবাছিব",
-  "billing-business-id": "ব্যৱসায় পঞ্জীয়ন নম্বৰ"
+  "billing-business-id": "ব্যৱসায় পঞ্জীয়ন নম্বৰ",
+  "billing-country": "দেশ (দুটা আখৰ)",
+  "billing-website": "ৱেবছাইট"
 }

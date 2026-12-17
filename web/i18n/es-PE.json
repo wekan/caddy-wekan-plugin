@@ -2451,5 +2451,7 @@
   "archive-board-confirm": "¿Estás seguro que quieres archivar este tablero?",
   "duplicate-board": "Duplicar tablero",
   "select-none": "No seleccionar ninguno",
-  "billing-business-id": "Identificador de la empresa"
+  "billing-business-id": "Identificador de la empresa",
+  "billing-country": "País (dos letras)",
+  "billing-website": "Sitio web"
 }

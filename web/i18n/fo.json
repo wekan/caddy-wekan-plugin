@@ -2451,5 +2451,7 @@
   "archive-board-confirm": "Ert tú vís/ur í, at tú vilt flyta hesa talvuna í goymslu?",
   "duplicate-board": "Tvítak talvu",
   "select-none": "Vel einki",
-  "billing-business-id": "V-tal"
+  "billing-business-id": "V-tal",
+  "billing-country": "Land (tveir bókstavir)",
+  "billing-website": "Heimasíða"
 }

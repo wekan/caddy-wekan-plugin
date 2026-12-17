@@ -2451,5 +2451,7 @@
   "archive-board-confirm": "Èka ɖe edzi be yeatsɔ kpekpeɖeŋu sia ayi nudzraɖoƒea?",
   "duplicate-board": "Wɔ kpekpeɖeŋu ƒe evelia",
   "select-none": "Mègatia aɖeke o",
-  "billing-business-id": "Dɔwɔƒe ƒe xexlẽdzesi"
+  "billing-business-id": "Dɔwɔƒe ƒe xexlẽdzesi",
+  "billing-country": "Dukɔ (nuŋɔŋlɔ eve)",
+  "billing-website": "Webgunu"
 }

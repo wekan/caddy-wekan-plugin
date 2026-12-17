@@ -2451,5 +2451,7 @@
   "archive-board-confirm": "Je i sigurt që dëshiron ta zhvendosësh këtë tabelë në arkiv?",
   "duplicate-board": "Dyfisho tabelën",
   "select-none": "Mos zgjidh asnjë",
-  "billing-business-id": "NIPT"
+  "billing-business-id": "NIPT",
+  "billing-country": "Shteti (dy shkronja)",
+  "billing-website": "Faqja e internetit"
 }

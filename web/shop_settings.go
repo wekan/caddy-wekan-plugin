@@ -219,6 +219,17 @@ func (s *Server) shopSettingsPage(w http.ResponseWriter, r *http.Request, u *Use
 			set["shopSettings.decrementStock"] = r.PostForm.Get("decrementStock") == "1"
 			set["shopSettings.confirmationEmail"] = r.PostForm.Get("confirmationEmail") == "1"
 		}
+		for _, field := range issuerContactFields {
+			if !r.PostForm.Has(field.Key) {
+				continue
+			}
+			value, valid := issuerContactValue(field.Key, r.PostForm.Get(field.Key), field.Limit)
+			if !valid {
+				http.Error(w, "Invalid Shop issuer contact", http.StatusBadRequest)
+				return
+			}
+			set["shopSettings."+field.Key] = value
+		}
 		if r.PostForm.Has("billingIssuerName") {
 			name, valid := shopContactField(r.PostForm.Get("billingIssuerName"), 200, false)
 			if !valid {

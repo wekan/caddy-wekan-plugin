@@ -2451,5 +2451,7 @@
   "archive-board-confirm": "Uqinisekile ufuna ukugcina le bhodi?",
   "duplicate-board": "Ibhodi ephindwe kabini",
   "select-none": "Ungakhethi nanye",
-  "billing-business-id": "Inombolo yeshishini"
+  "billing-business-id": "Inombolo yeshishini",
+  "billing-country": "Ilizwe (oonobumba ababini)",
+  "billing-website": "Iwebhusayithi"
 }

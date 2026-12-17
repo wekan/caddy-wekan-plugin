@@ -2391,5 +2391,7 @@
   "duplicate-board": "复制看板",
   "select-none": "全部不选",
   "board-view-group-scrum": "Scrum",
-  "billing-business-id": "企业编号"
+  "billing-business-id": "企业编号",
+  "billing-country": "国家（两个字母）",
+  "billing-website": "网站"
 }

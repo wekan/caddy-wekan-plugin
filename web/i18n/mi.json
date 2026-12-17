@@ -2451,5 +2451,7 @@
   "archive-board-confirm": "E tino hiahia ana koe ki te tuku i tēnei papa ki te pūranga?",
   "duplicate-board": "Tārite Papa",
   "select-none": "Kaua e tīpako",
-  "billing-business-id": "Tau pakihi"
+  "billing-business-id": "Tau pakihi",
+  "billing-country": "Whenua (kia rua ngā pū)",
+  "billing-website": "Paetukutuku"
 }

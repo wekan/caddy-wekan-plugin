@@ -2451,5 +2451,7 @@
   "archive-board-confirm": "እዚ ምዱድ ናብ መዕቀቢ ክትወስድ ርግጸኛ ዲኻ?",
   "duplicate-board": "ምዱድ ቅዳሕ",
   "select-none": "ዝኾነ ኣይትምረጽ",
-  "billing-business-id": "ቁጽር ንግድ"
+  "billing-business-id": "ቁጽር ንግድ",
+  "billing-country": "ዐድ (ክልኤ ፊደላት)",
+  "billing-website": "መውቅዕ"
 }

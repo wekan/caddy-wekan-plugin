@@ -2451,5 +2451,7 @@
   "archive-board-confirm": "Sito seguro de vołer meter sto quadro inte el archivio?",
   "duplicate-board": "Dopia el quadro",
   "select-none": "No sełesionar gnente",
-  "billing-business-id": "Partìa IVA de l'aziénda"
+  "billing-business-id": "Partìa IVA de l'aziénda",
+  "billing-country": "Paeze (do łetare)",
+  "billing-website": "Sito web"
 }

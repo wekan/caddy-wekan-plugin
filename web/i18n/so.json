@@ -2451,5 +2451,7 @@
   "archive-board-confirm": "Ma hubtaa inaad sabuuraddan u rarayso kaydka?",
   "duplicate-board": "Nuqul ka Samee Sabuuradda",
   "select-none": "Midna ha dooran",
-  "billing-business-id": "Lambarka ganacsiga"
+  "billing-business-id": "Lambarka ganacsiga",
+  "billing-country": "Dal (laba xaraf)",
+  "billing-website": "Bogga internetka"
 }

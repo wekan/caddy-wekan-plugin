@@ -2451,5 +2451,7 @@
   "archive-board-confirm": "Tem certeza de que deseja excluir este quadro?",
   "duplicate-board": "Duplicar Quadro",
   "select-none": "Não selecionar nenhum",
-  "billing-business-id": "CNPJ"
+  "billing-business-id": "CNPJ",
+  "billing-country": "País (duas letras)",
+  "billing-website": "Site"
 }

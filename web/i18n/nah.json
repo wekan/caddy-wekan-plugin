@@ -2451,5 +2451,7 @@
   "archive-board-confirm": "¿Tictemaca ticuicas pixcalco inin huapalli?",
   "duplicate-board": "Xicnelcopina huapalli",
   "select-none": "Amo xicpehpena tlein",
-  "billing-business-id": "Itlapohual tequiyotl"
+  "billing-business-id": "Itlapohual tequiyotl",
+  "billing-country": "Tlatocayotl (ome tlahcuilolli)",
+  "billing-website": "Página web"
 }

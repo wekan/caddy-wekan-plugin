@@ -2451,5 +2451,7 @@
   "archive-board-confirm": "ಈ ಫಲಕವನ್ನು ಸಂಗ್ರಹಕ್ಕೆ ಸರಿಸಲು ಖಚಿತವಾಗಿದ್ದೀರಾ?",
   "duplicate-board": "ಫಲಕವನ್ನು ನಕಲು ಮಾಡಿ",
   "select-none": "ಯಾವುದನ್ನೂ ಆಯ್ಕೆಮಾಡಬೇಡಿ",
-  "billing-business-id": "ವ್ಯಾಪಾರ ಗುರುತು ಸಂಖ್ಯೆ"
+  "billing-business-id": "ವ್ಯಾಪಾರ ಗುರುತು ಸಂಖ್ಯೆ",
+  "billing-country": "ದೇಶ (ಎರಡು ಅಕ್ಷರಗಳು)",
+  "billing-website": "ಜಾಲತಾಣ"
 }

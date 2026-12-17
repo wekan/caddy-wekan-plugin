@@ -327,7 +327,11 @@ func TestShopBoardView(t *testing.T) {
 	}})
 	update("boards", b.ID, bson.M{"shopSettings.decrementStock": false})
 	update("boards", b.ID, bson.M{
-		"shopSettings.vatPercent": 25, "shopSettings.billingIssuerName": "Shop <issuer>", "shopSettings.billingIssuerBusinessID": "BIZ-FIXTURE", "shopSettings.billingIssuerVATID": "VAT-FIXTURE",
+		"shopSettings.vatPercent": 25, "shopSettings.billingIssuerName": "Shop <issuer>", "shopSettings.billingIssuerCountry": "FI",
+		"shopSettings.billingIssuerEmail":      "store@example.org",
+		"shopSettings.billingIssuerPhone":      "+358 555 222",
+		"shopSettings.billingIssuerWebsite":    "https://store.example.org",
+		"shopSettings.billingIssuerBusinessID": "BIZ-FIXTURE", "shopSettings.billingIssuerVATID": "VAT-FIXTURE",
 		"shopSettings.billingIssuerAddress": "Shop Lane\nSuite <2>",
 		"shopSettings.billingFooter":        "Thank you <buyer>",
 		"shopSettings.paymentMethods": bson.A{
@@ -380,7 +384,7 @@ func TestShopBoardView(t *testing.T) {
 		t.Fatal(err)
 	}
 	if localized.StatusCode != http.StatusOK || !strings.Contains(string(finnish), "Laskuttaja Shop &lt;issuer&gt;") ||
-		!strings.Contains(string(finnish), "Y-tunnus BIZ-FIXTURE") || !strings.Contains(string(finnish), "ALV-numero VAT-FIXTURE") ||
+		!strings.Contains(string(finnish), "Y-tunnus BIZ-FIXTURE") || !strings.Contains(string(finnish), "store@example.org") || !strings.Contains(string(finnish), "ALV-numero VAT-FIXTURE") ||
 		!strings.Contains(string(finnish), `name="quote" value="`+quote[1]+`"`) {
 		t.Fatal("Finnish checkout did not render billing labels with the same quote")
 	}
@@ -410,6 +414,10 @@ func TestShopBoardView(t *testing.T) {
 	update("boards", b.ID, bson.M{"shopSettings.decrementStock": false})
 	for _, change := range []struct{ field, original, updated string }{
 		{"billingIssuerAddress", "Shop Lane\nSuite <2>", "Updated invoicer address"},
+		{"billingIssuerCountry", "FI", "DE"},
+		{"billingIssuerEmail", "store@example.org", "other@example.org"},
+		{"billingIssuerPhone", "+358 555 222", "+49 222"},
+		{"billingIssuerWebsite", "https://store.example.org", "https://other.example.org"},
 		{"billingFooter", "Thank you <buyer>", "Updated receipt footer"},
 		{"referenceType", "rf", "fi"},
 		{"stockFieldId", stockID, alternateStockID},
@@ -559,11 +567,16 @@ func TestShopBoardView(t *testing.T) {
 		billing.Instructions[4] != (shopInstructions{"SEPA", "SEPA fixture recipient", "DE89370400440532013000\nCOBADEFF"}) {
 		t.Errorf("saved payment details: %+v", billing)
 	}
-	if billing.IssuerName != wantBilling.IssuerName || billing.VATID != wantBilling.VATID ||
+	if billing.BusinessID != wantBilling.BusinessID ||
+		billing.Country != "FI" ||
+		billing.Email != "store@example.org" ||
+		billing.Phone != "+358 555 222" ||
+		billing.Website != "https://store.example.org" ||
+		billing.IssuerName != wantBilling.IssuerName || billing.VATID != wantBilling.VATID ||
 		billing.Address != wantBilling.Address || billing.Footer != wantBilling.Footer {
 		t.Errorf("saved billing details changed after checkout: %+v", saved.Order.Billing)
 	}
-	for _, text := range []string{"    https://pay.example.test/order?number=", "    https://paypal.me/TestSeller/25.00EUR", "    Invoice follows by email", "    Account fixture", "    DE89370400440532013000", "    COBADEFF", "    Present your voucher", "    Thank you <buyer>", "    Shop Lane\n    Suite <2>", "    BIZ-FIXTURE", "    VAT-FIXTURE", "    Shop <issuer>", " 20.00 EUR", " 5.00 EUR", " 25.00 EUR", "+358 123", "    1 Delivery Lane\n    Second floor", "    ![literal]"} {
+	for _, text := range []string{"    https://pay.example.test/order?number=", "    https://paypal.me/TestSeller/25.00EUR", "    Invoice follows by email", "    Account fixture", "    DE89370400440532013000", "    COBADEFF", "    Present your voucher", "    Thank you <buyer>", "    Shop Lane\n    Suite <2>", "    FI", "    store@example.org", "    +358 555 222", "    https://store.example.org", "    BIZ-FIXTURE", "    VAT-FIXTURE", "    Shop <issuer>", " 20.00 EUR", " 5.00 EUR", " 25.00 EUR", "+358 123", "    1 Delivery Lane\n    Second floor", "    ![literal]"} {
 		if !strings.Contains(saved.Description, text) {
 			t.Fatalf("order card lost %q", text)
 		}

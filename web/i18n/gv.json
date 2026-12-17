@@ -2451,5 +2451,7 @@
   "archive-board-confirm": "Vel oo shickyr dy vel oo gearree yn boayrd shoh y ghleashaghey gys y tashtey?",
   "duplicate-board": "Croo boayrd daa-chrooit",
   "select-none": "Ny reih veg",
-  "billing-business-id": "Earroo yn ghellal"
+  "billing-business-id": "Earroo yn ghellal",
+  "billing-country": "Çheer (daa lettyr)",
+  "billing-website": "Ynnyd-eggey"
 }

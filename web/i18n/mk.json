@@ -2451,5 +2451,7 @@
   "archive-board-confirm": "Дали сте сигурни дека сакате да ја архивирате оваа табла?",
   "duplicate-board": "Дуплирај го таблото",
   "select-none": "Не избирај ништо",
-  "billing-business-id": "Матичен број на субјект"
+  "billing-business-id": "Матичен број на субјект",
+  "billing-country": "Држава (две букви)",
+  "billing-website": "Веб-страница"
 }

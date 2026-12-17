@@ -2451,5 +2451,7 @@
   "archive-board-confirm": "Bu tagtany arhiwlemek isleýändigiňize ynanýarsyňyzmy?",
   "duplicate-board": "Gaýtalama tagtasy",
   "select-none": "Hiç birini saýlama",
-  "billing-business-id": "Kärhananyň belgisi"
+  "billing-business-id": "Kärhananyň belgisi",
+  "billing-country": "Ýurt (iki harp)",
+  "billing-website": "Web sahypa"
 }

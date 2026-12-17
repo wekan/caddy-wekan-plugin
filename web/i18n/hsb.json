@@ -2451,5 +2451,7 @@
   "archive-board-confirm": "Chceće tutu taflu woprawdźe archiwować?",
   "duplicate-board": "Taflu podwojić",
   "select-none": "Ničo njewubrać",
-  "billing-business-id": "Identifikaciske čisło předewzaća"
+  "billing-business-id": "Identifikaciske čisło předewzaća",
+  "billing-country": "Kraj (dwaj pismikaj)",
+  "billing-website": "Websydło"
 }

@@ -2451,5 +2451,7 @@
   "archive-board-confirm": "Oled-ik sinä tozi mugošt mel’t, miše tahtoid sirtta necen laudan Arhivaha?",
   "duplicate-board": "Kopirui laud",
   "select-none": "Ala vali nimidä",
-  "billing-business-id": "Firman tunduz"
+  "billing-business-id": "Firman tunduz",
+  "billing-country": "Ma (kaks' kirjamut)",
+  "billing-website": "Veb-sait"
 }

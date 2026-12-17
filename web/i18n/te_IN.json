@@ -2350,5 +2350,7 @@
   "duplicate-board": "నకిలీ బోర్డు",
   "select-none": "ఏదీ ఎంచుకోవద్దు",
   "board-view-group-scrum": "Scrum",
-  "billing-business-id": "వ్యాపార నమోదు సంఖ్య"
+  "billing-business-id": "వ్యాపార నమోదు సంఖ్య",
+  "billing-country": "దేశం (రెండు అక్షరాలు)",
+  "billing-website": "వెబ్‌సైట్"
 }

@@ -81,6 +81,22 @@
           input(type="text", name="billingIssuerBusinessID", maxlength="50", value="{{.Settings.billingIssuerBusinessID}}")
       p
         label
+          | {{t $.L "billing-country"}}
+          input(type="text", name="billingIssuerCountry", maxlength="2", value="{{.Settings.billingIssuerCountry}}")
+      p
+        label
+          | {{t $.L "email"}}
+          input(type="text", name="billingIssuerEmail", maxlength="200", value="{{.Settings.billingIssuerEmail}}")
+      p
+        label
+          | {{t $.L "billing-phone"}}
+          input(type="text", name="billingIssuerPhone", maxlength="50", value="{{.Settings.billingIssuerPhone}}")
+      p
+        label
+          | {{t $.L "billing-website"}}
+          input(type="text", name="billingIssuerWebsite", maxlength="200", value="{{.Settings.billingIssuerWebsite}}")
+      p
+        label
           | {{t $.L "billing-vat-id"}}
           input(type="text", name="billingIssuerVATID", maxlength="100", value="{{.Settings.billingIssuerVATID}}")
       p

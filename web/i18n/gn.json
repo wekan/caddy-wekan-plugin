@@ -2451,5 +2451,7 @@
   "archive-board-confirm": "Añetehápepa emongu'eséta ko peteĩcha Ñongatupyre-pe?",
   "duplicate-board": "Embojo'a peteĩcha",
   "select-none": "Ani eiporavo mba'eve",
-  "billing-business-id": "Ñemuha papapy"
+  "billing-business-id": "Ñemuha papapy",
+  "billing-country": "Tetã (mokõi tai)",
+  "billing-website": "Ñanduti renda"
 }

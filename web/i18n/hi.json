@@ -2451,5 +2451,7 @@
   "archive-board-confirm": "क्या आप वाकई इस बोर्ड को संग्रह में ले जाना चाहते हैं?",
   "duplicate-board": "बोर्ड की प्रतिलिपि बनाएँ",
   "select-none": "कोई भी न चुनें",
-  "billing-business-id": "व्यवसाय आईडी"
+  "billing-business-id": "व्यवसाय आईडी",
+  "billing-country": "देश (दो अक्षर)",
+  "billing-website": "वेबसाइट"
 }

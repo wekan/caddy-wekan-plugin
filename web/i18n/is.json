@@ -2451,5 +2451,7 @@
   "archive-board-confirm": "Ertu viss um að þú viljir færa þessa töflu í safn?",
   "duplicate-board": "Afrita töflu",
   "select-none": "Velja ekkert",
-  "billing-business-id": "Kennitala fyrirtækis"
+  "billing-business-id": "Kennitala fyrirtækis",
+  "billing-country": "Land (tveir stafir)",
+  "billing-website": "Vefsíða"
 }

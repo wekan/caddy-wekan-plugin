@@ -2451,5 +2451,7 @@
   "archive-board-confirm": "Да ли сте сигурни да желите да спакујете ову таблу у архив?",
   "duplicate-board": "Умножи један примерак",
   "select-none": "Не изабери ништа",
-  "billing-business-id": "Матични број"
+  "billing-business-id": "Матични број",
+  "billing-country": "Држава (два слова)",
+  "billing-website": "Веб-сајт"
 }

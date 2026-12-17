@@ -2451,5 +2451,7 @@
   "archive-board-confirm": "Bu lövhəni arxivləşdirmək istədiyinizə əminsiniz?",
   "duplicate-board": "Dublikat lövhə",
   "select-none": "Heç birini seçmə",
-  "billing-business-id": "VÖEN"
+  "billing-business-id": "VÖEN",
+  "billing-country": "Ölkə (iki hərf)",
+  "billing-website": "Veb sayt"
 }

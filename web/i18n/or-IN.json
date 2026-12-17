@@ -2391,5 +2391,7 @@
   "duplicate-board": "ନକଲ ବୋର୍ଡ",
   "select-none": "କିଛି ଚୟନ କରନ୍ତୁ ନାହିଁ",
   "board-view-group-scrum": "Scrum",
-  "billing-business-id": "ବ୍ୟବସାୟ ପରିଚୟ ସଂଖ୍ୟା"
+  "billing-business-id": "ବ୍ୟବସାୟ ପରିଚୟ ସଂଖ୍ୟା",
+  "billing-country": "ଦେଶ (ଦୁଇଟି ଅକ୍ଷର)",
+  "billing-website": "ୱେବସାଇଟ"
 }

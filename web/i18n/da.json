@@ -2451,5 +2451,7 @@
   "archive-board-confirm": "Er du sikker på, at du vil arkivere denne tavle?",
   "duplicate-board": "Duplikér tavle",
   "select-none": "Vælg ingen",
-  "billing-business-id": "CVR-nummer"
+  "billing-business-id": "CVR-nummer",
+  "billing-country": "Land (to bogstaver)",
+  "billing-website": "Hjemmeside"
 }

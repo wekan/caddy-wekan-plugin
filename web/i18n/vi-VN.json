@@ -2451,5 +2451,7 @@
   "archive-board-confirm": "Bạn có chắc chắn muốn lưu trữ bảng này không?",
   "duplicate-board": "Bảng trùng lặp",
   "select-none": "Không chọn bảng nào",
-  "billing-business-id": "Mã số doanh nghiệp"
+  "billing-business-id": "Mã số doanh nghiệp",
+  "billing-country": "Quốc gia (hai chữ cái)",
+  "billing-website": "Trang web"
 }

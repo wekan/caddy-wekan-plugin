@@ -2451,5 +2451,7 @@
   "archive-board-confirm": "Beutoi droeneueh keuneuk geuarsip papan nyoe?",
   "duplicate-board": "Salén Papan",
   "select-none": "Bek pileh meusapeue",
-  "billing-business-id": "Nomor usaha"
+  "billing-business-id": "Nomor usaha",
+  "billing-country": "Nanggroe (dua haraih)",
+  "billing-website": "Situs web"
 }

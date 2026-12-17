@@ -2451,5 +2451,7 @@
   "archive-board-confirm": "이 보드를 보관하시겠습니까?",
   "duplicate-board": "보드 복사",
   "select-none": "모두 선택 해제",
-  "billing-business-id": "사업자 등록 번호"
+  "billing-business-id": "사업자 등록 번호",
+  "billing-country": "국가 (두 글자)",
+  "billing-website": "웹사이트"
 }

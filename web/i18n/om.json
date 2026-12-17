@@ -2451,5 +2451,7 @@
   "archive-board-confirm": "Gabatee kana kuusuu akka barbaaddu mirkaneeffatteettaa?",
   "duplicate-board": "Gabatee Dachaa Uumi",
   "select-none": "Homaa hin filin",
-  "billing-business-id": "Lakkoofsa daldalaa"
+  "billing-business-id": "Lakkoofsa daldalaa",
+  "billing-country": "Biyya (qubee lama)",
+  "billing-website": "Marsariitii"
 }

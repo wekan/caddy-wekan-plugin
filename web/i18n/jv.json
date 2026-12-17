@@ -2451,5 +2451,7 @@
   "archive-board-confirm": "Apa sampeyan yakin arep mindhah papan iki menyang arsip?",
   "duplicate-board": "Gandhakake Papan",
   "select-none": "Aja pilih apa wae",
-  "billing-business-id": "Nomer usaha"
+  "billing-business-id": "Nomer usaha",
+  "billing-country": "Negara (rong aksara)",
+  "billing-website": "Situs web"
 }

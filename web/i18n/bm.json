@@ -2451,5 +2451,7 @@
   "archive-board-confirm": "I dalen b'a la ko i bɛ tabali in bila marayɔrɔ la?",
   "duplicate-board": "Tabali bɔ kopi",
   "select-none": "Foyi kana sugandi",
-  "billing-business-id": "Baara nimɔrɔ"
+  "billing-business-id": "Baara nimɔrɔ",
+  "billing-country": "Jamana (sɛbɛnni fila)",
+  "billing-website": "Ɛntɛrinɛti yɔrɔ"
 }

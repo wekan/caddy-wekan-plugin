@@ -2451,5 +2451,7 @@
   "archive-board-confirm": "Uzi neza ko ushaka kwimurira iki kibaho mu bubiko?",
   "duplicate-board": "Kora Kopi y'Ikibaho",
   "select-none": "Ntugire icyo uhitamo",
-  "billing-business-id": "Nomero y'ikigo"
+  "billing-business-id": "Nomero y'ikigo",
+  "billing-country": "Igihugu (indome zibiri)",
+  "billing-website": "Urubuga"
 }

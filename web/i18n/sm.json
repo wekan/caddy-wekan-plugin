@@ -2451,5 +2451,7 @@
   "archive-board-confirm": "E te mautinoa e te manao e sii lenei laupapa i le teuina?",
   "duplicate-board": "Faaluaina le Laupapa",
   "select-none": "Aua le filifilia se mea",
-  "billing-business-id": "Numera o le pisinisi"
+  "billing-business-id": "Numera o le pisinisi",
+  "billing-country": "Atunuu (mataitusi e lua)",
+  "billing-website": "Upega tafaigaluega"
 }

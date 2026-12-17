@@ -2454,5 +2454,7 @@
   "archive-board-confirm": "raSvam polmeH DaqDaq DavIHmoH DaneHbej'a'?",
   "duplicate-board": "raS velqa' chenmoH",
   "select-none": "pagh yIwIv",
-  "billing-business-id": "malja' mI'"
+  "billing-business-id": "malja' mI'",
+  "billing-country": "Sep (cha' ngutlh)",
+  "billing-website": "Internet Daq"
 }

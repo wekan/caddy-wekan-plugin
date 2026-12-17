@@ -2451,5 +2451,7 @@
   "archive-board-confirm": "このボードをアーカイブしてもよろしいですか?",
   "duplicate-board": "ボードの複製",
   "select-none": "すべて選択解除",
-  "billing-business-id": "法人番号"
+  "billing-business-id": "法人番号",
+  "billing-country": "国（2文字）",
+  "billing-website": "ウェブサイト"
 }

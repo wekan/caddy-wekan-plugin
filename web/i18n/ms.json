@@ -2451,5 +2451,7 @@
   "archive-board-confirm": "Anda pasti untuk mengarkibkan papan ini?",
   "duplicate-board": "Pendua Papan",
   "select-none": "Jangan pilih apa-apa",
-  "billing-business-id": "Nombor pendaftaran perniagaan"
+  "billing-business-id": "Nombor pendaftaran perniagaan",
+  "billing-country": "Negara (dua huruf)",
+  "billing-website": "Laman web"
 }
