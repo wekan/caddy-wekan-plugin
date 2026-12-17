@@ -574,15 +574,30 @@ func historySummary(lang, dateFormat string, row, content map[string]any) string
 			if before == nil && after == nil {
 				break
 			}
-			dateText := func(snapshot map[string]any) string {
+			dateText := func(snapshot map[string]any, missingKind string) string {
+				if snapshot == nil && row["changeType"] == missingKind {
+					return "—"
+				}
+				if docString(snapshot, "field") != field {
+					return ""
+				}
+				if v, present := snapshot["value"]; present && v == nil {
+					return "—"
+				}
 				if value, ok := historyValue(snapshot); ok {
 					if date, ok := value.(time.Time); ok {
 						return formatDateByUserPreference(date, dateFormat, true, "")
 					}
 				}
-				return "—"
+				return ""
 			}
-			previous, current := dateText(before), dateText(after)
+			previous, current := dateText(before, "added"), dateText(after, "removed")
+			if previous == "" {
+				return current
+			}
+			if current == "" {
+				return previous
+			}
 			if previous != current {
 				return previous + " → " + current
 			}

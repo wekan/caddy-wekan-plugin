@@ -493,6 +493,35 @@ func TestHistoryViewLifecycleFilter(t *testing.T) {
 
 }
 
+func TestHistoryViewIncompleteDates(t *testing.T) {
+	for _, tc := range []struct{ entity, group, field string }{
+		{"card", "dates", "receivedAt"}, {"card", "dates", "startAt"}, {"card", "dates", "dueAt"}, {"card", "dates", "endAt"},
+		{"list", "lifecycle", "deletedAt"}, {"swimlane", "lifecycle", "deletedAt"}, {"card", "lifecycle", "deletedAt"},
+		{"checklist", "checklists", "dueAt"}, {"checklistItem", "checklists", "dueAt"},
+		{"card", "customFields", "vote.end"}, {"card", "customFields", "poker.end"},
+	} {
+		known := map[string]any{"field": tc.field, "value": int64(1795815000000), "isDate": true}
+		empty := map[string]any{"field": tc.field, "value": nil}
+		const date = "2026-11-27 21:30"
+		for _, change := range []struct {
+			kind          string
+			before, after any
+			want          string
+		}{
+			{"added", nil, known, "— → " + date}, {"removed", known, nil, date + " → —"},
+			{"edited", nil, known, date}, {"edited", known, nil, date},
+			{"edited", empty, known, "— → " + date}, {"edited", known, empty, date + " → —"},
+			{"edited", map[string]any{"field": "other", "value": nil}, known, date},
+			{"edited", map[string]any{"field": tc.field}, known, date},
+		} {
+			row := map[string]any{"entityType": tc.entity, "group": tc.group, "changeType": change.kind, "previousContent": change.before, "newContent": change.after}
+			if got := historySummary("en", "", row, historyViewContent(row)); got != change.want {
+				t.Errorf("%s %s %s: got %q want %q", tc.entity, tc.field, change.kind, got, change.want)
+			}
+		}
+	}
+}
+
 func TestHistoryViewIntegerDate(t *testing.T) {
 	row := map[string]any{"entityType": "card", "group": "dates"}
 	content := map[string]any{"field": "dueAt", "value": int64(1795815000000), "isDate": true}
