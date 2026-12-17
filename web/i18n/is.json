@@ -2456,5 +2456,7 @@
   "billing-website": "Vefsíða",
   "billing-payment-terms": "Greiðslufrestur í dögum",
   "billing-penalty-interest": "Dráttarvextir",
-  "billing-reverse-charge": "Öfug skattskylda: kaupandi greiðir virðisaukaskatt"
+  "billing-reverse-charge": "Öfug skattskylda: kaupandi greiðir virðisaukaskatt",
+  "billing-method-swish": "Swish-greiðsla",
+  "billing-field-payee": "Swish-númer"
 }

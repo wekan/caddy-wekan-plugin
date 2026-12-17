@@ -2456,5 +2456,7 @@
   "billing-website": "Web k'iti",
   "billing-payment-terms": "Pagana p'unchawkuna",
   "billing-penalty-interest": "Qhipasqa mirachiy",
-  "billing-reverse-charge": "Kutichisqa cobro: IVA-ta rantiqmi pagan"
+  "billing-reverse-charge": "Kutichisqa cobro: IVA-ta rantiqmi pagan",
+  "billing-method-swish": "Swish pagay",
+  "billing-field-payee": "Swish yupay"
 }

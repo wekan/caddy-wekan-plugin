@@ -2456,5 +2456,7 @@
   "billing-website": "Shafin yanar gizo",
   "billing-payment-terms": "Wa'adin biya a kwanaki",
   "billing-penalty-interest": "Ribar jinkiri",
-  "billing-reverse-charge": "Juyar da caji: mai saye ne ke biyan harajin VAT"
+  "billing-reverse-charge": "Juyar da caji: mai saye ne ke biyan harajin VAT",
+  "billing-method-swish": "Biya da Swish",
+  "billing-field-payee": "Lambar Swish"
 }

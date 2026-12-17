@@ -2456,5 +2456,7 @@
   "billing-website": "เว็บไซต์",
   "billing-payment-terms": "เงื่อนไขการชำระเงิน (วัน)",
   "billing-penalty-interest": "ดอกเบี้ยผิดนัด",
-  "billing-reverse-charge": "กลไกย้อนกลับ: ผู้ซื้อเป็นผู้ชำระภาษีมูลค่าเพิ่ม"
+  "billing-reverse-charge": "กลไกย้อนกลับ: ผู้ซื้อเป็นผู้ชำระภาษีมูลค่าเพิ่ม",
+  "billing-method-swish": "ชำระด้วย Swish",
+  "billing-field-payee": "หมายเลข Swish"
 }

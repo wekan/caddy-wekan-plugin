@@ -2456,5 +2456,7 @@
   "billing-website": "ويب سائيٽ",
   "billing-payment-terms": "ادائگي جي مدت ڏينهن ۾",
   "billing-penalty-interest": "دير جو ڏنڊ سود",
-  "billing-reverse-charge": "ريورس چارج: VAT خريدار ادا ڪري ٿو"
+  "billing-reverse-charge": "ريورس چارج: VAT خريدار ادا ڪري ٿو",
+  "billing-method-swish": "Swish ادائگي",
+  "billing-field-payee": "Swish نمبر"
 }

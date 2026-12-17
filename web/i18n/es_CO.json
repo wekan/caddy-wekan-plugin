@@ -2456,5 +2456,7 @@
   "billing-website": "Sitio web",
   "billing-payment-terms": "Plazo de pago en días",
   "billing-penalty-interest": "Interés de demora",
-  "billing-reverse-charge": "Inversión del sujeto pasivo: el IVA lo paga el comprador"
+  "billing-reverse-charge": "Inversión del sujeto pasivo: el IVA lo paga el comprador",
+  "billing-method-swish": "Pago con Swish",
+  "billing-field-payee": "Número de Swish"
 }

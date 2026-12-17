@@ -2456,5 +2456,7 @@
   "billing-website": "Lec'hienn",
   "billing-payment-terms": "Termen paeañ e devezhioù",
   "billing-penalty-interest": "Kampi dale",
-  "billing-reverse-charge": "Kemm karg: an TGO a vez paeet gant ar prener"
+  "billing-reverse-charge": "Kemm karg: an TGO a vez paeet gant ar prener",
+  "billing-method-swish": "Swish (Sveden)",
+  "billing-field-payee": "Niverenn Swish"
 }

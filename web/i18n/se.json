@@ -2456,5 +2456,7 @@
   "billing-website": "Neahttasiidu",
   "billing-payment-terms": "Máksoáigi beivviin",
   "billing-penalty-interest": "Maŋŋonanreantu",
-  "billing-reverse-charge": "Jorgalan vearuhus: oastti máksá MVA"
+  "billing-reverse-charge": "Jorgalan vearuhus: oastti máksá MVA",
+  "billing-method-swish": "Swish-máksu",
+  "billing-field-payee": "Swish-nummir"
 }

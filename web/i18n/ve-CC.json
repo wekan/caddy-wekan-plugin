@@ -2456,5 +2456,7 @@
   "billing-website": "Sito web",
   "billing-payment-terms": "Tèrmini de pagamento in dì",
   "billing-penalty-interest": "Interesi de mora",
-  "billing-reverse-charge": "Inversion contàbiłe: l'IVA ła paga chi che conpra"
+  "billing-reverse-charge": "Inversion contàbiłe: l'IVA ła paga chi che conpra",
+  "billing-method-swish": "Pagamento co Swish",
+  "billing-field-payee": "Nùmaro Swish"
 }

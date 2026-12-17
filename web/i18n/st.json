@@ -2456,5 +2456,7 @@
   "billing-website": "Webosaete",
   "billing-payment-terms": "Matsatsi a tefo",
   "billing-penalty-interest": "Tswala ya kotlo",
-  "billing-reverse-charge": "Tefiso e kgutliseditsweng: VAT e lefuwa ke moreki"
+  "billing-reverse-charge": "Tefiso e kgutliseditsweng: VAT e lefuwa ke moreki",
+  "billing-method-swish": "Tefo ka Swish",
+  "billing-field-payee": "Nomoro ya Swish"
 }

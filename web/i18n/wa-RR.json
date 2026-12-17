@@ -2456,5 +2456,7 @@
   "billing-website": "Websayt",
   "billing-payment-terms": "Termino han pagbayad ha mga adlaw",
   "billing-penalty-interest": "Interes nga multa",
-  "billing-reverse-charge": "Baliskad nga pagsingil: an VAT ginbabayaran han pumapalit"
+  "billing-reverse-charge": "Baliskad nga pagsingil: an VAT ginbabayaran han pumapalit",
+  "billing-method-swish": "Pagbayad ha Swish",
+  "billing-field-payee": "Numero han Swish"
 }

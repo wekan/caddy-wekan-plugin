@@ -2464,5 +2464,7 @@
   "billing-website": "Website",
   "billing-payment-terms": "Payment terms in days",
   "billing-penalty-interest": "Penalty interest",
-  "billing-reverse-charge": "Reverse charge: VAT is paid by the buyer"
+  "billing-reverse-charge": "Reverse charge: VAT is paid by the buyer",
+  "billing-method-swish": "Swish",
+  "billing-field-payee": "Swish number"
 }

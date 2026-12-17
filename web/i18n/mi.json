@@ -2456,5 +2456,7 @@
   "billing-website": "Paetukutuku",
   "billing-payment-terms": "Ngā rā hei utu",
   "billing-penalty-interest": "Huamoni whiu",
-  "billing-reverse-charge": "Utu whakamuri: mā te kaihoko te tāke hokohoko e utu"
+  "billing-reverse-charge": "Utu whakamuri: mā te kaihoko te tāke hokohoko e utu",
+  "billing-method-swish": "Swish (utu o Huitene)",
+  "billing-field-payee": "Tau Swish"
 }

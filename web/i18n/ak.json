@@ -2456,5 +2456,7 @@
   "billing-website": "Wɛbsaet",
   "billing-payment-terms": "Ka tua bere wɔ nna mu",
   "billing-penalty-interest": "Asotwe mfɛntom",
-  "billing-reverse-charge": "Ka a wɔsan de ma: ɔtɔfo na ɔtua VAT"
+  "billing-reverse-charge": "Ka a wɔsan de ma: ɔtɔfo na ɔtua VAT",
+  "billing-method-swish": "Swish (Sweden)",
+  "billing-field-payee": "Swish nɔma"
 }

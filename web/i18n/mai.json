@@ -2456,5 +2456,7 @@
   "billing-website": "वेबसाइट",
   "billing-payment-terms": "दिनमे भुगतान शर्त",
   "billing-penalty-interest": "दंड ब्याज",
-  "billing-reverse-charge": "रिवर्स चार्ज: वैट खरीदार द्वारा देल जाइत अछि"
+  "billing-reverse-charge": "रिवर्स चार्ज: वैट खरीदार द्वारा देल जाइत अछि",
+  "billing-method-swish": "स्विश",
+  "billing-field-payee": "Swish संख्या"
 }

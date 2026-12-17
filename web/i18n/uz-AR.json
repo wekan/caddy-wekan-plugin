@@ -2456,5 +2456,7 @@
   "billing-website": "وېب-سایت",
   "billing-payment-terms": "تۉلاو مدتی کونلرده",
   "billing-penalty-interest": "پېنیه",
-  "billing-reverse-charge": "تېسکری سالیق: قۉشیلگن قیمت سالیغینی خریدار تۉلهیدی"
+  "billing-reverse-charge": "تېسکری سالیق: قۉشیلگن قیمت سالیغینی خریدار تۉلهیدی",
+  "billing-method-swish": "Swish بیلن تۉلاو",
+  "billing-field-payee": "Swish رقمی"
 }

@@ -2456,5 +2456,7 @@
   "billing-website": "Web sitesi",
   "billing-payment-terms": "Gün olarak ödeme vadesi",
   "billing-penalty-interest": "Gecikme faizi",
-  "billing-reverse-charge": "Sorumlu sıfatıyla: KDV alıcı tarafından ödenir"
+  "billing-reverse-charge": "Sorumlu sıfatıyla: KDV alıcı tarafından ödenir",
+  "billing-method-swish": "Swish ile ödeme",
+  "billing-field-payee": "Swish numarası"
 }

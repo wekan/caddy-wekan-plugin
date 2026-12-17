@@ -2456,5 +2456,7 @@
   "billing-website": "网站",
   "billing-payment-terms": "付款期限（天）",
   "billing-penalty-interest": "滞纳利息",
-  "billing-reverse-charge": "反向征收：增值税由买方缴纳"
+  "billing-reverse-charge": "反向征收：增值税由买方缴纳",
+  "billing-method-swish": "Swish 支付",
+  "billing-field-payee": "Swish 号码"
 }

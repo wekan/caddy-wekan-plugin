@@ -2456,5 +2456,7 @@
   "billing-website": "Bevüresodatopäd",
   "billing-payment-terms": "Tim pelama in dels",
   "billing-penalty-interest": "Nedadivid",
-  "billing-reverse-charge": "Pel geik: trip läükumavöla pepelon fa remel"
+  "billing-reverse-charge": "Pel geik: trip läükumavöla pepelon fa remel",
+  "billing-method-swish": "Pelön me Swish",
+  "billing-field-payee": "Num Swish"
 }

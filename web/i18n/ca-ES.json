@@ -2396,5 +2396,7 @@
   "billing-website": "Lloc web",
   "billing-payment-terms": "Termini de pagament en dies",
   "billing-penalty-interest": "Interès de demora",
-  "billing-reverse-charge": "Inversió del subjecte passiu: l'IVA el paga el comprador"
+  "billing-reverse-charge": "Inversió del subjecte passiu: l'IVA el paga el comprador",
+  "billing-method-swish": "Swish (Suècia)",
+  "billing-field-payee": "Número Swish"
 }

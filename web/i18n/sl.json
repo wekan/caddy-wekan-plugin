@@ -2456,5 +2456,7 @@
   "billing-website": "Spletna stran",
   "billing-payment-terms": "Plačilni rok v dneh",
   "billing-penalty-interest": "Zamudne obresti",
-  "billing-reverse-charge": "Obrnjena davčna obveznost: DDV plača kupec"
+  "billing-reverse-charge": "Obrnjena davčna obveznost: DDV plača kupec",
+  "billing-method-swish": "Plačilo s Swish",
+  "billing-field-payee": "Številka Swish"
 }

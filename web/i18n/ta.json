@@ -2456,5 +2456,7 @@
   "billing-website": "இணையதளம்",
   "billing-payment-terms": "கட்டண நிபந்தனைகள் (நாட்களில்)",
   "billing-penalty-interest": "தாமத வட்டி",
-  "billing-reverse-charge": "தலைகீழ் கட்டணம்: VAT-ஐ வாங்குபவர் செலுத்துவார்"
+  "billing-reverse-charge": "தலைகீழ் கட்டணம்: VAT-ஐ வாங்குபவர் செலுத்துவார்",
+  "billing-method-swish": "Swish கட்டணம்",
+  "billing-field-payee": "Swish எண்"
 }

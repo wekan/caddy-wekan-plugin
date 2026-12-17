@@ -2456,5 +2456,7 @@
   "billing-website": "መውቅዕ",
   "billing-payment-terms": "ሸርጣት ክፍሊት ብዮም",
   "billing-penalty-interest": "ወለድ ቅጽዐት",
-  "billing-reverse-charge": "ክፍሊት ግልባጥ፡ ግብር ዋጋ ለለሸቅ ልከፍሎ"
+  "billing-reverse-charge": "ክፍሊት ግልባጥ፡ ግብር ዋጋ ለለሸቅ ልከፍሎ",
+  "billing-method-swish": "ክፍሊት ብ Swish",
+  "billing-field-payee": "ቁጽር Swish"
 }

@@ -2456,5 +2456,7 @@
   "billing-website": "Marsariitii",
   "billing-payment-terms": "Haala kaffaltii guyyaadhaan",
   "billing-penalty-interest": "Dhala adabbii",
-  "billing-reverse-charge": "Kaffaltii garagalchaa: VAT kan kaffalu bitaa dha"
+  "billing-reverse-charge": "Kaffaltii garagalchaa: VAT kan kaffalu bitaa dha",
+  "billing-method-swish": "Swish (kaffaltii Swiidin)",
+  "billing-field-payee": "Lakkoofsa Swish"
 }

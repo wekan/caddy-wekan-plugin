@@ -2456,5 +2456,7 @@
   "billing-website": "ვებსაიტი",
   "billing-payment-terms": "გადახდის ვადა დღეებში",
   "billing-penalty-interest": "საურავი",
-  "billing-reverse-charge": "საპირისპირო დაბეგვრა: დღგ-ს იხდის მყიდველი"
+  "billing-reverse-charge": "საპირისპირო დაბეგვრა: დღგ-ს იხდის მყიდველი",
+  "billing-method-swish": "Swish გადახდა",
+  "billing-field-payee": "Swish ნომერი"
 }

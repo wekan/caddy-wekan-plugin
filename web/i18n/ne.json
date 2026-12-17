@@ -2456,5 +2456,7 @@
   "billing-website": "वेबसाइट",
   "billing-payment-terms": "भुक्तानी अवधि दिनमा",
   "billing-penalty-interest": "हर्जाना ब्याज",
-  "billing-reverse-charge": "रिभर्स चार्ज: मू.अ.कर खरिदकर्ताले तिर्छ"
+  "billing-reverse-charge": "रिभर्स चार्ज: मू.अ.कर खरिदकर्ताले तिर्छ",
+  "billing-method-swish": "स्विश",
+  "billing-field-payee": "Swish नम्बर"
 }

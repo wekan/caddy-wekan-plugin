@@ -2456,5 +2456,7 @@
   "billing-website": "ⴰⵙⵉⵜ ⵏ ⵡⵉⴱ",
   "billing-payment-terms": "ⴰⵙⵓⵔⵙ ⵏ ⵓⵅⵍⵍⵚ ⵙ ⵡⵓⵙⵙⴰⵏ",
   "billing-penalty-interest": "ⵜⴰⴼⴰⵢⴷⴰ ⵏ ⵓⵙⵎⴰⵜⵜⵓ",
-  "billing-reverse-charge": "ⴰⵙⵙⴰⵖ ⴰⵎⵓⵔⵓⵔ: ⵜⴰⵊⴱⴰⵢⵜ ⵅⴼ ⵜⵏⴰⴼⵍⵓⵜ ⵜⴰⵎⵔⵏⵓⵜ ⵉⵜⵜⵅⵍⵍⵚⵉⵜ ⵓⵎⵙⴰⵖ"
+  "billing-reverse-charge": "ⴰⵙⵙⴰⵖ ⴰⵎⵓⵔⵓⵔ: ⵜⴰⵊⴱⴰⵢⵜ ⵅⴼ ⵜⵏⴰⴼⵍⵓⵜ ⵜⴰⵎⵔⵏⵓⵜ ⵉⵜⵜⵅⵍⵍⵚⵉⵜ ⵓⵎⵙⴰⵖ",
+  "billing-method-swish": "ⴰⵅⵍⵍⵚ ⵙ Swish",
+  "billing-field-payee": "ⵓⵟⵟⵓⵏ ⵏ Swish"
 }

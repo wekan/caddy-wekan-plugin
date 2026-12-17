@@ -2456,5 +2456,7 @@
   "billing-website": "Webhusaiti",
   "billing-payment-terms": "Mazuva ekubhadhara",
   "billing-penalty-interest": "Mubereko wechirango",
-  "billing-reverse-charge": "Mubhadharo wakadzokororwa: VAT inobhadharwa nemutengi"
+  "billing-reverse-charge": "Mubhadharo wakadzokororwa: VAT inobhadharwa nemutengi",
+  "billing-method-swish": "Kubhadhara neSwish",
+  "billing-field-payee": "Nhamba yeSwish"
 }

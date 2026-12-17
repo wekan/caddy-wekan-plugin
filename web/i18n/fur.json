@@ -2456,5 +2456,7 @@
   "billing-website": "Sît web",
   "billing-payment-terms": "Tiermin di paiament in dîs",
   "billing-penalty-interest": "Interès di more",
-  "billing-reverse-charge": "Inversion contabil: la IVA le paie il compradôr"
+  "billing-reverse-charge": "Inversion contabil: la IVA le paie il compradôr",
+  "billing-method-swish": "Paiament Swish",
+  "billing-field-payee": "Numar Swish"
 }

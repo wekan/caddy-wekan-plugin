@@ -2456,5 +2456,7 @@
   "billing-website": "Retejo",
   "billing-payment-terms": "Pagkondiĉoj en tagoj",
   "billing-penalty-interest": "Prokrasta interezo",
-  "billing-reverse-charge": "Inversa imposto: la aĉetanto pagas la AVI"
+  "billing-reverse-charge": "Inversa imposto: la aĉetanto pagas la AVI",
+  "billing-method-swish": "Swish-pago",
+  "billing-field-payee": "Swish-numero"
 }

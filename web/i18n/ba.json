@@ -2456,5 +2456,7 @@
   "billing-website": "Веб-сайт",
   "billing-payment-terms": "Түләү срогы (көндәрҙә)",
   "billing-penalty-interest": "Штраф проценты",
-  "billing-reverse-charge": "Кире һалым: НДС-ты һатып алыусы түләй"
+  "billing-reverse-charge": "Кире һалым: НДС-ты һатып алыусы түләй",
+  "billing-method-swish": "Swish (Швеция)",
+  "billing-field-payee": "Swish номеры"
 }

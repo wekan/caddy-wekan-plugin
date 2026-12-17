@@ -2456,5 +2456,7 @@
   "billing-website": "Webusaithi",
   "billing-payment-terms": "Maḓuvha a mbadelo",
   "billing-penalty-interest": "Mbuelo ya khaṱhulo",
-  "billing-reverse-charge": "Mbadelo i humiswaho: muthelo wa VAT u badelwa nga muthengi"
+  "billing-reverse-charge": "Mbadelo i humiswaho: muthelo wa VAT u badelwa nga muthengi",
+  "billing-method-swish": "Mbadelo nga Swish",
+  "billing-field-payee": "Nomboro ya Swish"
 }

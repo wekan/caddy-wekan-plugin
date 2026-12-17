@@ -2456,5 +2456,7 @@
   "billing-website": "Uepisaiti",
   "billing-payment-terms": "Ngaahi tuʻutuʻuni totongi ʻi he ʻaho",
   "billing-penalty-interest": "Tupu tautea",
-  "billing-reverse-charge": "Totongi fakafoki: ʻoku totongi ʻe he tokotaha fakatau ʻa e VAT"
+  "billing-reverse-charge": "Totongi fakafoki: ʻoku totongi ʻe he tokotaha fakatau ʻa e VAT",
+  "billing-method-swish": "Totongi ʻaki ʻa e Swish",
+  "billing-field-payee": "Fika Swish"
 }

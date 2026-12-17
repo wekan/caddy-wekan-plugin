@@ -2456,5 +2456,7 @@
   "billing-website": "Web sahypa",
   "billing-payment-terms": "Töleg şertleri günlerde",
   "billing-penalty-interest": "Jerime göterimi",
-  "billing-reverse-charge": "Ters salgyt: GBS-ni alyjy tölär"
+  "billing-reverse-charge": "Ters salgyt: GBS-ni alyjy tölär",
+  "billing-method-swish": "Swish bilen töleg",
+  "billing-field-payee": "Swish belgisi"
 }

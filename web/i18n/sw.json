@@ -2456,5 +2456,7 @@
   "billing-website": "Tovuti",
   "billing-payment-terms": "Masharti ya malipo kwa siku",
   "billing-penalty-interest": "Riba ya adhabu",
-  "billing-reverse-charge": "Malipo kinyume: VAT inalipwa na mnunuzi"
+  "billing-reverse-charge": "Malipo kinyume: VAT inalipwa na mnunuzi",
+  "billing-method-swish": "Malipo ya Swish",
+  "billing-field-payee": "Nambari ya Swish"
 }

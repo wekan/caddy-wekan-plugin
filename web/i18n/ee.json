@@ -2456,5 +2456,7 @@
   "billing-website": "Webgunu",
   "billing-payment-terms": "Fexexe ƒe ŋkekewo",
   "billing-penalty-interest": "Tɔtrɔ ƒe dzidzime fe",
-  "billing-reverse-charge": "Fe trɔtrɔ: nuƒlela xea VAT adzɔ"
+  "billing-reverse-charge": "Fe trɔtrɔ: nuƒlela xea VAT adzɔ",
+  "billing-method-swish": "Swish fexexe",
+  "billing-field-payee": "Swish xexlẽdzesi"
 }

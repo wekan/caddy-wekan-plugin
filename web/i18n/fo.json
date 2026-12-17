@@ -2456,5 +2456,7 @@
   "billing-website": "Heimasíða",
   "billing-payment-terms": "Gjaldfreist í døgum",
   "billing-penalty-interest": "Dráttarrenta",
-  "billing-reverse-charge": "Umvend avgjaldsskylda: MVG verður goldið av keyparanum"
+  "billing-reverse-charge": "Umvend avgjaldsskylda: MVG verður goldið av keyparanum",
+  "billing-method-swish": "Swish-gjald",
+  "billing-field-payee": "Swish-nummar"
 }

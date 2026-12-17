@@ -2456,5 +2456,7 @@
   "billing-website": "אתר אינטרנט",
   "billing-payment-terms": "תנאי תשלום בימים",
   "billing-penalty-interest": "ריבית פיגורים",
-  "billing-reverse-charge": "חיוב הפוך: המע״מ משולם על ידי הקונה"
+  "billing-reverse-charge": "חיוב הפוך: המע״מ משולם על ידי הקונה",
+  "billing-method-swish": "תשלום Swish",
+  "billing-field-payee": "מספר Swish"
 }

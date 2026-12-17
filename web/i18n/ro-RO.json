@@ -2456,5 +2456,7 @@
   "billing-website": "Site web",
   "billing-payment-terms": "Termen de plată în zile",
   "billing-penalty-interest": "Penalități de întârziere",
-  "billing-reverse-charge": "Taxare inversă: TVA-ul este plătit de cumpărător"
+  "billing-reverse-charge": "Taxare inversă: TVA-ul este plătit de cumpărător",
+  "billing-method-swish": "Plată Swish",
+  "billing-field-payee": "Număr Swish"
 }

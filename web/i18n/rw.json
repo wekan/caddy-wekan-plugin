@@ -2456,5 +2456,7 @@
   "billing-website": "Urubuga",
   "billing-payment-terms": "Igihe cyo kwishyura mu minsi",
   "billing-penalty-interest": "Inyungu y'ubukererwe",
-  "billing-reverse-charge": "Kwishyurwa n'umuguzi: TVA yishyurwa n'umuguzi"
+  "billing-reverse-charge": "Kwishyurwa n'umuguzi: TVA yishyurwa n'umuguzi",
+  "billing-method-swish": "Kwishyura na Swish",
+  "billing-field-payee": "Nomero ya Swish"
 }

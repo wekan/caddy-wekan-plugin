@@ -2456,5 +2456,7 @@
   "billing-website": "Webosaete",
   "billing-payment-terms": "Mabaka a tuelo ka malatsi",
   "billing-penalty-interest": "Morokotso wa kotlhao",
-  "billing-reverse-charge": "Tuelo e e boelang morago: VAT e duelwa ke moreki"
+  "billing-reverse-charge": "Tuelo e e boelang morago: VAT e duelwa ke moreki",
+  "billing-method-swish": "Tuelo ka Swish",
+  "billing-field-payee": "Nomoro ya Swish"
 }

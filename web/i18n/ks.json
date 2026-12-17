@@ -2456,5 +2456,7 @@
   "billing-website": "ویب سائٹ",
   "billing-payment-terms": "ادایگی شرائط دۄہن منٛز",
   "billing-penalty-interest": "جُرمانہٕ سوٗد",
-  "billing-reverse-charge": "ریورس چارج: VAT چھُ خریدار ادا کران"
+  "billing-reverse-charge": "ریورس چارج: VAT چھُ خریدار ادا کران",
+  "billing-method-swish": "Swish ادایگی",
+  "billing-field-payee": "Swish نمبر"
 }

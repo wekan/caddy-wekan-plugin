@@ -2456,5 +2456,7 @@
   "billing-website": "Wèpsait",
   "billing-payment-terms": "Término di pago na dia",
   "billing-penalty-interest": "Interes di atraso",
-  "billing-reverse-charge": "Kobro invertí: e IVA ta wòrdu pagá dor di e kumpradó"
+  "billing-reverse-charge": "Kobro invertí: e IVA ta wòrdu pagá dor di e kumpradó",
+  "billing-method-swish": "Swish (pago sueko)",
+  "billing-field-payee": "Número di Swish"
 }

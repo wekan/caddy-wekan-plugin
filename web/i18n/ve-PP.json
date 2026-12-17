@@ -2456,5 +2456,7 @@
   "billing-website": "Veb-sait",
   "billing-payment-terms": "Maksandan aig päivil",
   "billing-penalty-interest": "Štrafprocentad",
-  "billing-reverse-charge": "Kääntäd nalog: arvon kazvandan nalogan maksab ostai"
+  "billing-reverse-charge": "Kääntäd nalog: arvon kazvandan nalogan maksab ostai",
+  "billing-method-swish": "Maks Swishal",
+  "billing-field-payee": "Swish-nomer"
 }

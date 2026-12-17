@@ -2456,5 +2456,7 @@
   "billing-website": "Situ web",
   "billing-payment-terms": "Diiru fey ci fan",
   "billing-penalty-interest": "Teral bu yéex",
-  "billing-reverse-charge": "Juuti bu dellu: jëndkat bi moo fey TVA bi"
+  "billing-reverse-charge": "Juuti bu dellu: jëndkat bi moo fey TVA bi",
+  "billing-method-swish": "Fey ak Swish",
+  "billing-field-payee": "Nimerou Swish"
 }

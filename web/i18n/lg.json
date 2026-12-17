@@ -2456,5 +2456,7 @@
   "billing-website": "Omukutu",
   "billing-payment-terms": "Ennaku z'okusasula",
   "billing-penalty-interest": "Amagoba ag'ekibonerezo",
-  "billing-reverse-charge": "Okukyusa omusolo: omusolo gwa VAT gusasulwa omuguzi"
+  "billing-reverse-charge": "Okukyusa omusolo: omusolo gwa VAT gusasulwa omuguzi",
+  "billing-method-swish": "Swish (okusasula kwa Sweden)",
+  "billing-field-payee": "Ennamba ya Swish"
 }

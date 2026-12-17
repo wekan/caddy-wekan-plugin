@@ -2456,5 +2456,7 @@
   "billing-website": "Làrach-lìn",
   "billing-payment-terms": "Cumhaichean pàighidh ann an làithean",
   "billing-penalty-interest": "Riadh peanais",
-  "billing-reverse-charge": "Cosgais air ais: pàighidh an ceannaiche a' CLL"
+  "billing-reverse-charge": "Cosgais air ais: pàighidh an ceannaiche a' CLL",
+  "billing-method-swish": "Pàigheadh Swish",
+  "billing-field-payee": "Àireamh Swish"
 }

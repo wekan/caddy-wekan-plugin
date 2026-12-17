@@ -2456,5 +2456,7 @@
   "billing-website": "Веб-сайт",
   "billing-payment-terms": "Төлем мерзімі (күнмен)",
   "billing-penalty-interest": "Өсімпұл",
-  "billing-reverse-charge": "Кері салық салу: ҚҚС-ты сатып алушы төлейді"
+  "billing-reverse-charge": "Кері салық салу: ҚҚС-ты сатып алушы төлейді",
+  "billing-method-swish": "Swish төлемі",
+  "billing-field-payee": "Swish нөмірі"
 }

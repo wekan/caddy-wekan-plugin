@@ -2456,5 +2456,7 @@
   "billing-website": "Websayt",
   "billing-payment-terms": "Palugit ng pagbabayad sa araw",
   "billing-penalty-interest": "Multang interes",
-  "billing-reverse-charge": "Baligtad na singil: ang VAT ay binabayaran ng mamimili"
+  "billing-reverse-charge": "Baligtad na singil: ang VAT ay binabayaran ng mamimili",
+  "billing-method-swish": "Bayad sa Swish",
+  "billing-field-payee": "Numero ng Swish"
 }

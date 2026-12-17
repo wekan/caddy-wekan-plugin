@@ -2456,5 +2456,7 @@
   "billing-website": "Websaytiyaa",
   "billing-payment-terms": "Qanxxiyo wodiyaa gallassan",
   "billing-penalty-interest": "Gaafaa wolaa",
-  "billing-reverse-charge": "Simmiyo qaraxaa: VAT qaraxaa shammiyaa asay qanxxees"
+  "billing-reverse-charge": "Simmiyo qaraxaa: VAT qaraxaa shammiyaa asay qanxxees",
+  "billing-method-swish": "Swishan qanxxiyoogaa",
+  "billing-field-payee": "Swish qoodaa"
 }

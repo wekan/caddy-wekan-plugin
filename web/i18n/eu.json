@@ -2456,5 +2456,7 @@
   "billing-website": "Webgunea",
   "billing-payment-terms": "Ordainketa-epea egunetan",
   "billing-penalty-interest": "Berandutze-interesa",
-  "billing-reverse-charge": "Subjektu pasiboaren inbertsioa: BEZa erosleak ordaintzen du"
+  "billing-reverse-charge": "Subjektu pasiboaren inbertsioa: BEZa erosleak ordaintzen du",
+  "billing-method-swish": "Swish bidezko ordainketa",
+  "billing-field-payee": "Swish zenbakia"
 }

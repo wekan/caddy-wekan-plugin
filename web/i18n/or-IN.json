@@ -2396,5 +2396,7 @@
   "billing-website": "ୱେବସାଇଟ",
   "billing-payment-terms": "ଦିନରେ ଦେୟ ସର୍ତ୍ତ",
   "billing-penalty-interest": "ଜରିମାନା ସୁଧ",
-  "billing-reverse-charge": "ରିଭର୍ସ ଚାର୍ଜ: ଭାଟ କ୍ରେତା ଦେୟ କରନ୍ତି"
+  "billing-reverse-charge": "ରିଭର୍ସ ଚାର୍ଜ: ଭାଟ କ୍ରେତା ଦେୟ କରନ୍ତି",
+  "billing-method-swish": "ସ୍ୱିଶ",
+  "billing-field-payee": "Swish ସଂଖ୍ୟା"
 }

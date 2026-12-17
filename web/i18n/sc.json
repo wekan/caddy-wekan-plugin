@@ -2456,5 +2456,7 @@
   "billing-website": "Situ web",
   "billing-payment-terms": "Tèrmines de pagamentu in dies",
   "billing-penalty-interest": "Interessos de mora",
-  "billing-reverse-charge": "Inversione contàbile: s'IVA la pagat su cumparadore"
+  "billing-reverse-charge": "Inversione contàbile: s'IVA la pagat su cumparadore",
+  "billing-method-swish": "Pagamentu Swish",
+  "billing-field-payee": "Nùmeru Swish"
 }

@@ -2456,5 +2456,7 @@
   "billing-website": "Gwiasva",
   "billing-payment-terms": "Termyn tyli yn dydhyow",
   "billing-penalty-interest": "Oker kessydh",
-  "billing-reverse-charge": "Charj treylys: TAV tylys gans an prenyer"
+  "billing-reverse-charge": "Charj treylys: TAV tylys gans an prenyer",
+  "billing-method-swish": "Tyli Swish",
+  "billing-field-payee": "Niver Swish"
 }

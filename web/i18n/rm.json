@@ -2456,5 +2456,7 @@
   "billing-website": "Pagina d'internet",
   "billing-payment-terms": "Termin da pajament en dis",
   "billing-penalty-interest": "Tschains da retard",
-  "billing-reverse-charge": "Procedura da reversiun: la TPV paja il cumprader"
+  "billing-reverse-charge": "Procedura da reversiun: la TPV paja il cumprader",
+  "billing-method-swish": "Pajament Swish",
+  "billing-field-payee": "Numer Swish"
 }

@@ -2456,5 +2456,7 @@
   "billing-website": "Situs interretialis",
   "billing-payment-terms": "Condiciones solutionis in diebus",
   "billing-penalty-interest": "Usura poenalis",
-  "billing-reverse-charge": "Onus inversum: vectigal pretii additi ab emptore solvitur"
+  "billing-reverse-charge": "Onus inversum: vectigal pretii additi ab emptore solvitur",
+  "billing-method-swish": "Swish (solutio Suecica)",
+  "billing-field-payee": "Numerus Swish"
 }

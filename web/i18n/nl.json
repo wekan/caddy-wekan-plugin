@@ -2456,5 +2456,7 @@
   "billing-website": "Websiteadres",
   "billing-payment-terms": "Betalingstermijn in dagen",
   "billing-penalty-interest": "Vertragingsrente",
-  "billing-reverse-charge": "Btw verlegd: de btw wordt door de koper betaald"
+  "billing-reverse-charge": "Btw verlegd: de btw wordt door de koper betaald",
+  "billing-method-swish": "Swish (Zweedse betaling)",
+  "billing-field-payee": "Swish-nummer"
 }

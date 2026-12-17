@@ -2456,5 +2456,7 @@
   "billing-website": "संकेतस्थळ",
   "billing-payment-terms": "देयक अटी दिवसांत",
   "billing-penalty-interest": "दंड व्याज",
-  "billing-reverse-charge": "रिव्हर्स चार्ज: व्हॅट खरेदीदार भरतो"
+  "billing-reverse-charge": "रिव्हर्स चार्ज: व्हॅट खरेदीदार भरतो",
+  "billing-method-swish": "स्विश",
+  "billing-field-payee": "Swish क्रमांक"
 }

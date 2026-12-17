@@ -2401,5 +2401,7 @@
   "billing-website": "Webseite",
   "billing-payment-terms": "Zahlungsziel in Tagen",
   "billing-penalty-interest": "Verzugszinsen",
-  "billing-reverse-charge": "Umkehr der Steuerschuldnerschaft: Die MwSt. schuldet der Käufer"
+  "billing-reverse-charge": "Umkehr der Steuerschuldnerschaft: Die MwSt. schuldet der Käufer",
+  "billing-method-swish": "Swish-Zahlung",
+  "billing-field-payee": "Swish-Nummer"
 }

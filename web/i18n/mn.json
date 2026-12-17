@@ -2456,5 +2456,7 @@
   "billing-website": "Вэбсайт",
   "billing-payment-terms": "Төлбөрийн хугацаа (хоногоор)",
   "billing-penalty-interest": "Алданги",
-  "billing-reverse-charge": "Урвуу ногдуулалт: НӨАТ-ыг худалдан авагч төлнө"
+  "billing-reverse-charge": "Урвуу ногдуулалт: НӨАТ-ыг худалдан авагч төлнө",
+  "billing-method-swish": "Swish (Шведийн төлбөр)",
+  "billing-field-payee": "Swish дугаар"
 }

@@ -2456,5 +2456,7 @@
   "billing-website": "ድር ጣቢያ",
   "billing-payment-terms": "የክፍያ ጊዜ በቀናት",
   "billing-penalty-interest": "የቅጣት ወለድ",
-  "billing-reverse-charge": "የተገላቢጦሽ ክፍያ፦ ተ.እ.ታ በገዢው ይከፈላል"
+  "billing-reverse-charge": "የተገላቢጦሽ ክፍያ፦ ተ.እ.ታ በገዢው ይከፈላል",
+  "billing-method-swish": "Swish (ስዊድን)",
+  "billing-field-payee": "የSwish ቁጥር"
 }

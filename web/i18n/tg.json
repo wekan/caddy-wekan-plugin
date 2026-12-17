@@ -2456,5 +2456,7 @@
   "billing-website": "Вебсайт",
   "billing-payment-terms": "Шартҳои пардохт бо рӯз",
   "billing-penalty-interest": "Фоизи ҷарима",
-  "billing-reverse-charge": "Андозбандии баръакс: ААИ-ро харидор месупорад"
+  "billing-reverse-charge": "Андозбандии баръакс: ААИ-ро харидор месупорад",
+  "billing-method-swish": "Пардохт бо Swish",
+  "billing-field-payee": "Рақами Swish"
 }

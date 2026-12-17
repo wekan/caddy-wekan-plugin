@@ -2456,5 +2456,7 @@
   "billing-website": "Webusayiti",
   "billing-payment-terms": "Masiku olipirira",
   "billing-penalty-interest": "Chiwongola dzanja cha chilango",
-  "billing-reverse-charge": "Kubweza msonkho: VAT imalipidwa ndi wogula"
+  "billing-reverse-charge": "Kubweza msonkho: VAT imalipidwa ndi wogula",
+  "billing-method-swish": "Swish (malipiro a ku Sweden)",
+  "billing-field-payee": "Nambala ya Swish"
 }

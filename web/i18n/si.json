@@ -2456,5 +2456,7 @@
   "billing-website": "වෙබ් අඩවිය",
   "billing-payment-terms": "ගෙවීම් කාලය දින වලින්",
   "billing-penalty-interest": "ප්‍රමාද දඩ පොලිය",
-  "billing-reverse-charge": "ප්‍රතිලෝම ගාස්තුව: VAT ගැනුම්කරු ගෙවයි"
+  "billing-reverse-charge": "ප්‍රතිලෝම ගාස්තුව: VAT ගැනුම්කරු ගෙවයි",
+  "billing-method-swish": "Swish ගෙවීම",
+  "billing-field-payee": "Swish අංකය"
 }

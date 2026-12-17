@@ -2456,5 +2456,7 @@
   "billing-website": "Página web",
   "billing-payment-terms": "Quezqui tonalli ic tlaxtlahuiz",
   "billing-penalty-interest": "Tlatzacuiltiliztli tomin",
-  "billing-reverse-charge": "Tlacuepaliztli: tlacohuani quitlaxtlahua IVA"
+  "billing-reverse-charge": "Tlacuepaliztli: tlacohuani quitlaxtlahua IVA",
+  "billing-method-swish": "Swish (tlaxtlahuilli Suecia)",
+  "billing-field-payee": "Tlapohualli Swish"
 }

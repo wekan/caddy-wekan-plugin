@@ -2456,5 +2456,7 @@
   "billing-website": "Svetainė",
   "billing-payment-terms": "Mokėjimo terminas dienomis",
   "billing-penalty-interest": "Delspinigiai",
-  "billing-reverse-charge": "Atvirkštinis apmokestinimas: PVM moka pirkėjas"
+  "billing-reverse-charge": "Atvirkštinis apmokestinimas: PVM moka pirkėjas",
+  "billing-method-swish": "Swish (Švedijos mokėjimas)",
+  "billing-field-payee": "Swish numeris"
 }

@@ -2456,5 +2456,7 @@
   "billing-website": "Tīmekļa vietne",
   "billing-payment-terms": "Apmaksas termiņš dienās",
   "billing-penalty-interest": "Nokavējuma procenti",
-  "billing-reverse-charge": "Apgrieztā maksāšana: PVN maksā pircējs"
+  "billing-reverse-charge": "Apgrieztā maksāšana: PVN maksā pircējs",
+  "billing-method-swish": "Swish (Zviedrijas maksājums)",
+  "billing-field-payee": "Swish numurs"
 }

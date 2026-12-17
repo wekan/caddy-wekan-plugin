@@ -2456,5 +2456,7 @@
   "billing-website": "וועבזייַטל",
   "billing-payment-terms": "צאָל־טערמין אין טעג",
   "billing-penalty-interest": "שטראָף־פּראָצענט",
-  "billing-reverse-charge": "פֿאַרקערטע באַרעכענונג: דער קונה צאָלט דעם מערווערט־שטייַער"
+  "billing-reverse-charge": "פֿאַרקערטע באַרעכענונג: דער קונה צאָלט דעם מערווערט־שטייַער",
+  "billing-method-swish": "באַצאָלן מיט Swish",
+  "billing-field-payee": "Swish־נומער"
 }

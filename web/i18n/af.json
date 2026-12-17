@@ -2456,5 +2456,7 @@
   "billing-website": "Webwerf",
   "billing-payment-terms": "Betalingsterme in dae",
   "billing-penalty-interest": "Boeterente",
-  "billing-reverse-charge": "Omgekeerde heffing: BTW word deur die koper betaal"
+  "billing-reverse-charge": "Omgekeerde heffing: BTW word deur die koper betaal",
+  "billing-method-swish": "Swish-betaling",
+  "billing-field-payee": "Swish-nommer"
 }

@@ -2456,5 +2456,7 @@
   "billing-website": "Websait",
   "billing-payment-terms": "Hamas de bilong pei",
   "billing-penalty-interest": "Intres bilong pei lait",
-  "billing-reverse-charge": "Pei i go bek: man i baim i peim VAT"
+  "billing-reverse-charge": "Pei i go bek: man i baim i peim VAT",
+  "billing-method-swish": "Pei long Swish",
+  "billing-field-payee": "Namba bilong Swish"
 }

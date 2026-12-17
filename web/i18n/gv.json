@@ -2456,5 +2456,7 @@
   "billing-website": "Ynnyd-eggey",
   "billing-payment-terms": "Traa eeckee ayns laaghyn",
   "billing-penalty-interest": "Ush kerraghey",
-  "billing-reverse-charge": "Leagh cheumit: ta'n CBL eeckit liorish y chionnagheyder"
+  "billing-reverse-charge": "Leagh cheumit: ta'n CBL eeckit liorish y chionnagheyder",
+  "billing-method-swish": "Eeckey Swish",
+  "billing-field-payee": "Earroo Swish"
 }

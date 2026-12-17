@@ -2456,5 +2456,7 @@
   "billing-website": "Starna internetowô",
   "billing-payment-terms": "Termin płacënkù w dniach",
   "billing-penalty-interest": "Òdsetczi za zwłokã",
-  "billing-reverse-charge": "Òdwrotné òbcążenié: VAT płacy kùpc"
+  "billing-reverse-charge": "Òdwrotné òbcążenié: VAT płacy kùpc",
+  "billing-method-swish": "Płacënk Swish",
+  "billing-field-payee": "Numer Swish"
 }

@@ -2456,5 +2456,7 @@
   "billing-website": "Trang web",
   "billing-payment-terms": "Thời hạn thanh toán (ngày)",
   "billing-penalty-interest": "Lãi chậm trả",
-  "billing-reverse-charge": "Tự tính thuế ngược: người mua nộp thuế GTGT"
+  "billing-reverse-charge": "Tự tính thuế ngược: người mua nộp thuế GTGT",
+  "billing-method-swish": "Thanh toán bằng Swish",
+  "billing-field-payee": "Số Swish"
 }

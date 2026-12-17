@@ -2457,5 +2457,7 @@
   "billing-website": "Вебсайт",
   "billing-payment-terms": "Термін оплати в днях",
   "billing-penalty-interest": "Пеня",
-  "billing-reverse-charge": "Зворотне оподаткування: ПДВ сплачує покупець"
+  "billing-reverse-charge": "Зворотне оподаткування: ПДВ сплачує покупець",
+  "billing-method-swish": "Оплата через Swish",
+  "billing-field-payee": "Номер Swish"
 }

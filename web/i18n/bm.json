@@ -2456,5 +2456,7 @@
   "billing-website": "Ɛntɛrinɛti yɔrɔ",
   "billing-payment-terms": "Sarali waati tile la",
   "billing-penalty-interest": "Ɲangili tɔnɔ",
-  "billing-reverse-charge": "Kɔsegin sara: sannikɛla de bɛ TVA sara"
+  "billing-reverse-charge": "Kɔsegin sara: sannikɛla de bɛ TVA sara",
+  "billing-method-swish": "Swish (Suwedi)",
+  "billing-field-payee": "Swish nimɔrɔ"
 }

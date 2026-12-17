@@ -2456,5 +2456,7 @@
   "billing-website": "Weebụsaịtị",
   "billing-payment-terms": "Oge ịkwụ ụgwọ n'ụbọchị",
   "billing-penalty-interest": "Ọmụrụnwa ntaramahụhụ",
-  "billing-reverse-charge": "Ịgbanwe ụgwọ: onye zụrụ ahịa na-akwụ VAT"
+  "billing-reverse-charge": "Ịgbanwe ụgwọ: onye zụrụ ahịa na-akwụ VAT",
+  "billing-method-swish": "Ịkwụ ụgwọ Swish",
+  "billing-field-payee": "Nọmba Swish"
 }

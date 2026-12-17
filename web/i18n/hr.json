@@ -2456,5 +2456,7 @@
   "billing-website": "Web stranica",
   "billing-payment-terms": "Rok plaćanja u danima",
   "billing-penalty-interest": "Zatezna kamata",
-  "billing-reverse-charge": "Prijenos porezne obveze: PDV plaća kupac"
+  "billing-reverse-charge": "Prijenos porezne obveze: PDV plaća kupac",
+  "billing-method-swish": "Swish plaćanje",
+  "billing-field-payee": "Swish broj"
 }

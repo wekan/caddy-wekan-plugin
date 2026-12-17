@@ -2456,5 +2456,7 @@
   "billing-website": "Situs web",
   "billing-payment-terms": "Jangka waktu pembayaran dalam hari",
   "billing-penalty-interest": "Bunga denda",
-  "billing-reverse-charge": "Pembalikan beban: PPN dibayar oleh pembeli"
+  "billing-reverse-charge": "Pembalikan beban: PPN dibayar oleh pembeli",
+  "billing-method-swish": "Pembayaran Swish",
+  "billing-field-payee": "Nomor Swish"
 }

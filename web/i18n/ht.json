@@ -2456,5 +2456,7 @@
   "billing-website": "Sit entènèt",
   "billing-payment-terms": "Delè pèman an jou",
   "billing-penalty-interest": "Enterè pou reta",
-  "billing-reverse-charge": "Chaj ranvèse: se achtè a ki peye TVA"
+  "billing-reverse-charge": "Chaj ranvèse: se achtè a ki peye TVA",
+  "billing-method-swish": "Peman Swish",
+  "billing-field-payee": "Nimewo Swish"
 }

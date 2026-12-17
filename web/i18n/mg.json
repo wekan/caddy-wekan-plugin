@@ -2456,5 +2456,7 @@
   "billing-website": "Tranonkala",
   "billing-payment-terms": "Fe-potoana fandoavana amin'ny andro",
   "billing-penalty-interest": "Zana-bola sazy",
-  "billing-reverse-charge": "Famerenana hetra: ny mpividy no mandoa ny TVA"
+  "billing-reverse-charge": "Famerenana hetra: ny mpividy no mandoa ny TVA",
+  "billing-method-swish": "Swish (fandoavana soedoà)",
+  "billing-field-payee": "Laharana Swish"
 }

@@ -2456,5 +2456,7 @@
   "billing-website": "Iwebhusayithi",
   "billing-payment-terms": "Isikhathi sokukhokha ngezinsuku",
   "billing-penalty-interest": "Inzalo yenhlawulo",
-  "billing-reverse-charge": "Ukukhokhiswa okuphindiwe: i-VAT ikhokhwa ngumthengi"
+  "billing-reverse-charge": "Ukukhokhiswa okuphindiwe: i-VAT ikhokhwa ngumthengi",
+  "billing-method-swish": "Khokha nge-Swish",
+  "billing-field-payee": "Inombolo ye-Swish"
 }

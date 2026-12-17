@@ -2456,5 +2456,7 @@
   "billing-website": "Nittartagaq",
   "billing-payment-terms": "Akiliinissamut piffissaq ullunik",
   "billing-penalty-interest": "Kinguaattoornermut erniaq",
-  "billing-reverse-charge": "Akitsuutip pisisumit akilernera: MOMS pisisumit akilerneqarpoq"
+  "billing-reverse-charge": "Akitsuutip pisisumit akilernera: MOMS pisisumit akilerneqarpoq",
+  "billing-method-swish": "Swish-imik akiliineq",
+  "billing-field-payee": "Swish-normu"
 }

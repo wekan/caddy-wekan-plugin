@@ -2461,5 +2461,7 @@
   "billing-website": "Weboldal",
   "billing-payment-terms": "Fizetési határidő napokban",
   "billing-penalty-interest": "Késedelmi kamat",
-  "billing-reverse-charge": "Fordított adózás: az áfát a vevő fizeti"
+  "billing-reverse-charge": "Fordított adózás: az áfát a vevő fizeti",
+  "billing-method-swish": "Swish-fizetés",
+  "billing-field-payee": "Swish-szám"
 }

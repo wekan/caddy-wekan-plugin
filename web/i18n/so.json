@@ -2456,5 +2456,7 @@
   "billing-website": "Bogga internetka",
   "billing-payment-terms": "Muddada lacag bixinta maalmo",
   "billing-penalty-interest": "Ribada ganaaxa",
-  "billing-reverse-charge": "Lacag rogan: VAT-ka waxaa bixiya iibsadaha"
+  "billing-reverse-charge": "Lacag rogan: VAT-ka waxaa bixiya iibsadaha",
+  "billing-method-swish": "Lacag bixin Swish",
+  "billing-field-payee": "Lambarka Swish"
 }

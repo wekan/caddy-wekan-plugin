@@ -129,6 +129,24 @@ func shopReference(year int, number int64, kind string) string {
 	return fmt.Sprintf("RF%02d%s", 98-mod97(finnish+"271500"), finnish)
 }
 
+var shopSwishDigits = regexp.MustCompile(`^[0-9]{6,15}$`)
+
+func shopSwishNumber(raw string) string {
+	number := strings.ReplaceAll(strings.Join(strings.Fields(raw), ""), "-", "")
+	if !shopSwishDigits.MatchString(number) {
+		return ""
+	}
+	return number
+}
+
+func shopSwishPayee(settings bson.M, currency string) string {
+	if currency != "SEK" {
+		return ""
+	}
+	_, method := shopMethod(shopPaymentMethods(settings), "swish")
+	return shopSwishNumber(strOf(method["payee"]))
+}
+
 var shopPayPalName = regexp.MustCompile(`^[A-Za-z0-9]{1,20}$`)
 
 func shopPayPalURL(name, amount, currency string) string {
@@ -274,6 +292,9 @@ func shopManualInstructions(settings bson.M, lang, currency string) []shopInstru
 		}
 		instructions = append(instructions, shopInstructions{"SEPA", strOf(sepa["name"]), details})
 	}
+	if payee := shopSwishPayee(settings, currency); payee != "" {
+		instructions = append(instructions, shopInstructions{tr(lang, msg("billing-method-swish")), "", payee})
+	}
 	return instructions
 }
 
@@ -347,7 +368,7 @@ type shopReceipt struct {
 	ReverseCharge                                                              bool
 	Terms                                                                      *shopPaymentTerms
 	IssuerContact                                                              map[string]string
-	SEPAImage                                                                  template.URL
+	SwishImage, SEPAImage                                                      template.URL
 	Total, Reference, Payment, PayPal                                          string
 	PaymentLabel, Issuer, IssuerBusinessID, IssuerVATID, IssuerAddress, Footer string
 	Net, VAT                                                                   string
@@ -398,7 +419,7 @@ func (s *Server) showShopReceipt(w http.ResponseWriter, r *http.Request, shop *B
 			"PaymentImage": shopPaymentImage(receipt.Payment), "PayPalImage": shopPaymentImage(receipt.PayPal),
 			"Title": shop.Title, "User": u, "Total": receipt.Total, "Payment": receipt.Payment, "PaymentLabel": receipt.PaymentLabel, "ReverseCharge": receipt.ReverseCharge, "TaxNet": receipt.Net, "TaxVAT": receipt.VAT,
 			"Terms": receipt.Terms, "IssuerContact": receipt.IssuerContact, "Issuer": receipt.Issuer, "IssuerBusinessID": receipt.IssuerBusinessID, "IssuerVATID": receipt.IssuerVATID, "IssuerAddress": receipt.IssuerAddress, "Footer": receipt.Footer, "Reference": receipt.Reference, "Instructions": receipt.Instructions, "PayPal": receipt.PayPal,
-			"SEPAImage": receipt.SEPAImage, "Message": message, "Shop": shopLocation(shop, "", ""),
+			"SwishImage": receipt.SwishImage, "SEPAImage": receipt.SEPAImage, "Message": message, "Shop": shopLocation(shop, "", ""),
 		})
 		return
 	}
@@ -590,6 +611,9 @@ func (s *Server) saveShopOrder(w http.ResponseWriter, r *http.Request, shop *Boa
 	}
 	_, sepa := shopMethod(shopPaymentMethods(settings), "sepa")
 	sepaPayload := shopSEPAPayload(sepa, amount, currency, id, reference)
+	if payee := shopSwishPayee(settings, currency); payee != "" && amount != "0.00" {
+		receipt.SwishImage = shopPaymentImage("C" + payee + ";" + amount + ";" + id + ";0")
+	}
 	receipt.SEPAImage = shopPaymentImage(sepaPayload)
 	receipt.Reference = reference
 	receipt.Payment, receipt.PaymentLabel = payment, strOf(method["label"])

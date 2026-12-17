@@ -2456,5 +2456,7 @@
   "billing-website": "Suíomh gréasáin",
   "billing-payment-terms": "Téarmaí íocaíochta i laethanta",
   "billing-penalty-interest": "Ús pionóis",
-  "billing-reverse-charge": "Muirear droim ar ais: íocann an ceannaitheoir an CBL"
+  "billing-reverse-charge": "Muirear droim ar ais: íocann an ceannaitheoir an CBL",
+  "billing-method-swish": "Íocaíocht Swish",
+  "billing-field-payee": "Uimhir Swish"
 }

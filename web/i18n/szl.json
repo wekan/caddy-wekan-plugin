@@ -2456,5 +2456,7 @@
   "billing-website": "Strōna internetowo",
   "billing-payment-terms": "Termin płatności w dniach",
   "billing-penalty-interest": "Ôdsetki za zwłokã",
-  "billing-reverse-charge": "Ôdwrōcōne ôbciōnżynie: VAT płaci kupujōncy"
+  "billing-reverse-charge": "Ôdwrōcōne ôbciōnżynie: VAT płaci kupujōncy",
+  "billing-method-swish": "Płatność Swish",
+  "billing-field-payee": "Numer Swish"
 }

@@ -2456,5 +2456,7 @@
   "billing-website": "Webbplats",
   "billing-payment-terms": "Betalningsvillkor i dagar",
   "billing-penalty-interest": "Dröjsmålsränta",
-  "billing-reverse-charge": "Omvänd skattskyldighet: momsen betalas av köparen"
+  "billing-reverse-charge": "Omvänd skattskyldighet: momsen betalas av köparen",
+  "billing-method-swish": "Swish-betalning",
+  "billing-field-payee": "Swish-nummer"
 }

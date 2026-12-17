@@ -2456,5 +2456,7 @@
   "billing-website": "વેબસાઇટ",
   "billing-payment-terms": "દિવસોમાં ચુકવણીની શરતો",
   "billing-penalty-interest": "દંડ વ્યાજ",
-  "billing-reverse-charge": "રિવર્સ ચાર્જ: વેટ ખરીદનાર ચૂકવે છે"
+  "billing-reverse-charge": "રિવર્સ ચાર્જ: વેટ ખરીદનાર ચૂકવે છે",
+  "billing-method-swish": "સ્વિશ",
+  "billing-field-payee": "Swish નંબર"
 }

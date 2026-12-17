@@ -25,7 +25,7 @@ func shopTerms(days, rate any) (shopPaymentTerms, bool) {
 		if !ok || n < 0 || n > 100 {
 			return t, false
 		}
-		t.Rate = math.Round(n*100)/100
+		t.Rate = math.Round(n*100) / 100
 	}
 	return t, true
 }
@@ -156,6 +156,8 @@ func (s *Server) shopSettingsPage(w http.ResponseWriter, r *http.Request, u *Use
 	}
 	sepaIndex, sepa := shopEditableMethod(shopPaymentMethods(settings), "sepa")
 	sepaEnabled := sepaIndex < 0 || asM(shopPaymentMethods(settings)[sepaIndex])["enabled"] != false
+	swishIndex, swish := shopEditableMethod(shopPaymentMethods(settings), "swish")
+	swishEnabled := swishIndex < 0 || asM(shopPaymentMethods(settings)[swishIndex])["enabled"] != false
 	paypalIndex, paypal := shopEditableMethod(shopPaymentMethods(settings), "paypal")
 	paypalEnabled := paypalIndex < 0 || asM(shopPaymentMethods(settings)[paypalIndex])["enabled"] != false
 	reference := strOf(settings["referenceType"])
@@ -440,6 +442,41 @@ func (s *Server) shopSettingsPage(w http.ResponseWriter, r *http.Request, u *Use
 			}
 			set["shopSettings.paymentMethods"] = methods
 		}
+		if r.PostForm.Has("swishPayee") {
+			name := strings.TrimSpace(r.PostForm.Get("swishPayee"))
+			if name != "" {
+				name = shopSwishNumber(name)
+				if name == "" {
+					http.Error(w, "Invalid Swish number", http.StatusBadRequest)
+					return
+				}
+			}
+			methods, updated := set["shopSettings.paymentMethods"].(bson.A)
+			if !updated {
+				methods = slices.Clone(shopPaymentMethods(settings))
+			}
+			index, _ := shopEditableMethod(methods, "swish")
+			if r.PostForm.Has("swishEnabledPresent") {
+				swishEnabled = r.PostForm.Get("swishEnabled") == "1"
+			}
+			switch {
+			case name == "" && index >= 0:
+				methods = slices.Delete(methods, index, index+1)
+			case name != "" && index >= 0:
+				entry := asM(methods[index])
+				entry["method"] = bson.M{"type": "swish", "payee": name}
+				entry["enabled"] = swishEnabled
+				methods[index] = entry
+			case name != "":
+				if len(methods) >= 20 {
+					http.Error(w, "Too many Shop payment methods", http.StatusBadRequest)
+					return
+				}
+				methods = append(methods, bson.M{"id": randomID(), "enabled": swishEnabled,
+					"method": bson.M{"type": "swish", "payee": name}})
+			}
+			set["shopSettings.paymentMethods"] = methods
+		}
 		if r.PostForm.Has("sepaIBAN") {
 			name, valid := shopContactField(r.PostForm.Get("sepaName"), 70, false)
 			iban := normalizeShopBankCode(r.PostForm.Get("sepaIBAN"))
@@ -515,11 +552,12 @@ func (s *Server) shopSettingsPage(w http.ResponseWriter, r *http.Request, u *Use
 		"ConfirmationEmail": settings["confirmationEmail"] != false,
 		"ManualMethods":     manual,
 		"SEPAName":          strOf(sepa["name"]), "SEPAIBAN": strOf(sepa["iban"]), "SEPABIC": strOf(sepa["bic"]), "SEPAEnabled": sepaEnabled,
+		"SwishPayee": strOf(swish["payee"]), "SwishEnabled": swishEnabled,
 		"PayPalUser": strOf(paypal["user"]), "PayPalEnabled": paypalEnabled,
 		"References": references, "PaymentLink": strOf(linkMethod["url"]),
 		"PaymentLinkLabel": strOf(linkMethod["label"]), "PaymentLinkEnabled": linkEnabled,
-		"DecrementStock":   settings["decrementStock"] != false,
-		"Terms": termsForForm, "ReverseCharge": settings["reverseCharge"] == true, "PricesIncludeVAT": settings["pricesIncludeVat"] != false, "VATPercent": float64(shopVATRate(settings)) / 100,
+		"DecrementStock": settings["decrementStock"] != false,
+		"Terms":          termsForForm, "ReverseCharge": settings["reverseCharge"] == true, "PricesIncludeVAT": settings["pricesIncludeVat"] != false, "VATPercent": float64(shopVATRate(settings)) / 100,
 		"PublicDefault": st.defaultView("public") == "board-view-shop", "Shop": shopLocation(b, "", ""),
 	})
 }

@@ -2456,5 +2456,7 @@
   "billing-website": "Malper",
   "billing-payment-terms": "Mercên dayînê bi rojan",
   "billing-penalty-interest": "Faîza cezayê",
-  "billing-reverse-charge": "Barkirina berevajî: KDV ji aliyê kiriyar ve tê dayîn"
+  "billing-reverse-charge": "Barkirina berevajî: KDV ji aliyê kiriyar ve tê dayîn",
+  "billing-method-swish": "Dayîna Swish",
+  "billing-field-payee": "Hejmara Swish"
 }

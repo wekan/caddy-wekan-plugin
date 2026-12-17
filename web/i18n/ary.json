@@ -2456,5 +2456,7 @@
   "billing-website": "الموقع",
   "billing-payment-terms": "مدة الخلاص بالأيام",
   "billing-penalty-interest": "فايدة التأخير",
-  "billing-reverse-charge": "الاحتساب العكسي: TVA كيخلصها المشتري"
+  "billing-reverse-charge": "الاحتساب العكسي: TVA كيخلصها المشتري",
+  "billing-method-swish": "Swish (السويد)",
+  "billing-field-payee": "نمرة Swish"
 }

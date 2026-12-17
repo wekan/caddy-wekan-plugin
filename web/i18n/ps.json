@@ -2456,5 +2456,7 @@
   "billing-website": "وېبپاڼه",
   "billing-payment-terms": "د تادیې شرایط په ورځو کې",
   "billing-penalty-interest": "د جریمې سود",
-  "billing-reverse-charge": "معکوس چارج: د ارزښت زیاتې مالیه پېرېدونکی ورکوي"
+  "billing-reverse-charge": "معکوس چارج: د ارزښت زیاتې مالیه پېرېدونکی ورکوي",
+  "billing-method-swish": "سویش",
+  "billing-field-payee": "د Swish شمېره"
 }

@@ -149,6 +149,14 @@
         label
           | <input type="checkbox" name="paypalEnabled" value="1" {{if .PayPalEnabled}}checked{{end}}>
           | {{t $.L "billing-method-paypal"}} — {{t $.L "active"}}
+      p
+        label
+          | {{t $.L "billing-field-payee"}}
+          input(type="tel", name="swishPayee", maxlength="32", value="{{.SwishPayee}}")
+        input(type="hidden", name="swishEnabledPresent", value="1")
+        label
+          | <input type="checkbox" name="swishEnabled" value="1" {{if .SwishEnabled}}checked{{end}}>
+          | {{t $.L "billing-method-swish"}} — {{t $.L "active"}}
       fieldset
         legend SEPA
         p

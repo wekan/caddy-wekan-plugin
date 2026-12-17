@@ -2456,5 +2456,7 @@
   "billing-website": "ウェブサイト",
   "billing-payment-terms": "支払条件（日数）",
   "billing-penalty-interest": "延滞利息",
-  "billing-reverse-charge": "リバースチャージ：消費税は購入者が支払います"
+  "billing-reverse-charge": "リバースチャージ：消費税は購入者が支払います",
+  "billing-method-swish": "Swish 決済",
+  "billing-field-payee": "Swish 番号"
 }

@@ -2456,5 +2456,7 @@
   "billing-website": "Веб-сайт",
   "billing-payment-terms": "Түләү шартлары көннәрдә",
   "billing-penalty-interest": "Штраф процентлары",
-  "billing-reverse-charge": "Кире салым: ӨБС сатып алучы түли"
+  "billing-reverse-charge": "Кире салым: ӨБС сатып алучы түли",
+  "billing-method-swish": "Swish белән түләү",
+  "billing-field-payee": "Swish номеры"
 }

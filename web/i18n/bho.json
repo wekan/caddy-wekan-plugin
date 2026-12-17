@@ -2456,5 +2456,7 @@
   "billing-website": "वेबसाइट",
   "billing-payment-terms": "दिन में भुगतान के शर्त",
   "billing-penalty-interest": "देरी पर जुर्माना ब्याज",
-  "billing-reverse-charge": "रिवर्स चार्ज: वैट खरीदार भरेला"
+  "billing-reverse-charge": "रिवर्स चार्ज: वैट खरीदार भरेला",
+  "billing-method-swish": "Swish (स्वीडन)",
+  "billing-field-payee": "Swish नंबर"
 }

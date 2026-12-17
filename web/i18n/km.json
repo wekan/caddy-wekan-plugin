@@ -2456,5 +2456,7 @@
   "billing-website": "គេហទំព័រ",
   "billing-payment-terms": "រយៈពេលបង់ប្រាក់ជាថ្ងៃ",
   "billing-penalty-interest": "ការប្រាក់ពិន័យ",
-  "billing-reverse-charge": "ការគិតបញ្ច្រាស៖ អាករលើតម្លៃបន្ថែមបង់ដោយអ្នកទិញ"
+  "billing-reverse-charge": "ការគិតបញ្ច្រាស៖ អាករលើតម្លៃបន្ថែមបង់ដោយអ្នកទិញ",
+  "billing-method-swish": "ការបង់ប្រាក់ Swish",
+  "billing-field-payee": "លេខ Swish"
 }

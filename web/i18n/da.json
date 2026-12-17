@@ -2456,5 +2456,7 @@
   "billing-website": "Hjemmeside",
   "billing-payment-terms": "Betalingsbetingelser i dage",
   "billing-penalty-interest": "Morarente",
-  "billing-reverse-charge": "Omvendt betalingspligt: moms betales af køberen"
+  "billing-reverse-charge": "Omvendt betalingspligt: moms betales af køberen",
+  "billing-method-swish": "Swish-betaling",
+  "billing-field-payee": "Swish-nummer"
 }

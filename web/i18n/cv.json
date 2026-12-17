@@ -2456,5 +2456,7 @@
   "billing-website": "Сайт",
   "billing-payment-terms": "Тӳлев срокӗ кунпа",
   "billing-penalty-interest": "Пени",
-  "billing-reverse-charge": "Каялла хурав: НДС-а туянакан тӳлет"
+  "billing-reverse-charge": "Каялла хурав: НДС-а туянакан тӳлет",
+  "billing-method-swish": "Swish тӳлевӗ",
+  "billing-field-payee": "Swish номерӗ"
 }

@@ -2456,5 +2456,7 @@
   "billing-website": "ਵੈੱਬਸਾਈਟ",
   "billing-payment-terms": "ਦਿਨਾਂ ਵਿੱਚ ਭੁਗਤਾਨ ਸ਼ਰਤਾਂ",
   "billing-penalty-interest": "ਜੁਰਮਾਨਾ ਵਿਆਜ",
-  "billing-reverse-charge": "ਰਿਵਰਸ ਚਾਰਜ: ਵੈਟ ਖਰੀਦਦਾਰ ਅਦਾ ਕਰਦਾ ਹੈ"
+  "billing-reverse-charge": "ਰਿਵਰਸ ਚਾਰਜ: ਵੈਟ ਖਰੀਦਦਾਰ ਅਦਾ ਕਰਦਾ ਹੈ",
+  "billing-method-swish": "ਸਵਿਸ਼",
+  "billing-field-payee": "Swish ਨੰਬਰ"
 }

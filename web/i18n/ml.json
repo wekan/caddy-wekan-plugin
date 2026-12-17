@@ -2456,5 +2456,7 @@
   "billing-website": "വെബ്സൈറ്റ്",
   "billing-payment-terms": "പേയ്മെന്റ് കാലാവധി ദിവസങ്ങളിൽ",
   "billing-penalty-interest": "പിഴപ്പലിശ",
-  "billing-reverse-charge": "റിവേഴ്സ് ചാർജ്: വാറ്റ് വാങ്ങുന്നയാൾ അടയ്ക്കുന്നു"
+  "billing-reverse-charge": "റിവേഴ്സ് ചാർജ്: വാറ്റ് വാങ്ങുന്നയാൾ അടയ്ക്കുന്നു",
+  "billing-method-swish": "സ്വിഷ്",
+  "billing-field-payee": "Swish നമ്പർ"
 }

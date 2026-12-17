@@ -2456,5 +2456,7 @@
   "billing-website": "Veb sayt",
   "billing-payment-terms": "Ödəniş müddəti (gün)",
   "billing-penalty-interest": "Cərimə faizi",
-  "billing-reverse-charge": "Əks vergiqoyma: ƏDV-ni alıcı ödəyir"
+  "billing-reverse-charge": "Əks vergiqoyma: ƏDV-ni alıcı ödəyir",
+  "billing-method-swish": "Swish (İsveç)",
+  "billing-field-payee": "Swish nömrəsi"
 }

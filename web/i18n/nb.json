@@ -2456,5 +2456,7 @@
   "billing-website": "Nettsted",
   "billing-payment-terms": "Betalingsfrist i dager",
   "billing-penalty-interest": "Forsinkelsesrente",
-  "billing-reverse-charge": "Omvendt avgiftsplikt: mva. betales av kjøper"
+  "billing-reverse-charge": "Omvendt avgiftsplikt: mva. betales av kjøper",
+  "billing-method-swish": "Swish (svensk betaling)",
+  "billing-field-payee": "Swish-nummer"
 }

@@ -2456,5 +2456,7 @@
   "billing-website": "تور بېكەت",
   "billing-payment-terms": "پۇل تۆلەش مۆھلىتى (كۈن)",
   "billing-penalty-interest": "جەرىمانە ئۆسۈمى",
-  "billing-reverse-charge": "تەتۈر باج: قوشۇلما قىممەت بېجىنى سېتىۋالغۇچى تۆلەيدۇ"
+  "billing-reverse-charge": "تەتۈر باج: قوشۇلما قىممەت بېجىنى سېتىۋالغۇچى تۆلەيدۇ",
+  "billing-method-swish": "Swish بىلەن تۆلەش",
+  "billing-field-payee": "Swish نومۇرى"
 }

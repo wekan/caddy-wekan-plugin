@@ -2456,5 +2456,7 @@
   "billing-website": "Veebileht",
   "billing-payment-terms": "Maksetähtaeg päevades",
   "billing-penalty-interest": "Viivis",
-  "billing-reverse-charge": "Pöördmaksustamine: käibemaksu tasub ostja"
+  "billing-reverse-charge": "Pöördmaksustamine: käibemaksu tasub ostja",
+  "billing-method-swish": "Swishi makse",
+  "billing-field-payee": "Swishi number"
 }

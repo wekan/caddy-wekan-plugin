@@ -2456,5 +2456,7 @@
   "billing-website": "Upega tafaigaluega",
   "billing-payment-terms": "Aso e totogi ai",
   "billing-penalty-interest": "Tului mo le tuai",
-  "billing-reverse-charge": "Totogi faafeagai: o le tagata faatau e totogia le VAT"
+  "billing-reverse-charge": "Totogi faafeagai: o le tagata faatau e totogia le VAT",
+  "billing-method-swish": "Totogi Swish",
+  "billing-field-payee": "Numera Swish"
 }

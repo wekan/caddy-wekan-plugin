@@ -2456,5 +2456,7 @@
   "billing-website": "Verkkosivusto",
   "billing-payment-terms": "Maksuehto päivinä",
   "billing-penalty-interest": "Viivästyskorko",
-  "billing-reverse-charge": "Käännetty verovelvollisuus: ostaja maksaa arvonlisäveron"
+  "billing-reverse-charge": "Käännetty verovelvollisuus: ostaja maksaa arvonlisäveron",
+  "billing-method-swish": "Swish-maksu",
+  "billing-field-payee": "Swish-numero"
 }

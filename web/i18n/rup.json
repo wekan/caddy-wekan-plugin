@@ -2456,5 +2456,7 @@
   "billing-website": "Site web",
   "billing-payment-terms": "Termenlu di plãtiri tu dzãli",
   "billing-penalty-interest": "Dobândã di ntãrdzãiri",
-  "billing-reverse-charge": "Taxari anapuda: TVA u plãteashti acumpãrãtorlu"
+  "billing-reverse-charge": "Taxari anapuda: TVA u plãteashti acumpãrãtorlu",
+  "billing-method-swish": "Plãtiri Swish",
+  "billing-field-payee": "Numir Swish"
 }

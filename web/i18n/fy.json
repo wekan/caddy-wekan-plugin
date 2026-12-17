@@ -2456,5 +2456,7 @@
   "billing-website": "Webside",
   "billing-payment-terms": "Betelterm yn dagen",
   "billing-penalty-interest": "Fertragingsrinte",
-  "billing-reverse-charge": "Ferliede heffing: de btw wurdt betelle troch de keaper"
+  "billing-reverse-charge": "Ferliede heffing: de btw wurdt betelle troch de keaper",
+  "billing-method-swish": "Swish-betelling",
+  "billing-field-payee": "Swish-nûmer"
 }

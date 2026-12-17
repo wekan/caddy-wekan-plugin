@@ -2456,5 +2456,7 @@
   "billing-website": "Sit web",
   "billing-payment-terms": "Termini tal-ħlas f'jiem",
   "billing-penalty-interest": "Imgħax tal-penali",
-  "billing-reverse-charge": "Inverżjoni tal-ħlas: il-VAT titħallas mix-xerrej"
+  "billing-reverse-charge": "Inverżjoni tal-ħlas: il-VAT titħallas mix-xerrej",
+  "billing-method-swish": "Swish (ħlas Svediż)",
+  "billing-field-payee": "Numru Swish"
 }

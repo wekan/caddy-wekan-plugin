@@ -2456,5 +2456,7 @@
   "billing-website": "Веб-сайт",
   "billing-payment-terms": "Срок оплаты в днях",
   "billing-penalty-interest": "Пеня за просрочку",
-  "billing-reverse-charge": "Обратное начисление: НДС уплачивает покупатель"
+  "billing-reverse-charge": "Обратное начисление: НДС уплачивает покупатель",
+  "billing-method-swish": "Оплата Swish",
+  "billing-field-payee": "Номер Swish"
 }
