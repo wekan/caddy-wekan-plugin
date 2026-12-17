@@ -617,17 +617,42 @@ func templateUncapturedBlock(re *syntax.Regexp) string {
 	return re.String()
 }
 
-// Each block must have a unique end at any given start, and all
-// captures must participate. Distinct initial literals disambiguate
-// alternatives even when their lengths differ.
-func templateInitialLiteral(re *syntax.Regexp) (rune, bool) {
-	for re.Op == syntax.OpConcat || re.Op == syntax.OpRepeat {
-		re = re.Sub[0]
+// Record mandatory literals at known offsets. Stop at variable-width
+// terms so a later literal cannot be compared at the wrong position.
+func templateLiteralOffsets(re *syntax.Regexp) map[int]rune {
+	out := map[int]rune{}
+	offset := 0
+	var visit func(*syntax.Regexp) bool
+	visit = func(term *syntax.Regexp) bool {
+		switch term.Op {
+		case syntax.OpConcat:
+			for _, child := range term.Sub {
+				if !visit(child) {
+					return false
+				}
+			}
+		case syntax.OpLiteral:
+			for _, r := range term.Rune {
+				if term.Flags&syntax.FoldCase == 0 {
+					out[offset] = r
+				}
+				offset++
+			}
+		case syntax.OpRepeat:
+			if term.Min < 1 || !visit(term.Sub[0]) {
+				return false
+			}
+			offset += (term.Min - 1) * templateRegexMinimumWidth(term.Sub[0])
+		default:
+			if !templateUniformWidth(term) {
+				return false
+			}
+			offset += templateRegexMinimumWidth(term)
+		}
+		return true
 	}
-	if re.Op != syntax.OpLiteral || len(re.Rune) == 0 || re.Flags&syntax.FoldCase != 0 {
-		return 0, false
-	}
-	return re.Rune[0], true
+	visit(re)
+	return out
 }
 
 func templateUniformWidth(re *syntax.Regexp) bool {
@@ -645,19 +670,29 @@ func templateUniformWidth(re *syntax.Regexp) bool {
 func templateDeterministicBlock(re *syntax.Regexp) bool {
 	switch re.Op {
 	case syntax.OpAlternate:
-		width := templateRegexMinimumWidth(re)
-		starts := map[rune]bool{}
-		distinct, fixed := true, true
-		for _, branch := range re.Sub {
+		offsets := make([]map[int]rune, len(re.Sub))
+		for i, branch := range re.Sub {
 			if branch.MaxCap() != 0 || !templateDeterministicBlock(branch) {
 				return false
 			}
-			first, ok := templateInitialLiteral(branch)
-			distinct = distinct && ok && !starts[first]
-			starts[first] = true
-			fixed = fixed && templateRegexMinimumWidth(branch) == width && templateUniformWidth(branch)
+			offsets[i] = templateLiteralOffsets(branch)
+			for j, other := range re.Sub[:i] {
+				if templateUniformWidth(branch) && templateUniformWidth(other) && templateRegexMinimumWidth(branch) == templateRegexMinimumWidth(other) {
+					continue
+				}
+				distinct := false
+				for pos, r := range offsets[i] {
+					if prev, ok := offsets[j][pos]; ok && prev != r {
+						distinct = true
+						break
+					}
+				}
+				if !distinct {
+					return false
+				}
+			}
 		}
-		return fixed || distinct
+		return true
 	case syntax.OpLiteral, syntax.OpCharClass, syntax.OpAnyChar, syntax.OpAnyCharNotNL:
 		return true
 	case syntax.OpCapture, syntax.OpConcat:

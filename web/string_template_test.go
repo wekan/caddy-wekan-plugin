@@ -1105,6 +1105,21 @@ func TestTemplateRegexVariableAlternatives(t *testing.T) {
 	}
 }
 
+func TestTemplateRegexSharedPrefix(t *testing.T) {
+	const pattern = "^(?:(?<left>[a-z]b|[a-m]c{2}|[a-f]d{3})??){1100,1200}?!$"
+	run := strings.Repeat("abaccaddd", 399)
+	for _, tc := range []struct{ input, want string }{
+		{run + "adddab!", "[ab]"},
+		{run + "abaccaddd!", "[addd]"},
+		{run + "abaccadddab!", run + "abaccadddab!"},
+	} {
+		got, ok := templateRegexReplace(tc.input, pattern, "", "[$<left>]")
+		if !ok || got != tc.want {
+			t.Errorf("variable alternatives length %d: got length %d (%t)", len(tc.input), len(got), ok)
+		}
+	}
+}
+
 func TestTemplateRegexFiniteAlternatives(t *testing.T) {
 	const pattern = "(?:(?<left>[a-c]{3}|(?:[0-9]{2}|[D-F]{2})x)??){1100,1200}?!$"
 	run := strings.Repeat("abc12xDFx", 400)
