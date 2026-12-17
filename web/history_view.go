@@ -166,6 +166,10 @@ func historyReferenceSummary(row, content map[string]any, nameOf func(map[string
 
 // historySummary is summarise: the row's content as one line of text.
 func historySummary(lang, dateFormat string, row, content map[string]any) string {
+	return historySummaryWithMembers(lang, dateFormat, row, content, func(id string) string { return id })
+}
+
+func historySummaryWithMembers(lang, dateFormat string, row, content map[string]any, memberName func(string) string) string {
 	if content == nil {
 		return ""
 	}
@@ -464,7 +468,15 @@ func historySummary(lang, dateFormat string, row, content map[string]any) string
 						}
 					case "releaseIds":
 						return strings.Join(cardReleaseIds(meta), ", ")
-					case "pastSprintIds", "developerIds":
+					case "productOwnerId", "scrumMasterId":
+						return memberName(docString(meta, field))
+					case "developerIds":
+						var names []string
+						for _, id := range stringsOf(meta[field]) {
+							names = append(names, memberName(id))
+						}
+						return strings.Join(names, ", ")
+					case "pastSprintIds":
 						return strings.Join(stringsOf(meta[field]), ", ")
 					case "backlogRank", "standupMinutes":
 						if meta[field] != nil {
@@ -977,7 +989,27 @@ func (s *Server) renderHistory(w http.ResponseWriter, r *http.Request, u *User, 
 			when = formatDateByUserPreference(t, dateFormat, true, "")
 		}
 		content := historyViewContent(row)
-		summary := historySummary(lang, dateFormat, row, content)
+		memberName := func(id string) string {
+			if !validID(id) {
+				return id
+			}
+			board := boardOf(docString(row, "boardId"))
+			if board == nil || !board.MemberOf(id) {
+				return id
+			}
+			if name, ok := userNames[id]; ok {
+				return name
+			}
+			var user User
+			name := id
+			if s.db.Collection("users").FindOne(r.Context(), bson.M{"_id": eq(id)}).Decode(&user) == nil &&
+				user.Username != "" {
+				name = user.Username
+			}
+			userNames[id] = name
+			return name
+		}
+		summary := historySummaryWithMembers(lang, dateFormat, row, content, memberName)
 		if docString(row, "entityType") == "card" {
 			field := docString(content, "field")
 			switch field {
@@ -1019,18 +1051,9 @@ func (s *Server) renderHistory(w http.ResponseWriter, r *http.Request, u *User, 
 									break
 								}
 							}
-						} else if validID(id) && board.MemberOf(id) {
-							if name, ok := userNames[id]; ok {
-								return name
-							}
-							var user User
-							name := id
-							if s.db.Collection("users").FindOne(r.Context(), bson.M{"_id": eq(id)}).Decode(&user) == nil &&
-								user.Username != "" {
-								name = user.Username
-							}
-							userNames[id] = name
-							return name
+						}
+						if field != "labelIds" {
+							return memberName(id)
 						}
 						return id
 					}
@@ -1041,16 +1064,12 @@ func (s *Server) renderHistory(w http.ResponseWriter, r *http.Request, u *User, 
 			}
 		}
 		if docString(row, "entityType") == "checklistItem" && docString(content, "field") == "assigneeId" {
-			board := boardOf(docString(row, "boardId"))
 			nameOf := func(snapshot map[string]any) string {
 				id := docString(snapshot, "value")
 				if id == "" {
 					return tr(lang, "checklist-item-assignee-none")
 				}
-				if board != nil && board.MemberOf(id) && validID(id) {
-					return orDefault(docString(s.findDoc(r.Context(), "users", bson.M{"_id": eq(id)}), "username"), id)
-				}
-				return id
+				return memberName(id)
 			}
 			summary = historyReferenceSummary(row, content, nameOf)
 		}

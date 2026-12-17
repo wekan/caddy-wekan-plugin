@@ -981,7 +981,7 @@ func TestScrumHistoryJournal(t *testing.T) {
 	body(t, w.signIn(t, hc, "ann", "pw"))
 	_, html := get(t, hc, w.srv.URL+"/b/"+rb.ID+"/history?group=scrum")
 	if scrumRow == nil || titleRow == nil || !strings.Contains(html, `data-id="`+scrumRow["_id"].(string)+`"`) || strings.Contains(html, `data-id="`+titleRow["_id"].(string)+`"`) ||
-		!strings.Contains(html, "issueType") {
+		!strings.Contains(html, "Work item type: Epic → Task") {
 		t.Errorf("History at the Scrum changes: scrum %v, title %v", scrumRow != nil, titleRow != nil)
 	}
 }
