@@ -2453,5 +2453,7 @@
   "select-none": "No selektá niun",
   "billing-business-id": "Número di negoshi",
   "billing-country": "Pais (dos lèter)",
-  "billing-website": "Wèpsait"
+  "billing-website": "Wèpsait",
+  "billing-payment-terms": "Término di pago na dia",
+  "billing-penalty-interest": "Interes di atraso"
 }

@@ -2453,5 +2453,7 @@
   "select-none": "არცერთი არ აირჩიოთ",
   "billing-business-id": "საიდენტიფიკაციო კოდი",
   "billing-country": "ქვეყანა (ორი ასო)",
-  "billing-website": "ვებსაიტი"
+  "billing-website": "ვებსაიტი",
+  "billing-payment-terms": "გადახდის ვადა დღეებში",
+  "billing-penalty-interest": "საურავი"
 }

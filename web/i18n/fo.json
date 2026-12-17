@@ -2453,5 +2453,7 @@
   "select-none": "Vel einki",
   "billing-business-id": "V-tal",
   "billing-country": "Land (tveir bókstavir)",
-  "billing-website": "Heimasíða"
+  "billing-website": "Heimasíða",
+  "billing-payment-terms": "Gjaldfreist í døgum",
+  "billing-penalty-interest": "Dráttarrenta"
 }

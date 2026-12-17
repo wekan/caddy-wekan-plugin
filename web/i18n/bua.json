@@ -2453,5 +2453,7 @@
   "select-none": "Юушье шэлэхэгүй",
   "billing-business-id": "Эмхи зургаанай дугаар",
   "billing-country": "Орон (хоёр үзэг)",
-  "billing-website": "Веб сайт"
+  "billing-website": "Веб сайт",
+  "billing-payment-terms": "Түлэхэ болзор (үдэрөөр)",
+  "billing-penalty-interest": "Торгуулиин хүү"
 }

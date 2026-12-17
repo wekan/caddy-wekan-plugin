@@ -2453,5 +2453,7 @@
   "select-none": "Эч бирин тандабоо",
   "billing-business-id": "ИСН",
   "billing-country": "Өлкө (эки тамга)",
-  "billing-website": "Вебсайт"
+  "billing-website": "Вебсайт",
+  "billing-payment-terms": "Төлөө мөөнөтү (күн менен)",
+  "billing-penalty-interest": "Айып пайыз"
 }

@@ -2453,5 +2453,7 @@
   "select-none": "Nie wëbiérôj nick",
   "billing-business-id": "Numer firmë",
   "billing-country": "Krôj (dwie lëterë)",
-  "billing-website": "Starna internetowô"
+  "billing-website": "Starna internetowô",
+  "billing-payment-terms": "Termin płacënkù w dniach",
+  "billing-penalty-interest": "Òdsetczi za zwłokã"
 }

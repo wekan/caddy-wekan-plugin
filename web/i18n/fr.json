@@ -2454,5 +2454,7 @@
   "select-none": "Ne rien sélectionner",
   "billing-business-id": "Identifiant d'entreprise",
   "billing-country": "Pays (deux lettres)",
-  "billing-website": "Site web"
+  "billing-website": "Site web",
+  "billing-payment-terms": "Délai de paiement en jours",
+  "billing-penalty-interest": "Pénalités de retard"
 }

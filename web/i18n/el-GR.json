@@ -2453,5 +2453,7 @@
   "select-none": "Καμία επιλογή",
   "billing-business-id": "Αριθμός ΓΕΜΗ",
   "billing-country": "Χώρα (δύο γράμματα)",
-  "billing-website": "Ιστότοπος"
+  "billing-website": "Ιστότοπος",
+  "billing-payment-terms": "Όροι πληρωμής σε ημέρες",
+  "billing-penalty-interest": "Τόκοι υπερημερίας"
 }

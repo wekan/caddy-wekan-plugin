@@ -2453,5 +2453,7 @@
   "select-none": "Aja pilih apa wae",
   "billing-business-id": "Nomer usaha",
   "billing-country": "Negara (rong aksara)",
-  "billing-website": "Situs web"
+  "billing-website": "Situs web",
+  "billing-payment-terms": "Wektu mbayar ing dina",
+  "billing-penalty-interest": "Bunga denda"
 }

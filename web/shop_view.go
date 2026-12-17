@@ -208,6 +208,11 @@ func (s *Server) boardShop(w http.ResponseWriter, r *http.Request, b *Board, u *
 		rate := shopVATRate(settings)
 		net, vat, total := shopTaxTotals(sum, rate, settings["pricesIncludeVat"] != false)
 		receipt := shopReceipt{Total: shopMoney(total, digits, currency)}
+		if settings["paymentTermsDays"] != nil || settings["penaltyInterestPercent"] != nil {
+			if terms, ok := shopTerms(settings["paymentTermsDays"], settings["penaltyInterestPercent"]); ok {
+				receipt.Terms = &terms
+			}
+		}
 		receipt.IssuerContact = map[string]string{}
 		for _, field := range issuerContactFields {
 			if value, valid := issuerContactValue(field.Key, strOf(settings[field.Key]), field.Limit); valid && value != "" {
@@ -249,6 +254,7 @@ func (s *Server) boardShop(w http.ResponseWriter, r *http.Request, b *Board, u *
 				data["CheckoutURL"] = shopLocation(b, "", "") + "&checkout=1"
 				if checkout {
 					data["CheckoutReview"] = true
+					data["Terms"] = receipt.Terms
 					data["IssuerContact"] = receipt.IssuerContact
 					data["IssuerBusinessID"] = receipt.IssuerBusinessID
 					data["Issuer"], data["IssuerVATID"], data["IssuerAddress"] = receipt.Issuer, receipt.IssuerVATID, receipt.IssuerAddress

@@ -2453,5 +2453,7 @@
   "select-none": "ዝኾነ ኣይትምረጽ",
   "billing-business-id": "ቁጽር ንግድ",
   "billing-country": "ዐድ (ክልኤ ፊደላት)",
-  "billing-website": "መውቅዕ"
+  "billing-website": "መውቅዕ",
+  "billing-payment-terms": "ሸርጣት ክፍሊት ብዮም",
+  "billing-penalty-interest": "ወለድ ቅጽዐት"
 }

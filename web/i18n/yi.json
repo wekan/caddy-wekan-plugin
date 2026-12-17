@@ -2453,5 +2453,7 @@
   "select-none": "גאָרנישט אויסקלייבן",
   "billing-business-id": "געשעפֿט־נומער",
   "billing-country": "לאַנד (צוויי אותיות)",
-  "billing-website": "וועבזייַטל"
+  "billing-website": "וועבזייַטל",
+  "billing-payment-terms": "צאָל־טערמין אין טעג",
+  "billing-penalty-interest": "שטראָף־פּראָצענט"
 }

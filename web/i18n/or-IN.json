@@ -2393,5 +2393,7 @@
   "board-view-group-scrum": "Scrum",
   "billing-business-id": "ବ୍ୟବସାୟ ପରିଚୟ ସଂଖ୍ୟା",
   "billing-country": "ଦେଶ (ଦୁଇଟି ଅକ୍ଷର)",
-  "billing-website": "ୱେବସାଇଟ"
+  "billing-website": "ୱେବସାଇଟ",
+  "billing-payment-terms": "ଦିନରେ ଦେୟ ସର୍ତ୍ତ",
+  "billing-penalty-interest": "ଜରିମାନା ସୁଧ"
 }

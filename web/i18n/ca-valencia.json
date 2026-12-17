@@ -2369,5 +2369,7 @@
   "board-view-group-scrum": "Scrum",
   "billing-business-id": "NIF de l'empresa",
   "billing-country": "País (dues lletres)",
-  "billing-website": "Lloc web"
+  "billing-website": "Lloc web",
+  "billing-payment-terms": "Termini de pagament en dies",
+  "billing-penalty-interest": "Interès de demora"
 }

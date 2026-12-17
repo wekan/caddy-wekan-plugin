@@ -2453,5 +2453,7 @@
   "select-none": "Mègatia aɖeke o",
   "billing-business-id": "Dɔwɔƒe ƒe xexlẽdzesi",
   "billing-country": "Dukɔ (nuŋɔŋlɔ eve)",
-  "billing-website": "Webgunu"
+  "billing-website": "Webgunu",
+  "billing-payment-terms": "Fexexe ƒe ŋkekewo",
+  "billing-penalty-interest": "Tɔtrɔ ƒe dzidzime fe"
 }

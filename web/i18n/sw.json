@@ -2453,5 +2453,7 @@
   "select-none": "Usichague yoyote",
   "billing-business-id": "Nambari ya usajili wa biashara",
   "billing-country": "Nchi (herufi mbili)",
-  "billing-website": "Tovuti"
+  "billing-website": "Tovuti",
+  "billing-payment-terms": "Masharti ya malipo kwa siku",
+  "billing-penalty-interest": "Riba ya adhabu"
 }

@@ -2453,5 +2453,7 @@
   "select-none": "Ani eiporavo mba'eve",
   "billing-business-id": "Ñemuha papapy",
   "billing-country": "Tetã (mokõi tai)",
-  "billing-website": "Ñanduti renda"
+  "billing-website": "Ñanduti renda",
+  "billing-payment-terms": "Ára jehepyme'ẽ hag̃ua",
+  "billing-penalty-interest": "Ñembohepy ñembohasa rehe"
 }

@@ -2453,5 +2453,7 @@
   "select-none": "すべて選択解除",
   "billing-business-id": "法人番号",
   "billing-country": "国（2文字）",
-  "billing-website": "ウェブサイト"
+  "billing-website": "ウェブサイト",
+  "billing-payment-terms": "支払条件（日数）",
+  "billing-penalty-interest": "延滞利息"
 }

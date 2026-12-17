@@ -2453,5 +2453,7 @@
   "select-none": "Берсен дә сайламау",
   "billing-business-id": "Оешманың салым номеры",
   "billing-country": "Ил (ике хәреф)",
-  "billing-website": "Веб-сайт"
+  "billing-website": "Веб-сайт",
+  "billing-payment-terms": "Түләү шартлары көннәрдә",
+  "billing-penalty-interest": "Штраф процентлары"
 }

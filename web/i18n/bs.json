@@ -2453,5 +2453,7 @@
   "select-none": "Ne odaberi ništa",
   "billing-business-id": "ID broj",
   "billing-country": "Država (dva slova)",
-  "billing-website": "Web stranica"
+  "billing-website": "Web stranica",
+  "billing-payment-terms": "Rok plaćanja u danima",
+  "billing-penalty-interest": "Zatezna kamata"
 }

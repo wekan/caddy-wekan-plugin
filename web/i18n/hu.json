@@ -2458,5 +2458,7 @@
   "select-none": "Kijelölés megszüntetése",
   "billing-business-id": "Cégjegyzékszám",
   "billing-country": "Ország (két betű)",
-  "billing-website": "Weboldal"
+  "billing-website": "Weboldal",
+  "billing-payment-terms": "Fizetési határidő napokban",
+  "billing-penalty-interest": "Késedelmi kamat"
 }

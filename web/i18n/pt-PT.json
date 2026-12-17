@@ -2452,5 +2452,7 @@
   "select-none": "Não selecionar nenhum",
   "billing-business-id": "NIF da empresa",
   "billing-country": "País (duas letras)",
-  "billing-website": "Sítio web"
+  "billing-website": "Sítio web",
+  "billing-payment-terms": "Prazo de pagamento em dias",
+  "billing-penalty-interest": "Juros de mora"
 }

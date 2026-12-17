@@ -2453,5 +2453,7 @@
   "select-none": "Homaa hin filin",
   "billing-business-id": "Lakkoofsa daldalaa",
   "billing-country": "Biyya (qubee lama)",
-  "billing-website": "Marsariitii"
+  "billing-website": "Marsariitii",
+  "billing-payment-terms": "Haala kaffaltii guyyaadhaan",
+  "billing-penalty-interest": "Dhala adabbii"
 }

@@ -2453,5 +2453,7 @@
   "select-none": "Aua le filifilia se mea",
   "billing-business-id": "Numera o le pisinisi",
   "billing-country": "Atunuu (mataitusi e lua)",
-  "billing-website": "Upega tafaigaluega"
+  "billing-website": "Upega tafaigaluega",
+  "billing-payment-terms": "Aso e totogi ai",
+  "billing-penalty-interest": "Tului mo le tuai"
 }

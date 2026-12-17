@@ -2453,5 +2453,7 @@
   "select-none": "Nic niy ôbiyrej",
   "billing-business-id": "Numer firmy (NIP)",
   "billing-country": "Kraj (dwie litery)",
-  "billing-website": "Strōna internetowo"
+  "billing-website": "Strōna internetowo",
+  "billing-payment-terms": "Termin płatności w dniach",
+  "billing-penalty-interest": "Ôdsetki za zwłokã"
 }

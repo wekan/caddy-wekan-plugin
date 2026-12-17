@@ -2453,5 +2453,7 @@
   "select-none": "કંઈ પસંદ ન કરો",
   "billing-business-id": "વ્યવસાય ઓળખ નંબર",
   "billing-country": "દેશ (બે અક્ષર)",
-  "billing-website": "વેબસાઇટ"
+  "billing-website": "વેબસાઇટ",
+  "billing-payment-terms": "દિવસોમાં ચુકવણીની શરતો",
+  "billing-penalty-interest": "દંડ વ્યાજ"
 }

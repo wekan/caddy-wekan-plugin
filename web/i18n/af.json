@@ -2453,5 +2453,7 @@
   "select-none": "Kies niks",
   "billing-business-id": "Maatskappy-registrasienommer",
   "billing-country": "Land (twee letters)",
-  "billing-website": "Webwerf"
+  "billing-website": "Webwerf",
+  "billing-payment-terms": "Betalingsterme in dae",
+  "billing-penalty-interest": "Boeterente"
 }

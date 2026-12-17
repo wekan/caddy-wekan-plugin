@@ -2453,5 +2453,7 @@
   "select-none": "Ni tchoezi nouk",
   "billing-business-id": "Limero d' intrepinse",
   "billing-country": "Payis (deus letes)",
-  "billing-website": "Waibe"
+  "billing-website": "Waibe",
+  "billing-payment-terms": "Delai di payemint e djoûs",
+  "billing-penalty-interest": "Interesse di rtård"
 }

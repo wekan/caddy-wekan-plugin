@@ -2453,5 +2453,7 @@
   "select-none": "Ntuhitemwo na kimwe",
   "billing-business-id": "Inomero y'ishirahamwe",
   "billing-country": "Igihugu (indome zibiri)",
-  "billing-website": "Urubuga"
+  "billing-website": "Urubuga",
+  "billing-payment-terms": "Igihe co kuriha mu minsi",
+  "billing-penalty-interest": "Inyungu y'igihano"
 }

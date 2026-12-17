@@ -2453,5 +2453,7 @@
   "select-none": "Velja ekkert",
   "billing-business-id": "Kennitala fyrirtækis",
   "billing-country": "Land (tveir stafir)",
-  "billing-website": "Vefsíða"
+  "billing-website": "Vefsíða",
+  "billing-payment-terms": "Greiðslufrestur í dögum",
+  "billing-penalty-interest": "Dráttarvextir"
 }

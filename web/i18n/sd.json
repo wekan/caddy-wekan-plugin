@@ -2453,5 +2453,7 @@
   "select-none": "ڪوبه نه چونڊيو",
   "billing-business-id": "ڪاروباري نمبر",
   "billing-country": "ملڪ (ٻه اکر)",
-  "billing-website": "ويب سائيٽ"
+  "billing-website": "ويب سائيٽ",
+  "billing-payment-terms": "ادائگي جي مدت ڏينهن ۾",
+  "billing-penalty-interest": "دير جو ڏنڊ سود"
 }

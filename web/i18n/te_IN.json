@@ -2352,5 +2352,7 @@
   "board-view-group-scrum": "Scrum",
   "billing-business-id": "వ్యాపార నమోదు సంఖ్య",
   "billing-country": "దేశం (రెండు అక్షరాలు)",
-  "billing-website": "వెబ్‌సైట్"
+  "billing-website": "వెబ్‌సైట్",
+  "billing-payment-terms": "చెల్లింపు నిబంధనలు (రోజుల్లో)",
+  "billing-penalty-interest": "జరిమానా వడ్డీ"
 }

@@ -2453,5 +2453,7 @@
   "select-none": "Kaua e tīpako",
   "billing-business-id": "Tau pakihi",
   "billing-country": "Whenua (kia rua ngā pū)",
-  "billing-website": "Paetukutuku"
+  "billing-website": "Paetukutuku",
+  "billing-payment-terms": "Ngā rā hei utu",
+  "billing-penalty-interest": "Huamoni whiu"
 }

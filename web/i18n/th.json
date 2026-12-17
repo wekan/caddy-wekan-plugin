@@ -2453,5 +2453,7 @@
   "select-none": "ไม่เลือกทั้งหมด",
   "billing-business-id": "เลขทะเบียนนิติบุคคล",
   "billing-country": "ประเทศ (อักษรสองตัว)",
-  "billing-website": "เว็บไซต์"
+  "billing-website": "เว็บไซต์",
+  "billing-payment-terms": "เงื่อนไขการชำระเงิน (วัน)",
+  "billing-penalty-interest": "ดอกเบี้ยผิดนัด"
 }

@@ -2453,5 +2453,7 @@
   "select-none": "Бер нәмәне лә һайламаҫҡа",
   "billing-business-id": "Ойошма номеры",
   "billing-country": "Ил (ике хәреф)",
-  "billing-website": "Веб-сайт"
+  "billing-website": "Веб-сайт",
+  "billing-payment-terms": "Түләү срогы (көндәрҙә)",
+  "billing-penalty-interest": "Штраф проценты"
 }

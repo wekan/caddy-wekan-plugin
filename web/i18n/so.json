@@ -2453,5 +2453,7 @@
   "select-none": "Midna ha dooran",
   "billing-business-id": "Lambarka ganacsiga",
   "billing-country": "Dal (laba xaraf)",
-  "billing-website": "Bogga internetka"
+  "billing-website": "Bogga internetka",
+  "billing-payment-terms": "Muddada lacag bixinta maalmo",
+  "billing-penalty-interest": "Ribada ganaaxa"
 }

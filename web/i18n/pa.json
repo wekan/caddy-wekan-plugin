@@ -2453,5 +2453,7 @@
   "select-none": "ਕੁਝ ਨਾ ਚੁਣੋ",
   "billing-business-id": "ਕਾਰੋਬਾਰ ਪਛਾਣ ਨੰਬਰ",
   "billing-country": "ਦੇਸ਼ (ਦੋ ਅੱਖਰ)",
-  "billing-website": "ਵੈੱਬਸਾਈਟ"
+  "billing-website": "ਵੈੱਬਸਾਈਟ",
+  "billing-payment-terms": "ਦਿਨਾਂ ਵਿੱਚ ਭੁਗਤਾਨ ਸ਼ਰਤਾਂ",
+  "billing-penalty-interest": "ਜੁਰਮਾਨਾ ਵਿਆਜ"
 }

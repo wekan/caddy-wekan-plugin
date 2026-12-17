@@ -2453,5 +2453,7 @@
   "select-none": "Na tagh gin",
   "billing-business-id": "Àireamh a' ghnìomhachais",
   "billing-country": "Dùthaich (dà litir)",
-  "billing-website": "Làrach-lìn"
+  "billing-website": "Làrach-lìn",
+  "billing-payment-terms": "Cumhaichean pàighidh ann an làithean",
+  "billing-penalty-interest": "Riadh peanais"
 }

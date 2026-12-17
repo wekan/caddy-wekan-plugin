@@ -2453,5 +2453,7 @@
   "select-none": "Nun seleicionar nengún",
   "billing-business-id": "NIF de la empresa",
   "billing-country": "País (dos lletres)",
-  "billing-website": "Sitiu web"
+  "billing-website": "Sitiu web",
+  "billing-payment-terms": "Plazu de pagu en díes",
+  "billing-penalty-interest": "Interés de mora"
 }

@@ -97,6 +97,14 @@
           input(type="text", name="billingIssuerWebsite", maxlength="200", value="{{.Settings.billingIssuerWebsite}}")
       p
         label
+          | {{t $.L "billing-payment-terms"}}
+          input(type="number", name="paymentTermsDays", min="0", max="365", step="1", value="{{.Terms.Days}}")
+      p
+        label
+          | {{t $.L "billing-penalty-interest"}} %
+          input(type="number", name="penaltyInterestPercent", min="0", max="100", step="0.01", value="{{.Terms.Rate}}")
+      p
+        label
           | {{t $.L "billing-vat-id"}}
           input(type="text", name="billingIssuerVATID", maxlength="100", value="{{.Settings.billingIssuerVATID}}")
       p

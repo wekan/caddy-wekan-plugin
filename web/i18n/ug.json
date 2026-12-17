@@ -2453,5 +2453,7 @@
   "select-none": "ھېچقايسىسىنى تاللىماسلىق",
   "billing-business-id": "كارخانا نومۇرى",
   "billing-country": "دۆلەت (ئىككى ھەرپ)",
-  "billing-website": "تور بېكەت"
+  "billing-website": "تور بېكەت",
+  "billing-payment-terms": "پۇل تۆلەش مۆھلىتى (كۈن)",
+  "billing-penalty-interest": "جەرىمانە ئۆسۈمى"
 }

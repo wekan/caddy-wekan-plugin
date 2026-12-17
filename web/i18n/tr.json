@@ -2453,5 +2453,7 @@
   "select-none": "Hiçbirini seçme",
   "billing-business-id": "Vergi numarası",
   "billing-country": "Ülke (iki harf)",
-  "billing-website": "Web sitesi"
+  "billing-website": "Web sitesi",
+  "billing-payment-terms": "Gün olarak ödeme vadesi",
+  "billing-penalty-interest": "Gecikme faizi"
 }

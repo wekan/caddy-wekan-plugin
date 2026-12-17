@@ -2453,5 +2453,7 @@
   "select-none": "မည်သည့်အရာမျှ မရွေးရန်",
   "billing-business-id": "လုပ်ငန်းမှတ်ပုံတင်အမှတ်",
   "billing-country": "နိုင်ငံ (စာလုံးနှစ်လုံး)",
-  "billing-website": "ဝဘ်ဆိုက်"
+  "billing-website": "ဝဘ်ဆိုက်",
+  "billing-payment-terms": "ငွေပေးချေရမည့် ရက်အရေအတွက်",
+  "billing-penalty-interest": "ဒဏ်ကြေးအတိုး"
 }

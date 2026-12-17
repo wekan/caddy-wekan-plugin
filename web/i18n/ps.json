@@ -2453,5 +2453,7 @@
   "select-none": "هېڅ مه ټاکئ",
   "billing-business-id": "د سوداګرۍ پېژند شمېره",
   "billing-country": "هېواد (دوه توري)",
-  "billing-website": "وېبپاڼه"
+  "billing-website": "وېبپاڼه",
+  "billing-payment-terms": "د تادیې شرایط په ورځو کې",
+  "billing-penalty-interest": "د جریمې سود"
 }

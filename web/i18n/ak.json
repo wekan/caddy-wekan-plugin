@@ -2453,5 +2453,7 @@
   "select-none": "Yi nea woapaw no nyinaa fi mu",
   "billing-business-id": "Adwuma nɔma",
   "billing-country": "Ɔman (nkyerɛwde mmienu)",
-  "billing-website": "Wɛbsaet"
+  "billing-website": "Wɛbsaet",
+  "billing-payment-terms": "Ka tua bere wɔ nna mu",
+  "billing-penalty-interest": "Asotwe mfɛntom"
 }

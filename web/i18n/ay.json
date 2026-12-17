@@ -2453,5 +2453,7 @@
   "select-none": "ajlliña jani kuna",
   "billing-business-id": "Irnaqawi chimpu",
   "billing-country": "Suyu (pä qillqa)",
-  "billing-website": "Web utjawi"
+  "billing-website": "Web utjawi",
+  "billing-payment-terms": "Payllañ uru (urunakan)",
+  "billing-penalty-interest": "Qhipt'at multa interés"
 }

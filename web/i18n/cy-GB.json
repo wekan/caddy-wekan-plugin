@@ -2453,5 +2453,7 @@
   "select-none": "Dewis dim",
   "billing-business-id": "Rhif cwmni",
   "billing-country": "Gwlad (dwy lythyren)",
-  "billing-website": "Gwefan"
+  "billing-website": "Gwefan",
+  "billing-payment-terms": "Telerau talu mewn diwrnodau",
+  "billing-penalty-interest": "Llog cosb"
 }

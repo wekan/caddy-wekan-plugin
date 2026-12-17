@@ -2453,5 +2453,7 @@
   "select-none": "Dewis tra vyth",
   "billing-business-id": "Niver negys",
   "billing-country": "Pow (diw lytherenn)",
-  "billing-website": "Gwiasva"
+  "billing-website": "Gwiasva",
+  "billing-payment-terms": "Termyn tyli yn dydhyow",
+  "billing-penalty-interest": "Oker kessydh"
 }

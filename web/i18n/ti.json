@@ -2453,5 +2453,7 @@
   "select-none": "ዋላ ሓደ ኣይትምረጽ",
   "billing-business-id": "መለለዪ ቁጽሪ ንግዲ",
   "billing-country": "ሃገር (ክልተ ፊደላት)",
-  "billing-website": "መርበብ ሓበሬታ"
+  "billing-website": "መርበብ ሓበሬታ",
+  "billing-payment-terms": "ኩነታት ክፍሊት ብመዓልቲ",
+  "billing-penalty-interest": "ወለድ መቕጻዕቲ"
 }

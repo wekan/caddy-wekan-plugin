@@ -2453,5 +2453,7 @@
   "select-none": "Nnu scegghire nulla",
   "billing-business-id": "Còdici dâ mprisa",
   "billing-country": "Paisi (dui lìttiri)",
-  "billing-website": "Situ web"
+  "billing-website": "Situ web",
+  "billing-payment-terms": "Tèrmini di pagamentu n jorna",
+  "billing-penalty-interest": "Ntiressi di mora"
 }

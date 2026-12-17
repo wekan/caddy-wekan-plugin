@@ -2453,5 +2453,7 @@
   "select-none": "No sełesionar gnente",
   "billing-business-id": "Partìa IVA de l'aziénda",
   "billing-country": "Paeze (do łetare)",
-  "billing-website": "Sito web"
+  "billing-website": "Sito web",
+  "billing-payment-terms": "Tèrmini de pagamento in dì",
+  "billing-penalty-interest": "Interesi de mora"
 }

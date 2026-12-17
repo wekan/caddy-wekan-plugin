@@ -2453,5 +2453,7 @@
   "select-none": "Nieko nepasirinkti",
   "billing-business-id": "Įmonės kodas",
   "billing-country": "Šalis (dvi raidės)",
-  "billing-website": "Svetainė"
+  "billing-website": "Svetainė",
+  "billing-payment-terms": "Mokėjimo terminas dienomis",
+  "billing-penalty-interest": "Delspinigiai"
 }

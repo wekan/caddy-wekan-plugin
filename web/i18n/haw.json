@@ -2453,5 +2453,7 @@
   "select-none": "koho ʻaʻohe",
   "billing-business-id": "Helu ʻoihana",
   "billing-country": "ʻĀina (ʻelua hua palapala)",
-  "billing-website": "Pūnaewele"
+  "billing-website": "Pūnaewele",
+  "billing-payment-terms": "Nā lā e uku ai",
+  "billing-penalty-interest": "Ukupanee hoʻopaʻi"
 }

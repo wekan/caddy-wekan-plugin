@@ -2453,5 +2453,7 @@
   "select-none": "Ná roghnaigh aon cheann",
   "billing-business-id": "Uimhir chláraithe an ghnó",
   "billing-country": "Tír (dhá litir)",
-  "billing-website": "Suíomh gréasáin"
+  "billing-website": "Suíomh gréasáin",
+  "billing-payment-terms": "Téarmaí íocaíochta i laethanta",
+  "billing-penalty-interest": "Ús pionóis"
 }

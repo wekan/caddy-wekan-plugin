@@ -2453,5 +2453,7 @@
   "select-none": "Vælg ingen",
   "billing-business-id": "CVR-nummer",
   "billing-country": "Land (to bogstaver)",
-  "billing-website": "Hjemmeside"
+  "billing-website": "Hjemmeside",
+  "billing-payment-terms": "Betalingsbetingelser i dage",
+  "billing-penalty-interest": "Morarente"
 }

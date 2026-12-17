@@ -2453,5 +2453,7 @@
   "select-none": "មិនជ្រើសរើសអ្វីទាំងអស់",
   "billing-business-id": "លេខសម្គាល់អាជីវកម្ម",
   "billing-country": "ប្រទេស (អក្សរពីរ)",
-  "billing-website": "គេហទំព័រ"
+  "billing-website": "គេហទំព័រ",
+  "billing-payment-terms": "រយៈពេលបង់ប្រាក់ជាថ្ងៃ",
+  "billing-penalty-interest": "ការប្រាក់ពិន័យ"
 }

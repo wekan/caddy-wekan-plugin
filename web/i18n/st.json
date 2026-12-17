@@ -2453,5 +2453,7 @@
   "select-none": "Se kgethe letho",
   "billing-business-id": "Nomoro ya kgwebo",
   "billing-country": "Naha (ditlhaku tse pedi)",
-  "billing-website": "Webosaete"
+  "billing-website": "Webosaete",
+  "billing-payment-terms": "Matsatsi a tefo",
+  "billing-penalty-interest": "Tswala ya kotlo"
 }

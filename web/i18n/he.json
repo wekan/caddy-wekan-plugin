@@ -2453,5 +2453,7 @@
   "select-none": "ביטול כל הבחירות",
   "billing-business-id": "מספר עוסק",
   "billing-country": "מדינה (שתי אותיות)",
-  "billing-website": "אתר אינטרנט"
+  "billing-website": "אתר אינטרנט",
+  "billing-payment-terms": "תנאי תשלום בימים",
+  "billing-penalty-interest": "ריבית פיגורים"
 }

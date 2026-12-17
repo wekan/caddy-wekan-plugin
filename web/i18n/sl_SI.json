@@ -2453,5 +2453,7 @@
   "select-none": "Ne izberi ničesar",
   "billing-business-id": "Matična številka",
   "billing-country": "Država (dve črki)",
-  "billing-website": "Spletna stran"
+  "billing-website": "Spletna stran",
+  "billing-payment-terms": "Plačilni rok v dneh",
+  "billing-penalty-interest": "Zamudne obresti"
 }

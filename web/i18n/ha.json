@@ -2453,5 +2453,7 @@
   "select-none": "Kada a zaɓi komai",
   "billing-business-id": "Lambar kasuwanci",
   "billing-country": "Ƙasa (haruffa biyu)",
-  "billing-website": "Shafin yanar gizo"
+  "billing-website": "Shafin yanar gizo",
+  "billing-payment-terms": "Wa'adin biya a kwanaki",
+  "billing-penalty-interest": "Ribar jinkiri"
 }

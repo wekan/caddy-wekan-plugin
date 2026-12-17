@@ -2453,5 +2453,7 @@
   "select-none": "কোনোটিই নির্বাচন করবেন না",
   "billing-business-id": "ব্যবসা নিবন্ধন নম্বর",
   "billing-country": "দেশ (দুই অক্ষর)",
-  "billing-website": "ওয়েবসাইট"
+  "billing-website": "ওয়েবসাইট",
+  "billing-payment-terms": "দিনে পরিশোধের শর্ত",
+  "billing-penalty-interest": "বিলম্বজনিত জরিমানা সুদ"
 }

@@ -2453,5 +2453,7 @@
   "select-none": "Ꮭ ᎪᎱᏍᏗ ᏱᏑᏰᏍᏗ",
   "billing-business-id": "ᏗᏂᏃᏢᏍᎩ ᏗᏎᏍᏗ",
   "billing-country": "ᎦᏙᎯ (ᏔᎵ ᏗᎪᏪᎶᏗ)",
-  "billing-website": "ᎤᎵᏍᏓᏴᏗ"
+  "billing-website": "ᎤᎵᏍᏓᏴᏗ",
+  "billing-payment-terms": "ᎠᎫᏴᏗ ᎢᎦ ᏧᏒᎯᏛ",
+  "billing-penalty-interest": "ᎤᎶᏐᏅ ᎠᏕᎳ ᎤᏁᏉᏤᏗ"
 }

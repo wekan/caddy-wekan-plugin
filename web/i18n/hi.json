@@ -2453,5 +2453,7 @@
   "select-none": "कोई भी न चुनें",
   "billing-business-id": "व्यवसाय आईडी",
   "billing-country": "देश (दो अक्षर)",
-  "billing-website": "वेबसाइट"
+  "billing-website": "वेबसाइट",
+  "billing-payment-terms": "भुगतान शर्तें (दिनों में)",
+  "billing-penalty-interest": "विलंब ब्याज"
 }

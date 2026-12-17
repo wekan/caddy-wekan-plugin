@@ -2453,5 +2453,7 @@
   "select-none": "කිසිවක් තෝරන්න එපා",
   "billing-business-id": "ව්‍යාපාර ලියාපදිංචි අංකය",
   "billing-country": "රට (අකුරු දෙකක්)",
-  "billing-website": "වෙබ් අඩවිය"
+  "billing-website": "වෙබ් අඩවිය",
+  "billing-payment-terms": "ගෙවීම් කාලය දින වලින්",
+  "billing-penalty-interest": "ප්‍රමාද දඩ පොලිය"
 }

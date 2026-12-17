@@ -2453,5 +2453,7 @@
   "select-none": "No välön wani",
   "billing-business-id": "Dientif bisnisa",
   "billing-country": "Län (tonats tel)",
-  "billing-website": "Bevüresodatopäd"
+  "billing-website": "Bevüresodatopäd",
+  "billing-payment-terms": "Tim pelama in dels",
+  "billing-penalty-interest": "Nedadivid"
 }

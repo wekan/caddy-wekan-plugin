@@ -2453,5 +2453,7 @@
   "select-none": "Nie wybieraj żadnej",
   "billing-business-id": "Identyfikator firmy",
   "billing-country": "Kraj (dwie litery)",
-  "billing-website": "Strona internetowa"
+  "billing-website": "Strona internetowa",
+  "billing-payment-terms": "Termin płatności w dniach",
+  "billing-penalty-interest": "Odsetki za zwłokę"
 }

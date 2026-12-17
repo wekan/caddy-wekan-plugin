@@ -2453,5 +2453,7 @@
   "select-none": "Нимӗн те суйламас",
   "billing-business-id": "Предприяти номерӗ",
   "billing-country": "Ҫӗршыв (икӗ саспалли)",
-  "billing-website": "Сайт"
+  "billing-website": "Сайт",
+  "billing-payment-terms": "Тӳлев срокӗ кунпа",
+  "billing-penalty-interest": "Пени"
 }

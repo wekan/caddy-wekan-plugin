@@ -2453,5 +2453,7 @@
   "select-none": "Elekti nenion",
   "billing-business-id": "Firma identigilo",
   "billing-country": "Lando (du literoj)",
-  "billing-website": "Retejo"
+  "billing-website": "Retejo",
+  "billing-payment-terms": "Pagkondiĉoj en tagoj",
+  "billing-penalty-interest": "Prokrasta interezo"
 }

@@ -2453,5 +2453,7 @@
   "select-none": "Ala vali nimidä",
   "billing-business-id": "Firman tunduz",
   "billing-country": "Ma (kaks' kirjamut)",
-  "billing-website": "Veb-sait"
+  "billing-website": "Veb-sait",
+  "billing-payment-terms": "Maksandan aig päivil",
+  "billing-penalty-interest": "Štrafprocentad"
 }

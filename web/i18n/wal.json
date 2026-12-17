@@ -2453,5 +2453,7 @@
   "select-none": "Aybanne dooroppa",
   "billing-business-id": "Daddaraa eranttaa",
   "billing-country": "Biittaa (pidalaa naa'u)",
-  "billing-website": "Websaytiyaa"
+  "billing-website": "Websaytiyaa",
+  "billing-payment-terms": "Qanxxiyo wodiyaa gallassan",
+  "billing-penalty-interest": "Gaafaa wolaa"
 }

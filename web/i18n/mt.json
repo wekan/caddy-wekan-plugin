@@ -2453,5 +2453,7 @@
   "select-none": "Tagħżel xejn",
   "billing-business-id": "Numru tan-negozju",
   "billing-country": "Pajjiż (żewġ ittri)",
-  "billing-website": "Sit web"
+  "billing-website": "Sit web",
+  "billing-payment-terms": "Termini tal-ħlas f'jiem",
+  "billing-penalty-interest": "Imgħax tal-penali"
 }

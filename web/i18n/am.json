@@ -2453,5 +2453,7 @@
   "select-none": "ምንም አትምረጥ",
   "billing-business-id": "የንግድ መለያ ቁጥር",
   "billing-country": "አገር (ሁለት ፊደላት)",
-  "billing-website": "ድር ጣቢያ"
+  "billing-website": "ድር ጣቢያ",
+  "billing-payment-terms": "የክፍያ ጊዜ በቀናት",
+  "billing-penalty-interest": "የቅጣት ወለድ"
 }

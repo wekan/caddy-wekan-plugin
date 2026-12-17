@@ -2453,5 +2453,7 @@
   "select-none": "Poista kaikki valinnat",
   "billing-business-id": "Y-tunnus",
   "billing-country": "Maa (kaksi kirjainta)",
-  "billing-website": "Verkkosivusto"
+  "billing-website": "Verkkosivusto",
+  "billing-payment-terms": "Maksuehto päivinä",
+  "billing-penalty-interest": "Viivästyskorko"
 }

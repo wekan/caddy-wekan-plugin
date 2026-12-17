@@ -11,6 +11,25 @@ import (
 	"go.mongodb.org/mongo-driver/v2/bson"
 )
 
+func shopTerms(days, rate any) (shopPaymentTerms, bool) {
+	t := shopPaymentTerms{Days: 14}
+	if days != nil && days != "" {
+		n, ok := shopNumber(days)
+		if !ok || n < 0 || n > 365 || n != math.Trunc(n) {
+			return t, false
+		}
+		t.Days = int(n)
+	}
+	if rate != nil && rate != "" {
+		n, ok := shopNumber(rate)
+		if !ok || n < 0 || n > 100 {
+			return t, false
+		}
+		t.Rate = math.Round(n*100)/100
+	}
+	return t, true
+}
+
 type shopOption struct {
 	ID, Name string
 	Selected bool
@@ -150,6 +169,7 @@ func (s *Server) shopSettingsPage(w http.ResponseWriter, r *http.Request, u *Use
 	} {
 		references = append(references, shopOption{option.ID, option.Label, option.ID == reference})
 	}
+	termsForForm, _ := shopTerms(settings["paymentTermsDays"], settings["penaltyInterestPercent"])
 	st := boardViewStateOf(doc)
 	if r.Method == http.MethodPost {
 		r.Body = http.MaxBytesReader(w, r.Body, 32<<10)
@@ -269,6 +289,17 @@ func (s *Server) shopSettingsPage(w http.ResponseWriter, r *http.Request, u *Use
 				return
 			}
 			set["shopSettings.billingFooter"] = footer
+		}
+		terms, validTerms := shopTerms(r.PostForm.Get("paymentTermsDays"), r.PostForm.Get("penaltyInterestPercent"))
+		if !validTerms {
+			http.Error(w, "Invalid payment terms", http.StatusBadRequest)
+			return
+		}
+		if r.PostForm.Has("paymentTermsDays") {
+			set["shopSettings.paymentTermsDays"] = terms.Days
+		}
+		if r.PostForm.Has("penaltyInterestPercent") {
+			set["shopSettings.penaltyInterestPercent"] = terms.Rate
 		}
 		if r.PostForm.Has("vatPercent") {
 			rate, ok := shopNumber(r.PostForm.Get("vatPercent"))
@@ -481,7 +512,7 @@ func (s *Server) shopSettingsPage(w http.ResponseWriter, r *http.Request, u *Use
 		"References": references, "PaymentLink": strOf(linkMethod["url"]),
 		"PaymentLinkLabel": strOf(linkMethod["label"]), "PaymentLinkEnabled": linkEnabled,
 		"DecrementStock":   settings["decrementStock"] != false,
-		"PricesIncludeVAT": settings["pricesIncludeVat"] != false, "VATPercent": float64(shopVATRate(settings)) / 100,
+		"Terms": termsForForm, "PricesIncludeVAT": settings["pricesIncludeVat"] != false, "VATPercent": float64(shopVATRate(settings)) / 100,
 		"PublicDefault": st.defaultView("public") == "board-view-shop", "Shop": shopLocation(b, "", ""),
 	})
 }

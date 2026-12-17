@@ -2453,5 +2453,7 @@
   "select-none": "إلغاء تحديد الكل",
   "billing-business-id": "رقم الشركة",
   "billing-country": "البلاد (جوج حروف)",
-  "billing-website": "الموقع"
+  "billing-website": "الموقع",
+  "billing-payment-terms": "مدة الخلاص بالأيام",
+  "billing-penalty-interest": "فايدة التأخير"
 }

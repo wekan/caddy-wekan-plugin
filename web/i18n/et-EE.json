@@ -2453,5 +2453,7 @@
   "select-none": "Ära vali midagi",
   "billing-business-id": "Registrikood",
   "billing-country": "Riik (kaks tähte)",
-  "billing-website": "Veebileht"
+  "billing-website": "Veebileht",
+  "billing-payment-terms": "Maksetähtaeg päevades",
+  "billing-penalty-interest": "Viivis"
 }

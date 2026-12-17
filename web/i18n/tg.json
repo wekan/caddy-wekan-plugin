@@ -2453,5 +2453,7 @@
   "select-none": "Интихоби ҳеҷ кадом",
   "billing-business-id": "Рақами мушаххаси корхона",
   "billing-country": "Кишвар (ду ҳарф)",
-  "billing-website": "Вебсайт"
+  "billing-website": "Вебсайт",
+  "billing-payment-terms": "Шартҳои пардохт бо рӯз",
+  "billing-penalty-interest": "Фоизи ҷарима"
 }

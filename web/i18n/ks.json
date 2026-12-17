@@ -2453,5 +2453,7 @@
   "select-none": "کانٛہہ نہٕ ژٲریو",
   "billing-business-id": "کاروباری شناخت",
   "billing-country": "مُلک (زٕ حرف)",
-  "billing-website": "ویب سائٹ"
+  "billing-website": "ویب سائٹ",
+  "billing-payment-terms": "ادایگی شرائط دۄہن منٛز",
+  "billing-penalty-interest": "جُرمانہٕ سوٗد"
 }

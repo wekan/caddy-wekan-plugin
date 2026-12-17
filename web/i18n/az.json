@@ -2453,5 +2453,7 @@
   "select-none": "Heç birini seçmə",
   "billing-business-id": "VÖEN",
   "billing-country": "Ölkə (iki hərf)",
-  "billing-website": "Veb sayt"
+  "billing-website": "Veb sayt",
+  "billing-payment-terms": "Ödəniş müddəti (gün)",
+  "billing-penalty-interest": "Cərimə faizi"
 }

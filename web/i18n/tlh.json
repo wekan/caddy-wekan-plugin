@@ -2456,5 +2456,7 @@
   "select-none": "pagh yIwIv",
   "billing-business-id": "malja' mI'",
   "billing-country": "Sep (cha' ngutlh)",
-  "billing-website": "Internet Daq"
+  "billing-website": "Internet Daq",
+  "billing-payment-terms": "DIlmeH jajmey",
+  "billing-penalty-interest": "paS jIp Huch"
 }

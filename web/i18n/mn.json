@@ -2453,5 +2453,7 @@
   "select-none": "Юу ч сонгохгүй",
   "billing-business-id": "Регистрийн дугаар",
   "billing-country": "Улс (хоёр үсэг)",
-  "billing-website": "Вэбсайт"
+  "billing-website": "Вэбсайт",
+  "billing-payment-terms": "Төлбөрийн хугацаа (хоногоор)",
+  "billing-penalty-interest": "Алданги"
 }

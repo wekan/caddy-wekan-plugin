@@ -2453,5 +2453,7 @@
   "select-none": "कुनै पनि चयन नगर्नुहोस्",
   "billing-business-id": "व्यवसाय दर्ता नम्बर",
   "billing-country": "देश (दुई अक्षर)",
-  "billing-website": "वेबसाइट"
+  "billing-website": "वेबसाइट",
+  "billing-payment-terms": "भुक्तानी अवधि दिनमा",
+  "billing-penalty-interest": "हर्जाना ब्याज"
 }

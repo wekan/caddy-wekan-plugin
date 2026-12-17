@@ -2453,5 +2453,7 @@
   "select-none": "Jangan pilih apa pun",
   "billing-business-id": "Nomor induk berusaha",
   "billing-country": "Negara (dua huruf)",
-  "billing-website": "Situs web"
+  "billing-website": "Situs web",
+  "billing-payment-terms": "Jangka waktu pembayaran dalam hari",
+  "billing-penalty-interest": "Bunga denda"
 }

@@ -2453,5 +2453,7 @@
   "select-none": "Nevybrat nic",
   "billing-business-id": "IČO",
   "billing-country": "Země (dvě písmena)",
-  "billing-website": "Webové stránky"
+  "billing-website": "Webové stránky",
+  "billing-payment-terms": "Splatnost ve dnech",
+  "billing-penalty-interest": "Úrok z prodlení"
 }

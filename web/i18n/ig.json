@@ -2453,5 +2453,7 @@
   "select-none": "Ahọrọla nke ọ bụla",
   "billing-business-id": "Nọmba azụmahịa",
   "billing-country": "Obodo (mkpụrụedemede abụọ)",
-  "billing-website": "Weebụsaịtị"
+  "billing-website": "Weebụsaịtị",
+  "billing-payment-terms": "Oge ịkwụ ụgwọ n'ụbọchị",
+  "billing-penalty-interest": "Ọmụrụnwa ntaramahụhụ"
 }

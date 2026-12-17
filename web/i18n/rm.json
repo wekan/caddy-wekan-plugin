@@ -2453,5 +2453,7 @@
   "select-none": "Deselecziunar tut",
   "billing-business-id": "Numer d'interpresa (UID)",
   "billing-country": "Pajais (duas letras)",
-  "billing-website": "Pagina d'internet"
+  "billing-website": "Pagina d'internet",
+  "billing-payment-terms": "Termin da pajament en dis",
+  "billing-penalty-interest": "Tschains da retard"
 }

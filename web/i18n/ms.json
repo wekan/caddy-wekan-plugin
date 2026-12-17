@@ -2453,5 +2453,7 @@
   "select-none": "Jangan pilih apa-apa",
   "billing-business-id": "Nombor pendaftaran perniagaan",
   "billing-country": "Negara (dua huruf)",
-  "billing-website": "Laman web"
+  "billing-website": "Laman web",
+  "billing-payment-terms": "Terma pembayaran dalam hari",
+  "billing-penalty-interest": "Faedah lewat bayar"
 }

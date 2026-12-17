@@ -2453,5 +2453,7 @@
   "select-none": "Amo xicpehpena tlein",
   "billing-business-id": "Itlapohual tequiyotl",
   "billing-country": "Tlatocayotl (ome tlahcuilolli)",
-  "billing-website": "Página web"
+  "billing-website": "Página web",
+  "billing-payment-terms": "Quezqui tonalli ic tlaxtlahuiz",
+  "billing-penalty-interest": "Tlatzacuiltiliztli tomin"
 }

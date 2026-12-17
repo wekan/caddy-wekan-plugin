@@ -2453,5 +2453,7 @@
   "select-none": "Má yan èyíkéyìí",
   "billing-business-id": "Nọmba ìdánimọ̀ iṣẹ́ òwò",
   "billing-country": "Orílẹ̀-èdè (lẹ́tà méjì)",
-  "billing-website": "Ojú òpó wẹ́ẹ̀bù"
+  "billing-website": "Ojú òpó wẹ́ẹ̀bù",
+  "billing-payment-terms": "Àkókò ìsanwó ní ọjọ́",
+  "billing-penalty-interest": "Èlé ìjìyà"
 }

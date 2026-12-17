@@ -2453,5 +2453,7 @@
   "select-none": "எதையும் தேர்ந்தெடுக்க வேண்டாம்",
   "billing-business-id": "வணிகப் பதிவு எண்",
   "billing-country": "நாடு (இரண்டு எழுத்துகள்)",
-  "billing-website": "இணையதளம்"
+  "billing-website": "இணையதளம்",
+  "billing-payment-terms": "கட்டண நிபந்தனைகள் (நாட்களில்)",
+  "billing-penalty-interest": "தாமத வட்டி"
 }

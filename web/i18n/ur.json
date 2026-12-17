@@ -2453,5 +2453,7 @@
   "select-none": "کچھ بھی منتخب نہ کریں",
   "billing-business-id": "کاروباری رجسٹریشن نمبر",
   "billing-country": "ملک (دو حروف)",
-  "billing-website": "ویب سائٹ"
+  "billing-website": "ویب سائٹ",
+  "billing-payment-terms": "ادائیگی کی شرائط (دنوں میں)",
+  "billing-penalty-interest": "تاخیری سود"
 }

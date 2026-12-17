@@ -2453,5 +2453,7 @@
   "select-none": "Hiç birini saýlama",
   "billing-business-id": "Kärhananyň belgisi",
   "billing-country": "Ýurt (iki harp)",
-  "billing-website": "Web sahypa"
+  "billing-website": "Web sahypa",
+  "billing-payment-terms": "Töleg şertleri günlerde",
+  "billing-penalty-interest": "Jerime göterimi"
 }

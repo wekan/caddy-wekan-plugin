@@ -2453,5 +2453,7 @@
   "select-none": "Ոչինչ չընտրել",
   "billing-business-id": "Կազմակերպության ՀՎՀՀ",
   "billing-country": "Երկիր (երկու տառ)",
-  "billing-website": "Կայք"
+  "billing-website": "Կայք",
+  "billing-payment-terms": "Վճարման պայմաններ (օրերով)",
+  "billing-penalty-interest": "Տույժի տոկոս"
 }

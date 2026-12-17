@@ -2453,5 +2453,7 @@
   "select-none": "Ni songo nanga tshithu",
   "billing-business-id": "Nomboro ya bindu",
   "billing-country": "Shango (maḽeḓere mavhili)",
-  "billing-website": "Webusaithi"
+  "billing-website": "Webusaithi",
+  "billing-payment-terms": "Maḓuvha a mbadelo",
+  "billing-penalty-interest": "Mbuelo ya khaṱhulo"
 }

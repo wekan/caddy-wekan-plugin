@@ -2453,5 +2453,7 @@
   "select-none": "Hoto suɓ hay gooto",
   "billing-business-id": "Limoore isiyaas",
   "billing-country": "Leydi (alkule ɗiɗi)",
-  "billing-website": "Lowre geese"
+  "billing-website": "Lowre geese",
+  "billing-payment-terms": "Sakket yoɓgol e balɗe",
+  "billing-penalty-interest": "Ɓeydital leelannde"
 }

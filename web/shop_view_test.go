@@ -327,6 +327,7 @@ func TestShopBoardView(t *testing.T) {
 	}})
 	update("boards", b.ID, bson.M{"shopSettings.decrementStock": false})
 	update("boards", b.ID, bson.M{
+		"shopSettings.paymentTermsDays": "21", "shopSettings.penaltyInterestPercent": "7.25",
 		"shopSettings.vatPercent": 25, "shopSettings.billingIssuerName": "Shop <issuer>", "shopSettings.billingIssuerCountry": "FI",
 		"shopSettings.billingIssuerEmail":      "store@example.org",
 		"shopSettings.billingIssuerPhone":      "+358 555 222",
@@ -384,7 +385,7 @@ func TestShopBoardView(t *testing.T) {
 		t.Fatal(err)
 	}
 	if localized.StatusCode != http.StatusOK || !strings.Contains(string(finnish), "Laskuttaja Shop &lt;issuer&gt;") ||
-		!strings.Contains(string(finnish), "Y-tunnus BIZ-FIXTURE") || !strings.Contains(string(finnish), "store@example.org") || !strings.Contains(string(finnish), "ALV-numero VAT-FIXTURE") ||
+		!strings.Contains(string(finnish), "Maksuehto päivinä 21") || !strings.Contains(string(finnish), "Viivästyskorko 7.25%") || !strings.Contains(string(finnish), "Y-tunnus BIZ-FIXTURE") || !strings.Contains(string(finnish), "store@example.org") || !strings.Contains(string(finnish), "ALV-numero VAT-FIXTURE") ||
 		!strings.Contains(string(finnish), `name="quote" value="`+quote[1]+`"`) {
 		t.Fatal("Finnish checkout did not render billing labels with the same quote")
 	}
@@ -414,6 +415,8 @@ func TestShopBoardView(t *testing.T) {
 	update("boards", b.ID, bson.M{"shopSettings.decrementStock": false})
 	for _, change := range []struct{ field, original, updated string }{
 		{"billingIssuerAddress", "Shop Lane\nSuite <2>", "Updated invoicer address"},
+		{"paymentTermsDays", "21", "30"},
+		{"penaltyInterestPercent", "7.25", "0"},
 		{"billingIssuerCountry", "FI", "DE"},
 		{"billingIssuerEmail", "store@example.org", "other@example.org"},
 		{"billingIssuerPhone", "+358 555 222", "+49 222"},
@@ -567,7 +570,7 @@ func TestShopBoardView(t *testing.T) {
 		billing.Instructions[4] != (shopInstructions{"SEPA", "SEPA fixture recipient", "DE89370400440532013000\nCOBADEFF"}) {
 		t.Errorf("saved payment details: %+v", billing)
 	}
-	if billing.BusinessID != wantBilling.BusinessID ||
+	if billing.Terms == nil || billing.Terms.Days != 21 || billing.Terms.Rate != 7.25 || billing.BusinessID != wantBilling.BusinessID ||
 		billing.Country != "FI" ||
 		billing.Email != "store@example.org" ||
 		billing.Phone != "+358 555 222" ||
@@ -576,7 +579,7 @@ func TestShopBoardView(t *testing.T) {
 		billing.Address != wantBilling.Address || billing.Footer != wantBilling.Footer {
 		t.Errorf("saved billing details changed after checkout: %+v", saved.Order.Billing)
 	}
-	for _, text := range []string{"    https://pay.example.test/order?number=", "    https://paypal.me/TestSeller/25.00EUR", "    Invoice follows by email", "    Account fixture", "    DE89370400440532013000", "    COBADEFF", "    Present your voucher", "    Thank you <buyer>", "    Shop Lane\n    Suite <2>", "    FI", "    store@example.org", "    +358 555 222", "    https://store.example.org", "    BIZ-FIXTURE", "    VAT-FIXTURE", "    Shop <issuer>", " 20.00 EUR", " 5.00 EUR", " 25.00 EUR", "+358 123", "    1 Delivery Lane\n    Second floor", "    ![literal]"} {
+	for _, text := range []string{"    https://pay.example.test/order?number=", "    https://paypal.me/TestSeller/25.00EUR", "    Invoice follows by email", "    Account fixture", "    DE89370400440532013000", "    COBADEFF", "    Present your voucher", "    Thank you <buyer>", "    Shop Lane\n    Suite <2>", "    FI", "    store@example.org", "    +358 555 222", "    https://store.example.org", "Payment terms in days: 21", "Penalty interest: 7.25%", "    BIZ-FIXTURE", "    VAT-FIXTURE", "    Shop <issuer>", " 20.00 EUR", " 5.00 EUR", " 25.00 EUR", "+358 123", "    1 Delivery Lane\n    Second floor", "    ![literal]"} {
 		if !strings.Contains(saved.Description, text) {
 			t.Fatalf("order card lost %q", text)
 		}

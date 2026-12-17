@@ -2453,5 +2453,7 @@
   "select-none": "Nu selecta nimic",
   "billing-business-id": "Cod de identificare fiscală",
   "billing-country": "Țară (două litere)",
-  "billing-website": "Site web"
+  "billing-website": "Site web",
+  "billing-payment-terms": "Termen de plată în zile",
+  "billing-penalty-interest": "Penalități de întârziere"
 }

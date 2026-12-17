@@ -2453,5 +2453,7 @@
   "select-none": "Mana imatapas akllay",
   "billing-business-id": "Llamkana wasip yupaynin",
   "billing-country": "Suyu (iskay qillqa)",
-  "billing-website": "Web k'iti"
+  "billing-website": "Web k'iti",
+  "billing-payment-terms": "Pagana p'unchawkuna",
+  "billing-penalty-interest": "Qhipasqa mirachiy"
 }

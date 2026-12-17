@@ -2453,5 +2453,7 @@
   "select-none": "Näischt auswielen",
   "billing-business-id": "Firmennummer",
   "billing-country": "Land (zwee Buschtawen)",
-  "billing-website": "Websäit"
+  "billing-website": "Websäit",
+  "billing-payment-terms": "Bezuelfrist an Deeg",
+  "billing-penalty-interest": "Verzugszënsen"
 }

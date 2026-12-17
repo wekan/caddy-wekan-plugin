@@ -2453,5 +2453,7 @@
   "select-none": "Non seletziones nudda",
   "billing-business-id": "Còdighe de s'impresa",
   "billing-country": "Paisu (duas lìteras)",
-  "billing-website": "Situ web"
+  "billing-website": "Situ web",
+  "billing-payment-terms": "Tèrmines de pagamentu in dies",
+  "billing-penalty-interest": "Interessos de mora"
 }

@@ -2453,5 +2453,7 @@
   "select-none": "Kua ni digitaka e dua",
   "billing-business-id": "Naba ni bisinisi",
   "billing-country": "Vanua (rua na matanivola)",
-  "billing-website": "Mataveilawa"
+  "billing-website": "Mataveilawa",
+  "billing-payment-terms": "Siga ni saumi",
+  "billing-penalty-interest": "Ilavo ni saumi bera"
 }

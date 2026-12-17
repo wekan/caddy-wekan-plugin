@@ -2453,5 +2453,7 @@
   "select-none": "Ale vállje maidege",
   "billing-business-id": "Fitnodovddus",
   "billing-country": "Riika (guokte bustáva)",
-  "billing-website": "Neahttasiidu"
+  "billing-website": "Neahttasiidu",
+  "billing-payment-terms": "Máksoáigi beivviin",
+  "billing-penalty-interest": "Maŋŋonanreantu"
 }

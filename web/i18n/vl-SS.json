@@ -2453,5 +2453,7 @@
   "select-none": "Kies niets",
   "billing-business-id": "Ondernemingsnummer",
   "billing-country": "Land (twee letters)",
-  "billing-website": "Website van het bedrijf"
+  "billing-website": "Website van het bedrijf",
+  "billing-payment-terms": "Betalingstermijn in dagen",
+  "billing-penalty-interest": "Nalatigheidsintrest"
 }

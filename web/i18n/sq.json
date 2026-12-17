@@ -2453,5 +2453,7 @@
   "select-none": "Mos zgjidh asnjë",
   "billing-business-id": "NIPT",
   "billing-country": "Shteti (dy shkronja)",
-  "billing-website": "Faqja e internetit"
+  "billing-website": "Faqja e internetit",
+  "billing-payment-terms": "Afati i pagesës në ditë",
+  "billing-penalty-interest": "Kamatë vonese"
 }

@@ -2453,5 +2453,7 @@
   "select-none": "Niets selecteren",
   "billing-business-id": "KvK-nummer",
   "billing-country": "Land (twee letters)",
-  "billing-website": "Websiteadres"
+  "billing-website": "Websiteadres",
+  "billing-payment-terms": "Betalingstermijn in dagen",
+  "billing-penalty-interest": "Vertragingsrente"
 }

@@ -2453,5 +2453,7 @@
   "select-none": "Bek pileh meusapeue",
   "billing-business-id": "Nomor usaha",
   "billing-country": "Nanggroe (dua haraih)",
-  "billing-website": "Situs web"
+  "billing-website": "Situs web",
+  "billing-payment-terms": "Watèe bayeue lam uroe",
+  "billing-penalty-interest": "Bunga denda"
 }

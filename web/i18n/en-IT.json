@@ -2453,5 +2453,7 @@
   "select-none": "Select none",
   "billing-business-id": "Business ID",
   "billing-country": "Country (two letters)",
-  "billing-website": "Website"
+  "billing-website": "Website",
+  "billing-payment-terms": "Payment terms in days",
+  "billing-penalty-interest": "Penalty interest"
 }

@@ -2453,5 +2453,7 @@
   "select-none": "هیچیان هەڵمەبژێرە",
   "billing-business-id": "ناسنامەی کۆمپانیا",
   "billing-country": "وڵات (دوو پیت)",
-  "billing-website": "ماڵپەڕ"
+  "billing-website": "ماڵپەڕ",
+  "billing-payment-terms": "ماوەی پارەدان بە ڕۆژ",
+  "billing-penalty-interest": "سوودی دواکەوتن"
 }

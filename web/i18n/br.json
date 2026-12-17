@@ -2453,5 +2453,7 @@
   "select-none": "Na ziuz hini ebet",
   "billing-business-id": "Niverenn an embregerezh",
   "billing-country": "Bro (div lizherenn)",
-  "billing-website": "Lec'hienn"
+  "billing-website": "Lec'hienn",
+  "billing-payment-terms": "Termen paeañ e devezhioù",
+  "billing-penalty-interest": "Kampi dale"
 }

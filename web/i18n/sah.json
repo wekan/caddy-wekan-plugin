@@ -2453,5 +2453,7 @@
   "select-none": "Тугу да талба",
   "billing-business-id": "Тэрилтэ нүөмэрэ",
   "billing-country": "Дойду (икки буукуба)",
-  "billing-website": "Саайт"
+  "billing-website": "Саайт",
+  "billing-payment-terms": "Төлөбүр болдьоҕо күнүнэн",
+  "billing-penalty-interest": "Хойутааһын ыстараафа"
 }

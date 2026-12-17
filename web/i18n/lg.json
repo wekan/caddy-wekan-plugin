@@ -2453,5 +2453,7 @@
   "select-none": "Londa tewali",
   "billing-business-id": "Ennamba ya bizinensi",
   "billing-country": "Eggwanga (ennukuta bbiri)",
-  "billing-website": "Omukutu"
+  "billing-website": "Omukutu",
+  "billing-payment-terms": "Ennaku z'okusasula",
+  "billing-penalty-interest": "Amagoba ag'ekibonerezo"
 }

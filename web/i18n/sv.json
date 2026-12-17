@@ -2453,5 +2453,7 @@
   "select-none": "Välj ingen",
   "billing-business-id": "Organisationsnummer",
   "billing-country": "Land (två bokstäver)",
-  "billing-website": "Webbplats"
+  "billing-website": "Webbplats",
+  "billing-payment-terms": "Betalningsvillkor i dagar",
+  "billing-penalty-interest": "Dröjsmålsränta"
 }

@@ -2453,5 +2453,7 @@
   "select-none": "Ez hautatu bat ere",
   "billing-business-id": "Enpresaren IFZ",
   "billing-country": "Herrialdea (bi letra)",
-  "billing-website": "Webgunea"
+  "billing-website": "Webgunea",
+  "billing-payment-terms": "Ordainketa-epea egunetan",
+  "billing-penalty-interest": "Berandutze-interesa"
 }

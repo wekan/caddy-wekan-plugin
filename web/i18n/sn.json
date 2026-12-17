@@ -2453,5 +2453,7 @@
   "select-none": "Usasarudza chinhu",
   "billing-business-id": "Nhamba yebhizinesi",
   "billing-country": "Nyika (mavara maviri)",
-  "billing-website": "Webhusaiti"
+  "billing-website": "Webhusaiti",
+  "billing-payment-terms": "Mazuva ekubhadhara",
+  "billing-penalty-interest": "Mubereko wechirango"
 }

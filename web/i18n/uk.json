@@ -2454,5 +2454,7 @@
   "select-none": "Зняти виділення",
   "billing-business-id": "Код ЄДРПОУ",
   "billing-country": "Країна (дві літери)",
-  "billing-website": "Вебсайт"
+  "billing-website": "Вебсайт",
+  "billing-payment-terms": "Термін оплати в днях",
+  "billing-penalty-interest": "Пеня"
 }

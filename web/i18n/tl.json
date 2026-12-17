@@ -2453,5 +2453,7 @@
   "select-none": "Piliin wala",
   "billing-business-id": "Numero ng negosyo",
   "billing-country": "Bansa (dalawang titik)",
-  "billing-website": "Websayt"
+  "billing-website": "Websayt",
+  "billing-payment-terms": "Palugit ng pagbabayad sa araw",
+  "billing-penalty-interest": "Multang interes"
 }

@@ -2453,5 +2453,7 @@
   "select-none": "Не выбіраць нічога",
   "billing-business-id": "УНП",
   "billing-country": "Краіна (дзве літары)",
-  "billing-website": "Вэб-сайт"
+  "billing-website": "Вэб-сайт",
+  "billing-payment-terms": "Тэрмін аплаты ў днях",
+  "billing-penalty-interest": "Пеня"
 }

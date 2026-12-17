@@ -2453,5 +2453,7 @@
   "select-none": "Nun selezionà nulla",
   "billing-business-id": "Codece 'e ll'impresa",
   "billing-country": "Paese (doje lettere)",
-  "billing-website": "Sito web"
+  "billing-website": "Sito web",
+  "billing-payment-terms": "Termine 'e pagamento 'n juorne",
+  "billing-penalty-interest": "Interesse 'e mora"
 }

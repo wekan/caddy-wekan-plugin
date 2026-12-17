@@ -2453,5 +2453,7 @@
   "select-none": "Ne cernì nia",
   "billing-business-id": "Numer dla firma",
   "billing-country": "Paisc (doi letres)",
-  "billing-website": "Sit web"
+  "billing-website": "Sit web",
+  "billing-payment-terms": "Condizions de paiament en dis",
+  "billing-penalty-interest": "Nteresc de mora"
 }

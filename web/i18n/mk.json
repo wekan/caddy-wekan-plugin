@@ -2453,5 +2453,7 @@
   "select-none": "Не избирај ништо",
   "billing-business-id": "Матичен број на субјект",
   "billing-country": "Држава (две букви)",
-  "billing-website": "Веб-страница"
+  "billing-website": "Веб-страница",
+  "billing-payment-terms": "Рок на плаќање во денови",
+  "billing-penalty-interest": "Затезна камата"
 }

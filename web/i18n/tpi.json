@@ -2453,5 +2453,7 @@
   "select-none": "Makim i no gat",
   "billing-business-id": "Namba bilong bisnis",
   "billing-country": "Kantri (tupela leta)",
-  "billing-website": "Websait"
+  "billing-website": "Websait",
+  "billing-payment-terms": "Hamas de bilong pei",
+  "billing-penalty-interest": "Intres bilong pei lait"
 }

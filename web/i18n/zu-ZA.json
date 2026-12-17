@@ -2453,5 +2453,7 @@
   "select-none": "Ungakhethi lutho",
   "billing-business-id": "Inombolo yebhizinisi",
   "billing-country": "Izwe (izinhlamvu ezimbili)",
-  "billing-website": "Iwebhusayithi"
+  "billing-website": "Iwebhusayithi",
+  "billing-payment-terms": "Isikhathi sokukhokha ngezinsuku",
+  "billing-penalty-interest": "Inzalo yenhlawulo"
 }

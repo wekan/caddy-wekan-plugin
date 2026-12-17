@@ -2453,5 +2453,7 @@
   "select-none": "Снять выделение",
   "billing-business-id": "ИНН / рег. номер",
   "billing-country": "Страна (две буквы)",
-  "billing-website": "Веб-сайт"
+  "billing-website": "Веб-сайт",
+  "billing-payment-terms": "Срок оплаты в днях",
+  "billing-penalty-interest": "Пеня за просрочку"
 }

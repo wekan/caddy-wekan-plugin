@@ -2453,5 +2453,7 @@
   "select-none": "Pa chwazi okenn",
   "billing-business-id": "Nimewo biznis",
   "billing-country": "Peyi (de lèt)",
-  "billing-website": "Sit entènèt"
+  "billing-website": "Sit entènèt",
+  "billing-payment-terms": "Delè pèman an jou",
+  "billing-penalty-interest": "Enterè pou reta"
 }

@@ -2453,5 +2453,7 @@
   "select-none": "Tu yekî hilnebijêre",
   "billing-business-id": "Nasnameya karsaziyê",
   "billing-country": "Welat (du tîp)",
-  "billing-website": "Malper"
+  "billing-website": "Malper",
+  "billing-payment-terms": "Mercên dayînê bi rojan",
+  "billing-penalty-interest": "Faîza cezayê"
 }

@@ -2453,5 +2453,7 @@
   "select-none": "No jusum wan samting",
   "billing-business-id": "Namba blong bisnes",
   "billing-country": "Kantri (tu leta)",
-  "billing-website": "Websaet"
+  "billing-website": "Websaet",
+  "billing-payment-terms": "Hamas dei blong pem",
+  "billing-penalty-interest": "Intres blong panis"
 }

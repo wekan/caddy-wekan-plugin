@@ -2453,5 +2453,7 @@
   "select-none": "Ешқайсысын таңдамау",
   "billing-business-id": "БСН",
   "billing-country": "Ел (екі әріп)",
-  "billing-website": "Веб-сайт"
+  "billing-website": "Веб-сайт",
+  "billing-payment-terms": "Төлем мерзімі (күнмен)",
+  "billing-penalty-interest": "Өсімпұл"
 }

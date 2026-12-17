@@ -2453,5 +2453,7 @@
   "select-none": "Ny reih veg",
   "billing-business-id": "Earroo yn ghellal",
   "billing-country": "Çheer (daa lettyr)",
-  "billing-website": "Ynnyd-eggey"
+  "billing-website": "Ynnyd-eggey",
+  "billing-payment-terms": "Traa eeckee ayns laaghyn",
+  "billing-penalty-interest": "Ush kerraghey"
 }

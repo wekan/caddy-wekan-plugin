@@ -2453,5 +2453,7 @@
   "select-none": "Não selecionar nenhum",
   "billing-business-id": "CNPJ",
   "billing-country": "País (duas letras)",
-  "billing-website": "Site"
+  "billing-website": "Site",
+  "billing-payment-terms": "Prazo de pagamento em dias",
+  "billing-penalty-interest": "Juros de mora"
 }

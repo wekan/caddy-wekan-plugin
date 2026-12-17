@@ -2453,5 +2453,7 @@
   "select-none": "No selezionâ nuie",
   "billing-business-id": "Codiç de imprese",
   "billing-country": "Paîs (dôs letaris)",
-  "billing-website": "Sît web"
+  "billing-website": "Sît web",
+  "billing-payment-terms": "Tiermin di paiament in dîs",
+  "billing-penalty-interest": "Interès di more"
 }

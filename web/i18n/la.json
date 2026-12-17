@@ -2453,5 +2453,7 @@
   "select-none": "Nihil elige",
   "billing-business-id": "Numerus negotii",
   "billing-country": "Terra (duae litterae)",
-  "billing-website": "Situs interretialis"
+  "billing-website": "Situs interretialis",
+  "billing-payment-terms": "Condiciones solutionis in diebus",
+  "billing-penalty-interest": "Usura poenalis"
 }

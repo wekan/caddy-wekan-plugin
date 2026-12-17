@@ -2453,5 +2453,7 @@
   "select-none": "Без избор",
   "billing-business-id": "ЕИК",
   "billing-country": "Държава (две букви)",
-  "billing-website": "Уебсайт"
+  "billing-website": "Уебсайт",
+  "billing-payment-terms": "Срок за плащане в дни",
+  "billing-penalty-interest": "Лихва за забава"
 }

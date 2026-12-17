@@ -33,6 +33,9 @@
             p {{t $.L "billing-phone"}} {{.IssuerContact.billingIssuerPhone}}
           if .IssuerContact.billingIssuerWebsite
             p {{t $.L "billing-website"}} {{.IssuerContact.billingIssuerWebsite}}
+          if .Terms
+            p {{t $.L "billing-payment-terms"}} {{.Terms.Days}}
+            p {{t $.L "billing-penalty-interest"}} {{.Terms.Rate}}%
           if .IssuerVATID
             p {{t $.L "billing-vat-id"}} {{.IssuerVATID}}
           if .IssuerAddress

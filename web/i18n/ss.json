@@ -2453,5 +2453,7 @@
   "select-none": "Ungakhetsi lutfo",
   "billing-business-id": "Inombolo yelibhizinisi",
   "billing-country": "Live (tinhlavu letimbili)",
-  "billing-website": "Iwebhusayithi"
+  "billing-website": "Iwebhusayithi",
+  "billing-payment-terms": "Emalanga ekukhokha",
+  "billing-penalty-interest": "Inzalo yekujeziswa"
 }

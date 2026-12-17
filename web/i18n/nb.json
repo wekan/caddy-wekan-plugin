@@ -2453,5 +2453,7 @@
   "select-none": "Velg ingen",
   "billing-business-id": "Organisasjonsnummer",
   "billing-country": "Land (to bokstaver)",
-  "billing-website": "Nettsted"
+  "billing-website": "Nettsted",
+  "billing-payment-terms": "Betalingsfrist i dager",
+  "billing-penalty-interest": "Forsinkelsesrente"
 }

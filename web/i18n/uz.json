@@ -2453,5 +2453,7 @@
   "select-none": "Hech birini tanlamaslik",
   "billing-business-id": "Korxona STIRi",
   "billing-country": "Mamlakat (ikki harf)",
-  "billing-website": "Veb-sayt"
+  "billing-website": "Veb-sayt",
+  "billing-payment-terms": "Toʻlov muddati kunlarda",
+  "billing-penalty-interest": "Penya"
 }

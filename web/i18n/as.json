@@ -2453,5 +2453,7 @@
   "select-none": "এটাও নাবাছিব",
   "billing-business-id": "ব্যৱসায় পঞ্জীয়ন নম্বৰ",
   "billing-country": "দেশ (দুটা আখৰ)",
-  "billing-website": "ৱেবছাইট"
+  "billing-website": "ৱেবছাইট",
+  "billing-payment-terms": "দিনত পৰিশোধৰ চৰ্ত",
+  "billing-penalty-interest": "বিলম্ব জৰিমনা সুত"
 }

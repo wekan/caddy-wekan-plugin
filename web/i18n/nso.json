@@ -2453,5 +2453,7 @@
   "select-none": "O se kgethe selo",
   "billing-business-id": "Nomoro ya kgwebo",
   "billing-country": "Naga (ditlhaka tše pedi)",
-  "billing-website": "Weposaete"
+  "billing-website": "Weposaete",
+  "billing-payment-terms": "Matšatši a go lefa",
+  "billing-penalty-interest": "Tswala ya kotlo"
 }

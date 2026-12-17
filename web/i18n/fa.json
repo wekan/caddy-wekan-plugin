@@ -2453,5 +2453,7 @@
   "select-none": "هیچ‌کدام را انتخاب نکنید",
   "billing-business-id": "شناسه ملی شرکت",
   "billing-country": "کشور (دو حرف)",
-  "billing-website": "وب‌سایت"
+  "billing-website": "وب‌سایت",
+  "billing-payment-terms": "مهلت پرداخت به روز",
+  "billing-penalty-interest": "جریمه تأخیر"
 }

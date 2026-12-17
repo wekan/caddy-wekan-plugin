@@ -2453,5 +2453,7 @@
   "select-none": "Suminilluunniit toqqagaqarnak",
   "billing-business-id": "Suliffeqarfiup normua",
   "billing-country": "Nuna (naqinnerit marluk)",
-  "billing-website": "Nittartagaq"
+  "billing-website": "Nittartagaq",
+  "billing-payment-terms": "Akiliinissamut piffissaq ullunik",
+  "billing-penalty-interest": "Kinguaattoornermut erniaq"
 }

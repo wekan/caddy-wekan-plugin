@@ -2453,5 +2453,7 @@
   "select-none": "Không chọn bảng nào",
   "billing-business-id": "Mã số doanh nghiệp",
   "billing-country": "Quốc gia (hai chữ cái)",
-  "billing-website": "Trang web"
+  "billing-website": "Trang web",
+  "billing-payment-terms": "Thời hạn thanh toán (ngày)",
+  "billing-penalty-interest": "Lãi chậm trả"
 }

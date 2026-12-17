@@ -2453,5 +2453,7 @@
   "select-none": "No seleccionar ninguno",
   "billing-business-id": "Identificador de la empresa",
   "billing-country": "País (dos letras)",
-  "billing-website": "Sitio web"
+  "billing-website": "Sitio web",
+  "billing-payment-terms": "Plazo de pago en días",
+  "billing-penalty-interest": "Interés de mora"
 }
