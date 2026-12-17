@@ -122,7 +122,7 @@ func (s *Server) methodSetListSyncSource(r *http.Request, u *User, args []json.R
 				case "description":
 					description = true
 				case "startDate", "dueDate", "dueComplete":
-					if provider != "ticktickapi" {
+					if provider != "ticktickapi" && (provider != "asana" || field == "dueComplete") {
 						return nil, invalid
 					}
 					if !slices.Contains(taskFields, field.(string)) {
@@ -234,6 +234,8 @@ func repositoryProvider(r *http.Request) (string, string) {
 
 func publicProvider(name string) (string, string) {
 	switch name {
+	case "asana":
+		return name, "https://app.asana.com"
 	case "ticktickapi":
 		return name, "https://api.ticktick.com"
 	case "", "github":
@@ -255,6 +257,11 @@ func repositoryKey(provider, origin, project string) string {
 	key, _ := json.Marshal([]string{provider, origin, project})
 	return string(key)
 }
+
+var asanaTarget = regexp.MustCompile(`^([0-9]{1,32}(?:/[0-9]{1,32})?)$`)
+var asanaID = regexp.MustCompile(`^[0-9]{1,32}$`)
+
+func taskProvider(provider string) bool { return provider == "asana" || provider == "ticktickapi" }
 
 var tickTickTarget = regexp.MustCompile(`^([a-zA-Z0-9_-]{1,128}(?:/[a-zA-Z0-9_-]{1,128})?)$`)
 var tickTickID = regexp.MustCompile(`^[a-zA-Z0-9_-]{1,128}$`)
@@ -287,12 +294,15 @@ func (s *Server) savePublicRepository(r *http.Request, u *User, b *Board, id, pr
 	if provider == "gitlab" {
 		pattern = gitlabSyncTarget
 	}
-	if provider == "ticktickapi" {
+	if taskProvider(provider) {
 		if !method || filterID != "" || releases || people || sprint || archiveCards || issueDetails || syncComments || syncLabels || username != "" {
 			return http.StatusBadRequest
 		}
 		project = strings.TrimSpace(targetProject)
 		pattern = tickTickTarget
+		if provider == "asana" {
+			pattern = asanaTarget
+		}
 		syncState = true
 	}
 	target := pattern.FindStringSubmatch(project)
@@ -354,7 +364,7 @@ func (s *Server) savePublicRepository(r *http.Request, u *User, b *Board, id, pr
 	} else {
 		filter["syncSource"] = bson.M{"$exists": false}
 	}
-	if provider == "ticktickapi" && token == "" {
+	if taskProvider(provider) && token == "" {
 		return http.StatusBadRequest
 	}
 	oldLifetime := list.Lifetime
@@ -455,7 +465,7 @@ func (s *Server) importGitHubIssue(w http.ResponseWriter, r *http.Request, u *Us
 	id, lane := r.PostFormValue("list"), r.PostFormValue("lane")
 	revision, number := r.PostFormValue("revision"), r.PostFormValue("number")
 	title, body := strings.TrimSpace(r.PostFormValue("title")), r.PostFormValue("body")
-	if !validID(id) || !validID(lane) || revision == "" || (provider == "ticktickapi" && !tickTickID.MatchString(number)) || (provider != "ticktickapi" && !githubIssueNumber.MatchString(number)) ||
+	if !validID(id) || !validID(lane) || revision == "" || (provider == "ticktickapi" && !tickTickID.MatchString(number)) || (provider == "asana" && !asanaID.MatchString(number)) || (!taskProvider(provider) && !githubIssueNumber.MatchString(number)) ||
 		title == "" || len(title) > 4096 || len(body) > 262144 || strings.ContainsRune(title+body, 0) {
 		w.WriteHeader(http.StatusBadRequest)
 		return
@@ -509,7 +519,7 @@ func (s *Server) importGitHubIssue(w http.ResponseWriter, r *http.Request, u *Us
 	}
 	var estimate *gitlabIssueEstimate
 	tasks := bson.M{}
-	if provider == "ticktickapi" {
+	if taskProvider(provider) {
 		for _, f := range list.SyncSource.Fields {
 			raw := r.PostFormValue(f)
 			if raw == "" {
@@ -648,7 +658,7 @@ func (s *Server) importGitHubIssue(w http.ResponseWriter, r *http.Request, u *Us
 		}
 	}
 	description := strings.TrimSpace(body + "\n\nSource: #" + number + " " + link)
-	if provider == "ticktickapi" {
+	if taskProvider(provider) {
 		description = body
 	}
 	if !list.SyncSource.SyncDescription() {

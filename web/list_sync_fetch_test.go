@@ -169,3 +169,23 @@ func TestRepositoryTickTick(t *testing.T) {
 		t.Fatal("invalid TickTick scope accepted")
 	}
 }
+
+func TestRepositoryAsana(t *testing.T) {
+	old := http.DefaultTransport
+	defer func() { http.DefaultTransport = old }()
+	calls := 0
+	http.DefaultTransport = repositoryTransport(func(r *http.Request) (*http.Response, error) {
+		calls++
+		if r.URL.Host != "app.asana.com" || r.URL.Scheme != "https" || r.URL.Path != "/api/1.0/projects/123/tasks" || r.URL.Query().Get("offset") != "a&limit=1" || r.URL.Query().Get("limit") != "100" || r.Header.Get("Authorization") != "Bearer synthetic" {
+			t.Fatal("unexpected Asana request")
+		}
+		return &http.Response{StatusCode: 200, Body: io.NopCloser(strings.NewReader(`{"data":[],"next_page":null}`))}, nil
+	})
+	read := func(project string, page int) error {
+		_, err := fetchRepositoryPage(context.Background(), "asana", "https://app.asana.com", project, "", page, "synthetic", "a&limit=1")
+		return err
+	}
+	if read("123/456", 3) != nil || read("123/..", 3) == nil || read("123", 1) == nil || read("123", 2) == nil || read("123", 4) == nil || calls != 1 {
+		t.Fatal("unexpected Asana scope")
+	}
+}

@@ -5756,11 +5756,12 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     summary.hidden = !settings || !settings.type;
     document.querySelector('.js-pop-over .js-list-sync-none').hidden = !summary.hidden;
     var editor = document.querySelector('.js-pop-over .js-github-sync');
-    if (editor && settings && (!settings.type || (['github', 'gitlab', 'gitea', 'forgejo', 'ticktickapi'].includes(settings.type) && (settings.public === 'true' || settings.private === 'true')))) {
+    if (editor && settings && (!settings.type || (['github', 'gitlab', 'gitea', 'forgejo', 'ticktickapi', 'asana'].includes(settings.type) && (settings.public === 'true' || settings.private === 'true')))) {
       editor.hidden = settings.private === 'true';
       editor.dataset.private = settings.private;
       editor.dataset.list = menuList.dataset.list;
       editor.dataset.revision = settings.revision;
+      if (settings.type === 'asana') editor.elements.provider.add(new Option('Asana', settings.type));
       if (settings.type === 'ticktickapi') editor.elements.provider.add(new Option('TickTick', settings.type));
       editor.elements.provider.value = settings.type || 'github';
       editor.elements.provider.disabled = !!settings.type;
@@ -5822,7 +5823,7 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
       editor.elements.enabled.checked = settings.enabled !== 'false';
     }
     if (summary.hidden) return;
-    summary.querySelector('.js-list-sync-type').textContent = settings.type === 'ticktickapi' ? 'TickTick' : settings.type;
+    summary.querySelector('.js-list-sync-type').textContent = settings.type === 'ticktickapi' ? 'TickTick' : settings.type === 'asana' ? 'Asana' : settings.type;
     summary.querySelector('.js-list-sync-project-key').textContent = settings.project;
     summary.querySelector('.js-list-sync-enabled').checked = settings.enabled !== 'false';
     var stop = summary.querySelector('.js-list-sync-clear');
@@ -5906,12 +5907,71 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
       if (column && task.columnId !== column) continue;
       var notes = [task.desc, task.content].filter(value => typeof value === 'string' && value.trim());
       tasks.set(task.id, { number: task.id, title: task.title, body: Array.from(new Set(notes)).join('\n\n'),
-        tickTick: tickTickFields(task), state: task.status === 2 ? 'closed' : 'open' });
+        taskFields: tickTickFields(task), state: task.status === 2 ? 'closed' : 'open' });
+    }
+    return tasks;
+  }
+
+  function asanaDates(task) {
+    var values = {};
+    for (var field of ['start', 'due']) {
+      var time = task[field + '_at'], day = task[field + '_on'];
+      if (time == null && day == null) {
+        if (time === null && day === null) values[field + 'Date'] = 'clear';
+        continue;
+      }
+      var value = time ?? day;
+      var pattern = time == null ? /^\d{4}-\d\d-\d\d$/ :
+        /^\d{4}-\d\d-\d\dT(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d{1,3})?(?:Z|\+00:00)$/;
+      if (typeof value !== 'string' || !pattern.test(value) || !Number.isFinite(Date.parse(value)) ||
+          !new Date(value).toISOString().startsWith(value.slice(0, 10))) throw new Error('Invalid Asana date');
+      values[field + 'Date'] = String(Date.parse(value));
+    }
+    return values;
+  }
+
+  async function asanaTasks(key, request) {
+    var [project, section] = key.split('/');
+    var info = (await request(1))?.data;
+    if (info?.gid !== project || typeof info.name !== 'string') throw new Error('Invalid Asana project');
+    async function collection(kind) {
+      var rows = new Map(), offsets = new Set(), offset;
+      for (var i = 0; i < 200; i++) {
+        var result = await request(kind, offset);
+        if (!Array.isArray(result?.data) || result.data.length > 100) throw new Error('Invalid Asana page');
+        for (var row of result.data) {
+          if (typeof row?.gid !== 'string' || !/^\d{1,32}$/.test(row.gid) || rows.has(row.gid)) throw new Error('Invalid Asana ID');
+          rows.set(row.gid, row);
+        }
+        if (result.next_page === null) return rows;
+        offset = result.next_page?.offset;
+        if (typeof offset !== 'string' || !offset || offset.length > 4096 || offsets.has(offset)) throw new Error('Invalid Asana cursor');
+        offsets.add(offset);
+      }
+      throw new Error('Too many Asana pages');
+    }
+    if (section && !(await collection(2)).has(section)) throw new Error('Missing Asana section');
+    var tasks = new Map();
+    for (var task of (await collection(3)).values()) {
+      var matches = task.memberships?.filter(item => item?.project?.gid === project);
+      if (matches?.length !== 1) throw new Error('Invalid Asana membership');
+      if (section && matches[0].section?.gid !== section) continue;
+      if (typeof task.name !== 'string' || !task.name.trim() || typeof task.completed !== 'boolean' ||
+          (task.notes != null && typeof task.notes !== 'string')) throw new Error('Invalid Asana task');
+      tasks.set(task.gid, { number: task.gid, title: task.name, body: task.notes || '',
+        state: task.completed ? 'closed' : 'open', taskFields: asanaDates(task) });
     }
     return tasks;
   }
 
   async function publicRepositoryIssues(provider, project, filter, signal, saved) {
+    if (provider === 'asana') {
+      if (!saved) throw new Error('Missing Asana credential');
+      return asanaTasks(project, function (kind, offset) {
+        page = kind;
+        return read('', offset);
+      });
+    }
     if (provider === 'ticktickapi') {
       if (!saved) throw new Error('Missing TickTick credential');
       page = 1;
@@ -5930,12 +5990,12 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     if (milestone && !/^[1-9][0-9]{0,15}$/.test(milestone)) throw new Error('Invalid milestone');
     var base = forge ? forge + '/api/v1/repos/' + target[1] : gitlab ? 'https://gitlab.com/api/v4/projects/' + encodeURIComponent(target[1]) +
       (milestone ? '/milestones/' + milestone : '') : 'https://api.github.com/repos/' + target[1];
-    async function read(path) {
+    async function read(path, offset) {
       if (saved) {
         var result = await fetch('/_methods/repositoryIssuePage', {
           method: 'POST', credentials: 'same-origin', redirect: 'error',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify([saved.list, saved.settings.revision, page])
+          body: JSON.stringify([saved.list, saved.settings.revision, page].concat(offset ? [offset] : []))
         });
         if (!result.ok) throw new Error('Repository request failed');
         return (await result.json()).result;
@@ -6292,7 +6352,7 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
                 milestoneClosed: githubMilestoneDate(issue.milestone && issue.milestone.closed_at),
                 number: issue.number, reviewedCard: issue.reviewedCard || '', state: issue.state, title: issue.title, body: form.dataset.description === 'false' ? '' : issue.body || '' },
             form.dataset.sprint === 'true' ? gitlabSprint(issue.iteration) : {},
-            form.elements.provider.value === 'ticktickapi' ? issue.tickTick : {}, choices))
+            ['ticktickapi', 'asana'].includes(form.elements.provider.value) ? issue.taskFields : {}, choices))
         });
         if (response.status === 409 && (response.headers.get('content-type') || '').includes('application/json')) {
           conflict = await response.json();

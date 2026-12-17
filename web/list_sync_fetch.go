@@ -52,7 +52,7 @@ func (s *Server) methodRepositoryIssuePage(r *http.Request, u *User, args []json
 	src := list.Source
 	var issue string
 	if len(args) == 4 {
-		if !src.Comments || json.Unmarshal(args[3], &issue) != nil || !githubIssueNumber.MatchString(issue) {
+		if json.Unmarshal(args[3], &issue) != nil || issue == "" || (src.Type != "asana" && (!src.Comments || !githubIssueNumber.MatchString(issue))) {
 			return nil, denied
 		}
 	}
@@ -99,6 +99,38 @@ func fetchRepositoryPage(ctx context.Context, kind, origin, project, filter stri
 	var path string
 	header, auth := "Authorization", "token "+token
 	switch kind {
+	case "asana":
+		// Select a fixed collection. A cursor is opaque data, never a URL.
+		if !asanaTarget.MatchString(project) || filter != "" || len(issue) > 4096 {
+			return nil, invalid
+		}
+		id, section, _ := strings.Cut(project, "/")
+		path = "/api/1.0/projects/" + id
+		switch page {
+		case 1:
+			if issue != "" {
+				return nil, invalid
+			}
+			path += "?opt_fields=name"
+		case 2:
+			if section == "" {
+				return nil, invalid
+			}
+			path += "/sections?limit=100&opt_fields=name"
+		case 3:
+			path += "/tasks?limit=100&opt_fields=name,completed,notes,memberships.project.gid,memberships.section.gid,start_on,start_at,due_on,due_at"
+		default:
+			return nil, invalid
+		}
+		if issue != "" {
+			path += "&offset=" + url.QueryEscape(issue)
+		}
+		body, err := repositoryGet(ctx, origin+path, "Authorization", "Bearer "+token)
+		var envelope struct{ Data json.RawMessage }
+		if err != nil || json.Unmarshal(body, &envelope) != nil || len(envelope.Data) == 0 {
+			return nil, invalid
+		}
+		return body, nil
 	case "ticktickapi":
 		if !tickTickTarget.MatchString(project) || filter != "" || issue != "" || page != 1 {
 			return nil, invalid
