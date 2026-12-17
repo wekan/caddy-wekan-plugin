@@ -1032,6 +1032,16 @@ func TestTemplateRegexAssertionSequence(t *testing.T) {
 	}
 }
 
+func TestTemplateRegexSeparatedRuns(t *testing.T) {
+	const pattern = "(?:(?:(?<left>a{3})?(?<right>b{4})?)??){1200,10000}?!"
+	input := strings.Repeat("aaabbbb!bbbb!aaa!", 60)
+	want := strings.Repeat("[aaa/bbbb][/bbbb][aaa/]", 60)
+	got, ok := templateRegexReplace(input, pattern, "g", "[$<left>/$<right>]")
+	if !ok || got != want {
+		t.Errorf("separated runs: got %q (%t)", got, ok)
+	}
+}
+
 func TestTemplateRegexNestedOptionalClasses(t *testing.T) {
 	prefix := strings.Repeat("z", 750)
 	for _, tc := range []struct{ input, pattern, flags, want string }{

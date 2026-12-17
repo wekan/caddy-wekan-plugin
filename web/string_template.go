@@ -497,8 +497,8 @@ func compileTemplateNestedRepeat(pattern string) (string, *regexp.Regexp) {
 	return pattern, compiled
 }
 
-// Each consuming iteration uses at least one matching scalar. Count
-// each position once even if multiple terms can consume it.
+// A single match cannot cross a scalar that no term consumes. Even
+// global replacements need only enough copies for the longest run.
 func templateScalarBudget(body *syntax.Regexp, subject string) int {
 	var terms []syntax.Inst
 	var collect func(*syntax.Regexp) bool
@@ -527,16 +527,19 @@ func templateScalarBudget(body *syntax.Regexp, subject string) int {
 	if !collect(body) || len(terms)*length > 1000000 {
 		return length
 	}
-	count := 0
+	longest, run := 0, 0
+nextRune:
 	for _, r := range subject {
 		for i := range terms {
 			if terms[i].MatchRune(r) {
-				count++
-				break
+				run++
+				longest = max(longest, run)
+				continue nextRune
 			}
 		}
+		run = 0
 	}
-	return count
+	return longest
 }
 
 // Testing subject suffixes preserves the meaning only of expressions whose
