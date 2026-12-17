@@ -926,6 +926,16 @@ func historyCustomFields(lang, dateFormat string, row map[string]any, definition
 				return "—"
 			}
 			switch kind {
+			case "stringtemplate":
+				if values, ok := v.([]any); ok {
+					format := orDefault(docString(settings, "stringtemplateFormat"), "%{value}")
+					separator, ok := settings["stringtemplateSeparator"].(string)
+					if !ok {
+						separator = " "
+					}
+					// History records the inputs, not the placement titles.
+					return orDefault(formatStringTemplate(values, format, separator, nil), "—")
+				}
 			case "checkbox":
 				if checked, ok := v.(bool); ok {
 					if checked {
@@ -964,6 +974,9 @@ func historyCustomFields(lang, dateFormat string, row map[string]any, definition
 		}
 		if newKnown {
 			values = append(values, display(current))
+		}
+		if kind == "stringtemplate" && len(values) == 2 && values[0] == values[1] {
+			values = []string{canonical(old), canonical(current)}
 		}
 		changes = append(changes, orDefault(docString(def, "name"), id)+": "+strings.Join(values, " → "))
 	}
