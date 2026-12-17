@@ -85,6 +85,8 @@ func (s *Server) methodRepositoryIssuePage(r *http.Request, u *User, args []json
 	return data, nil
 }
 
+var plannerMemberID = regexp.MustCompile(`(?i)^[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12}$`)
+
 func fetchRepositoryPage(ctx context.Context, kind, origin, project, filter string, page int, token, issue string, fields ...string) (json.RawMessage, error) {
 	invalid := &methodError{"sync-fetch-failed", "Invalid repository response"}
 	_, expected := publicProvider(kind)
@@ -139,14 +141,34 @@ func fetchRepositoryPage(ctx context.Context, kind, origin, project, filter stri
 				}
 				path += "?$" + key + "=" + url.QueryEscape(value)
 			}
-		case 4:
-			if !tickTickID.MatchString(issue) || !slices.Contains(fields, "description") {
+		case 4, 6:
+			member := ""
+			if page == 6 {
+				issue, member, _ = strings.Cut(issue, ":")
+				if !plannerMemberID.MatchString(member) || !slices.Contains(fields, "plannerPeople") {
+					return nil, invalid
+				}
+			}
+			if !tickTickID.MatchString(issue) || (page == 4 && !slices.Contains(fields, "description")) {
 				return nil, invalid
 			}
 			path = "/v1.0/planner/tasks/" + issue
 			_, task, err := read(path)
 			if err != nil || task["id"] != issue || task["planId"] != plan || (bucket != "" && task["bucketId"] != bucket) {
 				return nil, invalid
+			}
+			if page == 6 {
+				assignments, _ := task["assignments"].(map[string]any)
+				if _, ok := assignments[member].(map[string]any); !ok {
+					return nil, invalid
+				}
+				_, profile, err := read("/v1.0/users/" + member + "?$select=id,mail")
+				id, _ := profile["id"].(string)
+				mail, _ := profile["mail"].(string)
+				if err != nil || !strings.EqualFold(id, member) {
+					mail = ""
+				}
+				return json.Marshal(map[string]string{"id": member, "mail": mail})
 			}
 			expectedID = issue
 			path += "/details"

@@ -246,7 +246,9 @@ func TestRepositoryPlanner(t *testing.T) {
 		case "/v1.0/planner/plans/P/tasks?$skiptoken=a%26b":
 			body = `{"value":[]}`
 		case "/v1.0/planner/tasks/T":
-			body = `{"id":"T","planId":"P","bucketId":"B"}`
+			body = `{"id":"T","planId":"P","bucketId":"B","assignments":{"11111111-2222-3333-4444-555555555555":{}}}`
+		case "/v1.0/users/11111111-2222-3333-4444-555555555555?$select=id,mail":
+			body = `{"id":"11111111-2222-3333-4444-555555555555","mail":"member@example.org","phone":"private"}`
 		case "/v1.0/planner/tasks/T/details":
 			body = `{"id":"T","description":"Draft"}`
 		default:
@@ -260,6 +262,11 @@ func TestRepositoryPlanner(t *testing.T) {
 	}
 	if read("P/B", 3, "skiptoken:a&b") != nil || read("P/B", 4, "T", "description") != nil || read("P/C", 4, "T", "description") == nil || read("P/B", 4, "T") == nil || read("P/B", 5, "") == nil || calls != 4 {
 		t.Fatal("unexpected Planner scope")
+	}
+	const member = "T:11111111-2222-3333-4444-555555555555"
+	data, err := fetchRepositoryPage(context.Background(), "plannerapi", "https://graph.microsoft.com", "P/B", "", 6, "synthetic", member, "plannerPeople")
+	if err != nil || !strings.Contains(string(data), "member@example.org") || strings.Contains(string(data), "private") || read("P/B", 6, member) == nil || read("P/C", 6, member, "plannerPeople") == nil || read("P/B", 6, member[:len(member)-1]+"6", "plannerPeople") == nil || calls != 8 {
+		t.Fatal("unexpected Planner member lookup")
 	}
 }
 

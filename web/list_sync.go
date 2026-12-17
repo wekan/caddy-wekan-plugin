@@ -144,8 +144,8 @@ func (s *Server) methodSetListSyncSource(r *http.Request, u *User, args []json.R
 					sprint = true
 				case "releases":
 					releases = true
-				case "asanaPeople", "todoistPeople":
-					if (provider != "asana" || field != "asanaPeople") && (provider != "todoistapi" || field != "todoistPeople") {
+				case "asanaPeople", "todoistPeople", "plannerPeople":
+					if (provider != "asana" || field != "asanaPeople") && (provider != "todoistapi" || field != "todoistPeople") && (provider != "plannerapi" || field != "plannerPeople") {
 						return nil, invalid
 					}
 					people = true
@@ -345,7 +345,7 @@ func (s *Server) savePublicRepository(r *http.Request, u *User, b *Board, id, pr
 		pattern = gitlabSyncTarget
 	}
 	if taskProvider(provider) {
-		if !method || filterID != "" || releases || (people && !taskHierarchy(provider)) || sprint || archiveCards || issueDetails || syncComments || syncLabels || username != "" {
+		if !method || filterID != "" || releases || (people && !taskHierarchy(provider) && provider != "plannerapi") || sprint || archiveCards || issueDetails || syncComments || syncLabels || username != "" {
 			return http.StatusBadRequest
 		}
 		project = strings.TrimSpace(targetProject)
@@ -485,6 +485,9 @@ func (s *Server) savePublicRepository(r *http.Request, u *User, b *Board, id, pr
 	}
 	if people {
 		field := "repositoryPeople"
+		if provider == "plannerapi" {
+			field = "plannerPeople"
+		}
 		if provider == "todoistapi" {
 			field = "todoistPeople"
 		}
@@ -806,7 +809,7 @@ func (s *Server) importGitHubIssue(w http.ResponseWriter, r *http.Request, u *Us
 			match["title"] = eq(duplicate.Title)
 			result, err := cards.UpdateOne(ctx, match, bson.M{"$unset": bson.M{
 				"syncSourceKey": "", "syncExternalId": "", "syncSourceType": "", "syncLastSource": "",
-				"syncLabelIds": "", "syncIssueState": "", "repositorySyncedMemberIds": "", "asanaSyncedMemberIds": "", "todoistSyncedMemberIds": "", "syncParentId": "", "syncClosedByWeKan": "", "syncArchivedFromSourceAt": ""},
+				"syncLabelIds": "", "syncIssueState": "", "repositorySyncedMemberIds": "", "asanaSyncedMemberIds": "", "plannerSyncedMemberIds": "", "todoistSyncedMemberIds": "", "syncParentId": "", "syncClosedByWeKan": "", "syncArchivedFromSourceAt": ""},
 				"$set": bson.M{"modifiedAt": time.Now().UTC()}})
 			if err != nil || result.MatchedCount != 1 {
 				w.WriteHeader(http.StatusConflict)
@@ -884,6 +887,7 @@ func (s *Server) importGitHubIssue(w http.ResponseWriter, r *http.Request, u *Us
 			Members       []string  `bson:"members"`
 			Owned         []string  `bson:"repositorySyncedMemberIds"`
 			TodoistOwned  []string  `bson:"todoistSyncedMemberIds"`
+			PlannerOwned  []string  `bson:"plannerSyncedMemberIds"`
 			AsanaOwned    []string  `bson:"asanaSyncedMemberIds"`
 			Scrum         bson.M    `bson:"scrum"`
 			Revision      any       `bson:"scrumRevision"`
@@ -1084,6 +1088,8 @@ func (s *Server) importGitHubIssue(w http.ResponseWriter, r *http.Request, u *Us
 		}
 		if provider == "asana" {
 			card.Owned = card.AsanaOwned
+		} else if provider == "plannerapi" {
+			card.Owned = card.PlannerOwned
 		} else if provider == "todoistapi" {
 			card.Owned = card.TodoistOwned
 		}
@@ -1305,6 +1311,9 @@ func (summary *listSyncSummary) SyncSubtasks() bool {
 }
 
 func (summary *listSyncSummary) SyncPeople() bool {
+	if summary.Type == "plannerapi" {
+		return slices.Contains(summary.Fields, "plannerPeople")
+	}
 	if summary.Type == "todoistapi" {
 		return slices.Contains(summary.Fields, "todoistPeople")
 	}
@@ -1326,7 +1335,9 @@ func (s *Server) githubPeopleFor(r *http.Request, b *Board) (*githubPeople, erro
 		return nil, fmt.Errorf("invalid assignees")
 	}
 	people := &githubPeople{complete: true, ownership: "repositorySyncedMemberIds"}
-	if taskHierarchy(r.PostFormValue("provider")) {
+	if r.PostFormValue("provider") == "plannerapi" {
+		people.ownership = "plannerSyncedMemberIds"
+	} else if taskHierarchy(r.PostFormValue("provider")) {
 		if len(emails) > 1 {
 			return nil, fmt.Errorf("multiple task assignees")
 		}

@@ -6734,6 +6734,29 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     const buckets = await collection(2, 'buckets');
     if (bucket && !buckets.has(bucket)) throw new Error('Missing Planner bucket');
     const rows = await collection(3, 'tasks');
+    const profiles = new Map();
+    async function assignments(task) {
+      const data = task.assignments;
+      if (settings.people !== 'true' || !data || typeof data !== 'object' || Array.isArray(data)) return {};
+      const assignees = [];
+      for (const [id, value] of Object.entries(data)) {
+        if (id === '@odata.type' && typeof value === 'string') continue;
+        if (!/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i.test(id) ||
+            !value || typeof value !== 'object' || Array.isArray(value) || assignees.length >= 100) return {};
+        assignees.push(id);
+      }
+      const syncAssigneeEmails = [];
+      for (const id of assignees) {
+        const key = id.toLowerCase();
+        if (!profiles.has(key)) {
+          if (profiles.size >= 20000) throw new Error('Too many Planner users');
+          const profile = await request(6, task.id + ':' + id);
+          profiles.set(key, profile?.id === id ? profile.mail : '');
+        }
+        syncAssigneeEmails.push(profiles.get(key));
+      }
+      return { assignees, syncAssigneeEmails };
+    }
     let names;
     if (settings.labels === 'true') {
       const info = await request(5);
@@ -6765,7 +6788,7 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
         body = (info.description || '').replace(/[\\\x60*_[\]~<>]/g, '\\$&');
       }
       tasks.set(task.id, { number: task.id, title: task.title.trim(), body, taskFields: fields,
-        labels: labels(task.appliedCategories, names), state: progress === 100 ? 'closed' : 'open' });
+        ...await assignments(task), labels: labels(task.appliedCategories, names), state: progress === 100 ? 'closed' : 'open' });
     }
     return tasks;
   }
@@ -7182,7 +7205,7 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
           comments = form.elements.provider.value === 'todoistapi' ? issue.todoistComments || ''
             : await repositoryComments(form, issue.number, collect);
         }
-        var emails = (issue.state === 'open' || ['asana', 'todoistapi'].includes(form.elements.provider.value)) && form.dataset.people === 'true' ? await repositoryAssigneeEmails(issue, profiles, form.elements.provider.value, form.dataset.private === 'true') : '';
+        var emails = (issue.state === 'open' || ['asana', 'todoistapi', 'plannerapi'].includes(form.elements.provider.value)) && form.dataset.people === 'true' ? await repositoryAssigneeEmails(issue, profiles, form.elements.provider.value, form.dataset.private === 'true') : '';
         if (!form.isConnected) return;
         var response = await fetch(form.action.replace(/github-sync$/, 'github-issue'), {
           method: 'POST', credentials: 'same-origin',
