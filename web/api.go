@@ -834,6 +834,14 @@ func (s *Server) apiEditCard(w http.ResponseWriter, r *http.Request, u *User) {
 		}
 		set["labelIds"] = selected
 	}
+	if value, exists := req["recurrenceInterval"]; exists {
+		interval, _ := value.(string)
+		if !validChecklistResetInterval(interval) {
+			apiError(w, http.StatusBadRequest, "Invalid recurrenceInterval")
+			return
+		}
+		set["recurrenceInterval"] = interval
+	}
 	if value, exists := req["spentTime"]; exists {
 		hours, ok := value.(float64)
 		if raw, isString := value.(string); isString {

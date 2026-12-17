@@ -759,12 +759,17 @@ func (s *Server) applyHistoryRow(ctx context.Context, row map[string]any, direct
 		}
 		filter := bson.M{"_id": eq(docString(row, "entityId"))}
 		update := bson.M{"$set": bson.M{field: value}}
-		if field == "resetInterval" && coll == "checklists" {
+		if (field == "resetInterval" && coll == "checklists") || (field == "recurrenceInterval" && coll == "cards") {
 			interval, _ := value.(string)
-			if !validChecklistResetInterval(interval) || docString(row, "group") != "checklists" {
+			if !validChecklistResetInterval(interval) || docString(row, "group") != historyGroupFor(docString(row, "entityType"), field) {
 				return false
 			}
-			filter["cardId"] = eq(docString(row, "cardId"))
+			if coll == "cards" {
+				filter["boardId"] = eq(docString(row, "boardId"))
+				filter["deletedAt"] = nil
+			} else {
+				filter["cardId"] = eq(docString(row, "cardId"))
+			}
 			if direction != "restore" {
 				side := "previousContent"
 				if direction == "undo" {
