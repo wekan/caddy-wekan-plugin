@@ -1120,6 +1120,21 @@ func TestTemplateRegexSharedPrefix(t *testing.T) {
 	}
 }
 
+func TestTemplateRegexBranchCaptures(t *testing.T) {
+	const pattern = "(?:(?:(?<left>a{2})|(?<right>b{3}))??){1100,1200}?!"
+	run := strings.Repeat("aabbb", 600)
+	for _, tc := range []struct{ input, want string }{
+		{run + "!", "[/bbb]"},
+		{run + "!aa!!", "[/bbb][aa/][/]"},
+		{run + "aa!", "aa[aa/]"},
+	} {
+		got, ok := templateRegexReplace(tc.input, pattern, "g", "[$<left>/$<right>]")
+		if !ok || got != tc.want {
+			t.Errorf("branch captures length %d: got length %d (%t)", len(tc.input), len(got), ok)
+		}
+	}
+}
+
 func TestTemplateRegexFiniteAlternatives(t *testing.T) {
 	const pattern = "(?:(?<left>[a-c]{3}|(?:[0-9]{2}|[D-F]{2})x)??){1100,1200}?!$"
 	run := strings.Repeat("abc12xDFx", 400)

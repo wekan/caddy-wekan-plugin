@@ -301,7 +301,10 @@ func expandTemplateBoundedGroup(pattern, subject, flags string) (string, []strin
 		templateDeterministicBlock(body.Sub[0]) {
 		width := templateRegexMinimumWidth(body.Sub[0])
 		if width > 0 && (open || subjectLength/width <= maximum) {
-			return "(?:" + body.Sub[0].String() + ")*?", nil, true
+			// RE2 retains old captures on skipped branches. Capture only
+			// the final block and leave every earlier block uncaptured.
+			block := body.Sub[0]
+			return "(?:(?:" + templateUncapturedBlock(block) + ")*?(?:" + block.String() + "))??", nil, true
 		}
 		if width > 0 {
 			// Only the last block contributes captures. Split the preceding
@@ -625,6 +628,8 @@ func templateLiteralOffsets(re *syntax.Regexp) map[int]rune {
 	var visit func(*syntax.Regexp) bool
 	visit = func(term *syntax.Regexp) bool {
 		switch term.Op {
+		case syntax.OpCapture:
+			return visit(term.Sub[0])
 		case syntax.OpConcat:
 			for _, child := range term.Sub {
 				if !visit(child) {
@@ -672,7 +677,7 @@ func templateDeterministicBlock(re *syntax.Regexp) bool {
 	case syntax.OpAlternate:
 		offsets := make([]map[int]rune, len(re.Sub))
 		for i, branch := range re.Sub {
-			if branch.MaxCap() != 0 || !templateDeterministicBlock(branch) {
+			if !templateDeterministicBlock(branch) {
 				return false
 			}
 			offsets[i] = templateLiteralOffsets(branch)
@@ -703,7 +708,9 @@ func templateDeterministicBlock(re *syntax.Regexp) bool {
 		}
 		return true
 	case syntax.OpRepeat:
-		return re.Min > 0 && re.Min == re.Max && templateDeterministicBlock(re.Sub[0])
+		// A nested counted repeat could retain a capture from its
+		// own earlier iteration even inside the final outer block.
+		return re.Min > 0 && re.Min == re.Max && re.Sub[0].MaxCap() == 0 && templateDeterministicBlock(re.Sub[0])
 	}
 	return false
 }
