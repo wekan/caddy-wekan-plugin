@@ -847,6 +847,22 @@ func historyNamedValues(values []any, nameOf func(string) string) string {
 	return strings.Join(parts, ", ")
 }
 
+func historyReorderSummary(before, after map[string]any) string {
+	if docString(after, "listId") == "" {
+		return ""
+	}
+	for _, key := range []string{"boardId", "listId", "swimlaneId"} {
+		if docString(before, key) != docString(after, key) {
+			return ""
+		}
+	}
+	old, current := historyNumber(before["sort"]), historyNumber(after["sort"])
+	if old == current || math.IsNaN(old) || math.IsNaN(current) || math.IsInf(old, 0) || math.IsInf(current, 0) {
+		return ""
+	}
+	return jsNumber(old) + " → " + jsNumber(current)
+}
+
 func historyMoveSummary(destination, reason string) string {
 	if destination == "" {
 		return reason
@@ -1141,6 +1157,11 @@ func (s *Server) renderHistory(w http.ResponseWriter, r *http.Request, u *User, 
 			}
 			if listChanged && source != "" && destination != "" {
 				destination = source + " → " + destination
+			}
+			if entity == "card" {
+				if order := historyReorderSummary(before, content); order != "" {
+					destination += " · " + order
+				}
 			}
 			summary = historyMoveSummary(destination, docString(content, "lastMoveReason"))
 		}

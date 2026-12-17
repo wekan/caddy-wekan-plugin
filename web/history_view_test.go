@@ -831,3 +831,23 @@ func TestHistoryViewReferenceScope(t *testing.T) {
 		}
 	}
 }
+
+func TestHistoryViewReorderSummary(t *testing.T) {
+	before := map[string]any{"listId": "list", "sort": int32(0)}
+	for _, tc := range []struct {
+		after map[string]any
+		want  string
+	}{
+		{map[string]any{"listId": "list", "sort": 1.5}, "0 → 1.5"},
+		{map[string]any{"listId": "list", "sort": 0}, ""},
+		{map[string]any{"listId": "list", "sort": "3"}, ""},
+		{map[string]any{"listId": "list"}, ""},
+		{map[string]any{"listId": "list", "sort": 2, "swimlaneId": "other"}, ""},
+		{map[string]any{"listId": "other", "sort": 2}, ""},
+		{map[string]any{"listId": "list", "boardId": "other", "sort": 2}, ""},
+	} {
+		if got := historyReorderSummary(before, tc.after); got != tc.want {
+			t.Errorf("%v: got %q want %q", tc.after, got, tc.want)
+		}
+	}
+}
