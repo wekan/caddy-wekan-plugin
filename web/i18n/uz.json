@@ -2468,5 +2468,9 @@
   "billing-method-swiss-qr": "Shveytsariya QR-hisobi",
   "billing-field-street": "Koʻcha",
   "billing-field-building": "Uy raqami",
-  "billing-field-postcode": "Pochta indeksi"
+  "billing-field-postcode": "Pochta indeksi",
+  "billing-method-promptpay": "PromptPay bilan toʻlov (Tailand)",
+  "billing-method-paynow": "PayNow bilan toʻlov (Singapur)",
+  "billing-field-promptpay-target": "Mobil raqam, milliy ID yoki elektron hamyon ID",
+  "billing-field-proxy": "Mobil raqam, UEN, FPS ID yoki e-pochta"
 }

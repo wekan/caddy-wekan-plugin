@@ -2468,5 +2468,9 @@
   "billing-method-swiss-qr": "Nama QR o Huiterangi",
   "billing-field-street": "Tiriti",
   "billing-field-building": "Tau whare",
-  "billing-field-postcode": "Waehere poutāpeta"
+  "billing-field-postcode": "Waehere poutāpeta",
+  "billing-method-promptpay": "PromptPay (Tairana)",
+  "billing-method-paynow": "PayNow (Hingapoa)",
+  "billing-field-promptpay-target": "Tau waea pūkoro, ID ā-motu, ID pūkoro-e rānei",
+  "billing-field-proxy": "Tau waea pūkoro, UEN, ID FPS, īmēra rānei"
 }

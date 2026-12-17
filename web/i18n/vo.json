@@ -2468,5 +2468,9 @@
   "billing-method-swiss-qr": "Kalot QR Jveizänik",
   "billing-field-street": "Süt",
   "billing-field-building": "Num doma",
-  "billing-field-postcode": "Potakod"
+  "billing-field-postcode": "Potakod",
+  "billing-method-promptpay": "Pelön me PromptPay (Tayän)",
+  "billing-method-paynow": "Pelön me PayNow (Singapurän)",
+  "billing-field-promptpay-target": "Telefonanum, dientif netik u dientif monipöka leläktronik",
+  "billing-field-proxy": "Telefonanum, UEN, dientif FPS u ladet leäpota"
 }

@@ -2468,5 +2468,9 @@
   "billing-method-swiss-qr": "সুইস QR-বিল",
   "billing-field-street": "রাস্তা",
   "billing-field-building": "ভবন নম্বর",
-  "billing-field-postcode": "পোস্টকোড"
+  "billing-field-postcode": "পোস্টকোড",
+  "billing-method-promptpay": "PromptPay (থাইল্যান্ড)",
+  "billing-method-paynow": "PayNow (সিঙ্গাপুর)",
+  "billing-field-promptpay-target": "মোবাইল নম্বর, জাতীয় আইডি বা ই-ওয়ালেট আইডি",
+  "billing-field-proxy": "মোবাইল নম্বর, UEN, FPS আইডি বা ইমেইল"
 }

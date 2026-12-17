@@ -2468,5 +2468,9 @@
   "billing-method-swiss-qr": "Kont QR Żvizzeru",
   "billing-field-street": "Triq",
   "billing-field-building": "Numru tal-bini",
-  "billing-field-postcode": "Kodiċi postali"
+  "billing-field-postcode": "Kodiċi postali",
+  "billing-method-promptpay": "PromptPay (it-Tajlandja)",
+  "billing-method-paynow": "PayNow (Singapor)",
+  "billing-field-promptpay-target": "Numru tal-mowbajl, ID nazzjonali jew ID tal-kartiera elettronika",
+  "billing-field-proxy": "Numru tal-mowbajl, UEN, ID FPS jew posta elettronika"
 }

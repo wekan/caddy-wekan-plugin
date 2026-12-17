@@ -2468,5 +2468,9 @@
   "billing-method-swiss-qr": "स्विस QR-बिल",
   "billing-field-street": "सड़क",
   "billing-field-building": "भवन संख्या",
-  "billing-field-postcode": "पिन कोड"
+  "billing-field-postcode": "पिन कोड",
+  "billing-method-promptpay": "PromptPay (थाईलैंड)",
+  "billing-method-paynow": "PayNow (सिंगापुर)",
+  "billing-field-promptpay-target": "मोबाइल नंबर, राष्ट्रीय पहचान या ई-वॉलेट ID",
+  "billing-field-proxy": "मोबाइल नंबर, UEN, FPS ID या ईमेल"
 }

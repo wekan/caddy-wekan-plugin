@@ -2468,5 +2468,9 @@
   "billing-method-swiss-qr": "Schweizimi QR-akiligassiissut",
   "billing-field-street": "Aqqusineq",
   "billing-field-building": "Illup normua",
-  "billing-field-postcode": "Allakkerivimmi normu"
+  "billing-field-postcode": "Allakkerivimmi normu",
+  "billing-method-promptpay": "PromptPay-imik akiliineq (Thailandi)",
+  "billing-method-paynow": "PayNow-mik akiliineq (Singapore)",
+  "billing-field-promptpay-target": "Mobilip normua, inuup normua imaluunniit e-aningaasivimmut ID",
+  "billing-field-proxy": "Mobilip normua, UEN, FPS ID imaluunniit e-mail"
 }

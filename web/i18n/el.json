@@ -2468,5 +2468,9 @@
   "billing-method-swiss-qr": "Ελβετικό τιμολόγιο QR",
   "billing-field-street": "Οδός",
   "billing-field-building": "Αριθμός κτιρίου",
-  "billing-field-postcode": "Ταχυδρομικός κώδικας"
+  "billing-field-postcode": "Ταχυδρομικός κώδικας",
+  "billing-method-promptpay": "PromptPay (Ταϊλάνδη)",
+  "billing-method-paynow": "PayNow (Σιγκαπούρη)",
+  "billing-field-promptpay-target": "Αριθμός κινητού, εθνική ταυτότητα ή ID ηλεκτρονικού πορτοφολιού",
+  "billing-field-proxy": "Αριθμός κινητού, UEN, FPS ID ή email"
 }

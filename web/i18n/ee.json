@@ -2468,5 +2468,9 @@
   "billing-method-swiss-qr": "Switzerland ƒe QR fexegbalẽ",
   "billing-field-street": "Mɔ",
   "billing-field-building": "Xɔ ƒe xexlẽdzesi",
-  "billing-field-postcode": "Posɔ xexlẽdzesi"
+  "billing-field-postcode": "Posɔ xexlẽdzesi",
+  "billing-method-promptpay": "PromptPay fexexe (Thailand)",
+  "billing-method-paynow": "PayNow fexexe (Singapore)",
+  "billing-field-promptpay-target": "Fon xexlẽdzesi, dukɔ ID alo e-gakotoku ID",
+  "billing-field-proxy": "Fon xexlẽdzesi, UEN, FPS ID alo email"
 }

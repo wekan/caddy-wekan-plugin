@@ -2468,5 +2468,9 @@
   "billing-method-swiss-qr": "ಸ್ವಿಸ್ QR-ಬಿಲ್",
   "billing-field-street": "ರಸ್ತೆ",
   "billing-field-building": "ಕಟ್ಟಡ ಸಂಖ್ಯೆ",
-  "billing-field-postcode": "ಅಂಚೆ ಸಂಖ್ಯೆ"
+  "billing-field-postcode": "ಅಂಚೆ ಸಂಖ್ಯೆ",
+  "billing-method-promptpay": "PromptPay (ಥೈಲ್ಯಾಂಡ್)",
+  "billing-method-paynow": "PayNow (ಸಿಂಗಾಪುರ)",
+  "billing-field-promptpay-target": "ಮೊಬೈಲ್ ಸಂಖ್ಯೆ, ರಾಷ್ಟ್ರೀಯ ID ಅಥವಾ ಇ-ವಾಲೆಟ್ ID",
+  "billing-field-proxy": "ಮೊಬೈಲ್ ಸಂಖ್ಯೆ, UEN, FPS ID ಅಥವಾ ಇಮೇಲ್"
 }

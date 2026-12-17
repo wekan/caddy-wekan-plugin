@@ -2468,5 +2468,9 @@
   "billing-method-swiss-qr": "Bil QR y Swistir",
   "billing-field-street": "Stryd",
   "billing-field-building": "Rhif adeilad",
-  "billing-field-postcode": "Cod post"
+  "billing-field-postcode": "Cod post",
+  "billing-method-promptpay": "Taliad PromptPay (Gwlad Thai)",
+  "billing-method-paynow": "Taliad PayNow (Singapôr)",
+  "billing-field-promptpay-target": "Rhif ffôn symudol, ID cenedlaethol neu ID e-waled",
+  "billing-field-proxy": "Rhif ffôn symudol, UEN, ID FPS neu e-bost"
 }

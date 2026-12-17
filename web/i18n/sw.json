@@ -2468,5 +2468,9 @@
   "billing-method-swiss-qr": "Ankara ya QR ya Uswisi",
   "billing-field-street": "Mtaa",
   "billing-field-building": "Nambari ya jengo",
-  "billing-field-postcode": "Msimbo wa posta"
+  "billing-field-postcode": "Msimbo wa posta",
+  "billing-method-promptpay": "Malipo ya PromptPay (Tailandi)",
+  "billing-method-paynow": "Malipo ya PayNow (Singapuri)",
+  "billing-field-promptpay-target": "Nambari ya simu, kitambulisho cha taifa au kitambulisho cha pochi ya kielektroniki",
+  "billing-field-proxy": "Nambari ya simu, UEN, kitambulisho cha FPS au barua pepe"
 }

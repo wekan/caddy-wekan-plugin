@@ -2468,5 +2468,9 @@
   "billing-method-swiss-qr": "ใบแจ้งหนี้ QR สวิส",
   "billing-field-street": "ถนน",
   "billing-field-building": "เลขที่อาคาร",
-  "billing-field-postcode": "รหัสไปรษณีย์"
+  "billing-field-postcode": "รหัสไปรษณีย์",
+  "billing-method-promptpay": "PromptPay (ประเทศไทย)",
+  "billing-method-paynow": "PayNow (สิงคโปร์)",
+  "billing-field-promptpay-target": "เบอร์มือถือ เลขประจำตัวประชาชน หรือรหัส e-Wallet",
+  "billing-field-proxy": "เบอร์มือถือ, UEN, รหัส FPS หรืออีเมล"
 }

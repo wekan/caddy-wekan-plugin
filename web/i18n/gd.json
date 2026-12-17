@@ -2468,5 +2468,9 @@
   "billing-method-swiss-qr": "Bile QR na h-Eilbheis",
   "billing-field-street": "Sràid",
   "billing-field-building": "Àireamh an togalaich",
-  "billing-field-postcode": "Còd-puist"
+  "billing-field-postcode": "Còd-puist",
+  "billing-method-promptpay": "PromptPay (Dùthaich nan Tàidh)",
+  "billing-method-paynow": "PayNow (Singeapòr)",
+  "billing-field-promptpay-target": "Àireamh fòn-làimhe, ID nàiseanta no ID sporan-d",
+  "billing-field-proxy": "Àireamh fòn-làimhe, UEN, ID FPS no post-d"
 }

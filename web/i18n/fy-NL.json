@@ -2468,5 +2468,9 @@
   "billing-method-swiss-qr": "Switserske QR-faktuer",
   "billing-field-street": "Strjitte",
   "billing-field-building": "Hûsnûmer",
-  "billing-field-postcode": "Postkoade"
+  "billing-field-postcode": "Postkoade",
+  "billing-method-promptpay": "PromptPay (Tailân)",
+  "billing-method-paynow": "PayNow (Singapoer)",
+  "billing-field-promptpay-target": "Mobyl nûmer, nasjonaal ID of e-wallet-ID",
+  "billing-field-proxy": "Mobyl nûmer, UEN, FPS-ID of e-mail"
 }

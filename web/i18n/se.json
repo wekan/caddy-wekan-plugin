@@ -2468,5 +2468,9 @@
   "billing-method-swiss-qr": "Šveica QR-faktura",
   "billing-field-street": "Gáhta",
   "billing-field-building": "Viesonummir",
-  "billing-field-postcode": "Poastanummir"
+  "billing-field-postcode": "Poastanummir",
+  "billing-method-promptpay": "PromptPay (Thaieana)",
+  "billing-method-paynow": "PayNow-máksu (Singapore)",
+  "billing-field-promptpay-target": "Mobiilanummir, riikkalaš ID dahje e-seahka ID",
+  "billing-field-proxy": "Mobiilanummir, UEN, FPS ID dahje e-poasta"
 }

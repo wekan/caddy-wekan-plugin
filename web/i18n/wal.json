@@ -2468,5 +2468,9 @@
   "billing-method-swiss-qr": "Siwiizerlaandi QR qanxxiyo xuufiyaa",
   "billing-field-street": "Ogiyaa",
   "billing-field-building": "Keettaa qoodaa",
-  "billing-field-postcode": "Posxaa koodiyaa"
+  "billing-field-postcode": "Posxaa koodiyaa",
+  "billing-method-promptpay": "PromptPayan qanxxiyoogaa (Taayilaandi)",
+  "billing-method-paynow": "PayNowan qanxxiyoogaa (Singaappoore)",
+  "billing-field-promptpay-target": "Mobaayile qoodaa, biittaa ID woy e-kiisiyaa ID",
+  "billing-field-proxy": "Mobaayile qoodaa, UEN, FPS ID woy imeele"
 }

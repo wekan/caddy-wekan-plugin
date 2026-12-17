@@ -2468,5 +2468,9 @@
   "billing-method-swiss-qr": "Faktiora QR soisa",
   "billing-field-street": "Arabe",
   "billing-field-building": "Laharan'ny trano",
-  "billing-field-postcode": "Kaody paositra"
+  "billing-field-postcode": "Kaody paositra",
+  "billing-method-promptpay": "PromptPay (Thailandy)",
+  "billing-method-paynow": "PayNow (Singapaoro)",
+  "billing-field-promptpay-target": "Laharana finday, karapanondro na ID kitapom-bola elektronika",
+  "billing-field-proxy": "Laharana finday, UEN, ID FPS na mailaka"
 }

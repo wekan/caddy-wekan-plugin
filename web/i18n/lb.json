@@ -2468,5 +2468,9 @@
   "billing-method-swiss-qr": "Schwäizer QR-Rechnung",
   "billing-field-street": "Strooss",
   "billing-field-building": "Hausnummer",
-  "billing-field-postcode": "Postleitzuel"
+  "billing-field-postcode": "Postleitzuel",
+  "billing-method-promptpay": "PromptPay (thailännesch Bezuelung)",
+  "billing-method-paynow": "PayNow (Singapur)",
+  "billing-field-promptpay-target": "Handysnummer, Nationalnummer oder E-Wallet-ID",
+  "billing-field-proxy": "Handysnummer, UEN, FPS-ID oder E-Mail"
 }

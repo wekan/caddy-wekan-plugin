@@ -2468,5 +2468,9 @@
   "billing-method-swiss-qr": "Suitzako QR faktura",
   "billing-field-street": "Kalea",
   "billing-field-building": "Eraikinaren zenbakia",
-  "billing-field-postcode": "Posta-kodea"
+  "billing-field-postcode": "Posta-kodea",
+  "billing-method-promptpay": "PromptPay (Thailandia)",
+  "billing-method-paynow": "PayNow (Singapur)",
+  "billing-field-promptpay-target": "Mugikor-zenbakia, NAN edo e-zorroaren IDa",
+  "billing-field-proxy": "Mugikor-zenbakia, UEN, FPS IDa edo posta elektronikoa"
 }

@@ -2468,5 +2468,9 @@
   "billing-method-swiss-qr": "የስዊስ QR ደረሰኝ",
   "billing-field-street": "መንገድ",
   "billing-field-building": "የህንጻ ቁጥር",
-  "billing-field-postcode": "የፖስታ ኮድ"
+  "billing-field-postcode": "የፖስታ ኮድ",
+  "billing-method-promptpay": "PromptPay (ታይላንድ)",
+  "billing-method-paynow": "PayNow (ሲንጋፖር)",
+  "billing-field-promptpay-target": "የሞባይል ቁጥር፣ ብሔራዊ መታወቂያ ወይም የኢ-ዋሌት መታወቂያ",
+  "billing-field-proxy": "የሞባይል ቁጥር፣ UEN፣ FPS መታወቂያ ወይም ኢሜይል"
 }

@@ -2367,5 +2367,9 @@
   "billing-method-swiss-qr": "స్విస్ QR-బిల్లు",
   "billing-field-street": "వీధి",
   "billing-field-building": "భవనం సంఖ్య",
-  "billing-field-postcode": "పిన్ కోడ్"
+  "billing-field-postcode": "పిన్ కోడ్",
+  "billing-method-promptpay": "PromptPay చెల్లింపు (థాయిలాండ్)",
+  "billing-method-paynow": "PayNow చెల్లింపు (సింగపూర్)",
+  "billing-field-promptpay-target": "మొబైల్ నంబర్, జాతీయ ID లేదా ఇ-వాలెట్ ID",
+  "billing-field-proxy": "మొబైల్ నంబర్, UEN, FPS ID లేదా ఇమెయిల్"
 }

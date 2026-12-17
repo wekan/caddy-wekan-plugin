@@ -2468,5 +2468,9 @@
   "billing-method-swiss-qr": "سوئس QR بل",
   "billing-field-street": "گهٽي",
   "billing-field-building": "عمارت نمبر",
-  "billing-field-postcode": "پوسٽ ڪوڊ"
+  "billing-field-postcode": "پوسٽ ڪوڊ",
+  "billing-method-promptpay": "PromptPay (ٿائلينڊ)",
+  "billing-method-paynow": "PayNow (سنگاپور)",
+  "billing-field-promptpay-target": "موبائل نمبر، قومي ID يا اي-والٽ ID",
+  "billing-field-proxy": "موبائل نمبر، UEN، FPS ID يا اي ميل"
 }

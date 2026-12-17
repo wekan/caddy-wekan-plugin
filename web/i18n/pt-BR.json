@@ -2468,5 +2468,9 @@
   "billing-method-swiss-qr": "Fatura QR suíça",
   "billing-field-street": "Rua",
   "billing-field-building": "Número",
-  "billing-field-postcode": "CEP"
+  "billing-field-postcode": "CEP",
+  "billing-method-promptpay": "PromptPay (Tailândia)",
+  "billing-method-paynow": "PayNow (Singapura)",
+  "billing-field-promptpay-target": "Número de celular, ID nacional ou ID de carteira digital",
+  "billing-field-proxy": "Número de celular, UEN, ID FPS ou e-mail"
 }

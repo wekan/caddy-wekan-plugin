@@ -2468,5 +2468,9 @@
   "billing-method-swiss-qr": "شویتسریه QR-حسابی",
   "billing-field-street": "کۉچه",
   "billing-field-building": "اوی رقمی",
-  "billing-field-postcode": "پوچته ایندکسی"
+  "billing-field-postcode": "پوچته ایندکسی",
+  "billing-method-promptpay": "PromptPay بیلن تۉلاو (تایلند)",
+  "billing-method-paynow": "PayNow بیلن تۉلاو (سینگاپور)",
+  "billing-field-promptpay-target": "مابیل رقم، ملّی ID یاکی الکترون همیان ID",
+  "billing-field-proxy": "مابیل رقم، UEN، FPS ID یاکی ای-پاچته"
 }

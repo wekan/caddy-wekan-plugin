@@ -2468,5 +2468,9 @@
   "billing-method-swiss-qr": "സ്വിസ് QR-ബിൽ",
   "billing-field-street": "തെരുവ്",
   "billing-field-building": "കെട്ടിട നമ്പർ",
-  "billing-field-postcode": "തപാൽ കോഡ്"
+  "billing-field-postcode": "തപാൽ കോഡ്",
+  "billing-method-promptpay": "PromptPay (തായ്‌ലൻഡ്)",
+  "billing-method-paynow": "PayNow (സിംഗപ്പൂർ)",
+  "billing-field-promptpay-target": "മൊബൈൽ നമ്പർ, ദേശീയ ID അല്ലെങ്കിൽ ഇ-വാലറ്റ് ID",
+  "billing-field-proxy": "മൊബൈൽ നമ്പർ, UEN, FPS ID അല്ലെങ്കിൽ ഇമെയിൽ"
 }

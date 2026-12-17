@@ -2468,5 +2468,9 @@
   "billing-method-swiss-qr": "Zwitserse QR-factuur",
   "billing-field-street": "Straat",
   "billing-field-building": "Huisnummer",
-  "billing-field-postcode": "Postcode (bijv. 1234 AB)"
+  "billing-field-postcode": "Postcode (bijv. 1234 AB)",
+  "billing-method-promptpay": "PromptPay (Thaise betaling)",
+  "billing-method-paynow": "PayNow (Singaporese betaling)",
+  "billing-field-promptpay-target": "Mobiel nummer, nationaal ID of e-wallet-ID",
+  "billing-field-proxy": "Mobiel nummer, UEN, FPS-ID of e-mail"
 }

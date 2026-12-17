@@ -2468,5 +2468,9 @@
   "billing-method-swiss-qr": "Takardar kuɗi ta QR ta Switzerland",
   "billing-field-street": "Titi",
   "billing-field-building": "Lambar gini",
-  "billing-field-postcode": "Lambar gidan waya"
+  "billing-field-postcode": "Lambar gidan waya",
+  "billing-method-promptpay": "Biya da PromptPay (Tailan)",
+  "billing-method-paynow": "Biya da PayNow (Singafur)",
+  "billing-field-promptpay-target": "Lambar waya, lambar shaidar ƙasa ko ID na e-walat",
+  "billing-field-proxy": "Lambar waya, UEN, ID na FPS ko imel"
 }

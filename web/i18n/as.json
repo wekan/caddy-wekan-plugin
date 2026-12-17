@@ -2468,5 +2468,9 @@
   "billing-method-swiss-qr": "ছুইছ QR-বিল",
   "billing-field-street": "পথ",
   "billing-field-building": "অট্টালিকা নম্বৰ",
-  "billing-field-postcode": "পিন ক'ড"
+  "billing-field-postcode": "পিন ক'ড",
+  "billing-method-promptpay": "PromptPay (থাইলেণ্ড)",
+  "billing-method-paynow": "PayNow (ছিংগাপুৰ)",
+  "billing-field-promptpay-target": "মবাইল নম্বৰ, ৰাষ্ট্ৰীয় ID বা ই-ৱালেট ID",
+  "billing-field-proxy": "মবাইল নম্বৰ, UEN, FPS ID বা ইমেইল"
 }

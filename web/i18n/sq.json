@@ -2468,5 +2468,9 @@
   "billing-method-swiss-qr": "Faturë QR zvicerane",
   "billing-field-street": "Rruga",
   "billing-field-building": "Numri i ndërtesës",
-  "billing-field-postcode": "Kodi postar"
+  "billing-field-postcode": "Kodi postar",
+  "billing-method-promptpay": "PromptPay (Tajlandë)",
+  "billing-method-paynow": "PayNow (Singapor)",
+  "billing-field-promptpay-target": "Numër celulari, ID kombëtare ose ID e portofolit elektronik",
+  "billing-field-proxy": "Numër celulari, UEN, ID FPS ose e-mail"
 }

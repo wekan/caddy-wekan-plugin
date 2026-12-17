@@ -2468,5 +2468,9 @@
   "billing-method-swiss-qr": "ස්විස් QR බිල්පත",
   "billing-field-street": "වීදිය",
   "billing-field-building": "ගොඩනැගිලි අංකය",
-  "billing-field-postcode": "තැපැල් කේතය"
+  "billing-field-postcode": "තැපැල් කේතය",
+  "billing-method-promptpay": "PromptPay (තායිලන්තය)",
+  "billing-method-paynow": "PayNow (සිංගප්පූරුව)",
+  "billing-field-promptpay-target": "ජංගම අංකය, ජාතික හැඳුනුම්පත හෝ ඉ-පසුම්බි ID",
+  "billing-field-proxy": "ජංගම අංකය, UEN, FPS ID හෝ ඊමේල්"
 }

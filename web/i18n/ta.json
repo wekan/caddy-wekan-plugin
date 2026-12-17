@@ -2468,5 +2468,9 @@
   "billing-method-swiss-qr": "சுவிஸ் QR-பட்டியல்",
   "billing-field-street": "தெரு",
   "billing-field-building": "கட்டட எண்",
-  "billing-field-postcode": "அஞ்சல் குறியீடு"
+  "billing-field-postcode": "அஞ்சல் குறியீடு",
+  "billing-method-promptpay": "PromptPay கட்டணம் (தாய்லாந்து)",
+  "billing-method-paynow": "PayNow கட்டணம் (சிங்கப்பூர்)",
+  "billing-field-promptpay-target": "கைபேசி எண், தேசிய அடையாள எண் அல்லது மின்-பணப்பை ID",
+  "billing-field-proxy": "கைபேசி எண், UEN, FPS ID அல்லது மின்னஞ்சல்"
 }

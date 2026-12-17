@@ -2468,5 +2468,9 @@
   "billing-method-swiss-qr": "Facturã QR elvetsianã",
   "billing-field-street": "Cali",
   "billing-field-building": "Numirlu a casãljei",
-  "billing-field-postcode": "Codu poshtal"
+  "billing-field-postcode": "Codu poshtal",
+  "billing-method-promptpay": "PromptPay (Tailanda)",
+  "billing-method-paynow": "PayNow (Singapur)",
+  "billing-field-promptpay-target": "Numir di telefon, ID natsional i ID di portofoliu electronic",
+  "billing-field-proxy": "Numir di telefon, UEN, ID FPS i e-mail"
 }

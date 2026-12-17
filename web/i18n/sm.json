@@ -2468,5 +2468,9 @@
   "billing-method-swiss-qr": "Pili QR a Suiselani",
   "billing-field-street": "Auala",
   "billing-field-building": "Numera o le fale",
-  "billing-field-postcode": "Numera o le meli"
+  "billing-field-postcode": "Numera o le meli",
+  "billing-method-promptpay": "Totogi PromptPay (Taialani)",
+  "billing-method-paynow": "Totogi PayNow (Sigapoa)",
+  "billing-field-promptpay-target": "Numera telefoni, ID o le atunuu po o le ID atotupe faaeletonika",
+  "billing-field-proxy": "Numera telefoni, UEN, ID FPS po o le imeli"
 }

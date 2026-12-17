@@ -2473,5 +2473,9 @@
   "billing-method-swiss-qr": "Svájci QR-számla",
   "billing-field-street": "Utca",
   "billing-field-building": "Házszám",
-  "billing-field-postcode": "Irányítószám"
+  "billing-field-postcode": "Irányítószám",
+  "billing-method-promptpay": "PromptPay (Thaiföld)",
+  "billing-method-paynow": "PayNow (Szingapúr)",
+  "billing-field-promptpay-target": "Mobilszám, személyi azonosító vagy e-tárca-azonosító",
+  "billing-field-proxy": "Mobilszám, UEN, FPS-azonosító vagy e-mail"
 }

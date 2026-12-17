@@ -2468,5 +2468,9 @@
   "billing-method-swiss-qr": "Bili ya QR ya Switzerland",
   "billing-field-street": "Seterata",
   "billing-field-building": "Nomoro ya moaho",
-  "billing-field-postcode": "Khoutu ya poso"
+  "billing-field-postcode": "Khoutu ya poso",
+  "billing-method-promptpay": "Tefo ka PromptPay (Thailand)",
+  "billing-method-paynow": "Tefo ka PayNow (Singapore)",
+  "billing-field-promptpay-target": "Nomoro ya mohala, ID ya naha kapa ID ya sepache sa elektroniki",
+  "billing-field-proxy": "Nomoro ya mohala, UEN, ID ya FPS kapa imeile"
 }

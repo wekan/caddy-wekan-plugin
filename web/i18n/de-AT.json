@@ -2473,5 +2473,9 @@
   "billing-method-swiss-qr": "Schweizer QR-Rechnung",
   "billing-field-street": "Straße",
   "billing-field-building": "Hausnummer",
-  "billing-field-postcode": "Postleitzahl"
+  "billing-field-postcode": "Postleitzahl",
+  "billing-method-promptpay": "PromptPay-Zahlung (Thailand)",
+  "billing-method-paynow": "PayNow-Zahlung (Singapur)",
+  "billing-field-promptpay-target": "Mobilnummer, nationale ID oder E-Wallet-ID",
+  "billing-field-proxy": "Mobilnummer, UEN, FPS-ID oder E-Mail"
 }

@@ -2468,5 +2468,9 @@
   "billing-method-swiss-qr": "Pila QR Kuikilana",
   "billing-field-street": "Alanui",
   "billing-field-building": "Helu hale",
-  "billing-field-postcode": "Helu leka"
+  "billing-field-postcode": "Helu leka",
+  "billing-method-promptpay": "Uku PromptPay (Kailana)",
+  "billing-method-paynow": "Uku PayNow (Kingapoa)",
+  "billing-field-promptpay-target": "Helu kelepona paʻalima, ID aupuni a i ʻole ID ʻeke kālā uila",
+  "billing-field-proxy": "Helu kelepona paʻalima, UEN, ID FPS a i ʻole leka uila"
 }

@@ -2468,5 +2468,9 @@
   "billing-method-swiss-qr": "Hóa đơn QR Thụy Sĩ",
   "billing-field-street": "Đường",
   "billing-field-building": "Số nhà",
-  "billing-field-postcode": "Mã bưu chính"
+  "billing-field-postcode": "Mã bưu chính",
+  "billing-method-promptpay": "Thanh toán PromptPay (Thái Lan)",
+  "billing-method-paynow": "Thanh toán PayNow (Singapore)",
+  "billing-field-promptpay-target": "Số điện thoại, số căn cước hoặc ID ví điện tử",
+  "billing-field-proxy": "Số điện thoại, UEN, FPS ID hoặc email"
 }

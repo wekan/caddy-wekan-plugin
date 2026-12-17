@@ -2468,5 +2468,9 @@
   "billing-method-swiss-qr": "Faktiir QR bu Suwis",
   "billing-field-street": "Mbedd",
   "billing-field-building": "Nimerou kër",
-  "billing-field-postcode": "Kodu post"
+  "billing-field-postcode": "Kodu post",
+  "billing-method-promptpay": "Fey ak PromptPay (Taylànd)",
+  "billing-method-paynow": "Fey ak PayNow (Singapuur)",
+  "billing-field-promptpay-target": "Nimero telefon, ID réew mi walla ID portemone elektoronik",
+  "billing-field-proxy": "Nimero telefon, UEN, ID FPS walla imeel"
 }

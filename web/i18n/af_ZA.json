@@ -2468,5 +2468,9 @@
   "billing-method-swiss-qr": "Switserse QR-rekening",
   "billing-field-street": "Straat",
   "billing-field-building": "Gebounommer",
-  "billing-field-postcode": "Poskode"
+  "billing-field-postcode": "Poskode",
+  "billing-method-promptpay": "PromptPay-betaling (Thailand)",
+  "billing-method-paynow": "PayNow-betaling (Singapoer)",
+  "billing-field-promptpay-target": "Selfoonnommer, nasionale ID of e-beursie-ID",
+  "billing-field-proxy": "Selfoonnommer, UEN, FPS-ID of e-pos"
 }

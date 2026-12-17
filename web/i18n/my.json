@@ -2468,5 +2468,9 @@
   "billing-method-swiss-qr": "ဆွစ် QR ငွေတောင်းခံလွှာ",
   "billing-field-street": "လမ်း",
   "billing-field-building": "အဆောက်အအုံအမှတ်",
-  "billing-field-postcode": "စာတိုက်သင်္ကေတ"
+  "billing-field-postcode": "စာတိုက်သင်္ကေတ",
+  "billing-method-promptpay": "PromptPay (ထိုင်း)",
+  "billing-method-paynow": "PayNow (စင်ကာပူ)",
+  "billing-field-promptpay-target": "ဖုန်းနံပါတ်၊ နိုင်ငံသား ID သို့မဟုတ် အီလက်ထရွန်နစ် ပိုက်ဆံအိတ် ID",
+  "billing-field-proxy": "ဖုန်းနံပါတ်၊ UEN၊ FPS ID သို့မဟုတ် အီးမေးလ်"
 }

@@ -2468,5 +2468,9 @@
   "billing-method-swiss-qr": "שווייצער QR־רעכענונג",
   "billing-field-street": "גאַס",
   "billing-field-building": "הויז־נומער",
-  "billing-field-postcode": "פּאָסט־קאָד"
+  "billing-field-postcode": "פּאָסט־קאָד",
+  "billing-method-promptpay": "באַצאָלן מיט PromptPay (טײַלאַנד)",
+  "billing-method-paynow": "באַצאָלן מיט PayNow (סינגאַפּור)",
+  "billing-field-promptpay-target": "מאָביל־נומער, נאַציאָנאַלער ID אָדער e־בײַטל ID",
+  "billing-field-proxy": "מאָביל־נומער, UEN, FPS ID אָדער בליצפּאָסט"
 }

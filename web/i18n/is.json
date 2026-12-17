@@ -2468,5 +2468,9 @@
   "billing-method-swiss-qr": "Svissneskur QR-reikningur",
   "billing-field-street": "Gata",
   "billing-field-building": "Húsnúmer",
-  "billing-field-postcode": "Póstnúmer"
+  "billing-field-postcode": "Póstnúmer",
+  "billing-method-promptpay": "PromptPay (Taíland)",
+  "billing-method-paynow": "PayNow (Singapúr)",
+  "billing-field-promptpay-target": "Farsímanúmer, kennitala eða auðkenni rafveskis",
+  "billing-field-proxy": "Farsímanúmer, UEN, FPS-auðkenni eða netfang"
 }

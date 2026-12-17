@@ -2468,5 +2468,9 @@
   "billing-method-swiss-qr": "Reken QR Swissek",
   "billing-field-street": "Stret",
   "billing-field-building": "Niver chi",
-  "billing-field-postcode": "Kod post"
+  "billing-field-postcode": "Kod post",
+  "billing-method-promptpay": "Tyli PromptPay (Tayland)",
+  "billing-method-paynow": "Tyli PayNow (Singapour)",
+  "billing-field-promptpay-target": "Niver pellgowser, ID kenedhlek po ID pors elektronek",
+  "billing-field-proxy": "Niver pellgowser, UEN, ID FPS po ebost"
 }

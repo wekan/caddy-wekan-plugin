@@ -2468,5 +2468,9 @@
   "billing-method-swiss-qr": "חשבון QR שווייצרי",
   "billing-field-street": "רחוב",
   "billing-field-building": "מספר בניין",
-  "billing-field-postcode": "מיקוד"
+  "billing-field-postcode": "מיקוד",
+  "billing-method-promptpay": "PromptPay (תאילנד)",
+  "billing-method-paynow": "PayNow (סינגפור)",
+  "billing-field-promptpay-target": "מספר נייד, תעודת זהות או מזהה ארנק דיגיטלי",
+  "billing-field-proxy": "מספר נייד, UEN, מזהה FPS או דוא״ל"
 }

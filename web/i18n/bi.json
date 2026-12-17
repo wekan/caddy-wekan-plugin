@@ -2468,5 +2468,9 @@
   "billing-method-swiss-qr": "Swis QR bil",
   "billing-field-street": "Rod",
   "billing-field-building": "Namba blong haos",
-  "billing-field-postcode": "Pos kod"
+  "billing-field-postcode": "Pos kod",
+  "billing-method-promptpay": "PromptPay (Taelan)",
+  "billing-method-paynow": "PayNow (Singapoa)",
+  "billing-field-promptpay-target": "Namba blong mobael, nasonal ID o e-walet ID",
+  "billing-field-proxy": "Namba blong mobael, UEN, FPS ID o imel"
 }

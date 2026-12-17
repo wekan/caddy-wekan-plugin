@@ -2468,5 +2468,9 @@
   "billing-method-swiss-qr": "Faktuur QR Suwiis",
   "billing-field-street": "Laawol",
   "billing-field-building": "Limoore suudu",
-  "billing-field-postcode": "Kod poste"
+  "billing-field-postcode": "Kod poste",
+  "billing-method-promptpay": "Yoɓgol PromptPay (Taylannda)",
+  "billing-method-paynow": "Yoɓgol PayNow (Singapuur)",
+  "billing-field-promptpay-target": "Limoore telefon, ID leydi walla ID portemone",
+  "billing-field-proxy": "Limoore telefon, UEN, ID FPS walla iimeel"
 }

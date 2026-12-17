@@ -242,6 +242,30 @@
             label
               | {{t $.L .Label}}
               input(type="text", name="{{.Input}}", maxlength="{{.Limit}}", value="{{index $.Swiss .Key}}")
+      fieldset
+        legend {{t $.L "billing-method-promptpay"}}
+        input(type="hidden", name="promptpayEnabledPresent", value="1")
+        label
+          | <input type="checkbox" name="promptpayEnabled" value="1" {{if .PromptEnabled}}checked{{end}}>
+          | {{t $.L "active"}}
+        p
+          label
+            | {{t $.L "billing-field-promptpay-target"}}
+            input(type="text", name="promptpayTarget", maxlength="32", value="{{.PromptTarget}}")
+      fieldset
+        legend {{t $.L "billing-method-paynow"}}
+        input(type="hidden", name="paynowEnabledPresent", value="1")
+        label
+          | <input type="checkbox" name="paynowEnabled" value="1" {{if .PayNowEnabled}}checked{{end}}>
+          | {{t $.L "active"}}
+        p
+          label
+            | {{t $.L "billing-field-proxy"}}
+            input(type="text", name="paynowProxy", maxlength="32", value="{{.PayNowProxy}}")
+        p
+          label
+            | {{t $.L "billing-field-name"}}
+            input(type="text", name="paynowName", maxlength="25", value="{{.PayNowName}}")
       each method in .ManualMethods
         fieldset
           legend {{t $.L .Label}}

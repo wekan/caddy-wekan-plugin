@@ -2468,5 +2468,9 @@
   "billing-method-swiss-qr": "Šwicarska QR-zličbowanka",
   "billing-field-street": "Dróha",
   "billing-field-building": "Čisło domu",
-  "billing-field-postcode": "Póstowe čisło"
+  "billing-field-postcode": "Póstowe čisło",
+  "billing-method-promptpay": "PromptPay (Thailandska)",
+  "billing-method-paynow": "PayNow (Singapur)",
+  "billing-field-promptpay-target": "Mobilne čisło, narodny ID abo ID e-móšnje",
+  "billing-field-proxy": "Mobilne čisło, UEN, FPS-ID abo e-mejl"
 }

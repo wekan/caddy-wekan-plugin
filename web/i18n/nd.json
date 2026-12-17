@@ -2468,5 +2468,9 @@
   "billing-method-swiss-qr": "I-invoyisi ye-QR yaseSwitzerland",
   "billing-field-street": "Umgwaqo",
   "billing-field-building": "Inombolo yesakhiwo",
-  "billing-field-postcode": "Ikhodi yeposi"
+  "billing-field-postcode": "Ikhodi yeposi",
+  "billing-method-promptpay": "I-PromptPay (iThailand)",
+  "billing-method-paynow": "I-PayNow (iSingapore)",
+  "billing-field-promptpay-target": "Inombolo yeselula, i-ID yesizwe kumbe i-ID ye-e-wallet",
+  "billing-field-proxy": "Inombolo yeselula, i-UEN, i-FPS ID kumbe i-imeyili"
 }

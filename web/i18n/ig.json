@@ -2468,5 +2468,9 @@
   "billing-method-swiss-qr": "Akwụkwọ ụgwọ QR Switzerland",
   "billing-field-street": "Okporo ụzọ",
   "billing-field-building": "Nọmba ụlọ",
-  "billing-field-postcode": "Koodu nzipu ozi"
+  "billing-field-postcode": "Koodu nzipu ozi",
+  "billing-method-promptpay": "Ịkwụ ụgwọ PromptPay (Thailand)",
+  "billing-method-paynow": "Ịkwụ ụgwọ PayNow (Singapore)",
+  "billing-field-promptpay-target": "Nọmba ekwentị, NIN ma ọ bụ ID obere akpa ego eletrọnịkị",
+  "billing-field-proxy": "Nọmba ekwentị, UEN, ID FPS ma ọ bụ email"
 }

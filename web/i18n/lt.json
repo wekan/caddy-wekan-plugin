@@ -2468,5 +2468,9 @@
   "billing-method-swiss-qr": "Šveicarijos QR sąskaita",
   "billing-field-street": "Gatvė",
   "billing-field-building": "Pastato numeris",
-  "billing-field-postcode": "Pašto kodas"
+  "billing-field-postcode": "Pašto kodas",
+  "billing-method-promptpay": "PromptPay (Tailandas)",
+  "billing-method-paynow": "PayNow (Singapūras)",
+  "billing-field-promptpay-target": "Mobiliojo telefono numeris, asmens kodas arba e. piniginės ID",
+  "billing-field-proxy": "Mobiliojo telefono numeris, UEN, FPS ID arba el. paštas"
 }

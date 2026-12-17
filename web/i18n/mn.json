@@ -2468,5 +2468,9 @@
   "billing-method-swiss-qr": "Швейцарийн QR нэхэмжлэх",
   "billing-field-street": "Гудамж",
   "billing-field-building": "Байрны дугаар",
-  "billing-field-postcode": "Шуудангийн код"
+  "billing-field-postcode": "Шуудангийн код",
+  "billing-method-promptpay": "PromptPay (Тайланд)",
+  "billing-method-paynow": "PayNow (Сингапур)",
+  "billing-field-promptpay-target": "Утасны дугаар, регистрийн дугаар эсвэл цахим түрийвчний ID",
+  "billing-field-proxy": "Утасны дугаар, UEN, FPS ID эсвэл имэйл"
 }

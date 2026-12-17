@@ -2468,5 +2468,9 @@
   "billing-method-swiss-qr": "سوِس QR-بِل",
   "billing-field-street": "سڑک",
   "billing-field-building": "عمارت نمبر",
-  "billing-field-postcode": "ڈاک کوڈ"
+  "billing-field-postcode": "ڈاک کوڈ",
+  "billing-method-promptpay": "PromptPay (تھائی لینڈ)",
+  "billing-method-paynow": "PayNow (سنگاپور)",
+  "billing-field-promptpay-target": "موبائل نمبر، قومی ID یا ای والٹ ID",
+  "billing-field-proxy": "موبائل نمبر، UEN، FPS ID یا ای میل"
 }

@@ -2468,5 +2468,9 @@
   "billing-method-swiss-qr": "スイス QR 請求書",
   "billing-field-street": "通り",
   "billing-field-building": "番地",
-  "billing-field-postcode": "郵便番号"
+  "billing-field-postcode": "郵便番号",
+  "billing-method-promptpay": "PromptPay（タイ）",
+  "billing-method-paynow": "PayNow（シンガポール）",
+  "billing-field-promptpay-target": "携帯電話番号、国民 ID または電子ウォレット ID",
+  "billing-field-proxy": "携帯電話番号、UEN、FPS ID またはメール"
 }

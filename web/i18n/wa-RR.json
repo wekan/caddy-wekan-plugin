@@ -2468,5 +2468,9 @@
   "billing-method-swiss-qr": "Swiss nga singilan nga QR",
   "billing-field-street": "Kalsada",
   "billing-field-building": "Numero han balay",
-  "billing-field-postcode": "Kodigo postal"
+  "billing-field-postcode": "Kodigo postal",
+  "billing-method-promptpay": "Pagbayad ha PromptPay (Thailand)",
+  "billing-method-paynow": "Pagbayad ha PayNow (Singapore)",
+  "billing-field-promptpay-target": "Numero han mobile, nasyonal nga ID o ID han e-pitaka",
+  "billing-field-proxy": "Numero han mobile, UEN, FPS ID o email"
 }

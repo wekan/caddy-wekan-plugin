@@ -2468,5 +2468,9 @@
   "billing-method-swiss-qr": "فاتورة QR السويسرية",
   "billing-field-street": "الشارع",
   "billing-field-building": "رقم المبنى",
-  "billing-field-postcode": "الرمز البريدي"
+  "billing-field-postcode": "الرمز البريدي",
+  "billing-method-promptpay": "PromptPay (تايلاند)",
+  "billing-method-paynow": "PayNow (سنغافورة)",
+  "billing-field-promptpay-target": "رقم الجوال أو الهوية الوطنية أو معرّف المحفظة الإلكترونية",
+  "billing-field-proxy": "رقم الجوال أو UEN أو معرّف FPS أو البريد الإلكتروني"
 }

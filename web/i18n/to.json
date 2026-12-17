@@ -2468,5 +2468,9 @@
   "billing-method-swiss-qr": "Tohi totongi QR ʻo Suisilani",
   "billing-field-street": "Hala",
   "billing-field-building": "Fika ʻo e fale",
-  "billing-field-postcode": "Kouti meili"
+  "billing-field-postcode": "Kouti meili",
+  "billing-method-promptpay": "Totongi ʻaki ʻa e PromptPay (Tailani)",
+  "billing-method-paynow": "Totongi ʻaki ʻa e PayNow (Singapoa)",
+  "billing-field-promptpay-target": "Fika telefoni toʻotoʻo, ID fakafonua pe ID kato paʻanga fakaʻelekitulōnika",
+  "billing-field-proxy": "Fika telefoni toʻotoʻo, UEN, ID FPS pe ʻimeili"
 }

@@ -2468,5 +2468,9 @@
   "billing-method-swiss-qr": "Ìwé-owó QR ti Switzerland",
   "billing-field-street": "Òpópónà",
   "billing-field-building": "Nọmba ilé",
-  "billing-field-postcode": "Kóòdù ìfìwéránṣẹ́"
+  "billing-field-postcode": "Kóòdù ìfìwéránṣẹ́",
+  "billing-method-promptpay": "Sanwó pẹ̀lú PromptPay (Tàílándì)",
+  "billing-method-paynow": "Sanwó pẹ̀lú PayNow (Singapọ̀)",
+  "billing-field-promptpay-target": "Nọmba fóònù, ID orílẹ̀-èdè tàbí ID àpamọ́wọ́ oní-nọ́ńbà",
+  "billing-field-proxy": "Nọmba fóònù, UEN, ID FPS tàbí ímeèlì"
 }

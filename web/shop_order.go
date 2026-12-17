@@ -134,7 +134,7 @@ func shopReference(year int, number int64, kind string) string {
 var shopPixKey = regexp.MustCompile(`^[!-~]{1,77}$`)
 var shopPixIDChars = regexp.MustCompile(`[^a-zA-Z0-9*]`)
 
-func shopPixASCII(value string, limit int) string {
+func shopEMVASCII(value string, limit int) string {
 	var result strings.Builder
 	for _, r := range norm.NFD.String(value) {
 		if r >= 32 && r <= 126 {
@@ -150,21 +150,28 @@ func shopPixASCII(value string, limit int) string {
 // Static Pix BR Code, matching WeKan's paymentCodes.js.
 func shopPixPayload(method bson.M, amount, id string) string {
 	key := strings.TrimSpace(strOf(method["key"]))
-	name := shopPixASCII(strOf(method["name"]), 25)
-	city := shopPixASCII(strOf(method["city"]), 15)
+	name := shopEMVASCII(strOf(method["name"]), 25)
+	city := shopEMVASCII(strOf(method["city"]), 15)
 	if !shopPixKey.MatchString(key) || strings.TrimSpace(name) == "" || strings.TrimSpace(city) == "" {
 		return ""
 	}
-	tx := shopPixIDChars.ReplaceAllString(shopPixASCII(id, 25), "")
+	tx := shopPixIDChars.ReplaceAllString(shopEMVASCII(id, 25), "")
 	if tx == "" {
 		tx = "***"
 	}
-	field := func(tag, value string) string { return fmt.Sprintf("%s%02d%s", tag, len(value), value) }
-	body := "000201" + field("26", "0014br.gov.bcb.pix"+field("01", key)) + "520400005303986"
+	body := "000201" + shopEMVField("26", "0014br.gov.bcb.pix"+shopEMVField("01", key)) + "520400005303986"
 	if amount != "" {
-		body += field("54", amount)
+		body += shopEMVField("54", amount)
 	}
-	body += "5802BR" + field("59", name) + field("60", city) + field("62", field("05", tx)) + "6304"
+	body += "5802BR" + shopEMVField("59", name) + shopEMVField("60", city) + shopEMVField("62", shopEMVField("05", tx)) + "6304"
+	return shopEMVCRC(body)
+}
+
+func shopEMVField(tag, value string) string {
+	return fmt.Sprintf("%s%02d%s", tag, len(value), value)
+}
+
+func shopEMVCRC(body string) string {
 	crc := uint16(0xffff)
 	for _, b := range []byte(body) {
 		crc ^= uint16(b) << 8
@@ -177,6 +184,71 @@ func shopPixPayload(method bson.M, amount, id string) string {
 		}
 	}
 	return fmt.Sprintf("%s%04X", body, crc)
+}
+
+var shopThaiTarget = regexp.MustCompile(`^[+]?[0-9 ()-]+$`)
+var shopSingaporePhone = regexp.MustCompile(`^([+]?65[0-9]{8}|[89][0-9]{7})$`)
+var shopUEN = regexp.MustCompile(`^[0-9a-zA-Z]{9,10}$`)
+
+func shopPromptPay(target, amount string) string {
+	if !shopThaiTarget.MatchString(target) {
+		return ""
+	}
+	digits := strings.NewReplacer("+", "", " ", "", "-", "", "(", "", ")", "").Replace(target)
+	tag := "01"
+	switch len(digits) {
+	case 15:
+		tag = "03"
+	case 13:
+		tag = "02"
+	default:
+		digits = strings.TrimPrefix(strings.TrimPrefix(digits, "66"), "0")
+		if len(digits) != 9 {
+			return ""
+		}
+		digits = "0066" + digits
+	}
+	account := "0016A000000677010111" + shopEMVField(tag, digits)
+	return shopEMVCRC("000201010212" + shopEMVField("29", account) + "5303764" + shopEMVField("54", amount) + "5802TH6304")
+}
+
+func shopPayNow(proxy, name, amount, id string) string {
+	proxy = strings.ReplaceAll(proxy, " ", "")
+	kind := "2"
+	if shopSingaporePhone.MatchString(proxy) {
+		kind = "0"
+		proxy = "+65" + proxy[len(proxy)-8:]
+	} else if shopUEN.MatchString(proxy) {
+		proxy = strings.ToUpper(proxy)
+	} else {
+		return ""
+	}
+	name = shopEMVASCII(name, 25)
+	if strings.TrimSpace(name) == "" {
+		return ""
+	}
+	account := "0009SG.PAYNOW0101" + kind + shopEMVField("02", proxy) + "03010"
+	body := "000201010212" + shopEMVField("26", account) + "520400005303702" + shopEMVField("54", amount) + "5802SG" + shopEMVField("59", name) + "6009Singapore"
+	if id != "" {
+		body += shopEMVField("62", shopEMVField("01", shopEMVASCII(id, 25)))
+	}
+	return shopEMVCRC(body + "6304")
+}
+
+func shopRegionalPayment(settings bson.M, currency, amount, id string) (shopInstructions, string) {
+	var info shopInstructions
+	var payload string
+	switch currency {
+	case "THB":
+		_, method := shopMethod(shopPaymentMethods(settings), "promptpay")
+		info = shopInstructions{msg("billing-method-promptpay"), "", strOf(method["target"])}
+		payload = shopPromptPay(info.Details, amount)
+	case "SGD":
+		_, method := shopMethod(shopPaymentMethods(settings), "paynow")
+		info = shopInstructions{msg("billing-method-paynow"), strOf(method["name"]), strOf(method["proxy"])}
+		payload = shopPayNow(info.Details, info.Name, amount, id)
+	}
+	return info, payload
 }
 
 var shopUPIAddress = regexp.MustCompile(`^[A-Za-z0-9._-]{2,256}@[A-Za-z][A-Za-z0-9.-]{1,63}$`)
@@ -519,6 +591,10 @@ func shopManualInstructions(settings bson.M, lang, currency string) []shopInstru
 	if shopSwissCreditor(swiss, currency) != nil {
 		instructions = append(instructions, shopInstructions{tr(lang, msg("billing-method-swiss-qr")), strOf(swiss["name"]), normalizeShopBankCode(strOf(swiss["iban"]))})
 	}
+	if info, payload := shopRegionalPayment(settings, currency, "1.00", ""); payload != "" {
+		info.Label = tr(lang, info.Label)
+		instructions = append(instructions, info)
+	}
 	return instructions
 }
 
@@ -594,7 +670,8 @@ type shopReceipt struct {
 	IssuerContact                                                              map[string]string
 	FinnishCode                                                                string
 	SwissReference                                                             string
-	SwissImage, FinnishImage, PixImage, SwishImage, SEPAImage                  template.URL
+	RegionalLabel                                                              string
+	RegionalImage, SwissImage, FinnishImage, PixImage, SwishImage, SEPAImage   template.URL
 	Total, Reference, Payment, PayPal, UPI                                     string
 	PaymentLabel, Issuer, IssuerBusinessID, IssuerVATID, IssuerAddress, Footer string
 	Net, VAT                                                                   string
@@ -649,7 +726,7 @@ func (s *Server) showShopReceipt(w http.ResponseWriter, r *http.Request, shop *B
 			"PaymentImage": shopPaymentImage(receipt.Payment), "PayPalImage": shopPaymentImage(receipt.PayPal),
 			"Title": shop.Title, "User": u, "Total": receipt.Total, "Payment": receipt.Payment, "PaymentLabel": receipt.PaymentLabel, "ReverseCharge": receipt.ReverseCharge, "TaxNet": receipt.Net, "TaxVAT": receipt.VAT,
 			"Terms": receipt.Terms, "IssuerContact": receipt.IssuerContact, "Issuer": receipt.Issuer, "IssuerBusinessID": receipt.IssuerBusinessID, "IssuerVATID": receipt.IssuerVATID, "IssuerAddress": receipt.IssuerAddress, "Footer": receipt.Footer, "Reference": receipt.Reference, "Instructions": receipt.Instructions, "PayPal": receipt.PayPal,
-			"UPI": upi, "UPIImage": shopPaymentImage(string(upi)), "SwissReference": receipt.SwissReference, "SwissImage": receipt.SwissImage, "FinnishCode": receipt.FinnishCode, "FinnishImage": receipt.FinnishImage, "PixImage": receipt.PixImage, "SwishImage": receipt.SwishImage, "SEPAImage": receipt.SEPAImage, "Message": message, "Shop": shopLocation(shop, "", ""),
+			"UPI": upi, "UPIImage": shopPaymentImage(string(upi)), "SwissReference": receipt.SwissReference, "SwissImage": receipt.SwissImage, "FinnishCode": receipt.FinnishCode, "FinnishImage": receipt.FinnishImage, "RegionalLabel": receipt.RegionalLabel, "RegionalImage": receipt.RegionalImage, "PixImage": receipt.PixImage, "SwishImage": receipt.SwishImage, "SEPAImage": receipt.SEPAImage, "Message": message, "Shop": shopLocation(shop, "", ""),
 		})
 		return
 	}
@@ -861,6 +938,10 @@ func (s *Server) saveShopOrder(w http.ResponseWriter, r *http.Request, shop *Boa
 	if qrr != "" {
 		receipt.SwissReference = qrr
 		card.Description += "QRR: " + receipt.SwissReference + "\n"
+	}
+	if info, payload := shopRegionalPayment(settings, currency, amount, id); amount != "0.00" && payload != "" {
+		receipt.RegionalLabel = tr(lang, info.Label)
+		receipt.RegionalImage = shopPaymentImage(payload)
 	}
 	receipt.SEPAImage = shopPaymentImage(sepaPayload)
 	receipt.Reference = reference

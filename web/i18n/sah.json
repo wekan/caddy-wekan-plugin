@@ -2468,5 +2468,9 @@
   "billing-method-swiss-qr": "Швейцария QR-счуота",
   "billing-field-street": "Уулусса",
   "billing-field-building": "Дьиэ нүөмэрэ",
-  "billing-field-postcode": "Почта индиэксэ"
+  "billing-field-postcode": "Почта индиэксэ",
+  "billing-method-promptpay": "PromptPay (Таиланд)",
+  "billing-method-paynow": "PayNow (Сингапур)",
+  "billing-field-promptpay-target": "Төлөпүөн нүөмэрэ, национальнай ID эбэтэр электроннай кошелёк ID",
+  "billing-field-proxy": "Төлөпүөн нүөмэрэ, UEN, FPS ID эбэтэр электроннай почта"
 }

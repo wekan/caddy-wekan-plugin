@@ -2471,5 +2471,9 @@
   "billing-method-swiss-qr": "Schweiz QR DIlmeH ghItlh",
   "billing-field-street": "taw",
   "billing-field-building": "qach mI'",
-  "billing-field-postcode": "QIn Daq mI'"
+  "billing-field-postcode": "QIn Daq mI'",
+  "billing-method-promptpay": "PromptPay DIl (Tay'lan Sep)",
+  "billing-method-paynow": "PayNow DIl (Sing'pur Sep)",
+  "billing-field-promptpay-target": "ghogh HablI' mI', Sep ID pagh Huch buq' ID",
+  "billing-field-proxy": "ghogh HablI' mI', UEN, FPS ID pagh QIn"
 }

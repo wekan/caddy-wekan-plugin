@@ -2468,5 +2468,9 @@
   "billing-method-swiss-qr": "Ratio QR Helvetica",
   "billing-field-street": "Via",
   "billing-field-building": "Numerus aedificii",
-  "billing-field-postcode": "Codex postalis"
+  "billing-field-postcode": "Codex postalis",
+  "billing-method-promptpay": "PromptPay (Thailandia)",
+  "billing-method-paynow": "PayNow (Singapura)",
+  "billing-field-promptpay-target": "Numerus telephonicus, ID nationalis vel ID crumenae electronicae",
+  "billing-field-proxy": "Numerus telephonicus, UEN, ID FPS vel inscriptio electronica"
 }

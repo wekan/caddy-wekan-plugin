@@ -2468,5 +2468,9 @@
   "billing-method-swiss-qr": "Fatûreya QR ya Swîsrî",
   "billing-field-street": "Kolan",
   "billing-field-building": "Hejmara avahiyê",
-  "billing-field-postcode": "Koda posteyê"
+  "billing-field-postcode": "Koda posteyê",
+  "billing-method-promptpay": "PromptPay (Tayland)",
+  "billing-method-paynow": "PayNow (Sîngapûr)",
+  "billing-field-promptpay-target": "Hejmara mobîl, nasnameya neteweyî an ID ya berîka elektronîk",
+  "billing-field-proxy": "Hejmara mobîl, UEN, ID ya FPS an e-name"
 }

@@ -2468,5 +2468,9 @@
   "billing-method-swiss-qr": "Ivola ni kerekere ivoli QR ni Suisadi",
   "billing-field-street": "Gaunisala",
   "billing-field-building": "Naba ni vale",
-  "billing-field-postcode": "Kodi ni meli"
+  "billing-field-postcode": "Kodi ni meli",
+  "billing-method-promptpay": "Saumi ena PromptPay (Tailadi)",
+  "billing-method-paynow": "Saumi ena PayNow (Siqapoa)",
+  "billing-field-promptpay-target": "Naba ni talevoni, ID vakamatanitu se ID ni kato ni ilavo vakalivaliva",
+  "billing-field-proxy": "Naba ni talevoni, UEN, ID ni FPS se imeli"
 }

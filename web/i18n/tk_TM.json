@@ -2468,5 +2468,9 @@
   "billing-method-swiss-qr": "Şweýsariýanyň QR hasaby",
   "billing-field-street": "Köçe",
   "billing-field-building": "Jaýyň belgisi",
-  "billing-field-postcode": "Poçta indeksi"
+  "billing-field-postcode": "Poçta indeksi",
+  "billing-method-promptpay": "PromptPay bilen töleg (Tailand)",
+  "billing-method-paynow": "PayNow bilen töleg (Singapur)",
+  "billing-field-promptpay-target": "Mobil belgisi, milli ID ýa-da e-gapjyk ID",
+  "billing-field-proxy": "Mobil belgisi, UEN, FPS ID ýa-da e-poçta"
 }

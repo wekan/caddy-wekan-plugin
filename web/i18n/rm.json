@@ -2468,5 +2468,9 @@
   "billing-method-swiss-qr": "Quint QR svizzer",
   "billing-field-street": "Via",
   "billing-field-building": "Numer da chasa",
-  "billing-field-postcode": "Numer postal"
+  "billing-field-postcode": "Numer postal",
+  "billing-method-promptpay": "PromptPay (Tailanda)",
+  "billing-method-paynow": "PayNow (Singapur)",
+  "billing-field-promptpay-target": "Numer da telefonin, ID naziunal u ID dal portafegl electronic",
+  "billing-field-proxy": "Numer da telefonin, UEN, ID FPS u e-mail"
 }

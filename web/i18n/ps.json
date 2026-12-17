@@ -2468,5 +2468,9 @@
   "billing-method-swiss-qr": "د سویس QR بل",
   "billing-field-street": "کوڅه",
   "billing-field-building": "د ودانۍ شمېره",
-  "billing-field-postcode": "پوستي کوډ"
+  "billing-field-postcode": "پوستي کوډ",
+  "billing-method-promptpay": "PromptPay (تایلنډ)",
+  "billing-method-paynow": "PayNow (سنګاپور)",
+  "billing-field-promptpay-target": "د موبایل شمېره، ملي پېژند یا د برېښنايي بټوې ID",
+  "billing-field-proxy": "د موبایل شمېره، UEN، د FPS ID یا برېښنالیک"
 }

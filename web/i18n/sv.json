@@ -2468,5 +2468,9 @@
   "billing-method-swiss-qr": "Schweizisk QR-faktura",
   "billing-field-street": "Gata",
   "billing-field-building": "Husnummer",
-  "billing-field-postcode": "Postnummer"
+  "billing-field-postcode": "Postnummer",
+  "billing-method-promptpay": "PromptPay-betalning (Thailand)",
+  "billing-method-paynow": "PayNow-betalning (Singapore)",
+  "billing-field-promptpay-target": "Mobilnummer, personnummer eller e-plånboks-ID",
+  "billing-field-proxy": "Mobilnummer, UEN, FPS-ID eller e-post"
 }

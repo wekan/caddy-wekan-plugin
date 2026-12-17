@@ -2468,5 +2468,9 @@
   "billing-method-swiss-qr": "Inivoyisi ya QR ya Switzerland",
   "billing-field-street": "Xitarata",
   "billing-field-building": "Nomboro ya muako",
-  "billing-field-postcode": "Khodi ya poso"
+  "billing-field-postcode": "Khodi ya poso",
+  "billing-method-promptpay": "Ntsengo hi PromptPay (Thailand)",
+  "billing-method-paynow": "Ntsengo hi PayNow (Singapore)",
+  "billing-field-promptpay-target": "Nomboro ya selfoni, ID ya rixaka kumbe ID ya sikhwama xa elektroniki",
+  "billing-field-proxy": "Nomboro ya selfoni, UEN, ID ya FPS kumbe imeyili"
 }

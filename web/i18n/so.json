@@ -2468,5 +2468,9 @@
   "billing-method-swiss-qr": "Biilka QR ee Swiss",
   "billing-field-street": "Waddo",
   "billing-field-building": "Lambarka dhismaha",
-  "billing-field-postcode": "Koodhka boostada"
+  "billing-field-postcode": "Koodhka boostada",
+  "billing-method-promptpay": "PromptPay (Tayland)",
+  "billing-method-paynow": "PayNow (Singabuur)",
+  "billing-field-promptpay-target": "Lambarka mobilka, aqoonsiga qaranka ama ID-ga boorsada elektaroonigga ah",
+  "billing-field-proxy": "Lambarka mobilka, UEN, ID-ga FPS ama iimaylka"
 }

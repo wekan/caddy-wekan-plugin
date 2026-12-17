@@ -2468,5 +2468,9 @@
   "billing-method-swiss-qr": "Suwisi QR jatebɔsɛbɛn",
   "billing-field-street": "Sira",
   "billing-field-building": "So nimɔrɔ",
-  "billing-field-postcode": "Posi kode"
+  "billing-field-postcode": "Posi kode",
+  "billing-method-promptpay": "PromptPay (Tayilandi)",
+  "billing-method-paynow": "PayNow (Sengapuri)",
+  "billing-field-promptpay-target": "Telefɔni nimɔrɔ, jamana ID walima e-wari bɔrɔ ID",
+  "billing-field-proxy": "Telefɔni nimɔrɔ, UEN, FPS ID walima imeli"
 }

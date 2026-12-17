@@ -2468,5 +2468,9 @@
   "billing-method-swiss-qr": "Suiza QR factura",
   "billing-field-street": "Kaya",
   "billing-field-building": "Uta jakhu",
-  "billing-field-postcode": "Correo chimpu"
+  "billing-field-postcode": "Correo chimpu",
+  "billing-method-promptpay": "PromptPay (Tailandia)",
+  "billing-method-paynow": "PayNow (Singapur)",
+  "billing-field-promptpay-target": "Celular jakhu, suyu ID jan ukax e-wayaqa ID",
+  "billing-field-proxy": "Celular jakhu, UEN, FPS ID jan ukax correo"
 }

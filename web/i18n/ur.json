@@ -2468,5 +2468,9 @@
   "billing-method-swiss-qr": "سوئس QR بل",
   "billing-field-street": "گلی",
   "billing-field-building": "عمارت نمبر",
-  "billing-field-postcode": "پوسٹل کوڈ"
+  "billing-field-postcode": "پوسٹل کوڈ",
+  "billing-method-promptpay": "PromptPay سے ادائیگی (تھائی لینڈ)",
+  "billing-method-paynow": "PayNow سے ادائیگی (سنگاپور)",
+  "billing-field-promptpay-target": "موبائل نمبر، قومی شناختی نمبر یا ای والیٹ ID",
+  "billing-field-proxy": "موبائل نمبر، UEN، FPS ID یا ای میل"
 }

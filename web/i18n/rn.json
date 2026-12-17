@@ -2468,5 +2468,9 @@
   "billing-method-swiss-qr": "Inyemezabuguzi QR yo mu Busuwisi",
   "billing-field-street": "Ibarabara",
   "billing-field-building": "Inomero y'inzu",
-  "billing-field-postcode": "Kode y'iposita"
+  "billing-field-postcode": "Kode y'iposita",
+  "billing-method-promptpay": "Kuriha na PromptPay (Tayilandi)",
+  "billing-method-paynow": "Kuriha na PayNow (Singapuru)",
+  "billing-field-promptpay-target": "Inomero ya terefone, indangamuntu canke ID y'agasakoshi k'ikoranabuhanga",
+  "billing-field-proxy": "Inomero ya terefone, UEN, ID ya FPS canke imeyili"
 }

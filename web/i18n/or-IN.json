@@ -2408,5 +2408,9 @@
   "billing-method-swiss-qr": "ସ୍ୱିସ QR-ବିଲ",
   "billing-field-street": "ରାସ୍ତା",
   "billing-field-building": "ଭବନ ସଂଖ୍ୟା",
-  "billing-field-postcode": "ପିନ କୋଡ"
+  "billing-field-postcode": "ପିନ କୋଡ",
+  "billing-method-promptpay": "PromptPay (ଥାଇଲାଣ୍ଡ)",
+  "billing-method-paynow": "PayNow (ସିଙ୍ଗାପୁର)",
+  "billing-field-promptpay-target": "ମୋବାଇଲ ନମ୍ବର, ଜାତୀୟ ID କିମ୍ବା ଇ-ୱାଲେଟ ID",
+  "billing-field-proxy": "ମୋବାଇଲ ନମ୍ବର, UEN, FPS ID କିମ୍ବା ଇମେଲ"
 }

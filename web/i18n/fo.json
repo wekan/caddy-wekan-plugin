@@ -2468,5 +2468,9 @@
   "billing-method-swiss-qr": "Svissisk QR-rokning",
   "billing-field-street": "Gøta",
   "billing-field-building": "Húsnummar",
-  "billing-field-postcode": "Postnummar"
+  "billing-field-postcode": "Postnummar",
+  "billing-method-promptpay": "PromptPay (Teiland)",
+  "billing-method-paynow": "PayNow (Singapor)",
+  "billing-field-promptpay-target": "Fartelefonnummar, persónstal ella ID á talgildum pengapungi",
+  "billing-field-proxy": "Fartelefonnummar, UEN, FPS-ID ella teldupostur"
 }

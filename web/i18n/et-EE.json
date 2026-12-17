@@ -2468,5 +2468,9 @@
   "billing-method-swiss-qr": "Šveitsi QR-arve",
   "billing-field-street": "Tänav",
   "billing-field-building": "Majanumber",
-  "billing-field-postcode": "Postiindeks"
+  "billing-field-postcode": "Postiindeks",
+  "billing-method-promptpay": "PromptPay (Tai)",
+  "billing-method-paynow": "PayNow (Singapur)",
+  "billing-field-promptpay-target": "Mobiilinumber, isikukood või e-rahakoti ID",
+  "billing-field-proxy": "Mobiilinumber, UEN, FPS ID või e-post"
 }

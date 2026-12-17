@@ -2384,5 +2384,9 @@
   "billing-method-swiss-qr": "スイス QR せいきゅうしょ",
   "billing-field-street": "とおり",
   "billing-field-building": "ばんち",
-  "billing-field-postcode": "ゆうびん ばんごう"
+  "billing-field-postcode": "ゆうびん ばんごう",
+  "billing-method-promptpay": "PromptPay（タイ）",
+  "billing-method-paynow": "PayNow（シンガポール）",
+  "billing-field-promptpay-target": "けいたい ばんごう、こくみん ID または でんし ウォレット ID",
+  "billing-field-proxy": "けいたい ばんごう、UEN、FPS ID または メール"
 }

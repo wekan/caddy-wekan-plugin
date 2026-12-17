@@ -2468,5 +2468,9 @@
   "billing-method-swiss-qr": "Suiza QR kuatia",
   "billing-field-street": "Tape",
   "billing-field-building": "Óga papapy",
-  "billing-field-postcode": "Correo papapy"
+  "billing-field-postcode": "Correo papapy",
+  "billing-method-promptpay": "Jehepyme'ẽ PromptPay-pe (Tailandia)",
+  "billing-method-paynow": "Jehepyme'ẽ PayNow-pe (Singapur)",
+  "billing-field-promptpay-target": "Pumbyry papapy, tetã ID térã e-viru ryru ID",
+  "billing-field-proxy": "Pumbyry papapy, UEN, FPS ID térã ñanduti veve"
 }

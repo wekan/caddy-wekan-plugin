@@ -2468,5 +2468,9 @@
   "billing-method-swiss-qr": "Fakti QR Swis",
   "billing-field-street": "Ri",
   "billing-field-building": "Nimewo kay",
-  "billing-field-postcode": "Kòd postal"
+  "billing-field-postcode": "Kòd postal",
+  "billing-method-promptpay": "PromptPay (Tayilann)",
+  "billing-method-paynow": "PayNow (Singapou)",
+  "billing-field-promptpay-target": "Nimewo mobil, ID nasyonal oswa ID bous elektwonik",
+  "billing-field-proxy": "Nimewo mobil, UEN, ID FPS oswa imèl"
 }

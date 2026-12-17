@@ -2468,5 +2468,9 @@
   "billing-method-swiss-qr": "瑞士 QR 账单",
   "billing-field-street": "街道",
   "billing-field-building": "门牌号",
-  "billing-field-postcode": "邮政编码"
+  "billing-field-postcode": "邮政编码",
+  "billing-method-promptpay": "PromptPay（泰国）",
+  "billing-method-paynow": "PayNow（新加坡）",
+  "billing-field-promptpay-target": "手机号码、身份证号或电子钱包 ID",
+  "billing-field-proxy": "手机号码、UEN、FPS ID 或电子邮件"
 }

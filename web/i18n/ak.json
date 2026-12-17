@@ -2468,5 +2468,9 @@
   "billing-method-swiss-qr": "Swiss QR ka krataa",
   "billing-field-street": "Abɔnten",
   "billing-field-building": "Dan nɔma",
-  "billing-field-postcode": "Post kood"
+  "billing-field-postcode": "Post kood",
+  "billing-method-promptpay": "PromptPay sika tua (Thailand)",
+  "billing-method-paynow": "PayNow sika tua (Singapore)",
+  "billing-field-promptpay-target": "Fon nɔma, ɔman ID anaa e-kotokuo ID",
+  "billing-field-proxy": "Fon nɔma, UEN, FPS ID anaa email"
 }

@@ -2468,5 +2468,9 @@
   "billing-method-swiss-qr": "Շվեյցարական QR հաշիվ",
   "billing-field-street": "Փողոց",
   "billing-field-building": "Շենքի համար",
-  "billing-field-postcode": "Փոստային ինդեքս"
+  "billing-field-postcode": "Փոստային ինդեքս",
+  "billing-method-promptpay": "PromptPay (Թաիլանդ)",
+  "billing-method-paynow": "PayNow (Սինգապուր)",
+  "billing-field-promptpay-target": "Բջջային համար, ազգային ID կամ էլ. դրամապանակի ID",
+  "billing-field-proxy": "Բջջային համար, UEN, FPS ID կամ էլ. փոստ"
 }

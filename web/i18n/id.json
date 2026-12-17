@@ -2468,5 +2468,9 @@
   "billing-method-swiss-qr": "Tagihan QR Swiss",
   "billing-field-street": "Jalan",
   "billing-field-building": "Nomor bangunan",
-  "billing-field-postcode": "Kode pos"
+  "billing-field-postcode": "Kode pos",
+  "billing-method-promptpay": "Pembayaran PromptPay (Thailand)",
+  "billing-method-paynow": "Pembayaran PayNow (Singapura)",
+  "billing-field-promptpay-target": "Nomor ponsel, ID nasional, atau ID dompet elektronik",
+  "billing-field-proxy": "Nomor ponsel, UEN, ID FPS, atau email"
 }

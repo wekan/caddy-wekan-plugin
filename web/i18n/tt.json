@@ -2468,5 +2468,9 @@
   "billing-method-swiss-qr": "Швейцария QR-хисабы",
   "billing-field-street": "Урам",
   "billing-field-building": "Йорт номеры",
-  "billing-field-postcode": "Почта индексы"
+  "billing-field-postcode": "Почта индексы",
+  "billing-method-promptpay": "PromptPay белән түләү (Таиланд)",
+  "billing-method-paynow": "PayNow белән түләү (Сингапур)",
+  "billing-field-promptpay-target": "Мобиль номер, милли ID яки электрон янчык ID",
+  "billing-field-proxy": "Мобиль номер, UEN, FPS ID яки эл. почта"
 }

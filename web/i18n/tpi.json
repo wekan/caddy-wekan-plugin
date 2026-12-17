@@ -2468,5 +2468,9 @@
   "billing-method-swiss-qr": "QR bil bilong Swis",
   "billing-field-street": "Rot",
   "billing-field-building": "Namba bilong haus",
-  "billing-field-postcode": "Kod bilong pos"
+  "billing-field-postcode": "Kod bilong pos",
+  "billing-method-promptpay": "Pei long PromptPay (Tailan)",
+  "billing-method-paynow": "Pei long PayNow (Singapo)",
+  "billing-field-promptpay-target": "Namba bilong mobail, nesenel ID o ID bilong e-paus",
+  "billing-field-proxy": "Namba bilong mobail, UEN, FPS ID o imel"
 }

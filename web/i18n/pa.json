@@ -2468,5 +2468,9 @@
   "billing-method-swiss-qr": "ਸਵਿਸ QR-ਬਿੱਲ",
   "billing-field-street": "ਗਲੀ",
   "billing-field-building": "ਇਮਾਰਤ ਨੰਬਰ",
-  "billing-field-postcode": "ਡਾਕ ਕੋਡ"
+  "billing-field-postcode": "ਡਾਕ ਕੋਡ",
+  "billing-method-promptpay": "PromptPay (ਥਾਈਲੈਂਡ)",
+  "billing-method-paynow": "PayNow (ਸਿੰਗਾਪੁਰ)",
+  "billing-field-promptpay-target": "ਮੋਬਾਈਲ ਨੰਬਰ, ਰਾਸ਼ਟਰੀ ID ਜਾਂ ਈ-ਵਾਲਿਟ ID",
+  "billing-field-proxy": "ਮੋਬਾਈਲ ਨੰਬਰ, UEN, FPS ID ਜਾਂ ਈਮੇਲ"
 }

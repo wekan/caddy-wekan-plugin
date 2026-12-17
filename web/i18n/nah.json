@@ -2468,5 +2468,9 @@
   "billing-method-swiss-qr": "Tlaxtlahuilamatl QR Suiza",
   "billing-field-street": "Ohtli",
   "billing-field-building": "Itlapohual calli",
-  "billing-field-postcode": "Tlapohualli correo"
+  "billing-field-postcode": "Tlapohualli correo",
+  "billing-method-promptpay": "PromptPay (Tailandia)",
+  "billing-method-paynow": "PayNow (Singapur)",
+  "billing-field-promptpay-target": "Tlapohualli tepoztlatolli, ID altepetl noso ID tomincuetlaxtli",
+  "billing-field-proxy": "Tlapohualli tepoztlatolli, UEN, ID FPS noso amatlahcuilolli"
 }

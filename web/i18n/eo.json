@@ -2468,5 +2468,9 @@
   "billing-method-swiss-qr": "Svisa QR-fakturo",
   "billing-field-street": "Strato",
   "billing-field-building": "Domnumero",
-  "billing-field-postcode": "Poŝtkodo"
+  "billing-field-postcode": "Poŝtkodo",
+  "billing-method-promptpay": "PromptPay-pago (Tajlando)",
+  "billing-method-paynow": "PayNow-pago (Singapuro)",
+  "billing-field-promptpay-target": "Poŝtelefona numero, nacia ID aŭ ID de e-monujo",
+  "billing-field-proxy": "Poŝtelefona numero, UEN, FPS-ID aŭ retpoŝto"
 }

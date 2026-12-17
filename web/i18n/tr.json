@@ -2468,5 +2468,9 @@
   "billing-method-swiss-qr": "İsviçre QR faturası",
   "billing-field-street": "Sokak",
   "billing-field-building": "Bina numarası",
-  "billing-field-postcode": "Posta kodu"
+  "billing-field-postcode": "Posta kodu",
+  "billing-method-promptpay": "PromptPay ile ödeme (Tayland)",
+  "billing-method-paynow": "PayNow ile ödeme (Singapur)",
+  "billing-field-promptpay-target": "Cep telefonu, kimlik numarası veya e-cüzdan kimliği",
+  "billing-field-proxy": "Cep telefonu, UEN, FPS kimliği veya e-posta"
 }

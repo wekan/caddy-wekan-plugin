@@ -2468,5 +2468,9 @@
   "billing-method-swiss-qr": "Švecarijan QR-sčot",
   "billing-field-street": "Uulič",
   "billing-field-building": "Pertin nomer",
-  "billing-field-postcode": "Počtindeks"
+  "billing-field-postcode": "Počtindeks",
+  "billing-method-promptpay": "Maks PromptPayal (Tailand)",
+  "billing-method-paynow": "Maks PayNowal (Singapur)",
+  "billing-field-promptpay-target": "Mobiil'nomer, rahvahine ID vai e-kukaron ID",
+  "billing-field-proxy": "Mobiil'nomer, UEN, FPS ID vai e-počt"
 }

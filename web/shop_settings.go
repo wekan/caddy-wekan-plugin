@@ -154,6 +154,10 @@ func (s *Server) shopSettingsPage(w http.ResponseWriter, r *http.Request, u *Use
 			"Enabled": index < 0 || asM(shopPaymentMethods(settings)[index])["enabled"] != false,
 			"Name":    strOf(stored["name"]), "OtherLabel": strOf(stored["label"]), "Details": strOf(stored["details"])})
 	}
+	promptIndex, prompt := shopEditableMethod(shopPaymentMethods(settings), "promptpay")
+	promptEnabled := promptIndex < 0 || asM(shopPaymentMethods(settings)[promptIndex])["enabled"] != false
+	payNowIndex, payNow := shopEditableMethod(shopPaymentMethods(settings), "paynow")
+	payNowEnabled := payNowIndex < 0 || asM(shopPaymentMethods(settings)[payNowIndex])["enabled"] != false
 	pixIndex, pix := shopEditableMethod(shopPaymentMethods(settings), "pix")
 	pixEnabled := pixIndex < 0 || asM(shopPaymentMethods(settings)[pixIndex])["enabled"] != false
 	swissIndex, swiss := shopEditableMethod(shopPaymentMethods(settings), "swiss-qr")
@@ -488,6 +492,56 @@ func (s *Server) shopSettingsPage(w http.ResponseWriter, r *http.Request, u *Use
 			}
 			set["shopSettings.paymentMethods"] = methods
 		}
+		for _, option := range []struct {
+			kind, field, key string
+			enabled          bool
+		}{
+			{"promptpay", "promptpayTarget", "target", promptEnabled},
+			{"paynow", "paynowProxy", "proxy", payNowEnabled},
+		} {
+			if !r.PostForm.Has(option.field) {
+				continue
+			}
+			enabled := option.enabled
+			value, valid := shopContactField(r.PostForm.Get(option.field), 32, false)
+			method := bson.M{"type": option.kind, option.key: value}
+			remove := value == ""
+			if option.kind == "paynow" {
+				name, ok := shopContactField(r.PostForm.Get("paynowName"), 25, false)
+				method["name"] = name
+				remove = remove && name == ""
+				valid = valid && ok && (remove || shopPayNow(value, name, "1.00", "") != "")
+			} else {
+				valid = valid && (remove || shopPromptPay(value, "1.00") != "")
+			}
+			if !valid {
+				http.Error(w, "Invalid Shop payment details", http.StatusBadRequest)
+				return
+			}
+			methods, updated := set["shopSettings.paymentMethods"].(bson.A)
+			if !updated {
+				methods = slices.Clone(shopPaymentMethods(settings))
+			}
+			index, _ := shopEditableMethod(methods, option.kind)
+			if r.PostForm.Has(option.kind + "EnabledPresent") {
+				enabled = r.PostForm.Get(option.kind+"Enabled") == "1"
+			}
+			switch {
+			case remove && index >= 0:
+				methods = slices.Delete(methods, index, index+1)
+			case !remove && index >= 0:
+				entry := asM(methods[index])
+				entry["method"], entry["enabled"] = method, enabled
+				methods[index] = entry
+			case !remove:
+				if len(methods) >= 20 {
+					http.Error(w, "Too many Shop payment methods", http.StatusBadRequest)
+					return
+				}
+				methods = append(methods, bson.M{"id": randomID(), "enabled": enabled, "method": method})
+			}
+			set["shopSettings.paymentMethods"] = methods
+		}
 		if r.PostForm.Has("pixKey") {
 			name, valid := shopContactField(r.PostForm.Get("pixName"), 25, false)
 			city, validCity := shopContactField(r.PostForm.Get("pixCity"), 15, false)
@@ -706,6 +760,7 @@ func (s *Server) shopSettingsPage(w http.ResponseWriter, r *http.Request, u *Use
 		"ManualMethods":     manual,
 		"FiBankName":        strOf(fiBank["name"]), "FiBankIBAN": strOf(fiBank["iban"]), "FiBankBIC": strOf(fiBank["bic"]), "FiBankEnabled": fiBankEnabled,
 		"SEPAName": strOf(sepa["name"]), "SEPAIBAN": strOf(sepa["iban"]), "SEPABIC": strOf(sepa["bic"]), "SEPAEnabled": sepaEnabled,
+		"PromptTarget": strOf(prompt["target"]), "PromptEnabled": promptEnabled, "PayNowProxy": strOf(payNow["proxy"]), "PayNowName": strOf(payNow["name"]), "PayNowEnabled": payNowEnabled,
 		"PixKey": strOf(pix["key"]), "PixName": strOf(pix["name"]), "PixCity": strOf(pix["city"]), "PixEnabled": pixEnabled,
 		"Swiss": swiss, "SwissFields": shopSwissFields, "SwissEnabled": swissEnabled,
 		"UPIVPA": strOf(upi["vpa"]), "UPIName": strOf(upi["name"]), "UPIEnabled": upiEnabled,

@@ -2468,5 +2468,9 @@
   "billing-method-swiss-qr": "Švicarski račun QR",
   "billing-field-street": "Ulica",
   "billing-field-building": "Hišna številka",
-  "billing-field-postcode": "Poštna številka"
+  "billing-field-postcode": "Poštna številka",
+  "billing-method-promptpay": "PromptPay (Tajska)",
+  "billing-method-paynow": "PayNow (Singapur)",
+  "billing-field-promptpay-target": "Mobilna številka, EMŠO ali ID e-denarnice",
+  "billing-field-proxy": "Mobilna številka, UEN, ID FPS ali e-pošta"
 }

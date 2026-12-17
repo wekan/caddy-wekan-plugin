@@ -2468,5 +2468,9 @@
   "billing-method-swiss-qr": "Fatura QR svizra",
   "billing-field-street": "Strada",
   "billing-field-building": "Numer dla cësa",
-  "billing-field-postcode": "Codesc postal"
+  "billing-field-postcode": "Codesc postal",
+  "billing-method-promptpay": "PromptPay (Tailandia)",
+  "billing-method-paynow": "PayNow (Singapur)",
+  "billing-field-promptpay-target": "Numer de telefonin, ID nazionel o ID dl portafoi eletronich",
+  "billing-field-proxy": "Numer de telefonin, UEN, ID FPS o e-mail"
 }

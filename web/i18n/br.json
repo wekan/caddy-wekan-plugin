@@ -2468,5 +2468,9 @@
   "billing-method-swiss-qr": "Fakturenn QR Suis",
   "billing-field-street": "Straed",
   "billing-field-building": "Niverenn ti",
-  "billing-field-postcode": "Kod-post"
+  "billing-field-postcode": "Kod-post",
+  "billing-method-promptpay": "PromptPay (Tailand)",
+  "billing-method-paynow": "PayNow (Singapour)",
+  "billing-field-promptpay-target": "Niverenn hezoug, ID broadel pe ID yalc'h niverel",
+  "billing-field-proxy": "Niverenn hezoug, UEN, ID FPS pe postel"
 }

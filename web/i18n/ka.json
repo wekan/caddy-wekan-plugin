@@ -2468,5 +2468,9 @@
   "billing-method-swiss-qr": "შვეიცარიული QR ანგარიში",
   "billing-field-street": "ქუჩა",
   "billing-field-building": "შენობის ნომერი",
-  "billing-field-postcode": "საფოსტო ინდექსი"
+  "billing-field-postcode": "საფოსტო ინდექსი",
+  "billing-method-promptpay": "PromptPay (ტაილანდი)",
+  "billing-method-paynow": "PayNow (სინგაპური)",
+  "billing-field-promptpay-target": "მობილურის ნომერი, პირადი ნომერი ან ელ. საფულის ID",
+  "billing-field-proxy": "მობილურის ნომერი, UEN, FPS ID ან ელფოსტა"
 }

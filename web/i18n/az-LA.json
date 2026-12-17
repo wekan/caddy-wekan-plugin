@@ -2468,5 +2468,9 @@
   "billing-method-swiss-qr": "İsveçrə QR-hesabı",
   "billing-field-street": "Küçə",
   "billing-field-building": "Bina nömrəsi",
-  "billing-field-postcode": "Poçt indeksi"
+  "billing-field-postcode": "Poçt indeksi",
+  "billing-method-promptpay": "PromptPay (Tailand)",
+  "billing-method-paynow": "PayNow (Sinqapur)",
+  "billing-field-promptpay-target": "Mobil nömrə, milli ID və ya e-pulqabı ID-si",
+  "billing-field-proxy": "Mobil nömrə, UEN, FPS ID və ya e-poçt"
 }

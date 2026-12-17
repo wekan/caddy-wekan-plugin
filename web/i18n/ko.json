@@ -2468,5 +2468,9 @@
   "billing-method-swiss-qr": "스위스 QR 청구서",
   "billing-field-street": "도로명",
   "billing-field-building": "건물 번호",
-  "billing-field-postcode": "우편번호"
+  "billing-field-postcode": "우편번호",
+  "billing-method-promptpay": "PromptPay (태국)",
+  "billing-method-paynow": "PayNow (싱가포르)",
+  "billing-field-promptpay-target": "휴대폰 번호, 주민 ID 또는 전자지갑 ID",
+  "billing-field-proxy": "휴대폰 번호, UEN, FPS ID 또는 이메일"
 }

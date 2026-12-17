@@ -2468,5 +2468,9 @@
   "billing-method-swiss-qr": "Factura QR soïssa",
   "billing-field-street": "Carrièra",
   "billing-field-building": "Numèro de bastiment",
-  "billing-field-postcode": "Còdi postal"
+  "billing-field-postcode": "Còdi postal",
+  "billing-method-promptpay": "PromptPay (Tailàndia)",
+  "billing-method-paynow": "PayNow (Singapor)",
+  "billing-field-promptpay-target": "Numèro de mobil, ID nacional o ID de portafuèlha electronic",
+  "billing-field-proxy": "Numèro de mobil, UEN, ID FPS o corrièl"
 }

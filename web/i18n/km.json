@@ -2468,5 +2468,9 @@
   "billing-method-swiss-qr": "វិក្កយបត្រ QR ស្វីស",
   "billing-field-street": "ផ្លូវ",
   "billing-field-building": "លេខអគារ",
-  "billing-field-postcode": "លេខកូដប្រៃសណីយ៍"
+  "billing-field-postcode": "លេខកូដប្រៃសណីយ៍",
+  "billing-method-promptpay": "PromptPay (ថៃ)",
+  "billing-method-paynow": "PayNow (សិង្ហបុរី)",
+  "billing-field-promptpay-target": "លេខទូរសព្ទ អត្តសញ្ញាណជាតិ ឬ ID កាបូបអេឡិចត្រូនិក",
+  "billing-field-proxy": "លេខទូរសព្ទ UEN ID FPS ឬអ៊ីមែល"
 }

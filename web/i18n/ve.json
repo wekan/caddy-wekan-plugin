@@ -2468,5 +2468,9 @@
   "billing-method-swiss-qr": "Inivoisi ya QR ya Switzerland",
   "billing-field-street": "Tshiṱaraṱa",
   "billing-field-building": "Nomboro ya fhaṱo",
-  "billing-field-postcode": "Khoudu ya poswo"
+  "billing-field-postcode": "Khoudu ya poswo",
+  "billing-method-promptpay": "Mbadelo nga PromptPay (Thailand)",
+  "billing-method-paynow": "Mbadelo nga PayNow (Singapore)",
+  "billing-field-promptpay-target": "Nomboro ya lutingo, ID ya lushaka kana ID ya tshikwama tsha elekiṱhironiki",
+  "billing-field-proxy": "Nomboro ya lutingo, UEN, ID ya FPS kana imeili"
 }

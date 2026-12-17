@@ -2468,5 +2468,9 @@
   "billing-method-swiss-qr": "Sveitsin QR-lasku",
   "billing-field-street": "Katuosoite",
   "billing-field-building": "Talon numero",
-  "billing-field-postcode": "Postinumero"
+  "billing-field-postcode": "Postinumero",
+  "billing-method-promptpay": "PromptPay (Thaimaa)",
+  "billing-method-paynow": "PayNow-maksu (Singapore)",
+  "billing-field-promptpay-target": "Puhelinnumero, henkilötunnus tai e-lompakon tunnus",
+  "billing-field-proxy": "Puhelinnumero, UEN, FPS-tunnus tai sähköposti"
 }

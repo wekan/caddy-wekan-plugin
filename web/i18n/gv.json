@@ -2468,5 +2468,9 @@
   "billing-method-swiss-qr": "Billey QR Elveishagh",
   "billing-field-street": "Straid",
   "billing-field-building": "Earroo thie",
-  "billing-field-postcode": "Cod post"
+  "billing-field-postcode": "Cod post",
+  "billing-method-promptpay": "Eeckey PromptPay (Thailynn)",
+  "billing-method-paynow": "Eeckey PayNow (Singapore)",
+  "billing-field-promptpay-target": "Earroo shellooan, ID ashoonagh ny ID sporran-l",
+  "billing-field-proxy": "Earroo shellooan, UEN, ID FPS ny post-l"
 }

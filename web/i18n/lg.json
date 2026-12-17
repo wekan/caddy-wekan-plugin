@@ -2468,5 +2468,9 @@
   "billing-method-swiss-qr": "Olupapula lwa QR olwa Switzerland",
   "billing-field-street": "Oluguudo",
   "billing-field-building": "Ennamba y'ekizimbe",
-  "billing-field-postcode": "Koodi ya poosita"
+  "billing-field-postcode": "Koodi ya poosita",
+  "billing-method-promptpay": "PromptPay (Tayilandi)",
+  "billing-method-paynow": "PayNow (Singapowa)",
+  "billing-field-promptpay-target": "Ennamba y'essimu, ID y'eggwanga oba ID ya waleti",
+  "billing-field-proxy": "Ennamba y'essimu, UEN, ID ya FPS oba emayiro"
 }

@@ -2468,5 +2468,9 @@
   "billing-method-swiss-qr": "ᓱᐃᔅ QR ᐊᑭᓕᒃᓴᖅ",
   "billing-field-street": "ᐊᖁᑦ",
   "billing-field-building": "ᐃᓪᓗᐅᑉ ᓈᓴᐅᑎᖓ",
-  "billing-field-postcode": "ᑎᑎᖅᑲᓕᕆᕝᕕᐅᑉ ᓈᓴᐅᑎᖓ"
+  "billing-field-postcode": "ᑎᑎᖅᑲᓕᕆᕝᕕᐅᑉ ᓈᓴᐅᑎᖓ",
+  "billing-method-promptpay": "PromptPay (ᑕᐃᓚᓐᑦ)",
+  "billing-method-paynow": "PayNow (ᓯᖕᒐᐳᐊ)",
+  "billing-field-promptpay-target": "ᐅᖃᓘᑦ ᓈᓴᐅᑎᖓ, ᓄᓇᓕᓐᓂ ID ᐅᕝᕙᓘᓐᓃᑦ e-ᑮᓇᐅᔭᖃᕐᕕᒃ ID",
+  "billing-field-proxy": "ᐅᖃᓘᑦ ᓈᓴᐅᑎᖓ, UEN, FPS ID ᐅᕝᕙᓘᓐᓃᑦ ᖃᕆᑕᐅᔭᒃᑯᑦ ᑎᑎᖅᑲᖅ"
 }

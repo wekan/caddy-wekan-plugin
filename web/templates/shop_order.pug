@@ -50,6 +50,8 @@
       p(dir="ltr") QRR: {{.SwissReference}}
     if .SwissImage
       img.shop-payment-qr(src="{{.SwissImage}}", alt="{{t $.L `billing-method-swiss-qr`}}")
+    if .RegionalImage
+      img.shop-payment-qr(src="{{.RegionalImage}}", alt="{{.RegionalLabel}}")
     if .PixImage
       img.shop-payment-qr(src="{{.PixImage}}", alt="{{t $.L `billing-method-pix`}}")
     if .SwishImage

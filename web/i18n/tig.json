@@ -2468,5 +2468,9 @@
   "billing-method-swiss-qr": "ፋቱራ QR ስዊዘርላንድ",
   "billing-field-street": "ጎደና",
   "billing-field-building": "ቁጽር ቤት",
-  "billing-field-postcode": "ኮድ ፖስታ"
+  "billing-field-postcode": "ኮድ ፖስታ",
+  "billing-method-promptpay": "ክፍሊት ብ PromptPay (ታይላንድ)",
+  "billing-method-paynow": "ክፍሊት ብ PayNow (ሲንጋፖር)",
+  "billing-field-promptpay-target": "ቁጽር ሞባይል፡ መንነት ወጠን ወ መንነት ቦርሳ ኤሌክትሮኒክ",
+  "billing-field-proxy": "ቁጽር ሞባይል፡ UEN፡ FPS መንነት ወ ኢመይል"
 }

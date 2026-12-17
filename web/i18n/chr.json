@@ -2468,5 +2468,9 @@
   "billing-method-swiss-qr": "ᏍᏫᏏ QR ᎠᎫᏴᏗ ᎪᏪᎵ",
   "billing-field-street": "ᏅᏃᎯ",
   "billing-field-building": "ᎠᏓᏁᎸ ᏗᏎᏍᏗ",
-  "billing-field-postcode": "ᎪᏪᎵ ᎠᏅᏍᏙᏗ ᏗᏎᏍᏗ"
+  "billing-field-postcode": "ᎪᏪᎵ ᎠᏅᏍᏙᏗ ᏗᏎᏍᏗ",
+  "billing-method-promptpay": "PromptPay ᎠᎫᏴᏗ (Thailand)",
+  "billing-method-paynow": "PayNow ᎠᎫᏴᏗ (Singapore)",
+  "billing-field-promptpay-target": "ᏗᏬᏂᎯᏍᏗ ᏗᏎᏍᏗ, ID ᎠᎴ e-wallet ID",
+  "billing-field-proxy": "ᏗᏬᏂᎯᏍᏗ ᏗᏎᏍᏗ, UEN, FPS ID ᎠᎴ email"
 }

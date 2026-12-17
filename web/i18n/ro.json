@@ -2468,5 +2468,9 @@
   "billing-method-swiss-qr": "Factură QR elvețiană",
   "billing-field-street": "Stradă",
   "billing-field-building": "Număr clădire",
-  "billing-field-postcode": "Cod poștal"
+  "billing-field-postcode": "Cod poștal",
+  "billing-method-promptpay": "PromptPay (Thailanda)",
+  "billing-method-paynow": "Plată PayNow (Singapore)",
+  "billing-field-promptpay-target": "Număr de mobil, CNP sau ID de portofel electronic",
+  "billing-field-proxy": "Număr de mobil, UEN, ID FPS sau e-mail"
 }

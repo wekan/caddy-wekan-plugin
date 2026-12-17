@@ -2468,5 +2468,9 @@
   "billing-method-swiss-qr": "Invoyisi ya QR ya ku Switzerland",
   "billing-field-street": "Msewu",
   "billing-field-building": "Nambala ya nyumba",
-  "billing-field-postcode": "Khodi ya positi"
+  "billing-field-postcode": "Khodi ya positi",
+  "billing-method-promptpay": "PromptPay (malipiro a ku Thailand)",
+  "billing-method-paynow": "PayNow (malipiro a ku Singapore)",
+  "billing-field-promptpay-target": "Nambala ya foni, ID ya dziko kapena ID ya chikwama cha pa intaneti",
+  "billing-field-proxy": "Nambala ya foni, UEN, ID ya FPS kapena imelo"
 }

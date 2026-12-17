@@ -2468,5 +2468,9 @@
   "billing-method-swiss-qr": "Bhiri reQR reSwitzerland",
   "billing-field-street": "Mugwagwa",
   "billing-field-building": "Nhamba yeimba",
-  "billing-field-postcode": "Kodhi yeposvo"
+  "billing-field-postcode": "Kodhi yeposvo",
+  "billing-method-promptpay": "Kubhadhara nePromptPay (Thailand)",
+  "billing-method-paynow": "Kubhadhara nePayNow (Singapore)",
+  "billing-field-promptpay-target": "Nhamba yerunhare, ID yenyika kana ID yechikwama chepamhepo",
+  "billing-field-proxy": "Nhamba yerunhare, UEN, ID yeFPS kana imeyili"
 }

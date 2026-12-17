@@ -2468,5 +2468,9 @@
   "billing-method-swiss-qr": "Nagahee QR Swiizarlaand",
   "billing-field-street": "Daandii",
   "billing-field-building": "Lakkoofsa gamoo",
-  "billing-field-postcode": "Koodii poostaa"
+  "billing-field-postcode": "Koodii poostaa",
+  "billing-method-promptpay": "PromptPay (Taayilaandi)",
+  "billing-method-paynow": "PayNow (Singaapoor)",
+  "billing-field-promptpay-target": "Lakkoofsa bilbilaa, ID biyyaalessaa ykn ID boorsaa elektirooniksii",
+  "billing-field-proxy": "Lakkoofsa bilbilaa, UEN, ID FPS ykn imeelii"
 }

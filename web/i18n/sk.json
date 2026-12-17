@@ -2468,5 +2468,9 @@
   "billing-method-swiss-qr": "Švajčiarska QR faktúra",
   "billing-field-street": "Ulica",
   "billing-field-building": "Číslo domu",
-  "billing-field-postcode": "PSČ"
+  "billing-field-postcode": "PSČ",
+  "billing-method-promptpay": "PromptPay (Thajsko)",
+  "billing-method-paynow": "PayNow (Singapur)",
+  "billing-field-promptpay-target": "Mobilné číslo, rodné číslo alebo ID e-peňaženky",
+  "billing-field-proxy": "Mobilné číslo, UEN, FPS ID alebo e-mail"
 }

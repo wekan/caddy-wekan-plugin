@@ -2468,5 +2468,9 @@
   "billing-method-swiss-qr": "Faktura QR suiso",
   "billing-field-street": "Kaya",
   "billing-field-building": "Número di edifisio",
-  "billing-field-postcode": "Kódigo postal"
+  "billing-field-postcode": "Kódigo postal",
+  "billing-method-promptpay": "PromptPay (Tailandia)",
+  "billing-method-paynow": "PayNow (Singapur)",
+  "billing-field-promptpay-target": "Número di selular, ID nashonal òf ID di bùrsa elektróniko",
+  "billing-field-proxy": "Número di selular, UEN, ID di FPS òf e-mail"
 }

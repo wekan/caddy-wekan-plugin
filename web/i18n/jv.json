@@ -2468,5 +2468,9 @@
   "billing-method-swiss-qr": "Tagihan QR Swiss",
   "billing-field-street": "Dalan",
   "billing-field-building": "Nomer omah",
-  "billing-field-postcode": "Kode pos"
+  "billing-field-postcode": "Kode pos",
+  "billing-method-promptpay": "Pambayaran PromptPay (Thailand)",
+  "billing-method-paynow": "Pambayaran PayNow (Singapura)",
+  "billing-field-promptpay-target": "Nomer HP, ID nasional, utawa ID dompet elektronik",
+  "billing-field-proxy": "Nomer HP, UEN, ID FPS, utawa email"
 }

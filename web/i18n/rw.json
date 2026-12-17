@@ -2468,5 +2468,9 @@
   "billing-method-swiss-qr": "Inyemezabuguzi QR yo mu Busuwisi",
   "billing-field-street": "Umuhanda",
   "billing-field-building": "Nomero y'inzu",
-  "billing-field-postcode": "Kode y'iposita"
+  "billing-field-postcode": "Kode y'iposita",
+  "billing-method-promptpay": "Kwishyura na PromptPay (Tayilande)",
+  "billing-method-paynow": "Kwishyura na PayNow (Singapuru)",
+  "billing-field-promptpay-target": "Nimero ya telefoni, indangamuntu cyangwa ID y'agakapu k'ikoranabuhanga",
+  "billing-field-proxy": "Nimero ya telefoni, UEN, ID ya FPS cyangwa imeri"
 }

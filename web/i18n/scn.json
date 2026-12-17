@@ -2468,5 +2468,9 @@
   "billing-method-swiss-qr": "Fattura QR svìzzira",
   "billing-field-street": "Strata",
   "billing-field-building": "Nùmmuru cìvicu",
-  "billing-field-postcode": "Còdici pustali"
+  "billing-field-postcode": "Còdici pustali",
+  "billing-method-promptpay": "PromptPay (Tailannia)",
+  "billing-method-paynow": "PayNow (Singapuri)",
+  "billing-field-promptpay-target": "Nùmmuru di cellulari, ID nazziunali o ID dû purtafogghiu elettrònicu",
+  "billing-field-proxy": "Nùmmuru di cellulari, UEN, ID FPS o e-mail"
 }

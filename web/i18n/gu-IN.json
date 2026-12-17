@@ -2468,5 +2468,9 @@
   "billing-method-swiss-qr": "સ્વિસ QR-બિલ",
   "billing-field-street": "શેરી",
   "billing-field-building": "મકાન નંબર",
-  "billing-field-postcode": "પિન કોડ"
+  "billing-field-postcode": "પિન કોડ",
+  "billing-method-promptpay": "PromptPay (થાઇલેન્ડ)",
+  "billing-method-paynow": "PayNow (સિંગાપોર)",
+  "billing-field-promptpay-target": "મોબાઇલ નંબર, રાષ્ટ્રીય ID અથવા ઇ-વૉલેટ ID",
+  "billing-field-proxy": "મોબાઇલ નંબર, UEN, FPS ID અથવા ઇમેઇલ"
 }
