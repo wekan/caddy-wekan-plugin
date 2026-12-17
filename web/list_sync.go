@@ -121,11 +121,11 @@ func (s *Server) methodSetListSyncSource(r *http.Request, u *User, args []json.R
 					title = true
 				case "description":
 					description = true
-				case "startDate", "dueDate", "reminderDate", "dueComplete", "subtasks":
+				case "startDate", "dueDate", "reminderDate", "labels", "dueComplete", "subtasks":
 					if provider == "googlekeep" || (field == "startDate" && provider == "googletasks") || (field == "subtasks" && !taskHierarchy(provider)) {
 						return nil, invalid
 					}
-					if !taskProvider(provider) || (field == "reminderDate" && provider != "mstodo") || (field == "dueComplete" && provider != "ticktickapi") {
+					if !taskProvider(provider) || ((field == "reminderDate" || field == "labels") && provider != "mstodo") || (field == "dueComplete" && provider != "ticktickapi") {
 						return nil, invalid
 					}
 					if !slices.Contains(taskFields, field.(string)) {
@@ -370,6 +370,7 @@ func (s *Server) savePublicRepository(r *http.Request, u *User, b *Board, id, pr
 		}
 		syncState = true
 		syncComments = slices.Contains(taskFields, "comments")
+		syncLabels = slices.Contains(taskFields, "labels")
 	}
 	target := pattern.FindStringSubmatch(project)
 	if target == nil {

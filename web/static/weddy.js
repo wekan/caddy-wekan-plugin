@@ -6572,7 +6572,23 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
           const reminder = mstodoDate(task.reminderDateTime);
           if (reminder) fields.reminderDate = String(Date.parse(reminder));
         }
-        tasks.set(task.id, { number: task.id, title: task.title, body: mstodoBodyText(task.body),
+        let labels;
+        if (Array.isArray(task.categories) && task.categories.every(name => typeof name === 'string') &&
+            ['high', 'normal', 'low'].includes(task.importance)) {
+          const names = new Set(task.categories.map(name => name.trim()).filter(Boolean));
+          if (task.importance === 'high') names.add('High importance');
+          if (task.importance === 'low') names.add('Low importance');
+          labels = [...names];
+        }
+        let body = mstodoBodyText(task.body);
+        const links = (Array.isArray(task.linkedResources) ? task.linkedResources : [])
+          .filter(link => typeof link?.webUrl === 'string' && /^https?:\/\//i.test(link.webUrl))
+          .map(link => {
+            const name = [link.displayName, link.applicationName].find(value => typeof value === 'string' && value.trim());
+            return '- ' + (name?.trim() || 'Link') + ': ' + link.webUrl;
+          });
+        if (links.length) body = [body, 'Linked:\n' + links.join('\n')].filter(Boolean).join('\n\n');
+        tasks.set(task.id, { number: task.id, title: task.title, body, labels,
           state: task.status === 'completed' ? 'closed' : 'open', taskFields: fields });
       }
       const next = result['@odata.nextLink'];
