@@ -2481,5 +2481,7 @@
   "billing-method-zbp": "Cod QR bank Polynnagh",
   "billing-field-nip": "Earroo keesh (NIP)",
   "billing-method-mnb": "Cod QR aistyrey tappee Ungaarish",
-  "billing-method-ips": "Cod QR IPS (yn Serb)"
+  "billing-method-ips": "Cod QR IPS (yn Serb)",
+  "billing-method-dk-fik": "Kaart FI +71 (yn Danvarg)",
+  "billing-field-creditor": "Earroo creditor"
 }

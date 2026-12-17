@@ -2481,5 +2481,7 @@
   "billing-method-zbp": "पोलैंड के बैंक QR कोड",
   "billing-field-nip": "टैक्स नंबर (NIP)",
   "billing-method-mnb": "हंगरी के तुरंत ट्रांसफर QR कोड",
-  "billing-method-ips": "IPS QR कोड (सर्बिया)"
+  "billing-method-ips": "IPS QR कोड (सर्बिया)",
+  "billing-method-dk-fik": "FI कार्ड +71 (डेनमार्क)",
+  "billing-field-creditor": "लेनदार नंबर"
 }

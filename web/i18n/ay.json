@@ -2481,5 +2481,7 @@
   "billing-method-zbp": "Polonia banco QR chimpu",
   "billing-field-nip": "Impuesto jakhu (NIP)",
   "billing-method-mnb": "Hungría jank'aki apayaña QR chimpu",
-  "billing-method-ips": "IPS QR chimpu (Serbia)"
+  "billing-method-ips": "IPS QR chimpu (Serbia)",
+  "billing-method-dk-fik": "FI tarjeta +71 (Dinamarca)",
+  "billing-field-creditor": "Manukiri jakhu"
 }

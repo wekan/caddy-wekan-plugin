@@ -2481,5 +2481,7 @@
   "billing-method-zbp": "Kod QR banas Polänik",
   "billing-field-nip": "Tripanum (NIP)",
   "billing-method-mnb": "Kod QR lovepola sunik Macaränik",
-  "billing-method-ips": "Kod QR IPS (Särbän)"
+  "billing-method-ips": "Kod QR IPS (Särbän)",
+  "billing-method-dk-fik": "Kad FI +71 (Danän)",
+  "billing-field-creditor": "Kredütananum"
 }

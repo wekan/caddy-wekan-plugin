@@ -2481,5 +2481,7 @@
   "billing-method-zbp": "Польшын банкын QR код",
   "billing-field-nip": "Татабариин дугаар (NIP)",
   "billing-method-mnb": "Венгриин түргэн шэлжүүлгын QR код",
-  "billing-method-ips": "IPS QR код (Серби)"
+  "billing-method-ips": "IPS QR код (Серби)",
+  "billing-method-dk-fik": "FI карта +71 (Дани)",
+  "billing-field-creditor": "Зээлдүүлэгшын дугаар"
 }

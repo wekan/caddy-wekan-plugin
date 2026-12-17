@@ -2481,5 +2481,7 @@
   "billing-method-zbp": "Lambar QR ta bankin Poland",
   "billing-field-nip": "Lambar haraji (NIP)",
   "billing-method-mnb": "Lambar QR ta canja kuɗi nan take ta Hungary",
-  "billing-method-ips": "Lambar QR ta IPS (Serbia)"
+  "billing-method-ips": "Lambar QR ta IPS (Serbia)",
+  "billing-method-dk-fik": "Katin FI +71 (Denmark)",
+  "billing-field-creditor": "Lambar mai bin bashi"
 }

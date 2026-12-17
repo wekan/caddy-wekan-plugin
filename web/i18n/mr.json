@@ -2481,5 +2481,7 @@
   "billing-method-zbp": "पोलिश बँक QR कोड",
   "billing-field-nip": "कर क्रमांक (NIP)",
   "billing-method-mnb": "हंगेरियन त्वरित हस्तांतरण QR कोड",
-  "billing-method-ips": "IPS QR कोड (सर्बिया)"
+  "billing-method-ips": "IPS QR कोड (सर्बिया)",
+  "billing-method-dk-fik": "FI कार्ड +71 (डेन्मार्क)",
+  "billing-field-creditor": "धनको क्रमांक"
 }

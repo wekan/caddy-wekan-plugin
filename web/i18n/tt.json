@@ -2481,5 +2481,7 @@
   "billing-method-zbp": "Польша банкы QR-коды",
   "billing-field-nip": "Салым номеры (NIP)",
   "billing-method-mnb": "Венгриянең тиз күчерү QR-коды",
-  "billing-method-ips": "IPS QR-коды (Сербия)"
+  "billing-method-ips": "IPS QR-коды (Сербия)",
+  "billing-method-dk-fik": "FI картасы +71 (Дания)",
+  "billing-field-creditor": "Кредитор номеры"
 }

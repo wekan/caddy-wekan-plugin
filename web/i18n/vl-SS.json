@@ -2481,5 +2481,7 @@
   "billing-method-zbp": "Poolse bank-QR-code",
   "billing-field-nip": "Belastingnummer (NIP)",
   "billing-method-mnb": "Hongaarse QR-code voor directe overschrijving",
-  "billing-method-ips": "IPS-QR-code (Servië)"
+  "billing-method-ips": "IPS-QR-code (Servië)",
+  "billing-method-dk-fik": "FI-kaart +71 (Denemarken)",
+  "billing-field-creditor": "Schuldeisersnummer"
 }

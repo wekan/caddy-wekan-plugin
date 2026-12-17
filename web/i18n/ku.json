@@ -2481,5 +2481,7 @@
   "billing-method-zbp": "Koda QR ya banka Polonî",
   "billing-field-nip": "Hejmara bacê (NIP)",
   "billing-method-mnb": "Koda QR ya veguhastina tavilê ya Macarî",
-  "billing-method-ips": "Koda QR ya IPS (Sirbistan)"
+  "billing-method-ips": "Koda QR ya IPS (Sirbistan)",
+  "billing-method-dk-fik": "Karta FI +71 (Danîmarka)",
+  "billing-field-creditor": "Hejmara deyndêr"
 }

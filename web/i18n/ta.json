@@ -2481,5 +2481,7 @@
   "billing-method-zbp": "போலந்து வங்கி QR குறியீடு",
   "billing-field-nip": "வரி எண் (NIP)",
   "billing-method-mnb": "ஹங்கேரி உடனடிப் பரிமாற்ற QR குறியீடு",
-  "billing-method-ips": "IPS QR குறியீடு (செர்பியா)"
+  "billing-method-ips": "IPS QR குறியீடு (செர்பியா)",
+  "billing-method-dk-fik": "FI அட்டை +71 (டென்மார்க்)",
+  "billing-field-creditor": "கடன்தாரர் எண்"
 }

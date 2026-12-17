@@ -2481,5 +2481,7 @@
   "billing-method-zbp": "Puolalainen pankin QR-koodi",
   "billing-field-nip": "Verotunniste (NIP)",
   "billing-method-mnb": "Unkarilainen pikasiirron QR-koodi",
-  "billing-method-ips": "IPS QR-koodi (Serbia)"
+  "billing-method-ips": "IPS QR-koodi (Serbia)",
+  "billing-method-dk-fik": "FI-kortti +71 (Tanska)",
+  "billing-field-creditor": "Velkojanumero"
 }

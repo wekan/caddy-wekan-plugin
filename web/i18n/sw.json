@@ -2481,5 +2481,7 @@
   "billing-method-zbp": "Msimbo wa QR wa benki ya Polandi",
   "billing-field-nip": "Nambari ya kodi (NIP)",
   "billing-method-mnb": "Msimbo wa QR wa uhamisho wa papo hapo wa Hungaria",
-  "billing-method-ips": "Msimbo wa QR wa IPS (Serbia)"
+  "billing-method-ips": "Msimbo wa QR wa IPS (Serbia)",
+  "billing-method-dk-fik": "Kadi ya FI +71 (Denmaki)",
+  "billing-field-creditor": "Nambari ya mdai"
 }

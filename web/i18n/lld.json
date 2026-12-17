@@ -2481,5 +2481,7 @@
   "billing-method-zbp": "Codesc QR bancar polach",
   "billing-field-nip": "Numer fiscal (NIP)",
   "billing-method-mnb": "Codesc QR ungareis per bonifich istantan",
-  "billing-method-ips": "Codesc QR IPS (Serbia)"
+  "billing-method-ips": "Codesc QR IPS (Serbia)",
+  "billing-method-dk-fik": "Carta FI +71 (Danimarca)",
+  "billing-field-creditor": "Numer dl crëditor"
 }

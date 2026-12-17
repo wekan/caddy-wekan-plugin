@@ -2481,5 +2481,7 @@
   "billing-method-zbp": "پولینڈ کا بینک QR کوڈ",
   "billing-field-nip": "ٹیکس نمبر (NIP)",
   "billing-method-mnb": "ہنگری کا فوری منتقلی QR کوڈ",
-  "billing-method-ips": "IPS QR کوڈ (سربیا)"
+  "billing-method-ips": "IPS QR کوڈ (سربیا)",
+  "billing-method-dk-fik": "FI کارڈ +71 (ڈنمارک)",
+  "billing-field-creditor": "قرض خواہ نمبر"
 }

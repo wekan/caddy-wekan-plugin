@@ -2481,5 +2481,7 @@
   "billing-method-zbp": "Ikhowudi ye-QR yebhanki yasePoland",
   "billing-field-nip": "Inombolo yerhafu (NIP)",
   "billing-method-mnb": "Ikhowudi ye-QR yokudlulisela ngoko nangoko yaseHungary",
-  "billing-method-ips": "Ikhowudi ye-QR ye-IPS (eSerbia)"
+  "billing-method-ips": "Ikhowudi ye-QR ye-IPS (eSerbia)",
+  "billing-method-dk-fik": "Ikhadi le-FI +71 (eDenmark)",
+  "billing-field-creditor": "Inombolo yomboleki"
 }

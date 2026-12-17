@@ -2481,5 +2481,7 @@
   "billing-method-zbp": "පෝලන්ත බැංකු QR කේතය",
   "billing-field-nip": "බදු අංකය (NIP)",
   "billing-method-mnb": "හංගේරියානු ක්ෂණික මාරු QR කේතය",
-  "billing-method-ips": "IPS QR කේතය (සර්බියාව)"
+  "billing-method-ips": "IPS QR කේතය (සර්බියාව)",
+  "billing-method-dk-fik": "FI කාඩ්පත +71 (ඩෙන්මාර්කය)",
+  "billing-field-creditor": "ණයහිමි අංකය"
 }

@@ -2481,5 +2481,7 @@
   "billing-method-zbp": "Kod QR arghantti Polonek",
   "billing-field-nip": "Niver toll (NIP)",
   "billing-method-mnb": "Kod QR treuslamm desempis Hungarek",
-  "billing-method-ips": "Kod QR IPS (Serbi)"
+  "billing-method-ips": "Kod QR IPS (Serbi)",
+  "billing-method-dk-fik": "Karten FI +71 (Danmark)",
+  "billing-field-creditor": "Niver kendoner"
 }

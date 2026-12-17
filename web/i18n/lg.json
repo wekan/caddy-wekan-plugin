@@ -2481,5 +2481,7 @@
   "billing-method-zbp": "Koodi ya QR ya bbanka za Poland",
   "billing-field-nip": "Ennamba y'omusolo (NIP)",
   "billing-method-mnb": "Koodi ya QR ey'okusindika ssente amangu eya Hungary",
-  "billing-method-ips": "Koodi ya QR ya IPS (Serbia)"
+  "billing-method-ips": "Koodi ya QR ya IPS (Serbia)",
+  "billing-method-dk-fik": "Kaadi ya FI +71 (Denmaaka)",
+  "billing-field-creditor": "Ennamba y'oyo abanja"
 }

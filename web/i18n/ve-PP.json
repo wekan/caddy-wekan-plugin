@@ -2481,5 +2481,7 @@
   "billing-method-zbp": "Pol'šan pankan QR-kod",
   "billing-field-nip": "Verononomer (NIP)",
   "billing-method-mnb": "Vengrijan hätken siirdon QR-kod",
-  "billing-method-ips": "IPS QR-kod (Serbii)"
+  "billing-method-ips": "IPS QR-kod (Serbii)",
+  "billing-method-dk-fik": "FI-kart +71 (Danii)",
+  "billing-field-creditor": "Kreditoran nomer"
 }

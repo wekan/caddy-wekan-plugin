@@ -2481,5 +2481,7 @@
   "billing-method-zbp": "Kodu QR bu bànk bu Polon",
   "billing-field-nip": "Nimerou galam (NIP)",
   "billing-method-mnb": "Kodu QR bu yónnee gaaw bu Ongari",
-  "billing-method-ips": "Kodu QR IPS (Serbi)"
+  "billing-method-ips": "Kodu QR IPS (Serbi)",
+  "billing-method-dk-fik": "Kart FI +71 (Danmark)",
+  "billing-field-creditor": "Nimerou boroom bor"
 }

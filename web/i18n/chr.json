@@ -2481,5 +2481,7 @@
   "billing-method-zbp": "Poland ᎠᏕᎳ QR ᏗᎪᏪᎶᏗ",
   "billing-field-nip": "ᏗᎫᎪᏙᏗ ᏗᏎᏍᏗ (NIP)",
   "billing-method-mnb": "Hungary ᎠᏕᎳ ᎠᏅᏍᏙᏗ QR ᏗᎪᏪᎶᏗ",
-  "billing-method-ips": "IPS QR ᏗᎪᏪᎶᏗ (Serbia)"
+  "billing-method-ips": "IPS QR ᏗᎪᏪᎶᏗ (Serbia)",
+  "billing-method-dk-fik": "FI ᏗᎪᏪᎶᏗ +71 (Denmark)",
+  "billing-field-creditor": "ᎠᏕᎳ ᎠᏓᏁᎯ ᏗᏎᏍᏗ"
 }

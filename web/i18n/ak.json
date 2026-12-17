@@ -2481,5 +2481,7 @@
   "billing-method-zbp": "Poland sikakorabea QR kood",
   "billing-field-nip": "Towtua nɔma (NIP)",
   "billing-method-mnb": "Hungary ntɛmntɛm sika soma QR kood",
-  "billing-method-ips": "IPS QR kood (Serbia)"
+  "billing-method-ips": "IPS QR kood (Serbia)",
+  "billing-method-dk-fik": "FI kaad +71 (Denmark)",
+  "billing-field-creditor": "Bosea wura nɔma"
 }

@@ -2481,5 +2481,7 @@
   "billing-method-zbp": "Khoutu ya QR ya banka ya Poland",
   "billing-field-nip": "Nomoro ya lekgetho (NIP)",
   "billing-method-mnb": "Khoutu ya QR ya phetisetso ya hang-hang ya Hungary",
-  "billing-method-ips": "Khoutu ya QR ya IPS (Serbia)"
+  "billing-method-ips": "Khoutu ya QR ya IPS (Serbia)",
+  "billing-method-dk-fik": "Karete ya FI +71 (Denmark)",
+  "billing-field-creditor": "Nomoro ya mokolotsi"
 }

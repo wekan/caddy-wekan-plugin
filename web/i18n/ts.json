@@ -2481,5 +2481,7 @@
   "billing-method-zbp": "Khodi ya QR ya bangi ya Poland",
   "billing-field-nip": "Nomboro ya xibalo (NIP)",
   "billing-method-mnb": "Khodi ya QR yo rhumela hi ku hatlisa ya Hungary",
-  "billing-method-ips": "Khodi ya QR ya IPS (Serbia)"
+  "billing-method-ips": "Khodi ya QR ya IPS (Serbia)",
+  "billing-method-dk-fik": "Khadi ya FI +71 (Denmark)",
+  "billing-field-creditor": "Nomboro ya mulombisi"
 }

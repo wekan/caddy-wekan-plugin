@@ -2481,5 +2481,7 @@
   "billing-method-zbp": "የፖላንድ ባንክ QR ኮድ",
   "billing-field-nip": "የግብር ቁጥር (NIP)",
   "billing-method-mnb": "የሃንጋሪ ፈጣን ዝውውር QR ኮድ",
-  "billing-method-ips": "IPS QR ኮድ (ሰርቢያ)"
+  "billing-method-ips": "IPS QR ኮድ (ሰርቢያ)",
+  "billing-method-dk-fik": "FI ካርድ +71 (ዴንማርክ)",
+  "billing-field-creditor": "የአበዳሪ ቁጥር"
 }

@@ -2421,5 +2421,7 @@
   "billing-method-zbp": "波兰银行二维码",
   "billing-field-nip": "税号（NIP）",
   "billing-method-mnb": "匈牙利即时转账二维码",
-  "billing-method-ips": "IPS 二维码（塞尔维亚）"
+  "billing-method-ips": "IPS 二维码（塞尔维亚）",
+  "billing-method-dk-fik": "FI 卡 +71（丹麦）",
+  "billing-field-creditor": "债权人编号"
 }

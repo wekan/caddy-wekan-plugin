@@ -2481,5 +2481,7 @@
   "billing-method-zbp": "Рамзи QR-и бонкии Лаҳистон",
   "billing-field-nip": "Рақами андоз (NIP)",
   "billing-method-mnb": "Рамзи QR-и интиқоли фаврии Маҷористон",
-  "billing-method-ips": "Рамзи QR-и IPS (Сербия)"
+  "billing-method-ips": "Рамзи QR-и IPS (Сербия)",
+  "billing-method-dk-fik": "Корти FI +71 (Дания)",
+  "billing-field-creditor": "Рақами кредитор"
 }

@@ -75,6 +75,41 @@ func shopPaymentURL(template, amount, currency, number string, references ...str
 	return value
 }
 
+func shopLuhn(value string) string {
+	sum := 0
+	for i := len(value) - 1; i >= 0; i-- {
+		digit := int(value[i] - '0')
+		if (len(value)-1-i)%2 == 0 {
+			digit *= 2
+			if digit > 9 {
+				digit -= 9
+			}
+		}
+		sum += digit
+	}
+	return value + strconv.Itoa((10-sum%10)%10)
+}
+
+func shopDanishLine(creditor, reference string, number int64) string {
+	if len(creditor) != 8 || !shopDigits.MatchString(creditor) {
+		return ""
+	}
+	var base strings.Builder
+	for _, c := range reference {
+		if c >= '0' && c <= '9' {
+			base.WriteRune(c)
+		}
+	}
+	digits := base.String()
+	if digits == "" {
+		if number < 1 {
+			return ""
+		}
+		digits = strconv.FormatInt(number, 10)
+	}
+	return fmt.Sprintf("+71<%015s+%s<", shopLuhn(digits[max(0, len(digits)-14):]), creditor)
+}
+
 func shopReference(year int, number int64, kind string) string {
 	base := fmt.Sprintf("%04d%05d", year, number)
 	mod97 := func(value string) int {
@@ -83,20 +118,6 @@ func shopReference(year int, number int64, kind string) string {
 			remainder = (remainder*10 + int(digit-'0')) % 97
 		}
 		return remainder
-	}
-	luhn := func(value string) string {
-		sum := 0
-		for i := len(value) - 1; i >= 0; i-- {
-			digit := int(value[i] - '0')
-			if (len(value)-1-i)%2 == 0 {
-				digit *= 2
-				if digit > 9 {
-					digit -= 9
-				}
-			}
-			sum += digit
-		}
-		return value + strconv.Itoa((10-sum%10)%10)
 	}
 	switch kind {
 	case "none":
@@ -112,9 +133,9 @@ func shopReference(year int, number int64, kind string) string {
 		}
 		return fmt.Sprintf("+++%s/%s/%s%02d+++", ten[:3], ten[3:7], ten[7:], check)
 	case "no":
-		return luhn(base)
+		return shopLuhn(base)
 	case "se":
-		return luhn(base + strconv.Itoa((len(base)+2)%10))
+		return shopLuhn(base + strconv.Itoa((len(base)+2)%10))
 	}
 	if len(base) > 19 {
 		return ""
@@ -701,6 +722,10 @@ func shopBarcodePNG(code barcode.Barcode, width, height, padding int, swiss bool
 type shopInstructions struct{ Label, Name, Details string }
 
 func shopManualInstructions(settings bson.M, lang, currency string) []shopInstructions {
+	return shopOrderInstructions(settings, lang, currency, "", 0)
+}
+
+func shopOrderInstructions(settings bson.M, lang, currency, reference string, number int64) []shopInstructions {
 	var instructions []shopInstructions
 	for _, option := range shopManualMethods {
 		_, method := shopMethod(shopPaymentMethods(settings), option.Kind)
@@ -746,6 +771,17 @@ func shopManualInstructions(settings bson.M, lang, currency string) []shopInstru
 	if info, payload := shopRegionalPayment(settings, currency, "1.00", "", "", time.Time{}); payload != "" {
 		info.Label = tr(lang, info.Label)
 		instructions = append(instructions, info)
+	}
+	if currency == "DKK" {
+		_, method := shopMethod(shopPaymentMethods(settings), "dk-fik")
+		creditor := strOf(method["creditor"])
+		if len(creditor) == 8 && shopDigits.MatchString(creditor) {
+			details := tr(lang, msg("billing-field-creditor")) + " " + creditor
+			if number > 0 {
+				details = shopDanishLine(creditor, reference, number)
+			}
+			instructions = append(instructions, shopInstructions{tr(lang, msg("billing-method-dk-fik")), "", details})
+		}
 	}
 	return instructions
 }
@@ -1024,7 +1060,14 @@ func (s *Server) saveShopOrder(w http.ResponseWriter, r *http.Request, shop *Boa
 		writeShopOrderText(&description, receipt.Footer)
 		description.WriteByte('\n')
 	}
-	instructions := shopManualInstructions(settings, lang, record.Currency)
+	number, err := s.nextCardNumber(ctx, boardID)
+	if err != nil {
+		http.Error(w, "Could not save order", http.StatusServiceUnavailable)
+		return
+	}
+	orderTime := time.Now().UTC()
+	reference := shopReference(orderTime.Year(), number, strOf(settings["referenceType"]))
+	instructions := shopOrderInstructions(settings, lang, record.Currency, reference, number)
 	for _, instruction := range instructions {
 		description.WriteByte('\n')
 		writeShopOrderText(&description, instruction.Label)
@@ -1036,16 +1079,10 @@ func (s *Server) saveShopOrder(w http.ResponseWriter, r *http.Request, shop *Boa
 		writeShopOrderText(&description, instruction.Details)
 		description.WriteByte('\n')
 	}
-	number, err := s.nextCardNumber(ctx, boardID)
-	if err != nil {
-		http.Error(w, "Could not save order", http.StatusServiceUnavailable)
-		return
-	}
 	card := Card{ID: id, BoardID: boardID, ListID: listID, SwimlaneID: swimlane, UserID: userID,
 		Title: "Order " + id, Description: description.String(), Type: "cardType-card",
-		Members: []string{}, Assignees: []string{}, LabelIDs: []string{}, CardNumber: number, CreatedAt: time.Now().UTC(),
+		Members: []string{}, Assignees: []string{}, LabelIDs: []string{}, CardNumber: number, CreatedAt: orderTime,
 		Sort: s.nextSort(ctx, "cards", bson.M{"boardId": eq(boardID), "listId": eq(listID), "swimlaneId": eq(swimlane)})}
-	reference := shopReference(card.CreatedAt.Year(), number, strOf(settings["referenceType"]))
 	if reference != "" {
 		card.Description += tr(lang, msg("billing-reference")) + ": " + reference + "\n"
 	}

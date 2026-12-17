@@ -2481,5 +2481,7 @@
   "billing-method-zbp": "Polijas bankas QR kods",
   "billing-field-nip": "Nodokļu maksātāja numurs (NIP)",
   "billing-method-mnb": "Ungārijas tūlītējā pārveduma QR kods",
-  "billing-method-ips": "IPS QR kods (Serbija)"
+  "billing-method-ips": "IPS QR kods (Serbija)",
+  "billing-method-dk-fik": "FI karte +71 (Dānija)",
+  "billing-field-creditor": "Kreditora numurs"
 }

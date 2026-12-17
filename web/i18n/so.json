@@ -2481,5 +2481,7 @@
   "billing-method-zbp": "Koodhka QR ee bangiga Booland",
   "billing-field-nip": "Lambarka canshuurta (NIP)",
   "billing-method-mnb": "Koodhka QR ee wareejinta degdegga ah ee Hangari",
-  "billing-method-ips": "Koodhka QR ee IPS (Serbiya)"
+  "billing-method-ips": "Koodhka QR ee IPS (Serbiya)",
+  "billing-method-dk-fik": "Kaarka FI +71 (Danmark)",
+  "billing-field-creditor": "Lambarka deyn-bixiyaha"
 }

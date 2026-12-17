@@ -2481,5 +2481,7 @@
   "billing-method-zbp": "Poljska bančna koda QR",
   "billing-field-nip": "Davčna številka (NIP)",
   "billing-method-mnb": "Madžarska koda QR za takojšnje nakazilo",
-  "billing-method-ips": "Koda QR IPS (Srbija)"
+  "billing-method-ips": "Koda QR IPS (Srbija)",
+  "billing-method-dk-fik": "Kartica FI +71 (Danska)",
+  "billing-field-creditor": "Številka upnika"
 }

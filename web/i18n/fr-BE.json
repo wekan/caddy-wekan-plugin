@@ -2482,5 +2482,7 @@
   "billing-method-zbp": "Code QR bancaire polonais",
   "billing-field-nip": "Numéro fiscal (NIP)",
   "billing-method-mnb": "Code QR de virement instantané hongrois",
-  "billing-method-ips": "Code QR IPS (Serbie)"
+  "billing-method-ips": "Code QR IPS (Serbie)",
+  "billing-method-dk-fik": "Carte FI +71 (Danemark)",
+  "billing-field-creditor": "Numéro de créancier"
 }

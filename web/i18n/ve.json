@@ -2481,5 +2481,7 @@
   "billing-method-zbp": "Khoudu ya QR ya bannga ya Poland",
   "billing-field-nip": "Nomboro ya muthelo (NIP)",
   "billing-method-mnb": "Khoudu ya QR ya u rumela nga u ṱavhanya ya Hungary",
-  "billing-method-ips": "Khoudu ya QR ya IPS (Serbia)"
+  "billing-method-ips": "Khoudu ya QR ya IPS (Serbia)",
+  "billing-method-dk-fik": "Garaṱa ya FI +71 (Denmark)",
+  "billing-field-creditor": "Nomboro ya mukolodisi"
 }

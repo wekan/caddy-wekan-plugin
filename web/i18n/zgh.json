@@ -2481,5 +2481,7 @@
   "billing-method-zbp": "ⴰⵏⴳⴰⵍ QR ⵏ ⵜⴱⴰⵏⴽⴰ ⵏ ⴱⵓⵍⵓⵏⵢⴰ",
   "billing-field-nip": "ⵓⵟⵟⵓⵏ ⵏ ⵜⵡⵙⵉ (NIP)",
   "billing-method-mnb": "ⴰⵏⴳⴰⵍ QR ⵏ ⵓⵙⵎⵓⵜⵜⵉ ⴰⵎⵔⴰⵔⵓ ⵏ ⵀⵏⵖⴰⵔⵢⴰ",
-  "billing-method-ips": "ⴰⵏⴳⴰⵍ QR IPS (ⵙⵉⵔⴱⵢⴰ)"
+  "billing-method-ips": "ⴰⵏⴳⴰⵍ QR IPS (ⵙⵉⵔⴱⵢⴰ)",
+  "billing-method-dk-fik": "ⵜⴰⴽⴰⵔⴹⴰ FI +71 (ⴷⴰⵏⵎⴰⵔⴽ)",
+  "billing-field-creditor": "ⵓⵟⵟⵓⵏ ⵏ ⴱⵓ ⵓⵔⵔⴰ"
 }

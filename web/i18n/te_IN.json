@@ -2380,5 +2380,7 @@
   "billing-method-zbp": "పోలిష్ బ్యాంక్ QR కోడ్",
   "billing-field-nip": "పన్ను సంఖ్య (NIP)",
   "billing-method-mnb": "హంగేరి తక్షణ బదిలీ QR కోడ్",
-  "billing-method-ips": "IPS QR కోడ్ (సెర్బియా)"
+  "billing-method-ips": "IPS QR కోడ్ (సెర్బియా)",
+  "billing-method-dk-fik": "FI కార్డ్ +71 (డెన్మార్క్)",
+  "billing-field-creditor": "రుణదాత సంఖ్య"
 }

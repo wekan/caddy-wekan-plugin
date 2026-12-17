@@ -2481,5 +2481,7 @@
   "billing-method-zbp": "Koti QR a faletupe Polani",
   "billing-field-nip": "Numera lafoga (NIP)",
   "billing-method-mnb": "Koti QR fesiitaiga vave a Hanikeri",
-  "billing-method-ips": "Koti QR IPS (Serepia)"
+  "billing-method-ips": "Koti QR IPS (Serepia)",
+  "billing-method-dk-fik": "Kata FI +71 (Tenimaka)",
+  "billing-field-creditor": "Numera o le aitalafu"
 }

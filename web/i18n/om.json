@@ -2481,5 +2481,7 @@
   "billing-method-zbp": "Koodii QR baankii Poolaand",
   "billing-field-nip": "Lakkoofsa gibiraa (NIP)",
   "billing-method-mnb": "Koodii QR dabarsa battalaa Hangaarii",
-  "billing-method-ips": "Koodii QR IPS (Serbiyaa)"
+  "billing-method-ips": "Koodii QR IPS (Serbiyaa)",
+  "billing-method-dk-fik": "Kaardii FI +71 (Deenmaark)",
+  "billing-field-creditor": "Lakkoofsa liqeessaa"
 }

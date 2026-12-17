@@ -2481,5 +2481,7 @@
   "billing-method-zbp": "Polşa bank QR kodu",
   "billing-field-nip": "Vergi nömrəsi (NIP)",
   "billing-method-mnb": "Macarıstan ani köçürmə QR kodu",
-  "billing-method-ips": "IPS QR kodu (Serbiya)"
+  "billing-method-ips": "IPS QR kodu (Serbiya)",
+  "billing-method-dk-fik": "FI kartı +71 (Danimarka)",
+  "billing-field-creditor": "Kreditor nömrəsi"
 }

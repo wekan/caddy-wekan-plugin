@@ -244,6 +244,21 @@ func TestShopMNBAndIPS(t *testing.T) {
 	}
 }
 
+func TestShopDanishLine(t *testing.T) {
+	for ref, want := range map[string]string{
+		"":                 "+71<000000000000422+01234567<",
+		"RF242026000422":   "+71<002420260004229+01234567<",
+		"9912345678901234": "+71<123456789012347+01234567<",
+	} {
+		if got := shopDanishLine("01234567", ref, 42); got != want {
+			t.Fatalf("%s: %s", ref, got)
+		}
+	}
+	if shopDanishLine("123", "", 42) != "" {
+		t.Fatal("short creditor")
+	}
+}
+
 func TestShopPixPayload(t *testing.T) {
 	method := bson.M{"key": "123e4567-e12b-12d1-a456-426655440000", "name": "Fulano de Tal", "city": "BRASILIA"}
 	const want = "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***63041D3D"

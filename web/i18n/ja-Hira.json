@@ -2397,5 +2397,7 @@
   "billing-method-zbp": "ポーランドの ぎんこう QR コード",
   "billing-field-nip": "ぜいきん ばんごう（NIP）",
   "billing-method-mnb": "ハンガリーの そくじ ふりこみ QR コード",
-  "billing-method-ips": "IPS QR コード（セルビア）"
+  "billing-method-ips": "IPS QR コード（セルビア）",
+  "billing-method-dk-fik": "FI カード +71（デンマーク）",
+  "billing-field-creditor": "さいけんしゃ ばんごう"
 }

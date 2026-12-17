@@ -2481,5 +2481,7 @@
   "billing-method-zbp": "Kódigo QR bankario polaco",
   "billing-field-nip": "Número di belasting (NIP)",
   "billing-method-mnb": "Kódigo QR húngaro pa transferensia instantáneo",
-  "billing-method-ips": "Kódigo QR IPS (Serbia)"
+  "billing-method-ips": "Kódigo QR IPS (Serbia)",
+  "billing-method-dk-fik": "Karchi FI +71 (Dinamarka)",
+  "billing-field-creditor": "Número di kreditor"
 }

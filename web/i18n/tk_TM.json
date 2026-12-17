@@ -2481,5 +2481,7 @@
   "billing-method-zbp": "Polşa bank QR kody",
   "billing-field-nip": "Salgyt belgisi (NIP)",
   "billing-method-mnb": "Wengriýanyň derrew geçirim QR kody",
-  "billing-method-ips": "IPS QR kody (Serbiýa)"
+  "billing-method-ips": "IPS QR kody (Serbiýa)",
+  "billing-method-dk-fik": "FI kartasy +71 (Daniýa)",
+  "billing-field-creditor": "Karz berijiniň belgisi"
 }

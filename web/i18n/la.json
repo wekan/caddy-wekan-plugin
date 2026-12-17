@@ -2481,5 +2481,7 @@
   "billing-method-zbp": "Codex QR argentariae Polonicae",
   "billing-field-nip": "Numerus vectigalis (NIP)",
   "billing-method-mnb": "Codex QR translationis instantaneae Hungaricae",
-  "billing-method-ips": "Codex QR IPS (Serbia)"
+  "billing-method-ips": "Codex QR IPS (Serbia)",
+  "billing-method-dk-fik": "Charta FI +71 (Dania)",
+  "billing-field-creditor": "Numerus creditoris"
 }

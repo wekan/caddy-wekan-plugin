@@ -2481,5 +2481,7 @@
   "billing-method-zbp": "Pólski bankowy QR-kod",
   "billing-field-nip": "Dawkowe čisło (NIP)",
   "billing-method-mnb": "Madźarski QR-kod za hnydomne přepokazanje",
-  "billing-method-ips": "IPS QR-kod (Serbiska)"
+  "billing-method-ips": "IPS QR-kod (Serbiska)",
+  "billing-method-dk-fik": "FI-karta +71 (Danska)",
+  "billing-field-creditor": "Čisło wěrićela"
 }

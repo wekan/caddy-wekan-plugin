@@ -2481,5 +2481,7 @@
   "billing-method-zbp": "Kòd QR bank Polonè",
   "billing-field-nip": "Nimewo taks (NIP)",
   "billing-method-mnb": "Kòd QR transfè imedya Ongwa",
-  "billing-method-ips": "Kòd QR IPS (Sèbi)"
+  "billing-method-ips": "Kòd QR IPS (Sèbi)",
+  "billing-method-dk-fik": "Kat FI +71 (Danmak)",
+  "billing-field-creditor": "Nimewo kreyansye"
 }

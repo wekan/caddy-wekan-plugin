@@ -2481,5 +2481,7 @@
   "billing-method-zbp": "QR kod blong bank long Poland",
   "billing-field-nip": "Namba blong takis (NIP)",
   "billing-method-mnb": "QR kod blong kwik transfa long Hangari",
-  "billing-method-ips": "IPS QR kod (Sebia)"
+  "billing-method-ips": "IPS QR kod (Sebia)",
+  "billing-method-dk-fik": "FI kad +71 (Denmak)",
+  "billing-field-creditor": "Namba blong kreditor"
 }

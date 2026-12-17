@@ -2481,5 +2481,7 @@
   "billing-method-zbp": "Koodu QR ụlọ akụ Poland",
   "billing-field-nip": "Nọmba ụtụ isi (NIP)",
   "billing-method-mnb": "Koodu QR mbufe ego ozugbo Hungary",
-  "billing-method-ips": "Koodu QR IPS (Serbia)"
+  "billing-method-ips": "Koodu QR IPS (Serbia)",
+  "billing-method-dk-fik": "Kaadị FI +71 (Denmark)",
+  "billing-field-creditor": "Nọmba onye nbinye"
 }

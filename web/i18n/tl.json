@@ -2481,5 +2481,7 @@
   "billing-method-zbp": "QR code ng bangko sa Poland",
   "billing-field-nip": "Numero ng buwis (NIP)",
   "billing-method-mnb": "QR code ng agarang paglilipat sa Hungary",
-  "billing-method-ips": "QR code ng IPS (Serbia)"
+  "billing-method-ips": "QR code ng IPS (Serbia)",
+  "billing-method-dk-fik": "FI kard +71 (Dinamarka)",
+  "billing-field-creditor": "Numero ng nagpapautang"
 }

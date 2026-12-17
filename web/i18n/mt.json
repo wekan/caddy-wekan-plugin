@@ -2481,5 +2481,7 @@
   "billing-method-zbp": "Kodiċi QR bankarju Pollakk",
   "billing-field-nip": "Numru tat-taxxa (NIP)",
   "billing-method-mnb": "Kodiċi QR għal trasferiment immedjat Ungeriż",
-  "billing-method-ips": "Kodiċi QR IPS (is-Serbja)"
+  "billing-method-ips": "Kodiċi QR IPS (is-Serbja)",
+  "billing-method-dk-fik": "Karta FI +71 (id-Danimarka)",
+  "billing-field-creditor": "Numru tal-kreditur"
 }

@@ -2481,5 +2481,7 @@
   "billing-method-zbp": "Польша баанкатын QR-куода",
   "billing-field-nip": "Нолуок нүөмэрэ (NIP)",
   "billing-method-mnb": "Венгрия түргэн көһөрүү QR-куода",
-  "billing-method-ips": "IPS QR-куода (Сербия)"
+  "billing-method-ips": "IPS QR-куода (Сербия)",
+  "billing-method-dk-fik": "FI карта +71 (Дания)",
+  "billing-field-creditor": "Кредитор нүөмэрэ"
 }

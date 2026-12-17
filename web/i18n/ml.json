@@ -2481,5 +2481,7 @@
   "billing-method-zbp": "പോളിഷ് ബാങ്ക് QR കോഡ്",
   "billing-field-nip": "നികുതി നമ്പർ (NIP)",
   "billing-method-mnb": "ഹംഗേറിയൻ തൽക്ഷണ കൈമാറ്റ QR കോഡ്",
-  "billing-method-ips": "IPS QR കോഡ് (സെർബിയ)"
+  "billing-method-ips": "IPS QR കോഡ് (സെർബിയ)",
+  "billing-method-dk-fik": "FI കാർഡ് +71 (ഡെന്മാർക്ക്)",
+  "billing-field-creditor": "ക്രെഡിറ്റർ നമ്പർ"
 }

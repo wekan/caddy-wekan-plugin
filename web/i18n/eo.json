@@ -2481,5 +2481,7 @@
   "billing-method-zbp": "Pola banka QR-kodo",
   "billing-field-nip": "Imposta numero (NIP)",
   "billing-method-mnb": "Hungara QR-kodo por tuja ĝiro",
-  "billing-method-ips": "IPS-QR-kodo (Serbio)"
+  "billing-method-ips": "IPS-QR-kodo (Serbio)",
+  "billing-method-dk-fik": "FI-karto +71 (Danio)",
+  "billing-field-creditor": "Kreditora numero"
 }

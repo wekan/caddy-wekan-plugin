@@ -2481,5 +2481,7 @@
   "billing-method-zbp": "ပိုလန် ဘဏ် QR ကုဒ်",
   "billing-field-nip": "အခွန်နံပါတ် (NIP)",
   "billing-method-mnb": "ဟန်ဂေရီ ချက်ချင်းငွေလွှဲ QR ကုဒ်",
-  "billing-method-ips": "IPS QR ကုဒ် (ဆားဘီးယား)"
+  "billing-method-ips": "IPS QR ကုဒ် (ဆားဘီးယား)",
+  "billing-method-dk-fik": "FI ကတ် +71 (ဒိန်းမတ်)",
+  "billing-field-creditor": "မြီရှင် နံပါတ်"
 }

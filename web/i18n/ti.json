@@ -2481,5 +2481,7 @@
   "billing-method-zbp": "ናይ ፖላንድ ባንኪ QR ኮድ",
   "billing-field-nip": "ቁጽሪ ግብሪ (NIP)",
   "billing-method-mnb": "ናይ ሃንጋሪ ቅልጡፍ ምትሕልላፍ QR ኮድ",
-  "billing-method-ips": "IPS QR ኮድ (ሰርብያ)"
+  "billing-method-ips": "IPS QR ኮድ (ሰርብያ)",
+  "billing-method-dk-fik": "ካርድ FI +71 (ደንማርክ)",
+  "billing-field-creditor": "ቁጽሪ ለቃሒ"
 }

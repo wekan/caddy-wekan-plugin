@@ -2481,5 +2481,7 @@
   "billing-method-zbp": "Polonia banku QR siq'i",
   "billing-field-nip": "Tributo yupay (NIP)",
   "billing-method-mnb": "Hungría utqaylla apachiy QR siq'i",
-  "billing-method-ips": "IPS QR siq'i (Serbiya)"
+  "billing-method-ips": "IPS QR siq'i (Serbiya)",
+  "billing-method-dk-fik": "FI tarjeta +71 (Dinamarka)",
+  "billing-field-creditor": "Manuq yupay"
 }

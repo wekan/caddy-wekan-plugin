@@ -2397,5 +2397,7 @@
   "billing-method-zbp": "Codi QR bancari polonès",
   "billing-field-nip": "Número fiscal (NIP)",
   "billing-method-mnb": "Codi QR de transferència immediata hongarès",
-  "billing-method-ips": "Codi QR IPS (Sèrbia)"
+  "billing-method-ips": "Codi QR IPS (Sèrbia)",
+  "billing-method-dk-fik": "Targeta FI +71 (Dinamarca)",
+  "billing-field-creditor": "Número de creditor"
 }

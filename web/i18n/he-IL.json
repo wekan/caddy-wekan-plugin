@@ -2481,5 +2481,7 @@
   "billing-method-zbp": "קוד QR בנקאי פולני",
   "billing-field-nip": "מספר מס (NIP)",
   "billing-method-mnb": "קוד QR להעברה מיידית הונגרית",
-  "billing-method-ips": "קוד QR של IPS (סרביה)"
+  "billing-method-ips": "קוד QR של IPS (סרביה)",
+  "billing-method-dk-fik": "כרטיס FI +71 (דנמרק)",
+  "billing-field-creditor": "מספר נושה"
 }

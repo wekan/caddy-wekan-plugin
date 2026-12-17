@@ -2481,5 +2481,7 @@
   "billing-method-zbp": "Polsha bank QR-kodi",
   "billing-field-nip": "Soliq raqami (NIP)",
   "billing-method-mnb": "Vengriya tezkor oʻtkazma QR-kodi",
-  "billing-method-ips": "IPS QR-kodi (Serbiya)"
+  "billing-method-ips": "IPS QR-kodi (Serbiya)",
+  "billing-method-dk-fik": "FI kartasi +71 (Daniya)",
+  "billing-field-creditor": "Kreditor raqami"
 }

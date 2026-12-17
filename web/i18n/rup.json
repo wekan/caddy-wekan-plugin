@@ -2481,5 +2481,7 @@
   "billing-method-zbp": "Codu QR bancar polonez",
   "billing-field-nip": "Numir fiscal (NIP)",
   "billing-method-mnb": "Codu QR ungur trã pitricire di-unãoarã",
-  "billing-method-ips": "Codu QR IPS (Serbia)"
+  "billing-method-ips": "Codu QR IPS (Serbia)",
+  "billing-method-dk-fik": "Cartã FI +71 (Danimarca)",
+  "billing-field-creditor": "Numir di creditor"
 }

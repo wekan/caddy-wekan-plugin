@@ -2481,5 +2481,7 @@
   "billing-method-zbp": "Polnesche Bank-QR-Code",
   "billing-field-nip": "Steiernummer (NIP)",
   "billing-method-mnb": "Ungaresche QR-Code fir Direktiwwerweisung",
-  "billing-method-ips": "IPS-QR-Code (Serbien)"
+  "billing-method-ips": "IPS-QR-Code (Serbien)",
+  "billing-method-dk-fik": "FI-Kaart +71 (Dänemark)",
+  "billing-field-creditor": "Gläubegernummer"
 }

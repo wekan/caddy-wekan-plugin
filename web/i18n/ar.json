@@ -2481,5 +2481,7 @@
   "billing-method-zbp": "رمز QR البنكي البولندي",
   "billing-field-nip": "الرقم الضريبي (NIP)",
   "billing-method-mnb": "رمز QR للتحويل الفوري المجري",
-  "billing-method-ips": "رمز QR لنظام IPS (صربيا)"
+  "billing-method-ips": "رمز QR لنظام IPS (صربيا)",
+  "billing-method-dk-fik": "بطاقة FI +71 (الدنمارك)",
+  "billing-field-creditor": "رقم الدائن"
 }

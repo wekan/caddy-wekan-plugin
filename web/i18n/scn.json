@@ -2481,5 +2481,7 @@
   "billing-method-zbp": "Còdici QR bancariu pulaccu",
   "billing-field-nip": "Nùmmuru fiscali (NIP)",
   "billing-method-mnb": "Còdici QR unghirisi pô bunìficu istantaniu",
-  "billing-method-ips": "Còdici QR IPS (Serbia)"
+  "billing-method-ips": "Còdici QR IPS (Serbia)",
+  "billing-method-dk-fik": "Carta FI +71 (Danimarca)",
+  "billing-field-creditor": "Nùmmuru dû criditori"
 }

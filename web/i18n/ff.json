@@ -2481,5 +2481,7 @@
   "billing-method-zbp": "Kod QR banke Poloñ",
   "billing-field-nip": "Limoore lempo (NIP)",
   "billing-method-mnb": "Kod QR yolnde law Hongiri",
-  "billing-method-ips": "Kod QR IPS (Serbiya)"
+  "billing-method-ips": "Kod QR IPS (Serbiya)",
+  "billing-method-dk-fik": "Karte FI +71 (Danmark)",
+  "billing-field-creditor": "Limoore jom ñamaande"
 }

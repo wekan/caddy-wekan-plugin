@@ -2481,5 +2481,7 @@
   "billing-method-zbp": "ポーランドの銀行 QR コード",
   "billing-field-nip": "税番号（NIP）",
   "billing-method-mnb": "ハンガリーの即時振込 QR コード",
-  "billing-method-ips": "IPS QR コード（セルビア）"
+  "billing-method-ips": "IPS QR コード（セルビア）",
+  "billing-method-dk-fik": "FI カード +71（デンマーク）",
+  "billing-field-creditor": "債権者番号"
 }

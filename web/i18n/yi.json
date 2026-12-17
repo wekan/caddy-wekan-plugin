@@ -2481,5 +2481,7 @@
   "billing-method-zbp": "פּויליש באַנק־QR־קאָד",
   "billing-field-nip": "שטײַער־נומער (NIP)",
   "billing-method-mnb": "אונגעריש QR־קאָד פֿאַר גלײַכצײַטיקן איבערפֿיר",
-  "billing-method-ips": "IPS QR־קאָד (סערביע)"
+  "billing-method-ips": "IPS QR־קאָד (סערביע)",
+  "billing-method-dk-fik": "FI־קאַרטל +71 (דענמאַרק)",
+  "billing-field-creditor": "בעל־חובֿ־נומער"
 }

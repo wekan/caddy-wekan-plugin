@@ -2481,5 +2481,7 @@
   "billing-method-zbp": "Poland gadzraɖoƒe QR dzesi",
   "billing-field-nip": "Adzɔ xexlẽdzesi (NIP)",
   "billing-method-mnb": "Hungary gadɔdɔ kaba QR dzesi",
-  "billing-method-ips": "IPS QR dzesi (Serbia)"
+  "billing-method-ips": "IPS QR dzesi (Serbia)",
+  "billing-method-dk-fik": "FI kad +71 (Denmark)",
+  "billing-field-creditor": "Fenyila xexlẽdzesi"
 }

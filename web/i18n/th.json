@@ -2481,5 +2481,7 @@
   "billing-method-zbp": "คิวอาร์โค้ดธนาคารโปแลนด์",
   "billing-field-nip": "เลขประจำตัวผู้เสียภาษี (NIP)",
   "billing-method-mnb": "คิวอาร์โค้ดโอนเงินทันทีฮังการี",
-  "billing-method-ips": "คิวอาร์โค้ด IPS (เซอร์เบีย)"
+  "billing-method-ips": "คิวอาร์โค้ด IPS (เซอร์เบีย)",
+  "billing-method-dk-fik": "บัตร FI +71 (เดนมาร์ก)",
+  "billing-field-creditor": "เลขเจ้าหนี้"
 }

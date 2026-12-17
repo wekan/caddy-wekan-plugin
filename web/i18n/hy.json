@@ -2481,5 +2481,7 @@
   "billing-method-zbp": "Լեհական բանկային QR կոդ",
   "billing-field-nip": "Հարկային համար (NIP)",
   "billing-method-mnb": "Հունգարական ակնթարթային փոխանցման QR կոդ",
-  "billing-method-ips": "IPS QR կոդ (Սերբիա)"
+  "billing-method-ips": "IPS QR կոդ (Սերբիա)",
+  "billing-method-dk-fik": "FI քարտ +71 (Դանիա)",
+  "billing-field-creditor": "Պարտատիրոջ համար"
 }

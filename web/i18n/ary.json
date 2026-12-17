@@ -2481,5 +2481,7 @@
   "billing-method-zbp": "كود QR البنكي البولوني",
   "billing-field-nip": "الرقم الضريبي (NIP)",
   "billing-method-mnb": "كود QR للتحويل الفوري الهنغاري",
-  "billing-method-ips": "كود QR ديال IPS (صربيا)"
+  "billing-method-ips": "كود QR ديال IPS (صربيا)",
+  "billing-method-dk-fik": "بطاقة FI +71 (الدنمارك)",
+  "billing-field-creditor": "رقم الدائن"
 }

@@ -2481,5 +2481,7 @@
   "billing-method-zbp": "পোলিশ ব্যাংক QR কোড",
   "billing-field-nip": "কর নম্বর (NIP)",
   "billing-method-mnb": "হাঙ্গেরিয়ান তাৎক্ষণিক ট্রান্সফার QR কোড",
-  "billing-method-ips": "IPS QR কোড (সার্বিয়া)"
+  "billing-method-ips": "IPS QR কোড (সার্বিয়া)",
+  "billing-method-dk-fik": "FI কার্ড +71 (ডেনমার্ক)",
+  "billing-field-creditor": "পাওনাদার নম্বর"
 }

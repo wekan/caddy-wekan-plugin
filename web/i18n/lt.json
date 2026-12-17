@@ -2481,5 +2481,7 @@
   "billing-method-zbp": "Lenkijos banko QR kodas",
   "billing-field-nip": "Mokesčių mokėtojo numeris (NIP)",
   "billing-method-mnb": "Vengrijos momentinio pervedimo QR kodas",
-  "billing-method-ips": "IPS QR kodas (Serbija)"
+  "billing-method-ips": "IPS QR kodas (Serbija)",
+  "billing-method-dk-fik": "FI kortelė +71 (Danija)",
+  "billing-field-creditor": "Kreditoriaus numeris"
 }

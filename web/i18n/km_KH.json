@@ -2481,5 +2481,7 @@
   "billing-method-zbp": "កូដ QR ធនាគារប៉ូឡូញ",
   "billing-field-nip": "លេខពន្ធ (NIP)",
   "billing-method-mnb": "កូដ QR ផ្ទេរប្រាក់ភ្លាមៗហុងគ្រី",
-  "billing-method-ips": "កូដ QR IPS (ស៊ែប៊ី)"
+  "billing-method-ips": "កូដ QR IPS (ស៊ែប៊ី)",
+  "billing-method-dk-fik": "កាត FI +71 (ដាណឺម៉ាក)",
+  "billing-field-creditor": "លេខម្ចាស់បំណុល"
 }

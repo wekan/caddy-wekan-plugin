@@ -2481,5 +2481,7 @@
   "billing-method-zbp": "کۆدی QRی بانکی پۆڵەندی",
   "billing-field-nip": "ژمارەی باج (NIP)",
   "billing-method-mnb": "کۆدی QRی گواستنەوەی خێرای هەنگاری",
-  "billing-method-ips": "کۆدی QRی IPS (سڕبیا)"
+  "billing-method-ips": "کۆدی QRی IPS (سڕبیا)",
+  "billing-method-dk-fik": "کارتی FI +71 (دانیمارک)",
+  "billing-field-creditor": "ژمارەی قەرزدەر"
 }

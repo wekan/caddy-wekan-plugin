@@ -2481,5 +2481,7 @@
   "billing-method-zbp": "کد QR بانکی لهستان",
   "billing-field-nip": "شماره مالیاتی (NIP)",
   "billing-method-mnb": "کد QR انتقال فوری مجارستان",
-  "billing-method-ips": "کد QR IPS (صربستان)"
+  "billing-method-ips": "کد QR IPS (صربستان)",
+  "billing-method-dk-fik": "کارت FI +71 (دانمارک)",
+  "billing-field-creditor": "شماره بستانکار"
 }

@@ -358,6 +358,16 @@
           label
             | {{t $.L "billing-field-name"}}
             input(type="text", name="ipsName", maxlength="70", value="{{.IpsName}}")
+      fieldset
+        legend {{t $.L "billing-method-dk-fik"}}
+        input(type="hidden", name="dk-fikEnabledPresent", value="1")
+        label
+          | <input type="checkbox" name="dk-fikEnabled" value="1" {{if .FikEnabled}}checked{{end}}>
+          | {{t $.L "active"}}
+        p
+          label
+            | {{t $.L "billing-field-creditor"}}
+            input(type="text", name="fikCreditor", dir="ltr", maxlength="8", pattern="[0-9]{8}", value="{{.FikCreditor}}")
       each method in .ManualMethods
         fieldset
           legend {{t $.L .Label}}

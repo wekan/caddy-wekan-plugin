@@ -2481,5 +2481,7 @@
   "billing-method-zbp": "Poloniako banku-QR kodea",
   "billing-field-nip": "Zerga-zenbakia (NIP)",
   "billing-method-mnb": "Hungariako berehalako transferentziaren QR kodea",
-  "billing-method-ips": "IPS QR kodea (Serbia)"
+  "billing-method-ips": "IPS QR kodea (Serbia)",
+  "billing-method-dk-fik": "FI txartela +71 (Danimarka)",
+  "billing-field-creditor": "Hartzekodun-zenbakia"
 }

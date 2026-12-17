@@ -2489,5 +2489,7 @@
   "billing-method-zbp": "Polish bank QR code",
   "billing-field-nip": "Tax number (NIP)",
   "billing-method-mnb": "Hungarian instant transfer QR code",
-  "billing-method-ips": "IPS QR code (Serbia)"
+  "billing-method-ips": "IPS QR code (Serbia)",
+  "billing-method-dk-fik": "FI card +71 (Denmark)",
+  "billing-field-creditor": "Creditor number"
 }

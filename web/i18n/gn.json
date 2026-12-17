@@ -2481,5 +2481,7 @@
   "billing-method-zbp": "Polonia banco QR ra'ãnga",
   "billing-field-nip": "Tributo papapy (NIP)",
   "billing-method-mnb": "Hungría ñemondo pya'e QR ra'ãnga",
-  "billing-method-ips": "IPS QR ra'ãnga (Serbia)"
+  "billing-method-ips": "IPS QR ra'ãnga (Serbia)",
+  "billing-method-dk-fik": "FI kuatia +71 (Dinamarca)",
+  "billing-field-creditor": "Viru me'ẽhára papapy"
 }

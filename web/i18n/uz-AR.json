@@ -2481,5 +2481,7 @@
   "billing-method-zbp": "پالشه بانک QR-کادی",
   "billing-field-nip": "سالیق رقمی (NIP)",
   "billing-method-mnb": "وېنگریه تېزکار اۉتکزمه QR-کادی",
-  "billing-method-ips": "IPS QR-کادی (سېربیه)"
+  "billing-method-ips": "IPS QR-کادی (سېربیه)",
+  "billing-method-dk-fik": "FI کارتهسی +71 (دانیه)",
+  "billing-field-creditor": "کریدیتار رقمی"
 }

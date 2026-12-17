@@ -2481,5 +2481,7 @@
   "billing-method-zbp": "Pólsk banka-QR-kota",
   "billing-field-nip": "Skattanummar (NIP)",
   "billing-method-mnb": "Ungarsk QR-kota til skjótflyting",
-  "billing-method-ips": "IPS QR-kota (Serbia)"
+  "billing-method-ips": "IPS QR-kota (Serbia)",
+  "billing-method-dk-fik": "FI-kort +71 (Danmark)",
+  "billing-field-creditor": "Kreditornummar"
 }

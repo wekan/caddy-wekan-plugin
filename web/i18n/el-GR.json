@@ -2481,5 +2481,7 @@
   "billing-method-zbp": "Πολωνικός τραπεζικός κωδικός QR",
   "billing-field-nip": "Αριθμός φορολογικού μητρώου (NIP)",
   "billing-method-mnb": "Ουγγρικός κωδικός QR άμεσης μεταφοράς",
-  "billing-method-ips": "Κωδικός QR IPS (Σερβία)"
+  "billing-method-ips": "Κωδικός QR IPS (Σερβία)",
+  "billing-method-dk-fik": "Κάρτα FI +71 (Δανία)",
+  "billing-field-creditor": "Αριθμός πιστωτή"
 }

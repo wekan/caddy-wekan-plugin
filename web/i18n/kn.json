@@ -2481,5 +2481,7 @@
   "billing-method-zbp": "ಪೋಲಿಷ್ ಬ್ಯಾಂಕ್ QR ಕೋಡ್",
   "billing-field-nip": "ತೆರಿಗೆ ಸಂಖ್ಯೆ (NIP)",
   "billing-method-mnb": "ಹಂಗೇರಿಯನ್ ತ್ವರಿತ ವರ್ಗಾವಣೆ QR ಕೋಡ್",
-  "billing-method-ips": "IPS QR ಕೋಡ್ (ಸರ್ಬಿಯಾ)"
+  "billing-method-ips": "IPS QR ಕೋಡ್ (ಸರ್ಬಿಯಾ)",
+  "billing-method-dk-fik": "FI ಕಾರ್ಡ್ +71 (ಡೆನ್ಮಾರ್ಕ್)",
+  "billing-field-creditor": "ಸಾಲದಾತ ಸಂಖ್ಯೆ"
 }

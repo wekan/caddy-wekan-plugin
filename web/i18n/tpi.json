@@ -2481,5 +2481,7 @@
   "billing-method-zbp": "QR kod bilong benk long Polan",
   "billing-field-nip": "Namba bilong takis (NIP)",
   "billing-method-mnb": "QR kod bilong hariap salim mani long Hangari",
-  "billing-method-ips": "QR kod bilong IPS (Serbia)"
+  "billing-method-ips": "QR kod bilong IPS (Serbia)",
+  "billing-method-dk-fik": "FI kat +71 (Denmak)",
+  "billing-field-creditor": "Namba bilong man i givim dinau"
 }

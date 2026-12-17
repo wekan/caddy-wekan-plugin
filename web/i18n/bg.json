@@ -2481,5 +2481,7 @@
   "billing-method-zbp": "Полски банков QR код",
   "billing-field-nip": "Данъчен номер (NIP)",
   "billing-method-mnb": "Унгарски QR код за незабавен превод",
-  "billing-method-ips": "IPS QR код (Сърбия)"
+  "billing-method-ips": "IPS QR код (Сърбия)",
+  "billing-method-dk-fik": "FI карта +71 (Дания)",
+  "billing-field-creditor": "Номер на кредитора"
 }

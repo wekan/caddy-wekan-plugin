@@ -2481,5 +2481,7 @@
   "billing-method-zbp": "پولشا بانكا QR كودى",
   "billing-field-nip": "باج نومۇرى (NIP)",
   "billing-method-mnb": "ۋېنگرىيە دەرھال يۆتكەش QR كودى",
-  "billing-method-ips": "IPS QR كودى (سېربىيە)"
+  "billing-method-ips": "IPS QR كودى (سېربىيە)",
+  "billing-method-dk-fik": "FI كارتىسى +71 (دانىيە)",
+  "billing-field-creditor": "قەرز بەرگۈچى نومۇرى"
 }

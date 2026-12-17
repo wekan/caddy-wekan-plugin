@@ -2481,5 +2481,7 @@
   "billing-method-zbp": "Kod QR bank Polonia",
   "billing-field-nip": "Niverenn dell (NIP)",
   "billing-method-mnb": "Kod QR treuzkas prim Hungaria",
-  "billing-method-ips": "Kod QR IPS (Serbia)"
+  "billing-method-ips": "Kod QR IPS (Serbia)",
+  "billing-method-dk-fik": "Kartenn FI +71 (Danmark)",
+  "billing-field-creditor": "Niverenn ar c'hreder"
 }

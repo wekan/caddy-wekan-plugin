@@ -2481,5 +2481,7 @@
   "billing-method-zbp": "Pòlsczi bankòwi kòd QR",
   "billing-field-nip": "Numer pòdatkòwi (NIP)",
   "billing-method-mnb": "Wãgersczi kòd QR szëbczégò przelewù",
-  "billing-method-ips": "Kòd QR IPS (Serbiô)"
+  "billing-method-ips": "Kòd QR IPS (Serbiô)",
+  "billing-method-dk-fik": "Kôrta FI +71 (Dańskô)",
+  "billing-field-creditor": "Numer wierzëcéla"
 }

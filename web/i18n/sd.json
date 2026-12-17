@@ -2481,5 +2481,7 @@
   "billing-method-zbp": "پولش بئنڪ QR ڪوڊ",
   "billing-field-nip": "ٽيڪس نمبر (NIP)",
   "billing-method-mnb": "هنگري فوري منتقلي QR ڪوڊ",
-  "billing-method-ips": "IPS QR ڪوڊ (سربيا)"
+  "billing-method-ips": "IPS QR ڪوڊ (سربيا)",
+  "billing-method-dk-fik": "FI ڪارڊ +71 (ڊنمارڪ)",
+  "billing-field-creditor": "قرض خواه نمبر"
 }

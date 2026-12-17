@@ -2481,5 +2481,7 @@
   "billing-method-zbp": "Còdeze QR bancario połaco",
   "billing-field-nip": "Nùmaro fiscałe (NIP)",
   "billing-method-mnb": "Còdeze QR de bonìfego istantaneo ongarexe",
-  "billing-method-ips": "Còdeze QR IPS (Serbia)"
+  "billing-method-ips": "Còdeze QR IPS (Serbia)",
+  "billing-method-dk-fik": "Carta FI +71 (Danimarca)",
+  "billing-field-creditor": "Nùmaro de creditor"
 }

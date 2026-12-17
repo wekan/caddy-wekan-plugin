@@ -2481,5 +2481,7 @@
   "billing-method-zbp": "Cód QR bainc Polannach",
   "billing-field-nip": "Uimhir chánach (NIP)",
   "billing-method-mnb": "Cód QR aistrithe láithrigh Ungárach",
-  "billing-method-ips": "Cód QR IPS (an tSeirbia)"
+  "billing-method-ips": "Cód QR IPS (an tSeirbia)",
+  "billing-method-dk-fik": "Cárta FI +71 (an Danmhairg)",
+  "billing-field-creditor": "Uimhir an chreidiúnaí"
 }

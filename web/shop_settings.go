@@ -154,6 +154,8 @@ func (s *Server) shopSettingsPage(w http.ResponseWriter, r *http.Request, u *Use
 			"Enabled": index < 0 || asM(shopPaymentMethods(settings)[index])["enabled"] != false,
 			"Name":    strOf(stored["name"]), "OtherLabel": strOf(stored["label"]), "Details": strOf(stored["details"])})
 	}
+	fikIndex, fik := shopEditableMethod(shopPaymentMethods(settings), "dk-fik")
+	fikEnabled := fikIndex < 0 || asM(shopPaymentMethods(settings)[fikIndex])["enabled"] != false
 	mnbIndex, mnb := shopEditableMethod(shopPaymentMethods(settings), "mnb")
 	mnbEnabled := mnbIndex < 0 || asM(shopPaymentMethods(settings)[mnbIndex])["enabled"] != false
 	ipsIndex, ips := shopEditableMethod(shopPaymentMethods(settings), "ips")
@@ -509,6 +511,7 @@ func (s *Server) shopSettingsPage(w http.ResponseWriter, r *http.Request, u *Use
 			enabled          bool
 		}{
 			{"promptpay", "promptpayTarget", "target", promptEnabled},
+			{"dk-fik", "fikCreditor", "creditor", fikEnabled},
 			{"mnb", "mnbIBAN", "iban", mnbEnabled},
 			{"ips", "ipsAccount", "account", ipsEnabled},
 			{"spayd", "spaydIBAN", "iban", spaydEnabled},
@@ -532,6 +535,8 @@ func (s *Server) shopSettingsPage(w http.ResponseWriter, r *http.Request, u *Use
 			method := bson.M{"type": option.kind, option.key: value}
 			remove := value == ""
 			switch option.kind {
+			case "dk-fik":
+				valid = valid && (remove || (len(value) == 8 && shopDigits.MatchString(value)))
 			case "mnb":
 				iban := normalizeShopBankCode(value)
 				bic := normalizeShopBankCode(r.PostForm.Get("mnbBIC"))
@@ -820,6 +825,7 @@ func (s *Server) shopSettingsPage(w http.ResponseWriter, r *http.Request, u *Use
 		"ManualMethods":     manual,
 		"FiBankName":        strOf(fiBank["name"]), "FiBankIBAN": strOf(fiBank["iban"]), "FiBankBIC": strOf(fiBank["bic"]), "FiBankEnabled": fiBankEnabled,
 		"SEPAName": strOf(sepa["name"]), "SEPAIBAN": strOf(sepa["iban"]), "SEPABIC": strOf(sepa["bic"]), "SEPAEnabled": sepaEnabled,
+		"FikCreditor": strOf(fik["creditor"]), "FikEnabled": fikEnabled,
 		"MnbIBAN": strOf(mnb["iban"]), "MnbBIC": strOf(mnb["bic"]), "MnbName": strOf(mnb["name"]), "MnbEnabled": mnbEnabled,
 		"IpsAccount": strOf(ips["account"]), "IpsName": strOf(ips["name"]), "IpsEnabled": ipsEnabled,
 		"SpaydIBAN": strOf(spayd["iban"]), "SpaydBIC": strOf(spayd["bic"]), "SpaydEnabled": spaydEnabled,

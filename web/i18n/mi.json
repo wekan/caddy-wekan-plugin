@@ -2481,5 +2481,7 @@
   "billing-method-zbp": "Waehere QR pēke o Pōrana",
   "billing-field-nip": "Tau tāke (NIP)",
   "billing-method-mnb": "Waehere QR whakawhiti tonu o Hanekeri",
-  "billing-method-ips": "Waehere QR IPS (Serapia)"
+  "billing-method-ips": "Waehere QR IPS (Serapia)",
+  "billing-method-dk-fik": "Kāri FI +71 (Tenemāka)",
+  "billing-field-creditor": "Tau kaituku nama"
 }

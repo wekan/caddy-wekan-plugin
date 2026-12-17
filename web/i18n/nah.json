@@ -2481,5 +2481,7 @@
   "billing-method-zbp": "QR tomincalli Polonia",
   "billing-field-nip": "Tlapohualli tlacalaquilli (NIP)",
   "billing-method-mnb": "QR niman mopanahuia Hungría",
-  "billing-method-ips": "QR IPS (Serbia)"
+  "billing-method-ips": "QR IPS (Serbia)",
+  "billing-method-dk-fik": "Amatl FI +71 (Dinamarca)",
+  "billing-field-creditor": "Tlapohualli tetlaneuhqui"
 }

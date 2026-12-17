@@ -2481,5 +2481,7 @@
   "billing-method-zbp": "Polsk bank-QR-kode",
   "billing-field-nip": "Skattenummer (NIP)",
   "billing-method-mnb": "Ungarsk QR-kode til straksoverførsel",
-  "billing-method-ips": "IPS-QR-kode (Serbien)"
+  "billing-method-ips": "IPS-QR-kode (Serbien)",
+  "billing-method-dk-fik": "FI-kort +71 (Danmark)",
+  "billing-field-creditor": "Kreditornummer"
 }

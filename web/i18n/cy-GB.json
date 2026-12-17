@@ -2481,5 +2481,7 @@
   "billing-method-zbp": "Cod QR banc Pwylaidd",
   "billing-field-nip": "Rhif treth (NIP)",
   "billing-method-mnb": "Cod QR trosglwyddiad sydyn Hwngaraidd",
-  "billing-method-ips": "Cod QR IPS (Serbia)"
+  "billing-method-ips": "Cod QR IPS (Serbia)",
+  "billing-method-dk-fik": "Cerdyn FI +71 (Denmarc)",
+  "billing-field-creditor": "Rhif credydwr"
 }
