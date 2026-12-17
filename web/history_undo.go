@@ -433,13 +433,22 @@ func (s *Server) replayHistoryRow(ctx context.Context, u *User, row map[string]a
 	}
 
 	if direction != "restore" {
-		if expected == nil {
-			filter[field] = bson.M{"$exists": false}
-		} else {
-			ids, ok := read(expected)
+		// Older additions and removals omit the empty list. An incomplete
+		// edit, however, cannot tell us what to compare or write.
+		if (previous == nil && row["changeType"] != "added") || (next == nil && row["changeType"] != "removed") {
+			return false, nil
+		}
+		ids := bson.A{}
+		if expected != nil {
+			var ok bool
+			ids, ok = read(expected)
 			if !ok {
 				return false, nil
 			}
+		}
+		if len(ids) == 0 {
+			filter["$or"] = bson.A{bson.M{field: bson.M{"$exists": false}}, bson.M{field: bson.M{"$eq": ids}}}
+		} else {
 			filter[field] = bson.M{"$eq": ids}
 		}
 	}
