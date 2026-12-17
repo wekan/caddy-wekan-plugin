@@ -1027,10 +1027,23 @@ func preferRunLength(a, b, p, q, lo, hi int, lazy, outerLazy bool) bool {
 	return (x < y) == outerLazy
 }
 
+// Keep the suffix separate so its own quantifiers and character classes
+// are matched at each candidate boundary. Capturing suffixes require
+// additional replacement slots and use the general matcher.
+var repeatedRunPrefix = regexp.MustCompile(strings.TrimSuffix(boundedTemplateGroup.String(), "$") + "(.*)$")
+
 func templateRepeatedRun(value, pattern, prefix, repl string, global bool) (string, bool) {
-	start, body, end := templateRepeatEnvelope(pattern)
-	group := boundedTemplateGroup.FindStringSubmatch(body)
-	if (start != "^" && start != "") || strings.HasSuffix(end, `\z`) || strings.Contains(prefix, "m") || group == nil || group[1] == "?:" || group[4] == "," {
+	body, anchoredStart := strings.CutPrefix(pattern, "^")
+	group := repeatedRunPrefix.FindStringSubmatch(body)
+	if strings.Contains(prefix, "m") || group == nil || group[1] == "?:" || group[4] == "," {
+		return "", false
+	}
+	end := group[7]
+	if strings.ContainsAny(end, `(|^`) || strings.Contains(end, `\A`) || strings.Contains(end, `\b`) || strings.Contains(end, `\B`) {
+		return "", false
+	}
+	suffix, err := regexp.Compile(prefix + "^(?:" + end + ")")
+	if err != nil || suffix.NumSubexp() != 0 {
 		return "", false
 	}
 	run, err := syntax.Parse(prefix+group[2], syntax.Perl)
@@ -1055,14 +1068,12 @@ func templateRepeatedRun(value, pattern, prefix, repl string, global bool) (stri
 	if hi < lo {
 		return "", false
 	}
-	anchored := strings.HasSuffix(end, "$")
-	suffix := strings.TrimSuffix(end, "$")
 	valid, err := regexp.Compile("^(?:" + unit.String() + ")$")
 	if err != nil {
 		return "", false
 	}
-	overlap := !anchored && suffix != "" && valid.MatchString(suffix[:1])
-	var next []int
+	overlap := end != ""
+	var next, suffixEnds []int
 	work := 1000000
 	// Index scalar boundaries once to avoid rescanning failed starts.
 	offsets := make([]int, 0, len(value)+1)
@@ -1071,10 +1082,13 @@ func templateRepeatedRun(value, pattern, prefix, repl string, global bool) (stri
 	}
 	offsets = append(offsets, len(value))
 	if overlap {
-		next = make([]int, len(offsets))
+		next = make([]int, len(offsets)+1)
+		next[len(offsets)] = len(offsets)
+		suffixEnds = make([]int, len(offsets))
 		pos := len(offsets)
 		for i := len(offsets) - 1; i >= 0; i-- {
-			if strings.HasPrefix(value[offsets[i]:], suffix) {
+			if m := suffix.FindStringIndex(value[offsets[i]:]); m != nil {
+				suffixEnds[i] = offsets[i] + m[1]
 				pos = i
 			}
 			next[i] = pos
@@ -1091,7 +1105,7 @@ func templateRepeatedRun(value, pattern, prefix, repl string, global bool) (stri
 	var out strings.Builder
 	cursor := 0
 	for i := 0; i < len(offsets); i++ {
-		if start != "" && i != 0 {
+		if anchoredStart && i != 0 {
 			break
 		}
 		if offsets[i] < cursor {
@@ -1141,18 +1155,16 @@ func templateRepeatedRun(value, pattern, prefix, repl string, global bool) (stri
 				j = i + n
 			}
 		}
-		if anchored {
-			j = len(offsets) - 1 - len(suffix)
-		}
-		if j < i || j > stops[i] || !strings.HasPrefix(value[offsets[j]:], suffix) {
-			continue
-		}
 		n := j - i
 		least, most := max(lo, (n+run.Max-1)/run.Max), min(hi, n/run.Min)
 		if least > most {
 			continue
 		}
-		m := []int{offsets[i], offsets[j] + len(suffix), -1, -1}
+		matchEnd := offsets[j]
+		if overlap {
+			matchEnd = suffixEnds[j]
+		}
+		m := []int{offsets[i], matchEnd, -1, -1}
 		if n > 0 {
 			width := max(run.Min, n-(least-1)*run.Max)
 			if run.Flags&syntax.NonGreedy != 0 {
