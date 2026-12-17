@@ -2492,5 +2492,7 @@
   "email-domain-allowed-to-invite": "Retpoŝta domajno rajtigita inviti homojn, kiam memregistriĝo estas malŝaltita",
   "accounts-allowEmailChange": "Permesi ŝanĝon de retpoŝtadreso",
   "login": "Ensaluti",
-  "accounts-allowUserNameChange": "Ŝanĝo de uzantnomo"
+  "accounts-allowUserNameChange": "Ŝanĝo de uzantnomo",
+  "self-registration": "Memregistriĝo",
+  "login-allow": "Ensaluto: permesi"
 }

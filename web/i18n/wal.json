@@ -2492,5 +2492,7 @@
   "email-domain-allowed-to-invite": "Ba huuphen gelanaw gorddettiyo wode, asaa shoobbanaw paqqadettida iimeeliyaa domeenee",
   "accounts-allowEmailChange": "Iimeeliyaa laammanaw maata imma",
   "login": "Geliyoogaa",
-  "accounts-allowUserNameChange": "Go'ettiya asaa sunttaa laammiyoogaa"
+  "accounts-allowUserNameChange": "Go'ettiya asaa sunttaa laammiyoogaa",
+  "self-registration": "Ba huuphen xaafettiyoogaa",
+  "login-allow": "Gelanaw: Paqqadda"
 }

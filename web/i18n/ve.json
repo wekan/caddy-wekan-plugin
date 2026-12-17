@@ -2492,5 +2492,7 @@
   "email-domain-allowed-to-invite": "Domeini ḽa imeili ḽo tendelwaho u ramba vhathu, musi u ḓinwalisa ho dzimiwa",
   "accounts-allowEmailChange": "Tendela u shandula imeiḽi",
   "login": "U dzhena",
-  "accounts-allowUserNameChange": "U shandula dzina ḽa mushumisi"
+  "accounts-allowUserNameChange": "U shandula dzina ḽa mushumisi",
+  "self-registration": "U ḓiṅwalisa",
+  "login-allow": "U dzhena: tendela"
 }

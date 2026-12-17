@@ -2492,5 +2492,7 @@
   "email-domain-allowed-to-invite": "Domeni retsamba yemagetsi rinobvumirwa kukoka vanhu, kana kuzvinyoresa kwakadzimwa",
   "accounts-allowEmailChange": "bvumira Email chinja",
   "login": "Pinda",
-  "accounts-allowUserNameChange": "zita remushandisi chinja"
+  "accounts-allowUserNameChange": "zita remushandisi chinja",
+  "self-registration": "Kuzvinyoresa",
+  "login-allow": "Kupinda: bvumira"
 }

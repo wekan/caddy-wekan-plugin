@@ -2408,5 +2408,7 @@
   "email-domain-allowed-to-invite": "Дамен электроннай пошты, якому дазволена запрашаць людзей, калі самастойная рэгістрацыя выключана",
   "accounts-allowEmailChange": "Дазволіць змену электроннай пошты",
   "login": "Уваход",
-  "accounts-allowUserNameChange": "Дазволіць змену імя карыстальніка"
+  "accounts-allowUserNameChange": "Дазволіць змену імя карыстальніка",
+  "self-registration": "Самастойная рэгістрацыя",
+  "login-allow": "Уваход: дазволіць"
 }

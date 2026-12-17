@@ -2492,5 +2492,7 @@
   "email-domain-allowed-to-invite": "Domin e-mail che possa nvië jënt, canche l se registré da sëul ie desativà",
   "accounts-allowEmailChange": "Lascé mudé l e-mail",
   "login": "Azes",
-  "accounts-allowUserNameChange": "Mudazion dl inom utënt"
+  "accounts-allowUserNameChange": "Mudazion dl inom utënt",
+  "self-registration": "Se registré da sëul",
+  "login-allow": "Azes: lascé"
 }

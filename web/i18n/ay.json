@@ -2492,5 +2492,7 @@
   "email-domain-allowed-to-invite": "aruskipäwi domain iyaw sata ukaru invite people, when self-registration awa jiwtʼayata",
   "accounts-allowEmailChange": "Allow aruskipäwi mayjtʼayaña",
   "login": "Mantaña",
-  "accounts-allowUserNameChange": "Username mayjtʼayaña"
+  "accounts-allowUserNameChange": "Username mayjtʼayaña",
+  "self-registration": "Pachpa qillqantaña",
+  "login-allow": "Mantaña: Iyawsaña"
 }

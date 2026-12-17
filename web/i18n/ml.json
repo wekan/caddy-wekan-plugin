@@ -2492,5 +2492,7 @@
   "email-domain-allowed-to-invite": "സ്വയം രജിസ്ട്രേഷൻ പ്രവർത്തനരഹിതമായിരിക്കുമ്പോൾ ആളുകളെ ക്ഷണിക്കാൻ അനുവദിക്കുന്ന ഇമെയിൽ ഡൊമെയ്ൻ",
   "accounts-allowEmailChange": "ഇമെയിൽ മാറ്റം അനുവദിക്കുക",
   "login": "ലോഗിൻ",
-  "accounts-allowUserNameChange": "ഉപയോക്തൃനാമം മാറ്റുക"
+  "accounts-allowUserNameChange": "ഉപയോക്തൃനാമം മാറ്റുക",
+  "self-registration": "സ്വയം രജിസ്ട്രേഷൻ",
+  "login-allow": "ലോഗിൻ: അനുവദിക്കുക"
 }

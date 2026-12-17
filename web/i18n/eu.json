@@ -2492,5 +2492,7 @@
   "email-domain-allowed-to-invite": "Jendea gonbidatzeko baimena duen posta-domeinua, norberaren erregistroa desgaituta dagoenean",
   "accounts-allowEmailChange": "Baimendu e-mail aldaketa",
   "login": "Hasi saioa",
-  "accounts-allowUserNameChange": "Baimendu erabiltzaile-izena aldatzea"
+  "accounts-allowUserNameChange": "Baimendu erabiltzaile-izena aldatzea",
+  "self-registration": "Norberaren erregistroa",
+  "login-allow": "Saioa hastea: baimendu"
 }

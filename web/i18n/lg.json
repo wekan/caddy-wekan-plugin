@@ -2492,5 +2492,7 @@
   "email-domain-allowed-to-invite": "Imeyilo domain allowed eri yita abantu, nga self-registration kiri kiremesezza",
   "accounts-allowEmailChange": "Allow Imeyilo Kyusa",
   "login": "Okuyingira",
-  "accounts-allowUserNameChange": "Erinnya-ly'omukozesa Kyusa"
+  "accounts-allowUserNameChange": "Erinnya-ly'omukozesa Kyusa",
+  "self-registration": "Okwewandiisa ggwe kennyini",
+  "login-allow": "Okuyingira: Allow"
 }

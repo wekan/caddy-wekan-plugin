@@ -2492,5 +2492,7 @@
   "email-domain-allowed-to-invite": "ကိုယ်တိုင်မှတ်ပုံတင်ခြင်း ပိတ်ထားချိန်တွင် လူများဖိတ်ကြားခွင့်ရှိသော အီးမေးလ်ဒိုမိန်း",
   "accounts-allowEmailChange": "အီးမေးလ်ပြောင်းခြင်း ခွင့်ပြုရန်",
   "login": "ဝင်ရောက်ရန်",
-  "accounts-allowUserNameChange": "အသုံးပြုသူအမည် ပြောင်းခြင်း"
+  "accounts-allowUserNameChange": "အသုံးပြုသူအမည် ပြောင်းခြင်း",
+  "self-registration": "ကိုယ်တိုင် မှတ်ပုံတင်ခြင်း",
+  "login-allow": "ဝင်ရောက်မှု- ခွင့်ပြုရန်"
 }

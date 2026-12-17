@@ -2492,5 +2492,7 @@
   "email-domain-allowed-to-invite": "Domeni de corrièl autorizat a convidar de gents, quand l'auto-inscripcion es desactivada",
   "accounts-allowEmailChange": "Autorizar lo cambiament d’adreça de corrièl",
   "login": "Connexion",
-  "accounts-allowUserNameChange": "Cambiament del nom d’utilizaire"
+  "accounts-allowUserNameChange": "Cambiament del nom d’utilizaire",
+  "self-registration": "Auto-inscripcion",
+  "login-allow": "Connexion : autorizar"
 }

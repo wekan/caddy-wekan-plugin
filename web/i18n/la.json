@@ -2492,5 +2492,7 @@
   "email-domain-allowed-to-invite": "Dominium inscriptionis electronicae cui homines invitare licet, cum propria inscriptio inactiva est",
   "accounts-allowEmailChange": "Permitte mutationem inscriptionis electronicae",
   "login": "Introitus",
-  "accounts-allowUserNameChange": "Mutatio nominis usoris"
+  "accounts-allowUserNameChange": "Mutatio nominis usoris",
+  "self-registration": "Adscriptio propria",
+  "login-allow": "Ingressus: permitte"
 }

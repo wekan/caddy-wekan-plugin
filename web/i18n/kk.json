@@ -2492,5 +2492,7 @@
   "email-domain-allowed-to-invite": "Өзін-өзі тіркеу өшірілгенде адамдарды шақыруға рұқсат етілген электрондық пошта домені",
   "accounts-allowEmailChange": "Электрондық поштаны өзгертуге рұқсат беру",
   "login": "Кіру",
-  "accounts-allowUserNameChange": "Пайдаланушы атын өзгерту"
+  "accounts-allowUserNameChange": "Пайдаланушы атын өзгерту",
+  "self-registration": "Өзін-өзі тіркеу",
+  "login-allow": "Кіру: рұқсат беру"
 }

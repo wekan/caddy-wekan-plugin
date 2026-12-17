@@ -2492,5 +2492,7 @@
   "email-domain-allowed-to-invite": "Magaca goobta iimaylka ee loo oggol yahay inuu dadka martiqaado marka isdiiwaangelinta qofku dansan tahay",
   "accounts-allowEmailChange": "Oggolow Beddelka Iimaylka",
   "login": "Gelitaan",
-  "accounts-allowUserNameChange": "Beddelka Magaca Isticmaalaha"
+  "accounts-allowUserNameChange": "Beddelka Magaca Isticmaalaha",
+  "self-registration": "Is-diiwaangelin",
+  "login-allow": "Gelitaan: Oggolow"
 }

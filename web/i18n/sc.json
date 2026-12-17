@@ -2492,5 +2492,7 @@
   "email-domain-allowed-to-invite": "Domìniu de posta eletrònica autorizadu a invitare persones, cando s'autoregistratzione est disativada",
   "accounts-allowEmailChange": "Permite su càmbiu de posta eletrònica",
   "login": "Atzessu",
-  "accounts-allowUserNameChange": "Càmbiu de su nùmene de utente"
+  "accounts-allowUserNameChange": "Càmbiu de su nùmene de utente",
+  "self-registration": "Autoregistratzione",
+  "login-allow": "Atzessu: permite"
 }

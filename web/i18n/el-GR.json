@@ -2492,5 +2492,7 @@
   "email-domain-allowed-to-invite": "Τομέας email που επιτρέπεται να προσκαλεί άτομα, όταν η αυτόματη εγγραφή είναι απενεργοποιημένη",
   "accounts-allowEmailChange": "Επίτρεψε Αλλαγή Email",
   "login": "Σύνδεση",
-  "accounts-allowUserNameChange": "Επίτρεψε Αλλαγή Ονόματος χρήστη"
+  "accounts-allowUserNameChange": "Επίτρεψε Αλλαγή Ονόματος χρήστη",
+  "self-registration": "Αυτόματη εγγραφή",
+  "login-allow": "Σύνδεση: να επιτρέπεται"
 }

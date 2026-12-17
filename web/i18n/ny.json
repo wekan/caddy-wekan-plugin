@@ -2492,5 +2492,7 @@
   "email-domain-allowed-to-invite": "Domeni ya imelo yololedwa kuitanira anthu pamene kudzilembetsa kwayimitsidwa",
   "accounts-allowEmailChange": "Lolani kusintha imelo",
   "login": "Kulowa",
-  "accounts-allowUserNameChange": "Kusintha dzina la wogwiritsa ntchito"
+  "accounts-allowUserNameChange": "Kusintha dzina la wogwiritsa ntchito",
+  "self-registration": "Kudzilembetsa",
+  "login-allow": "Kulowa: Lolani"
 }

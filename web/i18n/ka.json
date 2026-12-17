@@ -2492,5 +2492,7 @@
   "email-domain-allowed-to-invite": "ელფოსტის დომენი, რომელსაც შეუძლია ხალხის მოწვევა, როცა თვითრეგისტრაცია გამორთულია",
   "accounts-allowEmailChange": "ელ.ფოსტის ცვლილების უფლების დაშვება",
   "login": "შესვლა",
-  "accounts-allowUserNameChange": "მომხმარებლის სახელის ცვლილების უფლების  დაშვება"
+  "accounts-allowUserNameChange": "მომხმარებლის სახელის ცვლილების უფლების  დაშვება",
+  "self-registration": "თვითრეგისტრაცია",
+  "login-allow": "შესვლა: დაშვება"
 }

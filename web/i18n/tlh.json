@@ -2495,5 +2495,7 @@
   "email-domain-allowed-to-invite": "QIn De' Daq: ngoQ ghItlh je' chu'be'DI', nuvpu' rI'laH",
   "accounts-allowEmailChange": "jabbI'ID pong choHmeH chaw'",
   "login": "'elmeH Qu'",
-  "accounts-allowUserNameChange": "lo'wI' pong choH"
+  "accounts-allowUserNameChange": "lo'wI' pong choH",
+  "self-registration": "ngoQ ghItlh je'",
+  "login-allow": "'el: chaw'"
 }

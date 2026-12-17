@@ -2492,5 +2492,7 @@
   "email-domain-allowed-to-invite": "Yeroo of-galmeessuun dhaamsaa ta’u, domeenii imeelii namoota affeeruuf hayyamame",
   "accounts-allowEmailChange": "Jijjiirama Imeelii Hayyami",
   "login": "Seensa",
-  "accounts-allowUserNameChange": "Jijjiirama Maqaa Fayyadamaa"
+  "accounts-allowUserNameChange": "Jijjiirama Maqaa Fayyadamaa",
+  "self-registration": "Of-Galmeessuu",
+  "login-allow": "Seensa: Hayyami"
 }

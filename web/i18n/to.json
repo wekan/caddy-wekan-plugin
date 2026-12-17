@@ -2492,5 +2492,7 @@
   "email-domain-allowed-to-invite": "Tomeni ʻīmeili ʻoku ngofua ke fakaafeʻi ha kakai, ʻi he taimi kuo tāmateʻi ai ʻa e lēsista fakafoʻituitui",
   "accounts-allowEmailChange": "Fakaʻatā ke Liliu ʻa e ʻĪmeili",
   "login": "Hū ki loto",
-  "accounts-allowUserNameChange": "Liliu ʻo e Hingoa Tokotaha Ngāue"
+  "accounts-allowUserNameChange": "Liliu ʻo e Hingoa Tokotaha Ngāue",
+  "self-registration": "Lesisita Fakafoʻituitui",
+  "login-allow": "Hū ki loto: Ngofua"
 }

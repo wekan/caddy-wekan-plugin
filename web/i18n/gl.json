@@ -2492,5 +2492,7 @@
   "email-domain-allowed-to-invite": "Dominio de correo autorizado a convidar persoas, cando o autorrexistro está desactivado",
   "accounts-allowEmailChange": "Permitir cambiar o correo electrónico",
   "login": "Iniciar sesión",
-  "accounts-allowUserNameChange": "Permitir cambiar o nome de usuario"
+  "accounts-allowUserNameChange": "Permitir cambiar o nome de usuario",
+  "self-registration": "Autorrexistro",
+  "login-allow": "Acceso: permitir"
 }

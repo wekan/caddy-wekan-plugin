@@ -2492,5 +2492,7 @@
   "email-domain-allowed-to-invite": "Yasana ni imeli e vakatarai me sureti ira na tamata, ni boko na vola-yaca vakataki iko",
   "accounts-allowEmailChange": "Vakatara na Veisau ni Imeli",
   "login": "Curu",
-  "accounts-allowUserNameChange": "Veisau ni Yaca ni Vakayagataka"
+  "accounts-allowUserNameChange": "Veisau ni Yaca ni Vakayagataka",
+  "self-registration": "Vola-yaca vakataki iko",
+  "login-allow": "Curu: Vakatara"
 }

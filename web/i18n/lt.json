@@ -2492,5 +2492,7 @@
   "email-domain-allowed-to-invite": "El. pašto sritis, kuriai leidžiama kviesti žmones, kai savarankiška registracija išjungta",
   "accounts-allowEmailChange": "Leisti pakeisti el. pašto adresą",
   "login": "Prisijungti",
-  "accounts-allowUserNameChange": "Leisti keisti vartotojo vardą"
+  "accounts-allowUserNameChange": "Leisti keisti vartotojo vardą",
+  "self-registration": "Savarankiška registracija",
+  "login-allow": "Prisijungimas: leisti"
 }

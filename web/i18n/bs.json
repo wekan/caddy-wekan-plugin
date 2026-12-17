@@ -2492,5 +2492,7 @@
   "email-domain-allowed-to-invite": "Domena e-pošte koja smije pozivati osobe, kada je samostalna registracija isključena",
   "accounts-allowEmailChange": "Dozvoli promjenu Email-a",
   "login": "Prijava",
-  "accounts-allowUserNameChange": "Dozvoli promjenu korisničkog imena"
+  "accounts-allowUserNameChange": "Dozvoli promjenu korisničkog imena",
+  "self-registration": "Samostalna registracija",
+  "login-allow": "Prijava: dopusti"
 }

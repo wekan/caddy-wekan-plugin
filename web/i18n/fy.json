@@ -2492,5 +2492,7 @@
   "email-domain-allowed-to-invite": "E-maildomein dat minsken útnûgje mei, as selsregistraasje útskeakele is",
   "accounts-allowEmailChange": "E-postferoaring tastean",
   "login": "Oanmelde",
-  "accounts-allowUserNameChange": "Feroarje brûkersnamme tastean"
+  "accounts-allowUserNameChange": "Feroarje brûkersnamme tastean",
+  "self-registration": "Selsregistraasje",
+  "login-allow": "Oanmelde: tastean"
 }

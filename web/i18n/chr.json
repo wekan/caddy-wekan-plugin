@@ -2492,5 +2492,7 @@
   "email-domain-allowed-to-invite": "ᎢᎦᎵᏍᏓᏴᏗ ᎠᏰᎵ ᏴᏫ ᎤᏂᏯᏅᏗ ᎤᎵᏍᎪᎸᏓ, ᎤᏩᏒ ᎠᏴᎯᎲ ᎠᏍᏚᎲᎢ ᎨᏒ",
   "accounts-allowEmailChange": "ᎢᎦᎵᏍᏓᏴᏗ ᎪᏪᎵ ᎦᏁᏟᏴᏍᏗ ᎠᎵᏍᏓᏁᏗ",
   "login": "ᎠᏴᎯᎲ",
-  "accounts-allowUserNameChange": "ᎬᏗᏍᎩ ᎤᏙᎥ ᎦᏁᏟᏴᏍᏗ"
+  "accounts-allowUserNameChange": "ᎬᏗᏍᎩ ᎤᏙᎥ ᎦᏁᏟᏴᏍᏗ",
+  "self-registration": "ᎤᏩᏒ ᎬᏗᏍᎩ ᎪᏪᎵ ᎠᏓᏁᎸ",
+  "login-allow": "ᎠᏴᎯᎲ: ᎤᎵᏍᎪᎸᏓ"
 }

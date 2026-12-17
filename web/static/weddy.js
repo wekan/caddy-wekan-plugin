@@ -9126,7 +9126,7 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     }
   });
 
-  up.on('submit', '.js-admin-meeting-features, .js-admin-billing-feature, .js-admin-domain-invites, .js-admin-email-change, .js-admin-username-change', async function (event, form) {
+  up.on('submit', '.js-admin-meeting-features, .js-admin-billing-feature, .js-admin-domain-invites, .js-admin-email-change, .js-admin-username-change, .js-admin-registration', async function (event, form) {
     event.preventDefault();
     var submit = form.querySelector('button[type=submit]');
     if (submit.disabled) return;
@@ -9143,7 +9143,9 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
         return;
       }
       var fields = {};
-      if (form.matches('.js-admin-domain-invites')) {
+      if (form.matches('.js-admin-registration')) {
+        fields.disableRegistration = !settings.has('registration');
+      } else if (form.matches('.js-admin-domain-invites')) {
         fields.allowDomainInvitations = settings.has('allowDomainInvitations');
         fields.mailDomainName = settings.get('mailDomainName').trim();
       } else if (form.matches('.js-admin-billing-feature')) {

@@ -2492,5 +2492,7 @@
   "email-domain-allowed-to-invite": "Dominio de email che pol invitar zente, co la registrasion da soli la xe dismessa",
   "accounts-allowEmailChange": "Permeti de canbiar ła email",
   "login": "Intra",
-  "accounts-allowUserNameChange": "Canbio del nome utente"
+  "accounts-allowUserNameChange": "Canbio del nome utente",
+  "self-registration": "Autorejistrasion",
+  "login-allow": "Entrada: parmeti"
 }

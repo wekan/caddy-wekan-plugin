@@ -2492,5 +2492,7 @@
   "email-domain-allowed-to-invite": "Email-domen, kudamb voib kucta rahvast, konz iččeze registracii om kel'tud",
   "accounts-allowEmailChange": "Laske vajehtada email-počtan adresad",
   "login": "Tule",
-  "accounts-allowUserNameChange": "Kävutajan nimen vajehtamine"
+  "accounts-allowUserNameChange": "Kävutajan nimen vajehtamine",
+  "self-registration": "Iččeze registracii",
+  "login-allow": "Tulend: Laske"
 }

@@ -2492,5 +2492,7 @@
   "email-domain-allowed-to-invite": "Fearann ríomhphoist a bhfuil cead aige cuireadh a thabhairt do dhaoine nuair atá féinchlárú díchumasaithe",
   "accounts-allowEmailChange": "Ceadaigh Athrú Ríomhphoist",
   "login": "Logáil isteach",
-  "accounts-allowUserNameChange": "Athrú Ainm Úsáideora"
+  "accounts-allowUserNameChange": "Athrú Ainm Úsáideora",
+  "self-registration": "Féinchlárú",
+  "login-allow": "Logáil isteach: Ceadaigh"
 }

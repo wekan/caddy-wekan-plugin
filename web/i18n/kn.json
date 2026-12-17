@@ -2492,5 +2492,7 @@
   "email-domain-allowed-to-invite": "ಸ್ವಯಂ-ನೋಂದಣಿ ನಿಷ್ಕ್ರಿಯವಾಗಿದ್ದಾಗ ಜನರನ್ನು ಆಹ್ವಾನಿಸಲು ಅನುಮತಿಸಲಾದ ಇಮೇಲ್ ಡೊಮೇನ್",
   "accounts-allowEmailChange": "ಇಮೇಲ್ ಬದಲಾವಣೆಗೆ ಅನುಮತಿಸಿ",
   "login": "ಲಾಗಿನ್",
-  "accounts-allowUserNameChange": "ಬಳಕೆದಾರಹೆಸರು ಬದಲಾವಣೆ"
+  "accounts-allowUserNameChange": "ಬಳಕೆದಾರಹೆಸರು ಬದಲಾವಣೆ",
+  "self-registration": "ಸ್ವಯಂ-ನೋಂದಣಿ",
+  "login-allow": "ಲಾಗಿನ್: ಅನುಮತಿಸಿ"
 }

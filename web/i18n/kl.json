@@ -2492,5 +2492,7 @@
   "email-domain-allowed-to-invite": "Nammineq nalunaarsorneq atorunnaarsimappat emailip domænia inunnik qaaqqusisinnaatitaasoq",
   "accounts-allowEmailChange": "Emailip allanngortinnera akueriguk",
   "login": "Iserneq",
-  "accounts-allowUserNameChange": "Atuisup aqqa allanngortiguk"
+  "accounts-allowUserNameChange": "Atuisup aqqa allanngortiguk",
+  "self-registration": "Nammineq nalunaarsorneq",
+  "login-allow": "Iserneq: Akueriguk"
 }

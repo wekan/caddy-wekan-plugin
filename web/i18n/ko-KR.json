@@ -2492,5 +2492,7 @@
   "email-domain-allowed-to-invite": "자가 가입이 꺼져 있을 때 초대할 수 있는 이메일 도메인",
   "accounts-allowEmailChange": "이메일 변경 허용",
   "login": "로그인",
-  "accounts-allowUserNameChange": "유저 이름 변경 허용"
+  "accounts-allowUserNameChange": "유저 이름 변경 허용",
+  "self-registration": "자가 가입",
+  "login-allow": "로그인: 허용"
 }

@@ -2492,5 +2492,7 @@
   "email-domain-allowed-to-invite": "Àrainn puist-d ceadaichte airson daoine a chuireadh nuair a tha fèin-chlàradh à comas",
   "accounts-allowEmailChange": "Ceadaich Atharrachadh Puist-d",
   "login": "Clàradh a-steach",
-  "accounts-allowUserNameChange": "Atharrachadh Ainm-cleachdaiche"
+  "accounts-allowUserNameChange": "Atharrachadh Ainm-cleachdaiche",
+  "self-registration": "Fèin-chlàradh",
+  "login-allow": "Clàradh a-steach: Ceadaich"
 }

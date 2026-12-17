@@ -2492,5 +2492,7 @@
   "email-domain-allowed-to-invite": "Өөрөө бүридхүүлгэ унтараалтатай үедэ хүнүүдые уриха эрхэтэй сахим шууданай домэйн",
   "accounts-allowEmailChange": "Сахим шуудан хубилгые зүбшөөхэ",
   "login": "Нэбтэрэлгэ",
-  "accounts-allowUserNameChange": "Хэрэглэгчын нэрэ хубилгаха"
+  "accounts-allowUserNameChange": "Хэрэглэгчын нэрэ хубилгаха",
+  "self-registration": "Өөрөө бүридхүүлгэ",
+  "login-allow": "Нэбтэрэлгэ: зүбшөөхэ"
 }

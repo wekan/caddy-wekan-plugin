@@ -2492,5 +2492,7 @@
   "email-domain-allowed-to-invite": "دامنهٔ ایمیلی که هنگام غیرفعال بودن ثبت‌نام خودکار، اجازهٔ دعوت افراد را دارد",
   "accounts-allowEmailChange": "اجازه تغییر ایمیل",
   "login": "ورود",
-  "accounts-allowUserNameChange": "اجازه تغییر نام کاربری"
+  "accounts-allowUserNameChange": "اجازه تغییر نام کاربری",
+  "self-registration": "ثبت‌نام خودکار",
+  "login-allow": "ورود: اجازه دادن"
 }

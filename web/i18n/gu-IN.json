@@ -2492,5 +2492,7 @@
   "email-domain-allowed-to-invite": "સ્વ-નોંધણી બંધ હોય ત્યારે લોકોને આમંત્રણ આપવા માટે માન્ય ઈમેલ ડોમેન",
   "accounts-allowEmailChange": "ઇમેઇલ બદલવાની મંજૂરી આપો",
   "login": "લૉગિન કરો",
-  "accounts-allowUserNameChange": "વપરાશકર્તાનામ બદલવાની મંજૂરી આપો"
+  "accounts-allowUserNameChange": "વપરાશકર્તાનામ બદલવાની મંજૂરી આપો",
+  "self-registration": "સ્વ-નોંધણી",
+  "login-allow": "લોગિન: પરવાનગી આપો"
 }

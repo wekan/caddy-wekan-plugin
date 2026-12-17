@@ -2492,5 +2492,7 @@
   "email-domain-allowed-to-invite": "Хӑй тӗллӗн регистраци сӳнтернӗ чухне ҫынсене чӗнме ирӗк панӑ электронлӑ почта доменӗ",
   "accounts-allowEmailChange": "Электронлӑ пуштӑна улӑштарма май парас",
   "login": "Системӑна кӗрес",
-  "accounts-allowUserNameChange": "Усӑҫӑ ятне улӑштарас"
+  "accounts-allowUserNameChange": "Усӑҫӑ ятне улӑштарас",
+  "self-registration": "Хӑй тӗллӗн регистрациленес",
+  "login-allow": "Системӑна кӗрес: ирӗк парас"
 }

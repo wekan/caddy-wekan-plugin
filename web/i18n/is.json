@@ -2492,5 +2492,7 @@
   "email-domain-allowed-to-invite": "Netfangslén sem má bjóða fólki þegar sjálfsskráning er óvirk",
   "accounts-allowEmailChange": "Leyfa breytingu á netfangi",
   "login": "Innskráning",
-  "accounts-allowUserNameChange": "Breyting notandanafns"
+  "accounts-allowUserNameChange": "Breyting notandanafns",
+  "self-registration": "Sjálfsskráning",
+  "login-allow": "Innskráning: Leyfa"
 }

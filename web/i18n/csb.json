@@ -2492,5 +2492,7 @@
   "email-domain-allowed-to-invite": "Domena e-mail uprawniona do zapraszania osòb, gdy samodzielna rejestracëjô jest wyłączona",
   "accounts-allowEmailChange": "Pòzwôlôj na zmianã adresu e-mail",
   "login": "Logowanié",
-  "accounts-allowUserNameChange": "Zmiana miona brëkòwnika"
+  "accounts-allowUserNameChange": "Zmiana miona brëkòwnika",
+  "self-registration": "Samodzielna rejestracëjô",
+  "login-allow": "Logowanié: zezwòl"
 }

@@ -2492,5 +2492,7 @@
   "email-domain-allowed-to-invite": "Dominne d' emile ki pout convî des djins, cwand l' si-minme eredjistraedje est dismetou",
   "accounts-allowEmailChange": "Permete li candjmint d' adresse emile",
   "login": "Si elodjî",
-  "accounts-allowUserNameChange": "Candjmint do no d' uzeu"
+  "accounts-allowUserNameChange": "Candjmint do no d' uzeu",
+  "self-registration": "Si-minme eredjistraedje",
+  "login-allow": "Elodjaedje : permete"
 }

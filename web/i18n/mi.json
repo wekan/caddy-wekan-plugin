@@ -2492,5 +2492,7 @@
   "email-domain-allowed-to-invite": "Rohe īmēra e whakaaetia ana ki te pōhiri tangata ina monokia te rēhitatanga-whaiaro",
   "accounts-allowEmailChange": "Whakaae Huringa Īmēra",
   "login": "Takiuru",
-  "accounts-allowUserNameChange": "Huringa Ingoa Kaiwhakamahi"
+  "accounts-allowUserNameChange": "Huringa Ingoa Kaiwhakamahi",
+  "self-registration": "Rēhitatanga Whaiaro",
+  "login-allow": "Takiuru: Whakaae"
 }

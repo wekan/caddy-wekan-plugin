@@ -2492,5 +2492,7 @@
   "email-domain-allowed-to-invite": "Runakunata invitanapaq saqisqa email suyu, kikin qillqakuy wañusqa kaptin",
   "accounts-allowEmailChange": "Elektroniku chaskita tikrayta saqiy",
   "login": "Yaykuy",
-  "accounts-allowUserNameChange": "Llamkaqpa sutinta tikray"
+  "accounts-allowUserNameChange": "Llamkaqpa sutinta tikray",
+  "self-registration": "Kikinmanta qillqakuy",
+  "login-allow": "Yaykuy: Saqiy"
 }

@@ -2432,5 +2432,7 @@
   "email-domain-allowed-to-invite": "在关闭自助注册时，允许邀请他人的电子邮件域名",
   "accounts-allowEmailChange": "允许邮箱变更",
   "login": "登录",
-  "accounts-allowUserNameChange": "允许变更用户名"
+  "accounts-allowUserNameChange": "允许变更用户名",
+  "self-registration": "自助注册",
+  "login-allow": "登录：允许"
 }

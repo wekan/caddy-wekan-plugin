@@ -2492,5 +2492,7 @@
   "email-domain-allowed-to-invite": "Ñe'ẽveve tenda réra ikatúva oipepirũ tapicha, jehaika ijeheguíva oñembogue jave",
   "accounts-allowEmailChange": "Eheja ñanduti veve ñemoambue",
   "login": "Jeike",
-  "accounts-allowUserNameChange": "Puruhára réra ñemoambue"
+  "accounts-allowUserNameChange": "Puruhára réra ñemoambue",
+  "self-registration": "Ñemboheraguapy ijehegui",
+  "login-allow": "Jeike: Eheja"
 }

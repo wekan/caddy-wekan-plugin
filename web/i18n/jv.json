@@ -2492,5 +2492,7 @@
   "email-domain-allowed-to-invite": "Domain email sing diidini ngundang wong nalika pendaftaran mandiri dipateni",
   "accounts-allowEmailChange": "Idini Owah-owahan Email",
   "login": "Mlebu",
-  "accounts-allowUserNameChange": "Owah-owahan Jeneng Pangguna"
+  "accounts-allowUserNameChange": "Owah-owahan Jeneng Pangguna",
+  "self-registration": "Pendaftaran Mandiri",
+  "login-allow": "Mlebu: Idini"
 }

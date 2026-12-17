@@ -2492,5 +2492,7 @@
   "email-domain-allowed-to-invite": "מתחם דוא\"ל שמורשה להזמין אנשים, כאשר ההרשמה העצמית מושבתת",
   "accounts-allowEmailChange": "לאפשר שינוי דוא״ל",
   "login": "כניסה",
-  "accounts-allowUserNameChange": "לאפשר שינוי שם משתמש"
+  "accounts-allowUserNameChange": "לאפשר שינוי שם משתמש",
+  "self-registration": "הרשמה עצמית",
+  "login-allow": "כניסה: לאפשר"
 }

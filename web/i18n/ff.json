@@ -2492,5 +2492,7 @@
   "email-domain-allowed-to-invite": "Domen iimeel yamiraaɗo noddude yimɓe, so binnditagol hoore mum dartinaama",
   "accounts-allowEmailChange": "Yamir baylugol iimeel",
   "login": "Ceŋagol",
-  "accounts-allowUserNameChange": "Baylugol innde kuutoro"
+  "accounts-allowUserNameChange": "Baylugol innde kuutoro",
+  "self-registration": "Binnditagol hoore mum",
+  "login-allow": "Ceŋagol: Yamir"
 }

@@ -2492,5 +2492,7 @@
   "email-domain-allowed-to-invite": "Àgbègbè ímeèlì tí a gbà láàyè láti pe àwọn ènìyàn, nígbà tí ìforúkọsílẹ̀ ara ẹni bá wà ní pipa",
   "accounts-allowEmailChange": "Gba Imeeli Yipada",
   "login": "Wo ile",
-  "accounts-allowUserNameChange": "Gba Orukọ olumulo laaye"
+  "accounts-allowUserNameChange": "Gba Orukọ olumulo laaye",
+  "self-registration": "Ìforúkọsílẹ̀ ara ẹni",
+  "login-allow": "Wíwọlé: gbà láàyè"
 }

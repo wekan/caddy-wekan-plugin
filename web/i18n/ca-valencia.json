@@ -2408,5 +2408,7 @@
   "email-domain-allowed-to-invite": "Domini de correu autoritzat a convidar persones, quan l'autoregistre està desactivat",
   "accounts-allowEmailChange": "Permet modificar correu electrònic",
   "login": "Inici de sessió",
-  "accounts-allowUserNameChange": "Permet el canvi de nom d'usuari"
+  "accounts-allowUserNameChange": "Permet el canvi de nom d'usuari",
+  "self-registration": "Autoregistre",
+  "login-allow": "Inici de sessió: permet"
 }

@@ -2492,5 +2492,7 @@
   "email-domain-allowed-to-invite": "خود رجسٹریشن بند آسنس پؠٹھ لُکھن دعوت دِنچ اجازت وول ای میل ڈومین",
   "accounts-allowEmailChange": "ای میل تبدیلی ہِنٛز اجازت دِیو",
   "login": "لاگ اِن",
-  "accounts-allowUserNameChange": "صارف ناو تبدیلی"
+  "accounts-allowUserNameChange": "صارف ناو تبدیلی",
+  "self-registration": "خود رجسٹریشن",
+  "login-allow": "لاگ اِن: اجازت دِیو"
 }

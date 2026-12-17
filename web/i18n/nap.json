@@ -2492,5 +2492,7 @@
   "email-domain-allowed-to-invite": "Dominio email autorizzato a invitare perzone, quanno l'autoregistrazione è disattivata",
   "accounts-allowEmailChange": "Permetti cagna 'e ll'email",
   "login": "Accesso",
-  "accounts-allowUserNameChange": "Permette 'a cagna d' 'o nomme utente"
+  "accounts-allowUserNameChange": "Permette 'a cagna d' 'o nomme utente",
+  "self-registration": "Autoregistrazzione",
+  "login-allow": "Accesso: permette"
 }

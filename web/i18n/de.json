@@ -2497,5 +2497,7 @@
   "email-domain-allowed-to-invite": "E-Mail-Domäne, die Personen einladen darf, wenn die Selbstregistrierung deaktiviert ist",
   "accounts-allowEmailChange": "Ändern der E-Mailadresse erlauben",
   "login": "Anmeldung",
-  "accounts-allowUserNameChange": "Ändern des Benutzernamens erlauben"
+  "accounts-allowUserNameChange": "Ändern des Benutzernamens erlauben",
+  "self-registration": "Selbstregistrierung",
+  "login-allow": "Anmeldung: erlauben"
 }

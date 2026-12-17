@@ -2492,5 +2492,7 @@
   "email-domain-allowed-to-invite": "ራስን መመዝገብ ሲዘጋ ሰዎችን ለመጋበዝ የተፈቀደ የኢሜይል ጎራ",
   "accounts-allowEmailChange": "ኢሜይል መቀየርን ፍቀድ",
   "login": "መግቢያ",
-  "accounts-allowUserNameChange": "የተጠቃሚ ስም ለውጥ"
+  "accounts-allowUserNameChange": "የተጠቃሚ ስም ለውጥ",
+  "self-registration": "ራስን መመዝገብ",
+  "login-allow": "መግቢያ፦ ፍቀድ"
 }

@@ -2492,5 +2492,7 @@
   "email-domain-allowed-to-invite": "E-maildomæne der må invitere personer, når selvregistrering er slået fra",
   "accounts-allowEmailChange": "Tillad ændring af email",
   "login": "Log ind",
-  "accounts-allowUserNameChange": "Tillad ændring af brugernavn"
+  "accounts-allowUserNameChange": "Tillad ændring af brugernavn",
+  "self-registration": "Selvregistrering",
+  "login-allow": "Login: tillad"
 }

@@ -2492,5 +2492,7 @@
   "email-domain-allowed-to-invite": "وہ ای میل ڈومین جسے لوگوں کو مدعو کرنے کی اجازت ہے، جب خود رجسٹریشن غیر فعال ہو",
   "accounts-allowEmailChange": "ای میل کی تبدیلی کی اجازت دیں",
   "login": "لاگ ان",
-  "accounts-allowUserNameChange": "صارف نام کی تبدیلی"
+  "accounts-allowUserNameChange": "صارف نام کی تبدیلی",
+  "self-registration": "خود رجسٹریشن",
+  "login-allow": "لاگ ان: اجازت دیں"
 }

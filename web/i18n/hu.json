@@ -2497,5 +2497,7 @@
   "email-domain-allowed-to-invite": "E-mail tartomány, amely meghívhat felhasználókat, ha az önregisztráció ki van kapcsolva",
   "accounts-allowEmailChange": "E-mail megváltoztatásának engedélyezése",
   "login": "Bejelentkezés",
-  "accounts-allowUserNameChange": "Felhasználónév megváltoztatásának engedélyezése"
+  "accounts-allowUserNameChange": "Felhasználónév megváltoztatásának engedélyezése",
+  "self-registration": "Önregisztráció",
+  "login-allow": "Bejelentkezés: engedélyezés"
 }

@@ -2493,5 +2493,7 @@
   "email-domain-allowed-to-invite": "Домен електронної пошти, якому дозволено запрошувати людей, коли самостійна реєстрація вимкнена",
   "accounts-allowEmailChange": "Дозволити зміну Email",
   "login": "Увійти",
-  "accounts-allowUserNameChange": "Дозволити зміну імені користувача"
+  "accounts-allowUserNameChange": "Дозволити зміну імені користувача",
+  "self-registration": "Самостійна реєстрація",
+  "login-allow": "Вхід: дозволити"
 }

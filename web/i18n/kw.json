@@ -2492,5 +2492,7 @@
   "email-domain-allowed-to-invite": "Domayn ebost grontys dhe elwel tus, pan yw omrolya an honan marow",
   "accounts-allowEmailChange": "Gasa chanj ebost",
   "login": "Omgelmi",
-  "accounts-allowUserNameChange": "Chanj hanow-usyer"
+  "accounts-allowUserNameChange": "Chanj hanow-usyer",
+  "self-registration": "Omrolya an honan",
+  "login-allow": "Omgelmi: Alowa"
 }

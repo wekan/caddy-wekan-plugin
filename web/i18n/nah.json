@@ -2492,5 +2492,7 @@
   "email-domain-allowed-to-invite": "Correo tlalnemachiyotl cahuililli ic quinonotzaz tlacame ihcuac isel motlacuiloliztli amo tequiti",
   "accounts-allowEmailChange": "Xiccahuili tlahcuilolnemachiyotl patlaliztli",
   "login": "Calaquiliztli",
-  "accounts-allowUserNameChange": "Tequitocayotl patlaliztli"
+  "accounts-allowUserNameChange": "Tequitocayotl patlaliztli",
+  "self-registration": "Nehmatcah tlacuiloliztli",
+  "login-allow": "Calaquiliztli: Xiccahua"
 }

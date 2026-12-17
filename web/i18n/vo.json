@@ -2492,5 +2492,7 @@
   "email-domain-allowed-to-invite": "Ryegädadomän padälon ad kaledön menis, ven regäd itik pestopon",
   "accounts-allowEmailChange": "Dälön votükami ladeta leäktronik",
   "login": "Nunädön oki",
-  "accounts-allowUserNameChange": "Votanemükam gebananema"
+  "accounts-allowUserNameChange": "Votanemükam gebananema",
+  "self-registration": "Regäd itik",
+  "login-allow": "Nendunam: dälön"
 }

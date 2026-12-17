@@ -2492,5 +2492,7 @@
   "email-domain-allowed-to-invite": "Domani postel aotreet da bediñ tud, pa vez lazhet an emenskrivañ",
   "accounts-allowEmailChange": "Aotren kemmañ ar chomlec’h postel",
   "login": "Kevreañ",
-  "accounts-allowUserNameChange": "Kemmañ an anv implijer"
+  "accounts-allowUserNameChange": "Kemmañ an anv implijer",
+  "self-registration": "Emenskrivañ",
+  "login-allow": "Kevreañ : aotren"
 }

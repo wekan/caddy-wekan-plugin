@@ -2492,5 +2492,7 @@
   "email-domain-allowed-to-invite": "在關閉自助註冊時，允許邀請他人的電子郵件網域",
   "accounts-allowEmailChange": "允許更改電子郵件",
   "login": "登入",
-  "accounts-allowUserNameChange": "允許更改使用者名稱"
+  "accounts-allowUserNameChange": "允許更改使用者名稱",
+  "self-registration": "自助註冊",
+  "login-allow": "登入：允許"
 }

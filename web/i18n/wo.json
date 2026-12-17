@@ -2492,5 +2492,7 @@
   "email-domain-allowed-to-invite": "Domen imel bu ñu may ngir woo ay nit, bu bindu boppam tëju",
   "accounts-allowEmailChange": "May soppi adreesu email",
   "login": "Dugg",
-  "accounts-allowUserNameChange": "Soppi turu jëfandikukat"
+  "accounts-allowUserNameChange": "Soppi turu jëfandikukat",
+  "self-registration": "Bindu boppam",
+  "login-allow": "Dugg: may"
 }

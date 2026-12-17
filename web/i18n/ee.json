@@ -2492,5 +2492,7 @@
   "email-domain-allowed-to-invite": "Email domenyinyi si womɔ be wòayɔ amewo ne woxe mɔ na ŋutɔ ƒe ŋkɔŋlɔŋlɔ",
   "accounts-allowEmailChange": "Na mɔ email ƒe tɔtrɔ",
   "login": "Ge ɖe eme",
-  "accounts-allowUserNameChange": "Zazãlaŋkɔ ƒe tɔtrɔ"
+  "accounts-allowUserNameChange": "Zazãlaŋkɔ ƒe tɔtrɔ",
+  "self-registration": "Ŋutɔ ƒe ŋkɔŋlɔŋlɔ",
+  "login-allow": "Gegeɖeme: Na mɔ"
 }

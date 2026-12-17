@@ -2492,5 +2492,7 @@
   "email-domain-allowed-to-invite": "Dominio email autorizzato a invitare persone, quando l'autoregistrazione è disattivata",
   "accounts-allowEmailChange": "Permetti modifica dell'email",
   "login": "Accesso",
-  "accounts-allowUserNameChange": "Consenti la modifica del nome utente"
+  "accounts-allowUserNameChange": "Consenti la modifica del nome utente",
+  "self-registration": "Autoregistrazione",
+  "login-allow": "Accesso: consenti"
 }

@@ -2492,5 +2492,7 @@
   "email-domain-allowed-to-invite": "स्वयं-नोंदणी बंद असताना लोकांना आमंत्रित करण्यासाठी अनुमत ईमेल डोमेन",
   "accounts-allowEmailChange": "ईमेल बदलण्याची परवानगी द्या",
   "login": "लॉगिन",
-  "accounts-allowUserNameChange": "वापरकर्तानाव बदल"
+  "accounts-allowUserNameChange": "वापरकर्तानाव बदल",
+  "self-registration": "स्वयं-नोंदणी",
+  "login-allow": "लॉगिन: परवानगी द्या"
 }

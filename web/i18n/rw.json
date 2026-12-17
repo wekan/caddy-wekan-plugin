@@ -2492,5 +2492,7 @@
   "email-domain-allowed-to-invite": "Indangarubuga ya imeli yemerewe gutumira abantu igihe kwiyandikisha ubwawe byahagaritswe",
   "accounts-allowEmailChange": "Emera Guhindura Imeyili",
   "login": "Kwinjira",
-  "accounts-allowUserNameChange": "Guhindura Izina ry'Ukoresha"
+  "accounts-allowUserNameChange": "Guhindura Izina ry'Ukoresha",
+  "self-registration": "Kwiyandikisha Ubwawe",
+  "login-allow": "Kwinjira: Emera"
 }

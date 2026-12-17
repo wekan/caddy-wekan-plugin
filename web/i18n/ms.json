@@ -2492,5 +2492,7 @@
   "email-domain-allowed-to-invite": "Domain e-mel yang dibenarkan menjemput orang, apabila pendaftaran sendiri dimatikan",
   "accounts-allowEmailChange": "Benarkan Penukaran e-mel",
   "login": "Log Masuk",
-  "accounts-allowUserNameChange": "Benarkan Perubahan Nama Pengguna"
+  "accounts-allowUserNameChange": "Benarkan Perubahan Nama Pengguna",
+  "self-registration": "Pendaftaran sendiri",
+  "login-allow": "Log masuk: benarkan"
 }

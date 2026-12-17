@@ -2492,5 +2492,7 @@
   "email-domain-allowed-to-invite": "Domain dad e-mail autorisà d’envidar persunas, sche l’autoregistraziun è deactivada",
   "accounts-allowEmailChange": "Permetter da midar l’adressa dad e-mail",
   "login": "S'annunziar",
-  "accounts-allowUserNameChange": "Midar il num d'utilisader"
+  "accounts-allowUserNameChange": "Midar il num d'utilisader",
+  "self-registration": "Autoregistraziun",
+  "login-allow": "S'annunziar: permetter"
 }

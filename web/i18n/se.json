@@ -2492,5 +2492,7 @@
   "email-domain-allowed-to-invite": "E-boasta domena mii oažžu bovdet olbmuid go iešregistreren lea eret alde",
   "accounts-allowEmailChange": "Suova e-poastta rievdadeami",
   "login": "Sisaloggema",
-  "accounts-allowUserNameChange": "Geavaheaddjinama rievdadeapmi"
+  "accounts-allowUserNameChange": "Geavaheaddjinama rievdadeapmi",
+  "self-registration": "Iešregistreren",
+  "login-allow": "Sisaloggema: Divtte"
 }

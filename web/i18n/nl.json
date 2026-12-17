@@ -2492,5 +2492,7 @@
   "email-domain-allowed-to-invite": "E-maildomein dat mensen mag uitnodigen, wanneer zelfregistratie is uitgeschakeld",
   "accounts-allowEmailChange": "Sta E-mailadres wijzigingen toe",
   "login": "Aanmelden",
-  "accounts-allowUserNameChange": "Sta Gebruikersnaam wijzigingen toe"
+  "accounts-allowUserNameChange": "Sta Gebruikersnaam wijzigingen toe",
+  "self-registration": "Zelfregistratie",
+  "login-allow": "Aanmelden: toestaan"
 }

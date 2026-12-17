@@ -2492,5 +2492,7 @@
   "email-domain-allowed-to-invite": "ئۆزى تىزىملىتىش تاقالغاندا كىشىلەرنى تەكلىپ قىلىشقا رۇخسەت قىلىنغان ئېلخەت دائىرىسى",
   "accounts-allowEmailChange": "ئېلېكترونلۇق خەت ئۆزگەرتىشكە يول قويۇڭ",
   "login": "كىرىش",
-  "accounts-allowUserNameChange": "ئىشلەتكۈچى نامىنى ئۆزگەرتىشكە يول قويۇڭ"
+  "accounts-allowUserNameChange": "ئىشلەتكۈچى نامىنى ئۆزگەرتىشكە يول قويۇڭ",
+  "self-registration": "ئۆزى تىزىملىتىش",
+  "login-allow": "كىرىش: رۇخسەت"
 }

@@ -2492,5 +2492,7 @@
   "email-domain-allowed-to-invite": "Domain email nyang jeuet meu'undang ureueng, watèe daftar keudroe geupeumate",
   "accounts-allowEmailChange": "Idin Ubah Emel",
   "login": "Tamong",
-  "accounts-allowUserNameChange": "Ubah nan ureueng ngui"
+  "accounts-allowUserNameChange": "Ubah nan ureueng ngui",
+  "self-registration": "Meudaftar keudroe",
+  "login-allow": "Tamong: peuidin"
 }

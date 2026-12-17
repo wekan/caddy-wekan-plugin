@@ -2492,5 +2492,7 @@
   "email-domain-allowed-to-invite": "Домени почтаи электронӣ, ки ҳангоми хомӯш будани сабти номи мустақил барои даъвати одамон иҷозат дорад",
   "accounts-allowEmailChange": "Иҷозати тағйир додани почтаи электронӣ",
   "login": "Воридшавӣ",
-  "accounts-allowUserNameChange": "Тағйир додани номи корбар"
+  "accounts-allowUserNameChange": "Тағйир додани номи корбар",
+  "self-registration": "Худбақайдгирӣ",
+  "login-allow": "Воридшавӣ: иҷозат"
 }

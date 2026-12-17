@@ -2492,5 +2492,7 @@
   "email-domain-allowed-to-invite": "Dominio email autorizzato a invitare persone, quando l'autorisgistrazione è disattivata",
   "accounts-allowEmailChange": "Permetti modifiche dell'email",
   "login": "Jentrade",
-  "accounts-allowUserNameChange": "Consenti la modifiche dal nome utent"
+  "accounts-allowUserNameChange": "Consenti la modifiche dal nome utent",
+  "self-registration": "Autorisgistrazione",
+  "login-allow": "Jentrade: Permet"
 }

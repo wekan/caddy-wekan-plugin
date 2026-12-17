@@ -2492,5 +2492,7 @@
   "email-domain-allowed-to-invite": "ባዕላዊ ምዝገባ ምስ ዝጠፍእ ሰባት ክዕድም ዝፍቀደሉ ዶሜን ኢመይል",
   "accounts-allowEmailChange": "ለውጢ ኢመይል ፍቐድ",
   "login": "መእተዪ",
-  "accounts-allowUserNameChange": "ለውጢ ስሜት መትነፍዓይ"
+  "accounts-allowUserNameChange": "ለውጢ ስሜት መትነፍዓይ",
+  "self-registration": "ባዕላዊ ምዝገባ",
+  "login-allow": "መእተዪ፦ ፍቐድ"
 }

@@ -2493,5 +2493,7 @@
   "email-domain-allowed-to-invite": "Domaine de messagerie autorisé à inviter des personnes, lorsque l'auto-inscription est désactivée",
   "accounts-allowEmailChange": "Autoriser le changement d'adresse mail",
   "login": "Connexion",
-  "accounts-allowUserNameChange": "Autoriser le changement d'identifiant"
+  "accounts-allowUserNameChange": "Autoriser le changement d'identifiant",
+  "self-registration": "Auto-inscription",
+  "login-allow": "Connexion : autoriser"
 }

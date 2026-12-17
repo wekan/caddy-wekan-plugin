@@ -2492,5 +2492,7 @@
   "email-domain-allowed-to-invite": "Domen bilong imel i gat rait bilong singautim manmeri i kam, taim ol i no ken raitim nem bilong ol yet",
   "accounts-allowEmailChange": "Allow imel senisim",
   "login": "Go insait",
-  "accounts-allowUserNameChange": "Nem bilong yusa senisim"
+  "accounts-allowUserNameChange": "Nem bilong yusa senisim",
+  "self-registration": "Raitim nem bilong yu yet",
+  "login-allow": "Go insait: Orait long en"
 }

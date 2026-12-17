@@ -2492,5 +2492,7 @@
   "email-domain-allowed-to-invite": "Бэйэ бэлиэтэниитэ араарыллыбыт кэмҥэ дьону ыҥырарга көҥүллэммит электроннай почта домена",
   "accounts-allowEmailChange": "Электроннай почтаны уларытыыны көҥүллээ",
   "login": "Кирии",
-  "accounts-allowUserNameChange": "Киирии аатын уларытыы"
+  "accounts-allowUserNameChange": "Киирии аатын уларытыы",
+  "self-registration": "Бэйэ бэлиэтэнии",
+  "login-allow": "Кирии: көҥүллээ"
 }

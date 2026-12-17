@@ -2492,5 +2492,7 @@
   "email-domain-allowed-to-invite": "نطاق البريد الإلكتروني المسموح له بدعوة الأشخاص، عندما يكون التسجيل الذاتي معطلاً",
   "accounts-allowEmailChange": "السماح بتغيير البريد الإلكتروني",
   "login": "تسجيل الدخول",
-  "accounts-allowUserNameChange": "تغيير اسم المستخدم"
+  "accounts-allowUserNameChange": "تغيير اسم المستخدم",
+  "self-registration": "التسجيل الذاتي",
+  "login-allow": "تسجيل الدخول: السماح"
 }

@@ -2492,5 +2492,7 @@
   "email-domain-allowed-to-invite": "རང་ཐོ་འགོད་སྤྱོད་མེད་སྐབས་མི་གདན་ཞུ་ཆོག་པའི་གློག་འཕྲིན་དྲ་ཁོངས།",
   "accounts-allowEmailChange": "གློག་འཕྲིན་བསྒྱུར་ཆོག",
   "login": "ནང་འཛུལ།",
-  "accounts-allowUserNameChange": "སྤྱོད་མཁན་མིང་བསྒྱུར།"
+  "accounts-allowUserNameChange": "སྤྱོད་མཁན་མིང་བསྒྱུར།",
+  "self-registration": "རང་ཐོ་འགོད།",
+  "login-allow": "ནང་འཛུལ། ཆོག་མཆན།"
 }

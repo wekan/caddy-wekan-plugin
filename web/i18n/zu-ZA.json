@@ -2492,5 +2492,7 @@
   "email-domain-allowed-to-invite": "Isizinda se-imeyili esivumelekile ukumema abantu, uma ukuzibhalisa kuvaliwe",
   "accounts-allowEmailChange": "Vumela Ukuguqulwa Kwe-imeyili",
   "login": "Ngena ngemvume",
-  "accounts-allowUserNameChange": "Vumela Ukuguqulwa Kwegama Lomsebenzisi"
+  "accounts-allowUserNameChange": "Vumela Ukuguqulwa Kwegama Lomsebenzisi",
+  "self-registration": "Ukuzibhalisa",
+  "login-allow": "Ukungena: vumela"
 }

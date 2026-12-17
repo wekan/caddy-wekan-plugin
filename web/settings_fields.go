@@ -117,7 +117,15 @@ func (s *Server) adminLoginSettingsPage(w http.ResponseWriter, r *http.Request, 
 		http.NotFound(w, r)
 		return
 	}
-	s.render(w, r, "adminlogin", http.StatusOK, map[string]any{"Title": tr(languageOf(r, u).Tag, "login"), "User": u})
+	var settings struct {
+		ID       string `bson:"_id"`
+		Disabled bool   `bson:"disableRegistration"`
+	}
+	if err := s.db.Collection("settings").FindOne(r.Context(), bson.M{}).Decode(&settings); err != nil {
+		http.Error(w, "Settings unavailable", http.StatusInternalServerError)
+		return
+	}
+	s.render(w, r, "adminlogin", http.StatusOK, map[string]any{"Title": tr(languageOf(r, u).Tag, "login"), "User": u, "SettingID": settings.ID, "Registration": !settings.Disabled})
 }
 
 func (s *Server) accountChangeMethod(id string) methodFunc {

@@ -2500,5 +2500,7 @@
   "email-domain-allowed-to-invite": "Email domain allowed to invite people, when self-registration is disabled",
   "accounts-allowEmailChange": "Allow Email Change",
   "login": "Login",
-  "accounts-allowUserNameChange": "Username Change"
+  "accounts-allowUserNameChange": "Username Change",
+  "self-registration": "Self-Registration",
+  "login-allow": "Login: Allow"
 }

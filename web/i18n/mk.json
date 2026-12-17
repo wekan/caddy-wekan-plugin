@@ -2492,5 +2492,7 @@
   "email-domain-allowed-to-invite": "Домен на е-пошта на кој му е дозволено да покануваат луѓе, кога самостојната регистрација е исклучена",
   "accounts-allowEmailChange": "Дозволи промена на е-поштата",
   "login": "Најава",
-  "accounts-allowUserNameChange": "Промена на корисничкото име"
+  "accounts-allowUserNameChange": "Промена на корисничкото име",
+  "self-registration": "Самостојна регистрација",
+  "login-allow": "Најава: дозволи"
 }

@@ -2492,5 +2492,7 @@
   "email-domain-allowed-to-invite": "هغه برېښناليک ډومېن چې د ځان‌نوم‌ليکنې د بندېدو پر مهال د خلکو بللو اجازه لري",
   "accounts-allowEmailChange": "د برېښناليک بدلون ته اجازه ورکړئ",
   "login": "ننوتل",
-  "accounts-allowUserNameChange": "د کارن‌نوم بدلون"
+  "accounts-allowUserNameChange": "د کارن‌نوم بدلون",
+  "self-registration": "خپله نوم‌ليکنه",
+  "login-allow": "ننوتل: اجازه"
 }

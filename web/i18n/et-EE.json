@@ -2492,5 +2492,7 @@
   "email-domain-allowed-to-invite": "E-posti domeen, mis tohib inimesi kutsuda, kui iseregistreerumine on välja lülitatud",
   "accounts-allowEmailChange": "Lubage e-posti muutmine",
   "login": "Logi sisse",
-  "accounts-allowUserNameChange": "Lubage kasutajanime muutmine"
+  "accounts-allowUserNameChange": "Lubage kasutajanime muutmine",
+  "self-registration": "Iseregistreerumine",
+  "login-allow": "Sisselogimine: luba"
 }

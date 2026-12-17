@@ -2492,5 +2492,7 @@
   "email-domain-allowed-to-invite": "E-mailová doména, která smí zvát uživatele, když je vlastní registrace vypnutá",
   "accounts-allowEmailChange": "Povolit změnu Emailu",
   "login": "Přihlásit se",
-  "accounts-allowUserNameChange": "Povolit změnu uživatelského jména"
+  "accounts-allowUserNameChange": "Povolit změnu uživatelského jména",
+  "self-registration": "Vlastní registrace",
+  "login-allow": "Přihlášení: povolit"
 }

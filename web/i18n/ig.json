@@ -2492,5 +2492,7 @@
   "email-domain-allowed-to-invite": "Ngalaba email ekwere ka ọ kpọọ ndị mmadụ, mgbe ndebanye aha onwe gbanyụrụ",
   "accounts-allowEmailChange": "Kwe ka mgbanwe email",
   "login": "Banye",
-  "accounts-allowUserNameChange": "Kwe ka ịgbanwe aha njirimara"
+  "accounts-allowUserNameChange": "Kwe ka ịgbanwe aha njirimara",
+  "self-registration": "Ndebanye aha onwe",
+  "login-allow": "Nbanye: kwe"
 }

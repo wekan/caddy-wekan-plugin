@@ -2492,5 +2492,7 @@
   "email-domain-allowed-to-invite": "Sehatra mailaka mahazo manasa olona rehefa maty ny fisoratana anarana samirery",
   "accounts-allowEmailChange": "Avelao ny fanovana mailaka",
   "login": "Fidirana",
-  "accounts-allowUserNameChange": "Fanovana solonanarana"
+  "accounts-allowUserNameChange": "Fanovana solonanarana",
+  "self-registration": "Fisoratana anarana samirery",
+  "login-allow": "Fidirana: Avelao"
 }

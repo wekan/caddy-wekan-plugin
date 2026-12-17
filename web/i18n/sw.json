@@ -2492,5 +2492,7 @@
   "email-domain-allowed-to-invite": "Kikoa cha barua pepe kinachoruhusiwa kualika watu, wakati kujisajili kumezimwa",
   "accounts-allowEmailChange": "Ruhusu Mabadiliko ya Barua Pepe",
   "login": "Ingia",
-  "accounts-allowUserNameChange": "Ruhusu Kubadilisha Jina la Mtumiaji"
+  "accounts-allowUserNameChange": "Ruhusu Kubadilisha Jina la Mtumiaji",
+  "self-registration": "Kujisajili",
+  "login-allow": "Kuingia: ruhusu"
 }

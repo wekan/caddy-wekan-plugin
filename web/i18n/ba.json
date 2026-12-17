@@ -2492,5 +2492,7 @@
   "email-domain-allowed-to-invite": "Үҙаллы теркәлеү һүндерелгәндә кешеләрҙе саҡырырға рөхсәт ителгән электрон почта домены",
   "accounts-allowEmailChange": "Электрон почтаны үҙгәртеүҙе рөхсәт итергә",
   "login": "Инеү",
-  "accounts-allowUserNameChange": "Ҡулланыусы исемен үҙгәртеү"
+  "accounts-allowUserNameChange": "Ҡулланыусы исемен үҙгәртеү",
+  "self-registration": "Үҙаллы теркәлеү",
+  "login-allow": "Инеү: рөхсәт итергә"
 }

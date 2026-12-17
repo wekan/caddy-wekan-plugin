@@ -2492,5 +2492,7 @@
   "email-domain-allowed-to-invite": "Domain surel yang boleh mengundang orang, saat registrasi mandiri dimatikan",
   "accounts-allowEmailChange": "Izinkan Perubahan Email",
   "login": "Masuk",
-  "accounts-allowUserNameChange": "Izinkan Perubahan Nama Pengguna"
+  "accounts-allowUserNameChange": "Izinkan Perubahan Nama Pengguna",
+  "self-registration": "Registrasi mandiri",
+  "login-allow": "Masuk: izinkan"
 }

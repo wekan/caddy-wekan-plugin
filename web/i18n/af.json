@@ -2492,5 +2492,7 @@
   "email-domain-allowed-to-invite": "E-posdomein wat mense mag nooi, wanneer selfregistrasie afgeskakel is",
   "accounts-allowEmailChange": "Laat e-posverandering toe",
   "login": "Teken in",
-  "accounts-allowUserNameChange": "Laat gebruikernaamverandering toe"
+  "accounts-allowUserNameChange": "Laat gebruikernaamverandering toe",
+  "self-registration": "Selfregistrasie",
+  "login-allow": "Aanmelding: laat toe"
 }

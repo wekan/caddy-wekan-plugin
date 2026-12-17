@@ -2492,5 +2492,7 @@
   "email-domain-allowed-to-invite": "Domeniu de e-mail care poate invita persoane, când autoînregistrarea este dezactivată",
   "accounts-allowEmailChange": "Permite schimbarea adresei de e-mail",
   "login": "Autentificare",
-  "accounts-allowUserNameChange": "Schimbarea numelui de utilizator"
+  "accounts-allowUserNameChange": "Schimbarea numelui de utilizator",
+  "self-registration": "Autoînregistrare",
+  "login-allow": "Autentificare: permite"
 }

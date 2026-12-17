@@ -2492,5 +2492,7 @@
   "email-domain-allowed-to-invite": "Domeni ya imeyili leyi pfumeleriweke ku rhamba vanhu, loko ku titsarisa hi wexe ku timiwile",
   "accounts-allowEmailChange": "pfumelela imeyili cinca",
   "login": "nghena",
-  "accounts-allowUserNameChange": "vito mhaka mutirhisi cinca"
+  "accounts-allowUserNameChange": "vito mhaka mutirhisi cinca",
+  "self-registration": "Ku titsarisa",
+  "login-allow": "nghena: pfumelela"
 }

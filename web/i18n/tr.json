@@ -2492,5 +2492,7 @@
   "email-domain-allowed-to-invite": "Kendi kendine kayıt kapalıyken kişi davet edebilecek e-posta alan adı",
   "accounts-allowEmailChange": "E-posta Değiştirmeye İzin Ver",
   "login": "Giriş",
-  "accounts-allowUserNameChange": "Kullanıcı adı değiştirmeye izin ver"
+  "accounts-allowUserNameChange": "Kullanıcı adı değiştirmeye izin ver",
+  "self-registration": "Kendi kendine kayıt",
+  "login-allow": "Giriş: izin ver"
 }

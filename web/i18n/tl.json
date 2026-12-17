@@ -2492,5 +2492,7 @@
   "email-domain-allowed-to-invite": "E-liham sakop pinapayagan sa imbitahan people, kapag self-pagpaparehistro ay hindi pinagana",
   "accounts-allowEmailChange": "Payagan E-liham Baguhin",
   "login": "Mag-login",
-  "accounts-allowUserNameChange": "pangalan ng gumagamit Baguhin"
+  "accounts-allowUserNameChange": "pangalan ng gumagamit Baguhin",
+  "self-registration": "Self-Pagpaparehistro",
+  "login-allow": "Mag-login: Payagan"
 }

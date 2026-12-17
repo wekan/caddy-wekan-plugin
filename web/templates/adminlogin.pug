@@ -1,6 +1,16 @@
 main.setting-content
   a(href="/admin/settings/appearance") {{t $.L "settings"}}
   h1 {{t $.L "login"}}
+  h2 {{t $.L "login-allow"}}
+  form.js-admin-registration(data-setting="{{.SettingID}}", data-error="{{t $.L `server-error`}}")
+    label
+      if .Registration
+        input(type="checkbox", name="registration", checked)
+      else
+        input(type="checkbox", name="registration")
+      | {{t $.L "self-registration"}}
+    button.primary(type="submit") {{t $.L "save"}}
+    p(role="status")
   form.js-admin-username-change(data-error="{{t $.L `server-error`}}")
     label
       if .AllowUsernameChange

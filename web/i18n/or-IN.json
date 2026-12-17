@@ -2432,5 +2432,7 @@
   "email-domain-allowed-to-invite": "ନିଜେ ପଞ୍ଜୀକରଣ ବନ୍ଦ ଥିଲାବେଳେ ଲୋକଙ୍କୁ ନିମନ୍ତ୍ରଣ କରିବାକୁ ଅନୁମତି ପ୍ରାପ୍ତ ଇମେଲ ଡୋମେନ",
   "accounts-allowEmailChange": "ଇମେଲ ପରିବର୍ତ୍ତନକୁ ଅନୁମତି ଦିଅନ୍ତୁ",
   "login": "ଲଗଇନ୍ କରନ୍ତୁ",
-  "accounts-allowUserNameChange": "ଉପଯୋଗକର୍ତ୍ତା ନାମ ପରିବର୍ତ୍ତନକୁ ଅନୁମତି ଦିଅନ୍ତୁ"
+  "accounts-allowUserNameChange": "ଉପଯୋଗକର୍ତ୍ତା ନାମ ପରିବର୍ତ୍ତନକୁ ଅନୁମତି ଦିଅନ୍ତୁ",
+  "self-registration": "ନିଜେ ପଞ୍ଜୀକରଣ",
+  "login-allow": "ଲଗଇନ: ଅନୁମତି ଦିଅନ୍ତୁ"
 }

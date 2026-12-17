@@ -2492,5 +2492,7 @@
   "email-domain-allowed-to-invite": "Էլ. փոստի տիրույթ, որին թույլատրված է հրավիրել մարդկանց, երբ ինքնագրանցումն անջատված է",
   "accounts-allowEmailChange": "Թույլատրել էլփոստի փոփոխությունը",
   "login": "Մուտք գործել",
-  "accounts-allowUserNameChange": "Թույլատրել օգտվողի անվան փոփոխությունը"
+  "accounts-allowUserNameChange": "Թույլատրել օգտվողի անվան փոփոխությունը",
+  "self-registration": "Ինքնագրանցում",
+  "login-allow": "Մուտք՝ թույլատրել"
 }

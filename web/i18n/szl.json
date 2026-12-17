@@ -2492,5 +2492,7 @@
   "email-domain-allowed-to-invite": "Domena mejl uprawniona do zapraszania osób, gdy samodzielna rejestracja je wyłączona",
   "accounts-allowEmailChange": "Przizwōl na zmianã adresu email",
   "login": "Logowanie",
-  "accounts-allowUserNameChange": "Zezwól na zmianę nazwy używŏcza"
+  "accounts-allowUserNameChange": "Zezwól na zmianę nazwy używŏcza",
+  "self-registration": "Samodzielna rejestracja",
+  "login-allow": "Logowanie: zezwól"
 }

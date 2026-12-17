@@ -2492,5 +2492,7 @@
   "email-domain-allowed-to-invite": "کاتێک خۆتۆمارکردن ناچالاکە، دۆمەینی ئیمەیڵ ڕێگەی پێدراوە خەڵک بانگهێشت بکات",
   "accounts-allowEmailChange": "ڕێگە بە گۆڕینی ئیمەیڵ بدە",
   "login": "چوونەژوورەوە",
-  "accounts-allowUserNameChange": "گۆڕینی ناوی بەکارهێنەر"
+  "accounts-allowUserNameChange": "گۆڕینی ناوی بەکارهێنەر",
+  "self-registration": "خۆتۆمارکردن",
+  "login-allow": "چوونەژوورەوە: ڕێگە بدە"
 }

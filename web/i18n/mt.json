@@ -2492,5 +2492,7 @@
   "email-domain-allowed-to-invite": "Dominju tal-posta elettronika li jista’ jistieden nies, meta r-reġistrazzjoni personali tkun mitfija",
   "accounts-allowEmailChange": "Ippermetti l-Bidla tal-Email",
   "login": "Idħol",
-  "accounts-allowUserNameChange": "Isem tal-utent Ibdel"
+  "accounts-allowUserNameChange": "Isem tal-utent Ibdel",
+  "self-registration": "Reġistrazzjoni minn jeddek",
+  "login-allow": "Dħul: Ippermetti"
 }

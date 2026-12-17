@@ -2492,5 +2492,7 @@
   "email-domain-allowed-to-invite": "ස්වයං ලියාපදිංචිය අක්‍රිය විට පුද්ගලයන්ට ආරාධනා කිරීමට අවසර ඇති ඊමේල් වසම",
   "accounts-allowEmailChange": "විද්‍යුත් තැපෑල වෙනස් කිරීමට ඉඩ දෙන්න",
   "login": "පිවිසීම",
-  "accounts-allowUserNameChange": "පරිශීලක නම වෙනස් කිරීම"
+  "accounts-allowUserNameChange": "පරිශීලක නම වෙනස් කිරීම",
+  "self-registration": "ස්වයං-ලියාපදිංචිය",
+  "login-allow": "පිවිසීම: අවසර දෙන්න"
 }

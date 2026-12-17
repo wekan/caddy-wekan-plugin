@@ -2492,5 +2492,7 @@
   "email-domain-allowed-to-invite": "ብገዛእ ርእሲ ምዝገባ ምስ ዝሰናኸል፣ ሰባት ንምዕዳም ዝፍቀደሉ domain ኢመይል",
   "accounts-allowEmailChange": "ለውጢ ኢመይል ፍቐድ",
   "login": "ምእታው",
-  "accounts-allowUserNameChange": "ለውጢ ስም ተጠቃሚ"
+  "accounts-allowUserNameChange": "ለውጢ ስም ተጠቃሚ",
+  "self-registration": "ብገዛእ ርእሲ ምዝገባ",
+  "login-allow": "ምእታው፦ ፍቐድ"
 }

@@ -2492,5 +2492,7 @@
   "email-domain-allowed-to-invite": "Parth e-bost sy'n cael gwahodd pobl, pan fo hunangofrestru wedi'i ddiffodd",
   "accounts-allowEmailChange": "Caniatáu Newid E-bost",
   "login": "Mewngofnodi",
-  "accounts-allowUserNameChange": "Caniatáu Newid Enw Defnyddiwr"
+  "accounts-allowUserNameChange": "Caniatáu Newid Enw Defnyddiwr",
+  "self-registration": "Hunangofrestru",
+  "login-allow": "Mewngofnodi: caniatáu"
 }

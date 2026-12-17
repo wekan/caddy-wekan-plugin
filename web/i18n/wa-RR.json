@@ -2492,5 +2492,7 @@
   "email-domain-allowed-to-invite": "Domain han email nga gintutugotan mag-imbitar hin mga tawo kon diri gintutugotan an pagrehistro ha kalugaringon",
   "accounts-allowEmailChange": "Tuguti an Pagliwat han Email",
   "login": "Pagsulod",
-  "accounts-allowUserNameChange": "Tuguti an Pagliwat han Username"
+  "accounts-allowUserNameChange": "Tuguti an Pagliwat han Username",
+  "self-registration": "Kalugaringon nga pagparehistro",
+  "login-allow": "Pag-log in: Tuguti"
 }

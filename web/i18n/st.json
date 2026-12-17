@@ -2492,5 +2492,7 @@
   "email-domain-allowed-to-invite": "Domeine ya imeile e dumelletsweng ho mema batho ha ho ingodisa ka bowena ho timilwe",
   "accounts-allowEmailChange": "Dumella ho fetola imeile",
   "login": "Ho kena",
-  "accounts-allowUserNameChange": "Fetola lebitso la mosebedisi"
+  "accounts-allowUserNameChange": "Fetola lebitso la mosebedisi",
+  "self-registration": "Ho ingodisa",
+  "login-allow": "Ho kena: Dumella"
 }

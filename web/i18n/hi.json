@@ -2492,5 +2492,7 @@
   "email-domain-allowed-to-invite": "ईमेल डोमेन जिसे लोगों को आमंत्रित करने की अनुमति है, जब स्वयं पंजीकरण बंद हो",
   "accounts-allowEmailChange": "ईमेल बदलने की अनुमति दें",
   "login": "लॉगिन",
-  "accounts-allowUserNameChange": "उपयोगकर्ता नाम बदलना"
+  "accounts-allowUserNameChange": "उपयोगकर्ता नाम बदलना",
+  "self-registration": "स्वयं पंजीकरण",
+  "login-allow": "लॉगिन: अनुमति दें"
 }

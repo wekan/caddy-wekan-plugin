@@ -2492,5 +2492,7 @@
   "email-domain-allowed-to-invite": "Domeniul di email tsi poati s-cljamã oaminj, cãndu ãnscriarea singur easti dizactivatã",
   "accounts-allowEmailChange": "Permiti alãxeari a email-lui",
   "login": "Intrari",
-  "accounts-allowUserNameChange": "Alãxeari a numãljei di ufilisitor"
+  "accounts-allowUserNameChange": "Alãxeari a numãljei di ufilisitor",
+  "self-registration": "Ãnscriari singur",
+  "login-allow": "Intrari: Alasã"
 }

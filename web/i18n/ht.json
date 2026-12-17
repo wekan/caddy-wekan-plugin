@@ -2492,5 +2492,7 @@
   "email-domain-allowed-to-invite": "Domèn imèl ki gen dwa envite moun lè enskripsyon pèsonèl dezaktive",
   "accounts-allowEmailChange": "Pèmèt chanjman imèl",
   "login": "Koneksyon",
-  "accounts-allowUserNameChange": "Chanjman non itilizatè"
+  "accounts-allowUserNameChange": "Chanjman non itilizatè",
+  "self-registration": "Enskripsyon pèsonèl",
+  "login-allow": "Koneksyon: Pèmèt"
 }

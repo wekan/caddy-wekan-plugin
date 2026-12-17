@@ -2492,5 +2492,7 @@
   "email-domain-allowed-to-invite": "Domeni i emailit që lejohet të ftojë njerëz kur vetëregjistrimi është çaktivizuar",
   "accounts-allowEmailChange": "Lejo ndryshimin e emailit",
   "login": "Hyrja",
-  "accounts-allowUserNameChange": "Ndryshimi i emrit të përdoruesit"
+  "accounts-allowUserNameChange": "Ndryshimi i emrit të përdoruesit",
+  "self-registration": "Vetëregjistrimi",
+  "login-allow": "Hyrja: Lejo"
 }

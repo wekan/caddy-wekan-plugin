@@ -2492,5 +2492,7 @@
   "email-domain-allowed-to-invite": "Мөстәкыйль теркәлү сүндерелгәндә кешеләрне чакырырга рөхсәт ителгән электрон почта домены",
   "accounts-allowEmailChange": "Электрон почта адресын үзгәртүне рөхсәт итү",
   "login": "Керү",
-  "accounts-allowUserNameChange": "Кулланучы исемен үзгәртү"
+  "accounts-allowUserNameChange": "Кулланучы исемен үзгәртү",
+  "self-registration": "Мөстәкыйль теркәлү",
+  "login-allow": "Керү: рөхсәт итү"
 }

@@ -2492,5 +2492,7 @@
   "email-domain-allowed-to-invite": "Imɛli domɛni min yamaruyalen don ka mɔgɔw wele ni i yɛrɛ tɔgɔsɛbɛnni datugulen don",
   "accounts-allowEmailChange": "Imɛli yɛlɛmani yamaruya",
   "login": "Donni",
-  "accounts-allowUserNameChange": "Baarakɛla tɔgɔ yɛlɛmani"
+  "accounts-allowUserNameChange": "Baarakɛla tɔgɔ yɛlɛmani",
+  "self-registration": "I yɛrɛ tɔgɔsɛbɛnni",
+  "login-allow": "Donni: A yamaruya"
 }
