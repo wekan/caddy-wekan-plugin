@@ -237,7 +237,21 @@ func formatTodoistCsv(d extBoard) string {
 			v := map[string]string{"TYPE": "task", "CONTENT": strings.Join(append([]string{title}, tags...), " "), "DESCRIPTION": description,
 				"PRIORITY": priority, "INDENT": "1", "RESPONSIBLE": i.Owner}
 			start, due := todoistDate(i.StartAt), todoistDate(i.DueAt)
+			// A repeating DATE can coexist with DEADLINE, but not a start date.
+			repeat := ""
+			switch i.Recurrence {
+			case "daily":
+				repeat = "every day"
+			case "weekly":
+				repeat = "every week"
+			case "monthly":
+				repeat = "every month"
+			}
 			switch {
+			case start == "" && repeat != "":
+				v["DATE"], v["DEADLINE"] = repeat, due
+			case start != "" && due == "" && repeat != "":
+				v["DATE"] = start
 			case start != "" && due != "":
 				v["DATE"], v["DEADLINE"] = start, due
 			case due != "":

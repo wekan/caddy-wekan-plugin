@@ -281,7 +281,8 @@ func parseTodoistCsv(text string) (jsObject, error) {
 		dateText, deadlineText := header.cell(cells, "DATE"), header.cell(cells, "DEADLINE")
 		date, hasDate := todoistReadDate(dateText, timezone)
 		deadline, hasDeadline := todoistReadDate(deadlineText, timezone)
-		if dateText != "" && !hasDate {
+		repeat := importTextRecurrence(dateText)
+		if dateText != "" && !hasDate && repeat == "" {
 			unsupported = append(unsupported, importUnsupportedObj(at+"/DATE", `Todoist date "`+dateText+`" is not a calendar date`))
 		}
 		if deadlineText != "" && !hasDeadline {
@@ -298,6 +299,9 @@ func parseTodoistCsv(text string) (jsObject, error) {
 		t.set("tags", labels)
 		if owner := todoistPerson(header.cell(cells, "RESPONSIBLE")); owner != "" {
 			t.set("owner_username", owner)
+		}
+		if repeat != "" {
+			t.set("recurrence", repeat)
 		}
 		switch {
 		case hasDeadline:
