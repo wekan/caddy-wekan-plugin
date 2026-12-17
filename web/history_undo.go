@@ -285,6 +285,23 @@ func (s *Server) currentHistoryContent(ctx context.Context, row map[string]any) 
 // replayHistoryRow applies card people changes with the same permissions as
 // the picker. Undo and redo also pin the expected list in the update selector.
 func (s *Server) replayHistoryRow(ctx context.Context, u *User, row map[string]any, direction string) (bool, error) {
+	// Only additions and removals can omit an empty array. Keep the
+	// original snapshots intact for integrity checks and checkpoints.
+	if direction != "restore" && row["entityType"] == "card" {
+		field := docString(historyViewContent(row), "field")
+		if field == "customFields" || field == "cardDependencies" {
+			side := ""
+			if row["changeType"] == "added" {
+				side = "previousContent"
+			} else if row["changeType"] == "removed" {
+				side = "newContent"
+			}
+			if side != "" && row[side] == nil {
+				row = maps.Clone(row)
+				row[side] = map[string]any{"field": field, "value": []any{}}
+			}
+		}
+	}
 	// Older checklist field rows omit the empty side. Normalize a copy so the
 	// original signed entry stays intact for checkpoints and retries.
 	if direction != "restore" && (row["entityType"] == "checklist" || row["entityType"] == "checklistItem") &&
@@ -570,14 +587,6 @@ func (s *Server) replayDependencyHistory(ctx context.Context, u *User, row map[s
 
 	next, _ := row["newContent"].(map[string]any)
 	previous, _ := row["previousContent"].(map[string]any)
-	// Only additions and removals can omit the empty dependency list.
-	if direction != "restore" {
-		if row["previousContent"] == nil && row["changeType"] == "added" {
-			previous = map[string]any{"field": "cardDependencies", "value": []any{}}
-		} else if row["newContent"] == nil && row["changeType"] == "removed" {
-			next = map[string]any{"field": "cardDependencies", "value": []any{}}
-		}
-	}
 	put, expected := next, previous
 	if direction == "undo" {
 		put, expected = previous, next
@@ -882,7 +891,11 @@ func (s *Server) applyHistoryRow(ctx context.Context, row map[string]any, direct
 					return false
 				}
 				current, present := docMap(raw)[field]
-				if canonical(historyContent(field, current, present)) != canonical(row[side]) {
+				snapshot := historyContent(field, current, present)
+				if !present {
+					snapshot = historyContent(field, []any{}, true)
+				}
+				if canonical(snapshot) != canonical(row[side]) {
 					return false
 				}
 				// Compare the exact BSON array, preserving document key order, so a
