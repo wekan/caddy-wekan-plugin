@@ -741,3 +741,28 @@ func TestHistoryViewMissingScalarSnapshots(t *testing.T) {
 		}
 	}
 }
+
+func TestHistoryViewListChanges(t *testing.T) {
+	known := map[string]any{"field": "members", "value": []any{"alice"}}
+	empty := map[string]any{"field": "members", "value": []any{}}
+	display := func(entries []any) string { return historyNamedValues(entries, func(id string) string { return id }) }
+	for _, tc := range []struct {
+		kind          string
+		before, after any
+		want          string
+	}{
+		{"added", nil, known, "— → alice"},
+		{"removed", known, nil, "alice → —"},
+		{"edited", nil, known, "alice"},
+		{"edited", known, nil, "alice"},
+		{"edited", empty, known, "— → alice"},
+		{"edited", known, empty, "alice → —"},
+		{"edited", known, known, "alice"},
+		{"edited", map[string]any{"field": "labels", "value": []any{}}, known, "alice"},
+	} {
+		row := map[string]any{"changeType": tc.kind, "previousContent": tc.before, "newContent": tc.after}
+		if got := historyListChange(row, historyViewContent(row), display); got != tc.want {
+			t.Errorf("%v: got %q want %q", row, got, tc.want)
+		}
+	}
+}

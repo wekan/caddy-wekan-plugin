@@ -772,6 +772,38 @@ func historyDependencySummary(lang string, entries []any, titleOf func(string) s
 	return strings.Join(parts, "; ")
 }
 
+// A missing snapshot implies an empty list only for an explicit add or
+// removal. An incomplete edit shows the known side without guessing.
+func historyListChange(row, content map[string]any, display func([]any) string) string {
+	field := docString(content, "field")
+	read := func(snapshot map[string]any) string {
+		value, present := snapshot["value"]
+		if !present || docString(snapshot, "field") != field {
+			return ""
+		}
+		if value == nil {
+			return "—"
+		}
+		entries, ok := value.([]any)
+		if !ok {
+			return ""
+		}
+		return orDefault(display(entries), "—")
+	}
+	before, _ := row["previousContent"].(map[string]any)
+	old, current := read(before), read(content)
+	if row["changeType"] == "added" && row["previousContent"] == nil {
+		old = "—"
+	}
+	if row["changeType"] == "removed" && row["newContent"] == nil && old != "" {
+		current = "—"
+	}
+	if old != "" && current != "" && old != current {
+		return old + " → " + current
+	}
+	return current
+}
+
 func historyNamedValues(values []any, nameOf func(string) string) string {
 	parts := make([]string, 0, len(values))
 	for _, value := range values {
@@ -899,7 +931,7 @@ func (s *Server) renderHistory(w http.ResponseWriter, r *http.Request, u *User, 
 		}
 		content := historyViewContent(row)
 		summary := historySummary(lang, dateFormat, row, content)
-		if values, ok := content["value"].([]any); ok && docString(row, "entityType") == "card" {
+		if docString(row, "entityType") == "card" {
 			field := docString(content, "field")
 			switch field {
 			case "cardDependencies":
@@ -921,13 +953,9 @@ func (s *Server) renderHistory(w http.ResponseWriter, r *http.Request, u *User, 
 					dependencyTitles[key] = title
 					return title
 				}
-				summary = historyDependencySummary(lang, values, titleOf)
-				before, _ := row["previousContent"].(map[string]any)
-				if previous, ok := before["value"].([]any); ok && docString(before, "field") == field {
-					if old := historyDependencySummary(lang, previous, titleOf); old != summary {
-						summary = old + " → " + summary
-					}
-				}
+				summary = historyListChange(row, content, func(values []any) string {
+					return historyDependencySummary(lang, values, titleOf)
+				})
 			case "labelIds", "members", "assignees", "requesters", "assigners":
 				board := boardOf(docString(row, "boardId"))
 				if board != nil {
@@ -959,14 +987,9 @@ func (s *Server) renderHistory(w http.ResponseWriter, r *http.Request, u *User, 
 						}
 						return id
 					}
-					summary = historyNamedValues(values, nameOf)
-					before, _ := row["previousContent"].(map[string]any)
-					if old, ok := before["value"].([]any); ok && docString(before, "field") == field {
-						previous := historyNamedValues(old, nameOf)
-						if previous != summary {
-							summary = orDefault(previous, "—") + " → " + orDefault(summary, "—")
-						}
-					}
+					summary = historyListChange(row, content, func(values []any) string {
+						return historyNamedValues(values, nameOf)
+					})
 				}
 			}
 		}
