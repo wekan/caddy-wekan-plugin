@@ -456,3 +456,39 @@ func TestGoogleTaskListDiscovery(t *testing.T) {
 		}
 	}
 }
+
+func TestTaskProjectDiscovery(t *testing.T) {
+	old := http.DefaultTransport
+	defer func() { http.DefaultTransport = old }()
+	req, _ := http.NewRequest("POST", "/", nil)
+	for _, tc := range []struct {
+		provider       string
+		paths, answers []string
+		id             string
+	}{
+		{"plannerapi", []string{"/v1.0/me/planner/plans", "/v1.0/me/planner/plans?$skip=1"}, []string{`{"value":[],"@odata.nextLink":"https://graph.microsoft.com/v1.0/me/planner/plans?$skip=1"}`, `{"value":[{"id":"P_X","title":"Work"}]}`}, "P_X"},
+		{"ticktickapi", []string{"/open/v1/project"}, []string{`[{"id":"P_X","name":"Work"},{"id":"old","name":"Old","closed":true}]`}, "P_X"},
+		{"todoistapi", []string{"/api/v1/projects?limit=200", "/api/v1/projects?limit=200&cursor=a%26b"}, []string{`{"results":[{"id":"old","is_archived":true}],"next_cursor":"a&b"}`, `{"results":[{"id":"P1","name":"Work"}],"next_cursor":null}`}, "P1"},
+		{"asana", []string{"/api/1.0/workspaces?limit=100", "/api/1.0/projects?workspace=12&archived=false&limit=100", "/api/1.0/projects?workspace=12&archived=false&limit=100&offset=a%26b"}, []string{`{"data":[{"gid":"12"}],"next_page":null}`, `{"data":[],"next_page":{"offset":"a&b","uri":"https://other.invalid"}}`, `{"data":[{"gid":"12","name":"Work"}],"next_page":null}`}, "12"},
+		{"asana", []string{"/api/1.0/workspaces?limit=100"}, []string{`{"data":[{"gid":"../x"}],"next_page":null}`}, ""},
+		{"ticktickapi", []string{"/open/v1/project"}, []string{`[{"id":"x","name":"Work"},{"id":"x","name":"Other"}]`}, ""},
+		{"todoistapi", []string{"/api/v1/projects?limit=200"}, []string{`{"results":[]}`}, ""},
+		{"plannerapi", []string{"/v1.0/me/planner/plans"}, []string{`{"value":[],"@odata.nextLink":"https://graph.microsoft.com/v1.0/me/todo/lists?$skip=1"}`}, ""},
+	} {
+		calls := 0
+		_, origin := publicProvider(tc.provider)
+		http.DefaultTransport = repositoryTransport(func(r *http.Request) (*http.Response, error) {
+			if calls >= len(tc.paths) || r.URL.String() != origin+tc.paths[calls] || r.Header.Get("Authorization") != "Bearer synthetic" {
+				t.Fatal(tc.provider, r.URL)
+			}
+			calls++
+			return &http.Response{StatusCode: 200, Body: io.NopCloser(strings.NewReader(tc.answers[calls-1]))}, nil
+		})
+		provider, _ := json.Marshal(tc.provider)
+		rows, err := (&Server{}).methodImportTaskLists(req, &User{}, []json.RawMessage{provider, json.RawMessage(`{"token":"synthetic"}`)})
+		raw, _ := json.Marshal(rows)
+		if calls != len(tc.paths) || (err == nil) != (tc.id != "") || (tc.id != "" && string(raw) != `[{"id":"`+tc.id+`","name":"Work"}]`) {
+			t.Fatal(tc.provider, string(raw), err)
+		}
+	}
+}

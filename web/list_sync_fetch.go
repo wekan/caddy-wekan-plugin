@@ -535,14 +535,20 @@ func (s *Server) methodImportTaskLists(r *http.Request, u *User, args []json.Raw
 	invalid := &methodError{"invalid-sync-source", "Invalid task list request"}
 	var provider string
 	var cfg map[string]string
-	if len(args) != 2 || json.Unmarshal(args[0], &provider) != nil || (provider != "mstodo" && provider != "googletasks") || json.Unmarshal(args[1], &cfg) != nil || len(cfg) != 1 {
+	if len(args) != 2 || json.Unmarshal(args[0], &provider) != nil || (!taskProvider(provider) || provider == "googlekeep") || json.Unmarshal(args[1], &cfg) != nil || len(cfg) != 1 {
 		return nil, invalid
 	}
 	token := cfg["token"]
 	if strings.TrimSpace(token) == "" || len(token) > 16384 || strings.ContainsAny(token, "\x00\r\n") {
 		return nil, invalid
 	}
-	const endpoint = "https://graph.microsoft.com/v1.0/me/todo/lists"
+	if provider == "asana" || provider == "ticktickapi" || provider == "todoistapi" {
+		return discoverProjects(r.Context(), provider, token)
+	}
+	endpoint := "https://graph.microsoft.com/v1.0/me/todo/lists"
+	if provider == "plannerapi" {
+		endpoint = "https://graph.microsoft.com/v1.0/me/planner/plans"
+	}
 	target := endpoint
 	const googleEndpoint = "https://tasks.googleapis.com/tasks/v1/users/@me/lists?maxResults=100"
 	if provider == "googletasks" {
@@ -585,8 +591,9 @@ func (s *Server) methodImportTaskLists(r *http.Request, u *User, args []json.Raw
 		}
 		var data struct {
 			Lists []struct {
-				ID   string `json:"id"`
-				Name string `json:"displayName"`
+				ID    string `json:"id"`
+				Name  string `json:"displayName"`
+				Title string `json:"title"`
 			} `json:"value"`
 			Next string `json:"@odata.nextLink"`
 		}
@@ -594,7 +601,15 @@ func (s *Server) methodImportTaskLists(r *http.Request, u *User, args []json.Raw
 			return nil, failed
 		}
 		for _, list := range data.Lists {
-			if !msTaskID.MatchString(list.ID) || list.ID == "all" || ids[list.ID] {
+			if provider == "plannerapi" {
+				list.Name = strings.TrimSpace(list.Title)
+				if !tickTickID.MatchString(list.ID) || list.Name == "" {
+					return nil, failed
+				}
+			} else if !msTaskID.MatchString(list.ID) || list.ID == "all" {
+				return nil, failed
+			}
+			if ids[list.ID] {
 				return nil, failed
 			}
 			ids[list.ID] = true
@@ -609,4 +624,130 @@ func (s *Server) methodImportTaskLists(r *http.Request, u *User, args []json.Raw
 		target = data.Next
 	}
 	return nil, failed
+}
+
+// Asana enumerates workspaces before projects. Queue only validated workspace
+// IDs and rebuild each page URL from its cursor, ignoring supplied links.
+func discoverProjects(ctx context.Context, provider, token string) (any, error) {
+	failed := &methodError{"sync-fetch-failed", "Project lookup failed"}
+	_, origin := publicProvider(provider)
+	const workspaces = "/api/1.0/workspaces?limit=100"
+	var paths []string
+	switch provider {
+	case "asana":
+		paths = []string{workspaces}
+	case "ticktickapi":
+		paths = []string{"/open/v1/project"}
+	case "todoistapi":
+		paths = []string{"/api/v1/projects?limit=200"}
+	default:
+		return nil, failed
+	}
+	type project struct {
+		ID       string `json:"id"`
+		GID      string `json:"gid"`
+		Name     string `json:"name"`
+		Closed   bool   `json:"closed"`
+		Archived bool   `json:"is_archived"`
+		Deleted  bool   `json:"is_deleted"`
+	}
+	result := []map[string]string{}
+	ids := map[string]bool{}
+	seen := map[string]bool{}
+	pages := 0
+	for len(paths) > 0 {
+		path := paths[0]
+		paths = paths[1:]
+		target := path
+		for {
+			pages++
+			if pages > 32 || seen[target] {
+				return nil, failed
+			}
+			seen[target] = true
+			body, err := repositoryGet(ctx, origin+target, "Authorization", "Bearer "+token)
+			if err != nil {
+				return nil, failed
+			}
+			var items []project
+			var next string
+			switch provider {
+			case "ticktickapi":
+				if json.Unmarshal(body, &items) != nil {
+					return nil, failed
+				}
+			case "todoistapi":
+				var page struct {
+					Results []project       `json:"results"`
+					Next    json.RawMessage `json:"next_cursor"`
+				}
+				if json.Unmarshal(body, &page) != nil {
+					return nil, failed
+				}
+				items = page.Results
+				if string(page.Next) != "null" {
+					var cursor string
+					if json.Unmarshal(page.Next, &cursor) != nil || cursor == "" || len(cursor) > 4096 {
+						return nil, failed
+					}
+					next = path + "&cursor=" + url.QueryEscape(cursor)
+				}
+			case "asana":
+				var page struct {
+					Data []project       `json:"data"`
+					Next json.RawMessage `json:"next_page"`
+				}
+				if json.Unmarshal(body, &page) != nil {
+					return nil, failed
+				}
+				items = page.Data
+				if string(page.Next) != "null" {
+					var cursor struct {
+						Offset string `json:"offset"`
+					}
+					if json.Unmarshal(page.Next, &cursor) != nil || cursor.Offset == "" || len(cursor.Offset) > 4096 {
+						return nil, failed
+					}
+					next = path + "&offset=" + url.QueryEscape(cursor.Offset)
+				}
+			}
+			if items == nil || len(items)+len(ids) > 2000 {
+				return nil, failed
+			}
+			for _, item := range items {
+				id := item.ID
+				if provider == "asana" {
+					id = item.GID
+				}
+				if (provider == "ticktickapi" && !tickTickID.MatchString(id)) || (provider != "ticktickapi" && !taskID(provider, id)) {
+					return nil, failed
+				}
+				key := id
+				if path == workspaces {
+					key = "workspace:" + id
+				}
+				if ids[key] {
+					return nil, failed
+				}
+				ids[key] = true
+				if path == workspaces {
+					paths = append(paths, "/api/1.0/projects?workspace="+id+"&archived=false&limit=100")
+					continue
+				}
+				name := strings.TrimSpace(item.Name)
+				if provider == "ticktickapi" && name == "" {
+					return nil, failed
+				}
+				if (provider == "ticktickapi" && item.Closed) || (provider == "todoistapi" && (item.Archived || item.Deleted)) {
+					continue
+				}
+				result = append(result, map[string]string{"id": id, "name": orDefault(name, id)})
+			}
+			if next == "" {
+				break
+			}
+			target = next
+		}
+	}
+	return result, nil
 }

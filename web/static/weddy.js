@@ -6137,13 +6137,13 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     openListSync();
   });
   var taskSources = {
-    asana: { name: 'Asana', fields: ['startDate', 'dueDate', 'subtasks', 'asanaPeople'], example: '123/456' },
+    asana: { name: 'Asana', fields: ['startDate', 'dueDate', 'subtasks', 'asanaPeople'], lookup: true, example: '123/456' },
     googlekeep: { name: 'Google Keep', fields: [] },
     googletasks: { name: 'Google Tasks', fields: ['dueDate', 'subtasks'], lookup: true },
-    plannerapi: { name: 'Microsoft Planner', fields: ['startDate', 'dueDate', 'dueComplete', 'labels', 'plannerPeople'], example: 'Plan_X/B' },
+    plannerapi: { name: 'Microsoft Planner', fields: ['startDate', 'dueDate', 'dueComplete', 'labels', 'plannerPeople'], lookup: true, example: 'Plan_X/B' },
     mstodo: { name: 'Microsoft To Do', fields: ['startDate', 'dueDate', 'reminderDate', 'labels'], lookup: true },
-    ticktickapi: { name: 'TickTick', fields: ['startDate', 'dueDate', 'dueComplete'], example: 'Project_X/First' },
-    todoistapi: { name: 'Todoist', fields: ['startDate', 'dueDate', 'subtasks', 'todoistPeople', 'comments'], example: 'P1/S2' },
+    ticktickapi: { name: 'TickTick', fields: ['startDate', 'dueDate', 'dueComplete'], lookup: true, example: 'Project_X/First' },
+    todoistapi: { name: 'Todoist', fields: ['startDate', 'dueDate', 'subtasks', 'todoistPeople', 'comments'], lookup: true, example: 'P1/S2' },
   };
   function openListSync() {
     var source = menuList && menuList.querySelector('.js-sync-source');
@@ -6349,7 +6349,8 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
         found.replaceChildren();
         lists.forEach(function (list) { found.add(new Option(list.name, list.id)); });
         found.hidden = !found.length;
-        found.onchange();
+        if (found.length) found.onchange();
+        else error.hidden = false;
       } catch (_) { error.hidden = false; }
       finally { save.disabled = find.disabled = false; }
     };
