@@ -251,7 +251,7 @@ func (s *Server) boardShop(w http.ResponseWriter, r *http.Request, b *Board, u *
 				http.Error(w, "Order unavailable", http.StatusConflict)
 				return
 			}
-			s.saveShopOrder(w, r, b, u, settings, lines, receipt, shopOrderRecord{Currency: currency, NetMinor: net, VATMinor: vat, TotalMinor: total}, quote)
+			s.saveShopOrder(w, r, b, u, settings, lines, receipt, shopOrderRecord{VATPercent: float64(rate) / 100, Currency: currency, NetMinor: net, VATMinor: vat, TotalMinor: total}, quote)
 			return
 		}
 		if canReview {

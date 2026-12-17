@@ -17,6 +17,7 @@ import (
 	"image"
 	"image/draw"
 	"image/png"
+	"math/bits"
 	"net/http"
 	"net/mail"
 	"net/url"
@@ -904,13 +905,54 @@ type shopOrderBilling struct {
 	Instructions  []shopInstructions `bson:"instructions,omitempty"`
 }
 
+// Match invoiceLinesOf in models/lib/shop.js. Allocate the rounding
+// remainder to the last product and omit fractional minor-unit prices.
+func shopInvoiceLines(lines []shopOrderLine, net int64) []bson.M {
+	var gross int64
+	for _, line := range lines {
+		gross += line.LineMinor
+	}
+	left := net
+	result := make([]bson.M, 0, len(lines))
+	for i, line := range lines {
+		amount := left
+		if i < len(lines)-1 && gross > 0 {
+			hi, lo := bits.Mul64(uint64(line.LineMinor), uint64(net))
+			q, r := bits.Div64(hi, lo, uint64(gross))
+			amount = int64(q)
+			if r*2 >= uint64(gross) {
+				amount++
+			}
+			if amount > left {
+				amount = left
+			}
+		}
+		left -= amount
+		title := fmt.Sprintf("%d × %s", line.Quantity, strings.TrimSpace(line.Title))
+		if line.SKU != "" {
+			title += " (" + strings.TrimSpace(line.SKU) + ")"
+		}
+		if chars := []rune(title); len(chars) > 500 {
+			title = string(chars[:500])
+		}
+		item := bson.M{"kind": "product", "cardId": line.CardID, "title": title, "quantity": line.Quantity, "amountMinor": amount}
+		if line.Quantity > 0 && amount%int64(line.Quantity) == 0 {
+			item["unitMinor"] = amount / int64(line.Quantity)
+		}
+		result = append(result, item)
+	}
+	return result
+}
+
 type shopOrderRecord struct {
-	Billing    shopOrderBilling `bson:"billing,omitempty"`
-	Currency   string           `bson:"currency"`
-	NetMinor   int64            `bson:"netMinor"`
-	VATMinor   int64            `bson:"vatMinor"`
-	TotalMinor int64            `bson:"totalMinor"`
-	Lines      []shopOrderLine  `bson:"lines"`
+	InvoiceLines []bson.M         `bson:"invoiceLines"`
+	VATPercent   float64          `bson:"vatPercent"`
+	Billing      shopOrderBilling `bson:"billing,omitempty"`
+	Currency     string           `bson:"currency"`
+	NetMinor     int64            `bson:"netMinor"`
+	VATMinor     int64            `bson:"vatMinor"`
+	TotalMinor   int64            `bson:"totalMinor"`
+	Lines        []shopOrderLine  `bson:"lines"`
 }
 
 type shopReceipt struct {
@@ -1229,6 +1271,7 @@ func (s *Server) saveShopOrder(w http.ResponseWriter, r *http.Request, shop *Boa
 		}
 		record.Lines = append(record.Lines, savedLine)
 	}
+	record.InvoiceLines = shopInvoiceLines(record.Lines, record.NetMinor)
 	order := struct {
 		Card      `bson:",inline"`
 		Reference string          `bson:"shopPaymentReference"`

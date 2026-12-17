@@ -259,6 +259,14 @@ func TestShopDanishLine(t *testing.T) {
 	}
 }
 
+func TestShopInvoiceLines(t *testing.T) {
+	lines := []shopOrderLine{{Title: "Tea", SKU: "T", Quantity: 2, LineMinor: 4000000000000000}, {Quantity: 1, LineMinor: 4000000000000000}}
+	got := shopInvoiceLines(lines, 7000000000000001)
+	if got[0]["amountMinor"] != int64(3500000000000001) || got[0]["unitMinor"] != nil || got[0]["title"] != "2 × Tea (T)" || got[1]["unitMinor"] != int64(3500000000000000) {
+		t.Fatal(got)
+	}
+}
+
 func TestShopWallet(t *testing.T) {
 	wallet := shopWallet{"ethereum", "0xabababababababababababababababababababab"}
 	if got := wallet.link("ETH", "0.00000001", "", ""); got != "ethereum:"+wallet.Address+"?value=10000000000" {
