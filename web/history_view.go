@@ -178,6 +178,28 @@ func historyReferenceSummary(row, content map[string]any, nameOf func(map[string
 }
 
 // historySummary is summarise: the row's content as one line of text.
+func historyBoardLabelSummary(lang string, row map[string]any) string {
+	display := func(key string) string {
+		snapshot, _ := row[key].(map[string]any)
+		label, _ := snapshot["label"].(map[string]any)
+		if name := strings.TrimSpace(docString(label, "name")); name != "" {
+			return name
+		}
+		color := strings.TrimSpace(docString(label, "color"))
+		if color != "" {
+			if translated := tr(lang, "color-"+color); translated != "color-"+color {
+				return translated
+			}
+		}
+		return color
+	}
+	before, after := display("previousContent"), display("newContent")
+	if before != "" && after != "" && before != after {
+		return before + " → " + after
+	}
+	return orDefault(after, orDefault(before, docString(row, "entityId")))
+}
+
 func historySummary(lang, dateFormat string, row, content map[string]any) string {
 	return historySummaryWithNames(lang, dateFormat, row, content, func(id string) string { return id }, func(_, id string) string { return id }, func(id string) string { return id })
 }
@@ -1399,8 +1421,7 @@ func (s *Server) renderHistory(w http.ResponseWriter, r *http.Request, u *User, 
 		if boardLabelHistoryWebSource(row) != "" {
 			board := boardOf(docString(row, "boardId"))
 			selectable = u.IsAdmin || (board != nil && board.AdminOf(u.ID))
-			label, _ := content["label"].(map[string]any)
-			summary = orDefault(docString(label, "name"), docString(label, "color"))
+			summary = historyBoardLabelSummary(lang, row)
 		}
 		switch docString(row, "source") {
 		case "rest":
