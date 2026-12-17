@@ -1217,6 +1217,23 @@ func TestTemplateRegexFiniteMultiline(t *testing.T) {
 	}
 }
 
+func TestTemplateRegexEmptyBranchCaptures(t *testing.T) {
+	for _, tc := range []struct {
+		n                   int
+		pattern, repl, want string
+	}{
+		{2399, "(?:(?:(?<left>a{2})(?<end>)|(?<start>)(?<right>a{3}))??){1200,}?!", "[$<left>/$<end>/$<start>/$<right>]", "[///aaa][aa///][///]"},
+		{2402, "(?:(?:(?<left>a{2})(?<end>)|(?<start>)(?<right>a{3}))??){1100,1200}?!", "[$<left>/$<end>/$<start>/$<right>]", "[///aaa][aa///][///]"},
+		{3599, "(?:(?:(?<left>a{2})(?<end>x{0})|(?<start>x{0})(?<right>a{3}))??){1100,1200}?!", "[$1/$2/$3/$4]", "[///aaa][aa///][///]"},
+		{2400, "(?:(?:(?<left>a{2})(?<end>x{0})|(?<start>x{0})(?<right>a{3}))??){1200,}?!", "[$1/$2/$3/$4]", "[aa///][aa///][///]"},
+	} {
+		got, ok := templateRegexReplace(strings.Repeat("a", tc.n)+"!aa!!", tc.pattern, "g", tc.repl)
+		if !ok || got != tc.want {
+			t.Errorf("%s length %d: got length %d (%t)", tc.pattern, tc.n, len(got), ok)
+		}
+	}
+}
+
 func TestTemplateRegexFiniteBranchSearch(t *testing.T) {
 	for _, tc := range []struct{ input, pattern, want string }{
 		{strings.Repeat("a", 3602) + "!", "(?:(?:(?<left>a{2})|(?<right>a{3}))??){1100,1200}?!$", "aa[/aaa]"},

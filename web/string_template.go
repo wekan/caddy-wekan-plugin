@@ -310,7 +310,7 @@ func expandTemplateBoundedGroup(pattern, subject, flags, end string) (string, []
 	if match[1] == "?:" && match[6] == "?" && body.Op == syntax.OpQuest && body.Flags&syntax.NonGreedy != 0 {
 		block := body.Sub[0]
 		width := templateRegexMinimumWidth(block)
-		if width > 0 && (open || subjectLength/width <= maximum) && block.MaxCap() > 0 && templatePositiveCaptures(block) {
+		if width > 0 && (open || subjectLength/width <= maximum) && block.MaxCap() > 0 && templateBlockCaptures(block) {
 			names := parsed.CapNames()[1:]
 			names[0] = "#lastBlock"
 			return "(" + block.String() + ")*?", names, true
@@ -791,17 +791,15 @@ func templateDeterministicBlock(re *syntax.Regexp, boundaries []rune) bool {
 	return false
 }
 
-// Empty captures at a shared boundary cannot be attributed by position.
-func templatePositiveCaptures(re *syntax.Regexp) bool {
+// Captures from previous blocks can be cleared by position. At a shared
+// boundary an empty capture and an unset capture both substitute empty text.
+func templateBlockCaptures(re *syntax.Regexp) bool {
 	// A repeated child needs its own iteration boundary.
 	if (re.Op == syntax.OpPlus || re.Op == syntax.OpStar || re.Op == syntax.OpRepeat && re.Max != 1) && re.MaxCap() > 0 {
 		return false
 	}
-	if re.Op == syntax.OpCapture && templateRegexMinimumWidth(re) == 0 {
-		return false
-	}
 	for _, child := range re.Sub {
-		if !templatePositiveCaptures(child) {
+		if !templateBlockCaptures(child) {
 			return false
 		}
 	}
@@ -1102,6 +1100,8 @@ func templateFiniteBranches(value, pattern, prefix, repl string, global bool) (s
 
 func templateFixedSequence(re *syntax.Regexp) bool {
 	switch re.Op {
+	case syntax.OpEmptyMatch:
+		return true
 	case syntax.OpCapture:
 		return templateFixedSequence(re.Sub[0])
 	case syntax.OpLiteral, syntax.OpCharClass, syntax.OpAnyChar, syntax.OpAnyCharNotNL:
