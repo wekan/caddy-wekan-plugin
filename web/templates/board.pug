@@ -1578,6 +1578,26 @@
           if .CanSetCardKind
             li
               button.js-open-card-kind(type="button") {{t $.L "cardKindPopup-title"}}
+            li
+              label
+                | {{t $.L "card-recurrence-interval"}}
+                select.js-card-recurrence(data-card="{{.Card.ID}}")
+                  if eq .RecurrenceInterval "none"
+                    option(value="none", selected) {{t $.L "card-recurrence-interval-none"}}
+                  else
+                    option(value="none") {{t $.L "card-recurrence-interval-none"}}
+                  if eq .RecurrenceInterval "daily"
+                    option(value="daily", selected) {{t $.L "card-recurrence-interval-daily"}}
+                  else
+                    option(value="daily") {{t $.L "card-recurrence-interval-daily"}}
+                  if eq .RecurrenceInterval "weekly"
+                    option(value="weekly", selected) {{t $.L "card-recurrence-interval-weekly"}}
+                  else
+                    option(value="weekly") {{t $.L "card-recurrence-interval-weekly"}}
+                  if eq .RecurrenceInterval "monthly"
+                    option(value="monthly", selected) {{t $.L "card-recurrence-interval-monthly"}}
+                  else
+                    option(value="monthly") {{t $.L "card-recurrence-interval-monthly"}}
           li
             a.js-set-card-color(href="#") {{t $.L "setCardColorPopup-title"}}
           li

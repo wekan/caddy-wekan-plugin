@@ -4868,6 +4868,25 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     event.preventDefault();
     up.submit(form, { target: '.board-wrapper', submitButton: event.submitter });
   });
+  up.on('focusin', '.js-card-recurrence', function (event, select) {
+    select.dataset.previous = select.value;
+  });
+  up.on('change', '.js-card-recurrence', function (event, select) {
+    select.disabled = true;
+    callAsync('/cards/update', { _id: select.dataset.card }, { $set: { recurrenceInterval: select.value } })
+      .then(function (count) {
+        if (count === 1) {
+          closePopOvers();
+          return rerenderPage();
+        }
+        select.value = select.dataset.previous || 'none';
+        select.disabled = false;
+      }).catch(function (err) {
+        select.value = select.dataset.previous || 'none';
+        select.disabled = false;
+        window.alert(err.message || String(err));
+      });
+  });
   up.on('click', '.js-open-card-kind', function (event) {
     event.preventDefault();
     openPopOverFrom('card-kind', 'card-actions');

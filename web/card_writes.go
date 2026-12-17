@@ -19,7 +19,7 @@ import (
 // fields WeKan guards with deny rules - votes, poker, its board or parent,
 // custom fields, links, Scrum - never get this far.
 
-var cardClientFields = map[string]bool{"title": true, "description": true, "color": true, "archived": true, "showListOnMinicard": true}
+var cardClientFields = map[string]bool{"title": true, "description": true, "color": true, "archived": true, "showListOnMinicard": true, "recurrenceInterval": true}
 
 // hexColor is WeKan's isHexColor: a strict #rrggbb (#5514), never anything a
 // style could be broken out of.
@@ -67,6 +67,14 @@ func (s *Server) methodCardsUpdate(r *http.Request, u *User, args []json.RawMess
 		for k, v := range fields {
 			if !cardClientFields[k] {
 				return nil, denied
+			}
+			if k == "recurrenceInterval" {
+				interval, _ := v.(string)
+				if op != "$set" || len(mod) != 1 || len(fields) != 1 || !validChecklistResetInterval(interval) {
+					return nil, &methodError{"400", "Invalid recurrenceInterval"}
+				}
+				set[k] = interval
+				continue
 			}
 			if k == "showListOnMinicard" {
 				on, ok := v.(bool)
@@ -128,7 +136,7 @@ func (s *Server) methodCardsUpdate(r *http.Request, u *User, args []json.RawMess
 		update["$unset"] = unset
 	}
 	selector := bson.M{"_id": eq(id), "boardId": b.ID}
-	if _, ok := set["showListOnMinicard"]; ok {
+	if set["showListOnMinicard"] != nil || set["recurrenceInterval"] != nil {
 		selector["deletedAt"] = nil
 	}
 	res, err := s.cardsUpdateOne(ctx, u.ID, selector, update)

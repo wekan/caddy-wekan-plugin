@@ -2152,6 +2152,7 @@ func (s *Server) boardPage(w http.ResponseWriter, r *http.Request, u *User) {
 				}
 			}
 			data["CardKind"] = docString(rawCard, "cardKind")
+			data["RecurrenceInterval"] = docString(rawCard, "recurrenceInterval")
 			data["CanSetCardKind"] = !c.Archived && c.Type != "cardType-linkedCard" && c.Type != "cardType-linkedBoard" &&
 				b.WritableIn(r.Context(), s, u, "write", &c)
 			data["ShowCardFlowtime"] = boardFlag(rawBoard, "allowsFlowtime", true)
