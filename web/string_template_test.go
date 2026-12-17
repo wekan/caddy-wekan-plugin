@@ -1606,6 +1606,34 @@ func TestTemplateRegexMultiTermSuffixRuns(t *testing.T) {
 	}
 }
 
+func TestTemplateRegexLargeCompositeRepeats(t *testing.T) {
+	for _, tc := range []struct{ input, pattern, want string }{
+		{strings.Repeat("a1", 1500) + "xyz7!", "^(?<pair>(?<letter>[a-z]+)[0-9]){1001,99999}!$", "[xyz7/xyz]"},
+		{strings.Repeat("a1", 1500) + "xyz7!", "^(?<pair>(?<letter>[a-z]+)[0-9]){1,99999}?!$", "[xyz7/xyz]"},
+		{strings.Repeat("a1", 0) + "!", "^(?<pair>(?<letter>[a-z]+)[0-9]){0,99999}!$", "[/]"},
+		{strings.Repeat("a1", 2) + "!", "^(?<pair>(?<letter>[a-z]+)[0-9]){10001,99999}!$", strings.Repeat("a1", 2) + "!"},
+		{strings.Repeat("a1", 2) + "?", "^(?<pair>(?<letter>[a-z]+)[0-9]){1,99999}!$", strings.Repeat("a1", 2) + "?"},
+	} {
+		got, ok := templateRegexReplace(tc.input, tc.pattern, "", "[$<pair>/$<letter>]")
+		if !ok || got != tc.want {
+			t.Errorf("%s: got %.50q (%t)", tc.pattern, got, ok)
+		}
+	}
+}
+
+func TestTemplateRegexGlobalCompositeRuns(t *testing.T) {
+	for _, tc := range []struct{ input, pattern, want string }{
+		{"1abc1de2!33xy4!", "(?<pair>(?<letter>[a-z]+)[0-9]){1,99999}!", "1[de2/de]33[xy4/xy]"},
+		{"abc1de2", "(?<pair>(?<letter>[a-z]+)[0-9]){1,99999}?", "[abc1/abc][de2/de]"},
+		{"ab123-xyz45-", "(?<pair>(?<letter>[a-z]+)[0-9]+-){1,99999}", "[xyz45-/xyz]"},
+	} {
+		got, ok := templateRegexReplace(tc.input, tc.pattern, "g", "[$<pair>/$<letter>]")
+		if !ok || got != tc.want {
+			t.Errorf("%s: got %.50q (%t)", tc.pattern, got, ok)
+		}
+	}
+}
+
 func TestTemplateRegexFiniteBranchSearch(t *testing.T) {
 	for _, tc := range []struct{ input, pattern, want string }{
 		{strings.Repeat("a", 3602) + "!", "(?:(?:(?<left>a{2})|(?<right>a{3}))??){1100,1200}?!$", "aa[/aaa]"},

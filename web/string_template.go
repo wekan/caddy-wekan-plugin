@@ -1031,6 +1031,173 @@ func preferRunLength(a, b, p, q, lo, hi int, lazy, outerLazy bool) bool {
 // are matched at each candidate boundary. Resolve captures only at the chosen boundary.
 var repeatedRunPrefix = regexp.MustCompile(strings.Replace(strings.TrimSuffix(boundedTemplateGroup.String(), "$"), "(.*)", "(.*?)", 1) + "(.*)$")
 
+// Composite blocks can be walked without backtracking when every
+// variable term ends at a mandatory character it cannot consume.
+func templateCompositeRun(value, pattern, prefix, repl string, global bool) (string, bool) {
+	body, anchored := strings.CutPrefix(pattern, "^")
+	g := repeatedRunPrefix.FindStringSubmatch(body)
+	if g == nil || g[1] == "?:" || g[4] == "," || strings.Contains(prefix, "m") || strings.ContainsAny(g[7], `|^\`) {
+		return "", false
+	}
+	lo, _ := strconv.Atoi(g[3])
+	hi := lo
+	if g[5] != "" {
+		hi, _ = strconv.Atoi(g[5])
+	}
+	if hi <= 1000 || hi < lo {
+		return "", false
+	}
+	tree, err := syntax.Parse(prefix+g[2], syntax.Perl)
+	if err != nil {
+		return "", false
+	}
+	var terms []*syntax.Regexp
+	var flatten func(*syntax.Regexp)
+	flatten = func(r *syntax.Regexp) {
+		switch r.Op {
+		case syntax.OpConcat:
+			for _, child := range r.Sub {
+				flatten(child)
+			}
+		case syntax.OpCapture:
+			flatten(r.Sub[0])
+		default:
+			terms = append(terms, r)
+		}
+	}
+	flatten(tree)
+	if len(terms) < 2 {
+		return "", false
+	}
+	var pending *regexp.Regexp
+	work := 1000000
+	for _, term := range terms {
+		unit := term
+		variable, optional := false, false
+		switch term.Op {
+		case syntax.OpPlus, syntax.OpStar, syntax.OpQuest, syntax.OpRepeat:
+			unit = term.Sub[0]
+			variable = term.Op != syntax.OpRepeat || term.Min != term.Max
+			optional = term.Op != syntax.OpPlus && term.Min == 0
+			if unit.Op == syntax.OpLiteral && len(unit.Rune) != 1 {
+				return "", false
+			}
+		}
+		switch unit.Op {
+		case syntax.OpLiteral:
+			first := *unit
+			first.Rune = unit.Rune[:1]
+			unit = &first
+		case syntax.OpCharClass, syntax.OpAnyChar, syntax.OpAnyCharNotNL:
+		default:
+			return "", false
+		}
+		matcher, err := regexp.Compile("^(?:" + unit.String() + ")$")
+		if err != nil {
+			return "", false
+		}
+		if pending != nil {
+			if optional {
+				return "", false
+			}
+			for _, r := range value {
+				work--
+				if work < 0 || (pending.MatchString(string(r)) && matcher.MatchString(string(r))) {
+					return "", false
+				}
+			}
+		}
+		pending = nil
+		if variable {
+			pending = matcher
+		}
+	}
+	if pending != nil {
+		return "", false
+	}
+	block, err := regexp.Compile(prefix + "^(" + g[1] + g[2] + ")")
+	if err != nil {
+		return "", false
+	}
+	suffix, err := regexp.Compile(prefix + "^(?:" + g[7] + ")")
+	if err != nil || suffix.NumSubexp() != 0 {
+		return "", false
+	}
+	names := block.SubexpNames()
+	named := false
+	for _, name := range names {
+		if name != "" {
+			named = true
+		}
+	}
+	var out strings.Builder
+	cursor := 0
+	for start := 0; start <= len(value); {
+		pos, last, best, finish := start, -1, -1, -1
+		for n := 0; n <= hi; n++ {
+			work--
+			if work < 0 {
+				return "", false
+			}
+			if n >= lo {
+				if m := suffix.FindStringIndex(value[pos:]); m != nil {
+					best, finish = last, pos+m[1]
+					if g[6] == "?" {
+						break
+					}
+				}
+			}
+			if n == hi {
+				break
+			}
+			m := block.FindStringIndex(value[pos:])
+			if m == nil || m[1] == 0 {
+				break
+			}
+			last, pos = pos, pos+m[1]
+		}
+		if finish >= 0 {
+			m := []int{start, finish}
+			if best < 0 {
+				for range names[1:] {
+					m = append(m, -1, -1)
+				}
+			} else {
+				for _, idx := range block.FindStringSubmatchIndex(value[best:])[2:] {
+					if idx >= 0 {
+						idx += best
+					}
+					m = append(m, idx)
+				}
+			}
+			out.WriteString(value[cursor:start])
+			text, ok := jsReplacement(repl, value, m, names, named, maxTemplateOutput-out.Len())
+			if !ok {
+				return "", false
+			}
+			out.WriteString(text)
+			cursor = finish
+			if !global || anchored {
+				break
+			}
+			if finish > start {
+				start = finish
+				continue
+			}
+		}
+		if anchored || start == len(value) {
+			break
+		}
+		_, size := utf8.DecodeRuneInString(value[start:])
+		start += size
+	}
+	if out.Len()+len(value)-cursor > maxTemplateOutput {
+		return "", false
+	}
+	out.WriteString(value[cursor:])
+	return out.String(), true
+}
+
 func templateRepeatedRun(value, pattern, prefix, repl string, global bool) (string, bool) {
 	body, anchoredStart := strings.CutPrefix(pattern, "^")
 	group := repeatedRunPrefix.FindStringSubmatch(body)
@@ -1610,6 +1777,9 @@ func templateRegexReplace(value, pattern, flags, repl string) (string, bool) {
 	re, err := regexp.Compile(prefix + expandTemplateLineBreaks(pattern, lineBreak))
 	if err != nil {
 		if result, ok := templateRepeatedRun(value, pattern, prefix, repl, global); ok {
+			return result, true
+		}
+		if result, ok := templateCompositeRun(value, pattern, prefix, repl, global); ok {
 			return result, true
 		}
 		if result, ok := templateFiniteBranches(value, pattern, prefix, repl, global); ok {
