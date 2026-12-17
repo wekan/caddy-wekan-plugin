@@ -2442,5 +2442,13 @@
   "card-recurrence-interval-none": "Distindou (ni s' ripeter nén otomatikmint)",
   "card-recurrence-interval-daily": "Tchaeke djoû",
   "card-recurrence-interval-weekly": "Tchaeke samwinne",
-  "card-recurrence-interval-monthly": "Tchaeke moes"
+  "card-recurrence-interval-monthly": "Tchaeke moes",
+  "templates": "Modeles",
+  "add-template-container": "Radjouter on contneu di modeles",
+  "card-templates-swimlane": "Modeles di cåtes",
+  "list-templates-swimlane": "Modeles di djivêyes",
+  "board-templates-swimlane": "Modeles di tåvleas",
+  "archive-board-confirm": "Estoz vs seur di voleur mete ci tåvlea ci ås årtchives?",
+  "duplicate-board": "Fé ene copeye do tåvlea",
+  "select-none": "Ni tchoezi nouk"
 }

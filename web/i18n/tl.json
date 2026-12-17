@@ -2442,5 +2442,13 @@
   "card-recurrence-interval-none": "Naka-off (hindi awtomatikong nagri-reset)",
   "card-recurrence-interval-daily": "Araw-araw",
   "card-recurrence-interval-weekly": "Lingguhan",
-  "card-recurrence-interval-monthly": "Buwanan"
+  "card-recurrence-interval-monthly": "Buwanan",
+  "templates": "Mga template",
+  "add-template-container": "Magdagdag template Lalagyan",
+  "card-templates-swimlane": "kard templates",
+  "list-templates-swimlane": "listahan templates",
+  "board-templates-swimlane": "pisara templates",
+  "archive-board-confirm": "Sigurado ka ba ikaw want sa arkibo ito pisara?",
+  "duplicate-board": "Duplicate pisara",
+  "select-none": "Piliin wala"
 }

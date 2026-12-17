@@ -2442,5 +2442,13 @@
   "card-recurrence-interval-none": "Bibi (ena sega ni vakawereleitaki vakaikaikai)",
   "card-recurrence-interval-daily": "Veisiga",
   "card-recurrence-interval-weekly": "Veimacawa",
-  "card-recurrence-interval-monthly": "Veivula"
+  "card-recurrence-interval-monthly": "Veivula",
+  "templates": "Ivakaraitaki",
+  "add-template-container": "Kuria na Kato ni iVakaraitaki",
+  "card-templates-swimlane": "iVakaraitaki ni Kadi",
+  "list-templates-swimlane": "iVakaraitaki ni Lisi",
+  "board-templates-swimlane": "iVakaraitaki ni Vola",
+  "archive-board-confirm": "O sa vakadeitaka ni o via tosoya na vola oqo ki na ivola ni maroroi?",
+  "duplicate-board": "Vakayacora Tale na Vola",
+  "select-none": "Kua ni digitaka e dua"
 }

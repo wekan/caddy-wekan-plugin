@@ -2442,5 +2442,13 @@
   "card-recurrence-interval-none": "Tắt (không tự động đặt lại)",
   "card-recurrence-interval-daily": "Hàng ngày",
   "card-recurrence-interval-weekly": "Hàng tuần",
-  "card-recurrence-interval-monthly": "Hàng tháng"
+  "card-recurrence-interval-monthly": "Hàng tháng",
+  "templates": "Các mẫu",
+  "add-template-container": "Thêm vùng chứa mẫu",
+  "card-templates-swimlane": "Mẫu Thẻ",
+  "list-templates-swimlane": "Mẫu Danh sách",
+  "board-templates-swimlane": "Mẫu Bảng",
+  "archive-board-confirm": "Bạn có chắc chắn muốn lưu trữ bảng này không?",
+  "duplicate-board": "Bảng trùng lặp",
+  "select-none": "Không chọn bảng nào"
 }

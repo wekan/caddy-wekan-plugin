@@ -2442,5 +2442,13 @@
   "card-recurrence-interval-none": "Kucishiwe (akubuyiseli ngokutentakalelayo)",
   "card-recurrence-interval-daily": "Onke emalanga",
   "card-recurrence-interval-weekly": "Onke emaviki",
-  "card-recurrence-interval-monthly": "Onke emavikhi"
+  "card-recurrence-interval-monthly": "Onke emavikhi",
+  "templates": "Emathempuleti",
+  "add-template-container": "Engeta Sitja Setifanekiso",
+  "card-templates-swimlane": "Tifanekiso Temakhadi",
+  "list-templates-swimlane": "Tifanekiso Tetinhlu",
+  "board-templates-swimlane": "Tifanekiso Temabhodi",
+  "archive-board-confirm": "Ucinisekile kutsi ufuna kuyisa lelibhodi Engobolweni?",
+  "duplicate-board": "Phindza Libhodi",
+  "select-none": "Ungakhetsi lutfo"
 }

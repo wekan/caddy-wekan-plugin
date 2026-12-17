@@ -2442,5 +2442,13 @@
   "card-recurrence-interval-none": "Av (tilbakestilles ikke automatisk)",
   "card-recurrence-interval-daily": "Daglig",
   "card-recurrence-interval-weekly": "Ukentlig",
-  "card-recurrence-interval-monthly": "Månedlig"
+  "card-recurrence-interval-monthly": "Månedlig",
+  "templates": "Maler",
+  "add-template-container": "Legg til Malgruppe",
+  "card-templates-swimlane": "Kortmaler",
+  "list-templates-swimlane": "List maler",
+  "board-templates-swimlane": "Tavlemaler",
+  "archive-board-confirm": "Er du sikker på at du vil arkivere denne tavlen?",
+  "duplicate-board": "Dupliser tavle",
+  "select-none": "Velg ingen"
 }

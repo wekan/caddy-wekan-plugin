@@ -2442,5 +2442,13 @@
   "card-recurrence-interval-none": "Malŝaltita (ne restariĝas aŭtomate)",
   "card-recurrence-interval-daily": "Ĉiutage",
   "card-recurrence-interval-weekly": "Ĉiusemajne",
-  "card-recurrence-interval-monthly": "Ĉiumonate"
+  "card-recurrence-interval-monthly": "Ĉiumonate",
+  "templates": "Ŝablonoj",
+  "add-template-container": "Aldoni ŝablonujon",
+  "card-templates-swimlane": "Kartaj ŝablonoj",
+  "list-templates-swimlane": "Listaj ŝablonoj",
+  "board-templates-swimlane": "Tabulaj ŝablonoj",
+  "archive-board-confirm": "Ĉu vi certas, ke vi volas arkivi ĉi tiun tabulon?",
+  "duplicate-board": "Duobligi tabulon",
+  "select-none": "Elekti nenion"
 }

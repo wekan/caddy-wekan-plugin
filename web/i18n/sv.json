@@ -2442,5 +2442,13 @@
   "card-recurrence-interval-none": "Av (återställs inte automatiskt)",
   "card-recurrence-interval-daily": "Dagligen",
   "card-recurrence-interval-weekly": "Veckovis",
-  "card-recurrence-interval-monthly": "Månadsvis"
+  "card-recurrence-interval-monthly": "Månadsvis",
+  "templates": "Mallar",
+  "add-template-container": "Lägg till från mall",
+  "card-templates-swimlane": "Kortmallar",
+  "list-templates-swimlane": "Listmallar",
+  "board-templates-swimlane": "Tavelmallar",
+  "archive-board-confirm": " Är du säker på att du vill arkivera den här tavlan?",
+  "duplicate-board": "Duplicera tavla",
+  "select-none": "Välj ingen"
 }

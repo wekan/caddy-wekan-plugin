@@ -2442,5 +2442,13 @@
   "card-recurrence-interval-none": "Joaktive (nuk rivendoset automatikisht)",
   "card-recurrence-interval-daily": "Ditore",
   "card-recurrence-interval-weekly": "Javore",
-  "card-recurrence-interval-monthly": "Mujore"
+  "card-recurrence-interval-monthly": "Mujore",
+  "templates": "Shabllone",
+  "add-template-container": "Shto kontejner shabllonesh",
+  "card-templates-swimlane": "Shabllonet e kartave",
+  "list-templates-swimlane": "Shabllonet e listave",
+  "board-templates-swimlane": "Shabllonet e tabelave",
+  "archive-board-confirm": "Je i sigurt që dëshiron ta zhvendosësh këtë tabelë në arkiv?",
+  "duplicate-board": "Dyfisho tabelën",
+  "select-none": "Mos zgjidh asnjë"
 }

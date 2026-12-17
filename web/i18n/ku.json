@@ -2442,5 +2442,13 @@
   "card-recurrence-interval-none": "Vemirandî (bixweber nayê nûavakirin)",
   "card-recurrence-interval-daily": "Rojane",
   "card-recurrence-interval-weekly": "Heftane",
-  "card-recurrence-interval-monthly": "Mehane"
+  "card-recurrence-interval-monthly": "Mehane",
+  "templates": "Şablon",
+  "add-template-container": "Peldanka şablonan zêde bike",
+  "card-templates-swimlane": "Şablonên kartê",
+  "list-templates-swimlane": "Şablonên lîsteyê",
+  "board-templates-swimlane": "Şablonên depoyê",
+  "archive-board-confirm": "Tu bi rastî dixwazî vê depoyê bibî arşîvê?",
+  "duplicate-board": "Depoyê dubare bike",
+  "select-none": "Tu yekî hilnebijêre"
 }

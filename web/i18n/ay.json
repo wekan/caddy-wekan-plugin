@@ -2442,5 +2442,13 @@
   "card-recurrence-interval-none": "Jan (janiw kikinjama qalltasa)",
   "card-recurrence-interval-daily": "Sapa uru",
   "card-recurrence-interval-weekly": "Sapa semana",
-  "card-recurrence-interval-monthly": "Sapa phaxsi"
+  "card-recurrence-interval-monthly": "Sapa phaxsi",
+  "templates": "Uñacht'awinaka",
+  "add-template-container": "yapxataña Template Container",
+  "card-templates-swimlane": "tarjeta Templates",
+  "list-templates-swimlane": "lista Templates",
+  "board-templates-swimlane": "pirqa Templates",
+  "archive-board-confirm": "apxi you sure you want ukaru archive aka pirqa?",
+  "duplicate-board": "Duplicate pirqa",
+  "select-none": "ajlliña jani kuna"
 }

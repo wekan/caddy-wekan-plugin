@@ -2442,5 +2442,13 @@
   "card-recurrence-interval-none": "Atudat (se reïnicializa pas automaticament)",
   "card-recurrence-interval-daily": "Cada jorn",
   "card-recurrence-interval-weekly": "Cada setmana",
-  "card-recurrence-interval-monthly": "Cada mes"
+  "card-recurrence-interval-monthly": "Cada mes",
+  "templates": "Modèls",
+  "add-template-container": "Apondre un contenidor de modèls",
+  "card-templates-swimlane": "Modèls de carta",
+  "list-templates-swimlane": "Lista dels modèls",
+  "board-templates-swimlane": "Modèls de tablèu",
+  "archive-board-confirm": "Volètz vertadièrament archivar aqueste tablèu ?",
+  "duplicate-board": "Duplicar tablèu",
+  "select-none": "Seleccionar pas res"
 }

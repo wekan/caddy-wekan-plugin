@@ -2442,5 +2442,13 @@
   "card-recurrence-interval-none": "Apagá (e no ta reset outomátikamente)",
   "card-recurrence-interval-daily": "Diariamente",
   "card-recurrence-interval-weekly": "Semanalmente",
-  "card-recurrence-interval-monthly": "Mensualmente"
+  "card-recurrence-interval-monthly": "Mensualmente",
+  "templates": "Modelonan",
+  "add-template-container": "agregá plantiya di contenedor",
+  "card-templates-swimlane": "Plantiya di karchi",
+  "list-templates-swimlane": "Listar plantiyas",
+  "board-templates-swimlane": "Plantiya di tabla",
+  "archive-board-confirm": "¿Estás seguro ku kieres archibá e tabla?",
+  "duplicate-board": "Duplicar tabla",
+  "select-none": "No selektá niun"
 }

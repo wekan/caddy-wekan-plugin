@@ -2442,5 +2442,13 @@
   "card-recurrence-interval-none": "Yo dzimiswa (a i dovholowi nga u ḓiitela)",
   "card-recurrence-interval-daily": "Ḓuvha ḽiṅwe na ḽiṅwe",
   "card-recurrence-interval-weekly": "Vhege iṅwe na iṅwe",
-  "card-recurrence-interval-monthly": "Ṅwedzi muṅwe na muṅwe"
+  "card-recurrence-interval-monthly": "Ṅwedzi muṅwe na muṅwe",
+  "templates": "Dzithemphuḽeithi",
+  "add-template-container": "Engedza tshifaredzi tsha themphuḽeithi",
+  "card-templates-swimlane": "Dzithemphuḽeithi dza khadi",
+  "list-templates-swimlane": "Dzithemphuḽeithi dza mutevhe",
+  "board-templates-swimlane": "Dzithemphuḽeithi dza bodo",
+  "archive-board-confirm": "Ni na vhuṱanzi ha uri ni ṱoḓa u isa bodo iyi ya Kanban fhethu ha u vhulunga?",
+  "duplicate-board": "Dovholola bodo",
+  "select-none": "Ni songo nanga tshithu"
 }

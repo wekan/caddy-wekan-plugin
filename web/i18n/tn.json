@@ -2442,5 +2442,13 @@
   "card-recurrence-interval-none": "E timile (ga e simolole gape ka boitiragalelo)",
   "card-recurrence-interval-daily": "Letsatsi le letsatsi",
   "card-recurrence-interval-weekly": "Beke le beke",
-  "card-recurrence-interval-monthly": "Kgwedi le kgwedi"
+  "card-recurrence-interval-monthly": "Kgwedi le kgwedi",
+  "templates": "Disekao",
+  "add-template-container": "Tsenya setshodi sa sekao",
+  "card-templates-swimlane": "Karata Dithempleite",
+  "list-templates-swimlane": "Lenaane Dithempleite",
+  "board-templates-swimlane": "Boto Dithempleite",
+  "archive-board-confirm": "A o netefatsa gore o batla go isa boto eno kwa polokelong?",
+  "duplicate-board": "Kopolola Boto",
+  "select-none": "Se tlhophe sepe"
 }

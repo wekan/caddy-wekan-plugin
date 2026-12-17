@@ -2442,5 +2442,13 @@
   "card-recurrence-interval-none": "Wyłůnczůne (niy resetuje sie autůmatycznie)",
   "card-recurrence-interval-daily": "Cołdziynnie",
   "card-recurrence-interval-weekly": "Co tydziyń",
-  "card-recurrence-interval-monthly": "Co miesiůnc"
+  "card-recurrence-interval-monthly": "Co miesiůnc",
+  "templates": "Muster",
+  "add-template-container": "Przidej Kontener Szablonów",
+  "card-templates-swimlane": "Zrychtuj szablony",
+  "list-templates-swimlane": "Wyświetl szablony",
+  "board-templates-swimlane": "Szablony tabul",
+  "archive-board-confirm": "Czy na pewno chcesz zarchiwizować tę tabula?",
+  "duplicate-board": "Duplikuj tabula",
+  "select-none": "Nic niy ôbiyrej"
 }

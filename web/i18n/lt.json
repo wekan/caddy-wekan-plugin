@@ -2442,5 +2442,13 @@
   "card-recurrence-interval-none": "Išjungta (automatiškai neatstatoma)",
   "card-recurrence-interval-daily": "Kasdien",
   "card-recurrence-interval-weekly": "Kas savaitę",
-  "card-recurrence-interval-monthly": "Kas mėnesį"
+  "card-recurrence-interval-monthly": "Kas mėnesį",
+  "templates": "Šablonai",
+  "add-template-container": "Pridėti šablono sudėtinį rodinį",
+  "card-templates-swimlane": "Kortelių šablonai",
+  "list-templates-swimlane": "Šablonų sąrašas",
+  "board-templates-swimlane": "Lentos šablonai",
+  "archive-board-confirm": "Ar tikrai norite archyvuoti šią lentą?",
+  "duplicate-board": "Dubliuoti lentą",
+  "select-none": "Nieko nepasirinkti"
 }

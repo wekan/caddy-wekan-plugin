@@ -2442,5 +2442,13 @@
   "card-recurrence-interval-none": "Nonaktif (tidak direset otomatis)",
   "card-recurrence-interval-daily": "Harian",
   "card-recurrence-interval-weekly": "Mingguan",
-  "card-recurrence-interval-monthly": "Bulanan"
+  "card-recurrence-interval-monthly": "Bulanan",
+  "templates": "Templat",
+  "add-template-container": "Tambahkan Wadah Templat",
+  "card-templates-swimlane": "Templat Kartu",
+  "list-templates-swimlane": "Templat Daftar",
+  "board-templates-swimlane": "Templat Papan",
+  "archive-board-confirm": "Anda yakin ingin mengarsipkan papan ini?",
+  "duplicate-board": "Duplikat Papan",
+  "select-none": "Jangan pilih apa pun"
 }

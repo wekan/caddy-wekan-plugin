@@ -2443,5 +2443,13 @@
   "card-recurrence-interval-none": "Désactivée (ne se réinitialise pas automatiquement)",
   "card-recurrence-interval-daily": "Quotidiennement",
   "card-recurrence-interval-weekly": "Hebdomadairement",
-  "card-recurrence-interval-monthly": "Mensuellement"
+  "card-recurrence-interval-monthly": "Mensuellement",
+  "templates": "Modèles",
+  "add-template-container": "Ajouter un conteneur de modèles",
+  "card-templates-swimlane": "Modèles de cartes",
+  "list-templates-swimlane": "Modèles de listes",
+  "board-templates-swimlane": "Modèles de tableaux",
+  "archive-board-confirm": "Êtes-vous sûr de vouloir archiver ce tableau ?",
+  "duplicate-board": "Dupliquer le tableau",
+  "select-none": "Ne rien sélectionner"
 }

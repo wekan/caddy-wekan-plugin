@@ -2442,5 +2442,13 @@
   "card-recurrence-interval-none": "Сүндерелгән (автоматик рәвештә кабатланмый)",
   "card-recurrence-interval-daily": "Көн саен",
   "card-recurrence-interval-weekly": "Атна саен",
-  "card-recurrence-interval-monthly": "Ай саен"
+  "card-recurrence-interval-monthly": "Ай саен",
+  "templates": "Үрнәкләр",
+  "add-template-container": "Шаблон Контейнер өстә",
+  "card-templates-swimlane": "карточка шаблонлары",
+  "list-templates-swimlane": "исемлек шаблонлары",
+  "board-templates-swimlane": "такта шаблонлары",
+  "archive-board-confirm": "Бу тактаны архивларга теләвегезгә ышанасызмы?",
+  "duplicate-board": "Тактаның күчермәсен ясау",
+  "select-none": "Берсен дә сайламау"
 }

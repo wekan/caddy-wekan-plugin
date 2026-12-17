@@ -2442,5 +2442,13 @@
   "card-recurrence-interval-none": "Icimile (ayiseti kwakhona ngokuzenzekelayo)",
   "card-recurrence-interval-daily": "Yonke imihla",
   "card-recurrence-interval-weekly": "Iveki nganye",
-  "card-recurrence-interval-monthly": "Inyanga nganye"
+  "card-recurrence-interval-monthly": "Inyanga nganye",
+  "templates": "Izempleyithi",
+  "add-template-container": "Yongeza iSikhongozeli Sesakhelo",
+  "card-templates-swimlane": "Izakhelo zeKhadi",
+  "list-templates-swimlane": "Uluhlu lwezakhelo",
+  "board-templates-swimlane": "Izakhelo zeBhodi",
+  "archive-board-confirm": "Uqinisekile ufuna ukugcina le bhodi?",
+  "duplicate-board": "Ibhodi ephindwe kabini",
+  "select-none": "Ungakhethi nanye"
 }

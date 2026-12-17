@@ -2442,5 +2442,13 @@
   "card-recurrence-interval-none": "გამორთული (ავტომატურად არ განულდება)",
   "card-recurrence-interval-daily": "ყოველდღიური",
   "card-recurrence-interval-weekly": "ყოველკვირეული",
-  "card-recurrence-interval-monthly": "ყოველთვიური"
+  "card-recurrence-interval-monthly": "ყოველთვიური",
+  "templates": "შაბლონები",
+  "add-template-container": "შაბლონების კონტეინერის დამატება",
+  "card-templates-swimlane": "ბარათის შაბლონები",
+  "list-templates-swimlane": "სიის შაბლონები",
+  "board-templates-swimlane": "დაფის შაბლონები",
+  "archive-board-confirm": "ნამდვილად გსურთ ამ დაფის დაარქივება?",
+  "duplicate-board": "დაფის დუბლირება",
+  "select-none": "არცერთი არ აირჩიოთ"
 }

@@ -2442,5 +2442,13 @@
   "card-recurrence-interval-none": "Pinis (i no risetim yet awtomatik)",
   "card-recurrence-interval-daily": "Olgeta de",
   "card-recurrence-interval-weekly": "Olgeta wik",
-  "card-recurrence-interval-monthly": "Olgeta mun"
+  "card-recurrence-interval-monthly": "Olgeta mun",
+  "templates": "Ol templet",
+  "add-template-container": "Putim bokis bilong templet",
+  "card-templates-swimlane": "Kat ol templet",
+  "list-templates-swimlane": "Lis ol templet",
+  "board-templates-swimlane": "Bot ol templet",
+  "archive-board-confirm": "Yu wanbel tru long putim dispela bot long akaiv?",
+  "duplicate-board": "Duplicate bot",
+  "select-none": "Makim i no gat"
 }

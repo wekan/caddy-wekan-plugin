@@ -2442,5 +2442,13 @@
   "card-recurrence-interval-none": "Vypnuté (automaticky sa neresetuje)",
   "card-recurrence-interval-daily": "Denne",
   "card-recurrence-interval-weekly": "Týždenne",
-  "card-recurrence-interval-monthly": "Mesačne"
+  "card-recurrence-interval-monthly": "Mesačne",
+  "templates": "Šablóny",
+  "add-template-container": "Pridať kontajner šablón",
+  "card-templates-swimlane": "Šablóny kariet",
+  "list-templates-swimlane": "Šablóny zoznamov",
+  "board-templates-swimlane": "Šablóny násteniek",
+  "archive-board-confirm": "Naozaj chcete archivovať túto nástenku?",
+  "duplicate-board": "Duplikovať nástenku",
+  "select-none": "Nevybrať nič"
 }

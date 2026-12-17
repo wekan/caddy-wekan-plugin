@@ -2442,5 +2442,13 @@
   "card-recurrence-interval-none": "Distudât (nol ven ripristinât in automatic)",
   "card-recurrence-interval-daily": "Ogni dì",
   "card-recurrence-interval-weekly": "Ogni setemane",
-  "card-recurrence-interval-monthly": "Ogni mês"
+  "card-recurrence-interval-monthly": "Ogni mês",
+  "templates": "Modei",
+  "add-template-container": "Zonte contenitoris di Template",
+  "card-templates-swimlane": "Template cjartis",
+  "list-templates-swimlane": "Modei di liste",
+  "board-templates-swimlane": "Template taulis",
+  "archive-board-confirm": "Sei sicuro di voler spostere cheste taule nell'archivi?",
+  "duplicate-board": "Duplica taule",
+  "select-none": "No selezionâ nuie"
 }

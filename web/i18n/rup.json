@@ -2442,5 +2442,13 @@
   "card-recurrence-interval-none": "Dizactivat (nu s-ahurheashti diznou automat)",
   "card-recurrence-interval-daily": "Cati dzua",
   "card-recurrence-interval-weekly": "Cati siptamana",
-  "card-recurrence-interval-monthly": "Cati mes"
+  "card-recurrence-interval-monthly": "Cati mes",
+  "templates": "Modeli",
+  "add-template-container": "Adavgã cutii di modeli",
+  "card-templates-swimlane": "Modeli di carti",
+  "list-templates-swimlane": "Modeli di listi",
+  "board-templates-swimlane": "Modeli di tabeli",
+  "archive-board-confirm": "Eshti sigur cã vrei s-mutsã aestã tabelã tu arhivã?",
+  "duplicate-board": "Fã unã copii a tabelãljei",
+  "select-none": "Nu aleadzi tsiva"
 }

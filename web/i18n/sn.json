@@ -2442,5 +2442,13 @@
   "card-recurrence-interval-none": "Yakadzimwa (haidzoreredzwe yega)",
   "card-recurrence-interval-daily": "Zuva nezuva",
   "card-recurrence-interval-weekly": "Vhiki nevhiki",
-  "card-recurrence-interval-monthly": "Mwedzi nemwedzi"
+  "card-recurrence-interval-monthly": "Mwedzi nemwedzi",
+  "templates": "Mafomu",
+  "add-template-container": "Wedzera mudziyo wematembureti",
+  "card-templates-swimlane": "Matembureti emakadhi",
+  "list-templates-swimlane": "Matembureti erondedzero",
+  "board-templates-swimlane": "Matembureti emabhodhi",
+  "archive-board-confirm": "Une chokwadi here kuti unoda kuendesa bhodhi iri kudura?",
+  "duplicate-board": "Kopa bhodhi",
+  "select-none": "Usasarudza chinhu"
 }

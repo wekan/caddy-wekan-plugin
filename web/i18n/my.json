@@ -2442,5 +2442,13 @@
   "card-recurrence-interval-none": "ပိတ် (အလိုအလျောက် ပြန်မသတ်မှတ်ပါ)",
   "card-recurrence-interval-daily": "နေ့စဉ်",
   "card-recurrence-interval-weekly": "အပတ်စဉ်",
-  "card-recurrence-interval-monthly": "လစဉ်"
+  "card-recurrence-interval-monthly": "လစဉ်",
+  "templates": "ပုံစံများ",
+  "add-template-container": "ပုံစံခွက် ကွန်တိန်နာ ထည့်ရန်",
+  "card-templates-swimlane": "ကတ် ပုံစံခွက်များ",
+  "list-templates-swimlane": "စာရင်း ပုံစံခွက်များ",
+  "board-templates-swimlane": "ဘုတ် ပုံစံခွက်များ",
+  "archive-board-confirm": "ဤဘုတ်ကို မှတ်တမ်းသို့ ရွှေ့ရန် သေချာပါသလား။",
+  "duplicate-board": "ဘုတ် ပွားရန်",
+  "select-none": "မည်သည့်အရာမျှ မရွေးရန်"
 }

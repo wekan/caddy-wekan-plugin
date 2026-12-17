@@ -2442,5 +2442,13 @@
   "card-recurrence-interval-none": "Isključeno (ne resetira se automatski)",
   "card-recurrence-interval-daily": "Dnevno",
   "card-recurrence-interval-weekly": "Tjedno",
-  "card-recurrence-interval-monthly": "Mjesečno"
+  "card-recurrence-interval-monthly": "Mjesečno",
+  "templates": "Predlošci",
+  "add-template-container": "Dodaj spremnik predložaka",
+  "card-templates-swimlane": "Predlošci kartica",
+  "list-templates-swimlane": "Predlošci popisa",
+  "board-templates-swimlane": "Predlošci ploča",
+  "archive-board-confirm": "Jeste li sigurni da želite arhivirati ovu ploču?",
+  "duplicate-board": "Udvostruči ploču",
+  "select-none": "Ne odaberi ništa"
 }

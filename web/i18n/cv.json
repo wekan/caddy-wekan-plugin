@@ -2442,5 +2442,13 @@
   "card-recurrence-interval-none": "Сунтарнă (автоматла упăтмасть)",
   "card-recurrence-interval-daily": "Кулленех",
   "card-recurrence-interval-weekly": "Эрнере",
-  "card-recurrence-interval-monthly": "Уйăхра"
+  "card-recurrence-interval-monthly": "Уйăхра",
+  "templates": "Тӗслӗхсем",
+  "add-template-container": "Тӗслӗх контейнерӗ хушас",
+  "card-templates-swimlane": "Карточка тӗслӗхӗсем",
+  "list-templates-swimlane": "Список тӗслӗхӗсем",
+  "board-templates-swimlane": "Хӑма тӗслӗхӗсем",
+  "archive-board-confirm": "Ҫак хӑмана архива куҫарасси ҫинчен шанатӑр-и?",
+  "duplicate-board": "Хӑмана иккӗмӗш хут тӑвас",
+  "select-none": "Нимӗн те суйламас"
 }

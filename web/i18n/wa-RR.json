@@ -2442,5 +2442,13 @@
   "card-recurrence-interval-none": "Naka-off (diri awtomatiko nga utrohon)",
   "card-recurrence-interval-daily": "Kada adlaw",
   "card-recurrence-interval-weekly": "Kada semana",
-  "card-recurrence-interval-monthly": "Kada bulan"
+  "card-recurrence-interval-monthly": "Kada bulan",
+  "templates": "Mga Template",
+  "add-template-container": "Idugang an Sudlanan han Template",
+  "card-templates-swimlane": "Mga Template han Card",
+  "list-templates-swimlane": "Mga Template han Lista",
+  "board-templates-swimlane": "Mga Template han Board",
+  "archive-board-confirm": "Sigurado ka ba nga karuyag mo i-arkibo ini nga board?",
+  "duplicate-board": "Duplikaha an Board",
+  "select-none": "Ayaw pagpili hin bisan ano"
 }

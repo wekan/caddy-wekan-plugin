@@ -2442,5 +2442,13 @@
   "card-recurrence-interval-none": "Öçürilen (awtomatik täzeden başlamaýar)",
   "card-recurrence-interval-daily": "Her gün",
   "card-recurrence-interval-weekly": "Her hepde",
-  "card-recurrence-interval-monthly": "Her aý"
+  "card-recurrence-interval-monthly": "Her aý",
+  "templates": "Şablonlar",
+  "add-template-container": "Şablon konteýner goşuň",
+  "card-templates-swimlane": "Kart şablonlary",
+  "list-templates-swimlane": "Şablonlary sanawlaň",
+  "board-templates-swimlane": "Tagtanyň galyplary",
+  "archive-board-confirm": "Bu tagtany arhiwlemek isleýändigiňize ynanýarsyňyzmy?",
+  "duplicate-board": "Gaýtalama tagtasy",
+  "select-none": "Hiç birini saýlama"
 }

@@ -2442,5 +2442,13 @@
   "card-recurrence-interval-none": "बन्द (स्वतः रिसेट हुँदैन)",
   "card-recurrence-interval-daily": "दैनिक",
   "card-recurrence-interval-weekly": "साप्ताहिक",
-  "card-recurrence-interval-monthly": "मासिक"
+  "card-recurrence-interval-monthly": "मासिक",
+  "templates": "टेम्प्लेटहरू",
+  "add-template-container": "टेम्प्लेट कन्टेनर थप्नुहोस्",
+  "card-templates-swimlane": "कार्ड टेम्प्लेटहरू",
+  "list-templates-swimlane": "सूची टेम्प्लेटहरू",
+  "board-templates-swimlane": "बोर्ड टेम्प्लेटहरू",
+  "archive-board-confirm": "के तपाईं यो बोर्डलाई अभिलेखमा सार्न निश्चित हुनुहुन्छ?",
+  "duplicate-board": "बोर्डको प्रतिलिपि बनाउनुहोस्",
+  "select-none": "कुनै पनि चयन नगर्नुहोस्"
 }

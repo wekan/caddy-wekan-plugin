@@ -2442,5 +2442,13 @@
   "card-recurrence-interval-none": "Pio (ʻaʻole hoʻōla hou ʻokoʻa)",
   "card-recurrence-interval-daily": "I kēlā me kēia lā",
   "card-recurrence-interval-weekly": "I kēlā me kēia pule",
-  "card-recurrence-interval-monthly": "I kēlā me kēia mahina"
+  "card-recurrence-interval-monthly": "I kēlā me kēia mahina",
+  "templates": "Nā papa kuhikuhi",
+  "add-template-container": "hoʻohui kumu hoʻohālike konakainela",
+  "card-templates-swimlane": "kāleka kemapalakeka",
+  "list-templates-swimlane": "papa inoa kemapalakeka",
+  "board-templates-swimlane": "papa kemapalakeka",
+  "archive-board-confirm": "ua maopopo anei ʻoe ʻoe wanaka i waihona kēia papa?",
+  "duplicate-board": "kupalikake papa",
+  "select-none": "koho ʻaʻohe"
 }

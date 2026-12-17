@@ -2442,5 +2442,13 @@
   "card-recurrence-interval-none": "Jeh (cha nel eh dol dy aath-hoiaghey emshynagh)",
   "card-recurrence-interval-daily": "Laa dy laa",
   "card-recurrence-interval-weekly": "Shiaghtin dy hiaghtin",
-  "card-recurrence-interval-monthly": "Mee dy vee"
+  "card-recurrence-interval-monthly": "Mee dy vee",
+  "templates": "Sampleyryn",
+  "add-template-container": "Cur saagh co-earroo",
+  "card-templates-swimlane": "Co-earrooyn kaart",
+  "list-templates-swimlane": "Co-earrooyn rolley",
+  "board-templates-swimlane": "Co-earrooyn boayrd",
+  "archive-board-confirm": "Vel oo shickyr dy vel oo gearree yn boayrd shoh y ghleashaghey gys y tashtey?",
+  "duplicate-board": "Croo boayrd daa-chrooit",
+  "select-none": "Ny reih veg"
 }

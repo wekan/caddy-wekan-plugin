@@ -2447,5 +2447,13 @@
   "card-recurrence-interval-none": "Kikapcsolva (nem áll vissza automatikusan)",
   "card-recurrence-interval-daily": "Naponta",
   "card-recurrence-interval-weekly": "Hetente",
-  "card-recurrence-interval-monthly": "Havonta"
+  "card-recurrence-interval-monthly": "Havonta",
+  "templates": "Sablonok",
+  "add-template-container": "Sablon Tároló hozzáadása",
+  "card-templates-swimlane": "Kártya Sablonok",
+  "list-templates-swimlane": "Lista Sablonok",
+  "board-templates-swimlane": "Tábla Sablonok",
+  "archive-board-confirm": "Biztosan archiválni szeretnéd ezt a táblát?",
+  "duplicate-board": "Tábla duplikálása",
+  "select-none": "Kijelölés megszüntetése"
 }

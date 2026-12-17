@@ -2442,5 +2442,13 @@
   "card-recurrence-interval-none": "Etsi (menyɔ ɖe eɖokui dzi o)",
   "card-recurrence-interval-daily": "Gbesiagbe",
   "card-recurrence-interval-weekly": "Kwasiɖasiaɖa",
-  "card-recurrence-interval-monthly": "Ɣletisiaɣleti"
+  "card-recurrence-interval-monthly": "Ɣletisiaɣleti",
+  "templates": "Kpɔɖeŋuwo",
+  "add-template-container": "Tsɔ kpɔɖeŋuwo ƒe nugbagbe kpe ɖe eŋu",
+  "card-templates-swimlane": "Kaɖi ƒe kpɔɖeŋuwo",
+  "list-templates-swimlane": "Xexlẽdzesi ƒe kpɔɖeŋuwo",
+  "board-templates-swimlane": "Kpekpeɖeŋu ƒe kpɔɖeŋuwo",
+  "archive-board-confirm": "Èka ɖe edzi be yeatsɔ kpekpeɖeŋu sia ayi nudzraɖoƒea?",
+  "duplicate-board": "Wɔ kpekpeɖeŋu ƒe evelia",
+  "select-none": "Mègatia aɖeke o"
 }

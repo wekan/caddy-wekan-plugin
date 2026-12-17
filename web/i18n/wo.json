@@ -2442,5 +2442,13 @@
   "card-recurrence-interval-none": "Muñeel (du delloosi ci boppam)",
   "card-recurrence-interval-daily": "Bés bu nekk",
   "card-recurrence-interval-weekly": "Ayu-bes bu nekk",
-  "card-recurrence-interval-monthly": "Weer bu nekk"
+  "card-recurrence-interval-monthly": "Weer bu nekk",
+  "templates": "Royukaay",
+  "add-template-container": "Yokk ndab ngir royukaay yi",
+  "card-templates-swimlane": "Royukaay yu karta",
+  "list-templates-swimlane": "Royukaay yu limu",
+  "board-templates-swimlane": "Royukaay yu tablo",
+  "archive-board-confirm": "Ndax wóor na la ne bëgg nga yóbbu tablo bii ci àrsiw bi?",
+  "duplicate-board": "Bokk tablo",
+  "select-none": "Bul tànn dara"
 }

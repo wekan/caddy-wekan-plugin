@@ -2442,5 +2442,13 @@
   "card-recurrence-interval-none": "اۉچیریلگن (اوتاماتیک روشده قیته تیکلنمیدی)",
   "card-recurrence-interval-daily": "کونلیک",
   "card-recurrence-interval-weekly": "هفته‌لیک",
-  "card-recurrence-interval-monthly": "آیلیک"
+  "card-recurrence-interval-monthly": "آیلیک",
+  "templates": "شابلان‌لر",
+  "add-template-container": "شابلان‌لر کونتیینیری قۉشیش",
+  "card-templates-swimlane": "کارت شابلانلر",
+  "list-templates-swimlane": "شابلانلر رۉیختی",
+  "board-templates-swimlane": "تخته شابلانلر",
+  "archive-board-confirm": "بو تخته‌نی ارخیولشنی تصدیقلیسیزمی؟",
+  "duplicate-board": "تخته نسخه‌سینی یرتیش",
+  "select-none": "هیچ بیرینی تنلمسلیک"
 }

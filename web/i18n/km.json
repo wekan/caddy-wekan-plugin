@@ -2442,5 +2442,13 @@
   "card-recurrence-interval-none": "បិទ (មិនកំណត់ឡើងវិញដោយស្វ័យប្រវត្តិទេ)",
   "card-recurrence-interval-daily": "ប្រចាំថ្ងៃ",
   "card-recurrence-interval-weekly": "ប្រចាំសប្តាហ៍",
-  "card-recurrence-interval-monthly": "ប្រចាំខែ"
+  "card-recurrence-interval-monthly": "ប្រចាំខែ",
+  "templates": "គំរូ",
+  "add-template-container": "បន្ថែមកុងតឺន័រគំរូ",
+  "card-templates-swimlane": "គំរូកាត",
+  "list-templates-swimlane": "បញ្ជីគំរូ",
+  "board-templates-swimlane": "គំរូក្តារ",
+  "archive-board-confirm": "តើ​អ្នក​ប្រាកដ​ជា​ចង់​ទុក​ក្ដារ​នេះ​ក្នុង​ប័ណ្ណសារ​ឬ?",
+  "duplicate-board": "បន្ទះស្ទួន",
+  "select-none": "មិនជ្រើសរើសអ្វីទាំងអស់"
 }

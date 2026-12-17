@@ -2442,5 +2442,13 @@
   "card-recurrence-interval-none": "Унтраасан (автоматаар шинэчлэгдэхгүй)",
   "card-recurrence-interval-daily": "Өдөр бүр",
   "card-recurrence-interval-weekly": "Долоо хоног бүр",
-  "card-recurrence-interval-monthly": "Сар бүр"
+  "card-recurrence-interval-monthly": "Сар бүр",
+  "templates": "Загварууд",
+  "add-template-container": "Загварын контейнер нэмэх",
+  "card-templates-swimlane": "Картын загварууд",
+  "list-templates-swimlane": "Жагсаалтын загварууд",
+  "board-templates-swimlane": "Самбарын загварууд",
+  "archive-board-confirm": "Та энэ самбарыг архивлахдаа итгэлтэй байна уу?",
+  "duplicate-board": "Самбарыг хуулбарлах",
+  "select-none": "Юу ч сонгохгүй"
 }

@@ -2442,5 +2442,13 @@
   "card-recurrence-interval-none": "Pois päältä (ei nollaudu automaattisesti)",
   "card-recurrence-interval-daily": "Päivittäin",
   "card-recurrence-interval-weekly": "Viikoittain",
-  "card-recurrence-interval-monthly": "Kuukausittain"
+  "card-recurrence-interval-monthly": "Kuukausittain",
+  "templates": "Mallit",
+  "add-template-container": "Lisää mallikontti",
+  "card-templates-swimlane": "Korttimallit",
+  "list-templates-swimlane": "Listamallit",
+  "board-templates-swimlane": "Taulumallit",
+  "archive-board-confirm": "Oletko varma että haluat arkistoida tämän taulun?",
+  "duplicate-board": "Tee kaksoiskappale taulusta",
+  "select-none": "Poista kaikki valinnat"
 }

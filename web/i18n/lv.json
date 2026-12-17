@@ -2442,5 +2442,13 @@
   "card-recurrence-interval-none": "Izslēgts (automātiski neatiestatās)",
   "card-recurrence-interval-daily": "Ik dienu",
   "card-recurrence-interval-weekly": "Ik nedēļu",
-  "card-recurrence-interval-monthly": "Ik mēnesi"
+  "card-recurrence-interval-monthly": "Ik mēnesi",
+  "templates": "Sagataves",
+  "add-template-container": "Pievienot veidņu konteineru",
+  "card-templates-swimlane": "Kartiņu sagataves",
+  "list-templates-swimlane": "Sarakstu sagataves",
+  "board-templates-swimlane": "Dēļu sagataves",
+  "archive-board-confirm": "Vai tiešām vēlaties arhivēt šo tāfeli?",
+  "duplicate-board": "Dublēt dēli",
+  "select-none": "Neatlasīt neko"
 }

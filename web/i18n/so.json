@@ -2442,5 +2442,13 @@
   "card-recurrence-interval-none": "Damiye (si otomaatig ah uma soo noqnoqdo)",
   "card-recurrence-interval-daily": "Maalin kasta",
   "card-recurrence-interval-weekly": "Toddobaad kasta",
-  "card-recurrence-interval-monthly": "Bil kasta"
+  "card-recurrence-interval-monthly": "Bil kasta",
+  "templates": "Qaabab",
+  "add-template-container": "Ku dar Weel Qaab",
+  "card-templates-swimlane": "Qaababka Kaararka",
+  "list-templates-swimlane": "Qaababka Liisaska",
+  "board-templates-swimlane": "Qaababka Sabuuradaha",
+  "archive-board-confirm": "Ma hubtaa inaad sabuuraddan u rarayso kaydka?",
+  "duplicate-board": "Nuqul ka Samee Sabuuradda",
+  "select-none": "Midna ha dooran"
 }

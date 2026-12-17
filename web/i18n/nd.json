@@ -2442,5 +2442,13 @@
   "card-recurrence-interval-none": "Kucinyiwe (akuqaliswa kabusha ngokuzenzakalelayo)",
   "card-recurrence-interval-daily": "Nsuku zonke",
   "card-recurrence-interval-weekly": "Amaviki wonke",
-  "card-recurrence-interval-monthly": "Zonke izinyanga"
+  "card-recurrence-interval-monthly": "Zonke izinyanga",
+  "templates": "Amamodeli",
+  "add-template-container": "Engeza isiqukathi semodeli",
+  "card-templates-swimlane": "Amamodeli amakhadi",
+  "list-templates-swimlane": "Amamodeli ezinhlu",
+  "board-templates-swimlane": "Amamodeli amabhodi",
+  "archive-board-confirm": "Uqinisekile ukuthi ufuna ukuhambisa leli bhodi eNgobweni yomlando?",
+  "duplicate-board": "Phinda ibhodi",
+  "select-none": "Ungakhethi lutho"
 }

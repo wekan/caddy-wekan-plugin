@@ -2442,5 +2442,13 @@
   "card-recurrence-interval-none": "Dezaktive (pa repete kat la otomatikman)",
   "card-recurrence-interval-daily": "Chak jou",
   "card-recurrence-interval-weekly": "Chak semèn",
-  "card-recurrence-interval-monthly": "Chak mwa"
+  "card-recurrence-interval-monthly": "Chak mwa",
+  "templates": "Modèl",
+  "add-template-container": "Ajoute kontenè modèl",
+  "card-templates-swimlane": "Modèl kat",
+  "list-templates-swimlane": "Modèl lis",
+  "board-templates-swimlane": "Modèl tablo",
+  "archive-board-confirm": "Èske ou sèten ou vle achive tablo sa a?",
+  "duplicate-board": "Double tablo",
+  "select-none": "Pa chwazi okenn"
 }

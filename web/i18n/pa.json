@@ -2442,5 +2442,13 @@
   "card-recurrence-interval-none": "ਬੰਦ (ਆਪਣੇ ਆਪ ਰੀਸੈੱਟ ਨਹੀਂ ਹੋਵੇਗਾ)",
   "card-recurrence-interval-daily": "ਰੋਜ਼ਾਨਾ",
   "card-recurrence-interval-weekly": "ਹਫ਼ਤਾਵਾਰ",
-  "card-recurrence-interval-monthly": "ਮਾਸਿਕ"
+  "card-recurrence-interval-monthly": "ਮਾਸਿਕ",
+  "templates": "ਟੈਂਪਲੇਟਸ",
+  "add-template-container": "ਟੈਂਪਲੇਟ ਕੰਟੇਨਰ ਸ਼ਾਮਲ ਕਰੋ",
+  "card-templates-swimlane": "ਕਾਰਡ ਟੈਮਪਲੇਟਸ",
+  "list-templates-swimlane": "ਸੂਚੀ ਟੈਮਪਲੇਟ",
+  "board-templates-swimlane": "ਬੋਰਡ ਟੈਂਪਲੇਟਸ",
+  "archive-board-confirm": "ਕੀ ਤੁਸੀਂ ਯਕੀਨੀ ਤੌਰ 'ਤੇ ਇਸ ਬੋਰਡ ਨੂੰ ਆਰਕਾਈਵ ਕਰਨਾ ਚਾਹੁੰਦੇ ਹੋ?",
+  "duplicate-board": "ਡੁਪਲੀਕੇਟ ਬੋਰਡ",
+  "select-none": "ਕੁਝ ਨਾ ਚੁਣੋ"
 }

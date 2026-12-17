@@ -2442,5 +2442,13 @@
   "card-recurrence-interval-none": "Jáddan (ii ođasmahttojuvvo automáhtalaččat)",
   "card-recurrence-interval-daily": "Beaivválaččat",
   "card-recurrence-interval-weekly": "Vahkkosaččat",
-  "card-recurrence-interval-monthly": "Mánnosaččat"
+  "card-recurrence-interval-monthly": "Mánnosaččat",
+  "templates": "Mállet",
+  "add-template-container": "Lasit mállelihti",
+  "card-templates-swimlane": "Goartamállet",
+  "list-templates-swimlane": "Listomállet",
+  "board-templates-swimlane": "Távvalmállet",
+  "archive-board-confirm": "Háliidatgo duođaid sirdit dán távvala vuorkái?",
+  "duplicate-board": "Gearddut távvala",
+  "select-none": "Ale vállje maidege"
 }

@@ -2442,5 +2442,13 @@
   "card-recurrence-interval-none": "Kapalı (otomatik olarak sıfırlanmaz)",
   "card-recurrence-interval-daily": "Günlük",
   "card-recurrence-interval-weekly": "Haftalık",
-  "card-recurrence-interval-monthly": "Aylık"
+  "card-recurrence-interval-monthly": "Aylık",
+  "templates": "Şablonlar",
+  "add-template-container": "Şablon Konteyner Ekle",
+  "card-templates-swimlane": "Kart şablonları",
+  "list-templates-swimlane": "Liste şablonları",
+  "board-templates-swimlane": "Pano şablonları",
+  "archive-board-confirm": "Bu panoyu arşivlemek istediğinizden emin misiniz?",
+  "duplicate-board": "Panoyu Çoğalt",
+  "select-none": "Hiçbirini seçme"
 }

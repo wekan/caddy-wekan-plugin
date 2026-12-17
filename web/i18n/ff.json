@@ -2442,5 +2442,13 @@
   "card-recurrence-interval-none": "Daaɗi (fuɗɗitagol jaajɗo alaa)",
   "card-recurrence-interval-daily": "Ñande kala",
   "card-recurrence-interval-weekly": "Yontere kala",
-  "card-recurrence-interval-monthly": "Lewru kala"
+  "card-recurrence-interval-monthly": "Lewru kala",
+  "templates": "Mbaydiiji",
+  "add-template-container": "Ɓeydu mooftirgal mbaydi",
+  "card-templates-swimlane": "Mbaydi karte",
+  "list-templates-swimlane": "Mbaydi doggi",
+  "board-templates-swimlane": "Mbaydi alluuje",
+  "archive-board-confirm": "Aɗa yenanaa yiɗde egginde alluwal ngal e mooftirde?",
+  "duplicate-board": "Sowtin alluwal",
+  "select-none": "Hoto suɓ hay gooto"
 }

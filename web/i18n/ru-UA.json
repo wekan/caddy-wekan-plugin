@@ -2442,5 +2442,13 @@
   "card-recurrence-interval-none": "Выключено (не сбрасывается автоматически)",
   "card-recurrence-interval-daily": "Ежедневно",
   "card-recurrence-interval-weekly": "Еженедельно",
-  "card-recurrence-interval-monthly": "Ежемесячно"
+  "card-recurrence-interval-monthly": "Ежемесячно",
+  "templates": "Шаблоны",
+  "add-template-container": "Добавить Шаблон Контейнера",
+  "card-templates-swimlane": "Шаблоны карточек",
+  "list-templates-swimlane": "Шаблоны списков",
+  "board-templates-swimlane": "Шаблоны доски",
+  "archive-board-confirm": "Вы уверены, что хотите переместить эту доску в архив?",
+  "duplicate-board": "Клонировать доску",
+  "select-none": "Снять выделение"
 }

@@ -2442,5 +2442,13 @@
   "card-recurrence-interval-none": "Pheut (hana meuulang keudroe)",
   "card-recurrence-interval-daily": "Tiep uroe",
   "card-recurrence-interval-weekly": "Tiep minggu",
-  "card-recurrence-interval-monthly": "Tiep buleun"
+  "card-recurrence-interval-monthly": "Tiep buleun",
+  "templates": "Klise",
+  "add-template-container": "Tamah Wadah Klise",
+  "card-templates-swimlane": "Templat Kad",
+  "list-templates-swimlane": "Templat Dapeuta",
+  "board-templates-swimlane": "Templat Papan",
+  "archive-board-confirm": "Beutoi droeneueh keuneuk geuarsip papan nyoe?",
+  "duplicate-board": "Salén Papan",
+  "select-none": "Bek pileh meusapeue"
 }

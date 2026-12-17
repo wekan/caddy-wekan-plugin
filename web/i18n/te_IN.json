@@ -2340,5 +2340,14 @@
   "card-recurrence-interval-none": "ఆఫ్ (స్వయంచాలకంగా రీసెట్ కాదు)",
   "card-recurrence-interval-daily": "రోజువారీ",
   "card-recurrence-interval-weekly": "వారానికి",
-  "card-recurrence-interval-monthly": "నెలవారీ"
+  "card-recurrence-interval-monthly": "నెలవారీ",
+  "templates": "టెంప్లేట్లు",
+  "add-template-container": "టెంప్లేట్ కంటైనర్‌ను జోడించండి",
+  "card-templates-swimlane": "కార్డ్ టెంప్లేట్లు",
+  "list-templates-swimlane": "టెంప్లేట్‌లను జాబితా చేయండి",
+  "board-templates-swimlane": "బోర్డు టెంప్లేట్లు",
+  "archive-board-confirm": "మీరు ఖచ్చితంగా ఈ బోర్డ్‌ను ఆర్కైవ్ చేయాలనుకుంటున్నారా?",
+  "duplicate-board": "నకిలీ బోర్డు",
+  "select-none": "ఏదీ ఎంచుకోవద్దు",
+  "board-view-group-scrum": "Scrum"
 }

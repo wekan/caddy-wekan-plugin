@@ -2442,5 +2442,13 @@
   "card-recurrence-interval-none": "Fra (nulstilles ikke automatisk)",
   "card-recurrence-interval-daily": "Dagligt",
   "card-recurrence-interval-weekly": "Ugentligt",
-  "card-recurrence-interval-monthly": "Månedligt"
+  "card-recurrence-interval-monthly": "Månedligt",
+  "templates": "Skabeloner",
+  "add-template-container": "Tilføj skabelonsamling",
+  "card-templates-swimlane": "Kortskabeloner",
+  "list-templates-swimlane": "Listeskabeloner",
+  "board-templates-swimlane": "Tavleskabeloner",
+  "archive-board-confirm": "Er du sikker på, at du vil arkivere denne tavle?",
+  "duplicate-board": "Duplikér tavle",
+  "select-none": "Vælg ingen"
 }

@@ -2442,5 +2442,13 @@
   "card-recurrence-interval-none": "Lazhet (ne vez ket adderaouiet emgefreek)",
   "card-recurrence-interval-daily": "Bemdez",
   "card-recurrence-interval-weekly": "Bep sizhun",
-  "card-recurrence-interval-monthly": "Bep miz"
+  "card-recurrence-interval-monthly": "Bep miz",
+  "templates": "Patromoù",
+  "add-template-container": "Ouzhpennañ ur c’hendalc’her patromoù",
+  "card-templates-swimlane": "Patromoù kartennoù",
+  "list-templates-swimlane": "Patromoù rolloù",
+  "board-templates-swimlane": "Patromoù taolennoù",
+  "archive-board-confirm": "Ha sur oc’h e fell deoc’h diellañ an daolenn-mañ ?",
+  "duplicate-board": "Duplikañ taolenn",
+  "select-none": "Na ziuz hini ebet"
 }

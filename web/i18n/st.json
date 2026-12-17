@@ -2442,5 +2442,13 @@
   "card-recurrence-interval-none": "E kwetswe (karete ha e iphete ka boiketsetso)",
   "card-recurrence-interval-daily": "Letsatsi le letsatsi",
   "card-recurrence-interval-weekly": "Beke le beke",
-  "card-recurrence-interval-monthly": "Khoeli le khoeli"
+  "card-recurrence-interval-monthly": "Khoeli le khoeli",
+  "templates": "Ditemplate",
+  "add-template-container": "Eketsa setshelo sa dithempleite",
+  "card-templates-swimlane": "Dithempleite tsa karete",
+  "list-templates-swimlane": "Dithempleite tsa lenane",
+  "board-templates-swimlane": "Dithempleite tsa boto",
+  "archive-board-confirm": "Na o netefatsa hore o batla ho isa boto ena polokelong?",
+  "duplicate-board": "Pheta boto",
+  "select-none": "Se kgethe letho"
 }

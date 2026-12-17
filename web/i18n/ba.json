@@ -2442,5 +2442,13 @@
   "card-recurrence-interval-none": "Һүнгән (автоматик ташланмай)",
   "card-recurrence-interval-daily": "Көн һайын",
   "card-recurrence-interval-weekly": "Атна һайын",
-  "card-recurrence-interval-monthly": "Ай һайын"
+  "card-recurrence-interval-monthly": "Ай һайын",
+  "templates": "Өлгөләр",
+  "add-template-container": "Ҡалып контейнеры өҫтәргә",
+  "card-templates-swimlane": "Карточка ҡалыптары",
+  "list-templates-swimlane": "Исемлек ҡалыптары",
+  "board-templates-swimlane": "Таҡта ҡалыптары",
+  "archive-board-confirm": "Был таҡтаны архивҡа күсерергә теләүегеҙгә ышанаһығыҙмы?",
+  "duplicate-board": "Таҡтаны күсермәләргә",
+  "select-none": "Бер нәмәне лә һайламаҫҡа"
 }

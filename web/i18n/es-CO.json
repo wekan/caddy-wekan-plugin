@@ -2442,5 +2442,13 @@
   "card-recurrence-interval-none": "Desactivado (no se restablece automáticamente)",
   "card-recurrence-interval-daily": "Diariamente",
   "card-recurrence-interval-weekly": "Semanalmente",
-  "card-recurrence-interval-monthly": "Mensualmente"
+  "card-recurrence-interval-monthly": "Mensualmente",
+  "templates": "Plantillas",
+  "add-template-container": "añadir plantilla de contenedor",
+  "card-templates-swimlane": "Plantilla de tarjeta",
+  "list-templates-swimlane": "Listar plantillas",
+  "board-templates-swimlane": "Plantilla de tablero",
+  "archive-board-confirm": "¿Estás seguro que quieres archivar este tablero?",
+  "duplicate-board": "Duplicar tablero",
+  "select-none": "No seleccionar ninguno"
 }

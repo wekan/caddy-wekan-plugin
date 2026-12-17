@@ -2442,5 +2442,13 @@
   "card-recurrence-interval-none": "Tāpuni (ʻoku ʻikai ke toe fakafoki fakaʻaʻau)",
   "card-recurrence-interval-daily": "ʻI he ʻaho kotoa",
   "card-recurrence-interval-weekly": "ʻI he uike kotoa",
-  "card-recurrence-interval-monthly": "ʻI he māhina kotoa"
+  "card-recurrence-interval-monthly": "ʻI he māhina kotoa",
+  "templates": "Ngaahi sīpinga",
+  "add-template-container": "Tānaki ha tauhiʻanga sīpinga",
+  "card-templates-swimlane": "Ngaahi Sīpinga Kaati",
+  "list-templates-swimlane": "Ngaahi Sīpinga Lisi",
+  "board-templates-swimlane": "Ngaahi Sīpinga Papa",
+  "archive-board-confirm": "ʻOku ke fakapapauʻi ke hiki ʻa e papa ko ʻení ki he tukuʻanga?",
+  "duplicate-board": "Fakatatau ʻa e Papa",
+  "select-none": "ʻOua ʻe fili ha meʻa"
 }

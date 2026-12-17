@@ -2442,5 +2442,13 @@
   "card-recurrence-interval-none": "ปิด (จะไม่รีเซ็ตโดยอัตโนมัติ)",
   "card-recurrence-interval-daily": "รายวัน",
   "card-recurrence-interval-weekly": "รายสัปดาห์",
-  "card-recurrence-interval-monthly": "รายเดือน"
+  "card-recurrence-interval-monthly": "รายเดือน",
+  "templates": "เทมเพลต",
+  "add-template-container": "เพิ่มคอนเทนเนอร์เทมเพลต",
+  "card-templates-swimlane": "เทมเพลตการ์ด",
+  "list-templates-swimlane": "เทมเพลตรายการ",
+  "board-templates-swimlane": "เทมเพลตบอร์ด",
+  "archive-board-confirm": "คุณแน่ใจหรือไม่ว่าต้องการเก็บบอร์ดนี้เข้าคลัง?",
+  "duplicate-board": "ทำสำเนาบอร์ด",
+  "select-none": "ไม่เลือกทั้งหมด"
 }

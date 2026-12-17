@@ -2442,5 +2442,13 @@
   "card-recurrence-interval-none": "ناچالاک (بە ئۆتۆماتیکی ڕێک ناخرێتەوە)",
   "card-recurrence-interval-daily": "ڕۆژانە",
   "card-recurrence-interval-weekly": "هەفتانە",
-  "card-recurrence-interval-monthly": "مانگانە"
+  "card-recurrence-interval-monthly": "مانگانە",
+  "templates": "ڕووکارەکان",
+  "add-template-container": "کۆگای قاڵب زیاد بکە",
+  "card-templates-swimlane": "قاڵبەکانی کارت",
+  "list-templates-swimlane": "قاڵبەکانی لیست",
+  "board-templates-swimlane": "قاڵبەکانی تەختە",
+  "archive-board-confirm": "دڵنیایت لە ئەرشیفکردنی ئەم تەختەیە؟",
+  "duplicate-board": "تەختە دووبارە بکەوە",
+  "select-none": "هیچیان هەڵمەبژێرە"
 }

@@ -2442,5 +2442,13 @@
   "card-recurrence-interval-none": "Disattivato (non si ripristina automaticamente)",
   "card-recurrence-interval-daily": "Giornaliero",
   "card-recurrence-interval-weekly": "Settimanale",
-  "card-recurrence-interval-monthly": "Mensile"
+  "card-recurrence-interval-monthly": "Mensile",
+  "templates": "Template",
+  "add-template-container": "Aggiungi contenitore di Template",
+  "card-templates-swimlane": "Template schede",
+  "list-templates-swimlane": "Template liste",
+  "board-templates-swimlane": "Template bacheche",
+  "archive-board-confirm": "Sei sicuro di voler spostare questa bacheca nell'archivio?",
+  "duplicate-board": "Duplica bacheca",
+  "select-none": "Non selezionare nulla"
 }

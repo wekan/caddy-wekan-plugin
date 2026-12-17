@@ -2442,5 +2442,13 @@
   "card-recurrence-interval-none": "ጠፊኡ (ገዛእ ርእሱ ኣይምለስን)",
   "card-recurrence-interval-daily": "ክል ዮማይ",
   "card-recurrence-interval-weekly": "ኩሉ እስቡዕ",
-  "card-recurrence-interval-monthly": "ኩሉ ወርሕ"
+  "card-recurrence-interval-monthly": "ኩሉ ወርሕ",
+  "templates": "ሞደላት",
+  "add-template-container": "መትሓዚ ሞደል ወስክ",
+  "card-templates-swimlane": "ሞደላት ወረቀት ካርድ",
+  "list-templates-swimlane": "ሞደላት ዝርዝር",
+  "board-templates-swimlane": "ሞደላት ምዱድ",
+  "archive-board-confirm": "እዚ ምዱድ ናብ መዕቀቢ ክትወስድ ርግጸኛ ዲኻ?",
+  "duplicate-board": "ምዱድ ቅዳሕ",
+  "select-none": "ዝኾነ ኣይትምረጽ"
 }

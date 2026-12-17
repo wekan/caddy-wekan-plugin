@@ -2442,5 +2442,13 @@
   "card-recurrence-interval-none": "Tsy mandeha (tsy miverimberina ho azy ny karatra)",
   "card-recurrence-interval-daily": "Isan'andro",
   "card-recurrence-interval-weekly": "Isan'herinandro",
-  "card-recurrence-interval-monthly": "Isam-bolana"
+  "card-recurrence-interval-monthly": "Isam-bolana",
+  "templates": "Modely",
+  "add-template-container": "Ampio fitoeran'ny lasitra",
+  "card-templates-swimlane": "Lasitry ny karatra",
+  "list-templates-swimlane": "Lasitry ny lisitra",
+  "board-templates-swimlane": "Lasitry ny solaitra",
+  "archive-board-confirm": "Tena hamindra ity solaitra ity any amin'ny arisiva ve ianao?",
+  "duplicate-board": "Avereno dika ny solaitra",
+  "select-none": "Aza mifidy"
 }

@@ -2442,5 +2442,13 @@
   "card-recurrence-interval-none": "Хомӯш (ба таври худкор барқарор намешавад)",
   "card-recurrence-interval-daily": "Ҳаррӯза",
   "card-recurrence-interval-weekly": "Ҳарҳафта",
-  "card-recurrence-interval-monthly": "Ҳармоҳа"
+  "card-recurrence-interval-monthly": "Ҳармоҳа",
+  "templates": "Қолабҳо",
+  "add-template-container": "Илова кардани контейнери қолабҳо",
+  "card-templates-swimlane": "Қолабҳои корт",
+  "list-templates-swimlane": "Қолабҳои рӯйхат",
+  "board-templates-swimlane": "Қолабҳои тахта",
+  "archive-board-confirm": "Шумо мутмаин ҳастед, ки ин тахтаро бойгонӣ кардан мехоҳед?",
+  "duplicate-board": "Нусхабардории тахта",
+  "select-none": "Интихоби ҳеҷ кадом"
 }

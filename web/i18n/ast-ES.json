@@ -2442,5 +2442,13 @@
   "card-recurrence-interval-none": "Desactiváu (nun se reanicia automáticamente)",
   "card-recurrence-interval-daily": "Diariu",
   "card-recurrence-interval-weekly": "Selmanal",
-  "card-recurrence-interval-monthly": "Mensual"
+  "card-recurrence-interval-monthly": "Mensual",
+  "templates": "Plantillas",
+  "add-template-container": "Amestar un contenedor de plantíes",
+  "card-templates-swimlane": "Plantilla de tarjeta",
+  "list-templates-swimlane": "Listar plantillas",
+  "board-templates-swimlane": "Plantilla de tablero",
+  "archive-board-confirm": "¿Tas seguru de querer archivar esti tableru?",
+  "duplicate-board": "Duplicar tablero",
+  "select-none": "Nun seleicionar nengún"
 }

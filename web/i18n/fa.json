@@ -2442,5 +2442,13 @@
   "card-recurrence-interval-none": "خاموش (به‌صورت خودکار بازنشانی نمی‌شود)",
   "card-recurrence-interval-daily": "روزانه",
   "card-recurrence-interval-weekly": "هفتگی",
-  "card-recurrence-interval-monthly": "ماهانه"
+  "card-recurrence-interval-monthly": "ماهانه",
+  "templates": "قالب‌ها",
+  "add-template-container": "افزودن ظرف قالب",
+  "card-templates-swimlane": "قالب‌های کارت",
+  "list-templates-swimlane": "لیست قالب‌ها",
+  "board-templates-swimlane": "قالب‌های برد",
+  "archive-board-confirm": "آیا مطمئن هستید که می‌خواهید این برد را آرشیو کنید؟",
+  "duplicate-board": "برد تکراری",
+  "select-none": "هیچ‌کدام را انتخاب نکنید"
 }

@@ -2442,5 +2442,13 @@
   "card-recurrence-interval-none": "Aasaali (aturaaqattaqanngittuq)",
   "card-recurrence-interval-daily": "ᖃᐅᑕᒫᑦ",
   "card-recurrence-interval-weekly": "ᐱᓇᓱᐊᕈᓯᑕᒫᑦ",
-  "card-recurrence-interval-monthly": "ᑕᖅᑭᑕᒫᑦ"
+  "card-recurrence-interval-monthly": "ᑕᖅᑭᑕᒫᑦ",
+  "templates": "ᐊᔾᔨᒌᑦ",
+  "add-template-container": "ᐆᒃᑑᑎᓂᒃ ᐴᕐᒥᒃ ᐃᓚᓯᓗᑎᑦ",
+  "card-templates-swimlane": "ᐊᓪᓚᖅᓯᒪᔪᑦ ᐊᔾᔨᒌᙳᐊᖏᑦ",
+  "list-templates-swimlane": "ᑎᑎᖅᑲᓕᐊᑦ ᐊᔾᔨᒌᙳᐊᖏᑦ",
+  "board-templates-swimlane": "ᐊᓪᓚᕖᑦ ᐊᔾᔨᒌᙳᐊᖏᑦ",
+  "archive-board-confirm": "ᐊᓪᓚᕕᒃ ᑐᖅᑯᕐᓂᐊᕋᕕᐅᒃ ᓱᓕᕚ?",
+  "duplicate-board": "ᐊᓪᓚᕕᒃ ᐊᔾᔨᓕᐅᕐᓗᒍ",
+  "select-none": "ᐱᑕᖃᙱᑦᑐᒥᒃ ᓂᕈᐊᕐᓗᑎᑦ"
 }

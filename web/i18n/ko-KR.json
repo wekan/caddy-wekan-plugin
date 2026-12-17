@@ -2442,5 +2442,13 @@
   "card-recurrence-interval-none": "꺼짐 (자동으로 재설정되지 않음)",
   "card-recurrence-interval-daily": "매일",
   "card-recurrence-interval-weekly": "매주",
-  "card-recurrence-interval-monthly": "매월"
+  "card-recurrence-interval-monthly": "매월",
+  "templates": "템플릿",
+  "add-template-container": "템플릿 컨테이너 추가",
+  "card-templates-swimlane": "카드 템플릿",
+  "list-templates-swimlane": "목록 템플릿",
+  "board-templates-swimlane": "보드 템플릿",
+  "archive-board-confirm": "이 보드를 보관하시겠습니까?",
+  "duplicate-board": "보드 복사",
+  "select-none": "모두 선택 해제"
 }

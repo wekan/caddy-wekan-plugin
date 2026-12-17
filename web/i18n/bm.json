@@ -2442,5 +2442,13 @@
   "card-recurrence-interval-none": "A tashɛ (a tɛ yɛlɛn a yɛrɛ ma)",
   "card-recurrence-interval-daily": "Don o don",
   "card-recurrence-interval-weekly": "Dɔgɔkun o dɔgɔkun",
-  "card-recurrence-interval-monthly": "Kalo o kalo"
+  "card-recurrence-interval-monthly": "Kalo o kalo",
+  "templates": "Ɲɛyirali",
+  "add-template-container": "Misali mara yɔrɔ fara a kan",
+  "card-templates-swimlane": "Karata misaliw",
+  "list-templates-swimlane": "Lisiti misaliw",
+  "board-templates-swimlane": "Tabali misaliw",
+  "archive-board-confirm": "I dalen b'a la ko i bɛ tabali in bila marayɔrɔ la?",
+  "duplicate-board": "Tabali bɔ kopi",
+  "select-none": "Foyi kana sugandi"
 }

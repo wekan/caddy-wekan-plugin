@@ -2442,5 +2442,13 @@
   "card-recurrence-interval-none": "Dabepafüükön (netikam no koedön otomatiko)",
   "card-recurrence-interval-daily": "Deldelo",
   "card-recurrence-interval-weekly": "Vigo",
-  "card-recurrence-interval-monthly": "Mulo"
+  "card-recurrence-interval-monthly": "Mulo",
+  "templates": "Rots",
+  "add-template-container": "Lüükön gefi rotas",
+  "card-templates-swimlane": "Rots kadas",
+  "list-templates-swimlane": "Rots lisedas",
+  "board-templates-swimlane": "Rots tabas",
+  "archive-board-confirm": "Fümol-li, das vilol topätükön tabi at lü ragiv?",
+  "duplicate-board": "Kopiedön tabi",
+  "select-none": "No välön wani"
 }

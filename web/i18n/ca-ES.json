@@ -2381,5 +2381,14 @@
   "card-recurrence-interval-none": "Desactivat (no es restableix automàticament)",
   "card-recurrence-interval-daily": "Diària",
   "card-recurrence-interval-weekly": "Setmanal",
-  "card-recurrence-interval-monthly": "Mensual"
+  "card-recurrence-interval-monthly": "Mensual",
+  "templates": "Plantilles",
+  "add-template-container": "Afegeix un Contenidor de plantilles",
+  "card-templates-swimlane": "Plantilles de fitxes",
+  "list-templates-swimlane": "Plantilles de llista",
+  "board-templates-swimlane": "Plantilles de tauler",
+  "archive-board-confirm": "Segur que voleu arxivar aquest tauler?",
+  "duplicate-board": "Tauler duplicat",
+  "select-none": "No en seleccionis cap",
+  "board-view-group-scrum": "Scrum"
 }

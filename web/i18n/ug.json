@@ -2442,5 +2442,13 @@
   "card-recurrence-interval-none": "ئۆچۈك (ئاپتوماتىك ئەسلىگە قايتمايدۇ)",
   "card-recurrence-interval-daily": "ھەر كۈنى",
   "card-recurrence-interval-weekly": "ھەر ھەپتە",
-  "card-recurrence-interval-monthly": "ھەر ئاي"
+  "card-recurrence-interval-monthly": "ھەر ئاي",
+  "templates": "قېلىپلار",
+  "add-template-container": "قېلىپ قاچىسى قوشۇڭ",
+  "card-templates-swimlane": "كارتا قېلىپلىرى",
+  "list-templates-swimlane": "تىزىملىك ​​قېلىپلىرى",
+  "board-templates-swimlane": "تاختا قېلىپلىرى",
+  "archive-board-confirm": "بۇ تاختىنى ئارخىپلاشتۇرماقچىمۇ؟",
+  "duplicate-board": "تاختىنى كۆپەيتىش",
+  "select-none": "ھېچقايسىسىنى تاللىماسلىق"
 }

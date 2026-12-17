@@ -2442,5 +2442,13 @@
   "card-recurrence-interval-none": "Desaktibatuta (ez da automatikoki berrezartzen)",
   "card-recurrence-interval-daily": "Egunero",
   "card-recurrence-interval-weekly": "Astero",
-  "card-recurrence-interval-monthly": "Hilero"
+  "card-recurrence-interval-monthly": "Hilero",
+  "templates": "Txantiloiak",
+  "add-template-container": "Gehitu txantiloien edukiontzia",
+  "card-templates-swimlane": "Txartel txantiloiak",
+  "list-templates-swimlane": "Zerrenda txantiloiak",
+  "board-templates-swimlane": "Arbel txantiloiak",
+  "archive-board-confirm": "Ziur zaude taula hau artxibatu nahi duzula?",
+  "duplicate-board": "Bikoiztu arbela",
+  "select-none": "Ez hautatu bat ere"
 }

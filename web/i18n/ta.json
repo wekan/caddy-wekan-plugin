@@ -2442,5 +2442,13 @@
   "card-recurrence-interval-none": "நிறுத்தப்பட்டது (தானாக மீட்டமைக்கப்படாது)",
   "card-recurrence-interval-daily": "தினசரி",
   "card-recurrence-interval-weekly": "வாராந்திரம்",
-  "card-recurrence-interval-monthly": "மாதாந்திரம்"
+  "card-recurrence-interval-monthly": "மாதாந்திரம்",
+  "templates": "வார்ப்புருக்கள்",
+  "add-template-container": "வார்ப்புருக் கொள்கலனைச் சேர்",
+  "card-templates-swimlane": "அட்டை வார்ப்புருக்கள்",
+  "list-templates-swimlane": "பட்டியல் வார்ப்புருக்கள்",
+  "board-templates-swimlane": "பலகை வார்ப்புருக்கள்",
+  "archive-board-confirm": "இந்தப் பலகையை நிச்சயமாகக் காப்பகப்படுத்த வேண்டுமா?",
+  "duplicate-board": "பலகையை நகலெடு",
+  "select-none": "எதையும் தேர்ந்தெடுக்க வேண்டாம்"
 }

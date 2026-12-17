@@ -2445,5 +2445,13 @@
   "card-recurrence-interval-none": "chu'Ha' (nIteb qaSqa'be')",
   "card-recurrence-interval-daily": "Hoch jaj",
   "card-recurrence-interval-weekly": "Hoch Hogh",
-  "card-recurrence-interval-monthly": "Hoch jar"
+  "card-recurrence-interval-monthly": "Hoch jar",
+  "templates": "chenmoHmeH ghantoHmey",
+  "add-template-container": "chenmoHmeH ghantoH ngaSwI' chel",
+  "card-templates-swimlane": "'echletHom chenmoHmeH ghantoHmey",
+  "list-templates-swimlane": "tetlh chenmoHmeH ghantoHmey",
+  "board-templates-swimlane": "raS chenmoHmeH ghantoHmey",
+  "archive-board-confirm": "raSvam polmeH DaqDaq DavIHmoH DaneHbej'a'?",
+  "duplicate-board": "raS velqa' chenmoH",
+  "select-none": "pagh yIwIv"
 }

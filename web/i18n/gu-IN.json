@@ -2442,5 +2442,13 @@
   "card-recurrence-interval-none": "બંધ (આપમેળે રીસેટ થશે નહીં)",
   "card-recurrence-interval-daily": "દૈનિક",
   "card-recurrence-interval-weekly": "સાપ્તાહિક",
-  "card-recurrence-interval-monthly": "માસિક"
+  "card-recurrence-interval-monthly": "માસિક",
+  "templates": "નમૂનાઓ",
+  "add-template-container": "ટેમ્પલેટ કન્ટેનર ઉમેરો",
+  "card-templates-swimlane": "કાર્ડ નમૂનાઓ",
+  "list-templates-swimlane": "સૂચિ નમૂનાઓ",
+  "board-templates-swimlane": "બોર્ડ નમૂનાઓ",
+  "archive-board-confirm": "શું તમે ખરેખર આ બોર્ડને આર્કાઇવ કરવા માંગો છો?",
+  "duplicate-board": "ડુપ્લિકેટ બોર્ડ",
+  "select-none": "કંઈ પસંદ ન કરો"
 }

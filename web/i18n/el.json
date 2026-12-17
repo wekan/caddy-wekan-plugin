@@ -2442,5 +2442,13 @@
   "card-recurrence-interval-none": "Απενεργοποιημένο (δεν γίνεται αυτόματη επαναφορά)",
   "card-recurrence-interval-daily": "Καθημερινά",
   "card-recurrence-interval-weekly": "Εβδομαδιαία",
-  "card-recurrence-interval-monthly": "Μηνιαία"
+  "card-recurrence-interval-monthly": "Μηνιαία",
+  "templates": "Πρότυπα",
+  "add-template-container": "Προσθήκη θήκης προτύπων",
+  "card-templates-swimlane": "Πρότυπα Καρτών",
+  "list-templates-swimlane": "Πρότυπα Λίστας",
+  "board-templates-swimlane": "Πρότυπα Πινάκων",
+  "archive-board-confirm": "Είστε βέβαιοι ότι θέλετε να αρχειοθετήσετε αυτόν τον πίνακα;",
+  "duplicate-board": "Αντιγραφή πίνακα",
+  "select-none": "Καμία επιλογή"
 }

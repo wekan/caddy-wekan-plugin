@@ -2450,5 +2450,13 @@
   "card-recurrence-interval-none": "Off (do not recur automatically)",
   "card-recurrence-interval-daily": "Daily",
   "card-recurrence-interval-weekly": "Weekly",
-  "card-recurrence-interval-monthly": "Monthly"
+  "card-recurrence-interval-monthly": "Monthly",
+  "templates": "Templates",
+  "add-template-container": "Add Template Container",
+  "card-templates-swimlane": "Card Templates",
+  "list-templates-swimlane": "List Templates",
+  "board-templates-swimlane": "Board Templates",
+  "archive-board-confirm": "Are you sure you want to archive this board?",
+  "duplicate-board": "Duplicate Board",
+  "select-none": "Select none"
 }

@@ -2442,5 +2442,13 @@
   "card-recurrence-interval-none": "Исклучено (не се ресетира автоматски)",
   "card-recurrence-interval-daily": "Дневно",
   "card-recurrence-interval-weekly": "Неделно",
-  "card-recurrence-interval-monthly": "Месечно"
+  "card-recurrence-interval-monthly": "Месечно",
+  "templates": "Шаблони",
+  "add-template-container": "Додај контејнер за шаблони",
+  "card-templates-swimlane": "Шаблони за карти",
+  "list-templates-swimlane": "Шаблони за списоци",
+  "board-templates-swimlane": "Шаблони за табли",
+  "archive-board-confirm": "Дали сте сигурни дека сакате да ја архивирате оваа табла?",
+  "duplicate-board": "Дуплирај го таблото",
+  "select-none": "Не избирај ништо"
 }

@@ -2442,5 +2442,13 @@
   "card-recurrence-interval-none": "Wupinjene (so awtomatisce njewospjetuje)",
   "card-recurrence-interval-daily": "Wšědnje",
   "card-recurrence-interval-weekly": "Kóždy tydźeń",
-  "card-recurrence-interval-monthly": "Kóždy měsac"
+  "card-recurrence-interval-monthly": "Kóždy měsac",
+  "templates": "Předłohi",
+  "add-template-container": "Kontejner předłohow přidać",
+  "card-templates-swimlane": "Předłohi kartow",
+  "list-templates-swimlane": "Předłohi lisćinow",
+  "board-templates-swimlane": "Předłohi taflow",
+  "archive-board-confirm": "Chceće tutu taflu woprawdźe archiwować?",
+  "duplicate-board": "Taflu podwojić",
+  "select-none": "Ničo njewubrać"
 }

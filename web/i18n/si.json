@@ -2442,5 +2442,13 @@
   "card-recurrence-interval-none": "ක්‍රියාවිරහිත (ස්වයංක්‍රීයව නැවත සකසන්නේ නැත)",
   "card-recurrence-interval-daily": "දිනපතා",
   "card-recurrence-interval-weekly": "සතිපතා",
-  "card-recurrence-interval-monthly": "මාසිකව"
+  "card-recurrence-interval-monthly": "මාසිකව",
+  "templates": "සැකිලි",
+  "add-template-container": "සැකිලි බහාලුමක් එක් කරන්න",
+  "card-templates-swimlane": "කාඩ්පත් සැකිලි",
+  "list-templates-swimlane": "ලැයිස්තු සැකිලි",
+  "board-templates-swimlane": "පුවරු සැකිලි",
+  "archive-board-confirm": "මෙම පුවරුව සංරක්ෂිතයට යැවීමට ඔබට විශ්වාසද?",
+  "duplicate-board": "පුවරුව අනුපිටපත් කරන්න",
+  "select-none": "කිසිවක් තෝරන්න එපා"
 }

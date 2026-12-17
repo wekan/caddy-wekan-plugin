@@ -2442,5 +2442,13 @@
   "card-recurrence-interval-none": "オフ（自動的にリセットしません）",
   "card-recurrence-interval-daily": "毎日",
   "card-recurrence-interval-weekly": "毎週",
-  "card-recurrence-interval-monthly": "毎月"
+  "card-recurrence-interval-monthly": "毎月",
+  "templates": "テンプレート",
+  "add-template-container": "テンプレートコンテナを追加",
+  "card-templates-swimlane": "カードのテンプレート",
+  "list-templates-swimlane": "リストのテンプレート",
+  "board-templates-swimlane": "ボードのテンプレート",
+  "archive-board-confirm": "このボードをアーカイブしてもよろしいですか?",
+  "duplicate-board": "ボードの複製",
+  "select-none": "すべて選択解除"
 }

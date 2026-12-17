@@ -2442,5 +2442,13 @@
   "card-recurrence-interval-none": "Унтараатай (автоматаар аргалагдахагүй)",
   "card-recurrence-interval-daily": "Үдэр бүри",
   "card-recurrence-interval-weekly": "Долоо хоног бүри",
-  "card-recurrence-interval-monthly": "Һара бүри"
+  "card-recurrence-interval-monthly": "Һара бүри",
+  "templates": "Жэшээнүүд",
+  "add-template-container": "Загбарнуудай багтаамжа нэмэхэ",
+  "card-templates-swimlane": "Картын загбарнууд",
+  "list-templates-swimlane": "Жагсаалтын загбарнууд",
+  "board-templates-swimlane": "Самбарай загбарнууд",
+  "archive-board-confirm": "Энэ самбарые архивта оруулхаяа үнэхөөрөө хүсэжэ байна гүт?",
+  "duplicate-board": "Самбар дабхарлаха",
+  "select-none": "Юушье шэлэхэгүй"
 }

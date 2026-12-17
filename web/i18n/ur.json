@@ -2442,5 +2442,13 @@
   "card-recurrence-interval-none": "بند (خودکار طور پر دہرایا نہیں جائے گا)",
   "card-recurrence-interval-daily": "روزانہ",
   "card-recurrence-interval-weekly": "ہفتہ وار",
-  "card-recurrence-interval-monthly": "ماہانہ"
+  "card-recurrence-interval-monthly": "ماہانہ",
+  "templates": "سانچے",
+  "add-template-container": "سانچوں کا کنٹینر شامل کریں",
+  "card-templates-swimlane": "کارڈ سانچے",
+  "list-templates-swimlane": "فہرست سانچے",
+  "board-templates-swimlane": "بورڈ سانچے",
+  "archive-board-confirm": "کیا آپ واقعی یہ بورڈ محفوظ خانے میں منتقل کرنا چاہتے ہیں؟",
+  "duplicate-board": "بورڈ کی نقل بنائیں",
+  "select-none": "کچھ بھی منتخب نہ کریں"
 }

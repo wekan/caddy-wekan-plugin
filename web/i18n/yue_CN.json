@@ -2442,5 +2442,13 @@
   "card-recurrence-interval-none": "關閉（唔會自動重設）",
   "card-recurrence-interval-daily": "每天",
   "card-recurrence-interval-weekly": "每周",
-  "card-recurrence-interval-monthly": "每月"
+  "card-recurrence-interval-monthly": "每月",
+  "templates": "範本",
+  "add-template-container": "新增模板容器",
+  "card-templates-swimlane": "卡片模板",
+  "list-templates-swimlane": "清單模板",
+  "board-templates-swimlane": "董事會模板",
+  "archive-board-confirm": "您確定要存檔此板嗎？",
+  "duplicate-board": "重複板",
+  "select-none": "全部不選"
 }

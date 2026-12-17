@@ -2442,5 +2442,13 @@
   "card-recurrence-interval-none": "E timilwe (ga e thomiwe leswa ka boyona)",
   "card-recurrence-interval-daily": "Letšatši le letšatši",
   "card-recurrence-interval-weekly": "Beke le beke",
-  "card-recurrence-interval-monthly": "Kgwedi le kgwedi"
+  "card-recurrence-interval-monthly": "Kgwedi le kgwedi",
+  "templates": "Dithempoleiti",
+  "add-template-container": "Oketša seswaro sa dithempleiti",
+  "card-templates-swimlane": "Dithempleiti tša karata",
+  "list-templates-swimlane": "Dithempleiti tša lenaneo",
+  "board-templates-swimlane": "Dithempleiti tša boto",
+  "archive-board-confirm": "Na o kgodišegile gore o nyaka go iša boto ye Bobolokelong?",
+  "duplicate-board": "Kopiša Boto",
+  "select-none": "O se kgethe selo"
 }

@@ -2442,5 +2442,13 @@
   "card-recurrence-interval-none": "כבוי (לא מתאפס אוטומטית)",
   "card-recurrence-interval-daily": "יומי",
   "card-recurrence-interval-weekly": "שבועי",
-  "card-recurrence-interval-monthly": "חודשי"
+  "card-recurrence-interval-monthly": "חודשי",
+  "templates": "תבניות",
+  "add-template-container": "הוספת מכולה לתבנית",
+  "card-templates-swimlane": "תבניות כרטיסים",
+  "list-templates-swimlane": "תבניות רשימות",
+  "board-templates-swimlane": "תבניות לוחות",
+  "archive-board-confirm": "להעביר את הלוח הזה לארכיון?",
+  "duplicate-board": "שכפול לוח",
+  "select-none": "ביטול כל הבחירות"
 }

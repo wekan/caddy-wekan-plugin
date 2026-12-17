@@ -2442,5 +2442,13 @@
   "card-recurrence-interval-none": "بند (پخپله بيا تنظيم نه کيږي)",
   "card-recurrence-interval-daily": "ورځنی",
   "card-recurrence-interval-weekly": "اونيز",
-  "card-recurrence-interval-monthly": "میاشتنی"
+  "card-recurrence-interval-monthly": "میاشتنی",
+  "templates": "کينډۍ",
+  "add-template-container": "د کينډۍ کانتينر زيات کړئ",
+  "card-templates-swimlane": "د کارت کينډۍ",
+  "list-templates-swimlane": "د لړليک کينډۍ",
+  "board-templates-swimlane": "د تختې کينډۍ",
+  "archive-board-confirm": "ډاډه ياست چې دا تخته ارشيف ته لېږل غواړئ؟",
+  "duplicate-board": "تخته نقل کړئ",
+  "select-none": "هېڅ مه ټاکئ"
 }

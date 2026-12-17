@@ -2442,5 +2442,13 @@
   "card-recurrence-interval-none": "As (ní atarlaíonn an cárta go huathoibríoch)",
   "card-recurrence-interval-daily": "Laethúil",
   "card-recurrence-interval-weekly": "Seachtainiúil",
-  "card-recurrence-interval-monthly": "Míosúil"
+  "card-recurrence-interval-monthly": "Míosúil",
+  "templates": "Teimpléid",
+  "add-template-container": "Cuir Coimeádán Teimpléid Leis",
+  "card-templates-swimlane": "Teimpléid Cárta",
+  "list-templates-swimlane": "Teimpléid Liosta",
+  "board-templates-swimlane": "Teimpléid Cláir",
+  "archive-board-confirm": "An bhfuil tú cinnte gur mhaith leat an clár seo a chur sa chartlann?",
+  "duplicate-board": "Dúblaigh an Clár",
+  "select-none": "Ná roghnaigh aon cheann"
 }

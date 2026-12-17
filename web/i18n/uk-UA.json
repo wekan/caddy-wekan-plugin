@@ -2443,5 +2443,13 @@
   "card-recurrence-interval-none": "Вимкнено (не скидається автоматично)",
   "card-recurrence-interval-daily": "Щодня",
   "card-recurrence-interval-weekly": "Щотижня",
-  "card-recurrence-interval-monthly": "Щомісяця"
+  "card-recurrence-interval-monthly": "Щомісяця",
+  "templates": "Шаблони",
+  "add-template-container": "Додати шаблон контейнера",
+  "card-templates-swimlane": "Шаблони карток",
+  "list-templates-swimlane": "Шаблони списків",
+  "board-templates-swimlane": "Шаблони дошок",
+  "archive-board-confirm": "Ви впевнені, що хочете перенести цю дошку до архіву?",
+  "duplicate-board": "Дублювати дошку",
+  "select-none": "Зняти виділення"
 }

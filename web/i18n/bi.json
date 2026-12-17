@@ -2442,5 +2442,13 @@
   "card-recurrence-interval-none": "I of (i no statem bakegen",
   "card-recurrence-interval-daily": "Evri dei",
   "card-recurrence-interval-weekly": "Evri wik",
-  "card-recurrence-interval-monthly": "Evri manis"
+  "card-recurrence-interval-monthly": "Evri manis",
+  "templates": "Ol templet",
+  "add-template-container": "Adem Kontena blong Templet",
+  "card-templates-swimlane": "Ol Templet blong Kad",
+  "list-templates-swimlane": "Ol Templet blong Lis",
+  "board-templates-swimlane": "Ol Templet blong Bod",
+  "archive-board-confirm": "Yu sua se yu wantem akaevem bod ia?",
+  "duplicate-board": "Mekem Seken Bod",
+  "select-none": "No jusum wan samting"
 }

@@ -2442,5 +2442,13 @@
   "card-recurrence-interval-none": "Wëłączoné (nie resetëje sã aùtomatno)",
   "card-recurrence-interval-daily": "Codniowò",
   "card-recurrence-interval-weekly": "Co tidzéń",
-  "card-recurrence-interval-monthly": "Co miesąc"
+  "card-recurrence-interval-monthly": "Co miesąc",
+  "templates": "Muster",
+  "add-template-container": "Dodôj Kontener Szablonòw",
+  "card-templates-swimlane": "Utwòrz szablony",
+  "list-templates-swimlane": "Szablónë lëstów",
+  "board-templates-swimlane": "Szablony tôblëcòw",
+  "archive-board-confirm": "Na gwës chcesz zarchiwizowac nã tôflã?",
+  "duplicate-board": "Duplikuj tôblëcã",
+  "select-none": "Nie wëbiérôj nick"
 }

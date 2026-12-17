@@ -2442,5 +2442,13 @@
   "card-recurrence-interval-none": "বন্ধ (স্বয়ংক্রিয়ভাবে রিসেট হবে না)",
   "card-recurrence-interval-daily": "প্রতিদিন",
   "card-recurrence-interval-weekly": "সাপ্তাহিক",
-  "card-recurrence-interval-monthly": "মাসিক"
+  "card-recurrence-interval-monthly": "মাসিক",
+  "templates": "টেমপ্লেট",
+  "add-template-container": "টেমপ্লেট ধারক যোগ করুন",
+  "card-templates-swimlane": "কার্ড টেমপ্লেট",
+  "list-templates-swimlane": "তালিকা টেমপ্লেট",
+  "board-templates-swimlane": "বোর্ড টেমপ্লেট",
+  "archive-board-confirm": "আপনি কি নিশ্চিত যে এই বোর্ড সংরক্ষণাগারে নিতে চান?",
+  "duplicate-board": "বোর্ডের অনুলিপি তৈরি করুন",
+  "select-none": "কোনোটিই নির্বাচন করবেন না"
 }

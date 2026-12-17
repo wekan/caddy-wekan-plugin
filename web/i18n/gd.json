@@ -2442,5 +2442,13 @@
   "card-recurrence-interval-none": "Dheth (cha dèanar a’ chairt a-rithist gu fèin-obrachail)",
   "card-recurrence-interval-daily": "Gach latha",
   "card-recurrence-interval-weekly": "Gach seachdain",
-  "card-recurrence-interval-monthly": "Gach mìos"
+  "card-recurrence-interval-monthly": "Gach mìos",
+  "templates": "Teamplaidean",
+  "add-template-container": "Cuir Soitheach Teamplaid Ris",
+  "card-templates-swimlane": "Teamplaidean Cairte",
+  "list-templates-swimlane": "Teamplaidean Liosta",
+  "board-templates-swimlane": "Teamplaidean Bùird",
+  "archive-board-confirm": "A bheil thu cinnteach gu bheil thu airson am bòrd seo a thasgadh?",
+  "duplicate-board": "Dùblaich Bòrd",
+  "select-none": "Na tagh gin"
 }

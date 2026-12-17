@@ -2442,5 +2442,13 @@
   "card-recurrence-interval-none": "Frá (endurstillir ikki sjálvvirkandi)",
   "card-recurrence-interval-daily": "Dagliga",
   "card-recurrence-interval-weekly": "Vikuliga",
-  "card-recurrence-interval-monthly": "Mánaðarliga"
+  "card-recurrence-interval-monthly": "Mánaðarliga",
+  "templates": "Formar",
+  "add-template-container": "Legg sniðmátsílát afturat",
+  "card-templates-swimlane": "Kortfyrimyndir",
+  "list-templates-swimlane": "Listafyrimyndir",
+  "board-templates-swimlane": "Talvufyrimyndir",
+  "archive-board-confirm": "Ert tú vís/ur í, at tú vilt flyta hesa talvuna í goymslu?",
+  "duplicate-board": "Tvítak talvu",
+  "select-none": "Vel einki"
 }

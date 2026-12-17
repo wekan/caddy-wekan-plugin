@@ -2442,5 +2442,13 @@
   "card-recurrence-interval-none": "ಆಫ್ (ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಮರುಹೊಂದಿಸುವುದಿಲ್ಲ)",
   "card-recurrence-interval-daily": "ಪ್ರತಿದಿನ",
   "card-recurrence-interval-weekly": "ಪ್ರತಿ ವಾರ",
-  "card-recurrence-interval-monthly": "ಪ್ರತಿ ತಿಂಗಳು"
+  "card-recurrence-interval-monthly": "ಪ್ರತಿ ತಿಂಗಳು",
+  "templates": "ಟೆಂಪ್ಲೇಟ್‌ಗಳು",
+  "add-template-container": "ಟೆಂಪ್ಲೇಟ್ ಸಂಗ್ರಾಹಕ ಸೇರಿಸಿ",
+  "card-templates-swimlane": "ಕಾರ್ಡ್ ಟೆಂಪ್ಲೇಟ್‌ಗಳು",
+  "list-templates-swimlane": "ಪಟ್ಟಿ ಟೆಂಪ್ಲೇಟ್‌ಗಳು",
+  "board-templates-swimlane": "ಫಲಕ ಟೆಂಪ್ಲೇಟ್‌ಗಳು",
+  "archive-board-confirm": "ಈ ಫಲಕವನ್ನು ಸಂಗ್ರಹಕ್ಕೆ ಸರಿಸಲು ಖಚಿತವಾಗಿದ್ದೀರಾ?",
+  "duplicate-board": "ಫಲಕವನ್ನು ನಕಲು ಮಾಡಿ",
+  "select-none": "ಯಾವುದನ್ನೂ ಆಯ್ಕೆಮಾಡಬೇಡಿ"
 }

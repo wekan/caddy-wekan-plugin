@@ -2442,5 +2442,13 @@
   "card-recurrence-interval-none": "Disattivata (ùn ripete micca a carta autumaticamente)",
   "card-recurrence-interval-daily": "Ogni ghjornu",
   "card-recurrence-interval-weekly": "Ogni settimana",
-  "card-recurrence-interval-monthly": "Ogni mese"
+  "card-recurrence-interval-monthly": "Ogni mese",
+  "templates": "Mudelli",
+  "add-template-container": "Aghjunghje un cuntenitore di mudelli",
+  "card-templates-swimlane": "Mudelli di carte",
+  "list-templates-swimlane": "Mudelli di liste",
+  "board-templates-swimlane": "Mudelli di tavule",
+  "archive-board-confirm": "Site sicuru di vulè spustà sta tavula in l’archiviu?",
+  "duplicate-board": "Duplicà a tavula",
+  "select-none": "Ùn selezziunà nunda"
 }

@@ -2442,5 +2442,13 @@
   "card-recurrence-interval-none": "बंद (आपोआप रीसेट होणार नाही)",
   "card-recurrence-interval-daily": "दैनिक",
   "card-recurrence-interval-weekly": "साप्ताहिक",
-  "card-recurrence-interval-monthly": "मासिक"
+  "card-recurrence-interval-monthly": "मासिक",
+  "templates": "साचे",
+  "add-template-container": "साचा कंटेनर जोडा",
+  "card-templates-swimlane": "कार्ड साचे",
+  "list-templates-swimlane": "यादी साचे",
+  "board-templates-swimlane": "फलक साचे",
+  "archive-board-confirm": "हा फलक संग्रहित करायचा आहे याची खात्री आहे का?",
+  "duplicate-board": "फलकाची प्रत बनवा",
+  "select-none": "काहीही निवडू नका"
 }

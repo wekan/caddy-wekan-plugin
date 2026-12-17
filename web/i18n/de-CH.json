@@ -2447,5 +2447,13 @@
   "card-recurrence-interval-none": "Aus (wird nicht automatisch zurückgesetzt)",
   "card-recurrence-interval-daily": "Täglich",
   "card-recurrence-interval-weekly": "Wöchentlich",
-  "card-recurrence-interval-monthly": "Monatlich"
+  "card-recurrence-interval-monthly": "Monatlich",
+  "templates": "Vorlagen",
+  "add-template-container": "Vorlagen-Container hinzufügen",
+  "card-templates-swimlane": "Karten-Vorlagen",
+  "list-templates-swimlane": "Listen-Vorlagen",
+  "board-templates-swimlane": "Board-Vorlagen",
+  "archive-board-confirm": "Wollen Sie das Board wirklich archivieren?",
+  "duplicate-board": "Board duplizieren",
+  "select-none": "Keine auswählen"
 }

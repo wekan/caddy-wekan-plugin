@@ -2442,5 +2442,13 @@
   "card-recurrence-interval-none": "Astutato (nun se ripristina 'e sulo)",
   "card-recurrence-interval-daily": "Ogne ghiuorno",
   "card-recurrence-interval-weekly": "Ogne semmana",
-  "card-recurrence-interval-monthly": "Ogne mese"
+  "card-recurrence-interval-monthly": "Ogne mese",
+  "templates": "Mudielle",
+  "add-template-container": "Aggiunge 'n cuntenitore 'e mudelli",
+  "card-templates-swimlane": "Template carte",
+  "list-templates-swimlane": "Template liste",
+  "board-templates-swimlane": "Template tavule",
+  "archive-board-confirm": "Sei sicuro 'e vulé spustà chesta tavula dint'a ll'archivio?",
+  "duplicate-board": "Duplica tavula",
+  "select-none": "Nun selezionà nulla"
 }

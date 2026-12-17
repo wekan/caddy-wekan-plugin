@@ -2442,5 +2442,13 @@
   "card-recurrence-interval-none": "A kashe (ba a sākewa ta atomatik)",
   "card-recurrence-interval-daily": "Kowace rana",
   "card-recurrence-interval-weekly": "Kowace mako",
-  "card-recurrence-interval-monthly": "Kowane wata"
+  "card-recurrence-interval-monthly": "Kowane wata",
+  "templates": "Samfura",
+  "add-template-container": "Ƙara akwatin samfuri",
+  "card-templates-swimlane": "Samfuran kati",
+  "list-templates-swimlane": "Samfuran jeri",
+  "board-templates-swimlane": "Samfuran allo",
+  "archive-board-confirm": "Ka tabbata kana son matsar da wannan allo zuwa Taska?",
+  "duplicate-board": "Kwafi allo",
+  "select-none": "Kada a zaɓi komai"
 }

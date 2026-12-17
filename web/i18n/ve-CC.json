@@ -2442,5 +2442,13 @@
   "card-recurrence-interval-none": "Destudà (no ripeterse da sola)",
   "card-recurrence-interval-daily": "Ogni zorno",
   "card-recurrence-interval-weekly": "Ogni setimana",
-  "card-recurrence-interval-monthly": "Ogni mese"
+  "card-recurrence-interval-monthly": "Ogni mese",
+  "templates": "Template",
+  "add-template-container": "Zonta un contenidor de modełi",
+  "card-templates-swimlane": "Modełi de schede",
+  "list-templates-swimlane": "Modełi de liste",
+  "board-templates-swimlane": "Modełi de quadri",
+  "archive-board-confirm": "Sito seguro de vołer meter sto quadro inte el archivio?",
+  "duplicate-board": "Dopia el quadro",
+  "select-none": "No sełesionar gnente"
 }

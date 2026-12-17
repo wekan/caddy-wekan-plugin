@@ -2442,5 +2442,13 @@
   "card-recurrence-interval-none": "Aus (gëtt net automatesch widderholl)",
   "card-recurrence-interval-daily": "Deeglech",
   "card-recurrence-interval-weekly": "Wöchentlech",
-  "card-recurrence-interval-monthly": "Monatlech"
+  "card-recurrence-interval-monthly": "Monatlech",
+  "templates": "Virlagen",
+  "add-template-container": "Schablounen-Container derbäisetzen",
+  "card-templates-swimlane": "Kaartmodeller",
+  "list-templates-swimlane": "Lëschtmodeller",
+  "board-templates-swimlane": "Tafelmodeller",
+  "archive-board-confirm": "Wëllt Dir dës Tafel wierklech archivéieren?",
+  "duplicate-board": "Tafel duplizéieren",
+  "select-none": "Näischt auswielen"
 }

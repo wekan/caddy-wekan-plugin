@@ -2442,5 +2442,13 @@
   "card-recurrence-interval-none": "ጠፊኡ (ርእሰ ተግባር ኣይምለስን እዩ)",
   "card-recurrence-interval-daily": "መዓልታዊ",
   "card-recurrence-interval-weekly": "ሰሙናዊ",
-  "card-recurrence-interval-monthly": "ወርሓዊ"
+  "card-recurrence-interval-monthly": "ወርሓዊ",
+  "templates": "ኣብነታት",
+  "add-template-container": "መትሓዚ ቅጥዒ ወስኽ",
+  "card-templates-swimlane": "ኣብነታት ካርድ",
+  "list-templates-swimlane": "ኣብነታት ዝርዝር",
+  "board-templates-swimlane": "ኣብነታት ሰሌዳ",
+  "archive-board-confirm": "ነዚ ሰሌዳ ናብ መዝገብ ክትውስዶ ርግጸኛ ዲኻ?",
+  "duplicate-board": "ሰሌዳ ደግም",
+  "select-none": "ዋላ ሓደ ኣይትምረጽ"
 }

@@ -2442,5 +2442,13 @@
   "card-recurrence-interval-none": "Wyłączone (nie resetuje się automatycznie)",
   "card-recurrence-interval-daily": "Codziennie",
   "card-recurrence-interval-weekly": "Co tydzień",
-  "card-recurrence-interval-monthly": "Co miesiąc"
+  "card-recurrence-interval-monthly": "Co miesiąc",
+  "templates": "Szablony",
+  "add-template-container": "Dodaj Kontener Szablonów",
+  "card-templates-swimlane": "Utwórz szablony",
+  "list-templates-swimlane": "Wyświetl szablony",
+  "board-templates-swimlane": "Szablony tablic",
+  "archive-board-confirm": "Czy na pewno chcesz zarchiwizować tę tablicę?",
+  "duplicate-board": "Duplikuj tablicę",
+  "select-none": "Nie wybieraj żadnej"
 }

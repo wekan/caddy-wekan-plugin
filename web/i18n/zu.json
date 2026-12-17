@@ -2442,5 +2442,13 @@
   "card-recurrence-interval-none": "Icishiwe (ayisethi kabusha ngokuzenzakalelayo)",
   "card-recurrence-interval-daily": "Nsuku zonke",
   "card-recurrence-interval-weekly": "Masonto onke",
-  "card-recurrence-interval-monthly": "Nyanga zonke"
+  "card-recurrence-interval-monthly": "Nyanga zonke",
+  "templates": "Izifanekiso",
+  "add-template-container": "Engeza Isitsha Sesifanekiso",
+  "card-templates-swimlane": "Izifanekiso zekhadi",
+  "list-templates-swimlane": "Uhlu Lwezifanekiso",
+  "board-templates-swimlane": "Izifanekiso Zebhodi",
+  "archive-board-confirm": "Uqinisekile ukuthi ufuna ukufaka kungobo yomlando leli bhodi?",
+  "duplicate-board": "Ibhodi eliyimpinda",
+  "select-none": "Ungakhethi lutho"
 }

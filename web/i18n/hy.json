@@ -2442,5 +2442,13 @@
   "card-recurrence-interval-none": "Անջատված (ավտոմատ կերպով չի վերակայվում)",
   "card-recurrence-interval-daily": "Ամենօրյա",
   "card-recurrence-interval-weekly": "Շաբաթական",
-  "card-recurrence-interval-monthly": "Ամսական"
+  "card-recurrence-interval-monthly": "Ամսական",
+  "templates": "Կաղապարներ",
+  "add-template-container": "Ավելացնել կաղապարի կոնտեյներ",
+  "card-templates-swimlane": "Քարտի ձևանմուշներ",
+  "list-templates-swimlane": "Ցուցակ Կաղապարներ",
+  "board-templates-swimlane": "Տախտակի ձևանմուշներ",
+  "archive-board-confirm": "Վստա՞հ եք, որ ցանկանում եք արխիվացնել այս տախտակը:",
+  "duplicate-board": "Կրկնօրինակ տախտակ",
+  "select-none": "Ոչինչ չընտրել"
 }

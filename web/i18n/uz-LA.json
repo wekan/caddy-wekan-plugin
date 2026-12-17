@@ -2442,5 +2442,13 @@
   "card-recurrence-interval-none": "Oʻchirilgan (avtomatik ravishda qayta tiklanmaydi)",
   "card-recurrence-interval-daily": "Kunlik",
   "card-recurrence-interval-weekly": "Haftalik",
-  "card-recurrence-interval-monthly": "Oylik"
+  "card-recurrence-interval-monthly": "Oylik",
+  "templates": "Shablonlar",
+  "add-template-container": "Shablon konteynerini qo'shing",
+  "card-templates-swimlane": "Karta shablonlar",
+  "list-templates-swimlane": "Shablonlar ro'yxati",
+  "board-templates-swimlane": "Taxta shablonlari",
+  "archive-board-confirm": "Haqiqatan ham bu taxtani arxivlashni xohlaysizmi?",
+  "duplicate-board": "Dublikat taxtasi",
+  "select-none": "Hech birini tanlamaslik"
 }

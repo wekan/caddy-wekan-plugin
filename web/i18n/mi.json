@@ -2442,5 +2442,13 @@
   "card-recurrence-interval-none": "Weto (kāore e tautuhi anō aunoa)",
   "card-recurrence-interval-daily": "Ia rā",
   "card-recurrence-interval-weekly": "Ia wiki",
-  "card-recurrence-interval-monthly": "Ia marama"
+  "card-recurrence-interval-monthly": "Ia marama",
+  "templates": "Ngā papatauira",
+  "add-template-container": "Tāpiri Ipu Tātauira",
+  "card-templates-swimlane": "Ngā Tātauira Kāri",
+  "list-templates-swimlane": "Ngā Tātauira Rārangi",
+  "board-templates-swimlane": "Ngā Tātauira Papa",
+  "archive-board-confirm": "E tino hiahia ana koe ki te tuku i tēnei papa ki te pūranga?",
+  "duplicate-board": "Tārite Papa",
+  "select-none": "Kaua e tīpako"
 }

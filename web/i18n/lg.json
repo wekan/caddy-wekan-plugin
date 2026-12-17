@@ -2442,5 +2442,13 @@
   "card-recurrence-interval-none": "Kizikize (tekizzibwawo buggya kwokwokka)",
   "card-recurrence-interval-daily": "Buli lunaku",
   "card-recurrence-interval-weekly": "Buli wiiki",
-  "card-recurrence-interval-monthly": "Buli mwezi"
+  "card-recurrence-interval-monthly": "Buli mwezi",
+  "templates": "Ebyokulabirako",
+  "add-template-container": "Yongerako Kyakulabirako Container",
+  "card-templates-swimlane": "Kaadi Byakulabirako",
+  "list-templates-swimlane": "Lukalala Byakulabirako",
+  "board-templates-swimlane": "Lubaawo Byakulabirako",
+  "archive-board-confirm": "okakasa ggwe yagala eri tterekero kino lubaawo?",
+  "duplicate-board": "Duplicate Lubaawo",
+  "select-none": "Londa tewali"
 }

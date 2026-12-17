@@ -2442,5 +2442,13 @@
   "card-recurrence-interval-none": "Út (wurdt net automatysk weromset)",
   "card-recurrence-interval-daily": "Deistich",
   "card-recurrence-interval-weekly": "Wykliks",
-  "card-recurrence-interval-monthly": "Moanliks"
+  "card-recurrence-interval-monthly": "Moanliks",
+  "templates": "Sjabloanen",
+  "add-template-container": "Foegje sjabloancontainer ta",
+  "card-templates-swimlane": "Kaartsjabloanen",
+  "list-templates-swimlane": "Listsjabloanen",
+  "board-templates-swimlane": "Boardsjabloanen",
+  "archive-board-confirm": "Binne jo wis dat jo dit boerd argivearje wolle?",
+  "duplicate-board": "Duplikaat Board",
+  "select-none": "Kies neat"
 }

@@ -55,7 +55,11 @@
                   .item {{.Title}} ({{.Count}})
 
     if $.MayCreateBoard
-      li.js-add-board
-        form.js-add-board-form(method="post", action="/boards", up-submit)
-          input.js-new-board-title(type="text", name="title", aria-label="{{t $.L `title`}}", placeholder="{{t $.L `title`}}", required)
-          button.primary(type="submit") {{t $.L "add-board"}}
+      if eq $.Section "templates"
+        li.js-add-board
+          a.board-list-item.is-template-container(href="#", title="{{t $.L `add-template-container`}}", data-name="{{t $.L `templates`}}", data-card="{{t $.L `card-templates-swimlane`}}", data-list="{{t $.L `list-templates-swimlane`}}", data-board="{{t $.L `board-templates-swimlane`}}") {{t $.L "add-template-container"}}
+      else
+        li.js-add-board
+          form.js-add-board-form(method="post", action="/boards", up-submit)
+            input.js-new-board-title(type="text", name="title", aria-label="{{t $.L `title`}}", placeholder="{{t $.L `title`}}", required)
+            button.primary(type="submit") {{t $.L "add-board"}}

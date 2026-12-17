@@ -2442,5 +2442,13 @@
   "card-recurrence-interval-none": "Өшірулі (автоматты түрде қалпына келтірілмейді)",
   "card-recurrence-interval-daily": "Күнделікті",
   "card-recurrence-interval-weekly": "Апта сайын",
-  "card-recurrence-interval-monthly": "Ай сайын"
+  "card-recurrence-interval-monthly": "Ай сайын",
+  "templates": "Үлгілер",
+  "add-template-container": "Үлгілер контейнерін қосу",
+  "card-templates-swimlane": "Карточка үлгілері",
+  "list-templates-swimlane": "Тізім үлгілері",
+  "board-templates-swimlane": "Тақта үлгілері",
+  "archive-board-confirm": "Бұл тақтаны шынымен мұрағаттағыңыз келе ме?",
+  "duplicate-board": "Тақтаны қайталау",
+  "select-none": "Ешқайсысын таңдамау"
 }

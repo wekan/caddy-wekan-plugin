@@ -2442,5 +2442,13 @@
   "card-recurrence-interval-none": "Imezimwa (hairejeshwi kiotomatiki)",
   "card-recurrence-interval-daily": "Kila siku",
   "card-recurrence-interval-weekly": "Kila wiki",
-  "card-recurrence-interval-monthly": "Kila mwezi"
+  "card-recurrence-interval-monthly": "Kila mwezi",
+  "templates": "Violezo",
+  "add-template-container": "Ongeza Chombo cha Kiolezo",
+  "card-templates-swimlane": "Violezo vya Kadi",
+  "list-templates-swimlane": "Violezo vya Orodha",
+  "board-templates-swimlane": "Violezo vya Bodi",
+  "archive-board-confirm": "Je, una uhakika unataka kuweka ubao huu kwenye kumbukumbu?",
+  "duplicate-board": "Ubao wa Nakala",
+  "select-none": "Usichague yoyote"
 }

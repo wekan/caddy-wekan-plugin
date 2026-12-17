@@ -2637,6 +2637,25 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
       window.alert(err.reason || err.message || String(err));
     }
   });
+  up.on('click', '.js-add-board .is-template-container', async function (event, link) {
+    event.preventDefault();
+    if (link.dataset.saving) return;
+    var name = window.prompt(link.title, link.dataset.name);
+    if (!name || !name.trim()) return;
+    link.dataset.saving = 'true';
+    try {
+      var lanes = ['card', 'list', 'board'].map(function (role, i) {
+        return { role: role, title: link.dataset[role], sort: i + 1, type: 'template-container' };
+      });
+      await window.Meteor.callAsync('createBoardWithInitialSwimlanes', {
+        title: name.trim(), permission: 'private', type: 'template-container', swimlanes: lanes
+      });
+      up.reload('.board-list-wrapper').catch(function () { window.location.reload(); });
+    } catch (err) {
+      delete link.dataset.saving;
+      window.alert(err.reason || err.message || String(err));
+    }
+  });
   up.compiler('.js-all-boards-sidebar-multiselection', function (toggle) {
     var wrapper = toggle.closest('.board-list-wrapper');
     var boxes = Array.from(wrapper.querySelectorAll('.js-toggle-board-multi-selection'));

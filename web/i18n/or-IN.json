@@ -2381,5 +2381,14 @@
   "card-recurrence-interval-none": "ବନ୍ଦ (ସ୍ୱୟଂଚାଳିତ ଭାବରେ ରିସେଟ୍ ହେବ ନାହିଁ)",
   "card-recurrence-interval-daily": "ଦୈନିକ",
   "card-recurrence-interval-weekly": "ସାପ୍ତାହିକ",
-  "card-recurrence-interval-monthly": "ମାସିକ"
+  "card-recurrence-interval-monthly": "ମାସିକ",
+  "templates": "ଟେମ୍ପଲେଟ୍",
+  "add-template-container": "ଟେମ୍ପଲେଟ୍ କଣ୍ଟେନର୍ ଯୋଡନ୍ତୁ",
+  "card-templates-swimlane": "କାର୍ଡ ଟେମ୍ପଲେଟ୍",
+  "list-templates-swimlane": "ଟେମ୍ପଲେଟ୍ ତାଲିକା କର",
+  "board-templates-swimlane": "ବୋର୍ଡ ଟେମ୍ପଲେଟ୍",
+  "archive-board-confirm": "ଆପଣ ନିଶ୍ଚିତ କି ଆପଣ ଏହି ବୋର୍ଡକୁ ସଂଗ୍ରହ କରିବାକୁ ଚାହୁଁଛନ୍ତି?",
+  "duplicate-board": "ନକଲ ବୋର୍ଡ",
+  "select-none": "କିଛି ଚୟନ କରନ୍ତୁ ନାହିଁ",
+  "board-view-group-scrum": "Scrum"
 }

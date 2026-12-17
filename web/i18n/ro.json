@@ -2442,5 +2442,13 @@
   "card-recurrence-interval-none": "Dezactivat (nu se resetează automat)",
   "card-recurrence-interval-daily": "Zilnic",
   "card-recurrence-interval-weekly": "Săptămânal",
-  "card-recurrence-interval-monthly": "Lunar"
+  "card-recurrence-interval-monthly": "Lunar",
+  "templates": "Șabloane",
+  "add-template-container": "Adaugă un container de șabloane",
+  "card-templates-swimlane": "Șabloane de carduri",
+  "list-templates-swimlane": "Șabloane de liste",
+  "board-templates-swimlane": "Șabloane de panouri",
+  "archive-board-confirm": "Sigur doriți să arhivați acest panou?",
+  "duplicate-board": "Duplică panoul",
+  "select-none": "Nu selecta nimic"
 }

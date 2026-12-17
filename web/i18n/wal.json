@@ -2442,5 +2442,13 @@
   "card-recurrence-interval-none": "To'ettidayssa (bantta koyshsha zaaridenna)",
   "card-recurrence-interval-daily": "Gallassinne gallassinne",
   "card-recurrence-interval-weekly": "Saaminttaa saaminttaa",
-  "card-recurrence-interval-monthly": "Ageenaa ageenaa"
+  "card-recurrence-interval-monthly": "Ageenaa ageenaa",
+  "templates": "Leemisota",
+  "add-template-container": "Leemisuwaa wottiyo miishshaa gujja",
+  "card-templates-swimlane": "Kaardiyaa leemisota",
+  "list-templates-swimlane": "Mazgabaa leemisota",
+  "board-templates-swimlane": "Bookkiyaa leemisota",
+  "archive-board-confirm": "Neeni ha bookkiya naago sohuwaa efanaw amanettiyye?",
+  "duplicate-board": "Bookkiyaa naa77u oottha",
+  "select-none": "Aybanne dooroppa"
 }

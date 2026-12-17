@@ -2442,5 +2442,13 @@
   "card-recurrence-interval-none": "Väljas (ei lähtestata automaatselt)",
   "card-recurrence-interval-daily": "Iga päev",
   "card-recurrence-interval-weekly": "Iga nädal",
-  "card-recurrence-interval-monthly": "Iga kuu"
+  "card-recurrence-interval-monthly": "Iga kuu",
+  "templates": "Mallid",
+  "add-template-container": "Malli konteineri lisamine",
+  "card-templates-swimlane": "Kaardi mallid",
+  "list-templates-swimlane": "Loetelu mallid",
+  "board-templates-swimlane": "Tahvli mallid",
+  "archive-board-confirm": "Kas oled kindel, et soovid selle tahvli arhiveerida?",
+  "duplicate-board": "Duplikaat Board",
+  "select-none": "Ära vali midagi"
 }

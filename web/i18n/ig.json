@@ -2442,5 +2442,13 @@
   "card-recurrence-interval-none": "Kwụsịrị (a naghị atọgharị ya n'onwe ya)",
   "card-recurrence-interval-daily": "Kwa ụbọchị",
   "card-recurrence-interval-weekly": "Kwa izu",
-  "card-recurrence-interval-monthly": "Kwa ọnwa"
+  "card-recurrence-interval-monthly": "Kwa ọnwa",
+  "templates": "Ụdị",
+  "add-template-container": "Tinye ihe ndebiri",
+  "card-templates-swimlane": "Ụdị kaadị",
+  "list-templates-swimlane": "Ndepụta ndebiri",
+  "board-templates-swimlane": "Ụdị bọọdụ",
+  "archive-board-confirm": "Ị ji n'aka na ịchọrọ idobe bọọdụ a?",
+  "duplicate-board": "Mpempe akwụkwọ oyiri",
+  "select-none": "Ahọrọla nke ọ bụla"
 }

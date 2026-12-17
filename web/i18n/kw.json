@@ -2442,5 +2442,13 @@
   "card-recurrence-interval-none": "Diw (ny wra daspoellans omgemel)",
   "card-recurrence-interval-daily": "Pub jydh",
   "card-recurrence-interval-weekly": "Pub seythen",
-  "card-recurrence-interval-monthly": "Pub mis"
+  "card-recurrence-interval-monthly": "Pub mis",
+  "templates": "Patronyow",
+  "add-template-container": "Keworra lestr patron",
+  "card-templates-swimlane": "Patronow karten",
+  "list-templates-swimlane": "Patronow rol",
+  "board-templates-swimlane": "Patronow estyllen",
+  "archive-board-confirm": "Os ta sur bos hwans dhis gwaya an estyllen ma dhe'n kovskrifva?",
+  "duplicate-board": "Dewblegi estyllen",
+  "select-none": "Dewis tra vyth"
 }

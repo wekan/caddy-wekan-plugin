@@ -2442,5 +2442,13 @@
   "card-recurrence-interval-none": "Desativà (ne repeté nia da së nstës)",
   "card-recurrence-interval-daily": "Uni di",
   "card-recurrence-interval-weekly": "Uni edema",
-  "card-recurrence-interval-monthly": "Uni mëns"
+  "card-recurrence-interval-monthly": "Uni mëns",
+  "templates": "Mudei",
+  "add-template-container": "Ajonté n cuntenidëur de mudei",
+  "card-templates-swimlane": "Mudei de ciartes",
+  "list-templates-swimlane": "Mudei de listes",
+  "board-templates-swimlane": "Mudei de tofles",
+  "archive-board-confirm": "Ies sëgur de vulëi sposté chësta tofl tl archif?",
+  "duplicate-board": "Dopié la tofl",
+  "select-none": "Ne cernì nia"
 }

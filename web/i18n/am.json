@@ -2442,5 +2442,13 @@
   "card-recurrence-interval-none": "ጠፍቷል (በራስ-ሰር አይደገምም)",
   "card-recurrence-interval-daily": "ዕለታዊ",
   "card-recurrence-interval-weekly": "ሳምንታዊ",
-  "card-recurrence-interval-monthly": "ወርሃዊ"
+  "card-recurrence-interval-monthly": "ወርሃዊ",
+  "templates": "አብነቶች",
+  "add-template-container": "የአብነት መያዣ ጨምር",
+  "card-templates-swimlane": "የካርድ አብነቶች",
+  "list-templates-swimlane": "የዝርዝር አብነቶች",
+  "board-templates-swimlane": "የሰሌዳ አብነቶች",
+  "archive-board-confirm": "ይህን ሰሌዳ ወደ ማህደር ማንቀሳቀስ እርግጠኛ ነዎት?",
+  "duplicate-board": "ሰሌዳን አባዛ",
+  "select-none": "ምንም አትምረጥ"
 }

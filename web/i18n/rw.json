@@ -2442,5 +2442,13 @@
   "card-recurrence-interval-none": "Bizimye (ntisubira mu buryo bwikora)",
   "card-recurrence-interval-daily": "Buri munsi",
   "card-recurrence-interval-weekly": "Buri cyumweru",
-  "card-recurrence-interval-monthly": "Buri kwezi"
+  "card-recurrence-interval-monthly": "Buri kwezi",
+  "templates": "Inyandikorugero",
+  "add-template-container": "Ongeraho Ikibikwamo Inyandikorugero",
+  "card-templates-swimlane": "Inyandikorugero z'Amakarita",
+  "list-templates-swimlane": "Inyandikorugero z'Intonde",
+  "board-templates-swimlane": "Inyandikorugero z'Ibibaho",
+  "archive-board-confirm": "Uzi neza ko ushaka kwimurira iki kibaho mu bubiko?",
+  "duplicate-board": "Kora Kopi y'Ikibaho",
+  "select-none": "Ntugire icyo uhitamo"
 }

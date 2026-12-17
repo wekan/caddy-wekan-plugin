@@ -2442,5 +2442,13 @@
   "card-recurrence-interval-none": "Qaangiutinneqarpoq (naammattumik allanngortinneqanngilaq)",
   "card-recurrence-interval-daily": "Ullut tamaasa",
   "card-recurrence-interval-weekly": "Sapaatit akunnerini tamaasa",
-  "card-recurrence-interval-monthly": "Qaammatit tamaasa"
+  "card-recurrence-interval-monthly": "Qaammatit tamaasa",
+  "templates": "Ilaarutit",
+  "add-template-container": "Ilaarutinut containeri ilannguguk",
+  "card-templates-swimlane": "Kortsit ilaarutaat",
+  "list-templates-swimlane": "Allattorsimaffiit ilaarutaat",
+  "board-templates-swimlane": "Ilisarnaatit ilaarutaat",
+  "archive-board-confirm": "Ilisarnaat una toqqorsivimmut nuukkumallugu qulakkeerpiuk?",
+  "duplicate-board": "Ilisarnaat assinganik pilersiguk",
+  "select-none": "Suminilluunniit toqqagaqarnak"
 }

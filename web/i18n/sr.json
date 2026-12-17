@@ -2442,5 +2442,13 @@
   "card-recurrence-interval-none": "Искључено (не ресетује се аутоматски)",
   "card-recurrence-interval-daily": "Дневно",
   "card-recurrence-interval-weekly": "Недељно",
-  "card-recurrence-interval-monthly": "Месечно"
+  "card-recurrence-interval-monthly": "Месечно",
+  "templates": "Обрасци",
+  "add-template-container": "Додај сандук са обрасцима",
+  "card-templates-swimlane": "Обрасци за картице",
+  "list-templates-swimlane": "Обрасци за делове поступака",
+  "board-templates-swimlane": "Обрасци за табле",
+  "archive-board-confirm": "Да ли сте сигурни да желите да спакујете ову таблу у архив?",
+  "duplicate-board": "Умножи један примерак",
+  "select-none": "Не изабери ништа"
 }

@@ -2442,5 +2442,13 @@
   "card-recurrence-interval-none": "Af (herstel nie outomaties nie)",
   "card-recurrence-interval-daily": "Daagliks",
   "card-recurrence-interval-weekly": "Weekliks",
-  "card-recurrence-interval-monthly": "Maandeliks"
+  "card-recurrence-interval-monthly": "Maandeliks",
+  "templates": "Sjablone",
+  "add-template-container": "Voeg sjabloonhouer by",
+  "card-templates-swimlane": "Kaart sjablone",
+  "list-templates-swimlane": "Lys sjablone",
+  "board-templates-swimlane": "Bord sjablone",
+  "archive-board-confirm": "Is jy seker jy wil hierdie bord argiveer?",
+  "duplicate-board": "Duplikaatbord",
+  "select-none": "Kies niks"
 }

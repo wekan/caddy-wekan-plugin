@@ -2442,5 +2442,13 @@
   "card-recurrence-interval-none": "Dhaame (ofiin hin haaromfamu)",
   "card-recurrence-interval-daily": "Guyyuma guyyaa",
   "card-recurrence-interval-weekly": "Torbanuma torbanii",
-  "card-recurrence-interval-monthly": "Jiʼuma jiʼaa"
+  "card-recurrence-interval-monthly": "Jiʼuma jiʼaa",
+  "templates": "Fakkeenyota",
+  "add-template-container": "Qodaa fakkeenyaa dabali",
+  "card-templates-swimlane": "Fakkeenya Kaardiiwwanii",
+  "list-templates-swimlane": "Fakkeenya Tarreewwanii",
+  "board-templates-swimlane": "Fakkeenya Gabateewwanii",
+  "archive-board-confirm": "Gabatee kana kuusuu akka barbaaddu mirkaneeffatteettaa?",
+  "duplicate-board": "Gabatee Dachaa Uumi",
+  "select-none": "Homaa hin filin"
 }

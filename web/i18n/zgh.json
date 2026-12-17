@@ -2442,5 +2442,13 @@
   "card-recurrence-interval-none": "ⵢⵓⴽⵙ (ⵓⵔ ⵢⵜⴻⵜⵜⵉⵔⵎⴰⴹ ⵓⵜⵓⵎⴰⵜⵉⴽ)",
   "card-recurrence-interval-daily": "ⴽⵓⵍ ⴰⵙⵙ",
   "card-recurrence-interval-weekly": "ⴽⵓⵍ ⴷⴷⵓⵕⵜ",
-  "card-recurrence-interval-monthly": "ⴽⵓⵍ ⴰⵢⵓⵔ"
+  "card-recurrence-interval-monthly": "ⴽⵓⵍ ⴰⵢⵓⵔ",
+  "templates": "ⴰⵍⴱⵓⴹⵏ",
+  "add-template-container": "ⵔⵏⵓ ⵜⴰⴼⵏⵉⵇⵜ ⵏ ⵉⵍⴱⵓⴹⵏ",
+  "card-templates-swimlane": "ⴰⵍⴱⵓⴹⵏ ⵏ ⵜⴽⴰⵕⴹⵉⵡⵉⵏ",
+  "list-templates-swimlane": "ⴰⵍⴱⵓⴹⵏ ⵏ ⵜⵍⴳⴰⵎⵉⵏ",
+  "board-templates-swimlane": "ⴰⵍⴱⵓⴹⵏ ⵏ ⵜⴼⵍⵡⵉⵡⵉⵏ",
+  "archive-board-confirm": "ⵉⵙ ⵏⵉⵜ ⵜⵅⵙⴷ ⴰⴷ ⵜⵙⵎⵓⵜⵜⵉⴷ ⵜⴰⴼⵍⵡⵉⵜ ⴰⴷ ⵖⵔ ⴰⵔⵛⵉⴼ?",
+  "duplicate-board": "ⵙⵙⵏⵖⵍ ⵜⴰⴼⵍⵡⵉⵜ",
+  "select-none": "ⵓⵔ ⵙⵜⵉ ⵓⵍⴰ ⵢⴰⵏ"
 }

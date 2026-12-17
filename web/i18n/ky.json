@@ -2442,5 +2442,13 @@
   "card-recurrence-interval-none": "Өчүк (автоматтык түрдө калыбына келтирилбейт)",
   "card-recurrence-interval-daily": "Күн сайын",
   "card-recurrence-interval-weekly": "Жума сайын",
-  "card-recurrence-interval-monthly": "Ай сайын"
+  "card-recurrence-interval-monthly": "Ай сайын",
+  "templates": "Үлгүлөр",
+  "add-template-container": "Үлгү контейнерин кошуу",
+  "card-templates-swimlane": "Карточка үлгүлөрү",
+  "list-templates-swimlane": "Тизме үлгүлөрү",
+  "board-templates-swimlane": "Такта үлгүлөрү",
+  "archive-board-confirm": "Бул тактаны чын эле архивге жылдырасызбы?",
+  "duplicate-board": "Тактаны кайталоо",
+  "select-none": "Эч бирин тандабоо"
 }

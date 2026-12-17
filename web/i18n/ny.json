@@ -2442,5 +2442,13 @@
   "card-recurrence-interval-none": "Yazimitsidwa (siyambiranso yokha)",
   "card-recurrence-interval-daily": "Tsiku ndi tsiku",
   "card-recurrence-interval-weekly": "Sabata ndi sabata",
-  "card-recurrence-interval-monthly": "Mwezi ndi mwezi"
+  "card-recurrence-interval-monthly": "Mwezi ndi mwezi",
+  "templates": "Zitsanzo",
+  "add-template-container": "Onjezani Chosungira Zitsanzo",
+  "card-templates-swimlane": "Zitsanzo za makhadi",
+  "list-templates-swimlane": "Zitsanzo za mindandanda",
+  "board-templates-swimlane": "Zitsanzo za mabodi",
+  "archive-board-confirm": "Kodi mukutsimikiza kuti mukufuna kusamutsa bolodi ili ku Zosungidwa?",
+  "duplicate-board": "Bwerezani bolodi",
+  "select-none": "Musasankhe chilichonse"
 }

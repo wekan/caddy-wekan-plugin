@@ -2442,5 +2442,13 @@
   "card-recurrence-interval-none": "Ndojekói (nomboykéiva ijeheguiete)",
   "card-recurrence-interval-daily": "Ára ha ára",
   "card-recurrence-interval-weekly": "Arateĩ ha arateĩ",
-  "card-recurrence-interval-monthly": "Jasy ha jasy"
+  "card-recurrence-interval-monthly": "Jasy ha jasy",
+  "templates": "Ta'anga",
+  "add-template-container": "Embojoapy techapyrã ryru",
+  "card-templates-swimlane": "Kuatia'i techapyrãkuéra",
+  "list-templates-swimlane": "Ysaja techapyrãkuéra",
+  "board-templates-swimlane": "Peteĩcha techapyrãkuéra",
+  "archive-board-confirm": "Añetehápepa emongu'eséta ko peteĩcha Ñongatupyre-pe?",
+  "duplicate-board": "Embojo'a peteĩcha",
+  "select-none": "Ani eiporavo mba'eve"
 }

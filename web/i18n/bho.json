@@ -2442,5 +2442,13 @@
   "card-recurrence-interval-none": "बंद (अपने आप रीसेट ना होई)",
   "card-recurrence-interval-daily": "रोज",
   "card-recurrence-interval-weekly": "हर हफ्ता",
-  "card-recurrence-interval-monthly": "हर महीना"
+  "card-recurrence-interval-monthly": "हर महीना",
+  "templates": "नमूना",
+  "add-template-container": "नमूना पात्र जोड़ीं",
+  "card-templates-swimlane": "कार्ड नमूना",
+  "list-templates-swimlane": "सूची नमूना",
+  "board-templates-swimlane": "बोर्ड नमूना",
+  "archive-board-confirm": "का रउआ ई बोर्ड संग्रह में भेजल चाहत बानी?",
+  "duplicate-board": "बोर्ड के दोहराईं",
+  "select-none": "कुछुओ मत चुनीं"
 }

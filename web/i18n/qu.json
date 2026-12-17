@@ -2442,5 +2442,13 @@
   "card-recurrence-interval-none": "Wañusqa (mana kikinmanta kutichinchu)",
   "card-recurrence-interval-daily": "Sapa p'unchaw",
   "card-recurrence-interval-weekly": "Sapa simana",
-  "card-recurrence-interval-monthly": "Sapa killa"
+  "card-recurrence-interval-monthly": "Sapa killa",
+  "templates": "Qatipanakuna",
+  "add-template-container": "Qatipanakunapa wayaqanta yapay",
+  "card-templates-swimlane": "Karta qatipanakuna",
+  "list-templates-swimlane": "Sutisuyu qatipanakuna",
+  "board-templates-swimlane": "Pirqa qatipanakuna",
+  "archive-board-confirm": "¿Chiqaqtachu kay pirqata waqaychanaman apayta munanki?",
+  "duplicate-board": "Pirqata iskaychay",
+  "select-none": "Mana imatapas akllay"
 }

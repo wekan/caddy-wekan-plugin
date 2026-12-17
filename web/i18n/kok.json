@@ -2442,5 +2442,13 @@
   "card-recurrence-interval-none": "बंद (आपोआप रिसेट जायना)",
   "card-recurrence-interval-daily": "दिसपट्टी",
   "card-recurrence-interval-weekly": "सप्तकसप्तक",
-  "card-recurrence-interval-monthly": "म्हयन्याम्हयन्या"
+  "card-recurrence-interval-monthly": "म्हयन्याम्हयन्या",
+  "templates": "नमुने",
+  "add-template-container": "नमुनो पात्र जोडात",
+  "card-templates-swimlane": "कार्ड नमुने",
+  "list-templates-swimlane": "वळेरी नमुने",
+  "board-templates-swimlane": "फळो नमुने",
+  "archive-board-confirm": "हो फळो संग्रहांत धाडपाची तुमची खात्री आसा?",
+  "duplicate-board": "फळ्याची नकल करात",
+  "select-none": "कांयच निवडूं नाकात"
 }

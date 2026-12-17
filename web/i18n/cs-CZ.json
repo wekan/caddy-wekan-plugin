@@ -2442,5 +2442,13 @@
   "card-recurrence-interval-none": "Vypnuto (neresetuje se automaticky)",
   "card-recurrence-interval-daily": "Denně",
   "card-recurrence-interval-weekly": "Týdně",
-  "card-recurrence-interval-monthly": "Měsíčně"
+  "card-recurrence-interval-monthly": "Měsíčně",
+  "templates": "Šablony",
+  "add-template-container": "Přidat kontejner šablony",
+  "card-templates-swimlane": "Šablony Karty",
+  "list-templates-swimlane": "Šablony Sloupce",
+  "board-templates-swimlane": "Šablony Tabla",
+  "archive-board-confirm": "Opravdu chcete archivovat toto tablo?",
+  "duplicate-board": "Duplikovat tablo",
+  "select-none": "Nevybrat nic"
 }

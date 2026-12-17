@@ -2442,5 +2442,13 @@
   "card-recurrence-interval-none": "I ffwrdd (nid yw'n ailosod yn awtomatig)",
   "card-recurrence-interval-daily": "Dyddiol",
   "card-recurrence-interval-weekly": "Wythnosol",
-  "card-recurrence-interval-monthly": "Misol"
+  "card-recurrence-interval-monthly": "Misol",
+  "templates": "Templedi",
+  "add-template-container": "Ychwanegu Cynhwysydd Templed",
+  "card-templates-swimlane": "Templedi Cardiau",
+  "list-templates-swimlane": "Templedi Rhestr",
+  "board-templates-swimlane": "Templedi Bwrdd",
+  "archive-board-confirm": "Ydych chi'n siŵr eich bod am archifo'r bwrdd hwn?",
+  "duplicate-board": "Bwrdd Dyblyg",
+  "select-none": "Dewis dim"
 }

@@ -2442,5 +2442,13 @@
   "card-recurrence-interval-none": "Exstinctum (non automatice restituitur)",
   "card-recurrence-interval-daily": "Cotidie",
   "card-recurrence-interval-weekly": "Quaque hebdomade",
-  "card-recurrence-interval-monthly": "Quoque mense"
+  "card-recurrence-interval-monthly": "Quoque mense",
+  "templates": "Exempla",
+  "add-template-container": "Adde receptaculum exemplarium",
+  "card-templates-swimlane": "Exemplaria chartarum",
+  "list-templates-swimlane": "Exemplaria indicum",
+  "board-templates-swimlane": "Exemplaria tabularum",
+  "archive-board-confirm": "Certusne es te hanc tabulam in archivum transferre velle?",
+  "duplicate-board": "Duplica tabulam",
+  "select-none": "Nihil elige"
 }

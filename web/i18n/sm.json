@@ -2442,5 +2442,13 @@
   "card-recurrence-interval-none": "Tapunia (e le toe faʻafoʻi otometi)",
   "card-recurrence-interval-daily": "I aso taʻitasi",
   "card-recurrence-interval-weekly": "I vaiaso taʻitasi",
-  "card-recurrence-interval-monthly": "I masina taʻitasi"
+  "card-recurrence-interval-monthly": "I masina taʻitasi",
+  "templates": "Faataitaiga",
+  "add-template-container": "Faaopoopo se Pusa o Faataitaiga",
+  "card-templates-swimlane": "Faataitaiga o Pepa",
+  "list-templates-swimlane": "Faataitaiga o Lisi",
+  "board-templates-swimlane": "Faataitaiga o Laupapa",
+  "archive-board-confirm": "E te mautinoa e te manao e sii lenei laupapa i le teuina?",
+  "duplicate-board": "Faaluaina le Laupapa",
+  "select-none": "Aua le filifilia se mea"
 }

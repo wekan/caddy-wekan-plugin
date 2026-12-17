@@ -2442,5 +2442,13 @@
   "card-recurrence-interval-none": "Astutatu (nun si ripristina di sulu)",
   "card-recurrence-interval-daily": "Tutti i jorna",
   "card-recurrence-interval-weekly": "Tutti i simani",
-  "card-recurrence-interval-monthly": "Tutti i misi"
+  "card-recurrence-interval-monthly": "Tutti i misi",
+  "templates": "Mudeddi",
+  "add-template-container": "Agghiunci contenitore di Template",
+  "card-templates-swimlane": "Mudelli di carti",
+  "list-templates-swimlane": "Mudelli di listi",
+  "board-templates-swimlane": "Mudelli di tavuli",
+  "archive-board-confirm": "Si sicuru ca vò spustari sta tavula nta l'archiviu?",
+  "duplicate-board": "Duplica tàvula",
+  "select-none": "Nnu scegghire nulla"
 }

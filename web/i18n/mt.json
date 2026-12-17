@@ -2442,5 +2442,13 @@
   "card-recurrence-interval-none": "Mitfi (ma jerġax jiġi riset awtomatikament)",
   "card-recurrence-interval-daily": "Kuljum",
   "card-recurrence-interval-weekly": "Kull ġimgħa",
-  "card-recurrence-interval-monthly": "Kull xahar"
+  "card-recurrence-interval-monthly": "Kull xahar",
+  "templates": "Mudelli",
+  "add-template-container": "Żid Template Container",
+  "card-templates-swimlane": "Mudelli tal-Karti",
+  "list-templates-swimlane": "Mudelli tal-Listi",
+  "board-templates-swimlane": "Mudelli tal-Bordijiet",
+  "archive-board-confirm": "Żgur li trid tarkivja dan il-bord?",
+  "duplicate-board": "Duplika l-bord",
+  "select-none": "Tagħżel xejn"
 }

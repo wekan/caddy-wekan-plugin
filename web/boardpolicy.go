@@ -9,6 +9,7 @@ import (
 	"time"
 
 	"go.mongodb.org/mongo-driver/v2/bson"
+	"go.mongodb.org/mongo-driver/v2/mongo"
 )
 
 // Who may make a board, and how open it may be, as Node.js WeKan's
@@ -60,6 +61,40 @@ func (s *Server) boardPermission(ctx context.Context, requested, source string) 
 	return "private"
 }
 
+func (s *Server) methodEnsureTemplatesBoard(r *http.Request, u *User, args []json.RawMessage) (any, error) {
+	s.templateBoardMu.Lock()
+	defer s.templateBoardMu.Unlock()
+	var current struct {
+		Profile struct {
+			ID string `bson:"templatesBoardId"`
+		} `bson:"profile"`
+	}
+	ctx := r.Context()
+	if err := s.db.Collection("users").FindOne(ctx, bson.M{"_id": eq(u.ID)}).Decode(&current); err != nil {
+		return nil, err
+	}
+	if id := current.Profile.ID; id != "" {
+		var b Board
+		err := s.db.Collection("boards").FindOne(ctx, bson.M{"_id": eq(id)}).Decode(&b)
+		if err != nil && !errors.Is(err, mongo.ErrNoDocuments) {
+			return nil, err
+		}
+		if b.Type == "template-container" && !b.Archived && b.AdminOf(u.ID) {
+			return id, nil
+		}
+	}
+	tag := languageOf(r, u).Tag
+	var lanes []bson.M
+	for i, role := range []string{"card", "list", "board"} {
+		lanes = append(lanes, bson.M{"role": role, "sort": i + 1, "type": "template-container", "title": tr(tag, role+"-templates-swimlane")})
+	}
+	data, err := json.Marshal(bson.M{"title": tr(tag, "templates"), "type": "template-container", "permission": "private", "swimlanes": lanes})
+	if err != nil {
+		return nil, err
+	}
+	return s.methodCreateBoardWithInitialSwimlanes(r, u, []json.RawMessage{data})
+}
+
 // methodCreateBoardWithInitialSwimlanes is WeKan's createBoardWithInitialSwimlanes:
 // a board - its title, slug, visibility and type - with the swimlanes given,
 // for whoever may make one.
@@ -71,6 +106,7 @@ func (s *Server) methodCreateBoardWithInitialSwimlanes(r *http.Request, u *User,
 		Type       string `json:"type"`
 		Swimlanes  []struct {
 			Title string   `json:"title"`
+			Role  string   `json:"role"`
 			Sort  *float64 `json:"sort"`
 			Type  string   `json:"type"`
 		} `json:"swimlanes"`
@@ -96,6 +132,7 @@ func (s *Server) methodCreateBoardWithInitialSwimlanes(r *http.Request, u *User,
 	if err != nil {
 		return nil, err
 	}
+	pointers := bson.M{"profile.templatesBoardId": b.ID}
 	for i, sw := range p.Swimlanes {
 		sort := float64(i)
 		if sw.Sort != nil {
@@ -105,9 +142,36 @@ func (s *Server) methodCreateBoardWithInitialSwimlanes(r *http.Request, u *User,
 		if typ == "" {
 			typ = "swimlane"
 		}
-		if _, err := s.db.Collection("swimlanes").InsertOne(ctx, bson.M{"_id": randomID(), "title": sw.Title, "boardId": b.ID, // inserted, not a filter
+		laneID := randomID()
+		if p.Type == "template-container" {
+			typ = p.Type
+			switch sw.Role {
+			case "card", "list", "board":
+				pointers["profile."+sw.Role+"TemplatesSwimlaneId"] = laneID
+			}
+		}
+		if _, err := s.db.Collection("swimlanes").InsertOne(ctx, bson.M{"_id": laneID, "title": sw.Title, "boardId": b.ID, // inserted, not a filter
 			"sort": sort, "type": typ, "archived": false, "createdAt": time.Now().UTC()}); err != nil { // inserted, not a filter
+			s.deleteBoardData(context.WithoutCancel(ctx), b.ID)
 			return nil, err
+		}
+	}
+	if p.Type == "template-container" {
+		update := bson.M{"$set": pointers}
+		unset := bson.M{}
+		for _, role := range []string{"card", "list", "board"} {
+			key := "profile." + role + "TemplatesSwimlaneId"
+			if pointers[key] == nil {
+				unset[key] = ""
+			}
+		}
+		if len(unset) > 0 {
+			update["$unset"] = unset
+		}
+		result, err := s.db.Collection("users").UpdateOne(ctx, bson.M{"_id": eq(u.ID)}, update)
+		if err != nil || result.MatchedCount != 1 {
+			s.deleteBoardData(context.WithoutCancel(ctx), b.ID)
+			return nil, errors.New("could not register template container")
 		}
 	}
 	s.activity(ctx, u.ID, "createBoard", bson.M{"type": "board", "activityTypeId": b.ID, "boardId": b.ID})

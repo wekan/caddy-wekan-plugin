@@ -2442,5 +2442,13 @@
   "card-recurrence-interval-none": "אויס (רעסעט נישט אויטאָמאַטיש)",
   "card-recurrence-interval-daily": "טעגלעך",
   "card-recurrence-interval-weekly": "וועכנטלעך",
-  "card-recurrence-interval-monthly": "חודשלעך"
+  "card-recurrence-interval-monthly": "חודשלעך",
+  "templates": "טעמפּלאַטעס",
+  "add-template-container": "לייג מוסטער קאַנטיינער",
+  "card-templates-swimlane": "קאָרט טעמפּלאַטעס",
+  "list-templates-swimlane": "רשימה טעמפּלאַטעס",
+  "board-templates-swimlane": "ברעט טעמפּלאַטעס",
+  "archive-board-confirm": "זענט איר זיכער אַז איר ווילט אַרקייוו דעם ברעט?",
+  "duplicate-board": "דופּליקאַט ברעט",
+  "select-none": "גאָרנישט אויסקלייבן"
 }

@@ -2442,5 +2442,13 @@
   "card-recurrence-interval-none": "Desactivado (non se restablece automaticamente)",
   "card-recurrence-interval-daily": "Diario",
   "card-recurrence-interval-weekly": "Semanal",
-  "card-recurrence-interval-monthly": "Mensual"
+  "card-recurrence-interval-monthly": "Mensual",
+  "templates": "Modelos",
+  "add-template-container": "Engadir contedor de modelos",
+  "card-templates-swimlane": "Modelos de tarxeta",
+  "list-templates-swimlane": "Modelos de lista",
+  "board-templates-swimlane": "Modelos de taboleiro",
+  "archive-board-confirm": "Seguro que queres arquivar este taboleiro?",
+  "duplicate-board": "Duplicar taboleiro",
+  "select-none": "Non seleccionar ningún"
 }

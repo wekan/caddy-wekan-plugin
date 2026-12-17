@@ -2442,5 +2442,13 @@
   "card-recurrence-interval-none": "إيقاف (لا يُعاد الضبط تلقائيًا)",
   "card-recurrence-interval-daily": "يومياً",
   "card-recurrence-interval-weekly": "أسبوعياً",
-  "card-recurrence-interval-monthly": "شهرياً"
+  "card-recurrence-interval-monthly": "شهرياً",
+  "templates": "نماذج",
+  "add-template-container": "إضافة حاوية قوالب",
+  "card-templates-swimlane": "قوالب البطاقات",
+  "list-templates-swimlane": "قوالب القوائم",
+  "board-templates-swimlane": "قوالب اللوحات",
+  "archive-board-confirm": "هل أنت متأكد أنك تريد أرشفة هذه اللوحة؟",
+  "duplicate-board": "نسخ اللوحة",
+  "select-none": "إلغاء تحديد الكل"
 }

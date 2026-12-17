@@ -2442,5 +2442,13 @@
   "card-recurrence-interval-none": "Mati (ora reset otomatis)",
   "card-recurrence-interval-daily": "Saben dina",
   "card-recurrence-interval-weekly": "Saben minggu",
-  "card-recurrence-interval-monthly": "Saben sasi"
+  "card-recurrence-interval-monthly": "Saben sasi",
+  "templates": "Cithakan",
+  "add-template-container": "Tambah Wadhah Cithakan",
+  "card-templates-swimlane": "Cithakan Kertu",
+  "list-templates-swimlane": "Cithakan Dhaptar",
+  "board-templates-swimlane": "Cithakan Papan",
+  "archive-board-confirm": "Apa sampeyan yakin arep mindhah papan iki menyang arsip?",
+  "duplicate-board": "Gandhakake Papan",
+  "select-none": "Aja pilih apa wae"
 }

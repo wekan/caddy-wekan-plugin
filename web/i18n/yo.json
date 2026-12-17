@@ -2442,5 +2442,13 @@
   "card-recurrence-interval-none": "Pípa (kì í tún ṣe àtúntò fúnra rẹ̀)",
   "card-recurrence-interval-daily": "Lojoojumọ",
   "card-recurrence-interval-weekly": "Ni ọsẹ",
-  "card-recurrence-interval-monthly": "Ni oṣu"
+  "card-recurrence-interval-monthly": "Ni oṣu",
+  "templates": "Awọn awoṣe",
+  "add-template-container": "Fi Apoti Awoṣe kun",
+  "card-templates-swimlane": "Awọn awoṣe Kaadi",
+  "list-templates-swimlane": "Akojọ Awọn awoṣe",
+  "board-templates-swimlane": "Awọn awoṣe igbimọ",
+  "archive-board-confirm": "Ṣe o da ọ loju pe o fẹ lati ṣafipamọ igbimọ yii bi?",
+  "duplicate-board": "Pidánpidán Board",
+  "select-none": "Má yan èyíkéyìí"
 }
