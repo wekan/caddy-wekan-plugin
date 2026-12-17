@@ -480,8 +480,12 @@ func tickTickCsv(d extBoard, now time.Time, includePeople bool) string {
 		if i.Description != "" {
 			content = append(content, i.Description)
 		}
+		priority := map[string]string{"Low": "1", "Medium": "3", "High": "5"}[jsOrString(jsGet(i.CustomFields, "Priority"))]
+		if priority == "" {
+			priority = "0"
+		}
 		for _, field := range i.CustomFields {
-			if field.Key == "Folder" || field.Key == "Priority" {
+			if field.Key == "Folder" || (field.Key == "Priority" && priority != "0") {
 				continue
 			}
 			content = append(content, field.Key+": "+cdString(field.Value))
@@ -547,10 +551,6 @@ func tickTickCsv(d extBoard, now time.Time, includePeople bool) string {
 		parent := ""
 		if i.ParentCardID != "" {
 			parent = ids[i.ParentCardID]
-		}
-		priority := map[string]string{"Low": "1", "Medium": "3", "High": "5"}[jsOrString(jsGet(i.CustomFields, "Priority"))]
-		if priority == "" {
-			priority = "0"
 		}
 		repeat := ""
 		if i.EndAt == "" {
