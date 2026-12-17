@@ -141,6 +141,7 @@ func (s *Server) methods() map[string]methodFunc {
 		"importScoped":                      s.methodImportScoped,
 		"importReportForBoard":              s.methodImportReportForBoard,
 		"outgoingWebhooks":                  s.methodOutgoingWebhooks,
+		"/boards/remove":                    s.methodRemoveBoard,
 		"archiveBoard":                      s.boardArchiveMethod(true),
 		"restoreBoard":                      s.boardArchiveMethod(false),
 		"copyBoard":                         s.methodCopyBoard,

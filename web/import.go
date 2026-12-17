@@ -14,6 +14,7 @@ import (
 	"time"
 
 	"go.mongodb.org/mongo-driver/v2/bson"
+	"go.mongodb.org/mongo-driver/v2/mongo"
 )
 
 // The board import of Node.js WeKan's REST API (server/models/boards.js
@@ -766,6 +767,11 @@ func toBSON(v any) any {
 
 // deleteBoardData removes a board and everything of it.
 func (s *Server) deleteBoardData(ctx context.Context, boardID string) {
+	_, _ = s.db.Collection("boards").DeleteOne(ctx, bson.M{"_id": eq(boardID)})
+	_ = s.deleteBoardChildren(ctx, boardID)
+}
+
+func (s *Server) deleteBoardChildren(ctx context.Context, boardID string) error {
 	var cardIDs bson.A
 	cur, err := s.db.Collection("cards").Find(ctx, bson.M{"boardId": eq(boardID)})
 	if err == nil {
@@ -779,14 +785,65 @@ func (s *Server) deleteBoardData(ctx context.Context, boardID string) {
 	for coll, filter := range map[string]bson.M{"checklists": byCard, "checklistItems": byCard, "card_comments": byCard,
 		"timeEntries": {"boardId": eq(boardID)}, "cards": {"boardId": eq(boardID)}, "lists": {"boardId": eq(boardID)}, "swimlanes": {"boardId": eq(boardID)},
 		"rules": {"boardId": eq(boardID)}, "triggers": {"boardId": eq(boardID)}, "actions": {"boardId": eq(boardID)},
-		"customFields": {"boardIds": eq(boardID)}, "scrumSprints": {"boardId": eq(boardID)}, "scrumReleases": {"boardId": eq(boardID)},
+		"scrumSprints": {"boardId": eq(boardID)}, "scrumReleases": {"boardId": eq(boardID)},
 		"scrumEvents": {"boardId": eq(boardID)}, "scrumDailySnapshots": {"boardId": eq(boardID)}, "scrumSnapshotRows": {"boardId": eq(boardID)},
 		"scrumRolloverRows": {"boardId": eq(boardID)}} {
 		_, _ = s.db.Collection(coll).DeleteMany(ctx, filter)
 	}
+	// A definition shared with another board must survive this deletion.
+	fields := s.db.Collection("customFields")
+	_, deleteErr := fields.DeleteMany(ctx, bson.M{"boardIds": bson.M{"$eq": boardID, "$size": 1}})
+	_, detachErr := fields.UpdateMany(ctx, bson.M{"boardIds": eq(boardID)}, bson.M{"$pull": bson.M{"boardIds": boardID}})
 	_, _ = s.db.Collection("attachments").UpdateMany(ctx, bson.M{"meta.boardId": eq(boardID), "deletedAt": nil},
 		bson.M{"$set": bson.M{"deletedAt": time.Now().UTC()}})
-	_, _ = s.db.Collection("boards").DeleteOne(ctx, bson.M{"_id": eq(boardID)})
+	return errors.Join(deleteErr, detachErr)
+}
+
+// Check membership in the delete itself. Only clear pointers still naming the
+// removed board, so a newer active container survives.
+func (s *Server) removeManagedBoard(r *http.Request, u *User, id string) error {
+	filter := bson.M{"_id": eq(id)}
+	if !u.IsAdmin {
+		filter["members"] = bson.M{"$elemMatch": bson.M{"userId": eq(u.ID), "isAdmin": true, "isActive": true}}
+	}
+	var removed struct {
+		Type string `bson:"type"`
+	}
+	if err := s.db.Collection("boards").FindOneAndDelete(r.Context(), filter).Decode(&removed); err != nil {
+		return err
+	}
+	ctx := context.WithoutCancel(r.Context())
+	fieldErr := s.deleteBoardChildren(ctx, id)
+	s.hub.publishFrom(id, "board-changed", r.Header.Get("X-Weddy-Page"))
+	var key string
+	var unset bson.M
+	switch removed.Type {
+	case "template-container":
+		key = "profile.templatesBoardId"
+		unset = bson.M{key: "", "profile.cardTemplatesSwimlaneId": "", "profile.listTemplatesSwimlaneId": "", "profile.boardTemplatesSwimlaneId": ""}
+	case "template-board":
+		key = "profile.defaultBoardTemplateBoardId"
+		unset = bson.M{key: "", "profile.defaultBoardTemplateId": ""}
+	default:
+		return fieldErr
+	}
+	_, err := s.db.Collection("users").UpdateMany(ctx, bson.M{key: eq(id)}, bson.M{"$unset": unset})
+	return errors.Join(fieldErr, err)
+}
+
+func (s *Server) methodRemoveBoard(r *http.Request, u *User, args []json.RawMessage) (any, error) {
+	var selector map[string]string
+	if len(args) != 1 || json.Unmarshal(args[0], &selector) != nil || len(selector) != 1 || !validID(selector["_id"]) {
+		return nil, &methodError{"403", "Only a board ID is permitted"}
+	}
+	err := s.removeManagedBoard(r, u, selector["_id"])
+	if errors.Is(err, mongo.ErrNoDocuments) {
+		return nil, &methodError{"403", "Board administration required"}
+	}
+	if err != nil {
+		return nil, err
+	}
+	return 1, nil
 }
 
 // apiDeleteBoard: a board admin removes the board (WeKan's DELETE /api/boards/:boardId).
@@ -795,8 +852,14 @@ func (s *Server) apiDeleteBoard(w http.ResponseWriter, r *http.Request, u *User)
 	if b == nil {
 		return
 	}
-	s.deleteBoardData(r.Context(), b.ID)
-	s.hub.publishFrom(b.ID, "board-changed", r.Header.Get("X-Weddy-Page"))
+	if err := s.removeManagedBoard(r, u, b.ID); err != nil {
+		if errors.Is(err, mongo.ErrNoDocuments) {
+			apiError(w, http.StatusForbidden, "Board administration required")
+		} else {
+			apiError(w, http.StatusInternalServerError, "Could not delete board")
+		}
+		return
+	}
 	writeJSON(w, http.StatusOK, map[string]string{"_id": b.ID})
 }
 
