@@ -5862,6 +5862,26 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     return provider === 'forgejo' ? 'https://codeberg.org' : provider === 'gitea' ? 'https://gitea.com' : '';
   }
   // TickTick returns one project snapshot. Never infer deletions from a column.
+  function tickTickFields(task) {
+    var values = {};
+    if (task.status === 0 || task.status === 2) values.dueComplete = String(task.status === 2);
+    for (var key of ['startDate', 'dueDate']) {
+      var value = task[key];
+      if (value === null || value === '') {
+        values[key] = 'clear';
+        continue;
+      }
+      if (typeof value !== 'string' || !/^\d{4}-\d\d-\d\d(?:T(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d{1,9})?(?:Z|[+-]\d\d:?\d\d))?$/.test(value)) continue;
+      var day = value.slice(0, 10);
+      var midnight = Date.parse(day);
+      var instant = Date.parse(value.replace(/([+-]\d\d)(\d\d)$/, '$1:$2'));
+      if (Number.isFinite(instant) && Number.isFinite(midnight) && new Date(midnight).toISOString().startsWith(day)) {
+        values[key] = String(task.isAllDay === true ? midnight : instant);
+      }
+    }
+    return values;
+  }
+
   function tickTickTasks(data, key) {
     var [project, column] = key.split('/');
     var valid = id => typeof id === 'string' && /^[A-Za-z0-9_-]{1,128}$/.test(id);
@@ -5886,7 +5906,7 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
       if (column && task.columnId !== column) continue;
       var notes = [task.desc, task.content].filter(value => typeof value === 'string' && value.trim());
       tasks.set(task.id, { number: task.id, title: task.title, body: Array.from(new Set(notes)).join('\n\n'),
-        state: task.status === 2 ? 'closed' : 'open' });
+        tickTick: tickTickFields(task), state: task.status === 2 ? 'closed' : 'open' });
     }
     return tasks;
   }
@@ -6100,7 +6120,9 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
         label.append(option, output.dataset[side]);
         var value = document.createElement('pre');
         value.style.whiteSpace = 'pre-wrap';
-        value.textContent = side === 'local' ? data.local[field] : data.conflicts[field];
+        var text = side === 'local' ? data.local[field] : data.conflicts[field];
+        if ((field === 'startDate' || field === 'dueDate') && text) text = new Date(Number(text)).toISOString();
+        value.textContent = text;
         label.appendChild(value);
         group.appendChild(label);
       });
@@ -6269,7 +6291,8 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
                 milestoneDue: githubMilestoneDate(issue.milestone && issue.milestone.due_on),
                 milestoneClosed: githubMilestoneDate(issue.milestone && issue.milestone.closed_at),
                 number: issue.number, reviewedCard: issue.reviewedCard || '', state: issue.state, title: issue.title, body: form.dataset.description === 'false' ? '' : issue.body || '' },
-            form.dataset.sprint === 'true' ? gitlabSprint(issue.iteration) : {}, choices))
+            form.dataset.sprint === 'true' ? gitlabSprint(issue.iteration) : {},
+            form.elements.provider.value === 'ticktickapi' ? issue.tickTick : {}, choices))
         });
         if (response.status === 409 && (response.headers.get('content-type') || '').includes('application/json')) {
           conflict = await response.json();

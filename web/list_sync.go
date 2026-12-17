@@ -112,6 +112,7 @@ func (s *Server) methodSetListSyncSource(r *http.Request, u *User, args []json.R
 		}
 		project, _ := cfg["projectKey"].(string)
 		filter, _ := cfg["filterId"].(string)
+		var taskFields []string
 		var estimate, sprint, people, releases, title, description bool
 		if fields, ok := cfg["fields"].([]any); ok {
 			for _, field := range fields {
@@ -120,6 +121,13 @@ func (s *Server) methodSetListSyncSource(r *http.Request, u *User, args []json.R
 					title = true
 				case "description":
 					description = true
+				case "startDate", "dueDate", "dueComplete":
+					if provider != "ticktickapi" {
+						return nil, invalid
+					}
+					if !slices.Contains(taskFields, field.(string)) {
+						taskFields = append(taskFields, field.(string))
+					}
 				case "estimate":
 					estimate = true
 				case "sprint":
@@ -146,7 +154,7 @@ func (s *Server) methodSetListSyncSource(r *http.Request, u *User, args []json.R
 		if strings.ContainsAny(token+username, "\x00\r\n") || (token != "" && strings.TrimSpace(token) == "") || (username != "" && token == "") {
 			return nil, invalid
 		}
-		switch s.savePublicRepository(r, u, board, id, list.Revision, provider, project, filter, strconv.FormatBool(cfg["enabled"] != false), releases, people, cfg["createCards"] != false, cfg["archiveCards"] == true, cfg["syncState"] == true, cfg["syncLabels"] == true, cfg["syncComments"] == true, cfg["issueDetails"] == true, cfg["fields"] == nil || description, sprint, source, fieldID, token, username, true) {
+		switch s.savePublicRepository(r, u, board, id, list.Revision, provider, project, filter, strconv.FormatBool(cfg["enabled"] != false), releases, people, cfg["createCards"] != false, cfg["archiveCards"] == true, cfg["syncState"] == true, cfg["syncLabels"] == true, cfg["syncComments"] == true, cfg["issueDetails"] == true, cfg["fields"] == nil || description, sprint, source, fieldID, token, username, true, taskFields) {
 		case http.StatusNoContent:
 			return map[string]bool{"ok": true}, nil
 		case http.StatusConflict:
@@ -261,10 +269,10 @@ func (s *Server) saveGitHubSync(w http.ResponseWriter, r *http.Request, u *User)
 		w.WriteHeader(http.StatusForbidden)
 		return
 	}
-	w.WriteHeader(s.savePublicRepository(r, u, b, r.PostFormValue("list"), r.PostFormValue("revision"), r.PostFormValue("provider"), r.PostFormValue("project"), r.PostFormValue("filterId"), r.PostFormValue("enabled"), r.PostFormValue("releases") == "true", r.PostFormValue("people") == "true", r.PostFormValue("createCards") != "false", r.PostFormValue("archiveCards") == "true", r.PostFormValue("syncState") == "true", r.PostFormValue("syncLabels") == "true", r.PostFormValue("syncComments") == "true", r.PostFormValue("issueDetails") == "true", r.PostFormValue("syncDescription") != "false", r.PostFormValue("sprint") == "true", r.PostFormValue("estimateSourceField"), r.PostFormValue("estimateCustomFieldId"), "", "", false))
+	w.WriteHeader(s.savePublicRepository(r, u, b, r.PostFormValue("list"), r.PostFormValue("revision"), r.PostFormValue("provider"), r.PostFormValue("project"), r.PostFormValue("filterId"), r.PostFormValue("enabled"), r.PostFormValue("releases") == "true", r.PostFormValue("people") == "true", r.PostFormValue("createCards") != "false", r.PostFormValue("archiveCards") == "true", r.PostFormValue("syncState") == "true", r.PostFormValue("syncLabels") == "true", r.PostFormValue("syncComments") == "true", r.PostFormValue("issueDetails") == "true", r.PostFormValue("syncDescription") != "false", r.PostFormValue("sprint") == "true", r.PostFormValue("estimateSourceField"), r.PostFormValue("estimateCustomFieldId"), "", "", false, nil))
 }
 
-func (s *Server) savePublicRepository(r *http.Request, u *User, b *Board, id, previous, name, targetProject, filterID, enabled string, releases, people, createCards, archiveCards, syncState, syncLabels, syncComments, issueDetails, syncDescription, sprint bool, estimateSource, estimateField, token, username string, method bool) int {
+func (s *Server) savePublicRepository(r *http.Request, u *User, b *Board, id, previous, name, targetProject, filterID, enabled string, releases, people, createCards, archiveCards, syncState, syncLabels, syncComments, issueDetails, syncDescription, sprint bool, estimateSource, estimateField, token, username string, method bool, taskFields []string) int {
 	ctx := r.Context()
 	project := strings.ToLower(strings.TrimSpace(targetProject))
 	provider, origin := publicProvider(name)
@@ -372,6 +380,9 @@ func (s *Server) savePublicRepository(r *http.Request, u *User, b *Board, id, pr
 	source := bson.M{"type": provider, "url": origin, "projectKey": project,
 		"enabled": enabled == "true", "publicRepository": token == "", "createCards": createCards,
 		"archiveCards": archiveCards, "syncState": syncState, "syncLabels": syncLabels, "syncComments": syncComments, "fields": bson.A{"title"}}
+	for _, f := range taskFields {
+		source["fields"] = append(source["fields"].(bson.A), f)
+	}
 	if issueDetails {
 		source["issueDetails"] = true
 		source["syncState"], source["syncLabels"], source["syncComments"] = true, true, true
@@ -497,6 +508,34 @@ func (s *Server) importGitHubIssue(w http.ResponseWriter, r *http.Request, u *Us
 		milestone = ""
 	}
 	var estimate *gitlabIssueEstimate
+	tasks := bson.M{}
+	if provider == "ticktickapi" {
+		for _, f := range list.SyncSource.Fields {
+			raw := r.PostFormValue(f)
+			if raw == "" {
+				continue
+			}
+			switch f {
+			case "dueComplete":
+				if raw != "true" && raw != "false" {
+					w.WriteHeader(400)
+					return
+				}
+				tasks[f] = raw == "true"
+			case "startDate", "dueDate":
+				if raw == "clear" {
+					tasks[f] = ""
+					continue
+				}
+				ms, err := strconv.ParseInt(raw, 10, 64)
+				if err != nil || ms < -62135596800000 || ms > 253402300799999 {
+					w.WriteHeader(400)
+					return
+				}
+				tasks[f] = ms
+			}
+		}
+	}
 	if slices.Contains(list.SyncSource.Fields, "estimate") {
 		src, field := list.SyncSource.EstimateSourceField, list.SyncSource.EstimateCustomFieldID
 		if !s.validGitlabEstimate(ctx, b.ID, provider, src, field) {
@@ -731,6 +770,9 @@ func (s *Server) importGitHubIssue(w http.ResponseWriter, r *http.Request, u *Us
 			Owned         []string  `bson:"repositorySyncedMemberIds"`
 			Scrum         bson.M    `bson:"scrum"`
 			Revision      any       `bson:"scrumRevision"`
+			Start         any       `bson:"startAt"`
+			Due           any       `bson:"dueAt"`
+			Complete      any       `bson:"dueComplete"`
 			Last          bson.M    `bson:"syncLastSource"`
 			Custom        any       `bson:"customFields"`
 		}
@@ -783,6 +825,32 @@ func (s *Server) importGitHubIssue(w http.ResponseWriter, r *http.Request, u *Us
 				set["syncLastSource."+field] = incoming
 			}
 		}
+		for f, v := range tasks {
+			key := taskCardField(f)
+			raw := bson.M{"startAt": card.Start, "dueAt": card.Due, "dueComplete": card.Complete}[key]
+			current := plain(raw)
+			if date, ok := current.(time.Time); ok {
+				current = date.UnixMilli()
+			}
+			if current == nil {
+				if f == "dueComplete" {
+					current = false
+				} else {
+					current = ""
+				}
+			}
+			old, known := card.Last[f]
+			snapshot[f], snapshot["last"+f], snapshot["incoming"+f] = fmt.Sprint(current), fmt.Sprint(old), fmt.Sprint(v)
+			match[key], match["syncLastSource."+f] = raw, old
+			if known && old == v {
+				continue
+			}
+			if current != v && current != old && (known || (current != "" && current != false)) {
+				local[f], conflicts[f] = fmt.Sprint(current), fmt.Sprint(v)
+			}
+			set[key] = taskCardValue(v)
+			set["syncLastSource."+f] = v
+		}
 		if estimate != nil && !estimate.merge(card.Custom, card.Last, match, set, local, conflicts, snapshot) {
 			w.WriteHeader(http.StatusConflict)
 			return
@@ -804,7 +872,7 @@ func (s *Server) importGitHubIssue(w http.ResponseWriter, r *http.Request, u *Us
 				if field == "estimate" {
 					delete(set, "customFields")
 				} else {
-					delete(set, field)
+					delete(set, taskCardField(field))
 				}
 			case "source":
 			default:
@@ -908,6 +976,10 @@ func (s *Server) importGitHubIssue(w http.ResponseWriter, r *http.Request, u *Us
 		extra := bson.M{"description": description,
 			"syncExternalId": number, "syncSourceType": provider, "syncSourceKey": key,
 			"syncLastSource": bson.M{"title": title, "description": description}}
+		for f, v := range tasks {
+			extra[taskCardField(f)] = taskCardValue(v)
+			extra["syncLastSource"].(bson.M)[f] = v
+		}
 		if estimate != nil {
 			last := extra["syncLastSource"].(bson.M)
 			last["estimate"], last["estimateMapping"] = estimate.value, estimate.identity
@@ -1312,6 +1384,25 @@ func (s *Server) gitlabSprint(r *http.Request, boardID, iteration string) (strin
 func (s *Server) validGitlabEstimate(ctx context.Context, board, provider, source, field string) bool {
 	return provider == "gitlab" && (source == "weight" || source == "time_estimate") && validID(field) && field != "" &&
 		s.findDoc(ctx, "customFields", bson.M{"_id": eq(field), "boardIds": eq(board), "type": "number"}) != nil
+}
+
+func taskCardField(f string) string {
+	switch f {
+	case "startDate":
+		return "startAt"
+	case "dueDate":
+		return "dueAt"
+	}
+	return f
+}
+func taskCardValue(v any) any {
+	if ms, ok := v.(int64); ok {
+		return time.UnixMilli(ms).UTC()
+	}
+	if v == "" {
+		return nil
+	}
+	return v
 }
 
 type gitlabIssueEstimate struct {
