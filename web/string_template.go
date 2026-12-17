@@ -1909,6 +1909,49 @@ func templateRepeatedRun(value, pattern, prefix, repl string, global bool) (stri
 	return out.String(), true
 }
 
+// templateChoicePaths distributes nested choices in fixed runs, retaining
+// left-to-right priority. The original expression still extracts captures.
+// Bound both the intermediate products and the suffix tables they require.
+func templateChoicePaths(node *syntax.Regexp, budget *int) ([][]*syntax.Regexp, bool) {
+	switch node.Op {
+	case syntax.OpCapture:
+		return templateChoicePaths(node.Sub[0], budget)
+	case syntax.OpAlternate, syntax.OpConcat:
+		var paths [][]*syntax.Regexp
+		if node.Op == syntax.OpConcat {
+			paths = [][]*syntax.Regexp{nil}
+		}
+		for _, child := range node.Sub {
+			parts, ok := templateChoicePaths(child, budget)
+			if !ok {
+				return nil, false
+			}
+			if node.Op == syntax.OpAlternate {
+				paths = append(paths, parts...)
+				continue
+			}
+			var joined [][]*syntax.Regexp
+			for _, left := range paths {
+				for _, right := range parts {
+					*budget -= 1 + len(left) + len(right)
+					if *budget < 0 {
+						return nil, false
+					}
+					joined = append(joined, append(left[:len(left):len(left)], right...))
+				}
+			}
+			paths = joined
+		}
+		return paths, true
+	default:
+		*budget--
+		if *budget < 0 || !templateFixedSequence(node) {
+			return nil, false
+		}
+		return [][]*syntax.Regexp{{node}}, true
+	}
+}
+
 // For finite lazy optional repeats, required slots try empty first.
 // Work backwards to find the fewest slots needed at each position, then
 // follow branch order with the remaining budget. Only the final block
@@ -1978,7 +2021,20 @@ func templateFiniteBranches(value, pattern, prefix, repl string, global bool) (s
 	}
 	var branches [][]term
 	work := 0
-	for _, part := range alternatives.Sub {
+	parts := alternatives.Sub
+	budget := 8192
+	if paths, ok := templateChoicePaths(alternatives, &budget); ok && len(paths) > len(parts) {
+		parts = nil
+		cells := 0
+		for _, path := range paths {
+			cells += (n + 1) * (1 + len(path))
+			if cells > 1000000 {
+				return "", false
+			}
+			parts = append(parts, &syntax.Regexp{Op: syntax.OpConcat, Sub: path})
+		}
+	}
+	for _, part := range parts {
 		var sequence []term
 		var collectRuns func(*syntax.Regexp) bool
 		collectRuns = func(run *syntax.Regexp) bool {

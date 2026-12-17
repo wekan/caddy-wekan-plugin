@@ -1985,3 +1985,35 @@ func TestTemplateRegexCapturedChoices(t *testing.T) {
 		}
 	}
 }
+
+func TestTemplateRegexCapturedChoicesMixed(t *testing.T) {
+	const pattern = `(?:(?:ab|x(?<outer>(?:(?<short>c)|(?<long>cde|ef))(?<inner>z{2}))q)??){1100,1200}?!`
+	for _, tc := range []struct{ input, flags, want string }{
+		{strings.Repeat("ab", 1199) + "xcdezzq!", "", "[cdezz//cde/zz]"},
+		{"abxcdezzq!", "", "[cdezz//cde/zz]"},
+		{"xefzzqxczzq!", "", "[czz/c//zz]"},
+		{"xcdezzqab!", "", "[///]"},
+		{"xcdezzq?", "", "xcdezzq?"},
+		{"xcdezzq!xczzq!!", "g", "[cdezz//cde/zz][czz/c//zz][///]"},
+	} {
+		p := pattern
+		if tc.flags == "" {
+			p = "^" + pattern + "$"
+		}
+		if got, ok := templateRegexReplace(tc.input, p, tc.flags, "[$<outer>/$<short>/$<long>/$<inner>]"); !ok || got != tc.want {
+			t.Errorf("%.40s: got %.40q (%t), want %q", tc.input, got, ok, tc.want)
+		}
+	}
+}
+
+func TestTemplateRegexCapturedChoicesPriority(t *testing.T) {
+	for _, tc := range []struct {
+		n    int
+		want string
+	}{{2400, "[aa//aa]"}, {2, "[a/a/]"}} {
+		got, ok := templateRegexReplace(strings.Repeat("a", tc.n)+"!", `^(?:(?:b|(?<outer>(?:(?<one>a)|(?<two>aa))))??){1100,1200}?!$`, "", "[$1/$2/$3]")
+		if !ok || got != tc.want {
+			t.Errorf("%d: got %.40q (%t), want %q", tc.n, got, ok, tc.want)
+		}
+	}
+}
