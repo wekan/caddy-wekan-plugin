@@ -2437,5 +2437,10 @@
   "billing-field-iban": "Helu waihona IBAN",
   "billing-field-bic": "Helu BIC",
   "dueCardsViewChange-choice-me": "me",
-  "poker-result-votes": "lokeka"
+  "poker-result-votes": "lokeka",
+  "card-recurrence-interval": "Hoʻōla hou ʻokoʻa",
+  "card-recurrence-interval-none": "Pio (ʻaʻole hoʻōla hou ʻokoʻa)",
+  "card-recurrence-interval-daily": "I kēlā me kēia lā",
+  "card-recurrence-interval-weekly": "I kēlā me kēia pule",
+  "card-recurrence-interval-monthly": "I kēlā me kēia mahina"
 }

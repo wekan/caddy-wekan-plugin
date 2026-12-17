@@ -2437,5 +2437,10 @@
   "billing-field-iban": "Cont IBAN",
   "billing-field-bic": "Codiç BIC",
   "dueCardsViewChange-choice-me": "Io",
-  "poker-result-votes": "Vôts"
+  "poker-result-votes": "Vôts",
+  "card-recurrence-interval": "Ripristinament automatic",
+  "card-recurrence-interval-none": "Distudât (nol ven ripristinât in automatic)",
+  "card-recurrence-interval-daily": "Ogni dì",
+  "card-recurrence-interval-weekly": "Ogni setemane",
+  "card-recurrence-interval-monthly": "Ogni mês"
 }

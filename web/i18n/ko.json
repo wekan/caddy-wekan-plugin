@@ -2437,5 +2437,10 @@
   "billing-field-iban": "IBAN 계좌 번호",
   "billing-field-bic": "BIC 코드",
   "dueCardsViewChange-choice-me": "나",
-  "poker-result-votes": "투표"
+  "poker-result-votes": "투표",
+  "card-recurrence-interval": "자동 재설정",
+  "card-recurrence-interval-none": "꺼짐 (자동으로 재설정되지 않음)",
+  "card-recurrence-interval-daily": "매일",
+  "card-recurrence-interval-weekly": "매주",
+  "card-recurrence-interval-monthly": "매월"
 }

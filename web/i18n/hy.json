@@ -2437,5 +2437,10 @@
   "billing-field-iban": "IBAN հաշվեհամար",
   "billing-field-bic": "BIC կոդ",
   "dueCardsViewChange-choice-me": "Ես",
-  "poker-result-votes": "Ձայներ"
+  "poker-result-votes": "Ձայներ",
+  "card-recurrence-interval": "Ինքնաշխատ վերակայում",
+  "card-recurrence-interval-none": "Անջատված (ավտոմատ կերպով չի վերակայվում)",
+  "card-recurrence-interval-daily": "Ամենօրյա",
+  "card-recurrence-interval-weekly": "Շաբաթական",
+  "card-recurrence-interval-monthly": "Ամսական"
 }

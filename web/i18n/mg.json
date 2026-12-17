@@ -2437,5 +2437,10 @@
   "billing-field-iban": "Laharan'ny kaonty IBAN",
   "billing-field-bic": "Kaody BIC",
   "dueCardsViewChange-choice-me": "Izaho",
-  "poker-result-votes": "Vato"
+  "poker-result-votes": "Vato",
+  "card-recurrence-interval": "Fiverimberenan’ny karatra",
+  "card-recurrence-interval-none": "Tsy mandeha (tsy miverimberina ho azy ny karatra)",
+  "card-recurrence-interval-daily": "Isan'andro",
+  "card-recurrence-interval-weekly": "Isan'herinandro",
+  "card-recurrence-interval-monthly": "Isam-bolana"
 }

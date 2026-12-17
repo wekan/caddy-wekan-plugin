@@ -2437,5 +2437,10 @@
   "billing-field-iban": "IBAN счет номерӗ",
   "billing-field-bic": "BIC кочӗ",
   "dueCardsViewChange-choice-me": "Эпӗ",
-  "poker-result-votes": "Сасӑсем"
+  "poker-result-votes": "Сасӑсем",
+  "card-recurrence-interval": "Автоматла упăтма",
+  "card-recurrence-interval-none": "Сунтарнă (автоматла упăтмасть)",
+  "card-recurrence-interval-daily": "Кулленех",
+  "card-recurrence-interval-weekly": "Эрнере",
+  "card-recurrence-interval-monthly": "Уйăхра"
 }

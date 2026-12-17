@@ -2437,5 +2437,10 @@
   "billing-field-iban": "IBAN အကောင့်နံပါတ်",
   "billing-field-bic": "BIC ကုဒ်",
   "dueCardsViewChange-choice-me": "ကျွန်ုပ်",
-  "poker-result-votes": "မဲများ"
+  "poker-result-votes": "မဲများ",
+  "card-recurrence-interval": "အလိုအလျောက် ပြန်လည်သတ်မှတ်ခြင်း",
+  "card-recurrence-interval-none": "ပိတ် (အလိုအလျောက် ပြန်မသတ်မှတ်ပါ)",
+  "card-recurrence-interval-daily": "နေ့စဉ်",
+  "card-recurrence-interval-weekly": "အပတ်စဉ်",
+  "card-recurrence-interval-monthly": "လစဉ်"
 }

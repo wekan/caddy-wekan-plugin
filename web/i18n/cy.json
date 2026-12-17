@@ -2437,5 +2437,10 @@
   "billing-field-iban": "Rhif cyfrif IBAN",
   "billing-field-bic": "Cod BIC",
   "dueCardsViewChange-choice-me": "Fi",
-  "poker-result-votes": "Pleidleisiau"
+  "poker-result-votes": "Pleidleisiau",
+  "card-recurrence-interval": "Ailosod yn awtomatig",
+  "card-recurrence-interval-none": "I ffwrdd (nid yw'n ailosod yn awtomatig)",
+  "card-recurrence-interval-daily": "Dyddiol",
+  "card-recurrence-interval-weekly": "Wythnosol",
+  "card-recurrence-interval-monthly": "Misol"
 }

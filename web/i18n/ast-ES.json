@@ -2437,5 +2437,10 @@
   "billing-field-iban": "Cuenta IBAN",
   "billing-field-bic": "Códigu BIC",
   "dueCardsViewChange-choice-me": "Yo",
-  "poker-result-votes": "Votos"
+  "poker-result-votes": "Votos",
+  "card-recurrence-interval": "Reaniciu automáticu",
+  "card-recurrence-interval-none": "Desactiváu (nun se reanicia automáticamente)",
+  "card-recurrence-interval-daily": "Diariu",
+  "card-recurrence-interval-weekly": "Selmanal",
+  "card-recurrence-interval-monthly": "Mensual"
 }

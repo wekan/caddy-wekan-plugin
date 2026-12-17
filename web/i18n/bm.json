@@ -2437,5 +2437,10 @@
   "billing-field-iban": "IBAN jatebɔ",
   "billing-field-bic": "BIC kode",
   "dueCardsViewChange-choice-me": "Ne",
-  "poker-result-votes": "Wotew"
+  "poker-result-votes": "Wotew",
+  "card-recurrence-interval": "Yɛrɛyɛlɛn otomatiki",
+  "card-recurrence-interval-none": "A tashɛ (a tɛ yɛlɛn a yɛrɛ ma)",
+  "card-recurrence-interval-daily": "Don o don",
+  "card-recurrence-interval-weekly": "Dɔgɔkun o dɔgɔkun",
+  "card-recurrence-interval-monthly": "Kalo o kalo"
 }

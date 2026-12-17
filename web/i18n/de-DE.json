@@ -2381,5 +2381,10 @@
   "filter-date-range-invalid": "Gültige Daten wählen. Das Enddatum darf nicht vor dem Anfangsdatum liegen.",
   "last-modified": "Last Modified",
   "roles": "Roles",
-  "vcs-issues": "Issues"
+  "vcs-issues": "Issues",
+  "card-recurrence-interval": "Automatisches Zurücksetzen",
+  "card-recurrence-interval-none": "Aus (wird nicht automatisch zurückgesetzt)",
+  "card-recurrence-interval-daily": "Täglich",
+  "card-recurrence-interval-weekly": "Wöchentlich",
+  "card-recurrence-interval-monthly": "Monatlich"
 }

@@ -2437,5 +2437,10 @@
   "billing-field-iban": "Akaawuntiyaa (IBAN)",
   "billing-field-bic": "BIC koodiyaa",
   "dueCardsViewChange-choice-me": "Taani",
-  "poker-result-votes": "Doorettata"
+  "poker-result-votes": "Doorettata",
+  "card-recurrence-interval": "Bantta koyshsha zaariyo",
+  "card-recurrence-interval-none": "To'ettidayssa (bantta koyshsha zaaridenna)",
+  "card-recurrence-interval-daily": "Gallassinne gallassinne",
+  "card-recurrence-interval-weekly": "Saaminttaa saaminttaa",
+  "card-recurrence-interval-monthly": "Ageenaa ageenaa"
 }

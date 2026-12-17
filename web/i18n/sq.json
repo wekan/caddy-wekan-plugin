@@ -2437,5 +2437,10 @@
   "billing-field-iban": "Llogaria IBAN",
   "billing-field-bic": "Kodi BIC",
   "dueCardsViewChange-choice-me": "Unë",
-  "poker-result-votes": "Votat"
+  "poker-result-votes": "Votat",
+  "card-recurrence-interval": "Rivendosje automatike",
+  "card-recurrence-interval-none": "Joaktive (nuk rivendoset automatikisht)",
+  "card-recurrence-interval-daily": "Ditore",
+  "card-recurrence-interval-weekly": "Javore",
+  "card-recurrence-interval-monthly": "Mujore"
 }

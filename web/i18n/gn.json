@@ -2437,5 +2437,10 @@
   "billing-field-iban": "IBAN papapy",
   "billing-field-bic": "Papapy BIC",
   "dueCardsViewChange-choice-me": "Che",
-  "poker-result-votes": "Jeporavokuéra"
+  "poker-result-votes": "Jeporavokuéra",
+  "card-recurrence-interval": "Jeikoveve ijeheguíva",
+  "card-recurrence-interval-none": "Ndojekói (nomboykéiva ijeheguiete)",
+  "card-recurrence-interval-daily": "Ára ha ára",
+  "card-recurrence-interval-weekly": "Arateĩ ha arateĩ",
+  "card-recurrence-interval-monthly": "Jasy ha jasy"
 }

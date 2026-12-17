@@ -2437,5 +2437,10 @@
   "billing-field-iban": "கணக்கு எண் (IBAN)",
   "billing-field-bic": "BIC குறியீடு",
   "dueCardsViewChange-choice-me": "நான்",
-  "poker-result-votes": "வாக்குகள்"
+  "poker-result-votes": "வாக்குகள்",
+  "card-recurrence-interval": "தானியங்கி மீட்டமைப்பு",
+  "card-recurrence-interval-none": "நிறுத்தப்பட்டது (தானாக மீட்டமைக்கப்படாது)",
+  "card-recurrence-interval-daily": "தினசரி",
+  "card-recurrence-interval-weekly": "வாராந்திரம்",
+  "card-recurrence-interval-monthly": "மாதாந்திரம்"
 }

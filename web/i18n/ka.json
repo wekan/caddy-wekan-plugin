@@ -2437,5 +2437,10 @@
   "billing-field-iban": "IBAN ანგარიშის ნომერი",
   "billing-field-bic": "BIC კოდი",
   "dueCardsViewChange-choice-me": "მე",
-  "poker-result-votes": "ხმები"
+  "poker-result-votes": "ხმები",
+  "card-recurrence-interval": "ავტომატური განულება",
+  "card-recurrence-interval-none": "გამორთული (ავტომატურად არ განულდება)",
+  "card-recurrence-interval-daily": "ყოველდღიური",
+  "card-recurrence-interval-weekly": "ყოველკვირეული",
+  "card-recurrence-interval-monthly": "ყოველთვიური"
 }

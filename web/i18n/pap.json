@@ -2437,5 +2437,10 @@
   "billing-field-iban": "Número di kuenta IBAN",
   "billing-field-bic": "Kódigo BIC",
   "dueCardsViewChange-choice-me": "Yo",
-  "poker-result-votes": "Botos"
+  "poker-result-votes": "Botos",
+  "card-recurrence-interval": "Reset outomátiko",
+  "card-recurrence-interval-none": "Apagá (e no ta reset outomátikamente)",
+  "card-recurrence-interval-daily": "Diariamente",
+  "card-recurrence-interval-weekly": "Semanalmente",
+  "card-recurrence-interval-monthly": "Mensualmente"
 }

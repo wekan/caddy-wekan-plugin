@@ -2437,5 +2437,10 @@
   "billing-field-iban": "Účet IBAN",
   "billing-field-bic": "Kód BIC",
   "dueCardsViewChange-choice-me": "Moje",
-  "poker-result-votes": "Hlasy"
+  "poker-result-votes": "Hlasy",
+  "card-recurrence-interval": "Automatický reset",
+  "card-recurrence-interval-none": "Vypnuté (automaticky sa neresetuje)",
+  "card-recurrence-interval-daily": "Denne",
+  "card-recurrence-interval-weekly": "Týždenne",
+  "card-recurrence-interval-monthly": "Mesačne"
 }

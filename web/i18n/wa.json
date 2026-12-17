@@ -2437,5 +2437,10 @@
   "billing-field-iban": "Conte (IBAN)",
   "billing-field-bic": "Côde BIC",
   "dueCardsViewChange-choice-me": "Mi",
-  "poker-result-votes": "Vôtes"
+  "poker-result-votes": "Vôtes",
+  "card-recurrence-interval": "Ripetaedje del cåte",
+  "card-recurrence-interval-none": "Distindou (ni s' ripeter nén otomatikmint)",
+  "card-recurrence-interval-daily": "Tchaeke djoû",
+  "card-recurrence-interval-weekly": "Tchaeke samwinne",
+  "card-recurrence-interval-monthly": "Tchaeke moes"
 }

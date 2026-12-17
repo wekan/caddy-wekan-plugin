@@ -2442,5 +2442,10 @@
   "billing-field-iban": "IBAN-számlaszám",
   "billing-field-bic": "BIC-kód",
   "dueCardsViewChange-choice-me": "Én",
-  "poker-result-votes": "Szavazatok"
+  "poker-result-votes": "Szavazatok",
+  "card-recurrence-interval": "Automatikus visszaállítás",
+  "card-recurrence-interval-none": "Kikapcsolva (nem áll vissza automatikusan)",
+  "card-recurrence-interval-daily": "Naponta",
+  "card-recurrence-interval-weekly": "Hetente",
+  "card-recurrence-interval-monthly": "Havonta"
 }

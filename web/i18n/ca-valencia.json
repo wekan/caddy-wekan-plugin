@@ -2352,5 +2352,10 @@
   "pomodoro-break": "Pausa",
   "last-modified": "Last Modified",
   "roles": "Roles",
-  "vcs-issues": "Issues"
+  "vcs-issues": "Issues",
+  "card-recurrence-interval": "Restabliment automàtic",
+  "card-recurrence-interval-none": "Desactivat (no es restableix automàticament)",
+  "card-recurrence-interval-daily": "Diària",
+  "card-recurrence-interval-weekly": "Setmanal",
+  "card-recurrence-interval-monthly": "Mensual"
 }

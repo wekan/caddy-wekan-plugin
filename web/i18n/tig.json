@@ -2437,5 +2437,10 @@
   "billing-field-iban": "ቁጽር ሕሳብ (IBAN)",
   "billing-field-bic": "ኮድ BIC",
   "dueCardsViewChange-choice-me": "ኣነ",
-  "poker-result-votes": "ድምጺታት"
+  "poker-result-votes": "ድምጺታት",
+  "card-recurrence-interval": "ገዛእ ርእሱ ምምላስ",
+  "card-recurrence-interval-none": "ጠፊኡ (ገዛእ ርእሱ ኣይምለስን)",
+  "card-recurrence-interval-daily": "ክል ዮማይ",
+  "card-recurrence-interval-weekly": "ኩሉ እስቡዕ",
+  "card-recurrence-interval-monthly": "ኩሉ ወርሕ"
 }

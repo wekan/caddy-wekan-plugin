@@ -2438,5 +2438,10 @@
   "billing-field-iban": "Номер рахунку (IBAN)",
   "billing-field-bic": "Код BIC",
   "dueCardsViewChange-choice-me": "Я",
-  "poker-result-votes": "Голоси"
+  "poker-result-votes": "Голоси",
+  "card-recurrence-interval": "Автоматичне скидання",
+  "card-recurrence-interval-none": "Вимкнено (не скидається автоматично)",
+  "card-recurrence-interval-daily": "Щодня",
+  "card-recurrence-interval-weekly": "Щотижня",
+  "card-recurrence-interval-monthly": "Щомісяця"
 }

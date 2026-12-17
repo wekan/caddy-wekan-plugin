@@ -2437,5 +2437,10 @@
   "billing-field-iban": "IBAN дансны дугаар",
   "billing-field-bic": "BIC код",
   "dueCardsViewChange-choice-me": "Би",
-  "poker-result-votes": "Саналууд"
+  "poker-result-votes": "Саналууд",
+  "card-recurrence-interval": "Автомат шинэчлэл",
+  "card-recurrence-interval-none": "Унтраасан (автоматаар шинэчлэгдэхгүй)",
+  "card-recurrence-interval-daily": "Өдөр бүр",
+  "card-recurrence-interval-weekly": "Долоо хоног бүр",
+  "card-recurrence-interval-monthly": "Сар бүр"
 }

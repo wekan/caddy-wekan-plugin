@@ -2437,5 +2437,10 @@
   "billing-field-iban": "Contu IBAN",
   "billing-field-bic": "Codu BIC",
   "dueCardsViewChange-choice-me": "Mini",
-  "poker-result-votes": "Voturi"
+  "poker-result-votes": "Voturi",
+  "card-recurrence-interval": "Ahurhescu di sinsi",
+  "card-recurrence-interval-none": "Dizactivat (nu s-ahurheashti diznou automat)",
+  "card-recurrence-interval-daily": "Cati dzua",
+  "card-recurrence-interval-weekly": "Cati siptamana",
+  "card-recurrence-interval-monthly": "Cati mes"
 }

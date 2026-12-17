@@ -2437,5 +2437,10 @@
   "billing-field-iban": "Nomor rekening IBAN",
   "billing-field-bic": "Kode BIC",
   "dueCardsViewChange-choice-me": "Saya",
-  "poker-result-votes": "Suara"
+  "poker-result-votes": "Suara",
+  "card-recurrence-interval": "Reset otomatis",
+  "card-recurrence-interval-none": "Nonaktif (tidak direset otomatis)",
+  "card-recurrence-interval-daily": "Harian",
+  "card-recurrence-interval-weekly": "Mingguan",
+  "card-recurrence-interval-monthly": "Bulanan"
 }

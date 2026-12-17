@@ -2437,5 +2437,10 @@
   "billing-field-iban": "IBAN akaon",
   "billing-field-bic": "BIC kod",
   "dueCardsViewChange-choice-me": "Mi",
-  "poker-result-votes": "Ol vot"
+  "poker-result-votes": "Ol vot",
+  "card-recurrence-interval": "Statem bakegen otomatik",
+  "card-recurrence-interval-none": "I of (i no statem bakegen",
+  "card-recurrence-interval-daily": "Evri dei",
+  "card-recurrence-interval-weekly": "Evri wik",
+  "card-recurrence-interval-monthly": "Evri manis"
 }

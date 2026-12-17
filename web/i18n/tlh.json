@@ -2440,5 +2440,10 @@
   "billing-field-iban": "Huch qach mI' (IBAN)",
   "billing-field-bic": "BIC ngoq",
   "dueCardsViewChange-choice-me": "jIH",
-  "poker-result-votes": "wIvmey"
+  "poker-result-votes": "wIvmey",
+  "card-recurrence-interval": "'echletHom qaSqa'",
+  "card-recurrence-interval-none": "chu'Ha' (nIteb qaSqa'be')",
+  "card-recurrence-interval-daily": "Hoch jaj",
+  "card-recurrence-interval-weekly": "Hoch Hogh",
+  "card-recurrence-interval-monthly": "Hoch jar"
 }

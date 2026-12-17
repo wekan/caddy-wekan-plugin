@@ -2437,5 +2437,10 @@
   "billing-field-iban": "IBAN کاتو",
   "billing-field-bic": "BIC ڪوڊ",
   "dueCardsViewChange-choice-me": "مان",
-  "poker-result-votes": "ووٽ"
+  "poker-result-votes": "ووٽ",
+  "card-recurrence-interval": "خودڪار ري سيٽ",
+  "card-recurrence-interval-none": "بند (پاڻمرادو ري سيٽ نه ٿيندو)",
+  "card-recurrence-interval-daily": "روزانو",
+  "card-recurrence-interval-weekly": "هفتيوار",
+  "card-recurrence-interval-monthly": "مهيني وار"
 }

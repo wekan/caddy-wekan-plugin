@@ -105,6 +105,10 @@ func historyViewLabel(lang string, row, content map[string]any) string {
 		if entity == "list" {
 			return tr(lang, "edit-wip-limit")
 		}
+	case "recurrenceInterval":
+		if entity == "card" {
+			return tr(lang, "card-recurrence-interval")
+		}
 	case "spentTime":
 		if entity == "card" {
 			return tr(lang, "spent-time-hours")
@@ -161,6 +165,29 @@ func historySummary(lang, dateFormat string, row, content map[string]any) string
 		}
 	}
 	entity, field := docString(row, "entityType"), docString(content, "field")
+	if (entity == "card" && field == "recurrenceInterval") || (entity == "checklist" && field == "resetInterval") {
+		prefix := "card-recurrence-interval-"
+		if entity == "checklist" {
+			prefix = "checklist-reset-interval-"
+		}
+		display := func(snapshot map[string]any) string {
+			if docString(snapshot, "field") != field {
+				return ""
+			}
+			value := docString(snapshot, "value")
+			switch value {
+			case "none", "daily", "weekly", "monthly":
+				return tr(lang, prefix+value)
+			}
+			return "—"
+		}
+		before, _ := row["previousContent"].(map[string]any)
+		previous, current := display(before), display(content)
+		if previous != "" && previous != current {
+			return previous + " → " + current
+		}
+		return current
+	}
 	if entity == "checklistItem" && field == "sort" {
 		before, _ := row["previousContent"].(map[string]any)
 		old, oldOK := toFloat(before["value"])
@@ -990,11 +1017,6 @@ func (s *Server) renderHistory(w http.ResponseWriter, r *http.Request, u *User, 
 			}
 			before, _ := row["previousContent"].(map[string]any)
 			summary = nameOf(before) + " → " + nameOf(content)
-		}
-		if docString(row, "entityType") == "checklist" && docString(content, "field") == "resetInterval" {
-			before, _ := row["previousContent"].(map[string]any)
-			summary = tr(lang, "checklist-reset-interval-"+docString(before, "value")) + " → " +
-				tr(lang, "checklist-reset-interval-"+docString(content, "value"))
 		}
 		if docString(row, "entityType") == "checklist" && docString(content, "field") == "checklistCard" {
 			boardID := docString(row, "boardId")

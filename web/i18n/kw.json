@@ -2437,5 +2437,10 @@
   "billing-field-iban": "Niver akont IBAN",
   "billing-field-bic": "Kod BIC",
   "dueCardsViewChange-choice-me": "My",
-  "poker-result-votes": "Votow"
+  "poker-result-votes": "Votow",
+  "card-recurrence-interval": "Daspoellans omgemel",
+  "card-recurrence-interval-none": "Diw (ny wra daspoellans omgemel)",
+  "card-recurrence-interval-daily": "Pub jydh",
+  "card-recurrence-interval-weekly": "Pub seythen",
+  "card-recurrence-interval-monthly": "Pub mis"
 }

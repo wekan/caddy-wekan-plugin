@@ -2437,5 +2437,10 @@
   "billing-field-iban": "IBAN счуота",
   "billing-field-bic": "BIC куода",
   "dueCardsViewChange-choice-me": "Мин",
-  "poker-result-votes": "Куоллар"
+  "poker-result-votes": "Куоллар",
+  "card-recurrence-interval": "Автоматтык туругар киллэрии",
+  "card-recurrence-interval-none": "Сүппэт (автоматтык туругар киллэрбэт)",
+  "card-recurrence-interval-daily": "Күн аайы",
+  "card-recurrence-interval-weekly": "Нэдиэлэ аайы",
+  "card-recurrence-interval-monthly": "Ый аайы"
 }

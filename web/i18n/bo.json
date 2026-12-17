@@ -2437,5 +2437,10 @@
   "billing-field-iban": "IBAN རྩིས་ཐོ།",
   "billing-field-bic": "BIC ཨང་རྟགས།",
   "dueCardsViewChange-choice-me": "ང་།",
-  "poker-result-votes": "འོས་ཤོག"
+  "poker-result-votes": "འོས་ཤོག",
+  "card-recurrence-interval": "རང་འགུལ་སླར་སྒྲིག",
+  "card-recurrence-interval-none": "ཁ་རྒྱག (རང་འགུལ་གྱིས་སླར་སྒྲིག་མི་བྱེད)",
+  "card-recurrence-interval-daily": "ཉིན་རེ",
+  "card-recurrence-interval-weekly": "གཟའ་འཁོར་རེ",
+  "card-recurrence-interval-monthly": "ཟླ་རེ"
 }

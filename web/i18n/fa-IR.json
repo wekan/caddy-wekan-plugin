@@ -2437,5 +2437,10 @@
   "billing-field-iban": "شماره IBAN",
   "billing-field-bic": "کد BIC",
   "dueCardsViewChange-choice-me": "من",
-  "poker-result-votes": "آرا"
+  "poker-result-votes": "آرا",
+  "card-recurrence-interval": "بازنشانی خودکار",
+  "card-recurrence-interval-none": "خاموش (به‌صورت خودکار بازنشانی نمی‌شود)",
+  "card-recurrence-interval-daily": "روزانه",
+  "card-recurrence-interval-weekly": "هفتگی",
+  "card-recurrence-interval-monthly": "ماهانه"
 }

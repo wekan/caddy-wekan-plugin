@@ -2437,5 +2437,10 @@
   "billing-field-iban": "Nùmaro de conto (IBAN)",
   "billing-field-bic": "Còdeze BIC",
   "dueCardsViewChange-choice-me": "Mi",
-  "poker-result-votes": "Voti"
+  "poker-result-votes": "Voti",
+  "card-recurrence-interval": "Ripetision de la scheda",
+  "card-recurrence-interval-none": "Destudà (no ripeterse da sola)",
+  "card-recurrence-interval-daily": "Ogni zorno",
+  "card-recurrence-interval-weekly": "Ogni setimana",
+  "card-recurrence-interval-monthly": "Ogni mese"
 }

@@ -2437,5 +2437,10 @@
   "billing-field-iban": "IBAN ಖಾತೆ ಸಂಖ್ಯೆ",
   "billing-field-bic": "BIC ಕೋಡ್",
   "dueCardsViewChange-choice-me": "ನಾನು",
-  "poker-result-votes": "ಮತಗಳು"
+  "poker-result-votes": "ಮತಗಳು",
+  "card-recurrence-interval": "ಸ್ವಯಂಚಾಲಿತ ಮರುಹೊಂದಿಕೆ",
+  "card-recurrence-interval-none": "ಆಫ್ (ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಮರುಹೊಂದಿಸುವುದಿಲ್ಲ)",
+  "card-recurrence-interval-daily": "ಪ್ರತಿದಿನ",
+  "card-recurrence-interval-weekly": "ಪ್ರತಿ ವಾರ",
+  "card-recurrence-interval-monthly": "ಪ್ರತಿ ತಿಂಗಳು"
 }

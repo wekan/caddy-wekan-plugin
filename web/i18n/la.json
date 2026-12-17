@@ -2437,5 +2437,10 @@
   "billing-field-iban": "Numerus IBAN",
   "billing-field-bic": "Codex BIC",
   "dueCardsViewChange-choice-me": "Ego",
-  "poker-result-votes": "Suffragia"
+  "poker-result-votes": "Suffragia",
+  "card-recurrence-interval": "Restitutio automatica",
+  "card-recurrence-interval-none": "Exstinctum (non automatice restituitur)",
+  "card-recurrence-interval-daily": "Cotidie",
+  "card-recurrence-interval-weekly": "Quaque hebdomade",
+  "card-recurrence-interval-monthly": "Quoque mense"
 }

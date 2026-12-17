@@ -2437,5 +2437,10 @@
   "billing-field-iban": "IBAN рачун",
   "billing-field-bic": "BIC код",
   "dueCardsViewChange-choice-me": "где имам надлежност",
-  "poker-result-votes": "Гласови"
+  "poker-result-votes": "Гласови",
+  "card-recurrence-interval": "Аутоматско ресетовање",
+  "card-recurrence-interval-none": "Искључено (не ресетује се аутоматски)",
+  "card-recurrence-interval-daily": "Дневно",
+  "card-recurrence-interval-weekly": "Недељно",
+  "card-recurrence-interval-monthly": "Месечно"
 }

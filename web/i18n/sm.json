@@ -2437,5 +2437,10 @@
   "billing-field-iban": "Teugatupe IBAN",
   "billing-field-bic": "Numera BIC",
   "dueCardsViewChange-choice-me": "O aʻu",
-  "poker-result-votes": "Palota"
+  "poker-result-votes": "Palota",
+  "card-recurrence-interval": "Toe faʻafoʻi otometi",
+  "card-recurrence-interval-none": "Tapunia (e le toe faʻafoʻi otometi)",
+  "card-recurrence-interval-daily": "I aso taʻitasi",
+  "card-recurrence-interval-weekly": "I vaiaso taʻitasi",
+  "card-recurrence-interval-monthly": "I masina taʻitasi"
 }

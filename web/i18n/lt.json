@@ -2437,5 +2437,10 @@
   "billing-field-iban": "IBAN sąskaitos numeris",
   "billing-field-bic": "BIC kodas",
   "dueCardsViewChange-choice-me": "Aš",
-  "poker-result-votes": "balsai"
+  "poker-result-votes": "balsai",
+  "card-recurrence-interval": "Automatinis atstatymas",
+  "card-recurrence-interval-none": "Išjungta (automatiškai neatstatoma)",
+  "card-recurrence-interval-daily": "Kasdien",
+  "card-recurrence-interval-weekly": "Kas savaitę",
+  "card-recurrence-interval-monthly": "Kas mėnesį"
 }

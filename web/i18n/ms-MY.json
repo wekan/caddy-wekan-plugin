@@ -2437,5 +2437,10 @@
   "billing-field-iban": "Nombor akaun IBAN",
   "billing-field-bic": "Kod BIC",
   "dueCardsViewChange-choice-me": "Saya",
-  "poker-result-votes": "Undian"
+  "poker-result-votes": "Undian",
+  "card-recurrence-interval": "Set semula automatik",
+  "card-recurrence-interval-none": "Mati (tidak diset semula secara automatik)",
+  "card-recurrence-interval-daily": "Harian",
+  "card-recurrence-interval-weekly": "Mingguan",
+  "card-recurrence-interval-monthly": "Bulanan"
 }

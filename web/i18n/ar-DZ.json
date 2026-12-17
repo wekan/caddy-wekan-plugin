@@ -2437,5 +2437,10 @@
   "billing-field-iban": "رقم الحساب IBAN",
   "billing-field-bic": "رمز BIC",
   "dueCardsViewChange-choice-me": "انا",
-  "poker-result-votes": "الأصوات"
+  "poker-result-votes": "الأصوات",
+  "card-recurrence-interval": "إعادة الضبط التلقائية",
+  "card-recurrence-interval-none": "إيقاف (لا يُعاد الضبط تلقائيًا)",
+  "card-recurrence-interval-daily": "يومياً",
+  "card-recurrence-interval-weekly": "أسبوعياً",
+  "card-recurrence-interval-monthly": "شهرياً"
 }

@@ -2437,5 +2437,10 @@
   "billing-field-iban": "IBAN akɔnta xexlẽdzesi",
   "billing-field-bic": "BIC dzesi",
   "dueCardsViewChange-choice-me": "Nye",
-  "poker-result-votes": "Akɔwo"
+  "poker-result-votes": "Akɔwo",
+  "card-recurrence-interval": "Ðokuinyaɖoɖo tokuu",
+  "card-recurrence-interval-none": "Etsi (menyɔ ɖe eɖokui dzi o)",
+  "card-recurrence-interval-daily": "Gbesiagbe",
+  "card-recurrence-interval-weekly": "Kwasiɖasiaɖa",
+  "card-recurrence-interval-monthly": "Ɣletisiaɣleti"
 }

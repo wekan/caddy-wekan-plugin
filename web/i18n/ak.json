@@ -2437,5 +2437,10 @@
   "billing-field-iban": "IBAN akawnt",
   "billing-field-bic": "BIC kood",
   "dueCardsViewChange-choice-me": "Me ara",
-  "poker-result-votes": "Aba a wɔato"
+  "poker-result-votes": "Aba a wɔato",
+  "card-recurrence-interval": "Ankasa san",
+  "card-recurrence-interval-none": "Ɛnnyɛ (ɛnnsan ankasa)",
+  "card-recurrence-interval-daily": "Da biara",
+  "card-recurrence-interval-weekly": "Dapɛn biara",
+  "card-recurrence-interval-monthly": "Bosome biara"
 }

@@ -2437,5 +2437,10 @@
   "billing-field-iban": "IBAN അക്കൗണ്ട് നമ്പർ",
   "billing-field-bic": "BIC കോഡ്",
   "dueCardsViewChange-choice-me": "ഞാൻ",
-  "poker-result-votes": "വോട്ടുകൾ"
+  "poker-result-votes": "വോട്ടുകൾ",
+  "card-recurrence-interval": "സ്വയമേ പുനഃക്രമീകരണം",
+  "card-recurrence-interval-none": "ഓഫ് (സ്വയമേ പുനഃക്രമീകരിക്കില്ല)",
+  "card-recurrence-interval-daily": "ദിവസേന",
+  "card-recurrence-interval-weekly": "ആഴ്ചതോറും",
+  "card-recurrence-interval-monthly": "മാസംതോറും"
 }

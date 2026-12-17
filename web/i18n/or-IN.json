@@ -2376,5 +2376,10 @@
   "filter-date-range-invalid": "ବୈଧ ତାରିଖ ବାଛନ୍ତୁ; ଶେଷ ତାରିଖ ଆରମ୍ଭ ତାରିଖ ସହ ସମାନ କିମ୍ବା ତାହା ପରେ ହେବା ଆବଶ୍ୟକ।",
   "last-modified": "Last Modified",
   "roles": "Roles",
-  "vcs-issues": "Issues"
+  "vcs-issues": "Issues",
+  "card-recurrence-interval": "ସ୍ୱୟଂଚାଳିତ ରିସେଟ୍",
+  "card-recurrence-interval-none": "ବନ୍ଦ (ସ୍ୱୟଂଚାଳିତ ଭାବରେ ରିସେଟ୍ ହେବ ନାହିଁ)",
+  "card-recurrence-interval-daily": "ଦୈନିକ",
+  "card-recurrence-interval-weekly": "ସାପ୍ତାହିକ",
+  "card-recurrence-interval-monthly": "ମାସିକ"
 }

@@ -2437,5 +2437,10 @@
   "billing-field-iban": "Hasap belgisi (IBAN)",
   "billing-field-bic": "BIC kody",
   "dueCardsViewChange-choice-me": "Men",
-  "poker-result-votes": "Sesler"
+  "poker-result-votes": "Sesler",
+  "card-recurrence-interval": "Awtomatik täzeden başlatmak",
+  "card-recurrence-interval-none": "Öçürilen (awtomatik täzeden başlamaýar)",
+  "card-recurrence-interval-daily": "Her gün",
+  "card-recurrence-interval-weekly": "Her hepde",
+  "card-recurrence-interval-monthly": "Her aý"
 }

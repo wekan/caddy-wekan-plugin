@@ -2437,5 +2437,10 @@
   "billing-field-iban": "Рақами суратҳисоб (IBAN)",
   "billing-field-bic": "Рамзи BIC",
   "dueCardsViewChange-choice-me": "Ман",
-  "poker-result-votes": "Овозҳо"
+  "poker-result-votes": "Овозҳо",
+  "card-recurrence-interval": "Барқарорсозии худкор",
+  "card-recurrence-interval-none": "Хомӯш (ба таври худкор барқарор намешавад)",
+  "card-recurrence-interval-daily": "Ҳаррӯза",
+  "card-recurrence-interval-weekly": "Ҳарҳафта",
+  "card-recurrence-interval-monthly": "Ҳармоҳа"
 }

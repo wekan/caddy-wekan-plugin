@@ -2437,5 +2437,10 @@
   "billing-field-iban": "Fika ʻakauni (IBAN)",
   "billing-field-bic": "Kouti BIC",
   "dueCardsViewChange-choice-me": "Ko au",
-  "poker-result-votes": "Ngaahi fili"
+  "poker-result-votes": "Ngaahi fili",
+  "card-recurrence-interval": "Toe fakafoki ʻo fakaʻaʻau",
+  "card-recurrence-interval-none": "Tāpuni (ʻoku ʻikai ke toe fakafoki fakaʻaʻau)",
+  "card-recurrence-interval-daily": "ʻI he ʻaho kotoa",
+  "card-recurrence-interval-weekly": "ʻI he uike kotoa",
+  "card-recurrence-interval-monthly": "ʻI he māhina kotoa"
 }

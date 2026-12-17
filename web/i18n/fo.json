@@ -2437,5 +2437,10 @@
   "billing-field-iban": "IBAN-kontonummar",
   "billing-field-bic": "BIC-kota",
   "dueCardsViewChange-choice-me": "Eg",
-  "poker-result-votes": "Atkvøður"
+  "poker-result-votes": "Atkvøður",
+  "card-recurrence-interval": "Sjálvvirkin endurstilling",
+  "card-recurrence-interval-none": "Frá (endurstillir ikki sjálvvirkandi)",
+  "card-recurrence-interval-daily": "Dagliga",
+  "card-recurrence-interval-weekly": "Vikuliga",
+  "card-recurrence-interval-monthly": "Mánaðarliga"
 }

@@ -2437,5 +2437,10 @@
   "billing-field-iban": "Numero ng account (IBAN)",
   "billing-field-bic": "Kodigo ng BIC",
   "dueCardsViewChange-choice-me": "Ako",
-  "poker-result-votes": "Mga boto"
+  "poker-result-votes": "Mga boto",
+  "card-recurrence-interval": "Awtomatikong pag-reset",
+  "card-recurrence-interval-none": "Naka-off (hindi awtomatikong nagri-reset)",
+  "card-recurrence-interval-daily": "Araw-araw",
+  "card-recurrence-interval-weekly": "Lingguhan",
+  "card-recurrence-interval-monthly": "Buwanan"
 }

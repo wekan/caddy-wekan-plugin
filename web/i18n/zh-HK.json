@@ -2437,5 +2437,10 @@
   "billing-field-iban": "IBAN 帳號",
   "billing-field-bic": "BIC 代碼",
   "dueCardsViewChange-choice-me": "我",
-  "poker-result-votes": "投票"
+  "poker-result-votes": "投票",
+  "card-recurrence-interval": "自動重設",
+  "card-recurrence-interval-none": "關閉（不會自動重設）",
+  "card-recurrence-interval-daily": "每天",
+  "card-recurrence-interval-weekly": "每週",
+  "card-recurrence-interval-monthly": "每月"
 }

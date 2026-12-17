@@ -2437,5 +2437,10 @@
   "billing-field-iban": "Αριθμός λογαριασμού IBAN",
   "billing-field-bic": "Κωδικός BIC",
   "dueCardsViewChange-choice-me": "Moi",
-  "poker-result-votes": "Voti"
+  "poker-result-votes": "Voti",
+  "card-recurrence-interval": "Αυτόματη επαναφορά",
+  "card-recurrence-interval-none": "Απενεργοποιημένο (δεν γίνεται αυτόματη επαναφορά)",
+  "card-recurrence-interval-daily": "Καθημερινά",
+  "card-recurrence-interval-weekly": "Εβδομαδιαία",
+  "card-recurrence-interval-monthly": "Μηνιαία"
 }

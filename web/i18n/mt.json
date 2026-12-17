@@ -2437,5 +2437,10 @@
   "billing-field-iban": "Numru tal-kont IBAN",
   "billing-field-bic": "Kodiċi BIC",
   "dueCardsViewChange-choice-me": "Jien",
-  "poker-result-votes": "Voti"
+  "poker-result-votes": "Voti",
+  "card-recurrence-interval": "Riseting awtomatika",
+  "card-recurrence-interval-none": "Mitfi (ma jerġax jiġi riset awtomatikament)",
+  "card-recurrence-interval-daily": "Kuljum",
+  "card-recurrence-interval-weekly": "Kull ġimgħa",
+  "card-recurrence-interval-monthly": "Kull xahar"
 }

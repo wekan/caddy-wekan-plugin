@@ -2437,5 +2437,10 @@
   "billing-field-iban": "Numeru di contu IBAN",
   "billing-field-bic": "Codice BIC",
   "dueCardsViewChange-choice-me": "Eiu",
-  "poker-result-votes": "Voti"
+  "poker-result-votes": "Voti",
+  "card-recurrence-interval": "Ricurrenza di a carta",
+  "card-recurrence-interval-none": "Disattivata (ùn ripete micca a carta autumaticamente)",
+  "card-recurrence-interval-daily": "Ogni ghjornu",
+  "card-recurrence-interval-weekly": "Ogni settimana",
+  "card-recurrence-interval-monthly": "Ogni mese"
 }

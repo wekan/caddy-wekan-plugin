@@ -2437,5 +2437,10 @@
   "billing-field-iban": "เลขบัญชี (IBAN)",
   "billing-field-bic": "รหัส BIC",
   "dueCardsViewChange-choice-me": "ฉัน",
-  "poker-result-votes": "โหวต"
+  "poker-result-votes": "โหวต",
+  "card-recurrence-interval": "รีเซ็ตอัตโนมัติ",
+  "card-recurrence-interval-none": "ปิด (จะไม่รีเซ็ตโดยอัตโนมัติ)",
+  "card-recurrence-interval-daily": "รายวัน",
+  "card-recurrence-interval-weekly": "รายสัปดาห์",
+  "card-recurrence-interval-monthly": "รายเดือน"
 }

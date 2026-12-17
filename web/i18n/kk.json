@@ -2437,5 +2437,10 @@
   "billing-field-iban": "IBAN шот нөмірі",
   "billing-field-bic": "BIC коды",
   "dueCardsViewChange-choice-me": "Мен",
-  "poker-result-votes": "Дауыстар"
+  "poker-result-votes": "Дауыстар",
+  "card-recurrence-interval": "Автоматты қалпына келтіру",
+  "card-recurrence-interval-none": "Өшірулі (автоматты түрде қалпына келтірілмейді)",
+  "card-recurrence-interval-daily": "Күнделікті",
+  "card-recurrence-interval-weekly": "Апта сайын",
+  "card-recurrence-interval-monthly": "Ай сайын"
 }

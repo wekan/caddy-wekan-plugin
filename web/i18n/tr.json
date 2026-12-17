@@ -2437,5 +2437,10 @@
   "billing-field-iban": "Hesap numarası (IBAN)",
   "billing-field-bic": "BIC kodu",
   "dueCardsViewChange-choice-me": "Ben mi",
-  "poker-result-votes": "Oylar"
+  "poker-result-votes": "Oylar",
+  "card-recurrence-interval": "Otomatik sıfırlama",
+  "card-recurrence-interval-none": "Kapalı (otomatik olarak sıfırlanmaz)",
+  "card-recurrence-interval-daily": "Günlük",
+  "card-recurrence-interval-weekly": "Haftalık",
+  "card-recurrence-interval-monthly": "Aylık"
 }

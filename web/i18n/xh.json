@@ -2437,5 +2437,10 @@
   "billing-field-iban": "I-akhawunti (IBAN)",
   "billing-field-bic": "Ikhowudi ye-BIC",
   "dueCardsViewChange-choice-me": "Mna",
-  "poker-result-votes": "Iivoti"
+  "poker-result-votes": "Iivoti",
+  "card-recurrence-interval": "Ukuseta kwakhona ngokuzenzekelayo",
+  "card-recurrence-interval-none": "Icimile (ayiseti kwakhona ngokuzenzekelayo)",
+  "card-recurrence-interval-daily": "Yonke imihla",
+  "card-recurrence-interval-weekly": "Iveki nganye",
+  "card-recurrence-interval-monthly": "Inyanga nganye"
 }

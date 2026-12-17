@@ -2437,5 +2437,10 @@
   "billing-field-iban": "ھېسابات نومۇرى (IBAN)",
   "billing-field-bic": "BIC كودى",
   "dueCardsViewChange-choice-me": "مەن",
-  "poker-result-votes": "بېلەت"
+  "poker-result-votes": "بېلەت",
+  "card-recurrence-interval": "ئاپتوماتىك ئەسلىگە قايتۇرۇش",
+  "card-recurrence-interval-none": "ئۆچۈك (ئاپتوماتىك ئەسلىگە قايتمايدۇ)",
+  "card-recurrence-interval-daily": "ھەر كۈنى",
+  "card-recurrence-interval-weekly": "ھەر ھەپتە",
+  "card-recurrence-interval-monthly": "ھەر ئاي"
 }

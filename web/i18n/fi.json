@@ -2437,5 +2437,10 @@
   "billing-field-iban": "IBAN-tilinumero",
   "billing-field-bic": "BIC-koodi",
   "dueCardsViewChange-choice-me": "Minä",
-  "poker-result-votes": "Äänet"
+  "poker-result-votes": "Äänet",
+  "card-recurrence-interval": "Automaattinen nollaus",
+  "card-recurrence-interval-none": "Pois päältä (ei nollaudu automaattisesti)",
+  "card-recurrence-interval-daily": "Päivittäin",
+  "card-recurrence-interval-weekly": "Viikoittain",
+  "card-recurrence-interval-monthly": "Kuukausittain"
 }

@@ -2437,5 +2437,10 @@
   "billing-field-iban": "Conto IBAN",
   "billing-field-bic": "Code BIC",
   "dueCardsViewChange-choice-me": "Jau",
-  "poker-result-votes": "Voti"
+  "poker-result-votes": "Voti",
+  "card-recurrence-interval": "Repetiziun da la carta",
+  "card-recurrence-interval-none": "Deactivà (na sa repeta betg automaticamain)",
+  "card-recurrence-interval-daily": "Mintga di",
+  "card-recurrence-interval-weekly": "Mintga emna",
+  "card-recurrence-interval-monthly": "Mintga mais"
 }

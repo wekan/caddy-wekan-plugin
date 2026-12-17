@@ -2437,5 +2437,10 @@
   "billing-field-iban": "Rekening IBAN",
   "billing-field-bic": "Kode BIC",
   "dueCardsViewChange-choice-me": "Lôn",
-  "poker-result-votes": "Hasé voting"
+  "poker-result-votes": "Hasé voting",
+  "card-recurrence-interval": "Kad meuulang",
+  "card-recurrence-interval-none": "Pheut (hana meuulang keudroe)",
+  "card-recurrence-interval-daily": "Tiep uroe",
+  "card-recurrence-interval-weekly": "Tiep minggu",
+  "card-recurrence-interval-monthly": "Tiep buleun"
 }

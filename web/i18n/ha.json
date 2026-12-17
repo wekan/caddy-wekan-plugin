@@ -2437,5 +2437,10 @@
   "billing-field-iban": "Lambar asusun IBAN",
   "billing-field-bic": "Lambar BIC",
   "dueCardsViewChange-choice-me": "Ni",
-  "poker-result-votes": "Ƙuri'u"
+  "poker-result-votes": "Ƙuri'u",
+  "card-recurrence-interval": "Sākewa ta atomatik",
+  "card-recurrence-interval-none": "A kashe (ba a sākewa ta atomatik)",
+  "card-recurrence-interval-daily": "Kowace rana",
+  "card-recurrence-interval-weekly": "Kowace mako",
+  "card-recurrence-interval-monthly": "Kowane wata"
 }

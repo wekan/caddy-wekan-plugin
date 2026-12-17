@@ -2437,5 +2437,10 @@
   "billing-field-iban": "IBAN-rekeningnommer",
   "billing-field-bic": "BIC-kode",
   "dueCardsViewChange-choice-me": "Ek",
-  "poker-result-votes": "Stemme"
+  "poker-result-votes": "Stemme",
+  "card-recurrence-interval": "Outomatiese terugstel",
+  "card-recurrence-interval-none": "Af (herstel nie outomaties nie)",
+  "card-recurrence-interval-daily": "Daagliks",
+  "card-recurrence-interval-weekly": "Weekliks",
+  "card-recurrence-interval-monthly": "Maandeliks"
 }

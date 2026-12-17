@@ -2437,5 +2437,10 @@
   "billing-field-iban": "IBAN cuenta",
   "billing-field-bic": "BIC chimpu",
   "dueCardsViewChange-choice-me": "Naya",
-  "poker-result-votes": "Ajllinaka"
+  "poker-result-votes": "Ajllinaka",
+  "card-recurrence-interval": "Kikin qalltayasiña",
+  "card-recurrence-interval-none": "Jan (janiw kikinjama qalltasa)",
+  "card-recurrence-interval-daily": "Sapa uru",
+  "card-recurrence-interval-weekly": "Sapa semana",
+  "card-recurrence-interval-monthly": "Sapa phaxsi"
 }

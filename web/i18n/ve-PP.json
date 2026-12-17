@@ -2437,5 +2437,10 @@
   "billing-field-iban": "Tilin nomer (IBAN)",
   "billing-field-bic": "BIC-kod",
   "dueCardsViewChange-choice-me": "Minä",
-  "poker-result-votes": "Äned"
+  "poker-result-votes": "Äned",
+  "card-recurrence-interval": "Kartan kordand",
+  "card-recurrence-interval-none": "Kel'tud (ala korda avtomatižešti)",
+  "card-recurrence-interval-daily": "Joka päiväd",
+  "card-recurrence-interval-weekly": "Joka nedalid",
+  "card-recurrence-interval-monthly": "Joka kud"
 }

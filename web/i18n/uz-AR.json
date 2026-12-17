@@ -2437,5 +2437,10 @@
   "billing-field-iban": "حساب رقمی (IBAN)",
   "billing-field-bic": "BIC کادی",
   "dueCardsViewChange-choice-me": "مین",
-  "poker-result-votes": "آوازلر"
+  "poker-result-votes": "آوازلر",
+  "card-recurrence-interval": "اوتاماتیک قیته تیکلش",
+  "card-recurrence-interval-none": "اۉچیریلگن (اوتاماتیک روشده قیته تیکلنمیدی)",
+  "card-recurrence-interval-daily": "کونلیک",
+  "card-recurrence-interval-weekly": "هفته‌لیک",
+  "card-recurrence-interval-monthly": "آیلیک"
 }

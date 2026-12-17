@@ -2437,5 +2437,10 @@
   "billing-field-iban": "Cunto IBAN",
   "billing-field-bic": "Codece BIC",
   "dueCardsViewChange-choice-me": "Io",
-  "poker-result-votes": "Vote"
+  "poker-result-votes": "Vote",
+  "card-recurrence-interval": "Ripristino automatico",
+  "card-recurrence-interval-none": "Astutato (nun se ripristina 'e sulo)",
+  "card-recurrence-interval-daily": "Ogne ghiuorno",
+  "card-recurrence-interval-weekly": "Ogne semmana",
+  "card-recurrence-interval-monthly": "Ogne mese"
 }

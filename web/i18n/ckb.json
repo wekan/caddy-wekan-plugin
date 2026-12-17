@@ -2437,5 +2437,10 @@
   "billing-field-iban": "ژمارەی هەژماری IBAN",
   "billing-field-bic": "کۆدی BIC",
   "dueCardsViewChange-choice-me": "من",
-  "poker-result-votes": "دەنگەکان"
+  "poker-result-votes": "دەنگەکان",
+  "card-recurrence-interval": "ڕێکخستنەوەی ئۆتۆماتیکی",
+  "card-recurrence-interval-none": "ناچالاک (بە ئۆتۆماتیکی ڕێک ناخرێتەوە)",
+  "card-recurrence-interval-daily": "ڕۆژانە",
+  "card-recurrence-interval-weekly": "هەفتانە",
+  "card-recurrence-interval-monthly": "مانگانە"
 }

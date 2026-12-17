@@ -2437,5 +2437,10 @@
   "billing-field-iban": "លេខគណនី IBAN",
   "billing-field-bic": "លេខកូដ BIC",
   "dueCardsViewChange-choice-me": "ខ្ញុំ",
-  "poker-result-votes": "ការបោះឆ្នោត"
+  "poker-result-votes": "ការបោះឆ្នោត",
+  "card-recurrence-interval": "កំណត់ឡើងវិញដោយស្វ័យប្រវត្តិ",
+  "card-recurrence-interval-none": "បិទ (មិនកំណត់ឡើងវិញដោយស្វ័យប្រវត្តិទេ)",
+  "card-recurrence-interval-daily": "ប្រចាំថ្ងៃ",
+  "card-recurrence-interval-weekly": "ប្រចាំសប្តាហ៍",
+  "card-recurrence-interval-monthly": "ប្រចាំខែ"
 }

@@ -2437,5 +2437,10 @@
   "billing-field-iban": "IBAN ගිණුම",
   "billing-field-bic": "BIC කේතය",
   "dueCardsViewChange-choice-me": "මම",
-  "poker-result-votes": "ඡන්ද"
+  "poker-result-votes": "ඡන්ද",
+  "card-recurrence-interval": "ස්වයංක්‍රීය නැවත සකසන",
+  "card-recurrence-interval-none": "ක්‍රියාවිරහිත (ස්වයංක්‍රීයව නැවත සකසන්නේ නැත)",
+  "card-recurrence-interval-daily": "දිනපතා",
+  "card-recurrence-interval-weekly": "සතිපතා",
+  "card-recurrence-interval-monthly": "මාසිකව"
 }

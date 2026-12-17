@@ -2437,5 +2437,10 @@
   "billing-field-iban": "Kont IBAN",
   "billing-field-bic": "Kod BIC",
   "dueCardsViewChange-choice-me": "Me",
-  "poker-result-votes": "Mouezhioù"
+  "poker-result-votes": "Mouezhioù",
+  "card-recurrence-interval": "Adderaouiñ emgefreek",
+  "card-recurrence-interval-none": "Lazhet (ne vez ket adderaouiet emgefreek)",
+  "card-recurrence-interval-daily": "Bemdez",
+  "card-recurrence-interval-weekly": "Bep sizhun",
+  "card-recurrence-interval-monthly": "Bep miz"
 }

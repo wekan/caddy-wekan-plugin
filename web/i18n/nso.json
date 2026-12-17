@@ -2437,5 +2437,10 @@
   "billing-field-iban": "Nomoro ya akhaonto ya IBAN",
   "billing-field-bic": "Khoutu ya BIC",
   "dueCardsViewChange-choice-me": "Nna",
-  "poker-result-votes": "Dibouto"
+  "poker-result-votes": "Dibouto",
+  "card-recurrence-interval": "Go thomiwa leswa ka go itiragalela",
+  "card-recurrence-interval-none": "E timilwe (ga e thomiwe leswa ka boyona)",
+  "card-recurrence-interval-daily": "Letšatši le letšatši",
+  "card-recurrence-interval-weekly": "Beke le beke",
+  "card-recurrence-interval-monthly": "Kgwedi le kgwedi"
 }

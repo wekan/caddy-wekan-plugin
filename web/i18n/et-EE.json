@@ -2437,5 +2437,10 @@
   "billing-field-iban": "IBAN-kontonumber",
   "billing-field-bic": "BIC-kood",
   "dueCardsViewChange-choice-me": "Mina",
-  "poker-result-votes": "Hääled"
+  "poker-result-votes": "Hääled",
+  "card-recurrence-interval": "Automaatne lähtestamine",
+  "card-recurrence-interval-none": "Väljas (ei lähtestata automaatselt)",
+  "card-recurrence-interval-daily": "Iga päev",
+  "card-recurrence-interval-weekly": "Iga nädal",
+  "card-recurrence-interval-monthly": "Iga kuu"
 }

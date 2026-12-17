@@ -2437,5 +2437,10 @@
   "billing-field-iban": "Earroo IBAN",
   "billing-field-bic": "Cod BIC",
   "dueCardsViewChange-choice-me": "Mish",
-  "poker-result-votes": "Voteyn"
+  "poker-result-votes": "Voteyn",
+  "card-recurrence-interval": "Aath-hoiaghey emshynagh",
+  "card-recurrence-interval-none": "Jeh (cha nel eh dol dy aath-hoiaghey emshynagh)",
+  "card-recurrence-interval-daily": "Laa dy laa",
+  "card-recurrence-interval-weekly": "Shiaghtin dy hiaghtin",
+  "card-recurrence-interval-monthly": "Mee dy vee"
 }

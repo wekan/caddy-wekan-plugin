@@ -2437,5 +2437,10 @@
   "billing-field-iban": "Nomer rekening IBAN",
   "billing-field-bic": "Kode BIC",
   "dueCardsViewChange-choice-me": "Aku",
-  "poker-result-votes": "Swara"
+  "poker-result-votes": "Swara",
+  "card-recurrence-interval": "Reset otomatis",
+  "card-recurrence-interval-none": "Mati (ora reset otomatis)",
+  "card-recurrence-interval-daily": "Saben dina",
+  "card-recurrence-interval-weekly": "Saben minggu",
+  "card-recurrence-interval-monthly": "Saben sasi"
 }

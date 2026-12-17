@@ -2437,5 +2437,10 @@
   "billing-field-iban": "Hisob raqami (IBAN)",
   "billing-field-bic": "BIC kodi",
   "dueCardsViewChange-choice-me": "Men",
-  "poker-result-votes": "Ovozlar"
+  "poker-result-votes": "Ovozlar",
+  "card-recurrence-interval": "Avtomatik qayta tiklash",
+  "card-recurrence-interval-none": "Oʻchirilgan (avtomatik ravishda qayta tiklanmaydi)",
+  "card-recurrence-interval-daily": "Kunlik",
+  "card-recurrence-interval-weekly": "Haftalik",
+  "card-recurrence-interval-monthly": "Oylik"
 }

@@ -2437,5 +2437,10 @@
   "billing-field-iban": "Namba bilong akaun (IBAN)",
   "billing-field-bic": "Kod bilong BIC",
   "dueCardsViewChange-choice-me": "Mi",
-  "poker-result-votes": "Ol vot"
+  "poker-result-votes": "Ol vot",
+  "card-recurrence-interval": "Risetim yet awtomatik",
+  "card-recurrence-interval-none": "Pinis (i no risetim yet awtomatik)",
+  "card-recurrence-interval-daily": "Olgeta de",
+  "card-recurrence-interval-weekly": "Olgeta wik",
+  "card-recurrence-interval-monthly": "Olgeta mun"
 }

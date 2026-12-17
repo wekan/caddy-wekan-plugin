@@ -2437,5 +2437,10 @@
   "billing-field-iban": "IBAN-kontonormu",
   "billing-field-bic": "BIC-normu",
   "dueCardsViewChange-choice-me": "Uanga",
-  "poker-result-votes": "Taasinerit"
+  "poker-result-votes": "Taasinerit",
+  "card-recurrence-interval": "Naammattumik allanngortitsineq",
+  "card-recurrence-interval-none": "Qaangiutinneqarpoq (naammattumik allanngortinneqanngilaq)",
+  "card-recurrence-interval-daily": "Ullut tamaasa",
+  "card-recurrence-interval-weekly": "Sapaatit akunnerini tamaasa",
+  "card-recurrence-interval-monthly": "Qaammatit tamaasa"
 }

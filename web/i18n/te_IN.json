@@ -2335,5 +2335,10 @@
   "filter-date-range-invalid": "చెల్లుబాటు అయ్యే తేదీలను ఎంచుకోండి. ముగింపు తేదీ ప్రారంభ తేదీతో సమానంగా లేదా ఆ తర్వాత ఉండాలి.",
   "last-modified": "Last Modified",
   "roles": "Roles",
-  "vcs-issues": "Issues"
+  "vcs-issues": "Issues",
+  "card-recurrence-interval": "స్వయంచాలక రీసెట్",
+  "card-recurrence-interval-none": "ఆఫ్ (స్వయంచాలకంగా రీసెట్ కాదు)",
+  "card-recurrence-interval-daily": "రోజువారీ",
+  "card-recurrence-interval-weekly": "వారానికి",
+  "card-recurrence-interval-monthly": "నెలవారీ"
 }

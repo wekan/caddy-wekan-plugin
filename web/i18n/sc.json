@@ -2437,5 +2437,10 @@
   "billing-field-iban": "Contu IBAN",
   "billing-field-bic": "Còdighe BIC",
   "dueCardsViewChange-choice-me": "Deo",
-  "poker-result-votes": "Votos"
+  "poker-result-votes": "Votos",
+  "card-recurrence-interval": "Ripetitzione de sa carta",
+  "card-recurrence-interval-none": "Disativadu (non si ripetit a sa sola)",
+  "card-recurrence-interval-daily": "Dogna die",
+  "card-recurrence-interval-weekly": "Dogna chida",
+  "card-recurrence-interval-monthly": "Dogna mese"
 }

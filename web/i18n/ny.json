@@ -2437,5 +2437,10 @@
   "billing-field-iban": "Nambala ya akaunti ya IBAN",
   "billing-field-bic": "Khodi ya BIC",
   "dueCardsViewChange-choice-me": "Ine",
-  "poker-result-votes": "Mavoti"
+  "poker-result-votes": "Mavoti",
+  "card-recurrence-interval": "Kuyambiranso kwaokha",
+  "card-recurrence-interval-none": "Yazimitsidwa (siyambiranso yokha)",
+  "card-recurrence-interval-daily": "Tsiku ndi tsiku",
+  "card-recurrence-interval-weekly": "Sabata ndi sabata",
+  "card-recurrence-interval-monthly": "Mwezi ndi mwezi"
 }

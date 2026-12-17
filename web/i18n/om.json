@@ -2437,5 +2437,10 @@
   "billing-field-iban": "Lakkoofsa herregaa IBAN",
   "billing-field-bic": "Koodii BIC",
   "dueCardsViewChange-choice-me": "Ana",
-  "poker-result-votes": "Sagalee"
+  "poker-result-votes": "Sagalee",
+  "card-recurrence-interval": "Haaromsaa ofumaa",
+  "card-recurrence-interval-none": "Dhaame (ofiin hin haaromfamu)",
+  "card-recurrence-interval-daily": "Guyyuma guyyaa",
+  "card-recurrence-interval-weekly": "Torbanuma torbanii",
+  "card-recurrence-interval-monthly": "Jiʼuma jiʼaa"
 }

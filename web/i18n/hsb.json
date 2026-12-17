@@ -2437,5 +2437,10 @@
   "billing-field-iban": "IBAN-kontowe čisło",
   "billing-field-bic": "BIC-kod",
   "dueCardsViewChange-choice-me": "Ja",
-  "poker-result-votes": "Hłosy"
+  "poker-result-votes": "Hłosy",
+  "card-recurrence-interval": "Wospjetowanje karty",
+  "card-recurrence-interval-none": "Wupinjene (so awtomatisce njewospjetuje)",
+  "card-recurrence-interval-daily": "Wšědnje",
+  "card-recurrence-interval-weekly": "Kóždy tydźeń",
+  "card-recurrence-interval-monthly": "Kóždy měsac"
 }

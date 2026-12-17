@@ -2437,5 +2437,10 @@
   "billing-field-iban": "Uimhir IBAN",
   "billing-field-bic": "Cód BIC",
   "dueCardsViewChange-choice-me": "Mise",
-  "poker-result-votes": "Vótaí"
+  "poker-result-votes": "Vótaí",
+  "card-recurrence-interval": "Atarlú cárta",
+  "card-recurrence-interval-none": "As (ní atarlaíonn an cárta go huathoibríoch)",
+  "card-recurrence-interval-daily": "Laethúil",
+  "card-recurrence-interval-weekly": "Seachtainiúil",
+  "card-recurrence-interval-monthly": "Míosúil"
 }

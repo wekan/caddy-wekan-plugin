@@ -2437,5 +2437,10 @@
   "billing-field-iban": "Nimewo kont IBAN",
   "billing-field-bic": "Kòd BIC",
   "dueCardsViewChange-choice-me": "Mwen",
-  "poker-result-votes": "Vòt"
+  "poker-result-votes": "Vòt",
+  "card-recurrence-interval": "Repetisyon kat la",
+  "card-recurrence-interval-none": "Dezaktive (pa repete kat la otomatikman)",
+  "card-recurrence-interval-daily": "Chak jou",
+  "card-recurrence-interval-weekly": "Chak semèn",
+  "card-recurrence-interval-monthly": "Chak mwa"
 }

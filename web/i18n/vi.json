@@ -2437,5 +2437,10 @@
   "billing-field-iban": "Số tài khoản IBAN",
   "billing-field-bic": "Mã BIC",
   "dueCardsViewChange-choice-me": "Tôi",
-  "poker-result-votes": "Phiếu bầu"
+  "poker-result-votes": "Phiếu bầu",
+  "card-recurrence-interval": "Tự động đặt lại",
+  "card-recurrence-interval-none": "Tắt (không tự động đặt lại)",
+  "card-recurrence-interval-daily": "Hàng ngày",
+  "card-recurrence-interval-weekly": "Hàng tuần",
+  "card-recurrence-interval-monthly": "Hàng tháng"
 }

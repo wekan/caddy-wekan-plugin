@@ -2437,5 +2437,10 @@
   "billing-field-iban": "Račun IBAN",
   "billing-field-bic": "Koda BIC",
   "dueCardsViewChange-choice-me": "Jaz",
-  "poker-result-votes": "Glasovi"
+  "poker-result-votes": "Glasovi",
+  "card-recurrence-interval": "Samodejna ponastavitev",
+  "card-recurrence-interval-none": "Izklopljeno (ne ponastavi samodejno)",
+  "card-recurrence-interval-daily": "Dnevno",
+  "card-recurrence-interval-weekly": "Tedensko",
+  "card-recurrence-interval-monthly": "Mesečno"
 }

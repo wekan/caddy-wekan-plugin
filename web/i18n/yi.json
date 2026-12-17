@@ -2437,5 +2437,10 @@
   "billing-field-iban": "קאָנטע (IBAN)",
   "billing-field-bic": "BIC־קאָד",
   "dueCardsViewChange-choice-me": "מיר",
-  "poker-result-votes": "וואָטעס"
+  "poker-result-votes": "וואָטעס",
+  "card-recurrence-interval": "אויטאָמאַטישע רעסעט",
+  "card-recurrence-interval-none": "אויס (רעסעט נישט אויטאָמאַטיש)",
+  "card-recurrence-interval-daily": "טעגלעך",
+  "card-recurrence-interval-weekly": "וועכנטלעך",
+  "card-recurrence-interval-monthly": "חודשלעך"
 }

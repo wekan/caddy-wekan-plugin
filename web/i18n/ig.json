@@ -2437,5 +2437,10 @@
   "billing-field-iban": "Nọmba akaụntụ IBAN",
   "billing-field-bic": "Koodu BIC",
   "dueCardsViewChange-choice-me": "Mu",
-  "poker-result-votes": "votu"
+  "poker-result-votes": "votu",
+  "card-recurrence-interval": "Ntọgharị akpaka",
+  "card-recurrence-interval-none": "Kwụsịrị (a naghị atọgharị ya n'onwe ya)",
+  "card-recurrence-interval-daily": "Kwa ụbọchị",
+  "card-recurrence-interval-weekly": "Kwa izu",
+  "card-recurrence-interval-monthly": "Kwa ọnwa"
 }

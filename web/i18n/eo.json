@@ -2437,5 +2437,10 @@
   "billing-field-iban": "IBAN-kontonumero",
   "billing-field-bic": "BIC-kodo",
   "dueCardsViewChange-choice-me": "Yo",
-  "poker-result-votes": "Voĉoj"
+  "poker-result-votes": "Voĉoj",
+  "card-recurrence-interval": "Aŭtomata restarigo",
+  "card-recurrence-interval-none": "Malŝaltita (ne restariĝas aŭtomate)",
+  "card-recurrence-interval-daily": "Ĉiutage",
+  "card-recurrence-interval-weekly": "Ĉiusemajne",
+  "card-recurrence-interval-monthly": "Ĉiumonate"
 }

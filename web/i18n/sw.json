@@ -2437,5 +2437,10 @@
   "billing-field-iban": "Nambari ya akaunti (IBAN)",
   "billing-field-bic": "Msimbo wa BIC",
   "dueCardsViewChange-choice-me": "Mimi",
-  "poker-result-votes": "Kura"
+  "poker-result-votes": "Kura",
+  "card-recurrence-interval": "Kurejesha kiotomatiki",
+  "card-recurrence-interval-none": "Imezimwa (hairejeshwi kiotomatiki)",
+  "card-recurrence-interval-daily": "Kila siku",
+  "card-recurrence-interval-weekly": "Kila wiki",
+  "card-recurrence-interval-monthly": "Kila mwezi"
 }

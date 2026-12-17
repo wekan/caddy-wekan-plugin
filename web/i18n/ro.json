@@ -2437,5 +2437,10 @@
   "billing-field-iban": "Cont IBAN",
   "billing-field-bic": "Cod BIC",
   "dueCardsViewChange-choice-me": "Eu",
-  "poker-result-votes": "Voturi"
+  "poker-result-votes": "Voturi",
+  "card-recurrence-interval": "Resetare automată",
+  "card-recurrence-interval-none": "Dezactivat (nu se resetează automat)",
+  "card-recurrence-interval-daily": "Zilnic",
+  "card-recurrence-interval-weekly": "Săptămânal",
+  "card-recurrence-interval-monthly": "Lunar"
 }

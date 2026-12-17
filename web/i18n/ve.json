@@ -2437,5 +2437,10 @@
   "billing-field-iban": "Nomboro ya akhaunthu (IBAN)",
   "billing-field-bic": "Khoudu ya BIC",
   "dueCardsViewChange-choice-me": "Nṋe",
-  "poker-result-votes": "Dzivouthu"
+  "poker-result-votes": "Dzivouthu",
+  "card-recurrence-interval": "U dovha nga u ḓiitela",
+  "card-recurrence-interval-none": "Yo dzimiswa (a i dovholowi nga u ḓiitela)",
+  "card-recurrence-interval-daily": "Ḓuvha ḽiṅwe na ḽiṅwe",
+  "card-recurrence-interval-weekly": "Vhege iṅwe na iṅwe",
+  "card-recurrence-interval-monthly": "Ṅwedzi muṅwe na muṅwe"
 }

@@ -2437,5 +2437,10 @@
   "billing-field-iban": "Hejmara hesabê IBAN",
   "billing-field-bic": "Koda BIC",
   "dueCardsViewChange-choice-me": "Ez",
-  "poker-result-votes": "Deng"
+  "poker-result-votes": "Deng",
+  "card-recurrence-interval": "Nûavakirina bixweber",
+  "card-recurrence-interval-none": "Vemirandî (bixweber nayê nûavakirin)",
+  "card-recurrence-interval-daily": "Rojane",
+  "card-recurrence-interval-weekly": "Heftane",
+  "card-recurrence-interval-monthly": "Mehane"
 }

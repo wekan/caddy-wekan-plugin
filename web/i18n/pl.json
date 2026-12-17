@@ -2437,5 +2437,10 @@
   "billing-field-iban": "Numer rachunku IBAN",
   "billing-field-bic": "Kod BIC",
   "dueCardsViewChange-choice-me": "Moje",
-  "poker-result-votes": "Głosy"
+  "poker-result-votes": "Głosy",
+  "card-recurrence-interval": "Automatyczny reset",
+  "card-recurrence-interval-none": "Wyłączone (nie resetuje się automatycznie)",
+  "card-recurrence-interval-daily": "Codziennie",
+  "card-recurrence-interval-weekly": "Co tydzień",
+  "card-recurrence-interval-monthly": "Co miesiąc"
 }

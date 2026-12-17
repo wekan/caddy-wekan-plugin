@@ -2437,5 +2437,10 @@
   "billing-field-iban": "Счёт IBAN",
   "billing-field-bic": "Код BIC",
   "dueCardsViewChange-choice-me": "Мне",
-  "poker-result-votes": "Голоса"
+  "poker-result-votes": "Голоса",
+  "card-recurrence-interval": "Автоматический сброс",
+  "card-recurrence-interval-none": "Выключено (не сбрасывается автоматически)",
+  "card-recurrence-interval-daily": "Ежедневно",
+  "card-recurrence-interval-weekly": "Еженедельно",
+  "card-recurrence-interval-monthly": "Ежемесячно"
 }

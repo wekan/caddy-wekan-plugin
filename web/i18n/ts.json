@@ -2437,5 +2437,10 @@
   "billing-field-iban": "Nomboro ya akhawunti (IBAN)",
   "billing-field-bic": "Khodi ya BIC",
   "dueCardsViewChange-choice-me": "Mina",
-  "poker-result-votes": "Tivhoti"
+  "poker-result-votes": "Tivhoti",
+  "card-recurrence-interval": "Ku sungula nakambe hi ku tiendlela",
+  "card-recurrence-interval-none": "Yi tsemile (a yi sunguli nakambe hi ku tiendlela)",
+  "card-recurrence-interval-daily": "Siku na siku",
+  "card-recurrence-interval-weekly": "Vhiki na vhiki",
+  "card-recurrence-interval-monthly": "N'hweti na n'hweti"
 }

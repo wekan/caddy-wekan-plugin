@@ -2437,5 +2437,10 @@
   "billing-field-iban": "IBAN खाता",
   "billing-field-bic": "BIC कोड",
   "dueCardsViewChange-choice-me": "हम",
-  "poker-result-votes": "मत"
+  "poker-result-votes": "मत",
+  "card-recurrence-interval": "स्वचालित रीसेट",
+  "card-recurrence-interval-none": "बंद (अपने आप रीसेट ना होई)",
+  "card-recurrence-interval-daily": "रोज",
+  "card-recurrence-interval-weekly": "हर हफ्ता",
+  "card-recurrence-interval-monthly": "हर महीना"
 }

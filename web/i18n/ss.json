@@ -2437,5 +2437,10 @@
   "billing-field-iban": "I-akhawunti ye-IBAN",
   "billing-field-bic": "Ikhodi ye-BIC",
   "dueCardsViewChange-choice-me": "Mine",
-  "poker-result-votes": "Emavoti"
+  "poker-result-votes": "Emavoti",
+  "card-recurrence-interval": "Kubuyisela ngokutentakalelayo",
+  "card-recurrence-interval-none": "Kucishiwe (akubuyiseli ngokutentakalelayo)",
+  "card-recurrence-interval-daily": "Onke emalanga",
+  "card-recurrence-interval-weekly": "Onke emaviki",
+  "card-recurrence-interval-monthly": "Onke emavikhi"
 }

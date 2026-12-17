@@ -2437,5 +2437,10 @@
   "billing-field-iban": "Kal (IBAN)",
   "billing-field-bic": "Kod: BIC",
   "dueCardsViewChange-choice-me": "Ob",
-  "poker-result-votes": "Vöts"
+  "poker-result-votes": "Vöts",
+  "card-recurrence-interval": "Netikam otomatik",
+  "card-recurrence-interval-none": "Dabepafüükön (netikam no koedön otomatiko)",
+  "card-recurrence-interval-daily": "Deldelo",
+  "card-recurrence-interval-weekly": "Vigo",
+  "card-recurrence-interval-monthly": "Mulo"
 }

@@ -2437,5 +2437,10 @@
   "billing-field-iban": "Konti IBAN",
   "billing-field-bic": "Kode BIC",
   "dueCardsViewChange-choice-me": "Njye",
-  "poker-result-votes": "Amajwi"
+  "poker-result-votes": "Amajwi",
+  "card-recurrence-interval": "Gusubira kw'ikarita",
+  "card-recurrence-interval-none": "Bizimye (ntisubira mu buryo bwikora)",
+  "card-recurrence-interval-daily": "Buri munsi",
+  "card-recurrence-interval-weekly": "Buri cyumweru",
+  "card-recurrence-interval-monthly": "Buri kwezi"
 }

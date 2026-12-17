@@ -2437,5 +2437,10 @@
   "billing-field-iban": "IBAN иҫәбе",
   "billing-field-bic": "BIC коды",
   "dueCardsViewChange-choice-me": "Мин",
-  "poker-result-votes": "Тауыштар"
+  "poker-result-votes": "Тауыштар",
+  "card-recurrence-interval": "Автоматик ташлау",
+  "card-recurrence-interval-none": "Һүнгән (автоматик ташланмай)",
+  "card-recurrence-interval-daily": "Көн һайын",
+  "card-recurrence-interval-weekly": "Атна һайын",
+  "card-recurrence-interval-monthly": "Ай һайын"
 }

@@ -2437,5 +2437,10 @@
   "billing-field-iban": "IBAN hesabı",
   "billing-field-bic": "BIC kodu",
   "dueCardsViewChange-choice-me": "Mən",
-  "poker-result-votes": "Səslər"
+  "poker-result-votes": "Səslər",
+  "card-recurrence-interval": "Avtomatik sıfırlama",
+  "card-recurrence-interval-none": "Söndürülüb (avtomatik sıfırlanmır)",
+  "card-recurrence-interval-daily": "Gündəlik",
+  "card-recurrence-interval-weekly": "Həftəlik",
+  "card-recurrence-interval-monthly": "Aylıq"
 }

@@ -2437,5 +2437,10 @@
   "billing-field-iban": "Kontu (IBAN)",
   "billing-field-bic": "Kodu BIC",
   "dueCardsViewChange-choice-me": "Man",
-  "poker-result-votes": "Vote yi"
+  "poker-result-votes": "Vote yi",
+  "card-recurrence-interval": "Delloosi ci boppam",
+  "card-recurrence-interval-none": "Muñeel (du delloosi ci boppam)",
+  "card-recurrence-interval-daily": "Bés bu nekk",
+  "card-recurrence-interval-weekly": "Ayu-bes bu nekk",
+  "card-recurrence-interval-monthly": "Weer bu nekk"
 }

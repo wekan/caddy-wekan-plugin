@@ -2437,5 +2437,10 @@
   "billing-field-iban": "Akaundi IBAN",
   "billing-field-bic": "Kodhi BIC",
   "dueCardsViewChange-choice-me": "Ini",
-  "poker-result-votes": "Mavhoti"
+  "poker-result-votes": "Mavhoti",
+  "card-recurrence-interval": "Kudzoreredzwa kwega",
+  "card-recurrence-interval-none": "Yakadzimwa (haidzoreredzwe yega)",
+  "card-recurrence-interval-daily": "Zuva nezuva",
+  "card-recurrence-interval-weekly": "Vhiki nevhiki",
+  "card-recurrence-interval-monthly": "Mwedzi nemwedzi"
 }

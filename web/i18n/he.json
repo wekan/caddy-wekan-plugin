@@ -2437,5 +2437,10 @@
   "billing-field-iban": "מספר IBAN",
   "billing-field-bic": "קוד BIC",
   "dueCardsViewChange-choice-me": "אני",
-  "poker-result-votes": "הצבעות"
+  "poker-result-votes": "הצבעות",
+  "card-recurrence-interval": "איפוס אוטומטי",
+  "card-recurrence-interval-none": "כבוי (לא מתאפס אוטומטית)",
+  "card-recurrence-interval-daily": "יומי",
+  "card-recurrence-interval-weekly": "שבועי",
+  "card-recurrence-interval-monthly": "חודשי"
 }

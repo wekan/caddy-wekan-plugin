@@ -2437,5 +2437,10 @@
   "billing-field-iban": "IBAN-kontonummer",
   "billing-field-bic": "BIC-kode",
   "dueCardsViewChange-choice-me": "Meg",
-  "poker-result-votes": "Stemmer"
+  "poker-result-votes": "Stemmer",
+  "card-recurrence-interval": "Automatisk tilbakestilling",
+  "card-recurrence-interval-none": "Av (tilbakestilles ikke automatisk)",
+  "card-recurrence-interval-daily": "Daglig",
+  "card-recurrence-interval-weekly": "Ukentlig",
+  "card-recurrence-interval-monthly": "Månedlig"
 }

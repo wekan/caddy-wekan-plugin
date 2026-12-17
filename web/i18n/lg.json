@@ -2437,5 +2437,10 @@
   "billing-field-iban": "Ennamba ya IBAN",
   "billing-field-bic": "Koodi ya BIC",
   "dueCardsViewChange-choice-me": "Nze",
-  "poker-result-votes": "Obululu"
+  "poker-result-votes": "Obululu",
+  "card-recurrence-interval": "Okuzza obuggya kwokwokka",
+  "card-recurrence-interval-none": "Kizikize (tekizzibwawo buggya kwokwokka)",
+  "card-recurrence-interval-daily": "Buli lunaku",
+  "card-recurrence-interval-weekly": "Buli wiiki",
+  "card-recurrence-interval-monthly": "Buli mwezi"
 }

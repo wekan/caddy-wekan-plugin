@@ -2437,5 +2437,10 @@
   "billing-field-iban": "Konte IBAN",
   "billing-field-bic": "Kod BIC",
   "dueCardsViewChange-choice-me": "Kam",
-  "poker-result-votes": "Woote"
+  "poker-result-votes": "Woote",
+  "card-recurrence-interval": "Fuɗɗitagol jaajɗo",
+  "card-recurrence-interval-none": "Daaɗi (fuɗɗitagol jaajɗo alaa)",
+  "card-recurrence-interval-daily": "Ñande kala",
+  "card-recurrence-interval-weekly": "Yontere kala",
+  "card-recurrence-interval-monthly": "Lewru kala"
 }

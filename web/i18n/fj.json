@@ -2437,5 +2437,10 @@
   "billing-field-iban": "Naba ni akaude IBAN",
   "billing-field-bic": "Kodi BIC",
   "dueCardsViewChange-choice-me": "Au",
-  "poker-result-votes": "Digidigi"
+  "poker-result-votes": "Digidigi",
+  "card-recurrence-interval": "Vakawereleitaki vakaikaikai",
+  "card-recurrence-interval-none": "Bibi (ena sega ni vakawereleitaki vakaikaikai)",
+  "card-recurrence-interval-daily": "Veisiga",
+  "card-recurrence-interval-weekly": "Veimacawa",
+  "card-recurrence-interval-monthly": "Veivula"
 }

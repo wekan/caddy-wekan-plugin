@@ -2437,5 +2437,10 @@
   "billing-field-iban": "د IBAN حساب شمېره",
   "billing-field-bic": "د BIC کوډ",
   "dueCardsViewChange-choice-me": "زه",
-  "poker-result-votes": "رايې"
+  "poker-result-votes": "رايې",
+  "card-recurrence-interval": "خودکاره بيا تنظيم",
+  "card-recurrence-interval-none": "بند (پخپله بيا تنظيم نه کيږي)",
+  "card-recurrence-interval-daily": "ورځنی",
+  "card-recurrence-interval-weekly": "اونيز",
+  "card-recurrence-interval-monthly": "میاشتنی"
 }
