@@ -2374,5 +2374,7 @@
   "billing-penalty-interest": "えんたい りそく",
   "billing-reverse-charge": "リバースチャージ：しょうひぜいは こうにゅうしゃが しはらいます",
   "billing-method-swish": "Swish けっさい",
-  "billing-field-payee": "Swish ばんごう"
+  "billing-field-payee": "Swish ばんごう",
+  "billing-method-upi": "UPI けっさい",
+  "billing-field-vpa": "UPI アドレス"
 }

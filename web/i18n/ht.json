@@ -2458,5 +2458,7 @@
   "billing-penalty-interest": "Enterè pou reta",
   "billing-reverse-charge": "Chaj ranvèse: se achtè a ki peye TVA",
   "billing-method-swish": "Peman Swish",
-  "billing-field-payee": "Nimewo Swish"
+  "billing-field-payee": "Nimewo Swish",
+  "billing-method-upi": "Peman UPI",
+  "billing-field-vpa": "Adrès UPI"
 }

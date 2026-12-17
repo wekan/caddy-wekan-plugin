@@ -2374,5 +2374,7 @@
   "billing-penalty-interest": "Пеня",
   "billing-reverse-charge": "Зваротнае спагнанне: ПДВ плаціць пакупнік",
   "billing-method-swish": "Swish (Швецыя)",
-  "billing-field-payee": "Нумар Swish"
+  "billing-field-payee": "Нумар Swish",
+  "billing-method-upi": "UPI (Індыя)",
+  "billing-field-vpa": "Адрас UPI"
 }

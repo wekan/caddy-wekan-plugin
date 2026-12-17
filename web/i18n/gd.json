@@ -2458,5 +2458,7 @@
   "billing-penalty-interest": "Riadh peanais",
   "billing-reverse-charge": "Cosgais air ais: pàighidh an ceannaiche a' CLL",
   "billing-method-swish": "Pàigheadh Swish",
-  "billing-field-payee": "Àireamh Swish"
+  "billing-field-payee": "Àireamh Swish",
+  "billing-method-upi": "Pàigheadh UPI",
+  "billing-field-vpa": "Seòladh UPI"
 }

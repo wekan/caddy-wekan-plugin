@@ -2458,5 +2458,7 @@
   "billing-penalty-interest": "Asotwe mfɛntom",
   "billing-reverse-charge": "Ka a wɔsan de ma: ɔtɔfo na ɔtua VAT",
   "billing-method-swish": "Swish (Sweden)",
-  "billing-field-payee": "Swish nɔma"
+  "billing-field-payee": "Swish nɔma",
+  "billing-method-upi": "UPI (India)",
+  "billing-field-vpa": "UPI baabi"
 }

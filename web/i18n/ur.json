@@ -2458,5 +2458,7 @@
   "billing-penalty-interest": "تاخیری سود",
   "billing-reverse-charge": "ریورس چارج: ویلیو ایڈڈ ٹیکس خریدار ادا کرتا ہے",
   "billing-method-swish": "Swish سے ادائیگی",
-  "billing-field-payee": "Swish نمبر"
+  "billing-field-payee": "Swish نمبر",
+  "billing-method-upi": "UPI سے ادائیگی",
+  "billing-field-vpa": "UPI پتہ"
 }

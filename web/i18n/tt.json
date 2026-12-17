@@ -2458,5 +2458,7 @@
   "billing-penalty-interest": "Штраф процентлары",
   "billing-reverse-charge": "Кире салым: ӨБС сатып алучы түли",
   "billing-method-swish": "Swish белән түләү",
-  "billing-field-payee": "Swish номеры"
+  "billing-field-payee": "Swish номеры",
+  "billing-method-upi": "UPI белән түләү",
+  "billing-field-vpa": "UPI адресы"
 }

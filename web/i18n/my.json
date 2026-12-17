@@ -2458,5 +2458,7 @@
   "billing-penalty-interest": "ဒဏ်ကြေးအတိုး",
   "billing-reverse-charge": "ပြောင်းပြန်ကောက်ခံမှု: တန်ဖိုးမြင့်အခွန်ကို ဝယ်သူက ပေးဆောင်သည်",
   "billing-method-swish": "Swish (ဆွီဒင်ငွေပေးချေမှု)",
-  "billing-field-payee": "Swish နံပါတ်"
+  "billing-field-payee": "Swish နံပါတ်",
+  "billing-method-upi": "UPI (အိန္ဒိယငွေပေးချေမှု)",
+  "billing-field-vpa": "UPI လိပ်စာ"
 }

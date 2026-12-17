@@ -2458,5 +2458,7 @@
   "billing-penalty-interest": "Zamudne obresti",
   "billing-reverse-charge": "Obrnjena davčna obveznost: DDV plača kupec",
   "billing-method-swish": "Plačilo s Swish",
-  "billing-field-payee": "Številka Swish"
+  "billing-field-payee": "Številka Swish",
+  "billing-method-upi": "Plačilo z UPI",
+  "billing-field-vpa": "Naslov UPI"
 }

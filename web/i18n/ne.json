@@ -2458,5 +2458,7 @@
   "billing-penalty-interest": "हर्जाना ब्याज",
   "billing-reverse-charge": "रिभर्स चार्ज: मू.अ.कर खरिदकर्ताले तिर्छ",
   "billing-method-swish": "स्विश",
-  "billing-field-payee": "Swish नम्बर"
+  "billing-field-payee": "Swish नम्बर",
+  "billing-method-upi": "यूपीआई",
+  "billing-field-vpa": "UPI ठेगाना"
 }

@@ -2458,5 +2458,7 @@
   "billing-penalty-interest": "Ɓeydital leelannde",
   "billing-reverse-charge": "Ruttingol: TVA yoɓetee ko soodoowo",
   "billing-method-swish": "Yoɓgol Swish",
-  "billing-field-payee": "Limoore Swish"
+  "billing-field-payee": "Limoore Swish",
+  "billing-method-upi": "Yoɓgol UPI",
+  "billing-field-vpa": "Ñiiɓirde UPI"
 }

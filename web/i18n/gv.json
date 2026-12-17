@@ -2458,5 +2458,7 @@
   "billing-penalty-interest": "Ush kerraghey",
   "billing-reverse-charge": "Leagh cheumit: ta'n CBL eeckit liorish y chionnagheyder",
   "billing-method-swish": "Eeckey Swish",
-  "billing-field-payee": "Earroo Swish"
+  "billing-field-payee": "Earroo Swish",
+  "billing-method-upi": "Eeckey UPI",
+  "billing-field-vpa": "Enmys UPI"
 }

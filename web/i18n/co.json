@@ -2458,5 +2458,7 @@
   "billing-penalty-interest": "Interessi di mora",
   "billing-reverse-charge": "Inversione cuntabile: l'IVA hè pagata da u cumpratore",
   "billing-method-swish": "Pagamentu Swish",
-  "billing-field-payee": "Numeru Swish"
+  "billing-field-payee": "Numeru Swish",
+  "billing-method-upi": "Pagamentu UPI",
+  "billing-field-vpa": "Indirizzu UPI"
 }

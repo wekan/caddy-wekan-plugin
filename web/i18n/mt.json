@@ -2458,5 +2458,7 @@
   "billing-penalty-interest": "Imgħax tal-penali",
   "billing-reverse-charge": "Inverżjoni tal-ħlas: il-VAT titħallas mix-xerrej",
   "billing-method-swish": "Swish (ħlas Svediż)",
-  "billing-field-payee": "Numru Swish"
+  "billing-field-payee": "Numru Swish",
+  "billing-method-upi": "UPI (ħlas Indjan)",
+  "billing-field-vpa": "Indirizz UPI"
 }

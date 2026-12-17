@@ -2458,5 +2458,7 @@
   "billing-penalty-interest": "Forsinkelsesrente",
   "billing-reverse-charge": "Omvendt avgiftsplikt: mva. betales av kjøper",
   "billing-method-swish": "Swish (svensk betaling)",
-  "billing-field-payee": "Swish-nummer"
+  "billing-field-payee": "Swish-nummer",
+  "billing-method-upi": "UPI (indisk betaling)",
+  "billing-field-vpa": "UPI-adresse"
 }

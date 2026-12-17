@@ -2458,5 +2458,7 @@
   "billing-penalty-interest": "Tschains da retard",
   "billing-reverse-charge": "Procedura da reversiun: la TPV paja il cumprader",
   "billing-method-swish": "Pajament Swish",
-  "billing-field-payee": "Numer Swish"
+  "billing-field-payee": "Numer Swish",
+  "billing-method-upi": "Pajament UPI",
+  "billing-field-vpa": "Adressa UPI"
 }

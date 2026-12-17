@@ -2463,5 +2463,7 @@
   "billing-penalty-interest": "Késedelmi kamat",
   "billing-reverse-charge": "Fordított adózás: az áfát a vevő fizeti",
   "billing-method-swish": "Swish-fizetés",
-  "billing-field-payee": "Swish-szám"
+  "billing-field-payee": "Swish-szám",
+  "billing-method-upi": "UPI-fizetés",
+  "billing-field-vpa": "UPI-cím"
 }

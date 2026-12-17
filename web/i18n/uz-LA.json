@@ -2458,5 +2458,7 @@
   "billing-penalty-interest": "Penya",
   "billing-reverse-charge": "Teskari soliq: QQSni xaridor toʻlaydi",
   "billing-method-swish": "Swish bilan toʻlov",
-  "billing-field-payee": "Swish raqami"
+  "billing-field-payee": "Swish raqami",
+  "billing-method-upi": "UPI bilan toʻlov",
+  "billing-field-vpa": "UPI manzili"
 }

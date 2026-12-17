@@ -2458,5 +2458,7 @@
   "billing-penalty-interest": "Лихва за забава",
   "billing-reverse-charge": "Обратно начисляване: ДДС се плаща от купувача",
   "billing-method-swish": "Swish (Швеция)",
-  "billing-field-payee": "Swish номер"
+  "billing-field-payee": "Swish номер",
+  "billing-method-upi": "UPI (Индия)",
+  "billing-field-vpa": "UPI адрес"
 }

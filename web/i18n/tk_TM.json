@@ -2458,5 +2458,7 @@
   "billing-penalty-interest": "Jerime göterimi",
   "billing-reverse-charge": "Ters salgyt: GBS-ni alyjy tölär",
   "billing-method-swish": "Swish bilen töleg",
-  "billing-field-payee": "Swish belgisi"
+  "billing-field-payee": "Swish belgisi",
+  "billing-method-upi": "UPI bilen töleg",
+  "billing-field-vpa": "UPI salgysy"
 }

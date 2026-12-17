@@ -2458,5 +2458,7 @@
   "billing-penalty-interest": "दंड व्याज",
   "billing-reverse-charge": "रिव्हर्स चार्ज: व्हॅट खरेदीदार भरतो",
   "billing-method-swish": "स्विश",
-  "billing-field-payee": "Swish क्रमांक"
+  "billing-field-payee": "Swish क्रमांक",
+  "billing-method-upi": "यूपीआय",
+  "billing-field-vpa": "UPI पत्ता"
 }

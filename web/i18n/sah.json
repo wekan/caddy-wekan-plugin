@@ -2458,5 +2458,7 @@
   "billing-penalty-interest": "Хойутааһын ыстараафа",
   "billing-reverse-charge": "Төттөрү ааҕыы: НДС-ы атыылаһааччы төлүүр",
   "billing-method-swish": "Swish төлөбүр",
-  "billing-field-payee": "Swish нүөмэрэ"
+  "billing-field-payee": "Swish нүөмэрэ",
+  "billing-method-upi": "UPI төлөбүр",
+  "billing-field-vpa": "UPI аадырыһа"
 }

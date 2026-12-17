@@ -2458,5 +2458,7 @@
   "billing-penalty-interest": "Morarente",
   "billing-reverse-charge": "Omvendt betalingspligt: moms betales af køberen",
   "billing-method-swish": "Swish-betaling",
-  "billing-field-payee": "Swish-nummer"
+  "billing-field-payee": "Swish-nummer",
+  "billing-method-upi": "UPI-betaling",
+  "billing-field-vpa": "UPI-adresse"
 }

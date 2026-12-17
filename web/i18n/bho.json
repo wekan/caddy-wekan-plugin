@@ -2458,5 +2458,7 @@
   "billing-penalty-interest": "देरी पर जुर्माना ब्याज",
   "billing-reverse-charge": "रिवर्स चार्ज: वैट खरीदार भरेला",
   "billing-method-swish": "Swish (स्वीडन)",
-  "billing-field-payee": "Swish नंबर"
+  "billing-field-payee": "Swish नंबर",
+  "billing-method-upi": "यूपीआई",
+  "billing-field-vpa": "UPI पता"
 }

@@ -2458,5 +2458,7 @@
   "billing-penalty-interest": "Nedadivid",
   "billing-reverse-charge": "Pel geik: trip läükumavöla pepelon fa remel",
   "billing-method-swish": "Pelön me Swish",
-  "billing-field-payee": "Num Swish"
+  "billing-field-payee": "Num Swish",
+  "billing-method-upi": "Pelön me UPI",
+  "billing-field-vpa": "Ladet UPI"
 }

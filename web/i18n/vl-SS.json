@@ -2458,5 +2458,7 @@
   "billing-penalty-interest": "Nalatigheidsintrest",
   "billing-reverse-charge": "Verlegging van heffing: btw te voldoen door de koper",
   "billing-method-swish": "Betalen met Swish",
-  "billing-field-payee": "Swish-nummer"
+  "billing-field-payee": "Swish-nummer",
+  "billing-method-upi": "Betalen met UPI",
+  "billing-field-vpa": "UPI-adres"
 }

@@ -38,6 +38,11 @@
         a(href="{{.PayPal}}", rel="noopener noreferrer") {{t $.L "billing-method-paypal"}}
       if .PayPalImage
         img.shop-payment-qr(src="{{.PayPalImage}}", alt="{{t $.L `billing-method-paypal`}}")
+    if .UPI
+      p
+        a(href="{{.UPI}}", rel="noopener noreferrer") {{t $.L "billing-method-upi"}}
+      if .UPIImage
+        img.shop-payment-qr(src="{{.UPIImage}}", alt="{{t $.L `billing-method-upi`}}")
     if .SwishImage
       img.shop-payment-qr(src="{{.SwishImage}}", alt="{{t $.L `billing-method-swish`}}")
     each method in .Instructions

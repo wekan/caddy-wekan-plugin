@@ -2458,5 +2458,7 @@
   "billing-penalty-interest": "Xuros de mora",
   "billing-reverse-charge": "Investimento do suxeito pasivo: o IVE págao o comprador",
   "billing-method-swish": "Pagamento con Swish",
-  "billing-field-payee": "Número de Swish"
+  "billing-field-payee": "Número de Swish",
+  "billing-method-upi": "Pagamento con UPI",
+  "billing-field-vpa": "Enderezo UPI"
 }

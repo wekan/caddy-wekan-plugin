@@ -2458,5 +2458,7 @@
   "billing-penalty-interest": "Затезна камата",
   "billing-reverse-charge": "Обрнуто обрачунавање: ПДВ плаћа купац",
   "billing-method-swish": "Плаћање Swish-ом",
-  "billing-field-payee": "Swish број"
+  "billing-field-payee": "Swish број",
+  "billing-method-upi": "Плаћање UPI-јем",
+  "billing-field-vpa": "UPI адреса"
 }

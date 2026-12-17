@@ -2458,5 +2458,7 @@
   "billing-penalty-interest": "Èlé ìjìyà",
   "billing-reverse-charge": "Ìsanwó-padà: olùrà ni yóò san VAT",
   "billing-method-swish": "Sanwó pẹ̀lú Swish",
-  "billing-field-payee": "Nọmba Swish"
+  "billing-field-payee": "Nọmba Swish",
+  "billing-method-upi": "Sanwó pẹ̀lú UPI",
+  "billing-field-vpa": "Àdírẹ́sì UPI"
 }

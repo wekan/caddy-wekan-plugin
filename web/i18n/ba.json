@@ -2458,5 +2458,7 @@
   "billing-penalty-interest": "Штраф проценты",
   "billing-reverse-charge": "Кире һалым: НДС-ты һатып алыусы түләй",
   "billing-method-swish": "Swish (Швеция)",
-  "billing-field-payee": "Swish номеры"
+  "billing-field-payee": "Swish номеры",
+  "billing-method-upi": "UPI (Һиндостан)",
+  "billing-field-vpa": "UPI адресы"
 }

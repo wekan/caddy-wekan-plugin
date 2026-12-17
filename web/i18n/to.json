@@ -2458,5 +2458,7 @@
   "billing-penalty-interest": "Tupu tautea",
   "billing-reverse-charge": "Totongi fakafoki: ʻoku totongi ʻe he tokotaha fakatau ʻa e VAT",
   "billing-method-swish": "Totongi ʻaki ʻa e Swish",
-  "billing-field-payee": "Fika Swish"
+  "billing-field-payee": "Fika Swish",
+  "billing-method-upi": "Totongi ʻaki ʻa e UPI",
+  "billing-field-vpa": "Tuʻasila UPI"
 }

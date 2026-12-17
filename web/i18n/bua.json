@@ -2458,5 +2458,7 @@
   "billing-penalty-interest": "Торгуулиин хүү",
   "billing-reverse-charge": "Урбуу татабари: НДС-ые худалдан абагша түлэнэ",
   "billing-method-swish": "Swish (Швеци)",
-  "billing-field-payee": "Swish дугаар"
+  "billing-field-payee": "Swish дугаар",
+  "billing-method-upi": "UPI (Энэдхэг)",
+  "billing-field-vpa": "UPI хаяг"
 }

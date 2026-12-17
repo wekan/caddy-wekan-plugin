@@ -2458,5 +2458,7 @@
   "billing-penalty-interest": "Ilavo ni saumi bera",
   "billing-reverse-charge": "Vakalesui: na VAT e saumi ena dauvoli",
   "billing-method-swish": "Saumi ena Swish",
-  "billing-field-payee": "Naba ni Swish"
+  "billing-field-payee": "Naba ni Swish",
+  "billing-method-upi": "Saumi ena UPI",
+  "billing-field-vpa": "Tikotiko ni UPI"
 }

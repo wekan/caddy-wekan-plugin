@@ -2458,5 +2458,7 @@
   "billing-penalty-interest": "Delspinigiai",
   "billing-reverse-charge": "Atvirkštinis apmokestinimas: PVM moka pirkėjas",
   "billing-method-swish": "Swish (Švedijos mokėjimas)",
-  "billing-field-payee": "Swish numeris"
+  "billing-field-payee": "Swish numeris",
+  "billing-method-upi": "UPI (Indijos mokėjimas)",
+  "billing-field-vpa": "UPI adresas"
 }

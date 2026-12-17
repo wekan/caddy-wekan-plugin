@@ -2461,5 +2461,7 @@
   "billing-penalty-interest": "paS jIp Huch",
   "billing-reverse-charge": "DIl yIghoSHa': wo' Huch DIl je'wI'",
   "billing-method-swish": "Swish DIl",
-  "billing-field-payee": "Swish mI'"
+  "billing-field-payee": "Swish mI'",
+  "billing-method-upi": "UPI DIl",
+  "billing-field-vpa": "UPI Daq"
 }

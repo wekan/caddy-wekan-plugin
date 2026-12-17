@@ -2458,5 +2458,7 @@
   "billing-penalty-interest": "தாமத வட்டி",
   "billing-reverse-charge": "தலைகீழ் கட்டணம்: VAT-ஐ வாங்குபவர் செலுத்துவார்",
   "billing-method-swish": "Swish கட்டணம்",
-  "billing-field-payee": "Swish எண்"
+  "billing-field-payee": "Swish எண்",
+  "billing-method-upi": "UPI கட்டணம்",
+  "billing-field-vpa": "UPI முகவரி"
 }

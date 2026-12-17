@@ -2458,5 +2458,7 @@
   "billing-penalty-interest": "فائدة التأخير",
   "billing-reverse-charge": "الاحتساب العكسي: يدفع المشتري ضريبة القيمة المضافة",
   "billing-method-swish": "Swish (السويد)",
-  "billing-field-payee": "رقم Swish"
+  "billing-field-payee": "رقم Swish",
+  "billing-method-upi": "UPI (الهند)",
+  "billing-field-vpa": "عنوان UPI"
 }

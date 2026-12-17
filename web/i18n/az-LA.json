@@ -2458,5 +2458,7 @@
   "billing-penalty-interest": "Cərimə faizi",
   "billing-reverse-charge": "Əks vergiqoyma: ƏDV-ni alıcı ödəyir",
   "billing-method-swish": "Swish (İsveç)",
-  "billing-field-payee": "Swish nömrəsi"
+  "billing-field-payee": "Swish nömrəsi",
+  "billing-method-upi": "UPI (Hindistan)",
+  "billing-field-vpa": "UPI ünvanı"
 }

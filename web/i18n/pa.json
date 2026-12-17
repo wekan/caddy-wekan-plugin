@@ -2458,5 +2458,7 @@
   "billing-penalty-interest": "ਜੁਰਮਾਨਾ ਵਿਆਜ",
   "billing-reverse-charge": "ਰਿਵਰਸ ਚਾਰਜ: ਵੈਟ ਖਰੀਦਦਾਰ ਅਦਾ ਕਰਦਾ ਹੈ",
   "billing-method-swish": "ਸਵਿਸ਼",
-  "billing-field-payee": "Swish ਨੰਬਰ"
+  "billing-field-payee": "Swish ਨੰਬਰ",
+  "billing-method-upi": "ਯੂਪੀਆਈ",
+  "billing-field-vpa": "UPI ਪਤਾ"
 }

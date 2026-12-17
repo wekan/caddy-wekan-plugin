@@ -2458,5 +2458,7 @@
   "billing-penalty-interest": "Ukupanee hoʻopaʻi",
   "billing-reverse-charge": "Hoʻohuli uku: na ka mea kūʻai e uku i ka ʻauhau VAT",
   "billing-method-swish": "Uku Swish",
-  "billing-field-payee": "Helu Swish"
+  "billing-field-payee": "Helu Swish",
+  "billing-method-upi": "Uku UPI",
+  "billing-field-vpa": "Wahi UPI"
 }

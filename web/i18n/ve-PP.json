@@ -2458,5 +2458,7 @@
   "billing-penalty-interest": "Štrafprocentad",
   "billing-reverse-charge": "Kääntäd nalog: arvon kazvandan nalogan maksab ostai",
   "billing-method-swish": "Maks Swishal",
-  "billing-field-payee": "Swish-nomer"
+  "billing-field-payee": "Swish-nomer",
+  "billing-method-upi": "Maks UPI:l",
+  "billing-field-vpa": "UPI-adres"
 }

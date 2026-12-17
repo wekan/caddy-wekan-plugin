@@ -2458,5 +2458,7 @@
   "billing-penalty-interest": "Vertragingsrente",
   "billing-reverse-charge": "Btw verlegd: de btw wordt door de koper betaald",
   "billing-method-swish": "Swish (Zweedse betaling)",
-  "billing-field-payee": "Swish-nummer"
+  "billing-field-payee": "Swish-nummer",
+  "billing-method-upi": "UPI (Indiase betaling)",
+  "billing-field-vpa": "UPI-adres"
 }

@@ -2458,5 +2458,7 @@
   "billing-penalty-interest": "جریمه تأخیر",
   "billing-reverse-charge": "معکوس‌سازی مالیات: مالیات بر ارزش افزوده را خریدار می‌پردازد",
   "billing-method-swish": "پرداخت با Swish",
-  "billing-field-payee": "شماره Swish"
+  "billing-field-payee": "شماره Swish",
+  "billing-method-upi": "پرداخت با UPI",
+  "billing-field-vpa": "نشانی UPI"
 }

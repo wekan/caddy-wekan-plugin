@@ -2459,5 +2459,7 @@
   "billing-penalty-interest": "Pénalités de retard",
   "billing-reverse-charge": "Autoliquidation : la TVA est due par l'acheteur",
   "billing-method-swish": "Paiement Swish",
-  "billing-field-payee": "Numéro Swish"
+  "billing-field-payee": "Numéro Swish",
+  "billing-method-upi": "Paiement UPI",
+  "billing-field-vpa": "Adresse UPI"
 }

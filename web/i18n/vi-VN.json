@@ -2458,5 +2458,7 @@
   "billing-penalty-interest": "Lãi chậm trả",
   "billing-reverse-charge": "Tự tính thuế ngược: người mua nộp thuế GTGT",
   "billing-method-swish": "Thanh toán bằng Swish",
-  "billing-field-payee": "Số Swish"
+  "billing-field-payee": "Số Swish",
+  "billing-method-upi": "Thanh toán bằng UPI",
+  "billing-field-vpa": "Địa chỉ UPI"
 }

@@ -2458,5 +2458,7 @@
   "billing-penalty-interest": "Zana-bola sazy",
   "billing-reverse-charge": "Famerenana hetra: ny mpividy no mandoa ny TVA",
   "billing-method-swish": "Swish (fandoavana soedoà)",
-  "billing-field-payee": "Laharana Swish"
+  "billing-field-payee": "Laharana Swish",
+  "billing-method-upi": "UPI (fandoavana indiana)",
+  "billing-field-vpa": "Adiresy UPI"
 }

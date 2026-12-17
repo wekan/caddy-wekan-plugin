@@ -2458,5 +2458,7 @@
   "billing-penalty-interest": "Òdsetczi za zwłokã",
   "billing-reverse-charge": "Òdwrotné òbcążenié: VAT płacy kùpc",
   "billing-method-swish": "Płacënk Swish",
-  "billing-field-payee": "Numer Swish"
+  "billing-field-payee": "Numer Swish",
+  "billing-method-upi": "Płacënk UPI",
+  "billing-field-vpa": "Adresa UPI"
 }

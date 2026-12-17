@@ -2458,5 +2458,7 @@
   "billing-penalty-interest": "Фоизи ҷарима",
   "billing-reverse-charge": "Андозбандии баръакс: ААИ-ро харидор месупорад",
   "billing-method-swish": "Пардохт бо Swish",
-  "billing-field-payee": "Рақами Swish"
+  "billing-field-payee": "Рақами Swish",
+  "billing-method-upi": "Пардохт бо UPI",
+  "billing-field-vpa": "Суроғаи UPI"
 }

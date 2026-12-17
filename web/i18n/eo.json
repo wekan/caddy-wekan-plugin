@@ -2458,5 +2458,7 @@
   "billing-penalty-interest": "Prokrasta interezo",
   "billing-reverse-charge": "Inversa imposto: la aĉetanto pagas la AVI",
   "billing-method-swish": "Swish-pago",
-  "billing-field-payee": "Swish-numero"
+  "billing-field-payee": "Swish-numero",
+  "billing-method-upi": "UPI-pago",
+  "billing-field-vpa": "UPI-adreso"
 }

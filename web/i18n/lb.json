@@ -2458,5 +2458,7 @@
   "billing-penalty-interest": "Verzugszënsen",
   "billing-reverse-charge": "Reverse Charge: d'TVA gëtt vum Keefer bezuelt",
   "billing-method-swish": "Swish (schwedesch Bezuelung)",
-  "billing-field-payee": "Swish-Nummer"
+  "billing-field-payee": "Swish-Nummer",
+  "billing-method-upi": "UPI (indesch Bezuelung)",
+  "billing-field-vpa": "UPI-Adress"
 }

@@ -2458,5 +2458,7 @@
   "billing-penalty-interest": "Fertragingsrinte",
   "billing-reverse-charge": "Ferliede heffing: de btw wurdt betelle troch de keaper",
   "billing-method-swish": "Swish-betelling",
-  "billing-field-payee": "Swish-nûmer"
+  "billing-field-payee": "Swish-nûmer",
+  "billing-method-upi": "UPI-betelling",
+  "billing-field-vpa": "UPI-adres"
 }

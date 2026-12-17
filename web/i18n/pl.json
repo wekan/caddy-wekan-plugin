@@ -2458,5 +2458,7 @@
   "billing-penalty-interest": "Odsetki za zwłokę",
   "billing-reverse-charge": "Odwrotne obciążenie: VAT płaci nabywca",
   "billing-method-swish": "Swish (płatność szwedzka)",
-  "billing-field-payee": "Numer Swish"
+  "billing-field-payee": "Numer Swish",
+  "billing-method-upi": "UPI (płatność indyjska)",
+  "billing-field-vpa": "Adres UPI"
 }

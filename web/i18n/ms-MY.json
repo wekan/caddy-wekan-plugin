@@ -2458,5 +2458,7 @@
   "billing-penalty-interest": "Faedah lewat bayar",
   "billing-reverse-charge": "Caj balikan: cukai nilai tambah dibayar oleh pembeli",
   "billing-method-swish": "Swish (pembayaran Sweden)",
-  "billing-field-payee": "Nombor Swish"
+  "billing-field-payee": "Nombor Swish",
+  "billing-method-upi": "UPI (pembayaran India)",
+  "billing-field-vpa": "Alamat UPI"
 }

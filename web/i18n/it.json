@@ -2458,5 +2458,7 @@
   "billing-penalty-interest": "Interessi di mora",
   "billing-reverse-charge": "Inversione contabile: l'IVA è a carico dell'acquirente",
   "billing-method-swish": "Pagamento Swish",
-  "billing-field-payee": "Numero Swish"
+  "billing-field-payee": "Numero Swish",
+  "billing-method-upi": "Pagamento UPI",
+  "billing-field-vpa": "Indirizzo UPI"
 }

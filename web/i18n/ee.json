@@ -2458,5 +2458,7 @@
   "billing-penalty-interest": "Tɔtrɔ ƒe dzidzime fe",
   "billing-reverse-charge": "Fe trɔtrɔ: nuƒlela xea VAT adzɔ",
   "billing-method-swish": "Swish fexexe",
-  "billing-field-payee": "Swish xexlẽdzesi"
+  "billing-field-payee": "Swish xexlẽdzesi",
+  "billing-method-upi": "UPI fexexe",
+  "billing-field-vpa": "UPI adrɛs"
 }

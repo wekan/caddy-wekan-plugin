@@ -2466,5 +2466,7 @@
   "billing-penalty-interest": "Penalty interest",
   "billing-reverse-charge": "Reverse charge: VAT is paid by the buyer",
   "billing-method-swish": "Swish",
-  "billing-field-payee": "Swish number"
+  "billing-field-payee": "Swish number",
+  "billing-method-upi": "UPI",
+  "billing-field-vpa": "UPI address"
 }

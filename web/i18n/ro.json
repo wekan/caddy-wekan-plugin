@@ -2458,5 +2458,7 @@
   "billing-penalty-interest": "Penalități de întârziere",
   "billing-reverse-charge": "Taxare inversă: TVA-ul este plătit de cumpărător",
   "billing-method-swish": "Plată Swish",
-  "billing-field-payee": "Număr Swish"
+  "billing-field-payee": "Număr Swish",
+  "billing-method-upi": "Plată UPI",
+  "billing-field-vpa": "Adresă UPI"
 }

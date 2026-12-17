@@ -2458,5 +2458,7 @@
   "billing-penalty-interest": "ወለድ ቅጽዐት",
   "billing-reverse-charge": "ክፍሊት ግልባጥ፡ ግብር ዋጋ ለለሸቅ ልከፍሎ",
   "billing-method-swish": "ክፍሊት ብ Swish",
-  "billing-field-payee": "ቁጽር Swish"
+  "billing-field-payee": "ቁጽር Swish",
+  "billing-method-upi": "ክፍሊት ብ UPI",
+  "billing-field-vpa": "አድራሻ UPI"
 }

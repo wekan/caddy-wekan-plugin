@@ -2458,5 +2458,7 @@
   "billing-penalty-interest": "Ntiressi di mora",
   "billing-reverse-charge": "Nvirsioni cuntàbbili: l'IVA la paga l'accattaturi",
   "billing-method-swish": "Pagamentu Swish",
-  "billing-field-payee": "Nùmmuru Swish"
+  "billing-field-payee": "Nùmmuru Swish",
+  "billing-method-upi": "Pagamentu UPI",
+  "billing-field-vpa": "Nnirizzu UPI"
 }

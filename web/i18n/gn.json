@@ -2458,5 +2458,7 @@
   "billing-penalty-interest": "Ñembohepy ñembohasa rehe",
   "billing-reverse-charge": "Jevyjey: IVA ohepyme'ẽ ojoguáva",
   "billing-method-swish": "Jehepyme'ẽ Swish-pe",
-  "billing-field-payee": "Swish papapy"
+  "billing-field-payee": "Swish papapy",
+  "billing-method-upi": "Jehepyme'ẽ UPI-pe",
+  "billing-field-vpa": "UPI rendaguapy"
 }

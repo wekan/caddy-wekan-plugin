@@ -2458,5 +2458,7 @@
   "billing-penalty-interest": "ᑭᖑᕙᕐᓂᕐᒧᑦ ᐃᓚᓯᒃᑲᓐᓂᕈᑎ",
   "billing-reverse-charge": "ᐊᑭᓕᖅᓱᐃᓂᖅ ᐅᑎᖅᑎᑦᑕᐅᔪᖅ: VAT ᐊᑭᓕᐅᑎᒋᔭᐅᔪᖅ ᓂᐅᕕᖅᑎᒧᑦ",
   "billing-method-swish": "Swish ᐊᑭᓕᐅᕐᓂᖅ",
-  "billing-field-payee": "Swish ᓈᓴᐅᑎ"
+  "billing-field-payee": "Swish ᓈᓴᐅᑎ",
+  "billing-method-upi": "UPI ᐊᑭᓕᐅᕐᓂᖅ",
+  "billing-field-vpa": "UPI ᑐᑭᓕᐊ"
 }

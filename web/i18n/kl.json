@@ -2458,5 +2458,7 @@
   "billing-penalty-interest": "Kinguaattoornermut erniaq",
   "billing-reverse-charge": "Akitsuutip pisisumit akilernera: MOMS pisisumit akilerneqarpoq",
   "billing-method-swish": "Swish-imik akiliineq",
-  "billing-field-payee": "Swish-normu"
+  "billing-field-payee": "Swish-normu",
+  "billing-method-upi": "UPI-mik akiliineq",
+  "billing-field-vpa": "UPI-najugaq"
 }

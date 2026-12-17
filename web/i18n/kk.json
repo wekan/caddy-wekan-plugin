@@ -2458,5 +2458,7 @@
   "billing-penalty-interest": "Өсімпұл",
   "billing-reverse-charge": "Кері салық салу: ҚҚС-ты сатып алушы төлейді",
   "billing-method-swish": "Swish төлемі",
-  "billing-field-payee": "Swish нөмірі"
+  "billing-field-payee": "Swish нөмірі",
+  "billing-method-upi": "UPI төлемі",
+  "billing-field-vpa": "UPI мекенжайы"
 }

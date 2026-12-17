@@ -2458,5 +2458,7 @@
   "billing-penalty-interest": "Intres blong panis",
   "billing-reverse-charge": "Tanem jaj: man we i pem i pem VAT",
   "billing-method-swish": "Swish (Swiden)",
-  "billing-field-payee": "Swish namba"
+  "billing-field-payee": "Swish namba",
+  "billing-method-upi": "UPI (India)",
+  "billing-field-vpa": "UPI adres"
 }

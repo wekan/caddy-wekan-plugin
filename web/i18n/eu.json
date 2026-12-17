@@ -2458,5 +2458,7 @@
   "billing-penalty-interest": "Berandutze-interesa",
   "billing-reverse-charge": "Subjektu pasiboaren inbertsioa: BEZa erosleak ordaintzen du",
   "billing-method-swish": "Swish bidezko ordainketa",
-  "billing-field-payee": "Swish zenbakia"
+  "billing-field-payee": "Swish zenbakia",
+  "billing-method-upi": "UPI bidezko ordainketa",
+  "billing-field-vpa": "UPI helbidea"
 }

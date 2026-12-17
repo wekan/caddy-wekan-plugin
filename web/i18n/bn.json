@@ -2458,5 +2458,7 @@
   "billing-penalty-interest": "বিলম্বজনিত জরিমানা সুদ",
   "billing-reverse-charge": "রিভার্স চার্জ: ভ্যাট ক্রেতা পরিশোধ করেন",
   "billing-method-swish": "Swish (সুইডেন)",
-  "billing-field-payee": "Swish নম্বর"
+  "billing-field-payee": "Swish নম্বর",
+  "billing-method-upi": "ইউপিআই",
+  "billing-field-vpa": "UPI ঠিকানা"
 }

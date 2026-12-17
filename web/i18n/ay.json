@@ -2458,5 +2458,7 @@
   "billing-penalty-interest": "Qhipt'at multa interés",
   "billing-reverse-charge": "Kutt'ayat cargo: IVA ukax alirin payllatawa",
   "billing-method-swish": "Swish (Suecia)",
-  "billing-field-payee": "Swish jakhu"
+  "billing-field-payee": "Swish jakhu",
+  "billing-method-upi": "UPI (India)",
+  "billing-field-vpa": "UPI utjawi"
 }

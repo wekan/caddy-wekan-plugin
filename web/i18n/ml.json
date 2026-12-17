@@ -2458,5 +2458,7 @@
   "billing-penalty-interest": "പിഴപ്പലിശ",
   "billing-reverse-charge": "റിവേഴ്സ് ചാർജ്: വാറ്റ് വാങ്ങുന്നയാൾ അടയ്ക്കുന്നു",
   "billing-method-swish": "സ്വിഷ്",
-  "billing-field-payee": "Swish നമ്പർ"
+  "billing-field-payee": "Swish നമ്പർ",
+  "billing-method-upi": "യുപിഐ",
+  "billing-field-vpa": "UPI വിലാസം"
 }

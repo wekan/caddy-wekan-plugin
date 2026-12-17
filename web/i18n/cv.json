@@ -2458,5 +2458,7 @@
   "billing-penalty-interest": "Пени",
   "billing-reverse-charge": "Каялла хурав: НДС-а туянакан тӳлет",
   "billing-method-swish": "Swish тӳлевӗ",
-  "billing-field-payee": "Swish номерӗ"
+  "billing-field-payee": "Swish номерӗ",
+  "billing-method-upi": "UPI тӳлевӗ",
+  "billing-field-vpa": "UPI адресӗ"
 }

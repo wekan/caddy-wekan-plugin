@@ -2458,5 +2458,7 @@
   "billing-penalty-interest": "Dröjsmålsränta",
   "billing-reverse-charge": "Omvänd skattskyldighet: momsen betalas av köparen",
   "billing-method-swish": "Swish-betalning",
-  "billing-field-payee": "Swish-nummer"
+  "billing-field-payee": "Swish-nummer",
+  "billing-method-upi": "UPI-betalning",
+  "billing-field-vpa": "UPI-adress"
 }

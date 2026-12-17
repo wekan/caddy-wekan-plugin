@@ -2458,5 +2458,7 @@
   "billing-penalty-interest": "Interes di atraso",
   "billing-reverse-charge": "Kobro invertí: e IVA ta wòrdu pagá dor di e kumpradó",
   "billing-method-swish": "Swish (pago sueko)",
-  "billing-field-payee": "Número di Swish"
+  "billing-field-payee": "Número di Swish",
+  "billing-method-upi": "UPI (pago indio)",
+  "billing-field-vpa": "Adrès di UPI"
 }

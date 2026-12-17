@@ -2458,5 +2458,7 @@
   "billing-penalty-interest": "Juros de mora",
   "billing-reverse-charge": "Inversão do sujeito passivo: o imposto (IVA) é pago pelo comprador",
   "billing-method-swish": "Pagamento Swish",
-  "billing-field-payee": "Número Swish"
+  "billing-field-payee": "Número Swish",
+  "billing-method-upi": "Pagamento UPI",
+  "billing-field-vpa": "Endereço UPI"
 }

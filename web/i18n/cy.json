@@ -2458,5 +2458,7 @@
   "billing-penalty-interest": "Llog cosb",
   "billing-reverse-charge": "Tâl gwrthdro: y prynwr sy'n talu TAW",
   "billing-method-swish": "Taliad Swish",
-  "billing-field-payee": "Rhif Swish"
+  "billing-field-payee": "Rhif Swish",
+  "billing-method-upi": "Taliad UPI",
+  "billing-field-vpa": "Cyfeiriad UPI"
 }

@@ -2357,5 +2357,7 @@
   "billing-penalty-interest": "జరిమానా వడ్డీ",
   "billing-reverse-charge": "రివర్స్ ఛార్జ్: VAT ను కొనుగోలుదారు చెల్లిస్తారు",
   "billing-method-swish": "Swish చెల్లింపు",
-  "billing-field-payee": "Swish సంఖ్య"
+  "billing-field-payee": "Swish సంఖ్య",
+  "billing-method-upi": "UPI చెల్లింపు",
+  "billing-field-vpa": "UPI చిరునామా"
 }

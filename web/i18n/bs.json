@@ -2458,5 +2458,7 @@
   "billing-penalty-interest": "Zatezna kamata",
   "billing-reverse-charge": "Obrnuto oporezivanje: PDV plaća kupac",
   "billing-method-swish": "Swish (Švedska)",
-  "billing-field-payee": "Swish broj"
+  "billing-field-payee": "Swish broj",
+  "billing-method-upi": "UPI (Indija)",
+  "billing-field-vpa": "UPI adresa"
 }

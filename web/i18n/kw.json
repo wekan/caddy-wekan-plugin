@@ -2458,5 +2458,7 @@
   "billing-penalty-interest": "Oker kessydh",
   "billing-reverse-charge": "Charj treylys: TAV tylys gans an prenyer",
   "billing-method-swish": "Tyli Swish",
-  "billing-field-payee": "Niver Swish"
+  "billing-field-payee": "Niver Swish",
+  "billing-method-upi": "Tyli UPI",
+  "billing-field-vpa": "Trigva UPI"
 }

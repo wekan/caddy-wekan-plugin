@@ -2458,5 +2458,7 @@
   "billing-penalty-interest": "연체 이자",
   "billing-reverse-charge": "대리납부: 부가가치세는 구매자가 납부합니다",
   "billing-method-swish": "Swish 결제",
-  "billing-field-payee": "Swish 번호"
+  "billing-field-payee": "Swish 번호",
+  "billing-method-upi": "UPI 결제",
+  "billing-field-vpa": "UPI 주소"
 }

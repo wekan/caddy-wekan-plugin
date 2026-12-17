@@ -2458,5 +2458,7 @@
   "billing-penalty-interest": "Пеня за просрочку",
   "billing-reverse-charge": "Обратное начисление: НДС уплачивает покупатель",
   "billing-method-swish": "Оплата Swish",
-  "billing-field-payee": "Номер Swish"
+  "billing-field-payee": "Номер Swish",
+  "billing-method-upi": "Оплата UPI",
+  "billing-field-vpa": "Адрес UPI"
 }

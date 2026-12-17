@@ -2458,5 +2458,7 @@
   "billing-penalty-interest": "Interesi de mora",
   "billing-reverse-charge": "Inversion contàbiłe: l'IVA ła paga chi che conpra",
   "billing-method-swish": "Pagamento co Swish",
-  "billing-field-payee": "Nùmaro Swish"
+  "billing-field-payee": "Nùmaro Swish",
+  "billing-method-upi": "Pagamento co UPI",
+  "billing-field-vpa": "Indiriso UPI"
 }

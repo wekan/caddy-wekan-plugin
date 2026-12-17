@@ -2398,5 +2398,7 @@
   "billing-penalty-interest": "ଜରିମାନା ସୁଧ",
   "billing-reverse-charge": "ରିଭର୍ସ ଚାର୍ଜ: ଭାଟ କ୍ରେତା ଦେୟ କରନ୍ତି",
   "billing-method-swish": "ସ୍ୱିଶ",
-  "billing-field-payee": "Swish ସଂଖ୍ୟା"
+  "billing-field-payee": "Swish ସଂଖ୍ୟା",
+  "billing-method-upi": "ୟୁପିଆଇ",
+  "billing-field-vpa": "UPI ଠିକଣା"
 }

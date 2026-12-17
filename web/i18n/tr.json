@@ -2458,5 +2458,7 @@
   "billing-penalty-interest": "Gecikme faizi",
   "billing-reverse-charge": "Sorumlu sıfatıyla: KDV alıcı tarafından ödenir",
   "billing-method-swish": "Swish ile ödeme",
-  "billing-field-payee": "Swish numarası"
+  "billing-field-payee": "Swish numarası",
+  "billing-method-upi": "UPI ile ödeme",
+  "billing-field-vpa": "UPI adresi"
 }

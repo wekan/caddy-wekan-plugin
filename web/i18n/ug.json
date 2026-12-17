@@ -2458,5 +2458,7 @@
   "billing-penalty-interest": "جەرىمانە ئۆسۈمى",
   "billing-reverse-charge": "تەتۈر باج: قوشۇلما قىممەت بېجىنى سېتىۋالغۇچى تۆلەيدۇ",
   "billing-method-swish": "Swish بىلەن تۆلەش",
-  "billing-field-payee": "Swish نومۇرى"
+  "billing-field-payee": "Swish نومۇرى",
+  "billing-method-upi": "UPI بىلەن تۆلەش",
+  "billing-field-vpa": "UPI ئادرېسى"
 }

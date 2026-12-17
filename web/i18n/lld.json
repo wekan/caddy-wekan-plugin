@@ -2458,5 +2458,7 @@
   "billing-penalty-interest": "Nteresc de mora",
   "billing-reverse-charge": "Inversion contabla: la IVA ie paieda dal cumpradëur",
   "billing-method-swish": "Swish (paiament svedeis)",
-  "billing-field-payee": "Numer Swish"
+  "billing-field-payee": "Numer Swish",
+  "billing-method-upi": "UPI (paiament indian)",
+  "billing-field-vpa": "Adressa UPI"
 }

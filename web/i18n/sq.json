@@ -2458,5 +2458,7 @@
   "billing-penalty-interest": "Kamatë vonese",
   "billing-reverse-charge": "Ngarkesë e kundërt: TVSH-në e paguan blerësi",
   "billing-method-swish": "Pagesë me Swish",
-  "billing-field-payee": "Numri Swish"
+  "billing-field-payee": "Numri Swish",
+  "billing-method-upi": "Pagesë me UPI",
+  "billing-field-vpa": "Adresa UPI"
 }

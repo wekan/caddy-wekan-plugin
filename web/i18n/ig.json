@@ -2458,5 +2458,7 @@
   "billing-penalty-interest": "Ọmụrụnwa ntaramahụhụ",
   "billing-reverse-charge": "Ịgbanwe ụgwọ: onye zụrụ ahịa na-akwụ VAT",
   "billing-method-swish": "Ịkwụ ụgwọ Swish",
-  "billing-field-payee": "Nọmba Swish"
+  "billing-field-payee": "Nọmba Swish",
+  "billing-method-upi": "Ịkwụ ụgwọ UPI",
+  "billing-field-vpa": "Adreesị UPI"
 }

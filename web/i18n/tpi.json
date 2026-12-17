@@ -2458,5 +2458,7 @@
   "billing-penalty-interest": "Intres bilong pei lait",
   "billing-reverse-charge": "Pei i go bek: man i baim i peim VAT",
   "billing-method-swish": "Pei long Swish",
-  "billing-field-payee": "Namba bilong Swish"
+  "billing-field-payee": "Namba bilong Swish",
+  "billing-method-upi": "Pei long UPI",
+  "billing-field-vpa": "Adres bilong UPI"
 }

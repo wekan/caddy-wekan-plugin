@@ -2458,5 +2458,7 @@
   "billing-penalty-interest": "Gaafaa wolaa",
   "billing-reverse-charge": "Simmiyo qaraxaa: VAT qaraxaa shammiyaa asay qanxxees",
   "billing-method-swish": "Swishan qanxxiyoogaa",
-  "billing-field-payee": "Swish qoodaa"
+  "billing-field-payee": "Swish qoodaa",
+  "billing-method-upi": "UPIn qanxxiyoogaa",
+  "billing-field-vpa": "UPI teessuwaa"
 }

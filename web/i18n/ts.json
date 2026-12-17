@@ -2458,5 +2458,7 @@
   "billing-penalty-interest": "Ntswalo wa nxupulo",
   "billing-reverse-charge": "Ntsengo wo tlherisela: VAT yi hakeriwa hi muxavi",
   "billing-method-swish": "Ntsengo hi Swish",
-  "billing-field-payee": "Nomboro ya Swish"
+  "billing-field-payee": "Nomboro ya Swish",
+  "billing-method-upi": "Ntsengo hi UPI",
+  "billing-field-vpa": "Adirese ya UPI"
 }

@@ -2458,5 +2458,7 @@
   "billing-penalty-interest": "Inzala yesohlwayo",
   "billing-reverse-charge": "Uhlawuliso olubuyiselweyo: i-VAT ihlawulwa ngumthengi",
   "billing-method-swish": "Hlawula nge-Swish",
-  "billing-field-payee": "Inombolo ye-Swish"
+  "billing-field-payee": "Inombolo ye-Swish",
+  "billing-method-upi": "Hlawula nge-UPI",
+  "billing-field-vpa": "Idilesi ye-UPI"
 }

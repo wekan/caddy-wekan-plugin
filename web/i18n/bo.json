@@ -2458,5 +2458,7 @@
   "billing-penalty-interest": "ཆད་པའི་སྐྱེད་ཀ",
   "billing-reverse-charge": "ལྡོག་འཇལ། ཉོ་མཁན་གྱིས་ཁ་སྣོན་རིན་ཐང་ཁྲལ་སྤྲོད།",
   "billing-method-swish": "Swish (སུའེ་ཏན།)",
-  "billing-field-payee": "Swish ཨང་།"
+  "billing-field-payee": "Swish ཨང་།",
+  "billing-method-upi": "UPI (རྒྱ་གར།)",
+  "billing-field-vpa": "UPI ཁ་བྱང་།"
 }

@@ -2458,5 +2458,7 @@
   "billing-penalty-interest": "Huamoni whiu",
   "billing-reverse-charge": "Utu whakamuri: mā te kaihoko te tāke hokohoko e utu",
   "billing-method-swish": "Swish (utu o Huitene)",
-  "billing-field-payee": "Tau Swish"
+  "billing-field-payee": "Tau Swish",
+  "billing-method-upi": "UPI (utu o Īnia)",
+  "billing-field-vpa": "Wāhitau UPI"
 }

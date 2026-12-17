@@ -2458,5 +2458,7 @@
   "billing-penalty-interest": "Interès de retard",
   "billing-reverse-charge": "Autoliquidacion: la TVA es pagada pel crompaire",
   "billing-method-swish": "Swish (pagament suedés)",
-  "billing-field-payee": "Numèro Swish"
+  "billing-field-payee": "Numèro Swish",
+  "billing-method-upi": "UPI (pagament indian)",
+  "billing-field-vpa": "Adreça UPI"
 }

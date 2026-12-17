@@ -2458,5 +2458,7 @@
   "billing-penalty-interest": "Bunga denda",
   "billing-reverse-charge": "Beban walik: PPN dibayar dening sing tuku",
   "billing-method-swish": "Pambayaran Swish",
-  "billing-field-payee": "Nomer Swish"
+  "billing-field-payee": "Nomer Swish",
+  "billing-method-upi": "Pambayaran UPI",
+  "billing-field-vpa": "Alamat UPI"
 }

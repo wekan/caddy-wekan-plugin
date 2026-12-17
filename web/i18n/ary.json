@@ -2458,5 +2458,7 @@
   "billing-penalty-interest": "فايدة التأخير",
   "billing-reverse-charge": "الاحتساب العكسي: TVA كيخلصها المشتري",
   "billing-method-swish": "Swish (السويد)",
-  "billing-field-payee": "نمرة Swish"
+  "billing-field-payee": "نمرة Swish",
+  "billing-method-upi": "UPI (الهند)",
+  "billing-field-vpa": "عنوان UPI"
 }

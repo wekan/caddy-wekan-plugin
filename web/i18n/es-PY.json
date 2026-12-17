@@ -2458,5 +2458,7 @@
   "billing-penalty-interest": "Interés de demora",
   "billing-reverse-charge": "Inversión del sujeto pasivo: el IVA lo paga el comprador",
   "billing-method-swish": "Pago con Swish",
-  "billing-field-payee": "Número de Swish"
+  "billing-field-payee": "Número de Swish",
+  "billing-method-upi": "Pago con UPI",
+  "billing-field-vpa": "Dirección UPI"
 }

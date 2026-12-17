@@ -2458,5 +2458,7 @@
   "billing-penalty-interest": "سوودی دواکەوتن",
   "billing-reverse-charge": "پێچەوانەی باج: باجی بەهای زیادکراو لەسەر کڕیارە",
   "billing-method-swish": "پارەدان بە Swish",
-  "billing-field-payee": "ژمارەی Swish"
+  "billing-field-payee": "ژمارەی Swish",
+  "billing-method-upi": "پارەدان بە UPI",
+  "billing-field-vpa": "ناونیشانی UPI"
 }

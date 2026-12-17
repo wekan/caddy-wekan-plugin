@@ -2458,5 +2458,7 @@
   "billing-penalty-interest": "Viivis",
   "billing-reverse-charge": "Pöördmaksustamine: käibemaksu tasub ostja",
   "billing-method-swish": "Swishi makse",
-  "billing-field-payee": "Swishi number"
+  "billing-field-payee": "Swishi number",
+  "billing-method-upi": "UPI makse",
+  "billing-field-vpa": "UPI aadress"
 }

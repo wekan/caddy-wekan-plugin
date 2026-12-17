@@ -2458,5 +2458,7 @@
   "billing-penalty-interest": "Tswala ya kotlo",
   "billing-reverse-charge": "Tefiso e kgutliseditsweng: VAT e lefuwa ke moreki",
   "billing-method-swish": "Tefo ka Swish",
-  "billing-field-payee": "Nomoro ya Swish"
+  "billing-field-payee": "Nomoro ya Swish",
+  "billing-method-upi": "Tefo ka UPI",
+  "billing-field-vpa": "Aterese ya UPI"
 }

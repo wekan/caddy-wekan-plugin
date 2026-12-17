@@ -2458,5 +2458,7 @@
   "billing-penalty-interest": "Dráttarrenta",
   "billing-reverse-charge": "Umvend avgjaldsskylda: MVG verður goldið av keyparanum",
   "billing-method-swish": "Swish-gjald",
-  "billing-field-payee": "Swish-nummar"
+  "billing-field-payee": "Swish-nummar",
+  "billing-method-upi": "UPI-gjald",
+  "billing-field-vpa": "UPI-adressa"
 }

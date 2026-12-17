@@ -2458,5 +2458,7 @@
   "billing-penalty-interest": "שטראָף־פּראָצענט",
   "billing-reverse-charge": "פֿאַרקערטע באַרעכענונג: דער קונה צאָלט דעם מערווערט־שטייַער",
   "billing-method-swish": "באַצאָלן מיט Swish",
-  "billing-field-payee": "Swish־נומער"
+  "billing-field-payee": "Swish־נומער",
+  "billing-method-upi": "באַצאָלן מיט UPI",
+  "billing-field-vpa": "UPI־אַדרעס"
 }

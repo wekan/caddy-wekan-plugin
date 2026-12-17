@@ -2458,5 +2458,7 @@
   "billing-penalty-interest": "Ribada ganaaxa",
   "billing-reverse-charge": "Lacag rogan: VAT-ka waxaa bixiya iibsadaha",
   "billing-method-swish": "Lacag bixin Swish",
-  "billing-field-payee": "Lambarka Swish"
+  "billing-field-payee": "Lambarka Swish",
+  "billing-method-upi": "Lacag bixin UPI",
+  "billing-field-vpa": "Cinwaanka UPI"
 }

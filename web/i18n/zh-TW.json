@@ -2458,5 +2458,7 @@
   "billing-penalty-interest": "遲延利息",
   "billing-reverse-charge": "反向課稅：營業稅由買方繳納",
   "billing-method-swish": "Swish 付款",
-  "billing-field-payee": "Swish 號碼"
+  "billing-field-payee": "Swish 號碼",
+  "billing-method-upi": "UPI 付款",
+  "billing-field-vpa": "UPI 地址"
 }

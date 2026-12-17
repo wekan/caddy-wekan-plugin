@@ -2458,5 +2458,7 @@
   "billing-penalty-interest": "Interés de mora",
   "billing-reverse-charge": "Inversión del suxetu pasivu: l'IVE págalu el comprador",
   "billing-method-swish": "Swish (Suecia)",
-  "billing-field-payee": "Númberu Swish"
+  "billing-field-payee": "Númberu Swish",
+  "billing-method-upi": "UPI (India)",
+  "billing-field-vpa": "Direición UPI"
 }

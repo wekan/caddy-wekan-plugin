@@ -2458,5 +2458,7 @@
   "billing-penalty-interest": "Τόκοι υπερημερίας",
   "billing-reverse-charge": "Αντίστροφη χρέωση: τον ΦΠΑ καταβάλλει ο αγοραστής",
   "billing-method-swish": "Πληρωμή με Swish",
-  "billing-field-payee": "Αριθμός Swish"
+  "billing-field-payee": "Αριθμός Swish",
+  "billing-method-upi": "Πληρωμή με UPI",
+  "billing-field-vpa": "Διεύθυνση UPI"
 }

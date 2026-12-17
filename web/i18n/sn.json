@@ -2458,5 +2458,7 @@
   "billing-penalty-interest": "Mubereko wechirango",
   "billing-reverse-charge": "Mubhadharo wakadzokororwa: VAT inobhadharwa nemutengi",
   "billing-method-swish": "Kubhadhara neSwish",
-  "billing-field-payee": "Nhamba yeSwish"
+  "billing-field-payee": "Nhamba yeSwish",
+  "billing-method-upi": "Kubhadhara neUPI",
+  "billing-field-vpa": "Kero yeUPI"
 }

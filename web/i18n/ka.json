@@ -2458,5 +2458,7 @@
   "billing-penalty-interest": "საურავი",
   "billing-reverse-charge": "საპირისპირო დაბეგვრა: დღგ-ს იხდის მყიდველი",
   "billing-method-swish": "Swish გადახდა",
-  "billing-field-payee": "Swish ნომერი"
+  "billing-field-payee": "Swish ნომერი",
+  "billing-method-upi": "UPI გადახდა",
+  "billing-field-vpa": "UPI მისამართი"
 }

@@ -2458,5 +2458,7 @@
   "billing-penalty-interest": "د جریمې سود",
   "billing-reverse-charge": "معکوس چارج: د ارزښت زیاتې مالیه پېرېدونکی ورکوي",
   "billing-method-swish": "سویش",
-  "billing-field-payee": "د Swish شمېره"
+  "billing-field-payee": "د Swish شمېره",
+  "billing-method-upi": "یو پي آی",
+  "billing-field-vpa": "د UPI پته"
 }

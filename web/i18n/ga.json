@@ -2458,5 +2458,7 @@
   "billing-penalty-interest": "Ús pionóis",
   "billing-reverse-charge": "Muirear droim ar ais: íocann an ceannaitheoir an CBL",
   "billing-method-swish": "Íocaíocht Swish",
-  "billing-field-payee": "Uimhir Swish"
+  "billing-field-payee": "Uimhir Swish",
+  "billing-method-upi": "Íocaíocht UPI",
+  "billing-field-vpa": "Seoladh UPI"
 }

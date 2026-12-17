@@ -2458,5 +2458,7 @@
   "billing-penalty-interest": "ריבית פיגורים",
   "billing-reverse-charge": "חיוב הפוך: המע״מ משולם על ידי הקונה",
   "billing-method-swish": "תשלום Swish",
-  "billing-field-payee": "מספר Swish"
+  "billing-field-payee": "מספר Swish",
+  "billing-method-upi": "תשלום UPI",
+  "billing-field-vpa": "כתובת UPI"
 }

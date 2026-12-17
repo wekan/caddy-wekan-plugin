@@ -158,6 +158,20 @@
           | <input type="checkbox" name="swishEnabled" value="1" {{if .SwishEnabled}}checked{{end}}>
           | {{t $.L "billing-method-swish"}} — {{t $.L "active"}}
       fieldset
+        legend {{t $.L "billing-method-upi"}}
+        input(type="hidden", name="upiEnabledPresent", value="1")
+        label
+          | <input type="checkbox" name="upiEnabled" value="1" {{if .UPIEnabled}}checked{{end}}>
+          | {{t $.L "active"}}
+        p
+          label
+            | {{t $.L "billing-field-vpa"}}
+            input(type="text", name="upiVPA", dir="ltr", maxlength="321", value="{{.UPIVPA}}")
+        p
+          label
+            | {{t $.L "billing-field-name"}}
+            input(type="text", name="upiName", maxlength="99", value="{{.UPIName}}")
+      fieldset
         legend SEPA
         p
           input(type="hidden", name="sepaEnabledPresent", value="1")

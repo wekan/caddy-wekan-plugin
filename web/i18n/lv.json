@@ -2458,5 +2458,7 @@
   "billing-penalty-interest": "Nokavējuma procenti",
   "billing-reverse-charge": "Apgrieztā maksāšana: PVN maksā pircējs",
   "billing-method-swish": "Swish (Zviedrijas maksājums)",
-  "billing-field-payee": "Swish numurs"
+  "billing-field-payee": "Swish numurs",
+  "billing-method-upi": "UPI (Indijas maksājums)",
+  "billing-field-vpa": "UPI adrese"
 }

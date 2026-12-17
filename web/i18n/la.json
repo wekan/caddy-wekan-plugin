@@ -2458,5 +2458,7 @@
   "billing-penalty-interest": "Usura poenalis",
   "billing-reverse-charge": "Onus inversum: vectigal pretii additi ab emptore solvitur",
   "billing-method-swish": "Swish (solutio Suecica)",
-  "billing-field-payee": "Numerus Swish"
+  "billing-field-payee": "Numerus Swish",
+  "billing-method-upi": "UPI (solutio Indica)",
+  "billing-field-vpa": "Inscriptio UPI"
 }

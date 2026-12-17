@@ -2458,5 +2458,7 @@
   "billing-penalty-interest": "Inyungu y'ubukererwe",
   "billing-reverse-charge": "Kwishyurwa n'umuguzi: TVA yishyurwa n'umuguzi",
   "billing-method-swish": "Kwishyura na Swish",
-  "billing-field-payee": "Nomero ya Swish"
+  "billing-field-payee": "Nomero ya Swish",
+  "billing-method-upi": "Kwishyura na UPI",
+  "billing-field-vpa": "Aderese ya UPI"
 }

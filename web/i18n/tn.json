@@ -2458,5 +2458,7 @@
   "billing-penalty-interest": "Morokotso wa kotlhao",
   "billing-reverse-charge": "Tuelo e e boelang morago: VAT e duelwa ke moreki",
   "billing-method-swish": "Tuelo ka Swish",
-  "billing-field-payee": "Nomoro ya Swish"
+  "billing-field-payee": "Nomoro ya Swish",
+  "billing-method-upi": "Tuelo ka UPI",
+  "billing-field-vpa": "Aterese ya UPI"
 }

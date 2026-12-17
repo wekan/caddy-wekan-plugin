@@ -2458,5 +2458,7 @@
   "billing-penalty-interest": "Mbuelo ya khaṱhulo",
   "billing-reverse-charge": "Mbadelo i humiswaho: muthelo wa VAT u badelwa nga muthengi",
   "billing-method-swish": "Mbadelo nga Swish",
-  "billing-field-payee": "Nomboro ya Swish"
+  "billing-field-payee": "Nomboro ya Swish",
+  "billing-method-upi": "Mbadelo nga UPI",
+  "billing-field-vpa": "Ḓiresi ya UPI"
 }

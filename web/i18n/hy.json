@@ -2458,5 +2458,7 @@
   "billing-penalty-interest": "Տույժի տոկոս",
   "billing-reverse-charge": "Հակադարձ հարկում՝ ԱԱՀ-ն վճարում է գնորդը",
   "billing-method-swish": "Swish վճարում",
-  "billing-field-payee": "Swish համար"
+  "billing-field-payee": "Swish համար",
+  "billing-method-upi": "UPI վճարում",
+  "billing-field-vpa": "UPI հասցե"
 }

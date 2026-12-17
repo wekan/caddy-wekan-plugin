@@ -2458,5 +2458,7 @@
   "billing-penalty-interest": "延滞利息",
   "billing-reverse-charge": "リバースチャージ：消費税は購入者が支払います",
   "billing-method-swish": "Swish 決済",
-  "billing-field-payee": "Swish 番号"
+  "billing-field-payee": "Swish 番号",
+  "billing-method-upi": "UPI 決済",
+  "billing-field-vpa": "UPI アドレス"
 }

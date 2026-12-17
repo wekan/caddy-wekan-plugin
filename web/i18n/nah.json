@@ -2458,5 +2458,7 @@
   "billing-penalty-interest": "Tlatzacuiltiliztli tomin",
   "billing-reverse-charge": "Tlacuepaliztli: tlacohuani quitlaxtlahua IVA",
   "billing-method-swish": "Swish (tlaxtlahuilli Suecia)",
-  "billing-field-payee": "Tlapohualli Swish"
+  "billing-field-payee": "Tlapohualli Swish",
+  "billing-method-upi": "UPI (tlaxtlahuilli India)",
+  "billing-field-vpa": "Ohtli UPI"
 }

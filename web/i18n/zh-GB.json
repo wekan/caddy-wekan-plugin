@@ -2458,5 +2458,7 @@
   "billing-penalty-interest": "滞纳金利息",
   "billing-reverse-charge": "反向征税：增值税由买方缴纳",
   "billing-method-swish": "Swish 支付",
-  "billing-field-payee": "Swish 号码"
+  "billing-field-payee": "Swish 号码",
+  "billing-method-upi": "UPI 支付",
+  "billing-field-vpa": "UPI 地址"
 }

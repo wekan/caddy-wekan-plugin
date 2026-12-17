@@ -2458,5 +2458,7 @@
   "billing-penalty-interest": "Ɲangili tɔnɔ",
   "billing-reverse-charge": "Kɔsegin sara: sannikɛla de bɛ TVA sara",
   "billing-method-swish": "Swish (Suwedi)",
-  "billing-field-payee": "Swish nimɔrɔ"
+  "billing-field-payee": "Swish nimɔrɔ",
+  "billing-method-upi": "UPI (Ɛndu)",
+  "billing-field-vpa": "UPI sigiyɔrɔ"
 }

@@ -2458,5 +2458,7 @@
   "billing-penalty-interest": "Faîza cezayê",
   "billing-reverse-charge": "Barkirina berevajî: KDV ji aliyê kiriyar ve tê dayîn",
   "billing-method-swish": "Dayîna Swish",
-  "billing-field-payee": "Hejmara Swish"
+  "billing-field-payee": "Hejmara Swish",
+  "billing-method-upi": "Dayîna UPI",
+  "billing-field-vpa": "Navnîşana UPI"
 }

@@ -2458,5 +2458,7 @@
   "billing-penalty-interest": "Procenty za zakomdźenje",
   "billing-reverse-charge": "Reverse charge: DPH płaći kupc",
   "billing-method-swish": "Swish-płaćenje",
-  "billing-field-payee": "Swish-čisło"
+  "billing-field-payee": "Swish-čisło",
+  "billing-method-upi": "UPI-płaćenje",
+  "billing-field-vpa": "UPI-adresa"
 }

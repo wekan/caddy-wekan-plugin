@@ -2458,5 +2458,7 @@
   "billing-penalty-interest": "Interesse 'e mora",
   "billing-reverse-charge": "Inversione contabile: l'IVA 'a paga chi accatta",
   "billing-method-swish": "Swish (pagamento svedese)",
-  "billing-field-payee": "Nummero Swish"
+  "billing-field-payee": "Nummero Swish",
+  "billing-method-upi": "UPI (pagamento indiano)",
+  "billing-field-vpa": "Indirizzo UPI"
 }

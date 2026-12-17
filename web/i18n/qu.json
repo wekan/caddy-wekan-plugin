@@ -2458,5 +2458,7 @@
   "billing-penalty-interest": "Qhipasqa mirachiy",
   "billing-reverse-charge": "Kutichisqa cobro: IVA-ta rantiqmi pagan",
   "billing-method-swish": "Swish pagay",
-  "billing-field-payee": "Swish yupay"
+  "billing-field-payee": "Swish yupay",
+  "billing-method-upi": "UPI pagay",
+  "billing-field-vpa": "UPI tiyana"
 }

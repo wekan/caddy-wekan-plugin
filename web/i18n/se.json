@@ -2458,5 +2458,7 @@
   "billing-penalty-interest": "Maŋŋonanreantu",
   "billing-reverse-charge": "Jorgalan vearuhus: oastti máksá MVA",
   "billing-method-swish": "Swish-máksu",
-  "billing-field-payee": "Swish-nummir"
+  "billing-field-payee": "Swish-nummir",
+  "billing-method-upi": "UPI-máksu",
+  "billing-field-vpa": "UPI-čujuhus"
 }

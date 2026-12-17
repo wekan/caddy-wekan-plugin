@@ -2458,5 +2458,7 @@
   "billing-penalty-interest": "ดอกเบี้ยผิดนัด",
   "billing-reverse-charge": "กลไกย้อนกลับ: ผู้ซื้อเป็นผู้ชำระภาษีมูลค่าเพิ่ม",
   "billing-method-swish": "ชำระด้วย Swish",
-  "billing-field-payee": "หมายเลข Swish"
+  "billing-field-payee": "หมายเลข Swish",
+  "billing-method-upi": "ชำระด้วย UPI",
+  "billing-field-vpa": "ที่อยู่ UPI"
 }

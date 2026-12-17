@@ -2458,5 +2458,7 @@
   "billing-penalty-interest": "የቅጣት ወለድ",
   "billing-reverse-charge": "የተገላቢጦሽ ክፍያ፦ ተ.እ.ታ በገዢው ይከፈላል",
   "billing-method-swish": "Swish (ስዊድን)",
-  "billing-field-payee": "የSwish ቁጥር"
+  "billing-field-payee": "የSwish ቁጥር",
+  "billing-method-upi": "UPI (ህንድ)",
+  "billing-field-vpa": "የUPI አድራሻ"
 }

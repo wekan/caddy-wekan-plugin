@@ -2458,5 +2458,7 @@
   "billing-penalty-interest": "Tului mo le tuai",
   "billing-reverse-charge": "Totogi faafeagai: o le tagata faatau e totogia le VAT",
   "billing-method-swish": "Totogi Swish",
-  "billing-field-payee": "Numera Swish"
+  "billing-field-payee": "Numera Swish",
+  "billing-method-upi": "Totogi UPI",
+  "billing-field-vpa": "Tuatusi UPI"
 }

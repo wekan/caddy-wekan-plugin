@@ -2458,5 +2458,7 @@
   "billing-penalty-interest": "Айып пайыз",
   "billing-reverse-charge": "Тескери салык салуу: КНС сатып алуучу төлөйт",
   "billing-method-swish": "Swish төлөмү",
-  "billing-field-payee": "Swish номери"
+  "billing-field-payee": "Swish номери",
+  "billing-method-upi": "UPI төлөмү",
+  "billing-field-vpa": "UPI дареги"
 }

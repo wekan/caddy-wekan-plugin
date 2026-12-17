@@ -2458,5 +2458,7 @@
   "billing-penalty-interest": "Úrok z prodlení",
   "billing-reverse-charge": "Přenesená daňová povinnost: DPH odvádí kupující",
   "billing-method-swish": "Platba Swish",
-  "billing-field-payee": "Číslo Swish"
+  "billing-field-payee": "Číslo Swish",
+  "billing-method-upi": "Platba UPI",
+  "billing-field-vpa": "Adresa UPI"
 }

@@ -2458,5 +2458,7 @@
   "billing-penalty-interest": "Interesse di rtård",
   "billing-reverse-charge": "Autoliquidåcion: li TVA est payeye pa l' atchteu",
   "billing-method-swish": "Payî avou Swish",
-  "billing-field-payee": "Limero Swish"
+  "billing-field-payee": "Limero Swish",
+  "billing-method-upi": "Payî avou UPI",
+  "billing-field-vpa": "Adresse UPI"
 }

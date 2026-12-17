@@ -2458,5 +2458,7 @@
   "billing-penalty-interest": "Multang interes",
   "billing-reverse-charge": "Baligtad na singil: ang VAT ay binabayaran ng mamimili",
   "billing-method-swish": "Bayad sa Swish",
-  "billing-field-payee": "Numero ng Swish"
+  "billing-field-payee": "Numero ng Swish",
+  "billing-method-upi": "Bayad sa UPI",
+  "billing-field-vpa": "Address ng UPI"
 }

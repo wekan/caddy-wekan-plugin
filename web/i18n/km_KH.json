@@ -2458,5 +2458,7 @@
   "billing-penalty-interest": "ការប្រាក់ពិន័យ",
   "billing-reverse-charge": "ការគិតបញ្ច្រាស៖ អាករលើតម្លៃបន្ថែមបង់ដោយអ្នកទិញ",
   "billing-method-swish": "ការបង់ប្រាក់ Swish",
-  "billing-field-payee": "លេខ Swish"
+  "billing-field-payee": "លេខ Swish",
+  "billing-method-upi": "ការបង់ប្រាក់ UPI",
+  "billing-field-vpa": "អាសយដ្ឋាន UPI"
 }

@@ -2458,5 +2458,7 @@
   "billing-penalty-interest": "Dhala adabbii",
   "billing-reverse-charge": "Kaffaltii garagalchaa: VAT kan kaffalu bitaa dha",
   "billing-method-swish": "Swish (kaffaltii Swiidin)",
-  "billing-field-payee": "Lakkoofsa Swish"
+  "billing-field-payee": "Lakkoofsa Swish",
+  "billing-method-upi": "UPI (kaffaltii Hindii)",
+  "billing-field-vpa": "Teessoo UPI"
 }

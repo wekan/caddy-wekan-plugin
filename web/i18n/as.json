@@ -2458,5 +2458,7 @@
   "billing-penalty-interest": "বিলম্ব জৰিমনা সুত",
   "billing-reverse-charge": "বিপৰীত মাচুল: মূল্য সংযোজিত কৰ ক্ৰেতাই পৰিশোধ কৰে",
   "billing-method-swish": "Swish (ছুইডেন)",
-  "billing-field-payee": "Swish নম্বৰ"
+  "billing-field-payee": "Swish নম্বৰ",
+  "billing-method-upi": "ইউপিআই",
+  "billing-field-vpa": "UPI ঠিকনা"
 }

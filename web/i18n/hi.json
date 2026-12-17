@@ -2458,5 +2458,7 @@
   "billing-penalty-interest": "विलंब ब्याज",
   "billing-reverse-charge": "रिवर्स चार्ज: जीएसटी/वैट खरीदार द्वारा देय है",
   "billing-method-swish": "Swish भुगतान",
-  "billing-field-payee": "Swish नंबर"
+  "billing-field-payee": "Swish नंबर",
+  "billing-method-upi": "UPI भुगतान",
+  "billing-field-vpa": "UPI पता"
 }

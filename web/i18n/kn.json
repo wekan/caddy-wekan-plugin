@@ -2458,5 +2458,7 @@
   "billing-penalty-interest": "ದಂಡ ಬಡ್ಡಿ",
   "billing-reverse-charge": "ರಿವರ್ಸ್ ಚಾರ್ಜ್: ವ್ಯಾಟ್ ಅನ್ನು ಖರೀದಿದಾರರು ಪಾವತಿಸುತ್ತಾರೆ",
   "billing-method-swish": "Swish ಪಾವತಿ",
-  "billing-field-payee": "Swish ಸಂಖ್ಯೆ"
+  "billing-field-payee": "Swish ಸಂಖ್ಯೆ",
+  "billing-method-upi": "UPI ಪಾವತಿ",
+  "billing-field-vpa": "UPI ವಿಳಾಸ"
 }

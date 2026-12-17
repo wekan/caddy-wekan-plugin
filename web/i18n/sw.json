@@ -2458,5 +2458,7 @@
   "billing-penalty-interest": "Riba ya adhabu",
   "billing-reverse-charge": "Malipo kinyume: VAT inalipwa na mnunuzi",
   "billing-method-swish": "Malipo ya Swish",
-  "billing-field-payee": "Nambari ya Swish"
+  "billing-field-payee": "Nambari ya Swish",
+  "billing-method-upi": "Malipo ya UPI",
+  "billing-field-vpa": "Anwani ya UPI"
 }
