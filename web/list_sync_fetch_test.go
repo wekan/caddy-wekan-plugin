@@ -421,3 +421,38 @@ func TestMicrosoftToDoDiscovery(t *testing.T) {
 		t.Fatal("foreign continuation")
 	}
 }
+
+func TestGoogleTaskListDiscovery(t *testing.T) {
+	old := http.DefaultTransport
+	defer func() { http.DefaultTransport = old }()
+	req, _ := http.NewRequest("POST", "/", nil)
+	for _, tc := range []struct {
+		second string
+		ok     bool
+	}{
+		{`{"items":[{"id":"other"}]}`, true},
+		{`{"items":[{"id":"work"}]}`, false},
+		{`{"items":[],"nextPageToken":"a&b"}`, false},
+		{`{"kind":"tasks#tasks","items":[]}`, false},
+	} {
+		calls := 0
+		http.DefaultTransport = repositoryTransport(func(r *http.Request) (*http.Response, error) {
+			calls++
+			target := "https://tasks.googleapis.com/tasks/v1/users/@me/lists?maxResults=100"
+			data := `{"items":[{"id":"work","title":" Work ","private":true}],"nextPageToken":"a&b"}`
+			if calls == 2 {
+				target += "&pageToken=a%26b"
+				data = tc.second
+			}
+			if calls > 2 || r.URL.String() != target || r.Header.Get("Authorization") != "Bearer synthetic" {
+				t.Fatal("unexpected Google Tasks request")
+			}
+			return &http.Response{StatusCode: 200, Body: io.NopCloser(strings.NewReader(data))}, nil
+		})
+		rows, err := (&Server{}).methodImportTaskLists(req, &User{}, []json.RawMessage{json.RawMessage(`"googletasks"`), json.RawMessage(`{"token":"synthetic"}`)})
+		raw, _ := json.Marshal(rows)
+		if calls != 2 || (err == nil) != tc.ok || (tc.ok && string(raw) != `[{"id":"work","name":"Work"},{"id":"other","name":"other"}]`) {
+			t.Fatal(string(raw), err)
+		}
+	}
+}

@@ -6136,6 +6136,15 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     event.preventDefault();
     openListSync();
   });
+  var taskSources = {
+    asana: { name: 'Asana', fields: ['startDate', 'dueDate', 'subtasks', 'asanaPeople'], example: '123/456' },
+    googlekeep: { name: 'Google Keep', fields: [] },
+    googletasks: { name: 'Google Tasks', fields: ['dueDate', 'subtasks'], lookup: true },
+    plannerapi: { name: 'Microsoft Planner', fields: ['startDate', 'dueDate', 'dueComplete', 'labels', 'plannerPeople'], example: 'Plan_X/B' },
+    mstodo: { name: 'Microsoft To Do', fields: ['startDate', 'dueDate', 'reminderDate', 'labels'], lookup: true },
+    ticktickapi: { name: 'TickTick', fields: ['startDate', 'dueDate', 'dueComplete'], example: 'Project_X/First' },
+    todoistapi: { name: 'Todoist', fields: ['startDate', 'dueDate', 'subtasks', 'todoistPeople', 'comments'], example: 'P1/S2' },
+  };
   function openListSync() {
     var source = menuList && menuList.querySelector('.js-sync-source');
     var settings = source && source.dataset;
@@ -6150,13 +6159,7 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
       editor.dataset.private = settings.private;
       editor.dataset.list = menuList.dataset.list;
       editor.dataset.revision = settings.revision;
-      if (settings.type === 'todoistapi') editor.elements.provider.add(new Option('Todoist', settings.type));
-      if (settings.type === 'googlekeep') editor.elements.provider.add(new Option('Google Keep', settings.type));
-      if (settings.type === 'plannerapi') editor.elements.provider.add(new Option('Microsoft Planner', settings.type));
-      if (settings.type === 'mstodo') editor.elements.provider.add(new Option('Microsoft To Do', settings.type));
-      if (settings.type === 'googletasks') editor.elements.provider.add(new Option('Google Tasks', settings.type));
-      if (settings.type === 'asana') editor.elements.provider.add(new Option('Asana', settings.type));
-      if (settings.type === 'ticktickapi') editor.elements.provider.add(new Option('TickTick', settings.type));
+      if (taskSources[settings.type]) editor.elements.provider.add(new Option(taskSources[settings.type].name, settings.type));
       editor.elements.provider.value = settings.type || 'github';
       editor.elements.provider.disabled = !!settings.type;
       editor.dataset.lane = menuList.dataset.swimlane;
@@ -6205,11 +6208,13 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
         summary.querySelector('.js-list-sync-type').classList.remove('js-list-sync-type');
         summary.querySelector('.js-list-sync-project-key').classList.remove('js-list-sync-project-key');
         editor.elements.provider.classList.add('js-list-sync-type');
-        editor.elements.provider.add(new Option('Microsoft To Do', 'mstodo'));
+        Object.keys(taskSources).forEach(function (type) {
+          editor.elements.provider.add(new Option(taskSources[type].name, type));
+        });
       }
       editor.elements.provider.onchange = function () {
-        if (editor.elements.provider.value === 'mstodo' && !settings.type) {
-          openMicrosoftSetup(editor);
+        if (taskSources[editor.elements.provider.value] && !settings.type) {
+          openTaskSetup(editor);
           return;
         }
         var gitlab = editor.elements.provider.value === 'gitlab';
@@ -6227,7 +6232,7 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
       editor.elements.enabled.checked = settings.enabled !== 'false';
     }
     if (summary.hidden) return;
-    summary.querySelector('.js-list-sync-type').textContent = settings.type === 'plannerapi' ? 'Microsoft Planner' : settings.type === 'googlekeep' ? 'Google Keep' : settings.type === 'mstodo' ? 'Microsoft To Do' : settings.type === 'googletasks' ? 'Google Tasks' : settings.type === 'ticktickapi' ? 'TickTick' : settings.type === 'asana' ? 'Asana' : settings.type === 'todoistapi' ? 'Todoist' : settings.type;
+    summary.querySelector('.js-list-sync-type').textContent = taskSources[settings.type]?.name || settings.type;
     summary.querySelector('.js-list-sync-project-key').textContent = settings.project;
     summary.querySelector('.js-list-sync-enabled').checked = settings.enabled !== 'false';
     var stop = summary.querySelector('.js-list-sync-clear');
@@ -6240,7 +6245,9 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     stop.dataset.revision = settings.revision;
   }
 
-  function openMicrosoftSetup(editor) {
+  function openTaskSetup(editor) {
+    var type = editor.elements.provider.value;
+    var source = taskSources[type];
     var listId = editor.dataset.list;
     var picker = editor.elements.provider;
     var labels = picker.dataset;
@@ -6271,16 +6278,23 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     find.type = 'button';
     find.className = 'js-list-sync-find';
     find.textContent = labels.search;
-    form.append(find);
+    if (source.lookup) form.append(find);
     var found = document.createElement('select');
     found.className = 'js-list-sync-found';
     found.hidden = true;
-    form.append(found);
+    if (source.lookup) form.append(found);
     var project = control('input', 'js-list-sync-project-key', labels.listSyncProjectKey);
     project.required = true;
+    if (source.example) project.placeholder = source.example;
+    if (type === 'googlekeep') {
+      project.value = 'all';
+      project.readOnly = true;
+    }
     var fields = { title: labels.title, description: labels.description, startDate: labels.cloudStartDate,
-      dueDate: labels.dueDate, reminderDate: '🔔 ' + labels.date, labels: labels.labels };
-    Object.keys(fields).forEach(function (field) {
+      dueDate: labels.dueDate, reminderDate: '🔔 ' + labels.date, labels: labels.labels,
+      dueComplete: labels.dueComplete, comments: labels.comments, subtasks: labels.subtasks,
+      plannerPeople: labels.assignees, asanaPeople: labels.assignees, todoistPeople: labels.assignees };
+    ['title', 'description'].concat(source.fields).forEach(function (field) {
       var box = control('input', 'js-toggle-sync-field', fields[field]);
       box.type = 'checkbox';
       box.dataset.field = field;
@@ -6297,14 +6311,18 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     error.hidden = true;
     form.append(save, error);
     found.onchange = function () { project.value = found.value; };
-    token.oninput = function () { found.replaceChildren(); found.hidden = true; project.value = ''; };
+    token.oninput = function () {
+      if (found.length) project.value = '';
+      found.replaceChildren();
+      found.hidden = true;
+    };
     find.onclick = async function () {
       if (!token.reportValidity()) return;
       var credential = token.value;
       error.hidden = true;
       save.disabled = find.disabled = true;
       try {
-        var lists = await window.Meteor.callAsync('apiImportList', 'mstodo', { token: credential });
+        var lists = await window.Meteor.callAsync('apiImportList', type, { token: credential });
         if (!form.isConnected || credential !== token.value) return;
         found.replaceChildren();
         lists.forEach(function (list) { found.add(new Option(list.name, list.id)); });
@@ -6321,10 +6339,10 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
       try {
         var chosen = Array.from(form.querySelectorAll('input:checked'), function (box) { return box.dataset.field; });
         await window.Meteor.callAsync('setListSyncSource', listId, {
-          type: 'mstodo', projectKey: project.value.trim(), token: token.value, fields: chosen,
+          type: type, projectKey: project.value.trim(), token: token.value, fields: chosen,
         });
         token.value = '';
-        closePopOvers();
+        if (form.isConnected) closePopOvers();
         reloadBoard();
       } catch (_) { error.hidden = false; }
       finally { save.disabled = find.disabled = false; }

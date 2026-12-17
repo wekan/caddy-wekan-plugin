@@ -1699,7 +1699,7 @@
         form.js-github-sync(method="post", action="/b/{{.Board.ID}}/lists/github-sync", hidden)
           label
             | {{t $.L "list-sync-source-type"}}
-            select.js-repository-provider(name="provider", data-api-import-token="{{t $.L `api-import-token`}}", data-search="{{t $.L `search`}}", data-title="{{t $.L `title`}}", data-description="{{t $.L `description`}}", data-cloud-start-date="{{t $.L `cloud-start-date`}}", data-due-date="{{t $.L `due-date`}}", data-date="{{t $.L `date`}}", data-labels="{{t $.L `labels`}}", data-save="{{t $.L `save`}}", data-error="{{t $.L `error`}}", data-list-sync-project-key="{{t $.L `list-sync-project-key`}}")
+            select.js-repository-provider(name="provider", data-subtasks="{{t $.L `subtasks`}}", data-comments="{{t $.L `comments`}}", data-assignees="{{t $.L `assignees`}}", data-due-complete="{{t $.L `due-complete`}}", data-api-import-token="{{t $.L `api-import-token`}}", data-search="{{t $.L `search`}}", data-title="{{t $.L `title`}}", data-description="{{t $.L `description`}}", data-cloud-start-date="{{t $.L `cloud-start-date`}}", data-due-date="{{t $.L `due-date`}}", data-date="{{t $.L `date`}}", data-labels="{{t $.L `labels`}}", data-save="{{t $.L `save`}}", data-error="{{t $.L `error`}}", data-list-sync-project-key="{{t $.L `list-sync-project-key`}}")
               option(value="github") GitHub
               option(value="gitlab") GitLab.com
               option(value="forgejo") Codeberg
