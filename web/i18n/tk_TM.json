@@ -2464,5 +2464,9 @@
   "billing-method-pix": "Pix bilen töleg",
   "billing-field-pix-key": "Pix açary",
   "billing-field-town": "Şäher",
-  "billing-method-fi-bank": "Finlýandiýanyň bank ştrih-kody"
+  "billing-method-fi-bank": "Finlýandiýanyň bank ştrih-kody",
+  "billing-method-swiss-qr": "Şweýsariýanyň QR hasaby",
+  "billing-field-street": "Köçe",
+  "billing-field-building": "Jaýyň belgisi",
+  "billing-field-postcode": "Poçta indeksi"
 }

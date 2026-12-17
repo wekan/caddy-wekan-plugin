@@ -2464,5 +2464,9 @@
   "billing-method-pix": "Pix (paiament brasilian)",
   "billing-field-pix-key": "Tlé Pix",
   "billing-field-town": "Luech",
-  "billing-method-fi-bank": "Codesc a stanghetes bancar finlandeis"
+  "billing-method-fi-bank": "Codesc a stanghetes bancar finlandeis",
+  "billing-method-swiss-qr": "Fatura QR svizra",
+  "billing-field-street": "Strada",
+  "billing-field-building": "Numer dla cësa",
+  "billing-field-postcode": "Codesc postal"
 }

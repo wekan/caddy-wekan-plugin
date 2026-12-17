@@ -2464,5 +2464,9 @@
   "billing-method-pix": "Pix (tlaxtlahuilli Brasil)",
   "billing-field-pix-key": "Tlatlapolli Pix",
   "billing-field-town": "Altepetl",
-  "billing-method-fi-bank": "Tomincalli Finlandia itlachiyaliz"
+  "billing-method-fi-bank": "Tomincalli Finlandia itlachiyaliz",
+  "billing-method-swiss-qr": "Tlaxtlahuilamatl QR Suiza",
+  "billing-field-street": "Ohtli",
+  "billing-field-building": "Itlapohual calli",
+  "billing-field-postcode": "Tlapohualli correo"
 }

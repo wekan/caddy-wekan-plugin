@@ -2464,5 +2464,9 @@
   "billing-method-pix": "پارەدان بە Pix",
   "billing-field-pix-key": "کلیلی Pix",
   "billing-field-town": "شار",
-  "billing-method-fi-bank": "بارکۆدی بانکی فینلەندی"
+  "billing-method-fi-bank": "بارکۆدی بانکی فینلەندی",
+  "billing-method-swiss-qr": "پسوولەی QRی سویسری",
+  "billing-field-street": "شەقام",
+  "billing-field-building": "ژمارەی باڵەخانە",
+  "billing-field-postcode": "کۆدی پۆستە"
 }

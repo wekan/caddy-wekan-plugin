@@ -2464,5 +2464,9 @@
   "billing-method-pix": "Pix 결제",
   "billing-field-pix-key": "Pix 키",
   "billing-field-town": "시/군/구",
-  "billing-method-fi-bank": "핀란드 은행 바코드"
+  "billing-method-fi-bank": "핀란드 은행 바코드",
+  "billing-method-swiss-qr": "스위스 QR 청구서",
+  "billing-field-street": "도로명",
+  "billing-field-building": "건물 번호",
+  "billing-field-postcode": "우편번호"
 }

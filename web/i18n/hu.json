@@ -2469,5 +2469,9 @@
   "billing-method-pix": "Pix-fizetés",
   "billing-field-pix-key": "Pix-kulcs",
   "billing-field-town": "Település",
-  "billing-method-fi-bank": "Finn banki vonalkód"
+  "billing-method-fi-bank": "Finn banki vonalkód",
+  "billing-method-swiss-qr": "Svájci QR-számla",
+  "billing-field-street": "Utca",
+  "billing-field-building": "Házszám",
+  "billing-field-postcode": "Irányítószám"
 }

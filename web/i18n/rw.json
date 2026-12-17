@@ -2464,5 +2464,9 @@
   "billing-method-pix": "Kwishyura na Pix",
   "billing-field-pix-key": "Urufunguzo rwa Pix",
   "billing-field-town": "Umujyi",
-  "billing-method-fi-bank": "Kode y'imirongo ya banki yo muri Finilande"
+  "billing-method-fi-bank": "Kode y'imirongo ya banki yo muri Finilande",
+  "billing-method-swiss-qr": "Inyemezabuguzi QR yo mu Busuwisi",
+  "billing-field-street": "Umuhanda",
+  "billing-field-building": "Nomero y'inzu",
+  "billing-field-postcode": "Kode y'iposita"
 }

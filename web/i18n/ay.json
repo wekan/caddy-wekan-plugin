@@ -2464,5 +2464,9 @@
   "billing-method-pix": "Pix (Brasil)",
   "billing-field-pix-key": "Pix llave",
   "billing-field-town": "Marka",
-  "billing-method-fi-bank": "Finlandia banco barra chimpu"
+  "billing-method-fi-bank": "Finlandia banco barra chimpu",
+  "billing-method-swiss-qr": "Suiza QR factura",
+  "billing-field-street": "Kaya",
+  "billing-field-building": "Uta jakhu",
+  "billing-field-postcode": "Correo chimpu"
 }

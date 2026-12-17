@@ -2464,5 +2464,9 @@
   "billing-method-pix": "Pix (Brazil)",
   "billing-field-pix-key": "Pix ključ",
   "billing-field-town": "Mjesto",
-  "billing-method-fi-bank": "Finski bankovni bar-kod"
+  "billing-method-fi-bank": "Finski bankovni bar-kod",
+  "billing-method-swiss-qr": "Švicarski QR račun",
+  "billing-field-street": "Ulica",
+  "billing-field-building": "Kućni broj",
+  "billing-field-postcode": "Poštanski broj"
 }

@@ -2464,5 +2464,9 @@
   "billing-method-pix": "Płacënk Pix",
   "billing-field-pix-key": "Klucz Pix",
   "billing-field-town": "Gard",
-  "billing-method-fi-bank": "Fińsczi bankòwi kòd kresków"
+  "billing-method-fi-bank": "Fińsczi bankòwi kòd kresków",
+  "billing-method-swiss-qr": "Szwajcarskô QR-faktura",
+  "billing-field-street": "Ùlëca",
+  "billing-field-building": "Numer dodomù",
+  "billing-field-postcode": "Kòd pòcztowi"
 }

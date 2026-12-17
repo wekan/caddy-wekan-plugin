@@ -2464,5 +2464,9 @@
   "billing-method-pix": "Pix վճարում",
   "billing-field-pix-key": "Pix բանալի",
   "billing-field-town": "Քաղաք",
-  "billing-method-fi-bank": "Ֆինլանդական բանկային շտրիխ կոդ"
+  "billing-method-fi-bank": "Ֆինլանդական բանկային շտրիխ կոդ",
+  "billing-method-swiss-qr": "Շվեյցարական QR հաշիվ",
+  "billing-field-street": "Փողոց",
+  "billing-field-building": "Շենքի համար",
+  "billing-field-postcode": "Փոստային ինդեքս"
 }

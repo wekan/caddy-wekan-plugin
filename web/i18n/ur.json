@@ -2464,5 +2464,9 @@
   "billing-method-pix": "Pix سے ادائیگی",
   "billing-field-pix-key": "Pix کلید",
   "billing-field-town": "شہر",
-  "billing-method-fi-bank": "فن لینڈ کا بینک بارکوڈ"
+  "billing-method-fi-bank": "فن لینڈ کا بینک بارکوڈ",
+  "billing-method-swiss-qr": "سوئس QR بل",
+  "billing-field-street": "گلی",
+  "billing-field-building": "عمارت نمبر",
+  "billing-field-postcode": "پوسٹل کوڈ"
 }

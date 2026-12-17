@@ -2464,5 +2464,9 @@
   "billing-method-pix": "Ntsengo hi Pix",
   "billing-field-pix-key": "Xilotlelo xa Pix",
   "billing-field-town": "Doroba",
-  "billing-method-fi-bank": "Khodibara ya bangi ya Finland"
+  "billing-method-fi-bank": "Khodibara ya bangi ya Finland",
+  "billing-method-swiss-qr": "Inivoyisi ya QR ya Switzerland",
+  "billing-field-street": "Xitarata",
+  "billing-field-building": "Nomboro ya muako",
+  "billing-field-postcode": "Khodi ya poso"
 }

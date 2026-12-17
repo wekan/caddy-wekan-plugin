@@ -2464,5 +2464,9 @@
   "billing-method-pix": "Pix भरपाय",
   "billing-field-pix-key": "Pix किल्ली",
   "billing-field-town": "शार",
-  "billing-method-fi-bank": "फिनीश बँक बारकोड"
+  "billing-method-fi-bank": "फिनीश बँक बारकोड",
+  "billing-method-swiss-qr": "स्विस QR-बील",
+  "billing-field-street": "रस्तो",
+  "billing-field-building": "इमारत क्रमांक",
+  "billing-field-postcode": "पिन कोड"
 }

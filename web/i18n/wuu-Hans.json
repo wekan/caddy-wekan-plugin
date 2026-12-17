@@ -2464,5 +2464,9 @@
   "billing-method-pix": "Pix 支付",
   "billing-field-pix-key": "Pix 密钥",
   "billing-field-town": "城市",
-  "billing-method-fi-bank": "芬兰银行条形码"
+  "billing-method-fi-bank": "芬兰银行条形码",
+  "billing-method-swiss-qr": "瑞士二维码账单",
+  "billing-field-street": "街道",
+  "billing-field-building": "门牌号",
+  "billing-field-postcode": "邮政编码"
 }

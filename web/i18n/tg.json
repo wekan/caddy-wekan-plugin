@@ -2464,5 +2464,9 @@
   "billing-method-pix": "Пардохт бо Pix",
   "billing-field-pix-key": "Калиди Pix",
   "billing-field-town": "Шаҳр",
-  "billing-method-fi-bank": "Штрих-коди бонкии Финляндия"
+  "billing-method-fi-bank": "Штрих-коди бонкии Финляндия",
+  "billing-method-swiss-qr": "Ҳисобномаи QR-и Швейтсария",
+  "billing-field-street": "Кӯча",
+  "billing-field-building": "Рақами бино",
+  "billing-field-postcode": "Нишонаи почта"
 }

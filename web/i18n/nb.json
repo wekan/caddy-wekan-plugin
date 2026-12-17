@@ -2464,5 +2464,9 @@
   "billing-method-pix": "Pix (brasiliansk betaling)",
   "billing-field-pix-key": "Pix-nøkkel",
   "billing-field-town": "Poststed",
-  "billing-method-fi-bank": "Finsk bankstrekkode"
+  "billing-method-fi-bank": "Finsk bankstrekkode",
+  "billing-method-swiss-qr": "Sveitsisk QR-faktura",
+  "billing-field-street": "Gate",
+  "billing-field-building": "Husnummer",
+  "billing-field-postcode": "Postnummer"
 }

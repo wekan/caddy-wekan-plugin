@@ -2464,5 +2464,9 @@
   "billing-method-pix": "Pix (Brazil)",
   "billing-field-pix-key": "Pix safe",
   "billing-field-town": "Kurow",
-  "billing-method-fi-bank": "Finland sikakorabea barcode"
+  "billing-method-fi-bank": "Finland sikakorabea barcode",
+  "billing-method-swiss-qr": "Swiss QR ka krataa",
+  "billing-field-street": "Abɔnten",
+  "billing-field-building": "Dan nɔma",
+  "billing-field-postcode": "Post kood"
 }

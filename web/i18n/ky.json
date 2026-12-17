@@ -2464,5 +2464,9 @@
   "billing-method-pix": "Pix төлөмү",
   "billing-field-pix-key": "Pix ачкычы",
   "billing-field-town": "Шаар",
-  "billing-method-fi-bank": "Финляндия банкынын штрихкоду"
+  "billing-method-fi-bank": "Финляндия банкынын штрихкоду",
+  "billing-method-swiss-qr": "Швейцариялык QR-эсеп",
+  "billing-field-street": "Көчө",
+  "billing-field-building": "Үй номери",
+  "billing-field-postcode": "Почта индекси"
 }

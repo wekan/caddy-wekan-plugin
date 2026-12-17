@@ -2464,5 +2464,9 @@
   "billing-method-pix": "Yoɓgol Pix",
   "billing-field-pix-key": "Coktirgal Pix",
   "billing-field-town": "Wuro",
-  "billing-method-fi-bank": "Kod barre banke Finland"
+  "billing-method-fi-bank": "Kod barre banke Finland",
+  "billing-method-swiss-qr": "Faktuur QR Suwiis",
+  "billing-field-street": "Laawol",
+  "billing-field-building": "Limoore suudu",
+  "billing-field-postcode": "Kod poste"
 }

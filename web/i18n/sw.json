@@ -2464,5 +2464,9 @@
   "billing-method-pix": "Malipo ya Pix",
   "billing-field-pix-key": "Ufunguo wa Pix",
   "billing-field-town": "Mji",
-  "billing-method-fi-bank": "Msimbopau wa benki ya Ufini"
+  "billing-method-fi-bank": "Msimbopau wa benki ya Ufini",
+  "billing-method-swiss-qr": "Ankara ya QR ya Uswisi",
+  "billing-field-street": "Mtaa",
+  "billing-field-building": "Nambari ya jengo",
+  "billing-field-postcode": "Msimbo wa posta"
 }

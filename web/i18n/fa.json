@@ -2464,5 +2464,9 @@
   "billing-method-pix": "پرداخت با Pix",
   "billing-field-pix-key": "کلید Pix",
   "billing-field-town": "شهر",
-  "billing-method-fi-bank": "بارکد بانکی فنلاند"
+  "billing-method-fi-bank": "بارکد بانکی فنلاند",
+  "billing-method-swiss-qr": "صورت‌حساب QR سوئیس",
+  "billing-field-street": "خیابان",
+  "billing-field-building": "پلاک ساختمان",
+  "billing-field-postcode": "کد پستی"
 }

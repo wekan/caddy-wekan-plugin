@@ -2464,5 +2464,9 @@
   "billing-method-pix": "Platba Pix",
   "billing-field-pix-key": "Kľúč Pix",
   "billing-field-town": "Mesto",
-  "billing-method-fi-bank": "Fínsky bankový čiarový kód"
+  "billing-method-fi-bank": "Fínsky bankový čiarový kód",
+  "billing-method-swiss-qr": "Švajčiarska QR faktúra",
+  "billing-field-street": "Ulica",
+  "billing-field-building": "Číslo domu",
+  "billing-field-postcode": "PSČ"
 }

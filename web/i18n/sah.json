@@ -2464,5 +2464,9 @@
   "billing-method-pix": "Pix төлөбүр",
   "billing-field-pix-key": "Pix күлүүһэ",
   "billing-field-town": "Куорат",
-  "billing-method-fi-bank": "Финляндия баанын штрих-куода"
+  "billing-method-fi-bank": "Финляндия баанын штрих-куода",
+  "billing-method-swiss-qr": "Швейцария QR-счуота",
+  "billing-field-street": "Уулусса",
+  "billing-field-building": "Дьиэ нүөмэрэ",
+  "billing-field-postcode": "Почта индиэксэ"
 }

@@ -2464,5 +2464,9 @@
   "billing-method-pix": "Pix (malipiro a ku Brazil)",
   "billing-field-pix-key": "Kiyi ya Pix",
   "billing-field-town": "Tawuni",
-  "billing-method-fi-bank": "Barcode ya banki ya ku Finland"
+  "billing-method-fi-bank": "Barcode ya banki ya ku Finland",
+  "billing-method-swiss-qr": "Invoyisi ya QR ya ku Switzerland",
+  "billing-field-street": "Msewu",
+  "billing-field-building": "Nambala ya nyumba",
+  "billing-field-postcode": "Khodi ya positi"
 }

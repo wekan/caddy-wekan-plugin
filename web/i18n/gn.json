@@ -2464,5 +2464,9 @@
   "billing-method-pix": "Jehepyme'ẽ Pix-pe",
   "billing-field-pix-key": "Pix ñe'ẽñemi",
   "billing-field-town": "Táva",
-  "billing-method-fi-bank": "Finlandia banco barra ra'ãnga"
+  "billing-method-fi-bank": "Finlandia banco barra ra'ãnga",
+  "billing-method-swiss-qr": "Suiza QR kuatia",
+  "billing-field-street": "Tape",
+  "billing-field-building": "Óga papapy",
+  "billing-field-postcode": "Correo papapy"
 }

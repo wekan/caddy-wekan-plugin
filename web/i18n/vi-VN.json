@@ -2464,5 +2464,9 @@
   "billing-method-pix": "Thanh toán bằng Pix",
   "billing-field-pix-key": "Khóa Pix",
   "billing-field-town": "Thành phố",
-  "billing-method-fi-bank": "Mã vạch ngân hàng Phần Lan"
+  "billing-method-fi-bank": "Mã vạch ngân hàng Phần Lan",
+  "billing-method-swiss-qr": "Hóa đơn QR Thụy Sĩ",
+  "billing-field-street": "Đường",
+  "billing-field-building": "Số nhà",
+  "billing-field-postcode": "Mã bưu chính"
 }

@@ -2464,5 +2464,9 @@
   "billing-method-pix": "Pix ගෙවීම",
   "billing-field-pix-key": "Pix යතුර",
   "billing-field-town": "නගරය",
-  "billing-method-fi-bank": "ෆින්ලන්ත බැංකු තීරු කේතය"
+  "billing-method-fi-bank": "ෆින්ලන්ත බැංකු තීරු කේතය",
+  "billing-method-swiss-qr": "ස්විස් QR බිල්පත",
+  "billing-field-street": "වීදිය",
+  "billing-field-building": "ගොඩනැගිලි අංකය",
+  "billing-field-postcode": "තැපැල් කේතය"
 }

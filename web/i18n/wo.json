@@ -2464,5 +2464,9 @@
   "billing-method-pix": "Fey ak Pix",
   "billing-field-pix-key": "Caabiu Pix",
   "billing-field-town": "Dëkk",
-  "billing-method-fi-bank": "Kodu bànk bu Finlànd"
+  "billing-method-fi-bank": "Kodu bànk bu Finlànd",
+  "billing-method-swiss-qr": "Faktiir QR bu Suwis",
+  "billing-field-street": "Mbedd",
+  "billing-field-building": "Nimerou kër",
+  "billing-field-postcode": "Kodu post"
 }

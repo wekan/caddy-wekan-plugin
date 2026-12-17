@@ -2464,5 +2464,9 @@
   "billing-method-pix": "Pix (kaffaltii Biraazil)",
   "billing-field-pix-key": "Furtuu Pix",
   "billing-field-town": "Magaalaa",
-  "billing-method-fi-bank": "Baarkoodii baankii Fiinlaand"
+  "billing-method-fi-bank": "Baarkoodii baankii Fiinlaand",
+  "billing-method-swiss-qr": "Nagahee QR Swiizarlaand",
+  "billing-field-street": "Daandii",
+  "billing-field-building": "Lakkoofsa gamoo",
+  "billing-field-postcode": "Koodii poostaa"
 }

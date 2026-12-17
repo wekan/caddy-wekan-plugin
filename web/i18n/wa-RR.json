@@ -2464,5 +2464,9 @@
   "billing-method-pix": "Pagbayad ha Pix",
   "billing-field-pix-key": "Yawi han Pix",
   "billing-field-town": "Bungto",
-  "billing-method-fi-bank": "Barcode han bangko ha Finland"
+  "billing-method-fi-bank": "Barcode han bangko ha Finland",
+  "billing-method-swiss-qr": "Swiss nga singilan nga QR",
+  "billing-field-street": "Kalsada",
+  "billing-field-building": "Numero han balay",
+  "billing-field-postcode": "Kodigo postal"
 }

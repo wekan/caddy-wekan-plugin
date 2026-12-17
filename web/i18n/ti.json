@@ -2464,5 +2464,9 @@
   "billing-method-pix": "ክፍሊት ብ Pix",
   "billing-field-pix-key": "መፍትሕ Pix",
   "billing-field-town": "ከተማ",
-  "billing-method-fi-bank": "ናይ ፊንላንድ ባንኪ ባርኮድ"
+  "billing-method-fi-bank": "ናይ ፊንላንድ ባንኪ ባርኮድ",
+  "billing-method-swiss-qr": "ናይ ስዊዘርላንድ QR ፋቱራ",
+  "billing-field-street": "ጎደና",
+  "billing-field-building": "ቁጽሪ ህንጻ",
+  "billing-field-postcode": "ፖስታዊ ኮድ"
 }

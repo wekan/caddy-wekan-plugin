@@ -2464,5 +2464,9 @@
   "billing-method-pix": "പിക്സ്",
   "billing-field-pix-key": "Pix കീ",
   "billing-field-town": "പട്ടണം",
-  "billing-method-fi-bank": "ഫിന്നിഷ് ബാങ്ക് ബാർകോഡ്"
+  "billing-method-fi-bank": "ഫിന്നിഷ് ബാങ്ക് ബാർകോഡ്",
+  "billing-method-swiss-qr": "സ്വിസ് QR-ബിൽ",
+  "billing-field-street": "തെരുവ്",
+  "billing-field-building": "കെട്ടിട നമ്പർ",
+  "billing-field-postcode": "തപാൽ കോഡ്"
 }

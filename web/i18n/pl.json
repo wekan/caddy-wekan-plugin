@@ -2464,5 +2464,9 @@
   "billing-method-pix": "Pix (płatność brazylijska)",
   "billing-field-pix-key": "Klucz Pix",
   "billing-field-town": "Miejscowość",
-  "billing-method-fi-bank": "Fiński kod kreskowy banku"
+  "billing-method-fi-bank": "Fiński kod kreskowy banku",
+  "billing-method-swiss-qr": "Szwajcarski rachunek QR",
+  "billing-field-street": "Ulica",
+  "billing-field-building": "Numer budynku",
+  "billing-field-postcode": "Kod pocztowy"
 }

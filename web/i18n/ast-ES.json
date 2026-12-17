@@ -2464,5 +2464,9 @@
   "billing-method-pix": "Pix (Brasil)",
   "billing-field-pix-key": "Clave Pix",
   "billing-field-town": "Llocalidá",
-  "billing-method-fi-bank": "Códigu de barres bancariu finlandés"
+  "billing-method-fi-bank": "Códigu de barres bancariu finlandés",
+  "billing-method-swiss-qr": "Factura QR suiza",
+  "billing-field-street": "Cai",
+  "billing-field-building": "Númberu del edificiu",
+  "billing-field-postcode": "Códigu postal"
 }

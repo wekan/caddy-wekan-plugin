@@ -2464,5 +2464,9 @@
   "billing-method-pix": "Mbadelo nga Pix",
   "billing-field-pix-key": "Khiyi ya Pix",
   "billing-field-town": "Ḓorobo",
-  "billing-method-fi-bank": "Khoudu ya bara ya bannga ya Finland"
+  "billing-method-fi-bank": "Khoudu ya bara ya bannga ya Finland",
+  "billing-method-swiss-qr": "Inivoisi ya QR ya Switzerland",
+  "billing-field-street": "Tshiṱaraṱa",
+  "billing-field-building": "Nomboro ya fhaṱo",
+  "billing-field-postcode": "Khoudu ya poswo"
 }

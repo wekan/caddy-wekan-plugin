@@ -2464,5 +2464,9 @@
   "billing-method-pix": "Pix (Бразили)",
   "billing-field-pix-key": "Pix түлхюур",
   "billing-field-town": "Хото",
-  "billing-method-fi-bank": "Финландын банкын зураасан код"
+  "billing-method-fi-bank": "Финландын банкын зураасан код",
+  "billing-method-swiss-qr": "Швейцариин QR нэхэмжэлэл",
+  "billing-field-street": "Гудамжа",
+  "billing-field-building": "Байшангай дугаар",
+  "billing-field-postcode": "Шуудангай индекс"
 }

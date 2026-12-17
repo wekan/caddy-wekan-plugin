@@ -2464,5 +2464,9 @@
   "billing-method-pix": "Tyli Pix",
   "billing-field-pix-key": "Alhwedh Pix",
   "billing-field-town": "Tre",
-  "billing-method-fi-bank": "Barrgod arghantti Finnek"
+  "billing-method-fi-bank": "Barrgod arghantti Finnek",
+  "billing-method-swiss-qr": "Reken QR Swissek",
+  "billing-field-street": "Stret",
+  "billing-field-building": "Niver chi",
+  "billing-field-postcode": "Kod post"
 }

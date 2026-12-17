@@ -2464,5 +2464,9 @@
   "billing-method-pix": "Плаћање Pix-ом",
   "billing-field-pix-key": "Pix кључ",
   "billing-field-town": "Место",
-  "billing-method-fi-bank": "Фински банковни бар-код"
+  "billing-method-fi-bank": "Фински банковни бар-код",
+  "billing-method-swiss-qr": "Швајцарски QR рачун",
+  "billing-field-street": "Улица",
+  "billing-field-building": "Кућни број",
+  "billing-field-postcode": "Поштански број"
 }

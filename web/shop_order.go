@@ -318,6 +318,50 @@ func shopSEPAPayload(method bson.M, amount, currency, number, reference string) 
 	return payload
 }
 
+var shopSwissFields = []struct {
+	Key, Input, Label string
+	Limit             int
+}{
+	{"name", "swissName", msg("billing-field-name"), 70},
+	{"street", "swissStreet", msg("billing-field-street"), 70},
+	{"building", "swissBuilding", msg("billing-field-building"), 16},
+	{"postcode", "swissPostcode", msg("billing-field-postcode"), 16},
+	{"town", "swissTown", msg("billing-field-town"), 35},
+	{"country", "swissCountry", msg("billing-country"), 2},
+}
+var swissIBAN = regexp.MustCompile(`^(CH|LI)[0-9]{7}[A-Z0-9]{12}$`)
+var swissCountry = regexp.MustCompile(`^[A-Z]{2}$`)
+
+func shopSwissPayload(method bson.M, currency, amount, reference, id string) string {
+	iban := normalizeShopBankCode(strOf(method["iban"]))
+	if !swissIBAN.MatchString(iban) || !validShopIBAN(iban) || (currency != "CHF" && currency != "EUR") ||
+		!shopSEPAAmount.MatchString(amount) || amount == "0.00" {
+		return ""
+	}
+	// QR-IBANs require a QRR reference that Shop does not issue.
+	if iban[4:9] >= "30000" && iban[4:9] <= "31999" {
+		return ""
+	}
+	lines := []string{"SPC", "0200", "1", iban, "S"}
+	for _, field := range shopSwissFields {
+		value, ok := shopContactField(strOf(method[field.Key]), field.Limit, false)
+		if !ok || (value == "" && field.Key != "street" && field.Key != "building") ||
+			(field.Key == "country" && !swissCountry.MatchString(value)) {
+			return ""
+		}
+		lines = append(lines, value)
+	}
+	lines = append(lines, make([]string, 7)...)
+	lines = append(lines, amount, currency)
+	lines = append(lines, make([]string, 7)...)
+	if strings.HasPrefix(reference, "RF") {
+		lines = append(lines, "SCOR", reference)
+	} else {
+		lines = append(lines, "NON", "")
+	}
+	return strings.Join(append(lines, id, "EPD", ""), "\r\n")
+}
+
 var fiAccount = regexp.MustCompile(`^FI[0-9]{16}$`)
 
 func shopFinnishIBAN(iban string) bool {
@@ -351,7 +395,7 @@ func shopFinnishImage(digits string) template.URL {
 	if err != nil {
 		return ""
 	}
-	return shopBarcodePNG(code, code.Bounds().Dx()*3, 144, 30)
+	return shopBarcodePNG(code, code.Bounds().Dx()*3, 144, 30, false)
 }
 
 func shopPaymentImage(payload string) template.URL {
@@ -365,10 +409,10 @@ func shopPaymentImage(payload string) template.URL {
 	// Render at a fixed scale so the quiet zone is always four white modules.
 	const scale, margin = 4, 4
 	symbolSize := code.Bounds().Dx() * scale
-	return shopBarcodePNG(code, symbolSize, symbolSize, margin*scale)
+	return shopBarcodePNG(code, symbolSize, symbolSize, margin*scale, strings.HasPrefix(payload, "SPC\r\n0200\r\n"))
 }
 
-func shopBarcodePNG(code barcode.Barcode, width, height, padding int) template.URL {
+func shopBarcodePNG(code barcode.Barcode, width, height, padding int, swiss bool) template.URL {
 	symbol, err := barcode.Scale(code, width, height)
 	if err != nil {
 		return ""
@@ -376,6 +420,17 @@ func shopBarcodePNG(code barcode.Barcode, width, height, padding int) template.U
 	canvas := image.NewGray(image.Rect(0, 0, width+2*padding, height+2*padding))
 	draw.Draw(canvas, canvas.Bounds(), image.White, image.Point{}, draw.Src)
 	draw.Draw(canvas, symbol.Bounds().Add(image.Pt(padding, padding)), symbol, image.Point{}, draw.Src)
+	if swiss {
+		// Match the 7/46 central cross in client/lib/paymentCodeSvg.js.
+		center, side := padding+width/2, width*7/46
+		rect := func(w, h int, color image.Image) {
+			draw.Draw(canvas, image.Rect(center-w, center-h, center+w, center+h), color, image.Point{}, draw.Src)
+		}
+		rect(side/2, side/2, image.White)
+		rect(side*44/100, side*44/100, image.Black)
+		rect(side/10, side*3/10, image.White)
+		rect(side*3/10, side/10, image.White)
+	}
 	var out bytes.Buffer
 	if png.Encode(&out, canvas) != nil {
 		return ""
@@ -424,6 +479,10 @@ func shopManualInstructions(settings bson.M, lang, currency string) []shopInstru
 			iban += "\n" + bic
 		}
 		instructions = append(instructions, shopInstructions{tr(lang, msg("billing-method-fi-bank")), strOf(fi["name"]), iban})
+	}
+	_, swiss := shopMethod(shopPaymentMethods(settings), "swiss-qr")
+	if shopSwissPayload(swiss, currency, "1.00", "", "") != "" {
+		instructions = append(instructions, shopInstructions{tr(lang, msg("billing-method-swiss-qr")), strOf(swiss["name"]), normalizeShopBankCode(strOf(swiss["iban"]))})
 	}
 	return instructions
 }
@@ -499,7 +558,7 @@ type shopReceipt struct {
 	Terms                                                                      *shopPaymentTerms
 	IssuerContact                                                              map[string]string
 	FinnishCode                                                                string
-	FinnishImage, PixImage, SwishImage, SEPAImage                              template.URL
+	SwissImage, FinnishImage, PixImage, SwishImage, SEPAImage                  template.URL
 	Total, Reference, Payment, PayPal, UPI                                     string
 	PaymentLabel, Issuer, IssuerBusinessID, IssuerVATID, IssuerAddress, Footer string
 	Net, VAT                                                                   string
@@ -554,7 +613,7 @@ func (s *Server) showShopReceipt(w http.ResponseWriter, r *http.Request, shop *B
 			"PaymentImage": shopPaymentImage(receipt.Payment), "PayPalImage": shopPaymentImage(receipt.PayPal),
 			"Title": shop.Title, "User": u, "Total": receipt.Total, "Payment": receipt.Payment, "PaymentLabel": receipt.PaymentLabel, "ReverseCharge": receipt.ReverseCharge, "TaxNet": receipt.Net, "TaxVAT": receipt.VAT,
 			"Terms": receipt.Terms, "IssuerContact": receipt.IssuerContact, "Issuer": receipt.Issuer, "IssuerBusinessID": receipt.IssuerBusinessID, "IssuerVATID": receipt.IssuerVATID, "IssuerAddress": receipt.IssuerAddress, "Footer": receipt.Footer, "Reference": receipt.Reference, "Instructions": receipt.Instructions, "PayPal": receipt.PayPal,
-			"UPI": upi, "UPIImage": shopPaymentImage(string(upi)), "FinnishCode": receipt.FinnishCode, "FinnishImage": receipt.FinnishImage, "PixImage": receipt.PixImage, "SwishImage": receipt.SwishImage, "SEPAImage": receipt.SEPAImage, "Message": message, "Shop": shopLocation(shop, "", ""),
+			"UPI": upi, "UPIImage": shopPaymentImage(string(upi)), "SwissImage": receipt.SwissImage, "FinnishCode": receipt.FinnishCode, "FinnishImage": receipt.FinnishImage, "PixImage": receipt.PixImage, "SwishImage": receipt.SwishImage, "SEPAImage": receipt.SEPAImage, "Message": message, "Shop": shopLocation(shop, "", ""),
 		})
 		return
 	}
@@ -760,6 +819,8 @@ func (s *Server) saveShopOrder(w http.ResponseWriter, r *http.Request, shop *Boa
 		receipt.FinnishCode = shopFinnishCode(normalizeShopBankCode(strOf(fi["iban"])), amount, reference, strOf(settings["referenceType"]))
 		receipt.FinnishImage = shopFinnishImage(receipt.FinnishCode)
 	}
+	_, swiss := shopMethod(shopPaymentMethods(settings), "swiss-qr")
+	receipt.SwissImage = shopPaymentImage(shopSwissPayload(swiss, currency, amount, reference, id))
 	receipt.SEPAImage = shopPaymentImage(sepaPayload)
 	receipt.Reference = reference
 	receipt.Payment, receipt.PaymentLabel = payment, strOf(method["label"])

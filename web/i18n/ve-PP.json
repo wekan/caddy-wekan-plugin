@@ -2464,5 +2464,9 @@
   "billing-method-pix": "Maks Pixal",
   "billing-field-pix-key": "Pix-avadim",
   "billing-field-town": "Lidn",
-  "billing-method-fi-bank": "Suomen bankan štrihkod"
+  "billing-method-fi-bank": "Suomen bankan štrihkod",
+  "billing-method-swiss-qr": "Švecarijan QR-sčot",
+  "billing-field-street": "Uulič",
+  "billing-field-building": "Pertin nomer",
+  "billing-field-postcode": "Počtindeks"
 }

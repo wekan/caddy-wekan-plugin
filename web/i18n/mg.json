@@ -2464,5 +2464,9 @@
   "billing-method-pix": "Pix (fandoavana breziliana)",
   "billing-field-pix-key": "Fanalahidy Pix",
   "billing-field-town": "Tanàna",
-  "billing-method-fi-bank": "Kaody bara banky finlandey"
+  "billing-method-fi-bank": "Kaody bara banky finlandey",
+  "billing-method-swiss-qr": "Faktiora QR soisa",
+  "billing-field-street": "Arabe",
+  "billing-field-building": "Laharan'ny trano",
+  "billing-field-postcode": "Kaody paositra"
 }

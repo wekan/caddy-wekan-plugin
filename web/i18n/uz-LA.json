@@ -2464,5 +2464,9 @@
   "billing-method-pix": "Pix bilan toʻlov",
   "billing-field-pix-key": "Pix kaliti",
   "billing-field-town": "Shahar",
-  "billing-method-fi-bank": "Finlyandiya bank shtrix-kodi"
+  "billing-method-fi-bank": "Finlyandiya bank shtrix-kodi",
+  "billing-method-swiss-qr": "Shveytsariya QR-hisobi",
+  "billing-field-street": "Koʻcha",
+  "billing-field-building": "Uy raqami",
+  "billing-field-postcode": "Pochta indeksi"
 }

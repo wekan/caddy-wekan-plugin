@@ -2464,5 +2464,9 @@
   "billing-method-pix": "Pix-betaling",
   "billing-field-pix-key": "Pix-sleutel",
   "billing-field-town": "Dorp",
-  "billing-method-fi-bank": "Finse bankstrepieskode"
+  "billing-method-fi-bank": "Finse bankstrepieskode",
+  "billing-method-swiss-qr": "Switserse QR-rekening",
+  "billing-field-street": "Straat",
+  "billing-field-building": "Gebounommer",
+  "billing-field-postcode": "Poskode"
 }

@@ -2464,5 +2464,9 @@
   "billing-method-pix": "Pix (Бразілія)",
   "billing-field-pix-key": "Ключ Pix",
   "billing-field-town": "Горад",
-  "billing-method-fi-bank": "Фінскі банкаўскі штрых-код"
+  "billing-method-fi-bank": "Фінскі банкаўскі штрых-код",
+  "billing-method-swiss-qr": "Швейцарскі QR-рахунак",
+  "billing-field-street": "Вуліца",
+  "billing-field-building": "Нумар будынка",
+  "billing-field-postcode": "Паштовы індэкс"
 }

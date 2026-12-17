@@ -2464,5 +2464,9 @@
   "billing-method-pix": "Pix (utu o Parīhi)",
   "billing-field-pix-key": "Kī Pix",
   "billing-field-town": "Tāone",
-  "billing-method-fi-bank": "Waehere pae pēke o Finirana"
+  "billing-method-fi-bank": "Waehere pae pēke o Finirana",
+  "billing-method-swiss-qr": "Nama QR o Huiterangi",
+  "billing-field-street": "Tiriti",
+  "billing-field-building": "Tau whare",
+  "billing-field-postcode": "Waehere poutāpeta"
 }

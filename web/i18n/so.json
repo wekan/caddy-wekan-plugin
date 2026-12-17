@@ -2464,5 +2464,9 @@
   "billing-method-pix": "Lacag bixin Pix",
   "billing-field-pix-key": "Furaha Pix",
   "billing-field-town": "Magaalo",
-  "billing-method-fi-bank": "Baarkoodhka bangiga Finland"
+  "billing-method-fi-bank": "Baarkoodhka bangiga Finland",
+  "billing-method-swiss-qr": "Biilka QR ee Swiss",
+  "billing-field-street": "Waddo",
+  "billing-field-building": "Lambarka dhismaha",
+  "billing-field-postcode": "Koodhka boostada"
 }

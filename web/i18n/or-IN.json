@@ -2404,5 +2404,9 @@
   "billing-method-pix": "ପିକ୍ସ",
   "billing-field-pix-key": "Pix କି",
   "billing-field-town": "ସହର",
-  "billing-method-fi-bank": "ଫିନିସ ବ୍ୟାଙ୍କ ବାରକୋଡ"
+  "billing-method-fi-bank": "ଫିନିସ ବ୍ୟାଙ୍କ ବାରକୋଡ",
+  "billing-method-swiss-qr": "ସ୍ୱିସ QR-ବିଲ",
+  "billing-field-street": "ରାସ୍ତା",
+  "billing-field-building": "ଭବନ ସଂଖ୍ୟା",
+  "billing-field-postcode": "ପିନ କୋଡ"
 }

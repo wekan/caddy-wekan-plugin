@@ -2464,5 +2464,9 @@
   "billing-method-pix": "Pix-pago",
   "billing-field-pix-key": "Pix-ŝlosilo",
   "billing-field-town": "Urbo",
-  "billing-method-fi-bank": "Finna banka strikodo"
+  "billing-method-fi-bank": "Finna banka strikodo",
+  "billing-method-swiss-qr": "Svisa QR-fakturo",
+  "billing-field-street": "Strato",
+  "billing-field-building": "Domnumero",
+  "billing-field-postcode": "Poŝtkodo"
 }

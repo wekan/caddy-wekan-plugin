@@ -2464,5 +2464,9 @@
   "billing-method-pix": "Pix (Berezili)",
   "billing-field-pix-key": "Pix kile",
   "billing-field-town": "Dugu",
-  "billing-method-fi-bank": "Finlandi banki barakode"
+  "billing-method-fi-bank": "Finlandi banki barakode",
+  "billing-method-swiss-qr": "Suwisi QR jatebɔsɛbɛn",
+  "billing-field-street": "Sira",
+  "billing-field-building": "So nimɔrɔ",
+  "billing-field-postcode": "Posi kode"
 }

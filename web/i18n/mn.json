@@ -2464,5 +2464,9 @@
   "billing-method-pix": "Pix (Бразилын төлбөр)",
   "billing-field-pix-key": "Pix түлхүүр",
   "billing-field-town": "Хот",
-  "billing-method-fi-bank": "Финландын банкны зураасан код"
+  "billing-method-fi-bank": "Финландын банкны зураасан код",
+  "billing-method-swiss-qr": "Швейцарийн QR нэхэмжлэх",
+  "billing-field-street": "Гудамж",
+  "billing-field-building": "Байрны дугаар",
+  "billing-field-postcode": "Шуудангийн код"
 }

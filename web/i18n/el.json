@@ -2464,5 +2464,9 @@
   "billing-method-pix": "Πληρωμή με Pix",
   "billing-field-pix-key": "Κλειδί Pix",
   "billing-field-town": "Πόλη",
-  "billing-method-fi-bank": "Φινλανδικός τραπεζικός γραμμωτός κώδικας"
+  "billing-method-fi-bank": "Φινλανδικός τραπεζικός γραμμωτός κώδικας",
+  "billing-method-swiss-qr": "Ελβετικό τιμολόγιο QR",
+  "billing-field-street": "Οδός",
+  "billing-field-building": "Αριθμός κτιρίου",
+  "billing-field-postcode": "Ταχυδρομικός κώδικας"
 }

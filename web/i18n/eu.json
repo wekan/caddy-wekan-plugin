@@ -2464,5 +2464,9 @@
   "billing-method-pix": "Pix bidezko ordainketa",
   "billing-field-pix-key": "Pix gakoa",
   "billing-field-town": "Herria",
-  "billing-method-fi-bank": "Finlandiako banku-barra-kodea"
+  "billing-method-fi-bank": "Finlandiako banku-barra-kodea",
+  "billing-method-swiss-qr": "Suitzako QR faktura",
+  "billing-field-street": "Kalea",
+  "billing-field-building": "Eraikinaren zenbakia",
+  "billing-field-postcode": "Posta-kodea"
 }

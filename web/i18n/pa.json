@@ -2464,5 +2464,9 @@
   "billing-method-pix": "ਪਿਕਸ",
   "billing-field-pix-key": "Pix ਕੁੰਜੀ",
   "billing-field-town": "ਸ਼ਹਿਰ",
-  "billing-method-fi-bank": "ਫਿਨਿਸ਼ ਬੈਂਕ ਬਾਰਕੋਡ"
+  "billing-method-fi-bank": "ਫਿਨਿਸ਼ ਬੈਂਕ ਬਾਰਕੋਡ",
+  "billing-method-swiss-qr": "ਸਵਿਸ QR-ਬਿੱਲ",
+  "billing-field-street": "ਗਲੀ",
+  "billing-field-building": "ਇਮਾਰਤ ਨੰਬਰ",
+  "billing-field-postcode": "ਡਾਕ ਕੋਡ"
 }

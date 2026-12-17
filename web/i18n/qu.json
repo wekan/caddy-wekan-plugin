@@ -2464,5 +2464,9 @@
   "billing-method-pix": "Pix pagay",
   "billing-field-pix-key": "Pix kichana",
   "billing-field-town": "Llaqta",
-  "billing-method-fi-bank": "Finlandiya qullqi wasip siq'i yupaynin"
+  "billing-method-fi-bank": "Finlandiya qullqi wasip siq'i yupaynin",
+  "billing-method-swiss-qr": "Suisa QR chaninchay",
+  "billing-field-street": "Ñan",
+  "billing-field-building": "Wasip yupaynin",
+  "billing-field-postcode": "Chaski yupay"
 }

@@ -2464,5 +2464,9 @@
   "billing-method-pix": "Totongi ʻaki ʻa e Pix",
   "billing-field-pix-key": "Kī Pix",
   "billing-field-town": "Kolo",
-  "billing-method-fi-bank": "Kouti pā ʻa e pangikē ʻo Finilani"
+  "billing-method-fi-bank": "Kouti pā ʻa e pangikē ʻo Finilani",
+  "billing-method-swiss-qr": "Tohi totongi QR ʻo Suisilani",
+  "billing-field-street": "Hala",
+  "billing-field-building": "Fika ʻo e fale",
+  "billing-field-postcode": "Kouti meili"
 }

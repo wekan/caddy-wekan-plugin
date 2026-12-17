@@ -2464,5 +2464,9 @@
   "billing-method-pix": "Pix (Brasil)",
   "billing-field-pix-key": "Kunci Pix",
   "billing-field-town": "Kuta",
-  "billing-method-fi-bank": "Kode garéh bank Finlandia"
+  "billing-method-fi-bank": "Kode garéh bank Finlandia",
+  "billing-method-swiss-qr": "Tagihan QR Swiss",
+  "billing-field-street": "Jalan",
+  "billing-field-building": "Nomor rumoh",
+  "billing-field-postcode": "Kode pos"
 }

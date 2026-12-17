@@ -2464,5 +2464,9 @@
   "billing-method-pix": "Pix-betalning",
   "billing-field-pix-key": "Pix-nyckel",
   "billing-field-town": "Ort",
-  "billing-method-fi-bank": "Finsk bankstreckkod"
+  "billing-method-fi-bank": "Finsk bankstreckkod",
+  "billing-method-swiss-qr": "Schweizisk QR-faktura",
+  "billing-field-street": "Gata",
+  "billing-field-building": "Husnummer",
+  "billing-field-postcode": "Postnummer"
 }

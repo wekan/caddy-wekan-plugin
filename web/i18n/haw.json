@@ -2464,5 +2464,9 @@
   "billing-method-pix": "Uku Pix",
   "billing-field-pix-key": "Kī Pix",
   "billing-field-town": "Kūlanakauhale",
-  "billing-method-fi-bank": "Kaha helu panakō Finilana"
+  "billing-method-fi-bank": "Kaha helu panakō Finilana",
+  "billing-method-swiss-qr": "Pila QR Kuikilana",
+  "billing-field-street": "Alanui",
+  "billing-field-building": "Helu hale",
+  "billing-field-postcode": "Helu leka"
 }

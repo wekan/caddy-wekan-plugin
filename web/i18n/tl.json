@@ -2464,5 +2464,9 @@
   "billing-method-pix": "Bayad sa Pix",
   "billing-field-pix-key": "Susi ng Pix",
   "billing-field-town": "Bayan",
-  "billing-method-fi-bank": "Barcode ng bangko sa Finland"
+  "billing-method-fi-bank": "Barcode ng bangko sa Finland",
+  "billing-method-swiss-qr": "Swiss na QR-kuwenta",
+  "billing-field-street": "Kalye",
+  "billing-field-building": "Numero ng gusali",
+  "billing-field-postcode": "Kodigo postal"
 }

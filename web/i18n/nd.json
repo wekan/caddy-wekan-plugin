@@ -2464,5 +2464,9 @@
   "billing-method-pix": "I-Pix",
   "billing-field-pix-key": "Ukhiye we-Pix",
   "billing-field-town": "Idolobho",
-  "billing-method-fi-bank": "Ibhakhodi yebhanga laseFinland"
+  "billing-method-fi-bank": "Ibhakhodi yebhanga laseFinland",
+  "billing-method-swiss-qr": "I-invoyisi ye-QR yaseSwitzerland",
+  "billing-field-street": "Umgwaqo",
+  "billing-field-building": "Inombolo yesakhiwo",
+  "billing-field-postcode": "Ikhodi yeposi"
 }

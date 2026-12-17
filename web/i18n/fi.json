@@ -2464,5 +2464,9 @@
   "billing-method-pix": "Pix-maksu",
   "billing-field-pix-key": "Pix-avain",
   "billing-field-town": "Postitoimipaikka",
-  "billing-method-fi-bank": "Suomalainen pankkiviivakoodi"
+  "billing-method-fi-bank": "Suomalainen pankkiviivakoodi",
+  "billing-method-swiss-qr": "Sveitsin QR-lasku",
+  "billing-field-street": "Katuosoite",
+  "billing-field-building": "Talon numero",
+  "billing-field-postcode": "Postinumero"
 }

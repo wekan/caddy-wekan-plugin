@@ -2464,5 +2464,9 @@
   "billing-method-pix": "Pix (Brazil)",
   "billing-field-pix-key": "Alc'hwez Pix",
   "billing-field-town": "Kêr",
-  "billing-method-fi-bank": "Barrennkod bank Finland"
+  "billing-method-fi-bank": "Barrennkod bank Finland",
+  "billing-method-swiss-qr": "Fakturenn QR Suis",
+  "billing-field-street": "Straed",
+  "billing-field-building": "Niverenn ti",
+  "billing-field-postcode": "Kod-post"
 }

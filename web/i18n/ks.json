@@ -2464,5 +2464,9 @@
   "billing-method-pix": "Pix ادایگی",
   "billing-field-pix-key": "Pix کُنٛز",
   "billing-field-town": "شہر",
-  "billing-method-fi-bank": "فِنِش بینک بارکوڈ"
+  "billing-method-fi-bank": "فِنِش بینک بارکوڈ",
+  "billing-method-swiss-qr": "سوِس QR-بِل",
+  "billing-field-street": "سڑک",
+  "billing-field-building": "عمارت نمبر",
+  "billing-field-postcode": "ڈاک کوڈ"
 }

@@ -2464,5 +2464,9 @@
   "billing-method-pix": "Plată Pix",
   "billing-field-pix-key": "Cheie Pix",
   "billing-field-town": "Localitate",
-  "billing-method-fi-bank": "Cod de bare bancar finlandez"
+  "billing-method-fi-bank": "Cod de bare bancar finlandez",
+  "billing-method-swiss-qr": "Factură QR elvețiană",
+  "billing-field-street": "Stradă",
+  "billing-field-building": "Număr clădire",
+  "billing-field-postcode": "Cod poștal"
 }

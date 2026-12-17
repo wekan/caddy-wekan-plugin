@@ -2464,5 +2464,9 @@
   "billing-method-pix": "Betalen met Pix",
   "billing-field-pix-key": "Pix-sleutel",
   "billing-field-town": "Gemeente",
-  "billing-method-fi-bank": "Finse bankstreepjescode"
+  "billing-method-fi-bank": "Finse bankstreepjescode",
+  "billing-method-swiss-qr": "Zwitserse QR-factuur",
+  "billing-field-street": "Straat",
+  "billing-field-building": "Huisnummer",
+  "billing-field-postcode": "Postcode van de gemeente"
 }

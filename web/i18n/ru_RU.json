@@ -2464,5 +2464,9 @@
   "billing-method-pix": "Оплата Pix",
   "billing-field-pix-key": "Ключ Pix",
   "billing-field-town": "Город",
-  "billing-method-fi-bank": "Финский банковский штрихкод"
+  "billing-method-fi-bank": "Финский банковский штрихкод",
+  "billing-method-swiss-qr": "Швейцарский QR-счёт",
+  "billing-field-street": "Улица",
+  "billing-field-building": "Номер дома",
+  "billing-field-postcode": "Почтовый индекс"
 }

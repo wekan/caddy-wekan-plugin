@@ -2464,5 +2464,9 @@
   "billing-method-pix": "Pix (البرازيل)",
   "billing-field-pix-key": "مفتاح Pix",
   "billing-field-town": "المدينة",
-  "billing-method-fi-bank": "الرمز الشريطي للبنوك الفنلندية"
+  "billing-method-fi-bank": "الرمز الشريطي للبنوك الفنلندية",
+  "billing-method-swiss-qr": "فاتورة QR السويسرية",
+  "billing-field-street": "الشارع",
+  "billing-field-building": "رقم المبنى",
+  "billing-field-postcode": "الرمز البريدي"
 }

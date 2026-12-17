@@ -2464,5 +2464,9 @@
   "billing-method-pix": "Pix გადახდა",
   "billing-field-pix-key": "Pix გასაღები",
   "billing-field-town": "ქალაქი",
-  "billing-method-fi-bank": "ფინური საბანკო შტრიხკოდი"
+  "billing-method-fi-bank": "ფინური საბანკო შტრიხკოდი",
+  "billing-method-swiss-qr": "შვეიცარიული QR ანგარიში",
+  "billing-field-street": "ქუჩა",
+  "billing-field-building": "შენობის ნომერი",
+  "billing-field-postcode": "საფოსტო ინდექსი"
 }

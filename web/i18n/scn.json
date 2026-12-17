@@ -2464,5 +2464,9 @@
   "billing-method-pix": "Pagamentu Pix",
   "billing-field-pix-key": "Chiavi Pix",
   "billing-field-town": "Paisi o cità",
-  "billing-method-fi-bank": "Còdici a barri bancariu finlannisi"
+  "billing-method-fi-bank": "Còdici a barri bancariu finlannisi",
+  "billing-method-swiss-qr": "Fattura QR svìzzira",
+  "billing-field-street": "Strata",
+  "billing-field-building": "Nùmmuru cìvicu",
+  "billing-field-postcode": "Còdici pustali"
 }

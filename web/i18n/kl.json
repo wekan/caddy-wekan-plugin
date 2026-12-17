@@ -2464,5 +2464,9 @@
   "billing-method-pix": "Pix-imik akiliineq",
   "billing-field-pix-key": "Pix-imut tuuttaat",
   "billing-field-town": "Illoqarfik",
-  "billing-method-fi-bank": "Finlandimi aningaaserivimmi stregkode"
+  "billing-method-fi-bank": "Finlandimi aningaaserivimmi stregkode",
+  "billing-method-swiss-qr": "Schweizimi QR-akiligassiissut",
+  "billing-field-street": "Aqqusineq",
+  "billing-field-building": "Illup normua",
+  "billing-field-postcode": "Allakkerivimmi normu"
 }

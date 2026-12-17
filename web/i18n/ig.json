@@ -2464,5 +2464,9 @@
   "billing-method-pix": "Ịkwụ ụgwọ Pix",
   "billing-field-pix-key": "Igodo Pix",
   "billing-field-town": "Obodo mepere emepe",
-  "billing-method-fi-bank": "Koodu ogwe ụlọ akụ Finland"
+  "billing-method-fi-bank": "Koodu ogwe ụlọ akụ Finland",
+  "billing-method-swiss-qr": "Akwụkwọ ụgwọ QR Switzerland",
+  "billing-field-street": "Okporo ụzọ",
+  "billing-field-building": "Nọmba ụlọ",
+  "billing-field-postcode": "Koodu nzipu ozi"
 }

@@ -2464,5 +2464,9 @@
   "billing-method-pix": "Pix ᐊᑭᓕᐅᕐᓂᖅ",
   "billing-field-pix-key": "Pix ᐃᒪᕐᕆᐅᑎ",
   "billing-field-town": "ᓄᓇᓕᒃ",
-  "billing-method-fi-bank": "ᐱᓐᓛᓐᑦ ᑮᓇᐅᔭᓕᕆᕝᕕᐊᑕ ᓈᓴᐅᑎᖓ"
+  "billing-method-fi-bank": "ᐱᓐᓛᓐᑦ ᑮᓇᐅᔭᓕᕆᕝᕕᐊᑕ ᓈᓴᐅᑎᖓ",
+  "billing-method-swiss-qr": "ᓱᐃᔅ QR ᐊᑭᓕᒃᓴᖅ",
+  "billing-field-street": "ᐊᖁᑦ",
+  "billing-field-building": "ᐃᓪᓗᐅᑉ ᓈᓴᐅᑎᖓ",
+  "billing-field-postcode": "ᑎᑎᖅᑲᓕᕆᕝᕕᐅᑉ ᓈᓴᐅᑎᖓ"
 }

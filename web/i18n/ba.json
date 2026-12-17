@@ -2464,5 +2464,9 @@
   "billing-method-pix": "Pix (Бразилия)",
   "billing-field-pix-key": "Pix асҡысы",
   "billing-field-town": "Ҡала",
-  "billing-method-fi-bank": "Финляндия банкы штрих-коды"
+  "billing-method-fi-bank": "Финляндия банкы штрих-коды",
+  "billing-method-swiss-qr": "Швейцария QR-иҫәбе",
+  "billing-field-street": "Урам",
+  "billing-field-building": "Бина номеры",
+  "billing-field-postcode": "Почта индексы"
 }

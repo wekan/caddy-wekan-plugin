@@ -2464,5 +2464,9 @@
   "billing-method-pix": "Kukhokha nge-Pix",
   "billing-field-pix-key": "Sikhiya se-Pix",
   "billing-field-town": "Lidolobha",
-  "billing-method-fi-bank": "Libhakhodi lelibhange laseFinland"
+  "billing-method-fi-bank": "Libhakhodi lelibhange laseFinland",
+  "billing-method-swiss-qr": "Libhili le-QR laseSwitzerland",
+  "billing-field-street": "Umgwaco",
+  "billing-field-building": "Inombolo yendlu",
+  "billing-field-postcode": "Ikhodi yeposi"
 }

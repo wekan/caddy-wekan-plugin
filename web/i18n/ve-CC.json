@@ -2464,5 +2464,9 @@
   "billing-method-pix": "Pagamento co Pix",
   "billing-field-pix-key": "Ciave Pix",
   "billing-field-town": "Sità",
-  "billing-method-fi-bank": "Còdeze a bare bancario fiłandeze"
+  "billing-method-fi-bank": "Còdeze a bare bancario fiłandeze",
+  "billing-method-swiss-qr": "Fatura QR svìsara",
+  "billing-field-street": "Strada",
+  "billing-field-building": "Nùmaro sìvego",
+  "billing-field-postcode": "CAP"
 }

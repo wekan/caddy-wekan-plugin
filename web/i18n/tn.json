@@ -2464,5 +2464,9 @@
   "billing-method-pix": "Tuelo ka Pix",
   "billing-field-pix-key": "Senotlolo sa Pix",
   "billing-field-town": "Toropo",
-  "billing-method-fi-bank": "Khoutubara ya banka ya Finland"
+  "billing-method-fi-bank": "Khoutubara ya banka ya Finland",
+  "billing-method-swiss-qr": "Inboise ya QR ya Switzerland",
+  "billing-field-street": "Mmila",
+  "billing-field-building": "Nomoro ya kago",
+  "billing-field-postcode": "Khoutu ya poso"
 }

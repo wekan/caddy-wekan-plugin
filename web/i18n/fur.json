@@ -2464,5 +2464,9 @@
   "billing-method-pix": "Paiament Pix",
   "billing-field-pix-key": "Clâf Pix",
   "billing-field-town": "Citât",
-  "billing-method-fi-bank": "Codiç a barris bancjari finlandês"
+  "billing-method-fi-bank": "Codiç a barris bancjari finlandês",
+  "billing-method-swiss-qr": "Fature QR svuizare",
+  "billing-field-street": "Strade",
+  "billing-field-building": "Numar civic",
+  "billing-field-postcode": "Codiç postâl"
 }

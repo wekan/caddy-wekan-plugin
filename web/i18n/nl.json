@@ -2464,5 +2464,9 @@
   "billing-method-pix": "Pix (Braziliaanse betaling)",
   "billing-field-pix-key": "Pix-sleutel",
   "billing-field-town": "Plaats",
-  "billing-method-fi-bank": "Finse bankbarcode"
+  "billing-method-fi-bank": "Finse bankbarcode",
+  "billing-method-swiss-qr": "Zwitserse QR-factuur",
+  "billing-field-street": "Straat",
+  "billing-field-building": "Huisnummer",
+  "billing-field-postcode": "Postcode (bijv. 1234 AB)"
 }

@@ -2464,5 +2464,9 @@
   "billing-method-pix": "Hlawula nge-Pix",
   "billing-field-pix-key": "Isitshixo se-Pix",
   "billing-field-town": "Idolophu",
-  "billing-method-fi-bank": "Ibhakhowudi yebhanki yaseFinland"
+  "billing-method-fi-bank": "Ibhakhowudi yebhanki yaseFinland",
+  "billing-method-swiss-qr": "I-invoyisi ye-QR yaseSwitzerland",
+  "billing-field-street": "Isitrato",
+  "billing-field-building": "Inombolo yesakhiwo",
+  "billing-field-postcode": "Ikhowudi yeposi"
 }

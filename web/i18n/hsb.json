@@ -2464,5 +2464,9 @@
   "billing-method-pix": "Pix-płaćenje",
   "billing-field-pix-key": "Pix-kluč",
   "billing-field-town": "Město",
-  "billing-method-fi-bank": "Finski bankowy smužkowy kod"
+  "billing-method-fi-bank": "Finski bankowy smužkowy kod",
+  "billing-method-swiss-qr": "Šwicarska QR-zličbowanka",
+  "billing-field-street": "Dróha",
+  "billing-field-building": "Čisło domu",
+  "billing-field-postcode": "Póstowe čisło"
 }

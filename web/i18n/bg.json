@@ -2464,5 +2464,9 @@
   "billing-method-pix": "Pix (Бразилия)",
   "billing-field-pix-key": "Pix ключ",
   "billing-field-town": "Населено място",
-  "billing-method-fi-bank": "Финландски банков баркод"
+  "billing-method-fi-bank": "Финландски банков баркод",
+  "billing-method-swiss-qr": "Швейцарска QR фактура",
+  "billing-field-street": "Улица",
+  "billing-field-building": "Номер на сграда",
+  "billing-field-postcode": "Пощенски код"
 }

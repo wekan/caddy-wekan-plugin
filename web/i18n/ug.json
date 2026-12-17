@@ -2464,5 +2464,9 @@
   "billing-method-pix": "Pix بىلەن تۆلەش",
   "billing-field-pix-key": "Pix ئاچقۇچى",
   "billing-field-town": "شەھەر",
-  "billing-method-fi-bank": "فىنلاندىيە بانكا تاياقچە كودى"
+  "billing-method-fi-bank": "فىنلاندىيە بانكا تاياقچە كودى",
+  "billing-method-swiss-qr": "شىۋېتسارىيە QR ھېساباتى",
+  "billing-field-street": "كوچا",
+  "billing-field-building": "بىنا نومۇرى",
+  "billing-field-postcode": "پوچتا نومۇرى"
 }

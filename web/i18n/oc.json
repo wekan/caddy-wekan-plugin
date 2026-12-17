@@ -2464,5 +2464,9 @@
   "billing-method-pix": "Pix (pagament brasilian)",
   "billing-field-pix-key": "Clau Pix",
   "billing-field-town": "Vila",
-  "billing-method-fi-bank": "Còdi de barras bancari finlandés"
+  "billing-method-fi-bank": "Còdi de barras bancari finlandés",
+  "billing-method-swiss-qr": "Factura QR soïssa",
+  "billing-field-street": "Carrièra",
+  "billing-field-building": "Numèro de bastiment",
+  "billing-field-postcode": "Còdi postal"
 }

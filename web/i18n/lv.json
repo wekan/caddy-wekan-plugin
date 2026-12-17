@@ -2464,5 +2464,9 @@
   "billing-method-pix": "Pix (Brazīlijas maksājums)",
   "billing-field-pix-key": "Pix atslēga",
   "billing-field-town": "Pilsēta",
-  "billing-method-fi-bank": "Somijas bankas svītrkods"
+  "billing-method-fi-bank": "Somijas bankas svītrkods",
+  "billing-method-swiss-qr": "Šveices QR rēķins",
+  "billing-field-street": "Iela",
+  "billing-field-building": "Ēkas numurs",
+  "billing-field-postcode": "Pasta indekss"
 }

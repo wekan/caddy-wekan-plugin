@@ -46,6 +46,8 @@
     if .FinnishImage
       img.shop-bank-barcode(src="{{.FinnishImage}}", alt="{{t $.L `billing-method-fi-bank`}}", style="max-width:100%;height:auto")
       p(dir="ltr", style="overflow-wrap:anywhere") {{.FinnishCode}}
+    if .SwissImage
+      img.shop-payment-qr(src="{{.SwissImage}}", alt="{{t $.L `billing-method-swiss-qr`}}")
     if .PixImage
       img.shop-payment-qr(src="{{.PixImage}}", alt="{{t $.L `billing-method-pix`}}")
     if .SwishImage

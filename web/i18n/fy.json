@@ -2464,5 +2464,9 @@
   "billing-method-pix": "Pix-betelling",
   "billing-field-pix-key": "Pix-kaai",
   "billing-field-town": "Plak",
-  "billing-method-fi-bank": "Finske bankbarkoade"
+  "billing-method-fi-bank": "Finske bankbarkoade",
+  "billing-method-swiss-qr": "Switserske QR-faktuer",
+  "billing-field-street": "Strjitte",
+  "billing-field-building": "Hûsnûmer",
+  "billing-field-postcode": "Postkoade"
 }

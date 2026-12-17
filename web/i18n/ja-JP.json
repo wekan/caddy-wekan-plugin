@@ -2464,5 +2464,9 @@
   "billing-method-pix": "Pix 決済",
   "billing-field-pix-key": "Pix キー",
   "billing-field-town": "市区町村",
-  "billing-method-fi-bank": "フィンランド銀行バーコード"
+  "billing-method-fi-bank": "フィンランド銀行バーコード",
+  "billing-method-swiss-qr": "スイス QR 請求書",
+  "billing-field-street": "通り",
+  "billing-field-building": "番地",
+  "billing-field-postcode": "郵便番号"
 }

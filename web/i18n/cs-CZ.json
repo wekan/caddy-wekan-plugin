@@ -2464,5 +2464,9 @@
   "billing-method-pix": "Platba Pix",
   "billing-field-pix-key": "Klíč Pix",
   "billing-field-town": "Obec",
-  "billing-method-fi-bank": "Finský bankovní čárový kód"
+  "billing-method-fi-bank": "Finský bankovní čárový kód",
+  "billing-method-swiss-qr": "Švýcarská QR faktura",
+  "billing-field-street": "Ulice",
+  "billing-field-building": "Číslo popisné",
+  "billing-field-postcode": "PSČ"
 }

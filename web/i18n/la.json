@@ -2464,5 +2464,9 @@
   "billing-method-pix": "Pix (solutio Brasiliensis)",
   "billing-field-pix-key": "Clavis Pix",
   "billing-field-town": "Oppidum",
-  "billing-method-fi-bank": "Codex virgatus argentariae Finnicae"
+  "billing-method-fi-bank": "Codex virgatus argentariae Finnicae",
+  "billing-method-swiss-qr": "Ratio QR Helvetica",
+  "billing-field-street": "Via",
+  "billing-field-building": "Numerus aedificii",
+  "billing-field-postcode": "Codex postalis"
 }

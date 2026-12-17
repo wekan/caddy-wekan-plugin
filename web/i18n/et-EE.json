@@ -2464,5 +2464,9 @@
   "billing-method-pix": "Pixi makse",
   "billing-field-pix-key": "Pixi võti",
   "billing-field-town": "Linn",
-  "billing-method-fi-bank": "Soome panga vöötkood"
+  "billing-method-fi-bank": "Soome panga vöötkood",
+  "billing-method-swiss-qr": "Šveitsi QR-arve",
+  "billing-field-street": "Tänav",
+  "billing-field-building": "Majanumber",
+  "billing-field-postcode": "Postiindeks"
 }

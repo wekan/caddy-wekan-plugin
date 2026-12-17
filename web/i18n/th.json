@@ -2464,5 +2464,9 @@
   "billing-method-pix": "ชำระด้วย Pix",
   "billing-field-pix-key": "คีย์ Pix",
   "billing-field-town": "เมือง",
-  "billing-method-fi-bank": "บาร์โค้ดธนาคารฟินแลนด์"
+  "billing-method-fi-bank": "บาร์โค้ดธนาคารฟินแลนด์",
+  "billing-method-swiss-qr": "ใบแจ้งหนี้ QR สวิส",
+  "billing-field-street": "ถนน",
+  "billing-field-building": "เลขที่อาคาร",
+  "billing-field-postcode": "รหัสไปรษณีย์"
 }

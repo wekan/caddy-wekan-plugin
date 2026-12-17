@@ -2464,5 +2464,9 @@
   "billing-method-pix": "Pagamento Pix",
   "billing-field-pix-key": "Chiave Pix",
   "billing-field-town": "Città",
-  "billing-method-fi-bank": "Codice a barre bancario finlandese"
+  "billing-method-fi-bank": "Codice a barre bancario finlandese",
+  "billing-method-swiss-qr": "QR-fattura svizzera",
+  "billing-field-street": "Via",
+  "billing-field-building": "Numero civico",
+  "billing-field-postcode": "CAP"
 }

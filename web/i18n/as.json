@@ -2464,5 +2464,9 @@
   "billing-method-pix": "Pix (ব্ৰাজিল)",
   "billing-field-pix-key": "Pix চাবি",
   "billing-field-town": "চহৰ",
-  "billing-method-fi-bank": "ফিনলেণ্ডৰ বেংক বাৰক'ড"
+  "billing-method-fi-bank": "ফিনলেণ্ডৰ বেংক বাৰক'ড",
+  "billing-method-swiss-qr": "ছুইছ QR-বিল",
+  "billing-field-street": "পথ",
+  "billing-field-building": "অট্টালিকা নম্বৰ",
+  "billing-field-postcode": "পিন ক'ড"
 }

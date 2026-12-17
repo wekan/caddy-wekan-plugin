@@ -2464,5 +2464,9 @@
   "billing-method-pix": "Pembayaran Pix",
   "billing-field-pix-key": "Kunci Pix",
   "billing-field-town": "Kota",
-  "billing-method-fi-bank": "Kode batang bank Finlandia"
+  "billing-method-fi-bank": "Kode batang bank Finlandia",
+  "billing-method-swiss-qr": "Tagihan QR Swiss",
+  "billing-field-street": "Jalan",
+  "billing-field-building": "Nomor bangunan",
+  "billing-field-postcode": "Kode pos"
 }

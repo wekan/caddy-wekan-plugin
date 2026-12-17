@@ -2464,5 +2464,9 @@
   "billing-method-pix": "Pix ile ödeme",
   "billing-field-pix-key": "Pix anahtarı",
   "billing-field-town": "Şehir",
-  "billing-method-fi-bank": "Fin banka barkodu"
+  "billing-method-fi-bank": "Fin banka barkodu",
+  "billing-method-swiss-qr": "İsviçre QR faturası",
+  "billing-field-street": "Sokak",
+  "billing-field-building": "Bina numarası",
+  "billing-field-postcode": "Posta kodu"
 }

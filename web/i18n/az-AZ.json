@@ -2464,5 +2464,9 @@
   "billing-method-pix": "Pix (Braziliya)",
   "billing-field-pix-key": "Pix açarı",
   "billing-field-town": "Şəhər",
-  "billing-method-fi-bank": "Fin bank ştrix-kodu"
+  "billing-method-fi-bank": "Fin bank ştrix-kodu",
+  "billing-method-swiss-qr": "İsveçrə QR-hesabı",
+  "billing-field-street": "Küçə",
+  "billing-field-building": "Bina nömrəsi",
+  "billing-field-postcode": "Poçt indeksi"
 }

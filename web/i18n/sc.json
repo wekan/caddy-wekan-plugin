@@ -2464,5 +2464,9 @@
   "billing-method-pix": "Pagamentu Pix",
   "billing-field-pix-key": "Crae Pix",
   "billing-field-town": "Bidda",
-  "billing-method-fi-bank": "Còdighe a barras bancàriu finlandesu"
+  "billing-method-fi-bank": "Còdighe a barras bancàriu finlandesu",
+  "billing-method-swiss-qr": "Fatura QR isvìtzera",
+  "billing-field-street": "Carrera",
+  "billing-field-building": "Nùmeru tzìvicu",
+  "billing-field-postcode": "Còdighe postale"
 }

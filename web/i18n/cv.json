@@ -2464,5 +2464,9 @@
   "billing-method-pix": "Pix тӳлевӗ",
   "billing-field-pix-key": "Pix ҫӑраҫҫи",
   "billing-field-town": "Хула",
-  "billing-method-fi-bank": "Финлянди банк штрих-кочӗ"
+  "billing-method-fi-bank": "Финлянди банк штрих-кочӗ",
+  "billing-method-swiss-qr": "Швейцари QR-шучӗ",
+  "billing-field-street": "Урам",
+  "billing-field-building": "Ҫурт номерӗ",
+  "billing-field-postcode": "Почта индексӗ"
 }

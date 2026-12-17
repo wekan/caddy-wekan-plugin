@@ -2464,5 +2464,9 @@
   "billing-method-pix": "Tefo ka Pix",
   "billing-field-pix-key": "Senotlolo sa Pix",
   "billing-field-town": "Toropo",
-  "billing-method-fi-bank": "Barekhoutu ya banka ya Finland"
+  "billing-method-fi-bank": "Barekhoutu ya banka ya Finland",
+  "billing-method-swiss-qr": "Bili ya QR ya Switzerland",
+  "billing-field-street": "Seterata",
+  "billing-field-building": "Nomoro ya moaho",
+  "billing-field-postcode": "Khoutu ya poso"
 }

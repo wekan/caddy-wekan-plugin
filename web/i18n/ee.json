@@ -2464,5 +2464,9 @@
   "billing-method-pix": "Pix fexexe",
   "billing-field-pix-key": "Pix safui",
   "billing-field-town": "Du",
-  "billing-method-fi-bank": "Finland gadzraɖoƒe ƒe barcode"
+  "billing-method-fi-bank": "Finland gadzraɖoƒe ƒe barcode",
+  "billing-method-swiss-qr": "Switzerland ƒe QR fexegbalẽ",
+  "billing-field-street": "Mɔ",
+  "billing-field-building": "Xɔ ƒe xexlẽdzesi",
+  "billing-field-postcode": "Posɔ xexlẽdzesi"
 }

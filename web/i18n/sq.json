@@ -2464,5 +2464,9 @@
   "billing-method-pix": "Pagesë me Pix",
   "billing-field-pix-key": "Çelësi Pix",
   "billing-field-town": "Qyteti",
-  "billing-method-fi-bank": "Barkod bankar finlandez"
+  "billing-method-fi-bank": "Barkod bankar finlandez",
+  "billing-method-swiss-qr": "Faturë QR zvicerane",
+  "billing-field-street": "Rruga",
+  "billing-field-building": "Numri i ndërtesës",
+  "billing-field-postcode": "Kodi postar"
 }

@@ -2464,5 +2464,9 @@
   "billing-method-pix": "Plãtiri Pix",
   "billing-field-pix-key": "Clidã Pix",
   "billing-field-town": "Hoarã",
-  "billing-method-fi-bank": "Codu cu bari a bancãljei finlandezã"
+  "billing-method-fi-bank": "Codu cu bari a bancãljei finlandezã",
+  "billing-method-swiss-qr": "Facturã QR elvetsianã",
+  "billing-field-street": "Cali",
+  "billing-field-building": "Numirlu a casãljei",
+  "billing-field-postcode": "Codu poshtal"
 }

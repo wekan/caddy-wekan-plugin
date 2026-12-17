@@ -2464,5 +2464,9 @@
   "billing-method-pix": "Pix بیلن تۉلاو",
   "billing-field-pix-key": "Pix کلیتی",
   "billing-field-town": "شهر",
-  "billing-method-fi-bank": "فینلندیه بانک شتریخ-کادی"
+  "billing-method-fi-bank": "فینلندیه بانک شتریخ-کادی",
+  "billing-method-swiss-qr": "شویتسریه QR-حسابی",
+  "billing-field-street": "کۉچه",
+  "billing-field-building": "اوی رقمی",
+  "billing-field-postcode": "پوچته ایندکسی"
 }

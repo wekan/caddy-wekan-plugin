@@ -2464,5 +2464,9 @@
   "billing-method-pix": "Pix (ħlas Brażiljan)",
   "billing-field-pix-key": "Ċavetta Pix",
   "billing-field-town": "Belt",
-  "billing-method-fi-bank": "Barcode bankarju Finlandiż"
+  "billing-method-fi-bank": "Barcode bankarju Finlandiż",
+  "billing-method-swiss-qr": "Kont QR Żvizzeru",
+  "billing-field-street": "Triq",
+  "billing-field-building": "Numru tal-bini",
+  "billing-field-postcode": "Kodiċi postali"
 }

@@ -2464,5 +2464,9 @@
   "billing-method-pix": "Sanwó pẹ̀lú Pix",
   "billing-field-pix-key": "Kọ́kọ́rọ́ Pix",
   "billing-field-town": "Ìlú",
-  "billing-method-fi-bank": "Kóòdù ìlà báńkì Finland"
+  "billing-method-fi-bank": "Kóòdù ìlà báńkì Finland",
+  "billing-method-swiss-qr": "Ìwé-owó QR ti Switzerland",
+  "billing-field-street": "Òpópónà",
+  "billing-field-building": "Nọmba ilé",
+  "billing-field-postcode": "Kóòdù ìfìwéránṣẹ́"
 }

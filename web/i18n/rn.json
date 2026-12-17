@@ -2464,5 +2464,9 @@
   "billing-method-pix": "Kuriha na Pix",
   "billing-field-pix-key": "Urufunguzo rwa Pix",
   "billing-field-town": "Igisagara",
-  "billing-method-fi-bank": "Kode y'imirongo ya banki yo muri Finilande"
+  "billing-method-fi-bank": "Kode y'imirongo ya banki yo muri Finilande",
+  "billing-method-swiss-qr": "Inyemezabuguzi QR yo mu Busuwisi",
+  "billing-field-street": "Ibarabara",
+  "billing-field-building": "Inomero y'inzu",
+  "billing-field-postcode": "Kode y'iposita"
 }

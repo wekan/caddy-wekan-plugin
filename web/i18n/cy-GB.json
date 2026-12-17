@@ -2464,5 +2464,9 @@
   "billing-method-pix": "Taliad Pix",
   "billing-field-pix-key": "Allwedd Pix",
   "billing-field-town": "Tref",
-  "billing-method-fi-bank": "Cod bar banc o'r Ffindir"
+  "billing-method-fi-bank": "Cod bar banc o'r Ffindir",
+  "billing-method-swiss-qr": "Bil QR y Swistir",
+  "billing-field-street": "Stryd",
+  "billing-field-building": "Rhif adeilad",
+  "billing-field-postcode": "Cod post"
 }

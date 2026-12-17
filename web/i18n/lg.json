@@ -2464,5 +2464,9 @@
   "billing-method-pix": "Pix (okusasula kwa Brazil)",
   "billing-field-pix-key": "Ekisumuluzo kya Pix",
   "billing-field-town": "Ekibuga",
-  "billing-method-fi-bank": "Barcode ya bbanka ya Finland"
+  "billing-method-fi-bank": "Barcode ya bbanka ya Finland",
+  "billing-method-swiss-qr": "Olupapula lwa QR olwa Switzerland",
+  "billing-field-street": "Oluguudo",
+  "billing-field-building": "Ennamba y'ekizimbe",
+  "billing-field-postcode": "Koodi ya poosita"
 }

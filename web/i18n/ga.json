@@ -2464,5 +2464,9 @@
   "billing-method-pix": "Íocaíocht Pix",
   "billing-field-pix-key": "Eochair Pix",
   "billing-field-town": "Baile",
-  "billing-method-fi-bank": "Barrachód bainc na Fionlainne"
+  "billing-method-fi-bank": "Barrachód bainc na Fionlainne",
+  "billing-method-swiss-qr": "Bille QR na hEilvéise",
+  "billing-field-street": "Sráid",
+  "billing-field-building": "Uimhir an fhoirgnimh",
+  "billing-field-postcode": "Cód poist"
 }

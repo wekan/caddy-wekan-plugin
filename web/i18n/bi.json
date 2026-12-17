@@ -2464,5 +2464,9 @@
   "billing-method-pix": "Pix (Brasil)",
   "billing-field-pix-key": "Pix ki",
   "billing-field-town": "Taon",
-  "billing-method-fi-bank": "Finlan bank baakod"
+  "billing-method-fi-bank": "Finlan bank baakod",
+  "billing-method-swiss-qr": "Swis QR bil",
+  "billing-field-street": "Rod",
+  "billing-field-building": "Namba blong haos",
+  "billing-field-postcode": "Pos kod"
 }

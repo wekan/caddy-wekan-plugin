@@ -2464,5 +2464,9 @@
   "billing-method-pix": "Totogi Pix",
   "billing-field-pix-key": "Ki Pix",
   "billing-field-town": "Taulaga",
-  "billing-method-fi-bank": "Pa koti a faletupe Finelani"
+  "billing-method-fi-bank": "Pa koti a faletupe Finelani",
+  "billing-method-swiss-qr": "Pili QR a Suiselani",
+  "billing-field-street": "Auala",
+  "billing-field-building": "Numera o le fale",
+  "billing-field-postcode": "Numera o le meli"
 }

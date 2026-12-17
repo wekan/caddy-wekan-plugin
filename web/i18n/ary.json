@@ -2464,5 +2464,9 @@
   "billing-method-pix": "Pix (البرازيل)",
   "billing-field-pix-key": "مفتاح Pix",
   "billing-field-town": "المدينة",
-  "billing-method-fi-bank": "الكود ديال البنك الفنلندي"
+  "billing-method-fi-bank": "الكود ديال البنك الفنلندي",
+  "billing-method-swiss-qr": "فاكتورة QR السويسرية",
+  "billing-field-street": "الزنقة",
+  "billing-field-building": "رقم البناية",
+  "billing-field-postcode": "الكود البريدي"
 }

@@ -2464,5 +2464,9 @@
   "billing-method-pix": "Pajament Pix",
   "billing-field-pix-key": "Clav Pix",
   "billing-field-town": "Lieu",
-  "billing-method-fi-bank": "Code a stangas bancar finlandais"
+  "billing-method-fi-bank": "Code a stangas bancar finlandais",
+  "billing-method-swiss-qr": "Quint QR svizzer",
+  "billing-field-street": "Via",
+  "billing-field-building": "Numer da chasa",
+  "billing-field-postcode": "Numer postal"
 }

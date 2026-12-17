@@ -2464,5 +2464,9 @@
   "billing-method-pix": "Pei long Pix",
   "billing-field-pix-key": "Ki bilong Pix",
   "billing-field-town": "Taun",
-  "billing-method-fi-bank": "Ba kod bilong beng bilong Finlan"
+  "billing-method-fi-bank": "Ba kod bilong beng bilong Finlan",
+  "billing-method-swiss-qr": "QR bil bilong Swis",
+  "billing-field-street": "Rot",
+  "billing-field-building": "Namba bilong haus",
+  "billing-field-postcode": "Kod bilong pos"
 }

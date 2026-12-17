@@ -2464,5 +2464,9 @@
   "billing-method-pix": "Khokha nge-Pix",
   "billing-field-pix-key": "Ukhiye we-Pix",
   "billing-field-town": "Idolobha",
-  "billing-method-fi-bank": "Ibhakhodi yebhange laseFinland"
+  "billing-method-fi-bank": "Ibhakhodi yebhange laseFinland",
+  "billing-method-swiss-qr": "I-invoyisi ye-QR yaseSwitzerland",
+  "billing-field-street": "Umgwaqo",
+  "billing-field-building": "Inombolo yesakhiwo",
+  "billing-field-postcode": "Ikhodi yeposi"
 }

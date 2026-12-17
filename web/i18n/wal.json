@@ -2464,5 +2464,9 @@
   "billing-method-pix": "Pixan qanxxiyoogaa",
   "billing-field-pix-key": "Pix qulfiyaa",
   "billing-field-town": "Kataman",
-  "billing-method-fi-bank": "Fiinlaandi baankiyaa baarkoodiyaa"
+  "billing-method-fi-bank": "Fiinlaandi baankiyaa baarkoodiyaa",
+  "billing-method-swiss-qr": "Siwiizerlaandi QR qanxxiyo xuufiyaa",
+  "billing-field-street": "Ogiyaa",
+  "billing-field-building": "Keettaa qoodaa",
+  "billing-field-postcode": "Posxaa koodiyaa"
 }

@@ -156,6 +156,11 @@ func (s *Server) shopSettingsPage(w http.ResponseWriter, r *http.Request, u *Use
 	}
 	pixIndex, pix := shopEditableMethod(shopPaymentMethods(settings), "pix")
 	pixEnabled := pixIndex < 0 || asM(shopPaymentMethods(settings)[pixIndex])["enabled"] != false
+	swissIndex, swiss := shopEditableMethod(shopPaymentMethods(settings), "swiss-qr")
+	if swiss == nil {
+		swiss = bson.M{}
+	}
+	swissEnabled := swissIndex < 0 || asM(shopPaymentMethods(settings)[swissIndex])["enabled"] != false
 	upiIndex, upi := shopEditableMethod(shopPaymentMethods(settings), "upi")
 	upiEnabled := upiIndex < 0 || asM(shopPaymentMethods(settings)[upiIndex])["enabled"] != false
 	fiBankIndex, fiBank := shopEditableMethod(shopPaymentMethods(settings), "fi-bank")
@@ -517,6 +522,45 @@ func (s *Server) shopSettingsPage(w http.ResponseWriter, r *http.Request, u *Use
 			}
 			set["shopSettings.paymentMethods"] = methods
 		}
+		if r.PostForm.Has("swissIBAN") {
+			method := bson.M{"type": "swiss-qr", "iban": normalizeShopBankCode(r.PostForm.Get("swissIBAN"))}
+			remove := method["iban"] == ""
+			for _, field := range shopSwissFields {
+				value := strings.TrimSpace(r.PostForm.Get(field.Input))
+				if field.Key == "country" {
+					value = strings.ToUpper(value)
+				}
+				method[field.Key] = value
+				remove = remove && value == ""
+			}
+			if !remove && shopSwissPayload(method, "CHF", "1.00", "", "") == "" {
+				http.Error(w, "Invalid Swiss payment details", http.StatusBadRequest)
+				return
+			}
+			methods, updated := set["shopSettings.paymentMethods"].(bson.A)
+			if !updated {
+				methods = slices.Clone(shopPaymentMethods(settings))
+			}
+			index, _ := shopEditableMethod(methods, "swiss-qr")
+			if r.PostForm.Has("swissEnabledPresent") {
+				swissEnabled = r.PostForm.Get("swissEnabled") == "1"
+			}
+			switch {
+			case remove && index >= 0:
+				methods = slices.Delete(methods, index, index+1)
+			case !remove && index >= 0:
+				entry := asM(methods[index])
+				entry["method"], entry["enabled"] = method, swissEnabled
+				methods[index] = entry
+			case !remove:
+				if len(methods) >= 20 {
+					http.Error(w, "Too many Shop payment methods", http.StatusBadRequest)
+					return
+				}
+				methods = append(methods, bson.M{"id": randomID(), "enabled": swissEnabled, "method": method})
+			}
+			set["shopSettings.paymentMethods"] = methods
+		}
 		if r.PostForm.Has("upiVPA") {
 			name, valid := shopContactField(r.PostForm.Get("upiName"), 99, false)
 			vpa := strings.TrimSpace(r.PostForm.Get("upiVPA"))
@@ -663,6 +707,7 @@ func (s *Server) shopSettingsPage(w http.ResponseWriter, r *http.Request, u *Use
 		"FiBankName":        strOf(fiBank["name"]), "FiBankIBAN": strOf(fiBank["iban"]), "FiBankBIC": strOf(fiBank["bic"]), "FiBankEnabled": fiBankEnabled,
 		"SEPAName": strOf(sepa["name"]), "SEPAIBAN": strOf(sepa["iban"]), "SEPABIC": strOf(sepa["bic"]), "SEPAEnabled": sepaEnabled,
 		"PixKey": strOf(pix["key"]), "PixName": strOf(pix["name"]), "PixCity": strOf(pix["city"]), "PixEnabled": pixEnabled,
+		"Swiss": swiss, "SwissFields": shopSwissFields, "SwissEnabled": swissEnabled,
 		"UPIVPA": strOf(upi["vpa"]), "UPIName": strOf(upi["name"]), "UPIEnabled": upiEnabled,
 		"SwishPayee": strOf(swish["payee"]), "SwishEnabled": swishEnabled,
 		"PayPalUser": strOf(paypal["user"]), "PayPalEnabled": paypalEnabled,

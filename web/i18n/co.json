@@ -2464,5 +2464,9 @@
   "billing-method-pix": "Pagamentu Pix",
   "billing-field-pix-key": "Chjave Pix",
   "billing-field-town": "Cità",
-  "billing-method-fi-bank": "Codice à barre bancariu finlandese"
+  "billing-method-fi-bank": "Codice à barre bancariu finlandese",
+  "billing-method-swiss-qr": "Fattura QR svizzera",
+  "billing-field-street": "Strada",
+  "billing-field-building": "Numeru di l'edifiziu",
+  "billing-field-postcode": "Codice postale"
 }

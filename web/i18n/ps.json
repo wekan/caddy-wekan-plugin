@@ -2464,5 +2464,9 @@
   "billing-method-pix": "پېکس",
   "billing-field-pix-key": "د Pix کیلي",
   "billing-field-town": "ښار",
-  "billing-method-fi-bank": "د فنلنډ د بانک بارکوډ"
+  "billing-method-fi-bank": "د فنلنډ د بانک بارکوډ",
+  "billing-method-swiss-qr": "د سویس QR بل",
+  "billing-field-street": "کوڅه",
+  "billing-field-building": "د ودانۍ شمېره",
+  "billing-field-postcode": "پوستي کوډ"
 }

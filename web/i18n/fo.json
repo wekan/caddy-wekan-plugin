@@ -2464,5 +2464,9 @@
   "billing-method-pix": "Pix-gjald",
   "billing-field-pix-key": "Pix-lykil",
   "billing-field-town": "Bygd ella býur",
-  "billing-method-fi-bank": "Finsk bankastrikukota"
+  "billing-method-fi-bank": "Finsk bankastrikukota",
+  "billing-method-swiss-qr": "Svissisk QR-rokning",
+  "billing-field-street": "Gøta",
+  "billing-field-building": "Húsnummar",
+  "billing-field-postcode": "Postnummar"
 }

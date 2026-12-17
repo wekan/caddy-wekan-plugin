@@ -2464,5 +2464,9 @@
   "billing-method-pix": "Pix (ব্রাজিল)",
   "billing-field-pix-key": "Pix কী",
   "billing-field-town": "শহর",
-  "billing-method-fi-bank": "ফিনিশ ব্যাংক বারকোড"
+  "billing-method-fi-bank": "ফিনিশ ব্যাংক বারকোড",
+  "billing-method-swiss-qr": "সুইস QR-বিল",
+  "billing-field-street": "রাস্তা",
+  "billing-field-building": "ভবন নম্বর",
+  "billing-field-postcode": "পোস্টকোড"
 }

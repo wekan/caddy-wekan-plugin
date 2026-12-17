@@ -2464,5 +2464,9 @@
   "billing-method-pix": "Pix (ब्राजील)",
   "billing-field-pix-key": "Pix कुंजी",
   "billing-field-town": "शहर",
-  "billing-method-fi-bank": "फिनलैंड के बैंक बारकोड"
+  "billing-method-fi-bank": "फिनलैंड के बैंक बारकोड",
+  "billing-method-swiss-qr": "स्विस QR-बिल",
+  "billing-field-street": "गली",
+  "billing-field-building": "मकान नंबर",
+  "billing-field-postcode": "पिन कोड"
 }

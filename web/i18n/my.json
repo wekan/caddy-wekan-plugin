@@ -2464,5 +2464,9 @@
   "billing-method-pix": "Pix (ဘရာဇီးငွေပေးချေမှု)",
   "billing-field-pix-key": "Pix သော့",
   "billing-field-town": "မြို့",
-  "billing-method-fi-bank": "ဖင်လန်ဘဏ် ဘားကုဒ်"
+  "billing-method-fi-bank": "ဖင်လန်ဘဏ် ဘားကုဒ်",
+  "billing-method-swiss-qr": "ဆွစ် QR ငွေတောင်းခံလွှာ",
+  "billing-field-street": "လမ်း",
+  "billing-field-building": "အဆောက်အအုံအမှတ်",
+  "billing-field-postcode": "စာတိုက်သင်္ကေတ"
 }

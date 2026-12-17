@@ -2464,5 +2464,9 @@
   "billing-method-pix": "Pix (Brasil)",
   "billing-field-pix-key": "Clau Pix",
   "billing-field-town": "Població",
-  "billing-method-fi-bank": "Codi de barres bancari finlandès"
+  "billing-method-fi-bank": "Codi de barres bancari finlandès",
+  "billing-method-swiss-qr": "Factura QR suïssa",
+  "billing-field-street": "Carrer",
+  "billing-field-building": "Número de l'edifici",
+  "billing-field-postcode": "Codi postal"
 }

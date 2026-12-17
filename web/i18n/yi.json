@@ -2464,5 +2464,9 @@
   "billing-method-pix": "באַצאָלן מיט Pix",
   "billing-field-pix-key": "Pix־שליסל",
   "billing-field-town": "שטאָט",
-  "billing-method-fi-bank": "פֿיניש באַנק־באַרקאָד"
+  "billing-method-fi-bank": "פֿיניש באַנק־באַרקאָד",
+  "billing-method-swiss-qr": "שווייצער QR־רעכענונג",
+  "billing-field-street": "גאַס",
+  "billing-field-building": "הויז־נומער",
+  "billing-field-postcode": "פּאָסט־קאָד"
 }

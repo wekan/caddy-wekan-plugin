@@ -2464,5 +2464,9 @@
   "billing-method-pix": "Pelön me Pix",
   "billing-field-pix-key": "Kik Pix",
   "billing-field-town": "Zif",
-  "billing-method-fi-bank": "Strigakod banka Suomänik"
+  "billing-method-fi-bank": "Strigakod banka Suomänik",
+  "billing-method-swiss-qr": "Kalot QR Jveizänik",
+  "billing-field-street": "Süt",
+  "billing-field-building": "Num doma",
+  "billing-field-postcode": "Potakod"
 }

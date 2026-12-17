@@ -2469,5 +2469,9 @@
   "billing-method-pix": "Pix-Zahlung",
   "billing-field-pix-key": "Pix-Schlüssel",
   "billing-field-town": "Ort",
-  "billing-method-fi-bank": "Finnischer Bank-Barcode"
+  "billing-method-fi-bank": "Finnischer Bank-Barcode",
+  "billing-method-swiss-qr": "Schweizer QR-Rechnung",
+  "billing-field-street": "Straße",
+  "billing-field-building": "Hausnummer",
+  "billing-field-postcode": "Postleitzahl"
 }

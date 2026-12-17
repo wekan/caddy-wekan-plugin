@@ -2464,5 +2464,9 @@
   "billing-method-pix": "Pix-máksu",
   "billing-field-pix-key": "Pix-čoavdda",
   "billing-field-town": "Gávpot",
-  "billing-method-fi-bank": "Suoma bánkko sárgokodá"
+  "billing-method-fi-bank": "Suoma bánkko sárgokodá",
+  "billing-method-swiss-qr": "Šveica QR-faktura",
+  "billing-field-street": "Gáhta",
+  "billing-field-building": "Viesonummir",
+  "billing-field-postcode": "Poastanummir"
 }

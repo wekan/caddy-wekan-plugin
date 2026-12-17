@@ -2464,5 +2464,9 @@
   "billing-method-pix": "תשלום Pix",
   "billing-field-pix-key": "מפתח Pix",
   "billing-field-town": "עיר",
-  "billing-method-fi-bank": "ברקוד בנק פיני"
+  "billing-method-fi-bank": "ברקוד בנק פיני",
+  "billing-method-swiss-qr": "חשבון QR שווייצרי",
+  "billing-field-street": "רחוב",
+  "billing-field-building": "מספר בניין",
+  "billing-field-postcode": "מיקוד"
 }

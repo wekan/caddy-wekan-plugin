@@ -2464,5 +2464,9 @@
   "billing-method-pix": "Pix கட்டணம்",
   "billing-field-pix-key": "Pix சாவி",
   "billing-field-town": "ஊர்",
-  "billing-method-fi-bank": "பின்லாந்து வங்கிப் பட்டைக்குறியீடு"
+  "billing-method-fi-bank": "பின்லாந்து வங்கிப் பட்டைக்குறியீடு",
+  "billing-method-swiss-qr": "சுவிஸ் QR-பட்டியல்",
+  "billing-field-street": "தெரு",
+  "billing-field-building": "கட்டட எண்",
+  "billing-field-postcode": "அஞ்சல் குறியீடு"
 }

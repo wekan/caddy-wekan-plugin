@@ -2464,5 +2464,9 @@
   "billing-method-pix": "Peman Pix",
   "billing-field-pix-key": "Kle Pix",
   "billing-field-town": "Vil",
-  "billing-method-fi-bank": "Kòd ba bank Fenlandè"
+  "billing-method-fi-bank": "Kòd ba bank Fenlandè",
+  "billing-method-swiss-qr": "Fakti QR Swis",
+  "billing-field-street": "Ri",
+  "billing-field-building": "Nimewo kay",
+  "billing-field-postcode": "Kòd postal"
 }

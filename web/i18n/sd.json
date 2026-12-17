@@ -2464,5 +2464,9 @@
   "billing-method-pix": "Pix ادائگي",
   "billing-field-pix-key": "Pix ڪنجي",
   "billing-field-town": "شهر",
-  "billing-method-fi-bank": "فنلينڊ جو بئنڪ بارڪوڊ"
+  "billing-method-fi-bank": "فنلينڊ جو بئنڪ بارڪوڊ",
+  "billing-method-swiss-qr": "سوئس QR بل",
+  "billing-field-street": "گهٽي",
+  "billing-field-building": "عمارت نمبر",
+  "billing-field-postcode": "پوسٽ ڪوڊ"
 }

@@ -2464,5 +2464,9 @@
   "billing-method-pix": "Pix (brasilianesch Bezuelung)",
   "billing-field-pix-key": "Pix-Schlëssel",
   "billing-field-town": "Uertschaft",
-  "billing-method-fi-bank": "Finnesche Bank-Barcode"
+  "billing-method-fi-bank": "Finnesche Bank-Barcode",
+  "billing-method-swiss-qr": "Schwäizer QR-Rechnung",
+  "billing-field-street": "Strooss",
+  "billing-field-building": "Hausnummer",
+  "billing-field-postcode": "Postleitzuel"
 }

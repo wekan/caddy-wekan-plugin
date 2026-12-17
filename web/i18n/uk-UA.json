@@ -2465,5 +2465,9 @@
   "billing-method-pix": "Оплата через Pix",
   "billing-field-pix-key": "Ключ Pix",
   "billing-field-town": "Місто",
-  "billing-method-fi-bank": "Фінський банківський штрихкод"
+  "billing-method-fi-bank": "Фінський банківський штрихкод",
+  "billing-method-swiss-qr": "Швейцарський QR-рахунок",
+  "billing-field-street": "Вулиця",
+  "billing-field-building": "Номер будинку",
+  "billing-field-postcode": "Поштовий індекс"
 }

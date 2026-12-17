@@ -2464,5 +2464,9 @@
   "billing-method-pix": "Saumi ena Pix",
   "billing-field-pix-key": "Ki ni Pix",
   "billing-field-town": "Koro",
-  "billing-method-fi-bank": "Barcode ni baqe ni Finilad"
+  "billing-method-fi-bank": "Barcode ni baqe ni Finilad",
+  "billing-method-swiss-qr": "Ivola ni kerekere ivoli QR ni Suisadi",
+  "billing-field-street": "Gaunisala",
+  "billing-field-building": "Naba ni vale",
+  "billing-field-postcode": "Kodi ni meli"
 }

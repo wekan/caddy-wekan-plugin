@@ -2464,5 +2464,9 @@
   "billing-method-pix": "Pix-greiðsla",
   "billing-field-pix-key": "Pix-lykill",
   "billing-field-town": "Bær",
-  "billing-method-fi-bank": "Finnskt strikamerki banka"
+  "billing-method-fi-bank": "Finnskt strikamerki banka",
+  "billing-method-swiss-qr": "Svissneskur QR-reikningur",
+  "billing-field-street": "Gata",
+  "billing-field-building": "Húsnúmer",
+  "billing-field-postcode": "Póstnúmer"
 }

@@ -2464,5 +2464,9 @@
   "billing-method-pix": "Pix (pembayaran Brazil)",
   "billing-field-pix-key": "Kunci Pix",
   "billing-field-town": "Bandar",
-  "billing-method-fi-bank": "Kod bar bank Finland"
+  "billing-method-fi-bank": "Kod bar bank Finland",
+  "billing-method-swiss-qr": "Bil QR Switzerland",
+  "billing-field-street": "Jalan",
+  "billing-field-building": "Nombor bangunan",
+  "billing-field-postcode": "Poskod"
 }

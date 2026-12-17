@@ -2464,5 +2464,9 @@
   "billing-method-pix": "Pàigheadh Pix",
   "billing-field-pix-key": "Iuchair Pix",
   "billing-field-town": "Baile",
-  "billing-method-fi-bank": "Còd-bàr banca na Fionnlainne"
+  "billing-method-fi-bank": "Còd-bàr banca na Fionnlainne",
+  "billing-method-swiss-qr": "Bile QR na h-Eilbheis",
+  "billing-field-street": "Sràid",
+  "billing-field-building": "Àireamh an togalaich",
+  "billing-field-postcode": "Còd-puist"
 }

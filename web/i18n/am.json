@@ -2464,5 +2464,9 @@
   "billing-method-pix": "Pix (ብራዚል)",
   "billing-field-pix-key": "የPix ቁልፍ",
   "billing-field-town": "ከተማ",
-  "billing-method-fi-bank": "የፊንላንድ ባንክ ባርኮድ"
+  "billing-method-fi-bank": "የፊንላንድ ባንክ ባርኮድ",
+  "billing-method-swiss-qr": "የስዊስ QR ደረሰኝ",
+  "billing-field-street": "መንገድ",
+  "billing-field-building": "የህንጻ ቁጥር",
+  "billing-field-postcode": "የፖስታ ኮድ"
 }

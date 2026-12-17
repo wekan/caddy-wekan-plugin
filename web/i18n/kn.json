@@ -2464,5 +2464,9 @@
   "billing-method-pix": "Pix ಪಾವತಿ",
   "billing-field-pix-key": "Pix ಕೀ",
   "billing-field-town": "ಊರು",
-  "billing-method-fi-bank": "ಫಿನ್ನಿಶ್ ಬ್ಯಾಂಕ್ ಬಾರ್‌ಕೋಡ್"
+  "billing-method-fi-bank": "ಫಿನ್ನಿಶ್ ಬ್ಯಾಂಕ್ ಬಾರ್‌ಕೋಡ್",
+  "billing-method-swiss-qr": "ಸ್ವಿಸ್ QR-ಬಿಲ್",
+  "billing-field-street": "ರಸ್ತೆ",
+  "billing-field-building": "ಕಟ್ಟಡ ಸಂಖ್ಯೆ",
+  "billing-field-postcode": "ಅಂಚೆ ಸಂಖ್ಯೆ"
 }

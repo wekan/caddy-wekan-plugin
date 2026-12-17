@@ -2464,5 +2464,9 @@
   "billing-method-pix": "पिक्स",
   "billing-field-pix-key": "Pix कुञ्जी",
   "billing-field-town": "सहर",
-  "billing-method-fi-bank": "फिनिश बैंक बारकोड"
+  "billing-method-fi-bank": "फिनिश बैंक बारकोड",
+  "billing-method-swiss-qr": "स्विस QR-बिल",
+  "billing-field-street": "सडक",
+  "billing-field-building": "भवन नम्बर",
+  "billing-field-postcode": "हुलाक कोड"
 }

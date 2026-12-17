@@ -2464,5 +2464,9 @@
   "billing-method-pix": "Biya da Pix",
   "billing-field-pix-key": "Mabuɗin Pix",
   "billing-field-town": "Gari",
-  "billing-method-fi-bank": "Lambar banki ta Finland (barcode)"
+  "billing-method-fi-bank": "Lambar banki ta Finland (barcode)",
+  "billing-method-swiss-qr": "Takardar kuɗi ta QR ta Switzerland",
+  "billing-field-street": "Titi",
+  "billing-field-building": "Lambar gini",
+  "billing-field-postcode": "Lambar gidan waya"
 }
