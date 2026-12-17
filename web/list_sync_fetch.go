@@ -100,7 +100,7 @@ func fetchRepositoryPage(ctx context.Context, kind, origin, project, filter stri
 	header, auth := "Authorization", "token "+token
 	switch kind {
 	case "todoistapi":
-		if !todoistTarget.MatchString(project) || filter != "" || len(issue) > 4096 {
+		if !todoistTarget.MatchString(project) || filter != "" || len(issue) > 4225 {
 			return nil, invalid
 		}
 		id, section, _ := strings.Cut(project, "/")
@@ -123,7 +123,32 @@ func fetchRepositoryPage(ctx context.Context, kind, origin, project, filter stri
 				return nil, invalid
 			}
 			path += "projects/" + id + "/collaborators?limit=200"
+		case 5:
+			if section != "" || !slices.Contains(fields, "comments") {
+				return nil, invalid
+			}
+			path += "comments?limit=200&project_id=" + id
+		case 6:
+			task, cursor, ok := strings.Cut(issue, ":")
+			if !ok || !todoistID.MatchString(task) || !slices.Contains(fields, "comments") {
+				return nil, invalid
+			}
+			data, err := repositoryGet(ctx, origin+path+"tasks/"+task, "Authorization", "Bearer "+token)
+			var scope struct {
+				ID      string `json:"id"`
+				Project string `json:"project_id"`
+				Section string `json:"section_id"`
+				Deleted bool   `json:"is_deleted"`
+			}
+			if err != nil || json.Unmarshal(data, &scope) != nil || scope.ID != task || scope.Project != id || scope.Deleted || (section != "" && scope.Section != section) {
+				return nil, invalid
+			}
+			path += "comments?limit=200&task_id=" + task
+			issue = cursor
 		default:
+			return nil, invalid
+		}
+		if len(issue) > 4096 {
 			return nil, invalid
 		}
 		if issue != "" {

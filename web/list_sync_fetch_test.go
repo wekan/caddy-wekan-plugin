@@ -235,3 +235,31 @@ func TestRepositoryTodoist(t *testing.T) {
 		t.Fatal("unexpected Todoist scope")
 	}
 }
+
+func TestRepositoryTodoistComments(t *testing.T) {
+	old := http.DefaultTransport
+	defer func() { http.DefaultTransport = old }()
+	calls := 0
+	http.DefaultTransport = repositoryTransport(func(r *http.Request) (*http.Response, error) {
+		calls++
+		body := `{"results":[],"next_cursor":null}`
+		switch r.URL.Path {
+		case "/api/v1/tasks/T1":
+			body = `{"id":"T1","project_id":"P1","section_id":"S1"}`
+		case "/api/v1/comments":
+			if r.URL.Query().Get("task_id") != "T1" || r.URL.Query().Get("cursor") != "a&b" {
+				t.Fatal("unexpected comment request")
+			}
+		default:
+			t.Fatal("unexpected endpoint")
+		}
+		return &http.Response{StatusCode: 200, Body: io.NopCloser(strings.NewReader(body))}, nil
+	})
+	read := func(project string, page int, fields ...string) error {
+		_, err := fetchRepositoryPage(context.Background(), "todoistapi", "https://api.todoist.com", project, "", page, "synthetic", "T1:a&b", fields...)
+		return err
+	}
+	if read("P1/S1", 6) == nil || read("P1/S1", 5, "comments") == nil || read("P1/S2", 6, "comments") == nil || read("P1/S1", 6, "comments") != nil || calls != 3 {
+		t.Fatal("unexpected comment scope")
+	}
+}

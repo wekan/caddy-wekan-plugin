@@ -131,6 +131,13 @@ func (s *Server) methodSetListSyncSource(r *http.Request, u *User, args []json.R
 					if !slices.Contains(taskFields, field.(string)) {
 						taskFields = append(taskFields, field.(string))
 					}
+				case "comments":
+					if provider != "todoistapi" {
+						return nil, invalid
+					}
+					if !slices.Contains(taskFields, "comments") {
+						taskFields = append(taskFields, "comments")
+					}
 				case "estimate":
 					estimate = true
 				case "sprint":
@@ -331,6 +338,7 @@ func (s *Server) savePublicRepository(r *http.Request, u *User, b *Board, id, pr
 			pattern = asanaTarget
 		}
 		syncState = true
+		syncComments = slices.Contains(taskFields, "comments")
 	}
 	target := pattern.FindStringSubmatch(project)
 	if target == nil {
@@ -499,7 +507,8 @@ func (s *Server) importGitHubIssue(w http.ResponseWriter, r *http.Request, u *Us
 	id, lane := r.PostFormValue("list"), r.PostFormValue("lane")
 	revision, number := r.PostFormValue("revision"), r.PostFormValue("number")
 	title, body := strings.TrimSpace(r.PostFormValue("title")), r.PostFormValue("body")
-	if !validID(id) || !validID(lane) || revision == "" || (provider == "ticktickapi" && !tickTickID.MatchString(number)) || (taskHierarchy(provider) && !taskID(provider, number)) || (!taskProvider(provider) && !githubIssueNumber.MatchString(number)) ||
+	discussion := provider == "todoistapi" && todoistID.MatchString(r.PostFormValue("project")) && number == "todoist-project:"+r.PostFormValue("project")
+	if !validID(id) || !validID(lane) || revision == "" || (provider == "ticktickapi" && !tickTickID.MatchString(number)) || (taskHierarchy(provider) && !discussion && !taskID(provider, number)) || (!taskProvider(provider) && !githubIssueNumber.MatchString(number)) ||
 		title == "" || len(title) > 4096 || len(body) > 262144 || strings.ContainsRune(title+body, 0) {
 		w.WriteHeader(http.StatusBadRequest)
 		return
@@ -523,6 +532,10 @@ func (s *Server) importGitHubIssue(w http.ResponseWriter, r *http.Request, u *Us
 		list.SyncSource.FilterID != r.PostFormValue("filterId") || list.SyncSource.ProjectKey != r.PostFormValue("project") ||
 		(list.SyncSource.Enabled != nil && !*list.SyncSource.Enabled) {
 		w.WriteHeader(http.StatusConflict)
+		return
+	}
+	if discussion && (!list.SyncSource.SyncComments || !slices.Contains(list.SyncSource.Fields, "comments")) {
+		w.WriteHeader(409)
 		return
 	}
 	if list.SyncSource.CredentialedRepository {
@@ -791,7 +804,7 @@ func (s *Server) importGitHubIssue(w http.ResponseWriter, r *http.Request, u *Us
 			return
 		}
 		for _, c := range comments {
-			if !githubIssueNumber.MatchString(c.ID) || strings.TrimSpace(c.Text) == "" || strings.ContainsRune(c.Text, 0) || c.Created < 0 || c.Created > 253402300799999 {
+			if (provider == "todoistapi" && !todoistID.MatchString(c.ID)) || (provider != "todoistapi" && !githubIssueNumber.MatchString(c.ID)) || strings.TrimSpace(c.Text) == "" || strings.ContainsRune(c.Text, 0) || c.Created < 0 || c.Created > 253402300799999 {
 				w.WriteHeader(http.StatusBadRequest)
 				return
 			}

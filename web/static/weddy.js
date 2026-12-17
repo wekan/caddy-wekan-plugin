@@ -6037,14 +6037,18 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     var [project, section] = key.split('/');
     var info = await request(1);
     if (info?.id !== project || info.is_archived || info.is_deleted) throw new Error('Invalid Todoist project');
-    async function collection(kind) {
+    async function collection(kind, taskId) {
       var rows = new Map(), seen = new Set(), cursor;
       for (var i = 0; i < 200; i++) {
-        var result = await request(kind, cursor);
+        var result = await request(kind, taskId ? taskId + ':' + (cursor || '') : cursor);
         if (!Array.isArray(result?.results) || result.results.length > 200) throw new Error('Invalid Todoist page');
         for (var row of result.results) {
           if (typeof row?.id !== 'string' || !/^[a-zA-Z0-9]{1,128}$/.test(row.id) || rows.has(row.id) ||
-              rows.size >= 20000 || (kind !== 4 && row.project_id !== project) ||
+              rows.size >= 20000 || (kind < 4 && row.project_id !== project) ||
+              (kind >= 5 && row.project_id != null && row.project_id !== project) ||
+              (kind === 5 && (row.task_id != null || row.item_id != null)) ||
+              (kind === 6 && ((row.task_id ?? row.item_id) !== taskId ||
+                (row.item_id != null && row.item_id !== taskId))) ||
               (section && kind === 3 && row.section_id !== section)) throw new Error('Invalid Todoist item');
           rows.set(row.id, row);
         }
@@ -6059,16 +6063,44 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
       var target = (await collection(2)).get(section);
       if (!target || target.is_deleted || target.is_archived) throw new Error('Missing Todoist section');
     }
-    var selected = new Map(), profiles;
+    var selected = new Map(), profiles, commentCount = 0;
+    async function notes(taskId) {
+      var rows = await collection(taskId ? 6 : 5, taskId);
+      commentCount += rows.size;
+      if (commentCount > 20000) throw new Error('Too many Todoist comments');
+      var comments = [];
+      for (var row of rows.values()) {
+        if (row.is_deleted || typeof row.content !== 'string' || !row.content.trim()) continue;
+        var stamp = Date.parse(row.posted_at);
+        comments.push({ id: row.id, text: row.content, created: stamp > 0 ? stamp : 0 });
+      }
+      var payload = JSON.stringify(comments);
+      if (comments.length > 1000 || new TextEncoder().encode(payload).length > 1048576) throw new Error('Todoist comments exceed card limit');
+      return payload;
+    }
     for (var task of (await collection(3)).values()) {
       if (task.is_deleted) continue;
       if (settings.people === 'true' && task.responsible_uid && !profiles) profiles = await collection(4);
-      selected.set(task.id, { gid: task.id, name: task.content, notes: task.description,
+      selected.set(task.id, { gid: task.id, name: task.content, notes: task.description, noteCount: task.note_count,
         completed: task.checked ?? false, deadline: task.deadline, due: task.due,
         parent: task.parent_id === null ? null : { gid: task.parent_id },
         assignee: task.responsible_uid === null || task.responsible_uid === '' ? null : profiles?.get(task.responsible_uid) });
     }
-    return orderedTasks(selected, settings.subtasks === 'true', todoistDates);
+    var issues = orderedTasks(selected, settings.subtasks === 'true', todoistDates);
+    if (settings.comments === 'true') {
+      for (var issue of issues.values()) {
+        if (selected.get(issue.number).noteCount > 0) issue.todoistComments = await notes(issue.number);
+      }
+      if (!section) {
+        var discussion = await notes();
+        if (discussion !== '[]') {
+          if (typeof info.name !== 'string' || !info.name.trim()) throw new Error('Missing Todoist project name');
+          var number = 'todoist-project:' + project;
+          issues.set(number, { number: number, title: info.name, body: '', state: 'open', todoistComments: discussion });
+        }
+      }
+    }
+    return issues;
   }
 
   async function publicRepositoryIssues(provider, project, filter, signal, saved) {
@@ -6454,7 +6486,8 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
         var comments = '';
         if (form.dataset.comments === 'true' && (issue.state === 'open' ||
             (issue.state === 'closed' && form.dataset.archive !== 'true'))) {
-          comments = await repositoryComments(form, issue.number, collect);
+          comments = form.elements.provider.value === 'todoistapi' ? issue.todoistComments || ''
+            : await repositoryComments(form, issue.number, collect);
         }
         var emails = (issue.state === 'open' || ['asana', 'todoistapi'].includes(form.elements.provider.value)) && form.dataset.people === 'true' ? await repositoryAssigneeEmails(issue, profiles, form.elements.provider.value, form.dataset.private === 'true') : '';
         if (!form.isConnected) return;
