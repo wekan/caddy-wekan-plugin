@@ -101,6 +101,23 @@ func TestImportBoardCsvAndExcel(t *testing.T) {
 			t.Errorf("negative: %v is no workbook: %v", bad, out)
 		}
 	}
+	peopleRows := [][]string{{"Title", "Owner", "Members", "Assignees"}, {"Mapped", "Pat Smith", "Pat Smith", "Pat Smith"}}
+	before = boards()
+	preview := call([]any{peopleRows, map[string]any{}, "csv", map[string]any{"membersMode": "map", "previewPeople": true}})
+	result, _ := preview["result"].(map[string]any)
+	names, _ := result["people"].(map[string]any)
+	if len(names) != 1 || names["Pat Smith"] != "Pat Smith" || boards() != before {
+		t.Fatalf("people preview: %v", preview)
+	}
+	for _, invalid := range []any{map[string]any{"membersMode": "bad"}, map[string]any{"membersMode": "map"}, map[string]any{"membersMode": "map", "peopleMapping": map[string]string{"Pat Smith": "missing"}}} {
+		if out := call([]any{peopleRows, map[string]any{}, "csv", invalid}); out["error"] != "invalid-import-mapping" || boards() != before {
+			t.Fatalf("bad people mapping: %v", out)
+		}
+	}
+	mapped := call([]any{peopleRows, map[string]any{}, "csv", map[string]any{"membersMode": "map", "peopleMapping": map[string]string{"Pat Smith": "ann"}}})
+	if mapped["result"] == nil || boards() != before+1 {
+		t.Fatalf("mapped board: %v", mapped)
+	}
 	// Admin Panel's import switch holds for these too.
 	_, _ = w.db.Collection("settings").UpdateOne(ctx, bson.M{}, bson.M{"$set": bson.M{"disableAllImport": true}}, options.UpdateOne().SetUpsert(true))
 	if out := call([]any{rows, map[string]any{}, "csv"}); out["error"] != "import-disabled" {

@@ -57,6 +57,75 @@ const maxTableColumns = 10000
 
 // tableMapping is a mapping: field -> column, the extra columns imported as
 // text custom fields, and the one list for a file with no list column.
+type tablePeople struct {
+	Mode    string            `json:"membersMode"`
+	Preview bool              `json:"previewPeople"`
+	Targets map[string]string `json:"peopleMapping"`
+	ids     map[string]string
+}
+
+func tableNames(value string) []string {
+	return strings.FieldsFunc(value, func(r rune) bool { return r == ',' || r == ';' || r == '\n' })
+}
+
+func (m tableMapping) people(rows [][]string) []importPerson {
+	var out []importPerson
+	seen := map[string]bool{}
+	for _, row := range rows[1:] {
+		for _, field := range []string{"owner", "members", "assignees"} {
+			i, ok := m.Columns[field]
+			if !ok || i < 0 || i >= len(row) {
+				continue
+			}
+			names := []string{row[i]}
+			if field != "owner" {
+				names = tableNames(row[i])
+			}
+			for _, name := range names {
+				name = strings.TrimSpace(name)
+				if name != "" && !seen[name] {
+					seen[name] = true
+					out = append(out, importPerson{name, name})
+				}
+			}
+		}
+	}
+	return out
+}
+
+// Resolve the entire workbook before creating any boards. A blank target
+// keeps the source person as an inactive placeholder.
+func (s *Server) resolveTablePeople(ctx context.Context, u *User, opts *tablePeople, sheets [][]importPerson) (map[string]string, error) {
+	names := map[string]string{}
+	opts.ids = map[string]string{}
+	if opts.Mode != "map" && opts.Mode != "me" && opts.Mode != "placeholder" || opts.Preview && opts.Mode != "map" || opts.Mode == "map" && !opts.Preview && opts.Targets == nil {
+		return nil, errors.New("Invalid member mapping")
+	}
+	for _, sheet := range sheets {
+		for _, person := range sheet {
+			key := person.key
+			if names[key] != "" {
+				continue
+			}
+			names[key] = key
+			if opts.Mode == "me" {
+				opts.ids[key] = u.ID
+			}
+			if opts.Mode != "map" || opts.Preview {
+				continue
+			}
+			if name := strings.TrimSpace(opts.Targets[key]); name != "" {
+				var target User
+				if s.db.Collection("users").FindOne(ctx, bson.M{"username": eq(name)}).Decode(&target) != nil || target.LoginDisabled {
+					return nil, errors.New("Invalid member mapping")
+				}
+				opts.ids[key] = target.ID
+			}
+		}
+	}
+	return names, nil
+}
+
 type tableMapping struct {
 	Columns      map[string]int
 	CustomFields []int
@@ -332,10 +401,10 @@ func jsDateString(t time.Time) string {
 }
 
 // importTable makes the board: planCsvBoard's lists, swimlanes, labels and
-// custom fields, and a card a row, for u, who may make boards. People are
+// custom fields, and a card a row, for u, who may make boards. Without explicit mapping, people are
 // kept only when a name is the importer's own, as WeKan does with no member
 // mapping: a name is never looked up among all users.
-func (s *Server) importTable(ctx context.Context, u *User, title string, rows [][]string, m tableMapping, defaultList string) (*Board, error) {
+func (s *Server) importTable(ctx context.Context, u *User, title string, rows [][]string, m tableMapping, defaultList string, source string, opts *tablePeople) (*Board, error) {
 	if len(rows) == 0 {
 		return nil, errors.New("error-csv-schema")
 	}
@@ -437,7 +506,27 @@ func (s *Server) importTable(ctx context.Context, u *User, title string, rows []
 		labels = append(labels, x)
 		return x.ID
 	}
+	mapped := map[string]string{}
+	if opts != nil {
+		people := m.people(rows)
+		for _, p := range people {
+			mapped[p.key] = opts.ids[p.key]
+		}
+		made := s.importPlaceholders(ctx, people, mapped, source)
+		if err := s.addPlaceholderMembers(ctx, b.ID, made); err != nil {
+			return nil, err
+		}
+	}
 	self := func(v string) []string {
+		if opts != nil {
+			out := []string{}
+			for _, name := range tableNames(v) {
+				if id := mapped[strings.TrimSpace(name)]; id != "" && !slices.Contains(out, id) {
+					out = append(out, id)
+				}
+			}
+			return out
+		}
 		out := []string{}
 		for _, n := range regexp.MustCompile(`[\s,;]+`).Split(v, -1) {
 			if n != "" && n == u.Username && !slices.Contains(out, u.ID) {
@@ -463,6 +552,9 @@ func (s *Server) importTable(ctx context.Context, u *User, title string, rows []
 			"sort": float64(r), "archived": truthyCell.MatchString(strings.TrimSpace(at(row, "archived"))),
 			"userId": u.ID, "members": self(at(row, "members")), "assignees": self(at(row, "assignees")),
 			"type": "cardType-card", "createdAt": now, "modifiedAt": now, "dateLastActivity": now}
+		if id := mapped[strings.TrimSpace(at(row, "owner"))]; id != "" {
+			card["userId"] = id
+		}
 		if v := at(row, "description"); strings.TrimSpace(v) != "" {
 			card["description"] = v
 		}
@@ -513,6 +605,6 @@ func (s *Server) importTable(ctx context.Context, u *User, title string, rows []
 		_, _ = s.db.Collection("boards").UpdateOne(ctx, bson.M{"_id": b.ID}, bson.M{"$set": bson.M{"labels": labels}})
 		b.Labels = labels
 	}
-	s.activity(ctx, u.ID, "importBoard", bson.M{"type": "board", "activityTypeId": b.ID, "boardId": b.ID, "source": "csv"})
+	s.activity(ctx, u.ID, "importBoard", bson.M{"type": "board", "activityTypeId": b.ID, "boardId": b.ID, "source": source})
 	return b, nil
 }

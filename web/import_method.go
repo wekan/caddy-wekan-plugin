@@ -273,7 +273,14 @@ func (s *Server) methodImportBoard(r *http.Request, u *User, args []json.RawMess
 		if len(args) > 1 {
 			data = args[1]
 		}
-		return s.methodImportTable(r, u, source, board, data)
+		var opts *tablePeople
+		if len(args) > 3 {
+			opts = &tablePeople{}
+			if json.Unmarshal(args[3], opts) != nil {
+				return nil, &methodError{"invalid-import-mapping", "Invalid member mapping"}
+			}
+		}
+		return s.methodImportTable(r, u, source, board, data, opts)
 	}
 	if s.importDisabled(r.Context()) {
 		return nil, &methodError{"import-disabled", "Import is disabled by the administrator."}

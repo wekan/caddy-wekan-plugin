@@ -103,7 +103,7 @@ func importedTableRows(v any) ([][]string, bool) {
 }
 
 // methodImportTable is importBoard for csv and excel.
-func (s *Server) methodImportTable(r *http.Request, u *User, source string, board any, rawData json.RawMessage) (any, error) {
+func (s *Server) methodImportTable(r *http.Request, u *User, source string, board any, rawData json.RawMessage, opts *tablePeople) (any, error) {
 	// The argument audit first, as WeKan's check(data.csvMapping, ...).
 	var mapping *tableMapping
 	if data, err := decodeJS(rawData); err == nil {
@@ -159,6 +159,8 @@ func (s *Server) methodImportTable(r *http.Request, u *User, source string, boar
 	lang := languageOf(r, u).Tag
 	var first string
 	var firstHeader []string
+	mappings := make([]tableMapping, len(parts))
+	people := make([][]importPerson, len(parts))
 	for i, p := range parts {
 		// What the rows carry, checked as every import's is (sanitizeImported).
 		cells := make([]any, len(p.rows))
@@ -189,7 +191,23 @@ func (s *Server) methodImportTable(r *http.Request, u *User, source string, boar
 				return nil, &methodError{"invalid-import-mapping", err.Error()}
 			}
 		}
-		b, err := s.importTable(r.Context(), u, p.title, rows, m, tr(lang, "scrum-category-todo"))
+		parts[i].rows = rows
+		mappings[i] = m
+		if opts != nil {
+			people[i] = m.people(rows)
+		}
+	}
+	if opts != nil {
+		names, err := s.resolveTablePeople(r.Context(), u, opts, people)
+		if err != nil {
+			return nil, &methodError{"invalid-import-mapping", err.Error()}
+		}
+		if opts.Preview {
+			return map[string]any{"people": names}, nil
+		}
+	}
+	for i, p := range parts {
+		b, err := s.importTable(r.Context(), u, p.title, p.rows, mappings[i], tr(lang, "scrum-category-todo"), source, opts)
 		switch {
 		case errors.Is(err, errBoardCreation):
 			return nil, &methodError{"not-authorized", err.Error()}

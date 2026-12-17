@@ -91,7 +91,16 @@
                 label.flex
                   input.js-csv-map-custom-column(type="checkbox", name="custom", value="{{.Index}}")
                   span {{.Text}}
-      p.warning.js-csv-mapping-error(role="alert", hidden, data-title-required="{{t $.L `csv-mapping-title-required`}}", data-list-required="{{t $.L `csv-mapping-list-required`}}")
+      fieldset
+        label
+          | {{t $.L "members"}}
+          select.js-csv-people-mode(name="membersMode")
+            option(value="")
+            option(value="map") {{t $.L "import-members-mode-map"}}
+            option(value="me") {{t $.L "import-members-mode-me"}}
+            option(value="placeholder") {{t $.L "import-members-mode-placeholder"}}
+        .js-csv-people-fields
+      p.warning.js-csv-mapping-error(role="alert", hidden, data-failed="{{t $.L `import-scoped-failed`}}" data-title-required="{{t $.L `csv-mapping-title-required`}}", data-list-required="{{t $.L `csv-mapping-list-required`}}")
       button.primary.wide.js-csv-mapping-import(type="submit") {{t $.L "import"}}
   else
     form(method="post", action="/import/{{.Source}}", enctype="multipart/form-data", data-trello-mapping="{{if eq .Source `trello`}}multipart{{end}}")

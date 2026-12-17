@@ -305,6 +305,9 @@ func (s *Server) importBoardPage(w http.ResponseWriter, r *http.Request, u *User
 		parts = append(parts, rest...)
 	}
 	var first *Board
+	mappings := make([]tableMapping, len(parts))
+	people := make([][]importPerson, len(parts))
+	mode := r.FormValue("membersMode")
 	for i, part := range parts {
 		pm := m
 		if i > 0 && !sameSheetHeader(parts, i) {
@@ -313,7 +316,40 @@ func (s *Server) importBoardPage(w http.ResponseWriter, r *http.Request, u *User
 			}
 			pm = guessTableMapping(part.Rows[0])
 		}
-		b, err := s.importTable(r.Context(), u, part.Title, part.Rows, pm, tr(lang, "scrum-category-todo"))
+		if err := checkTableMapping(pm, len(part.Rows[0])); err != nil {
+			http.Error(w, err.Error(), http.StatusBadRequest)
+			return
+		}
+		mappings[i] = pm
+		if mode != "" {
+			people[i] = pm.people(part.Rows)
+		}
+	}
+	var opts *tablePeople
+	if mode != "" {
+		opts = &tablePeople{Mode: mode, Preview: r.FormValue("previewPeople") == "1"}
+		if mode == "map" && !opts.Preview {
+			if json.Unmarshal([]byte(r.FormValue("peopleMapping")), &opts.Targets) != nil {
+				http.Error(w, "Invalid member mapping", 400)
+				return
+			}
+		}
+		names, err := s.resolveTablePeople(r.Context(), u, opts, people)
+		if err != nil {
+			http.Error(w, err.Error(), 400)
+			return
+		}
+		if opts.Preview {
+			w.Header().Set("Content-Type", "application/json")
+			_ = json.NewEncoder(w).Encode(names)
+			return
+		}
+	}
+	for i, part := range parts {
+		if len(part.Rows) == 0 {
+			continue
+		}
+		b, err := s.importTable(r.Context(), u, part.Title, part.Rows, mappings[i], tr(lang, "scrum-category-todo"), source, opts)
 		if errors.Is(err, errBoardCreation) {
 			http.Error(w, err.Error(), http.StatusForbidden)
 			return

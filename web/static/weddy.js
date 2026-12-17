@@ -1777,14 +1777,55 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     listName.classList.toggle('js-csv-mapping-list-missing', select.value === '');
     listName.hidden = select.value !== '';
   });
-  up.on('submit', '.js-csv-mapping', function (event, form) {
+  up.on('change', '.js-csv-mapping select', function (event, select) {
+    var fields = select.form.querySelector('.js-csv-people-fields');
+    fields.replaceChildren();
+    delete fields.dataset.ready;
+  });
+  up.on('submit', '.js-csv-mapping', async function (event, form) {
     var warning = form.querySelector('.js-csv-mapping-error');
     var listName = form.querySelector('.js-csv-map-list-name');
     var detail = form.querySelector('#csv-map-title').value === '' ? warning.dataset.titleRequired :
       form.querySelector('#csv-map-list').value === '' && !listName.value.trim() ? warning.dataset.listRequired : '';
     warning.textContent = detail;
     warning.hidden = !detail;
-    if (detail) event.preventDefault();
+    if (detail) return event.preventDefault();
+    if (form.elements.membersMode.value !== 'map') return;
+    var fields = form.querySelector('.js-csv-people-fields');
+    event.preventDefault();
+    var params = new URLSearchParams(new FormData(form));
+    if (fields.dataset.ready) {
+      params.set('peopleMapping', JSON.stringify(Object.fromEntries(
+        Array.from(fields.querySelectorAll('input'), function (input) { return [input.dataset.person, input.value]; }))));
+    } else params.set('previewPeople', '1');
+    var controls = form.querySelectorAll('select, button[type="submit"]');
+    controls.forEach(function (control) { control.disabled = true; });
+    try {
+      var response = await fetch(form.action, { method: 'POST', body: params });
+      if (!response.ok) throw new Error();
+      if (fields.dataset.ready) {
+        if (!response.redirected) throw new Error();
+        window.location.assign(response.url);
+        return;
+      }
+      var names = await response.json();
+      Object.keys(names).forEach(function (name) {
+        var label = document.createElement('label');
+        label.textContent = name + ' ';
+        var input = document.createElement('input');
+        input.type = 'text';
+        input.dataset.person = name;
+        input.autocomplete = 'off';
+        label.append(input);
+        fields.append(label);
+      });
+      fields.dataset.ready = '1';
+    } catch (error) {
+      warning.textContent = warning.dataset.failed;
+      warning.hidden = false;
+    } finally {
+      controls.forEach(function (control) { control.disabled = false; });
+    }
   });
   // WeKan's Popup.open(name) and Popup.close(), for what opens a pop-over by
   // its WeKan name: the Weddy pop-over whose template has that data-popup.
