@@ -185,6 +185,9 @@ func historySummary(lang, dateFormat string, row, content map[string]any) string
 	if field == "color" && (entity == "card" || entity == "list" || entity == "swimlane") {
 		before, _ := row["previousContent"].(map[string]any)
 		oldColor, color := docString(before, "value"), docString(content, "value")
+		if row["newContent"] == nil && docString(row, "changeType") == "removed" {
+			color = ""
+		}
 		if (docString(before, "field") == field || (before == nil && docString(row, "changeType") == "added")) && oldColor != color {
 			label := func(value string) string {
 				if value == "" {
