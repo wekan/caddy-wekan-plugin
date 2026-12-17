@@ -1253,6 +1253,14 @@ func formatTodoTxt(d extBoard, includePeople bool) string {
 				}
 			}
 		}
+		for _, field := range i.CustomFields {
+			if field.Key == "Priority" && priorityLabel.MatchString("priority:"+strings.ToUpper(jsTrim(cdString(field.Value)))) {
+				continue
+			}
+			note := todoSprintEscape.Replace(field.Key + ": " + cdString(field.Value))
+			note = todoFieldEscape.Replace(note)
+			tail = append(tail, "wekan-field:"+respace(note))
+		}
 		if sprint := respace(todoSprintEscape.Replace(sprints[i.SprintID])); sprint != "" {
 			tail = append(tail, "sprint:"+sprint)
 		}

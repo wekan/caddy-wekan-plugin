@@ -22,6 +22,8 @@ var (
 	todoProject        = jsRegexp(`^\+(\S+)$`)
 	todoContext        = jsRegexp(`^@(\S+)$`)
 	todoPair           = jsRegexp(`^([^:\s]+):([^:\s]+)$`)
+	todoFieldEscape    = strings.NewReplacer(" ", "%20", "\t", "%09", "\r", "%0D", "\n", "%0A")
+	todoFieldUnescape  = strings.NewReplacer("%20", " ", "%09", "\t", "%0D", "\r", "%0A", "\n")
 	todoSprintEscape   = strings.NewReplacer("%", "%25", "_", "%5F", ":", "%3A")
 	todoSprintUnescape = strings.NewReplacer("%25", "%", "%5F", "_", "%3A", ":")
 	todoKnown          = []string{"due", "t", "list", "pri", "sprint"}
@@ -77,13 +79,16 @@ func parseTodoTxt(text string) (jsObject, error) {
 		}
 		tags := []any{}
 		meta := map[string]string{}
-		var releaseNames, assigned []string
+		var releaseNames, assigned, notes []string
 		var title []string
 		for _, w := range words {
 			if m := todoProject.FindStringSubmatch(w); m != nil {
 				tags = append(tags, unspace(m[1]))
 			} else if m := todoContext.FindStringSubmatch(w); m != nil {
 				tags = append(tags, "@"+unspace(m[1]))
+			} else if m := todoPair.FindStringSubmatch(w); m != nil && m[1] == "wekan-field" && strings.Contains(m[2], "%3A") {
+				note := todoFieldUnescape.Replace(unspace(m[2]))
+				notes = append(notes, todoSprintUnescape.Replace(note))
 			} else if m := todoPair.FindStringSubmatch(w); m != nil && m[1] == "wekan-assignee" {
 				if name := jsTrim(todoSprintUnescape.Replace(unspace(m[2]))); name != "" {
 					assigned = append(assigned, name)
@@ -121,7 +126,7 @@ func parseTodoTxt(text string) (jsObject, error) {
 			name = "Imported task"
 		}
 		t.set("title", name)
-		t.set("description", "")
+		t.set("description", strings.Join(notes, "\n"))
 		if l, ok := meta["list"]; ok && l != "" {
 			t.set("column_name", unspace(l))
 		} else {
