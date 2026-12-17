@@ -34,14 +34,14 @@ const (
 var (
 	planeFields = []string{"project_name", "project_identifier", "parent", "identifier", "sequence_id", "name",
 		"state_name", "priority", "assignees", "subscribers", "created_by_name", "start_date", "target_date",
-		"completed_at", "created_at", "updated_at", "archived_at", "estimate", "labels", "cycles", "modules", "links",
+		"completed_at", "created_at", "updated_at", "archived_at", "estimate", "labels", "cycles", "modules", "releases", "links",
 		"relations", "comments", "sub_issues_count", "link_count", "attachment_count", "is_draft"}
 	planePriorities = map[string]string{"urgent": "Urgent", "high": "High", "medium": "Medium", "low": "Low"}
 	planeRelations  = map[string][2]string{"blocked_by": {"is-blocked-by", "blocks"}, "relates_to": {"related-to", "related-to"},
 		"duplicate": {"duplicates", "is-duplicated-by"}}
 	planeInverse   = map[string]string{"is-blocked-by": "blocks", "blocks": "is-blocked-by", "related-to": "related-to", "duplicates": "is-duplicated-by", "is-duplicated-by": "duplicates"}
-	planeLists     = []string{"assignees", "subscribers", "labels", "cycles", "modules", "links", "relations", "comments"}
-	planeNameLists = []string{"assignees", "subscribers", "labels", "cycles", "modules"}
+	planeLists     = []string{"assignees", "subscribers", "labels", "cycles", "modules", "releases", "links", "relations", "comments"}
+	planeNameLists = []string{"assignees", "subscribers", "labels", "cycles", "modules", "releases"}
 	planeDerived   = map[string]bool{"sequence_id": true, "sub_issues_count": true, "link_count": true}
 	planeDay       = regexp.MustCompile(`^\d{4}-\d{2}-\d{2}$`)
 	planeDateTime  = regexp.MustCompile(`^(\d{4}-\d{2}-\d{2})[T ](\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?)(Z|[+-]\d{2}:?\d{2})?$`)
@@ -354,7 +354,7 @@ func planeNames(v any) []string {
 	return out
 }
 
-func planeCycleNames(v any) []string {
+func planePlanningNames(v any) []string {
 	var names []string
 	for _, item := range taigaList(v) {
 		name, _ := item.(string)
@@ -437,7 +437,7 @@ func parsePlaneExport(input any, files []planeFile) (jsObject, error) {
 	unknown := map[string]bool{}
 	var columns []string
 	var tasks []jsObject
-	planning := textPlanning{sprintSeen: map[string]bool{}}
+	planning := textPlanning{sprintSeen: map[string]bool{}, releaseSeen: map[string]bool{}}
 	relations := map[string]bool{}
 	updated := false
 	for index, raw := range issues {
@@ -499,7 +499,7 @@ func parsePlaneExport(input any, files []planeFile) (jsObject, error) {
 				custom.set("Estimate", estimate)
 			}
 		}
-		cycles := planeCycleNames(jsGet(obj, "cycles"))
+		cycles := planePlanningNames(jsGet(obj, "cycles"))
 		if len(cycles) > 0 {
 			custom.set("Cycle", strings.Join(cycles, ", "))
 		}
@@ -642,6 +642,9 @@ func parsePlaneExport(input any, files []planeFile) (jsObject, error) {
 		}
 		if len(deps) > 0 {
 			t.set("dependencies", deps)
+		}
+		for _, release := range planePlanningNames(jsGet(obj, "releases")) {
+			planning.readLine("Release: "+release+" <!-- wekan:release -->", &t)
 		}
 		uniqueCycles := uniqStrings(cycles)
 		if len(uniqueCycles) == 1 {
