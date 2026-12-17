@@ -142,6 +142,28 @@ func historyViewLabel(lang string, row, content map[string]any) string {
 	return ""
 }
 
+// Resolve only snapshots belonging to this field, using the caller's scoped lookup.
+func historyReferenceSummary(row, content map[string]any, nameOf func(map[string]any) string) string {
+	label := func(key, missingKind string) string {
+		if row[key] == nil && row["changeType"] == missingKind {
+			return nameOf(nil)
+		}
+		snapshot, _ := row[key].(map[string]any)
+		if _, present := snapshot["value"]; !present || docString(snapshot, "field") != docString(content, "field") {
+			return ""
+		}
+		return nameOf(snapshot)
+	}
+	before, after := label("previousContent", "added"), label("newContent", "removed")
+	if before == "" || before == after {
+		return after
+	}
+	if after == "" {
+		return before
+	}
+	return before + " → " + after
+}
+
 // historySummary is summarise: the row's content as one line of text.
 func historySummary(lang, dateFormat string, row, content map[string]any) string {
 	if content == nil {
@@ -1014,11 +1036,7 @@ func (s *Server) renderHistory(w http.ResponseWriter, r *http.Request, u *User, 
 				}
 				return id
 			}
-			before, _ := row["previousContent"].(map[string]any)
-			summary = nameOf(content)
-			if docString(before, "field") == "assigneeId" && docString(before, "value") != docString(content, "value") {
-				summary = nameOf(before) + " → " + summary
-			}
+			summary = historyReferenceSummary(row, content, nameOf)
 		}
 		field := docString(content, "field")
 		entity := docString(row, "entityType")
@@ -1044,8 +1062,7 @@ func (s *Server) renderHistory(w http.ResponseWriter, r *http.Request, u *User, 
 				file := s.findDoc(r.Context(), "attachments", filter)
 				return orDefault(docString(file, "name"), "—")
 			}
-			before, _ := row["previousContent"].(map[string]any)
-			summary = nameOf(before) + " → " + nameOf(content)
+			summary = historyReferenceSummary(row, content, nameOf)
 		}
 		if docString(row, "entityType") == "checklist" && docString(content, "field") == "checklistCard" {
 			boardID := docString(row, "boardId")
@@ -1061,8 +1078,7 @@ func (s *Server) renderHistory(w http.ResponseWriter, r *http.Request, u *User, 
 				}
 				return orDefault(docString(s.findDoc(r.Context(), "cards", filter), "title"), "—")
 			}
-			before, _ := row["previousContent"].(map[string]any)
-			summary = nameOf(before) + " → " + nameOf(content)
+			summary = historyReferenceSummary(row, content, nameOf)
 		}
 		if docString(row, "entityType") == "checklistItem" && docString(content, "field") == "checklistPosition" {
 			boardID := docString(row, "boardId")
@@ -1084,8 +1100,7 @@ func (s *Server) renderHistory(w http.ResponseWriter, r *http.Request, u *User, 
 					"cardId": eq(cardID), "boardId": bson.M{"$in": bson.A{boardID, nil}}})
 				return orDefault(docString(checklist, "title"), "—")
 			}
-			before, _ := row["previousContent"].(map[string]any)
-			summary = nameOf(before) + " → " + nameOf(content)
+			summary = historyReferenceSummary(row, content, nameOf)
 		}
 		if docString(row, "group") == "position" {
 			boardID := docString(row, "boardId")

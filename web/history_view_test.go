@@ -801,3 +801,33 @@ func TestHistoryViewListChanges(t *testing.T) {
 		}
 	}
 }
+
+func TestHistoryViewReferenceScope(t *testing.T) {
+	known := map[string]any{"field": "coverId", "value": "image"}
+	resolve := func(snapshot map[string]any) string {
+		if snapshot == nil {
+			return "—"
+		}
+		if snapshot["field"] != "coverId" || snapshot["value"] != "image" {
+			t.Fatalf("unexpected lookup: %v", snapshot)
+		}
+		return "cover.png"
+	}
+	for _, tc := range []struct {
+		kind          string
+		before, after any
+		want          string
+	}{
+		{"added", nil, known, "— → cover.png"},
+		{"removed", known, nil, "cover.png → —"},
+		{"edited", known, nil, "cover.png"},
+		{"edited", nil, known, "cover.png"},
+		{"edited", map[string]any{"field": "other", "value": "image"}, known, "cover.png"},
+		{"edited", map[string]any{"field": "coverId"}, known, "cover.png"},
+	} {
+		row := map[string]any{"changeType": tc.kind, "previousContent": tc.before, "newContent": tc.after}
+		if got := historyReferenceSummary(row, known, resolve); got != tc.want {
+			t.Errorf("%s: got %q want %q", tc.kind, got, tc.want)
+		}
+	}
+}
