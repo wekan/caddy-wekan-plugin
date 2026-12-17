@@ -2472,5 +2472,9 @@
   "billing-method-promptpay": "PromptPay (തായ്‌ലൻഡ്)",
   "billing-method-paynow": "PayNow (സിംഗപ്പൂർ)",
   "billing-field-promptpay-target": "മൊബൈൽ നമ്പർ, ദേശീയ ID അല്ലെങ്കിൽ ഇ-വാലറ്റ് ID",
-  "billing-field-proxy": "മൊബൈൽ നമ്പർ, UEN, FPS ID അല്ലെങ്കിൽ ഇമെയിൽ"
+  "billing-field-proxy": "മൊബൈൽ നമ്പർ, UEN, FPS ID അല്ലെങ്കിൽ ഇമെയിൽ",
+  "billing-method-vietqr": "VietQR (വിയറ്റ്നാം)",
+  "billing-method-fps": "FPS (ഹോങ്കോങ്)",
+  "billing-field-bank-bin": "ബാങ്ക് BIN",
+  "billing-field-account": "അക്കൗണ്ട് നമ്പർ"
 }

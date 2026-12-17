@@ -2472,5 +2472,9 @@
   "billing-method-promptpay": "PromptPay (ტაილანდი)",
   "billing-method-paynow": "PayNow (სინგაპური)",
   "billing-field-promptpay-target": "მობილურის ნომერი, პირადი ნომერი ან ელ. საფულის ID",
-  "billing-field-proxy": "მობილურის ნომერი, UEN, FPS ID ან ელფოსტა"
+  "billing-field-proxy": "მობილურის ნომერი, UEN, FPS ID ან ელფოსტა",
+  "billing-method-vietqr": "VietQR (ვიეტნამი)",
+  "billing-method-fps": "FPS (ჰონკონგი)",
+  "billing-field-bank-bin": "ბანკის BIN",
+  "billing-field-account": "ანგარიშის ნომერი"
 }

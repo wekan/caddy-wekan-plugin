@@ -2472,5 +2472,9 @@
   "billing-method-promptpay": "PromptPay (ཐཱའི་ལེནཌ།)",
   "billing-method-paynow": "PayNow (སིང་ག་པོར།)",
   "billing-field-promptpay-target": "ཁ་པར་ཨང་། རྒྱལ་ཡོངས་ ID ཡང་ན་ གློག་རིག་དངུལ་ཁུག་ ID",
-  "billing-field-proxy": "ཁ་པར་ཨང་། UEN། FPS ID ཡང་ན་ གློག་འཕྲིན།"
+  "billing-field-proxy": "ཁ་པར་ཨང་། UEN། FPS ID ཡང་ན་ གློག་འཕྲིན།",
+  "billing-method-vietqr": "VietQR (བེཊ་ནཱམ།)",
+  "billing-method-fps": "FPS (ཧོང་ཀོང་།)",
+  "billing-field-bank-bin": "དངུལ་ཁང་གི་ BIN",
+  "billing-field-account": "རྩིས་ཐོ་ཨང་།"
 }

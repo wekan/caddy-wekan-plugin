@@ -2472,5 +2472,9 @@
   "billing-method-promptpay": "Maks PromptPayal (Tailand)",
   "billing-method-paynow": "Maks PayNowal (Singapur)",
   "billing-field-promptpay-target": "Mobiil'nomer, rahvahine ID vai e-kukaron ID",
-  "billing-field-proxy": "Mobiil'nomer, UEN, FPS ID vai e-počt"
+  "billing-field-proxy": "Mobiil'nomer, UEN, FPS ID vai e-počt",
+  "billing-method-vietqr": "Maks VietQR:al (Vjetnam)",
+  "billing-method-fps": "Maks FPS:al (Gonkong)",
+  "billing-field-bank-bin": "Pankan BIN",
+  "billing-field-account": "Tilin nomer"
 }

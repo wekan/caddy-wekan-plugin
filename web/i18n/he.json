@@ -2472,5 +2472,9 @@
   "billing-method-promptpay": "PromptPay (תאילנד)",
   "billing-method-paynow": "PayNow (סינגפור)",
   "billing-field-promptpay-target": "מספר נייד, תעודת זהות או מזהה ארנק דיגיטלי",
-  "billing-field-proxy": "מספר נייד, UEN, מזהה FPS או דוא״ל"
+  "billing-field-proxy": "מספר נייד, UEN, מזהה FPS או דוא״ל",
+  "billing-method-vietqr": "VietQR (וייטנאם)",
+  "billing-method-fps": "FPS (הונג קונג)",
+  "billing-field-bank-bin": "BIN של הבנק",
+  "billing-field-account": "מספר חשבון"
 }

@@ -2472,5 +2472,9 @@
   "billing-method-promptpay": "PromptPay (Tailand)",
   "billing-method-paynow": "PayNow (Singapour)",
   "billing-field-promptpay-target": "Niverenn hezoug, ID broadel pe ID yalc'h niverel",
-  "billing-field-proxy": "Niverenn hezoug, UEN, ID FPS pe postel"
+  "billing-field-proxy": "Niverenn hezoug, UEN, ID FPS pe postel",
+  "billing-method-vietqr": "VietQR (Viêt Nam)",
+  "billing-method-fps": "FPS (Hongkong)",
+  "billing-field-bank-bin": "BIN ar bank",
+  "billing-field-account": "Niverenn ar gont"
 }

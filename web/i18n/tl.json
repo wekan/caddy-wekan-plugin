@@ -2472,5 +2472,9 @@
   "billing-method-promptpay": "Bayad sa PromptPay (Thailand)",
   "billing-method-paynow": "Bayad sa PayNow (Singapore)",
   "billing-field-promptpay-target": "Numero ng mobile, pambansang ID o ID ng e-wallet",
-  "billing-field-proxy": "Numero ng mobile, UEN, FPS ID o email"
+  "billing-field-proxy": "Numero ng mobile, UEN, FPS ID o email",
+  "billing-method-vietqr": "Bayad sa VietQR (Vietnam)",
+  "billing-method-fps": "Bayad sa FPS (Hong Kong)",
+  "billing-field-bank-bin": "BIN ng bangko",
+  "billing-field-account": "Numero ng account"
 }

@@ -2472,5 +2472,9 @@
   "billing-method-promptpay": "PromptPay (تایلەند)",
   "billing-method-paynow": "PayNow (سنگاپوور)",
   "billing-field-promptpay-target": "ژمارەی مۆبایل، ناسنامەی نیشتمانی یان ناسنامەی جزدانی ئەلیکترۆنی",
-  "billing-field-proxy": "ژمارەی مۆبایل، UEN، ناسنامەی FPS یان ئیمەیڵ"
+  "billing-field-proxy": "ژمارەی مۆبایل، UEN، ناسنامەی FPS یان ئیمەیڵ",
+  "billing-method-vietqr": "VietQR (ڤیەتنام)",
+  "billing-method-fps": "FPS (هۆنگ کۆنگ)",
+  "billing-field-bank-bin": "BINی بانک",
+  "billing-field-account": "ژمارەی هەژمار"
 }

@@ -2472,5 +2472,9 @@
   "billing-method-promptpay": "Sanwó pẹ̀lú PromptPay (Tàílándì)",
   "billing-method-paynow": "Sanwó pẹ̀lú PayNow (Singapọ̀)",
   "billing-field-promptpay-target": "Nọmba fóònù, ID orílẹ̀-èdè tàbí ID àpamọ́wọ́ oní-nọ́ńbà",
-  "billing-field-proxy": "Nọmba fóònù, UEN, ID FPS tàbí ímeèlì"
+  "billing-field-proxy": "Nọmba fóònù, UEN, ID FPS tàbí ímeèlì",
+  "billing-method-vietqr": "Sanwó pẹ̀lú VietQR (Fẹ̀tínáàmù)",
+  "billing-method-fps": "Sanwó pẹ̀lú FPS (Họ́ng Kọng)",
+  "billing-field-bank-bin": "BIN ilé ìfowópamọ́",
+  "billing-field-account": "Nọmba àkáǹtì"
 }

@@ -2472,5 +2472,9 @@
   "billing-method-promptpay": "PromptPay (Tailandiya)",
   "billing-method-paynow": "PayNow (Singapur)",
   "billing-field-promptpay-target": "Celular yupay, llaqta ID utaq e-qullqi wayaqa ID",
-  "billing-field-proxy": "Celular yupay, UEN, FPS ID utaq correo"
+  "billing-field-proxy": "Celular yupay, UEN, FPS ID utaq correo",
+  "billing-method-vietqr": "VietQR pagay (Vietnam)",
+  "billing-method-fps": "FPS pagay (Hong Kong)",
+  "billing-field-bank-bin": "Banku BIN",
+  "billing-field-account": "Cuenta yupay"
 }

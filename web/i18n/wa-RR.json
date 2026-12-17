@@ -2472,5 +2472,9 @@
   "billing-method-promptpay": "Pagbayad ha PromptPay (Thailand)",
   "billing-method-paynow": "Pagbayad ha PayNow (Singapore)",
   "billing-field-promptpay-target": "Numero han mobile, nasyonal nga ID o ID han e-pitaka",
-  "billing-field-proxy": "Numero han mobile, UEN, FPS ID o email"
+  "billing-field-proxy": "Numero han mobile, UEN, FPS ID o email",
+  "billing-method-vietqr": "Pagbayad ha VietQR (Vietnam)",
+  "billing-method-fps": "Pagbayad ha FPS (Hong Kong)",
+  "billing-field-bank-bin": "BIN han bangko",
+  "billing-field-account": "Numero han account"
 }

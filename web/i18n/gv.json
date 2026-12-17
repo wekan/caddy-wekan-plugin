@@ -2472,5 +2472,9 @@
   "billing-method-promptpay": "Eeckey PromptPay (Thailynn)",
   "billing-method-paynow": "Eeckey PayNow (Singapore)",
   "billing-field-promptpay-target": "Earroo shellooan, ID ashoonagh ny ID sporran-l",
-  "billing-field-proxy": "Earroo shellooan, UEN, ID FPS ny post-l"
+  "billing-field-proxy": "Earroo shellooan, UEN, ID FPS ny post-l",
+  "billing-method-vietqr": "Eeckey VietQR (Vietnam)",
+  "billing-method-fps": "Eeckey FPS (Hong Kong)",
+  "billing-field-bank-bin": "BIN y vank",
+  "billing-field-account": "Earroo choontey"
 }

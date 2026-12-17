@@ -2472,5 +2472,9 @@
   "billing-method-promptpay": "PromptPay (Thaieana)",
   "billing-method-paynow": "PayNow-máksu (Singapore)",
   "billing-field-promptpay-target": "Mobiilanummir, riikkalaš ID dahje e-seahka ID",
-  "billing-field-proxy": "Mobiilanummir, UEN, FPS ID dahje e-poasta"
+  "billing-field-proxy": "Mobiilanummir, UEN, FPS ID dahje e-poasta",
+  "billing-method-vietqr": "VietQR-máksu (Vietnam)",
+  "billing-method-fps": "FPS-máksu (Hongkong)",
+  "billing-field-bank-bin": "Báŋkku BIN",
+  "billing-field-account": "Kontonummir"
 }

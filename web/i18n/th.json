@@ -2472,5 +2472,9 @@
   "billing-method-promptpay": "PromptPay (ประเทศไทย)",
   "billing-method-paynow": "PayNow (สิงคโปร์)",
   "billing-field-promptpay-target": "เบอร์มือถือ เลขประจำตัวประชาชน หรือรหัส e-Wallet",
-  "billing-field-proxy": "เบอร์มือถือ, UEN, รหัส FPS หรืออีเมล"
+  "billing-field-proxy": "เบอร์มือถือ, UEN, รหัส FPS หรืออีเมล",
+  "billing-method-vietqr": "VietQR (เวียดนาม)",
+  "billing-method-fps": "FPS (ฮ่องกง)",
+  "billing-field-bank-bin": "รหัส BIN ของธนาคาร",
+  "billing-field-account": "เลขบัญชี"
 }

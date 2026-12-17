@@ -2472,5 +2472,9 @@
   "billing-method-promptpay": "PromptPay (Thailandy)",
   "billing-method-paynow": "PayNow (Singapaoro)",
   "billing-field-promptpay-target": "Laharana finday, karapanondro na ID kitapom-bola elektronika",
-  "billing-field-proxy": "Laharana finday, UEN, ID FPS na mailaka"
+  "billing-field-proxy": "Laharana finday, UEN, ID FPS na mailaka",
+  "billing-method-vietqr": "VietQR (Vietnamiana)",
+  "billing-method-fps": "FPS (fandoavana Hong Kong)",
+  "billing-field-bank-bin": "BIN an'ny banky",
+  "billing-field-account": "Laharan'ny kaonty"
 }

@@ -266,6 +266,34 @@
           label
             | {{t $.L "billing-field-name"}}
             input(type="text", name="paynowName", maxlength="25", value="{{.PayNowName}}")
+      fieldset
+        legend {{t $.L "billing-method-fps"}}
+        input(type="hidden", name="fpsEnabledPresent", value="1")
+        label
+          | <input type="checkbox" name="fpsEnabled" value="1" {{if .FPSEnabled}}checked{{end}}>
+          | {{t $.L "active"}}
+        p
+          label
+            | {{t $.L "billing-field-proxy"}}
+            input(type="text", name="fpsProxy", maxlength="64", value="{{.FPSProxy}}")
+        p
+          label
+            | {{t $.L "billing-field-name"}}
+            input(type="text", name="fpsName", maxlength="25", value="{{.FPSName}}")
+      fieldset
+        legend {{t $.L "billing-method-vietqr"}}
+        input(type="hidden", name="vietqrEnabledPresent", value="1")
+        label
+          | <input type="checkbox" name="vietqrEnabled" value="1" {{if .VietEnabled}}checked{{end}}>
+          | {{t $.L "active"}}
+        p
+          label
+            | {{t $.L "billing-field-account"}}
+            input(type="text", name="vietqrAccount", maxlength="32", value="{{.VietAccount}}")
+        p
+          label
+            | {{t $.L "billing-field-bank-bin"}}
+            input(type="text", name="vietqrBIN", maxlength="6", value="{{.VietBIN}}")
       each method in .ManualMethods
         fieldset
           legend {{t $.L .Label}}

@@ -2412,5 +2412,9 @@
   "billing-method-promptpay": "PromptPay（泰国）",
   "billing-method-paynow": "PayNow（新加坡）",
   "billing-field-promptpay-target": "手机号、身份证号或电子钱包 ID",
-  "billing-field-proxy": "手机号、UEN、FPS ID 或电子邮件"
+  "billing-field-proxy": "手机号、UEN、FPS ID 或电子邮件",
+  "billing-method-vietqr": "VietQR（越南）",
+  "billing-method-fps": "FPS 转数快（香港）",
+  "billing-field-bank-bin": "银行 BIN",
+  "billing-field-account": "账号"
 }

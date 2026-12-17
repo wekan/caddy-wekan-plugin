@@ -2472,5 +2472,9 @@
   "billing-method-promptpay": "PromptPay (تایلند)",
   "billing-method-paynow": "PayNow (سنگاپور)",
   "billing-field-promptpay-target": "شماره موبایل، کد ملی یا شناسه کیف پول الکترونیکی",
-  "billing-field-proxy": "شماره موبایل، UEN، شناسه FPS یا ایمیل"
+  "billing-field-proxy": "شماره موبایل، UEN، شناسه FPS یا ایمیل",
+  "billing-method-vietqr": "VietQR (ویتنام)",
+  "billing-method-fps": "FPS (هنگ کنگ)",
+  "billing-field-bank-bin": "BIN بانک",
+  "billing-field-account": "شماره حساب"
 }

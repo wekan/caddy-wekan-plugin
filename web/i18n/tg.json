@@ -2472,5 +2472,9 @@
   "billing-method-promptpay": "Пардохт бо PromptPay (Таиланд)",
   "billing-method-paynow": "Пардохт бо PayNow (Сингапур)",
   "billing-field-promptpay-target": "Рақами мобилӣ, ID-и миллӣ ё ID-и ҳамёни электронӣ",
-  "billing-field-proxy": "Рақами мобилӣ, UEN, ID-и FPS ё почтаи электронӣ"
+  "billing-field-proxy": "Рақами мобилӣ, UEN, ID-и FPS ё почтаи электронӣ",
+  "billing-method-vietqr": "Пардохт бо VietQR (Ветнам)",
+  "billing-method-fps": "Пардохт бо FPS (Гонконг)",
+  "billing-field-bank-bin": "BIN-и бонк",
+  "billing-field-account": "Рақами суратҳисоб"
 }

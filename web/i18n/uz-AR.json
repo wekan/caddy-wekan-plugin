@@ -2472,5 +2472,9 @@
   "billing-method-promptpay": "PromptPay بیلن تۉلاو (تایلند)",
   "billing-method-paynow": "PayNow بیلن تۉلاو (سینگاپور)",
   "billing-field-promptpay-target": "مابیل رقم، ملّی ID یاکی الکترون همیان ID",
-  "billing-field-proxy": "مابیل رقم، UEN، FPS ID یاکی ای-پاچته"
+  "billing-field-proxy": "مابیل رقم، UEN، FPS ID یاکی ای-پاچته",
+  "billing-method-vietqr": "VietQR بیلن تۉلاو (ویېتنام)",
+  "billing-method-fps": "FPS بیلن تۉلاو (گانکانگ)",
+  "billing-field-bank-bin": "بانک BIN رقمی",
+  "billing-field-account": "حساب رقمی"
 }

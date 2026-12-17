@@ -2472,5 +2472,9 @@
   "billing-method-promptpay": "PromptPay fexexe (Thailand)",
   "billing-method-paynow": "PayNow fexexe (Singapore)",
   "billing-field-promptpay-target": "Fon xexlẽdzesi, dukɔ ID alo e-gakotoku ID",
-  "billing-field-proxy": "Fon xexlẽdzesi, UEN, FPS ID alo email"
+  "billing-field-proxy": "Fon xexlẽdzesi, UEN, FPS ID alo email",
+  "billing-method-vietqr": "VietQR fexexe (Vietnam)",
+  "billing-method-fps": "FPS fexexe (Hong Kong)",
+  "billing-field-bank-bin": "Gadzraɖoƒe BIN",
+  "billing-field-account": "Akɔnta xexlẽdzesi"
 }

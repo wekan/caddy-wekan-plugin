@@ -2472,5 +2472,9 @@
   "billing-method-promptpay": "PromptPayan qanxxiyoogaa (Taayilaandi)",
   "billing-method-paynow": "PayNowan qanxxiyoogaa (Singaappoore)",
   "billing-field-promptpay-target": "Mobaayile qoodaa, biittaa ID woy e-kiisiyaa ID",
-  "billing-field-proxy": "Mobaayile qoodaa, UEN, FPS ID woy imeele"
+  "billing-field-proxy": "Mobaayile qoodaa, UEN, FPS ID woy imeele",
+  "billing-method-vietqr": "VietQRan qanxxiyoogaa (Veetinaame)",
+  "billing-method-fps": "FPSan qanxxiyoogaa (Hoong Koong)",
+  "billing-field-bank-bin": "Baankiyaa BIN",
+  "billing-field-account": "Akaawuntiyaa qoodaa"
 }

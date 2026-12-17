@@ -2472,5 +2472,9 @@
   "billing-method-promptpay": "PromptPay bilan toʻlov (Tailand)",
   "billing-method-paynow": "PayNow bilan toʻlov (Singapur)",
   "billing-field-promptpay-target": "Mobil raqam, milliy ID yoki elektron hamyon ID",
-  "billing-field-proxy": "Mobil raqam, UEN, FPS ID yoki e-pochta"
+  "billing-field-proxy": "Mobil raqam, UEN, FPS ID yoki e-pochta",
+  "billing-method-vietqr": "VietQR bilan toʻlov (Vyetnam)",
+  "billing-method-fps": "FPS bilan toʻlov (Gonkong)",
+  "billing-field-bank-bin": "Bank BIN raqami",
+  "billing-field-account": "Hisob raqami"
 }

@@ -2472,5 +2472,9 @@
   "billing-method-promptpay": "PromptPay (Tailandia)",
   "billing-method-paynow": "PayNow (Singapur)",
   "billing-field-promptpay-target": "Celular jakhu, suyu ID jan ukax e-wayaqa ID",
-  "billing-field-proxy": "Celular jakhu, UEN, FPS ID jan ukax correo"
+  "billing-field-proxy": "Celular jakhu, UEN, FPS ID jan ukax correo",
+  "billing-method-vietqr": "VietQR qullqi (Vietnam)",
+  "billing-method-fps": "FPS qullqi (Hong Kong)",
+  "billing-field-bank-bin": "Banco BIN",
+  "billing-field-account": "Cuenta jakhu"
 }

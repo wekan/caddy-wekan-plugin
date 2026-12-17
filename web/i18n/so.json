@@ -2472,5 +2472,9 @@
   "billing-method-promptpay": "PromptPay (Tayland)",
   "billing-method-paynow": "PayNow (Singabuur)",
   "billing-field-promptpay-target": "Lambarka mobilka, aqoonsiga qaranka ama ID-ga boorsada elektaroonigga ah",
-  "billing-field-proxy": "Lambarka mobilka, UEN, ID-ga FPS ama iimaylka"
+  "billing-field-proxy": "Lambarka mobilka, UEN, ID-ga FPS ama iimaylka",
+  "billing-method-vietqr": "VietQR (Fiyetnaam)",
+  "billing-method-fps": "Lacag bixin FPS (Hong Kong)",
+  "billing-field-bank-bin": "BIN-ka bangiga",
+  "billing-field-account": "Lambarka akoonka"
 }

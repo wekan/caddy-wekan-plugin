@@ -2472,5 +2472,9 @@
   "billing-method-promptpay": "Kwishyura na PromptPay (Tayilande)",
   "billing-method-paynow": "Kwishyura na PayNow (Singapuru)",
   "billing-field-promptpay-target": "Nimero ya telefoni, indangamuntu cyangwa ID y'agakapu k'ikoranabuhanga",
-  "billing-field-proxy": "Nimero ya telefoni, UEN, ID ya FPS cyangwa imeri"
+  "billing-field-proxy": "Nimero ya telefoni, UEN, ID ya FPS cyangwa imeri",
+  "billing-method-vietqr": "Kwishyura na VietQR (Viyetinamu)",
+  "billing-method-fps": "Kwishyura na FPS (Hong Kong)",
+  "billing-field-bank-bin": "BIN ya banki",
+  "billing-field-account": "Nomero ya konti"
 }

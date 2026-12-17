@@ -2472,5 +2472,9 @@
   "billing-method-promptpay": "PromptPay (Taizeme)",
   "billing-method-paynow": "PayNow (Singapūra)",
   "billing-field-promptpay-target": "Mobilā tālruņa numurs, personas kods vai e-maka ID",
-  "billing-field-proxy": "Mobilā tālruņa numurs, UEN, FPS ID vai e-pasts"
+  "billing-field-proxy": "Mobilā tālruņa numurs, UEN, FPS ID vai e-pasts",
+  "billing-method-vietqr": "VietQR (Vjetnama)",
+  "billing-method-fps": "FPS (Honkonga)",
+  "billing-field-bank-bin": "Bankas BIN",
+  "billing-field-account": "Konta numurs"
 }

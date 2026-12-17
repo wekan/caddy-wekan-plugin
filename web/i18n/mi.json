@@ -2472,5 +2472,9 @@
   "billing-method-promptpay": "PromptPay (Tairana)",
   "billing-method-paynow": "PayNow (Hingapoa)",
   "billing-field-promptpay-target": "Tau waea pūkoro, ID ā-motu, ID pūkoro-e rānei",
-  "billing-field-proxy": "Tau waea pūkoro, UEN, ID FPS, īmēra rānei"
+  "billing-field-proxy": "Tau waea pūkoro, UEN, ID FPS, īmēra rānei",
+  "billing-method-vietqr": "VietQR (Whitināmu)",
+  "billing-method-fps": "FPS (Hongipua)",
+  "billing-field-bank-bin": "BIN pēke",
+  "billing-field-account": "Tau pūkete"
 }

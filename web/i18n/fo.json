@@ -2472,5 +2472,9 @@
   "billing-method-promptpay": "PromptPay (Teiland)",
   "billing-method-paynow": "PayNow (Singapor)",
   "billing-field-promptpay-target": "Fartelefonnummar, persónstal ella ID á talgildum pengapungi",
-  "billing-field-proxy": "Fartelefonnummar, UEN, FPS-ID ella teldupostur"
+  "billing-field-proxy": "Fartelefonnummar, UEN, FPS-ID ella teldupostur",
+  "billing-method-vietqr": "VietQR (Vjetnam)",
+  "billing-method-fps": "FPS (Hongkong)",
+  "billing-field-bank-bin": "BIN hjá bankanum",
+  "billing-field-account": "Kontonummar"
 }

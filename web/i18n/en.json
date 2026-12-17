@@ -2480,5 +2480,9 @@
   "billing-method-promptpay": "PromptPay (Thailand)",
   "billing-method-paynow": "PayNow (Singapore)",
   "billing-field-promptpay-target": "Mobile number, national ID or e-wallet ID",
-  "billing-field-proxy": "Mobile number, UEN, FPS ID or email"
+  "billing-field-proxy": "Mobile number, UEN, FPS ID or email",
+  "billing-method-vietqr": "VietQR (Vietnam)",
+  "billing-method-fps": "FPS (Hong Kong)",
+  "billing-field-bank-bin": "Bank BIN",
+  "billing-field-account": "Account number"
 }

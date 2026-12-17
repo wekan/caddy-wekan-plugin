@@ -2472,5 +2472,9 @@
   "billing-method-promptpay": "Ịkwụ ụgwọ PromptPay (Thailand)",
   "billing-method-paynow": "Ịkwụ ụgwọ PayNow (Singapore)",
   "billing-field-promptpay-target": "Nọmba ekwentị, NIN ma ọ bụ ID obere akpa ego eletrọnịkị",
-  "billing-field-proxy": "Nọmba ekwentị, UEN, ID FPS ma ọ bụ email"
+  "billing-field-proxy": "Nọmba ekwentị, UEN, ID FPS ma ọ bụ email",
+  "billing-method-vietqr": "Ịkwụ ụgwọ VietQR (Vietnam)",
+  "billing-method-fps": "Ịkwụ ụgwọ FPS (Hong Kong)",
+  "billing-field-bank-bin": "BIN ụlọ akụ",
+  "billing-field-account": "Nọmba akaụntụ"
 }

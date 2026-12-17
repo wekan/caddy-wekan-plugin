@@ -2472,5 +2472,9 @@
   "billing-method-promptpay": "PromptPay (Thaimaa)",
   "billing-method-paynow": "PayNow-maksu (Singapore)",
   "billing-field-promptpay-target": "Puhelinnumero, henkilötunnus tai e-lompakon tunnus",
-  "billing-field-proxy": "Puhelinnumero, UEN, FPS-tunnus tai sähköposti"
+  "billing-field-proxy": "Puhelinnumero, UEN, FPS-tunnus tai sähköposti",
+  "billing-method-vietqr": "VietQR-maksu (Vietnam)",
+  "billing-method-fps": "FPS-maksu (Hongkong)",
+  "billing-field-bank-bin": "Pankin BIN",
+  "billing-field-account": "Tilinumero"
 }

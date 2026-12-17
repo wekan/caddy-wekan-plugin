@@ -2472,5 +2472,9 @@
   "billing-method-promptpay": "PromptPay (Tayland)",
   "billing-method-paynow": "PayNow (Sîngapûr)",
   "billing-field-promptpay-target": "Hejmara mobîl, nasnameya neteweyî an ID ya berîka elektronîk",
-  "billing-field-proxy": "Hejmara mobîl, UEN, ID ya FPS an e-name"
+  "billing-field-proxy": "Hejmara mobîl, UEN, ID ya FPS an e-name",
+  "billing-method-vietqr": "VietQR (Vîetnam)",
+  "billing-method-fps": "Dayîna FPS (Hong Kong)",
+  "billing-field-bank-bin": "BIN ya bankê",
+  "billing-field-account": "Hejmara hesabê"
 }

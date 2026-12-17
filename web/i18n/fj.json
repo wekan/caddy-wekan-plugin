@@ -2472,5 +2472,9 @@
   "billing-method-promptpay": "Saumi ena PromptPay (Tailadi)",
   "billing-method-paynow": "Saumi ena PayNow (Siqapoa)",
   "billing-field-promptpay-target": "Naba ni talevoni, ID vakamatanitu se ID ni kato ni ilavo vakalivaliva",
-  "billing-field-proxy": "Naba ni talevoni, UEN, ID ni FPS se imeli"
+  "billing-field-proxy": "Naba ni talevoni, UEN, ID ni FPS se imeli",
+  "billing-method-vietqr": "Saumi ena VietQR (Vietinami)",
+  "billing-method-fps": "Saumi ena FPS (Hong Kong)",
+  "billing-field-bank-bin": "BIN ni baqe",
+  "billing-field-account": "Naba ni akaude"
 }

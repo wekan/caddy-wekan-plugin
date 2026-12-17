@@ -2472,5 +2472,9 @@
   "billing-method-promptpay": "PromptPay (Ταϊλάνδη)",
   "billing-method-paynow": "PayNow (Σιγκαπούρη)",
   "billing-field-promptpay-target": "Αριθμός κινητού, εθνική ταυτότητα ή ID ηλεκτρονικού πορτοφολιού",
-  "billing-field-proxy": "Αριθμός κινητού, UEN, FPS ID ή email"
+  "billing-field-proxy": "Αριθμός κινητού, UEN, FPS ID ή email",
+  "billing-method-vietqr": "VietQR (Βιετνάμ)",
+  "billing-method-fps": "FPS (Χονγκ Κονγκ)",
+  "billing-field-bank-bin": "BIN τράπεζας",
+  "billing-field-account": "Αριθμός λογαριασμού"
 }

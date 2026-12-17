@@ -2472,5 +2472,9 @@
   "billing-method-promptpay": "PromptPay（タイ）",
   "billing-method-paynow": "PayNow（シンガポール）",
   "billing-field-promptpay-target": "携帯電話番号、国民 ID または電子ウォレット ID",
-  "billing-field-proxy": "携帯電話番号、UEN、FPS ID またはメール"
+  "billing-field-proxy": "携帯電話番号、UEN、FPS ID またはメール",
+  "billing-method-vietqr": "VietQR（ベトナム）",
+  "billing-method-fps": "FPS（香港）",
+  "billing-field-bank-bin": "銀行 BIN",
+  "billing-field-account": "口座番号"
 }

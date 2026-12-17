@@ -2472,5 +2472,9 @@
   "billing-method-promptpay": "Mbadelo nga PromptPay (Thailand)",
   "billing-method-paynow": "Mbadelo nga PayNow (Singapore)",
   "billing-field-promptpay-target": "Nomboro ya lutingo, ID ya lushaka kana ID ya tshikwama tsha elekiṱhironiki",
-  "billing-field-proxy": "Nomboro ya lutingo, UEN, ID ya FPS kana imeili"
+  "billing-field-proxy": "Nomboro ya lutingo, UEN, ID ya FPS kana imeili",
+  "billing-method-vietqr": "Mbadelo nga VietQR (Vietnam)",
+  "billing-method-fps": "Mbadelo nga FPS (Hong Kong)",
+  "billing-field-bank-bin": "BIN ya bannga",
+  "billing-field-account": "Nomboro ya akhaunthu"
 }

@@ -2472,5 +2472,9 @@
   "billing-method-promptpay": "PromptPay (malipiro a ku Thailand)",
   "billing-method-paynow": "PayNow (malipiro a ku Singapore)",
   "billing-field-promptpay-target": "Nambala ya foni, ID ya dziko kapena ID ya chikwama cha pa intaneti",
-  "billing-field-proxy": "Nambala ya foni, UEN, ID ya FPS kapena imelo"
+  "billing-field-proxy": "Nambala ya foni, UEN, ID ya FPS kapena imelo",
+  "billing-method-vietqr": "VietQR (malipiro a ku Vietnam)",
+  "billing-method-fps": "FPS (malipiro a ku Hong Kong)",
+  "billing-field-bank-bin": "BIN ya banki",
+  "billing-field-account": "Nambala ya akaunti"
 }

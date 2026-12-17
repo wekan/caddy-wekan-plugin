@@ -2472,5 +2472,9 @@
   "billing-method-promptpay": "PromptPay-imik akiliineq (Thailandi)",
   "billing-method-paynow": "PayNow-mik akiliineq (Singapore)",
   "billing-field-promptpay-target": "Mobilip normua, inuup normua imaluunniit e-aningaasivimmut ID",
-  "billing-field-proxy": "Mobilip normua, UEN, FPS ID imaluunniit e-mail"
+  "billing-field-proxy": "Mobilip normua, UEN, FPS ID imaluunniit e-mail",
+  "billing-method-vietqr": "VietQR-imik akiliineq (Vietnami)",
+  "billing-method-fps": "FPS-imik akiliineq (Hongkong)",
+  "billing-field-bank-bin": "Aningaaseriviup BIN-ia",
+  "billing-field-account": "Kontup normua"
 }

@@ -2472,5 +2472,9 @@
   "billing-method-promptpay": "באַצאָלן מיט PromptPay (טײַלאַנד)",
   "billing-method-paynow": "באַצאָלן מיט PayNow (סינגאַפּור)",
   "billing-field-promptpay-target": "מאָביל־נומער, נאַציאָנאַלער ID אָדער e־בײַטל ID",
-  "billing-field-proxy": "מאָביל־נומער, UEN, FPS ID אָדער בליצפּאָסט"
+  "billing-field-proxy": "מאָביל־נומער, UEN, FPS ID אָדער בליצפּאָסט",
+  "billing-method-vietqr": "באַצאָלן מיט VietQR (וויעטנאַם)",
+  "billing-method-fps": "באַצאָלן מיט FPS (האָנג קאָנג)",
+  "billing-field-bank-bin": "באַנק־BIN",
+  "billing-field-account": "קאָנטע־נומער"
 }

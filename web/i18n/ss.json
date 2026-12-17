@@ -2472,5 +2472,9 @@
   "billing-method-promptpay": "Kukhokha nge-PromptPay (iThailand)",
   "billing-method-paynow": "Kukhokha nge-PayNow (iSingapore)",
   "billing-field-promptpay-target": "Inombolo yeselula, i-ID yesive nobe i-ID yesikhwama se-elektroniki",
-  "billing-field-proxy": "Inombolo yeselula, i-UEN, i-FPS ID nobe i-imeyili"
+  "billing-field-proxy": "Inombolo yeselula, i-UEN, i-FPS ID nobe i-imeyili",
+  "billing-method-vietqr": "Kukhokha nge-VietQR (iVietnam)",
+  "billing-method-fps": "Kukhokha nge-FPS (iHong Kong)",
+  "billing-field-bank-bin": "I-BIN yelibhange",
+  "billing-field-account": "Inombolo ye-akhawunti"
 }

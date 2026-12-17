@@ -2412,5 +2412,9 @@
   "billing-method-promptpay": "PromptPay (Tailàndia)",
   "billing-method-paynow": "PayNow (Singapur)",
   "billing-field-promptpay-target": "Número de mòbil, DNI o ID de moneder electrònic",
-  "billing-field-proxy": "Número de mòbil, UEN, ID FPS o correu electrònic"
+  "billing-field-proxy": "Número de mòbil, UEN, ID FPS o correu electrònic",
+  "billing-method-vietqr": "Pagament VietQR (Vietnam)",
+  "billing-method-fps": "Pagament FPS (Hong Kong)",
+  "billing-field-bank-bin": "BIN del banc",
+  "billing-field-account": "Número de compte"
 }

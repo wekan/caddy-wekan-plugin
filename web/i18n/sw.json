@@ -2472,5 +2472,9 @@
   "billing-method-promptpay": "Malipo ya PromptPay (Tailandi)",
   "billing-method-paynow": "Malipo ya PayNow (Singapuri)",
   "billing-field-promptpay-target": "Nambari ya simu, kitambulisho cha taifa au kitambulisho cha pochi ya kielektroniki",
-  "billing-field-proxy": "Nambari ya simu, UEN, kitambulisho cha FPS au barua pepe"
+  "billing-field-proxy": "Nambari ya simu, UEN, kitambulisho cha FPS au barua pepe",
+  "billing-method-vietqr": "Malipo ya VietQR (Vietnamu)",
+  "billing-method-fps": "Malipo ya FPS (Hong Kong)",
+  "billing-field-bank-bin": "BIN ya benki",
+  "billing-field-account": "Nambari ya akaunti"
 }

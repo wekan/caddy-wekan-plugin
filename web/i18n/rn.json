@@ -2472,5 +2472,9 @@
   "billing-method-promptpay": "Kuriha na PromptPay (Tayilandi)",
   "billing-method-paynow": "Kuriha na PayNow (Singapuru)",
   "billing-field-promptpay-target": "Inomero ya terefone, indangamuntu canke ID y'agasakoshi k'ikoranabuhanga",
-  "billing-field-proxy": "Inomero ya terefone, UEN, ID ya FPS canke imeyili"
+  "billing-field-proxy": "Inomero ya terefone, UEN, ID ya FPS canke imeyili",
+  "billing-method-vietqr": "Kuriha na VietQR (Viyetinamu)",
+  "billing-method-fps": "Kuriha na FPS (Hong Kong)",
+  "billing-field-bank-bin": "BIN y'ibanki",
+  "billing-field-account": "Inomero ya konti"
 }

@@ -2472,5 +2472,9 @@
   "billing-method-promptpay": "PromptPay (Tailand)",
   "billing-method-paynow": "PayNow (Sinqapur)",
   "billing-field-promptpay-target": "Mobil nömrə, milli ID və ya e-pulqabı ID-si",
-  "billing-field-proxy": "Mobil nömrə, UEN, FPS ID və ya e-poçt"
+  "billing-field-proxy": "Mobil nömrə, UEN, FPS ID və ya e-poçt",
+  "billing-method-vietqr": "VietQR (Vyetnam)",
+  "billing-method-fps": "FPS (Honkonq)",
+  "billing-field-bank-bin": "Bank BIN kodu",
+  "billing-field-account": "Hesab nömrəsi"
 }

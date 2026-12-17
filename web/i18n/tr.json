@@ -2472,5 +2472,9 @@
   "billing-method-promptpay": "PromptPay ile ödeme (Tayland)",
   "billing-method-paynow": "PayNow ile ödeme (Singapur)",
   "billing-field-promptpay-target": "Cep telefonu, kimlik numarası veya e-cüzdan kimliği",
-  "billing-field-proxy": "Cep telefonu, UEN, FPS kimliği veya e-posta"
+  "billing-field-proxy": "Cep telefonu, UEN, FPS kimliği veya e-posta",
+  "billing-method-vietqr": "VietQR ile ödeme (Vietnam)",
+  "billing-method-fps": "FPS ile ödeme (Hong Kong)",
+  "billing-field-bank-bin": "Banka BIN numarası",
+  "billing-field-account": "Hesap numarası"
 }

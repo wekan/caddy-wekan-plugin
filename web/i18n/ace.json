@@ -2472,5 +2472,9 @@
   "billing-method-promptpay": "PromptPay (Thailan)",
   "billing-method-paynow": "PayNow (Singapura)",
   "billing-field-promptpay-target": "Nomor HP, ID nasional atawa ID dompet digital",
-  "billing-field-proxy": "Nomor HP, UEN, ID FPS atawa email"
+  "billing-field-proxy": "Nomor HP, UEN, ID FPS atawa email",
+  "billing-method-vietqr": "VietQR (Nanggroe Vietnam)",
+  "billing-method-fps": "FPS (Nanggroe Hong Kong)",
+  "billing-field-bank-bin": "BIN bank",
+  "billing-field-account": "Nomor rekening"
 }

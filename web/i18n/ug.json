@@ -2472,5 +2472,9 @@
   "billing-method-promptpay": "PromptPay بىلەن تۆلەش (تايلاند)",
   "billing-method-paynow": "PayNow بىلەن تۆلەش (سىنگاپور)",
   "billing-field-promptpay-target": "يانفون نومۇرى، دۆلەت كىملىكى ياكى ئېلېكترونلۇق ھەميان ID",
-  "billing-field-proxy": "يانفون نومۇرى، UEN، FPS ID ياكى ئېلخەت"
+  "billing-field-proxy": "يانفون نومۇرى، UEN، FPS ID ياكى ئېلخەت",
+  "billing-method-vietqr": "VietQR بىلەن تۆلەش (ۋېيتنام)",
+  "billing-method-fps": "FPS بىلەن تۆلەش (شياڭگاڭ)",
+  "billing-field-bank-bin": "بانكا BIN",
+  "billing-field-account": "ھېسابات نومۇرى"
 }

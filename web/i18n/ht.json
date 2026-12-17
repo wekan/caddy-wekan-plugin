@@ -2472,5 +2472,9 @@
   "billing-method-promptpay": "PromptPay (Tayilann)",
   "billing-method-paynow": "PayNow (Singapou)",
   "billing-field-promptpay-target": "Nimewo mobil, ID nasyonal oswa ID bous elektwonik",
-  "billing-field-proxy": "Nimewo mobil, UEN, ID FPS oswa imèl"
+  "billing-field-proxy": "Nimewo mobil, UEN, ID FPS oswa imèl",
+  "billing-method-vietqr": "VietQR (Vyetnam)",
+  "billing-method-fps": "Peman FPS (Hong Kong)",
+  "billing-field-bank-bin": "BIN bank lan",
+  "billing-field-account": "Nimewo kont"
 }

@@ -2472,5 +2472,9 @@
   "billing-method-promptpay": "Thanh toán PromptPay (Thái Lan)",
   "billing-method-paynow": "Thanh toán PayNow (Singapore)",
   "billing-field-promptpay-target": "Số điện thoại, số căn cước hoặc ID ví điện tử",
-  "billing-field-proxy": "Số điện thoại, UEN, FPS ID hoặc email"
+  "billing-field-proxy": "Số điện thoại, UEN, FPS ID hoặc email",
+  "billing-method-vietqr": "Thanh toán VietQR (Việt Nam)",
+  "billing-method-fps": "Thanh toán FPS (Hồng Kông)",
+  "billing-field-bank-bin": "Mã BIN ngân hàng",
+  "billing-field-account": "Số tài khoản"
 }

@@ -2472,5 +2472,9 @@
   "billing-method-promptpay": "Pei long PromptPay (Tailan)",
   "billing-method-paynow": "Pei long PayNow (Singapo)",
   "billing-field-promptpay-target": "Namba bilong mobail, nesenel ID o ID bilong e-paus",
-  "billing-field-proxy": "Namba bilong mobail, UEN, FPS ID o imel"
+  "billing-field-proxy": "Namba bilong mobail, UEN, FPS ID o imel",
+  "billing-method-vietqr": "Pei long VietQR (Vietnam)",
+  "billing-method-fps": "Pei long FPS (Hong Kong)",
+  "billing-field-bank-bin": "BIN bilong benk",
+  "billing-field-account": "Namba bilong akaun"
 }

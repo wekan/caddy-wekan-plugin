@@ -2472,5 +2472,9 @@
   "billing-method-promptpay": "PromptPay (an Téalainn)",
   "billing-method-paynow": "PayNow (Singeapór)",
   "billing-field-promptpay-target": "Uimhir fón póca, aitheantas náisiúnta nó aitheantas r-sparáin",
-  "billing-field-proxy": "Uimhir fón póca, UEN, aitheantas FPS nó ríomhphost"
+  "billing-field-proxy": "Uimhir fón póca, UEN, aitheantas FPS nó ríomhphost",
+  "billing-method-vietqr": "VietQR (Vítneam)",
+  "billing-method-fps": "FPS (Hong Cong)",
+  "billing-field-bank-bin": "BIN an bhainc",
+  "billing-field-account": "Uimhir chuntais"
 }

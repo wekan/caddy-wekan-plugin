@@ -154,6 +154,10 @@ func (s *Server) shopSettingsPage(w http.ResponseWriter, r *http.Request, u *Use
 			"Enabled": index < 0 || asM(shopPaymentMethods(settings)[index])["enabled"] != false,
 			"Name":    strOf(stored["name"]), "OtherLabel": strOf(stored["label"]), "Details": strOf(stored["details"])})
 	}
+	vietIndex, viet := shopEditableMethod(shopPaymentMethods(settings), "vietqr")
+	vietEnabled := vietIndex < 0 || asM(shopPaymentMethods(settings)[vietIndex])["enabled"] != false
+	fpsIndex, fps := shopEditableMethod(shopPaymentMethods(settings), "fps")
+	fpsEnabled := fpsIndex < 0 || asM(shopPaymentMethods(settings)[fpsIndex])["enabled"] != false
 	promptIndex, prompt := shopEditableMethod(shopPaymentMethods(settings), "promptpay")
 	promptEnabled := promptIndex < 0 || asM(shopPaymentMethods(settings)[promptIndex])["enabled"] != false
 	payNowIndex, payNow := shopEditableMethod(shopPaymentMethods(settings), "paynow")
@@ -497,21 +501,38 @@ func (s *Server) shopSettingsPage(w http.ResponseWriter, r *http.Request, u *Use
 			enabled          bool
 		}{
 			{"promptpay", "promptpayTarget", "target", promptEnabled},
+			{"vietqr", "vietqrAccount", "account", vietEnabled},
+			{"fps", "fpsProxy", "proxy", fpsEnabled},
 			{"paynow", "paynowProxy", "proxy", payNowEnabled},
 		} {
 			if !r.PostForm.Has(option.field) {
 				continue
 			}
 			enabled := option.enabled
-			value, valid := shopContactField(r.PostForm.Get(option.field), 32, false)
+			limit := 32
+			if option.kind == "fps" {
+				limit = 64
+			}
+			value, valid := shopContactField(r.PostForm.Get(option.field), limit, false)
 			method := bson.M{"type": option.kind, option.key: value}
 			remove := value == ""
-			if option.kind == "paynow" {
+			switch option.kind {
+			case "vietqr":
+				bin, ok := shopContactField(r.PostForm.Get("vietqrBIN"), 6, false)
+				method["bin"] = bin
+				remove = remove && bin == ""
+				valid = valid && ok && (remove || shopVietQR(bin, value, "1", "") != "")
+			case "fps":
+				name, ok := shopContactField(r.PostForm.Get("fpsName"), 25, false)
+				method["name"] = name
+				remove = remove && name == ""
+				valid = valid && ok && (remove || shopFPS(value, name, "1.00", "") != "")
+			case "paynow":
 				name, ok := shopContactField(r.PostForm.Get("paynowName"), 25, false)
 				method["name"] = name
 				remove = remove && name == ""
 				valid = valid && ok && (remove || shopPayNow(value, name, "1.00", "") != "")
-			} else {
+			case "promptpay":
 				valid = valid && (remove || shopPromptPay(value, "1.00") != "")
 			}
 			if !valid {
@@ -760,6 +781,8 @@ func (s *Server) shopSettingsPage(w http.ResponseWriter, r *http.Request, u *Use
 		"ManualMethods":     manual,
 		"FiBankName":        strOf(fiBank["name"]), "FiBankIBAN": strOf(fiBank["iban"]), "FiBankBIC": strOf(fiBank["bic"]), "FiBankEnabled": fiBankEnabled,
 		"SEPAName": strOf(sepa["name"]), "SEPAIBAN": strOf(sepa["iban"]), "SEPABIC": strOf(sepa["bic"]), "SEPAEnabled": sepaEnabled,
+		"VietBIN": strOf(viet["bin"]), "VietAccount": strOf(viet["account"]), "VietEnabled": vietEnabled,
+		"FPSProxy": strOf(fps["proxy"]), "FPSName": strOf(fps["name"]), "FPSEnabled": fpsEnabled,
 		"PromptTarget": strOf(prompt["target"]), "PromptEnabled": promptEnabled, "PayNowProxy": strOf(payNow["proxy"]), "PayNowName": strOf(payNow["name"]), "PayNowEnabled": payNowEnabled,
 		"PixKey": strOf(pix["key"]), "PixName": strOf(pix["name"]), "PixCity": strOf(pix["city"]), "PixEnabled": pixEnabled,
 		"Swiss": swiss, "SwissFields": shopSwissFields, "SwissEnabled": swissEnabled,

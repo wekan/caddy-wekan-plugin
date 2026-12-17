@@ -2472,5 +2472,9 @@
   "billing-method-promptpay": "PromptPay (Taíland)",
   "billing-method-paynow": "PayNow (Singapúr)",
   "billing-field-promptpay-target": "Farsímanúmer, kennitala eða auðkenni rafveskis",
-  "billing-field-proxy": "Farsímanúmer, UEN, FPS-auðkenni eða netfang"
+  "billing-field-proxy": "Farsímanúmer, UEN, FPS-auðkenni eða netfang",
+  "billing-method-vietqr": "VietQR (Víetnam)",
+  "billing-method-fps": "FPS-greiðsla (Hong Kong)",
+  "billing-field-bank-bin": "BIN banka",
+  "billing-field-account": "Reikningsnúmer"
 }

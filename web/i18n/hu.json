@@ -2477,5 +2477,9 @@
   "billing-method-promptpay": "PromptPay (Thaiföld)",
   "billing-method-paynow": "PayNow (Szingapúr)",
   "billing-field-promptpay-target": "Mobilszám, személyi azonosító vagy e-tárca-azonosító",
-  "billing-field-proxy": "Mobilszám, UEN, FPS-azonosító vagy e-mail"
+  "billing-field-proxy": "Mobilszám, UEN, FPS-azonosító vagy e-mail",
+  "billing-method-vietqr": "VietQR (Vietnám)",
+  "billing-method-fps": "FPS (Hongkong)",
+  "billing-field-bank-bin": "Bank BIN-kódja",
+  "billing-field-account": "Számlaszám"
 }

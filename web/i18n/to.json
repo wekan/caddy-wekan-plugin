@@ -2472,5 +2472,9 @@
   "billing-method-promptpay": "Totongi ʻaki ʻa e PromptPay (Tailani)",
   "billing-method-paynow": "Totongi ʻaki ʻa e PayNow (Singapoa)",
   "billing-field-promptpay-target": "Fika telefoni toʻotoʻo, ID fakafonua pe ID kato paʻanga fakaʻelekitulōnika",
-  "billing-field-proxy": "Fika telefoni toʻotoʻo, UEN, ID FPS pe ʻimeili"
+  "billing-field-proxy": "Fika telefoni toʻotoʻo, UEN, ID FPS pe ʻimeili",
+  "billing-method-vietqr": "Totongi ʻaki ʻa e VietQR (Vietinami)",
+  "billing-method-fps": "Totongi ʻaki ʻa e FPS (Hongi Kongi)",
+  "billing-field-bank-bin": "BIN ʻo e pangikē",
+  "billing-field-account": "Fika ʻakauni"
 }

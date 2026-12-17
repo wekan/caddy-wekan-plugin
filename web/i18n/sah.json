@@ -2472,5 +2472,9 @@
   "billing-method-promptpay": "PromptPay (Таиланд)",
   "billing-method-paynow": "PayNow (Сингапур)",
   "billing-field-promptpay-target": "Төлөпүөн нүөмэрэ, национальнай ID эбэтэр электроннай кошелёк ID",
-  "billing-field-proxy": "Төлөпүөн нүөмэрэ, UEN, FPS ID эбэтэр электроннай почта"
+  "billing-field-proxy": "Төлөпүөн нүөмэрэ, UEN, FPS ID эбэтэр электроннай почта",
+  "billing-method-vietqr": "VietQR (Вьетнам)",
+  "billing-method-fps": "FPS (Гонконг)",
+  "billing-field-bank-bin": "Баанка BIN",
+  "billing-field-account": "Счуот нүөмэрэ"
 }

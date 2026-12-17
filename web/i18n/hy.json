@@ -2472,5 +2472,9 @@
   "billing-method-promptpay": "PromptPay (Թաիլանդ)",
   "billing-method-paynow": "PayNow (Սինգապուր)",
   "billing-field-promptpay-target": "Բջջային համար, ազգային ID կամ էլ. դրամապանակի ID",
-  "billing-field-proxy": "Բջջային համար, UEN, FPS ID կամ էլ. փոստ"
+  "billing-field-proxy": "Բջջային համար, UEN, FPS ID կամ էլ. փոստ",
+  "billing-method-vietqr": "VietQR (Վիետնամ)",
+  "billing-method-fps": "FPS (Հոնկոնգ)",
+  "billing-field-bank-bin": "Բանկի BIN",
+  "billing-field-account": "Հաշվեհամար"
 }

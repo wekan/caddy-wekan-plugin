@@ -2472,5 +2472,9 @@
   "billing-method-promptpay": "PromptPay (Tai)",
   "billing-method-paynow": "PayNow (Singapur)",
   "billing-field-promptpay-target": "Mobiilinumber, isikukood või e-rahakoti ID",
-  "billing-field-proxy": "Mobiilinumber, UEN, FPS ID või e-post"
+  "billing-field-proxy": "Mobiilinumber, UEN, FPS ID või e-post",
+  "billing-method-vietqr": "VietQR-makse (Vietnam)",
+  "billing-method-fps": "FPS-makse (Hongkong)",
+  "billing-field-bank-bin": "Panga BIN",
+  "billing-field-account": "Kontonumber"
 }

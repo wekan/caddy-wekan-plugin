@@ -2472,5 +2472,9 @@
   "billing-method-promptpay": "PromptPay (ਥਾਈਲੈਂਡ)",
   "billing-method-paynow": "PayNow (ਸਿੰਗਾਪੁਰ)",
   "billing-field-promptpay-target": "ਮੋਬਾਈਲ ਨੰਬਰ, ਰਾਸ਼ਟਰੀ ID ਜਾਂ ਈ-ਵਾਲਿਟ ID",
-  "billing-field-proxy": "ਮੋਬਾਈਲ ਨੰਬਰ, UEN, FPS ID ਜਾਂ ਈਮੇਲ"
+  "billing-field-proxy": "ਮੋਬਾਈਲ ਨੰਬਰ, UEN, FPS ID ਜਾਂ ਈਮੇਲ",
+  "billing-method-vietqr": "VietQR (ਵੀਅਤਨਾਮ)",
+  "billing-method-fps": "FPS (ਹਾਂਗਕਾਂਗ)",
+  "billing-field-bank-bin": "ਬੈਂਕ BIN",
+  "billing-field-account": "ਖਾਤਾ ਨੰਬਰ"
 }

@@ -2472,5 +2472,9 @@
   "billing-method-promptpay": "PromptPay (Thailandia)",
   "billing-method-paynow": "PayNow (Singapur)",
   "billing-field-promptpay-target": "Mugikor-zenbakia, NAN edo e-zorroaren IDa",
-  "billing-field-proxy": "Mugikor-zenbakia, UEN, FPS IDa edo posta elektronikoa"
+  "billing-field-proxy": "Mugikor-zenbakia, UEN, FPS IDa edo posta elektronikoa",
+  "billing-method-vietqr": "VietQR bidezko ordainketa (Vietnam)",
+  "billing-method-fps": "FPS bidezko ordainketa (Hong Kong)",
+  "billing-field-bank-bin": "Bankuaren BIN",
+  "billing-field-account": "Kontu-zenbakia"
 }

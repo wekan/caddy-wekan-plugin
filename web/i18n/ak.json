@@ -2472,5 +2472,9 @@
   "billing-method-promptpay": "PromptPay sika tua (Thailand)",
   "billing-method-paynow": "PayNow sika tua (Singapore)",
   "billing-field-promptpay-target": "Fon nɔma, ɔman ID anaa e-kotokuo ID",
-  "billing-field-proxy": "Fon nɔma, UEN, FPS ID anaa email"
+  "billing-field-proxy": "Fon nɔma, UEN, FPS ID anaa email",
+  "billing-method-vietqr": "VietQR sika tua (Vietnam)",
+  "billing-method-fps": "FPS sika tua (Hong Kong)",
+  "billing-field-bank-bin": "Sikakorabea BIN",
+  "billing-field-account": "Akawnt nɔma"
 }

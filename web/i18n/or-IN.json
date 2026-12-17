@@ -2412,5 +2412,9 @@
   "billing-method-promptpay": "PromptPay (ଥାଇଲାଣ୍ଡ)",
   "billing-method-paynow": "PayNow (ସିଙ୍ଗାପୁର)",
   "billing-field-promptpay-target": "ମୋବାଇଲ ନମ୍ବର, ଜାତୀୟ ID କିମ୍ବା ଇ-ୱାଲେଟ ID",
-  "billing-field-proxy": "ମୋବାଇଲ ନମ୍ବର, UEN, FPS ID କିମ୍ବା ଇମେଲ"
+  "billing-field-proxy": "ମୋବାଇଲ ନମ୍ବର, UEN, FPS ID କିମ୍ବା ଇମେଲ",
+  "billing-method-vietqr": "VietQR (ଭିଏତନାମ)",
+  "billing-method-fps": "FPS (ହଂକଂ)",
+  "billing-field-bank-bin": "ବ୍ୟାଙ୍କ BIN",
+  "billing-field-account": "ଖାତା ସଂଖ୍ୟା"
 }

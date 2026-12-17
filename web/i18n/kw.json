@@ -2472,5 +2472,9 @@
   "billing-method-promptpay": "Tyli PromptPay (Tayland)",
   "billing-method-paynow": "Tyli PayNow (Singapour)",
   "billing-field-promptpay-target": "Niver pellgowser, ID kenedhlek po ID pors elektronek",
-  "billing-field-proxy": "Niver pellgowser, UEN, ID FPS po ebost"
+  "billing-field-proxy": "Niver pellgowser, UEN, ID FPS po ebost",
+  "billing-method-vietqr": "Tyli VietQR (Vietnam)",
+  "billing-method-fps": "Tyli FPS (Hong Kong)",
+  "billing-field-bank-bin": "BIN an arghantti",
+  "billing-field-account": "Niver akont"
 }

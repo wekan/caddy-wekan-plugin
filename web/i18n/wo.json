@@ -2472,5 +2472,9 @@
   "billing-method-promptpay": "Fey ak PromptPay (Taylànd)",
   "billing-method-paynow": "Fey ak PayNow (Singapuur)",
   "billing-field-promptpay-target": "Nimero telefon, ID réew mi walla ID portemone elektoronik",
-  "billing-field-proxy": "Nimero telefon, UEN, ID FPS walla imeel"
+  "billing-field-proxy": "Nimero telefon, UEN, ID FPS walla imeel",
+  "billing-method-vietqr": "Fey ak VietQR (Wiyetnaam)",
+  "billing-method-fps": "Fey ak FPS (Hong Kong)",
+  "billing-field-bank-bin": "BIN bu bànk bi",
+  "billing-field-account": "Nimerou kontu"
 }

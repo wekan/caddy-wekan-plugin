@@ -2472,5 +2472,9 @@
   "billing-method-promptpay": "Tefo ka PromptPay (Thailand)",
   "billing-method-paynow": "Tefo ka PayNow (Singapore)",
   "billing-field-promptpay-target": "Nomoro ya mohala, ID ya naha kapa ID ya sepache sa elektroniki",
-  "billing-field-proxy": "Nomoro ya mohala, UEN, ID ya FPS kapa imeile"
+  "billing-field-proxy": "Nomoro ya mohala, UEN, ID ya FPS kapa imeile",
+  "billing-method-vietqr": "Tefo ka VietQR (Vietnam)",
+  "billing-method-fps": "Tefo ka FPS (Hong Kong)",
+  "billing-field-bank-bin": "BIN ya banka",
+  "billing-field-account": "Nomoro ya akhaonte"
 }

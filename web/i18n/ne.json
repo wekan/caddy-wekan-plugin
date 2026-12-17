@@ -2472,5 +2472,9 @@
   "billing-method-promptpay": "PromptPay (थाइल्यान्ड)",
   "billing-method-paynow": "PayNow (सिङ्गापुर)",
   "billing-field-promptpay-target": "मोबाइल नम्बर, राष्ट्रिय परिचय नम्बर वा ई-वालेट ID",
-  "billing-field-proxy": "मोबाइल नम्बर, UEN, FPS ID वा इमेल"
+  "billing-field-proxy": "मोबाइल नम्बर, UEN, FPS ID वा इमेल",
+  "billing-method-vietqr": "VietQR (भियतनाम)",
+  "billing-method-fps": "FPS (हङकङ)",
+  "billing-field-bank-bin": "बैंक BIN",
+  "billing-field-account": "खाता नम्बर"
 }

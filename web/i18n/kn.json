@@ -2472,5 +2472,9 @@
   "billing-method-promptpay": "PromptPay (ಥೈಲ್ಯಾಂಡ್)",
   "billing-method-paynow": "PayNow (ಸಿಂಗಾಪುರ)",
   "billing-field-promptpay-target": "ಮೊಬೈಲ್ ಸಂಖ್ಯೆ, ರಾಷ್ಟ್ರೀಯ ID ಅಥವಾ ಇ-ವಾಲೆಟ್ ID",
-  "billing-field-proxy": "ಮೊಬೈಲ್ ಸಂಖ್ಯೆ, UEN, FPS ID ಅಥವಾ ಇಮೇಲ್"
+  "billing-field-proxy": "ಮೊಬೈಲ್ ಸಂಖ್ಯೆ, UEN, FPS ID ಅಥವಾ ಇಮೇಲ್",
+  "billing-method-vietqr": "VietQR (ವಿಯೆಟ್ನಾಂ)",
+  "billing-method-fps": "FPS (ಹಾಂಗ್ ಕಾಂಗ್)",
+  "billing-field-bank-bin": "ಬ್ಯಾಂಕ್ BIN",
+  "billing-field-account": "ಖಾತೆ ಸಂಖ್ಯೆ"
 }

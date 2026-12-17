@@ -2472,5 +2472,9 @@
   "billing-method-promptpay": "PromptPay سے ادائیگی (تھائی لینڈ)",
   "billing-method-paynow": "PayNow سے ادائیگی (سنگاپور)",
   "billing-field-promptpay-target": "موبائل نمبر، قومی شناختی نمبر یا ای والیٹ ID",
-  "billing-field-proxy": "موبائل نمبر، UEN، FPS ID یا ای میل"
+  "billing-field-proxy": "موبائل نمبر، UEN، FPS ID یا ای میل",
+  "billing-method-vietqr": "VietQR سے ادائیگی (ویتنام)",
+  "billing-method-fps": "FPS سے ادائیگی (ہانگ کانگ)",
+  "billing-field-bank-bin": "بینک BIN",
+  "billing-field-account": "اکاؤنٹ نمبر"
 }

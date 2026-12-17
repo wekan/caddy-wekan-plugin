@@ -2472,5 +2472,9 @@
   "billing-method-promptpay": "Betalen met PromptPay (Thailand)",
   "billing-method-paynow": "Betalen met PayNow (Singapore)",
   "billing-field-promptpay-target": "Gsm-nummer, rijksregisternummer of e-wallet-ID",
-  "billing-field-proxy": "Gsm-nummer, UEN, FPS-ID of e-mail"
+  "billing-field-proxy": "Gsm-nummer, UEN, FPS-ID of e-mail",
+  "billing-method-vietqr": "Betalen met VietQR (Vietnam)",
+  "billing-method-fps": "Betalen met FPS (Hongkong)",
+  "billing-field-bank-bin": "BIN van de bank",
+  "billing-field-account": "Rekeningnummer"
 }

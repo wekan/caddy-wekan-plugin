@@ -2388,5 +2388,9 @@
   "billing-method-promptpay": "PromptPay（タイ）",
   "billing-method-paynow": "PayNow（シンガポール）",
   "billing-field-promptpay-target": "けいたい ばんごう、こくみん ID または でんし ウォレット ID",
-  "billing-field-proxy": "けいたい ばんごう、UEN、FPS ID または メール"
+  "billing-field-proxy": "けいたい ばんごう、UEN、FPS ID または メール",
+  "billing-method-vietqr": "VietQR（ベトナム）",
+  "billing-method-fps": "FPS（ほんこん）",
+  "billing-field-bank-bin": "ぎんこう BIN",
+  "billing-field-account": "こうざ ばんごう"
 }

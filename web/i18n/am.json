@@ -2472,5 +2472,9 @@
   "billing-method-promptpay": "PromptPay (ታይላንድ)",
   "billing-method-paynow": "PayNow (ሲንጋፖር)",
   "billing-field-promptpay-target": "የሞባይል ቁጥር፣ ብሔራዊ መታወቂያ ወይም የኢ-ዋሌት መታወቂያ",
-  "billing-field-proxy": "የሞባይል ቁጥር፣ UEN፣ FPS መታወቂያ ወይም ኢሜይል"
+  "billing-field-proxy": "የሞባይል ቁጥር፣ UEN፣ FPS መታወቂያ ወይም ኢሜይል",
+  "billing-method-vietqr": "VietQR (ቬትናም)",
+  "billing-method-fps": "FPS (ሆንግ ኮንግ)",
+  "billing-field-bank-bin": "የባንክ BIN",
+  "billing-field-account": "የሂሳብ ቁጥር"
 }

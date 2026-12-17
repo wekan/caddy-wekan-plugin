@@ -2472,5 +2472,9 @@
   "billing-method-promptpay": "I-PromptPay (iThailand)",
   "billing-method-paynow": "I-PayNow (iSingapore)",
   "billing-field-promptpay-target": "Inombolo yeselula, i-ID yesizwe kumbe i-ID ye-e-wallet",
-  "billing-field-proxy": "Inombolo yeselula, i-UEN, i-FPS ID kumbe i-imeyili"
+  "billing-field-proxy": "Inombolo yeselula, i-UEN, i-FPS ID kumbe i-imeyili",
+  "billing-method-vietqr": "I-VietQR (iVietnam)",
+  "billing-method-fps": "I-FPS (iHong Kong)",
+  "billing-field-bank-bin": "I-BIN yebhanga",
+  "billing-field-account": "Inombolo ye-akhawunti"
 }

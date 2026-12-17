@@ -2472,5 +2472,9 @@
   "billing-method-promptpay": "Hlawula nge-PromptPay (eThailand)",
   "billing-method-paynow": "Hlawula nge-PayNow (eSingapore)",
   "billing-field-promptpay-target": "Inombolo yeselula, i-ID yesizwe okanye i-ID yesipaji se-elektroniki",
-  "billing-field-proxy": "Inombolo yeselula, i-UEN, i-ID ye-FPS okanye i-imeyile"
+  "billing-field-proxy": "Inombolo yeselula, i-UEN, i-ID ye-FPS okanye i-imeyile",
+  "billing-method-vietqr": "Hlawula nge-VietQR (eVietnam)",
+  "billing-method-fps": "Hlawula nge-FPS (eHong Kong)",
+  "billing-field-bank-bin": "I-BIN yebhanki",
+  "billing-field-account": "Inombolo ye-akhawunti"
 }

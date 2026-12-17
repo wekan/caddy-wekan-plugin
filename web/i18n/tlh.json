@@ -2475,5 +2475,9 @@
   "billing-method-promptpay": "PromptPay DIl (Tay'lan Sep)",
   "billing-method-paynow": "PayNow DIl (Sing'pur Sep)",
   "billing-field-promptpay-target": "ghogh HablI' mI', Sep ID pagh Huch buq' ID",
-  "billing-field-proxy": "ghogh HablI' mI', UEN, FPS ID pagh QIn"
+  "billing-field-proxy": "ghogh HablI' mI', UEN, FPS ID pagh QIn",
+  "billing-method-vietqr": "VietQR DIl (vIy'nam Sep)",
+  "billing-method-fps": "FPS DIl (HongQong Sep)",
+  "billing-field-bank-bin": "Huch pa' BIN",
+  "billing-field-account": "Huch qach mI'"
 }

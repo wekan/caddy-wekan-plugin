@@ -2472,5 +2472,9 @@
   "billing-method-promptpay": "Payî avou PromptPay (Taylande)",
   "billing-method-paynow": "Payî avou PayNow (Singapour)",
   "billing-field-promptpay-target": "Limero d' poirtåve, ID nåcionå ou ID di poite-manoye eletronike",
-  "billing-field-proxy": "Limero d' poirtåve, UEN, ID FPS ou emile"
+  "billing-field-proxy": "Limero d' poirtåve, UEN, ID FPS ou emile",
+  "billing-method-vietqr": "Payî avou VietQR (Vietnam)",
+  "billing-method-fps": "Payî avou FPS (Hong Kong)",
+  "billing-field-bank-bin": "BIN del bance",
+  "billing-field-account": "Limero d' conte"
 }

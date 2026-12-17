@@ -2472,5 +2472,9 @@
   "billing-method-promptpay": "PromptPay (ٿائلينڊ)",
   "billing-method-paynow": "PayNow (سنگاپور)",
   "billing-field-promptpay-target": "موبائل نمبر، قومي ID يا اي-والٽ ID",
-  "billing-field-proxy": "موبائل نمبر، UEN، FPS ID يا اي ميل"
+  "billing-field-proxy": "موبائل نمبر، UEN، FPS ID يا اي ميل",
+  "billing-method-vietqr": "VietQR (ويٽنام)",
+  "billing-method-fps": "FPS (هانگ ڪانگ)",
+  "billing-field-bank-bin": "بئنڪ BIN",
+  "billing-field-account": "کاتي جو نمبر"
 }

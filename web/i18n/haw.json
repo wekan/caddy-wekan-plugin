@@ -2472,5 +2472,9 @@
   "billing-method-promptpay": "Uku PromptPay (Kailana)",
   "billing-method-paynow": "Uku PayNow (Kingapoa)",
   "billing-field-promptpay-target": "Helu kelepona paʻalima, ID aupuni a i ʻole ID ʻeke kālā uila",
-  "billing-field-proxy": "Helu kelepona paʻalima, UEN, ID FPS a i ʻole leka uila"
+  "billing-field-proxy": "Helu kelepona paʻalima, UEN, ID FPS a i ʻole leka uila",
+  "billing-method-vietqr": "Uku VietQR (Wiekanama)",
+  "billing-method-fps": "Uku FPS (Hong Kong)",
+  "billing-field-bank-bin": "BIN panakō",
+  "billing-field-account": "Helu waihona"
 }

@@ -2472,5 +2472,9 @@
   "billing-method-promptpay": "PromptPay (Tayilandi)",
   "billing-method-paynow": "PayNow (Singapowa)",
   "billing-field-promptpay-target": "Ennamba y'essimu, ID y'eggwanga oba ID ya waleti",
-  "billing-field-proxy": "Ennamba y'essimu, UEN, ID ya FPS oba emayiro"
+  "billing-field-proxy": "Ennamba y'essimu, UEN, ID ya FPS oba emayiro",
+  "billing-method-vietqr": "VietQR (Vyetinaamu)",
+  "billing-method-fps": "FPS (Hongo Kongo)",
+  "billing-field-bank-bin": "BIN ya bbanka",
+  "billing-field-account": "Ennamba ya akawunti"
 }

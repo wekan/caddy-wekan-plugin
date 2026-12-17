@@ -2472,5 +2472,9 @@
   "billing-method-promptpay": "Biya da PromptPay (Tailan)",
   "billing-method-paynow": "Biya da PayNow (Singafur)",
   "billing-field-promptpay-target": "Lambar waya, lambar shaidar ƙasa ko ID na e-walat",
-  "billing-field-proxy": "Lambar waya, UEN, ID na FPS ko imel"
+  "billing-field-proxy": "Lambar waya, UEN, ID na FPS ko imel",
+  "billing-method-vietqr": "Biya da VietQR (Biyetnam)",
+  "billing-method-fps": "Biya da FPS (Hong Kong)",
+  "billing-field-bank-bin": "BIN na banki",
+  "billing-field-account": "Lambar asusu"
 }

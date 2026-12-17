@@ -2472,5 +2472,9 @@
   "billing-method-promptpay": "PromptPay கட்டணம் (தாய்லாந்து)",
   "billing-method-paynow": "PayNow கட்டணம் (சிங்கப்பூர்)",
   "billing-field-promptpay-target": "கைபேசி எண், தேசிய அடையாள எண் அல்லது மின்-பணப்பை ID",
-  "billing-field-proxy": "கைபேசி எண், UEN, FPS ID அல்லது மின்னஞ்சல்"
+  "billing-field-proxy": "கைபேசி எண், UEN, FPS ID அல்லது மின்னஞ்சல்",
+  "billing-method-vietqr": "VietQR கட்டணம் (வியட்நாம்)",
+  "billing-method-fps": "FPS கட்டணம் (ஹாங்காங்)",
+  "billing-field-bank-bin": "வங்கி BIN",
+  "billing-field-account": "கணக்கு எண்"
 }

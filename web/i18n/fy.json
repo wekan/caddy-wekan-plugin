@@ -2472,5 +2472,9 @@
   "billing-method-promptpay": "PromptPay (Tailân)",
   "billing-method-paynow": "PayNow (Singapoer)",
   "billing-field-promptpay-target": "Mobyl nûmer, nasjonaal ID of e-wallet-ID",
-  "billing-field-proxy": "Mobyl nûmer, UEN, FPS-ID of e-mail"
+  "billing-field-proxy": "Mobyl nûmer, UEN, FPS-ID of e-mail",
+  "billing-method-vietqr": "VietQR (Fjetnam)",
+  "billing-method-fps": "FPS (Hongkong)",
+  "billing-field-bank-bin": "BIN fan de bank",
+  "billing-field-account": "Rekkennûmer"
 }

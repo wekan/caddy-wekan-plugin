@@ -2472,5 +2472,9 @@
   "billing-method-promptpay": "Pelön me PromptPay (Tayän)",
   "billing-method-paynow": "Pelön me PayNow (Singapurän)",
   "billing-field-promptpay-target": "Telefonanum, dientif netik u dientif monipöka leläktronik",
-  "billing-field-proxy": "Telefonanum, UEN, dientif FPS u ladet leäpota"
+  "billing-field-proxy": "Telefonanum, UEN, dientif FPS u ladet leäpota",
+  "billing-method-vietqr": "Pelön me VietQR (Vietnamän)",
+  "billing-method-fps": "Pelön me FPS (Hongkong)",
+  "billing-field-bank-bin": "BIN banas",
+  "billing-field-account": "Kalanum"
 }

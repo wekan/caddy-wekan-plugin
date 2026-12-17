@@ -2472,5 +2472,9 @@
   "billing-method-promptpay": "PromptPay (태국)",
   "billing-method-paynow": "PayNow (싱가포르)",
   "billing-field-promptpay-target": "휴대폰 번호, 주민 ID 또는 전자지갑 ID",
-  "billing-field-proxy": "휴대폰 번호, UEN, FPS ID 또는 이메일"
+  "billing-field-proxy": "휴대폰 번호, UEN, FPS ID 또는 이메일",
+  "billing-method-vietqr": "VietQR (베트남)",
+  "billing-method-fps": "FPS (홍콩)",
+  "billing-field-bank-bin": "은행 BIN",
+  "billing-field-account": "계좌 번호"
 }

@@ -2472,5 +2472,9 @@
   "billing-method-promptpay": "Kubhadhara nePromptPay (Thailand)",
   "billing-method-paynow": "Kubhadhara nePayNow (Singapore)",
   "billing-field-promptpay-target": "Nhamba yerunhare, ID yenyika kana ID yechikwama chepamhepo",
-  "billing-field-proxy": "Nhamba yerunhare, UEN, ID yeFPS kana imeyili"
+  "billing-field-proxy": "Nhamba yerunhare, UEN, ID yeFPS kana imeyili",
+  "billing-method-vietqr": "Kubhadhara neVietQR (Vietnam)",
+  "billing-method-fps": "Kubhadhara neFPS (Hong Kong)",
+  "billing-field-bank-bin": "BIN yebhangi",
+  "billing-field-account": "Nhamba yeakaundi"
 }

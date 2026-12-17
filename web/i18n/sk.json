@@ -2472,5 +2472,9 @@
   "billing-method-promptpay": "PromptPay (Thajsko)",
   "billing-method-paynow": "PayNow (Singapur)",
   "billing-field-promptpay-target": "Mobilné číslo, rodné číslo alebo ID e-peňaženky",
-  "billing-field-proxy": "Mobilné číslo, UEN, FPS ID alebo e-mail"
+  "billing-field-proxy": "Mobilné číslo, UEN, FPS ID alebo e-mail",
+  "billing-method-vietqr": "Platba VietQR (Vietnam)",
+  "billing-method-fps": "Platba FPS (Hongkong)",
+  "billing-field-bank-bin": "BIN banky",
+  "billing-field-account": "Číslo účtu"
 }

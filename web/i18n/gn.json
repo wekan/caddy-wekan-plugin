@@ -2472,5 +2472,9 @@
   "billing-method-promptpay": "Jehepyme'ẽ PromptPay-pe (Tailandia)",
   "billing-method-paynow": "Jehepyme'ẽ PayNow-pe (Singapur)",
   "billing-field-promptpay-target": "Pumbyry papapy, tetã ID térã e-viru ryru ID",
-  "billing-field-proxy": "Pumbyry papapy, UEN, FPS ID térã ñanduti veve"
+  "billing-field-proxy": "Pumbyry papapy, UEN, FPS ID térã ñanduti veve",
+  "billing-method-vietqr": "Jehepyme'ẽ VietQR-pe (Vietnam)",
+  "billing-method-fps": "Jehepyme'ẽ FPS-pe (Hong Kong)",
+  "billing-field-bank-bin": "Banco BIN",
+  "billing-field-account": "Viru ryru papapy"
 }

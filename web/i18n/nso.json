@@ -2472,5 +2472,9 @@
   "billing-method-promptpay": "PromptPay (tefo ya Thailand)",
   "billing-method-paynow": "PayNow (tefo ya Singapore)",
   "billing-field-promptpay-target": "Nomoro ya mogala, ID ya bosetšhaba goba ID ya sepatšhe sa elektroniki",
-  "billing-field-proxy": "Nomoro ya mogala, UEN, ID ya FPS goba imeile"
+  "billing-field-proxy": "Nomoro ya mogala, UEN, ID ya FPS goba imeile",
+  "billing-method-vietqr": "VietQR (tefo ya Vietnam)",
+  "billing-method-fps": "FPS (tefo ya Hong Kong)",
+  "billing-field-bank-bin": "BIN ya panka",
+  "billing-field-account": "Nomoro ya akhaonto"
 }

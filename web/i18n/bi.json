@@ -2472,5 +2472,9 @@
   "billing-method-promptpay": "PromptPay (Taelan)",
   "billing-method-paynow": "PayNow (Singapoa)",
   "billing-field-promptpay-target": "Namba blong mobael, nasonal ID o e-walet ID",
-  "billing-field-proxy": "Namba blong mobael, UEN, FPS ID o imel"
+  "billing-field-proxy": "Namba blong mobael, UEN, FPS ID o imel",
+  "billing-method-vietqr": "VietQR mane (Vietnam)",
+  "billing-method-fps": "FPS mane (Hong Kong)",
+  "billing-field-bank-bin": "BIN blong bank",
+  "billing-field-account": "Namba blong akaon"
 }

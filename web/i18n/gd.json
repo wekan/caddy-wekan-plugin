@@ -2472,5 +2472,9 @@
   "billing-method-promptpay": "PromptPay (Dùthaich nan Tàidh)",
   "billing-method-paynow": "PayNow (Singeapòr)",
   "billing-field-promptpay-target": "Àireamh fòn-làimhe, ID nàiseanta no ID sporan-d",
-  "billing-field-proxy": "Àireamh fòn-làimhe, UEN, ID FPS no post-d"
+  "billing-field-proxy": "Àireamh fòn-làimhe, UEN, ID FPS no post-d",
+  "billing-method-vietqr": "VietQR (Bhiet-Nam)",
+  "billing-method-fps": "Pàigheadh FPS (Hong Kong)",
+  "billing-field-bank-bin": "BIN a' bhanca",
+  "billing-field-account": "Àireamh a' chunntais"
 }

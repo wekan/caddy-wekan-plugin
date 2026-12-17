@@ -2472,5 +2472,9 @@
   "billing-method-promptpay": "PromptPay (ថៃ)",
   "billing-method-paynow": "PayNow (សិង្ហបុរី)",
   "billing-field-promptpay-target": "លេខទូរសព្ទ អត្តសញ្ញាណជាតិ ឬ ID កាបូបអេឡិចត្រូនិក",
-  "billing-field-proxy": "លេខទូរសព្ទ UEN ID FPS ឬអ៊ីមែល"
+  "billing-field-proxy": "លេខទូរសព្ទ UEN ID FPS ឬអ៊ីមែល",
+  "billing-method-vietqr": "VietQR (វៀតណាម)",
+  "billing-method-fps": "FPS (ហុងកុង)",
+  "billing-field-bank-bin": "BIN ធនាគារ",
+  "billing-field-account": "លេខគណនី"
 }

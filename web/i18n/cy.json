@@ -2472,5 +2472,9 @@
   "billing-method-promptpay": "Taliad PromptPay (Gwlad Thai)",
   "billing-method-paynow": "Taliad PayNow (Singapôr)",
   "billing-field-promptpay-target": "Rhif ffôn symudol, ID cenedlaethol neu ID e-waled",
-  "billing-field-proxy": "Rhif ffôn symudol, UEN, ID FPS neu e-bost"
+  "billing-field-proxy": "Rhif ffôn symudol, UEN, ID FPS neu e-bost",
+  "billing-method-vietqr": "Taliad VietQR (Fietnam)",
+  "billing-method-fps": "Taliad FPS (Hong Kong)",
+  "billing-field-bank-bin": "BIN y banc",
+  "billing-field-account": "Rhif cyfrif"
 }

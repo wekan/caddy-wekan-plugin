@@ -2472,5 +2472,9 @@
   "billing-method-promptpay": "PromptPay (تايلاند)",
   "billing-method-paynow": "PayNow (سنغافورة)",
   "billing-field-promptpay-target": "رقم التيليفون أو الهوية الوطنية أو معرّف المحفظة الإلكترونية",
-  "billing-field-proxy": "رقم التيليفون أو UEN أو معرّف FPS أو البريد الإلكتروني"
+  "billing-field-proxy": "رقم التيليفون أو UEN أو معرّف FPS أو البريد الإلكتروني",
+  "billing-method-vietqr": "VietQR (فيتنام)",
+  "billing-method-fps": "FPS (هونغ كونغ)",
+  "billing-field-bank-bin": "رمز BIN للبنك",
+  "billing-field-account": "رقم الحساب"
 }

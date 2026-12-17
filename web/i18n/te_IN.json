@@ -2371,5 +2371,9 @@
   "billing-method-promptpay": "PromptPay చెల్లింపు (థాయిలాండ్)",
   "billing-method-paynow": "PayNow చెల్లింపు (సింగపూర్)",
   "billing-field-promptpay-target": "మొబైల్ నంబర్, జాతీయ ID లేదా ఇ-వాలెట్ ID",
-  "billing-field-proxy": "మొబైల్ నంబర్, UEN, FPS ID లేదా ఇమెయిల్"
+  "billing-field-proxy": "మొబైల్ నంబర్, UEN, FPS ID లేదా ఇమెయిల్",
+  "billing-method-vietqr": "VietQR చెల్లింపు (వియత్నాం)",
+  "billing-method-fps": "FPS చెల్లింపు (హాంకాంగ్)",
+  "billing-field-bank-bin": "బ్యాంక్ BIN",
+  "billing-field-account": "ఖాతా సంఖ్య"
 }

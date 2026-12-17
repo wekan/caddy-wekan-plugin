@@ -2472,5 +2472,9 @@
   "billing-method-promptpay": "Totogi PromptPay (Taialani)",
   "billing-method-paynow": "Totogi PayNow (Sigapoa)",
   "billing-field-promptpay-target": "Numera telefoni, ID o le atunuu po o le ID atotupe faaeletonika",
-  "billing-field-proxy": "Numera telefoni, UEN, ID FPS po o le imeli"
+  "billing-field-proxy": "Numera telefoni, UEN, ID FPS po o le imeli",
+  "billing-method-vietqr": "Totogi VietQR (Vietnama)",
+  "billing-method-fps": "Totogi FPS (Hong Kong)",
+  "billing-field-bank-bin": "BIN o le faletupe",
+  "billing-field-account": "Numera o le teugatupe"
 }

@@ -2472,5 +2472,9 @@
   "billing-method-promptpay": "PromptPay bilen töleg (Tailand)",
   "billing-method-paynow": "PayNow bilen töleg (Singapur)",
   "billing-field-promptpay-target": "Mobil belgisi, milli ID ýa-da e-gapjyk ID",
-  "billing-field-proxy": "Mobil belgisi, UEN, FPS ID ýa-da e-poçta"
+  "billing-field-proxy": "Mobil belgisi, UEN, FPS ID ýa-da e-poçta",
+  "billing-method-vietqr": "VietQR bilen töleg (Wýetnam)",
+  "billing-method-fps": "FPS bilen töleg (Gonkong)",
+  "billing-field-bank-bin": "Bankyň BIN belgisi",
+  "billing-field-account": "Hasap belgisi"
 }

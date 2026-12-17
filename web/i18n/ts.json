@@ -2472,5 +2472,9 @@
   "billing-method-promptpay": "Ntsengo hi PromptPay (Thailand)",
   "billing-method-paynow": "Ntsengo hi PayNow (Singapore)",
   "billing-field-promptpay-target": "Nomboro ya selfoni, ID ya rixaka kumbe ID ya sikhwama xa elektroniki",
-  "billing-field-proxy": "Nomboro ya selfoni, UEN, ID ya FPS kumbe imeyili"
+  "billing-field-proxy": "Nomboro ya selfoni, UEN, ID ya FPS kumbe imeyili",
+  "billing-method-vietqr": "Ntsengo hi VietQR (Vietnam)",
+  "billing-method-fps": "Ntsengo hi FPS (Hong Kong)",
+  "billing-field-bank-bin": "BIN ya bangi",
+  "billing-field-account": "Nomboro ya akhawunti"
 }

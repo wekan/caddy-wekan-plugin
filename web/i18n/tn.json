@@ -2472,5 +2472,9 @@
   "billing-method-promptpay": "Tuelo ka PromptPay (Thailand)",
   "billing-method-paynow": "Tuelo ka PayNow (Singapore)",
   "billing-field-promptpay-target": "Nomoro ya mogala, ID ya bosetšhaba kgotsa ID ya sepache sa elektroniki",
-  "billing-field-proxy": "Nomoro ya mogala, UEN, ID ya FPS kgotsa imeile"
+  "billing-field-proxy": "Nomoro ya mogala, UEN, ID ya FPS kgotsa imeile",
+  "billing-method-vietqr": "Tuelo ka VietQR (Vietnam)",
+  "billing-method-fps": "Tuelo ka FPS (Hong Kong)",
+  "billing-field-bank-bin": "BIN ya banka",
+  "billing-field-account": "Nomoro ya akhaonto"
 }

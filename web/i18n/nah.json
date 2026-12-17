@@ -2472,5 +2472,9 @@
   "billing-method-promptpay": "PromptPay (Tailandia)",
   "billing-method-paynow": "PayNow (Singapur)",
   "billing-field-promptpay-target": "Tlapohualli tepoztlatolli, ID altepetl noso ID tomincuetlaxtli",
-  "billing-field-proxy": "Tlapohualli tepoztlatolli, UEN, ID FPS noso amatlahcuilolli"
+  "billing-field-proxy": "Tlapohualli tepoztlatolli, UEN, ID FPS noso amatlahcuilolli",
+  "billing-method-vietqr": "VietQR (tlaxtlahuilli Vietnam)",
+  "billing-method-fps": "FPS (tlaxtlahuilli Hong Kong)",
+  "billing-field-bank-bin": "BIN tomincalli",
+  "billing-field-account": "Itlapohual cuenta"
 }

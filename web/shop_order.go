@@ -235,10 +235,61 @@ func shopPayNow(proxy, name, amount, id string) string {
 	return shopEMVCRC(body + "6304")
 }
 
+var shopBankBIN = regexp.MustCompile(`^[0-9]{6}$`)
+var shopVietAccount = regexp.MustCompile(`^[0-9A-Za-z]{1,19}$`)
+var shopFPSID = regexp.MustCompile(`^[0-9]{7,9}$`)
+var shopFPSPhone = regexp.MustCompile(`^[+]?852-?[0-9]{8}$`)
+var shopFPSEmail = regexp.MustCompile(`^[^@[:space:]]+@[^@[:space:]]+[.][^@[:space:]]+$`)
+
+func shopVietQR(bin, account, amount, id string) string {
+	account = strings.ReplaceAll(account, " ", "")
+	if !shopBankBIN.MatchString(bin) || !shopVietAccount.MatchString(account) {
+		return ""
+	}
+	bank := "0010A000000727" + shopEMVField("01", shopEMVField("00", bin)+shopEMVField("01", account)) + "0208QRIBFTTA"
+	body := "000201010212" + shopEMVField("38", bank) + "5303704" + shopEMVField("54", amount) + "5802VN"
+	if id != "" {
+		body += shopEMVField("62", shopEMVField("08", shopEMVASCII(id, 25)))
+	}
+	return shopEMVCRC(body + "6304")
+}
+
+func shopFPS(proxy, name, amount, id string) string {
+	phone := strings.ReplaceAll(proxy, " ", "")
+	var sub string
+	switch {
+	case shopFPSID.MatchString(proxy):
+		sub = shopEMVField("02", proxy)
+	case shopFPSPhone.MatchString(phone):
+		sub = shopEMVField("03", "+852-"+phone[len(phone)-8:])
+	case len(proxy) <= 64 && shopFPSEmail.MatchString(proxy) && shopEMVASCII(proxy, 64) == proxy:
+		sub = shopEMVField("04", proxy)
+	default:
+		return ""
+	}
+	name = shopEMVASCII(name, 25)
+	if name == "" {
+		name = "NA"
+	}
+	body := "000201010212" + shopEMVField("26", "0012hk.com.hkicl"+sub) + "520400005303344" + shopEMVField("54", amount) + "5802HK" + shopEMVField("59", name) + "6002HK"
+	if id != "" {
+		body += shopEMVField("62", shopEMVField("05", shopEMVASCII(id, 25)))
+	}
+	return shopEMVCRC(body + "6304")
+}
+
 func shopRegionalPayment(settings bson.M, currency, amount, id string) (shopInstructions, string) {
 	var info shopInstructions
 	var payload string
 	switch currency {
+	case "VND":
+		_, method := shopMethod(shopPaymentMethods(settings), "vietqr")
+		info = shopInstructions{msg("billing-method-vietqr"), strOf(method["bin"]), strOf(method["account"])}
+		payload = shopVietQR(info.Name, info.Details, amount, id)
+	case "HKD":
+		_, method := shopMethod(shopPaymentMethods(settings), "fps")
+		info = shopInstructions{msg("billing-method-fps"), strOf(method["name"]), strOf(method["proxy"])}
+		payload = shopFPS(info.Details, info.Name, amount, id)
 	case "THB":
 		_, method := shopMethod(shopPaymentMethods(settings), "promptpay")
 		info = shopInstructions{msg("billing-method-promptpay"), "", strOf(method["target"])}
@@ -939,7 +990,7 @@ func (s *Server) saveShopOrder(w http.ResponseWriter, r *http.Request, shop *Boa
 		receipt.SwissReference = qrr
 		card.Description += "QRR: " + receipt.SwissReference + "\n"
 	}
-	if info, payload := shopRegionalPayment(settings, currency, amount, id); amount != "0.00" && payload != "" {
+	if info, payload := shopRegionalPayment(settings, currency, amount, id); amount != "0.00" && amount != "0" && payload != "" {
 		receipt.RegionalLabel = tr(lang, info.Label)
 		receipt.RegionalImage = shopPaymentImage(payload)
 	}

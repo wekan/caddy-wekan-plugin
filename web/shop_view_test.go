@@ -200,6 +200,21 @@ func TestShopRegionalPayments(t *testing.T) {
 	}
 }
 
+func TestShopVietQRAndFPS(t *testing.T) {
+	if got := shopVietQR("970436", "0011001932418", "40", "order"); got != "00020101021238570010A00000072701270006970436011300110019324180208QRIBFTTA53037045402405802VN62090805order63048917" {
+		t.Fatal(got)
+	}
+	if got := shopFPS("12345678", "", "40.00", "order"); got != "00020101021226280012hk.com.hkicl020812345678520400005303344540540.005802HK5902NA6002HK62090505order6304A6C9" {
+		t.Fatal(got)
+	}
+	if got := shopFPS("+852 91234567", "", "40.00", "order"); got != "00020101021226330012hk.com.hkicl0313+852-91234567520400005303344540540.005802HK5902NA6002HK62090505order63043344" {
+		t.Fatal(got)
+	}
+	if got := shopFPS("shop@example.org", "", "40.00", "order"); got != "00020101021226360012hk.com.hkicl0416shop@example.org520400005303344540540.005802HK5902NA6002HK62090505order63040195" {
+		t.Fatal(got)
+	}
+}
+
 func TestShopPixPayload(t *testing.T) {
 	method := bson.M{"key": "123e4567-e12b-12d1-a456-426655440000", "name": "Fulano de Tal", "city": "BRASILIA"}
 	const want = "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***63041D3D"

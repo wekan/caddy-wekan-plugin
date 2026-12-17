@@ -2472,5 +2472,9 @@
   "billing-method-promptpay": "PromptPay (Thailandia)",
   "billing-method-paynow": "PayNow (Singapura)",
   "billing-field-promptpay-target": "Numerus telephonicus, ID nationalis vel ID crumenae electronicae",
-  "billing-field-proxy": "Numerus telephonicus, UEN, ID FPS vel inscriptio electronica"
+  "billing-field-proxy": "Numerus telephonicus, UEN, ID FPS vel inscriptio electronica",
+  "billing-method-vietqr": "VietQR (Vietnamia)",
+  "billing-method-fps": "FPS (Hongcongum)",
+  "billing-field-bank-bin": "BIN argentariae",
+  "billing-field-account": "Numerus rationis"
 }

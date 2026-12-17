@@ -2472,5 +2472,9 @@
   "billing-method-promptpay": "PromptPay (it-Tajlandja)",
   "billing-method-paynow": "PayNow (Singapor)",
   "billing-field-promptpay-target": "Numru tal-mowbajl, ID nazzjonali jew ID tal-kartiera elettronika",
-  "billing-field-proxy": "Numru tal-mowbajl, UEN, ID FPS jew posta elettronika"
+  "billing-field-proxy": "Numru tal-mowbajl, UEN, ID FPS jew posta elettronika",
+  "billing-method-vietqr": "VietQR (il-Vjetnam)",
+  "billing-method-fps": "FPS (Ħong Kong)",
+  "billing-field-bank-bin": "BIN tal-bank",
+  "billing-field-account": "Numru tal-kont"
 }

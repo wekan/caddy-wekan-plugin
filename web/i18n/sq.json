@@ -2472,5 +2472,9 @@
   "billing-method-promptpay": "PromptPay (Tajlandë)",
   "billing-method-paynow": "PayNow (Singapor)",
   "billing-field-promptpay-target": "Numër celulari, ID kombëtare ose ID e portofolit elektronik",
-  "billing-field-proxy": "Numër celulari, UEN, ID FPS ose e-mail"
+  "billing-field-proxy": "Numër celulari, UEN, ID FPS ose e-mail",
+  "billing-method-vietqr": "Pagesë me VietQR (Vietnam)",
+  "billing-method-fps": "Pagesë me FPS (Hong Kong)",
+  "billing-field-bank-bin": "BIN i bankës",
+  "billing-field-account": "Numri i llogarisë"
 }

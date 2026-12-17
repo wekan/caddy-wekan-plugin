@@ -2472,5 +2472,9 @@
   "billing-method-promptpay": "PromptPay (pembayaran Thailand)",
   "billing-method-paynow": "PayNow (Singapura)",
   "billing-field-promptpay-target": "Nombor telefon bimbit, ID kebangsaan atau ID e-dompet",
-  "billing-field-proxy": "Nombor telefon bimbit, UEN, ID FPS atau e-mel"
+  "billing-field-proxy": "Nombor telefon bimbit, UEN, ID FPS atau e-mel",
+  "billing-method-vietqr": "VietQR (pembayaran Vietnam)",
+  "billing-method-fps": "FPS (pembayaran Hong Kong)",
+  "billing-field-bank-bin": "BIN bank",
+  "billing-field-account": "Nombor akaun"
 }

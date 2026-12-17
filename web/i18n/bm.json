@@ -2472,5 +2472,9 @@
   "billing-method-promptpay": "PromptPay (Tayilandi)",
   "billing-method-paynow": "PayNow (Sengapuri)",
   "billing-field-promptpay-target": "Telefɔni nimɔrɔ, jamana ID walima e-wari bɔrɔ ID",
-  "billing-field-proxy": "Telefɔni nimɔrɔ, UEN, FPS ID walima imeli"
+  "billing-field-proxy": "Telefɔni nimɔrɔ, UEN, FPS ID walima imeli",
+  "billing-method-vietqr": "VietQR (Wiyetinamu)",
+  "billing-method-fps": "FPS (Hɔnkɔn)",
+  "billing-field-bank-bin": "Banki BIN",
+  "billing-field-account": "Jatebɔ nimɔrɔ"
 }

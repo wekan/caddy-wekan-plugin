@@ -2472,5 +2472,9 @@
   "billing-method-promptpay": "PromptPay (Таиланд)",
   "billing-method-paynow": "PayNow (Сингапур)",
   "billing-field-promptpay-target": "Мобилдик номер, ПИН же электрондук капчык ID",
-  "billing-field-proxy": "Мобилдик номер, UEN, FPS ID же email"
+  "billing-field-proxy": "Мобилдик номер, UEN, FPS ID же email",
+  "billing-method-vietqr": "VietQR (Вьетнам)",
+  "billing-method-fps": "FPS (Гонконг)",
+  "billing-field-bank-bin": "Банктын BIN",
+  "billing-field-account": "Эсеп номери"
 }

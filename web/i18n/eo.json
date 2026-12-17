@@ -2472,5 +2472,9 @@
   "billing-method-promptpay": "PromptPay-pago (Tajlando)",
   "billing-method-paynow": "PayNow-pago (Singapuro)",
   "billing-field-promptpay-target": "Poŝtelefona numero, nacia ID aŭ ID de e-monujo",
-  "billing-field-proxy": "Poŝtelefona numero, UEN, FPS-ID aŭ retpoŝto"
+  "billing-field-proxy": "Poŝtelefona numero, UEN, FPS-ID aŭ retpoŝto",
+  "billing-method-vietqr": "VietQR-pago (Vjetnamio)",
+  "billing-method-fps": "FPS-pago (Honkongo)",
+  "billing-field-bank-bin": "Banka BIN",
+  "billing-field-account": "Kontonumero"
 }
