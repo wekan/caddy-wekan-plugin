@@ -2487,5 +2487,7 @@
   "billing-method-bitcoin": "Bitcoin plaćanje",
   "billing-method-ethereum": "Ethereum plaćanje",
   "billing-method-litecoin": "Litecoin plaćanje",
-  "billing-field-crypto-address": "Adresa novčanika"
+  "billing-field-crypto-address": "Adresa novčanika",
+  "billing-title": "Proračun i naplata",
+  "email-domain-allowed-to-invite": "Domena e-pošte koja smije pozivati osobe, kada je samostalna registracija isključena"
 }

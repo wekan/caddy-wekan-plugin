@@ -2487,5 +2487,7 @@
   "billing-method-bitcoin": "Bitcoin тӳлевӗ",
   "billing-method-ethereum": "Ethereum тӳлевӗ",
   "billing-method-litecoin": "Litecoin тӳлевӗ",
-  "billing-field-crypto-address": "Кошелек адресӗ"
+  "billing-field-crypto-address": "Кошелек адресӗ",
+  "billing-title": "Бюджет тата шутсем",
+  "email-domain-allowed-to-invite": "Хӑй тӗллӗн регистраци сӳнтернӗ чухне ҫынсене чӗнме ирӗк панӑ электронлӑ почта доменӗ"
 }

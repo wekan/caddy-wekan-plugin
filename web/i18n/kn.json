@@ -2487,5 +2487,7 @@
   "billing-method-bitcoin": "ಬಿಟ್‌ಕಾಯಿನ್",
   "billing-method-ethereum": "ಎಥೆರಿಯಮ್",
   "billing-method-litecoin": "ಲೈಟ್‌ಕಾಯಿನ್",
-  "billing-field-crypto-address": "ವಾಲೆಟ್ ವಿಳಾಸ"
+  "billing-field-crypto-address": "ವಾಲೆಟ್ ವಿಳಾಸ",
+  "billing-title": "ಬಜೆಟ್ ಮತ್ತು ಬಿಲ್ಲಿಂಗ್",
+  "email-domain-allowed-to-invite": "ಸ್ವಯಂ-ನೋಂದಣಿ ನಿಷ್ಕ್ರಿಯವಾಗಿದ್ದಾಗ ಜನರನ್ನು ಆಹ್ವಾನಿಸಲು ಅನುಮತಿಸಲಾದ ಇಮೇಲ್ ಡೊಮೇನ್"
 }

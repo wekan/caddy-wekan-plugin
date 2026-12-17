@@ -2487,5 +2487,7 @@
   "billing-method-bitcoin": "ⴰⵅⵍⵍⵚ ⵙ Bitcoin",
   "billing-method-ethereum": "ⴰⵅⵍⵍⵚ ⵙ Ethereum",
   "billing-method-litecoin": "ⴰⵅⵍⵍⵚ ⵙ Litecoin",
-  "billing-field-crypto-address": "ⴰⵏⵙⴰ ⵏ ⵜⵙⴰⴽⵓⵜ"
+  "billing-field-crypto-address": "ⴰⵏⵙⴰ ⵏ ⵜⵙⴰⴽⵓⵜ",
+  "billing-title": "ⴰⴱⵓⴷⵊⵉ ⴷ ⵜⴼⴰⴽⵜⵓⵔⵉⵏ",
+  "email-domain-allowed-to-invite": "ⴰⵙⵎⵎⵓⵇⵇⵏ ⵏ ⵉⵎⴰⵢⵍ ⵉⵜⵜⵢⴰⵔⴰⵏ ⴰⴷ ⵉⵄⵔⴹ ⵎⴷⴷⵏ, ⵎⴽ ⵉⵅⵙⵉ ⵓⵣⵎⵎⴻⵎ ⵙ ⵉⵅⴼ"
 }

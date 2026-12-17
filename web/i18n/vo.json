@@ -2487,5 +2487,7 @@
   "billing-method-bitcoin": "Pelön me Bitcoin",
   "billing-method-ethereum": "Pelön me Ethereum",
   "billing-method-litecoin": "Pelön me Litecoin",
-  "billing-field-crypto-address": "Ladet monipöka"
+  "billing-field-crypto-address": "Ladet monipöka",
+  "billing-title": "Budet e kalots",
+  "email-domain-allowed-to-invite": "Ryegädadomän padälon ad kaledön menis, ven regäd itik pestopon"
 }

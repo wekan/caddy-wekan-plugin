@@ -2487,5 +2487,7 @@
   "billing-method-bitcoin": "Bitcoin (muneta digitale)",
   "billing-method-ethereum": "Ethereum (muneta digitale)",
   "billing-method-litecoin": "Litecoin (muneta digitale)",
-  "billing-field-crypto-address": "Indirizzo d'o portafoglio"
+  "billing-field-crypto-address": "Indirizzo d'o portafoglio",
+  "billing-title": "Bilancio e fatturazione",
+  "email-domain-allowed-to-invite": "Dominio email autorizzato a invitare perzone, quanno l'autoregistrazione è disattivata"
 }

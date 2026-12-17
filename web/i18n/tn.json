@@ -2487,5 +2487,7 @@
   "billing-method-bitcoin": "Tuelo ka Bitcoin",
   "billing-method-ethereum": "Tuelo ka Ethereum",
   "billing-method-litecoin": "Tuelo ka Litecoin",
-  "billing-field-crypto-address": "Aterese ya sepache"
+  "billing-field-crypto-address": "Aterese ya sepache",
+  "billing-title": "Tekanyetsokabo le dikoloto",
+  "email-domain-allowed-to-invite": "Imeile lefelo la inthanete letleletswe go laletsa batho, fa self-registration ke e timilwe"
 }

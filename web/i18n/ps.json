@@ -2487,5 +2487,7 @@
   "billing-method-bitcoin": "بټکوین",
   "billing-method-ethereum": "ایتریوم",
   "billing-method-litecoin": "لایټکوین",
-  "billing-field-crypto-address": "د بټوې پته"
+  "billing-field-crypto-address": "د بټوې پته",
+  "billing-title": "بودجه او بلونه",
+  "email-domain-allowed-to-invite": "هغه برېښناليک ډومېن چې د ځان‌نوم‌ليکنې د بندېدو پر مهال د خلکو بللو اجازه لري"
 }

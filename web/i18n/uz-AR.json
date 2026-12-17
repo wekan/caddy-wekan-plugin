@@ -2487,5 +2487,7 @@
   "billing-method-bitcoin": "Bitcoin بیلن تۉلاو",
   "billing-method-ethereum": "Ethereum بیلن تۉلاو",
   "billing-method-litecoin": "Litecoin بیلن تۉلاو",
-  "billing-field-crypto-address": "همیان منزیلی"
+  "billing-field-crypto-address": "همیان منزیلی",
+  "billing-title": "بیودجت و حساب-فکتوره‌لر",
+  "email-domain-allowed-to-invite": "اۉز-اۉزینی رۉیختدن اۉتکزیش اۉچیریلگنده، آدملرنی تکلیف قیلیشگه رخصت بیریلگن ای-پاچته دامینی"
 }

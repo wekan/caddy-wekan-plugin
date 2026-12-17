@@ -2487,5 +2487,7 @@
   "billing-method-bitcoin": "Bitcoini makse",
   "billing-method-ethereum": "Ethereumi makse",
   "billing-method-litecoin": "Litecoini makse",
-  "billing-field-crypto-address": "Rahakoti aadress"
+  "billing-field-crypto-address": "Rahakoti aadress",
+  "billing-title": "Eelarve ja arveldus",
+  "email-domain-allowed-to-invite": "E-posti domeen, mis tohib inimesi kutsuda, kui iseregistreerumine on välja lülitatud"
 }

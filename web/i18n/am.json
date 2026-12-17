@@ -2487,5 +2487,7 @@
   "billing-method-bitcoin": "ቢትኮይን",
   "billing-method-ethereum": "ኢቴሪየም",
   "billing-method-litecoin": "ላይትኮይን",
-  "billing-field-crypto-address": "የዋሌት አድራሻ"
+  "billing-field-crypto-address": "የዋሌት አድራሻ",
+  "billing-title": "በጀት እና ክፍያ መጠየቂያ",
+  "email-domain-allowed-to-invite": "ራስን መመዝገብ ሲዘጋ ሰዎችን ለመጋበዝ የተፈቀደ የኢሜይል ጎራ"
 }

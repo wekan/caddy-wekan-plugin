@@ -2487,5 +2487,7 @@
   "billing-method-bitcoin": "Bitcoin (peng digital)",
   "billing-method-ethereum": "Ethereum (peng digital)",
   "billing-method-litecoin": "Litecoin (peng digital)",
-  "billing-field-crypto-address": "Alamat dompet digital"
+  "billing-field-crypto-address": "Alamat dompet digital",
+  "billing-title": "Anggaran ngon tagihan",
+  "email-domain-allowed-to-invite": "Domain email nyang jeuet meu'undang ureueng, watèe daftar keudroe geupeumate"
 }

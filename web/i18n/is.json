@@ -2487,5 +2487,7 @@
   "billing-method-bitcoin": "Bitcoin-greiðsla",
   "billing-method-ethereum": "Ethereum-greiðsla",
   "billing-method-litecoin": "Litecoin-greiðsla",
-  "billing-field-crypto-address": "Heimilisfang veskis"
+  "billing-field-crypto-address": "Heimilisfang veskis",
+  "billing-title": "Fjárhagsáætlun og reikningar",
+  "email-domain-allowed-to-invite": "Netfangslén sem má bjóða fólki þegar sjálfsskráning er óvirk"
 }

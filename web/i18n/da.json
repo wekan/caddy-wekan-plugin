@@ -2487,5 +2487,7 @@
   "billing-method-bitcoin": "Bitcoin-betaling",
   "billing-method-ethereum": "Ethereum-betaling",
   "billing-method-litecoin": "Litecoin-betaling",
-  "billing-field-crypto-address": "Tegnebogsadresse"
+  "billing-field-crypto-address": "Tegnebogsadresse",
+  "billing-title": "Budget og fakturering",
+  "email-domain-allowed-to-invite": "E-maildomæne der må invitere personer, når selvregistrering er slået fra"
 }

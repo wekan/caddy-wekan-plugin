@@ -2487,5 +2487,7 @@
   "billing-method-bitcoin": "Kukhokha nge-Bitcoin",
   "billing-method-ethereum": "Kukhokha nge-Ethereum",
   "billing-method-litecoin": "Kukhokha nge-Litecoin",
-  "billing-field-crypto-address": "Likheli lesikhwama"
+  "billing-field-crypto-address": "Likheli lesikhwama",
+  "billing-title": "Sabelomali nekukhokhisa",
+  "email-domain-allowed-to-invite": "Indzawo ye-imeyili levunyelwe kumema bantfu uma kutibhalisa kuvaliwe"
 }

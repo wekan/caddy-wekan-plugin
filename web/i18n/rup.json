@@ -2487,5 +2487,7 @@
   "billing-method-bitcoin": "Plãtiri Bitcoin",
   "billing-method-ethereum": "Plãtiri Ethereum",
   "billing-method-litecoin": "Plãtiri Litecoin",
-  "billing-field-crypto-address": "Adresa a portofoliului"
+  "billing-field-crypto-address": "Adresa a portofoliului",
+  "billing-title": "Buget shi facturari",
+  "email-domain-allowed-to-invite": "Domeniul di email tsi poati s-cljamã oaminj, cãndu ãnscriarea singur easti dizactivatã"
 }

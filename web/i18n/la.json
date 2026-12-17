@@ -2487,5 +2487,7 @@
   "billing-method-bitcoin": "Bitcoin (nummus digitalis)",
   "billing-method-ethereum": "Ethereum (nummus digitalis)",
   "billing-method-litecoin": "Litecoin (nummus digitalis)",
-  "billing-field-crypto-address": "Inscriptio crumenae"
+  "billing-field-crypto-address": "Inscriptio crumenae",
+  "billing-title": "Sumptus et rationes",
+  "email-domain-allowed-to-invite": "Dominium inscriptionis electronicae cui homines invitare licet, cum propria inscriptio inactiva est"
 }

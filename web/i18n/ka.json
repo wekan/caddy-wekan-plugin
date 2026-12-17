@@ -2487,5 +2487,7 @@
   "billing-method-bitcoin": "ბიტკოინი",
   "billing-method-ethereum": "ეთერიუმი",
   "billing-method-litecoin": "ლაითქოინი",
-  "billing-field-crypto-address": "საფულის მისამართი"
+  "billing-field-crypto-address": "საფულის მისამართი",
+  "billing-title": "ბიუჯეტი და ანგარიშსწორება",
+  "email-domain-allowed-to-invite": "ელფოსტის დომენი, რომელსაც შეუძლია ხალხის მოწვევა, როცა თვითრეგისტრაცია გამორთულია"
 }

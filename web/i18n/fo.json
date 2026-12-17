@@ -2487,5 +2487,7 @@
   "billing-method-bitcoin": "Bitcoin-gjald",
   "billing-method-ethereum": "Ethereum-gjald",
   "billing-method-litecoin": "Litecoin-gjald",
-  "billing-field-crypto-address": "Adressa á pengapungi"
+  "billing-field-crypto-address": "Adressa á pengapungi",
+  "billing-title": "Fíggjarætlan og rokningar",
+  "email-domain-allowed-to-invite": "Teldupostøkisnavn, sum kann bjóða fólki, tá sjálvskráseting er óvirkin"
 }

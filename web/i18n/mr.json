@@ -2487,5 +2487,7 @@
   "billing-method-bitcoin": "बिटकॉइन",
   "billing-method-ethereum": "इथेरियम",
   "billing-method-litecoin": "लाइटकॉइन",
-  "billing-field-crypto-address": "वॉलेट पत्ता"
+  "billing-field-crypto-address": "वॉलेट पत्ता",
+  "billing-title": "अंदाजपत्रक आणि बिलिंग",
+  "email-domain-allowed-to-invite": "स्वयं-नोंदणी बंद असताना लोकांना आमंत्रित करण्यासाठी अनुमत ईमेल डोमेन"
 }

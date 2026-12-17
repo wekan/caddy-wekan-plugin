@@ -2487,5 +2487,7 @@
   "billing-method-bitcoin": "Kubhadhara neBitcoin",
   "billing-method-ethereum": "Kubhadhara neEthereum",
   "billing-method-litecoin": "Kubhadhara neLitecoin",
-  "billing-field-crypto-address": "Kero rechikwama"
+  "billing-field-crypto-address": "Kero rechikwama",
+  "billing-title": "Bhajeti nekubhadharisa",
+  "email-domain-allowed-to-invite": "Domeni retsamba yemagetsi rinobvumirwa kukoka vanhu, kana kuzvinyoresa kwakadzimwa"
 }

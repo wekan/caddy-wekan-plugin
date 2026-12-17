@@ -2487,5 +2487,7 @@
   "billing-method-bitcoin": "Khokha nge-Bitcoin",
   "billing-method-ethereum": "Khokha nge-Ethereum",
   "billing-method-litecoin": "Khokha nge-Litecoin",
-  "billing-field-crypto-address": "Ikheli lesikhwama"
+  "billing-field-crypto-address": "Ikheli lesikhwama",
+  "billing-title": "Isabelomali nokukhokhisa",
+  "email-domain-allowed-to-invite": "Isizinda se-imeyili esivumelekile ukumema abantu, uma ukuzibhalisa kuvaliwe"
 }

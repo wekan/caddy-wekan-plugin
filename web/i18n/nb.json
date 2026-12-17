@@ -2487,5 +2487,7 @@
   "billing-method-bitcoin": "Bitcoin (kryptovaluta)",
   "billing-method-ethereum": "Ethereum (kryptovaluta)",
   "billing-method-litecoin": "Litecoin (kryptovaluta)",
-  "billing-field-crypto-address": "Lommebokadresse"
+  "billing-field-crypto-address": "Lommebokadresse",
+  "billing-title": "Budsjett og fakturering",
+  "email-domain-allowed-to-invite": "E-postdomene som får invitere personer, når selvregistrering er slått av"
 }

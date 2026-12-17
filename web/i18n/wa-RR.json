@@ -2487,5 +2487,7 @@
   "billing-method-bitcoin": "Pagbayad ha Bitcoin",
   "billing-method-ethereum": "Pagbayad ha Ethereum",
   "billing-method-litecoin": "Pagbayad ha Litecoin",
-  "billing-field-crypto-address": "Address han pitaka"
+  "billing-field-crypto-address": "Address han pitaka",
+  "billing-title": "Badyet ngan pagsingil",
+  "email-domain-allowed-to-invite": "Domain han email nga gintutugotan mag-imbitar hin mga tawo kon diri gintutugotan an pagrehistro ha kalugaringon"
 }

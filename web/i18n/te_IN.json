@@ -2386,5 +2386,7 @@
   "billing-method-bitcoin": "Bitcoin చెల్లింపు",
   "billing-method-ethereum": "Ethereum చెల్లింపు",
   "billing-method-litecoin": "Litecoin చెల్లింపు",
-  "billing-field-crypto-address": "వాలెట్ చిరునామా"
+  "billing-field-crypto-address": "వాలెట్ చిరునామా",
+  "billing-title": "బడ్జెట్ మరియు బిల్లింగ్",
+  "email-domain-allowed-to-invite": "స్వీయ నమోదు ఆఫ్‌లో ఉన్నప్పుడు వ్యక్తులను ఆహ్వానించడానికి అనుమతించిన ఇమెయిల్ డొమైన్"
 }

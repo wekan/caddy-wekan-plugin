@@ -2487,5 +2487,7 @@
   "billing-method-bitcoin": "Plačilo z Bitcoin",
   "billing-method-ethereum": "Plačilo z Ethereum",
   "billing-method-litecoin": "Plačilo z Litecoin",
-  "billing-field-crypto-address": "Naslov denarnice"
+  "billing-field-crypto-address": "Naslov denarnice",
+  "billing-title": "Proračun in obračun",
+  "email-domain-allowed-to-invite": "E-poštna domena, ki lahko vabi ljudi, ko je samoregistracija izklopljena"
 }

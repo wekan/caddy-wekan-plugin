@@ -2487,5 +2487,7 @@
   "billing-method-bitcoin": "Πληρωμή με Bitcoin",
   "billing-method-ethereum": "Πληρωμή με Ethereum",
   "billing-method-litecoin": "Πληρωμή με Litecoin",
-  "billing-field-crypto-address": "Διεύθυνση πορτοφολιού"
+  "billing-field-crypto-address": "Διεύθυνση πορτοφολιού",
+  "billing-title": "Προϋπολογισμός και τιμολόγηση",
+  "email-domain-allowed-to-invite": "Τομέας email που επιτρέπεται να προσκαλεί άτομα, όταν η αυτόματη εγγραφή είναι απενεργοποιημένη"
 }

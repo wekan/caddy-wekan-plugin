@@ -2487,5 +2487,7 @@
   "billing-method-bitcoin": "Ịkwụ ụgwọ Bitcoin",
   "billing-method-ethereum": "Ịkwụ ụgwọ Ethereum",
   "billing-method-litecoin": "Ịkwụ ụgwọ Litecoin",
-  "billing-field-crypto-address": "Adreesị obere akpa ego"
+  "billing-field-crypto-address": "Adreesị obere akpa ego",
+  "billing-title": "Mmefu ego na ịkwụ ụgwọ",
+  "email-domain-allowed-to-invite": "Ngalaba email ekwere ka ọ kpọọ ndị mmadụ, mgbe ndebanye aha onwe gbanyụrụ"
 }

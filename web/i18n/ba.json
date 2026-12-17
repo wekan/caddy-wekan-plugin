@@ -2487,5 +2487,7 @@
   "billing-method-bitcoin": "Биткоин",
   "billing-method-ethereum": "Эфириум",
   "billing-method-litecoin": "Лайткоин",
-  "billing-field-crypto-address": "Янсыҡ адресы"
+  "billing-field-crypto-address": "Янсыҡ адресы",
+  "billing-title": "Бюджет һәм иҫәп-фактуралар",
+  "email-domain-allowed-to-invite": "Үҙаллы теркәлеү һүндерелгәндә кешеләрҙе саҡырырға рөхсәт ителгән электрон почта домены"
 }

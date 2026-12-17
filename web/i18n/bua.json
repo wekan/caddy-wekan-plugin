@@ -2487,5 +2487,7 @@
   "billing-method-bitcoin": "Биткоин",
   "billing-method-ethereum": "Эфириум",
   "billing-method-litecoin": "Лайткоин",
-  "billing-field-crypto-address": "Түрийбэшын хаяг"
+  "billing-field-crypto-address": "Түрийбэшын хаяг",
+  "billing-title": "Бюджет ба түлбэри",
+  "email-domain-allowed-to-invite": "Өөрөө бүридхүүлгэ унтараалтатай үедэ хүнүүдые уриха эрхэтэй сахим шууданай домэйн"
 }

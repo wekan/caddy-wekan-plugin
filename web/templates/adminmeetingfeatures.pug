@@ -1,6 +1,25 @@
 main.setting-content
   a(href="/admin/settings/appearance") {{t $.L "settings"}}
   h1 {{t $.L "features"}}
+  form.js-admin-domain-invites(data-setting="{{.SettingID}}", data-error="{{t $.L `server-error`}}")
+    label
+      if .DomainInvites
+        input#allowDomainInvitations(type="checkbox", name="allowDomainInvitations", checked)
+      else
+        input#allowDomainInvitations(type="checkbox", name="allowDomainInvitations")
+      | {{t $.L "email-domain-allowed-to-invite"}}
+    input#mailDomainNamevalue(type="text", name="mailDomainName", value="{{.MailDomain}}", aria-label="{{t $.L `email-domain-allowed-to-invite`}}")
+    button.primary(type="submit") {{t $.L "save"}}
+    p(role="status")
+  form.js-admin-billing-feature(data-setting="{{.SettingID}}", data-error="{{t $.L `server-error`}}")
+    label
+      if .Billing
+        input(type="checkbox", name="billing", checked)
+      else
+        input(type="checkbox", name="billing")
+      | {{t $.L "billing-title"}}
+    button.primary(type="submit") {{t $.L "save"}}
+    p(role="status")
   form.js-admin-meeting-features(data-setting="{{.SettingID}}", data-error="{{t $.L `server-error`}}")
     label
       if .Standup

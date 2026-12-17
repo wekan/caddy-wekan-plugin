@@ -2487,5 +2487,7 @@
   "billing-method-bitcoin": "बिटकॉइन",
   "billing-method-ethereum": "इथेरियम",
   "billing-method-litecoin": "लाइटकॉइन",
-  "billing-field-crypto-address": "वॉलेट पता"
+  "billing-field-crypto-address": "वॉलेट पता",
+  "billing-title": "बजट आ बिलिंग",
+  "email-domain-allowed-to-invite": "स्व-पंजीकरण निष्क्रिय रहला पर लोक केँ आमंत्रित करबाक अनुमति पाओल ईमेल डोमेन"
 }

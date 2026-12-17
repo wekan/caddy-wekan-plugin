@@ -2487,5 +2487,7 @@
   "billing-method-bitcoin": "Bitcoin (Kryptowährung)",
   "billing-method-ethereum": "Ethereum (Kryptowährung)",
   "billing-method-litecoin": "Litecoin (Kryptowährung)",
-  "billing-field-crypto-address": "Portmonni-Adress"
+  "billing-field-crypto-address": "Portmonni-Adress",
+  "billing-title": "Budget a Rechnungen",
+  "email-domain-allowed-to-invite": "E-Mail-Domäne, déi Personen einladen darf, wann déi Selbstregistrierung deaktiviert ass"
 }

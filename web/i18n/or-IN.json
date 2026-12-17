@@ -2427,5 +2427,7 @@
   "billing-method-bitcoin": "ବିଟକଏନ",
   "billing-method-ethereum": "ଇଥେରିୟମ",
   "billing-method-litecoin": "ଲାଇଟକଏନ",
-  "billing-field-crypto-address": "ୱାଲେଟ ଠିକଣା"
+  "billing-field-crypto-address": "ୱାଲେଟ ଠିକଣା",
+  "billing-title": "ବଜେଟ ଓ ବିଲିଂ",
+  "email-domain-allowed-to-invite": "ନିଜେ ପଞ୍ଜୀକରଣ ବନ୍ଦ ଥିଲାବେଳେ ଲୋକଙ୍କୁ ନିମନ୍ତ୍ରଣ କରିବାକୁ ଅନୁମତି ପ୍ରାପ୍ତ ଇମେଲ ଡୋମେନ"
 }

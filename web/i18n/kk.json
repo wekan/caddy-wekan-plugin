@@ -2487,5 +2487,7 @@
   "billing-method-bitcoin": "Биткоин",
   "billing-method-ethereum": "Эфириум",
   "billing-method-litecoin": "Лайткоин",
-  "billing-field-crypto-address": "Әмиян мекенжайы"
+  "billing-field-crypto-address": "Әмиян мекенжайы",
+  "billing-title": "Бюджет және шот-фактуралар",
+  "email-domain-allowed-to-invite": "Өзін-өзі тіркеу өшірілгенде адамдарды шақыруға рұқсат етілген электрондық пошта домені"
 }

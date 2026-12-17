@@ -2487,5 +2487,7 @@
   "billing-method-bitcoin": "Pagamento in Bitcoin",
   "billing-method-ethereum": "Pagamento in Ethereum",
   "billing-method-litecoin": "Pagamento in Litecoin",
-  "billing-field-crypto-address": "Indiriso del portafojo"
+  "billing-field-crypto-address": "Indiriso del portafojo",
+  "billing-title": "Bilanso e fature",
+  "email-domain-allowed-to-invite": "Dominio de email che pol invitar zente, co la registrasion da soli la xe dismessa"
 }

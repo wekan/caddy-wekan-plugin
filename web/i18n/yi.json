@@ -2487,5 +2487,7 @@
   "billing-method-bitcoin": "באַצאָלן מיט Bitcoin",
   "billing-method-ethereum": "באַצאָלן מיט Ethereum",
   "billing-method-litecoin": "באַצאָלן מיט Litecoin",
-  "billing-field-crypto-address": "בײַטל־אַדרעס"
+  "billing-field-crypto-address": "בײַטל־אַדרעס",
+  "billing-title": "בודזשעט און רעכענונגען",
+  "email-domain-allowed-to-invite": "בליצפּאָסט־דאָמען וואָס מעג פֿאַרבעטן מענטשן, ווען זעלבסט־רעגיסטרירונג איז אָפּגעשטעלט"
 }

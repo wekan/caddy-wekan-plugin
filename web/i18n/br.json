@@ -2487,5 +2487,7 @@
   "billing-method-bitcoin": "Bitcoin (kriptomoneiz)",
   "billing-method-ethereum": "Ethereum (kriptomoneiz)",
   "billing-method-litecoin": "Litecoin (kriptomoneiz)",
-  "billing-field-crypto-address": "Chomlec'h ar yalc'h"
+  "billing-field-crypto-address": "Chomlec'h ar yalc'h",
+  "billing-title": "Budjed ha fakturiñ",
+  "email-domain-allowed-to-invite": "Domani postel aotreet da bediñ tud, pa vez lazhet an emenskrivañ"
 }

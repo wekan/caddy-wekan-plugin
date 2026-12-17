@@ -2487,5 +2487,7 @@
   "billing-method-bitcoin": "Thanh toán bằng Bitcoin",
   "billing-method-ethereum": "Thanh toán bằng Ethereum",
   "billing-method-litecoin": "Thanh toán bằng Litecoin",
-  "billing-field-crypto-address": "Địa chỉ ví"
+  "billing-field-crypto-address": "Địa chỉ ví",
+  "billing-title": "Ngân sách và lập hóa đơn",
+  "email-domain-allowed-to-invite": "Tên miền email được phép mời người dùng, khi tự đăng ký bị tắt"
 }

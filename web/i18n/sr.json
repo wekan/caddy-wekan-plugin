@@ -2487,5 +2487,7 @@
   "billing-method-bitcoin": "Плаћање Bitcoin-ом",
   "billing-method-ethereum": "Плаћање Ethereum-ом",
   "billing-method-litecoin": "Плаћање Litecoin-ом",
-  "billing-field-crypto-address": "Адреса новчаника"
+  "billing-field-crypto-address": "Адреса новчаника",
+  "billing-title": "Буџет и фактурисање",
+  "email-domain-allowed-to-invite": "Домен е-поште коме је дозвољено да позива људе, када је самостална регистрација искључена"
 }

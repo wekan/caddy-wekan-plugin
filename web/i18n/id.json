@@ -2487,5 +2487,7 @@
   "billing-method-bitcoin": "Pembayaran Bitcoin",
   "billing-method-ethereum": "Pembayaran Ethereum",
   "billing-method-litecoin": "Pembayaran Litecoin",
-  "billing-field-crypto-address": "Alamat dompet"
+  "billing-field-crypto-address": "Alamat dompet",
+  "billing-title": "Anggaran dan penagihan",
+  "email-domain-allowed-to-invite": "Domain surel yang boleh mengundang orang, saat registrasi mandiri dimatikan"
 }

@@ -2487,5 +2487,7 @@
   "billing-method-bitcoin": "Bitcoin wari",
   "billing-method-ethereum": "Ethereum wari",
   "billing-method-litecoin": "Litecoin wari",
-  "billing-field-crypto-address": "Wari bɔrɔ adrɛsi"
+  "billing-field-crypto-address": "Wari bɔrɔ adrɛsi",
+  "billing-title": "Wari labɛnni ni jatebɔ",
+  "email-domain-allowed-to-invite": "Imɛli domɛni min yamaruyalen don ka mɔgɔw wele ni i yɛrɛ tɔgɔsɛbɛnni datugulen don"
 }

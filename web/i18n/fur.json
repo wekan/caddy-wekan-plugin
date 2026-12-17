@@ -2487,5 +2487,7 @@
   "billing-method-bitcoin": "Paiament in Bitcoin",
   "billing-method-ethereum": "Paiament in Ethereum",
   "billing-method-litecoin": "Paiament in Litecoin",
-  "billing-field-crypto-address": "Direzion dal tacuin"
+  "billing-field-crypto-address": "Direzion dal tacuin",
+  "billing-title": "Budget e fatturazion",
+  "email-domain-allowed-to-invite": "Dominio email autorizzato a invitare persone, quando l'autorisgistrazione è disattivata"
 }

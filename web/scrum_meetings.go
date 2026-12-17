@@ -23,10 +23,7 @@ func (s *Server) adminMeetingFeaturesPage(w http.ResponseWriter, r *http.Request
 		http.NotFound(w, r)
 		return
 	}
-	var settings struct {
-		ID            string `bson:"_id"`
-		FeatureStates bson.M `bson:"featureStates"`
-	}
+	var settings bson.M
 	if err := s.db.Collection("settings").FindOne(r.Context(), bson.M{}).Decode(&settings); err != nil {
 		http.Error(w, "Settings are unavailable", http.StatusInternalServerError)
 		return
@@ -42,9 +39,12 @@ func (s *Server) adminMeetingFeaturesPage(w http.ResponseWriter, r *http.Request
 		{"wsjf", "wsjf-score", boardFlag(fields, "wsjf", true)},
 	}
 	s.render(w, r, "adminmeetingfeatures", http.StatusOK, map[string]any{
-		"Title": tr(languageOf(r, u).Tag, "features"), "User": u, "SettingID": settings.ID,
-		"Standup":       settings.FeatureStates["standup-timer"] != false,
-		"Retrospective": settings.FeatureStates["retrospective-board"] != false,
+		"Title": tr(languageOf(r, u).Tag, "features"), "User": u, "SettingID": settings["_id"],
+		"Billing":       shopBillingEnabled(settings, nil),
+		"DomainInvites": settings["allowDomainInvitations"] == true,
+		"MailDomain":    strOf(settings["mailDomainName"]),
+		"Standup":       asM(settings["featureStates"])["standup-timer"] != false,
+		"Retrospective": asM(settings["featureStates"])["retrospective-board"] != false,
 		"FlowFields":    flowFields,
 		"WebhooksOff":   s.webhooksOff(r.Context()),
 	})

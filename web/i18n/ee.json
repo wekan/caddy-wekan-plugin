@@ -2487,5 +2487,7 @@
   "billing-method-bitcoin": "Bitcoin fexexe",
   "billing-method-ethereum": "Ethereum fexexe",
   "billing-method-litecoin": "Litecoin fexexe",
-  "billing-field-crypto-address": "Gakotoku ƒe adrɛs"
+  "billing-field-crypto-address": "Gakotoku ƒe adrɛs",
+  "billing-title": "Ga ŋuɖoɖo kple fexegbalẽwo",
+  "email-domain-allowed-to-invite": "Email domenyinyi si womɔ be wòayɔ amewo ne woxe mɔ na ŋutɔ ƒe ŋkɔŋlɔŋlɔ"
 }

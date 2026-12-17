@@ -2487,5 +2487,7 @@
   "billing-method-bitcoin": "Dayîna Bitcoin",
   "billing-method-ethereum": "Dayîna Ethereum",
   "billing-method-litecoin": "Dayîna Litecoin",
-  "billing-field-crypto-address": "Navnîşana berîkê"
+  "billing-field-crypto-address": "Navnîşana berîkê",
+  "billing-title": "Budçe û fatûrekirin",
+  "email-domain-allowed-to-invite": "Dema xwe-tomarkirin neçalak be, qada e-nameyê ya destûrdar ji bo vexwendina mirovan"
 }

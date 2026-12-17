@@ -2487,5 +2487,7 @@
   "billing-method-bitcoin": "Bitcoin-betaling",
   "billing-method-ethereum": "Ethereum-betaling",
   "billing-method-litecoin": "Litecoin-betaling",
-  "billing-field-crypto-address": "Beursieadres"
+  "billing-field-crypto-address": "Beursieadres",
+  "billing-title": "Begroting en fakturering",
+  "email-domain-allowed-to-invite": "E-posdomein wat mense mag nooi, wanneer selfregistrasie afgeskakel is"
 }

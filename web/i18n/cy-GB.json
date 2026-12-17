@@ -2487,5 +2487,7 @@
   "billing-method-bitcoin": "Taliad Bitcoin",
   "billing-method-ethereum": "Taliad Ethereum",
   "billing-method-litecoin": "Taliad Litecoin",
-  "billing-field-crypto-address": "Cyfeiriad waled"
+  "billing-field-crypto-address": "Cyfeiriad waled",
+  "billing-title": "Cyllideb a bilio",
+  "email-domain-allowed-to-invite": "Parth e-bost sy'n cael gwahodd pobl, pan fo hunangofrestru wedi'i ddiffodd"
 }

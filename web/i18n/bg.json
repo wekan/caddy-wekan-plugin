@@ -2487,5 +2487,7 @@
   "billing-method-bitcoin": "Биткойн",
   "billing-method-ethereum": "Етериум",
   "billing-method-litecoin": "Лайткойн",
-  "billing-field-crypto-address": "Адрес на портфейла"
+  "billing-field-crypto-address": "Адрес на портфейла",
+  "billing-title": "Бюджет и фактуриране",
+  "email-domain-allowed-to-invite": "Домейн на е-поща, на който е позволено да кани хора, когато самостоятелната регистрация е изключена"
 }

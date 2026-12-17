@@ -2487,5 +2487,7 @@
   "billing-method-bitcoin": "Bitcoin (muneda digitala)",
   "billing-method-ethereum": "Ethereum (muneda digitala)",
   "billing-method-litecoin": "Litecoin (muneda digitala)",
-  "billing-field-crypto-address": "Direzion dl portafoi"
+  "billing-field-crypto-address": "Direzion dl portafoi",
+  "billing-title": "Budget y fatures",
+  "email-domain-allowed-to-invite": "Domin e-mail che possa nvië jënt, canche l se registré da sëul ie desativà"
 }

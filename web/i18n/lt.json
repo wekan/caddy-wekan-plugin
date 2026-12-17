@@ -2487,5 +2487,7 @@
   "billing-method-bitcoin": "Bitcoin (kriptovaliuta)",
   "billing-method-ethereum": "Ethereum (kriptovaliuta)",
   "billing-method-litecoin": "Litecoin (kriptovaliuta)",
-  "billing-field-crypto-address": "Piniginės adresas"
+  "billing-field-crypto-address": "Piniginės adresas",
+  "billing-title": "Biudžetas ir sąskaitos",
+  "email-domain-allowed-to-invite": "El. pašto sritis, kuriai leidžiama kviesti žmones, kai savarankiška registracija išjungta"
 }

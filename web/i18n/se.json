@@ -2487,5 +2487,7 @@
   "billing-method-bitcoin": "Bitcoin-máksu",
   "billing-method-ethereum": "Ethereum-máksu",
   "billing-method-litecoin": "Litecoin-máksu",
-  "billing-field-crypto-address": "Seahka čujuhus"
+  "billing-field-crypto-address": "Seahka čujuhus",
+  "billing-title": "Bušeahtta ja fakturen",
+  "email-domain-allowed-to-invite": "E-boasta domena mii oažžu bovdet olbmuid go iešregistreren lea eret alde"
 }

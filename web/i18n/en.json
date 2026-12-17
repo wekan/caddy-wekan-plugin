@@ -2495,5 +2495,7 @@
   "billing-method-bitcoin": "Bitcoin",
   "billing-method-ethereum": "Ethereum",
   "billing-method-litecoin": "Litecoin",
-  "billing-field-crypto-address": "Wallet address"
+  "billing-field-crypto-address": "Wallet address",
+  "billing-title": "Budget and billing",
+  "email-domain-allowed-to-invite": "Email domain allowed to invite people, when self-registration is disabled"
 }

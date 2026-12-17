@@ -2487,5 +2487,7 @@
   "billing-method-bitcoin": "ബിറ്റ്കോയിൻ",
   "billing-method-ethereum": "ഇതീരിയം",
   "billing-method-litecoin": "ലൈറ്റ്കോയിൻ",
-  "billing-field-crypto-address": "വാലറ്റ് വിലാസം"
+  "billing-field-crypto-address": "വാലറ്റ് വിലാസം",
+  "billing-title": "ബജറ്റും ബില്ലിംഗും",
+  "email-domain-allowed-to-invite": "സ്വയം രജിസ്ട്രേഷൻ പ്രവർത്തനരഹിതമായിരിക്കുമ്പോൾ ആളുകളെ ക്ഷണിക്കാൻ അനുവദിക്കുന്ന ഇമെയിൽ ഡൊമെയ്ൻ"
 }

@@ -2487,5 +2487,7 @@
   "billing-method-bitcoin": "Bitcoin (ssente za digito)",
   "billing-method-ethereum": "Ethereum (ssente za digito)",
   "billing-method-litecoin": "Litecoin (ssente za digito)",
-  "billing-field-crypto-address": "Endagiriro ya waleti"
+  "billing-field-crypto-address": "Endagiriro ya waleti",
+  "billing-title": "Embalirira n'okusasula",
+  "email-domain-allowed-to-invite": "Imeyilo domain allowed eri yita abantu, nga self-registration kiri kiremesezza"
 }

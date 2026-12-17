@@ -2487,5 +2487,7 @@
   "billing-method-bitcoin": "Bitcoin بىلەن تۆلەش",
   "billing-method-ethereum": "Ethereum بىلەن تۆلەش",
   "billing-method-litecoin": "Litecoin بىلەن تۆلەش",
-  "billing-field-crypto-address": "ھەميان ئادرېسى"
+  "billing-field-crypto-address": "ھەميان ئادرېسى",
+  "billing-title": "خامچوت ۋە ھېسابات",
+  "email-domain-allowed-to-invite": "ئۆزى تىزىملىتىش تاقالغاندا كىشىلەرنى تەكلىپ قىلىشقا رۇخسەت قىلىنغان ئېلخەت دائىرىسى"
 }

@@ -2487,5 +2487,7 @@
   "billing-method-bitcoin": "ਬਿਟਕੋਇਨ",
   "billing-method-ethereum": "ਈਥੀਰੀਅਮ",
   "billing-method-litecoin": "ਲਾਈਟਕੋਇਨ",
-  "billing-field-crypto-address": "ਵਾਲਿਟ ਪਤਾ"
+  "billing-field-crypto-address": "ਵਾਲਿਟ ਪਤਾ",
+  "billing-title": "ਬਜਟ ਅਤੇ ਬਿਲਿੰਗ",
+  "email-domain-allowed-to-invite": "ਈਮੇਲ ਡੋਮੇਨ ਜਿਸ ਨੂੰ ਲੋਕਾਂ ਨੂੰ ਸੱਦਾ ਦੇਣ ਦੀ ਇਜਾਜ਼ਤ ਹੈ, ਜਦੋਂ ਸਵੈ-ਰਜਿਸਟਰੇਸ਼ਨ ਬੰਦ ਹੋਵੇ"
 }

@@ -2487,5 +2487,7 @@
   "billing-method-bitcoin": "Bitcoin bidezko ordainketa",
   "billing-method-ethereum": "Ethereum bidezko ordainketa",
   "billing-method-litecoin": "Litecoin bidezko ordainketa",
-  "billing-field-crypto-address": "Zorroaren helbidea"
+  "billing-field-crypto-address": "Zorroaren helbidea",
+  "billing-title": "Aurrekontua eta fakturazioa",
+  "email-domain-allowed-to-invite": "Jendea gonbidatzeko baimena duen posta-domeinua, norberaren erregistroa desgaituta dagoenean"
 }

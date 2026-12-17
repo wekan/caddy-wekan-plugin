@@ -2487,5 +2487,7 @@
   "billing-method-bitcoin": "Bitcoin (criptomoneda)",
   "billing-method-ethereum": "Ethereum (criptomoneda)",
   "billing-method-litecoin": "Litecoin (criptomoneda)",
-  "billing-field-crypto-address": "Adreza d'a cartera"
+  "billing-field-crypto-address": "Adreza d'a cartera",
+  "billing-title": "Presupuesto y facturación",
+  "email-domain-allowed-to-invite": "Dominio de correu autorizau a invitar personas, quan l’autorregistro ye desactivau"
 }

@@ -2487,5 +2487,7 @@
   "billing-method-bitcoin": "Yoɓgol Bitcoin",
   "billing-method-ethereum": "Yoɓgol Ethereum",
   "billing-method-litecoin": "Yoɓgol Litecoin",
-  "billing-field-crypto-address": "Ñiiɓirde portemone"
+  "billing-field-crypto-address": "Ñiiɓirde portemone",
+  "billing-title": "Ñamlannde e njoɓdi",
+  "email-domain-allowed-to-invite": "Domen iimeel yamiraaɗo noddude yimɓe, so binnditagol hoore mum dartinaama"
 }

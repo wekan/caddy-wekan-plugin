@@ -2487,5 +2487,7 @@
   "billing-method-bitcoin": "پرداخت با بیت‌کوین",
   "billing-method-ethereum": "پرداخت با اتریوم",
   "billing-method-litecoin": "پرداخت با لایت‌کوین",
-  "billing-field-crypto-address": "نشانی کیف پول"
+  "billing-field-crypto-address": "نشانی کیف پول",
+  "billing-title": "بودجه و صورت‌حساب",
+  "email-domain-allowed-to-invite": "دامنهٔ ایمیلی که هنگام غیرفعال بودن ثبت‌نام خودکار، اجازهٔ دعوت افراد را دارد"
 }

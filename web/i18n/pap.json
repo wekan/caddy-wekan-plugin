@@ -2487,5 +2487,7 @@
   "billing-method-bitcoin": "Bitcoin (plaka digital)",
   "billing-method-ethereum": "Ethereum (plaka digital)",
   "billing-method-litecoin": "Litecoin (plaka digital)",
-  "billing-field-crypto-address": "Adrès di bùrsa"
+  "billing-field-crypto-address": "Adrès di bùrsa",
+  "billing-title": "Presupuesto i fakturashon",
+  "email-domain-allowed-to-invite": "Dominio di correo autorizado na inbitar personas, cuando e autorregistro ta desactibado"
 }

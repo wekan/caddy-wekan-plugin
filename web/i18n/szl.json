@@ -2487,5 +2487,7 @@
   "billing-method-bitcoin": "Płatność Bitcoin",
   "billing-method-ethereum": "Płatność Ethereum",
   "billing-method-litecoin": "Płatność Litecoin",
-  "billing-field-crypto-address": "Adresa portfela"
+  "billing-field-crypto-address": "Adresa portfela",
+  "billing-title": "Budżet i fakturowanie",
+  "email-domain-allowed-to-invite": "Domena mejl uprawniona do zapraszania osób, gdy samodzielna rejestracja je wyłączona"
 }

@@ -2487,5 +2487,7 @@
   "billing-method-bitcoin": "بیتکۆین",
   "billing-method-ethereum": "ئیسێریۆم",
   "billing-method-litecoin": "لایتکۆین",
-  "billing-field-crypto-address": "ناونیشانی جزدان"
+  "billing-field-crypto-address": "ناونیشانی جزدان",
+  "billing-title": "بودجە و پسوولەکردن",
+  "email-domain-allowed-to-invite": "کاتێک خۆتۆمارکردن ناچالاکە، دۆمەینی ئیمەیڵ ڕێگەی پێدراوە خەڵک بانگهێشت بکات"
 }

@@ -2487,5 +2487,7 @@
   "billing-method-bitcoin": "Platba Bitcoin",
   "billing-method-ethereum": "Platba Ethereum",
   "billing-method-litecoin": "Platba Litecoin",
-  "billing-field-crypto-address": "Adresa peňaženky"
+  "billing-field-crypto-address": "Adresa peňaženky",
+  "billing-title": "Rozpočet a fakturácia",
+  "email-domain-allowed-to-invite": "E-mailová doména, ktorá smie pozývať používateľov, keď je vlastná registrácia vypnutá"
 }

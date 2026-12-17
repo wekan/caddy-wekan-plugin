@@ -2487,5 +2487,7 @@
   "billing-method-bitcoin": "Оплата Bitcoin",
   "billing-method-ethereum": "Оплата Ethereum",
   "billing-method-litecoin": "Оплата Litecoin",
-  "billing-field-crypto-address": "Адрес кошелька"
+  "billing-field-crypto-address": "Адрес кошелька",
+  "billing-title": "Бюджет и счета",
+  "email-domain-allowed-to-invite": "Домен электронной почты, которому разрешено приглашать людей, когда самостоятельная регистрация отключена"
 }

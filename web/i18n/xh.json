@@ -2487,5 +2487,7 @@
   "billing-method-bitcoin": "Hlawula nge-Bitcoin",
   "billing-method-ethereum": "Hlawula nge-Ethereum",
   "billing-method-litecoin": "Hlawula nge-Litecoin",
-  "billing-field-crypto-address": "Idilesi yesipaji"
+  "billing-field-crypto-address": "Idilesi yesipaji",
+  "billing-title": "Uhlahlo-lwabiwo-mali kunye nokuhlawulisa",
+  "email-domain-allowed-to-invite": "Idomeyini ye-imeyile evumelekileyo ukumema abantu, xa ukuzibhalisa kuvaliwe"
 }

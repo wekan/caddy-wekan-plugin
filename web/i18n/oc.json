@@ -2487,5 +2487,7 @@
   "billing-method-bitcoin": "Bitcoin (moneda numerica)",
   "billing-method-ethereum": "Ethereum (moneda numerica)",
   "billing-method-litecoin": "Litecoin (moneda numerica)",
-  "billing-field-crypto-address": "Adreça del portafuèlha"
+  "billing-field-crypto-address": "Adreça del portafuèlha",
+  "billing-title": "Budgèt e facturacion",
+  "email-domain-allowed-to-invite": "Domeni de corrièl autorizat a convidar de gents, quand l'auto-inscripcion es desactivada"
 }

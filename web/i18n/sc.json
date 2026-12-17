@@ -2487,5 +2487,7 @@
   "billing-method-bitcoin": "Pagamentu Bitcoin",
   "billing-method-ethereum": "Pagamentu Ethereum",
   "billing-method-litecoin": "Pagamentu Litecoin",
-  "billing-field-crypto-address": "Indiritzu de su portafòlliu"
+  "billing-field-crypto-address": "Indiritzu de su portafòlliu",
+  "billing-title": "Bilantzu e fatturatzione",
+  "email-domain-allowed-to-invite": "Domìniu de posta eletrònica autorizadu a invitare persones, cando s'autoregistratzione est disativada"
 }

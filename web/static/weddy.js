@@ -9126,19 +9126,26 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     }
   });
 
-  up.on('submit', '.js-admin-meeting-features', async function (event, form) {
+  up.on('submit', '.js-admin-meeting-features, .js-admin-billing-feature, .js-admin-domain-invites', async function (event, form) {
     event.preventDefault();
     var submit = form.querySelector('button[type=submit]');
     if (submit.disabled) return;
-    var status = form.querySelector('.js-meeting-feature-status');
+    var status = form.querySelector('[role=status]');
     var settings = new FormData(form);
     submit.disabled = true;
     status.textContent = '';
     try {
-      await window.Meteor.callAsync('/settings/update', { _id: form.dataset.setting }, { $set: {
-        'featureStates.standup-timer': settings.has('standup'),
-        'featureStates.retrospective-board': settings.has('retrospective'),
-      } });
+      var fields = {};
+      if (form.matches('.js-admin-domain-invites')) {
+        fields.allowDomainInvitations = settings.has('allowDomainInvitations');
+        fields.mailDomainName = settings.get('mailDomainName').trim();
+      } else if (form.matches('.js-admin-billing-feature')) {
+        fields['featureStates.billing'] = settings.has('billing');
+      } else {
+        fields['featureStates.standup-timer'] = settings.has('standup');
+        fields['featureStates.retrospective-board'] = settings.has('retrospective');
+      }
+      await window.Meteor.callAsync('/settings/update', { _id: form.dataset.setting }, { $set: fields });
       window.location.reload();
     } catch (error) {
       status.textContent = form.dataset.error;

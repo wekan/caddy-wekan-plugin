@@ -2487,5 +2487,7 @@
   "billing-method-bitcoin": "Mbadelo nga Bitcoin",
   "billing-method-ethereum": "Mbadelo nga Ethereum",
   "billing-method-litecoin": "Mbadelo nga Litecoin",
-  "billing-field-crypto-address": "Ḓiresi ya tshikwama"
+  "billing-field-crypto-address": "Ḓiresi ya tshikwama",
+  "billing-title": "Mugaganyagwama na inivoisi",
+  "email-domain-allowed-to-invite": "Domeini ḽa imeili ḽo tendelwaho u ramba vhathu, musi u ḓinwalisa ho dzimiwa"
 }

@@ -2487,5 +2487,7 @@
   "billing-method-bitcoin": "Bitcoin (kriptovalūta)",
   "billing-method-ethereum": "Ethereum (kriptovalūta)",
   "billing-method-litecoin": "Litecoin (kriptovalūta)",
-  "billing-field-crypto-address": "Maka adrese"
+  "billing-field-crypto-address": "Maka adrese",
+  "billing-title": "Budžets un rēķini",
+  "email-domain-allowed-to-invite": "E-pasta domēns, kas drīkst uzaicināt cilvēkus, kad pašreģistrācija ir izslēgta"
 }

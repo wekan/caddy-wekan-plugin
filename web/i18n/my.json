@@ -2487,5 +2487,7 @@
   "billing-method-bitcoin": "ဘစ်ကွိုင်",
   "billing-method-ethereum": "အီသီရီယမ်",
   "billing-method-litecoin": "လိုက်ကွိုင်",
-  "billing-field-crypto-address": "ပိုက်ဆံအိတ် လိပ်စာ"
+  "billing-field-crypto-address": "ပိုက်ဆံအိတ် လိပ်စာ",
+  "billing-title": "ဘတ်ဂျက်နှင့် ငွေတောင်းခံခြင်း",
+  "email-domain-allowed-to-invite": "ကိုယ်တိုင်မှတ်ပုံတင်ခြင်း ပိတ်ထားချိန်တွင် လူများဖိတ်ကြားခွင့်ရှိသော အီးမေးလ်ဒိုမိန်း"
 }

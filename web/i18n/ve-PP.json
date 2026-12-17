@@ -2487,5 +2487,7 @@
   "billing-method-bitcoin": "Maks Bitcoinal",
   "billing-method-ethereum": "Maks Ethereumal",
   "billing-method-litecoin": "Maks Litecoinal",
-  "billing-field-crypto-address": "Kukaron adres"
+  "billing-field-crypto-address": "Kukaron adres",
+  "billing-title": "Büdžet da sčotad",
+  "email-domain-allowed-to-invite": "Email-domen, kudamb voib kucta rahvast, konz iččeze registracii om kel'tud"
 }

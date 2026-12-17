@@ -2487,5 +2487,7 @@
   "billing-method-bitcoin": "Բիթքոին",
   "billing-method-ethereum": "Էթերիում",
   "billing-method-litecoin": "Լայթքոին",
-  "billing-field-crypto-address": "Դրամապանակի հասցե"
+  "billing-field-crypto-address": "Դրամապանակի հասցե",
+  "billing-title": "Բյուջե և հաշվարկ",
+  "email-domain-allowed-to-invite": "Էլ. փոստի տիրույթ, որին թույլատրված է հրավիրել մարդկանց, երբ ինքնագրանցումն անջատված է"
 }

@@ -2487,5 +2487,7 @@
   "billing-method-bitcoin": "Bitcoin pagay",
   "billing-method-ethereum": "Ethereum pagay",
   "billing-method-litecoin": "Litecoin pagay",
-  "billing-field-crypto-address": "Qullqi wayaqap tiyanan"
+  "billing-field-crypto-address": "Qullqi wayaqap tiyanan",
+  "billing-title": "Qullqi yupay chaninchaywan",
+  "email-domain-allowed-to-invite": "Runakunata invitanapaq saqisqa email suyu, kikin qillqakuy wañusqa kaptin"
 }

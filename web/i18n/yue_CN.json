@@ -2487,5 +2487,7 @@
   "billing-method-bitcoin": "比特幣",
   "billing-method-ethereum": "以太幣",
   "billing-method-litecoin": "萊特幣",
-  "billing-field-crypto-address": "錢包地址"
+  "billing-field-crypto-address": "錢包地址",
+  "billing-title": "預算同計費",
+  "email-domain-allowed-to-invite": "在關閉自助註冊時，允許邀請他人的電子郵件網域"
 }

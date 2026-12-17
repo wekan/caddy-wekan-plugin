@@ -2492,5 +2492,7 @@
   "billing-method-bitcoin": "Bitcoin-fizetés",
   "billing-method-ethereum": "Ethereum-fizetés",
   "billing-method-litecoin": "Litecoin-fizetés",
-  "billing-field-crypto-address": "Tárcacím"
+  "billing-field-crypto-address": "Tárcacím",
+  "billing-title": "Költségvetés és számlázás",
+  "email-domain-allowed-to-invite": "E-mail tartomány, amely meghívhat felhasználókat, ha az önregisztráció ki van kapcsolva"
 }

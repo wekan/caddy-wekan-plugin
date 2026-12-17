@@ -2487,5 +2487,7 @@
   "billing-method-bitcoin": "Bitcoin (kriptovalyuta)",
   "billing-method-ethereum": "Ethereum (kriptovalyuta)",
   "billing-method-litecoin": "Litecoin (kriptovalyuta)",
-  "billing-field-crypto-address": "Pulqabı ünvanı"
+  "billing-field-crypto-address": "Pulqabı ünvanı",
+  "billing-title": "Büdcə və hesab-faktura",
+  "email-domain-allowed-to-invite": "Öz-özünə qeydiyyat söndürüldükdə insanları dəvət etməyə icazə verilən e-poçt domeni"
 }

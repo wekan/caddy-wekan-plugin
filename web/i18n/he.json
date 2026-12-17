@@ -2487,5 +2487,7 @@
   "billing-method-bitcoin": "ביטקוין",
   "billing-method-ethereum": "אתריום",
   "billing-method-litecoin": "לייטקוין",
-  "billing-field-crypto-address": "כתובת ארנק"
+  "billing-field-crypto-address": "כתובת ארנק",
+  "billing-title": "תקציב וחיוב",
+  "email-domain-allowed-to-invite": "מתחם דוא\"ל שמורשה להזמין אנשים, כאשר ההרשמה העצמית מושבתת"
 }

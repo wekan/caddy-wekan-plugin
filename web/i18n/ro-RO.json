@@ -2487,5 +2487,7 @@
   "billing-method-bitcoin": "Plată Bitcoin",
   "billing-method-ethereum": "Plată Ethereum",
   "billing-method-litecoin": "Plată Litecoin",
-  "billing-field-crypto-address": "Adresa portofelului"
+  "billing-field-crypto-address": "Adresa portofelului",
+  "billing-title": "Buget și facturare",
+  "email-domain-allowed-to-invite": "Domeniu de e-mail care poate invita persoane, când autoînregistrarea este dezactivată"
 }

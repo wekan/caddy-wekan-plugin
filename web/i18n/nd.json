@@ -2487,5 +2487,7 @@
   "billing-method-bitcoin": "I-Bitcoin",
   "billing-method-ethereum": "I-Ethereum",
   "billing-method-litecoin": "I-Litecoin",
-  "billing-field-crypto-address": "Ikheli lesikhwama"
+  "billing-field-crypto-address": "Ikheli lesikhwama",
+  "billing-title": "Isabelomali lokubhadalisa",
+  "email-domain-allowed-to-invite": "Isizinda se-imeyili esivunyelwe ukumema abantu nxa ukuzibhalisa kuvaliwe"
 }

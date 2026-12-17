@@ -2487,5 +2487,7 @@
   "billing-method-bitcoin": "Биткоин",
   "billing-method-ethereum": "Эфириум",
   "billing-method-litecoin": "Лайткоин",
-  "billing-field-crypto-address": "Капчыктын дареги"
+  "billing-field-crypto-address": "Капчыктын дареги",
+  "billing-title": "Бюджет жана эсеп-фактуралар",
+  "email-domain-allowed-to-invite": "Өз алдынча катталуу өчүрүлгөндө адамдарды чакырууга уруксат берилген электрондук почта домени"
 }

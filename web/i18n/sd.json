@@ -2487,5 +2487,7 @@
   "billing-method-bitcoin": "Bitcoin ادائگي",
   "billing-method-ethereum": "Ethereum ادائگي",
   "billing-method-litecoin": "Litecoin ادائگي",
-  "billing-field-crypto-address": "والٽ جو پتو"
+  "billing-field-crypto-address": "والٽ جو پتو",
+  "billing-title": "بجيٽ ۽ بلنگ",
+  "email-domain-allowed-to-invite": "جڏهن پاڻمرادو رجسٽريشن بند هجي، تڏهن ماڻهن کي دعوت ڏيڻ لاءِ اجازت ڏنل اي ميل ڊومين"
 }

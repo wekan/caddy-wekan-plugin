@@ -2487,5 +2487,7 @@
   "billing-method-bitcoin": "Bayad sa Bitcoin",
   "billing-method-ethereum": "Bayad sa Ethereum",
   "billing-method-litecoin": "Bayad sa Litecoin",
-  "billing-field-crypto-address": "Address ng wallet"
+  "billing-field-crypto-address": "Address ng wallet",
+  "billing-title": "Badyet at paniningil",
+  "email-domain-allowed-to-invite": "E-liham sakop pinapayagan sa imbitahan people, kapag self-pagpaparehistro ay hindi pinagana"
 }

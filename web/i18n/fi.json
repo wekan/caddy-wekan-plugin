@@ -2487,5 +2487,7 @@
   "billing-method-bitcoin": "Bitcoin-maksu",
   "billing-method-ethereum": "Ethereum-maksu",
   "billing-method-litecoin": "Litecoin-maksu",
-  "billing-field-crypto-address": "Lompakon osoite"
+  "billing-field-crypto-address": "Lompakon osoite",
+  "billing-title": "Budjetti ja laskutus",
+  "email-domain-allowed-to-invite": "Sähköpostin verkkotunnus, joka saa kutsua käyttäjiä, kun itserekisteröityminen on pois käytöstä"
 }

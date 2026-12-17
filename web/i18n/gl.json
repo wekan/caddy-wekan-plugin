@@ -2487,5 +2487,7 @@
   "billing-method-bitcoin": "Pagamento con Bitcoin",
   "billing-method-ethereum": "Pagamento con Ethereum",
   "billing-method-litecoin": "Pagamento con Litecoin",
-  "billing-field-crypto-address": "Enderezo da carteira"
+  "billing-field-crypto-address": "Enderezo da carteira",
+  "billing-title": "Orzamento e facturación",
+  "email-domain-allowed-to-invite": "Dominio de correo autorizado a convidar persoas, cando o autorrexistro está desactivado"
 }

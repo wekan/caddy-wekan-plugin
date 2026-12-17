@@ -2487,5 +2487,7 @@
   "billing-method-bitcoin": "Bitcoin سے ادائیگی",
   "billing-method-ethereum": "Ethereum سے ادائیگی",
   "billing-method-litecoin": "Litecoin سے ادائیگی",
-  "billing-field-crypto-address": "والیٹ کا پتہ"
+  "billing-field-crypto-address": "والیٹ کا پتہ",
+  "billing-title": "بجٹ اور بلنگ",
+  "email-domain-allowed-to-invite": "وہ ای میل ڈومین جسے لوگوں کو مدعو کرنے کی اجازت ہے، جب خود رجسٹریشن غیر فعال ہو"
 }

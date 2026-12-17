@@ -2487,5 +2487,7 @@
   "billing-method-bitcoin": "Bitcoin qullqi",
   "billing-method-ethereum": "Ethereum qullqi",
   "billing-method-litecoin": "Litecoin qullqi",
-  "billing-field-crypto-address": "Qullqi wayaqa dirección"
+  "billing-field-crypto-address": "Qullqi wayaqa dirección",
+  "billing-title": "Qullqi wakicht'awi ukat factura",
+  "email-domain-allowed-to-invite": "aruskipäwi domain iyaw sata ukaru invite people, when self-registration awa jiwtʼayata"
 }

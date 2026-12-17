@@ -2487,5 +2487,7 @@
   "billing-method-bitcoin": "ប៊ីតខញ",
   "billing-method-ethereum": "អេធើរៀម",
   "billing-method-litecoin": "ឡាយកូញ",
-  "billing-field-crypto-address": "អាសយដ្ឋានកាបូប"
+  "billing-field-crypto-address": "អាសយដ្ឋានកាបូប",
+  "billing-title": "ថវិកា និងវិក្កយបត្រ",
+  "email-domain-allowed-to-invite": "ដែនអ៊ីមែលដែលអនុញ្ញាតឱ្យអញ្ជើញមនុស្ស នៅពេលការចុះឈ្មោះដោយខ្លួនឯងត្រូវបានបិទ"
 }

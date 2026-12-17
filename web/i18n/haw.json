@@ -2487,5 +2487,7 @@
   "billing-method-bitcoin": "Uku Bitcoin",
   "billing-method-ethereum": "Uku Ethereum",
   "billing-method-litecoin": "Uku Litecoin",
-  "billing-field-crypto-address": "Wahi noho o ka ʻeke kālā"
+  "billing-field-crypto-address": "Wahi noho o ka ʻeke kālā",
+  "billing-title": "Moākāki a me ka pila",
+  "email-domain-allowed-to-invite": "leka uila komaina ʻae ʻia i kono peopale, wahena kelapalekikakalakiona he pio"
 }
