@@ -16,6 +16,19 @@ func init() {
 	importParsers["kanri"] = parseKanri
 }
 
+func readBoardAssignees(task *jsObject, source any) {
+	entries, _ := jsGet(source, "wekanAssignees").([]any)
+	var names []string
+	for _, entry := range entries {
+		if name, ok := entry.(string); ok && jsTrim(name) != "" {
+			names = append(names, jsTrim(name))
+		}
+	}
+	if len(names) > 0 {
+		task.set("assignees", uniqStrings(names))
+	}
+}
+
 func nbCheck(board any, at string) error {
 	obj, ok := board.(jsObject)
 	if !ok {
@@ -115,6 +128,7 @@ func parseNullboard(text string) (jsObject, error) {
 			}
 			t := jsObject{}
 			t.set("title", cardTitle)
+			readBoardAssignees(&t, note)
 			var kept []string
 			for _, line := range jsLines(desc) {
 				if !planning.readLine(line, &t) {
@@ -408,6 +422,7 @@ func parseKanriBoard(board any, at, lane string, unsupported *[]any, limit int) 
 			}
 			t := jsObject{}
 			t.set("title", jsTrim(kanriText(jsGet(card, "name"))))
+			readBoardAssignees(&t, card)
 			t.set("description", kanriText(jsGet(card, "description")))
 			t.set("column_name", title)
 			t.set("swimlane_name", lane)

@@ -53,9 +53,10 @@ func foldLineBreaks(s string) string {
 // --- Nullboard
 
 type nbNote struct {
-	Text string `json:"text"`
-	Raw  bool   `json:"raw"`
-	Min  bool   `json:"min"`
+	Assigned []any  `json:"wekanAssignees,omitempty"`
+	Text     string `json:"text"`
+	Raw      bool   `json:"raw"`
+	Min      bool   `json:"min"`
 }
 
 type nbList struct {
@@ -116,7 +117,7 @@ func nullboardNote(i extItem, planning []string) string {
 
 // formatNullboard is WeKan's: one board Nullboard's importer accepts, its id
 // the board's creation time in epoch milliseconds.
-func formatNullboard(d extBoard, now time.Time) string {
+func formatNullboard(d extBoard, now time.Time, includePeople bool) string {
 	planning := exportTextPlanning(d)
 	id := now.UnixMilli()
 	if t := parseISO(d.Board.CreatedAt); !t.IsZero() && t.UnixMilli() > 0 {
@@ -132,7 +133,11 @@ func formatNullboard(d extBoard, now time.Time) string {
 		ns := []nbNote{}
 		for _, k := range idx {
 			used[k] = true
-			ns = append(ns, nbNote{Text: nullboardNote(d.Items[k], planning(d.Items[k])), Raw: contains(d.Items[k].Labels, "raw")})
+			note := nbNote{Text: nullboardNote(d.Items[k], planning(d.Items[k])), Raw: contains(d.Items[k].Labels, "raw")}
+			if includePeople {
+				note.Assigned = uniqStrings(people(d.Items[k]))
+			}
+			ns = append(ns, note)
 		}
 		return ns
 	}
@@ -660,6 +665,7 @@ type kanriTask struct {
 }
 
 type kanriCard struct {
+	Assigned                 []any       `json:"wekanAssignees,omitempty"`
 	ID                       string      `json:"id"`
 	Name                     string      `json:"name"`
 	Description              string      `json:"description"`
@@ -689,7 +695,7 @@ type kanriBoard struct {
 
 // formatKanri is WeKan's: a Kanri single-board export, what its Partial
 // import reads. One JSON document.
-func formatKanri(d extBoard, now time.Time) []byte {
+func formatKanri(d extBoard, now time.Time, includePeople bool) []byte {
 	planning := exportTextPlanning(d)
 	labels := map[string]Label{}
 	for _, l := range d.Board.Labels {
@@ -769,6 +775,9 @@ func formatKanri(d extBoard, now time.Time) []byte {
 				k++
 				c.Tasks = append(c.Tasks, kanriTask{ID: fmt.Sprintf("%s-task-%d", i.CardID, k), Name: jsTrim(x.Title), Finished: x.Done})
 			}
+		}
+		if includePeople {
+			c.Assigned = uniqStrings(people(i))
 		}
 		columns[n].Cards = append(columns[n].Cards, c)
 	}

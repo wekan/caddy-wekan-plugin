@@ -42,8 +42,8 @@ func TestExternalFormatsAreWeKans(t *testing.T) {
 		d.Items[i].PortableDueComplete = item.DueComplete
 	}
 	formats := map[string]string{"markdown": formatMarkdownKanban(d), "opml": formatOpml(d, false), "todotxt": formatTodoTxt(d),
-		"taskwarrior": formatTaskwarrior(d, false), "zenkit": string(formatZenkit(d)), "nullboard": formatNullboard(d, time.Now()),
-		"obsidian": formatObsidianKanban(d), "orgmode": formatOrgMode(d, false), "kanri": string(formatKanri(d, time.Now()))}
+		"taskwarrior": formatTaskwarrior(d, false), "zenkit": string(formatZenkit(d)), "nullboard": formatNullboard(d, time.Now(), false),
+		"obsidian": formatObsidianKanban(d), "orgmode": formatOrgMode(d, false), "kanri": string(formatKanri(d, time.Now(), false))}
 	formats["mbox"] = formatMailbox(d)
 	formats["enex"] = formatEvernote(d, time.Date(2026, 11, 10, 12, 0, 0, 0, time.UTC))
 	formats["leo"], formats["meistertask"], formats["todoist"] = formatLeo(d, false), formatMeisterTaskCsv(d), formatTodoistCsv(d)
@@ -478,7 +478,7 @@ func TestKanriGroupsUnlistedCardsAndOrdersGlobalTagsByColumn(t *testing.T) {
 	}
 
 	var result kanriBoard
-	if err := json.Unmarshal(formatKanri(board, time.Unix(1000, 0)), &result); err != nil {
+	if err := json.Unmarshal(formatKanri(board, time.Unix(1000, 0), false), &result); err != nil {
 		t.Fatal(err)
 	}
 	if len(result.Columns) != 3 || result.Columns[2].ID != "no-list" {

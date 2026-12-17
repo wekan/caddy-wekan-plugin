@@ -1283,13 +1283,13 @@ func (s *Server) externalExport(ctx context.Context, b *Board, u *User, format s
 	case "zenkit":
 		return formatZenkit(d)
 	case "nullboard":
-		return []byte(formatNullboard(d, time.Now()))
+		return []byte(formatNullboard(d, time.Now(), want["people"]))
 	case "obsidian":
 		return []byte(formatObsidianKanban(d))
 	case "orgmode":
 		return []byte(formatOrgMode(d, want["people"]))
 	case "kanri":
-		return formatKanri(d, time.Now())
+		return formatKanri(d, time.Now(), want["people"])
 	case "leo":
 		return []byte(formatLeo(d, want["people"]))
 	case "meistertask":
