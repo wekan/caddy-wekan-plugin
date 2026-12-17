@@ -161,7 +161,7 @@ func TestShopSEPAPayload(t *testing.T) {
 
 func TestShopSEPAImageQuietZone(t *testing.T) {
 	payload := shopSEPAPayload(bson.M{"name": "A", "iban": "NO9386011117947"}, "1.00", "EUR", "o", "")
-	data, ok := strings.CutPrefix(string(shopSEPAImage(payload)), "data:image/png;base64,")
+	data, ok := strings.CutPrefix(string(shopPaymentImage(payload)), "data:image/png;base64,")
 	if !ok {
 		t.Fatal("missing SEPA PNG")
 	}

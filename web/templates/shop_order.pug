@@ -31,9 +31,13 @@
     if .Payment
       p
         a(href="{{.Payment}}", rel="noopener noreferrer") {{if .PaymentLabel}}{{.PaymentLabel}}{{else}}{{t $.L "billing-method-link"}}{{end}}
+      if .PaymentImage
+        img.shop-payment-qr(src="{{.PaymentImage}}", alt="{{if .PaymentLabel}}{{.PaymentLabel}}{{else}}{{t $.L `billing-method-link`}}{{end}}")
     if .PayPal
       p
         a(href="{{.PayPal}}", rel="noopener noreferrer") {{t $.L "billing-method-paypal"}}
+      if .PayPalImage
+        img.shop-payment-qr(src="{{.PayPalImage}}", alt="{{t $.L `billing-method-paypal`}}")
     each method in .Instructions
       section.shop-payment-instructions
         h2 {{.Label}}

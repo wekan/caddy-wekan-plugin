@@ -224,7 +224,7 @@ func shopSEPAPayload(method bson.M, amount, currency, number, reference string) 
 	return payload
 }
 
-func shopSEPAImage(payload string) template.URL {
+func shopPaymentImage(payload string) template.URL {
 	if payload == "" {
 		return ""
 	}
@@ -395,6 +395,7 @@ func (s *Server) showShopReceipt(w http.ResponseWriter, r *http.Request, shop *B
 	message := strings.ReplaceAll(tr(lang, msg("shop-order-placed")), "__number__", id)
 	if receipt.Terms != nil || len(receipt.IssuerContact) > 0 || receipt.Footer != "" || receipt.IssuerAddress != "" || receipt.IssuerBusinessID != "" || receipt.IssuerVATID != "" || receipt.Issuer != "" || receipt.Net != "" || receipt.Payment != "" || receipt.PayPal != "" || receipt.Reference != "" || len(receipt.Instructions) > 0 {
 		s.render(w, r, "shop_order", http.StatusCreated, map[string]any{
+			"PaymentImage": shopPaymentImage(receipt.Payment), "PayPalImage": shopPaymentImage(receipt.PayPal),
 			"Title": shop.Title, "User": u, "Total": receipt.Total, "Payment": receipt.Payment, "PaymentLabel": receipt.PaymentLabel, "ReverseCharge": receipt.ReverseCharge, "TaxNet": receipt.Net, "TaxVAT": receipt.VAT,
 			"Terms": receipt.Terms, "IssuerContact": receipt.IssuerContact, "Issuer": receipt.Issuer, "IssuerBusinessID": receipt.IssuerBusinessID, "IssuerVATID": receipt.IssuerVATID, "IssuerAddress": receipt.IssuerAddress, "Footer": receipt.Footer, "Reference": receipt.Reference, "Instructions": receipt.Instructions, "PayPal": receipt.PayPal,
 			"SEPAImage": receipt.SEPAImage, "Message": message, "Shop": shopLocation(shop, "", ""),
@@ -589,7 +590,7 @@ func (s *Server) saveShopOrder(w http.ResponseWriter, r *http.Request, shop *Boa
 	}
 	_, sepa := shopMethod(shopPaymentMethods(settings), "sepa")
 	sepaPayload := shopSEPAPayload(sepa, amount, currency, id, reference)
-	receipt.SEPAImage = shopSEPAImage(sepaPayload)
+	receipt.SEPAImage = shopPaymentImage(sepaPayload)
 	receipt.Reference = reference
 	receipt.Payment, receipt.PaymentLabel = payment, strOf(method["label"])
 	receipt.PayPal, receipt.Instructions = paypal, instructions
