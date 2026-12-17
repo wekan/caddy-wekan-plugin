@@ -354,15 +354,7 @@ func parseTaskwarrior(text string) (jsObject, error) {
 		}
 		if raw := jsGet(obj, "recur"); raw != nil {
 			rule, _ := raw.(string)
-			interval := ""
-			switch strings.ToLower(jsTrim(rule)) {
-			case "daily", "1d", "p1d", "day", "days", "1day", "1days", "1 day", "1 days", "every day":
-				interval = "daily"
-			case "weekly", "1w", "p1w", "week", "weeks", "1week", "1weeks", "1 week", "1 weeks", "every week":
-				interval = "weekly"
-			case "monthly", "1m", "p1m", "month", "months", "1month", "1months", "1 month", "1 months", "every month":
-				interval = "monthly"
-			}
+			interval := importTextRecurrence(rule)
 			if interval == "" || done || jsTruthy(jsGet(obj, "until")) {
 				unsupported = append(unsupported, importUnsupportedObj(at+"/recur", "Unsupported, limited or completed Taskwarrior repeat imported once"))
 			} else {
@@ -393,4 +385,17 @@ func parseTaskwarrior(text string) (jsObject, error) {
 	doc := importDoc("Imported Taskwarrior", uniqColumns(normalized), normalized, []any{}, unsupported)
 	planning.addTo(&doc, "taskwarrior")
 	return doc, nil
+}
+
+func importTextRecurrence(rule string) string {
+	interval := ""
+	switch strings.ToLower(jsTrim(rule)) {
+	case "daily", "1d", "p1d", "day", "days", "1day", "1days", "1 day", "1 days", "every day":
+		interval = "daily"
+	case "weekly", "1w", "p1w", "week", "weeks", "1week", "1weeks", "1 week", "1 weeks", "every week":
+		interval = "weekly"
+	case "monthly", "1m", "p1m", "month", "months", "1month", "1months", "1 month", "1 months", "every month":
+		interval = "monthly"
+	}
+	return interval
 }

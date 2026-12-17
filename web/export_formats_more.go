@@ -264,6 +264,16 @@ func formatObsidianKanban(d extBoard) string {
 					break
 				}
 			}
+			if !done {
+				switch i.Recurrence {
+				case "daily":
+					parts = append(parts, "🔁 every day")
+				case "weekly":
+					parts = append(parts, "🔁 every week")
+				case "monthly":
+					parts = append(parts, "🔁 every month")
+				}
+			}
 			box := " "
 			if done {
 				box = "x"

@@ -201,7 +201,11 @@ func obsidianParseCard(first string, body []string, opt obsidianOptions, at stri
 	}
 	if m := obsidianRepeat.FindStringSubmatch(text); m != nil {
 		text = jsReplaceFirst(text, m[0], " ")
-		*unsupported = append(*unsupported, importUnsupportedObj(at, `recurrence "🔁 `+jsTrim(m[1])+`" is imported once`))
+		if interval := importTextRecurrence(m[1]); interval != "" {
+			card.set("recurrence", interval)
+		} else {
+			*unsupported = append(*unsupported, importUnsupportedObj(at, `recurrence "🔁 `+jsTrim(m[1])+`" is imported once`))
+		}
 	}
 	if m := obsidianID.FindStringSubmatch(text); m != nil {
 		card.set("ref", m[1])
@@ -369,6 +373,9 @@ func parseObsidianKanban(text string) (jsObject, error) {
 		}
 		task.set("column_name", card.lane)
 		task.set("swimlane_name", "Default")
+		if card.done || card.archived || jsTruthy(jsGet(task, "date_end")) {
+			task.del("recurrence")
+		}
 		if card.done {
 			tags := jsGet(task, "tags").([]any)
 			found := false
