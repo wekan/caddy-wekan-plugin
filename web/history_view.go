@@ -566,6 +566,24 @@ func historySummary(lang, dateFormat string, row, content map[string]any) string
 		return current
 	}
 	v, has := content["value"]
+	if field == "spentTime" && entity == "card" && has && content["isDate"] != true {
+		display := func(value any) string {
+			switch value.(type) {
+			case nil:
+				return "—"
+			case float64, int32, int64, int:
+				return jsonNumberOrBool(value)
+			}
+			return ""
+		}
+		before, _ := row["previousContent"].(map[string]any)
+		if old, ok := before["value"]; ok && docString(before, "field") == field {
+			previous, current := display(old), display(v)
+			if previous != "" && current != "" && previous != current {
+				return previous + " → " + current
+			}
+		}
+	}
 	switch {
 	case has && v == nil:
 		return "—"
@@ -628,18 +646,6 @@ func historySummary(lang, dateFormat string, row, content map[string]any) string
 		}
 		return historyNamedValues(x, func(id string) string { return id })
 	case float64, int32, int64, int:
-		if field == "spentTime" && entity == "card" {
-			before, _ := row["previousContent"].(map[string]any)
-			if docString(before, "field") == field {
-				switch old := before["value"].(type) {
-				case float64, int32, int64, int:
-					previous, current := jsonNumberOrBool(old), jsonNumberOrBool(x)
-					if previous != current {
-						return previous + " → " + current
-					}
-				}
-			}
-		}
 		return jsonNumberOrBool(x)
 	}
 	if docString(row, "group") == "position" {
