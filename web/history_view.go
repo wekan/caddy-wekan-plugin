@@ -10,7 +10,6 @@ import (
 	"math"
 	"net/http"
 	"net/url"
-	"slices"
 	"sort"
 	"strconv"
 	"strings"
@@ -166,10 +165,10 @@ func historyReferenceSummary(row, content map[string]any, nameOf func(map[string
 
 // historySummary is summarise: the row's content as one line of text.
 func historySummary(lang, dateFormat string, row, content map[string]any) string {
-	return historySummaryWithNames(lang, dateFormat, row, content, func(id string) string { return id }, func(_, id string) string { return id })
+	return historySummaryWithNames(lang, dateFormat, row, content, func(id string) string { return id }, func(_, id string) string { return id }, func(id string) string { return id })
 }
 
-func historySummaryWithNames(lang, dateFormat string, row, content map[string]any, memberName func(string) string, planningName func(string, string) string) string {
+func historySummaryWithNames(lang, dateFormat string, row, content map[string]any, memberName func(string) string, planningName func(string, string) string, cardTitle func(string) string) string {
 	if content == nil {
 		return ""
 	}
@@ -392,6 +391,7 @@ func historySummaryWithNames(lang, dateFormat string, row, content map[string]an
 				appendDate("releasedAt", "scrum-released-at", true)
 				appendText("notes", "scrum-notes")
 			case "scrum-event":
+				appendValues("scrum-sprint", planningName("scrumSprints", docString(prev, "sprintId")), planningName("scrumSprints", docString(doc, "sprintId")))
 				appendText("notes", "scrum-notes")
 				appendDate("startsAt", "date", true)
 				appendNumber("timeboxMinutes", "scrum-timebox")
@@ -403,21 +403,37 @@ func historySummaryWithNames(lang, dateFormat string, row, content map[string]an
 				}
 				appendValues("scrum-follow-up-cards", followUps(prev), followUps(doc))
 				before, after := stringsOf(prev["followUpCardIds"]), stringsOf(doc["followUpCardIds"])
-				if prev != nil {
-					added := 0
-					for _, id := range after {
-						if !slices.Contains(before, id) {
-							added++
+				changes := func(ids, other []string, label string) {
+					seen := make(map[string]bool, len(other))
+					for _, id := range other {
+						seen[id] = true
+					}
+					count := 0
+					var names []string
+					for _, id := range ids {
+						if seen[id] {
+							continue
+						}
+						count++
+						if count <= 5 {
+							names = append(names, cardTitle(id))
 						}
 					}
-					removed := added + len(before) - len(after)
-					if added > 0 {
-						bits = append(bits, tr(lang, "added")+": "+strconv.Itoa(added))
+					if count == 0 {
+						return
 					}
-					if removed > 0 {
-						bits = append(bits, tr(lang, "history-change-removed")+": "+strconv.Itoa(removed))
+					if count > len(names) {
+						names = append(names, "…")
 					}
+					text := " (" + strings.Join(names, ", ") + ")"
+					if prev == nil {
+						bits[len(bits)-1] += text
+						return
+					}
+					bits = append(bits, tr(lang, label)+": "+strconv.Itoa(count)+text)
 				}
+				changes(after, before, "added")
+				changes(before, after, "history-change-removed")
 			}
 			if kind == "board" || kind == "card" || kind == "list" || kind == "swimlane" {
 				// Read both snapshots so later board edits cannot change the summary.
@@ -994,7 +1010,7 @@ func (s *Server) renderHistory(w http.ResponseWriter, r *http.Request, u *User, 
 	dateFormat := boardDateFormat(u, dateBoard, s.siteDateFormat(r.Context()))
 	userNames := map[string]string{}
 	planningNames := map[[3]string]string{}
-	dependencyTitles := map[[2]string]string{}
+	cardTitles := map[[2]string]string{}
 	for _, row := range res["rows"].([]map[string]any) {
 		id, changeType := docString(row, "_id"), docString(row, "changeType")
 		when := ""
@@ -1036,29 +1052,29 @@ func (s *Server) renderHistory(w http.ResponseWriter, r *http.Request, u *User, 
 			planningNames[key] = name
 			return name
 		}
-		summary := historySummaryWithNames(lang, dateFormat, row, content, memberName, planningName)
+		boardID := docString(row, "boardId")
+		titleOf := func(id string) string {
+			board := boardOf(boardID)
+			if board == nil || !validID(id) {
+				return id
+			}
+			key := [2]string{boardID, id}
+			if title, ok := cardTitles[key]; ok {
+				return title
+			}
+			filter := bson.M{"_id": eq(id), "boardId": eq(boardID), "deletedAt": nil}
+			if !u.IsAdmin && assignedOnlyOn(board, u) {
+				filter["assignees"] = eq(u.ID)
+			}
+			title := orDefault(docString(s.findDoc(r.Context(), "cards", filter), "title"), id)
+			cardTitles[key] = title
+			return title
+		}
+		summary := historySummaryWithNames(lang, dateFormat, row, content, memberName, planningName, titleOf)
 		if docString(row, "entityType") == "card" {
 			field := docString(content, "field")
 			switch field {
 			case "cardDependencies":
-				boardID := docString(row, "boardId")
-				board := boardOf(boardID)
-				titleOf := func(id string) string {
-					if board == nil || !validID(id) {
-						return id
-					}
-					key := [2]string{boardID, id}
-					if title, ok := dependencyTitles[key]; ok {
-						return title
-					}
-					filter := bson.M{"_id": eq(id), "boardId": eq(boardID), "deletedAt": nil}
-					if !u.IsAdmin && assignedOnlyOn(board, u) {
-						filter["assignees"] = eq(u.ID)
-					}
-					title := orDefault(docString(s.findDoc(r.Context(), "cards", filter), "title"), id)
-					dependencyTitles[key] = title
-					return title
-				}
 				summary = historyListChange(row, content, func(values []any) string {
 					return historyDependencySummary(lang, values, titleOf)
 				})
