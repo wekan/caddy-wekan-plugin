@@ -704,6 +704,7 @@ func templateDeterministicBlock(re *syntax.Regexp) bool {
 	case syntax.OpLiteral, syntax.OpCharClass, syntax.OpAnyChar, syntax.OpAnyCharNotNL:
 		return true
 	case syntax.OpCapture, syntax.OpConcat:
+	nextTerm:
 		for i, sub := range re.Sub {
 			// A repeated scalar followed by an excluded delimiter has
 			// one possible end. Never infer offsets after the run.
@@ -717,8 +718,12 @@ func templateDeterministicBlock(re *syntax.Regexp) bool {
 					member := run.Sub[0]
 					if member.Op == syntax.OpCharClass || member.Op == syntax.OpLiteral && len(member.Rune) == 1 {
 						inst := syntax.Inst{Op: syntax.InstRune, Rune: member.Rune, Arg: uint32(member.Flags & syntax.FoldCase)}
-						if !inst.MatchRune(next.Rune[0]) {
-							continue
+						// The first excluded scalar fixes the entire delimiter's
+						// position, even when the class also matches its prefix.
+						for _, r := range next.Rune {
+							if !inst.MatchRune(r) {
+								continue nextTerm
+							}
 						}
 					}
 				}
