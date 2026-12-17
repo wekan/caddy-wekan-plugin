@@ -349,6 +349,8 @@ func (s *Server) replayHistoryRow(ctx context.Context, u *User, row map[string]a
 		return s.applyHistoryRow(ctx, row, direction), nil
 	case "cardDependencies":
 		return s.replayDependencyHistory(ctx, u, row, direction)
+	case "members", "assignees", "labelIds":
+		// These lists have no optional board setting.
 	case "requesters":
 		setting = "allowsRequestedBy"
 	case "assigners":
@@ -369,7 +371,7 @@ func (s *Server) replayHistoryRow(ctx context.Context, u *User, row map[string]a
 	if cards.FindOne(ctx, filter).Decode(&card) != nil {
 		return false, nil
 	}
-	if !s.canEditCardPeopleList(ctx, board, u, &card, setting) {
+	if setting != "" && !s.canEditCardPeopleList(ctx, board, u, &card, setting) {
 		return false, &methodError{"not-authorized", "You cannot change this card's people list."}
 	}
 
@@ -419,6 +421,19 @@ func (s *Server) replayHistoryRow(ctx context.Context, u *User, row map[string]a
 		}
 		for _, item := range ids {
 			id := item.(string)
+			if field == "labelIds" {
+				found := false
+				for _, label := range board.Labels {
+					if label.ID == id {
+						found = true
+						break
+					}
+				}
+				if !found {
+					return false, nil
+				}
+				continue
+			}
 			person := s.findDoc(ctx, "users", bson.M{"_id": eq(id)})
 			if !board.MemberOf(id) || person == nil || person["loginDisabled"] == true {
 				return false, nil
