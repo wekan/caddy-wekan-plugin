@@ -857,7 +857,7 @@ func historyDependencySummary(lang string, entries []any, titleOf func(string) s
 
 // Match fields by ID so an unrelated value or a reordered array does not
 // appear in the summary of an edit.
-func historyCustomFields(row map[string]any, definition func(string) map[string]any) string {
+func historyCustomFields(lang, dateFormat string, row map[string]any, definition func(string) map[string]any) string {
 	var order []string
 	seen := map[string]bool{}
 	// An absent entry in a complete array is empty. A missing snapshot
@@ -911,9 +911,9 @@ func historyCustomFields(row map[string]any, definition func(string) map[string]
 			continue
 		}
 		kind := docString(def, "type")
+		settings, _ := def["settings"].(map[string]any)
 		options := map[string]string{}
 		if kind == "dropdown" || kind == "dropdownMultiSelect" {
-			settings, _ := def["settings"].(map[string]any)
 			for _, raw := range asAnyList(settings["dropdownItems"]) {
 				item, _ := raw.(map[string]any)
 				if key := docString(item, "_id"); key != "" {
@@ -924,6 +924,28 @@ func historyCustomFields(row map[string]any, definition func(string) map[string]
 		display := func(v any) string {
 			if v == nil {
 				return "—"
+			}
+			switch kind {
+			case "checkbox":
+				if checked, ok := v.(bool); ok {
+					if checked {
+						return tr(lang, "yes")
+					}
+					return tr(lang, "no")
+				}
+			case "currency":
+				if amount := formatFieldNumber(v); amount != "" {
+					return strings.TrimSpace(amount + " " + docString(settings, "currencyCode"))
+				}
+			case "date":
+				if text, ok := v.(string); ok {
+					if date, err := time.Parse(time.RFC3339Nano, text); err == nil {
+						return dueDateOf(date).Show(dateFormat)
+					}
+				}
+				if value, ok := historyValue(map[string]any{"value": v, "isDate": true}); ok {
+					return dueDateOf(value).Show(dateFormat)
+				}
 			}
 			if text, ok := v.(string); ok {
 				if kind == "dropdown" {
@@ -1201,7 +1223,7 @@ func (s *Server) renderHistory(w http.ResponseWriter, r *http.Request, u *User, 
 			field := docString(content, "field")
 			switch field {
 			case "customFields":
-				summary = orDefault(historyCustomFields(row, fieldDefinition), "—")
+				summary = orDefault(historyCustomFields(lang, dateFormat, row, fieldDefinition), "—")
 			case "cardDependencies":
 				summary = historyListChange(row, content, func(values []any) string {
 					return historyDependencySummary(lang, values, titleOf)
