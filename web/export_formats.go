@@ -277,7 +277,8 @@ func (s *Server) collectExternal(ctx context.Context, b *Board, u *User, format 
 	if planning {
 		filter := bson.M{"boardId": eq(b.ID), "state": bson.M{"$ne": "cancelled"}}
 		out.Sprints = s.findDocs(ctx, "scrumSprints", filter, options.Find().SetSort(bson.D{{Key: "plannedStart", Value: 1}, {Key: "name", Value: 1}, {Key: "_id", Value: 1}}))
-		if workbook || format == "taiga" || format == "pivotal" || format == "trello" || format == "trellozip" || format == "gitlab" || format == "openproject" || format == "linear" || format == "asana" || format == "todotxt" || format == "markdown" || format == "obsidian" || format == "orgmode" || format == "opml" || format == "leo" || format == "nullboard" || format == "kanri" || format == "taskwarrior" || format == "mslists" || format == "azuredevops" || format == "todoist" || format == "meistertask" || format == "quire" || format == "redmine" || format == "clickup" || format == "ticktick" || format == "notion" || format == "focalboard" || format == "zenkit" || format == "superproductivity" || format == "tasksorg" || format == "kanboard" || format == "deck" || format == "vikunja" || format == "github" || format == "gitea" || format == "forgejo" {
+		// Jira loads its own releases, including cancelled versions, below.
+		if format != "jira" {
 			if format == "asana" {
 				filter = bson.M{"boardId": eq(b.ID)}
 			}
@@ -611,7 +612,7 @@ func (s *Server) collectExternal(ctx context.Context, b *Board, u *User, format 
 			}
 			if ids := cardReleaseIds(c["scrum"]); len(ids) > 0 {
 				it.ReleaseID = ids[0]
-				if workbook || format == "taiga" || format == "pivotal" || format == "trello" || format == "trellozip" || format == "linear" || format == "gitlab" || format == "todotxt" || format == "markdown" || format == "obsidian" || format == "orgmode" || format == "opml" || format == "leo" || format == "nullboard" || format == "kanri" || format == "taskwarrior" || format == "mslists" || format == "azuredevops" || format == "todoist" || format == "meistertask" || format == "quire" || format == "redmine" || format == "clickup" || format == "ticktick" || format == "notion" || format == "focalboard" || format == "zenkit" || format == "superproductivity" || format == "tasksorg" || format == "kanboard" || format == "deck" || format == "vikunja" || format == "github" || format == "gitea" || format == "forgejo" {
+				if format != "asana" && format != "openproject" && format != "jira" {
 					it.MilestoneReleaseIDs = ids
 				}
 				if format == "asana" {
@@ -945,6 +946,10 @@ var markdownTagStart = regexp.MustCompile(`^[A-Za-z]`)
 var markdownChecklistText = regexp.MustCompile(`^([\s\p{Z}\x{FEFF}]*)([-*+][\s\p{Z}\x{FEFF}]+\[)`)
 
 func exportTextPlanning(d extBoard) func(extItem) []string {
+	return planningLines(d, " <!-- wekan:sprint -->", " <!-- wekan:release -->")
+}
+
+func planningLines(d extBoard, sprintSuffix, releaseSuffix string) func(extItem) []string {
 	sprints := exportSprintNames(d)
 	oneLine := strings.NewReplacer("\r\n", " ", "\r", " ", "\n", " ")
 	releases := make(map[string]string, len(d.Releases))
@@ -956,11 +961,11 @@ func exportTextPlanning(d extBoard) func(extItem) []string {
 	return func(i extItem) []string {
 		var lines []string
 		if name := sprints[i.SprintID]; name != "" {
-			lines = append(lines, "Sprint: "+oneLine.Replace(name)+" <!-- wekan:sprint -->")
+			lines = append(lines, "Sprint: "+oneLine.Replace(name)+sprintSuffix)
 		}
 		for _, id := range i.MilestoneReleaseIDs {
 			if name := releases[id]; name != "" {
-				lines = append(lines, "Release: "+oneLine.Replace(name)+" <!-- wekan:release -->")
+				lines = append(lines, "Release: "+oneLine.Replace(name)+releaseSuffix)
 			}
 		}
 		return lines

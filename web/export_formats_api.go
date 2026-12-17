@@ -90,16 +90,6 @@ func exportSprintNames(d extBoard) map[string]string {
 	return names
 }
 
-func appendExportSprint(description, name string) string {
-	if name == "" {
-		return description
-	}
-	if description != "" {
-		description += "\n"
-	}
-	return description + "Sprint: " + name
-}
-
 func formatDeck(d extBoard) any {
 	type deckBoard struct {
 		Title  string      `json:"title"`
