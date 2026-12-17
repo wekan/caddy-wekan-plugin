@@ -54,6 +54,11 @@ func shopPaymentURL(template, amount, currency, number string, references ...str
 		strings.ContainsAny(template, " \t\r\n<>\"'") {
 		return ""
 	}
+	// Order substitutions must never select the payment host.
+	destination, err := url.Parse(template)
+	if err != nil || destination.Hostname() == "" || destination.User != nil || strings.ContainsAny(destination.Host, "{}") {
+		return ""
+	}
 	reference := ""
 	if len(references) > 0 {
 		reference = references[0]
@@ -62,7 +67,7 @@ func shopPaymentURL(template, amount, currency, number string, references ...str
 		"{number}", url.QueryEscape(number), "{reference}", url.QueryEscape(reference)).Replace(template)
 	link, err := url.Parse(value)
 	if err != nil || link.Scheme != "https" || link.Hostname() == "" || link.User != nil ||
-		strings.ContainsAny(link.Host, "{}") {
+		link.Host != destination.Host {
 		return ""
 	}
 	return value

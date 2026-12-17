@@ -51,7 +51,7 @@ func TestShopPaymentURL(t *testing.T) {
 		"https://pay.example.test/invoice?a=1.25&c=EUR&n=x%26y" {
 		t.Fatalf("payment link expansion: %q", got)
 	}
-	for _, link := range []string{"http://example.test/", "https://unsafe@example.test/", "https://", "https://example.test/\""} {
+	for _, link := range []string{"http://example.test/", "https://unsafe@example.test/", "https://{number}.example.test/", "https://{amount}/", "https://", "https://example.test/\""} {
 		if got := shopPaymentURL(link, "1", "EUR", "order"); got != "" {
 			t.Errorf("invalid payment link accepted: %q", got)
 		}
