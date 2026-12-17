@@ -965,7 +965,7 @@ func templateFiniteBranches(value, pattern, prefix, repl string, global bool) (s
 	start, body, end := templateRepeatEnvelope(pattern)
 	multiline := strings.Contains(prefix, "m")
 	group := boundedTemplateGroup.FindStringSubmatch(body)
-	if group == nil || group[1] != "?:" || group[6] != "?" || group[4] == "," {
+	if group == nil || group[1] != "?:" || group[6] != "?" {
 		return "", false
 	}
 	required, _ := strconv.Atoi(group[3])
@@ -981,6 +981,14 @@ func templateFiniteBranches(value, pattern, prefix, repl string, global bool) (s
 		return "", false
 	}
 	block := opt.Sub[0]
+	if group[4] == "," {
+		// The ordinary lazy loop already handles non-nullable blocks.
+		if templateRegexMinimumWidth(block) != 0 {
+			return "", false
+		}
+		limit = maxTemplateValue
+		required = 0
+	}
 	alternatives := block
 	if block.Op == syntax.OpCapture {
 		alternatives = block.Sub[0]
@@ -1053,10 +1061,12 @@ func templateFiniteBranches(value, pattern, prefix, repl string, global bool) (s
 			}
 			width := templateRegexMinimumWidth(part)
 			work += min(width, n+1) * max(n, 1)
-			if width == 0 || !templateFixedSequence(part) || work > 1000000 {
+			if !templateFixedSequence(part) || work > 1000000 {
 				return false
 			}
-			if width > n {
+			// Empty slots are already represented by skipping the lazy
+			// optional wrapper. Never add a self-loop to the suffix table.
+			if width == 0 || width > n {
 				return true
 			}
 			re, err := regexp.Compile("^(?:" + part.String() + ")$")

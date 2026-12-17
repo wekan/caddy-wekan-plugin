@@ -1288,6 +1288,39 @@ func TestTemplateRegexNullableRangeTerms(t *testing.T) {
 	}
 }
 
+func TestTemplateRegexNullableRangeBranches(t *testing.T) {
+	for _, tc := range []struct {
+		n             int
+		pattern, want string
+	}{
+		{2400, "(?:(?:(?<left>a{0,2})|(?<right>a{3}))??){1200,}?!", "[aa/][aa/][/]"},
+		{2400, "(?:(?:(?<left>a{0,2}?)|(?<right>a{3}))??){1200,}?!", "[a/][a/][/]"},
+		{9, "(?:(?:(?<left>a{0,2})|(?<right>a{3}))??){1199,1200}?!", "[/aaa][aa/][/]"},
+		{9, "(?:(?:(?<left>a{0,2}?)|(?<right>a{3}))??){1199,1200}?!", "[/aaa][aa/][/]"},
+		{3599, "(?:(?:(?<left>a{0,2})|(?<right>a{3}))??){1100,1200}?!", "[/aaa][aa/][/]"},
+	} {
+		got, ok := templateRegexReplace(strings.Repeat("a", tc.n)+"!aa!!", tc.pattern, "g", "[$<left>/$<right>]")
+		if !ok || got != tc.want {
+			t.Errorf("%s length %d: got %.50q (%t)", tc.pattern, tc.n, got, ok)
+		}
+	}
+}
+
+func TestTemplateRegexSharedNullableBranches(t *testing.T) {
+	for _, tc := range []struct {
+		n             int
+		pattern, want string
+	}{
+		{2400, "(?:(?<last>a{0,2}?|a{0,3})??){1200,}?!", "[a][a][]"},
+		{9, "(?:(?<last>a{0,2}?|a{0,3})??){1199,1200}?!", "[aaa][aa][]"},
+	} {
+		got, ok := templateRegexReplace(strings.Repeat("a", tc.n)+"!aa!!", tc.pattern, "g", "[$<last>]")
+		if !ok || got != tc.want {
+			t.Errorf("%s length %d: got %.50q (%t)", tc.pattern, tc.n, got, ok)
+		}
+	}
+}
+
 func TestTemplateRegexFiniteBranchSearch(t *testing.T) {
 	for _, tc := range []struct{ input, pattern, want string }{
 		{strings.Repeat("a", 3602) + "!", "(?:(?:(?<left>a{2})|(?<right>a{3}))??){1100,1200}?!$", "aa[/aaa]"},
