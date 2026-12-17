@@ -959,6 +959,110 @@ func expandTemplateLineBreaks(pattern, lineBreak string) string {
 	return out.String()
 }
 
+// For finite lazy optional repeats, required slots try empty first.
+// Work backwards to find the fewest slots needed at each position, then
+// follow branch order with the remaining budget. Only the final block
+// contributes captures. The anchors fix both ends of the run.
+func templateFiniteBranches(value, pattern, prefix, repl string) (string, bool) {
+	start, body, end := templateRepeatEnvelope(pattern)
+	if start == "" || !strings.HasSuffix(end, "$") || strings.Contains(prefix, "m") {
+		return "", false
+	}
+	group := boundedTemplateGroup.FindStringSubmatch(body)
+	if group == nil || group[1] != "?:" || group[6] != "?" || group[4] == "," {
+		return "", false
+	}
+	required, _ := strconv.Atoi(group[3])
+	limit := required
+	if group[5] != "" {
+		limit, _ = strconv.Atoi(group[5])
+	}
+	if limit < required || limit > maxTemplateValue {
+		return "", false
+	}
+	opt, err := syntax.Parse(prefix+group[2], syntax.Perl)
+	if err != nil || opt.Op != syntax.OpQuest || opt.Flags&syntax.NonGreedy == 0 {
+		return "", false
+	}
+	block := opt.Sub[0]
+	if block.Op != syntax.OpCapture || block.Sub[0].Op != syntax.OpAlternate || block.MaxCap() != 1 {
+		return "", false
+	}
+	suffix := strings.TrimSuffix(end, "$")
+	run, found := strings.CutSuffix(value, suffix)
+	if !found {
+		return value, true
+	}
+	var offsets []int
+	for i := range run {
+		offsets = append(offsets, i)
+	}
+	n := len(offsets)
+	offsets = append(offsets, len(run))
+	type branch struct {
+		width int
+		re    *regexp.Regexp
+	}
+	var branches []branch
+	work := 0
+	for _, part := range block.Sub[0].Sub {
+		width := templateRegexMinimumWidth(part)
+		work += width * n
+		if width == 0 || !templateFixedSequence(part) || work > 1000000 {
+			return "", false
+		}
+		re, err := regexp.Compile("^(?:" + part.String() + ")$")
+		if err != nil {
+			return "", false
+		}
+		branches = append(branches, branch{width, re})
+	}
+	need := make([]int, n+1)
+	for i := n - 1; i >= 0; i-- {
+		need[i] = limit + 1
+		for _, b := range branches {
+			j := i + b.width
+			if j <= n && need[j]+1 < need[i] && b.re.MatchString(run[offsets[i]:offsets[j]]) {
+				need[i] = need[j] + 1
+			}
+		}
+	}
+	if need[0] > limit {
+		return value, true
+	}
+	slots := max(need[0], limit-required)
+	m := []int{0, len(value), -1, -1}
+	for i := 0; i < n; {
+		for _, b := range branches {
+			j := i + b.width
+			if j <= n && need[j] < slots && b.re.MatchString(run[offsets[i]:offsets[j]]) {
+				m[2], m[3] = offsets[i], offsets[j]
+				i = j
+				slots--
+				break
+			}
+		}
+	}
+	return jsReplacement(repl, value, m, block.CapNames(), block.Name != "", maxTemplateOutput)
+}
+
+func templateFixedSequence(re *syntax.Regexp) bool {
+	switch re.Op {
+	case syntax.OpLiteral, syntax.OpCharClass, syntax.OpAnyChar, syntax.OpAnyCharNotNL:
+		return true
+	case syntax.OpRepeat:
+		return re.Min == re.Max && templateFixedSequence(re.Sub[0])
+	case syntax.OpConcat:
+		for _, sub := range re.Sub {
+			if !templateFixedSequence(sub) {
+				return false
+			}
+		}
+		return true
+	}
+	return false
+}
+
 func templateRegexReplace(value, pattern, flags, repl string) (string, bool) {
 	prefix, global := "", false
 	for _, f := range flags {
@@ -993,6 +1097,11 @@ func templateRegexReplace(value, pattern, flags, repl string) (string, bool) {
 	}
 	var capture []string
 	re, err := regexp.Compile(prefix + expandTemplateLineBreaks(pattern, lineBreak))
+	if err != nil {
+		if result, ok := templateFiniteBranches(value, pattern, prefix, repl); ok {
+			return result, true
+		}
+	}
 	// Go accepts a single required iteration of a nullable group, but its
 	// unbounded loop can stop before consuming the remaining blocks.
 	if err != nil || strings.Contains(pattern, ",}?") || strings.Contains(pattern, "{1,}") {
