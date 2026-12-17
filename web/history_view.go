@@ -857,7 +857,7 @@ func historyDependencySummary(lang string, entries []any, titleOf func(string) s
 
 // Match fields by ID so an unrelated value or a reordered array does not
 // appear in the summary of an edit.
-func historyCustomFields(row map[string]any, nameOf func(string, string) string) string {
+func historyCustomFields(row map[string]any, definition func(string) map[string]any) string {
 	var order []string
 	seen := map[string]bool{}
 	// An absent entry in a complete array is empty. A missing snapshot
@@ -899,34 +899,51 @@ func historyCustomFields(row map[string]any, nameOf func(string, string) string)
 		return out
 	}
 	before, after := read("previousContent", "added"), read("newContent", "removed")
-	display := func(v any) string {
-		if v == nil {
-			return "—"
-		}
-		if text, ok := v.(string); ok {
-			return orDefault(text, "—")
-		}
-		return canonical(v)
-	}
 	var changes []string
 	for _, id := range order {
 		oldKnown, newKnown := before.complete && !before.unknown[id], after.complete && !after.unknown[id]
 		old, current := before.values[id], after.values[id]
-		var summary string
-		switch {
-		case oldKnown && newKnown:
-			if canonical(old) == canonical(current) {
-				continue
-			}
-			summary = display(old) + " → " + display(current)
-		case oldKnown:
-			summary = display(old)
-		case newKnown:
-			summary = display(current)
-		default:
+		if (!oldKnown && !newKnown) || (oldKnown && newKnown && canonical(old) == canonical(current)) {
 			continue
 		}
-		changes = append(changes, nameOf("customFields", id)+": "+summary)
+		def := definition(id)
+		if def == nil {
+			continue
+		}
+		kind := docString(def, "type")
+		options := map[string]string{}
+		if kind == "dropdown" || kind == "dropdownMultiSelect" {
+			settings, _ := def["settings"].(map[string]any)
+			for _, raw := range asAnyList(settings["dropdownItems"]) {
+				item, _ := raw.(map[string]any)
+				if key := docString(item, "_id"); key != "" {
+					options[key] = docString(item, "name")
+				}
+			}
+		}
+		display := func(v any) string {
+			if v == nil {
+				return "—"
+			}
+			if text, ok := v.(string); ok {
+				if kind == "dropdown" {
+					text = orDefault(options[text], text)
+				}
+				return orDefault(text, "—")
+			}
+			if values, ok := v.([]any); ok && kind == "dropdownMultiSelect" {
+				return orDefault(historyNamedValues(values, func(key string) string { return orDefault(options[key], key) }), "—")
+			}
+			return canonical(v)
+		}
+		var values []string
+		if oldKnown {
+			values = append(values, display(old))
+		}
+		if newKnown {
+			values = append(values, display(current))
+		}
+		changes = append(changes, orDefault(docString(def, "name"), id)+": "+strings.Join(values, " → "))
 	}
 	return strings.Join(changes, "; ")
 }
@@ -1104,6 +1121,7 @@ func (s *Server) renderHistory(w http.ResponseWriter, r *http.Request, u *User, 
 	dateFormat := boardDateFormat(u, dateBoard, s.siteDateFormat(r.Context()))
 	userNames := map[string]string{}
 	planningNames := map[[3]string]string{}
+	fieldDefinitions := map[[2]string]map[string]any{}
 	cardTitles := map[[2]string]string{}
 	for _, row := range res["rows"].([]map[string]any) {
 		id, changeType := docString(row, "_id"), docString(row, "changeType")
@@ -1132,8 +1150,20 @@ func (s *Server) renderHistory(w http.ResponseWriter, r *http.Request, u *User, 
 			userNames[id] = name
 			return name
 		}
+		boardID := docString(row, "boardId")
+		fieldDefinition := func(id string) map[string]any {
+			if id == "" || boardID == "" || boardOf(boardID) == nil {
+				return nil
+			}
+			key := [2]string{boardID, id}
+			if def, ok := fieldDefinitions[key]; ok {
+				return def
+			}
+			def := s.findDoc(r.Context(), "customFields", bson.M{"_id": eq(id), "boardIds": eq(boardID)})
+			fieldDefinitions[key] = def
+			return def
+		}
 		planningName := func(collection, id string) string {
-			boardID := docString(row, "boardId")
 			if id == "" || boardID == "" || boardOf(boardID) == nil {
 				return id
 			}
@@ -1141,16 +1171,14 @@ func (s *Server) renderHistory(w http.ResponseWriter, r *http.Request, u *User, 
 			if name, ok := planningNames[key]; ok {
 				return name
 			}
-			scope := "boardId"
 			if collection == "customFields" {
-				scope = "boardIds"
+				return orDefault(docString(fieldDefinition(id), "name"), id)
 			}
-			record := s.findDoc(r.Context(), collection, bson.M{"_id": eq(id), scope: eq(boardID)})
+			record := s.findDoc(r.Context(), collection, bson.M{"_id": eq(id), "boardId": eq(boardID)})
 			name := orDefault(docString(record, "name"), id)
 			planningNames[key] = name
 			return name
 		}
-		boardID := docString(row, "boardId")
 		titleOf := func(id string) string {
 			board := boardOf(boardID)
 			if board == nil || !validID(id) {
@@ -1173,7 +1201,7 @@ func (s *Server) renderHistory(w http.ResponseWriter, r *http.Request, u *User, 
 			field := docString(content, "field")
 			switch field {
 			case "customFields":
-				summary = orDefault(historyCustomFields(row, planningName), "—")
+				summary = orDefault(historyCustomFields(row, fieldDefinition), "—")
 			case "cardDependencies":
 				summary = historyListChange(row, content, func(values []any) string {
 					return historyDependencySummary(lang, values, titleOf)
