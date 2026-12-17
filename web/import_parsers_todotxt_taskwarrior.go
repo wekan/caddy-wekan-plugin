@@ -166,7 +166,7 @@ func parseTodoTxt(text string) (jsObject, error) {
 var (
 	twCompact  = regexp.MustCompile(`^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})Z$`)
 	twIgnored  = []string{"id", "urgency", "modified", "mask", "imask", "start"}
-	twMapped   = []string{"uuid", "status", "description", "entry", "due", "scheduled", "end", "project", "priority", "tags", "annotations", "depends", "wekanlist", "wekandescription"}
+	twMapped   = []string{"uuid", "status", "description", "entry", "due", "scheduled", "end", "project", "priority", "tags", "annotations", "depends", "recur", "wekanlist", "wekandescription"}
 	trailComma = regexp.MustCompile(`,$`)
 )
 
@@ -240,6 +240,7 @@ func parseTaskwarrior(text string) (jsObject, error) {
 		return nil, errors.New("Taskwarrior export has more than 10000 tasks")
 	}
 	normalized, unsupported := []any{}, []any{}
+	newest := map[string]int{}
 	for n, task := range tasks {
 		at := "/" + strconv.Itoa(n)
 		obj, ok := task.(jsObject)
@@ -350,6 +351,42 @@ func parseTaskwarrior(text string) (jsObject, error) {
 		}
 		if len(deps) > 0 {
 			t.set("dependencies", deps)
+		}
+		if raw := jsGet(obj, "recur"); raw != nil {
+			rule, _ := raw.(string)
+			interval := ""
+			switch strings.ToLower(jsTrim(rule)) {
+			case "daily", "1d", "p1d", "day", "days", "1day", "1days", "1 day", "1 days", "every day":
+				interval = "daily"
+			case "weekly", "1w", "p1w", "week", "weeks", "1week", "1weeks", "1 week", "1 weeks", "every week":
+				interval = "weekly"
+			case "monthly", "1m", "p1m", "month", "months", "1month", "1months", "1 month", "1 months", "every month":
+				interval = "monthly"
+			}
+			if interval == "" || done || jsTruthy(jsGet(obj, "until")) {
+				unsupported = append(unsupported, importUnsupportedObj(at+"/recur", "Unsupported, limited or completed Taskwarrior repeat imported once"))
+			} else {
+				parent, _ := jsGet(obj, "parent").(string)
+				if parent != "" {
+					if index, found := newest[parent]; found {
+						previous := normalized[index].(jsObject)
+						oldDue, _ := jsGet(previous, "date_due").(string)
+						due, _ := jsGet(t, "date_due").(string)
+						if due > oldDue {
+							previous.del("recurrence")
+							normalized[index] = previous
+						} else {
+							interval = ""
+						}
+					}
+					if interval != "" {
+						newest[parent] = len(normalized)
+					}
+				}
+				if interval != "" {
+					t.set("recurrence", interval)
+				}
+			}
 		}
 		normalized = append(normalized, t)
 	}
