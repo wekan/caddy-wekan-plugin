@@ -2476,5 +2476,8 @@
   "billing-method-vietqr": "VietQR (Fiyetnaam)",
   "billing-method-fps": "Lacag bixin FPS (Hong Kong)",
   "billing-field-bank-bin": "BIN-ka bangiga",
-  "billing-field-account": "Lambarka akoonka"
+  "billing-field-account": "Lambarka akoonka",
+  "billing-method-spayd": "QR Platba (Jeekiya)",
+  "billing-method-zbp": "Koodhka QR ee bangiga Booland",
+  "billing-field-nip": "Lambarka canshuurta (NIP)"
 }

@@ -2476,5 +2476,8 @@
   "billing-method-vietqr": "VietQR (Вијетнам)",
   "billing-method-fps": "FPS (Хонгконг)",
   "billing-field-bank-bin": "BIN банке",
-  "billing-field-account": "Број рачуна"
+  "billing-field-account": "Број рачуна",
+  "billing-method-spayd": "QR Platba (Чешка)",
+  "billing-method-zbp": "Пољски банкарски QR код",
+  "billing-field-nip": "Порески број (NIP)"
 }

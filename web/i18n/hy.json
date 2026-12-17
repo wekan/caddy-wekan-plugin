@@ -2476,5 +2476,8 @@
   "billing-method-vietqr": "VietQR (Վիետնամ)",
   "billing-method-fps": "FPS (Հոնկոնգ)",
   "billing-field-bank-bin": "Բանկի BIN",
-  "billing-field-account": "Հաշվեհամար"
+  "billing-field-account": "Հաշվեհամար",
+  "billing-method-spayd": "QR Platba (Չեխիա)",
+  "billing-method-zbp": "Լեհական բանկային QR կոդ",
+  "billing-field-nip": "Հարկային համար (NIP)"
 }

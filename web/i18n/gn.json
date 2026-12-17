@@ -2476,5 +2476,8 @@
   "billing-method-vietqr": "Jehepyme'ẽ VietQR-pe (Vietnam)",
   "billing-method-fps": "Jehepyme'ẽ FPS-pe (Hong Kong)",
   "billing-field-bank-bin": "Banco BIN",
-  "billing-field-account": "Viru ryru papapy"
+  "billing-field-account": "Viru ryru papapy",
+  "billing-method-spayd": "QR Platba (Chekia)",
+  "billing-method-zbp": "Polonia banco QR ra'ãnga",
+  "billing-field-nip": "Tributo papapy (NIP)"
 }

@@ -2476,5 +2476,8 @@
   "billing-method-vietqr": "VietQR fexexe (Vietnam)",
   "billing-method-fps": "FPS fexexe (Hong Kong)",
   "billing-field-bank-bin": "Gadzraɖoƒe BIN",
-  "billing-field-account": "Akɔnta xexlẽdzesi"
+  "billing-field-account": "Akɔnta xexlẽdzesi",
+  "billing-method-spayd": "QR Platba (Tsɛk)",
+  "billing-method-zbp": "Poland gadzraɖoƒe QR dzesi",
+  "billing-field-nip": "Adzɔ xexlẽdzesi (NIP)"
 }

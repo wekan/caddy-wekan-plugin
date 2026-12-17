@@ -2476,5 +2476,8 @@
   "billing-method-vietqr": "VietQR (베트남)",
   "billing-method-fps": "FPS (홍콩)",
   "billing-field-bank-bin": "은행 BIN",
-  "billing-field-account": "계좌 번호"
+  "billing-field-account": "계좌 번호",
+  "billing-method-spayd": "QR Platba (체코)",
+  "billing-method-zbp": "폴란드 은행 QR 코드",
+  "billing-field-nip": "세금 번호 (NIP)"
 }

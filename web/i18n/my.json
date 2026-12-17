@@ -2476,5 +2476,8 @@
   "billing-method-vietqr": "VietQR (ဗီယက်နမ်)",
   "billing-method-fps": "FPS (ဟောင်ကောင်)",
   "billing-field-bank-bin": "ဘဏ် BIN",
-  "billing-field-account": "အကောင့်နံပါတ်"
+  "billing-field-account": "အကောင့်နံပါတ်",
+  "billing-method-spayd": "QR Platba (ချက်)",
+  "billing-method-zbp": "ပိုလန် ဘဏ် QR ကုဒ်",
+  "billing-field-nip": "အခွန်နံပါတ် (NIP)"
 }

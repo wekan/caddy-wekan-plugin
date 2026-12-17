@@ -2476,5 +2476,8 @@
   "billing-method-vietqr": "VietQR (ڤیەتنام)",
   "billing-method-fps": "FPS (هۆنگ کۆنگ)",
   "billing-field-bank-bin": "BINی بانک",
-  "billing-field-account": "ژمارەی هەژمار"
+  "billing-field-account": "ژمارەی هەژمار",
+  "billing-method-spayd": "QR Platba (چیک)",
+  "billing-method-zbp": "کۆدی QRی بانکی پۆڵەندی",
+  "billing-field-nip": "ژمارەی باج (NIP)"
 }

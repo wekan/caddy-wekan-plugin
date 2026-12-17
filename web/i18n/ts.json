@@ -2476,5 +2476,8 @@
   "billing-method-vietqr": "Ntsengo hi VietQR (Vietnam)",
   "billing-method-fps": "Ntsengo hi FPS (Hong Kong)",
   "billing-field-bank-bin": "BIN ya bangi",
-  "billing-field-account": "Nomboro ya akhawunti"
+  "billing-field-account": "Nomboro ya akhawunti",
+  "billing-method-spayd": "Khodi ya QR Platba (Czechia)",
+  "billing-method-zbp": "Khodi ya QR ya bangi ya Poland",
+  "billing-field-nip": "Nomboro ya xibalo (NIP)"
 }

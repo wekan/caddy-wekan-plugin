@@ -2476,5 +2476,8 @@
   "billing-method-vietqr": "VietQR (เวียดนาม)",
   "billing-method-fps": "FPS (ฮ่องกง)",
   "billing-field-bank-bin": "รหัส BIN ของธนาคาร",
-  "billing-field-account": "เลขบัญชี"
+  "billing-field-account": "เลขบัญชี",
+  "billing-method-spayd": "QR Platba (เช็กเกีย)",
+  "billing-method-zbp": "คิวอาร์โค้ดธนาคารโปแลนด์",
+  "billing-field-nip": "เลขประจำตัวผู้เสียภาษี (NIP)"
 }

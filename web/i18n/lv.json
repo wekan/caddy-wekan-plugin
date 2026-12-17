@@ -2476,5 +2476,8 @@
   "billing-method-vietqr": "VietQR (Vjetnama)",
   "billing-method-fps": "FPS (Honkonga)",
   "billing-field-bank-bin": "Bankas BIN",
-  "billing-field-account": "Konta numurs"
+  "billing-field-account": "Konta numurs",
+  "billing-method-spayd": "QR Platba (Čehija)",
+  "billing-method-zbp": "Polijas bankas QR kods",
+  "billing-field-nip": "Nodokļu maksātāja numurs (NIP)"
 }

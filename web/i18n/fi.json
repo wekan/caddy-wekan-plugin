@@ -2476,5 +2476,8 @@
   "billing-method-vietqr": "VietQR-maksu (Vietnam)",
   "billing-method-fps": "FPS-maksu (Hongkong)",
   "billing-field-bank-bin": "Pankin BIN",
-  "billing-field-account": "Tilinumero"
+  "billing-field-account": "Tilinumero",
+  "billing-method-spayd": "QR Platba (Tšekki)",
+  "billing-method-zbp": "Puolalainen pankin QR-koodi",
+  "billing-field-nip": "Verotunniste (NIP)"
 }

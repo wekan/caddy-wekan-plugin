@@ -2476,5 +2476,8 @@
   "billing-method-vietqr": "Pei long VietQR (Vietnam)",
   "billing-method-fps": "Pei long FPS (Hong Kong)",
   "billing-field-bank-bin": "BIN bilong benk",
-  "billing-field-account": "Namba bilong akaun"
+  "billing-field-account": "Namba bilong akaun",
+  "billing-method-spayd": "QR Platba (Sek)",
+  "billing-method-zbp": "QR kod bilong benk long Polan",
+  "billing-field-nip": "Namba bilong takis (NIP)"
 }

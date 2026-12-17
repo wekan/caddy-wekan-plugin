@@ -2476,5 +2476,8 @@
   "billing-method-vietqr": "VietQR (ويٽنام)",
   "billing-method-fps": "FPS (هانگ ڪانگ)",
   "billing-field-bank-bin": "بئنڪ BIN",
-  "billing-field-account": "کاتي جو نمبر"
+  "billing-field-account": "کاتي جو نمبر",
+  "billing-method-spayd": "QR Platba (چيڪيا)",
+  "billing-method-zbp": "پولش بئنڪ QR ڪوڊ",
+  "billing-field-nip": "ٽيڪس نمبر (NIP)"
 }

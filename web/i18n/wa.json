@@ -2476,5 +2476,8 @@
   "billing-method-vietqr": "Payî avou VietQR (Vietnam)",
   "billing-method-fps": "Payî avou FPS (Hong Kong)",
   "billing-field-bank-bin": "BIN del bance",
-  "billing-field-account": "Limero d' conte"
+  "billing-field-account": "Limero d' conte",
+  "billing-method-spayd": "QR Platba (Tchekeye)",
+  "billing-method-zbp": "Côde QR di bance polonès",
+  "billing-field-nip": "Limero di taxe (NIP)"
 }

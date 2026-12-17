@@ -2476,5 +2476,8 @@
   "billing-method-vietqr": "VietQR-pago (Vjetnamio)",
   "billing-method-fps": "FPS-pago (Honkongo)",
   "billing-field-bank-bin": "Banka BIN",
-  "billing-field-account": "Kontonumero"
+  "billing-field-account": "Kontonumero",
+  "billing-method-spayd": "QR Platba (Ĉeĥio)",
+  "billing-method-zbp": "Pola banka QR-kodo",
+  "billing-field-nip": "Imposta numero (NIP)"
 }

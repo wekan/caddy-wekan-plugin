@@ -2481,5 +2481,8 @@
   "billing-method-vietqr": "VietQR (Vietnám)",
   "billing-method-fps": "FPS (Hongkong)",
   "billing-field-bank-bin": "Bank BIN-kódja",
-  "billing-field-account": "Számlaszám"
+  "billing-field-account": "Számlaszám",
+  "billing-method-spayd": "QR Platba (Csehország)",
+  "billing-method-zbp": "Lengyel banki QR-kód",
+  "billing-field-nip": "Adószám (NIP)"
 }

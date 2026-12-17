@@ -2476,5 +2476,8 @@
   "billing-method-vietqr": "VietQR (Vítneam)",
   "billing-method-fps": "FPS (Hong Cong)",
   "billing-field-bank-bin": "BIN an bhainc",
-  "billing-field-account": "Uimhir chuntais"
+  "billing-field-account": "Uimhir chuntais",
+  "billing-method-spayd": "QR Platba (an tSeicia)",
+  "billing-method-zbp": "Cód QR bainc Polannach",
+  "billing-field-nip": "Uimhir chánach (NIP)"
 }

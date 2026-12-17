@@ -2476,5 +2476,8 @@
   "billing-method-vietqr": "VietQR bilan toʻlov (Vyetnam)",
   "billing-method-fps": "FPS bilan toʻlov (Gonkong)",
   "billing-field-bank-bin": "Bank BIN raqami",
-  "billing-field-account": "Hisob raqami"
+  "billing-field-account": "Hisob raqami",
+  "billing-method-spayd": "QR Platba (Chexiya)",
+  "billing-method-zbp": "Polsha bank QR-kodi",
+  "billing-field-nip": "Soliq raqami (NIP)"
 }

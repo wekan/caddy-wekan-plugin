@@ -2476,5 +2476,8 @@
   "billing-method-vietqr": "Plãtiri VietQR (Vietnam)",
   "billing-method-fps": "Plãtiri FPS (Hong Kong)",
   "billing-field-bank-bin": "BIN a bãncãljei",
-  "billing-field-account": "Numir di contu"
+  "billing-field-account": "Numir di contu",
+  "billing-method-spayd": "QR Platba (Cehia)",
+  "billing-method-zbp": "Codu QR bancar polonez",
+  "billing-field-nip": "Numir fiscal (NIP)"
 }

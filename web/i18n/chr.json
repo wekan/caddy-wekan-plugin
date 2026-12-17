@@ -2476,5 +2476,8 @@
   "billing-method-vietqr": "VietQR ᎠᎫᏴᏗ (Vietnam)",
   "billing-method-fps": "FPS ᎠᎫᏴᏗ (Hong Kong)",
   "billing-field-bank-bin": "ᎠᏕᎳ ᏗᏟᏍᏗ BIN",
-  "billing-field-account": "ᎠᏕᎳ ᏗᏎᏍᏗ"
+  "billing-field-account": "ᎠᏕᎳ ᏗᏎᏍᏗ",
+  "billing-method-spayd": "QR Platba ᎠᎫᏴᏗ (Czechia)",
+  "billing-method-zbp": "Poland ᎠᏕᎳ QR ᏗᎪᏪᎶᏗ",
+  "billing-field-nip": "ᏗᎫᎪᏙᏗ ᏗᏎᏍᏗ (NIP)"
 }

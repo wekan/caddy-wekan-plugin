@@ -215,6 +215,19 @@ func TestShopVietQRAndFPS(t *testing.T) {
 	}
 }
 
+func TestShopPlatbaAndZBP(t *testing.T) {
+	if got := shopPlatba("CZ6508000000192000145399", "", "450.00", "Faktura *1*", "123456"); got != "SPD*1.0*ACC:CZ6508000000192000145399*AM:450.00*CC:CZK*MSG:Faktura %2A1%2A*X-VS:123456" {
+		t.Fatal(got)
+	}
+	const account = "PL61109010140000071219812874"
+	if got := shopZBP(account, "Firma Sp. z o.o.", "526-025-02-74", "123.45", "FV 1/2027"); got != "5260250274|PL|61109010140000071219812874|012345|Firma Sp. z o.o.|FV 1/2027|||" {
+		t.Fatal(got)
+	}
+	if shopZBP(account, "Test", "", "10000.00", "") != "" || shopZBP(account, "Test", "", "9999.99", "") == "" {
+		t.Fatal("PLN limit")
+	}
+}
+
 func TestShopPixPayload(t *testing.T) {
 	method := bson.M{"key": "123e4567-e12b-12d1-a456-426655440000", "name": "Fulano de Tal", "city": "BRASILIA"}
 	const want = "00020126580014br.gov.bcb.pix0136123e4567-e12b-12d1-a456-4266554400005204000053039865802BR5913Fulano de Tal6008BRASILIA62070503***63041D3D"

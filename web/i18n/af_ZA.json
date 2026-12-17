@@ -2476,5 +2476,8 @@
   "billing-method-vietqr": "VietQR-betaling (Viëtnam)",
   "billing-method-fps": "FPS-betaling (Hongkong)",
   "billing-field-bank-bin": "Bank-BIN",
-  "billing-field-account": "Rekeningnommer"
+  "billing-field-account": "Rekeningnommer",
+  "billing-method-spayd": "QR Platba (Tsjeggië)",
+  "billing-method-zbp": "Poolse bank-QR-kode",
+  "billing-field-nip": "Belastingnommer (NIP)"
 }

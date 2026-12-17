@@ -154,6 +154,10 @@ func (s *Server) shopSettingsPage(w http.ResponseWriter, r *http.Request, u *Use
 			"Enabled": index < 0 || asM(shopPaymentMethods(settings)[index])["enabled"] != false,
 			"Name":    strOf(stored["name"]), "OtherLabel": strOf(stored["label"]), "Details": strOf(stored["details"])})
 	}
+	spaydIndex, spayd := shopEditableMethod(shopPaymentMethods(settings), "spayd")
+	spaydEnabled := spaydIndex < 0 || asM(shopPaymentMethods(settings)[spaydIndex])["enabled"] != false
+	zbpIndex, zbp := shopEditableMethod(shopPaymentMethods(settings), "zbp")
+	zbpEnabled := zbpIndex < 0 || asM(shopPaymentMethods(settings)[zbpIndex])["enabled"] != false
 	vietIndex, viet := shopEditableMethod(shopPaymentMethods(settings), "vietqr")
 	vietEnabled := vietIndex < 0 || asM(shopPaymentMethods(settings)[vietIndex])["enabled"] != false
 	fpsIndex, fps := shopEditableMethod(shopPaymentMethods(settings), "fps")
@@ -501,6 +505,8 @@ func (s *Server) shopSettingsPage(w http.ResponseWriter, r *http.Request, u *Use
 			enabled          bool
 		}{
 			{"promptpay", "promptpayTarget", "target", promptEnabled},
+			{"spayd", "spaydIBAN", "iban", spaydEnabled},
+			{"zbp", "zbpAccount", "account", zbpEnabled},
 			{"vietqr", "vietqrAccount", "account", vietEnabled},
 			{"fps", "fpsProxy", "proxy", fpsEnabled},
 			{"paynow", "paynowProxy", "proxy", payNowEnabled},
@@ -510,6 +516,9 @@ func (s *Server) shopSettingsPage(w http.ResponseWriter, r *http.Request, u *Use
 			}
 			enabled := option.enabled
 			limit := 32
+			if option.kind == "spayd" || option.kind == "zbp" {
+				limit = 42
+			}
 			if option.kind == "fps" {
 				limit = 64
 			}
@@ -517,6 +526,18 @@ func (s *Server) shopSettingsPage(w http.ResponseWriter, r *http.Request, u *Use
 			method := bson.M{"type": option.kind, option.key: value}
 			remove := value == ""
 			switch option.kind {
+			case "spayd":
+				iban := normalizeShopBankCode(value)
+				bic := normalizeShopBankCode(r.PostForm.Get("spaydBIC"))
+				method["iban"], method["bic"] = iban, bic
+				remove = iban == "" && bic == ""
+				valid = valid && (remove || shopPlatba(iban, bic, "1.00", "", "") != "")
+			case "zbp":
+				name, ok := shopContactField(r.PostForm.Get("zbpName"), 20, false)
+				nip, okNIP := shopContactField(r.PostForm.Get("zbpNIP"), 16, false)
+				method["account"], method["name"], method["nip"] = normalizeShopBankCode(value), name, nip
+				remove = remove && name == "" && nip == ""
+				valid = valid && ok && okNIP && (remove || shopZBP(value, name, nip, "1.00", "") != "")
 			case "vietqr":
 				bin, ok := shopContactField(r.PostForm.Get("vietqrBIN"), 6, false)
 				method["bin"] = bin
@@ -781,6 +802,8 @@ func (s *Server) shopSettingsPage(w http.ResponseWriter, r *http.Request, u *Use
 		"ManualMethods":     manual,
 		"FiBankName":        strOf(fiBank["name"]), "FiBankIBAN": strOf(fiBank["iban"]), "FiBankBIC": strOf(fiBank["bic"]), "FiBankEnabled": fiBankEnabled,
 		"SEPAName": strOf(sepa["name"]), "SEPAIBAN": strOf(sepa["iban"]), "SEPABIC": strOf(sepa["bic"]), "SEPAEnabled": sepaEnabled,
+		"SpaydIBAN": strOf(spayd["iban"]), "SpaydBIC": strOf(spayd["bic"]), "SpaydEnabled": spaydEnabled,
+		"ZbpAccount": strOf(zbp["account"]), "ZbpName": strOf(zbp["name"]), "ZbpNIP": strOf(zbp["nip"]), "ZbpEnabled": zbpEnabled,
 		"VietBIN": strOf(viet["bin"]), "VietAccount": strOf(viet["account"]), "VietEnabled": vietEnabled,
 		"FPSProxy": strOf(fps["proxy"]), "FPSName": strOf(fps["name"]), "FPSEnabled": fpsEnabled,
 		"PromptTarget": strOf(prompt["target"]), "PromptEnabled": promptEnabled, "PayNowProxy": strOf(payNow["proxy"]), "PayNowName": strOf(payNow["name"]), "PayNowEnabled": payNowEnabled,

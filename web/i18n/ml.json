@@ -2476,5 +2476,8 @@
   "billing-method-vietqr": "VietQR (വിയറ്റ്നാം)",
   "billing-method-fps": "FPS (ഹോങ്കോങ്)",
   "billing-field-bank-bin": "ബാങ്ക് BIN",
-  "billing-field-account": "അക്കൗണ്ട് നമ്പർ"
+  "billing-field-account": "അക്കൗണ്ട് നമ്പർ",
+  "billing-method-spayd": "QR Platba (ചെക്കിയ)",
+  "billing-method-zbp": "പോളിഷ് ബാങ്ക് QR കോഡ്",
+  "billing-field-nip": "നികുതി നമ്പർ (NIP)"
 }

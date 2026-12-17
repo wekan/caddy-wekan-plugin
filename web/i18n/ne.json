@@ -2476,5 +2476,8 @@
   "billing-method-vietqr": "VietQR (भियतनाम)",
   "billing-method-fps": "FPS (हङकङ)",
   "billing-field-bank-bin": "बैंक BIN",
-  "billing-field-account": "खाता नम्बर"
+  "billing-field-account": "खाता नम्बर",
+  "billing-method-spayd": "QR Platba (चेकिया)",
+  "billing-method-zbp": "पोलिश बैंक QR कोड",
+  "billing-field-nip": "कर नम्बर (NIP)"
 }

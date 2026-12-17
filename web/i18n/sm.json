@@ -2476,5 +2476,8 @@
   "billing-method-vietqr": "Totogi VietQR (Vietnama)",
   "billing-method-fps": "Totogi FPS (Hong Kong)",
   "billing-field-bank-bin": "BIN o le faletupe",
-  "billing-field-account": "Numera o le teugatupe"
+  "billing-field-account": "Numera o le teugatupe",
+  "billing-method-spayd": "QR Platba (Seki)",
+  "billing-method-zbp": "Koti QR a faletupe Polani",
+  "billing-field-nip": "Numera lafoga (NIP)"
 }

@@ -2476,5 +2476,8 @@
   "billing-method-vietqr": "Kuriha na VietQR (Viyetinamu)",
   "billing-method-fps": "Kuriha na FPS (Hong Kong)",
   "billing-field-bank-bin": "BIN y'ibanki",
-  "billing-field-account": "Inomero ya konti"
+  "billing-field-account": "Inomero ya konti",
+  "billing-method-spayd": "QR Platba (Cekiya)",
+  "billing-method-zbp": "Kode QR y'ibanki yo muri Polonye",
+  "billing-field-nip": "Inomero y'ikori (NIP)"
 }

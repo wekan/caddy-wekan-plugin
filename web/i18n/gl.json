@@ -2476,5 +2476,8 @@
   "billing-method-vietqr": "Pagamento con VietQR (Vietnam)",
   "billing-method-fps": "Pagamento con FPS (Hong Kong)",
   "billing-field-bank-bin": "BIN do banco",
-  "billing-field-account": "Número de conta"
+  "billing-field-account": "Número de conta",
+  "billing-method-spayd": "QR Platba (Chequia)",
+  "billing-method-zbp": "Código QR bancario polaco",
+  "billing-field-nip": "Número fiscal (NIP)"
 }

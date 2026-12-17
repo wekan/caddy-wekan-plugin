@@ -2476,5 +2476,8 @@
   "billing-method-vietqr": "Pagesë me VietQR (Vietnam)",
   "billing-method-fps": "Pagesë me FPS (Hong Kong)",
   "billing-field-bank-bin": "BIN i bankës",
-  "billing-field-account": "Numri i llogarisë"
+  "billing-field-account": "Numri i llogarisë",
+  "billing-method-spayd": "QR Platba (Çeki)",
+  "billing-method-zbp": "Kod QR bankar polak",
+  "billing-field-nip": "Numër tatimor (NIP)"
 }

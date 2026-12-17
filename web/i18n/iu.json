@@ -2476,5 +2476,8 @@
   "billing-method-vietqr": "VietQR (ᕕᐊᑦᓇᒻ)",
   "billing-method-fps": "FPS (ᕼᐊᖕ ᑰᖕ)",
   "billing-field-bank-bin": "ᑮᓇᐅᔭᓕᕆᕝᕕᐅᑉ BIN",
-  "billing-field-account": "ᐊᑭᓕᐅᑎᓄᑦ ᓈᓴᐅᑎ"
+  "billing-field-account": "ᐊᑭᓕᐅᑎᓄᑦ ᓈᓴᐅᑎ",
+  "billing-method-spayd": "QR Platba (ᓯᐁᒃ)",
+  "billing-method-zbp": "ᐳᓚᓐᑦ ᑮᓇᐅᔭᓕᕆᕝᕕᒃ QR ᓈᓴᐅᑎ",
+  "billing-field-nip": "ᑖᒃᓯᓄᑦ ᓈᓴᐅᑎ (NIP)"
 }

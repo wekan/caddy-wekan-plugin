@@ -2476,5 +2476,8 @@
   "billing-method-vietqr": "Yoɓgol VietQR (Wiyetnam)",
   "billing-method-fps": "Yoɓgol FPS (Hong Kong)",
   "billing-field-bank-bin": "BIN banke",
-  "billing-field-account": "Limoore konte"
+  "billing-field-account": "Limoore konte",
+  "billing-method-spayd": "QR Platba (Cekiya)",
+  "billing-method-zbp": "Kod QR banke Poloñ",
+  "billing-field-nip": "Limoore lempo (NIP)"
 }

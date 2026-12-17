@@ -294,6 +294,38 @@
           label
             | {{t $.L "billing-field-bank-bin"}}
             input(type="text", name="vietqrBIN", maxlength="6", value="{{.VietBIN}}")
+      fieldset
+        legend {{t $.L "billing-method-spayd"}}
+        input(type="hidden", name="spaydEnabledPresent", value="1")
+        label
+          | <input type="checkbox" name="spaydEnabled" value="1" {{if .SpaydEnabled}}checked{{end}}>
+          | {{t $.L "active"}}
+        p
+          label
+            | {{t $.L "billing-field-iban"}}
+            input(type="text", name="spaydIBAN", maxlength="42", value="{{.SpaydIBAN}}")
+        p
+          label
+            | {{t $.L "billing-field-bic"}}
+            input(type="text", name="spaydBIC", maxlength="14", value="{{.SpaydBIC}}")
+      fieldset
+        legend {{t $.L "billing-method-zbp"}}
+        input(type="hidden", name="zbpEnabledPresent", value="1")
+        label
+          | <input type="checkbox" name="zbpEnabled" value="1" {{if .ZbpEnabled}}checked{{end}}>
+          | {{t $.L "active"}}
+        p
+          label
+            | {{t $.L "billing-field-account"}}
+            input(type="text", name="zbpAccount", maxlength="42", value="{{.ZbpAccount}}")
+        p
+          label
+            | {{t $.L "billing-field-name"}}
+            input(type="text", name="zbpName", maxlength="20", value="{{.ZbpName}}")
+        p
+          label
+            | {{t $.L "billing-field-nip"}}
+            input(type="text", name="zbpNIP", maxlength="16", value="{{.ZbpNIP}}")
       each method in .ManualMethods
         fieldset
           legend {{t $.L .Label}}

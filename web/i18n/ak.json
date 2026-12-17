@@ -2476,5 +2476,8 @@
   "billing-method-vietqr": "VietQR sika tua (Vietnam)",
   "billing-method-fps": "FPS sika tua (Hong Kong)",
   "billing-field-bank-bin": "Sikakorabea BIN",
-  "billing-field-account": "Akawnt nɔma"
+  "billing-field-account": "Akawnt nɔma",
+  "billing-method-spayd": "QR Platba (Czech man)",
+  "billing-method-zbp": "Poland sikakorabea QR kood",
+  "billing-field-nip": "Towtua nɔma (NIP)"
 }

@@ -2476,5 +2476,8 @@
   "billing-method-vietqr": "VietQR (Bhiet-Nam)",
   "billing-method-fps": "Pàigheadh FPS (Hong Kong)",
   "billing-field-bank-bin": "BIN a' bhanca",
-  "billing-field-account": "Àireamh a' chunntais"
+  "billing-field-account": "Àireamh a' chunntais",
+  "billing-method-spayd": "QR Platba (an t-Seic)",
+  "billing-method-zbp": "Còd QR banca às a' Phòlainn",
+  "billing-field-nip": "Àireamh cìse (NIP)"
 }

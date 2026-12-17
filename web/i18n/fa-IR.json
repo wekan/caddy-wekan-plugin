@@ -2476,5 +2476,8 @@
   "billing-method-vietqr": "VietQR (ویتنام)",
   "billing-method-fps": "FPS (هنگ کنگ)",
   "billing-field-bank-bin": "BIN بانک",
-  "billing-field-account": "شماره حساب"
+  "billing-field-account": "شماره حساب",
+  "billing-method-spayd": "QR Platba (چک)",
+  "billing-method-zbp": "کد QR بانکی لهستان",
+  "billing-field-nip": "شماره مالیاتی (NIP)"
 }

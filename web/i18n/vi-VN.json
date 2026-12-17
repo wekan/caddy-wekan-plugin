@@ -2476,5 +2476,8 @@
   "billing-method-vietqr": "Thanh toán VietQR (Việt Nam)",
   "billing-method-fps": "Thanh toán FPS (Hồng Kông)",
   "billing-field-bank-bin": "Mã BIN ngân hàng",
-  "billing-field-account": "Số tài khoản"
+  "billing-field-account": "Số tài khoản",
+  "billing-method-spayd": "QR Platba (Séc)",
+  "billing-method-zbp": "Mã QR ngân hàng Ba Lan",
+  "billing-field-nip": "Mã số thuế (NIP)"
 }

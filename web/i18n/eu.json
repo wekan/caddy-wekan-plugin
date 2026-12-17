@@ -2476,5 +2476,8 @@
   "billing-method-vietqr": "VietQR bidezko ordainketa (Vietnam)",
   "billing-method-fps": "FPS bidezko ordainketa (Hong Kong)",
   "billing-field-bank-bin": "Bankuaren BIN",
-  "billing-field-account": "Kontu-zenbakia"
+  "billing-field-account": "Kontu-zenbakia",
+  "billing-method-spayd": "QR Platba (Txekia)",
+  "billing-method-zbp": "Poloniako banku-QR kodea",
+  "billing-field-nip": "Zerga-zenbakia (NIP)"
 }

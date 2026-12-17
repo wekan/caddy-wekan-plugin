@@ -2416,5 +2416,8 @@
   "billing-method-vietqr": "VietQR (ଭିଏତନାମ)",
   "billing-method-fps": "FPS (ହଂକଂ)",
   "billing-field-bank-bin": "ବ୍ୟାଙ୍କ BIN",
-  "billing-field-account": "ଖାତା ସଂଖ୍ୟା"
+  "billing-field-account": "ଖାତା ସଂଖ୍ୟା",
+  "billing-method-spayd": "QR Platba (ଚେକିଆ)",
+  "billing-method-zbp": "ପୋଲିସ ବ୍ୟାଙ୍କ QR କୋଡ",
+  "billing-field-nip": "ଟିକସ ସଂଖ୍ୟା (NIP)"
 }

@@ -2476,5 +2476,8 @@
   "billing-method-vietqr": "VietQR bilen töleg (Wýetnam)",
   "billing-method-fps": "FPS bilen töleg (Gonkong)",
   "billing-field-bank-bin": "Bankyň BIN belgisi",
-  "billing-field-account": "Hasap belgisi"
+  "billing-field-account": "Hasap belgisi",
+  "billing-method-spayd": "QR Platba (Çehiýa)",
+  "billing-method-zbp": "Polşa bank QR kody",
+  "billing-field-nip": "Salgyt belgisi (NIP)"
 }

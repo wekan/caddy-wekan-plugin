@@ -2476,5 +2476,8 @@
   "billing-method-vietqr": "Khokha nge-VietQR (eVietnam)",
   "billing-method-fps": "Khokha nge-FPS (eHong Kong)",
   "billing-field-bank-bin": "I-BIN yebhange",
-  "billing-field-account": "Inombolo ye-akhawunti"
+  "billing-field-account": "Inombolo ye-akhawunti",
+  "billing-method-spayd": "I-QR Platba (eCzechia)",
+  "billing-method-zbp": "Ikhodi ye-QR yebhange lasePoland",
+  "billing-field-nip": "Inombolo yentela (NIP)"
 }

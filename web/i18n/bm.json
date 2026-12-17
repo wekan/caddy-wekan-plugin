@@ -2476,5 +2476,8 @@
   "billing-method-vietqr": "VietQR (Wiyetinamu)",
   "billing-method-fps": "FPS (Hɔnkɔn)",
   "billing-field-bank-bin": "Banki BIN",
-  "billing-field-account": "Jatebɔ nimɔrɔ"
+  "billing-field-account": "Jatebɔ nimɔrɔ",
+  "billing-method-spayd": "QR Platba (Seki)",
+  "billing-method-zbp": "Poloɲi banki QR kode",
+  "billing-field-nip": "Nisɔngɔ nimɔrɔ (NIP)"
 }

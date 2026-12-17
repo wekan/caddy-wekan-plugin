@@ -2476,5 +2476,8 @@
   "billing-method-vietqr": "Hlawula nge-VietQR (eVietnam)",
   "billing-method-fps": "Hlawula nge-FPS (eHong Kong)",
   "billing-field-bank-bin": "I-BIN yebhanki",
-  "billing-field-account": "Inombolo ye-akhawunti"
+  "billing-field-account": "Inombolo ye-akhawunti",
+  "billing-method-spayd": "I-QR Platba (eCzechia)",
+  "billing-method-zbp": "Ikhowudi ye-QR yebhanki yasePoland",
+  "billing-field-nip": "Inombolo yerhafu (NIP)"
 }

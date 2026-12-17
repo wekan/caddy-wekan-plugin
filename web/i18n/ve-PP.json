@@ -2476,5 +2476,8 @@
   "billing-method-vietqr": "Maks VietQR:al (Vjetnam)",
   "billing-method-fps": "Maks FPS:al (Gonkong)",
   "billing-field-bank-bin": "Pankan BIN",
-  "billing-field-account": "Tilin nomer"
+  "billing-field-account": "Tilin nomer",
+  "billing-method-spayd": "QR Platba (Čehii)",
+  "billing-method-zbp": "Pol'šan pankan QR-kod",
+  "billing-field-nip": "Verononomer (NIP)"
 }

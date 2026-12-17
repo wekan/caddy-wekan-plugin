@@ -2476,5 +2476,8 @@
   "billing-method-vietqr": "VietQR (Viêt Nam)",
   "billing-method-fps": "FPS (Hongkong)",
   "billing-field-bank-bin": "BIN ar bank",
-  "billing-field-account": "Niverenn ar gont"
+  "billing-field-account": "Niverenn ar gont",
+  "billing-method-spayd": "QR Platba (Tchekia)",
+  "billing-method-zbp": "Kod QR bank Polonia",
+  "billing-field-nip": "Niverenn dell (NIP)"
 }

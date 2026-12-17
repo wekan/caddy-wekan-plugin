@@ -2476,5 +2476,8 @@
   "billing-method-vietqr": "Tyli VietQR (Vietnam)",
   "billing-method-fps": "Tyli FPS (Hong Kong)",
   "billing-field-bank-bin": "BIN an arghantti",
-  "billing-field-account": "Niver akont"
+  "billing-field-account": "Niver akont",
+  "billing-method-spayd": "QR Platba (Pow Chek)",
+  "billing-method-zbp": "Kod QR arghantti Polonek",
+  "billing-field-nip": "Niver toll (NIP)"
 }

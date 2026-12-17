@@ -2476,5 +2476,8 @@
   "billing-method-vietqr": "Sanwó pẹ̀lú VietQR (Fẹ̀tínáàmù)",
   "billing-method-fps": "Sanwó pẹ̀lú FPS (Họ́ng Kọng)",
   "billing-field-bank-bin": "BIN ilé ìfowópamọ́",
-  "billing-field-account": "Nọmba àkáǹtì"
+  "billing-field-account": "Nọmba àkáǹtì",
+  "billing-method-spayd": "QR Platba (Ṣẹ́ẹ́kì)",
+  "billing-method-zbp": "Kóòdù QR ilé ìfowópamọ́ Pólándì",
+  "billing-field-nip": "Nọmba owó-orí (NIP)"
 }

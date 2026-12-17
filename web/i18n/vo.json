@@ -2476,5 +2476,8 @@
   "billing-method-vietqr": "Pelön me VietQR (Vietnamän)",
   "billing-method-fps": "Pelön me FPS (Hongkong)",
   "billing-field-bank-bin": "BIN banas",
-  "billing-field-account": "Kalanum"
+  "billing-field-account": "Kalanum",
+  "billing-method-spayd": "QR Platba (Tsyegän)",
+  "billing-method-zbp": "Kod QR banas Polänik",
+  "billing-field-nip": "Tripanum (NIP)"
 }

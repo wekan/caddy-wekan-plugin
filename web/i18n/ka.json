@@ -2476,5 +2476,8 @@
   "billing-method-vietqr": "VietQR (ვიეტნამი)",
   "billing-method-fps": "FPS (ჰონკონგი)",
   "billing-field-bank-bin": "ბანკის BIN",
-  "billing-field-account": "ანგარიშის ნომერი"
+  "billing-field-account": "ანგარიშის ნომერი",
+  "billing-method-spayd": "QR Platba (ჩეხეთი)",
+  "billing-method-zbp": "პოლონური საბანკო QR კოდი",
+  "billing-field-nip": "საგადასახადო ნომერი (NIP)"
 }

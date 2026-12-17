@@ -2476,5 +2476,8 @@
   "billing-method-vietqr": "VietQR ile ödeme (Vietnam)",
   "billing-method-fps": "FPS ile ödeme (Hong Kong)",
   "billing-field-bank-bin": "Banka BIN numarası",
-  "billing-field-account": "Hesap numarası"
+  "billing-field-account": "Hesap numarası",
+  "billing-method-spayd": "QR Platba (Çekya)",
+  "billing-method-zbp": "Polonya banka QR kodu",
+  "billing-field-nip": "Vergi numarası (NIP)"
 }

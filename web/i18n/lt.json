@@ -2476,5 +2476,8 @@
   "billing-method-vietqr": "VietQR (Vietnamas)",
   "billing-method-fps": "FPS (Honkongas)",
   "billing-field-bank-bin": "Banko BIN",
-  "billing-field-account": "Sąskaitos numeris"
+  "billing-field-account": "Sąskaitos numeris",
+  "billing-method-spayd": "QR Platba (Čekija)",
+  "billing-method-zbp": "Lenkijos banko QR kodas",
+  "billing-field-nip": "Mokesčių mokėtojo numeris (NIP)"
 }

@@ -2476,5 +2476,8 @@
   "billing-method-vietqr": "VietQR (Víetnam)",
   "billing-method-fps": "FPS-greiðsla (Hong Kong)",
   "billing-field-bank-bin": "BIN banka",
-  "billing-field-account": "Reikningsnúmer"
+  "billing-field-account": "Reikningsnúmer",
+  "billing-method-spayd": "QR Platba (Tékkland)",
+  "billing-method-zbp": "Pólskur QR-kóði banka",
+  "billing-field-nip": "Skattnúmer (NIP)"
 }

@@ -2476,5 +2476,8 @@
   "billing-method-vietqr": "VietQR سے ادائیگی (ویتنام)",
   "billing-method-fps": "FPS سے ادائیگی (ہانگ کانگ)",
   "billing-field-bank-bin": "بینک BIN",
-  "billing-field-account": "اکاؤنٹ نمبر"
+  "billing-field-account": "اکاؤنٹ نمبر",
+  "billing-method-spayd": "QR Platba (چیکیا)",
+  "billing-method-zbp": "پولینڈ کا بینک QR کوڈ",
+  "billing-field-nip": "ٹیکس نمبر (NIP)"
 }

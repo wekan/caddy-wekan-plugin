@@ -2476,5 +2476,8 @@
   "billing-method-vietqr": "VietQR (Vietnamia)",
   "billing-method-fps": "FPS (Hongcongum)",
   "billing-field-bank-bin": "BIN argentariae",
-  "billing-field-account": "Numerus rationis"
+  "billing-field-account": "Numerus rationis",
+  "billing-method-spayd": "QR Platba (Cechia)",
+  "billing-method-zbp": "Codex QR argentariae Polonicae",
+  "billing-field-nip": "Numerus vectigalis (NIP)"
 }

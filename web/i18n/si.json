@@ -2476,5 +2476,8 @@
   "billing-method-vietqr": "VietQR (වියට්නාමය)",
   "billing-method-fps": "FPS (හොංකොං)",
   "billing-field-bank-bin": "බැංකු BIN",
-  "billing-field-account": "ගිණුම් අංකය"
+  "billing-field-account": "ගිණුම් අංකය",
+  "billing-method-spayd": "QR Platba (චෙකියාව)",
+  "billing-method-zbp": "පෝලන්ත බැංකු QR කේතය",
+  "billing-field-nip": "බදු අංකය (NIP)"
 }

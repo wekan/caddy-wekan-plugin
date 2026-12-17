@@ -2476,5 +2476,8 @@
   "billing-method-vietqr": "VietQR qullqi (Vietnam)",
   "billing-method-fps": "FPS qullqi (Hong Kong)",
   "billing-field-bank-bin": "Banco BIN",
-  "billing-field-account": "Cuenta jakhu"
+  "billing-field-account": "Cuenta jakhu",
+  "billing-method-spayd": "QR Platba (Chequia)",
+  "billing-method-zbp": "Polonia banco QR chimpu",
+  "billing-field-nip": "Impuesto jakhu (NIP)"
 }

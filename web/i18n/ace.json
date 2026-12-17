@@ -2476,5 +2476,8 @@
   "billing-method-vietqr": "VietQR (Nanggroe Vietnam)",
   "billing-method-fps": "FPS (Nanggroe Hong Kong)",
   "billing-field-bank-bin": "BIN bank",
-  "billing-field-account": "Nomor rekening"
+  "billing-field-account": "Nomor rekening",
+  "billing-method-spayd": "QR Platba (Ceko)",
+  "billing-method-zbp": "Kode QR bank Polandia",
+  "billing-field-nip": "Nomor pajak (NIP)"
 }

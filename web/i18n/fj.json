@@ -2476,5 +2476,8 @@
   "billing-method-vietqr": "Saumi ena VietQR (Vietinami)",
   "billing-method-fps": "Saumi ena FPS (Hong Kong)",
   "billing-field-bank-bin": "BIN ni baqe",
-  "billing-field-account": "Naba ni akaude"
+  "billing-field-account": "Naba ni akaude",
+  "billing-method-spayd": "QR Platba (Seki)",
+  "billing-method-zbp": "Kodi QR ni baqe mai Poladi",
+  "billing-field-nip": "Naba ni vakacavacava (NIP)"
 }

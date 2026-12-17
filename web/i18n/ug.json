@@ -2476,5 +2476,8 @@
   "billing-method-vietqr": "VietQR بىلەن تۆلەش (ۋېيتنام)",
   "billing-method-fps": "FPS بىلەن تۆلەش (شياڭگاڭ)",
   "billing-field-bank-bin": "بانكا BIN",
-  "billing-field-account": "ھېسابات نومۇرى"
+  "billing-field-account": "ھېسابات نومۇرى",
+  "billing-method-spayd": "QR Platba (چېخ)",
+  "billing-method-zbp": "پولشا بانكا QR كودى",
+  "billing-field-nip": "باج نومۇرى (NIP)"
 }

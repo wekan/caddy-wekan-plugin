@@ -2476,5 +2476,8 @@
   "billing-method-vietqr": "VietQR pagay (Vietnam)",
   "billing-method-fps": "FPS pagay (Hong Kong)",
   "billing-field-bank-bin": "Banku BIN",
-  "billing-field-account": "Cuenta yupay"
+  "billing-field-account": "Cuenta yupay",
+  "billing-method-spayd": "QR Platba (Chekiya)",
+  "billing-method-zbp": "Polonia banku QR siq'i",
+  "billing-field-nip": "Tributo yupay (NIP)"
 }

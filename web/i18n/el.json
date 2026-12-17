@@ -2476,5 +2476,8 @@
   "billing-method-vietqr": "VietQR (Βιετνάμ)",
   "billing-method-fps": "FPS (Χονγκ Κονγκ)",
   "billing-field-bank-bin": "BIN τράπεζας",
-  "billing-field-account": "Αριθμός λογαριασμού"
+  "billing-field-account": "Αριθμός λογαριασμού",
+  "billing-method-spayd": "QR Platba (Τσεχία)",
+  "billing-method-zbp": "Πολωνικός τραπεζικός κωδικός QR",
+  "billing-field-nip": "Αριθμός φορολογικού μητρώου (NIP)"
 }

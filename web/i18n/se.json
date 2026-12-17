@@ -2476,5 +2476,8 @@
   "billing-method-vietqr": "VietQR-máksu (Vietnam)",
   "billing-method-fps": "FPS-máksu (Hongkong)",
   "billing-field-bank-bin": "Báŋkku BIN",
-  "billing-field-account": "Kontonummir"
+  "billing-field-account": "Kontonummir",
+  "billing-method-spayd": "QR Platba (Čeahkka)",
+  "billing-method-zbp": "Polska báŋkku QR-kodá",
+  "billing-field-nip": "Vearronummir (NIP)"
 }

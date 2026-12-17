@@ -2476,5 +2476,8 @@
   "billing-method-vietqr": "VietQR (tefo ya Vietnam)",
   "billing-method-fps": "FPS (tefo ya Hong Kong)",
   "billing-field-bank-bin": "BIN ya panka",
-  "billing-field-account": "Nomoro ya akhaonto"
+  "billing-field-account": "Nomoro ya akhaonto",
+  "billing-method-spayd": "QR Platba (tefo ya Czechia)",
+  "billing-method-zbp": "Khoutu ya QR ya panka ya Poland",
+  "billing-field-nip": "Nomoro ya motšhelo (NIP)"
 }

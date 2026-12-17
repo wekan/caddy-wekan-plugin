@@ -2476,5 +2476,8 @@
   "billing-method-vietqr": "Uku VietQR (Wiekanama)",
   "billing-method-fps": "Uku FPS (Hong Kong)",
   "billing-field-bank-bin": "BIN panakō",
-  "billing-field-account": "Helu waihona"
+  "billing-field-account": "Helu waihona",
+  "billing-method-spayd": "QR Platba (Kekia)",
+  "billing-method-zbp": "Helu QR panakō Polani",
+  "billing-field-nip": "Helu ʻauhau (NIP)"
 }

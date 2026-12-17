@@ -2476,5 +2476,8 @@
   "billing-method-vietqr": "VietQR (tlaxtlahuilli Vietnam)",
   "billing-method-fps": "FPS (tlaxtlahuilli Hong Kong)",
   "billing-field-bank-bin": "BIN tomincalli",
-  "billing-field-account": "Itlapohual cuenta"
+  "billing-field-account": "Itlapohual cuenta",
+  "billing-method-spayd": "QR Platba (Chequia)",
+  "billing-method-zbp": "QR tomincalli Polonia",
+  "billing-field-nip": "Tlapohualli tlacalaquilli (NIP)"
 }

@@ -2476,5 +2476,8 @@
   "billing-method-vietqr": "Malipo ya VietQR (Vietnamu)",
   "billing-method-fps": "Malipo ya FPS (Hong Kong)",
   "billing-field-bank-bin": "BIN ya benki",
-  "billing-field-account": "Nambari ya akaunti"
+  "billing-field-account": "Nambari ya akaunti",
+  "billing-method-spayd": "QR Platba (Ucheki)",
+  "billing-method-zbp": "Msimbo wa QR wa benki ya Polandi",
+  "billing-field-nip": "Nambari ya kodi (NIP)"
 }

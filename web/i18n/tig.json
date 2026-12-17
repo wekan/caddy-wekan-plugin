@@ -2476,5 +2476,8 @@
   "billing-method-vietqr": "ክፍሊት ብ VietQR (ቬትናም)",
   "billing-method-fps": "ክፍሊት ብ FPS (ሆንግ ኮንግ)",
   "billing-field-bank-bin": "BIN ባንክ",
-  "billing-field-account": "ቁጽር ሕሳብ"
+  "billing-field-account": "ቁጽር ሕሳብ",
+  "billing-method-spayd": "QR Platba (ቸክ)",
+  "billing-method-zbp": "QR ኮድ ባንክ ፖላንድ",
+  "billing-field-nip": "ቁጽር ግብር (NIP)"
 }

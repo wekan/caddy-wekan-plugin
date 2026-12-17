@@ -2476,5 +2476,8 @@
   "billing-method-vietqr": "Fey ak VietQR (Wiyetnaam)",
   "billing-method-fps": "Fey ak FPS (Hong Kong)",
   "billing-field-bank-bin": "BIN bu bànk bi",
-  "billing-field-account": "Nimerou kontu"
+  "billing-field-account": "Nimerou kontu",
+  "billing-method-spayd": "QR Platba (Cek)",
+  "billing-method-zbp": "Kodu QR bu bànk bu Polon",
+  "billing-field-nip": "Nimerou galam (NIP)"
 }

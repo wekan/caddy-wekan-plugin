@@ -2476,5 +2476,8 @@
   "billing-method-vietqr": "VietQR بیلن تۉلاو (ویېتنام)",
   "billing-method-fps": "FPS بیلن تۉلاو (گانکانگ)",
   "billing-field-bank-bin": "بانک BIN رقمی",
-  "billing-field-account": "حساب رقمی"
+  "billing-field-account": "حساب رقمی",
+  "billing-method-spayd": "QR Platba (چېخیه)",
+  "billing-method-zbp": "پالشه بانک QR-کادی",
+  "billing-field-nip": "سالیق رقمی (NIP)"
 }

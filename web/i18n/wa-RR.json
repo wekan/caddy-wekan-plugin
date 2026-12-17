@@ -2476,5 +2476,8 @@
   "billing-method-vietqr": "Pagbayad ha VietQR (Vietnam)",
   "billing-method-fps": "Pagbayad ha FPS (Hong Kong)",
   "billing-field-bank-bin": "BIN han bangko",
-  "billing-field-account": "Numero han account"
+  "billing-field-account": "Numero han account",
+  "billing-method-spayd": "QR Platba (Tsekya)",
+  "billing-method-zbp": "QR code han bangko ha Polonya",
+  "billing-field-nip": "Numero han buhis (NIP)"
 }

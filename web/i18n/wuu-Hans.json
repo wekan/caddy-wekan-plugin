@@ -2476,5 +2476,8 @@
   "billing-method-vietqr": "VietQR（越南）",
   "billing-method-fps": "FPS 转数快（香港）",
   "billing-field-bank-bin": "银行 BIN",
-  "billing-field-account": "账号"
+  "billing-field-account": "账号",
+  "billing-method-spayd": "QR Platba（捷克）",
+  "billing-method-zbp": "波兰银行二维码",
+  "billing-field-nip": "税号（NIP）"
 }

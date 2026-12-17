@@ -2476,5 +2476,8 @@
   "billing-method-vietqr": "VietQR (Vyetnam)",
   "billing-method-fps": "FPS (Honkonq)",
   "billing-field-bank-bin": "Bank BIN kodu",
-  "billing-field-account": "Hesab nömrəsi"
+  "billing-field-account": "Hesab nömrəsi",
+  "billing-method-spayd": "QR Platba (Çexiya)",
+  "billing-method-zbp": "Polşa bank QR kodu",
+  "billing-field-nip": "Vergi nömrəsi (NIP)"
 }

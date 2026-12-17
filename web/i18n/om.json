@@ -2476,5 +2476,8 @@
   "billing-method-vietqr": "VietQR (Veetinaam)",
   "billing-method-fps": "FPS (Hoong Koong)",
   "billing-field-bank-bin": "BIN baankii",
-  "billing-field-account": "Lakkoofsa herregaa"
+  "billing-field-account": "Lakkoofsa herregaa",
+  "billing-method-spayd": "QR Platba (Cheekiyaa)",
+  "billing-method-zbp": "Koodii QR baankii Poolaand",
+  "billing-field-nip": "Lakkoofsa gibiraa (NIP)"
 }

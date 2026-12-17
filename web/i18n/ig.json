@@ -2476,5 +2476,8 @@
   "billing-method-vietqr": "Ịkwụ ụgwọ VietQR (Vietnam)",
   "billing-method-fps": "Ịkwụ ụgwọ FPS (Hong Kong)",
   "billing-field-bank-bin": "BIN ụlọ akụ",
-  "billing-field-account": "Nọmba akaụntụ"
+  "billing-field-account": "Nọmba akaụntụ",
+  "billing-method-spayd": "QR Platba (Chekia)",
+  "billing-method-zbp": "Koodu QR ụlọ akụ Poland",
+  "billing-field-nip": "Nọmba ụtụ isi (NIP)"
 }

@@ -2476,5 +2476,8 @@
   "billing-method-vietqr": "VietQR (ವಿಯೆಟ್ನಾಂ)",
   "billing-method-fps": "FPS (ಹಾಂಗ್ ಕಾಂಗ್)",
   "billing-field-bank-bin": "ಬ್ಯಾಂಕ್ BIN",
-  "billing-field-account": "ಖಾತೆ ಸಂಖ್ಯೆ"
+  "billing-field-account": "ಖಾತೆ ಸಂಖ್ಯೆ",
+  "billing-method-spayd": "QR Platba (ಜೆಕಿಯಾ)",
+  "billing-method-zbp": "ಪೋಲಿಷ್ ಬ್ಯಾಂಕ್ QR ಕೋಡ್",
+  "billing-field-nip": "ತೆರಿಗೆ ಸಂಖ್ಯೆ (NIP)"
 }

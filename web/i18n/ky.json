@@ -2476,5 +2476,8 @@
   "billing-method-vietqr": "VietQR (Вьетнам)",
   "billing-method-fps": "FPS (Гонконг)",
   "billing-field-bank-bin": "Банктын BIN",
-  "billing-field-account": "Эсеп номери"
+  "billing-field-account": "Эсеп номери",
+  "billing-method-spayd": "QR Platba (Чехия)",
+  "billing-method-zbp": "Польша банкынын QR коду",
+  "billing-field-nip": "Салык номери (NIP)"
 }

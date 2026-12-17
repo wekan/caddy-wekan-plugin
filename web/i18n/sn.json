@@ -2476,5 +2476,8 @@
   "billing-method-vietqr": "Kubhadhara neVietQR (Vietnam)",
   "billing-method-fps": "Kubhadhara neFPS (Hong Kong)",
   "billing-field-bank-bin": "BIN yebhangi",
-  "billing-field-account": "Nhamba yeakaundi"
+  "billing-field-account": "Nhamba yeakaundi",
+  "billing-method-spayd": "Kubhadhara neQR Platba (Czechia)",
+  "billing-method-zbp": "Kodhi QR yebhangi rePoland",
+  "billing-field-nip": "Nhamba yemutero (NIP)"
 }

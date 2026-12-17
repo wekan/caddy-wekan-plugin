@@ -2392,5 +2392,8 @@
   "billing-method-vietqr": "VietQR（ベトナム）",
   "billing-method-fps": "FPS（ほんこん）",
   "billing-field-bank-bin": "ぎんこう BIN",
-  "billing-field-account": "こうざ ばんごう"
+  "billing-field-account": "こうざ ばんごう",
+  "billing-method-spayd": "QR Platba（チェコ）",
+  "billing-method-zbp": "ポーランドの ぎんこう QR コード",
+  "billing-field-nip": "ぜいきん ばんごう（NIP）"
 }

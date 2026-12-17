@@ -2375,5 +2375,8 @@
   "billing-method-vietqr": "VietQR చెల్లింపు (వియత్నాం)",
   "billing-method-fps": "FPS చెల్లింపు (హాంకాంగ్)",
   "billing-field-bank-bin": "బ్యాంక్ BIN",
-  "billing-field-account": "ఖాతా సంఖ్య"
+  "billing-field-account": "ఖాతా సంఖ్య",
+  "billing-method-spayd": "QR Platba (చెకియా)",
+  "billing-method-zbp": "పోలిష్ బ్యాంక్ QR కోడ్",
+  "billing-field-nip": "పన్ను సంఖ్య (NIP)"
 }

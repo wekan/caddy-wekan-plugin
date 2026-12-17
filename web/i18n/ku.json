@@ -2476,5 +2476,8 @@
   "billing-method-vietqr": "VietQR (Vîetnam)",
   "billing-method-fps": "Dayîna FPS (Hong Kong)",
   "billing-field-bank-bin": "BIN ya bankê",
-  "billing-field-account": "Hejmara hesabê"
+  "billing-field-account": "Hejmara hesabê",
+  "billing-method-spayd": "QR Platba (Çekya)",
+  "billing-method-zbp": "Koda QR ya banka Polonî",
+  "billing-field-nip": "Hejmara bacê (NIP)"
 }

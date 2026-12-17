@@ -2476,5 +2476,8 @@
   "billing-method-vietqr": "VietQR கட்டணம் (வியட்நாம்)",
   "billing-method-fps": "FPS கட்டணம் (ஹாங்காங்)",
   "billing-field-bank-bin": "வங்கி BIN",
-  "billing-field-account": "கணக்கு எண்"
+  "billing-field-account": "கணக்கு எண்",
+  "billing-method-spayd": "QR Platba (செக்கியா)",
+  "billing-method-zbp": "போலந்து வங்கி QR குறியீடு",
+  "billing-field-nip": "வரி எண் (NIP)"
 }

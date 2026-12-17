@@ -2476,5 +2476,8 @@
   "billing-method-vietqr": "Eeckey VietQR (Vietnam)",
   "billing-method-fps": "Eeckey FPS (Hong Kong)",
   "billing-field-bank-bin": "BIN y vank",
-  "billing-field-account": "Earroo choontey"
+  "billing-field-account": "Earroo choontey",
+  "billing-method-spayd": "QR Platba (yn Teck)",
+  "billing-method-zbp": "Cod QR bank Polynnagh",
+  "billing-field-nip": "Earroo keesh (NIP)"
 }

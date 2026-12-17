@@ -2476,5 +2476,8 @@
   "billing-method-vietqr": "VietQR (វៀតណាម)",
   "billing-method-fps": "FPS (ហុងកុង)",
   "billing-field-bank-bin": "BIN ធនាគារ",
-  "billing-field-account": "លេខគណនី"
+  "billing-field-account": "លេខគណនី",
+  "billing-method-spayd": "QR Platba (ឆែក)",
+  "billing-method-zbp": "កូដ QR ធនាគារប៉ូឡូញ",
+  "billing-field-nip": "លេខពន្ធ (NIP)"
 }

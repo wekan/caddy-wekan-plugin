@@ -2477,5 +2477,8 @@
   "billing-method-vietqr": "Оплата через VietQR (В'єтнам)",
   "billing-method-fps": "Оплата через FPS (Гонконг)",
   "billing-field-bank-bin": "BIN банку",
-  "billing-field-account": "Номер рахунку"
+  "billing-field-account": "Номер рахунку",
+  "billing-method-spayd": "QR Platba (Чехія)",
+  "billing-method-zbp": "Польський банківський QR-код",
+  "billing-field-nip": "Податковий номер (NIP)"
 }

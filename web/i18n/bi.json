@@ -2476,5 +2476,8 @@
   "billing-method-vietqr": "VietQR mane (Vietnam)",
   "billing-method-fps": "FPS mane (Hong Kong)",
   "billing-field-bank-bin": "BIN blong bank",
-  "billing-field-account": "Namba blong akaon"
+  "billing-field-account": "Namba blong akaon",
+  "billing-method-spayd": "QR Platba (Jek)",
+  "billing-method-zbp": "QR kod blong bank long Poland",
+  "billing-field-nip": "Namba blong takis (NIP)"
 }

@@ -2476,5 +2476,8 @@
   "billing-method-vietqr": "Totongi ʻaki ʻa e VietQR (Vietinami)",
   "billing-method-fps": "Totongi ʻaki ʻa e FPS (Hongi Kongi)",
   "billing-field-bank-bin": "BIN ʻo e pangikē",
-  "billing-field-account": "Fika ʻakauni"
+  "billing-field-account": "Fika ʻakauni",
+  "billing-method-spayd": "QR Platba (Seki)",
+  "billing-method-zbp": "Kouti QR ʻa e pangikē ʻo Polani",
+  "billing-field-nip": "Fika tukuhau (NIP)"
 }

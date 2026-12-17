@@ -2476,5 +2476,8 @@
   "billing-method-vietqr": "באַצאָלן מיט VietQR (וויעטנאַם)",
   "billing-method-fps": "באַצאָלן מיט FPS (האָנג קאָנג)",
   "billing-field-bank-bin": "באַנק־BIN",
-  "billing-field-account": "קאָנטע־נומער"
+  "billing-field-account": "קאָנטע־נומער",
+  "billing-method-spayd": "QR Platba (טשעכיע)",
+  "billing-method-zbp": "פּויליש באַנק־QR־קאָד",
+  "billing-field-nip": "שטײַער־נומער (NIP)"
 }

@@ -2476,5 +2476,8 @@
   "billing-method-vietqr": "VietQR (فيتنام)",
   "billing-method-fps": "FPS (هونغ كونغ)",
   "billing-field-bank-bin": "رمز BIN للبنك",
-  "billing-field-account": "رقم الحساب"
+  "billing-field-account": "رقم الحساب",
+  "billing-method-spayd": "QR Platba (التشيك)",
+  "billing-method-zbp": "رمز QR البنكي البولندي",
+  "billing-field-nip": "الرقم الضريبي (NIP)"
 }

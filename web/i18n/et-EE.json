@@ -2476,5 +2476,8 @@
   "billing-method-vietqr": "VietQR-makse (Vietnam)",
   "billing-method-fps": "FPS-makse (Hongkong)",
   "billing-field-bank-bin": "Panga BIN",
-  "billing-field-account": "Kontonumber"
+  "billing-field-account": "Kontonumber",
+  "billing-method-spayd": "QR Platba (Tšehhi)",
+  "billing-method-zbp": "Poola panga QR-kood",
+  "billing-field-nip": "Maksunumber (NIP)"
 }

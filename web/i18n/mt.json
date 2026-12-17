@@ -2476,5 +2476,8 @@
   "billing-method-vietqr": "VietQR (il-Vjetnam)",
   "billing-method-fps": "FPS (Ħong Kong)",
   "billing-field-bank-bin": "BIN tal-bank",
-  "billing-field-account": "Numru tal-kont"
+  "billing-field-account": "Numru tal-kont",
+  "billing-method-spayd": "QR Platba (iċ-Ċekja)",
+  "billing-method-zbp": "Kodiċi QR bankarju Pollakk",
+  "billing-field-nip": "Numru tat-taxxa (NIP)"
 }

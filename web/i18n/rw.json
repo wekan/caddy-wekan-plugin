@@ -2476,5 +2476,8 @@
   "billing-method-vietqr": "Kwishyura na VietQR (Viyetinamu)",
   "billing-method-fps": "Kwishyura na FPS (Hong Kong)",
   "billing-field-bank-bin": "BIN ya banki",
-  "billing-field-account": "Nomero ya konti"
+  "billing-field-account": "Nomero ya konti",
+  "billing-method-spayd": "QR Platba (Repubulika ya Ceki)",
+  "billing-method-zbp": "Kode QR ya banki yo muri Polonye",
+  "billing-field-nip": "Nomero y'umusoro (NIP)"
 }

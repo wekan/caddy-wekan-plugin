@@ -2476,5 +2476,8 @@
   "billing-method-vietqr": "Taliad VietQR (Fietnam)",
   "billing-method-fps": "Taliad FPS (Hong Kong)",
   "billing-field-bank-bin": "BIN y banc",
-  "billing-field-account": "Rhif cyfrif"
+  "billing-field-account": "Rhif cyfrif",
+  "billing-method-spayd": "QR Platba (Tsiecia)",
+  "billing-method-zbp": "Cod QR banc Pwylaidd",
+  "billing-field-nip": "Rhif treth (NIP)"
 }

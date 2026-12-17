@@ -2476,5 +2476,8 @@
   "billing-method-vietqr": "Пардохт бо VietQR (Ветнам)",
   "billing-method-fps": "Пардохт бо FPS (Гонконг)",
   "billing-field-bank-bin": "BIN-и бонк",
-  "billing-field-account": "Рақами суратҳисоб"
+  "billing-field-account": "Рақами суратҳисоб",
+  "billing-method-spayd": "QR Platba (Чехия)",
+  "billing-method-zbp": "Рамзи QR-и бонкии Лаҳистон",
+  "billing-field-nip": "Рақами андоз (NIP)"
 }
