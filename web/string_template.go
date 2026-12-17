@@ -1053,9 +1053,16 @@ func compositeLayers(value string, terms []compositeTerm, lo, hi int, lazy bool,
 		width += term.low
 	}
 	if width == 0 {
-		return nil, false
+		// Only required slots can be empty. Beyond one more slot than
+		// input scalars additional required empty slots are redundant.
+		hi = min(hi, lo+size-1)
+		if lo > size {
+			hi -= lo - size
+			lo = size
+		}
+	} else {
+		hi = min(hi, (size-1)/width)
 	}
-	hi = min(hi, (size-1)/width)
 	results := make(map[int]compositeMatch)
 	if hi < lo {
 		return results, true
@@ -1072,9 +1079,11 @@ func compositeLayers(value string, terms []compositeTerm, lo, hi int, lazy bool,
 	}
 	next, current := make([]compositeMatch, size), make([]compositeMatch, size)
 	ends, row, nearest := make([]int, size), make([]int, size), make([]int, size)
+	positive, positiveRow := make([]int, size), make([]int, size)
 	for n := hi; n >= 0; n-- {
 		for i := range ends {
 			ends[i] = -1
+			positive[i] = -1
 			if n < hi && next[i].finish >= 0 {
 				ends[i] = i
 			}
@@ -1101,6 +1110,7 @@ func compositeLayers(value string, terms []compositeTerm, lo, hi int, lazy bool,
 						run = 0
 					}
 					row[i] = -1
+					positiveRow[i] = -1
 					if run < t.low {
 						continue
 					}
@@ -1111,12 +1121,30 @@ func compositeLayers(value string, terms []compositeTerm, lo, hi int, lazy bool,
 					}
 					if j >= low && j <= high {
 						row[i] = ends[j]
+						// Optional iterations must consume. If the preferred
+						// split is empty, try the remaining terms first,
+						// then advance this lazy term to its next viable end.
+						if width == 0 && n >= lo {
+							positiveRow[i] = row[i]
+							if row[i] == i {
+								positiveRow[i] = positive[i]
+								if positive[i] < 0 && t.lazy && high > i {
+									if k := nearest[i+1]; k > i && k <= high {
+										positiveRow[i] = ends[k]
+									}
+								}
+							}
+						}
 					}
 				}
+				positive, positiveRow = positiveRow, positive
 				ends, row = row, ends
 			}
 		}
 		for i, j := range ends {
+			if width == 0 && n >= lo {
+				j = positive[i]
+			}
 			current[i] = compositeMatch{-1, offsets[i], -1}
 			if n >= lo && stops[i] >= 0 && (j < 0 || lazy) {
 				current[i].finish = stops[i]
