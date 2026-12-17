@@ -29,7 +29,9 @@ func (s *Server) ensureWekanIndexes(ctx context.Context) int {
 	// sync-indexes does not extract the partial-filter options from WeKan.
 	resetIndex := wekanIndex{"checklists", bson.D{{Key: "resetInterval", Value: 1}},
 		options.Index().SetPartialFilterExpression(bson.M{"resetInterval": bson.M{"$exists": true}})}
-	indexes := append([]wekanIndex{resetIndex}, wekanIndexes...)
+	recurrenceIndex := wekanIndex{"cards", bson.D{{Key: "recurrenceInterval", Value: 1}},
+		options.Index().SetPartialFilterExpression(bson.M{"recurrenceInterval": bson.M{"$exists": true}})}
+	indexes := append([]wekanIndex{resetIndex, recurrenceIndex}, wekanIndexes...)
 	for _, ix := range indexes {
 		model := mongo.IndexModel{Keys: ix.keys}
 		if ix.opts != nil {

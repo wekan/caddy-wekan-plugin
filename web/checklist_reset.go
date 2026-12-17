@@ -105,6 +105,7 @@ func (s *Server) runChecklistResets(stop <-chan struct{}) {
 		}
 		ctx, cancel := context.WithTimeout(context.Background(), 10*time.Minute)
 		s.scanChecklistResets(ctx, time.Now().UTC())
+		s.scanCardRecurrences(ctx, time.Now().UTC())
 		cancel()
 		select {
 		case <-stop:
