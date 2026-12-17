@@ -606,14 +606,33 @@ func (s *Server) importBoardWith(r *http.Request, u *User, export map[string]any
 		return fail(err)
 	}
 	out = nil
-	for _, cm := range docsOf(export, "comments") {
+	// Resolve replies even when the parent comes later in the export.
+	comments := docsOf(export, "comments")
+	type commentKey struct{ card, id string }
+	commentIDs := map[commentKey]string{}
+	for _, cm := range comments {
+		if id := str(cm, "_id"); id != "" {
+			commentIDs[commentKey{str(cm, "cardId"), id}] = randomID()
+		}
+	}
+	for _, cm := range comments {
 		card, ok := cards[str(cm, "cardId")]
 		if !ok {
 			continue
 		}
 		delete(cm, "openProjectSentCommentId")
 		delete(cm, "jiraCommentDeliveryId")
-		cm["_id"], cm["cardId"], cm["boardId"], cm["userId"] = randomID(), card, boardID, author(str(cm, "userId"))
+		source := str(cm, "cardId")
+		id := commentIDs[commentKey{source, str(cm, "_id")}]
+		if id == "" {
+			id = randomID()
+		}
+		if parent := commentIDs[commentKey{source, str(cm, "parentId")}]; parent != "" && parent != id {
+			cm["parentId"] = parent
+		} else {
+			delete(cm, "parentId")
+		}
+		cm["_id"], cm["cardId"], cm["boardId"], cm["userId"] = id, card, boardID, author(str(cm, "userId"))
 		out = append(out, cm)
 	}
 	if err := insert("card_comments", out); err != nil {
