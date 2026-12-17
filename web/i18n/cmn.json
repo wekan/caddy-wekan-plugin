@@ -2450,5 +2450,6 @@
   "board-templates-swimlane": "看板模板",
   "archive-board-confirm": "您确定要存档此板吗？",
   "duplicate-board": "重复板",
-  "select-none": "全部不选"
+  "select-none": "全部不选",
+  "billing-business-id": "企业编号"
 }

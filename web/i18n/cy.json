@@ -2450,5 +2450,6 @@
   "board-templates-swimlane": "Templedi Bwrdd",
   "archive-board-confirm": "Ydych chi'n siŵr eich bod am archifo'r bwrdd hwn?",
   "duplicate-board": "Bwrdd Dyblyg",
-  "select-none": "Dewis dim"
+  "select-none": "Dewis dim",
+  "billing-business-id": "Rhif cwmni"
 }

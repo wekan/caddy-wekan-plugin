@@ -2450,5 +2450,6 @@
   "board-templates-swimlane": "Dēļu sagataves",
   "archive-board-confirm": "Vai tiešām vēlaties arhivēt šo tāfeli?",
   "duplicate-board": "Dublēt dēli",
-  "select-none": "Neatlasīt neko"
+  "select-none": "Neatlasīt neko",
+  "billing-business-id": "Reģistrācijas numurs"
 }

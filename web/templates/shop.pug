@@ -23,6 +23,8 @@
         if .CheckoutReview
           if .Issuer
             p {{t $.L "billing-issuer"}} {{.Issuer}}
+          if .IssuerBusinessID
+            p {{t $.L "billing-business-id"}} {{.IssuerBusinessID}}
           if .IssuerVATID
             p {{t $.L "billing-vat-id"}} {{.IssuerVATID}}
           if .IssuerAddress

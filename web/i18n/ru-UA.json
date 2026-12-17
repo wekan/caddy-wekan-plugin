@@ -2450,5 +2450,6 @@
   "board-templates-swimlane": "Шаблоны доски",
   "archive-board-confirm": "Вы уверены, что хотите переместить эту доску в архив?",
   "duplicate-board": "Клонировать доску",
-  "select-none": "Снять выделение"
+  "select-none": "Снять выделение",
+  "billing-business-id": "ИНН / рег. номер"
 }

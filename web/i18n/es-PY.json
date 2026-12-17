@@ -2450,5 +2450,6 @@
   "board-templates-swimlane": "Plantilla de tablero",
   "archive-board-confirm": "¿Estás seguro que quieres archivar este tablero?",
   "duplicate-board": "Duplicar tablero",
-  "select-none": "No seleccionar ninguno"
+  "select-none": "No seleccionar ninguno",
+  "billing-business-id": "NIF de la empresa"
 }

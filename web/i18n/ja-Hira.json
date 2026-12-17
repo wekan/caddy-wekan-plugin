@@ -2366,5 +2366,6 @@
   "archive-board-confirm": "このボードをアーカイブしてもよろしいですか?",
   "duplicate-board": "ボードの複製",
   "select-none": "すべて選択解除",
-  "board-view-group-scrum": "スクラム"
+  "board-view-group-scrum": "スクラム",
+  "billing-business-id": "ほうじん ばんごう"
 }

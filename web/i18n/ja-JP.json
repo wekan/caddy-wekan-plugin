@@ -2450,5 +2450,6 @@
   "board-templates-swimlane": "ボードのテンプレート",
   "archive-board-confirm": "このボードをアーカイブしてもよろしいですか?",
   "duplicate-board": "ボードの複製",
-  "select-none": "すべて選択解除"
+  "select-none": "すべて選択解除",
+  "billing-business-id": "法人番号"
 }

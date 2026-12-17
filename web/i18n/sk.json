@@ -2450,5 +2450,6 @@
   "board-templates-swimlane": "Šablóny násteniek",
   "archive-board-confirm": "Naozaj chcete archivovať túto nástenku?",
   "duplicate-board": "Duplikovať nástenku",
-  "select-none": "Nevybrať nič"
+  "select-none": "Nevybrať nič",
+  "billing-business-id": "IČO"
 }

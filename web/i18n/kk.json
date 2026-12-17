@@ -2450,5 +2450,6 @@
   "board-templates-swimlane": "Тақта үлгілері",
   "archive-board-confirm": "Бұл тақтаны шынымен мұрағаттағыңыз келе ме?",
   "duplicate-board": "Тақтаны қайталау",
-  "select-none": "Ешқайсысын таңдамау"
+  "select-none": "Ешқайсысын таңдамау",
+  "billing-business-id": "БСН"
 }

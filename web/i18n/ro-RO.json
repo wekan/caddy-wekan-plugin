@@ -2450,5 +2450,6 @@
   "board-templates-swimlane": "Șabloane de panouri",
   "archive-board-confirm": "Sigur doriți să arhivați acest panou?",
   "duplicate-board": "Duplică panoul",
-  "select-none": "Nu selecta nimic"
+  "select-none": "Nu selecta nimic",
+  "billing-business-id": "Cod de identificare fiscală"
 }

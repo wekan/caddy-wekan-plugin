@@ -2450,5 +2450,6 @@
   "board-templates-swimlane": "看板範本",
   "archive-board-confirm": "您確定要封存此看板嗎？",
   "duplicate-board": "複製看板",
-  "select-none": "取消全選"
+  "select-none": "取消全選",
+  "billing-business-id": "商業登記號碼"
 }

@@ -2390,5 +2390,6 @@
   "archive-board-confirm": "ଆପଣ ନିଶ୍ଚିତ କି ଆପଣ ଏହି ବୋର୍ଡକୁ ସଂଗ୍ରହ କରିବାକୁ ଚାହୁଁଛନ୍ତି?",
   "duplicate-board": "ନକଲ ବୋର୍ଡ",
   "select-none": "କିଛି ଚୟନ କରନ୍ତୁ ନାହିଁ",
-  "board-view-group-scrum": "Scrum"
+  "board-view-group-scrum": "Scrum",
+  "billing-business-id": "ବ୍ୟବସାୟ ପରିଚୟ ସଂଖ୍ୟା"
 }

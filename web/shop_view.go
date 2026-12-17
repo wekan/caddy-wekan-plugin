@@ -209,6 +209,7 @@ func (s *Server) boardShop(w http.ResponseWriter, r *http.Request, b *Board, u *
 		net, vat, total := shopTaxTotals(sum, rate, settings["pricesIncludeVat"] != false)
 		receipt := shopReceipt{Total: shopMoney(total, digits, currency)}
 		receipt.Issuer, _ = shopContactField(strOf(settings["billingIssuerName"]), 200, false)
+		receipt.IssuerBusinessID, _ = shopContactField(strOf(settings["billingIssuerBusinessID"]), 50, false)
 		receipt.IssuerVATID, _ = shopContactField(strOf(settings["billingIssuerVATID"]), 100, false)
 		receipt.IssuerAddress, _ = shopContactField(strOf(settings["billingIssuerAddress"]), 500, true)
 		receipt.Footer, _ = shopContactField(strOf(settings["billingFooter"]), 1000, true)
@@ -242,6 +243,7 @@ func (s *Server) boardShop(w http.ResponseWriter, r *http.Request, b *Board, u *
 				data["CheckoutURL"] = shopLocation(b, "", "") + "&checkout=1"
 				if checkout {
 					data["CheckoutReview"] = true
+					data["IssuerBusinessID"] = receipt.IssuerBusinessID
 					data["Issuer"], data["IssuerVATID"], data["IssuerAddress"] = receipt.Issuer, receipt.IssuerVATID, receipt.IssuerAddress
 					data["Instructions"] = shopManualInstructions(settings, lang, currency)
 					data["Footer"] = receipt.Footer

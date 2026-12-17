@@ -2450,5 +2450,6 @@
   "board-templates-swimlane": "Mẫu Bảng",
   "archive-board-confirm": "Bạn có chắc chắn muốn lưu trữ bảng này không?",
   "duplicate-board": "Bảng trùng lặp",
-  "select-none": "Không chọn bảng nào"
+  "select-none": "Không chọn bảng nào",
+  "billing-business-id": "Mã số doanh nghiệp"
 }

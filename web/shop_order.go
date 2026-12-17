@@ -41,7 +41,7 @@ func shopOrderQuote(board string, lines []shopCartLine, total int64, currency st
 		settings["ordersBoardId"], settings["ordersListId"], settings["termsUrl"],
 		settings["vatPercent"], settings["pricesIncludeVat"], settings["decrementStock"] != false,
 		strOf(settings["stockFieldId"]),
-		settings["billingIssuerName"], settings["billingIssuerVATID"], settings["billingIssuerAddress"], settings["billingFooter"],
+		settings["billingIssuerName"], settings["billingIssuerBusinessID"], settings["billingIssuerVATID"], settings["billingIssuerAddress"], settings["billingFooter"],
 		settings["referenceType"], instructions, strOf(link["url"]), strOf(link["label"]), strOf(paypal["user"]),
 	})
 	return fmt.Sprintf("%x", sha256.Sum256(encoded))
@@ -282,6 +282,7 @@ type shopOrderLine struct {
 
 type shopOrderBilling struct {
 	IssuerName   string             `bson:"issuerName,omitempty"`
+	BusinessID   string             `bson:"businessId,omitempty"`
 	VATID        string             `bson:"vatId,omitempty"`
 	Address      string             `bson:"address,omitempty"`
 	Footer       string             `bson:"footer,omitempty"`
@@ -302,11 +303,11 @@ type shopOrderRecord struct {
 }
 
 type shopReceipt struct {
-	SEPAImage                                                template.URL
-	Total, Reference, Payment, PayPal                        string
-	PaymentLabel, Issuer, IssuerVATID, IssuerAddress, Footer string
-	Net, VAT                                                 string
-	Instructions                                             []shopInstructions
+	SEPAImage                                                                  template.URL
+	Total, Reference, Payment, PayPal                                          string
+	PaymentLabel, Issuer, IssuerBusinessID, IssuerVATID, IssuerAddress, Footer string
+	Net, VAT                                                                   string
+	Instructions                                                               []shopInstructions
 }
 
 func (receipt shopReceipt) writeTotals(out *strings.Builder, lang string) {
@@ -338,10 +339,10 @@ func shopSubmissionDigest(r *http.Request, u *User) string {
 func (s *Server) showShopReceipt(w http.ResponseWriter, r *http.Request, shop *Board, u *User, id string, receipt shopReceipt) {
 	lang := languageOf(r, u).Tag
 	message := strings.ReplaceAll(tr(lang, msg("shop-order-placed")), "__number__", id)
-	if receipt.Footer != "" || receipt.IssuerAddress != "" || receipt.IssuerVATID != "" || receipt.Issuer != "" || receipt.Net != "" || receipt.Payment != "" || receipt.PayPal != "" || receipt.Reference != "" || len(receipt.Instructions) > 0 {
+	if receipt.Footer != "" || receipt.IssuerAddress != "" || receipt.IssuerBusinessID != "" || receipt.IssuerVATID != "" || receipt.Issuer != "" || receipt.Net != "" || receipt.Payment != "" || receipt.PayPal != "" || receipt.Reference != "" || len(receipt.Instructions) > 0 {
 		s.render(w, r, "shop_order", http.StatusCreated, map[string]any{
 			"Title": shop.Title, "User": u, "Total": receipt.Total, "Payment": receipt.Payment, "PaymentLabel": receipt.PaymentLabel, "TaxNet": receipt.Net, "TaxVAT": receipt.VAT,
-			"Issuer": receipt.Issuer, "IssuerVATID": receipt.IssuerVATID, "IssuerAddress": receipt.IssuerAddress, "Footer": receipt.Footer, "Reference": receipt.Reference, "Instructions": receipt.Instructions, "PayPal": receipt.PayPal,
+			"Issuer": receipt.Issuer, "IssuerBusinessID": receipt.IssuerBusinessID, "IssuerVATID": receipt.IssuerVATID, "IssuerAddress": receipt.IssuerAddress, "Footer": receipt.Footer, "Reference": receipt.Reference, "Instructions": receipt.Instructions, "PayPal": receipt.PayPal,
 			"SEPAImage": receipt.SEPAImage, "Message": message, "Shop": shopLocation(shop, "", ""),
 		})
 		return
@@ -462,7 +463,7 @@ func (s *Server) saveShopOrder(w http.ResponseWriter, r *http.Request, shop *Boa
 	}
 	var description strings.Builder
 	for _, entry := range []struct{ label, value string }{
-		{msg("billing-issuer"), receipt.Issuer}, {msg("billing-vat-id"), receipt.IssuerVATID},
+		{msg("billing-issuer"), receipt.Issuer}, {msg("billing-business-id"), receipt.IssuerBusinessID}, {msg("billing-vat-id"), receipt.IssuerVATID},
 		{msg("billing-address"), receipt.IssuerAddress}, {msg("name"), name}, {msg("email"), email}, {msg("billing-phone"), phone},
 		{msg("billing-address"), delivery}, {msg("shop-note"), note},
 	} {
@@ -533,7 +534,7 @@ func (s *Server) saveShopOrder(w http.ResponseWriter, r *http.Request, shop *Boa
 	receipt.Payment, receipt.PaymentLabel = payment, strOf(method["label"])
 	receipt.PayPal, receipt.Instructions = paypal, instructions
 	record.Billing = shopOrderBilling{
-		IssuerName: receipt.Issuer, VATID: receipt.IssuerVATID,
+		IssuerName: receipt.Issuer, BusinessID: receipt.IssuerBusinessID, VATID: receipt.IssuerVATID,
 		Address: receipt.IssuerAddress, Footer: receipt.Footer,
 		Reference: reference, PaymentLink: payment, PayPalLink: paypal, SEPAPayload: sepaPayload, Instructions: instructions,
 	}
@@ -582,6 +583,9 @@ func (s *Server) saveShopOrder(w http.ResponseWriter, r *http.Request, shop *Boa
 		}
 		if receipt.Issuer != "" {
 			fmt.Fprintln(&message, tr(lang, msg("billing-issuer"))+":", receipt.Issuer)
+		}
+		if receipt.IssuerBusinessID != "" {
+			fmt.Fprintln(&message, tr(lang, msg("billing-business-id"))+":", receipt.IssuerBusinessID)
 		}
 		if receipt.IssuerVATID != "" {
 			fmt.Fprintln(&message, tr(lang, msg("billing-vat-id"))+":", receipt.IssuerVATID)

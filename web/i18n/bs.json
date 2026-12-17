@@ -2450,5 +2450,6 @@
   "board-templates-swimlane": "Predlošci tabli",
   "archive-board-confirm": "Jeste li sigurni da želite arhivirati ovu tablu?",
   "duplicate-board": "Dupliciraj tablu",
-  "select-none": "Ne odaberi ništa"
+  "select-none": "Ne odaberi ništa",
+  "billing-business-id": "ID broj"
 }

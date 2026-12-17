@@ -2450,5 +2450,6 @@
   "board-templates-swimlane": "Szablony tabul",
   "archive-board-confirm": "Czy na pewno chcesz zarchiwizować tę tabula?",
   "duplicate-board": "Duplikuj tabula",
-  "select-none": "Nic niy ôbiyrej"
+  "select-none": "Nic niy ôbiyrej",
+  "billing-business-id": "Numer firmy (NIP)"
 }

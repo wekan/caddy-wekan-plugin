@@ -2349,5 +2349,6 @@
   "archive-board-confirm": "మీరు ఖచ్చితంగా ఈ బోర్డ్‌ను ఆర్కైవ్ చేయాలనుకుంటున్నారా?",
   "duplicate-board": "నకిలీ బోర్డు",
   "select-none": "ఏదీ ఎంచుకోవద్దు",
-  "board-view-group-scrum": "Scrum"
+  "board-view-group-scrum": "Scrum",
+  "billing-business-id": "వ్యాపార నమోదు సంఖ్య"
 }

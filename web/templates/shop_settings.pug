@@ -77,6 +77,10 @@
           input(type="text", name="billingIssuerName", maxlength="200", value="{{.Settings.billingIssuerName}}")
       p
         label
+          | {{t $.L "billing-business-id"}}
+          input(type="text", name="billingIssuerBusinessID", maxlength="50", value="{{.Settings.billingIssuerBusinessID}}")
+      p
+        label
           | {{t $.L "billing-vat-id"}}
           input(type="text", name="billingIssuerVATID", maxlength="100", value="{{.Settings.billingIssuerVATID}}")
       p

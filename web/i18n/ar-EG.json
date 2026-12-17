@@ -2450,5 +2450,6 @@
   "board-templates-swimlane": "قوالب اللوحات",
   "archive-board-confirm": "هل أنت متأكد أنك تريد أرشفة هذه اللوحة؟",
   "duplicate-board": "نسخ اللوحة",
-  "select-none": "إلغاء تحديد الكل"
+  "select-none": "إلغاء تحديد الكل",
+  "billing-business-id": "رقم السجل التجاري"
 }

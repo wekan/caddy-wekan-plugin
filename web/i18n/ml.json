@@ -2450,5 +2450,6 @@
   "board-templates-swimlane": "ബോർഡ് ടെംപ്ലേറ്റുകൾ",
   "archive-board-confirm": "ഈ ബോർഡ് ആർക്കൈവ് ചെയ്യണമെന്ന് ഉറപ്പാണോ?",
   "duplicate-board": "ബോർഡിന്റെ തനിപ്പകർപ്പ് സൃഷ്ടിക്കുക",
-  "select-none": "ഒന്നും തിരഞ്ഞെടുക്കരുത്"
+  "select-none": "ഒന്നും തിരഞ്ഞെടുക്കരുത്",
+  "billing-business-id": "ബിസിനസ് ഐഡി"
 }

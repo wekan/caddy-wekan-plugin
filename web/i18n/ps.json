@@ -2450,5 +2450,6 @@
   "board-templates-swimlane": "د تختې کينډۍ",
   "archive-board-confirm": "ډاډه ياست چې دا تخته ارشيف ته لېږل غواړئ؟",
   "duplicate-board": "تخته نقل کړئ",
-  "select-none": "هېڅ مه ټاکئ"
+  "select-none": "هېڅ مه ټاکئ",
+  "billing-business-id": "د سوداګرۍ پېژند شمېره"
 }

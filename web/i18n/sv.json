@@ -2450,5 +2450,6 @@
   "board-templates-swimlane": "Tavelmallar",
   "archive-board-confirm": " Är du säker på att du vill arkivera den här tavlan?",
   "duplicate-board": "Duplicera tavla",
-  "select-none": "Välj ingen"
+  "select-none": "Välj ingen",
+  "billing-business-id": "Organisationsnummer"
 }

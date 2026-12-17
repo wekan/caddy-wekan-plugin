@@ -2450,5 +2450,6 @@
   "board-templates-swimlane": "Bord Templates",
   "archive-board-confirm": "Weet je zeker dat je dit bord wilt archiveren?",
   "duplicate-board": "Dupliceer Bord",
-  "select-none": "Niets selecteren"
+  "select-none": "Niets selecteren",
+  "billing-business-id": "KvK-nummer"
 }

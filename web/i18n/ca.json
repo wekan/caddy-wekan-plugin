@@ -2450,5 +2450,6 @@
   "board-templates-swimlane": "Plantilles de tauler",
   "archive-board-confirm": "Segur que voleu arxivar aquest tauler?",
   "duplicate-board": "Tauler duplicat",
-  "select-none": "No en seleccionis cap"
+  "select-none": "No en seleccionis cap",
+  "billing-business-id": "NIF de l'empresa"
 }

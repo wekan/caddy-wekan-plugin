@@ -2450,5 +2450,6 @@
   "board-templates-swimlane": "Tabulaj ŝablonoj",
   "archive-board-confirm": "Ĉu vi certas, ke vi volas arkivi ĉi tiun tabulon?",
   "duplicate-board": "Duobligi tabulon",
-  "select-none": "Elekti nenion"
+  "select-none": "Elekti nenion",
+  "billing-business-id": "Firma identigilo"
 }

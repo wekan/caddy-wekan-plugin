@@ -2450,5 +2450,6 @@
   "board-templates-swimlane": "बोर्ड टेम्प्लेटहरू",
   "archive-board-confirm": "के तपाईं यो बोर्डलाई अभिलेखमा सार्न निश्चित हुनुहुन्छ?",
   "duplicate-board": "बोर्डको प्रतिलिपि बनाउनुहोस्",
-  "select-none": "कुनै पनि चयन नगर्नुहोस्"
+  "select-none": "कुनै पनि चयन नगर्नुहोस्",
+  "billing-business-id": "व्यवसाय दर्ता नम्बर"
 }

@@ -2450,5 +2450,6 @@
   "board-templates-swimlane": "Teamplaidean Bùird",
   "archive-board-confirm": "A bheil thu cinnteach gu bheil thu airson am bòrd seo a thasgadh?",
   "duplicate-board": "Dùblaich Bòrd",
-  "select-none": "Na tagh gin"
+  "select-none": "Na tagh gin",
+  "billing-business-id": "Àireamh a' ghnìomhachais"
 }

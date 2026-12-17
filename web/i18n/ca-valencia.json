@@ -2366,5 +2366,6 @@
   "archive-board-confirm": "Segur que voleu arxivar aquest tauler?",
   "duplicate-board": "Tauler duplicat",
   "select-none": "No en selecciones cap",
-  "board-view-group-scrum": "Scrum"
+  "board-view-group-scrum": "Scrum",
+  "billing-business-id": "NIF de l'empresa"
 }

@@ -2451,5 +2451,6 @@
   "board-templates-swimlane": "Шаблони дошок",
   "archive-board-confirm": "Ви впевнені, що хочете перенести цю дошку до архіву?",
   "duplicate-board": "Дублювати дошку",
-  "select-none": "Зняти виділення"
+  "select-none": "Зняти виділення",
+  "billing-business-id": "Код ЄДРПОУ"
 }

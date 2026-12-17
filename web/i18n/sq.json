@@ -2450,5 +2450,6 @@
   "board-templates-swimlane": "Shabllonet e tabelave",
   "archive-board-confirm": "Je i sigurt që dëshiron ta zhvendosësh këtë tabelë në arkiv?",
   "duplicate-board": "Dyfisho tabelën",
-  "select-none": "Mos zgjidh asnjë"
+  "select-none": "Mos zgjidh asnjë",
+  "billing-business-id": "NIPT"
 }

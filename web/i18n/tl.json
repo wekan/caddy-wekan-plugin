@@ -2450,5 +2450,6 @@
   "board-templates-swimlane": "pisara templates",
   "archive-board-confirm": "Sigurado ka ba ikaw want sa arkibo ito pisara?",
   "duplicate-board": "Duplicate pisara",
-  "select-none": "Piliin wala"
+  "select-none": "Piliin wala",
+  "billing-business-id": "Numero ng negosyo"
 }

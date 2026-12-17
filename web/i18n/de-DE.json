@@ -2395,5 +2395,6 @@
   "archive-board-confirm": "Wollen Sie das Board wirklich archivieren?",
   "duplicate-board": "Board duplizieren",
   "select-none": "Keine auswählen",
-  "board-view-group-scrum": "Scrum"
+  "board-view-group-scrum": "Scrum",
+  "billing-business-id": "Unternehmens-ID"
 }

@@ -2450,5 +2450,6 @@
   "board-templates-swimlane": "დაფის შაბლონები",
   "archive-board-confirm": "ნამდვილად გსურთ ამ დაფის დაარქივება?",
   "duplicate-board": "დაფის დუბლირება",
-  "select-none": "არცერთი არ აირჩიოთ"
+  "select-none": "არცერთი არ აირჩიოთ",
+  "billing-business-id": "საიდენტიფიკაციო კოდი"
 }

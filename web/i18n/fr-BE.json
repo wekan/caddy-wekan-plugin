@@ -2451,5 +2451,6 @@
   "board-templates-swimlane": "Modèles de tableaux",
   "archive-board-confirm": "Êtes-vous sûr de vouloir archiver ce tableau ?",
   "duplicate-board": "Dupliquer le tableau",
-  "select-none": "Ne rien sélectionner"
+  "select-none": "Ne rien sélectionner",
+  "billing-business-id": "Identifiant d'entreprise"
 }

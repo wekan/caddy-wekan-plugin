@@ -2450,5 +2450,6 @@
   "board-templates-swimlane": "Talvufyrimyndir",
   "archive-board-confirm": "Ert tú vís/ur í, at tú vilt flyta hesa talvuna í goymslu?",
   "duplicate-board": "Tvítak talvu",
-  "select-none": "Vel einki"
+  "select-none": "Vel einki",
+  "billing-business-id": "V-tal"
 }

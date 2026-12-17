@@ -2450,5 +2450,6 @@
   "board-templates-swimlane": "תבניות לוחות",
   "archive-board-confirm": "להעביר את הלוח הזה לארכיון?",
   "duplicate-board": "שכפול לוח",
-  "select-none": "ביטול כל הבחירות"
+  "select-none": "ביטול כל הבחירות",
+  "billing-business-id": "מספר עוסק"
 }

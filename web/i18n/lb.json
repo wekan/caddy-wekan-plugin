@@ -2450,5 +2450,6 @@
   "board-templates-swimlane": "Tafelmodeller",
   "archive-board-confirm": "Wëllt Dir dës Tafel wierklech archivéieren?",
   "duplicate-board": "Tafel duplizéieren",
-  "select-none": "Näischt auswielen"
+  "select-none": "Näischt auswielen",
+  "billing-business-id": "Firmennummer"
 }

@@ -2450,5 +2450,6 @@
   "board-templates-swimlane": "Πρότυπα Πινάκων",
   "archive-board-confirm": "Είστε βέβαιοι ότι θέλετε να αρχειοθετήσετε αυτόν τον πίνακα;",
   "duplicate-board": "Αντιγραφή πίνακα",
-  "select-none": "Καμία επιλογή"
+  "select-none": "Καμία επιλογή",
+  "billing-business-id": "Αριθμός ΓΕΜΗ"
 }

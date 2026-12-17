@@ -2450,5 +2450,6 @@
   "board-templates-swimlane": "董事會模板",
   "archive-board-confirm": "您確定要存檔此板嗎？",
   "duplicate-board": "重複板",
-  "select-none": "全部不選"
+  "select-none": "全部不選",
+  "billing-business-id": "商業登記號碼"
 }

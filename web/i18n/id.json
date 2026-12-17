@@ -2450,5 +2450,6 @@
   "board-templates-swimlane": "Templat Papan",
   "archive-board-confirm": "Anda yakin ingin mengarsipkan papan ini?",
   "duplicate-board": "Duplikat Papan",
-  "select-none": "Jangan pilih apa pun"
+  "select-none": "Jangan pilih apa pun",
+  "billing-business-id": "Nomor induk berusaha"
 }

@@ -2450,5 +2450,6 @@
   "board-templates-swimlane": "Szablony tablic",
   "archive-board-confirm": "Czy na pewno chcesz zarchiwizować tę tablicę?",
   "duplicate-board": "Duplikuj tablicę",
-  "select-none": "Nie wybieraj żadnej"
+  "select-none": "Nie wybieraj żadnej",
+  "billing-business-id": "Identyfikator firmy"
 }

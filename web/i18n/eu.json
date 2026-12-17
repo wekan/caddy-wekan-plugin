@@ -2450,5 +2450,6 @@
   "board-templates-swimlane": "Arbel txantiloiak",
   "archive-board-confirm": "Ziur zaude taula hau artxibatu nahi duzula?",
   "duplicate-board": "Bikoiztu arbela",
-  "select-none": "Ez hautatu bat ere"
+  "select-none": "Ez hautatu bat ere",
+  "billing-business-id": "Enpresaren IFZ"
 }

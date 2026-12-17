@@ -327,7 +327,7 @@ func TestShopBoardView(t *testing.T) {
 	}})
 	update("boards", b.ID, bson.M{"shopSettings.decrementStock": false})
 	update("boards", b.ID, bson.M{
-		"shopSettings.vatPercent": 25, "shopSettings.billingIssuerName": "Shop <issuer>", "shopSettings.billingIssuerVATID": "VAT-FIXTURE",
+		"shopSettings.vatPercent": 25, "shopSettings.billingIssuerName": "Shop <issuer>", "shopSettings.billingIssuerBusinessID": "BIZ-FIXTURE", "shopSettings.billingIssuerVATID": "VAT-FIXTURE",
 		"shopSettings.billingIssuerAddress": "Shop Lane\nSuite <2>",
 		"shopSettings.billingFooter":        "Thank you <buyer>",
 		"shopSettings.paymentMethods": bson.A{
@@ -380,7 +380,7 @@ func TestShopBoardView(t *testing.T) {
 		t.Fatal(err)
 	}
 	if localized.StatusCode != http.StatusOK || !strings.Contains(string(finnish), "Laskuttaja Shop &lt;issuer&gt;") ||
-		!strings.Contains(string(finnish), "ALV-numero VAT-FIXTURE") ||
+		!strings.Contains(string(finnish), "Y-tunnus BIZ-FIXTURE") || !strings.Contains(string(finnish), "ALV-numero VAT-FIXTURE") ||
 		!strings.Contains(string(finnish), `name="quote" value="`+quote[1]+`"`) {
 		t.Fatal("Finnish checkout did not render billing labels with the same quote")
 	}
@@ -491,7 +491,7 @@ func TestShopBoardView(t *testing.T) {
 			})
 			update("boards", b.ID, bson.M{"shopSettings.paymentMethods": withoutSEPA})
 			update("boards", b.ID, bson.M{
-				"shopSettings.billingIssuerName": "Changed issuer", "shopSettings.billingIssuerVATID": "CHANGED-ID",
+				"shopSettings.billingIssuerName": "Changed issuer", "shopSettings.billingIssuerBusinessID": "CHANGED-BIZ", "shopSettings.billingIssuerVATID": "CHANGED-ID",
 				"shopSettings.billingIssuerAddress": "Changed address", "shopSettings.billingFooter": "Changed footer",
 			})
 		} else if qr == "" || qr != originalQR {
@@ -513,7 +513,7 @@ func TestShopBoardView(t *testing.T) {
 		!strings.Contains(messages[0], "DE89370400440532013000") || !strings.Contains(messages[0], "COBADEFF") || !strings.Contains(messages[0], "Invoice follows by email") || !strings.Contains(messages[0], "Pay at pickup") || !strings.Contains(messages[0], "Present your voucher") || !strings.Contains(messages[0], "https://paypal.me/TestSeller/25.00EUR") || !strings.Contains(messages[0], "20.00 EUR") || !strings.Contains(messages[0], " 5.00 EUR") || !strings.Contains(messages[0], "25.00 EUR") || strings.Contains(messages[0], "Delivery Lane") {
 		t.Fatalf("expected one order receipt containing the total, without the address: %d messages", len(messages))
 	}
-	for _, detail := range []string{"Shop <issuer>", "VAT-FIXTURE", "Shop Lane", "Suite <2>", "Thank you <buyer>"} {
+	for _, detail := range []string{"Shop <issuer>", "BIZ-FIXTURE", "VAT-FIXTURE", "Shop Lane", "Suite <2>", "Thank you <buyer>"} {
 		if !strings.Contains(messages[0], detail) {
 			t.Errorf("confirmation email lost invoicer detail %q", detail)
 		}
@@ -546,7 +546,7 @@ func TestShopBoardView(t *testing.T) {
 		t.Fatalf("incorrect saved line or reference: %+v, %q", line, saved.Reference)
 	}
 	wantBilling := shopOrderBilling{
-		IssuerName: "Shop <issuer>", VATID: "VAT-FIXTURE",
+		IssuerName: "Shop <issuer>", BusinessID: "BIZ-FIXTURE", VATID: "VAT-FIXTURE",
 		Address: "Shop Lane\nSuite <2>", Footer: "Thank you <buyer>",
 	}
 	billing := saved.Order.Billing
@@ -563,7 +563,7 @@ func TestShopBoardView(t *testing.T) {
 		billing.Address != wantBilling.Address || billing.Footer != wantBilling.Footer {
 		t.Errorf("saved billing details changed after checkout: %+v", saved.Order.Billing)
 	}
-	for _, text := range []string{"    https://pay.example.test/order?number=", "    https://paypal.me/TestSeller/25.00EUR", "    Invoice follows by email", "    Account fixture", "    DE89370400440532013000", "    COBADEFF", "    Present your voucher", "    Thank you <buyer>", "    Shop Lane\n    Suite <2>", "    VAT-FIXTURE", "    Shop <issuer>", " 20.00 EUR", " 5.00 EUR", " 25.00 EUR", "+358 123", "    1 Delivery Lane\n    Second floor", "    ![literal]"} {
+	for _, text := range []string{"    https://pay.example.test/order?number=", "    https://paypal.me/TestSeller/25.00EUR", "    Invoice follows by email", "    Account fixture", "    DE89370400440532013000", "    COBADEFF", "    Present your voucher", "    Thank you <buyer>", "    Shop Lane\n    Suite <2>", "    BIZ-FIXTURE", "    VAT-FIXTURE", "    Shop <issuer>", " 20.00 EUR", " 5.00 EUR", " 25.00 EUR", "+358 123", "    1 Delivery Lane\n    Second floor", "    ![literal]"} {
 		if !strings.Contains(saved.Description, text) {
 			t.Fatalf("order card lost %q", text)
 		}
@@ -645,6 +645,7 @@ func TestShopSettingsEditor(t *testing.T) {
 		"enabled": {"1"}, "publicDefault": {"1"}, "saleListIds": {b.List},
 		"ordersListId": {orders.List}, "guestCheckout": {"1"}, "decrementStock": {"1"}, "termsUrl": {"https://example.test/terms"}}
 	form.Set("billingIssuerName", "  Shop <issuer>  ")
+	form.Set("billingIssuerBusinessID", " BIZ-FIXTURE ")
 	form.Set("billingIssuerVATID", " VAT-FIXTURE ")
 	form.Set("billingFooter", "Thank you <buyer>")
 	form.Set("billingIssuerAddress", " Shop Lane\r\nSuite <2> ")
@@ -734,7 +735,7 @@ func TestShopSettingsEditor(t *testing.T) {
 	}
 	if settings["guestCheckout"] != true || settings["priceFieldId"] != price || settings["currency"] != "KWD" ||
 		settings["ordersListId"] != orders.List || settings["ordersBoardId"] != orders.ID || settings["decrementStock"] != true ||
-		settings["termsUrl"] != "https://example.test/terms" || settings["billingIssuerName"] != "Shop <issuer>" ||
+		settings["termsUrl"] != "https://example.test/terms" || settings["billingIssuerBusinessID"] != "BIZ-FIXTURE" || settings["billingIssuerName"] != "Shop <issuer>" ||
 		boardViewStateOf(board).defaultView("public") != "board-view-shop" {
 		t.Fatalf("shop settings persistence: %v", board)
 	}

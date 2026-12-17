@@ -2450,5 +2450,6 @@
   "board-templates-swimlane": "বোর্ড টেমপ্লেট",
   "archive-board-confirm": "আপনি কি নিশ্চিত যে এই বোর্ড সংরক্ষণাগারে নিতে চান?",
   "duplicate-board": "বোর্ডের অনুলিপি তৈরি করুন",
-  "select-none": "কোনোটিই নির্বাচন করবেন না"
+  "select-none": "কোনোটিই নির্বাচন করবেন না",
+  "billing-business-id": "ব্যবসা নিবন্ধন নম্বর"
 }

@@ -2450,5 +2450,6 @@
   "board-templates-swimlane": "такта шаблонлары",
   "archive-board-confirm": "Бу тактаны архивларга теләвегезгә ышанасызмы?",
   "duplicate-board": "Тактаның күчермәсен ясау",
-  "select-none": "Берсен дә сайламау"
+  "select-none": "Берсен дә сайламау",
+  "billing-business-id": "Оешманың салым номеры"
 }

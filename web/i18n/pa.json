@@ -2450,5 +2450,6 @@
   "board-templates-swimlane": "ਬੋਰਡ ਟੈਂਪਲੇਟਸ",
   "archive-board-confirm": "ਕੀ ਤੁਸੀਂ ਯਕੀਨੀ ਤੌਰ 'ਤੇ ਇਸ ਬੋਰਡ ਨੂੰ ਆਰਕਾਈਵ ਕਰਨਾ ਚਾਹੁੰਦੇ ਹੋ?",
   "duplicate-board": "ਡੁਪਲੀਕੇਟ ਬੋਰਡ",
-  "select-none": "ਕੁਝ ਨਾ ਚੁਣੋ"
+  "select-none": "ਕੁਝ ਨਾ ਚੁਣੋ",
+  "billing-business-id": "ਕਾਰੋਬਾਰ ਪਛਾਣ ਨੰਬਰ"
 }

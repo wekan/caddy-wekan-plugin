@@ -2390,5 +2390,6 @@
   "archive-board-confirm": "确定要归档此看板吗？",
   "duplicate-board": "复制看板",
   "select-none": "全部不选",
-  "board-view-group-scrum": "Scrum"
+  "board-view-group-scrum": "Scrum",
+  "billing-business-id": "企业编号"
 }

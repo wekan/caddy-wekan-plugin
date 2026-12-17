@@ -2450,5 +2450,6 @@
   "board-templates-swimlane": "बोर्ड का खाका",
   "archive-board-confirm": "क्या आप वाकई इस बोर्ड को संग्रह में ले जाना चाहते हैं?",
   "duplicate-board": "बोर्ड की प्रतिलिपि बनाएँ",
-  "select-none": "कोई भी न चुनें"
+  "select-none": "कोई भी न चुनें",
+  "billing-business-id": "व्यवसाय आईडी"
 }

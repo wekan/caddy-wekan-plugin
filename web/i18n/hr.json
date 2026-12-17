@@ -2450,5 +2450,6 @@
   "board-templates-swimlane": "Predlošci ploča",
   "archive-board-confirm": "Jeste li sigurni da želite arhivirati ovu ploču?",
   "duplicate-board": "Udvostruči ploču",
-  "select-none": "Ne odaberi ništa"
+  "select-none": "Ne odaberi ništa",
+  "billing-business-id": "OIB tvrtke"
 }

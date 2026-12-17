@@ -2450,5 +2450,6 @@
   "board-templates-swimlane": "පුවරු සැකිලි",
   "archive-board-confirm": "මෙම පුවරුව සංරක්ෂිතයට යැවීමට ඔබට විශ්වාසද?",
   "duplicate-board": "පුවරුව අනුපිටපත් කරන්න",
-  "select-none": "කිසිවක් තෝරන්න එපා"
+  "select-none": "කිසිවක් තෝරන්න එපා",
+  "billing-business-id": "ව්‍යාපාර ලියාපදිංචි අංකය"
 }

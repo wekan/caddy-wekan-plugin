@@ -2450,5 +2450,6 @@
   "board-templates-swimlane": "قالب‌های برد",
   "archive-board-confirm": "آیا مطمئن هستید که می‌خواهید این برد را آرشیو کنید؟",
   "duplicate-board": "برد تکراری",
-  "select-none": "هیچ‌کدام را انتخاب نکنید"
+  "select-none": "هیچ‌کدام را انتخاب نکنید",
+  "billing-business-id": "شناسه ملی شرکت"
 }

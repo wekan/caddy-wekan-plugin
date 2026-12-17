@@ -2366,5 +2366,6 @@
   "archive-board-confirm": "Вы ўпэўнены, што хочаце заархіваваць гэтую дошку?",
   "duplicate-board": "Дубліраваць дошку",
   "select-none": "Не выбіраць нічога",
-  "board-view-group-scrum": "Scrum"
+  "board-view-group-scrum": "Scrum",
+  "billing-business-id": "УНП"
 }

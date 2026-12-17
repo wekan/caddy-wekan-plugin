@@ -2450,5 +2450,6 @@
   "board-templates-swimlane": "Шаблони за табли",
   "archive-board-confirm": "Дали сте сигурни дека сакате да ја архивирате оваа табла?",
   "duplicate-board": "Дуплирај го таблото",
-  "select-none": "Не избирај ништо"
+  "select-none": "Не избирај ништо",
+  "billing-business-id": "Матичен број на субјект"
 }

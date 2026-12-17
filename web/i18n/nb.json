@@ -2450,5 +2450,6 @@
   "board-templates-swimlane": "Tavlemaler",
   "archive-board-confirm": "Er du sikker på at du vil arkivere denne tavlen?",
   "duplicate-board": "Dupliser tavle",
-  "select-none": "Velg ingen"
+  "select-none": "Velg ingen",
+  "billing-business-id": "Organisasjonsnummer"
 }

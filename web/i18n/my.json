@@ -2450,5 +2450,6 @@
   "board-templates-swimlane": "ဘုတ် ပုံစံခွက်များ",
   "archive-board-confirm": "ဤဘုတ်ကို မှတ်တမ်းသို့ ရွှေ့ရန် သေချာပါသလား။",
   "duplicate-board": "ဘုတ် ပွားရန်",
-  "select-none": "မည်သည့်အရာမျှ မရွေးရန်"
+  "select-none": "မည်သည့်အရာမျှ မရွေးရန်",
+  "billing-business-id": "လုပ်ငန်းမှတ်ပုံတင်အမှတ်"
 }

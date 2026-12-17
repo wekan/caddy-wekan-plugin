@@ -2458,5 +2458,6 @@
   "board-templates-swimlane": "Board Templates",
   "archive-board-confirm": "Are you sure you want to archive this board?",
   "duplicate-board": "Duplicate Board",
-  "select-none": "Select none"
+  "select-none": "Select none",
+  "billing-business-id": "Business ID"
 }

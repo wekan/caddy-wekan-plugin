@@ -2450,5 +2450,6 @@
   "board-templates-swimlane": "የሰሌዳ አብነቶች",
   "archive-board-confirm": "ይህን ሰሌዳ ወደ ማህደር ማንቀሳቀስ እርግጠኛ ነዎት?",
   "duplicate-board": "ሰሌዳን አባዛ",
-  "select-none": "ምንም አትምረጥ"
+  "select-none": "ምንም አትምረጥ",
+  "billing-business-id": "የንግድ መለያ ቁጥር"
 }

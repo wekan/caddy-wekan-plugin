@@ -2450,5 +2450,6 @@
   "board-templates-swimlane": "قاڵبەکانی تەختە",
   "archive-board-confirm": "دڵنیایت لە ئەرشیفکردنی ئەم تەختەیە؟",
   "duplicate-board": "تەختە دووبارە بکەوە",
-  "select-none": "هیچیان هەڵمەبژێرە"
+  "select-none": "هیچیان هەڵمەبژێرە",
+  "billing-business-id": "ناسنامەی کۆمپانیا"
 }

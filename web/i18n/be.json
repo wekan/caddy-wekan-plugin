@@ -2450,5 +2450,6 @@
   "board-templates-swimlane": "Шаблоны дошак",
   "archive-board-confirm": "Вы ўпэўнены, што хочаце заархіваваць гэтую дошку?",
   "duplicate-board": "Дубліраваць дошку",
-  "select-none": "Не выбіраць нічога"
+  "select-none": "Не выбіраць нічога",
+  "billing-business-id": "УНП"
 }

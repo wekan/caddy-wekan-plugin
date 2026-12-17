@@ -2450,5 +2450,6 @@
   "board-templates-swimlane": "Teimpléid Cláir",
   "archive-board-confirm": "An bhfuil tú cinnte gur mhaith leat an clár seo a chur sa chartlann?",
   "duplicate-board": "Dúblaigh an Clár",
-  "select-none": "Ná roghnaigh aon cheann"
+  "select-none": "Ná roghnaigh aon cheann",
+  "billing-business-id": "Uimhir chláraithe an ghnó"
 }

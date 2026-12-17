@@ -2450,5 +2450,6 @@
   "board-templates-swimlane": "Modelos de taboleiro",
   "archive-board-confirm": "Seguro que queres arquivar este taboleiro?",
   "duplicate-board": "Duplicar taboleiro",
-  "select-none": "Non seleccionar ningún"
+  "select-none": "Non seleccionar ningún",
+  "billing-business-id": "NIF da empresa"
 }
