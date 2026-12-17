@@ -232,6 +232,26 @@ func TestRepositoryGoogleTasks(t *testing.T) {
 	}
 }
 
+func TestRepositoryGoogleKeep(t *testing.T) {
+	old := http.DefaultTransport
+	defer func() { http.DefaultTransport = old }()
+	calls := 0
+	http.DefaultTransport = repositoryTransport(func(r *http.Request) (*http.Response, error) {
+		calls++
+		if r.URL.String() != "https://keep.googleapis.com/v1/notes?pageSize=100&pageToken=a%26b%3D2" || r.Header.Get("Authorization") != "Bearer synthetic" {
+			t.Fatal(r.URL)
+		}
+		return &http.Response{StatusCode: 200, Body: io.NopCloser(strings.NewReader(`{"notes":[]}`))}, nil
+	})
+	read := func(project string, page int) error {
+		_, err := fetchRepositoryPage(context.Background(), "googlekeep", "https://keep.googleapis.com", project, "", page, "synthetic", "a&b=2")
+		return err
+	}
+	if read("all", 1) != nil || read("other", 1) == nil || read("all", 2) == nil || calls != 1 {
+		t.Fatal("unexpected Keep scope")
+	}
+}
+
 func TestRepositoryAsana(t *testing.T) {
 	old := http.DefaultTransport
 	defer func() { http.DefaultTransport = old }()

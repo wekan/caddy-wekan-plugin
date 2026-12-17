@@ -5897,12 +5897,13 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     summary.hidden = !settings || !settings.type;
     document.querySelector('.js-pop-over .js-list-sync-none').hidden = !summary.hidden;
     var editor = document.querySelector('.js-pop-over .js-github-sync');
-    if (editor && settings && (!settings.type || (['github', 'gitlab', 'gitea', 'forgejo', 'ticktickapi', 'asana', 'todoistapi', 'googletasks', 'mstodo'].includes(settings.type) && (settings.public === 'true' || settings.private === 'true')))) {
+    if (editor && settings && (!settings.type || (['github', 'gitlab', 'gitea', 'forgejo', 'ticktickapi', 'asana', 'todoistapi', 'googletasks', 'mstodo', 'googlekeep'].includes(settings.type) && (settings.public === 'true' || settings.private === 'true')))) {
       editor.hidden = settings.private === 'true';
       editor.dataset.private = settings.private;
       editor.dataset.list = menuList.dataset.list;
       editor.dataset.revision = settings.revision;
       if (settings.type === 'todoistapi') editor.elements.provider.add(new Option('Todoist', settings.type));
+      if (settings.type === 'googlekeep') editor.elements.provider.add(new Option('Google Keep', settings.type));
       if (settings.type === 'mstodo') editor.elements.provider.add(new Option('Microsoft To Do', settings.type));
       if (settings.type === 'googletasks') editor.elements.provider.add(new Option('Google Tasks', settings.type));
       if (settings.type === 'asana') editor.elements.provider.add(new Option('Asana', settings.type));
@@ -5967,7 +5968,7 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
       editor.elements.enabled.checked = settings.enabled !== 'false';
     }
     if (summary.hidden) return;
-    summary.querySelector('.js-list-sync-type').textContent = settings.type === 'mstodo' ? 'Microsoft To Do' : settings.type === 'googletasks' ? 'Google Tasks' : settings.type === 'ticktickapi' ? 'TickTick' : settings.type === 'asana' ? 'Asana' : settings.type === 'todoistapi' ? 'Todoist' : settings.type;
+    summary.querySelector('.js-list-sync-type').textContent = settings.type === 'googlekeep' ? 'Google Keep' : settings.type === 'mstodo' ? 'Microsoft To Do' : settings.type === 'googletasks' ? 'Google Tasks' : settings.type === 'ticktickapi' ? 'TickTick' : settings.type === 'asana' ? 'Asana' : settings.type === 'todoistapi' ? 'Todoist' : settings.type;
     summary.querySelector('.js-list-sync-project-key').textContent = settings.project;
     summary.querySelector('.js-list-sync-enabled').checked = settings.enabled !== 'false';
     var stop = summary.querySelector('.js-list-sync-clear');
@@ -6621,7 +6622,59 @@ window.__meteor_runtime_config__ = window.__meteor_runtime_config__ || {
     throw new Error('Too many Google Tasks pages');
   }
 
+  async function googleKeepNotes(read) {
+    const notes = new Map(), seen = new Set();
+    let cursor = '', count = 0;
+    function object(value) {
+      return value && typeof value === 'object' && !Array.isArray(value);
+    }
+    function flatten(rows, depth, lines) {
+      if (!Array.isArray(rows)) throw new Error('Invalid Keep list');
+      for (const row of rows) {
+        if (typeof row?.text?.text !== 'string') throw new Error('Invalid Keep item');
+        const text = row.text.text.trim();
+        if (text) lines.push({ title: '↳ '.repeat(depth) + text, checked: row.checked === true });
+        if (depth < 8 && row.childListItems !== undefined) flatten(row.childListItems, depth + 1, lines);
+      }
+    }
+    for (let page = 0; page < 200; page++) {
+      const data = await read('', cursor);
+      if (!object(data) || (data.notes !== undefined && !Array.isArray(data.notes))) throw new Error('Invalid Keep page');
+      for (const note of data.notes || []) {
+        if (++count > 20000 || !object(note)) throw new Error('Invalid Keep notes');
+        if (note.trashed === true || note.trashTime) continue;
+        if (typeof note.name !== 'string' || !/^notes\/[a-zA-Z0-9_-]{1,512}$/.test(note.name) || notes.has(note.name)) {
+          throw new Error('Invalid Keep name');
+        }
+        let body = '', fallback = '';
+        if (object(note.body?.list)) {
+          const lines = [];
+          flatten(note.body.list.listItems ?? [], 0, lines);
+          fallback = lines[0]?.title || '';
+          body = lines.map(item => '- [' + (item.checked ? 'x' : ' ') + '] ' +
+            item.title.replace(/\s*\r?\n\s*/g, ' ').replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')).join('\n');
+        } else if (note.body !== undefined) {
+          if (!object(note.body?.text) || typeof (note.body.text.text ?? '') !== 'string') throw new Error('Invalid Keep body');
+          fallback = body = note.body.text.text ?? '';
+        }
+        const first = fallback.trim().split(/\r?\n/, 1)[0].trim();
+        const title = note.title?.trim() || (first.length > 80 ? first.slice(0, 79) + '…' : first) || 'Untitled note';
+        notes.set(note.name, { number: note.name, title, body, state: 'open' });
+      }
+      cursor = data.nextPageToken;
+      if (cursor === undefined || cursor === '') return notes;
+      if (typeof cursor !== 'string' || cursor.length > 4096 || seen.has(cursor)) throw new Error('Invalid Keep cursor');
+      seen.add(cursor);
+    }
+    throw new Error('Too many Keep pages');
+  }
+
   async function publicRepositoryIssues(provider, project, filter, signal, saved) {
+    if (provider === 'googlekeep') {
+      if (!saved || project !== 'all') throw new Error('Invalid Keep source');
+      page = 1;
+      return googleKeepNotes(read);
+    }
     if (provider === 'mstodo') {
       if (!saved) throw new Error('Missing Microsoft To Do credential');
       return microsoftTasks(project, function (kind, cursor) {

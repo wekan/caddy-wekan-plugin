@@ -122,7 +122,7 @@ func (s *Server) methodSetListSyncSource(r *http.Request, u *User, args []json.R
 				case "description":
 					description = true
 				case "startDate", "dueDate", "reminderDate", "dueComplete", "subtasks":
-					if (field == "startDate" && provider == "googletasks") || (field == "subtasks" && !taskHierarchy(provider)) {
+					if provider == "googlekeep" || (field == "startDate" && provider == "googletasks") || (field == "subtasks" && !taskHierarchy(provider)) {
 						return nil, invalid
 					}
 					if !taskProvider(provider) || (field == "reminderDate" && provider != "mstodo") || (field == "dueComplete" && provider != "ticktickapi") {
@@ -252,6 +252,8 @@ func repositoryProvider(r *http.Request) (string, string) {
 
 func publicProvider(name string) (string, string) {
 	switch name {
+	case "googlekeep":
+		return name, "https://keep.googleapis.com"
 	case "mstodo":
 		return name, "https://graph.microsoft.com"
 	case "googletasks":
@@ -289,6 +291,8 @@ func taskHierarchy(provider string) bool {
 	return provider == "asana" || provider == "todoistapi" || provider == "googletasks"
 }
 
+var keepNoteID = regexp.MustCompile(`^notes/[a-zA-Z0-9_-]{1,512}$`)
+var keepProject = regexp.MustCompile(`^(all)$`)
 var msTaskID = regexp.MustCompile(`^([a-zA-Z0-9_-]{1,512}={0,2})$`)
 var googleTaskID = regexp.MustCompile(`^([a-zA-Z0-9_-]{1,128})$`)
 
@@ -306,7 +310,7 @@ var asanaTarget = regexp.MustCompile(`^([0-9]{1,32}(?:/[0-9]{1,32})?)$`)
 var asanaID = regexp.MustCompile(`^[0-9]{1,32}$`)
 
 func taskProvider(provider string) bool {
-	return taskHierarchy(provider) || provider == "ticktickapi" || provider == "mstodo"
+	return taskHierarchy(provider) || provider == "ticktickapi" || provider == "mstodo" || provider == "googlekeep"
 }
 
 var tickTickTarget = regexp.MustCompile(`^([a-zA-Z0-9_-]{1,128}(?:/[a-zA-Z0-9_-]{1,128})?)$`)
@@ -346,6 +350,9 @@ func (s *Server) savePublicRepository(r *http.Request, u *User, b *Board, id, pr
 		}
 		project = strings.TrimSpace(targetProject)
 		pattern = tickTickTarget
+		if provider == "googlekeep" {
+			pattern = keepProject
+		}
 		if provider == "mstodo" || provider == "googletasks" {
 			if project == "all" {
 				return http.StatusBadRequest
@@ -532,7 +539,7 @@ func (s *Server) importGitHubIssue(w http.ResponseWriter, r *http.Request, u *Us
 	revision, number := r.PostFormValue("revision"), r.PostFormValue("number")
 	title, body := strings.TrimSpace(r.PostFormValue("title")), r.PostFormValue("body")
 	discussion := provider == "todoistapi" && todoistID.MatchString(r.PostFormValue("project")) && number == "todoist-project:"+r.PostFormValue("project")
-	if !validID(id) || !validID(lane) || revision == "" || (provider == "mstodo" && !msTaskID.MatchString(number)) || (provider == "ticktickapi" && !tickTickID.MatchString(number)) || (taskHierarchy(provider) && !discussion && !taskID(provider, number)) || (!taskProvider(provider) && !githubIssueNumber.MatchString(number)) ||
+	if !validID(id) || !validID(lane) || revision == "" || (provider == "googlekeep" && !keepNoteID.MatchString(number)) || (provider == "mstodo" && !msTaskID.MatchString(number)) || (provider == "ticktickapi" && !tickTickID.MatchString(number)) || (taskHierarchy(provider) && !discussion && !taskID(provider, number)) || (!taskProvider(provider) && !githubIssueNumber.MatchString(number)) ||
 		title == "" || len(title) > 4096 || len(body) > 262144 || strings.ContainsRune(title+body, 0) {
 		w.WriteHeader(http.StatusBadRequest)
 		return

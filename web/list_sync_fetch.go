@@ -52,7 +52,7 @@ func (s *Server) methodRepositoryIssuePage(r *http.Request, u *User, args []json
 	src := list.Source
 	var issue string
 	if len(args) == 4 {
-		if json.Unmarshal(args[3], &issue) != nil || issue == "" || (src.Type != "mstodo" && !taskHierarchy(src.Type) && (!src.Comments || !githubIssueNumber.MatchString(issue))) {
+		if json.Unmarshal(args[3], &issue) != nil || issue == "" || (src.Type != "googlekeep" && src.Type != "mstodo" && !taskHierarchy(src.Type) && (!src.Comments || !githubIssueNumber.MatchString(issue))) {
 			return nil, denied
 		}
 	}
@@ -99,6 +99,20 @@ func fetchRepositoryPage(ctx context.Context, kind, origin, project, filter stri
 	var path string
 	header, auth := "Authorization", "token "+token
 	switch kind {
+	case "googlekeep":
+		if project != "all" || filter != "" || page != 1 || len(issue) > 4096 {
+			return nil, invalid
+		}
+		path = "/v1/notes?pageSize=100"
+		if issue != "" {
+			path += "&pageToken=" + url.QueryEscape(issue)
+		}
+		body, err := repositoryGet(ctx, origin+path, "Authorization", "Bearer "+token)
+		var response map[string]any
+		if err != nil || len(body) > 4<<20 || json.Unmarshal(body, &response) != nil || response == nil {
+			return nil, invalid
+		}
+		return body, nil
 	case "mstodo":
 		if !msTaskID.MatchString(project) || project == "all" || filter != "" || len(issue) > 4096 {
 			return nil, invalid
