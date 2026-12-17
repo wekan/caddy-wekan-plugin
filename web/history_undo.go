@@ -680,21 +680,16 @@ func (s *Server) applyHistoryRow(ctx context.Context, row map[string]any, direct
 			content = map[string]any{"field": field, "value": ""}
 		}
 	}
-	// Date and spent time clears omit the field from the card and the cleared side of the
-	// History row. Replay that absence for old rows as well as new ones.
+	// A one-sided entry clears nullable values and resets switches and
+	// recurrence to the same defaults used when reading an older card.
 	unsetCardField := false
-	if content == nil && docString(row, "entityType") == "card" && docString(row, "group") == "dates" {
-		var other map[string]any
-		switch {
-		case direction == "undo" && docString(row, "changeType") == "added":
-			other, _ = row["newContent"].(map[string]any)
-		case direction == "redo" && docString(row, "changeType") == "removed":
-			other, _ = row["previousContent"].(map[string]any)
-		}
-		switch field := docString(other, "field"); field {
-		case "receivedAt", "startAt", "dueAt", "endAt", "spentTime":
-			content = map[string]any{"field": field, "value": nil}
-			unsetCardField = true
+	if content == nil && row["entityType"] == "card" &&
+		((direction == "undo" && row["changeType"] == "added" && row["previousContent"] == nil) ||
+			(direction == "redo" && row["changeType"] == "removed" && row["newContent"] == nil)) {
+		field := docString(historyViewContent(row), "field")
+		if value, ok := cardHistoryDefault(field); ok {
+			content = map[string]any{"field": field, "value": value}
+			unsetCardField = value == nil
 		}
 	}
 	if content == nil && docString(row, "entityType") == "list" && docString(row, "group") == "title" {
@@ -818,8 +813,7 @@ func (s *Server) applyHistoryRow(ctx context.Context, row map[string]any, direct
 			}
 		}
 		if coll == "cards" {
-			switch field {
-			case "receivedAt", "startAt", "dueAt", "endAt", "spentTime", "isOvertime", "dueComplete", "showListOnMinicard":
+			if _, supported := cardHistoryDefault(field); supported {
 				if !guardCardHistoryValue(filter, row, direction, field, value) {
 					return false
 				}
@@ -852,17 +846,12 @@ func (s *Server) applyHistoryRow(ctx context.Context, row map[string]any, direct
 				}
 			}
 		}
-		if (field == "resetInterval" && coll == "checklists") || (field == "recurrenceInterval" && coll == "cards") {
+		if field == "resetInterval" && coll == "checklists" {
 			interval, _ := value.(string)
-			if !validChecklistResetInterval(interval) || docString(row, "group") != historyGroupFor(docString(row, "entityType"), field) {
+			if !validChecklistResetInterval(interval) || row["group"] != "checklists" {
 				return false
 			}
-			if coll == "cards" {
-				filter["boardId"] = eq(docString(row, "boardId"))
-				filter["deletedAt"] = nil
-			} else {
-				filter["cardId"] = eq(docString(row, "cardId"))
-			}
+			filter["cardId"] = eq(docString(row, "cardId"))
 			if direction != "restore" {
 				side := "previousContent"
 				if direction == "undo" {
@@ -1362,6 +1351,18 @@ func (s *Server) applyCardPosition(ctx context.Context, u *User, row, content ma
 	return true, nil
 }
 
+func cardHistoryDefault(field string) (any, bool) {
+	switch field {
+	case "receivedAt", "startAt", "dueAt", "endAt", "spentTime":
+		return nil, true
+	case "isOvertime", "dueComplete", "showListOnMinicard":
+		return false, true
+	case "recurrenceInterval":
+		return "none", true
+	}
+	return nil, false
+}
+
 // Keep the comparison in the write so a concurrent edit cannot slip
 // between reading the card and undoing or redoing its change.
 func guardCardHistoryValue(filter bson.M, row map[string]any, direction, field string, target any) bool {
@@ -1373,6 +1374,9 @@ func guardCardHistoryValue(filter bson.M, row map[string]any, direction, field s
 		case "isOvertime", "dueComplete", "showListOnMinicard":
 			_, ok := value.(bool)
 			return ok
+		case "recurrenceInterval":
+			interval, ok := value.(string)
+			return ok && validChecklistResetInterval(interval)
 		case "spentTime":
 			n := historyNumber(value)
 			return value == nil || (n >= 0 && !math.IsInf(n, 0))
@@ -1394,18 +1398,19 @@ func guardCardHistoryValue(filter bson.M, row map[string]any, direction, field s
 		side, empty = "newContent", "removed"
 	}
 	snapshot, _ := row[side].(map[string]any)
-	if row[side] == nil && row["changeType"] == empty {
-		filter[field] = nil
-		return true
-	}
 	expected, ok := historyValue(snapshot)
-	if !ok || snapshot["field"] != field || !valid(expected) {
+	if row[side] == nil && row["changeType"] == empty {
+		expected, ok = cardHistoryDefault(field)
+	} else if snapshot["field"] != field {
+		return false
+	}
+	if !ok || !valid(expected) {
 		return false
 	}
 	if expected == nil {
 		filter[field] = nil
-	} else if expected == false {
-		filter[field] = bson.M{"$in": bson.A{nil, false}}
+	} else if expected == false || expected == "none" {
+		filter[field] = bson.M{"$in": bson.A{nil, expected}}
 	} else {
 		filter[field] = historyLiteral(expected)
 	}
