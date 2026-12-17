@@ -312,6 +312,9 @@ func (s *Server) replayHistoryRow(ctx context.Context, u *User, row map[string]a
 		}
 		return s.applyHistoryRow(ctx, row, direction), nil
 	}
+	if row["entityType"] == "comment" && !commentLifecycleHistoryRow(row) {
+		return s.replayCommentText(ctx, u, row, direction)
+	}
 	field := docString(historyViewContent(row), "field")
 	var setting string
 	switch field {
@@ -762,7 +765,7 @@ func (s *Server) applyHistoryRow(ctx context.Context, row map[string]any, direct
 	if field, ok := content["field"].(string); ok && historyGroupFor(docString(row, "entityType"), field) != "" {
 		value, ok := historyValue(content)
 		coll := historyCollections[docString(row, "entityType")]
-		if !ok || coll == "" {
+		if !ok || coll == "" || coll == "card_comments" {
 			return false
 		}
 		filter := bson.M{"_id": eq(docString(row, "entityId"))}
@@ -1385,6 +1388,52 @@ func (s *Server) requireCommentLifecycleAccess(ctx context.Context, u *User, row
 	}
 	content, _ := row[side].(map[string]any)
 	comment, _ := content["document"].(map[string]any)
+	return s.requireCommentAuthor(ctx, u, row, comment)
+}
+
+func (s *Server) replayCommentText(ctx context.Context, u *User, row map[string]any, direction string) (bool, error) {
+	boardID, cardID := docString(row, "boardId"), docString(row, "cardId")
+	if row["group"] != "comments" || !validID(cardID) {
+		return false, nil
+	}
+	target, source := "newContent", "previousContent"
+	if direction == "undo" {
+		target, source = source, target
+	}
+	content, _ := row[target].(map[string]any)
+	text, ok := content["value"].(string)
+	if content["field"] != "text" || !ok || strings.TrimSpace(text) == "" || strings.ContainsRune(text, 0) {
+		return false, nil
+	}
+	filter := bson.M{"_id": eq(docString(row, "entityId")), "boardId": eq(boardID), "cardId": eq(cardID)}
+	comment := s.findDoc(ctx, "card_comments", filter)
+	if comment == nil {
+		return false, nil
+	}
+	if err := s.requireCommentAuthor(ctx, u, row, comment); err != nil {
+		return false, err
+	}
+	current, ok := comment["text"].(string)
+	if !ok {
+		return false, nil
+	}
+	if direction != "restore" {
+		expected, _ := row[source].(map[string]any)
+		if expected["field"] != "text" || expected["value"] != current {
+			return false, nil
+		}
+	}
+	filter["userId"] = eq(docString(comment, "userId"))
+	filter["text"] = eq(current)
+	result, err := s.db.Collection("card_comments").UpdateOne(ctx, filter, bson.M{"$set": bson.M{"text": text, "modifiedAt": time.Now().UTC()}})
+	if err != nil || result.MatchedCount == 0 {
+		return false, nil
+	}
+	s.hub.publish(boardID, "board-changed")
+	return true, nil
+}
+
+func (s *Server) requireCommentAuthor(ctx context.Context, u *User, row, comment map[string]any) error {
 	if docString(comment, "userId") == u.ID {
 		return nil
 	}

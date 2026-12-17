@@ -71,6 +71,38 @@ process.stdout.write(JSON.stringify(cases.map(c => m.diffFields('card', c.before
 	}
 }
 
+func TestHistoryCommentEditAccess(t *testing.T) {
+	w := newTestWeKan(t)
+	admin := w.seedUser(t, "ann", "pw")
+	author := w.seedUser(t, "bob", "pw")
+	b := newRESTBoard(t, w, login(t, w, "ann"), "Comments")
+	setMember(t, w, b.ID, Member{UserID: author.ID, IsActive: true})
+	ctx := context.Background()
+	id := "comment0000000001"
+	if _, err := w.db.Collection("card_comments").InsertOne(ctx, bson.M{"_id": id, "boardId": b.ID, "cardId": b.Card, "userId": author.ID, "text": "edited"}); err != nil {
+		t.Fatal(err)
+	}
+	row := map[string]any{"entityType": "comment", "entityId": id, "cardId": b.Card, "boardId": b.ID, "group": "comments", "changeType": "edited",
+		"previousContent": map[string]any{"field": "text", "value": "before"}, "newContent": map[string]any{"field": "text", "value": "edited"}}
+	if _, err := w.db.Collection("boards").UpdateOne(ctx, bson.M{"_id": b.ID}, bson.M{"$set": bson.M{"restrictCommentEditing": true}}); err != nil {
+		t.Fatal(err)
+	}
+	for _, direction := range []string{"undo", "redo", "restore"} {
+		if ok, err := w.s.replayHistoryRow(ctx, admin, row, direction); ok || err == nil {
+			t.Fatalf("restricted admin %s: %v %v", direction, ok, err)
+		}
+	}
+	if ok, err := w.s.replayHistoryRow(ctx, author, row, "undo"); !ok || err != nil {
+		t.Fatalf("author undo: %v %v", ok, err)
+	}
+	if _, err := w.db.Collection("boards").UpdateOne(ctx, bson.M{"_id": b.ID}, bson.M{"$set": bson.M{"restrictCommentEditing": false}}); err != nil {
+		t.Fatal(err)
+	}
+	if ok, err := w.s.replayHistoryRow(ctx, admin, row, "redo"); !ok || err != nil {
+		t.Fatalf("admin redo: %v %v", ok, err)
+	}
+}
+
 func TestHistoryValueRoundTrip(t *testing.T) {
 	d := time.Date(2026, 5, 6, 7, 8, 9, 0, time.UTC)
 	for _, v := range []any{"t", nil, d, []any{"a"}, map[string]any{"x": d, "n": []any{d, 1.0}}} {
