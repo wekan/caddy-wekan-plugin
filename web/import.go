@@ -494,6 +494,7 @@ func (s *Server) importBoardWith(r *http.Request, u *User, export map[string]any
 	if err := insert("lists", out); err != nil {
 		return fail(err)
 	}
+	covers := map[string]string{}
 	for _, c := range exportCards { // every card's new id first: parents and dependencies name each other
 		cards.fresh(str(c, "_id"))
 	}
@@ -514,6 +515,11 @@ func (s *Server) importBoardWith(r *http.Request, u *User, export map[string]any
 		// The source's List Sync binding stays the source's: two cards never
 		// claim one external issue (Card.copy's document).
 		clearCardCopySyncState(c)
+		// Restore a cover only after its own card's file has been imported.
+		if cover := str(c, "coverId"); cover != "" {
+			covers[str(c, "_id")] = cover
+		}
+		delete(c, "coverId")
 		if sw, ok := swimlanes[str(c, "swimlaneId")]; ok {
 			c["swimlaneId"] = sw
 		} else {
@@ -698,6 +704,12 @@ func (s *Server) importBoardWith(r *http.Request, u *User, export map[string]any
 			return fail(err)
 		}
 		inserted["attachments"] = append(inserted["attachments"], at.ID)
+		if cover := covers[cardID]; cover != "" && cover == str(a, "_id") {
+			if _, err := s.db.Collection("cards").UpdateOne(ctx, bson.M{"_id": eq(cardID), "boardId": eq(boardID)},
+				bson.M{"$set": bson.M{"coverId": at.ID}}); err != nil {
+				return fail(err)
+			}
+		}
 		if opts.Counts != nil {
 			opts.Counts["attachments"]++
 		}
