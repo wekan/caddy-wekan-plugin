@@ -77,13 +77,17 @@ func parseTodoTxt(text string) (jsObject, error) {
 		}
 		tags := []any{}
 		meta := map[string]string{}
-		var releaseNames []string
+		var releaseNames, assigned []string
 		var title []string
 		for _, w := range words {
 			if m := todoProject.FindStringSubmatch(w); m != nil {
 				tags = append(tags, unspace(m[1]))
 			} else if m := todoContext.FindStringSubmatch(w); m != nil {
 				tags = append(tags, "@"+unspace(m[1]))
+			} else if m := todoPair.FindStringSubmatch(w); m != nil && m[1] == "wekan-assignee" {
+				if name := jsTrim(todoSprintUnescape.Replace(unspace(m[2]))); name != "" {
+					assigned = append(assigned, name)
+				}
 			} else if m := todoPair.FindStringSubmatch(w); m != nil && m[1] == "release" {
 				name, _ := truncText(jsTrim(todoSprintUnescape.Replace(unspace(m[2]))), 200)
 				if name != "" && !contains(releaseNames, name) {
@@ -136,6 +140,9 @@ func parseTodoTxt(text string) (jsObject, error) {
 		}
 		if done && completed != "" {
 			t.set("date_end", completed)
+		}
+		if len(assigned) > 0 {
+			t.set("assignees", uniqStrings(assigned))
 		}
 		if name, _ := truncText(jsTrim(todoSprintUnescape.Replace(unspace(meta["sprint"]))), 200); name != "" {
 			t.set("todotxt_sprint", name)

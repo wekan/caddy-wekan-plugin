@@ -1178,7 +1178,7 @@ func contains(list []string, s string) bool {
 var priorityLabel = regexp.MustCompile(`^priority:([A-Z])$`)
 
 // formatTodoTxt is todoTxtFormat.js: a card a line.
-func formatTodoTxt(d extBoard) string {
+func formatTodoTxt(d extBoard, includePeople bool) string {
 	sprints := exportSprintNames(d)
 	releases := make(map[string]string, len(d.Releases))
 	for _, release := range d.Releases {
@@ -1246,6 +1246,13 @@ func formatTodoTxt(d extBoard) string {
 		if i.ListTitle != "" {
 			tail = append(tail, "list:"+respace(i.ListTitle))
 		}
+		if includePeople {
+			for _, name := range uniqStrings(people(i)) {
+				if value := respace(todoSprintEscape.Replace(name.(string))); value != "" {
+					tail = append(tail, "wekan-assignee:"+value)
+				}
+			}
+		}
 		if sprint := respace(todoSprintEscape.Replace(sprints[i.SprintID])); sprint != "" {
 			tail = append(tail, "sprint:"+sprint)
 		}
@@ -1290,7 +1297,7 @@ func (s *Server) externalExport(ctx context.Context, b *Board, u *User, format s
 	case "opml":
 		return []byte(formatOpml(d, want["people"]))
 	case "todotxt":
-		return []byte(formatTodoTxt(d))
+		return []byte(formatTodoTxt(d, want["people"]))
 	case "taskwarrior":
 		return []byte(formatTaskwarrior(d, want["people"]))
 	case "zenkit":
