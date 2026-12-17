@@ -450,6 +450,8 @@ func historySummaryWithNames(lang, dateFormat string, row, content map[string]an
 						return tr(lang, "no")
 					}
 					switch field {
+					case "estimateCustomFieldId":
+						return planningName("customFields", docString(meta, field))
 					case "estimateSource":
 						switch docString(meta, field) {
 						case "poker":
@@ -468,7 +470,11 @@ func historySummaryWithNames(lang, dateFormat string, row, content map[string]an
 						days, _ := meta[field].([]any)
 						var out []string
 						for _, d := range days {
-							out = append(out, scrumNum(d))
+							day := scrumNum(d)
+							if n, err := strconv.Atoi(day); err == nil && n >= 1 && n <= len(scrumWeekdays) {
+								day = tr(lang, scrumWeekdays[n-1])
+							}
+							out = append(out, day)
 						}
 						return strings.Join(out, ", ")
 					case "category":
@@ -843,6 +849,51 @@ func historyDependencySummary(lang string, entries []any, titleOf func(string) s
 	return strings.Join(parts, "; ")
 }
 
+// Match fields by ID so an unrelated value or a reordered array does not
+// appear in the summary of an edit.
+func historyCustomFields(row map[string]any, nameOf func(string, string) string) string {
+	var order []string
+	seen := map[string]bool{}
+	read := func(key string) map[string]any {
+		snapshot, _ := row[key].(map[string]any)
+		out := map[string]any{}
+		if docString(snapshot, "field") != "customFields" {
+			return out
+		}
+		for _, raw := range asAnyList(snapshot["value"]) {
+			entry, _ := raw.(map[string]any)
+			id := docString(entry, "_id")
+			if id == "" {
+				continue
+			}
+			if !seen[id] {
+				order = append(order, id)
+				seen[id] = true
+			}
+			out[id] = entry["value"]
+		}
+		return out
+	}
+	before, after := read("previousContent"), read("newContent")
+	display := func(v any) string {
+		if v == nil {
+			return "—"
+		}
+		if text, ok := v.(string); ok {
+			return orDefault(text, "—")
+		}
+		return canonical(v)
+	}
+	var changes []string
+	for _, id := range order {
+		if canonical(before[id]) == canonical(after[id]) {
+			continue
+		}
+		changes = append(changes, nameOf("customFields", id)+": "+display(before[id])+" → "+display(after[id]))
+	}
+	return strings.Join(changes, "; ")
+}
+
 // A missing snapshot implies an empty list only for an explicit add or
 // removal. An incomplete edit shows the known side without guessing.
 func historyListChange(row, content map[string]any, display func([]any) string) string {
@@ -1047,7 +1098,11 @@ func (s *Server) renderHistory(w http.ResponseWriter, r *http.Request, u *User, 
 			if name, ok := planningNames[key]; ok {
 				return name
 			}
-			record := s.findDoc(r.Context(), collection, bson.M{"_id": eq(id), "boardId": eq(boardID)})
+			scope := "boardId"
+			if collection == "customFields" {
+				scope = "boardIds"
+			}
+			record := s.findDoc(r.Context(), collection, bson.M{"_id": eq(id), scope: eq(boardID)})
 			name := orDefault(docString(record, "name"), id)
 			planningNames[key] = name
 			return name
@@ -1074,6 +1129,10 @@ func (s *Server) renderHistory(w http.ResponseWriter, r *http.Request, u *User, 
 		if docString(row, "entityType") == "card" {
 			field := docString(content, "field")
 			switch field {
+			case "customFields":
+				if changes := historyCustomFields(row, planningName); changes != "" {
+					summary = changes
+				}
 			case "cardDependencies":
 				summary = historyListChange(row, content, func(values []any) string {
 					return historyDependencySummary(lang, values, titleOf)

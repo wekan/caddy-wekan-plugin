@@ -114,6 +114,8 @@ type scrumEventView struct {
 	FollowUps                        []scrumOption // Value: the card's address, Label: its title
 }
 
+var scrumWeekdays = []string{"monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"}
+
 func scrumNum(v any) string {
 	f := numberOf(v)
 	if math.IsNaN(f) {
@@ -534,7 +536,7 @@ func (s *Server) fillScrumPage(ctx context.Context, page, data map[string]any, b
 		for _, d := range asAnyList(settings["workingDays"]) {
 			chosen = append(chosen, scrumNum(d))
 		}
-		for i, k := range []string{"monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"} {
+		for i, k := range scrumWeekdays {
 			v := strconv.Itoa(i + 1)
 			days = append(days, scrumOption{Value: v, Label: tr(lang, k), Selected: slices.Contains(chosen, v)})
 		}
