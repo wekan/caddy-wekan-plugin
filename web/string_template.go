@@ -294,6 +294,17 @@ func expandTemplateBoundedGroup(pattern, subject, flags, end string) (string, []
 		return "", nil, false
 	}
 	body := parsed.Sub[0]
+	// With one capture around the entire consuming block, every
+	// iteration overwrites it. Keep branch order inside the lazy loop
+	// so a shorter branch can fail and retry a longer one at this start.
+	if match[1] == "?:" && match[6] == "?" && body.Op == syntax.OpQuest && body.Flags&syntax.NonGreedy != 0 &&
+		body.Sub[0].Op == syntax.OpCapture && body.Sub[0].Sub[0].MaxCap() == 0 {
+		block := body.Sub[0]
+		width := templateRegexMinimumWidth(block)
+		if width > 0 && (open || subjectLength/width <= maximum) {
+			return "(?:" + block.String() + ")*?", nil, true
+		}
+	}
 	// Lazy optional blocks skip empty slots first. If every block consumes
 	// a unique prefix and the upper bound cannot bind, the same choices are
 	// made by a lazy star. Its captures come from the last consumed block.

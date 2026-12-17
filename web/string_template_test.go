@@ -1210,6 +1210,21 @@ func TestTemplateRegexInternalDelimiterCaptures(t *testing.T) {
 	}
 }
 
+func TestTemplateRegexAmbiguousBranches(t *testing.T) {
+	for _, tc := range []struct{ branches, input, want string }{
+		{"a{2}|a{3}", strings.Repeat("a", 2400) + "!", "[aa]"},
+		{"a{3}|a{2}", strings.Repeat("a", 2400) + "!", "[aaa]"},
+		{"a{2}|a{3}", strings.Repeat("a", 2399) + "!", "[aaa]"},
+		{"a{2}|a{2}b", strings.Repeat("aab", 1200) + "!", "[aab]"},
+		{"a{2}|a{3}", strings.Repeat("a", 2400) + "?", strings.Repeat("a", 2400) + "?"},
+	} {
+		got, ok := templateRegexReplace(tc.input, "^(?:(?<last>"+tc.branches+")??){1200,}?!$", "", "[$<last>]")
+		if !ok || got != tc.want {
+			t.Errorf("%s input length %d: got length %d (%t)", tc.branches, len(tc.input), len(got), ok)
+		}
+	}
+}
+
 func TestTemplateRegexFiniteAlternatives(t *testing.T) {
 	const pattern = "(?:(?<left>[a-c]{3}|(?:[0-9]{2}|[D-F]{2})x)??){1100,1200}?!$"
 	run := strings.Repeat("abc12xDFx", 400)
