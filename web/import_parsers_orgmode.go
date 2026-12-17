@@ -58,6 +58,18 @@ func orgTimestamp(text string) (iso, extra string, ok bool) {
 	return d.Format("2006-01-02T15:04:05.000Z"), jsTrim(m[6]), true
 }
 
+func orgInterval(extra string) string {
+	switch extra {
+	case "+1d", "++1d", ".+1d":
+		return "daily"
+	case "+1w", "++1w", ".+1w":
+		return "weekly"
+	case "+1m", "++1m", ".+1m":
+		return "monthly"
+	}
+	return ""
+}
+
 func orgReadKeywords(lines []string) (todo, done []string) {
 	for _, line := range lines {
 		m := orgKeywords.FindStringSubmatch(jsTrim(line))
@@ -195,7 +207,9 @@ func parseOrgMode(text string) (jsObject, error) {
 						unsupported = append(unsupported, importUnsupportedObj(at+"/"+word, "Org "+word+" is not a date"))
 						continue
 					}
-					if extra != "" {
+					if repeat := orgInterval(extra); repeat != "" && word != "CLOSED" {
+						dates["recurrence"] = repeat
+					} else if extra != "" {
 						unsupported = append(unsupported, importUnsupportedObj(at+"/"+word, "Org repeater or delay "+extra+" is not kept"))
 					}
 					dates[strings.ToLower(word)] = iso
@@ -302,6 +316,13 @@ func parseOrgMode(text string) (jsObject, error) {
 			t.set("column_name", name)
 			t.set("swimlane_name", "Default")
 			t.set("tags", tags)
+			if repeat := dates["recurrence"]; repeat != "" {
+				if c.done {
+					unsupported = append(unsupported, importUnsupportedObj(at, "the "+repeat+" repeater of a done heading is not kept"))
+				} else {
+					t.set("recurrence", repeat)
+				}
+			}
 			for _, d := range []struct{ from, to string }{{"deadline", "date_due"}, {"scheduled", "date_started"}, {"closed", "date_end"}, {"created", "date_creation"}} {
 				if v := dates[d.from]; v != "" {
 					t.set(d.to, v)

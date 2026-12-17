@@ -635,7 +635,7 @@ func (g *generalImport) cards(b *Board, tasks []any, columns []string, doc any) 
 				}
 			}
 		}
-		if g.source == "ticktick" || g.source == "taskwarrior" || g.source == "obsidian" {
+		if g.source == "ticktick" || g.source == "taskwarrior" || g.source == "obsidian" || g.source == "orgmode" {
 			switch interval := jsGet(task, "recurrence"); interval {
 			case "daily", "weekly", "monthly":
 				card["recurrenceInterval"], card["lastRecurrenceAt"] = interval, g.now

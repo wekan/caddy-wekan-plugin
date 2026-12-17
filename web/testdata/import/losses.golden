@@ -40,7 +40,7 @@
   "leo-leo": null,
   "obsidian-obsidian-edge": "obsidian: 8 not imported, 0 warning(s). /frontmatter/42 frontmatter \"42\" has no WeKan place; /frontmatter/cssclass frontmatter \"cssclass\" has no WeKan place; /line/10 line is not a lane, a card or a card's body; /line/21 a cancelled date (❌) has no WeKan place; /line/21 recurrence \"🔁 every week ^blockid\" is imported once; /line/23 line is not a lane, a card or a card's body; /line/22 date \"31.02.2026\" does not match the board's date format DD.MM.YYYY; /line/25 line is not a lane, a card or a card's body",
   "obsidian-obsidian": null,
-  "orgmode-orgmode-edge": "orgmode: 5 not imported, 0 warning(s). /line/4 text before the first heading has no WeKan field; /line/5 text under a list heading has no WeKan field; /line/7/DEADLINE Org repeater or delay +1w is not kept; /line/26/CLOSED Org CLOSED is not a date; /line/26/DEADLINE Org DEADLINE is not a date",
+  "orgmode-orgmode-edge": "orgmode: 4 not imported, 0 warning(s). /line/4 text before the first heading has no WeKan field; /line/5 text under a list heading has no WeKan field; /line/26/CLOSED Org CLOSED is not a date; /line/26/DEADLINE Org DEADLINE is not a date",
   "orgmode-orgmode": null,
   "todoist-todoist-edge": "todoist: 6 not imported, 0 warning(s). /row/2 a note with no task above it is not imported; /row/12/DATE Todoist date \"every monday\" is not a calendar date; /row/12/DEADLINE Todoist deadline \"2026-02-30\" is not a calendar date; /row/12/DURATION Todoist duration has no WeKan field; /row/13/DATE Todoist date \"2026-10-10 14:30\" is not a calendar date; /row/15 Todoist row type subtask is not imported",
   "todoist-todoist": null,

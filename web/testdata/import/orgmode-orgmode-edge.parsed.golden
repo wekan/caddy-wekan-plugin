@@ -29,6 +29,7 @@
         "shop",
         "urgent"
       ],
+      "recurrence": "weekly",
       "date_due": "2026-10-10T14:30:00.000Z",
       "date_started": "2026-10-01T00:00:00.000Z",
       "date_creation": "2026-09-01T12:00:00.000Z",
@@ -128,10 +129,6 @@
     {
       "path": "/line/5",
       "reason": "text under a list heading has no WeKan field"
-    },
-    {
-      "path": "/line/7/DEADLINE",
-      "reason": "Org repeater or delay +1w is not kept"
     },
     {
       "path": "/line/26/CLOSED",

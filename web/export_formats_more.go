@@ -482,7 +482,11 @@ func formatOrgMode(d extBoard) string {
 			out = append(out, line)
 			var planning []string
 			if i.StartAt != "" {
-				planning = append(planning, "SCHEDULED: "+orgStamp(i.StartAt, true))
+				scheduled := orgStamp(i.StartAt, true)
+				if repeat := orgRepeaters[i.Recurrence]; !done && i.DueAt == "" && scheduled != "" && repeat != "" {
+					scheduled = strings.TrimSuffix(scheduled, ">") + " " + repeat + ">"
+				}
+				planning = append(planning, "SCHEDULED: "+scheduled)
 			}
 			if i.DueAt != "" {
 				deadline := orgStamp(i.DueAt, true)
